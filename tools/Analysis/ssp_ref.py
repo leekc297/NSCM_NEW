@@ -7,7 +7,19 @@ SSP 기존 분석 자료(Doc/asisfacts/ref_ssp — ssp_ref_extract.py 산출) �
 """
 import os, io, re, csv, html, time, collections
 
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+HERE = os.path.dirname(os.path.abspath(__file__))
+# 2026-12-03 VMO 20261202234731_SELF_2: 프로젝트 루트 = vibe_ctx.project_root(), 도구 폴더 = vibe_ctx.tools_root()(NSCM = 종전 값). import 실패 = 종전 계산
+import os as _vc_os, sys as _vc_sys
+_HARNESS_DIR = _vc_os.path.join(_vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.abspath(__file__))), 'Harness')
+try:
+    if _HARNESS_DIR not in _vc_sys.path:
+        _vc_sys.path.append(_HARNESS_DIR)
+    import vibe_ctx as _vc
+    ROOT = _vc.project_root()
+    TOOLS = _vc.tools_root()
+except Exception:
+    ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+    TOOLS = _vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.abspath(__file__)))
 REF = os.path.join(ROOT, 'Doc', 'asisfacts', 'ref_ssp')
 GEOM_TOL = 90000   # EMU(약 0.1인치) — 연결선 끝점이 도형 테두리에서 이 거리 안이면 그 도형에 붙은 것으로 본다(도형 id 가 없을 때)
 LINE_TOL = 60000   # EMU — 연결선 끝점이 다른 연결선 경로에서 이 거리 안이면 같은 줄기로 합류한 것으로 본다

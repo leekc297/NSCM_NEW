@@ -18,7 +18,7 @@ const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').
 const writeText = (f, s) => { try { fs.mkdirSync(path.dirname(f), { recursive: true }); require('./fs-retry').writeFileSyncRetry(f + '.t', s, 'utf8'); require('./fs-retry').renameSyncRetry(f + '.t', f); } catch (e) { errlog.note('orch-consult', 'write', e); } }; // 2026-11-26 개선안 20261126164445_VISION: 쓰기와 바꾸기 일시 실패 재시도(fs-retry.js)
 const cDir = () => path.join(P().vibeDir, 'orch', 'consult');
 const mod = n => { if (opts.mods && opts.mods[n]) return opts.mods[n]; try { return require(`./${n}`); } catch (e) { errlog.note('orch-consult', `require ${n}`, e); return null; } };
-function cfg() { const h = readJson(path.join(P().root, 'tools', 'Harness', 'harness.json'), {}); return Object.assign({}, DEF, (h && h.orch) || {}); }
+function cfg() { const h = readJson(require('./vibe-ctx').harnessFileOf(P()), {}); return Object.assign({}, DEF, (h && h.orch) || {}); }
 let runSince = 0, runTopic = '', runWait = '';
 /** 2026-11-26 사용자 지적('VMO 에서 컨설팅 결과를 어떻게 봐야 할지'): Overall Review 카드가 진행 중 여부, 주제, 마지막 결과, 보고서 경로를 그리도록 running · runSince · runTopic 을 함께 준다 */
 /** 지난 컨설팅 보고서 목록(최근 순 n개) — { file, at, topic } */

@@ -141,8 +141,8 @@
    "at": "2026-11-28 14:45:13"
   },
   "S16|A|LOCKFACTS|L2|siMain.GetMaxRowIndex() > N": {
-   "rows": 5,
-   "at": "2026-11-28 14:45:13"
+   "rows": 8,
+   "at": "2026-12-03 04:22:18"
   },
   "S16|A|LOCKFACTS|L3|DMF0021 spdMain_ComboSelChange 근사 칸 범위": {
    "rows": 5,
@@ -367,22 +367,44 @@
   "S16|A|LOCKFACTS|L2|usrHis.Checked == false": {
    "rows": 2,
    "at": "2026-12-02 06:43:23"
+  },
+  "S16|A|LOCKFACTS|L3|DMF0045 EditButton 근사 칸 범위": {
+   "rows": 3,
+   "at": "2026-12-02 13:14:25"
+  },
+  "S16|A|LOCKFACTS|L2|sColName == \"MEASURE\"": {
+   "rows": 2,
+   "at": "2026-12-02 13:14:25"
+  },
+  "S16|A|LOCKFACTS|L2|sThisWeek != sLastWeek": {
+   "rows": 2,
+   "at": "2026-12-02 13:14:25"
+  },
+  "S16|A|LOCKFACTS|L1|SSP0046 existing_row 해석 못 한 잠금: EditButton:N siMain.LockRange": {
+   "rows": 34,
+   "at": "2026-12-03 04:22:18"
+  },
+  "S16|A|LOCKFACTS|L2|fps.ActiveSheet.Columns.Get(fps.ActiveSheet.GetColumnFromTag(": {
+   "rows": 2,
+   "at": "2026-12-03 04:22:18"
   }
  },
- "lastMs": 1796161403074,
- "lastAt": "2026-12-02 06:43:23",
+ "lastMs": 1796239338906,
+ "lastAt": "2026-12-03 04:22:18",
  "lastResult": "개선안 3건",
- "summary": "항목 8개 = 원인 7개\n남은 원인: L2|sColName == \"MEASURE\", L2|siMain.ActiveSheet.Cells[iRow, iCol].Text != \"\" (이벤트의 바뀐 칸, 붙여넣은 칸), L3|DMF0045 EditButton 근사 칸 범위 (행별 SHIP_FROZEN 과 칸 순서), L2|sThisWeek != sLastWeek (dtWeek = DM.DMF0020_GET_WEEKDATA 결과)\n올린 3건은 (가). 남은 원인 3건(항목 4개)은 원문상 (나) 예외 등록 대상. L2|popup.DialogResult == DialogResult.Cancel 은 대기 개선안 20261201155213_SELF 대상이라 다시 올리지 않음.\n고친 식의 시연 실행은 실행 승인이 없어 미실행. 원문과 코드 읽기로만 확인함.\n추가 확인 후보(입력 밖): (1) DMF0045 EditButton:539, 545, 550, 556, 561 의 COL(SHIP_FROZEN) 조건이 ToSite 가 '-' 인 행에서 원문(앞 행 FrozenCnt 유지, DMF0045_ShipmentRequest.cs:513~518)과 다름 (2) DMF0049 Ed",
+ "summary": "항목 8개 = 원인 8개. 올린 원인 3개: SSP0046 SHIP_FROZEN 0 이상 근거 누락(L1), 수정 모드 전환 뒤 행 상태 칸 숨김 검사(L2), 행 추가 직후 GetMaxRowIndex() > 0(L2).\n남은 원인: L2|siMain.ActiveSheet.Cells[iRow, iCol].Text != \"\" · L3|DMF0044 EditButton 근사 칸 범위 · L3|SSP0023 EditButton 근사 칸 범위 · L2|(i + N) % N == N · L2|_division_type == N\n미확인: SCP0104 Insert_Row_Assign:5421 RAW(_division_type == 0) 는 T755 sheet_value_atom 이 시트별 기대에서 접지만 lock_rules.csv cond 에는 RAW 로 남음. lockfacts_scan.py 가 lock_rules cond 를 세는지 미확인. SCM_MST_SITE.SHIP_FROZEN 음수 0행은 DMF0045 11-30 22:40 측정값을 씀(이번에 재지 않음).",
  "left": {
-  "S16|A|LOCKFACTS|L3|DMF0045 EditButton 근사 칸 범위": 1,
-  "S16|A|LOCKFACTS|L2|sColName == \"MEASURE\"": 1,
-  "S16|A|LOCKFACTS|L2|sThisWeek != sLastWeek": 1,
-  "S16|A|LOCKFACTS|L2|siMain.ActiveSheet.Cells[iRow, iCol].Text != \"\"": 1
+  "S16|A|LOCKFACTS|L2|siMain.ActiveSheet.Cells[iRow, iCol].Text != \"\"": 3,
+  "S16|A|LOCKFACTS|L3|DMF0044 EditButton 근사 칸 범위": 2,
+  "S16|A|LOCKFACTS|L3|SSP0023 EditButton 근사 칸 범위": 2,
+  "S16|A|LOCKFACTS|L2|(i + N) % N == N": 2,
+  "S16|A|LOCKFACTS|L2|_division_type == N": 2
  },
  "remaining": [
-  "S16|A|LOCKFACTS|L3|DMF0045 EditButton 근사 칸 범위",
-  "S16|A|LOCKFACTS|L2|sColName == \"MEASURE\"",
-  "S16|A|LOCKFACTS|L2|sThisWeek != sLastWeek",
-  "S16|A|LOCKFACTS|L2|siMain.ActiveSheet.Cells[iRow, iCol].Text != \"\""
+  "S16|A|LOCKFACTS|L2|siMain.ActiveSheet.Cells[iRow, iCol].Text != \"\"",
+  "S16|A|LOCKFACTS|L3|DMF0044 EditButton 근사 칸 범위",
+  "S16|A|LOCKFACTS|L3|SSP0023 EditButton 근사 칸 범위",
+  "S16|A|LOCKFACTS|L2|(i + N) % N == N",
+  "S16|A|LOCKFACTS|L2|_division_type == N"
  ]
 }

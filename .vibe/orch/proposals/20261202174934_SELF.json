@@ -1,0 +1,32 @@
+{
+  "id": "20261202174934_SELF",
+  "at": "2026-12-02T17:49:34+09:00",
+  "ms": 1796201374609,
+  "source": "self",
+  "status": "pending",
+  "sig": "userrule|rn|tools/harness/verify/ene_shard.py|차례단계두줄sn에서언어줄작업자를여유메모리확인없이고정으로띄워동시작업자n개가",
+  "title": "사용자 지시 R346 같은 문제: tools/Harness/verify/e2e_shard.py:1166 차례 단계 두 줄(S5)에서 언어 줄 작업자를 여유 메모리 확인 없이 고정으로 띄워 동시 작업자 2개가 됨",
+  "evidence": "규칙 R346 \"VM 이 띄운 프로세스는 원장(proc-registry)에 작업 ID와 함께 등록하고, 원장에 없는 고아 프로세스는 정리 대상으로 표시하며, 동시 실행 입장은 여유 메모리와 작업자 1개 메모리 기준으로 정함\" (원래 지시 2026-12-02 14:58 \"이컴퓨터의 메모리는 32g 입니다. 불필요하게 메모리 사용하는 부분을 정리해서 VM 이 더 많은 메모리를 사용하며 작업을 하게 하고 싶습니다. 물론 VM 역시도 불필요한 메모리는 사용하지 않도록 구조를 잡아야 합니다. 먼저 이컴의 상태를 확인해주세요.\") · tools/Harness/verify/e2e_shard.py:1166 procs.append(start_lane('차례(언어)', lane_b, os.path.join(e2e_out, 'results_serial_lang.json'), 'serial_lang', 'session'))",
+  "targets": [
+    "tools/Harness/verify/e2e_shard.py"
+  ],
+  "before_after": "lane_b 시작 전 run_verify.load_now() 의 여유 메모리가 max(verifyLoadMemFreeMinMB, orch.memReserveMB) + e2eWorkerMemMB 이상일 때만 같이 시작. 모자라면 lane_a 가 끝난 뒤 이어서 시작하고 stats 의 seq_workers 를 실제 동시 수로 기록",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Harness/verify/e2e_shard.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "VM 이 띄운 프로세스는 원장(proc-registry)에 작업 ID와 함께 등록하고, 원장에 없는 고아 프로세스는 정리 대상으로 표시하며, 동시 실행 입장은 여유 메모리와 작업자 1개 메모리 기준으로 정함 규칙을 tools/Harness/verify/e2e_shard.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R346|tools/Harness/verify/e2e_shard.py",
+  "kind": "fix",
+  "waitNote": ""
+}

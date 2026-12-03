@@ -5,8 +5,10 @@
 //   node snapshot.js                 비교 → 변경 화면/파일 목록, exit 1 if 변경
 //   node snapshot.js DMF0003 ...     일부만
 const fs = require('fs'); const path = require('path'); const os = require('os'); const crypto = require('crypto'); const { spawnSync } = require('child_process');
+// 2026-12-03 VMO 20261202234729_SELF: harness.json 기본 경로 = vibe-ctx.harnessFile()(NSCM = 종전 tools/Harness/harness.json). 해석 실패 = 종전 경로
+const HARNESS_JSON = (() => { try { return require(path.join(__dirname, '..', 'VibeManager', 'vibe-ctx')).harnessFile(); } catch (_) { return path.join(__dirname, 'harness.json'); } })();
 const a = process.argv.slice(2); const opt = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
-const cfgPath = opt('--config', path.join(__dirname, 'harness.json')); const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8').replace(/^﻿/, ''));
+const cfgPath = opt('--config', HARNESS_JSON); const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8').replace(/^﻿/, ''));
 const R = cfg.rulesDir || path.join(__dirname, 'rules'); const base = path.join(R, '_snapshot.json');
 const ids = a.filter(x => !x.startsWith('--') && a[a.indexOf(x) - 1] !== '--config').map(x => x.toUpperCase());
 const screens = fs.readdirSync(path.join(cfg.asisOutDir, 'screens')).filter(d => /^[A-Z]/.test(d) && fs.statSync(path.join(cfg.asisOutDir, 'screens', d)).isDirectory() && (!ids.length || ids.includes(d.toUpperCase())));

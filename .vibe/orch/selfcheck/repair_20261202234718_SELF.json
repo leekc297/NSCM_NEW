@@ -1,0 +1,82 @@
+{
+ "proposal": {
+  "id": "20261202234718_SELF",
+  "title": "1 P4 대상 목록 다시 만들기(ROOT 상대 계산, harness.json 읽기)와 플랜 228·207 대조",
+  "evidence": "Doc/vm_multi_project/p0/nscm_constants.csv 값 종류 5종(DB 이름 778, 경로 131, 계정 220, 폴더 이름 1,055, 화면 ID 규칙 13,646)이고 ROOT, harness.json 항목 없음(23:43 Python 집계). 23:4x 재검색: tools Python 중 __file__ 쓰는 파일 301개(_verify_next, _archive, _scratch 제외), harness.json 언급 235개(js 153, py 79, ps1 2, ts 1, 그중 tools/Harness/_verify_next 사본 42+_orig 19+_patch 2, VM 시험 102). 플랜 1.2절 28~29줄 228, 207",
+  "targets": [
+   "Doc/vm_multi_project/p4/targets.csv (신규)",
+   "Doc/vm_multi_project/p4/targets_summary.md (신규)"
+  ],
+  "before_after": "없음 → 파일, 줄, 종류(저장소 ROOT 계산, 자기 폴더·형제 import, harness.json 실제 읽기, 주석 언급), 묶음(검증 도구, E2E, AsisLive, DbConn, Docs, 그 밖), 제외 사유(.bak, _verify_next·_orig·_patch 사본, _scratch, 실행 hook). 검색 패턴 4종 이상(dirname 중첩, join '..', pathlib parents, ROOT·REPO·HERE 변수, sys.path.insert)을 따로 돌려 합집합과 패턴별 건수를 남기고 플랜 228·207 과의 차이 원인을 적음",
+  "verify": "패턴별 건수 합집합 = targets.csv 행 수, 제외 행마다 사유 있음, 228·207 차이 건마다 원인 1줄. 표본 20파일 수작업 대조 일치",
+  "sig": "n pn 대상 목록 다시 만들기 root 상대 계산 harness.json 읽기 와 플랜 n n 대조",
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxx"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "blocked",
+    "note": "python -c 로 targets.csv 검사(00:05): 행 5,245, 패턴에 걸린 파일 합집합 5,245로 같음, 패턴 없는 행 0, 제외 4,780행 중 사유 없는 행 0, 228·207 대조 대상 행 중 plan_compare 빈 행 0. 차이 원인은 targets_summary.md 5절에 1줄씩 적음. 228: 실측 때 있던 파일 234(수정 시각 221, .bak 근거 13)로 6건 이상 많고 이 차이는 집계 기준 탓이며 해당 파일은 미확인. 나머지 4파일은 실측 뒤 생성인지 미확인. 207: 실측 때 있던 대상 181로 플랜이 사본 26건 이상을 함께 셈, 11건 미확인. 미확인 15건 확정에 필요한 git ls-tree 008e3d077 이 승인 필요로 실행되지 않아 이 부분만 blocked"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "note": "1차 표본 20파일(대상 행 23간격)의 해당 줄을 Read 로 읽어 대조: 처음 7파일 어긋남(VM 시험 4 쓰기, opinion_intake 문구, ops_manual 다른 모듈 ROOT, lookup_rowdiff 절대 경로). 분류 규칙 수정 뒤 20/20 일치. 겹치지 않는 2차 표본 20파일(12번째 행부터 23간격)은 Grep 으로 대조: 19/20 일치, set_live_view.py 어긋남. 깊이 비교 규칙 추가 뒤 20/20 일치, 같은 규칙으로 바뀐 9파일도 줄 확인"
+   }
+  ],
+  "changed_files": [
+   "Doc/vm_multi_project/p4/targets.csv",
+   "Doc/vm_multi_project/p4/targets_summary.md"
+  ],
+  "verify_result": "반영 전 → 반영 뒤: p4 폴더 없음(23:51 ls 'No such file or directory') → targets.csv 5,245행, 합집합 5,245 일치, 제외 사유 누락 0, 표본 20/20 두 차례 일치, doc_style.py targets_summary.md '문장 46 | 위반 0'(2026-12-03 00:05)",
+  "note": "생성 스크립트는 저장소 밖 %TEMP%/p4_build/p4_build.py. 대상 파일 2개 밖이라 저장소에 남기지 않음. 종류는 before_after 4종에 5종(상위 폴더 상대 경로, 다른 모듈 ROOT, 절대 경로 고정, harness.json 쓰기, 문자열 언급)을 더함. 표본에서 4종 틀로는 7파일이 틀리게 분류됨. 파일 생성 시각은 반영 때 바뀌어 쓰지 않고 수정 시각과 .bak 으로 실측 때 있던 파일을 확정함. P0 asset_class.csv 는 대상 465 중 195만 담아 기준으로 쓰지 않음.",
+  "followups": [
+   {
+    "title": "P4 대상 목록 228·207 미확인 15건을 git 백업 커밋 008e3d077 파일 목록으로 확정",
+    "evidence": "targets.csv plan_compare 미확인 15행(228 쪽 4: cond_plan.py, e2e_reuse.py, vibe_ctx.py, vibe_merge.py, 207 쪽 11). git ls-tree 008e3d077 이 승인 필요로 실행되지 않음(2026-12-03 00:0x)",
+    "targets": [
+     "Doc/vm_multi_project/p4/targets.csv",
+     "Doc/vm_multi_project/p4/targets_summary.md"
+    ],
+    "before_after": "plan_compare '미확인' 15행 → '플랜 실측 때 있음' 또는 '실측 뒤 생성' 확정, 요약 5절 차이 원인 갱신",
+    "verify": "git -C . ls-tree -r --name-only 008e3d077 -- tools 결과와 미확인 15행 대조, 미확인 0",
+    "rollback": "두 파일을 지금 판으로 되돌림",
+    "impact": "fix"
+   },
+   {
+    "title": "절대 경로 고정 25파일(c:\\Projects\\NSCM)을 P4 수정 범위에 넣을지 판단",
+    "evidence": "targets.csv kind '절대 경로 고정' 25행(그 밖 Analysis 18, AsisLocal 4, 검증 도구 1, AsisFacts 1, Recon 1). 플랜 P4 묶음 정의는 ROOT 상대 계산과 harness.json 만 다룸",
+    "targets": [
+     "Doc/VM_MULTI_PROJECT_PLAN_20261202.md"
+    ],
+    "before_after": "P4 범위에 절대 경로 고정 파일 없음 → 포함 여부와 묶음 결정 기록",
+    "verify": "플랜 P4 행에 25파일 처리 방침 1줄 있음",
+    "rollback": "플랜 해당 줄 삭제",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": {
+  "ok": false,
+  "text": "구문 검사 67개 파일 실패 11, 시험 168/169개 파일 통과(PASS 4004, FAIL 1), 정의 정합 통과",
+  "newBad": [
+   "S2 t_log_retention.js 실패: exit 1 · PASS 13 · FAIL 1 · FAIL 다음 날 분할 = _part10_20261202 생김, 12일 지난 _part9_20261120 지움 [\"2026-12-01T09-00-00_NSCM_BE_part1_20261201.log\",\"2026-12-01T09-00-00_NSCM_BE_part9_20261120.log\"] / SOME FAIL"
+  ]
+ },
+ "history": [
+  "23:51:05 VMO 자동(게이트 통과 조건): 승인",
+  "23:51:13 VMO: 반영 전 게이트: 구문 검사 67개 파일 실패 11, 시험 169/169개 파일 통과(PASS 4005, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 23:43:18), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261202_self2351",
+  "23:51:19 VMO: 반영 시작",
+  "00:06:07 VMO: 반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261203000605_SELF, 20261203000606_SELF",
+  "00:10:13 VMO: 반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_log_retention.js 실패: exit 1 · PASS 13 · FAIL 1 · FAIL 다음 날 분할 = _part10_20261202 생김, 12일 지난 _part9_20261120 지움 [\"2026-12-01T09-00-00_NSCM_BE_part1_20261201.log\",\"2026-12-01T09-00-00_NSCM_BE_part9_20261120.log\"] / SOME FAIL · 구문 검사 67개 파일 실패 11, 시험 168/169개 파일 통과(PASS 4004, FAIL 1), 정의 정합 통과 · 대상 파일 0개 복원 · 대상 밖 변경 Doc/_doc_style/targets_summary.md.style.csv, Doc/vm_multi_project/p4/targets.csv 는 AI 가 고치지 않아 그대로 남음",
+  "00:10:13 VMO: 대상 밖 새 파일 1개 치움(이름 끝 .bak_failed_20261202234718_SELF): Doc/vm_multi_project/p4/targets_summary.md"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261202234718_SELF"
+}

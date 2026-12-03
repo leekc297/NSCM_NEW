@@ -15,7 +15,10 @@
 """
 import csv, os, re, sys
 
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+HERE = os.path.dirname(os.path.abspath(__file__))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 FILES = ('actions.csv', 'actions_entries.csv', 'events.csv')
 RX_TOKEN = re.compile(r'\b(Def[A-Za-z0-9_]*)\.([A-Za-z_][A-Za-z0-9_]*)')
 RX_DECL = re.compile(r'\b(?:public|private|internal|protected)?\s*(?:static\s+readonly|static|const|readonly)\s+(?:readonly\s+)?(?:string|String)\s+([A-Za-z_]\w*)\s*=\s*"([^"]*)"\s*;')

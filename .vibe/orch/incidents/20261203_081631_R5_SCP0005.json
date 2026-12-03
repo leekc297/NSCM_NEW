@@ -1,0 +1,101 @@
+{
+  "id": "20261203_081631_R5_SCP0005",
+  "at": "2026-12-03T08:16:31+09:00",
+  "ms": 1796253391349,
+  "rule": "R5",
+  "ruleName": "진행 없음",
+  "title": "진행 없음. 미검증 해소 확인 — 🧪 보완 뒤 처리 대상 행의 규칙만 다시 측정(run_verify --only, 전체로 넓히지 않음) → 재분류 · 잴 수 없으면 반복 끝 로그 11451분 무출력",
+  "screen": "SCP0005",
+  "sig": "R5|미검증 해소 확인 — 🧪 보완 뒤 처리 대상 행의 규칙만 다시 측정(run_verify --only, 전체로 넓히지 않음) → 재분류 · 잴 수 없으면 반복 끝",
+  "count": 1,
+  "repeat": null,
+  "detail": "PID 40240 · 실행 11521분째",
+  "evidence": {
+    "log": ".vibe\\logs\\2026-11-25T08-15-27_SCP0005_9________________________________________run_verify_--only__________________________________.log",
+    "pid": 40240,
+    "quiet_sec": 687059,
+    "log_quiet_sec": 687059,
+    "trace_quiet_sec": null,
+    "waits": []
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-03T08:24:44+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-03T08:27:49+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 11-25 08:15:27 시작 실행(events.jsonl:4774, 주인 PID 12548, 하위 PID 40240, proc.end 없음)이 VM 38156 시작 13분 뒤 08:16 에 감시 상태로 들어옴. 시작 재생은 24시간 거르기가 있으므로(orch-state.js:170,177) 들어온 경로는 tailTick 의 처음부터 다시 읽기(orch-state.js:96, 거르기 없음)이고, 같은 시각 run.cut(events.jsonl:16858)에 11-19~11-29 시작 실행 19건이 들어 있음. 주인 PID 1254 · 개선안 등록 20261203082747_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-03T08-24-48_claude_orch.log",
+      "sec": 175,
+      "turns": 35,
+      "costUsd": 1.4882172000000005,
+      "files": []
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "11-25 08:15:27 시작 실행(events.jsonl:4774, 주인 PID 12548, 하위 PID 40240, proc.end 없음)이 VM 38156 시작 13분 뒤 08:16 에 감시 상태로 들어옴. 시작 재생은 24시간 거르기가 있으므로(orch-state.js:170,177) 들어온 경로는 tailTick 의 처음부터 다시 읽기(orch-state.js:96, 거르기 없음)이고, 같은 시각 run.cut(events.jsonl:16858)에 11-19~11-29 시작 실행 19건이 들어 있음. 주인 PID 12548 은 copilotapp.exe 가 재사용해 살아 있다고 판정됐고, 하위 PID 소멸 10초 유예(orch-state.js:77) 안에 진행 없음 검사(orch-watch.js:515-524)가 하위 PID 생존을 보지 않고 사건을 올림. 파일 크기가 작게 읽힌 원인은 미확인.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "tasklist 로 PID 40240, 12548 조회",
+        "result": "40240 없음, 12548 = copilotapp.exe(PID 재사용)"
+      },
+      {
+        "grade": "A",
+        "what": "events.jsonl 에서 PID 40240, 서명 SCP0005_1795544944003, VM 38156 시작 시각, 08:10~08:17 사건 조회",
+        "result": "proc.start 1줄(4774) · 짝 proc.end 없음 · VM 38156 첫 기록 08:03:44(16812) · 08:16:31 사건과 run.cut 19건(16857,16858) · 08:17:01 gone 사건(16860)"
+      },
+      {
+        "grade": "A",
+        "what": "orch-state.js 시작 재생, tailTick, sweep 과 orch-watch.js 진행 없음 검사 읽기, 설치본과 비교",
+        "result": "설치본 marisoft.vibe-manager-2.0.1 의 orch-state.js, orch-watch.js 가 저장소와 같음(diff 차이 없음)"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 대상이 tools/VibeManager(C 등급)라 고치지 않았음. 2026-12-03 08:24:56 tasklist 결과 PID 40240 없음",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "감시 상태가 기록 파일을 처음부터 다시 읽을 때 옛 실행을 넣지 않게 하고, 하위 PID 가 없는 실행은 진행 없음으로 올리지 않음",
+      "level": "L2",
+      "levelWhy": "같은 원인 사건 2건(20261203_081631_R5_SCP0005, 20261203_081701_R5_SCP0005)이 같은 항목 1개에서 나옴. 같은 서명 재발 이력 0건이라 L3 조건(재발 2건 이상)에 들지 않음",
+      "evidence": "events.jsonl:4774 proc.start(2026-11-25, 주인 12548, 하위 40240, proc.end 없음) · :16812 VM 38156 첫 기록 08:03:44 · :16857 R5 08:16:31 · :16858 run.cut 11-19~11-29 시작 19건 · :16860 R5 gone 08:17:01 · orch-state.js:96 크기 줄면 tailPos=0 뒤 거르기 없이 apply · :170,177 시작 재생만 24시간 거르기 · :77 하위 PID 소멸 10초 유예 · orch-watch.js:515-524 진행 없음 검사에 하위 PID 생존 확인 없음 · tasklist 08:24 PID 40240 없음, 12548 = copilotapp.exe",
+      "targets": [
+        "tools/VibeManager/orch-state.js",
+        "tools/VibeManager/orch-watch.js",
+        "tools/VibeManager/test/t_orch_state_old.js"
+      ],
+      "before_after": "변경 전: 1) tailTick 이 파일 크기 감소를 보면 0바이트부터 다시 읽어 모든 줄을 apply 함(:96,106). 2) snapshot.procs 에 하위 PID 소멸 유예 중 항목이 그대로 나가고 진행 없음 검사가 사건을 올림. 변경 후: 1) 다시 읽기일 때 이 VM 이 마지막으로 apply 한 사건 ms 보다 이른 줄과 REPLAY_MS(24시간)보다 이른 줄은 건너뜀. 2) snapshot.procs 에 dead(deadAt 있음 또는 하위 PID 없음) 표시를 넣고, orch-watch 진행 없음 검사는 dead 항목을 건너뜀. 정리는 종전대로 sweep 의 gone 경로가 맡음",
+      "verify": "node tools/VibeManager/test/t_orch_state_old.js 에 시험 2건 추가. (a) 임시 .vibe 에 2026-11-25 ms 의 proc.start 1줄을 넣고 tailPos 를 파일보다 크게 둔 뒤 tailTick 실행 → procs 0건(지금 코드 1건, 반영 전 미측정). (b) 주인=process.pid, 하위 PID=없는 번호인 proc 을 넣고 orch-watch tick 1회 → R5 진행 없음 사건 0건. 그 뒤 node tools/VibeManager/test/run_all.js 통과. 반영 뒤 VM 다시 로드 후 24시간 동안 t0 가 initMs 보다 24시간 넘게 이른 R5 사건 0건을 events.jsonl 로 확인",
+      "rollback": "orch-state.js, orch-watch.js 를 .bak_20261203_orch 로 되돌리고 시험 추가분 삭제",
+      "followups": [
+        {
+          "title": "2026-12-03 08:16 무렵 events.jsonl 크기가 직전 읽은 위치보다 작게 읽힌 원인 조사",
+          "evidence": "events_*.jsonl 없음(파일 교체 없음) · 08:1x 로그(.vibe/logs/2026-12-03T08-1*)에 events.jsonl 다시 쓰기, git checkout, 복사 흔적 0건 · 같은 시각 08:16:05 claude.start '개선안 반영 절대 경로 C:\\Projects\\NSCM 고정 5파일' 실행 중",
+          "targets": [
+            "tools/VibeManager/orch-state.js tailTick",
+            "08:16 개선안 반영 세션 기록 .vibe/logs/2026-12-03T08-16-05_claude_orch.log"
+          ],
+          "before_after": "원인을 확인한 뒤 결정. 지금은 미확인",
+          "verify": "tailTick 의 크기 감소 분기에 errlog.note(크기, tailPos, 시각)를 남겨 다음 발생 때 시각과 크기를 잼. 반영 전 미측정",
+          "rollback": "기록 줄 삭제",
+          "impact": "fix"
+        }
+      ]
+    }
+  },
+  "proposal": "20261203082747_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261203082747_INC",
+    "at": "2026-12-03T08:27:49+09:00"
+  },
+  "progressAt": "2026-12-03T08:27:49+09:00"
+}

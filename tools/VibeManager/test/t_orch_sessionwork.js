@@ -18,6 +18,12 @@ const swF = path.join(sd, 'session_work.json'), metaF = path.join(sd, 'session_w
 const cl = (key, count, last) => Object.assign({ key, kind: key[0], what: '시험', count, area: key.slice(2) }, last === undefined ? {} : { last_edit: last });
 const work = async (clusters, seen) => { W(swF, { at: AT, days: 7, sessions_human: 1, clusters, areas: [] }); W(metaF, { seen, lastMs: 0 }); calls = 0; return sw.diagWork(o); };
 const V = 'S16|W|W|VERIFY';
+// 개선안 20261201162150_SELF: 영역 진단, 세션 작업 진단 지시문에 verify 작성 규칙(결과 형식 줄 앞)
+{ const VR = require(path.join(dir, 'orch-improve')).VERIFY_RULE;
+  const ap = sw.areaPrompt({ area: 'VERIFY', name: '시험', scan_cmd: 'x' }, 'in.json'), wp = sw.workPrompt('in.json');
+  chk('VERIFY_RULE 영역 진단 지시문에 포함(반영 전 N → 반영 뒤 기대 M)', ap.includes(`- ${VR}`) && ap.includes('반영 전 N → 반영 뒤 기대 M'));
+  chk('VERIFY_RULE 세션 작업 진단 지시문에 포함(반영 전 N → 반영 뒤 기대 M)', wp.includes(`- ${VR}`) && wp.includes('반영 전 N → 반영 뒤 기대 M'));
+  chk('VERIFY_RULE 은 결과 형식 줄 앞, 1회', [ap, wp].every(p => p.indexOf(VR) < p.indexOf('결과는 마지막에 JSON 블록') && p.split(VR).length === 2)); }
 (async () => {
   let r = await work([cl('W|VERIFY', 20, '2026-11-28 21:56:00')], { [V]: { rows: 140, at: AT } });
   chk('① rows 140 → 20, 진단 뒤 편집 = 새 항목(진단 1회)', r.ok === true && calls === 1, JSON.stringify(r));

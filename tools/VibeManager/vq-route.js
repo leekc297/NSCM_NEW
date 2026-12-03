@@ -3,12 +3,12 @@
 //   AI 에는 결과 파일 경로와 '남은 항목만' 지시를 붙인다. 분류 정본 = verify_query/kinds.csv(여기 LOOKS 는 python 을 띄울지 거르는 낱말)
 //   끄기 = harness.json orch.vqPrepare false
 'use strict';
-const fs = require('fs'); const path = require('path'); const cp = require('child_process');
+const fs = require('fs'); const path = require('path'); const cp = require('./proc-registry').cp('vq-route');
 const LOOKS = /쿼리|QUERY|\bSQL|회신|결과[^\n]{0,10}(보냅|보내)|VQ\||(ORA|PLS)-\d{5}|\d{2}번?\s*실행|경과 시간|-{25,}/i;
 const LIMIT_MS = 150000;
 
 function looks(text) { return LOOKS.test(String(text || '')); }
-function enabled(p) { try { const h = JSON.parse(fs.readFileSync(path.join(p.root, 'tools', 'Harness', 'harness.json'), 'utf8').replace(/^﻿/, '')); return !(h.orch && h.orch.vqPrepare === false); } catch { return true; } }
+function enabled(p) { try { const h = JSON.parse(fs.readFileSync(require('./vibe-ctx').harnessFileOf(p), 'utf8').replace(/^﻿/, '')); return !(h.orch && h.orch.vqPrepare === false); } catch { return true; } }
 function stamp(d = new Date()) { const z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}_${d.getMilliseconds()}`; }
 
 /** 종료 코드와 결과 파일 → { state: none|ok|part|fail, md, rel, note } */

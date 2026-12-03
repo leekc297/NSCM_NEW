@@ -10,7 +10,9 @@
 """
 import csv, hashlib, json, os, subprocess, sys
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Harness"))  # 2026-12-03 VMO 20261202234727_SELF_2: 프로젝트 루트 = tools/Harness/vibe_ctx.py(NSCM = 종전 tools/AsisLive/../.. 값)
+import vibe_ctx  # noqa: E402
+ROOT = vibe_ctx.project_root()
 P = lambda *a: os.path.join(ROOT, *a)
 PY = sys.executable
 for _s in (sys.stdout, sys.stderr):

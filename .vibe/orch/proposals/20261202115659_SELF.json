@@ -1,0 +1,122 @@
+{
+  "id": "20261202115659_SELF",
+  "at": "2026-12-02T11:56:59+09:00",
+  "ms": 1796180219453,
+  "source": "self",
+  "status": "applied",
+  "sig": "consumers.csv fact pack csv 를 읽는 도구 목록",
+  "title": "consumers.csv: Fact Pack CSV 를 읽는 도구 목록",
+  "evidence": "플랜 1.2절, tools/Harness, tools/E2E, tools/Docs, tools/VibeManager 에서 asisfacts 경로와 CSV 이름 참조",
+  "targets": [
+    "Doc/vm_multi_project/p0/consumers.csv (신규)"
+  ],
+  "before_after": "없음 → 열 = CSV 종류, 파일, 줄, 읽는 방식. CSV 이름 grep 과 asisfacts 경로 grep 두 방법으로 교차 확인",
+  "verify": "두 방법의 건수와 차이 행 기록",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T12:12:26+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T12:14:41+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0), 정의 정합 통과 · 백업 태그 20261202_self1212"
+    },
+    {
+      "at": "2026-12-02T12:14:47+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02 12:17:17",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261202121716_SELF"
+    },
+    {
+      "at": "2026-12-02T12:21:06+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T12:21:06+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤: consumers.csv 없음(ls: No such file or directory, 12:16:11) → 2,019행(CSV 이름 검색 1,417줄·222파일, asisfacts 경로 검색 997줄·288파일, 두 방법 공통 395줄·207파일, 이름만 1,022줄·15파일, 경로만 602줄·81파일). 원문 대조 불일치 0(2026-12-02 12:16:49) · 변경 5개 파일 · 대상 목록 밖 변경 2개: Doc/vm_multi_project/p0/_fp_tmp.txt, Doc/vm_multi_project/p0/consumers.csv",
+      "log": ".vibe\\logs\\2026-12-02T12-14-48_20261202115659SELF_claude_orch.log",
+      "sec": 143,
+      "costUsd": 0.9646878,
+      "files": [
+        "Doc/vm_multi_project/p0/_fp_tmp.txt",
+        "Doc/vm_multi_project/p0/_pb_gap_scan.py",
+        "Doc/vm_multi_project/p0/_pb_gap_scan2.py",
+        "Doc/vm_multi_project/p0/baseline.json",
+        "Doc/vm_multi_project/p0/consumers.csv"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_103955",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796181138440,
+  "autoFp": "ebaf6df4ae",
+  "applyStartMs": 1796181287834,
+  "verifyJudge": {
+    "at": "2026-12-02T12:17:17+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self1212",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796181666823,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u gen.py(저장소 밖 임시 스크립트) 실행 2026-12-02 12:16:27. 출력: scanned_files 958, rows 2019 {'경로만': 602, '이름만': 1022, '이름+경로': 395}, A_lines 1417 B_lines 997, A_files 222 B_files 288 both_files 207 A_only_files 15 B_only_files 81. 차이 행은 consumers.csv 찾은 방법 열 '이름만'·'경로만' 으로 기록함. check.py 12:16:49: rows 2019, line_text_mismatch 0, B_flag_without_asisfacts 0. Grep tools/Docs asisfacts 36건 8파일 = CSV 경로 행 36, 8파일"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p0/consumers.csv"
+    ],
+    "verify_result": "반영 전 → 반영 뒤: consumers.csv 없음(ls: No such file or directory, 12:16:11) → 2,019행(CSV 이름 검색 1,417줄·222파일, asisfacts 경로 검색 997줄·288파일, 두 방법 공통 395줄·207파일, 이름만 1,022줄·15파일, 경로만 602줄·81파일). 원문 대조 불일치 0(2026-12-02 12:16:49)",
+    "note": "열 = CSV 종류, 파일, 줄, 읽는 방식, 찾은 방법(교차 확인용), 원문(앞 160자). 범위 = tools/Harness, E2E, Docs, VibeManager 의 코드 확장자(.py .js .mjs .cjs .ts .ps1 .psm1 .cs .bat .cmd .sh .json), .bak·node_modules·__pycache__ 제외. dbmeta_*.csv 15종은 접두어로 묶음. 읽는 방식은 해당 줄과 앞뒤 5줄의 호출 모양 기준이고 '경로·이름 참조' 962행은 실제 읽는 위치 미확인. 첫 생성 때 자체 함수 read_csv 를 pandas 로 잘못 분류해 'read_csv 자체 함수' 로 고친 뒤 재생성함. 전체 시험(run_all.js)은 지시대로 실행 안 함. 걸린 시간 12:14:59~12:16:49, 가장 긴 단계 = 생성 스크립트 첫 실행",
+    "followups": [
+      {
+        "title": "consumers 가 읽는 화면 CSV 중 Fact Pack 계약(factpack_v1.json)에 없는 이름",
+        "evidence": "tools/Docs/make_docs.py:209-210 이 Doc/asisfacts/screens/<ID>/expressions.csv, popups.csv, validations.csv 를 읽음. factpack_v1.json kinds 68종(화면 445개 스캔)에 세 이름 없음",
+        "targets": [
+          "Doc/vm_multi_project/p0/factpack_v1.json",
+          "Doc/vm_multi_project/p0/consumers.csv"
+        ],
+        "before_after": "계약에 없는 이름 미기록 → consumers 코드가 참조하는 .csv 이름 전체를 뽑아 계약 68종과 대조한 '계약 밖 이름' 목록 추가",
+        "verify": "참조 이름 집합 - 계약 이름 집합 건수와 목록 기록",
+        "rollback": "추가 목록 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202115659_SELF"
+}

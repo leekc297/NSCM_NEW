@@ -1,0 +1,99 @@
+{
+  "id": "20261202115656_SELF",
+  "at": "2026-12-02T11:56:56+09:00",
+  "ms": 1796180216676,
+  "source": "self",
+  "status": "applied",
+  "sig": "pn 시작 전 git status 기준선 저장",
+  "title": "P0 시작 전 git status 기준선 저장",
+  "evidence": "요청 마무리 조건 'git status 에서 Doc/vm_multi_project/p0/ 밖의 변경이 이 BATCH JOB 때문에 생기지 않음'. 시작 시점에 .vibe/orch 아래 수정 파일이 이미 있음(gitStatus 첫 화면)",
+  "targets": [
+    "Doc/vm_multi_project/p0/_git_status_before.txt (신규)"
+  ],
+  "before_after": "없음 → 시작 시각과 git status --porcelain 전체 출력 저장",
+  "verify": "파일 줄 수 = 실행 시점 git status --porcelain 줄 수",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T12:01:03+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T12:01:08+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 11:53:58), 정의 정합 통과 · 백업 태그 20261202_self1201"
+    },
+    {
+      "at": "2026-12-02T12:01:13+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T12:04:02+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T12:04:02+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 12:01:35: 대상 파일 없음(0행), git status --porcelain | wc -l = 1145 → 반영 뒤 12:01:54: 파일 상태 목록 1145행(전체 1146행, 1행은 '# start 2026-12-02 12:01:50 ...'), 실행 시점 git status 1146행 중 이번에 만든 폴더 1행 제외 1145행, 서로 다른 행 0건 · 변경 1개 파일 · 대상 목록 밖 변경 1개: Doc/vm_multi_project/p0/_git_status_before.txt",
+      "log": ".vibe\\logs\\2026-12-02T12-01-15_20261202115656SELF_claude_orch.log",
+      "sec": 49,
+      "costUsd": 0.4629632,
+      "files": [
+        "Doc/vm_multi_project/p0/_git_status_before.txt"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_103955",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796180462500,
+  "autoFp": "ebaf6df4ae",
+  "applyStartMs": 1796180473298,
+  "verifyJudge": {
+    "at": "2026-12-02T12:02:06+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self1201",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796180642175,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u vmo_p0_gitstatus.py check 12:01:54 실행. file_total_lines 1146(시각 1행 + 상태 목록 1145행), now_porcelain_lines 1146 중 이번에 만든 '?? Doc/vm_multi_project/' 1행 제외 1145. only_in_file 0, only_now 0"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p0/_git_status_before.txt"
+    ],
+    "verify_result": "반영 전 12:01:35: 대상 파일 없음(0행), git status --porcelain | wc -l = 1145 → 반영 뒤 12:01:54: 파일 상태 목록 1145행(전체 1146행, 1행은 '# start 2026-12-02 12:01:50 ...'), 실행 시점 git status 1146행 중 이번에 만든 폴더 1행 제외 1145행, 서로 다른 행 0건",
+    "note": "시작 시각을 함께 저장하라는 before_after 에 따라 1행에 시각을 넣어 파일 전체 줄 수는 상태 목록보다 1행 많음. 새 폴더 Doc/vm_multi_project/ 가 추적 안 된 상태라 git status 에 1행이 더해짐. 둘 다 빼고 비교함. 검사 스크립트는 저장소 밖 %TEMP%/vmo_p0_gitstatus.py"
+  },
+  "snap": "prop_20261202115656_SELF"
+}

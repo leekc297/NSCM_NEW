@@ -1,0 +1,27 @@
+{
+  "file": "tools/Harness/rules/tobe_rule_registry.csv",
+  "mode": "rows",
+  "frame_layer": "PROJECT",
+  "frame": "Doc/vm_multi_project/p3/layers/tobe_rule_registry/frame.json",
+  "layers": {
+    "BASE": "Doc/vm_multi_project/p3/layers/tobe_rule_registry/rows_BASE.json",
+    "BASE-TPL": "Doc/vm_multi_project/p3/layers/tobe_rule_registry/rows_BASE-TPL.json",
+    "PACK": "Doc/vm_multi_project/p3/layers/tobe_rule_registry/rows_PACK.json",
+    "PROJECT": "Doc/vm_multi_project/p3/layers/tobe_rule_registry/rows_PROJECT.json"
+  },
+  "key": "rule_id",
+  "eol": "CRLF",
+  "bom": true,
+  "final_newline": true,
+  "encoding": "utf-8",
+  "sha256": "88f5de2a9c036b12ab162cb9d6c0cc9c824986fa02faf50ba23b6ef53b7960bb",
+  "bytes": 193080,
+  "proposal": "20261202204457_SELF_2",
+  "counts": {
+    "BASE": 33,
+    "BASE-TPL": 59,
+    "PACK": 26,
+    "PROJECT": 239
+  },
+  "unclassified": []
+}

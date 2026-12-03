@@ -7,10 +7,12 @@
 //         SAVE 류는 P_DATA IN CLOB(JSON) + P_USER_ID, WHEN OTHERS → ROLLBACK + RAISE_APPLICATION_ERROR(-20001, $$PLSQL_UNIT …), 분할 파라미터는 FN_SPLITSTRING
 //   산출: Doc/gen/<ID>/<ID>_PKG.sql  (As-is 원문은 각 프로시저 끝에 /* ASIS … */ 로 동봉 — 이식 후 삭제)
 const fs = require('fs'); const path = require('path');
+// 2026-12-03 VMO 20261202234729_SELF: harness.json 기본 경로 = vibe-ctx.harnessFile()(NSCM = 종전 tools/Harness/harness.json). 해석 실패 = 종전 경로
+const HARNESS_JSON = (() => { try { return require(path.join(__dirname, '..', 'VibeManager', 'vibe-ctx')).harnessFile(); } catch (_) { return path.join(__dirname, 'harness.json'); } })();
 const { readCsv } = require('../TobeFacts/src/util');
 const a = process.argv.slice(2); const opt = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
 const ID0 = (a.find(x => !x.startsWith('--') && a[a.indexOf(x) - 1] !== '--config') || '').toUpperCase(); if (!ID0) { console.error('화면ID'); process.exit(2); }
-const cfg = JSON.parse(fs.readFileSync(opt('--config', path.join(__dirname, 'harness.json')), 'utf8').replace(/^﻿/, ''));
+const cfg = JSON.parse(fs.readFileSync(opt('--config', HARNESS_JSON), 'utf8').replace(/^﻿/, ''));
 const R = cfg.rulesDir || path.join(__dirname, 'rules'); const rc = p => fs.existsSync(p) ? readCsv(p) : [];
 const mapScreen = rc(path.join(R, 'map_screen.csv')); const mA = mapScreen.find(r => r.asis_id.toUpperCase() === ID0), mT = mapScreen.find(r => r.tobe_id.toUpperCase() === ID0);
 const ID = mA ? mA.tobe_id.toUpperCase() : ID0, AID = mT ? mT.asis_id.toUpperCase() : ID0;

@@ -11,8 +11,8 @@
 | features/shipping/src/pages/shipment-request-electrode/components/ExcelUploadModal.tsx | component | 343 |
 | features/shipping/src/pages/shipment-request-electrode/components/modals/BodItemModal.tsx | component | 289 |
 | features/shipping/src/pages/shipment-request-electrode/components/modals/ShipmentRequestInsertModal.module.scss | component | 23 |
-| features/shipping/src/pages/shipment-request-electrode/components/modals/ShipmentRequestInsertModal.tsx | component | 490 |
-| features/shipping/src/pages/shipment-request-electrode/components/ShipmentRequestElectrodeDetailBar.tsx | component | 178 |
+| features/shipping/src/pages/shipment-request-electrode/components/modals/ShipmentRequestInsertModal.tsx | component | 512 |
+| features/shipping/src/pages/shipment-request-electrode/components/ShipmentRequestElectrodeDetailBar.tsx | component | 179 |
 | features/shipping/src/pages/shipment-request-electrode/components/ShipmentRequestElectrodeDetailGrid.tsx | component | 173 |
 | features/shipping/src/pages/shipment-request-electrode/components/ShipmentRequestElectrodeForm.module.scss | component | 29 |
 | features/shipping/src/pages/shipment-request-electrode/components/ShipmentRequestElectrodeForm.tsx | component | 450 |
@@ -22,7 +22,7 @@
 | features/shipping/src/pages/shipment-request-electrode/shipment-request-electrode.constants.ts | constants | 255 |
 | features/shipping/src/pages/shipment-request-electrode/shipment-request-electrode.types.ts | types | 87 |
 | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.module.scss | style | 25 |
-| features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | page | 937 |
+| features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | page | 986 |
 | features/shipping/src/pages/shipment-request-electrode/useShipmentRequestElectrodeStore.ts | store | 394 |
 | features/shipping/src/pages/shipment-request-electrode/utils/shipment-request-electrode.dynamicColumn.ts | util | 76 |
 | features/shipping/src/pages/shipment-request-electrode/utils/shipment-request-electrode.editLock.ts | util | 121 |
@@ -36,15 +36,15 @@
 | /SSP0022/{sheetName}/EXCEL/excel-upload | http | 1 | N | ExcelUploadModal.tsx:142 |
 | SSP0022/bodItemPopup//call-proc | hook | 1 | Y | BodItemModal.tsx:115 |
 | (useTabLookupQueries) | hook | 1 | Y | ShipmentRequestInsertModal.tsx:130 |
-| SSP0022/bodItemPopup/SEARCH/call-proc | callProc | 1 | Y | ShipmentRequestInsertModal.tsx:186 |
+| SSP0022/bodItemPopup/SEARCH/call-proc | callProc | 1 | Y | ShipmentRequestInsertModal.tsx:185 |
 | (useTabComboQueries) | hook | 4 | Y | ShipmentRequestElectrodeForm.tsx:70 ShipmentRequestElectrodeForm.tsx:94 ShipmentRequestElectrodeForm.tsx:98 ShipmentRequestElectrodeForm.tsx:102 |
 | /SSP0022/main/USER_CHECK/call-proc | http | 1 | Y | ShipmentRequestElectrode.tsx:92 |
-| SSP0022/main//call-proc | hook | 1 | Y | ShipmentRequestElectrode.tsx:189 |
-| SSP0022/requestDetail//call-proc | hook | 1 | Y | ShipmentRequestElectrode.tsx:196 |
-| SSP0022/stockDetail//call-proc | hook | 1 | Y | ShipmentRequestElectrode.tsx:206 |
-| SSP0022/spreadTitle//call-proc | hook | 1 | Y | ShipmentRequestElectrode.tsx:218 |
-| SSP0022/requestDetailExcel//call-proc | hook | 1 | Y | ShipmentRequestElectrode.tsx:268 |
-| /SSP0022/main/EXCEL/call-proc | http | 1 | Y | ShipmentRequestElectrode.tsx:614 |
+| SSP0022/main//call-proc | hook | 1 | Y | ShipmentRequestElectrode.tsx:193 |
+| SSP0022/requestDetail//call-proc | hook | 1 | Y | ShipmentRequestElectrode.tsx:200 |
+| SSP0022/stockDetail//call-proc | hook | 1 | Y | ShipmentRequestElectrode.tsx:210 |
+| SSP0022/spreadTitle//call-proc | hook | 1 | Y | ShipmentRequestElectrode.tsx:222 |
+| SSP0022/requestDetailExcel//call-proc | hook | 1 | Y | ShipmentRequestElectrode.tsx:277 |
+| /SSP0022/main/EXCEL/call-proc | http | 1 | Y | ShipmentRequestElectrode.tsx:662 |
 | /admin/menu/SSP0022/search-conditions | http | 1 | Y | useShipmentRequestElectrodeStore.ts:154 |
 | /admin/menu/SSP0022/column | http | 1 | Y | useShipmentRequestElectrodeStore.ts:358 |
 | /admin/menu/SSP0022/measure | http | 1 | Y | useShipmentRequestElectrodeStore.ts:374 |
@@ -72,18 +72,18 @@
 | InputField | onKeyDown | <arrow> handleSearch | jsx | features/shipping/src/pages/shipment-request-electrode/components/modals/BodItemModal.tsx | 231 |
 | Button | onClick | modalClose | jsx | features/shipping/src/pages/shipment-request-electrode/components/modals/BodItemModal.tsx | 274 |
 | Button | onClick | handleOk | jsx | features/shipping/src/pages/shipment-request-electrode/components/modals/BodItemModal.tsx | 281 |
-| g | cellEditEnded | onEdit | addHandler | features/shipping/src/pages/shipment-request-electrode/components/modals/ShipmentRequestInsertModal.tsx | 301 |
-| Button | onClick | <arrow> handleSave | jsx | features/shipping/src/pages/shipment-request-electrode/components/modals/ShipmentRequestInsertModal.tsx | 461 |
-| Button | onClick | modalClose | jsx | features/shipping/src/pages/shipment-request-electrode/components/modals/ShipmentRequestInsertModal.tsx | 468 |
+| g | cellEditEnded | onEdit | addHandler | features/shipping/src/pages/shipment-request-electrode/components/modals/ShipmentRequestInsertModal.tsx | 303 |
+| Button | onClick | <arrow> handleSave | jsx | features/shipping/src/pages/shipment-request-electrode/components/modals/ShipmentRequestInsertModal.tsx | 483 |
+| Button | onClick | modalClose | jsx | features/shipping/src/pages/shipment-request-electrode/components/modals/ShipmentRequestInsertModal.tsx | 490 |
 | PeriodRangePicker | onChange | <arrow> setSearchParams | jsx | features/shipping/src/pages/shipment-request-electrode/components/ShipmentRequestElectrodeDetailBar.tsx | 62 |
 | InputField | onChange | <arrow> setSearchParams | jsx | features/shipping/src/pages/shipment-request-electrode/components/ShipmentRequestElectrodeDetailBar.tsx | 91 |
 | Button | onClick | onItemSearch2 | jsx | features/shipping/src/pages/shipment-request-electrode/components/ShipmentRequestElectrodeDetailBar.tsx | 81 |
 | InputField | onChange | <arrow> setSearchParams | jsx | features/shipping/src/pages/shipment-request-electrode/components/ShipmentRequestElectrodeDetailBar.tsx | 123 |
 | Button | onClick | onModelSearch2 | jsx | features/shipping/src/pages/shipment-request-electrode/components/ShipmentRequestElectrodeDetailBar.tsx | 113 |
-| InputField | onChange | <arrow> setSearchParams | jsx | features/shipping/src/pages/shipment-request-electrode/components/ShipmentRequestElectrodeDetailBar.tsx | 150 |
-| Button | onClick | onRequestorSearch | jsx | features/shipping/src/pages/shipment-request-electrode/components/ShipmentRequestElectrodeDetailBar.tsx | 146 |
-| InputField | onChange | <arrow> setSearchParams | jsx | features/shipping/src/pages/shipment-request-electrode/components/ShipmentRequestElectrodeDetailBar.tsx | 166 |
-| Button | onClick | onDetailSearch | jsx | features/shipping/src/pages/shipment-request-electrode/components/ShipmentRequestElectrodeDetailBar.tsx | 172 |
+| InputField | onChange | <arrow> setSearchParams | jsx | features/shipping/src/pages/shipment-request-electrode/components/ShipmentRequestElectrodeDetailBar.tsx | 151 |
+| Button | onClick | onRequestorSearch | jsx | features/shipping/src/pages/shipment-request-electrode/components/ShipmentRequestElectrodeDetailBar.tsx | 147 |
+| InputField | onChange | <arrow> setSearchParams | jsx | features/shipping/src/pages/shipment-request-electrode/components/ShipmentRequestElectrodeDetailBar.tsx | 167 |
+| Button | onClick | onDetailSearch | jsx | features/shipping/src/pages/shipment-request-electrode/components/ShipmentRequestElectrodeDetailBar.tsx | 173 |
 | g | beginningEdit | beginningEdit | addHandler | features/shipping/src/pages/shipment-request-electrode/components/ShipmentRequestElectrodeDetailGrid.tsx | 123 |
 | g | pastingCell | beginningEdit | addHandler | features/shipping/src/pages/shipment-request-electrode/components/ShipmentRequestElectrodeDetailGrid.tsx | 124 |
 | g | formatItem | paint | addHandler | features/shipping/src/pages/shipment-request-electrode/components/ShipmentRequestElectrodeDetailGrid.tsx | 125 |
@@ -117,25 +117,25 @@
 | g.hostElement | dblclick | dblclickHandler | addEventListener | features/shipping/src/pages/shipment-request-electrode/components/ShipmentRequestElectrodeMainGrid.tsx | 478 |
 | DataGrid | gotFocus | onFocus | jsx | features/shipping/src/pages/shipment-request-electrode/components/ShipmentRequestElectrodeMainGrid.tsx | 515 |
 | DataGrid | gotFocus | onFocus | jsx | features/shipping/src/pages/shipment-request-electrode/components/ShipmentRequestElectrodeStockGrid.tsx | 40 |
-| ShipmentRequestElectrodeForm | onSearch | handleSearch | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 698 |
-| ShipmentRequestElectrodeForm | onItemSearch | <arrow> setOpenItem | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 699 |
-| ShipmentRequestElectrodeForm | onModelSearch | <arrow> setOpenModel | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 700 |
-| Checkbox | onChange | <arrow> setSearchParams | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 721 |
-| ShipmentRequestElectrodeMainGrid | onFocus | <arrow> setActiveGrid | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 743 |
-| ShipmentRequestElectrodeMainGrid | onCellDoubleClick | handleMainCellDoubleClick | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 744 |
-| ShipmentRequestElectrodeDetailBar | onDetailSearch | handleDetailSearch | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 756 |
-| ShipmentRequestElectrodeDetailBar | onItemSearch2 | <arrow> setOpenDetailItem | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 757 |
-| ShipmentRequestElectrodeDetailBar | onModelSearch2 | <arrow> setOpenDetailModel | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 758 |
-| ShipmentRequestElectrodeDetailBar | onRequestorSearch | <arrow> setOpenRequestor | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 759 |
-| TabWrapper | onTabClick | <arrow> setActiveDetailTab | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 764 |
-| ShipmentRequestElectrodeStockGrid | onFocus | <arrow> setActiveGrid | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 774 |
-| ShipmentRequestElectrodeDetailGrid | onFocus | <arrow> setActiveGrid | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 786 |
-| ShipmentRequestElectrodeDetailGrid | onItemCellDoubleClick | handleItemCellDoubleClick | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 787 |
-| MeasureSelectModal | onApply | <arrow> applyVisibleMeasures,setOpenMeasure | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 877 |
-| ExcelUploadModal | onSave | handleExcelUploadSave | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 892 |
-| ExcelUploadModal | onUploaded | <arrow> setActiveDetailTab,setFilters,refetchMain,setDetailFilters,refetchRequestDetail | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 893 |
-| ShipmentRequestInsertModal | onSaved | <arrow> setOpenRequestInsert,setFilters,refetchMain | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 915 |
-| BodItemModal | onSelect | handleBodItemSelected | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 932 |
+| ShipmentRequestElectrodeForm | onSearch | handleSearch | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 747 |
+| ShipmentRequestElectrodeForm | onItemSearch | <arrow> setOpenItem | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 748 |
+| ShipmentRequestElectrodeForm | onModelSearch | <arrow> setOpenModel | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 749 |
+| Checkbox | onChange | <arrow> setSearchParams | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 770 |
+| ShipmentRequestElectrodeMainGrid | onFocus | <arrow> setActiveGrid | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 792 |
+| ShipmentRequestElectrodeMainGrid | onCellDoubleClick | handleMainCellDoubleClick | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 793 |
+| ShipmentRequestElectrodeDetailBar | onDetailSearch | handleDetailSearch | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 805 |
+| ShipmentRequestElectrodeDetailBar | onItemSearch2 | <arrow> setOpenDetailItem | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 806 |
+| ShipmentRequestElectrodeDetailBar | onModelSearch2 | <arrow> setOpenDetailModel | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 807 |
+| ShipmentRequestElectrodeDetailBar | onRequestorSearch | <arrow> setOpenRequestor | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 808 |
+| TabWrapper | onTabClick | <arrow> setActiveDetailTab | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 813 |
+| ShipmentRequestElectrodeStockGrid | onFocus | <arrow> setActiveGrid | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 823 |
+| ShipmentRequestElectrodeDetailGrid | onFocus | <arrow> setActiveGrid | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 835 |
+| ShipmentRequestElectrodeDetailGrid | onItemCellDoubleClick | handleItemCellDoubleClick | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 836 |
+| MeasureSelectModal | onApply | <arrow> applyVisibleMeasures,setOpenMeasure | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 926 |
+| ExcelUploadModal | onSave | handleExcelUploadSave | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 941 |
+| ExcelUploadModal | onUploaded | <arrow> setActiveDetailTab,setFilters,refetchMain,setDetailFilters,refetchRequestDetail | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 942 |
+| ShipmentRequestInsertModal | onSaved | <arrow> setOpenRequestInsert,setFilters,refetchMain | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 964 |
+| BodItemModal | onSelect | handleBodItemSelected | jsx | features/shipping/src/pages/shipment-request-electrode/ShipmentRequestElectrode.tsx | 981 |
 | g | formatItem | fmt | addHandler | features/shipping/src/pages/shipment-request-electrode/utils/shipment-request-electrode.footerSum.ts | 69 |
 
 ## 5. 컴포넌트 사용 집계
@@ -188,7 +188,7 @@
 | resultColumns | MESSAGE_TEXT | Check | 240 | true |  |  | meta-shape | features/shipping/src/pages/shipment-request-electrode/components/ExcelUploadModal.tsx | 93 |
 | resultColumns | `ATTRIBUTE${i + 1}` | label | 110 | true |  |  | meta-map | features/shipping/src/pages/shipment-request-electrode/components/ExcelUploadModal.tsx | 102 |
 | column | colNm | colLblNm | colWth | true |  |  | meta-map | features/shipping/src/pages/shipment-request-electrode/components/modals/BodItemModal.tsx | 58 |
-| col | colNm | colLblNm | width | true |  |  | meta-map | features/shipping/src/pages/shipment-request-electrode/components/modals/ShipmentRequestInsertModal.tsx | 76 |
+| col | colNm | colLblNm | width | true |  |  | meta-map | features/shipping/src/pages/shipment-request-electrode/components/modals/ShipmentRequestInsertModal.tsx | 75 |
 | buildDynamicColumns | m.binding | m.kind === 'D' ? m.leaf \|\| 'SUM' : 'SUM' | 90 | true |  |  | object | features/shipping/src/pages/shipment-request-electrode/utils/shipment-request-electrode.spreadHeader.ts | 117 |
 
 ## 7. 메시지 코드

@@ -13,7 +13,8 @@ const cp = require('node:child_process');
 function stamp() { const d = new Date(); const t = n => String(n).padStart(2, '0'); return `${d.getFullYear()}${t(d.getMonth() + 1)}${t(d.getDate())}_${t(d.getHours())}${t(d.getMinutes())}${t(d.getSeconds())}`; }
 
 function keepRuns() {
-  try { const j = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'Harness', 'harness.json'), 'utf8').replace(/^﻿/, '')); const n = Number(j.recordKeepRuns); return Number.isFinite(n) && n >= 1 ? Math.floor(n) : 5; } catch { return 5; }
+  // 2026-12-03 VMO 20261202234726_SELF: harness.json = vibe-ctx.js loadHarness(NSCM = 종전 tools/Harness/harness.json 과 같은 파일) · 모듈 읽기 실패면 종전 경로
+  try { let j; try { j = require(path.join(__dirname, '..', 'VibeManager', 'vibe-ctx.js')).loadHarness(); } catch { j = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'Harness', 'harness.json'), 'utf8').replace(/^﻿/, '')); } const n = Number(j.recordKeepRuns); return Number.isFinite(n) && n >= 1 ? Math.floor(n) : 5; } catch { return 5; }
 }
 
 function moveFile(f, to) {

@@ -27,7 +27,10 @@
 import datetime as dt, decimal, json, os, re, sys, threading, time
 
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-ROOT = os.path.abspath(os.path.join(HERE, "..", "..")); sys.path.insert(0, os.path.join(ROOT, "tools", "DbConn"))
+sys.path.append(os.path.join(HERE, "..", "Harness"))  # 2026-12-03 VMO 20261202234727_SELF_2: 프로젝트 루트 = tools/Harness/vibe_ctx.py(NSCM = 종전 tools/AsisLive/../.. 값)
+import vibe_ctx  # noqa: E402
+ROOT = vibe_ctx.project_root()
+sys.path.insert(0, os.path.join(ROOT, "tools", "DbConn"))
 import asis_live_run as R
 import asis_live_fill as F
 import asis_live_scen_run as SR

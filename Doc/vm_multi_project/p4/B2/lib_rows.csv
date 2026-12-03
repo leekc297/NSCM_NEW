@@ -1,0 +1,61 @@
+﻿순번,파일,항목,근거 원문,반영 표시,처리
+58,tools/E2E/lib/asisdelete.selftest.js,L001,"nscm-fe·be 1줄(첫 4줄), 화면 ID 3줄(첫 10줄)",반영,"FE 경로 해석기 반영 / 화면 ID 줄 그대로 둠(주석, 이력 문구, 시험 표본, 실제 자료 대조라 screen_id 정규식 자리 없음)"
+59,tools/E2E/lib/btnmodal.selftest.js,L003,nscm-fe·be 1줄(첫 3줄),반영,FE 경로 해석기 반영
+60,tools/E2E/lib/btnpopup.selftest.js,L005,nscm-fe·be 1줄(첫 3줄),반영,FE 경로 해석기 반영
+61,tools/E2E/lib/cellclear.selftest.js,L008,nscm-fe·be 1줄(첫 3줄),반영,FE 경로 해석기 반영
+62,tools/E2E/lib/celledit.selftest.js,L010,nscm-fe·be 1줄(첫 3줄),반영,FE 경로 해석기 반영
+63,tools/E2E/lib/celledit.ts,L011,화면 ID 1줄(첫 7줄),반영,"화면 ID 줄 그대로 둠(주석, 이력 문구, 시험 표본, 실제 자료 대조라 screen_id 정규식 자리 없음)"
+64,tools/E2E/lib/cellfill.selftest.js,L012,nscm-fe·be 1줄(첫 3줄),반영,FE 경로 해석기 반영
+65,tools/E2E/lib/colsetting.selftest.js,L014,nscm-fe·be 1줄(첫 3줄),반영,FE 경로 해석기 반영
+66,tools/E2E/lib/condcol.selftest.js,L016,"nscm-fe·be 1줄(첫 3줄), 화면 ID 3줄(첫 1줄)",반영,"FE 경로 해석기 반영 / 화면 ID 줄 그대로 둠(주석, 이력 문구, 시험 표본, 실제 자료 대조라 screen_id 정규식 자리 없음)"
+67,tools/E2E/lib/condcol.ts,L017,"DB 이름 1줄(첫 23줄), 화면 ID 4줄(첫 1줄)",반영,"화면 ID 줄 그대로 둠(주석, 이력 문구, 시험 표본, 실제 자료 대조라 screen_id 정규식 자리 없음) / DB 이름 줄 그대로 둠(SCM_MGR 스키마 정규식, 시험 표본, 주석. 해석기에 DB 계정 함수 없음)"
+68,tools/E2E/lib/condeval.selftest.js,L018,"nscm-fe·be 1줄(첫 3줄), 화면 ID 8줄(첫 7줄)",반영,"FE 경로 해석기 반영 / 화면 ID 줄 그대로 둠(주석, 이력 문구, 시험 표본, 실제 자료 대조라 screen_id 정규식 자리 없음)"
+69,tools/E2E/lib/condmemo.selftest.js,L020,"nscm-fe·be 1줄(첫 4줄), 화면 ID 14줄(첫 7줄)",반영,"FE 경로 해석기 반영 / 화면 ID 줄 그대로 둠(주석, 이력 문구, 시험 표본, 실제 자료 대조라 screen_id 정규식 자리 없음)"
+70,tools/E2E/lib/condmemo.ts,L021,화면 ID 1줄(첫 1줄),반영,"화면 ID 줄 그대로 둠(주석, 이력 문구, 시험 표본, 실제 자료 대조라 screen_id 정규식 자리 없음)"
+71,tools/E2E/lib/condplan.selftest.js,L022,"nscm-fe·be 1줄(첫 4줄), 화면 ID 10줄(첫 8줄)",반영,"FE 경로 해석기 반영 / 화면 ID 줄 그대로 둠(주석, 이력 문구, 시험 표본, 실제 자료 대조라 screen_id 정규식 자리 없음)"
+72,tools/E2E/lib/condplan.ts,L023,화면 ID 2줄(첫 2줄),반영,"화면 ID 줄 그대로 둠(주석, 이력 문구, 시험 표본, 실제 자료 대조라 screen_id 정규식 자리 없음)"
+73,tools/E2E/lib/disp2.selftest.js,L025,"nscm-fe·be 1줄(첫 3줄), 화면 ID 2줄(첫 16줄)",반영,"FE 경로 해석기 반영 / 화면 ID 줄 그대로 둠(주석, 이력 문구, 시험 표본, 실제 자료 대조라 screen_id 정규식 자리 없음)"
+74,tools/E2E/lib/disp2.ts,L026,화면 ID 4줄(첫 22줄),반영,"화면 ID 줄 그대로 둠(주석, 이력 문구, 시험 표본, 실제 자료 대조라 screen_id 정규식 자리 없음)"
+75,tools/E2E/lib/docui.selftest.js,L027,nscm-fe·be 1줄(첫 3줄),반영,FE 경로 해석기 반영
+76,tools/E2E/lib/dynperiod.selftest.js,L029,nscm-fe·be 1줄(첫 3줄),반영,FE 경로 해석기 반영
+77,tools/E2E/lib/dynperiod.ts,L030,화면 ID 2줄(첫 26줄),반영,"화면 ID 줄 그대로 둠(주석, 이력 문구, 시험 표본, 실제 자료 대조라 screen_id 정규식 자리 없음)"
+78,tools/E2E/lib/excelcheck.ts,L032,"DB 이름 1줄(첫 36줄), 화면 ID 2줄(첫 28줄)",반영,"화면 ID 줄 그대로 둠(주석, 이력 문구, 시험 표본, 실제 자료 대조라 screen_id 정규식 자리 없음) / DB 이름 줄 그대로 둠(SCM_MGR 스키마 정규식, 시험 표본, 주석. 해석기에 DB 계정 함수 없음)"
+79,tools/E2E/lib/exceldl.selftest.js,L033,nscm-fe·be 1줄(첫 3줄),반영,FE 경로 해석기 반영
+80,tools/E2E/lib/extrabtn.selftest.js,L035,nscm-fe·be 1줄(첫 3줄),반영,FE 경로 해석기 반영
+81,tools/E2E/lib/filterkeep.selftest.js,L037,nscm-fe·be 1줄(첫 3줄),반영,FE 경로 해석기 반영
+82,tools/E2E/lib/filterkeep.ts,L038,화면 ID 1줄(첫 9줄),반영,"화면 ID 줄 그대로 둠(주석, 이력 문구, 시험 표본, 실제 자료 대조라 screen_id 정규식 자리 없음)"
+83,tools/E2E/lib/griddisp.selftest.js,L040,nscm-fe·be 1줄(첫 3줄),반영,FE 경로 해석기 반영
+84,tools/E2E/lib/inputcheck.selftest.js,L042,nscm-fe·be 1줄(첫 3줄),반영,FE 경로 해석기 반영
+85,tools/E2E/lib/insertrowconds.selftest.js,L046,"nscm-fe·be 1줄(첫 3줄), 화면 ID 3줄(첫 15줄)",반영,"FE 경로 해석기 반영 / 화면 ID 줄 그대로 둠(주석, 이력 문구, 시험 표본, 실제 자료 대조라 screen_id 정규식 자리 없음)"
+86,tools/E2E/lib/labeltrans.ts,L048,화면 ID 2줄(첫 1줄),반영,"화면 ID 줄 그대로 둠(주석, 이력 문구, 시험 표본, 실제 자료 대조라 screen_id 정규식 자리 없음)"
+87,tools/E2E/lib/langlock.selftest.js,L050,nscm-fe·be 1줄(첫 4줄),반영,FE 경로 해석기 반영
+88,tools/E2E/lib/layout2.selftest.js,L052,nscm-fe·be 1줄(첫 3줄),반영,FE 경로 해석기 반영
+89,tools/E2E/lib/layout2.ts,L053,화면 ID 3줄(첫 5줄),반영,"화면 ID 줄 그대로 둠(주석, 이력 문구, 시험 표본, 실제 자료 대조라 screen_id 정규식 자리 없음)"
+90,tools/E2E/lib/lookupguard.selftest.js,L054,nscm-fe·be 1줄(첫 3줄),반영,FE 경로 해석기 반영
+91,tools/E2E/lib/lookupguard.ts,L055,화면 ID 1줄(첫 1줄),반영,"화면 ID 줄 그대로 둠(주석, 이력 문구, 시험 표본, 실제 자료 대조라 screen_id 정규식 자리 없음)"
+92,tools/E2E/lib/mergecheck.ts,L059,화면 ID 2줄(첫 36줄),반영,"화면 ID 줄 그대로 둠(주석, 이력 문구, 시험 표본, 실제 자료 대조라 screen_id 정규식 자리 없음)"
+93,tools/E2E/lib/multisel.selftest.js,L060,nscm-fe·be 1줄(첫 3줄),반영,FE 경로 해석기 반영
+94,tools/E2E/lib/newrow.selftest.js,L063,nscm-fe·be 1줄(첫 3줄),반영,FE 경로 해석기 반영
+95,tools/E2E/lib/newrow.ts,L064,화면 ID 7줄(첫 14줄),반영,"화면 ID 줄 그대로 둠(주석, 이력 문구, 시험 표본, 실제 자료 대조라 screen_id 정규식 자리 없음)"
+96,tools/E2E/lib/nscm.required.selftest.js,L065,"nscm-fe·be 1줄(첫 3줄), 화면 ID 1줄(첫 11줄)",반영,"FE 경로 해석기 반영 / 화면 ID 줄 그대로 둠(주석, 이력 문구, 시험 표본, 실제 자료 대조라 screen_id 정규식 자리 없음)"
+97,tools/E2E/lib/numguard.selftest.js,L067,nscm-fe·be 1줄(첫 3줄),반영,FE 경로 해석기 반영
+98,tools/E2E/lib/numguard.ts,L068,화면 ID 1줄(첫 1줄),반영,"화면 ID 줄 그대로 둠(주석, 이력 문구, 시험 표본, 실제 자료 대조라 screen_id 정규식 자리 없음)"
+99,tools/E2E/lib/pagereg.selftest.js,L069,"nscm-fe·be 1줄(첫 4줄), 화면 ID 1줄(첫 53줄)",반영,"FE 경로 해석기 반영 / 화면 ID 줄 그대로 둠(주석, 이력 문구, 시험 표본, 실제 자료 대조라 screen_id 정규식 자리 없음)"
+100,tools/E2E/lib/periodasis.selftest.js,L071,nscm-fe·be 1줄(첫 3줄),반영,FE 경로 해석기 반영
+101,tools/E2E/lib/popk3.selftest.js,L073,nscm-fe·be 1줄(첫 3줄),반영,FE 경로 해석기 반영
+102,tools/E2E/lib/popk3.ts,L074,화면 ID 1줄(첫 1줄),반영,"화면 ID 줄 그대로 둠(주석, 이력 문구, 시험 표본, 실제 자료 대조라 screen_id 정규식 자리 없음)"
+103,tools/E2E/lib/rowlink.selftest.js,L080,"nscm-fe·be 1줄(첫 4줄), 화면 ID 1줄(첫 11줄)",반영,"FE 경로 해석기 반영 / 화면 ID 줄 그대로 둠(주석, 이력 문구, 시험 표본, 실제 자료 대조라 screen_id 정규식 자리 없음)"
+104,tools/E2E/lib/rowstate.selftest.js,L084,nscm-fe·be 1줄(첫 3줄),반영,FE 경로 해석기 반영
+105,tools/E2E/lib/rowstate.ts,L085,화면 ID 5줄(첫 25줄),반영,"화면 ID 줄 그대로 둠(주석, 이력 문구, 시험 표본, 실제 자료 대조라 screen_id 정규식 자리 없음)"
+106,tools/E2E/lib/savecheck.selftest.js,L086,"nscm-fe·be 1줄(첫 4줄), DB 이름 1줄(첫 22줄)",반영,"FE 경로 해석기 반영 / DB 이름 줄 그대로 둠(SCM_MGR 스키마 정규식, 시험 표본, 주석. 해석기에 DB 계정 함수 없음)"
+107,tools/E2E/lib/savecheck.ts,L087,화면 ID 4줄(첫 23줄),반영,"화면 ID 줄 그대로 둠(주석, 이력 문구, 시험 표본, 실제 자료 대조라 screen_id 정규식 자리 없음)"
+108,tools/E2E/lib/saveerr.ts,L089,화면 ID 2줄(첫 1줄),반영,"화면 ID 줄 그대로 둠(주석, 이력 문구, 시험 표본, 실제 자료 대조라 screen_id 정규식 자리 없음)"
+109,tools/E2E/lib/savehist.selftest.js,L090,nscm-fe·be 1줄(첫 3줄),반영,FE 경로 해석기 반영
+110,tools/E2E/lib/savepath.selftest.js,L091,nscm-fe·be 1줄(첫 3줄),반영,FE 경로 해석기 반영
+111,tools/E2E/lib/scenario.selftest.js,L094,nscm-fe·be 1줄(첫 3줄),반영,FE 경로 해석기 반영
+112,tools/E2E/lib/shellcheck.selftest.js,L099,"nscm-fe·be 1줄(첫 3줄), 화면 ID 1줄(첫 10줄)",반영,"FE 경로 해석기 반영 / 화면 ID 줄 그대로 둠(주석, 이력 문구, 시험 표본, 실제 자료 대조라 screen_id 정규식 자리 없음)"
+113,tools/E2E/lib/shellcheck.ts,L100,화면 ID 2줄(첫 26줄),반영,"화면 ID 줄 그대로 둠(주석, 이력 문구, 시험 표본, 실제 자료 대조라 screen_id 정규식 자리 없음)"
+114,tools/E2E/lib/snap.selftest.js,L102,"nscm-fe·be 1줄(첫 3줄), 화면 ID 3줄(첫 19줄)",반영,"FE 경로 해석기 반영 / 화면 ID 줄 그대로 둠(주석, 이력 문구, 시험 표본, 실제 자료 대조라 screen_id 정규식 자리 없음)"
+115,tools/E2E/lib/sumcheck.selftest.js,L104,nscm-fe·be 1줄(첫 3줄),반영,FE 경로 해석기 반영
+116,tools/E2E/lib/viewcheck.selftest.js,L106,nscm-fe·be 1줄(첫 3줄),반영,FE 경로 해석기 반영
+117,tools/E2E/lib/viewcheck.ts,L107,화면 ID 4줄(첫 8줄),반영,"화면 ID 줄 그대로 둠(주석, 이력 문구, 시험 표본, 실제 자료 대조라 screen_id 정규식 자리 없음)"

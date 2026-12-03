@@ -1,0 +1,29 @@
+{
+  "id": "20261203_041816_R12_ALL_2",
+  "at": "2026-12-03T04:18:16+09:00",
+  "ms": 1796239096694,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S5 실행 오류: orch-selfcheck.worklistCycle 오류 1회(새 서명)",
+  "screen": "",
+  "sig": "R12|S5|orch-selfcheck.worklistCycle | require(...).harnessFileOf is not a function",
+  "count": 1,
+  "repeat": null,
+  "detail": "require(...).harnessFileOf is not a function · at cfg (c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1\\orch-worklist.js:44:59) < at Object.tick (c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1\\orch-worklist.js:222:13) · 마지막 2026-12-03T04:04:06+09:00",
+  "evidence": {
+    "check": "S5",
+    "key": "S5|orch-selfcheck.worklistCycle | require(...).harnessFileOf is not a function",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-03T04:26:16+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S5 항목에서 사라짐",
+      "grade": "A"
+    }
+  ]
+}

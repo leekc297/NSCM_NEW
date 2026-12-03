@@ -1,0 +1,67 @@
+[
+ {
+  "menu": "SSP0046",
+  "sheet": "titleSet",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/titleSet/SEARCH/call-proc",
+  "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
+  "status": 200,
+  "rows": 0,
+  "dur": 203,
+  "at": "2026-12-02T05:45:18.299Z",
+  "user": "bindy122678",
+  "test": "텍스트 부분 삭제·Insert 행 Div 변경(E6·D1)"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "titleSet",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/titleSet/SEARCH/call-proc",
+  "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
+  "status": 200,
+  "rows": 0,
+  "dur": 219,
+  "at": "2026-12-02T05:45:18.342Z",
+  "user": "bindy122678",
+  "test": "텍스트 부분 삭제·Insert 행 Div 변경(E6·D1)"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "titleSet",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/titleSet/SEARCH/call-proc",
+  "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"81\"}",
+  "status": 200,
+  "rows": 16,
+  "dur": 113,
+  "at": "2026-12-02T05:45:23.053Z",
+  "user": "bindy122678",
+  "test": "텍스트 부분 삭제·Insert 행 Div 변경(E6·D1)"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "spreadTitle",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/spreadTitle/SEARCH/call-proc",
+  "postData": "{\"startYyyymmdd\":\"20261202\",\"endYyyymmdd\":\"20270126\",\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\"}",
+  "status": 200,
+  "rows": 84,
+  "dur": 114,
+  "at": "2026-12-02T05:45:23.060Z",
+  "user": "bindy122678",
+  "test": "텍스트 부분 삭제·Insert 행 Div 변경(E6·D1)"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "Pack Biz",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/Pack%20Biz/SEARCH/call-proc",
+  "postData": "{\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\",\"teamId\":\"ALL\",\"customer\":\"ALL\",\"scmSiteId\":\"ALL\",\"plantSiteId\":\"ALL\",\"projectCode\":\"\",\"itemId\":\"\",\"fromYyyymmdd\":\"20261202\",\"toYyyymmdd\":\"20270126\"}",
+  "status": 200,
+  "rows": 464,
+  "dur": 4194,
+  "at": "2026-12-02T05:45:27.145Z",
+  "user": "bindy122678",
+  "test": "텍스트 부분 삭제·Insert 행 Div 변경(E6·D1)"
+ }
+]

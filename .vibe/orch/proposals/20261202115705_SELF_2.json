@@ -1,0 +1,99 @@
+{
+  "id": "20261202115705_SELF_2",
+  "at": "2026-12-02T11:57:05+09:00",
+  "ms": 1796180225811,
+  "source": "self",
+  "status": "applied",
+  "sig": "결과 파일 자체 검증과 문장 규칙 검사",
+  "title": "결과 파일 자체 검증과 문장 규칙 검사",
+  "evidence": "요청 A-13 8번, 12번. tools/Docs/doc_style.py",
+  "targets": [
+    "Doc/vm_multi_project/p0/_selfcheck.txt (신규)"
+  ],
+  "before_after": "없음 → 7종 존재, JSON 파싱, CSV 열 수 일정, md 문장 규칙 검사 출력",
+  "verify": "검사 출력 저장, 오류 0",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T12:57:24+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T12:57:30+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:56:16), 정의 정합 통과 · 백업 태그 20261202_self1257"
+    },
+    {
+      "at": "2026-12-02T12:57:35+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T13:01:21+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T13:01:21+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전: _selfcheck.txt 없음(Glob 0건, 12:58). 반영 뒤: _selfcheck.txt 저장, 구조 오류 0건, 문장 규칙 위반 0건(P0_REPORT.md 문장 64, asset_class_summary.md 18, pb_gap.md 99, samwon_tool_review.md 109, 모두 위반 0), _selfcheck.txt 문장 41 위반 0. 2026-12-02 12:58~12:59 · 변경 1개 파일 · 대상 목록 밖 변경 1개: Doc/vm_multi_project/p0/_selfcheck.txt",
+      "log": ".vibe\\logs\\2026-12-02T12-57-36_20261202115705SELF2_claude_orch.log",
+      "sec": 113,
+      "costUsd": 1.0349118,
+      "files": [
+        "Doc/vm_multi_project/p0/_selfcheck.txt"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_103955",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796183843601,
+  "autoFp": "ebaf6df4ae",
+  "applyStartMs": 1796183855060,
+  "verifyJudge": {
+    "at": "2026-12-02T12:59:32+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self1257",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796184081276,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u p0_selfcheck.py(저장소 밖 임시 파일) 실행 2026-12-02 12:58:46. 결과 파일 11개 존재, JSON 2개 파싱 OK, CSV 9개 열 수 다른 행 0, node --check p0_paths.js 종료 코드 0, doc_style md 4개 위반 0. 합계 구조 오류 0건, 문장 규칙 위반 파일 0건. 출력 전체를 _selfcheck.txt 에 저장. 저장 뒤 doc_style.py _selfcheck.txt = 문장 41, 위반 0"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p0/_selfcheck.txt"
+    ],
+    "verify_result": "반영 전: _selfcheck.txt 없음(Glob 0건, 12:58). 반영 뒤: _selfcheck.txt 저장, 구조 오류 0건, 문장 규칙 위반 0건(P0_REPORT.md 문장 64, asset_class_summary.md 18, pb_gap.md 99, samwon_tool_review.md 109, 모두 위반 0), _selfcheck.txt 문장 41 위반 0. 2026-12-02 12:58~12:59",
+    "note": "7종 = 요청 BQ20261202_103955 항목 1~7 결과 파일(batch.json req.text 기준). 검사 스크립트는 p0 밖 저장소 파일을 만들지 않도록 %TEMP%\\p0_selfcheck 에 둠. Doc/_doc_style/samwon_tool_review.md.style.csv(12:29:57 생성, 미추적)는 이번 작업 전 항목 16 단계 산출이며 p0 밖이라 GATE_PASS 단계(20261202115706_SELF)에서 확인 필요."
+  },
+  "snap": "prop_20261202115705_SELF_2"
+}

@@ -85,4 +85,12 @@ chk('R311 1초 타이머와 카드 6곳', /setInterval\(elTick,1000\)/.test(src)
   const body = (n, e) => src.slice(src.indexOf('function ' + n + '('), src.indexOf(e, src.indexOf('function ' + n + '(')));
   chk('SELF_2 paintSelf, paintVision 끝에서 다시 그림', /if\(lastBoard\) aRun\(lastBoard\);\s*\}\s*$/.test(body('paintVision', '// 2026-11-28 개선안 20261128162908_SELF')) && /if\(m\.status&&lastBoard\) aRun\(lastBoard\);\s*\}\s*$/.test(body('paintSelf', 'function paintLedger(')));
   chk('SELF_2 목록을 그릴 때 부름', src.includes('for(const x of etcRunCards(act,d)) cards.push(x);')); }
+// R354(20261202181540_SELF): 시작 조건을 채운 대기 요청 = 시작 대기 사유
+{ const a = src.indexOf('function bjWhy('); const k = { KO: true, esc: x => String(x == null ? '' : x).replace(/</g, '&lt;') }; vm.createContext(k); vm.runInContext(a < 0 ? '' : src.slice(a, src.indexOf('function paintBatch(', a)), k);
+  const w = (r, d) => vm.runInContext('bjWhy(R,D)', Object.assign(k, { R: r, D: d }));
+  chk('R354 호출 쪽 사유 우선', /시작 대기: AI 주간 한도 멈춤/.test(w({ why: 'AI 주간 한도 멈춤' }, { on: true, agent: { busy: true } })));
+  chk('R354 BATCH JOB 꺼짐', /시작 대기: BATCH JOB 꺼짐/.test(w({}, { on: false })));
+  chk('R354 AI 다른 일', /시작 대기: AI 가 다른 일 중/.test(w({}, { on: true, agent: { busy: true } })));
+  chk('R354 사유 없음 = 미확인', /시작 대기: 사유 미확인/.test(w({}, { on: true, agent: { busy: false } })));
+  chk('R354 대기 줄 = 시작 조건 충족이고 진행 중 없음일 때만', src.includes("(r.ready&&!s?bjWhy(r,d):'')") && src.includes("r.after&&!r.ready?' <span class=\"vs-dim\">('")); }
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

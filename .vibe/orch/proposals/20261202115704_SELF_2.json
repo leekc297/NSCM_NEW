@@ -1,0 +1,120 @@
+{
+  "id": "20261202115704_SELF_2",
+  "at": "2026-12-02T11:57:04+09:00",
+  "ms": 1796180224854,
+  "source": "self",
+  "status": "applied",
+  "sig": "nscm_constants.csv nscm 고정 값 지도",
+  "title": "nscm_constants.csv: NSCM 고정 값 지도",
+  "evidence": "플랜 1.1절 표(VibeManager 231파일 등, 2026-12-02 10:25~10:31 grep)",
+  "targets": [
+    "Doc/vm_multi_project/p0/nscm_constants.csv (신규)"
+  ],
+  "before_after": "없음 → 파일, 줄, 값 종류(경로, 폴더 이름, DB 이름, 화면 ID 규칙, 계정), 원문. 계정 비밀번호 값은 가림",
+  "verify": "폴더별 파일 수와 플랜 1.1절 수치 대조, 차이는 P0_REPORT 에 적음",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T12:04:29+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T12:04:49+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:04:01), 정의 정합 통과 · 백업 태그 20261202_self1204"
+    },
+    {
+      "at": "2026-12-02T12:04:58+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02 12:07:56",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261202120755_SELF"
+    },
+    {
+      "at": "2026-12-02T12:10:38+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T12:10:38+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤: nscm_constants.csv 없음 → 15,830행, 열 8개 전 행 일치, UTF-8 BOM, CRLF 15,831(헤더 포함). 값 종류 행 수 = 화면 ID 규칙 13,646 / 폴더 이름 1,055 / DB 이름 778 / 계정 220 / 경로 131. 비밀번호 키 포함 20행 모두 *** 로 가림, 시험 자료 가짜 비밀번호 zq9Xw1 남은 수 0. 폴더별 대조 결과는 verify_items 1번. 실행 시각 2026-12-02 12:07:22 · 변경 4개 파일 · 대상 목록 밖 변경 2개: Doc/vm_multi_project/p0/asset_class_parts/tobe_rules.csv, Doc/vm_multi_project/p0/nscm_constants.csv",
+      "log": ".vibe\\logs\\2026-12-02T12-04-59_20261202115704SELF2_claude_orch.log",
+      "sec": 174,
+      "costUsd": 1.1024441999999999,
+      "files": [
+        "Doc/vm_multi_project/p0/asset_class_parts/tobe_rules.csv",
+        "Doc/vm_multi_project/p0/nscm_constants.csv",
+        "Doc/vm_multi_project/p0/p0_paths.js",
+        "tmp_fp_scan.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_103955",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796180659200,
+  "autoFp": "ebaf6df4ae",
+  "applyStartMs": 1796180698553,
+  "verifyJudge": {
+    "at": "2026-12-02T12:07:56+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self1204",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796181038172,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python 대조 스크립트(CSV 를 읽어 폴더별·세부별 파일 수 집계, 2026-12-02 12:07:22): 9개 폴더 5개 열 대조 실행. 일치 = VibeManager fe·be 69, GSCM 16, 절대 경로 16 / E2E fe·be 51, GSCM 7, 절대 경로 3 / CommonSync 전 열 / hooks fe·be 6, 절대 경로 5, DB 1. 차이 = Harness fe·be 44→90, GSCM 54→112, 절대 경로 10→11, DB 48→122, 화면 ID 223→452 / AsisFacts GSCM 8→7, 절대 경로 24→8, DB 2→3, 화면 ID 9→14 / VibeManager DB 11→12, 화면 ID 104→109 / E2E DB 6→7, 화면 ID 77→80 / AsisLive DB 0→1 / DbConn 화면 ID 20→22 / Docs 화면 ID 9→12 / hooks 화면 ID 2→4. 플랜 '파일 수' 열은 기준 미기록이라 대조 불가(5가지 기준 시험, 9폴더 전부 맞는 기준 없음). P0_REPORT 기록은 대상 밖이라 17번 항목(20261202115705_SELF)으로 followups 이관"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p0/nscm_constants.csv"
+    ],
+    "verify_result": "반영 전 → 반영 뒤: nscm_constants.csv 없음 → 15,830행, 열 8개 전 행 일치, UTF-8 BOM, CRLF 15,831(헤더 포함). 값 종류 행 수 = 화면 ID 규칙 13,646 / 폴더 이름 1,055 / DB 이름 778 / 계정 220 / 경로 131. 비밀번호 키 포함 20행 모두 *** 로 가림, 시험 자료 가짜 비밀번호 zq9Xw1 남은 수 0. 폴더별 대조 결과는 verify_items 1번. 실행 시각 2026-12-02 12:07:22",
+    "note": "집계 범위 = 9개 폴더(tools/VibeManager, Harness, E2E, AsisFacts, AsisLive, DbConn, Docs, CommonSync, .claude/hooks)의 텍스트 파일 27종(.py .js .ts .cs .ps1 .json .md .csv 등). 이름에 .bak 가 든 파일과 node_modules, __pycache__, bin, obj 제외. 화면 ID 규칙 = 앞에 영문자가 없는 DMF, SCP, SSP 뒤에 숫자 2~4자리 또는 단어 끝. 계정 = jaeuk.shin, minyonglee1, asisLiveUser, adminPool, password/passwd/pwd 키. 원문은 300자에서 자르고 잘림 열에 Y 표시. 생성 스크립트는 저장소 밖 Temp\\p0_const\\gen.py 에 두어 p0 밖 변경 0. Harness 수치가 플랜보다 큰 이유는 미확인.",
+    "followups": [
+      {
+        "title": "P0_REPORT 에 nscm_constants 폴더별 수치 차이 기록",
+        "evidence": "2026-12-02 12:07:22 대조: Harness DB 이름 48→122, 화면 ID 223→452, AsisFacts 절대 경로 24→8 등(verify_items 1번). 플랜 1.1절 '파일 수' 열 기준 미기록",
+        "targets": [
+          "Doc/vm_multi_project/p0/P0_REPORT.md"
+        ],
+        "before_after": "차이 기록 없음 → 플랜 1.1절 대비 nscm_constants.csv 집계 표, 집계 범위, 플랜 수치 기준 미기록 사실",
+        "verify": "P0_REPORT 의 표 수치와 nscm_constants.csv 재집계 값 일치",
+        "rollback": "해당 절 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202115704_SELF_2"
+}

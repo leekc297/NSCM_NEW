@@ -1,0 +1,6535 @@
+{
+ "factpack_version": "v1",
+ "generated_at": "2026-12-02 12:08:01",
+ "source_root": "Doc/asisfacts",
+ "scan": {
+  "screens_entries": 446,
+  "screen_dirs": 445,
+  "screens_non_dir_files": [
+   "_index.csv"
+  ],
+  "screens_with_csv": 445,
+  "screen_csv_files_scanned": 11747,
+  "top_csv_files": 18,
+  "kinds_total": 68,
+  "kinds_with_variants": 2,
+  "header_read": "파일 1행(UTF-8 BOM 제거, CSV 따옴표 해석)"
+ },
+ "column_classes": {
+  "공통": "C#.NET WinForms 소스(Roslyn 파싱)에서 뽑는 열. 프레임워크와 관계없이 다른 프로젝트에도 같은 이름으로 생성함",
+  "확장_FoxQuery": "FoxQuery XML 쿼리 정의(Doc/asisfacts/foxquery_sql)에서 뽑는 열. FoxQuery 를 쓰는 프로젝트만 생성함",
+  "확장_FarPoint": "FarPoint Spread 시트 API(FpSpread, AddSheet, 셀 타입, 잠금, 색)에서 뽑는 열. FarPoint 를 쓰는 프로젝트만 생성함",
+  "확장_SCM메타": "NSCM DB 메타 테이블(dbo.TB_FX_*, dbo.SCM_*)과 DIVISION_ID 값에서 오는 열. 열 이름이 테이블 열 또는 Division 값임"
+ },
+ "variants_file": "Doc/vm_multi_project/p0/factpack_header_variants.csv",
+ "kinds": [
+  {
+   "kind": "calls.csv",
+   "scope": "top",
+   "path_pattern": "Doc/asisfacts/calls.csv",
+   "files": 1,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "seq",
+    "file",
+    "screen_id",
+    "class",
+    "member",
+    "member_line",
+    "line",
+    "callee",
+    "receiver",
+    "is_ctor",
+    "arg_count",
+    "args"
+   ],
+   "header_source": "Doc/asisfacts/calls.csv",
+   "header_source_files": 1,
+   "columns": [
+    {
+     "name": "seq",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "file",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "screen_id",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "class",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "member",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "member_line",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "line",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "callee",
+     "class": "공통",
+     "basis": "calls.csv = C# 소스 추출"
+    },
+    {
+     "name": "receiver",
+     "class": "공통",
+     "basis": "calls.csv = C# 소스 추출"
+    },
+    {
+     "name": "is_ctor",
+     "class": "공통",
+     "basis": "calls.csv = C# 소스 추출"
+    },
+    {
+     "name": "arg_count",
+     "class": "공통",
+     "basis": "calls.csv = C# 소스 추출"
+    },
+    {
+     "name": "args",
+     "class": "공통",
+     "basis": "calls.csv = C# 소스 추출"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "controls.csv",
+   "scope": "top",
+   "path_pattern": "Doc/asisfacts/controls.csv",
+   "files": 1,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "file",
+    "screen_id",
+    "class",
+    "name",
+    "type",
+    "parent",
+    "line"
+   ],
+   "header_source": "Doc/asisfacts/controls.csv",
+   "header_source_files": 1,
+   "columns": [
+    {
+     "name": "file",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "screen_id",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "class",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "name",
+     "class": "공통",
+     "basis": "controls.csv = C# 소스 추출"
+    },
+    {
+     "name": "type",
+     "class": "공통",
+     "basis": "controls.csv = C# 소스 추출"
+    },
+    {
+     "name": "parent",
+     "class": "공통",
+     "basis": "controls.csv = C# 소스 추출"
+    },
+    {
+     "name": "line",
+     "class": "공통",
+     "basis": "위치 열"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "crosscheck_report.csv",
+   "scope": "top",
+   "path_pattern": "Doc/asisfacts/crosscheck_report.csv",
+   "files": 1,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "file",
+    "metric",
+    "python",
+    "roslyn"
+   ],
+   "header_source": "Doc/asisfacts/crosscheck_report.csv",
+   "header_source_files": 1,
+   "columns": [
+    {
+     "name": "file",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "metric",
+     "class": "공통",
+     "basis": "crosscheck_report.csv = C# 소스 추출"
+    },
+    {
+     "name": "python",
+     "class": "공통",
+     "basis": "crosscheck_report.csv = C# 소스 추출"
+    },
+    {
+     "name": "roslyn",
+     "class": "공통",
+     "basis": "crosscheck_report.csv = C# 소스 추출"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "endpoint_usage.csv",
+   "scope": "top",
+   "path_pattern": "Doc/asisfacts/endpoint_usage.csv",
+   "files": 1,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "seq",
+    "file",
+    "screen_id",
+    "class",
+    "member",
+    "line",
+    "site_kind",
+    "kind",
+    "candidate",
+    "key",
+    "status",
+    "detail",
+    "active",
+    "commented",
+    "via",
+    "depth"
+   ],
+   "header_source": "Doc/asisfacts/endpoint_usage.csv",
+   "header_source_files": 1,
+   "columns": [
+    {
+     "name": "seq",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "file",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "screen_id",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "class",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "member",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "line",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "site_kind",
+     "class": "공통",
+     "basis": "endpoint_usage.csv = C# 소스 추출"
+    },
+    {
+     "name": "kind",
+     "class": "공통",
+     "basis": "endpoint_usage.csv = C# 소스 추출"
+    },
+    {
+     "name": "candidate",
+     "class": "공통",
+     "basis": "endpoint_usage.csv = C# 소스 추출"
+    },
+    {
+     "name": "key",
+     "class": "공통",
+     "basis": "endpoint_usage.csv = C# 소스 추출"
+    },
+    {
+     "name": "status",
+     "class": "공통",
+     "basis": "endpoint_usage.csv = C# 소스 추출"
+    },
+    {
+     "name": "detail",
+     "class": "공통",
+     "basis": "endpoint_usage.csv = C# 소스 추출"
+    },
+    {
+     "name": "active",
+     "class": "공통",
+     "basis": "endpoint_usage.csv = C# 소스 추출"
+    },
+    {
+     "name": "commented",
+     "class": "공통",
+     "basis": "endpoint_usage.csv = C# 소스 추출"
+    },
+    {
+     "name": "via",
+     "class": "공통",
+     "basis": "endpoint_usage.csv = C# 소스 추출"
+    },
+    {
+     "name": "depth",
+     "class": "공통",
+     "basis": "endpoint_usage.csv = C# 소스 추출"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "events.csv",
+   "scope": "top",
+   "path_pattern": "Doc/asisfacts/events.csv",
+   "files": 1,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "file",
+    "screen_id",
+    "class",
+    "member",
+    "line",
+    "target",
+    "event",
+    "handler",
+    "op"
+   ],
+   "header_source": "Doc/asisfacts/events.csv",
+   "header_source_files": 1,
+   "columns": [
+    {
+     "name": "file",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "screen_id",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "class",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "member",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "line",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "target",
+     "class": "공통",
+     "basis": "events.csv = C# 소스 추출"
+    },
+    {
+     "name": "event",
+     "class": "공통",
+     "basis": "events.csv = C# 소스 추출"
+    },
+    {
+     "name": "handler",
+     "class": "공통",
+     "basis": "events.csv = C# 소스 추출"
+    },
+    {
+     "name": "op",
+     "class": "공통",
+     "basis": "events.csv = C# 소스 추출"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "files.csv",
+   "scope": "top",
+   "path_pattern": "Doc/asisfacts/files.csv",
+   "files": 1,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "file",
+    "layer",
+    "project",
+    "screen_id",
+    "encoding",
+    "sha256",
+    "lines",
+    "parse_errors",
+    "first_error",
+    "sites",
+    "commented_sites",
+    "inactive_sites",
+    "line_comment_blocks",
+    "block_comments",
+    "disabled_blocks"
+   ],
+   "header_source": "Doc/asisfacts/files.csv",
+   "header_source_files": 1,
+   "columns": [
+    {
+     "name": "file",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "layer",
+     "class": "공통",
+     "basis": "files.csv = C# 소스 추출"
+    },
+    {
+     "name": "project",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "screen_id",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "encoding",
+     "class": "공통",
+     "basis": "files.csv = C# 소스 추출"
+    },
+    {
+     "name": "sha256",
+     "class": "공통",
+     "basis": "files.csv = C# 소스 추출"
+    },
+    {
+     "name": "lines",
+     "class": "공통",
+     "basis": "files.csv = C# 소스 추출"
+    },
+    {
+     "name": "parse_errors",
+     "class": "공통",
+     "basis": "files.csv = C# 소스 추출"
+    },
+    {
+     "name": "first_error",
+     "class": "공통",
+     "basis": "files.csv = C# 소스 추출"
+    },
+    {
+     "name": "sites",
+     "class": "공통",
+     "basis": "files.csv = C# 소스 추출"
+    },
+    {
+     "name": "commented_sites",
+     "class": "공통",
+     "basis": "files.csv = C# 소스 추출"
+    },
+    {
+     "name": "inactive_sites",
+     "class": "공통",
+     "basis": "files.csv = C# 소스 추출"
+    },
+    {
+     "name": "line_comment_blocks",
+     "class": "공통",
+     "basis": "files.csv = C# 소스 추출"
+    },
+    {
+     "name": "block_comments",
+     "class": "공통",
+     "basis": "files.csv = C# 소스 추출"
+    },
+    {
+     "name": "disabled_blocks",
+     "class": "공통",
+     "basis": "files.csv = C# 소스 추출"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "foxquery_endpoints.csv",
+   "scope": "top",
+   "path_pattern": "Doc/asisfacts/foxquery_endpoints.csv",
+   "files": 1,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "key",
+    "dialect",
+    "scope",
+    "id",
+    "element",
+    "parent_id",
+    "method_name",
+    "sp_name",
+    "param_count",
+    "text_sha",
+    "text_file",
+    "file",
+    "line",
+    "commented",
+    "dup_count",
+    "attrs"
+   ],
+   "header_source": "Doc/asisfacts/foxquery_endpoints.csv",
+   "header_source_files": 1,
+   "columns": [
+    {
+     "name": "key",
+     "class": "확장_FoxQuery",
+     "basis": "foxquery_endpoints.csv = FoxQuery XML 추출"
+    },
+    {
+     "name": "dialect",
+     "class": "확장_FoxQuery",
+     "basis": "foxquery_endpoints.csv = FoxQuery XML 추출"
+    },
+    {
+     "name": "scope",
+     "class": "확장_FoxQuery",
+     "basis": "foxquery_endpoints.csv = FoxQuery XML 추출"
+    },
+    {
+     "name": "id",
+     "class": "확장_FoxQuery",
+     "basis": "foxquery_endpoints.csv = FoxQuery XML 추출"
+    },
+    {
+     "name": "element",
+     "class": "확장_FoxQuery",
+     "basis": "foxquery_endpoints.csv = FoxQuery XML 추출"
+    },
+    {
+     "name": "parent_id",
+     "class": "확장_FoxQuery",
+     "basis": "foxquery_endpoints.csv = FoxQuery XML 추출"
+    },
+    {
+     "name": "method_name",
+     "class": "확장_FoxQuery",
+     "basis": "foxquery_endpoints.csv = FoxQuery XML 추출"
+    },
+    {
+     "name": "sp_name",
+     "class": "확장_FoxQuery",
+     "basis": "foxquery_endpoints.csv = FoxQuery XML 추출"
+    },
+    {
+     "name": "param_count",
+     "class": "확장_FoxQuery",
+     "basis": "foxquery_endpoints.csv = FoxQuery XML 추출"
+    },
+    {
+     "name": "text_sha",
+     "class": "확장_FoxQuery",
+     "basis": "foxquery_endpoints.csv = FoxQuery XML 추출"
+    },
+    {
+     "name": "text_file",
+     "class": "확장_FoxQuery",
+     "basis": "foxquery_endpoints.csv = FoxQuery XML 추출"
+    },
+    {
+     "name": "file",
+     "class": "공통",
+     "basis": "FoxQuery XML 위치 열(file, line)"
+    },
+    {
+     "name": "line",
+     "class": "공통",
+     "basis": "FoxQuery XML 위치 열(file, line)"
+    },
+    {
+     "name": "commented",
+     "class": "확장_FoxQuery",
+     "basis": "foxquery_endpoints.csv = FoxQuery XML 추출"
+    },
+    {
+     "name": "dup_count",
+     "class": "확장_FoxQuery",
+     "basis": "foxquery_endpoints.csv = FoxQuery XML 추출"
+    },
+    {
+     "name": "attrs",
+     "class": "확장_FoxQuery",
+     "basis": "foxquery_endpoints.csv = FoxQuery XML 추출"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "foxquery_params.csv",
+   "scope": "top",
+   "path_pattern": "Doc/asisfacts/foxquery_params.csv",
+   "files": 1,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "key",
+    "commented",
+    "seq",
+    "name",
+    "property",
+    "db_type",
+    "size",
+    "direction",
+    "replace_what",
+    "attrs"
+   ],
+   "header_source": "Doc/asisfacts/foxquery_params.csv",
+   "header_source_files": 1,
+   "columns": [
+    {
+     "name": "key",
+     "class": "확장_FoxQuery",
+     "basis": "foxquery_params.csv = FoxQuery XML 추출"
+    },
+    {
+     "name": "commented",
+     "class": "확장_FoxQuery",
+     "basis": "foxquery_params.csv = FoxQuery XML 추출"
+    },
+    {
+     "name": "seq",
+     "class": "공통",
+     "basis": "FoxQuery XML 위치 열(file, line)"
+    },
+    {
+     "name": "name",
+     "class": "확장_FoxQuery",
+     "basis": "foxquery_params.csv = FoxQuery XML 추출"
+    },
+    {
+     "name": "property",
+     "class": "확장_FoxQuery",
+     "basis": "foxquery_params.csv = FoxQuery XML 추출"
+    },
+    {
+     "name": "db_type",
+     "class": "확장_FoxQuery",
+     "basis": "foxquery_params.csv = FoxQuery XML 추출"
+    },
+    {
+     "name": "size",
+     "class": "확장_FoxQuery",
+     "basis": "foxquery_params.csv = FoxQuery XML 추출"
+    },
+    {
+     "name": "direction",
+     "class": "확장_FoxQuery",
+     "basis": "foxquery_params.csv = FoxQuery XML 추출"
+    },
+    {
+     "name": "replace_what",
+     "class": "확장_FoxQuery",
+     "basis": "foxquery_params.csv = FoxQuery XML 추출"
+    },
+    {
+     "name": "attrs",
+     "class": "확장_FoxQuery",
+     "basis": "foxquery_params.csv = FoxQuery XML 추출"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "foxquery_sql_refs.csv",
+   "scope": "top",
+   "path_pattern": "Doc/asisfacts/foxquery_sql_refs.csv",
+   "files": 1,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "key",
+    "ref_kind",
+    "name",
+    "raw",
+    "access",
+    "line_in_text",
+    "parse_mode",
+    "parse_error"
+   ],
+   "header_source": "Doc/asisfacts/foxquery_sql_refs.csv",
+   "header_source_files": 1,
+   "columns": [
+    {
+     "name": "key",
+     "class": "확장_FoxQuery",
+     "basis": "foxquery_sql_refs.csv = FoxQuery XML 추출"
+    },
+    {
+     "name": "ref_kind",
+     "class": "확장_FoxQuery",
+     "basis": "foxquery_sql_refs.csv = FoxQuery XML 추출"
+    },
+    {
+     "name": "name",
+     "class": "확장_FoxQuery",
+     "basis": "foxquery_sql_refs.csv = FoxQuery XML 추출"
+    },
+    {
+     "name": "raw",
+     "class": "공통",
+     "basis": "FoxQuery XML 위치 열(file, line)"
+    },
+    {
+     "name": "access",
+     "class": "확장_FoxQuery",
+     "basis": "foxquery_sql_refs.csv = FoxQuery XML 추출"
+    },
+    {
+     "name": "line_in_text",
+     "class": "확장_FoxQuery",
+     "basis": "foxquery_sql_refs.csv = FoxQuery XML 추출"
+    },
+    {
+     "name": "parse_mode",
+     "class": "확장_FoxQuery",
+     "basis": "foxquery_sql_refs.csv = FoxQuery XML 추출"
+    },
+    {
+     "name": "parse_error",
+     "class": "확장_FoxQuery",
+     "basis": "foxquery_sql_refs.csv = FoxQuery XML 추출"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "grid_code.csv",
+   "scope": "top",
+   "path_pattern": "Doc/asisfacts/grid_code.csv",
+   "files": 1,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "file",
+    "screen_id",
+    "class",
+    "member",
+    "line",
+    "api",
+    "receiver",
+    "source",
+    "args",
+    "arg_names",
+    "conditions",
+    "columns",
+    "raw"
+   ],
+   "header_source": "Doc/asisfacts/grid_code.csv",
+   "header_source_files": 1,
+   "columns": [
+    {
+     "name": "file",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "screen_id",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "class",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "member",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "line",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "api",
+     "class": "확장_FarPoint",
+     "basis": "grid_code.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "receiver",
+     "class": "확장_FarPoint",
+     "basis": "grid_code.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "source",
+     "class": "확장_FarPoint",
+     "basis": "grid_code.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "args",
+     "class": "확장_FarPoint",
+     "basis": "grid_code.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "arg_names",
+     "class": "확장_FarPoint",
+     "basis": "grid_code.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "conditions",
+     "class": "확장_FarPoint",
+     "basis": "grid_code.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "columns",
+     "class": "확장_FarPoint",
+     "basis": "grid_code.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "raw",
+     "class": "공통",
+     "basis": "위치 열"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "literals.csv",
+   "scope": "top",
+   "path_pattern": "Doc/asisfacts/literals.csv",
+   "files": 1,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "file",
+    "screen_id",
+    "class",
+    "member",
+    "line",
+    "value",
+    "catalog_match"
+   ],
+   "header_source": "Doc/asisfacts/literals.csv",
+   "header_source_files": 1,
+   "columns": [
+    {
+     "name": "file",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "screen_id",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "class",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "member",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "line",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "value",
+     "class": "공통",
+     "basis": "literals.csv = C# 소스 추출"
+    },
+    {
+     "name": "catalog_match",
+     "class": "공통",
+     "basis": "literals.csv = C# 소스 추출"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "members.csv",
+   "scope": "top",
+   "path_pattern": "Doc/asisfacts/members.csv",
+   "files": 1,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "file",
+    "screen_id",
+    "class_full",
+    "class",
+    "member",
+    "kind",
+    "modifiers",
+    "params",
+    "base_list",
+    "line",
+    "end_line"
+   ],
+   "header_source": "Doc/asisfacts/members.csv",
+   "header_source_files": 1,
+   "columns": [
+    {
+     "name": "file",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "screen_id",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "class_full",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "class",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "member",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "kind",
+     "class": "공통",
+     "basis": "members.csv = C# 소스 추출"
+    },
+    {
+     "name": "modifiers",
+     "class": "공통",
+     "basis": "members.csv = C# 소스 추출"
+    },
+    {
+     "name": "params",
+     "class": "공통",
+     "basis": "members.csv = C# 소스 추출"
+    },
+    {
+     "name": "base_list",
+     "class": "공통",
+     "basis": "members.csv = C# 소스 추출"
+    },
+    {
+     "name": "line",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "end_line",
+     "class": "공통",
+     "basis": "위치 열"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "meta_reads.csv",
+   "scope": "top",
+   "path_pattern": "Doc/asisfacts/meta_reads.csv",
+   "files": 1,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "file",
+    "screen_id",
+    "class",
+    "member",
+    "line",
+    "receiver",
+    "column",
+    "via"
+   ],
+   "header_source": "Doc/asisfacts/meta_reads.csv",
+   "header_source_files": 1,
+   "columns": [
+    {
+     "name": "file",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "screen_id",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "class",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "member",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "line",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "receiver",
+     "class": "공통",
+     "basis": "meta_reads.csv = C# 소스 추출"
+    },
+    {
+     "name": "column",
+     "class": "공통",
+     "basis": "meta_reads.csv = C# 소스 추출"
+    },
+    {
+     "name": "via",
+     "class": "공통",
+     "basis": "meta_reads.csv = C# 소스 추출"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "props.csv",
+   "scope": "top",
+   "path_pattern": "Doc/asisfacts/props.csv",
+   "files": 1,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "file",
+    "screen_id",
+    "class",
+    "member",
+    "line",
+    "target",
+    "prop",
+    "value"
+   ],
+   "header_source": "Doc/asisfacts/props.csv",
+   "header_source_files": 1,
+   "columns": [
+    {
+     "name": "file",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "screen_id",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "class",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "member",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "line",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "target",
+     "class": "공통",
+     "basis": "props.csv = C# 소스 추출"
+    },
+    {
+     "name": "prop",
+     "class": "공통",
+     "basis": "props.csv = C# 소스 추출"
+    },
+    {
+     "name": "value",
+     "class": "공통",
+     "basis": "props.csv = C# 소스 추출"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "semantic_projects.csv",
+   "scope": "top",
+   "path_pattern": "Doc/asisfacts/semantic_projects.csv",
+   "files": 1,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "csproj",
+    "trees",
+    "refs",
+    "missing_refs",
+    "errors",
+    "unresolved_symbol_errors"
+   ],
+   "header_source": "Doc/asisfacts/semantic_projects.csv",
+   "header_source_files": 1,
+   "columns": [
+    {
+     "name": "csproj",
+     "class": "공통",
+     "basis": "semantic_projects.csv = C# 소스 추출"
+    },
+    {
+     "name": "trees",
+     "class": "공통",
+     "basis": "semantic_projects.csv = C# 소스 추출"
+    },
+    {
+     "name": "refs",
+     "class": "공통",
+     "basis": "semantic_projects.csv = C# 소스 추출"
+    },
+    {
+     "name": "missing_refs",
+     "class": "공통",
+     "basis": "semantic_projects.csv = C# 소스 추출"
+    },
+    {
+     "name": "errors",
+     "class": "공통",
+     "basis": "semantic_projects.csv = C# 소스 추출"
+    },
+    {
+     "name": "unresolved_symbol_errors",
+     "class": "공통",
+     "basis": "semantic_projects.csv = C# 소스 추출"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "semantic_report.csv",
+   "scope": "top",
+   "path_pattern": "Doc/asisfacts/semantic_report.csv",
+   "files": 1,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "seq",
+    "file",
+    "line",
+    "member",
+    "kind",
+    "target",
+    "before",
+    "after",
+    "value_conds",
+    "result"
+   ],
+   "header_source": "Doc/asisfacts/semantic_report.csv",
+   "header_source_files": 1,
+   "columns": [
+    {
+     "name": "seq",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "file",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "line",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "member",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "kind",
+     "class": "공통",
+     "basis": "semantic_report.csv = C# 소스 추출"
+    },
+    {
+     "name": "target",
+     "class": "공통",
+     "basis": "semantic_report.csv = C# 소스 추출"
+    },
+    {
+     "name": "before",
+     "class": "공통",
+     "basis": "semantic_report.csv = C# 소스 추출"
+    },
+    {
+     "name": "after",
+     "class": "공통",
+     "basis": "semantic_report.csv = C# 소스 추출"
+    },
+    {
+     "name": "value_conds",
+     "class": "공통",
+     "basis": "semantic_report.csv = C# 소스 추출"
+    },
+    {
+     "name": "result",
+     "class": "공통",
+     "basis": "semantic_report.csv = C# 소스 추출"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "sites.csv",
+   "scope": "top",
+   "path_pattern": "Doc/asisfacts/sites.csv",
+   "files": 1,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "seq",
+    "origin_seq",
+    "file",
+    "screen_id",
+    "class",
+    "member",
+    "member_line",
+    "line",
+    "site_kind",
+    "target",
+    "kind",
+    "values",
+    "values2",
+    "req_params",
+    "receiver",
+    "active",
+    "commented",
+    "via",
+    "depth",
+    "raw"
+   ],
+   "header_source": "Doc/asisfacts/sites.csv",
+   "header_source_files": 1,
+   "columns": [
+    {
+     "name": "seq",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "origin_seq",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "file",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "screen_id",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "class",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "member",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "member_line",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "line",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "site_kind",
+     "class": "공통",
+     "basis": "sites.csv = C# 소스 추출"
+    },
+    {
+     "name": "target",
+     "class": "공통",
+     "basis": "sites.csv = C# 소스 추출"
+    },
+    {
+     "name": "kind",
+     "class": "공통",
+     "basis": "sites.csv = C# 소스 추출"
+    },
+    {
+     "name": "values",
+     "class": "공통",
+     "basis": "sites.csv = C# 소스 추출"
+    },
+    {
+     "name": "values2",
+     "class": "공통",
+     "basis": "sites.csv = C# 소스 추출"
+    },
+    {
+     "name": "req_params",
+     "class": "공통",
+     "basis": "sites.csv = C# 소스 추출"
+    },
+    {
+     "name": "receiver",
+     "class": "공통",
+     "basis": "sites.csv = C# 소스 추출"
+    },
+    {
+     "name": "active",
+     "class": "공통",
+     "basis": "sites.csv = C# 소스 추출"
+    },
+    {
+     "name": "commented",
+     "class": "공통",
+     "basis": "sites.csv = C# 소스 추출"
+    },
+    {
+     "name": "via",
+     "class": "공통",
+     "basis": "sites.csv = C# 소스 추출"
+    },
+    {
+     "name": "depth",
+     "class": "공통",
+     "basis": "sites.csv = C# 소스 추출"
+    },
+    {
+     "name": "raw",
+     "class": "공통",
+     "basis": "위치 열"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "trivia_fragments.csv",
+   "scope": "top",
+   "path_pattern": "Doc/asisfacts/trivia_fragments.csv",
+   "files": 1,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "file",
+    "kind",
+    "line",
+    "end_line",
+    "sites"
+   ],
+   "header_source": "Doc/asisfacts/trivia_fragments.csv",
+   "header_source_files": 1,
+   "columns": [
+    {
+     "name": "file",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "kind",
+     "class": "공통",
+     "basis": "trivia_fragments.csv = C# 소스 추출"
+    },
+    {
+     "name": "line",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "end_line",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "sites",
+     "class": "공통",
+     "basis": "trivia_fragments.csv = C# 소스 추출"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "_index.csv",
+   "scope": "screens_index",
+   "path_pattern": "Doc/asisfacts/screens/_index.csv",
+   "files": 1,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "screen_id",
+    "files",
+    "current_files",
+    "legacy_files",
+    "endpoints",
+    "match",
+    "not_in_foxquery",
+    "unresolved",
+    "commented_calls",
+    "controls",
+    "events",
+    "meta_columns",
+    "grid_mode",
+    "grid_hardcoded_columns",
+    "grid_db_loop_columns",
+    "grid_overrides",
+    "current_project"
+   ],
+   "header_source": "Doc/asisfacts/screens/_index.csv",
+   "header_source_files": 1,
+   "columns": [
+    {
+     "name": "screen_id",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "files",
+     "class": "공통",
+     "basis": "_index.csv = C# 소스 추출"
+    },
+    {
+     "name": "current_files",
+     "class": "공통",
+     "basis": "_index.csv = C# 소스 추출"
+    },
+    {
+     "name": "legacy_files",
+     "class": "공통",
+     "basis": "_index.csv = C# 소스 추출"
+    },
+    {
+     "name": "endpoints",
+     "class": "공통",
+     "basis": "_index.csv = C# 소스 추출"
+    },
+    {
+     "name": "match",
+     "class": "공통",
+     "basis": "_index.csv = C# 소스 추출"
+    },
+    {
+     "name": "not_in_foxquery",
+     "class": "공통",
+     "basis": "_index.csv = C# 소스 추출"
+    },
+    {
+     "name": "unresolved",
+     "class": "공통",
+     "basis": "_index.csv = C# 소스 추출"
+    },
+    {
+     "name": "commented_calls",
+     "class": "공통",
+     "basis": "_index.csv = C# 소스 추출"
+    },
+    {
+     "name": "controls",
+     "class": "공통",
+     "basis": "_index.csv = C# 소스 추출"
+    },
+    {
+     "name": "events",
+     "class": "공통",
+     "basis": "_index.csv = C# 소스 추출"
+    },
+    {
+     "name": "meta_columns",
+     "class": "공통",
+     "basis": "_index.csv = C# 소스 추출"
+    },
+    {
+     "name": "grid_mode",
+     "class": "공통",
+     "basis": "_index.csv = C# 소스 추출"
+    },
+    {
+     "name": "grid_hardcoded_columns",
+     "class": "공통",
+     "basis": "_index.csv = C# 소스 추출"
+    },
+    {
+     "name": "grid_db_loop_columns",
+     "class": "공통",
+     "basis": "_index.csv = C# 소스 추출"
+    },
+    {
+     "name": "grid_overrides",
+     "class": "공통",
+     "basis": "_index.csv = C# 소스 추출"
+    },
+    {
+     "name": "current_project",
+     "class": "공통",
+     "basis": "_index.csv = C# 소스 추출"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "action_data.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/action_data.csv",
+   "files": 409,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "screen_id",
+    "class",
+    "method",
+    "line",
+    "action_kind",
+    "action_target",
+    "run_id",
+    "kind",
+    "db",
+    "name",
+    "division",
+    "status",
+    "resultsets"
+   ],
+   "header_source": "Doc/asisfacts/screens/DEMO001/action_data.csv",
+   "header_source_files": 409,
+   "columns": [
+    {
+     "name": "screen_id",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "class",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "method",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "line",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "action_kind",
+     "class": "공통",
+     "basis": "action_data.csv = C# 소스 추출"
+    },
+    {
+     "name": "action_target",
+     "class": "공통",
+     "basis": "action_data.csv = C# 소스 추출"
+    },
+    {
+     "name": "run_id",
+     "class": "확장_SCM메타",
+     "basis": "SCM 개발 DB(LGCE_SCMDEV, LGCE_FPDEV_TR) SP 실행 결과(Doc/asisfacts/datasets)"
+    },
+    {
+     "name": "kind",
+     "class": "공통",
+     "basis": "action_data.csv = C# 소스 추출"
+    },
+    {
+     "name": "db",
+     "class": "확장_SCM메타",
+     "basis": "SCM 개발 DB(LGCE_SCMDEV, LGCE_FPDEV_TR) SP 실행 결과(Doc/asisfacts/datasets)"
+    },
+    {
+     "name": "name",
+     "class": "공통",
+     "basis": "action_data.csv = C# 소스 추출"
+    },
+    {
+     "name": "division",
+     "class": "확장_SCM메타",
+     "basis": "SCM 개발 DB(LGCE_SCMDEV, LGCE_FPDEV_TR) SP 실행 결과(Doc/asisfacts/datasets)"
+    },
+    {
+     "name": "status",
+     "class": "공통",
+     "basis": "action_data.csv = C# 소스 추출"
+    },
+    {
+     "name": "resultsets",
+     "class": "확장_SCM메타",
+     "basis": "SCM 개발 DB(LGCE_SCMDEV, LGCE_FPDEV_TR) SP 실행 결과(Doc/asisfacts/datasets)"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "action_links.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/action_links.csv",
+   "files": 445,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "screen_id",
+    "class",
+    "method",
+    "line",
+    "action_kind",
+    "action_target",
+    "action_value",
+    "hop",
+    "link_kind",
+    "from",
+    "to",
+    "cond",
+    "status",
+    "detail"
+   ],
+   "header_source": "Doc/asisfacts/screens/DEMO001/action_links.csv",
+   "header_source_files": 445,
+   "columns": [
+    {
+     "name": "screen_id",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "class",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "method",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "line",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "action_kind",
+     "class": "공통",
+     "basis": "action_links.csv = C# 소스 추출"
+    },
+    {
+     "name": "action_target",
+     "class": "공통",
+     "basis": "action_links.csv = C# 소스 추출"
+    },
+    {
+     "name": "action_value",
+     "class": "공통",
+     "basis": "action_links.csv = C# 소스 추출"
+    },
+    {
+     "name": "hop",
+     "class": "공통",
+     "basis": "action_links.csv = C# 소스 추출"
+    },
+    {
+     "name": "link_kind",
+     "class": "공통",
+     "basis": "action_links.csv = C# 소스 추출"
+    },
+    {
+     "name": "from",
+     "class": "공통",
+     "basis": "action_links.csv = C# 소스 추출"
+    },
+    {
+     "name": "to",
+     "class": "공통",
+     "basis": "action_links.csv = C# 소스 추출"
+    },
+    {
+     "name": "cond",
+     "class": "공통",
+     "basis": "action_links.csv = C# 소스 추출"
+    },
+    {
+     "name": "status",
+     "class": "공통",
+     "basis": "action_links.csv = C# 소스 추출"
+    },
+    {
+     "name": "detail",
+     "class": "공통",
+     "basis": "action_links.csv = C# 소스 추출"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "actions.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/actions.csv",
+   "files": 445,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "screen_id",
+    "class",
+    "method",
+    "file",
+    "line",
+    "stmt_no",
+    "kind",
+    "target",
+    "value",
+    "endpoint",
+    "guard",
+    "meaning",
+    "raw"
+   ],
+   "header_source": "Doc/asisfacts/screens/DEMO001/actions.csv",
+   "header_source_files": 445,
+   "columns": [
+    {
+     "name": "screen_id",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "class",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "method",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "file",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "line",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "stmt_no",
+     "class": "공통",
+     "basis": "actions.csv = C# 소스 추출"
+    },
+    {
+     "name": "kind",
+     "class": "공통",
+     "basis": "actions.csv = C# 소스 추출"
+    },
+    {
+     "name": "target",
+     "class": "공통",
+     "basis": "actions.csv = C# 소스 추출"
+    },
+    {
+     "name": "value",
+     "class": "공통",
+     "basis": "actions.csv = C# 소스 추출"
+    },
+    {
+     "name": "endpoint",
+     "class": "공통",
+     "basis": "actions.csv = C# 소스 추출"
+    },
+    {
+     "name": "guard",
+     "class": "공통",
+     "basis": "actions.csv = C# 소스 추출"
+    },
+    {
+     "name": "meaning",
+     "class": "공통",
+     "basis": "actions.csv = C# 소스 추출"
+    },
+    {
+     "name": "raw",
+     "class": "공통",
+     "basis": "위치 열"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "actions_entries.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/actions_entries.csv",
+   "files": 445,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "screen_id",
+    "class",
+    "entry_kind",
+    "entry",
+    "handler",
+    "method",
+    "depth",
+    "path",
+    "call_line",
+    "call_guard"
+   ],
+   "header_source": "Doc/asisfacts/screens/DEMO001/actions_entries.csv",
+   "header_source_files": 445,
+   "columns": [
+    {
+     "name": "screen_id",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "class",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "entry_kind",
+     "class": "공통",
+     "basis": "actions_entries.csv = C# 소스 추출"
+    },
+    {
+     "name": "entry",
+     "class": "공통",
+     "basis": "actions_entries.csv = C# 소스 추출"
+    },
+    {
+     "name": "handler",
+     "class": "공통",
+     "basis": "actions_entries.csv = C# 소스 추출"
+    },
+    {
+     "name": "method",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "depth",
+     "class": "공통",
+     "basis": "actions_entries.csv = C# 소스 추출"
+    },
+    {
+     "name": "path",
+     "class": "공통",
+     "basis": "actions_entries.csv = C# 소스 추출"
+    },
+    {
+     "name": "call_line",
+     "class": "공통",
+     "basis": "actions_entries.csv = C# 소스 추출"
+    },
+    {
+     "name": "call_guard",
+     "class": "공통",
+     "basis": "actions_entries.csv = C# 소스 추출"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "actions_summary.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/actions_summary.csv",
+   "files": 445,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "screen_id",
+    "class",
+    "entry_kind",
+    "entry",
+    "handler",
+    "methods",
+    "statements",
+    "rows",
+    "classified",
+    "other",
+    "call_ext",
+    "classified_pct",
+    "by_kind"
+   ],
+   "header_source": "Doc/asisfacts/screens/DEMO001/actions_summary.csv",
+   "header_source_files": 445,
+   "columns": [
+    {
+     "name": "screen_id",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "class",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "entry_kind",
+     "class": "공통",
+     "basis": "actions_summary.csv = C# 소스 추출"
+    },
+    {
+     "name": "entry",
+     "class": "공통",
+     "basis": "actions_summary.csv = C# 소스 추출"
+    },
+    {
+     "name": "handler",
+     "class": "공통",
+     "basis": "actions_summary.csv = C# 소스 추출"
+    },
+    {
+     "name": "methods",
+     "class": "공통",
+     "basis": "actions_summary.csv = C# 소스 추출"
+    },
+    {
+     "name": "statements",
+     "class": "공통",
+     "basis": "actions_summary.csv = C# 소스 추출"
+    },
+    {
+     "name": "rows",
+     "class": "공통",
+     "basis": "actions_summary.csv = C# 소스 추출"
+    },
+    {
+     "name": "classified",
+     "class": "공통",
+     "basis": "actions_summary.csv = C# 소스 추출"
+    },
+    {
+     "name": "other",
+     "class": "공통",
+     "basis": "actions_summary.csv = C# 소스 추출"
+    },
+    {
+     "name": "call_ext",
+     "class": "공통",
+     "basis": "actions_summary.csv = C# 소스 추출"
+    },
+    {
+     "name": "classified_pct",
+     "class": "공통",
+     "basis": "actions_summary.csv = C# 소스 추출"
+    },
+    {
+     "name": "by_kind",
+     "class": "공통",
+     "basis": "actions_summary.csv = C# 소스 추출"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "cell_prereq.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/cell_prereq.csv",
+   "files": 445,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "target",
+    "except",
+    "prereq",
+    "scope",
+    "cond_kind",
+    "msg",
+    "cond",
+    "ref"
+   ],
+   "header_source": "Doc/asisfacts/screens/DEMO001/cell_prereq.csv",
+   "header_source_files": 445,
+   "columns": [
+    {
+     "name": "target",
+     "class": "공통",
+     "basis": "cell_prereq.csv = C# 소스 추출"
+    },
+    {
+     "name": "except",
+     "class": "공통",
+     "basis": "cell_prereq.csv = C# 소스 추출"
+    },
+    {
+     "name": "prereq",
+     "class": "공통",
+     "basis": "cell_prereq.csv = C# 소스 추출"
+    },
+    {
+     "name": "scope",
+     "class": "공통",
+     "basis": "cell_prereq.csv = C# 소스 추출"
+    },
+    {
+     "name": "cond_kind",
+     "class": "공통",
+     "basis": "cell_prereq.csv = C# 소스 추출"
+    },
+    {
+     "name": "msg",
+     "class": "공통",
+     "basis": "cell_prereq.csv = C# 소스 추출"
+    },
+    {
+     "name": "cond",
+     "class": "공통",
+     "basis": "cell_prereq.csv = C# 소스 추출"
+    },
+    {
+     "name": "ref",
+     "class": "공통",
+     "basis": "위치 열"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "commented_calls.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/commented_calls.csv",
+   "files": 445,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "variant",
+    "file",
+    "line",
+    "kind",
+    "candidate",
+    "key",
+    "status"
+   ],
+   "header_source": "Doc/asisfacts/screens/DEMO001/commented_calls.csv",
+   "header_source_files": 445,
+   "columns": [
+    {
+     "name": "variant",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "file",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "line",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "kind",
+     "class": "공통",
+     "basis": "commented_calls.csv = C# 소스 추출"
+    },
+    {
+     "name": "candidate",
+     "class": "공통",
+     "basis": "commented_calls.csv = C# 소스 추출"
+    },
+    {
+     "name": "key",
+     "class": "공통",
+     "basis": "commented_calls.csv = C# 소스 추출"
+    },
+    {
+     "name": "status",
+     "class": "공통",
+     "basis": "commented_calls.csv = C# 소스 추출"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "controls.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/controls.csv",
+   "files": 445,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "variant",
+    "file",
+    "class",
+    "name",
+    "type",
+    "parent",
+    "line"
+   ],
+   "header_source": "Doc/asisfacts/screens/DEMO001/controls.csv",
+   "header_source_files": 445,
+   "columns": [
+    {
+     "name": "variant",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "file",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "class",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "name",
+     "class": "공통",
+     "basis": "controls.csv = C# 소스 추출"
+    },
+    {
+     "name": "type",
+     "class": "공통",
+     "basis": "controls.csv = C# 소스 추출"
+    },
+    {
+     "name": "parent",
+     "class": "공통",
+     "basis": "controls.csv = C# 소스 추출"
+    },
+    {
+     "name": "line",
+     "class": "공통",
+     "basis": "위치 열"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "dbmeta_dbo_TB_FX_ProgramInfo.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/dbmeta_dbo_TB_FX_ProgramInfo.csv",
+   "files": 335,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "ProgramID",
+    "ProgramPath",
+    "ClassName",
+    "ProgramName",
+    "UseYN",
+    "RegtUserID",
+    "RegtDateTime",
+    "UpdateUserID",
+    "UpdateDateTime",
+    "ProgramPath2",
+    "ProgramPath3"
+   ],
+   "header_source": "Doc/asisfacts/screens/DEMO001/dbmeta_dbo_TB_FX_ProgramInfo.csv",
+   "header_source_files": 335,
+   "columns": [
+    {
+     "name": "ProgramID",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_ProgramInfo 열 그대로"
+    },
+    {
+     "name": "ProgramPath",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_ProgramInfo 열 그대로"
+    },
+    {
+     "name": "ClassName",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_ProgramInfo 열 그대로"
+    },
+    {
+     "name": "ProgramName",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_ProgramInfo 열 그대로"
+    },
+    {
+     "name": "UseYN",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_ProgramInfo 열 그대로"
+    },
+    {
+     "name": "RegtUserID",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_ProgramInfo 열 그대로"
+    },
+    {
+     "name": "RegtDateTime",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_ProgramInfo 열 그대로"
+    },
+    {
+     "name": "UpdateUserID",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_ProgramInfo 열 그대로"
+    },
+    {
+     "name": "UpdateDateTime",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_ProgramInfo 열 그대로"
+    },
+    {
+     "name": "ProgramPath2",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_ProgramInfo 열 그대로"
+    },
+    {
+     "name": "ProgramPath3",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_ProgramInfo 열 그대로"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "endpoints.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/endpoints.csv",
+   "files": 445,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "variant",
+    "file",
+    "class",
+    "member",
+    "line",
+    "site_kind",
+    "kind",
+    "candidate",
+    "key",
+    "status",
+    "sp_or_sql",
+    "objects",
+    "via",
+    "detail"
+   ],
+   "header_source": "Doc/asisfacts/screens/DEMO001/endpoints.csv",
+   "header_source_files": 445,
+   "columns": [
+    {
+     "name": "variant",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "file",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "class",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "member",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "line",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "site_kind",
+     "class": "공통",
+     "basis": "endpoints.csv = C# 소스 추출"
+    },
+    {
+     "name": "kind",
+     "class": "공통",
+     "basis": "endpoints.csv = C# 소스 추출"
+    },
+    {
+     "name": "candidate",
+     "class": "공통",
+     "basis": "endpoints.csv = C# 소스 추출"
+    },
+    {
+     "name": "key",
+     "class": "공통",
+     "basis": "endpoints.csv = C# 소스 추출"
+    },
+    {
+     "name": "status",
+     "class": "공통",
+     "basis": "endpoints.csv = C# 소스 추출"
+    },
+    {
+     "name": "sp_or_sql",
+     "class": "공통",
+     "basis": "endpoints.csv = C# 소스 추출"
+    },
+    {
+     "name": "objects",
+     "class": "공통",
+     "basis": "endpoints.csv = C# 소스 추출"
+    },
+    {
+     "name": "via",
+     "class": "공통",
+     "basis": "endpoints.csv = C# 소스 추출"
+    },
+    {
+     "name": "detail",
+     "class": "공통",
+     "basis": "endpoints.csv = C# 소스 추출"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "events.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/events.csv",
+   "files": 445,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "variant",
+    "file",
+    "class",
+    "member",
+    "line",
+    "target",
+    "event",
+    "handler",
+    "op"
+   ],
+   "header_source": "Doc/asisfacts/screens/DEMO001/events.csv",
+   "header_source_files": 445,
+   "columns": [
+    {
+     "name": "variant",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "file",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "class",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "member",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "line",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "target",
+     "class": "공통",
+     "basis": "events.csv = C# 소스 추출"
+    },
+    {
+     "name": "event",
+     "class": "공통",
+     "basis": "events.csv = C# 소스 추출"
+    },
+    {
+     "name": "handler",
+     "class": "공통",
+     "basis": "events.csv = C# 소스 추출"
+    },
+    {
+     "name": "op",
+     "class": "공통",
+     "basis": "events.csv = C# 소스 추출"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "files.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/files.csv",
+   "files": 445,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "variant",
+    "file",
+    "project",
+    "lines",
+    "encoding",
+    "sha256",
+    "parse_errors",
+    "sln_registered"
+   ],
+   "header_source": "Doc/asisfacts/screens/DEMO001/files.csv",
+   "header_source_files": 445,
+   "columns": [
+    {
+     "name": "variant",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "file",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "project",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "lines",
+     "class": "공통",
+     "basis": "files.csv = C# 소스 추출"
+    },
+    {
+     "name": "encoding",
+     "class": "공통",
+     "basis": "files.csv = C# 소스 추출"
+    },
+    {
+     "name": "sha256",
+     "class": "공통",
+     "basis": "files.csv = C# 소스 추출"
+    },
+    {
+     "name": "parse_errors",
+     "class": "공통",
+     "basis": "files.csv = C# 소스 추출"
+    },
+    {
+     "name": "sln_registered",
+     "class": "공통",
+     "basis": "files.csv = C# 소스 추출"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "flow.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/flow.csv",
+   "files": 445,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "variant",
+    "file",
+    "class",
+    "entry_kind",
+    "entry",
+    "path",
+    "member",
+    "line",
+    "endpoint",
+    "status",
+    "sp_or_sql",
+    "objects"
+   ],
+   "header_source": "Doc/asisfacts/screens/DEMO001/flow.csv",
+   "header_source_files": 445,
+   "columns": [
+    {
+     "name": "variant",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "file",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "class",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "entry_kind",
+     "class": "공통",
+     "basis": "flow.csv = C# 소스 추출"
+    },
+    {
+     "name": "entry",
+     "class": "공통",
+     "basis": "flow.csv = C# 소스 추출"
+    },
+    {
+     "name": "path",
+     "class": "공통",
+     "basis": "flow.csv = C# 소스 추출"
+    },
+    {
+     "name": "member",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "line",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "endpoint",
+     "class": "공통",
+     "basis": "flow.csv = C# 소스 추출"
+    },
+    {
+     "name": "status",
+     "class": "공통",
+     "basis": "flow.csv = C# 소스 추출"
+    },
+    {
+     "name": "sp_or_sql",
+     "class": "공통",
+     "basis": "flow.csv = C# 소스 추출"
+    },
+    {
+     "name": "objects",
+     "class": "공통",
+     "basis": "flow.csv = C# 소스 추출"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "grid_code.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/grid_code.csv",
+   "files": 445,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "variant",
+    "file",
+    "class",
+    "member",
+    "line",
+    "sheet_hint",
+    "kind",
+    "api",
+    "source",
+    "header",
+    "field",
+    "columns",
+    "args",
+    "arg_names",
+    "conditions",
+    "raw"
+   ],
+   "header_source": "Doc/asisfacts/screens/DEMO001/grid_code.csv",
+   "header_source_files": 445,
+   "columns": [
+    {
+     "name": "variant",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "file",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "class",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "member",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "line",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "sheet_hint",
+     "class": "확장_FarPoint",
+     "basis": "grid_code.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "kind",
+     "class": "확장_FarPoint",
+     "basis": "grid_code.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "api",
+     "class": "확장_FarPoint",
+     "basis": "grid_code.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "source",
+     "class": "확장_FarPoint",
+     "basis": "grid_code.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "header",
+     "class": "확장_FarPoint",
+     "basis": "grid_code.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "field",
+     "class": "확장_FarPoint",
+     "basis": "grid_code.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "columns",
+     "class": "확장_FarPoint",
+     "basis": "grid_code.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "args",
+     "class": "확장_FarPoint",
+     "basis": "grid_code.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "arg_names",
+     "class": "확장_FarPoint",
+     "basis": "grid_code.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "conditions",
+     "class": "확장_FarPoint",
+     "basis": "grid_code.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "raw",
+     "class": "공통",
+     "basis": "위치 열"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "grid_columns_asis.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/grid_columns_asis.csv",
+   "files": 445,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "sheet",
+    "column",
+    "source",
+    "class",
+    "ref",
+    "label",
+    "cell_type",
+    "combo_data_type",
+    "merge_policy",
+    "merge_src",
+    "width",
+    "visible",
+    "halign",
+    "decimals",
+    "max_length",
+    "conditions"
+   ],
+   "header_source": "Doc/asisfacts/screens/DEMO001/grid_columns_asis.csv",
+   "header_source_files": 445,
+   "columns": [
+    {
+     "name": "sheet",
+     "class": "확장_FarPoint",
+     "basis": "grid_columns_asis.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "column",
+     "class": "확장_FarPoint",
+     "basis": "grid_columns_asis.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "source",
+     "class": "확장_FarPoint",
+     "basis": "grid_columns_asis.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "class",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "ref",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "label",
+     "class": "확장_FarPoint",
+     "basis": "grid_columns_asis.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "cell_type",
+     "class": "확장_FarPoint",
+     "basis": "grid_columns_asis.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "combo_data_type",
+     "class": "확장_FarPoint",
+     "basis": "grid_columns_asis.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "merge_policy",
+     "class": "확장_FarPoint",
+     "basis": "grid_columns_asis.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "merge_src",
+     "class": "확장_FarPoint",
+     "basis": "grid_columns_asis.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "width",
+     "class": "확장_FarPoint",
+     "basis": "grid_columns_asis.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "visible",
+     "class": "확장_FarPoint",
+     "basis": "grid_columns_asis.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "halign",
+     "class": "확장_FarPoint",
+     "basis": "grid_columns_asis.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "decimals",
+     "class": "확장_FarPoint",
+     "basis": "grid_columns_asis.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "max_length",
+     "class": "확장_FarPoint",
+     "basis": "grid_columns_asis.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "conditions",
+     "class": "확장_FarPoint",
+     "basis": "grid_columns_asis.csv = FarPoint Spread API 추출"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "grid_effective.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/grid_effective.csv",
+   "files": 445,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "sheet",
+    "sheet_rule",
+    "column",
+    "label",
+    "source",
+    "40",
+    "81",
+    "81_HD",
+    "81_HG",
+    "81_HM",
+    "81_ST",
+    "81_UC",
+    "82",
+    "EE",
+    "EE_HD",
+    "EE_HG",
+    "EE_HM",
+    "EE_ST",
+    "EE_UC"
+   ],
+   "header_source": "Doc/asisfacts/screens/DEMO001/grid_effective.csv",
+   "header_source_files": 445,
+   "columns": [
+    {
+     "name": "sheet",
+     "class": "확장_FarPoint",
+     "basis": "grid_effective.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "sheet_rule",
+     "class": "확장_SCM메타",
+     "basis": "SCM_MST_SHEET_COLUMNS 시트 규칙"
+    },
+    {
+     "name": "column",
+     "class": "확장_FarPoint",
+     "basis": "grid_effective.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "label",
+     "class": "확장_FarPoint",
+     "basis": "grid_effective.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "source",
+     "class": "확장_FarPoint",
+     "basis": "grid_effective.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "40",
+     "class": "확장_SCM메타",
+     "basis": "SCM_MST_SHEET_COLUMNS.DIVISION_ID 값이 열 이름"
+    },
+    {
+     "name": "81",
+     "class": "확장_SCM메타",
+     "basis": "SCM_MST_SHEET_COLUMNS.DIVISION_ID 값이 열 이름"
+    },
+    {
+     "name": "81_HD",
+     "class": "확장_SCM메타",
+     "basis": "SCM_MST_SHEET_COLUMNS.DIVISION_ID 값이 열 이름"
+    },
+    {
+     "name": "81_HG",
+     "class": "확장_SCM메타",
+     "basis": "SCM_MST_SHEET_COLUMNS.DIVISION_ID 값이 열 이름"
+    },
+    {
+     "name": "81_HM",
+     "class": "확장_SCM메타",
+     "basis": "SCM_MST_SHEET_COLUMNS.DIVISION_ID 값이 열 이름"
+    },
+    {
+     "name": "81_ST",
+     "class": "확장_SCM메타",
+     "basis": "SCM_MST_SHEET_COLUMNS.DIVISION_ID 값이 열 이름"
+    },
+    {
+     "name": "81_UC",
+     "class": "확장_SCM메타",
+     "basis": "SCM_MST_SHEET_COLUMNS.DIVISION_ID 값이 열 이름"
+    },
+    {
+     "name": "82",
+     "class": "확장_SCM메타",
+     "basis": "SCM_MST_SHEET_COLUMNS.DIVISION_ID 값이 열 이름"
+    },
+    {
+     "name": "EE",
+     "class": "확장_SCM메타",
+     "basis": "SCM_MST_SHEET_COLUMNS.DIVISION_ID 값이 열 이름"
+    },
+    {
+     "name": "EE_HD",
+     "class": "확장_SCM메타",
+     "basis": "SCM_MST_SHEET_COLUMNS.DIVISION_ID 값이 열 이름"
+    },
+    {
+     "name": "EE_HG",
+     "class": "확장_SCM메타",
+     "basis": "SCM_MST_SHEET_COLUMNS.DIVISION_ID 값이 열 이름"
+    },
+    {
+     "name": "EE_HM",
+     "class": "확장_SCM메타",
+     "basis": "SCM_MST_SHEET_COLUMNS.DIVISION_ID 값이 열 이름"
+    },
+    {
+     "name": "EE_ST",
+     "class": "확장_SCM메타",
+     "basis": "SCM_MST_SHEET_COLUMNS.DIVISION_ID 값이 열 이름"
+    },
+    {
+     "name": "EE_UC",
+     "class": "확장_SCM메타",
+     "basis": "SCM_MST_SHEET_COLUMNS.DIVISION_ID 값이 열 이름"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "members.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/members.csv",
+   "files": 445,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "variant",
+    "file",
+    "class",
+    "member",
+    "kind",
+    "modifiers",
+    "params",
+    "line",
+    "end_line",
+    "lines"
+   ],
+   "header_source": "Doc/asisfacts/screens/DEMO001/members.csv",
+   "header_source_files": 445,
+   "columns": [
+    {
+     "name": "variant",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "file",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "class",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "member",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "kind",
+     "class": "공통",
+     "basis": "members.csv = C# 소스 추출"
+    },
+    {
+     "name": "modifiers",
+     "class": "공통",
+     "basis": "members.csv = C# 소스 추출"
+    },
+    {
+     "name": "params",
+     "class": "공통",
+     "basis": "members.csv = C# 소스 추출"
+    },
+    {
+     "name": "line",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "end_line",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "lines",
+     "class": "공통",
+     "basis": "members.csv = C# 소스 추출"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "meta_reads.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/meta_reads.csv",
+   "files": 445,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "variant",
+    "file",
+    "class",
+    "member",
+    "line",
+    "receiver",
+    "column",
+    "via"
+   ],
+   "header_source": "Doc/asisfacts/screens/DEMO001/meta_reads.csv",
+   "header_source_files": 445,
+   "columns": [
+    {
+     "name": "variant",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "file",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "class",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "member",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "line",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "receiver",
+     "class": "공통",
+     "basis": "meta_reads.csv = C# 소스 추출"
+    },
+    {
+     "name": "column",
+     "class": "공통",
+     "basis": "meta_reads.csv = C# 소스 추출"
+    },
+    {
+     "name": "via",
+     "class": "공통",
+     "basis": "meta_reads.csv = C# 소스 추출"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "props.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/props.csv",
+   "files": 445,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "variant",
+    "file",
+    "class",
+    "member",
+    "line",
+    "target",
+    "prop",
+    "value"
+   ],
+   "header_source": "Doc/asisfacts/screens/DEMO001/props.csv",
+   "header_source_files": 445,
+   "columns": [
+    {
+     "name": "variant",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "file",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "class",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "member",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "line",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "target",
+     "class": "공통",
+     "basis": "props.csv = C# 소스 추출"
+    },
+    {
+     "name": "prop",
+     "class": "공통",
+     "basis": "props.csv = C# 소스 추출"
+    },
+    {
+     "name": "value",
+     "class": "공통",
+     "basis": "props.csv = C# 소스 추출"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "sort_rules.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/sort_rules.csv",
+   "files": 445,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "screen_id",
+    "kind",
+    "sp",
+    "file",
+    "line",
+    "guard",
+    "keys",
+    "raw",
+    "depth",
+    "note"
+   ],
+   "header_source": "Doc/asisfacts/screens/DEMO001/sort_rules.csv",
+   "header_source_files": 445,
+   "columns": [
+    {
+     "name": "screen_id",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "kind",
+     "class": "공통",
+     "basis": "sort_rules.csv = C# 소스 추출"
+    },
+    {
+     "name": "sp",
+     "class": "공통",
+     "basis": "sort_rules.csv = C# 소스 추출"
+    },
+    {
+     "name": "file",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "line",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "guard",
+     "class": "공통",
+     "basis": "sort_rules.csv = C# 소스 추출"
+    },
+    {
+     "name": "keys",
+     "class": "공통",
+     "basis": "sort_rules.csv = C# 소스 추출"
+    },
+    {
+     "name": "raw",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "depth",
+     "class": "공통",
+     "basis": "sort_rules.csv = C# 소스 추출"
+    },
+    {
+     "name": "note",
+     "class": "공통",
+     "basis": "sort_rules.csv = C# 소스 추출"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "dbmeta_dbo_SCM_ADM_DB_SCRIPT_BACKUP.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/dbmeta_dbo_SCM_ADM_DB_SCRIPT_BACKUP.csv",
+   "files": 208,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "backup_dt",
+    "fp_db_name",
+    "type",
+    "script_nm",
+    "object_id",
+    "colid",
+    "text"
+   ],
+   "header_source": "Doc/asisfacts/screens/DM0003/dbmeta_dbo_SCM_ADM_DB_SCRIPT_BACKUP.csv",
+   "header_source_files": 208,
+   "columns": [
+    {
+     "name": "backup_dt",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_DB_SCRIPT_BACKUP 열 그대로"
+    },
+    {
+     "name": "fp_db_name",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_DB_SCRIPT_BACKUP 열 그대로"
+    },
+    {
+     "name": "type",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_DB_SCRIPT_BACKUP 열 그대로"
+    },
+    {
+     "name": "script_nm",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_DB_SCRIPT_BACKUP 열 그대로"
+    },
+    {
+     "name": "object_id",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_DB_SCRIPT_BACKUP 열 그대로"
+    },
+    {
+     "name": "colid",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_DB_SCRIPT_BACKUP 열 그대로"
+    },
+    {
+     "name": "text",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_DB_SCRIPT_BACKUP 열 그대로"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "dbmeta_dbo_SCM_MST_SHEET_COLUMNS.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/dbmeta_dbo_SCM_MST_SHEET_COLUMNS.csv",
+   "files": 321,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "PROGRAM_ID",
+    "SHEET_NAME",
+    "COLUMN_NAME",
+    "COLUMN_LABEL_NAME",
+    "SORT_ORDER_NO",
+    "DATA_SORT_METHOD_CODE",
+    "SMALL_CLASS_LABEL_NAME",
+    "LARGE_CLASS_LABEL_NAME",
+    "FIXED_FLAG",
+    "COLUMN_WIDTH",
+    "CELL_CONTROL_OBJECT_TYPE_CODE",
+    "CELL_COMBO_DATA_TYPE",
+    "DATA_SCALE_NUMBER",
+    "DATA_MAX_LENGTH",
+    "HORIZONTAL_ALIGN_CODE",
+    "UPPERCASE_APPLY_FLAG",
+    "VISIBLE_FLAG",
+    "DIVISION_ID",
+    "DEFAULT_FLAG",
+    "USER_SELECTABLE_FLAG",
+    "VALID_YN",
+    "CREATED_BY",
+    "CREATION_DATE",
+    "LAST_UPDATED_BY",
+    "LAST_UPDATE_DATE",
+    "ATTRIBUTE1",
+    "ATTRIBUTE2",
+    "ATTRIBUTE3",
+    "ATTRIBUTE4",
+    "ATTRIBUTE5",
+    "ATTRIBUTE6",
+    "ATTRIBUTE7",
+    "ATTRIBUTE8",
+    "ATTRIBUTE9",
+    "ATTRIBUTE10",
+    "INPUT_TP_CD"
+   ],
+   "header_source": "Doc/asisfacts/screens/DM0003/dbmeta_dbo_SCM_MST_SHEET_COLUMNS.csv",
+   "header_source_files": 321,
+   "columns": [
+    {
+     "name": "PROGRAM_ID",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS 열 그대로"
+    },
+    {
+     "name": "SHEET_NAME",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS 열 그대로"
+    },
+    {
+     "name": "COLUMN_NAME",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS 열 그대로"
+    },
+    {
+     "name": "COLUMN_LABEL_NAME",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS 열 그대로"
+    },
+    {
+     "name": "SORT_ORDER_NO",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS 열 그대로"
+    },
+    {
+     "name": "DATA_SORT_METHOD_CODE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS 열 그대로"
+    },
+    {
+     "name": "SMALL_CLASS_LABEL_NAME",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS 열 그대로"
+    },
+    {
+     "name": "LARGE_CLASS_LABEL_NAME",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS 열 그대로"
+    },
+    {
+     "name": "FIXED_FLAG",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS 열 그대로"
+    },
+    {
+     "name": "COLUMN_WIDTH",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS 열 그대로"
+    },
+    {
+     "name": "CELL_CONTROL_OBJECT_TYPE_CODE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS 열 그대로"
+    },
+    {
+     "name": "CELL_COMBO_DATA_TYPE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS 열 그대로"
+    },
+    {
+     "name": "DATA_SCALE_NUMBER",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS 열 그대로"
+    },
+    {
+     "name": "DATA_MAX_LENGTH",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS 열 그대로"
+    },
+    {
+     "name": "HORIZONTAL_ALIGN_CODE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS 열 그대로"
+    },
+    {
+     "name": "UPPERCASE_APPLY_FLAG",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS 열 그대로"
+    },
+    {
+     "name": "VISIBLE_FLAG",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS 열 그대로"
+    },
+    {
+     "name": "DIVISION_ID",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS 열 그대로"
+    },
+    {
+     "name": "DEFAULT_FLAG",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS 열 그대로"
+    },
+    {
+     "name": "USER_SELECTABLE_FLAG",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS 열 그대로"
+    },
+    {
+     "name": "VALID_YN",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS 열 그대로"
+    },
+    {
+     "name": "CREATED_BY",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS 열 그대로"
+    },
+    {
+     "name": "CREATION_DATE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS 열 그대로"
+    },
+    {
+     "name": "LAST_UPDATED_BY",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS 열 그대로"
+    },
+    {
+     "name": "LAST_UPDATE_DATE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE1",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE2",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE3",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE4",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE5",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE6",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE7",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE8",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE9",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE10",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS 열 그대로"
+    },
+    {
+     "name": "INPUT_TP_CD",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS 열 그대로"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "dbmeta_dbo_SCM_MST_SHEET_MEASURE.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/dbmeta_dbo_SCM_MST_SHEET_MEASURE.csv",
+   "files": 77,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "PROGRAM_ID",
+    "SHEET_NAME",
+    "COLUMN_NAME",
+    "COLUMN_LABEL_NAME",
+    "SORT_ORDER_NO",
+    "SMALL_CLASS_LABEL_NAME",
+    "LARGE_CLASS_LABEL_NAME",
+    "DEFAULT_FLAG",
+    "USER_SELECTABLE_FLAG",
+    "DIVISION_ID",
+    "VALID_YN",
+    "CREATED_BY",
+    "CREATION_DATE",
+    "LAST_UPDATED_BY",
+    "LAST_UPDATE_DATE",
+    "ATTRIBUTE1",
+    "ATTRIBUTE2",
+    "ATTRIBUTE3",
+    "ATTRIBUTE4",
+    "ATTRIBUTE5",
+    "ATTRIBUTE6",
+    "ATTRIBUTE7",
+    "ATTRIBUTE8",
+    "ATTRIBUTE9",
+    "ATTRIBUTE10",
+    "INPUT_TP_CD"
+   ],
+   "header_source": "Doc/asisfacts/screens/DM0003/dbmeta_dbo_SCM_MST_SHEET_MEASURE.csv",
+   "header_source_files": 77,
+   "columns": [
+    {
+     "name": "PROGRAM_ID",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_MEASURE 열 그대로"
+    },
+    {
+     "name": "SHEET_NAME",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_MEASURE 열 그대로"
+    },
+    {
+     "name": "COLUMN_NAME",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_MEASURE 열 그대로"
+    },
+    {
+     "name": "COLUMN_LABEL_NAME",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_MEASURE 열 그대로"
+    },
+    {
+     "name": "SORT_ORDER_NO",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_MEASURE 열 그대로"
+    },
+    {
+     "name": "SMALL_CLASS_LABEL_NAME",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_MEASURE 열 그대로"
+    },
+    {
+     "name": "LARGE_CLASS_LABEL_NAME",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_MEASURE 열 그대로"
+    },
+    {
+     "name": "DEFAULT_FLAG",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_MEASURE 열 그대로"
+    },
+    {
+     "name": "USER_SELECTABLE_FLAG",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_MEASURE 열 그대로"
+    },
+    {
+     "name": "DIVISION_ID",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_MEASURE 열 그대로"
+    },
+    {
+     "name": "VALID_YN",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_MEASURE 열 그대로"
+    },
+    {
+     "name": "CREATED_BY",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_MEASURE 열 그대로"
+    },
+    {
+     "name": "CREATION_DATE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_MEASURE 열 그대로"
+    },
+    {
+     "name": "LAST_UPDATED_BY",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_MEASURE 열 그대로"
+    },
+    {
+     "name": "LAST_UPDATE_DATE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_MEASURE 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE1",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_MEASURE 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE2",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_MEASURE 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE3",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_MEASURE 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE4",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_MEASURE 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE5",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_MEASURE 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE6",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_MEASURE 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE7",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_MEASURE 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE8",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_MEASURE 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE9",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_MEASURE 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE10",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_MEASURE 열 그대로"
+    },
+    {
+     "name": "INPUT_TP_CD",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_MEASURE 열 그대로"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "dbmeta_dbo_TB_FX_GroupMenuAuth.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/dbmeta_dbo_TB_FX_GroupMenuAuth.csv",
+   "files": 313,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "GroupID",
+    "MenuID",
+    "BasicACLC",
+    "BasicACLR",
+    "BasicACLU",
+    "BasicACLD",
+    "ExtendedACL",
+    "UseYN",
+    "RegtUserID",
+    "RegtDateTime",
+    "UpdateUserID",
+    "UpdateDateTime"
+   ],
+   "header_source": "Doc/asisfacts/screens/DM0003/dbmeta_dbo_TB_FX_GroupMenuAuth.csv",
+   "header_source_files": 313,
+   "columns": [
+    {
+     "name": "GroupID",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_GroupMenuAuth 열 그대로"
+    },
+    {
+     "name": "MenuID",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_GroupMenuAuth 열 그대로"
+    },
+    {
+     "name": "BasicACLC",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_GroupMenuAuth 열 그대로"
+    },
+    {
+     "name": "BasicACLR",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_GroupMenuAuth 열 그대로"
+    },
+    {
+     "name": "BasicACLU",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_GroupMenuAuth 열 그대로"
+    },
+    {
+     "name": "BasicACLD",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_GroupMenuAuth 열 그대로"
+    },
+    {
+     "name": "ExtendedACL",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_GroupMenuAuth 열 그대로"
+    },
+    {
+     "name": "UseYN",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_GroupMenuAuth 열 그대로"
+    },
+    {
+     "name": "RegtUserID",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_GroupMenuAuth 열 그대로"
+    },
+    {
+     "name": "RegtDateTime",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_GroupMenuAuth 열 그대로"
+    },
+    {
+     "name": "UpdateUserID",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_GroupMenuAuth 열 그대로"
+    },
+    {
+     "name": "UpdateDateTime",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_GroupMenuAuth 열 그대로"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "dbmeta_dbo_TB_FX_MenuItemInfo.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/dbmeta_dbo_TB_FX_MenuItemInfo.csv",
+   "files": 330,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "MenuID",
+    "ProgramID",
+    "PrntMenuID",
+    "Title",
+    "Description",
+    "Parameter",
+    "SortOrder",
+    "MenuLevel",
+    "MenuAction",
+    "CollapsedIconClass",
+    "ExpandedIconClass",
+    "IconName",
+    "Icon",
+    "Expanded",
+    "MenuVisible",
+    "UseYN",
+    "RegtUserID",
+    "RegtDateTime",
+    "UpdateUserID",
+    "UpdateDateTime",
+    "Attribute1",
+    "Attribute2",
+    "Attribute3",
+    "Attribute4",
+    "Attribute5",
+    "Attribute6",
+    "Attribute7",
+    "Attribute8",
+    "Attribute9",
+    "Attribute10"
+   ],
+   "header_source": "Doc/asisfacts/screens/DM0003/dbmeta_dbo_TB_FX_MenuItemInfo.csv",
+   "header_source_files": 330,
+   "columns": [
+    {
+     "name": "MenuID",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_MenuItemInfo 열 그대로"
+    },
+    {
+     "name": "ProgramID",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_MenuItemInfo 열 그대로"
+    },
+    {
+     "name": "PrntMenuID",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_MenuItemInfo 열 그대로"
+    },
+    {
+     "name": "Title",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_MenuItemInfo 열 그대로"
+    },
+    {
+     "name": "Description",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_MenuItemInfo 열 그대로"
+    },
+    {
+     "name": "Parameter",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_MenuItemInfo 열 그대로"
+    },
+    {
+     "name": "SortOrder",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_MenuItemInfo 열 그대로"
+    },
+    {
+     "name": "MenuLevel",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_MenuItemInfo 열 그대로"
+    },
+    {
+     "name": "MenuAction",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_MenuItemInfo 열 그대로"
+    },
+    {
+     "name": "CollapsedIconClass",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_MenuItemInfo 열 그대로"
+    },
+    {
+     "name": "ExpandedIconClass",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_MenuItemInfo 열 그대로"
+    },
+    {
+     "name": "IconName",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_MenuItemInfo 열 그대로"
+    },
+    {
+     "name": "Icon",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_MenuItemInfo 열 그대로"
+    },
+    {
+     "name": "Expanded",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_MenuItemInfo 열 그대로"
+    },
+    {
+     "name": "MenuVisible",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_MenuItemInfo 열 그대로"
+    },
+    {
+     "name": "UseYN",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_MenuItemInfo 열 그대로"
+    },
+    {
+     "name": "RegtUserID",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_MenuItemInfo 열 그대로"
+    },
+    {
+     "name": "RegtDateTime",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_MenuItemInfo 열 그대로"
+    },
+    {
+     "name": "UpdateUserID",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_MenuItemInfo 열 그대로"
+    },
+    {
+     "name": "UpdateDateTime",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_MenuItemInfo 열 그대로"
+    },
+    {
+     "name": "Attribute1",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_MenuItemInfo 열 그대로"
+    },
+    {
+     "name": "Attribute2",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_MenuItemInfo 열 그대로"
+    },
+    {
+     "name": "Attribute3",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_MenuItemInfo 열 그대로"
+    },
+    {
+     "name": "Attribute4",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_MenuItemInfo 열 그대로"
+    },
+    {
+     "name": "Attribute5",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_MenuItemInfo 열 그대로"
+    },
+    {
+     "name": "Attribute6",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_MenuItemInfo 열 그대로"
+    },
+    {
+     "name": "Attribute7",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_MenuItemInfo 열 그대로"
+    },
+    {
+     "name": "Attribute8",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_MenuItemInfo 열 그대로"
+    },
+    {
+     "name": "Attribute9",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_MenuItemInfo 열 그대로"
+    },
+    {
+     "name": "Attribute10",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_MenuItemInfo 열 그대로"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "dbmeta_dbo_TB_FX_SearchCondition.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/dbmeta_dbo_TB_FX_SearchCondition.csv",
+   "files": 218,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "GroupID",
+    "UserID",
+    "MenuID",
+    "ControlName",
+    "ControlValue"
+   ],
+   "header_source": "Doc/asisfacts/screens/DM0003/dbmeta_dbo_TB_FX_SearchCondition.csv",
+   "header_source_files": 218,
+   "columns": [
+    {
+     "name": "GroupID",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_SearchCondition 열 그대로"
+    },
+    {
+     "name": "UserID",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_SearchCondition 열 그대로"
+    },
+    {
+     "name": "MenuID",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_SearchCondition 열 그대로"
+    },
+    {
+     "name": "ControlName",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_SearchCondition 열 그대로"
+    },
+    {
+     "name": "ControlValue",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_SearchCondition 열 그대로"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "grid_diff.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/grid_diff.csv",
+   "files": 321,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "program_id",
+    "sheet",
+    "division",
+    "diff",
+    "column",
+    "rule"
+   ],
+   "header_source": "Doc/asisfacts/screens/DM0003/grid_diff.csv",
+   "header_source_files": 321,
+   "columns": [
+    {
+     "name": "program_id",
+     "class": "확장_SCM메타",
+     "basis": "grid_diff.csv = SCM_MST_SHEET_COLUMNS 행 비교"
+    },
+    {
+     "name": "sheet",
+     "class": "확장_SCM메타",
+     "basis": "grid_diff.csv = SCM_MST_SHEET_COLUMNS 행 비교"
+    },
+    {
+     "name": "division",
+     "class": "확장_SCM메타",
+     "basis": "grid_diff.csv = SCM_MST_SHEET_COLUMNS 행 비교"
+    },
+    {
+     "name": "diff",
+     "class": "확장_SCM메타",
+     "basis": "grid_diff.csv = SCM_MST_SHEET_COLUMNS 행 비교"
+    },
+    {
+     "name": "column",
+     "class": "확장_SCM메타",
+     "basis": "grid_diff.csv = SCM_MST_SHEET_COLUMNS 행 비교"
+    },
+    {
+     "name": "rule",
+     "class": "확장_SCM메타",
+     "basis": "grid_diff.csv = SCM_MST_SHEET_COLUMNS 행 비교"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "grid_rule.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/grid_rule.csv",
+   "files": 321,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "table",
+    "program_id",
+    "sheet",
+    "sort",
+    "column",
+    "label",
+    "cell_type",
+    "width",
+    "division_id(raw)",
+    "visible",
+    "valid",
+    "default",
+    "user_selectable",
+    "40",
+    "81",
+    "81_HD",
+    "81_HG",
+    "81_HM",
+    "81_ST",
+    "81_UC",
+    "82",
+    "EE",
+    "EE_HD",
+    "EE_HG",
+    "EE_HM",
+    "EE_ST",
+    "EE_UC"
+   ],
+   "header_source": "Doc/asisfacts/screens/DM0003/grid_rule.csv",
+   "header_source_files": 321,
+   "columns": [
+    {
+     "name": "table",
+     "class": "확장_SCM메타",
+     "basis": "grid_rule.csv = SCM_MST_SHEET_COLUMNS 행 비교"
+    },
+    {
+     "name": "program_id",
+     "class": "확장_SCM메타",
+     "basis": "grid_rule.csv = SCM_MST_SHEET_COLUMNS 행 비교"
+    },
+    {
+     "name": "sheet",
+     "class": "확장_SCM메타",
+     "basis": "grid_rule.csv = SCM_MST_SHEET_COLUMNS 행 비교"
+    },
+    {
+     "name": "sort",
+     "class": "확장_SCM메타",
+     "basis": "grid_rule.csv = SCM_MST_SHEET_COLUMNS 행 비교"
+    },
+    {
+     "name": "column",
+     "class": "확장_SCM메타",
+     "basis": "grid_rule.csv = SCM_MST_SHEET_COLUMNS 행 비교"
+    },
+    {
+     "name": "label",
+     "class": "확장_SCM메타",
+     "basis": "grid_rule.csv = SCM_MST_SHEET_COLUMNS 행 비교"
+    },
+    {
+     "name": "cell_type",
+     "class": "확장_SCM메타",
+     "basis": "grid_rule.csv = SCM_MST_SHEET_COLUMNS 행 비교"
+    },
+    {
+     "name": "width",
+     "class": "확장_SCM메타",
+     "basis": "grid_rule.csv = SCM_MST_SHEET_COLUMNS 행 비교"
+    },
+    {
+     "name": "division_id(raw)",
+     "class": "확장_SCM메타",
+     "basis": "SCM_MST_SHEET_COLUMNS.DIVISION_ID 값이 열 이름"
+    },
+    {
+     "name": "visible",
+     "class": "확장_SCM메타",
+     "basis": "grid_rule.csv = SCM_MST_SHEET_COLUMNS 행 비교"
+    },
+    {
+     "name": "valid",
+     "class": "확장_SCM메타",
+     "basis": "grid_rule.csv = SCM_MST_SHEET_COLUMNS 행 비교"
+    },
+    {
+     "name": "default",
+     "class": "확장_SCM메타",
+     "basis": "grid_rule.csv = SCM_MST_SHEET_COLUMNS 행 비교"
+    },
+    {
+     "name": "user_selectable",
+     "class": "확장_SCM메타",
+     "basis": "grid_rule.csv = SCM_MST_SHEET_COLUMNS 행 비교"
+    },
+    {
+     "name": "40",
+     "class": "확장_SCM메타",
+     "basis": "SCM_MST_SHEET_COLUMNS.DIVISION_ID 값이 열 이름"
+    },
+    {
+     "name": "81",
+     "class": "확장_SCM메타",
+     "basis": "SCM_MST_SHEET_COLUMNS.DIVISION_ID 값이 열 이름"
+    },
+    {
+     "name": "81_HD",
+     "class": "확장_SCM메타",
+     "basis": "SCM_MST_SHEET_COLUMNS.DIVISION_ID 값이 열 이름"
+    },
+    {
+     "name": "81_HG",
+     "class": "확장_SCM메타",
+     "basis": "SCM_MST_SHEET_COLUMNS.DIVISION_ID 값이 열 이름"
+    },
+    {
+     "name": "81_HM",
+     "class": "확장_SCM메타",
+     "basis": "SCM_MST_SHEET_COLUMNS.DIVISION_ID 값이 열 이름"
+    },
+    {
+     "name": "81_ST",
+     "class": "확장_SCM메타",
+     "basis": "SCM_MST_SHEET_COLUMNS.DIVISION_ID 값이 열 이름"
+    },
+    {
+     "name": "81_UC",
+     "class": "확장_SCM메타",
+     "basis": "SCM_MST_SHEET_COLUMNS.DIVISION_ID 값이 열 이름"
+    },
+    {
+     "name": "82",
+     "class": "확장_SCM메타",
+     "basis": "SCM_MST_SHEET_COLUMNS.DIVISION_ID 값이 열 이름"
+    },
+    {
+     "name": "EE",
+     "class": "확장_SCM메타",
+     "basis": "SCM_MST_SHEET_COLUMNS.DIVISION_ID 값이 열 이름"
+    },
+    {
+     "name": "EE_HD",
+     "class": "확장_SCM메타",
+     "basis": "SCM_MST_SHEET_COLUMNS.DIVISION_ID 값이 열 이름"
+    },
+    {
+     "name": "EE_HG",
+     "class": "확장_SCM메타",
+     "basis": "SCM_MST_SHEET_COLUMNS.DIVISION_ID 값이 열 이름"
+    },
+    {
+     "name": "EE_HM",
+     "class": "확장_SCM메타",
+     "basis": "SCM_MST_SHEET_COLUMNS.DIVISION_ID 값이 열 이름"
+    },
+    {
+     "name": "EE_ST",
+     "class": "확장_SCM메타",
+     "basis": "SCM_MST_SHEET_COLUMNS.DIVISION_ID 값이 열 이름"
+    },
+    {
+     "name": "EE_UC",
+     "class": "확장_SCM메타",
+     "basis": "SCM_MST_SHEET_COLUMNS.DIVISION_ID 값이 열 이름"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "dbmeta_dbo_SCM_ADM_LOOKUP_MASTER_DETAIL.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/dbmeta_dbo_SCM_ADM_LOOKUP_MASTER_DETAIL.csv",
+   "files": 46,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "LOOKUP_TYPE",
+    "SEGMENT1",
+    "SEGMENT2",
+    "SEGMENT3",
+    "SEGMENT4",
+    "SEGMENT5",
+    "DISPLAY_SEQ",
+    "VALID_YN",
+    "DESCRIPTION",
+    "CREATED_BY",
+    "CREATION_DATE",
+    "LAST_UPDATED_BY",
+    "LAST_UPDATE_DATE",
+    "ATTRIBUTE1",
+    "ATTRIBUTE2",
+    "ATTRIBUTE3",
+    "ATTRIBUTE4",
+    "ATTRIBUTE5",
+    "ATTRIBUTE6",
+    "ATTRIBUTE7",
+    "ATTRIBUTE8",
+    "ATTRIBUTE9",
+    "ATTRIBUTE10",
+    "ATTRIBUTE11",
+    "ATTRIBUTE12",
+    "ATTRIBUTE13",
+    "ATTRIBUTE14",
+    "ATTRIBUTE15"
+   ],
+   "header_source": "Doc/asisfacts/screens/DM0004/dbmeta_dbo_SCM_ADM_LOOKUP_MASTER_DETAIL.csv",
+   "header_source_files": 46,
+   "columns": [
+    {
+     "name": "LOOKUP_TYPE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL 열 그대로"
+    },
+    {
+     "name": "SEGMENT1",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL 열 그대로"
+    },
+    {
+     "name": "SEGMENT2",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL 열 그대로"
+    },
+    {
+     "name": "SEGMENT3",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL 열 그대로"
+    },
+    {
+     "name": "SEGMENT4",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL 열 그대로"
+    },
+    {
+     "name": "SEGMENT5",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL 열 그대로"
+    },
+    {
+     "name": "DISPLAY_SEQ",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL 열 그대로"
+    },
+    {
+     "name": "VALID_YN",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL 열 그대로"
+    },
+    {
+     "name": "DESCRIPTION",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL 열 그대로"
+    },
+    {
+     "name": "CREATED_BY",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL 열 그대로"
+    },
+    {
+     "name": "CREATION_DATE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL 열 그대로"
+    },
+    {
+     "name": "LAST_UPDATED_BY",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL 열 그대로"
+    },
+    {
+     "name": "LAST_UPDATE_DATE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE1",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE2",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE3",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE4",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE5",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE6",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE7",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE8",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE9",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE10",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE11",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE12",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE13",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE14",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE15",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL 열 그대로"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "dbmeta_dbo_SCM_ADM_LOOKUP_MASTER.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/dbmeta_dbo_SCM_ADM_LOOKUP_MASTER.csv",
+   "files": 7,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "LOOKUP_TYPE",
+    "DESCRIPTION",
+    "LOOKUP_GROUP",
+    "VALID_YN",
+    "SEGMENT1",
+    "SEGMENT2",
+    "SEGMENT3",
+    "SEGMENT4",
+    "SEGMENT5",
+    "CREATED_BY",
+    "CREATION_DATE",
+    "LAST_UPDATED_BY",
+    "LAST_UPDATE_DATE",
+    "ATTRIBUTE1",
+    "ATTRIBUTE2",
+    "ATTRIBUTE3",
+    "ATTRIBUTE4",
+    "ATTRIBUTE5",
+    "ATTRIBUTE6",
+    "ATTRIBUTE7",
+    "ATTRIBUTE8",
+    "ATTRIBUTE9",
+    "ATTRIBUTE10",
+    "ATTRIBUTE11",
+    "ATTRIBUTE12",
+    "ATTRIBUTE13",
+    "ATTRIBUTE14",
+    "ATTRIBUTE15"
+   ],
+   "header_source": "Doc/asisfacts/screens/DM0020/dbmeta_dbo_SCM_ADM_LOOKUP_MASTER.csv",
+   "header_source_files": 7,
+   "columns": [
+    {
+     "name": "LOOKUP_TYPE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER 열 그대로"
+    },
+    {
+     "name": "DESCRIPTION",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER 열 그대로"
+    },
+    {
+     "name": "LOOKUP_GROUP",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER 열 그대로"
+    },
+    {
+     "name": "VALID_YN",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER 열 그대로"
+    },
+    {
+     "name": "SEGMENT1",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER 열 그대로"
+    },
+    {
+     "name": "SEGMENT2",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER 열 그대로"
+    },
+    {
+     "name": "SEGMENT3",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER 열 그대로"
+    },
+    {
+     "name": "SEGMENT4",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER 열 그대로"
+    },
+    {
+     "name": "SEGMENT5",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER 열 그대로"
+    },
+    {
+     "name": "CREATED_BY",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER 열 그대로"
+    },
+    {
+     "name": "CREATION_DATE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER 열 그대로"
+    },
+    {
+     "name": "LAST_UPDATED_BY",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER 열 그대로"
+    },
+    {
+     "name": "LAST_UPDATE_DATE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE1",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE2",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE3",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE4",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE5",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE6",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE7",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE8",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE9",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE10",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE11",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE12",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE13",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE14",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE15",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER 열 그대로"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "dbmeta_dbo_SCM_ADM_LOOKUP_MASTER_H.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/dbmeta_dbo_SCM_ADM_LOOKUP_MASTER_H.csv",
+   "files": 4,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "HISTORY_SEQ",
+    "LOOKUP_TYPE",
+    "DESCRIPTION",
+    "LOOKUP_GROUP",
+    "VALID_YN",
+    "SEGMENT1",
+    "SEGMENT2",
+    "SEGMENT3",
+    "SEGMENT4",
+    "SEGMENT5",
+    "CREATED_BY",
+    "CREATION_DATE",
+    "LAST_UPDATED_BY",
+    "LAST_UPDATE_DATE",
+    "ATTRIBUTE1",
+    "ATTRIBUTE2",
+    "ATTRIBUTE3",
+    "ATTRIBUTE4",
+    "ATTRIBUTE5",
+    "ATTRIBUTE6",
+    "ATTRIBUTE7",
+    "ATTRIBUTE8",
+    "ATTRIBUTE9",
+    "ATTRIBUTE10",
+    "ATTRIBUTE11",
+    "ATTRIBUTE12",
+    "ATTRIBUTE13",
+    "ATTRIBUTE14",
+    "ATTRIBUTE15",
+    "HISTORY_CREATION_DATE"
+   ],
+   "header_source": "Doc/asisfacts/screens/DM0020/dbmeta_dbo_SCM_ADM_LOOKUP_MASTER_H.csv",
+   "header_source_files": 4,
+   "columns": [
+    {
+     "name": "HISTORY_SEQ",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_H 열 그대로"
+    },
+    {
+     "name": "LOOKUP_TYPE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_H 열 그대로"
+    },
+    {
+     "name": "DESCRIPTION",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_H 열 그대로"
+    },
+    {
+     "name": "LOOKUP_GROUP",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_H 열 그대로"
+    },
+    {
+     "name": "VALID_YN",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_H 열 그대로"
+    },
+    {
+     "name": "SEGMENT1",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_H 열 그대로"
+    },
+    {
+     "name": "SEGMENT2",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_H 열 그대로"
+    },
+    {
+     "name": "SEGMENT3",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_H 열 그대로"
+    },
+    {
+     "name": "SEGMENT4",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_H 열 그대로"
+    },
+    {
+     "name": "SEGMENT5",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_H 열 그대로"
+    },
+    {
+     "name": "CREATED_BY",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_H 열 그대로"
+    },
+    {
+     "name": "CREATION_DATE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_H 열 그대로"
+    },
+    {
+     "name": "LAST_UPDATED_BY",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_H 열 그대로"
+    },
+    {
+     "name": "LAST_UPDATE_DATE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_H 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE1",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_H 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE2",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_H 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE3",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_H 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE4",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_H 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE5",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_H 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE6",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_H 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE7",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_H 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE8",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_H 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE9",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_H 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE10",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_H 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE11",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_H 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE12",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_H 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE13",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_H 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE14",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_H 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE15",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_H 열 그대로"
+    },
+    {
+     "name": "HISTORY_CREATION_DATE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_H 열 그대로"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "defcol_alias.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/defcol_alias.csv",
+   "files": 91,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "member",
+    "value",
+    "count",
+    "declared_at"
+   ],
+   "header_source": "Doc/asisfacts/screens/DMF0000/defcol_alias.csv",
+   "header_source_files": 91,
+   "columns": [
+    {
+     "name": "member",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "value",
+     "class": "공통",
+     "basis": "defcol_alias.csv = C# 소스 추출"
+    },
+    {
+     "name": "count",
+     "class": "공통",
+     "basis": "defcol_alias.csv = C# 소스 추출"
+    },
+    {
+     "name": "declared_at",
+     "class": "공통",
+     "basis": "defcol_alias.csv = C# 소스 추출"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "defcol_alias_sem.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/defcol_alias_sem.csv",
+   "files": 11,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "file",
+    "member",
+    "value",
+    "count"
+   ],
+   "header_source": "Doc/asisfacts/screens/DMF0002/defcol_alias_sem.csv",
+   "header_source_files": 11,
+   "columns": [
+    {
+     "name": "file",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "member",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "value",
+     "class": "공통",
+     "basis": "defcol_alias_sem.csv = C# 소스 추출"
+    },
+    {
+     "name": "count",
+     "class": "공통",
+     "basis": "defcol_alias_sem.csv = C# 소스 추출"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "append_tables.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/append_tables.csv",
+   "files": 32,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "root",
+    "table",
+    "sp",
+    "line",
+    "key_var",
+    "key_src"
+   ],
+   "header_source": "Doc/asisfacts/screens/DMF0003/append_tables.csv",
+   "header_source_files": 32,
+   "columns": [
+    {
+     "name": "root",
+     "class": "공통",
+     "basis": "append_tables.csv = C# 소스 추출"
+    },
+    {
+     "name": "table",
+     "class": "공통",
+     "basis": "append_tables.csv = C# 소스 추출"
+    },
+    {
+     "name": "sp",
+     "class": "공통",
+     "basis": "append_tables.csv = C# 소스 추출"
+    },
+    {
+     "name": "line",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "key_var",
+     "class": "공통",
+     "basis": "append_tables.csv = C# 소스 추출"
+    },
+    {
+     "name": "key_src",
+     "class": "공통",
+     "basis": "append_tables.csv = C# 소스 추출"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "cell_clear.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/cell_clear.csv",
+   "files": 32,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "grid",
+    "src",
+    "tgt",
+    "src_col",
+    "tgt_col",
+    "cond",
+    "refilled",
+    "ref"
+   ],
+   "header_source": "Doc/asisfacts/screens/DMF0003/cell_clear.csv",
+   "header_source_files": 32,
+   "columns": [
+    {
+     "name": "grid",
+     "class": "확장_FarPoint",
+     "basis": "cell_clear.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "src",
+     "class": "확장_FarPoint",
+     "basis": "cell_clear.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "tgt",
+     "class": "확장_FarPoint",
+     "basis": "cell_clear.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "src_col",
+     "class": "확장_FarPoint",
+     "basis": "cell_clear.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "tgt_col",
+     "class": "확장_FarPoint",
+     "basis": "cell_clear.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "cond",
+     "class": "확장_FarPoint",
+     "basis": "cell_clear.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "refilled",
+     "class": "확장_FarPoint",
+     "basis": "cell_clear.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "ref",
+     "class": "공통",
+     "basis": "위치 열"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "cell_rules.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/cell_rules.csv",
+   "files": 34,
+   "header_variants": 3,
+   "empty_files": 0,
+   "header": [
+    "sheet",
+    "column",
+    "cell_type",
+    "decimals",
+    "min",
+    "max",
+    "separator",
+    "max_length",
+    "uppercase",
+    "negative_red",
+    "fixed_point",
+    "source",
+    "ref"
+   ],
+   "header_source": "Doc/asisfacts/screens/DMF0005/cell_rules.csv",
+   "header_source_files": 27,
+   "columns": [
+    {
+     "name": "sheet",
+     "class": "확장_FarPoint",
+     "basis": "cell_rules.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "column",
+     "class": "확장_FarPoint",
+     "basis": "cell_rules.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "cell_type",
+     "class": "확장_FarPoint",
+     "basis": "cell_rules.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "decimals",
+     "class": "확장_FarPoint",
+     "basis": "cell_rules.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "min",
+     "class": "확장_FarPoint",
+     "basis": "cell_rules.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "max",
+     "class": "확장_FarPoint",
+     "basis": "cell_rules.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "separator",
+     "class": "확장_FarPoint",
+     "basis": "cell_rules.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "max_length",
+     "class": "확장_FarPoint",
+     "basis": "cell_rules.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "uppercase",
+     "class": "확장_FarPoint",
+     "basis": "cell_rules.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "negative_red",
+     "class": "확장_FarPoint",
+     "basis": "cell_rules.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "fixed_point",
+     "class": "확장_FarPoint",
+     "basis": "cell_rules.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "source",
+     "class": "확장_FarPoint",
+     "basis": "cell_rules.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "ref",
+     "class": "공통",
+     "basis": "위치 열"
+    }
+   ],
+   "variant_only_columns": [
+    {
+     "name": "cond_cells",
+     "class": "확장_FarPoint",
+     "basis": "cell_rules.csv = FarPoint Spread API 추출 (변형 헤더에만 있음)"
+    },
+    {
+     "name": "cell_image",
+     "class": "확장_FarPoint",
+     "basis": "cell_rules.csv = FarPoint Spread API 추출 (변형 헤더에만 있음)"
+    }
+   ]
+  },
+  {
+   "kind": "color_rules.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/color_rules.csv",
+   "files": 51,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "method",
+    "line",
+    "api",
+    "columns",
+    "expand",
+    "color_edit",
+    "color_view",
+    "cond",
+    "ref",
+    "raw"
+   ],
+   "header_source": "Doc/asisfacts/screens/DMF0003/color_rules.csv",
+   "header_source_files": 51,
+   "columns": [
+    {
+     "name": "method",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "line",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "api",
+     "class": "확장_FarPoint",
+     "basis": "color_rules.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "columns",
+     "class": "확장_FarPoint",
+     "basis": "color_rules.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "expand",
+     "class": "확장_FarPoint",
+     "basis": "color_rules.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "color_edit",
+     "class": "확장_FarPoint",
+     "basis": "color_rules.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "color_view",
+     "class": "확장_FarPoint",
+     "basis": "color_rules.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "cond",
+     "class": "확장_FarPoint",
+     "basis": "color_rules.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "ref",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "raw",
+     "class": "공통",
+     "basis": "위치 열"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "combo_src.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/combo_src.csv",
+   "files": 32,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "target_kind",
+    "target",
+    "label",
+    "method",
+    "var",
+    "filters",
+    "wrapper",
+    "sp",
+    "code",
+    "args",
+    "unresolved",
+    "ref",
+    "added_rows"
+   ],
+   "header_source": "Doc/asisfacts/screens/DMF0003/combo_src.csv",
+   "header_source_files": 32,
+   "columns": [
+    {
+     "name": "target_kind",
+     "class": "공통",
+     "basis": "combo_src.csv = C# 소스 추출"
+    },
+    {
+     "name": "target",
+     "class": "공통",
+     "basis": "combo_src.csv = C# 소스 추출"
+    },
+    {
+     "name": "label",
+     "class": "공통",
+     "basis": "combo_src.csv = C# 소스 추출"
+    },
+    {
+     "name": "method",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "var",
+     "class": "공통",
+     "basis": "combo_src.csv = C# 소스 추출"
+    },
+    {
+     "name": "filters",
+     "class": "공통",
+     "basis": "combo_src.csv = C# 소스 추출"
+    },
+    {
+     "name": "wrapper",
+     "class": "공통",
+     "basis": "combo_src.csv = C# 소스 추출"
+    },
+    {
+     "name": "sp",
+     "class": "공통",
+     "basis": "combo_src.csv = C# 소스 추출"
+    },
+    {
+     "name": "code",
+     "class": "공통",
+     "basis": "combo_src.csv = C# 소스 추출"
+    },
+    {
+     "name": "args",
+     "class": "공통",
+     "basis": "combo_src.csv = C# 소스 추출"
+    },
+    {
+     "name": "unresolved",
+     "class": "공통",
+     "basis": "combo_src.csv = C# 소스 추출"
+    },
+    {
+     "name": "ref",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "added_rows",
+     "class": "공통",
+     "basis": "combo_src.csv = C# 소스 추출"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "dbmeta_dbo_SCM_ADM_EXCEL_COLUMNS.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/dbmeta_dbo_SCM_ADM_EXCEL_COLUMNS.csv",
+   "files": 17,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "PROGRAM_ID",
+    "SHEET_NAME",
+    "STORAGE_SQL_ID",
+    "HEADER_CONTENT",
+    "OPTION_ATTRIBUTE_COLUMN_NUMBER",
+    "VALID_YN",
+    "CREATED_BY",
+    "CREATION_DATE",
+    "LAST_UPDATED_BY",
+    "LAST_UPDATE_DATE",
+    "ATTRIBUTE1",
+    "ATTRIBUTE2",
+    "ATTRIBUTE3",
+    "ATTRIBUTE4",
+    "ATTRIBUTE5",
+    "ATTRIBUTE6",
+    "ATTRIBUTE7",
+    "ATTRIBUTE8",
+    "ATTRIBUTE9",
+    "ATTRIBUTE10",
+    "XLS_COLUMN_CODE_MATCH"
+   ],
+   "header_source": "Doc/asisfacts/screens/DMF0003/dbmeta_dbo_SCM_ADM_EXCEL_COLUMNS.csv",
+   "header_source_files": 17,
+   "columns": [
+    {
+     "name": "PROGRAM_ID",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_EXCEL_COLUMNS 열 그대로"
+    },
+    {
+     "name": "SHEET_NAME",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_EXCEL_COLUMNS 열 그대로"
+    },
+    {
+     "name": "STORAGE_SQL_ID",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_EXCEL_COLUMNS 열 그대로"
+    },
+    {
+     "name": "HEADER_CONTENT",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_EXCEL_COLUMNS 열 그대로"
+    },
+    {
+     "name": "OPTION_ATTRIBUTE_COLUMN_NUMBER",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_EXCEL_COLUMNS 열 그대로"
+    },
+    {
+     "name": "VALID_YN",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_EXCEL_COLUMNS 열 그대로"
+    },
+    {
+     "name": "CREATED_BY",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_EXCEL_COLUMNS 열 그대로"
+    },
+    {
+     "name": "CREATION_DATE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_EXCEL_COLUMNS 열 그대로"
+    },
+    {
+     "name": "LAST_UPDATED_BY",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_EXCEL_COLUMNS 열 그대로"
+    },
+    {
+     "name": "LAST_UPDATE_DATE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_EXCEL_COLUMNS 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE1",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_EXCEL_COLUMNS 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE2",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_EXCEL_COLUMNS 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE3",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_EXCEL_COLUMNS 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE4",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_EXCEL_COLUMNS 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE5",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_EXCEL_COLUMNS 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE6",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_EXCEL_COLUMNS 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE7",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_EXCEL_COLUMNS 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE8",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_EXCEL_COLUMNS 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE9",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_EXCEL_COLUMNS 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE10",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_EXCEL_COLUMNS 열 그대로"
+    },
+    {
+     "name": "XLS_COLUMN_CODE_MATCH",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_EXCEL_COLUMNS 열 그대로"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "dbmeta_dbo_SCM_ADM_LOOKUP_MASTER_DETAIL_H.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/dbmeta_dbo_SCM_ADM_LOOKUP_MASTER_DETAIL_H.csv",
+   "files": 40,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "HISTORY_SEQ",
+    "LOOKUP_TYPE",
+    "DESCRIPTION",
+    "SEGMENT1",
+    "SEGMENT2",
+    "SEGMENT3",
+    "SEGMENT4",
+    "SEGMENT5",
+    "DISPLAY_SEQ",
+    "VALID_YN",
+    "CREATED_BY",
+    "CREATION_DATE",
+    "LAST_UPDATED_BY",
+    "LAST_UPDATE_DATE",
+    "ATTRIBUTE1",
+    "ATTRIBUTE2",
+    "ATTRIBUTE3",
+    "ATTRIBUTE4",
+    "ATTRIBUTE5",
+    "ATTRIBUTE6",
+    "ATTRIBUTE7",
+    "ATTRIBUTE8",
+    "ATTRIBUTE9",
+    "ATTRIBUTE10",
+    "ATTRIBUTE11",
+    "ATTRIBUTE12",
+    "ATTRIBUTE13",
+    "ATTRIBUTE14",
+    "ATTRIBUTE15",
+    "HISTORY_CREATION_DATE"
+   ],
+   "header_source": "Doc/asisfacts/screens/DMF0003/dbmeta_dbo_SCM_ADM_LOOKUP_MASTER_DETAIL_H.csv",
+   "header_source_files": 40,
+   "columns": [
+    {
+     "name": "HISTORY_SEQ",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL_H 열 그대로"
+    },
+    {
+     "name": "LOOKUP_TYPE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL_H 열 그대로"
+    },
+    {
+     "name": "DESCRIPTION",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL_H 열 그대로"
+    },
+    {
+     "name": "SEGMENT1",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL_H 열 그대로"
+    },
+    {
+     "name": "SEGMENT2",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL_H 열 그대로"
+    },
+    {
+     "name": "SEGMENT3",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL_H 열 그대로"
+    },
+    {
+     "name": "SEGMENT4",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL_H 열 그대로"
+    },
+    {
+     "name": "SEGMENT5",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL_H 열 그대로"
+    },
+    {
+     "name": "DISPLAY_SEQ",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL_H 열 그대로"
+    },
+    {
+     "name": "VALID_YN",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL_H 열 그대로"
+    },
+    {
+     "name": "CREATED_BY",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL_H 열 그대로"
+    },
+    {
+     "name": "CREATION_DATE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL_H 열 그대로"
+    },
+    {
+     "name": "LAST_UPDATED_BY",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL_H 열 그대로"
+    },
+    {
+     "name": "LAST_UPDATE_DATE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL_H 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE1",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL_H 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE2",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL_H 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE3",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL_H 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE4",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL_H 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE5",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL_H 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE6",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL_H 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE7",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL_H 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE8",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL_H 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE9",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL_H 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE10",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL_H 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE11",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL_H 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE12",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL_H 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE13",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL_H 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE14",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL_H 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE15",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL_H 열 그대로"
+    },
+    {
+     "name": "HISTORY_CREATION_DATE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_LOOKUP_MASTER_DETAIL_H 열 그대로"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "dbmeta_dbo_SCM_ADM_SMS_MAIL_SEND_LOG.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/dbmeta_dbo_SCM_ADM_SMS_MAIL_SEND_LOG.csv",
+   "files": 1,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "DISPATCH_SERIAL_NO",
+    "USE_TYPE_CODE",
+    "SEND_MAIL_ERROR_LOG_DESC",
+    "CATEGORY_ID",
+    "RECEIVE_USER_ID",
+    "SEND_DATE",
+    "SEGMENT1",
+    "SEGMENT2",
+    "SEGMENT3",
+    "SEGMENT4",
+    "SEGMENT5",
+    "SEGMENT6",
+    "SEGMENT7",
+    "SEGMENT8",
+    "SEGMENT9",
+    "SEGMENT10",
+    "CREATED_BY",
+    "CREATION_DATE",
+    "LAST_UPDATED_BY",
+    "LAST_UPDATE_DATE"
+   ],
+   "header_source": "Doc/asisfacts/screens/DMF0003/dbmeta_dbo_SCM_ADM_SMS_MAIL_SEND_LOG.csv",
+   "header_source_files": 1,
+   "columns": [
+    {
+     "name": "DISPATCH_SERIAL_NO",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_SMS_MAIL_SEND_LOG 열 그대로"
+    },
+    {
+     "name": "USE_TYPE_CODE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_SMS_MAIL_SEND_LOG 열 그대로"
+    },
+    {
+     "name": "SEND_MAIL_ERROR_LOG_DESC",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_SMS_MAIL_SEND_LOG 열 그대로"
+    },
+    {
+     "name": "CATEGORY_ID",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_SMS_MAIL_SEND_LOG 열 그대로"
+    },
+    {
+     "name": "RECEIVE_USER_ID",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_SMS_MAIL_SEND_LOG 열 그대로"
+    },
+    {
+     "name": "SEND_DATE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_SMS_MAIL_SEND_LOG 열 그대로"
+    },
+    {
+     "name": "SEGMENT1",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_SMS_MAIL_SEND_LOG 열 그대로"
+    },
+    {
+     "name": "SEGMENT2",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_SMS_MAIL_SEND_LOG 열 그대로"
+    },
+    {
+     "name": "SEGMENT3",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_SMS_MAIL_SEND_LOG 열 그대로"
+    },
+    {
+     "name": "SEGMENT4",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_SMS_MAIL_SEND_LOG 열 그대로"
+    },
+    {
+     "name": "SEGMENT5",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_SMS_MAIL_SEND_LOG 열 그대로"
+    },
+    {
+     "name": "SEGMENT6",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_SMS_MAIL_SEND_LOG 열 그대로"
+    },
+    {
+     "name": "SEGMENT7",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_SMS_MAIL_SEND_LOG 열 그대로"
+    },
+    {
+     "name": "SEGMENT8",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_SMS_MAIL_SEND_LOG 열 그대로"
+    },
+    {
+     "name": "SEGMENT9",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_SMS_MAIL_SEND_LOG 열 그대로"
+    },
+    {
+     "name": "SEGMENT10",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_SMS_MAIL_SEND_LOG 열 그대로"
+    },
+    {
+     "name": "CREATED_BY",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_SMS_MAIL_SEND_LOG 열 그대로"
+    },
+    {
+     "name": "CREATION_DATE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_SMS_MAIL_SEND_LOG 열 그대로"
+    },
+    {
+     "name": "LAST_UPDATED_BY",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_SMS_MAIL_SEND_LOG 열 그대로"
+    },
+    {
+     "name": "LAST_UPDATE_DATE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_ADM_SMS_MAIL_SEND_LOG 열 그대로"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "dbmeta_dbo_SCM_MST_TITLESET_USER.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/dbmeta_dbo_SCM_MST_TITLESET_USER.csv",
+   "files": 78,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "USER_ID",
+    "PROGRAM_ID",
+    "SHEET_NAME",
+    "USER_INQUIRY_COLUMN_TYPE_CODE",
+    "COLUMN_NAME",
+    "SORT_ORDER_NO",
+    "SUB_TOTAL_FLAG",
+    "DATA_SORT_METHOD_CODE",
+    "CREATED_BY",
+    "CREATION_DATE",
+    "LAST_UPDATED_BY",
+    "LAST_UPDATE_DATE",
+    "ATTRIBUTE1",
+    "ATTRIBUTE2",
+    "ATTRIBUTE3",
+    "ATTRIBUTE4",
+    "ATTRIBUTE5",
+    "ATTRIBUTE6",
+    "ATTRIBUTE7",
+    "ATTRIBUTE8",
+    "ATTRIBUTE9",
+    "ATTRIBUTE10"
+   ],
+   "header_source": "Doc/asisfacts/screens/DMF0003/dbmeta_dbo_SCM_MST_TITLESET_USER.csv",
+   "header_source_files": 78,
+   "columns": [
+    {
+     "name": "USER_ID",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_TITLESET_USER 열 그대로"
+    },
+    {
+     "name": "PROGRAM_ID",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_TITLESET_USER 열 그대로"
+    },
+    {
+     "name": "SHEET_NAME",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_TITLESET_USER 열 그대로"
+    },
+    {
+     "name": "USER_INQUIRY_COLUMN_TYPE_CODE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_TITLESET_USER 열 그대로"
+    },
+    {
+     "name": "COLUMN_NAME",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_TITLESET_USER 열 그대로"
+    },
+    {
+     "name": "SORT_ORDER_NO",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_TITLESET_USER 열 그대로"
+    },
+    {
+     "name": "SUB_TOTAL_FLAG",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_TITLESET_USER 열 그대로"
+    },
+    {
+     "name": "DATA_SORT_METHOD_CODE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_TITLESET_USER 열 그대로"
+    },
+    {
+     "name": "CREATED_BY",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_TITLESET_USER 열 그대로"
+    },
+    {
+     "name": "CREATION_DATE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_TITLESET_USER 열 그대로"
+    },
+    {
+     "name": "LAST_UPDATED_BY",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_TITLESET_USER 열 그대로"
+    },
+    {
+     "name": "LAST_UPDATE_DATE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_TITLESET_USER 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE1",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_TITLESET_USER 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE2",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_TITLESET_USER 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE3",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_TITLESET_USER 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE4",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_TITLESET_USER 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE5",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_TITLESET_USER 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE6",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_TITLESET_USER 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE7",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_TITLESET_USER 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE8",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_TITLESET_USER 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE9",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_TITLESET_USER 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE10",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_TITLESET_USER 열 그대로"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "dbmeta_dbo_TB_FX_Favorite.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/dbmeta_dbo_TB_FX_Favorite.csv",
+   "files": 217,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "GroupID",
+    "UserID",
+    "MenuID"
+   ],
+   "header_source": "Doc/asisfacts/screens/DMF0003/dbmeta_dbo_TB_FX_Favorite.csv",
+   "header_source_files": 217,
+   "columns": [
+    {
+     "name": "GroupID",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_Favorite 열 그대로"
+    },
+    {
+     "name": "UserID",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_Favorite 열 그대로"
+    },
+    {
+     "name": "MenuID",
+     "class": "확장_SCM메타",
+     "basis": "dbo.TB_FX_Favorite 열 그대로"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "edit_expect.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/edit_expect.csv",
+   "files": 51,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "column",
+    "asis_visible",
+    "new_row",
+    "existing_row",
+    "new_row_cond",
+    "existing_cond",
+    "ambiguous",
+    "ref",
+    "control",
+    "sheet"
+   ],
+   "header_source": "Doc/asisfacts/screens/DMF0003/edit_expect.csv",
+   "header_source_files": 51,
+   "columns": [
+    {
+     "name": "column",
+     "class": "확장_FarPoint",
+     "basis": "edit_expect.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "asis_visible",
+     "class": "확장_FarPoint",
+     "basis": "edit_expect.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "new_row",
+     "class": "확장_FarPoint",
+     "basis": "edit_expect.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "existing_row",
+     "class": "확장_FarPoint",
+     "basis": "edit_expect.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "new_row_cond",
+     "class": "확장_FarPoint",
+     "basis": "edit_expect.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "existing_cond",
+     "class": "확장_FarPoint",
+     "basis": "edit_expect.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "ambiguous",
+     "class": "확장_FarPoint",
+     "basis": "edit_expect.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "ref",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "control",
+     "class": "확장_FarPoint",
+     "basis": "edit_expect.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "sheet",
+     "class": "확장_FarPoint",
+     "basis": "edit_expect.csv = FarPoint Spread API 추출"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "edit_expect_sheets.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/edit_expect_sheets.csv",
+   "files": 51,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "column",
+    "asis_visible",
+    "new_row",
+    "existing_row",
+    "new_row_cond",
+    "existing_cond",
+    "ambiguous",
+    "ref",
+    "control",
+    "sheet"
+   ],
+   "header_source": "Doc/asisfacts/screens/DMF0003/edit_expect_sheets.csv",
+   "header_source_files": 51,
+   "columns": [
+    {
+     "name": "column",
+     "class": "확장_FarPoint",
+     "basis": "edit_expect_sheets.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "asis_visible",
+     "class": "확장_FarPoint",
+     "basis": "edit_expect_sheets.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "new_row",
+     "class": "확장_FarPoint",
+     "basis": "edit_expect_sheets.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "existing_row",
+     "class": "확장_FarPoint",
+     "basis": "edit_expect_sheets.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "new_row_cond",
+     "class": "확장_FarPoint",
+     "basis": "edit_expect_sheets.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "existing_cond",
+     "class": "확장_FarPoint",
+     "basis": "edit_expect_sheets.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "ambiguous",
+     "class": "확장_FarPoint",
+     "basis": "edit_expect_sheets.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "ref",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "control",
+     "class": "확장_FarPoint",
+     "basis": "edit_expect_sheets.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "sheet",
+     "class": "확장_FarPoint",
+     "basis": "edit_expect_sheets.csv = FarPoint Spread API 추출"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "lock_rules.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/lock_rules.csv",
+   "files": 51,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "method",
+    "line",
+    "api",
+    "scope",
+    "locked",
+    "lock_expr",
+    "columns",
+    "expand",
+    "cond",
+    "guard",
+    "control",
+    "raw",
+    "file",
+    "variant"
+   ],
+   "header_source": "Doc/asisfacts/screens/DMF0003/lock_rules.csv",
+   "header_source_files": 51,
+   "columns": [
+    {
+     "name": "method",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "line",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "api",
+     "class": "확장_FarPoint",
+     "basis": "lock_rules.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "scope",
+     "class": "확장_FarPoint",
+     "basis": "lock_rules.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "locked",
+     "class": "확장_FarPoint",
+     "basis": "lock_rules.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "lock_expr",
+     "class": "확장_FarPoint",
+     "basis": "lock_rules.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "columns",
+     "class": "확장_FarPoint",
+     "basis": "lock_rules.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "expand",
+     "class": "확장_FarPoint",
+     "basis": "lock_rules.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "cond",
+     "class": "확장_FarPoint",
+     "basis": "lock_rules.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "guard",
+     "class": "확장_FarPoint",
+     "basis": "lock_rules.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "control",
+     "class": "확장_FarPoint",
+     "basis": "lock_rules.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "raw",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "file",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "variant",
+     "class": "공통",
+     "basis": "위치 열"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "dyn_columns.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/dyn_columns.csv",
+   "files": 32,
+   "header_variants": 2,
+   "empty_files": 0,
+   "header": [
+    "family_id",
+    "method",
+    "line",
+    "sheet",
+    "api",
+    "cell_type",
+    "merge",
+    "width",
+    "visible",
+    "fixed_point",
+    "decimals",
+    "negative_red",
+    "separator",
+    "binding_regex",
+    "loop_source",
+    "header_source",
+    "ref"
+   ],
+   "header_source": "Doc/asisfacts/screens/DMF0005/dyn_columns.csv",
+   "header_source_files": 31,
+   "columns": [
+    {
+     "name": "family_id",
+     "class": "확장_FarPoint",
+     "basis": "dyn_columns.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "method",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "line",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "sheet",
+     "class": "확장_FarPoint",
+     "basis": "dyn_columns.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "api",
+     "class": "확장_FarPoint",
+     "basis": "dyn_columns.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "cell_type",
+     "class": "확장_FarPoint",
+     "basis": "dyn_columns.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "merge",
+     "class": "확장_FarPoint",
+     "basis": "dyn_columns.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "width",
+     "class": "확장_FarPoint",
+     "basis": "dyn_columns.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "visible",
+     "class": "확장_FarPoint",
+     "basis": "dyn_columns.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "fixed_point",
+     "class": "확장_FarPoint",
+     "basis": "dyn_columns.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "decimals",
+     "class": "확장_FarPoint",
+     "basis": "dyn_columns.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "negative_red",
+     "class": "확장_FarPoint",
+     "basis": "dyn_columns.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "separator",
+     "class": "확장_FarPoint",
+     "basis": "dyn_columns.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "binding_regex",
+     "class": "확장_FarPoint",
+     "basis": "dyn_columns.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "loop_source",
+     "class": "확장_FarPoint",
+     "basis": "dyn_columns.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "header_source",
+     "class": "확장_FarPoint",
+     "basis": "dyn_columns.csv = FarPoint Spread API 추출"
+    },
+    {
+     "name": "ref",
+     "class": "공통",
+     "basis": "위치 열"
+    }
+   ],
+   "variant_only_columns": [
+    {
+     "name": "only_prefix",
+     "class": "확장_FarPoint",
+     "basis": "dyn_columns.csv = FarPoint Spread API 추출 (변형 헤더에만 있음)"
+    },
+    {
+     "name": "combo_src",
+     "class": "확장_FarPoint",
+     "basis": "dyn_columns.csv = FarPoint Spread API 추출 (변형 헤더에만 있음)"
+    }
+   ]
+  },
+  {
+   "kind": "features.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/features.csv",
+   "files": 5,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "feature_id",
+    "type",
+    "method",
+    "line",
+    "key",
+    "detail",
+    "guard",
+    "ref"
+   ],
+   "header_source": "Doc/asisfacts/screens/SCP0028/features.csv",
+   "header_source_files": 5,
+   "columns": [
+    {
+     "name": "feature_id",
+     "class": "공통",
+     "basis": "features.csv = C# 소스 추출"
+    },
+    {
+     "name": "type",
+     "class": "공통",
+     "basis": "features.csv = C# 소스 추출"
+    },
+    {
+     "name": "method",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "line",
+     "class": "공통",
+     "basis": "위치 열"
+    },
+    {
+     "name": "key",
+     "class": "공통",
+     "basis": "features.csv = C# 소스 추출"
+    },
+    {
+     "name": "detail",
+     "class": "공통",
+     "basis": "features.csv = C# 소스 추출"
+    },
+    {
+     "name": "guard",
+     "class": "공통",
+     "basis": "features.csv = C# 소스 추출"
+    },
+    {
+     "name": "ref",
+     "class": "공통",
+     "basis": "위치 열"
+    }
+   ],
+   "variant_only_columns": []
+  },
+  {
+   "kind": "dbmeta_dbo_SCM_MST_SHEET_COLUMNS_SCP0104_valid_N.csv",
+   "scope": "screen",
+   "path_pattern": "Doc/asisfacts/screens/<화면ID>/dbmeta_dbo_SCM_MST_SHEET_COLUMNS_SCP0104_valid_N.csv",
+   "files": 1,
+   "header_variants": 1,
+   "empty_files": 0,
+   "header": [
+    "PROGRAM_ID",
+    "SHEET_NAME",
+    "COLUMN_NAME",
+    "COLUMN_LABEL_NAME",
+    "SORT_ORDER_NO",
+    "DATA_SORT_METHOD_CODE",
+    "SMALL_CLASS_LABEL_NAME",
+    "LARGE_CLASS_LABEL_NAME",
+    "FIXED_FLAG",
+    "COLUMN_WIDTH",
+    "CELL_CONTROL_OBJECT_TYPE_CODE",
+    "CELL_COMBO_DATA_TYPE",
+    "DATA_SCALE_NUMBER",
+    "DATA_MAX_LENGTH",
+    "HORIZONTAL_ALIGN_CODE",
+    "UPPERCASE_APPLY_FLAG",
+    "VISIBLE_FLAG",
+    "DIVISION_ID",
+    "DEFAULT_FLAG",
+    "USER_SELECTABLE_FLAG",
+    "VALID_YN",
+    "CREATED_BY",
+    "CREATION_DATE",
+    "LAST_UPDATED_BY",
+    "LAST_UPDATE_DATE",
+    "ATTRIBUTE1",
+    "ATTRIBUTE2",
+    "ATTRIBUTE3",
+    "ATTRIBUTE4",
+    "ATTRIBUTE5",
+    "ATTRIBUTE6",
+    "ATTRIBUTE7",
+    "ATTRIBUTE8",
+    "ATTRIBUTE9",
+    "ATTRIBUTE10"
+   ],
+   "header_source": "Doc/asisfacts/screens/SCP0104/dbmeta_dbo_SCM_MST_SHEET_COLUMNS_SCP0104_valid_N.csv",
+   "header_source_files": 1,
+   "columns": [
+    {
+     "name": "PROGRAM_ID",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 열 그대로"
+    },
+    {
+     "name": "SHEET_NAME",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 열 그대로"
+    },
+    {
+     "name": "COLUMN_NAME",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 열 그대로"
+    },
+    {
+     "name": "COLUMN_LABEL_NAME",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 열 그대로"
+    },
+    {
+     "name": "SORT_ORDER_NO",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 열 그대로"
+    },
+    {
+     "name": "DATA_SORT_METHOD_CODE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 열 그대로"
+    },
+    {
+     "name": "SMALL_CLASS_LABEL_NAME",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 열 그대로"
+    },
+    {
+     "name": "LARGE_CLASS_LABEL_NAME",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 열 그대로"
+    },
+    {
+     "name": "FIXED_FLAG",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 열 그대로"
+    },
+    {
+     "name": "COLUMN_WIDTH",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 열 그대로"
+    },
+    {
+     "name": "CELL_CONTROL_OBJECT_TYPE_CODE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 열 그대로"
+    },
+    {
+     "name": "CELL_COMBO_DATA_TYPE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 열 그대로"
+    },
+    {
+     "name": "DATA_SCALE_NUMBER",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 열 그대로"
+    },
+    {
+     "name": "DATA_MAX_LENGTH",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 열 그대로"
+    },
+    {
+     "name": "HORIZONTAL_ALIGN_CODE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 열 그대로"
+    },
+    {
+     "name": "UPPERCASE_APPLY_FLAG",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 열 그대로"
+    },
+    {
+     "name": "VISIBLE_FLAG",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 열 그대로"
+    },
+    {
+     "name": "DIVISION_ID",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 열 그대로"
+    },
+    {
+     "name": "DEFAULT_FLAG",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 열 그대로"
+    },
+    {
+     "name": "USER_SELECTABLE_FLAG",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 열 그대로"
+    },
+    {
+     "name": "VALID_YN",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 열 그대로"
+    },
+    {
+     "name": "CREATED_BY",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 열 그대로"
+    },
+    {
+     "name": "CREATION_DATE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 열 그대로"
+    },
+    {
+     "name": "LAST_UPDATED_BY",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 열 그대로"
+    },
+    {
+     "name": "LAST_UPDATE_DATE",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE1",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE2",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE3",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE4",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE5",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE6",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE7",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE8",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE9",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 열 그대로"
+    },
+    {
+     "name": "ATTRIBUTE10",
+     "class": "확장_SCM메타",
+     "basis": "dbo.SCM_MST_SHEET_COLUMNS_SCP0104_valid_N 열 그대로"
+    }
+   ],
+   "variant_only_columns": []
+  }
+ ]
+}

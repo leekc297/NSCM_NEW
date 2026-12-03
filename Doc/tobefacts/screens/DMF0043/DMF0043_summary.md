@@ -8,11 +8,11 @@
 | file | role | lines |
 |---|---|---|
 | features/master/src/pages/contribute-view/components/ContributeViewForm.module.scss | component | 48 |
-| features/master/src/pages/contribute-view/components/ContributeViewForm.tsx | component | 257 |
+| features/master/src/pages/contribute-view/components/ContributeViewForm.tsx | component | 258 |
 | features/master/src/pages/contribute-view/components/ContributeViewGrid.module.scss | component | 13 |
 | features/master/src/pages/contribute-view/components/ContributeViewGrid.tsx | component | 187 |
 | features/master/src/pages/contribute-view/components/modals/ContributeVersionModal.module.scss | component | 173 |
-| features/master/src/pages/contribute-view/components/modals/ContributeVersionModal.tsx | component | 375 |
+| features/master/src/pages/contribute-view/components/modals/ContributeVersionModal.tsx | component | 376 |
 | features/master/src/pages/contribute-view/components/modals/contributeVersionModalStore.ts | store | 35 |
 | features/master/src/pages/contribute-view/contribute-view.constants.ts | constants | 59 |
 | features/master/src/pages/contribute-view/ContributeView.module.scss | style | 17 |
@@ -48,17 +48,17 @@
 | InputField | onDoubleClick | onOpenVersionPopup | jsx | features/master/src/pages/contribute-view/components/ContributeViewForm.tsx | 184 |
 | Button | onClick | onOpenVersionPopup | jsx | features/master/src/pages/contribute-view/components/ContributeViewForm.tsx | 180 |
 | CustomDropdown | onChange | <arrow> setSearchParams | jsx | features/master/src/pages/contribute-view/components/ContributeViewForm.tsx | 202 |
-| InputField | onChange | <arrow> setSearchParams | jsx | features/master/src/pages/contribute-view/components/ContributeViewForm.tsx | 216 |
-| CustomDropdown | onChange | <arrow> setSearchParams | jsx | features/master/src/pages/contribute-view/components/ContributeViewForm.tsx | 234 |
-| Checkbox | onChange | <arrow> setSearchParams | jsx | features/master/src/pages/contribute-view/components/ContributeViewForm.tsx | 245 |
+| InputField | onChange | <arrow> setSearchParams | jsx | features/master/src/pages/contribute-view/components/ContributeViewForm.tsx | 217 |
+| CustomDropdown | onChange | <arrow> setSearchParams | jsx | features/master/src/pages/contribute-view/components/ContributeViewForm.tsx | 235 |
+| Checkbox | onChange | <arrow> setSearchParams | jsx | features/master/src/pages/contribute-view/components/ContributeViewForm.tsx | 246 |
 | DataGrid | formatItem | onFormatItem | jsx | features/master/src/pages/contribute-view/components/ContributeViewGrid.tsx | 183 |
 | g.hostElement? | dblclick | onDbl | addEventListener | features/master/src/pages/contribute-view/components/modals/ContributeVersionModal.tsx | 237 |
 | SearchArea | onSearch | onSearch | jsx | features/master/src/pages/contribute-view/components/modals/ContributeVersionModal.tsx | 267 |
 | CustomDropdown | onChange | <arrow> setVersionType | jsx | features/master/src/pages/contribute-view/components/modals/ContributeVersionModal.tsx | 296 |
 | PeriodField | onChange | <arrow> setPeriod,dayjs,start.slice,end.slice | jsx | features/master/src/pages/contribute-view/components/modals/ContributeVersionModal.tsx | 308 |
-| InputField | onChange | <arrow> setDescription | jsx | features/master/src/pages/contribute-view/components/modals/ContributeVersionModal.tsx | 323 |
-| Button | onClick | handleConfirm | jsx | features/master/src/pages/contribute-view/components/modals/ContributeVersionModal.tsx | 360 |
-| Button | onClick | onClose | jsx | features/master/src/pages/contribute-view/components/modals/ContributeVersionModal.tsx | 367 |
+| InputField | onChange | <arrow> setDescription | jsx | features/master/src/pages/contribute-view/components/modals/ContributeVersionModal.tsx | 324 |
+| Button | onClick | handleConfirm | jsx | features/master/src/pages/contribute-view/components/modals/ContributeVersionModal.tsx | 361 |
+| Button | onClick | onClose | jsx | features/master/src/pages/contribute-view/components/modals/ContributeVersionModal.tsx | 368 |
 | ContributeViewForm | onSearch | <arrow> handleSearch | jsx | features/master/src/pages/contribute-view/ContributeView.tsx | 209 |
 | ContributeViewForm | onOpenVersionPopup | <arrow> setVersionPopupOpen | jsx | features/master/src/pages/contribute-view/ContributeView.tsx | 210 |
 | ContributeVersionModal | onClose | <arrow> setVersionPopupOpen | jsx | features/master/src/pages/contribute-view/ContributeView.tsx | 227 |

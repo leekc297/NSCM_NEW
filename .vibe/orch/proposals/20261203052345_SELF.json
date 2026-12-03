@@ -1,0 +1,29 @@
+{
+  "id": "20261203052345_SELF",
+  "at": "2026-12-03T05:23:45+09:00",
+  "ms": 1796243025553,
+  "source": "self",
+  "status": "pending",
+  "sig": "asislive 도구 폴더 경로를 vibe_ctx.tools_root 로 나눔 n/n asis_live_run.py rn",
+  "title": "asis_live_run.py 도구 폴더 경로를 vibe_ctx.tools_root 로 나눔(AsisLive 묶음 1/10)",
+  "evidence": "tools/AsisLive/asis_live_run.py:19 HOST_SRC, :20 HOST_BIN, :291 DbConn, :344 DbConn 이 os.path.join(ROOT, \"tools\", ...) 사용. Doc/vm_multi_project/p4/root_usage.csv 30,31,37,38행 core 분류(종전 줄 17,18,289,342). tools/Harness/vibe_ctx.py:515 tools_root() 있음. NSCM 에서 tools_root() = C:\\Projects\\NSCM\\tools 로 종전 값과 같음(2026-12-03 측정 True) (반영 실패한 20261203022351_SELF 를 고친 안 · 원인 대상 칸이 글롭 'tools/AsisLive/*.py' 라 준비 확인에서 파일 없음 판정. tools/VibeManager/orch-proptarget.js:78 missing() 이 대상 문자열을 fs.existsSync 로 그대로 확인하고 글롭을 풀지 않음, tools/VibeManager/orch-selfcheck.js:904 가 '대상 파일 없음: tools/AsisLive/*.py' 반환. 기록 2026-12-03 05:09:01 '반영 실패(준비 확인)… Claude 호출 없음'. 근거 줄 번호도 앞선 개선안 20261202234727_SELF_2 로 2줄씩 밀림(asis_live_run.py 17,18,289,342 → 19,20,291,344))",
+  "targets": [
+    "tools/AsisLive/asis_live_run.py"
+  ],
+  "before_after": "19,20,291,344행 os.path.join(ROOT, \"tools\", A, ...) → os.path.join(vibe_ctx.tools_root(), A, ...). ROOT 정의와 project 기준 경로는 그대로 둠",
+  "verify": "grep -c 'os.path.join(ROOT, \"tools\"' tools/AsisLive/asis_live_run.py 반영 전 4 → 반영 뒤 기대 0. grep -c 'tools_root()' tools/AsisLive/asis_live_run.py 반영 전 0 → 반영 뒤 기대 4. python -u Doc/vm_multi_project/p4/_b3/selftest.py 결과 json 의 asis_live_run 항목 ROOT 차이, import 오류 반영 전 0 → 반영 뒤 기대 0",
+  "rollback": "tools/AsisLive/asis_live_run.py 4줄을 os.path.join(ROOT, \"tools\", ...) 로 되돌림(git checkout -- tools/AsisLive/asis_live_run.py)",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202234727_SELF_2",
+  "kind": "fix",
+  "repairOf": "20261203022351_SELF",
+  "repairRoot": "20261203022351_SELF",
+  "repairDepth": 1
+}

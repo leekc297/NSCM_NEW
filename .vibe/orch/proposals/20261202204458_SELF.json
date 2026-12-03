@@ -1,0 +1,156 @@
+{
+  "id": "20261202204458_SELF",
+  "at": "2026-12-02T20:44:58+09:00",
+  "ms": 1796211898693,
+  "source": "self",
+  "status": "applied",
+  "sig": "n 섞인 파일 계층 분리 vm json n개",
+  "title": "10 섞인 파일 계층 분리, VM JSON 4개",
+  "evidence": "user_rules.json(BASE 287, BASE-TPL 25), user_checks.json(BASE 34, BASE-TPL 6), quick.json(BASE-TPL 25), steps.json(BASE-TPL 5), python 집계",
+  "targets": [
+    "Doc/vm_multi_project/p3/layers/user_rules/ (신규)",
+    "Doc/vm_multi_project/p3/layers/user_checks/ (신규)",
+    "Doc/vm_multi_project/p3/layers/quick/ (신규)",
+    "Doc/vm_multi_project/p3/layers/steps/ (신규)"
+  ],
+  "before_after": "없음 → 항목 단위 계층 파일과 원래 순서, 들여쓰기와 키 순서 보존 규칙. 원문 JSON 은 고치지 않음",
+  "verify": "4개 파일 합치기 결과 sha256 = 원문",
+  "rollback": "폴더 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T21:46:48+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T21:46:56+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 실패 11, 시험 168/168개 파일 통과(PASS 4003, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 21:46:35), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261202_self2146"
+    },
+    {
+      "at": "2026-12-02T21:47:01+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T21:51:49+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 실패 11, 시험 168/168개 파일 통과(PASS 4003, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T21:51:49+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전: 계층 폴더 없음(합치기 불가), 원문 sha256 4개 21:48:49 측정. 반영 뒤 21:49:16 split.js --check 4회: 합친 sha256 = 원문 4/4, 행 수 367, 46, 100, 10 = 원문 행 수, exit 0 · 변경 28개 파일 · 대상 목록 밖 변경 28개: Doc/vm_multi_project/p3/layers/quick/frame.json, Doc/vm_multi_project/p3/layers/quick/manifest_entry.json, Doc/vm_multi_project/p3/layers/quick/rows_BASE-TPL.json, Doc/vm_multi_project/p3/layers/quick/rows_BASE.json, Doc/vm_multi_project/p3/layers/quick/rows_PACK.json, Doc/vm_multi_project/p3/layers/quick/rows_PROJECT.json",
+      "log": ".vibe\\logs\\2026-12-02T21-47-02_claude_orch.log",
+      "sec": 160,
+      "costUsd": 1.3717381999999998,
+      "files": [
+        "Doc/vm_multi_project/p3/layers/quick/frame.json",
+        "Doc/vm_multi_project/p3/layers/quick/manifest_entry.json",
+        "Doc/vm_multi_project/p3/layers/quick/rows_BASE-TPL.json",
+        "Doc/vm_multi_project/p3/layers/quick/rows_BASE.json",
+        "Doc/vm_multi_project/p3/layers/quick/rows_PACK.json",
+        "Doc/vm_multi_project/p3/layers/quick/rows_PROJECT.json",
+        "Doc/vm_multi_project/p3/layers/quick/split.js",
+        "Doc/vm_multi_project/p3/layers/steps/frame.json",
+        "Doc/vm_multi_project/p3/layers/steps/manifest_entry.json",
+        "Doc/vm_multi_project/p3/layers/steps/rows_BASE-TPL.json",
+        "Doc/vm_multi_project/p3/layers/steps/rows_BASE.json",
+        "Doc/vm_multi_project/p3/layers/steps/rows_PACK.json",
+        "Doc/vm_multi_project/p3/layers/steps/rows_PROJECT.json",
+        "Doc/vm_multi_project/p3/layers/steps/split.js",
+        "Doc/vm_multi_project/p3/layers/user_checks/frame.json",
+        "Doc/vm_multi_project/p3/layers/user_checks/manifest_entry.json",
+        "Doc/vm_multi_project/p3/layers/user_checks/rows_BASE-TPL.json",
+        "Doc/vm_multi_project/p3/layers/user_checks/rows_BASE.json",
+        "Doc/vm_multi_project/p3/layers/user_checks/rows_PACK.json",
+        "Doc/vm_multi_project/p3/layers/user_checks/rows_PROJECT.json",
+        "Doc/vm_multi_project/p3/layers/user_checks/split.js",
+        "Doc/vm_multi_project/p3/layers/user_rules/frame.json",
+        "Doc/vm_multi_project/p3/layers/user_rules/manifest_entry.json",
+        "Doc/vm_multi_project/p3/layers/user_rules/rows_BASE-TPL.json",
+        "Doc/vm_multi_project/p3/layers/user_rules/rows_BASE.json",
+        "Doc/vm_multi_project/p3/layers/user_rules/rows_PACK.json",
+        "Doc/vm_multi_project/p3/layers/user_rules/rows_PROJECT.json",
+        "Doc/vm_multi_project/p3/layers/user_rules/split.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xx",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796215607389,
+  "autoFp": "18b20485be",
+  "applyStartMs": 1796215621838,
+  "verifyJudge": {
+    "at": "2026-12-02T21:49:45+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 실패 11, 시험 168/168개 파일 통과(PASS 4003, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self2146",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796215909067,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node Doc/vm_multi_project/p3/layers/{user_rules,user_checks,quick,steps}/split.js --check, 2026-12-02 21:49:16. user_rules 367행 merged 22ccb700650da093bcfd6bb42b9b21d5d6197ecfe3ec7da8cce977a85ecf6610 = 원문, user_checks 46행 33642067334f6266cf2bd3ce7b0f75cff94988d8730523f36c3b8d06a0f48fbf = 원문, quick 100행 4d77cc8460994095738502edd1407cfb17a112182c7881f703eb5b40a1859409 = 원문, steps 10행 1330e9c37d4a2c3eaf03a63c5d36353a4060422f559ee12fa15e4e1dd02bce9d = 원문, same true 4건"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p3/layers/user_rules/split.js",
+      "Doc/vm_multi_project/p3/layers/user_rules/frame.json",
+      "Doc/vm_multi_project/p3/layers/user_rules/manifest_entry.json",
+      "Doc/vm_multi_project/p3/layers/user_rules/rows_BASE.json",
+      "Doc/vm_multi_project/p3/layers/user_rules/rows_BASE-TPL.json",
+      "Doc/vm_multi_project/p3/layers/user_rules/rows_PACK.json",
+      "Doc/vm_multi_project/p3/layers/user_rules/rows_PROJECT.json",
+      "Doc/vm_multi_project/p3/layers/user_checks/split.js",
+      "Doc/vm_multi_project/p3/layers/user_checks/frame.json",
+      "Doc/vm_multi_project/p3/layers/user_checks/manifest_entry.json",
+      "Doc/vm_multi_project/p3/layers/user_checks/rows_BASE.json",
+      "Doc/vm_multi_project/p3/layers/user_checks/rows_BASE-TPL.json",
+      "Doc/vm_multi_project/p3/layers/user_checks/rows_PACK.json",
+      "Doc/vm_multi_project/p3/layers/user_checks/rows_PROJECT.json",
+      "Doc/vm_multi_project/p3/layers/quick/split.js",
+      "Doc/vm_multi_project/p3/layers/quick/frame.json",
+      "Doc/vm_multi_project/p3/layers/quick/manifest_entry.json",
+      "Doc/vm_multi_project/p3/layers/quick/rows_BASE.json",
+      "Doc/vm_multi_project/p3/layers/quick/rows_BASE-TPL.json",
+      "Doc/vm_multi_project/p3/layers/quick/rows_PACK.json",
+      "Doc/vm_multi_project/p3/layers/quick/rows_PROJECT.json",
+      "Doc/vm_multi_project/p3/layers/steps/split.js",
+      "Doc/vm_multi_project/p3/layers/steps/frame.json",
+      "Doc/vm_multi_project/p3/layers/steps/manifest_entry.json",
+      "Doc/vm_multi_project/p3/layers/steps/rows_BASE.json",
+      "Doc/vm_multi_project/p3/layers/steps/rows_BASE-TPL.json",
+      "Doc/vm_multi_project/p3/layers/steps/rows_PACK.json",
+      "Doc/vm_multi_project/p3/layers/steps/rows_PROJECT.json"
+    ],
+    "verify_result": "반영 전: 계층 폴더 없음(합치기 불가), 원문 sha256 4개 21:48:49 측정. 반영 뒤 21:49:16 split.js --check 4회: 합친 sha256 = 원문 4/4, 행 수 367, 46, 100, 10 = 원문 행 수, exit 0",
+    "note": "원문 JSON 4개는 고치지 않음(읽기만). 행 text = 원문 글자 범위, 틀 = 바깥 괄호, about, 구분자, 들여쓰기, 틀 계층 PROJECT. 분류표에 없는 원문 행 user_rules 27, user_checks 6 은 PROJECT. quick 키 = groups[i].items[j], 분류표 Q001~Q100 순서와 label 100행 대조 통과. followups 후보(범위 밖, 미반영): Doc/vm_multi_project/p3/manifest.json 에 4개 항목 등록. 소요 시간 미측정"
+  },
+  "snap": "prop_20261202204458_SELF"
+}

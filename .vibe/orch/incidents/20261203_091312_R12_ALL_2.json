@@ -1,0 +1,22 @@
+{
+  "id": "20261203_091312_R12_ALL_2",
+  "at": "2026-12-03T09:13:12+09:00",
+  "ms": 1796256792949,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U41 BATCH JOB 요청 1건 선행 파일 없음 Doc/vm_multi_project/p4/GATE_PASS",
+  "screen": "",
+  "sig": "R12|S13|U41|Doc/vm_multi_project/p4/GATE_PASS",
+  "count": 1,
+  "repeat": null,
+  "detail": "gate_blocked.jsonl 2026-12-03 04:15:42 GATE 판정 뒤에도 없음 · gate_blocked.jsonl 2026-12-03 09:10:27 막힌 요청 · 기다리는 요청 BQ20261202_110738xxxx VM 멀티 프로젝트 P5 팩 구분(NSCM) · 만들 요청 없음 · 기록 .vibe/orch/batches/B20261202_110738xxxg1.md · REPORT Doc/vm_multi_project/p4/REPORT.md",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U41|Doc/vm_multi_project/p4/GATE_PASS",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "open",
+  "notice": false,
+  "actions": []
+}

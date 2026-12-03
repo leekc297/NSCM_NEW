@@ -20,7 +20,7 @@ let orchEv = null; try { orchEv = require('./orch-events'); } catch { orchEv = n
 
 const DEF = { repeatLockCount: 3, repeatLockMin: 60, repeatSameScreen: 2, repeatAllScreens: 3, repeatDays: 14, stepSlowFactor: 2, stepSlowMinSec: 60, stepSlowMinSamples: 3, waitMaxSec: 600, stallSec: 600, openFailRepeat: 5, burstTests: 5, burstSameLoc: 3, serverListenSec: 60, tcpWarn: 12000, dedupeMin: 30, tickSec: 30, r14Enabled: true, stopLeakSec: 60, feCpuWatch: true, feCpuMin: 30 };
 const LG = () => { try { const l = require('./orch-ledger'); if (!l.ready() && root) l.init({ paths: () => ({ root, vibeDir: path.dirname(orchDir) }) }); return l; } catch (e) { return { note() { return ''; }, observing() { return false; } }; } }; // 2026-11-20 개입 장부
-const TITLE = { R15: 'VMO 개입 오판', R1: '실행 실패', R2: '같은 오류 반복', R3: '단계 지연', R4: '대기 지연', R5: '진행 없음', R6: '서버 이상', R7: 'Claude 비정상 종료', R8: 'TCP 연결 수 높음', R13: '화면 진입 실패 반복', R9: '죽은 잠금', R10: 'CheckList 판정 정체', R11: 'Claude 없이 끝난 체인에 오류 남음', R12: 'VM 자가진단', R14: '중지 뒤 계속 실행', R16: 'FE 개발 서버 CPU 높음' }; // R12 = orch-selfcheck.js 가 올린다(2026-11-19)
+const TITLE = { R15: 'VMO 개입 오판', R1: '실행 실패', R2: '같은 오류 반복', R3: '단계 지연', R4: '대기 지연', R5: '진행 없음', R6: '서버 이상', R7: 'Claude 비정상 종료', R8: 'TCP 연결 수 높음', R13: '화면 진입 실패 반복', R9: '죽은 잠금', R10: 'CheckList 판정 정체', R11: 'Claude 없이 끝난 체인에 오류 남음', R12: 'VM 자가진단', R14: '중지 뒤 계속 실행', R16: 'FE 개발 서버 CPU 높음', R18: 'PC 메모리 부족' }; // R18 = orch-mem.js 가 올린다(2026-12-02) // R12 = orch-selfcheck.js 가 올린다(2026-11-19)
 
 let root = '', orchDir = '', incDir = '', started = false, timer = null, serverSvc = null;
 let cfg = Object.assign({}, DEF);
@@ -45,7 +45,7 @@ const two = n => String(n).padStart(2, '0');
 const stamp = (ms) => { const d = new Date(ms || Date.now()); return `${d.getFullYear()}${two(d.getMonth() + 1)}${two(d.getDate())}_${two(d.getHours())}${two(d.getMinutes())}${two(d.getSeconds())}`; };
 const readJson = (f, dflt) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return dflt; } };
 const writeJson = (f, v) => { try { fs.mkdirSync(path.dirname(f), { recursive: true }); const fr = require('./fs-retry'); (fr.writeFileAtomic || fr.writeFileSyncRetry)(f, JSON.stringify(v, null, 2), 'utf8'); /* 2026-11-26 쓰기 일시 실패 재시도(fs-retry.js) */ return true; } catch (e) { errlog.note('orch-watch', 'writeJson', e); return false; } };
-function loadCfg() { const h = readJson(path.join(root, 'tools', 'Harness', 'harness.json'), {}); cfg = Object.assign({}, DEF, (h && h.orch) || {}); return cfg; }
+function loadCfg() { const h = readJson(require('./vibe-ctx').harnessFileOf(root), {}); cfg = Object.assign({}, DEF, (h && h.orch) || {}); return cfg; }
 
 // ── 사건 저장·조회 ──
 function list(limit) {
@@ -59,7 +59,7 @@ function save(inc) { return writeJson(path.join(incDir, `${inc.id}.json`), inc);
 function update(id, patch, action) {
   const inc = get(id); if (!inc) return null;
   if (inc.reload && patch && patch.status === 'need-user') patch = Object.assign({}, patch, { status: inc.status }); // 창 다시 로드로 생긴 사건 = 사용자 확인 대상 아님(2026-11-20 사용자 지시)
-  const st0 = inc.status; Object.assign(inc, patch || {}); if (orchEv && patch && patch.status && patch.status !== st0) { try { orchEv.emit('incident.update', { id: inc.id, rule: inc.rule, screen: inc.screen, from: st0, status: inc.status, by: (action && action.by) || '' }); } catch { /* 기록만 */ } } // 2026-11-20 상태 변경 사건(개입 장부 대조 원천)
+  const st0 = inc.status; Object.assign(inc, patch || {}); if (patch && patch.status === 'need-user' && st0 !== 'need-user') delete inc.userAsked; // 2026-12-02 조치 지시 뒤 다시 사람 확인이 필요해지면 상단 줄에 다시 보임 if (orchEv && patch && patch.status && patch.status !== st0) { try { orchEv.emit('incident.update', { id: inc.id, rule: inc.rule, screen: inc.screen, from: st0, status: inc.status, by: (action && action.by) || '' }); } catch { /* 기록만 */ } } // 2026-11-20 상태 변경 사건(개입 장부 대조 원천)
   if (action) { inc.actions = inc.actions || []; inc.actions.push(Object.assign({ at: orchEv ? orchEv.nowLocal() : new Date().toISOString() }, action)); }
   save(inc); for (const fn of listeners) { try { fn(inc, false); } catch (ex) { errlog.note('orch-watch', 'listener', ex); } }
   return inc;
@@ -186,12 +186,14 @@ function noteStep(ev) {
   const base = require('./orch-evkind').stepBase(ev); if (!base || !ev.ms_run) return;
   const key = ev.screen ? `${base}|${ev.screen}` : base;
   const st = readJson(statFile(), {}); const arr = st[key] || [];
+  // 개선안 20261201065648_REVIEW: AI 자리 대기(ms_wait)는 단계 작업 시간이 아니다. 비교값과 새 표본 = ms_run - ms_wait
+  const wait = Math.max(0, Number(ev.ms_wait) || 0); const net = Math.max(0, ev.ms_run - wait);
   if (arr.length >= cfg.stepSlowMinSamples) {
     const med = median(arr);
-    if (ev.ms_run > med * cfg.stepSlowFactor && ev.ms_run / 1000 >= cfg.stepSlowMinSec)
-      raise('R3', { screen: ev.screen, key, sig: `R3|${key}`, title: `단계 지연. ${ev.name} ${Math.round(ev.ms_run / 1000)}초(최근 ${arr.length}회 중앙값 ${Math.round(med / 1000)}초의 ${(ev.ms_run / med).toFixed(1)}배)`, detail: `체인 ${ev.chainLabel || ev.chain} · 단계 ${ev.no} · 실행 주체 ${ev.actor}`, evidence: { runId: ev.runId, ms_run: ev.ms_run, median_ms: med, samples: arr.slice() } });
+    if (net > med * cfg.stepSlowFactor && net / 1000 >= cfg.stepSlowMinSec)
+      raise('R3', { screen: ev.screen, key, sig: `R3|${key}`, title: `단계 지연. ${ev.name} ${Math.round(net / 1000)}초(최근 ${arr.length}회 중앙값 ${Math.round(med / 1000)}초의 ${(net / med).toFixed(1)}배)${wait ? `, AI 자리 대기 ${Math.round(wait / 1000)}초 뺌` : ''}`, detail: `체인 ${ev.chainLabel || ev.chain} · 단계 ${ev.no} · 실행 주체 ${ev.actor}`, evidence: { runId: ev.runId, ms_run: ev.ms_run, ms_wait: wait, ms_net: net, median_ms: med, samples: arr.slice() } });
   }
-  if (ev.status === 'OK' || ev.status === 'WARN') { arr.push(ev.ms_run); st[key] = arr.slice(-10); writeJson(statFile(), st); }
+  if (ev.status === 'OK' || ev.status === 'WARN') { arr.push(net); st[key] = arr.slice(-10); writeJson(statFile(), st); }
 }
 
 // ── R10 · R11: CheckList 결과 비교 ──
@@ -450,8 +452,8 @@ const fe = { busy: false, nextAt: 0, hits: 0, run: null };
 const FE_GAP_MS = 5 * 60000, FE_DAY_MS = 24 * 3600000;
 function feStormRun() {
   return new Promise(resolve => {
-    const f = path.join(root, 'tools', 'Harness', 'verify', 'server_guard.py'); if (!fs.existsSync(f)) { resolve({ code: -1, out: '' }); return; }
-    require('child_process').execFile(process.env.VM_PYTHON || 'python', [f, '--storm'], { cwd: root, windowsHide: true, timeout: 60000, env: Object.assign({}, process.env, { PYTHONIOENCODING: 'utf-8' }) }, (e, so) => {
+    const f = path.join(path.dirname(require('./vibe-ctx').harnessFileOf(root)), 'verify', 'server_guard.py'); if (!fs.existsSync(f)) { resolve({ code: -1, out: '' }); return; }
+    require('./proc-registry').cp('orch-watch').execFile(process.env.VM_PYTHON || 'python', [f, '--storm'], { cwd: root, windowsHide: true, timeout: 60000, env: Object.assign({}, process.env, { PYTHONIOENCODING: 'utf-8' }) }, (e, so) => {
       const code = !e ? 0 : (!e.killed && typeof e.code === 'number' ? e.code : -1); // 60초 초과, 실행 실패 = -1(측정 못 함)
       resolve({ code, out: String(so || '') });
     });
@@ -630,7 +632,7 @@ function pushCause(text) {
 const isPushInc = inc => !!inc && inc.rule === 'R1' && /Source Backup/i.test(String(inc.title || '')) && /push/i.test(String(inc.title || '') + String(inc.sig || ''));
 /** 미push 커밋 수(git rev-list --count @{u}..HEAD). 측정 못 하면 null */
 function unpushedCount(dir) {
-  try { const r = require('child_process').spawnSync('git', ['rev-list', '--count', '@{u}..HEAD'], { cwd: dir || root, encoding: 'utf8', timeout: 8000, windowsHide: true });
+  try { const r = require('./proc-registry').cp('orch-watch').spawnSync('git', ['rev-list', '--count', '@{u}..HEAD'], { cwd: dir || root, encoding: 'utf8', timeout: 8000, windowsHide: true });
     const n = parseInt(String(r.stdout || '').trim(), 10); return r.status === 0 && Number.isFinite(n) ? n : null; } catch { return null; }
 }
 /** push 실패 사건에 원인 분류를 붙여 저장(10분 안에 붙였으면 그대로). push 사건이 아니면 null */
@@ -647,7 +649,7 @@ function pushInfoOf(inc, o) {
 }
 /** VMO 창 요약 맨 위 '사람 확인 필요' 줄 = need-user 사건마다 1줄 + 다음 행동 1줄(push 사건은 원인 분류 포함) */
 function needUserTop(limit) {
-  return list(200).filter(x => x.status === 'need-user' && !x.notice && !x.reload).slice(0, limit || 5).map(x => {
+  return list(200).filter(x => x.status === 'need-user' && !x.notice && !x.reload && !x.userAsked).slice(0, limit || 5).map(x => { // 2026-12-02 userAsked = 사용자가 조치를 지시함(대기 중이어도 줄에서 뺌)
     const pi = pushInfoOf(x);
     const line = pi ? `${x.title} · ${pi.cause}${pi.http ? ` HTTP ${pi.http}` : ''}${pi.reason ? ` · ${pi.reason}` : ''}${pi.unpushed != null ? ` · 미push 커밋 ${pi.unpushed}건` : ''}` : String(x.title || '');
     const lastAct = (x.actions || []).slice().reverse().find(a => /다음 행동|사용자 확인 필요/.test(String(a.what || '')));

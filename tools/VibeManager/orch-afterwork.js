@@ -16,7 +16,7 @@ const mod = n => { if (opts.mods && opts.mods[n]) return opts.mods[n]; try { ret
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
 const dir = () => path.join(P().vibeDir, 'orch', 'afterwork');
 const nowLocal = () => { const d = new Date(); const z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`; };
-function cfg() { const h = readJson(path.join(P().root, 'tools', 'Harness', 'harness.json'), {}); return Object.assign({}, DEF, (h && h.orch) || {}); }
+function cfg() { const h = readJson(require('./vibe-ctx').harnessFileOf(P()), {}); return Object.assign({}, DEF, (h && h.orch) || {}); }
 function meta() { return readJson(path.join(dir(), 'last.json'), {}); }
 function save(m) {
   try { fs.mkdirSync(dir(), { recursive: true }); fs.writeFileSync(path.join(dir(), 'last.json'), JSON.stringify(m, null, 1)); fs.appendFileSync(path.join(dir(), 'history.jsonl'), JSON.stringify(m) + '\n'); } catch (e) { errlog.note('orch-afterwork', 'save', e); }

@@ -1,0 +1,101 @@
+{
+  "id": "20261202234718_SELF_2",
+  "at": "2026-12-02T23:47:18+09:00",
+  "ms": 1796222838819,
+  "source": "self",
+  "status": "applied",
+  "sig": "n root 사용처 분류 프로젝트 자료 경로와 도구 자산 경로 구분",
+  "title": "2 ROOT 사용처 분류: 프로젝트 자료 경로와 도구 자산 경로 구분",
+  "evidence": "tools/Docs/make_docs.py:19 는 ROOT 로 tools/Harness/verify(도구 자산)를 찾고 21줄 ROOT 는 Doc 산출(프로젝트 자료). tools/Harness/verify/ledger.py:26, judge.py:24 ROOT. 플랜 3.1절 75~77줄 CORE와 PROJECT 위치가 P9 뒤 갈라짐",
+  "targets": [
+    "Doc/vm_multi_project/p4/root_usage.csv (신규)"
+  ],
+  "before_after": "없음 → targets.csv 의 ROOT 계산 파일마다 ROOT 를 쓰는 줄 전부와 분류(project: Doc, nscm-fe, nscm-be, GSCM, .vibe, harness.json / core: tools 아래 rules, prompts, 형제 도구 / 미정). 미정은 결정 목록에 권장안으로 적음",
+  "verify": "root_usage.csv 의 파일 수 = targets.csv ROOT 행의 파일 수, 분류 빈칸 0",
+  "rollback": "결과 폴더 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03T00:55:23+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T00:55:30+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4005, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 00:52:40), 정의 정합 통과 · 백업 태그 20261203_self0055"
+    },
+    {
+      "at": "2026-12-03T00:55:34+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T01:03:16+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4005, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T01:03:16+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전: root_usage.csv 없음(Glob 결과에 targets.csv, targets_summary.md 만 있음, 00:55) → 반영 뒤: 2026-12-03 01:00:34 'targets ROOT 계산 파일 238 root_usage 파일 238 차집합 0', '행 1578 class 빈칸 0', 사용 project 743, core 213, 미정 392 / 정의 project 44, core 7, 미정 179. 미정 571행 recommend 빈칸 0 · 변경 2개 파일 · 대상 목록 밖 변경 2개: Doc/verify/_TWO_SCREENS_DECISIONS.md, Doc/vm_multi_project/p4/root_usage.csv",
+      "log": ".vibe\\logs\\2026-12-03T00-55-36_20261202234718SELF2_claude_orch.log",
+      "sec": 343,
+      "costUsd": 1.9437624000000004,
+      "files": [
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "Doc/vm_multi_project/p4/root_usage.csv"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxx",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796226922216,
+  "autoFp": "4b39c6134e",
+  "applyStartMs": 1796226934890,
+  "verifyJudge": {
+    "at": "2026-12-03T01:01:21+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4005, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261203_self0055",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796227396352,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -I -c (targets.csv 대상 중 kind 에 '저장소 ROOT 계산' 이 있는 파일 집합과 root_usage.csv file 집합 대조) 출력: 'targets ROOT 계산 파일 238 root_usage 파일 238 차집합 0', '행 1578 class 빈칸 0 class 값 [core, project, 미정]'. 2026-12-03 01:00:34"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p4/root_usage.csv",
+      "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+    ],
+    "verify_result": "반영 전: root_usage.csv 없음(Glob 결과에 targets.csv, targets_summary.md 만 있음, 00:55) → 반영 뒤: 2026-12-03 01:00:34 'targets ROOT 계산 파일 238 root_usage 파일 238 차집합 0', '행 1578 class 빈칸 0', 사용 project 743, core 213, 미정 392 / 정의 project 44, core 7, 미정 179. 미정 571행 recommend 빈칸 0",
+    "note": "열: file, line, role(정의, 사용), var, class, basis, recommend, code. 분류 = 소스 구문 분석으로 __file__ 에서 저장소 루트로 계산되는 변수, 식을 찾고 경로 문자열 첫 폴더로 나눔. project = Doc, nscm-fe, nscm-be, GSCM*, .vibe, harness.json / core = tools 아래, sys.path 추가 / 미정 = relpath 206, cwd 41, 경로 문자열 없음 92, 저장소 루트 다른 항목 12(_artifacts, .claude, _analysis, .env.asis), 경로 함수 혼합 41, 정의 줄 혼합 179. 미정은 결정 목록 Doc/verify/_TWO_SCREENS_DECISIONS.md 끝 'P4 ROOT 사용처 미정 분류 권장안' 절 D1~D6 에 기록(사용자 확인 미확인). 표본 25행 원문 대조 뒤 규칙 3건 보정. 생성 스크립트는 저장소 밖 %TEMP%/p4_root/p4_root_usage.py. 범위 밖 추가 확인 후보: '저장소 ROOT 가져옴(다른 모듈 값)' 13파일, '상위 폴더 상대 경로' 9파일 사용처는 이번 목록에 없음. VM .js 변경 없음."
+  },
+  "snap": "prop_20261202234718_SELF_2"
+}

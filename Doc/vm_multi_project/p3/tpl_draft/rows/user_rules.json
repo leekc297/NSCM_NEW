@@ -1,0 +1,464 @@
+{
+ "file": "tools/VibeManager/user_rules.json",
+ "layer": "BASE-TPL",
+ "mode": "rows",
+ "proposal": "20261202204500_SELF",
+ "status": "사용자 확인 대기",
+ "source_layer_file": "Doc/vm_multi_project/p3/layers/user_rules/rows_BASE-TPL.json",
+ "values": "Doc/vm_multi_project/p3/nscm_values.json",
+ "rows": [
+  {
+   "key": "R10",
+   "ord": 100,
+   "item_id": "UR-R10",
+   "asset_class": "BASE-TPL",
+   "title": "VM 의 Git 작업은 작업 종류마다 지정한 계정과 원격 주소를 명시해 실행하고 PC 전역 git 설정에 기대지 않음",
+   "status": "사용자 확인 대기",
+   "names": [
+    "feRoot"
+   ],
+   "replaced": {
+    "feRoot": 1
+   },
+   "unused_names": [],
+   "src_sha256": "7530a424947650e1395133a5f2924c0199a6c7a610ea2729140e5a25d79c8222",
+   "tpl": "{\n   \"id\": \"R10\",\n   \"at\": \"2026-11-05 19:15\",\n   \"quote\": \"하나만더 할게요.. VM 에서 backup 시에는 Github leekc297 계정을 사용합니다. \\nSource Download & Merge, Source Upload 시에는 gyucheollee297 계정으로 https://github.com/eunjoo-hwang/{{feRoot}}.git 에 push, pull 처리가 되어야 합니다. \\n이부분도 상시 적용되도록 확인해주세요.\",\n   \"rule\": \"VM 의 Git 작업은 작업 종류마다 지정한 계정과 원격 주소를 명시해 실행하고 PC 전역 git 설정에 기대지 않음\",\n   \"category\": \"flow\",\n   \"scope\": \"VM Source Backup, Source Download & Merge, Source Upload, tools/CommonSync\",\n   \"check\": \"VM 의 git push, pull, clone 호출에서 계정(credential, user.name, 원격 URL)을 명시하지 않은 호출을 검색\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\",\n   \"also\": [\n    \"2026-12-02T12:04:52+09:00 지금 VM 프로젝트 설정을 위한 모든 작업에 사용되는 GITHUB 는 leekc297 계정으로만 연결되어야 합니다.\"\n   ]\n  }"
+  },
+  {
+   "key": "R16",
+   "ord": 160,
+   "item_id": "UR-R16",
+   "asset_class": "BASE-TPL",
+   "title": "TO-BE 룰로 바뀐 동작은 오류로 판정하지 않고 같은 항목의 조치필요 행은 1행으로 묶음",
+   "status": "사용자 확인 대기",
+   "names": [
+    "screen.SCP0037",
+    "screen.SSP0003",
+    "screen.SSP0024"
+   ],
+   "replaced": {
+    "screen.SCP0037": 1,
+    "screen.SSP0003": 1,
+    "screen.SSP0024": 1
+   },
+   "unused_names": [],
+   "src_sha256": "a3c5ed436b437fe3292207e9f7906e06a15bf5a83ec6d01f9a3546a140dfd603",
+   "tpl": "{\n   \"id\": \"R16\",\n   \"at\": \"2026-11-06 11:43\",\n   \"quote\": \"위의 검사기 결함 보완 해 주세요. 그리고 결함보완 후 아래 내용도 보완 해주세요. \\n\\nSCP0037 의 경우에도 TO-BE 에서는 오픈 시 편집모드가 된다는 TO-BE RULE 과 조치필요에 대한 중복제거, 그외 항목도 오류가 아닌데 오류로 표기된 부분이 많은 것 같은데 확인해주세요. MSG0006 의 경우에는 AS-IS 에는 어떻 MSG 인데, TO-BE 에서 어떤 MSG 로 나와서 문제인지 알려주세요.\",\n   \"rule\": \"TO-BE 룰로 바뀐 동작은 오류로 판정하지 않고 같은 항목의 조치필요 행은 1행으로 묶음\",\n   \"category\": \"omission\",\n   \"scope\": \"tools/Harness/verify 검사기, 전 화면 fixlist.csv\",\n   \"check\": \"fixlist.csv 에서 같은 대상 컨트롤, 같은 검사 유형 행이 2건 이상인 화면 검색, 검사기의 TO-BE 룰 예외 목록(편집 버튼 없음 CR-084, CR-093) 적용 여부 확인\",\n   \"fixedIn\": \"Claude Code 2026-11-13T18:19 Doc/_rules_consolidation/2026-11-13_EMPTY_STRING_COMPARE_조사.md\",\n   \"status\": \"active\",\n   \"also\": [\n    \"2026-11-06T15:31:40+09:00 <pasted_content id=\\\"29ed\\\"> {{screen.SCP0037}} CHECKLIST 의 경우 1 - 7 까지는 오류 아님, 오류아닌데 오류로 판정한 원인 찾아서 검사기 보완 요청 8 오류 맞음 9 AS-IS의 MSG0006 CODE, DESC 와 이부분에 사용된 TO-BE 의 MSSAGE CODE, DESC을 같이 보여주세요. 그래서 잘못된 걸 확인할 수 있어\",\n    \"2026-11-10T13:22:06+09:00 {{screen.SSP0024}} CHECKLIST . 4, 5 - 조치필요 항목 아님, TO-BE RULE 8, 9, 10 - 조치필요 항목 아님, TO-BE RULE\",\n    \"2026-11-10T16:12:52+09:00 {{screen.SSP0003}} 11·12번(UserInfoPopup 의 제목 없음·닫기 아이콘 없음)을 TO-BE 공통 팝업 룰 - 오류 아님.\",\n    \"2026-11-12T14:17:36+09:00 TO-BE 에서는 편집 버튼이 존재하지 않습니다. 조회 시 상시 편집 상태입니다. 이부분은 TO-BE RULE 입니다. 권한도 특정 하나의 권한만 사용하는 것이아니라, USER_ID 기준의 권한을 합집합 으로 사용하도록 되어 있으면 이것도 TO-BE 에서 변경된 RULE 입니다.\",\n    \"2026-11-13T14:45:24+09:00 대조표가 소스 분기를 정리할 것으로 이해해서 방향을 저렇게 잡았는데, 방향과 반대라면 소스분기를 기준으로 대조표에 연결하는 것으로 방향 설정해주세요. 작업 중 함정에 빠지면 안되는 것이 TO-BE RULE 로 정의된 부분은 AS-IS와 차이가 발생해도 오류가 아니니 이부분도 반드시 놓치면 안되는 포인트 입니다. 그리고 VM 최초 생성 시 와 현재 MD, H\",\n    \"2026-11-13T18:19:21+09:00 = '' 353줄도 같은 방식으로 분류해줘 TO-BE 에서는 MSSQL DML '', ' ' 등이 NOT NULL COLUMN에 등록이 되지 않아 NVL(x, '/')를 처리하거나 COLUMN속성에 DEFAULT '/' 를 추가해놓은 경우가 있으면 이것은 오류가 아닌 TO BE RULE 입니다.\"\n   ]\n  }"
+  },
+  {
+   "key": "R19",
+   "ord": 190,
+   "item_id": "UR-R19",
+   "asset_class": "BASE-TPL",
+   "title": "사용자가 대상 아님으로 판정한 항목과 같은 유형은 전 화면에서 판정 대상에서 뺌",
+   "status": "사용자 확인 대기",
+   "names": [
+    "screen.SCP0016",
+    "screen.SCP0084",
+    "screen.SCP0122"
+   ],
+   "replaced": {
+    "screen.SCP0016": 1,
+    "screen.SCP0084": 1,
+    "screen.SCP0122": 1
+   },
+   "unused_names": [],
+   "src_sha256": "b053689df651c8cdb2e6831d56126f19f0cddea00730188b70dc51a08001a4ea",
+   "tpl": "{\n   \"id\": \"R19\",\n   \"at\": \"2026-11-06 14:06\",\n   \"quote\": \"{{screen.SCP0122}} 의 조치필요 2개 항목은 대상에서 제외해주세요. 동일 케이스는 대상에서 제외되도록 해주세요.\",\n   \"rule\": \"사용자가 대상 아님으로 판정한 항목과 같은 유형은 전 화면에서 판정 대상에서 뺌\",\n   \"category\": \"omission\",\n   \"scope\": \"tools/Harness/verify 검사기, 사용자 판정 기록, 전 화면 fixlist.csv\",\n   \"check\": \"사용자 제외 판정 기록의 검사 유형을 다른 화면 fixlist.csv 에서 검색해 조치필요로 남은 행 확인\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\",\n   \"also\": [\n    \"2026-11-06T18:23:26+09:00 아래 항목에 대해서도 확인 후 보완 요청 합니다. <pasted_content id=\\\"29ed\\\"> {{screen.SCP0016}} CHECKLIST 1. 오류여부 재확인 요청 - 오류 아닌것으로 보이는데 오류로 판정된 이유 모르겠음. 2. 메세지가 다르다고 할때는 메세지를 설명에 추가해서 어떻게 다른지 정확하게 알려주세요. 3. 진짜 오류 아닌것 같은데 확인 요청, 실행이 \",\n    \"2026-11-09T09:24:45+09:00 VM CHECKLIST 판정 {{screen.SCP0084}} 조치필요 1건에 에대해서 오류 아닌 정상으로 판정. EXCEL 에서 사용여부 및 EDIT 형태까지만 판단하고 순서에 대해서는 판단대상에서 제외하도록 RULE 보완 요청\",\n    \"2026-11-10T16:17:37+09:00 SCM0002_ItembyDivisionPopup(Item 팝업)의 제목 없음·닫기 아이콘 없음도 같은 TO-BE 공통 팝업 룰 - 동일 항목 공통 반영입니다.\",\n    \"2026-11-17T14:19:31+09:00 다시 봐도 5,6,7,14번은 오류 아닌 것으로 확인 됩니다. 다시 확인해주세요.\",\n    \"2026-11-17T14:26:19+09:00 제가 오류아님으로 판단한 부분에 대해서는 확인 후 오류가 아닐때는, 검사엔진을 확인해서 동일 판정에 대해서 오류로 판정하지 않도록 보완해주세요\"\n   ]\n  }"
+  },
+  {
+   "key": "R20",
+   "ord": 200,
+   "item_id": "UR-R20",
+   "asset_class": "BASE-TPL",
+   "title": "CheckList 오류 행은 대상 항목명(컨트롤, 컬럼)과 AS-IS, TO-BE 값을 적고 같은 항목 중복 행은 1행으로 묶음",
+   "status": "사용자 확인 대기",
+   "names": [
+    "screen.SCP0084",
+    "screen.SCP0104",
+    "screen.SCP0127",
+    "screen.SSP0020"
+   ],
+   "replaced": {
+    "screen.SCP0084": 1,
+    "screen.SCP0104": 2,
+    "screen.SCP0127": 1,
+    "screen.SSP0020": 2
+   },
+   "unused_names": [],
+   "src_sha256": "c26e6c9f0012fa2a5eb76cbc49423e34f696bdb00a251717a49ff6979c24a7c8",
+   "tpl": "{\n   \"id\": \"R20\",\n   \"at\": \"2026-11-06 14:20\",\n   \"quote\": \"{{screen.SCP0084}} CHECKLIST \\n 1,2,3 ROW 오류아님.. 저장 잘되고 있음.\\n4. 정상적으로 세로 병합 되어 있음.\\n5. 오류아님. 대상에서 제외\\n6. AS-IS 와 일치하지 않아도 됩니다. 조회조건 순서 문서의 사용여부와 순서에 맞도록 설정하면 됨.\\n7. 오류 아님. 정상으로 보임.\\n 8. 오류 아님.\\n9. TO-BE 에서는 항상 편집 가능 모드 이므로 오류 아님.\\n10, 11 INSERT 기능 이 없으면 TO-BE에 COLUMN이 보이지 않는데, 왜 오류인지 확인 요청 \\n12 AS-IS 의 MESSAGE DESC 을 보여주고, TO-BE 에서 사용하는 MESSAGE_ID, MESSAGE_DESC을 보여주세요. \\n13. 어디서 발생한 오류인지 모르겠음.\\n14, 15, 16 오류아닌데, 오류로 판정\",\n   \"rule\": \"CheckList 오류 행은 대상 항목명(컨트롤, 컬럼)과 AS-IS, TO-BE 값을 적고 같은 항목 중복 행은 1행으로 묶음\",\n   \"category\": \"output\",\n   \"scope\": \"CheckList 생성기(tools/Harness/verify, tools/Docs), 전 화면 CheckList xlsx\",\n   \"check\": \"fixlist.csv 에서 대상 항목 칸이 빈 행, 같은 대상 항목이 2행 이상인 화면 검색\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\",\n   \"also\": [\n    \"2026-11-06T18:41:53+09:00 이전에 올린 UI ID 가 잘못 기재된 것 같습니다. {{screen.SCP0127}} CHECKLIST 1. 오류여부 재확인 요청 - 오류 아닌것으로 보이는데 오류로 판정된 이유 모르겠음. 2. 메세지가 다르다고 할때는 메세지를 설명에 추가해서 어떻게 다른지 정확하게 알려주세요. 3. 진짜 오류 아닌것 같은데 확인 요청, 실행이 실패하는 경우라면 실행실패 사유를 찾아서 보완\",\n    \"2026-11-10T16:23:41+09:00 ssp0060 에 대해서도 다시 확인 요청 합니다. 42건은 너무 많습니다.\",\n    \"2026-11-13T13:27:00+09:00 VM 에서 CHECKLIST 작업을 할 때 조치필요 항목을 먼저 확인하고 있습니다. 실제 조치필요 항목이라 포함된 항목은 극소수이고, 대부분은 판정오류 입니다. 오늘 수행한 {{screen.SSP0020}}, {{screen.SCP0104}} 의 경우도 동일한 것 같습니다. 이를 극복하기 위해서 AS-IS 을 직접 실행해서 비교할 수 있는 기능을 추가하고 있는데, 아직 CHECKLIST 에 반영\",\n    \"2026-11-16T17:08:10+09:00 1차에서 나온 {{screen.SCP0104}} 을 보면 HIDE 에 대해서 오류가 중복으로 조치필요에 나오는 부분은 오류중복제거 RULE 을 벗어난 것 같은데 확인 해주세요.\",\n    \"2026-11-17T09:05:58+09:00 {{screen.SSP0020}} CHECKLIST 을 보면 3번의 경우 2번과 동일 항목이므로 중복 제거 요청\"\n   ]\n  }"
+  },
+  {
+   "key": "R30",
+   "ord": 300,
+   "item_id": "UR-R30",
+   "asset_class": "BASE-TPL",
+   "title": "검사기는 붙여넣기 대상 그리드의 편집 가능 컬럼마다 붙여넣기 결과를 실측하고 값이 들어가지 않은 컬럼을 조치필요로 판정함",
+   "status": "사용자 확인 대기",
+   "names": [
+    "screen.SCP0131"
+   ],
+   "replaced": {
+    "screen.SCP0131": 1
+   },
+   "unused_names": [],
+   "src_sha256": "1efe44f1ff105f83c740adb89dfbad7329c5f0db4caeea82a0bf1d93c30ef2e4",
+   "tpl": "{\n   \"id\": \"R30\",\n   \"at\": \"2026-11-09 10:12\",\n   \"quote\": \"{{screen.SCP0131}} 에서 Copy & Paste 시 Plan Group 에 붙이기 안됨 오류 계속 인데, 조치필요에서 누락된 사유 확인  및 보완요청\",\n   \"rule\": \"검사기는 붙여넣기 대상 그리드의 편집 가능 컬럼마다 붙여넣기 결과를 실측하고 값이 들어가지 않은 컬럼을 조치필요로 판정함\",\n   \"category\": \"omission\",\n   \"scope\": \"tools/Harness/verify 붙여넣기 검사, 전 화면 편집 그리드\",\n   \"check\": \"붙여넣기 검사 코드가 컬럼 목록 전체를 순회하는지, 첫 컬럼이나 일부 컬럼만 확인하는지 tools/Harness/verify 에서 grep\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\"\n  }"
+  },
+  {
+   "key": "R33",
+   "ord": 330,
+   "item_id": "UR-R33",
+   "asset_class": "BASE-TPL",
+   "title": "검사기는 그리드 편집 컬럼의 입력 제한(정수, 음수 허용, 음수 글자색)과 조회조건 팝업의 LIKE 검색을 AS-IS 실측과 대조해 차이를 조치필요로 판정함",
+   "status": "사용자 확인 대기",
+   "names": [
+    "screen.SSP0024"
+   ],
+   "replaced": {
+    "screen.SSP0024": 1
+   },
+   "unused_names": [],
+   "src_sha256": "e48b6ee051a47a423b3366def90f538e8cdcde5eff3d49acbc89df0c858ffe70",
+   "tpl": "{\n   \"id\": \"R33\",\n   \"at\": \"2026-11-10 10:43\",\n   \"quote\": \"{{screen.SSP0024}} CHECKLIST 에서 아래 2개 항목의 오류로 확인되는데 조치 필요 항목에 나오지 않습니다. 검사엔진 보완 요청 합니다. \\n\\n  1) GRID COLUMN - Pancake Roll Length, Steelcrate/Cut - 정수만 입력(-입력 가능, -입력 시 FontColor RED)\\n  2) 조회조건 - Material POPUP 에서 Material Like 안됨\",\n   \"rule\": \"검사기는 그리드 편집 컬럼의 입력 제한(정수, 음수 허용, 음수 글자색)과 조회조건 팝업의 LIKE 검색을 AS-IS 실측과 대조해 차이를 조치필요로 판정함\",\n   \"category\": \"omission\",\n   \"scope\": \"tools/Harness/verify 검사기, 전 화면\",\n   \"check\": \"검사기 항목 목록에서 편집 컬럼 입력 형식, 글자색 조건, 팝업 검색 LIKE 판정 항목 유무 검색\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\"\n  }"
+  },
+  {
+   "key": "R41",
+   "ord": 410,
+   "item_id": "UR-R41",
+   "asset_class": "BASE-TPL",
+   "title": "검사기는 라벨, 순번이 같아도 컬럼 ID 가 다르면 조치필요로 남김",
+   "status": "사용자 확인 대기",
+   "names": [
+    "screen.SSP0060"
+   ],
+   "replaced": {
+    "screen.SSP0060": 1
+   },
+   "unused_names": [],
+   "src_sha256": "22759f011781b39b118f0002b0db309c18463a9e362996850b3593c9addf2dc0",
+   "tpl": "{\n   \"id\": \"R41\",\n   \"at\": \"2026-11-11 16:54\",\n   \"quote\": \"아래 항목은 계속 조치필요 로 남겨주세요. \\n컬럼 메타 검사기: 컬럼 ID만 다르고 라벨·순번이 같은 쌍은 FAIL이 아니라 판정필요로 냅니다. {{screen.SSP0060}}은 FAIL 1 → 0이 됐습니다(MKT_OWNER↔MTK_OWNER는 판정필요).\\n\\n남은 것 진행해주세요.\",\n   \"rule\": \"검사기는 라벨, 순번이 같아도 컬럼 ID 가 다르면 조치필요로 남김\",\n   \"category\": \"omission\",\n   \"scope\": \"tools/Harness/verify 컬럼 메타 검사기, 전 화면\",\n   \"check\": \"컬럼 메타 비교에서 ID 불일치이면서 라벨, 순번 일치일 때 판정필요로 바꾸는 분기 검색\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\"\n  }"
+  },
+  {
+   "key": "R68",
+   "ord": 680,
+   "item_id": "UR-R68",
+   "asset_class": "BASE-TPL",
+   "title": "VM 서버 메뉴는 대상 시스템(TO-BE, AS-IS)별 중분류 아래에 두고 여러 단계를 차례로 실행하는 묶음 메뉴와 단계별 단독 메뉴를 함께 둠",
+   "status": "사용자 확인 대기",
+   "names": [
+    "asisSrcRoot"
+   ],
+   "replaced": {
+    "asisSrcRoot": 1
+   },
+   "unused_names": [],
+   "src_sha256": "e2d7b5c3692fa06eb03406dd47b4b6ef00381eb32da16d596561278c8daa299c",
+   "tpl": "{\n   \"id\": \"R68\",\n   \"at\": \"2026-11-12 16:32\",\n   \"quote\": \"VM Server Menu 하위의 현재 메뉴를 To-Be 를 중간 Category 를 넣어서 그 밑으로 넣어주세요. As-Is 를 중간 Category 로 To-Be 다음에 만들어서 아래에 현재 클로드에서 작업중인 IIS Server 기동 과 {{asisSrcRoot}}.Launcher.exe 런처 실행하는 기능을 하나로 묶어서 메뉴 하나 추가, IIS 기동, 런처 실행 하나 이렇게 3개의 메뉴 기능을 추가해주세요.\",\n   \"rule\": \"VM 서버 메뉴는 대상 시스템(TO-BE, AS-IS)별 중분류 아래에 두고 여러 단계를 차례로 실행하는 묶음 메뉴와 단계별 단독 메뉴를 함께 둠\",\n   \"category\": \"ui-space\",\n   \"scope\": \"menu-view.js 메뉴 정의, extension.js 명령 등록(Server 메뉴와 다른 기동, 실행 메뉴 묶음)\",\n   \"check\": \"menu-view.js 메뉴 트리에서 중분류 없이 대분류 바로 아래 TO-BE, AS-IS 대상이 섞인 항목과 여러 기동 단계를 따로만 두고 묶음 실행 메뉴가 없는 묶음을 검색\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\"\n  }"
+  },
+  {
+   "key": "R80",
+   "ord": 800,
+   "item_id": "UR-R80",
+   "asset_class": "BASE-TPL",
+   "title": "CheckList 는 미검증 0건이 된 뒤 생성하고 오류 누락과 검사엔진 결함에서 나온 거짓 오류를 둘 다 0건으로 둠",
+   "status": "사용자 확인 대기",
+   "names": [
+    "screen.SCP0096",
+    "screen.SCP0104",
+    "screen.SCP0111",
+    "screen.SSP0020"
+   ],
+   "replaced": {
+    "screen.SCP0096": 3,
+    "screen.SCP0104": 1,
+    "screen.SCP0111": 2,
+    "screen.SSP0020": 1
+   },
+   "unused_names": [],
+   "src_sha256": "b523fd0fc85ef64f977b565c66cb72412d90429517466d97816c2905696a2478",
+   "tpl": "{\n   \"id\": \"R80\",\n   \"at\": \"2026-11-16 09:06\",\n   \"quote\": \"위의 작업이 마무리 되면 아래의 작업을 진행해주세요.\\n화면 목록을 {{screen.SSP0020}}, {{screen.SCP0104}} 2개의 화면을 기준으로 먼저 작업을 진행하고자 합니다. \\n현재의 최종 목표는 이 2개의 화면 기준으로 100% 기능에 대해서 점검하고 점검한 결과가 CHECKLIST 에 나오도록 해주세요. 미검증 건수가 하나도 없이 전체에 대해서 검증 후에 CHECKLIST 을 생성해야 합니다. 오류인데 누락되는 것도 문제지만, 오류가 아닌데 미검증이나 검사엔진의 오류로 오류로 나오는 것도 발생하지 않도록 해야 합니다.\",\n   \"rule\": \"CheckList 는 미검증 0건이 된 뒤 생성하고 오류 누락과 검사엔진 결함에서 나온 거짓 오류를 둘 다 0건으로 둠\",\n   \"category\": \"omission\",\n   \"scope\": \"CheckList 체인(미검증 해소 단계, 문서 생성 단계), 검사엔진(tools/Harness/verify)\",\n   \"check\": \"CheckList '미검증' 시트와 결과 행에서 미검증 건수를 세고, 문서 생성 단계가 미검증 0건 조건 없이 실행되는지 체인 단계 정의에서 찾음. 사용자가 오류 아님으로 판정한 행 가운데 검사기 결함이 원인인 행을 찾음\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\",\n   \"also\": [\n    \"2026-11-17T20:15:54+09:00 {{screen.SCP0111}} 의 CHECKLIST생성 시 미검증 건수가 250 건 입니다. CHECKLIST 생성 시 미검증 건수는 0가 되어야 합니다. CHECKLIST 로직 보완해주세요. 그리고 {{screen.SCP0111}} 에 대해서도 미검증 건수 제거 될 수 있도록 작업 진행해주세요.\",\n    \"2026-11-18T15:01:52+09:00 {{screen.SCP0096}} CHECKLIST 수행 시 판정 시 미검증 281건 확인됩니다. CHECKLIST 수행을 요청하면 미검증 발생 시 미검증에 대하여 검증 절차에 들어 갈 수 있도록 자체적인 보완기능을 추가해주세요. CHECKLIST 을 수행했을 때, 별도로 미검증 건수를 확인하고 미검증해소을 요청하지 않더라도 미건증에 대해서 검증을 진행할 수 있도록 검사엔진을\",\n    \"2026-11-18T15:03:34+09:00 {{screen.SCP0096}} 에 한정해서 기능을 요청하는 것이 아니라, CHECKLIST 생성 시 미검증 항목이 발생하면 미검증을 해소하도록 하는 기능을 CHECKLIST 에 추가하도록 요청하는 것 입니다.\",\n    \"2026-11-18T16:47:35+09:00 남은 66행에 대해서 신규 검사기 생성해주세요. 필요하면 신규 검사엔진 까지 추가하거나 보완하도록 CHECKLIST 기능 요청 했는데, 아직 적용이 안된건가요?\",\n    \"2026-11-18T20:07:32+09:00 VM {{screen.SCP0096}} 의 전체 미검증을 제거해달라고 요청했는데, 34건이 남았습니다. 한번에 전체 미검증을 제거하지 못한 사유을 확인해서 보완 요청 합니다.\"\n   ]\n  }"
+  },
+  {
+   "key": "R84",
+   "ord": 840,
+   "item_id": "UR-R84",
+   "asset_class": "BASE-TPL",
+   "title": "CheckList 오류 행 설명은 간결한 오류명, 대상 위치(조회조건 항목 또는 탭, 그리드, 컬럼), AS-IS 표기·동작, TO-BE 표기·동작, GAP 순서로 씀",
+   "status": "사용자 확인 대기",
+   "names": [
+    "screen.SCP0104"
+   ],
+   "replaced": {
+    "screen.SCP0104": 1
+   },
+   "unused_names": [],
+   "src_sha256": "449a40e9e572c4e3fa7041c62ed0e501a550db10b63b2162954072c921480ec0",
+   "tpl": "{\n   \"id\": \"R84\",\n   \"at\": \"2026-11-17 09:34\",\n   \"quote\": \"{{screen.SCP0104}} 에 대해서 사용자의견 추가하였습니다. DB 객체에 대해서는 보완 해주세요. 중복제거도 해주세요. 그리고 설명 부분을 조금 더 쉽게 정리해주면 좋을 것 같아요. \\n먼저, 오류명에 대해서 1차 정의 (현재보다 조금 더 간결하게)\\n그리고 오류가 정확하게 어떤 항목인지, 조회조건이면 조회조건 어떤 항목인지, GRID 이면 어떤 TABPAGE, GRID의 어떤 항목인지만 간결하게, \\n그다음은 \\nAS-IS : 어떻게 표기되는지, 어떻게 동작하는지\\nTO-BE : 어떻게 표기되는지, 어떻게 동작하는지\\nGAP : 어떤 오류인지 설명(간결하게)\\n\\n필요한 부분은 표기를 하되, 간결하게 사용자가 어떤 항목이 어떤 오류가 났는지를 인지할 수 있도록 더 정리된 항목으로 알려주면 좋을 것 같아요.\",\n   \"rule\": \"CheckList 오류 행 설명은 간결한 오류명, 대상 위치(조회조건 항목 또는 탭, 그리드, 컬럼), AS-IS 표기·동작, TO-BE 표기·동작, GAP 순서로 씀\",\n   \"category\": \"output\",\n   \"scope\": \"CheckList 설명 생성부(tools/Harness/verify, action_summary.csv 작성 경로), 전 화면\",\n   \"check\": \"CheckList 설명 칸에서 '- AS-IS', '- TO-BE', '- GAP' 줄이 빠진 행과 대상 위치 없이 오류명만 있는 행 검색\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\",\n   \"also\": [\n    \"2026-11-18T11:03:23+09:00 CHECKLIST 의 설명부분에 대해서, 다른 세션에서도 수정된 방식으로 설명 나올 수 있도록 보완해주세요. 이 화면에만 적용하는 것이 아니라 앞으로 전체 적용 대상입니다.\"\n   ]\n  }"
+  },
+  {
+   "key": "R85",
+   "ord": 850,
+   "item_id": "UR-R85",
+   "asset_class": "BASE-TPL",
+   "title": "권한 없는 계정의 URL 직접 접근 검사는 새 브라우저 세션에서 측정하고 앞 계정 화면이 남은 상태를 근거로 판정하지 않음",
+   "status": "사용자 확인 대기",
+   "names": [
+    "screen.SSP0020"
+   ],
+   "replaced": {
+    "screen.SSP0020": 1
+   },
+   "unused_names": [],
+   "src_sha256": "f5d04212396669533b889774d824d0b5bac816f21051522119f95ca68bea6e3e",
+   "tpl": "{\n   \"id\": \"R85\",\n   \"at\": \"2026-11-17 09:50\",\n   \"quote\": \"추가적으로 {{screen.SSP0020}} 의 3번, 권한없는 사용자가 URL 입력으로 화면 여는 것도, 확인해보니 화면 열리지 않습니다. 다시 확인해서 오류에서 제거해주세요.\",\n   \"rule\": \"권한 없는 계정의 URL 직접 접근 검사는 새 브라우저 세션에서 측정하고 앞 계정 화면이 남은 상태를 근거로 판정하지 않음\",\n   \"category\": \"omission\",\n   \"scope\": \"tools/Harness/verify 권한·URL 접근 검사, 계정 순회 탭 전 화면\",\n   \"check\": \"URL 직접 접근 측정 코드에서 계정 전환 시 새 context 또는 세션 생성 여부 검색, 같은 page 재사용 경로 검색\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\"\n  }"
+  },
+  {
+   "key": "R98",
+   "ord": 980,
+   "item_id": "UR-R98",
+   "asset_class": "BASE-TPL",
+   "title": "DB MODE 에서 VM 이 띄운 AI 는 FE 오류를 고치지 않고 오류로 표기한 뒤 수정 가이드(파일:라인, 변경 전후, 검증법)만 남김",
+   "status": "사용자 확인 대기",
+   "names": [
+    "feRoot"
+   ],
+   "replaced": {
+    "feRoot": 1
+   },
+   "unused_names": [],
+   "src_sha256": "12fc2650bc91c9ccd695627c01904587286fb8258d34aa729e21b7c07ae9d86d",
+   "tpl": "{\n   \"id\": \"R98\",\n   \"at\": \"2026-11-17 23:01\",\n   \"quote\": \"FE 는 수정대상이 아닙니다... 오류가 있으면 오류로 표기하고 가이드만 해주세요.\",\n   \"rule\": \"DB MODE 에서 VM 이 띄운 AI 는 FE 오류를 고치지 않고 오류로 표기한 뒤 수정 가이드(파일:라인, 변경 전후, 검증법)만 남김\",\n   \"category\": \"flow\",\n   \"scope\": \"run-rule.js, quick.json, steps.json 의 보완, CheckList, 미검증 해소 단계 지시문, .claude/hooks check-work-mode\",\n   \"check\": \"harness.json repairScope=DB_ONLY 일 때 체인 단계 prompt 에 FE 수정 금지, 가이드 작성 문장이 있는지 grep. 실행 기록에서 DB MODE 세션의 {{feRoot}} 파일 Edit, Write 시도를 찾음\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\"\n  }"
+  },
+  {
+   "key": "R134",
+   "ord": 1340,
+   "item_id": "UR-R134",
+   "asset_class": "BASE-TPL",
+   "title": "VMO 는 사용자가 실행하지 않았거나 앞 실행이 남긴 프로세스의 대기, 잠금을 진행 중 작업으로 보고하지 않고 출처(작업 ID, PID)를 확인해 고아면 정리 대상으로 표시함",
+   "status": "사용자 확인 대기",
+   "names": [
+    "screen.DMF0042"
+   ],
+   "replaced": {
+    "screen.DMF0042": 1
+   },
+   "unused_names": [],
+   "src_sha256": "ae7c441f5aa5a92ef1f6ec29abe2b51d0b203f8633cf4d238bfb915d8f73378c",
+   "tpl": "{\n   \"id\": \"R134\",\n   \"at\": \"2026-11-19 18:46\",\n   \"quote\": \"{{screen.DMF0042}} 관련해서 작업을 시킨적이 없는데 왜 이 작업이 기동되었는지 문의하는 거에요\",\n   \"rule\": \"VMO 는 사용자가 실행하지 않았거나 앞 실행이 남긴 프로세스의 대기, 잠금을 진행 중 작업으로 보고하지 않고 출처(작업 ID, PID)를 확인해 고아면 정리 대상으로 표시함\",\n   \"category\": \"flow\",\n   \"scope\": \"orch-watch.js 대기 감시, orch-improve.js 집계, job-runner.js 다시 로드 처리\",\n   \"check\": \"orch-watch.js 에서 wait.start 를 열린 대기로 넣는 곳이 job 기록과 PID 생존을 대조하는지 확인함\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\"\n  }"
+  },
+  {
+   "key": "R169",
+   "ord": 1690,
+   "item_id": "UR-R169",
+   "asset_class": "BASE-TPL",
+   "title": "체인 단계가 오류로 끝나면 다음 단계를 띄우지 않고 체인을 오류 상태로 멈추며, VMO는 사용자 지시 없이 그 오류를 사건으로 올려 원인 확인, 자가 보완, 다시 실행까지 진행함",
+   "status": "사용자 확인 대기",
+   "names": [
+    "screen.SCP0028"
+   ],
+   "replaced": {
+    "screen.SCP0028": 1
+   },
+   "unused_names": [],
+   "src_sha256": "adadad054370fd1cd528dc6317cad200633588a5d810249bf9e4ae736a713b9e",
+   "tpl": "{\n   \"id\": \"R169\",\n   \"at\": \"2026-11-20 16:20\",\n   \"quote\": \"수행중이던 {{screen.SCP0028}} 이 오류발생하면서 종료 했는데, 오류 발생후에 VMW 에도 프로세스가 보이지 않는데, 체인에 의해서 다음 스텝이 계속 돌고 있는 것 같습니다. 오류 시 다음 스텝이 수행되지 않도록 보완이 되어야 하는 것이 첫번째이고, 두번째로 검사엔진보완 작업에서 오류가 발생하면 VMO 가 모니터링 해서 자체 보완을 해야할 것 같은데, 어떻게 수행이 되는지 궁금합니다. VMO 는 이런 경우에 사용자가 아무 지시를 하지 않아도, 버그나 오류를 확인하면 자체보완을 해야합니다. 반드시 해야 합니다. 그럴려고 VMO 을 만든거에요.\",\n   \"rule\": \"체인 단계가 오류로 끝나면 다음 단계를 띄우지 않고 체인을 오류 상태로 멈추며, VMO는 사용자 지시 없이 그 오류를 사건으로 올려 원인 확인, 자가 보완, 다시 실행까지 진행함\",\n   \"category\": \"flow\",\n   \"scope\": \"chain-runner.js, job-runner.js 단계 종료 처리, jobs.js 목록 상태, orch-watch.js 사건 감지, orch-agent.js 자가 보완(R139, R144)\",\n   \"check\": \"단계 종료 코드가 0이 아닐 때 다음 단계 실행을 막는 분기가 chain-runner.js에 있는지 확인. 같은 시점 events.jsonl에 단계 실패 사건 type이 기록되는지 확인\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\"\n  }"
+  },
+  {
+   "key": "R184",
+   "ord": 1840,
+   "item_id": "UR-R184",
+   "asset_class": "BASE-TPL",
+   "title": "AI 작업은 최종 보고 전에 자기가 띄운 프로세스, DB 실행이 끝났는지 확인하고 남은 실행이 있으면 완료로 보고하지 않고 그 실행을 보고에 적음",
+   "status": "사용자 확인 대기",
+   "names": [],
+   "replaced": {},
+   "unused_names": [],
+   "src_sha256": "45a2c4958a3dff5f8c689a65d6a4ef9fe57db403ad8f79f1993a13ea0eeb9207",
+   "tpl": "{\n   \"id\": \"R184\",\n   \"at\": \"2026-11-23 09:30\",\n   \"quote\": \"vm-dmf0082 에서 최종보고 후 계산 프로세스가 종료되지 않고 수행되고 있는데 무슨작업 중인지 확인 해주세요.\",\n   \"rule\": \"AI 작업은 최종 보고 전에 자기가 띄운 프로세스, DB 실행이 끝났는지 확인하고 남은 실행이 있으면 완료로 보고하지 않고 그 실행을 보고에 적음\",\n   \"category\": \"flow\",\n   \"scope\": \"run-rule.js 문구, job-runner.js 종료 처리, VMO 감시(orch-watch.js)\",\n   \"check\": \"종료 기록 뒤 같은 세션 PID 의 자식 프로세스, 사용자 DB 세션이 남은 사례를 찾음\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\"\n  }"
+  },
+  {
+   "key": "R203",
+   "ord": 2030,
+   "item_id": "UR-R203",
+   "asset_class": "BASE-TPL",
+   "title": "PPT 흐름도 연결선은 도형 윤곽선과 도형 안을 지나지 않게 경로를 잡고 장표 상단 제목은 한 줄에 들어가게 영역 폭을 넓힘",
+   "status": "사용자 확인 대기",
+   "names": [
+    "asisSrcRoot"
+   ],
+   "replaced": {
+    "asisSrcRoot": 1
+   },
+   "unused_names": [],
+   "src_sha256": "d4552ad1a49bd9f3b2ee6351b29473cc023ee96e997df4da1058894999f1d4fd",
+   "tpl": "{\n   \"id\": \"R203\",\n   \"at\": \"2026-11-24 14:00\",\n   \"quote\": \"운영자 메뉴얼의 취지는 실제 운영자가 시스템을 운영하면서 필요한 정보를 취합해서 메뉴얼 형태로 생성하는 것 입니다. 현재의 내용이 상세하게 기재되어 있기는 한데, 나열식으로 되어 있어서 전체가 필요한지에 대해서 의문이 드네요. 그리고 TO-BE의 {{asisSrcRoot}}으로 변경하면서 기능이나 장점의 경우가 보이지 않습니다. \\n그리고 FLOW 의 경우 아직도 선이 제대로 그려지지 않습니다. \\n현재의 선으로 그려진 모양이 image.png 인데, 1번선 9번선의 경우 프로세스의 윤곽선과 겹치거나 프로세스의 중간에 선이 그어지는 현상이 있습니다. \\n이것도 같이 보완 해주세요.\\n장표의 상단 text 영역 가로 사이즈를 키워서 2개 라인으로 나오지 않게 해주세요.\",\n   \"rule\": \"PPT 흐름도 연결선은 도형 윤곽선과 도형 안을 지나지 않게 경로를 잡고 장표 상단 제목은 한 줄에 들어가게 영역 폭을 넓힘\",\n   \"category\": \"output\",\n   \"scope\": \"tools/Docs/ops_draw.py, ops_manual.py, user_manual.py, vm_intro.py\",\n   \"check\": \"연결선 경로 좌표와 도형 사각형의 교차를 계산해 교차 건수를 셈. 제목 상자 폭과 글자 길이를 비교함\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\"\n  }"
+  },
+  {
+   "key": "R230",
+   "ord": 2300,
+   "item_id": "UR-R230",
+   "asset_class": "BASE-TPL",
+   "title": "승인된 계획의 구현 항목이 남아 있으면 화면 측정, 통합 시험을 시작하지 않고 구현을 먼저 끝냄(plan_state.py 기록, check-plan-before-test hook)",
+   "status": "사용자 확인 대기",
+   "names": [
+    "screen.SCP0005"
+   ],
+   "replaced": {
+    "screen.SCP0005": 2
+   },
+   "unused_names": [],
+   "src_sha256": "5181af8bcffd2cd08237e5b7560b9312e18aebf2eebb5911c15e1d27f27d62b2",
+   "tpl": "{\n   \"id\": \"R230\",\n   \"at\": \"2026-11-25 20:35\",\n   \"quote\": \"방금의 경우에도 아직 잔여 작업이 D2, D3, D4 가 있는데 {{screen.SCP0005}} 를 돌렸다는 점이 잘못된 점 입니다. 필요한 작업이 있으면 먼저 전체를 진행하고 테스트를 진행하도록 하게 해주세요. 이부분은 RULE, HOOK, 하네스에도 등록해서 반복되는 실수를 하지 않도록 해주세요.\",\n   \"rule\": \"승인된 계획의 구현 항목이 남아 있으면 화면 측정, 통합 시험을 시작하지 않고 구현을 먼저 끝냄(plan_state.py 기록, check-plan-before-test hook)\",\n   \"category\": \"flow\",\n   \"scope\": \"quick.json, steps.json, workbench.js 체인, VMO 자가 보완(orch-improve.js) 뒤 재수행 경로\",\n   \"check\": \"체인이나 VMO 보완 뒤 재수행이 run_verify, checklist_run, row_run 을 부르기 전에 plan_state.py status 를 보는지 확인함\",\n   \"fixedIn\": \"Claude Code 2026-11-25 tools/Harness/plan_state.py, .claude/hooks/check-plan-before-test.ps1, run-rule.js 14번, 10_RULES_KEEP A-16 / Claude Code 2026-11-25T20:30 tools/Harness/plan_state.py, tools/VibeManager/rules/10_RULES_KEEP.md, tools/VibeManager/run-rule.js, tools/E2E/lib/nscm.ts, tools/VibeManager/CHANGELOG.md\",\n   \"status\": \"active\",\n   \"also\": [\n    \"2026-11-25T20:30:18+09:00 방금의 경우에도 아직 잔여 작업이 D2, D3, D4 가 있는데 {{screen.SCP0005}} 를 돌렸다는 점이 잘못된 점 입니다. 필요한 작업이 있으면 먼저 전체를 진행하고 테스트를 진행하도록 하게 해주세요. 이부분은 RULE, HOOK, 하네스에도 등록해서 반복되는 실수를 하지 않도록 해주세요. 제발 부탁입니다.\"\n   ]\n  }"
+  },
+  {
+   "key": "R234",
+   "ord": 2340,
+   "item_id": "UR-R234",
+   "asset_class": "BASE-TPL",
+   "title": "CheckList 1화면 소요가 목표(checklistTargetMin)를 넘으면 단계, 하위 단계, AI 세션별 시작, 종료 시각과 소요를 나눠 기록하고 소요 상위 구간을 정합성",
+   "status": "사용자 확인 대기",
+   "names": [
+    "screenPrefix.SCP",
+    "screenPrefix.SSP"
+   ],
+   "replaced": {
+    "screenPrefix.SCP": 1,
+    "screenPrefix.SSP": 1
+   },
+   "unused_names": [],
+   "src_sha256": "502442d85efa5c84d2daf6cfee87a47323c5d48291e0e71146c3cfc83ab4ca0c",
+   "tpl": "{\n   \"id\": \"R234\",\n   \"at\": \"2026-11-26 08:13\",\n   \"quote\": \"vm 에서 실행한 scp0005 의 checklist 작업에 전체 5시간34분 소요되었습니다.\\n현재 scp0005에 대한 checklist 건수현황 알려주세요. \\n그리고 5시간34분이 소요된 부분에 대해서 전체 세션별로 시간을 분리해서 많이 시간이 소요된 부분을 분석해서 개선할 수 있도록 해야 할 것 같습니다. 이부분에 대해서 분석하고 개선요소를 찾아주세요.\",\n   \"rule\": \"CheckList 1화면 소요가 목표(checklistTargetMin)를 넘으면 단계, 하위 단계, AI 세션별 시작, 종료 시각과 소요를 나눠 기록하고 소요 상위 구간을 정합성이 같은 방법의 속도 개선 대상으로 올림\",\n   \"category\": \"speed\",\n   \"scope\": \"CheckList 체인 전체({{screenPrefix.SCP}}, {{screenPrefix.SSP}}, DM 화면 공통), chain-runner.js, job-runner.js 단계 기록, tools/Harness/verify 측정 스크립트(checklist_run, row_run, unverified_resolve.py), CheckList AI 검토 llm_*.py, steps.json 의 CheckList\",\n   \"check\": \".vibe/orch/events.jsonl 과 .vibe/logs 의 CheckList 작업 기록에서 단계별 시작, 종료 시각이 모두 남는지, 하위 단계(측정, 미검증 해소, 재측정, AI 검토, 문서 생성)마다 소요 필드가 있는지 확인함. 소요 필드가 없는 단계와 목표 초과 화면에서 소요 상위 구간 보고가 없는 경로를 찾음\",\n   \"fixedIn\": \"Claude Code 2026-11-26T09:50 workbench.js\",\n   \"status\": \"active\",\n   \"also\": [\n    \"2026-11-26T09:50:35+09:00 나머지 개선 요소도 순서대로 고쳐주세요\",\n    \"2026-11-27T16:24:26+09:00 다른 부분에 대해서 기능 개선을 진행해볼까 합니다. 오늘 오늘 CHECKLIST 작업 진행 시 1차 CHECKLIST 에 2시간 정도가 소요되었습니다. 저번에 병렬작업 진행 이후로 속도가 개선되었었는데, 다시 2시간 정도가 소요된 원인 확인 해주세요.\",\n    \"2026-11-30T08:50:38+09:00 다른 속도 저하 원인도 계속 찾아서 보완해줘\"\n   ]\n  }"
+  },
+  {
+   "key": "R241",
+   "ord": 2410,
+   "item_id": "UR-R241",
+   "asset_class": "BASE-TPL",
+   "title": "검사 실행에 필요한 화면별 사실 파일은 수작업 1화면에 기대지 않고 AS-IS 원문에서 생성기로 전 화면 만들고, 상세 시트 칸은 원문 진입 경로(그리드 더블클릭 ChangeShe",
+   "status": "사용자 확인 대기",
+   "names": [
+    "asisSrcRoot"
+   ],
+   "replaced": {
+    "asisSrcRoot": 1
+   },
+   "unused_names": [],
+   "src_sha256": "892b2ce9c4d29168b7d26303964925b6397c1de8dd208cbfac16568dee0bb936",
+   "tpl": "{\n   \"id\": \"R241\",\n   \"at\": \"2026-11-26 14:38\",\n   \"quote\": \"sheet_nav 생성기도 만들어서 상세 시트 진입 보완해줘\",\n   \"rule\": \"검사 실행에 필요한 화면별 사실 파일은 수작업 1화면에 기대지 않고 AS-IS 원문에서 생성기로 전 화면 만들고, 상세 시트 칸은 원문 진입 경로(그리드 더블클릭 ChangeSheet)로 들어간 뒤 측정함\",\n   \"category\": \"omission\",\n   \"scope\": \"tools/Harness/verify/sheet_nav_gen.py, tools/Harness/verify/run_verify.py, tools/E2E/lib/smoke-extra.ts, Doc/verify/<ID>/sheet_nav.json(AS-IS 에 CellDoubleClick 안 ChangeSheet 가 있는 모든 화면), Doc/verify/<I\",\n   \"check\": \"AS-IS 소스({{asisSrcRoot}})에서 *CellDoubleClick 메서드 안 '.ChangeSheet(' 를 grep 해 화면 ID 목록을 만들고 Doc/verify/<ID>/sheet_nav.json 의 drill 유무와 대조함. Doc/verify/*/ 에서 생성기(_gen 표기) 없이 1화면에만 있는 사실 파일 종류를 찾음\",\n   \"fixedIn\": \"Claude Code 2026-11-26T14:38 tools/Harness/verify/sheet_nav_gen.py, tools/E2E/lib/smoke-extra.ts, tools/Harness/verify/run_verify.py / Claude Code 2026-11-26T15:47 tools/Harness/verify/form_scen_gen.py, tools/E2E/lib/formscen.ts, tools/Harness/verify/run_verify.py / Claude Code 2026-11-30T09:00 tools/Harness/verify/ledger.py, tools/Harness/verify/facts_lockrules.py\",\n   \"status\": \"active\",\n   \"also\": [\n    \"2026-11-26T15:47:20+09:00 formscen 생성기도 만들어줘\",\n    \"2026-11-30T09:00:39+09:00 계속 개선항목 찾아서 진행해주세요\"\n   ]\n  }"
+  },
+  {
+   "key": "R306",
+   "ord": 3060,
+   "item_id": "UR-R306",
+   "asset_class": "BASE-TPL",
+   "title": "VMW, WORKBENCH, 문서 생성기의 화면 목록은 화면 범위 규칙 파일(vmw_screen_rules.csv) 1곳의 제외, ID 바꿈, 유지를 같이 따르고 목록마다 따로 거",
+   "status": "사용자 확인 대기",
+   "names": [
+    "screen.DMF0022",
+    "screen.DMF0043",
+    "screen.DMF0051",
+    "screen.DMF0052"
+   ],
+   "replaced": {
+    "screen.DMF0022": 1,
+    "screen.DMF0043": 2,
+    "screen.DMF0051": 1,
+    "screen.DMF0052": 1
+   },
+   "unused_names": [],
+   "src_sha256": "daad71b53653e4b751b8a883ac188d91b0e98a6227a430c5679f022d7708eb07",
+   "tpl": "{\n   \"id\": \"R306\",\n   \"at\": \"2026-11-30 13:43\",\n   \"quote\": \"VMW 에서 사용하는 UI 목록 중 {{screen.DMF0043}}_02 는 없고 실제는 {{screen.DMF0043}}_01 이 사용되는 것으로 보입니다. {{screen.DMF0022}}, {{screen.DMF0051}}도 사용하지 않는 메뉴 입니다.\",\n   \"rule\": \"VMW, WORKBENCH, 문서 생성기의 화면 목록은 화면 범위 규칙 파일(vmw_screen_rules.csv) 1곳의 제외, ID 바꿈, 유지를 같이 따르고 목록마다 따로 거르지 않음\",\n   \"category\": \"omission\",\n   \"scope\": \"tools/Harness/rules/vmw_screen_rules.csv, tools/VibeManager/job-runner.js, jobs.js, workbench.js, menu-view.js, orchestra.js 의 화면 선택 목록, tools/Docs/ui_design.py, user_manual.py, 모듈별 화면을 순회하는 그 밖의 tool\",\n   \"check\": \"map_screen.csv 나 메뉴 조회로 화면 목록을 만드는 코드 가운데 vmw_screen_rules.csv 를 읽지 않는 곳을 찾음. 사내 메뉴에 없는 ID 나 USE_YN N 인 ID 가 목록에 남았는지 대조하고 나온 ID 는 확인 목록에 올림\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\",\n   \"also\": [\n    \"2026-11-30T13:55:46+09:00 네 {{screen.DMF0052}} 도 제거 해주세요.\",\n    \"2026-11-30T13:56:23+09:00 SYS0015 도 제거해주세요.\"\n   ]\n  }"
+  },
+  {
+   "key": "R307",
+   "ord": 3070,
+   "item_id": "UR-R307",
+   "asset_class": "BASE-TPL",
+   "title": "화면을 대상 목록에서 빼면 실행 중, 대기 중, 재개 기록, 최근 선택에서도 같은 시점에 그 화면을 빼고 전체 건수(n/N)를 다시 셈",
+   "status": "사용자 확인 대기",
+   "names": [
+    "screen.DMF0081"
+   ],
+   "replaced": {
+    "screen.DMF0081": 1
+   },
+   "unused_names": [],
+   "src_sha256": "02d9aaeba9ad5f88f79c54aae6c315b3ab046afdbe4b73e5ee9d45bff71037a7",
+   "tpl": "{\n   \"id\": \"R307\",\n   \"at\": \"2026-11-30 13:48\",\n   \"quote\": \"{{screen.DMF0081}} 도 사용하지 않는 메뉴 입니다. 제거해주세요. 그리고 VMW 에서 작업중인 목록에서도 제외시켜주세요.\",\n   \"rule\": \"화면을 대상 목록에서 빼면 실행 중, 대기 중, 재개 기록, 최근 선택에서도 같은 시점에 그 화면을 빼고 전체 건수(n/N)를 다시 셈\",\n   \"category\": \"flow\",\n   \"scope\": \"tools/VibeManager/job-runner.js, jobs.js, .vibe/jobs/<작업>/job.json, .vibe/jobs/recent_sel.json, orchestra.js 상황판, WORKBENCH 진행 표시\",\n   \"check\": \"vmw_screen_rules.csv 의 exclude, alias ID 가 끝나지 않은 job.json 항목과 recent_sel.json 선택값에 남았는지 찾음. 규칙 파일이 바뀐 뒤 실행 중 작업 항목을 다시 거르는 코드가 있는지 봄\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\"\n  }"
+  },
+  {
+   "key": "R308",
+   "ord": 3080,
+   "item_id": "UR-R308",
+   "asset_class": "BASE-TPL",
+   "title": "문서, 작업 대상 화면 범위는 사내 DB 메뉴 USE_YN 값만으로 넣거나 빼지 않고 사용자가 정한 화면 범위 규칙을 먼저 따르며 둘이 다르면 확인 목록에 올림",
+   "status": "사용자 확인 대기",
+   "names": [
+    "screen.DMF0003",
+    "screen.DMF0020"
+   ],
+   "replaced": {
+    "screen.DMF0003": 2,
+    "screen.DMF0020": 2
+   },
+   "unused_names": [],
+   "src_sha256": "1cd87be1158c102f54f1df84cbc47b860ac61c14a9ef036916538310e3e9ceea",
+   "tpl": "{\n   \"id\": \"R308\",\n   \"at\": \"2026-11-30 14:01\",\n   \"quote\": \"사내 DB 는 임시 작업용으로 되어 있는 거에요. DM 의 범위에는 {{screen.DMF0003}}, {{screen.DMF0020}} 2개 포함 확인 드립니다. 차후 ESS 관련 문서 작성 시 {{screen.DMF0003}}_01, {{screen.DMF0020}}_01 에 대해서는 별도 문서 작성을 위해서 메뉴 추가하도록 하겠습니다. 지금은 메뉴는 둘다 추가해주세요.\",\n   \"rule\": \"문서, 작업 대상 화면 범위는 사내 DB 메뉴 USE_YN 값만으로 넣거나 빼지 않고 사용자가 정한 화면 범위 규칙을 먼저 따르며 둘이 다르면 확인 목록에 올림\",\n   \"category\": \"omission\",\n   \"scope\": \"tools/Harness/rules/vmw_screen_rules.csv, tools/Docs/user_manual.py, ui_design.py, tools/VibeManager/job-runner.js, USE_YN 으로 화면을 거르는 그 밖의 tools/Docs 생성기(운영자 매뉴얼 포함)\",\n   \"check\": \"USE_YN 조건으로 화면 목록을 만드는 SQL, 코드 가운데 vmw_screen_rules.csv 의 keep, exclude 를 나중에 적용하지 않는 곳을 찾음. job-runner.js:41 정규식은 exclude, alias 만 읽으므로 keep 이 필요한 자리인지 봄\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\"\n  }"
+  },
+  {
+   "key": "R309",
+   "ord": 3090,
+   "item_id": "UR-R309",
+   "asset_class": "BASE-TPL",
+   "title": "화면 문서 생성기는 화면 ID 로 소스를 찾지 못하면 사내 DB 메뉴에 연결된 메뉴 ID, 라우트, 소스 폴더, 패키지를 따라 연결하고 화면 ID 와 메뉴 ID 가 다른 대응은 규",
+   "status": "사용자 확인 대기",
+   "names": [
+    "feRoot"
+   ],
+   "replaced": {
+    "feRoot": 1
+   },
+   "unused_names": [],
+   "src_sha256": "2e42f6af66a1ab8811afd3481ecc3fd3ea62a732719ede4be7f6e479cd8fed28",
+   "tpl": "{\n   \"id\": \"R309\",\n   \"at\": \"2026-11-30 14:59\",\n   \"quote\": \"메뉴에 연결된 UI 확인했습니다. 메뉴에 연결된 SOURCE 로 연결해주세요.\",\n   \"rule\": \"화면 문서 생성기는 화면 ID 로 소스를 찾지 못하면 사내 DB 메뉴에 연결된 메뉴 ID, 라우트, 소스 폴더, 패키지를 따라 연결하고 화면 ID 와 메뉴 ID 가 다른 대응은 규칙 파일 1곳에 둠\",\n   \"category\": \"omission\",\n   \"scope\": \"tools/Docs/ui_design.py(split_rule, menu_of, 소스 폴더 찾기), tools/Harness/rules/ui_design_split.csv, tools/Harness/rules/map_screen.csv, 화면 ID 로 소스나 메뉴를 찾는 tools/Docs 의 다른 생성기(사용자 매뉴얼, 화면분석서, 운영자 매뉴얼)\",\n   \"check\": \"VMW 화면 목록 ID 마다 사내 메뉴(Doc/tobefacts/db/menu.csv)와 {{feRoot}}/features/*/src/pages 폴더를 찾아 둘 중 하나라도 없고 ui_design_split.csv 의 meta_id 도 없는 ID 를 뽑음. tools/Docs 생성기에서 화면 ID 를 그대로 mnu_id 조건에 쓰고 meta_id 를 읽지 않는 곳을 찾음\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\"\n  }"
+  },
+  {
+   "key": "R321",
+   "ord": 3210,
+   "item_id": "UR-R321",
+   "asset_class": "BASE-TPL",
+   "title": "검증 쿼리 생성기는 사용자가 확인하려는 결과(오류 발생 건과 원인)를 첫 블록에 1건 1행으로 내고 블록마다 결과 행이 뜻하는 내용을 주석으로 적음",
+   "status": "사용자 확인 대기",
+   "names": [
+    "screen.DMF0082"
+   ],
+   "replaced": {
+    "screen.DMF0082": 2
+   },
+   "unused_names": [],
+   "src_sha256": "3f1621d789ee26e72959eb115b64fa41091133a253e7222b5410a3cfbbd7911a",
+   "tpl": "{\n   \"id\": \"R321\",\n   \"at\": \"2026-11-23 15:14\",\n   \"quote\": \"무슨 내용을 보여주고 있는 건가요? \\n클라우드, 운영에서 {{screen.DMF0082}} 에서 SQL ERROR 발생분에 대해서 조회하고 원인을 확인하고자 하는 것 입니다.\",\n   \"rule\": \"검증 쿼리 생성기는 사용자가 확인하려는 결과(오류 발생 건과 원인)를 첫 블록에 1건 1행으로 내고 블록마다 결과 행이 뜻하는 내용을 주석으로 적음\",\n   \"category\": \"output\",\n   \"scope\": \"verify_query.py 와 그 출력 SQL, perf_check.py 등 점검 쿼리 생성기, Doc/verify 아래 CLOUD_*.sql\",\n   \"check\": \"생성된 점검 SQL 에서 첫 SELECT 앞 주석에 결과 1행의 뜻이 없는 파일, 로그 테이블 나열만 있고 오류 원문 컬럼(EXCT_MSG_CTN, SQL_ERR_MSG)이 없는 오류 점검 SQL 을 찾음\",\n   \"fixedIn\": \"Claude Code 2026-11-23T15:14 Doc/verify/{{screen.DMF0082}}/CLOUD_SQL_ERROR_LIST_20261123.sql\",\n   \"status\": \"active\"\n  }"
+  },
+  {
+   "key": "R336",
+   "ord": 3360,
+   "item_id": "UR-R336",
+   "asset_class": "BASE-TPL",
+   "title": "프로젝트 설정에서 AS-IS 는 선택 항목으로 두고 AS-IS 없는 프로젝트는 AS-IS 파싱, 실측, 대조 단계를 메뉴, 체인, 게이트에서 빼고 실행함",
+   "status": "사용자 확인 대기",
+   "names": [
+    "account.asisLiveUser",
+    "asisSrcRoot"
+   ],
+   "replaced": {
+    "account.asisLiveUser": 1,
+    "asisSrcRoot": 1
+   },
+   "unused_names": [],
+   "src_sha256": "07d9a22993c62084dd2c354d79227999c4d877161294b5eaac304bbcbd596257",
+   "tpl": "{\n   \"id\": \"R336\",\n   \"at\": \"2026-12-02 10:52\",\n   \"quote\": \"추가적으로 신규 프로젝트에 AS-IS 가 필수는 아닙니다. AS-IS 없이 TO-BE 만 생성하는 신규프로젝트도 가능하니 이부분도 플랜에 감안해주세요.\",\n   \"rule\": \"프로젝트 설정에서 AS-IS 는 선택 항목으로 두고 AS-IS 없는 프로젝트는 AS-IS 파싱, 실측, 대조 단계를 메뉴, 체인, 게이트에서 빼고 실행함\",\n   \"category\": \"flow\",\n   \"scope\": \"steps.json, quick.json, chain-runner.js, job-runner.js, jobs.js, menu-view.js, tools/Harness 게이트(check-asis-harness, harness-stop-gate), CheckList 검사기 중 AS-IS 원문을 필수로 읽는 단계\",\n   \"check\": \"체인 단계 정의와 실행기에서 asisfacts, asis_live, {{asisSrcRoot}}, {{account.asisLiveUser}} 를 읽는 단계를 grep 해 프로젝트 AS-IS 유무 조건 없이 실행되는 단계를 찾음. AS-IS 원문이 없을 때 오류로 끝나는 게이트를 셈\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\"\n  }"
+  }
+ ]
+}

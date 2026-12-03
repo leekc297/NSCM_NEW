@@ -1,0 +1,105 @@
+{
+  "id": "20261202224332_SELF",
+  "at": "2026-12-02T22:43:32+09:00",
+  "ms": 1796219012642,
+  "source": "self",
+  "status": "applied",
+  "sig": "n_self changed_files 기록 누락 보완",
+  "title": "20261202204456_SELF changed_files 기록 누락 보완",
+  "evidence": "proposals/20261202204456_SELF.json result.already_applied true, changed_files [], Doc/vm_multi_project/p3/confirmed_base.csv 수정 시각 시작 뒤",
+  "targets": [
+    ".vibe/orch/proposals/20261202204456_SELF.json"
+  ],
+  "before_after": "result.changed_files [] → ['Doc/vm_multi_project/p3/confirmed_base.csv']",
+  "verify": "p3 폴더 시작 뒤 파일 중 changed_files 밖 0건",
+  "rollback": "changed_files [] 로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03T05:52:10+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T05:52:49+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4037, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 05:50:48), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261203_self0552"
+    },
+    {
+      "at": "2026-12-03T05:52:53+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T05:54:29+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 대상 파일 result.changed_files 에 confirmed_base.csv 가 이미 들어 있어 고치지 않음. 추가 확인 후보: 같은 파일 history 마지막 항목(21:27:24)의 files 가 [] 로 남아 있음. 이번 안의 대상(result.changed_files) 밖이라 고치지 않음.). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-03T06:00:10+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4045, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T06:00:10+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 05:53:07 python -I os.walk(Doc/vm_multi_project/p3) mtime 대조. 반영 전 → 반영 뒤 같은 값(편집 없음). result.changed_files ['Doc/vm_multi_project/p3/confirmed_base.csv'] → 같음. 구간 안 changed_files 밖 파일 중 다른 안에도 없는 파일 0건 → 0건 · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-03T05-52-54_20261202224332SELF_claude_orch.log",
+      "sec": 90,
+      "costUsd": 0.4989416,
+      "files": [
+        "tools/Harness/check.js",
+        "tools/VibeManager/package.json",
+        "Doc/vm_multi_project/p4/_b2/ts_syntax_nscm.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202204509_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796244725684,
+  "autoFp": "6afa965b4e",
+  "applyStartMs": 1796244773803,
+  "verifyJudge": {
+    "at": "2026-12-03T05:54:29+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4045, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261203_self0552",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796245210804,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -I 로 Doc/vm_multi_project/p3 188개 파일 수정 시각 집계. 첫 반영 시작 21:01:41 ~ appliedMs 21:27:24 구간 4건: confirmed_base.csv(21:02:36)는 result.changed_files 에 있음. nscm_values.json, placeholders.csv(21:13:35)는 20261202204451_SELF(21:07:10~21:16:25) 소관. tpl_code_deferred.csv(21:24:30)는 20261202204453_SELF, 20261202204500_SELF_2 소관. 어느 안의 changed_files 에도 없는 파일 0건. applyStartMs 21:22:19 이후 구간 1건은 tpl_code_deferred.csv 로 다른 안 소관."
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-03 05:53:07 python -I os.walk(Doc/vm_multi_project/p3) mtime 대조. 반영 전 → 반영 뒤 같은 값(편집 없음). result.changed_files ['Doc/vm_multi_project/p3/confirmed_base.csv'] → 같음. 구간 안 changed_files 밖 파일 중 다른 안에도 없는 파일 0건 → 0건",
+    "note": "대상 파일 result.changed_files 에 confirmed_base.csv 가 이미 들어 있어 고치지 않음. 추가 확인 후보: 같은 파일 history 마지막 항목(21:27:24)의 files 가 [] 로 남아 있음. 이번 안의 대상(result.changed_files) 밖이라 고치지 않음."
+  },
+  "snap": "prop_20261202224332_SELF"
+}

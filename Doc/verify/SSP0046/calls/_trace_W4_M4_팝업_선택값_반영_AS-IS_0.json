@@ -1,0 +1,67 @@
+[
+ {
+  "menu": "SSP0046",
+  "sheet": "titleSet",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/titleSet/SEARCH/call-proc",
+  "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
+  "status": 200,
+  "rows": 0,
+  "dur": 260,
+  "at": "2026-12-02T05:50:10.895Z",
+  "user": "cnsytchoi",
+  "test": "W4 M4 팝업 선택값 반영 = AS-IS"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "titleSet",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/titleSet/SEARCH/call-proc",
+  "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
+  "status": 200,
+  "rows": 0,
+  "dur": 264,
+  "at": "2026-12-02T05:50:10.898Z",
+  "user": "cnsytchoi",
+  "test": "W4 M4 팝업 선택값 반영 = AS-IS"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "titleSet",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/titleSet/SEARCH/call-proc",
+  "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"81\"}",
+  "status": 200,
+  "rows": 16,
+  "dur": 107,
+  "at": "2026-12-02T05:50:15.830Z",
+  "user": "cnsytchoi",
+  "test": "W4 M4 팝업 선택값 반영 = AS-IS"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "spreadTitle",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/spreadTitle/SEARCH/call-proc",
+  "postData": "{\"startYyyymmdd\":\"20261202\",\"endYyyymmdd\":\"20270126\",\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\"}",
+  "status": 200,
+  "rows": 84,
+  "dur": 113,
+  "at": "2026-12-02T05:50:15.837Z",
+  "user": "cnsytchoi",
+  "test": "W4 M4 팝업 선택값 반영 = AS-IS"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "Pack Biz",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/Pack%20Biz/SEARCH/call-proc",
+  "postData": "{\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\",\"teamId\":\"ALL\",\"customer\":\"ALL\",\"scmSiteId\":\"ALL\",\"plantSiteId\":\"ALL\",\"projectCode\":\"\",\"itemId\":\"\",\"fromYyyymmdd\":\"20261202\",\"toYyyymmdd\":\"20270126\"}",
+  "status": 200,
+  "rows": 464,
+  "dur": 6465,
+  "at": "2026-12-02T05:50:21.854Z",
+  "user": "cnsytchoi",
+  "test": "W4 M4 팝업 선택값 반영 = AS-IS"
+ }
+]

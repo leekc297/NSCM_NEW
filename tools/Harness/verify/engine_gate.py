@@ -33,7 +33,10 @@ def oev(type_, **fields):
     except Exception:
         pass
 
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+HERE = os.path.dirname(os.path.abspath(__file__))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 STALE_MIN = 90
 PATTERNS = (('Doc', 'e2e', 'specs', '_*.spec.ts'), ('Doc', 'e2e', 'specs', 'eg_*.ts'), ('tools', 'E2E', 'lib', '*.ts'), ('tools', 'E2E', 'fixtures', '*.ts'),
             ('tools', 'Harness', 'verify', '*.py'), ('tools', 'Harness', 'verify', '*.csv'), ('tools', 'Harness', 'rules', '*.csv'))

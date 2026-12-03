@@ -1,0 +1,106 @@
+{
+  "id": "20261202204507_SELF_2",
+  "at": "2026-12-02T20:45:07+09:00",
+  "ms": 1796211907925,
+  "source": "self",
+  "status": "applied",
+  "sig": "n 게이트 n 원장 n화면 행 비교",
+  "title": "24 게이트 5 원장 3화면 행 비교",
+  "evidence": "플랜 445줄, P2 사본 복원 방식(p2/gate5_backup)",
+  "targets": [
+    "Doc/vm_multi_project/p3/gate5_ledger.json (신규)",
+    "Doc/vm_multi_project/p3/gate5_backup/ (신규)"
+  ],
+  "before_after": "없음 → 행 차이와 원장 복원 sha256",
+  "verify": "row_diff_total 0, 복원 sha256 = 원본",
+  "rollback": "사본으로 원장 복원 뒤 폴더 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T23:04:54+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T23:05:01+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 실패 11, 시험 168/168개 파일 통과(PASS 4003, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 23:02:22), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261202_self2304"
+    },
+    {
+      "at": "2026-12-02T23:05:07+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T23:12:07+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 실패 11, 시험 168/168개 파일 통과(PASS 4003, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T23:12:07+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 23:08:52 ls p3/gate5_ledger.json → No such file. 반영 뒤 23:09:15 'row_diff_total 0 restore_ok True exit_ok True pass True', 3화면 final sha256 = original(9db6755c..., 7beed1dd..., 3b67e021...). 23:09:45 원장 JSON과 현재 파일 대조 → row_diff_total 0, restore_ok True, 3화면 cur==orig True, backup==orig True, or · 변경 4개 파일 · 대상 목록 밖 변경 4개: Doc/vm_multi_project/p3/gate5_backup/DMF0042/verify_ledger.csv, Doc/vm_multi_project/p3/gate5_backup/SCP0005/verify_ledger.csv, Doc/vm_multi_project/p3/gate5_backup/SSP0014/verify_ledger.csv, Doc/vm_multi_project/p3/gate5_ledger.json",
+      "log": ".vibe\\logs\\2026-12-02T23-05-08_claude_orch.log",
+      "sec": 294,
+      "costUsd": 0.9595037,
+      "files": [
+        "Doc/vm_multi_project/p3/gate5_backup/DMF0042/verify_ledger.csv",
+        "Doc/vm_multi_project/p3/gate5_backup/SCP0005/verify_ledger.csv",
+        "Doc/vm_multi_project/p3/gate5_backup/SSP0014/verify_ledger.csv",
+        "Doc/vm_multi_project/p3/gate5_ledger.json"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xx",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796220293391,
+  "autoFp": "18b20485be",
+  "applyStartMs": 1796220307252,
+  "verifyJudge": {
+    "at": "2026-12-02T23:10:06+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 실패 11, 시험 168/168개 파일 통과(PASS 4003, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self2304",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796220727448,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u gate5_p3.py(임시 폴더) 23:08:52~23:09:15 출력 'row_diff_total 0 restore_ok True exit_ok True pass True', SCP0005 1357/1357, DMF0042 2685/2685, SSP0014 1068/1068 row_diff 0. 23:09:45 재대조: 3화면 cur==orig True, backup==orig True"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p3/gate5_ledger.json",
+      "Doc/vm_multi_project/p3/gate5_backup/SCP0005/verify_ledger.csv",
+      "Doc/vm_multi_project/p3/gate5_backup/DMF0042/verify_ledger.csv",
+      "Doc/vm_multi_project/p3/gate5_backup/SSP0014/verify_ledger.csv"
+    ],
+    "verify_result": "반영 전 23:08:52 ls p3/gate5_ledger.json → No such file. 반영 뒤 23:09:15 'row_diff_total 0 restore_ok True exit_ok True pass True', 3화면 final sha256 = original(9db6755c..., 7beed1dd..., 3b67e021...). 23:09:45 원장 JSON과 현재 파일 대조 → row_diff_total 0, restore_ok True, 3화면 cur==orig True, backup==orig True, orig==P2 기준 True",
+    "note": "비교 스크립트는 승인 범위 밖이라 임시 폴더(C:/Users/LG/AppData/Local/Temp/vmo_p3_gate5)에 둠. 원장 CSV를 P0 커밋에서 꺼낸 sha256은 줄바꿈 LF 판이라 작업 폴더 파일과 다름. git_show_blob_sha256 으로 따로 남기고 P2 원장 baseline_p0 와 대조해 now_equals_p0 true 기록. facts_lockrules.py 는 P0 판과 줄바꿈만 다름(P2 와 같음). 실행 전 CheckList, run_verify, row_run 실행 없음(python = db_orphan_sessions.py --watch 1개)"
+  },
+  "snap": "prop_20261202204507_SELF_2"
+}

@@ -47,21 +47,21 @@ function targets(p) {
   return out.sort((a, b) => a.id.localeCompare(b.id));
 }
 /** 화면 범위 규칙 tools/Harness/rules/vmw_screen_rules.csv(id, rule exclude|alias|keep, to, reason) → Map(id → { rule, to, reason }). 파일 없음 = 규칙 없음 */
-function screenRules(p) { const m = new Map(); const U = s => String(s || '').trim().toUpperCase(); try { for (const r of csvObjs(path.join(p.root || '', 'tools', 'Harness', 'rules', 'vmw_screen_rules.csv'))) if (U(r.id) && /^(exclude|alias|keep)$/.test(r.rule || '')) m.set(U(r.id), { rule: r.rule, to: U(r.to), reason: r.reason || '' }); } catch { /* 목록 없음 = 규칙 없음 */ } return m; }
+function screenRules(p) { const m = new Map(); const U = s => String(s || '').trim().toUpperCase(); try { for (const r of csvObjs(path.join(path.dirname(require('./vibe-ctx').harnessFileOf(p)), 'rules', 'vmw_screen_rules.csv'))) if (U(r.id) && /^(exclude|alias|keep)$/.test(r.rule || '')) m.set(U(r.id), { rule: r.rule, to: U(r.to), reason: r.reason || '' }); } catch { /* 목록 없음 = 규칙 없음 */ } return m; }
 function pageDirOf(p, id) { try { const r = JSON.parse(rd(path.join(p.genDir, id, 'register.json'))); return path.join(p.tobeDir, 'features', r.feature, 'src', 'pages', r.pageDir); } catch { return ''; } }
 // 개선안 20261124043431_SELF: UI/DB MODE 게이트 대상 = tools/Harness/gate_baseline.tsv 와 내용이 다른 파일이 있는 화면 폴더(harness-stop-gate.ps1 과 같은 계산).
 //   nscm-fe git status(-uall) 중 features/<f>/src/pages/<dir>/ 파일의 SHA1(없는 파일 = D)이 기준선과 다르면 그 폴더를 바뀐 화면으로 본다. 15초 동안 재사용.
 //   기준선·nscm-fe .git 이 없거나 git 실행 실패 = null(호출 쪽이 종전대로 CHECK.md 판정)
 let gbCache = { ms: 0, v: null };
 function gateBaseline(p) {
-  const bf = path.join(p.root || '', 'tools', 'Harness', 'gate_baseline.tsv');
+  const bf = path.join(path.dirname(require('./vibe-ctx').harnessFileOf(p)), 'gate_baseline.tsv');
   if (!p.tobeDir || !has(bf) || !has(path.join(p.tobeDir, '.git'))) return null;
   const now = Date.now(); if (gbCache.ms && now - gbCache.ms < 15000) return gbCache.v;
   let v = null;
   try {
     const txt = rd(bf); const base = new Map(); const at = (/at=(\S+ \S+)/.exec(txt.split(/\r?\n/, 1)[0] || '') || [])[1] || '';
     for (const l of txt.split(/\r?\n/)) { if (!l || l[0] === '#') continue; const i = l.indexOf('\t'); if (i > 0) base.set(l.slice(i + 1), l.slice(0, i)); }
-    const out = require('child_process').execFileSync('git', ['-c', 'core.quotepath=false', 'status', '--porcelain', '-uall'], { cwd: p.tobeDir, encoding: 'utf8', timeout: 15000, windowsHide: true, maxBuffer: 64 * 1024 * 1024 });
+    const out = require('./proc-registry').cp('flow-panel').execFileSync('git', ['-c', 'core.quotepath=false', 'status', '--porcelain', '-uall'], { cwd: p.tobeDir, encoding: 'utf8', timeout: 15000, windowsHide: true, maxBuffer: 64 * 1024 * 1024 });
     const crypto = require('crypto'); const dirs = new Set();
     for (const l of out.split(/\r?\n/)) {
       if (!l || l.length < 4) continue;
@@ -256,7 +256,7 @@ function body(p, rows, filter, opts) {
   const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const en = p.language === 'en'; const L = (ko, e) => en ? e : ko;
   // 2026-11-12 사용자: DB MODE 에서는 Batch Run 을 실행하지 않는다 — 버튼을 흐리게 하고 이유를 툴팁에 적는다(실제 차단은 workbench.flowEnd)
-  let dbMode = true; try { dbMode = (JSON.parse(fs.readFileSync(path.join(p.root, 'tools', 'Harness', 'harness.json'), 'utf8').replace(/^\uFEFF/, '')).repairScope || 'DB_ONLY') !== 'DB_FE'; } catch { }
+  let dbMode = true; try { dbMode = (JSON.parse(fs.readFileSync(require('./vibe-ctx').harnessFileOf(p), 'utf8').replace(/^\uFEFF/, '')).repairScope || 'DB_ONLY') !== 'DB_FE'; } catch { }
   const calc = rows.map(r => ({ r, cs: COLS.map(c => cell(c, r.s, en)) }));
   const noMenu = rows.filter(r => r.noMenu).map(r => r.id);
   const total = rows.length; const done = calc.filter(x => x.cs.every(c => c.v === 'ok')).length; const pct = total ? Math.round(done * 100 / total) : 0;

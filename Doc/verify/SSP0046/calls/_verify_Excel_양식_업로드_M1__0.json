@@ -1,0 +1,28 @@
+[
+ {
+  "menu": "SSP0046",
+  "sheet": "titleSet",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/titleSet/SEARCH/call-proc",
+  "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
+  "status": 200,
+  "rows": 0,
+  "dur": 657,
+  "at": "2026-12-02T06:20:24.867Z",
+  "user": "minyonglee1",
+  "test": "Excel 양식·업로드(M1)"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "titleSet",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/titleSet/SEARCH/call-proc",
+  "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
+  "status": 200,
+  "rows": 0,
+  "dur": 282,
+  "at": "2026-12-02T06:20:24.942Z",
+  "user": "minyonglee1",
+  "test": "Excel 양식·업로드(M1)"
+ }
+]

@@ -1,0 +1,99 @@
+{
+  "id": "20261202171753_SELF",
+  "at": "2026-12-02T17:17:53+09:00",
+  "ms": 1796199473799,
+  "source": "self",
+  "status": "applied",
+  "sig": "n. 결정 기록 창별 선택 nscm 종전 키 패널 제목 판 번호 설치 반영",
+  "title": "10. 결정 기록(창별 선택, NSCM 종전 키, 패널 제목, 판 번호, 설치 반영)",
+  "evidence": "요청 규칙 11(결정은 권장안으로 진행, Doc/verify/_TWO_SCREENS_DECISIONS.md). P1 결정은 같은 파일 228~237줄",
+  "targets": [
+    "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+  ],
+  "before_after": "P2 결정 5줄 추가: ① 선택 = 창마다(VIBE_PROJECT·workspaceState), 목록 파일 lastSelected 는 새 창 기본값만 ② NSCM 상태 키 = 종전 이름 유지 ③ 패널 제목 VM#n·VMO·VMW 유지, 머리에 이름 표시 ④ 판 번호 2.0.1 유지, 3.0.0 은 P6 마법사 때(D7 시점 미정) ⑤ 설치 폴더 반영 = P1 과 같은 파일 복사. 각 줄에 선택, 근거, 되돌리는 방법",
+  "verify": "추가 줄 5개와 기존 줄 수 변화 0(앞 내용 diff 0)",
+  "rollback": ".bak 사본 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T19:14:35+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T19:14:50+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 66개 파일 실패 11, 시험 165/165개 파일 통과(PASS 3918, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:14:19), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261202_self1914"
+    },
+    {
+      "at": "2026-12-02T19:14:55+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T19:20:36+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 66개 파일 실패 11, 시험 166/166개 파일 통과(PASS 3936, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T19:20:36+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 2026-12-02 19:15:07 wc -l 237, md5 9fb2f1d6… → 반영 뒤 19:15:31 wc -l 242, 앞 237줄 md5 9fb2f1d6… 같음, 삭제 줄 0. P2 결정 5줄 238~242줄 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-02T19-14-56_20261202171753SELF_claude_orch.log",
+      "sec": 49,
+      "costUsd": 0.5750033,
+      "files": [
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738x",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796206468542,
+  "autoFp": "4440d339b7",
+  "applyStartMs": 1796206495531,
+  "verifyJudge": {
+    "at": "2026-12-02T19:15:47+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 66개 파일 실패 11, 시험 166/166개 파일 통과(PASS 3936, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self1914",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796206836196,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "wc -l 237 → 242(추가 5줄). 반영 전 전체 md5 9fb2f1d67047c9f89f6d041fbe674236 = 반영 뒤 head -n 237 md5 9fb2f1d67047c9f89f6d041fbe674236(앞 내용 차이 0). git diff -U0 삭제 줄 0"
+      }
+    ],
+    "changed_files": [
+      "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+    ],
+    "verify_result": "반영 전 2026-12-02 19:15:07 wc -l 237, md5 9fb2f1d6… → 반영 뒤 19:15:31 wc -l 242, 앞 237줄 md5 9fb2f1d6… 같음, 삭제 줄 0. P2 결정 5줄 238~242줄",
+    "note": "P1 표(228~237줄) 바로 아래에 P2 결정 5줄을 같은 열(항목, 선택, 근거, 되돌리는 방법, 사용자 확인)로 붙임. 추가 줄을 5줄로 맞추려고 머리말과 표 머리는 넣지 않고 항목 칸 앞에 'P2' 를 적음. 근거 인용 = VM_MULTI_PROJECT_PLAN_20261202.md:133(해석 순서), :595(D7), 이 파일 233줄(extDir 차이), p1/changed_outside.md(sha256). git diff HEAD 기준 +16 은 커밋 전 P1 구간 11줄 포함"
+  },
+  "snap": "prop_20261202171753_SELF"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "20261202181545_SELF",
+  "at": "2026-12-02T18:15:45+09:00",
+  "ms": 1796202945952,
+  "source": "self",
+  "status": "pending",
+  "sig": "userrule|rn|tools/vibemanager/orch dict.js|사전탭설명은모드단추를자비스단추일반단추로적음화면단추글자는언어설정과관계없이j",
+  "title": "사용자 지시 R360 같은 문제: tools/VibeManager/orch-dict.js:75 사전 탭 설명은 모드 단추를 '자비스 단추', '일반 단추'로 적음. 화면 단추 글자는 언어 설정과 관계없이 Jarvis, Normal 이라 이름이 다름",
+  "evidence": "규칙 R360 \"VM 웹뷰의 보기 모드 이름(JARVIS, NORMAL)은 언어 설정과 관계없이 영문으로 표시함\" (원래 지시 2026-12-02 17:44 \"그리고 자비스/일반 모드 는 영문으로 보이도록 해주세요.\") · tools/VibeManager/orch-dict.js:75 ['자비스 모드', 'VMO 보기 방식. 상단 자비스 단추로 전환, ... 일반 단추로 복귀(orch-jarvis.js, orch-voice.js)']",
+  "targets": [
+    "tools/VibeManager/orch-dict.js",
+    "tools/VibeManager/test/t_orch_dict.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_watch_fecpu.js"
+  ],
+  "before_after": "항목 이름을 'JARVIS 모드'로, 설명의 '상단 자비스 단추' → '상단 Jarvis 단추', '일반 단추로 복귀' → 'Normal 단추로 복귀'로 바꿈. 사전을 거치는 다른 모드 이름 문구도 영문 JARVIS, NORMAL 로 맞춤",
+  "verify": "node --check tools/VibeManager/orch-dict.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orch-dict.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "VM 웹뷰의 보기 모드 이름(JARVIS, NORMAL)은 언어 설정과 관계없이 영문으로 표시함 규칙을 tools/VibeManager/orch-dict.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R360|tools/VibeManager/orch-dict.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_dict.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_watch_fecpu.js"
+  ],
+  "waitNote": "앞 차례 대기: 20261202073300_SELF"
+}

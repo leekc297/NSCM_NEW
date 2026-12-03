@@ -1,0 +1,27 @@
+{
+  "id": "20261202143157_SELF",
+  "at": "2026-12-02T14:31:57+09:00",
+  "ms": 1796189517683,
+  "source": "self",
+  "status": "pending",
+  "sig": ".claude/hooks 고정 값 n건 단계 미배정",
+  "title": ".claude/hooks 고정 값 21건 단계 미배정",
+  "evidence": "nscm_constants.csv 폴더 .claude/hooks 21행 11파일. 플랜 6절 P4 행 묶음(검증 도구, E2E, AsisLive, DbConn, Docs)에 없음",
+  "targets": [
+    "Doc/VM_MULTI_PROJECT_PLAN_20261202.md"
+  ],
+  "before_after": "단계 없음 → P3 또는 P4 묶음에 .claude/hooks 추가",
+  "verify": "constants_scope.csv 단계 미배정 줄 0",
+  "rollback": "플랜 해당 줄 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202133654_SELF",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261202143156_SELF"
+}

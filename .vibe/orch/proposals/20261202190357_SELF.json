@@ -1,0 +1,39 @@
+{
+  "id": "20261202190357_SELF",
+  "at": "2026-12-02T19:03:57+09:00",
+  "ms": 1796205837552,
+  "source": "self",
+  "status": "pending",
+  "sig": "server service 다시 init 때 루트와 상태 표시줄 항목 처리",
+  "title": "server-service 다시 init 때 루트와 상태 표시줄 항목 처리",
+  "evidence": "server-service.js:362 'if (p && p.root && !root)' 이고 dispose(380~386)는 root 를 비우지 않음. 그래서 전환 뒤 init 이 옛 루트를 유지함. init 365~369 는 매번 상태 표시줄 항목을 새로 만들고, dispose 는 bars 를 정리하지 않음",
+  "targets": [
+    "tools/VibeManager/server-service.js",
+    "tools/VibeManager/test/t_proc_registry.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_server_belog.js",
+    "tools/VibeManager/test/t_server_service.js",
+    "tools/VibeManager/test/t_spawn_logcap.js"
+  ],
+  "before_after": "dispose 에서 root, vibeDir 를 비우고 bars[port].dispose() 뒤 bars 를 비움 → 다시 init 하면 새 루트로 시작하고 상태 표시줄 항목 2개 유지",
+  "verify": "가짜 vscode 로 init(A) → dispose → init(B) 뒤 내부 루트 B, createStatusBarItem 호출 누적 4회·살아 있는 항목 2개",
+  "rollback": "server-service.js 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202171749_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_proc_registry.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_server_belog.js",
+    "tools/VibeManager/test/t_server_service.js",
+    "tools/VibeManager/test/t_spawn_logcap.js"
+  ],
+  "waitNote": ""
+}

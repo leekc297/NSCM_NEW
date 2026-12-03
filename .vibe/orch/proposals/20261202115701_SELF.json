@@ -1,0 +1,129 @@
+{
+  "id": "20261202115701_SELF",
+  "at": "2026-12-02T11:57:01+09:00",
+  "ms": 1796180221529,
+  "source": "self",
+  "status": "applied",
+  "sig": "asset_class 부분표 n 하네스 규칙 프롬프트 실행 hook .claude/rules vm 규칙 n user_rules user_checks",
+  "title": "asset_class 부분표 3: 하네스 규칙, 프롬프트, 실행 hook, .claude/rules, VM 규칙 6, user_rules, user_checks",
+  "evidence": "tools/Harness/rules, tools/Harness/prompts, .claude/hooks, .claude/rules, tools/VibeManager/rules(00~50), tools/VibeManager/user_rules.json, user_checks.json",
+  "targets": [
+    "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv (신규)"
+  ],
+  "before_after": "없음 → 파일 또는 항목 단위 분류. 실행 hook 은 분류만 함",
+  "verify": "폴더별 행 수 = .bak 제외 파일 수, JSON 항목 수",
+  "rollback": "폴더 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T12:36:41+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T12:36:54+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:36:27), 정의 정합 통과 · 백업 태그 20261202_self1236"
+    },
+    {
+      "at": "2026-12-02T12:36:57+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02 12:40:33",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261202124030_SELF, 20261202124032_SELF"
+    },
+    {
+      "at": "2026-12-02T12:42:28+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T12:42:28+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 12:39:50: rules_hooks.csv 없음, 7개 대상 행 0, RESULT FAIL → 반영 뒤 12:39:54, 12:40:03: 7개 대상 행 수 일치(51, 10, 19, 4, 7, 340, 40), 전체 471행, 중복 0, 분류값 이상 0, RESULT PASS. 분류 BASE 334, PROJECT 54, BASE-TPL 42, PACK 41. 전체 시험 run_all.js 는 지시대로 미실행 · 변경 2개 파일 · 대상 목록 밖 변경 2개: Doc/vm_multi_project/p0/asset_class_parts/hooks.csv, Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv",
+      "log": ".vibe\\logs\\2026-12-02T12-36-58_20261202115701SELF_claude_orch.log",
+      "sec": 207,
+      "costUsd": 1.4224224,
+      "files": [
+        "Doc/vm_multi_project/p0/asset_class_parts/hooks.csv",
+        "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_103955",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796182594933,
+  "autoFp": "ebaf6df4ae",
+  "applyStartMs": 1796182617811,
+  "verifyJudge": {
+    "at": "2026-12-02T12:40:33+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self1236",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796182948110,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u .vibe/tmp/ac3/verify.py: tools/Harness/rules 파일 51 행 51 OK, tools/Harness/prompts 10/10 OK, .claude/hooks 19/19 OK, .claude/rules 4/4 OK, tools/VibeManager/rules 7/7 OK, user_rules.json 항목 340 행 340 OK, user_checks.json 항목 40 행 40 OK, 전체 행 471 중복 item_id 0 분류값 이상 0, RESULT PASS"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv"
+    ],
+    "verify_result": "반영 전 12:39:50: rules_hooks.csv 없음, 7개 대상 행 0, RESULT FAIL → 반영 뒤 12:39:54, 12:40:03: 7개 대상 행 수 일치(51, 10, 19, 4, 7, 340, 40), 전체 471행, 중복 0, 분류값 이상 0, RESULT PASS. 분류 BASE 334, PROJECT 54, BASE-TPL 42, PACK 41. 전체 시험 run_all.js 는 지시대로 미실행",
+    "note": "1차 자동 분류(파일 전체 줄 grep, tools.csv 와 같은 열, 팩 이름, BOM, CRLF). CSV 는 데이터 행 20% 이상에 화면 ID나 NSCM 값이 있으면 PROJECT. 실행 hook 19개는 분류만 하고 파일 변경 없음. 플랜 4.2절 문서류 AI 읽기 검토는 하지 않음, 애매한 행은 confirm=Y. 대상 밖 hooks.csv 는 읽거나 고치지 않음. 임시 스크립트 .vibe/tmp/ac3 는 삭제함",
+    "followups": [
+      {
+        "title": "rules_hooks.csv 문서류 91행 AI 읽기 검토(플랜 4.2절)",
+        "evidence": "50_DOC_STYLE.md, 10_RULES_KEEP.md 같은 원칙 문서가 grep 1차 분류로 PROJECT 가 됨(플랜 4.1절 예시는 BASE)",
+        "targets": [
+          "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv"
+        ],
+        "before_after": "1차 자동 분류 → 인용 줄을 단 문서별 분류",
+        "verify": "confirm=Y 행마다 근거 줄 인용 확인",
+        "rollback": "이전 판 복원",
+        "impact": "fix"
+      },
+      {
+        "title": "플랜 1.4절 대상 개수와 폴더 파일 수 차이",
+        "evidence": "실행 hook 14개 ↔ .claude/hooks 비 .bak 파일 19개, VM 규칙 6개 ↔ tools/VibeManager/rules 파일 7개(env.json 포함), prompts 하위 폴더 examples 미포함",
+        "targets": [
+          "Doc/VM_MULTI_PROJECT_PLAN_20261202.md"
+        ],
+        "before_after": "개수 표기 → 실측 파일 수와 세는 기준 표기",
+        "verify": "폴더 파일 수 재측정",
+        "rollback": "문구 원복",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202115701_SELF"
+}

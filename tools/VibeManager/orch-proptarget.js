@@ -87,4 +87,4 @@ function fields(o, root) {
   const dl = uniq((Array.isArray(o && o.deletes) ? o.deletes : []).map(norm)).filter(n => has(ts, n));
   if (nf.length) out.newFiles = nf; if (dl.length) out.deletes = dl; return out;
 }
-module.exports = { FIELDS_RULE, norm, targets, newFiles, deletes, isDelete, deletesAll, noCopy, newFileTarget, missing, fields, GEN_FILE };
+module.exports = { FIELDS_RULE, norm, targets, newFiles, deletes, isDelete, deletesAll, noCopy, isGen, newFileTarget, missing, fields, GEN_FILE };

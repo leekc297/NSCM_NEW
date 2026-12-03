@@ -1,6 +1,6 @@
 # 2026-11-25 미검증 해소 게이트 시험(checklist_run.py settle_state, gate) · 사용: py tools/Harness/verify/test_unverified_gate.py
 import sys, os, json, csv, shutil, io, contextlib
-sys.path.insert(0, r'c:\Projects\NSCM\tools\Harness\verify')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import checklist_run as C
 mid = 'ZZGATE0'; vd = os.path.join(C.ROOT, 'Doc', 'verify', mid); os.makedirs(vd, exist_ok=True)
 def setup(act, stalled=False, cont=0):

@@ -1,0 +1,28 @@
+[
+ {
+  "menu": "SSP0046",
+  "sheet": "titleSet",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/titleSet/SEARCH/call-proc",
+  "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
+  "status": 200,
+  "rows": 0,
+  "dur": 227,
+  "at": "2026-12-02T05:51:30.460Z",
+  "user": "candoism",
+  "test": "화면 틀(J4 메뉴 오픈·탭 이름 · G4 돋보기)"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "titleSet",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/titleSet/SEARCH/call-proc",
+  "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
+  "status": 200,
+  "rows": 0,
+  "dur": 238,
+  "at": "2026-12-02T05:51:30.470Z",
+  "user": "candoism",
+  "test": "화면 틀(J4 메뉴 오픈·탭 이름 · G4 돋보기)"
+ }
+]

@@ -1,0 +1,143 @@
+{
+  "id": "20261202194314_SELF",
+  "at": "2026-12-02T19:43:14+09:00",
+  "ms": 1796208194196,
+  "source": "self",
+  "status": "applied",
+  "sig": "n. 결과 폴더 밖 변경 판정과 git 동작 차이 확인 rn",
+  "title": "16. 결과 폴더 밖 변경 판정과 Git 동작 차이 확인(검증 기대값 재설정)",
+  "evidence": "요청 '결과 폴더 밖 변경 판정(이 BATCH JOB 개선안 result.changed_files 만 셈)', Git 계정 규칙 ③④. P1 방법 p1/changed_outside.md, git_same.md. 앞 시도 20261202171759_SELF 19:41:58 측정: git 기준 P2 밖 21건, changed_files 밖 18건, 차이 3건 = 20261202171744_SELF already_applied 로 changed_files [] 기록(proposals/20261202171744_SELF.json:163,172). P1 에 project.json sha256 기록 없음. (반영 실패한 20261202171759_SELF 를 고친 안 · 원인 검증 기대값이 대상 밖 기록에 걸려 있었음. 기대값 'P2 changed_files 합 = 결과 폴더 밖 P2 파일 목록, 차이 0' 을 19:41:58 p2_outside.py 로 재니 git 기준 21건, changed_files 기준 18건이었음. 차이 3건(tools/VibeManager/vibe-ctx.js, tools/Harness/vibe_ctx.py, tools/VibeManager/test/t_vibe_ctx.js)은 다른 개선안 .vibe/orch/proposals/20261202171744_SELF.json 의 기록 누락에서 생김. 해당 파일 163줄 already_applied true, 172줄 changed_files [] 확인함. 두 번째 기대값 'project.json git 항목 sha256 P1 값과 같음' 은 P1 에 sha256 기록이 없어 대조할 수 없었음(result.note 19:42:22). 두 문서는 만들어졌고 doc_style 위반 0, push·원격 변경 0 이었음.)",
+  "targets": [
+    "Doc/vm_multi_project/p2/changed_outside.md",
+    "Doc/vm_multi_project/p2/git_same.md"
+  ],
+  "before_after": "없음 → changed_outside.md: 시작 전·끝 git status 비교, P2 개선안 changed_files 합과 대조, 차이 3건을 20261202171744_SELF 기록 누락(already_applied, changed_files [])으로 귀속해 따로 적고, 귀속 미확인 4건(orch-watch.js, test/t_gate_reuse.js, test/t_need_asked.js, tools/Harness/gate_baseline.tsv)은 미확인으로 적음. 그 밖(다른 세션, .vibe/orch, user_checks.json, user_rules.json, 검사 부산물) 따로 표. git_same.md: .git/config 직접 읽기로 origin, common url, common pushurl no_push 확인, 전역 설정·원격 변경 0, push 0, project.json git 항목 sha256 반영 전후 비교(P1 에 sha256 기록 없음을 적음).",
+  "verify": "1) Doc/vm_multi_project/p2 파일 수: 반영 전 12 → 반영 뒤 기대 14(두 문서 추가). 2) changed_outside.md 안 '20261202171744_SELF' 와 vibe-ctx.js, vibe_ctx.py, t_vibe_ctx.js 3개 파일명: 반영 전 0 → 반영 뒤 기대 각 1건 이상. 3) vibe/project.json git 항목 sha256: 반영 전 값 → 반영 뒤 같은 값(P1 값 대조는 P1 기록 없음으로 하지 않음). 4) python tools/Docs/doc_style.py 두 문서: 반영 전 파일 없음 → 반영 뒤 기대 위반 0.",
+  "rollback": "Doc/vm_multi_project/p2/changed_outside.md, Doc/vm_multi_project/p2/git_same.md 두 파일 삭제",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T19:44:19+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T19:44:30+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 66개 파일 실패 11, 시험 166/166개 파일 통과(PASS 3936, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:37:17), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261202_self1944"
+    },
+    {
+      "at": "2026-12-02T19:44:35+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02 19:48:50",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261202194849_SELF"
+    },
+    {
+      "at": "2026-12-02T19:50:42+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 66개 파일 실패 11, 시험 166/166개 파일 통과(PASS 3936, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T19:50:42+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. 2026-12-02 19:46:32 반영 전 p2_outside.py before2: status 47,987줄, 시작 뒤 481줄, cf_out 18, git 기준 P2 밖 21, project.json git sha256 d698f1c6…613ab9 · 19:47:56 반영 뒤 after2: 같은 sha256, 설정 해시 4개 변경 0, remotes 기록 17:11:36 이후 0건 · 19:48:19 파일 수 13 → 15(REPORT.md 는 항목 17), 파일명 건수 0 → 3/3/2/2, doc_style 위반 0/0 · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-02T19-44-35_20261202194314SELF_claude_orch.log",
+      "sec": 249,
+      "costUsd": 1.4198377999999998,
+      "files": [
+        "Doc/vm_multi_project/p2/REPORT.md",
+        "Doc/vm_multi_project/p2/changed_outside.md",
+        "Doc/vm_multi_project/p2/git_same.md"
+      ]
+    }
+  ],
+  "newFiles": [
+    "Doc/vm_multi_project/p2/changed_outside.md",
+    "Doc/vm_multi_project/p2/git_same.md"
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738x",
+  "kind": "fix",
+  "repairOf": "20261202171759_SELF",
+  "repairRoot": "20261202171759_SELF",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796208253181,
+  "autoFp": "9dd44bd1dd",
+  "applyStartMs": 1796208275567,
+  "verifyJudge": {
+    "at": "2026-12-02T19:48:50+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 66개 파일 실패 11, 시험 166/166개 파일 통과(PASS 3936, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self1944",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796208642926,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "ls -A Doc/vm_multi_project/p2 | wc -l: 반영 전 13(19:46:13 측정 12 뒤 19:46:29 동시 진행 항목 17 이 REPORT.md 작성) → 반영 뒤 15(19:48:19). 이번 반영으로 changed_outside.md, git_same.md 2개 추가. REPORT.md 를 빼면 12 → 14 로 기대와 같음"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "grep -c changed_outside.md: 반영 전 파일 없음(0) → 20261202171744_SELF 3, vibe-ctx.js 3, vibe_ctx.py 2, t_vibe_ctx.js 2"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "vibe/project.json git 항목 키 정렬 JSON sha256: 반영 전 19:46:13 d698f1c69556ae7c4f8581809293d2b46db18cbb0e2dcdecc702da1d98613ab9 → 반영 뒤 19:48:19 같은 값. 파일 수정 시각 13:42:51 유지"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "python tools/Docs/doc_style.py 두 문서 --quiet: 반영 전 파일 없음 → 'changed_outside.md | 문장 48 | 위반 0', 'git_same.md | 문장 23 | 위반 0'"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p2/changed_outside.md",
+      "Doc/vm_multi_project/p2/git_same.md"
+    ],
+    "verify_result": "2026-12-02 19:46:32 반영 전 p2_outside.py before2: status 47,987줄, 시작 뒤 481줄, cf_out 18, git 기준 P2 밖 21, project.json git sha256 d698f1c6…613ab9 · 19:47:56 반영 뒤 after2: 같은 sha256, 설정 해시 4개 변경 0, remotes 기록 17:11:36 이후 0건 · 19:48:19 파일 수 13 → 15(REPORT.md 는 항목 17), 파일명 건수 0 → 3/3/2/2, doc_style 위반 0/0",
+    "note": "시작 전 git status 기록이 없어 수정 시각 17:11:36 기준으로 셈. 차이 3건을 20261202171744_SELF 기록 누락으로 판정함. 근거는 proposals json 163, 172줄과 백업 self1751 대비 28/45/12줄, self1759 대비 0줄. 귀속 미확인 4건을 적음. REPORT.md 는 읽거나 고치지 않음. 걸린 시간 19:44:44~19:48:19 3분 35초, 오래 걸린 단계 = git status -uall 비교 스크립트 2회 실행",
+    "followups": [
+      {
+        "title": "20261202171744_SELF 결과 changed_files 기록 보완",
+        "evidence": ".vibe/orch/proposals/20261202171744_SELF.json 163줄 already_applied true, 172줄 changed_files []. 세 파일은 .bak_20261202_self1751 대비 28/45/12줄 다르고 self1759 대비 0줄",
+        "targets": [
+          ".vibe/orch/proposals/20261202171744_SELF.json"
+        ],
+        "before_after": "result.changed_files [] → [tools/VibeManager/vibe-ctx.js, tools/Harness/vibe_ctx.py, tools/VibeManager/test/t_vibe_ctx.js]",
+        "verify": "p2_outside.py 재실행 시 cf_out 18 → 21, git 기준과 차이 0",
+        "rollback": "changed_files 를 [] 로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202194314_SELF"
+}

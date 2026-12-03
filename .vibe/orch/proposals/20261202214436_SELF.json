@@ -1,0 +1,27 @@
+{
+  "id": "20261202214436_SELF",
+  "at": "2026-12-02T21:44:36+09:00",
+  "ms": 1796215476855,
+  "source": "self",
+  "status": "pending",
+  "sig": "inherit_format.md n절 project n행 n행 차이 출처 기재",
+  "title": "inherit_format.md 7절 PROJECT 240행 1행 차이 출처 기재",
+  "evidence": "asset_class.csv 560줄 part 3 HR045 = 파일 단위 분류 행, 원문 rule_id 에 없음",
+  "targets": [
+    "Doc/vm_multi_project/p3/inherit_format.md"
+  ],
+  "before_after": "'늘어난 1행의 출처는 미확인' → 'part 3 HR045 파일 단위 행. 행 분류는 part 2 357행(PROJECT 239)만 씀'",
+  "verify": "문구 확인",
+  "rollback": "문구 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202204457_SELF_2",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261202212524_SELF"
+}

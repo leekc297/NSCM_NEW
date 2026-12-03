@@ -1,0 +1,96 @@
+{
+  "gate": 5,
+  "title": "3화면 원장 재생성 행 비교(사본 뒤 재생성)",
+  "started": "2026-12-02 15:59:25",
+  "cmd": "python -u tools/Harness/verify/ledger.py <ID>",
+  "screens": {
+    "SCP0005": {
+      "exit": 0,
+      "sec": 1.1,
+      "stdout_tail": "  [INFO] 실행되지 않는 AS-IS 메서드 6개 문장 제외: SCP0005_DistributionRoute.CSafeSetText, SCP0005_DistributionRoute.GetBodType, SCP0005_DistributionRoute.GetFromSitebyDivision, SCP0005_DistributionRoute.GetToSitebyDivision, SCP0005_DistributionRoute.GetTransMode, SCP0005_DistributionRoute.checkCtiyCode\n[ledger] T451 컬럼 메타 미조회 시트 제외 ['POPUP', 'route'] (조회 기록 ['Distribution Route'])\n  적용성: N 51 · UNKNOWN 141 · Y 742\nSCP0005: 1357행 → C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\verify_ledger.csv\n  RULE_SCREEN 223 · SP 10 · SEARCH 20 · COLUMN 284 · MSG 11 · ASIS 98 · DEFECT 50 · GENERAL 551 · CONFIRMED 110\n",
+      "stderr_tail": "",
+      "before": {
+        "rows": 2288,
+        "sha256": "9db6755c2b6655db20bded4c604139103a7c4219977fcac35fcf7b22cc27f9dd",
+        "size": 2346316
+      },
+      "after": {
+        "rows": 1357,
+        "sha256": "c088c1b53dd520da62bdc16209f5dd253b07a92a73a4a1f1ce5b26faa77bb02b"
+      },
+      "baseline_p0": {
+        "rows": 2309,
+        "sha256": "9db6755c2b6655db20bded4c604139103a7c4219977fcac35fcf7b22cc27f9dd"
+      },
+      "header_same": true,
+      "row_order_same": false,
+      "rows_only_before": 2288,
+      "rows_only_after": 1357,
+      "row_diff": 3645,
+      "restored_from_copy": true,
+      "final_sha256": "9db6755c2b6655db20bded4c604139103a7c4219977fcac35fcf7b22cc27f9dd",
+      "backup": "Doc/vm_multi_project/p1/gate5_backup/SCP0005/verify_ledger.csv"
+    },
+    "DMF0042": {
+      "exit": 0,
+      "sec": 6.8,
+      "stdout_tail": "  [INFO] 실행되지 않는 AS-IS 메서드 1개 문장 제외: DMF0042_1_RTF.spdMain_Change\n  적용성: N 10 · UNKNOWN 152 · Y 817\nDMF0042: 2685행 → C:\\Projects\\NSCM\\Doc\\verify\\DMF0042\\verify_ledger.csv\n  RULE_SCREEN 224 · SP 57 · SEARCH 119 · COLUMN 354 · MSG 113 · ASIS 1063 · DEFECT 114 · GENERAL 534 · CONFIRMED 107\n",
+      "stderr_tail": "",
+      "before": {
+        "rows": 5198,
+        "sha256": "7beed1dd6fc87eca13a4a96e4158871e7d5f07ea06608b081fc62c010252f1de",
+        "size": 6460908
+      },
+      "after": {
+        "rows": 2685,
+        "sha256": "cd48e6562b3810c070256bf43ad28802902ba49e6506bb29c9caa361399eb4de"
+      },
+      "baseline_p0": {
+        "rows": 5206,
+        "sha256": "7beed1dd6fc87eca13a4a96e4158871e7d5f07ea06608b081fc62c010252f1de"
+      },
+      "header_same": true,
+      "row_order_same": false,
+      "rows_only_before": 5198,
+      "rows_only_after": 2685,
+      "row_diff": 7883,
+      "restored_from_copy": true,
+      "final_sha256": "7beed1dd6fc87eca13a4a96e4158871e7d5f07ea06608b081fc62c010252f1de",
+      "backup": "Doc/vm_multi_project/p1/gate5_backup/DMF0042/verify_ledger.csv"
+    },
+    "SSP0014": {
+      "exit": 0,
+      "sec": 2.2,
+      "stdout_tail": "  적용성: N 104 · UNKNOWN 16 · Y 723\nSSP0014: 1068행 → C:\\Projects\\NSCM\\Doc\\verify\\SSP0014\\verify_ledger.csv\n  RULE_SCREEN 133 · SP 4 · SEARCH 59 · COLUMN 98 · MSG 4 · ASIS 60 · DEFECT 48 · GENERAL 552 · CONFIRMED 110\n",
+      "stderr_tail": "",
+      "before": {
+        "rows": 2168,
+        "sha256": "3b67e02108a73cda6faa155da407352c0bd232c2c974422687e4036ff362f5d5",
+        "size": 2087402
+      },
+      "after": {
+        "rows": 1068,
+        "sha256": "d19a695958138180b5468466dfe605e3b4a3675c436a10f20ea5157c5839b30b"
+      },
+      "baseline_p0": {
+        "rows": 2184,
+        "sha256": "3b67e02108a73cda6faa155da407352c0bd232c2c974422687e4036ff362f5d5"
+      },
+      "header_same": true,
+      "row_order_same": false,
+      "rows_only_before": 2168,
+      "rows_only_after": 1068,
+      "row_diff": 3236,
+      "restored_from_copy": true,
+      "final_sha256": "3b67e02108a73cda6faa155da407352c0bd232c2c974422687e4036ff362f5d5",
+      "backup": "Doc/vm_multi_project/p1/gate5_backup/SSP0014/verify_ledger.csv"
+    }
+  },
+  "ended": "2026-12-02 15:59:35",
+  "row_diff_total": 14764,
+  "pass": false,
+  "busy_check": "2026-12-02 15:58:57 orch-busy collect(fresh) 9건 중 3화면 원장 겹침 0(겹침 1건 = 이 결과 파일, 20261202133651_SELF_2 자신) · 3화면 ID, checklist, ledger.py 를 실행 중인 python·node 프로세스 0",
+  "compare": "행 = csv 레코드 전체 열 튜플, 중복 수까지 비교(다중집합) · rows 는 csv 레코드 수(baseline_p0.rows 는 wc -l - 1 이라 줄바꿈 든 셀만큼 다름)",
+  "restore": "3화면 차이 있어 사본으로 복원 · final_sha256 = before.sha256 = baseline_p0.sha256 3건 일치",
+  "cause": "미확인 · ledger.py 단독 재생성 행 수가 원장의 49~59%(SCP0005 1357/2288, DMF0042 2685/5198, SSP0014 1068/2168) · 원장에 다른 단계(CheckList 실행)가 덧붙인 행이 있는지 미확인"
+}

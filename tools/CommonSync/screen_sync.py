@@ -14,8 +14,22 @@
 """
 import datetime, json, os, subprocess, sys
 
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-sys.path.insert(0, os.path.join(ROOT, 'tools', 'Harness', 'verify'))
+HERE = os.path.dirname(os.path.abspath(__file__))
+# 2026-12-03 VMO 20261202234731_SELF_2: 프로젝트 루트 = vibe_ctx.project_root(), 도구 폴더 = vibe_ctx.tools_root(), harness.json = vibe_ctx.harness_file()(NSCM = 종전 값). import 실패 = 종전 계산
+import os as _vc_os, sys as _vc_sys
+_HARNESS_DIR = _vc_os.path.join(_vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.abspath(__file__))), 'Harness')
+try:
+    if _HARNESS_DIR not in _vc_sys.path:
+        _vc_sys.path.append(_HARNESS_DIR)
+    import vibe_ctx as _vc
+    ROOT = _vc.project_root()
+    TOOLS = _vc.tools_root()
+    HARNESS_FILE = _vc.harness_file()
+except Exception:
+    ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+    TOOLS = _vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.abspath(__file__)))
+    HARNESS_FILE = _vc_os.path.join(TOOLS, 'Harness', 'harness.json')
+sys.path.insert(0, os.path.join(TOOLS, 'Harness', 'verify'))
 
 
 def now():
@@ -83,7 +97,7 @@ def main():
     def done(code, **kw):
         rec.update(kw); json.dump(rec, open(out_p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); return code
     try:
-        scope = json.load(open(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8')).get('repairScope') or 'DB_FE'
+        scope = json.load(open(HARNESS_FILE, encoding='utf-8')).get('repairScope') or 'DB_FE'
     except (OSError, ValueError):
         scope = 'DB_FE'
     # 2026-11-20 --deps-only(VMO 자가 복구 orch-heal.js): 화면 폴더는 받지 않고 화면이 쓰는 공용 파일 중 로컬에 없는 것만 받는다. 없는 파일을 새로 만드는 것뿐이라 두 작업 모드 모두 실행

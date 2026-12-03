@@ -1,0 +1,235 @@
+{
+  "id": "20261202211918_SELF",
+  "at": "2026-12-02T21:19:18+09:00",
+  "ms": 1796213958856,
+  "source": "self",
+  "status": "applied",
+  "sig": "preflight batch deps 앞 차례 대기 건너뜀 rn",
+  "title": "BATCH JOB 앞 차례가 안 끝난 안은 반영 전 준비 확인에서 건너뜀",
+  "evidence": "orch-selfcheck.js:1137 이 pend 전부를 preflight 하고 :904 retarget 이 :1141 에서 apply-failed 로 바꿈. 20261202204502_SELF_2 는 batch.json deps 에 20261202204457_SELF(pending, 반영 시도 기록 없음)가 있는데 20:48:35, 20:58:47, 21:06:48 에 '대상 파일 없음: Doc/vm_multi_project/p3/manifest.json' 으로 3회 실패. orch-batch.js group(:328), joinable(:346)은 deps 를 보지만 preflight 루프는 보지 않음 (반영 실패한 20261202204502_SELF_2 를 고친 안 · 원인 tools/VibeManager/orch-selfcheck.js:1137 이 BATCH JOB 대기 안 전부를 준비 확인하고 :904 가 대상 없음이면 apply-failed 로 바꿈. 선후 관계(.vibe/orch/batch.json:437~440, 11번 → 8번 20261202204457_SELF 대기)는 보지 않음. 8번이 새로 만들 Doc/vm_multi_project/p3/manifest.json 은 8번 pending 상태라 없음. 같은 원인 실패 3회(.vibe/orch/events.jsonl:15473 20:48:35, :15495 20:58:47, :15513 21:06:48). retry 2회(:15494, :15509)도 같은 이유로 실패)",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/test/t_preflight_batch_deps.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_claim_proposal.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_engine_gate.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_gate_fe_page.js",
+    "tools/VibeManager/test/t_gate_reuse.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_agent.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_batch_yield.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_dict.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_longrun.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_s10_belog.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_s10_grow.js",
+    "tools/VibeManager/test/t_s1_ctrl.js",
+    "tools/VibeManager/test/t_s1_undef.js",
+    "tools/VibeManager/test/t_s2_slow.js",
+    "tools/VibeManager/test/t_s4_registry.js",
+    "tools/VibeManager/test/t_s6_group.js",
+    "tools/VibeManager/test/t_s8_reload_wait.js"
+  ],
+  "before_after": "autoApplyNext 준비 확인 루프(:1137)가 BATCH JOB 선후 관계를 안 봄. 앞 차례가 안 끝난 안도 대상 없음이면 반영 실패 → 루프에서 bt.state() 의 deps[p.id] 중 order 에 있고 status 가 applied, rejected, superseded 가 아닌 안이 1건이라도 있으면 preflight 를 하지 않고 continue. 그 안의 waitNote 에 '앞 차례 대기: <id>' 를 적음. orch-batch.js 는 고치지 않음(다른 작업이 고치는 파일)",
+  "verify": "node tools/VibeManager/test/t_preflight_batch_deps.js : 반영 전 파일 없음 → 반영 뒤 기대 PASS 2(앞 차례 pending 이면 apply-failed 안 됨, 앞 차례 applied 뒤 대상 없음이면 종전대로 retarget)",
+  "rollback": "orch-selfcheck.js 를 반영 전 백업으로 되돌리고 test/t_preflight_batch_deps.js 삭제",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T23:27:45+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T23:27:54+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 실패 11, 시험 168/168개 파일 통과(PASS 4003, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 23:27:14), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261202_self2327"
+    },
+    {
+      "at": "2026-12-02T23:28:00+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02 23:32:37",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261202233236_SELF"
+    },
+    {
+      "at": "2026-12-02T23:34:43+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 실패 11, 시험 169/169개 파일 통과(PASS 4005, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-selfcheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-02T23:34:43+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-02 23:29:41 반영 전: t_preflight_batch_deps.js 'FAIL 앞 차례 pending 이면 apply-failed 안 됨 {status:apply-failed}' SOME FAIL → 23:29:56 반영 뒤: 'PASS 앞 차례 pending 이면 apply-failed 안 됨', 'PASS 앞 차례 applied 뒤 대상 없음이면 종전대로 retarget', ALL PASS. node --check orch-selfcheck.js 출력 없음(통과). python tools/Docs/doc · 변경 3개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-02T23-28-01_claude_orch.log",
+      "sec": 269,
+      "costUsd": 1.2384360000000003,
+      "files": [
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_preflight_batch_deps.js"
+      ]
+    },
+    {
+      "at": "2026-12-03T07:25:57+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-03T07:24:58+09:00"
+    }
+  ],
+  "newFiles": [
+    "tools/VibeManager/test/t_preflight_batch_deps.js"
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xx",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_claim_proposal.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_engine_gate.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_gate_fe_page.js",
+    "tools/VibeManager/test/t_gate_reuse.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_agent.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_batch_yield.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_dict.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_longrun.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_s10_belog.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_s10_grow.js",
+    "tools/VibeManager/test/t_s1_ctrl.js",
+    "tools/VibeManager/test/t_s1_undef.js",
+    "tools/VibeManager/test/t_s2_slow.js",
+    "tools/VibeManager/test/t_s4_registry.js",
+    "tools/VibeManager/test/t_s6_group.js",
+    "tools/VibeManager/test/t_s8_reload_wait.js"
+  ],
+  "repairOf": "20261202204502_SELF_2",
+  "repairRoot": "20261202204502_SELF_2",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796221663941,
+  "autoFp": "18b20485be",
+  "applyStartMs": 1796221680509,
+  "verifyJudge": {
+    "at": "2026-12-02T23:32:37+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 실패 11, 시험 169/169개 파일 통과(PASS 4005, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261202_self2327",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-selfcheck.js"
+  ],
+  "appliedMs": 1796222082574,
+  "synced": [
+    "orch-selfcheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_preflight_batch_deps.js · 반영 전(23:29:41): FAIL 1, PASS 1('앞 차례 pending 이면 apply-failed 안 됨' FAIL, status apply-failed) → 반영 뒤(23:29:56): PASS 2, ALL PASS(B1 status pending, waitNote '앞 차례 대기: A1' / 앞 차례 applied 뒤 apply-failed, preflight kind retarget '대상 파일 없음: Doc/vm_multi_project/p3/manifest.json')"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/test/t_preflight_batch_deps.js"
+    ],
+    "verify_result": "2026-12-02 23:29:41 반영 전: t_preflight_batch_deps.js 'FAIL 앞 차례 pending 이면 apply-failed 안 됨 {status:apply-failed}' SOME FAIL → 23:29:56 반영 뒤: 'PASS 앞 차례 pending 이면 apply-failed 안 됨', 'PASS 앞 차례 applied 뒤 대상 없음이면 종전대로 retarget', ALL PASS. node --check orch-selfcheck.js 출력 없음(통과). python tools/Docs/doc_style.py tools/VibeManager/orch-selfcheck.js --quiet: 'orch-selfcheck.js | 문장 363 | 위반 0 |'(반영 전 0 → 반영 뒤 0). node tools/VibeManager/test/run_all.js tools/VibeManager(23:30:03 UTC 14:30:03): 'ALL OK 파일 169/169 PASS 4005 FAIL 0 재실행 0 115.7s', t_preflight_batch_deps.js PASS 2",
+    "note": "orch-selfcheck.js 에 depWait(p, st, get), DEP_NOTE 추가(queueOrder 아래). autoApplyNext 준비 확인 루프에서 bt.state() 를 1회 읽어 deps 앞 차례(order 에 있고 status applied, rejected, superseded 아님)가 있으면 preflight 없이 continue, waitNote '앞 차례 대기: <id>'. 앞 차례가 끝나면 이 waitNote 를 비움. orch-batch.js 미수정. 걸린 시간 23:28:55 → 23:32:09(작업 시작 시각 미측정), 가장 오래 걸린 단계 run_all 115.7초.",
+    "followups": [
+      {
+        "title": "BATCH JOB 앞 차례 대기 안이 반영 대상으로 먼저 골라지는지 확인",
+        "evidence": "orch-selfcheck.js autoApplyNext 의 pick 루프는 preBlocked 만 빼고 pend 순서(queueOrder → orch-batch.js pick)로 고름. 이번 변경은 준비 확인만 건너뛰고 pick 제외는 하지 않음(승인 범위). pick 이 deps 를 지키는지 미확인",
+        "targets": [
+          "tools/VibeManager/orch-batch.js",
+          "tools/VibeManager/orch-selfcheck.js"
+        ],
+        "before_after": "전: 대상 파일이 이미 있는 뒤 차례 안이 앞 차례 pending 중에 골라질 수 있는지 미확인 → 후: pick 이 deps 를 보는지 확인하고, 보지 않으면 depWait 안도 pick 에서 뺌",
+        "verify": "t_preflight_batch_deps.js 에 대상이 있는 B1 + 앞 차례 A1 이 approve 대상이 아닌 경우 추가해 B1 이 approve 되지 않는지 확인",
+        "rollback": "추가 줄과 시험 경우 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202211918_SELF",
+  "effectiveMs": 1796250298828,
+  "effectiveAt": "2026-12-03T07:24:58+09:00"
+}

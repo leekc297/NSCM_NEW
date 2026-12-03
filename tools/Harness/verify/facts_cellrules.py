@@ -17,7 +17,9 @@ import os
 import re
 import sys
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 SRC = os.path.join(ROOT, 'GSCM')
 # T565(2026-11-25 SCP0005 FACT 셀 형식 4행): cell_image = 코드가 셀에 배경 이미지 붙인 TextCellType 을 대입(팝업 아이콘 셀) — 'Y' 또는 빈 값
 COLS = ['sheet', 'column', 'cell_type', 'decimals', 'min', 'max', 'separator', 'max_length', 'uppercase', 'negative_red', 'fixed_point', 'source', 'ref', 'cond_cells', 'cell_image']

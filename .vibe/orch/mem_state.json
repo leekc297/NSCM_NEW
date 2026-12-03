@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-03 09:47:44",
+  "ok": true,
+  "totalMB": 32327,
+  "freeMB": 5912,
+  "commitUsedMB": 44673,
+  "commitLimitMB": 55595,
+  "commitPct": 80.4,
+  "hold": false,
+  "why": "",
+  "top": "claude.exe:5393;java.exe:5330;Code.exe:3950;Locker_native.exe:2352;chrome.exe:2051",
+  "vmRssMB": 881,
+  "vmHeapMB": 445,
+  "vmLive": 2,
+  "killed": [],
+  "alert": 6,
+  "dupAlert": 0
+}

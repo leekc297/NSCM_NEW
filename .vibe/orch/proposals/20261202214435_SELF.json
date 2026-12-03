@@ -1,0 +1,27 @@
+{
+  "id": "20261202214435_SELF",
+  "at": "2026-12-02T21:44:35+09:00",
+  "ms": 1796215475656,
+  "source": "self",
+  "status": "pending",
+  "sig": "manifest.json 에 tobe_rule_registry.csv rows 항목 등록",
+  "title": "manifest.json 에 tobe_rule_registry.csv rows 항목 등록",
+  "evidence": "Doc/vm_multi_project/p3/layers/tobe_rule_registry/manifest_entry.json 생성, Doc/vm_multi_project/p3/manifest.json 에는 whole 항목만 있음",
+  "targets": [
+    "Doc/vm_multi_project/p3/manifest.json"
+  ],
+  "before_after": "tobe_rule_registry.csv 항목 없음 → manifest_entry.json 내용(mode rows, frame, layers, key rule_id, eol CRLF, bom true, final_newline true, sha256, bytes 193080) 1항목 추가",
+  "verify": "mergeAll 결과 tobe_rule_registry.csv match true",
+  "rollback": "추가한 항목 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202204457_SELF_2",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261202205151_SELF"
+}

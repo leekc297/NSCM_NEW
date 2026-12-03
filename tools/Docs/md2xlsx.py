@@ -9,7 +9,18 @@
   MD 는 그대로 두고(기본 산출물), Excel 은 사람이 보는 사본이다. openpyxl 사용(노트북 설치됨).
 """
 import sys, os, re, csv, json, datetime
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+HERE = os.path.dirname(os.path.abspath(__file__))
+# 2026-12-03 VMO 20261202234728_SELF_2: 프로젝트 루트 = vibe_ctx.project_root(), 도구 폴더 = vibe_ctx.tools_root()(NSCM = 종전 tools/Docs/../.. 와 그 아래 tools). import 실패 = 종전 계산
+_HARNESS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'Harness')
+try:
+    if _HARNESS_DIR not in sys.path:
+        sys.path.append(_HARNESS_DIR)
+    import vibe_ctx as _vc
+    ROOT = _vc.project_root()
+    TOOLS = _vc.tools_root()
+except Exception:
+    ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+    TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 try:
     import openpyxl
     from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
@@ -108,11 +119,11 @@ def build(ID):
     cover.cell(row=len(info) + 2, column=1, value='시트 수').font = TFONT; cover.cell(row=len(info) + 2, column=2, value=n)
     od = os.path.join(out_base, ID); os.makedirs(od, exist_ok=True)
     try:  # 2026-11-13 문장 규칙 4·7 — 저장 직전 기호 정리(줄표·장식 기호·가운뎃점 나열) + '설명' 칸 개조식. 사용자 기입 칸은 그대로
-        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'tools', 'Docs')); import doc_style; doc_style.before_save(wb)
+        sys.path.insert(0, os.path.join(TOOLS, 'Docs')); import doc_style; doc_style.before_save(wb)
     except Exception as _e: print('[문장 규칙] ERROR 저장 전 정리 못함:', _e)
     out = os.path.join(od, f"{ID}_화면문서_{datetime.date.today().strftime('%Y%m%d')}.xlsx"); wb.save(out)
     try:  # 2026-11-13 문장 규칙(수식어·아는 주어·번역투) 검사 — 보고만 하고 문서 생성은 막지 않는다(tools/Docs/doc_style.py)
-        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'tools', 'Docs')); import doc_style; doc_style.after_save(out)
+        sys.path.insert(0, os.path.join(TOOLS, 'Docs')); import doc_style; doc_style.after_save(out)
     except Exception as _e: print('[문장 규칙] ERROR 검사 못함:', _e)
     print(f'{ID} → {out}  (시트 {n + 1})'); return out
 

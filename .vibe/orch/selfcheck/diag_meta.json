@@ -1,10 +1,10 @@
 {
- "lastMs": 1796156135550,
- "lastAt": "2026-12-02T05:15:35+09:00",
+ "lastMs": 1796224509732,
+ "lastAt": "2026-12-03T00:15:09+09:00",
  "manual": false,
- "log": ".vibe\\logs\\2026-12-02T05-13-13_claude_orch.log",
- "sec": 142,
- "costUsd": 2.4190594,
- "lastResult": "개선안 1건 등록",
- "summary": "입력 checks 6종, errors 9종, repeatFiles, repeatAsks, failed, 열린 사건 1건을 대조했고 개선안은 1건임. 대기 안이 187건까지 쌓인 원인 중 하나로, 반영 중 추가 항목이 기존 대기 안과 같은 내용인데 새로 등록되는 중복 4쌍을 확인함(문구가 같을 때만 막고 대기 목록을 주지 않음). 변경 기록 대조: 11-26 이후 결함 절을 원본 파일별로 orch-selfcheck.js 16, orch-history.js 14, orch-usercheck.js 10, orch-improve.js 10, workbench.js 10, orch-watch.js 8, orch-ladder.js 8, orch-batch.js 6, orch-vision.js 6, facts_lockrules.py 18, checker_defect_scan.py 13, session_work_scan.py 10, improve_discover.py 8, lockfacts_scan.py 8, vmo_work_areas.csv 9 절의 제목과 변경 줄 앞부분으로 대조함(본문 전체는 읽지 않음). 이 절들은 화면별 조건 해석, 글 해석 오판, 쓰기 재시도 등"
+ "log": ".vibe\\logs\\2026-12-03T00-12-05_claude_orch.log",
+ "sec": 184,
+ "costUsd": 1.9757801,
+ "lastResult": "개선안 2건 등록",
+ "summary": "S1 11건은 웹뷰 스크립트로 이어 붙는 orch-jarvis.js client 함수의 이름을 파일 단위 eslint 가 못 찾는 오탐이고, 열린 사건 11건의 원인이라 global 주석 1줄 안으로 올림. S2 실패는 logpipe.js:23 수정 시각 기준과 시험 가짜 시계가 어긋나 실행 날짜 12-02 에만 통과하는 시험 결함임. S12 memReserveMB, 파일 쓰기 오류 6종, BE 로그 용량은 대기 중 개선안(20261202174934/174938/174939_SELF, 20261202154632_SELF, 20261202015656_SELF_2, 20261126223020_SELF_2)과 겹쳐 올리지 않았고, p is not defined 2건은 CHANGELOG 3544~3554줄, 4009줄에 고친 기록이 있음. repeatFiles 20건은 CHANGELOG 절 대조를 하지 못해(대조한 절 0) 같은 원인 판정은 미확인으로 남김. S1 반영 전후 eslint 실측은 임시 파일 쓰기 권한이 없어 미측정임."
 }

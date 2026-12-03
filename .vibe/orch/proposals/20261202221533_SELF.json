@@ -1,0 +1,28 @@
+{
+  "id": "20261202221533_SELF",
+  "at": "2026-12-02T22:15:33+09:00",
+  "ms": 1796217333433,
+  "source": "self",
+  "status": "pending",
+  "sig": "이름 사전에 없는 base tpl 행 n개",
+  "title": "이름 사전에 없는 BASE-TPL 행 18개",
+  "evidence": "make_rows_draft.py 출력 '변수 0개 행' quick 17, user_rules 1. 분류표 asset_class.csv 분류는 BASE-TPL. placeholders.csv '쓰는 행' 에 해당 item_id 없음",
+  "targets": [
+    "Doc/vm_multi_project/p3/placeholders.csv",
+    "Doc/vm_multi_project/p3/nscm_values.json"
+  ],
+  "before_after": "quick Q006, Q008, Q050, Q051, Q053, Q055, Q057, Q074~Q078, Q091~Q093, Q095, Q099, user_rules UR-R184 자리표시 0개 → 행 글자 안 NSCM 값을 이름 사전에 등록하거나 분류를 BASE 로 고침",
+  "verify": "python -u Doc/vm_multi_project/p3/tpl_draft/rows/make_rows_draft.py 재생성 뒤 변수 0개 행 0, 120/120 일치",
+  "rollback": "placeholders.csv, nscm_values.json 이전 판 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202204500_SELF",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261202211424_SELF"
+}

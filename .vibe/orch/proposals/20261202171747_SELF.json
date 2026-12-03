@@ -1,0 +1,229 @@
+{
+  "id": "20261202171747_SELF",
+  "at": "2026-12-02T17:17:47+09:00",
+  "ms": 1796199467094,
+  "source": "self",
+  "status": "applied",
+  "sig": "n. workbench vmo 창 상태 키 적용 머리에 프로젝트 이름 전환 때 다시 그림",
+  "title": "4. Workbench, VMO 창: 상태 키 적용, 머리에 프로젝트 이름, 전환 때 다시 그림",
+  "evidence": "workbench.js:806 stateKey, 815·3346·3374·3378·3521·3525·3702·3706 lastId, 3262·3640 logOn, 2464 webview histTab. 창 HTML workbench.js:1933 function html(VM·VMO 공용, orch 분기 3250~3274). 패널 제목 retitle workbench.js:4152~4162(VM#n, VM-<ID>), VMO 제목 3250",
+  "targets": [
+    "tools/VibeManager/workbench.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_backup_push.js",
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_chain_loop.js",
+    "tools/VibeManager/test/t_chain_resume.js",
+    "tools/VibeManager/test/t_chain_skip_post.js",
+    "tools/VibeManager/test/t_cloud_reveal.js",
+    "tools/VibeManager/test/t_flow_repair_open.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_hist_console.js",
+    "tools/VibeManager/test/t_hist_own.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_mirror.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_job_verdict.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_proc_registry.js",
+    "tools/VibeManager/test/t_reap_orphans.js",
+    "tools/VibeManager/test/t_resume_inner.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_status_ask.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_verify_fresh.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_vq_route.js",
+    "tools/VibeManager/test/t_wb_jobstop.js",
+    "tools/VibeManager/test/t_wb_late.js",
+    "tools/VibeManager/test/t_wb_load.js",
+    "tools/VibeManager/test/t_wb_logname.js",
+    "tools/VibeManager/test/t_wb_openscreen.js",
+    "tools/VibeManager/test/t_wb_resultdone.js",
+    "tools/VibeManager/test/t_wb_stopmark.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "키 문자열 직접 사용 → vm-state-key 경유(NSCM 값 같음). 머리 윗줄에 '프로젝트: <이름>'(VM, VMO). 메시지 type 'project' 를 받으면 머리 갱신, 열린 탭 목록 비우고 상태 다시 읽음. 패널 제목 VM#n, VM-<ID>, VMO 는 그대로 둠(결정 항목). liveChains 크기를 읽는 함수 busyChains() 내보냄(기존 _liveChains 시험용 노출 4203줄은 둠)",
+  "verify": "node test/run_all.js 중 t_wb_* , t_chain_* 시험 PASS. 시험 t_wb_project_head.js(신규, 가짜 vscode)로 머리 문구와 'project' 메시지 처리 확인. node --check workbench.js",
+  "rollback": "workbench.js .bak_<날짜>_p2 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T18:42:25+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T18:42:32+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 65개 파일 실패 11, 시험 163/163개 파일 통과(PASS 3866, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 18:42:13), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261202_self1842"
+    },
+    {
+      "at": "2026-12-02T18:42:36+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02 18:48:38",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261202184837_SELF"
+    },
+    {
+      "at": "2026-12-02T18:50:32+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 65개 파일 실패 11, 시험 164/164개 파일 통과(PASS 3888, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-02T18:50:32+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 게이트 판정 1건. 2026-12-02 18:42~18:48. node --check workbench.js CHECK_OK → CHECK_OK. t_wb_project_head.js 없음 → PASS 22 FAIL 0. 참고 run_all --only t_wb_*,t_chain_* 14개 반영 전 pass 159 fail 0 → 반영 뒤(웹뷰 3개, t_job_mirror, 신규 포함 19개) pass 371 fail 0. python tools/Docs/doc_style.py workbench.js --quiet: '문장 663 | 위반 0' (반 · 변경 3개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/workbench.js.style.csv, tools/VibeManager/test/t_wb_project_head.js",
+      "log": ".vibe\\logs\\2026-12-02T18-42-37_claude_orch.log",
+      "sec": 354,
+      "costUsd": 2.1549687999999994,
+      "files": [
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/workbench.js",
+        "tools/VibeManager/test/t_wb_project_head.js"
+      ]
+    },
+    {
+      "at": "2026-12-02T19:28:26+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-02T19:27:32+09:00"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738x",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_backup_push.js",
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_chain_loop.js",
+    "tools/VibeManager/test/t_chain_resume.js",
+    "tools/VibeManager/test/t_chain_skip_post.js",
+    "tools/VibeManager/test/t_cloud_reveal.js",
+    "tools/VibeManager/test/t_flow_repair_open.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_hist_console.js",
+    "tools/VibeManager/test/t_hist_own.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_mirror.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_job_verdict.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_proc_registry.js",
+    "tools/VibeManager/test/t_reap_orphans.js",
+    "tools/VibeManager/test/t_resume_inner.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_status_ask.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_verify_fresh.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_vq_route.js",
+    "tools/VibeManager/test/t_wb_jobstop.js",
+    "tools/VibeManager/test/t_wb_late.js",
+    "tools/VibeManager/test/t_wb_load.js",
+    "tools/VibeManager/test/t_wb_logname.js",
+    "tools/VibeManager/test/t_wb_openscreen.js",
+    "tools/VibeManager/test/t_wb_resultdone.js",
+    "tools/VibeManager/test/t_wb_stopmark.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "waitNote": "준비 확인: 다른 작업이 같은 파일을 고치는 중: tools/VibeManager/workbench.js(0af975be)",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796204543495,
+  "autoFp": "ed289d2737",
+  "applyStartMs": 1796204556989,
+  "verifyJudge": {
+    "at": "2026-12-02T18:48:38+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 65개 파일 실패 11, 시험 164/164개 파일 통과(PASS 3888, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261202_self1842",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "workbench.js"
+  ],
+  "appliedMs": 1796205032065,
+  "synced": [
+    "workbench.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_wb_project_head.js tools/VibeManager → PASS 22, FAIL 0, ALL PASS(키 NSCM 종전·PX 접두, 머리 문구·이스케이프, VM #top 첫 줄, VMO body 첫 줄, busyChains 0→1→0, projectChanged 메시지·제목 VM-SCP0104, 웹뷰 머리 갱신·탭 1→0·화면 ID SCP0104·state 미전송, VMO 스크립트). 반영 전 = 파일 없음"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/workbench.js → 반영 전 CHECK_OK → 반영 뒤 CHECK_OK"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/workbench.js",
+      "tools/VibeManager/test/t_wb_project_head.js"
+    ],
+    "verify_result": "2026-12-02 18:42~18:48. node --check workbench.js CHECK_OK → CHECK_OK. t_wb_project_head.js 없음 → PASS 22 FAIL 0. 참고 run_all --only t_wb_*,t_chain_* 14개 반영 전 pass 159 fail 0 → 반영 뒤(웹뷰 3개, t_job_mirror, 신규 포함 19개) pass 371 fail 0. python tools/Docs/doc_style.py workbench.js --quiet: '문장 663 | 위반 0' (반영 전 0 → 반영 뒤 0)",
+    "note": "VMO 창 HTML 은 orchestra.js(대상 밖)가 만들어 workbench.js orchHtml() 이 <body> 뒤에 머리와 'project' 처리 스크립트를 넣음. 호스트 전환 함수 projectChanged(api)·busyChains() 내보냄(전환 모듈 항목 7이 부름). 패널 제목 규칙 유지. 대상 시험 파일 45개는 실패가 없어 고치지 않음. 작업 모드 DB_ONLY 이지만 tools/VibeManager 는 FE·BE 가 아니라 차단 없음.",
+    "followups": [
+      {
+        "title": "vm-state-key.js KEYS 의 at 줄 번호 갱신",
+        "evidence": "vm-state-key.js:12,15 at = workbench.js:815,3346,…,3262,3643. 이번 반영 뒤 실제 줄 = 823,3354,3382,3386,3529,3533,3713,3717(lastId), 3270,3651(logOn), 814(stateKey)",
+        "targets": [
+          "tools/VibeManager/vm-state-key.js"
+        ],
+        "before_after": "at 문자열의 workbench.js 줄 번호 → 현재 줄 번호",
+        "verify": "grep -n \"skey(\" tools/VibeManager/workbench.js 와 at 값 대조",
+        "rollback": "vm-state-key.js 이전 판 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202171747_SELF",
+  "effectiveMs": 1796207252351,
+  "effectiveAt": "2026-12-02T19:27:32+09:00"
+}

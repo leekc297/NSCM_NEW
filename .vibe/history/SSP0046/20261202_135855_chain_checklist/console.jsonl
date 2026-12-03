@@ -1,0 +1,72 @@
+{"t":1796187535797,"m":{"type":"fb","state":"start","id":1,"runId":"SSP0046_1796187535792","title":"🔎 CheckList 전체기능 재점검","screen":"SSP0046","steps":[{"no":1,"name":"1. CheckList 측정","kind":"task","optional":false},{"no":2,"name":"2. 문서 1판","kind":"task","optional":false}],"md":"Doc/gen/SSP0046/FULLRUN.md"}}
+{"t":1796187535798,"m":{"type":"out","stream":"task","text":"\n🚀 체인 시작: 🔎 CheckList 전체기능 재점검 · SSP0046 · 2단계 (조건이 맞으면 최대 7단계 추가)\n","cls":"cmd"}}
+{"t":1796187535801,"m":{"type":"out","stream":"task","text":"\n── [1/2] 1. CheckList 측정\n","cls":"cmd"}}
+{"t":1796187535802,"m":{"type":"fb","state":"step","id":1,"no":1,"status":"RUN"}}
+{"t":1796187536563,"m":{"type":"out","stream":"task","text":"🔌 선행 확인: BE 8080 · FE 5173 기동 중(LISTEN)\n","cls":"ok"}}
+{"t":1796187536563,"m":{"type":"chat","role":"meta","text":"🔌 E2E 선행: BE·FE 기동 확인"}}
+{"t":1796187536571,"m":{"type":"out","stream":"task","text":"▶ CheckList 수행 — run_verify 전체(AI 검토 포함: 사용자의견 처리·AS-IS 사실 검토·판정 검토·설명 문장) → 미검증 분류(unverified_triage) · 🔎 CheckList 체인 1단계 \n  $ python C:\\Projects\\NSCM\\tools\\Harness/verify/checklist_run.py SSP0046 --no-docs\n","cls":"cmd"}}
+{"t":1796187536730,"m":{"type":"out","stream":"task","text":"[작업 1/2] CheckList 전체(run_verify)\n","cls":""}}
+{"t":1796187536731,"m":{"type":"out","stream":"task","text":"$ C:\\Projects\\NSCM\\tools\\Harness\\verify\\run_verify.py SSP0046\n","cls":""}}
+{"t":1796187612980,"m":{"type":"out","stream":"task","text":"[시간] engine_selfcheck.py · 시작 13:58:56 · 76.1s · rc=0\n","cls":""}}
+{"t":1796187612983,"m":{"type":"out","stream":"task","text":"[selfcheck] full · 75.9초 · PY_COMPILE 0(신규 0) · PY_UNDEF 0(신규 0) · CTRL_CHARS 0(신규 0) · JS_SYNTAX 0(신규 0) · SPEC_SIZE 0(신규 0) · TSC 0(신규 0) · SELFTEST_JS 0(신규 0) · SELFTEST_PY 0(신규 0) · RULE_REGISTRY 0(신규 0) · GEN_SMOKE 0(신규 0) · selftest JS 48개·PY 96개 실행(DB 필요 4개 미실행)\n","cls":""}}
+{"t":1796187612983,"m":{"type":"out","stream":"task","text":"[selfcheck] PASS → Doc/verify/_engine_selfcheck.json\n","cls":""}}
+{"t":1796187612983,"m":{"type":"out","stream":"task","text":"[VM_INNER] run_verify run_id=20261202140012\n","cls":""}}
+{"t":1796187614786,"m":{"type":"out","stream":"task","text":"== 화면 소스 Download & Merge SSP0046 · DB MODE · 대상 nscm-fe/features/demand/src/pages/shipment-request-ssp0046 · 2026-12-02 14:00:14 ==\n","cls":""}}
+{"t":1796187614787,"m":{"type":"out","stream":"task","text":"[세부 1/2] 공통 최신 받기 + 파일별 판정(미리보기 · 파일 변경 없음)\n","cls":""}}
+{"t":1796187614981,"m":{"type":"out","stream":"task","text":"⬇️ git fetch https://gyucheollee297@github.com/eunjoo-hwang/nscm-fe.git (계정 gyucheollee297) …\n","cls":""}}
+{"t":1796187617637,"m":{"type":"out","stream":"task","text":"From https://github.com/eunjoo-hwang/nscm-fe\n","cls":""}}
+{"t":1796187617637,"m":{"type":"out","stream":"task","text":"   1b0e34c7f..95ebbf6d9  main       -> common/main\n","cls":""}}
+{"t":1796187618254,"m":{"type":"out","stream":"task","text":"기준선 1b0e34c7f → 최신 95ebbf6d9 2026-12-02 10:15 eunjoo_hwang fix(SSP0021·SSP0060·SSP0015·SSP0023·SSP0022·sales-monitoring): 연말·연초 주차(W53/W01) 컬럼 날짜순 복원 · 신규 커밋 1\n","cls":""}}
+{"t":1796187618255,"m":{"type":"out","stream":"task","text":"[FE] 대상 0건 분류 중 …\n","cls":""}}
+{"t":1796187618255,"m":{"type":"out","stream":"task","text":"⚠ DB MODE — 로컬 소스 보호 안 함: 내 편집본도 공통 원문으로 덮어씁니다\n","cls":""}}
+{"t":1796187618437,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796187618437,"m":{"type":"out","stream":"task","text":"분류 결과\n","cls":""}}
+{"t":1796187618437,"m":{"type":"out","stream":"task","text":"     22  동일\n","cls":""}}
+{"t":1796187618437,"m":{"type":"out","stream":"task","text":"  → 적용: 공통 채택/신규 0 · 병합 0 · 삭제 0 · 로컬 유지 0 · 변경 없음 22 · 결정 대기 0\n","cls":""}}
+{"t":1796187618438,"m":{"type":"out","stream":"task","text":"  [FE] 공통 채택/신규 0 · 병합 0 · 삭제 0 · 로컬 유지 0 · 결정 대기 0\n","cls":""}}
+{"t":1796187618438,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796187618438,"m":{"type":"out","stream":"task","text":"미리보기 → C:\\Projects\\NSCM\\.vibe\\common_sync\\PLAN_20261202_140014.md\n","cls":""}}
+{"t":1796187618447,"m":{"type":"out","stream":"task","text":"[OK] SSP0046 화면 소스 최신 — 공통 95ebbf6d9 2026-12-02 10:15 eunjoo_hwang fix(SSP0021·SSP0060· 과 같음(파일 22건)\n","cls":""}}
+{"t":1796187618461,"m":{"type":"out","stream":"task","text":"== UI CheckList SSP0046 (AS-IS SSP0046) ==\n","cls":""}}
+{"t":1796187618461,"m":{"type":"out","stream":"task","text":"[시간] screen_sync.py · 시작 14:00:14 · 4.0s · rc=0\n","cls":""}}
+{"t":1796187619669,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796187619670,"m":{"type":"out","stream":"task","text":"Running 1 test using 1 worker\n","cls":""}}
+{"t":1796187619671,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796187623253,"m":{"type":"out","stream":"task","text":"[부하 기록] 14:00:18 진입 확인 작업자 1 · CPU 46.9% · 여유 메모리 5062MB · claude 13개 2279MB · node 10개 · 브라우저 33개 2190MB · java 3890MB\n","cls":""}}
+{"t":1796187652767,"m":{"type":"out","stream":"task","text":"[부하 기록] 14:00:48 진입 확인 작업자 1 · CPU 21.4% · 여유 메모리 5282MB · claude 13개 2276MB · node 4개 · 브라우저 33개 2286MB · java 3884MB\n","cls":""}}
+{"t":1796187683077,"m":{"type":"out","stream":"task","text":"[부하 기록] 14:01:18 진입 확인 작업자 1 · CPU 66.6% · 여유 메모리 4810MB · claude 13개 2322MB · node 12개 · 브라우저 33개 2184MB · java 3890MB\n","cls":""}}
+{"t":1796187683743,"m":{"type":"out","stream":"task","text":"[진입 확인] SSP0046 열리지 않음 · http://127.0.0.1:5173/view/SSP0046\n","cls":""}}
+{"t":1796187683853,"m":{"type":"out","stream":"task","text":"  ok 1 [chromium] › ..\\..\\Doc\\e2e\\specs\\_open.spec.ts:15:7 › 진입 확인 SSP0046 @open › 화면 열기 1회 (1.0m)\n","cls":""}}
+{"t":1796187688956,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796187688956,"m":{"type":"out","stream":"task","text":"  1 passed (1.1m)\n","cls":""}}
+{"t":1796187688957,"m":{"type":"out","stream":"task","text":"[시간] 진입 확인 · 65.9s · 열리지 않음\n","cls":""}}
+{"t":1796187688957,"m":{"type":"out","stream":"task","text":"[진입 확인] SSP0046: 권한 안내 또는 Home 으로 돌아감(사용자 minyonglee1) → 1번 더 확인\n","cls":""}}
+{"t":1796187688957,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796187688963,"m":{"type":"out","stream":"task","text":"Running 1 test using 1 worker\n","cls":""}}
+{"t":1796187688964,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796187712812,"m":{"type":"out","stream":"task","text":"[부하 기록] 14:01:48 진입 확인 작업자 1 · CPU 40.7% · 여유 메모리 4986MB · claude 13개 2262MB · node 14개 · 브라우저 33개 2270MB · java 3928MB\n","cls":""}}
+{"t":1796187742935,"m":{"type":"out","stream":"task","text":"[부하 기록] 14:02:18 진입 확인 작업자 1 · CPU 46.3% · 여유 메모리 4749MB · claude 13개 2262MB · node 14개 · 브라우저 33개 2194MB · java 3959MB\n","cls":""}}
+{"t":1796187749266,"m":{"type":"out","stream":"task","text":"[진입 확인] SSP0046 열리지 않음 · http://127.0.0.1:5173/view/SSP0046\n","cls":""}}
+{"t":1796187749551,"m":{"type":"out","stream":"task","text":"  ok 1 [chromium] › ..\\..\\Doc\\e2e\\specs\\_open.spec.ts:15:7 › 진입 확인 SSP0046 @open › 화면 열기 1회 (1.0m)\n","cls":""}}
+{"t":1796187749633,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796187749634,"m":{"type":"out","stream":"task","text":"  1 passed (1.1m)\n","cls":""}}
+{"t":1796187749653,"m":{"type":"out","stream":"task","text":"[시간] 진입 확인 · 65.1s · 열리지 않음\n","cls":""}}
+{"t":1796187749653,"m":{"type":"out","stream":"task","text":"[진입 실패] SSP0046: 권한 안내 또는 Home 으로 돌아감(사용자 minyonglee1 · http://127.0.0.1:5173/view/SSP0046) — 화면 진입 실패로 처리 · CheckList 측정을 시작하지 않음(원장은 직전 판 유지) · Doc/verify/SSP0046/open_check.json\n","cls":""}}
+{"t":1796187749653,"m":{"type":"out","stream":"task","text":"[시간] 진입 확인 · 시작 14:00:18 · 131.2s · rc=7\n","cls":""}}
+{"t":1796187749659,"m":{"type":"out","stream":"task","text":"[부하 기록 요약] 표본 5개(30초마다, 미측정 0개) · CPU 중앙값 46.3% 최대 66.6% · 여유 메모리 최소 4749MB 중앙값 4986MB · 3072MB 미만 표본 0개 · claude 최대 13개 2322MB · DB 정지 표본 0개(최대 0세션, 잰 표본 4개) · 기록 Doc\\verify\\SSP0046\\e2e\\load_samples.csv\n","cls":""}}
+{"t":1796187749660,"m":{"type":"out","stream":"task","text":"[시간] 첫 단계 전에 끝남 · 시작 구간 3.5분 → Doc\\verify\\SSP0046\\_timing.csv\n","cls":""}}
+{"t":1796187749668,"m":{"type":"out","stream":"task","text":"[INFO] 시험 데이터 구간 잠금 해제 — _run.dbwin.SSP0046.lock\n","cls":""}}
+{"t":1796187749703,"m":{"type":"out","stream":"task","text":"[시간] checklist:측정(전체) · 시작 13:58:56 · 213.0초 · rc=7\n","cls":""}}
+{"t":1796187749704,"m":{"type":"out","stream":"task","text":"[작업 2/2] 미검증 분류(unverified_resolve)\n","cls":""}}
+{"t":1796187749706,"m":{"type":"out","stream":"task","text":"$ C:\\Projects\\NSCM\\tools\\Harness\\verify\\unverified_resolve.py SSP0046\n","cls":""}}
+{"t":1796187749771,"m":{"type":"out","stream":"task","text":"[ERROR] 원장 없음: Doc\\verify\\SSP0046\\verify_ledger.csv. 🔎 CheckList 먼저 실행\n","cls":""}}
+{"t":1796187749780,"m":{"type":"out","stream":"task","text":"[시간] checklist:미검증 분류 · 시작 14:02:29 · 0.1초 · rc=3\n","cls":""}}
+{"t":1796187749799,"m":{"type":"out","stream":"task","text":"■ 종료 exit 7, 로그 .vibe\\logs\\2026-12-02T13-58-56_SSP0046_1_CheckList______run_verify____AI_________________AS-IS_____________________________unverified_triage_______CheckList____1__.log\n","cls":"bad"}}
+{"t":1796187749817,"m":{"type":"out","stream":"task","text":"✖ 실패 원인(로그의 [FAIL]/[ERROR] 줄):\n   [ERROR] 원장 없음: Doc\\verify\\SSP0046\\verify_ledger.csv. 🔎 CheckList 먼저 실행\n","cls":"bad"}}
+{"t":1796187749818,"m":{"type":"chat","role":"meta","text":"✖ CheckList 수행 — run_verify 전체(AI 검토 포함: 사용자의견 처리·AS-IS 사실 검토·판정 검토·설명 문장) → 미검증 분류(unverified_triage) · 🔎 CheckList 체인 1단계 실패 (exit 7)\n[ERROR] 원장 없음: Doc\\verify\\SSP0046\\verify_ledger.csv. 🔎 CheckList 먼저 실행\n로그: .vibe\\logs\\2026-12-02T13-58-56_SSP0046_1_CheckList______run_verify____AI_________________AS-IS_____________________________unverified_triage_______CheckList____1__.log"}}
+{"t":1796187749917,"m":{"type":"fb","state":"step","id":1,"no":1,"status":"FAIL","code":7,"sec":214,"repairs":0}}
+{"t":1796187750024,"m":{"type":"out","stream":"task","text":"✖ [1/2] 1. CheckList 측정 — FAIL (exit 7) · 214s\n","cls":"bad"}}
+{"t":1796187750027,"m":{"type":"fb","state":"step","id":1,"no":2,"status":"NOT_RUN"}}
+{"t":1796187750033,"m":{"type":"out","stream":"task","text":"\n✖ 체인 중단: 1/2 '1. CheckList 측정' FAIL · 완료 0단계 · 214s\n원인:\n[ERROR] 원장 없음: Doc\\verify\\SSP0046\\verify_ledger.csv. 🔎 CheckList 먼저 실행\n   실행 주체: Script 1단계 · AI Agent 0회 · AI Agent 단계 건너뜀 1 · AI 검토 켬, 이번 실행 0회 호출 · 0행 · 0.00 USD(상한 없음)\n   → Doc\\gen\\SSP0046\\FULLRUN.md\n","cls":"bad"}}
+{"t":1796187750033,"m":{"type":"chat","role":"meta","text":"실행 주체: Script 1단계 · AI Agent 0회 · AI Agent 단계 건너뜀 1 · AI 검토 켬, 이번 실행 0회 호출 · 0행 · 0.00 USD(상한 없음)"}}
+{"t":1796187750041,"m":{"type":"fb","state":"end","id":1,"ok":false,"warn":false,"summary":"✖ 체인 중단: 1/2 '1. CheckList 측정' FAIL · 완료 0단계 · 214s\n원인:\n[ERROR] 원장 없음: Doc\\verify\\SSP0046\\verify_ledger.csv. 🔎 CheckList 먼저 실행","sec":214}}

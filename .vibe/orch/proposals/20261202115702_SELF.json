@@ -1,0 +1,118 @@
+{
+  "id": "20261202115702_SELF",
+  "at": "2026-12-02T11:57:02+09:00",
+  "ms": 1796180222083,
+  "source": "self",
+  "status": "applied",
+  "sig": "asset_class 부분표 n tools/harness/verify tools/ene/lib 스펙 n종",
+  "title": "asset_class 부분표 4: tools/Harness/verify, tools/E2E/lib, 스펙 4종",
+  "evidence": "verify 874개, E2E/lib 295개(.bak 포함 실측). 스펙 4종은 플랜 4.2절:349 에 대상이 적혀 있지 않음",
+  "targets": [
+    "Doc/vm_multi_project/p0/asset_class_parts/tools.csv (신규)"
+  ],
+  "before_after": "없음 → 코드 파일 단위 기술 낱말 자동 분류. 스펙 4종 대상을 찾아 적고, 못 찾으면 '확인 필요'",
+  "verify": "행 수 = .bak 제외 코드 파일 수",
+  "rollback": "폴더 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T12:25:15+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T12:25:32+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:21:05), 정의 정합 통과 · 백업 태그 20261202_self1225"
+    },
+    {
+      "at": "2026-12-02T12:25:39+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02 12:28:44",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261202122843_SELF"
+    },
+    {
+      "at": "2026-12-02T12:32:25+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T12:32:25+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(12:27:58) tools.csv 없음, 0행 → 반영 뒤(12:28:16) 코드 행 309 = .bak 제외 코드 파일 309(verify .py 201 + E2E/lib .ts 60, .js 48), 빠진 파일 0, 남는 행 0, 중복 0, RESULT PASS. 별도로 스펙 4종 4행(E1~E4), 전체 313행 · 변경 2개 파일 · 대상 목록 밖 변경 2개: Doc/vm_multi_project/p0/asset_class_parts/tools.csv, Doc/vm_multi_project/p0/baseline.json",
+      "log": ".vibe\\logs\\2026-12-02T12-25-39_20261202115702SELF_claude_orch.log",
+      "sec": 179,
+      "costUsd": 1.218032,
+      "files": [
+        "Doc/vm_multi_project/p0/asset_class_parts/tools.csv",
+        "Doc/vm_multi_project/p0/baseline.json"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_103955",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796181908124,
+  "autoFp": "ebaf6df4ae",
+  "applyStartMs": 1796181939226,
+  "verifyJudge": {
+    "at": "2026-12-02T12:28:44+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self1225",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796182345711,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u verify_tools_csv.py(임시 폴더, 분류 스크립트와 다른 glob 방식으로 .bak 제외 코드 파일 재계수) 12:28:16 출력: csv total rows 313 code rows 309 spec rows 4 / glob code files (.bak 제외) 309 / missing in csv [] extra in csv [] / dup files 0 / RESULT PASS. 반영 전 12:27:58 = tools.csv 없음(0행)"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p0/asset_class_parts/tools.csv"
+    ],
+    "verify_result": "반영 전(12:27:58) tools.csv 없음, 0행 → 반영 뒤(12:28:16) 코드 행 309 = .bak 제외 코드 파일 309(verify .py 201 + E2E/lib .ts 60, .js 48), 빠진 파일 0, 남는 행 0, 중복 0, RESULT PASS. 별도로 스펙 4종 4행(E1~E4), 전체 313행",
+    "note": "verify 폴더 전체 873개(.bak 665, 코드 아님 .csv 5, .json 1, .xlsx 1 제외). 개선안 근거 874개는 11:57 값이고 12:27 재계수 873개. 스펙 4종 = tools/E2E/gen-e2e.js:5 생성 목록(smoke, crud, auth, authcrud), 틀 줄 범위 280~281 + 285~405, 406~442, 443~484, 485~543 으로 분류, 4행 모두 확인 필요(confirm Y). 분류 결과 PACK 71, BASE 48, BASE-TPL 116, PROJECT 78, 확인 필요 174. 분류 방법 = 파일 전체 줄 grep(주석 포함) 1차 자동 분류. 분류 스크립트는 저장소 밖 %TEMP%/vmo_tools_csv/ 에 둠. VM .js 수정 없음이라 구문 검사, 시험 대상 없음. 걸린 시간 12:25:47~12:28:16(2분 29초), 오래 걸린 단계 = 스펙 4종 출처 검색(저장소 전체 검색 시간 제한으로 폴더 좁혀 재검색)",
+    "followups": [
+      {
+        "title": "플랜 4.2절에 스펙 4종 대상 명시",
+        "evidence": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md:350 '스펙 4종' 대상 미기재, tools/E2E/gen-e2e.js:5 에 smoke, crud, auth, authcrud 산출 목록 있음",
+        "targets": [
+          "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 또는 Doc/vm_multi_project/p0/P0_REPORT.md 플랜 수정 사항"
+        ],
+        "before_after": "'스펙 4종' → 'E2E 스펙 4종(smoke, crud, auth, authcrud, gen-e2e.js 생성 틀)'",
+        "verify": "해당 줄 grep 으로 4종 이름 확인",
+        "rollback": "해당 줄 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202115702_SELF"
+}

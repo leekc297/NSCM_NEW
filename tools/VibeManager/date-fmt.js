@@ -5,7 +5,7 @@
 //   webviewSnippet() = 웹뷰 스크립트에 넣는 같은 함수(fmtD(x, sec), fmtDay(x), DATE_PAT)
 //   저장 값(기록 파일의 at, ms)은 바꾸지 않고 화면에 보일 때만 이 함수로 바꿈
 'use strict';
-const cp = require('child_process');
+const cp = require('./proc-registry').cp('date-fmt');
 let PAT = null;
 function pattern() {
   if (PAT) return PAT;

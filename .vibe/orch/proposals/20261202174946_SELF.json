@@ -1,0 +1,32 @@
+{
+  "id": "20261202174946_SELF",
+  "at": "2026-12-02T17:49:46+09:00",
+  "ms": 1796201386535,
+  "source": "self",
+  "status": "pending",
+  "sig": "userrule|rn|tools/harness/verify/ene_suite.py|enen종재사용판정에fixturestestts시각이빠짐모든스펙이impor",
+  "title": "사용자 지시 R352 같은 문제: tools/Harness/verify/e2e_suite.py:103 E2E 4종 재사용 판정에 fixtures/test.ts 시각이 빠짐. 모든 스펙이 import 하고 12-02 에 고친 파일임",
+  "evidence": "규칙 R352 \"CheckList 의 E2E, SMOKE, 검사엔진 판정은 첫 시험이 아니고 이전 결과가 PASS 이며 화면 소스와 검사엔진이 바뀌지 않았을 때만 재사용하고, 오류, 판정필요 행과 전체기능 재점검은 다시 잼\" (원래 지시 2026-12-02 16:36 \"E2E, SMOKE 등에서도 소스가 변경되거나 기능이 변경된 경우가 아니면 재사용 가능 하도록 다시 보완 할게요.\") · tools/Harness/verify/e2e_suite.py:103 lib_at = max((mtime(f) for f in glob.glob(os.path.join(E2E, 'lib', '*.ts'))), default=0)",
+  "targets": [
+    "tools/Harness/verify/e2e_suite.py"
+  ],
+  "before_after": "lib/*.ts 와 fixtures/*.ts 를 같이 보고 120줄 stale 조건에 넣음. 가능하면 e2e_reuse.global_items 지문으로 통일",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Harness/verify/e2e_suite.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "CheckList 의 E2E, SMOKE, 검사엔진 판정은 첫 시험이 아니고 이전 결과가 PASS 이며 화면 소스와 검사엔진이 바뀌지 않았을 때만 재사용하고, 오류, 판정필요 행과 전체기능 재점검은 다시 잼 규칙을 tools/Harness/verify/e2e_suite.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R352|tools/Harness/verify/e2e_suite.py",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261201163043_SELF"
+}

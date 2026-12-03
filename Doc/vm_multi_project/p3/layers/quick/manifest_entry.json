@@ -1,0 +1,27 @@
+{
+  "file": "tools/VibeManager/quick.json",
+  "mode": "rows",
+  "frame_layer": "PROJECT",
+  "frame": "Doc/vm_multi_project/p3/layers/quick/frame.json",
+  "layers": {
+    "BASE": "Doc/vm_multi_project/p3/layers/quick/rows_BASE.json",
+    "BASE-TPL": "Doc/vm_multi_project/p3/layers/quick/rows_BASE-TPL.json",
+    "PACK": "Doc/vm_multi_project/p3/layers/quick/rows_PACK.json",
+    "PROJECT": "Doc/vm_multi_project/p3/layers/quick/rows_PROJECT.json"
+  },
+  "key": "groups[i].items[j]",
+  "eol": "CRLF",
+  "bom": false,
+  "final_newline": false,
+  "encoding": "utf-8",
+  "sha256": "4d77cc8460994095738502edd1407cfb17a112182c7881f703eb5b40a1859409",
+  "bytes": 203632,
+  "proposal": "20261202204458_SELF",
+  "counts": {
+    "BASE": 30,
+    "BASE-TPL": 25,
+    "PACK": 17,
+    "PROJECT": 28
+  },
+  "unclassified": []
+}

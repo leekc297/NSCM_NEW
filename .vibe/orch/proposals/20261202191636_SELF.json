@@ -1,0 +1,27 @@
+{
+  "id": "20261202191636_SELF",
+  "at": "2026-12-02T19:16:36+09:00",
+  "ms": 1796206596985,
+  "source": "self",
+  "status": "pending",
+  "sig": "게이트 n 세 경우 비교 스크립트를 저장소에 두기",
+  "title": "게이트 3 세 경우 비교 스크립트를 저장소에 두기",
+  "evidence": "p2/paths_diff.json 을 만든 p2_paths3.js 가 %TEMP% 에만 있어 재실행 수단이 저장소에 없음",
+  "targets": [
+    "Doc/vm_multi_project/p2/p2_paths3.js (신규)"
+  ],
+  "before_after": "없음 → %TEMP%/vmo_p2_paths3/p2_paths3.js 사본, 사용 node Doc/vm_multi_project/p2/p2_paths3.js <REPO> <OUT>",
+  "verify": "재실행 결과 세 경우 차이 0",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202171757_SELF",
+  "kind": "fix",
+  "waitNote": ""
+}

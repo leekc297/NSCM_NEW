@@ -1,0 +1,131 @@
+{
+  "id": "20261202133649_SELF",
+  "at": "2026-12-02T13:36:49+09:00",
+  "ms": 1796186209743,
+  "source": "self",
+  "status": "applied",
+  "sig": "게이트 n vm 시험 run_all.js 전 파일 통과 측정",
+  "title": "게이트 1 VM 시험 run_all.js 전 파일 통과 측정",
+  "evidence": "플랜 4.3절 1(356줄). P0_REPORT.md:57(12-02 12:50:55 154/154파일, PASS 3564, FAIL 0. 플랜 기준 138 은 11-30 10:32)",
+  "targets": [
+    "Doc/vm_multi_project/p1/gate1_run_all.txt (신규)"
+  ],
+  "before_after": "없음 → 구현 항목 1~5 를 끝낸 뒤 node tools/VibeManager/test/run_all.js 출력(파일 수, PASS, FAIL, 소요, 시각). 출력은 파일로 받고 시간 제한 600초",
+  "verify": "FAIL 0, 실행 파일 수 = test 폴더 t_*.js 수(분모·분자 기록)",
+  "rollback": "결과 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T14:36:18+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T14:36:45+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 58개 파일 통과, 시험 155/155개 파일 통과(PASS 3598, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 14:33:56), 정의 정합 통과 · 백업 태그 20261202_self1436"
+    },
+    {
+      "at": "2026-12-02T14:36:53+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T14:37:30+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 반영 안 됨: 개선안 대상 파일은 run_all.js 실행 출력이라 전체 시험 실행 없이 만들 수 없음. 묶음 지시가 전체 시험 실행을 금지해 파일을 만들지 않음. 묶음 마지막 뒤 게이트 실행 때 node tools/VibeManager/test/run_all.js tools/VibeManager 출력(시간 제한 600초)을 Doc/vm_multi_project/p1/gate1_run_all.txt 로 받고 실행 파일 수 157 대비 분자와 FAIL 0 을 기록해야 함 · AI 편집만 되돌림(대상 파일 0개) · 1건씩 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-02T14-36-54_20261202133649SELF_claude_orch.log",
+      "sec": 32,
+      "costUsd": 0.37669110000000006,
+      "files": [
+        "Doc/verify/_llm_usage.csv",
+        "Doc/verify/SSP0046/e2e/load_samples.csv",
+        "Doc/verify/SSP0046/llm_cache.json",
+        "Doc/verify/SSP0046/llm_usage.csv"
+      ]
+    },
+    {
+      "at": "2026-12-02T15:24:40+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T15:26:35+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 60개 파일 통과, 시험 156/156개 파일 통과(PASS 3615, FAIL 0), 정의 정합 통과 · 백업 태그 20261202_self1524"
+    },
+    {
+      "at": "2026-12-02T15:26:38+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T15:31:34+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 60개 파일 통과, 시험 156/156개 파일 통과(PASS 3615, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T15:31:34+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전: gate1_run_all.txt 없음, t_*.js 158개, 비교 기준 P0_REPORT.md:57(12:50:55) 154/154 PASS 3564 FAIL 0 → 반영 뒤(2026-12-02 15:29:00): 156/156 실행 + 설계상 제외 2 = 158, PASS 3615, FAIL 0, 소요 110.8초, 종료코드 0 · 변경 3개 파일 · 대상 목록 밖 변경 3개: tools/VibeManager/orch-selfcheck.js, tools/VibeManager/orchestra.js, Doc/vm_multi_project/p1/gate1_run_all.txt",
+      "log": ".vibe\\logs\\2026-12-02T15-26-40_claude_orch.log",
+      "sec": 181,
+      "costUsd": 0.7515960000000002,
+      "files": [
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orchestra.js",
+        "Doc/vm_multi_project/p1/gate1_run_all.txt"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796192679646,
+  "autoFp": "9af2e038fa",
+  "applyStartMs": 1796192798058,
+  "verifyJudge": {
+    "at": "2026-12-02T15:29:44+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "noWave": true,
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 60개 파일 통과, 시험 156/156개 파일 통과(PASS 3615, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self1524",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796193094787,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/run_all.js tools/VibeManager (제한 600초, 2026-12-02 15:27:09~15:29:00, rc 0). 출력 'ALL OK 파일 156/156 PASS 3615 FAIL 0 재실행 0 동시 4 110.7s'. 분모 test 폴더 t_*.js 158, 분자 실행 156. run_all.js 13행 SKIP 2개(t_orch_agent_real.js, t_orch_agent_diag.js, 실제 Claude 호출 시험)를 더하면 158로 폴더 수와 같고 이유 없이 빠진 파일 0. 실행 파일 수가 폴더 수와 같아야 한다고 글자 그대로 보면 156≠158이므로 fail로 볼 수 있음"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p1/gate1_run_all.txt"
+    ],
+    "verify_result": "반영 전: gate1_run_all.txt 없음, t_*.js 158개, 비교 기준 P0_REPORT.md:57(12:50:55) 154/154 PASS 3564 FAIL 0 → 반영 뒤(2026-12-02 15:29:00): 156/156 실행 + 설계상 제외 2 = 158, PASS 3615, FAIL 0, 소요 110.8초, 종료코드 0",
+    "note": "plan_state status 남은 항목 0개를 확인한 뒤 실행함. 결과 파일 머리에 분모, 분자, 제외 사유, 소요, 시각을 적고 원본 출력 전체를 붙임. 걸린 시간 약 3분, 가장 긴 단계는 run_all 110.8초"
+  },
+  "snap": "prop_20261202133649_SELF"
+}

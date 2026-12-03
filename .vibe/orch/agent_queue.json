@@ -1,1 +1,68 @@
-[]
+[
+  {
+    "id": "20261203_080443_R12_ALL_2",
+    "manual": false,
+    "extra": ""
+  },
+  {
+    "id": "20261203_091312_R12_ALL",
+    "manual": false,
+    "extra": ""
+  },
+  {
+    "id": "20261203_091312_R12_ALL_2",
+    "manual": false,
+    "extra": ""
+  },
+  {
+    "id": "20261203_093711_R6_ALL",
+    "manual": false,
+    "extra": ""
+  },
+  {
+    "id": "20261203_093715_R18_ALL",
+    "manual": false,
+    "extra": ""
+  },
+  {
+    "id": "20261203_094256_R18_ALL",
+    "manual": false,
+    "extra": ""
+  },
+  {
+    "id": "20261203_094424_R5_SCP0005",
+    "manual": false,
+    "extra": ""
+  },
+  {
+    "id": "20261203_094424_R5_ALL",
+    "manual": false,
+    "extra": ""
+  },
+  {
+    "id": "20261203_094457_R5_SCP0005",
+    "manual": false,
+    "extra": ""
+  },
+  {
+    "id": "20261203_094457_R5_SCP0028",
+    "manual": false,
+    "extra": ""
+  },
+  {
+    "id": "20261203_094457_R5_SCP0005_2",
+    "manual": false,
+    "extra": ""
+  },
+  {
+    "id": "20261203_094748_R18_ALL",
+    "manual": false,
+    "extra": ""
+  },
+  {
+    "id": "prop_wave",
+    "manual": false,
+    "extra": "",
+    "running": true
+  }
+]

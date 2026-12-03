@@ -1,0 +1,23 @@
+{
+ "proposal": {
+  "id": "20261203022351_SELF",
+  "title": "AsisLive 도구 폴더 경로를 vibe_ctx.tools_root 로 나눔",
+  "evidence": "Doc/vm_multi_project/p4/root_usage.csv 의 core 분류: asis_live_run.py 17,18,289,342 / asis_live_save.py 30 / asis_live_datafind.py 25 / asis_live_rule_map.py 36 / asis_live_save_draft.py 25 / asis_live_scen_unreached.py 23 / asis_live_screen.py 257,342 / asis_live_sheet_nav.py 18 / asis_live_scen_cmp.py, asis_live_scen_spec.py P() core 1건씩",
+  "targets": [
+   "tools/AsisLive/*.py"
+  ],
+  "before_after": "os.path.join(ROOT, 'tools', ...) 또는 P('tools', ...) → os.path.join(vibe_ctx.tools_root(), ...)",
+  "verify": "Doc/vm_multi_project/p4/_b3/selftest.py, NSCM 값 차이 0",
+  "sig": "asislive 도구 폴더 경로를 vibe_ctx.tools_root 로 나눔",
+  "check": "FU",
+  "selfKey": "FU|20261202234727_SELF_2"
+ },
+ "result": null,
+ "gate": null,
+ "history": [
+  "05:09:01 VMO: 반영 실패(준비 확인): 대상 파일 없음: tools/AsisLive/*.py. Claude 호출 없음 · 대상 재진단(반영 실패 진단)으로 넘김"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261203022351_SELF"
+}

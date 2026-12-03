@@ -1,0 +1,36 @@
+{
+  "file": "tools/VibeManager/user_checks.json",
+  "layer": "PROJECT",
+  "rows": [
+    {
+      "key": "U41",
+      "ord": 410,
+      "text": "{\n   \"id\": \"U41\",\n   \"at\": \"2026-12-02 13:17\",\n   \"quote\": \"VMO 의 BATCHJOB 이 대기에만 있고 미수행 상태인데, 어느 시점에 실행이 되나요?\",\n   \"symptom\": \"VMO BATCH JOB 요청 13건(P1~P13)이 대기에만 있고 실행되지 않음. 앞 요청(B20261202_103955) 마무리 때 GATE_PASS 가 만들어지지 않아 다음 요청의 선행 조건이 막힘\",\n   \"detector\": \"batchGateBlocked\",\n   \"params\": {},\n   \"status\": \"pending-detector\",\n   \"why\": \"사용자가 BATCH JOB 이 대기에서 움직이지 않는 현상을 보고 묻는 글임. CHANGELOG 13:07 기록에 p0 밖 변경 3건으로 'GATE_PASS NOT written', P1~P13 대기 13건이 있음. batchRunShown 은 표시 여부, vmoCadence 는 사건, 개선안 공백 감지라 선행 파일 막힘을 잡지 못함. 목적 키 2종(checklistTime, reloadResume)과 목적이 다름\"\n  }"
+    },
+    {
+      "key": "U42",
+      "ord": 420,
+      "text": "{\n   \"id\": \"U42\",\n   \"at\": \"2026-12-02 14:04\",\n   \"quote\": \"VMW 에서 실행시킨 SSP0046 에 대한 CHECKLIST  작업에 대해서 실패했습니다. 원인 확인해주세요.\",\n   \"symptom\": \"VMW 에서 SSP0046 'CheckList 전체기능 재점검' 실행이 원장(Doc/verify/SSP0046/verify_ledger.csv) 없이 시작돼 측정 213초 뒤 exit 7 로 실패함(J20261202_135855, 12-02 14:02:29)\",\n   \"detector\": \"prereqMissingRun\",\n   \"params\": {},\n   \"status\": \"pending-detector\",\n   \"why\": \"events.jsonl 14710~14726행: 측정 212,975ms 뒤 '[ERROR] 원장 없음 ... 🔎 CheckList 먼저 실행' 으로 실패함. VMO 가 R1 사건(20261202_140229_R1_SSP0046)을 열고 14:02:36 원인 확인 세션을 띄웠으나, 실행 전 선행 확인 누락을 판정하는 감지기는 목록에 없음. R101 에 같은 규칙이 있음\"\n  }"
+    },
+    {
+      "key": "U43",
+      "ord": 430,
+      "text": "{\n   \"id\": \"U43\",\n   \"at\": \"2026-12-02 15:21\",\n   \"quote\": \"VMO의 BATCH JOB 이 다음 스텝으로 진행이 되지 않고 있습니다.\\n그리고 VMO 상단에 사용자판단이 글자가 보이지 않도록 작은 BOX 로 보입니다. 원인확인 및 보완해주세요\",\n   \"symptom\": \"VMO BATCH JOB 이 다음 항목으로 넘어가지 않고 상단 사용자판단 상자가 작아 글자가 보이지 않음\",\n   \"detector\": \"batchJobStall\",\n   \"params\": {},\n   \"status\": \"pending-detector\",\n   \"why\": \"멈춤과 표시 잘림을 같이 지적함. BATCH JOB 진행 멈춤을 판정하는 기존 감지기가 없음. batchRunShown 은 보이는지만 보고 vmoCadence 는 사건, 개선안 공백만 봄. 상자 크기는 R2 와 같은 규칙임\"\n  }"
+    },
+    {
+      "key": "U44",
+      "ord": 440,
+      "text": "{\n   \"id\": \"U44\",\n   \"at\": \"2026-12-02 15:40\",\n   \"quote\": \"리로드 후 BATCH JOB 진행 상황 확인해주세요. 다음 작업이 진행이 되지 않네요.\",\n   \"symptom\": \"리로드 뒤 BATCH JOB 다음 항목이 진행되지 않음\",\n   \"detector\": \"batchJobStall\",\n   \"params\": {},\n   \"status\": \"pending-detector\",\n   \"why\": \"5번과 같은 현상임. 8번에서 원인은 자가진단이 실행 차례를 먼저 잡은 것으로 고침. reloadResume 목적 키는 VMW 작업 재개 대상이라 쓰지 않음\"\n  }"
+    },
+    {
+      "key": "U45",
+      "ord": 450,
+      "text": "{\n   \"id\": \"U45\",\n   \"at\": \"2026-12-02 15:55\",\n   \"quote\": \"리로드를 했습니다. 제 생각에 3건이 바로 실행될 것으로 예상했는데, 실행이 되지 않고 있습니다. 사유가 무엇일까요?\",\n   \"symptom\": \"리로드 뒤 병렬 3건이 바로 실행될 줄 알았는데 시작되지 않음\",\n   \"detector\": \"batchParallelUnderrun\",\n   \"params\": {},\n   \"status\": \"pending-detector\",\n   \"why\": \"12번에서 실행 순서를 바꾼 것을 보면 원인은 자가진단 차례임. 병렬 부족을 판정하는 감지기가 없음\"\n  }"
+    },
+    {
+      "key": "U46",
+      "ord": 460,
+      "text": "{\n   \"id\": \"U46\",\n   \"at\": \"2026-12-02 16:55\",\n   \"quote\": \"VMO 의 BATCH JOB 진행현황 확인해주세요. P1 의 STEP 별 JOB 완료되었는데 다음  STEP 으로 넘어가지 않습니다.\",\n   \"symptom\": \"VMO BATCH JOB P1 의 STEP 안 JOB 이 모두 끝났는데 다음 STEP 으로 넘어가지 않음\",\n   \"detector\": \"batchStepStall\",\n   \"params\": {},\n   \"status\": \"pending-detector\",\n   \"why\": \"VMO 가 다음 STEP 을 띄우지 않은 동작을 지적함. U37 batchRunShown 은 표시만 보고, vmoCadence 는 사건과 개선안 진단 공백을 보므로 STEP 정체는 잡지 못함\"\n  }"
+    }
+  ]
+}

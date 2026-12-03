@@ -1,0 +1,66 @@
+{
+ "proposal": {
+  "id": "20261203041313_SELF",
+  "title": "changed_outside.md 83줄 Doc/recon '쓴 작업 미확인' 정정",
+  "evidence": "개선안 20261202234731_SELF_2 note '03:24 확인 중 node tools/Recon/recon.js --help 가 본 실행으로 돌아 Doc/recon 5파일이 다시 만들어짐'",
+  "targets": [
+   "Doc/vm_multi_project/p4/changed_outside.md"
+  ],
+  "before_after": "전: 83줄 'Doc/recon 5개를 쓴 작업은 미확인'. 후: '03:24 개선안 20261202234731_SELF_2 확인 중 recon.js --help 실행이 씀'",
+  "verify": "changed_outside.md 83줄 읽기, doc_style.py 위반 0",
+  "sig": "changed_outside.md n줄 doc/recon 쓴 작업 미확인 정정",
+  "check": "FU",
+  "selfKey": "FU|20261203040814_SELF"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": false,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "fail",
+    "note": "changed_outside.md 83줄 읽기(sed -n 83p) 결과: '- Doc/recon 5개는 03:24 개선안 20261202234731_SELF_2 확인 중 recon.js --help 실행이 씀. 대상 개선안 24개 changed_files 에 없음'으로 일치. python -u tools/Docs/doc_style.py Doc/vm_multi_project/p4/changed_outside.md 결과: 반영 전(07:52:12) '문장 60 | 위반 1 | 수식어 1', 반영 뒤(07:52:28) '문장 60 | 위반 1 | 수식어 1'. 남은 위반은 32줄 '18개 모두 묶음6 최…'로 반영 전부터 있었고 개선안 범위(83줄) 밖임. 83줄 신규 위반 0건. 기대값 위반 0 과 다름"
+   }
+  ],
+  "changed_files": [
+   "Doc/vm_multi_project/p4/changed_outside.md"
+  ],
+  "verify_result": "2026-12-03 doc_style.py 위반 1 → 1(32줄 '모두' 기존 위반, 83줄 신규 0) / 83줄 정정 문장 확인 07:52:28",
+  "note": "before_after 범위인 83줄만 고침. 32줄 기존 위반은 범위 밖이라 고치지 않고 followups 에 적음",
+  "followups": [
+   {
+    "title": "changed_outside.md 32줄 수식어 '모두' 삭제",
+    "evidence": "doc_style.py 출력 '수식어 · 1건 · …. 18개 모두 묶음6 최…'(2026-12-03 07:52:28)",
+    "targets": [
+     "Doc/vm_multi_project/p4/changed_outside.md"
+    ],
+    "before_after": "전: 32줄 '18개 모두 묶음6 최상위 도구'. 후: '18개는 묶음6 최상위 도구'",
+    "verify": "python -u tools/Docs/doc_style.py Doc/vm_multi_project/p4/changed_outside.md. 지금 위반 1, 반영 뒤 기대 위반 0",
+    "rollback": ".bak 으로 복원",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "07:50:22 VMO 자동(게이트 통과 조건): 승인",
+  "07:51:46 VMO: 반영 전 게이트: 구문 검사 67개 파일 통과, 시험 174/174개 파일 통과(PASS 4148, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:48:29), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self0750",
+  "07:51:51 VMO: 반영 시작",
+  "07:52:43 VMO: 반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "07:52:43 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 2026-12-03 doc_style.py 위반 1 → 1(32줄 '모두' 기존 위반, 83줄 신규 0) / 83줄 정정 문장 확인 07:52:28 · AI 편집만 되돌림(대상 파일 1개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261203041313_SELF",
+ "heldFollowups": [
+  {
+   "title": "changed_outside.md 32줄 수식어 '모두' 삭제",
+   "evidence": "doc_style.py 출력 '수식어 · 1건 · …. 18개 모두 묶음6 최…'(2026-12-03 07:52:28)",
+   "targets": [
+    "Doc/vm_multi_project/p4/changed_outside.md"
+   ]
+  }
+ ],
+ "followups": []
+}

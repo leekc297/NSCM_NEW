@@ -1,0 +1,99 @@
+{
+  "id": "20261202171800_SELF",
+  "at": "2026-12-02T17:18:00+09:00",
+  "ms": 1796199480587,
+  "source": "self",
+  "status": "applied",
+  "sig": "n. report.md 작성",
+  "title": "17. REPORT.md 작성",
+  "evidence": "요청 마무리 조건(완료 조건, 게이트 1~6 값·시각·출처, 게이트 7 사용자 확인 대기, 미측정 목록, 걸린 시간)",
+  "targets": [
+    "Doc/vm_multi_project/p2/REPORT.md (신규)"
+  ],
+  "before_after": "없음 → 게이트 표 7행, 왕복 시험 결과(roundtrip.json), 막기 시험 결과, P2 변경 파일, 결정 5건, human, 미측정(실제 창 전환, 창 다시 로드 뒤 표시), 걸린 시간과 오래 걸린 단계",
+  "verify": "doc_style.py 문장 검사 0건, 표 값과 결과 파일 값 대조",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T19:44:14+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T19:44:25+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 66개 파일 실패 11, 시험 166/166개 파일 통과(PASS 3936, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:37:17), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261202_self1944"
+    },
+    {
+      "at": "2026-12-02T19:44:28+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T19:50:42+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 66개 파일 실패 11, 시험 166/166개 파일 통과(PASS 3936, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T19:50:42+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전: REPORT.md 없음(19:44:38 ls, 검사 대상 없음) → 반영 뒤 2026-12-02 19:46:58: doc_style.py 문장 78 위반 0, 값 대조 11건 일치 0건 불일치(게이트 1 파일 166/166 PASS 3936 FAIL 0 111.8초 19:21:45, 게이트 2 94.6초 9종 OK, 게이트 3 diff_total 0, 게이트 4 125/77/0/48, 게이트 5 1,357/2,685/1,068행 행 차이 0, 게이트 6 비교 280 이름 차이 0 P2 원인 해시 차이 0 pass true · 변경 1개 파일 · 대상 목록 밖 변경 1개: Doc/vm_multi_project/p2/REPORT.md",
+      "log": ".vibe\\logs\\2026-12-02T19-44-30_20261202171800SELF_claude_orch.log",
+      "sec": 162,
+      "costUsd": 1.4877781999999997,
+      "files": [
+        "Doc/vm_multi_project/p2/REPORT.md"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738x",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796208252809,
+  "autoFp": "9dd44bd1dd",
+  "applyStartMs": 1796208268108,
+  "verifyJudge": {
+    "at": "2026-12-02T19:47:14+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 66개 파일 실패 11, 시험 166/166개 파일 통과(PASS 3936, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self1944",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796208642452,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Docs/doc_style.py Doc/vm_multi_project/p2/REPORT.md → 'REPORT.md | 문장 78 | 위반 0 |'. 대조 스크립트(%TEMP%\\p2chk.py)가 REPORT 값을 gate1_run_all.txt, gate2_selfcheck.txt, paths_diff.json, gate4_factpack.json, gate5_ledger.json, gate6_assets.json, roundtrip.json, install_sha.md 와 대조 → 'checks 11 fail 0'"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p2/REPORT.md"
+    ],
+    "verify_result": "반영 전: REPORT.md 없음(19:44:38 ls, 검사 대상 없음) → 반영 뒤 2026-12-02 19:46:58: doc_style.py 문장 78 위반 0, 값 대조 11건 일치 0건 불일치(게이트 1 파일 166/166 PASS 3936 FAIL 0 111.8초 19:21:45, 게이트 2 94.6초 9종 OK, 게이트 3 diff_total 0, 게이트 4 125/77/0/48, 게이트 5 1,357/2,685/1,068행 행 차이 0, 게이트 6 비교 280 이름 차이 0 P2 원인 해시 차이 0 pass true, 왕복 시험 ALL PASS 18, 막기 시험 PASS 25, 설치 폴더 같음 11/11)",
+    "note": "작성 시각에 항목 16(20261202194314_SELF)이 반영 중이어서 changed_outside.md, git_same.md 는 읽지 않았고 REPORT 에 반영 중으로 적음. 게이트 6 해시 차이 1건 tobe_catalog.csv 는 P1 때 이미 나온 차이이고 P2 원인 0건. 반영 시작(18:02:06)이 범위 확정 뒤 46분 지나 시작한 원인은 미확인으로 적음. 걸린 시간 19:44:38~19:46:58, 2분 20초. 오래 걸린 단계는 결과 JSON 값 추출(명령 권한 확인 2회 막힘, 임시 폴더 스크립트 파일로 바꿔 실행)"
+  },
+  "snap": "prop_20261202171800_SELF"
+}

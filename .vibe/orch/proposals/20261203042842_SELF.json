@@ -1,0 +1,29 @@
+{
+  "id": "20261203042842_SELF",
+  "at": "2026-12-03T04:28:42+09:00",
+  "ms": 1796239722092,
+  "source": "self",
+  "status": "pending",
+  "sig": "화면id 자리에 옵션이 오면 쓰기 전에 끝내기 all_cols_check asis_live_rows bg_style_check",
+  "title": "화면ID 자리에 옵션이 오면 쓰기 전에 끝내기(all_cols_check, asis_live_rows, bg_style_check)",
+  "evidence": "T6 입력 키 all_cols_check.py, asis_live_rows.py, bg_style_check.py. all_cols_check.py:240-241 sys.argv[1].upper() 를 그대로 main 에 넘김 → '-h' 는 화면ID '-H' → :152 connect('tobe', write=True) → :229 DELETE SCM_MST_TITLESET_USER + COMMIT → :231 파일 열기 실패. asis_live_rows.py:150-152 '--help' → mid '--HELP' → :152 os.makedirs(Doc/verify/--HELP/asis_live) → :160 save(3) → :156 live_rows.csv 씀. bg_style_check.py:85-87 '--help' → main('--help') → :77 makedirs → :78 bg_style.csv 씀. 호출자 run_verify.py:2215, :2224, :2227 은 <ID> 1개만 넘김. asis_live_rows.py:121 자체 시험은 'ZZSELFTEST' 만 넘김.",
+  "targets": [
+    "tools/Harness/verify/all_cols_check.py",
+    "tools/Harness/verify/asis_live_rows.py",
+    "tools/Harness/verify/bg_style_check.py"
+  ],
+  "before_after": "전: '--help', '-h', '--bogus' 가 화면ID 로 쓰여 DB DELETE+COMMIT(all_cols_check) 하거나 Doc/verify/--HELP 같은 폴더, 파일을 만듦. 후: __main__ 시작에서 허용 목록(all_cols_check, bg_style_check 는 '--selftest', asis_live_rows 는 '--selftest') 밖의 '-' 인자를 거름. '--help', '-h' 는 __doc__ 출력 뒤 0, 그 밖은 사용법 출력 뒤 2(asis_live_rows 머리 글의 '2 인자 오류'와 같음). 화면ID 인자가 없을 때도 쓰기 전에 끝남.",
+  "verify": "1) 임시 폴더 사본에서 세 도구에 '--help', '-h', '--bogus', 'ZZTEST' 를 넣고 새 파일 0 확인(Doc/verify 아래 --HELP, -H, --BOGUS 폴더 없음). all_cols_check 는 dbconn.connect 를 가짜 접속으로 바꾼 사본에서 '--help', '-h', '--bogus' 일 때 connect 호출 0 확인. 2) '--selftest' 그대로 PASS, python -m py_compile 3개 통과. 3) python tools/Harness/verify/toolhealth_scan.py --selftest ALL PASS, 실행 결과에서 T6 묶음 3개 없어짐. 4) python tools/Harness/verify/engine_selfcheck.py PASS.",
+  "rollback": "세 파일의 .bak_<날짜>_argguard 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "S16",
+  "selfKey": "T6|tools/Harness/verify/all_cols_check.py|argv",
+  "kind": "fix",
+  "waitNote": ""
+}

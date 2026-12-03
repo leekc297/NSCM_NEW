@@ -3,8 +3,10 @@
 // check-pkg — PKG 이식 게이트: Doc/gen/<ID>/<ID>_PKG.sql (또는 --file) 에 T-SQL 잔재·미이식 TODO·ASIS 원문 블록이 남아 있으면 BLOCK
 //   node check-pkg.js <ID> | --file x.sql   [--json]      exit 0/1(WARN)/2(BLOCK)
 const fs = require('fs'); const path = require('path');
+// 2026-12-03 VMO 20261202234729_SELF: harness.json 기본 경로 = vibe-ctx.harnessFile()(NSCM = 종전 tools/Harness/harness.json). 해석 실패 = 종전 경로
+const HARNESS_JSON = (() => { try { return require(path.join(__dirname, '..', 'VibeManager', 'vibe-ctx')).harnessFile(); } catch (_) { return path.join(__dirname, 'harness.json'); } })();
 const a = process.argv.slice(2); const opt = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
-const cfg = JSON.parse(fs.readFileSync(opt('--config', path.join(__dirname, 'harness.json')), 'utf8').replace(/^﻿/, ''));
+const cfg = JSON.parse(fs.readFileSync(opt('--config', HARNESS_JSON), 'utf8').replace(/^﻿/, ''));
 const ID = (a.find(x => !x.startsWith('--') && !['--file', '--config'].includes(a[a.indexOf(x) - 1])) || '').toUpperCase();
 const file = opt('--file') || path.join(cfg.genOutDir, ID, `${ID}_PKG.sql`);
 if (!fs.existsSync(file)) { console.error('파일 없음: ' + file); process.exit(2); }

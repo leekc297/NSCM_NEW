@@ -8,9 +8,9 @@
 //   ④ 확인: 화면 파일을 FE 개발 서버에 다시 변환 요청해 오류 0
 //   ⑤ 다시 기동: 그 화면 실행을 멈추고 같은 업무 작업에서 다시 실행(job-runner.requeueScreen · 같은 작업에서 2번까지)
 //   ⑥ 사건 해결 처리 · 알림. ②의 분류가 아니거나 ③④가 실패하면 에이전트(Claude) 조치로 넘김
-const path = require('path'); const cp = require('child_process');
+const path = require('path'); const cp = require('./proc-registry').cp('orch-heal');
 let errlog = { note() { return null; } }; try { errlog = require('./orch-errlog'); } catch { /* 오류 기록 모듈 없음 */ }
-let getPaths = null; let started = false; let notifier = null; const busy = new Set(); const feed = [];
+let getPaths = null; let started = false; let notifier = null; let unsub = null; const busy = new Set(); const feed = [];
 const P = () => getPaths();
 const LG = () => { try { const l = require('./orch-ledger'); if (!l.ready()) l.init({ paths: () => P() }); return l; } catch (e) { return { note() { return ''; }, observing() { return false; }, tick() { return {}; }, stats() { return { byRule: {}, falses: [], observe: {}, total: 0, overdue: 0 }; } }; } }; // 2026-11-20 개입 장부(orch-ledger.js)
 const RESOLVE = /Failed to resolve import "@shared\/([A-Za-z0-9_-]+)"/;
@@ -94,12 +94,14 @@ async function handle(inc, deps) {
 function init(o) {
   if (started) return; started = true; getPaths = o.paths; notifier = o.notify || null;
   const watch = o.watch || require('./orch-watch');
-  watch.on((inc, isNew) => {
+  // 2026-12-02 다시 init 때 사건 구독 중복 막기: on 이 돌려주는 해제 함수를 저장하고 dispose 에서 해제
+  if (typeof unsub === 'function') { try { unsub(); } catch (e) { errlog.note('orch-heal', 'unsub', e); } }
+  unsub = watch.on((inc, isNew) => {
     if (!isNew || !claims(inc)) return;
     if (LG().observing(inc.rule)) { try { watch.update(inc.id, {}, { by: 'VMO', what: `${inc.rule} 관찰 모드: 자가 복구하지 않음(오판 확정 뒤 개선안 반영 완료 때까지 · Health S14)` }); } catch (e) { errlog.note('orch-heal', 'observe', e); } return; }
     handle(inc, o).catch(e => errlog.note('orch-heal', 'on', e));
   });
 }
-function dispose() { started = false; }
+function dispose() { started = false; if (typeof unsub === 'function') { try { unsub(); } catch (e) { errlog.note('orch-heal', 'unsub', e); } } unsub = null; }
 function feedList() { return feed.slice(); }
 module.exports = { init, dispose, claims, handle, handleStop, feedList, RESOLVE };

@@ -1,0 +1,18 @@
+{
+ "schema": "vibe-result/1",
+ "ts": "2026-12-02T14:02:29+09:00",
+ "producer": "run_verify",
+ "id": "SSP0046",
+ "skip_e2e": false,
+ "started": "2026-12-02 13:58:56",
+ "state": "failed",
+ "verdict": null,
+ "why": "exit 7 — 멈춘 단계: 판정(judge)",
+ "evidence": [
+  {
+   "kind": "exec",
+   "ref": "tools/Harness/verify/run_verify.py"
+  }
+ ],
+ "issues": []
+}

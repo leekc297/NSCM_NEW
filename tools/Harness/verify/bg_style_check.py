@@ -13,7 +13,9 @@
 import csv, glob, os, re, sys
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 COLS = ['method', 'api', 'color', 'guard', 'tobe_hits', 'result', 'why']
 API_RE = re.compile(r'\.(SetBGColor2?|SetFontColor|SetForeColor|SetCellColor|SetBackColor)$')  # 2026-11-18 SCP0111 SetBGColor2(cs:757·782) 누락 → '색 규칙 없음' NA 오판
 TOBE_RE = re.compile(r"formatItem|backgroundColor|setProperty\('background|setProperty\('color|paintNegativeText|cell\.style\.(background|color)|classList\.(add|toggle)\([^)]*(color|bg|invalid|valid|lock|current)", re.I)

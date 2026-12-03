@@ -6,27 +6,34 @@
 'use strict';
 const fs = require('fs'); const path = require('path'); const cp = require('child_process');
 
-const partFile = (logF, n) => logF.replace(/\.log$/i, '') + `_part${n}.log`;
+// 2026-12-02 사용자 지시 '로그 날짜별로 나누고 오래된 건 지우기': 날짜가 바뀌면 크기와 상관없이 나눔. part 이름 = <로그>_partN_<그 내용의 날짜 yyyymmdd>.log(옛 이름 <로그>_partN.log 도 읽음).
+//   지움 = 남길 개수(keep) 초과 또는 보관 일수(환경 변수 LOGPIPE_KEEP_DAYS, 기본 7, 0 = 일수 기준 끔) 지난 part
+const ymd = ms => { const d = new Date(ms); return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`; };
+const partFile = (logF, n, day) => logF.replace(/\.log$/i, '') + `_part${n}${day ? `_${day}` : ''}.log`;
 function partsOf(logF) {
   const dir = path.dirname(logF), base = path.basename(logF).replace(/\.log$/i, '').toLowerCase();
   let names = []; try { names = fs.readdirSync(dir); } catch { names = []; }
-  return names.map(n => { const l = n.toLowerCase(); if (!l.startsWith(base + '_part') || !l.endsWith('.log')) return null; const k = Number(l.slice(base.length + 5, -4)); return Number.isInteger(k) && k > 0 ? { n: k, f: path.join(dir, n) } : null; }).filter(Boolean).sort((a, b) => a.n - b.n);
+  return names.map(n => { const l = n.toLowerCase(); if (!l.startsWith(base + '_part') || !l.endsWith('.log')) return null; const m = /^(\d+)(?:_(\d{8}))?$/.exec(l.slice(base.length + 5, -4)); const k = m ? Number(m[1]) : NaN; return Number.isInteger(k) && k > 0 ? { n: k, f: path.join(dir, n), day: m[2] || '' } : null; }).filter(Boolean).sort((a, b) => a.n - b.n);
 }
 
-/** 상한마다 파일을 바꾸는 쓰기 도구. write(buf) 는 동기 쓰기(순서 유지) */
-function rotatingWriter(logF, maxBytes, keep, onRotate) {
-  let fd = fs.openSync(logF, 'a'); let size = 0; try { size = fs.fstatSync(fd).size; } catch { size = 0; }
+/** 상한, 날짜마다 파일을 바꾸는 쓰기 도구. write(buf) 는 동기 쓰기(순서 유지). opt = { keepDays, now() } */
+function rotatingWriter(logF, maxBytes, keep, onRotate, opt) {
+  opt = opt || {}; const now = typeof opt.now === 'function' ? opt.now : Date.now;
+  const kd = Number(opt.keepDays != null ? opt.keepDays : (process.env.LOGPIPE_KEEP_DAYS != null && process.env.LOGPIPE_KEEP_DAYS !== '' ? process.env.LOGPIPE_KEEP_DAYS : 7)); const keepDays = Number.isFinite(kd) && kd > 0 ? kd : 0;
+  let fd = fs.openSync(logF, 'a'); let size = 0, day = ymd(now()); try { const st = fs.fstatSync(fd); size = st.size; if (size > 0) day = ymd(st.mtimeMs); } catch { size = 0; }
   let partN = partsOf(logF).reduce((a, x) => Math.max(a, x.n), 0);
+  const old = x => { if (!keepDays) return false; let t = 0; if (x.day) { const y = +x.day.slice(0, 4), mo = +x.day.slice(4, 6) - 1, d = +x.day.slice(6, 8); t = new Date(y, mo, d + 1).getTime(); } else { try { t = fs.statSync(x.f).mtimeMs; } catch { return false; } } return now() - t > keepDays * 86400000; };
   const rotate = () => {
     try { fs.closeSync(fd); } catch { /* 이미 닫힘 */ }
-    partN += 1; const pf = partFile(logF, partN);
+    partN += 1; const pf = partFile(logF, partN, day);
     try { fs.renameSync(logF, pf); } catch (e) { fd = fs.openSync(logF, 'a'); return; } // 이름 바꾸기 실패 = 같은 파일에 계속 씀
-    fd = fs.openSync(logF, 'a'); const bytes = size; size = 0;
+    fd = fs.openSync(logF, 'a'); const bytes = size; size = 0; day = ymd(now());
     const removed = []; const ps = partsOf(logF); while (ps.length > keep) { const x = ps.shift(); try { fs.unlinkSync(x.f); removed.push(x.f); } catch { /* 다음 교체 때 다시 */ } }
+    for (const x of ps) if (old(x)) { try { fs.unlinkSync(x.f); removed.push(x.f); } catch { /* 다음 교체 때 다시 */ } }
     if (onRotate) try { onRotate({ part: pf, bytes, removed }); } catch { /* 알림 실패 무시 */ }
   };
   return {
-    write(buf) { if (!buf || !buf.length) return; if (maxBytes > 0 && size >= maxBytes) rotate(); let off = 0; while (off < buf.length) off += fs.writeSync(fd, buf, off, buf.length - off); size += buf.length; },
+    write(buf) { if (!buf || !buf.length) return; if (size > 0 && ((maxBytes > 0 && size >= maxBytes) || ymd(now()) !== day)) rotate(); else if (size === 0) day = ymd(now()); let off = 0; while (off < buf.length) off += fs.writeSync(fd, buf, off, buf.length - off); size += buf.length; },
     close() { try { fs.closeSync(fd); } catch { /* 이미 닫힘 */ } },
     get partN() { return partN; },
   };
@@ -47,4 +54,4 @@ function main(argv) {
 }
 
 if (require.main === module) main(process.argv.slice(2));
-module.exports = { rotatingWriter, partsOf, partFile, main };
+module.exports = { rotatingWriter, partsOf, partFile, ymd, main };

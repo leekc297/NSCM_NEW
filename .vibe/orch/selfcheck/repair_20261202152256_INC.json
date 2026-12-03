@@ -1,0 +1,22 @@
+{
+ "proposal": {
+  "id": "20261202152256_INC",
+  "title": "CheckList 중 SSP0046 조회 SP 가 다른 세션에 막혀 5분 넘게 대기",
+  "evidence": ".vibe/orch/events.jsonl 14836~14839 db.warn: SCMP_APP PKG_SSP0046.P_SSP0046_GET_SHIPMENT_REQUEST sec_run 326~340, wait_event 'undo segment extension', blocking_session 352",
+  "targets": [
+   "사내 DB 세션 352 정체 확인(조회만)",
+   "PKG_SSP0046"
+  ],
+  "before_after": "전: 막은 세션 352 의 정체와 조회 SP 가 undo 를 쓰는 이유 미확인 → 후: 세션 352 프로그램, SQL 확인 결과 기록",
+  "verify": "V$SESSION sid 352, V$TRANSACTION 조회(읽기만)",
+  "sig": "checklist 중 sspn 조회 sp 가 다른 세션에 막혀 n분 넘게 대기"
+ },
+ "result": null,
+ "gate": null,
+ "history": [
+  "05:10:00 VMO: 반영 실패(준비 확인): 대상 파일 없음: PKG_SSP0046. Claude 호출 없음 · 대상 재진단(반영 실패 진단)으로 넘김"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261202152256_INC"
+}

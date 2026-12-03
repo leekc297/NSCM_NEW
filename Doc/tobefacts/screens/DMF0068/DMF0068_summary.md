@@ -11,7 +11,7 @@
 | features/demand/src/pages/demand-manager/components/DemandManagerForm.tsx | component | 117 |
 | features/demand/src/pages/demand-manager/components/DemandManagerGrid.tsx | component | 424 |
 | features/demand/src/pages/demand-manager/components/modals/index.ts | index | 2 |
-| features/demand/src/pages/demand-manager/components/modals/VersionPopupModal.tsx | component | 350 |
+| features/demand/src/pages/demand-manager/components/modals/VersionPopupModal.tsx | component | 351 |
 | features/demand/src/pages/demand-manager/components/modals/versionPopupModalStore.ts | store | 46 |
 | features/demand/src/pages/demand-manager/demand-manager.constants.ts | constants | 124 |
 | features/demand/src/pages/demand-manager/demand-manager.types.ts | types | 78 |
@@ -61,10 +61,10 @@
 | SearchArea | onSearch | <arrow> refetch | jsx | features/demand/src/pages/demand-manager/components/modals/VersionPopupModal.tsx | 248 |
 | PeriodField | onChange | <arrow> setSdt,setEdt | jsx | features/demand/src/pages/demand-manager/components/modals/VersionPopupModal.tsx | 268 |
 | CustomDropdown | onChange | <arrow> setVersionType,String | jsx | features/demand/src/pages/demand-manager/components/modals/VersionPopupModal.tsx | 281 |
-| InputField | onChange | <arrow> setDescription | jsx | features/demand/src/pages/demand-manager/components/modals/VersionPopupModal.tsx | 294 |
-| div | onDoubleClick | handleGridDoubleClick | jsx | features/demand/src/pages/demand-manager/components/modals/VersionPopupModal.tsx | 304 |
-| Button | onClick | modalClose | jsx | features/demand/src/pages/demand-manager/components/modals/VersionPopupModal.tsx | 335 |
-| Button | onClick | adoptCurrentSelection | jsx | features/demand/src/pages/demand-manager/components/modals/VersionPopupModal.tsx | 342 |
+| InputField | onChange | <arrow> setDescription | jsx | features/demand/src/pages/demand-manager/components/modals/VersionPopupModal.tsx | 295 |
+| div | onDoubleClick | handleGridDoubleClick | jsx | features/demand/src/pages/demand-manager/components/modals/VersionPopupModal.tsx | 305 |
+| Button | onClick | modalClose | jsx | features/demand/src/pages/demand-manager/components/modals/VersionPopupModal.tsx | 336 |
+| Button | onClick | adoptCurrentSelection | jsx | features/demand/src/pages/demand-manager/components/modals/VersionPopupModal.tsx | 343 |
 | DemandManagerForm | onSearch | handleSearch | jsx | features/demand/src/pages/demand-manager/DemandManager.tsx | 347 |
 | DemandManagerForm | onOpenVersionModal | <arrow> setOpenVersionModal | jsx | features/demand/src/pages/demand-manager/DemandManager.tsx | 348 |
 | DemandManagerForm | onChangeVersion | <arrow> setSearchCondition | jsx | features/demand/src/pages/demand-manager/DemandManager.tsx | 349 |

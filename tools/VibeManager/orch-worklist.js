@@ -41,7 +41,7 @@ const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').
 const writeJson = (f, v) => { try { fs.mkdirSync(path.dirname(f), { recursive: true }); require('./fs-retry').writeFileSyncRetry(f + '.t', JSON.stringify(v, null, 1), 'utf8'); try { require('./fs-retry').renameSyncRetry(f + '.t', f); } catch { fs.copyFileSync(f + '.t', f); try { fs.unlinkSync(f + '.t'); } catch { } } return true; } catch (e) { errlog.note('orch-worklist', 'writeJson', e); return false; } }; // 2026-11-26 개선안 20261126164445_VISION: 쓰기와 바꾸기 일시 실패 재시도(fs-retry.js)
 const nowLocal = ms => (orchEv ? orchEv.nowLocal(ms) : new Date(ms || Date.now()).toISOString());
 const mod = n => { if (opts.mods && n in opts.mods) return opts.mods[n]; try { return require(`./${n}`); } catch (e) { errlog.note('orch-worklist', `require ${n}`, e); return null; } };
-function cfg() { const h = readJson(path.join(P().root, 'tools', 'Harness', 'harness.json'), {}); return Object.assign({}, DEF, (h && h.orch) || {}); }
+function cfg() { const h = readJson(require('./vibe-ctx').harnessFileOf(P()), {}); return Object.assign({}, DEF, (h && h.orch) || {}); }
 const tms = s => { const v = Date.parse(String(s || '')); return Number.isFinite(v) ? v : 0; };
 const lastAt = arr => (arr || []).reduce((m, h) => Math.max(m, tms(h && h.at)), 0);
 

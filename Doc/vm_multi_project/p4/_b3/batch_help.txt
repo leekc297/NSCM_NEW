@@ -1,0 +1,19 @@
+usage: asis_live_batch.py [-h] [--only ONLY] [--prefix PREFIX] [--limit LIMIT]
+                          [--skip-done] [--find-timeout FIND_TIMEOUT]
+                          [--rows ROWS] [--no-find] [--scenario-tobe]
+                          [--fill FILL] [--only-file ONLY_FILE]
+
+options:
+  -h, --help            show this help message and exit
+  --only ONLY
+  --prefix PREFIX
+  --limit LIMIT
+  --skip-done           _summary.csv 에 status=OK 인 화면은 건너뜀
+  --find-timeout FIND_TIMEOUT
+  --rows ROWS
+  --no-find
+  --scenario-tobe       화면별 Doc/asislive/<ID>/scenario_tobe.json (TO-BE 검증
+                        조건)을 조회 전에 넣는다
+  --fill FILL           recent = 필수 조회조건을 가장 최근 값으로 채운 뒤 조회(2차)
+  --only-file ONLY_FILE
+                        대상 화면 ID 목록 파일(csv 의 id 열 또는 한 줄에 하나)

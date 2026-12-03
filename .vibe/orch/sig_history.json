@@ -153,5 +153,12 @@
       "screen": "SSP0005",
       "key": "SSP0005_1796123342037|15"
     }
+  ],
+  "S8.checklistRun | [ERROR] 원장 없음: <path> 🔎 CheckList 먼저 실행": [
+    {
+      "ms": 1796187749923,
+      "screen": "SSP0046",
+      "key": "SSP0046_1796187535792|1"
+    }
   ]
 }

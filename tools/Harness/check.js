@@ -5,10 +5,14 @@
 //   node check.js --file <저장된 파일 경로>            (PostToolUse — 파일에서 페이지 폴더를 찾는다)
 //   exit 0 = 통과, 1 = 경고만, 2 = 차단(BLOCK)
 const fs = require('fs'); const path = require('path');
+// 2026-12-03 VMO 20261202234729_SELF: harness.json 기본 경로 = vibe-ctx.harnessFile()(NSCM = 종전 tools/Harness/harness.json). 해석 실패 = 종전 경로
+const HARNESS_JSON = (() => { try { return require(path.join(__dirname, '..', 'VibeManager', 'vibe-ctx')).harnessFile(); } catch (_) { return path.join(__dirname, 'harness.json'); } })();
+// 2026-12-03 VMO 20261203024542_SELF: 프로젝트 자료 경로(Doc/…, cwd, page 상대 경로) = vibe-ctx.projectRoot()(NSCM = 종전 __dirname/../..). 해석 실패 = 종전 경로
+const PROJ_ROOT = (() => { try { const r = require(path.join(__dirname, '..', 'VibeManager', 'vibe-ctx')).projectRoot(); if (r) return path.resolve(r); } catch (_) {} return path.resolve(__dirname, '..', '..'); })();
 const { readCsv } = require('../TobeFacts/src/util');
 const VARIANT = require('./lib/variant');  // 2026-11-09 T172: variant 'only' 화면(SSP 등 180) = 현행
 const a = process.argv.slice(2); const opt = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
-const cfg = JSON.parse(fs.readFileSync(opt('--config', path.join(__dirname, 'harness.json')), 'utf8').replace(/^﻿/, ''));
+const cfg = JSON.parse(fs.readFileSync(opt('--config', HARNESS_JSON), 'utf8').replace(/^﻿/, ''));
 const R = cfg.rulesDir || path.join(__dirname, 'rules');
 const FINAL = a.includes('--final');
 let pageDir = opt('--page');
@@ -309,7 +313,7 @@ if (ID) {
         if (a) F(lv, 'LB1', `라벨 리터럴 '${lit}' 은 TO-BE 룰 ${a.req_id}(SCP·SSP ${a.asis_label}→${a.tobe_label}) 변경 대상 — '${a.tobe_label}' 로 바꾼다(의도된 예외면 줄 끝 LB-OK)`, `${rel(f)}:${i + 1}`);
       }
     });
-    const scP = path.join(__dirname, '..', '..', 'Doc', 'tobefacts', 'db', 'sheet_columns.csv');
+    const scP = path.join(PROJ_ROOT, 'Doc', 'tobefacts', 'db', 'sheet_columns.csv');
     if (fs.existsSync(scP)) {
       for (const r of csvRows(read(scP))) {
         if (String(r.program_id || '').toUpperCase() !== ID || (r.valid_yn || 'Y') !== 'Y') continue;
@@ -342,7 +346,7 @@ if (ID) {
 //    VC1 = 대조표(FE __asis-mapping__ + AS-IS 액션 전 문장) 행 중 FAIL·미구현·미검증(NOT_RUN·NOPATH·TODO·BLOCKED·REVIEW) > 0 또는 추적 미실행 · FE 대조표 없음 — 완료(--final) 차단, 평소 WARN (v2 2026-10-26: 검증 불필요 분류 없음)
 //    VC2 = 시노님·권한 누락(Doc/verify/<ID>/syn_check.csv — SCMP_APP 이 부르는 PKG·콤보 SQL 객체) — 완료 차단, 평소 WARN
 if (ID) {
-  const vdir = path.join(path.dirname(cfg.genOutDir || path.join(__dirname, '..', '..', 'Doc', 'gen')), 'verify', ID);
+  const vdir = path.join(path.dirname(cfg.genOutDir || path.join(PROJ_ROOT, 'Doc', 'gen')), 'verify', ID);
   const sumF = path.join(vdir, 'mapping_trace_summary.json'); const lv = FINAL ? 'BLOCK' : 'WARN';
   if (!fs.existsSync(sumF)) F(lv, 'VC1', `대조표 검증 추적 없음 — 🔎 화면 정합검증(python tools/Harness/verify/run_verify.py ${ID}) 또는 mapping_trace.py ${ID} 실행. 대조표 행마다 검증 결과가 있어야 완료`);
   else {
@@ -606,8 +610,8 @@ const DOD = []; const dod = (code, ok, what, how, level) => { DOD.push({ code, o
   if (FINAL && ID && !a.includes('--no-static')) {
     try {
       const cp2 = require('child_process'); const rv = path.join(__dirname, 'verify', 'run_verify.py');
-      const r = cp2.spawnSync('python', [rv, ID, '--static'], { encoding: 'utf8', timeout: 15 * 60 * 1000, cwd: path.resolve(__dirname, '..', '..') });
-      const sg = path.join(path.resolve(__dirname, '..', '..'), 'Doc', 'verify', ID, 'static_gate.json');
+      const r = cp2.spawnSync('python', [rv, ID, '--static'], { encoding: 'utf8', timeout: 15 * 60 * 1000, cwd: PROJ_ROOT });
+      const sg = path.join(PROJ_ROOT, 'Doc', 'verify', ID, 'static_gate.json');
       const j = fs.existsSync(sg) ? JSON.parse(fs.readFileSync(sg, 'utf8')) : null;
       const fresh = j && (Date.now() - fs.statSync(sg).mtimeMs) < 30 * 60 * 1000;
       if (!fresh) dod('S01', false, '정적 게이트(run_verify.py --static) 실행', `실행 결과 없음(rc=${r.status}) — ${String(r.stderr || r.stdout || '').trim().split(/\r?\n/).slice(-2).join(' | ').slice(0, 200)}`);
@@ -670,7 +674,7 @@ try { const rep = path.join(cfg.genOutDir, ID || path.basename(pageDir)); fs.mkd
 // 결과 봉투 Doc/gen/<ID>/CHECK.result.json (vibe-result/1, 2026-10-26) — CHECK.md 의 기계 판독본. BLOCK 0 = pass(--final 이 아니면 최종 판정 아님을 final 로 표시)
 try {
   const rep = path.join(cfg.genOutDir, ID || path.basename(pageDir)); const kindOf = c => /^T0/.test(c) ? 'build' : /^L0/.test(c) ? 'lint' : 'exec';
-  require('./lib/envelope').write(path.join(rep, 'CHECK.result.json'), { producer: 'check.js', id: ID || null, final: FINAL, page: path.relative(path.resolve(__dirname, '..', '..'), pageDir).split(path.sep).join('/'),
+  require('./lib/envelope').write(path.join(rep, 'CHECK.result.json'), { producer: 'check.js', id: ID || null, final: FINAL, page: path.relative(PROJ_ROOT, pageDir).split(path.sep).join('/'),
     state: 'completed', verdict: block.length ? 'fail' : 'pass', summary: { block: block.length, warn: warn.length },
     issues: block.map(f => ({ id: f.code, class: 'BLOCK', msg: f.msg, where: f.where, evidence: [{ kind: kindOf(f.code), ref: `check.js ${f.code}` }] })),
     evidence: [{ kind: 'exec', ref: `check.js${FINAL ? ' --final' : ''}` }] });

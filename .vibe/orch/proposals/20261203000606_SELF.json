@@ -1,0 +1,106 @@
+{
+  "id": "20261203000606_SELF",
+  "at": "2026-12-03T00:06:06+09:00",
+  "ms": 1796223966709,
+  "source": "self",
+  "status": "applied",
+  "sig": "절대 경로 고정 n파일 c projects nscm 을 pn 수정 범위에 넣을지 판단",
+  "title": "절대 경로 고정 25파일(c:\\Projects\\NSCM)을 P4 수정 범위에 넣을지 판단",
+  "evidence": "targets.csv kind '절대 경로 고정' 25행(그 밖 Analysis 18, AsisLocal 4, 검증 도구 1, AsisFacts 1, Recon 1). 플랜 P4 묶음 정의는 ROOT 상대 계산과 harness.json 만 다룸",
+  "targets": [
+    "Doc/VM_MULTI_PROJECT_PLAN_20261202.md"
+  ],
+  "before_after": "P4 범위에 절대 경로 고정 파일 없음 → 포함 여부와 묶음 결정 기록",
+  "verify": "플랜 P4 행에 25파일 처리 방침 1줄 있음",
+  "rollback": "플랜 해당 줄 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03T05:52:20+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T05:52:59+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4037, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 05:50:48), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261203_self0552"
+    },
+    {
+      "at": "2026-12-03T05:53:04+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T05:53:59+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 대상 파일에 개선안 변경이 이미 들어가 있어 수정하지 않음. git diff 기준 플랜 파일에 커밋 안 된 변경 126줄 추가, 5줄 삭제가 있어 앞선 반영에서 들어간 것으로 봄(누가 넣었는지는 미확인). 전체 시험 run_all.js 는 지시대로 실행 안 함). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-03T06:00:06+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4045, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T06:00:06+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 05:53:28 python -I targets.csv 집계와 플랜 P4 줄 검색. 반영 전: P4 행(496줄)에 25파일 방침 1줄 있음, 건수 일치 → 반영 뒤: 편집 없음, 같은 값 · 변경 4개 파일 · 대상 목록 밖 변경 1개: Doc/vm_multi_project/p4/_st_before.txt",
+      "log": ".vibe\\logs\\2026-12-03T05-53-04_20261203000606SELF_claude_orch.log",
+      "sec": 49,
+      "costUsd": 0.45818210000000004,
+      "files": [
+        "tools/VibeManager/package.json",
+        "Doc/vm_multi_project/p4/_b2/ts_syntax_nscm.js",
+        "Doc/vm_multi_project/p4/_rejudge.py",
+        "Doc/vm_multi_project/p4/_st_before.txt"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202234718_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796244726601,
+  "autoFp": "6afa965b4e",
+  "applyStartMs": 1796244784241,
+  "verifyJudge": {
+    "at": "2026-12-03T05:53:59+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4045, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261203_self0552",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796245206598,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python 으로 플랜 파일에서 '| P4 ' 로 시작하고 '25파일' 이 든 줄을 찾음: 496줄. targets.csv kind='절대 경로 고정' 35행 중 status 대상 25(Analysis 18, AsisLocal 4, 검증 도구 1=test_unverified_gate.py, AsisFacts 1, Recon 1), 제외 10(.bak 7, _scratch 3). 플랜 문구 건수와 일치"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-03 05:53:28 python -I targets.csv 집계와 플랜 P4 줄 검색. 반영 전: P4 행(496줄)에 25파일 방침 1줄 있음, 건수 일치 → 반영 뒤: 편집 없음, 같은 값",
+    "note": "대상 파일에 개선안 변경이 이미 들어가 있어 수정하지 않음. git diff 기준 플랜 파일에 커밋 안 된 변경 126줄 추가, 5줄 삭제가 있어 앞선 반영에서 들어간 것으로 봄(누가 넣었는지는 미확인). 전체 시험 run_all.js 는 지시대로 실행 안 함"
+  },
+  "snap": "prop_20261203000606_SELF"
+}

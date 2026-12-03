@@ -1,0 +1,17 @@
+{
+  "file": "tools/VibeManager/steps.json",
+  "layer": "PROJECT",
+  "parts": [
+    "{\r\n  \"$schema\": \"Vibe_Manager steps — 변수: ${root} ${toolsDir} ${harnessDir} ${tobeDir} ${outDir} ${tobeOutDir} ${gapDir} ${genDir} ${agentDriver} ${agentModel} ${input:이름}\",\r\n  \"steps\": [\r\n    ",
+    ",\r\n    ",
+    ",\r\n    ",
+    ",\r\n    ",
+    ",\r\n    ",
+    ",\r\n    ",
+    ",\r\n    ",
+    ",\r\n    ",
+    ",\r\n    ",
+    ",\r\n    ",
+    "\r\n  ]\r\n}\r\n"
+  ]
+}

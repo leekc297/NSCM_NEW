@@ -3,7 +3,7 @@
   "at": "2026-12-02T07:16:54+09:00",
   "ms": 1796163414443,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "session_work_scan.py 사전 키를 풀지 못한 패치 스크립트 쓰기가 편집 n 풀지 못한 쓰기 n으로 사라지는 결함",
   "title": "session_work_scan.py: 사전 키를 풀지 못한 패치 스크립트 쓰기가 편집 0, 풀지 못한 쓰기 0으로 사라지는 결함",
   "evidence": "입력 S16|W|G|VM. 세션 1a09d305 요청 'vmo batch job 의 경우에도 동시작업 10개 까지 할 수 있도록 수정해주세요'(12-01 07:13), 'VMO 의 BATCH JOB 병렬 건수 선택 시 즉시 반영되도록 해주세요'(12-01 09:18). 앞 요청은 07:19:29 par10.py 로, 뒤 요청은 09:22:17 작성, 09:37:27 실행 parnow.py 로 orch-batch.js, orch-improve.js, orch-selfcheck.js, orchestra.js 를 고쳤음(뒤 요청은 workbench.js 도, CHANGELOG 절에 파일 이름 있음). session_work_state.json 의 같은 세션 edlog 에는 07:26:32, 09:44:18 CHANGELOG.md 만 있고 unres 에 07:19:29, 09:22:17 이 없음. 스크립트 꼴: for f,L in E.items(): p=os.path.join(R,*f.split('/')) … out[p]=s / for p,s in out.items(): open(p,'w'). 원인 ① session_work_scan.py:432-435 bind 가 키가 글자가 아니면 사전에 넣지 않아 out 이 빈 사전이 되고, :466-469 반복이 0번 돌아 open 을 보지 못함 ② :556-557 os.path.join 이 *f.split('/') 를 값 1개(None)로 받아 풀지 못함(:540, split 처리 없음) ③ :501-505 사전 글의 키도 같음. 측정 12-02: 입력 세션 13개의 11-25 09:00 뒤 open 쓰기 스크립트 732건에 cmd_edits 를 돌려 파일, 저장소 밖 파일, 풀지 못한 쓰기가 전부 빈 것 3건(11-30T22:19:29 par10.py, 12-01T00:22:17 parnow.py, 12-01T14:23:59 cmpatch.py, UTC). 같은 세션의 dup.py(11-30T22:39:59)는 jobs.js, job-runner.js 로 잡힘.",
@@ -19,12 +19,114 @@
   "levelWhy": "실기록 재현 3건이고 원인은 CePy 사전 처리 1곳. 명령 편집 집계(20261130183519_SELF_2) 반영 뒤 나온 첫 결함",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T07:50:35+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T07:52:09+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 174/174개 파일 통과(PASS 4148, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:48:29), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self0750"
+    },
+    {
+      "at": "2026-12-03T07:52:14+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 07:57:22",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-03T07:57:22+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 2026-12-03 07:52~07:56 KST. py_compile 통과. --selftest 반영 전 89줄 ALL PASS → 반영 뒤 90줄 ALL PASS(⑭ 추가). 실기록 1a09d305: par10.py 편집 0 → 5파일(orch-batch.js, orch-improve.js, orch-selfcheck.js, orchestra.js, test/t_orch_wave.js), parnow.py와 cmpatch.py 풀지 못한 쓰기 0 → 1. 대체 모집단(세션 983, ope · AI 편집만 되돌림(대상 파일 2개) · 원인 진단으로 넘김(반영 실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-03T07-52-15_20261202071654SELF_claude_orch.log",
+      "sec": 304,
+      "costUsd": 1.5710284000000003,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/Harness/verify/_tmp_new_sort.py",
+        "tools/Harness/verify/session_work_scan.py",
+        "Doc/_doc_style/changed_outside.md.style.csv",
+        "Doc/vm_multi_project/p0/_doc_style/samwon_tool_review.md.style.csv",
+        "Doc/vm_multi_project/p4/changed_outside.md"
+      ]
+    },
+    {
+      "at": "2026-12-03T08:06:06+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261203080605_SELF 로 다시 올림(자동 반영). 원인 반영은 3건을 해소함: par10.py(11-30T22:19:29Z) 편집 0 → 5파일, parnow.py와 cmpatch.py 풀지 못한 쓰기 0 → 1. --selftest 89줄 ALL PASS → 90줄 ALL PASS. 실패 원인은 안의 verify 기대값임. '732건을 다시 돌려 전부 빈 것 0건'이 대상 밖 꼴까지 묶은 절대값이고, 732건 모집단을 만드는 절차가 안에 적혀 있지 않아 재현하지 못함(repair_20261202071654_SELF.json result.verify_items[0].note, 12-03 07:56). 대체 모집단 1579건에서 142 → 139건으로 줄었고, 남은 139건은 이번 targets 밖 원인이라 이 안으로는 0이 될 수 없음. 'engine_selfcheck.py PASS'도 전체 상태에 걸린 절대값이라 보류됨. 게이트는 실행 전(gate null)이라 시험 깨짐은 없음."
+    },
+    {
+      "at": "2026-12-03 08:06:07",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203080606_SELF"
+    }
+  ],
   "self": true,
   "check": "S16",
   "selfKey": "S16|W|G|VM|dict_key_silent",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_100507 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796177192009,
-  "batchWait": "B20261202_100507"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796251814557,
+  "autoFp": "9fd96b6037",
+  "applyStartMs": 1796251934716,
+  "verifyJudge": {
+    "at": "2026-12-03T07:57:22+09:00",
+    "verified": false,
+    "text": "실패 1건",
+    "why": "실행한 항목 실패 1건(v1)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": false,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "fail",
+        "note": "하위 확인 5개 중 3개 합격, 1개 미달, 1개 보류. ① python tools/Harness/verify/session_work_scan.py --selftest: 89줄 ALL PASS → 90줄 ALL PASS, 명령 편집 ①~⑬ PASS 유지, ⑭(키를 아는 경우 history.js, jobs.js · R=sys.argv[1] 이면 편집 0, 풀지 못한 쓰기 1) PASS. ② 실기록 재현: 1a09d305 par10.py(11-30T22:19:29Z) cmd_edits ([] , False) → (orch-batch.js, orch-improve.js, orch-selfcheck.js, orchestra.js, test/t_orch_wave.js, False), parnow.py(12-01T00:22:17Z) ([], False) → ([], True), cmpatch.py(12-01T14:23:59Z) ([], False) → ([], True). ③ 미달: 기대값은 732건 중 전부 빈 것 0건. 732건 모집단(입력 세션 13개)을 다시 만들 수 없어 세션 983개, 11-25T00:00Z 뒤 open 쓰기 호출 1579건으로 쟀고 전부 빈 것 142 → 139건(0건 아님). 줄어든 3건 = 개선안이 짚은 3건, 남은 139건 원인 미분석. ④ session_work_scan.py --out .vibe/tmp_sws_out.json 생성(사람 세션 31, 영역 27, unresolved_cmds 195), 확인 뒤 삭제. ⑤ 보류: engine_selfcheck.py 는 전체 시험이라 실행 안 함(묶음 마지막 VMO 게이트가 실행)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/session_work_scan.py",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-12-03 07:52~07:56 KST. py_compile 통과. --selftest 반영 전 89줄 ALL PASS → 반영 뒤 90줄 ALL PASS(⑭ 추가). 실기록 1a09d305: par10.py 편집 0 → 5파일(orch-batch.js, orch-improve.js, orch-selfcheck.js, orchestra.js, test/t_orch_wave.js), parnow.py와 cmpatch.py 풀지 못한 쓰기 0 → 1. 대체 모집단(세션 983, open 쓰기 호출 1579건) 전부 빈 것 142 → 139건이라 기대값 0건 미달(732건 모집단 재현 못 함). --out 생성 확인. engine_selfcheck 는 묶음 게이트로 넘김(보류)",
+    "note": "verified=false 이유: 검증 항목 1의 하위 기대 '732건 중 전부 빈 것 0건'을 확인하지 못함. 732건 모집단을 다시 만들 수 없어 대체 모집단으로 쟀고 139건이 남음. 개선안 대상 3건은 해소됨. CE_UNK 모르는 키, ce_keys(), bind/ast.Dict 의 모르는 키 보존, {**x} 합치기, items/keys/sorted 에서 None, str.split(글자), 호출의 * 인자 펼치기, REC_V 4 → 5. 20261201130154_SELF 는 REC_V 를 아직 올리지 않았음(편집 직전 4 확인). 번호 겹침을 피하려고 _ENGINE_MASTER.md 기록에 검사기 결함 번호(T#)를 붙이지 않음.",
+    "followups": [
+      {
+        "title": "session_work_scan.py: open 쓰기 호출 중 파일, 풀지 못한 쓰기가 전부 빈 139건 분석",
+        "evidence": "12-03 07:56 재현: 세션 983개, 11-25T00:00Z 뒤 open 쓰기 꼴이 든 Write/Bash/PowerShell 호출 1579건 중 out.files 0 이고 풀지 못한 쓰기 없음 139건(예: 1a09d305 11-25T07:35:59, 11-30T01:11:55, 11-30T12:25:44 Write). 이번 안 대상 3건 외 꼴은 원인 미분석",
+        "targets": [
+          "tools/Harness/verify/session_work_scan.py"
+        ],
+        "before_after": "전: 139건이 편집 0, 풀지 못한 쓰기 0으로 집계에서 빠짐. 후: 꼴별로 원인을 나눠 경로를 풀거나 풀지 못한 쓰기로 셈",
+        "verify": "같은 재현 스크립트(세션 jsonl 을 읽어 cmd_edits 와 CeOut.files 를 셈)로 전부 빈 건수를 다시 잼. 지금 139건, 기대값은 분석 뒤 정함(반영 전 미측정)",
+        "rollback": "session_work_scan.py 를 반영 전 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "restored": true,
+  "noWave": true,
+  "repair": {
+    "at": "2026-12-03T08:06:05+09:00",
+    "decision": "revise",
+    "cause": "반영은 3건을 해소함: par10.py(11-30T22:19:29Z) 편집 0 → 5파일, parnow.py와 cmpatch.py 풀지 못한 쓰기 0 → 1. --selftest 89줄 ALL PASS → 90줄 ALL PASS. 실패 원인은 안의 verify 기대값임. '732건을 다시 돌려 전부 빈 것 0건'이 대상 밖 꼴까지 묶은 절대값이고, 732건 모집단을 만드는 절차가 안에 적혀 있지 않아 재현하지 못함(repair_20261202071654_SELF.json result.verify_items[0].note, 12-03 07:56). 대체 모집단 1579건에서 142 → 139건으로 줄었고, 남은 139건은 이번 targets 밖 원인이라 이 안으로는 0이 될 수 없음. 'engine_selfcheck.py PASS'도 전체 상태에 걸린 절대값이라 보류됨. 게이트는 실행 전(gate null)이라 시험 깨짐은 없음.",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-03T08-05-16_claude_orch.log",
+    "costUsd": 0.53024,
+    "sec": 49
+  },
+  "supersededBy": "20261203080605_SELF"
 }

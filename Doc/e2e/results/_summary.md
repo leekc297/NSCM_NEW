@@ -1,6 +1,6 @@
-# E2E 결과 — 2026-12-02 02:52
+# E2E 결과 — 2026-12-02 14:26
 
-테스트 153 · PASS 95 · FAIL 58 · FLAKY 0 · SKIP 0
+테스트 159 · PASS 97 · FAIL 62 · FLAKY 0 · SKIP 0
 
 | 화면 | 스모크 | 조회조건 동작 | 공통 기능 | CRUD | 권한(계정×DIV) | 권한별 CRUD(계정) | BE DB 오류(시노님·SQL) | 실패 요약 |
 |---|---|---|---|---|---|---|---|---|
@@ -35,6 +35,7 @@
 | SSP0023 | 0/3 ✗ | 8/15 OK · FAIL 0 · WARN 6 · ERROR 1 | 11/12 OK · FAIL 1 · WARN 0 · ERROR 0 | - | 1/1 | 0/1 ✗ | 2건 | smoke: Error: 조회조건 'Result Type' (CustomDropdown) — 후보 [Result Type]<br>smoke: Error: 조회조건 판정 불가(ERROR) 1: Result Type<br>smoke: Error: 공통 기능 FAIL 1: Search Area 조회영역 토글<br>authcrud: Error: [jinhuannj] 허용 계정 마커 행 저장  |
 | SSP0024 | 3/3 | 3/5 OK · FAIL 0 · WARN 2 · ERROR 0 | 11/11 OK · FAIL 0 · WARN 0 · ERROR 0 | - | - | - | - |  |
 | SSP0025 | 3/3 | 3/5 OK · FAIL 0 · WARN 2 · ERROR 0 | 11/11 OK · FAIL 0 · WARN 0 · ERROR 0 | - | - | - | - |  |
+| SSP0046 | 1/3 ✗ | 7/10 OK · FAIL 0 · WARN 1 · ERROR 2 | 11/11 OK · FAIL 0 · WARN 0 · ERROR 0 | 0/1 ✗ | 1/1 | 0/1 ✗ | - | smoke: Error: 조회조건 'Plant Site' (PlantSiteField) — 후보 [Plant Site]<br>smoke: Error: 조회조건 판정 불가(ERROR) 2: Plant Site, Project<br>crud: Error: 마커 행 저장 성공 SAVE: 수정한 내용이 없습니다.<br>authcrud: Error: [kijung03.kim] 대표 Division 40 가 Division 후보에 있음 |
 | SSP0060 | 0/3 ✗ | 9/18 OK · FAIL 0 · WARN 5 · ERROR 4 | 11/13 OK · FAIL 1 · WARN 1 · ERROR 0 | - | 1/1 | 0/1 ✗ | 2건 | smoke: Error: 조회조건 'Sum(Week)' (Checkbox) — 후보 [Sum(Week)]<br>smoke: Error: 조회조건 판정 불가(ERROR) 4: Sum(Week), Total PSI, Box ID, Result Type<br>smoke: Error: 공통 기능 FAIL 1: Search Area 조회영역 토글<br>authcrud: Error: [jinhuannj] 대표 Division 40 가 Division 후보에 있음 |
 | SSP0200 | 0/3 ✗ | 9/18 OK · FAIL 0 · WARN 2 · ERROR 7 | 10/11 OK · FAIL 1 · WARN 0 · ERROR 0 | - | - | - | - | smoke: Error: 조회조건 'Request No' (InputField) — 후보 [Request No]<br>smoke: Error: 조회조건 판정 불가(ERROR) 7: Single Process, Request No, Requestor, Dept Name, Approval, Item Id, Requestor<br>smoke: Error: 공통 기능 FAIL 1: Search Area 조회영역 토글 |
 

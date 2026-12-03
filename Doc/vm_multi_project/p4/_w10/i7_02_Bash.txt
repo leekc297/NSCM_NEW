@@ -1,0 +1,2 @@
+# file_path=None
+cd /c/Projects/NSCM; head -3 Doc/vm_multi_project/p4/targets.csv; grep -n "tools/Harness/verify/[a-e]" Doc/vm_multi_project/p4/targets.csv; echo ----; grep -n "^def \|^    def " tools/Harness/vibe_ctx.py | head -60; echo ---; grep -n "verify/[a-e]" Doc/vm_multi_project/p3/tpl_code_deferred.csv | head -40

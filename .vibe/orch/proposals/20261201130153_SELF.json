@@ -3,7 +3,7 @@
   "at": "2026-12-01T13:01:53+09:00",
   "ms": 1796097713944,
   "source": "self",
-  "status": "pending",
+  "status": "applying",
   "sig": "명령 편집을 세면서 새로 나온 w 묶음 n개 other .vibe/orch other tools/cloudpkg 의 영역 지정",
   "title": "명령 편집을 세면서 새로 나온 W 묶음 2개(OTHER:.vibe/orch, OTHER:tools/CloudPkg)의 영역 지정",
   "evidence": "12-01 13:00 session_work.json: W|OTHER:.vibe/orch 7회(개선안, 사건, 답변 기록 파일을 명령으로 고침, 세션 4), W|OTHER:tools/CloudPkg 2회(cloud_pkg.py, patchgen.py, 세션 1a09d305, 83b3c64c)",
@@ -18,12 +18,54 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T09:16:51+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T09:18:49+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 175/175개 파일 통과(PASS 4199, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 09:08:01), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self0916"
+    },
+    {
+      "at": "2026-12-03T09:18:52+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T09:21:21+09:00",
+      "by": "VMO",
+      "what": "반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 편집만 되돌림 · 대상 파일 1개(vmo_work_areas.csv 사본으로 복원(새 문자열이 2곳에 있어 위치를 정할 수 없음). 덮기 전 파일 tools/Harness/rules/vmo_work_areas.csv.bak_prerestore_20261203_092121) · 다시 대기(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-03T09:36:47+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T09:41:48+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 175/175개 파일 통과(PASS 4223, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self0936"
+    },
+    {
+      "at": "2026-12-03T09:41:51+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261130183519_SELF_2",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_100507 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796177192009,
-  "batchWait": "B20261202_100507"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796258199442,
+  "autoFp": "4bfacfe3ff",
+  "applyStartMs": 1796258511767,
+  "interrupted": true
 }

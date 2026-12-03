@@ -1,0 +1,27 @@
+{
+  "id": "20261202122843_SELF",
+  "at": "2026-12-02T12:28:43+09:00",
+  "ms": 1796182123262,
+  "source": "self",
+  "status": "pending",
+  "sig": "플랜 n절에 스펙 n종 대상 명시",
+  "title": "플랜 4.2절에 스펙 4종 대상 명시",
+  "evidence": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md:350 '스펙 4종' 대상 미기재, tools/E2E/gen-e2e.js:5 에 smoke, crud, auth, authcrud 산출 목록 있음",
+  "targets": [
+    "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 또는 Doc/vm_multi_project/p0/P0_REPORT.md 플랜 수정 사항"
+  ],
+  "before_after": "'스펙 4종' → 'E2E 스펙 4종(smoke, crud, auth, authcrud, gen-e2e.js 생성 틀)'",
+  "verify": "해당 줄 grep 으로 4종 이름 확인",
+  "rollback": "해당 줄 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202115702_SELF",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261202121904_SELF"
+}

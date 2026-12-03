@@ -1,0 +1,50 @@
+rows_in_window 33
+last_before {"at": "2026-11-26T19:18:42+09:00", "ms": 1795688322854, "type": "selfcheck", "src": "vm", "pid": 37960, "why": "VM 파일 변경", "ran": ["S1", "S2", "S4", "S11", "S12", "S3", "S5", "S6", "S7", "S8", "S9", "S13", "S14", "S15", "S16"], "sec": 325, "fail": 1, "warn": 4, "newIncidents": 1}
+first_after {"at": "2026-11-26T21:01:06+09:00", "ms": 1795694466771, "type": "selfcheck", "src": "vm", "pid": 37960, "why": "정기", "ran": ["S1", "S2", "S4", "S11", "S12", "S3", "S5", "S6", "S7", "S8", "S9", "S13", "S14", "S15", "S16"], "sec": 285, "fail": 1, "warn": 4, "newIncidents": 0}
+cnt ('vm', 'server.state') 6
+cnt ('vm', 'selfcheck') 5
+cnt ('vm', 'proposal') 4
+cnt ('vm', 'incident.update') 4
+cnt ('vm', 'claude.end') 3
+cnt ('vm', 'claude.start') 2
+cnt ('vm', 'notify.merged') 2
+cnt ('vm', 'incident') 1
+cnt ('vm', 'history.collect') 1
+cnt ('vm', 'selfcheck.sync') 1
+cnt ('vm', 'vmo.intervene') 1
+cnt ('vm', 'selfcheck.autoapply') 1
+cnt ('vm', 'vmo.verdict') 1
+cnt ('vm', 'worklist') 1
+{"at": "2026-11-26T19:22:36+09:00", "ms": 1795688556199, "type": "claude.end", "src": "vm", "pid": 37960, "childPid": 35808, "wb": 0, "screen": "", "source": "orch", "label": "사용자 지시 규칙 점검", "exit": 0, "ms_run": 235024, "anyOutput": true, "hasResult": true, "lastType": "result:success", "stoppedBy":
+{"at": "2026-11-26T19:22:37+09:00", "ms": 1795688557326, "type": "proposal", "src": "vm", "pid": 37960, "id": "20261126192236_SELF", "title": "사용자 지시 R256 같은 문제: tools/VibeManager/workbench.js:3397 VMO 단추 분기가 접수, 대기, 실패를 웹뷰로 돌려보내지 않음. incAgent 는 대기열에 넣어도 대기 표시가 없음(drain 이 busy 면 조용히 retu", "source":
+{"at": "2026-11-26T19:22:38+09:00", "ms": 1795688558190, "type": "proposal", "src": "vm", "pid": 37960, "id": "20261126192237_SELF", "title": "사용자 지시 R257 같은 문제: tools/VibeManager/quick.json:2657 VM 환경설정 그룹에 orch.autoImproveOnStop(작업 종료 뒤 대기 개선안 이어 진행)과 orch.autoImproveScope 를 켜고 끄는 항목", "source": "
+{"at": "2026-11-26T19:22:39+09:00", "ms": 1795688559114, "type": "proposal", "src": "vm", "pid": 37960, "id": "20261126192238_SELF", "title": "사용자 지시 R258 같은 문제: tools/VibeManager/orch-consult.js:59 DB 역할 기본 스킬 'db' 는 ~/.claude/skills, .claude/skills 어디에도 SKILL.md 가 없음(두 폴더에 있는 것은 fronten", "source"
+{"at": "2026-11-26T19:22:41+09:00", "ms": 1795688561172, "type": "proposal", "src": "vm", "pid": 37960, "id": "20261126192239_SELF", "title": "사용자 지시 R258 같은 문제: .claude/agents/vm-orchestra.md:16 에이전트 지시문의 컨설팅 설명에 주제별 전문가 역할(DB, UI/UX, C#.NET, React, Spring)과 역할 스킬 사용이 없음. 수석 엔지니어 한 사람", "source": "
+{"at": "2026-11-26T19:26:25+09:00", "ms": 1795688785729, "type": "incident.update", "src": "vm", "pid": 37960, "id": "20261126_191842_R12_ALL", "rule": "R12", "screen": "", "from": "open", "status": "resolved", "by": "VMO"}
+{"at": "2026-11-26T19:26:25+09:00", "ms": 1795688785845, "type": "selfcheck", "src": "vm", "pid": 37960, "why": "VM 파일 변경", "ran": ["S1", "S2", "S4", "S11", "S12", "S3", "S5", "S6", "S7", "S8", "S9", "S13", "S14", "S15", "S16"], "sec": 308, "fail": 1, "warn": 4, "newIncidents": 0}
+{"at": "2026-11-26T19:27:17+09:00", "ms": 1795688837242, "type": "server.state", "src": "vm", "pid": 37960, "port": 8080, "name": "NSCM BE", "state": "listen", "prev": "up", "owner": "vm", "source": "poll"}
+{"at": "2026-11-26T19:27:18+09:00", "ms": 1795688838849, "type": "server.state", "src": "vm", "pid": 37960, "port": 8080, "name": "NSCM BE", "state": "up", "prev": "listen", "owner": "vm", "source": "poll"}
+{"at": "2026-11-26T19:29:07+09:00", "ms": 1795688947655, "type": "selfcheck", "src": "vm", "pid": 3736, "why": "시험", "ran": ["S4"], "sec": 0, "fail": 1, "warn": 4, "newIncidents": 0}
+{"at": "2026-11-26T20:34:16+09:00", "ms": 1795692856522, "type": "server.state", "src": "vm", "pid": 37960, "port": 8080, "name": "NSCM BE", "state": "listen", "prev": "up", "owner": "vm", "source": "poll"}
+{"at": "2026-11-26T20:34:16+09:00", "ms": 1795692856550, "type": "selfcheck", "src": "vm", "pid": 37960, "why": "개선안 반영 게이트", "ran": ["S1", "S2", "S4"], "sec": 4021, "fail": 1, "warn": 4, "newIncidents": 0}
+{"at": "2026-11-26T20:35:20+09:00", "ms": 1795692920110, "type": "claude.start", "src": "vm", "pid": 37960, "wb": 0, "screen": "", "source": "orch", "label": "개선안 반영 사용자 지시 R256 같은 문제: tools/VibeManager/workbench.js:3397 VMO 단추 분기가 접수, 대기, 실패를 웹뷰로 돌려보내지 않음. incAgent 는 대기열에 넣어도 대기 표시가 없음(drain 이 bus"
+{"at": "2026-11-26T20:35:20+09:00", "ms": 1795692920467, "type": "server.state", "src": "vm", "pid": 37960, "port": 5173, "name": "NSCM FE", "state": "listen", "prev": "up", "owner": "vm", "source": "poll"}
+{"at": "2026-11-26T20:35:20+09:00", "ms": 1795692920601, "type": "incident", "src": "vm", "pid": 37960, "id": "20261126_203520_R6_ALL", "rule": "R6", "screen": "", "title": "서버 응답 없음. BE 포트 8080 열림 · HTTP 응답 없음 64초", "sig": "R6|listen|8080"}
+{"at": "2026-11-26T20:35:23+09:00", "ms": 1795692923845, "type": "server.state", "src": "vm", "pid": 37960, "port": 8080, "name": "NSCM BE", "state": "up", "prev": "listen", "owner": "vm", "source": "poll"}
+{"at": "2026-11-26T20:35:24+09:00", "ms": 1795692924015, "type": "server.state", "src": "vm", "pid": 37960, "port": 5173, "name": "NSCM FE", "state": "up", "prev": "listen", "owner": "vm", "source": "poll"}
+{"at": "2026-11-26T20:35:35+09:00", "ms": 1795692935177, "type": "history.collect", "src": "vm", "pid": 37960, "total": 3642, "sec": 76.7, "bytesRead": 14275718, "sources": {"changelog": 587, "sessions": 746, "runs": 581, "claudeLogs": 790, "vmo": 815, "baks": 2257, "memories": 642, "docs": 123}}
+{"at": "2026-11-26T20:48:54+09:00", "ms": 1795693734119, "type": "claude.end", "src": "vm", "pid": 37960, "childPid": 37976, "wb": 0, "screen": "", "source": "orch", "label": "개선안 반영 사용자 지시 R256 같은 문제: tools/VibeManager/workbench.js:3397 VMO 단추 분기가 접수, 대기, 실패를 웹뷰로 돌려보내지 않음. incAgent 는 대기열에 넣어도 대기 표시
+{"at": "2026-11-26T20:53:40+09:00", "ms": 1795694020428, "type": "selfcheck", "src": "vm", "pid": 37960, "why": "개선안 반영 게이트", "ran": ["S1", "S2", "S4"], "sec": 281, "fail": 1, "warn": 4, "newIncidents": 0}
+{"at": "2026-11-26T20:53:42+09:00", "ms": 1795694022558, "type": "selfcheck.sync", "src": "vm", "pid": 37960, "copied": 1, "files": ["workbench.js"], "by": "VMO 자가 보완"}
+{"at": "2026-11-26T20:53:42+09:00", "ms": 1795694022615, "type": "vmo.intervene", "src": "vm", "pid": 37960, "id": "I20261126_205342_3", "kind": "apply", "rule": "S13", "inc": "", "screen": "", "job": "", "by": "VMO 자동(게이트 통과 조건)"}
+{"at": "2026-11-26T20:53:42+09:00", "ms": 1795694022820, "type": "notify.merged", "src": "vm", "pid": 37960, "kind": "applied", "text": "Vibe_Manager VMO — 개선안 반영 완료. 사용자 지시 R256 같은 문제: tools/VibeManager/workbench.js:3397 VMO 단추 분기가 접수, 대기, 실패를 웹뷰로 돌려보내지 않음. incAgent 는 대기열에 넣어도 대기 표시가 없음(drain 이 bus
+{"at": "2026-11-26T20:53:42+09:00", "ms": 1795694022822, "type": "selfcheck.autoapply", "src": "vm", "pid": 37960, "id": "20261126192236_SELF", "ok": true, "status": "applied", "title": "사용자 지시 R256 같은 문제: tools/VibeManager/workbench.js:3397 VMO 단추 분기가 접수, 대기, 실패를 웹뷰로 돌려보내지 않음. incAgent 는 대기열에 넣어도 대
+{"at": "2026-11-26T20:53:42+09:00", "ms": 1795694022823, "type": "notify.merged", "src": "vm", "pid": 37960, "kind": "applied", "text": "Vibe_Manager VMO 자가진단. 자가 보완 반영: 사용자 지시 R256 같은 문제: tools/VibeManager/workbench.js:3397 VMO 단추 분기가 접수, 대기, 실패를 웹뷰로 돌려보내지 않음. incAgent 는 대기열에 넣어도 대기 표시가 없음(drain 이 
+{"at": "2026-11-26T20:53:43+09:00", "ms": 1795694023187, "type": "incident.update", "src": "vm", "pid": 37960, "id": "20261126_203520_R6_ALL", "rule": "R6", "screen": "", "from": "open", "status": "resolved", "by": "VMO"}
+{"at": "2026-11-26T20:54:21+09:00", "ms": 1795694061021, "type": "vmo.verdict", "src": "vm", "pid": 37960, "id": "I20261126_185313_2", "kind": "apply", "rule": "self", "inc": "", "screen": "", "verdict": "ok", "why": "반영 뒤 30분 동안 되돌림 없음"}
+{"at": "2026-11-26T20:54:29+09:00", "ms": 1795694069366, "type": "claude.start", "src": "vm", "pid": 37960, "wb": 0, "screen": "", "source": "orch", "label": "사용자 지적 학습", "childPid": 41800, "harness": true, "model": ""}
+{"at": "2026-11-26T20:54:29+09:00", "ms": 1795694069810, "type": "selfcheck", "src": "vm", "pid": 37960, "why": "정기", "ran": ["S5", "S6", "S7", "S8", "S9", "S13", "S14", "S15", "S16"], "sec": 9, "fail": 1, "warn": 5, "newIncidents": 0}
+{"at": "2026-11-26T20:54:30+09:00", "ms": 1795694070010, "type": "incident.update", "src": "vm", "pid": 37960, "id": "20261126_165436_R5_ALL", "rule": "R5", "screen": "", "from": "need-user", "status": "open", "by": "VMO"}
+{"at": "2026-11-26T20:54:30+09:00", "ms": 1795694070261, "type": "worklist", "src": "vm", "pid": 37960, "open": 9, "overdue": 6, "waiting": 8, "handed": 1, "stuck": 0}
+{"at": "2026-11-26T20:54:56+09:00", "ms": 1795694096132, "type": "claude.end", "src": "vm", "pid": 37960, "childPid": 41800, "wb": 0, "screen": "", "source": "orch", "label": "사용자 지적 학습", "exit": 0, "ms_run": 26766, "anyOutput": true, "hasResult": true, "lastType": "result:success", "stoppedBy": "",
+{"at": "2026-11-26T20:54:56+09:00", "ms": 1795694096212, "type": "incident.update", "src": "vm", "pid": 37960, "id": "20261126_165436_R5_ALL", "rule": "R5", "screen": "", "from": "open", "status": "need-user", "by": "VMO"}

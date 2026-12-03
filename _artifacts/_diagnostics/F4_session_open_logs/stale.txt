@@ -1,0 +1,2 @@
+lines_with_stale 58 stale_true_first 2026-11-27T10:01:13+09:00 last 2026-12-03T09:32:26+09:00
+stale_true 57 stale_false 0

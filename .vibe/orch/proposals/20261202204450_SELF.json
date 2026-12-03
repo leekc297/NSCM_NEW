@@ -1,0 +1,103 @@
+{
+  "id": "20261202204450_SELF",
+  "at": "2026-12-02T20:44:50+09:00",
+  "ms": 1796211890918,
+  "source": "self",
+  "status": "applied",
+  "sig": "n 질문 목록 작성 확인 필요 n행 to be 룰 원장 base tpl n행",
+  "title": "1 질문 목록 작성(확인 필요 429행 + TO-BE 룰 원장 BASE-TPL 59행)",
+  "evidence": "Doc/vm_multi_project/p0/asset_class_summary.md 16~25줄(확인 필요 Y 429, BASE-TPL 미기재 59). python 집계 2026-12-02: 질문 대상 488행",
+  "targets": [
+    "Doc/vm_multi_project/p3/questions.csv (신규)",
+    "Doc/vm_multi_project/p3/QUESTIONS.md (신규)"
+  ],
+  "before_after": "없음 → 488행. 열 = 파일, 항목, 지금 분류, 팩, AS-IS 의존, 근거 줄, 질문, 선택지별로 바뀌는 기준 파일 1줄. 파일 단위로 묶고 부분표별 건수 표를 둠. 문장에 검사기 내부 이름을 쓰지 않음",
+  "verify": "행 수 488 = 확인 필요 Y 429 + 부분표 2 BASE-TPL 미기재 59 대조, (part, file, item_id) 중복 0, doc_style.py QUESTIONS.md 위반 0",
+  "rollback": "두 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T20:48:44+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T20:49:03+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 66개 파일 실패 11, 시험 166/166개 파일 통과(PASS 3950, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 20:42:20), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261202_self2048"
+    },
+    {
+      "at": "2026-12-02T20:49:08+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T20:53:57+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 66개 파일 실패 11, 시험 166/166개 파일 통과(PASS 3950, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T20:53:57+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(2026-12-02 20:50:04): 두 파일 없음(ls: No such file), 행 0 → 반영 뒤(20:50:11): questions.csv 488행 = 429 + 59, 중복 0, doc_style.py QUESTIONS.md 문장 859, 위반 0. 분류별 BASE-TPL 263, PACK 116, PROJECT 108, BASE 1 은 asset_class_summary.md 분류별 표(BASE-TPL 204+59, PACK 116, PROJECT 108, BASE 1)와 일치 · 변경 2개 파일 · 대상 목록 밖 변경 2개: Doc/vm_multi_project/p3/QUESTIONS.md, Doc/vm_multi_project/p3/questions.csv",
+      "log": ".vibe\\logs\\2026-12-02T20-49-09_20261202204450SELF_claude_orch.log",
+      "sec": 80,
+      "costUsd": 0.7714317,
+      "files": [
+        "Doc/vm_multi_project/p3/QUESTIONS.md",
+        "Doc/vm_multi_project/p3/questions.csv"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xx",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796212119526,
+  "autoFp": "0d64f9d0e9",
+  "applyStartMs": 1796212148908,
+  "verifyJudge": {
+    "at": "2026-12-02T20:50:32+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 66개 파일 실패 11, 시험 166/166개 파일 통과(PASS 3950, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self2048",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796212437006,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python 대조: asset_class.csv confirm Y 429 + 부분 2 BASE-TPL 확인 칸 빈 행 59 = 488, questions.csv 본문 488행 일치. (부분, 파일, 항목) 중복 0. 질문 빈칸 0, 선택지 빈칸 0. QUESTIONS.md 질문 행 488. python tools/Docs/doc_style.py Doc/vm_multi_project/p3/QUESTIONS.md 출력 'QUESTIONS.md | 문장 859 | 위반 0'"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p3/questions.csv",
+      "Doc/vm_multi_project/p3/QUESTIONS.md"
+    ],
+    "verify_result": "반영 전(2026-12-02 20:50:04): 두 파일 없음(ls: No such file), 행 0 → 반영 뒤(20:50:11): questions.csv 488행 = 429 + 59, 중복 0, doc_style.py QUESTIONS.md 문장 859, 위반 0. 분류별 BASE-TPL 263, PACK 116, PROJECT 108, BASE 1 은 asset_class_summary.md 분류별 표(BASE-TPL 204+59, PACK 116, PROJECT 108, BASE 1)와 일치",
+    "note": "questions.csv 열은 질문 번호, 부분, 부분표, 파일, 항목, 항목 제목, 종류, 지금 분류, 팩, AS-IS 의존, 근거 줄, 질문, 선택지별로 바뀌는 기준 파일, 회신(14개)이다. QUESTIONS.md 는 파일 353개 단위로 묶었고 선택지별 기준 파일 표와 부분표별 건수 표를 둔다. 항목 제목과 팩은 원문 인용이라 백틱으로 감쌌고, 근거 줄 원문은 CSV 에만 둔다. 계층 파일 경로는 같은 묶음의 inherit_format.md 안이 정하므로 기준 파일 이름은 계층 이름(공용 기준 파일, 팩 파일, NSCM 프로젝트 파일, NSCM 값 파일)으로 적었다. 생성 스크립트는 저장소 밖 C:/Users/LG/AppData/Local/Temp/p3_questions_gen.py 에 남아 있다. 삭제는 작업 폴더 밖이라 승인이 필요해 하지 않았다. 전체 시험은 지시대로 실행하지 않았다. 고친 파일은 .md, .csv 라 구문 검사 대상 아님.",
+    "followups": []
+  },
+  "snap": "prop_20261202204450_SELF"
+}

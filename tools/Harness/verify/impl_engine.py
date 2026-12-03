@@ -24,7 +24,11 @@
   이 스크립트는 코드를 고치지 않는다.
 """
 import csv, json, os, re, sys, collections, datetime
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root, harness_file as _vc_hfile; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
+_ROOT0 = ROOT  # 자기 시험이 ROOT 를 임시 폴더로 바꿨는지 가리는 값(_harness_path)
+def _harness_path(): return _vc_hfile() if ROOT == _ROOT0 else os.path.join(ROOT, 'tools', 'Harness', 'harness.json')  # harness.json = vibe_ctx harness_file()(개선안 20261202234724_SELF)
 HERE = os.path.dirname(os.path.abspath(__file__))
 DOC = os.path.join(ROOT, 'Doc')
 csv.field_size_limit(10 ** 8)
@@ -63,7 +67,7 @@ def main():
     summ = json.load(open(os.path.join(od, 'mapping_trace_summary.json'), encoding='utf-8'))
     defs = {r['check']: r for r in rdcsv(os.path.join(HERE, 'mapping_checkdefs.csv'))}
     scope = 'DB_ONLY'
-    try: scope = json.load(open(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8-sig')).get('repairScope', 'DB_ONLY')
+    try: scope = json.load(open(_harness_path(), encoding='utf-8-sig')).get('repairScope', 'DB_ONLY')
     except Exception: pass
     fe_guide = scope == 'DB_ONLY'
     fixl = rdcsv(os.path.join(od, 'fixlist.csv')); fix_by_row = {r['row_id']: r for r in fixl}

@@ -26,8 +26,20 @@ def _open_retry(*a, **k):
 io.open = _open_retry
 
 
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-sys.path.insert(0, os.path.join(ROOT, 'tools', 'Harness', 'verify'))
+HERE = os.path.dirname(os.path.abspath(__file__))
+# 2026-12-03 VMO 20261202234731_SELF_2: 프로젝트 루트 = vibe_ctx.project_root(), 도구 폴더 = vibe_ctx.tools_root()(NSCM = 종전 값). import 실패 = 종전 계산
+import os as _vc_os, sys as _vc_sys
+_HARNESS_DIR = _vc_os.path.join(_vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.abspath(__file__))), 'Harness')
+try:
+    if _HARNESS_DIR not in _vc_sys.path:
+        _vc_sys.path.append(_HARNESS_DIR)
+    import vibe_ctx as _vc
+    ROOT = _vc.project_root()
+    TOOLS = _vc.tools_root()
+except Exception:
+    ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+    TOOLS = _vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(TOOLS, 'Harness', 'verify'))
 sys.path.insert(0, HERE)
 import ssp_shell  # 화면 틀(왼쪽 목차, 절 상자, 2026-11-23)
 import ssp_ref  # 2026-11-11 사용자 제공 기존 분석 자료(PI 프로세스 · 운영 잡 스케줄 · 통합테스트 시나리오) 반영

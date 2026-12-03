@@ -22,6 +22,9 @@ HARNESS_NEXT,검증 도구 사본(11-20 AI 적용 지점 반영),^tools/Harness/
 HARNESS_DOC,계획 기록과 하네스 README,^tools/Harness/(README\.md|plan_state\.(py|json))$,human,,,,"사용자 지시로 만든 계획 기록 도구(세션 1a09d305 2026-11-25 20:30 요청, 필요한 작업이 있으면 먼저 전체를 진행하고 테스트)와 실행 hook 등록 기록(세션 4f30164e README 18:29 등록, 18:37 해제). VMO 진단 2026-11-29",
 HARNESS,하네스 공통 도구,^tools/Harness/[^/]+$|^tools/Harness/test/,covered,도구 결함(VERIFY 영역 toolhealth_scan.py 가 함께 봄),,,2026-11-30 사용자 지시 'VMO 로 옮기기',2026-11-30 10:40
 TOOLS,환경·DB 접속·동기화·로컬 도구,^tools/(?:Env|DbConn|CommonSync|AsisLocal)/|^scripts/rules/,covered,도구 결함(VERIFY 영역 toolhealth_scan.py 가 함께 봄),,,2026-11-30 사용자 지시 'VMO 로 옮기기',2026-11-30 10:40
+ORCHSTATE,VMO 실행 기록,^\.vibe/orch/,human,,,,"VMO 실행 기록(개선안, 사건, 요청 대기열, 사건 기록). 세션 편집 = 사용자 결정 등록(0af975be 12-02 04:21 'GATE_PASS 생성', 04:51 '권장안 확정' batch_requests.json)과 개선안 반영 세션의 기록 정정 1회성(dd2cfcda 11-27 recurSig, d1e7f3cd 11-26 사건 오판 종결, 43df20fa 11-26 시험 줄 삭제). 원장 직접 수정 금지 대상(VMO 진단 2026-12-03)",
+VIBE,VM 실행 기록(그 밖),^\.vibe/,ignore,,,,"VM 실행 기록(작업, 상태 파일). .vibe/orch/ 는 앞 행 ORCHSTATE 가 맡음. VMO 개선안 20261201130153_SELF",
+CLOUDPKG,클라우드 이관 묶음 도구,^tools/CloudPkg/,human,,,,"사용자 요청별 클라우드 이관 묶음 작업(세션 1a09d305 cloud_pkg.py, 83b3c64c 11-26 14:03 patchgen.py 'DMF0082 클라우드 20 실행 오류'). DB 객체 적용 묶음이라 ARTIFACT 와 같은 사람 영역. VMO 개선안 20261201130153_SELF",
 ASIS,AS-IS 원문,^GSCM,ignore,,,,읽기 전용
 DOC,기록 문서,^Doc/,ignore,,,,작업 기록
 CLAUDE,Claude 설정·메모리,^\.claude/,ignore,,,,

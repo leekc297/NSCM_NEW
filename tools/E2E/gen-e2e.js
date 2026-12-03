@@ -50,7 +50,10 @@ const CATALOG = (() => {
   }
   return out;
 })();
-const HARNESS = (() => { try { return JSON.parse(fs.readFileSync(path.join(path.dirname(cfg.genOutDir), '..', 'tools', 'Harness', 'harness.json'), 'utf8').replace(/^\uFEFF/, '')); } catch { return {}; } })();
+// 2026-12-03 VMO 20261202234726_SELF: harness.json = vibe-ctx.js loadHarness(NSCM = 종전 genOutDir/../../tools/Harness/harness.json 과 같은 파일) · 모듈 읽기 실패면 종전 경로
+const HARNESS = (() => { try { return require(path.join(__dirname, '..', 'VibeManager', 'vibe-ctx.js')).loadHarness(); } catch { /* 종전 경로 */ } try { return JSON.parse(fs.readFileSync(path.join(path.dirname(cfg.genOutDir), '..', 'tools', 'Harness', 'harness.json'), 'utf8').replace(/^\uFEFF/, '')); } catch { return {}; } })();
+// 2026-12-03 VMO 20261203020724_SELF: 조회조건 기준표 rules 폴더 = vibe-ctx.js toolsRoot()/Harness/rules(NSCM = 종전 __dirname/../Harness/rules 와 같은 폴더) · 모듈 읽기 실패나 폴더 없음이면 종전 경로. Harness/lib 는 도구 코드라 __dirname 기준 유지
+const HARNESS_RULES = (() => { const old = path.join(__dirname, '..', 'Harness', 'rules'); try { const d = path.join(require(path.join(__dirname, '..', 'VibeManager', 'vibe-ctx.js')).toolsRoot(), 'Harness', 'rules'); return fs.existsSync(d) ? d : old; } catch { return old; } })();
 const asisHiddenControls = sd => { // designer.cs Visibility.Never → props.csv (target,prop='Control',value='this.<ctrl>') → 컨트롤명 집합
   try {
     const files = readCsv(path.join(sd, 'files.csv')).filter(r => VARIANT.isMain(r, sd) && /designer\.cs$/i.test(r.file));
@@ -136,7 +139,7 @@ for (const id0 of planDirs) {
   const condCols = asisConditionalColumns(sdPack);
   const headerSpec = asisHeaderSpec(sdPack);
   const condLabels = [...new Set(sheetCols.filter(r => up(r.program_id) === MENU && condCols.includes(up(r.column_name))).map(r => r.column_label_name).filter(Boolean))];
-  const SCref = (() => { try { return require(path.join(__dirname, '..', 'Harness', 'lib', 'searchcond')).forScreen(path.join(__dirname, '..', 'Harness', 'rules'), MENU); } catch { return null; } })();
+  const SCref = (() => { try { return require(path.join(__dirname, '..', 'Harness', 'lib', 'searchcond')).forScreen(HARNESS_RULES, MENU); } catch { return null; } })();
   // 하네스와 같은 매칭(tools/Harness/lib/searchcond.apply — 유형 호환·라디오 NoName 보완·중복 컨트롤)으로 조회조건 ↔ 기준표 행
   const scRowOf = new Map();
   if (SCref) { try { const SCm = require(path.join(__dirname, '..', 'Harness', 'lib', 'searchcond')); const pseudo = (P.fields || []).map(f => ({ c: { name: f.asis || f.key || '', type: f.component || '', file: '' }, r: { tobe_component: f.component || '' }, label: String(f.label || '').replace(/^\s*\*+\s*|\s*\*+\s*$/g, '').trim(), key: f.key || '', src: f })); SCm.apply(SCref, pseudo.slice(), [], () => ''); for (const x of pseudo) if (x.sc && x.sc.row) scRowOf.set(x.src, x.sc.row); } catch (e) { console.error(`  ${id}: 기준표 매칭 실패 — ${e.message}`); } }

@@ -5,8 +5,11 @@
 const vscode = require('vscode');
 const fs = require('fs');
 const path = require('path');
+// 개선안 20261202171748_SELF(VM 멀티 프로젝트 P2): 창 상태 키는 vm-state-key 를 거침. NSCM = 종전 키 이름 그대로
+const SK = require('./vm-state-key');
+function skey(api, name) { let id = ''; try { id = String(((api && api.paths() || {}).project || {}).id || ''); } catch { } return SK.key(id, name); }
 
-let claudeTerm = null;           // 'Claude Code (Vibe)' 터미널
+let claudeTerm = null;          // 'Claude Code (Vibe)' 터미널
 let claudeStartedAt = 0;
 const servers = {};              // name → terminal
 
@@ -116,14 +119,14 @@ class _LegacyPromptViewProvider {
           break;
         }
         case 'editQuick': { const f = path.join(p.root, 'tools', 'VibeManager', 'quick.json'); vscode.commands.executeCommand('vscode.open', vscode.Uri.file(f)); break; }
-        case 'saveState': this.ctx.workspaceState.update('vibe.prompt.state', { id: m.id, ctx: m.ctx, harness: m.harness }); break;
+        case 'saveState': this.ctx.workspaceState.update(skey(this.api, 'vibe.prompt.state'), { id: m.id, ctx: m.ctx, harness: m.harness }); break;
         case 'newScreen': {
-          const cur = id || this.ctx.workspaceState.get('vibeManager.lastId', '');
+          const cur = id || this.ctx.workspaceState.get(skey(this.api, 'vibeManager.lastId'), '');
           const nid = await require('./id-input').askId(vscode, { prompt: '새 화면ID (예: DMF0052, SCP0096). 비우면 현재 화면ID 를 해제합니다', value: cur, placeHolder: 'DMF0052', ignoreFocusOut: true, validateInput: v => v && !/^[A-Z]{2,4}[0-9]{2,6}$/i.test(v.trim()) ? '형식: 2~4자 영문 + 2~6자리 숫자 (예: DMF0052)' : null });
           if (nid === undefined) break;
           const NID = (nid || '').trim().toUpperCase();
-          this.ctx.workspaceState.update('vibe.prompt.state', { id: NID, ctx: m.ctx, harness: m.harness });
-          if (NID) this.ctx.workspaceState.update('vibeManager.lastId', NID);
+          this.ctx.workspaceState.update(skey(this.api, 'vibe.prompt.state'), { id: NID, ctx: m.ctx, harness: m.harness });
+          if (NID) this.ctx.workspaceState.update(skey(this.api, 'vibeManager.lastId'), NID);
           if (this.view) this.view.webview.postMessage({ type: 'setId', id: NID });
           try { await vscode.commands.executeCommand('vibeManager.refresh'); } catch (_) { }
           vscode.window.setStatusBarMessage(NID ? `Vibe_Manager: 화면 ${NID} 로 전환` : 'Vibe_Manager: 화면ID 해제', 4000);
@@ -133,7 +136,7 @@ class _LegacyPromptViewProvider {
     } catch (e) { vscode.window.showErrorMessage(`프롬프트 패널: ${e.message}`); }
   }
   html() {
-    const p = this.api.paths(); const q = loadQuick(p.extDir, p.root); const st = this.ctx.workspaceState.get('vibe.prompt.state') || { id: 'DMF0052', ctx: true, harness: false };
+    const p = this.api.paths(); const q = loadQuick(p.extDir, p.root); const st = this.ctx.workspaceState.get(skey(this.api, 'vibe.prompt.state')) ||{ id: 'DMF0052', ctx: true, harness: false };
     const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
     const groups = (q.groups || []).map(g => `<div class="grp glass"><div class="gt">${esc(g.title)}</div><div class="btns">${(g.items || []).map((it, i) => `<button class="qb${it.needsId ? ' nid' : ''}" data-g="${esc(g.title)}" data-i="${i}" title="${esc(it.hint || it.prompt || it.cmd || it.task || it.path || '')}">${esc(it.label)}</button>`).join('')}</div></div>`).join('');
     const qjson = JSON.stringify(q).replace(/</g, '\\u003c');

@@ -1,0 +1,185 @@
+// t_vibe_ctx.js : 맥락 해석기 vibe-ctx.js 시험 (VM 멀티 프로젝트 P1, 개선안 20261202133646_SELF_2, 2026-12-02)
+//   사용: node test/t_vibe_ctx.js [VibeManager 폴더]
+//   종전 계산 = extension.js findRoot(57~66줄) + pathsLegacy(80~94줄) 사본. VS Code API 대신 설정 객체·작업 폴더 배열을 인자로 받음
+//   설정 = package.json contributes.configuration 기본값(사용자·워크스페이스 설정은 읽지 않음, 시험 결과가 PC 설정에 따라 바뀌지 않게)
+//   실제 ~/.vibe-manager/projects.json, 환경변수 VIBE_PROJECT 는 읽지 않음(registryHome = 임시 폴더, env = 사례마다 지정)
+//   Claude CLI 는 찾지 않음(resolveClaude = 고정 값). 임시 폴더는 끝에 지움
+//   사례
+//     C1 NSCM 저장소 + vibe/project.json legacy-in-repo = 종전 33키와 같음
+//     C2 project.json 없음 = 종전 계산
+//     C3 VIBE_PROJECT 가 가리키는 임시 폴더 우선(projectRoot 설정, VM 프로젝트 목록보다 앞)
+//     C4 하위 폴더에서 위로 올라가 project.json 찾기
+//     C5 projectRoot 설정이 있으면 설정 우선(위로 올라가기보다 앞)
+//     C6 project.json 구문 오류 = 종전 계산 + 경고
+//     C7 목록 파일(projects.json)의 lastSelected·selected 는 해석에 쓰지 않음. 목록은 VIBE_PROJECT id → 루트 변환에만 씀(개선안 20261202171744_SELF)
+//     T1 resolve 1,000회 소요와 종전 계산 1,000회 소요 출력(TIME 줄)
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const os = require('os');
+
+const VM = path.resolve(process.argv[2] || path.join(__dirname, '..'));
+const REPO = path.resolve(VM, '..', '..');
+let fails = 0, passes = 0;
+const ok = (c, m) => { if (c) { passes++; console.log('PASS ' + m); } else { fails++; console.log('FAIL ' + m); } };
+
+let vc;
+try { vc = require(path.join(VM, 'vibe-ctx.js')); } catch (e) { console.log('LOAD_FAIL vibe-ctx.js ' + e.message); process.exit(1); }
+
+// ── 설정: package.json 기본값 + 사례별 덮어쓰기 ──
+const pkg = JSON.parse(fs.readFileSync(path.join(VM, 'package.json'), 'utf8').replace(/^\uFEFF/, ''));
+const pkgProps = [].concat(pkg.contributes.configuration).reduce((a, x) => Object.assign(a, (x && x.properties) || {}), {});
+function mkCfg(over) {
+  over = over || {};
+  return { get(key) { if (Object.prototype.hasOwnProperty.call(over, key)) return over[key]; const p = pkgProps['vibeManager.' + key]; return p && Object.prototype.hasOwnProperty.call(p, 'default') ? p.default : undefined; } };
+}
+const EXT = path.join(os.tmpdir(), 'vm_ext_stub');
+const CLAUDE_STUB = { file: 'claude-stub', ver: '' };
+const resolveClaude = () => CLAUDE_STUB;
+
+// ── 종전 계산(extension.js 57~66, 80~94줄, workbench.js 320~324줄 docPaths) ──
+function normDrive(p) { return typeof p === 'string' ? p.replace(/^([a-z]):/, (m, d) => d.toUpperCase() + ':') : p; }
+function docPaths(root) {
+  let h = {}; try { h = JSON.parse(fs.readFileSync(path.join(root, 'tools', 'Harness', 'harness.json'), 'utf8').replace(/^\uFEFF/, '')) || {}; } catch { }
+  const rel = (h.paths && h.paths.checklistDir) || h.checklistDir || 'Doc/UI_CHECKLIST';
+  return { checklist: path.isAbsolute(rel) ? rel : path.join(root, rel) };
+}
+function legacyPaths(c, wsList) {
+  const ws = wsList.map(f => ({ uri: { fsPath: f } }));
+  const findRoot = () => {
+    let root = (c.get('projectRoot') || '').trim();
+    if (root && fs.existsSync(root)) return root;
+    const hit = ws.find(f => fs.existsSync(path.join(f.uri.fsPath, c.get('toolsDir') || 'tools/AsisFacts')));
+    if (hit) return hit.uri.fsPath;
+    for (const f of ws) { let d = f.uri.fsPath; for (let i = 0; i < 3; i++) { if (fs.existsSync(path.join(d, 'tools', 'AsisFacts'))) return d; d = path.dirname(d); } }
+    const def = process.platform === 'win32' ? 'C:\\Projects\\NSCM' : path.join(process.env.HOME || '', 'Projects', 'NSCM');
+    return fs.existsSync(def) ? def : (ws[0] ? ws[0].uri.fsPath : '');
+  };
+  const root = normDrive(findRoot());
+  const abs = p => (!p ? '' : path.isAbsolute(p) ? p : path.join(root, p));
+  return {
+    root, toolsDir: abs(c.get('toolsDir') || 'tools/AsisFacts'), harnessDir: abs(c.get('harnessDir') || 'tools/Harness'),
+    outDir: abs(c.get('outDir') || 'Doc/asisfacts'), tobeDir: abs(c.get('tobeDir') || 'nscm-fe'), tobeOutDir: abs(c.get('tobeOutDir') || 'Doc/tobefacts'),
+    rulesDir: abs(c.get('rulesDir') || 'tools/Harness/rules'), gapDir: abs(c.get('gapDir') || 'Doc/gap'), genDir: abs(c.get('genDir') || 'Doc/gen'),
+    vibeDir: path.join(root, '.vibe'), extDir: EXT, promptsDir: path.join(abs(c.get('harnessDir') || 'tools/Harness'), 'prompts'),
+    dbconnDir: abs(c.get('dbconnDir') || 'tools/DbConn'), reconDir: abs(c.get('reconDir') || 'tools/Recon'), e2eDir: abs(c.get('e2eDir') || 'tools/E2E'), dbOutDir: abs('Doc/db'), reconOutDir: abs('Doc/recon'), e2eOutDir: abs('Doc/e2e'), goldenDir: abs('Doc/golden'), checklistDir: (() => { try { return docPaths(root).checklist; } catch { return abs('Doc/UI_CHECKLIST'); } })(),
+    python: c.get('pythonCommand') || 'python', powershell: c.get('powershell') || 'powershell', node: c.get('nodeCommand') || 'node', claude: (() => { const s = (c.get('claudeCommand') || '').trim(); return s && s !== 'claude' ? s : resolveClaude().file; })(), claudeModel: c.get('claudeModel') || '', modelList: Array.isArray(c.get('modelList')) ? c.get('modelList') : [], permissionMode: c.get('defaultPermissionMode') || 'bypassPermissions',
+    language: (c.get('language') === 'ko' ? 'ko' : 'en'),
+    claudeDelay: Number(c.get('claudeStartupDelayMs') || 6000), agentDriver: c.get('agentDriver') || 'claude-cli', agentModel: c.get('agentModel') || 'claude-opus-5-5',
+    excludeScreens: (c.get('excludeScreenPatterns') || []).map(s => new RegExp(s)), envFiles: c.get('envFiles') || []
+  };
+}
+// 비교용 직렬화(RegExp = source)
+const ser = v => JSON.stringify(v, (k, x) => (x instanceof RegExp ? 're:' + x.source : x));
+function diffKeys(a, b) {
+  const keys = [...new Set(Object.keys(a).concat(Object.keys(b)))].filter(k => k !== 'project');
+  return keys.filter(k => ser(a[k]) !== ser(b[k])).map(k => `${k}: 해석기=${ser(a[k])} 종전=${ser(b[k])}`);
+}
+
+// ── 임시 폴더 ──
+const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 't_vibe_ctx_'));
+const REG_EMPTY = path.join(TMP, 'home_empty'); fs.mkdirSync(REG_EMPTY);
+const mk = (...p) => { const d = path.join(TMP, ...p); fs.mkdirSync(d, { recursive: true }); return d; };
+const writePj = (root, data) => { mk(path.relative(TMP, root), 'vibe'); fs.writeFileSync(path.join(root, 'vibe', 'project.json'), typeof data === 'string' ? data : JSON.stringify(data, null, 2)); };
+const PJ = id => ({ id, name: id, kind: 'conversion', layout: 'legacy-in-repo', paths: {} });
+const run = (o) => vc.resolve(Object.assign({ extensionPath: EXT, resolveClaude, env: {}, registryHome: REG_EMPTY }, o));
+
+try {
+  // C1 NSCM 저장소 + project.json legacy-in-repo
+  {
+    const pjFile = path.join(REPO, 'vibe', 'project.json');
+    let pj = null; try { pj = JSON.parse(fs.readFileSync(pjFile, 'utf8').replace(/^\uFEFF/, '')); } catch { }
+    ok(pj && pj.layout === 'legacy-in-repo', `C1 준비: ${pjFile} layout=${pj && pj.layout}`);
+    const c = mkCfg(); const r = run({ cfg: c, workspaceFolders: [{ uri: { fsPath: REPO } }] }); const L = legacyPaths(c, [REPO]);
+    const keys = Object.keys(r).filter(k => k !== 'project');
+    ok(Object.keys(L).length === 33 && keys.length === 33, `C1 키 수 해석기 ${keys.length}, 종전 ${Object.keys(L).length} (기대 33)`);
+    const d = diffKeys(r, L);
+    ok(d.length === 0, `C1 NSCM 저장소 33키 종전 값과 같음 (차이 ${d.length}${d.length ? ': ' + d.slice(0, 3).join(' | ') : ''})`);
+    ok(r.project.source === 'walkup' && r.project.id === 'NSCM' && path.resolve(r.project.file) === path.resolve(pjFile), `C1 출처=${r.project.source} id=${r.project.id} file=${r.project.file}`);
+    ok(r.project.warnings.length === 0, `C1 경고 0 (${r.project.warnings.length})`);
+  }
+  // C2 project.json 없음 = 종전 계산
+  {
+    const A = mk('c2_noproj'); mk('c2_noproj', 'tools', 'AsisFacts');
+    const c = mkCfg(); const r = run({ cfg: c, workspaceFolders: [A] }); const L = legacyPaths(c, [A]);
+    const d = diffKeys(r, L);
+    ok(r.project.source === 'legacy' && r.root === normDrive(A), `C2 출처=${r.project.source} root=${r.root}`);
+    ok(d.length === 0, `C2 project.json 없음 = 종전 계산 33키 같음 (차이 ${d.length}${d.length ? ': ' + d.slice(0, 3).join(' | ') : ''})`);
+    ok(r.project.file === '' && r.project.id === 'NSCM' && r.project.layout === 'legacy-in-repo', `C2 project 기본값 file='' id=${r.project.id} layout=${r.project.layout}`);
+  }
+  // C3 VIBE_PROJECT 우선
+  {
+    const B = mk('c3_env'); writePj(B, PJ('ENVP'));
+    const S = mk('c3_setting'); writePj(S, PJ('SETP'));
+    const home = mk('c3_home'); mk('c3_home', '.vibe-manager');
+    const G = mk('c3_reg'); writePj(G, PJ('REGP'));
+    fs.writeFileSync(path.join(home, '.vibe-manager', 'projects.json'), JSON.stringify({ selected: 'REGP', projects: [{ id: 'REGP', root: G }] }));
+    const r = run({ cfg: mkCfg({ projectRoot: S }), workspaceFolders: [REPO], env: { VIBE_PROJECT: B }, registryHome: home });
+    ok(r.project.source === 'env:VIBE_PROJECT' && r.root === normDrive(B) && r.project.id === 'ENVP', `C3 VIBE_PROJECT 폴더 우선 출처=${r.project.source} id=${r.project.id}`);
+    ok(r.harnessDir === path.join(normDrive(B), 'tools/Harness') && r.vibeDir === path.join(normDrive(B), '.vibe'), `C3 경로가 VIBE_PROJECT 폴더 기준 harnessDir=${r.harnessDir}`);
+    const r2 = run({ cfg: mkCfg(), workspaceFolders: [REPO], env: { VIBE_PROJECT: path.join(B, 'vibe', 'project.json') } });
+    ok(r2.root === normDrive(B) && r2.project.source === 'env:VIBE_PROJECT', `C3 VIBE_PROJECT = project.json 파일 경로도 같은 폴더 root=${r2.root}`);
+    const r3 = run({ cfg: mkCfg(), workspaceFolders: [REPO], env: { VIBE_PROJECT: path.join(TMP, 'c3_none') } });
+    ok(r3.project.source === 'walkup' && r3.project.warnings.some(w => /VIBE_PROJECT/.test(w)), `C3 VIBE_PROJECT 폴더 없음 = 다음 순서 + 경고 (출처=${r3.project.source}, 경고 ${r3.project.warnings.length})`);
+  }
+  // C4 하위 폴더에서 위로 올라가기
+  {
+    const W = mk('c4_walk'); writePj(W, PJ('WALK')); const deep = mk('c4_walk', 'a', 'b', 'c');
+    const r = run({ cfg: mkCfg(), workspaceFolders: [deep] });
+    ok(r.project.source === 'walkup' && r.root === normDrive(W) && r.project.id === 'WALK', `C4 하위 폴더 a/b/c 에서 위로 올라가 찾음 root=${r.root} 출처=${r.project.source}`);
+    const r2 = run({ cfg: mkCfg(), workspaceFolders: [], cwd: deep });
+    ok(r2.project.source === 'walkup' && r2.root === normDrive(W), `C4 작업 폴더 없음 = cwd 에서 위로 root=${r2.root}`);
+  }
+  // C5 projectRoot 설정 우선
+  {
+    const D = mk('c5_setting'); writePj(D, PJ('SETD'));
+    const deep = path.join(TMP, 'c4_walk', 'a', 'b', 'c');
+    const r = run({ cfg: mkCfg({ projectRoot: D }), workspaceFolders: [deep] });
+    ok(r.project.source === 'setting:projectRoot' && r.root === normDrive(D) && r.project.id === 'SETD', `C5 projectRoot 설정이 위로 올라가기보다 앞 출처=${r.project.source} id=${r.project.id}`);
+    const N = mk('c5_setting_nopj'); mk('c5_setting_nopj', 'tools', 'AsisFacts');
+    const c = mkCfg({ projectRoot: N }); const r2 = run({ cfg: c, workspaceFolders: [REPO] }); const L = legacyPaths(c, [REPO]);
+    const d = diffKeys(r2, L);
+    ok(r2.project.source === 'setting:projectRoot' && d.length === 0, `C5 projectRoot(project.json 없음) = 종전 계산 33키 같음 (차이 ${d.length}${d.length ? ': ' + d.slice(0, 3).join(' | ') : ''})`);
+  }
+  // C6 project.json 구문 오류
+  {
+    const E = mk('c6_bad'); mk('c6_bad', 'tools', 'AsisFacts'); writePj(E, '{ "id": "BAD", ');
+    const c = mkCfg(); const r = run({ cfg: c, workspaceFolders: [E] }); const L = legacyPaths(c, [E]);
+    const d = diffKeys(r, L);
+    ok(r.project.source === 'legacy' && r.root === normDrive(E), `C6 구문 오류 = 종전 계산 출처=${r.project.source} root=${r.root}`);
+    ok(d.length === 0, `C6 33키 종전 값과 같음 (차이 ${d.length}${d.length ? ': ' + d.slice(0, 3).join(' | ') : ''})`);
+    ok(r.project.warnings.length === 1 && /구문 오류/.test(r.project.warnings[0]), `C6 경고 1줄: ${r.project.warnings[0] || '(없음)'}`);
+    ok(r.project.id === 'NSCM' && r.project.file === '', `C6 project 기본값(id=${r.project.id}, file='${r.project.file}')`);
+    let threw = false; try { run({ cfg: mkCfg({ projectRoot: E }), workspaceFolders: [] }); } catch { threw = true; }
+    ok(!threw, 'C6 projectRoot 가 구문 오류 폴더여도 예외 없음');
+  }
+  // C7 목록 파일 lastSelected·selected 는 해석에 쓰지 않음
+  {
+    const home = mk('c7_home'); mk('c7_home', '.vibe-manager');
+    const G = mk('c7_reg'); writePj(G, PJ('REG7')); const S = mk('c7_setting'); writePj(S, PJ('SET7'));
+    fs.writeFileSync(path.join(home, '.vibe-manager', 'projects.json'), JSON.stringify({ selected: 'REG7', lastSelected: 'REG7', projects: [{ id: 'REG7', root: G }] }));
+    const r = run({ cfg: mkCfg({ projectRoot: S }), workspaceFolders: [REPO], registryHome: home });
+    ok(r.project.source === 'setting:projectRoot' && r.project.id === 'SET7', `C7 목록 선택 안 씀 = projectRoot 설정 출처=${r.project.source} id=${r.project.id}`);
+    const r1 = run({ cfg: mkCfg(), workspaceFolders: [REPO], registryHome: home });
+    ok(r1.project.source === 'walkup' && r1.root === normDrive(REPO), `C7 목록 선택 안 씀 = 위로 찾기 출처=${r1.project.source} root=${r1.root}`);
+    const r2 = run({ cfg: mkCfg({ projectRoot: S }), workspaceFolders: [REPO], registryHome: home, env: { VIBE_PROJECT: 'SET7_NONE_ID' } });
+    ok(r2.project.source === 'setting:projectRoot' && r2.project.warnings.some(w => /VIBE_PROJECT/.test(w)), `C7 VIBE_PROJECT 가 목록에 없는 id = 다음 순서 + 경고(출처=${r2.project.source})`);
+    const r3 = run({ cfg: mkCfg(), workspaceFolders: [REPO], registryHome: home, env: { VIBE_PROJECT: 'REG7' } });
+    ok(r3.project.source === 'env:VIBE_PROJECT' && r3.project.id === 'REG7', `C7 VIBE_PROJECT = 목록 id 로 찾음 출처=${r3.project.source}`);
+  }
+  // T1 소요: resolve 1,000회 vs 종전 계산 1,000회 (NSCM 저장소, 같은 설정)
+  {
+    const N = 1000; const c = mkCfg(); const ws = [{ uri: { fsPath: REPO } }];
+    run({ cfg: c, workspaceFolders: ws }); legacyPaths(c, [REPO]); // 첫 호출(디스크 캐시) 제외
+    let t = process.hrtime.bigint(); for (let i = 0; i < N; i++) run({ cfg: c, workspaceFolders: ws }); const msR = Number(process.hrtime.bigint() - t) / 1e6;
+    t = process.hrtime.bigint(); for (let i = 0; i < N; i++) legacyPaths(c, [REPO]); const msL = Number(process.hrtime.bigint() - t) / 1e6;
+    console.log(`TIME resolve ${N}회 ${msR.toFixed(1)}ms (1회 ${(msR / N).toFixed(3)}ms) · 종전 계산 ${N}회 ${msL.toFixed(1)}ms (1회 ${(msL / N).toFixed(3)}ms) · 배율 ${(msR / msL).toFixed(2)} · ${new Date().toISOString()}`);
+    ok(msR > 0 && msL > 0, `T1 소요 두 값 측정 resolve ${msR.toFixed(1)}ms, 종전 ${msL.toFixed(1)}ms`);
+  }
+} catch (e) {
+  fails++; console.log('FAIL 예외 ' + (e && e.stack ? e.stack.split('\n').slice(0, 3).join(' | ') : e));
+} finally {
+  try { fs.rmSync(TMP, { recursive: true, force: true }); } catch { }
+}
+console.log(fails ? `SOME FAIL  PASS ${passes}  FAIL ${fails}` : `ALL PASS  ${passes}`);
+process.exit(fails ? 1 : 0);

@@ -10,7 +10,9 @@
   TO-BE 가 AS-IS 뒤에 동률 고정 키를 덧붙인 경우(접미 추가, 예 ROUTE_ID NULLS FIRST)는 PASS 에 note 로 적는다 — 결정적 순서 보장은 AS-IS 의 미정 순서보다 엄격할 뿐 다르지 않다.
 """
 import csv, os, re, sys, datetime, argparse
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 DOC = os.path.join(ROOT, 'Doc')
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

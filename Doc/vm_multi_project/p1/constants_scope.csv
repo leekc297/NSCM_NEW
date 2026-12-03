@@ -1,0 +1,23 @@
+﻿구분,폴더,파일,P0 줄,현재 줄,값 종류,세부,일치 값,표시,근거,건수
+행,tools/VibeManager,tools/VibeManager/extension.js,64,64,경로,ABS,C:\\Projects\\NSCM,해석기 경유(P1),paths() 루트 = vibe-ctx.js:97 legacyRoot 같은 값. extension.js 쪽 findRoot 는 해석기 오류 때 pathsLegacy 만 부름,1
+행,tools/VibeManager,tools/VibeManager/extension.js,76,85,폴더 이름,FEBE,nscm-fe,해석기 경유(P1),"tobeDir 기본값 = vibe-ctx.js:184 val(tobeDir, fe, nscm-fe). extension.js 쪽은 pathsLegacy 대체 계산에만 남음",1
+행,tools/VibeManager,tools/VibeManager/extension.js,252,261,화면 ID 규칙,SCR,SCP0100,"남김(P2, P4 대상)",주석 문구. 동작 값 아님,1
+행,tools/VibeManager,tools/VibeManager/extension.js,319,328,화면 ID 규칙,SCR,DMF0052,"남김(P2, P4 대상)",화면 ID 입력 기본값 DMF0052. 해석기 거치지 않음. 프로젝트별 기본 화면은 P2,1
+행,tools/VibeManager,tools/VibeManager/extension.js,328,337,폴더 이름,FEBE,nscm-fe,"남김(P2, P4 대상)",메뉴 설명 문구 nscm-fe. 해석기 거치지 않음,1
+행,tools/VibeManager,tools/VibeManager/extension.js,384,393,폴더 이름,FEBE,nscm-fe,"남김(P2, P4 대상)",룰 문서 묶음 라벨 'Git Hook (nscm-fe/.husky)'. 해석기 assetLists 와 연결 안 됨,1
+행,tools/VibeManager,tools/VibeManager/extension.js,402,411,화면 ID 규칙,SCR,SCP|SSP,"남김(P2, P4 대상)","주석 문구 SCP, SSP. 다음 줄 고정 목록 설명",1
+행,tools/VibeManager,tools/VibeManager/extension.js,404,413,화면 ID 규칙,SCR,SCP|SSP,"남김(P2, P4 대상)","VALIDATION 취합 파일 도메인 고정 ['SCP','SSP']. 해석기 화면 ID 규칙 미사용",1
+행,tools/VibeManager,tools/VibeManager/extension.js,512,521,화면 ID 규칙,SCR,SCP|SSP,"남김(P2, P4 대상)",테스트결과서 경로 Doc/테스트결과서 와 화면 ID 정규식 고정. 해석기 미사용,1
+행,tools/VibeManager,tools/VibeManager/extension.js,605,614,폴더 이름,FEBE,nscm-fe,"남김(P2, P4 대상)",점검 목록 라벨 'typescript(nscm-fe)'. 경로는 p.tobeDir(해석기 값)이나 라벨 문구는 고정,1
+행,tools/VibeManager,tools/VibeManager/package.json,61,61,경로,ABS,C:\\Projects\\NSCM,"남김(P2, P4 대상)",루트 못 찾음 안내 문구 C:\Projects\NSCM,1
+행,tools/VibeManager,tools/VibeManager/package.json,364,364,경로,ABS,C:\\Projects\\NSCM,"남김(P2, P4 대상)",projectRoot 설정 설명 문구. 값 계산은 vibe-ctx.js:97 이 하나 문구는 그대로,1
+행,tools/VibeManager,tools/VibeManager/package.json,378,378,폴더 이름,FEBE,nscm-fe,해석기 경유(P1),tobeDir 설정 기본값. legacy-in-repo 에서 vibe-ctx.js:170 val() 이 cfg 로 읽음,1
+단계 건수,,파일 146개,,,,,,"P2 대상(VM js, extension.js·package.json 제외)",nscm_constants.csv 폴더 열 기준,3345
+단계 건수,,파일 18개,,,,,,P4 대상(tools/AsisFacts),nscm_constants.csv 폴더 열 기준,82
+단계 건수,,파일 19개,,,,,,P4 대상(tools/AsisLive),nscm_constants.csv 폴더 열 기준,182
+단계 건수,,파일 4개,,,,,,P4 대상(tools/CommonSync),nscm_constants.csv 폴더 열 기준,59
+단계 건수,,파일 27개,,,,,,P4 대상(tools/DbConn),nscm_constants.csv 폴더 열 기준,1947
+단계 건수,,파일 15개,,,,,,P4 대상(tools/Docs),nscm_constants.csv 폴더 열 기준,117
+단계 건수,,파일 110개,,,,,,P4 대상(tools/E2E),nscm_constants.csv 폴더 열 기준,1083
+단계 건수,,파일 524개,,,,,,P4 대상(tools/Harness),nscm_constants.csv 폴더 열 기준,8981
+단계 건수,,파일 11개,,,,,,단계 미배정(플랜 6절 P4 행에 .claude/hooks 없음),nscm_constants.csv 폴더 열 기준,21

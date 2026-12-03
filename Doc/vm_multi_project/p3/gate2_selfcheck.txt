@@ -1,0 +1,25 @@
+# 게이트 2 engine_selfcheck.py, inventory_check.py 결과 (개선안 20261202204505_SELF_2)
+# 기준: Doc/VM_MULTI_PROJECT_PLAN_20261202.md 4.3 NSCM 회귀 게이트 2번(442줄)
+# 실행 2026-12-02 22:49:15 ~ 22:50:48
+# 판정: 둘 다 PASS, 종료 코드 0
+
+## 1. inventory_check.py
+# 명령: python -u scripts/rules/inventory_check.py
+== 룰·hook·하네스 등록 정합 점검 · 2026-12-02 22:49:16 ==
+[OK] HOOK_WIRING: settings.json 연결 14 · 없는 스크립트 0
+[OK] HOOK_COUNT: 디스크 157 · MASTER 상단 157 · MASTER §4 헤더 157 · MASTER §4 표 행 157 · CLAUDE.md §3 157 · hooks README 157
+[OK] HOOK_CATALOG: hook 157 · 어느 한 곳이라도 미등재 0 · 표에만 있고 파일 없는 이름 0
+[OK] ROUTER_REFS: 핵심 Hook 열 이름 99 · 파일 없는 것 0 · build_router --check rc 0
+[OK] VM_JSON: 단계 10 · 작업 174 · 메뉴 항목 100 · 체인 19 · 깨진 참조 0
+[OK] CHAIN_FILES: 체인 3개 파일의 도구 참조 165 · 없는 파일 0
+[OK] GATE_SCOPE: run_verify 가 직접 부르는 Python 폴더 ['tools/AsisLive', 'tools/CommonSync', 'tools/DbConn', 'tools/Harness/verify'] · 변경 게이트 감시 밖 0
+[OK] STAGE_WARN: run_verify.py 수정(12-02 16:53) 뒤 로그 0개 · 단계 예정 수 경고 0줄 (그 뒤 실행 로그 없음 = 미측정)
+[OK] REGISTRY: 도구 301 · 등록부에 없는 도구 0 · 등록부에만 있고 파일 없는 것 0
+== PASS ==
+
+## 2. engine_selfcheck.py (전체 검사)
+# 명령: python -u tools/Harness/verify/engine_selfcheck.py
+[selfcheck] full · 84.3초 · PY_COMPILE 0(신규 0) · PY_UNDEF 0(신규 0) · CTRL_CHARS 0(신규 0) · JS_SYNTAX 0(신규 0) · SPEC_SIZE 0(신규 0) · TSC 0(신규 0) · SELFTEST_JS 0(신규 0) · SELFTEST_PY 0(신규 0) · RULE_REGISTRY 0(신규 0) · GEN_SMOKE 0(신규 0) · selftest JS 49개·PY 97개 실행(DB 필요 4개 미실행)
+[selfcheck] PASS → Doc/verify/_engine_selfcheck.json
+
+# 미실행: DB 가 필요한 selftest 4개(도구가 DB 연결 없이 건너뜀)

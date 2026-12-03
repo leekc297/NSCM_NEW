@@ -1,0 +1,156 @@
+{
+  "id": "20261202171745_SELF",
+  "at": "2026-12-02T17:17:45+09:00",
+  "ms": 1796199465438,
+  "source": "self",
+  "status": "applied",
+  "sig": "n. 창 상태 키 함수 vm state key.js 신규",
+  "title": "3. 창 상태 키 함수 vm-state-key.js 신규",
+  "evidence": "플랜 3.6절 142줄(키 앞에 프로젝트 id). 실측 키: workspaceState vibeManager.runs(extension.js:15,158), vibeManager.lastId(extension.js:175,328,454,706, workbench.js:815,3346,3374,3521,3702, prompt-panel.js:121), vibe.wb.state[.n](workbench.js:806), vibe.prompt.state(prompt-panel.js:119,136). globalState vibeManager.orch.logOn(workbench.js:3262,3640), vibeManager.claudeVer(extension.js:27, PC 캐시)",
+  "targets": [
+    "tools/VibeManager/vm-state-key.js (신규)",
+    "tools/VibeManager/test/t_state_key.js (신규)"
+  ],
+  "before_after": "없음 → key(projectId, name): NSCM = 종전 이름 그대로(이전 값 이전 0, 회귀 0), 그 밖 = `<id>:<name>`. 대상 키 표(위 5종)와 제외 키(claudeVer = PC 캐시) 목록을 모듈에 둠",
+  "verify": "node test/t_state_key.js ALL PASS: NSCM 5키 = 종전 문자열과 같음, 다른 id = 접두 붙음, 제외 키 접두 없음",
+  "rollback": "신규 2파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T17:22:34+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T17:25:43+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 61개 파일 통과, 시험 160/160개 파일 통과(PASS 3685, FAIL 0)(시험 다시 잼: 앞 S2 도중 변경(사유 미기록)), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261202_self1722"
+    },
+    {
+      "at": "2026-12-02T17:25:48+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02 17:27:09",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261202172707_SELF"
+    },
+    {
+      "at": "2026-12-02T17:35:00+09:00",
+      "by": "VMO",
+      "what": "대상 밖 새 파일 2개 치움(이름 끝 .bak_failed_20261202171745_SELF): tools/VibeManager/test/t_state_key.js, tools/VibeManager/vm-state-key.js"
+    },
+    {
+      "at": "2026-12-02T17:35:00+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 5건(어느 안 때문인지 가리지 않음): S1 orch-jarvis.js 정의 안 된 이름 'JV_OBJS': 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) / S1 orch-jarvis.js 정의 안 된 이름 '$': 96, 96, 96, 96, 96줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집만 되돌림(대상 파일 0개) · 1건씩 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-02T17-25-48_20261202171745SELF_claude_orch.log",
+      "sec": 72,
+      "costUsd": 0.7354423,
+      "files": [
+        "tools/VibeManager/orch-heal.js",
+        "tools/VibeManager/test/t_orch_heal.js",
+        "tools/Harness/vibe_ctx.py",
+        "tools/VibeManager/orch-jarvis.js",
+        "tools/VibeManager/test/t_state_key.js",
+        "tools/VibeManager/vibe-ctx.js",
+        "tools/VibeManager/vm-state-key.js"
+      ]
+    },
+    {
+      "at": "2026-12-02T18:30:46+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T18:30:53+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 64개 파일 실패 11, 시험 162/162개 파일 통과(PASS 3843, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 18:30:26), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261202_self1830"
+    },
+    {
+      "at": "2026-12-02T18:30:56+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T18:33:51+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 65개 파일 실패 11, 시험 163/163개 파일 통과(PASS 3865, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-state-key.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-02T18:33:51+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 18:31:04 node test/t_state_key.js = 'Cannot find module' 로 실행 불가(파일 없음) → 반영 뒤 2026-12-02 18:31:43 node --check vm-state-key.js 통과, node --check test/t_state_key.js 통과, node test/t_state_key.js . = PASS 22, FAIL 0, 'ALL PASS' · 변경 2개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/test/t_state_key.js, tools/VibeManager/vm-state-key.js",
+      "log": ".vibe\\logs\\2026-12-02T18-30-57_claude_orch.log",
+      "sec": 57,
+      "costUsd": 0.6155769000000001,
+      "files": [
+        "tools/VibeManager/test/t_state_key.js",
+        "tools/VibeManager/vm-state-key.js"
+      ]
+    },
+    {
+      "at": "2026-12-02T19:28:27+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-02T19:27:32+09:00"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738x",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796203844434,
+  "autoFp": "30fb20005f",
+  "applyStartMs": 1796203856525,
+  "verifyJudge": {
+    "at": "2026-12-02T18:31:58+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "noWave": true,
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 65개 파일 실패 11, 시험 163/163개 파일 통과(PASS 3865, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self1830",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-state-key.js"
+  ],
+  "appliedMs": 1796204031401,
+  "synced": [
+    "vm-state-key.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node test/t_state_key.js . : PASS 22줄, FAIL 0줄, 마지막 줄 ALL PASS. NSCM, id 없음 5키 = 종전 문자열, PartnerERP_SAMWON = 'PartnerERP_SAMWON:<키>', vibe.wb.state.2 도 같은 규칙, claudeVer 는 다른 id 에서도 접두 없음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-state-key.js",
+      "tools/VibeManager/test/t_state_key.js"
+    ],
+    "verify_result": "반영 전 18:31:04 node test/t_state_key.js = 'Cannot find module' 로 실행 불가(파일 없음) → 반영 뒤 2026-12-02 18:31:43 node --check vm-state-key.js 통과, node --check test/t_state_key.js 통과, node test/t_state_key.js . = PASS 22, FAIL 0, 'ALL PASS'",
+    "note": "신규 2파일만 만듦. 기존 VM 코드(extension.js, workbench.js, prompt-panel.js)는 고치지 않았고 새 함수를 호출하는 곳은 아직 없음. 키 위치 표기는 개선안 근거 대신 이번 검색 결과 줄 번호로 적음: lastId 에 workbench.js 3378,3525,3705,3709 와 prompt-panel.js 126 추가, orch.logOn 3640 → 3643, prompt.state 에 prompt-panel.js 125 추가. vibe.wb.state 는 두 번째 창부터 'vibe.wb.state.<n>' 이라 같은 규칙으로 접두를 붙이고 시험에 넣음. vm-state-key.js 는 0af975be 와 겹치지 않는 신규 파일임. S2 전체 시험은 VMO 가 돌림. 걸린 시간 39초."
+  },
+  "snap": "prop_20261202171745_SELF",
+  "effectiveMs": 1796207252351,
+  "effectiveAt": "2026-12-02T19:27:32+09:00"
+}

@@ -1,9 +1,9 @@
 {
- "at": "2026-12-02 11:00:44",
- "fingerprint": "efdab30ee842d18019b9a04f356a92701a34f966",
+ "at": "2026-12-03 09:46:30",
+ "fingerprint": "f628248d1b9a67c1cde4a8b45637690ed6195ddf",
  "totals": {
   "T5": 1,
-  "T6": 96
+  "T6": 98
  },
  "clusters": [
   {
@@ -44,10 +44,10 @@
    "screens": [],
    "area": "ASISLIVE",
    "refs": [
-    "tools/AsisLive/asis_live_excel.py:80"
+    "tools/AsisLive/asis_live_excel.py:83"
    ],
    "samples": [
-    "argv tools/AsisLive/asis_live_excel.py:80, 쓰기 tools/AsisLive/asis_live_excel.py:39"
+    "argv tools/AsisLive/asis_live_excel.py:83, 쓰기 tools/AsisLive/asis_live_excel.py:42"
    ]
   },
   {
@@ -72,10 +72,10 @@
    "screens": [],
    "area": "TOOLS",
    "refs": [
-    "tools/AsisLocal/gen_foxquery_supplement.py:11"
+    "tools/AsisLocal/gen_foxquery_supplement.py:19"
    ],
    "samples": [
-    "argv tools/AsisLocal/gen_foxquery_supplement.py:11, 쓰기 tools/AsisLocal/gen_foxquery_supplement.py:98"
+    "argv tools/AsisLocal/gen_foxquery_supplement.py:19, 쓰기 tools/AsisLocal/gen_foxquery_supplement.py:106"
    ]
   },
   {
@@ -100,10 +100,10 @@
    "screens": [],
    "area": "TOOLS",
    "refs": [
-    "tools/DbConn/export_tobe_meta.py:51"
+    "tools/DbConn/export_tobe_meta.py:55"
    ],
    "samples": [
-    "argv tools/DbConn/export_tobe_meta.py:51, 쓰기 tools/DbConn/export_tobe_meta.py:65"
+    "argv tools/DbConn/export_tobe_meta.py:55, 쓰기 tools/DbConn/export_tobe_meta.py:69"
    ]
   },
   {
@@ -114,10 +114,10 @@
    "screens": [],
    "area": "TOOLS",
    "refs": [
-    "tools/DbConn/gen_golden_cases.py:64"
+    "tools/DbConn/gen_golden_cases.py:72"
    ],
    "samples": [
-    "argv tools/DbConn/gen_golden_cases.py:64, 쓰기 tools/DbConn/gen_golden_cases.py:93"
+    "argv tools/DbConn/gen_golden_cases.py:72, 쓰기 tools/DbConn/gen_golden_cases.py:101"
    ]
   },
   {
@@ -156,10 +156,10 @@
    "screens": [],
    "area": "DOCS_TOOL",
    "refs": [
-    "tools/Docs/doc_style.py:690"
+    "tools/Docs/doc_style.py:700"
    ],
    "samples": [
-    "argv tools/Docs/doc_style.py:690, 쓰기 tools/Docs/doc_style.py:380"
+    "argv tools/Docs/doc_style.py:700, 쓰기 tools/Docs/doc_style.py:390"
    ]
   },
   {
@@ -170,10 +170,10 @@
    "screens": [],
    "area": "DOCS_TOOL",
    "refs": [
-    "tools/Docs/make_docs.py:31"
+    "tools/Docs/make_docs.py:42"
    ],
    "samples": [
-    "argv tools/Docs/make_docs.py:31, 쓰기 tools/Docs/make_docs.py:897"
+    "argv tools/Docs/make_docs.py:42, 쓰기 tools/Docs/make_docs.py:908"
    ]
   },
   {
@@ -184,10 +184,10 @@
    "screens": [],
    "area": "DOCS_TOOL",
    "refs": [
-    "tools/Docs/make_testcases.py:986"
+    "tools/Docs/make_testcases.py:997"
    ],
    "samples": [
-    "argv tools/Docs/make_testcases.py:986, 쓰기 tools/Docs/make_testcases.py:977"
+    "argv tools/Docs/make_testcases.py:997, 쓰기 tools/Docs/make_testcases.py:988"
    ]
   },
   {
@@ -198,10 +198,10 @@
    "screens": [],
    "area": "DOCS_TOOL",
    "refs": [
-    "tools/Docs/md2xlsx.py:21"
+    "tools/Docs/md2xlsx.py:32"
    ],
    "samples": [
-    "argv tools/Docs/md2xlsx.py:21, 쓰기 tools/Docs/md2xlsx.py:113"
+    "argv tools/Docs/md2xlsx.py:32, 쓰기 tools/Docs/md2xlsx.py:124"
    ]
   },
   {
@@ -212,10 +212,10 @@
    "screens": [],
    "area": "DOCS_TOOL",
    "refs": [
-    "tools/Docs/ui_design_lookup.py:679"
+    "tools/Docs/ui_design_lookup.py:680"
    ],
    "samples": [
-    "argv tools/Docs/ui_design_lookup.py:679, 쓰기 tools/Docs/ui_design_lookup.py:542"
+    "argv tools/Docs/ui_design_lookup.py:680, 쓰기 tools/Docs/ui_design_lookup.py:542"
    ]
   },
   {
@@ -240,10 +240,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/_tmp_new_sort.py:151"
+    "tools/Harness/verify/_tmp_new_sort.py:153"
    ],
    "samples": [
-    "argv tools/Harness/verify/_tmp_new_sort.py:151, 쓰기 tools/Harness/verify/_tmp_new_sort.py:143"
+    "argv tools/Harness/verify/_tmp_new_sort.py:153, 쓰기 tools/Harness/verify/_tmp_new_sort.py:145"
    ]
   },
   {
@@ -254,10 +254,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/a1_live.py:252"
+    "tools/Harness/verify/a1_live.py:256"
    ],
    "samples": [
-    "argv tools/Harness/verify/a1_live.py:252, 쓰기 tools/Harness/verify/a1_live.py:327"
+    "argv tools/Harness/verify/a1_live.py:256, 쓰기 tools/Harness/verify/a1_live.py:331"
    ]
   },
   {
@@ -268,10 +268,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/align_check.py:55"
+    "tools/Harness/verify/align_check.py:57"
    ],
    "samples": [
-    "argv tools/Harness/verify/align_check.py:55, 쓰기 tools/Harness/verify/align_check.py:124"
+    "argv tools/Harness/verify/align_check.py:57, 쓰기 tools/Harness/verify/align_check.py:126"
    ]
   },
   {
@@ -282,10 +282,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/all_cols_check.py:240"
+    "tools/Harness/verify/all_cols_check.py:243"
    ],
    "samples": [
-    "argv tools/Harness/verify/all_cols_check.py:240, 쓰기 tools/Harness/verify/all_cols_check.py:181"
+    "argv tools/Harness/verify/all_cols_check.py:243, 쓰기 tools/Harness/verify/all_cols_check.py:184"
    ]
   },
   {
@@ -296,10 +296,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/asis_fp.py:117"
+    "tools/Harness/verify/asis_fp.py:120"
    ],
    "samples": [
-    "argv tools/Harness/verify/asis_fp.py:117, 쓰기 tools/Harness/verify/asis_fp.py:69"
+    "argv tools/Harness/verify/asis_fp.py:120, 쓰기 tools/Harness/verify/asis_fp.py:72"
    ]
   },
   {
@@ -310,10 +310,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/asis_live_ingest.py:72"
+    "tools/Harness/verify/asis_live_ingest.py:74"
    ],
    "samples": [
-    "argv tools/Harness/verify/asis_live_ingest.py:72, 쓰기 tools/Harness/verify/asis_live_ingest.py:33"
+    "argv tools/Harness/verify/asis_live_ingest.py:74, 쓰기 tools/Harness/verify/asis_live_ingest.py:35"
    ]
   },
   {
@@ -324,10 +324,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/asis_live_rows.py:150"
+    "tools/Harness/verify/asis_live_rows.py:153"
    ],
    "samples": [
-    "argv tools/Harness/verify/asis_live_rows.py:150, 쓰기 tools/Harness/verify/asis_live_rows.py:156"
+    "argv tools/Harness/verify/asis_live_rows.py:153, 쓰기 tools/Harness/verify/asis_live_rows.py:159"
    ]
   },
   {
@@ -338,10 +338,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/b7_check.py:126"
+    "tools/Harness/verify/b7_check.py:128"
    ],
    "samples": [
-    "argv tools/Harness/verify/b7_check.py:126, 쓰기 tools/Harness/verify/b7_check.py:164"
+    "argv tools/Harness/verify/b7_check.py:128, 쓰기 tools/Harness/verify/b7_check.py:166"
    ]
   },
   {
@@ -352,10 +352,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/bg_style_check.py:85"
+    "tools/Harness/verify/bg_style_check.py:87"
    ],
    "samples": [
-    "argv tools/Harness/verify/bg_style_check.py:85, 쓰기 tools/Harness/verify/bg_style_check.py:78"
+    "argv tools/Harness/verify/bg_style_check.py:87, 쓰기 tools/Harness/verify/bg_style_check.py:80"
    ]
   },
   {
@@ -366,10 +366,10 @@
    "screens": [],
    "area": "CHECKER",
    "refs": [
-    "tools/Harness/verify/checker_regress.py:39"
+    "tools/Harness/verify/checker_regress.py:42"
    ],
    "samples": [
-    "argv tools/Harness/verify/checker_regress.py:39, 쓰기 tools/Harness/verify/checker_regress.py:28"
+    "argv tools/Harness/verify/checker_regress.py:42, 쓰기 tools/Harness/verify/checker_regress.py:31"
    ]
   },
   {
@@ -380,10 +380,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/combo_live_check.py:154"
+    "tools/Harness/verify/combo_live_check.py:156"
    ],
    "samples": [
-    "argv tools/Harness/verify/combo_live_check.py:154, 쓰기 tools/Harness/verify/combo_live_check.py:146"
+    "argv tools/Harness/verify/combo_live_check.py:156, 쓰기 tools/Harness/verify/combo_live_check.py:148"
    ]
   },
   {
@@ -394,10 +394,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/combo_oracle.py:857"
+    "tools/Harness/verify/combo_oracle.py:859"
    ],
    "samples": [
-    "argv tools/Harness/verify/combo_oracle.py:857, 쓰기 tools/Harness/verify/combo_oracle.py:1326"
+    "argv tools/Harness/verify/combo_oracle.py:859, 쓰기 tools/Harness/verify/combo_oracle.py:1328"
    ]
   },
   {
@@ -408,10 +408,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/db_ref_check.py:459"
+    "tools/Harness/verify/db_ref_check.py:462"
    ],
    "samples": [
-    "argv tools/Harness/verify/db_ref_check.py:459, 쓰기 tools/Harness/verify/db_ref_check.py:450"
+    "argv tools/Harness/verify/db_ref_check.py:462, 쓰기 tools/Harness/verify/db_ref_check.py:453"
    ]
   },
   {
@@ -422,10 +422,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/decisions.py:113"
+    "tools/Harness/verify/decisions.py:115"
    ],
    "samples": [
-    "argv tools/Harness/verify/decisions.py:113, 쓰기 tools/Harness/verify/decisions.py:143"
+    "argv tools/Harness/verify/decisions.py:115, 쓰기 tools/Harness/verify/decisions.py:145"
    ]
   },
   {
@@ -436,10 +436,10 @@
    "screens": [],
    "area": "CHECKER",
    "refs": [
-    "tools/Harness/verify/dedup_pre.py:231"
+    "tools/Harness/verify/dedup_pre.py:234"
    ],
    "samples": [
-    "argv tools/Harness/verify/dedup_pre.py:231, 쓰기 tools/Harness/verify/dedup_pre.py:167"
+    "argv tools/Harness/verify/dedup_pre.py:234, 쓰기 tools/Harness/verify/dedup_pre.py:170"
    ]
   },
   {
@@ -450,10 +450,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/diagnose_layer.py:110"
+    "tools/Harness/verify/diagnose_layer.py:112"
    ],
    "samples": [
-    "argv tools/Harness/verify/diagnose_layer.py:110, 쓰기 tools/Harness/verify/diagnose_layer.py:177"
+    "argv tools/Harness/verify/diagnose_layer.py:112, 쓰기 tools/Harness/verify/diagnose_layer.py:179"
    ]
   },
   {
@@ -464,10 +464,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/diff_ingest.py:76"
+    "tools/Harness/verify/diff_ingest.py:78"
    ],
    "samples": [
-    "argv tools/Harness/verify/diff_ingest.py:76, 쓰기 tools/Harness/verify/diff_ingest.py:140"
+    "argv tools/Harness/verify/diff_ingest.py:78, 쓰기 tools/Harness/verify/diff_ingest.py:142"
    ]
   },
   {
@@ -478,10 +478,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/diff_verify.py:428"
+    "tools/Harness/verify/diff_verify.py:430"
    ],
    "samples": [
-    "argv tools/Harness/verify/diff_verify.py:428, 쓰기 tools/Harness/verify/diff_verify.py:49"
+    "argv tools/Harness/verify/diff_verify.py:430, 쓰기 tools/Harness/verify/diff_verify.py:51"
    ]
   },
   {
@@ -492,10 +492,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/display_sort_check.py:80"
+    "tools/Harness/verify/display_sort_check.py:83"
    ],
    "samples": [
-    "argv tools/Harness/verify/display_sort_check.py:80, 쓰기 tools/Harness/verify/display_sort_check.py:72"
+    "argv tools/Harness/verify/display_sort_check.py:83, 쓰기 tools/Harness/verify/display_sort_check.py:75"
    ]
   },
   {
@@ -506,10 +506,24 @@
    "screens": [],
    "area": "CHKSPEED",
    "refs": [
-    "tools/Harness/verify/dup_audit.py:161"
+    "tools/Harness/verify/dup_audit.py:164"
    ],
    "samples": [
-    "argv tools/Harness/verify/dup_audit.py:161, 쓰기 tools/Harness/verify/dup_audit.py:125"
+    "argv tools/Harness/verify/dup_audit.py:164, 쓰기 tools/Harness/verify/dup_audit.py:128"
+   ]
+  },
+  {
+   "key": "T6|tools/Harness/verify/e2e_reuse.py|argv",
+   "kind": "T6",
+   "what": "옵션 이름 검사 없음: tools/Harness/verify/e2e_reuse.py 모르는 옵션을 막는 분기 없이 쓰기",
+   "count": 1,
+   "screens": [],
+   "area": "VERIFY",
+   "refs": [
+    "tools/Harness/verify/e2e_reuse.py:610"
+   ],
+   "samples": [
+    "argv tools/Harness/verify/e2e_reuse.py:610, 쓰기 tools/Harness/verify/e2e_reuse.py:243"
    ]
   },
   {
@@ -520,10 +534,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/e2e_suite_ingest.py:77"
+    "tools/Harness/verify/e2e_suite_ingest.py:80"
    ],
    "samples": [
-    "argv tools/Harness/verify/e2e_suite_ingest.py:77, 쓰기 tools/Harness/verify/e2e_suite_ingest.py:196"
+    "argv tools/Harness/verify/e2e_suite_ingest.py:80, 쓰기 tools/Harness/verify/e2e_suite_ingest.py:199"
    ]
   },
   {
@@ -534,10 +548,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/engine_gate.py:367"
+    "tools/Harness/verify/engine_gate.py:370"
    ],
    "samples": [
-    "argv tools/Harness/verify/engine_gate.py:367, 쓰기 tools/Harness/verify/engine_gate.py:139"
+    "argv tools/Harness/verify/engine_gate.py:370, 쓰기 tools/Harness/verify/engine_gate.py:142"
    ]
   },
   {
@@ -548,10 +562,10 @@
    "screens": [],
    "area": "FACTS",
    "refs": [
-    "tools/Harness/verify/facts_append_tables.py:70"
+    "tools/Harness/verify/facts_append_tables.py:72"
    ],
    "samples": [
-    "argv tools/Harness/verify/facts_append_tables.py:70, 쓰기 tools/Harness/verify/facts_append_tables.py:88"
+    "argv tools/Harness/verify/facts_append_tables.py:72, 쓰기 tools/Harness/verify/facts_append_tables.py:90"
    ]
   },
   {
@@ -562,10 +576,10 @@
    "screens": [],
    "area": "FACTS",
    "refs": [
-    "tools/Harness/verify/facts_auth.py:320"
+    "tools/Harness/verify/facts_auth.py:323"
    ],
    "samples": [
-    "argv tools/Harness/verify/facts_auth.py:320, 쓰기 tools/Harness/verify/facts_auth.py:330"
+    "argv tools/Harness/verify/facts_auth.py:323, 쓰기 tools/Harness/verify/facts_auth.py:333"
    ]
   },
   {
@@ -576,10 +590,10 @@
    "screens": [],
    "area": "FACTS",
    "refs": [
-    "tools/Harness/verify/facts_auth_combo.py:34"
+    "tools/Harness/verify/facts_auth_combo.py:37"
    ],
    "samples": [
-    "argv tools/Harness/verify/facts_auth_combo.py:34, 쓰기 tools/Harness/verify/facts_auth_combo.py:68"
+    "argv tools/Harness/verify/facts_auth_combo.py:37, 쓰기 tools/Harness/verify/facts_auth_combo.py:71"
    ]
   },
   {
@@ -590,10 +604,10 @@
    "screens": [],
    "area": "FACTS",
    "refs": [
-    "tools/Harness/verify/facts_auth_db.py:162"
+    "tools/Harness/verify/facts_auth_db.py:165"
    ],
    "samples": [
-    "argv tools/Harness/verify/facts_auth_db.py:162, 쓰기 tools/Harness/verify/facts_auth_db.py:38"
+    "argv tools/Harness/verify/facts_auth_db.py:165, 쓰기 tools/Harness/verify/facts_auth_db.py:41"
    ]
   },
   {
@@ -604,10 +618,10 @@
    "screens": [],
    "area": "FACTS",
    "refs": [
-    "tools/Harness/verify/facts_cellclear.py:91"
+    "tools/Harness/verify/facts_cellclear.py:93"
    ],
    "samples": [
-    "argv tools/Harness/verify/facts_cellclear.py:91, 쓰기 tools/Harness/verify/facts_cellclear.py:83"
+    "argv tools/Harness/verify/facts_cellclear.py:93, 쓰기 tools/Harness/verify/facts_cellclear.py:85"
    ]
   },
   {
@@ -618,10 +632,10 @@
    "screens": [],
    "area": "FACTS",
    "refs": [
-    "tools/Harness/verify/facts_cellrules.py:97"
+    "tools/Harness/verify/facts_cellrules.py:99"
    ],
    "samples": [
-    "argv tools/Harness/verify/facts_cellrules.py:97, 쓰기 tools/Harness/verify/facts_cellrules.py:349"
+    "argv tools/Harness/verify/facts_cellrules.py:99, 쓰기 tools/Harness/verify/facts_cellrules.py:351"
    ]
   },
   {
@@ -632,10 +646,10 @@
    "screens": [],
    "area": "FACTS",
    "refs": [
-    "tools/Harness/verify/facts_combosrc.py:469"
+    "tools/Harness/verify/facts_combosrc.py:471"
    ],
    "samples": [
-    "argv tools/Harness/verify/facts_combosrc.py:469, 쓰기 tools/Harness/verify/facts_combosrc.py:744"
+    "argv tools/Harness/verify/facts_combosrc.py:471, 쓰기 tools/Harness/verify/facts_combosrc.py:746"
    ]
   },
   {
@@ -646,10 +660,10 @@
    "screens": [],
    "area": "FACTS",
    "refs": [
-    "tools/Harness/verify/facts_combovalues.py:28"
+    "tools/Harness/verify/facts_combovalues.py:30"
    ],
    "samples": [
-    "argv tools/Harness/verify/facts_combovalues.py:28, 쓰기 tools/Harness/verify/facts_combovalues.py:86"
+    "argv tools/Harness/verify/facts_combovalues.py:30, 쓰기 tools/Harness/verify/facts_combovalues.py:88"
    ]
   },
   {
@@ -660,10 +674,10 @@
    "screens": [],
    "area": "FACTS",
    "refs": [
-    "tools/Harness/verify/facts_defcols.py:136"
+    "tools/Harness/verify/facts_defcols.py:139"
    ],
    "samples": [
-    "argv tools/Harness/verify/facts_defcols.py:136, 쓰기 tools/Harness/verify/facts_defcols.py:194"
+    "argv tools/Harness/verify/facts_defcols.py:139, 쓰기 tools/Harness/verify/facts_defcols.py:197"
    ]
   },
   {
@@ -674,10 +688,10 @@
    "screens": [],
    "area": "FACTS",
    "refs": [
-    "tools/Harness/verify/facts_dyncols.py:91"
+    "tools/Harness/verify/facts_dyncols.py:93"
    ],
    "samples": [
-    "argv tools/Harness/verify/facts_dyncols.py:91, 쓰기 tools/Harness/verify/facts_dyncols.py:144"
+    "argv tools/Harness/verify/facts_dyncols.py:93, 쓰기 tools/Harness/verify/facts_dyncols.py:146"
    ]
   },
   {
@@ -688,10 +702,10 @@
    "screens": [],
    "area": "FACTS",
    "refs": [
-    "tools/Harness/verify/facts_gridcols.py:120"
+    "tools/Harness/verify/facts_gridcols.py:122"
    ],
    "samples": [
-    "argv tools/Harness/verify/facts_gridcols.py:120, 쓰기 tools/Harness/verify/facts_gridcols.py:56"
+    "argv tools/Harness/verify/facts_gridcols.py:122, 쓰기 tools/Harness/verify/facts_gridcols.py:58"
    ]
   },
   {
@@ -702,10 +716,10 @@
    "screens": [],
    "area": "FACTS",
    "refs": [
-    "tools/Harness/verify/facts_popup.py:418"
+    "tools/Harness/verify/facts_popup.py:420"
    ],
    "samples": [
-    "argv tools/Harness/verify/facts_popup.py:418, 쓰기 tools/Harness/verify/facts_popup.py:412"
+    "argv tools/Harness/verify/facts_popup.py:420, 쓰기 tools/Harness/verify/facts_popup.py:414"
    ]
   },
   {
@@ -730,10 +744,10 @@
    "screens": [],
    "area": "FACTS",
    "refs": [
-    "tools/Harness/verify/facts_popup_golden.py:133"
+    "tools/Harness/verify/facts_popup_golden.py:135"
    ],
    "samples": [
-    "argv tools/Harness/verify/facts_popup_golden.py:133, 쓰기 tools/Harness/verify/facts_popup_golden.py:124"
+    "argv tools/Harness/verify/facts_popup_golden.py:135, 쓰기 tools/Harness/verify/facts_popup_golden.py:126"
    ]
   },
   {
@@ -744,10 +758,10 @@
    "screens": [],
    "area": "FACTS",
    "refs": [
-    "tools/Harness/verify/facts_popup_meta.py:62"
+    "tools/Harness/verify/facts_popup_meta.py:64"
    ],
    "samples": [
-    "argv tools/Harness/verify/facts_popup_meta.py:62, 쓰기 tools/Harness/verify/facts_popup_meta.py:54"
+    "argv tools/Harness/verify/facts_popup_meta.py:64, 쓰기 tools/Harness/verify/facts_popup_meta.py:56"
    ]
   },
   {
@@ -758,10 +772,10 @@
    "screens": [],
    "area": "FACTS",
    "refs": [
-    "tools/Harness/verify/facts_prereq.py:112"
+    "tools/Harness/verify/facts_prereq.py:114"
    ],
    "samples": [
-    "argv tools/Harness/verify/facts_prereq.py:112, 쓰기 tools/Harness/verify/facts_prereq.py:104"
+    "argv tools/Harness/verify/facts_prereq.py:114, 쓰기 tools/Harness/verify/facts_prereq.py:106"
    ]
   },
   {
@@ -772,10 +786,10 @@
    "screens": [],
    "area": "FACTS",
    "refs": [
-    "tools/Harness/verify/facts_sortrules.py:272"
+    "tools/Harness/verify/facts_sortrules.py:274"
    ],
    "samples": [
-    "argv tools/Harness/verify/facts_sortrules.py:272, 쓰기 tools/Harness/verify/facts_sortrules.py:264"
+    "argv tools/Harness/verify/facts_sortrules.py:274, 쓰기 tools/Harness/verify/facts_sortrules.py:266"
    ]
   },
   {
@@ -786,10 +800,10 @@
    "screens": [],
    "area": "CHECKER",
    "refs": [
-    "tools/Harness/verify/feature_inventory.py:162"
+    "tools/Harness/verify/feature_inventory.py:164"
    ],
    "samples": [
-    "argv tools/Harness/verify/feature_inventory.py:162, 쓰기 tools/Harness/verify/feature_inventory.py:178"
+    "argv tools/Harness/verify/feature_inventory.py:164, 쓰기 tools/Harness/verify/feature_inventory.py:180"
    ]
   },
   {
@@ -800,10 +814,10 @@
    "screens": [],
    "area": "GENCAND",
    "refs": [
-    "tools/Harness/verify/gen_candidate_scan.py:324"
+    "tools/Harness/verify/gen_candidate_scan.py:326"
    ],
    "samples": [
-    "argv tools/Harness/verify/gen_candidate_scan.py:324, 쓰기 tools/Harness/verify/gen_candidate_scan.py:316"
+    "argv tools/Harness/verify/gen_candidate_scan.py:326, 쓰기 tools/Harness/verify/gen_candidate_scan.py:318"
    ]
   },
   {
@@ -814,10 +828,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/gen_param_map.py:575"
+    "tools/Harness/verify/gen_param_map.py:579"
    ],
    "samples": [
-    "argv tools/Harness/verify/gen_param_map.py:575, 쓰기 tools/Harness/verify/gen_param_map.py:203"
+    "argv tools/Harness/verify/gen_param_map.py:579, 쓰기 tools/Harness/verify/gen_param_map.py:207"
    ]
   },
   {
@@ -828,10 +842,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/gen_param_map_manual.py:24"
+    "tools/Harness/verify/gen_param_map_manual.py:27"
    ],
    "samples": [
-    "argv tools/Harness/verify/gen_param_map_manual.py:24, 쓰기 tools/Harness/verify/gen_param_map_manual.py:49"
+    "argv tools/Harness/verify/gen_param_map_manual.py:27, 쓰기 tools/Harness/verify/gen_param_map_manual.py:52"
    ]
   },
   {
@@ -842,10 +856,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/i18n_lang_check.py:231"
+    "tools/Harness/verify/i18n_lang_check.py:234"
    ],
    "samples": [
-    "argv tools/Harness/verify/i18n_lang_check.py:231, 쓰기 tools/Harness/verify/i18n_lang_check.py:222"
+    "argv tools/Harness/verify/i18n_lang_check.py:234, 쓰기 tools/Harness/verify/i18n_lang_check.py:225"
    ]
   },
   {
@@ -856,10 +870,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/impl_engine.py:55"
+    "tools/Harness/verify/impl_engine.py:59"
    ],
    "samples": [
-    "argv tools/Harness/verify/impl_engine.py:55, 쓰기 tools/Harness/verify/impl_engine.py:149"
+    "argv tools/Harness/verify/impl_engine.py:59, 쓰기 tools/Harness/verify/impl_engine.py:153"
    ]
   },
   {
@@ -870,10 +884,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/keyset_guard.py:92"
+    "tools/Harness/verify/keyset_guard.py:94"
    ],
    "samples": [
-    "argv tools/Harness/verify/keyset_guard.py:92, 쓰기 tools/Harness/verify/keyset_guard.py:47"
+    "argv tools/Harness/verify/keyset_guard.py:94, 쓰기 tools/Harness/verify/keyset_guard.py:49"
    ]
   },
   {
@@ -884,10 +898,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/ledger_guard.py:34"
+    "tools/Harness/verify/ledger_guard.py:36"
    ],
    "samples": [
-    "argv tools/Harness/verify/ledger_guard.py:34, 쓰기 tools/Harness/verify/ledger_guard.py:101"
+    "argv tools/Harness/verify/ledger_guard.py:36, 쓰기 tools/Harness/verify/ledger_guard.py:103"
    ]
   },
   {
@@ -898,10 +912,10 @@
    "screens": [],
    "area": "CHECKER",
    "refs": [
-    "tools/Harness/verify/llm_call.py:341"
+    "tools/Harness/verify/llm_call.py:345"
    ],
    "samples": [
-    "argv tools/Harness/verify/llm_call.py:341, 쓰기 tools/Harness/verify/llm_call.py:86"
+    "argv tools/Harness/verify/llm_call.py:345, 쓰기 tools/Harness/verify/llm_call.py:90"
    ]
   },
   {
@@ -912,10 +926,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/lookup_check.py:150"
+    "tools/Harness/verify/lookup_check.py:153"
    ],
    "samples": [
-    "argv tools/Harness/verify/lookup_check.py:150, 쓰기 tools/Harness/verify/lookup_check.py:141"
+    "argv tools/Harness/verify/lookup_check.py:153, 쓰기 tools/Harness/verify/lookup_check.py:144"
    ]
   },
   {
@@ -926,10 +940,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/measure_by_site_check.py:113"
+    "tools/Harness/verify/measure_by_site_check.py:115"
    ],
    "samples": [
-    "argv tools/Harness/verify/measure_by_site_check.py:113, 쓰기 tools/Harness/verify/measure_by_site_check.py:72"
+    "argv tools/Harness/verify/measure_by_site_check.py:115, 쓰기 tools/Harness/verify/measure_by_site_check.py:74"
    ]
   },
   {
@@ -940,10 +954,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/measure_sweep.py:130"
+    "tools/Harness/verify/measure_sweep.py:133"
    ],
    "samples": [
-    "argv tools/Harness/verify/measure_sweep.py:130, 쓰기 tools/Harness/verify/measure_sweep.py:83"
+    "argv tools/Harness/verify/measure_sweep.py:133, 쓰기 tools/Harness/verify/measure_sweep.py:86"
    ]
   },
   {
@@ -954,10 +968,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/menu_auth_sync.py:158"
+    "tools/Harness/verify/menu_auth_sync.py:161"
    ],
    "samples": [
-    "argv tools/Harness/verify/menu_auth_sync.py:158, 쓰기 tools/Harness/verify/menu_auth_sync.py:127"
+    "argv tools/Harness/verify/menu_auth_sync.py:161, 쓰기 tools/Harness/verify/menu_auth_sync.py:130"
    ]
   },
   {
@@ -968,10 +982,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/meta_live_check.py:112"
+    "tools/Harness/verify/meta_live_check.py:114"
    ],
    "samples": [
-    "argv tools/Harness/verify/meta_live_check.py:112, 쓰기 tools/Harness/verify/meta_live_check.py:217"
+    "argv tools/Harness/verify/meta_live_check.py:114, 쓰기 tools/Harness/verify/meta_live_check.py:219"
    ]
   },
   {
@@ -982,10 +996,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/oracle_class.py:107"
+    "tools/Harness/verify/oracle_class.py:109"
    ],
    "samples": [
-    "argv tools/Harness/verify/oracle_class.py:107, 쓰기 tools/Harness/verify/oracle_class.py:98"
+    "argv tools/Harness/verify/oracle_class.py:109, 쓰기 tools/Harness/verify/oracle_class.py:100"
    ]
   },
   {
@@ -1010,10 +1024,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/pending_recheck.py:65"
+    "tools/Harness/verify/pending_recheck.py:67"
    ],
    "samples": [
-    "argv tools/Harness/verify/pending_recheck.py:65, 쓰기 tools/Harness/verify/pending_recheck.py:48"
+    "argv tools/Harness/verify/pending_recheck.py:67, 쓰기 tools/Harness/verify/pending_recheck.py:50"
    ]
   },
   {
@@ -1024,10 +1038,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/popup_args_check.py:654"
+    "tools/Harness/verify/popup_args_check.py:656"
    ],
    "samples": [
-    "argv tools/Harness/verify/popup_args_check.py:654, 쓰기 tools/Harness/verify/popup_args_check.py:805"
+    "argv tools/Harness/verify/popup_args_check.py:656, 쓰기 tools/Harness/verify/popup_args_check.py:807"
    ]
   },
   {
@@ -1038,10 +1052,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/popup_data_check.py:196"
+    "tools/Harness/verify/popup_data_check.py:198"
    ],
    "samples": [
-    "argv tools/Harness/verify/popup_data_check.py:196, 쓰기 tools/Harness/verify/popup_data_check.py:212"
+    "argv tools/Harness/verify/popup_data_check.py:198, 쓰기 tools/Harness/verify/popup_data_check.py:214"
    ]
   },
   {
@@ -1052,10 +1066,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/precision.py:100"
+    "tools/Harness/verify/precision.py:102"
    ],
    "samples": [
-    "argv tools/Harness/verify/precision.py:100, 쓰기 tools/Harness/verify/precision.py:94"
+    "argv tools/Harness/verify/precision.py:102, 쓰기 tools/Harness/verify/precision.py:96"
    ]
   },
   {
@@ -1066,10 +1080,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/repair_apply.py:116"
+    "tools/Harness/verify/repair_apply.py:119"
    ],
    "samples": [
-    "argv tools/Harness/verify/repair_apply.py:116, 쓰기 tools/Harness/verify/repair_apply.py:101"
+    "argv tools/Harness/verify/repair_apply.py:119, 쓰기 tools/Harness/verify/repair_apply.py:104"
    ]
   },
   {
@@ -1080,10 +1094,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/repair_plan.py:61"
+    "tools/Harness/verify/repair_plan.py:64"
    ],
    "samples": [
-    "argv tools/Harness/verify/repair_plan.py:61, 쓰기 tools/Harness/verify/repair_plan.py:55"
+    "argv tools/Harness/verify/repair_plan.py:64, 쓰기 tools/Harness/verify/repair_plan.py:58"
    ]
   },
   {
@@ -1094,10 +1108,10 @@
    "screens": [],
    "area": "CHECKER",
    "refs": [
-    "tools/Harness/verify/row_run.py:559"
+    "tools/Harness/verify/row_run.py:581"
    ],
    "samples": [
-    "argv tools/Harness/verify/row_run.py:559, 쓰기 tools/Harness/verify/row_run.py:353"
+    "argv tools/Harness/verify/row_run.py:581, 쓰기 tools/Harness/verify/row_run.py:375"
    ]
   },
   {
@@ -1108,10 +1122,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/save_audit.py:128"
+    "tools/Harness/verify/save_audit.py:130"
    ],
    "samples": [
-    "argv tools/Harness/verify/save_audit.py:128, 쓰기 tools/Harness/verify/save_audit.py:165"
+    "argv tools/Harness/verify/save_audit.py:130, 쓰기 tools/Harness/verify/save_audit.py:167"
    ]
   },
   {
@@ -1122,10 +1136,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/save_diff_targets.py:228"
+    "tools/Harness/verify/save_diff_targets.py:230"
    ],
    "samples": [
-    "argv tools/Harness/verify/save_diff_targets.py:228, 쓰기 tools/Harness/verify/save_diff_targets.py:259"
+    "argv tools/Harness/verify/save_diff_targets.py:230, 쓰기 tools/Harness/verify/save_diff_targets.py:261"
    ]
   },
   {
@@ -1150,10 +1164,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/set_auto_improve_scope.py:81"
+    "tools/Harness/verify/set_auto_improve_scope.py:83"
    ],
    "samples": [
-    "argv tools/Harness/verify/set_auto_improve_scope.py:81, 쓰기 tools/Harness/verify/set_auto_improve_scope.py:104"
+    "argv tools/Harness/verify/set_auto_improve_scope.py:83, 쓰기 tools/Harness/verify/set_auto_improve_scope.py:106"
    ]
   },
   {
@@ -1164,10 +1178,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/set_harness_flag.py:125"
+    "tools/Harness/verify/set_harness_flag.py:127"
    ],
    "samples": [
-    "argv tools/Harness/verify/set_harness_flag.py:125, 쓰기 tools/Harness/verify/set_harness_flag.py:152"
+    "argv tools/Harness/verify/set_harness_flag.py:127, 쓰기 tools/Harness/verify/set_harness_flag.py:154"
    ]
   },
   {
@@ -1178,10 +1192,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/set_llm_review.py:68"
+    "tools/Harness/verify/set_llm_review.py:70"
    ],
    "samples": [
-    "argv tools/Harness/verify/set_llm_review.py:68, 쓰기 tools/Harness/verify/set_llm_review.py:90"
+    "argv tools/Harness/verify/set_llm_review.py:70, 쓰기 tools/Harness/verify/set_llm_review.py:92"
    ]
   },
   {
@@ -1192,10 +1206,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/set_scope.py:197"
+    "tools/Harness/verify/set_scope.py:201"
    ],
    "samples": [
-    "argv tools/Harness/verify/set_scope.py:197, 쓰기 tools/Harness/verify/set_scope.py:38"
+    "argv tools/Harness/verify/set_scope.py:201, 쓰기 tools/Harness/verify/set_scope.py:42"
    ]
   },
   {
@@ -1206,10 +1220,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/set_vmo_rerun.py:80"
+    "tools/Harness/verify/set_vmo_rerun.py:82"
    ],
    "samples": [
-    "argv tools/Harness/verify/set_vmo_rerun.py:80, 쓰기 tools/Harness/verify/set_vmo_rerun.py:103"
+    "argv tools/Harness/verify/set_vmo_rerun.py:82, 쓰기 tools/Harness/verify/set_vmo_rerun.py:105"
    ]
   },
   {
@@ -1220,10 +1234,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/snap_expect.py:72"
+    "tools/Harness/verify/snap_expect.py:74"
    ],
    "samples": [
-    "argv tools/Harness/verify/snap_expect.py:72, 쓰기 tools/Harness/verify/snap_expect.py:77"
+    "argv tools/Harness/verify/snap_expect.py:74, 쓰기 tools/Harness/verify/snap_expect.py:79"
    ]
   },
   {
@@ -1234,10 +1248,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/snap_parallel.py:22"
+    "tools/Harness/verify/snap_parallel.py:24"
    ],
    "samples": [
-    "argv tools/Harness/verify/snap_parallel.py:22, 쓰기 tools/Harness/verify/snap_parallel.py:41"
+    "argv tools/Harness/verify/snap_parallel.py:24, 쓰기 tools/Harness/verify/snap_parallel.py:43"
    ]
   },
   {
@@ -1248,10 +1262,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/snap_validate.py:132"
+    "tools/Harness/verify/snap_validate.py:134"
    ],
    "samples": [
-    "argv tools/Harness/verify/snap_validate.py:132, 쓰기 tools/Harness/verify/snap_validate.py:157"
+    "argv tools/Harness/verify/snap_validate.py:134, 쓰기 tools/Harness/verify/snap_validate.py:159"
    ]
   },
   {
@@ -1262,10 +1276,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/sort_ci_check.py:600"
+    "tools/Harness/verify/sort_ci_check.py:603"
    ],
    "samples": [
-    "argv tools/Harness/verify/sort_ci_check.py:600, 쓰기 tools/Harness/verify/sort_ci_check.py:591"
+    "argv tools/Harness/verify/sort_ci_check.py:603, 쓰기 tools/Harness/verify/sort_ci_check.py:594"
    ]
   },
   {
@@ -1276,10 +1290,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/source_snap.py:267"
+    "tools/Harness/verify/source_snap.py:270"
    ],
    "samples": [
-    "argv tools/Harness/verify/source_snap.py:267, 쓰기 tools/Harness/verify/source_snap.py:225"
+    "argv tools/Harness/verify/source_snap.py:270, 쓰기 tools/Harness/verify/source_snap.py:228"
    ]
   },
   {
@@ -1290,10 +1304,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/static_gate.py:55"
+    "tools/Harness/verify/static_gate.py:58"
    ],
    "samples": [
-    "argv tools/Harness/verify/static_gate.py:55, 쓰기 tools/Harness/verify/static_gate.py:39"
+    "argv tools/Harness/verify/static_gate.py:58, 쓰기 tools/Harness/verify/static_gate.py:42"
    ]
   },
   {
@@ -1304,10 +1318,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/titleset_check.py:160"
+    "tools/Harness/verify/titleset_check.py:163"
    ],
    "samples": [
-    "argv tools/Harness/verify/titleset_check.py:160, 쓰기 tools/Harness/verify/titleset_check.py:152"
+    "argv tools/Harness/verify/titleset_check.py:163, 쓰기 tools/Harness/verify/titleset_check.py:155"
    ]
   },
   {
@@ -1318,10 +1332,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/titleset_guard.py:62"
+    "tools/Harness/verify/titleset_guard.py:64"
    ],
    "samples": [
-    "argv tools/Harness/verify/titleset_guard.py:62, 쓰기 tools/Harness/verify/titleset_guard.py:35"
+    "argv tools/Harness/verify/titleset_guard.py:64, 쓰기 tools/Harness/verify/titleset_guard.py:37"
    ]
   },
   {
@@ -1332,10 +1346,10 @@
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/weaken_check.py:64"
+    "tools/Harness/verify/weaken_check.py:66"
    ],
    "samples": [
-    "argv tools/Harness/verify/weaken_check.py:64, 쓰기 tools/Harness/verify/weaken_check.py:73"
+    "argv tools/Harness/verify/weaken_check.py:66, 쓰기 tools/Harness/verify/weaken_check.py:75"
    ]
   },
   {
@@ -1365,14 +1379,28 @@
    "samples": [
     "argv tools/Harness/verify/xlsx_rows.py:42, 쓰기 tools/Harness/verify/xlsx_rows.py:37"
    ]
+  },
+  {
+   "key": "T6|tools/Harness/vibe_merge.py|argv",
+   "kind": "T6",
+   "what": "옵션 이름 검사 없음: tools/Harness/vibe_merge.py 모르는 옵션을 막는 분기 없이 쓰기",
+   "count": 1,
+   "screens": [],
+   "area": "HARNESS",
+   "refs": [
+    "tools/Harness/vibe_merge.py:833"
+   ],
+   "samples": [
+    "argv tools/Harness/vibe_merge.py:833, 쓰기 tools/Harness/vibe_merge.py:743"
+   ]
   }
  ],
- "cluster_count": 97,
+ "cluster_count": 99,
  "ignored": {
   "다른 영역이나 저장소 밖 오류": 3,
-  "자체 시험 안 돌림(DB 접속 문구 있음)": 1,
+  "자체 시험 안 돌림(DB 접속 문구 있음)": 2,
   "설계된 종료 코드 asis_live_auto.py rc=3: 미측정: 건너뜀(--mode off), 대상 아님, 환경 미비(실측 도구의 3, 5 포함)": 1,
-  "설계된 종료 코드 asis_live_rows.py rc=3: 판정 안 함: AS-IS 실구동 기록 없음, AS-IS 조회 시간 초과, 조건 다름, 건수 한쪽 없음": 6
+  "설계된 종료 코드 asis_live_rows.py rc=3: 판정 안 함: AS-IS 실구동 기록 없음, AS-IS 조회 시간 초과, 조건 다름, 건수 한쪽 없음": 5
  },
  "tool": "tools/Harness/verify/toolhealth_scan.py"
 }

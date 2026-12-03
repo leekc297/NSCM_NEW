@@ -1,0 +1,24 @@
+{
+ "proposal": {
+  "id": "20261202155729_SELF",
+  "title": "gate4 임시 폴더 남은 파일 정리",
+  "evidence": "15:57 ls %TEMP%/gate4_factpack: gate4.py, pack_stdout.txt 남음. 결과 파일 note 에는 임시 폴더 삭제함이라고 적혀 있음",
+  "targets": [
+   "%TEMP%/gate4_factpack",
+   "%TEMP%/gate4_verify.py"
+  ],
+  "before_after": "파일 3개 남음 → 폴더와 검사 스크립트 삭제",
+  "verify": "ls 결과 없음",
+  "sig": "gaten 임시 폴더 남은 파일 정리",
+  "check": "FU",
+  "selfKey": "FU|20261202133651_SELF"
+ },
+ "result": null,
+ "gate": null,
+ "history": [
+  "05:09:07 VMO: 반영 실패(준비 확인): 대상 파일 없음: %TEMP%/gate4_factpack, %TEMP%/gate4_verify.py. Claude 호출 없음 · 대상 재진단(반영 실패 진단)으로 넘김"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261202155729_SELF"
+}

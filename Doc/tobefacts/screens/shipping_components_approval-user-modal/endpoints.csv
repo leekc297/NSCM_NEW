@@ -1,0 +1,2 @@
+﻿"page_key","menu_id","file","line","in_function","kind","callee","menu","sheet","action","url","resolved","args","commented"
+"shipping/components/approval-user-modal","","features/shipping/src/components/approval-user-modal/ApprovalUserModal.tsx","159","findData","http","apiClient.post","{menuId}","{sheetNm}","USER_CHECK","/{menuId}/{sheetNm}/USER_CHECK/call-proc","N","{ userId: search, language: langCd ?? '', ssoUserYn: 'N' }","0"

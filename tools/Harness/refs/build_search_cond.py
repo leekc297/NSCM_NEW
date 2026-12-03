@@ -15,12 +15,22 @@
 import argparse, csv, os, re, sys, collections, datetime
 import openpyxl
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+# 2026-12-03 VMO 20261202234729_SELF: 프로젝트 루트 = vibe_ctx.project_root(), 도구 폴더 = vibe_ctx.tools_root()(NSCM = 종전 refs/../../.. 와 그 아래 tools). import 실패 = 종전 계산
+_HARNESS_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+try:
+    if _HARNESS_DIR not in sys.path:
+        sys.path.append(_HARNESS_DIR)
+    import vibe_ctx as _vc
+    ROOT = _vc.project_root()
+    TOOLS = _vc.tools_root()
+except Exception:
+    ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+    TOOLS = os.path.join(ROOT, 'tools')
 ap = argparse.ArgumentParser()
 ap.add_argument('--scp', default=r'C:\TRANFILE\RECEIVE\SCP_화면별 조회조건 정리_260731_v0.5.xlsx')
 ap.add_argument('--ssp', default=r'C:\TRANFILE\RECEIVE\SCP_DM_SSP 화면별 조회조건 정리_260731_(1차 완료).xlsx')
-ap.add_argument('--csv', default=os.path.join(ROOT, 'tools', 'Harness', 'rules', 'search_cond.csv'))
-ap.add_argument('--md', default=os.path.join(ROOT, 'tools', 'VibeManager', 'rules', '40_SEARCH_COND.md'))
+ap.add_argument('--csv', default=os.path.join(TOOLS, 'Harness', 'rules', 'search_cond.csv'))
+ap.add_argument('--md', default=os.path.join(TOOLS, 'VibeManager', 'rules', '40_SEARCH_COND.md'))
 a = ap.parse_args()
 
 S = lambda v: '' if v is None else str(v).strip()
@@ -128,7 +138,7 @@ def menu_index():
     for r in asis:
         if r['ProgramID']:
             by_asis[GNORM(r['Title'])].append(r)
-    ms = {r['asis_id'].upper(): r['tobe_id'].upper() for r in csv.DictReader(open(os.path.join(ROOT, 'tools', 'Harness', 'rules', 'map_screen.csv'), encoding='utf-8-sig')) if r['tobe_id']}
+    ms = {r['asis_id'].upper(): r['tobe_id'].upper() for r in csv.DictReader(open(os.path.join(TOOLS, 'Harness', 'rules', 'map_screen.csv'), encoding='utf-8-sig')) if r['tobe_id']}
     return by_asis, by_tobe, tobe_ids, ms
 
 

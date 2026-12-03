@@ -1,0 +1,125 @@
+{
+  "id": "20261202234728_SELF_2",
+  "at": "2026-12-02T23:47:28+09:00",
+  "ms": 1796222848969,
+  "source": "self",
+  "status": "applied",
+  "sig": "n 묶음n docs python",
+  "title": "18 묶음5 Docs Python",
+  "evidence": "tools/Docs/make_docs.py:19,21,894,899, screen_status.py harness.json, doc_style, make_testcases, md2xlsx, ops_*, ui_design*, user_manual, vm_intro, test_*.py",
+  "targets": [
+    "tools/Docs/(targets.csv Docs 파일)"
+  ],
+  "before_after": "ROOT(프로젝트 자료)는 vibe_ctx, 도구 자산 경로는 tools_root(). 항목 2 분류대로",
+  "verify": "py_compile 오류 0, test_ops_struct.py, test_vm_intro.py PASS, doc_style.py 같은 입력 출력 같음",
+  "rollback": "묶음5 되돌리기",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03T02:35:00+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T02:35:07+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4020, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 02:32:39), 정의 정합 통과 · 백업 태그 20261203_self0235"
+    },
+    {
+      "at": "2026-12-03T02:35:12+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T02:41:50+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4020, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T02:41:50+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 02:35~02:39 verify.py before/after: py_compile 오류 0→0, test_ops_struct ALL PASS→ALL PASS, test_vm_intro ALL PASS→ALL PASS, doc_style 같은 입력 출력·보고 sha256 같음. 추가: test_ui_design, ui_design selftest, ui_design_lookup --selftest 결과 같음. 모듈 12개 ROOT 값 반영 전후 같음(c:\\projects\\nscm, 저장소 cwd와 C:\\ cwd) · 변경 16개 파일 · 대상 목록 밖 변경 16개: tools/Docs/doc_style.py, tools/Docs/make_docs.py, tools/Docs/make_testcases.py, tools/Docs/md2xlsx.py, tools/Docs/ops_manual.py, tools/Docs/ops_struct.py",
+      "log": ".vibe\\logs\\2026-12-03T02-35-13_claude_orch.log",
+      "sec": 280,
+      "costUsd": 2.1330616,
+      "files": [
+        "tools/Docs/doc_style.py",
+        "tools/Docs/make_docs.py",
+        "tools/Docs/make_testcases.py",
+        "tools/Docs/md2xlsx.py",
+        "tools/Docs/ops_manual.py",
+        "tools/Docs/ops_struct.py",
+        "tools/Docs/ops_tobe.py",
+        "tools/Docs/screen_status.py",
+        "tools/Docs/ui_design.py",
+        "tools/Docs/ui_design_lookup.py",
+        "tools/Docs/user_manual.py",
+        "tools/Docs/vm_intro.py",
+        "Doc/vm_multi_project/p4/_b5/after.json",
+        "Doc/vm_multi_project/p4/_b5/apply.py",
+        "Doc/vm_multi_project/p4/_b5/before.json",
+        "Doc/vm_multi_project/p4/_b5/verify.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxx",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796232899085,
+  "autoFp": "e30077f5e5",
+  "applyStartMs": 1796232912120,
+  "verifyJudge": {
+    "at": "2026-12-03T02:39:55+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4020, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261203_self0235",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796233310239,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p4/_b5/verify.py before|after. py_compile tools/Docs/*.py 17개 오류 0 → 0. test_ops_struct.py rc 0 ALL PASS → rc 0 ALL PASS. test_vm_intro.py rc 0 ALL PASS → rc 0 ALL PASS. doc_style.py targets_summary.md + 50_DOC_STYLE.md --out 임시폴더, cwd 저장소와 C:\\ 2회: rc 1(위반 97건 입력), stdout과 보고 csv sha256 59d19aee… 반영 전후 같음(before.json/after.json 키 비교 SAME)"
+      }
+    ],
+    "changed_files": [
+      "tools/Docs/doc_style.py",
+      "tools/Docs/make_docs.py",
+      "tools/Docs/make_testcases.py",
+      "tools/Docs/md2xlsx.py",
+      "tools/Docs/ops_manual.py",
+      "tools/Docs/ops_struct.py",
+      "tools/Docs/ops_tobe.py",
+      "tools/Docs/screen_status.py",
+      "tools/Docs/ui_design.py",
+      "tools/Docs/ui_design_lookup.py",
+      "tools/Docs/user_manual.py",
+      "tools/Docs/vm_intro.py"
+    ],
+    "verify_result": "2026-12-03 02:35~02:39 verify.py before/after: py_compile 오류 0→0, test_ops_struct ALL PASS→ALL PASS, test_vm_intro ALL PASS→ALL PASS, doc_style 같은 입력 출력·보고 sha256 같음. 추가: test_ui_design, ui_design selftest, ui_design_lookup --selftest 결과 같음. 모듈 12개 ROOT 값 반영 전후 같음(c:\\projects\\nscm, 저장소 cwd와 C:\\ cwd), TOOLS 키만 추가. 모듈 5개 _vc 로드 True, screen_status HARNESS_FILE=C:\\Projects\\NSCM\\tools\\Harness\\harness.json, checklist_dir=C:\\Projects\\NSCM\\Doc\\UI_CHECKLIST",
+    "note": "분류 = p4/root_usage.csv class(project→ROOT=vibe_ctx.project_root(), core→TOOLS=vibe_ctx.tools_root(), harness.json→vibe_ctx.harness_file()). import 실패 = 종전 계산. test_ops_struct.py, test_vm_intro.py(자기 폴더 import), test_ui_design.py(경로 계산 아님)는 변경 불필요. ui_design_lookup.py 는 selftest 에서 U.TOOLS 도 임시 폴더로 바꿔 종전 동작 유지. 반영 스크립트 Doc/vm_multi_project/p4/_b5/apply.py, 측정 _b5/verify.py, before.json, after.json. 줄 끝 유지(CRLF 5파일, LF 7파일). followups 없음"
+  },
+  "snap": "prop_20261202234728_SELF_2"
+}

@@ -18,7 +18,10 @@
 """
 import argparse, datetime, glob, json, os, re, subprocess, sys, time
 
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+HERE = os.path.dirname(os.path.abspath(__file__))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 sys.path.insert(0, HERE)
 E2E = os.path.join(ROOT, 'tools', 'E2E')
 SAVE_KINDS = {'crud', 'authcrud'}
@@ -90,7 +93,7 @@ def main():
     a = ap.parse_args()
     mid = a.menu_id.upper()
     import e2e_paths
-    from prereq import page_dir, newest
+    from prereq import page_dir, newest, not_pass_why
     vd = os.path.join(ROOT, 'Doc', 'verify', mid); os.makedirs(vd, exist_ok=True)
     out_p = os.path.join(vd, 'e2e_suite.json')
     try:
@@ -118,6 +121,10 @@ def main():
         last_at = max((mtime(f) for f in e2e_paths.run_logs(mid, kind)), default=0)
         # T770: 지난 실행이 요약을 갱신하지 못했으면 재사용하지 않음(실패한 로그의 시각이 최신으로 보임)
         stale = (not last) or last_at < fe_at or last_at < mtime(spec) or last_at < lib_at or prev.get('fresh') is False or prev.get('rc') not in (None, 0, 1)
+        # 2026-12-02 사용자 'smoke, E2E 4종도 PASS 아니면 재실행': 지난 요약·판정 원장에 PASS·NA 아닌 행이 있으면 재사용 안 함
+        np_why = '' if (stale or a.force) else not_pass_why(mid, kind, last)
+        if np_why:
+            stale = True; print(f'[INFO] {kind} 다시 실행: {np_why}', flush=True)
         if not stale and not a.force:
             rec.update(ran=False, rc=prev.get('rc'), reused=True, measured_at=max(prev.get('measured_at') or '', stamp(log_measured_at(e2e_paths.run_logs(mid, kind)))), rows=len(last), passed=sum(1 for r in last if (r.get('status') or '').upper() == 'PASS'),
                        reason=f"최신 결과 재사용(마지막 실행 {datetime.datetime.fromtimestamp(last_at).strftime('%m-%d %H:%M')} · FE 소스·스펙·공용 라이브러리보다 새로움)")

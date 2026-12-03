@@ -5,13 +5,22 @@
 //   보내는 메시지(확장→웹뷰): init · asis · job · log · jobs · note
 'use strict';
 const vscode = require('vscode');
-const cp = require('child_process');
+const cp = require('./proc-registry').cp('jobs');
 const fs = require('fs');
 const path = require('path');
 const jr = require('./job-runner');
 const flow = require('./flow-panel');
 
 const panels = new Set();
+// 개선안 20261202171748_SELF(VM 멀티 프로젝트 P2): 머리 프로젝트 이름. paths().project 없으면 NSCM
+function projOfP(p) { const pj = (p && p.project) || {}; const id = String(pj.id || 'NSCM'); return { id, name: String(pj.name || id) }; }
+const escH = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+/** 프로젝트 전환 때 열린 VMW 창마다 보던 작업을 비우고 'project' 메시지를 보냄(웹뷰가 ready 로 작업 목록을 다시 읽음). 돌려주는 값 = 보낸 창 수 */
+function projectChanged(api) {
+  const pj = projOfP(api.paths()); let n = 0;
+  for (const st of panels) { try { st.cur = ''; st.panel.webview.postMessage({ type: 'project', id: pj.id, name: pj.name }); n++; } catch (ex) { require('./orch-errlog').note('jobs', 'projectChanged', ex); } }
+  return n;
+}
 // 2026-11-23 사용자: VMW 작업 완료 여부와 완료 뒤 산출물 위치를 알 수 있게. 작업이 끝나면 알림 1번(창이 여러 개여도) + 산출물 열기, 폴더 열기, 결과 요약
 const notified = new Set();
 function notifyEnd(p, jobId) {
@@ -166,7 +175,7 @@ function open(api, focusId) {
 function readLogFile(p, jobId, screen) { try { const f = path.join(p.vibeDir, 'jobs', jobId, `${screen}.log`); const s = fs.readFileSync(f, 'utf8'); return s.length > 200000 ? s.slice(-200000) : s; } catch { return ''; } }
 
 /** CheckList 1판 목표 시간(분) = harness.json orch.checklistTargetMin(없으면 최상위 checklistTargetMin, 그것도 없으면 30) */
-function clTargetMin(p) { try { const h = JSON.parse(fs.readFileSync(path.join(p.root, 'tools', 'Harness', 'harness.json'), 'utf8').replace(/^﻿/, '')); return Number(h.orch && h.orch.checklistTargetMin) || Number(h.checklistTargetMin) || 30; } catch { return 30; } }
+function clTargetMin(p) { try { const h = JSON.parse(fs.readFileSync(require('./vibe-ctx').harnessFileOf(p), 'utf8').replace(/^﻿/, '')); return Number(h.orch && h.orch.checklistTargetMin) || Number(h.checklistTargetMin) || 30; } catch { return 30; } }
 function html(p) {
   const ko = !p || p.language !== 'en'; const T = (k, e) => (ko ? k : e);
   return `<!DOCTYPE html><html lang="${ko ? 'ko' : 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -386,7 +395,7 @@ select,input[type=text],input[type=date]{border-radius:8px;background:color-mix(
  </div>
  <div class="split" id="split" role="separator" aria-orientation="vertical" title="${T('끌어서 왼쪽·오른쪽 너비 조정 · 두 번 누르면 기본 너비', 'Drag to resize · double-click to reset')}"></div>
  <div class="right">
-  <div class="head"><button class="ico sideT" id="bSide" title="${T('왼쪽 영역 접기', 'Collapse left panel')}" aria-label="${T('왼쪽 영역 접기', 'Collapse left panel')}" aria-expanded="true">◀</button><span class="chip"><span class="dot" id="jdot"></span><span id="jst">${T('작업 없음', 'No job')}</span></span><span id="jc" class="hint"></span><span id="jel" class="hint"></span><span id="jt" class="hint" style="max-width:40%"><small id="jm"></small></span><span class="sp"></span><span class="note" id="note"></span>
+  <div class="head"><button class="ico sideT" id="bSide" title="${T('왼쪽 영역 접기', 'Collapse left panel')}" aria-label="${T('왼쪽 영역 접기', 'Collapse left panel')}" aria-expanded="true">◀</button><span class="hint" id="projHead">${T('프로젝트', 'Project')}: ${escH(projOfP(p).name)}</span><span class="chip"><span class="dot" id="jdot"></span><span id="jst">${T('작업 없음', 'No job')}</span></span><span id="jc" class="hint"></span><span id="jel" class="hint"></span><span id="jt" class="hint" style="max-width:40%"><small id="jm"></small></span><span class="sp"></span><span class="note" id="note"></span>
     <span class="jam"><button class="ico" id="jamBtn" aria-haspopup="menu" aria-expanded="false" title="${T('작업 조작', 'Job actions')}" aria-label="${T('작업 조작', 'Job actions')}">⏯<svg viewBox="0 0 10 10" width="8" height="8" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></button><span class="jamm" id="jamMenu" role="menu"><button class="jait" role="menuitem" id="bPause" disabled title="${T('일시 중지(실행 중 화면은 끝까지)', 'Pause')}"><span class="ji">⏸</span><span>${T('일시 중지', 'Pause')}</span></button><button class="jait" role="menuitem" id="bStop" disabled title="${T('중지', 'Stop')}"><span class="ji">⏹</span><span>${T('중지', 'Stop')}</span></button><button class="jait" role="menuitem" id="bRetry" disabled title="${T('실패분만 다시', 'Retry failed')}"><span class="ji">↻</span><span>${T('실패분만 다시', 'Retry failed')}</span></button><button class="jait" role="menuitem" id="bResume" disabled title="${T('작업 재개: 창 다시 로드로 끊긴 화면은 끊긴 단계부터, 시작 전 화면은 처음부터', 'Resume: interrupted screens from the cut step')}"><span class="ji">⏵</span><span>${T('작업 재개', 'Resume')}</span></button><button class="jait" role="menuitem" id="bSum" disabled title="${T('요약 열기', 'Summary')}"><span class="ji"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L12.5 4.5v10h-8.5z"/><path d="M9.5 1.5v3h3M6 8h4.5M6 11h4.5"/></svg></span><span>${T('요약 열기', 'Summary')}</span></button><button class="jait" role="menuitem" id="bDel" disabled title="${T('작업 삭제: 실행 중이면 중지한 뒤 삭제. 목록과 재개 기록에서 지워져 재개할 수 없음', 'Delete job (stops first). Cannot be resumed')}"><span class="ji"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11M6 4V2.5h4V4M4 4l.7 10h6.6L12 4M6.8 6.5v5M9.2 6.5v5"/></svg></span><span>${T('작업 삭제', 'Delete job')}</span></button></span></span>
     <select id="recent" title="${T('최근 작업 열기', 'Open a recent job')}" style="width:120px"><option value="">◷ ${T('최근 작업', 'Recent jobs')}</option></select></div>
   <div id="runBar" class="runbar" role="tablist" aria-label="${T('실행 중 작업', 'Running jobs')}" hidden></div>
@@ -403,11 +412,13 @@ const vscode = acquireVsCodeApi(); /* 2026-11-20 사용자 지시 'VMW 의 왼�
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let items=[], screens=[], sel=new Set(), dom='', job=null, logScreen='';
 /* 2026-11-23 사용자 매뉴얼: 모듈 단위 업무(unit module) = 화면 목록 대신 모듈 체크 + 입력 칸(jobInputs). 입력값은 웹뷰 상태(jin)에 남김 */
-const modSel=new Set(); let JIN={}; try{ JIN=(vscode.getState()||{}).jin||{}; }catch(e){}
+/* 개선안 20261202171748_SELF: 입력값 칸 = 프로젝트 id 별(NSCM = 종전 jin, 그 밖 = jin:<id>). 'project' 메시지로 칸을 바꿈 */
+let PID=${JSON.stringify(projOfP(p).id).replace(/</g, '\\u003c')}; const jinKey=()=>(!PID||String(PID).toUpperCase()==='NSCM')?'jin':'jin:'+PID;
+const modSel=new Set(); let JIN={}; try{ JIN=(vscode.getState()||{})[jinKey()]||{}; }catch(e){}
 function curItem(){ return items.find(x=>x.label===$('item').value)||null; }
 function isMod(){ const it=curItem(); return !!(it&&it.unit==='module'); }
 function today(){ const d=new Date(), t=n=>String(n).padStart(2,'0'); return d.getFullYear()+'-'+t(d.getMonth()+1)+'-'+t(d.getDate()); }
-function saveJin(){ try{ const s0=vscode.getState()||{}; s0.jin=JIN; vscode.setState(s0); }catch(e){} }
+function saveJin(){ try{ const s0=vscode.getState()||{}; s0[jinKey()]=JIN; vscode.setState(s0); }catch(e){} }
 function jinVal(f){ const k=f.name; if(f.multi){ const v=JIN[k]; if(v==null&&Array.isArray(f.default)) return f.default.slice(); return Array.isArray(v)?v:(v?[String(v)]:[]); } if(JIN[k]!=null&&JIN[k]!=='') return JIN[k]; return f.type==='date'?today():(f.default||''); }
 function baseName(p){ const a=String(p).split(String.fromCharCode(92)).join('/').split('/'); return a[a.length-1]||p; }
 /* 2026-11-23 사용자: 모듈 업무에서 최근 선택을 고를 수 없음(화면 영역과 같이 숨겨짐) → 모듈 업무면 최근 선택 목록을 모듈 영역으로 옮김 */
@@ -595,6 +606,7 @@ window.addEventListener('message', e=>{ const m=e.data||{};
   else if(m.type==='job'){ job=m.job; paintJob(); paintRunBar(); }
   else if(m.type==='log'){ if(m.screen===logScreen) addLog(m.text||'', !!m.append, m.stream||''); }
   else if(m.type==='jobs'){ paintRecent(m.items||[]); }
+  else if(m.type==='project'){ PID=String(m.id||''); const h=$('projHead'); if(h) h.textContent=(KO?'프로젝트: ':'Project: ')+(m.name||m.id||''); try{ JIN=(vscode.getState()||{})[jinKey()]||{}; }catch(e){ JIN={}; } job=null; logScreen=''; $('log').textContent=''; paintJob(); paintRunBar(); vscode.postMessage({type:'ready'}); } /* 개선안 20261202171748_SELF: 프로젝트 전환 = 머리 이름, 입력값 칸 바꾸고 작업 목록 다시 읽음 */
   else if(m.type==='recentSel'){ recentSel=m.items||[]; paintRecentSel(); }
   else if(m.type==='picked'){ const it=curItem(); const f=((it&&it.jobInputs)||[]).find(x=>x.name===m.name)||{}; const ps=Array.isArray(m.paths)?m.paths:(m.path?[m.path]:[]); if(f.multi){ const arr=jinVal(f).slice(); for(const x of ps) if(!arr.includes(x)) arr.push(x); JIN[m.name]=arr; } else if(ps[0]) JIN[m.name]=ps[0]; saveJin(); paintMod(); paintSel(); }
   else if(m.type==='created'){ goPend=0; paintSel(); }
@@ -626,4 +638,4 @@ vscode.postMessage({type:'ready'});
 </script></body></html>`;
 }
 
-module.exports = { notifyStart, dupBlocked, open, html, screenList, recentSel, addRecentSel, recentSelNamed };
+module.exports = { notifyStart, dupBlocked, open, html, screenList, recentSel, addRecentSel, recentSelNamed, projectChanged, projOfP };

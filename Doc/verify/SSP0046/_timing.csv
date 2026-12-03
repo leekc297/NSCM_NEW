@@ -1,0 +1,6 @@
+﻿run_at,stage,tool,start,sec,rc
+2026-12-02 13:58:56,pre,engine_selfcheck.py,13:58:56,76.1,0
+2026-12-02 13:58:56,pre,screen_sync.py,14:00:14,4.0,0
+2026-12-02 13:58:56,pre,진입 확인,14:00:18,131.2,7
+2026-12-02 13:58:56,checklist:측정(전체),run_verify.py,13:58:56,213.0,7
+2026-12-02 13:58:56,checklist:미검증 분류,unverified_resolve.py,14:02:29,0.1,3

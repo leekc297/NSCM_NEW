@@ -1,0 +1,67 @@
+[
+ {
+  "menu": "SSP0046",
+  "sheet": "titleSet",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/titleSet/SEARCH/call-proc",
+  "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
+  "status": 200,
+  "rows": 0,
+  "dur": 239,
+  "at": "2026-12-02T05:49:30.689Z",
+  "user": "crjung",
+  "test": "버튼 경로 메시지·모달 조건(E4·B3·B4·G4)"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "titleSet",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/titleSet/SEARCH/call-proc",
+  "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
+  "status": 200,
+  "rows": 0,
+  "dur": 325,
+  "at": "2026-12-02T05:49:30.770Z",
+  "user": "crjung",
+  "test": "버튼 경로 메시지·모달 조건(E4·B3·B4·G4)"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "titleSet",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/titleSet/SEARCH/call-proc",
+  "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"81\"}",
+  "status": 200,
+  "rows": 16,
+  "dur": 154,
+  "at": "2026-12-02T05:49:33.790Z",
+  "user": "crjung",
+  "test": "버튼 경로 메시지·모달 조건(E4·B3·B4·G4)"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "spreadTitle",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/spreadTitle/SEARCH/call-proc",
+  "postData": "{\"startYyyymmdd\":\"20261202\",\"endYyyymmdd\":\"20270126\",\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\"}",
+  "status": 200,
+  "rows": 84,
+  "dur": 232,
+  "at": "2026-12-02T05:49:33.859Z",
+  "user": "crjung",
+  "test": "버튼 경로 메시지·모달 조건(E4·B3·B4·G4)"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "Pack Biz",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/Pack%20Biz/SEARCH/call-proc",
+  "postData": "{\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\",\"teamId\":\"ALL\",\"customer\":\"ALL\",\"scmSiteId\":\"ALL\",\"plantSiteId\":\"ALL\",\"projectCode\":\"\",\"itemId\":\"\",\"fromYyyymmdd\":\"20261202\",\"toYyyymmdd\":\"20270126\"}",
+  "status": 200,
+  "rows": 464,
+  "dur": 4254,
+  "at": "2026-12-02T05:49:37.883Z",
+  "user": "crjung",
+  "test": "버튼 경로 메시지·모달 조건(E4·B3·B4·G4)"
+ }
+]

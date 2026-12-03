@@ -44,7 +44,11 @@ import subprocess
 import sys
 import urllib.request
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root, harness_file as _vc_hfile; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
+_ROOT0 = ROOT  # 자기 시험이 ROOT 를 임시 폴더로 바꿨는지 가리는 값(_harness_path)
+def _harness_path(): return _vc_hfile() if ROOT == _ROOT0 else os.path.join(ROOT, 'tools', 'Harness', 'harness.json')  # harness.json = vibe_ctx harness_file()(개선안 20261202234725_SELF)
 HERE = os.path.dirname(os.path.abspath(__file__))
 E2E = os.path.join(ROOT, 'tools', 'E2E')
 
@@ -246,6 +250,51 @@ SETTLE = False; SUITE_RAN = set()
 _TM = {'mid': '', 'run_at': time.strftime('%Y-%m-%d %H:%M:%S'), 'rows': [], 'stage': 'pre', 'stage_t0': 0.0, 't0': time.time(), 'stage_wall': {}}
 
 
+# 2026-12-02 사용자 승인 S6(Doc/CHECKLIST_SPEED_ROOT_20261202.md): AS-IS 런처 기본 실측(asis_live_auto.py)을 E2E 시작 때 함께 띄운다.
+#   입력 확인(2026-12-02): asis_live_auto 는 AS-IS 앱·AS-IS DB 와 원장 정의 지문(asis_fp.py, verify_ledger.csv 의 row_id·rule_id·target·condition·expected)만 읽고,
+#   E2E 는 원장을 읽기만 함(Doc/e2e/specs 쓰기 없음) → E2E 결과에 기대지 않음. 건너뜀 판단(asis_live_dynamic_rows)도 diff 단계와 같은 원장으로 같은 값.
+#   TO-BE 호출 기록(calls)을 쓰는 diff_verify, asis_live_screen --after-basic, asis_live_ingest 와 E2E 결과를 쓰는 eg_chain 은 종전 자리. 끄기 = VERIFY_ASIS_LIVE_OVERLAP=0
+#   diff 단계는 이 실행을 기다려 결과를 쓰고 같은 세부 1개로 셈. 재개(VM_RESUME)로 이 프로세스에서 띄우지 않았으면 diff 단계가 종전대로 실행
+ASIS_BG = {}
+
+
+def asis_bg_start(py, mid, a, only):
+    if os.environ.get('VERIFY_ASIS_LIVE_OVERLAP') == '0' or a.static or SETTLE or (only and 'diff' not in DSTAGES) or rs_done('diff'):
+        return
+    try:
+        _dyn = asis_live_dynamic_rows(mid)
+    except Exception:
+        _dyn = None
+    if _dyn is not None and _dyn[0] + _dyn[1] == 0:
+        return   # diff 단계가 같은 사유로 건너뜀을 기록
+    log = os.path.join(ROOT, 'Doc', 'verify', mid, 'asis_live_auto.bg.log')
+    try:
+        f = open(log, 'w', encoding='utf-8')
+        p = subprocess.Popen([py, os.path.join(HERE, 'asis_live_auto.py'), mid], cwd=ROOT, env=dict(os.environ, PYTHONUNBUFFERED='1'), stdout=f, stderr=subprocess.STDOUT)
+        ASIS_BG.update(p=p, t0=time.time(), log=log, f=f)
+        print(f'[INFO] AS-IS 런처 기본 실측(asis_live_auto.py)을 E2E 와 동시에 시작(S6) · pid {p.pid} · 출력 {os.path.relpath(log, ROOT)} · 결과는 차등 검증 단계에서 씀', flush=True)
+    except Exception as e:
+        print(f'[WARN] AS-IS 런처 기본 실측 동시 시작 실패({type(e).__name__}: {str(e)[:120]}) — 차등 검증 단계에서 종전대로 실행', flush=True)
+        ASIS_BG.clear()
+
+
+def asis_bg_join():
+    """동시에 띄운 asis_live_auto 결과(rc). 띄우지 않았으면 None"""
+    p = ASIS_BG.get('p')
+    if not p:
+        return None
+    sub('asis_live_auto.py')
+    t_w = time.time(); rc = p.wait(); ASIS_BG['f'].close()
+    print(f"\n$ asis_live_auto.py (E2E 와 동시에 시작한 실행 · 차등 검증 단계 대기 {round(time.time() - t_w, 1)}초)", flush=True)
+    try:
+        print(open(ASIS_BG['log'], encoding='utf-8', errors='replace').read()[-20000:], flush=True)
+    except OSError:
+        pass
+    timing_add('asis_live_auto.py', ASIS_BG['t0'], rc)
+    ASIS_BG.clear()
+    return rc
+
+
 def guard_servers(where):
     """2026-11-19 사용자: 서버가 살아 있어야 하는 단계 앞에서 FE·BE 응답 확인 — 응답 없으면 기동 후 응답까지 대기(server_guard.py).
     세부 수(run → sub)에 넣지 않는다(단계 '예정 세부 수' 그대로) · 실패해도 계속(그 단계 검사가 ERROR 로 남음)"""
@@ -286,14 +335,26 @@ def preflight_open(mid):
     elif j.get('beDown'):
         print(f'[진입 확인] {mid}: BE 응답 없음 → 서버 확인 뒤 다시', flush=True); guard_servers('진입 확인 재시도')
     else:
-        print(f"[진입 확인] {mid}: 권한 안내 또는 Home 으로 돌아감(사용자 {j.get('user', '')}) → 1번 더 확인", flush=True)
+        print(f"[진입 확인] {mid}: {open_fail_why(j)} → 1번 더 확인", flush=True)
     j = once()
     if j and j.get('ok'):
         print(f'[진입 확인] {mid}: 고친 뒤 열림 — 측정 진행', flush=True); return True
     j = j or {}
-    why = ('FE 변환 오류 ' + j.get('feError', '')[:200]) if j.get('feError') else 'BE 응답 없음' if j.get('beDown') else f"권한 안내 또는 Home 으로 돌아감(사용자 {j.get('user', '')} · {j.get('url', '')})"
-    print(f'[진입 실패] {mid}: {why} — 화면 진입 실패로 처리 · CheckList 측정을 시작하지 않음(원장은 직전 판 유지) · Doc/verify/{mid}/open_check.json', flush=True)
+    # 2026-12-02 사건 20261202_140229_R1_SSP0046: 이 줄에 [ERROR] 표식이 없어 VM 실패 사유(workbench.js FAIL_RE)가 뒤따른 미검증 분류의 '원장 없음' 줄을 집었다 → [ERROR] 를 앞에 붙임('[진입 실패]', '화면 진입 실패로 처리' 문구는 orch-watch 감지가 쓰므로 유지)
+    print(f'[ERROR] [진입 실패] {mid}: {open_fail_why(j)} — 화면 진입 실패로 처리 · CheckList 측정을 시작하지 않음(원장은 직전 판 유지) · Doc/verify/{mid}/open_check.json', flush=True)
     return False
+
+
+def open_fail_why(j):
+    """진입 확인 결과(open_check.json) → 진입 실패 사유 1줄.
+    2026-12-02 사건 20261202_140229_R1_SSP0046: authorized=true, notFound=true(화면에 404/Not Found 표시)를 '권한 안내 또는 Home 으로 돌아감'으로 적어 원인을 권한으로 오인하게 했다 → 404 를 따로 적는다"""
+    if j.get('feError'):
+        return 'FE 변환 오류 ' + str(j.get('feError'))[:200]
+    if j.get('beDown'):
+        return 'BE 응답 없음'
+    if j.get('notFound') and j.get('authorized'):
+        return f"화면 없음(Not Found 표시 · 권한은 있음 · 사용자 {j.get('user', '')} · {j.get('url', '')}) · 메뉴 ROUTE_PATH 와 FE 화면 폴더 index.ts, FE 개발 서버 반영 확인"
+    return f"권한 안내 또는 Home 으로 돌아감(사용자 {j.get('user', '')} · {j.get('url', '')})"
 
 
 def timing_add(name, t0, rc=''):
@@ -430,6 +491,11 @@ def selftest():
         json.dump({'set_max': 10, 'acct_n': 10, 'workers_max': 3, 'workers_avg': 2.25, 'hold_n': 4, 'hold_cpu_n': 2, 'hold_mem_n': 2, 'read_min': 40.1, 'seq_min': 30.2, 'extra': 1}, open(_p, 'w', encoding='utf-8'))
         _w = e2e_stats_load(_p)
         chk('e2e_workers: 정한 칸 9개만 옮김', _w is not None and set(_w) == set(E2E_WORKER_KEYS) and _w['workers_max'] == 3 and _w['hold_mem_n'] == 2)
+        # 2026-12-02 사건 20261202_140229_R1_SSP0046 실제 open_check.json 값
+        _oc = {'ok': False, 'url': 'http://127.0.0.1:5173/view/SSP0046', 'authorized': True, 'notFound': True, 'beDown': False, 'feError': '', 'user': 'minyonglee1'}
+        chk('진입 실패 사유: 권한 있음 + 404 = 화면 없음(권한 문구 아님)', open_fail_why(_oc).startswith('화면 없음') and '권한 안내' not in open_fail_why(_oc))
+        chk('진입 실패 사유: 권한 없음 = 종전 권한 문구', open_fail_why(dict(_oc, authorized=False, notFound=False)).startswith('권한 안내 또는 Home'))
+        chk('진입 실패 사유: FE 변환 오류, BE 응답 없음 우선', open_fail_why(dict(_oc, feError='x')).startswith('FE 변환 오류') and open_fail_why(dict(_oc, beDown=True)) == 'BE 응답 없음')
     finally:
         shutil.rmtree(_d, ignore_errors=True)
     chk('11-25 SCP0028 표본(e2e_tests 97, e2e 키 없음) = 빈틈 1건', len(timing_gaps({'e2e_tests': 97, 'stage_min': {'pre': 10.2, 'post': 8.1}, 'unattributed_min': 37.9})) == 1)
@@ -1082,7 +1148,7 @@ def rs_keep_hours():
         except ValueError:
             pass
     try:
-        v = json.load(open(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8-sig')).get('interruptedKeepHours')
+        v = json.load(open(_harness_path(), encoding='utf-8-sig')).get('interruptedKeepHours')
         if v is not None:
             return float(v)
     except (OSError, ValueError, TypeError):
@@ -1283,6 +1349,18 @@ def gate_block_line(out, err, rc):
     total = sum(int(x) for x in re.findall(r'\(신규 (\d+)\)', next((s for s in out.splitlines() if s.startswith('[selfcheck]')), '')))
     n = max(total, len(hits))
     return f'[FAIL] 엔진 점검 차단: {hits[0][0]} {hits[0][1].strip()[:160]}' + (f'({n}건)' if n > 1 else '')
+
+
+def e2e_shard_grep(tests):
+    """2026-12-02 E2E 시험 재사용: 재측정 시험 [(file, full, title)] → Playwright --grep(제목 전체 일치, e2e_shard.grep_of)"""
+    import e2e_shard
+    return e2e_shard.grep_of(tests)
+
+
+def e2e_shard_merge(paths, out):
+    """2026-12-02 E2E 시험 재사용: 재사용 보고서 항목 + 이번 보고서 → out(같은 시험은 뒤 보고서 것)"""
+    import e2e_shard
+    e2e_shard.merge_reports(paths, out)
 
 
 def main():
@@ -1537,6 +1615,14 @@ def stage_facts(py, mid, asis, a, only):
     _led = os.path.join(ROOT, 'Doc', 'verify', mid, 'verify_ledger.csv')
     if DELTA and only and os.path.exists(_led):
         shutil.copy2(_led, _led + '.prev')
+    # 2026-12-02 E2E 시험 재사용(e2e_reuse.py): ledger.py 가 판정 칸을 다시 채우기 전 지난 판정 원장을 남김(재사용 조건 '지난 판정 PASS·NA')
+    #   판정이 끝난 원장(E2E 판정 행이 있음)만 남김. facts 단계 재개처럼 이미 다시 만든 원장(판정 칸 비움)이면 지난 사본을 그대로 둠
+    try:
+        csv.field_size_limit(10 ** 8)
+        if os.path.exists(_led) and any((r_.get('tobe_ref') or '').startswith('E2E') for r_ in csv.DictReader(open(_led, encoding='utf-8-sig'))):
+            shutil.copy2(_led, os.path.join(os.path.dirname(_led), 'verify_ledger.judged.csv'))
+    except (OSError, csv.Error) as _e:
+        print(f'[WARN] 지난 판정 원장 사본 실패({_e}), 이번 E2E 시험 재사용 판단은 지난 사본 기준', flush=True)
     if run([py, os.path.join(HERE, 'ledger.py'), mid, '--asis', asis]):
         return 6
     # 2026-11-20 구간 B(사용자 지시 '기준을 잘 정리하는 것부터'): AS-IS 파싱·AS-IS 실측·TO-BE 룰을 화면 요소에 묶은 기준 원장(Doc/verify/<ID>/criteria/).
@@ -1644,6 +1730,7 @@ def main_e2e_on(py, mid, asis, a, only, blocked):
             rs_skip('e2e')
         else:
             stage('e2e', f'tier {a.tier}' + (', 이어서(끝난 시험 다음부터)' if e2e_resume else '')); rs_stage_start('e2e')
+            asis_bg_start(py, mid, a, only)   # 2026-12-02 S6
         guard_servers('E2E 검증엔진')
         # 2026-11-09 T173(SSP0024·SSP0025 시험 저장 잔존): cleanup_spec.json 정의가 없는 화면은 E2E 실저장 뒤 restore_touched 가 'ERROR 표 없음'·cleanup_marker 가 SKIP 으로 끝나
         #   사내 DB 에 시험 행(SSP0025 신규 1행)·감사 칸·이력 2행(SSP0024)이 남았다. 실저장 전에 저장 PROC DML 대상으로 정의를 자동 생성한다(수기 정의는 건드리지 않음)
@@ -1720,6 +1807,31 @@ def main_e2e_on(py, mid, asis, a, only, blocked):
             if e2e_resume or e2e_done:
                 # 2026-11-20 작업 재개: 같은 실행 ID 로 이어 돈다, 시작 정리(e2e_results.json → .prev, calls/, shots/ 삭제)를 하지 않는다(끝난 시험의 결과, 포착을 그대로 씀)
                 print(f"[재개] E2E 시작 정리 생략, 실행 ID {RS['p']['run_id']} 결과(e2e_results.json, calls/, e2e/shots/) 유지", flush=True)
+            # 2026-12-02 사용자 지시(E2E 시험 재사용): 전체기능 재점검(전체 실행, tier all)은 소스·검사엔진 변경이 없고 지난 결과가 PASS 인 시험을 다시 돌리지 않음.
+            #   첫 시험, 오류·판정필요·FAIL, 소스 수정, 검사엔진 수정이면 재측정. 판단 = e2e_reuse.decide, 끄기 = VERIFY_E2E_REUSE=0
+            _ru = None; _ru_carry = ''; _t_e2e0 = time.time()
+            if not (e2e_resume or e2e_done or only) and a.tier == 'all':
+                try:
+                    import e2e_reuse, e2e_shard as _sh0
+                    _tl = _sh0.list_tests(E2E, dict(os.environ, VERIFY_ID=mid, VERIFY_RUN_ID=RS['p']['run_id']), ['_verify', '_trace', '_snap'], ['--grep', '@verify|@trace|@snap'])
+                    if _tl:
+                        _ru = e2e_reuse.decide(mid, _tl, a.tier)
+                        print(f"[재사용] E2E 시험 {len(_tl)}개 중 재사용 {len(_ru['reuse'])} · 재측정 {len(_ru['rerun'])}"
+                              + (f" · 전부 재측정: {_ru['all_why']}" if _ru['all_why'] else ' · ' + ', '.join(f'{k} {v}' for k, v in sorted(_ru['why'].items(), key=lambda x: -x[1])))
+                              + (f" · 맡는 시험 없는 미해결 행 {_ru['orphan']}(판정 단계에서 다시 계산)" if _ru.get('orphan') else ''), flush=True)
+                    else:
+                        print('[재사용] E2E 시험 목록을 못 읽음 → 재사용 없이 전부 실행', flush=True)
+                except Exception as _e:
+                    print(f'[WARN] E2E 시험 재사용 판단 실패({type(_e).__name__}: {str(_e)[:160]}) → 재사용 없이 전부 실행', flush=True); _ru = None
+            if _ru and _ru['reuse'] and not (e2e_resume or e2e_done):
+                # 재사용 시험의 결과 행, 포착(calls/), FAIL 캡처(shots/)를 그대로 두고 다시 도는 시험 결과로 행 단위 병합(--only 와 같은 방식)
+                try:
+                    _ru_carry = e2e_reuse.prepare(mid, _ru, out_dir)
+                except Exception as _e:
+                    print(f'[WARN] E2E 재사용 준비 실패({type(_e).__name__}: {str(_e)[:160]}) → 재사용 없이 전부 실행', flush=True); _ru_carry = ''
+                    _ru = dict(_ru, reuse=[], rerun=list(_ru['reuse']) + list(_ru['rerun']))
+            if e2e_resume or e2e_done or _ru_carry:
+                pass   # 재개 = 위 안내대로 시작 정리 없음, 재사용 = prepare 가 정리함
             else:
                 if os.path.exists(res_json) and a.tier != 'slow' and not only:  # slow 는 fast 결과에 합친다, --only 는 이전 결과 위에 행 단위 병합(flush)
                     os.replace(res_json, res_json + '.prev')  # 이전 실행 결과가 이번 판정에 섞이지 않게
@@ -1756,6 +1868,8 @@ def main_e2e_on(py, mid, asis, a, only, blocked):
             # 2026-11-06 플랜 3-5: 스냅샷 형상 검사(_snap.spec.ts @snap)를 같은 실행에(알파벳 순 _snap → _trace → _verify · 잠금·입장 동일)
             tier_args = ['--grep', 'W4c'] if a.tier == 'slow' else (['--grep', '@verify|@trace|@snap', '--grep-invert', 'W4c'] if a.tier == 'fast' else ['--grep', '@verify|@trace|@snap'])
             spec_files = ['_verify', '_trace', '_snap']
+            if _ru_carry and _ru['rerun']:
+                tier_args = ['--grep', e2e_shard_grep(_ru['rerun'])]   # 재측정 시험만(제목 전체 일치)
             if only and e2e_done:
                 env['VERIFY_ONLY'] = ','.join(sorted(only))  # E2E 가 끝난 재개, 시험 고르기, smoke 재실행 없음(팝업, 권한 검사기만)
             elif only:
@@ -1882,7 +1996,9 @@ def main_e2e_on(py, mid, asis, a, only, blocked):
                     pass
                 # 2026-11-29 부하 기록은 실행 전체(load_start)가 맡음. 나눠 실행은 e2e_shard.run 이 '읽기' → '차례' 로 바꿈, 차례 실행은 여기서 적은 '차례' 그대로
                 load_phase('차례')
-                if e2e_shard:
+                if _ru_carry and not _ru['rerun']:
+                    rc = 0; print('[재사용] E2E 재측정 시험 0개, Playwright 실행 없음', flush=True)
+                elif e2e_shard:
                     try:
                         rc = e2e_shard.run(mid, env, spec_files, tier_args, out_dir, E2E, resume=e2e_resume)
                     except Exception as _e:
@@ -1890,13 +2006,17 @@ def main_e2e_on(py, mid, asis, a, only, blocked):
                 _TM['e2e_workers'] = e2e_stats_load(_sp)
                 if rc is None and e2e_resume and e2e_shard:
                     rc = e2e_shard.run_serial_resume(mid, env, spec_files, tier_args, out_dir, E2E)   # 남은 시험만, results_carry.json 과 합침
-                if rc is not None:
+                if rc is not None and not (_ru_carry and not _ru['rerun']):
                     timing_add('e2e_shard (E2E 나눠 실행)', _t_sh, rc)
                 if rc is None:
                     _t_pw = time.time()   # 2026-11-26 개선안 20261126173842_SELF(단계 6 · 흡수 20261126000934_VISION 단계 2): 나눠 실행이 없을 때 차례 실행도 e2e 단계 행으로 기록(종전 = _timing.csv 에 없음)
                     rc = run(['node', os.path.join('node_modules', '@playwright', 'test', 'cli.js'), 'test', *spec_files, *tier_args, '--workers', '1',
                               '--reporter=list,json'], env=env, cwd=E2E)
                     timing_add('playwright (E2E 차례 실행)', _t_pw, rc)
+                if _ru_carry:
+                    # 재사용 시험 보고서 항목 + 이번에 돈 시험 보고서 → e2e/results.json(judge 가 시험 상태를 읽음)
+                    _pwj = os.path.join(out_dir, 'e2e', 'results.json')
+                    e2e_shard_merge([_ru_carry] + ([_pwj] if _ru['rerun'] else []), _pwj)
                 if not os.path.exists(res_json):
                     print(f'[FAIL] E2E 결과 파일 없음({res_json}), Playwright 가 판정 없이 끝남(rc={rc}). 로그 확인')
                     return 3
@@ -1911,6 +2031,12 @@ def main_e2e_on(py, mid, asis, a, only, blocked):
                         pass
                 if not only or 'I2' in only:
                     lang_retry(mid, env, out_dir, cfg)
+                if _ru is not None:   # 다음 전체기능 재점검의 재사용 기준(이번 단계 시작 때 입력 지문, 시험 본문 지문, 합친 보고서)
+                    try:
+                        import e2e_reuse
+                        e2e_reuse.save_base(mid, out_dir, _ru, _t_e2e0, RS['p']['run_id'])
+                    except Exception as _e:
+                        print(f'[WARN] E2E 재사용 기준 저장 실패({type(_e).__name__}: {str(_e)[:120]}), 다음 실행은 전부 실행', flush=True)
                 rs_stage_done('e2e')
             if rs_done('eg'):
                 rs_skip('eg')
@@ -2026,11 +2152,13 @@ def main_diff_on(py, mid, asis, a, only, blocked):
           if _dyn is not None and _dyn[0] + _dyn[1] == 0:
               _why = f'런처 실측 필요 행 0(동적 0 · 정적 우선 0 · 정적 {_dyn[2]}) · {_dyn[3]}'
               print(f'[INFO] AS-IS 런처 실측 건너뜀: {_why}', flush=True)
+              if ASIS_BG.get('p'): ASIS_BG['p'].wait(); ASIS_BG['f'].close(); ASIS_BG.clear()   # 2026-12-02 S6: 띄운 실행이 남지 않게
               sub('asis_live_auto.py', _why); sub('asis_live_screen.py', _why)
           else:
             if _dyn is not None:
                 print(f'[INFO] AS-IS 런처 실측 필요 행: 동적 {_dyn[0]} · 정적 우선 {_dyn[1]} · 정적 {_dyn[2]} · {_dyn[3]}', flush=True)
-            run([py, os.path.join(HERE, 'asis_live_auto.py'), mid])
+            if asis_bg_join() is None:   # 2026-12-02 S6: E2E 와 동시에 띄운 실행이 없으면 종전대로
+                run([py, os.path.join(HERE, 'asis_live_auto.py'), mid])
         # 2026-11-13 사용자: "실제 AS-IS 런처 실행으로 필요한 데이터 취합 및 기준설정 부분은 화면별 CHECKLIST 작업 시 구동" — 위 기본 실측에 이어 이 화면의
         #   소스 분기 시나리오 도출 → 버튼 분기 실행(팝업·메시지·Excel 기록 후 닫기) → 분기 실행 현황 → TO-BE 조회 조건 대조. 기본 실측이 0행이면 필수 조건을 최근 값으로 채워 다시 잰다.
         #   최근 묶음(24시간 안)은 재사용 · 저장 계열 버튼은 누르지 않음 · 실패·미측정이어도 체인 계속(판정 행을 만들지 않는다) · 끄기 = VERIFY_ASIS_LIVE=off
@@ -2063,7 +2191,7 @@ def stage_post(py, mid, asis, a, only, blocked):
         # 2026-11-19 사용자 상시 승인('checklist 생성 시 필요하면 스냅샷 승인 권한 부여'): harness.json snapAutoApprove=true 이면 대조 OK·NA(사람 확인 종류)인 수신본을 골든으로 승인.
         #   MISMATCH(AS-IS 기대와 라벨 누락·순서 차이)는 --force 없이 승인되지 않아 미검증으로 남고 결정 목록에 오른다. 정식 판정은 다음 실행부터 골든 대조
         try:
-            _auto = bool(json.load(open(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8-sig')).get('snapAutoApprove'))
+            _auto = bool(json.load(open(_harness_path(), encoding='utf-8-sig')).get('snapAutoApprove'))
         except (OSError, ValueError):
             _auto = False
         if _auto and not os.environ.get('CL_MUTATE'):
@@ -2537,7 +2665,7 @@ def _admit_loop(mid, cfg):
 def _checklist_dir():
     """개선안 20261124012047_SELF_5(R83): CheckList 폴더 = harness.json paths.checklistDir(make_verify_docs·judge·regress 와 같은 값)."""
     try:
-        with open(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8-sig') as f:
+        with open(_harness_path(), encoding='utf-8-sig') as f:
             hp = (json.load(f) or {}).get('paths')
     except (OSError, ValueError):
         hp = None

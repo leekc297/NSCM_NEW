@@ -3,7 +3,7 @@
   "at": "2026-12-01T13:10:48+09:00",
   "ms": 1796098248865,
   "source": "self",
-  "status": "applying",
+  "status": "applied",
   "sig": "userrule|rn|tools/analysis/ssp_it_precheck/gen_cutoff_sql.py|일마감job실행블록rnrn뒤확인이로그행나열ln뿐이고startend를짝지은",
   "title": "사용자 지시 R331 같은 문제: tools/Analysis/ssp_it_precheck/gen_cutoff_sql.py:181 일마감 JOB 실행 블록 R1~R7 뒤 확인이 로그 행 나열([L1])뿐이고 START, END를 짝지은 소요시간 조회와 MSSQL 판이 없음",
   "evidence": "규칙 R331 \"배치, SP 실행 명령을 주는 생성기는 실행 뒤 수행 시간 조회 쿼리(사업부, 법인, 프로그램, 시작, 종료, 소요시간, 상태)를 Oracle, MSSQL 판으로 함께 만들고, 사용자가 결과 양식을 주면 열 이름, 순서, 표기 형식을 그 양식대로 쓰며, 로그에 없는 값을 다른 기준으로 채우면 채운 방식을 머리 주석에 적음\" (원래 지시 2026-12-01 11:27 \"40 DIVISION 실행했습니다. 아래와 같이 수행 시간 조회 할 수 있도록 쿼리 제공해주세요 <pasted_content id=\"46fa\"> 사업부 기준 company id PROGRAM_NAME 시작 종료 소요시간 40 HQ00 PR_SSP_ANL_SHIP_PLAN_40_BALAN\") · tools/Analysis/ssp_it_precheck/gen_cutoff_sql.py:181 blk('L1', '실행일 일마감 프로그램 로그', ['확인 : 프로그램마다 START 뒤 END. ERROR 면 LOG_MESSAGE · SQL_ERR_MSG 회신'], L1)]",
@@ -33,6 +33,41 @@
       "at": "2026-12-02T11:04:50+09:00",
       "by": "VMO",
       "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02 11:08:25",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261202110824_SELF"
+    },
+    {
+      "at": "2026-12-02T11:11:29+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3557, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T11:11:29+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js (node tools/VibeManager/test/run_all.js 는 같은 묶음 다른 안의 편집이 섞여 )"
+    },
+    {
+      "at": "2026-12-02T11:11:29+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 반영 전 → 반영 뒤 : 3부 = [L1] 로그 나열만, MSSQL 판 없음 → [L1] + [L2] 수행시간 조회(열 7개), MSSQL 판 별도 파일. 2026-12-02 11:07:06 생성 시험 'written ... 실행 블록 7 · 점검 9 + L1 + L2(프로그램 15 · 40 법인 순서 [HQ00, AZ00, NJ00])'. 11:07:44 DB 조회 : ORACLE 2026-11-30 185행 · 2026-10-29 3행, MSSQL 2026-10-29 3행, 열 이름 · 순서 양쪽 일치. git diff 58줄  · 변경 5개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/orch-batch.js, tools/VibeManager/test/t_orch_batch.js",
+      "log": ".vibe\\logs\\2026-12-02T11-04-50_20261201131048SELF2_claude_orch.log",
+      "sec": 208,
+      "costUsd": 1.5376726,
+      "files": [
+        "tools/Analysis/ssp_it_precheck/gen_cutoff_sql.py",
+        "tools/Analysis/ssp_it_precheck/gen_kpi_sql.py",
+        "tools/Harness/verify/chkspeed_scan.py",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/test/t_orch_batch.js"
+      ]
+    },
+    {
+      "at": "2026-12-02T11:32:13+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-02T11:31:46+09:00 게이트 S2 ok:0(시험 실패 0)"
     }
   ],
   "plain": {
@@ -51,5 +86,64 @@
   "autoTries": 1,
   "autoMs": 1796176894242,
   "autoFp": "6fc26e7216",
-  "applyStartMs": 1796177090505
+  "applyStartMs": 1796177090505,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "node tools/VibeManager/test/run_all.js 는 같은 묶음 다른 안의 편집이 섞여 실행하지 않음(지시: 묶음 마지막에 VMO 게이트가 1회 실행). 대상이 웹뷰 파일이 아니라 t_webview_syntax.js 는 해당 없음. 대신 고친 파일 검사 실행: python -m py_compile → COMPILE_OK. 생성 시험(실행",
+      "status": "closed",
+      "at": "2026-12-02T11:08:25+09:00",
+      "closedAt": "2026-12-02T11:32:13+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-02T11:31:46+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-02T11:08:25+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3557, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261202_self1101",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796177489226,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "node tools/VibeManager/test/run_all.js 는 같은 묶음 다른 안의 편집이 섞여 실행하지 않음(지시: 묶음 마지막에 VMO 게이트가 1회 실행). 대상이 웹뷰 파일이 아니라 t_webview_syntax.js 는 해당 없음. 대신 고친 파일 검사 실행: python -m py_compile → COMPILE_OK. 생성 시험(실행일 20261202, 임시 폴더) → 'L1 + L2(프로그램 15 · 40 법인 순서 [HQ00, AZ00, NJ00])', MSSQL 파일 생성. [L2] Oracle ZIOUI1 조회 → 열 [사업부, COMPANY_ID, PROGRAM_NAME, 시작, 종료, 소요시간, 상태], 2026-11-30 185행, 2026-10-29 3행. MSSQL AS-IS 조회 → 같은 열, 2026-10-29 3행(CUTOFF 13:11, 08:19 · EE ZTEST 82:03)"
+      }
+    ],
+    "changed_files": [
+      "tools/Analysis/ssp_it_precheck/gen_cutoff_sql.py"
+    ],
+    "verify_result": "반영 전 → 반영 뒤 : 3부 = [L1] 로그 나열만, MSSQL 판 없음 → [L1] + [L2] 수행시간 조회(열 7개), MSSQL 판 별도 파일. 2026-12-02 11:07:06 생성 시험 'written ... 실행 블록 7 · 점검 9 + L1 + L2(프로그램 15 · 40 법인 순서 [HQ00, AZ00, NJ00])'. 11:07:44 DB 조회 : ORACLE 2026-11-30 185행 · 2026-10-29 3행, MSSQL 2026-10-29 3행, 열 이름 · 순서 양쪽 일치. git diff 58줄 추가 · 5줄 삭제, 줄바꿈 LF 유지(HEAD CRLF 0), 0x08 0개. run_all.js 미실행(blocked, 묶음 마지막 VMO 게이트)",
+    "note": "조회문은 gen_sql_files.py 의 RT_DIV, RT_CO40, runtime_pgm, runtime_file 정의를 ast 로 꺼내 그대로 실행함. 그 파일은 모듈 수준에서 sys.argv 를 읽어 import 할 수 없음. 사업부 태그는 PROG_TAG 표로 정하고, 생성할 때 PROGS 와 일치하는지, JOB 실행문 프로그램이 PROGS 안에 있는지 검사해 어긋나면 멈춤. 40 법인 순서는 R1~R3 JOB 실행문의 P_COMPANY_ID 에서 읽음. 임시 폴더 .vibe/tmp_cutoff_20261202 는 시험 뒤 지움.",
+    "followups": [
+      {
+        "title": "수행시간 조회에서 첫 잔량 정리 START 전에 돈 40 프로그램이 HQ00 묶음으로 표기됨",
+        "evidence": "ZIOUI1 2026-11-30 [L2] 조회 결과 : PR_SSP_ANL_INVENTORY_RAW 18:49:27(NJ00 JOB 단계)이 사업부 40, COMPANY_ID HQ00 으로 나옴. runtime_file 의 BATCH_NO 가 0 인 행에 GREATEST(CO_CNT, 1) 로 1번째 법인이 붙음",
+        "targets": [
+          "tools/Analysis/ssp_it_precheck/gen_sql_files.py"
+        ],
+        "before_after": "BATCH_NO = 0(사업부 첫 프로그램 START 전) 행의 COMPANY_ID → '확인 필요' 로 표기",
+        "verify": "python -u gen_sql_files.py <시험일> ... --no-db 뒤 수행시간 조회를 ZIOUI1 2026-11-30 으로 실행해 18:49 INVENTORY_RAW 행 COMPANY_ID 확인",
+        "rollback": "gen_sql_files.py runtime_file 의 co40_sel 원복",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261201131048_SELF_2"
 }

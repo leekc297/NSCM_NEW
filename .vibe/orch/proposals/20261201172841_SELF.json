@@ -3,7 +3,7 @@
   "at": "2026-12-01T17:28:41+09:00",
   "ms": 1796113721879,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "vmw 속도 점검 업무에 회신 정리 단계 연결",
   "title": "VMW 속도 점검 업무에 회신 정리 단계 연결",
   "evidence": "tools/VibeManager/steps.json 1331~1390 줄에 perf_check.py 의 batch, ui, verify 만 있고 reply 실행 단계 없음. quick.json perfbatch, perfui",
@@ -19,10 +19,107 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-02T11:42:52+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T11:44:52+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0), 정의 정합 통과 · 백업 태그 20261202_self1142"
+    },
+    {
+      "at": "2026-12-02T11:44:55+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02 11:47:15",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261202114714_SELF"
+    },
+    {
+      "at": "2026-12-02T11:49:06+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 2개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T11:49:06+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. node tools/VibeManager/test/t_perf_job.js: 반영 전 미측정(명령 실행 전 차단) → 반영 뒤 ALL PASS(2026-12-02 11:46:48). 추가 확인: quick.json, steps.json JSON OK. perfbatchreply → PF.batchReply 있음, perfuireply → PF.uiReply 있음. CR/LF quick.json 3021/3021, steps.json 3353/3353 · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-02T11-44-57_20261201172841SELF_claude_orch.log",
+      "sec": 133,
+      "costUsd": 1.2728705999999999,
+      "files": [
+        "tools/VibeManager/quick.json",
+        "tools/VibeManager/steps.json"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261130225445_SELF_2",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796179371172,
+  "autoFp": "8363717c09",
+  "applyStartMs": 1796179495785,
+  "verifyJudge": {
+    "at": "2026-12-02T11:47:15+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self1142",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796179746298,
+  "synced": [
+    "quick.json",
+    "steps.json"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_perf_job.js 반영 뒤 ALL PASS(2026-12-02 11:46:48, 시험 20개 PASS). 반영 전 실행은 PowerShell 명령이 실행 전에 막혀 미측정"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/steps.json",
+      "tools/VibeManager/quick.json"
+    ],
+    "verify_result": "node tools/VibeManager/test/t_perf_job.js: 반영 전 미측정(명령 실행 전 차단) → 반영 뒤 ALL PASS(2026-12-02 11:46:48). 추가 확인: quick.json, steps.json JSON OK. perfbatchreply → PF.batchReply 있음, perfuireply → PF.uiReply 있음. CR/LF quick.json 3021/3021, steps.json 3353/3353",
+    "note": "steps.json: PF.batchReply, PF.uiReply 추가(perf_check.py reply --module <단위> --kind batch|ui, 회신 파일 경로 인자 없음 = 출력 폴더의 *_RESULT* 파일 읽음). quick.json: 'BATCHJOB 속도 점검 회신 정리'(chainId perfbatchreply, 모듈 단위) 와 'UI 속도 점검 회신 정리'(chainId perfuireply, 화면 단위) 추가. 기존 perfbatch, perfui 의 단계와 입력은 t_perf_job.js 가 값을 하나씩 확인해 고치지 않고 따로 추가함. 회신 파일 입력 칸은 넣지 않음: VMW 업무 입력은 inputsFile(_inputs.json)로만 전달되고 perf_check.py reply 가 읽지 않으며, 단계 입력(task inputs)은 실행 중 입력 창을 띄워 업무가 멈춤. 지금은 회신 파일을 출력 폴더에 넣는 방식이고 안내 문구에 적음. 임시 검사 파일 C:/Users/LG/AppData/Local/Temp/chk_reply.js 삭제는 승인 대기로 남음",
+    "followups": [
+      {
+        "title": "perf_check.py reply 가 VMW 업무 입력(_reply_inputs.json)의 회신 파일 목록을 읽게 함",
+        "evidence": "tools/Analysis/perf_check/perf_check.py 1131줄 reply 는 명령 인자 경로만 받음. job-runner.js 144~149줄 업무 입력은 inputsFile JSON 으로만 전달",
+        "targets": [
+          "tools/Analysis/perf_check/perf_check.py",
+          "tools/VibeManager/quick.json"
+        ],
+        "before_after": "회신 파일 = 출력 폴더 *_RESULT* 만 → quick.json perfbatchreply, perfuireply 에 jobInputs replies(type file, multi, optional) + inputsFile 추가, reply 가 그 파일의 경로 목록을 읽음",
+        "verify": "python tools/Analysis/perf_check/perf_check.py --selftest; node tools/VibeManager/test/t_perf_job.js",
+        "rollback": "두 파일의 .bak",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261201172841_SELF"
 }

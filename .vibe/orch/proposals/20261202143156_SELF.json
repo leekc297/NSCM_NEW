@@ -1,0 +1,27 @@
+{
+  "id": "20261202143156_SELF",
+  "at": "2026-12-02T14:31:56+09:00",
+  "ms": 1796189516489,
+  "source": "self",
+  "status": "pending",
+  "sig": "tools/vibemanager 나머지 고정 값 n n건의 담당 단계 지정",
+  "title": "tools/VibeManager 나머지 고정 값 3,345건의 담당 단계 지정",
+  "evidence": "VM_MULTI_PROJECT_PLAN_20261202.md 6절 P2 행 = 'VM js 약 10파일' 선택 기능만. constants_scope.csv 에 P2 대상으로 146파일 3,345건",
+  "targets": [
+    "Doc/VM_MULTI_PROJECT_PLAN_20261202.md"
+  ],
+  "before_after": "P2 행에 VM js 고정 값 범위 없음 → P2 또는 P5 행에 VM js 고정 값 처리 범위와 건수 적음",
+  "verify": "플랜 6절에 tools/VibeManager 고정 값 담당 단계 1곳 기재",
+  "rollback": "플랜 해당 줄 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202133654_SELF",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261202135027_SELF"
+}

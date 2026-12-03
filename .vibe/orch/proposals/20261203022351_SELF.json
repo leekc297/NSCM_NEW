@@ -1,0 +1,55 @@
+{
+  "id": "20261203022351_SELF",
+  "at": "2026-12-03T02:23:51+09:00",
+  "ms": 1796232231685,
+  "source": "self",
+  "status": "superseded",
+  "sig": "asislive 도구 폴더 경로를 vibe_ctx.tools_root 로 나눔",
+  "title": "AsisLive 도구 폴더 경로를 vibe_ctx.tools_root 로 나눔",
+  "evidence": "Doc/vm_multi_project/p4/root_usage.csv 의 core 분류: asis_live_run.py 17,18,289,342 / asis_live_save.py 30 / asis_live_datafind.py 25 / asis_live_rule_map.py 36 / asis_live_save_draft.py 25 / asis_live_scen_unreached.py 23 / asis_live_screen.py 257,342 / asis_live_sheet_nav.py 18 / asis_live_scen_cmp.py, asis_live_scen_spec.py P() core 1건씩",
+  "targets": [
+    "tools/AsisLive/*.py"
+  ],
+  "before_after": "os.path.join(ROOT, 'tools', ...) 또는 P('tools', ...) → os.path.join(vibe_ctx.tools_root(), ...)",
+  "verify": "Doc/vm_multi_project/p4/_b3/selftest.py, NSCM 값 차이 0",
+  "rollback": "묶음3 원장 백업본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03T05:09:01+09:00",
+      "by": "VMO",
+      "what": "반영 실패(준비 확인): 대상 파일 없음: tools/AsisLive/*.py. Claude 호출 없음 · 대상 재진단(반영 실패 진단)으로 넘김"
+    },
+    {
+      "at": "2026-12-03T05:23:46+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261203052345_SELF 로 다시 올림(자동 반영). 원인 대상 칸이 글롭 'tools/AsisLive/*.py' 라 준비 확인에서 파일 없음 판정. tools/VibeManager/orch-proptarget.js:78 missing() 이 대상 문자열을 fs.existsSync 로 그대로 확인하고 글롭을 풀지 않음, tools/VibeManager/orch-selfcheck.js:904 가 '대상 파일 없음: tools/AsisLive/*.py' 반환. 기록 2026-12-03 05:09:01 '반영 실패(준비 확인)… Claude 호출 없음'. 근거 줄 번호도 앞선 개선안 20261202234727_SELF_2 로 2줄씩 밀림(asis_live_run.py 17,18,289,342 → 19,20,291,344)"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202234727_SELF_2",
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "autoFp": "49f15040bb",
+  "preflight": {
+    "at": "2026-12-03T05:09:01+09:00",
+    "kind": "retarget",
+    "why": "대상 파일 없음: tools/AsisLive/*.py"
+  },
+  "repair": {
+    "at": "2026-12-03T05:23:45+09:00",
+    "decision": "revise",
+    "cause": "대상 칸이 글롭 'tools/AsisLive/*.py' 라 준비 확인에서 파일 없음 판정. tools/VibeManager/orch-proptarget.js:78 missing() 이 대상 문자열을 fs.existsSync 로 그대로 확인하고 글롭을 풀지 않음, tools/VibeManager/orch-selfcheck.js:904 가 '대상 파일 없음: tools/AsisLive/*.py' 반환. 기록 2026-12-03 05:09:01 '반영 실패(준비 확인)… Claude 호출 없음'. 근거 줄 번호도 앞선 개선안 20261202234727_SELF_2 로 2줄씩 밀림(asis_live_run.py 17,18,289,342 → 19,20,291,344)",
+    "reason": "대상 칸에 글롭을 써서 반영 전 확인을 넘지 못함. 파일 단위로 나눠 첫 조각(asis_live_run.py)만 다시 냄",
+    "log": ".vibe\\logs\\2026-12-03T05-23-00_claude_orch.log",
+    "costUsd": 0.5688017000000001,
+    "sec": 44
+  },
+  "supersededBy": "20261203052345_SELF"
+}

@@ -1,0 +1,32 @@
+
+## .vibe/jobs\J20261130_112133 keys=['id', 'itemLabel', 'kind', 'status', 'mode', 'maxPar', 'onFail', 'autoAnswer', 'model', 'unit', 'inputs', 'createdAt', 'startedAt', 'endedAt', 'note', 'screens']
+  screens=[{"id": "DMF0003", "status": "done", "step": "", "actor": "", "sec": 1128, "summary": "체인 완료: 7단계 중 OK 7 · 1128s", "why": "", "md": "Doc\\gen\\DMF0003\\FULLRUN.md", "startedAt": "2026-11-30T11:21:33+09:00", "endedAt": "2026-11-30T11:40:21+09:00", "tries": 1, "prog": "", "unv": null, "flow": {"at": "
+  status="done"
+
+## .vibe/jobs\J20261130_112457 keys=['id', 'itemLabel', 'kind', 'status', 'mode', 'maxPar', 'onFail', 'autoAnswer', 'model', 'unit', 'inputs', 'createdAt', 'startedAt', 'endedAt', 'note', 'screens']
+  screens=[{"id": "SSP", "status": "done", "step": "", "actor": "", "sec": 6, "summary": "체인 완료: 2단계 중 OK 2 · 6s", "why": "", "md": "Doc\\gen\\SSP\\FULLRUN.md", "startedAt": "2026-11-30T11:24:57+09:00", "endedAt": "2026-11-30T11:25:03+09:00", "tries": 1, "prog": "", "unv": null, "flow": {"at": "2026-11-30T11:
+  status="done"
+
+## .vibe/jobs\J20261130_115214 keys=['id', 'itemLabel', 'kind', 'status', 'mode', 'maxPar', 'onFail', 'autoAnswer', 'model', 'unit', 'inputs', 'createdAt', 'startedAt', 'endedAt', 'note', 'screens']
+  screens=[{"id": "DMF0004", "status": "done", "step": "", "actor": "", "sec": 2282, "summary": "체인 완료: 7단계 중 OK 7 · 2282s", "why": "", "md": "Doc\\gen\\DMF0004\\FULLRUN.md", "startedAt": "2026-11-30T11:52:15+09:00", "endedAt": "2026-11-30T12:30:17+09:00", "tries": 1, "prog": "", "unv": null, "flow": {"at": "
+  status="done"
+
+## .vibe/jobs\J20261130_214343 keys=['id', 'itemLabel', 'kind', 'status', 'mode', 'maxPar', 'onFail', 'autoAnswer', 'model', 'unit', 'inputs', 'createdAt', 'startedAt', 'endedAt', 'note', 'screens']
+  screens=[{"id": "SCP0005", "status": "fail", "step": "", "actor": "", "sec": 35, "summary": "✖ 체인 중단: 1/2 '1. CheckList 측정 — 원인: [FAIL] 엔진 변경 게이트 실패 — 검증 도구를 고친 뒤 다시 실행(python tools/Harness/verify/engine_selfcheck.py)' FAIL · 완료 0단계 · 35s", "why": "[FAIL] 엔진 변경 게이트 실패 — 검증 도구를 고친 뒤 다시 실행(python tools/Harnes
+  status="done"
+
+## .vibe/jobs\J20261130_215155 keys=['id', 'itemLabel', 'kind', 'status', 'mode', 'maxPar', 'onFail', 'autoAnswer', 'model', 'unit', 'inputs', 'createdAt', 'startedAt', 'endedAt', 'note', 'screens']
+  screens=[{"id": "SCP0005", "status": "fail", "step": "", "actor": "", "sec": 54, "summary": "✖ 체인 중단: 1/2 '1. CheckList 측정 — 원인: [FAIL] 엔진 변경 게이트 실패 — 검증 도구를 고친 뒤 다시 실행(python tools/Harness/verify/engine_selfcheck.py)' FAIL · 완료 0단계 · 54s", "why": "[FAIL] 엔진 변경 게이트 실패 — 검증 도구를 고친 뒤 다시 실행(python tools/Harnes
+  status="done"
+
+## .vibe/jobs\J20261130_220739 keys=['id', 'itemLabel', 'kind', 'status', 'mode', 'maxPar', 'onFail', 'autoAnswer', 'model', 'unit', 'inputs', 'createdAt', 'startedAt', 'endedAt', 'note', 'screens']
+  screens=[{"id": "SCP0005", "status": "done", "step": "", "actor": "", "sec": 3984, "summary": "체인 완료: 5단계 중 OK 2 · 3984s", "why": "", "md": "Doc\\gen\\SCP0005\\FULLRUN.md", "startedAt": "2026-11-30T22:07:39+09:00", "endedAt": "2026-11-30T23:14:03+09:00", "tries": 1, "prog": "", "unv": null, "flow": {"at": "
+  status="done"
+
+## .vibe/jobs\J20261201_200901 keys=['id', 'itemLabel', 'kind', 'status', 'mode', 'maxPar', 'onFail', 'autoAnswer', 'model', 'unit', 'inputs', 'createdAt', 'startedAt', 'endedAt', 'note', 'screens', 'pausedBy', 'pausedInc']
+  screens=[{"id": "SCP0028", "status": "done", "step": "", "actor": "", "sec": 9947, "summary": "체인 완료: 9단계 중 OK 9 · 9947s", "why": "", "md": "Doc\\gen\\SCP0028\\FULLRUN.md", "startedAt": "2026-12-01T20:09:01+09:00", "endedAt": "2026-12-01T22:54:48+09:00", "tries": 1, "prog": "", "unv": null, "flow": {"at": "
+  status="done"
+
+## .vibe/jobs\J20261202_135855 keys=['id', 'itemLabel', 'kind', 'status', 'mode', 'maxPar', 'onFail', 'autoAnswer', 'model', 'unit', 'inputs', 'createdAt', 'startedAt', 'endedAt', 'note', 'screens']
+  screens=[{"id": "SSP0046", "status": "fail", "step": "", "actor": "", "sec": 214, "summary": "✖ 체인 중단: 1/2 '1. CheckList 측정' FAIL · 완료 0단계 · 214s", "why": "[ERROR] 원장 없음: Doc\\verify\\SSP0046\\verify_ledger.csv. 🔎 CheckList 먼저 실행", "md": "Doc\\gen\\SSP0046\\FULLRUN.md", "startedAt": "2026-12-02T13:58:55+09:
+  status="done"

@@ -13,7 +13,9 @@ import os
 import re
 import sys
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 DOC = os.path.join(ROOT, 'Doc')
 COLS = ['family_id', 'method', 'line', 'sheet', 'api', 'cell_type', 'merge', 'width', 'visible', 'fixed_point', 'decimals', 'negative_red', 'separator', 'binding_regex', 'loop_source', 'header_source', 'ref', 'only_prefix', 'combo_src']
 # Data.Type 원천 → TO-BE 그리드 binding 정규식(피벗 컬럼 명명 관례: YYYYMM · M_YYYYMM · W_YYYYMMDD · D_YYYYMMDD · Wnn)

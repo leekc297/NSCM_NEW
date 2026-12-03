@@ -16,7 +16,14 @@
 import datetime, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-P = os.path.join(HERE, 'plan_state.json')
+# 2026-12-03 VMO 20261202234729_SELF: plan_state.json = harness.json 과 같은 폴더(vibe_ctx.harness_file(), NSCM = 종전 tools/Harness). import 실패 = 종전 경로
+try:
+    if HERE not in sys.path:
+        sys.path.append(HERE)
+    import vibe_ctx as _vc
+    P = os.path.join(os.path.dirname(_vc.harness_file()), 'plan_state.json')
+except Exception:
+    P = os.path.join(HERE, 'plan_state.json')
 
 
 def now():

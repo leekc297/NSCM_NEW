@@ -1,0 +1,158 @@
+{
+  "id": "20261203031526_SELF",
+  "at": "2026-12-03T03:15:26+09:00",
+  "ms": 1796235326997,
+  "source": "self",
+  "status": "applied",
+  "sig": "project.json 양식에 defaultscreen domains 항목 추가",
+  "title": "project.json 양식에 defaultScreen, domains 항목 추가",
+  "evidence": "extension.js projLabels 가 project.json defaultScreen, domains 를 읽으나 vibe/project.json 과 프로젝트 생성 양식에 해당 키 없음",
+  "targets": [
+    "vibe/project.json",
+    "tools/VibeManager/vm-projects.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_vm_projects.js"
+  ],
+  "before_after": "키 없음(종전 값 사용) → 프로젝트 생성 때 defaultScreen, domains 기록",
+  "verify": "t_wb_load.js 묶음6 시험, t_vm_projects.js",
+  "rollback": "키 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03T05:52:34+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T05:53:24+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4037, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 05:50:48), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261203_self0552"
+    },
+    {
+      "at": "2026-12-03T05:53:29+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 05:55:46",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203055545_SELF"
+    },
+    {
+      "at": "2026-12-03T06:00:12+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4045, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-projects.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-03T06:00:12+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 05:53~05:55. node --check vm-projects.js, test/t_vm_projects.js 통과. t_wb_load.js 묶음6 PASS 5 → PASS 5. t_vm_projects.js ALL PASS 31 → ALL PASS 39. t_project_roundtrip.js ALL PASS 19/19, t_project_switch.js ALL PASS 25/25(반영 뒤). doc_style.py vm-projects.js --quiet: '위반 0' → '위반 0'(문장 9 → 13 · 변경 19개 파일 · 대상 목록 밖 변경 3개: Doc/e2e/specs/_index.lock, Doc/vm_multi_project/p4/_b2/st_20261203021531_after.json, Doc/vm_multi_project/p4/_b2/st_20261203021531_before.json",
+      "log": ".vibe\\logs\\2026-12-03T05-53-30_20261203031526SELF_claude_orch.log",
+      "sec": 131,
+      "costUsd": 1.0476610000000002,
+      "files": [
+        "tools/E2E/lib/excelcheck.selftest.js",
+        "tools/E2E/lib/insertpre.selftest.js",
+        "tools/E2E/lib/m1upload.selftest.js",
+        "tools/E2E/lib/mergecheck.selftest.js",
+        "tools/E2E/lib/nscm.ts",
+        "tools/E2E/lib/rowlink.u4.selftest.js",
+        "tools/E2E/lib/rowlink.u5.selftest.js",
+        "tools/E2E/lib/saveerr.selftest.js",
+        "tools/E2E/lib/share5xx.selftest.js",
+        "tools/Harness/check.js",
+        "tools/VibeManager/package.json",
+        "Doc/e2e/specs/_index.lock",
+        "Doc/vm_multi_project/p4/_b2/apply_20261203021531.py",
+        "Doc/vm_multi_project/p4/_b2/st_20261203021531_after.json",
+        "Doc/vm_multi_project/p4/_b2/st_20261203021531_before.json",
+        "Doc/vm_multi_project/p4/_b2/ts_syntax_nscm.js",
+        "tools/VibeManager/test/t_vm_projects.js",
+        "tools/VibeManager/vm-projects.js",
+        "vibe/project.json"
+      ]
+    },
+    {
+      "at": "2026-12-03T07:25:50+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-03T07:24:58+09:00"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202234731_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_vm_projects.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796244728458,
+  "autoFp": "6afa965b4e",
+  "applyStartMs": 1796244809755,
+  "verifyJudge": {
+    "at": "2026-12-03T05:55:46+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4045, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261203_self0552",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-projects.js"
+  ],
+  "appliedMs": 1796245212737,
+  "synced": [
+    "vm-projects.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node test/t_wb_load.js 묶음6 5건 PASS(반영 전 5 PASS → 반영 뒤 5 PASS, 'NSCM 라벨 전후 같음' PASS). node test/t_vm_projects.js 반영 전 ALL PASS 31 → 반영 뒤 ALL PASS 39(C9 8건 추가)"
+      }
+    ],
+    "changed_files": [
+      "vibe/project.json",
+      "tools/VibeManager/vm-projects.js",
+      "tools/VibeManager/test/t_vm_projects.js"
+    ],
+    "verify_result": "2026-12-03 05:53~05:55. node --check vm-projects.js, test/t_vm_projects.js 통과. t_wb_load.js 묶음6 PASS 5 → PASS 5. t_vm_projects.js ALL PASS 31 → ALL PASS 39. t_project_roundtrip.js ALL PASS 19/19, t_project_switch.js ALL PASS 25/25(반영 뒤). doc_style.py vm-projects.js --quiet: '위반 0' → '위반 0'(문장 9 → 13). vibe/project.json JSON 파싱 OK",
+    "note": "프로젝트 생성 양식 = vm-projects.js projectTemplate, writeProjectJson 신설(파일 없으면 양식 전체, 있으면 defaultScreen, domains 중 없는 키만 더함, 구문 오류 = EPROJECT 로 쓰지 않음). 저장소 vibe/project.json 에 defaultScreen DMF0052, domains SCP·SSP 기록(종전 기본값과 같아 NSCM 라벨 변화 없음). t_project_roundtrip.js, t_project_switch.js 는 수정 불필요, 실행 통과. 전체 시험 run_all.js 는 지시대로 실행 안 함.",
+    "followups": [
+      {
+        "title": "t_wb_load.js 29행 주석 갱신",
+        "evidence": "tools/VibeManager/test/t_wb_load.js:29 '저장소 vibe/project.json(defaultScreen, domains 없음)' 인데 이번 반영으로 두 키가 있음",
+        "targets": [
+          "tools/VibeManager/test/t_wb_load.js"
+        ],
+        "before_after": "'(defaultScreen, domains 없음) → 종전 라벨' → '(defaultScreen DMF0052, domains SCP·SSP) → 종전 라벨과 같음'",
+        "verify": "node test/t_wb_load.js 묶음6 5건 PASS",
+        "rollback": "주석 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261203031526_SELF",
+  "effectiveMs": 1796250298828,
+  "effectiveAt": "2026-12-03T07:24:58+09:00"
+}

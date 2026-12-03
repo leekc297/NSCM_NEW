@@ -7,7 +7,15 @@ import { installRequestMutations, flushMutationLog } from '../lib/mutate';
 import { installWriteGuard, recordKind, type Guard } from '../lib/writeguard';
 import { pageReg } from '../lib/pagereg';
 import { shareDirtyReason } from '../lib/share5xx';
+import { guardEvaluate } from '../lib/evalguard';
 export type Opts = { account: string; division: string };
+// 2026-12-03 VMO 20261202234726_SELF: 프로젝트 루트 = vibe-ctx.js projectRoot(NSCM = 종전 __dirname/../../.. 과 같은 값) · 모듈 읽기 실패면 종전 계산
+const PROJECT_ROOT: string = (() => {
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    return (require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')) as { projectRoot: () => string }).projectRoot();
+  } catch { return path.join(__dirname, '..', '..', '..'); }
+})();
 
 // 2026-11-06(속도 개선 ① 계측): 테스트 1건의 시간을 구간별로 잰다 — 로그인 · 화면 열기 · 조회 · 고정 대기(page.waitForTimeout) · 나머지(본문).
 //   판정·동작은 바꾸지 않는다(원 함수를 그대로 부르고 걸린 시간만 더함). 결과 = 한 줄 JSON 을 _test_timing.jsonl 에 덧붙인다
@@ -39,7 +47,7 @@ function timingProbe(n: Nscm, page: import('@playwright/test').Page) {
   // 2026-12-02 VMO 20261202085921_SELF: 시험 시작 때 Doc/verify/<ID>/cond_plan.json 유무(VERIFY_ID 없으면 기록 안 함). chkspeed_scan.py P8 이 탐지 시각 대신 이 값을 씀
   const vid0 = (process.env.VERIFY_ID || '').toUpperCase();
   let condPlan: boolean | undefined;
-  try { condPlan = vid0 ? fs.existsSync(path.join(__dirname, '..', '..', '..', 'Doc', 'verify', vid0, 'cond_plan.json')) : undefined; } catch { condPlan = undefined; }
+  try { condPlan = vid0 ? fs.existsSync(path.join(PROJECT_ROOT, 'Doc', 'verify', vid0, 'cond_plan.json')) : undefined; } catch { condPlan = undefined; }
   const acc: Record<string, number> = { login: 0, open: 0, search: 0, wait: 0 };
   const cnt: Record<string, number> = { login: 0, open: 0, search: 0, wait: 0 };
   const add = (k: string, ms: number) => { acc[k] = (acc[k] || 0) + ms; cnt[k] = (cnt[k] || 0) + 1; };
@@ -70,7 +78,7 @@ function timingProbe(n: Nscm, page: import('@playwright/test').Page) {
         // open 안의 대기·search 안의 대기는 wait 에도 잡힌다(겹침) — 나머지(body)는 겹침을 빼지 않은 보수 값이므로 0 미만이면 0
         const body = Math.max(0, total - acc.login - acc.open - acc.search);
         const id = (process.env.VERIFY_ID || '').toUpperCase();
-        const dir = id ? path.join(__dirname, '..', '..', '..', 'Doc', 'verify', id) : (process.env.E2E_RESULTS || path.join(__dirname, '..', '..', '..', 'Doc', 'e2e', 'results'));
+        const dir = id ? path.join(PROJECT_ROOT, 'Doc', 'verify', id) : (process.env.E2E_RESULTS || path.join(PROJECT_ROOT, 'Doc', 'e2e', 'results'));
         fs.mkdirSync(dir, { recursive: true });
         const thrown = fin && fin.thrown;
         const status = thrown && (testInfo.status === 'passed' || testInfo.status === 'skipped') ? 'failed' : testInfo.status;
@@ -95,6 +103,7 @@ function timingProbe(n: Nscm, page: import('@playwright/test').Page) {
 //   첫 조회 재사용: 같은 주소와 같은 본문의 SEARCH 응답(행 1건 이상, 5분 안)만 앞 시험 것을 돌려준다. 응답시간(dur)은 앞 시험의 실측값을 그대로 둔다. 응답·로딩·건수를 재는 시험은 재사용하지 않는다.
 type Pg = import('@playwright/test').Page;
 type Ctx = import('@playwright/test').BrowserContext;
+// 2026-12-02 S2 page.evaluate 상한 = lib/evalguard.ts
 type Store = { ls: [string, string][]; ss: [string, string][] };
 type OpenBase = { fp: string; procs: string; combos: Nscm['combos'] };
 type Replay = { status: number; contentType: string; body: Buffer; dur: number; at: number };
@@ -289,7 +298,7 @@ export const test = base.extend<{ nscm: Nscm } & Opts>({
       try {
         for (const e of SHARE_EVENTS) { const keepSet = s.base.get(e)!; for (const f of em(s.page).listeners(e)) if (!keepSet.has(f)) em(s.page).removeListener(e, f); }
         await s.page.unrouteAll({ behavior: 'ignoreErrors' });
-        const own = s.page as unknown as Record<string, unknown>; delete own.waitForTimeout; delete own.goto;   // timingProbe 감싸기가 시험마다 쌓이지 않게
+        const own = s.page as unknown as Record<string, unknown>; delete own.waitForTimeout; delete own.goto; delete own.evaluate;   // timingProbe·S2 감싸기가 시험마다 쌓이지 않게
         await settle(s, 5_000);
         if (s.inflight > 0) bad = '끝나지 않은 요청';
         if (!bad) bad = await closeScreenTabs(s);
@@ -308,6 +317,7 @@ export const test = base.extend<{ nscm: Nscm } & Opts>({
     if (process.env.VERIFY_NO_SAVE || process.env.CL_FAKE_SAVE) await page.route(/\/(SAVE|INS|UPD|DEL)[^/]*\/call-proc/i, r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true, data: [], message: '[VERIFY_NO_SAVE] 서버 미전송' }) }));
     // 2026-11-20 D1: 쓰기 요청 감시(시험 종류 기록) · 동시 실행 단계(E2E_PHASE=read)면 쓰기 요청을 서버로 보내지 않음(lib/writeguard.ts)
     const wg = await installWriteGuard(page);
+    const eg = guardEvaluate(page);   // S2 page.evaluate 상한
     const n = new Nscm(page);
     const sh = SHARED && SHARED.page === page ? SHARED : null;   // D2 세션 공유 화면인가
     if (sh) await wrapShared(n, sh, testInfo.title);
@@ -328,6 +338,11 @@ export const test = base.extend<{ nscm: Nscm } & Opts>({
     if (sh && n.consoleErrors.some(x => x.startsWith('pageerror'))) sh.dirty = '페이지 예외';
     let thrown: unknown = null;
     try {
+    if (eg.hung) {   // S2: 본문이 .catch 로 삼켰어도 응답 없는 페이지에서 잰 결과는 쓰지 않음(측정 실패로 끝냄)
+      if (sh) sh.dirty = '페이지 응답 없음';
+      testInfo.annotations.push({ type: 'pagehang', description: eg.hung });
+      const e = new Error(eg.hung); e.name = 'TimeoutError'; throw e;
+    }
     recordKind(testInfo.file, testInfo.title, wg);
     // 2026-11-06 플랜 2-1: 이 테스트가 보낸 모든 non-SAVE call-proc 본문 → Doc/verify/<ID>/calls/<spec>_<test>_<retry>.json (a1_live.json 은 마지막 1건만) · diff_verify.py 입력
     try {
@@ -336,7 +351,7 @@ export const test = base.extend<{ nscm: Nscm } & Opts>({
       if (vid && !(process.env.CL_MUTATE || (process.env.CL_SELFTEST_BASE && process.env.EG_CHAIN !== '1'))) {
         const recs = n.allCalls.filter(c => !/SAVE|INS|UPD|DEL/i.test(c.btn) && !!c.body).map(c => ({ menu: c.menu, sheet: c.sheet, btn: c.btn, url: c.url.slice(0, 200), postData: c.body, status: c.status, rows: c.rows, dur: c.dur ?? null, at: c.at || '', user: n.curUser, test: testInfo.title }));
         if (recs.length) {
-          const d = path.join(__dirname, '..', '..', '..', 'Doc', 'verify', vid, 'calls'); fs.mkdirSync(d, { recursive: true });
+          const d = path.join(PROJECT_ROOT, 'Doc', 'verify', vid, 'calls'); fs.mkdirSync(d, { recursive: true });
           const slug = (testInfo.title || 'test').replace(/[^A-Za-z0-9가-힣._-]+/g, '_').slice(0, 60);
           fs.writeFileSync(path.join(d, `${path.basename(testInfo.file, '.spec.ts')}_${slug}_${testInfo.retry}.json`), JSON.stringify(recs, null, 1), 'utf8');
         }
@@ -358,7 +373,7 @@ export const test = base.extend<{ nscm: Nscm } & Opts>({
       const ownSoft = ownAll.filter(e => isSoft(e.url));
       if (ownSoft.length) {
         try {
-          const dir = process.env.E2E_RESULTS || path.join(__dirname, '..', '..', '..', 'Doc', 'e2e', 'results'); fs.mkdirSync(dir, { recursive: true });
+          const dir = process.env.E2E_RESULTS || path.join(PROJECT_ROOT, 'Doc', 'e2e', 'results'); fs.mkdirSync(dir, { recursive: true });
           const fp = path.join(dir, 'dberr_partial.json'); const prev = fs.existsSync(fp) ? JSON.parse(fs.readFileSync(fp, 'utf8')) : [];
           const objs = [...new Set(ownSoft.flatMap(e => [...(e.body || '').matchAll(/"SCMP_APP"\."([A-Z0-9_$#]+)"/g)].map(m => m[1])))];
           prev.push({ test: testInfo.title, at: new Date().toISOString(), urls: [...new Set(ownSoft.map(e => e.url.replace(/^.*\/api\//, '')))], objects: objs, codes: [...new Set(ownSoft.map(e => ((e.body || '').match(/(ORA|PLS)-\d{5}/) || [''])[0]).filter(Boolean))] });

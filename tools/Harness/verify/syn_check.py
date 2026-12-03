@@ -18,7 +18,9 @@
   산출: Doc/verify/<ID>/syn_check.csv · 콘솔 요약. 결과는 mapping_trace.py 가 대조표 'DB 접근' 층 증거로 쓴다.
 """
 import argparse, csv, os, re, sys
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
 from dbconn import connect  # noqa: E402
 

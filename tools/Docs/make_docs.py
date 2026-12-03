@@ -16,9 +16,20 @@
         MD/CSV 가 기준이고 Excel 은 읽는 사람용 사본이다. 원천이 없는 시트는 비우지 않고 "자료 없음" 을 적는다.
 """
 import sys, os, re, csv, json, datetime, glob
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'tools', 'Harness', 'verify'))  # asis_variant
+# 2026-12-03 VMO 20261202234728_SELF_2: 프로젝트 루트 = vibe_ctx.project_root(), 도구 폴더 = vibe_ctx.tools_root()(NSCM = 종전 tools/Docs/../.. 와 그 아래 tools). import 실패 = 종전 계산
+_HARNESS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'Harness')
+try:
+    if _HARNESS_DIR not in sys.path:
+        sys.path.append(_HARNESS_DIR)
+    import vibe_ctx as _vc
+    ROOT = _vc.project_root()
+    TOOLS = _vc.tools_root()
+except Exception:
+    ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+    TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(TOOLS, 'Harness', 'verify'))  # asis_variant
 from asis_variant import is_main  # 2026-11-09 T172: variant 'only' 화면(SSP 등 180) = 현행 — 판정 단일 원천
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); import doc_archive  # noqa: E402
 try:
     import openpyxl
@@ -891,12 +902,12 @@ def save(wb, folder, prefix):
     v = next_version(folder, prefix)
     if REV_SHEET in wb.sheetnames: fill_revisions(wb, folder, prefix, v)
     try:  # 2026-11-13 문장 규칙 4·7 — 저장 직전 기호 정리(줄표·장식 기호·가운뎃점 나열) + '설명' 칸 개조식. 사용자 기입 칸은 그대로
-        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'tools', 'Docs')); import doc_style; doc_style.before_save(wb)
+        sys.path.insert(0, os.path.join(TOOLS, 'Docs')); import doc_style; doc_style.before_save(wb)
     except Exception as _e: print('[문장 규칙] ERROR 저장 전 정리 못함:', _e)
     report_words(wb, prefix)
     out =os.path.join(folder, f'{prefix}_v{v}.0.xlsx'); wb.save(out)
     try:  # 2026-11-13 문장 규칙(수식어·아는 주어·번역투) 검사 — 보고만 하고 문서 생성은 막지 않는다(tools/Docs/doc_style.py)
-        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'tools', 'Docs')); import doc_style; doc_style.after_save(out)
+        sys.path.insert(0, os.path.join(TOOLS, 'Docs')); import doc_style; doc_style.after_save(out)
     except Exception as _e: print('[문장 규칙] ERROR 검사 못함:', _e)
     doc_archive.archive_previous(out)  # 같은 UI·같은 문서의 이전 버전 → <폴더>/old/ (2026-10-28 사용자)
     return out

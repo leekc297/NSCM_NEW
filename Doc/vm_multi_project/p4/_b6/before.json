@@ -1,0 +1,8 @@
+{
+ "at": "2026-12-03 02:43:33",
+ "node_check_fail": [],
+ "py_compile_fail": [],
+ "smoke_rc": 0,
+ "smoke_tail": "기준 화면 DMF0005 · 임시 폴더 C:\\Users\\LG\\AppData\\Local\\Temp\\gensmoke-VMu9B7\nPASS gen.js exit 0 exit 0 DMF0005 → C:\\Users\\LG\\AppData\\Local\\Temp\\gensmoke-VMu9B7\\gen\\DMF0005  (18 files)  page=features\\master\\src\\pages\\sales-site-project-model-01  fields=11 buttons=4 sheets=2+1popup procs=11 handlers=26 tcs=0 V=200 E=340\nPASS 생성 파일: register.json, GEN_NOTES.md, msg_map.json, e2e_plan.json e2e_plan.json, GEN_NOTES.md, msg_map.json, register.json\nPASS 페이지 폴더: index.ts, *.constants.ts, __asis-mapping__.md, 화면 .tsx 1개 이상 features\\master\\src\\pages\\sales-site-project-model-01 · 15개\nPASS TODO(이식) 표지 있음 576건\nPASS MENU_ID 상수 = DMF0005 \nPASS gen.js 두 번 실행 결과 같음 \nPASS check.js exit 0/1/2 · JSON 출력 exit 2 · BLOCK 1 · WARN 75\nPASS check.js BLOCK = 기대 건수 이하(새 BLOCK 코드 0) 실측 {\"MS1\":1} · 기대 {\"MS1\":1}\nPASS check.js 보고(CHECK.md, CHECK.result.json, DOD.md)는 임시 폴더에 \nPASS check.js 버튼 권한 검사(B28) 지적 0건 \nPASS 생성 화면: useTabBtnPermissions({ menuId: MENU_ID }) + hotkeyConfig hasButton 조건 hasButton( 8곳\nPASS 권한 조회를 지운 사본: check.js --final B28 BLOCK 1건 지운 파일 1개 · exit 2 · B28 BLOCK 1\nPASS 저장소 Doc/gen/DMF0005 변경 0건 \nALL PASS\n",
+ "done": "2026-12-03 02:43:41"
+}

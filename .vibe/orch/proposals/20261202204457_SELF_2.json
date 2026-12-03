@@ -1,0 +1,140 @@
+{
+  "id": "20261202204457_SELF_2",
+  "at": "2026-12-02T20:44:57+09:00",
+  "ms": 1796211897900,
+  "source": "self",
+  "status": "applied",
+  "sig": "n 섞인 파일 계층 분리 to be 룰 원장 csv",
+  "title": "9 섞인 파일 계층 분리, TO-BE 룰 원장 CSV",
+  "evidence": "tobe_rule_registry.csv 357행 = BASE 33, BASE-TPL 59, PACK 26, PROJECT 239(asset_class_summary.md 12줄)",
+  "targets": [
+    "Doc/vm_multi_project/p3/layers/tobe_rule_registry/ (신규)"
+  ],
+  "before_after": "없음 → 계층별 행 파일과 원래 순서 번호. 머리글, 줄바꿈, BOM 보존. BASE-TPL 59행은 원문 행 그대로 두고 자리표시 판은 항목 12 초안으로만",
+  "verify": "합치기 결과 sha256 = 원문, 행 수 357",
+  "rollback": "폴더 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T21:42:15+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T21:42:22+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 실패 11, 시험 168/168개 파일 통과(PASS 4003, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 21:42:05), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261202_self2142"
+    },
+    {
+      "at": "2026-12-02T21:42:28+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02 21:44:37",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261202214435_SELF, 20261202214436_SELF"
+    },
+    {
+      "at": "2026-12-02T21:46:36+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 실패 11, 시험 168/168개 파일 통과(PASS 4003, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T21:46:36+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 2026-12-02 21:43:27 ls layers → 없음(합치기 불가). 반영 뒤 21:44:09 node split.js --check → {same:true, rows:357, merged_sha256 = src_sha256 = 88f5de2a9c036b12ab162cb9d6c0cc9c824986fa02faf50ba23b6ef53b7960bb, 193080 bytes}. python vibe_merge.merge → same True. 계층 행 수 BASE 33, BASE-TPL 59, PACK 26, PROJEC · 변경 7개 파일 · 대상 목록 밖 변경 7개: Doc/vm_multi_project/p3/layers/tobe_rule_registry/frame.json, Doc/vm_multi_project/p3/layers/tobe_rule_registry/manifest_entry.json, Doc/vm_multi_project/p3/layers/tobe_rule_registry/rows_BASE-TPL.json, Doc/vm_multi_project/p3/layers/tobe_rule_registry/rows_BASE.json, Doc/vm_multi_project/p3/layers/tobe_rule_registry/rows_PACK.json, Doc/vm_multi_project/p3/layers/tobe_rule_registry/rows_PROJECT.json",
+      "log": ".vibe\\logs\\2026-12-02T21-42-29_claude_orch.log",
+      "sec": 121,
+      "costUsd": 1.1707162999999998,
+      "files": [
+        "Doc/vm_multi_project/p3/layers/tobe_rule_registry/frame.json",
+        "Doc/vm_multi_project/p3/layers/tobe_rule_registry/manifest_entry.json",
+        "Doc/vm_multi_project/p3/layers/tobe_rule_registry/rows_BASE-TPL.json",
+        "Doc/vm_multi_project/p3/layers/tobe_rule_registry/rows_BASE.json",
+        "Doc/vm_multi_project/p3/layers/tobe_rule_registry/rows_PACK.json",
+        "Doc/vm_multi_project/p3/layers/tobe_rule_registry/rows_PROJECT.json",
+        "Doc/vm_multi_project/p3/layers/tobe_rule_registry/split.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xx",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796215333998,
+  "autoFp": "18b20485be",
+  "applyStartMs": 1796215348159,
+  "verifyJudge": {
+    "at": "2026-12-02T21:44:37+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 실패 11, 시험 168/168개 파일 통과(PASS 4003, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self2142",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796215596205,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node Doc/vm_multi_project/p3/layers/tobe_rule_registry/split.js --check → same true, rows 357, sha256 88f5de2a9c036b12ab162cb9d6c0cc9c824986fa02faf50ba23b6ef53b7960bb, 193080 bytes. Python vibe_merge.merge 교차 확인 같은 sha256. 반영 전 = 폴더 없음(합치기 불가)"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p3/layers/tobe_rule_registry/split.js",
+      "Doc/vm_multi_project/p3/layers/tobe_rule_registry/manifest_entry.json",
+      "Doc/vm_multi_project/p3/layers/tobe_rule_registry/frame.json",
+      "Doc/vm_multi_project/p3/layers/tobe_rule_registry/rows_BASE.json",
+      "Doc/vm_multi_project/p3/layers/tobe_rule_registry/rows_BASE-TPL.json",
+      "Doc/vm_multi_project/p3/layers/tobe_rule_registry/rows_PACK.json",
+      "Doc/vm_multi_project/p3/layers/tobe_rule_registry/rows_PROJECT.json"
+    ],
+    "verify_result": "반영 전 2026-12-02 21:43:27 ls layers → 없음(합치기 불가). 반영 뒤 21:44:09 node split.js --check → {same:true, rows:357, merged_sha256 = src_sha256 = 88f5de2a9c036b12ab162cb9d6c0cc9c824986fa02faf50ba23b6ef53b7960bb, 193080 bytes}. python vibe_merge.merge → same True. 계층 행 수 BASE 33, BASE-TPL 59, PACK 26, PROJECT 239, ord 10~3570 연속. 원문 sha256 변경 없음",
+    "note": "분류 = asset_class.csv part 2 (357행, 미분류 0). part 3 HR045 는 파일 단위 행이라 제외(inherit_format.md 7절 PROJECT 240 의 1행 차이 출처). 틀 계층 PROJECT. BASE-TPL 원문 '{{' 0개라 원문 그대로. manifest.json 은 targets 밖이라 미수정",
+    "followups": [
+      {
+        "title": "manifest.json 에 tobe_rule_registry.csv rows 항목 등록",
+        "evidence": "Doc/vm_multi_project/p3/layers/tobe_rule_registry/manifest_entry.json 생성, Doc/vm_multi_project/p3/manifest.json 에는 whole 항목만 있음",
+        "targets": [
+          "Doc/vm_multi_project/p3/manifest.json"
+        ],
+        "before_after": "tobe_rule_registry.csv 항목 없음 → manifest_entry.json 내용(mode rows, frame, layers, key rule_id, eol CRLF, bom true, final_newline true, sha256, bytes 193080) 1항목 추가",
+        "verify": "mergeAll 결과 tobe_rule_registry.csv match true",
+        "rollback": "추가한 항목 삭제",
+        "impact": "fix"
+      },
+      {
+        "title": "inherit_format.md 7절 PROJECT 240행 1행 차이 출처 기재",
+        "evidence": "asset_class.csv 560줄 part 3 HR045 = 파일 단위 분류 행, 원문 rule_id 에 없음",
+        "targets": [
+          "Doc/vm_multi_project/p3/inherit_format.md"
+        ],
+        "before_after": "'늘어난 1행의 출처는 미확인' → 'part 3 HR045 파일 단위 행. 행 분류는 part 2 357행(PROJECT 239)만 씀'",
+        "verify": "문구 확인",
+        "rollback": "문구 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202204457_SELF_2"
+}

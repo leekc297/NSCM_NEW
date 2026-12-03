@@ -1,0 +1,95 @@
+{
+  "at": "2026-12-02T10:18:12.684Z",
+  "vm": "tools/VibeManager",
+  "testProject": {
+    "id": "RTTEST",
+    "files0": [
+      "vibe/project.json"
+    ],
+    "layout": "legacy-in-repo"
+  },
+  "steps": [
+    "프로젝트 전환 NSCM → RTTEST, 루트 <TMP>\\RTTEST, 창 3개",
+    "프로젝트 전환 RTTEST → NSCM, 루트 C:\\Projects\\NSCM, 창 3개"
+  ],
+  "paths": {
+    "keys": 33,
+    "from": {
+      "source": "walkup"
+    },
+    "back": {
+      "source": "env:VIBE_PROJECT"
+    },
+    "diffKeys": [],
+    "testSideDiffKeys": 19
+  },
+  "memo": {
+    "keys": [
+      "workspaceState.vibeManager.runs",
+      "workspaceState.vibeManager.lastId",
+      "workspaceState.vibe.wb.state",
+      "workspaceState.vibe.prompt.state",
+      "globalState.vibeManager.orch.logOn"
+    ],
+    "nscmDiff": 0,
+    "testKeys": [
+      "RTTEST:vibeManager.runs",
+      "RTTEST:vibeManager.lastId",
+      "RTTEST:vibe.wb.state",
+      "RTTEST:vibe.prompt.state",
+      "RTTEST:vibeManager.orch.logOn"
+    ],
+    "testKeyBad": [],
+    "excludedShared": true,
+    "projectSelection": "NSCM"
+  },
+  "nscmVibe": {
+    "files": 553,
+    "incidents": 550,
+    "jobs": 18,
+    "shaDiff": [],
+    "mtimeDiff": [],
+    "jobsSame": true,
+    "filesSha": {
+      ".vibe/orch/batch.json": "4091434c5c57d445bec5951a58b0a8eb706909af8f2ad75ab511513dd2f40b75",
+      ".vibe/orch/batch_requests.json": "7fe3dbcb9f206b871108d21862686a213f6a56eee5a3ec0781958360388726fa",
+      ".vibe/runs.log": "c0556e576a7c3d5230b3dd97c2cdc23d560a9b5a2a55fe3cb6a03af628f0ca43"
+    }
+  },
+  "testSide": {
+    "added": [
+      ".vibe/orch/events.jsonl",
+      ".vibe/orch/state.json",
+      ".vibe/proc_registry.json"
+    ],
+    "leakFiles": [],
+    "leakPathKeys": [],
+    "pathKeysChecked": 19
+  },
+  "ownWritesUnderNscm": [],
+  "errlog": [],
+  "diff": [],
+  "ownWritesTotal": 20,
+  "inits": {
+    "toTest": [
+      "proc-registry RTTEST/.vibe",
+      "orch-errlog RTTEST/.vibe",
+      "orch-events RTTEST/.vibe",
+      "server-service RTTEST",
+      "orch-state RTTEST/.vibe",
+      "orch-watch RTTEST"
+    ],
+    "back": [
+      "proc-registry NSCM",
+      "orch-errlog NSCM",
+      "orch-events NSCM",
+      "server-service NSCM",
+      "orch-state NSCM",
+      "orch-watch NSCM"
+    ]
+  },
+  "diffLines": 0,
+  "pass": 18,
+  "fail": 0,
+  "result": "ALL PASS"
+}

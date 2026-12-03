@@ -1,0 +1,28 @@
+{
+  "id": "20261202190400_SELF",
+  "at": "2026-12-02T19:04:00+09:00",
+  "ms": 1796205840162,
+  "source": "self",
+  "status": "pending",
+  "sig": "batch job confirm 단계도 전환 거절에 넣을지 결정",
+  "title": "BATCH JOB confirm 단계도 전환 거절에 넣을지 결정",
+  "evidence": "orch-batch.js:208,234 phase 'confirm' 은 계획 확정 대기 단계. 개선안 before_after 의 거절 단계는 intake·scope·plan·run 이라 confirm 은 허용됨",
+  "targets": [
+    "tools/VibeManager/vm-project-switch.js",
+    "tools/VibeManager/test/t_project_switch.js"
+  ],
+  "before_after": "BATCH_BUSY = ['intake','scope','plan','run'] → ['intake','scope','plan','confirm','run'], 시험 C4 에 confirm 추가",
+  "verify": "node test/t_project_switch.js ALL PASS",
+  "rollback": "BATCH_BUSY 원래 값",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202171749_SELF",
+  "kind": "fix",
+  "waitNote": ""
+}

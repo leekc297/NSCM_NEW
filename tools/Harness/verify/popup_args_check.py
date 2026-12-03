@@ -31,7 +31,9 @@ from collections import Counter
 from asis_variant import is_cur  # 2026-11-09 T172: variant 'only' 화면(SSP 등 180) = 현행 — 판정 단일 원천
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 P = lambda *a: os.path.join(ROOT, *a)
 
 FIELDS = ['menu_id', 'side', 'pair', 'asis_ref', 'asis_method', 'asis_popup', 'asis_param', 'asis_arg', 'asis_source', 'concept',

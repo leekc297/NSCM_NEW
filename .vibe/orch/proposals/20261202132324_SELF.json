@@ -1,0 +1,27 @@
+{
+  "id": "20261202132324_SELF",
+  "at": "2026-12-02T13:23:24+09:00",
+  "ms": 1796185404972,
+  "source": "self",
+  "status": "pending",
+  "sig": "align_check.py 에서 목록에 없는 옵션이면 사용법만 출력",
+  "title": "align_check.py 에서 목록에 없는 옵션이면 사용법만 출력",
+  "evidence": "T6 입력 key T6|tools/Harness/verify/align_check.py|argv. align_check.py:55 mid = sys.argv[1], :57 '--asis' in sys.argv 만 확인. 'SCP0104 --asiss X' 이면 58행 map_screen.csv 로 aid 를 다시 구하고 124행에서 Doc/verify/SCP0104/align_check.csv 를 덮어씀. '--help', '-h' 단독이면 59~62행에서 AS-IS csv 가 없어 쓰기 전에 끝남. 호출자 = run_verify.py:1621 [py, align_check.py, mid, '--asis', asis]. 다른 VM js, cmd 호출 없음. 같은 폴더의 입력 도구 a1_live.py, _tmp_new_sort.py 는 화면 파일 확인에서 쓰기 전에 끝나 대상 아님.",
+  "targets": [
+    "tools/Harness/verify/align_check.py"
+  ],
+  "before_after": "변경 전: main 55행이 sys.argv[1] 을 화면ID로 쓰고 '--asis' 밖의 '-' 인자를 무시함. 변경 후: main 시작에서 위치 인자 1개(화면ID)와 '--asis <ID>' 만 허용. '--help', '-h' 는 머리 글 사용법 출력 후 rc 0. 그 밖의 '-' 인자, '--asis' 뒤 값 없음, 화면ID 없음은 사용법 출력 후 rc 2. 정상 인자 동작과 출력 파일은 그대로.",
+  "verify": "임시 폴더 사본(ROOT 를 임시 폴더로 바꾸고 conn_info, oracledb 는 가짜 모듈)에 '--help'(rc 0), '-h'(rc 0), '--bogus'(rc 2), 'SCP0104 --asiss X'(rc 2), 'SCP0104 --asis SCP0104'(정상) 실행. 새 파일 0, 정상 인자의 align_check.csv 는 변경 전 사본 결과와 바이트 비교 일치. py_compile 통과. toolhealth_scan.py --selftest ALL PASS 와 실행 결과에서 이 묶음 없어짐. engine_selfcheck.py PASS.",
+  "rollback": "tools/Harness/verify/align_check.py.bak_<태그> 로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "S16",
+  "selfKey": "T6|tools/Harness/verify/align_check.py|argv",
+  "kind": "fix",
+  "waitNote": ""
+}

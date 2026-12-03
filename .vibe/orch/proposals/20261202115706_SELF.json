@@ -1,0 +1,124 @@
+{
+  "id": "20261202115706_SELF",
+  "at": "2026-12-02T11:57:06+09:00",
+  "ms": 1796180226295,
+  "source": "self",
+  "status": "applied",
+  "sig": "gate_pass 작성과 pn 밖 변경 n 확인",
+  "title": "GATE_PASS 작성과 p0 밖 변경 0 확인",
+  "evidence": "요청 마무리 조건, 플랜 6.1절(다음 요청 BQ20261202_110738 선행 = p0/GATE_PASS)",
+  "targets": [
+    "Doc/vm_multi_project/p0/GATE_PASS (신규)",
+    "Doc/vm_multi_project/p0/_git_status_after.txt (신규)"
+  ],
+  "before_after": "없음 → 시작 전과 끝 git status 차이 중 p0 밖 파일 0건이면 GATE_PASS(시각 1줄). 7종 중 하나라도 없으면 만들지 않고 human 에 적음",
+  "verify": "before, after 비교 결과 기록. VMO 자체 기록(.vibe/orch) 변경은 이 BATCH JOB 산출 아님으로 따로 표시",
+  "rollback": "GATE_PASS 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T13:03:33+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T13:03:38+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 13:01:20), 정의 정합 통과 · 백업 태그 20261202_self1303"
+    },
+    {
+      "at": "2026-12-02T13:03:43+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02 13:06:04",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261202130604_SELF"
+    },
+    {
+      "at": "2026-12-02T13:07:54+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T13:07:54+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-02 13:04:37 measure: added 15 gone 0, P0 1, ORCH 11, OUT 3(user_checks.json, user_rules.json, Doc/_doc_style/samwon_tool_review.md.style.csv), missing_7 []. 13:05:28 write: 'GATE_PASS NOT written'. 반영 전 → 반영 뒤: _git_status_after.txt 없음 → 1192행(판정 1191~1192행), GATE_PASS 없음 → 없음(p0 밖 3건이라 조건 불 · 변경 1개 파일 · 대상 목록 밖 변경 1개: Doc/vm_multi_project/p0/_git_status_after.txt",
+      "log": ".vibe\\logs\\2026-12-02T13-03-44_20261202115706SELF_claude_orch.log",
+      "sec": 135,
+      "costUsd": 1.4643478000000005,
+      "files": [
+        "Doc/vm_multi_project/p0/_git_status_after.txt"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_103955",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796184212228,
+  "autoFp": "ebaf6df4ae",
+  "applyStartMs": 1796184223066,
+  "verifyJudge": {
+    "at": "2026-12-02T13:06:04+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self1303",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796184474015,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python p0_gate.py measure(13:04:37): before 1145줄, after 1160줄, 추가 15, 삭제 0, p0 밖 3 → write(13:05:28): _git_status_after.txt 작성, 'GATE_PASS NOT written'. 반영 전: 두 파일 없음 → 반영 뒤: _git_status_after.txt 있음, GATE_PASS 없음(Glob 0건)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "_git_status_after.txt 11~22행 '## VMO 자체 기록(.vibe/orch) 이 BATCH JOB 산출 아님 11' 로 따로 표시"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p0/_git_status_after.txt"
+    ],
+    "verify_result": "2026-12-02 13:04:37 measure: added 15 gone 0, P0 1, ORCH 11, OUT 3(user_checks.json, user_rules.json, Doc/_doc_style/samwon_tool_review.md.style.csv), missing_7 []. 13:05:28 write: 'GATE_PASS NOT written'. 반영 전 → 반영 뒤: _git_status_after.txt 없음 → 1192행(판정 1191~1192행), GATE_PASS 없음 → 없음(p0 밖 3건이라 조건 불충족)",
+    "note": "GATE_PASS 를 만들지 않음. p0 밖 3건 중 Doc/_doc_style/samwon_tool_review.md.style.csv 는 이 BATCH JOB 16번 항목 산출. user_rules.json(+30줄, 끝 R340), user_checks.json(+11줄, 끝 U40)은 VMO 사용자 지시 기록으로 이 BATCH JOB 산출 아님. human: style.csv 정리 또는 3건 예외 인정 결정 필요. 검사 스크립트는 저장소 밖 임시 파일(%TEMP%/p0_gate.py)",
+    "followups": [
+      {
+        "title": "p0 결과 파일 문장 규칙 검사 출력을 p0 안으로",
+        "evidence": "Doc/_doc_style/samwon_tool_review.md.style.csv 12:29:57 생성, 항목 16(20261202115704_SELF) 산출, GATE_PASS p0 밖 0건 조건 불충족",
+        "targets": [
+          "Doc/_doc_style/samwon_tool_review.md.style.csv",
+          "tools/Docs/doc_style.py 호출 인자(다음 단계 요청 본문)"
+        ],
+        "before_after": "doc_style.py 결과가 Doc/_doc_style 에 남음 → 사람 결정 뒤 파일 정리, 다음 단계 요청은 결과를 p<번호> 폴더나 저장소 밖에 씀",
+        "verify": "p0_gate.py measure 재실행 시 p0 밖 BATCH JOB 산출 0건",
+        "rollback": "파일 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202115706_SELF"
+}

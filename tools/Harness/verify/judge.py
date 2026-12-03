@@ -21,7 +21,11 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # 2026-11-09 T174: python -I 실행 시에도 같은 폴더 asis_variant 를 찾도록(import 보다 먼저)
 from asis_variant import is_main  # 2026-11-09 T172: variant 'only' 화면(SSP 등 180) = 현행 — 판정 단일 원천
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root, harness_file as _vc_hfile; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
+_ROOT0 = ROOT  # 자기 시험이 ROOT 를 임시 폴더로 바꿨는지 가리는 값(_harness_path)
+def _harness_path(): return _vc_hfile() if ROOT == _ROOT0 else os.path.join(ROOT, 'tools', 'Harness', 'harness.json')  # harness.json = vibe_ctx harness_file()(개선안 20261202234724_SELF)
 P = lambda *a: os.path.join(ROOT, *a)
 sys.path.insert(0, P('tools', 'DbConn'))
 
@@ -685,7 +689,7 @@ def _asis_toggle_prefixes(asis_id):
     """2026-11-18: AS-IS 원문에서 '...Columns[..].Visible = chkX.Checked' 바로 앞 3줄 안의 IndexOf("P_") 접두 → {접두: (chkX, '파일:행')}"""
     out = {}
     try:
-        root = json.load(open(P('tools', 'Harness', 'harness.json'), encoding='utf-8')).get('asisSrcRoot') or P('GSCM')
+        root = json.load(open(_harness_path(), encoding='utf-8')).get('asisSrcRoot') or P('GSCM')
     except (OSError, ValueError):
         root = P('GSCM')
     for f in read_csv(P('Doc', 'asisfacts', 'screens', asis_id, 'files.csv')):
@@ -710,7 +714,7 @@ def _asis_toggle_prefixes(asis_id):
 def _asis_empty_handler(asis_id, name):
     """2026-11-18: AS-IS 화면 원문(Doc/asisfacts/screens/<ID>/files.csv · harness asisSrcRoot)에서 메서드 본문이 주석·빈 줄뿐이면 '파일:행' · 아니면 ''"""
     try:
-        root = json.load(open(P('tools', 'Harness', 'harness.json'), encoding='utf-8')).get('asisSrcRoot') or P('GSCM')
+        root = json.load(open(_harness_path(), encoding='utf-8')).get('asisSrcRoot') or P('GSCM')
     except (OSError, ValueError):
         root = P('GSCM')
     for f in read_csv(P('Doc', 'asisfacts', 'screens', asis_id, 'files.csv')):
@@ -851,6 +855,12 @@ def f4_calllog(mid, ev):
         t0 = datetime.datetime.strptime(json.load(open(os.path.join(vd, 'run_mode.json'), encoding='utf-8'))['at'], '%Y-%m-%d %H:%M:%S').timestamp()
     except Exception:
         return None  # 실행 시작 시각을 모르면 지난 실행 기록과 섞일 수 있어 쓰지 않는다
+    try:   # 2026-12-02 E2E 시험 재사용(e2e_reuse.py): 이번 실행이 재사용한 시험의 포착은 기준 실행 E2E 시작 뒤 것
+        ru = json.load(open(os.path.join(vd, 'e2e_reuse.json'), encoding='utf-8'))
+        if ru.get('base_start') and datetime.datetime.strptime(ru['at'], '%Y-%m-%d %H:%M:%S').timestamp() >= t0:
+            t0 = min(t0, datetime.datetime.strptime(ru['base_start'], '%Y-%m-%d %H:%M:%S').timestamp())
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
     hits = []
     for f in sorted(_g.glob(os.path.join(vd, 'calls', '*.json'))):
         if os.path.getmtime(f) < t0:
@@ -2320,7 +2330,7 @@ def main():
         # 개선안 20261124012047_SELF_3(R83): 폴더 = harness.json paths.checklistDir + legacyChecklistDirs(make_verify_docs 와 같은 값)
         sys.path.insert(0, P('tools', 'Docs')); import doc_archive
         try:
-            _hp = json.load(open(P('tools', 'Harness', 'harness.json'), encoding='utf-8-sig')).get('paths') or {}
+            _hp = json.load(open(_harness_path(), encoding='utf-8-sig')).get('paths') or {}
         except (OSError, ValueError):
             _hp = {}
         _hp = _hp if isinstance(_hp, dict) else {}
@@ -2623,7 +2633,7 @@ def main():
             if not m0:
                 return ''
             try:
-                _rt = json.load(open(P('tools', 'Harness', 'harness.json'), encoding='utf-8')).get('asisSrcRoot') or P('GSCM')
+                _rt = json.load(open(_harness_path(), encoding='utf-8')).get('asisSrcRoot') or P('GSCM')
             except (OSError, ValueError):
                 _rt = P('GSCM')
             for f_ in read_csv(P('Doc', 'asisfacts', 'screens', asis_id, 'files.csv')):
@@ -2972,7 +2982,7 @@ def main():
         #   AI 검토는 검사기 결함 후보(unverified_resolve ai_review_rows → 🧪 보완)로만 쓰이고, 고친 검사기가 그 행을 다시 재야 판정이 바뀐다.
         #   되돌리기 = harness.json llmJudgeApply true 또는 환경변수 LLM_JUDGE_APPLY=1
         try:
-            _ja = json.load(open(P('tools', 'Harness', 'harness.json'), encoding='utf-8-sig')).get('llmJudgeApply', False)
+            _ja = json.load(open(_harness_path(), encoding='utf-8-sig')).get('llmJudgeApply', False)
         except (OSError, ValueError):
             _ja = False
         _ja = {'1': True, '0': False}.get(os.environ.get('LLM_JUDGE_APPLY', ''), bool(_ja))

@@ -1,0 +1,107 @@
+{
+  "id": "20261202234728_SELF",
+  "at": "2026-12-02T23:47:28+09:00",
+  "ms": 1796222848328,
+  "source": "self",
+  "status": "applied",
+  "sig": "n 묶음n dbconn python",
+  "title": "16 묶음4 DbConn Python",
+  "evidence": "tools/DbConn/export_tobe_meta.py, gen_golden_cases.py, golden.py harness.json, dbconn.py:16 HERE, 그 밖 bucket_day, list_asis_programs, meta_apply, probe, run_sql. _scratch 5파일 제외",
+  "targets": [
+    "tools/DbConn/(targets.csv DbConn 파일, _scratch 제외)"
+  ],
+  "before_after": "ROOT, harness.json → vibe_ctx. dbconn.json·.env 위치는 project_root 기준. DB 접속·쓰기 없음",
+  "verify": "py_compile 오류 0, 접속 없이 설정 파일 경로 출력 전후 같음",
+  "rollback": "묶음4 되돌리기",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03T02:25:58+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T02:26:04+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4020, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 02:25:46), 정의 정합 통과 · 백업 태그 20261203_self0226"
+    },
+    {
+      "at": "2026-12-03T02:26:08+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T02:32:40+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4020, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T02:32:40+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 02:26~02:30 KST. 반영 전 → 반영 뒤: py_compile 9개 파일 PYC_OK → PYC_OK. 경로 출력 19줄(c:\\projects\\nscm\\tools\\dbconn\\dbconn.json, c:\\projects\\nscm\\.env.asis, c:\\projects\\nscm\\tools\\harness\\harness.json, harness sha 91b14d3e... 등) → diff 결과 PATHS_SAME. vibe_ctx 를 막은 실행 결과 'fallback C:\\Projects\\NSCM C:\\ · 변경 5개 파일 · 대상 목록 밖 변경 5개: tools/DbConn/dbconn.py, tools/DbConn/export_tobe_meta.py, tools/DbConn/gen_golden_cases.py, tools/DbConn/golden.py, tools/DbConn/meta_apply.py",
+      "log": ".vibe\\logs\\2026-12-03T02-26-10_claude_orch.log",
+      "sec": 273,
+      "costUsd": 1.5406451000000005,
+      "files": [
+        "tools/DbConn/dbconn.py",
+        "tools/DbConn/export_tobe_meta.py",
+        "tools/DbConn/gen_golden_cases.py",
+        "tools/DbConn/golden.py",
+        "tools/DbConn/meta_apply.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxx",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796232356518,
+  "autoFp": "e30077f5e5",
+  "applyStartMs": 1796232368857,
+  "verifyJudge": {
+    "at": "2026-12-03T02:30:46+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4020, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261203_self0226",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796232760428,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -m py_compile tools/DbConn 9개 파일(bucket_day, dbconn, export_tobe_meta, gen_golden_cases, golden, list_asis_programs, meta_apply, probe, run_sql) 반영 전 PYC_OK → 반영 뒤 PYC_OK. 접속 없는 경로 출력 스크립트(dbconn.CFG_PATH, envFile, outDir, meta_apply.ROOT, golden._ROOT, golden H sha, sort_rules, verify 폴더, diff_summary 3곳, export HARNESS_JSON, out_dir, gen asis_variant, ASIS, TOBE, OUT_DIR, H sha, sp_pair) 19줄 반영 전후 diff 결과 PATHS_SAME"
+      }
+    ],
+    "changed_files": [
+      "tools/DbConn/dbconn.py",
+      "tools/DbConn/export_tobe_meta.py",
+      "tools/DbConn/gen_golden_cases.py",
+      "tools/DbConn/golden.py",
+      "tools/DbConn/meta_apply.py"
+    ],
+    "verify_result": "2026-12-03 02:26~02:30 KST. 반영 전 → 반영 뒤: py_compile 9개 파일 PYC_OK → PYC_OK. 경로 출력 19줄(c:\\projects\\nscm\\tools\\dbconn\\dbconn.json, c:\\projects\\nscm\\.env.asis, c:\\projects\\nscm\\tools\\harness\\harness.json, harness sha 91b14d3e... 등) → diff 결과 PATHS_SAME. vibe_ctx 를 막은 실행 결과 'fallback C:\\Projects\\NSCM C:\\Projects\\NSCM\\tools\\DbConn\\dbconn.json C:\\Projects\\NSCM\\.env.asis C:\\Projects\\NSCM'(종전 계산 같음). 줄 끝: gen_golden_cases.py CR 104/LF 104, 나머지 4개 CR 0, 0x08 0건",
+    "note": "DB 접속, 쓰기 없음. bucket_day, list_asis_programs, probe, run_sql 은 자기 폴더 import 경로만 있어 변경 없음. dbconn.json envFile, outDir 는 절대 경로라 값 그대로이고, 상대 경로로 둘 때만 프로젝트 루트 기준으로 읽음. 측정용 임시 파일 .vibe/orch/tmp_before.txt, .vibe/orch/tmp_after.txt, %TEMP%/dbconn_paths_probe.py 는 삭제 명령 승인 대기라 남아 있음. git diff --stat 승인 대기라 미실행. followups 없음"
+  },
+  "snap": "prop_20261202234728_SELF"
+}

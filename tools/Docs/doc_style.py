@@ -19,7 +19,17 @@
 import csv, io, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(os.path.dirname(HERE))
+# 2026-12-03 VMO 20261202234728_SELF_2: 프로젝트 루트 = vibe_ctx.project_root(), 도구 폴더 = vibe_ctx.tools_root()(NSCM = 종전 tools/Docs/../.. 와 그 아래 tools). import 실패 = 종전 계산
+_HARNESS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'Harness')
+try:
+    if _HARNESS_DIR not in sys.path:
+        sys.path.append(_HARNESS_DIR)
+    import vibe_ctx as _vc
+    ROOT = _vc.project_root()
+    TOOLS = _vc.tools_root()
+except Exception:
+    ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+    TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RULES_CSV = os.path.join(HERE, 'doc_style_rules.csv')
 OUT_DIR = os.path.join(ROOT, 'Doc', '_doc_style')
 KINDS = ('수식어', '주어', '번역투', '기호', '틀', '접속', '소개·맺음', '추측', '추상어')
@@ -260,7 +270,7 @@ def menu_names():
         return _menu_names
     import json
     names = set()
-    vm = os.path.join(ROOT, 'tools', 'VibeManager')
+    vm = os.path.join(TOOLS, 'VibeManager')
 
     def walk(o):
         if isinstance(o, dict):

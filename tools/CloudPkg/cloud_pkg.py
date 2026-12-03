@@ -53,9 +53,22 @@ except Exception:
 import os, re, sys, json, hashlib, shutil, datetime, argparse, subprocess, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
-sys.path.insert(0, os.path.join(ROOT, 'tools', 'CommonSync'))
+# 2026-12-03 VMO 20261202234731_SELF_2: 프로젝트 루트 = vibe_ctx.project_root(), 도구 폴더 = vibe_ctx.tools_root(), harness.json = vibe_ctx.harness_file()(NSCM = 종전 값). import 실패 = 종전 계산
+import os as _vc_os, sys as _vc_sys
+_HARNESS_DIR = _vc_os.path.join(_vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.abspath(__file__))), 'Harness')
+try:
+    if _HARNESS_DIR not in _vc_sys.path:
+        _vc_sys.path.append(_HARNESS_DIR)
+    import vibe_ctx as _vc
+    ROOT = _vc.project_root()
+    TOOLS = _vc.tools_root()
+    HARNESS_FILE = _vc.harness_file()
+except Exception:
+    ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+    TOOLS = _vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.abspath(__file__)))
+    HARNESS_FILE = _vc_os.path.join(TOOLS, 'Harness', 'harness.json')
+sys.path.insert(0, os.path.join(TOOLS, 'DbConn'))
+sys.path.insert(0, os.path.join(TOOLS, 'CommonSync'))
 import dbconn  # noqa: E402
 sys.path.insert(0, HERE)
 import patchgen  # noqa: E402
@@ -435,7 +448,7 @@ def fe_judge(ID, files, tip_ref, workdir):
     lst = os.path.join(workdir, 'files.txt')
     open(lst, 'w', encoding='utf-8').write('\n'.join(files))
     summ = os.path.join(workdir, 'summary.json')
-    cmd = [sys.executable, os.path.join(ROOT, 'tools', 'CommonSync', 'common_sync.py'), '--upload-prepare', '--fe', FE_ROOT,
+    cmd = [sys.executable, os.path.join(TOOLS, 'CommonSync', 'common_sync.py'), '--upload-prepare', '--fe', FE_ROOT,
            '--tip', tip_ref, '--keys', ID, '--files-from', lst, '--out', workdir, '--summary', summ]
     r = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='replace', env=dict(os.environ, PYTHONIOENCODING='utf-8'))
     if r.returncode != 0 or not os.path.exists(summ):
@@ -1268,7 +1281,7 @@ def print_nothing(ID, mode, state):
 def work_mode_scope():
     """환경설정 작업 모드(tools/Harness/harness.json repairScope) → 이관 범위. DB_FE(UI/DB MODE) = all · 그 외(DB MODE) = db"""
     try:
-        with open(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8-sig') as f:
+        with open(HARNESS_FILE, encoding='utf-8-sig') as f:
             return 'all' if json.load(f).get('repairScope', 'DB_ONLY') == 'DB_FE' else 'db'
     except (OSError, ValueError):
         return 'db'

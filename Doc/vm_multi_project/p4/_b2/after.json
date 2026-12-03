@@ -1,0 +1,350 @@
+{
+ "files": 49,
+ "rc0": 49,
+ "sec": 17.4,
+ "res": {
+  "asisdelete.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 5.3,
+   "tail": []
+  },
+  "btnmodal.selftest.js": {
+   "rc": 0,
+   "pass": 12,
+   "fail": 0,
+   "sec": 0.3,
+   "tail": []
+  },
+  "btnpopup.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 0.3,
+   "tail": []
+  },
+  "cellclear.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 0.2,
+   "tail": []
+  },
+  "celledit.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 0.2,
+   "tail": []
+  },
+  "cellfill.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 0.2,
+   "tail": []
+  },
+  "colsetting.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 0.2,
+   "tail": []
+  },
+  "condcol.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 0.2,
+   "tail": []
+  },
+  "condeval.selftest.js": {
+   "rc": 0,
+   "pass": 73,
+   "fail": 0,
+   "sec": 0.3,
+   "tail": []
+  },
+  "condmemo.selftest.js": {
+   "rc": 0,
+   "pass": 26,
+   "fail": 0,
+   "sec": 0.3,
+   "tail": []
+  },
+  "condplan.selftest.js": {
+   "rc": 0,
+   "pass": 41,
+   "fail": 0,
+   "sec": 0.3,
+   "tail": []
+  },
+  "disp2.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 0.2,
+   "tail": []
+  },
+  "docui.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 0.2,
+   "tail": []
+  },
+  "dynperiod.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 0.2,
+   "tail": []
+  },
+  "evalguard.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 0.4,
+   "tail": []
+  },
+  "excelcheck.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 0.2,
+   "tail": []
+  },
+  "exceldl.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 0.2,
+   "tail": []
+  },
+  "extrabtn.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 0.2,
+   "tail": []
+  },
+  "filterkeep.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 0.2,
+   "tail": []
+  },
+  "griddisp.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 0.2,
+   "tail": []
+  },
+  "inputcheck.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 0.2,
+   "tail": []
+  },
+  "insertpre.selftest.js": {
+   "rc": 0,
+   "pass": 10,
+   "fail": 0,
+   "sec": 0.3,
+   "tail": []
+  },
+  "insertrowconds.selftest.js": {
+   "rc": 0,
+   "pass": 13,
+   "fail": 0,
+   "sec": 0.4,
+   "tail": []
+  },
+  "langlock.selftest.js": {
+   "rc": 0,
+   "pass": 11,
+   "fail": 0,
+   "sec": 0.3,
+   "tail": []
+  },
+  "layout2.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 0.2,
+   "tail": []
+  },
+  "lookupguard.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 0.2,
+   "tail": []
+  },
+  "m1upload.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 0.3,
+   "tail": []
+  },
+  "mergecheck.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 0.2,
+   "tail": []
+  },
+  "multisel.selftest.js": {
+   "rc": 0,
+   "pass": 9,
+   "fail": 0,
+   "sec": 0.2,
+   "tail": []
+  },
+  "newrow.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 0.2,
+   "tail": []
+  },
+  "nscm.required.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 0.2,
+   "tail": []
+  },
+  "numguard.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 0.2,
+   "tail": []
+  },
+  "pagereg.selftest.js": {
+   "rc": 0,
+   "pass": 65,
+   "fail": 0,
+   "sec": 0.3,
+   "tail": []
+  },
+  "periodasis.selftest.js": {
+   "rc": 0,
+   "pass": 8,
+   "fail": 0,
+   "sec": 0.2,
+   "tail": []
+  },
+  "popk3.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 0.3,
+   "tail": []
+  },
+  "rowlink.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 0.3,
+   "tail": []
+  },
+  "rowlink.u4.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 0.3,
+   "tail": []
+  },
+  "rowlink.u5.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 0.2,
+   "tail": []
+  },
+  "rowstate.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 0.2,
+   "tail": []
+  },
+  "savecheck.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 0.2,
+   "tail": []
+  },
+  "saveerr.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 0.3,
+   "tail": []
+  },
+  "savehist.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 0.3,
+   "tail": []
+  },
+  "savepath.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 0.2,
+   "tail": []
+  },
+  "scenario.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 0.3,
+   "tail": []
+  },
+  "share5xx.selftest.js": {
+   "rc": 0,
+   "pass": 14,
+   "fail": 0,
+   "sec": 0.2,
+   "tail": []
+  },
+  "shellcheck.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 0.2,
+   "tail": []
+  },
+  "snap.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 0.3,
+   "tail": []
+  },
+  "sumcheck.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 0.2,
+   "tail": []
+  },
+  "viewcheck.selftest.js": {
+   "rc": 0,
+   "pass": 0,
+   "fail": 0,
+   "sec": 0.2,
+   "tail": []
+  }
+ }
+}

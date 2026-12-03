@@ -1,7 +1,7 @@
 {
   "name": "vibe-manager",
   "displayName": "Vibe_Manager",
-  "description": "NSCM 전환(As-is C#.NET → To-Be React/Oracle) 6단계 작업을 VS Code 에서 실행·판정하는 관리 패널 — 프로그램 ID 하나로 단계별 작업, 룰·Hook·하네스 관리, 환경설정, 실행 이력",
+  "description": "프로젝트 전환(AS-IS → TO-BE) 6단계 작업을 VS Code 에서 실행·판정하는 관리 패널 — 프로그램 ID 하나로 단계별 작업, 룰·Hook·하네스 관리, 환경설정, 실행 이력",
   "version": "2.0.1",
   "publisher": "marisoft",
   "license": "UNLICENSED",
@@ -13,7 +13,7 @@
     "Other"
   ],
   "keywords": [
-    "NSCM",
+    "Vibe_Manager",
     "Claude Code",
     "migration",
     "AsisFacts",
@@ -58,7 +58,7 @@
     "viewsWelcome": [
       {
         "view": "vibeManager.menuTree",
-        "contents": "프로젝트 루트(C:\\Projects\\NSCM)를 찾지 못했습니다.\n[설정 열기](command:vibeManager.openSettings)\n`vibeManager.projectRoot` 에 tools\\AsisFacts 가 들어 있는 폴더를 지정하세요.",
+        "contents": "프로젝트 루트(vibe/project.json 또는 tools\\AsisFacts 가 있는 폴더)를 찾지 못했습니다.\n[설정 열기](command:vibeManager.openSettings)\n`vibeManager.projectRoot` 에 tools\\AsisFacts 가 들어 있는 폴더를 지정하세요.",
         "when": "vibeManager.noRoot"
       }
     ],
@@ -77,6 +77,12 @@
         "title": "Workbench — 새 창 (멀티 인스턴스)",
         "category": "Vibe_Manager",
         "icon": "$(split-horizontal)"
+      },
+      {
+        "command": "vibeManager.selectProject",
+        "title": "VM 프로젝트 선택",
+        "category": "Vibe_Manager",
+        "icon": "$(folder)"
       },
       {
         "command": "vibeManager.openOrchestra",
@@ -361,7 +367,7 @@
         "vibeManager.projectRoot": {
           "type": "string",
           "default": "",
-          "description": "NSCM 프로젝트 루트. 비우면 워크스페이스에서 tools/AsisFacts 가 있는 폴더를 찾고, 없으면 C:\\Projects\\NSCM 을 씁니다."
+          "description": "VM 프로젝트 루트. 비우면 워크스페이스에서 위로 올라가며 vibe/project.json 이 있는 폴더를 찾고, 그다음 tools/AsisFacts 가 있는 폴더를 찾습니다. 둘 다 없으면 종전 기본 폴더(Windows C:\\Projects\\NSCM)를 씁니다."
         },
         "vibeManager.toolsDir": {
           "type": "string",

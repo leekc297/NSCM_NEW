@@ -1,0 +1,2 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+,L27,번역투,문서가 열리는 경우는 아직 실행,'~의 경우' → '~은' · '~이면' · '~할 때',| 57 | 0af975be.jsonl:8198 | 다만 사용 중인 Excel 안에 문서가 열리는 경우는 아직 실행으로 확인하지 못했습니다 | 남음 | Doc/asislive 화면 폴더 acts.json Excel 기록 39건. automation true 37건은 런처가 새로 띄운 Excel 이고 37건 closed true. automation false 2건은 SSP0200/run_20261114_224120_acts_pre_cboChangeReason_i1 에서 사용자 문서 SSP0020_Delegate_CheckList_v2.xlsx 를 닫지 않고 남긴 기록. 런처 문서가 사용 중 Excel 안에 열린 기록 0건 | 사용 중 Excel 을 띄운 채 SSP0023 formDown 1회 실행해 tools/AsisLive/excel_guard.ps1 close 결과 확인. 후속 개선안 3 |,문장

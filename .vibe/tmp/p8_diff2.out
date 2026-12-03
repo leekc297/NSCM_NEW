@@ -1,0 +1,17 @@
+('RR20261202001825', 'after') n 6 search 26 rows 771 2026-12-02 00:25:12 ~ 2026-12-02 00:35:26 {'timedOut': 2, 'passed': 4}
+('', 'after') n 36 search 187 rows 953 2026-12-02 00:36:26 ~ 2026-12-02 04:05:06 {'passed': 35, 'timedOut': 1}
+('TMP1', 'after') n 7 search 5 rows 120 2026-12-02 01:08:22 ~ 2026-12-02 02:31:36 {'failed': 4, 'passed': 3}
+('RR20261202012951', 'after') n 33 search 61 rows 300 2026-12-02 01:32:39 ~ 2026-12-02 01:52:00 {'passed': 33}
+('RR20261202015947', 'after') n 30 search 43 rows 240 2026-12-02 02:01:24 ~ 2026-12-02 02:15:42 {'passed': 30}
+('TMP2', 'after') n 1 search 3 rows 120 2026-12-02 02:35:31 ~ 2026-12-02 02:35:31 {'failed': 1}
+('RR20261202023706', 'after') n 12 search 20 rows 150 2026-12-02 02:39:54 ~ 2026-12-02 02:45:52 {'passed': 12}
+('RR20261202025034', 'after') n 3 search 11 rows 120 2026-12-02 02:53:19 ~ 2026-12-02 02:56:27 {'passed': 3}
+('RR20261202033133', 'after') n 6 search 17 rows 120 2026-12-02 03:32:52 ~ 2026-12-02 03:36:42 {'passed': 6}
+('RR20261202034040', 'after') n 11 search 28 rows 210 2026-12-02 03:41:58 ~ 2026-12-02 03:50:58 {'passed': 11}
+('RR20261202035459', 'after') n 1 search 2 rows 0 2026-12-02 03:55:35 ~ 2026-12-02 03:55:35 {'passed': 1}
+('RR20261202041727', 'after') n 4 search 2 rows 0 2026-12-02 04:17:39 ~ 2026-12-02 04:17:57 {'passed': 4}
+runs_of tail [('2026-11-14 19:46:41', 69), ('2026-11-20 06:07:32', 91), ('2026-12-01 20:09:04', 95)]
+{'at': None, 'stage': 'post', 'tool': 'impl_engine.py', 'sec': '0.1', 'rc': '0'}
+{'at': None, 'stage': 'post', 'tool': 'coverage.py', 'sec': '0.6', 'rc': '2'}
+{'at': None, 'stage': 'checklist:측정(전체)', 'tool': 'run_verify.py', 'sec': '14959.3', 'rc': '0'}
+{'at': None, 'stage': 'checklist:미검증 분류', 'tool': 'unverified_resolve.py', 'sec': '2359.0', 'rc': '0'}

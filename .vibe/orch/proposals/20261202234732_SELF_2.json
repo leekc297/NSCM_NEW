@@ -1,0 +1,118 @@
+{
+  "id": "20261202234732_SELF_2",
+  "at": "2026-12-02T23:47:32+09:00",
+  "ms": 1796222852757,
+  "source": "self",
+  "status": "applied",
+  "sig": "n 해석기 경유 소요 전후 측정",
+  "title": "27 해석기 경유 소요 전후 측정",
+  "evidence": "CHANGELOG.md 503줄 Python 프로세스 61ms, p1/REPORT.md 57~63줄 resolve 배율 2.05~2.10. CheckList 는 Python 도구를 여러 번 띄움",
+  "targets": [
+    "Doc/vm_multi_project/p4/timing.json (신규)"
+  ],
+  "before_after": "없음 → 호출 많은 도구 10개(run_verify 하위 호출 기록 기준)의 import·기동 소요 전후, 각 10회 중앙값",
+  "verify": "도구 10개 전후 값과 측정 시각 있음",
+  "rollback": "결과 폴더 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03T03:46:38+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T03:46:51+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4025, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 03:46:30), 정의 정합 통과 · 백업 태그 20261203_self0346"
+    },
+    {
+      "at": "2026-12-03T03:46:55+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 03:51:39",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203035138_SELF"
+    },
+    {
+      "at": "2026-12-03T03:53:36+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4025, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T03:53:36+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전: p4 폴더에 timing.json 없음(ls, 2026-12-03 03:47:07) → 반영 뒤: timing.json 도구 10개, 전후 각 10회와 중앙값, measured_from 2026-12-03T03:49:04+09:00, measured_to 03:49:26+09:00(검증 출력 'tools 10 ... 10runs_each_and_medians True'). import 중앙값 전 → 후(ms): mapping_trace 47.9→56.0, eg_ingest 25.4→42.9, judge 32.5→52.7, · 변경 2개 파일 · 대상 목록 밖 변경 1개: Doc/vm_multi_project/p4/timing.json",
+      "log": ".vibe\\logs\\2026-12-03T03-46-57_20261202234732SELF2_claude_orch.log",
+      "sec": 278,
+      "costUsd": 1.3808288000000002,
+      "files": [
+        "Doc/vm_multi_project/p4/gate6_assets.json",
+        "Doc/vm_multi_project/p4/timing.json"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxx",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796237197189,
+  "autoFp": "50cc0c578e",
+  "applyStartMs": 1796237215136,
+  "verifyJudge": {
+    "at": "2026-12-03T03:51:39+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4025, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261203_self0346",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796237616067,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u %TEMP%/t27/measure.py 실행. 출력 WROTE Doc/vm_multi_project/p4/timing.json 2026-12-03T03:49:04+09:00 ~ 03:49:26+09:00. 검증 명령 json.load 결과: tools 10, 10runs_each_and_medians True, uses_vibe_ctx_now 0"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p4/timing.json"
+    ],
+    "verify_result": "반영 전: p4 폴더에 timing.json 없음(ls, 2026-12-03 03:47:07) → 반영 뒤: timing.json 도구 10개, 전후 각 10회와 중앙값, measured_from 2026-12-03T03:49:04+09:00, measured_to 03:49:26+09:00(검증 출력 'tools 10 ... 10runs_each_and_medians True'). import 중앙값 전 → 후(ms): mapping_trace 47.9→56.0, eg_ingest 25.4→42.9, judge 32.5→52.7, make_verify_docs 322.2→311.6, regress 24.3→37.8, checker_regress 16.0→35.8, prereq 29.1→37.3, facts_gridcols 14.1→33.2, facts_dyncols 15.0→33.5, facts_cellclear 15.4→33.6. 증가량 중앙값 import 17.837ms, 프로세스 19.157ms, 해석기 연결 부분 32.872ms. 측정 구간 03:49:00~03:49:30 사이 Doc/verify, tools/Harness 아래 새로 쓴 파일 0건(find -newermt, 03:51)",
+    "note": "선정 기준 = Doc/verify/*/_timing.csv 31개 파일 tool 열 24,660행 호출 건수 상위 10개. 10위 372건 공동 순위인 facts_cellrules.py, facts_lockrules.py, facts_combosrc.py 는 제외(timing.json 기록). 10개 도구 모두 측정 시각 기준 vibe_ctx 미사용이라 후 값 = P4 변환 줄 3줄(sys.path.append Harness, import vibe_ctx, project_root())을 import 앞에 붙여 잰 값. 전후 모두 sys.argv=[도구, 'SELFTEST'](mapping_trace.py 42줄이 모듈 최상위에서 인자를 읽음). make_verify_docs 는 import 320ms 대 흔들림이 증가분보다 커서 후 값이 작게 나옴(원인 미측정). 측정 스크립트는 저장소 밖 %TEMP%/t27/measure.py. 전체 시험은 지시대로 실행 안 함. 걸린 시간 03:47:07~03:51:08 4분",
+    "followups": [
+      {
+        "title": "vibe_ctx.py 시작 부분 import 소요 줄이기",
+        "evidence": "timing.json resolve_ms_median_of_tools 32.872ms, 도구별 프로세스 증가 중앙값 19.157ms. vibe_ctx.py 36~42줄 시작 부분 import json, os, re, shutil, subprocess, sys, tempfile",
+        "targets": [
+          "tools/Harness/vibe_ctx.py"
+        ],
+        "before_after": "시작 부분 shutil, subprocess, tempfile import → 쓰는 함수 안에서 import. project_root() 1회 소요 32.9ms → 재측정 값",
+        "verify": "python tools/Harness/vibe_ctx.py --selftest ALL PASS, 같은 방법으로 resolve_ms 10회 중앙값 재측정",
+        "rollback": "vibe_ctx.py 원래 import 줄 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202234732_SELF_2"
+}

@@ -1,0 +1,127 @@
+{
+  "id": "20261202_140229_R1_SSP0046",
+  "at": "2026-12-02T14:02:29+09:00",
+  "ms": 1796187749925,
+  "rule": "R1",
+  "ruleName": "실행 실패",
+  "title": "1. CheckList 측정 실패 (exit 7) — 🔎 CheckList 전체기능 재점검",
+  "screen": "SSP0046",
+  "sig": "S8.checklistRun | [ERROR] 원장 없음: <path> 🔎 CheckList 먼저 실행",
+  "count": 1,
+  "repeat": {
+    "same": 1,
+    "all": 1,
+    "screens": [
+      "SSP0046"
+    ],
+    "dup": false
+  },
+  "detail": "[ERROR] 원장 없음: Doc\\verify\\SSP0046\\verify_ledger.csv. 🔎 CheckList 먼저 실행",
+  "evidence": {
+    "runId": "SSP0046_1796187535792",
+    "task": "S8.checklistRun",
+    "actor": "script",
+    "failFrom": "run",
+    "repairs": 0
+  },
+  "status": "closed",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-02T14:02:30+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-02T14:08:52+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 screen: 진입 확인에서 SSP0046 이 권한은 있는데 Not Found 로 열리지 않아 run_verify 가 종료 코드 7로 멈춤(실행 로그 47줄, Doc/verify/SSP0046/open_check.json authorized true, notFound true). 사건 제목의 '원장 없음'은 checklist_run.py:448~454 가 측정 실패 뒤에도 미검증 분류를 돌렸고, workbench.js:900 이 [ERROR] 표시 줄만 사유로 써서 생긴 2차 증상임. 메뉴 ROUTE_PATH demand/shipment-requ · 수정 2개 파일 · 조치 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261202140849_INC, 20261202140851_INC",
+      "grade": "B",
+      "log": ".vibe\\logs\\2026-12-02T14-02-36_claude_orch.log",
+      "sec": 368,
+      "turns": 105,
+      "costUsd": 3.9786533,
+      "files": [
+        "tools/Harness/verify/checklist_run.py",
+        "tools/Harness/verify/run_verify.py"
+      ]
+    },
+    {
+      "at": "2026-12-02T15:21:20+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-02T15:22:56+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 screen: 14:02 진입 확인에서 SSP0046 이 권한 있음, Not Found 로 열리지 않아 run_verify 가 종료 코드 7로 멈췄고, '원장 없음' 문구는 checklist_run.py 가 측정 실패 뒤 미검증 분류를 돌려 생긴 2차 증상임(14:08 조치 기록). 14:15 같은 진입 확인(Doc/verify/SSP0046/open_check.json at 05:15:18Z)은 ok true, notFound false 로 화면이 열림. 14:02 Not Found 가 풀린 원인은 미확인. · 허용 범위 밖 파일 변경 3개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/WORKLOG.md, Doc/VM_MEMORY_PLAN_20261202.md · 조치 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261202152255_INC, 20261202152256_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-02T15-21-28_claude_orch.log",
+      "sec": 83,
+      "turns": 17,
+      "costUsd": 0.8925751000000001,
+      "files": []
+    },
+    {
+      "at": "2026-12-02T15:38:12+09:00",
+      "by": "사용자",
+      "what": "닫음"
+    }
+  ],
+  "agent": {
+    "cause_class": "screen",
+    "cause": "14:02 진입 확인에서 SSP0046 이 권한 있음, Not Found 로 열리지 않아 run_verify 가 종료 코드 7로 멈췄고, '원장 없음' 문구는 checklist_run.py 가 측정 실패 뒤 미검증 분류를 돌려 생긴 2차 증상임(14:08 조치 기록). 14:15 같은 진입 확인(Doc/verify/SSP0046/open_check.json at 05:15:18Z)은 ok true, notFound false 로 화면이 열림. 14:02 Not Found 가 풀린 원인은 미확인.",
+    "level": "L2",
+    "levelWhy": "같은 서명 과거 사건 0건, 이번 실행 1건(runId SSP0046_1796187535792). 14:13 다시 실행(SSP0046_1796188391165)에서 진입 실패 재발 0건",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "events.jsonl 14722~14861, open_check.json, run_verify.result.json, _cl_resume.json, run_mode.json 읽기",
+        "result": "14:15 진입 확인 정상. 14:13 다시 실행한 CheckList 는 4,086초 뒤 15:21:14 사용자 중지(job J20261202_141311, status cancel). verify_ledger.csv 없음"
+      },
+      {
+        "grade": "A",
+        "what": "14:08 조치 반영 상태 확인(Grep)",
+        "result": "checklist_run.py:450, 490 skip_resolve, run_verify.py:299 open_fail_why 남아 있음"
+      },
+      {
+        "grade": "A",
+        "what": "두 도구 자체 시험 다시 실행",
+        "result": "checklist_run 17건 통과, run_verify 49건 통과, 실패 0"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-02 15:22 python -u tools/Harness/verify/checklist_run.py --selftest → PASS 17, FAIL 0, selftest OK (.vibe/orch/tmp_ssp0046/st_checklist2.log). python -u tools/Harness/verify/run_verify.py --selftest → PASS 49, FAIL 0, selftest OK (.vibe/orch/tmp_ssp0046/st_rv2.log). CheckList 재수행은 미실행(사용자 실행 대상, 15:21 사용자 중지)",
+    "status": "resolved",
+    "next_for_user": "SSP0046 진입은 14:15에 정상 확인됨. CheckList 원장이 아직 없으므로 필요할 때 🔎 CheckList 전체기능 재점검을 다시 실행",
+    "proposal": null,
+    "followups": [
+      {
+        "title": "사용자 중지 뒤 '사용자 확인 필요' 사건이 다시 조치 중으로 바뀌어 Claude 가 또 불림",
+        "evidence": ".vibe/orch/events.jsonl 14852(15:21:17 job.item.end cancel) → 14856(15:21:20 incident.update 20261202_140229_R1_SSP0046 need-user → acting) → 14857(15:21:28 claude.start). 사건 내용은 14:08 결과와 같음",
+        "targets": [
+          "tools/VibeManager/orch-agent.js",
+          "tools/VibeManager/orch-watch.js"
+        ],
+        "before_after": "전: 같은 화면 작업이 사용자 중지로 끝나면 need-user 사건을 다시 조치함 → 후: 중지(cancel)로 끝난 작업은 need-user 사건을 다시 열지 않음(다시 여는 조건은 소스 확인 필요, 미확인)",
+        "verify": "test 에 'job.item.end cancel 뒤 need-user 사건 상태 유지' 표본 추가",
+        "rollback": "대상 파일 이전 판으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "CheckList 중 SSP0046 조회 SP 가 다른 세션에 막혀 5분 넘게 대기",
+        "evidence": ".vibe/orch/events.jsonl 14836~14839 db.warn: SCMP_APP PKG_SSP0046.P_SSP0046_GET_SHIPMENT_REQUEST sec_run 326~340, wait_event 'undo segment extension', blocking_session 352",
+        "targets": [
+          "사내 DB 세션 352 정체 확인(조회만)",
+          "PKG_SSP0046"
+        ],
+        "before_after": "전: 막은 세션 352 의 정체와 조회 SP 가 undo 를 쓰는 이유 미확인 → 후: 세션 352 프로그램, SQL 확인 결과 기록",
+        "verify": "V$SESSION sid 352, V$TRANSACTION 조회(읽기만)",
+        "rollback": "조회만이라 해당 없음",
+        "impact": "fix"
+      }
+    ]
+  },
+  "shownAt": "2026-12-02T14:08:54+09:00",
+  "shownMs": 1796188134077
+}

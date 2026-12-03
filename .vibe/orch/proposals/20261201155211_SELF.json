@@ -3,7 +3,7 @@
   "at": "2026-12-01T15:52:11+09:00",
   "ms": 1796107931976,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "dmfn editbutton n 월 칸 비교 해석 추가 n자리 월 칸",
   "title": "DMF0020 EditButton:1002 월 칸 비교 해석 추가(8자리 월 칸)",
   "evidence": "DMF0020_SalesFuturePrice.cs:964~1002 비교 왼쪽 6자리, 오른쪽은 M_ 뒤 8자리(dbo.DMF0020_GET_SPREAD_TITLE.sql:126, 266, 저장 결과 M_20261001). TO-BE SP 사본 P_DMF0020_GET_SCM_MST_FUTURE_PRICE:1035, 1062 도 8자리. LockColumn2 는 T765 해석 대상 밖",
@@ -19,12 +19,38 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T05:09:29+09:00",
+      "by": "VMO",
+      "what": "반영 실패(준비 확인): 대상 파일 없음: condeval.ts. Claude 호출 없음 · 대상 재진단(반영 실패 진단)으로 넘김"
+    },
+    {
+      "at": "2026-12-03T05:18:31+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261203051830_SELF 로 다시 올림(자동 반영). 원인 대상 목록의 'condeval.ts(저장소 안 위치 미확인)' 가 경로가 아니라 VMO 준비 확인이 12-03 05:09:29 '대상 파일 없음: condeval.ts' 로 멈춤(Claude 호출 없음). 실제 경로 tools/E2E/lib/condeval.ts 있음. 안 내용 결함 2건: DMF0020_SalesFuturePrice.cs:1002 는 LockColumn2 라 facts_lockrules.py:646~647 week_monday_lock 이 받지 않아 cond 가 RAW(int.Parse(sYYYYMMDD.Substring(0, 6)) > int.Parse(...Replace(\"M_\", \"\"))) 로 남음(Doc/asisfacts/screens/DMF0020/lock_rules.csv line 1002). 자기 시험 facts_lockrules.py:2905 는 LockColumn2 를 RAW 유지로 고정하고 condeval.ts:95~98 은 M_ 8자리를 평가 불가로 던짐(condeval.selftest.js:60 기대 ERR)"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261201015105_SELF_2",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_100507 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796177192009,
-  "batchWait": "B20261202_100507"
+  "waitNote": "",
+  "autoTried": true,
+  "autoFp": "49f15040bb",
+  "preflight": {
+    "at": "2026-12-03T05:09:29+09:00",
+    "kind": "retarget",
+    "why": "대상 파일 없음: condeval.ts"
+  },
+  "repair": {
+    "at": "2026-12-03T05:18:30+09:00",
+    "decision": "revise",
+    "cause": "대상 목록의 'condeval.ts(저장소 안 위치 미확인)' 가 경로가 아니라 VMO 준비 확인이 12-03 05:09:29 '대상 파일 없음: condeval.ts' 로 멈춤(Claude 호출 없음). 실제 경로 tools/E2E/lib/condeval.ts 있음. 안 내용 결함 2건: DMF0020_SalesFuturePrice.cs:1002 는 LockColumn2 라 facts_lockrules.py:646~647 week_monday_lock 이 받지 않아 cond 가 RAW(int.Parse(sYYYYMMDD.Substring(0, 6)) > int.Parse(...Replace(\"M_\", \"\"))) 로 남음(Doc/asisfacts/screens/DMF0020/lock_rules.csv line 1002). 자기 시험 facts_lockrules.py:2905 는 LockColumn2 를 RAW 유지로 고정하고 condeval.ts:95~98 은 M_ 8자리를 평가 불가로 던짐(condeval.selftest.js:60 기대 ERR)",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-03T05-16-10_claude_orch.log",
+    "costUsd": 1.1866951999999997,
+    "sec": 139
+  },
+  "supersededBy": "20261203051830_SELF"
 }

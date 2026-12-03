@@ -246,6 +246,10 @@
     "DMF0042": {
       "mode": "admin",
       "updated": "2026-11-26"
+    },
+    "SSP0046": {
+      "mode": "admin",
+      "updated": "2026-12-02"
     }
   }
 }

@@ -1,0 +1,27 @@
+{
+  "id": "20261202124032_SELF",
+  "at": "2026-12-02T12:40:32+09:00",
+  "ms": 1796182832631,
+  "source": "self",
+  "status": "pending",
+  "sig": "플랜 n절 대상 개수와 폴더 파일 수 차이",
+  "title": "플랜 1.4절 대상 개수와 폴더 파일 수 차이",
+  "evidence": "실행 hook 14개 ↔ .claude/hooks 비 .bak 파일 19개, VM 규칙 6개 ↔ tools/VibeManager/rules 파일 7개(env.json 포함), prompts 하위 폴더 examples 미포함",
+  "targets": [
+    "Doc/VM_MULTI_PROJECT_PLAN_20261202.md"
+  ],
+  "before_after": "개수 표기 → 실측 파일 수와 세는 기준 표기",
+  "verify": "폴더 파일 수 재측정",
+  "rollback": "문구 원복",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202115701_SELF",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261202122843_SELF"
+}

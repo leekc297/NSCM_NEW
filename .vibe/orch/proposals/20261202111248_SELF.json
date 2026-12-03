@@ -1,0 +1,32 @@
+{
+  "id": "20261202111248_SELF",
+  "at": "2026-12-02T11:12:48+09:00",
+  "ms": 1796177568201,
+  "source": "self",
+  "status": "pending",
+  "sig": "userrule|rn|tools/harness/verify/asis_sem.py|asis의미분석factscombosrcpynfactsdefcolspy",
+  "title": "사용자 지시 R335 같은 문제: tools/Harness/verify/asis_sem.py:5 AS-IS 의미 분석(facts_combosrc.py 667, facts_defcols.py 52 에서 호출)이 언어 팩 선택 없이 C# Roslyn 만 전제함.",
+  "evidence": "규칙 R335 \"AS-IS 파싱, 분석 도구는 언어(PowerBuilder, C#.NET, VB, MiPlatform, X-Platform)와 DB 별 팩으로 나누고 프로젝트 설정의 AS-IS 언어, DB 값으로 골라 씀\" (원래 지시 2026-12-02 10:35 \"팩범위에 VB, MyPlatform, X-Platform 에 대한 파서와 분석도구까지는 추가해주세요.\") · tools/Harness/verify/asis_sem.py:5 tools/AsisFacts 의 Roslyn 의미 모델(AsisFacts resolve)로 다시 푼다.",
+  "targets": [
+    "tools/Harness/verify/asis_sem.py"
+  ],
+  "before_after": "진입점에서 프로젝트 설정의 AS-IS 언어 값을 읽어 언어 팩 분석기를 고름. C#.NET 은 지금 Roslyn 경로를 그대로 쓰고, 팩이 없는 언어는 '미지원 언어'로 멈춤",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Harness/verify/asis_sem.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "AS-IS 파싱, 분석 도구는 언어(PowerBuilder, C#.NET, VB, MiPlatform, X-Platform)와 DB 별 팩으로 나누고 프로젝트 설정의 AS-IS 언어, DB 값으로 골라 씀 규칙을 tools/Harness/verify/asis_sem.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R335|tools/Harness/verify/asis_sem.py",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261202111248_SELF_2"
+}

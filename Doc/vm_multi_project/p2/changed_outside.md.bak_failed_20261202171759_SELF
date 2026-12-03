@@ -1,0 +1,85 @@
+# VM 멀티 프로젝트 P2 결과 폴더 밖 변경 판정
+
+- 개선안 20261202171759_SELF, BATCH JOB B20261202_110738x 항목 16
+- 시작 기준 = BATCH 시작 2026-12-02 17:11:36. 시작 때 git status 기록이 없어 수정 시각 17:11:36 이후 파일을 셈
+- 끝: 2026-12-02 19:38:53 git status --porcelain -uall 47,982줄, 이 중 수정 시각 17:11:36 이후 474줄
+- 대조 스크립트: %TEMP%\p2_outside\p2_outside.py(저장소 밖, 읽기만). 결과 p2_outside_before.json, p2_outside_after.json
+- 한계 1: 시작 전에 이미 M 이던 파일은 시각으로만 셈. 17:11:36 전 변경과 뒤 변경을 줄 단위로 나누지 않음
+- 한계 2: 원본 수정 시각을 그대로 가진 .bak 사본, gate5_backup 원장 사본은 시각으로 잡히지 않음. 이름 태그로 따로 셈
+- 결과 폴더 = Doc/vm_multi_project/p2. 디스크 파일 12개
+
+## P2 항목이 바꾼 결과 폴더 밖 파일 21건
+
+| 파일 | git 상태 | 수정 시각 | 개선안 |
+|---|---|---|---|
+| tools/VibeManager/vm-projects.js | ?? | 18:27:22 | 171743 |
+| tools/VibeManager/test/t_vm_projects.js | ?? | 18:28:05 | 171743 |
+| tools/VibeManager/vibe-ctx.js | ?? | 17:55:20 | 171744 |
+| tools/Harness/vibe_ctx.py | ?? | 17:54:20 | 171744 |
+| tools/VibeManager/test/t_vibe_ctx.js | ?? | 17:54:35 | 171744 |
+| tools/VibeManager/vm-state-key.js | ?? | 18:31:36 | 171745 |
+| tools/VibeManager/test/t_state_key.js | ?? | 18:31:25 | 171745 |
+| tools/VibeManager/workbench.js | M | 18:46:35 | 171747 |
+| tools/VibeManager/test/t_wb_project_head.js | ?? | 18:47:18 | 171747 |
+| tools/VibeManager/jobs.js | M | 18:56:00 | 171748 |
+| tools/VibeManager/menu-view.js | M | 18:56:16 | 171748 |
+| tools/VibeManager/prompt-panel.js | M | 18:55:01 | 171748 |
+| tools/VibeManager/vm-project-switch.js | ?? | 19:02:22 | 171749 |
+| tools/VibeManager/test/t_project_switch.js | ?? | 19:03:11 | 171749 |
+| tools/VibeManager/orch-heal.js | M | 18:37:22 | 171750 |
+| tools/VibeManager/test/t_orch_heal.js | M | 18:37:29 | 171750 |
+| tools/VibeManager/extension.js | M | 19:11:28 | 171751 |
+| tools/VibeManager/package.json | M | 19:10:19 | 171751 |
+| tools/VibeManager/test/t_wb_load.js | M | 19:11:43 | 171751 |
+| tools/VibeManager/test/t_project_roundtrip.js | ?? | 19:17:14 | 171752 |
+| Doc/verify/_TWO_SCREENS_DECISIONS.md | M | 19:15:27 | 171753 |
+
+- 개선안 번호는 20261202 뒤 6자리, 접미 _SELF 생략
+- vibe/project.json 수정 시각 13:42:51(P1 작성 시각) 그대로. P2 변경 아님
+- 설치 폴더 반영 171754 는 복사 0건(install_sha.md 11/11 같음). 저장소 밖 변경 0
+
+## 각 개선안 changed_files 합과 대조
+
+- 반영된 15개 개선안 changed_files 합 30건 = 결과 폴더 밖 18건 + p2 폴더 12건
+- p2 폴더: changed_files 12건 = 디스크 파일 12개. 차이 0
+- 결과 폴더 밖: git 상태로 찾은 P2 파일 21건, changed_files 18건. 차이 3
+- 차이 3건 = 171744 의 vibe-ctx.js, vibe_ctx.py, t_vibe_ctx.js. 결과가 already_applied, changed_files [] 로 남음
+- 차이 근거: 17:52:45 반영 시작 → 17:53:59 창 다시 로드로 사본 복원 → 17:54:20~17:55:20 세 파일 수정 → 18:02 재반영이 '이미 들어가 있음' 판정. 백업 .bak_20261202_self1751 대비 현재 차이 줄 vibe-ctx.js 28, vibe_ctx.py 45, t_vibe_ctx.js 12. .bak_20261202_self1759, .bak_prerestore_20261202_175359 와는 차이 0
+- changed_files 18건은 전부 git 상태 474줄 안에 있음(빠진 파일 0)
+- VMO 반영 기록(history files)에만 있는 5건: Doc/_doc_style 3건(extension.js, jobs.js, workbench.js 문장 검사 결과), Doc/verify/_engine_selfcheck.json(게이트 2 부산물), tools/VibeManager/WORKLOG.md(VMO 기록)
+
+## P2 개선안 반영 백업(VMO 생성) 97개
+
+| 태그 | 개선안 | 개수 |
+|---|---|---|
+| .bak_20261202_self1722 | 171744, 171745, 171750 1차 병렬 반영 | 7 |
+| .bak_failed_20261202171745_SELF | 171745 1차 실패 보관 | 2 |
+| .bak_20261202_self1751, self1759, .bak_prerestore_20261202_175359 | 171744 | 7 |
+| .bak_20261202_self1836 | 171750 | 4 |
+| .bak_20261202_self1842 | 171747 | 46 |
+| .bak_20261202_self1853 | 171748 | 26 |
+| .bak_20261202_self1908 | 171751 | 5 |
+
+- 수정 시각 기준 474줄에는 이 중 12개만 잡힘. 나머지는 원본 시각을 가진 사본
+
+## 그 밖 변경(P2 산출 아님)
+
+| 묶음 | 줄 | 근거 |
+|---|---|---|
+| .vibe/orch | 405 | VMO 자체 기록 |
+| tools/VibeManager/user_checks.json, user_rules.json | 2 | 17:56:04 수정. VMO 사용자 지적, 지시 기록 |
+| CHANGELOG.md, WORKLOG.md | 2 | VMO 반영 기록. CHANGELOG.md 는 e0cb01f9 대상(BATCH 범위 줄) |
+| orch-agent.js, orch-selfcheck.js | 2 | 17:13:16~17:14:41. e0cb01f9 대상(BATCH 범위 줄) |
+| orch-watch.js, test/t_gate_reuse.js, test/t_need_asked.js | 3 | 17:13:35~17:15:18. P2 changed_files, VMO 반영 기록에 없음. 작성 세션 미확인 |
+| 자비스 모드 작업 | 9 | orch-jarvis.js, test/t_orch_jarvis.js, orch-voice.js, voice/listen.ps1, voice/say.ps1, orchestra.js, orch-dict.js, Doc/VMO_JARVIS_MODE_PLAN_20261202.md, tools/Harness/plan_state.json. 귀속 근거 = 파일 이름, .bak_jarvis 태그, 계획 문서와 같은 수정 시각 17:41:02. orch-dict.js 는 시각 17:40:58 만 근거 |
+| Doc/_doc_style | 4 | 문장 규칙 검사 부산물(CHANGELOG, extension.js, jobs.js, workbench.js) |
+| Doc/verify/_engine_selfcheck.json | 1 | 게이트 2 engine_selfcheck.py 부산물(19:23:32) |
+| tools/Harness/gate_baseline.tsv | 1 | 18:23:43. 작성 세션 미확인 |
+
+- 474줄 = p2 폴더 9 + P2 밖 21 + 백업 15(P2 12, 자비스 모드 3) + 위 표 429
+
+## 판정
+
+- P2 결과 폴더 밖 변경 21건. changed_files 합 18건과 차이 3건(171744 기록 누락, 파일 변경은 개선안 범위 안)
+- P2 밖 변경은 VMO 기록, 다른 세션, 검사 부산물. GATE_PASS 판정(항목 18)에서 P2 실패 사유로 세지 않음
+- 기록 보완 필요 1건: 20261202171744_SELF result.changed_files 에 tools/VibeManager/vibe-ctx.js, tools/Harness/vibe_ctx.py, tools/VibeManager/test/t_vibe_ctx.js 추가

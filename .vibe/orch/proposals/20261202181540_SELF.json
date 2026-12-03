@@ -1,0 +1,209 @@
+{
+  "id": "20261202181540_SELF",
+  "at": "2026-12-02T18:15:40+09:00",
+  "ms": 1796202940839,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/orchestra.js|대기요청은시작조건after파일이없을때만사유가보임시작조건을채웠는데다음bat",
+  "title": "사용자 지시 R354 같은 문제: tools/VibeManager/orchestra.js:920 대기 요청은 시작 조건(after 파일)이 없을 때만 사유가 보임. 시작 조건을 채웠는데 다음 BATCH JOB이 시작되지 않을 때(AI 주간 한도 멈춤, 자동 ",
+  "evidence": "규칙 R354 \"BATCH JOB 은 한 STEP 의 항목이 모두 끝나면 곧바로 다음 STEP 을 시작하고, 시작하지 못하면 대기 사유를 카드에 보임\" (원래 지시 2026-12-02 16:55 \"VMO 의 BATCH JOB 진행현황 확인해주세요. P1 의 STEP 별 JOB 완료되었는데 다음 STEP 으로 넘어가지 않습니다.\") · tools/VibeManager/orchestra.js:920 if((d.reqs||[]).length) h+='<div class=\"vs-kv\"><span>'+(KO?'대기':'Queue')+'</span><span>'+d.reqs.map(r=>esc(r.title)+(r.after&&!r.ready?' <span class=\"vs-dim\">('+(r.orphan?",
+  "targets": [
+    "tools/VibeManager/orchestra.js",
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_orch_bjrun.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_jarvis.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "orch-batch.js view() 의 reqs 행에 시작 못 한 사유(why)를 받는 칸을 두고, 자동 반영 호출 쪽(orch-selfcheck.js tick 의 AI 한도 멈춤, selfAutoApply 꺼짐, agent busy, applying 분기)이 그 사유를 넘김. orchestra.js:920 에서 r.ready 이고 진행 중인 BATCH JOB이 없으면 '(시작 대기: 사유)'를 보임. 시작 조건 미충족 문구는 지금처럼 유지함",
+  "verify": "node --check tools/VibeManager/orchestra.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orchestra.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03T08:58:53+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T08:59:20+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 174/174개 파일 통과(PASS 4159, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:58:23), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261203_self0858"
+    },
+    {
+      "at": "2026-12-03T08:59:24+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 09:01:36",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-03T09:08:05+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 175/175개 파일 통과(PASS 4199, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orchestra.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-03 09:08:05",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203090805_SELF"
+    },
+    {
+      "at": "2026-12-03T09:08:05+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 2026-12-03 09:00:30 → 반영 뒤 09:01:02. node --check orchestra.js 통과 → 통과. t_webview_syntax.js 'ALL PASS'(104건) → 'ALL PASS'(104건). t_orch_bjrun.js 'ALL PASS'(57건) → 'ALL PASS'(62건, 'PASS R354 호출 쪽 사유 우선', 'PASS R354 BATCH JOB 꺼짐', 'PASS R354 AI 다른 일', 'PASS R354 사유 없음 = 미확인', 'PASS R354 대기 줄 = 시작 · 변경 29개 파일 · 대상 목록 밖 변경 26개: Doc/_doc_style/orchestra.js.style.csv, Doc/vm_multi_project/p3/tpl_draft/.claude/hooks/check-work-mode.ps1, Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/claude-md-changelog-policy.md, Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/i18n-ko-en-alignment.md, Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/issue-log-daily-workflow.md, Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/msg-table-cloud-sync-and-insert-only.md",
+      "log": ".vibe\\logs\\2026-12-03T08-59-24_20261202181540SELF_claude_orch.log",
+      "sec": 128,
+      "costUsd": 1.0522517000000002,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "Doc/_rules_v2/hooks/request-ledger-and-subclause-mapping.md",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_bjrun.js",
+        "Doc/vm_multi_project/p3/tpl_draft/.claude/hooks/check-work-mode.ps1",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/claude-md-changelog-policy.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/i18n-ko-en-alignment.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/issue-log-daily-workflow.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/msg-table-cloud-sync-and-insert-only.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/pinpoint-request-scope-first.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/plan-complete-before-test.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/procedure-dts-ssot-mandatory.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/remediation-closure-symptom-reproduction.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/request-ledger-and-subclause-mapping.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/screen-entry-asis-baseline.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/search-condition-asis-tobe-catalog.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/sp-cursor-name-response-key.md",
+        "Doc/vm_multi_project/p3/tpl_draft/manifest_tpl.json",
+        "Doc/vm_multi_project/p3/tpl_draft/replace_report.csv",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/prompts/vmo_work_chkspeed.md",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/prompts/vmo_work_gencand.md",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/prompts/vmo_work_toolhealth.md",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/_candidates.md",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/app_level_scope.csv",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/edit_meta_rule.csv",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/improve_discover_ignore.csv",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/sp_replaced.csv",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/vmo_work_areas.csv",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/VibeManager/rules/40_SEARCH_COND.md"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:10:23+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-03T09:09:36+09:00"
+    }
+  ],
+  "plain": {
+    "what": "BATCH JOB 은 한 STEP 의 항목이 모두 끝나면 곧바로 다음 STEP 을 시작하고, 시작하지 못하면 대기 사유를 카드에 보임 규칙을 tools/VibeManager/orchestra.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R354|tools/VibeManager/orchestra.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_orch_bjrun.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_jarvis.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796255929182,
+  "autoFp": "582c4e450a",
+  "applyStartMs": 1796255964003,
+  "verifyJudge": {
+    "at": "2026-12-03T09:01:36+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 175/175개 파일 통과(PASS 4199, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261203_self0858",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orchestra.js"
+  ],
+  "appliedMs": 1796256484809,
+  "synced": [
+    "orchestra.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/orchestra.js 오류 없음(반영 전, 반영 뒤). node tools/VibeManager/test/t_webview_syntax.js ALL PASS 104건(반영 전 104 → 반영 뒤 104). 고친 파일의 시험 node tools/VibeManager/test/t_orch_bjrun.js ALL PASS(57 → 62건, R354 5건 추가). run_all.js 는 묶음 지시로 실행하지 않음(VMO 게이트가 묶음 끝에 1회 실행)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orchestra.js",
+      "tools/VibeManager/test/t_orch_bjrun.js"
+    ],
+    "verify_result": "반영 전 2026-12-03 09:00:30 → 반영 뒤 09:01:02. node --check orchestra.js 통과 → 통과. t_webview_syntax.js 'ALL PASS'(104건) → 'ALL PASS'(104건). t_orch_bjrun.js 'ALL PASS'(57건) → 'ALL PASS'(62건, 'PASS R354 호출 쪽 사유 우선', 'PASS R354 BATCH JOB 꺼짐', 'PASS R354 AI 다른 일', 'PASS R354 사유 없음 = 미확인', 'PASS R354 대기 줄 = 시작 조건 충족이고 진행 중 없음일 때만'). python tools/Docs/doc_style.py tools/VibeManager/orchestra.js --quiet: 'orchestra.js | 문장 94 | 위반 0' → '문장 94 | 위반 0'(기준 0, 늘지 않음)",
+    "note": "orchestra.js:930 대기 줄에 시작 조건 충족(r.ready)이고 진행 중 BATCH JOB 없음(!s)이면 '(시작 대기: 사유)' 표시. 사유 = r.why 우선, 없으면 d.on===false 'BATCH JOB 꺼짐', d.agent.busy 'AI 가 다른 일 중', 그 밖 '사유 미확인'. 선행 대기 문구는 유지함. before_after 의 orch-batch.js view() why 칸과 orch-selfcheck.js tick 사유 전달은 targets 밖이라 고치지 않고 followups 로 넘김",
+    "followups": [
+      {
+        "title": "BATCH JOB 대기 요청에 시작 못 한 사유(why) 넘기기: orch-batch.js view() reqs 행 + orch-selfcheck.js tick 분기",
+        "evidence": "orch-batch.js:243 view() reqs 행 = { id, title, at, after, gate, ready, orphan, producer } 이고 why 칸 없음. orch-selfcheck.js:1027,1162 '자동 반영 꺼짐', :1338,1347 selfAutoApply/applying/agent busy 분기, :1259 L.stop(AI 한도) 사유가 카드로 가지 않음",
+        "targets": [
+          "tools/VibeManager/orch-batch.js",
+          "tools/VibeManager/orch-selfcheck.js"
+        ],
+        "before_after": "전: 대기 줄 사유 = 카드 자료로 정한 'BATCH JOB 꺼짐', 'AI 가 다른 일 중', 그 밖 '사유 미확인'. 후: selfcheck tick 이 BATCH JOB 을 시작하지 못한 분기(AI 주간 한도 멈춤, selfAutoApply 꺼짐, applying, agent busy)에서 사유를 orch-batch 에 기록하고 view() reqs 행에 why 로 실어 orchestra.js bjWhy 가 그대로 표시",
+        "verify": "node --check tools/VibeManager/orch-batch.js tools/VibeManager/orch-selfcheck.js · node tools/VibeManager/test/t_orch_bjrun.js · view() 반환 reqs[0].why 확인 시험 추가. 지금 값: reqs 행 why 없음(코드 확인 09:00), 반영 뒤 기대 = AI 한도 멈춤 때 '(시작 대기: AI 주간 한도 멈춤)' 표시. 화면 확인은 반영 전 미측정",
+        "rollback": "두 파일 .bak 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202181540_SELF",
+  "effectiveMs": 1796256576060,
+  "effectiveAt": "2026-12-03T09:09:36+09:00"
+}

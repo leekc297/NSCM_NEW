@@ -14,7 +14,11 @@
 import datetime, json, os, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root, harness_file as _vc_hfile; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
+_ROOT0 = ROOT  # 자기 시험이 ROOT 를 임시 폴더로 바꿨는지 가리는 값(_harness_path)
+def _harness_path(): return _vc_hfile() if ROOT == _ROOT0 else os.path.join(ROOT, 'tools', 'Harness', 'harness.json')  # harness.json = vibe_ctx harness_file()(개선안 20261202234725_SELF)
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
 from prereq import page_dir, newest  # noqa: E402
@@ -35,7 +39,7 @@ def ts(t):
 def checklist_dir():
     """개선안 20261124012048_SELF(R83): CheckList 폴더 = harness.json paths.checklistDir 1곳(make_verify_docs 와 같은 값) · 없으면 Doc/UI_CHECKLIST"""
     try:
-        with open(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8-sig') as f:
+        with open(_harness_path(), encoding='utf-8-sig') as f:
             hp = (json.load(f) or {}).get('paths')
     except (OSError, ValueError):
         hp = None

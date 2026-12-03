@@ -1,0 +1,122 @@
+{
+  "id": "20261202204455_SELF",
+  "at": "2026-12-02T20:44:55+09:00",
+  "ms": 1796211895458,
+  "source": "self",
+  "status": "applied",
+  "sig": "n 합치기 도구 python 판과 javascript 판 대조",
+  "title": "6 합치기 도구 Python 판과 JavaScript 판 대조",
+  "evidence": "P1 에서 해석기를 vibe-ctx.js, vibe_ctx.py 2판으로 만듦(p1/ctx_js_py_diff.json). P4 에서 Python 도구 228개가 읽을 예정(플랜 496줄)",
+  "targets": [
+    "tools/Harness/vibe_merge.py (신규)",
+    "Doc/vm_multi_project/p3/merge_js_py_diff.json (신규)"
+  ],
+  "before_after": "없음 → 같은 manifest 로 같은 바이트를 냄, --selftest 있음",
+  "verify": "python vibe_merge.py --selftest ALL PASS, NSCM 대상 파일 전체 JS·Py 출력 sha256 차이 0",
+  "rollback": "두 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T21:27:47+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T21:28:03+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 실패 11, 시험 167/167개 파일 통과(PASS 3969, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 21:27:23), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261202_self2127"
+    },
+    {
+      "at": "2026-12-02T21:28:08+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02 21:33:30",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261202213330_SELF"
+    },
+    {
+      "at": "2026-12-02T21:35:36+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 실패 11, 시험 168/168개 파일 통과(PASS 4003, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T21:35:36+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-02 21:32:53 실행. python tools/Harness/vibe_merge.py --selftest: 반영 전 파일 없음 → 반영 뒤 ALL PASS 25/25. python tools/Harness/vibe_merge.py --compare: 반영 전 대조 결과 없음 → 반영 뒤 files 564 entries 1129 diffCount 0 (whole jsPySame 564 origSame 564, text jsPySame 560 origSame 559(+values-all 표본 1건 원문 대조 없음), · 변경 4개 파일 · 대상 목록 밖 변경 3개: Doc/vm_multi_project/p3/merge_js_py_diff.json, Doc/vm_multi_project/p3/spec_code_deferred.csv, tools/Harness/vibe_merge.py",
+      "log": ".vibe\\logs\\2026-12-02T21-28-08_20261202204455SELF_claude_orch.log",
+      "sec": 315,
+      "costUsd": 1.8707176999999995,
+      "files": [
+        "Doc/vm_multi_project/p3/merge_js_py_diff.json",
+        "Doc/vm_multi_project/p3/spec_code_deferred.csv",
+        "tools/Harness/vibe_merge.py",
+        "tools/VibeManager/test/t_vibe_merge.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xx",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796214460054,
+  "autoFp": "bb23abc87c",
+  "applyStartMs": 1796214488425,
+  "verifyJudge": {
+    "at": "2026-12-02T21:33:30+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 실패 11, 시험 168/168개 파일 통과(PASS 4003, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self2127",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796214936799,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/vibe_merge.py --selftest → 'ALL PASS 25/25'(반영 전 파일 없음 → 반영 뒤 25/25). python -u tools/Harness/vibe_merge.py --compare → 'files 564 entries 1129 diffCount 0', whole 564/564, text 560/560, rows 5/5 JS·Py sha256 같음, detectFormat 564건, splitRows 5건 차이 0"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/vibe_merge.py",
+      "Doc/vm_multi_project/p3/merge_js_py_diff.json"
+    ],
+    "verify_result": "2026-12-02 21:32:53 실행. python tools/Harness/vibe_merge.py --selftest: 반영 전 파일 없음 → 반영 뒤 ALL PASS 25/25. python tools/Harness/vibe_merge.py --compare: 반영 전 대조 결과 없음 → 반영 뒤 files 564 entries 1129 diffCount 0 (whole jsPySame 564 origSame 564, text jsPySame 560 origSame 559(+values-all 표본 1건 원문 대조 없음), rows jsPySame 5 origSame 5), seconds total 1.1. node tools/VibeManager/vibe-merge.js --selftest: 반영 전 ALL PASS 22/22 → 반영 뒤 ALL PASS 22/22",
+    "note": "Python 판은 JS 판과 같은 오류 코드와 같은 UTF-16 위치 규칙을 씀. --compare 는 분류표 564개 파일로 manifest(통째 564, 자리표시 559 + 값 이름 표본 1, 행 5)를 만들고 node 로 JS 판, Python 판을 각각 돌려 sha256 을 대조함. 임시 파일은 시스템 임시 폴더에만 씀. 자리표시 대조에서 뺀 5개 파일은 줄바꿈이 섞였거나 utf-8 이 아니라 통째로만 다룸. 행 방식에서 분류표에 없는 행 user_checks.json 6행, user_rules.json 27행은 PROJECT 계층으로 둠(형식 문서 7절과 같은 수). 처음 실행 때 node 인자 위치가 1칸 밀려 실패해 고쳤고, 행 분리 비교가 JS 결과에만 있는 file 칸 때문에 5건 차이로 나와 비교 칸을 ok, code, frame, layers, format 으로 정해 다시 대조함. vibe-merge.js 는 고치지 않음. 전체 시험 run_all.js 는 묶음 지시대로 실행하지 않음. 걸린 시간 21:28~21:33 5분, 가장 오래 걸린 단계는 Python 판 작성",
+    "followups": [
+      {
+        "title": "tobe_rule_registry.csv 분류표 358행과 원문 357행 차이 1행 찾기",
+        "evidence": "python vibe_merge.py --compare: 원문 357행 모두 분류표 키와 맞음(분류표에 없음 0). 분류표 asset_class.csv 는 358행. inherit_format.md 7절에 늘어난 1행 출처 미확인으로 적힘",
+        "targets": [
+          "Doc/vm_multi_project/p0/asset_class.csv"
+        ],
+        "before_after": "분류표에만 있는 1행 미확인 → 그 행의 item_id 와 처리(삭제 또는 근거 기록) 확정",
+        "verify": "분류표 tobe_rule_registry.csv item_id 집합 - 원문 rule_id 집합 = 1건 확인",
+        "rollback": "분류표 이전 판 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202204455_SELF"
+}

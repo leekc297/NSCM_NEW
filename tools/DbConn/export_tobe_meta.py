@@ -12,9 +12,13 @@ import sys, os, json, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dbconn
 
-HARNESS_JSON = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'Harness', 'harness.json')
+# 2026-12-03 VMO 20261202234728_SELF: harness.json, 프로젝트 루트 = vibe_ctx(dbconn 이 import). import 실패 = 종전 계산
+try:
+    HARNESS_JSON = dbconn._vc.harness_file()
+except Exception:
+    HARNESS_JSON = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'Harness', 'harness.json')
 cfg = dbconn.load_cfg()
-tobe_out = json.load(open(HARNESS_JSON, encoding='utf-8-sig'))['tobeOutDir'] if os.path.exists(HARNESS_JSON) else r'C:\Projects\NSCM\Doc\tobefacts'
+tobe_out = json.load(open(HARNESS_JSON, encoding='utf-8-sig'))['tobeOutDir'] if os.path.exists(HARNESS_JSON) else os.path.join(dbconn.ROOT, 'Doc', 'tobefacts')
 out_dir = os.path.join(tobe_out, 'db')
 
 Q = {

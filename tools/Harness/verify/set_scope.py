@@ -20,8 +20,12 @@ import tempfile
 import time
 from datetime import datetime
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
-PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'harness.json'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import harness_file as _vc_hfile; PATH = _vc_hfile()  # harness.json = vibe_ctx harness_file()(개선안 20261202234725_SELF)
+except Exception: PATH = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'harness.json'))
 EVENTS = os.path.join(ROOT, '.vibe', 'orch', 'events.jsonl')
 CHOICES = {'DB_ONLY': 'DB MODE — DB·META 만 개발·수정, FE·BE 는 가이드만 · Git Download & Merge 로컬 소스 보호 안 함 · 클라우드 이관 DB 만',
            'DB_FE': 'UI/DB MODE — 제약 없이 개발·수정 · Git Download & Merge 로컬 소스 보호 · 클라우드 이관 DB + FE·BE'}

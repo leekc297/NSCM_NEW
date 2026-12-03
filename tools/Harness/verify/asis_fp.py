@@ -12,7 +12,10 @@
 """
 import csv, datetime, hashlib, json, os, sys
 
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+HERE = os.path.dirname(os.path.abspath(__file__))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 csv.field_size_limit(10 ** 8)
 FIELDS = ('row_id', 'rule_id', 'target', 'condition', 'expected')
 # 2026-11-26 측정 결과로 만들어지는 행은 지문에서 뺌(SCP0005 J20261125_210634: 실행 3회 모두 '원장이 바뀜' → AS-IS 실측 7.5~8.4분 매번 다시)

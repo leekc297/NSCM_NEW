@@ -25,7 +25,5 @@
     "tools/VibeManager/test/t_fail_step_no.js"
   ],
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_100507 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796177192009,
-  "batchWait": "B20261202_100507"
+  "waitNote": "앞 차례 대기: 20261201113000_SELF_2"
 }

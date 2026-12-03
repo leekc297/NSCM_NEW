@@ -1,0 +1,32 @@
+{
+  "id": "20261202181541_SELF",
+  "at": "2026-12-02T18:15:41+09:00",
+  "ms": 1796202941656,
+  "source": "self",
+  "status": "pending",
+  "sig": "userrule|rn|tools/harness/verify/ene_reuse.py|필수조건자동채움행이지난번해당없음na이면화면소스와검사엔진이그대로여도전체재측",
+  "title": "사용자 지시 R355 같은 문제: tools/Harness/verify/e2e_reuse.py:309 필수 조건 자동 채움 행이 지난번 해당없음(NA)이면 화면 소스와 검사엔진이 그대로여도 전체 재측정함. 같은 파일 OK_RES = ('PASS', 'NA')(32",
+  "evidence": "규칙 R355 \"CheckList 재사용 조건은 해당없음 결과도 PASS 와 같이 화면 소스와 검사엔진이 바뀌지 않았으면 재사용함\" (원래 지시 2026-12-02 17:04 \"NA 도 재사용 유지해주세요\") · tools/Harness/verify/e2e_reuse.py:309 if req and (req.get('result') or '') != 'PASS':",
+  "targets": [
+    "tools/Harness/verify/e2e_reuse.py"
+  ],
+  "before_after": "조건을 `(req.get('result') or '') not in OK_RES` 로 바꾸고, 모듈 안 자기 시험(selftest)에 '필수 조건 행 NA = 재사용' 사례 1건을 더함. 사유 문구 '지난 판정 PASS 아님'은 'PASS·NA 아님'으로 맞춤",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Harness/verify/e2e_reuse.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "CheckList 재사용 조건은 해당없음 결과도 PASS 와 같이 화면 소스와 검사엔진이 바뀌지 않았으면 재사용함 규칙을 tools/Harness/verify/e2e_reuse.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R355|tools/Harness/verify/e2e_reuse.py",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261202174945_SELF"
+}

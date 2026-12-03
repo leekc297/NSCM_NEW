@@ -23,7 +23,5 @@
   "check": "S16",
   "selfKey": "S16|C|X-LOC|이 표에 구현 위치 열이 없고 행에도 파일 참조 없음 — 구현 위치 기입",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_100507 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796177192009,
-  "batchWait": "B20261202_100507"
+  "waitNote": "앞 차례 대기: 20261202042754_INC"
 }

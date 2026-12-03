@@ -22,7 +22,9 @@ sys.path.insert(0, HERE)
 from popup_args_check import asis_popups  # noqa: E402
 from facts_sortrules import strip_comments  # noqa: E402
 
-ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 SCR = os.path.join(ROOT, 'Doc', 'asisfacts', 'screens')
 MOD = os.path.join(ROOT, 'Doc', 'asisfacts', 'db', 'modules')
 OUT = os.path.join(ROOT, 'Doc', 'verify', '_parallel', 'E02', 'facts')

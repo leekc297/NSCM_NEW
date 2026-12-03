@@ -1,0 +1,169 @@
+{
+  "id": "20261202133652_SELF",
+  "title": "게이트 6 합친 룰·hook·프롬프트 목록과 전환 전 목록 비교(이름·해시)",
+  "made": "2026-12-02 14:29",
+  "baseline": {
+    "file": "Doc/vm_multi_project/p0/baseline.json",
+    "assets_id": "20261202115658_SELF_2",
+    "made": "2026-12-02 12:34"
+  },
+  "resolver": {
+    "file": "tools/VibeManager/vibe-ctx.js",
+    "call": "assetLists(resolve({cfg:{},workspaceFolders:[root],env:{}}), {includeBak:true,hash:true,recursive:true})",
+    "root": "C:\\Projects\\NSCM",
+    "source": "walkup",
+    "layers": [
+      "NSCM"
+    ],
+    "call_ms": 45
+  },
+  "cutoff_other_work": "2026-12-02 12:26",
+  "rule": "이름 = 폴더 기준 상대 이름, 해시 = sha256 파일 바이트 전체. 합격 판정 = .bak 제외 파일과 하위 폴더 파일. .bak 포함 비교는 참고값. 12:26 뒤 수정 시각인 파일은 other_work_after_cutoff 로 따로 표시",
+  "items": {
+    "Doc/_rules_v2/hooks": {
+      "label": "룰 hook 문서",
+      "dir": "Doc/_rules_v2/hooks",
+      "main": {
+        "baseline_count": 157,
+        "resolver_count": 157,
+        "name_only_baseline": [],
+        "name_only_resolver": [],
+        "hash_diff_count": 0,
+        "hash_diff": [],
+        "other_work_after_cutoff": []
+      },
+      "bak_reference": {
+        "baseline_count": 3,
+        "resolver_count": 3,
+        "name_only_baseline": [],
+        "name_only_resolver": [],
+        "hash_diff_count": 0,
+        "hash_diff": [],
+        "other_work_after_cutoff": []
+      }
+    },
+    "tools/Harness/rules": {
+      "label": "하네스 규칙",
+      "dir": "tools/Harness/rules",
+      "main": {
+        "baseline_count": 51,
+        "resolver_count": 51,
+        "name_only_baseline": [],
+        "name_only_resolver": [],
+        "hash_diff_count": 1,
+        "hash_diff": [
+          {
+            "name": "tobe_catalog.csv",
+            "path": "tools/Harness/rules/tobe_catalog.csv",
+            "baseline_sha256": "71be296fdc52f6961a4d09dd3d19d90262abc0e4a9fa587d36233c1110bad336",
+            "now_sha256": "a74c7b3dc59b0a72dc43185f3b6fa888855cb7268c093423e362627eb9a97f26",
+            "mtime": "2026-12-02T05:16:02.317Z",
+            "after_cutoff": true,
+            "git_last_commit": "a81b5b38c 2026-11-27 09:58 BACKUP_20261127_095736",
+            "git_status": "M tools/Harness/rules/tobe_catalog.csv",
+            "changelog": "언급 없음",
+            "last_work": "2026-12-02 14:16 KST 수정(12:26 뒤 다른 작업). 파일을 쓰는 곳 = tools/TobeFacts/framework.js 72줄(TO-BE 카탈로그 생성). git diff = usage 열 줄 번호 40줄 추가, 39줄 삭제. 미커밋",
+            "resolver_cause": false
+          }
+        ],
+        "other_work_after_cutoff": [
+          {
+            "name": "tobe_catalog.csv",
+            "mtime": "2026-12-02T05:16:02.317Z"
+          }
+        ]
+      },
+      "bak_reference": {
+        "baseline_count": 93,
+        "resolver_count": 93,
+        "name_only_baseline": [],
+        "name_only_resolver": [],
+        "hash_diff_count": 0,
+        "hash_diff": [],
+        "other_work_after_cutoff": []
+      }
+    },
+    "tools/Harness/prompts": {
+      "label": "프롬프트",
+      "dir": "tools/Harness/prompts",
+      "main": {
+        "baseline_count": 49,
+        "resolver_count": 49,
+        "name_only_baseline": [],
+        "name_only_resolver": [],
+        "hash_diff_count": 0,
+        "hash_diff": [],
+        "other_work_after_cutoff": []
+      },
+      "bak_reference": {
+        "baseline_count": 19,
+        "resolver_count": 19,
+        "name_only_baseline": [],
+        "name_only_resolver": [],
+        "hash_diff_count": 0,
+        "hash_diff": [],
+        "other_work_after_cutoff": []
+      }
+    },
+    ".claude/hooks": {
+      "label": "실행 hook",
+      "dir": ".claude/hooks",
+      "main": {
+        "baseline_count": 19,
+        "resolver_count": 19,
+        "name_only_baseline": [],
+        "name_only_resolver": [],
+        "hash_diff_count": 0,
+        "hash_diff": [],
+        "other_work_after_cutoff": []
+      },
+      "bak_reference": {
+        "baseline_count": 9,
+        "resolver_count": 9,
+        "name_only_baseline": [],
+        "name_only_resolver": [],
+        "hash_diff_count": 0,
+        "hash_diff": [],
+        "other_work_after_cutoff": []
+      }
+    },
+    ".claude/rules": {
+      "label": ".claude/rules",
+      "dir": ".claude/rules",
+      "main": {
+        "baseline_count": 4,
+        "resolver_count": 4,
+        "name_only_baseline": [],
+        "name_only_resolver": [],
+        "hash_diff_count": 0,
+        "hash_diff": [],
+        "other_work_after_cutoff": []
+      },
+      "bak_reference": {
+        "baseline_count": 2,
+        "resolver_count": 2,
+        "name_only_baseline": [],
+        "name_only_resolver": [],
+        "hash_diff_count": 0,
+        "hash_diff": [],
+        "other_work_after_cutoff": []
+      }
+    }
+  },
+  "totals": {
+    "name_only_baseline": 0,
+    "name_only_resolver": 0,
+    "hash_diff": 1,
+    "compared": 280,
+    "bak_name_diff": 0,
+    "bak_hash_diff": 0
+  },
+  "verdict": {
+    "name_diff": 0,
+    "hash_diff": 1,
+    "pass": false,
+    "hash_diff_after_cutoff_other_work": 1,
+    "hash_diff_resolver_cause": 0,
+    "note": "이름 차이 0건(비교 280건, .bak 포함 참고 비교도 0건). 해시 차이 1건 = tools/Harness/rules/tobe_catalog.csv, 12-02 14:16 framework.js 가 다시 만든 파일. 해석기 목록 함수가 만든 차이 0건"
+  }
+}

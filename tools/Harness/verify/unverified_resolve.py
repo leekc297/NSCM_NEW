@@ -22,7 +22,12 @@
 """
 import argparse, collections, csv, datetime, json, os, re, subprocess, sys, time
 
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+HERE = os.path.dirname(os.path.abspath(__file__))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root, harness_file as _vc_hfile; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
+_ROOT0 = ROOT  # 자기 시험이 ROOT 를 임시 폴더로 바꿨는지 가리는 값(_harness_path)
+def _harness_path(): return _vc_hfile() if ROOT == _ROOT0 else os.path.join(ROOT, 'tools', 'Harness', 'harness.json')  # harness.json = vibe_ctx harness_file()(개선안 20261202234725_SELF)
 csv.field_size_limit(10 ** 8)
 CLASSES_CSV = os.path.join(HERE, 'unverified_classes.csv')
 WORK_ACTORS = ('엔진', '대조표', '판단')  # Claude 세션이 처리하는 담당(미분류는 엔진)
@@ -378,7 +383,7 @@ def wl_read(mid):
 
 def repair_scope():
     try:
-        return json.load(open(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8-sig')).get('repairScope', '')
+        return json.load(open(_harness_path(), encoding='utf-8-sig')).get('repairScope', '')
     except Exception:
         return ''
 
@@ -677,7 +682,7 @@ def main():
     # 2026-11-19 사용자(SCP0096 '재수행 2단계에서 종료'): DB MODE(repairScope DB_ONLY)에서는 대조표(FE 폴더 __asis-mapping__.md)를 고칠 수 없어
     #   대조표 담당 행은 재수행해도 줄지 않는데 처리 대상에 남아 반복 중단 조건을 만들었다 → 담당 '가이드'(FE 가이드로 남김 · 결정 목록)로 옮겨 처리 대상에서 뺀다
     try:
-        _scope = json.load(open(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8-sig')).get('repairScope', '')
+        _scope = json.load(open(_harness_path(), encoding='utf-8-sig')).get('repairScope', '')
     except Exception:
         _scope = ''
     if _scope == 'DB_ONLY':

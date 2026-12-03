@@ -1,0 +1,17 @@
+# file_path=C:\Users\LG\AppData\Local\Temp\p4b1\scan2.py
+import os, re, sys, csv, glob
+sys.stdout.reconfigure(encoding='utf-8')
+os.chdir(r'C:\Projects\NSCM')
+h = {os.path.splitext(os.path.basename(p))[0] for p in glob.glob('tools/Harness/*.py')}
+v = {os.path.splitext(os.path.basename(p))[0] for p in glob.glob('tools/Harness/verify/*.py')}
+print('collide Harness vs verify:', sorted(h & v))
+print('vibe_ctx in verify:', 'vibe_ctx' in v)
+d = list(csv.DictReader(open('Doc/vm_multi_project/p3/tpl_code_deferred.csv', encoding='utf-8-sig')))
+dd = [r['파일'] for r in d if r['파일'].startswith('tools/Harness/verify/') and os.path.basename(r['파일'])[:1].lower() in 'abcde']
+pat = re.compile(r"\[A-Z\]|\\d\{|\\d\+|(DMF|SCP|SSP|DM|FP|SCM)\|(DMF|SCP|SSP|DM|FP|SCM)|GSCM|nscm-fe|nscm-be|ZIOUI|SCM_MGR")
+for f in dd:
+    lines = open(f, encoding='utf-8', errors='replace').read().splitlines()
+    print('=====', f)
+    for i, l in enumerate(lines, 1):
+        if pat.search(l):
+            print('%5d: %s' % (i, l[:230]))

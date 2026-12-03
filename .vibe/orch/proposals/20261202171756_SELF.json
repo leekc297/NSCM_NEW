@@ -1,0 +1,103 @@
+{
+  "id": "20261202171756_SELF",
+  "at": "2026-12-02T17:17:56+09:00",
+  "ms": 1796199476604,
+  "source": "self",
+  "status": "applied",
+  "sig": "n. 게이트 n engine_selfcheck.py inventory_check.py",
+  "title": "13. 게이트 2 engine_selfcheck.py, inventory_check.py",
+  "evidence": "플랜 442줄. P1 측정 97.8초, 9종 OK",
+  "targets": [
+    "Doc/vm_multi_project/p2/gate2_selfcheck.txt (신규)"
+  ],
+  "before_after": "없음 → 두 도구 python -u 출력, 시간 제한 600초",
+  "verify": "둘 다 PASS",
+  "rollback": "결과 파일만 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T19:20:56+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T19:21:12+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 66개 파일 실패 11, 시험 166/166개 파일 통과(PASS 3936, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:20:35), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261202_self1920"
+    },
+    {
+      "at": "2026-12-02T19:21:16+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T19:25:54+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 66개 파일 실패 11, 시험 166/166개 파일 통과(PASS 3936, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T19:25:54+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤: gate2_selfcheck.txt 없음 → 있음. engine_selfcheck PASS(P1 97.8초 → P2 94.6초, selftest JS 48→49, PY 96→97, 오류 0→0), inventory_check PASS(9종 OK → 9종 OK, 도구 300→301, 체인 참조 162→165). 실행 2026-12-02 19:21:56~19:23:35, 종료 코드 0 · 변경 5개 파일 · 대상 목록 밖 변경 3개: Doc/verify/_engine_selfcheck.json, Doc/vm_multi_project/p2/gate1_run_all.txt, Doc/vm_multi_project/p2/gate2_selfcheck.txt",
+      "log": ".vibe\\logs\\2026-12-02T19-21-16_20261202171756SELF_claude_orch.log",
+      "sec": 162,
+      "costUsd": 0.6657039000000001,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "Doc/vm_multi_project/p2/gate1_run_all.txt",
+        "Doc/vm_multi_project/p2/gate2_selfcheck.txt",
+        "Doc/vm_multi_project/p2/install_sha.md",
+        "Doc/vm_multi_project/p2/install_sha.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738x",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796206845843,
+  "autoFp": "9dd44bd1dd",
+  "applyStartMs": 1796206876355,
+  "verifyJudge": {
+    "at": "2026-12-02T19:24:02+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 66개 파일 실패 11, 시험 166/166개 파일 통과(PASS 3936, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self1920",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796207154452,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/engine_selfcheck.py → '[selfcheck] full · 94.6초 · 오류 0건 · [selfcheck] PASS', python -u scripts/rules/inventory_check.py → 9종 [OK], '== PASS ==' (2026-12-02 19:21:56~19:23:35)"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p2/gate2_selfcheck.txt"
+    ],
+    "verify_result": "반영 전 → 반영 뒤: gate2_selfcheck.txt 없음 → 있음. engine_selfcheck PASS(P1 97.8초 → P2 94.6초, selftest JS 48→49, PY 96→97, 오류 0→0), inventory_check PASS(9종 OK → 9종 OK, 도구 300→301, 체인 참조 162→165). 실행 2026-12-02 19:21:56~19:23:35, 종료 코드 0",
+    "note": "개선안 자체가 engine_selfcheck.py 전체 실행이라 공통 지시의 '전체 시험 미실행'과 달리 실행함. 같은 묶음의 개선안 11, 12는 두 도구가 읽는 저장소 파일을 고치지 않음. DB 필요 selftest 4개 미실행. run_verify.py 16:53 수정 뒤 로그가 없어 STAGE_WARN 단계 예정 수 경고는 미측정."
+  },
+  "snap": "prop_20261202171756_SELF"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "20261202165710_SELF",
+  "at": "2026-12-02T16:57:10+09:00",
+  "ms": 1796198230719,
+  "source": "self",
+  "status": "pending",
+  "sig": "진입점 행 집계 증거 꼬리 문구를 결과 미검증 와 맞춤",
+  "title": "진입점·행 집계 증거 꼬리 문구를 결과(미검증)와 맞춤",
+  "evidence": "입력 key 'S16|C|X-ROW|진입점 집계 #검사 — <C>:# (미실행 검사가 남아 판정필요)' 322행/26화면. 원장 DMF0006 verify_ledger.csv 1339행 T-55232420: result=ERROR, evidence='진입점 집계 1검사 — NOT_RUN:1 (미실행 검사가 남아 판정필요)'. 결과 대입 tools/Harness/verify/mapping_trace.py:1557, 1578(NOT_RUN/TODO/NOPATH → ERROR, 2026-10-28·2026-11-26 T660). 문구 대입 mapping_trace.py:1558 ' (미실행 검사가 남아 판정필요)', 1581 ' (미실행 요소가 남아 판정필요)'. 사용자 노출 plain_detail.py:221(꼬리 문구를 설명에 그대로 씀). 소비처 backlog_types.py:31 은 '진입점 집계|행 집계', proof_backlog.py:29 는 '미실행 검사가 남아' 로 매칭해 문구 끝을 바꿔도 분류 유지.",
+  "targets": [
+    "tools/Harness/verify/mapping_trace.py",
+    "tools/Harness/verify/backlog_types.py"
+  ],
+  "before_after": "mapping_trace.py:1558 ' (미실행 검사가 남아 판정필요)' → ' (미실행 검사가 남아 미검증)', mapping_trace.py:1581 ' (미실행 요소가 남아 판정필요)' → ' (미실행 요소가 남아 미검증)', backlog_types.py:61 자기 시험 예문 '(미실행 검사가 남아 판정필요)' → '(미실행 검사가 남아 미검증)'. 결과값(ERROR) 계산은 바꾸지 않음.",
+  "verify": "python tools/Harness/verify/engine_selfcheck.py PASS, python tools/Harness/verify/mapping_trace.py --selftest ALL PASS, python tools/Harness/verify/backlog_types.py --selftest ALL PASS, 다음 CheckList 실행 뒤 checker_defect_scan.py 로 '미실행 검사가 남아 판정필요' 탐지 행 수 감소 확인",
+  "rollback": "mapping_trace.py 1558, 1581줄과 backlog_types.py 61줄의 꼬리 문구를 '판정필요'로 되돌림(git checkout 해당 2파일)",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S16|C|X-ROW|진입점 집계 #검사 — <C>:# (미실행 검사가 남아 판정필요)",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261202063739_SELF_2"
+}

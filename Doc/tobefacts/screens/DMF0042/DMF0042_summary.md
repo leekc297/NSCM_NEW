@@ -22,7 +22,7 @@
 | features/demand/src/pages/business-plan/components/modals/MeasureSelectModal.tsx | component | 268 |
 | features/demand/src/pages/business-plan/components/modals/ReplaceByCutoffModal.tsx | component | 303 |
 | features/demand/src/pages/business-plan/components/modals/replaceByCutoffModalStore.ts | store | 32 |
-| features/demand/src/pages/business-plan/components/modals/VersionCutoffModal.tsx | component | 373 |
+| features/demand/src/pages/business-plan/components/modals/VersionCutoffModal.tsx | component | 374 |
 | features/demand/src/pages/business-plan/components/modals/versionCutoffModalStore.ts | store | 32 |
 | features/demand/src/pages/business-plan/index.ts | index | 2 |
 | features/demand/src/pages/business-plan/useBusinessPlanStore.test.tsx | test | 211 |
@@ -138,10 +138,10 @@
 | Button | onClick | <arrow> modalClose | jsx | features/demand/src/pages/business-plan/components/modals/ReplaceByCutoffModal.tsx | 295 |
 | g | formatItem | formatHandler | addHandler | features/demand/src/pages/business-plan/components/modals/VersionCutoffModal.tsx | 168 |
 | SearchArea | onSearch | <arrow> description.trim,refetch,setAppliedDescription | jsx | features/demand/src/pages/business-plan/components/modals/VersionCutoffModal.tsx | 255 |
-| InputField | onChange | <arrow> setDescription | jsx | features/demand/src/pages/business-plan/components/modals/VersionCutoffModal.tsx | 300 |
-| PeriodField | onChange | <arrow> setPeriod | jsx | features/demand/src/pages/business-plan/components/modals/VersionCutoffModal.tsx | 316 |
-| Button | onClick | <arrow> handleCutoff | jsx | features/demand/src/pages/business-plan/components/modals/VersionCutoffModal.tsx | 358 |
-| Button | onClick | modalClose | jsx | features/demand/src/pages/business-plan/components/modals/VersionCutoffModal.tsx | 365 |
+| InputField | onChange | <arrow> setDescription | jsx | features/demand/src/pages/business-plan/components/modals/VersionCutoffModal.tsx | 301 |
+| PeriodField | onChange | <arrow> setPeriod | jsx | features/demand/src/pages/business-plan/components/modals/VersionCutoffModal.tsx | 317 |
+| Button | onClick | <arrow> handleCutoff | jsx | features/demand/src/pages/business-plan/components/modals/VersionCutoffModal.tsx | 359 |
+| Button | onClick | modalClose | jsx | features/demand/src/pages/business-plan/components/modals/VersionCutoffModal.tsx | 366 |
 
 ## 5. 컴포넌트 사용 집계
 | component | count |

@@ -161,3 +161,24 @@
 {"at":"2026-12-01T18:02:41+09:00","ms":1796115761378,"pid":20372,"version":"2.0.1","extDir":"c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1"}
 {"at":"2026-12-02T06:54:05+09:00","ms":1796162045911,"pid":31608,"version":"2.0.1","extDir":"c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1"}
 {"at":"2026-12-02T10:11:19+09:00","ms":1796173879443,"pid":47936,"version":"2.0.1","extDir":"c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1"}
+{"at":"2026-12-02T11:57:43+09:00","ms":1796180263993,"pid":40788,"version":"2.0.1","extDir":"c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1"}
+{"at":"2026-12-02T13:29:51+09:00","ms":1796185791869,"pid":35332,"version":"2.0.1","extDir":"c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1"}
+{"at":"2026-12-02T15:21:34+09:00","kind":"lock.stopclean","info":true,"what":"중지 뒤 잠금 정리","file":"Doc/e2e/_run.dbwin.SSP0046.lock","lockPid":48252,"screen":"SSP0046","started":"2026-12-02 14:14:54","args":"SSP0046","stopType":"user.stop","stopBy":"중지 단추","stopJob":"","stopStatus":"","stopAt":"2026-12-02T15:21:14+09:00"}
+{"at":"2026-12-02T15:21:34+09:00","kind":"lock.stopclean","info":true,"what":"중지 뒤 잠금 정리","file":"Doc/e2e/_run.verify.SSP0046.lock","lockPid":48252,"screen":"SSP0046","started":"2026-12-02T05:42:58.854Z","args":"verify SSP0046","stopType":"user.stop","stopBy":"중지 단추","stopJob":"","stopStatus":"","stopAt":"2026-12-02T15:21:14+09:00"}
+{"at":"2026-12-02T15:33:10+09:00","ms":1796193190289,"pid":32744,"version":"2.0.1","extDir":"c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1"}
+{"at":"2026-12-02T15:37:32+09:00","ms":1796193452072,"pid":1536,"version":"2.0.1","extDir":"c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1"}
+{"at":"2026-12-02T15:51:28+09:00","ms":1796194288058,"pid":24120,"version":"2.0.1","extDir":"c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1"}
+{"at":"2026-12-02T16:50:30+09:00","ms":1796197830182,"pid":56224,"version":"2.0.1","extDir":"c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1"}
+{"at":"2026-12-02T17:21:22+09:00","ms":1796199682257,"pid":28256,"version":"2.0.1","extDir":"c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1"}
+{"at":"2026-12-02T17:42:48+09:00","ms":1796200968506,"pid":24872,"version":"2.0.1","extDir":"c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1"}
+{"at":"2026-12-02T17:53:57+09:00","ms":1796201637881,"pid":21132,"version":"2.0.1","extDir":"c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1"}
+{"at":"2026-12-02T18:09:06+09:00","ms":1796202546921,"pid":31080,"version":"2.0.1","extDir":"c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1"}
+{"at":"2026-12-02T19:27:32+09:00","ms":1796207252351,"pid":47288,"version":"2.0.1","extDir":"c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1"}
+{"at":"2026-12-02T20:01:42+09:00","ms":1796209302413,"pid":5772,"version":"2.0.1","extDir":"c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1"}
+{"at":"2026-12-02T20:14:34+09:00","ms":1796210074072,"pid":20160,"version":"2.0.1","extDir":"c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1"}
+{"at":"2026-12-02T20:38:59+09:00","ms":1796211539453,"pid":53948,"version":"2.0.1","extDir":"c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1"}
+{"at":"2026-12-02T21:05:03+09:00","ms":1796213103371,"pid":8412,"version":"2.0.1","extDir":"c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1"}
+{"at":"2026-12-03T07:24:58+09:00","ms":1796250298828,"pid":30912,"version":"2.0.1","extDir":"c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1"}
+{"at":"2026-12-03T08:03:09+09:00","ms":1796252589278,"pid":38156,"version":"2.0.1","extDir":"c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1"}
+{"at":"2026-12-03T09:09:36+09:00","ms":1796256576060,"pid":20488,"version":"2.0.1","extDir":"c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1"}
+{"at":"2026-12-03T09:21:19+09:00","ms":1796257279208,"pid":52572,"version":"2.0.1","extDir":"c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1"}

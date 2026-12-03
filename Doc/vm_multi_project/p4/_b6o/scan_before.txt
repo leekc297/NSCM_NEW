@@ -1,0 +1,90 @@
+tools/Analysis/asis_batch_facts.py:7: sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'DbConn'))
+tools/Analysis/asis_batch_facts.py:9: OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'Doc', 'asisfacts', 'db', 'batch')
+tools/Analysis/lookup_migrate/lookup_migrate.py:15: ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+tools/Analysis/lookup_migrate/lookup_migrate.py:337:     sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
+tools/Analysis/perf_check/perf_check.py:15: ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+tools/Analysis/perf_check/perf_check.py:63:     sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
+tools/Analysis/ssp_batch_flow.py:15: sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+tools/Analysis/ssp_batch_flow.py:19: ROOT = SF.ROOT
+tools/Analysis/ssp_batch_vt/baseline.py:4: sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import vt
+tools/Analysis/ssp_batch_vt/cases/DNM.py:205: with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'facts', 'jobs.csv'), encoding='utf-8-sig') as _fh:
+tools/Analysis/ssp_batch_vt/evidence_xlsx.py:5: sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+tools/Analysis/ssp_batch_vt/fetch_facts.py:4: HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+tools/Analysis/ssp_batch_vt/fetch_facts.py:5: sys.path[:0] = [os.path.join(ROOT, 'tools', 'Docs'), os.path.join(ROOT, 'tools', 'DbConn')]
+tools/Analysis/ssp_batch_vt/fix6_gen.py:4: sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+tools/Analysis/ssp_batch_vt/fix6_gen.py:8: OUT = r'c:\Projects\NSCM\_artifacts\_deploy_packages\SSP_BATCH_FIX6_CLOUD_20261130\A_DB'
+tools/Analysis/ssp_batch_vt/gen.py:4: sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+tools/Analysis/ssp_batch_vt/gen_run.py:4: sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+tools/Analysis/ssp_batch_vt/run_rehearsal.py:4: sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import vt, dbconn
+tools/Analysis/ssp_batch_vt/sqlplus_run.py:4: sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import vt, dbconn
+tools/Analysis/ssp_batch_vt/vt.py:16: HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+tools/Analysis/ssp_batch_vt/vt.py:17: sys.path[:0] = [os.path.join(ROOT, 'tools', 'Docs'), os.path.join(ROOT, 'tools', 'DbConn')]
+tools/Analysis/ssp_flow.py:29: HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+tools/Analysis/ssp_flow.py:30: sys.path.insert(0, os.path.join(ROOT, 'tools', 'Harness', 'verify'))
+tools/Analysis/ssp_flow.py:31: sys.path.insert(0, HERE)
+tools/Analysis/ssp_it_precheck/dbeaver.py:9: sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+tools/Analysis/ssp_it_precheck/dbeaver_test.py:8: sys.path.insert(0, r'c:\Projects\NSCM\tools\DbConn')
+tools/Analysis/ssp_it_precheck/dbeaver_test.py:9: sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+tools/Analysis/ssp_it_precheck/gen_cutoff_sql.py:11: sys.path.insert(0, r'c:\Projects\NSCM\tools\DbConn')
+tools/Analysis/ssp_it_precheck/gen_kpi_br_diag.py:7: sys.path.insert(0, r'c:\Projects\NSCM\tools\DbConn')
+tools/Analysis/ssp_it_precheck/gen_kpi_sql.py:8: sys.path.insert(0, r'c:\Projects\NSCM\tools\DbConn')
+tools/Analysis/ssp_it_precheck/gen_sql_files.py:11: sys.path.insert(0, r'c:\Projects\NSCM\tools\DbConn')
+tools/Analysis/ssp_it_precheck/gen_sql_files.py:12: sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+tools/Analysis/ssp_it_precheck/invalid_diag.py:6: sys.path.insert(0, r'c:\Projects\NSCM\tools\DbConn')
+tools/Analysis/ssp_it_precheck/invalid_diag.py:7: sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+tools/Analysis/ssp_it_precheck/lookup_emptyconv.py:5: sys.path.insert(0, r'c:\Projects\NSCM\tools\DbConn')
+tools/Analysis/ssp_it_precheck/lookup_group.py:5: sys.path.insert(0, r'c:\Projects\NSCM\tools\DbConn')
+tools/Analysis/ssp_it_precheck/lookup_merge_verify.py:7: sys.path.insert(0, r'c:\Projects\NSCM\tools\DbConn')
+tools/Analysis/ssp_it_precheck/lookup_rowdiff.py:6: sys.path.insert(0, r'c:\Projects\NSCM\tools\DbConn')
+tools/Analysis/ssp_it_precheck/lookup_scan.py:6: sys.path.insert(0, r'c:\Projects\NSCM\tools\DbConn')
+tools/Analysis/ssp_it_precheck/lookup_ssp_target.py:6: sys.path.insert(0, r'c:\Projects\NSCM\tools\DbConn')
+tools/Analysis/ssp_it_precheck/lookup_writers.py:6: sys.path.insert(0, r'c:\Projects\NSCM\tools\DbConn')
+tools/Analysis/ssp_it_precheck/planid_check.py:11: sys.path.insert(0, r'c:\Projects\NSCM\tools\DbConn')
+tools/Analysis/ssp_it_precheck/planid_check.py:12: sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+tools/Analysis/ssp_it_precheck/scn_rows.py:6: sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+tools/Analysis/ssp_it_precheck/sqlplus_dryrun.py:8: ROOT = r'c:\Projects\NSCM'
+tools/Analysis/ssp_it_precheck/vq_asis_test.py:8: sys.path.insert(0, r'c:\Projects\NSCM\tools\DbConn')
+tools/Analysis/ssp_it_precheck/vq_asis_test.py:9: sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+tools/Analysis/ssp_it_precheck/vq_test.py:5: sys.path.insert(0, r'c:\Projects\NSCM\tools\DbConn')
+tools/Analysis/ssp_it_precheck/vq_test.py:6: sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+tools/Analysis/ssp_master.py:18: HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+tools/Analysis/ssp_ref.py:10: HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+tools/Analysis/ssp_ref_extract.py:23: HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+tools/Analysis/ssp_shipplan.py:15: HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+tools/Analysis/verify_query/verify_query.py:19: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+tools/Analysis/verify_query/verify_query.py:100:     stop = {'SQL', 'ERROR', 'QUERY', 'USER', 'USER_ID', 'ID', 'NSCM', 'QA', 'LIVE', 'DEV', 'LOG'}
+tools/Analysis/verify_query/verify_query.py:263:         sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
+tools/Analysis/verify_query/verify_query.py:565:     sys.path.insert(0, os.path.join(ROOT, 'tools', 'Analysis', 'perf_check'))
+tools/Analysis/verify_query/verify_query.py:829:     sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
+tools/Analysis/verify_query/verify_query.py:1465:              ('동일 아이디로 로그인 및 화면 오픈 이력이나 NSCM 사용이력 전체 조회하는 쿼리로 다시 제공해주세요.', 'user'), ('20 실행 시 클라우드 DEV 에서는 정상 종료됩니다. QA에서 실행 시 아래 오류 발생합니다.', 'deploy'),
+tools/Analysis/verify_query/verify_query.py:1487:     sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
+tools/Analysis/verify_query/verify_query.py:1512:             globals().update(ROOT=td, VQ_DIR=os.path.join(td, 'vq'), RUNS=os.path.join(td, 'vq', 'runs.jsonl'))
+tools/Analysis/verify_query/verify_query.py:1541:             globals().update(ROOT=sv[0], VQ_DIR=sv[1], RUNS=sv[2])
+tools/CommonSync/common_sync.py:33: ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+tools/CommonSync/common_sync.py:542:         badp = [x for x in fe_scope if x.split('/')[0] not in SCOPE or '..' in x.split('/')]
+tools/CommonSync/screen_sync.py:8:   - 작업 모드(tools/Harness/harness.json repairScope)가 DB_ONLY(DB MODE)일 때만 실행. UI/DB MODE 는 건너뜀(로컬 개발 소스 보호 · 메뉴 Source Download & Merge 로 직접)
+tools/CommonSync/screen_sync.py:17: HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+tools/CommonSync/screen_sync.py:18: sys.path.insert(0, os.path.join(ROOT, 'tools', 'Harness', 'verify'))
+tools/CommonSync/screen_sync.py:86:         scope = json.load(open(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8')).get('repairScope') or 'DB_FE'
+tools/CommonSync/test_fetch_lock.py:35:     sys.path.insert(0, HERE)
+tools/CommonSync/test_fetch_lock.py:46:     sys.path.insert(0, HERE)
+tools/Env/fe_gen_i18n.py:13: ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+tools/Env/fe_start_i18n.py:25: sys.path.insert(0, HERE)
+tools/Recon/recon.js:4: //   node recon.js [--config ../Harness/harness.json]
+tools/Recon/recon.js:11: const cfg = JSON.parse(fs.readFileSync(opt('--config', path.join(__dirname, '..', 'Harness', 'harness.json')), 'utf8').replace(/^﻿/, ''));
+tools/Recon/recon.js:12: const R = cfg.rulesDir || path.join(__dirname, '..', 'Harness', 'rules');
+tools/Recon/recon.js:34: const pkgProcs = new Set(); const pkgDir = cfg.tobePkgDir || path.join(DOC, '..', 'To-be_v2_converted', '06_Packages');
+tools/Recon/recon.js:140: const html = `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>NSCM 개발대상 대조표</title><meta name="viewport" content="width=device-width,initial-scale=1">
+tools/Recon/recon.js:142: <h1>NSCM 개발대상 대조표 <small style="color:var(--mut);font-weight:400">${new Date().toISOString().slice(0, 16).replace('T', ' ')}</small></h1>
+tools/Recon/xlsx_to_csv.py:7:   python xlsx_to_csv.py [--doc C:\Projects\NSCM\Doc]
+tools/Recon/xlsx_to_csv.py:15: doc = sys.argv[sys.argv.index('--doc') + 1] if '--doc' in sys.argv else r'C:\Projects\NSCM\Doc'
+tools/AsisFacts/verify/crosscheck.py:107:     ap.add_argument('--config', default=os.path.join(os.path.dirname(__file__), '..', 'asisfacts.json'))
+tools/TobeFacts/verify/crosscheck.py:8: fe = opt('--fe'); out = opt('--out'); cfgp = opt('--config', os.path.join(os.path.dirname(__file__), '..', 'tobefacts.json'))
+tools/AsisLocal/asis_env_check.py:12: ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+tools/CloudPkg/cloud_pkg.py:56: ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+tools/CloudPkg/cloud_pkg.py:57: sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
+tools/CloudPkg/cloud_pkg.py:58: sys.path.insert(0, os.path.join(ROOT, 'tools', 'CommonSync'))
+tools/CloudPkg/cloud_pkg.py:60: sys.path.insert(0, HERE)
+tools/CloudPkg/cloud_pkg.py:1269:     """환경설정 작업 모드(tools/Harness/harness.json repairScope) → 이관 범위. DB_FE(UI/DB MODE) = all · 그 외(DB MODE) = db"""
+tools/CloudPkg/cloud_pkg.py:1271:         with open(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8-sig') as f:
+tools/VibeManager/build_vsix.py:18:     <Tags>NSCM,Claude Code,migration</Tags>

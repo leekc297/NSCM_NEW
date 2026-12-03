@@ -26,5 +26,6 @@ SSP0021,SSP0021,ShipmentPlan,15,9,Y,Y,1,minyonglee1,40,single
 SSP0023,SSP0023,ShipmentPlanElectrode,24,5,Y,Y,1,minyonglee1,40,single
 SSP0024,SSP0024,ShipmentMasterElectrode,4,1,Y,Y,1,minyonglee1,40,single
 SSP0025,SSP0025,ShipmentRequestorPIC,4,1,Y,Y,1,minyonglee1,40,single
+SSP0046,SSP0046,ShipmentRequest,10,2,Y,,1,minyonglee1,40,admin
 SSP0060,SSP0060,ShipmentPlan,17,9,Y,Y,1,minyonglee1,40,single
 SSP0200,SSP0200,ShipmentChangeRequest,19,2,Y,Y,1,minyonglee1,40,single

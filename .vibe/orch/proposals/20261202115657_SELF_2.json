@@ -1,0 +1,101 @@
+{
+  "id": "20261202115657_SELF_2",
+  "at": "2026-12-02T11:56:57+09:00",
+  "ms": 1796180217587,
+  "source": "self",
+  "status": "applied",
+  "sig": "baseline.json paths 값 run_all 자가점검 결과",
+  "title": "baseline.json: paths 값, run_all, 자가점검 결과",
+  "evidence": "CHANGELOG.md:1679 'run_all 138/138개 파일, PASS 2575, FAIL 0, 344.5초(10:32). engine_selfcheck PASS, inventory_check PASS(10:33)'",
+  "targets": [
+    "Doc/vm_multi_project/p0/baseline.json (신규)"
+  ],
+  "before_after": "없음 → paths(p0_paths.js 출력), run_all {files 138, pass 2575, fail 0, 시각, 출처 줄}, engine_selfcheck, inventory_check 최근 결과(출처 인용). 새로 실행하지 않음",
+  "verify": "JSON 파싱, 출처 줄 재조회 값 일치",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T12:12:20+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T12:14:34+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0), 정의 정합 통과 · 백업 태그 20261202_self1212"
+    },
+    {
+      "at": "2026-12-02T12:14:38+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T12:21:06+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T12:21:06+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전: baseline.json 없음(Glob 0건) → 반영 뒤: JSON 파싱 PASS, CHANGELOG.md:1709 원문과 값 7항목 일치 ALL=true, 2026-12-02 12:15:57 · 변경 3개 파일 · 대상 목록 밖 변경 2개: Doc/vm_multi_project/p0/baseline.json, Doc/vm_multi_project/p0/consumers.csv",
+      "log": ".vibe\\logs\\2026-12-02T12-14-40_20261202115657SELF2_claude_orch.log",
+      "sec": 89,
+      "costUsd": 0.784305,
+      "files": [
+        "Doc/vm_multi_project/p0/_pb_gap_scan.py",
+        "Doc/vm_multi_project/p0/baseline.json",
+        "Doc/vm_multi_project/p0/consumers.csv"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_103955",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796181137732,
+  "autoFp": "ebaf6df4ae",
+  "applyStartMs": 1796181278708,
+  "verifyJudge": {
+    "at": "2026-12-02T12:16:13+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self1212",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796181666302,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node vmo_verify_baseline.js: PARSE_OK keys=id,made,note,paths,run_all,engine_selfcheck,inventory_check · LINE1709 재조회 원문 일치 · CHECKS=true x7 ALL=true(files 138/138, PASS 2575, FAIL 0, 344.5초(10:32), engine_selfcheck PASS, inventory_check PASS(10:33), p0_paths.js 재실행 values 일치)"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p0/baseline.json"
+    ],
+    "verify_result": "반영 전: baseline.json 없음(Glob 0건) → 반영 뒤: JSON 파싱 PASS, CHANGELOG.md:1709 원문과 값 7항목 일치 ALL=true, 2026-12-02 12:15:57",
+    "note": "근거의 CHANGELOG.md:1679 는 현재 1709줄로 밀림(source_note 기록). run_all/engine_selfcheck/inventory_check 는 새로 실행하지 않고 인용. 최신 기록은 CHANGELOG.md:42 (12-02 11:31, 154/154 PASS 3564) 이나 개선안 지정값 138/2575 를 넣음"
+  },
+  "snap": "prop_20261202115657_SELF_2"
+}

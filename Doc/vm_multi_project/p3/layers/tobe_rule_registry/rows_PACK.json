@@ -1,0 +1,162 @@
+{
+  "file": "tools/Harness/rules/tobe_rule_registry.csv",
+  "layer": "PACK",
+  "rows": [
+    {
+      "key": "CR-070",
+      "ord": 700,
+      "pack": "react18-nscm",
+      "text": "CR-070,TOBE_DEV,ALL,J2;K4;D4;F1,공통버튼 Insert(F8)/Delete(F9)/Save(F7)/Upload 노출,공통버튼은 화면에 그 기능이 있고(hotkeyConfig 핸들러) 사용자(조회조건 Division 이 단일이면 그 Division 단위권한 그룹)에게 버튼 코드 권한이 있을 때만 노출한다. AS-IS 가 기능 없는 버튼(override 본문 공백)을 일괄 노출해도 TO-BE 는 숨긴다(= PASS). Division 선택이 바뀌면 권한을 다시 조회해 노출을 바꾼다(cascade).,E2E;JUDGE;LEDGER;STATIC;VM,eg_auth.spec.ts:147;eg_auth.spec.ts:177;eg_auth.spec.ts:179;eg_auth.spec.ts:181;eg_auth.spec.ts:327;eg_auth.spec.ts:347;eg_auth.spec.ts:358;eg_auth.spec.ts:472 …(+10),FE 공용 SubTitle 권한 게이트(CR-070) · PR_GET_MNU_BTN_AUTH_DIV · 정합검증 J2/K4 · KEEP F6,사용자 지시 2026-10-26 (공통버튼 권한·기능 기준 노출 · Division cascade),,확정,confirmed_requirements.csv,OK"
+    },
+    {
+      "key": "CR-074",
+      "ord": 740,
+      "pack": "wijmo-flexgrid",
+      "text": "CR-074,TOBE_DIFF,ALL,D6,그리드 Insert 신규행 위치,\"세트(그룹) 구조가 없는 목록 그리드에서 Insert 한 새 행은 맨 위에 생긴다(공용 DataGrid 기본). AS-IS 가 활성 행 위치에 삽입하더라도 오류가 아니다. 세트 구조가 있는 화면(DMF0044/DMF0049 류)은 hook #144 \"\"포커스 행 세트 바로 위\"\" 가 우선한다.\",E2E;JUDGE;LEDGER,_trace.spec.ts:1362;eg_auth.spec.ts:522;eg_auth.spec.ts:523;judge.py:2057;judge.py:2060;judge.py:2064,공용 DataGrid Insert 기본(맨 위) · 정합검증 D6_CR074 · hook #144 주석,\"사용자 판정 2026-10-27 (SCP0007 정합검증서 v51 D6 \"\"판단오류 — 정상 확인\"\")\",,확정,confirmed_requirements.csv,OK"
+    },
+    {
+      "key": "CR-075",
+      "ord": 750,
+      "pack": "oracle19c",
+      "text": "CR-075,TOBE_DEV,ALL,A6,그리드에 표시되는 조회 SP 의 결과 순서,\"그리드에 표시되는 조회 결과는 결정적 순서를 가져야 한다. ① 조회 SP(TO-BE PKG)에 ORDER BY 가 없으면 AS-IS 에도 없었더라도 오류(FAIL) — TO-BE PKG 에 ORDER BY 를 추가한다(DB 객체 보완). ② AS-IS 가 그리드/코드 정렬(SmartColMerge·SetSort 등)로 순서를 만들었으면 TO-BE 도 같은 키로 정렬해야 하며 누락은 오류. ③ 예외: 그리드에 바인딩되지 않는 룩업·보조 SP(countryCity 등)와 결과 1행 집계 SP(routeCnt)는 대상 아님(NA 사유 기재). ④ 빈 값 정렬 위치: MSSQL 은 '' 를 맨 앞, Oracle 은 NULL 을 맨 뒤에 두므로 ORDER BY 컬럼에 NULLS FIRST(또는 NVL 센티널)를 적용\",JUDGE;LEDGER;SP_GATE;SP_GEN;STATIC,port_pkg.md:34;judge.py:287;judge.py:310;judge.py:1263;judge.py:1267;judge.py:1270;sort_check.py:288;sort_check.py:314 …(+8),check-pkg P42 · port_pkg.md §정렬 · KEEP H15 · 정합검증 sort_check CR-075 + golden _order_check,\"사용자 판정 2026-10-28 (\"\"조회 QUERY 에 ORDER 가 없거나, GRID COLUMN SET 에 따라 SORT 가 적용되어야 하는데 누락되었다면 오류\"\")\",,확정,confirmed_requirements.csv,OK"
+    },
+    {
+      "key": "CR-086",
+      "ord": 860,
+      "pack": "csharp-winforms",
+      "text": "CR-086,TOBE_DEV,ALL,D5,그리드 셀 에디터 유형(CELL_CONTROL_OBJECT_TYPE_CODE FPComboBox/FPModal),그리드 셀의 콤보/팝업 에디터는 AS-IS 와 같은 컬럼에 같은 종류(콤보·팝업·호출 팝업)로 구성되어야 한다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,SSP45REQ-18 공통요건,,확정,confirmed_requirements.csv,NO_ENFORCER"
+    },
+    {
+      "key": "CR-089",
+      "ord": 890,
+      "pack": "csharp-winforms",
+      "text": "CR-089,TOBE_DEV,ALL,E7,그리드 팝업 셀 Key-in(FPModal 컬럼) 잘못된 값,팝업으로 고르는 셀에 Key-in 한 잘못된 값은 AS-IS 와 같은 방식으로 검증(되돌림 또는 검증 메시지)되어야 한다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,SSP45REQ-23 공통요건,,확정,confirmed_requirements.csv,NO_ENFORCER"
+    },
+    {
+      "key": "AG-001",
+      "ord": 3370,
+      "pack": "csharp-winforms;react18-nscm",
+      "text": "AG-001,TOBE_DIFF,ALL,,control_type: ^(LayoutControlItem|LayoutControlGroup|EmptySpaceItem|UsrLayoutControl|SplitCont,WinForms/DevExpress 레이아웃·디자이너 아티팩트 — React JSX/SCSS·FormItem label·공용 인디케이터로 흡수,FE_GEN;FE_GATE,gen.js·check.js·gap.js(data: allowed_gaps.csv),,,,확정,allowed_gaps.csv,OK"
+    },
+    {
+      "key": "AG-002",
+      "ord": 3380,
+      "pack": "csharp-winforms;react18-nscm",
+      "text": "AG-002,TOBE_DIFF,ALL,,control_type: ^SheetView$,FpSpread 디자이너 SheetView — DataGrid 1개 + SHEETS enum/activeSheet 상태로 흡수,FE_GEN;FE_GATE,gen.js·check.js·gap.js(data: allowed_gaps.csv),,,,확정,allowed_gaps.csv,OK"
+    },
+    {
+      "key": "AG-003",
+      "ord": 3390,
+      "pack": "csharp-winforms;react18-nscm",
+      "text": "AG-003,TOBE_DIFF,ALL,,control_name: ^(btnSearch|btnFind|FindButton|btnQuery|btnInquiry)$,SearchArea 내장 조회 버튼으로 흡수,FE_GEN;FE_GATE,gen.js·check.js·gap.js(data: allowed_gaps.csv),,,,확정,allowed_gaps.csv,OK"
+    },
+    {
+      "key": "AG-004",
+      "ord": 3400,
+      "pack": "csharp-winforms;react18-nscm",
+      "text": "AG-004,TOBE_DIFF,ALL,,control_name: ^btnExcel(Down|Download|Export)?$,SubTitle 내장 엑셀 다운로드로 흡수,FE_GEN;FE_GATE,gen.js·check.js·gap.js(data: allowed_gaps.csv),,,,확정,allowed_gaps.csv,OK"
+    },
+    {
+      "key": "AG-005",
+      "ord": 3410,
+      "pack": "csharp-winforms;react18-nscm",
+      "text": "AG-005,TOBE_DIFF,ALL,,control_name: ^btn(Close|Cancel|Exit)$,CustomDialog 내장 닫기,FE_GEN;FE_GATE,gen.js·check.js·gap.js(data: allowed_gaps.csv),,,,확정,allowed_gaps.csv,OK"
+    },
+    {
+      "key": "AG-006",
+      "ord": 3420,
+      "pack": "csharp-winforms;react18-nscm",
+      "text": "AG-006,TOBE_DIFF,ALL,,event: ^this\\.components,디자이너 컴포넌트 컨테이너,FE_GEN;FE_GATE,gen.js·check.js·gap.js(data: allowed_gaps.csv),,,,확정,allowed_gaps.csv,OK"
+    },
+    {
+      "key": "AG-007",
+      "ord": 3430,
+      "pack": "csharp-winforms;react18-nscm",
+      "text": "AG-007,TOBE_DIFF,ALL,,event: KeyUp,As-is Ctrl+C/V 복사·붙여넣기 → Wijmo autoClipboard + pastingCell/pastedCell,FE_GEN;FE_GATE,gen.js·check.js·gap.js(data: allowed_gaps.csv),,,,확정,allowed_gaps.csv,OK"
+    },
+    {
+      "key": "AG-008",
+      "ord": 3440,
+      "pack": "csharp-winforms;react18-nscm",
+      "text": "AG-008,TOBE_DIFF,ALL,,endpoint: _SPREAD_TITLE$,그리드 헤더 메타 → /admin/menu/{MENU}/column(SCM_MST_SHEET_COLUMNS) + spreadTitle 시트(동적 헤더 SP),FE_GEN;FE_GATE,gen.js·check.js·gap.js(data: allowed_gaps.csv),,,,확정,allowed_gaps.csv,OK"
+    },
+    {
+      "key": "AG-009",
+      "ord": 3450,
+      "pack": "csharp-winforms;react18-nscm",
+      "text": "AG-009,TOBE_DIFF,ALL,,endpoint: ^UP_FX_GetCommonDataList,공통 콤보 조회 → useTabComboQueries(콤보ID 등록),FE_GEN;FE_GATE,gen.js·check.js·gap.js(data: allowed_gaps.csv),,,,확정,allowed_gaps.csv,OK"
+    },
+    {
+      "key": "AG-010",
+      "ord": 3460,
+      "pack": "csharp-winforms;react18-nscm",
+      "text": "AG-010,TOBE_DIFF,ALL,,endpoint: _GET_BUTTON_AUTH$,버튼 권한 → useTabBtnPermissions(SYS 권한 메타),FE_GEN;FE_GATE,gen.js·check.js·gap.js(data: allowed_gaps.csv),,,,확정,allowed_gaps.csv,OK"
+    },
+    {
+      "key": "AG-011",
+      "ord": 3470,
+      "pack": "csharp-winforms;react18-nscm",
+      "text": "AG-011,TOBE_DIFF,ALL,,property: readOnly 기간 선택,As-is drpPeriod readOnly 는 To-Be 표준 PeriodField(편집 가능) 로 대체 — 사용자 결정,FE_GEN;FE_GATE,gen.js·check.js·gap.js(data: allowed_gaps.csv),,,,확정,allowed_gaps.csv,OK"
+    },
+    {
+      "key": "AG-012",
+      "ord": 3480,
+      "pack": "csharp-winforms;react18-nscm",
+      "text": "AG-012,TOBE_DIFF,ALL,,endpoint: ^biz:CommonData,공통 데이터(BIZ CommonDataList) → useTabComboQueries / useTabLookupQueries,FE_GEN;FE_GATE,gen.js·check.js·gap.js(data: allowed_gaps.csv),,,,확정,allowed_gaps.csv,OK"
+    },
+    {
+      "key": "AG-013",
+      "ord": 3490,
+      "pack": "csharp-winforms;react18-nscm",
+      "text": "AG-013,TOBE_DIFF,ALL,,endpoint: _GET_(BUCKET_TYPE_CODE|BIZ_TYPE_BY_DIVISION|CODE_LIST|LOOKUP)$,공통코드 콤보 → 등록 콤보ID(useTabComboQueries),FE_GEN;FE_GATE,gen.js·check.js·gap.js(data: allowed_gaps.csv),,,,확정,allowed_gaps.csv,OK"
+    },
+    {
+      "key": "AG-014",
+      "ord": 3500,
+      "pack": "csharp-winforms;react18-nscm",
+      "text": "AG-014,TOBE_DIFF,ALL,,event: ^(timer|tmr)[A-Za-z0-9_]*\\s+Tick,타이머 → React Query refetchInterval / useEffect setInterval,FE_GEN;FE_GATE,gen.js·check.js·gap.js(data: allowed_gaps.csv),,,,확정,allowed_gaps.csv,OK"
+    },
+    {
+      "key": "AG-015",
+      "ord": 3510,
+      "pack": "csharp-winforms;react18-nscm",
+      "text": "AG-015,TOBE_DIFF,ALL,,control_type: ^(ToolStripMenuItem|ContextMenuStrip)$,그리드 우클릭 메뉴 — To-Be 표준은 SubTitle 버튼/셀 더블클릭. 필요 시 화면별 결정(룰 보완 후보),FE_GEN;FE_GATE,gen.js·check.js·gap.js(data: allowed_gaps.csv),,,,확정,allowed_gaps.csv,OK"
+    },
+    {
+      "key": "AG-016",
+      "ord": 3520,
+      "pack": "csharp-winforms;react18-nscm",
+      "text": "AG-016,TOBE_DIFF,ALL,,event: ^backgroundWorker\\w*\\s+(DoWork|ProgressChanged|RunWorkerCompleted),백그라운드 작업 → React Query mutation/useStreamProcQuery (진행률은 ProgressIndicator),FE_GEN;FE_GATE,gen.js·check.js·gap.js(data: allowed_gaps.csv),,,,확정,allowed_gaps.csv,OK"
+    },
+    {
+      "key": "AG-017",
+      "ord": 3530,
+      "pack": "csharp-winforms;react18-nscm",
+      "text": "AG-017,TOBE_DIFF,ALL,,event: ^this\\s+(Resize|SizeChanged|Paint),WinForms 레이아웃 이벤트 — CSS/Wijmo 자동 레이아웃,FE_GEN;FE_GATE,gen.js·check.js·gap.js(data: allowed_gaps.csv),,,,확정,allowed_gaps.csv,OK"
+    },
+    {
+      "key": "AG-018",
+      "ord": 3540,
+      "pack": "csharp-winforms;react18-nscm",
+      "text": "AG-018,TOBE_DIFF,ALL,,event: ^splitContainer\\w*\\s+,분할 컨테이너 이벤트 — PanelGroup 레이아웃,FE_GEN;FE_GATE,gen.js·check.js·gap.js(data: allowed_gaps.csv),,,,확정,allowed_gaps.csv,OK"
+    },
+    {
+      "key": "AG-019",
+      "ord": 3550,
+      "pack": "csharp-winforms;react18-nscm",
+      "text": "AG-019,TOBE_DIFF,ALL,,endpoint: ^SCM0001_GET_(DIVISION|LOOKUP_VALUES|SITE_BY_DIVISION|TEAM_BY_DIVISION|CUSTOMER_,공통 콤보 SP → 등록 콤보ID(MyDivision/TeambyDivision/SiteByEndCustomer/PlantSitebyEndCustomer/BizTypeByDivision…) useTabComboQueries,FE_GEN;FE_GATE,gen.js·check.js·gap.js(data: allowed_gaps.csv),,,,확정,allowed_gaps.csv,OK"
+    },
+    {
+      "key": "AG-020",
+      "ord": 3560,
+      "pack": "csharp-winforms;react18-nscm",
+      "text": "AG-020,TOBE_DIFF,ALL,,endpoint: ^PR_SCM_SYS_LOG_BATCH$,화면 사용 로그 → BE 공통(Aspect/LogController) — 화면 코드 대응 없음,FE_GEN;FE_GATE,gen.js·check.js·gap.js(data: allowed_gaps.csv),,,,확정,allowed_gaps.csv,OK"
+    },
+    {
+      "key": "AG-021",
+      "ord": 3570,
+      "pack": "csharp-winforms;react18-nscm",
+      "text": "AG-021,TOBE_DIFF,ALL,,endpoint: _GET_SEARCH_INFO$|GetSearchCondition|SaveSearchCondition|ResetSearchCondition,사용자별 조회조건 저장/복원(G1) → /admin/menu/{MENU}/search-conditions (store fetchStaticColumns 내장),FE_GEN;FE_GATE,gen.js·check.js·gap.js(data: allowed_gaps.csv),,,,확정,allowed_gaps.csv,OK"
+    }
+  ]
+}

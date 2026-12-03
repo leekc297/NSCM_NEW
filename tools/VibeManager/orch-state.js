@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 let errlog = { note() { return null; }, init() { return ''; } }; try { errlog = require('./orch-errlog'); } catch { } // 2026-11-19 자가진단 Q1: 삼키던 오류를 .vibe/orch/vm_errors.jsonl 에 남긴다
 const os = require('os');
-const cp = require('child_process');
+const cp = require('./proc-registry').cp('orch-state');
 const EK = require('./orch-evkind'); // 2026-11-27 개선안 20261127104156_SELF: 실행 기록 짝 맞춤 공용 함수
 let orchEv = null; try { orchEv = require('./orch-events'); } catch { orchEv = null; }
 
@@ -17,7 +17,7 @@ const waits = new Map();    // key → { kind, screen, why, pid, t0, max_sec, bl
 const jobs = new Map();     // jobId → { label, total, done, running, t0 }
 const recent = [];          // 최근 사건(상황판 하단 · 최대 200)
 const listeners = new Set();
-let root = '', vibeDir = '', started = false, tailTimer = null, tailPos = 0, tailBuf = '';
+let root = '', vibeDir = '', started = false, tailTimer = null, tailPos = 0, tailBuf = '', tailFile = '', tailId = '';
 let cpuPrev = null, cpuPct = null, tcpN = null, tcpAt = 0, tcpBusy = false;
 
 function pidAlive(pid) { if (!pid) return false; try { process.kill(pid, 0); return true; } catch (e) { return !!(e && e.code === 'EPERM'); } }
@@ -67,21 +67,47 @@ function apply(ev, quiet) { // quiet = 시작 때 기록 재생(상태만 넣고
   for (const fn of listeners) { try { fn(ev); } catch (ex) { errlog.note('orch-state', 'listener', ex); } }
 }
 
+// 2026-12-03 사용자 지시 'VMO 지금 실행 중에 VMW CheckList 가 보임, 누가 왜 실행했는지': 실행한 VM 은 이미 끝났는데 Windows 가 같은 PID 를 다른 프로세스에 다시 줌.
+//   J20261120_003352(주인 23528 → 12-02 12:13 RuntimeBroker.exe), J20261125_005600(주인 12548 → 12-02 15:17 copilotapp.exe) 가 320시간, 197시간째 '실행 중'으로 남음.
+//   주인 PID 가 살아 있어도 그 프로세스 시작 시각이 항목 시작(t0)보다 뒤면 다른 프로세스 = 주인 없음. 시작 시각은 PowerShell 1회 조회를 비동기로 받아 PID 별로 30분 보관
+const pStart = new Map(); // pid → { s: 시작 ms(0 = 모름), at }
+let pAsk = false;
+function askStarts(pids) {
+  if (process.platform !== 'win32' || pAsk || !pids.length) return; pAsk = true;
+  const ids = pids.slice(0, 40); const f = ids.map(p => `ProcessId=${Number(p)}`).join(' OR ');
+  const ps = `Get-CimInstance Win32_Process -Filter '${f}' | ForEach-Object { '' + $_.ProcessId + ' ' + ([DateTimeOffset]$_.CreationDate).ToUnixTimeMilliseconds() }`;
+  try {
+    cp.execFile('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', ps], { windowsHide: true, timeout: 20000 }, (e, so) => {
+      pAsk = false; const now = Date.now(); const got = new Map();
+      for (const ln of String(so || '').split(/\r?\n/)) { const m = /^(\d+) (\d+)$/.exec(ln.trim()); if (m) got.set(Number(m[1]), Number(m[2])); }
+      for (const p of ids) pStart.set(p, { s: got.get(p) || 0, at: now });
+    });
+  } catch (e) { pAsk = false; errlog.note('orch-state', 'askStarts', e); }
+}
+/** 주인 PID 가 끝났거나, 같은 번호의 다른 프로세스(항목 시작 뒤에 생김)면 true. 시작 시각을 아직 모르면 살아 있는 것으로 보고 조회를 건다 */
+function ownerGone(owner, t0, need) {
+  if (!pidAlive(owner)) { pStart.delete(owner); return true; }
+  if (owner === process.pid || !t0) return false;
+  const c = pStart.get(owner); if (!c || Date.now() - c.at > 30 * 60000) { need.add(owner); return false; }
+  return c.s > 0 && c.s > t0;
+}
+
 // 주인 프로세스가 없어진 항목 정리(중지·창 다시 로드·스크립트 강제 종료로 끝 사건이 안 남은 경우). 반환 = 정리한 항목(감시기가 '종료 기록 없음' 사건으로 쓴다)
 function sweep() {
-  const gone = [];
+  const gone = []; const need = new Set();
   // 개선안 20261120095113_INC: 하위 PID 소멸은 처음 본 시각(deadAt)부터 10초 유예. 그 사이 proc.end 가 오면 procs 에서 지워져 사건 없음
   //   (실측: events.jsonl:681 R5 09:47:34.645 · 682 proc.end exit 0 09:47:34.689). 주인 PID 소멸은 종전대로 바로 gone
   for (const [k, v] of procs) {
-    let dead = !pidAlive(v.owner);
+    let dead = ownerGone(v.owner, v.t0, need);
     if (!dead && v.pid && !pidAlive(v.pid)) { if (!v.deadAt) v.deadAt = Date.now(); dead = Date.now() - v.deadAt > 10000; }
     if (dead) { procs.delete(k); gone.push(Object.assign({ what: 'proc' }, v)); }
   }
-  for (const [k, v] of chains) if (!pidAlive(v.owner)) { chains.delete(k); gone.push(Object.assign({ what: 'chain', runId: k }, v)); }
-  for (const [k, v] of claudes) if (!pidAlive(v.owner)) { claudes.delete(k); gone.push(Object.assign({ what: 'claude' }, v)); }
+  for (const [k, v] of chains) if (ownerGone(v.owner, v.t0, need)) { chains.delete(k); gone.push(Object.assign({ what: 'chain', runId: k }, v)); }
+  for (const [k, v] of claudes) if (ownerGone(v.owner, v.t0, need)) { claudes.delete(k); gone.push(Object.assign({ what: 'claude' }, v)); }
   // 개선안 20261120103659_SELF: 살아 있는 대기는 seenMs(마지막 생존 확인 시각)를 갱신. 사라진 대기의 대기 시간 = seenMs - t0(이번 VM 에서 한 번도 못 봤으면 seenMs 없음)
   for (const [k, v] of waits) { if (pidAlive(v.pid)) v.seenMs = Date.now(); else { waits.delete(k); gone.push(Object.assign({ what: 'wait' }, v)); } }
-  for (const [k, v] of jobs) if (!pidAlive(v.owner)) { jobs.delete(k); }
+  for (const [k, v] of jobs) if (ownerGone(v.owner, v.t0, need)) { jobs.delete(k); }
+  askStarts([...need]);
   return gone;
 }
 
@@ -89,10 +115,14 @@ function sweep() {
 function touchWaits() { const now = Date.now(); for (const v of waits.values()) if (pidAlive(v.pid)) v.seenMs = now; }
 
 // ── VM 밖 사건: 파일 이어 읽기(이 프로세스가 쓴 줄은 구독으로 이미 받았으므로 건너뛴다) ──
+// 2026-12-03 사용자 지시 'VMO 에 VMW 와 CheckList 2개가 다시 보임, 근본 해결': 이어 읽기가 11-20, 11-25 기록(끝 기록 없는 체인·작업)을 다시 넣음.
+//   ① 읽을 파일 = init 때 고정(tailFile). 종전 = 매번 orchEv.file()(다른 모듈 orchEv.init 이 폴더를 바꾸면 다른 파일 크기로 위치가 어긋나 처음부터 읽음)
+//   ② 파일이 바뀌면(크기 줄어듦, 생성 시각 다름 = 순환·복원) 처음부터 읽되 ③ 24시간(REPLAY_MS)보다 오래된 기록은 넣지 않음(replayRecent 와 같은 기준)
 function tailTick() {
-  const f = orchEv ? orchEv.file() : ''; if (!f) return;
+  const f = tailFile || (orchEv ? orchEv.file() : ''); if (!f) return;
   fs.stat(f, (e, st) => {
     if (e) return;
+    const id = `${st.dev}|${st.ino}|${Math.round(st.birthtimeMs)}`; if (tailId && id !== tailId) { tailPos = 0; tailBuf = ''; } tailId = id;
     if (st.size < tailPos) { tailPos = 0; tailBuf = ''; }
     if (st.size === tailPos) return;
     const len = Math.min(st.size - tailPos, 1024 * 1024); const b = Buffer.alloc(len);
@@ -103,7 +133,7 @@ function tailTick() {
         if (e3 || n <= 0) return;
         tailPos += n; tailBuf += b.slice(0, n).toString('utf8');
         const lines = tailBuf.split(/\r?\n/); tailBuf = lines.pop();
-        for (const ln of lines) { if (!ln.trim()) continue; let ev; try { ev = JSON.parse(ln); } catch { continue; } if (ev.src === 'vm' && ev.pid === process.pid) continue; apply(ev); }
+        const from = Date.now() - REPLAY_MS; for (const ln of lines) { if (!ln.trim()) continue; let ev; try { ev = JSON.parse(ln); } catch { continue; } if (ev.src === 'vm' && ev.pid === process.pid) continue; if (!ev || !(ev.ms >= from)) continue; apply(ev); }
       });
     });
   });
@@ -181,7 +211,7 @@ function replayRecent(f, size) {
 function init(p) {
   if (started || !p || !p.root) return;
   started = true; root = p.root; vibeDir = p.vibeDir || path.join(p.root, '.vibe');
-  if (orchEv) { orchEv.init(vibeDir); try { tailPos = fs.statSync(orchEv.file()).size; } catch { tailPos = 0; } replayRecent(orchEv.file(), tailPos); orchEv.on(apply); }
+  if (orchEv) { orchEv.init(vibeDir); tailFile = orchEv.file(); try { const st0 = fs.statSync(tailFile); tailPos = st0.size; tailId = `${st0.dev}|${st0.ino}|${Math.round(st0.birthtimeMs)}`; } catch { tailPos = 0; tailId = ''; } replayRecent(orchEv.file(), tailPos); orchEv.on(apply); }
   sampleCpu();
   tailTimer = setInterval(() => { tailTick(); sampleCpu(); sampleTcp(); touchWaits(); }, 2000);
   try { if (!p.noUsageApi) require('./claude-usage').start(vibeDir); } catch { } // 2026-11-24 사용자(B): AI 주간 한도 = 사용량 조회(1분 주기는 429 → 10분 주기)

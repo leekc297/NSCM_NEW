@@ -1,0 +1,27 @@
+{
+  "id": "20261203065708_INC",
+  "at": "2026-12-03T06:57:08+09:00",
+  "ms": 1796248628520,
+  "source": "incident",
+  "status": "pending",
+  "sig": "다시 읽기 hotreload 때 같은 묶음에서 창 다시 로드로 미룬 모듈을 부르는 모듈은 같이 미룸",
+  "title": "다시 읽기(hotReload) 때 같은 묶음에서 창 다시 로드로 미룬 모듈을 부르는 모듈은 같이 미룸",
+  "evidence": "orch-selfcheck.js:153-184 hotReload, 158줄 HOT 목록 밖 파일 = reload 로만 넘김, 43-52줄 staleHot 도 기대는 파일 확인 없음. events.jsonl 2026-12-03T03:00:05 selfcheck.hotreload hot=[orch-ladder.js, orch-usercheck.js, orch-worklist.js], reload 목록에 vibe-ctx.js. vm_errors.jsonl 같은 서명 75건(03:00:07~06:55:30). 사건 20261203_041816_R12_ALL_2, 20261203_045209_R12_ALL_2",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/test/t_orch_hotreload.js"
+  ],
+  "before_after": "전: 새 소스가 require('./vibe-ctx') 로 새 함수를 불러도 vibe-ctx.js 가 HOT 목록 밖이면 부르는 쪽만 새 코드로 바뀜. 후: hotReload 가 다시 읽을 파일의 새 소스에서 require('./<이름>') 를 뽑아, 그 이름이 같은 호출 files 안에 있고 HOT_MODULES, HOT_REINIT 밖이면 다시 읽지 않고 reload 로 넘기고 fail 에 '<파일>: <이름> 창 로드 대기라 미룸' 을 적음. staleHot 은 부르는 파일의 수정 시각이 LOADED_MS 보다 뒤이고 HOT 목록 밖이면 같이 제외함",
+  "verify": "t_orch_hotreload.js 에 사례 추가: 임시 폴더에 dep.js(옛 판 exports {}) 와 a.js(HOT 목록, require('./dep').f()) 를 두고 hotReload(['a.js','dep.js']) 실행 → hot 에 a.js 없음, reload 에 a.js, dep.js. dep.js 를 넘기지 않은 호출은 종전처럼 a.js 다시 읽음. 이번 사건 줄(03:00:05 묶음 28개 파일 이름) 입력 때 hot = [] 확인. node --check, test/run_all.js 전체 통과",
+  "rollback": "VMO 창 개선안 탭 되돌리기 또는 orch-selfcheck.js, t_orch_hotreload.js 의 .bak_ 판 복원",
+  "impact": "",
+  "level": "L2",
+  "levelWhy": "결함 1건(hotReload 가 기대는 파일 확인 없음). 같은 서명 사건 2건은 고친 뒤 재발이 아니고 같은 미해소 원인이 이어진 것(04:18 해결 처리 뒤 04:26 오류 기록). L3 올림 조건(고친 뒤 재발 2건) 해당 없음",
+  "incident": "20261203_045209_R12_ALL_2",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "autoWaitMs": 1796259339682,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

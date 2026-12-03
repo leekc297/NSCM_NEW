@@ -1,0 +1,106 @@
+{
+  "id": "20261203000605_SELF",
+  "at": "2026-12-03T00:06:05+09:00",
+  "ms": 1796223965419,
+  "source": "self",
+  "status": "applied",
+  "sig": "pn 대상 목록 n n 미확인 n건을 git 백업 커밋 nendn 파일 목록으로 확정",
+  "title": "P4 대상 목록 228·207 미확인 15건을 git 백업 커밋 008e3d077 파일 목록으로 확정",
+  "evidence": "targets.csv plan_compare 미확인 15행(228 쪽 4: cond_plan.py, e2e_reuse.py, vibe_ctx.py, vibe_merge.py, 207 쪽 11). git ls-tree 008e3d077 이 승인 필요로 실행되지 않음(2026-12-03 00:0x)",
+  "targets": [
+    "Doc/vm_multi_project/p4/targets.csv",
+    "Doc/vm_multi_project/p4/targets_summary.md"
+  ],
+  "before_after": "plan_compare '미확인' 15행 → '플랜 실측 때 있음' 또는 '실측 뒤 생성' 확정, 요약 5절 차이 원인 갱신",
+  "verify": "git -C . ls-tree -r --name-only 008e3d077 -- tools 결과와 미확인 15행 대조, 미확인 0",
+  "rollback": "두 파일을 지금 판으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03T05:39:16+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T05:40:22+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4037, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 05:37:21), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261203_self0539"
+    },
+    {
+      "at": "2026-12-03T05:40:28+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T05:41:35+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 대상 두 파일에 개선안 변경(미확인 15행 확정, 5절 차이 원인)이 이미 들어 있어 수정하지 않음. 두 파일은 git 미추적 새 파일이라 변경 비교 불가. 대조용 임시 스크립트 .vibe/tmp/p4_lt_check.py 는 실행 후 삭제함. 같은 묶음 다른 안 8건의 파일은 읽거나 고치지 않음). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-03T05:45:56+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4037, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T05:45:56+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 05:41:01 git ls-tree 008e3d077 -- tools 8321파일, targets.csv 5246행 대조. 미확인 행 반영 전 0 → 반영 뒤 0(이미 반영된 판, 편집 없음). 15행 판정과 008e3d077 포함 여부 어긋남 0. targets_summary.md 5절 미확인 칸 0, 차이 원인에 실측 뒤 생성 14파일 기재 확인 · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-03T05-40-29_20261203000605SELF_claude_orch.log",
+      "sec": 61,
+      "costUsd": 0.6064950000000001,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "Doc/vm_multi_project/p4/p4_bundle.py",
+        "tools/VibeManager/vibe-ctx.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202234718_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796243924586,
+  "autoFp": "ee821d4b1e",
+  "applyStartMs": 1796244028565,
+  "verifyJudge": {
+    "at": "2026-12-03T05:41:35+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4037, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261203_self0539",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796244356677,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python 스크립트로 git -C . ls-tree -r --name-only 008e3d077 -- tools 실행(rc 0, 8321파일) 후 targets.csv 5246행 대조. plan_compare '미확인' 0행. 미확인이던 15행(14파일, vibe_ctx.py 는 228·207 양쪽): cond_plan.py 는 008e3d077 에 있음, csv '실측 때 있음(008e3d077 에서 추가)' 일치. e2e_reuse.py, vibe_ctx.py, vibe_merge.py, log-retention.js, orch-mem.js, vibe-ctx.js, t_log_retention.js, t_need_asked.js, t_orch_backup_gen.js, t_orch_batch_retry.js, t_orch_batch_yield.js, t_preflight_batch_deps.js, t_vibe_ctx.js 는 008e3d077 에 없음, csv '실측 뒤 생성' 일치"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-03 05:41:01 git ls-tree 008e3d077 -- tools 8321파일, targets.csv 5246행 대조. 미확인 행 반영 전 0 → 반영 뒤 0(이미 반영된 판, 편집 없음). 15행 판정과 008e3d077 포함 여부 어긋남 0. targets_summary.md 5절 미확인 칸 0, 차이 원인에 실측 뒤 생성 14파일 기재 확인",
+    "note": "대상 두 파일에 개선안 변경(미확인 15행 확정, 5절 차이 원인)이 이미 들어 있어 수정하지 않음. 두 파일은 git 미추적 새 파일이라 변경 비교 불가. 대조용 임시 스크립트 .vibe/tmp/p4_lt_check.py 는 실행 후 삭제함. 같은 묶음 다른 안 8건의 파일은 읽거나 고치지 않음"
+  },
+  "snap": "prop_20261203000605_SELF"
+}

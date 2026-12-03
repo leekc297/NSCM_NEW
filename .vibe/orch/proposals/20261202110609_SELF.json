@@ -23,5 +23,6 @@
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261201140641_SELF_2",
-  "kind": "fix"
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261201175302_SELF"
 }

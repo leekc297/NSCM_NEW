@@ -1,0 +1,40 @@
+{
+  "id": "20261202_152237_R12_ALL",
+  "at": "2026-12-02T15:22:37+09:00",
+  "ms": 1796192557295,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U3 자동 반영 대상인데 반영 안 된 개선안 262건",
+  "screen": "",
+  "sig": "R12|S13|U3|stuckProp",
+  "count": 1,
+  "repeat": null,
+  "detail": "34분(최근 간격 x 2) 안에 반영 시도 기록 없음 · 최근 시도 2026-12-02 14:41 · 최근 간격 중앙값 17분(간격 72개 실측) · 줄 맨 앞 20261202133649_SELF 37분째 · BATCH JOB 단계 run 109분째, BATCH JOB 목록 밖 256건 · 1. 20261202133649_SELF 게이트 1 VM 시험 run_all.js 전 파일 통과 측정 (105분) / 2. 20261202133650_SELF 게이트 2 engine_selfcheck.py, inventory_check.py 측정 (105분) / 3. 20261202133651_SELF 게이트 4 화면 3개(SCP0005, DMF0042, SSP0014) Fact Pack 재 (105분) / 4. 20261202133651_SELF_2 게이트 5 같은 3화면 원장 재생성 행 비교(사본 뒤 재생성) (105분) / 5. 20261202133654_SELF_2 결과 폴더 밖 변경 판정 목록과 결정 목록 기록 (105분) / 6. 20261202133655_SELF 마무리: REPORT.md 작성과 GATE_PASS 판정 (105분) / 7. 2026120102",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U3|stuckProp",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-02T15:22:56+09:00",
+      "by": "VMO",
+      "what": "에이전트 담당 아님: 규칙 R12 은 agentRules(R1, R2, R3, R4, R5, R10, R11, R13, R14) 밖. 사건은 열린 채 둠"
+    },
+    {
+      "at": "2026-12-02T15:36:46+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "handler": {
+    "by": "selfdiag",
+    "ref": "",
+    "at": "2026-12-02T15:22:56+09:00"
+  },
+  "progressAt": "2026-12-02T15:22:56+09:00"
+}

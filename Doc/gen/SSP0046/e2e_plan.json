@@ -1,0 +1,841 @@
+{
+  "menuId": "SSP0046",
+  "page": "ShipmentRequestSsp0046",
+  "feature": "demand",
+  "routePath": "demand/shipment-request-ssp0046",
+  "asisName": "ShipmentRequest",
+  "fields": [
+    {
+      "key": "divisionId",
+      "label": "Division",
+      "lbl": "LBL00001",
+      "kind": "single",
+      "component": "DivisionField",
+      "comboId": "MyDivision",
+      "popup": false,
+      "asis": "cboDivision"
+    },
+    {
+      "key": "sumYn",
+      "label": "Sum",
+      "lbl": "LBL00687",
+      "kind": "check",
+      "component": "Checkbox",
+      "comboId": "",
+      "popup": false,
+      "asis": "chkSum"
+    },
+    {
+      "key": "plantSiteIds",
+      "label": "Plant Site",
+      "lbl": "LBL00005",
+      "kind": "multi",
+      "component": "PlantSiteField",
+      "comboId": "PlantSitebyEndCustomer",
+      "popup": false,
+      "asis": "clbPlantSite"
+    },
+    {
+      "key": "projectCodes",
+      "label": "Project",
+      "lbl": "LBL00617",
+      "kind": "popup",
+      "component": "ProjectField",
+      "comboId": "",
+      "popup": true,
+      "asis": "txtProject"
+    },
+    {
+      "key": "bucketType",
+      "label": "Bucket",
+      "lbl": "LBL00710",
+      "kind": "single",
+      "component": "BucketField",
+      "comboId": "BucketType",
+      "popup": false,
+      "asis": "cboBucketType"
+    },
+    {
+      "key": "period",
+      "label": "Period",
+      "lbl": "LBL00013",
+      "kind": "period",
+      "component": "PeriodField",
+      "comboId": "",
+      "popup": false,
+      "asis": "drpPeriod"
+    },
+    {
+      "key": "salesSiteIds",
+      "label": "Sales Site",
+      "lbl": "LBL00011",
+      "kind": "multi",
+      "component": "SalesSiteField",
+      "comboId": "SalesSite",
+      "popup": false,
+      "asis": "clbSalesSite"
+    },
+    {
+      "key": "itemIds",
+      "label": "Model",
+      "lbl": "LBL00669",
+      "kind": "popup",
+      "component": "ItemField",
+      "comboId": "",
+      "popup": true,
+      "asis": "txtItemId"
+    },
+    {
+      "key": "endCustomer",
+      "label": "End Customer",
+      "lbl": "LBL00080",
+      "kind": "multi",
+      "component": "EndCustomerField",
+      "comboId": "EndCustomerByDivision",
+      "popup": false,
+      "asis": "clbCustomer"
+    },
+    {
+      "key": "teamIds",
+      "label": "Team",
+      "lbl": "LBL00502",
+      "kind": "multi",
+      "component": "TeamField",
+      "comboId": "TeambyDivision",
+      "popup": false,
+      "asis": "clbTeam"
+    }
+  ],
+  "buttons": [
+    {
+      "key": "measure",
+      "label": "Measure",
+      "lbl": "LBL00310",
+      "kind": "subtitle-custom",
+      "tobe": "MEASURE_SELECT",
+      "asis": "btnMeasure"
+    },
+    {
+      "key": "column",
+      "label": "Model",
+      "lbl": "LBL00669",
+      "kind": "subtitle-custom",
+      "tobe": "COLUMN_SETUP",
+      "asis": "btnColumn"
+    }
+  ],
+  "sheets": [
+    {
+      "name": "0",
+      "key": "0",
+      "popup": false,
+      "rule": "코드 하드코딩 전용(메타 없음)",
+      "columns": [
+        "COLUMN_LABEL_NAME",
+        "COLUMN_NAME",
+        "LARGE_CLASS_LABEL_NAME",
+        "SMALL_CLASS_LABEL_NAME",
+        "SORT_METHOD_CODE",
+        "SORT_ORDER_NO",
+        "SUB_TOTAL_FLAG",
+        "USER_SELECTABLE_FLAG",
+        "USER_SORT_METHOD_CODE"
+      ],
+      "labels": [
+        "Column || Measure",
+        "ColumnName",
+        "LargeClass",
+        "SmallClass",
+        "Sort",
+        "Seq",
+        "Sub Total",
+        "USER_SELECTABLE_FLAG",
+        "Sort"
+      ],
+      "divisionCols": [
+        "40",
+        "81",
+        "82",
+        "81_HD",
+        "81_HG",
+        "81_HM",
+        "81_ST",
+        "81_UC",
+        "EE",
+        "EE_HD",
+        "EE_HG",
+        "EE_HM",
+        "EE_ST",
+        "EE_UC"
+      ]
+    },
+    {
+      "name": "BOD Item Master",
+      "key": "BOD_ITEM_MASTER",
+      "popup": false,
+      "rule": "코드 하드코딩 전용(메타 없음)",
+      "columns": [
+        "BOD_ID",
+        "BOD_ITEM_VALID",
+        "DAYS_FRI",
+        "DAYS_MON",
+        "DAYS_SAT",
+        "DAYS_SUN",
+        "DAYS_THU",
+        "DAYS_TUE",
+        "DAYS_WED",
+        "DEPT_NAME_KO",
+        "END_CUSTOMER",
+        "FROM_DIVISION_ID",
+        "FROM_SITE",
+        "FROM_SITE_NAME",
+        "FROZEN_YYYYMMDD",
+        "INCOTERMS",
+        "ITEM_ID",
+        "LEAD_TIME",
+        "LOCK",
+        "PRIORITY",
+        "TO_DIVISION_ID",
+        "TO_SITE",
+        "TO_SITE_NAME",
+        "TRANSPORT_MODE"
+      ],
+      "labels": [
+        "BOD_ID",
+        "BOD Item Valid",
+        "Fri",
+        "Mon",
+        "Sat",
+        "Sun",
+        "Thu",
+        "Tue",
+        "Wed",
+        "DEPT_NAME_KO",
+        "END_CUSTOMER",
+        "FROM_DIVISION_ID",
+        "FROM_SITE",
+        "From Site",
+        "FROZEN_YYYYMMDD",
+        "Incoterms",
+        "Model",
+        "L/T(Day)",
+        "LOCK",
+        "Priority",
+        "TO_DIVISION_ID",
+        "TO_SITE",
+        "To Site",
+        "Trans Mode"
+      ],
+      "divisionCols": [
+        "40",
+        "81",
+        "82",
+        "81_HD",
+        "81_HG",
+        "81_HM",
+        "81_ST",
+        "81_UC",
+        "EE",
+        "EE_HD",
+        "EE_HG",
+        "EE_HM",
+        "EE_ST",
+        "EE_UC"
+      ]
+    },
+    {
+      "name": "Cell Biz",
+      "key": "CELL_BIZ",
+      "popup": false,
+      "rule": "META+코드연결",
+      "columns": [
+        "BOD_ID",
+        "DIVISION_ID",
+        "END_CUSTOMER",
+        "FCST_TYPE",
+        "FROM_SITE",
+        "INCOTERMS",
+        "ITEM_ID",
+        "LAST_UPDATED_BY",
+        "MEASURE",
+        "MEASURE_COLOR",
+        "NICK_NAME",
+        "PROJECT_CODE",
+        "SHIP_FROZEN",
+        "TEAM_NAME_KO",
+        "TO_SITE",
+        "TR_MODE"
+      ],
+      "labels": [
+        "BOD ID*",
+        "Division*",
+        "End Customer",
+        "FCST Type*",
+        "From ( Plant )*",
+        "Incoterms*",
+        "Model*",
+        "Requestor",
+        "Measure*",
+        "MEASUR_COLOR",
+        "Nick Name",
+        "Project Code*",
+        "SSP0046",
+        "Team",
+        "To ( Sales-Site )*",
+        "Trans Mode*"
+      ],
+      "divisionCols": [
+        "40",
+        "81",
+        "82",
+        "81_HD",
+        "81_HG",
+        "81_HM",
+        "81_ST",
+        "81_UC",
+        "EE",
+        "EE_HD",
+        "EE_HG",
+        "EE_HM",
+        "EE_ST",
+        "EE_UC"
+      ]
+    },
+    {
+      "name": "ItemPopup",
+      "key": "ITEMPOPUP",
+      "popup": true,
+      "rule": "META+코드연결",
+      "columns": [
+        "CURRENCY",
+        "DEPT_ID",
+        "DEPT_NAME_KO",
+        "DIVISION_ID",
+        "DIVISION_NAME",
+        "END_CUSTOMER",
+        "ITEM_CLASS_NAME",
+        "ITEM_ID",
+        "ITEM_NAME",
+        "ITEM_TYPE",
+        "ITEM_TYPE_NAME",
+        "NICK_NAME",
+        "PROJECT_CODE",
+        "PROJECT_NAME",
+        "SCM_SITE_ID",
+        "SITE_DESCRIPTION"
+      ],
+      "labels": [
+        "Currency",
+        "Team Code",
+        "Team",
+        "Division Code",
+        "Division",
+        "End Customer",
+        "Module Type",
+        "Model Code",
+        "Model",
+        "Type Code",
+        "Type",
+        "Nick Name",
+        "Project Code",
+        "Project",
+        "Sales Site Code",
+        "Sales Site"
+      ],
+      "divisionCols": [
+        "40",
+        "81",
+        "82",
+        "81_HD",
+        "81_HG",
+        "81_HM",
+        "81_ST",
+        "81_UC",
+        "EE",
+        "EE_HD",
+        "EE_HG",
+        "EE_HM",
+        "EE_ST",
+        "EE_UC"
+      ]
+    },
+    {
+      "name": "Pack Biz",
+      "key": "PACK_BIZ",
+      "popup": false,
+      "rule": "META+코드연결",
+      "columns": [
+        "BOD_ID",
+        "DIVISION_ID",
+        "END_CUSTOMER",
+        "FCST_TYPE",
+        "FROM_SITE",
+        "INCOTERMS",
+        "ITEM_ID",
+        "LAST_UPDATED_BY",
+        "MEASURE",
+        "MEASURE_COLOR",
+        "NICK_NAME",
+        "PROJECT_CODE",
+        "SHIP_FROZEN",
+        "TEAM_NAME_KO",
+        "TO_SITE",
+        "TR_MODE"
+      ],
+      "labels": [
+        "BOD ID*",
+        "Division*",
+        "End Customer",
+        "FCST Type*",
+        "From ( Plant )*",
+        "Incoterms*",
+        "Model*",
+        "Requestor",
+        "Measure*",
+        "MEASUR_COLOR",
+        "Nick Name",
+        "Project Code*",
+        "SSP0046",
+        "Team",
+        "To ( Sales-Site )*",
+        "Trans Mode*"
+      ],
+      "divisionCols": [
+        "40",
+        "81",
+        "82",
+        "81_HD",
+        "81_HG",
+        "81_HM",
+        "81_ST",
+        "81_UC",
+        "EE",
+        "EE_HD",
+        "EE_HG",
+        "EE_HM",
+        "EE_ST",
+        "EE_UC"
+      ]
+    },
+    {
+      "name": "ProjectPopup",
+      "key": "PROJECTPOPUP",
+      "popup": true,
+      "rule": "META+코드연결",
+      "columns": [
+        "BIZ_TYPE",
+        "BIZ_TYPE_NAME",
+        "CURRENCY",
+        "DEPT_ID",
+        "DEPT_NAME_KO",
+        "DIVISION_ID",
+        "DIVISION_NAME",
+        "END_CUSTOMER",
+        "PROJECT_CODE",
+        "PROJECT_NAME",
+        "PROJECT_OWNER",
+        "PROJECT_STATUS",
+        "PROJECT_VER_SEQ"
+      ],
+      "labels": [
+        "Biz.Type Code",
+        "Biz.Type",
+        "Currency",
+        "Team Code",
+        "Team",
+        "Division Code",
+        "Division",
+        "End Customer",
+        "Project Code",
+        "Project",
+        "Owner",
+        "Status",
+        "Version Seq"
+      ],
+      "divisionCols": [
+        "40",
+        "81",
+        "82",
+        "81_HD",
+        "81_HG",
+        "81_HM",
+        "81_ST",
+        "81_UC",
+        "EE",
+        "EE_HD",
+        "EE_HG",
+        "EE_HM",
+        "EE_ST",
+        "EE_UC"
+      ]
+    }
+  ],
+  "procs": [
+    {
+      "sp": "",
+      "sheet": "0",
+      "btn": "ACTION",
+      "status": "BIZ_MATCH",
+      "candidate": "PKG_SSP0046.P_",
+      "entries": []
+    },
+    {
+      "sp": "SSP0046_GET_SHIPMENT_REQUEST",
+      "sheet": "0",
+      "btn": "SEARCH",
+      "status": "MATCH",
+      "candidate": "PKG_SSP0046.P_SSP0046_GET_SHIPMENT_REQUEST",
+      "entries": [
+        "button:FindButton",
+        "button:SaveButton"
+      ]
+    },
+    {
+      "sp": "SSP0046_SAVE_SHIPMENT_REQUEST",
+      "sheet": "0",
+      "btn": "SAVE",
+      "status": "MATCH",
+      "candidate": "PKG_SSP0046.P_SSP0046_SAVE_SHIPMENT_REQUEST",
+      "entries": [
+        "button:SaveButton"
+      ]
+    },
+    {
+      "sp": "SSP0046_GET_SPREAD_TITLE",
+      "sheet": "spreadTitle",
+      "btn": "SEARCH",
+      "status": "MATCH",
+      "candidate": "PKG_SSP0046.P_SSP0046_GET_SPREAD_TITLE",
+      "entries": [
+        "event:this.btnMeasure.Click",
+        "event:this.cboDivision.SelectedIndexChanged",
+        "event:this.btnColumn.Click",
+        "event:this.Load",
+        "button:FindButton",
+        "button:SaveButton"
+      ]
+    },
+    {
+      "sp": "SSP0046_GET_BUCKET_TYPE_CODE",
+      "sheet": "0",
+      "btn": "SEARCH",
+      "status": "MATCH",
+      "candidate": "PKG_SSP0046.P_SSP0046_GET_BUCKET_TYPE_CODE",
+      "entries": [
+        "event:this.Load"
+      ]
+    },
+    {
+      "sp": "SSP0046_GET_BIZ_TYPE_BY_DIVISION",
+      "sheet": "Cell Biz",
+      "btn": "BIZ_TYPE_BY_DIVISION",
+      "status": "MATCH",
+      "candidate": "PKG_SSP0046.P_SSP0046_GET_BIZ_TYPE_BY_DIVISION",
+      "entries": [
+        "unreached:(진입점 미연결)"
+      ]
+    },
+    {
+      "sp": "SSP0002_GET_USER_INFO_LIST",
+      "sheet": "0",
+      "btn": "USER_INFO_LIST",
+      "status": "MATCH",
+      "candidate": "PKG_SSP0046.P_SSP0002_GET_USER_INFO_LIST",
+      "entries": [
+        "event:this.cboBucketType.SelectedIndexChanged",
+        "button:EditButton"
+      ]
+    },
+    {
+      "sp": "SSP0046_GET_BODITEM_FOR_PRJROUTE_POPUP",
+      "sheet": "ItemPopup",
+      "btn": "SEARCH",
+      "status": "MATCH",
+      "candidate": "PKG_SSP0046.P_SSP0046_GET_BODITEM_FOR_PRJROUTE_POPUP",
+      "entries": [
+        "event:this.Load",
+        "button:FindButton"
+      ]
+    },
+    {
+      "sp": "SSP0046_GET_ITEM_BY_DIVISION_POPUPEx",
+      "sheet": "ItemPopup",
+      "btn": "SEARCH",
+      "status": "MATCH",
+      "candidate": "PKG_SSP0046.P_SSP0046_GET_ITEM_BY_DIVISION_POPUPEX",
+      "entries": [
+        "event:this.txtItemID.KeyDown",
+        "event:this.btnButtonList.UsrButtonList_Click_Detected",
+        "event:this.Load",
+        "button:FindButton"
+      ]
+    },
+    {
+      "sp": "SSP0046_GET_COMMON_SPREAD_TITLE",
+      "sheet": "spreadTitle",
+      "btn": "SEARCH",
+      "status": "MATCH",
+      "candidate": "PKG_SSP0046.P_SSP0046_GET_COMMON_SPREAD_TITLE",
+      "entries": [
+        "event:this.txtItemID.KeyDown",
+        "event:this.btnButtonList.UsrButtonList_Click_Detected",
+        "event:this.Load",
+        "button:FindButton"
+      ]
+    },
+    {
+      "sp": "SSP0046_GET_DIVISION",
+      "sheet": "0",
+      "btn": "DIVISION",
+      "status": "MATCH",
+      "candidate": "PKG_SSP0046.P_SSP0046_GET_DIVISION",
+      "entries": [
+        "unreached:(진입점 미연결)"
+      ]
+    },
+    {
+      "sp": "SSP0046_GET_SITE_BY_DIVISION",
+      "sheet": "0",
+      "btn": "SITE_BY_DIVISION",
+      "status": "MATCH",
+      "candidate": "PKG_SSP0046.P_SSP0046_GET_SITE_BY_DIVISION",
+      "entries": [
+        "event:this.clbDivision.SelectedIndexChanged"
+      ]
+    },
+    {
+      "sp": "SSP0046_GET_TEAM_BY_DIVISION",
+      "sheet": "0",
+      "btn": "TEAM_BY_DIVISION",
+      "status": "MATCH",
+      "candidate": "PKG_SSP0046.P_SSP0046_GET_TEAM_BY_DIVISION",
+      "entries": [
+        "unreached:(진입점 미연결)"
+      ]
+    },
+    {
+      "sp": "SSP0046_GET_CUSTOMER_BY_DIVISION",
+      "sheet": "0",
+      "btn": "CUSTOMER_BY_DIVISION",
+      "status": "MATCH",
+      "candidate": "PKG_SSP0046.P_SSP0046_GET_CUSTOMER_BY_DIVISION",
+      "entries": [
+        "unreached:(진입점 미연결)"
+      ]
+    },
+    {
+      "sp": "SSP0046_GET_PROJECT_BY_DIVISION_POPUPEX",
+      "sheet": "ItemPopup",
+      "btn": "SEARCH",
+      "status": "MATCH",
+      "candidate": "PKG_SSP0046.P_SSP0046_GET_PROJECT_BY_DIVISION_POPUPEX",
+      "entries": [
+        "event:this.txtProject.KeyDown",
+        "event:this.btnButtonList.UsrButtonList_Click_Detected",
+        "event:this.Load",
+        "button:FindButton"
+      ]
+    },
+    {
+      "sp": "SSP0046_GET_COMMON_SPREAD_TITLE_EX",
+      "sheet": "spreadTitle",
+      "btn": "SEARCH",
+      "status": "MATCH",
+      "candidate": "PKG_SSP0046.P_SSP0046_GET_COMMON_SPREAD_TITLE_EX",
+      "entries": [
+        "event:this.txtProject.KeyDown",
+        "event:this.btnButtonList.UsrButtonList_Click_Detected",
+        "event:this.Load",
+        "button:FindButton"
+      ]
+    },
+    {
+      "sp": "",
+      "sheet": "0",
+      "btn": "ACTION",
+      "status": "NOT_IN_FOXQUERY",
+      "candidate": "PKG_SSP0046.P_",
+      "entries": [
+        "unreached:(진입점 미연결)"
+      ]
+    },
+    {
+      "sp": "SSP0046_GET_TITLESET_POPUP",
+      "sheet": "ItemPopup",
+      "btn": "TITLESET_POPUP",
+      "status": "MATCH",
+      "candidate": "PKG_SSP0046.P_SSP0046_GET_TITLESET_POPUP",
+      "entries": [
+        "ctor:.ctor"
+      ]
+    },
+    {
+      "sp": "SSP0046_SET_TITLESET_POPUP",
+      "sheet": "0",
+      "btn": "SAVE",
+      "status": "MATCH",
+      "candidate": "PKG_SSP0046.P_SSP0046_SET_TITLESET_POPUP",
+      "entries": [
+        "event:this.usrButtonList1.UsrButtonList_Click_Detected"
+      ]
+    }
+  ],
+  "hasSave": true,
+  "hasSpreadTitle": true,
+  "handlers": [
+    {
+      "name": "handleMeasure",
+      "target": "this.btnMeasure",
+      "event": "Click",
+      "slot": "handler",
+      "calls": [
+        "SSP.SSP0046_GET_SPREAD_TITLE"
+      ]
+    },
+    {
+      "name": "handleDivision",
+      "target": "this.cboDivision",
+      "event": "SelectedIndexChanged",
+      "slot": "handler",
+      "calls": [
+        "SSP.SSP0046_GET_SPREAD_TITLE"
+      ]
+    },
+    {
+      "name": "handleSum",
+      "target": "this.chkSum",
+      "event": "CheckedChanged",
+      "slot": "handler",
+      "calls": []
+    },
+    {
+      "name": "handleColumn",
+      "target": "this.btnColumn",
+      "event": "Click",
+      "slot": "handler",
+      "calls": [
+        "SSP.SSP0046_GET_SPREAD_TITLE"
+      ]
+    },
+    {
+      "name": "handleProject",
+      "target": "this.btnProject",
+      "event": "Click",
+      "slot": "handler",
+      "calls": []
+    },
+    {
+      "name": "handleItemId",
+      "target": "this.btnItemId",
+      "event": "Click",
+      "slot": "handler",
+      "calls": []
+    },
+    {
+      "name": "handleBucketType",
+      "target": "this.cboBucketType",
+      "event": "SelectedIndexChanged",
+      "slot": "handler",
+      "calls": [
+        "SSP.SSP0002_GET_USER_INFO_LIST"
+      ]
+    },
+    {
+      "name": "handleCustomer",
+      "target": "this.clbCustomer",
+      "event": "SelectedIndexChanged",
+      "slot": "handler",
+      "calls": []
+    },
+    {
+      "name": "handleTeam",
+      "target": "this.clbTeam",
+      "event": "SelectedIndexChanged",
+      "slot": "handler",
+      "calls": []
+    },
+    {
+      "name": "handleMain",
+      "target": "this.spdMain",
+      "event": "CellDoubleClick",
+      "slot": "grid-event",
+      "calls": []
+    },
+    {
+      "name": "handleMainComboSelChange",
+      "target": "this.spdMain",
+      "event": "ComboSelChange",
+      "slot": "grid-event",
+      "calls": [
+        "biz:CommonData.CommonDataList [code=MktFcstEditMeasure]"
+      ]
+    },
+    {
+      "name": "handleMainTopChange",
+      "target": "this.spdMain",
+      "event": "TopChange",
+      "slot": "grid-event",
+      "calls": []
+    },
+    {
+      "name": "handleMainKeyUp",
+      "target": "this.spdMain",
+      "event": "KeyUp",
+      "slot": "grid-event",
+      "calls": []
+    },
+    {
+      "name": "handleForm",
+      "target": "this",
+      "event": "Load",
+      "slot": "lifecycle",
+      "calls": [
+        "SSP.SSP0046_GET_SPREAD_TITLE",
+        "biz:CommonData.CommonDataList [code=MyDivision]",
+        "biz:CommonData.CommonDataList [code=Measure]",
+        "SSP.SSP0046_GET_BUCKET_TYPE_CODE",
+        "SSP.SSP0046_GET_BODITEM_FOR_PRJROUTE_POPUP",
+        "SSP.SSP0046_GET_ITEM_BY_DIVISION_POPUPEx",
+        "SSP.SSP0046_GET_COMMON_SPREAD_TITLE",
+        "biz:CommonData.CommonDataList [code=EndCustomerByDivision40]",
+        "SSP.SSP0046_GET_PROJECT_BY_DIVISION_POPUPEX",
+        "SSP.SSP0046_GET_COMMON_SPREAD_TITLE_EX"
+      ]
+    },
+    {
+      "name": "handleMain",
+      "target": "dsdmPack",
+      "event": "Changed",
+      "slot": "handler",
+      "calls": [
+        "biz:CommonData.CommonDataList [code=DefaultBucketDay]"
+      ]
+    },
+    {
+      "name": "handleMain",
+      "target": "dsdmCell",
+      "event": "Changed",
+      "slot": "handler",
+      "calls": [
+        "biz:CommonData.CommonDataList [code=DefaultBucketDay]"
+      ]
+    }
+  ],
+  "tcs": [],
+  "divisionCols": [
+    "40",
+    "81",
+    "82",
+    "81_HD",
+    "81_HG",
+    "81_HM",
+    "81_ST",
+    "81_UC",
+    "EE",
+    "EE_HD",
+    "EE_HG",
+    "EE_HM",
+    "EE_ST",
+    "EE_UC"
+  ]
+}

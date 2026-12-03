@@ -23,7 +23,9 @@ import os
 import re
 import sys
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root, load_harness as _vc_harness; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')); _vc_harness = lambda: json.load(open(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8-sig'))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
 sys.path.insert(0, os.path.dirname(__file__))
 from dbconn import connect  # noqa: E402
@@ -273,7 +275,7 @@ def _src_lines(asis_id, base):
     if key not in _SRC_CACHE:
         txt = None
         try:
-            root = json.load(open(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8')).get('asisSrcRoot') or os.path.join(ROOT, 'GSCM')
+            root = _vc_harness().get('asisSrcRoot') or os.path.join(ROOT, 'GSCM')
             for f in read_csv(os.path.join(ROOT, 'Doc', 'asisfacts', 'screens', asis_id, 'files.csv')):
                 if os.path.basename(f.get('file', '')) == base:
                     txt = open(os.path.join(root, f['file']), encoding='utf-8', errors='replace').read().splitlines(); break

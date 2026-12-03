@@ -38,7 +38,7 @@ const noResume = (k, v) => (k === 'resumable' || k === 'resume' ? undefined : v)
 function save(job) { try { fs.mkdirSync(jobDir(job.id), { recursive: true }); fs.writeFileSync(path.join(jobDir(job.id), 'job.json'), JSON.stringify(job, noResume, 2), 'utf8'); } catch (ex) { errlog.note('job-runner', 'save', ex); } emit(job.id, 'job', job); }
 const normId = s => String(s || '').trim().toUpperCase();
 /** 2026-11-30 사용자: VMW 화면 목록에서 쓰지 않는 메뉴를 빼고 잘못된 ID 를 바꿈. tools/Harness/rules/vmw_screen_rules.csv(id, rule exclude|alias, to, reason) → Map(id → { rule, to, reason }) */
-function screenRules() { const m = new Map(); try { const L = fs.readFileSync(path.join(P().root, 'tools', 'Harness', 'rules', 'vmw_screen_rules.csv'), 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/).slice(1); for (const x of L) { const c = x.split(','); if (c[0] && /^(exclude|alias)$/.test(c[1] || '')) m.set(normId(c[0]), { rule: c[1], to: normId(c[2]), reason: (c.slice(3, -2).join(',') || '').replace(/^"|"$/g, '') }); } } catch { /* 목록 없음 = 규칙 없음 */ } return m; }
+function screenRules() { const m = new Map(); try { const L = fs.readFileSync(path.join(path.dirname(require('./vibe-ctx').harnessFileOf(P())), 'rules', 'vmw_screen_rules.csv'), 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/).slice(1); for (const x of L) { const c = x.split(','); if (c[0] && /^(exclude|alias)$/.test(c[1] || '')) m.set(normId(c[0]), { rule: c[1], to: normId(c[2]), reason: (c.slice(3, -2).join(',') || '').replace(/^"|"$/g, '') }); } } catch { /* 목록 없음 = 규칙 없음 */ } return m; }
 /** 끝나지 않았거나 실패한 화면 중 쓰지 않는 메뉴 = 건너뜀. 반환 = 바꾼 수 */
 //   2026-12-01 R307(개선안 20261130154218_SELF_2): 뺀 화면 = s.out(전체 건수에서 뺌) · h 를 주면(실행 중 loop) 실행 중 화면도 중지 요청 · 실행할 화면이 alias 면 새 ID 를 대기로 추가
 function outText(r) { return r.rule === 'alias' ? `대상 아님. ${r.to} 로 바뀜: ${r.reason}` : `대상 아님: ${r.reason}`; }
@@ -84,7 +84,7 @@ function menuIds() {
   for (const x of L.slice(1)) { const v = normId(cells(x)[k]); if (v) out.add(v); }
   return out;
 }
-function rulesMtime() { try { return fs.statSync(path.join(P().root, 'tools', 'Harness', 'rules', 'vmw_screen_rules.csv')).mtimeMs; } catch { return 0; /* 목록 없음 */ } }
+function rulesMtime() { try { return fs.statSync(path.join(path.dirname(require('./vibe-ctx').harnessFileOf(P())), 'rules', 'vmw_screen_rules.csv')).mtimeMs; } catch { return 0; /* 목록 없음 */ } }
 /** 실행 중 규칙 파일이 바뀌었을 때만 적용. 뺀 화면이 있으면 저장하고 job.scope(새 total) 사건을 남김 */
 function checkRules(h) {
   const mt = rulesMtime(); if (mt === h.rulesMt) return 0; h.rulesMt = mt; const job = h.job;
@@ -268,7 +268,7 @@ async function runOne(h, s) {
 const JDEF = { jobMaxPar: 3, // 2026-11-20 11:18 사용자 지시(R159): 동시 최대 기본값 5 → 3, PC 부하 입장 조건과 함께 적용
    jobMaxClaude: 2, jobPollMs: 5000, jobBusyPollMs: 15000 };
 function loadCfg() {
-  const p = P(); const e2e = readJson(path.join(p.root, 'tools', 'E2E', 'e2e.config.json'), {}); const h = readJson(path.join(p.root, 'tools', 'Harness', 'harness.json'), {}); const o = (h && h.orch) || {};
+  const p = P(); const e2e = readJson(path.join(p.root, 'tools', 'E2E', 'e2e.config.json'), {}); const h = readJson(require('./vibe-ctx').harnessFileOf(p), {}); const o = (h && h.orch) || {};
   return Object.assign({}, JDEF, { cpuMax: Number(o.jobLoadCpuMax != null ? o.jobLoadCpuMax : (e2e.verifyLoadCpuMax != null ? e2e.verifyLoadCpuMax : 80)), memMin: Number(o.jobLoadMemFreeMinMB != null ? o.jobLoadMemFreeMinMB : (e2e.verifyLoadMemFreeMinMB != null ? e2e.verifyLoadMemFreeMinMB : 3072)), rampSec: Number(o.jobRampSec != null ? o.jobRampSec : (e2e.verifyAdmitRampSec != null ? e2e.verifyAdmitRampSec : 120)) },
     o.jobMaxPar != null ? { jobMaxPar: Number(o.jobMaxPar) } : {}, o.jobMaxClaude != null ? { jobMaxClaude: Number(o.jobMaxClaude) } : {}, o.jobPollMs != null ? { jobPollMs: Number(o.jobPollMs) } : {}, o.jobBusyPollMs != null ? { jobBusyPollMs: Number(o.jobBusyPollMs) } : {});
 }

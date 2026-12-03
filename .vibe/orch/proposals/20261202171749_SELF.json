@@ -1,0 +1,154 @@
+{
+  "id": "20261202171749_SELF",
+  "at": "2026-12-02T17:17:49+09:00",
+  "ms": 1796199469206,
+  "source": "self",
+  "status": "applied",
+  "sig": "n. 전환 모듈 vm project switch.js 신규 실행 중 막기 감시 멈춤과 시작 실패 때 되돌림",
+  "title": "6. 전환 모듈 vm-project-switch.js 신규: 실행 중 막기, 감시 멈춤과 시작, 실패 때 되돌림",
+  "evidence": "플랜 5.1절 453줄 순서(막음 → 감시 멈춤 → 맥락 교체 → 창 3종 다시 그림 → 감시 시작). 실행 판정 원천: workbench liveChains(extension.js:816), job-runner.running()(job-runner.js:450), orch-batch.state() 단계(orch-batch.js:29, .vibe/orch/batch.json), orch-agent.status()(orch-agent.js:572 내보냄, 고치지 않음). 감시 init 이 고른 프로젝트 p 를 고정으로 받는 모듈: server-service.init(p,ctx)(extension.js:778), orch-state.init(p)(orch-state.js:181), orch-watch.init(p)(orch-watch.js:666), orch-errlog.init(vibeDir)(extension.js:756), orch-events(orch-state.js:184), proc-registry.init(vibeDir)(extension.js:681). started 가드가 있어 dispose 없이 다시 init 하면 무시됨(orch-state.js:182, orch-watch.js:667, orch-agent.js:555)",
+  "targets": [
+    "tools/VibeManager/vm-project-switch.js (신규)",
+    "tools/VibeManager/test/t_project_switch.js (신규)"
+  ],
+  "before_after": "없음 → busyReasons(): 실행 중 체인 n개, VMW 작업 n개, BATCH JOB 단계(intake·scope·plan·run), VMO 반영 중 안, 하나라도 있으면 전환 거절과 사유 목록. switchTo(id): deactivate 와 같은 순서로 감시 dispose(서버 프로세스는 남기고 proc-registry killAll 은 부르지 않음) → process.env.VIBE_PROJECT·창 선택 저장 → paths 기억값 비움 → init 다시(extension.js:776~820 순서) → 창 3종에 'project' 메시지. 중간 실패면 원래 프로젝트로 다시 init 하고 오류 기록(orch-errlog)",
+  "verify": "node test/t_project_switch.js ALL PASS(가짜 모듈로 호출 순서, 실행 중 체인·작업·BATCH JOB 각각 거절, init 실패 때 원래 프로젝트 복귀, 같은 리스너 중복 0)",
+  "rollback": "신규 2파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T18:59:39+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T18:59:46+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 65개 파일 실패 11, 시험 164/164개 파일 통과(PASS 3888, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 18:59:28), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261202_self1859"
+    },
+    {
+      "at": "2026-12-02T18:59:51+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02 19:04:01",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 3건 등록(BATCH JOB 마무리 뒤 일괄): 20261202190357_SELF, 20261202190358_SELF, 20261202190400_SELF"
+    },
+    {
+      "at": "2026-12-02T19:05:55+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 66개 파일 실패 11, 시험 165/165개 파일 통과(PASS 3913, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-project-switch.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-02T19:05:55+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤: 반영 전 test/t_project_switch.js 없음(18:59:59 ls 'No such file'), 실행 불가 → 반영 뒤 2026-12-02 19:03:15 node --check 2파일 SYNTAX_OK, node test/t_project_switch.js 'ALL PASS 25/25' · 변경 2개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/test/t_project_switch.js, tools/VibeManager/vm-project-switch.js",
+      "log": ".vibe\\logs\\2026-12-02T18-59-52_20261202171749SELF_claude_orch.log",
+      "sec": 240,
+      "costUsd": 1.6485922,
+      "files": [
+        "tools/VibeManager/test/t_project_switch.js",
+        "tools/VibeManager/vm-project-switch.js"
+      ]
+    },
+    {
+      "at": "2026-12-02T19:28:24+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-02T19:27:32+09:00"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738x",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796205577635,
+  "autoFp": "9725788e0b",
+  "applyStartMs": 1796205591593,
+  "verifyJudge": {
+    "at": "2026-12-02T19:04:01+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 66개 파일 실패 11, 시험 165/165개 파일 통과(PASS 3913, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self1859",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-project-switch.js"
+  ],
+  "appliedMs": 1796205955475,
+  "synced": [
+    "vm-project-switch.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node test/t_project_switch.js (2026-12-02 19:03:15) → ALL PASS 25/25. 호출 순서 13/13 일치, 실행 중 체인·VMW 작업·BATCH JOB intake/scope/plan/run 각각 거절, init 실패 때 restored=true·VIBE_PROJECT 원래 값·마지막 init 원래 루트·orch-errlog 1건, 전환 3번 뒤 리스너 4개 = 처음 4개. 레드 확인: 리스너 추적을 끄면 'FAIL C7 전환 3번 뒤 리스너 10개 = 처음 4개'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-project-switch.js",
+      "tools/VibeManager/test/t_project_switch.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤: 반영 전 test/t_project_switch.js 없음(18:59:59 ls 'No such file'), 실행 불가 → 반영 뒤 2026-12-02 19:03:15 node --check 2파일 SYNTAX_OK, node test/t_project_switch.js 'ALL PASS 25/25'",
+    "note": "busyReasons 사유 5종(실행 중 체인, VMW 작업, BATCH JOB intake·scope·plan·run, VMO 반영 중 안 status applying, VMO 에이전트 처리 중) + 상태 읽기 실패도 거절. 다시 시작 대상은 p 를 init 때 고정으로 받는 모듈(proc-registry, orch-errlog, orch-events, server-service, orch-state, orch-watch)만. orch-agent, orch-mem, job-runner 는 paths 를 부를 때마다 읽고, dispose 하면 사건 구독이 끊겨 다시 시작하지 않음. abortRunningChains 는 막음 단계에서 체인 0개라 부르지 않음. extension.js 연결은 이번 대상 밖.",
+    "followups": [
+      {
+        "title": "server-service 다시 init 때 루트와 상태 표시줄 항목 처리",
+        "evidence": "server-service.js:362 'if (p && p.root && !root)' 이고 dispose(380~386)는 root 를 비우지 않음. 그래서 전환 뒤 init 이 옛 루트를 유지함. init 365~369 는 매번 상태 표시줄 항목을 새로 만들고, dispose 는 bars 를 정리하지 않음",
+        "targets": [
+          "tools/VibeManager/server-service.js"
+        ],
+        "before_after": "dispose 에서 root, vibeDir 를 비우고 bars[port].dispose() 뒤 bars 를 비움 → 다시 init 하면 새 루트로 시작하고 상태 표시줄 항목 2개 유지",
+        "verify": "가짜 vscode 로 init(A) → dispose → init(B) 뒤 내부 루트 B, createStatusBarItem 호출 누적 4회·살아 있는 항목 2개",
+        "rollback": "server-service.js 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "extension.js 에 전환 모듈 연결",
+        "evidence": "extension.js:778~781 이 감시 모듈을 직접 init 함. 이때 등록된 리스너는 vm-project-switch 해제 목록에 없음. pathsMemo(extension.js:69)를 비울 함수가 밖으로 나와 있지 않음",
+        "targets": [
+          "tools/VibeManager/extension.js"
+        ],
+        "before_after": "activate 에서 require('./vm-project-switch').init({ paths, resetPaths: () => { pathsMemo = null; }, ctx: context, wbApi, log }) 뒤 778~781 의 init 4줄을 sw.startWatch(p) 로 바꾸고, 프로젝트 선택 명령에서 sw.switchTo(id) 호출",
+        "verify": "node test/t_project_switch.js ALL PASS + run_all.js 전 파일 통과 + 창 다시 로드 뒤 전환 1회와 서버 상태 표시",
+        "rollback": "extension.js 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "BATCH JOB confirm 단계도 전환 거절에 넣을지 결정",
+        "evidence": "orch-batch.js:208,234 phase 'confirm' 은 계획 확정 대기 단계. 개선안 before_after 의 거절 단계는 intake·scope·plan·run 이라 confirm 은 허용됨",
+        "targets": [
+          "tools/VibeManager/vm-project-switch.js",
+          "tools/VibeManager/test/t_project_switch.js"
+        ],
+        "before_after": "BATCH_BUSY = ['intake','scope','plan','run'] → ['intake','scope','plan','confirm','run'], 시험 C4 에 confirm 추가",
+        "verify": "node test/t_project_switch.js ALL PASS",
+        "rollback": "BATCH_BUSY 원래 값",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202171749_SELF",
+  "effectiveMs": 1796207252351,
+  "effectiveAt": "2026-12-02T19:27:32+09:00"
+}

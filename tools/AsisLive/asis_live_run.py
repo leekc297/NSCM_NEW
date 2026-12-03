@@ -10,7 +10,9 @@ AS-IS 소스는 수정하지 않는다. 비밀번호는 읽지도 입력하지�
 """
 import argparse, datetime as dt, glob, json, os, re, shutil, socket, subprocess, sys, time
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Harness"))  # 2026-12-03 VMO 20261202234727_SELF_2: 프로젝트 루트 = tools/Harness/vibe_ctx.py(NSCM = 종전 tools/AsisLive/../.. 값)
+import vibe_ctx  # noqa: E402
+ROOT = vibe_ctx.project_root()
 GSCM = os.path.join(ROOT, "GSCM")
 LAUNCH_DIR = os.path.join(GSCM, "02.Launcher", "GSCM.Launcher", "bin", "Debug")
 WSL_COPY = os.path.join(GSCM, "_asis_local", "04.WSL")
@@ -275,7 +277,7 @@ MIN_MENU = 50  # 정상 실측 계정 메뉴 = 273개(2026-11-20 jaeuk.shin), Gu
 def live_user():
     """실측 로그인 계정 = tools/Harness/harness.json asisLiveUser(없으면 jaeuk.shin: 2026-11-20 실측 정상 계정, 메뉴 273개)"""
     try:
-        h = json.load(open(os.path.join(ROOT, "tools", "Harness", "harness.json"), encoding="utf-8-sig"))
+        h = json.load(open(vibe_ctx.harness_file(), encoding="utf-8-sig"))
         return str(h.get("asisLiveUser") or "jaeuk.shin").strip()
     except Exception:
         return "jaeuk.shin"

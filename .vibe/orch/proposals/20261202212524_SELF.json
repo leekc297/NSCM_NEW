@@ -1,0 +1,27 @@
+{
+  "id": "20261202212524_SELF",
+  "at": "2026-12-02T21:25:24+09:00",
+  "ms": 1796214324481,
+  "source": "self",
+  "status": "pending",
+  "sig": "행 묶음 파일 틀 파일 모양을 형식 문서에 적기",
+  "title": "행 묶음 파일, 틀 파일 모양을 형식 문서에 적기",
+  "evidence": "inherit_format.md 2.2절은 행 묶음 칸(key, ord, text)만 있고 파일 형식과 틀 저장 모양이 없음. vibe-merge.js 가 JSON 배열 또는 {rows}, 틀 {parts} 또는 {head,sep,tail} 로 정함",
+  "targets": [
+    "Doc/vm_multi_project/p3/inherit_format.md"
+  ],
+  "before_after": "형식 미정 → 2.2절에 두 모양 1줄씩 추가",
+  "verify": "doc_style.py 위반 0",
+  "rollback": "줄 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202204453_SELF",
+  "kind": "fix",
+  "waitNote": ""
+}

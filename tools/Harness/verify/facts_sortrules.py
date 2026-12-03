@@ -18,7 +18,9 @@ import csv, os, re, sys, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from facts_combosrc import strip_comments as cs_strip_comments  # C# 주석 제거(2026-11-17)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from asis_live import dead_methods, dead_sps, sp_base  # noqa: E402
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 DOC = os.path.join(ROOT, 'Doc')
 SCR = os.path.join(DOC, 'asisfacts', 'screens')
 MOD = os.path.join(DOC, 'asisfacts', 'db', 'modules')

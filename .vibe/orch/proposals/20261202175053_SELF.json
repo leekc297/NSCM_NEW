@@ -1,0 +1,31 @@
+{
+  "id": "20261202175053_SELF",
+  "at": "2026-12-02T17:50:53+09:00",
+  "ms": 1796201453438,
+  "source": "self",
+  "status": "pending",
+  "sig": "sn ln|noblgigodo",
+  "title": "VM 고정 문구 문장 규칙 위반 정리 4건(orch-jarvis.js)",
+  "evidence": "S11 점검 2026-12-02T17:50:25+09:00 · 기준선 .vibe/orch/selfcheck/style_base.json · 보고 .vibe/orch/selfcheck/doc_style/<파일>.style.csv · orch-jarvis.js: L129 수식어, L130 수식어, L130 수식어, L326 수식어",
+  "targets": [
+    "tools/VibeManager/orch-jarvis.js",
+    "tools/VibeManager/test/t_orch_jarvis.js"
+  ],
+  "before_after": "문장 규칙 위반 orch-jarvis.js 4건 → 0건. 보고 csv 의 '고치는 법' 대로 문구만 고침. 줄 머리 상태 표지, 메뉴 이름 인용, 사용자 인용 원문, 코드 식별자는 고치지 않음",
+  "verify": "python tools/Docs/doc_style.py tools/VibeManager/orch-jarvis.js --quiet 문장 위반 4 → 0, exit 0",
+  "rollback": "개선안 탭 되돌리기",
+  "impact": "fix",
+  "level": "L1",
+  "levelWhy": "S11 기준선보다 늘어난 문장 위반 4건. 문구 수정만",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "S11",
+  "selfKey": "S11|L1",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_jarvis.js"
+  ],
+  "waitNote": "준비 확인: 다른 작업이 같은 파일을 고치는 중: tools/VibeManager/orch-jarvis.js(0af975be)"
+}

@@ -25,7 +25,9 @@ import os
 import re
 import sys
 
-PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'harness.json'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import harness_file as _vc_hfile; PATH = _vc_hfile()  # harness.json = vibe_ctx harness_file()(개선안 20261202234725_SELF)
+except Exception: PATH = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'harness.json'))
 KEYS = {'ASIS': ('asisLiveView', 'capture', 'AS-IS 실측'), 'TOBE': ('e2eView', 'hidden', 'TO-BE 실측')}   # 2026-11-28 VMO 20261128162905_SELF(R270 가장 가벼운 방식 기본): ASIS 키 없을 때 표시 기본 = capture
 NAMES = {'hidden': '창 없이 실행', 'window': '창 띄우기', 'record': '녹화', 'capture': '창 없이 실행 + 캡처'}
 WORDS = {'hidden': 'hidden', '창없이': 'hidden', '창 없이 실행': 'hidden', 'window': 'window', '창띄우기': 'window', '창 띄우기': 'window', 'record': 'record', '녹화': 'record', 'capture': 'capture', '캡처': 'capture', '캡쳐': 'capture'}

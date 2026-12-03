@@ -1,0 +1,28 @@
+{
+  "id": "20261202211424_SELF",
+  "at": "2026-12-02T21:14:24+09:00",
+  "ms": 1796213664043,
+  "source": "self",
+  "status": "pending",
+  "sig": "문서 base tpl 행의 다른 db 객체 이름 분류 확인",
+  "title": "문서 BASE-TPL 행의 다른 DB 객체 이름 분류 확인",
+  "evidence": "Doc/_rules_v2/hooks/sp-cursor-name-response-key.md 105줄 SCM_COM_SQL_LOG, screen-entry-asis-baseline.md SCM_MST_FOO, tobe_rule_registry.csv DD-093 등 SCM_MST_SITE_ITEM. NSCM 값 원장과 분류표 어느 쪽도 NSCM 값으로 세지 않음",
+  "targets": [
+    "Doc/vm_multi_project/p3/placeholders.csv",
+    "Doc/vm_multi_project/p3/nscm_values.json"
+  ],
+  "before_after": "DB 객체 이름 변수 3개 → 사용자가 NSCM 값으로 확정한 테이블 이름만 추가",
+  "verify": "추가한 테이블 이름마다 변수 1개, 값이 없는 변수 0",
+  "rollback": "추가한 행과 키 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202204451_SELF",
+  "kind": "fix",
+  "waitNote": ""
+}

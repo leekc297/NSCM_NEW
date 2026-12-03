@@ -11,6 +11,8 @@ chk('applied = done', st('A') === 'done'); chk('superseded → superseded → ap
 chk('superseded → pending = open', st('S3') === 'open' && ps.lastOf(all.S3, by) === all.P); chk('userHold = hold', st('H') === 'hold');
 chk('repair.stop(마지막 실패와 같은 시각, 진단 줄은 실패로 안 봄) = hold', st('R1') === 'hold'); chk('repair.stop 뒤 다시 실패 = open', st('R2') === 'open');
 chk('repair.retry = open, 실패 뒤 재진단 있음', st('R3') === 'open' && ps.repairAfterFail(all.R3) > 0 && !ps.repairAfterFail(all.R2));
+{ const W1 = { id: 'W1', status: 'apply-failed', ms: Date.parse(T1), history: [{ at: T2, what: '병렬 반영에서 합격하지 못함: 반영 안 됨: x · AI 편집만 되돌림(대상 파일 1개) · 원인 진단으로 넘김(반영 실패로 세지 않음)' }], repair: { at: T1, decision: 'retry' } }; // 개선안 20261201180703_SELF
+  chk('병렬 실패 줄 = lastFailMs 에 잡힘, 그 앞 재진단은 실패 뒤 재진단 아님', ps.lastFailMs(W1) === Date.parse(T2) && !ps.repairAfterFail(W1), ps.lastFailMs(W1)); }
 chk('되풀이 참조 C1 → C2 → C1 = 멈춤, open', st('C1') === 'open' && ps.lastOf(all.C1, by) === all.C1);
 chk('가리키는 안 없음 = null(keepLast 면 그 앞의 안), open', ps.lastOf(all.G, by) === null && ps.lastOf(all.G, by, true) === all.G && st('G') === 'open');
 chk('없는 안 = open, null', ps.stateOf(null, by) === 'open' && ps.lastOf(undefined, by) === null);

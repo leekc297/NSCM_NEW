@@ -1,0 +1,56 @@
+PASS P1 단계 증가 = e2e_shard 만(+2500초), eg 320/300 은 아님
+PASS P2 팝업 호출 #2, #3 결과 0행(빈 호출 #1 제외)
+PASS P3 작업자 5/10 유지 9회
+PASS P4 같은 시험 25개 소요비 2.0
+PASS P4 구간별 합 줄(25개, 로그인 100 → 200초(+100), 로그인 응답 25 → 50초(+25))
+PASS P4 부하 기록 없음 = DB 정지 줄 없음, 시험 8개 그대로
+PASS P4 DB 정지 표본 2개 최대 5세션(구간 밖, 빈 칸, 0 제외), key 와 count 종전과 같음
+PASS P4 DB 정지 0 = 줄 없음
+PASS P4 옛 부하 기록(DB 칸 없음) = 줄 없음
+PASS P3 읽기 행만 집계(여유 메모리 2000, 3000, 5000), key 와 count 종전과 같음
+PASS P3 작업자 1개당 MB 1600(node 550, 브라우저 1050)
+PASS P3 새 열 없는 옛 파일 = 4종 밖 줄 없음
+PASS P3 읽기 행 없음 = 전체 구간 값에 표시, 작업자 1개당 줄 없음
+PASS P3 읽기 앞 행 없음 = 작업자 1개당 줄 없음
+PASS P3 other_top 을 숫자로 읽지 않고 4종 밖 줄에 씀, 빈 칸 행 제외, 8줄 안
+PASS P3 새 열 값이 비어 있으면 4종 밖 줄 없음
+PASS 구간 기록 없는 옛 시험 = 구간 줄 없음
+PASS P5 시작 → prereq 196초
+PASS P6 차례 읽기 시험 2개 400초(쓰기 t0 제외)
+PASS P7 rc=3 live.py 70초
+PASS 자정 넘는 실행 간격 계산
+PASS 60일 전 실행 = ignored, 부분 실행 화면 = 묶음 없음
+PASS P1 기준에서 rc 2 앞 실행 5회 제외 = 중앙값 275초, 증가 594초
+PASS P1 이번 rc 0, 앞 rc 0 없음 = 묶음 없음, ignored 1
+PASS P1 이번 rc 2 = 종전 기준(앞 실행 그대로)
+PASS P1 5초 미만 앞 실행 제외
+PASS 잠금 대기 합 = 이 화면, 도구 시간대 행만(150.5초)
+PASS P1 호출 소요 기록 없음 = 줄 없음
+PASS P1 다른 실행 행만 있음 = 줄 없음
+PASS P1 오래 걸린 호출 5개 1줄(samples 끝, 다른 실행 행 제외), key 와 count 같음
+PASS P5 events 파일 없음 = 종전과 같음(1037초)
+PASS P5 대기와 겹친 간격 = 묶음 없음, ignored 1031초
+PASS P5 일부만 겹침 = 남은 537초, key 같음, what 과 samples 에 제외 초
+PASS P5 간격 밖 대기 초는 빼지 않음(slot, 837초)
+PASS P5 겹친 대기 2개는 1번만 뺌(437초)
+PASS P5 남은 78초 = 묶음 있음
+PASS P5 다른 화면 대기 = 빼지 않음
+PASS P5 wait.end 없음 = 빼지 않음
+PASS P5 wait.start 없음 = 빼지 않음
+PASS P5 다른 pid 의 끝 = 빼지 않음
+PASS P5 사라진 대기 = 빼지 않음
+PASS P5 kind lock = 빼지 않음
+PASS P5 순환 파일의 대기도 뺌(지금 파일 비어 있음, ignored 1031초)
+PASS P5 앞 순환 파일 wait.start + 지금 파일 wait.end = 짝(파일 3개 시각 순)
+PASS P5 수정 시각 10일보다 앞 순환 파일 = 읽지 않음
+PASS P5 이름이 <시각> 형식 아닌 파일(_events_bak.jsonl) = 읽지 않음
+PASS event_files: 순환 파일 이름 순 + 지금 파일 끝
+PASS P8 waitWhy rows, noResp 합 316초(empty, knownEmpty 제외) = 묶음, 빠짐 5건, cond_plan 없음, 시험별 줄
+PASS P8 조회 20회 = 앞 중앙값 10회 2배 = 묶음(cond_plan 있음), 19회 = 없음, 앞 기록 없음 + 299초 = 없음
+PASS P8 condPlan 기록 사용: 기록 있음 + 파일 없음 = 있음, 기록 없음 + 파일 있음 = 없음, 섞이면 시험 2개 중 1개 있음(칸 없는 기록 제외)
+PASS 결과 누락(P2)이 맨 앞
+PASS 팝업 보고서가 있으면 P2 아님(ignored)
+PASS 지문: 기록 같으면 같음
+PASS 지문: 기록 바뀌면 다름 · 빨라진 실행은 P1 없음
+PASS 깨진 기록이 있어도 끝남
+ALL PASS

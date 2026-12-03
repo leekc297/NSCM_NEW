@@ -1,0 +1,27 @@
+{
+  "id": "20261202135027_SELF",
+  "at": "2026-12-02T13:50:27+09:00",
+  "ms": 1796187027823,
+  "source": "self",
+  "status": "pending",
+  "sig": "projectroot 설정과 vm 프로젝트 선택의 우선 순서를 플랜 n절에 적기",
+  "title": "projectRoot 설정과 VM 프로젝트 선택의 우선 순서를 플랜 3.5절에 적기",
+  "evidence": "플랜 3.5절 132~135줄에 projectRoot 설정이 없음. vibe-ctx.js pickRoot 는 선택 목록 → projectRoot → 위로 찾기 순서",
+  "targets": [
+    "Doc/VM_MULTI_PROJECT_PLAN_20261202.md"
+  ],
+  "before_after": "순서 4단계 → projectRoot 를 넣은 5단계로 적음",
+  "verify": "t_vibe_ctx.js 'projectRoot 설정 우선' 사례",
+  "rollback": "플랜 문구 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202133644_SELF_2",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261202124032_SELF"
+}

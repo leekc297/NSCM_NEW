@@ -16,7 +16,7 @@ function makeGate(limitFn) {
   return { acquire: () => new Promise(res => { waiters.push(res); pump(); }), busy: () => active >= Math.max(1, Number(limitFn()) || 1), limit: () => Math.max(1, Number(limitFn()) || 1), active: () => active, waiting: () => waiters.length };
 }
 let gateRoot = '';
-const claudeGate = makeGate(() => { try { const h = JSON.parse(require('fs').readFileSync(path.join(gateRoot, 'tools', 'Harness', 'harness.json'), 'utf8').replace(/^﻿/, '')); return (h.orch && h.orch.jobMaxClaude) || 2; } catch { return 2; } });
+const claudeGate = makeGate(() => { try { const h = JSON.parse(require('fs').readFileSync(require('./vibe-ctx').harnessFileOf(gateRoot), 'utf8').replace(/^﻿/, '')); return (h.orch && h.orch.jobMaxClaude) || 2; } catch { return 2; } });
 
 // 2026-11-30 사용자: UI 설계서처럼 시험 없이 문서만 만드는 업무는 동시 10개. quick.json 항목의 maxClaude 가 있으면 공용 상한 대신 그 업무만 쓰는 대기열(gateKey = 업무 이름)
 const pools = new Map();

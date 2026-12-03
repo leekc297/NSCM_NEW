@@ -1,0 +1,1036 @@
+{
+ "file": "tools/Harness/rules/tobe_rule_registry.csv",
+ "layer": "BASE-TPL",
+ "mode": "rows",
+ "proposal": "20261202204500_SELF",
+ "status": "사용자 확인 대기",
+ "source_layer_file": "Doc/vm_multi_project/p3/layers/tobe_rule_registry/rows_BASE-TPL.json",
+ "values": "Doc/vm_multi_project/p3/nscm_values.json",
+ "rows": [
+  {
+   "key": "CR-001",
+   "ord": 10,
+   "item_id": "CR-001",
+   "asset_class": "BASE-TPL",
+   "title": "컬럼/Measure 셋팅(개인화 Default)",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.Measure"
+   ],
+   "replaced": {
+    "term.Measure": 2
+   },
+   "unused_names": [],
+   "src_sha256": "4754a073dd4cf3182c361b68d53dc04e4c9568e99be116e69bd4bcc9abcf4ee3",
+   "tpl": "CR-001,TOBE_DEV,ALL,A5;K2,컬럼/{{term.Measure}} 셋팅(개인화 Default),개인화 정보가 없는 사용자는 모든 화면에서 선택 Div 의 UI Category Default 컬럼·{{term.Measure}} 구성으로 표시한다(Div 전환 시 재구성).,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-C1 전체 UI(컬럼/measure 개인화 default),,확정,confirmed_requirements.csv,NO_ENFORCER"
+  },
+  {
+   "key": "CR-003",
+   "ord": 30,
+   "item_id": "CR-003",
+   "asset_class": "BASE-TPL",
+   "title": "Main Grid 컬럼 폭",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.META"
+   ],
+   "replaced": {
+    "term.META": 1
+   },
+   "unused_names": [],
+   "src_sha256": "f4737301a48b9ed668a6a4c98ad01cc75f05414b7f89f1858334b7eac605de33",
+   "tpl": "CR-003,TOBE_DEV,ALL,H4;H9,Main Grid 컬럼 폭,개인화 폭이 없을 때 모든 Main Grid 컬럼 기본 폭은 기준정보({{term.META}}) width 로 하며 그 값은 헤더 문구 길이 이상이어야 한다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-C4 전체 UI(Auto Size),,확정,confirmed_requirements.csv,NO_ENFORCER"
+  },
+  {
+   "key": "CR-005",
+   "ord": 50,
+   "item_id": "CR-005",
+   "asset_class": "BASE-TPL",
+   "title": "전체 팝업 버튼 순서",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.popupBtnOrder"
+   ],
+   "replaced": {
+    "term.popupBtnOrder": 1
+   },
+   "unused_names": [],
+   "src_sha256": "65bc464141681e2c4c7657386e357e5968906f536df0d1809bfbc9d0c487b7dc",
+   "tpl": "CR-005,TOBE_DEV,ALL,H6,전체 팝업 버튼 순서,모든 팝업의 확인/닫기 버튼 순서는 {{term.popupBtnOrder}} 로 통일한다.,E2E;LEDGER,_verify.spec.ts:943;ledger.py:643;ledger.py:768,check.js 팝업 표준(버튼 순서) · 정합검증 H6,DM-C6 전체 팝업 UI (팝업),,확정,confirmed_requirements.csv,OK"
+  },
+  {
+   "key": "CR-006",
+   "ord": 60,
+   "item_id": "CR-006",
+   "asset_class": "BASE-TPL",
+   "title": "Excel Download 양식(공통 모듈)",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.Excel"
+   ],
+   "replaced": {
+    "term.Excel": 2
+   },
+   "unused_names": [],
+   "src_sha256": "78980857beb85a3097ee6f0f07231beca53c006e0bf84679fbeae8d7bfd6cca8",
+   "tpl": "CR-006,TOBE_DEV,ALL,H7,{{term.Excel}} Download 양식(공통 모듈),모든 {{term.Excel}} Download 는 공통 모듈로 테두리 없음·헤더 틀고정·UI Category fixed 컬럼 틀고정을 적용한다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-C7 공통,,확정,confirmed_requirements.csv,NO_ENFORCER"
+  },
+  {
+   "key": "CR-008",
+   "ord": 80,
+   "item_id": "CR-008",
+   "asset_class": "BASE-TPL",
+   "title": "팝업 메시지 다국어(MSG00445 등)",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.MSG00445"
+   ],
+   "replaced": {
+    "term.MSG00445": 1
+   },
+   "unused_names": [],
+   "src_sha256": "fe0d40e54f0e1fbd6829f2ef1ac4a07342b8514427ef304d9d4aac1c383f7c88",
+   "tpl": "CR-008,TOBE_DEV,ALL,I1;I2,팝업 메시지 다국어({{term.MSG00445}} 등),FE 에서 사용하는 모든 MSG/LBL 코드는 KO/EN/CN 3개 언어로 등록되어 런타임 언어와 일치해야 한다.,JUDGE;LEDGER,eg_ingest.py:252;eg_ingest.py:255,,DM-P4 공통(다국어),,확정,confirmed_requirements.csv,GEN_UNLINKED"
+  },
+  {
+   "key": "CR-009",
+   "ord": 90,
+   "item_id": "CR-009",
+   "asset_class": "BASE-TPL",
+   "title": "그리드 필터(F4)",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.F4"
+   ],
+   "replaced": {
+    "term.F4": 2
+   },
+   "unused_names": [],
+   "src_sha256": "3ae39c2bc31b2d688d5e6b74dd1a1991f5f65ef5d3791c9f5e5ba90ddac57dd4",
+   "tpl": "CR-009,TOBE_DEV,ALL,K1,그리드 필터({{term.F4}}),모든 그리드에서 필터({{term.F4}}) 해제 시 필터 조건이 초기화되고 전체 행이 복원된다.,E2E;LEDGER,_verify.spec.ts:4120,,DM-P6 공통(Grid 필터),,확정,confirmed_requirements.csv,GEN_UNLINKED"
+  },
+  {
+   "key": "CR-010",
+   "ord": 100,
+   "item_id": "CR-010",
+   "asset_class": "BASE-TPL",
+   "title": "그리드 Combo(Sales Site 화면 Insert 시 End Customer·Sold-to Customer)",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.Sales_Site"
+   ],
+   "replaced": {
+    "term.Sales_Site": 1
+   },
+   "unused_names": [],
+   "src_sha256": "b5b895217f4ff12bccc1b8da415c3a6c6dc9dfc8831a8f1718ddfa382b69e4d7",
+   "tpl": "CR-010,TOBE_DEV,ALL,B2;B3;B4,그리드 Combo({{term.Sales_Site}} 화면 Insert 시 End Customer·Sold-to Customer),모든 그리드 셀 콤보 후보는 중복 없이 원천 정렬 순서로 표시되고 비어 있지 않아야 한다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-P8 공통(Combo 정렬),,확정,confirmed_requirements.csv,NO_ENFORCER"
+  },
+  {
+   "key": "CR-011",
+   "ord": 110,
+   "item_id": "CR-011",
+   "asset_class": "BASE-TPL",
+   "title": "컬럼셋팅 팝업 Default",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.columnSetting"
+   ],
+   "replaced": {
+    "term.columnSetting": 2
+   },
+   "unused_names": [],
+   "src_sha256": "47984631c39dc37aa65c4014e0cde415232f90c1f26a9e6889f186a66e7c0e78",
+   "tpl": "CR-011,TOBE_DEV,ALL,A5;K2,{{term.columnSetting}} 팝업 Default,개인화 정보가 없으면 {{term.columnSetting}} 팝업·그리드는 선택 Div 의 Default 컬럼으로 구성한다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-26 Sales Price,,확정,confirmed_requirements.csv,NO_ENFORCER"
+  },
+  {
+   "key": "CR-012",
+   "ord": 120,
+   "item_id": "CR-012",
+   "asset_class": "BASE-TPL",
+   "title": "그리드 End Customer→Sold-to Customer cascade",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.End_Customer"
+   ],
+   "replaced": {
+    "term.End_Customer": 2
+   },
+   "unused_names": [],
+   "src_sha256": "ba6bcad0399e83e586827b4295dcd483044eff0653edc70521be30e1fee451d2",
+   "tpl": "CR-012,TOBE_DEV,ALL,C2,그리드 {{term.End_Customer}}→Sold-to Customer cascade,그리드의 상위 셀({{term.End_Customer}} 등) 선택·변경 시 종속 셀 후보를 재구성하고 이미 선택된 종속 값은 초기화한다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-P3 Sales Site,,확정,confirmed_requirements.csv,NO_ENFORCER"
+  },
+  {
+   "key": "CR-014",
+   "ord": 140,
+   "item_id": "CR-014",
+   "asset_class": "BASE-TPL",
+   "title": "그리드 Sales Company→Sales Plant · Sales Site→Company/Plant",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.Sales_Company"
+   ],
+   "replaced": {
+    "term.Sales_Company": 1
+   },
+   "unused_names": [],
+   "src_sha256": "26f8066c3a79578e7bfd145ab956b2f1052a6abe55ec6861c291da38d1fa8b08",
+   "tpl": "CR-014,TOBE_DEV,ALL,C2,그리드 {{term.Sales_Company}}→Sales Plant · Sales Site→Company/Plant,그리드 cascade 는 전 화면 전수 정의대로 상위 변경 시 하위 후보 재구성·값 초기화를 수행한다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-P11 Sales Site Project Model,,확정,confirmed_requirements.csv,NO_ENFORCER"
+  },
+  {
+   "key": "CR-015",
+   "ord": 150,
+   "item_id": "CR-015",
+   "asset_class": "BASE-TPL",
+   "title": "Insert 시 Project 컬럼 · Sort",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.Project"
+   ],
+   "replaced": {
+    "term.Project": 1
+   },
+   "unused_names": [],
+   "src_sha256": "356851735c439805a88b110acd1721ba5ff2cbff7eb39396beea98d61fb31a2c",
+   "tpl": "CR-015,TOBE_DEV,ALL,D4;D1;K1;D6,Insert 시 {{term.Project}} 컬럼 · Sort,모든 화면에서 필터·Sort 적용 여부와 관계없이 Insert 는 선택행 위에 추가되고 Sort/Filter 상태와 신규행 편집 가능 여부가 유지된다.,E2E;LEDGER,eg_auth.spec.ts:522;eg_auth.spec.ts:523;gen_expect.py:1128,,DM-32 Demand manager,,확정,confirmed_requirements.csv,GEN_UNLINKED"
+  },
+  {
+   "key": "CR-016",
+   "ord": 160,
+   "item_id": "CR-016",
+   "asset_class": "BASE-TPL",
+   "title": "입력 불가 컬럼 배경색",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.colorWhite"
+   ],
+   "replaced": {
+    "term.colorWhite": 1
+   },
+   "unused_names": [],
+   "src_sha256": "47ae0b936a69890085f35bb8d9cd050419c0f58ccea72ad490cd793f759b1aae",
+   "tpl": "CR-016,TOBE_DEV,ALL,H2,입력 불가 컬럼 배경색,\"모든 화면에서 입력 불가 셀 배경은 {{term.colorWhite}}, 편집 가능 셀은 노랑의 표준 3색을 따른다.\",E2E;LEDGER,_trace.spec.ts:2434;_trace.spec.ts:2489,,DM-33 Demand manager,,확정,confirmed_requirements.csv,GEN_UNLINKED"
+  },
+  {
+   "key": "CR-017",
+   "ord": 170,
+   "item_id": "CR-017",
+   "asset_class": "BASE-TPL",
+   "title": "Excel Upload 컬럼명 검증 메시지 · 파일 첨부 개수",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.Excel"
+   ],
+   "replaced": {
+    "term.Excel": 2
+   },
+   "unused_names": [],
+   "src_sha256": "a0f7ddb5bdd28074d1a06844534841284882de516fd0e33e5014f50089b79c5f",
+   "tpl": "CR-017,TOBE_DEV,ALL,M1,{{term.Excel}} Upload 컬럼명 검증 메시지 · 파일 첨부 개수,모든 {{term.Excel}} Upload 는 파일 1개만 선택 가능하고 양식 컬럼명 불일치 시 사용자 문구로 안내한다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-34 Customer FCST Upload,,확정,confirmed_requirements.csv,NO_ENFORCER"
+  },
+  {
+   "key": "CR-018",
+   "ord": 180,
+   "item_id": "CR-018",
+   "asset_class": "BASE-TPL",
+   "title": "실적 구간 배경색",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.colorGray"
+   ],
+   "replaced": {
+    "term.colorGray": 1
+   },
+   "unused_names": [],
+   "src_sha256": "fe57411217369a97373f1b6623178e032ba62df335149049e52349194c472543",
+   "tpl": "CR-018,TOBE_DEV,ALL,H2;D2,실적 구간 배경색,실적 구간(편집 불가 과거 기간) 셀은 표준 구간색({{term.colorGray}})으로 표시한다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-38 MKT FCST,,확정,confirmed_requirements.csv,NO_ENFORCER"
+  },
+  {
+   "key": "CR-021",
+   "ord": 210,
+   "item_id": "CR-021",
+   "asset_class": "BASE-TPL",
+   "title": "Division 조회조건 후보",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.Division"
+   ],
+   "replaced": {
+    "term.Division": 2
+   },
+   "unused_names": [],
+   "src_sha256": "6c24ead721dfcd33452c134269c92eb9a1d744cc34614200b40c70f2f060303e",
+   "tpl": "CR-021,TOBE_DEV,ALL,J1,{{term.Division}} 조회조건 후보,모든 화면의 {{term.Division}} 후보는 로그인 사용자의 그룹 중 해당 메뉴 권한을 가진 그룹의 Div 만으로 구성한다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-44 MKT FCST,,확정,confirmed_requirements.csv,NO_ENFORCER"
+  },
+  {
+   "key": "CR-022",
+   "ord": 220,
+   "item_id": "CR-022",
+   "asset_class": "BASE-TPL",
+   "title": "편집 중 타 기능 실행 메시지(MSG00680)",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.MSG00680"
+   ],
+   "replaced": {
+    "term.MSG00680": 2
+   },
+   "unused_names": [],
+   "src_sha256": "464ea72812856f9c9572ef79808585385895779e883aeb323c1ab2e51260ef2d",
+   "tpl": "CR-022,TOBE_DEV,ALL,H10,편집 중 타 기능 실행 메시지({{term.MSG00680}}),편집 중인 데이터가 있을 때 다른 기능 실행을 막는 메시지는 모든 화면에서 단일 코드({{term.MSG00680}})를 사용한다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-52 FCST&PRICE MGMT,,확정,confirmed_requirements.csv,NO_ENFORCER"
+  },
+  {
+   "key": "CR-023",
+   "ord": 230,
+   "item_id": "CR-023",
+   "asset_class": "BASE-TPL",
+   "title": "조회조건(Model·Owner 등) 키 입력 · Main Grid",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.Model"
+   ],
+   "replaced": {
+    "term.Model": 1
+   },
+   "unused_names": [],
+   "src_sha256": "0c769fb635f535fc850e41ca3d487a1621b4ef360d07ecdeb33705eb2796858f",
+   "tpl": "CR-023,TOBE_DEV,ALL,L2,조회조건({{term.Model}}·Owner 등) 키 입력 · Main Grid,모든 화면에서 조회조건 키 입력·변경은 조회 버튼 전까지 그리드를 재렌더·이동시키지 않는다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-53 FCST&PRICE MGMT,,확정,confirmed_requirements.csv,NO_ENFORCER"
+  },
+  {
+   "key": "CR-024",
+   "ord": 240,
+   "item_id": "CR-024",
+   "asset_class": "BASE-TPL",
+   "title": "필수 컬럼(Project Code·Plant Site) 표시 · 저장",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.Project"
+   ],
+   "replaced": {
+    "term.Project": 1
+   },
+   "unused_names": [],
+   "src_sha256": "f205e00018b5be21bd51db891cf2b9dc410096bc3fbfcd8d2307d2bdea865893",
+   "tpl": "CR-024,TOBE_DEV,ALL,A5;K2;F6,필수 컬럼({{term.Project}} Code·Plant Site) 표시 · 저장,Div 전환 시 개인화 구성에 해당 Div 의 필수 컬럼이 없으면 자동 추가하여 필수 컬럼이 항상 표시되게 한다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-61 FCST&PRICE MGMT,,확정,confirmed_requirements.csv,NO_ENFORCER"
+  },
+  {
+   "key": "CR-026",
+   "ord": 260,
+   "item_id": "CR-026",
+   "asset_class": "BASE-TPL",
+   "title": "Division 기본값 · 메뉴 트리(Admin-System)",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.Division"
+   ],
+   "replaced": {
+    "term.Division": 1
+   },
+   "unused_names": [],
+   "src_sha256": "09e0e2526ecad68b1e1f4c4e37550733601db519a73202cf3f472c3ef8c9e21d",
+   "tpl": "CR-026,TOBE_DEV,ALL,J1;J4,{{term.Division}} 기본값 · 메뉴 트리(Admin-System),메뉴 트리는 사용자 권한 그룹에 연결된 메뉴만 노출하고 노출 메뉴는 404 없이 열려야 한다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-65 FCST&PRICE MGMT,,확정,confirmed_requirements.csv,NO_ENFORCER"
+  },
+  {
+   "key": "CR-027",
+   "ord": 270,
+   "item_id": "CR-027",
+   "asset_class": "BASE-TPL",
+   "title": "Sales Company·Sales Plant 셀",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.Sales_Company"
+   ],
+   "replaced": {
+    "term.Sales_Company": 1
+   },
+   "unused_names": [],
+   "src_sha256": "43f0ae8452e3a2f67bf5c353c14a09ee27a3a08e3a1f79055751460c3363f253",
+   "tpl": "CR-027,TOBE_DEV,ALL,C3;C2;E4;E5,{{term.Sales_Company}}·Sales Plant 셀,콤보 셀은 Key-in 으로 후보 외 값이 저장되지 않도록 차단(또는 검증)한다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-70 Sales Site Project Model,,확정,confirmed_requirements.csv,NO_ENFORCER"
+  },
+  {
+   "key": "CR-028",
+   "ord": 280,
+   "item_id": "CR-028",
+   "asset_class": "BASE-TPL",
+   "title": "Insert 행 Div · Div 변경 시 그리드",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.Div"
+   ],
+   "replaced": {
+    "term.Div": 6
+   },
+   "unused_names": [],
+   "src_sha256": "5e9d64bdfec659ae655fa7336466d875168801600d3cf2228edf4caaa4164d1e",
+   "tpl": "CR-028,TOBE_DEV,ALL,D4;C4;A5,Insert 행 {{term.Div}} · {{term.Div}} 변경 시 그리드,\"신규행의 {{term.Div}} 기본값은 조회조건 {{term.Div}} 로 하고, 조회조건 {{term.Div}} 변경 시 그리드를 초기화하여 이전 {{term.Div}} 행이 남지 않게 한다.\",LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-71 Sales Site,,확정,confirmed_requirements.csv,NO_ENFORCER"
+  },
+  {
+   "key": "CR-029",
+   "ord": 290,
+   "item_id": "CR-029",
+   "asset_class": "BASE-TPL",
+   "title": "Condition(F6) 저장 · Sales Report ETC Insert 기능",
+   "status": "사용자 확인 대기",
+   "names": [
+    "screen.SCP0131",
+    "term.F6"
+   ],
+   "replaced": {
+    "screen.SCP0131": 1,
+    "term.F6": 2
+   },
+   "unused_names": [],
+   "src_sha256": "9d16cea36a4baea13116fa569bd552489ef8c332edff2ecfcb5b1fbf81411e7e",
+   "tpl": "CR-029,TOBE_DIFF,ALL,G3;K4,Condition({{term.F6}}) 저장 · Sales Report ETC Insert 기능,조회조건 저장(Condition {{term.F6}})에는 Period 를 포함하지 않는다(전 화면). 판정(2026-11-09 사용자 판정 {{screen.SCP0131}} 1번): 기간(Period·From/To) 조건은 Condition 저장·복원 대상에서 제외되는 조건이므로 저장 데이터에 기간 키가 들어 있는 것만으로는 결함이 아니며(조치 필요 아님) 재진입 복원 비교 대상도 아니다.,E2E;JUDGE;LEDGER,smoke-extra.ts:419;smoke-extra.ts:424;smoke-extra.ts:425;smoke-extra.ts:439;judge.py:1516;judge.py:1539;judge.py:1540,smoke-extra.ts Period 비저장 = OK(참고) · 복원 비교 PERIOD_RX 제외(T170),DM-74 Sales Price,,확정,confirmed_requirements.csv,OK"
+  },
+  {
+   "key": "CR-032",
+   "ord": 320,
+   "item_id": "CR-032",
+   "asset_class": "BASE-TPL",
+   "title": "LBL/MSG/MENU 코드 사전",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.LBL_MSG"
+   ],
+   "replaced": {
+    "term.LBL_MSG": 2
+   },
+   "unused_names": [],
+   "src_sha256": "015baef2b3f4758c0575747b13b26d57459ff12bb9097c258ae93966eb331fb9",
+   "tpl": "CR-032,TOBE_DEV,ALL,I1;N1;I4,{{term.LBL_MSG}}/MENU 코드 사전,동일 문구(KO/EN 동일)의 {{term.LBL_MSG}}/MNU 코드는 하나만 채번하고 모든 화면이 재사용한다,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),gen-register-sql · check.js I18N2/I18N3 · msgmap MS1 · check-pkg P41,DM-96 공통(label),,확정,confirmed_requirements.csv,OK"
+  },
+  {
+   "key": "CR-035",
+   "ord": 350,
+   "item_id": "CR-035",
+   "asset_class": "BASE-TPL",
+   "title": "Excel Upload 헤더 검증 메시지",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.Excel"
+   ],
+   "replaced": {
+    "term.Excel": 2
+   },
+   "unused_names": [],
+   "src_sha256": "3b004b165b90d805d648353cf4bfad6223eb7645cc4495d5ba533da3fa898c86",
+   "tpl": "CR-035,TOBE_DEV,ALL,M1,{{term.Excel}} Upload 헤더 검증 메시지,\"모든 {{term.Excel}} Upload 는 헤더명을 양식과 대조하여 불일치 시 업로드를 차단하고 \"\"Invalid Column Header Title\"\" 를 표시한다\",LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-104 Customer FCST Upload,,확정,confirmed_requirements.csv,NO_ENFORCER"
+  },
+  {
+   "key": "CR-036",
+   "ord": 360,
+   "item_id": "CR-036",
+   "asset_class": "BASE-TPL",
+   "title": "Excel Upload Validation 메시지(Sales Site/Project/Model)",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.Excel"
+   ],
+   "replaced": {
+    "term.Excel": 2
+   },
+   "unused_names": [],
+   "src_sha256": "20c14fe5b11c4339a4cc82113bb4a41387e3f91a57a23d96b31497b96a903c96",
+   "tpl": "CR-036,TOBE_DEV,ALL,M1;E4,{{term.Excel}} Upload Validation 메시지(Sales Site/Project/Model),{{term.Excel}} Upload 검증 오류는 행·항목별 실제 원인 메시지를 모두 표시하며 무관한 메시지로 대체하지 않는다,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-105 Customer FCST Upload,,확정,confirmed_requirements.csv,NO_ENFORCER"
+  },
+  {
+   "key": "CR-040",
+   "ord": 400,
+   "item_id": "CR-040",
+   "asset_class": "BASE-TPL",
+   "title": "Key-in 조회조건(Project·Model/Nickname·Owner 등) 콤마 다중 입력",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.Project"
+   ],
+   "replaced": {
+    "term.Project": 2
+   },
+   "unused_names": [],
+   "src_sha256": "b8b8c5d188d31c0a6dbb4c379626c477d73b1c9317191771eca226d72475a29a",
+   "tpl": "CR-040,TOBE_DEV,ALL,G2;G9;B6,Key-in 조회조건({{term.Project}}·Model/Nickname·Owner 등) 콤마 다중 입력,Key-in 텍스트 조회조건({{term.Project}}·Model/Nickname·Owner 등)은 모든 화면에서 공통 컴포넌트로 콤마 다중 입력을 허용하고 입력 값 전부를 조회한다,E2E;JUDGE;LEDGER,_verify.spec.ts:4027;judge.py:1181;ledger.py:437,,\"DM-129 전체 UI(조회조건, 콤보)\",,확정,confirmed_requirements.csv,GEN_UNLINKED"
+  },
+  {
+   "key": "CR-041",
+   "ord": 410,
+   "item_id": "CR-041",
+   "asset_class": "BASE-TPL",
+   "title": "Column Setting 필수 컬럼 표시·Div 전환 End Customer",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.Div"
+   ],
+   "replaced": {
+    "term.Div": 1
+   },
+   "unused_names": [],
+   "src_sha256": "2d7eb9c3afcfc19dcc7ce086f94b8b746edd0a85db0fdc3114ee89b0e433da0a",
+   "tpl": "CR-041,TOBE_DEV,ALL,K2;A5,Column Setting 필수 컬럼 표시·{{term.Div}} 전환 End Customer,컬럼셋팅 팝업의 필수 컬럼(USER_SELECTED_FLAG=N)은 빨간색으로 표시하고 해제·이동 불가 시 다국어 메시지를 표시한다,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-P60 Customer FCST Waterfall,,확정,confirmed_requirements.csv,NO_ENFORCER"
+  },
+  {
+   "key": "CR-043",
+   "ord": 430,
+   "item_id": "CR-043",
+   "asset_class": "BASE-TPL",
+   "title": "Excel Download(TEAM·FCST Type·Measure·Project)",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.Excel"
+   ],
+   "replaced": {
+    "term.Excel": 2
+   },
+   "unused_names": [],
+   "src_sha256": "ecd130f0751f7a9e6db10b489afce3c5572f331cd3d512b3fbcac456135f14e4",
+   "tpl": "CR-043,TOBE_DEV,ALL,H7;A2,{{term.Excel}} Download(TEAM·FCST Type·Measure·Project),모든 화면의 {{term.Excel}} Download 는 코드 컬럼을 Name 으로 표시하고 화면 컬럼 구성과 동일하게 출력한다,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-150 Sales Plan,,확정,confirmed_requirements.csv,NO_ENFORCER"
+  },
+  {
+   "key": "CR-044",
+   "ord": 440,
+   "item_id": "CR-044",
+   "asset_class": "BASE-TPL",
+   "title": "Div 전환 컬럼 구성·컬럼셋팅 OK 반영",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.Div"
+   ],
+   "replaced": {
+    "term.Div": 1
+   },
+   "unused_names": [],
+   "src_sha256": "6ac323013869a4c8301cd1cfaa1da36d8e536f575660af3f8557f44a9fe10567",
+   "tpl": "CR-044,TOBE_DEV,ALL,A5;K2,{{term.Div}} 전환 컬럼 구성·컬럼셋팅 OK 반영,컬럼셋팅 OK 시 팝업이 닫히면서 그리드 컬럼을 즉시 재구성하며 모든 화면이 동일하게 동작한다,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-152 Sales Plan,,확정,confirmed_requirements.csv,NO_ENFORCER"
+  },
+  {
+   "key": "CR-045",
+   "ord": 450,
+   "item_id": "CR-045",
+   "asset_class": "BASE-TPL",
+   "title": "컬럼·메저 셋팅 Save/OK 재조회",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.measureKo"
+   ],
+   "replaced": {
+    "term.measureKo": 2
+   },
+   "unused_names": [],
+   "src_sha256": "0f4136d702cb72467f70d0dcd5f13174eb53b0e63f7a379a2279661407a625f1",
+   "tpl": "CR-045,TOBE_DEV,ALL,K2,컬럼·{{term.measureKo}} 셋팅 Save/OK 재조회,컬럼·{{term.measureKo}} 셋팅 팝업에서 변경 없이 Save/OK 하면 재조회하지 않는다,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-158 FCST&PRICE MGMT,,확정,confirmed_requirements.csv,NO_ENFORCER"
+  },
+  {
+   "key": "CR-049",
+   "ord": 490,
+   "item_id": "CR-049",
+   "asset_class": "BASE-TPL",
+   "title": "팝업 No. 컬럼(Model/Owner/Project/Version 팝업)",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.Model"
+   ],
+   "replaced": {
+    "term.Model": 2
+   },
+   "unused_names": [],
+   "src_sha256": "3cd44a28fd8c4b03385bac9b49ccc153b7d9a07bc4be274df14283393ae3b1ea",
+   "tpl": "CR-049,TOBE_DEV,ALL,H6,팝업 No. 컬럼({{term.Model}}/Owner/Project/Version 팝업),모든 팝업 그리드는 No. 컬럼을 1개만(공통 코너 헤더) 적정 폭으로 표시한다,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-179 Sales Site Project {{term.Model}},,확정,confirmed_requirements.csv,NO_ENFORCER"
+  },
+  {
+   "key": "CR-050",
+   "ord": 500,
+   "item_id": "CR-050",
+   "asset_class": "BASE-TPL",
+   "title": "텍스트 조회조건 Like 검색(Owner 팝업 User Name/EN)",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.Owner"
+   ],
+   "replaced": {
+    "term.Owner": 1
+   },
+   "unused_names": [],
+   "src_sha256": "e8a924fe99a06b3f8139f5bb31dff095b7cfb7f126d35b19f145103661c3ccd2",
+   "tpl": "CR-050,TOBE_DEV,ALL,G1;M3,텍스트 조회조건 Like 검색({{term.Owner}} 팝업 User Name/EN),모든 화면·팝업의 텍스트 조회조건은 부분일치(Like) 검색이 동작하고 검색 대상 컬럼(ID·명칭·영문명)을 모두 포함한다,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-181 Sales Site Project Model,,확정,confirmed_requirements.csv,NO_ENFORCER"
+  },
+  {
+   "key": "CR-053",
+   "ord": 530,
+   "item_id": "CR-053",
+   "asset_class": "BASE-TPL",
+   "title": "컬럼셋팅 Company ID(필수 표시·Invisible 이동)",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.columnSetting"
+   ],
+   "replaced": {
+    "term.columnSetting": 2
+   },
+   "unused_names": [],
+   "src_sha256": "f4018ddb86b5695b1eafe34fd7a5cba5e5f5672f958a8607745fc828218c8bb7",
+   "tpl": "CR-053,TOBE_DEV,ALL,A5;K2,{{term.columnSetting}} Company ID(필수 표시·Invisible 이동),\"{{term.columnSetting}}에서 필수 컬럼은 Invisible 영역으로 이동할 수 없고, 사용자가 선택한 컬럼은 조회 결과에 반드시 표시되어야 한다\",LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-185 Sales Plan,,확정,confirmed_requirements.csv,NO_ENFORCER"
+  },
+  {
+   "key": "CR-057",
+   "ord": 570,
+   "item_id": "CR-057",
+   "asset_class": "BASE-TPL",
+   "title": "Delete 버튼·CRUD Status D Flag",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.Active"
+   ],
+   "replaced": {
+    "term.Active": 1
+   },
+   "unused_names": [],
+   "src_sha256": "f85706c68ac7da4a6c0d3c370e864d432677359398057defbb63260bf1d739a6",
+   "tpl": "CR-057,TOBE_DEV,ALL,F5,Delete 버튼·CRUD Status D Flag,{{term.Active}} 컬럼으로 사용여부를 관리하는 화면은 Delete 시 신규행만 제거하고 기존행에 D Flag 를 표시하지 않는다,E2E;JUDGE;LEDGER,_trace.spec.ts:1152;_trace.spec.ts:1163;_trace.spec.ts:1178;_trace.spec.ts:1180;mergecheck.ts:34;judge.py:3313,공용 DataGrid CRUD D Flag · 정합검증 F5,DM-207 전체 UI(D Flag),,확정,confirmed_requirements.csv,OK"
+  },
+  {
+   "key": "CR-058",
+   "ord": 580,
+   "item_id": "CR-058",
+   "asset_class": "BASE-TPL",
+   "title": "Measure 순서·메저셋팅 순서 저장",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.Measure"
+   ],
+   "replaced": {
+    "term.Measure": 2
+   },
+   "unused_names": [],
+   "src_sha256": "9faf87de14eaf13dd48b983744338e040f6afcb69c498ded4e9e740c2df3f4fa",
+   "tpl": "CR-058,TOBE_DEV,ALL,K2,{{term.Measure}} 순서·메저셋팅 순서 저장,메저셋팅 버튼이 있는 모든 화면은 메저셋팅 순서를 저장하고 조회 결과 {{term.Measure}} 를 그 순서로 표시한다,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-210 전체 UI(measure 기준),,확정,confirmed_requirements.csv,NO_ENFORCER"
+  },
+  {
+   "key": "CR-059",
+   "ord": 590,
+   "item_id": "CR-059",
+   "asset_class": "BASE-TPL",
+   "title": "Active 관리 마스터 기반 조회조건(End Customer·Sold to·Sales Site·Model/Nickname)",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.Active"
+   ],
+   "replaced": {
+    "term.Active": 3
+   },
+   "unused_names": [],
+   "src_sha256": "a605c28e1b04bd89685701717386711f63fc9284c3c4683108b0cc48078eb433",
+   "tpl": "CR-059,TOBE_DEV,ALL,B4,{{term.Active}} 관리 마스터 기반 조회조건(End Customer·Sold to·Sales Site·Model/Nickname),{{term.Active}} 로 관리되는 마스터 기반 조회조건은 {{term.Active}} Y/N 과 무관하게 전체 데이터를 후보로 표시한다(입력용 셀 콤보와 구분),JUDGE;LEDGER;STATIC,active_policy.py:6;eg_ingest.py:262,,DM-211 전체 UI(combo기준변경),,확정,confirmed_requirements.csv,GEN_UNLINKED"
+  },
+  {
+   "key": "CR-061",
+   "ord": 610,
+   "item_id": "CR-061",
+   "asset_class": "BASE-TPL",
+   "title": "Measure 순서",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.Measure"
+   ],
+   "replaced": {
+    "term.Measure": 2
+   },
+   "unused_names": [],
+   "src_sha256": "f540a2fcff8dbdc5aa336d22c7a257e07703d61367a66f0316f041243a647aa7",
+   "tpl": "CR-061,TOBE_DEV,ALL,K2,{{term.Measure}} 순서,메저셋팅이 있는 모든 UI 는 저장된 메저셋팅 순서대로 {{term.Measure}} 를 표시한다,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-244 Demand Plan Waterfall,,확정,confirmed_requirements.csv,NO_ENFORCER"
+  },
+  {
+   "key": "CR-063",
+   "ord": 630,
+   "item_id": "CR-063",
+   "asset_class": "BASE-TPL",
+   "title": "조회 결과 총/건 표기",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.langKoEnCn"
+   ],
+   "replaced": {
+    "term.langKoEnCn": 1
+   },
+   "unused_names": [],
+   "src_sha256": "3723b6aa1024532cb2b5b20dea6d17edd2c160b491b8c3fdeff37afee04f36d5",
+   "tpl": "CR-063,TOBE_DEV,ALL,I2;I1,조회 결과 총/건 표기,조회 결과 건수 표기(총 N건)는 {{term.langKoEnCn}} 모든 언어 리소스로 표시한다,LEDGER,gen_expect.py:1125,공용 SubTitle 총/건 표기 · 정합검증 I2,SCPSSP-5 공통,,확정,confirmed_requirements.csv,OK"
+  },
+  {
+   "key": "CR-065",
+   "ord": 650,
+   "item_id": "CR-065",
+   "asset_class": "BASE-TPL",
+   "title": "조회조건 명칭·순서 / 대응 컬럼명",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.search_cond"
+   ],
+   "replaced": {
+    "term.search_cond": 1
+   },
+   "unused_names": [],
+   "src_sha256": "fb8f3e04772806601b56c87f3cbbc02ed60db7335324f22dad66f18ce60f56a1",
+   "tpl": "CR-065,TOBE_DEV,ALL,G4;H5,조회조건 명칭·순서 / 대응 컬럼명,\"모든 화면 조회조건 명칭·순서는 표준표({{term.search_cond}})와 일치하고, 명칭 변경 시 대응 그리드 컬럼명도 동일하게 변경한다(Model/Nickname 제외)\",E2E;JUDGE;LEDGER,labelalias.ts:47;labelalias.ts:65;smoke-extra.ts:116;judge.py:1155;judge.py:1165,,SCPSSP-15 BOD,,확정,confirmed_requirements.csv,GEN_UNLINKED"
+  },
+  {
+   "key": "CR-067",
+   "ord": 670,
+   "item_id": "CR-067",
+   "asset_class": "BASE-TPL",
+   "title": "메시지 문구",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.MSG_LBL"
+   ],
+   "replaced": {
+    "term.MSG_LBL": 1
+   },
+   "unused_names": [],
+   "src_sha256": "ed9f1ca04941c4f65ba5b8fdeee1c9d4a8d24b04647ab69469895785ca30ff0f",
+   "tpl": "CR-067,TOBE_DEV,ALL,I1;I2,메시지 문구,FE 가 사용하는 모든 {{term.MSG_LBL}} 코드는 언어별로 등록되어 '_' 폴백이 노출되지 않아야 한다,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,SCPSSP-24 BOD,,확정,confirmed_requirements.csv,NO_ENFORCER"
+  },
+  {
+   "key": "CR-073",
+   "ord": 730,
+   "item_id": "CR-073",
+   "asset_class": "BASE-TPL",
+   "title": "그리드 셀 세로 병합 대상 컬럼",
+   "status": "사용자 확인 대기",
+   "names": [
+    "screen.SCP0007",
+    "term.Division"
+   ],
+   "replaced": {
+    "screen.SCP0007": 1,
+    "term.Division": 1
+   },
+   "unused_names": [],
+   "src_sha256": "be80899886fd2d7493e9ffc3412f183877ec7647b357b6780a6e8fd3c0d53403",
+   "tpl": "CR-073,TOBE_DIFF,ALL,H3,그리드 셀 세로 병합 대상 컬럼,\"TO-BE 그리드의 셀 세로 병합은 화면이 정한 키(그룹) 컬럼만 적용한다(예 BOD: BodGrid MERGE_COLUMNS 9개 — {{term.Division}}·Customer·From Site·From City·To Site·To City·To Site VMI·Incoterms·Trans Mode). 값 컬럼(Priority·Route Id·Lead Time·Valid 등)은 AS-IS 가 메타 기본(FPMerge.Restricted)으로 전부 병합하더라도 병합하지 않는다. 공용 CustomMergeManager 는 왼쪽 컬럼이 병합된 범위 안에서만 병합하므로, 비병합 컬럼 오른쪽에 둔 병합 대상 컬럼은 실제로 병합되지 않아도 오류가 아니다(설계 확인 권고만).\",DOC;E2E;JUDGE;LEDGER,_trace.spec.ts:1115;_trace.spec.ts:1116;_trace.spec.ts:1119;_trace.spec.ts:1120;judge.py:2065;judge.py:2071;judge.py:2073;make_verify_docs.py:319,hook datagrid-shared-component §5.4 · KEEP D3 · 정합검증 H3_CR073,\"사용자 판정 2026-10-27 ({{screen.SCP0007}} 정합검증서 v51 조치 필요 \"\"셀병합 적용되어 있음 — 실제 오류 아님\"\")\",,확정,confirmed_requirements.csv,OK"
+  },
+  {
+   "key": "CR-078",
+   "ord": 780,
+   "item_id": "CR-078",
+   "asset_class": "BASE-TPL",
+   "title": "조회조건 Division 콤보(DIVISION_ID 단일 선택 화면) · 하위 조회조건 · 전 그리드",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.Division"
+   ],
+   "replaced": {
+    "term.Division": 1
+   },
+   "unused_names": [],
+   "src_sha256": "2710ea57865b662e31976752a5e7f1295123652e98ada5ea39918cfb76da3aea",
+   "tpl": "CR-078,TOBE_DEV,ALL,C1;C4;A4,조회조건 {{term.Division}} 콤보(DIVISION_ID 단일 선택 화면) · 하위 조회조건 · 전 그리드,Div 를 1개만 선택하는 화면은 Div 변경 시 모든 그리드와 하위 조회조건을 초기화한다(CR-028 그리드 초기화 + 조회조건 초기화 확장).,E2E;LEDGER,_trace.spec.ts:359;_trace.spec.ts:362,,SSP45REQ-1 공통요건,,확정,confirmed_requirements.csv,GEN_UNLINKED"
+  },
+  {
+   "key": "CR-079",
+   "ord": 790,
+   "item_id": "CR-079",
+   "asset_class": "BASE-TPL",
+   "title": "조회조건 콤보 후보 · 그리드 셀 콤보 후보(combo SQL 원천)",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.Div"
+   ],
+   "replaced": {
+    "term.Div": 1
+   },
+   "unused_names": [],
+   "src_sha256": "c7f8e66ca3713d4711bec0c812a7e9655c08d7e83e98c5e47ff90d26758bae1d",
+   "tpl": "CR-079,TOBE_DEV,ALL,B4,조회조건 콤보 후보 · 그리드 셀 콤보 후보(combo SQL 원천),조회조건·그리드 셀 콤보 후보 집합은 AS-IS 원천(+{{term.Div}}·권한·상위값 필터)과 같아야 하며 차이는 분석 후 확정 요구로 등록한다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,SSP45REQ-3·SSP45REQ-19 공통요건,,확정,confirmed_requirements.csv,NO_ENFORCER"
+  },
+  {
+   "key": "CR-082",
+   "ord": 820,
+   "item_id": "CR-082",
+   "asset_class": "BASE-TPL",
+   "title": "공통 버튼 Reset Condition(F10)",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.F10"
+   ],
+   "replaced": {
+    "term.F10": 2
+   },
+   "unused_names": [],
+   "src_sha256": "3b2e3f51794788188973dab874b4fb74c19a195c26e630f13e2c553f17f1675f",
+   "tpl": "CR-082,TOBE_DEV,ALL,G3;G6,공통 버튼 Reset Condition({{term.F10}}),Reset Condition({{term.F10}}) 클릭 시 모든 조회조건이 화면 초기 기본값으로 복원된다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,SSP45REQ-12 공통요건,,확정,confirmed_requirements.csv,NO_ENFORCER"
+  },
+  {
+   "key": "CR-084",
+   "ord": 840,
+   "item_id": "CR-084",
+   "asset_class": "BASE-TPL",
+   "title": "그리드 편집 가능 컬럼(INPUT_TP_CD · AS-IS EDIT(F2) 컬럼)",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.F2"
+   ],
+   "replaced": {
+    "term.F2": 2
+   },
+   "unused_names": [],
+   "src_sha256": "0d1bebba004e6308a9cedae749db5af29dda17573c80ca2c8cee6077a848e571",
+   "tpl": "CR-084,TOBE_DEV,ALL,D1,그리드 편집 가능 컬럼(INPUT_TP_CD · AS-IS EDIT({{term.F2}}) 컬럼),AS-IS 에서 EDIT({{term.F2}}) 모드로 편집되던 컬럼은 TO-BE 에서 별도 편집 모드 없이 조회 직후부터 편집 가능해야 한다.,E2E;JUDGE;LEDGER;STATIC,insertpre.ts:95;facts_lockrules.py:258;facts_lockrules.py:781;judge.py:3011;judge.py:3015;judge.py:3016;snap_validate.py:117,,SSP45REQ-15 공통요건,,확정,confirmed_requirements.csv,GEN_UNLINKED"
+  },
+  {
+   "key": "CR-085",
+   "ord": 850,
+   "item_id": "CR-085",
+   "asset_class": "BASE-TPL",
+   "title": "공통 버튼 Delete(F9) · CRUD Status D · DB 삭제 반영",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.F9"
+   ],
+   "replaced": {
+    "term.F9": 2
+   },
+   "unused_names": [],
+   "src_sha256": "36d1159496678f692bfd45a806f491095f5e19fcb305aac692e08903a3458a1b",
+   "tpl": "CR-085,TOBE_DEV,ALL,F5;F1,공통 버튼 Delete({{term.F9}}) · CRUD Status D · DB 삭제 반영,Delete({{term.F9}}) 는 신규행은 즉시 제거하고 기존행은 D 상태로 표시한 뒤 Save 시 DB 에서 삭제되어야 한다(Active 관리 화면은 CR-057).,E2E;LEDGER,_trace.spec.ts:1152,,SSP45REQ-17 공통요건,,확정,confirmed_requirements.csv,GEN_UNLINKED"
+  },
+  {
+   "key": "CR-087",
+   "ord": 870,
+   "item_id": "CR-087",
+   "asset_class": "BASE-TPL",
+   "title": "공통 버튼 Save(F7) 기존행 수정 + Insert 신규행",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.F7"
+   ],
+   "replaced": {
+    "term.F7": 1
+   },
+   "unused_names": [],
+   "src_sha256": "b7136241462f2a4bc06098c83fe917b2eecfacee436564f10c869a22942482e4",
+   "tpl": "CR-087,TOBE_DEV,ALL,F1;F2;F6,공통 버튼 Save({{term.F7}}) 기존행 수정 + Insert 신규행,Save 는 기존행 수정분과 Insert 신규행을 1회 저장으로 DB 에 반영하고 재조회 후 입력값이 변형 없이 보존되어야 한다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,SSP45REQ-20 공통요건,,확정,confirmed_requirements.csv,NO_ENFORCER"
+  },
+  {
+   "key": "CR-090",
+   "ord": 900,
+   "item_id": "CR-090",
+   "asset_class": "BASE-TPL",
+   "title": "그리드 필수 컬럼(USER_SELECTABLE_FLAG=N · 라벨 *) 미입력 저장",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.USER_SELECTABLE_FLAG"
+   ],
+   "replaced": {
+    "term.USER_SELECTABLE_FLAG": 1
+   },
+   "unused_names": [],
+   "src_sha256": "db274efa8375f053a28eec78bd0606cdb52761f56837f46835f3c8594a46235e",
+   "tpl": "CR-090,TOBE_DEV,ALL,E3,그리드 필수 컬럼({{term.USER_SELECTABLE_FLAG}}=N · 라벨 *) 미입력 저장,필수 컬럼이 비어 있는 행을 저장하면 어떤 컬럼이 필수인지 알리는 검증 팝업을 띄우고 저장을 차단하며 성공 메시지를 표시하지 않는다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,SSP45REQ-24 공통요건,,확정,confirmed_requirements.csv,NO_ENFORCER"
+  },
+  {
+   "key": "CR-091",
+   "ord": 910,
+   "item_id": "CR-091",
+   "asset_class": "BASE-TPL",
+   "title": "그리드 필수 컬럼 Setting(Div 별 META) · 컬럼셋팅 필수 표시 · 저장 필수 검증",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.Div"
+   ],
+   "replaced": {
+    "term.Div": 2
+   },
+   "unused_names": [],
+   "src_sha256": "753f8bc1bf5fcc089e65fb21429a6782a6064a27d3ec59b3fd749674b3d6c245",
+   "tpl": "CR-091,TOBE_DEV,ALL,A5;K2;E3,그리드 필수 컬럼 Setting({{term.Div}} 별 META) · 컬럼셋팅 필수 표시 · 저장 필수 검증,그리드 필수 컬럼은 {{term.Div}} 별 META(USER_SELECTABLE_FLAG=N)로 정의하고 컬럼셋팅의 필수 표시와 저장 필수 검증 집합이 그 정의와 일치해야 한다(검증 방법은 UI 협의 필요 — 원천 비고).,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,SSP45REQ-25 공통요건,,확정(검증 방법 UI 협의 필요),confirmed_requirements.csv,NO_ENFORCER"
+  },
+  {
+   "key": "CR-093",
+   "ord": 930,
+   "item_id": "CR-093",
+   "asset_class": "BASE-TPL",
+   "title": "편집 모드 버튼(Edit F2) 없이 셀 직접 편집",
+   "status": "사용자 확인 대기",
+   "names": [
+    "screen.SCP0111",
+    "term.Edit"
+   ],
+   "replaced": {
+    "screen.SCP0111": 2,
+    "term.Edit": 3
+   },
+   "unused_names": [],
+   "src_sha256": "9265cc0c3f43bacf587fae2344ace2947f0b22a8d0412439a0ef9468bc618fc5",
+   "tpl": "CR-093,TOBE_DIFF,ALL,K4;D1,편집 모드 버튼({{term.Edit}} F2) 없이 셀 직접 편집,TO-BE 는 {{term.Edit}}(F2) 버튼으로 편집 모드를 켜지 않고 셀을 바로 편집한다 — K4 버튼 구성에서 {{term.Edit}} 누락은 오류가 아니며(사용자 결정 2026-10-30 {{screen.SCP0111}}) D1 편집 기대는 AS-IS 편집 모드 ON 상태(SwitchLock 뒤 LockColumn/LockRange 결과)를 기준으로 판정한다.,E2E;JUDGE;LEDGER;STATIC,griddisp.ts:29;griddisp.ts:32;griddisp.ts:44;griddisp.ts:49;insertpre.ts:95;facts_lockrules.py:258;judge.py:3002;judge.py:3009 …(+8),,사용자 결정 2026-10-30({{screen.SCP0111}} CheckList),,확정,confirmed_requirements.csv,GEN_UNLINKED"
+  },
+  {
+   "key": "CR-095",
+   "ord": 950,
+   "item_id": "CR-095",
+   "asset_class": "BASE-TPL",
+   "title": "Excel Form 버튼",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.Excel"
+   ],
+   "replaced": {
+    "term.Excel": 2
+   },
+   "unused_names": [],
+   "src_sha256": "dd0fbe0144311b210633d3b93d320361a0fd23f1d0d087841e218e5afa3e2b7e",
+   "tpl": "CR-095,TOBE_DIFF,ALL,M1;M3,{{term.Excel}} Form 버튼,{{term.Excel}} Form 은 팝업이 기본이다. 사용자 요구에 따라 팝업 없이 양식 생성 후 다운로드·자동 조회로 바꾼 화면도 오류가 아니며 사용자 판정 항목으로 분류한다(FAIL 금지). 버튼을 눌러도 아무 동작이 없을 때만 FAIL.,E2E;JUDGE;LEDGER,scenario.ts:4;scenario.ts:50;scenario.ts:55;scenario.ts:56;gen_expect.py:280;gen_expect.py:1127;judge.py:290,,사용자 결정 2026-11-03(2회차 교정),,확정,confirmed_requirements.csv,GEN_UNLINKED"
+  },
+  {
+   "key": "CR-102",
+   "ord": 1020,
+   "item_id": "CR-102",
+   "asset_class": "BASE-TPL",
+   "title": "화면·버튼·편집 권한 판정(로그인 사용자의 권한 그룹)",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.authority"
+   ],
+   "replaced": {
+    "term.authority": 11
+   },
+   "unused_names": [],
+   "src_sha256": "9ff151a9978bc552d67ca8395994ecc0be169b0a2c266d90f0bb0d1f44e71349",
+   "tpl": "CR-102,TOBE_DIFF,ALL,J1;J2;J3;J4;K4;D1,화면·버튼·편집 {{term.authority}} 판정(로그인 사용자의 {{term.authority}} 그룹),TO-BE 는 특정 {{term.authority}} 하나만 쓰지 않고 USER_ID 기준으로 그 사용자가 가진 {{term.authority}}을 합집합으로 사용한다. AS-IS 가 한 {{term.authority}}만으로 판정해 막던 것이 TO-BE 에서 다른 보유 {{term.authority}}으로 허용되는 차이는 오류가 아니라 TO-BE 에서 바뀐 룰이다. 검사기의 {{term.authority}} 기대값도 보유 {{term.authority}} 합집합 기준으로 계산한다.,E2E;LEDGER,eg_auth.spec.ts:335;condeval.ts:114;condeval.ts:124,,사용자 결정 2026-11-12 14:2x('{{term.authority}}도 특정 하나의 {{term.authority}}만 사용하는 것이 아니라 USER_ID 기준의 {{term.authority}}을 합집합으로 사용하도록 되어 있으면 이것도 TO-BE 에서 변경된 RULE'),,확정,confirmed_requirements.csv,GEN_UNLINKED"
+  },
+  {
+   "key": "CR-103",
+   "ord": 1030,
+   "item_id": "CR-103",
+   "asset_class": "BASE-TPL",
+   "title": "AS-IS 편집(Edit) 버튼 경로의 안내 메시지(EditButton 진입점에서만 닿고 Save 진입점에서 닿지 않는 메시지 — 예 SSP0015 MSG00170·MSG00109·MSG00251)",
+   "status": "사용자 확인 대기",
+   "names": [
+    "screen.SSP0015",
+    "term.Edit"
+   ],
+   "replaced": {
+    "screen.SSP0015": 1,
+    "term.Edit": 1
+   },
+   "unused_names": [],
+   "src_sha256": "14c824e3710a4292f044a48f855e43e75f942629fbeac1faabc8b3d8491169b2",
+   "tpl": "CR-103,TOBE_DIFF,ALL,E4;D1;H2;K4,AS-IS 편집({{term.Edit}}) 버튼 경로의 안내 메시지(EditButton 진입점에서만 닿고 Save 진입점에서 닿지 않는 메시지 — 예 {{screen.SSP0015}} MSG00170·MSG00109·MSG00251),\"TO-BE 는 편집 버튼이 없다. 화면을 조회할 때 편집 가능한 상태면 자동으로 편집 모드가 적용되어 편집 가능 컬럼의 배경색이 바뀌고 편집 가능 상태로 동작하면 된다. 편집 불가일 때는 조회만 되면 된다. AS-IS 편집 버튼 경로의 안내 메시지는 TO-BE 에 없어도 정상이다(메시지 유무를 오류로 판정하지 않는다). 검사는 메시지가 아니라 편집 가능 상태일 때 편집 가능 컬럼의 배경색·편집 가능 여부, 편집 불가 상태일 때 편집이 막히는지를 본다. 반대로 편집 권한이 있는 사용자가 화면을 열고 조회했는데 편집이 불가하면 그것은 오류(FAIL)다.\",E2E;LEDGER,_trace.spec.ts:883;_trace.spec.ts:890;_trace.spec.ts:891;_verify.spec.ts:2646;griddisp.ts:38;griddisp.ts:49,_trace.spec.ts E4(editOnly),사용자 결정 2026-11-12 14:4x(질문 폼 — '화면을 조회할 때 편집 가능한 상태일 때만 편집모드로 자동으로 적용되어 편집 가능 COLUMN 의 BACKCOLOR 가 변경되고 편집 가능 상태로 동작하면 됨. 편집 불가일 때는 그냥 조회만 되면 됨 — 메세지 없어도 정상 으로 인식 요청') · 추가 2026-11-12 14:5x('권한이 있는 사람이 화면을 열고 조회했을 때 편집이 불가하면 그것이 오류 입니다'),,확정,confirmed_requirements.csv,OK"
+  },
+  {
+   "key": "CR-104",
+   "ord": 1040,
+   "item_id": "CR-104",
+   "asset_class": "BASE-TPL",
+   "title": "그리드 행 선택용 체크 컬럼(AS-IS CHK 컬럼 + 머리글 전체 체크)",
+   "status": "사용자 확인 대기",
+   "names": [
+    "screen.SSP0003",
+    "screen.SSP0020",
+    "term.CHK"
+   ],
+   "replaced": {
+    "screen.SSP0003": 1,
+    "screen.SSP0020": 2,
+    "term.CHK": 3
+   },
+   "unused_names": [],
+   "src_sha256": "399d01e8d077f075e67360adddbc5fcf15caa847f51568828a0c9192e20d288e",
+   "tpl": "CR-104,TOBE_DIFF,ALL,A5;K3,그리드 행 선택용 체크 컬럼(AS-IS {{term.CHK}} 컬럼 + 머리글 전체 체크),AS-IS 의 {{term.CHK}} 컬럼이 TO-BE 그리드 컬럼에 없어도 행 머리 선택기와 머리글 전체 선택이 있으면 오류가 아니라 TO-BE 룰이다(PASS 로 근거 표시). 선택기가 없으면 종전대로 FAIL. {{term.CHK}} 컬럼을 그대로 표시한 화면({{screen.SSP0003}} 등)도 정상이다.,E2E;JUDGE;LEDGER,_trace.spec.ts:444;_trace.spec.ts:447;judge.py:1776,_trace.spec.ts CR-104,사용자 판정 2026-11-16 {{screen.SSP0020}}('룰로 인정') · AS-IS {{screen.SSP0020}}_Delegate.cs:216~218 · TO-BE Delegate.tsx DelegateGrid useCheckbox,,확정,confirmed_requirements.csv,OK"
+  },
+  {
+   "key": "CR-106",
+   "ord": 1060,
+   "item_id": "CR-106",
+   "asset_class": "BASE-TPL",
+   "title": "컬럼 설정 팝업 버튼 구성",
+   "status": "사용자 확인 대기",
+   "names": [
+    "term.columnSettingSpaced"
+   ],
+   "replaced": {
+    "term.columnSettingSpaced": 2
+   },
+   "unused_names": [],
+   "src_sha256": "f07fcaad5095b16dc34611cab1a198ced755ff14f60893cb848c49b938a6a91f",
+   "tpl": "CR-106,TOBE_DIFF,ALL,H6;K2,{{term.columnSettingSpaced}} 팝업 버튼 구성,TO-BE 공용 {{term.columnSettingSpaced}} 팝업의 Default·Save 버튼과 제목 줄 닫기 아이콘을 TO-BE 표준으로 본다. OK·Cancel 버튼이 없어도 오류 아님(PASS 로 근거 표시).,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),static_verdicts.csv,사용자 확정 2026-11-17 일괄 질의 Q11 '권장안대로 확정' · 결정 24 · AS-IS SCM002_CAPAColumnPopup.designer.cs:256~267 · TO-BE ColumnLayoutModal.tsx:526·552~568,,확정,confirmed_requirements.csv,OK"
+  },
+  {
+   "key": "CR-110",
+   "ord": 1100,
+   "item_id": "CR-110",
+   "asset_class": "BASE-TPL",
+   "title": "조회 총 건수 표시",
+   "status": "사용자 확인 대기",
+   "names": [
+    "screen.SCP0104",
+    "screen.SSP0024",
+    "term.TotalN"
+   ],
+   "replaced": {
+    "screen.SCP0104": 1,
+    "screen.SSP0024": 1,
+    "term.TotalN": 1
+   },
+   "unused_names": [],
+   "src_sha256": "3c710a3d382c458e3a9a1343de9c89ac93a59bf7f0b6df949e6acb398562aaf0",
+   "tpl": "CR-110,TOBE_DIFF,ALL,H8,조회 총 건수 표시,총 건수 표시는 TO-BE 공용 건수 영역({{term.TotalN}} rows)이 활성 그리드 행 수를 보여 주면 오류 아님(PASS 로 근거 표시). AS-IS 상태바 Total 위치·문구와 달라도 같은 취급. 공용 건수 영역이 없거나 숫자가 그리드 행 수와 다르면 FAIL.,E2E;LEDGER,_trace.spec.ts:1767;_trace.spec.ts:1772,_trace.spec.ts CR-110,사용자의견 2026-11-17 {{screen.SCP0104}} v22 11번 '총건수 표기 부분은 TO-BE RULE 로 TO-BE 일반과 동일하면 오류 아님' · 같은 패턴 {{screen.SSP0024}} V-179884cb 사용자 판정,,확정,confirmed_requirements.csv,OK"
+  },
+  {
+   "key": "CR-113",
+   "ord": 1130,
+   "item_id": "CR-113",
+   "asset_class": "BASE-TPL",
+   "title": "월 범위 조회조건 기간 역전(시작 > 끝)",
+   "status": "사용자 확인 대기",
+   "names": [
+    "screen.SCP0111",
+    "term.MSG00344"
+   ],
+   "replaced": {
+    "screen.SCP0111": 1,
+    "term.MSG00344": 1
+   },
+   "unused_names": [],
+   "src_sha256": "6ef075e2c3bc1625af3d5ff2eb305dbb99db3b47bfd99a380f6349d8c2ef062a",
+   "tpl": "CR-113,TOBE_DIFF,ALL,E2;G1,월 범위 조회조건 기간 역전(시작 > 끝),TO-BE 는 기간 역전이어도 조회를 막지 않는다. AS-IS 기간 검사 안내({{term.MSG00344}} 등)가 없고 조회 요청이 나가도 오류 아님(PASS 로 근거 표시).,JUDGE;LEDGER,judge.py:2904;judge.py:2912;judge.py:2913,judge.py CR-113,사용자의견 2026-11-19 {{screen.SCP0111}} v64 V-ce8459b6·V-c73d3323 'TO-BE RULE 로 오류에서 제외',,확정,confirmed_requirements.csv,OK"
+  },
+  {
+   "key": "CR-114",
+   "ord": 1140,
+   "item_id": "CR-114",
+   "asset_class": "BASE-TPL",
+   "title": "스냅샷 화면샷(패널·헤더 띠 1920/1366) 픽셀 차이",
+   "status": "사용자 확인 대기",
+   "names": [
+    "screen.SCP0111",
+    "term.1920"
+   ],
+   "replaced": {
+    "screen.SCP0111": 1,
+    "term.1920": 1
+   },
+   "unused_names": [],
+   "src_sha256": "097d871c7fcb320dc0edf718b0079986a6ab928571be5d098a4c1d272bba40fa",
+   "tpl": "CR-114,TOBE_DIFF,ALL,H4,스냅샷 화면샷(패널·헤더 띠 {{term.1920}}/1366) 픽셀 차이,화면샷 차이(컬럼 폭 비율 등 표시 차이)는 오류에서 제외한다(PASS 로 근거와 차이 이미지 경로 표시). 조회조건 겹침·가로 스크롤은 H4 전용 시험이 따로 판정한다.,E2E;LEDGER,_snap.spec.ts:35;_snap.spec.ts:38,_snap.spec.ts CR-114,사용자의견 2026-11-19 {{screen.SCP0111}} v64 V-55556e17·V-e8ca7b9a '오류 아님 - 컬럼 폭 비율은 오류에서 제외',,확정,confirmed_requirements.csv,OK"
+  },
+  {
+   "key": "CR-115",
+   "ord": 1150,
+   "item_id": "CR-115",
+   "asset_class": "BASE-TPL",
+   "title": "스냅샷 조회조건 공용 기간 칸 구조·아이콘",
+   "status": "사용자 확인 대기",
+   "names": [
+    "screen.SCP0111",
+    "term.monthFormat"
+   ],
+   "replaced": {
+    "screen.SCP0111": 1,
+    "term.monthFormat": 1
+   },
+   "unused_names": [],
+   "src_sha256": "4565d242f50465431a678e98e167f3417f1a108ca1bbebbed55a2a211c56090f",
+   "tpl": "CR-115,TOBE_DIFF,ALL,G4,스냅샷 조회조건 공용 기간 칸 구조·아이콘,TO-BE 공용 월 범위 칸(라벨 · 달력 버튼 · {{term.monthFormat}} 입력칸 2개 · ~)은 라벨+시작~끝 한 줄과 같은 형상으로 본다. 이름 없는 아이콘(img) 줄은 형상 비교에서 뺀다. 라벨·칸 구성·순서 차이는 그대로 판정한다.,E2E;LEDGER,snap.ts:96;snap.ts:125;snap.ts:127,snap.ts CR-115,사용자의견 2026-11-19 {{screen.SCP0111}} v64 V-28123894 '오류 아님',,확정,confirmed_requirements.csv,OK"
+  }
+ ]
+}

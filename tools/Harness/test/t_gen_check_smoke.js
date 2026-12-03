@@ -8,10 +8,12 @@
 //   판정: 'FAIL ' 줄 0 · 마지막 줄 ALL PASS · exit 0. engine_selfcheck.py GEN_SMOKE 가 부른다.
 //   기대 BLOCK(KNOWN_BLOCK): 2026-11-26 16:5x 실측 DMF0005 = MS1 1건(AS-IS 메시지 ID MSG00097 그대로 사용). 생성기나 AS-IS 자료가 바뀌어 달라지면 실측 뒤 고친다.
 const fs = require('fs'); const path = require('path'); const os = require('os'); const cp = require('child_process'); const crypto = require('crypto');
+// 2026-12-03 VMO 20261202234729_SELF: harness.json 기본 경로 = vibe-ctx.harnessFile()(NSCM = 종전 tools/Harness/harness.json). 해석 실패 = 종전 경로
+const HARNESS_JSON = (() => { try { return require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx')).harnessFile(); } catch (_) { return path.join(path.resolve(__dirname, '..'), 'harness.json'); } })();
 const HERE = path.resolve(__dirname, '..'); const ROOT = path.resolve(HERE, '..', '..');
 const a = process.argv.slice(2); const opt = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
 const KNOWN_BLOCK = { DMF0005: { MS1: 1 } };
-const cfg0 = JSON.parse(fs.readFileSync(path.join(HERE, 'harness.json'), 'utf8').replace(/^﻿/, ''));
+const cfg0 = JSON.parse(fs.readFileSync(HARNESS_JSON, 'utf8').replace(/^﻿/, ''));
 let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x === undefined ? '' : x); if (!c) ok = false; };
 const walk = d => { try { return fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]); } catch { return []; } };
 const sig = d => walk(d).map(f => { const s = fs.statSync(f); return `${path.relative(d, f)}|${s.size}|${s.mtimeMs}`; }).sort().join('\n');

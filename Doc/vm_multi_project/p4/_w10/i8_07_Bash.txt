@@ -1,0 +1,10 @@
+# file_path=None
+python -I -c "
+import os,sys
+f=os.path.abspath('tools/Harness/verify/grid_absent_guard.py')
+L=open(f,encoding='utf-8').read().split('\n')
+i=[k for k,l in enumerate(L) if l.strip().startswith('sys.path.append(') and 'root = _vc_root()' in l][0]
+src='\n'.join(x[8:] for x in L[i-1:i+2]); print(src)
+g={'__file__':f,'os':os,'sys':sys}; exec(src,g)
+print(g['root']==os.path.abspath(os.path.join(os.path.dirname(f),'..','..','..')), g['root'])
+"; python -I -u tools/Harness/verify/engine_selfcheck.py 2>&1 | tail -4; date

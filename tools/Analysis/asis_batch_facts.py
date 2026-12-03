@@ -6,7 +6,19 @@
 import sys, os, io, csv, datetime
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'DbConn'))
 from dbconn import connect, write_csv, describe, mask
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'Doc', 'asisfacts', 'db', 'batch')
+# 2026-12-03 VMO 20261202234731_SELF_2: 프로젝트 루트 = vibe_ctx.project_root(), 도구 폴더 = vibe_ctx.tools_root()(NSCM = 종전 값). import 실패 = 종전 계산
+import os as _vc_os, sys as _vc_sys
+_HARNESS_DIR = _vc_os.path.join(_vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.abspath(__file__))), 'Harness')
+try:
+    if _HARNESS_DIR not in _vc_sys.path:
+        _vc_sys.path.append(_HARNESS_DIR)
+    import vibe_ctx as _vc
+    ROOT = _vc.project_root()
+    TOOLS = _vc.tools_root()
+except Exception:
+    ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+    TOOLS = _vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, 'Doc', 'asisfacts', 'db', 'batch')
 os.makedirs(OUT, exist_ok=True)
 Q = {
  'ssp_int_systemexe': "SELECT * FROM dbo.SSP_INT_SYSTEMEXE ORDER BY ORDER_NUM, JOBID",

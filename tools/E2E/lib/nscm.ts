@@ -1050,7 +1050,16 @@ export class Nscm {
  *  beLogMark() 로 시작 위치를 잡고 beLogErrors() 로 그 뒤에 추가된 ORA-/PLS- 를 모은다(자정 로테이션으로 파일이 줄면 처음부터).
  *  분류 SYN = 시노님·권한·객체 해석(ORA-00942·ORA-04043·PLS-00201·ORA-01031·ORA-00980·ORA-04063·ORA-06508) / DB = 그 밖의 ORA·PLS.
  */
-export const BE_LOG: string = process.env.E2E_BE_LOG || CFG.beLogFile || path.join(__dirname, '..', '..', '..', 'nscm-be', 'logs', 'nscm.log');
+// VMO 20261203021531_SELF: BE 폴더 = vibe-ctx.js projectRoot + project.json paths.be(NSCM = 종전 nscm-be 폴더), 모듈 읽기 실패면 종전 경로
+const BE_DIR: string = (() => {
+  try {
+    const c = require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js'));
+    const r: string = c.projectRoot();
+    const be: string = ((((c.loadProject(r) || {}).data || {}).paths) || {}).be || 'nscm-be';
+    return path.isAbsolute(be) ? be : path.join(r, be);
+  } catch { return path.join(__dirname, '..', '..', '..', 'nscm-be'); }
+})();
+export const BE_LOG: string = process.env.E2E_BE_LOG || CFG.beLogFile || path.join(BE_DIR, 'logs', 'nscm.log');
 export type DbErr = { code: string; cls: 'SYN' | 'OBJ' | 'META' | 'DB'; object: string; msg: string };  // 2026-10-29 CR-076: OBJ = DB 객체 없음·컴파일·인자 불일치, META = PROC_M/API_M 누락
 export function beLogMark(): { size: number } { try { return { size: fs.statSync(BE_LOG).size }; } catch { return { size: -1 }; } }
 export function beLogErrors(mark: { size: number }): DbErr[] {

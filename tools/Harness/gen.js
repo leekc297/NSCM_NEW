@@ -4,12 +4,14 @@
 //   node gen.js <화면ID> [--feature demand] [--page edi-summary] [--apply [--overwrite]] [--config harness.json]   (--overwrite: 작업 흔적 없는 골격만 재적용)
 //   산출: Doc/gen/<ID>/features/<feature>/src/pages/<page>/... + register.json + GEN_NOTES.md + __asis-mapping__.md
 const fs = require('fs'); const path = require('path');
+// 2026-12-03 VMO 20261202234729_SELF: harness.json 기본 경로 = vibe-ctx.harnessFile()(NSCM = 종전 tools/Harness/harness.json). 해석 실패 = 종전 경로
+const HARNESS_JSON = (() => { try { return require(path.join(__dirname, '..', 'VibeManager', 'vibe-ctx')).harnessFile(); } catch (_) { return path.join(__dirname, 'harness.json'); } })();
 const { readCsv } = require('../TobeFacts/src/util');
 const T = require('./templates');
 const a = process.argv.slice(2); const opt = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
 let ID = (a.find(x => !x.startsWith('--') && a[a.indexOf(x) - 1] !== '--feature' && a[a.indexOf(x) - 1] !== '--page' && a[a.indexOf(x) - 1] !== '--config') || '').toUpperCase();
 if (!ID) { console.error('화면ID 를 지정하세요'); process.exit(2); }
-const cfg = JSON.parse(fs.readFileSync(opt('--config', path.join(__dirname, 'harness.json')), 'utf8').replace(/^﻿/, ''));
+const cfg = JSON.parse(fs.readFileSync(opt('--config', HARNESS_JSON), 'utf8').replace(/^﻿/, ''));
 const R = cfg.rulesDir || path.join(__dirname, 'rules');
 const rules = {
   control: readCsv(path.join(R, 'map_control.csv')), field: readCsv(path.join(R, 'map_field.csv')), button: readCsv(path.join(R, 'map_button.csv')), event: readCsv(path.join(R, 'map_event.csv')),

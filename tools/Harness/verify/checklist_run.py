@@ -24,7 +24,10 @@
 """
 import argparse, csv, datetime, json, os, subprocess, sys, time
 
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+HERE = os.path.dirname(os.path.abspath(__file__))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 csv.field_size_limit(10 ** 8)
 WORK = ('엔진', '대조표', '판단', '자동')
 RC_BLOCKED = 13   # run_verify 엔진 점검 차단(2026-12-01 개선안 20261130215841_VISION_2) — 재시도, 미검증 분류를 하지 않고 이 코드로 끝냄
@@ -330,7 +333,13 @@ def main():
         return rc_d
     if a.no_docs:
         os.environ['VERIFY_SKIP_DOCS'] = '1'
-    started = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+    # 2026-12-02 16:4x 사용자 정정: "AS-IS 런처 실측은 재사용 가능. E2E, SMOKE 등도 소스가 변경되거나 기능이 변경된 경우가 아니면 재사용".
+    #   메뉴 '🔎 전체기능 재점검'(인자 없음)도 전 행을 판정하되, 측정 결과는 각 도구의 재사용 기준(FE 소스·스펙·E2E 공용 라이브러리 시각, SP 지문, DDL 시각, 원장 지문)이 같으면 재사용.
+    #   같은 날 오전에 넣은 VERIFY_FULL(재사용 전부 끔)은 폐지. 남은 환경값이 하위 도구로 넘어가지 않게 지움
+    os.environ.pop('VERIFY_FULL', None)
+    if not (a.delta or a.settle or a.recheck):
+        print('[INFO] 전체기능 재점검: 전 행 판정 · 측정 결과는 소스·기능(FE 소스, 스펙, E2E 라이브러리, SP 지문, DDL)이 바뀐 것만 다시 측정, 나머지 재사용', flush=True)
+    started =datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
     want = a.resume or os.environ.get('VM_RESUME') == '1'
     if a.resume:
         os.environ['VM_RESUME'] = '1'   # run_verify 에 재개 신호 전달(환경변수로 이어받음)
@@ -447,6 +456,10 @@ def main():
         rc = run_rv([])
     if rc == RC_BLOCKED:
         print(f'[ERROR] 엔진 점검 차단(rc {rc}) → 재시도, 미검증 분류, 재측정 없이 끝냄. 검증 도구를 고친 뒤 다시 실행', flush=True)
+    elif skip_resolve(rc, mid):
+        # 2026-12-02 사건 20261202_140229_R1_SSP0046: run_verify 가 진입 실패(rc 7)로 원장을 못 만든 채 끝났는데 미검증 분류를 돌려
+        #   '[ERROR] 원장 없음' 이 마지막 실패 줄이 되어 사건 제목이 실제 원인(진입 실패)을 가렸다 → 원장이 없으면 분류를 건너뜀(INFO)
+        print(f'[INFO] 미검증 분류 건너뜀: CheckList 측정 rc={rc}, 원장 없음(Doc/verify/{mid}/verify_ledger.csv). 원인은 위 측정 단계 줄', flush=True)
     else:
         print(f'[작업 {jobs}/{jobs}] 미검증 분류(unverified_resolve)', flush=True)
         t0_ur = time.time()
@@ -483,6 +496,11 @@ def main():
     return rc
 
 
+def skip_resolve(rc, mid):
+    """측정이 실패(rc 0 아님)했고 판정 원장이 없으면 True = 미검증 분류를 건너뜀(분류는 원장이 있어야 함 · 2026-12-02 사건 20261202_140229_R1_SSP0046)"""
+    return rc not in (0, None) and not os.path.isfile(os.path.join(ROOT, 'Doc', 'verify', mid, 'verify_ledger.csv'))
+
+
 def selftest():
     """2026-12-01 개선안 20261130215841_VISION_2: 가짜 run_verify, unverified_resolve 로 13(엔진 점검 차단)과 3(잴 시험 없음) 갈래 시험. 임시 폴더만 씀"""
     import contextlib, io, shutil, tempfile
@@ -501,9 +519,11 @@ def selftest():
         with open(os.path.join(d, name), 'w', encoding='utf-8') as f:
             f.write(text)
 
-    def case(opts, only, full, acts=2):
+    def case(opts, only, full, acts=2, ledger=True):
         """(종료 코드, run_verify 호출 목록, 분류 호출 수, unverified_settle.json)"""
         shutil.rmtree(vd, ignore_errors=True); os.makedirs(vd)
+        if ledger:
+            w(os.path.join('Doc', 'verify', mid, 'verify_ledger.csv'), 'row_id\n')
         if os.path.exists(lg):
             os.remove(lg)
         json.dump({'actionable': acts, 'stalled': False, 'continue': 1, 'human': 0, 'after': {'total': 2}}, open(os.path.join(vd, 'unverified_triage.json'), 'w', encoding='utf-8'))
@@ -543,7 +563,11 @@ def selftest():
             r = case(opts, 3, 13)
             chk(f'3 뒤 전체에서 차단 13({nm}): 분류 0회, 종료 코드 13', r[0] == 13 and len(r[1]) == 2 and r[2] == 0, str(r[:3]))
         r = case([], 0, 7)
-        chk('다른 실패 7: 종전대로 분류 1회', r[0] == 7 and r[2] == 1, str(r[:3]))
+        chk('다른 실패 7(원장 있음): 종전대로 분류 1회', r[0] == 7 and r[2] == 1, str(r[:3]))
+        r = case([], 0, 7, ledger=False)
+        chk('진입 실패 7(원장 없음, 사건 20261202_140229_R1_SSP0046): 분류 0회, 종료 코드 7', r[0] == 7 and len(r[1]) == 1 and r[2] == 0, str(r[:3]))
+        r = case([], 0, 0, ledger=False)
+        chk('정상 0(원장 없음): 분류 1회(종전과 같음)', r[0] == 0 and r[2] == 1, str(r[:3]))
         r = case([], 0, 0)
         chk('정상 0: 분류 1회', r[0] == 0 and r[2] == 1, str(r[:3]))
     finally:

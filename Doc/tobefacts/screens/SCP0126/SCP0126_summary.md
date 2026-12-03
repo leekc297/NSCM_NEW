@@ -1,7 +1,7 @@
 # SCP0126 — To-Be Fact Pack 요약
 
 - page_key: `supply/opt-capa` · feature: supply · As-is Fact Pack 있음
-- 파일 24 · 엔드포인트 호출 12 (미해결 4, 주석 속 2) · 이벤트 42 · 컴포넌트 사용 64 · 하드코딩 컬럼 2 · 메시지 49
+- 파일 24 · 엔드포인트 호출 12 (미해결 4, 주석 속 2) · 이벤트 43 · 컴포넌트 사용 64 · 하드코딩 컬럼 2 · 메시지 49
 - Grid 컬럼 출처: 메타(/column·titleSet) 사용 · spreadTitle(동적 헤더 SP) 미사용 · 하드코딩 컬럼 정의 2건
 
 ## 1. 파일
@@ -13,7 +13,7 @@
 | features/supply/src/pages/opt-capa/components/modals/NoWorkExcelUploadModal.tsx | component | 350 |
 | features/supply/src/pages/opt-capa/components/modals/NoWorkWeekModal.tsx | component | 73 |
 | features/supply/src/pages/opt-capa/components/OptCapaForm.tsx | component | 229 |
-| features/supply/src/pages/opt-capa/components/OptCapaGrid.tsx | component | 595 |
+| features/supply/src/pages/opt-capa/components/OptCapaGrid.tsx | component | 630 |
 | features/supply/src/pages/opt-capa/hooks/useOptCapaActions.tsx | hook | 628 |
 | features/supply/src/pages/opt-capa/hooks/useOptCapaSave.ts | hook | 69 |
 | features/supply/src/pages/opt-capa/hooks/useOptCapaSheets.ts | hook | 193 |
@@ -85,15 +85,16 @@
 | InputField | onKeyDown | <arrow> onSearch | jsx | features/supply/src/pages/opt-capa/components/OptCapaForm.tsx | 200 |
 | Button | onClick | onModelSearch | jsx | features/supply/src/pages/opt-capa/components/OptCapaForm.tsx | 195 |
 | PeriodField | onChange | <arrow> setSearchParams | jsx | features/supply/src/pages/opt-capa/components/OptCapaForm.tsx | 214 |
-| grid | formatItem | formatItemHandler | addHandler | features/supply/src/pages/opt-capa/components/OptCapaGrid.tsx | 360 |
-| grid | beginningEdit | beginningEditHandler | addHandler | features/supply/src/pages/opt-capa/components/OptCapaGrid.tsx | 391 |
-| grid | prepareCellForEdit | prepareCellForEditHandler | addHandler | features/supply/src/pages/opt-capa/components/OptCapaGrid.tsx | 406 |
-| input? | beforeinput | guardNumberCellMaxOnInput | addEventListener | features/supply/src/pages/opt-capa/components/OptCapaGrid.tsx | 419 |
-| grid | prepareCellForEdit | prepareNumberCellHandler | addHandler | features/supply/src/pages/opt-capa/components/OptCapaGrid.tsx | 421 |
-| grid | cellEditEnded | cellEditEndedHandler | addHandler | features/supply/src/pages/opt-capa/components/OptCapaGrid.tsx | 489 |
-| grid | pastingCell | pastingCellHandler | addHandler | features/supply/src/pages/opt-capa/components/OptCapaGrid.tsx | 508 |
-| grid | pastedCell | pastedCellHandler | addHandler | features/supply/src/pages/opt-capa/components/OptCapaGrid.tsx | 534 |
-| grid.hostElement | dblclick | dblClickHandler | addEventListener | features/supply/src/pages/opt-capa/components/OptCapaGrid.tsx | 563 |
+| grid | updatedLayout | applyCellDataMaps | addHandler | features/supply/src/pages/opt-capa/components/OptCapaGrid.tsx | 296 |
+| grid | formatItem | formatItemHandler | addHandler | features/supply/src/pages/opt-capa/components/OptCapaGrid.tsx | 412 |
+| grid | beginningEdit | beginningEditHandler | addHandler | features/supply/src/pages/opt-capa/components/OptCapaGrid.tsx | 429 |
+| grid | prepareCellForEdit | prepareCellForEditHandler | addHandler | features/supply/src/pages/opt-capa/components/OptCapaGrid.tsx | 444 |
+| input? | beforeinput | guardNumberCellMaxOnInput | addEventListener | features/supply/src/pages/opt-capa/components/OptCapaGrid.tsx | 457 |
+| grid | prepareCellForEdit | prepareNumberCellHandler | addHandler | features/supply/src/pages/opt-capa/components/OptCapaGrid.tsx | 459 |
+| grid | cellEditEnded | cellEditEndedHandler | addHandler | features/supply/src/pages/opt-capa/components/OptCapaGrid.tsx | 524 |
+| grid | pastingCell | pastingCellHandler | addHandler | features/supply/src/pages/opt-capa/components/OptCapaGrid.tsx | 543 |
+| grid | pastedCell | pastedCellHandler | addHandler | features/supply/src/pages/opt-capa/components/OptCapaGrid.tsx | 569 |
+| grid.hostElement | dblclick | dblClickHandler | addEventListener | features/supply/src/pages/opt-capa/components/OptCapaGrid.tsx | 598 |
 | OptCapaForm | onSearch | actions.handleSearch | jsx | features/supply/src/pages/opt-capa/OptCapa.tsx | 280 |
 | OptCapaForm | onModelSearch | <arrow> setOpenModelPopup | jsx | features/supply/src/pages/opt-capa/OptCapa.tsx | 281 |
 | OptCapaGrid | onItemCellDblClick | actions.openItemPopup | jsx | features/supply/src/pages/opt-capa/OptCapa.tsx | 324 |

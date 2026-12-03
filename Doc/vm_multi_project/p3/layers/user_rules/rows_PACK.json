@@ -1,0 +1,150 @@
+{
+  "file": "tools/VibeManager/user_rules.json",
+  "layer": "PACK",
+  "rows": [
+    {
+      "key": "R22",
+      "ord": 220,
+      "pack": "react-fe",
+      "text": "{\n   \"id\": \"R22\",\n   \"at\": \"2026-11-06 17:45\",\n   \"quote\": \"SCP0037의 오류항목 중 MSG0006 에 대한 부분도 확인 결과 오류아님으로 판단됩니다. \\n이부분도 검사엔진 보완해주세요. \\n\\n<pasted_content id=\\\"29ed\\\">\\n- **상수만 있고 쓰이지 않음:** `<긴 문자열>.constants.ts:58`에 `SAVE_FAIL: 'MSG00006'`가 정의돼 있습니다. 그런데 `operation-lt` 폴더 전체에서 `SAVE_FAIL`을 참조하는 코드는 0건입니다.\\n- **실제 저장 실패 처리:** `OperationLT.tsx:78`에서 `useProcMutation`을 부를 때 `onError`를 넘기지 않습니다. 그래서 공용 기본 처리(`packages/shared/src/hooks/useCustomQueryClient.ts:205-211`)\",\n   \"rule\": \"검사기는 메시지 ID 를 실제 호출 경로(화면 onError, 공용 기본 처리)에서 쓰는 값으로 판정하고 참조 0건 상수는 판정 근거로 쓰지 않음\",\n   \"category\": \"omission\",\n   \"scope\": \"tools/Harness/verify 메시지 검사기, 전 화면 constants.ts, __asis-mapping__.md\",\n   \"check\": \"화면 폴더 constants.ts 의 MSG 상수 중 참조 0건인 것을 검색하고 그 상수를 근거로 한 fixlist.csv 메시지 행 확인\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\",\n   \"also\": [\n    \"2026-11-16T14:22:37+09:00 checklist 에는 msg00219 하나만 오류로 표기하였습니다. 하지만 위의 표기된 메세지 가 하나도 db 에 보이지 않는데, 오류로 표기하지 않은 이유를 확인해주세요. MSG00298: Delegatee가 비어 있습니다. MSG00305: 본인에게 위임하려고 합니다. MSG00134: 기간이 비어 있습니다. MSG00219: From이 To보다 늦습\"\n   ]\n  }"
+    },
+    {
+      "key": "R26",
+      "ord": 260,
+      "pack": "csharp-winforms|oracle|react-fe",
+      "text": "{\n   \"id\": \"R26\",\n   \"at\": \"2026-11-06 19:00\",\n   \"quote\": \"VM 의 목적에 대해서 다시 이야기 하면 as-is 로 되어 있는 C#.net MS-SQL 의 시스템을 to-be React, Oracle 로 변환 하고자 하는 것입니다. 이때 바이브코딩을 통해서 일괄 변환하고 이를 위한 완성도를 높이는 것 입니다.\\n위에서 이야기했듯이 일부의 경우에는 Rule로 판정하지 말고,  As-is 와 직접 비교해서 판단하는 것이 정답인 경우가 많을 것 같습니다. 플랜 구성 시 이부분도 고려해주세요.\",\n   \"rule\": \"검사기는 AS-IS 실행 결과와 비교할 수 있는 항목을 룰 추정 대신 AS-IS 실측 대조로 판정함\",\n   \"category\": \"omission\",\n   \"scope\": \"tools/Harness/verify 검사기, tools/DbConn/golden.py, a1_live.py 연동 단계, 체인 단계 정의(steps.json)\",\n   \"check\": \"검사기 판정 항목별로 AS-IS 실측 대조 경로가 있는지, 룰 상수만으로 FAIL 을 내는 분기가 있는지 grep\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\",\n   \"also\": [\n    \"2026-11-09T09:48:44+09:00 SCP0127 CHECKLIST 2번 정상동작 확인, 조치필요 검사엔진 확인 요청 3번 잘못된 값 입력 시 값이 사라지고, 저장 시 값이 없다는 메세지 확인 보완 요청 합니다.\",\n    \"2026-11-11T16:03:59+09:00 SSP0060 Division 콤보: AS-IS 7건 vs TO-BE 3건 차이 - AS-IS 도 3건만 보임...\",\n    \"2026-11-12T16:59:36+09:00 VM 에서 파싱부터 개발, 보완, 테스트 그리고 이를 위한 CHECKLIST 및 문서작성 까지의 일련의 고장에서 AS-IS 런처를 필요하며 직접 구동시켜서 화면을 실행하고, 그 결과를 확인하도록 했으면 합니다.\"\n   ]\n  }"
+    },
+    {
+      "key": "R37",
+      "ord": 370,
+      "pack": "csharp-winforms|mssql|oracle|react-fe",
+      "text": "{\n   \"id\": \"R37\",\n   \"at\": \"2026-11-11 14:00\",\n   \"quote\": \"지금 VM 프로세스에 대해서 근본적인 질문을 하나 할게요\\n1. AS-IS C#.NET 을 TO-BE REACT 로 변환\\n2. AS-IS MSSQL  을 TO-BE ORACLE 로 변환\\n3. 정적, 동적으로 AS-IS 대비 TO-BE 기능 구현 확인\\n - TO-BE에서의 신규 RULE 적용분은 AS-IS 와 달라도 오류 아님\\n4. TO-BE 생성 RULE 별도로 관리(DESIGN 부터 TO-BE SOURCE개발 RULE 관리)\\n5. AI(클로드, 클로드코드, VM) 이 예측하거나 추측해서 결론을 보여주는게 있으면 실제 행동을 하고 그 결과를 비교해서 생성부터 보완까지, 파싱부터 테스트까지를 진행할 수 있도록 해야 합니다.\\n - 이를 위해 CHECKLIST 에서는 검사엔진을 생성\\n6. 파싱, 분석, 문서작성, \",\n   \"rule\": \"AI 가 추측으로 결론을 내는 단계는 실제 실행(파싱, 실측, 시험) 결과와 대조하는 엔진을 두고 대조 전 결과는 미검증으로 표시함\",\n   \"category\": \"omission\",\n   \"scope\": \"VM 체인 전 단계(변환, 분석서, CheckList, UI 생성, UI 보완), 추측 지점 목록 문서\",\n   \"check\": \"체인 단계 정의(quick.json, steps.json)에서 AI 출력을 정규식, 자기보고 게이트만으로 통과시키는 단계를 찾음\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\",\n   \"also\": [\n    \"2026-11-11T14:01:53+09:00 UI 신규생성이나 보완시에 필요한 엔진이 있는지도 확인해주세요\",\n    \"2026-11-11T14:35:41+09:00 신규 개발 및 보완 시에 필요한 기능 및 엔진에 대해서도 확인해주세요.\",\n    \"2026-11-13T14:51:39+09:00 다른 세션에서 VM 에서 생성한 UI 생성, 보완, CHECKLIST, E2E, SMOKE 등에 사용하기 위하여 생성해놓은 생성엔진, 검사엔진등에 대해서 오류가 없으지 점검을 진행해주세요. 지금은 각각의 UI 을 구동할 때마다 계속 다른 종류의 오류가 발생하고 있는 상황이라 전체적으로 점검해서 보완이 필요한 부분이 있으면 보완 진행해주세요.\"\n   ]\n  }"
+    },
+    {
+      "key": "R121",
+      "ord": 1210,
+      "pack": "react-fe|spring-be",
+      "text": "{\n   \"id\": \"R121\",\n   \"at\": \"2026-11-19 15:08\",\n   \"quote\": \"CHECKLIST 작업 중 FE, BE 서버가 기동중이지 않은 경우에는 서버 기동시켜서 작업 진행하도록 해주세요. 서버가 죽어 있는데 계속 대기만 하고 있으면 진행이 되지 않습니다. 서버가 살아있어야 하는 경우인데 응답이 없으면 서버기동 프로세스 가동 해서 진행되도록 프로세스 보완해주세요.\",\n   \"rule\": \"서버 응답이 필요한 실행 경로는 응답이 없으면 대기하지 않고 서버를 기동한 뒤 이어 진행함\",\n   \"category\": \"flow\",\n   \"scope\": \"chain-runner.js, job-runner.js, CheckList, E2E 실행 스크립트의 서버 대기 구간\",\n   \"check\": \"서버 포트, health 응답을 기다리는 반복문 중 응답 없음 때 기동 호출(gradlew.bat bootRun, vite.cmd) 없이 대기만 하는 곳 검색\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\"\n  }"
+    },
+    {
+      "key": "R144",
+      "ord": 1440,
+      "pack": "react-fe",
+      "text": "{\n   \"id\": \"R144\",\n   \"at\": \"2026-11-20 04:01\",\n   \"quote\": \"<pasted_content id=\\\"1d61\\\">\\nSSP0014 UI 오픈 시 아래 오류 발생합니다. \\nCHECKLIST 수행 시 아래 사유때문에 화면을 오픈하지 못했습니다. 그러면 VMO 가 이를 확인해서 오류를 조치했어야 하는데 조치를 하지 못했습니다. \\n\\n[plugin:vite:import-analysis] Failed to resolve import \\\"@shared/paste\\\" from \\\"../../<긴 문자열>.tsx\\\". Does the file exist?\\nC:/<긴 문자열>.tsx:8:44\\n22 |  import { FunctionSearchIcon } from \\\"@shared/lges-icons\\\";\\n23 |  import { Grid } from \\\"@shared/mui\\\";\\n24 |  import\",\n   \"rule\": \"VMO 는 실행 중 화면 진입 실패를 사람보다 먼저 감지해 원인 확인, 보완, 확인 뒤 그 화면을 다시 실행함\",\n   \"category\": \"flow\",\n   \"scope\": \"orch-watch.js R13, orch-agent.js, chain-runner.js\",\n   \"check\": \"events.jsonl 에서 R13 사건 뒤 같은 job 에 진단, 반영, rerun 기록이 없는 건 집계\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\",\n   \"also\": [\n    \"2026-11-20T04:04:52+09:00 SCP0028 오픈 시 아래 오류 발생합니다. <pasted_content id=\\\"1d61\\\"> ``` [plugin:vite:import-analysis] Failed to resolve import \\\"@shared/paste\\\" from \\\"../../<긴 문자열>.tsx\\\". Does the file exist? ``` ``` C:/<긴 문자열>.tsx:10\",\n    \"2026-11-20T04:20:30+09:00 그리고 다시 한번 이야기하지만 VMO 을 만든 목적이 모니터링을 하면서 개선을 하는 것도 있지만, 방금과 같이 2개 화면이 열리지 않았을 때, 이를 캐치해서 원인을 찾고, 해결을 해서, 해결한 후에 정상적으로 기동이 되도록 하는 것을 사람이 확인해서 따로 하기 전에 자가진단을 통해서 진행하는 것이 가장 큰 목적중에 하나 입니다.\"\n   ]\n  }"
+    },
+    {
+      "key": "R168",
+      "ord": 1680,
+      "pack": "playwright",
+      "text": "{\n   \"id\": \"R168\",\n   \"at\": \"2026-11-20 16:04\",\n   \"quote\": \"창 띄우기로 환경설정에 넣어주세요, \\nAS-IS 도 설정으로 창을 띄워 실행 OR 녹화 정할 수 있나요?\",\n   \"rule\": \"AS-IS, TO-BE 실측 브라우저 표시 방식(실행, 창 띄우기, 녹화)은 시스템별 설정 항목으로 VM 환경설정에 두고 두 시스템에 같은 선택지를 씀\",\n   \"category\": \"input\",\n   \"scope\": \"harness.json 실측 설정, VM 환경설정 화면, TO-BE Playwright 실행부, AS-IS 런처 실행부\",\n   \"check\": \"Playwright launch의 headless, recordVideo 값이 하드코딩인지, 설정값을 읽는지 grep. 환경설정 화면에 시스템별 항목이 있는지 확인\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\",\n   \"also\": [\n    \"2026-11-20T16:05:34+09:00 AS-IS 도 설정으로 2개 를 선택할 수 있으면 환경설정에 AS-IS PLAYWRIGHT 설정, TO-BE PLAYWRIGHT 설정 2개가 있으면 될 것 같아요\",\n    \"2026-11-20T16:06:50+09:00 제가 헤깔렸네요.. 창원이 실행, 창 띄우기, 녹화 3가지 종류가 되겠네요.\",\n    \"2026-11-20T16:33:48+09:00 AS-IS 도 투명 창 + 녹화로 바꿔주세요\"\n   ]\n  }"
+    },
+    {
+      "key": "R170",
+      "ord": 1700,
+      "pack": "playwright",
+      "text": "{\n   \"id\": \"R170\",\n   \"at\": \"2026-11-20 16:25\",\n   \"quote\": \"Playwright 동영상에는 전용 ffmpeg 다운받아서 이걸로 처리되도록 해주세요.(AS-IS, TO-BE 둘다)\",\n   \"rule\": \"AS-IS, TO-BE 실측 녹화는 두 시스템에 같은 전용 ffmpeg 를 쓰고 PC 전역 설치에 기대지 않음\",\n   \"category\": \"flow\",\n   \"scope\": \"AS-IS 런처 녹화, TO-BE E2E 녹화 설정(tools/Harness, e2e.config)\",\n   \"check\": \"녹화 처리 경로에서 ffmpeg 실행 파일 경로를 찾아 두 시스템이 같은 전용 경로를 쓰는지 grep\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\"\n  }"
+    },
+    {
+      "key": "R185",
+      "ord": 1850,
+      "pack": "mssql",
+      "text": "{\n   \"id\": \"R185\",\n   \"at\": \"2026-11-23 14:49\",\n   \"quote\": \"방금 작성된 내용 중 검증쿼리 추가분의 경우에, TO-BE 에 대한 조회도 해야 하지만, AS-IS 와 비교하기 위해서 AS-IS 에서 실행할 QUERY 도 제공되어야 합니다. 이것까지 감안되어 있나요?\",\n   \"rule\": \"검증 쿼리를 줄 때는 TO-BE 쿼리와 같은 조건의 AS-IS 쿼리를 함께 줌\",\n   \"category\": \"omission\",\n   \"scope\": \"VM이 띄운 AI 답변 규칙(run-rule.js, rules/10_RULES_KEEP.md)\",\n   \"check\": \"검증 쿼리 답변 산출물에 Oracle용 파일만 있고 MSSQL용 파일이 없는 건 검색\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\",\n   \"also\": [\n    \"2026-12-01T11:07:38+09:00 아래 쿼리 MSSQL 에서 실행하도록 변환 요청 <pasted_content id=\\\"6918\\\"> WITH PRM AS (SELECT '20261123' AS P_TEST_DATE FROM DUAL) /* 시험일. 이 줄의 값만 바꿔 실행 */ SELECT X.COMPANY_ID , X.PLAN_CNT /* 시험일 계획 시작일의 SHIP_CONFIRM 행. \"\n   ]\n  }"
+    },
+    {
+      "key": "R206",
+      "ord": 2060,
+      "pack": "mssql",
+      "text": "{\n   \"id\": \"R206\",\n   \"at\": \"2026-11-24 14:12\",\n   \"quote\": \"모든 job, batch 는 to-be  기준으로만 생성되어야 하고,  to-be 에 job 이 걸려있지 않거나 하는 경우에 시간에 대해서만 참고값으로 as-is 의 시간으로 참고할 수 있도록 기재해주세요. as-is 로직은 운영자메뉴얼에 들어가면 안됩니다. to-be 로직만 담아주세요.\",\n   \"rule\": \"운영 문서의 JOB, 배치 내용은 TO-BE 기준으로만 쓰고 TO-BE 에 일정이 없을 때만 AS-IS 시각을 참고값으로 적으며 AS-IS 로직은 넣지 않음\",\n   \"category\": \"output\",\n   \"scope\": \"tools/Docs/ops_tobe.py, ops_manual.py, user_manual.py, quick.json\",\n   \"check\": \"생성기 입력에서 AS-IS 배치 원장(asisfacts, MSSQL JOB)을 시각 외 항목으로 읽는 코드를 찾음\",\n   \"fixedIn\": \"Claude Code 2026-11-24T14:12 tools/Docs/ops_tobe.py, quick.json\",\n   \"status\": \"active\"\n  }"
+    },
+    {
+      "key": "R211",
+      "ord": 2110,
+      "pack": "csharp-winforms|react-fe",
+      "text": "{\n   \"id\": \"R211\",\n   \"at\": \"2026-11-24 16:09\",\n   \"quote\": \"현재는 C#.NET 을 AS-IS 로 CONVERSION 하였지만, POWERBUILDER, VISUALBASIC, MYFLATFORM, XFLATFORM 등 다양한 4GL, X-FLATFORM 언어를 TO-BE(지금은 REACT  이지만 TO-BE도 다양하게 선택가능) 하도록 하는 미래 ROAD-MAP 도 추가해주세요.\",\n   \"rule\": \"새 VMW 업무는 jobs.js 목록, job-runner.js 실행, steps.json 단계 정의 3곳에 같이 등록함\",\n   \"category\": \"omission\",\n   \"scope\": \"jobs.js, job-runner.js, steps.json, tools/Docs/test_*.py\",\n   \"check\": \"jobs.js 업무 키마다 job-runner.js 분기와 steps.json 단계가 있는지 대조함\",\n   \"fixedIn\": \"Claude Code 2026-11-24T16:09 jobs.js, job-runner.js, steps.json, tools/Docs/test_vm_intro.py / Claude Code 2026-11-25T13:29 tools/Analysis/lookup_migrate/lookup_migrate.py, quick.json, steps.json, quick.json.$TAG, steps.json.$TAG / Claude Code 2026-11-25T13:54 tools/Analysis/perf_check/perf_check.py, quick.json, steps.json, quick.json.$T, steps.json.$T, tools/VibeManager/steps.json\",\n   \"status\": \"active\",\n   \"also\": [\n    \"2026-11-25T13:29:11+09:00 디디버 업그레이드 후 실행 확인했습니다. VMW 에 LOOKUP 이관(MSSQL>>ORACLE) 을 신규 작업으로 추가해주세요. LOOKUP_TYPE 이나 다른 WHERE 조건 입력해서 선택한 것만 현재와 같이 쿼리 제공할 수 있도록 해주세요.\",\n    \"2026-11-25T13:54:12+09:00 VMW 에 지금 현재 각각의 다른 세션에서 작업중인 것에 대해서도 작업 추가 하고자 합니다. 1. 클라우드에서 BATCHJOB 속도 점검 쿼리 제공 2. 클라우드에서 UI 속도 점검 쿼리 제공\"\n   ]\n  }"
+    },
+    {
+      "key": "R221",
+      "ord": 2210,
+      "pack": "mssql|oracle",
+      "text": "{\n   \"id\": \"R221\",\n   \"at\": \"2026-11-25 10:05\",\n   \"quote\": \"재컴파일 완료했습니다. \\n\\nSSP 통합테스트 시나리오에 추가한 사전점검 단계의 ORACLE QUERY 을 하나의 파일로 생성하고, 각각의 실행 파일위에 주석으로 해당 파일의 내용 표기해주세요. MSSQL QUERY 도 동일한 형태로 하나의 파일로 생성해주세요. \\n파일 생성 시 PLAN_DATE 는 '20261125' 로 설정합니다.\\n\\n추가로 단위별 데이터 산출 실행 명령도 생성해서 하나의 파일로 생성해주세요.\",\n   \"rule\": \"여러 쿼리, 실행 명령을 사용자에게 주는 생성기는 종류별(Oracle, MSSQL, 실행 명령) 1파일로 모으고 실행 단위마다 위에 내용 주석을 달며 Oracle, MSSQL 판을 같은 형태로 만들고 기준일 같은 인자는 사용자 지정값으로 채운 뒤 사내 DB 실행 또는 문법 검사를 거쳐 제공함\",\n   \"category\": \"output\",\n   \"scope\": \"tools/Analysis/ssp_it_precheck/gen_sql_files.py 와 같은 폴더의 쿼리 생성기(vq_new.py, vq_asis.py, dbeaver.py, invalid_diag.py, scn_rows.py), tools/Docs 의 SQL 산출 생성기, 클라우드 이관 패키지 생성기\",\n   \"check\": \"생성기 출력 .sql 에서 문장마다 앞 줄 주석이 있는지, Oracle 판과 MSSQL 판의 문장 수와 순서가 같은지, 기준일 인자가 하드코딩 기본값으로 남지 않았는지, 생성기에 실행 또는 문법 검증 단계(file_lint 같은)가 있는지 봄\",\n   \"fixedIn\": \"Claude Code 2026-11-25T10:05 tools/Analysis/ssp_it_precheck/gen_sql_files.py / Claude Code 2026-11-25T10:51 tools/Analysis/ssp_it_precheck/sqlplus_dryrun.py / Claude Code 2026-12-01T14:18 Doc/통합테스트_SSP/SSP_CUTOFF_미생성_점검쿼리_MSSQL_20261201.sql\",\n   \"status\": \"active\",\n   \"also\": [\n    \"2026-11-25T10:51:12+09:00 실행 시 아래 오류 발생합니다. <pasted_content id=\\\"ddb7\\\"> TODAY THIS_MON LAST_DAILY_40 WEEKLY_1116 DAILY_1116 ALREADY_CNT -------- -------- -------------------------------------------------------------------------\",\n    \"2026-11-25T11:39:48+09:00 디비버에서 아래 쿼리 실행 시 오류 발생 합니다.확인 요청 <pasted_content id=\\\"ddb7\\\"> SELECT X.SQL_TEXT FROM ( SELECT CAST('MERGE INTO SCM_ADM_LOOKUP_MASTER T USING (SELECT ' AS NVARCHAR(MAX)) + CASE WHEN M.LOOKUP_TYPE IS NULL\",\n    \"2026-11-25T11:46:26+09:00 디비버에서 동일 오류 계속 발생합니다.\",\n    \"2026-12-01T11:04:32+09:00 ORACLE SSP BATCH JOB 실행 쿼리 입니다. MSSQL 에서 실행할 수 있도록 변환 해주세요. <pasted_content id=\\\"46fa\\\"> CALL PR_SSP_ANL_SHIP_PLAN_40_BALANCE(); -- 5분 21초 --3분 38초 --3분43초 CALL PR_SSP_ANL_SHIP_CONFIRM_BATCH_40 ('40', '\",\n    \"2026-12-01T11:17:29+09:00 MSSQL 에서 SSP PLAN_DATE 생성하는 쿼리 실행하는 명령 생성해주세요. 일자는 20261122 부터 20261201 까지 입니다.\",\n    \"2026-12-01T14:18:36+09:00 클라우드 MSSQL 에서 실행하도록 쿼리 생성해주세요.\"\n   ]\n  }"
+    },
+    {
+      "key": "R222",
+      "ord": 2220,
+      "pack": "mssql|oracle",
+      "text": "{\n   \"id\": \"R222\",\n   \"at\": \"2026-11-25 11:15\",\n   \"quote\": \"MSSQL 에서 추출 후 ORACLE에 등록할 때는 MERGE INTO 로 ORACLE 에 처리하도록 해주세요.\",\n   \"rule\": \"MSSQL 데이터를 Oracle 에 넣는 이관 SQL 생성기는 MERGE INTO 로 만들어 같은 SQL 을 다시 실행해도 결과가 같게 함\",\n   \"category\": \"output\",\n   \"scope\": \"tools/Analysis/ssp_it_precheck/lookup_merge_gen.py 와 같은 종류의 이관 SQL 생성기(tools/Analysis, tools/Docs, tools/DbConn 의 *_gen.py, *merge*.py), Doc/통합테스트_SSP/*.sql\",\n   \"check\": \"생성기와 생성된 .sql 에서 Oracle 대상 INSERT INTO 단독 문장을 grep 하고 MERGE INTO 로 쓰지 않은 이관 문장을 찾음\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\"\n  }"
+    },
+    {
+      "key": "R223",
+      "ord": 2230,
+      "pack": "mssql|oracle",
+      "text": "{\n   \"id\": \"R223\",\n   \"at\": \"2026-11-25 11:17\",\n   \"quote\": \"시간이 많이 걸리는 이유가 있을까요? \\n제 생각에 MSSQL 에서 실행해서 결과를 MERGE INTO 문장으로 넣을 수 있도록 결과를 도출하고, 이를 복사해서 ORACLE 에서 실행하면 될 것 같은데, 어떤 작업을 진행 중일까요?\",\n   \"rule\": \"MSSQL → Oracle 데이터 이관은 MSSQL 에서 실행하면 Oracle 용 MERGE INTO 문장을 결과로 내는 쿼리를 주고 사용자가 그 결과를 Oracle 에서 실행하게 함. AI 가 행 단위 추출, 변환, 적재를 직접 돌리지 않음\",\n   \"category\": \"speed\",\n   \"scope\": \"tools/Analysis/ssp_it_precheck/lookup_emptyconv.py, lookup_merge_gen.py, lookup_merge_verify.py, Doc/통합테스트_SSP/SSP_LOOKUP_이관_2_확인_ORACLE_20261125.sql, 같은 종류의 이관 생성기(tools/Analysis/**, tools/DbConn/**)\",\n   \"check\": \"이관 생성기에서 MSSQL 조회 결과를 파이썬으로 받아 Oracle 에 행마다 INSERT 하는 코드(cursor.execute 반복, executemany)를 grep 하고 문장 생성 쿼리 방식인지 확인함\",\n   \"fixedIn\": \"Claude Code 2026-11-25T11:17 tools/Analysis/ssp_it_precheck/lookup_emptyconv.py, tools/Analysis/ssp_it_precheck/lookup_merge_gen.py, tools/Analysis/ssp_it_precheck/lookup_merge_verify.py, Doc/통합테스트_SSP/SSP_LOOKUP_이관_2_확인_ORACLE_20261125.sql\",\n   \"status\": \"active\"\n  }"
+    },
+    {
+      "key": "R224",
+      "ord": 2240,
+      "pack": "oracle",
+      "text": "{\n   \"id\": \"R224\",\n   \"at\": \"2026-11-25 11:27\",\n   \"quote\": \"그리고 오라클의 lookup table 은 backup 받는 쿼리도 추가해주세요.\",\n   \"rule\": \"Oracle 테이블에 이관, 덮어쓰기 SQL 을 주는 생성기는 적용 전 대상 테이블 백업 SQL 과 복원 SQL 을 함께 만들고 실행 순서(백업 → 이관 → 확인 → 복원)를 파일 이름 번호로 보임\",\n   \"category\": \"output\",\n   \"scope\": \"Doc/통합테스트_SSP/SSP_LOOKUP_이관_*.sql, tools/Analysis/ssp_it_precheck/lookup_merge_gen.py, 같은 종류의 이관 SQL 생성기와 클라우드 이관 패키지 생성기\",\n   \"check\": \"이관 SQL 묶음에 *_백업_* 과 *_복원_* 파일이 있는지 보고, 대상 테이블마다 CREATE TABLE ... AS SELECT 백업 문장이 있는지 grep 함\",\n   \"fixedIn\": \"Claude Code 2026-11-25T11:27 Doc/통합테스트_SSP/SSP_LOOKUP_이관_1_백업_ORACLE_20261125.sql, Doc/통합테스트_SSP/SSP_LOOKUP_이관_4_복원_ORACLE_20261125.sql\",\n   \"status\": \"active\",\n   \"also\": [\n    \"2026-11-25T11:27:46+09:00 backup 후 mssql 에서 추출 하고 oracle 에 저장하도록 하겠습니다.\"\n   ]\n  }"
+    },
+    {
+      "key": "R225",
+      "ord": 2250,
+      "pack": "mssql|oracle",
+      "text": "{\n   \"id\": \"R225\",\n   \"at\": \"2026-11-25 11:42\",\n   \"quote\": \"Cannot execute more than one query in one tab. Try to use multiple tabs for simultaneous query execution.\",\n   \"rule\": \"사용자가 DBeaver 에서 실행할 SQL 파일은 실행 단위마다 문장 끝 구분자(Oracle ';' 또는 '/', MSSQL ';' 또는 GO)와 빈 줄을 두고, 파일 머리 주석에 실행 방법(문장 단위 Ctrl+Enter 또는 스크립트 실행 Alt+X)을 적음\",\n   \"category\": \"output\",\n   \"scope\": \"Doc/통합테스트_SSP/SSP_LOOKUP_이관_*.sql, tools/Analysis/**, tools/Docs/** 의 사용자 실행용 SQL 생성기, 클라우드 이관 패키지 .sql\",\n   \"check\": \"생성 .sql 에서 구분자 없이 이어진 문장(';' 또는 GO 없이 다음 SELECT, MERGE, WITH 로 시작하는 줄)과 머리 주석에 실행 방법이 없는 파일을 grep 함\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\"\n  }"
+    },
+    {
+      "key": "R228",
+      "ord": 2280,
+      "pack": "csharp-winforms",
+      "text": "{\n   \"id\": \"R228\",\n   \"at\": \"2026-11-25 16:36\",\n   \"quote\": \"Roslyn 의미 분석으로 DM 파서 보완해주세요\",\n   \"rule\": \"AS-IS 파서는 Roslyn 의미 분석으로 호출 대상과 값을 해석하고 DM 외 모듈(SCP, SSP, FP, Common)에도 같은 방식을 적용함\",\n   \"category\": \"omission\",\n   \"scope\": \"tools/AsisFacts/src/Semantic.cs, CsModel.cs, Link.cs, Common.cs, Program.cs, tools/AsisFacts/asisfacts.json, Doc/asisfacts_cmp/compare.py, Doc/asisfacts 모듈별 산출\",\n   \"check\": \"asisfacts.json 과 Program.cs 의 모듈 목록에서 Semantic 단계를 거치지 않는 모듈을 찾고, compare.py 로 모듈별 구문 파싱 결과와 의미 분석 결과의 건수를 대조함\",\n   \"fixedIn\": \"Claude Code 2026-11-25T16:36 tools/AsisFacts/src/Semantic.cs, tools/AsisFacts/src/CsModel.cs, tools/AsisFacts/src/Link.cs, tools/AsisFacts/src/Common.cs, tools/AsisFacts/src/Program.cs, tools/AsisFacts/asisfacts.json, Doc/asisfacts_cmp/compare.py / Claude Code 2026-11-25T18:08 tools/AsisFacts/asisfacts.json / Claude Code 2026-11-25T18:08 tools/AsisFacts/src/Semantic.cs, tools/Harness/verify/asis_sem.py, tools/Harness/verify/facts_combosrc.py, tools/Harness/verify/facts_lockrules.py\",\n   \"status\": \"active\",\n   \"also\": [\n    \"2026-11-25T18:08:18+09:00 SCP, SSP 파서도 같은 의미 분석으로 보완해주세요\",\n    \"2026-11-25T18:08:56+09:00 VM에서의 AS-IS 파서 에도 추가로 의미분석 기능 누락되어 있으면 추가해주세요.\",\n    \"2026-11-25T19:55:14+09:00 나머지 추출기 7개도 의미 분석 연결해주세요\"\n   ]\n  }"
+    },
+    {
+      "key": "R258",
+      "ord": 2580,
+      "pack": "csharp-winforms|react-fe|spring-be",
+      "text": "{\n   \"id\": \"R258\",\n   \"at\": \"2026-11-26 18:23\",\n   \"quote\": \"C#.NET, REACT 등에 대해서도 전문자 SKILL 이 필요합니다.\",\n   \"rule\": \"VMO 컨설팅은 주제마다 해당 전문가 역할(DB, UI/UX, C#.NET, React, Spring)과 그 역할 스킬을 붙여 수행함\",\n   \"category\": \"omission\",\n   \"scope\": \"orch-consult.js 역할 목록, harness.json orch.consultSkills, .claude/agents/vm-orchestra.md, 컨설팅 AI 지시문\",\n   \"check\": \"orch-consult.js 의 역할 목록과 orch.consultSkills 키를 비교해 스킬이 비어 있는 역할을 찾음. 주제 분류 결과에 맞는 역할이 없는 주제를 찾음\",\n   \"fixedIn\": \"Claude Code 2026-11-26T18:23 orch-consult.js, tools/VibeManager/orch-consult.js / Claude Code 2026-11-26T18:21 orch-consult.js\",\n   \"status\": \"active\",\n   \"also\": [\n    \"2026-11-26T18:21:11+09:00 컨설팅 시 DB 관련 질의에는 DB 전문가 입장에서 진행하고 UI/UX 에 대한 질의 시에는 UI/UX 전문자 입장에서 컨설팅을 진행해주세요. 각각의 역활별 필요한 SKILL 이 있으면 찾아서 설치하고 사용하는 것도 하나의 방법으로 보입니다.\"\n   ]\n  }"
+    },
+    {
+      "key": "R268",
+      "ord": 2680,
+      "pack": "csharp-winforms",
+      "text": "{\n   \"id\": \"R268\",\n   \"at\": \"2026-11-26 16:17\",\n   \"quote\": \"Semantic.cs 모듈별 로그도 고쳐줘\",\n   \"rule\": \"AS-IS 파서는 DM 외 모듈(SCP, SSP, FP, Common)도 DM 과 같은 형식으로 모듈별 로그를 남김\",\n   \"category\": \"omission\",\n   \"scope\": \"tools/AsisFacts/src/Semantic.cs, tools/AsisFacts/src 의 다른 *.cs 파서\",\n   \"check\": \"tools/AsisFacts/src 에서 로그 출력부가 모듈 코드를 'DM' 고정값으로 쓰거나 모듈 구분 없이 한 파일로 쓰는 곳을 찾음\",\n   \"fixedIn\": \"Claude Code 2026-11-26T16:17 tools/AsisFacts/src/Semantic.cs\",\n   \"status\": \"active\"\n  }"
+    },
+    {
+      "key": "R270",
+      "ord": 2700,
+      "pack": "playwright",
+      "text": "{\n   \"id\": \"R270\",\n   \"at\": \"2026-11-26 16:45\",\n   \"quote\": \"VM AS-IS 실측 시 필요한 지금은 녹화모드 입니다. 캡쳐만으로도 기능에 지장이 없으면 캡쳐로 변경해주세요. 기능에 지장이 있으면 지장없는 범위내의 가벼운 행위로 변경해주세요. 눈에 보이게 기동시키는 것도 현재는 필요 없어 보이니, BACKGROUND에서 실행하고 필요한 부분을 캡쳐하거나 사용할 수 있으면 그렇게 해주세요.\",\n   \"rule\": \"실측 브라우저와 런처 표시 방식은 기능에 지장 없는 가장 가벼운 방식(창 없이 실행하고 필요한 시점만 캡처)을 기본값으로 함\",\n   \"category\": \"speed\",\n   \"scope\": \"tools/AsisLive/asis_view.py, tools/AsisLive/asis_live_run.py, tools/Harness/verify/set_live_view.py, tools/Harness/harness.json, tools/VibeManager/steps.json, quick.json, TO-BE 실측 Playwright 설정(tools/\",\n   \"check\": \"harness.json 의 AS-IS, TO-BE 표시 방식 기본값이 녹화, 창 띄우기인지 보고, 실측 스크립트에서 녹화(ffmpeg)나 보이는 창 기동을 기본으로 켜는 곳을 찾음\",\n   \"fixedIn\": \"Claude Code 2026-11-26T16:45 tools/AsisLive/asis_view.py, tools/Harness/harness.json, tools/AsisLive/asis_live_run.py, tools/Harness/verify/set_live_view.py, tools/VibeManager/steps.json, tools/VibeManager/quick.json\",\n   \"status\": \"active\"\n  }"
+    },
+    {
+      "key": "R287",
+      "ord": 2870,
+      "pack": "csharp-winforms",
+      "text": "{\n   \"id\": \"R287\",\n   \"at\": \"2026-11-30 09:53\",\n   \"quote\": \"순서 고치기\",\n   \"rule\": \"병렬로 처리하는 생성기는 결과 행 순서와 번호를 입력 순서대로 정해 같은 입력이면 출력 파일이 같음\",\n   \"category\": \"output\",\n   \"scope\": \"tools/AsisFacts/src/Program.cs, 병렬 추출을 쓰는 tools/Harness/verify, tools/Docs, tools/E2E 생성기\",\n   \"check\": \"Parallel, ThreadPool, ProcessPool, as_completed, imap_unordered 를 쓰면서 쓰기 전 정렬이 없는 생성기를 찾고, 같은 입력으로 두 번 돌려 파일이 같은지 비교\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\"\n  }"
+    },
+    {
+      "key": "R324",
+      "ord": 3240,
+      "pack": "oracle",
+      "text": "{\n   \"id\": \"R324\",\n   \"at\": \"2026-11-25 14:58\",\n   \"quote\": \"클라우드에서 05 실행시에도 오류 발생, 20 실행 시 아래 오류 발생 합니다. \\n\\n> FOUND 보완 구간 1345~1361줄 \\n\\n  \\n\\nDECLARE \\n\\n* \\n\\n오류 발생 행: 1: \\n\\nORA-01031: 권한이 불충분합니다 \\n\\nORA-06512:  97행 \\n\\n  \\n\\nhttps://docs.oracle.com/error-help/db/ora-01031/ \\n\\n  \\n\\n  \\n\\nMore Details : \\n\\nhttps://docs.oracle.com/error-help/db/ora-01031/ \\n\\nhttps://docs.oracle.com/error-help/db/ora-06512/ \\n\\n경과 시간: 00:00:00.338\",\n   \"rule\": \"클라우드 이관 SQL 생성기는 실행 앞부분에서 로그인 계정, CURRENT_SCHEMA, 필요한 권한을 확인해 대상 스키마와 다르거나 권한이 없으면 사유와 조치 문구를 출력하고 변경 전에 멈춤\",\n   \"category\": \"output\",\n   \"scope\": \"tools/CloudPkg/cloud_pkg.py, tools/CloudPkg/patchgen.py 가 만드는 실행 SQL 전부\",\n   \"check\": \"생성 SQL 앞부분에 SYS_CONTEXT('USERENV','CURRENT_SCHEMA') 확인이 있는지 확인. cloud_pkg.py, patchgen.py 에서 CURRENT_SCHEMA 검색 0건\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\"\n  }"
+    },
+    {
+      "key": "R326",
+      "ord": 3260,
+      "pack": "oracle",
+      "text": "{\n   \"id\": \"R326\",\n   \"at\": \"2026-11-26 14:00\",\n   \"quote\": \"클라우드에서 20 실행 시 아래 오류 발생 \\n\\n> SKIP  PACKAGE PKG_DMF0082 — 이미 사내와 같음 · 원문 무변경 \\n\\n  \\n\\n  \\n\\nPL/SQL 프로시저가 성공적으로 완료되었습니다. \\n\\n  \\n\\nDECLARE \\n\\n* \\n\\n오류 발생 행: 1: \\n\\nORA-20011: 중단 — PACKAGE BODY PKG_DMF0082 변경 3 기준 문구 0건(1 기대) · 클라우드 원문이 기준본과 다름 → 전체 메뉴 패키지 사용. 원문 무변경 \\n\\nORA-06512:  36행 \\n\\nORA-06512:  134행 \\n\\n  \\n\\nhttps://docs.oracle.com/error-help/db/ora-20011/ \\n\\n  \\n\\n  \\n\\nMore Details : \\n\\nhttps://docs.oracle.com/error-h\",\n   \"rule\": \"클라우드 수정본 생성기는 바꿀 구간마다 클라우드 원문에 이미 반영됐는지, 기준 문구가 있는지를 나눠 판정해 이미 반영된 구간은 건너뛰고, 기준 문구가 없는 구간은 객체명, 구간 번호, 대신 쓸 파일을 출력함\",\n   \"category\": \"output\",\n   \"scope\": \"tools/CloudPkg/patchgen.py, tools/CloudPkg/cloud_pkg.py 수정본, 같은 치환 방식을 쓰는 이관 SQL\",\n   \"check\": \"기준 문구 건수가 1이 아닐 때 중단하는 코드에서 이미 반영된 구간 판정과 대체 파일 안내가 있는지 확인\",\n   \"fixedIn\": \"Claude Code 2026-11-26T14:00 tools/CloudPkg/patchgen.py\",\n   \"status\": \"active\"\n  }"
+    },
+    {
+      "key": "R331",
+      "ord": 3310,
+      "pack": "mssql|oracle",
+      "text": "{\n   \"id\": \"R331\",\n   \"at\": \"2026-12-01 11:27\",\n   \"quote\": \"40 DIVISION 실행했습니다. 아래와 같이 수행 시간 조회 할 수 있도록 쿼리 제공해주세요 \\n\\n<pasted_content id=\\\"46fa\\\">\\n사업부 기준\\tcompany id\\tPROGRAM_NAME\\t시작\\t종료\\t소요시간\\n40\\tHQ00\\tPR_SSP_ANL_SHIP_PLAN_40_BALANCE\\t2026-12-01 11:02:57\\t2026-12-01 11:04:37\\t01:40\\nPR_SSP_ANL_SHIP_CONFIRM_BATCH_40\\t2026-12-01 11:04:54\\t2026-12-01 11:04:56\\t00:02\\nPR_SSP_ANL_SHIP_PLAN_40\\t2026-12-01 11:05:01\\t2026-12-01 11:06:41\\t01:40\\nPR_SSP_MAIL_SHIP_REQ_MINUS_BALANCE_40\\t20\",\n   \"rule\": \"배치, SP 실행 명령을 주는 생성기는 실행 뒤 수행 시간 조회 쿼리(사업부, 법인, 프로그램, 시작, 종료, 소요시간, 상태)를 Oracle, MSSQL 판으로 함께 만들고, 사용자가 결과 양식을 주면 열 이름, 순서, 표기 형식을 그 양식대로 쓰며, 로그에 없는 값을 다른 기준으로 채우면 채운 방식을 머리 주석에 적음\",\n   \"category\": \"output\",\n   \"scope\": \"tools/Analysis/ssp_it_precheck/gen_sql_files.py, gen_cutoff_sql.py, tools/Analysis/ssp_batch_vt/gen.py, tools/Analysis/perf_check/perf_check.py, Doc/통합테스트_SSP 의 실행명령, 실행쿼리 SQL\",\n   \"check\": \"실행 명령 SQL 을 만드는 생성기에 SCM_SYS_LOG_BATCH 의 START, END 를 짝지어 소요를 내는 조회가 있는지 검색하고 ORACLE, MSSQL 짝을 확인. 사용자가 준 양식의 열 이름과 산출 쿼리 SELECT 열을 대조\",\n   \"fixedIn\": \"Claude Code 2026-12-01T11:27 Doc/통합테스트_SSP/SSP_40_배치_수행시간_조회_ORACLE_20261201.sql, Doc/통합테스트_SSP/SSP_40_배치_수행시간_조회_MSSQL_20261201.sql\",\n   \"status\": \"active\",\n   \"also\": [\n    \"2026-12-01T13:34:53+09:00 40 DIVISION 의 수행 시간을 조회하는 QUERY 을 생성한적이 있습니다. 동일하게 81/82, EE, PACKER 각각 수행 시간 조회하는 QUERY 제공해주세요.\"\n   ]\n  }"
+    },
+    {
+      "key": "R335",
+      "ord": 3350,
+      "pack": "csharp-winforms|mssql",
+      "text": "{\n   \"id\": \"R335\",\n   \"at\": \"2026-12-02 10:35\",\n   \"quote\": \"팩범위에 VB, MyPlatform, X-Platform 에 대한 파서와 분석도구까지는 추가해주세요.\",\n   \"rule\": \"AS-IS 파싱, 분석 도구는 언어(PowerBuilder, C#.NET, VB, MiPlatform, X-Platform)와 DB 별 팩으로 나누고 프로젝트 설정의 AS-IS 언어, DB 값으로 골라 씀\",\n   \"category\": \"omission\",\n   \"scope\": \"AS-IS 파서(Roslyn 기반 C# 파서, tools/Harness 파싱 스크립트), Doc/asisfacts 생성기, tools/VibeManager/rules/30_HOOK_DISPOSITION.csv PACK 분류, Doc/VM_MULTI_PROJECT_PLAN_20261202.md 팩 범위 절\",\n   \"check\": \"파서, 분석 스크립트 진입점에서 .cs, .csproj, Roslyn, MSSQL 고정 분기를 grep 해 언어 팩 선택 없이 C#.NET 만 전제하는 곳을 찾음. 플랜 팩 목록과 프로젝트 생성 화면 AS-IS 언어 선택지를 대조해 빠진 언어를 셈\",\n   \"fixedIn\": \"Claude Code 2026-12-02T10:35 Doc/VM_MULTI_PROJECT_PLAN_20261202.md\",\n   \"status\": \"active\"\n  }"
+    }
+  ]
+}

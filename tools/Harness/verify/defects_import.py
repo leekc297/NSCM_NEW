@@ -16,7 +16,9 @@ import sys
 
 import openpyxl
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 DEFAULT_DM = r'C:\TRANFILE\RECEIVE\최종 단위테스트 결과 점검 (zio 관리) _ 202600826.xlsx'
 DEFAULT_SCP = r'C:\TRANFILE\RECEIVE\SCP & SSP 단위테스트 결과 v1.0.xlsx'
 OUT = os.path.join(ROOT, 'Doc', 'verify', 'defects_baseline.csv')

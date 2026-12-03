@@ -5,7 +5,18 @@
   2026-11-25 : 블록 끝 / 가 없어 클라우드 스크립트 실행에서 PLS-00103 발생 → 사용자에게 주기 전에 이 시험을 거친다"""
 import sys, os, io, re, subprocess, tempfile
 sys.stdout.reconfigure(encoding='utf-8')
-ROOT = r'c:\Projects\NSCM'
+# 2026-12-03 VMO 20261202234731_SELF_2: 프로젝트 루트 = vibe_ctx.project_root(), 도구 폴더 = vibe_ctx.tools_root()(NSCM = 종전 값). import 실패 = 종전 계산
+import os as _vc_os, sys as _vc_sys
+_HARNESS_DIR = _vc_os.path.join(_vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.abspath(__file__)))), 'Harness')
+try:
+    if _HARNESS_DIR not in _vc_sys.path:
+        _vc_sys.path.append(_HARNESS_DIR)
+    import vibe_ctx as _vc
+    ROOT = _vc.project_root()
+    TOOLS = _vc.tools_root()
+except Exception:
+    ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+    TOOLS = _vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.abspath(__file__))))
 env = {}
 for ln in io.open(os.path.join(ROOT, '.env.asis'), encoding='utf-8', errors='replace'):
     m = re.match(r'\s*(TOBE_DB_\w+)\s*=\s*(.*)\s*$', ln)

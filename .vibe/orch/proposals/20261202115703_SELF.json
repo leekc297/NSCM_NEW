@@ -1,0 +1,104 @@
+{
+  "id": "20261202115703_SELF",
+  "at": "2026-12-02T11:57:03+09:00",
+  "ms": 1796180223194,
+  "source": "self",
+  "status": "applied",
+  "sig": "asset_class.csv 합치기와 asset_class_summary.md",
+  "title": "asset_class.csv 합치기와 asset_class_summary.md",
+  "evidence": "요청 3번 열 정의(파일, 종류, 분류, 팩 이름, AS-IS 의존, 근거 줄, 판정 방법)",
+  "targets": [
+    "Doc/vm_multi_project/p0/asset_class.csv (신규)",
+    "Doc/vm_multi_project/p0/asset_class_summary.md (신규)"
+  ],
+  "before_after": "없음 → 부분표 5개 합본 + 분류별, AS-IS 의존 Y 건수, 확인 필요 건수",
+  "verify": "합본 행 수 = 부분표 행 수 합, 빈 분류 칸 0",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T12:45:01+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T12:45:07+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:42:26), 정의 정합 통과 · 백업 태그 20261202_self1245"
+    },
+    {
+      "at": "2026-12-02T12:45:11+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T12:50:56+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T12:50:56+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(12:48:15): asset_class.csv, asset_class_summary.md 파일 없음 → 반영 뒤(12:48:47): 합본 1441행 = 부분표 합 1441, 빈 class 칸 0, (part,file,item_id) 중복 0. 교차 집계 class PACK 300, BASE-TPL 263, BASE 479, PROJECT 399, asis_dep Y 745, confirm Y 429/N 655/미기재 357 이 요약 파일 표와 같음. doc_style.py asset_class_summary.md 위반 0 · 변경 4개 파일 · 대상 목록 밖 변경 4개: Doc/VM_MULTI_PROJECT_PLAN_20261202.md, tools/Harness/gate_baseline.tsv, Doc/vm_multi_project/p0/asset_class.csv, Doc/vm_multi_project/p0/asset_class_summary.md",
+      "log": ".vibe\\logs\\2026-12-02T12-45-13_20261202115703SELF_claude_orch.log",
+      "sec": 232,
+      "costUsd": 0.9451638000000001,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "tools/Harness/gate_baseline.tsv",
+        "Doc/vm_multi_project/p0/asset_class.csv",
+        "Doc/vm_multi_project/p0/asset_class_summary.md"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_103955",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796183100215,
+  "autoFp": "ebaf6df4ae",
+  "applyStartMs": 1796183111540,
+  "verifyJudge": {
+    "at": "2026-12-02T12:49:07+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self1245",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796183456327,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u merge_asset_class.py verify (2026-12-02 12:48:47): 부분표 행 수 {1:157, 2:357, 3:471, 4:313, 5:143} 합 1441, 합본 행 수 1441, 빈 분류 칸 0, 중복 키 0, 행 수 일치 True"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p0/asset_class.csv",
+      "Doc/vm_multi_project/p0/asset_class_summary.md"
+    ],
+    "verify_result": "반영 전(12:48:15): asset_class.csv, asset_class_summary.md 파일 없음 → 반영 뒤(12:48:47): 합본 1441행 = 부분표 합 1441, 빈 class 칸 0, (part,file,item_id) 중복 0. 교차 집계 class PACK 300, BASE-TPL 263, BASE 479, PROJECT 399, asis_dep Y 745, confirm Y 429/N 655/미기재 357 이 요약 파일 표와 같음. doc_style.py asset_class_summary.md 위반 0",
+    "note": "합본 열 12개 = part, part_file, file, item_id, title, kind, class, pack, asis_dep, evidence(근거 줄), method(판정 방법), confirm(확인 필요). 부분표 2 tobe_rules 는 file 을 tools/Harness/rules/tobe_rule_registry.csv 로 채우고 confirm 은 비움(원본에 열 없음). 같은 기준을 쓰면 BASE-TPL 59건이 확인 필요에 더해짐, 미확인. 합본 스크립트는 저장소 밖 임시 폴더에 둠"
+  },
+  "snap": "prop_20261202115703_SELF"
+}

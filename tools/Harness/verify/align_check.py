@@ -13,13 +13,15 @@
   python align_check.py <MENU_ID>   → Doc/verify/<ID>/align_check.csv
 """
 import csv, os, re, sys, glob
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '_artifacts', '_diagnostics'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+sys.path.insert(0, os.path.join(ROOT, '_artifacts', '_diagnostics'))
 from ora import conn_info
 import oracledb
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CR099_TAG = '[CR-099]'  # H1 AS-IS Center → TO-BE Left = TO-BE 룰 정렬 방식 변경(2026-11-09)
-ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 NORM = {'L': 'L', 'LEFT': 'L', 'C': 'C', 'CENTER': 'C', 'R': 'R', 'RIGHT': 'R', 'GENERAL': 'L'}
 WORD = {'L': 'left', 'C': 'center', 'R': 'right'}
 

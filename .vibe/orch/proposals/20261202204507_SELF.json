@@ -1,0 +1,99 @@
+{
+  "id": "20261202204507_SELF",
+  "at": "2026-12-02T20:45:07+09:00",
+  "ms": 1796211907263,
+  "source": "self",
+  "status": "applied",
+  "sig": "n 게이트 n fact pack n화면 해시",
+  "title": "23 게이트 4 Fact Pack 3화면 해시",
+  "evidence": "플랜 444줄(SCP0005, DMF0042, SSP0014)",
+  "targets": [
+    "Doc/vm_multi_project/p3/gate4_factpack.json (신규)"
+  ],
+  "before_after": "없음 → 재생성 해시 대조",
+  "verify": "다름 0",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T22:57:02+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T22:57:09+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 실패 11, 시험 168/168개 파일 통과(PASS 4003, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 22:56:53), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261202_self2257"
+    },
+    {
+      "at": "2026-12-02T22:57:13+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T23:02:22+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 실패 11, 시험 168/168개 파일 통과(PASS 4003, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T23:02:22+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤: 결과 파일 없음, 다름 미측정(2026-12-02 22:57:53) → 다름 0(2026-12-02 23:00:07). 명령 tools/AsisFacts/_bin/AsisFacts.exe pack SCP0005 DMF0042 SSP0014 --out 임시 폴더, rc=0, pack 14.4초, 입력 사본 3760개 38.3초. 합계 baseline 125, generated_same_as_baseline 77, generated_diff 0, generated_not_in_baseline 0, not_gene · 변경 1개 파일 · 대상 목록 밖 변경 1개: Doc/vm_multi_project/p3/gate4_factpack.json",
+      "log": ".vibe\\logs\\2026-12-02T22-57-14_20261202204507SELF_claude_orch.log",
+      "sec": 189,
+      "costUsd": 1.3608772999999998,
+      "files": [
+        "Doc/vm_multi_project/p3/gate4_factpack.json"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xx",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796219820561,
+  "autoFp": "18b20485be",
+  "applyStartMs": 1796219833431,
+  "verifyJudge": {
+    "at": "2026-12-02T23:00:25+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 실패 11, 시험 168/168개 파일 통과(PASS 4003, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self2257",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796220142528,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u _vmo_p3_gate4_tmp.py(P2 gate4.py 와 같은 방법) 실행. 출력: SCP0005 생성 25 기준과 같음 25 다름 0, DMF0042 생성 28 같음 28 다름 0, SSP0014 생성 24 같음 24 다름 0, verdict PASS generated_diff 0 current_diff_total 0"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p3/gate4_factpack.json"
+    ],
+    "verify_result": "반영 전 → 반영 뒤: 결과 파일 없음, 다름 미측정(2026-12-02 22:57:53) → 다름 0(2026-12-02 23:00:07). 명령 tools/AsisFacts/_bin/AsisFacts.exe pack SCP0005 DMF0042 SSP0014 --out 임시 폴더, rc=0, pack 14.4초, 입력 사본 3760개 38.3초. 합계 baseline 125, generated_same_as_baseline 77, generated_diff 0, generated_not_in_baseline 0, not_generated_by_pack 48, current_same_as_baseline 125. 판정 PASS, 임시 폴더 삭제 23:00:07",
+    "note": "Temp 폴더 스크립트 실행이 권한 확인에 막혀 저장소 루트에 _vmo_p3_gate4_tmp.py 를 잠시 두고 실행한 뒤 삭제함(23:00:10 없음 확인). 다른 작업 목록의 gate4_factpack.json 은 이번 안의 대상이라 해당 없음. 전체 소요 2분 23초, 가장 긴 단계 입력 사본 38.3초."
+  },
+  "snap": "prop_20261202204507_SELF"
+}

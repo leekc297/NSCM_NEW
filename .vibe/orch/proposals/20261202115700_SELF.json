@@ -1,0 +1,99 @@
+{
+  "id": "20261202115700_SELF",
+  "at": "2026-12-02T11:57:00+09:00",
+  "ms": 1796180220376,
+  "source": "self",
+  "status": "applied",
+  "sig": "asset_class 부분표 n 룰 hook n종",
+  "title": "asset_class 부분표 1: 룰 hook 157종",
+  "evidence": "tools/VibeManager/rules/30_HOOK_DISPOSITION.csv(플랜 4.2절 출발점), Doc/_rules_v2/hooks",
+  "targets": [
+    "Doc/vm_multi_project/p0/asset_class_parts/hooks.csv (신규)"
+  ],
+  "before_after": "없음 → 기술 낱말 grep 1차 분류 + 원문 인용 줄 근거, AS-IS 의존 Y/N",
+  "verify": "행 수 = .bak 을 뺀 hook md 수",
+  "rollback": "폴더 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T12:36:36+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T12:36:48+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:36:27), 정의 정합 통과 · 백업 태그 20261202_self1236"
+    },
+    {
+      "at": "2026-12-02T12:36:52+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T12:42:27+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T12:42:27+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 2026-12-02 12:38:07: hooks.csv 없음(행 0), hook 폴더 160개 중 .bak 3개 → 반영 뒤 12:38:52: 'rows 157 md(.bak 제외) 157 match True', 'ids unique 157', 줄 158. 분류 결과 PACK 144, BASE-TPL 12, BASE 1, AS-IS 의존 Y 100 N 57, 확인 필요 Y 108, 30_HOOK_DISPOSITION 대조 양쪽 차이 0건 · 변경 1개 파일 · 대상 목록 밖 변경 1개: Doc/vm_multi_project/p0/asset_class_parts/hooks.csv",
+      "log": ".vibe\\logs\\2026-12-02T12-36-52_20261202115700SELF_claude_orch.log",
+      "sec": 142,
+      "costUsd": 1.0819003999999999,
+      "files": [
+        "Doc/vm_multi_project/p0/asset_class_parts/hooks.csv"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_103955",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796182594042,
+  "autoFp": "ebaf6df4ae",
+  "applyStartMs": 1796182612130,
+  "verifyJudge": {
+    "at": "2026-12-02T12:39:17+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self1236",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796182947386,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python csv.DictReader(hooks.csv) 행 157 / glob Doc/_rules_v2/hooks/*.md(.bak 제외) 157 / match True, item_id 고유 157, grep -c '' = 158(머리글 1 + 157)"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p0/asset_class_parts/hooks.csv"
+    ],
+    "verify_result": "반영 전 2026-12-02 12:38:07: hooks.csv 없음(행 0), hook 폴더 160개 중 .bak 3개 → 반영 뒤 12:38:52: 'rows 157 md(.bak 제외) 157 match True', 'ids unique 157', 줄 158. 분류 결과 PACK 144, BASE-TPL 12, BASE 1, AS-IS 의존 Y 100 N 57, 확인 필요 Y 108, 30_HOOK_DISPOSITION 대조 양쪽 차이 0건",
+    "note": "임시 분류 스크립트 .vibe/_tmp_hooks_class.py 를 실행 뒤 삭제함(Bash heredoc 이 실행 hook 에 막혀 파일로 실행). 다른 안(rules_hooks.csv)은 읽지도 고치지도 않음. followups: [{\"title\":\"hooks.csv 2차 AI 읽기 검토(플랜 4.2 문서류 단계)\",\"evidence\":\"grep 이 코드 예시와 실사고 기록 줄까지 세어 PACK 144/157. 예 screen-create-checklist 13줄 'AS-IS .cs 처음~끝 read' 절차 1줄로 PACK, plan-complete-before-test 3줄 사고 기록의 SCP0005 로 BASE-TPL\",\"targets\":[\"Doc/vm_multi_project/p0/asset_class_parts/hooks.csv\"],\"before_after\":\"1차 grep 분류 → 본문 규칙 줄 기준 재분류 + 인용 줄 교체(confirm Y 108행 우선)\",\"verify\":\"재분류 행마다 quote 열이 규칙 본문 줄인지 표본 확인, 행 수 157 유지\",\"rollback\":\"git checkout 으로 1차 판 복원\",\"impact\":\"fix\"}]"
+  },
+  "snap": "prop_20261202115700_SELF"
+}

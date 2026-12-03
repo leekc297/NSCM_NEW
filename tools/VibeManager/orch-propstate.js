@@ -8,8 +8,8 @@ function lastOf(p, byId, keepLast) {
   return q;
 }
 const msOf = t => { const v = Date.parse(String(t || '').replace(' ', 'T')); return Number.isFinite(v) ? v : 0; };
-/** 마지막 반영 실패 시각('반영 실패 진단' 줄은 재진단 기록이라 뺌). 기록이 없으면 등록 시각 */
-function lastFailMs(p) { const f = ((p && p.history) || []).filter(h => /^반영 실패(?!\s*진단)/.test(String(h.what || '').trim())); return f.length ? msOf(f[f.length - 1].at) : Number(p && p.ms) || 0; }
+/** 마지막 반영 실패 시각('반영 실패 진단' 줄은 재진단 기록이라 뺌). 병렬 묶음 실패 줄('병렬 반영에서 합격하지 못함', 개선안 20261201180703_SELF)도 셈. 기록이 없으면 등록 시각 */
+function lastFailMs(p) { const f = ((p && p.history) || []).filter(h => /^(반영 실패(?!\s*진단)|병렬 반영에서 합격하지 못함)/.test(String(h.what || '').trim())); return f.length ? msOf(f[f.length - 1].at) : Number(p && p.ms) || 0; }
 /** 마지막 반영 실패 뒤 재진단 시각. 없으면 0 */
 function repairAfterFail(p) { const ra = p && p.repair && p.repair.at ? msOf(p.repair.at) : 0; return ra && ra >= lastFailMs(p) ? ra : 0; }
 /** done = 반영 완료(대체 안을 따라간 마지막 안 포함) · hold = 사람 판단 대기(userHold, 또는 마지막 실패 뒤 재진단 stop) · open = 그 밖 */

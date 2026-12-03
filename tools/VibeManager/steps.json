@@ -1419,6 +1419,48 @@
               "default": "SCP0007"
             }
           ]
+        },
+        {
+          "id": "PF.batchReply",
+          "title": "BATCHJOB 속도 점검 회신 정리(Doc/PERF_점검/BATCH/<모듈> 의 *_RESULT* → _회신정리.xlsx, _일괄_이어서.sql)",
+          "title_en": "BATCHJOB 속도 점검 회신 정리(Doc/PERF_점검/BATCH/<모듈> 의 *_RESULT* → _회신정리.xlsx, _일괄_이어서.sql)",
+          "kind": "python",
+          "script": "${root}/tools/Analysis/perf_check/perf_check.py",
+          "args": [
+            "reply",
+            "--module",
+            "${input:ids}",
+            "--kind",
+            "batch"
+          ],
+          "inputs": [
+            {
+              "name": "ids",
+              "prompt": "모듈 (SSP, SCP, DM, SCM)",
+              "default": "SSP"
+            }
+          ]
+        },
+        {
+          "id": "PF.uiReply",
+          "title": "UI 속도 점검 회신 정리(Doc/PERF_점검/UI/<화면ID> 의 *_RESULT* → _회신정리.xlsx, _일괄_이어서.sql)",
+          "title_en": "UI 속도 점검 회신 정리(Doc/PERF_점검/UI/<화면ID> 의 *_RESULT* → _회신정리.xlsx, _일괄_이어서.sql)",
+          "kind": "python",
+          "script": "${root}/tools/Analysis/perf_check/perf_check.py",
+          "args": [
+            "reply",
+            "--module",
+            "${input:ids}",
+            "--kind",
+            "ui"
+          ],
+          "inputs": [
+            {
+              "name": "ids",
+              "prompt": "화면 ID",
+              "default": "SCP0007"
+            }
+          ]
         }
       ]
     },

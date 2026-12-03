@@ -1,0 +1,28 @@
+{
+  "id": "20261202121716_SELF",
+  "at": "2026-12-02T12:17:16+09:00",
+  "ms": 1796181436689,
+  "source": "self",
+  "status": "pending",
+  "sig": "consumers 가 읽는 화면 csv 중 fact pack 계약 factpack_vn.json 에 없는 이름",
+  "title": "consumers 가 읽는 화면 CSV 중 Fact Pack 계약(factpack_v1.json)에 없는 이름",
+  "evidence": "tools/Docs/make_docs.py:209-210 이 Doc/asisfacts/screens/<ID>/expressions.csv, popups.csv, validations.csv 를 읽음. factpack_v1.json kinds 68종(화면 445개 스캔)에 세 이름 없음",
+  "targets": [
+    "Doc/vm_multi_project/p0/factpack_v1.json",
+    "Doc/vm_multi_project/p0/consumers.csv"
+  ],
+  "before_after": "계약에 없는 이름 미기록 → consumers 코드가 참조하는 .csv 이름 전체를 뽑아 계약 68종과 대조한 '계약 밖 이름' 목록 추가",
+  "verify": "참조 이름 집합 - 계약 이름 집합 건수와 목록 기록",
+  "rollback": "추가 목록 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202115659_SELF",
+  "kind": "fix",
+  "waitNote": ""
+}

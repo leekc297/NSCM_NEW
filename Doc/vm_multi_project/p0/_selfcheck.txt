@@ -1,0 +1,50 @@
+# P0 결과 파일 자체 검증
+- 실행 2026-12-02 12:58:46
+- 검사 스크립트 = 저장소 밖 임시 파일(p0_selfcheck.py). p0 밖 파일 쓰기 0
+- 7종 = 요청 BQ20261202_103955 항목 1~7 결과 파일. 항목별 보조 파일 포함 11개
+
+## 1. 결과 파일 7종 존재
+- OK   항목 1 회귀 기준값 | baseline.json | 111,613 byte | sha256 앞 16 5f1624404ed72eec
+- OK   항목 1 회귀 기준값 | p0_paths.js | 10,512 byte | sha256 앞 16 d2c781a58dba14e3
+- OK   항목 2 Fact Pack 계약 | factpack_v1.json | 150,824 byte | sha256 앞 16 f89fd33b9031fb46
+- OK   항목 2 Fact Pack 계약 | factpack_header_variants.csv | 849 byte | sha256 앞 16 a7b64d78798130cc
+- OK   항목 2 Fact Pack 계약 | consumers.csv | 425,323 byte | sha256 앞 16 9d175f4da67d3b26
+- OK   항목 3 자산 분류표 | asset_class.csv | 616,539 byte | sha256 앞 16 645bd025b0686800
+- OK   항목 3 자산 분류표 | asset_class_summary.md | 2,217 byte | sha256 앞 16 a86b1e41b4b746f0
+- OK   항목 4 PowerBuilder 대조 | pb_gap.md | 11,326 byte | sha256 앞 16 92c0191049a92720
+- OK   항목 5 SAMWON 도구 검토 | samwon_tool_review.md | 13,328 byte | sha256 앞 16 4fa40c3e349ecbee
+- OK   항목 6 NSCM 고정 값 지도 | nscm_constants.csv | 4,203,148 byte | sha256 앞 16 000780f1ddbf039f
+- OK   항목 7 P0 결과 요약 | P0_REPORT.md | 7,874 byte | sha256 앞 16 36bef60becfc5880
+
+## 2. JSON 파싱
+- OK   baseline.json | 최상위 키 9개: id, made, note, paths, run_all, engine_selfcheck, inventory_check, screens, assets
+- OK   factpack_v1.json | 최상위 키 7개: factpack_version, generated_at, source_root, scan, column_classes, variants_file, kinds
+
+## 3. CSV 열 수 일정
+- OK   asset_class.csv | 머리글 12열, 데이터 1,441행, 열 수 다른 행 0
+- OK   consumers.csv | 머리글 6열, 데이터 2,019행, 열 수 다른 행 0
+- OK   factpack_header_variants.csv | 머리글 8열, 데이터 5행, 열 수 다른 행 0
+- OK   nscm_constants.csv | 머리글 8열, 데이터 15,830행, 열 수 다른 행 0
+- OK   asset_class_parts\hooks.csv | 머리글 16열, 데이터 157행, 열 수 다른 행 0
+- OK   asset_class_parts\rules_hooks.csv | 머리글 10열, 데이터 471행, 열 수 다른 행 0
+- OK   asset_class_parts\tobe_rules.csv | 머리글 10열, 데이터 357행, 열 수 다른 행 0
+- OK   asset_class_parts\tools.csv | 머리글 10열, 데이터 313행, 열 수 다른 행 0
+- OK   asset_class_parts\vm_items.csv | 머리글 10열, 데이터 143행, 열 수 다른 행 0
+
+## 4. p0_paths.js 구문 검사
+- OK   node --check p0_paths.js 종료 코드 0
+
+## 5. md 문장 규칙 검사(tools/Docs/doc_style.py)
+- P0_REPORT.md | 종료 코드 0
+    P0_REPORT.md | 문장 64 | 위반 0 |
+- asset_class_summary.md | 종료 코드 0
+    asset_class_summary.md | 문장 18 | 위반 0 |
+- pb_gap.md | 종료 코드 0
+    pb_gap.md | 문장 99 | 위반 0 |
+- samwon_tool_review.md | 종료 코드 0
+    samwon_tool_review.md | 문장 109 | 위반 0 |
+- 문장 규칙 위반이 있는 md 파일 0/4
+
+## 합계
+- 구조 오류(존재, JSON, CSV 열 수, 구문) 0건
+- 문장 규칙 위반 파일 0건

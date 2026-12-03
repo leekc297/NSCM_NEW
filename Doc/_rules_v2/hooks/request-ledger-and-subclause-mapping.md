@@ -94,4 +94,4 @@ Common 7행(UC-01~07)만 상수화되어 **화면별 지정 요구 92건에 기�
 - 상태 전이(PENDING→APPLIED/VERIFIED)의 '실측 근거' = **신고 증상의 재현 실측 + 정정 후 해소 실측 2축** (「재현: …」「해소: …」 표기).
   코드/룩업/배선의 **존재 확인은 전이 근거 불인정** (존재 ≠ 동작).
 - APPLIED = "사내 해소 실측 + 신고환경(클라우드) 대기" 로 의미 한정. 클라우드 신고 건의 '클라우드 Y' 는 사용자 실측만.
-- 상세 6게이트(G149-1~6) = emediation-closure-symptom-reproduction.md (#149).
+- 상세 6게이트(G149-1~6) = `remediation-closure-symptom-reproduction.md` (#149).

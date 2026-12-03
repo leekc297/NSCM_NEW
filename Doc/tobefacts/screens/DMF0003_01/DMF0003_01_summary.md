@@ -1,7 +1,7 @@
 # DMF0003_01 — To-Be Fact Pack 요약
 
 - page_key: `demand/mkt-fcst-01` · feature: demand · As-is Fact Pack 없음(화면ID 미대응)
-- 파일 26 · 엔드포인트 호출 23 (미해결 2, 주석 속 4) · 이벤트 46 · 컴포넌트 사용 67 · 하드코딩 컬럼 27 · 메시지 81
+- 파일 26 · 엔드포인트 호출 23 (미해결 2, 주석 속 4) · 이벤트 48 · 컴포넌트 사용 67 · 하드코딩 컬럼 27 · 메시지 82
 - Grid 컬럼 출처: 메타(/column·titleSet) 사용 · spreadTitle(동적 헤더 SP) 사용 · 하드코딩 컬럼 정의 27건
 
 ## 1. 파일
@@ -9,27 +9,27 @@
 |---|---|---|
 | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Form.module.scss | component | 60 |
 | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Form.tsx | component | 435 |
-| features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | component | 2285 |
+| features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | component | 2362 |
 | features/demand/src/pages/mkt-fcst-01/components/modals/index.ts | index | 8 |
 | features/demand/src/pages/mkt-fcst-01/components/modals/mkt-fcst-01-modals.constants.ts | constants | 222 |
 | features/demand/src/pages/mkt-fcst-01/components/modals/ModelPopupModal.tsx | component | 209 |
-| features/demand/src/pages/mkt-fcst-01/components/modals/PrdnCtryModal.tsx | component | 218 |
+| features/demand/src/pages/mkt-fcst-01/components/modals/PrdnCtryModal.tsx | component | 321 |
 | features/demand/src/pages/mkt-fcst-01/components/modals/SspSyncCompareModal.tsx | component | 123 |
 | features/demand/src/pages/mkt-fcst-01/components/modals/SspSyncResultModal.tsx | component | 83 |
 | features/demand/src/pages/mkt-fcst-01/index.ts | index | 2 |
-| features/demand/src/pages/mkt-fcst-01/mkt-fcst-01.constants.ts | constants | 391 |
+| features/demand/src/pages/mkt-fcst-01/mkt-fcst-01.constants.ts | constants | 394 |
 | features/demand/src/pages/mkt-fcst-01/mkt-fcst-01.types.ts | types | 72 |
 | features/demand/src/pages/mkt-fcst-01/MktFcst01.module.scss | style | 116 |
-| features/demand/src/pages/mkt-fcst-01/MktFcst01.tsx | page | 1223 |
+| features/demand/src/pages/mkt-fcst-01/MktFcst01.tsx | page | 1222 |
 | features/demand/src/pages/mkt-fcst-01/useMktFcst01Store.ts | store | 585 |
-| features/demand/src/pages/mkt-fcst-01/utils/mkt-fcst-01.cell.ts | util | 24 |
+| features/demand/src/pages/mkt-fcst-01/utils/mkt-fcst-01.cell.ts | util | 49 |
 | features/demand/src/pages/mkt-fcst-01/utils/mkt-fcst-01.comboDebug.ts | util | 261 |
 | features/demand/src/pages/mkt-fcst-01/utils/mkt-fcst-01.division.ts | util | 160 |
 | features/demand/src/pages/mkt-fcst-01/utils/mkt-fcst-01.editLock.ts | util | 297 |
 | features/demand/src/pages/mkt-fcst-01/utils/mkt-fcst-01.gridCombos.ts | util | 597 |
 | features/demand/src/pages/mkt-fcst-01/utils/mkt-fcst-01.merge.ts | util | 229 |
 | features/demand/src/pages/mkt-fcst-01/utils/mkt-fcst-01.recalc.ts | util | 404 |
-| features/demand/src/pages/mkt-fcst-01/utils/mkt-fcst-01.save.ts | util | 235 |
+| features/demand/src/pages/mkt-fcst-01/utils/mkt-fcst-01.save.ts | util | 237 |
 | features/demand/src/pages/mkt-fcst-01/utils/mkt-fcst-01.searchCombos.ts | util | 151 |
 | features/demand/src/pages/mkt-fcst-01/utils/mkt-fcst-01.sspSync.ts | util | 46 |
 | features/demand/src/pages/mkt-fcst-01/utils/mkt-fcst-01.validate.ts | util | 214 |
@@ -37,16 +37,16 @@
 ## 2. 엔드포인트 (URL 단위, 살아있는 코드만)
 | url | kind | calls | resolved | where |
 |---|---|---|---|---|
-| (useTabComboQueries) | hook | 9 | Y | MktFcst01Form.tsx:62 MktFcst01Form.tsx:99 MktFcst01Grid.tsx:291 MktFcst01Grid.tsx:476 MktFcst01Grid.tsx:528 MktFcst01Grid.tsx:661 |
-| {?param} | http | 1 | N | MktFcst01Grid.tsx:597 |
-| {?buildVmiLookupParam(editedRowRec,division)} | http | 1 | N | MktFcst01Grid.tsx:1639 |
+| (useTabComboQueries) | hook | 9 | Y | MktFcst01Form.tsx:62 MktFcst01Form.tsx:99 MktFcst01Grid.tsx:296 MktFcst01Grid.tsx:481 MktFcst01Grid.tsx:533 MktFcst01Grid.tsx:666 |
+| {?param} | http | 1 | N | MktFcst01Grid.tsx:602 |
+| {?buildVmiLookupParam(editedRowRec,division)} | http | 1 | N | MktFcst01Grid.tsx:1662 |
 | DMF0003_01/modelPopup//call-proc | hook | 1 | Y | ModelPopupModal.tsx:80 |
-| DMF0003_01/prdnCtry//call-proc | hook | 1 | Y | PrdnCtryModal.tsx:52 |
+| DMF0003_01/prdnCtry//call-proc | hook | 1 | Y | PrdnCtryModal.tsx:60 |
 | DMF0003_01/sspCompare//call-proc | hook | 1 | Y | SspSyncCompareModal.tsx:60 |
-| DMF0003_01/dayRange//call-proc | hook | 1 | Y | MktFcst01.tsx:114 |
-| DMF0003_01/Mkt Fcst//call-proc | hook | 1 | Y | MktFcst01.tsx:294 |
-| DMF0003_01/spreadTitle//call-proc | hook | 1 | Y | MktFcst01.tsx:304 |
-| /DMF0003_01/Mkt Fcst/SAVE/call-proc | http | 1 | Y | MktFcst01.tsx:789 |
+| DMF0003_01/dayRange//call-proc | hook | 1 | Y | MktFcst01.tsx:112 |
+| DMF0003_01/Mkt Fcst//call-proc | hook | 1 | Y | MktFcst01.tsx:292 |
+| DMF0003_01/spreadTitle//call-proc | hook | 1 | Y | MktFcst01.tsx:302 |
+| /DMF0003_01/Mkt Fcst/SAVE/call-proc | http | 1 | Y | MktFcst01.tsx:787 |
 | /admin/menu/DMF0003_01/column | http | 2 | Y | useMktFcst01Store.ts:349 useMktFcst01Store.ts:376 |
 | DMF0003_01/titleSet/SEARCH/call-proc | http | 1 | Y | useMktFcst01Store.ts:401 |
 | /admin/menu/DMF0003_01/measure | http | 1 | Y | useMktFcst01Store.ts:457 |
@@ -77,40 +77,42 @@
 | Checkbox | onChange | <arrow> set | jsx | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Form.tsx | 413 |
 | Checkbox | onChange | <arrow> set | jsx | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Form.tsx | 418 |
 | Checkbox | onChange | <arrow> set | jsx | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Form.tsx | 425 |
-| g | formatItem | formatHandler | addHandler | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 1220 |
-| g | beginningEdit | beginningEditHandler | addHandler | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 1482 |
-| g | cellEditEnded | cellEditEndedHandler | addHandler | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 1766 |
-| g.hostElement | dblclick | dblclickHandler | addEventListener | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 1846 |
-| g | cellEditEnding | editChangeHandler | addHandler | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 1857 |
-| g.hostElement | keydown | blockQtyDotKey | addEventListener | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 1866 |
-| g | cellEditEnding | truncQtyOnCommit | addHandler | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 1877 |
-| g | pastingCell | pastingCellHandler | addHandler | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 1994 |
-| g | pastedCell | pastedCellHandler | addHandler | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 1995 |
-| g | scrollPositionChanged | handleScrollInvalidate | addHandler | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 1999 |
-| g | updatedLayout | applyHeaderHeight | addHandler | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 2110 |
-| g | updatedLayout | applyDynVisibility | addHandler | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 2163 |
-| f | filterApplied | onFilterApplied | addHandler | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 2194 |
-| g | updatedLayout | applyFooter | addHandler | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 2243 |
+| g | formatItem | formatHandler | addHandler | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 1227 |
+| g | beginningEdit | beginningEditHandler | addHandler | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 1505 |
+| g | cellEditEnded | cellEditEndedHandler | addHandler | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 1815 |
+| g.hostElement | dblclick | dblclickHandler | addEventListener | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 1895 |
+| g | cellEditEnding | editChangeHandler | addHandler | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 1906 |
+| g.hostElement | keydown | blockQtyDotKey | addEventListener | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 1915 |
+| g | cellEditEnding | truncQtyOnCommit | addHandler | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 1926 |
+| g | pastingCell | pastingCellHandler | addHandler | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 2071 |
+| g | pastedCell | pastedCellHandler | addHandler | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 2072 |
+| g | scrollPositionChanged | handleScrollInvalidate | addHandler | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 2076 |
+| g | updatedLayout | applyHeaderHeight | addHandler | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 2187 |
+| g | updatedLayout | applyDynVisibility | addHandler | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 2240 |
+| f | filterApplied | onFilterApplied | addHandler | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 2271 |
+| g | updatedLayout | applyFooter | addHandler | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 2320 |
 | SearchArea | onSearch | handleSearch | jsx | features/demand/src/pages/mkt-fcst-01/components/modals/ModelPopupModal.tsx | 146 |
 | InputField | onChange | <arrow> setItemId | jsx | features/demand/src/pages/mkt-fcst-01/components/modals/ModelPopupModal.tsx | 164 |
 | InputField | onKeyDown | <arrow> handleSearch | jsx | features/demand/src/pages/mkt-fcst-01/components/modals/ModelPopupModal.tsx | 165 |
 | Button | onClick | modalClose | jsx | features/demand/src/pages/mkt-fcst-01/components/modals/ModelPopupModal.tsx | 193 |
 | Button | onClick | handleOk | jsx | features/demand/src/pages/mkt-fcst-01/components/modals/ModelPopupModal.tsx | 201 |
-| g | updatedLayout | fillLast | addHandler | features/demand/src/pages/mkt-fcst-01/components/modals/PrdnCtryModal.tsx | 86 |
-| document | click | capture | addEventListener | features/demand/src/pages/mkt-fcst-01/components/modals/PrdnCtryModal.tsx | 130 |
-| document | click | adjust | addEventListener | features/demand/src/pages/mkt-fcst-01/components/modals/PrdnCtryModal.tsx | 131 |
-| Button | onClick | modalClose | jsx | features/demand/src/pages/mkt-fcst-01/components/modals/PrdnCtryModal.tsx | 201 |
-| Button | onClick | handleSkip | jsx | features/demand/src/pages/mkt-fcst-01/components/modals/PrdnCtryModal.tsx | 202 |
-| Button | onClick | handleOk | jsx | features/demand/src/pages/mkt-fcst-01/components/modals/PrdnCtryModal.tsx | 210 |
+| g | loadedRows | <arrow> applyInitialPickRef.current | addHandler | features/demand/src/pages/mkt-fcst-01/components/modals/PrdnCtryModal.tsx | 91 |
+| g | updatedLayout | fillLast | addHandler | features/demand/src/pages/mkt-fcst-01/components/modals/PrdnCtryModal.tsx | 116 |
+| document | click | capture | addEventListener | features/demand/src/pages/mkt-fcst-01/components/modals/PrdnCtryModal.tsx | 201 |
+| document | click | adjust | addEventListener | features/demand/src/pages/mkt-fcst-01/components/modals/PrdnCtryModal.tsx | 202 |
+| DataGrid | initialized | <arrow> handleGridInitialized | jsx | features/demand/src/pages/mkt-fcst-01/components/modals/PrdnCtryModal.tsx | 285 |
+| Button | onClick | modalClose | jsx | features/demand/src/pages/mkt-fcst-01/components/modals/PrdnCtryModal.tsx | 297 |
+| Button | onClick | handleSkip | jsx | features/demand/src/pages/mkt-fcst-01/components/modals/PrdnCtryModal.tsx | 304 |
+| Button | onClick | handleOk | jsx | features/demand/src/pages/mkt-fcst-01/components/modals/PrdnCtryModal.tsx | 313 |
 | Button | onClick | modalClose | jsx | features/demand/src/pages/mkt-fcst-01/components/modals/SspSyncCompareModal.tsx | 115 |
 | Button | onClick | modalClose | jsx | features/demand/src/pages/mkt-fcst-01/components/modals/SspSyncResultModal.tsx | 75 |
-| MktFcst01Form | onSearch | handleSearch | jsx | features/demand/src/pages/mkt-fcst-01/MktFcst01.tsx | 895 |
-| MktFcst01Grid | onPopupCellDblClick | <arrow> toCellStr,isEssItemPopupBlocked,cell,setAlert,t,setPopupGroupId | jsx | features/demand/src/pages/mkt-fcst-01/MktFcst01.tsx | 925 |
-| MktFcst01Grid | onSspCompare | handleSspCompare | jsx | features/demand/src/pages/mkt-fcst-01/MktFcst01.tsx | 957 |
-| ModelPopupModal | onSelect | <arrow> spRows.find,gridRef.current?.invalidate,setPopupGroupId | jsx | features/demand/src/pages/mkt-fcst-01/MktFcst01.tsx | 1039 |
-| PrdnCtryModal | onConfirm | <arrow> Object.entries,editTrackerRef.current?.storeChange,editTrackerRef.current?.getOriginalValues().has,editTrackerRef.current?.getOriginalValues,gridRef.current?.invalidate | jsx | features/demand/src/pages/mkt-fcst-01/MktFcst01.tsx | 1081 |
-| ColumnLayoutModal | onSave | <arrow> clearGridOnSettingChange,applyColumnLayout,settings.map,settings.filter,saveTitleSet({menuId:MENU_ID,//⚠️팝업조회(위sheetName/columnType)와반드시같은값이어야한다.sheetName:SHEETS.MAIN,columnType:'C',rows:visible.map((s,i)=>({name:s.COLUMN_NAME,sortOrderNo:i+1,colWidth:s.COL_WIDTH,cellColor:s.CELL_COLOR,textColor:s.TEXT_COLOR,})),}).then,saveTitleSet | jsx | features/demand/src/pages/mkt-fcst-01/MktFcst01.tsx | 1141 |
-| MeasureSelectModal | onApply | <arrow> clearGridOnSettingChange,applyVisibleMeasures,staticMeasures[SHEETS.MAIN].map,saveTitleSet({menuId:MENU_ID,sheetName:SHEETS.MAIN,//Measure개인화—폭/색은대상이아니라미전달(빈값으로저장됨).columnType:'M',rows:selected.map((name,i)=>({name,sortOrderNo:i+1})),}).then,saveTitleSet,selected.map | jsx | features/demand/src/pages/mkt-fcst-01/MktFcst01.tsx | 1193 |
+| MktFcst01Form | onSearch | handleSearch | jsx | features/demand/src/pages/mkt-fcst-01/MktFcst01.tsx | 893 |
+| MktFcst01Grid | onPopupCellDblClick | <arrow> toCellStr,isEssItemPopupBlocked,cell,setAlert,t,setPopupGroupId | jsx | features/demand/src/pages/mkt-fcst-01/MktFcst01.tsx | 923 |
+| MktFcst01Grid | onSspCompare | handleSspCompare | jsx | features/demand/src/pages/mkt-fcst-01/MktFcst01.tsx | 955 |
+| ModelPopupModal | onSelect | <arrow> spRows.find,gridRef.current?.invalidate,setPopupGroupId | jsx | features/demand/src/pages/mkt-fcst-01/MktFcst01.tsx | 1037 |
+| PrdnCtryModal | onConfirm | <arrow> prdnCtryOptAfterChange,Object.entries,editTrackerRef.current?.storeChange,editTrackerRef.current?.getOriginalValues().has,editTrackerRef.current?.getOriginalValues,gridRef.current?.invalidate | jsx | features/demand/src/pages/mkt-fcst-01/MktFcst01.tsx | 1079 |
+| ColumnLayoutModal | onSave | <arrow> clearGridOnSettingChange,applyColumnLayout,settings.map,settings.filter,saveTitleSet({menuId:MENU_ID,//⚠️팝업조회(위sheetName/columnType)와반드시같은값이어야한다.sheetName:SHEETS.MAIN,columnType:'C',rows:visible.map((s,i)=>({name:s.COLUMN_NAME,sortOrderNo:i+1,colWidth:s.COL_WIDTH,cellColor:s.CELL_COLOR,textColor:s.TEXT_COLOR,})),}).then,saveTitleSet | jsx | features/demand/src/pages/mkt-fcst-01/MktFcst01.tsx | 1140 |
+| MeasureSelectModal | onApply | <arrow> clearGridOnSettingChange,applyVisibleMeasures,staticMeasures[SHEETS.MAIN].map,saveTitleSet({menuId:MENU_ID,sheetName:SHEETS.MAIN,//Measure개인화—폭/색은대상이아니라미전달(빈값으로저장됨).columnType:'M',rows:selected.map((name,i)=>({name,sortOrderNo:i+1})),}).then,saveTitleSet,selected.map | jsx | features/demand/src/pages/mkt-fcst-01/MktFcst01.tsx | 1192 |
 
 ## 5. 컴포넌트 사용 집계
 | component | count |
@@ -149,11 +151,11 @@
 ## 6. 하드코딩 Grid 컬럼
 | context | binding | header | width | visible | isReadOnly | dataType | via | file | line |
 |---|---|---|---|---|---|---|---|---|---|
-| mergedColumns | c.key | c.header | c.width ?? 100 | true |  |  | object | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 347 |
-| mergedColumns | col.colNm | prdnCtryHeader(col.colNm, col.colLblNm \|\| fb?.header \|\| col. | col.colWth ?? fb?.width ?? 100 | col.visible !== false |  |  | object | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 366 |
-| dynColMetas | r.COLUMN_NAME |  | spColumnWidth(r.COLUMN_WIDTH) |  |  |  | object | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 787 |
-| mainStaticColumns | c.binding | c.header | c.width | true |  |  | meta-map | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 872 |
-| mainDynamicColumns | m.binding | m.kind === 'D' ? m.leaf \|\| m.small \|\| 'SUM' : 'SUM' | m.width ?? DYN_COL_DEFAULT_WIDTH | DYN_RANK[m.kind] < DYN_RANK[bucketPrefix] ? sumYnRef.current |  |  | object | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 957 |
+| mergedColumns | c.key | c.header | c.width ?? 100 | true |  |  | object | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 352 |
+| mergedColumns | col.colNm | prdnCtryHeader(col.colNm, col.colLblNm \|\| fb?.header \|\| col. | col.colWth ?? fb?.width ?? 100 | col.visible !== false |  |  | object | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 371 |
+| dynColMetas | r.COLUMN_NAME |  | spColumnWidth(r.COLUMN_WIDTH) |  |  |  | object | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 794 |
+| mainStaticColumns | c.binding | c.header | c.width | true |  |  | meta-map | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 879 |
+| mainDynamicColumns | m.binding | m.kind === 'D' ? m.leaf \|\| m.small \|\| 'SUM' : 'SUM' | m.width ?? DYN_COL_DEFAULT_WIDTH | DYN_RANK[m.kind] < DYN_RANK[bucketPrefix] ? sumYnRef.current |  |  | object | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 964 |
 | SSP_COMPARE_COLUMNS | PROJECT_CODE | End Customer | 110 | true |  |  | meta-shape | features/demand/src/pages/mkt-fcst-01/components/modals/mkt-fcst-01-modals.constants.ts | 14 |
 | SSP_COMPARE_COLUMNS | SCM_SITE_ID | Sales Site | 150 | true |  |  | meta-shape | features/demand/src/pages/mkt-fcst-01/components/modals/mkt-fcst-01-modals.constants.ts | 23 |
 | SSP_COMPARE_COLUMNS | ITEM_ID | Model | 140 | true |  |  | meta-shape | features/demand/src/pages/mkt-fcst-01/components/modals/mkt-fcst-01-modals.constants.ts | 32 |
@@ -175,7 +177,7 @@
 | SSP_SYNC_COLUMNS | YYYYMMDD | YYYYMMDD | 90 | true |  |  | meta-shape | features/demand/src/pages/mkt-fcst-01/components/modals/mkt-fcst-01-modals.constants.ts | 185 |
 | SSP_SYNC_COLUMNS | SYNC_QTY | Sync Qty | 70 | true |  |  | meta-shape | features/demand/src/pages/mkt-fcst-01/components/modals/mkt-fcst-01-modals.constants.ts | 194 |
 | SSP_SYNC_COLUMNS | QTY | DP Qty | 70 | true |  |  | meta-shape | features/demand/src/pages/mkt-fcst-01/components/modals/mkt-fcst-01-modals.constants.ts | 205 |
-| buildGroupKeyOf | column?.binding ?? '' |  |  | column?.visible !== false |  |  | object | features/demand/src/pages/mkt-fcst-01/MktFcst01.tsx | 576 |
+| buildGroupKeyOf | column?.binding ?? '' |  |  | column?.visible !== false |  |  | object | features/demand/src/pages/mkt-fcst-01/MktFcst01.tsx | 574 |
 
 ## 7. 메시지 코드
 | code | count |
@@ -201,7 +203,8 @@
 | LBL00664 | 1 |
 | LBL00012 | 1 |
 | LBL00618 | 1 |
-| LBL01278 | 3 |
+| LBL01278 | 2 |
+| LBL01336 | 1 |
 | LBL00694 | 1 |
 | LBL00695 | 1 |
 | MSG00429 | 1 |
@@ -227,6 +230,7 @@
 | MSG00477 | 1 |
 | MSG00478 | 1 |
 | MSG01165 | 1 |
+| MSG01507 | 1 |
 | MSG00618 | 3 |
 | LBL00666 | 1 |
 | MSG00606 | 1 |
@@ -242,22 +246,22 @@
 | MSG00004 | 1 |
 
 ## 8. 주석 속 As-is 참조
-- 화면ID: DMF0003_01(25), DMF0003(23), DMF0020(20), DMF0021(8), DMF0082(7), COM0008(2), DMF0040(2), SYS0004(1), DMF0053(1), DMF0042(1), DMF0004(1)
+- 화면ID: DMF0003_01(30), DMF0003(23), DMF0020(20), DMF0021(8), DMF0082(7), COM0008(2), DMF0040(2), SYS0004(1), DMF0053(1), DMF0042(1), DMF0004(1)
 - SP/PKG: DMF0003_GET_MKT_FCST_DATA(8), DMF0003_GET_SPREAD_TITLE(6), DMF0002_GET_TITLESET_POPUP(3), PKG_DMF0003_01(2), DMF0003_GET_MKT_FCST_COMPARE_POPUP(2), DMF0003_SAVE_MKT_FCST(2), PKG_DMF0003(2), PR_GET_SHEET_COLUMN_LIST(2), PR_DETAIL_COLUMNS(1), PR_HISTORY_COLUMNS(1), P_DMF0003_01_GET_MODEL_POPUP(1), P_DMF0003_01_GET_PRDN_CTRY_POPUP(1), DMF0003_GET_BUCKET_TYPE_CODE(1), PR_GET_SHEET_MEASURE_LIST(1), PR_GET_DAY_RANGE(1), P_USER_GROUP(1), P_TEAM_ID(1), SCM0002_SET_TITLESET_POPUP(1), P_CREATED_BY(1), P_BUCKET(1)
 ## 9. 주석 처리된 코드 (현행 기능 아님)
 | kind | snippet | file | line |
 |---|---|---|---|
-| code | 비어 있을 수 있다(캐시 hit 이면 fetchRowParamCombo 가 즉시 return 하므로 무해). | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 1618 |
-| code | applyStaticCascade 는 비-insert('I' 아님) 행에서 즉시 return 하므로 EditTracker 에 | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 1958 |
+| code | 비어 있을 수 있다(캐시 hit 이면 fetchRowParamCombo 가 즉시 return 하므로 무해). | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 1641 |
+| code | applyStaticCascade 는 비-insert('I' 아님) 행에서 즉시 return 하므로 EditTracker 에 | features/demand/src/pages/mkt-fcst-01/components/MktFcst01Grid.tsx | 2022 |
 | endpoint | ⚠️ Phase 2 fallback 전용 — 정본은 admin SCM_MST_SHEET_COLUMNS 동적 fetch (fetchStaticColumns). | features/demand/src/pages/mkt-fcst-01/mkt-fcst-01.constants.ts | 86 |
-| endpoint | ⭐ mount 시 1회 admin 메타 fetch (#42/#65 동적 속성관리 baseline) | features/demand/src/pages/mkt-fcst-01/MktFcst01.tsx | 334 |
-| endpoint | queryKey(filters) 갱신 → enabled 와 함께 react-query 자동 fetch (최신 payload) | features/demand/src/pages/mkt-fcst-01/MktFcst01.tsx | 499 |
-| code | const p = dmTimeRow.CODE.split('^'); | features/demand/src/pages/mkt-fcst-01/MktFcst01.tsx | 525 |
-| code | ); | features/demand/src/pages/mkt-fcst-01/MktFcst01.tsx | 529 |
-| code | p.forEach((v, i) => { | features/demand/src/pages/mkt-fcst-01/MktFcst01.tsx | 530 |
-| code | msg = msg.replace(`{${i}}`, v); | features/demand/src/pages/mkt-fcst-01/MktFcst01.tsx | 531 |
-| code | }); | features/demand/src/pages/mkt-fcst-01/MktFcst01.tsx | 532 |
-| code | void setAlert({ type: 'alert', content: msg }); | features/demand/src/pages/mkt-fcst-01/MktFcst01.tsx | 533 |
+| endpoint | ⭐ mount 시 1회 admin 메타 fetch (#42/#65 동적 속성관리 baseline) | features/demand/src/pages/mkt-fcst-01/MktFcst01.tsx | 332 |
+| endpoint | queryKey(filters) 갱신 → enabled 와 함께 react-query 자동 fetch (최신 payload) | features/demand/src/pages/mkt-fcst-01/MktFcst01.tsx | 497 |
+| code | const p = dmTimeRow.CODE.split('^'); | features/demand/src/pages/mkt-fcst-01/MktFcst01.tsx | 523 |
+| code | ); | features/demand/src/pages/mkt-fcst-01/MktFcst01.tsx | 527 |
+| code | p.forEach((v, i) => { | features/demand/src/pages/mkt-fcst-01/MktFcst01.tsx | 528 |
+| code | msg = msg.replace(`{${i}}`, v); | features/demand/src/pages/mkt-fcst-01/MktFcst01.tsx | 529 |
+| code | }); | features/demand/src/pages/mkt-fcst-01/MktFcst01.tsx | 530 |
+| code | void setAlert({ type: 'alert', content: msg }); | features/demand/src/pages/mkt-fcst-01/MktFcst01.tsx | 531 |
 | code | 반환값 = 복원된 개인화(없으면 null). fetchStaticColumns 가 await 후 override 적용. | features/demand/src/pages/mkt-fcst-01/useMktFcst01Store.ts | 112 |
 | code | display 도 함께 맞춰 공통 DataGrid(.filter(c => c.display)) 경로와도 정합. | features/demand/src/pages/mkt-fcst-01/useMktFcst01Store.ts | 217 |
 | endpoint | ⭐ master hook §5 — Measure 동적 fetch (PIVOT 화면 의무) | features/demand/src/pages/mkt-fcst-01/useMktFcst01Store.ts | 451 |

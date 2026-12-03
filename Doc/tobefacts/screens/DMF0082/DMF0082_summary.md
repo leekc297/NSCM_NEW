@@ -22,7 +22,7 @@
 | features/demand/src/pages/forecast-price/components/modals/SavePricePeriodModal.tsx | component | 1246 |
 | features/demand/src/pages/forecast-price/components/modals/savePricePeriodModalStore.ts | store | 60 |
 | features/demand/src/pages/forecast-price/components/modals/VersionSelectModal.module.scss | component | 45 |
-| features/demand/src/pages/forecast-price/components/modals/VersionSelectModal.tsx | component | 360 |
+| features/demand/src/pages/forecast-price/components/modals/VersionSelectModal.tsx | component | 361 |
 | features/demand/src/pages/forecast-price/components/modals/versionSelectModalStore.ts | store | 43 |
 | features/demand/src/pages/forecast-price/forecast-price.constants.ts | constants | 325 |
 | features/demand/src/pages/forecast-price/forecast-price.types.ts | types | 99 |
@@ -159,9 +159,9 @@
 | PeriodField | onChange | <arrow> setSearchParams | jsx | features/demand/src/pages/forecast-price/components/modals/VersionSelectModal.tsx | 272 |
 | Checkbox | onChange | <arrow> setSearchParams | jsx | features/demand/src/pages/forecast-price/components/modals/VersionSelectModal.tsx | 282 |
 | Checkbox | onChange | <arrow> setSearchParams | jsx | features/demand/src/pages/forecast-price/components/modals/VersionSelectModal.tsx | 287 |
-| InputField | onChange | <arrow> setSearchParams | jsx | features/demand/src/pages/forecast-price/components/modals/VersionSelectModal.tsx | 300 |
-| Button | onClick | modalClose | jsx | features/demand/src/pages/forecast-price/components/modals/VersionSelectModal.tsx | 342 |
-| Button | onClick | handleApply | jsx | features/demand/src/pages/forecast-price/components/modals/VersionSelectModal.tsx | 352 |
+| InputField | onChange | <arrow> setSearchParams | jsx | features/demand/src/pages/forecast-price/components/modals/VersionSelectModal.tsx | 301 |
+| Button | onClick | modalClose | jsx | features/demand/src/pages/forecast-price/components/modals/VersionSelectModal.tsx | 343 |
+| Button | onClick | handleApply | jsx | features/demand/src/pages/forecast-price/components/modals/VersionSelectModal.tsx | 353 |
 | ForecastPriceForm | onSubmit | <arrow> handleSubmit | jsx | features/demand/src/pages/forecast-price/ForecastPrice.tsx | 952 |
 | ForecastPriceForm | onOpenVersionLookup | <arrow> setVersionModalOpen | jsx | features/demand/src/pages/forecast-price/ForecastPrice.tsx | 955 |
 | ForecastPriceForm | onBucketChange | handleBucketChange | jsx | features/demand/src/pages/forecast-price/ForecastPrice.tsx | 956 |

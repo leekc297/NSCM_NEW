@@ -1,0 +1,11 @@
+# file_path=None
+python -I -c "
+import csv,json,hashlib,os
+rows=list(csv.DictReader(open('Doc/vm_multi_project/p4/targets.csv',encoding='utf-8-sig')))
+a=[r for r in rows if r['file'].startswith('tools/Harness/verify/') and '/' not in r['file'][21:] and r['file'][21].lower() in 'abcde' and r['status']=='대상']
+for r in a:
+  b='Doc/vm_multi_project/p4/B1/backup/'+r['file']
+  ch = (not os.path.exists(b)) or open(b,'rb').read()!=open(r['file'],'rb').read()
+  if r['kind'].find('ROOT 계산')<0 or not ch: print(r['file'],r['kind'],'changed' if ch else 'same')
+print(len(a))
+"; head -2 Doc/vm_multi_project/p3/tpl_code_deferred.csv; grep -E "verify/(f|g|h|i|j|k|l)" Doc/vm_multi_project/p3/tpl_code_deferred.csv; grep -n "^def " tools/Harness/vibe_ctx.py

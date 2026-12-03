@@ -9,14 +9,14 @@
 |---|---|---|
 | features/shipping/src/pages/shipment-change-history/components/modals/ShipmentPlanRequestModal.tsx | component | 209 |
 | features/shipping/src/pages/shipment-change-history/components/ShipmentChangeHistoryForm.module.scss | component | 89 |
-| features/shipping/src/pages/shipment-change-history/components/ShipmentChangeHistoryForm.tsx | component | 403 |
+| features/shipping/src/pages/shipment-change-history/components/ShipmentChangeHistoryForm.tsx | component | 396 |
 | features/shipping/src/pages/shipment-change-history/components/ShipmentChangeHistoryGrid.tsx | component | 183 |
 | features/shipping/src/pages/shipment-change-history/index.ts | index | 2 |
 | features/shipping/src/pages/shipment-change-history/shipment-change-history.constants.ts | constants | 209 |
 | features/shipping/src/pages/shipment-change-history/shipment-change-history.types.ts | types | 25 |
 | features/shipping/src/pages/shipment-change-history/ShipmentChangeHistory.module.scss | style | 24 |
-| features/shipping/src/pages/shipment-change-history/ShipmentChangeHistory.tsx | page | 277 |
-| features/shipping/src/pages/shipment-change-history/useShipmentChangeHistoryStore.ts | store | 218 |
+| features/shipping/src/pages/shipment-change-history/ShipmentChangeHistory.tsx | page | 286 |
+| features/shipping/src/pages/shipment-change-history/useShipmentChangeHistoryStore.ts | store | 224 |
 | features/shipping/src/pages/shipment-change-history/utils/shipmentChangeHistoryColumns.ts | util | 72 |
 | features/shipping/src/pages/shipment-change-history/__asis-mapping__.md | mapping | 181 |
 
@@ -27,8 +27,8 @@
 | (useTabComboQueries) | hook | 1 | Y | ShipmentChangeHistoryForm.tsx:70 |
 | (useTabLookupQueries) | hook | 1 | Y | ShipmentChangeHistoryGrid.tsx:71 |
 | SSP0019/main//call-proc | hook | 1 | Y | ShipmentChangeHistory.tsx:77 |
-| /admin/menu/SSP0019/search-conditions | http | 1 | Y | useShipmentChangeHistoryStore.ts:172 |
-| /admin/menu/SSP0019/column | http | 1 | Y | useShipmentChangeHistoryStore.ts:196 |
+| /admin/menu/SSP0019/search-conditions | http | 1 | Y | useShipmentChangeHistoryStore.ts:177 |
+| /admin/menu/SSP0019/column | http | 1 | Y | useShipmentChangeHistoryStore.ts:202 |
 
 ## 3. procedures.d.ts 등재 시트
 (없음)
@@ -44,19 +44,19 @@
 | CustomDropdown | onChange | <arrow> set,splitMulti | jsx | features/shipping/src/pages/shipment-change-history/components/ShipmentChangeHistoryForm.tsx | 175 |
 | CustomDropdown | onChange | <arrow> set,splitMulti | jsx | features/shipping/src/pages/shipment-change-history/components/ShipmentChangeHistoryForm.tsx | 196 |
 | CustomDropdown | onChange | <arrow> set,splitMulti | jsx | features/shipping/src/pages/shipment-change-history/components/ShipmentChangeHistoryForm.tsx | 217 |
-| Checkbox | onChange | <arrow> set | jsx | features/shipping/src/pages/shipment-change-history/components/ShipmentChangeHistoryForm.tsx | 236 |
-| DatePickerCalendar | onChange | <arrow> set,date?.format | jsx | features/shipping/src/pages/shipment-change-history/components/ShipmentChangeHistoryForm.tsx | 261 |
-| DatePickerCalendar | onChange | <arrow> set,date?.format | jsx | features/shipping/src/pages/shipment-change-history/components/ShipmentChangeHistoryForm.tsx | 278 |
-| InputField | onChange | <arrow> set | jsx | features/shipping/src/pages/shipment-change-history/components/ShipmentChangeHistoryForm.tsx | 321 |
-| Button | onClick | onOpenModelPopup | jsx | features/shipping/src/pages/shipment-change-history/components/ShipmentChangeHistoryForm.tsx | 311 |
-| InputField | onChange | <arrow> set | jsx | features/shipping/src/pages/shipment-change-history/components/ShipmentChangeHistoryForm.tsx | 344 |
-| InputField | onChange | <arrow> set | jsx | features/shipping/src/pages/shipment-change-history/components/ShipmentChangeHistoryForm.tsx | 370 |
-| CustomDropdown | onChange | <arrow> set,splitMulti | jsx | features/shipping/src/pages/shipment-change-history/components/ShipmentChangeHistoryForm.tsx | 393 |
+| InputField | onChange | <arrow> set | jsx | features/shipping/src/pages/shipment-change-history/components/ShipmentChangeHistoryForm.tsx | 241 |
+| DatePickerCalendar | onChange | <arrow> set,date?.format | jsx | features/shipping/src/pages/shipment-change-history/components/ShipmentChangeHistoryForm.tsx | 266 |
+| DatePickerCalendar | onChange | <arrow> set,date?.format | jsx | features/shipping/src/pages/shipment-change-history/components/ShipmentChangeHistoryForm.tsx | 283 |
+| InputField | onChange | <arrow> set | jsx | features/shipping/src/pages/shipment-change-history/components/ShipmentChangeHistoryForm.tsx | 326 |
+| Button | onClick | onOpenModelPopup | jsx | features/shipping/src/pages/shipment-change-history/components/ShipmentChangeHistoryForm.tsx | 316 |
+| InputField | onChange | <arrow> set | jsx | features/shipping/src/pages/shipment-change-history/components/ShipmentChangeHistoryForm.tsx | 349 |
+| CustomDropdown | onChange | <arrow> set,splitMulti | jsx | features/shipping/src/pages/shipment-change-history/components/ShipmentChangeHistoryForm.tsx | 374 |
+| Checkbox | onChange | <arrow> set | jsx | features/shipping/src/pages/shipment-change-history/components/ShipmentChangeHistoryForm.tsx | 388 |
 | g | formatItem | formatItemHandler | addHandler | features/shipping/src/pages/shipment-change-history/components/ShipmentChangeHistoryGrid.tsx | 140 |
 | g.hostElement | click | clickHandler | addEventListener | features/shipping/src/pages/shipment-change-history/components/ShipmentChangeHistoryGrid.tsx | 154 |
-| ShipmentChangeHistoryForm | onSearch | handleSearch | jsx | features/shipping/src/pages/shipment-change-history/ShipmentChangeHistory.tsx | 216 |
-| ShipmentChangeHistoryForm | onOpenModelPopup | <arrow> setModelPopupOpen | jsx | features/shipping/src/pages/shipment-change-history/ShipmentChangeHistory.tsx | 217 |
-| ShipmentChangeHistoryGrid | onRequestNoClick | setRequestNo | jsx | features/shipping/src/pages/shipment-change-history/ShipmentChangeHistory.tsx | 237 |
+| ShipmentChangeHistoryForm | onSearch | handleSearch | jsx | features/shipping/src/pages/shipment-change-history/ShipmentChangeHistory.tsx | 225 |
+| ShipmentChangeHistoryForm | onOpenModelPopup | <arrow> setModelPopupOpen | jsx | features/shipping/src/pages/shipment-change-history/ShipmentChangeHistory.tsx | 226 |
+| ShipmentChangeHistoryGrid | onRequestNoClick | setRequestNo | jsx | features/shipping/src/pages/shipment-change-history/ShipmentChangeHistory.tsx | 246 |
 
 ## 5. 컴포넌트 사용 집계
 | component | count |
@@ -74,8 +74,8 @@
 | CustomDialog | 1 |
 | RequestForm | 1 |
 | SearchArea | 1 |
-| Checkbox | 1 |
 | FunctionSearchIcon | 1 |
+| Checkbox | 1 |
 | MainTitle | 1 |
 | ShipmentChangeHistoryForm | 1 |
 | SubTitle | 1 |
@@ -137,7 +137,7 @@
 |---|---|---|---|
 | endpoint | 셀콤보 dataMap 직접 fetch(design 03 §6-1) — lookupType 이 서로 달라 comboParams 단일값으로 못 실어 | features/shipping/src/pages/shipment-change-history/components/ShipmentChangeHistoryGrid.tsx | 68 |
 | endpoint | 그리드 셀 콤보 lookupType 직접 fetch(useTabLookupQueries) — comboParams 단일값으로 못 푸는 2종(design 03 §6-1). | features/shipping/src/pages/shipment-change-history/shipment-change-history.constants.ts | 42 |
-| endpoint | 진입 자동조회 금지 — keep-alive 잔여 filters 무효화(§5-7) + 컬럼메타 1회 fetch(admin 동적 속성관리). | features/shipping/src/pages/shipment-change-history/ShipmentChangeHistory.tsx | 112 |
+| endpoint | 진입 자동조회 금지 — keep-alive 잔여 filters 무효화(§5-7) + 컬럼메타 1회 fetch(admin 동적 속성관리). | features/shipping/src/pages/shipment-change-history/ShipmentChangeHistory.tsx | 121 |
 
 ## 10. __asis-mapping__.md 상태
 - 해당없음: 22

@@ -1,0 +1,103 @@
+{
+  "id": "20261202113809_SELF",
+  "at": "2026-12-02T11:38:09+09:00",
+  "ms": 1796179089716,
+  "source": "self",
+  "status": "applied",
+  "sig": "batchjob 속도 점검과 ui 속도 점검에 실행 확인 여부 선택 y 실행 n 건너뜀 기본 y 넣기",
+  "title": "BATCHJOB 속도 점검과 UI 속도 점검에 실행 확인 여부 선택(Y 실행, N 건너뜀, 기본 Y) 넣기",
+  "evidence": "quick.json:1306-1319 perfbatch 입력칸이 targets, days 뿐임. quick.json:1336-1364 perfui 에 jobInputs 와 inputsFile 이 없음. perf_check.py:656 verify() 가 _inputs.json verify 값을 읽지 않음. t_perf_job.js:18-19 가 지금 입력칸 구성을 고정함",
+  "targets": [
+    "tools/VibeManager/quick.json",
+    "tools/Analysis/perf_check/perf_check.py",
+    "tools/VibeManager/test/t_perf_job.js"
+  ],
+  "before_after": "quick.json: perfbatch jobInputs 에 LOOKUP 이관(quick.json:2209)과 같은 verify 선택칸 추가. perfui 에 같은 verify 선택칸과 inputsFile 'Doc/PERF_점검/UI/${id}/_inputs.json' 추가. 단계 이름과 순서는 그대로 둠. perf_check.py verify(): read_inputs(chain, unit).get('verify') 가 'N' 이면 DB 에 접속하지 않고 '미실행(사용자 선택 N)' 을 _검증.txt 에 쓰고 0 으로 끝냄. lookup_migrate.py:333 과 같은 방식. t_perf_job.js:18 기대값을 'targets,days,verify' 로, :19 를 '입력 verify 1칸 + inputsFile' 로 바꾸고 N 일 때 건너뛰는 검사 1건 추가",
+  "verify": "node tools/VibeManager/test/t_perf_job.js tools/VibeManager · node tools/VibeManager/test/run_all.js tools/VibeManager",
+  "rollback": "세 파일을 .bak 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03T04:42:51+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T04:42:58+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4032, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 04:42:16), 정의 정합 통과 · 백업 태그 20261203_self0442"
+    },
+    {
+      "at": "2026-12-03T04:43:02+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T04:45:36+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: quick.json 1319~1338행(perfbatch verify 선택칸), 1369~1391행(perfui verify 선택칸, inputsFile), perf_check.py 667~695행(verify N 건너뜀), t_perf_job.js 18~22행, 42~63행에 개선안 내용이 이미 있어 수정하지 않음). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-03T04:47:31+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4032, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T04:47:31+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 04:43~04:45 실행. 대상 파일 수정 없음, 반영 전 → 반영 뒤 같음: t_perf_job.js 'ALL PASS'(PASS 22) → 'ALL PASS'(PASS 22), run_all.js 'ALL OK 파일 169/169 PASS 4032 FAIL 0' → 같음 · 변경 0개 파일",
+      "log": ".vibe\\logs\\2026-12-03T04-43-03_20261202113809SELF_claude_orch.log",
+      "sec": 151,
+      "costUsd": 0.6041565999999999,
+      "files": []
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201140641_SELF_2",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796240570463,
+  "autoFp": "49f15040bb",
+  "applyStartMs": 1796240582188,
+  "verifyJudge": {
+    "at": "2026-12-03T04:45:36+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4032, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261203_self0442",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796240851289,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_perf_job.js tools/VibeManager → PASS 22, 'ALL PASS' (verify N = DB 접속 없음, 종료 코드 0, _검증.txt 미실행(사용자 선택 N) 포함) · node tools/VibeManager/test/run_all.js tools/VibeManager → 'ALL OK  파일 169/169  PASS 4032  FAIL 0', 't_perf_job.js  PASS 22  1.3s'"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-03 04:43~04:45 실행. 대상 파일 수정 없음, 반영 전 → 반영 뒤 같음: t_perf_job.js 'ALL PASS'(PASS 22) → 'ALL PASS'(PASS 22), run_all.js 'ALL OK 파일 169/169 PASS 4032 FAIL 0' → 같음",
+    "note": "quick.json 1319~1338행(perfbatch verify 선택칸), 1369~1391행(perfui verify 선택칸, inputsFile), perf_check.py 667~695행(verify N 건너뜀), t_perf_job.js 18~22행, 42~63행에 개선안 내용이 이미 있어 수정하지 않음"
+  },
+  "snap": "prop_20261202113809_SELF"
+}

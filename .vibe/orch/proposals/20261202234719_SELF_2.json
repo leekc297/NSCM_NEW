@@ -1,0 +1,141 @@
+{
+  "id": "20261202234719_SELF_2",
+  "at": "2026-12-02T23:47:19+09:00",
+  "ms": 1796222839859,
+  "source": "self",
+  "status": "applied",
+  "sig": "n vibe ctx.js 같은 경량 함수와 js python 대조 시험",
+  "title": "4 vibe-ctx.js 같은 경량 함수와 JS·Python 대조 시험",
+  "evidence": "tools/VibeManager/vibe-ctx.js:103 docPathsLocal 이 harness.json 직접 읽기, 169줄 harnessDir 값은 있으나 harness 파일 읽기 함수 없음. module.exports 247줄",
+  "targets": [
+    "tools/VibeManager/vibe-ctx.js",
+    "tools/VibeManager/test/t_vibe_ctx.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_vm_projects.js"
+  ],
+  "before_after": "resolve 만 있음 → projectRoot, harnessFile, loadHarness, screenIdRule 내보냄. t_vibe_ctx.js 에 NSCM 값 = 종전 경로 사례, Python 판과 값 대조 사례 추가",
+  "verify": "node tools/VibeManager/test/t_vibe_ctx.js ALL PASS, JS·Python 5함수 값 차이 0",
+  "rollback": "두 파일 .bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03T01:07:39+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T01:07:51+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4005, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 01:07:27), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261203_self0107"
+    },
+    {
+      "at": "2026-12-03T01:07:55+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 01:10:56",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203011055_SELF"
+    },
+    {
+      "at": "2026-12-03T01:14:42+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4020, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vibe-ctx.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-03T01:14:42+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 01:08:53 반영 전: t_vibe_ctx.js ALL PASS 26, doc_style 'vibe-ctx.js | 문장 6 | 위반 0'. 2026-12-03 01:10:35 반영 뒤: node --check 4파일 SYNTAX_OK, t_vibe_ctx.js 'ALL PASS  39'(L1 6건, L2 5건, P1 2건 추가, P1 JS·Python 5함수 6사례 값 차이 0), t_vm_projects.js 'ALL PASS  31', t_project_roundtrip.js 'ALL PASS 19/19 · 변경 4개 파일",
+      "log": ".vibe\\logs\\2026-12-03T01-07-57_20261202234719SELF2_claude_orch.log",
+      "sec": 175,
+      "costUsd": 1.3780640000000002,
+      "files": [
+        "tools/VibeManager/test/t_project_roundtrip.js",
+        "tools/VibeManager/test/t_vibe_ctx.js",
+        "tools/VibeManager/test/t_vm_projects.js",
+        "tools/VibeManager/vibe-ctx.js"
+      ]
+    },
+    {
+      "at": "2026-12-03T07:25:56+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-03T07:24:58+09:00"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxx",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_vm_projects.js"
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796227657643,
+  "autoFp": "4b39c6134e",
+  "applyStartMs": 1796227675719,
+  "verifyJudge": {
+    "at": "2026-12-03T01:10:56+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4020, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261203_self0107",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vibe-ctx.js"
+  ],
+  "appliedMs": 1796228082174,
+  "synced": [
+    "vibe-ctx.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_vibe_ctx.js 반영 전 'ALL PASS  26'(대조 사례 없음) → 반영 뒤 'ALL PASS  39', 'PASS P1 Python 실행 python 결과 6/6', 'PASS P1 JS·Python 5함수 6사례 값 차이 0'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vibe-ctx.js",
+      "tools/VibeManager/test/t_vibe_ctx.js",
+      "tools/VibeManager/test/t_vm_projects.js",
+      "tools/VibeManager/test/t_project_roundtrip.js"
+    ],
+    "verify_result": "2026-12-03 01:08:53 반영 전: t_vibe_ctx.js ALL PASS 26, doc_style 'vibe-ctx.js | 문장 6 | 위반 0'. 2026-12-03 01:10:35 반영 뒤: node --check 4파일 SYNTAX_OK, t_vibe_ctx.js 'ALL PASS  39'(L1 6건, L2 5건, P1 2건 추가, P1 JS·Python 5함수 6사례 값 차이 0), t_vm_projects.js 'ALL PASS  31', t_project_roundtrip.js 'ALL PASS 19/19', doc_style 'vibe-ctx.js | 문장 6 | 위반 0' (0 → 0)",
+    "note": "경량 함수 5개 = projectRoot, toolsRoot, harnessFile, loadHarness, screenIdRule, 시험용 liteReset. Python tools/Harness/vibe_ctx.py 510~563줄과 같은 순서(VIBE_PROJECT → cwd 위로 찾기 → 파일 폴더 위로 찾기 → 저장소 루트). 세 번째 인자 registryHome 은 시험용 목록 폴더. resolve, docPathsLocal 은 고치지 않음. run_all.js 는 지시대로 실행하지 않음(VMO 게이트 몫).",
+    "followups": [
+      {
+        "title": "docPathsLocal 이 harness.json 을 직접 읽음 → loadHarness 로 교체 검토",
+        "evidence": "tools/VibeManager/vibe-ctx.js 103줄 docPathsLocal 이 fs.readFileSync 로 harness.json 을 직접 읽음. 이번 before_after 범위 밖",
+        "targets": [
+          "tools/VibeManager/vibe-ctx.js"
+        ],
+        "before_after": "docPathsLocal 직접 읽기 → harness 경로 계산 공용화. 단 loadHarness 는 한 프로세스 안 기억이라 resolve 가 harness.json 변경을 못 보는 차이 확인 필요",
+        "verify": "node tools/VibeManager/test/t_vibe_ctx.js ALL PASS, C1·C2·C5·C6 33키 차이 0",
+        "rollback": "vibe-ctx.js .bak 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202234719_SELF_2",
+  "effectiveMs": 1796250298828,
+  "effectiveAt": "2026-12-03T07:24:58+09:00"
+}

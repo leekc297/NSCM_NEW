@@ -1,0 +1,32 @@
+{
+  "id": "20261202174945_SELF",
+  "at": "2026-12-02T17:49:45+09:00",
+  "ms": 1796201385499,
+  "source": "self",
+  "status": "pending",
+  "sig": "userrule|rn|tools/harness/verify/prereq.py|smoke재사용판정의검사엔진지문이n개파일뿐임smokeextrats가imp",
+  "title": "사용자 지시 R352 같은 문제: tools/Harness/verify/prereq.py:380 smoke 재사용 판정의 검사엔진 지문이 3개 파일뿐임. smoke-extra.ts 가 import 하는 condplan.ts, condmemo.ts, multi",
+  "evidence": "규칙 R352 \"CheckList 의 E2E, SMOKE, 검사엔진 판정은 첫 시험이 아니고 이전 결과가 PASS 이며 화면 소스와 검사엔진이 바뀌지 않았을 때만 재사용하고, 오류, 판정필요 행과 전체기능 재점검은 다시 잼\" (원래 지시 2026-12-02 16:36 \"E2E, SMOKE 등에서도 소스가 변경되거나 기능이 변경된 경우가 아니면 재사용 가능 하도록 다시 보완 할게요.\") · tools/Harness/verify/prereq.py:380 eng = [D('tools', 'E2E', 'lib', 'smoke-extra.ts'), D('tools', 'E2E', 'lib', 'nscm.ts'), D('Doc', 'e2e', 'specs', f'{mid}.smoke.spec.ts')]",
+  "targets": [
+    "tools/Harness/verify/prereq.py"
+  ],
+  "before_after": "eng 를 tools/E2E/lib/*.ts 와 tools/E2E/fixtures/*.ts 전체(또는 e2e_reuse.global_items 의 import 닫힘 지문)로 바꿈",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/Harness/verify/prereq.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "CheckList 의 E2E, SMOKE, 검사엔진 판정은 첫 시험이 아니고 이전 결과가 PASS 이며 화면 소스와 검사엔진이 바뀌지 않았을 때만 재사용하고, 오류, 판정필요 행과 전체기능 재점검은 다시 잼 규칙을 tools/Harness/verify/prereq.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R352|tools/Harness/verify/prereq.py",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261202174946_SELF"
+}

@@ -12,7 +12,7 @@
 | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.module.scss | component | 178 |
 | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | component | 748 |
 | features/admin/src/pages/notice-setup/components/NoticeSetupDialog.module.scss | component | 411 |
-| features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx | component | 451 |
+| features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx | component | 453 |
 | features/admin/src/pages/notice-setup/components/NoticeSetupForm.module.scss | component | 4 |
 | features/admin/src/pages/notice-setup/components/NoticeSetupForm.tsx | component | 112 |
 | features/admin/src/pages/notice-setup/components/NoticeSetupGrid.module.scss | component | 46 |
@@ -22,7 +22,7 @@
 | features/admin/src/pages/notice-setup/notice-setup.types.ts | types | 30 |
 | features/admin/src/pages/notice-setup/notice-setup.util.test.ts | test | 59 |
 | features/admin/src/pages/notice-setup/notice-setup.util.ts | other | 179 |
-| features/admin/src/pages/notice-setup/NoticeSetup.tsx | page | 221 |
+| features/admin/src/pages/notice-setup/NoticeSetup.tsx | page | 231 |
 | features/admin/src/pages/notice-setup/useAttachmentUpload.ts | hook | 33 |
 | features/admin/src/pages/notice-setup/useNoticeAttachments.ts | hook | 38 |
 | features/admin/src/pages/notice-setup/useNoticeImageUpload.ts | hook | 28 |
@@ -81,27 +81,27 @@
 | div | onPaste | handlePaste | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 742 |
 | div | onBlur | syncContent | jsx | features/admin/src/pages/notice-setup/components/NoticeRichTextEditor.tsx | 743 |
 | CustomDropdown | onChange | <arrow> rawSubModules.find,setDraft | jsx | features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx | 180 |
-| InputField | onChange | <arrow> setDraft | jsx | features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx | 221 |
-| input | onChange | <arrow> setDraft | jsx | features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx | 240 |
-| input | onChange | <arrow> setDraft | jsx | features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx | 250 |
-| input | onChange | <arrow> setDraft | jsx | features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx | 270 |
-| input | onChange | <arrow> setDraft | jsx | features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx | 280 |
-| DatePickerCalendar | onChange | <arrow> handleDateChange | jsx | features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx | 305 |
-| DatePickerCalendar | onChange | <arrow> handleDateChange | jsx | features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx | 322 |
-| InputField | onChange | <arrow> setDraft | jsx | features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx | 344 |
-| input | onChange | handleAttachmentChange | jsx | features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx | 361 |
-| button | onClick | <arrow> removeAttachment | jsx | features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx | 390 |
-| Button | onClick | openDraftPreview | jsx | features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx | 420 |
-| Button | onClick | onSave | jsx | features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx | 427 |
-| Button | onClick | onDelete | jsx | features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx | 435 |
-| Button | onClick | closeEditor | jsx | features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx | 443 |
+| InputField | onChange | <arrow> setDraft | jsx | features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx | 222 |
+| input | onChange | <arrow> setDraft | jsx | features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx | 241 |
+| input | onChange | <arrow> setDraft | jsx | features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx | 251 |
+| input | onChange | <arrow> setDraft | jsx | features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx | 271 |
+| input | onChange | <arrow> setDraft | jsx | features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx | 281 |
+| DatePickerCalendar | onChange | <arrow> handleDateChange | jsx | features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx | 306 |
+| DatePickerCalendar | onChange | <arrow> handleDateChange | jsx | features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx | 323 |
+| InputField | onChange | <arrow> setDraft | jsx | features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx | 346 |
+| input | onChange | handleAttachmentChange | jsx | features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx | 363 |
+| button | onClick | <arrow> removeAttachment | jsx | features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx | 392 |
+| Button | onClick | openDraftPreview | jsx | features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx | 422 |
+| Button | onClick | onSave | jsx | features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx | 429 |
+| Button | onClick | onDelete | jsx | features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx | 437 |
+| Button | onClick | closeEditor | jsx | features/admin/src/pages/notice-setup/components/NoticeSetupDialog.tsx | 445 |
 | SearchArea | onSearch | onSearch | jsx | features/admin/src/pages/notice-setup/components/NoticeSetupForm.tsx | 51 |
 | CustomDropdown | onChange | <arrow> setSearchParams | jsx | features/admin/src/pages/notice-setup/components/NoticeSetupForm.tsx | 68 |
 | CustomDropdown | onChange | <arrow> setSearchParams | jsx | features/admin/src/pages/notice-setup/components/NoticeSetupForm.tsx | 102 |
 | grid | formatItem | formatActions | addHandler | features/admin/src/pages/notice-setup/components/NoticeSetupGrid.tsx | 79 |
-| NoticeSetupForm | onSearch | handleSearch | jsx | features/admin/src/pages/notice-setup/NoticeSetup.tsx | 206 |
-| NoticeSetupDialog | onSave | handleSave | jsx | features/admin/src/pages/notice-setup/NoticeSetup.tsx | 216 |
-| NoticeSetupDialog | onDelete | handleDelete | jsx | features/admin/src/pages/notice-setup/NoticeSetup.tsx | 216 |
+| NoticeSetupForm | onSearch | handleSearch | jsx | features/admin/src/pages/notice-setup/NoticeSetup.tsx | 216 |
+| NoticeSetupDialog | onSave | handleSave | jsx | features/admin/src/pages/notice-setup/NoticeSetup.tsx | 226 |
+| NoticeSetupDialog | onDelete | handleDelete | jsx | features/admin/src/pages/notice-setup/NoticeSetup.tsx | 226 |
 
 ## 5. 컴포넌트 사용 집계
 | component | count |

@@ -21,7 +21,7 @@ const file = () => path.join(orchDir(), 'interventions.jsonl');
 const modeFile = () => path.join(orchDir(), 'rule_mode.json');
 const nowLocal = ms => (orchEv ? orchEv.nowLocal(ms) : new Date(ms || Date.now()).toISOString());
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return d; } };
-function cfg() { let h = {}; try { h = readJson(path.join(P().root, 'tools', 'Harness', 'harness.json'), {}); } catch { h = {}; } return Object.assign({}, DEF, (h && h.orch) || {}); }
+function cfg() { let h = {}; try { h = readJson(require('./vibe-ctx').harnessFileOf(P()), {}); } catch { h = {}; } return Object.assign({}, DEF, (h && h.orch) || {}); }
 const mod = n => { if (D[n]) return D[n]; try { return require(`./${n}`); } catch (e) { errlog.note('orch-ledger', `require ${n}`, e); return null; } };
 const watchM = () => D.watch || mod('orch-watch'); const stateM = () => D.state || mod('orch-state');
 
@@ -34,7 +34,7 @@ function writeAll(rows) { const keep = Date.now() - cfg().ledgerKeepDays * 86400
  *  harness.json orch.rerunAfterFix = 'none'(기본 · 보완까지만) | 'rerun'(보완 뒤 작업 재개 또는 재실행). VM 환경설정 🔁 VMO 보완 뒤 재수행 이 바꾼다. 부를 때마다 읽는다 */
 // 2026-11-20 17:2x 사용자 변경: '재수행을 초기값으로 · 보완 후 재수행했는데 다시 오류가 발생하면 2번까지는 재수행 · 3번째에도 오류면 이 작업은 재수행 하지 않음'
 //   기본 = 재수행(값이 'none' 일 때만 수행 없음). 한도 = orch.rerunMax(기본 2) · 작업·화면마다 VMO 가 다시 돌린 횟수(job-runner s.healed)
-function hcfg(root) { try { const r = root || (getPaths && getPaths().root); if (!r) return {}; const h = readJson(path.join(r, 'tools', 'Harness', 'harness.json'), {}); return (h && h.orch) || {}; } catch { return {}; } }
+function hcfg(root) { try { const r = root || (getPaths && getPaths().root); if (!r) return {}; const h = readJson(require('./vibe-ctx').harnessFileOf(r), {}); return (h && h.orch) || {}; } catch { return {}; } }
 function rerunAllowed(root) { return hcfg(root).rerunAfterFix !== 'none'; }
 function rerunMax(root) { const v = Number(hcfg(root).rerunMax); return Number.isFinite(v) && v >= 0 ? v : 2; }
 const RERUN_NOTE = '재수행 설정 = 수행 없음 · VM 환경설정 🔁 VMO 보완 뒤 재수행';

@@ -1,0 +1,76 @@
+{
+  "id": "20261202204502_SELF_2",
+  "at": "2026-12-02T20:45:02+09:00",
+  "ms": 1796211902705,
+  "source": "self",
+  "status": "superseded",
+  "sig": "n pack project 와 확인 전 행 원문 계층 등록",
+  "title": "16 PACK·PROJECT 와 확인 전 행 원문 계층 등록",
+  "evidence": "요청 '사용자 확인 전 행은 원문 그대로 둠'. PACK 300, PROJECT 399",
+  "targets": [
+    "Doc/vm_multi_project/p3/manifest.json"
+  ],
+  "before_after": "원문 계층 없음 → 확인 전 행과 PACK·PROJECT 파일을 NSCM 원문 계층(경로 참조, 복사 없음)으로 등록해 564개 파일 전부 manifest 에 있음",
+  "verify": "manifest 파일 수 564 = 분류표 파일 수",
+  "rollback": "해당 줄 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T20:48:34+09:00",
+      "by": "VMO",
+      "what": "반영 실패(준비 확인): 대상 파일 없음: Doc/vm_multi_project/p3/manifest.json. Claude 호출 없음 · 대상 재진단(반영 실패 진단)으로 넘김"
+    },
+    {
+      "at": "2026-12-02T20:54:52+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 환경 문제로 판단해 다시 시도. 원인 tools/VibeManager/orch-selfcheck.js:903-904 준비 확인이 대상 Doc/vm_multi_project/p3/manifest.json 없음으로 retarget 처리(.vibe/orch/events.jsonl:15473, 2026-12-02 20:48:35). manifest.json 은 같은 BATCH JOB B20261202_110738xx 의 선행 항목 8번 20261202204457_SELF 대상('Doc/vm_multi_project/p3/manifest.json (신규)', 12줄)이 새로 만드는 파일이고 8번 status 는 pending. 목록 .vibe/orch/batches/B20261202_110738xx.md 5줄 플랜은 8 → 16 차례인데, 11번 준비 확인이 8번 반영 전에 돌아 대상이 아직 없었음"
+    },
+    {
+      "at": "2026-12-02T20:58:47+09:00",
+      "by": "VMO",
+      "what": "반영 실패(준비 확인): 대상 파일 없음: Doc/vm_multi_project/p3/manifest.json. Claude 호출 없음 · 대상 재진단(반영 실패 진단)으로 넘김"
+    },
+    {
+      "at": "2026-12-02T21:06:36+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 환경 문제로 판단해 다시 시도. 원인 tools/VibeManager/orch-selfcheck.js:904 준비 확인이 대상 Doc/vm_multi_project/p3/manifest.json 없음으로 retarget 처리함(.vibe/orch/events.jsonl:15473 2026-12-02 20:48:35, :15495 20:58:47). 이 파일은 같은 BATCH JOB B20261202_110738xx 의 8번 20261202204457_SELF 대상('Doc/vm_multi_project/p3/manifest.json (신규)')이고 8번 status 는 pending임. 21:06 기준 p3 폴더에 manifest.json 없음(QUESTIONS.md, confirmed_base.csv, inherit_format.md, questions.csv 만 있음). 20:54:53 retry 뒤 20:58:47 재실패도 8번 반영 전이라 생김. 안의 내용, 기대값, 대상 경로 오류는 확인되지 않음"
+    },
+    {
+      "at": "2026-12-02T21:06:47+09:00",
+      "by": "VMO",
+      "what": "반영 실패(준비 확인): 대상 파일 없음: Doc/vm_multi_project/p3/manifest.json. Claude 호출 없음 · 대상 재진단(반영 실패 진단)으로 넘김"
+    },
+    {
+      "at": "2026-12-02T21:19:20+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261202211918_SELF 로 다시 올림(자동 반영). 원인 tools/VibeManager/orch-selfcheck.js:1137 이 BATCH JOB 대기 안 전부를 준비 확인하고 :904 가 대상 없음이면 apply-failed 로 바꿈. 선후 관계(.vibe/orch/batch.json:437~440, 11번 → 8번 20261202204457_SELF 대기)는 보지 않음. 8번이 새로 만들 Doc/vm_multi_project/p3/manifest.json 은 8번 pending 상태라 없음. 같은 원인 실패 3회(.vibe/orch/events.jsonl:15473 20:48:35, :15495 20:58:47, :15513 21:06:48). retry 2회(:15494, :15509)도 같은 이유로 실패"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xx",
+  "kind": "fix",
+  "autoTried": true,
+  "autoFp": "87e91e2028",
+  "preflight": {
+    "at": "2026-12-02T21:06:47+09:00",
+    "kind": "retarget",
+    "why": "대상 파일 없음: Doc/vm_multi_project/p3/manifest.json"
+  },
+  "repair": {
+    "at": "2026-12-02T21:19:18+09:00",
+    "decision": "revise",
+    "cause": "tools/VibeManager/orch-selfcheck.js:1137 이 BATCH JOB 대기 안 전부를 준비 확인하고 :904 가 대상 없음이면 apply-failed 로 바꿈. 선후 관계(.vibe/orch/batch.json:437~440, 11번 → 8번 20261202204457_SELF 대기)는 보지 않음. 8번이 새로 만들 Doc/vm_multi_project/p3/manifest.json 은 8번 pending 상태라 없음. 같은 원인 실패 3회(.vibe/orch/events.jsonl:15473 20:48:35, :15495 20:58:47, :15513 21:06:48). retry 2회(:15494, :15509)도 같은 이유로 실패",
+    "reason": "16번 안 내용은 맞고, 앞 차례 8번이 만들 파일을 기다리지 않고 미리 검사해 실패로 바뀜. 검사가 선후 관계를 기다리도록 고치는 안을 냄",
+    "log": ".vibe\\logs\\2026-12-02T21-17-14_claude_orch.log",
+    "costUsd": 0.7799490000000002,
+    "sec": 124
+  },
+  "retryN": 2,
+  "autoTries": 0,
+  "supersededBy": "20261202211918_SELF"
+}

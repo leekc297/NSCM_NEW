@@ -1,0 +1,187 @@
+{
+  "id": "20261202171748_SELF",
+  "at": "2026-12-02T17:17:48+09:00",
+  "ms": 1796199468126,
+  "source": "self",
+  "status": "applied",
+  "sig": "n. vmw 사이드바 메뉴 프롬프트 창 상태 키와 머리 표시",
+  "title": "5. VMW, 사이드바 메뉴, 프롬프트 창: 상태 키와 머리 표시",
+  "evidence": "jobs.js:98 패널 'VMW', jobs.js:170 html, 389 머리(class head), 406·410 webview JIN(작업 입력값), 570 logH. menu-view.js:310~312 webview 상태. prompt-panel.js:119~136 vibe.prompt.state, lastId",
+  "targets": [
+    "tools/VibeManager/jobs.js",
+    "tools/VibeManager/menu-view.js",
+    "tools/VibeManager/prompt-panel.js",
+    "tools/VibeManager/test/t_chain_skip_post.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_dup.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_tidy.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_job_verdict.js",
+    "tools/VibeManager/test/t_jobs_focus.js",
+    "tools/VibeManager/test/t_jobs_prog_scroll.js",
+    "tools/VibeManager/test/t_jobs_recent.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_stopleak.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_quick_tpl.js",
+    "tools/VibeManager/test/t_uidesign_job.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "VMW 머리에 프로젝트 이름, 'project' 메시지로 작업 목록 다시 읽음. JIN 을 프로젝트 id 별로 나눠 저장(NSCM 은 종전 위치). prompt-panel 키 vm-state-key 경유. 메뉴 웹뷰 상태 키에 프로젝트 id(NSCM 종전)",
+  "verify": "node --check 3파일, node test/run_all.js 중 t_jobs_* , t_menu_* PASS",
+  "rollback": "3파일 .bak 사본 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T18:53:11+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T18:53:18+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 65개 파일 실패 11, 시험 164/164개 파일 통과(PASS 3888, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 18:50:31), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261202_self1853"
+    },
+    {
+      "at": "2026-12-02T18:53:25+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02 18:57:37",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261202185736_SELF"
+    },
+    {
+      "at": "2026-12-02T18:59:29+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 65개 파일 실패 11, 시험 164/164개 파일 통과(PASS 3888, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 3개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 jobs.js, menu-view.js, prompt-panel.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-02T18:59:29+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-02 18:54:26 반영 전: node --check 3파일 CHECK_OK_3, run_all 8파일 PASS 257 FAIL 0. 18:56:11 반영 뒤 1차: menu-view.js:168 SyntaxError(한 줄 함수 안 // 주석이 줄 나머지를 주석으로 만듦) → /* */ 로 고침. 18:56:23~18:56:42 반영 뒤 2차: CHECK_OK_3, run_all 9파일 'ALL OK 파일 9/9 PASS 279 FAIL 0'. 자기 시험(임시 스크립트, 삭제함) 14건 ALL PASS(VMW 머리 · 변경 4개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/jobs.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-02T18-53-26_20261202171748SELF_claude_orch.log",
+      "sec": 245,
+      "costUsd": 1.7764484000000003,
+      "files": [
+        "Doc/_doc_style/jobs.js.style.csv",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/menu-view.js",
+        "tools/VibeManager/prompt-panel.js"
+      ]
+    },
+    {
+      "at": "2026-12-02T19:28:25+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-02T19:27:32+09:00"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738x",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_chain_skip_post.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_dup.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_tidy.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_job_verdict.js",
+    "tools/VibeManager/test/t_jobs_focus.js",
+    "tools/VibeManager/test/t_jobs_prog_scroll.js",
+    "tools/VibeManager/test/t_jobs_recent.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_stopleak.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_quick_tpl.js",
+    "tools/VibeManager/test/t_uidesign_job.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796205189571,
+  "autoFp": "29a86b1d2b",
+  "applyStartMs": 1796205205589,
+  "verifyJudge": {
+    "at": "2026-12-02T18:57:37+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 65개 파일 실패 11, 시험 164/164개 파일 통과(PASS 3888, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261202_self1853",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "jobs.js",
+    "menu-view.js",
+    "prompt-panel.js"
+  ],
+  "appliedMs": 1796205569205,
+  "synced": [
+    "jobs.js",
+    "menu-view.js",
+    "prompt-panel.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check jobs.js, menu-view.js, prompt-panel.js: 반영 전 CHECK_OK_3(18:54:26) → 반영 뒤 CHECK_OK_3(18:56:23). node test/run_all.js tools/VibeManager --only t_jobs_focus,t_jobs_prog_scroll,t_jobs_recent,t_webview_syntax,t_webview_kit,t_webview_theme_sel,t_job_list,t_job_resume(+t_wb_project_head): 반영 전 'ALL OK 파일 8/8 PASS 257 FAIL 0' → 반영 뒤 'ALL OK 파일 9/9 PASS 279 FAIL 0'. t_menu_* 시험 파일은 저장소에 없음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/jobs.js",
+      "tools/VibeManager/menu-view.js",
+      "tools/VibeManager/prompt-panel.js"
+    ],
+    "verify_result": "2026-12-02 18:54:26 반영 전: node --check 3파일 CHECK_OK_3, run_all 8파일 PASS 257 FAIL 0. 18:56:11 반영 뒤 1차: menu-view.js:168 SyntaxError(한 줄 함수 안 // 주석이 줄 나머지를 주석으로 만듦) → /* */ 로 고침. 18:56:23~18:56:42 반영 뒤 2차: CHECK_OK_3, run_all 9파일 'ALL OK 파일 9/9 PASS 279 FAIL 0'. 자기 시험(임시 스크립트, 삭제함) 14건 ALL PASS(VMW 머리 프로젝트 이름 NSCM, 삼원 <ERP> 이스케이프, 웹뷰 스크립트 구문, PID 칸, prompt-panel 직접 키 0건, menu-view boot.pid). 18:57:07 python tools/Docs/doc_style.py 3파일 --quiet: jobs.js 위반 0, menu-view.js 위반 0, prompt-panel.js 위반 0(반영 전 0, 0, 0)",
+    "note": "jobs.js: projOfP, escH, projectChanged(api) 추가와 export, 머리 #projHead, 웹뷰 PID, jinKey(NSCM=jin, 그 밖=jin:<id>), 'project' 메시지 처리(머리, 입력값 칸, 보던 작업 비움, ready 재요청). menu-view.js: projIdOf, boot.pid, 웹뷰 상태 칸(NSCM=최상위, 그 밖=p:<id>), changed() 에서 프로젝트 id 가 바뀌면 html 다시 그림. prompt-panel.js: skey(api,name)=vm-state-key.key 경유, vibe.prompt.state, vibeManager.lastId 4곳. logH(로그 높이)는 before_after 에 없어 종전대로 둠. 작업 모드 DB_ONLY 이지만 tools/VibeManager 는 FE·BE 가 아니라 차단 없음.",
+    "followups": [
+      {
+        "title": "프로젝트 전환 때 VMW 창에 'project' 메시지 보내기 연결",
+        "evidence": "jobs.projectChanged(api) 를 새로 내보냈으나 부르는 곳 0건. 전환 진입점은 workbench.js:4203 projectChanged(VM 창, VMO 창만 보냄)",
+        "targets": [
+          "tools/VibeManager/workbench.js"
+        ],
+        "before_after": "workbench.projectChanged 끝에 try { n += require('./jobs').projectChanged(api); } catch (ex) { orch-errlog note } 추가",
+        "verify": "node --check workbench.js, node test/run_all.js tools/VibeManager --only t_wb_project_head,t_jobs_focus PASS",
+        "rollback": "추가한 1줄 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202171748_SELF",
+  "effectiveMs": 1796207252351,
+  "effectiveAt": "2026-12-02T19:27:32+09:00"
+}

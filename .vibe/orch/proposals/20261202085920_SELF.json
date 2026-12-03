@@ -3,7 +3,7 @@
   "at": "2026-12-02T08:59:20+09:00",
   "ms": 1796169560851,
   "source": "self",
-  "status": "pending",
+  "status": "apply-failed",
   "sig": "pn 대기 초 합 n초 과 손 합산 n초 차이 원인 확인",
   "title": "P8 대기 초 합(20468초)과 손 합산(23522초) 차이 원인 확인",
   "evidence": ".vibe/tmp/p8_test.json SSP0005 count 20468, 개선안 evidence 23522초(07:03 분석)",
@@ -18,10 +18,84 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-02T11:17:27+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T11:18:22+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3557, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 11:15:20), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261202_self1117"
+    },
+    {
+      "at": "2026-12-02T11:18:25+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T11:20:10+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 반영 안 됨: 손 합산 23522초는 날짜(12-01~02)로 기록을 골라 전체 실행이 끝난 뒤(00:25~04:17) 돈 행 단위 재측정, 시험 실행 150건의 rows 3105.5초가 섞인 값임. 탐지기는 같은 실행 구간(_timing.csv)만 세고 rows+noResp 를 더해 20468초임. 차이 3054초 = 구간 밖 rows 3105.5초 - 구간 안 noR · 대상 파일 1개 복원",
+      "log": ".vibe\\logs\\2026-12-02T11-18-27_20261202085920SELF_claude_orch.log",
+      "sec": 101,
+      "costUsd": 0.9737494,
+      "files": []
+    },
+    {
+      "at": "2026-12-02T11:21:20+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 자동으로 풀 수 없음. 확인 결과 대기 초 탐지기 기준이 맞아 chkspeed_scan.py 에 고칠 곳이 없습니다. 다시 시도하거나 안을 고쳐도 결과가 같으니 이 안을 확인 종결로 닫을지 정해 주십시오. 원인 tools/VibeManager/orch-improve.js:747 은 applied 가 true 가 아니면 already_applied true 인 경우만 반영 완료로 넘긴다. 확인용 안(before_after '같으면 그대로 두고')에서 반영 Claude 가 탐지기 20467.6초와 직접 합 20467.6초가 같고 손 합산 23522.7초는 실행 구간 밖 rows 3105.5초(150건)가 섞인 값임을 확인했다. chkspeed_scan.py 를 고치지 않아 applied false, verified true, changed_files 0 이 나왔고 orch-improve.js:749-753 이 2026-12-02 11:20:10 에 반영 실패로 기록했다. 같은 유형의 반영 실패는 개선안 폴더 전체에서 이 1건이다."
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261202070655_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796177846445,
+  "autoFp": "16c91436cb",
+  "applyStartMs": 1796177905649,
+  "verifyJudge": {
+    "at": "2026-12-02T11:20:10+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "result": {
+    "applied": false,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u .vibe/tmp/p8_diff3.py: 방법1 탐지기 cond_waits 합 20467.6초 시험 110, 방법2 _test_timing.jsonl 직접 합(실행 구간 2026-12-01 20:09:04~12-02 00:19:49, rows+noResp) 20467.6초 시험 110 일치. 손 합산 재현(12-01~02 기록 전체, rows) 23522.7초 시험 260 조회 1117 = 구간 rows 20417.2 + 구간 밖 rows 3105.5(시험 150건, vrun RR20261202001825~RR20261202041727 9회, TMP1, TMP2, 실행 번호 없음 36건)"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "반영 전 → 반영 뒤 같음(코드 변경 없음). 탐지기 20467.6초(110건), 직접 합 20467.6초(110건), 손 합산 23522.7초(260건) 재현. python tools/Harness/verify/chkspeed_scan.py --selftest 마지막 줄 'ALL PASS'. git diff --stat tools/Harness/verify/chkspeed_scan.py 출력 없음. 2026-12-02 11:19:51",
+    "note": "손 합산 23522초는 날짜(12-01~02)로 기록을 골라 전체 실행이 끝난 뒤(00:25~04:17) 돈 행 단위 재측정, 시험 실행 150건의 rows 3105.5초가 섞인 값임. 탐지기는 같은 실행 구간(_timing.csv)만 세고 rows+noResp 를 더해 20468초임. 차이 3054초 = 구간 밖 rows 3105.5초 - 구간 안 noResp 50초. 탐지기 기준이 맞아서 before_after '같으면 그대로' 에 따라 chkspeed_scan.py 는 고치지 않음. 분석 스크립트 .vibe/tmp/p8_diff.py, p8_diff2.py, p8_diff3.py"
+  },
+  "restored": true,
+  "repair": {
+    "at": "2026-12-02T11:21:20+09:00",
+    "decision": "stop",
+    "cause": "tools/VibeManager/orch-improve.js:747 은 applied 가 true 가 아니면 already_applied true 인 경우만 반영 완료로 넘긴다. 확인용 안(before_after '같으면 그대로 두고')에서 반영 Claude 가 탐지기 20467.6초와 직접 합 20467.6초가 같고 손 합산 23522.7초는 실행 구간 밖 rows 3105.5초(150건)가 섞인 값임을 확인했다. chkspeed_scan.py 를 고치지 않아 applied false, verified true, changed_files 0 이 나왔고 orch-improve.js:749-753 이 2026-12-02 11:20:10 에 반영 실패로 기록했다. 같은 유형의 반영 실패는 개선안 폴더 전체에서 이 1건이다.",
+    "reason": "확인 결과 대기 초 탐지기 기준이 맞아 chkspeed_scan.py 에 고칠 곳이 없습니다. 다시 시도하거나 안을 고쳐도 결과가 같으니 이 안을 확인 종결로 닫을지 정해 주십시오.",
+    "log": ".vibe\\logs\\2026-12-02T11-20-34_claude_orch.log",
+    "costUsd": 0.5096404000000001,
+    "sec": 45
+  },
+  "needsUser": true,
+  "plain": {
+    "what": "P8 대기 초 합(20468초)과 손 합산(23522초) 차이 원인 확인",
+    "risk": "확인 결과 대기 초 탐지기 기준이 맞아 chkspeed_scan.py 에 고칠 곳이 없습니다. 다시 시도하거나 안을 고쳐도 결과가 같으니 이 안을 확인 종결로 닫을지 정해 주십시오.",
+    "undo": "개선안 탭에서 반려하거나 직접 지시"
+  }
 }

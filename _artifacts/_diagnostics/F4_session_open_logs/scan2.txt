@@ -1,0 +1,18 @@
+('after', 'other', False) 51
+('after', 'other', True) 3
+('after', 'vmo', False) 884
+('after', 'vmo', True) 3
+('before', 'other', False) 41
+('before', 'other', True) 75
+('before', 'vmo', False) 378
+('before', 'vmo', True) 183
+
+## ('after', 'vmo', True) samples 3
+('2026-12-01T16:01:09.897Z', '5bc63647', '[작업 모드 = DB MODE, 환경설정 값. 아래 본문보다 이 문단이 우선한다] DB 객체(PKG/SP)·DB 메타는 사내 ZIOUI1 에 직접 수정·적용한다. 화면 FE(nscm-fe)·BE(nscm-be)·공통')
+('2026-12-03T00:42:07.673Z', 'f8d42097', '답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rules/10_RULES_KEEP.md] 누락 0 안에서 가장 빠르게. 요청 항목, 검사, 검증, 보고 항목은 빼')
+('2026-12-03T00:42:17.063Z', '370a9a4d', '답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rules/10_RULES_KEEP.md] 누락 0 안에서 가장 빠르게. 요청 항목, 검사, 검증, 보고 항목은 빼')
+
+## ('after', 'other', True) samples 3
+('2026-11-27T03:41:24.083Z', '661da06f', '[작업 모드 = DB MODE, 환경설정 값. 아래 본문보다 이 문단이 우선한다] DB 객체(PKG/SP)·DB 메타는 사내 ZIOUI1 에 직접 수정·적용한다. 화면 FE(nscm-fe)·BE(nscm-be)·공통')
+('2026-12-01T12:18:20.831Z', 'da6b4c16', '[작업 모드 = DB MODE, 환경설정 값. 아래 본문보다 이 문단이 우선한다] DB 객체(PKG/SP)·DB 메타는 사내 ZIOUI1 에 직접 수정·적용한다. 화면 FE(nscm-fe)·BE(nscm-be)·공통')
+('2026-12-01T13:04:32.712Z', '634e42e0', '[작업 모드 = DB MODE, 환경설정 값. 아래 본문보다 이 문단이 우선한다] DB 객체(PKG/SP)·DB 메타는 사내 ZIOUI1 에 직접 수정·적용한다. 화면 FE(nscm-fe)·BE(nscm-be)·공통')

@@ -17,7 +17,11 @@
 """
 import csv, datetime, json, os, re, subprocess, sys, time
 
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..')); E2E = os.path.join(ROOT, 'tools', 'E2E')
+HERE = os.path.dirname(os.path.abspath(__file__))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+E2E = os.path.join(ROOT, 'tools', 'E2E')
 sys.path.insert(0, HERE)
 csv.field_size_limit(10 ** 8)
 PY = sys.executable
@@ -52,6 +56,24 @@ def run(cmd, env=None, cwd=None, tag=''):
     rc = subprocess.call(cmd, cwd=cwd or ROOT, env=dict(env or os.environ, PYTHONUNBUFFERED='1'))
     print(f'[시간] {tag or os.path.basename(str(cmd[1] if len(cmd) > 1 else cmd[0]))} · {time.time() - t0:.1f}s · rc={rc}', flush=True)
     return rc
+
+
+def play(mid, env, specs, grep, tag):
+    """2026-12-02 사용자 '미검증 재측정(RR)도 읽기 시험은 병렬로'. 고른 시험을 e2e_shard.run 으로 돌림: 지난 차례 기록에 쓰기 요청이 없는 읽기 시험은 작업자 여러 개
+       (쓰기 차단 보호, 부하·계정 기준은 CheckList 와 같음), 쓰기·처음 보는 시험은 작업자 1개 차례. 보고서·통계는 Doc/verify/<ID>/row_run/ 아래(본 실행 e2e/results.json 을 덮지 않음).
+       나눠 실행 조건이 아니면(읽기 시험 2개 미만, e2eReadPar 1, 목록 못 읽음) 종전 작업자 1개 실행. 끄기 = ROW_RUN_PAR=0"""
+    if os.environ.get('ROW_RUN_PAR') != '0':
+        t0 = time.time(); rc = None
+        print(f'$ e2e_shard.run {mid} {" ".join(specs)} --grep {grep[:300]}', flush=True)
+        try:
+            import e2e_shard as SH
+            rc = SH.run(mid, env, list(specs), ['--grep', grep], os.path.join(ROOT, 'Doc', 'verify', mid, 'row_run'), E2E)
+        except Exception as e:
+            print(f'[WARN] 나눠 실행 준비 실패({type(e).__name__}: {str(e)[:160]}), 작업자 1개 실행', flush=True); rc = None
+        if rc is not None:
+            print(f'[시간] {tag} 나눠 실행 · {time.time() - t0:.1f}s · rc={rc}', flush=True)
+            return rc
+    return run(['node', os.path.join('node_modules', '@playwright', 'test', 'cli.js'), 'test', *specs, '--grep', grep, '--workers', '1', '--reporter=list,json'], env=env, cwd=E2E, tag=tag)
 
 
 ENGINE_DEAD = re.compile(r"\[검증엔진 미기동\] 검증엔진 테스트 '(.+?)' 이 측정 전에 실패|검사기\(.{0,120}?(?:_verify|_trace|@verify|@trace).{0,120}?\)가 이 대상을 실행하지 못함")
@@ -349,7 +371,7 @@ def main(argv):
                 grep = '|'.join(re.escape(t) for t in sorted(titles)) + ('|@snap' if snap else '')
                 specs = ['_verify', '_trace'] + (['_snap'] if snap else [])
                 print(f"[INFO] 시험 {len(titles)}개{' + 스냅샷' if snap else ''}: " + ' | '.join(sorted(titles))[:400], flush=True)
-                run(['node', os.path.join('node_modules', '@playwright', 'test', 'cli.js'), 'test', *specs, '--grep', grep, '--workers', '1', '--reporter=list,json'], env=env, cwd=E2E, tag='playwright')
+                play(mid, env, specs, grep, 'playwright')
                 with open(os.path.join(vd, 'row_run_runs.jsonl'), 'a', encoding='utf-8') as f:   # 퇴행 확인(--regress)이 이번 체인에서 돈 시험을 다시 돌릴 때 씀
                     f.write(json.dumps({'at': now(), 'run': run_id, 'titles': sorted(titles), 'snap': snap, 'scn': sorted(scn), 'rows': [r['row_id'] for r in groups['e2e']]}, ensure_ascii=False) + '\n')
         if 'suite' in groups:
@@ -473,7 +495,7 @@ def regress(mid, since):
         if scn:
             env['SCN_ONLY'] = '^(?:' + '|'.join(re.escape(n) for n in scn) + ')$'
         print(f'[퇴행 확인] 이번 해소에서 돈 시험 {len(titles)}개를 행 제한 없이 1회: ' + ' | '.join(titles)[:400], flush=True)
-        run(['node', os.path.join('node_modules', '@playwright', 'test', 'cli.js'), 'test', '_verify', '_trace', *(['_snap'] if snap else []), '--grep', '|'.join(re.escape(t) for t in titles) + ('|@snap' if snap else ''), '--workers', '1', '--reporter=list,json'], env=env, cwd=E2E, tag='playwright 퇴행 확인')
+        play(mid, env, ['_verify', '_trace', *(['_snap'] if snap else [])], '|'.join(re.escape(t) for t in titles) + ('|@snap' if snap else ''), 'playwright 퇴행 확인')
         run([PY, os.path.join(HERE, 'db_orphan_sessions.py'), mid, '--kill']); run([PY, os.path.join(HERE, 'restore_touched.py'), mid, '--keep-trace']); run([PY, os.path.join(HERE, 'cleanup_marker.py'), mid])
         rc = fold(mid, asis)
         if rc:

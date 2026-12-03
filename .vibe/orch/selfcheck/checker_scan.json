@@ -1,8 +1,8 @@
 {
- "at": "2026-12-02 04:33:44",
- "ledgers": 58,
- "rows": 121150,
- "fingerprint": "2aa811d4c72d37dc",
+ "at": "2026-12-03 08:04:25",
+ "ledgers": 59,
+ "rows": 123478,
+ "fingerprint": "a5f73c2195249fa9",
  "detectors": [
   {
    "id": "K1",
@@ -113,6 +113,60 @@
  ],
  "clusters": [
   {
+   "rule_id": "X-ROW",
+   "result": "ERROR",
+   "sig": "진입점 집계 #검사 — <C>:# (미실행 검사가 남아 판정필요)",
+   "rows": 322,
+   "screens": [
+    "DMF0006",
+    "DMF0014",
+    "DMF0035",
+    "DMF0040",
+    "DMF0045",
+    "DMF0048",
+    "DMF0053",
+    "DMF0068",
+    "DMF0072",
+    "DMF0074",
+    "SCP0007",
+    "SCP0016",
+    "SCP0020",
+    "SCP0041",
+    "SCP0084",
+    "SCP0100",
+    "SCP0108",
+    "SSP0003",
+    "SSP0015",
+    "SSP0021",
+    "SSP0023",
+    "SSP0024",
+    "SSP0025",
+    "SSP0046",
+    "SSP0060",
+    "SSP0200"
+   ],
+   "samples": [
+    {
+     "menu_id": "DMF0006",
+     "row_id": "T-55232420",
+     "target": "DMF0006_CustomerModelMapping.Form_Load",
+     "evidence": "진입점 집계 1검사 — NOT_RUN:1 (미실행 검사가 남아 판정필요)"
+    },
+    {
+     "menu_id": "DMF0014",
+     "row_id": "T-1559bb7b",
+     "target": "DMF0014_CustFcstUpload.CreateSpread",
+     "evidence": "진입점 집계 4검사 — NOT_RUN:4 (미실행 검사가 남아 판정필요)"
+    },
+    {
+     "menu_id": "DMF0035",
+     "row_id": "T-5784740c",
+     "target": "DMF0035_MktFcstWaterfall.CreateSpread",
+     "evidence": "진입점 집계 4검사 — NOT_RUN:4 (미실행 검사가 남아 판정필요)"
+    }
+   ]
+  },
+  {
    "rule_id": "X-LOC",
    "result": "ERROR",
    "sig": "이 표에 구현 위치 열이 없고 행에도 파일 참조 없음 — 구현 위치 기입(대조표 서술 보강) 필요 → 기계 판정 불가 — 수동 검수 대상(작업 원장 W#)",
@@ -150,59 +204,6 @@
      "row_id": "T-0b8653ba",
      "target": "1 Layout · usrLayoutControl1 / layoutControlGroup1 (orphan dead)",
      "evidence": "이 표에 구현 위치 열이 없고 행에도 파일 참조 없음 — 구현 위치 기입(대조표 서술 보강) 필요 → 기계 판정 불가 — 수동 검수 대상(작업 원장 W7)"
-    }
-   ]
-  },
-  {
-   "rule_id": "X-ROW",
-   "result": "ERROR",
-   "sig": "진입점 집계 #검사 — <C>:# (미실행 검사가 남아 판정필요)",
-   "rows": 278,
-   "screens": [
-    "DMF0006",
-    "DMF0014",
-    "DMF0035",
-    "DMF0040",
-    "DMF0045",
-    "DMF0048",
-    "DMF0053",
-    "DMF0068",
-    "DMF0072",
-    "DMF0074",
-    "SCP0007",
-    "SCP0016",
-    "SCP0020",
-    "SCP0041",
-    "SCP0084",
-    "SCP0100",
-    "SCP0108",
-    "SSP0003",
-    "SSP0015",
-    "SSP0021",
-    "SSP0023",
-    "SSP0024",
-    "SSP0025",
-    "SSP0060",
-    "SSP0200"
-   ],
-   "samples": [
-    {
-     "menu_id": "DMF0006",
-     "row_id": "T-55232420",
-     "target": "DMF0006_CustomerModelMapping.Form_Load",
-     "evidence": "진입점 집계 1검사 — NOT_RUN:1 (미실행 검사가 남아 판정필요)"
-    },
-    {
-     "menu_id": "DMF0014",
-     "row_id": "T-1559bb7b",
-     "target": "DMF0014_CustFcstUpload.CreateSpread",
-     "evidence": "진입점 집계 4검사 — NOT_RUN:4 (미실행 검사가 남아 판정필요)"
-    },
-    {
-     "menu_id": "DMF0035",
-     "row_id": "T-5784740c",
-     "target": "DMF0035_MktFcstWaterfall.CreateSpread",
-     "evidence": "진입점 집계 4검사 — NOT_RUN:4 (미실행 검사가 남아 판정필요)"
     }
    ]
   },
@@ -454,7 +455,7 @@
    "rule_id": "X-ROW",
    "result": "ERROR",
    "sig": "진입점 집계 #검사 — <C>:# · <C>:#",
-   "rows": 106,
+   "rows": 113,
    "screens": [
     "DMF0005",
     "DMF0006",
@@ -478,6 +479,7 @@
     "SSP0023",
     "SSP0024",
     "SSP0025",
+    "SSP0046",
     "SSP0060",
     "SSP0200"
    ],
@@ -506,7 +508,7 @@
    "rule_id": "X-ROW",
    "result": "ERROR",
    "sig": "진입점 집계 #검사 — <C>:#",
-   "rows": 104,
+   "rows": 106,
    "screens": [
     "DMF0005",
     "DMF0042",
@@ -525,6 +527,7 @@
     "SSP0023",
     "SSP0024",
     "SSP0025",
+    "SSP0046",
     "SSP0060",
     "SSP0200"
    ],

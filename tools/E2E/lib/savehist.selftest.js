@@ -1,6 +1,6 @@
 // 이력·2회 저장 판정 변이 입증(2026-11-01 EG235·EG237·EG240) — 결함 스냅샷에서 FAIL, 정상에서 PASS · 실패 1건이라도 있으면 exit 1
 const fs = require('fs'), path = require('path');
-const ts = require(path.join(__dirname, '..', '..', '..', 'nscm-fe', 'node_modules', 'typescript'));
+const ts = require(path.join((() => { try { const c = require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')), r = c.projectRoot(), fe = ((((c.loadProject(r) || {}).data || {}).paths) || {}).fe || 'nscm-fe'; return path.isAbsolute(fe) ? fe : path.join(r, fe); } catch { return path.join(__dirname, '..', '..', '..', 'nscm-fe'); } })(), 'node_modules', 'typescript')); // VMO 20261202234727_SELF: FE 폴더 = vibe-ctx.js projectRoot + project.json paths.fe(NSCM = 종전 nscm-fe 폴더), 모듈 읽기 실패면 종전 경로
 const src = fs.readFileSync(path.join(__dirname, 'savecheck.ts'), 'utf8');
 const m = { exports: {} }; new Function('module', 'exports', ts.transpileModule(src, { compilerOptions: { module: 'commonjs', target: 'es2020' } }).outputText)(m, m.exports);
 const { diffSnap, judgeHistory, judgeHistValues, judgeTwice, judgeSaveTime: st, judgeMaxValue: mv } = m.exports;

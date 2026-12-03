@@ -3,7 +3,7 @@
   "at": "2026-12-02T07:46:27+09:00",
   "ms": 1796165187974,
   "source": "self",
-  "status": "pending",
+  "status": "applying",
   "sig": "팝업이 열린 채 search 가 불리면 필수 칸을 채우지 못해 화면 조회 없이 돌아옴",
   "title": "팝업이 열린 채 search() 가 불리면 필수 칸을 채우지 못해 화면 조회 없이 돌아옴",
   "evidence": "SCP0028 results.json, row_run_results.json 의 '[required 팝업] From Site: 후보 없음(목록 0개)'. tools/E2E/lib/nscm.ts:620-626, Doc/e2e/specs/_verify.spec.ts:3050-3052. 3050줄 T816 변경 뒤 SCP0028 재측정 없음",
@@ -18,12 +18,54 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T09:16:54+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T09:18:53+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 175/175개 파일 통과(PASS 4199, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 09:08:01), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self0916"
+    },
+    {
+      "at": "2026-12-03T09:18:57+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T09:21:20+09:00",
+      "by": "VMO",
+      "what": "반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 편집만 되돌림 · 대상 파일 1개(_verify.spec.ts AI 편집 2건만 되돌림(반영 전과 같음)) · 다시 대기(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-03T09:36:51+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T09:41:53+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 175/175개 파일 통과(PASS 4223, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self0936"
+    },
+    {
+      "at": "2026-12-03T09:41:58+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261202070654_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_100507 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796177192009,
-  "batchWait": "B20261202_100507"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796258200082,
+  "autoFp": "4bfacfe3ff",
+  "applyStartMs": 1796258518130,
+  "interrupted": true
 }

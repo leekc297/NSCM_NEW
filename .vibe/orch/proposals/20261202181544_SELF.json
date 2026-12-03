@@ -1,0 +1,36 @@
+{
+  "id": "20261202181544_SELF",
+  "at": "2026-12-02T18:15:44+09:00",
+  "ms": 1796202944906,
+  "source": "self",
+  "status": "pending",
+  "sig": "userrule|rn|tools/vibemanager/orch jarvis.js|자비스모드에서칸마다있는닫기단추jvsxn줄는마우스로만쓸수있음사건닫아라고",
+  "title": "사용자 지시 R358 같은 문제: tools/VibeManager/orch-jarvis.js:48 자비스 모드에서 칸마다 있는 닫기 단추(.jvsx, 207줄)는 마우스로만 쓸 수 있음. '사건 닫아'라고 말하거나 입력해도 객체 낱말보다 닫기를 먼저 봐서 칸 ",
+  "evidence": "규칙 R358 \"마우스로 고르는 자비스 모드 객체는 음성 명령으로도 고를 수 있고, 인식 언어가 없는 PC 에서는 같은 명령을 입력칸으로 받음\" (원래 지시 2026-12-02 17:31 \"마우스 선택에 더해서 음성모드도 추가해주세요.\") · tools/VibeManager/orch-jarvis.js:48 if (/닫|close|그만/.test(t)) return { act: 'close' };",
+  "targets": [
+    "tools/VibeManager/orch-jarvis.js",
+    "tools/VibeManager/test/t_orch_jarvis.js"
+  ],
+  "before_after": "parseCmd 에서 닫기 낱말과 객체 낱말(VOICE_WORDS)이 같이 있으면 { act: 'drop', k } 를 돌려주고, runCmd 에 drop 분기(O.findIndex 로 i → drop(i))를 더함. 객체 낱말이 없을 때만 전체 닫기. test/t_orch_jarvis.js 에 '사건 닫아 = 사건 칸만 닫기' 사례를 더함. 다른 세션 0af975be 가 고치는 파일이라 반영 직전에 다시 읽음",
+  "verify": "node --check tools/VibeManager/orch-jarvis.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orch-jarvis.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "마우스로 고르는 자비스 모드 객체는 음성 명령으로도 고를 수 있고, 인식 언어가 없는 PC 에서는 같은 명령을 입력칸으로 받음 규칙을 tools/VibeManager/orch-jarvis.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R358|tools/VibeManager/orch-jarvis.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_jarvis.js"
+  ],
+  "waitNote": "앞 차례 대기: 20261202175053_SELF"
+}

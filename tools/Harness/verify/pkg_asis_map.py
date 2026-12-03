@@ -16,7 +16,9 @@
 import os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 MODULES = os.path.join(ROOT, 'Doc', 'asisfacts', 'db', 'modules')
 RX_ARROW = re.compile(r'\b([A-Za-z][A-Za-z0-9_]{5,})\s*-+>\s*(P_[A-Za-z0-9_]+)')
 RX_ASIS = re.compile(r'/\*\s*AS-?IS\s*:?\s*([A-Za-z][A-Za-z0-9_]{5,})\s*\*/', re.I)

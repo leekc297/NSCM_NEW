@@ -1,0 +1,29 @@
+{
+  "id": "20261203055545_SELF",
+  "at": "2026-12-03T05:55:45+09:00",
+  "ms": 1796244945973,
+  "source": "self",
+  "status": "pending",
+  "sig": "t_wb_load.js n행 주석 갱신",
+  "title": "t_wb_load.js 29행 주석 갱신",
+  "evidence": "tools/VibeManager/test/t_wb_load.js:29 '저장소 vibe/project.json(defaultScreen, domains 없음)' 인데 이번 반영으로 두 키가 있음",
+  "targets": [
+    "tools/VibeManager/test/t_wb_load.js"
+  ],
+  "before_after": "'(defaultScreen, domains 없음) → 종전 라벨' → '(defaultScreen DMF0052, domains SCP·SSP) → 종전 라벨과 같음'",
+  "verify": "node test/t_wb_load.js 묶음6 5건 PASS",
+  "rollback": "주석 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261203031526_SELF",
+  "kind": "detector",
+  "autoWaitMs": 1796259339682,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

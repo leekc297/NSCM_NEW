@@ -14,12 +14,29 @@ except Exception: pass
 import json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CFG_PATH = os.environ.get('DBCONN_JSON', os.path.join(HERE, 'dbconn.json'))
+# 2026-12-03 VMO 20261202234728_SELF: 프로젝트 루트, 도구 폴더 = tools/Harness/vibe_ctx.py(NSCM = 종전 tools/DbConn/../.. 값). import 실패 = 종전 계산
+_HARNESS_DIR = os.path.join(os.path.dirname(HERE), 'Harness')
+try:
+    if _HARNESS_DIR not in sys.path:
+        sys.path.append(_HARNESS_DIR)
+    import vibe_ctx as _vc
+    ROOT = _vc.project_root()
+    TOOLS = _vc.tools_root()
+except Exception:
+    ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+    TOOLS = os.path.dirname(HERE)
+CFG_PATH = os.environ.get('DBCONN_JSON', os.path.join(TOOLS, 'DbConn', 'dbconn.json'))
 
 
 def load_cfg(path=CFG_PATH):
+    """dbconn.json 읽기. envFile, outDir 가 상대 경로면 프로젝트 루트 기준(절대 경로는 그대로)"""
     with open(path, encoding='utf-8-sig') as f:
-        return json.load(f)
+        cfg = json.load(f)
+    for k in ('envFile', 'outDir'):
+        v = cfg.get(k)
+        if isinstance(v, str) and v and not os.path.isabs(v):
+            cfg[k] = os.path.join(ROOT, v)
+    return cfg
 
 
 def load_env(env_file):

@@ -48,7 +48,7 @@ DMF0021,Demand_Plan,sales-plan-01,,MNU00034,Sales Plan,33,3,SCREEN,D,Y,NSCM,,,,,
 DMF0021_ORG,Demand_Plan,sales-plan,,MNU00034,Sales Plan,32,3,SCREEN,D,N,NSCM,,,,,,,,,,greenzun,2018-07-17 12:50:25,admin,2026-11-26 17:28:39,demand/demand-plan/sales-plan
 DMF0022,Waterfall,sales-plan-waterfall,,MNU00044,Sales Plan Waterfall,22,3,SCREEN,D,Y,NSCM,,,,,,,,,,greenzun,2018-07-17 12:54:01,admin,2026-07-21 19:28:58,report/waterfall/sales-plan-waterfall
 DMF0026,Demand_Plan,dmf0026,,MNU00188,ESS Channel PSI,60,3,SCREEN,D,N,NSCM,,,,,,,,,,20140001,2018-03-13 13:35:00,admin,2026-07-21 19:28:58,demand/demand-plan/dmf0026
-DMF0035,Demand_Waterfall,demand-plan-waterfall-01,,MNU00212,Demand Plan Waterfall,5,3,SCREEN,D,Y,NSCM,,,,,,,,,,ZIONEX,2026-11-13 21:40:10,admin,2026-11-26 17:28:55,report/demand-plan-waterfall-01
+DMF0035,Demand_Waterfall,demand-plan-waterfall-01,,MNU00212,Demand Plan Waterfall,1,3,SCREEN,D,Y,NSCM,,,,,,,,,,ZIONEX,2026-11-13 21:40:10,qjastar,2026-12-02 09:57:59,report/demand-plan-waterfall-01
 DMF0035_ORG,Demand_Waterfall,demand-plan-waterfall,,MNU00212,Demand Plan Waterfall,1,3,SCREEN,D,N,NSCM,,,,,,,,,,20140001,2018-03-13 13:37:22,admin,2026-11-26 17:28:51,report/demand-plan-waterfall
 DMF0039,Demand_Master,dmf0039,,MNU00189,ESS Shipment Priority,571,3,SCREEN,D,N,NSCM,,,,,,,,,,greenzun,2018-12-10 11:58:00,admin,2026-11-10 10:47:02,demand/demand-master/dmf0039
 DMF0040,Demand_Waterfall,mkt-fcst-comparison,,MNU00046,MKT FCST Comparison,2,3,SCREEN,D,Y,NSCM,,,,,,,,,,greenzun,2018-12-10 11:58:35,admin,2026-08-26 23:52:29,demand/demand-waterfall/mkt-fcst-comparison

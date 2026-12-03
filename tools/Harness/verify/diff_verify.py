@@ -17,7 +17,9 @@ AS-IS 실행 결과가 1순위 정답(사용자 원칙 11-06): 공통행 값 불
 import csv, datetime, glob, hashlib, json, os, re, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 P = lambda *a: os.path.join(ROOT, *a)
 sys.path.insert(0, HERE); sys.path.insert(0, P('tools', 'DbConn'))
 import dbconn, golden  # golden: run_asis/run_tobe/compare/KEYPROF/COLPROF/ORDERPROF (2026-11-06 main() 리팩터로 import 안전)
@@ -428,6 +430,8 @@ def main():
     if '--selftest' in sys.argv:
         return selftest()
     force = '--force' in sys.argv  # AS-IS 시간 초과 기록, 같은 실행 앞 판정을 쓰지 않고 다시 실행
+    # 2026-12-02 사용자: AS-IS 실측은 재사용 가능. 시간 초과 기록(SP, 인자, 원문 지문 같음 · 7일)은 전체기능 재점검에도 재사용(같은 날 넣은 VERIFY_FULL 폐지)
+    force_tmo = force
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     if not args:
         print(__doc__); return 2
@@ -538,7 +542,7 @@ def main():
                     cite_row(row, done[ck]); md.insert(3, f"- **판정 {row['verdict']}** — {row['note']}")
                 else:
                     try:
-                        asis = lambda p: run_asis_memo(tm, ca, sp, p, tmo_p, _qt, force, mask=lambda s: dbconn.mask(s, cfg))
+                        asis = lambda p: run_asis_memo(tm, ca, sp, p, tmo_p, _qt, force_tmo, mask=lambda s: dbconn.mask(s, cfg))
                         a_sets = asis(aps); retry = ''
                         # 2026-11-07 T136: 재시도 조건 = 첫 결과셋(본 조회) 0행 — 종전 '전체 결과셋 합 0' 은 보조 셋(SCP0037 RC2 3,016행 코드 목록)이 있으면 본 조회 0행을 재시도하지 않았다
                         if a_sets and len(a_sets[0][1]) == 0:  # a1_live.py:233 과 같은 재시도 — 'ALL'→'' 만, 그래도 0행이면 ''→'ALL' 만(동시에 바꾸면 빈 값 인자가 깨진다)

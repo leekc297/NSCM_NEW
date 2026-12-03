@@ -1,0 +1,40 @@
+{
+ "proposal": {
+  "id": "20261202085920_SELF",
+  "title": "P8 대기 초 합(20468초)과 손 합산(23522초) 차이 원인 확인",
+  "evidence": ".vibe/tmp/p8_test.json SSP0005 count 20468, 개선안 evidence 23522초(07:03 분석)",
+  "targets": [
+   "tools/Harness/verify/chkspeed_scan.py"
+  ],
+  "before_after": "전: 차이 미확인. 후: 손 합산 기준(시험 파일, 시간 구간, 사유 종류)을 확인해 같으면 그대로 두고, 다르면 구간이나 사유를 맞춤",
+  "verify": "같은 실행을 두 방법으로 합산해 대조",
+  "sig": "pn 대기 초 합 n초 과 손 합산 n초 차이 원인 확인",
+  "check": "FU",
+  "selfKey": "FU|20261202070655_SELF"
+ },
+ "result": {
+  "applied": false,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "python -u .vibe/tmp/p8_diff3.py: 방법1 탐지기 cond_waits 합 20467.6초 시험 110, 방법2 _test_timing.jsonl 직접 합(실행 구간 2026-12-01 20:09:04~12-02 00:19:49, rows+noResp) 20467.6초 시험 110 일치. 손 합산 재현(12-01~02 기록 전체, rows) 23522.7초 시험 260 조회 1117 = 구간 rows 20417.2 + 구간 밖 rows 3105.5(시험 150건, vrun RR20261202001825~RR20261202041727 9회, TMP1, TMP2, 실행 번호 없음 36건)"
+   }
+  ],
+  "changed_files": [],
+  "verify_result": "반영 전 → 반영 뒤 같음(코드 변경 없음). 탐지기 20467.6초(110건), 직접 합 20467.6초(110건), 손 합산 23522.7초(260건) 재현. python tools/Harness/verify/chkspeed_scan.py --selftest 마지막 줄 'ALL PASS'. git diff --stat tools/Harness/verify/chkspeed_scan.py 출력 없음. 2026-12-02 11:19:51",
+  "note": "손 합산 23522초는 날짜(12-01~02)로 기록을 골라 전체 실행이 끝난 뒤(00:25~04:17) 돈 행 단위 재측정, 시험 실행 150건의 rows 3105.5초가 섞인 값임. 탐지기는 같은 실행 구간(_timing.csv)만 세고 rows+noResp 를 더해 20468초임. 차이 3054초 = 구간 밖 rows 3105.5초 - 구간 안 noResp 50초. 탐지기 기준이 맞아서 before_after '같으면 그대로' 에 따라 chkspeed_scan.py 는 고치지 않음. 분석 스크립트 .vibe/tmp/p8_diff.py, p8_diff2.py, p8_diff3.py"
+ },
+ "gate": null,
+ "history": [
+  "11:17:27 VMO 자동(게이트 통과 조건): 승인",
+  "11:18:22 VMO: 반영 전 게이트: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3557, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 11:15:20), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261202_self1117",
+  "11:18:25 VMO: 반영 시작",
+  "11:20:10 VMO: 반영 실패. 반영 안 됨: 손 합산 23522초는 날짜(12-01~02)로 기록을 골라 전체 실행이 끝난 뒤(00:25~04:17) 돈 행 단위 재측정, 시험 실행 150건의 rows 3105.5초가 섞인 값임. 탐지기는 같은 실행 구간(_timing.csv)만 세고 rows+noResp 를 더해 20468초임. 차이 3054초 = 구간 밖 rows 3105.5초 - 구간 안 noR · 대상 파일 1개 복원"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261202085920_SELF"
+}

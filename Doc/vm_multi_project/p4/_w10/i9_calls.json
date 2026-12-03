@@ -1,0 +1,335 @@
+[
+ {
+  "name": "Bash",
+  "input": {
+   "command": "cd /c/Projects/NSCM; date; ls .vibe/orch/batches/ | grep B20261202_1107; grep -rl \"tpl_code_deferred\" --include=*.csv --include=*.md -l . 2>/dev/null | grep -v node_modules | head; find . -name \"targets.csv\" -not -path \"*/node_modules/*\" 2>/dev/null | head",
+   "description": "Locate batch list and target CSVs",
+   "timeout": 60000
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "cd /c/Projects/NSCM; ls .vibe/orch/proposals/ | grep -E \"20261202234723_SELF_2|20261202234724_SELF|20261202234725_SELF\"; ls Doc/vm_multi_project/; ls Doc/vm_multi_project/p4 2>/dev/null",
+   "description": "List related proposals and P4 folder"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "cd /c/Projects/NSCM; python -c \"\nimport json\nfor f in ['20261202234723_SELF_2','20261202234724_SELF']:\n    d=json.load(open('.vibe/orch/proposals/'+f+'.json',encoding='utf-8'))\n    print(f, json.dumps({k:d.get(k) for k in ['title','targets','before_after','verify','status','result','applied','changed_files','verify_result','note']},ensure_ascii=False)[:3000]); print()\n\"; ls Doc/vm_multi_project/p4/B1; head -3 Doc/vm_multi_project/p4/targets.csv; wc -l Doc/vm_multi_project/p4/targets.csv",
+   "description": "Read item 7 and 8 proposals and targets.csv header"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "cd /c/Projects/NSCM; python -c \"\nimport json\nfor f in ['20261202234723_SELF_2','20261202234724_SELF']:\n    d=json.load(open('.vibe/orch/proposals/'+f+'.json',encoding='utf-8'))\n    r=d.get('result') or {}\n    print(f); print('VR:',r.get('verify_result')); print('NOTE:',r.get('note')); print('FU:',json.dumps(r.get('followups'),ensure_ascii=False)[:2500]); print()\n\"; python tools/Harness/../../Doc/vm_multi_project/p4/p4_bundle.py --help 2>&1 | head -40",
+   "description": "Read item 7/8 result notes and bundle tool help",
+   "timeout": 60000
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "cd /c/Projects/NSCM; git diff --no-color -U2 tools/Harness/verify/ai_usage.py tools/Harness/verify/judge.py | head -120",
+   "description": "Show diff of reference converted files"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "git -C /c/Projects/NSCM diff --no-color -U2 tools/Harness/verify/ai_usage.py tools/Harness/verify/judge.py > /tmp/d78.txt; wc -l /tmp/d78.txt",
+   "description": "Write reference diff to temp file"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "git -C /c/Projects/NSCM diff --no-color -U2 tools/Harness/verify/ai_usage.py tools/Harness/verify/judge.py",
+   "description": "Show diff of reference converted files"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "python -c \"\nimport difflib\nfor f in ['ai_usage.py','judge.py']:\n    a=open('Doc/vm_multi_project/p4/B1/backup/tools/Harness/verify/'+f,encoding='utf-8').read().splitlines()\n    b=open('tools/Harness/verify/'+f,encoding='utf-8').read().splitlines()\n    print('\\n'.join(list(difflib.unified_diff(a,b,lineterm='',n=1))[:90]))\n\"",
+   "description": "Diff backup vs current for reference files"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "python -c \"\nimport csv,json,hashlib,os\nrows=[r for r in csv.DictReader(open('Doc/vm_multi_project/p4/targets.csv',encoding='utf-8-sig')) if r['file'].startswith('tools/Harness/verify/') and r['file'].count('/')==3]\nled=json.load(open('Doc/vm_multi_project/p4/B1/ledger.json',encoding='utf-8'))\nprint('ledger keys',list(led.keys())[:10])\nfrom collections import Counter\nprint(Counter(r['status'] for r in rows))\nsel=[r for r in rows if r['file'].split('/')[-1][0].lower()>='m']\nprint(len(sel), Counter(r['status'] for r in sel))\nfor r in sel: print(r['file'].split('/')[-1], r['ext'], r['lines'], r['kind'], r['patterns'], r['status'], r['exclude_reason'])\n\"",
+   "description": "Select m-z verify targets from targets.csv"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "python -c \"\nimport csv,json,hashlib\nrows=[r for r in csv.DictReader(open('Doc/vm_multi_project/p4/targets.csv',encoding='utf-8-sig')) if r['file'].startswith('tools/Harness/verify/') and r['file'].count('/')==3 and r['status']=='대상' and r['file'].split('/')[-1][0].lower()>='m']\nled=json.load(open('Doc/vm_multi_project/p4/B1/ledger.json',encoding='utf-8'))\nfl=led['files']; print(type(fl), led['count'], led['rule'])\nm=fl if isinstance(fl,dict) else {x['path'] if 'path' in x else x.get('file'):x for x in fl}\nk=list(m.items())[0]; print(k)\ndiff=0;miss=0\nfor r in rows:\n  f=r['file']; e=m.get(f)\n  if not e: miss+=1; print('MISS',f); continue\n  h=hashlib.sha256(open(f,'rb').read()).hexdigest()\n  if h!=e.get('sha256'): diff+=1; print('DIFF',f)\nprint(len(rows),'miss',miss,'diff',diff)\nopen('Doc/vm_multi_project/p4/B1/_w9_list.txt','w',encoding='utf-8').write('\\n'.join(r['file'] for r in rows))\n\"",
+   "description": "Check m-z targets against B1 ledger hashes"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "python -c \"\nimport re\nfs=open('Doc/vm_multi_project/p4/B1/_w9_list.txt',encoding='utf-8').read().split()\npat=re.compile(r\\\"harness\\.json|^\\s*(ROOT|REPO|_ROOT|BASE|PROJ|HERE)\\w*\\s*=|'\\.\\.'|dirname\\(os\\.path\\.dirname\\(os\\.path\\.dirname|sys\\.path\\.insert\\\")\nout=[]\nfor f in fs:\n  for i,l in enumerate(open(f,encoding='utf-8').read().split('\\n'),1):\n    if pat.search(l): out.append(f'{f[21:]}:{i}: {l.strip()[:200]}')\nopen('Doc/vm_multi_project/p4/B1/_w9_lines.txt','w',encoding='utf-8').write('\\n'.join(out)); print(len(out))\n\"",
+   "description": "Collect ROOT and harness.json lines in targets"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "grep -n \"^def \\|^    return\\|VIBE_PROJECT\" tools/Harness/vibe_ctx.py | head -60; python -c \"\nimport sys;sys.path.append('tools/Harness');import vibe_ctx as v;print(v.project_root(),v.tools_root(),v.harness_file())\"; grep -rn \"HERE = .*; ROOT\\|^try:\\|^except Exception: ROOT\" Doc/vm_multi_project/p4/B1/backup/tools/Harness/verify/e2e_shard.py tools/Harness/verify/e2e_shard.py | head; python - <<'EOF'\nfs=open('Doc/vm_multi_project/p4/B1/_w9_list.txt',encoding='utf-8').read().split()\nprint(len(fs)); print(' '.join(f.split('/')[-1] for f in fs))\nEOF",
+   "description": "Inspect vibe_ctx functions and target list"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "grep -rln \"os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'tools', 'Docs'\" Doc/vm_multi_project/p4/B1/backup/tools/Harness/verify/ | head; echo ---; grep -rn \"tools_root\\|'tools', 'Docs'\" tools/Harness/verify/[a-l]*.py | grep -v \"^.*#\" | head -8; echo ---; grep -n \"시험 파일\\|import 방식\\|sys.path\" Doc/vm_multi_project/p4/*.md 2>/dev/null | head -20; ls Doc/vm_multi_project/p4/*.md",
+   "description": "Check how item 7/8 handled tools path and test-file decision"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "grep -n \"20261202234722\\|시험 파일\\|test_\\*\" Doc/verify/_TWO_SCREENS_DECISIONS.md | head -20; grep -n \"test_unverified_gate\\|pattern_coverage\\|scenario_env\\|master_sweep\" Doc/vm_multi_project/p4/root_usage.csv | head -20; head -1 Doc/vm_multi_project/p4/root_usage.csv",
+   "description": "Find test-file decision and root_usage rows"
+  }
+ },
+ {
+  "name": "Write",
+  "input": {
+   "file_path": "C:\\Projects\\NSCM\\Doc\\vm_multi_project\\p4\\_w9\\measure.py",
+   "content": "# 개선안 20261202234725_SELF 작업용: py_compile + --selftest 있는 파일 실행 결과 기록\nimport json, os, py_compile, subprocess, sys, time\nROOT = r'C:\\Projects\\NSCM'\ntag = sys.argv[1]\nfs = open(os.path.join(ROOT, 'Doc/vm_multi_project/p4/B1/_w9_list.txt'), encoding='utf-8').read().split()\nout = {'tag': tag, 'start': time.strftime('%Y-%m-%d %H:%M:%S'), 'compile': {}, 'selftest': {}}\nfor f in fs:\n    try:\n        py_compile.compile(os.path.join(ROOT, f), doraise=True, cfile=os.devnull)\n        out['compile'][f] = 'ok'\n    except Exception as e:\n        out['compile'][f] = 'ERR ' + str(e)[:300]\nst = [f for f in fs if '--selftest' in open(os.path.join(ROOT, f), encoding='utf-8').read()]\nst.append('tools/Harness/verify/checklist_selftest.py')\nfor f in st:\n    t = time.time()\n    args = [sys.executable, '-u', os.path.join(ROOT, f)] + ([] if f.endswith('checklist_selftest.py') else ['--selftest'])\n    try:\n        p = subprocess.run(args, cwd=ROOT, capture_output=True, timeout=300, encoding='utf-8', errors='replace')\n        lines = (p.stdout + p.stderr).strip().splitlines()\n        fails = [l for l in lines if 'FAIL' in l and 'FAIL 0' not in l and 'fail 0' not in l.lower()]\n        out['selftest'][f] = {'rc': p.returncode, 'sec': round(time.time() - t, 1), 'last': lines[-3:], 'fail_lines': fails[:5]}\n    except subprocess.TimeoutExpired:\n        out['selftest'][f] = {'rc': 'TIMEOUT', 'sec': 300}\nout['end'] = time.strftime('%Y-%m-%d %H:%M:%S')\njson.dump(out, open(os.path.join(ROOT, 'Doc/vm_multi_project/p4/_w9/m_%s.json' % tag), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)\nce = sum(1 for v in out['compile'].values() if v != 'ok')\nrc0 = sum(1 for v in out['selftest'].values() if v.get('rc') == 0)\nprint('[%s] %s~%s py_compile %d/%d 오류 %d, selftest rc0 %d/%d' % (tag, out['start'], out['end'], len(fs) - ce, len(fs), ce, rc0, len(out['selftest'])))\nfor k, v in out['selftest'].items():\n    if v.get('rc') != 0 or v.get('fail_lines'):\n        print('  ', k, v.get('rc'), v.get('fail_lines'), v.get('last'))\n"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "timeout 590 python -u Doc/vm_multi_project/p4/_w9/measure.py before > Doc/vm_multi_project/p4/_w9/before.txt 2>&1; echo rc=$?; cat Doc/vm_multi_project/p4/_w9/before.txt",
+   "description": "Measure compile and selftests before change",
+   "timeout": 600000
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "timeout 590 python -u Doc/vm_multi_project/p4/_w9/measure.py before > Doc/vm_multi_project/p4/_w9/before.txt 2>&1; cat Doc/vm_multi_project/p4/_w9/before.txt",
+   "description": "Measure compile and selftests before change",
+   "timeout": 600000
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "sed -n 1,30p tools/Harness/verify/checklist_selftest.py; grep -n \"selftest\\|add_argument\" tools/Harness/verify/checklist_selftest.py | head -20",
+   "description": "Read checklist_selftest usage"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "sed -n 105,175p tools/Harness/verify/checklist_selftest.py; ls -d Doc/verify/*/selftest 2>/dev/null | head",
+   "description": "Read checklist_selftest main and existing selftest folders"
+  }
+ },
+ {
+  "name": "Edit",
+  "input": {
+   "replace_all": false,
+   "file_path": "C:\\Projects\\NSCM\\Doc\\vm_multi_project\\p4\\_w9\\measure.py",
+   "old_string": "        py_compile.compile(os.path.join(ROOT, f), doraise=True, cfile=os.devnull)\n        out['compile'][f] = 'ok'",
+   "new_string": "        compile(open(os.path.join(ROOT, f), 'rb').read(), f, 'exec')\n        out['compile'][f] = 'ok'"
+  }
+ },
+ {
+  "name": "Edit",
+  "input": {
+   "replace_all": false,
+   "file_path": "C:\\Projects\\NSCM\\Doc\\vm_multi_project\\p4\\_w9\\measure.py",
+   "old_string": "st.append('tools/Harness/verify/checklist_selftest.py')\n",
+   "new_string": ""
+  }
+ },
+ {
+  "name": "Edit",
+  "input": {
+   "replace_all": false,
+   "file_path": "C:\\Projects\\NSCM\\Doc\\vm_multi_project\\p4\\_w9\\measure.py",
+   "old_string": "    args = [sys.executable, '-u', os.path.join(ROOT, f)] + ([] if f.endswith('checklist_selftest.py') else ['--selftest'])",
+   "new_string": "    args = [sys.executable, '-u', os.path.join(ROOT, f), '--selftest']"
+  }
+ },
+ {
+  "name": "Edit",
+  "input": {
+   "replace_all": false,
+   "file_path": "C:\\Projects\\NSCM\\Doc\\vm_multi_project\\p4\\_w9\\measure.py",
+   "old_string": "out['end'] = time.strftime",
+   "new_string": "# checklist_selftest.py --compare-only SCP0007(E2E 실행 없음). 결과 파일 2개는 실행 뒤 원래 바이트로 되돌림\nimport hashlib\nod = os.path.join(ROOT, 'Doc', 'verify', 'SCP0007', 'selftest')\nkeep = {}\nfor n in os.listdir(od):\n    p = os.path.join(od, n)\n    if os.path.isfile(p):\n        keep[n] = open(p, 'rb').read()\np = subprocess.run([sys.executable, '-u', os.path.join(ROOT, 'tools/Harness/verify/checklist_selftest.py'), 'SCP0007', '--compare-only'], cwd=ROOT, capture_output=True, timeout=300, encoding='utf-8', errors='replace')\nlines = (p.stdout + p.stderr).strip().splitlines()\nout['checklist_selftest'] = {'rc': p.returncode, 'last': lines[-6:]}\nfor n in os.listdir(od):\n    q = os.path.join(od, n)\n    if os.path.isfile(q) and n not in keep:\n        os.remove(q)\nfor n, b in keep.items():\n    open(os.path.join(od, n), 'wb').write(b)\nout['checklist_selftest']['restored'] = all(open(os.path.join(od, n), 'rb').read() == b for n, b in keep.items())\nout['end'] = time.strftime"
+  }
+ },
+ {
+  "name": "Edit",
+  "input": {
+   "replace_all": false,
+   "file_path": "C:\\Projects\\NSCM\\Doc\\vm_multi_project\\p4\\_w9\\measure.py",
+   "old_string": "for k, v in out['selftest'].items():",
+   "new_string": "print('  checklist_selftest SCP0007 --compare-only', out['checklist_selftest'])\nfor k, v in out['selftest'].items():"
+  }
+ },
+ {
+  "name": "Edit",
+  "input": {
+   "replace_all": false,
+   "file_path": "C:\\Projects\\NSCM\\Doc\\vm_multi_project\\p4\\_w9\\measure.py",
+   "old_string": "    if v.get('rc') != 0 or v.get('fail_lines'):",
+   "new_string": "    if v.get('rc') != 0:"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "timeout 590 python -u Doc/vm_multi_project/p4/_w9/measure.py before > Doc/vm_multi_project/p4/_w9/before.txt 2>&1; cat Doc/vm_multi_project/p4/_w9/before.txt",
+   "description": "Re-measure before change",
+   "timeout": 600000
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "cd /c/Projects/NSCM/tools/Harness/verify && sed -n 24,34p pattern_coverage.py; echo ----; sed -n 24,34p scenario_env.py; echo ----; sed -n 1,12p test_unverified_gate.py; echo ----; grep -n \"PATH\\b\" set_scope.py set_harness_flag.py set_live_view.py set_llm_review.py set_vmo_rerun.py set_auto_improve_scope.py | grep -v \"^\\S*:\\s*#\" | head -40",
+   "description": "Inspect exception files and PATH usages"
+  }
+ },
+ {
+  "name": "Write",
+  "input": {
+   "file_path": "C:\\Projects\\NSCM\\Doc\\vm_multi_project\\p4\\_w9\\conv.py",
+   "content": "# 개선안 20261202234725_SELF 작업용 변환(항목 7·8 과 같은 머리 줄 틀). 사용: python -u conv.py [--dry]\nimport os, re, sys\nROOT = r'C:\\Projects\\NSCM'\nDRY = '--dry' in sys.argv\nfs = open(os.path.join(ROOT, 'Doc/vm_multi_project/p4/B1/_w9_list.txt'), encoding='utf-8').read().split()\nSKIP = {'pattern_coverage.py', 'scenario_env.py'}  # 다른 모듈 ROOT(ER.ROOT) 사용, 항목 7 doc_patterns.py 와 같은 처리\n\nX = r\"(?:HERE|_HERE_|os\\.path\\.dirname\\(__file__\\)|os\\.path\\.dirname\\(os\\.path\\.abspath\\(__file__\\)\\))\"\nROOTX = r\"os\\.path\\.(?:abspath|normpath)\\(os\\.path\\.join\\(\" + X + r\", '\\.\\.', '\\.\\.', '\\.\\.'\\)\\)\"\n# 1) 단독 줄  2) HERE 한 줄 + ROOT (+ 뒤 문장)\nR_ALONE = re.compile(r\"^(?P<v>ROOT|_ROOT_) = \" + ROOTX + r\"(?P<rest>(?:; .*)?)$\")\nR_ONE = re.compile(r\"^(?P<h>(?:HERE|_HERE_) = os\\.path\\.dirname\\(os\\.path\\.abspath\\(__file__\\)\\)); (?P<v>ROOT|_ROOT_) = \" + ROOTX + r\"(?P<rest>(?:; .*)?)$\")\nHREAD = re.compile(r\"os\\.path\\.join\\(ROOT, 'tools', 'Harness', 'harness\\.json'\\)|P\\('tools', 'Harness', 'harness\\.json'\\)\")\nR_PATH = re.compile(r\"^PATH = os\\.path\\.abspath\\(os\\.path\\.join\\(os\\.path\\.dirname\\(__file__\\), '\\.\\.', 'harness\\.json'\\)\\)$\")\nHDR = \"    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); \"\n\n\ndef root_block(v, hf):\n    imp = 'from vibe_ctx import project_root as _vc_root' + (', harness_file as _vc_hfile' if hf else '')\n    out = ['try:', HDR + imp + '; %s = _vc_root()' % v,\n           \"except Exception: %s = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))\" % v\n           + (\"; _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')\" if hf else '')]\n    if hf:\n        out += ['_ROOT0 = ROOT  # 자기 시험이 ROOT 를 임시 폴더로 바꿨는지 가리는 값(_harness_path)',\n                \"def _harness_path(): return _vc_hfile() if ROOT == _ROOT0 else os.path.join(ROOT, 'tools', 'Harness', 'harness.json')  # harness.json = vibe_ctx harness_file()(개선안 20261202234725_SELF)\"]\n    return out\n\n\nrep = []\nfor f in fs:\n    name = f.split('/')[-1]\n    p = os.path.join(ROOT, f)\n    raw = open(p, 'rb').read()\n    crlf = b'\\r\\n' in raw\n    nl = '\\r\\n' if crlf else '\\n'\n    text = raw.decode('utf-8')\n    bom = text.startswith('\\ufeff')\n    if bom:\n        text = text[1:]\n    lines = text.split(nl)\n    if name in SKIP:\n        rep.append((name, 'skip', 0, 0, 0)); continue\n    code_reads = [i for i, l in enumerate(lines) if HREAD.search(l) and not l.lstrip().startswith('#')]\n    hf = bool(code_reads)\n    new, nroot, nread, npath = [], 0, 0, 0\n    for i, l in enumerate(lines):\n        m1 = R_ONE.match(l)\n        m2 = None if m1 else R_ALONE.match(l)\n        mp = R_PATH.match(l)\n        if (m1 or m2) and nroot == 0 or (m2 and m2.group('v') == '_ROOT_') or (m1 and m1.group('v') == '_ROOT_'):\n            m = m1 or m2\n            v = m.group('v')\n            if m1:\n                new.append(m1.group('h'))\n            new += root_block(v, hf and v == 'ROOT')\n            rest = m.group('rest')\n            if rest:\n                new.append(rest[2:])\n            nroot += 1\n            continue\n        if mp:\n            new += ['try:', HDR + 'from vibe_ctx import harness_file as _vc_hfile; PATH = _vc_hfile()  # harness.json = vibe_ctx harness_file()(개선안 20261202234725_SELF)',\n                    \"except Exception: PATH = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'harness.json'))\"]\n            npath += 1\n            continue\n        if i in code_reads:\n            l2, k = HREAD.subn('_harness_path()', l)\n            nread += k\n            l = l2\n        if name == 'test_unverified_gate.py' and l == \"sys.path.insert(0, r'c:\\\\Projects\\\\NSCM\\\\tools\\\\Harness\\\\verify')\":\n            l = 'sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))'\n            nroot += 1\n        new.append(l)\n    if hf and not any('_harness_path():' in x for x in new):\n        print('ERROR harness read without ROOT block', name)\n    out = ('\\ufeff' if bom else '') + nl.join(new)\n    if out != text and not DRY:\n        open(p, 'wb').write(out.encode('utf-8'))\n    rep.append((name, 'changed' if out != ('\\ufeff' if bom else '') + text else 'same', nroot, nread, npath))\nfor r in rep:\n    print('%-28s %-7s root=%d hread=%d path=%d' % r)\nprint('changed', sum(1 for r in rep if r[1] == 'changed'), '/', len(rep))\n"
+  }
+ },
+ {
+  "name": "Edit",
+  "input": {
+   "replace_all": false,
+   "file_path": "C:\\Projects\\NSCM\\Doc\\vm_multi_project\\p4\\_w9\\conv.py",
+   "old_string": "        if (m1 or m2) and nroot == 0 or (m2 and m2.group('v') == '_ROOT_') or (m1 and m1.group('v') == '_ROOT_'):",
+   "new_string": "        if m1 or m2:"
+  }
+ },
+ {
+  "name": "Edit",
+  "input": {
+   "replace_all": false,
+   "file_path": "C:\\Projects\\NSCM\\Doc\\vm_multi_project\\p4\\_w9\\conv.py",
+   "old_string": "    out = ('﻿' if bom else '') + nl.join(new)\n    if out != text and not DRY:\n        open(p, 'wb').write(out.encode('utf-8'))\n    rep.append((name, 'changed' if out != ('﻿' if bom else '') + text else 'same', nroot, nread, npath))",
+   "new_string": "    out = ('﻿' if bom else '') + nl.join(new)\n    orig = raw.decode('utf-8')\n    if out != orig and not DRY:\n        open(p, 'wb').write(out.encode('utf-8'))\n    rep.append((name, 'changed' if out != orig else 'same', nroot, nread, npath))"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "cd /c/Projects/NSCM && python -u Doc/vm_multi_project/p4/_w9/conv.py --dry",
+   "description": "Dry run converter"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "python -u Doc/vm_multi_project/p4/_w9/conv.py > Doc/vm_multi_project/p4/_w9/conv_out.txt 2>&1; tail -1 Doc/vm_multi_project/p4/_w9/conv_out.txt; grep -c ERROR Doc/vm_multi_project/p4/_w9/conv_out.txt; python -c \"\nimport difflib\nfor f in ['row_run.py','master_sweep.py','set_scope.py','run_verify.py','test_unverified_gate.py']:\n    a=open('Doc/vm_multi_project/p4/B1/backup/tools/Harness/verify/'+f,encoding='utf-8').read().splitlines()\n    b=open('tools/Harness/verify/'+f,encoding='utf-8').read().splitlines()\n    print('=== '+f); print('\\n'.join(list(difflib.unified_diff(a,b,lineterm='',n=0))[2:40]))\n\"",
+   "description": "Apply converter and show sample diffs"
+  }
+ },
+ {
+  "name": "Write",
+  "input": {
+   "file_path": "C:\\Projects\\NSCM\\Doc\\vm_multi_project\\p4\\_w9\\rootcheck.py",
+   "content": "# 바뀐 모듈을 import 해서 ROOT, _ROOT_, PATH, _harness_path() 값을 종전 계산과 대조(현재 폴더 2곳)\nimport os, re, subprocess, sys\nREPO = r'C:\\Projects\\NSCM'\nfs = open(os.path.join(REPO, 'Doc/vm_multi_project/p4/B1/_w9_list.txt'), encoding='utf-8').read().split()\nBK = os.path.join(REPO, 'Doc/vm_multi_project/p4/B1/backup')\n# 1) 줄 끝, 제어 문자\nbad = 0; changed = 0\nfor f in fs:\n    a = open(os.path.join(BK, f), 'rb').read(); b = open(os.path.join(REPO, f), 'rb').read()\n    if a != b:\n        changed += 1\n    ca = (a.count(b'\\r\\n'), a.count(b'\\n') - a.count(b'\\r\\n')); cb = (b.count(b'\\r\\n'), b.count(b'\\n') - b.count(b'\\r\\n'))\n    crlf_mix = (ca[0] > 0 and ca[1] == 0) != (cb[0] > 0 and cb[1] == 0)\n    ctl = lambda x: len(re.findall(rb'[\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f]', x))\n    if crlf_mix or ctl(a) != ctl(b) or a.startswith(b'\\xef\\xbb\\xbf') != b.startswith(b'\\xef\\xbb\\xbf'):\n        bad += 1; print('EOL/CTL diff', f)\nprint('바뀐 파일 %d / %d 줄 끝·제어 문자·BOM 다름 %d' % (changed, len(fs), bad))\n# 2) import 값 대조\nEXP_ROOT = REPO\nEXP_H = os.path.join(REPO, 'tools', 'Harness', 'harness.json')\nprobe = r'''\nimport importlib, os, sys, json\nsys.path.insert(0, r'%s')\nsys.argv = ['x']\nm = importlib.import_module(sys.argv_mod) if False else None\n'''\ncwd2 = os.path.join(REPO, 'Doc/vm_multi_project/p4/_w9/cwd2'); os.makedirs(cwd2, exist_ok=True)\nsame = diff = err = 0\nfor f in fs:\n    mod = f.split('/')[-1][:-3]\n    if mod in ('test_unverified_gate',):\n        continue  # 시험 스크립트(import 하면 시험이 돎). 줄 비교로 확인\n    code = (\"import importlib, os, sys, json; sys.path.insert(0, r'%s'); sys.argv=['x']; m = importlib.import_module('%s'); \"\n            \"o = {k: getattr(m, k) for k in ('ROOT', '_ROOT_', 'PATH') if hasattr(m, k)}; \"\n            \"o['hp'] = m._harness_path() if hasattr(m, '_harness_path') else None; print('@@' + json.dumps(o))\") % (os.path.join(REPO, 'tools/Harness/verify'), mod)\n    for cwd in (REPO, cwd2):\n        try:\n            p = subprocess.run([sys.executable, '-c', code], cwd=cwd, capture_output=True, timeout=60, encoding='utf-8', errors='replace', env=dict(os.environ, VIBE_PROJECT=''))\n        except subprocess.TimeoutExpired:\n            err += 1; print('TIMEOUT', mod, cwd); continue\n        line = [l for l in p.stdout.splitlines() if l.startswith('@@')]\n        if not line:\n            err += 1; print('ERR', mod, cwd, (p.stderr or '')[-300:]); continue\n        import json\n        o = json.loads(line[-1][2:])\n        ok = all(os.path.normcase(os.path.abspath(o[k])) == os.path.normcase(EXP_ROOT) for k in ('ROOT', '_ROOT_') if k in o and o[k])\n        ok = ok and all(os.path.normcase(o[k]) == os.path.normcase(EXP_H) for k in ('PATH', 'hp') if o.get(k))\n        if ok: same += 1\n        else: diff += 1; print('DIFF', mod, cwd, o)\nprint('import 대조 %d 건 같음 %d 다름 %d 오류 %d' % (same + diff + err, same, diff, err))\n"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "timeout 590 python -u Doc/vm_multi_project/p4/_w9/rootcheck.py > Doc/vm_multi_project/p4/_w9/rootcheck.txt 2>&1; cat Doc/vm_multi_project/p4/_w9/rootcheck.txt",
+   "description": "Run line-ending and ROOT value comparison",
+   "timeout": 600000
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "python -c \"import sys; sys.path.insert(0, r'Doc/vm_multi_project/p4/B1/backup/tools/Harness/verify'); sys.argv=['x']; import mapping_trace\" 2>&1 | tail -2; python -c \"import sys; sys.path.insert(0, r'tools/Harness/verify'); sys.argv=['x','ZZZ0001']; import mapping_trace as m; print(m.ROOT)\" 2>&1 | tail -2; grep -n \"parse_args\" tools/Harness/verify/mapping_trace.py | head -3",
+   "description": "Compare mapping_trace import before and after"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "(cd Doc/vm_multi_project/p4/_w9/cwd2 && python -c \"import sys; sys.path.insert(0, r'C:\\Projects\\NSCM\\tools\\Harness\\verify'); sys.argv=['x','ZZZ0001']; import mapping_trace as m; print('cwd2', m.ROOT)\" 2>&1 | tail -1); timeout 590 python -u Doc/vm_multi_project/p4/_w9/measure.py after > Doc/vm_multi_project/p4/_w9/after.txt 2>&1; cat Doc/vm_multi_project/p4/_w9/after.txt; python -c \"\nimport json\na=json.load(open('Doc/vm_multi_project/p4/_w9/m_before.json',encoding='utf-8'));b=json.load(open('Doc/vm_multi_project/p4/_w9/m_after.json',encoding='utf-8'))\nd=[k for k in a['selftest'] if a['selftest'][k].get('rc')!=b['selftest'].get(k,{}).get('rc') or a['selftest'][k].get('last')!=b['selftest'].get(k,{}).get('last')]\nprint('selftest 마지막 3줄·rc 다름',len(d),d)\nprint('checklist_selftest 같음', a['checklist_selftest']['rc']==b['checklist_selftest']['rc'] and a['checklist_selftest']['last']==b['checklist_selftest']['last'])\n\"",
+   "description": "Measure after change and compare",
+   "timeout": 600000
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "timeout 590 python -u Doc/vm_multi_project/p4/_w9/measure.py after > Doc/vm_multi_project/p4/_w9/after.txt 2>&1; cat Doc/vm_multi_project/p4/_w9/after.txt",
+   "description": "Measure compile and selftests after change",
+   "timeout": 600000
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "python -c \"\nimport json\na=json.load(open('Doc/vm_multi_project/p4/_w9/m_before.json',encoding='utf-8'));b=json.load(open('Doc/vm_multi_project/p4/_w9/m_after.json',encoding='utf-8'))\nd=[k for k in a['selftest'] if a['selftest'][k].get('rc')!=b['selftest'].get(k,{}).get('rc') or a['selftest'][k].get('last')!=b['selftest'].get(k,{}).get('last')]\nprint('selftest rc·마지막 3줄 다름',len(d),d)\nprint('checklist_selftest 같음', a['checklist_selftest']['rc']==b['checklist_selftest']['rc'] and a['checklist_selftest']['last']==b['checklist_selftest']['last'])\n\"; timeout 280 python -u tools/Harness/verify/engine_selfcheck.py > Doc/vm_multi_project/p4/_w9/selfcheck.txt 2>&1; grep -E \"selfcheck\\]|신규|FAIL\" Doc/vm_multi_project/p4/_w9/selfcheck.txt | head -8; date",
+   "description": "Compare before/after and run engine selfcheck",
+   "timeout": 300000
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "python -c \"\nimport json\nfor t in ('before','after'):\n    v=json.load(open('Doc/vm_multi_project/p4/_w9/m_%s.json'%t,encoding='utf-8'))['selftest']['tools/Harness/verify/orch_event.py']; print(t, v)\n\"",
+   "description": "Show orch_event selftest difference"
+  }
+ },
+ {
+  "name": "PowerShell",
+  "input": {
+   "command": "Remove-Item -Recurse -Force -Confirm:$false \"C:\\Projects\\NSCM\\Doc\\vm_multi_project\\p4\\_w9\"; Remove-Item -Force -Confirm:$false \"C:\\Projects\\NSCM\\Doc\\vm_multi_project\\p4\\B1\\_w9_list.txt\",\"C:\\Projects\\NSCM\\Doc\\vm_multi_project\\p4\\B1\\_w9_lines.txt\"; Test-Path \"C:\\Projects\\NSCM\\Doc\\vm_multi_project\\p4\\_w9\"; Get-Date -Format \"yyyy-MM-dd HH:mm:ss\"",
+   "description": "Delete temporary work files"
+  }
+ },
+ {
+  "name": "PowerShell",
+  "input": {
+   "command": "Remove-Item -Recurse -Force -Confirm:$false -LiteralPath \"C:\\Projects\\NSCM\\Doc\\vm_multi_project\\p4\\_w9\"",
+   "description": "Delete temporary work folder"
+  }
+ },
+ {
+  "name": "PowerShell",
+  "input": {
+   "command": "Remove-Item -Force -Confirm:$false -LiteralPath \"C:\\Projects\\NSCM\\Doc\\vm_multi_project\\p4\\B1\\_w9_list.txt\"",
+   "description": "Delete temporary list file"
+  }
+ },
+ {
+  "name": "PowerShell",
+  "input": {
+   "command": "Remove-Item -Force -Confirm:$false -LiteralPath \"C:\\Projects\\NSCM\\Doc\\vm_multi_project\\p4\\B1\\_w9_lines.txt\"",
+   "description": "Delete temporary lines file"
+  }
+ },
+ {
+  "name": "Bash",
+  "input": {
+   "command": "date \"+%Y-%m-%d %H:%M:%S\"",
+   "description": "Get current time"
+  }
+ }
+]

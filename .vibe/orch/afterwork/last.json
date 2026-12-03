@@ -1,23 +1,11 @@
 {
- "at": "2026-12-02 04:22:19",
- "ms": 1796152939628,
+ "at": "2026-12-02 14:04:00",
+ "ms": 1796187840078,
  "events": [
   {
    "type": "chain.end",
    "chain": "🔎 CheckList 전체기능 재점검",
-   "screen": "SSP0014",
-   "ok": true
-  },
-  {
-   "type": "chain.end",
-   "chain": "🔎 CheckList 전체기능 재점검",
-   "screen": "SCP0028",
-   "ok": true
-  },
-  {
-   "type": "chain.end",
-   "chain": "🔎 CheckList 전체기능 재점검",
-   "screen": "SSP0005",
+   "screen": "SSP0046",
    "ok": false
   },
   {
@@ -29,22 +17,26 @@
  ],
  "scan": {
   "items": 141,
-  "at": "2026-12-02 04:22:25"
+  "at": "2026-12-02 04:33:44"
  },
  "diag": {
-  "busy": true,
+  "skipped": true,
+  "why": "새 항목 없음",
   "added": 0,
   "dups": 0,
   "ledger": {
-   "busy": true
+   "skipped": true,
+   "why": "새 항목 없음"
   },
   "sessionWork": {
    "areas": {
     "LOCKFACTS": {
-     "busy": true
+     "skipped": true,
+     "why": "진단 간격 전"
     },
     "DISCOVER": {
-     "busy": true
+     "skipped": true,
+     "why": "진단 간격 전"
     },
     "FORMSCEN": {
      "skipped": true,
@@ -59,33 +51,37 @@
      "why": "새 항목 없음"
     },
     "CHKSPEED": {
-     "busy": true
+     "skipped": true,
+     "why": "진단 간격 전"
     },
     "GENCAND": {
-     "busy": true
+     "skipped": true,
+     "why": "진단 간격 전"
     },
     "VERIFY": {
-     "busy": true
+     "skipped": true,
+     "why": "진단 간격 전"
     }
    },
    "added": 0,
    "dups": 0,
    "work": {
-    "busy": true
+    "skipped": true,
+    "why": "진단 간격 전"
    }
   },
   "ok": false,
-  "skipped": false
+  "busy": false
  },
  "consult": {
   "ok": true,
-  "added": 6,
+  "added": 5,
   "dups": 0,
-  "file": ".vibe/orch/consult/20261202_043221.md"
+  "file": ".vibe/orch/consult/20261202_141411.md"
  },
- "consultMs": 1796152939628,
+ "consultMs": 1796187840078,
  "apply": {
-  "id": "20261202015656_SELF",
+  "id": "20261202133646_SELF",
   "ok": true,
   "status": "applied"
  },

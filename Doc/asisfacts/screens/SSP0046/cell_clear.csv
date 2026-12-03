@@ -1,0 +1,5 @@
+﻿grid,src,tgt,src_col,tgt_col,cond,refilled,ref
+siMain,FROM_SITE,PROJECT_CODE,,,,,SSP0046_ShipmentRequest.cs:1179 SSP0046_ShipmentRequest.spdMain_ComboSelChange
+siMain,FROM_SITE,PROJECT_NAME,,,,,SSP0046_ShipmentRequest.cs:1183 SSP0046_ShipmentRequest.spdMain_ComboSelChange
+siMain,FROM_SITE,PROJECT_STATUS,,,,,SSP0046_ShipmentRequest.cs:1188 SSP0046_ShipmentRequest.spdMain_ComboSelChange
+siMain,FROM_SITE,BIZ_TYPE,,,,,SSP0046_ShipmentRequest.cs:1193 SSP0046_ShipmentRequest.spdMain_ComboSelChange

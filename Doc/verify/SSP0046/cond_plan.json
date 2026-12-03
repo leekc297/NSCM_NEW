@@ -1,0 +1,206 @@
+{
+ "menu_id": "SSP0046",
+ "at": "2026-12-02 14:29:33",
+ "sec": 1.9,
+ "calls": 3,
+ "fp": {
+  "ver": 1,
+  "ddl": {
+   "DMF0002_GET_TITLESET_POPUP": {
+    "PROCEDURE": "2026-11-23 17:52:44"
+   },
+   "PKG_SSP0046": {
+    "PACKAGE": "2026-11-26 11:08:53",
+    "PACKAGE BODY": "2026-11-26 11:38:25"
+   }
+  },
+  "combo": "37e5c3785c1021c7"
+ },
+ "limits": {
+  "budget_sec": 180,
+  "call_sec": 30,
+  "row_cap": 1000
+ },
+ "sqllog_at": null,
+ "procs_run": {
+  "PKG_SSP0046.P_SSP0046_GET_SHIPMENT_REQUEST": 1,
+  "PKG_SSP0046.P_SSP0046_GET_SPREAD_TITLE": 1,
+  "DMF0002_GET_TITLESET_POPUP": 1
+ },
+ "skipped": [],
+ "sheets": {
+  "Cell Biz": {
+   "proc": "PKG_SSP0046.P_SSP0046_GET_SHIPMENT_REQUEST",
+   "note": "기록 호출 없음, 인자 빈 값으로 잼",
+   "user": "",
+   "base_calls": 0,
+   "args_without_cand": [
+    "divisionId",
+    "teamId",
+    "customer",
+    "scmSiteId",
+    "plantSiteId",
+    "projectCode",
+    "itemId"
+   ],
+   "by_cond": {},
+   "by_div": {},
+   "picks": {
+    "rows_0": "001",
+    "rows_1": null,
+    "rows_2": null,
+    "rows_3": null,
+    "rows_5plus": null,
+    "rows_1plus": null,
+    "save_test": null
+   },
+   "measured": 1,
+   "unmeasured": 0,
+   "tried": [
+    {
+     "id": "001",
+     "kind": "empty",
+     "changed": [],
+     "value": "",
+     "div": "",
+     "cond": {},
+     "ui": [],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 1303,
+     "note": "",
+     "at": "2026-12-02 14:29:34",
+     "user": ""
+    }
+   ]
+  },
+  "Pack Biz": {
+   "proc": "PKG_SSP0046.P_SSP0046_GET_SHIPMENT_REQUEST",
+   "note": "기록 호출 없음, 인자 빈 값으로 잼",
+   "user": "",
+   "base_calls": 0,
+   "args_without_cand": [
+    "divisionId",
+    "teamId",
+    "customer",
+    "scmSiteId",
+    "plantSiteId",
+    "projectCode",
+    "itemId"
+   ],
+   "by_cond": {},
+   "by_div": {},
+   "picks": {
+    "rows_0": "001",
+    "rows_1": null,
+    "rows_2": null,
+    "rows_3": null,
+    "rows_5plus": null,
+    "rows_1plus": null,
+    "save_test": null
+   },
+   "measured": 1,
+   "unmeasured": 0,
+   "tried": [
+    {
+     "id": "001",
+     "kind": "empty",
+     "changed": [],
+     "value": "",
+     "div": "",
+     "cond": {},
+     "ui": [],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 1303,
+     "note": "",
+     "at": "2026-12-02 14:29:34",
+     "user": ""
+    }
+   ]
+  },
+  "spreadTitle": {
+   "proc": "PKG_SSP0046.P_SSP0046_GET_SPREAD_TITLE",
+   "note": "기록 호출 없음, 인자 빈 값으로 잼",
+   "user": "",
+   "base_calls": 0,
+   "args_without_cand": [
+    "divisionId"
+   ],
+   "by_cond": {},
+   "by_div": {},
+   "picks": {
+    "rows_0": "001",
+    "rows_1": null,
+    "rows_2": null,
+    "rows_3": null,
+    "rows_5plus": null,
+    "rows_1plus": null,
+    "save_test": null
+   },
+   "measured": 1,
+   "unmeasured": 0,
+   "tried": [
+    {
+     "id": "001",
+     "kind": "empty",
+     "changed": [],
+     "value": "",
+     "div": "",
+     "cond": {},
+     "ui": [],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 74,
+     "note": "",
+     "at": "2026-12-02 14:29:34",
+     "user": ""
+    }
+   ]
+  },
+  "titleSet": {
+   "proc": "DMF0002_GET_TITLESET_POPUP",
+   "note": "기록 호출 없음, 인자 빈 값으로 잼",
+   "user": "",
+   "base_calls": 0,
+   "args_without_cand": [
+    "columnType",
+    "divisionId"
+   ],
+   "by_cond": {},
+   "by_div": {},
+   "picks": {
+    "rows_0": "001",
+    "rows_1": null,
+    "rows_2": null,
+    "rows_3": null,
+    "rows_5plus": null,
+    "rows_1plus": null,
+    "save_test": null
+   },
+   "measured": 1,
+   "unmeasured": 0,
+   "tried": [
+    {
+     "id": "001",
+     "kind": "empty",
+     "changed": [],
+     "value": "",
+     "div": "",
+     "cond": {},
+     "ui": [],
+     "ui_ok": true,
+     "rows": 0,
+     "capped": false,
+     "ms": 70,
+     "note": "",
+     "at": "2026-12-02 14:29:34",
+     "user": ""
+    }
+   ]
+  }
+ }
+}

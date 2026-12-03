@@ -1,0 +1,32 @@
+{
+  "id": "20261203051830_SELF",
+  "at": "2026-12-03T05:18:30+09:00",
+  "ms": 1796242710235,
+  "source": "self",
+  "status": "pending",
+  "sig": "dmfn editbutton n lockcolumnn 월 칸 n자리 비교 해석 rn",
+  "title": "DMF0020 EditButton:1002 지난 월 칸 잠금(LockColumn2 한 칸 · M_ 8자리 칸) 해석",
+  "evidence": "DMF0020_SalesFuturePrice.cs:964~965 이번 주 월요일 yyyyMMdd, :1000 int.Parse(sYYYYMMDD.Substring(0, 6)) > int.Parse(M_ 칸 숫자), :1002 siMain.LockColumn2(iCol, iCol, true). SpreadInfo.cs:6977~6987 LockColumn2(c1, c2, pLock) 는 c1~c2 칸 Locked 지정이라 한 칸이면 LockColumn 과 같은 결과. TO-BE 칸 이름 M_20261001(8자리)이면 6자리 년월 정수 < 8자리 정수라 AS-IS 조건이 항상 거짓, 잠그지 않음. 현재 lock_rules.csv DMF0020 1002 행 cond 끝 원자 RAW. 대기 안 20261201181728_SELF_2 가 같은 두 파일의 T738, T746, T765 줄기를 고치므로 동시에 반영하지 않음 (반영 실패한 20261201155211_SELF 를 고친 안 · 원인 대상 목록의 'condeval.ts(저장소 안 위치 미확인)' 가 경로가 아니라 VMO 준비 확인이 12-03 05:09:29 '대상 파일 없음: condeval.ts' 로 멈춤(Claude 호출 없음). 실제 경로 tools/E2E/lib/condeval.ts 있음. 안 내용 결함 2건: DMF0020_SalesFuturePrice.cs:1002 는 LockColumn2 라 facts_lockrules.py:646~647 week_monday_lock 이 받지 않아 cond 가 RAW(int.Parse(sYYYYMMDD.Substring(0, 6)) > int.Parse(...Replace(\"M_\", \"\"))) 로 남음(Doc/asisfacts/screens/DMF0020/lock_rules.csv line 1002). 자기 시험 facts_lockrules.py:2905 는 LockColumn2 를 RAW 유지로 고정하고 condeval.ts:95~98 은 M_ 8자리를 평가 불가로 던짐(condeval.selftest.js:60 기대 ERR))",
+  "targets": [
+    "tools/Harness/verify/facts_lockrules.py",
+    "tools/E2E/lib/condeval.ts",
+    "tools/E2E/lib/condeval.selftest.js"
+  ],
+  "before_after": "facts_lockrules.py: week_monday_lock 에 LockColumn2 허용 인자 추가. MONTH 분기(:815~817)에서만 ctl.LockColumn2(c, c, true) 3인자 문장을 인정함. DATE 분기와 4인자 LockColumn2, 시작·끝 칸 다른 LockColumn2 는 종전대로 RAW. :2905 대조 시험에서 MONTH + LockColumn2(iCol, iCol, true) 를 MONTH 원자 기대로 옮기고 4인자, 칸 다름 대조는 RAW 유지로 남김. condeval.ts:95~98: 칸 이름이 M_ 숫자 8자리면 false 반환(AS-IS 6자리 정수 > 8자리 정수는 항상 거짓). 그 밖 자릿수는 종전대로 평가 불가. condeval.selftest.js:60 'M_ 8자리(DMF0020)' 기대 ERR → EDIT",
+  "verify": "python tools/Harness/verify/lockfacts_scan.py --regen-compare --ids DMF0020: 반영 전 RAW 원자 11, RAW 규칙 7 → 반영 뒤 기대 RAW 원자 10, RAW 규칙 6(1002 행 cond 끝 원자가 MONTH(SELF)<MONTH(WEEKMON)). python tools/Harness/verify/facts_lockrules.py --selftest: 반영 전 ALL PASS → 반영 뒤 ALL PASS, LockColumn2 한 칸 MONTH 시험 1건 추가. node tools/E2E/lib/condeval.selftest.js: 반영 전 미측정 → 반영 뒤 'M_ 8자리(DMF0020)' 행 EDIT 로 통과",
+  "rollback": "세 파일을 반영 직전 .bak 사본으로 되돌리고 lockfacts_scan.py --regen-compare --ids DMF0020 으로 RAW 원자 11 복귀 확인",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201015105_SELF_2",
+  "kind": "fix",
+  "repairOf": "20261201155211_SELF",
+  "repairRoot": "20261201155211_SELF",
+  "repairDepth": 1,
+  "waitNote": ""
+}

@@ -23,7 +23,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # 2026-11-09 T17
 from asis_variant import is_main, is_cur  # 2026-11-09 T172: variant 'only' 화면(SSP 등 180) = 현행 — 판정 단일 원천
 from facts_lockrules import meta_new_row  # 2026-11-30 T755
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root, harness_file as _vc_hfile; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
+_ROOT0 = ROOT  # 자기 시험이 ROOT 를 임시 폴더로 바꿨는지 가리는 값(_harness_path)
+def _harness_path(): return _vc_hfile() if ROOT == _ROOT0 else os.path.join(ROOT, 'tools', 'Harness', 'harness.json')  # harness.json = vibe_ctx harness_file()(개선안 20261202234724_SELF)
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = lambda *a: os.path.join(ROOT, *a)
 
@@ -903,7 +907,7 @@ def main():
     #   규칙 대상 요소가 이 화면에 없으면 judge 가 NA(근거 포함)로, 검사기가 없으면 판정필요(W4)로 남긴다 — PASS 로 지나가지 않는다.
     # 2026-11-20 중복 정리 목록(AI 판단) · harness.json dedupGeneral(기본 true) · 사용자 판정이 있는 행 ID(묶지 않음)
     try:
-        dd_on = json.load(open(P('tools', 'Harness', 'harness.json'), encoding='utf-8-sig')).get('dedupGeneral', True) is not False
+        dd_on = json.load(open(_harness_path(), encoding='utf-8-sig')).get('dedupGeneral', True) is not False
     except (OSError, ValueError):
         dd_on = True
     dd_groups = {(r['rule_id'], r['ref']): r for r in read_csv(P('Doc', 'verify', '_dedup', 'general_groups.csv'))} if dd_on else {}

@@ -1,0 +1,57 @@
+{
+  "id": "20261203042649_SELF",
+  "at": "2026-12-03T04:26:49+09:00",
+  "ms": 1796239609474,
+  "source": "self",
+  "status": "superseded",
+  "sig": "사건 진단 자료 모음 생성기 tools/gen/incident_ctx.py 추가 vm orchestra.md 순서 n번에서 먼저 실행 ai agent 대기 지연. 준비 실패 진행 없음. n. checklist n묶음 공용",
+  "title": "사건 진단 자료 모음 생성기 tools/Gen/incident_ctx.py 추가, vm-orchestra.md 순서 1번에서 먼저 실행(AI Agent, 대기 지연., 준비 실패, 진행 없음., 1. CheckList 5묶음 공용)",
+  "evidence": "입력 key G3|AI Agent(runs 3, sec_avg 197), G3|대기 지연.(4, 138), G3|준비 실패(3, 157), G3|진행 없음.(3, 189), G3|1. CheckList(6, 243). 로그 시각 실측 자료 찾기 비율 68.8%, 49.0%, 47.7%, 43.5%, 41.0%. 되풀이 예: .vibe/logs/2026-11-30T14-18-41_claude_orch.log(R11 DMF0051) 와 2026-11-30T14-15-16(R1 DMF0051), 2026-11-30T12-44-53(R1 DMF0022) 3건이 같은 순서로 vmw_screen_rules.csv 제외, Doc/tobefacts/db/menu.csv USE_YN, Doc/UserManual/*/captures 그림, 작업 입력 captures 를 찾음. 대기 지연 4건(2026-12-01T07-24-45, 20-42-22, 22-03-59, 23-08-39, 모두 SCP0028)은 events.jsonl 에서 대기 시작, 앞 화면, 잠금 주인, 메모리 여유를 찾음. 1. CheckList 4건은 job.json note '사용자 중지', status, 단계 로그 Traceback 줄을 찾음. refs 16개 사건 모두 .vibe/orch/incidents/<id>.json 있음. 연결 자리 .claude/agents/vm-orchestra.md:24 '1. 사건 원문의 로그 경로, 결과 파일, 같은 서명의 과거 사건과 조치 결과를 읽는다.' 사건 지시문 생성 tools/VibeManager/orch-agent.js:215 buildPrompt(git status M, 대기 개선안 11건이라 고치지 않음). T번호 없음(VM 속도).",
+  "targets": [
+    "tools/Gen/incident_ctx.py",
+    ".claude/agents/vm-orchestra.md",
+    "tools/Harness/rules/vmo_generators.csv"
+  ],
+  "before_after": "전: 사건 진단마다 AI 가 job.json, events.jsonl, 단계 로그, 잠금, 화면 규칙을 Bash, Grep 으로 찾음(5묶음 자료 찾기 1499초 / 실행 3049초). 후: tools/Gen/incident_ctx.py <사건 id> 가 .vibe/orch/incidents/<id>.json 을 읽어 .vibe/orch/incident_ctx/<id>.json 에 다음을 씀. (1) 사건 화면의 events.jsonl 줄(사건 시각 앞 60분 ~ 뒤 10분, 줄 번호 포함) (2) 해당 체인 .vibe/jobs/<J>/job.json 의 status, note, 화면별 상태 (3) 마지막 단계 로그 경로와 Traceback, exit, rc 줄(끝 200줄 안) (4) R4 면 대기 사유, 앞 화면, 잠금 파일과 주인 PID 생존, 대기 초 (5) R1, R11 이면 vmw_screen_rules.csv 제외 여부, menu.csv USE_YN, map_screen.csv AS-IS ID, 캡처 그림 존재. 읽기만 하고 DB, 메일, git 원격 호출 없음. 사건 파일이 없거나 events.jsonl 이 사건 시각보다 오래되면 이유를 출력하고 종료 코드 2. vm-orchestra.md 24행 앞에 '사건 진단이면 먼저 python tools/Gen/incident_ctx.py <사건 id> 를 실행해 결과 JSON 을 읽고, 거기 없는 것만 찾는다. 종료 코드가 0 이 아니면 종전처럼 직접 찾는다.' 한 줄 추가. vmo_generators.csv 에 5행 추가(key = 위 5개 묶음 key 그대로, name 사건 진단 자료 모음, generator tools/Gen/incident_ctx.py, steps 빈칸(업무 단계 아님), applied_at = 반영 때 date 실행값, baseline_sec/baseline_n = 197/3, 138/4, 157/3, 189/3, 243/6, status = 대조 결과에 따라 active 또는 trial). 판단, 원인 추정, 개선안 작성은 AI 에 남음.",
+  "verify": "1) python tools/Gen/incident_ctx.py --selftest ALL PASS(사건 파일 없음 → rc 2, R4 표본 → 대기 사유 채움, R11 제외 화면 표본 → 제외 true). 2) 결과 대조: refs 사건 20261130_135214_R11_DMF0051, 20261201_215920_R4_SCP0028, 20261120_003346_R1_SCP0005 로 실행해 지난 진단 결과와 항목을 비교함. DMF0051 은 menu.csv:65 USE_YN N, 캡처 없음. SCP0028 은 SSP0014 검사기 보완 잠금 21:18:16, 대기 925초. SCP0005 는 job.json note '사용자 중지', status stopped. 하나라도 다르면 반영 안 함. events.jsonl 이 돌려 써져 지난 줄이 없으면 '대조 미실행'으로 적고 status trial. 3) 같은 3건의 실행 초를 재어 baseline_sec 와 함께 적음. 4) python tools/Harness/verify/gen_candidate_scan.py --selftest ALL PASS, python tools/Harness/verify/engine_selfcheck.py PASS(quick.json, steps.json 은 고치지 않음). 5) Doc/verify/_ENGINE_MASTER.md 에 '- MM-DD HH:MM 추가:' 한 줄(적용 전 초, 적용 뒤 초, 대조 건수).",
+  "rollback": "tools/Gen/incident_ctx.py 삭제, vm-orchestra.md 24행 앞 추가 줄 삭제, vmo_generators.csv 의 5행 status 를 off 로 바꿈. 지시문에 '실패하면 종전처럼 직접 찾는다'가 있어, 생성기만 지워도 사건 진단은 종전 방식으로 돔.",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03T05:09:24+09:00",
+      "by": "VMO",
+      "what": "반영 실패(준비 확인): 대상 파일 없음: tools/Gen/incident_ctx.py. Claude 호출 없음 · 대상 재진단(반영 실패 진단)으로 넘김"
+    },
+    {
+      "at": "2026-12-03T05:24:48+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261203052447_SELF 로 다시 올림(자동 반영). 원인 새 파일 tools/Gen/incident_ctx.py 의 상위 폴더 tools/Gen 이 저장소에 없음(ls 확인). orch-proptarget.js:62 newFileTarget 은 상위 폴더가 없으면 false, :86 fields 는 상위 폴더 없는 newFiles 를 버림. 그래서 :81 missing 이 이 대상을 반환했고, orch-selfcheck.js:904 preflight 가 2026-12-03 05:09:24 '대상 파일 없음: tools/Gen/incident_ctx.py' 로 반영 실패(Claude 호출 없음, result, gate null). 안에 newFiles 칸 없음. 대상 .claude/agents/vm-orchestra.md 는 허용 대상 폴더(tools/VibeManager, tools/Harness, tools/E2E, tools/Docs) 밖임."
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "G3|AI Agent",
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "autoFp": "49f15040bb",
+  "preflight": {
+    "at": "2026-12-03T05:09:24+09:00",
+    "kind": "retarget",
+    "why": "대상 파일 없음: tools/Gen/incident_ctx.py"
+  },
+  "repair": {
+    "at": "2026-12-03T05:24:47+09:00",
+    "decision": "revise",
+    "cause": "새 파일 tools/Gen/incident_ctx.py 의 상위 폴더 tools/Gen 이 저장소에 없음(ls 확인). orch-proptarget.js:62 newFileTarget 은 상위 폴더가 없으면 false, :86 fields 는 상위 폴더 없는 newFiles 를 버림. 그래서 :81 missing 이 이 대상을 반환했고, orch-selfcheck.js:904 preflight 가 2026-12-03 05:09:24 '대상 파일 없음: tools/Gen/incident_ctx.py' 로 반영 실패(Claude 호출 없음, result, gate null). 안에 newFiles 칸 없음. 대상 .claude/agents/vm-orchestra.md 는 허용 대상 폴더(tools/VibeManager, tools/Harness, tools/E2E, tools/Docs) 밖임.",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-03T05-23-49_claude_orch.log",
+    "costUsd": 0.6136843000000001,
+    "sec": 58
+  },
+  "supersededBy": "20261203052447_SELF"
+}

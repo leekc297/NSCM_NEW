@@ -1,0 +1,189 @@
+{
+  "id": "20261202133646_SELF",
+  "at": "2026-12-02T13:36:46+09:00",
+  "ms": 1796186206105,
+  "source": "self",
+  "status": "applied",
+  "sig": "vm extension.js paths 를 해석기 경유로 변경 n초 기억 유지",
+  "title": "VM extension.js paths() 를 해석기 경유로 변경(3초 기억 유지)",
+  "evidence": "extension.js:70 paths()(3초 기억, 11-20 existsSync 7.9초 사건 :67~68), :71~85 pathsCompute, :79 workbench.docPaths 호출, :80 resolveClaude. 플랜 3.5절 135줄 '글자까지 같아야 함'",
+  "targets": [
+    "tools/VibeManager/extension.js",
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_wb_load.js"
+  ],
+  "before_after": "pathsCompute 가 직접 계산 → require('./vibe-ctx').resolve 에 cfg(), vscode.workspace.workspaceFolders, ctx.extensionPath, workbench.docPaths, resolveClaude 를 넘겨 받은 값을 그대로 돌려줌. paths() 3초 기억과 사본 반환은 그대로. findRoot 는 해석기 안의 종전 계산으로 옮기고 extension.js 의 다른 호출처가 있으면 같은 값을 받게 둠. 해석기가 예외를 내면 종전 계산식으로 계산하고 로그 1줄",
+  "verify": "node --check tools/VibeManager/extension.js. 게이트 1 run_all. 게이트 3 비교. 창 다시 로드 뒤 실제 VM 값 확인은 사용자(사람 결정 목록)",
+  "rollback": "반영 전 사본(.bak_20261202_orch)으로 되돌리고 설치 폴더에 다시 복사",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T14:15:58+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T14:18:11+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 58개 파일 통과, 시험 154/154개 파일 통과(PASS 3573, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261202_self1416"
+    },
+    {
+      "at": "2026-12-02T14:18:16+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T14:25:31+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 58개 파일 통과, 시험 154/154개 파일 통과(PASS 3573, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 extension.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-02T14:25:31+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v4 창 다시 로드 뒤 실제 VM 값 확인은 사용자(사람 결정 목록) (창 다시 로드 뒤 확인)"
+    },
+    {
+      "at": "2026-12-02T14:25:31+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 반영 뒤 확인 1건, 게이트 판정 1건. 2026-12-02 14:20~14:23. node --check 반영 전 CHECK_OK → 반영 뒤 CHECK_OK. 게이트 3 33키 diff=0 → diff=0(반영 뒤 project 키 추가). doc_style.py extension.js --quiet: '위반 0'(문장 221) → '위반 0'(문장 222). 참고 run_all: 'ALL OK 파일 154/154 PASS 3573 FAIL 0' (14:20:59Z 기준 05:20:59Z). git diff --stat: extension.js 9 insertions · 변경 53개 파일 · 대상 목록 밖 변경 52개: Doc/_doc_style/extension.js.style.csv, Doc/e2e/_run.acct.10656.json, Doc/e2e/results/_summary.csv, Doc/e2e/results/_summary.md, Doc/e2e/specs/_index.csv, Doc/e2e/specs/_matrix.csv",
+      "log": ".vibe\\logs\\2026-12-02T14-18-19_claude_orch.log",
+      "sec": 301,
+      "costUsd": 1.3958930999999999,
+      "files": [
+        "Doc/_doc_style/extension.js.style.csv",
+        "Doc/e2e/_run.acct.10656.json",
+        "Doc/e2e/results/_summary.csv",
+        "Doc/e2e/results/_summary.md",
+        "Doc/e2e/specs/_index.csv",
+        "Doc/e2e/specs/_matrix.csv",
+        "Doc/tobefacts/db/_export_log.md",
+        "tools/E2E/accounts.json",
+        "tools/E2E/users.json",
+        "tools/VibeManager/extension.js",
+        "Doc/e2e/_run.acct.24816.json",
+        "Doc/e2e/_run.acct.5216.json",
+        "Doc/e2e/_run.e2e.SSP0046.lock",
+        "Doc/e2e/results/SSP0046/_summary.csv",
+        "Doc/e2e/results/SSP0046/_summary.md",
+        "Doc/e2e/results/SSP0046/_test_timing.jsonl",
+        "Doc/e2e/results/SSP0046/artifacts/SSP0046.crud-SSP0046-Shipm-91764-은-셀-수정-Save→재조회→원복-Save→재조회-chromium/error-context.md",
+        "Doc/e2e/results/SSP0046/artifacts/SSP0046.crud-SSP0046-Shipm-91764-은-셀-수정-Save→재조회→원복-Save→재조회-chromium/test-failed-1.png",
+        "Doc/e2e/results/SSP0046/html/data/0a35abb8b52c254668e5eda917509820cd063fde.md",
+        "Doc/e2e/results/SSP0046/html/data/a77f66ebcef0fb714e645c3478009ea4f707ac05.md",
+        "Doc/e2e/results/SSP0046/html/data/eee6650b9740bfbce2a65e507a27694749d94b53.png",
+        "Doc/e2e/results/SSP0046/html/data/f3367a4b3e49c3a1863999a70dfd76e27f8e8e4c.png",
+        "Doc/e2e/results/SSP0046/html/index.html",
+        "Doc/e2e/results/SSP0046/html/trace/assets/codeMirrorModule-BEB2e8M3.js",
+        "Doc/e2e/results/SSP0046/html/trace/assets/defaultSettingsView-D-g2vrvf.js",
+        "Doc/e2e/results/SSP0046/html/trace/assets/urlMatch-L3liM589.js",
+        "Doc/e2e/results/SSP0046/html/trace/codeMirrorModule.-QdMvsKi.css",
+        "Doc/e2e/results/SSP0046/html/trace/codicon.DCmgc-ay.ttf",
+        "Doc/e2e/results/SSP0046/html/trace/defaultSettingsView.C8BeHuxd.css",
+        "Doc/e2e/results/SSP0046/html/trace/index.B_TqY17P.css",
+        "Doc/e2e/results/SSP0046/html/trace/index.html",
+        "Doc/e2e/results/SSP0046/html/trace/index.oNry3Hjv.js",
+        "Doc/e2e/results/SSP0046/html/trace/manifest.webmanifest",
+        "Doc/e2e/results/SSP0046/html/trace/playwright-logo.svg",
+        "Doc/e2e/results/SSP0046/html/trace/snapshot.B_Jk1wbt.js",
+        "Doc/e2e/results/SSP0046/html/trace/snapshot.html",
+        "Doc/e2e/results/SSP0046/html/trace/sw.bundle.js",
+        "Doc/e2e/results/SSP0046/html/trace/uiMode.CYwC_gH1.js",
+        "Doc/e2e/results/SSP0046/html/trace/uiMode.CyMfwkXJ.css",
+        "Doc/e2e/results/SSP0046/html/trace/uiMode.html",
+        "Doc/e2e/results/SSP0046/html/trace/xtermModule.kHJ-D0s7.css",
+        "Doc/e2e/results/SSP0046/results.json",
+        "Doc/e2e/results/SSP0046/shots/SSP0046_common.png",
+        "Doc/e2e/results/SSP0046/shots/SSP0046_cond.png",
+        "Doc/e2e/results/SSP0046/shots/SSP0046_crud.png",
+        "Doc/e2e/specs/SSP0046.auth.spec.ts",
+        "Doc/e2e/specs/SSP0046.authcrud.spec.ts",
+        "Doc/e2e/specs/SSP0046.crud.spec.ts",
+        "Doc/e2e/specs/SSP0046.plan.json",
+        "Doc/e2e/specs/SSP0046.smoke.spec.ts",
+        "Doc/verify/SSP0046/_timing_live.json",
+        "Doc/verify/SSP0046/e2e/load_samples.csv",
+        "Doc/verify/SSP0046/prereq.json"
+      ]
+    },
+    {
+      "at": "2026-12-02T15:33:57+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-02T15:33:10+09:00"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_wb_load.js"
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796188557365,
+  "autoFp": "5637bda314",
+  "applyStartMs": 1796188696663,
+  "postChecks": [
+    {
+      "n": 4,
+      "text": "창 다시 로드 뒤 실제 VM 값 확인은 사용자(사람 결정 목록)",
+      "why": "창 다시 로드 뒤 확인",
+      "status": "open",
+      "at": "2026-12-02T14:23:24+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-02T14:23:24+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 반영 뒤 확인 1건, 게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 58개 파일 통과, 시험 154/154개 파일 통과(PASS 3573, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261202_self1416",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "extension.js"
+  ],
+  "appliedMs": 1796189131583,
+  "synced": [
+    "extension.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/extension.js: 반영 전 CHECK_OK(14:20:23), 반영 뒤 CHECK_OK(14:20:45)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "게이트 3 비교(임시 g3_compare.js: 실제 extension.js 를 vscode 모의로 로드해 paths() 호출, p0_paths.js 종전 계산과 키별 비교): 반영 전 'keys legacy=33 now=33 extra=[] diff=0' → 반영 뒤 'keys legacy=33 now=34 extra=[project] diff=0', project.id=NSCM source=walkup layout=legacy-in-repo warnings=[]. 해석기 강제 예외: diff=0, 로그 '경로 해석기 오류, 종전 계산으로 진행: G3 시험 예외'. 사본 반환 sameObj=false equal=true"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/extension.js"
+    ],
+    "verify_result": "2026-12-02 14:20~14:23. node --check 반영 전 CHECK_OK → 반영 뒤 CHECK_OK. 게이트 3 33키 diff=0 → diff=0(반영 뒤 project 키 추가). doc_style.py extension.js --quiet: '위반 0'(문장 221) → '위반 0'(문장 222). 참고 run_all: 'ALL OK 파일 154/154 PASS 3573 FAIL 0' (14:20:59Z 기준 05:20:59Z). git diff --stat: extension.js 9 insertions",
+    "note": "pathsCompute → vibe-ctx resolve 호출, 오류 시 pathsLegacy(종전 식 그대로) + 로그 1줄. paths() 3초 기억 줄은 고치지 않음. findRoot 호출처는 pathsLegacy 1곳이라 그대로 둠. 시험 파일 3개는 고칠 필요 없어 고치지 않음. v4 창 다시 로드 뒤 확인은 사용자 항목으로 남음. followups 없음"
+  },
+  "snap": "prop_20261202133646_SELF",
+  "effectiveMs": 1796193190289,
+  "effectiveAt": "2026-12-02T15:33:10+09:00"
+}

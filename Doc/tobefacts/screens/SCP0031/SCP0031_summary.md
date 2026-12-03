@@ -1,13 +1,13 @@
 # SCP0031 — To-Be Fact Pack 요약
 
 - page_key: `supply/global-psi` · feature: supply · As-is Fact Pack 있음
-- 파일 13 · 엔드포인트 호출 9 (미해결 1, 주석 속 3) · 이벤트 20 · 컴포넌트 사용 32 · 하드코딩 컬럼 1 · 메시지 23
+- 파일 13 · 엔드포인트 호출 9 (미해결 1, 주석 속 3) · 이벤트 20 · 컴포넌트 사용 31 · 하드코딩 컬럼 1 · 메시지 23
 - Grid 컬럼 출처: 메타(/column·titleSet) 사용 · spreadTitle(동적 헤더 SP) 미사용 · 하드코딩 컬럼 정의 1건
 
 ## 1. 파일
 | file | role | lines |
 |---|---|---|
-| features/supply/src/pages/global-psi/components/GlobalPsiForm.tsx | component | 450 |
+| features/supply/src/pages/global-psi/components/GlobalPsiForm.tsx | component | 449 |
 | features/supply/src/pages/global-psi/components/GlobalPsiGrid.tsx | component | 340 |
 | features/supply/src/pages/global-psi/components/GlobalPsiModals.tsx | component | 67 |
 | features/supply/src/pages/global-psi/global-psi.constants.ts | constants | 166 |
@@ -38,15 +38,15 @@
 ## 4. 이벤트 배선
 | element | event | handler | via | file | line |
 |---|---|---|---|---|---|
-| CustomDropdown | onChange | <arrow> onPick,String | jsx | features/supply/src/pages/global-psi/components/GlobalPsiForm.tsx | 262 |
-| CustomDropdown | onChange | <arrow> onPick,String | jsx | features/supply/src/pages/global-psi/components/GlobalPsiForm.tsx | 291 |
-| SearchArea | onSearch | onSearch | jsx | features/supply/src/pages/global-psi/components/GlobalPsiForm.tsx | 302 |
-| InputField | onChange | <arrow> set | jsx | features/supply/src/pages/global-psi/components/GlobalPsiForm.tsx | 342 |
-| Button | onClick | onItemSearch | jsx | features/supply/src/pages/global-psi/components/GlobalPsiForm.tsx | 338 |
-| InputField | onChange | <arrow> set | jsx | features/supply/src/pages/global-psi/components/GlobalPsiForm.tsx | 369 |
-| Button | onClick | onNickNameSearch | jsx | features/supply/src/pages/global-psi/components/GlobalPsiForm.tsx | 365 |
-| CascadeDropdown | onChange | <arrow> selectPlanDate,set | jsx | features/supply/src/pages/global-psi/components/GlobalPsiForm.tsx | 424 |
-| PeriodField | onChange | <arrow> set | jsx | features/supply/src/pages/global-psi/components/GlobalPsiForm.tsx | 439 |
+| CustomDropdown | onChange | <arrow> onPick,String | jsx | features/supply/src/pages/global-psi/components/GlobalPsiForm.tsx | 263 |
+| CustomDropdown | onChange | <arrow> onPick,String | jsx | features/supply/src/pages/global-psi/components/GlobalPsiForm.tsx | 292 |
+| SearchArea | onSearch | onSearch | jsx | features/supply/src/pages/global-psi/components/GlobalPsiForm.tsx | 303 |
+| InputField | onChange | <arrow> set | jsx | features/supply/src/pages/global-psi/components/GlobalPsiForm.tsx | 343 |
+| Button | onClick | onItemSearch | jsx | features/supply/src/pages/global-psi/components/GlobalPsiForm.tsx | 339 |
+| InputField | onChange | <arrow> set | jsx | features/supply/src/pages/global-psi/components/GlobalPsiForm.tsx | 370 |
+| Button | onClick | onNickNameSearch | jsx | features/supply/src/pages/global-psi/components/GlobalPsiForm.tsx | 366 |
+| CascadeDropdown | onChange | <arrow> selectPlanDate,set | jsx | features/supply/src/pages/global-psi/components/GlobalPsiForm.tsx | 414 |
+| PeriodField | onChange | <arrow> set | jsx | features/supply/src/pages/global-psi/components/GlobalPsiForm.tsx | 429 |
 | g | formatItem | formatHandler | addHandler | features/supply/src/pages/global-psi/components/GlobalPsiGrid.tsx | 160 |
 | g | updatedLayout | syncFixedBindings | addHandler | features/supply/src/pages/global-psi/components/GlobalPsiGrid.tsx | 183 |
 | g | updatedLayout | applyPivotVisibility | addHandler | features/supply/src/pages/global-psi/components/GlobalPsiGrid.tsx | 222 |
@@ -62,7 +62,7 @@
 ## 5. 컴포넌트 사용 집계
 | component | count |
 |---|---|
-| Grid | 6 |
+| Grid | 5 |
 | FormItem | 4 |
 | CustomDropdown | 2 |
 | InputField | 2 |
@@ -120,7 +120,7 @@
 ## 9. 주석 처리된 코드 (현행 기능 아님)
 | kind | snippet | file | line |
 |---|---|---|---|
-| code | {checkbox(t(LBL.ALL, '_All'), sc.chkAll, v => set({ chkAll: v }))} | features/supply/src/pages/global-psi/components/GlobalPsiForm.tsx | 443 |
+| code | {checkbox(t(LBL.ALL, '_All'), sc.chkAll, v => set({ chkAll: v }))} | features/supply/src/pages/global-psi/components/GlobalPsiForm.tsx | 442 |
 | code | return) 행별 명시값 48 이 안 지워져 헤더가 그대로 높게 남는다. 각 row.height 를 실제 tier 수로 | features/supply/src/pages/global-psi/components/GlobalPsiGrid.tsx | 283 |
 | code | HORIZON_END_DATE 를 넘으면 종료일을 horizon 으로 되돌리고 이번 조회를 중단한다(AS-IS return). | features/supply/src/pages/global-psi/global-psi.constants.ts | 114 |
 | endpoint | mount — keep-alive 탭에 남은 stale filters 자동발사 차단(clearFilters) + admin 동적 메타 fetch(mount 1회). | features/supply/src/pages/global-psi/GlobalPsi.tsx | 117 |

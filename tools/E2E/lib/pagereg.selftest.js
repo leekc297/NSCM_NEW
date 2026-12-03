@@ -1,7 +1,7 @@
 // pagereg.emptyAnswered(2026-11-20 CheckList 속도 개선 B1): 조회 응답이 끝났고 전부 0행일 때만 true. 모르는 경우는 전부 false(종전대로 상한까지 대기) · 실패 1건이라도 있으면 exit 1
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..', '..');
-const ts = require(path.join(ROOT, 'nscm-fe', 'node_modules', 'typescript'));
+const ts = require(path.join((() => { try { const c = require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')), r = c.projectRoot(), fe = ((((c.loadProject(r) || {}).data || {}).paths) || {}).fe || 'nscm-fe'; return path.isAbsolute(fe) ? fe : path.join(r, fe); } catch { return path.join(ROOT, 'nscm-fe'); } })(), 'node_modules', 'typescript')); // VMO 20261202234727_SELF: FE 폴더 = vibe-ctx.js projectRoot + project.json paths.fe(NSCM = 종전 nscm-fe 폴더), 모듈 읽기 실패면 종전 경로
 const src = fs.readFileSync(path.join(__dirname, 'pagereg.ts'), 'utf8');
 const m = { exports: {} }; new Function('module', 'exports', 'require', ts.transpileModule(src, { compilerOptions: { module: 'commonjs', target: 'es2020' } }).outputText)(m, m.exports, require);
 const { pageReg, emptyAnswered, waitReason, noteWait, WAIT_WHY_MAX, isStatusSet, isTitleSet, gridCalls } = m.exports;
@@ -76,4 +76,21 @@ set([C()], Q); chk('조회 응답 있음 + 대화상자 = 막힘 아님', blocke
 set([], Q); { const w = newDlgWatch(page); chk('대화상자가 막 뜸 = 아직 막힘 아님, 시각 기록', blockedDialog(page, T, w, '알림') === false && w.since > 0 && w.dlg === '알림'); }
 set([], Q); { const w = W(); pageReg.get(page).reqs.api = 9; chk('/api/ 요청이 나감 = 시간 다시 셈, 요청 수 2', blockedDialog(page, T, w, '알림') === false && w.since === 0 && apiSince(page, w) === 2); Q.reqs.api = 7; }
 chk('page 기록 없음 = 막힘 아님', blockedDialog({}, T, { since: 1, api: -1, api0: -1, dlg: '' }, '알림') === false);
+// 2026-12-02 S3: 대상 그리드 시트를 알면 그 시트 응답만 봄. 그 시트 응답이 없으면 종전대로 전부
+{
+  const { ownSheet, nrmSheet } = m.exports;
+  const mst = C({ sheet: 'Master', rows: 12 }), det = C({ sheet: 'Detail Grid', rows: 0 });
+  set([mst, det]);
+  chk('S3: 시트 모름 = 다른 시트 행 때문에 rows', waitReason(page, t0) === 'rows' && emptyAnswered(page, t0) === false);
+  chk('S3: 대상 시트 0행 = empty', waitReason(page, t0, 'detail_grid') === 'empty' && emptyAnswered(page, t0, 'DetailGrid') === true);
+  chk('S3: 대상 시트 행 있음 = rows', waitReason(page, t0, 'Master') === 'rows' && emptyAnswered(page, t0, 'Master') === false);
+  chk('S3: 대상 시트 응답 없음 = 종전(전부)', waitReason(page, t0, 'Other') === 'rows' && ownSheet([mst, det], 'Other').length === 2);
+  set([mst, C({ sheet: 'Detail Grid', rowsSure: false })]);
+  chk('S3: 대상 시트 행 수 못 셈 = notSure', waitReason(page, t0, 'Detail Grid') === 'notSure');
+  set([mst, det], { pendingProc: 1 });
+  chk('S3: 진행 중 요청은 시트와 무관하게 pending', waitReason(page, t0, 'Detail Grid') === 'pending');
+  set([C({ sheet: 'calendar', rows: 436, title: true }), C({ sheet: 'Shipment Working Day', rows: 0 })]);
+  chk('S3: SSP0005 꼴(제목 436행 + 본 조회 0행) 대상 시트 = empty', waitReason(page, t0, 'Shipment Working Day') === 'empty');
+  chk('S3: 이름 비교 = 영문, 숫자, 한글 소문자', nrmSheet('Biz Plan') === nrmSheet('biz_plan') && nrmSheet('') === '');
+}
 console.log(fail ? `SOME FAIL ${fail}` : 'ALL PASS'); process.exit(fail ? 1 : 0);

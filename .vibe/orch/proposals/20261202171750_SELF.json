@@ -1,0 +1,155 @@
+{
+  "id": "20261202171750_SELF",
+  "at": "2026-12-02T17:17:50+09:00",
+  "ms": 1796199470361,
+  "source": "self",
+  "status": "applied",
+  "sig": "n. orch heal 다시 init 때 사건 구독 중복 막기",
+  "title": "7. orch-heal 다시 init 때 사건 구독 중복 막기",
+  "evidence": "orch-heal.js:94~97 init 이 watch.on 을 부르고 dispose(103줄)는 started 만 내림. 전환 때 dispose 뒤 init 하면 같은 처리기가 2번 붙음(orch-watch.js:613 on 은 해제 함수를 돌려주지만 저장 안 함)",
+  "targets": [
+    "tools/VibeManager/orch-heal.js",
+    "tools/VibeManager/test/t_orch_heal.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_stopleak.js"
+  ],
+  "before_after": "watch.on 반환값을 저장하고 dispose 에서 해제. NSCM 단일 활성화 동작은 같음",
+  "verify": "node --check, 시험 t_project_switch.js 의 '리스너 중복 0' 사례, run_all 의 t_orch_heal* PASS",
+  "rollback": "orch-heal.js .bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T17:22:40+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T17:25:48+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 61개 파일 통과, 시험 160/160개 파일 통과(PASS 3685, FAIL 0)(시험 다시 잼: 앞 S2 도중 변경(사유 미기록)), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261202_self1722"
+    },
+    {
+      "at": "2026-12-02T17:25:53+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T17:35:00+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 5건(어느 안 때문인지 가리지 않음): S1 orch-jarvis.js 정의 안 된 이름 'JV_OBJS': 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) / S1 orch-jarvis.js 정의 안 된 이름 '$': 96, 96, 96, 96, 96줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집만 되돌림(대상 파일 4개) · 1건씩 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-02T17-25-53_20261202171750SELF_claude_orch.log",
+      "sec": 92,
+      "costUsd": 0.7828658999999999,
+      "files": [
+        "tools/VibeManager/orch-heal.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_heal.js",
+        "tools/Harness/vibe_ctx.py",
+        "tools/VibeManager/orch-jarvis.js",
+        "tools/VibeManager/test/t_state_key.js",
+        "tools/VibeManager/test/t_vibe_ctx.js",
+        "tools/VibeManager/vibe-ctx.js",
+        "tools/VibeManager/vm-state-key.js"
+      ]
+    },
+    {
+      "at": "2026-12-02T18:36:30+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T18:36:37+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 65개 파일 실패 11, 시험 163/163개 파일 통과(PASS 3865, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 18:33:50), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261202_self1836"
+    },
+    {
+      "at": "2026-12-02T18:36:44+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T18:42:14+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 65개 파일 실패 11, 시험 163/163개 파일 통과(PASS 3866, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-heal.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-02T18:42:14+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(2026-12-02 18:37:14): node --check orch-heal.js CHECK_OK, t_orch_heal.js ALL PASS(9건), 같은 사례를 .bak 로 돌리면 dispose 뒤 처리기 1, 다시 init 뒤 2. 반영 뒤(18:37:41~18:40:00): node --check CHECK_OK, t_orch_heal.js PASS 10 + 'PASS 리스너 중복 0: dispose 뒤 0 · 다시 init 뒤 1 · 연속 init 1 · 끝 dispose 0', run_all 'ALL OK 파 · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-02T18-36-44_claude_orch.log",
+      "sec": 213,
+      "costUsd": 0.9423089999999998,
+      "files": [
+        "tools/VibeManager/orch-heal.js",
+        "tools/VibeManager/test/t_orch_heal.js"
+      ]
+    },
+    {
+      "at": "2026-12-02T19:28:24+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-02T19:27:32+09:00"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738x",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_heal.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_stopleak.js"
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796204189013,
+  "autoFp": "1c86987c95",
+  "applyStartMs": 1796204204093,
+  "verifyJudge": {
+    "at": "2026-12-02T18:40:20+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "noWave": true,
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 65개 파일 실패 11, 시험 163/163개 파일 통과(PASS 3866, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261202_self1836",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-heal.js"
+  ],
+  "appliedMs": 1796204534596,
+  "synced": [
+    "orch-heal.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check orch-heal.js → CHECK_OK, t_orch_heal.js → TCHECK_OK. '리스너 중복 0' 사례는 t_project_switch.js 가 저장소에 없어 대상 파일 t_orch_heal.js 에 추가해 실행함 → PASS {\"afterDispose\":0,\"afterReinit\":1,\"afterDouble\":1,\"end\":0}, ALL PASS. 같은 사례를 반영 전 .bak_20261202_self1836 로 돌림 → afterDispose 1, afterReinit 2(빨강 확인). run_all → OK t_orch_heal.js PASS 10, OK t_orch_ledger.js PASS 34, OK t_orch_stopleak.js PASS 16, 'ALL OK 파일 163/163 PASS 3866 FAIL 0 ... 109s'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-heal.js",
+      "tools/VibeManager/test/t_orch_heal.js"
+    ],
+    "verify_result": "반영 전(2026-12-02 18:37:14): node --check orch-heal.js CHECK_OK, t_orch_heal.js ALL PASS(9건), 같은 사례를 .bak 로 돌리면 dispose 뒤 처리기 1, 다시 init 뒤 2. 반영 뒤(18:37:41~18:40:00): node --check CHECK_OK, t_orch_heal.js PASS 10 + 'PASS 리스너 중복 0: dispose 뒤 0 · 다시 init 뒤 1 · 연속 init 1 · 끝 dispose 0', run_all 'ALL OK 파일 163/163 PASS 3866 FAIL 0', doc_style 'orch-heal.js | 문장 51 | 위반 0 |'(반영 전 0 → 반영 뒤 0)",
+    "note": "t_project_switch.js 가 tools/VibeManager/test 에 없어 '리스너 중복 0' 사례를 대상 파일 t_orch_heal.js 에 넣음. t_orch_ledger.js, t_orch_stopleak.js 는 init/dispose 호출만 있고 고칠 곳 없음. 다른 작업 파일(orch-jarvis.js, CHANGELOG.md, t_orch_jarvis.js)은 건드리지 않음. 걸린 시간: 18:37:14~18:40:00 측정, 시작 시각 미측정. 가장 오래 걸린 단계 run_all 109초"
+  },
+  "snap": "prop_20261202171750_SELF",
+  "effectiveMs": 1796207252351,
+  "effectiveAt": "2026-12-02T19:27:32+09:00"
+}

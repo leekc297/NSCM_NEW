@@ -1,0 +1,15 @@
+{
+  "source": "Doc/vm_multi_project/p4/B1/gate1_run_all.txt 173줄 RESULT 줄",
+  "rc_line": "# 종료 코드 0, 112.3초",
+  "ok": true,
+  "pass": 4020,
+  "fail": 0,
+  "files_total": 169,
+  "files_ok": 169,
+  "failed_files": [],
+  "skipped": [
+    "t_orch_agent_real.js",
+    "t_orch_agent_diag.js"
+  ],
+  "sec": 112.3
+}

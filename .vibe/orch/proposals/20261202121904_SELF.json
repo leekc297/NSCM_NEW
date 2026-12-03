@@ -1,0 +1,27 @@
+{
+  "id": "20261202121904_SELF",
+  "at": "2026-12-02T12:19:04+09:00",
+  "ms": 1796181544549,
+  "source": "self",
+  "status": "pending",
+  "sig": "플랜 문서 quick n항목 rn rn 표기를 실측값으로 갱신",
+  "title": "플랜 문서 quick 98항목, R1~R16 표기를 실측값으로 갱신",
+  "evidence": "quick.json groups 5개 items 합 100(12:18 실측), orch-watch.js 421줄 raise('R17')",
+  "targets": [
+    "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 349줄, 386줄, 397줄"
+  ],
+  "before_after": "quick.json 98항목 → 100항목, 감시 R1~R16 → R1~R17",
+  "verify": "python 으로 quick 항목 수와 raise('R#') 집합을 다시 세어 문서 값과 비교",
+  "rollback": "git checkout 으로 해당 줄 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202115702_SELF_2",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261202134327_SELF"
+}

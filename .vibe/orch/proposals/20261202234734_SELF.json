@@ -1,0 +1,108 @@
+{
+  "id": "20261202234734_SELF",
+  "at": "2026-12-02T23:47:34+09:00",
+  "ms": 1796222854265,
+  "source": "self",
+  "status": "applied",
+  "sig": "n 실행 hook n개 해석기 경유 초안 적용 안 함",
+  "title": "30 실행 hook 3개 해석기 경유 초안(적용 안 함)",
+  "evidence": ".claude/hooks/auto-improve-on-stop.js:16 join(root,'tools','Harness','harness.json'), .claude/hooks/check-work-mode.ps1:15 NSCM_HARNESS_JSON 또는 상대 경로, tools/Harness/hooks/harness-stop-gate.ps1 harness.json. 실행 hook 은 대상 아님",
+  "targets": [
+    "Doc/vm_multi_project/p4/hook_drafts/ (신규)"
+  ],
+  "before_after": "없음 → 3파일 변경 전후 초안과 차이 설명",
+  "verify": "초안 3개, 원본 sha256 변경 0",
+  "rollback": "결과 폴더 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03T03:30:09+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T03:30:16+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4025, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 03:29:58), 정의 정합 통과 · 백업 태그 20261203_self0330"
+    },
+    {
+      "at": "2026-12-03T03:30:20+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T03:35:20+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4025, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T03:35:20+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 03:30:31 반영 전: node check_drafts.js → 원본 sha256 변경 없음 3 PASS, 초안 있음 3 FAIL(RESULT FAIL 3). 03:32:42 반영 뒤: 같은 명령 → 14 PASS, RESULT PASS(초안 3개, 원본 sha256 변경 0, NSCM 해석기 값 root C:\\Projects\\NSCM, harness.json C:\\Projects\\NSCM\\tools\\Harness\\harness.json, tobeDir nscm-fe, genDir Doc\\gen, vibeDi · 변경 5개 파일 · 대상 목록 밖 변경 5개: Doc/vm_multi_project/p4/hook_drafts/auto-improve-on-stop.draft.md, Doc/vm_multi_project/p4/hook_drafts/check-work-mode.draft.md, Doc/vm_multi_project/p4/hook_drafts/check_drafts.js, Doc/vm_multi_project/p4/hook_drafts/check_ps_lines.ps1, Doc/vm_multi_project/p4/hook_drafts/harness-stop-gate.draft.md",
+      "log": ".vibe\\logs\\2026-12-03T03-30-23_claude_orch.log",
+      "sec": 173,
+      "costUsd": 1.3215887000000002,
+      "files": [
+        "Doc/vm_multi_project/p4/hook_drafts/auto-improve-on-stop.draft.md",
+        "Doc/vm_multi_project/p4/hook_drafts/check-work-mode.draft.md",
+        "Doc/vm_multi_project/p4/hook_drafts/check_drafts.js",
+        "Doc/vm_multi_project/p4/hook_drafts/check_ps_lines.ps1",
+        "Doc/vm_multi_project/p4/hook_drafts/harness-stop-gate.draft.md"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxx",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796236207601,
+  "autoFp": "50cc0c578e",
+  "applyStartMs": 1796236220889,
+  "verifyJudge": {
+    "at": "2026-12-03T03:33:19+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4025, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261203_self0330",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796236520228,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node Doc/vm_multi_project/p4/hook_drafts/check_drafts.js: 반영 전 원본 sha256 3건 PASS, 초안 0건(RESULT FAIL 3) → 반영 뒤 원본 sha256 3건 PASS(ed29619b726c, 16420c40fef9, 27923cdfae05), 초안 3건 있음, 해석기 값 = 종전 경로 8건 PASS, RESULT PASS. powershell -File check_ps_lines.ps1 = PowerShell 인자 전달로도 같은 경로 출력"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p4/hook_drafts/auto-improve-on-stop.draft.md",
+      "Doc/vm_multi_project/p4/hook_drafts/check-work-mode.draft.md",
+      "Doc/vm_multi_project/p4/hook_drafts/harness-stop-gate.draft.md",
+      "Doc/vm_multi_project/p4/hook_drafts/check_drafts.js",
+      "Doc/vm_multi_project/p4/hook_drafts/check_ps_lines.ps1"
+    ],
+    "verify_result": "2026-12-03 03:30:31 반영 전: node check_drafts.js → 원본 sha256 변경 없음 3 PASS, 초안 있음 3 FAIL(RESULT FAIL 3). 03:32:42 반영 뒤: 같은 명령 → 14 PASS, RESULT PASS(초안 3개, 원본 sha256 변경 0, NSCM 해석기 값 root C:\\Projects\\NSCM, harness.json C:\\Projects\\NSCM\\tools\\Harness\\harness.json, tobeDir nscm-fe, genDir Doc\\gen, vibeDir .vibe 종전 값과 같음, node 실행 53~57ms). powershell -NoProfile -File check_ps_lines.ps1 → cfgPath C:\\Projects\\NSCM\\tools\\Harness\\harness.json, root/harness/fe/gen/vibe 종전 값과 같음",
+    "note": "원본 hook 3개 미변경(적용 안 함 초안). 초안은 변경 줄만 전후로 적은 md 3개. 원본 전체 복사는 .claude/hooks 민감 파일 권한 확인에 걸려 하지 않음. check_drafts.js, check_ps_lines.ps1 = 초안 검증용 보조 파일(rollback 때 폴더째 삭제). 적용은 실행 hook 변경이라 사용자 승인 대상. check-work-mode 는 PreToolUse 라 도구 호출마다 node 57ms 추가, PowerShell 안에서 직접 찾는 방식과 비교해 고르는 결정을 초안에 적음",
+    "followups": []
+  },
+  "snap": "prop_20261202234734_SELF"
+}

@@ -1,0 +1,8 @@
+234 ['id', 'rc', 'live_status', 'find_how', 'live_calls', 'sp_match', 'sp_not_called', 'sp_live_only', 'other', 'diff_gap', 'param_hints', 'err']
+2026-11-13 05:22:40
+rc 36
+live_calls 7709
+sp_match 395
+sp_not_called 649
+sp_live_only 204
+param_hints 180

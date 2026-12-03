@@ -1,0 +1,50 @@
+# [Harness] SSP0046 shipment-request-ssp0046 — BLOCK 2 / WARN 46
+
+- BLOCK F05 inline style 금지 — SCSS Module @ShipmentRequestSsp0046.tsx:579
+- BLOCK F05 inline style 금지 — SCSS Module @ShipmentRequestSsp0046.tsx:588
+- WARN S01 표준 파일 없음: shipment-request-ssp0046.constants.ts
+- WARN AC1 액션 대조표 미처리 862행: AC-c4262c3a(상태 빈칸 UI_PROP this.IsPopup), AC-983a10dd(상태 빈칸 UI_MISC this.Close), AC-640efe7e(상태 빈칸 GRID_INIT this.AddSheet), AC-f715502d(상태 빈칸 FLAG siMain), AC-582f55e4(상태 빈칸 GRID_INIT siMain.ChangeSheet), AC-25fd4cd3(상태 빈칸 UI_MISC components.Dispose), AC-5a95a901(상태 빈칸 ENDPOINT proxy.ExecuteAsync), AC-8aecc2bb(상태 빈칸 ENDPOINT new FoxDataRequest) … @Doc/asisfacts/screens/SSP0046/__asis-actions__.md
+- WARN AC2 사전 미등록 외부/상속 호출 의미 미기입 21행(AS-IS 원문 위치를 열어 '의미' 칸에 실제 동작 기입): AC-14521252((new CUIControl()).SetPreferredWidth @SSP0046_ProjectbyDivisionPopupEx.cs:390), AC-2ce7173b(siMain.DeleteRow @SSP0046_ShipmentRequest.cs:443), AC-6b56f1ba(fps.ActiveSheet.Columns.Get @SSP0046_ShipmentRequest.cs:471), AC-80f48daa(fps.ActiveSheet.GetColumnFromTag @SSP0046_ShipmentRequest.cs:471), AC-ae2e4a4c(Convert.ToInt16 @SSP0046_ShipmentRequest.cs:481), AC-c40a2a86(Convert.ToInt16 @SSP0046_ShipmentRequest.cs:533), AC-384ad47e(Convert.ToInt16 @SSP0046_ShipmentRequest.cs:681), AC-2e341982(toolTip1.SetToolTip @SSP0046_ShipmentRequest.cs:235) … @Doc/asisfacts/screens/SSP0046/__asis-actions__.md
+- WARN G02 As-is 엔드포인트 SSP.SSP0046_GET_SHIPMENT_REQUEST (SSP0046_GET_SHIPMENT_REQUEST) 매핑표 §4 에 없음
+- WARN G02 As-is 엔드포인트 SSP.SSP0046_SAVE_SHIPMENT_REQUEST (SSP0046_SAVE_SHIPMENT_REQUEST) 매핑표 §4 에 없음
+- WARN G02 As-is 엔드포인트 SSP.SSP0002_GET_USER_INFO_LIST (SSP0002_GET_USER_INFO_LIST) 매핑표 §4 에 없음
+- WARN G02 As-is 엔드포인트 SSP.SSP0046_GET_BODITEM_FOR_PRJROUTE_POPUP (SSP0046_GET_BODITEM_FOR_PRJROUTE_POPUP) 매핑표 §4 에 없음
+- WARN G02 As-is 엔드포인트 SSP.SSP0046_GET_ITEM_BY_DIVISION_POPUPEx (SSP0046_GET_ITEM_BY_DIVISION_POPUPEx) 매핑표 §4 에 없음
+- WARN G02 As-is 엔드포인트 SSP.SSP0046_GET_DIVISION (SSP0046_GET_DIVISION) 매핑표 §4 에 없음
+- WARN G02 As-is 엔드포인트 SSP.SSP0046_GET_SITE_BY_DIVISION (SSP0046_GET_SITE_BY_DIVISION) 매핑표 §4 에 없음
+- WARN G02 As-is 엔드포인트 SSP.SSP0046_GET_TEAM_BY_DIVISION (SSP0046_GET_TEAM_BY_DIVISION) 매핑표 §4 에 없음
+- WARN G02 As-is 엔드포인트 SSP.SSP0046_GET_CUSTOMER_BY_DIVISION (SSP0046_GET_CUSTOMER_BY_DIVISION) 매핑표 §4 에 없음
+- WARN G02 As-is 엔드포인트 SSP.SSP0046_GET_PROJECT_BY_DIVISION_POPUPEX (SSP0046_GET_PROJECT_BY_DIVISION_POPUPEX) 매핑표 §4 에 없음
+- WARN G02 As-is 엔드포인트 SSP.SSP0046_GET_COMMON_SPREAD_TITLE_EX (SSP0046_GET_COMMON_SPREAD_TITLE_EX) 매핑표 §4 에 없음
+- WARN G02 As-is 엔드포인트 SSP.SSP0046__GET_SITE_BY_DIVISION () 매핑표 §4 에 없음
+- WARN G02 As-is 엔드포인트 SSP.SSP0046_GET_TITLESET_POPUP (SSP0046_GET_TITLESET_POPUP) 매핑표 §4 에 없음
+- WARN G02 As-is 엔드포인트 SSP.SSP0046_SET_TITLESET_POPUP (SSP0046_SET_TITLESET_POPUP) 매핑표 §4 에 없음
+- WARN G03 As-is 이벤트 this.Load → Form_Load 매핑표 §2 에 없음
+- WARN G03 As-is 이벤트 dsdmPack.Changed → spdMain_Changed 매핑표 §2 에 없음
+- WARN G03 As-is 이벤트 dsdmCell.Changed → spdMain_Changed 매핑표 §2 에 없음
+- WARN D01 사전 밖 컴포넌트 <ControlConfirmIcon> — 표준이면 rules/map_control.csv 에 등록, 아니면 공용 컴포넌트로 교체 @components/modals/BodItemRouteModal.tsx
+- WARN V01 As-is Validation 15건인데 hooks/use*Validation.ts 없음 (룰 09 100% 적용)
+- WARN V01 As-is Expression 2건인데 hooks/use*Expression.ts 없음 (룰 09 100% 적용)
+- WARN MS1 AS-IS 메시지 ID 그대로 사용: MSG00097 — AS-IS '권한을 가진 Division이 없습니다.' / TO-BE MSG00097 = 'Division 을 선택하세요.' → 문구로 찾은 TO-BE ID MSG00667 @shipment-request.constants.ts
+- WARN MS1 AS-IS 메시지 ID 그대로 사용: MSG00002 — AS-IS '{0} 값은 필수 입력입니다' / TO-BE MSG00002 = '성공적으로 저장되었습니다.' → 문구로 찾은 TO-BE ID MSG00614 @shipment-request.constants.ts
+- WARN MS1 AS-IS 메시지 ID 그대로 사용: MSG00004 — AS-IS '{0}개의 데이터가 저장되었습니다.' / TO-BE MSG00004 = '수정한 내용이 없습니다.' → 문구로 찾은 TO-BE ID MSG00672 @shipment-request.constants.ts
+- WARN VC1 대조표 검증 추적 없음 — 🔎 화면 정합검증(python tools/Harness/verify/run_verify.py SSP0046) 또는 mapping_trace.py SSP0046 실행. 대조표 행마다 검증 결과가 있어야 완료
+- WARN R05 `any` / `as unknown as` 금지 (#73 procedure-dts-ssot) @components/modals/BodItemRouteModal.tsx:82
+- WARN R05 `any` / `as unknown as` 금지 (#73 procedure-dts-ssot) @components/ShipmentRequestGrid.tsx:402
+- WARN R05 `any` / `as unknown as` 금지 (#73 procedure-dts-ssot) @ShipmentRequestSsp0046.tsx:322
+- WARN R12 inline style 금지 → SCSS Module (절대금지 ⑤) @ShipmentRequestSsp0046.tsx:415
+- WARN R05 `any` / `as unknown as` 금지 (#73 procedure-dts-ssot) @utils/shipment-request.merge.ts:93
+- WARN R16 진입 Page 629 라인 > 400 — components/ 분리 (#9) @ShipmentRequestSsp0046.tsx
+- WARN B10 As-is 팝업 SSP0046_GetBODItemPrjRoutePopup → components/modals/*Modal.tsx 또는 매핑표에 공통 모달 재사용 명시 — 룰 25 §3 연결 POPUP 1:1
+- WARN B10 As-is 팝업 SSP0046_ItembyDivisionPopupEx → components/modals/*Modal.tsx 또는 매핑표에 공통 모달 재사용 명시 — 룰 25 §3 연결 POPUP 1:1
+- WARN B10 As-is 팝업 SSP0046_ProjectbyDivisionPopupEx → components/modals/*Modal.tsx 또는 매핑표에 공통 모달 재사용 명시 — 룰 25 §3 연결 POPUP 1:1
+- WARN B10 As-is 팝업 SSP0046_TitleSetForm_Popup → components/modals/*Modal.tsx 또는 매핑표에 공통 모달 재사용 명시 — 룰 25 §3 연결 POPUP 1:1
+- WARN B11 __asis-mapping__.md 에 POPUP 매핑 섹션 — 룰 25 §3.3.1 — button/SP/event/validation 4축
+- WARN B19 validation.md 15행 → hooks/use{Page}Validation.ts — 룰 09 100% 적용
+- WARN B19 expressions.md 2행 → hooks/use{Page}Expression.ts — 룰 09 100% 적용
+- WARN B20 __tests__/*.spec.ts 단위 테스트 — 룰 17 9-Step ⑨
+- WARN B21 Doc/gen/SSP0046/SSP0046_registration.sql — Oracle 메타 등록 SQL(gen-register-sql.js) — 화면=FE+메타+PKG 한 세트(룰 17 9-Step ①②)
+- WARN B21 Doc/gen/SSP0046/SSP0046_PKG.sql — Oracle PKG 골격(gen-pkg.js) — 화면=FE+메타+PKG 한 세트(룰 17 9-Step ①②)
+- WARN B22 조회 filter 키 = 사내 PROC_M COL_NM (P_SSP0046_GET_SHIPMENT_REQUEST · 시트 'Cell Biz') — 누락 sesUserId — 현재 키: sheetName, divisionId, teamId, customer, scmSiteId, plantSiteId, projectCode, itemId, fromYyyymmdd, toYyyymmdd · BE positional 매핑이라 값이 NULL 로 감
+- WARN B22 조회 filter 키 = 사내 PROC_M COL_NM (P_SSP0046_GET_SHIPMENT_REQUEST · 시트 'Pack Biz') — 누락 sesUserId — 현재 키: sheetName, divisionId, teamId, customer, scmSiteId, plantSiteId, projectCode, itemId, fromYyyymmdd, toYyyymmdd · BE positional 매핑이라 값이 NULL 로 감
+- WARN B22 조회 filter 키 = 사내 PROC_M COL_NM (P_SSP0046_GET_SPREAD_TITLE · 시트 'spreadTitle') — 누락 sesUserId — 현재 키: startYyyymmdd, endYyyymmdd, sheetName, divisionId · BE positional 매핑이라 값이 NULL 로 감

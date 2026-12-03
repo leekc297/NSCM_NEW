@@ -1,0 +1,7 @@
+﻿"page_key","menu_id","file","line","in_function","element","event","handler","via"
+"shipping/components/approval-user-modal","","features/shipping/src/components/approval-user-modal/ApprovalUserModal.tsx","219","ApprovalUserModal","globalThis.window","keydown","onKeyDown","addEventListener"
+"shipping/components/approval-user-modal","","features/shipping/src/components/approval-user-modal/ApprovalUserModal.tsx","254","ApprovalUserModal","InputField","onChange","<arrow> setKeyword","jsx"
+"shipping/components/approval-user-modal","","features/shipping/src/components/approval-user-modal/ApprovalUserModal.tsx","255","ApprovalUserModal","InputField","onKeyDown","<arrow> findData","jsx"
+"shipping/components/approval-user-modal","","features/shipping/src/components/approval-user-modal/ApprovalUserModal.tsx","260","ApprovalUserModal","Button","onClick","<arrow> findData","jsx"
+"shipping/components/approval-user-modal","","features/shipping/src/components/approval-user-modal/ApprovalUserModal.tsx","279","ApprovalUserModal","Button","onClick","handleSelect","jsx"
+"shipping/components/approval-user-modal","","features/shipping/src/components/approval-user-modal/ApprovalUserModal.tsx","282","ApprovalUserModal","Button","onClick","modalClose","jsx"

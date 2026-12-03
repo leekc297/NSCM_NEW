@@ -13,8 +13,18 @@
 """
 import os, sys, re, json, glob, csv, datetime, argparse, subprocess, collections
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-VM = os.path.join(ROOT, 'tools', 'VibeManager')
+# 2026-12-03 VMO 20261202234728_SELF_2: 프로젝트 루트 = vibe_ctx.project_root(), 도구 폴더 = vibe_ctx.tools_root()(NSCM = 종전 tools/Docs/../.. 와 그 아래 tools). import 실패 = 종전 계산
+_HARNESS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'Harness')
+try:
+    if _HARNESS_DIR not in sys.path:
+        sys.path.append(_HARNESS_DIR)
+    import vibe_ctx as _vc
+    ROOT = _vc.project_root()
+    TOOLS = _vc.tools_root()
+except Exception:
+    ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+    TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+VM = os.path.join(TOOLS, 'VibeManager')
 AUD = {'EXEC': '경영진 보고', 'DEV': '개발자, 운영 교육', 'SHARE': '사내 공유'}
 FORMATS = ['pptx', 'gslides', 'pdf', 'html']
 MAIN, AUTO = 'slides.json', 'slides_auto.json'
@@ -85,7 +95,7 @@ def facts():
     put('vm.tests', len(glob.glob(os.path.join(VM, 'test', 't_*.js'))), '개', 'VM 자동 시험', 'tools/VibeManager/test')
     put('rule.hooks', len(glob.glob(os.path.join(ROOT, 'Doc', '_rules_v2', 'hooks', '*.md'))), '개', '작업 규칙 hook 문서', 'Doc/_rules_v2/hooks')
     put('rule.exec', len({os.path.splitext(os.path.basename(f))[0] for f in glob.glob(os.path.join(ROOT, '.claude', 'hooks', '*.ps1'))}), '개', '실행 hook(자동 차단)', '.claude/hooks')
-    tr = os.path.join(ROOT, 'tools', 'Harness', 'rules', 'tobe_rule_registry.csv')
+    tr = os.path.join(TOOLS, 'Harness', 'rules', 'tobe_rule_registry.csv')
     try:
         with open(tr, encoding='utf-8-sig') as fh:
             put('rule.tobe', sum(1 for _ in csv.DictReader(fh)), '건', 'TO-BE 룰', rel(tr))
@@ -116,7 +126,7 @@ def facts():
     put('vmo.proposals', sum(pc.values()), '건', 'VMO 개선안', '.vibe/orch/proposals')
     put('vmo.applied', pc.get('applied', 0), '건', 'VMO 개선안 반영', '.vibe/orch/proposals')
     try:  # 전환 대상 화면 = 사내 TO-BE 메뉴 중 사용 메뉴(상위까지 USE_YN Y + 사용 권한 그룹 연결)의 SCREEN. 화면 범위 규칙(vmw_screen_rules.csv)의 keep 은 USE_YN N 이어도 넣고 exclude 는 뺌(2026-11-30 사용자: 사내 DB USE_YN 은 임시 작업 값)
-        sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
+        sys.path.insert(0, os.path.join(TOOLS, 'DbConn'))
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         from dbconn import connect
         from user_manual import scope_rules

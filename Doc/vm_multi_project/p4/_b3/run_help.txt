@@ -1,0 +1,14 @@
+usage: asis_live_run.py [-h] [--find-timeout FIND_TIMEOUT] [--rows ROWS]
+                        [--no-find] [--keep] [--scenario SCENARIO]
+                        id
+
+positional arguments:
+  id
+
+options:
+  -h, --help            show this help message and exit
+  --find-timeout FIND_TIMEOUT
+  --rows ROWS
+  --no-find
+  --keep                끝나도 런처를 닫지 않음
+  --scenario SCENARIO   조건 시나리오 JSON 경로

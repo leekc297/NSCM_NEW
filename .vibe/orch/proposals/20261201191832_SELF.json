@@ -93,7 +93,5 @@
     "tools/VibeManager/test/t_run_end.js",
     "tools/VibeManager/test/t_server_service.js"
   ],
-  "waitNote": "BATCH JOB B20261202_100507 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796177192009,
-  "batchWait": "B20261202_100507"
+  "waitNote": "준비 확인: 다른 작업이 같은 파일을 고치는 중: tools/VibeManager/orch-state.js(a02a1add)"
 }

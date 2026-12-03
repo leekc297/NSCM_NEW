@@ -1,6 +1,6 @@
 // T59 필수 알림 항목명 추출 변이 입증(2026-11-06) — nscm.ts 의 REQUIRED_RX·requiredLabelOf 만 잘라 실행 · 실패 1건이라도 있으면 exit 1
 const fs = require('fs'), path = require('path');
-const ts = require(path.join(__dirname, '..', '..', '..', 'nscm-fe', 'node_modules', 'typescript'));
+const ts = require(path.join((() => { try { const c = require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')), r = c.projectRoot(), fe = ((((c.loadProject(r) || {}).data || {}).paths) || {}).fe || 'nscm-fe'; return path.isAbsolute(fe) ? fe : path.join(r, fe); } catch { return path.join(__dirname, '..', '..', '..', 'nscm-fe'); } })(), 'node_modules', 'typescript')); // VMO 20261202234727_SELF: FE 폴더 = vibe-ctx.js projectRoot + project.json paths.fe(NSCM = 종전 nscm-fe 폴더), 모듈 읽기 실패면 종전 경로
 const src = fs.readFileSync(path.join(__dirname, 'nscm.ts'), 'utf8');
 const a = src.indexOf('export const REQUIRED_RX'), b = src.indexOf('\n}', src.indexOf('export function requiredLabelOf')) + 2;
 if (a < 0 || b < 2) { console.log('[FAIL] nscm.ts 에서 REQUIRED_RX/requiredLabelOf 를 찾지 못함'); process.exit(1); }

@@ -3,7 +3,7 @@
   "at": "2026-12-01T18:10:03+09:00",
   "ms": 1796116203662,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "repair revise absorbs followups of failed proposal",
   "title": "반영 실패 진단에 그 안이 낸 추가 항목을 넣고, 고친 안이 품은 추가 항목은 대체로 닫음",
   "evidence": "orch-improve.js:94, :729. orch-batch.js:281(selfKey FU|원래 안). orch-selfcheck.js:994(진단 입력), :1007~1011(revise 처리). 20261201061750_SELF, 20261201141102_SELF 와 20261201142113_SELF, 20261201142446_SELF, 20261201145837_SELF 와 20261201150541_SELF · 진단 사다리 묶음 L3|applyfail|toolhealth_scan.py",
@@ -64,7 +64,45 @@
   "levelWhy": "toolhealth_scan.py 반영 실패 2건 ≥ 2(7일). 실패한 원래 안의 추가 항목 6건이 고친 안과 따로 대기하고 그중 4건의 내용이 겹침",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T06:30:20+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T06:30:27+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 171/171개 파일 통과(PASS 4079, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 06:29:08), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261203_self0630"
+    },
+    {
+      "at": "2026-12-03T06:30:31+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T06:38:42+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 171/171개 파일 통과(PASS 4087, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-selfcheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-03T06:38:42+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-03 06:33 t_orch_selfapply.js: 반영 전 미측정 → 반영 뒤 ALL PASS(PASS 94). 새 시험을 반영 전 사본에 돌린 결과: '담은 항목은 superseded' FAIL, SOME FAIL → 반영 뒤 PASS. node --check 2개 파일 통과. 06:34:22~06:36:17 run_all.js: 'ALL OK 파일 171/171 PASS 4087 FAIL 0'. doc_style.py orch-selfcheck.js: 위반 0 → '문장 374 | 위반 0' · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-03T06-30-32_claude_orch.log",
+      "sec": 368,
+      "costUsd": 1.5807045000000004,
+      "files": [
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_orch_selfapply.js"
+      ]
+    },
+    {
+      "at": "2026-12-03T07:26:01+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-03T07:24:58+09:00"
+    }
+  ],
   "plain": {
     "what": "실패한 안의 원인을 다시 잡을 때 그 안이 남긴 추가 항목을 같이 보고, 고친 안이 다 담은 항목은 대체로 닫습니다.",
     "risk": "진단이 잘못 지목하면 추가 항목이 닫힙니다. 대상 파일이 새 안 안에 다 있고 대기 중인 항목만 닫고 기록을 남깁니다.",
@@ -141,7 +179,63 @@
     "tools/VibeManager/test/t_s6_group.js",
     "tools/VibeManager/test/t_s8_reload_wait.js"
   ],
-  "waitNote": "BATCH JOB B20261202_100507 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796177192009,
-  "batchWait": "B20261202_100507"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796247019289,
+  "autoFp": "87e7301752",
+  "applyStartMs": 1796247031553,
+  "verifyJudge": {
+    "at": "2026-12-03T06:36:43+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 171/171개 파일 통과(PASS 4087, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261203_self0630",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-selfcheck.js"
+  ],
+  "appliedMs": 1796247521795,
+  "synced": [
+    "orch-selfcheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_selfapply.js tools/VibeManager 결과 PASS 94, FAIL 0, ALL PASS. 반영 전 값은 실행 권한 승인 없음으로 미측정"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 orch-selfcheck.js 사본(06:31 복사)에 같은 시험을 돌리면 'FAIL 담은 항목은 superseded ... pending'. 반영 뒤 같은 줄 PASS"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "'PASS 담지 않은 항목은 pending(새 안 targets 안이어도) pending'. 반영 뒤 pending 유지"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/test/t_orch_selfapply.js"
+    ],
+    "verify_result": "2026-12-03 06:33 t_orch_selfapply.js: 반영 전 미측정 → 반영 뒤 ALL PASS(PASS 94). 새 시험을 반영 전 사본에 돌린 결과: '담은 항목은 superseded' FAIL, SOME FAIL → 반영 뒤 PASS. node --check 2개 파일 통과. 06:34:22~06:36:17 run_all.js: 'ALL OK 파일 171/171 PASS 4087 FAIL 0'. doc_style.py orch-selfcheck.js: 위반 0 → '문장 374 | 위반 0'",
+    "note": "absorbs 처리는 고친 안이 새로 등록된 경우(add.id)만 함. add.dup 경로는 변화 없음. targets의 다른 시험 파일 45개는 이번 변경과 관계가 없어 고치지 않음. 반영 전 사본에서는 '체인 실행 중' 시험 2건도 FAIL이었음. 반영 전 코드는 담은 항목을 닫지 않아 그 항목이 뒤 시험에 남은 탓이고, 반영 뒤에는 0건임."
+  },
+  "snap": "prop_20261201181003_SELF",
+  "effectiveMs": 1796250298828,
+  "effectiveAt": "2026-12-03T07:24:58+09:00"
 }

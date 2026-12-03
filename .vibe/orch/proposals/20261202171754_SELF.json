@@ -1,0 +1,126 @@
+{
+  "id": "20261202171754_SELF",
+  "at": "2026-12-02T17:17:54+09:00",
+  "ms": 1796199474743,
+  "source": "self",
+  "status": "applied",
+  "sig": "n. 설치 폴더 반영 vs code 확장 폴더 파일 복사",
+  "title": "11. 설치 폴더 반영(VS Code 확장 폴더 파일 복사)",
+  "evidence": "P1 은 설치 폴더 사본을 만들고 sha256 대조함(p1/changed_outside.md 17~18줄). 설치 폴더 %USERPROFILE%\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1 있음(17:16 ls). 저장소 밖 파일이라 사용자 승인 대상",
+  "targets": [
+    "(저장소 밖) .vscode/extensions/marisoft.vibe-manager-2.0.1/ 의 vm-projects.js, vm-state-key.js, vm-project-switch.js, vibe-ctx.js, extension.js, workbench.js, jobs.js, menu-view.js, prompt-panel.js, orch-heal.js, package.json"
+  ],
+  "before_after": "설치 폴더 사본을 .bak_<날짜>_p2 로 두고 저장소 파일 복사. 복사 뒤 sha256 대조 표를 p2/install_sha.md 에 기록",
+  "verify": "11개 파일 sha256 저장소와 같음. 창 다시 로드는 사람(human 1)",
+  "rollback": "설치 폴더 .bak_<날짜>_p2 사본 복원",
+  "impact": "core",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T19:20:47+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T19:21:01+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 66개 파일 실패 11, 시험 166/166개 파일 통과(PASS 3936, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:20:35), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261202_self1920"
+    },
+    {
+      "at": "2026-12-02T19:21:05+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T19:22:09+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 설치 폴더가 저장소와 11/11 같아서 복사하지 않았고 .bak_p2 백업도 만들지 않음. 설치 폴더를 고치지 않음. sha 대조 표를 p2/install_sha.md 에 기록함. 측정 스크립트 install_sha.py(check, md, apply <날짜>)를 남김. 전체 시험은 지시대로 실행 안 함). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-02T19:25:53+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 66개 파일 실패 11, 시험 166/166개 파일 통과(PASS 3936, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T19:25:53+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v2 창 다시 로드는 사람(human 1) (창 다시 로드는 사람이 해야 함(human 1))"
+    },
+    {
+      "at": "2026-12-02T19:25:53+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건, 실행 못 함 1건. 반영 전 2026-12-02 19:21:38 install_sha.py check: 같음 11/11 → 반영 뒤 19:21:48 install_sha.py md: 같음 11/11(복사 안 함, 값 변화 없음). 설치 폴더 수정 시각 18:27~19:10, *_p2 백업 없음(ls) · 변경 3개 파일 · 대상 목록 밖 변경 3개: Doc/vm_multi_project/p2/gate1_run_all.txt, Doc/vm_multi_project/p2/install_sha.md, Doc/vm_multi_project/p2/install_sha.py",
+      "log": ".vibe\\logs\\2026-12-02T19-21-06_20261202171754SELF_claude_orch.log",
+      "sec": 58,
+      "costUsd": 0.5982388000000001,
+      "files": [
+        "Doc/vm_multi_project/p2/gate1_run_all.txt",
+        "Doc/vm_multi_project/p2/install_sha.md",
+        "Doc/vm_multi_project/p2/install_sha.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738x",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796206844685,
+  "autoFp": "9dd44bd1dd",
+  "applyStartMs": 1796206865783,
+  "postChecks": [
+    {
+      "n": 2,
+      "text": "창 다시 로드는 사람(human 1)",
+      "why": "창 다시 로드는 사람이 해야 함(human 1)",
+      "status": "open",
+      "at": "2026-12-02T19:22:09+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-02T19:22:09+09:00",
+    "verified": true,
+    "text": "실행 통과 1건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 66개 파일 실패 11, 시험 166/166개 파일 통과(PASS 3936, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self1920",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796207153149,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p2/install_sha.py check (19:21:38) → 같음 11/11, md (19:21:48) → 같음 11/11. vm-projects.js, vm-state-key.js, vm-project-switch.js, vibe-ctx.js, extension.js, workbench.js, jobs.js, menu-view.js, prompt-panel.js, orch-heal.js, package.json 의 sha256 이 저장소와 설치 폴더에서 같음"
+      },
+      {
+        "n": 2,
+        "result": "blocked",
+        "note": "창 다시 로드는 사람이 해야 함(human 1)"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p2/install_sha.md",
+      "Doc/vm_multi_project/p2/install_sha.py"
+    ],
+    "verify_result": "반영 전 2026-12-02 19:21:38 install_sha.py check: 같음 11/11 → 반영 뒤 19:21:48 install_sha.py md: 같음 11/11(복사 안 함, 값 변화 없음). 설치 폴더 수정 시각 18:27~19:10, *_p2 백업 없음(ls)",
+    "note": "설치 폴더가 저장소와 11/11 같아서 복사하지 않았고 .bak_p2 백업도 만들지 않음. 설치 폴더를 고치지 않음. sha 대조 표를 p2/install_sha.md 에 기록함. 측정 스크립트 install_sha.py(check, md, apply <날짜>)를 남김. 전체 시험은 지시대로 실행 안 함"
+  },
+  "snap": "prop_20261202171754_SELF"
+}

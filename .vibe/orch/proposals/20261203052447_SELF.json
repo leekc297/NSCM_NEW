@@ -1,0 +1,33 @@
+{
+  "id": "20261203052447_SELF",
+  "at": "2026-12-03T05:24:47+09:00",
+  "ms": 1796243087995,
+  "source": "self",
+  "status": "pending",
+  "sig": "사건 진단 자료 모음 생성기 tools/harness/verify/incident_ctx.py 신규 n조각 생성기 자기 시험 rn",
+  "title": "사건 진단 자료 모음 생성기 tools/Harness/verify/incident_ctx.py 신규(1조각: 생성기와 자기 시험만, 연결, 등록은 다음 조각)",
+  "evidence": "원안 20261203042649_SELF 는 tools/Gen 폴더가 없어 2026-12-03 05:09:24 준비 확인에서 '대상 파일 없음' 으로 실패함(orch-selfcheck.js:904, orch-proptarget.js:62, :86). tools/Harness/verify/ 는 있음(gen_candidate_scan.py 같은 폴더). 원안 근거: 5묶음 G3|AI Agent(3건, 평균 197초), G3|대기 지연.(4, 138), G3|준비 실패(3, 157), G3|진행 없음.(3, 189), G3|1. CheckList(6, 243)의 자료 찾기 비율 41.0~68.8%. 대조용 사건 파일 .vibe/orch/incidents/20261130_135214_R11_DMF0051.json, 20261201_215920_R4_SCP0028.json, 20261120_003346_R1_SCP0005.json 있음(2026-12-03 확인). (반영 실패한 20261203042649_SELF 를 고친 안 · 원인 새 파일 tools/Gen/incident_ctx.py 의 상위 폴더 tools/Gen 이 저장소에 없음(ls 확인). orch-proptarget.js:62 newFileTarget 은 상위 폴더가 없으면 false, :86 fields 는 상위 폴더 없는 newFiles 를 버림. 그래서 :81 missing 이 이 대상을 반환했고, orch-selfcheck.js:904 preflight 가 2026-12-03 05:09:24 '대상 파일 없음: tools/Gen/incident_ctx.py' 로 반영 실패(Claude 호출 없음, result, gate null). 안에 newFiles 칸 없음. 대상 .claude/agents/vm-orchestra.md 는 허용 대상 폴더(tools/VibeManager, tools/Harness, tools/E2E, tools/Docs) 밖임.)",
+  "targets": [
+    "tools/Harness/verify/incident_ctx.py"
+  ],
+  "before_after": "전: 생성기 없음. 사건 진단 때 AI 가 job.json, events.jsonl, 단계 로그, 잠금, 화면 규칙을 직접 찾음. 후: 새 파일 tools/Harness/verify/incident_ctx.py <사건 id> 가 .vibe/orch/incidents/<id>.json 을 읽고 .vibe/orch/incident_ctx/<id>.json 을 씀. 내용 (1) 사건 화면의 events.jsonl 줄(사건 시각 앞 60분 ~ 뒤 10분, 줄 번호 포함) (2) 체인 .vibe/jobs/<J>/job.json 의 status, note, 화면별 상태 (3) 마지막 단계 로그 경로와 끝 200줄 안의 Traceback, exit, rc 줄 (4) R4 면 대기 사유, 앞 화면, 잠금 파일, 주인 PID 생존, 대기 초 (5) R1, R11 이면 vmw_screen_rules.csv 제외 여부, Doc/tobefacts/db/menu.csv USE_YN, map_screen.csv AS-IS ID, 캡처 그림 존재. 읽기만 함(DB, 메일, git 원격 호출 없음). 사건 파일이 없거나 events.jsonl 이 사건 시각보다 오래되면 이유를 출력하고 종료 코드 2. --selftest 내장(임시 폴더 표본). 다음 조각(이번 안 밖): vmo_generators.csv 5행 등록, 사건 진단 지시(orch-agent.js buildPrompt 또는 사람이 고칠 vm-orchestra.md)에 연결.",
+  "verify": "1) python tools/Harness/verify/incident_ctx.py --selftest: 반영 전 파일 없음 → 반영 뒤 기대 ALL PASS(사건 파일 없음 → rc 2, R4 표본 → 대기 사유 채움, R11 제외 화면 표본 → 제외 true). 2) python tools/Harness/verify/incident_ctx.py 20261201_215920_R4_SCP0028: 반영 전 .vibe/orch/incident_ctx/ 없음 → 반영 뒤 기대 rc 0 또는 2(2면 이유 출력)이고, rc 0 이면 .vibe/orch/incident_ctx/20261201_215920_R4_SCP0028.json 1개 생김. 3) 같은 명령을 존재하지 않는 id 로 실행: 반영 뒤 기대 rc 2. 결과 항목 대조(DMF0051 USE_YN N, SCP0028 대기 925초)는 반영 전 미측정.",
+  "rollback": "tools/Harness/verify/incident_ctx.py 삭제, .vibe/orch/incident_ctx/ 폴더 삭제(다른 파일 변경 없음)",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    "tools/Harness/verify/incident_ctx.py"
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "G3|AI Agent",
+  "kind": "fix",
+  "repairOf": "20261203042649_SELF",
+  "repairRoot": "20261203042649_SELF",
+  "repairDepth": 1,
+  "waitNote": ""
+}

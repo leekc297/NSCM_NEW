@@ -16,7 +16,9 @@
 """
 import csv, glob, io, json, os, re, sys, time, collections
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Harness"))  # 2026-12-03 VMO 20261202234727_SELF_2: 프로젝트 루트 = tools/Harness/vibe_ctx.py(NSCM = 종전 tools/AsisLive/../.. 값)
+import vibe_ctx  # noqa: E402
+ROOT = vibe_ctx.project_root()
 P = lambda *a: os.path.join(ROOT, *a)
 S27 = "DMF0005 SCP0005 SCP0007 SCP0016 SCP0020 SCP0028 SCP0033 SCP0037 SCP0041 SCP0084 SCP0104 SCP0108 SCP0111 SCP0122 SCP0127 SCP0131 SSP0003 SSP0005 SSP0014 SSP0015 SSP0020 SSP0021 SSP0023 SSP0024 SSP0025 SSP0060 SSP0200".split()
 RX_PATH = re.compile(r"— (\w+) 경로 메시지\(저장 전 검증 아님")

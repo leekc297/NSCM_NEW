@@ -9,7 +9,10 @@ FAIL 집계 규칙: 사용자 판정 행·상속(규칙 N 판정 …)·집계(�
 """
 import csv, io, json, os, re, sys, collections
 
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+HERE = os.path.dirname(os.path.abspath(__file__))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 RUNTIME = ('E2E', '수동 E2E', 'DB @diff')
 INHERIT = re.compile(r'^(\[[^\]]*\]\s*|실측\[T-[0-9a-f]+\]: )*(행 집계|진입점 집계|선행 미구현에 종속|선행 대조표 |규칙 \w+ 판정 \d+행)')
 

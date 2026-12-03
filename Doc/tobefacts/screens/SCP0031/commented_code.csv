@@ -1,5 +1,5 @@
 ﻿"page_key","menu_id","file","line","kind","snippet"
-"supply/global-psi","SCP0031","features/supply/src/pages/global-psi/components/GlobalPsiForm.tsx","443","code","{checkbox(t(LBL.ALL, '_All'), sc.chkAll, v => set({ chkAll: v }))}"
+"supply/global-psi","SCP0031","features/supply/src/pages/global-psi/components/GlobalPsiForm.tsx","442","code","{checkbox(t(LBL.ALL, '_All'), sc.chkAll, v => set({ chkAll: v }))}"
 "supply/global-psi","SCP0031","features/supply/src/pages/global-psi/components/GlobalPsiGrid.tsx","283","code","return) 행별 명시값 48 이 안 지워져 헤더가 그대로 높게 남는다. 각 row.height 를 실제 tier 수로"
 "supply/global-psi","SCP0031","features/supply/src/pages/global-psi/global-psi.constants.ts","114","code","HORIZON_END_DATE 를 넘으면 종료일을 horizon 으로 되돌리고 이번 조회를 중단한다(AS-IS return)."
 "supply/global-psi","SCP0031","features/supply/src/pages/global-psi/GlobalPsi.tsx","117","endpoint","mount — keep-alive 탭에 남은 stale filters 자동발사 차단(clearFilters) + admin 동적 메타 fetch(mount 1회)."

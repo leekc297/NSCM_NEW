@@ -1,6 +1,26 @@
 {
- "plan": "",
- "items": [],
- "cleared": "2026-12-02 10:43:19",
- "last": "20261201043355_SELF_2 run_all 동시 실행"
+ "plan": "20261201160653_VISION",
+ "at": "2026-12-03 06:21:24",
+ "items": [
+  {
+   "name": "orch-batch holdFollowups/releaseHeld",
+   "status": "done",
+   "at": "2026-12-03 06:22:54"
+  },
+  {
+   "name": "orch-improve 성공 뒤 등록, 실패 보관, reject 등록",
+   "status": "done",
+   "at": "2026-12-03 06:22:54"
+  },
+  {
+   "name": "orch-selfcheck 진단 입력 heldFollowups, covered, revise/retry/stop",
+   "status": "done",
+   "at": "2026-12-03 06:22:54"
+  },
+  {
+   "name": "test t_followups_failed.js",
+   "status": "done",
+   "at": "2026-12-03 06:24:18"
+  }
+ ]
 }

@@ -9,7 +9,7 @@
 |---|---|---|
 | features/spms-demand/src/components/user-search-popup/index.ts | index | 3 |
 | features/spms-demand/src/components/user-search-popup/UserSearchPopup.module.scss | style | 73 |
-| features/spms-demand/src/components/user-search-popup/UserSearchPopup.tsx | page | 264 |
+| features/spms-demand/src/components/user-search-popup/UserSearchPopup.tsx | page | 265 |
 
 ## 2. 엔드포인트 (URL 단위, 살아있는 코드만)
 | url | kind | calls | resolved | where |
@@ -25,12 +25,12 @@
 |---|---|---|---|---|---|
 | g.hostElement | click | <arrow> g.hitTest,setTimeout,g.rows.filter,checkedRows.forEach,g.invalidate | addEventListener | features/spms-demand/src/components/user-search-popup/UserSearchPopup.tsx | 130 |
 | g.hostElement | dblclick | <arrow> g.hitTest,pickRef.current | addEventListener | features/spms-demand/src/components/user-search-popup/UserSearchPopup.tsx | 146 |
-| InputField | onChange | <arrow> setUserKeyword | jsx | features/spms-demand/src/components/user-search-popup/UserSearchPopup.tsx | 211 |
-| InputField | onKeyDown | <arrow> handleSearchUser | jsx | features/spms-demand/src/components/user-search-popup/UserSearchPopup.tsx | 212 |
-| Button | onClick | handleSearchUser | jsx | features/spms-demand/src/components/user-search-popup/UserSearchPopup.tsx | 221 |
-| OrgTree | onSelect | handleSelectDept | jsx | features/spms-demand/src/components/user-search-popup/UserSearchPopup.tsx | 231 |
-| DataGrid | initialized | handleGridInitialized | jsx | features/spms-demand/src/components/user-search-popup/UserSearchPopup.tsx | 245 |
-| Button | onClick | handleOk | jsx | features/spms-demand/src/components/user-search-popup/UserSearchPopup.tsx | 256 |
+| InputField | onChange | <arrow> setUserKeyword | jsx | features/spms-demand/src/components/user-search-popup/UserSearchPopup.tsx | 212 |
+| InputField | onKeyDown | <arrow> handleSearchUser | jsx | features/spms-demand/src/components/user-search-popup/UserSearchPopup.tsx | 213 |
+| Button | onClick | handleSearchUser | jsx | features/spms-demand/src/components/user-search-popup/UserSearchPopup.tsx | 222 |
+| OrgTree | onSelect | handleSelectDept | jsx | features/spms-demand/src/components/user-search-popup/UserSearchPopup.tsx | 232 |
+| DataGrid | initialized | handleGridInitialized | jsx | features/spms-demand/src/components/user-search-popup/UserSearchPopup.tsx | 246 |
+| Button | onClick | handleOk | jsx | features/spms-demand/src/components/user-search-popup/UserSearchPopup.tsx | 257 |
 
 ## 5. 컴포넌트 사용 집계
 | component | count |

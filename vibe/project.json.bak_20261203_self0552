@@ -1,0 +1,56 @@
+{
+  "id": "NSCM",
+  "name": "LGES NSCM",
+  "core": ">=3.0",
+  "kind": "conversion",
+  "packs": {
+    "asisLang": "csharp-winforms",
+    "asisDb": "mssql",
+    "tobeFe": "react18-nscm",
+    "tobeGrid": "wijmo-flexgrid",
+    "tobeBe": "springboot35-mybatis",
+    "tobeDb": "oracle19c",
+    "devMode": "db-first"
+  },
+  "paths": {
+    "asisSrc": "GSCM",
+    "fe": "nscm-fe",
+    "be": "nscm-be",
+    "doc": "Doc",
+    "tools": "tools"
+  },
+  "screenId": "^(?:(?:DEMO|DMF|DM|FDM|FM|FPC|FP|GSD|MM|NLE|NMM|NPP|NSD|SCM|SCP|SSP)\\d+|GSCM_[A-Z]+)$",
+  "layout": "legacy-in-repo",
+  "skills": { "required": [], "recommended": [] },
+  "inherit": { "rules": "all", "hooks": "all" },
+  "git": {
+    "backup": {
+      "repo": ".",
+      "remote": "origin",
+      "url": "https://github.com/leekc297/NSCM_NEW.git",
+      "branch": "main",
+      "credUser": "leekc297",
+      "source": "tools/VibeManager/quick.json ⬆️ Source Backup"
+    },
+    "download": {
+      "repo": "nscm-fe",
+      "remote": "common",
+      "url": "https://github.com/eunjoo-hwang/nscm-fe.git",
+      "branch": "main",
+      "credUser": "gyucheollee297",
+      "pushUrl": "no_push",
+      "readOnly": true,
+      "areas": { "fe": "nscm-fe", "be": "nscm-be/src" },
+      "source": "tools/VibeManager/quick.json ⬇️🔀 Source Download & Merge, Source Download & Merge(BE) · tools/CommonSync/common_sync.py"
+    },
+    "uploadUi": {
+      "repo": "nscm-fe",
+      "remote": "common",
+      "url": "https://github.com/eunjoo-hwang/nscm-fe.git",
+      "baseBranch": "main",
+      "branchPattern": "feat/<id>-<yyyymmdd>",
+      "credUser": "gyucheollee297",
+      "source": "tools/VibeManager/quick.json 📤 Source Upload(UI) · workbench.js git-upload-ui"
+    }
+  }
+}

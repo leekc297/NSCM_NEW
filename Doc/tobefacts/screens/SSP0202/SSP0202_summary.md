@@ -9,7 +9,7 @@
 |---|---|---|
 | features/shipping/src/pages/shipment-change-request-confirm/components/ConfirmDetailPanel.module.scss | component | 59 |
 | features/shipping/src/pages/shipment-change-request-confirm/components/ConfirmDetailPanel.tsx | component | 253 |
-| features/shipping/src/pages/shipment-change-request-confirm/components/ShipmentChangeRequestConfirmForm.tsx | component | 237 |
+| features/shipping/src/pages/shipment-change-request-confirm/components/ShipmentChangeRequestConfirmForm.tsx | component | 238 |
 | features/shipping/src/pages/shipment-change-request-confirm/components/ShipmentChangeRequestConfirmMainGrid.tsx | component | 185 |
 | features/shipping/src/pages/shipment-change-request-confirm/components/ShipmentChangeRequestConfirmSubGrid.tsx | component | 126 |
 | features/shipping/src/pages/shipment-change-request-confirm/hooks/useConfirmDetailFold.ts | hook | 66 |
@@ -18,7 +18,7 @@
 | features/shipping/src/pages/shipment-change-request-confirm/shipment-change-request-confirm.constants.ts | constants | 208 |
 | features/shipping/src/pages/shipment-change-request-confirm/shipment-change-request-confirm.types.ts | types | 33 |
 | features/shipping/src/pages/shipment-change-request-confirm/ShipmentChangeRequestConfirm.module.scss | style | 65 |
-| features/shipping/src/pages/shipment-change-request-confirm/ShipmentChangeRequestConfirm.tsx | page | 512 |
+| features/shipping/src/pages/shipment-change-request-confirm/ShipmentChangeRequestConfirm.tsx | page | 515 |
 | features/shipping/src/pages/shipment-change-request-confirm/useShipmentChangeRequestConfirmStore.ts | store | 287 |
 | features/shipping/src/pages/shipment-change-request-confirm/utils/shipmentChangeRequestConfirmColumns.ts | util | 44 |
 | features/shipping/src/pages/shipment-change-request-confirm/utils/shipmentChangeRequestConfirmResult.ts | util | 56 |
@@ -52,11 +52,11 @@
 | CustomDropdown | onChange | <arrow> set,String(picked??'').split(',').filter,String(picked??'').split,String | jsx | features/shipping/src/pages/shipment-change-request-confirm/components/ShipmentChangeRequestConfirmForm.tsx | 105 |
 | CustomDropdown | onChange | <arrow> set,String | jsx | features/shipping/src/pages/shipment-change-request-confirm/components/ShipmentChangeRequestConfirmForm.tsx | 128 |
 | PeriodField | onChange | <arrow> setPeriod | jsx | features/shipping/src/pages/shipment-change-request-confirm/components/ShipmentChangeRequestConfirmForm.tsx | 146 |
-| InputField | onChange | <arrow> set | jsx | features/shipping/src/pages/shipment-change-request-confirm/components/ShipmentChangeRequestConfirmForm.tsx | 176 |
-| Button | onClick | onRequestorSearch | jsx | features/shipping/src/pages/shipment-change-request-confirm/components/ShipmentChangeRequestConfirmForm.tsx | 166 |
-| InputField | onChange | <arrow> set | jsx | features/shipping/src/pages/shipment-change-request-confirm/components/ShipmentChangeRequestConfirmForm.tsx | 209 |
-| Button | onClick | onItemSearch | jsx | features/shipping/src/pages/shipment-change-request-confirm/components/ShipmentChangeRequestConfirmForm.tsx | 199 |
-| CustomDropdown | onChange | <arrow> set,String | jsx | features/shipping/src/pages/shipment-change-request-confirm/components/ShipmentChangeRequestConfirmForm.tsx | 227 |
+| InputField | onChange | <arrow> set | jsx | features/shipping/src/pages/shipment-change-request-confirm/components/ShipmentChangeRequestConfirmForm.tsx | 177 |
+| Button | onClick | onRequestorSearch | jsx | features/shipping/src/pages/shipment-change-request-confirm/components/ShipmentChangeRequestConfirmForm.tsx | 167 |
+| InputField | onChange | <arrow> set | jsx | features/shipping/src/pages/shipment-change-request-confirm/components/ShipmentChangeRequestConfirmForm.tsx | 210 |
+| Button | onClick | onItemSearch | jsx | features/shipping/src/pages/shipment-change-request-confirm/components/ShipmentChangeRequestConfirmForm.tsx | 200 |
+| CustomDropdown | onChange | <arrow> set,String | jsx | features/shipping/src/pages/shipment-change-request-confirm/components/ShipmentChangeRequestConfirmForm.tsx | 228 |
 | grid | formatItem | <arrow> str,s.getCellData | addHandler | features/shipping/src/pages/shipment-change-request-confirm/components/ShipmentChangeRequestConfirmMainGrid.tsx | 94 |
 | grid | updatedLayout | attachDataMaps | addHandler | features/shipping/src/pages/shipment-change-request-confirm/components/ShipmentChangeRequestConfirmMainGrid.tsx | 124 |
 | grid.hostElement | mousedown | <arrow> target?.closest,grid.hitTest,GridUtils.getRow,onRowDblClickRef.current | addEventListener | features/shipping/src/pages/shipment-change-request-confirm/components/ShipmentChangeRequestConfirmMainGrid.tsx | 136 |
@@ -65,13 +65,13 @@
 | grid | loadedRows | <arrow> autoFitColumns | addHandler | features/shipping/src/pages/shipment-change-request-confirm/components/ShipmentChangeRequestConfirmSubGrid.tsx | 91 |
 | DataGrid | initialized | handleInitialized | jsx | features/shipping/src/pages/shipment-change-request-confirm/components/ShipmentChangeRequestConfirmSubGrid.tsx | 114 |
 | DataGrid | gotFocus | onGridFocus | jsx | features/shipping/src/pages/shipment-change-request-confirm/components/ShipmentChangeRequestConfirmSubGrid.tsx | 115 |
-| ShipmentChangeRequestConfirmForm | onSearch | handleSearch | jsx | features/shipping/src/pages/shipment-change-request-confirm/ShipmentChangeRequestConfirm.tsx | 403 |
-| ShipmentChangeRequestConfirmForm | onRequestorSearch | <arrow> setOpenRequestor | jsx | features/shipping/src/pages/shipment-change-request-confirm/ShipmentChangeRequestConfirm.tsx | 404 |
-| ShipmentChangeRequestConfirmForm | onItemSearch | <arrow> setOpenItem | jsx | features/shipping/src/pages/shipment-change-request-confirm/ShipmentChangeRequestConfirm.tsx | 405 |
-| ShipmentChangeRequestConfirmMainGrid | onRowDblClick | handleRowDblClick | jsx | features/shipping/src/pages/shipment-change-request-confirm/ShipmentChangeRequestConfirm.tsx | 444 |
-| ShipmentChangeRequestConfirmMainGrid | onGridFocus | <arrow> setFocusedSheet | jsx | features/shipping/src/pages/shipment-change-request-confirm/ShipmentChangeRequestConfirm.tsx | 445 |
-| ConfirmDetailPanel | onRejectReasonChange | setRejectReason | jsx | features/shipping/src/pages/shipment-change-request-confirm/ShipmentChangeRequestConfirm.tsx | 460 |
-| ShipmentChangeRequestConfirmSubGrid | onGridFocus | <arrow> setFocusedSheet | jsx | features/shipping/src/pages/shipment-change-request-confirm/ShipmentChangeRequestConfirm.tsx | 472 |
+| ShipmentChangeRequestConfirmForm | onSearch | handleSearch | jsx | features/shipping/src/pages/shipment-change-request-confirm/ShipmentChangeRequestConfirm.tsx | 406 |
+| ShipmentChangeRequestConfirmForm | onRequestorSearch | <arrow> setOpenRequestor | jsx | features/shipping/src/pages/shipment-change-request-confirm/ShipmentChangeRequestConfirm.tsx | 407 |
+| ShipmentChangeRequestConfirmForm | onItemSearch | <arrow> setOpenItem | jsx | features/shipping/src/pages/shipment-change-request-confirm/ShipmentChangeRequestConfirm.tsx | 408 |
+| ShipmentChangeRequestConfirmMainGrid | onRowDblClick | handleRowDblClick | jsx | features/shipping/src/pages/shipment-change-request-confirm/ShipmentChangeRequestConfirm.tsx | 447 |
+| ShipmentChangeRequestConfirmMainGrid | onGridFocus | <arrow> setFocusedSheet | jsx | features/shipping/src/pages/shipment-change-request-confirm/ShipmentChangeRequestConfirm.tsx | 448 |
+| ConfirmDetailPanel | onRejectReasonChange | setRejectReason | jsx | features/shipping/src/pages/shipment-change-request-confirm/ShipmentChangeRequestConfirm.tsx | 463 |
+| ShipmentChangeRequestConfirmSubGrid | onGridFocus | <arrow> setFocusedSheet | jsx | features/shipping/src/pages/shipment-change-request-confirm/ShipmentChangeRequestConfirm.tsx | 475 |
 
 ## 5. 컴포넌트 사용 집계
 | component | count |
@@ -126,7 +126,7 @@
 | MSG01204 | 1 |
 | MSG01205 | 1 |
 | MSG00181 | 1 |
-| MSG01498 | 1 |
+| MSG01275 | 1 |
 | MSG01294 | 1 |
 | MSG01356 | 1 |
 | MSG00002 | 1 |
@@ -141,7 +141,7 @@
 |---|---|---|---|
 | code | await 창(SCS/PLAN/ERP 조회)에서 더블클릭 시 두 흐름이 각자 IF_CHECK(커밋 SP)·SAVE 까지 진행할 | features/shipping/src/pages/shipment-change-request-confirm/ShipmentChangeRequestConfirm.tsx | 210 |
 | code | 수 있었다. 아래 finally 가 모든 return 경로(차단·취소·사유·실패·성공·예외)에서 가드를 해제한다. | features/shipping/src/pages/shipment-change-request-confirm/ShipmentChangeRequestConfirm.tsx | 211 |
-| code | 사용자 결정 2026-10-27(종전 () => undefined 노출 유지에서 표준 우선으로 전환). | features/shipping/src/pages/shipment-change-request-confirm/ShipmentChangeRequestConfirm.tsx | 343 |
+| code | 사용자 결정 2026-10-27(종전 () => undefined 노출 유지에서 표준 우선으로 전환). | features/shipping/src/pages/shipment-change-request-confirm/ShipmentChangeRequestConfirm.tsx | 346 |
 | endpoint | ui-dynamic-property-management §2.3 — admin SCM_MST_SHEET_COLUMNS 동적 fetch(메인/서브 2회). | features/shipping/src/pages/shipment-change-request-confirm/useShipmentChangeRequestConfirmStore.ts | 46 |
 | endpoint | 메인/서브 2 시트 컬럼메타 각각 fetch (design 03 §4). 미등록/실패 시 빈 배열 유지. | features/shipping/src/pages/shipment-change-request-confirm/useShipmentChangeRequestConfirmStore.ts | 222 |
 

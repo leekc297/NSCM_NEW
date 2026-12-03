@@ -62,6 +62,11 @@
         "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
         "tools/CommonSync/test_fetch_lock.py"
       ]
+    },
+    {
+      "at": "2026-12-02T11:12:13+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-02T11:03:43+09:00 게이트 S2 ok:0(시험 실패 0)"
     }
   ],
   "plain": {
@@ -86,8 +91,11 @@
       "n": 1,
       "text": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
       "why": "node tools/VibeManager/test/run_all.js 는 묶음 지시('전체 시험은 실행하지 않는다, blocked 로 적는다')로 실행 안 함. 대상이 .py 라 t_webview_syntax.js 해당 없음. 대신 python -m py_compile gen_sql_files.py rc 0, --no-db 생성 시험 rc 0 실행",
-      "status": "open",
-      "at": "2026-12-02T10:54:33+09:00"
+      "status": "closed",
+      "at": "2026-12-02T10:54:33+09:00",
+      "closedAt": "2026-12-02T11:12:13+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-02T11:03:43+09:00 게이트 S2 ok:0(시험 실패 0)"
     }
   ],
   "verifyJudge": {

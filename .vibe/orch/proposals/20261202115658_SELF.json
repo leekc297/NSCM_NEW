@@ -1,0 +1,99 @@
+{
+  "id": "20261202115658_SELF",
+  "at": "2026-12-02T11:56:58+09:00",
+  "ms": 1796180218053,
+  "source": "self",
+  "status": "applied",
+  "sig": "baseline.json 화면 n개 fact pack 해시와 원장 행 수",
+  "title": "baseline.json: 화면 3개 Fact Pack 해시와 원장 행 수",
+  "evidence": "Doc/asisfacts/screens/SCP0005, DMF0042, SSP0014 에 csv, md, json 과 .bak_20261110_1850 가 섞여 있음. Doc/verify/<ID>/verify_ledger.csv 3개 있음",
+  "targets": [
+    "Doc/vm_multi_project/p0/baseline.json (신규, 같은 파일의 screens 절)"
+  ],
+  "before_after": "없음 → 화면별 파일 이름, sha256, 크기(.bak 은 별도 목록) + 원장 행 수, sha256",
+  "verify": "sha256 재계산 3건 표본 일치, 행 수 = wc -l - 헤더",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T12:25:09+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T12:25:26+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:21:05), 정의 정합 통과 · 백업 태그 20261202_self1225"
+    },
+    {
+      "at": "2026-12-02T12:25:30+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T12:32:25+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T12:32:25+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤: baseline.json screens 키 없음(4081바이트, 12:25:46 Read) → screens 키 있음(29255바이트, json.loads 통과, 기존 키 7개 유지). 12:26:20 sha256sum 3건 일치, wc -l 기준 원장 행 수 3건 일치 · 변경 1개 파일 · 대상 목록 밖 변경 1개: Doc/vm_multi_project/p0/baseline.json",
+      "log": ".vibe\\logs\\2026-12-02T12-25-32_20261202115658SELF_claude_orch.log",
+      "sec": 63,
+      "costUsd": 0.643355,
+      "files": [
+        "Doc/vm_multi_project/p0/baseline.json"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_103955",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796181907619,
+  "autoFp": "ebaf6df4ae",
+  "applyStartMs": 1796181930474,
+  "verifyJudge": {
+    "at": "2026-12-02T12:26:39+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self1225",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796182345157,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "sha256sum 3건(SCP0005_summary.md fd477c4c…e3d4, DMF0042 dyn_columns.csv.bak_20261110_1850 8227d90f…cbfa, SSP0014 verify_ledger.csv 3b67e021…f5d5) JSON 값과 일치. wc -l SCP0005 2310, DMF0042 5207, SSP0014 2185 이고 JSON rows 2309, 5206, 2184 와 wc -l - 1 일치"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p0/baseline.json"
+    ],
+    "verify_result": "반영 전 → 반영 뒤: baseline.json screens 키 없음(4081바이트, 12:25:46 Read) → screens 키 있음(29255바이트, json.loads 통과, 기존 키 7개 유지). 12:26:20 sha256sum 3건 일치, wc -l 기준 원장 행 수 3건 일치",
+    "note": "screens.items.<화면ID> 에 files(.bak 제외), bak_files, ledger(path, sha256, size, wc_l, rows, rows_rule)를 기록함. 기존 내용은 바꾸지 않고 파일 끝 앞에 screens 절만 붙임(LF 유지). 임시 스크립트 3개(%TEMP%\\vmo_baseline_screens.py, vmo_baseline_insert.py, vmo_screens_snippet.txt)는 저장소 밖 삭제 승인이 필요해 남아 있음. 전체 시험은 지시대로 실행하지 않음"
+  },
+  "snap": "prop_20261202115658_SELF"
+}

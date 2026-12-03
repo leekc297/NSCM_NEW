@@ -20,7 +20,7 @@ fs.writeFileSync(fake, [
   "const fs=require('fs'),path=require('path');let inp='',done=false;process.stdin.on('data',d=>{inp+=d;if(inp.includes(String.fromCharCode(10)))go();});",
   "function go(){if(done)return;done=true;const t=JSON.parse(inp.split(String.fromCharCode(10))[0]).message.content[0].text;const i=t.indexOf('[개선안]');const j=t.slice(i);const f=/tools.VibeManager.([abcd])\\.js/.exec(j)[1];const mode=JSON.parse(fs.readFileSync(path.join('.vibe','modes.json'),'utf8'))[f];",
   "fs.writeFileSync(path.join('.vibe','prompt_'+f+'.txt'),t);const t0=Date.now();const file=path.join('tools','VibeManager',f+'.js');fs.writeFileSync(file,'module.exports = { value: '+(mode==='bad'?-5:2)+' };'+String.fromCharCode(10));",
-  "setTimeout(()=>{const o=x=>console.log(JSON.stringify(x));const r={applied:mode!=='no',verified:true,changed_files:[],verify_result:'ok',note:''};fs.appendFileSync(path.join('.vibe','runs.txt'),f+' '+t0+' '+Date.now()+String.fromCharCode(10));",
+  "setTimeout(()=>{const o=x=>console.log(JSON.stringify(x));const vi=mode&&mode.items;const r={applied:mode!=='no',verified:!vi,changed_files:[],verify_result:'ok',note:''};if(vi)r.verify_items=vi;fs.appendFileSync(path.join('.vibe','runs.txt'),f+' '+t0+' '+Date.now()+String.fromCharCode(10));",
   "o({type:'system',subtype:'init',session_id:'s'+f});o({type:'assistant',message:{content:[{type:'tool_use',name:'Edit',input:{file_path:'tools/VibeManager/'+f+'.js'}},{type:'text',text:'결과'+String.fromCharCode(10)+'```json'+String.fromCharCode(10)+JSON.stringify(r)+String.fromCharCode(10)+'```'}]}});o({type:'result',is_error:false,num_turns:1,duration_ms:5,total_cost_usd:0,session_id:'s'+f});setTimeout(()=>process.exit(0),50);},1500);}"].join(NL));
 const fakeCmd = path.join(vibeDir, 'fake_claude.cmd'); fs.writeFileSync(fakeCmd, `@node "${fake}" %*\r\n`);
 const p = { root, vibeDir, extDir: inst, claude: fakeCmd, claudeModel: '' };
@@ -48,6 +48,22 @@ const modes = m => fs.writeFileSync(path.join(vibeDir, 'modes.json'), JSON.strin
   modes({ a: 'no', c: 'good' }); W('tools/VibeManager/a.js', A0); const a3 = add('a', 3), c3 = add('c', 3); r = await im.approveWave([a3, c3], 'VMO 자동');
   chk('고치지 못한 안만 대기, 나머지 반영', im.get(a3).status === 'pending' && im.get(a3).noWave && im.get(c3).status === 'applied' && R('tools/VibeManager/a.js') === A0 && /value: 2/.test(R('tools/VibeManager/c.js')), [im.get(a3).status, im.get(c3).status]);
   chk('자리를 놓음', agent.status().busy === false); chk('1건이면 병렬 아님', (await im.approveWave([a3], 'VMO 자동')) === null);
+  // 개선안 20261201181002_SELF: 병렬에서 반영은 했고 검증 항목이 실패한 안 = 같은 안을 다시 반영하지 않고 반영 실패 진단으로(selfRepairEnabled true). false 면 종전대로 대기, 1건씩
+  //   표본 = 병렬 되돌림 뒤 단독 시도도 실패한 4건의 verify_items 모양(20261201014325_SELF_2, 20261201015105_SELF, 20261130221219_SELF, 20261201015106_SELF)
+  const VF = [
+    [{ n: 1, result: 'fail', note: '안 문구 그대로의 표본 반영 전 None, 사본 None 으로 기대와 다름' }, { n: 2, result: 'pass', note: 'toolhealth_scan.py --selftest 20건 ALL PASS' }, { n: 3, result: 'pass', note: '93 → 93' }, { n: 5, result: 'blocked', note: '반영하지 않아 검사할 변경이 없음' }, { n: 6, result: 'blocked', note: '반영하지 않아 적을 반영 내용이 없음' }],
+    [{ n: 1, result: 'fail', note: 'toolhealth_scan 93 → 92 차이 1' }],
+    [{ n: 1, result: 'fail', note: "Grep 'T1~T[0-9]': README.md No matches found(기대와 다름)" }],
+    [{ n: 1, result: 'fail', note: 'event 143/145, input 17/145 로 파일 행과 실행 분기가 다름' }]];
+  const hj = path.join(root, 'tools', 'Harness', 'harness.json'); const H0 = fs.readFileSync(hj, 'utf8'); const setRepair = on => { const h = JSON.parse(H0); h.orch.selfRepairEnabled = on; fs.writeFileSync(hj, JSON.stringify(h)); };
+  const addV = (n, tag) => { const r0 = im.add({ title: `${n} 검증 ${tag}`, evidence: 'e', targets: [`tools/VibeManager/${n}.js`], before_after: 'x', sig: `vfail ${n} ${tag}`, check: 'S5' }, 'self'); const q = im.get(r0.id); q.targets = [`tools/VibeManager/${n}.js`]; q.gated = true; q.verify = '1) 항목 하나 확인. 2) 항목 둘 확인. 3) 항목 셋 확인. 4) 항목 넷 확인. 5) 항목 다섯 확인. 6) 항목 여섯 확인.'; im.save(q); return r0.id; };
+  setRepair(true);
+  for (let k = 0; k < VF.length; k++) {
+    const tag = 'pqrs'[k].repeat(6); for (const f of ['a', 'c']) W(`tools/VibeManager/${f}.js`, A0); modes({ a: { items: VF[k] }, c: 'good' }); const av = addV('a', tag), cv = addV('c', tag); await im.approveWave([av, cv], 'VMO 자동'); const q = im.get(av);
+    chk(`표본 ${k + 1} 검증 항목 실패, selfRepairEnabled true = 반영 실패 진단으로(apply-failed, 1건씩 표시, 결과 저장), 묶음의 다른 안은 반영`, q.status === 'apply-failed' && q.noWave === true && !!q.result && Array.isArray(q.result.verify_items) && q.result.verify_items.length === VF[k].length && q.history.some(h => /원인 진단으로 넘김/.test(h.what)) && im.get(cv).status === 'applied' && R('tools/VibeManager/a.js') === A0 && /value: 2/.test(R('tools/VibeManager/c.js')), [q.status, q.noWave, !!q.result, im.get(cv).status, q.history.slice(-1)]);
+  }
+  setRepair(false); for (const f of ['a', 'c']) W(`tools/VibeManager/${f}.js`, A0); modes({ a: { items: VF[1] }, c: 'good' }); { const av = addV('a', 'tttttt'), cv = addV('c', 'tttttt'); await im.approveWave([av, cv], 'VMO 자동'); const q = im.get(av);
+    chk('검증 항목 실패, selfRepairEnabled false = 종전대로 대기, 1건씩', q.status === 'pending' && q.noWave === true && !q.result && im.get(cv).status === 'applied', [q.status, q.noWave, !!q.result, im.get(cv).status]); }
   // 묶는 기준
   const mk = (id, t, o) => Object.assign({ id, status: 'pending', title: id, targets: t }, o); const L = [mk('1', ['tools/a.js']), mk('2', ['tools/A.js']), mk('3', ['tools/b.js', 'Doc/verify/_ENGINE_MASTER.md']), mk('4', ['tools/c.js', 'Doc/verify/_ENGINE_MASTER.md']), mk('5', ['tools/d.js'], { noWave: true }), mk('6', ['tools/VibeManager/orch-improve.js']), mk('7', ['tools/e.js'])]; const S = { order: L.map(x => x.id), deps: { 7: ['3'] } };
   const ids = (m, e) => bt.group(S, L, m, e || (() => false)).map(x => x.id).join();

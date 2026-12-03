@@ -3800,7 +3800,7 @@ test.describe(`검증엔진 ${ID} @trace`, () => {
       const msgs = await collectMsgs(nscm, 1_500, []);
       const path0 = `AS-IS ${s.bp.btn} '${s.bp.text}' → 팝업 ${s.bp.popup} → OK → ${s.meth} → ${s.proc}(${s.kind || '종류 미상'}) · TO-BE '${s.bp.text}' 팝업 '${dv.title || '-'}' 첫 행(${dv.picked || '-'}) 체크 → OK${dv.trail.length ? ` · ${dv.trail.join(' · ')}` : ''} · Save 안 누름(화면 다시 열어 버림)`;
       if (!dv.driven) put(s.rid, 'ERROR', `[측정 경로 없음] ${dv.why} · ${path0}`);
-      else if (!hitC.length && PHASE === 'read') put(s.rid, 'ERROR', `[측정 경로 없음] 동시 실행 단계 쓰기 보호가 ${s.calls.map(z => `${z.sheet}/${z.btn}`).join(',')} 요청을 끊음 — 차례 실행 단계에서 재측정 · ${path0}`);
+      else if (!hitC.length && (PHASE === 'read' || PHASE === 'session')) put(s.rid, 'ERROR', `[측정 경로 없음] 동시 실행 단계 쓰기 보호가 ${s.calls.map(z => `${z.sheet}/${z.btn}`).join(',')} 요청을 끊음 — 차례 실행 단계에서 재측정 · ${path0}`);
       else if (!hitC.length) put(s.rid, 'FAIL', `팝업 OK 뒤 ${s.calls.map(z => `${z.sheet}/${z.btn}`).join(',') || '(callProc 없음)'} 호출 0건 · 나간 호출 ${[...new Set(after.map(c => `${c.sheet}/${c.btn}`))].join(',') || '없음'} · 알림 '${msgs.join(' | ').slice(0, 100) || '없음'}' — AS-IS 는 팝업 OK 뒤 ${s.meth} 에서 이 PROC 짝 SP 호출 · ${path0}`);
       else {
         const bad = hitC.filter(c => c.status >= 400 || /"(?:code|CODE)"\s*:\s*"?-?[1-9]\d*"?/.test(c.res || '')); const se = nscm.serverErrors.filter(e => hitC.some(c => e.url && c.url.startsWith(e.url.slice(0, 120))));

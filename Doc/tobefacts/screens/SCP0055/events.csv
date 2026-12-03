@@ -9,4 +9,4 @@
 "supply/shipment-allo-report","SCP0055","features/supply/src/pages/shipment-allo-report/components/ShipmentAlloReportGrid.tsx","77","ShipmentAlloReportGrid","g","formatItem","formatHandler","addHandler"
 "supply/shipment-allo-report","SCP0055","features/supply/src/pages/shipment-allo-report/components/ShipmentAlloReportGrid.tsx","96","ShipmentAlloReportGrid","g","selectionChanged","selectionHandler","addHandler"
 "supply/shipment-allo-report","SCP0055","features/supply/src/pages/shipment-allo-report/components/ShipmentAlloReportGrid.tsx","138","ShipmentAlloReportGrid","g","updatedLayout","applyHeaderHeight","addHandler"
-"supply/shipment-allo-report","SCP0055","features/supply/src/pages/shipment-allo-report/ShipmentAlloReport.tsx","350","ShipmentAlloReport","ShipmentAlloReportForm","onSearch","handleSearch","jsx"
+"supply/shipment-allo-report","SCP0055","features/supply/src/pages/shipment-allo-report/ShipmentAlloReport.tsx","360","ShipmentAlloReport","ShipmentAlloReportForm","onSearch","handleSearch","jsx"

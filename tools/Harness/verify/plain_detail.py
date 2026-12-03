@@ -13,7 +13,9 @@ plain_detail — CheckList '설명' 열을 처음 보는 사람도 읽을 수 �
 """
 import os, re, csv, json, glob
 
-ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 _S = {'mid': '', 'labels': {}, 'live': None}
 
 

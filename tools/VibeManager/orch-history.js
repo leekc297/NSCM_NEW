@@ -531,7 +531,7 @@ function stats() { return readJson(path.join(histDir(), 'stats.json'), null); }
 function status() { return { busy, progress: prog, stats: stats(), auto: autoCfg() }; }
 
 // ── 자동 수집(2026-11-20 사용자 지시: 이력 탭 '지금 수집' 옆 체크) — 값 = harness.json orch.historyAuto · 주기 orch.historyAutoMin(분, 기본 60, 최소 5) ──
-const harnessFile = () => path.join(P().root, 'tools', 'Harness', 'harness.json');
+const harnessFile = () => require('./vibe-ctx').harnessFileOf(P());
 function autoCfg() { let o = {}; try { o = (readJson(harnessFile(), {}) || {}).orch || {}; } catch { o = {}; } return { on: o.historyAuto === true, min: Math.max(5, Number(o.historyAutoMin) || 60) }; }
 /** harness.json orch 절의 historyAuto 값만 바꾼다(다른 줄은 그대로). 반환 { ok, on } 또는 { ok:false, why } */
 function setAuto(on) {

@@ -2,9 +2,17 @@
 #   대상: GSCM/_asis_local/04.WSL 의 Framework*.config 전부(실사용 Framework.config + 대체용 DEV/QA/MGR)
 #   Catalog: FP 계열 → LGCE_FPDEV_TR, 그 외 MSSQL → LGCE_SCMDEV (둘 다 .env.asis 서버에 존재 확인 11-12)
 #   Oracle(DW) 연결은 MSSQL 로 바꿀 수 없으므로 그 서비스 폴더를 사본에서 제외(삭제)한다. 원본 04.WSL 은 건드리지 않는다.
-import os, re, shutil
+import os, re, shutil, sys
 
-ROOT = r"C:\Projects\NSCM"
+# 2026-12-03 VMO 20261203034432_SELF: 프로젝트 루트 = vibe_ctx.project_root()(NSCM = 종전 값). import 실패 = 종전 값
+_HARNESS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Harness")
+try:
+    if _HARNESS_DIR not in sys.path:
+        sys.path.append(_HARNESS_DIR)
+    import vibe_ctx as _vc
+    ROOT = _vc.project_root()
+except Exception:
+    ROOT = r"C:\Projects\NSCM"
 DST = os.path.join(ROOT, "GSCM", "_asis_local", "04.WSL")
 env = {}
 for line in open(os.path.join(ROOT, ".env.asis"), encoding="utf-8-sig"):

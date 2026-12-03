@@ -15,7 +15,9 @@
 import argparse, csv, datetime, json, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 E2E = os.path.join(ROOT, 'tools', 'E2E')
 KINDS = ['A5', 'H5', 'D1', 'H3', 'G1', 'G5', 'C2']
 # 종류 → 그 규칙을 판정하는 테스트(제목 일부) — CRUD 실저장 테스트는 넣지 않는다

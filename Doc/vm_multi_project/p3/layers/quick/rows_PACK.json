@@ -1,0 +1,108 @@
+{
+  "file": "tools/VibeManager/quick.json",
+  "layer": "PACK",
+  "rows": [
+    {
+      "key": "groups[0].items[0]",
+      "ord": 10,
+      "pack": "csharp-winforms",
+      "text": "{\r\n          \"label\": \"🔬 AS-IS 파싱·분석\",\r\n          \"desc\": \"Fact Pack\",\r\n          \"batch\": true,\r\n          \"kind\": \"task\",\r\n          \"task\": \"S1.packone\",\r\n          \"needsId\": true,\r\n          \"outputs\": [\r\n            \"Doc/asisfacts/screens/${id}/${id}_summary.md\"\r\n          ],\r\n          \"label_en\": \"🔬 Parse AS-IS Source\",\r\n          \"desc_en\": \"Fact Pack\",\r\n          \"sub\": \"분석·문서\",\r\n          \"sub_en\": \"Analysis & Docs\",\r\n          \"sub_icon\": \"🔭\"\r\n        }"
+    },
+    {
+      "key": "groups[0].items[1]",
+      "ord": 20,
+      "pack": "csharp-winforms",
+      "text": "{\r\n          \"label\": \"🎥 AS-IS 실측\",\r\n          \"batch\": true,\r\n          \"label_en\": \"🎥 AS-IS Live Run\",\r\n          \"kind\": \"chain\",\r\n          \"chainId\": \"asislive\",\r\n          \"needsId\": true,\r\n          \"outputs\": [\r\n            \"Doc/asislive/${id}/screen_bundle.json\",\r\n            \"Doc/asislive/${id}/scenario_compare.csv\",\r\n            \"Doc/asislive/${id}/scenarios_spec.csv\"\r\n          ],\r\n          \"sub\": \"분석·문서\",\r\n          \"sub_en\": \"Analysis & Docs\",\r\n          \"sub_icon\": \"🔭\",\r\n          \"hint\": \"AS-IS 런처를 띄워 화면 1개의 실측 전 과정을 순서대로 실행함. 환경 점검 → 기본 실측(필수 조건 최근 값) → 소스 분기 시나리오 → 버튼, 조건 값, 셀 클릭, 셀 입력 분기 실행 → Division·그룹 값 실행 → 저장 정의 초안 → TO-BE 조건 시나리오 반복 → 저장 시나리오 → 대조표. 저장 시나리오는 Doc/asislive/<ID>/save_scenario.json 이 있는 화면만 실행하고 AS-IS 개발 DB 에 저장한 뒤 원래 값으로 복원함. 24시간 안에 끝난 런처 실측은 재사용함. 결과 = Doc/asislive/<ID>, 단계별 결과 = Doc/gen/<ID>/FULLRUN.md.\",\r\n          \"steps\": [\r\n            {\r\n              \"task\": \"S1.liveCheck\",\r\n              \"title\": \"AS-IS 실행 환경 점검\",\r\n              \"optional\": true\r\n            },\r\n            {\r\n              \"task\": \"S1.liveRuleMap\",\r\n              \"title\": \"관찰 문구 → TO-BE 룰 대응표 갱신\",\r\n              \"optional\": true\r\n            },\r\n            {\r\n              \"task\": \"S1.liveScreen\",\r\n              \"title\": \"런처 실측\",\r\n              \"desc\": \"기본 실측 → 소스 분기 시나리오 → 버튼·조건 값·셀 클릭·셀 입력 분기 → Division·그룹 값 → 저장 정의 초안 → 대조\",\r\n              \"okCodes\": [\r\n                2\r\n              ],\r\n              \"okNote\": \"실측 단계 일부 실패 — Doc/asislive/<ID>/screen_bundle.json 의 단계별 rc\"\r\n            },\r\n            {\r\n              \"task\": \"S1.liveScen\",\r\n              \"title\": \"TO-BE 조건 시나리오 반복\",\r\n              \"desc\": \"TO-BE 조건을 AS-IS 화면에 넣어 재측정\",\r\n              \"optional\": true,\r\n              \"ifExists\": [\r\n                \"${root}/Doc/verify/${id}/calls\"\r\n              ]\r\n            },\r\n            {\r\n              \"task\": \"S1.liveSaveDry\",\r\n              \"title\": \"저장 시나리오 연습\",\r\n              \"desc\": \"저장 안 함\",\r\n              \"optional\": true,\r\n              \"ifExists\": [\r\n                \"${root}/Doc/asislive/${id}/save_scenario.json\"\r\n              ]\r\n            },\r\n            {\r\n              \"task\": \"S1.liveSave\",\r\n              \"title\": \"저장 시나리오 실행\",\r\n              \"desc\": \"저장 → 인자 포착 → 복원\",\r\n              \"optional\": true,\r\n              \"ifExists\": [\r\n                \"${root}/Doc/asislive/${id}/save_scenario.json\"\r\n              ],\r\n              \"ifOk\": \"S1.liveSaveDry\"\r\n            },\r\n            {\r\n              \"task\": \"S1.liveSaveCmp\",\r\n              \"title\": \"AS-IS↔TO-BE 저장 인자 대조\",\r\n              \"optional\": true,\r\n              \"ifExists\": [\r\n                \"${root}/Doc/asislive/${id}/save_scenario.json\"\r\n              ]\r\n            },\r\n            {\r\n              \"task\": \"S1.liveScenCov\",\r\n              \"title\": \"분기 시나리오 실행 현황\",\r\n              \"optional\": true\r\n            },\r\n            {\r\n              \"task\": \"S1.liveCond\",\r\n              \"title\": \"AS-IS↔TO-BE 조회 조건 대조\",\r\n              \"optional\": true,\r\n              \"ifExists\": [\r\n                \"${root}/Doc/verify/${id}/calls\"\r\n              ]\r\n            },\r\n            {\r\n              \"task\": \"S1.liveScenCmp\",\r\n              \"title\": \"분기별 AS-IS↔TO-BE 대조\",\r\n              \"optional\": true\r\n            },\r\n            {\r\n              \"task\": \"S1.liveScenMatrix\",\r\n              \"title\": \"그룹·Division 별 비교표\",\r\n              \"optional\": true\r\n            },\r\n            {\r\n              \"task\": \"S1.liveScenSpec\",\r\n              \"title\": \"분기 시나리오 명세\",\r\n              \"desc\": \"전 분기\",\r\n              \"optional\": true\r\n            }\r\n          ]\r\n        }"
+    },
+    {
+      "key": "groups[0].items[6]",
+      "ord": 70,
+      "pack": "mssql;oracle19c",
+      "text": "{\r\n          \"label\": \"🥇 골든 테스트\",\r\n          \"desc\": \"케이스 생성 → AS-IS SP ↔ TO-BE PROC 결과 대조 → 결과 열기\",\r\n          \"batch\": true,\r\n          \"label_en\": \"🥇 Golden test\",\r\n          \"desc_en\": \"generate cases → compare AS-IS SP ↔ TO-BE PROC results → open result\",\r\n          \"kind\": \"chain\",\r\n          \"chainId\": \"golden\",\r\n          \"needsId\": true,\r\n          \"outputs\": [\r\n            \"Doc/golden/_summary.md\"\r\n          ],\r\n          \"sub\": \"분석·문서\",\r\n          \"sub_en\": \"Analysis & Docs\",\r\n          \"sub_icon\": \"🔭\",\r\n          \"hint\": \"2026-11-25 규칙 R78(차례로 실행하는 단계 메뉴는 메뉴 1개로 묶음). 화면ID 를 한 번 받아 1) golden_cases.csv 에 이 화면 케이스가 없을 때만 케이스 생성(gen_golden_cases.py) 2) 골든 테스트 실행(golden.py) 3) Doc/golden/_summary.md 열기까지 진행함.\",\r\n          \"steps\": [\r\n            {\r\n              \"task\": \"S4.goldgen\",\r\n              \"title\": \"골든 케이스 생성\",\r\n              \"desc\": \"golden_cases.csv 에 이 화면 케이스가 없을 때만\",\r\n              \"ifMissing\": [\r\n                {\r\n                  \"file\": \"${root}/Doc/golden/golden_cases.csv\",\r\n                  \"has\": \"${id}\"\r\n                }\r\n              ]\r\n            },\r\n            {\r\n              \"task\": \"S4.golden\",\r\n              \"title\": \"골든 테스트 실행\",\r\n              \"desc\": \"양쪽 SP 결과 대조\"\r\n            },\r\n            {\r\n              \"task\": \"S4.goldopen\",\r\n              \"title\": \"골든 결과 열기\",\r\n              \"desc\": \"Doc/golden/_summary.md\"\r\n            }\r\n          ]\r\n        }"
+    },
+    {
+      "key": "groups[0].items[37]",
+      "ord": 380,
+      "pack": "mssql;oracle19c",
+      "text": "{\r\n          \"label\": \"🔗 PKG 변환\",\r\n          \"desc\": \"AS-IS>>TO-BE\",\r\n          \"kind\": \"claude\",\r\n          \"needsId\": true,\r\n          \"prompt\": \"tools/Harness/prompts/port_pkg.md 를 읽고 화면 ${id} 의 Doc/gen/${id}/${id}_PKG.sql 이식을 마무리해줘. 끝나면 node tools/Harness/check-pkg.js ${id} 로 확인. CheckList 결과 Doc/verify/${id}/fixlist.csv 가 있으면 action_needed=Y 행 중 보완 계층 'DB 객체(PKG/SP)'·'DB 메타' 행을 이번 이식에서 함께 해소하고(행마다 처리 결과 보고), 없으면 이식만 진행한다. 끝나면 CheckList 를 다시 돌려 해소 여부를 확인한다. [AS-IS 실측 참고 — 2026-11-12] Doc/asislive/${id}/latest.json 이 있으면 그 파일의 run_dir 폴더에서 summary.md(현행 프로그램을 실제로 실행한 기록 — 호출 SP·인자·건수 · 조회조건 라벨·필수·열렸을 때 값 · 그리드의 실제 컬럼)와 shots/*.png(실제 화면)을 AS-IS 동작의 근거로 읽는다. 정적 분석 사실(Doc/asisfacts)과 어긋나면 실측이 실제 동작이다. 실측 조건은 AS-IS 화면이 열릴 때의 기본값이라 TO-BE 시험 조건과 다를 수 있다 — 값·건수 대조의 근거로 쓸 때는 조건이 같은지 먼저 확인한다. 파일이 없으면 이 문단은 적용하지 않는다(실측 내용을 지어내지 않는다).\\n보고와 가이드 문장은 tools/VibeManager/rules/50_DOC_STYLE.md 문장 규칙 18개를 따른다.\",\r\n          \"label_en\": \"🔗 PKG Conversion\",\r\n          \"desc_en\": \"AS-IS >> TO-BE\",\r\n          \"sub\": \"보완\",\r\n          \"sub_en\": \"Fix\",\r\n          \"sub_icon\": \"🪛\",\r\n          \"preTask\": \"S8.verifyIfStale\",\r\n          \"postTask\": \"S5.cloudStage\",\r\n          \"proofTasks\": [\r\n            \"S8.pkgGate\"\r\n          ]\r\n        }"
+    },
+    {
+      "key": "groups[0].items[38]",
+      "ord": 390,
+      "pack": "oracle19c",
+      "text": "{\r\n          \"kind\": \"claude\",\r\n          \"needsId\": true,\r\n          \"label\": \"🩺 PKG 보완\",\r\n          \"label_en\": \"🩺 PKG Fix\",\r\n          \"sub\": \"보완\",\r\n          \"sub_en\": \"Fix\",\r\n          \"sub_icon\": \"🪛\",\r\n          \"preTask\": \"S8.verifyIfStale\",\r\n          \"postTask\": \"S5.cloudStage\",\r\n          \"hint\": \"PKG 오류 수정 — 컴파일 오류·실행 오류(ORA-)·CheckList DB 객체 행을 사내에서 재현·수정·검증(FE/BE 는 가이드만) · 끝나면 클라우드 이관 파일 사전 생성\",\r\n          \"prompt\": \"화면 ${id} 의 **PKG 오류 보완**(이 메뉴 선택 = 사내 오라클 ZIOUI1 의 해당 화면 PKG/SP 수정·적용 승인 · FE/BE 파일 수정 금지 — 필요하면 가이드만). [0 준비] Read: Doc/_rules_v2/hooks/oracle-db-workflow.md · Doc/_rules_v2/hooks/db-source-refresh-before-work.md · tools/VibeManager/rules/10_RULES_KEEP.md. 작업 기준 원문 = 사내에서 지금 새로 조회한 ALL_SOURCE + LAST_DDL_TIME(로컬 파일·기억 기준 금지). 대상 = PKG_${id} + 이 화면이 호출하는 PKG/SP(Doc/tobefacts/db/proc_meta.csv·proc_params.csv 의 ${id} 행 · 사내 SCM_ADM_API_M/PROC_M 실측). [1 진단 — 찾은 오류를 번호 목록(출처·근거)으로 먼저 적는다] ① 컴파일: ALL_OBJECTS STATUS · ALL_ERRORS(PACKAGE/BODY) · 참조 객체 INVALID/누락(ALL_DEPENDENCIES) · 참조 테이블 컬럼 누락(ORA-00904) ② 실행: 화면이 부르는 프로시저를 FE 실전송 파라미터(BE 로그·E2E 결과 Doc/e2e/results/${id}/(없으면 Doc/e2e/results)·fixlist 재현값)로 직접 실행해 ORA-/결과 CODE 오류 재현 — 저장 SP 는 사내 E2E 원장 규칙(원장에 없는 키만·끝나면 정리) ③ Doc/verify/${id}/fixlist.csv 의 보완 계층 'DB 객체(PKG/SP)' 행 중 action_needed=Y ④ BE 로그(nscm-be logs)의 이 화면 API ORA- 오류. [2 보완] 오류마다 원인을 확인하고 사내에 직접 수정·적용한다(사내 쓰기 상시 허용). 규칙: MSSQL 키워드 잔존 0 · 빈값 센티널 '/'(NVL 양변) · DATE 명시 포맷 · GTT 는 DELETE · 동적 SQL 바인드 · 성능 문제는 #129 순서표 먼저. 공용 PKG 멤버·standalone PROC 는 이 화면 몫만 고치고 Doc/gen/${id}/<공용PKG>_<멤버>_${id}.sql 로 남긴다. **DB 를 고치면 파일도 같이(룰 H14)**: Doc/gen/${id}/${id}_PKG.sql 을 사내 ALL_SOURCE 재조회본으로 갱신. [3 검증] 컴파일 VALID + ALL_ERRORS 0 · 진단 ②의 같은 파라미터로 재실행해 오류 해소 확인 · 끝나면 CheckList(python tools/Harness/verify/run_verify.py ${id}, 서버 미기동이면 --skip-e2e)로 재판정. [4 보고] 오류별 원인 · 수정 전/후(객체·멤버·라인) · 검증 결과(실행 증빙) · 미해결(사유) · FE/BE 가 필요한 항목은 가이드(파일:라인·변경 전/후·이유·검증법). 중간에 사용자 입력을 기다리지 않는다. [이관 파일 사전 생성] 작업이 끝나면 `python tools/CloudPkg/cloud_pkg.py ${id} --stage` 를 실행해 클라우드 이관 파일(4종)을 미리 만들어 둔다 — 실패해도 보완 결과에는 영향 없음. 답변에는 만든 파일마다 [파일명](_artifacts/_deploy_packages/<폴더>/<파일>) 링크 1줄과 실행 위치(클라우드)를 적음(실패면 사유 1줄). [AS-IS 실측 참고 — 2026-11-12] Doc/asislive/${id}/latest.json 이 있으면 그 파일의 run_dir 폴더에서 summary.md(현행 프로그램을 실제로 실행한 기록 — 호출 SP·인자·건수 · 조회조건 라벨·필수·열렸을 때 값 · 그리드의 실제 컬럼)와 shots/*.png(실제 화면)을 AS-IS 동작의 근거로 읽는다. 정적 분석 사실(Doc/asisfacts)과 어긋나면 실측이 실제 동작이다. 실측 조건은 AS-IS 화면이 열릴 때의 기본값이라 TO-BE 시험 조건과 다를 수 있다 — 값·건수 대조의 근거로 쓸 때는 조건이 같은지 먼저 확인한다. 파일이 없으면 이 문단은 적용하지 않는다(실측 내용을 지어내지 않는다).\\n보고와 가이드 문장은 tools/VibeManager/rules/50_DOC_STYLE.md 문장 규칙 18개를 따른다.\",\r\n          \"proofTasks\": [\r\n            \"S8.pkgGate\"\r\n          ]\r\n        }"
+    },
+    {
+      "key": "groups[2].items[0]",
+      "ord": 580,
+      "pack": "react18-nscm;springboot3",
+      "text": "{\r\n          \"label\": \"🔄 BE & FE Finish & Start\",\r\n          \"kind\": \"multi\",\r\n          \"hint\": \"BE(8080)·FE(5173) 재기동 — 종료(포트 해제 확인, 최대 20초) 후 기동. 포트가 비지 않거나 보호 프로세스(VPN 등)가 점유하면 기동 생략\",\r\n          \"items\": [\r\n            \"🟥 BE Finish\",\r\n            \"🟧 FE Finish\",\r\n            \"☕ BE Start\",\r\n            \"🎨 FE Start\"\r\n          ],\r\n          \"label_en\": \"🔄 BE & FE Finish & Start\",\r\n          \"sub\": \"To-Be\",\r\n          \"sub_en\": \"To-Be\",\r\n          \"sub_icon\": \"🧱\"\r\n        }"
+    },
+    {
+      "key": "groups[2].items[1]",
+      "ord": 590,
+      "pack": "react18-nscm;springboot3",
+      "text": "{\r\n          \"label\": \"🔁 BE & FE Start\",\r\n          \"kind\": \"multi\",\r\n          \"hint\": \"BE(8080) + FE(5173) 동시 기동 — 각각 기동 완료 메시지를 확인\",\r\n          \"items\": [\r\n            \"☕ BE Start\",\r\n            \"🎨 FE Start\"\r\n          ],\r\n          \"label_en\": \"🔁 BE & FE Start\",\r\n          \"sub\": \"To-Be\",\r\n          \"sub_en\": \"To-Be\",\r\n          \"sub_icon\": \"🧱\"\r\n        }"
+    },
+    {
+      "key": "groups[2].items[2]",
+      "ord": 600,
+      "pack": "springboot3",
+      "text": "{\r\n          \"label\": \"☕ BE Start\",\r\n          \"kind\": \"terminal\",\r\n          \"name\": \"NSCM BE\",\r\n          \"cwd\": \"${root}\\\\nscm-be\",\r\n          \"cmd\": \".\\\\gradlew.bat bootRun -I ..\\\\tools\\\\CommonSync\\\\be_sso.init.gradle --args=\\\"--spring.profiles.active=local\\\"\",\r\n          \"port\": 8080,\r\n          \"ready\": \"Started ScpApplication in ([\\\\d.]+) seconds\",\r\n          \"readyTimeoutSec\": 300,\r\n          \"hint\": \"8080 · gradlew.bat bootRun (local 프로파일) · 완료 = 'Started ScpApplication' · 약 80초. 이 PC 는 NoDefaultCurrentDirectoryInExePath 라 .\\\\gradlew.bat 로 경로 명시. -I be_sso.init.gradle = 로컬 build.gradle 에서 주석 처리된 SSO jar 6개 연결(2026-11-14 SsoService 컴파일 오류 대응)\",\r\n          \"label_en\": \"☕ BE Start\",\r\n          \"sub\": \"To-Be\",\r\n          \"sub_en\": \"To-Be\",\r\n          \"sub_icon\": \"🧱\"\r\n        }"
+    },
+    {
+      "key": "groups[2].items[3]",
+      "ord": 610,
+      "pack": "react18-nscm",
+      "text": "{\r\n          \"label\": \"🎨 FE Start\",\r\n          \"kind\": \"terminal\",\r\n          \"name\": \"NSCM FE\",\r\n          \"cwd\": \"${root}\\\\nscm-fe\\\\apps\\\\web\",\r\n          \"cmd\": \"..\\\\..\\\\..\\\\tools\\\\Env\\\\fe_start.cmd\",\r\n          \"port\": 5173,\r\n          \"ready\": \"Local:\\\\s+\\\\S*http://127\\\\.0\\\\.0\\\\.1:\\\\S*5173\",\r\n          \"readyTimeoutSec\": 120,\r\n          \"hint\": \"http://127.0.0.1:5173 · vite.cmd 직접 호출(pnpm 금지) · 완료 = 'Local: http://127.0.0.1:5173/'\",\r\n          \"label_en\": \"🎨 FE Start\",\r\n          \"sub\": \"To-Be\",\r\n          \"sub_en\": \"To-Be\",\r\n          \"sub_icon\": \"🧱\"\r\n        }"
+    },
+    {
+      "key": "groups[2].items[4]",
+      "ord": 620,
+      "pack": "react18-nscm;springboot3",
+      "text": "{\r\n          \"label\": \"🛑 BE & FE Finish\",\r\n          \"kind\": \"multi\",\r\n          \"hint\": \"BE(8080) + FE(5173) 종료 — 포트가 비워질 때까지 확인\",\r\n          \"items\": [\r\n            \"🟥 BE Finish\",\r\n            \"🟧 FE Finish\"\r\n          ],\r\n          \"label_en\": \"🛑 BE & FE Finish\",\r\n          \"sub\": \"To-Be\",\r\n          \"sub_en\": \"To-Be\",\r\n          \"sub_icon\": \"🧱\"\r\n        }"
+    },
+    {
+      "key": "groups[2].items[5]",
+      "ord": 630,
+      "pack": "springboot3",
+      "text": "{\r\n          \"label\": \"🟥 BE Finish\",\r\n          \"kind\": \"server-stop\",\r\n          \"name\": \"NSCM BE\",\r\n          \"port\": 8080,\r\n          \"expectProc\": \"java|cmd|powershell|pwsh\",\r\n          \"hint\": \"8080 점유 프로세스(java) 종료 + 워크벤치에서 띄운 gradlew 트리 종료 → 포트 해제 확인. VPN 프로세스(F5FltSrv 등)는 절대 종료하지 않음\",\r\n          \"label_en\": \"🟥 BE Finish\",\r\n          \"sub\": \"To-Be\",\r\n          \"sub_en\": \"To-Be\",\r\n          \"sub_icon\": \"🧱\"\r\n        }"
+    },
+    {
+      "key": "groups[2].items[6]",
+      "ord": 640,
+      "pack": "react18-nscm",
+      "text": "{\r\n          \"label\": \"🟧 FE Finish\",\r\n          \"kind\": \"server-stop\",\r\n          \"name\": \"NSCM FE\",\r\n          \"port\": 5173,\r\n          \"expectProc\": \"node|cmd|powershell|pwsh\",\r\n          \"hint\": \"5173 점유 프로세스(node/vite) 종료 + 워크벤치에서 띄운 트리 종료 → 포트 해제 확인\",\r\n          \"label_en\": \"🟧 FE Finish\",\r\n          \"sub\": \"To-Be\",\r\n          \"sub_en\": \"To-Be\",\r\n          \"sub_icon\": \"🧱\"\r\n        }"
+    },
+    {
+      "key": "groups[2].items[8]",
+      "ord": 660,
+      "pack": "csharp-winforms",
+      "text": "{\r\n          \"label\": \"▶ AS-IS IIS & Launcher Start\",\r\n          \"label_en\": \"▶ AS-IS IIS & Launcher Start\",\r\n          \"kind\": \"multi\",\r\n          \"items\": [\r\n            \"🖥 AS-IS IIS Start\",\r\n            \"🪟 AS-IS Launcher\"\r\n          ],\r\n          \"hint\": \"AS-IS 로컬 실행 — IIS Express(8086) 기동 후 포트가 열리면 GSCM.Launcher.exe 실행. IIS 가 이미 떠 있으면 기동은 건너뛰고 런처만 실행\",\r\n          \"sub\": \"As-Is\",\r\n          \"sub_en\": \"As-Is\",\r\n          \"sub_icon\": \"📦\"\r\n        }"
+    },
+    {
+      "key": "groups[2].items[9]",
+      "ord": 670,
+      "pack": "csharp-winforms",
+      "text": "{\r\n          \"label\": \"🖥 AS-IS IIS Start\",\r\n          \"label_en\": \"🖥 AS-IS IIS Start\",\r\n          \"kind\": \"terminal\",\r\n          \"name\": \"ASIS IIS\",\r\n          \"cwd\": \"${root}\\\\tools\\\\AsisLocal\",\r\n          \"cmd\": \".\\\\asis_iis.cmd\",\r\n          \"port\": 8086,\r\n          \"ready\": \"IIS Express.*(running|실행)|Successfully registered URL\",\r\n          \"readyTimeoutSec\": 90,\r\n          \"hint\": \"http://localhost:8086 · IIS Express(사이트 AsisLocal · GSCM\\\\_asis_local\\\\applicationhost.config) · 8086 이 이미 열려 있으면 기동 생략\",\r\n          \"sub\": \"As-Is\",\r\n          \"sub_en\": \"As-Is\",\r\n          \"sub_icon\": \"📦\"\r\n        }"
+    },
+    {
+      "key": "groups[2].items[10]",
+      "ord": 680,
+      "pack": "csharp-winforms",
+      "text": "{\r\n          \"label\": \"🪟 AS-IS Launcher\",\r\n          \"label_en\": \"🪟 AS-IS Launcher\",\r\n          \"kind\": \"app\",\r\n          \"name\": \"ASIS Launcher\",\r\n          \"path\": \"${root}\\\\GSCM\\\\02.Launcher\\\\GSCM.Launcher\\\\bin\\\\Debug\\\\GSCM.Launcher.exe\",\r\n          \"waitPort\": 8086,\r\n          \"waitSec\": 90,\r\n          \"proc\": \"GSCM.Launcher.exe\",\r\n          \"requireConfig\": {\r\n            \"file\": \"ClientConfig.xml\",\r\n            \"address\": \"GSCM\",\r\n            \"baseUrl\": \"http://localhost:8086/\"\r\n          },\r\n          \"hint\": \"GSCM.Launcher.exe 실행 — 먼저 8086(IIS) 이 열려 있는지, ClientConfig.xml 접속 주소가 http://localhost:8086/ 인지 확인(다르면 실행 안 함 · 재빌드하면 원본 서버 주소로 되돌아감)\",\r\n          \"sub\": \"As-Is\",\r\n          \"sub_en\": \"As-Is\",\r\n          \"sub_icon\": \"📦\"\r\n        }"
+    },
+    {
+      "key": "groups[3].items[4]",
+      "ord": 730,
+      "pack": "react18-nscm",
+      "text": "{\r\n          \"label\": \"🌐 다국어 JSON 재생성\",\r\n          \"kind\": \"task\",\r\n          \"task\": \"S2.genI18n\",\r\n          \"hint\": \"pnpm gen 과 같은 내용(gen:icons → gen:i18n)을 pnpm 없이 실행 — 로컬 BE(127.0.0.1:8080) 메시지만 사용. 로컬 BE 가 메시지를 안 주면 아무것도 바꾸지 않고 중단(목데이터 덮어쓰기 방지). 산출 nscm-fe/public/locales/{KO,EN,CN}.json · 전후 키 수 보고\",\r\n          \"label_en\": \"🌐 Regenerate i18n JSON\"\r\n        }"
+    },
+    {
+      "key": "groups[4].items[15]",
+      "ord": 890,
+      "pack": "csharp-winforms",
+      "text": "{\r\n          \"label\": \"🖥️ AS-IS 실측 화면 (창 없이 실행 / 창 띄우기 / 녹화 / 캡처)\",\r\n          \"kind\": \"task\",\r\n          \"task\": \"S8.asisView\",\r\n          \"label_en\": \"🖥️ AS-IS Live View (Hidden / Window / Record / Capture)\",\r\n          \"hint\": \"AS-IS 실측(런처 실행기)을 창 없이 실행할지, 창을 띄울지, 녹화할지 정한다. 창 없이 실행 = 실행기 창을 화면 밖으로 옮김(조작·화면 사진은 같음 · 창이 처음 뜰 때 잠깐 보임). 녹화 = 창 없이(투명 창) 1초마다 화면을 찍어 동영상 저장(<실행 폴더>/record.webm · Playwright 전용 ffmpeg). 캡처 = 창 없이(투명 창) 실행하고 새 창이 뜰 때와 끝날 때만 사진 저장(<실행 폴더>/captures/*.jpg). 값은 tools/Harness/harness.json asisLiveView\"\r\n        }"
+    }
+  ]
+}

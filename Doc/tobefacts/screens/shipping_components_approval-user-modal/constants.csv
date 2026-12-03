@@ -1,0 +1,5 @@
+﻿"page_key","file","line","kind","name","value"
+"shipping/components/approval-user-modal","features/shipping/src/components/approval-user-modal/ApprovalUserModal.tsx","15","object","LBL.APPROVAL","LBL01052"
+"shipping/components/approval-user-modal","features/shipping/src/components/approval-user-modal/ApprovalUserModal.tsx","16","object","LBL.SEARCH","LBL00112"
+"shipping/components/approval-user-modal","features/shipping/src/components/approval-user-modal/ApprovalUserModal.tsx","17","object","LBL.CONFIRM","LBL00359"
+"shipping/components/approval-user-modal","features/shipping/src/components/approval-user-modal/ApprovalUserModal.tsx","18","object","LBL.CANCEL","LBL00107"

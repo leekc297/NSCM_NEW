@@ -11,17 +11,17 @@
 | features/shipping/src/pages/shipment-request-pack/components/ExcelUploadModal.tsx | component | 306 |
 | features/shipping/src/pages/shipment-request-pack/components/modals/BodItemRouteModal.module.scss | component | 23 |
 | features/shipping/src/pages/shipment-request-pack/components/modals/BodItemRouteModal.tsx | component | 225 |
-| features/shipping/src/pages/shipment-request-pack/components/PopupInput.tsx | component | 37 |
+| features/shipping/src/pages/shipment-request-pack/components/PopupInput.tsx | component | 40 |
 | features/shipping/src/pages/shipment-request-pack/components/ShipmentRequestPackDetailGrid.tsx | component | 217 |
 | features/shipping/src/pages/shipment-request-pack/components/ShipmentRequestPackDetailSearch.module.scss | component | 46 |
-| features/shipping/src/pages/shipment-request-pack/components/ShipmentRequestPackDetailSearch.tsx | component | 144 |
+| features/shipping/src/pages/shipment-request-pack/components/ShipmentRequestPackDetailSearch.tsx | component | 145 |
 | features/shipping/src/pages/shipment-request-pack/components/ShipmentRequestPackForm.tsx | component | 308 |
 | features/shipping/src/pages/shipment-request-pack/components/ShipmentRequestPackMainGrid.tsx | component | 671 |
 | features/shipping/src/pages/shipment-request-pack/index.ts | index | 2 |
 | features/shipping/src/pages/shipment-request-pack/shipment-request-pack.constants.ts | constants | 182 |
 | features/shipping/src/pages/shipment-request-pack/shipment-request-pack.types.ts | types | 56 |
 | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.module.scss | style | 57 |
-| features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | page | 1073 |
+| features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | page | 1148 |
 | features/shipping/src/pages/shipment-request-pack/useShipmentRequestPackStore.ts | store | 335 |
 | features/shipping/src/pages/shipment-request-pack/utils/shipment-request-pack.autoSync.ts | util | 162 |
 | features/shipping/src/pages/shipment-request-pack/utils/shipment-request-pack.dynamicColumn.ts | util | 30 |
@@ -36,17 +36,17 @@
 | SCP0030/bodPopup//call-proc | hook | 1 | Y | BodItemRouteModal.tsx:102 |
 | (useTabComboQueries) | hook | 8 | Y | ShipmentRequestPackForm.tsx:50 ShipmentRequestPackForm.tsx:51 ShipmentRequestPackForm.tsx:54 ShipmentRequestPackForm.tsx:59 ShipmentRequestPackForm.tsx:68 ShipmentRequestPackForm.tsx:71 |
 | (useTabLookupQueries) | hook | 1 | Y | ShipmentRequestPack.tsx:155 |
-| SSP0026/pack//call-proc | hook | 1 | Y | ShipmentRequestPack.tsx:238 |
-| SSP0026/cell//call-proc | hook | 1 | Y | ShipmentRequestPack.tsx:245 |
-| SSP0026/requestDetail//call-proc | hook | 1 | Y | ShipmentRequestPack.tsx:252 |
-| SSP0026/resultDetail//call-proc | hook | 1 | Y | ShipmentRequestPack.tsx:262 |
-| SSP0026/spreadTitle//call-proc | hook | 1 | Y | ShipmentRequestPack.tsx:274 |
-| SSP0026/requestDetailExcel//call-proc | hook | 1 | Y | ShipmentRequestPack.tsx:304 |
-| SSP0026/bodItem/SEARCH/call-proc | callProc | 1 | Y | ShipmentRequestPack.tsx:460 |
-| /SSP0026/{ADMIN_SHEET_NAME[SHEETS.REQUEST_DETAIL_EXCEL]}/UPLOAD_SAVE/call-proc | http | 1 | N | ShipmentRequestPack.tsx:501 |
-| /SSP0026/pack/SAVE/call-proc | http | 1 | Y | ShipmentRequestPack.tsx:699 |
-| /SSP0026/cell/SAVE/call-proc | http | 1 | Y | ShipmentRequestPack.tsx:725 |
-| /SSP0026/requestDetail/SAVE/call-proc | http | 1 | Y | ShipmentRequestPack.tsx:788 |
+| SSP0026/pack//call-proc | hook | 1 | Y | ShipmentRequestPack.tsx:237 |
+| SSP0026/cell//call-proc | hook | 1 | Y | ShipmentRequestPack.tsx:244 |
+| SSP0026/requestDetail//call-proc | hook | 1 | Y | ShipmentRequestPack.tsx:251 |
+| SSP0026/resultDetail//call-proc | hook | 1 | Y | ShipmentRequestPack.tsx:261 |
+| SSP0026/spreadTitle//call-proc | hook | 1 | Y | ShipmentRequestPack.tsx:273 |
+| SSP0026/requestDetailExcel//call-proc | hook | 1 | Y | ShipmentRequestPack.tsx:303 |
+| SSP0026/bodItem/SEARCH/call-proc | callProc | 1 | Y | ShipmentRequestPack.tsx:473 |
+| /SSP0026/{ADMIN_SHEET_NAME[SHEETS.REQUEST_DETAIL_EXCEL]}/UPLOAD_SAVE/call-proc | http | 1 | N | ShipmentRequestPack.tsx:514 |
+| /SSP0026/pack/SAVE/call-proc | http | 1 | Y | ShipmentRequestPack.tsx:749 |
+| /SSP0026/cell/SAVE/call-proc | http | 1 | Y | ShipmentRequestPack.tsx:778 |
+| /SSP0026/requestDetail/SAVE/call-proc | http | 1 | Y | ShipmentRequestPack.tsx:851 |
 | /admin/menu/SSP0026/column | http | 1 | Y | useShipmentRequestPackStore.ts:266 |
 | /admin/menu/SSP0026/measure | http | 1 | Y | useShipmentRequestPackStore.ts:283 |
 | /admin/menu/SSP0026/search-conditions | http | 1 | Y | useShipmentRequestPackStore.ts:312 |
@@ -72,8 +72,8 @@
 | Button | onClick | handleClose | jsx | features/shipping/src/pages/shipment-request-pack/components/ExcelUploadModal.tsx | 265 |
 | Button | onClick | handleSubmit | jsx | features/shipping/src/pages/shipment-request-pack/components/modals/BodItemRouteModal.tsx | 210 |
 | Button | onClick | modalClose | jsx | features/shipping/src/pages/shipment-request-pack/components/modals/BodItemRouteModal.tsx | 217 |
-| InputField | onChange | <arrow> onChange | jsx | features/shipping/src/pages/shipment-request-pack/components/PopupInput.tsx | 34 |
-| Button | onClick | onOpen | jsx | features/shipping/src/pages/shipment-request-pack/components/PopupInput.tsx | 27 |
+| InputField | onChange | <arrow> onChange | jsx | features/shipping/src/pages/shipment-request-pack/components/PopupInput.tsx | 37 |
+| Button | onClick | onOpen | jsx | features/shipping/src/pages/shipment-request-pack/components/PopupInput.tsx | 30 |
 | g | formatItem | fmt | addHandler | features/shipping/src/pages/shipment-request-pack/components/ShipmentRequestPackDetailGrid.tsx | 105 |
 | g | updatedLayout | applyDashFormat | addHandler | features/shipping/src/pages/shipment-request-pack/components/ShipmentRequestPackDetailGrid.tsx | 129 |
 | g.hostElement | dblclick | handler | addEventListener | features/shipping/src/pages/shipment-request-pack/components/ShipmentRequestPackDetailGrid.tsx | 161 |
@@ -84,9 +84,9 @@
 | PopupInput | onChange | <arrow> setSearchParams | jsx | features/shipping/src/pages/shipment-request-pack/components/ShipmentRequestPackDetailSearch.tsx | 66 |
 | PopupInput | onOpen | <arrow> setOpenModel | jsx | features/shipping/src/pages/shipment-request-pack/components/ShipmentRequestPackDetailSearch.tsx | 67 |
 | InputField | onChange | <arrow> setSearchParams | jsx | features/shipping/src/pages/shipment-request-pack/components/ShipmentRequestPackDetailSearch.tsx | 83 |
-| PopupInput | onChange | <arrow> setSearchParams | jsx | features/shipping/src/pages/shipment-request-pack/components/ShipmentRequestPackDetailSearch.tsx | 96 |
-| PopupInput | onOpen | <arrow> setOpenRequestor | jsx | features/shipping/src/pages/shipment-request-pack/components/ShipmentRequestPackDetailSearch.tsx | 97 |
-| Button | onClick | onSearch | jsx | features/shipping/src/pages/shipment-request-pack/components/ShipmentRequestPackDetailSearch.tsx | 107 |
+| PopupInput | onChange | <arrow> setSearchParams | jsx | features/shipping/src/pages/shipment-request-pack/components/ShipmentRequestPackDetailSearch.tsx | 97 |
+| PopupInput | onOpen | <arrow> setOpenRequestor | jsx | features/shipping/src/pages/shipment-request-pack/components/ShipmentRequestPackDetailSearch.tsx | 98 |
+| Button | onClick | onSearch | jsx | features/shipping/src/pages/shipment-request-pack/components/ShipmentRequestPackDetailSearch.tsx | 108 |
 | SearchArea | onSearch | onSearch | jsx | features/shipping/src/pages/shipment-request-pack/components/ShipmentRequestPackForm.tsx | 95 |
 | CustomDropdown | onChange | <arrow>  | jsx | features/shipping/src/pages/shipment-request-pack/components/ShipmentRequestPackForm.tsx | 115 |
 | CustomDropdown | onChange | <arrow> handleTeamChange | jsx | features/shipping/src/pages/shipment-request-pack/components/ShipmentRequestPackForm.tsx | 131 |
@@ -108,26 +108,26 @@
 | g | updatedLayout | applyDynVisibility | addHandler | features/shipping/src/pages/shipment-request-pack/components/ShipmentRequestPackMainGrid.tsx | 553 |
 | g.hostElement | dblclick | dblclickHandler | addEventListener | features/shipping/src/pages/shipment-request-pack/components/ShipmentRequestPackMainGrid.tsx | 642 |
 | DataGrid | gotFocus | onFocus | jsx | features/shipping/src/pages/shipment-request-pack/components/ShipmentRequestPackMainGrid.tsx | 666 |
-| ShipmentRequestPackForm | onSearch | handleSearch | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 856 |
-| TabWrapper | onTabClick | <arrow> setActiveMainSheet | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 878 |
-| ShipmentRequestPackMainGrid | onDrillDetail | handleDrillDetail | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 893 |
-| ShipmentRequestPackMainGrid | onFocus | <arrow> setActiveGrid | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 894 |
-| ShipmentRequestPackMainGrid | onFocus | <arrow> setActiveGrid | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 915 |
-| ShipmentRequestPackMainGrid | onCellModelDblClick | handleCellModelDblClick | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 916 |
-| ShipmentRequestPackMainGrid | onBodCellDblClick | handleBodCellDblClick | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 917 |
-| ShipmentRequestPackDetailSearch | onSearch | handleDetailSearch | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 933 |
-| TabWrapper | onTabClick | <arrow> setActiveDetailSheet | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 936 |
-| ShipmentRequestPackDetailGrid | onModelCellDblClick | handleModelCellDblClick | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 950 |
-| ShipmentRequestPackDetailGrid | onBodCellChange | <arrow> refreshRowBod | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 951 |
-| ShipmentRequestPackDetailGrid | onFocus | <arrow> setActiveGrid | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 952 |
-| ShipmentRequestPackDetailGrid | onFocus | <arrow> setActiveGrid | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 963 |
-| MeasureSelectModal | onApply | <arrow> applyVisibleMeasures,setOpenMeasure | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 979 |
-| ExcelUploadModal | onSave | handleExcelUploadSave | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 993 |
-| ExcelUploadModal | onUploaded | <arrow> setActiveDetailSheet,refetchPack,refetchCell,refetchRequestDetail | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 994 |
-| ModelByDivisionPopup | onClose | <arrow> setModelCellRow | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 1007 |
-| ModelByDivisionPopup | onSelect | <arrow> gridRefRequest.current?.invalidate,refreshRowBod,setModelCellRow | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 1008 |
-| ModelByDivisionPopup | onClose | <arrow> setCellModelRow | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 1028 |
-| ModelByDivisionPopup | onSelect | <arrow> gridRefCell.current?.invalidate,setCellModelRow | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 1029 |
+| ShipmentRequestPackForm | onSearch | handleSearch | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 926 |
+| TabWrapper | onTabClick | <arrow> setActiveMainSheet | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 950 |
+| ShipmentRequestPackMainGrid | onDrillDetail | handleDrillDetail | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 966 |
+| ShipmentRequestPackMainGrid | onFocus | <arrow> setActiveGrid | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 967 |
+| ShipmentRequestPackMainGrid | onFocus | <arrow> setActiveGrid | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 988 |
+| ShipmentRequestPackMainGrid | onCellModelDblClick | handleCellModelDblClick | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 989 |
+| ShipmentRequestPackMainGrid | onBodCellDblClick | handleBodCellDblClick | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 990 |
+| ShipmentRequestPackDetailSearch | onSearch | handleDetailSearch | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 1006 |
+| TabWrapper | onTabClick | <arrow> setActiveDetailSheet | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 1009 |
+| ShipmentRequestPackDetailGrid | onModelCellDblClick | handleModelCellDblClick | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 1023 |
+| ShipmentRequestPackDetailGrid | onBodCellChange | <arrow> refreshRowBod | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 1024 |
+| ShipmentRequestPackDetailGrid | onFocus | <arrow> setActiveGrid | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 1025 |
+| ShipmentRequestPackDetailGrid | onFocus | <arrow> setActiveGrid | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 1036 |
+| MeasureSelectModal | onApply | <arrow> applyVisibleMeasures,setOpenMeasure | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 1052 |
+| ExcelUploadModal | onSave | handleExcelUploadSave | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 1068 |
+| ExcelUploadModal | onUploaded | <arrow> setActiveDetailSheet,refetchPack,refetchCell,refetchRequestDetail | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 1069 |
+| ModelByDivisionPopup | onClose | <arrow> setModelCellRow | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 1082 |
+| ModelByDivisionPopup | onSelect | <arrow> gridRefRequest.current?.invalidate,refreshRowBod,setModelCellRow | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 1083 |
+| ModelByDivisionPopup | onClose | <arrow> setCellModelRow | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 1103 |
+| ModelByDivisionPopup | onSelect | <arrow> gridRefCell.current?.invalidate,setCellModelRow | jsx | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 1104 |
 
 ## 5. 컴포넌트 사용 집계
 | component | count |
@@ -253,7 +253,10 @@
 - 화면ID: DMF0045(33), SSP0026(14), SCP0030(12), SSP0015(6), SSP0023(4), SSP0003(3), COM0013(2), SSP0024(1), SYS0001(1), SSP0201(1), DMF0008(1), SSP0202(1)
 - SP/PKG: PKG_SSP0026(8), P_SCP0030_GET_BOD_POPUP(2), DM0003_GET_BUCKET_TYPE_CODE(2), P_SSP0026_GET_SHIPMENT_REQUEST_PACK(2), P_SSP0026_SAVE_SHIP_REQ_PACK(2), PR_GET_EXCEL_UPLOAD_RESULT(1), P_SSP0026_GET_REQUEST_DETAIL_PACK(1), P_SSP0026_GET_BOD_ITEM(1), PKG_NSCM_UI_COMM(1), PR_GET_PROC_INFO_LIST(1), P_SCM_SITE_ID(1), P_SSP0026_SAVE_SHIP_REQ_(1), P_SSP0026_SAVE_SHIP_REQ_CELL(1), P_SSP0026_SAVE_SHIP_REQ_DETAIL_PACK(1), P_SSP0026_GET_SPREAD_TITLE(1), SSP0026_GET_SPREAD_TITLE(1)
 ## 9. 주석 처리된 코드 (현행 기능 아님)
-(없음)
+| kind | snippet | file | line |
+|---|---|---|---|
+| code | 중복 저장 차단(2026-11-26). 저장이 서버 호출(await)이라 응답 전에 Save 를 다시 누르면 같은 | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 715 |
+| code | · saveSeqRef : 겹쳐 들어온 호출 중 마지막 것만 POST 한다(검증 await 사이에 들어온 호출 대비). | features/shipping/src/pages/shipment-request-pack/ShipmentRequestPack.tsx | 719 |
 
 ## 10. __asis-mapping__.md 상태
 - (매핑 파일 없음)

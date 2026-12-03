@@ -1,0 +1,29 @@
+{
+  "id": "20261202131426_SELF",
+  "at": "2026-12-02T13:14:26+09:00",
+  "ms": 1796184866480,
+  "source": "self",
+  "status": "pending",
+  "sig": "dmfn 지난주 칸 w_ slastweek 잠금 예외 행 추가",
+  "title": "DMF0020 지난주 칸(W_ + sLastWeek) 잠금 예외 행 추가",
+  "evidence": "입력 key L2|sThisWeek != sLastWeek(EditButton:1151, InsertRow:2165). DMF0020_SalesFuturePrice.cs:405 dtWeek = GetWeekData(), :490~505 DM.DMF0020_GET_WEEKDATA(p_yyyymmdd = 오늘) 결과 Tables[0]. :1140~1156, :2154~2170 dtWeek BASIS_START_DATE 첫 행과 다른 첫 값으로 끝 칸 'W_' + sLastWeek 결정. 같은 두 문장의 L3 근사 칸 범위(최근 스캔 2026-12-01 14:29 lockfacts_scan.json DMF0020 EditButton·InsertRow 각 1건)도 같은 원인. T826 예정",
+  "targets": [
+    "tools/Harness/rules/lockfacts_scan_ignore.csv",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "변경 전: L2 sThisWeek != sLastWeek 2건과 L3 DMF0020 EditButton·InsertRow 근사 칸 범위 2건 미해석. 변경 후: 행 추가 → DMF0020,(?:EditButton|InsertRow):\\d+,\"^sThisWeek != sLastWeek$|^LOOP~ .*GetColumnIndex\\(\"\"W_\"\" \\+ sLastWeek\\)\",\"끝 칸 W_ = 주차 조회 DM.DMF0020_GET_WEEKDATA 결과 BASIS_START_DATE 에서 첫 행과 다른 첫 값(DMF0020_SalesFuturePrice.cs:405, 490~505, 1140~1156, 2154~2170) · 다른 표 조회라 평가 재료 없음\",<date 실행값>,VMO 원문 확인. 같은 행의 drpDateTime, dtMeasureCount 원자는 대상 아님(남음). T826 행과 ENGINE_MASTER 1줄",
+  "verify": "1) lockfacts_scan.py 결과 L2 sThisWeek 묶음 0건, L3 DMF0020 EditButton·InsertRow 근사 칸 범위 0건, 새 사유 ignored 4건, L5 0건 2) L2 drpDateTime.ValueN < …(EditButton:1151)·dtMeasureCount…(InsertRow:2110·2165) 건수 변동 없음 3) engine_selfcheck.py PASS",
+  "rollback": "추가한 1행과 문서 추가 행 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "S16",
+  "selfKey": "L2|sThisWeek != sLastWeek",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261202131425_SELF"
+}

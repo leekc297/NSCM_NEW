@@ -42,6 +42,13 @@ function mk(o) {
     const last = log.upd[log.upd.length - 1]; chk('재수행 설정 = 수행 없음(기본): 보완·확인·해결은 하고 다시 실행은 안 함', r.healed && log.sync === 1 && log.fe === 1 && log.rq.length === 0 && /다시 실행 안 함\(재수행 설정 = 수행 없음/.test(last.act.what), last.act.what); }
   { fs.writeFileSync(path.join(root, 'tools', 'Harness', 'harness.json'), JSON.stringify({ orch: {} })); const { deps, log } = mk({}); await heal.handle({ id: 'I8', rule: 'R13', screen: 'SSP0008', evidence: { fe: FE } }, deps);
     chk('설정 없음 = 재수행(기본값 · 17:2x 사용자 변경)', log.rq.length === 1); }
+  { // 2026-12-02 리스너 중복 0: init → dispose → init 을 2번 돌려도 사건 구독은 1개
+    heal.dispose(); const set = new Set(); const w = { on(fn) { set.add(fn); return () => set.delete(fn); } };
+    const p = () => ({ root, vibeDir: path.join(root, '.vibe') });
+    heal.init({ paths: p, watch: w }); heal.dispose(); const afterDispose = set.size;
+    heal.init({ paths: p, watch: w }); heal.dispose(); heal.init({ paths: p, watch: w }); const afterReinit = set.size;
+    heal.init({ paths: p, watch: w }); const afterDouble = set.size; heal.dispose();
+    chk('리스너 중복 0: dispose 뒤 0 · 다시 init 뒤 1 · 연속 init 1 · 끝 dispose 0', afterDispose === 0 && afterReinit === 1 && afterDouble === 1 && set.size === 0, JSON.stringify({ afterDispose, afterReinit, afterDouble, end: set.size })); }
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.error('ERROR', e); process.exit(2); });

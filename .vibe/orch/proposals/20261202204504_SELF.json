@@ -1,0 +1,117 @@
+{
+  "id": "20261202204504_SELF",
+  "at": "2026-12-02T20:45:04+09:00",
+  "ms": 1796211904033,
+  "source": "self",
+  "status": "applied",
+  "sig": "n 원문 무변경 확인",
+  "title": "18 원문 무변경 확인",
+  "evidence": "요청 '사용자 확인 전 행은 원문 그대로'",
+  "targets": [
+    "Doc/vm_multi_project/p3/source_untouched.json (신규)"
+  ],
+  "before_after": "없음 → 시작 전과 끝난 뒤 564개 원문 sha256. 다른 작업이 고친 파일은 따로 표시",
+  "verify": "이번 항목 원인 차이 0",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T22:33:12+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T22:33:24+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 실패 11, 시험 168/168개 파일 통과(PASS 4003, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 22:33:01), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261202_self2233"
+    },
+    {
+      "at": "2026-12-02T22:33:27+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02 22:36:13",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261202223612_SELF"
+    },
+    {
+      "at": "2026-12-02T22:38:44+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 실패 11, 시험 168/168개 파일 통과(PASS 4003, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T22:38:44+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 2026-12-02 22:35:25: source_untouched.json 없음, 같은 집계 files 564 same 564 diff 0 diffByThisBatch 0 → 반영 뒤 22:35:39 작성 files 564 same 564 diff 0 diffByThisBatch 0 diffUnknown 0, roundtripSame 564/564, manifestSame 61/61, gitChangedVsHead 21(묶음 시작 전 다른 작업 변경으로 표시). 22:35:46 교차 확인: 'rows 564 src 564 · 변경 1개 파일 · 대상 목록 밖 변경 1개: Doc/vm_multi_project/p3/source_untouched.json",
+      "log": ".vibe\\logs\\2026-12-02T22-33-28_20261202204504SELF_claude_orch.log",
+      "sec": 159,
+      "costUsd": 1.1679229,
+      "files": [
+        "Doc/vm_multi_project/p3/source_untouched.json"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xx",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796218390569,
+  "autoFp": "18b20485be",
+  "applyStartMs": 1796218407396,
+  "verifyJudge": {
+    "at": "2026-12-02T22:36:13+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 실패 11, 시험 168/168개 파일 통과(PASS 4003, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self2233",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796218724584,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -I -u %TEMP%/su18/su_build.py C:/Projects/NSCM (쓰기 없음, 22:35:25) → files 564, mtimeAfterStart 0, diff 0, diffByThisBatch 0, diffByOther 0, thisBatchChangedInSource []. 반영 뒤 --out 작성(22:35:39) 같은 값. 교차 확인(22:35:46) hashlib 재계산 → rows 564, rows에없음 0, sha불일치 0, 이번묶음원인 0"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p3/source_untouched.json"
+    ],
+    "verify_result": "반영 전 2026-12-02 22:35:25: source_untouched.json 없음, 같은 집계 files 564 same 564 diff 0 diffByThisBatch 0 → 반영 뒤 22:35:39 작성 files 564 same 564 diff 0 diffByThisBatch 0 diffUnknown 0, roundtripSame 564/564, manifestSame 61/61, gitChangedVsHead 21(묶음 시작 전 다른 작업 변경으로 표시). 22:35:46 교차 확인: 'rows 564 src 564 rows에없음 0 sha불일치 0 다른작업표시 21 이번묶음원인 0 thisBatchInSource 0'",
+    "note": "시작 전 해시 기록 파일 없음(플랜 5줄의 3번 항목 직전 기록 미실시). 시작 전 값 = 파일 수정 시각 < 묶음 시작 20:36:57 인 파일의 현재 sha256(564/564 해당). 교차 근거 = roundtrip.json 22:30:38 원문 sha 564/564 일치, manifest.json 21:39:40 61/61 일치. 이번 묶음 changed_files 72개와 원문 겹침 0, 묶음 시작 뒤 묶음 밖 개선안 changed_files 와 원문 겹침 0. HEAD 6a9a2775f(11:08) 대비 다른 21개는 묶음 시작 전 다른 작업 변경으로 gitChangedVsHeadFiles 와 행별 git_changed_vs_head 에 따로 표시. 스크립트는 임시 폴더(%TEMP%/su18/su_build.py), 저장소 다른 파일 수정 없음. gate6_assets.json 미열람.",
+    "followups": [
+      {
+        "title": "BATCH JOB 플랜에 적은 시작 전 해시 기록이 실행되지 않음",
+        "evidence": ".vibe/orch/batches/B20261202_110738xx.md 5줄 '18 의 시작 전 해시는 순서 첫 항목(3) 시작 직전에 564개 원문 sha256 으로 기록함' / Doc/vm_multi_project 아래 시작 전 해시 파일 0개(22:33 Grep sha256)",
+        "targets": [
+          "tools/VibeManager/orch-batch.js"
+        ],
+        "before_after": "플랜 문장에만 있는 시작 전 기록 → 묶음 run 단계 진입 때 플랜의 '시작 전 해시' 대상 sha256 을 .vibe/orch/batches/<id>_start_sha.json 에 기록",
+        "verify": "새 묶음 run 진입 뒤 _start_sha.json 존재, 행 수 = 대상 파일 수",
+        "rollback": "orch-batch.js 해당 줄 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202204504_SELF"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "20261202163134_SELF",
+  "at": "2026-12-02T16:31:34+09:00",
+  "ms": 1796196694313,
+  "source": "self",
+  "status": "pending",
+  "sig": "저장소 밖 분석 스크립트 정리",
+  "title": "저장소 밖 분석 스크립트 정리",
+  "evidence": "C:/Users/LG/p1_scratch(classify.py, touched.py, extra.py, verify.py), C:/Users/LG/p1_gs_end.txt 남음. rm 승인 필요로 차단",
+  "targets": [
+    "C:/Users/LG/p1_scratch",
+    "C:/Users/LG/p1_gs_end.txt"
+  ],
+  "before_after": "파일 5개 남음 → 삭제",
+  "verify": "ls 결과 없음",
+  "rollback": "없음(임시 파일)",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T16:56:11+09:00",
+      "by": "사용자",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T16:56:11+09:00",
+      "by": "VMO",
+      "what": "승인 접수. 에이전트가 다른 조치 중이라 끝나면 자동 반영(다시 승인 필요 없음)"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202133654_SELF_2",
+  "kind": "fix",
+  "approvedWait": {
+    "by": "사용자",
+    "ms": 1796198171074,
+    "why": "대상 파일 없음: C:/Users/LG/p1_scratch, C:/Users/LG/p1_gs_end.txt",
+    "nextMs": 1796198962451,
+    "tries": 2
+  },
+  "needsApproval": "저장소 밖 경로 C:/Users/LG/p1_scratch"
+}

@@ -24,7 +24,10 @@
 """
 import csv, datetime, getpass, json, os, socket, sys, time
 
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+HERE = os.path.dirname(os.path.abspath(__file__))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
 
 
@@ -227,15 +230,67 @@ def watcher_alive():
         return pid  # 둘 다 못 읽음 — 새로 띄우지 않는다
 
 
+# 2026-12-02 VM 메모리 플랜 M2-3: 2026-11-25 00:57 에 감시 4개가 같은 시각에 떠 12-02 15:00 까지 겹쳐 돌았다(같은 경고가 로그에 2번 이상).
+#   원인 = '살아 있나 확인' 과 '띄우기' 사이에 잠금이 없음. 잠금 파일을 원자 생성(O_EXCL)한 쪽만 확인·기동한다. 120초 넘은 잠금은 죽은 잠금으로 보고 지운다
+LOCKF = os.path.join(ROOT, 'Doc', 'verify', '_db_watch.start.lock')
+
+
+def _take_lock(wait=60):
+    import time
+    end = time.time() + wait
+    while True:
+        try:
+            fd = os.open(LOCKF, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            os.write(fd, str(os.getpid()).encode()); os.close(fd); return True
+        except FileExistsError:
+            try:
+                if time.time() - os.path.getmtime(LOCKF) > 120:
+                    os.remove(LOCKF); continue
+            except OSError:
+                continue
+            if time.time() > end:
+                return False
+            time.sleep(0.5)
+        except OSError:
+            return False
+
+
+def _drop_lock():
+    try:
+        if open(LOCKF, encoding='utf-8').read().strip() == str(os.getpid()):
+            os.remove(LOCKF)
+    except Exception:
+        pass
+
+
 def ensure_watch():
     """감시가 없으면 독립 프로세스로 띄운다(부모가 끝나도 계속 돈다). 검증 체인 시작 때 호출 — VM 만으로 실행해도 감시가 붙도록"""
+    if not _take_lock():
+        print('[DB 감시] 다른 기동이 진행 중(잠금 60초 대기 초과) — 새로 띄우지 않음'); return 0
+    try:
+        return _ensure_locked()
+    finally:
+        _drop_lock()
+
+
+def _ensure_locked():
+    import time
     pid = watcher_alive()
     if pid:
         print(f'[DB 감시] 실행 중(pid {pid})'); return 0
     import subprocess
     flags = getattr(subprocess, 'DETACHED_PROCESS', 0) | getattr(subprocess, 'CREATE_NEW_PROCESS_GROUP', 0) | getattr(subprocess, 'CREATE_NO_WINDOW', 0)
-    p = subprocess.Popen([sys.executable, os.path.abspath(__file__), '--watch'], cwd=ROOT, creationflags=flags, close_fds=True,
+    p = subprocess.Popen([sys.executable, os.path.abspath(__file__), '--watch'], cwd=ROOT, creationflags=flags, close_fds=True, env=dict(os.environ, DBW_LOCK_OWNER=str(os.getpid())),
                          stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    for _ in range(40):  # 새 감시가 pid 파일을 쓸 때까지(최대 20초) 잠금을 쥐고 있어야 뒤 기동이 이 감시를 본다
+        try:
+            if open(PIDF, encoding='utf-8').read().strip() == str(p.pid):
+                break
+        except Exception:
+            pass
+        if p.poll() is not None:
+            break
+        time.sleep(0.5)
     print(f'[DB 감시] 시작(pid {p.pid}) — 5분 이상 경고 · 30분 이상 종료 · 기록 Doc/verify/_db_watch.log'); return 0
 
 
@@ -311,11 +366,19 @@ def watch(a):
                 print(line, file=f)
         except Exception:
             pass
-    try:
-        with open(PIDF, 'w', encoding='utf-8') as f:
-            f.write(str(os.getpid()))
-    except Exception:
-        pass
+    if not once:  # 직접 --watch 로 띄운 경우도 1개만(잠금 안에서 확인하고 pid 파일을 씀)
+        got = False if os.environ.get('DBW_LOCK_OWNER') == str(os.getppid()) else _take_lock(30)  # ensure_watch 가 잠금을 쥐고 띄운 자식은 다시 잡지 않음
+        try:
+            other = watcher_alive()
+            if other and other != os.getpid():
+                print(f'[DB 감시] 이미 실행 중(pid {other}) — 이 감시는 끝냄', flush=True); return 0
+            with open(PIDF, 'w', encoding='utf-8') as f:
+                f.write(str(os.getpid()))
+        except Exception:
+            pass
+        finally:
+            if got:
+                _drop_lock()
     say(f"[DB 감시 시작] {datetime.datetime.now():%Y-%m-%d %H:%M:%S} 대상 = 이 PC {host} 의 OS 사용자 {ME} 가 실행한 세션만 · 경고 {warn_sec}초 · 종료 {kill_sec}초 · 간격 {interval}초")
     while True:
         try:

@@ -101,10 +101,23 @@ PATS = {
 def count(text, pats):
     return {k: len(p.findall(text)) for k, p in pats.items()}
 
+# 2026-12-03 VMO 20261203032755_SELF: --config 기본값 = vibe_ctx.tools_root()/AsisFacts(NSCM = 종전 값). import 실패 = 종전 계산
+def _tools_root():
+    here = os.path.dirname(os.path.abspath(__file__))
+    tools = os.path.dirname(os.path.dirname(here))
+    try:
+        hd = os.path.join(tools, 'Harness')
+        if hd not in sys.path:
+            sys.path.append(hd)
+        import vibe_ctx as _vc
+        return _vc.tools_root()
+    except Exception:
+        return tools
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--root', required=True); ap.add_argument('--out', required=True)
-    ap.add_argument('--config', default=os.path.join(os.path.dirname(__file__), '..', 'asisfacts.json'))
+    ap.add_argument('--config', default=os.path.join(_tools_root(), 'AsisFacts', 'asisfacts.json'))
     a = ap.parse_args()
     cfg = json.load(open(a.config, encoding='utf-8-sig'))
     symbols = set(cfg.get('preprocessorSymbols', ['TRACE']))

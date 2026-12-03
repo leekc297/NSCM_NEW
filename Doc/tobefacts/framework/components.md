@@ -1,4 +1,4 @@
-# components (71)
+# components (72)
 
 사용 수 내림차순. **신규 화면은 여기 있는 것만 쓴다** — 없으면 사전(map_control.csv) 보완 제안이 먼저(룰 23).
 
@@ -54,12 +54,12 @@ props/params:
 
 | 이름 | import | 사용 | As-is 대응 | 설명 |
 |---|---|---|---|---|
-| **MaterialByDivisionModal** | `features/master/src/components` | 73 |  |  |
-| **PeriodField** | `features/master/src/components` | 70 | UsrDateRangePicker / UsrDateRangePicker3 / UsrDateRangePickerWtWeek / UsrMonthRangePicker / UsrDateRangePickerWtWeek2 / field:^(drp\|d\|mrp)Period\d*$\|^dCalendar$\|^drpDate$ |  |
-| **ProjectByDivisionModal** | `features/master/src/components` | 37 | button:^btnProject$ |  |
-| **MeasureSelectModal** | `features/master/src/components` | 31 | button:^btnMeasure$ |  |
+| **MaterialByDivisionModal** | `features/master/src/components` | 75 |  |  |
+| **PeriodField** | `features/master/src/components` | 71 | UsrDateRangePicker / UsrDateRangePicker3 / UsrDateRangePickerWtWeek / UsrMonthRangePicker / UsrDateRangePickerWtWeek2 / field:^(drp\|d\|mrp)Period\d*$\|^dCalendar$\|^drpDate$ |  |
+| **ProjectByDivisionModal** | `features/master/src/components` | 38 | button:^btnProject$ |  |
+| **MeasureSelectModal** | `features/master/src/components` | 32 | button:^btnMeasure$ |  |
 | **ItemByDivisionModal** | `features/master/src/components` | 28 | button:^btn(Item\|Model\|Material)(Id)?$ |  |
-| **ProjectField** | `features/master/src/components` | 17 | field:^(txt\|usr)Project(Code)?$ |  |
+| **ProjectField** | `features/master/src/components` | 18 | field:^(txt\|usr)Project(Code)?$ |  |
 | **ItemField** | `features/master/src/components` | 14 | field:^(txt\|usr)(Item\|ItemId\|Model\|ModelId\|Nickname\|Material\|MaterialId)$ / field:^(txt\|usr)NickName$ |  |
 | **OwnerField** | `features/master/src/components` | 13 | field:^(txt\|cbo\|usr)Owner$ |  |
 | **ModelByDivisionPopup** | `features/master/src/components` | 8 |  |  |
@@ -161,10 +161,10 @@ props/params:
 - `showSmallClass?: boolean — Small Class(sClsLblNm) 컬럼을 Measure Name 앞에 노출할지 여부. 미지정(false) 이면 숨김. SCP0100 전용 — AS-IS SCM0002_TitleSetForm_Popup 가 SMALL_CLASS_LABEL_NAME 을 세로 병합해 앞에 보여준 동작 `
 - `showLargeClass?: boolean — Large Class(lClsLblNm) 컬럼을 Small Class 앞에 노출할지 여부. 미지정(false) 이면 숨김. AS-IS SCM0002_TitleSetForm_Popup 가 LARGE_CLASS_LABEL_NAME 을 세로 병합해 앞에 보여준 동작 재현. (SCP0100 은`
 
-### ItemByDivisionModal  <sub>features/master/src/components/itemByDivisionModal/ItemByDivisionModal.tsx:135</sub>
+### ItemByDivisionModal  <sub>features/master/src/components/itemByDivisionModal/ItemByDivisionModal.tsx:137</sub>
 
 ```ts
-({ open, modalClose, setSelectedValue, preSearchParams, callFromCell: _callFromCell, headerTitle, multiCheckbox, visibleConditions, visibleColumns, dialogSize, smallDivision, }: ItemByDivisionModalProps): any
+({ open, modalClose, setSelectedValue, preSearchParams, callFromCell: _callFromCell, headerTitle, modelLabel, multiCheckbox, visibleConditions, visibleColumns, dialogSize, smallDivision, }: ItemByDivisionModalProps): any
 ```
 
 props/params:
@@ -175,6 +175,7 @@ props/params:
 - `preSearchParams: ProcRequest<"COM0008", "itemByDivision">`
 - `callFromCell: boolean`
 - `headerTitle?: string`
+- `modelLabel?: string`
 - `multiCheckbox?: boolean`
 - `visibleConditions?: ItemModalCondition[] — ⭐ 노출할 검색조건(옵션). 미지정이면 DEFAULT_ITEM_MODAL_CONDITIONS = 기존 동작 그대로(회귀 0). 여기 없는 조건은 화면에서 빠질 뿐 **조회 조건에서 빠지는 게 아니다** — Div/Team/EndCustomer/ SalesSite/Project 는 전부 `
 - `visibleColumns?: ItemModalColumn[] — ⭐ 결과 그리드에 남길 컬럼(colNm)과 그 순서(옵션). 미지정이면 admin 컬럼 메타 전체(기존 동작). 컬럼 메타는 division 단위(COM0008 fetchStaticColumns)라 호출 화면별로 나눌 수단이 없다. 같은 division 을 쓰는 다른 호출처에 영향을 주`
@@ -658,18 +659,19 @@ props/params:
 
 | 이름 | import | 사용 | As-is 대응 | 설명 |
 |---|---|---|---|---|
-| **DataGrid** | `@shared/components` | 291 | FpSpread |  |
-| **CustomDropdown** | `@shared/components` | 186 | UsrCombo / UsrComboBox / ComboBox / UsrCheckedList / UsrCheckedList2 / CheckedListBoxControl |  |
-| **SearchArea** | `@shared/components` | 180 | UsrConditionPanel / button:^btn(Search\|Find\|Inquiry\|Retrieve)$ / button:^(FindButton\|btnQuery)$ |  |
-| **MainTitle** | `@shared/components` | 143 |  |  |
-| **SubTitle** | `@shared/components` | 143 | button:^btnExcel(Down\|Download\|Export)?$ |  |
+| **DataGrid** | `@shared/components` | 292 | FpSpread |  |
+| **CustomDropdown** | `@shared/components` | 187 | UsrCombo / UsrComboBox / ComboBox / UsrCheckedList / UsrCheckedList2 / CheckedListBoxControl |  |
+| **SearchArea** | `@shared/components` | 181 | UsrConditionPanel / button:^btn(Search\|Find\|Inquiry\|Retrieve)$ / button:^(FindButton\|btnQuery)$ |  |
+| **InputField** | `@shared/lib` | 159 | UsrMultiLineEditor / UsrTextBox / TextBox / TextEdit |  |
+| **MainTitle** | `@shared/components` | 144 |  |  |
+| **SubTitle** | `@shared/components` | 144 | button:^btnExcel(Down\|Download\|Export)?$ |  |
 | **CustomDialog** | `@shared/components` | 107 |  |  |
-| **ResultArea** | `@shared/components` | 65 |  |  |
-| **ColumnLayoutModal** | `@shared/components` | 33 | button:^btnColumn$ |  |
-| **TabItem** | `@shared/components` | 31 | TabPage |  |
-| **TabWrapper** | `@shared/components` | 31 | TabControl |  |
+| **ResultArea** | `@shared/components` | 66 |  |  |
+| **ColumnLayoutModal** | `@shared/components` | 34 | button:^btnColumn$ |  |
+| **TabItem** | `@shared/components` | 32 | TabPage |  |
+| **TabWrapper** | `@shared/components` | 32 | TabControl |  |
 | **PeriodRangePicker** | `@shared/components` | 22 |  |  |
-| **SsoUserModal** | `@shared/components` | 16 |  |  |
+| **SsoUserModal** | `@shared/components` | 15 |  |  |
 | **DETAIL_CONDITIONS_SX** | `@shared/components` | 2 |  | 하단 DetailBar 전용. 상단(CSS Grid)과 달리 레거시 flex-wrap Grid 를 그대로 둔다 — 하단바는 // 리사이즈 Panel(width 1460 + overflow:hidden) 안이라 넘쳐도 가로 스크롤이 닿지 않아, 넘치면  |
 | **MessageModal** | `@shared/components` | 2 |  |  |
 | **CascadeDropdown** | `@shared/components` | 1 |  | 종속 콤보(공유 캐스케이더) — 1~N단계 필드를 항상 나란히 보여주되, 어느 필드를 누르든 같은 액션(하나의 컬럼 팝업)이 열린다. 팝업에서 경로를 골라 내려가면 각 단계 필드가 함께 채워지고, 상위를 다시 고르면 하위는 초기화된다. 값은 name  |
@@ -690,7 +692,7 @@ props/params:
 | **SEARCH_AREA_MIN_WIDTH** | `@shared/components` | 0 |  | 조회조건 필드(4개/행, 각 25%)가 이 폭 아래에서 더 줄지 않도록 유지하는 페이지 최소너비. // ViewContainer(apps/web/src/mdi)가 페이지 전체(MainTitle+SearchArea+SubTitle+Result)를 //  |
 | **ToastMessage** | `@shared/components` | 0 |  |  |
 
-### DataGrid  <sub>packages/shared/src/components/organisms/data-grid/DataGrid.tsx:2394</sub>
+### DataGrid  <sub>packages/shared/src/components/organisms/data-grid/DataGrid.tsx:2399</sub>
 
 ```ts
 <T extends WijmoRowItem = WijmoRowItem>({ gridFilterRef, gridRef, editTrackerRef, enableUndo, reapplyEditOnUndo, itemsSource, staticColumns, dynamicColumns, useSummaryTooltip, useCellTooptip, useCheckbox, useResultColumns, useAggregationRow, aggregationRowPlacement, emptyCellAsZero, negativeCellAsZero, numberRules, excludeFromDirtyCheck, hideStatusColumn, saveAuth, isReadOnly, useContextMenu, contextMenuItems, excelFileName, layoutKey, comboParams, sheetName, allowMerging, selectionMode, initial
@@ -753,6 +755,12 @@ props/params:
 
 ```ts
 ({ searchButtonLabel, isHidden, sx, myOptions, onSearch, searchDirtyKey, onResetCondition, onSaveOption, onSelectedMyOption, conditions, extraConditions, isCustomExtraCondition, extraButtons, aboveSearch, }: any): any
+```
+
+### InputField  <sub>packages/shared/src/lib/InputFieldHangulGuard.tsx:33</sub>
+
+```ts
+({ allowHangul, ...rest }: any): any
 ```
 
 ### CustomDialog  <sub>packages/shared/src/components/molecules/dialog/CustomDialog.tsx:352</sub>

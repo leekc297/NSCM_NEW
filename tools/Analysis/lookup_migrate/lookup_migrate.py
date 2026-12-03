@@ -12,7 +12,18 @@
     키 SEGMENT1~5 '' → '-' · ATTRIBUTE1~15 '' → ' ' · DESCRIPTION 등 '' → NULL
     VALID_YN 대문자, 상세 NULL/'' → '/' · 일시 초 단위 · 작은따옴표 두 번 · & ? : CR LF TAB → CHR()"""
 import sys, os, io, re, json, datetime, collections
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+# 2026-12-03 VMO 20261202234731_SELF_2: 프로젝트 루트 = vibe_ctx.project_root(), 도구 폴더 = vibe_ctx.tools_root()(NSCM = 종전 값). import 실패 = 종전 계산
+import os as _vc_os, sys as _vc_sys
+_HARNESS_DIR = _vc_os.path.join(_vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.abspath(__file__)))), 'Harness')
+try:
+    if _HARNESS_DIR not in _vc_sys.path:
+        _vc_sys.path.append(_HARNESS_DIR)
+    import vibe_ctx as _vc
+    ROOT = _vc.project_root()
+    TOOLS = _vc.tools_root()
+except Exception:
+    ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+    TOOLS = _vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.abspath(__file__))))
 CHAIN_ID = 'lookupmig'
 GROUPS = ['COMMON', 'DM', 'SCP', 'SSP']
 ATTR = ['ATTRIBUTE%d' % i for i in range(1, 16)]
@@ -31,7 +42,7 @@ class InputError(Exception):
 
 # ---------------------------------------------------------------- 입력
 def item_def():
-    q = json.load(io.open(os.path.join(ROOT, 'tools', 'VibeManager', 'quick.json'), encoding='utf-8-sig'))
+    q = json.load(io.open(os.path.join(TOOLS, 'VibeManager', 'quick.json'), encoding='utf-8-sig'))
     for g in q.get('groups', []):
         for it in g.get('items', []):
             if it.get('chainId') == CHAIN_ID:
@@ -334,7 +345,7 @@ def verify(unit):
         print('[SKIP] 입력 로컬 검증 = N. 검증하지 않음(미검증)')
         return 0
     S = meta['statements']
-    sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
+    sys.path.insert(0, os.path.join(TOOLS, 'DbConn'))
     import dbconn
     log = []
     def P(*a):

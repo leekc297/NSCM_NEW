@@ -1,0 +1,124 @@
+{
+  "id": "20261202133646_SELF_2",
+  "at": "2026-12-02T13:36:46+09:00",
+  "ms": 1796186206878,
+  "source": "self",
+  "status": "applied",
+  "sig": "해석기 시험 t_vibe_ctx.js 신규 순서 종전 계산과 같은 값 호출 소요",
+  "title": "해석기 시험 t_vibe_ctx.js 신규(순서, 종전 계산과 같은 값, 호출 소요)",
+  "evidence": "vm-orchestra.md 119줄(동작을 바꿨으면 test/t_*.js 에 시험 추가). 11-20 paths() existsSync 소요 사건(extension.js:67~68)",
+  "targets": [
+    "tools/VibeManager/test/t_vibe_ctx.js (신규)"
+  ],
+  "before_after": "없음 → 시험 사례: NSCM 저장소 + project.json legacy-in-repo = 종전 33키와 같음, project.json 없음 = 종전 계산, VIBE_PROJECT 환경변수가 가리키는 임시 폴더 우선, 하위 폴더에서 위로 올라가 project.json 찾기, projectRoot 설정이 있으면 설정 우선, project.json 구문 오류 = 종전 계산 + 경고. resolve 1,000회 소요를 종전 계산 1,000회와 함께 출력",
+  "verify": "node tools/VibeManager/test/t_vibe_ctx.js 전 사례 PASS. 소요 두 값 기록(REPORT.md)",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T14:27:35+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T14:27:55+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 58개 파일 통과, 시험 154/154개 파일 통과(PASS 3573, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 14:25:27), 정의 정합 통과 · 백업 태그 20261202_self1427"
+    },
+    {
+      "at": "2026-12-02T14:27:58+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T14:33:59+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 58개 파일 통과, 시험 155/155개 파일 통과(PASS 3598, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T14:33:59+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전: node tools/VibeManager/test/t_vibe_ctx.js = Cannot find module (종료 1). 반영 뒤 2026-12-02 14:30: 'ALL PASS  25', C1 33키 차이 0, C2·C5·C6 종전 계산 차이 0, C6 경고 1줄, TIME resolve 350.6ms vs 종전 166.9ms(2회차 236.3ms vs 115.2ms) · 변경 20개 파일 · 대상 목록 밖 변경 19개: Doc/verify/_llm_usage.csv, Doc/verify/SSP0046/_timing_live.json, Doc/verify/SSP0046/auto_expect/_all/scenario_expect.csv, Doc/verify/SSP0046/auto_expect/_all/sum_toggle_expect.csv, Doc/verify/SSP0046/auto_expect/_gen_report.json, Doc/verify/SSP0046/auto_expect/scenario_expect.csv",
+      "log": ".vibe\\logs\\2026-12-02T14-28-00_20261202133646SELF2_claude_orch.log",
+      "sec": 200,
+      "costUsd": 1.368395,
+      "files": [
+        "Doc/verify/_llm_usage.csv",
+        "Doc/verify/SSP0046/_timing_live.json",
+        "Doc/verify/SSP0046/auto_expect/_all/scenario_expect.csv",
+        "Doc/verify/SSP0046/auto_expect/_all/sum_toggle_expect.csv",
+        "Doc/verify/SSP0046/auto_expect/_gen_report.json",
+        "Doc/verify/SSP0046/auto_expect/scenario_expect.csv",
+        "Doc/verify/SSP0046/auto_expect/sum_toggle_expect.csv",
+        "Doc/verify/SSP0046/cond_plan.json",
+        "Doc/verify/SSP0046/cond_plan.md",
+        "Doc/verify/SSP0046/e2e/load_samples.csv",
+        "Doc/verify/SSP0046/llm_cache.json",
+        "Doc/verify/SSP0046/llm_facts.csv",
+        "Doc/verify/SSP0046/llm_facts.json",
+        "Doc/verify/SSP0046/llm_usage.csv",
+        "Doc/verify/SSP0046/scenario_env.json",
+        "Doc/verify/SSP0046/verify_ledger.csv",
+        "Doc/vm_multi_project/p1/REPORT.md",
+        "Doc/vm_multi_project/p1/constants_scope.csv",
+        "Doc/vm_multi_project/p1/gate6_assets.json",
+        "tools/VibeManager/test/t_vibe_ctx.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738",
+  "kind": "detector",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796189250113,
+  "autoFp": "8fb6d8041c",
+  "applyStartMs": 1796189278162,
+  "verifyJudge": {
+    "at": "2026-12-02T14:31:29+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 58개 파일 통과, 시험 155/155개 파일 통과(PASS 3598, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self1427",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796189639967,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_vibe_ctx.js: 반영 전 MODULE_NOT_FOUND(종료 1) → 반영 뒤 'ALL PASS  25'(FAIL 0), 2회 실행(05:30:10Z, 05:30:39Z UTC). node --check 통과"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "TIME 줄 = 1회차 resolve 1000회 350.6ms / 종전 계산 166.9ms(배율 2.10), 2회차 236.3ms / 115.2ms(배율 2.05). Doc/vm_multi_project/p1/REPORT.md 에 두 값 기록(파일 신규 작성)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/test/t_vibe_ctx.js",
+      "Doc/vm_multi_project/p1/REPORT.md"
+    ],
+    "verify_result": "반영 전: node tools/VibeManager/test/t_vibe_ctx.js = Cannot find module (종료 1). 반영 뒤 2026-12-02 14:30: 'ALL PASS  25', C1 33키 차이 0, C2·C5·C6 종전 계산 차이 0, C6 경고 1줄, TIME resolve 350.6ms vs 종전 166.9ms(2회차 236.3ms vs 115.2ms)",
+    "note": "사례 C1~C6 + C7(VM 프로젝트 목록 순서) + T1 소요. 설정 = package.json 기본값, Claude CLI 고정 값, 실제 ~/.vibe-manager·VIBE_PROJECT 읽지 않음. REPORT.md 는 없어서 이 시험 절만 넣어 새로 만듦(마무리 항목 16이 이어 씀). 소요 배율 원인은 미측정. 시험 뒤 임시 폴더 삭제 여부는 검색 시간 초과로 미확인(코드상 finally 에서 rmSync). run_all.js 전체는 지시대로 실행 안 함(VMO 게이트 몫). followups 없음."
+  },
+  "snap": "prop_20261202133646_SELF_2"
+}

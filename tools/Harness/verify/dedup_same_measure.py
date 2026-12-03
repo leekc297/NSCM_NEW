@@ -96,7 +96,9 @@ if __name__ == '__main__':
     if '--selftest' in sys.argv:
         sys.exit(selftest())
     if len(sys.argv) > 1:
-        root = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+        try:
+            sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; root = _vc_root()
+        except Exception: root = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
         csv.field_size_limit(10 ** 9)
         m = sys.argv[1].upper()
         rows = list(csv.DictReader(open(os.path.join(root, 'Doc', 'verify', m, 'verify_ledger.csv'), encoding='utf-8-sig')))

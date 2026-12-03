@@ -8,18 +8,18 @@
 | file | role | lines |
 |---|---|---|
 | features/supply/src/pages/integration-psi/components/IntegrationPsiForm.tsx | component | 337 |
-| features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | component | 692 |
+| features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | component | 706 |
 | features/supply/src/pages/integration-psi/index.ts | index | 2 |
 | features/supply/src/pages/integration-psi/integration-psi.constants.ts | constants | 236 |
 | features/supply/src/pages/integration-psi/integration-psi.types.ts | types | 34 |
 | features/supply/src/pages/integration-psi/IntegrationPsi.module.scss | style | 12 |
-| features/supply/src/pages/integration-psi/IntegrationPsi.tsx | page | 619 |
+| features/supply/src/pages/integration-psi/IntegrationPsi.tsx | page | 622 |
 | features/supply/src/pages/integration-psi/useIntegrationPsiStore.ts | store | 268 |
 | features/supply/src/pages/integration-psi/utils/integrationPsiApi.ts | api | 72 |
 | features/supply/src/pages/integration-psi/utils/integrationPsiColumns.test.ts | test | 65 |
 | features/supply/src/pages/integration-psi/utils/integrationPsiColumns.ts | util | 108 |
-| features/supply/src/pages/integration-psi/utils/integrationPsiEditLock.test.ts | test | 209 |
-| features/supply/src/pages/integration-psi/utils/integrationPsiEditLock.ts | util | 200 |
+| features/supply/src/pages/integration-psi/utils/integrationPsiEditLock.test.ts | test | 218 |
+| features/supply/src/pages/integration-psi/utils/integrationPsiEditLock.ts | util | 206 |
 | features/supply/src/pages/integration-psi/utils/integrationPsiSave.test.ts | test | 383 |
 | features/supply/src/pages/integration-psi/utils/integrationPsiSave.ts | util | 300 |
 | features/supply/src/pages/integration-psi/__asis-mapping__.md | mapping | 384 |
@@ -27,8 +27,8 @@
 ## 2. 엔드포인트 (URL 단위, 살아있는 코드만)
 | url | kind | calls | resolved | where |
 |---|---|---|---|---|
-| (useTabComboQueries) | hook | 3 | Y | IntegrationPsiForm.tsx:81 IntegrationPsiGrid.tsx:145 IntegrationPsi.tsx:290 |
-| (useTabLookupQueries) | hook | 3 | Y | IntegrationPsiForm.tsx:91 IntegrationPsiGrid.tsx:148 IntegrationPsi.tsx:236 |
+| (useTabComboQueries) | hook | 3 | Y | IntegrationPsiForm.tsx:81 IntegrationPsiGrid.tsx:145 IntegrationPsi.tsx:293 |
+| (useTabLookupQueries) | hook | 3 | Y | IntegrationPsiForm.tsx:91 IntegrationPsiGrid.tsx:148 IntegrationPsi.tsx:239 |
 | SCP0111/main//call-proc | hook | 1 | Y | IntegrationPsi.tsx:173 |
 | SCP0111/essPackLine//call-proc | hook | 1 | Y | IntegrationPsi.tsx:190 |
 | /admin/menu/SCP0111/column | http | 1 | Y | useIntegrationPsiStore.ts:200 |
@@ -49,19 +49,19 @@
 | SearchArea | onSearch | onSearch | jsx | features/supply/src/pages/integration-psi/components/IntegrationPsiForm.tsx | 244 |
 | InputField | onChange | <arrow> set | jsx | features/supply/src/pages/integration-psi/components/IntegrationPsiForm.tsx | 284 |
 | Checkbox | onChange | <arrow> set | jsx | features/supply/src/pages/integration-psi/components/IntegrationPsiForm.tsx | 327 |
-| g | updatedLayout | apply | addHandler | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 332 |
-| g | beginningEdit | beginningEditHandler | addHandler | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 409 |
-| g | pastingCell | pastingCellHandler | addHandler | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 421 |
-| g | cellEditEnded | cellEditEndedHandler | addHandler | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 530 |
-| g | pastedCell | cellEditEndedHandler | addHandler | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 531 |
-| g | formatItem | formatHandler | addHandler | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 599 |
-| g.hostElement | dblclick | dblclickHandler | addEventListener | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 617 |
-| g.hostElement | keydown | blockNonIntegerKey | addEventListener | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 630 |
-| DataGrid | gotFocus | onFocus | jsx | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 665 |
-| IntegrationPsiForm | onSearch | handleSearch | jsx | features/supply/src/pages/integration-psi/IntegrationPsi.tsx | 524 |
-| IntegrationPsiForm | onItemSearch | <arrow> setOpenItemModal | jsx | features/supply/src/pages/integration-psi/IntegrationPsi.tsx | 525 |
-| IntegrationPsiGrid | onDerivMismatch | <arrow> t,setAlert | jsx | features/supply/src/pages/integration-psi/IntegrationPsi.tsx | 578 |
-| IntegrationPsiGrid | onFocus | NOOP | jsx | features/supply/src/pages/integration-psi/IntegrationPsi.tsx | 593 |
+| g | updatedLayout | apply | addHandler | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 336 |
+| g | beginningEdit | beginningEditHandler | addHandler | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 416 |
+| g | pastingCell | pastingCellHandler | addHandler | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 428 |
+| g | cellEditEnded | cellEditEndedHandler | addHandler | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 537 |
+| g | pastedCell | cellEditEndedHandler | addHandler | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 538 |
+| g | formatItem | formatHandler | addHandler | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 613 |
+| g.hostElement | dblclick | dblclickHandler | addEventListener | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 631 |
+| g.hostElement | keydown | blockNonIntegerKey | addEventListener | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 644 |
+| DataGrid | gotFocus | onFocus | jsx | features/supply/src/pages/integration-psi/components/IntegrationPsiGrid.tsx | 679 |
+| IntegrationPsiForm | onSearch | handleSearch | jsx | features/supply/src/pages/integration-psi/IntegrationPsi.tsx | 527 |
+| IntegrationPsiForm | onItemSearch | <arrow> setOpenItemModal | jsx | features/supply/src/pages/integration-psi/IntegrationPsi.tsx | 528 |
+| IntegrationPsiGrid | onDerivMismatch | <arrow> t,setAlert | jsx | features/supply/src/pages/integration-psi/IntegrationPsi.tsx | 581 |
+| IntegrationPsiGrid | onFocus | NOOP | jsx | features/supply/src/pages/integration-psi/IntegrationPsi.tsx | 596 |
 
 ## 5. 컴포넌트 사용 집계
 | component | count |
@@ -122,7 +122,7 @@
 | endpoint | '^'delim bulk SAVE 는 useProcMutation(배열 unfold)을 우회해 apiClient.post 직접 호출 | features/supply/src/pages/integration-psi/integration-psi.constants.ts | 226 |
 | code | `dtPSI = DBUtils.Filter(dtPSIAll, sb, true); if (dtPSI.Rows.Count > 0) { MSG00260; return; }` | features/supply/src/pages/integration-psi/IntegrationPsi.tsx | 88 |
 | code | 그리드 gotFocus 용 no-op — 렌더마다 새 화살표(`() => undefined`)를 내리면 그 참조가 gotFocus prop 으로 | features/supply/src/pages/integration-psi/IntegrationPsi.tsx | 124 |
-| endpoint | 영역3 그리드 — 고정 24열(admin 메타) + 서버측 동적 YYYYMM PIVOT + 편집잠금 L1~L23 + 조건색 C1/C2 + LINE_ID 신규행 셀콤보(§2-D). division/auth 조합으로 셀 단위 잠금을 beginningEdit 에서 재현(편집모드 없음). essPackLineRows(분기 A ESS Pack Line): 원천이 CMBO 아닌 SP(P_SCP0111_GET_ESS_PACK_LINE, I | features/supply/src/pages/integration-psi/IntegrationPsi.tsx | 555 |
+| endpoint | 영역3 그리드 — 고정 24열(admin 메타) + 서버측 동적 YYYYMM PIVOT + 편집잠금 L1~L23 + 조건색 C1/C2 + LINE_ID 신규행 셀콤보(§2-D). division/auth 조합으로 셀 단위 잠금을 beginningEdit 에서 재현(편집모드 없음). essPackLineRows(분기 A ESS Pack Line): 원천이 CMBO 아닌 SP(P_SCP0111_GET_ESS_PACK_LINE, I | features/supply/src/pages/integration-psi/IntegrationPsi.tsx | 558 |
 | endpoint | admin SCM_MST_SHEET_COLUMNS 동적 fetch (ui-dynamic-property-management §2.3). 'Integration PSI' 24행 | features/supply/src/pages/integration-psi/useIntegrationPsiStore.ts | 40 |
 | endpoint | SCM_MST_SHEET_MEASURE 동적 fetch (design 03 §1-M 7행). PIVOT measure 세로축. division=81 은 MKT_FCST 제외. | features/supply/src/pages/integration-psi/useIntegrationPsiStore.ts | 43 |
 | endpoint | SCP0111 저장 call-proc 직접 호출 — '^'delim bulk payload 는 useProcMutation(배열 unfold)을 우회해 | features/supply/src/pages/integration-psi/utils/integrationPsiApi.ts | 1 |

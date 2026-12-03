@@ -8,7 +8,7 @@
 | file | role | lines |
 |---|---|---|
 | features/admin/src/pages/message-management/components/MessageManagementForm.module.scss | component | 9 |
-| features/admin/src/pages/message-management/components/MessageManagementForm.tsx | component | 93 |
+| features/admin/src/pages/message-management/components/MessageManagementForm.tsx | component | 94 |
 | features/admin/src/pages/message-management/components/MessageManagementGrid.tsx | component | 32 |
 | features/admin/src/pages/message-management/index.ts | index | 2 |
 | features/admin/src/pages/message-management/message-management.constants.ts | constants | 7 |
@@ -34,8 +34,8 @@
 |---|---|---|---|---|---|
 | SearchArea | onSearch | setFilters | jsx | features/admin/src/pages/message-management/components/MessageManagementForm.tsx | 24 |
 | CustomDropdown | onChange | <arrow> setSearchParams | jsx | features/admin/src/pages/message-management/components/MessageManagementForm.tsx | 43 |
-| InputField | onChange | <arrow> setSearchParams | jsx | features/admin/src/pages/message-management/components/MessageManagementForm.tsx | 59 |
-| CustomDropdown | onChange | <arrow> setSearchParams | jsx | features/admin/src/pages/message-management/components/MessageManagementForm.tsx | 80 |
+| InputField | onChange | <arrow> setSearchParams | jsx | features/admin/src/pages/message-management/components/MessageManagementForm.tsx | 60 |
+| CustomDropdown | onChange | <arrow> setSearchParams | jsx | features/admin/src/pages/message-management/components/MessageManagementForm.tsx | 81 |
 
 ## 5. 컴포넌트 사용 집계
 | component | count |

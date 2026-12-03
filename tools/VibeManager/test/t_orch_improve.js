@@ -15,7 +15,7 @@ function go(){if(done)return;done=true;const mode=fs.readFileSync(path.join('.vi
  fs.appendFileSync(path.join('.vibe','calls.txt'),mode+'|'+(process.argv.includes('default')?'readonly':'edit')+'\\n');
  let j;
  if(mode==='review') j={proposals:[{title:'입장 간격 120초 → 60초',evidence:'wait admit 3건 합계 1500초(.vibe/orch/events.jsonl)',targets:['tools/E2E/e2e.config.json'],before_after:'verifyAdmitRampSec 120 → 60',verify:'python -c 1',rollback:'값 복원',sig:'admit ramp'},{title:'근거 없는 안',evidence:'',targets:[],before_after:'',verify:'',rollback:''}],summary:'대기 합계가 큼'};
- else { fs.writeFileSync(path.join('tools','E2E','e2e.config.json'),'{"verifyAdmitRampSec":60}\\n'); j={applied:true,verified:mode==='apply-ok',changed_files:['tools/E2E/e2e.config.json'],verify_result:mode==='apply-ok'?'OK 17:40':'검증 실패: 값 불일치',note:''}; }
+ else { if(mode==='apply-gate')fs.writeFileSync(path.join('tools','VibeManager','GATE_PASS'),'ok\\n');else fs.writeFileSync(path.join('tools','E2E','e2e.config.json'),'{"verifyAdmitRampSec":60}\\n'); j={applied:true,verified:mode==='apply-ok'||mode==='apply-gate',changed_files:['tools/E2E/e2e.config.json'],verify_result:mode==='apply-ok'?'OK 17:40':'검증 실패: 값 불일치',note:''}; }
  const tu=[];
  if(mode==='apply-out'){const t=path.join('tools','VibeManager','test','t_out.js');const o=fs.readFileSync(t,'utf8');fs.writeFileSync(t,o.replace('const n = 1;','const n = 1;\\nconst ai = 2;'));tu.push({type:'tool_use',id:'e1',name:'Edit',input:{file_path:path.resolve(t),old_string:'const n = 1;',new_string:'const n = 1;\\nconst ai = 2;'}});fs.appendFileSync(path.join('tools','VibeManager','other_s.js'),'// 다른 세션 편집\\n');}
  out({type:'system',subtype:'init',session_id:'s'});
@@ -112,6 +112,19 @@ const sleep = t => new Promise(r => setTimeout(r, t));
     ev.emit('chain.end', { chain: 'failtest', chainLabel: 'CheckList', ok: false, failNo: 1, ms_run: 1000, screen: 'TSTF001', runId: 'TSTF001_1', stopped: false, rows: [{ no: 1, task: 'S8.failTest', actor: 'script', status: 'FAIL', exit: 3 }, { no: 2, task: 'S8.engineGate', actor: 'script', status: 'NOT_RUN' }] });
     const cf = im.digest(7).chains.find(x => x.chain === 'failtest'); const fr = cf && cf.failRows && cf.failRows[0];
     chk('집계: 체인 실패 표본 = fail 1, stopped 0, failRows 1행(runId, screen, failNo, task, why 120자)', cf && cf.n === 1 && cf.ok === 0 && cf.fail === 1 && cf.stopped === 0 && cf.failRows.length === 1 && fr.runId === 'TSTF001_1' && fr.screen === 'TSTF001' && fr.failNo === 1 && fr.task === 'S8.failTest' && fr.why.length === 120 && fr.why.startsWith('[FAIL] 엔진 변경 게이트 실패') && !/\n/.test(fr.why), JSON.stringify(cf)); }
+  // 개선안 20261201065648_REVIEW: 단계 소요에서 AI 자리 대기를 뺀 netMedianSec, waitSec. ms_wait 없는 옛 기록 = 같은 wb, [n/m] 뗀 label = 단계 이름인 claude.wait 합. 소요 표본 없는 단계 medianSec null
+  { ev.emit('step.end', { task: 'S8.waitNew', name: 'DMF0006 분석 내용 작성', actor: 'claude', status: 'OK', ms_run: 1185764, ms_wait: 442981, wb: 91, screen: 'TSTW001' });
+    ev.emit('claude.wait', { wb: 92, label: '[1/3] 옛 대기 단계', ms_wait: 30000, reason: 'gate' });
+    ev.emit('claude.wait', { wb: 93, label: '[1/3] 옛 대기 단계', ms_wait: 50000, reason: 'gate' });
+    ev.emit('claude.wait', { wb: 92, label: '수선 1/3', ms_wait: 7000 });
+    ev.emit('step.end', { task: 'S8.waitOld', name: '옛 대기 단계', actor: 'claude', status: 'OK', ms_run: 100000, wb: 92, screen: 'TSTW002' });
+    ev.emit('step.end', { task: 'S8.allStop', actor: 'script', status: 'CANCEL', stopped: true, ms_run: 5000, screen: 'TSTW003' });
+    const dw = im.digest(7); const wn = dw.steps.find(x => x.key === 'S8.waitNew'); const wo = dw.steps.find(x => x.key === 'S8.waitOld'); const ws = dw.steps.find(x => x.key === 'S8.allStop');
+    chk('집계: ms_run 1185764, ms_wait 442981 → netMedianSec 742.8, waitSec 443, medianSec 1185.8', wn && wn.netMedianSec === 742.8 && wn.waitSec === 443 && wn.medianSec === 1185.8, JSON.stringify(wn));
+    chk('집계: ms_wait 없는 옛 기록 = 같은 wb, 같은 단계 이름 claude.wait 30초만 뺌(다른 wb 50초, 수선 라벨 7초 제외) → waitSec 30, netMedianSec 70', wo && wo.waitSec === 30 && wo.netMedianSec === 70 && wo.medianSec === 100, JSON.stringify(wo));
+    chk('집계: 전부 중지인 단계 = medianSec, p90Sec, netMedianSec null', ws && ws.medianSec === null && ws.p90Sec === null && ws.netMedianSec === null && ws.stopped === 1, JSON.stringify(ws));
+    const cw = (dw.claude.waits || []).find(x => x.reason === 'gate' && x.step === '옛 대기 단계'); const cb2 = (dw.claude.waits || []).find(x => x.reason === 'busy' && x.step === '수선 1/3');
+    chk('집계: claude.waits = reason, 단계 이름별 n 2, 합 80, 중앙값 40, 최대 50 · reason 없는 대기 = busy', cw && cw.n === 2 && cw.sec === 80 && cw.medianSec === 40 && cw.maxSec === 50 && cb2 && cb2.n === 1 && typeof dw.claude.waitedSec === 'number', JSON.stringify(dw.claude.waits)); }
   // 개선안 20261128230406_REVIEW: 같은 job user.stop 4줄 21초 안(by 사용자) → stopActions 1건, screens 4, 중지로 센 단계 소요 합 = cancelSec. 다른 job 중지 1줄 = 따로 1건
   { const t0 = Date.now() - 120000; const scr = ['TSTU001', 'TSTU002', 'TSTU003', 'TSTU004']; const off = [0, 12000, 17000, 21000];
     scr.forEach((s, i) => ev.emit('user.stop', { ms: t0 + off[i], wb: `JTST_STOP:${s}`, screen: s, job: 'JTST_STOP', runId: `${s}_1`, by: '사용자', why: 'Workbench 창에서 중지' }));
@@ -279,6 +292,31 @@ const sleep = t => new Promise(r => setTimeout(r, t));
     chk('applySet: 삭제 안 로그 대상 = skipped(백업 안 함) · outside = 대상 밖 변경 3개(측정 산출물 포함)', s.skipped.join() === 'nscm-be/logs/x.log.bak_20261123_self1121' && s.outside.length === 3, JSON.stringify({ skipped: s.skipped, outside: s.outside }));
     const s0 = im._applySet(snap, null, '', info); chk('applySet: 변경 감지 미실행(files null) = 복사 목록은 대상만', s0.vmCopy.sort().join() === 'orch-a.js,test/t_a.js' && s0.outside.length === 0, JSON.stringify(s0.vmCopy));
     chk("applySet: orch-improve.js 의 readOps( 호출 1곳", (fs.readFileSync(path.join(dir, 'orch-improve.js'), 'utf8').match(/readOps\(/g) || []).length === 1); }
+  // 개선안 20261202201843_SELF 재현: before.json 의 orch-jarvis.js 19:55:40, Claude 뒤 변경 = GATE_PASS 1개, 게이트 도중 orch-jarvis.js 20:08:51, 새로 어긋난 항목 5건
+  { const sc = require(path.join(dir, 'orch-selfcheck')); const g0 = sc.gate, pf0 = sc.preflight; const jRel = 'tools/VibeManager/orch-jarvis.js'; const jf = path.join(root, jRel);
+    const at = (h, mi, s) => { const d = new Date(); d.setHours(h, mi, s, 0); return d; };
+    const bad5 = [1, 2, 3, 4, 5].map(i => `S1 구문 실패 ${i}: x${i}.js`);
+    const runCase = async (pid, touch) => {
+      W(jRel, '// 다른 작업 파일\n'); fs.utimesSync(jf, at(19, 55, 40), at(19, 55, 40)); try { fs.rmSync(path.join(root, 'tools/VibeManager/GATE_PASS'), { force: true }); } catch { }
+      fs.writeFileSync(path.join(vibeDir, 'orch', 'proposals', `${pid}.json`), JSON.stringify({ id: pid, status: 'pending', self: true, title: `게이트 겹침 시험 ${pid}`, evidence: 'e', targets: ['tools/VibeManager/GATE_PASS'], before_after: 'b', verify: '', rollback: 'r', history: [] }));
+      sc.preflight = () => null; let mid = null;
+      sc.gate = async o => { if (o && o.baseline) return { ok: true, bad: [], text: '반영 전', detail: [], style: null, fe: null, eng: null }; const files = (() => { const b = JSON.parse(fs.readFileSync(path.join(vibeDir, 'orch', 'snap', `prop_${pid}`, 'before.json'), 'utf8')).git || {}; const a = agent.gitDirty() || {}; return Object.keys(a).filter(f => !(f in b) || b[f] !== a[f]).filter(f => !f.startsWith('.vibe/')); })(); mid = files; if (touch) fs.utimesSync(jf, at(20, 8, 51), at(20, 8, 51)); return { ok: false, bad: ['S1'], text: '반영 뒤', detail: bad5, style: null, fe: null, eng: null, restaled: { n: touch ? 1 : 0, why: touch ? ['VM 파일 변경'] : [] } }; };
+      setMode('apply-gate'); let rr; try { rr = await im.approve(pid, 'VMO 자동(게이트 통과 조건)'); } finally { sc.gate = g0; sc.preflight = pf0; }
+      const pr = im.get(pid); fs.unlinkSync(path.join(vibeDir, 'orch', 'proposals', `${pid}.json`)); return { rr, pr, mid }; };
+    const c1 = await runCase('T_GATE_LATE', true);
+    chk('게이트 도중 다른 작업 변경(orch-jarvis.js 19:55:40 → 20:08:51) + 새로 어긋남 5건 = pending, waitNote 에 그 파일, 실패로 안 셈', c1.rr && c1.rr.ok === false && c1.pr.status === 'pending' && c1.pr.waitNote === '다른 작업과 겹쳐 10분 뒤 다시(tools/VibeManager/orch-jarvis.js)' && c1.mid && c1.mid.join() === 'tools/VibeManager/GATE_PASS' && c1.pr.history.some(h => /게이트 도중 다른 작업이 바꾼 파일 1개: tools\/VibeManager\/orch-jarvis\.js · 게이트 다시 잼 1회/.test(h.what)), JSON.stringify({ st: c1.pr.status, wn: c1.pr.waitNote, mid: c1.mid, h: c1.pr.history.slice(-3).map(h => h.what.slice(0, 120)) }));
+    const c2 = await runCase('T_GATE_NONE', false);
+    chk('게이트 도중 변경 없음 + 새로 어긋남 5건 = apply-failed 유지', c2.rr && c2.rr.ok === false && c2.pr.status === 'apply-failed' && !c2.pr.waitNote && c2.pr.gate && c2.pr.gate.newBad.length === 5, JSON.stringify({ st: c2.pr.status, wn: c2.pr.waitNote, mid: c2.mid })); }
+  // 개선안 20261202201841_SELF 재현: 반영 전후 게이트 비교를 항목 고유 키(detailKeys)로
+  { const tail = ' · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음)';
+    const u = (name, ln) => ({ key: `S1|undef|orch-jarvis.js|${name}`, text: `S1 orch-jarvis.js 정의 안 된 이름 '${name}': ${ln}줄${tail}` });
+    const mk = list => ({ detail: list.slice(0, 5).map(x => x.text), detailKeys: list.map(x => x.key), keyText: list.map(x => x.text) });
+    const pre = mk([u('JV_OBJS', '169')]); const post = mk([u('JV_OBJS', '174')]);
+    chk('게이트 키 비교: 같은 키(S1|undef|orch-jarvis.js|JV_OBJS) 169줄 → 174줄 = 새 항목 0', im.gateNewBad(pre, post).length === 0, JSON.stringify(im.gateNewBad(pre, post)));
+    const post2 = mk([u('JV_OBJS', '174'), u('NEWNAME', '180')]); const nb2 = im.gateNewBad(pre, post2);
+    chk('게이트 키 비교: 반영 뒤에만 있는 키 S1|undef|orch-jarvis.js|NEWNAME = 새 항목 1', nb2.length === 1 && /'NEWNAME'/.test(nb2[0]), JSON.stringify(nb2));
+    const names = ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7']; const pre3 = mk(names.map((n, i) => u(n, String(100 + i)))); const post3 = mk(['A6', 'A7', 'A1'].map((n, i) => u(n, String(200 + i))));
+    chk('게이트 키 비교: 반영 전 앞 5건 밖(A6, A7)이 반영 뒤 앞 5건에 옴 = 새 항목 0(종전 문장 비교는 2)', !pre3.detail.some(x => /'A6'/.test(x)) && im.gateNewBad(pre3, post3).length === 0 && im.gateNewBad({ detail: pre3.detail }, { detail: post3.detail }).length === 2, JSON.stringify(im.gateNewBad(pre3, post3))); }
   const m = im.meta(); chk('상태 조회', m.enabled === true && m.pending === 0 && !!m.lastAt, JSON.stringify(m).slice(0, 160));
   im.dispose(); agent.dispose(); watch.dispose(); st.dispose(); await sleep(100);
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }

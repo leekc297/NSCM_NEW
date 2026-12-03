@@ -12,7 +12,10 @@ import json, os, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PS1 = os.path.join(HERE, "excel_guard.ps1")
-LDIR = os.path.abspath(os.path.join(HERE, "..", "..", "GSCM", "02.Launcher", "GSCM.Launcher", "bin", "Debug"))
+sys.path.append(os.path.join(HERE, "..", "Harness"))  # 2026-12-03 VMO 20261202234727_SELF_2: 프로젝트 루트 = tools/Harness/vibe_ctx.py(NSCM = 종전 tools/AsisLive/../.. 값)
+import vibe_ctx  # noqa: E402
+ROOT = vibe_ctx.project_root()
+LDIR = os.path.join(ROOT, "GSCM", "02.Launcher", "GSCM.Launcher", "bin", "Debug")
 
 
 def _run(env, timeout=90):

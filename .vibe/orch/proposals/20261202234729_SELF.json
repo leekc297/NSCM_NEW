@@ -1,0 +1,166 @@
+{
+  "id": "20261202234729_SELF",
+  "at": "2026-12-02T23:47:29+09:00",
+  "ms": 1796222849597,
+  "source": "self",
+  "status": "applied",
+  "sig": "n 묶음n tools/harness 최상위 도구 js py psn",
+  "title": "20 묶음6 tools/Harness 최상위 도구(js·py·ps1)",
+  "evidence": "harness.json 읽기: actions-checklist.js, check-pkg.js, check.js, gap.js, gen-pkg.js, gen-register-sql.js, gen.js, mine-examples.js, new-screen.ps1, pipeline.js, plan_release.js, repair-loop.js, snapshot.js, suggest-rules.js, test/t_gen_check_smoke.js. Python: plan_state.py:18, vibe_merge.py, refs/build_search_cond.py",
+  "targets": [
+    "tools/Harness/(위 파일)"
+  ],
+  "before_after": "직접 경로 → vibe-ctx.js 또는 vibe_ctx 함수",
+  "verify": "node --check, py_compile 오류 0, t_gen_check_smoke.js PASS",
+  "rollback": "묶음6 되돌리기",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03T02:42:00+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T02:42:07+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4020, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 02:41:49), 정의 정합 통과 · 백업 태그 20261203_self0242"
+    },
+    {
+      "at": "2026-12-03T02:42:11+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 02:45:44",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261203024542_SELF, 20261203024544_SELF"
+    },
+    {
+      "at": "2026-12-03T02:47:38+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4020, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T02:47:38+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 2026-12-03 02:43:33~02:43:41: node_check_fail [], py_compile_fail [], smoke_rc 0, 'ALL PASS' (BLOCK {\"MS1\":1} 기대와 같음) → 반영 뒤 02:44:49~02:44:53: node_check_fail [], py_compile_fail [], smoke_rc 0, 'ALL PASS'. 해석 경로 확인: vibe-ctx harnessFile() = C:\\Projects\\NSCM\\tools\\Harness\\harness.json, project · 변경 22개 파일 · 대상 목록 밖 변경 22개: tools/Harness/actions-checklist.js, tools/Harness/check-pkg.js, tools/Harness/check.js, tools/Harness/gap.js, tools/Harness/gen-pkg.js, tools/Harness/gen-register-sql.js",
+      "log": ".vibe\\logs\\2026-12-03T02-42-13_claude_orch.log",
+      "sec": 207,
+      "costUsd": 1.5319585999999998,
+      "files": [
+        "tools/Harness/actions-checklist.js",
+        "tools/Harness/check-pkg.js",
+        "tools/Harness/check.js",
+        "tools/Harness/gap.js",
+        "tools/Harness/gen-pkg.js",
+        "tools/Harness/gen-register-sql.js",
+        "tools/Harness/gen.js",
+        "tools/Harness/mine-examples.js",
+        "tools/Harness/new-screen.ps1",
+        "tools/Harness/pipeline.js",
+        "tools/Harness/plan_release.js",
+        "tools/Harness/plan_state.py",
+        "tools/Harness/refs/build_search_cond.py",
+        "tools/Harness/repair-loop.js",
+        "tools/Harness/snapshot.js",
+        "tools/Harness/suggest-rules.js",
+        "tools/Harness/test/t_gen_check_smoke.js",
+        "Doc/vm_multi_project/p4/_b6/after.json",
+        "Doc/vm_multi_project/p4/_b6/apply.py",
+        "Doc/vm_multi_project/p4/_b6/before.json",
+        "Doc/vm_multi_project/p4/_b6/verify.py",
+        "tools/Harness/vibe_merge.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxx",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796233319288,
+  "autoFp": "e30077f5e5",
+  "applyStartMs": 1796233331885,
+  "verifyJudge": {
+    "at": "2026-12-03T02:45:44+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4020, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261203_self0242",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796233658572,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p4/_b6/verify.py before/after: node --check 14파일 실패 0 → 0, py_compile 3파일(plan_state.py, vibe_merge.py, refs/build_search_cond.py) 실패 0 → 0, node tools/Harness/test/t_gen_check_smoke.js exit 0 'ALL PASS' → exit 0 'ALL PASS'"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/actions-checklist.js",
+      "tools/Harness/check-pkg.js",
+      "tools/Harness/check.js",
+      "tools/Harness/gap.js",
+      "tools/Harness/gen-pkg.js",
+      "tools/Harness/gen-register-sql.js",
+      "tools/Harness/gen.js",
+      "tools/Harness/mine-examples.js",
+      "tools/Harness/pipeline.js",
+      "tools/Harness/plan_release.js",
+      "tools/Harness/repair-loop.js",
+      "tools/Harness/snapshot.js",
+      "tools/Harness/suggest-rules.js",
+      "tools/Harness/test/t_gen_check_smoke.js",
+      "tools/Harness/new-screen.ps1",
+      "tools/Harness/plan_state.py",
+      "tools/Harness/vibe_merge.py",
+      "tools/Harness/refs/build_search_cond.py"
+    ],
+    "verify_result": "반영 전 2026-12-03 02:43:33~02:43:41: node_check_fail [], py_compile_fail [], smoke_rc 0, 'ALL PASS' (BLOCK {\"MS1\":1} 기대와 같음) → 반영 뒤 02:44:49~02:44:53: node_check_fail [], py_compile_fail [], smoke_rc 0, 'ALL PASS'. 해석 경로 확인: vibe-ctx harnessFile() = C:\\Projects\\NSCM\\tools\\Harness\\harness.json, projectRoot() = C:\\Projects\\NSCM, plan_state.P = C:\\Projects\\NSCM\\tools\\Harness\\plan_state.json(있음), vibe_ctx.tools_root() = C:\\Projects\\NSCM\\tools, plan_state.py status 정상 출력, require plan_release.js 키 ['run'] (02:45:11). 결과 파일 Doc/vm_multi_project/p4/_b6/before.json, after.json",
+    "note": "JS 13파일 반영 = Doc/vm_multi_project/p4/_b6/apply.py(줄 끝 CRLF/LF 유지, 정의 2줄 추가, 종전 경로는 해석 실패 때 대체값으로만 남김). repair-loop.js 177줄, snapshot.js 13줄의 임시 폴더 harness.json 은 대상 아님(임시 설정 사본). new-screen.ps1 구문 검사(Parser.ParseFile, Get-Command -Syntax)는 권한 확인에 막혀 미실행. 이 파일이 쓰는 node 한 줄은 harness.json 경로를 출력함. 되돌리기 = VMO 백업(.bak) 복원 또는 p4_bundle.py revert.",
+    "followups": [
+      {
+        "title": "check.js 프로젝트 자료 경로 __dirname/../.. 5곳을 vibe-ctx.projectRoot() 로",
+        "evidence": "tools/Harness/check.js 312(Doc/tobefacts/db/sheet_columns.csv), 345(Doc/gen 기본값), 609 cwd, 610(Doc/verify/<ID>/static_gate.json), 673(page 상대 경로) 가 path.resolve(__dirname,'..','..') 로 계산함",
+        "targets": [
+          "tools/Harness/check.js"
+        ],
+        "before_after": "path.join(__dirname,'..','..',…) → vibe-ctx.projectRoot() 기준(해석 실패 = 종전)",
+        "verify": "node --check, t_gen_check_smoke.js PASS",
+        "rollback": "check.js 해당 줄 되돌리기",
+        "impact": "fix"
+      },
+      {
+        "title": "new-screen.ps1 구문 검사 실행",
+        "evidence": "이번 반영에서 PowerShell Parser/Get-Command 실행이 권한 확인에 막힘",
+        "targets": [
+          "tools/Harness/new-screen.ps1"
+        ],
+        "before_after": "미실행 → 구문 오류 0 확인",
+        "verify": "[System.Management.Automation.Language.Parser]::ParseFile 오류 0",
+        "rollback": "해당 없음",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202234729_SELF"
+}

@@ -8,9 +8,19 @@
   - 본문은 업무 프로세스 단위로 묶고, 잡별 상세 흐름도는 부록 A.
   - 담당: ai = AI 단계가 content/chapters.json 에 씀 · gen = 생성기가 사실 자료로 만듦(AI 는 notes 로 설명만 보탬, 장 앞에 장표를 더할 수 있음) · layout = 모양만
 """
-import os, re, csv, glob
+import os, re, csv, glob, sys
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+# 2026-12-03 VMO 20261202234728_SELF_2: 프로젝트 루트 = vibe_ctx.project_root(), 도구 폴더 = vibe_ctx.tools_root()(NSCM = 종전 tools/Docs/../.. 와 그 아래 tools). import 실패 = 종전 계산
+_HARNESS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'Harness')
+try:
+    if _HARNESS_DIR not in sys.path:
+        sys.path.append(_HARNESS_DIR)
+    import vibe_ctx as _vc
+    ROOT = _vc.project_root()
+    TOOLS = _vc.tools_root()
+except Exception:
+    ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+    TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # 2026-11-24 13:5x 사용자: 매뉴얼 취지 = 운영자가 운영하며 쓰는 정보. 나열식 목록은 본문에서 빼고 부록으로. TO-BE(NSCM) 변경점과 개선점 장 추가
 #   (id, 장 이름, 담당, 본문/부록). 장 번호는 위치로 매김(본문 1.., 부록 A..), 장표 제목 번호도 compose 가 다시 매김
 OPS = [
@@ -22,7 +32,7 @@ OPS = [
 ]
 # 예전 장 이름(이미 쓴 content 제목을 새 번호로 바꿀 때 씀)
 OLD_NAMES = {'C3': ['프로세스 구조'], 'C15': ['변경 이력과 산출물'], 'A': ['부록 A. 잡별 배치 흐름도', '잡별 배치 흐름도'], 'C5': ['배치 잡 구조']}
-TOBE_RULES = os.path.join(ROOT, 'tools', 'Harness', 'rules', 'tobe_rule_registry.csv')
+TOBE_RULES = os.path.join(TOOLS, 'Harness', 'rules', 'tobe_rule_registry.csv')
 TOBE_MAP = os.path.join(ROOT, 'Doc', 'tobefacts', 'asis_mapping.csv')
 
 

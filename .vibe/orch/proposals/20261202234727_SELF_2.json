@@ -1,0 +1,192 @@
+{
+  "id": "20261202234727_SELF_2",
+  "at": "2026-12-02T23:47:27+09:00",
+  "ms": 1796222847671,
+  "source": "self",
+  "status": "applied",
+  "sig": "n 묶음n asislive python",
+  "title": "14 묶음3 AsisLive Python",
+  "evidence": "tools/AsisLive/asis_live_run.py:13 ROOT, asis_view.py harness.json, 그 밖 asis_live_*.py 31개 __file__(23:4x 검색)",
+  "targets": [
+    "tools/AsisLive/(targets.csv AsisLive 파일)"
+  ],
+  "before_after": "ROOT 계산과 harness.json 경로 → vibe_ctx. 형제 import(sys.path 자기 폴더)는 그대로",
+  "verify": "py_compile 오류 0, 런처 실행 없이 --help 또는 자기 시험",
+  "rollback": "묶음3 되돌리기",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03T02:19:46+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T02:19:53+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4020, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 02:17:26), 정의 정합 통과 · 백업 태그 20261203_self0219"
+    },
+    {
+      "at": "2026-12-03T02:19:58+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 02:23:53",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261203022351_SELF, 20261203022352_SELF"
+    },
+    {
+      "at": "2026-12-03T02:25:47+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4020, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T02:25:47+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 02:2x 반영 전(before.json) → 반영 뒤(after.json, 02:23:06): py_compile 34/34 오류 0 → 34/34 오류 0, import 오류 0 → 0, ROOT 종전 값과 다름 0/27 → 0/28(asis_live_excel ROOT 추가), live_user jaeuk.shin → jaeuk.shin, asis_view mode capture → capture, keep_runs 5 → 5, asis_view --selftest rc 0 → rc 0 SELFTEST OK · 변경 38개 파일 · 대상 목록 밖 변경 38개: tools/AsisLive/asis_live_cell_facts.py, tools/AsisLive/asis_live_cond.py, tools/AsisLive/asis_live_datafind.py, tools/AsisLive/asis_live_excel.py, tools/AsisLive/asis_live_msg_cover.py, tools/AsisLive/asis_live_overlap.py",
+      "log": ".vibe\\logs\\2026-12-03T02-19-59_claude_orch.log",
+      "sec": 229,
+      "costUsd": 2.3489812,
+      "files": [
+        "tools/AsisLive/asis_live_cell_facts.py",
+        "tools/AsisLive/asis_live_cond.py",
+        "tools/AsisLive/asis_live_datafind.py",
+        "tools/AsisLive/asis_live_excel.py",
+        "tools/AsisLive/asis_live_msg_cover.py",
+        "tools/AsisLive/asis_live_overlap.py",
+        "tools/AsisLive/asis_live_proof_answers.py",
+        "tools/AsisLive/asis_live_proof_join.py",
+        "tools/AsisLive/asis_live_proof_targets.py",
+        "tools/AsisLive/asis_live_rule_map.py",
+        "tools/AsisLive/asis_live_run.py",
+        "tools/AsisLive/asis_live_save.py",
+        "tools/AsisLive/asis_live_save_cmp.py",
+        "tools/AsisLive/asis_live_save_draft.py",
+        "tools/AsisLive/asis_live_scen.py",
+        "tools/AsisLive/asis_live_scen_cmp.py",
+        "tools/AsisLive/asis_live_scen_cov.py",
+        "tools/AsisLive/asis_live_scen_event.py",
+        "tools/AsisLive/asis_live_scen_input.py",
+        "tools/AsisLive/asis_live_scen_loop.py",
+        "tools/AsisLive/asis_live_scen_matrix.py",
+        "tools/AsisLive/asis_live_scen_spec.py",
+        "tools/AsisLive/asis_live_scen_src.py",
+        "tools/AsisLive/asis_live_scen_unreached.py",
+        "tools/AsisLive/asis_live_scen_values.py",
+        "tools/AsisLive/asis_live_screen.py",
+        "tools/AsisLive/asis_live_sheet_nav.py",
+        "tools/AsisLive/asis_view.py",
+        "Doc/vm_multi_project/p4/_b3/after.json",
+        "Doc/vm_multi_project/p4/_b3/apply.py",
+        "Doc/vm_multi_project/p4/_b3/batch_help.txt",
+        "Doc/vm_multi_project/p4/_b3/before.json",
+        "Doc/vm_multi_project/p4/_b3/ctx.txt",
+        "Doc/vm_multi_project/p4/_b3/eol.py",
+        "Doc/vm_multi_project/p4/_b3/eol_after.txt",
+        "Doc/vm_multi_project/p4/_b3/run_help.txt",
+        "Doc/vm_multi_project/p4/_b3/selftest.py",
+        "Doc/vm_multi_project/p4/_b3/usage.txt"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxx",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796231985552,
+  "autoFp": "e30077f5e5",
+  "applyStartMs": 1796231998078,
+  "verifyJudge": {
+    "at": "2026-12-03T02:23:53+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4020, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261203_self0219",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796232347050,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p4/_b3/selftest.py: 반영 전 'compile 34/34 오류 0 | import 오류 0 | ROOT 있는 모듈 27, 종전 값과 다름 0 | asis_view --selftest rc=0 SELFTEST OK' → 반영 뒤 'compile 34/34 오류 0 | import 오류 0 | ROOT 있는 모듈 28, 종전 값과 다름 0 | 값 live_user jaeuk.shin, view_mode capture, keep_runs 5 | asis_view --selftest rc=0 SELFTEST OK'. asis_live_run.py --help, asis_live_batch.py --help usage 출력(런처 실행 없음)"
+      }
+    ],
+    "changed_files": [
+      "tools/AsisLive/asis_live_cell_facts.py",
+      "tools/AsisLive/asis_live_cond.py",
+      "tools/AsisLive/asis_live_datafind.py",
+      "tools/AsisLive/asis_live_excel.py",
+      "tools/AsisLive/asis_live_msg_cover.py",
+      "tools/AsisLive/asis_live_overlap.py",
+      "tools/AsisLive/asis_live_proof_answers.py",
+      "tools/AsisLive/asis_live_proof_join.py",
+      "tools/AsisLive/asis_live_proof_targets.py",
+      "tools/AsisLive/asis_live_rule_map.py",
+      "tools/AsisLive/asis_live_run.py",
+      "tools/AsisLive/asis_live_save.py",
+      "tools/AsisLive/asis_live_save_cmp.py",
+      "tools/AsisLive/asis_live_save_draft.py",
+      "tools/AsisLive/asis_live_scen.py",
+      "tools/AsisLive/asis_live_scen_cmp.py",
+      "tools/AsisLive/asis_live_scen_cov.py",
+      "tools/AsisLive/asis_live_scen_event.py",
+      "tools/AsisLive/asis_live_scen_input.py",
+      "tools/AsisLive/asis_live_scen_loop.py",
+      "tools/AsisLive/asis_live_scen_matrix.py",
+      "tools/AsisLive/asis_live_scen_spec.py",
+      "tools/AsisLive/asis_live_scen_src.py",
+      "tools/AsisLive/asis_live_scen_unreached.py",
+      "tools/AsisLive/asis_live_scen_values.py",
+      "tools/AsisLive/asis_live_screen.py",
+      "tools/AsisLive/asis_view.py",
+      "tools/AsisLive/asis_live_sheet_nav.py"
+    ],
+    "verify_result": "2026-12-03 02:2x 반영 전(before.json) → 반영 뒤(after.json, 02:23:06): py_compile 34/34 오류 0 → 34/34 오류 0, import 오류 0 → 0, ROOT 종전 값과 다름 0/27 → 0/28(asis_live_excel ROOT 추가), live_user jaeuk.shin → jaeuk.shin, asis_view mode capture → capture, keep_runs 5 → 5, asis_view --selftest rc 0 → rc 0 SELFTEST OK. 반영 뒤 Grep: 대상 .py 의 '..','..' 계산과 harness.json 직접 경로 0건. apply.py 불일치 0, 줄 끝 CRLF 7파일 LF 21파일 유지",
+    "note": "결정 E3(Doc/verify/_TWO_SCREENS_DECISIONS.md 277행)대로 머리 3줄 넣고 종전 ROOT 줄 삭제. Harness 경로는 sys.path.append 로 붙여 AsisLive 형제 모듈이 가려지지 않게 함. 형제 import 5파일(asis_live_batch, asis_live_scen_run, backfill_calls, probe, asis_live_fill)은 그대로. 도구 Doc/vm_multi_project/p4/_b3/apply.py, selftest.py. B1 STOP(02:00:11, 게이트 1 rc 0 인데 '마지막 JSON 줄 없음')이 있어 p4_bundle.py ledger/gates 는 거절 상태이므로 묶음3 게이트 1~5 는 돌리지 않음. 다른 작업 대상 tools/AsisLive/ 는 이번 안 자신이라 해당 없음",
+    "followups": [
+      {
+        "title": "AsisLive 도구 폴더 경로를 vibe_ctx.tools_root 로 나눔",
+        "evidence": "Doc/vm_multi_project/p4/root_usage.csv 의 core 분류: asis_live_run.py 17,18,289,342 / asis_live_save.py 30 / asis_live_datafind.py 25 / asis_live_rule_map.py 36 / asis_live_save_draft.py 25 / asis_live_scen_unreached.py 23 / asis_live_screen.py 257,342 / asis_live_sheet_nav.py 18 / asis_live_scen_cmp.py, asis_live_scen_spec.py P() core 1건씩",
+        "targets": [
+          "tools/AsisLive/*.py"
+        ],
+        "before_after": "os.path.join(ROOT, 'tools', ...) 또는 P('tools', ...) → os.path.join(vibe_ctx.tools_root(), ...)",
+        "verify": "Doc/vm_multi_project/p4/_b3/selftest.py, NSCM 값 차이 0",
+        "rollback": "묶음3 원장 백업본으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "B1 게이트 1 판정(rc 0 인데 마지막 JSON 줄 없음) 확인",
+        "evidence": "Doc/vm_multi_project/p4/B1/gate1.json rc 0, pass false, why '마지막 JSON 줄 없음' · B1/STOP 02:00:11",
+        "targets": [
+          "Doc/vm_multi_project/p4/p4_bundle.py"
+        ],
+        "before_after": "run_all.js 출력 마지막 JSON 줄을 찾는 규칙 확인 뒤 판정 수정",
+        "verify": "python -u p4_bundle.py --selftest, gate1_run_all.txt 로 재판정",
+        "rollback": "p4_bundle.py 백업본",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202234727_SELF_2"
+}

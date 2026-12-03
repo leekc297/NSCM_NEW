@@ -1,0 +1,99 @@
+{
+  "id": "20261202115658_SELF_2",
+  "at": "2026-12-02T11:56:58+09:00",
+  "ms": 1796180218488,
+  "source": "self",
+  "status": "applied",
+  "sig": "baseline.json 룰 hook 하네스 프롬프트 파일 해시 목록",
+  "title": "baseline.json: 룰, hook, 하네스, 프롬프트 파일 해시 목록",
+  "evidence": "Doc/_rules_v2/hooks 160개, tools/Harness/rules 144개, prompts 30개, .claude/hooks 28개, .claude/rules 6개(.bak 포함 실측). 플랜 수치 157, 51, 10, 14, 4",
+  "targets": [
+    "Doc/vm_multi_project/p0/baseline.json (신규, 같은 파일의 assets 절)"
+  ],
+  "before_after": "없음 → 폴더별 파일 이름, sha256, .bak 여부. 플랜 수치와 실제 수 차이를 함께 적음",
+  "verify": "폴더별 건수 = ls 건수, 표본 해시 재계산",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T12:32:59+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T12:33:06+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:32:24), 정의 정합 통과 · 백업 태그 20261202_self1233"
+    },
+    {
+      "at": "2026-12-02T12:33:11+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T12:36:28+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T12:36:28+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전: baseline.json 키 8개, assets 없음. 반영 뒤: 키 9개(assets 추가), assets 를 뺀 내용은 반영 전과 같음(스크립트 비교). 건수 ls 160/144/30/28/6 일치, .bak 3/93/19/9/2, .bak 제외 157/51/10/19/4 vs 플랜 157/51/10/14/4(.claude/hooks 만 +5). 표본 해시 10건 sha256sum 재계산 일치. 2026-12-02 12:34:17 · 변경 1개 파일 · 대상 목록 밖 변경 1개: Doc/vm_multi_project/p0/baseline.json",
+      "log": ".vibe\\logs\\2026-12-02T12-33-12_20261202115658SELF2_claude_orch.log",
+      "sec": 79,
+      "costUsd": 0.6791341999999999,
+      "files": [
+        "Doc/vm_multi_project/p0/baseline.json"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_103955",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796182378263,
+  "autoFp": "ebaf6df4ae",
+  "applyStartMs": 1796182391517,
+  "verifyJudge": {
+    "at": "2026-12-02T12:34:33+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self1233",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796182588143,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "ls -1A | wc -l 결과 160,144,30,28,6 = assets.items.ls_entries 160,144,30,28,6 (반영 전 assets 절 없음 → 반영 뒤 5폴더 일치). sha256sum 표본 10건(폴더별 첫·마지막 파일) 앞 16자 기록값과 10건 일치(예: asis-button-mapping.md 114344966e5446d8, check-work-mode.ps1 16420c40fef9a911)"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p0/baseline.json"
+    ],
+    "verify_result": "반영 전: baseline.json 키 8개, assets 없음. 반영 뒤: 키 9개(assets 추가), assets 를 뺀 내용은 반영 전과 같음(스크립트 비교). 건수 ls 160/144/30/28/6 일치, .bak 3/93/19/9/2, .bak 제외 157/51/10/19/4 vs 플랜 157/51/10/14/4(.claude/hooks 만 +5). 표본 해시 10건 sha256sum 재계산 일치. 2026-12-02 12:34:17",
+    "note": "기존 절 형식을 다시 쓰지 않으려고 끝 '}' 앞에 assets 만 덧붙임. prompts/examples 하위 39건은 subdirs 에 기록. 생성 스크립트는 저장소 밖 %TEMP%/p0_assets.py. .claude/hooks 의 플랜 대비 +5건 파일 확인은 추가 확인 후보"
+  },
+  "snap": "prop_20261202115658_SELF_2"
+}

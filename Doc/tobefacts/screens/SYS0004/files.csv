@@ -2,7 +2,7 @@
 "admin/ui-catrgory-setup","SYS0004","page","admin","ui-catrgory-setup","features/admin/src/pages/ui-catrgory-setup/components/UICategoryColumnGrid.tsx","component","35"
 "admin/ui-catrgory-setup","SYS0004","page","admin","ui-catrgory-setup","features/admin/src/pages/ui-catrgory-setup/components/UICategoryMeasureGrid.tsx","component","35"
 "admin/ui-catrgory-setup","SYS0004","page","admin","ui-catrgory-setup","features/admin/src/pages/ui-catrgory-setup/components/UICategorySetupForm.module.scss","component","18"
-"admin/ui-catrgory-setup","SYS0004","page","admin","ui-catrgory-setup","features/admin/src/pages/ui-catrgory-setup/components/UICategorySetupForm.tsx","component","115"
+"admin/ui-catrgory-setup","SYS0004","page","admin","ui-catrgory-setup","features/admin/src/pages/ui-catrgory-setup/components/UICategorySetupForm.tsx","component","116"
 "admin/ui-catrgory-setup","SYS0004","page","admin","ui-catrgory-setup","features/admin/src/pages/ui-catrgory-setup/index.ts","index","2"
 "admin/ui-catrgory-setup","SYS0004","page","admin","ui-catrgory-setup","features/admin/src/pages/ui-catrgory-setup/ui-category-setup.constants.ts","constants","18"
 "admin/ui-catrgory-setup","SYS0004","page","admin","ui-catrgory-setup","features/admin/src/pages/ui-catrgory-setup/ui-category-setup.types.ts","types","8"

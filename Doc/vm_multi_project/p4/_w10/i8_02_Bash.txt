@@ -1,0 +1,2 @@
+# file_path=None
+grep -lE "screen_id_rule|_vc_sid" tools/Harness/verify/*.py; grep -cE "verify/[a-e]" Doc/vm_multi_project/p3/tpl_code_deferred.csv; sed -n 505,566p tools/Harness/vibe_ctx.py; grep -nE "자리표시|screen_id|화면 ID" .vibe/orch/proposals/20261202234723_SELF_2.json | cut -c1-2500

@@ -1,0 +1,36 @@
+{
+  "file": "tools/VibeManager/user_checks.json",
+  "layer": "BASE-TPL",
+  "rows": [
+    {
+      "key": "U4",
+      "ord": 40,
+      "text": "{\n   \"id\": \"U4\",\n   \"at\": \"2026-11-20 04:01\",\n   \"quote\": \"SSP0014 UI 오픈 시 아래 오류 발생합니다 ... VMO 가 이를 확인해서 오류를 조치했어야 하는데 조치를 하지 못했습니다\",\n   \"also\": [\n    \"2026-11-20 04:04 SCP0028 오픈 시 같은 오류\",\n    \"2026-11-20 04:20 VMO 을 만든 목적이 ... 2개 화면이 열리지 않았을 때, 이를 캐치해서 원인을 찾고, 해결을 해서 ... 정상적으로 기동이 되도록\"\n   ],\n   \"symptom\": \"화면 진입 실패(R13)가 해결되지 않은 채 남거나 복구 뒤 재발\",\n   \"detector\": \"openFail\",\n   \"params\": {\n    \"openMin\": 30\n   },\n   \"status\": \"active\"\n  }"
+    },
+    {
+      "key": "U6",
+      "ord": 60,
+      "text": "{\n   \"id\": \"U6\",\n   \"at\": \"2026-11-20 04:26\",\n   \"quote\": \"VMO 에이전트를 통해서 SCP0028, SSP0014 CHECKLIST 을 중지시켰습니다. 중지가 제대로 되었는지 확인해주세요.\",\n   \"symptom\": \"사용자 또는 에이전트 중지 뒤 실패 사건(R1, R2, R5, R11)이 거짓으로 올라감\",\n   \"detector\": \"falseIncident\",\n   \"params\": {\n    \"withinSec\": 120\n   },\n   \"status\": \"active\"\n  }"
+    },
+    {
+      "key": "U19",
+      "ord": 190,
+      "text": "{\n   \"id\": \"U19\",\n   \"at\": \"2026-11-20 16:20\",\n   \"quote\": \"수행중이던 SCP0028 이 오류발생하면서 종료 했는데, 오류 발생후에 VMW 에도 프로세스가 보이지 않는데, 체인에 의해서 다음 스텝이 계속 돌고 있는 것 같습니다. 오류 시 다음 스텝이 수행되지 않도록 보완이 되어야 하는 것이 첫번째이고, 두번째로 검사엔진보완 작업에서 오류가 발생하면 VMO 가 모니터링 해서 자체 보완을 해야할 것 같은데, 어떻게 수행이 되는지 궁금합니다. VMO 는 이런 경우에 사용자가 아무 지시를 하지 않아도, 버그나 오류를 확인하면 자체보완을 해야합니다. 반드시 해야 합니다. 그럴려고 VMO 을 만든거에요.\",\n   \"symptom\": \"SCP0028 체인이 단계 오류로 끝난 뒤 VMW 목록에서 사라졌는데 체인이 다음 단계를 계속 띄우고, VMO 가 그 오류를 감지·자가 보완하지 않음\",\n   \"detector\": \"chainAfterFail\",\n   \"params\": {},\n   \"status\": \"active\",\n   \"why\": \"stopLeak(R14) 은 user.stop 뒤 계속 실행만 잡고(orch-watch.js:242-244) 단계 FAIL 뒤 계속 실행은 잡지 않음. step.end FAIL 은 failure() 로 R1 사건만 올리고(orch-watch.js:257) 같은 체인의 다음 단계 시작을 막거나 판정하지 않음. 두 번째 지적인 VMO 자가 보완 공백은 vmoCadence(U7) 가 맡고, 체인이 오류 뒤 계속 도는 현상을 잡는 기존 감지기는 없음\"\n  }"
+    },
+    {
+      "key": "U20",
+      "ord": 200,
+      "text": "{\n   \"id\": \"U20\",\n   \"at\": \"2026-11-20 16:40\",\n   \"quote\": \"VMO 가 자기 오판을 스스로 알아내는 판단을 잘 하기 위해서 어떤 작업을 해야 할 지 가이드를 주세요.\",\n   \"symptom\": \"VMO R14 가 재개된 SCP0028 CheckList(정상 실행)를 '중지 뒤 계속 실행'으로 보고 멈췄는데, VMO 가 그 판단이 틀렸다는 것을 스스로 알아내지 못함\",\n   \"detector\": \"vmoFalseStop\",\n   \"params\": {},\n   \"status\": \"active\",\n   \"why\": \"개입 뒤 전제를 다시 확인하는 절차가 없었음. 개입 장부(orch-ledger.js)의 사후 검증 결과와 사용자 재실행 신호로 감지\"\n  }"
+    },
+    {
+      "key": "U31",
+      "ord": 310,
+      "text": "{\n   \"id\": \"U31\",\n   \"at\": \"2026-11-25 20:30\",\n   \"quote\": \"방금의 경우에도 아직 잔여 작업이 D2, D3, D4 가 있는데 SCP0005 를 돌렸다는 점이 잘못된 점 입니다. \\n필요한 작업이 있으면 먼저 전체를 진행하고 테스트를 진행하도록 하게 해주세요. 이부분은 RULE, HOOK, 하네스에도 등록해서 반복되는 실수를 하지 않도록 해주세요. 제발 부탁입니다.\",\n   \"symptom\": \"계획 구현 항목 D2, D3, D4 가 남은 상태에서 SCP0005 화면 측정을 먼저 실행함\",\n   \"detector\": \"testBeforePlanDone\",\n   \"params\": {\n    \"lookbackH\": 24\n   },\n   \"status\": \"active\",\n   \"why\": \"AI 작업 순서를 지적한 글임. 기존 감지기는 진행 표시, 소요, 중지 누수만 보고 계획 잔여와 시험 시작 순서는 보지 않음. 같은 내용이 사용자 지시 규칙 R230 에 있어 그 문장을 씀. 목적 키 checklistTime, reloadResume 과 바란 결과가 다름\"\n  }"
+    },
+    {
+      "key": "U38",
+      "ord": 380,
+      "text": "{\n   \"id\": \"U38\",\n   \"at\": \"2026-11-30 21:53\",\n   \"quote\": \"vmw 에서 checklist  작업 오류 발생합니다. 원인 확인 해주세요\",\n   \"symptom\": \"VMW CheckList SCP0005 가 11-30 21:44, 21:52 두 번 1단계 측정에서 엔진 변경 게이트 실패(exit 3)로 끝났고, VMO 조치 실패(21:50 exit 1) 뒤 need-user 로 남아 사용자가 원인 확인을 지시함\",\n   \"detector\": \"engineGateBlocked\",\n   \"params\": {},\n   \"status\": \"active\",\n   \"why\": \"세션 cb30e3d5 가 22:03 에 확인한 원인은 11:52:15 UI 설계서 체인이 Doc/gen/DMF0004 폴더를 만들어 t_gen_check_smoke.js 기준 화면이 DMF0005 에서 DMF0004 로 바뀌고 MS1 1건이 신규 실패가 된 것임. 22:04 반영 뒤 22:06:28 engine_selfcheck 전체 통과. vmoCadence 의 need-user 판정은 shownAt 있는 사건을 빼는데 20261130_214418_R2_SCP0005 는 shownAt 21:51:10 이 있어 빠짐. chainAf\"\n  }"
+    }
+  ]
+}

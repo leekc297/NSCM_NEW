@@ -1,0 +1,128 @@
+{
+  "id": "20261202133644_SELF",
+  "at": "2026-12-02T13:36:44+09:00",
+  "ms": 1796186204115,
+  "source": "self",
+  "status": "applied",
+  "sig": "nscm 프로젝트 설정 파일 vibe/project.json 작성 kind conversion layout legacy in repo git 항목은 기존 값 옮겨 적기만",
+  "title": "NSCM 프로젝트 설정 파일 vibe/project.json 작성(kind conversion, layout legacy-in-repo, git 항목은 기존 값 옮겨 적기만)",
+  "evidence": "플랜 3.4절 113~130줄 예시, 원칙 8(67줄). 저장소에 vibe/ 폴더 없음(P0_REPORT.md:75, 13:33 Glob 0건). Git 기존 값 = tools/VibeManager/quick.json:2793~2817(Download & Merge FE·BE, Upload(UI) remote common, baseBranch main), :3001~3007(Source Backup credUser leekc297, remote origin, branch main, NSCM_NEW), workbench.js:3865~3867(Upload credUser 기본 gyucheollee297), tools/CommonSync/common_sync.py:498(--cred-user 기본 gyucheollee297), :511~513(push URL no_push 확인)",
+  "targets": [
+    "vibe/project.json (신규)"
+  ],
+  "before_after": "없음 → id NSCM, name LGES NSCM, core >=3.0, kind conversion, packs 7축(csharp-winforms, mssql, react18-nscm, wijmo-flexgrid, springboot35-mybatis, oracle19c, db-first), paths(asisSrc GSCM, fe nscm-fe, be nscm-be, doc Doc, tools tools), screenId, layout legacy-in-repo, skills 빈 목록, inherit all, git(backup = origin leekc297 NSCM_NEW main, download = nscm-fe·nscm-be remote common 다운로드 전용 no_push, uploadUi = nscm-fe remote common gyucheollee297 baseBranch main). screenId 는 플랜 예시 '^(DMF|SCM|SCP|SSP|FP)\\w+$' 를 Doc/asisfacts/screens 폴더 445개 이름에 맞춰 보고 맞지 않는 이름이 있으면 그 건수와 함께 식을 정함. 접속 정보, 계정 비밀번호는 넣지 않음",
+  "verify": "JSON 구문 검사. screenId 식 적용 결과 = 화면 폴더 445개 중 일치 건수와 불일치 목록. git 값을 quick.json, workbench.js, common_sync.py 원문과 줄 단위 대조. git config --get remote.origin.url, remote.common.url, remote.common.pushurl(읽기만)과 대조",
+  "rollback": "vibe/project.json 과 vibe/ 폴더 삭제(이 파일을 읽는 코드는 vibe-ctx.js 뿐이고 없으면 종전 계산으로 돌아감)",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T13:39:50+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T13:41:45+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3573, FAIL 0), 정의 정합 통과 · 백업 태그 20261202_self1339"
+    },
+    {
+      "at": "2026-12-02T13:41:48+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02 13:43:28",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261202134327_SELF"
+    },
+    {
+      "at": "2026-12-02T13:45:19+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3573, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T13:45:19+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건, 게이트 판정 1건. 2026-12-02 13:42:26 반영 전: vibe/project.json 없음(Glob 0건), 플랜 예시 식 385/445 일치, 60건 불일치. 2026-12-02 13:42:56 반영 뒤: python json.load 통과(키 11개 id, name, core, kind, packs, paths, screenId, layout, skills, inherit, git), screenId 445/445 일치. node require 통과, JS RegExp 445/445 일치, bad []. Git 값은 quick.json · 변경 1개 파일 · 대상 목록 밖 변경 1개: vibe/project.json",
+      "log": ".vibe\\logs\\2026-12-02T13-41-51_20261202133644SELF_claude_orch.log",
+      "sec": 92,
+      "costUsd": 0.7906348,
+      "files": [
+        "vibe/project.json"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796186388998,
+  "autoFp": "9b896dd9be",
+  "applyStartMs": 1796186508614,
+  "verifyJudge": {
+    "at": "2026-12-02T13:43:28+09:00",
+    "verified": true,
+    "text": "실행 통과 3건, 게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3573, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self1339",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796186719776,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python vp_check.py 와 node -e(같은 식을 JS RegExp 로) 실행. 반영 전: 플랜 예시 식 '^(DMF|SCM|SCP|SSP|FP)\\w+$' 는 445개 중 385개 일치, 60개 불일치(DEMO001, DM0001~DM0099 21건, FDM0005, FDM0007, FM0011, FM0021, FM0023, GSCM_BASECODE 등 GSCM_ 9건, GSD 7건, MM0501~0503, NLE0033, NMM 5건, NPP0220, NSD 7건). 반영 뒤: '^(?:(?:DEMO|DMF|DM|FDM|FM|FPC|FP|GSD|MM|NLE|NMM|NPP|NSD|SCM|SCP|SSP)\\d+|GSCM_[A-Z]+)$' 는 Python 445/445, Node 445/445 일치, 불일치 []"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "줄 단위 대조. 백업: quick.json:3003 credUser leekc297, :3005 remote origin, :3006 branch main, :3007 hint 저장소 NSCM_NEW 일치. 내려받기: quick.json:2796, 2804 remote common, common_sync.py:484 --fe nscm-fe, --remote common, --branch main, :485, 489 BE 대상 nscm-be/src, :498 --cred-user 기본값 gyucheollee297, :512~513 pushurl no_push 확인 일치. UI 올리기: quick.json:2812 cwd nscm-fe, :2813 remote common, :2814 baseBranch main, workbench.js:3866 url https://github.com/eunjoo-hwang/nscm-fe.git, :3867 credUser gyucheollee297, :3868 base main, 브랜치 이름 feat/<id>-<날짜> 일치"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "git -C <폴더> config --get 읽기만(13:42:26). 루트 origin = https://github.com/leekc297/NSCM_NEW.git (backup.url 과 일치), 루트 common = 없음. nscm-fe common.url = https://gyucheollee297@github.com/eunjoo-hwang/nscm-fe.git (계정을 뺀 주소가 download, uploadUi url 과 일치), nscm-fe common.pushurl = no_push (download.pushUrl 과 일치). nscm-be common = 없음. BE 받기는 nscm-fe common 원격을 쓰므로 download.repo 를 nscm-fe 로 적음"
+      }
+    ],
+    "changed_files": [
+      "vibe/project.json"
+    ],
+    "verify_result": "2026-12-02 13:42:26 반영 전: vibe/project.json 없음(Glob 0건), 플랜 예시 식 385/445 일치, 60건 불일치. 2026-12-02 13:42:56 반영 뒤: python json.load 통과(키 11개 id, name, core, kind, packs, paths, screenId, layout, skills, inherit, git), screenId 445/445 일치. node require 통과, JS RegExp 445/445 일치, bad []. Git 값은 quick.json:2793~2817, :3001~3007, workbench.js:3866~3868, common_sync.py:484~498, :512~513 와 대조해 일치. git config 원격값과 대조해 일치",
+    "note": "플랜 예시 screenId 식은 화면 폴더 60개와 맞지 않아(접두어 DM, DEMO, FDM, FM, GSD, MM, NLE, NMM, NPP, NSD, GSCM_) 접두어 목록과 GSCM_ 이름을 넣은 식으로 정함. 이 선택은 결정 목록에 기록해야 하나 Doc/verify/_TWO_SCREENS_DECISIONS.md 가 승인 범위(targets) 밖이라 followups 로 넘김. 공통소스 원격은 nscm-fe 저장소에만 있고(nscm-be 에는 없음) common_sync.py 가 BE 를 받을 때도 nscm-fe 의 common 원격에서 nscm-be/src 를 가져가므로 download.repo = nscm-fe, areas = fe nscm-fe, be nscm-be/src 로 적음. 원격 주소에 들어 있는 계정 부분(gyucheollee297@)은 url 에서 빼고 credUser 로 적음. 비밀번호와 DB 접속 정보는 넣지 않음. 검증 스크립트는 %TEMP%/vp_check.py(저장소 밖)로 만들어 돌림. 진행 중인 다른 작업 대상(t_orch_batch.js, orchestra.js, user_checks.json)은 건드리지 않음",
+    "followups": [
+      {
+        "title": "screenId 식 결정을 결정 목록에 기록",
+        "evidence": "Doc/asisfacts/screens 폴더 445개 중 플랜 예시 식 일치 385개, 불일치 60개(13:42:26 실측)",
+        "targets": [
+          "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+          "Doc/VM_MULTI_PROJECT_PLAN_20261202.md"
+        ],
+        "before_after": "결정 항목 없음, 플랜 3.4절 120줄 예시 식 → 결정 항목 추가(항목 screenId 식, 선택 접두어 목록과 GSCM_ 이름을 넣은 식, 근거 445/445 일치, 되돌리기 vibe/project.json screenId 를 예시 식으로), 플랜 120줄 예시 식도 같은 값으로",
+        "verify": "vibe/project.json screenId 와 플랜 120줄 식 글자 비교, 결정 목록 항목 1건 확인",
+        "rollback": "추가한 결정 항목과 플랜 줄을 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202133644_SELF"
+}

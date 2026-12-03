@@ -1,0 +1,102 @@
+{
+  "id": "20261202115700_SELF_2",
+  "at": "2026-12-02T11:57:00+09:00",
+  "ms": 1796180220956,
+  "source": "self",
+  "status": "applied",
+  "sig": "asset_class 부분표 n tobe_rule_registry n행",
+  "title": "asset_class 부분표 2: tobe_rule_registry 357행",
+  "evidence": "tools/Harness/rules/tobe_rule_registry.csv",
+  "targets": [
+    "Doc/vm_multi_project/p0/asset_class_parts/tobe_rules.csv (신규)"
+  ],
+  "before_after": "없음 → 행마다 분류, AS-IS 의존, 근거",
+  "verify": "행 수 = 원장 데이터 행 수",
+  "rollback": "폴더 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T12:04:32+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T12:04:59+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:04:01), 정의 정합 통과 · 백업 태그 20261202_self1204"
+    },
+    {
+      "at": "2026-12-02T12:05:04+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T12:10:37+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T12:10:37+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전: 'ls: cannot access ... tobe_rules.csv: No such file or directory'(파일 없음, 0행) → 반영 뒤: 'src 357 out 357 ids_equal True dup 0' / 'empty 0' / 분류 PROJECT 239, BASE-TPL 59, BASE 33, PACK 26 / AS-IS 의존 Y 279, N 78 / file: 'CSV Unicode text, UTF-8 (with BOM)' · 2026-12-02 12:06:54 · 변경 4개 파일 · 대상 목록 밖 변경 2개: Doc/vm_multi_project/p0/asset_class_parts/tobe_rules.csv, Doc/vm_multi_project/p0/nscm_constants.csv",
+      "log": ".vibe\\logs\\2026-12-02T12-05-06_20261202115700SELF2_claude_orch.log",
+      "sec": 128,
+      "costUsd": 1.0865097999999997,
+      "files": [
+        "Doc/vm_multi_project/p0/asset_class_parts/tobe_rules.csv",
+        "Doc/vm_multi_project/p0/nscm_constants.csv",
+        "Doc/vm_multi_project/p0/p0_paths.js",
+        "tmp_fp_scan.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_103955",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796180659670,
+  "autoFp": "ebaf6df4ae",
+  "applyStartMs": 1796180704344,
+  "verifyJudge": {
+    "at": "2026-12-02T12:07:17+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self1204",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796181037565,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python csv.DictReader 로 원장 tools/Harness/rules/tobe_rule_registry.csv 와 출력 비교: 'src 357 out 357 ids_equal True dup 0', 'empty 0'"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p0/asset_class_parts/tobe_rules.csv"
+    ],
+    "verify_result": "반영 전: 'ls: cannot access ... tobe_rules.csv: No such file or directory'(파일 없음, 0행) → 반영 뒤: 'src 357 out 357 ids_equal True dup 0' / 'empty 0' / 분류 PROJECT 239, BASE-TPL 59, BASE 33, PACK 26 / AS-IS 의존 Y 279, N 78 / file: 'CSV Unicode text, UTF-8 (with BOM)' · 2026-12-02 12:06:54",
+    "note": "열: rule_id,title,scope,kind,source,class,asis_dep,pack,evidence,asis_evidence. 1차 자동 분류(낱말 규칙)이고 계획서 4.2 기준으로 BASE-TPL 59행과 애매한 행은 사용자 확인 대상임. 임시 생성 스크립트(.vibe/tmp_acp)는 삭제함. 전체 시험은 묶음 마지막 VMO 게이트에 맡김."
+  },
+  "snap": "prop_20261202115700_SELF_2"
+}

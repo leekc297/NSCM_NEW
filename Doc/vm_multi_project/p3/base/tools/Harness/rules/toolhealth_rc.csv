@@ -1,0 +1,6 @@
+tool,rc,meaning,source,decided_at,by
+asis_live_auto.py,3,"미측정: 건너뜀(--mode off), 대상 아님, 환경 미비(실측 도구의 3, 5 포함)","asis_live_auto.py 종료코드 설명, main return 3(실행 실패 6, 25분 초과 7 은 표에 넣지 않음)",2026-12-01,VMO 20261130213609_SELF
+asis_live_rows.py,3,"판정 안 함: AS-IS 실구동 기록 없음, AS-IS 조회 시간 초과, 조건 다름, 건수 한쪽 없음","asis_live_rows.py main save(3)(조건 대조 예외 6 은 표에 넣지 않음)",2026-12-01,VMO 20261130213609_SELF
+run_verify.py,13,"엔진 점검 차단: 검증 도구 점검 실패로 측정을 시작하지 않음(화면 판정 아님)","run_verify.py main 엔진 변경 게이트 return 13, STEP_OF_RC 13",2026-12-01,VMO 20261130215841_VISION_2
+checklist_run.py,13,"엔진 점검 차단: run_verify 13 을 받아 재시도, 미검증 분류 없이 끝냄","checklist_run.py RC_BLOCKED 반환",2026-12-01,VMO 20261130215841_VISION_2
+prereq.py,5,"환경: 다른 E2E 실행 중(잠금), FE/BE 미기동","prereq.py:321 주석, :323 사유, :327 반환(rc 6 생산 실패는 표에 넣지 않음)",2026-11-30,VMO 20261130112710_SELF 원문 확인

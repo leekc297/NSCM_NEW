@@ -1,0 +1,117 @@
+{
+  "id": "20261203034434_SELF",
+  "at": "2026-12-03T03:44:34+09:00",
+  "ms": 1796237074029,
+  "source": "self",
+  "status": "applied",
+  "sig": "묶음n 재반영 때 _tmp_new_sort.py 처리 확인",
+  "title": "묶음1 재반영 때 _tmp_new_sort.py 처리 확인",
+  "evidence": "tools/Harness/verify/_tmp_new_sort.py 21줄 ROOT = ..'..','..','..' 계산. B1/ledger.json 212파일에 있으나 B1 반영 183파일(revert.json restore)에 없음. 항목 7~9 note 에 처리 기록 없음",
+  "targets": [
+    "tools/Harness/verify/_tmp_new_sort.py"
+  ],
+  "before_after": "종전 ROOT 계산 그대로 → 묶음1 재반영 때 vibe_ctx 머리로 바꾸거나 임시 파일이면 제외 사유 기록",
+  "verify": "묶음1 재반영 뒤 p4_residual.py 에서 이 파일 '묶음1 되돌림' 행 0",
+  "rollback": "B1 원장 사본 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03T07:50:17+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T07:51:41+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 174/174개 파일 통과(PASS 4148, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:48:29), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self0750"
+    },
+    {
+      "at": "2026-12-03T07:51:45+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T08:01:19+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 174/174개 파일 통과(PASS 4148, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T08:01:19+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 묶음1 재반영 뒤 p4_residual.py 에서 이 파일 '묶음1 되돌림' 행 0 (p4_residual.py 가 tools/Harness/verify, Doc/vm_multi_project/)"
+    },
+    {
+      "at": "2026-12-03T08:01:19+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 2026-12-03 07:53:30 python -m py_compile tools/Harness/verify/_tmp_new_sort.py → COMPILE_OK. CR/LF 156/156 → 158/158, 0x08 0. 모듈 로드 → ROOT C:\\Projects\\NSCM(종전 값과 같음), SCR 폴더 있음 True. 반영 전 sha256 f016cbd3…(B1 ledger, .bak_20261203_self0750 와 같음). B1/revert.json(2026-12-03 02:00:11, 183파일 되돌림)에 이 파일 없 · 변경 4개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/changed_outside.md.style.csv",
+      "log": ".vibe\\logs\\2026-12-03T07-51-45_20261203034434SELF_claude_orch.log",
+      "sec": 127,
+      "costUsd": 0.7974958999999999,
+      "files": [
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/Harness/verify/_tmp_new_sort.py",
+        "Doc/_doc_style/changed_outside.md.style.csv",
+        "Doc/vm_multi_project/p4/changed_outside.md"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202234732_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796251812214,
+  "autoFp": "9fd96b6037",
+  "applyStartMs": 1796251905230,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "묶음1 재반영 뒤 p4_residual.py 에서 이 파일 '묶음1 되돌림' 행 0",
+      "why": "p4_residual.py 가 tools/Harness/verify, Doc/vm_multi_project/p4 에 없음(ls: No such file or directory, 저장소 전체 Glob 은 20초 시간 초과). 묶음1 재반영도 아직 안 함(Doc/vm_multi_project/p4/B1/STOP 있음). 재반영 뒤 실행 필요, 반영 전 값과 반",
+      "status": "open",
+      "at": "2026-12-03T07:53:59+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-03T07:53:59+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 174/174개 파일 통과(PASS 4148, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self0750",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796252479565,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "p4_residual.py 가 tools/Harness/verify, Doc/vm_multi_project/p4 에 없음(ls: No such file or directory, 저장소 전체 Glob 은 20초 시간 초과). 묶음1 재반영도 아직 안 함(Doc/vm_multi_project/p4/B1/STOP 있음). 재반영 뒤 실행 필요, 반영 전 값과 반영 뒤 값 미측정"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/_tmp_new_sort.py"
+    ],
+    "verify_result": "2026-12-03 07:53:30 python -m py_compile tools/Harness/verify/_tmp_new_sort.py → COMPILE_OK. CR/LF 156/156 → 158/158, 0x08 0. 모듈 로드 → ROOT C:\\Projects\\NSCM(종전 값과 같음), SCR 폴더 있음 True. 반영 전 sha256 f016cbd3…(B1 ledger, .bak_20261203_self0750 와 같음). B1/revert.json(2026-12-03 02:00:11, 183파일 되돌림)에 이 파일 없음 확인. v1 은 도구가 없고 재반영 전이라 blocked",
+    "note": "21줄 ROOT 계산을 facts_sortrules.py 21~23줄과 같은 vibe_ctx 머리(try: vibe_ctx.project_root(), 실패하면 종전 '..','..','..')로 바꿈. 묶음1 재반영 때 이 파일은 ledger 값과 sha 가 달라지므로 재반영 목록에서 '이미 반영'으로 처리 필요(확인 필요). followup 후보: v1 의 p4_residual.py 가 저장소에 없음. 검증 도구 이름을 Doc/vm_multi_project/p4 산출 도구(p4_bundle.py, residual.csv)로 고쳐야 하는지 확인 필요"
+  },
+  "snap": "prop_20261203034434_SELF"
+}

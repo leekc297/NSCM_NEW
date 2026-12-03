@@ -53,12 +53,12 @@ props/params:
 | **safeString** | `@foundation/utils` | 59 |  | unknown 값을 표시·비교용 문자열로 안전 변환. 왜 필요한가 — SP 커서 행의 값 타입은 `unknown`(또는 WijmoPrimitive) 이라 `String(v ?? '')` 를 쓰면 린트 규칙 `no-base-to-string` 이 막는다 |
 | **attachRowNoHeader** | `@foundation/utils` | 29 |  | (체크박스 없는 그리드) 기존 rowHeader 순번(1,2,3…) 컬럼의 좌상단 코너 헤더(TopLeft 패널)에 // 'No' 라벨 추가. CellType.TopLeft 로 코너 셀 직접 타겟 (formatItem 1회 부착 가드 + invalid |
 | **toGridNumber** | `@foundation/utils` | 24 |  | 셀 표시값 → 숫자. 콤마 제거, 숫자가 아니면 0 (문자/코드 컬럼은 자연히 음수 판정에서 빠진다). |
-| **paintNegativeText** | `@foundation/utils` | 22 |  | 음수면 빨간 글자, 아니면 원복. 필수: 음수가 아닐 때 반드시 지운다 — Wijmo 는 셀 DOM 을 재사용하므로 칠하기만 하면 스크롤 뒤 엉뚱한 셀에 색이 남는다. 필수: important 로 넣는다 — 편집/잠금 셀 클래스(.wj-cell-edi |
-| **buildNoColumn** | `@foundation/utils` | 18 |  | (체크박스 그리드) No 데이터 컬럼 — itemsSource 의 ROW_NO 값 표시. |
-| **isInsertRow** | `@foundation/utils` | 18 |  | 신규 입력행(CRUD_TYPE='I') 판정 — 값이 같아도 인접 행과 병합하지 않기 위한 공통 가드. // 병합되면 owner(상단 행)가 편집을 대표해 기존 행이 함께 바뀌는 문제로 이어진다. // mkt-fcst/sales-plan 등 Hiera |
-| **withRowNo** | `@foundation/utils` | 18 |  | itemsSource 각 행에 ROW_NO(=index+1) 주입 (읽기전용 그리드라 무해). |
+| **paintNegativeText** | `@foundation/utils` | 23 |  | 음수면 빨간 글자, 아니면 원복. 필수: 음수가 아닐 때 반드시 지운다 — Wijmo 는 셀 DOM 을 재사용하므로 칠하기만 하면 스크롤 뒤 엉뚱한 셀에 색이 남는다. 필수: important 로 넣는다 — 편집/잠금 셀 클래스(.wj-cell-edi |
+| **buildNoColumn** | `@foundation/utils` | 19 |  | (체크박스 그리드) No 데이터 컬럼 — itemsSource 의 ROW_NO 값 표시. |
+| **isInsertRow** | `@foundation/utils` | 19 |  | 신규 입력행(CRUD_TYPE='I') 판정 — 값이 같아도 인접 행과 병합하지 않기 위한 공통 가드. // 병합되면 owner(상단 행)가 편집을 대표해 기존 행이 함께 바뀌는 문제로 이어진다. // mkt-fcst/sales-plan 등 Hiera |
+| **withRowNo** | `@foundation/utils` | 19 |  | itemsSource 각 행에 ROW_NO(=index+1) 주입 (읽기전용 그리드라 무해). |
 | **sessionTimeZone** | `@foundation/utils` | 16 |  | SP 의 `p_time_zone`(또는 콤보 `@timeZone`) 인자로 보낼 사용자 타임존 코드. AS-IS 는 로그인 때 `TB_FX_User.TimeZone` 을 `UserInfoContext` 에 담아 모든 저장 SP 에 `p_time_zon |
-| **keepRowVisibleUnderFilter** | `@foundation/utils` | 7 |  | 필터가 걸린 상태에서 추가한 신규행이 화면에서 사라지는 문제 보정. FlexGridFilter._filter 는 `grid._newAddedRowsSet`(WeakSet) 에 든 행을 조건 검사 없이 통과시킨다 — 편집한 행이 필터 때문에 눈앞에서 사 |
+| **keepRowVisibleUnderFilter** | `@foundation/utils` | 8 |  | 필터가 걸린 상태에서 추가한 신규행이 화면에서 사라지는 문제 보정. FlexGridFilter._filter 는 `grid._newAddedRowsSet`(WeakSet) 에 든 행을 조건 검사 없이 통과시킨다 — 편집한 행이 필터 때문에 눈앞에서 사 |
 | **parseComboFilterBindings** | `@foundation/utils` | 6 |  | 셀 콤보 행 단위 필터 조건 (컬럼 메타 ATTRIBUTE2) 을 파싱한다. 문법: `'행컬럼:콤보컬럼'`, 조건이 여럿이면 콤마로 잇는다. 예) `'DIVISION_ID:DIVISION_ID,END_CUSTOMER:END_CUSTOMER'` 형식에  |
 | **ensureTopLeftMergeManager** | `@foundation/utils` | 5 |  |  |
 | **buildLeafColumnDataMap** | `@foundation/utils` | 2 |  | 콤보 컬럼의 DataMap 을 만든다 — 행 파라미터(PARAM10='D')면 getRowParamDataMap, 아니면 getDataMap. toLeafColumn 이 컬럼 config 에 dataMap 을 굽는 것과 같은 판정이다. 공용 DataG |
@@ -120,9 +120,9 @@ props/params:
 | **setQueryErrorHandler** | `@foundation/lib` | 0 |  |  |
 | **shouldPersistQuery** | `@foundation/lib` | 0 |  | IndexedDB 영속 대상 필터(PersistQueryClientProvider 의 dehydrateOptions). 기본 규칙(성공한 쿼리만 영속)은 유지하고, 콤보/룩업만 제외한다. 제외하지 않으면 새로고침해도 옛날 콤보가 복원돼 위 staleT |
 | **todayInTimeZone** | `@foundation/utils` | 0 |  | 사용자 타임존(`tmzCd`)의 **오늘** 을 플레인 로컬 `Dayjs`(그 달력일의 자정)로 돌려준다. 달력(PeriodRangePicker)의 Today·W 버튼·"오늘" 강조가 PC 시계가 아니라 사용자 타임존 기준으로 날짜를 잡도록, 화면 최 |
-| **apiClient** | `@foundation/apis` | 332 |  |  |
+| **apiClient** | `@foundation/apis` | 334 |  |  |
 | **i18n** | `@foundation/lib` | 20 |  |  |
-| **queryClient** | `@foundation/lib` | 16 |  |  |
+| **queryClient** | `@foundation/lib` | 17 |  |  |
 | **mockApiClient** | `@foundation/apis` | 0 |  |  |
 | **primary** | `@foundation/styles` | 0 |  |  |
 | **secondary** | `@foundation/styles` | 0 |  |  |
@@ -1145,7 +1145,7 @@ props/params:
 - `toISOString: () => string — Returns a date as a string value in ISO format.`
 - `toJSON: (key?: any) => string — Used by the JSON.stringify method to enable the transformation of an object's data for JavaScript Object Notation (JSON) serialization.`
 - `getVarDate: () => VarDate`
-- `__@toPrimitive@2370: { (hint: "default"): string; (hint: "string"): string; (hint: "number"): number; — Converts a Date object to a string. Converts a Date object to a number. Converts a Date object to a string or number.`
+- `__@toPrimitive@2373: { (hint: "default"): string; (hint: "string"): string; (hint: "number"): number; — Converts a Date object to a string. Converts a Date object to a number. Converts a Date object to a string or number.`
 
 ### formatDateTime  <sub>packages/foundation/src/utils/date.ts:9</sub>
 
@@ -1202,7 +1202,7 @@ props/params:
 - `toISOString: () => string — Returns a date as a string value in ISO format.`
 - `toJSON: (key?: any) => string — Used by the JSON.stringify method to enable the transformation of an object's data for JavaScript Object Notation (JSON) serialization.`
 - `getVarDate: () => VarDate`
-- `__@toPrimitive@2370: { (hint: "default"): string; (hint: "string"): string; (hint: "number"): number; — Converts a Date object to a string. Converts a Date object to a number. Converts a Date object to a string or number.`
+- `__@toPrimitive@2373: { (hint: "default"): string; (hint: "string"): string; (hint: "number"): number; — Converts a Date object to a string. Converts a Date object to a number. Converts a Date object to a string or number.`
 
 ### formatNumber  <sub>packages/foundation/src/utils/number.ts:5</sub>
 
@@ -2066,8 +2066,8 @@ props/params:
 
 | 이름 | import | 사용 | As-is 대응 | 설명 |
 |---|---|---|---|---|
-| **MSG** | `features/master/src/components` | 274 |  | AS-IS SaveData 검증 메시지(cs L1114/1128/1206/1213/1219 그대로). |
-| **MSG** | `features/master/src/components` | 274 |  |  |
+| **MSG** | `features/master/src/components` | 278 |  | AS-IS SaveData 검증 메시지(cs L1114/1128/1206/1213/1219 그대로). |
+| **MSG** | `features/master/src/components` | 278 |  |  |
 | **COMBO** | `features/master/src/components` | 128 |  | 조회조건 cascade 콤보(6단, DB 실측 확정 — 전부 이미 등록돼 있음, 2026-09-22 ora.py). // AS-IS Data_SCP.Common(...)="_SCP" / Data.Common(...)=무접미(scp-combo-sqlid |
 | **REPORT_TYPE** | `features/master/src/components` | 6 |  |  |
 | **MODAL_OWNER** | `features/master/src/components` | 4 |  |  |
@@ -2136,7 +2136,7 @@ props/params:
 | **SHEET_INDEX** | `features/master/src/components` | 54 |  |  |
 | **buildComboOptions** | `features/master/src/components` | 22 |  | 콤보 행을 좁혀 드롭다운 옵션으로. 규칙은 이 파일 헤더 참조. division 은 축 이름이 고정이라 편의로 따로 받는다. 아예 안 넘기면 그 축이 없는 것으로 본다 - DIVISION_ID 컬럼을 내려주지 않는 FilterMyDivision 이 그 |
 | **toSelectedCodes** | `features/master/src/components` | 12 |  | 실제로 고른 코드만 남긴다. 전체선택('ALL')과 전체해제는 필터상 같다 - 둘 다 빈 배열이 되어 그 축이 미적용된다 (GetDMInnerTable 진입부의 'ALL' -> '' 치환과 같은 결과). |
-| **cell** | `features/master/src/components` | 5 |  | 콤보 셀 값 읽기. 콤보 응답은 컬럼에 따라 NUMBER 로 내려오기도 해서 문자열로 맞춰야 Set 비교가 성립한다 (SearchFields.cellValue 와 같은 사정). |
+| **cell** | `features/master/src/components` | 6 |  | 콤보 셀 값 읽기. 콤보 응답은 컬럼에 따라 NUMBER 로 내려오기도 해서 문자열로 맞춰야 Set 비교가 성립한다 (SearchFields.cellValue 와 같은 사정). |
 | **buildSalesSiteOptions** | `features/master/src/components` | 1 |  | 'SalesSite' 콤보 -> Sales Site 드롭다운 옵션. |
 | **logSearchReset** | `features/master/src/components` | 1 |  | // [reset] 상위 조회조건 변경 -> 하위 값 재세팅 // |
 | **blankValue** | `features/master/src/components` | 0 |  | 하위 단계 초기화 값 — 배열 필드면 빈 배열, 문자열 필드면 'ALL'. 둘 다 필터 미적용이다. |
@@ -2964,31 +2964,31 @@ props/params:
 | **STANDARD_COLORS** | `@shared/components` | 0 |  | 표준 색 (엑셀 "표준 색" 행). |
 | **THEME_COLORS** | `@shared/components` | 0 |  | 개인화 색 선택 팔레트/hex 유틸 (ColorPickerButton 전용). // 테마 색 기준 행 (Office 유사 10색) — 각 열마다 명도(tint/shade) 변형을 생성한다. |
 | **VARIANT_LEVELS** | `@shared/components` | 0 |  | 테마색 그리드 명도 레벨. 0 = 기준행, +값 = tint(밝게), -값 = shade(어둡게). |
-| **SHEETS** | `@shared/components` | 673 |  |  |
-| **SHEETS** | `@shared/components` | 673 |  |  |
-| **SHEETS** | `@shared/components` | 673 |  |  |
+| **SHEETS** | `@shared/components` | 676 |  |  |
+| **SHEETS** | `@shared/components` | 676 |  |  |
+| **SHEETS** | `@shared/components` | 676 |  |  |
 | **RESPONSE_SET** | `@shared/components` | 98 |  |  |
 | **RESPONSE_SET** | `@shared/components` | 98 |  |  |
 | **RESPONSE_SET** | `@shared/components` | 98 |  |  |
 | **MoveType** | `@shared/components` | 0 |  |  |
-| **createPersistedStoreWithTab** | `@shared/stores` | 146 |  | 탭 내부 페이지 스토어 선언시 사용. 현재 오픈된 tabId에 따른 멀티톤 인스턴스 생성. use...Store.getState() 사용 불가. 영속화하지 않는다(sessionStorage 미저장). - 탭 전환 시 상태 유지는 MDI keep-ali |
-| **confirmIfDirtyKey** | `@shared/stores` | 75 |  | dirty 면 상황에 맞는 confirm 을 띄우고 사용자의 선택을 반환한다. dirty 아니면 즉시 true. 사용처: 조회 실행 전(SubTitle/SearchArea), MDI 탭 닫기 전, 다이얼로그 닫기 전. 확인을 누르면 등록된 변경을 실제 |
-| **tabDirtyKey** | `@shared/stores` | 75 |  | MDI 탭 단위 키 (TabIdContext 의 tabId) |
-| **saveTitleSet** | `@shared/components` | 43 |  | 컬럼/Measure 개인화 영구 저장(SCM_MST_TITLESET_USER) — 공용 엔드포인트(POST /admin/menu/{mnuId}/titleset). ⚠️ 모든 값은 같은 길이의 '^' delim 문자열 — 순서가 곧 컬럼 대응 (SP 는 |
+| **createPersistedStoreWithTab** | `@shared/stores` | 147 |  | 탭 내부 페이지 스토어 선언시 사용. 현재 오픈된 tabId에 따른 멀티톤 인스턴스 생성. use...Store.getState() 사용 불가. 영속화하지 않는다(sessionStorage 미저장). - 탭 전환 시 상태 유지는 MDI keep-ali |
+| **confirmIfDirtyKey** | `@shared/stores` | 76 |  | dirty 면 상황에 맞는 confirm 을 띄우고 사용자의 선택을 반환한다. dirty 아니면 즉시 true. 사용처: 조회 실행 전(SubTitle/SearchArea), MDI 탭 닫기 전, 다이얼로그 닫기 전. 확인을 누르면 등록된 변경을 실제 |
+| **tabDirtyKey** | `@shared/stores` | 76 |  | MDI 탭 단위 키 (TabIdContext 의 tabId) |
+| **saveTitleSet** | `@shared/components` | 44 |  | 컬럼/Measure 개인화 영구 저장(SCM_MST_TITLESET_USER) — 공용 엔드포인트(POST /admin/menu/{mnuId}/titleset). ⚠️ 모든 값은 같은 길이의 '^' delim 문자열 — 순서가 곧 컬럼 대응 (SP 는 |
+| **toColumnLayoutSettings** | `@shared/components` | 27 |  | 화면 grid 메타(SHEET_COLUMNS) → 팝업 initialSettings/defaultSettings 변환. titleSet SP 계약(COLUMN_NAME/COLUMN_LABEL)에는 width/color 가 없으므로, 팝업의 Width  |
 | **createPersistedStore** | `@shared/stores` | 26 |  | 전역 스토어 선언시 사용. 싱글톤 스토어 빌더 use...Store.getState() 사용 가능 |
-| **toColumnLayoutSettings** | `@shared/components` | 26 |  | 화면 grid 메타(SHEET_COLUMNS) → 팝업 initialSettings/defaultSettings 변환. titleSet SP 계약(COLUMN_NAME/COLUMN_LABEL)에는 width/color 가 없으므로, 팝업의 Width  |
-| **buildSavePayload** | `@shared/components` | 20 |  | 저장 payload 구성 — 표시 컬럼 1..n → 숨김 컬럼 후행 → 비표시 0. hiddenNames = 팝업 dual list 에서 감춘 컬럼(MEASURE 등). 사용자가 좌/우로 옮길 수 없으므로 USER_FLAG 를 항상 'Y' 로 고정한다 |
-| **createMultilinePasteHandler** | `@shared/lib` | 20 |  | input 의 `onPaste` 핸들러 팩토리. 멀티라인일 때만 기본 붙여넣기를 막고 CSV 치환값을 commit 한다. 화면은 `inputProps={{ onPaste: createMultilinePasteHandler(() => value, nex |
+| **buildSavePayload** | `@shared/components` | 21 |  | 저장 payload 구성 — 표시 컬럼 1..n → 숨김 컬럼 후행 → 비표시 0. hiddenNames = 팝업 dual list 에서 감춘 컬럼(MEASURE 등). 사용자가 좌/우로 옮길 수 없으므로 USER_FLAG 를 항상 'Y' 로 고정한다 |
+| **createMultilinePasteHandler** | `@shared/lib` | 21 |  | input 의 `onPaste` 핸들러 팩토리. 멀티라인일 때만 기본 붙여넣기를 막고 CSV 치환값을 commit 한다. 화면은 `inputProps={{ onPaste: createMultilinePasteHandler(() => value, nex |
 | **formatTotalCases** | `@shared/hooks` | 6 |  | TitleArea `totalCases` 에 넘길 건수 — 천 단위 쉼표(12345 → '12,345'). 디자인 시스템은 totalCases 를 서식 없이 그대로 그린다(타입은 number 지만 렌더는 children 출력뿐). 그래서 쉼표를 붙인  |
 | **fetchTitleSet** | `@shared/components` | 5 |  | 컬럼/Measure 개인화 조회 — 공용 엔드포인트(POST /admin/menu/{mnuId}/titleset/search). ⭐ 화면별 `{menuId}/titleSet/SEARCH/call-proc` 을 쓰면 SCM_ADM_MNU_BTN_MPG_ |
 | **applyGridLayout** | `@shared/components` | 4 |  | admin 컬럼 메타 위에 사용자 레이아웃(표시/순서/폭)을 덮어쓴다. sales-future-price `applyLayoutToColumns` 와 동일 계약을 공통화한 것: - 레이아웃에 있는 컬럼: visible = USER_FLAG, 폭 ove |
 | **fetchGridLayout** | `@shared/components` | 4 |  | 저장된 레이아웃 조회 + 파싱. `null` = 없음/실패 → 적용하지 않음(admin 메타 그대로). |
+| **isoWeeksOfMonth** | `@shared/lib` | 4 |  | yyyymm 의 ISO 주 분해 — 달력 순서, 월경계 주는 "월내 기여 일수"만 계상. 주 태그의 yyyymm 은 항상 입력 월 (GET_SPREAD_TITLE 월경계 분할 규약과 동일). |
 | **over52WeekPreset** | `@shared/components` | 4 |  | 동적 WLast 주 수 — DATE_WEEKLY / DATE_WEEKLY1_SCP_ALL 콤보가 함께 반환하는 PLAN_WEEKS·OVER_52W_YN 으로 // 결정한다(SCM_ADM_CMBO_SQL_M 실측). W26/W52 는 고정이고 이 값만  |
-| **isoWeeksOfMonth** | `@shared/lib` | 3 |  | yyyymm 의 ISO 주 분해 — 달력 순서, 월경계 주는 "월내 기여 일수"만 계상. 주 태그의 yyyymm 은 항상 입력 월 (GET_SPREAD_TITLE 월경계 분할 규약과 동일). |
+| **distributeMonthToWeeks** | `@shared/lib` | 2 |  | 룰1 — 월 수량 → 주별 배분. perDay = trunc(monthQty / 월 총일수) → 주별 = perDay × 주 월내일수. 끝자리(monthQty − Σ주별)는 마지막 주에 +/- 가산 (음수 포함 — 총합 = monthQty 보존). u |
+| **distributeWeekToDays** | `@shared/lib` | 2 |  | 룰2 — 주 수량 → 주내 일 배분. applicableMask(7bit SUN-first) 의 적용요일에 trunc 균등 배분 + 잔여 = 마지막 적용일. 적용요일이 하나도 없으면(마스크 없음·전부 0·주 범위 밖) 월요일(dow===1)에 전량 — |
 | **registerDirtyCheck** | `@shared/stores` | 2 |  | dirty 판정 함수를 키들에 등록한다. 반환된 함수로 해제(그리드 언마운트 시). 같은 그리드가 tab 키와 scope 키(다이얼로그 안일 때)에 동시 등록될 수 있다 — 다이얼로그의 편집분도 "탭을 닫으면 사라지는 변경" 이므로 탭 집계에 포함하는 |
 | **registerDirtyReset** | `@shared/stores` | 2 |  | 미저장 변경 되돌리기 함수를 키들에 등록한다. 등록 규약은 registerDirtyCheck 과 동일. confirm 에서 사용자가 "확인"(= 버리고 진행)을 누르면 이 함수들이 호출된다. 그리드는 DataGrid 가 자동 등록하므로, 화면은 그리드 |
-| **distributeMonthToWeeks** | `@shared/lib` | 1 |  | 룰1 — 월 수량 → 주별 배분. perDay = trunc(monthQty / 월 총일수) → 주별 = perDay × 주 월내일수. 끝자리(monthQty − Σ주별)는 마지막 주에 +/- 가산 (음수 포함 — 총합 = monthQty 보존). u |
-| **distributeWeekToDays** | `@shared/lib` | 1 |  | 룰2 — 주 수량 → 주내 일 배분. applicableMask(7bit SUN-first) 의 적용요일에 trunc 균등 배분 + 잔여 = 마지막 적용일. 적용요일이 하나도 없으면(마스크 없음·전부 0·주 범위 밖) 월요일(dow===1)에 전량 — |
 | **applyLevel** | `@shared/components` | 0 |  |  |
 | **attachGridContextMenu** | `@shared/components` | 0 |  | 그리드에 컨텍스트 메뉴를 설치한다. 반환 함수로 해제. 허용 영역: 컬럼 헤더(그룹 헤더 포함) / 데이터 셀. rowHeader(No·상태)·corner·빈 영역은 브라우저 기본 메뉴를 유지한다. |
 | **buildDefaultRows** | `@shared/components` | 0 |  | Default(리셋) 버튼용 행 구성 — DB 의 컬럼 기본 셋팅(SCM_MST_SHEET_COLUMNS) 그대로. buildInitialRows 와의 차이: 저장된 개인화를 일절 반영하지 않는다. 금지: Default 경로에서 buildInitial |
@@ -3207,12 +3207,6 @@ props/params:
 - `columnType: string`
 - `rows: TitleSetSaveRow[]`
 
-### createPersistedStore  <sub>packages/shared/src/stores/createStore.ts:46</sub>
-
-```ts
-<T extends object>(stateCreator: StateCreator<T, [["zustand/immer", never]], []>, storageName: string): UseBoundStore<StoreApi<T>>
-```
-
 ### toColumnLayoutSettings  <sub>packages/shared/src/components/templates/modals/column-layout-modal/columnLayoutModal.utils.ts:56</sub>
 
 ```ts
@@ -3257,6 +3251,12 @@ props/params:
 - `at: (index: number) => RawFlexGridColumnConfig — Returns the item located at the specified index.`
 - `__@iterator@896: () => ArrayIterator<RawFlexGridColumnConfig> — Iterator`
 - `__@unscopables@898: { [x: number]: boolean; length?: boolean; toString?: boolean; toLocaleString?: b — Is an object whose properties have the value 'true' when they will be absent when used in a 'with' statement.`
+
+### createPersistedStore  <sub>packages/shared/src/stores/createStore.ts:46</sub>
+
+```ts
+<T extends object>(stateCreator: StateCreator<T, [["zustand/immer", never]], []>, storageName: string): UseBoundStore<StoreApi<T>>
+```
 
 ### buildSavePayload  <sub>packages/shared/src/components/templates/modals/column-layout-modal/columnLayoutModal.utils.ts:356</sub>
 
@@ -3396,42 +3396,6 @@ props/params:
 - `columnType?: string — 기본 'C'(컬럼). 자체 규약을 쓰는 기존 화면과 분리하려는 경우에만 변경.`
 - `divisionId?: string`
 
-### over52WeekPreset  <sub>packages/shared/src/components/molecules/periodRangePicker/PeriodRangePicker.tsx:73</sub>
-
-```ts
-(rows: readonly { readonly [key: string]: string; }[], selectedCode: string): number
-```
-
-props/params:
-
-- `length: number — Gets the length of the array. This is a number one higher than the highest element defined in an array.`
-- `toString: () => string — Returns a string representation of an array.`
-- `toLocaleString: { (): string; (locales: string`
-- `string[], options?: NumberFormatOptions & DateT — Returns a string representation of an array. The elements are converted to string using their toLocaleString methods.`
-- `concat: { (...items: ConcatArray<{ readonly [key: string]: string; }>[]): { readonly [ke — Combines two or more arrays.`
-- `join: (separator?: string) => string — Adds all the elements of an array separated by the specified separator string.`
-- `slice: (start?: number, end?: number) => { readonly [key: string]: string; }[] — Returns a section of an array.`
-- `indexOf: (searchElement: { readonly [key: string]: string; }, fromIndex?: number) => numb — Returns the index of the first occurrence of a value in an array.`
-- `lastIndexOf: (searchElement: { readonly [key: string]: string; }, fromIndex?: number) => numb — Returns the index of the last occurrence of a specified value in an array.`
-- `every: { <S extends { readonly [key: string]: string; }>(predicate: (value: { readonly  — Determines whether all the members of an array satisfy the specified test.`
-- `some: (predicate: (value: { readonly [key: string]: string; }, index: number, array: r — Determines whether the specified callback function returns true for any element of an array.`
-- `forEach: (callbackfn: (value: { readonly [key: string]: string; }, index: number, array:  — Performs the specified action for each element in an array.`
-- `map: <U>(callbackfn: (value: { readonly [key: string]: string; }, index: number, arra — Calls a defined callback function on each element of an array, and returns an array that contains the results.`
-- `filter: { <S extends { readonly [key: string]: string; }>(predicate: (value: { readonly  — Returns the elements of an array that meet the condition specified in a callback function.`
-- `reduce: { (callbackfn: (previousValue: { readonly [key: string]: string; }, currentValue — Calls the specified callback function for all the elements in an array. The return value of the callback function is the accumulated result, and is provided as `
-- `reduceRight: { (callbackfn: (previousValue: { readonly [key: string]: string; }, currentValue — Calls the specified callback function for all the elements in an array, in descending order. The return value of the callback function is the accumulated result`
-- `find: { <S extends { readonly [key: string]: string; }>(predicate: (value: { readonly  — Returns the value of the first element in the array where predicate is true, and undefined otherwise.`
-- `findIndex: (predicate: (value: { readonly [key: string]: string; }, index: number, obj: rea — Returns the index of the first element in the array where predicate is true, and -1 otherwise.`
-- `entries: () => ArrayIterator<[number, { readonly [key: string]: string; }]> — Returns an iterable of key, value pairs for every entry in the array`
-- `keys: () => ArrayIterator<number> — Returns an iterable of keys in the array`
-- `values: () => ArrayIterator<{ readonly [key: string]: string; }> — Returns an iterable of values in the array`
-- `includes: (searchElement: { readonly [key: string]: string; }, fromIndex?: number) => bool — Determines whether an array includes a certain element, returning true or false as appropriate.`
-- `flatMap: <U, This = undefined>(callback: (this: This, value: { readonly [key: string]: st — Calls a defined callback function on each element of an array. Then, flattens the result into a new array. This is identical to a map followed by flat with dept`
-- `flat: <A, D extends number = 1>(this: A, depth?: D) => FlatArray<A, D>[] — Returns a new array with all sub-array elements concatenated into it recursively up to the specified depth.`
-- `at: (index: number) => { readonly [key: string]: string; } — Returns the item located at the specified index.`
-- `__@iterator@896: () => ArrayIterator<{ readonly [key: string]: string; }> — Iterator of values in the array.`
-- `__@unscopables@898: { readonly [x: number]: boolean; readonly length?: boolean; toString?: boolean;  — Is an object whose properties have the value 'true' when they will be absent when used in a 'with' statement.`
-
 ### isoWeeksOfMonth  <sub>packages/shared/src/lib/bucket-distribution.ts:42</sub>
 
 ```ts
@@ -3501,6 +3465,74 @@ props/params:
 - `RegExp, replaceValue: string): string; (searchValue: st — Replace all instances of a substring in a string, using a regular expression or search string.`
 - `at: (index: number) => string — Returns a new String consisting of the single UTF-16 code unit located at the specified index.`
 - `__@iterator@896: () => StringIterator<string> — Iterator`
+
+### over52WeekPreset  <sub>packages/shared/src/components/molecules/periodRangePicker/PeriodRangePicker.tsx:73</sub>
+
+```ts
+(rows: readonly { readonly [key: string]: string; }[], selectedCode: string): number
+```
+
+props/params:
+
+- `length: number — Gets the length of the array. This is a number one higher than the highest element defined in an array.`
+- `toString: () => string — Returns a string representation of an array.`
+- `toLocaleString: { (): string; (locales: string`
+- `string[], options?: NumberFormatOptions & DateT — Returns a string representation of an array. The elements are converted to string using their toLocaleString methods.`
+- `concat: { (...items: ConcatArray<{ readonly [key: string]: string; }>[]): { readonly [ke — Combines two or more arrays.`
+- `join: (separator?: string) => string — Adds all the elements of an array separated by the specified separator string.`
+- `slice: (start?: number, end?: number) => { readonly [key: string]: string; }[] — Returns a section of an array.`
+- `indexOf: (searchElement: { readonly [key: string]: string; }, fromIndex?: number) => numb — Returns the index of the first occurrence of a value in an array.`
+- `lastIndexOf: (searchElement: { readonly [key: string]: string; }, fromIndex?: number) => numb — Returns the index of the last occurrence of a specified value in an array.`
+- `every: { <S extends { readonly [key: string]: string; }>(predicate: (value: { readonly  — Determines whether all the members of an array satisfy the specified test.`
+- `some: (predicate: (value: { readonly [key: string]: string; }, index: number, array: r — Determines whether the specified callback function returns true for any element of an array.`
+- `forEach: (callbackfn: (value: { readonly [key: string]: string; }, index: number, array:  — Performs the specified action for each element in an array.`
+- `map: <U>(callbackfn: (value: { readonly [key: string]: string; }, index: number, arra — Calls a defined callback function on each element of an array, and returns an array that contains the results.`
+- `filter: { <S extends { readonly [key: string]: string; }>(predicate: (value: { readonly  — Returns the elements of an array that meet the condition specified in a callback function.`
+- `reduce: { (callbackfn: (previousValue: { readonly [key: string]: string; }, currentValue — Calls the specified callback function for all the elements in an array. The return value of the callback function is the accumulated result, and is provided as `
+- `reduceRight: { (callbackfn: (previousValue: { readonly [key: string]: string; }, currentValue — Calls the specified callback function for all the elements in an array, in descending order. The return value of the callback function is the accumulated result`
+- `find: { <S extends { readonly [key: string]: string; }>(predicate: (value: { readonly  — Returns the value of the first element in the array where predicate is true, and undefined otherwise.`
+- `findIndex: (predicate: (value: { readonly [key: string]: string; }, index: number, obj: rea — Returns the index of the first element in the array where predicate is true, and -1 otherwise.`
+- `entries: () => ArrayIterator<[number, { readonly [key: string]: string; }]> — Returns an iterable of key, value pairs for every entry in the array`
+- `keys: () => ArrayIterator<number> — Returns an iterable of keys in the array`
+- `values: () => ArrayIterator<{ readonly [key: string]: string; }> — Returns an iterable of values in the array`
+- `includes: (searchElement: { readonly [key: string]: string; }, fromIndex?: number) => bool — Determines whether an array includes a certain element, returning true or false as appropriate.`
+- `flatMap: <U, This = undefined>(callback: (this: This, value: { readonly [key: string]: st — Calls a defined callback function on each element of an array. Then, flattens the result into a new array. This is identical to a map followed by flat with dept`
+- `flat: <A, D extends number = 1>(this: A, depth?: D) => FlatArray<A, D>[] — Returns a new array with all sub-array elements concatenated into it recursively up to the specified depth.`
+- `at: (index: number) => { readonly [key: string]: string; } — Returns the item located at the specified index.`
+- `__@iterator@896: () => ArrayIterator<{ readonly [key: string]: string; }> — Iterator of values in the array.`
+- `__@unscopables@898: { readonly [x: number]: boolean; readonly length?: boolean; toString?: boolean;  — Is an object whose properties have the value 'true' when they will be absent when used in a 'with' statement.`
+
+### distributeMonthToWeeks  <sub>packages/shared/src/lib/bucket-distribution.ts:69</sub>
+
+```ts
+(monthQty: number, weeks: WeekOfMonth[], unit?: number): WeekDistribution[]
+```
+
+props/params:
+
+- `toString: (radix?: number) => string — Returns a string representation of an object.`
+- `toFixed: (fractionDigits?: number) => string — Returns a string representing a number in fixed-point notation.`
+- `toExponential: (fractionDigits?: number) => string — Returns a string containing a number represented in exponential notation.`
+- `toPrecision: (precision?: number) => string — Returns a string containing a number represented either in exponential or fixed-point notation with a specified number of digits.`
+- `valueOf: () => number — Returns the primitive value of the specified object.`
+- `toLocaleString: { (locales?: string`
+- `string[], options?: NumberFormatOptions): string; (locales — Converts a number to a string by using the current or specified locale.`
+
+### distributeWeekToDays  <sub>packages/shared/src/lib/bucket-distribution.ts:113</sub>
+
+```ts
+(weekQty: number, days: DayOfWeekCell[], applicableMask: string, unit?: number): DayDistribution[]
+```
+
+props/params:
+
+- `toString: (radix?: number) => string — Returns a string representation of an object.`
+- `toFixed: (fractionDigits?: number) => string — Returns a string representing a number in fixed-point notation.`
+- `toExponential: (fractionDigits?: number) => string — Returns a string containing a number represented in exponential notation.`
+- `toPrecision: (precision?: number) => string — Returns a string containing a number represented either in exponential or fixed-point notation with a specified number of digits.`
+- `valueOf: () => number — Returns the primitive value of the specified object.`
+- `toLocaleString: { (locales?: string`
+- `string[], options?: NumberFormatOptions): string; (locales — Converts a number to a string by using the current or specified locale.`
 
 ### registerDirtyCheck  <sub>packages/shared/src/stores/useDirtyRegistry.ts:54</sub>
 
@@ -3593,38 +3625,6 @@ props/params:
 - `at: (index: number) => string — Returns the item located at the specified index.`
 - `__@iterator@896: () => ArrayIterator<string> — Iterator`
 - `__@unscopables@898: { [x: number]: boolean; length?: boolean; toString?: boolean; toLocaleString?: b — Is an object whose properties have the value 'true' when they will be absent when used in a 'with' statement.`
-
-### distributeMonthToWeeks  <sub>packages/shared/src/lib/bucket-distribution.ts:69</sub>
-
-```ts
-(monthQty: number, weeks: WeekOfMonth[], unit?: number): WeekDistribution[]
-```
-
-props/params:
-
-- `toString: (radix?: number) => string — Returns a string representation of an object.`
-- `toFixed: (fractionDigits?: number) => string — Returns a string representing a number in fixed-point notation.`
-- `toExponential: (fractionDigits?: number) => string — Returns a string containing a number represented in exponential notation.`
-- `toPrecision: (precision?: number) => string — Returns a string containing a number represented either in exponential or fixed-point notation with a specified number of digits.`
-- `valueOf: () => number — Returns the primitive value of the specified object.`
-- `toLocaleString: { (locales?: string`
-- `string[], options?: NumberFormatOptions): string; (locales — Converts a number to a string by using the current or specified locale.`
-
-### distributeWeekToDays  <sub>packages/shared/src/lib/bucket-distribution.ts:113</sub>
-
-```ts
-(weekQty: number, days: DayOfWeekCell[], applicableMask: string, unit?: number): DayDistribution[]
-```
-
-props/params:
-
-- `toString: (radix?: number) => string — Returns a string representation of an object.`
-- `toFixed: (fractionDigits?: number) => string — Returns a string representing a number in fixed-point notation.`
-- `toExponential: (fractionDigits?: number) => string — Returns a string containing a number represented in exponential notation.`
-- `toPrecision: (precision?: number) => string — Returns a string containing a number represented either in exponential or fixed-point notation with a specified number of digits.`
-- `valueOf: () => number — Returns the primitive value of the specified object.`
-- `toLocaleString: { (locales?: string`
-- `string[], options?: NumberFormatOptions): string; (locales — Converts a number to a string by using the current or specified locale.`
 
 ### applyLevel  <sub>packages/shared/src/components/molecules/colorPickerButton/colorUtils.ts:87</sub>
 

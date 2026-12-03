@@ -1,0 +1,102 @@
+{
+  "id": "20261203020147_SELF",
+  "at": "2026-12-03T02:01:47+09:00",
+  "ms": 1796230907067,
+  "source": "self",
+  "status": "apply-failed",
+  "sig": "bn stop 해제 뒤 게이트 n n 다시 실행",
+  "title": "B1 STOP 해제 뒤 게이트 1~5 다시 실행",
+  "evidence": "Doc/vm_multi_project/p4/B1/STOP 02:00:11 작성, 도구 규칙상 사람이 지움",
+  "targets": [
+    "Doc/vm_multi_project/p4/B1/STOP",
+    "Doc/vm_multi_project/p4/b1_verify/"
+  ],
+  "before_after": "STOP 있음, 게이트 2~5 미측정 → STOP 삭제(사람), gates B1 1~5 결과 파일",
+  "verify": "python -u Doc/vm_multi_project/p4/p4_bundle.py gates B1 종료 코드 0, summary.json pass true",
+  "rollback": "p4_bundle.py revert B1",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03T08:14:05+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T08:14:10+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 174/174개 파일 통과(PASS 4152, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:13:35), 정의 정합 통과 · 백업 태그 20261203_self0814"
+    },
+    {
+      "at": "2026-12-03T08:14:13+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T08:14:56+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 반영 안 됨: STOP 2개(B1/STOP, b1_verify/STOP)는 사람이 지우는 대상이라 그대로 둠. 실패 원인은 05:41 p4_bundle.py 에서 해소됨을 확인함. 사람이 STOP 2개를 지운 뒤 gates B1 을 실행하면 게이트 1~5 결과 파일과 summary.json pass 를 확인할 수 있음 · 대상 파일 1개 복원",
+      "log": ".vibe\\logs\\2026-12-03T08-14-13_claude_orch.log",
+      "sec": 40,
+      "costUsd": 0.5333757,
+      "files": []
+    },
+    {
+      "at": "2026-12-03T08:15:23+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 자동으로 풀 수 없음. 묶음 1 정지 표시 파일 2개(B1/STOP, b1_verify/STOP)는 도구 규칙상 사람이 지워야 함. 사람이 지운 뒤 묶음 1 게이트 1~5를 다시 실행하면 됨 원인 Doc/vm_multi_project/p4/p4_bundle.py:21 'STOP 이 p4 아래 어느 묶음에든 있으면 ledger, gates 는 거절함. 해제는 사람이 STOP 파일을 지움', :104~120 거절 처리. 2026-12-03 08:14 gates B1 종료 코드 3 '거절: STOP 있는 묶음 [B1, b1_verify]'. 08:15 확인 결과 Doc/vm_multi_project/p4/B1/STOP, b1_verify/STOP 2개 남아 있음. 게이트 1 판정 원인은 05:41 p4_bundle.py 수정으로 해소(같은 로그 재판정 169/169 통과). 대상이 Doc/ 아래라 VMO가 고칠 수 있는 tools 코드 범위 밖임"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202234725_SELF_2",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796253243551,
+  "autoFp": "1a7727878e",
+  "applyStartMs": 1796253253203,
+  "verifyJudge": {
+    "at": "2026-12-03T08:14:55+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "result": {
+    "applied": false,
+    "already_applied": false,
+    "verified": false,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "python -u Doc/vm_multi_project/p4/p4_bundle.py gates B1 → 종료 코드 3, '거절: STOP 있는 묶음 [B1, b1_verify]'(2026-12-03 08:14). STOP 삭제는 도구 규칙(p4_bundle.py 21행, STOP 본문)상 사람이 함. 사람이 지운 뒤 다시 실행 필요"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "반영 전 2026-12-03 08:14 gates B1 종료 코드 3 거절(STOP), B1/summary.json pass false failed_gate 1 → 반영 뒤 미측정(STOP 남아 있음). 게이트 1 실패 사유 '마지막 JSON 줄 없음'은 판정 코드가 원인이었음. 02:00 로그 run_all.js 169/169 PASS 4020 FAIL 0 rc 0. 05:41 수정된 p4_bundle.gate1_judge 로 같은 로그를 다시 판정하면 pass True 169/169 fail 0",
+    "note": "STOP 2개(B1/STOP, b1_verify/STOP)는 사람이 지우는 대상이라 그대로 둠. 실패 원인은 05:41 p4_bundle.py 에서 해소됨을 확인함. 사람이 STOP 2개를 지운 뒤 gates B1 을 실행하면 게이트 1~5 결과 파일과 summary.json pass 를 확인할 수 있음"
+  },
+  "restored": true,
+  "repair": {
+    "at": "2026-12-03T08:15:23+09:00",
+    "decision": "stop",
+    "cause": "Doc/vm_multi_project/p4/p4_bundle.py:21 'STOP 이 p4 아래 어느 묶음에든 있으면 ledger, gates 는 거절함. 해제는 사람이 STOP 파일을 지움', :104~120 거절 처리. 2026-12-03 08:14 gates B1 종료 코드 3 '거절: STOP 있는 묶음 [B1, b1_verify]'. 08:15 확인 결과 Doc/vm_multi_project/p4/B1/STOP, b1_verify/STOP 2개 남아 있음. 게이트 1 판정 원인은 05:41 p4_bundle.py 수정으로 해소(같은 로그 재판정 169/169 통과). 대상이 Doc/ 아래라 VMO가 고칠 수 있는 tools 코드 범위 밖임",
+    "reason": "묶음 1 정지 표시 파일 2개(B1/STOP, b1_verify/STOP)는 도구 규칙상 사람이 지워야 함. 사람이 지운 뒤 묶음 1 게이트 1~5를 다시 실행하면 됨",
+    "log": ".vibe\\logs\\2026-12-03T08-15-01_claude_orch.log",
+    "costUsd": 0.3837285,
+    "sec": 22
+  },
+  "needsUser": true,
+  "plain": {
+    "what": "B1 STOP 해제 뒤 게이트 1~5 다시 실행",
+    "risk": "묶음 1 정지 표시 파일 2개(B1/STOP, b1_verify/STOP)는 도구 규칙상 사람이 지워야 함. 사람이 지운 뒤 묶음 1 게이트 1~5를 다시 실행하면 됨",
+    "undo": "개선안 탭에서 반려하거나 직접 지시"
+  }
+}

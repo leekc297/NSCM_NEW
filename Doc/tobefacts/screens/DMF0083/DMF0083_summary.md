@@ -1,7 +1,7 @@
 # DMF0083 — To-Be Fact Pack 요약
 
 - page_key: `demand/sales-price-model-group` · feature: demand · As-is Fact Pack 없음(화면ID 미대응)
-- 파일 19 · 엔드포인트 호출 16 (미해결 0, 주석 속 0) · 이벤트 50 · 컴포넌트 사용 60 · 하드코딩 컬럼 3 · 메시지 44
+- 파일 19 · 엔드포인트 호출 16 (미해결 0, 주석 속 0) · 이벤트 50 · 컴포넌트 사용 60 · 하드코딩 컬럼 3 · 메시지 50
 - Grid 컬럼 출처: 메타(/column·titleSet) 사용 · spreadTitle(동적 헤더 SP) 사용 · 하드코딩 컬럼 정의 3건
 
 ## 1. 파일
@@ -12,11 +12,11 @@
 | features/demand/src/pages/sales-price-model-group/components/modals/PriceBatchInputModal.module.scss | component | 40 |
 | features/demand/src/pages/sales-price-model-group/components/modals/PriceBatchInputModal.tsx | component | 440 |
 | features/demand/src/pages/sales-price-model-group/components/modals/priceBatchInputModalStore.ts | store | 36 |
-| features/demand/src/pages/sales-price-model-group/components/ModelGroupField.tsx | component | 101 |
-| features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupForm.tsx | component | 210 |
+| features/demand/src/pages/sales-price-model-group/components/ModelGroupField.tsx | component | 105 |
+| features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupForm.tsx | component | 211 |
 | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupGrid.module.scss | component | 13 |
 | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupGrid.tsx | component | 473 |
-| features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupModals.tsx | component | 204 |
+| features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupModals.tsx | component | 207 |
 | features/demand/src/pages/sales-price-model-group/hooks/useSalesPriceModelGroupSave.ts | hook | 121 |
 | features/demand/src/pages/sales-price-model-group/index.ts | index | 2 |
 | features/demand/src/pages/sales-price-model-group/sales-price-model-group.constants.ts | constants | 158 |
@@ -76,16 +76,16 @@
 | PeriodField | onChange | <arrow> setFrom,setTo | jsx | features/demand/src/pages/sales-price-model-group/components/modals/PriceBatchInputModal.tsx | 386 |
 | Button | onClick | <arrow> handleSave | jsx | features/demand/src/pages/sales-price-model-group/components/modals/PriceBatchInputModal.tsx | 425 |
 | Button | onClick | modalClose | jsx | features/demand/src/pages/sales-price-model-group/components/modals/PriceBatchInputModal.tsx | 432 |
-| InputField | onDoubleClick | <arrow> setOpen | jsx | features/demand/src/pages/sales-price-model-group/components/ModelGroupField.tsx | 52 |
-| InputField | onChange | <arrow> onChange,event.target.value.split(',').map(v=>v.trim()).filter,event.target.value.split(',').map,event.target.value.split,v.trim | jsx | features/demand/src/pages/sales-price-model-group/components/ModelGroupField.tsx | 55 |
-| Button | onClick | <arrow> setOpen | jsx | features/demand/src/pages/sales-price-model-group/components/ModelGroupField.tsx | 70 |
+| InputField | onDoubleClick | <arrow> setOpen | jsx | features/demand/src/pages/sales-price-model-group/components/ModelGroupField.tsx | 55 |
+| InputField | onChange | <arrow> onChange,event.target.value.split(',').map(v=>v.trim()).filter,event.target.value.split(',').map,event.target.value.split,v.trim | jsx | features/demand/src/pages/sales-price-model-group/components/ModelGroupField.tsx | 58 |
+| Button | onClick | <arrow> setOpen | jsx | features/demand/src/pages/sales-price-model-group/components/ModelGroupField.tsx | 73 |
 | CustomDropdown | onChange | <arrow> onPick,String(picked??'').split(',').filter,String(picked??'').split,String | jsx | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupForm.tsx | 102 |
 | SearchArea | onSearch | onSearch | jsx | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupForm.tsx | 119 |
 | CustomDropdown | onChange | <arrow> changeWithConfirm,String | jsx | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupForm.tsx | 132 |
 | ProjectField | onChange | <arrow> setSearchParams | jsx | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupForm.tsx | 166 |
 | PeriodField | onChange | <arrow> setSearchParams | jsx | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupForm.tsx | 178 |
 | ModelGroupField | onChange | <arrow> setSearchParams | jsx | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupForm.tsx | 182 |
-| BucketField | onChange | <arrow> useMessageStore.getState().setAlert,useMessageStore.getState,t,setSearchParams | jsx | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupForm.tsx | 193 |
+| BucketField | onChange | <arrow> useMessageStore.getState().setAlert,useMessageStore.getState,t,setSearchParams | jsx | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupForm.tsx | 194 |
 | g | formatItem | formatHandler | addHandler | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupGrid.tsx | 423 |
 | g | beginningEdit | beginningEdit | addHandler | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupGrid.tsx | 424 |
 | g | pastingCell | pastingCell | addHandler | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupGrid.tsx | 425 |
@@ -94,8 +94,8 @@
 | g | scrollPositionChanged | onScroll | addHandler | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupGrid.tsx | 428 |
 | g.hostElement | click | clickHandler | addEventListener | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupGrid.tsx | 429 |
 | ColumnLayoutModal | onSave | <arrow> settings.filter,saveTitleSet({menuId:MENU_ID,sheetName:SHEETS.MAIN,columnType:TITLESET_COLUMN_TYPE,rows:visible.map((s,i)=>({name:s.COLUMN_NAME,sortOrderNo:i+1,colWidth:s.COL_WIDTH,cellColor:s.CELL_COLOR,textColor:s.TEXT_COLOR,})),}).then,saveTitleSet,visible.map,useMessageStore.getState().setAlert,useMessageStore.getState | jsx | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupModals.tsx | 132 |
-| PriceBatchInputModal | onSaved | onBatchSaved | jsx | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupModals.tsx | 190 |
-| ExchangeRateModal | onSavedClose | onExchangeSaved | jsx | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupModals.tsx | 199 |
+| PriceBatchInputModal | onSaved | onBatchSaved | jsx | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupModals.tsx | 193 |
+| ExchangeRateModal | onSavedClose | onExchangeSaved | jsx | features/demand/src/pages/sales-price-model-group/components/SalesPriceModelGroupModals.tsx | 202 |
 | SalesPriceModelGroupForm | onSearch | handleSearch | jsx | features/demand/src/pages/sales-price-model-group/SalesPriceModelGroup.tsx | 272 |
 | SalesPriceModelGroupGrid | onPopupCellDblClick | handlePopupCellDblClick | jsx | features/demand/src/pages/sales-price-model-group/SalesPriceModelGroup.tsx | 333 |
 | SalesPriceModelGroupModals | onColumnSettingSaved | <arrow> clearGrid,queryClient.invalidateQueries,fetchGridLayout | jsx | features/demand/src/pages/sales-price-model-group/SalesPriceModelGroup.tsx | 350 |
@@ -157,11 +157,13 @@
 | LBL00111 | 2 |
 | LBL00627 | 2 |
 | LBL01274 | 3 |
-| LBL01092 | 1 |
+| LBL01092 | 3 |
+| LBL01328 | 2 |
 | LBL00112 | 1 |
 | LBL00044 | 1 |
 | LBL00080 | 1 |
 | LBL00011 | 1 |
+| LBL00618 | 2 |
 | LBL00045 | 1 |
 | MSG00001 | 1 |
 | MSG00004 | 1 |

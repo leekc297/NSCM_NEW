@@ -5,7 +5,15 @@
 #   --apply 없으면 미리보기만.
 import os, re, csv, sys, pyodbc
 
-ROOT = r"C:\Projects\NSCM"
+# 2026-12-03 VMO 20261203034432_SELF: 프로젝트 루트 = vibe_ctx.project_root()(NSCM = 종전 값). import 실패 = 종전 값
+_HARNESS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Harness")
+try:
+    if _HARNESS_DIR not in sys.path:
+        sys.path.append(_HARNESS_DIR)
+    import vibe_ctx as _vc
+    ROOT = _vc.project_root()
+except Exception:
+    ROOT = r"C:\Projects\NSCM"
 SRC = os.path.join(ROOT, "GSCM")
 FQ = os.path.join(SRC, "_asis_local", "04.WSL", "FoxQuery")
 APPLY = "--apply" in sys.argv

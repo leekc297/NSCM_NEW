@@ -11,7 +11,7 @@
 | features/supply/src/pages/stock-osp/components/modals/ExcelUploadModal.tsx | component | 370 |
 | features/supply/src/pages/stock-osp/components/OspStockGrid.tsx | component | 43 |
 | features/supply/src/pages/stock-osp/components/PackHoldStockGrid.tsx | component | 206 |
-| features/supply/src/pages/stock-osp/components/StockOspForm.tsx | component | 327 |
+| features/supply/src/pages/stock-osp/components/StockOspForm.tsx | component | 326 |
 | features/supply/src/pages/stock-osp/hooks/useStockOspValidation.ts | hook | 46 |
 | features/supply/src/pages/stock-osp/index.ts | index | 2 |
 | features/supply/src/pages/stock-osp/stock-osp.constants.ts | constants | 124 |
@@ -58,8 +58,8 @@
 | CustomDropdown | onChange | <arrow> set,pickMulti(picked).join,pickMulti | jsx | features/supply/src/pages/stock-osp/components/StockOspForm.tsx | 252 |
 | SearchArea | onSearch | onSearch | jsx | features/supply/src/pages/stock-osp/components/StockOspForm.tsx | 264 |
 | CustomDropdown | onChange | <arrow> onDivisionChange,str | jsx | features/supply/src/pages/stock-osp/components/StockOspForm.tsx | 279 |
-| CustomDropdown | onChange | <arrow> set,pickMulti | jsx | features/supply/src/pages/stock-osp/components/StockOspForm.tsx | 300 |
-| PeriodRangePicker | onChange | <arrow> set | jsx | features/supply/src/pages/stock-osp/components/StockOspForm.tsx | 317 |
+| CustomDropdown | onChange | <arrow> set,pickMulti | jsx | features/supply/src/pages/stock-osp/components/StockOspForm.tsx | 299 |
+| PeriodRangePicker | onChange | <arrow> set | jsx | features/supply/src/pages/stock-osp/components/StockOspForm.tsx | 316 |
 | StockOspForm | onSearch | handleSearch | jsx | features/supply/src/pages/stock-osp/StockOspPage.tsx | 264 |
 | StockOspForm | onItemSearch | <arrow> setOpenItem | jsx | features/supply/src/pages/stock-osp/StockOspPage.tsx | 265 |
 | StockOspForm | onDivisionAuth | setDivisionAuth | jsx | features/supply/src/pages/stock-osp/StockOspPage.tsx | 266 |

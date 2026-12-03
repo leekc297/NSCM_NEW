@@ -1,0 +1,37 @@
+# file_path=C:\Projects\NSCM\Doc\vm_multi_project\p4\_w8\scan.py
+import os, re, sys
+sys.stdout.reconfigure(encoding='utf-8')
+V = r'C:\Projects\NSCM\tools\Harness\verify'
+
+
+def show(f, a, b):
+    L = open(os.path.join(V, f), encoding='utf-8').read().split('\n')
+    print('-----', f, a, b)
+    for i in range(a - 1, min(b, len(L))):
+        print(i + 1, L[i].rstrip()[:220])
+
+
+show('grid_absent_guard.py', 158, 170)
+for f in ['g2_asis.py', 'judge_e4f1_selftest.py', 'judge_lockfile_selftest.py', 'judge_popup_selftest.py', 'gen_expect.py', 'gen_expect_recall.py']:
+    L = open(os.path.join(V, f), encoding='utf-8').read().split('\n')
+    for i, l in enumerate(L[:40]):
+        if re.search(r'ROOT|HERE|sys\.path', l):
+            print(f, i + 1, l[:200])
+SID = re.compile(r"\[A-Z\]|DMF\||SCP\||\\d\{4\}|[A-Z]{3}\d{4}")
+for f in ['f10_check.py', 'facts_append_tables.py', 'facts_cellclear.py', 'facts_combovalues.py', 'facts_prereq.py', 'formscen_scan.py',
+          'g2_asis.py', 'gen_candidate_scan.py', 'gen_param_map_manual.py', 'grid_absent_guard.py', 'judge_e4f1_selftest.py', 'ledger_guard.py']:
+    L = open(os.path.join(V, f), encoding='utf-8').read().split('\n')
+    for i, l in enumerate(L[:270]):
+        if SID.search(l) and ('re.' in l or 'compile' in l or 'match' in l or "r'" in l or 'r"' in l):
+            print('SID', f, i + 1, l.strip()[:200])
+for f in ['facts_cellclear.py', 'facts_prereq.py', 'llm_desc.py']:
+    L = open(os.path.join(V, f), encoding='utf-8').read().split('\n')
+    for i, l in enumerate(L[:100]):
+        if re.search(r'GSCM|nscm-fe|nscm-be', l):
+            print('PATH', f, i + 1, l.strip()[:200])
+L = open(os.path.join(V, 'keyset_guard.py'), encoding='utf-8').read().split('\n')
+for i, l in enumerate(L[:20]):
+    print('KG', i + 1, l[:200])
+src = open(r'C:\Projects\NSCM\tools\Harness\vibe_ctx.py', encoding='utf-8').read()
+i = src.index('def _read_json')
+print(src[i:i + 300])

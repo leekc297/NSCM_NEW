@@ -8,8 +8,10 @@
 //   --no-claude : Claude 호출 없이 생성·게이트까지만 (골격 상태 확인용)   --e2e : FE/BE 가 떠 있을 때 스모크 실행까지
 //   산출: Doc/gen/<ID>/PIPELINE.md (단계별 결과·소요·다음 할 일), 종료코드 0=전부 PASS / 1=사람 확인 필요
 const fs = require('fs'); const path = require('path'); const { spawnSync } = require('child_process');
+// 2026-12-03 VMO 20261202234729_SELF: harness.json 기본 경로 = vibe-ctx.harnessFile()(NSCM = 종전 tools/Harness/harness.json). 해석 실패 = 종전 경로
+const HARNESS_JSON = (() => { try { return require(path.join(__dirname, '..', 'VibeManager', 'vibe-ctx')).harnessFile(); } catch (_) { return path.join(__dirname, 'harness.json'); } })();
 const a = process.argv.slice(2); const opt = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
-const cfgPath = opt('--config', path.join(__dirname, 'harness.json')); const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8').replace(/^﻿/, ''));
+const cfgPath = opt('--config', HARNESS_JSON); const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8').replace(/^﻿/, ''));
 const ID = (a.find(x => !x.startsWith('--') && !['--max', '--config', '--phase', '--design'].includes(a[a.indexOf(x) - 1])) || '').toUpperCase(); if (!ID) { console.error('화면ID'); process.exit(2); }
 const PH = String(opt('--phase', '')).split(',').map(x => parseInt(x, 10)).filter(n => n >= 1 && n <= 8); const want = n => !PH.length || PH.includes(n);
 const MAX = opt('--max', '3'); const E2E = a.includes('--e2e'); const NOCLAUDE = a.includes('--no-claude');

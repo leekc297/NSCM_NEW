@@ -1,0 +1,80 @@
+{
+  "id": "20261202154632_SELF_2",
+  "at": "2026-12-02T15:46:32+09:00",
+  "ms": 1796193992894,
+  "source": "self",
+  "status": "pending",
+  "sig": "open text rule single source",
+  "title": "남은 일 문장 판정 규칙을 JS(orch-history.js)와 Python(improve_discover.py) 두 벌로 두지 않고 규칙 파일 1개와 공용 표본으로 맞춤",
+  "evidence": "orch-history.js:77 RX_DESC 의 남김 예외 = 남(?:김|음|아|았|습). improve_discover.py:101 RX_DESC = 남(?:[김음아았습깁]|겼(?!던)), :100 주석 'orch-history.js RX_DESC 와 같은 예외'. improve_discover.py:103 RX_STAY, :104~109 RX_DESC2 는 JS 에 없음. JS :77 의 '미확인, 미실행, 미측정' 나열 지움은 Python 에 없음. session_work_scan.py:1587 은 improve_discover.py RX_DESC2 를 가져다 씀. known 의 대기 안 '남은 일 판정: 남은 것은 없습니다로 끝나는 끝난 보고를 남은 일에서 뺌' 도 같은 규칙에 예외 1개를 더하는 안임",
+  "targets": [
+    "tools/Harness/rules/open_text_rules.json",
+    "tools/VibeManager/orch-history.js",
+    "tools/Harness/verify/improve_discover.py",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_s6_group.js"
+  ],
+  "before_after": "전: 같은 남은 일 예외식을 orch-history.js:77~83 과 improve_discover.py:99~109 에 따로 적음. 후: 예외식(desc, stay, desc2, selftest, cases, rule)과 표본 문장(문장, 남은 일 여부)을 open_text_rules.json 에 두고, 두 파일이 시작할 때 읽음. 파일이 없거나 읽기 실패면 지금 식을 그대로 씀. t_orch_history.js 와 improve_discover.py --selftest 가 같은 표본 전체를 돌려 판정이 같은지 봄. 표본에는 D1_SAMPLES 와 '원인은 미확인으로 남겼다', '미확인으로 남깁니다' 를 넣음",
+  "verify": "python tools/Harness/verify/improve_discover.py --selftest: 반영 전 ALL PASS(2026-12-02 15:4x 실행) → 반영 뒤 ALL PASS에 공용 표본 대조 줄 1개 늘어남. node tools/VibeManager/test/t_orch_history.js: 공용 표본 대조 사례 반영 전 0건 → 반영 뒤 표본 수만큼 늘어남. '원인은 미확인으로 남겼다' 판정 JS·Python 일치 여부는 반영 전 미측정",
+  "rollback": "orch-history.js, improve_discover.py, t_orch_history.js 를 반영 전 사본으로 되돌리고 open_text_rules.json 을 지움",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "남은 일, 미확인 문장 판정 오판 수정 절이 11-29~12-01 사이 orch-history.js 4절(11-29 07:20, 11-30 09:10, 11-30 09:18 31차, 11-30 12:19), improve_discover.py, session_work_scan.py 5절(11-30 RX_DESC2, 11-30 D1, 11-30 17:31 D1·D7, 12-01 남은 일 탐지기 동작 설명, 12-01 14:04 F6)으로 9절. 같은 예외를 두 언어에 따로 더하며 두 식이 서로 달라짐",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    "tools/Harness/rules/open_text_rules.json"
+  ],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "self": true,
+  "check": "S9",
+  "selfKey": "S9|file|orch-history.js",
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "orch-history.js",
+        "fn": "isUnverifiedSentence"
+      },
+      {
+        "file": "improve_discover.py",
+        "fn": "record_open"
+      },
+      {
+        "file": "improve_discover.py",
+        "fn": "changelog_open"
+      }
+    ],
+    "events": []
+  },
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_s6_group.js"
+  ],
+  "waitNote": "앞 차례 대기: 20261202131535_SELF"
+}

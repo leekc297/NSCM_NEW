@@ -14,7 +14,7 @@
 | features/demand/src/pages/metal-link-price/components/modals/MetalLinkTemplateModal.tsx | component | 231 |
 | features/demand/src/pages/metal-link-price/components/modals/metalLinkTemplateModalStore.ts | store | 25 |
 | features/demand/src/pages/metal-link-price/components/modals/MetalLinkVersionModal.module.scss | component | 39 |
-| features/demand/src/pages/metal-link-price/components/modals/MetalLinkVersionModal.tsx | component | 301 |
+| features/demand/src/pages/metal-link-price/components/modals/MetalLinkVersionModal.tsx | component | 302 |
 | features/demand/src/pages/metal-link-price/components/modals/metalLinkVersionModalStore.ts | store | 57 |
 | features/demand/src/pages/metal-link-price/index.ts | index | 2 |
 | features/demand/src/pages/metal-link-price/metal-link-price.constants.ts | constants | 313 |
@@ -67,9 +67,9 @@
 | SearchArea | onSearch | handleFind | jsx | features/demand/src/pages/metal-link-price/components/modals/MetalLinkVersionModal.tsx | 213 |
 | CustomDropdown | onChange | <arrow> setSearchParams,String | jsx | features/demand/src/pages/metal-link-price/components/modals/MetalLinkVersionModal.tsx | 226 |
 | PeriodField | onChange | <arrow> setSearchParams | jsx | features/demand/src/pages/metal-link-price/components/modals/MetalLinkVersionModal.tsx | 235 |
-| InputField | onChange | <arrow> setSearchParams | jsx | features/demand/src/pages/metal-link-price/components/modals/MetalLinkVersionModal.tsx | 246 |
-| Button | onClick | modalClose | jsx | features/demand/src/pages/metal-link-price/components/modals/MetalLinkVersionModal.tsx | 283 |
-| Button | onClick | handleApply | jsx | features/demand/src/pages/metal-link-price/components/modals/MetalLinkVersionModal.tsx | 293 |
+| InputField | onChange | <arrow> setSearchParams | jsx | features/demand/src/pages/metal-link-price/components/modals/MetalLinkVersionModal.tsx | 247 |
+| Button | onClick | modalClose | jsx | features/demand/src/pages/metal-link-price/components/modals/MetalLinkVersionModal.tsx | 284 |
+| Button | onClick | handleApply | jsx | features/demand/src/pages/metal-link-price/components/modals/MetalLinkVersionModal.tsx | 294 |
 | MetalLinkPriceForm | onSubmit | handleSearch | jsx | features/demand/src/pages/metal-link-price/MetalLinkPrice.tsx | 277 |
 | MetalLinkVersionModal | onApply | <arrow> setSearchParams | jsx | features/demand/src/pages/metal-link-price/MetalLinkPrice.tsx | 345 |
 | FcstUploadModal | onSave | <arrow> useSessionStore.getState,apiClient.post,Number | jsx | features/demand/src/pages/metal-link-price/MetalLinkPrice.tsx | 363 |

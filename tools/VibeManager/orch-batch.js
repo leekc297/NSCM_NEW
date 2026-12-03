@@ -13,7 +13,7 @@ const fs = require('fs'); const path = require('path');
 let errlog = { note() { } }; try { errlog = require('./orch-errlog'); } catch { /* 없음 */ }
 const propState = require('./orch-propstate'); const pt = require('./orch-proptarget'); // 개선안 20261130114449_SELF: 대상 경로 정리, 삭제 판정
 const PAR_MAX = 10; /** 마지막 반영 차례의 부하 제한 { n, why, ms } */ let capInfo = null; const setCap = c => { capInfo = c; }; /** 마지막 건수 선택의 처리 결과(카드 표시) */ let parNote = null; const setParNote = t => { parNote = t ? { text: t, ms: Date.now() } : null; };
-const DEF = { batchMode: true, batchSettleMin: 10, batchScopeMaxMin: 60, batchStuckHours: 12 };
+const DEF = { batchMode: true, batchSettleMin: 10, batchScopeMaxMin: 60, batchStuckHours: 12 }; // 재시도 상한 = orch.rerunMax(기본 2), batchRetryMax 는 덮어쓸 때만(개선안 20261203002427_SELF)
 let getPaths = null; const init = o => { getPaths = o.paths; }; const ready = () => !!getPaths; const P = () => getPaths();
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return d; } };
 const writeJson = (f, v) => { try { fs.mkdirSync(path.dirname(f), { recursive: true }); require('./fs-retry').writeFileSyncRetry(f + '.t', JSON.stringify(v, null, 1), 'utf8'); require('./fs-retry').renameSyncRetry(f + '.t', f); } catch (e) { errlog.note('orch-batch', 'writeJson', e); } };
@@ -24,7 +24,7 @@ const two = n => String(n).padStart(2, '0');
 const nowLocal = ms => { const d = new Date(ms || Date.now()); return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())} ${two(d.getHours())}:${two(d.getMinutes())}:${two(d.getSeconds())}`; };
 const reqF = () => path.join(P().vibeDir, 'orch', 'batch_requests.json'); const reqs = () => { const a = readJson(reqF(), []); return Array.isArray(a) ? a : []; };
 const orch = () => path.join(P().vibeDir, 'orch'); const stF = () => path.join(orch(), 'batch.json'); const mdF = id => path.join(orch(), 'batches', `${id}.md`);
-const cfg = () => Object.assign({}, DEF, (readJson(path.join(P().root, 'tools', 'Harness', 'harness.json'), {}) || {}).orch || {});
+const cfg = () => Object.assign({}, DEF, (readJson(require('./vibe-ctx').harnessFileOf(P()), {}) || {}).orch || {});
 const on = () => ready() && cfg().batchMode !== false;
 const state = () => readJson(stF(), null);
 const SPEED = /속도|소요 ?시간|시간 단축|느려|느린|빨라|동시 실행|나눠 실행|대기 시간|작업자 (?:수|최대)/;
@@ -43,7 +43,7 @@ function ended(p, x) {
 }
 function mdWrite(st, x, tail) {
   const row = id => { const p = x.get(id); const q = p ? propState.lastOf(p, x.get, true) : null; return `| ${st.order ? st.order.indexOf(id) + 1 : '-'} | ${id} | ${String((p && p.title) || '').replace(/\|/g, '/').slice(0, 90)} | ${(p && ended(q || p, x)) || (p && p.status) || '없음'} |`; };
-  const sk = skipped(st.id); const L = [`# ${st.topic} BATCH JOB ${st.id}`, '', `- ${st.fixedAt ? `범위 확정 ${st.fixedAt}` : '범위 확정 중'} · 항목 ${st.ids.length}개 · 시작 ${st.at}`, `- 진행 ${(st.order || st.ids).filter(id => ended(x.get(id), x)).length}/${(st.order || st.ids).length} · 단계 ${st.phase} · 기록 시각 ${nowLocal(x.now)}`, `- 플랜: ${st.planNote || '(없음)'}`, ...(st.req ? [`- 요청: ${st.req.title}${st.req.sessions.length ? ` · 세션 ${st.req.sessions.map(s => s.title).join(', ')}` : ''}`, `- 범위: ${st.scopeNote || ''}`, ...((st.human || []).map(h => `- 사람 결정: ${h.title} / ${h.question || ''}`)), ...((st.done || []).map(h => `- 이미 반영: ${h.title} / ${h.why || ''}`)), ...((st.rest || []).map(h => `- 상한을 넘어 남은 것: ${h}`))] : []), '', '| 순서 | 개선안 | 제목 | 상태 |', '|---|---|---|---|', ...(st.order || st.ids).map(row), '', `추가 항목(마무리 뒤 일괄) ${(st.deferred || []).length}개: ${(st.deferred || []).join(', ') || '없음'}`, ...(sk.length ? ['', `등록하지 않은 추가 항목 ${sk.length}개`, ...sk.map(k => `- ${k.title}(${k.why}, ${k.from})`)] : []), ...(tail ? ['', tail] : []), ''];
+  const sk = skipped(st.id); const L = [`# ${st.topic} BATCH JOB ${st.id}`, '', `- ${st.fixedAt ? `범위 확정 ${st.fixedAt}` : '범위 확정 중'} · 항목 ${st.ids.length}개 · 시작 ${st.at}`, `- 진행 ${(st.order || st.ids).filter(id => ended(x.get(id), x)).length}/${(st.order || st.ids).length} · 단계 ${st.phase} · 기록 시각 ${nowLocal(x.now)}`, `- 플랜: ${st.planNote || '(없음)'}`, ...(st.req ? [`- 요청: ${st.req.title}${st.req.sessions.length ? ` · 세션 ${st.req.sessions.map(s => s.title).join(', ')}` : ''}`, `- 범위: ${st.scopeNote || ''}`, ...((st.human || []).map(h => `- 사람 결정: ${h.title} / ${h.question || ''}`)), ...((st.done || []).map(h => `- 이미 반영: ${h.title} / ${h.why || ''}`)), ...((st.rest || []).map(h => `- 상한을 넘어 남은 것: ${h}`))] : []), '', '| 순서 | 개선안 | 제목 | 상태 |', '|---|---|---|---|', ...(st.order || st.ids).map(row), '', `추가 항목(마무리 뒤 일괄) ${(st.deferred || []).length}개: ${(st.deferred || []).join(', ') || '없음'}`, ...(sk.length ? ['', `등록하지 않은 추가 항목 ${sk.length}개`, ...sk.map(k => `- ${k.title}(${k.why}, ${k.from})`)] : []), ...((st.retryLog || []).length ? ['', `실패 재시도 ${st.retryLog.length}건`, ...st.retryLog.map(r => `- ${r.at} ${r.id} ${r.n}회: ${r.why}`)] : []), ...(tail ? ['', tail] : []), ''];
   try { fs.mkdirSync(path.dirname(mdF(st.id)), { recursive: true }); fs.writeFileSync(mdF(st.id), L.join('\n'), 'utf8'); } catch (e) { errlog.note('orch-batch', 'md', e); }
 }
 function planPrompt(st, x, busyNote) {
@@ -53,9 +53,26 @@ function planPrompt(st, x, busyNote) {
     '1) 항목마다 대상 파일의 지금 내용과 이미 반영된 것(Doc/verify/_ENGINE_MASTER.md, tools/VibeManager/CHANGELOG.md)을 확인한다. 2) 다른 항목의 결과가 있어야 하는 것, 같은 파일을 고치는 것을 보고 하나씩 진행할 순서를 정한다(결과 누락을 막는 것, 다른 항목의 바탕이 되는 것 먼저). 3) 같은 내용이 겹치면 겹침으로 적는다(목록에서 빼지 않음). 4) deps 에 먼저 끝나야 하는 항목을 적는다(없으면 빈 객체). 결과를 읽거나, 같은 함수를 부르거나, 같은 규칙을 바꾸는 관계를 빠짐없이 적는다. 병렬로 같이 해도 되는지 이 값으로 정한다.',
     '범위 밖에서 더 필요한 것은 extra 에 적는다. 이 BATCH JOB이 끝난 뒤 일괄로 진행한다.',
     busyNote || '', ...(st.req ? ['[사용자 요청]', st.req.text || st.req.title] : []), '[항목]', JSON.stringify(items, null, 1),
-    '결과는 마지막에 JSON 블록 하나: {"order": ["개선안 id 전부, 진행 순서"], "deps": {"id": ["먼저 끝나야 하는 id"]}, "why": "순서 이유 3줄 안", "overlap": [["id","id","이유"]], "extra": ["…"]}'].join('\n');
+    '시작 전 원문 해시가 필요한 파일, 폴더가 있으면 start_sha 에 저장소 상대 경로로 적는다. run 진입 때 VMO 가 이 경로와 항목 targets 의 sha256 을 batches/<id>_start_sha.json 에 기록한다.',
+    '결과는 마지막에 JSON 블록 하나: {"order": ["개선안 id 전부, 진행 순서"], "deps": {"id": ["먼저 끝나야 하는 id"]}, "why": "순서 이유 3줄 안", "overlap": [["id","id","이유"]], "extra": ["…"], "start_sha": ["경로"]}'].join('\n');
 }
 const uniq = a => [...new Set(a)];
+// 개선안 20261202223612_SELF: 플랜 문장에만 있던 시작 전 해시를 run 진입 때 기록함. 대상 = 플랜 start_sha 경로(파일, 폴더) + 목록 항목 targets. 없는 파일도 행으로 남김(sha256 null)
+const SHA_MAX = 5000; const shaF = id => path.join(orch(), 'batches', `${id}_start_sha.json`);
+function startSha(st, x) {
+  try {
+    const f = shaF(st.id); if (fs.existsSync(f)) return null; const root = P().root; const crypto = require('crypto'); const get = x && x.get ? x.get : () => null;
+    const want = uniq([...(st.shaTargets || []).map(pt.norm), ...(st.order || st.ids || []).flatMap(id => pt.targets(get(id)))].filter(t => t && !/[*?]/.test(t)));
+    const rows = []; const seen = new Set();
+    const add = rel => { if (seen.has(rel) || rows.length >= SHA_MAX) return; seen.add(rel); const a = path.join(root, rel); let st2 = null; try { st2 = fs.statSync(a); } catch { /* 없음 */ }
+      if (st2 && st2.isDirectory()) { let ns = []; try { ns = fs.readdirSync(a); } catch { /* 없음 */ } for (const n of ns.sort()) if (!/^(?:node_modules|\.git)$/.test(n)) add(`${rel.replace(/\/+$/, '')}/${n}`); return; }
+      let sha = null; try { if (st2) sha = crypto.createHash('sha256').update(fs.readFileSync(a)).digest('hex'); } catch (e) { errlog.note('orch-batch', 'startSha', e); }
+      rows.push({ path: rel, exists: !!st2, bytes: st2 ? st2.size : null, sha256: sha }); };
+    for (const t of want) add(t.replace(/\/+$/, ''));
+    writeJson(f, { id: st.id, at: nowLocal(), targets: want.length, n: rows.length, cut: rows.length >= SHA_MAX, rows });
+    st.startSha = path.relative(root, f).split(path.sep).join('/'); return f;
+  } catch (e) { errlog.note('orch-batch', 'startSha', e); return null; }
+}
 // ── 사용자 BATCH JOB(2026-11-30 사용자 지시 'VMO 에서 VM 기능개선 BATCH JOB을 진행하고 싶을 때') ──
 //   요청 글과 고른 Claude 세션(데스크톱, VS Code)의 남은 작업, 지금 대기 개선안을 한 목록으로 확정 → 플랜 → (선택: 사람 확인) → 순차 반영 → 마무리
 //   진행 중인 BATCH JOB이 있으면 그 뒤 차례. 아직 범위를 확정하지 않은 자동 BATCH JOB은 요청이 먼저
@@ -63,21 +80,70 @@ const uniq = a => [...new Set(a)];
 function request(o) {
   o = o || {}; const text = String(o.text || '').trim(); const ses = (o.sessions || []).filter(s => s && s.id).slice(0, 8); if (!text && !ses.length && !o.pending) return { error: '요청 글, 세션, 대기 개선안 중 하나는 있어야 함' };
   const a = reqs(); const d = new Date(); let id = `BQ${d.getFullYear()}${two(d.getMonth() + 1)}${two(d.getDate())}_${two(d.getHours())}${two(d.getMinutes())}${two(d.getSeconds())}`; while (a.some(r => r.id === id)) id += 'x';
-  a.push({ id, at: nowLocal(), after: String(o.after || '').trim(), title: String(o.title || text.split('\n')[0] || (ses[0] && ses[0].title) || '대기 개선안').slice(0, 80), text: text.slice(0, 12000), sessions: ses, pending: !!o.pending, confirm: !!o.confirm }); writeJson(reqF(), a);
+  a.push({ id, at: nowLocal(), after: String(o.after || '').trim(), gate: String(o.gate || '').trim(), title: String(o.title || text.split('\n')[0] || (ses[0] && ses[0].title) || '대기 개선안').slice(0, 80), text: text.slice(0, 12000), sessions: ses, pending: !!o.pending, confirm: !!o.confirm }); writeJson(reqF(), a);
   const st = state(); if (st && st.phase === 'scope' && !st.req) { for (const f of [stF(), mdF(st.id)]) try { fs.unlinkSync(f); } catch { /* 없음 */ } }
   return { id, queued: !!(state()) };
+}
+// 2026-12-02 사용자 지시('앞으로는 GATE_PASS 누락되지 않도록'): 요청 gate = 이 BATCH JOB 이 마무리 때 만들어야 하는 파일(다음 요청의 after).
+// 마무리 때 없으면 'GATE 판정' 요청 1건을 줄 맨 앞에 올림(앞 BATCH JOB 기록과 결과를 읽고, 이 BATCH JOB 산출과 무관한 변경은 빼고 다시 판정). 그래도 없으면 막힌 요청을 알리고 gate_blocked.jsonl 에 남김
+const GATE_TRY_MAX = 1;
+function gatePrompt(st, r, blocked) {
+  return [`${r.title} 의 GATE 판정. 앞 BATCH JOB ${st.id} 가 마무리됐는데 GATE 파일 ${r.gate} 가 없음. 이 파일이 있어야 대기 요청 ${blocked.length}건(${blocked.map(q => q.title).join(', ').slice(0, 400)})이 시작함.`,
+    `읽을 것: .vibe/orch/batches/${st.id}.md(항목, 사람 결정, 마무리 줄), 결과 폴더 ${path.posix.dirname(r.gate)}/ 의 REPORT, 앞 요청 본문의 마무리 조건(아래).`,
+    '판정 방법: 마무리 조건을 한 줄씩 다시 확인하고 값, 시각, 출처를 적는다. 실패 항목은 원인을 셋으로 나눈다. (가) 이 BATCH JOB 산출과 무관한 변경(다른 세션, VMO 자체 기록 .vibe/orch, 사용자 지시 기록 user_checks.json·user_rules.json, 사용자 파일). (나) 검사 도구가 만든 부산물(문장 검사 결과 csv 같은 보조 파일). (다) 이 BATCH JOB 결과의 실제 결함. 결과 폴더 밖 변경은 이 BATCH JOB 항목들이 반영한 파일(개선안 result.changed_files)만 센다.',
+    '(가), (나)만 남으면 GATE 파일을 만든다(첫 줄 시각, 다음 줄부터 판정 근거). REPORT 에 \'GATE 판정\' 절을 붙여 같은 내용을 적는다. (다)가 1건이라도 있으면 고칠 수 있는 것은 고치고 다시 판정한다. 못 고치면 GATE 파일을 만들지 않고 human 에 항목, 근거, 권장안을 적는다.',
+    'items 는 1건: GATE 판정과 GATE 파일 작성(targets = GATE 파일, REPORT). 측정하지 않은 값은 미측정으로 적는다.',
+    '[앞 요청 본문]', String(r.text || '').slice(0, 6000)].join('\n');
+}
+function gateCheck(st, x) {
+  const r = st && st.req; if (!r || !r.gate) return null; const gp = path.resolve(P().root, r.gate); if (fs.existsSync(gp)) return null;
+  const blocked = reqs().filter(q => q.after && path.resolve(P().root, q.after) === gp); const tries = Number(r.gateTry) || 0;
+  if (tries < GATE_TRY_MAX) {
+    const a = reqs(); let id = `${r.gateOf || r.id}g${tries + 1}`; while (a.some(q => q.id === id)) id += 'x';
+    a.unshift({ id, at: nowLocal(x.now), after: '', gate: r.gate, gateTry: tries + 1, gateOf: r.gateOf || r.id, title: `${String(r.title).replace(/ GATE 판정$/, '')} GATE 판정`.slice(0, 80), text: gatePrompt(st, r, blocked).slice(0, 12000), sessions: [], pending: false, confirm: false }); writeJson(reqF(), a);
+    x.say(`BATCH JOB ${r.title}: GATE 파일 ${r.gate} 없음. GATE 판정 요청을 맨 앞에 올림(대기 요청 ${blocked.length}건 차단 중)`); return { retry: id, blocked: blocked.length };
+  }
+  const msg = `BATCH JOB ${r.title}: GATE 판정 뒤에도 ${r.gate} 없음. 대기 요청 ${blocked.length}건 차단. 사람 확인 필요(.vibe/orch/batches/${st.id}.md)`;
+  try { fs.appendFileSync(path.join(orch(), 'gate_blocked.jsonl'), JSON.stringify({ at: nowLocal(x.now), id: st.id, req: r.id, gate: r.gate, blocked: blocked.map(q => q.id) }) + '\n', 'utf8'); } catch (e) { errlog.note('orch-batch', 'gateBlocked', e); }
+  x.say(msg); return { blocked: blocked.length, msg };
+}
+/** 막힌 요청: after 파일이 없고 그 파일을 만들 요청(gate 가 같은 요청, 진행 중 BATCH JOB 포함)도 없음 */
+function orphanOf(r, st) {
+  if (!r.after) return false; const ap = path.resolve(P().root, r.after); if (fs.existsSync(ap)) return false;
+  const same = q => q && q.gate && path.resolve(P().root, q.gate) === ap; return !(same(st && st.req) || reqs().some(same));
+}
+// 개선안 20261202133236_SELF(규칙 R342): 선행 파일을 만들 요청(진행 중 BATCH JOB 먼저, 다음 대기 줄에서 gate 가 같은 요청)의 id, 제목. 없으면 null
+function producerOf(r, st) {
+  if (!r.after) return null; const ap = path.resolve(P().root, r.after);
+  const same = q => q && q.id !== r.id && q.gate && path.resolve(P().root, q.gate) === ap; const q = same(st && st.req) ? st.req : reqs().find(same);
+  return q ? { id: q.id, title: q.title || '' } : null;
+}
+// 개선안 20261202133237_SELF(규칙 R342): 막힌 요청은 카드 표시만 하던 것을 요청마다 1회 gate_blocked.jsonl 기록, 알림, 사건(R4 대기 지연)으로 올림. 다시 올리지 않게 기록 키(req id, after)를 batch_orphan_seen.json 에 남김
+const orphanSeenF = () => path.join(orch(), 'batch_orphan_seen.json');
+function orphanCheck(st, x) {
+  const seen = readJson(orphanSeenF(), {}) || {}; const out = [];
+  for (const r of reqs()) {
+    if (!orphanOf(r, st)) continue; const key = `${r.id}|${r.after}`; if (seen[key]) continue;
+    const msg = `BATCH JOB 대기 요청 ${r.title}: 선행 파일 ${r.after} 없음. 이 파일을 만들 요청도 줄에 없음. 사람 확인 필요(.vibe/orch/batch_requests.json)`;
+    try { fs.appendFileSync(path.join(orch(), 'gate_blocked.jsonl'), JSON.stringify({ at: nowLocal(x.now), kind: 'orphan', id: (st && st.id) || '', req: r.id, after: r.after, title: r.title }) + '\n', 'utf8'); } catch (e) { errlog.note('orch-batch', 'orphanLog', e); }
+    x.say(msg); let inc = null;
+    try { const raise = x.raise || ((rule, o) => require('./orch-watch').raise(rule, o)); inc = raise('R4', { screen: '', sig: `R4|BATCH|orphan|${r.id}`, title: `BATCH JOB 대기 요청 막힘. ${r.title}: 선행 파일 ${r.after} 없음, 만들 요청 없음`.slice(0, 200), detail: msg, evidence: { req: r.id, after: r.after, batch: (st && st.id) || '', file: '.vibe/orch/batch_requests.json', log: '.vibe/orch/gate_blocked.jsonl' } }); } catch (e) { errlog.note('orch-batch', 'orphanRaise', e); }
+    seen[key] = { at: nowLocal(x.now), inc: (inc && inc.id) || '' }; out.push(r.id);
+  }
+  if (out.length) { const ks = Object.keys(seen); for (const k of ks.slice(0, Math.max(0, ks.length - 200))) delete seen[k]; writeJson(orphanSeenF(), seen); }
+  return out;
 }
 function cancelRequest(id) { const a = reqs(); const b = a.filter(r => r.id !== id); writeJson(reqF(), b); return a.length !== b.length; }
 const INTAKE_MAX = 40;
 /** 고른 세션의 요청과 마지막 답변을 추려 적음(개선안 20261130112712_SELF). 반환 { 세션 id: 저장소 기준 경로 }. 만들지 못한 세션은 빠지고 종전 방식으로 진행 */
 async function sessionDigests(st) {
-  const out = {}; const py = path.join(P().root, 'tools', 'Harness', 'verify', 'session_work_scan.py'); const ses = (st.req && st.req.sessions) || [];
+  const out = {}; const py = path.join(path.dirname(require('./vibe-ctx').harnessFileOf(P())), 'verify', 'session_work_scan.py'); const ses = (st.req && st.req.sessions) || [];
   if (!ses.length || !fs.existsSync(py)) return out; const dir = path.join(orch(), 'batches', `${st.id}_sessions`);
   await Promise.all(ses.map(s => new Promise(done => {
     const id = String(s.id || ''); if (!/^[\w-]{4,64}$/.test(id)) return done(); const f = path.join(dir, `${id}.md`);
     try {
       fs.mkdirSync(dir, { recursive: true }); fs.rmSync(f, { force: true });
-      require('child_process').execFile(process.env.VM_PYTHON || 'python', [py, '--digest', id, '--out', f], { cwd: P().root, windowsHide: true, timeout: 120000, maxBuffer: 4194304, env: Object.assign({}, process.env, { PYTHONIOENCODING: 'utf-8' }) }, (e, so) => {
+      require('./proc-registry').cp('orch-batch').execFile(process.env.VM_PYTHON || 'python', [py, '--digest', id, '--out', f], { cwd: P().root, windowsHide: true, timeout: 120000, maxBuffer: 4194304, env: Object.assign({}, process.env, { PYTHONIOENCODING: 'utf-8' }) }, (e, so) => {
         if (!e && fs.existsSync(f)) out[id] = path.relative(P().root, f).split(path.sep).join('/'); else errlog.note('orch-batch', 'digest', e || new Error(`${id} 결과 파일 없음 ${String(so).slice(-120)}`)); done(); });
     } catch (e) { errlog.note('orch-batch', 'digest', e); done(); }
   })));
@@ -93,6 +159,7 @@ function intakePrompt(st, x, dig) {
     ...(pend.length ? ['[지금 대기 중인 개선안] 이 BATCH JOB에 넣을 id 를 include 에 적는다.', JSON.stringify(pend)] : []),
     '판정: ① 이미 반영된 것(코드, Doc/verify/_ENGINE_MASTER.md, tools/VibeManager/CHANGELOG.md 로 확인) = done 에 근거와 함께 ② 지금 다른 작업이 고치는 것 = items 에 넣되 evidence 에 적음 ③ 사람 결정이 있어야 하는 것 = human 에 질문과 함께 ④ 할 일 = items.',
     `items 는 서로 겹치지 않게 나누고 최대 ${INTAKE_MAX}건. 각 항목: title, evidence(파일:줄 또는 세션 인용), targets(저장소 기준 경로, 새 파일은 '(신규)'), before_after, verify, rollback, impact fix 또는 core. 넘치면 남은 제목을 rest 에 적는다.`,
+    require('./orch-improve').VERIFY_RULE,
     '개선이 아닌 작업(조사, 측정, 문서 작성, 자료 정리)도 items 에 넣는다. 이때 targets 는 결과 파일(예: Doc/verify/_REPORT_x.md (신규))이고 before_after 는 만들 내용, verify 는 확인 방법이다.', '대상 아님: 실행 hook, .claude/settings, 작업 모드, DB 객체 적용, GSCM/, DB MODE 의 nscm-fe, nscm-be. 이런 것은 human 에 적는다.',
     '결과는 마지막에 JSON 블록 하나: {"summary": "n건 = 할 일 a, 반영됨 b, 사람 결정 c", "items": [], "include": [], "done": [{"title","why"}], "human": [{"title","question"}], "rest": []}'].join('\n');
 }
@@ -110,13 +177,13 @@ async function intake(st, x) {
   for (const it of out.items.slice(0, INTAKE_MAX)) { if (!it || !it.title || !it.evidence || !Array.isArray(it.targets) || !it.targets.length) continue; const a = x.imp.add(Object.assign({}, it, { selfKey: `BQ|${st.req.id}`, check: 'BQ' }), 'self'); const id = a && (a.id || (a.status === 'pending' ? a.dup : '')); if (id) ids.push(id); }
   for (const id of Array.isArray(out.include) ? out.include.map(String) : []) if (now.has(id) && waiting(now.get(id), x)) ids.push(id);
   st.ids = uniq(ids); st.scopeNote = String(out.summary || '').slice(0, 400); st.done = (out.done || []).slice(0, 60); st.human = (out.human || []).slice(0, 40); st.rest = [...(out.rest || []), ...out.items.slice(INTAKE_MAX).map(i => i && i.title)].filter(Boolean).slice(0, 60); st.fixedAt = nowLocal(x.now);
-  if (!st.ids.length) { mdWrite(st, x, `마무리 ${nowLocal(x.now)}: 할 일 0건. ${st.scopeNote}`); try { fs.unlinkSync(stF()); } catch { /* 없음 */ } x.say(`BATCH JOB ${st.req.title}: 할 일 0건(반영됨 ${st.done.length}, 사람 결정 ${st.human.length})`); return { phase: 'closed', id: st.id, ended: 0, total: 0, deferred: [] }; }
+  if (!st.ids.length) { mdWrite(st, x, `마무리 ${nowLocal(x.now)}: 할 일 0건. ${st.scopeNote}`); try { fs.unlinkSync(stF()); } catch { /* 없음 */ } gateCheck(st, x); x.say(`BATCH JOB ${st.req.title}: 할 일 0건(반영됨 ${st.done.length}, 사람 결정 ${st.human.length})`); return { phase: 'closed', id: st.id, ended: 0, total: 0, deferred: [] }; }
   st.phase = 'plan'; writeJson(stF(), st); mdWrite(st, x); x.say(`BATCH JOB ${st.req.title}: 범위 확정 ${st.ids.length}건(반영됨 ${st.done.length}, 사람 결정 ${st.human.length})`); return null;
 }
 /** 사람 조작: confirm(플랜 확인 뒤 진행) · pause · resume · close(남은 것은 대기로 두고 마무리) */
 function control(act, x) {
   const st = state(); if (!st) return { error: '진행 중인 BATCH JOB 없음' };
-  if (act === 'confirm') { if (st.phase !== 'confirm') return { error: `확인 단계 아님(${st.phase})` }; st.phase = 'run'; st.runMs = st.lastEndMs = Date.now(); st.confirmedAt = nowLocal(); }
+  if (act === 'confirm') { if (st.phase !== 'confirm') return { error: `확인 단계 아님(${st.phase})` }; st.phase = 'run'; st.runMs = st.lastEndMs = Date.now(); st.confirmedAt = nowLocal(); startSha(st, x); }
   else if (act === 'pause') st.paused = true; else if (act === 'resume') { st.paused = false; st.lastEndMs = Date.now(); }
   else if (act === 'close') { st.closeAsked = nowLocal(); if (st.phase !== 'run') { try { fs.unlinkSync(stF()); } catch { /* 없음 */ } if (x) { for (const p of x.list()) if (p.batchWait === st.id) release(p, x); mdWrite(st, x, `사용자 중단 ${nowLocal()}(${st.phase} 단계)`); } return { ok: true, closed: true }; } }
   else return { error: '모르는 동작' };
@@ -139,11 +206,30 @@ function etaOf(rows, list, now, turns) {
   if (smp.length < 3) return { n: left.length, why: `계산 자료 부족(${from} ${smp.length}건)` };
   const m = median(smp); const cur = left.find(r => r.step); const tn = turns > 0 ? turns : left.length; const rest = Math.max(0, m * tn - (cur ? Math.min(cur.sec, m) : 0)); return { n: left.length, turns: tn, med: Math.round(m), samples: smp.length, from, rest: Math.round(rest), at: now + rest * 1000 };
 }
+// 2026-12-03 사용자 지시: BATCH JOB 이름 = 요청 이름(예 'VM 멀티 프로젝트 P5 팩 구분(NSCM)'), 옆에 전체 요청 목록 진척율
+//   같이 등록한 요청 묶음 = 요청 번호의 바탕이 같음(BQ20261202_110738, 뒤 x 는 줄 번호, g1 은 GATE 판정). GATE 판정은 세지 않음
+//   끝 = batch_history.jsonl 의 같은 바탕 BATCH JOB, 진행 = 지금 batch.json 요청, 남음 = batch_requests.json
+const reqBase = id => String(id || '').replace(/^BQ?/, '').replace(/g\d+$/, '').replace(/x+$/, '');
+const isGate = id => /g\d+$/.test(String(id || ''));
+function wordPrefix(a) { if (!a.length) return ''; let w = a[0].split(/\s+/); for (const t of a.slice(1)) { const v = t.split(/\s+/); let i = 0; while (i < w.length && i < v.length && w[i] === v[i]) i++; w = w.slice(0, i); } return w.join(' '); }
+function projOf(st, q, allHist) {
+  const ready = r => !r.after || fs.existsSync(path.resolve(P().root, r.after));
+  const run = st && st.req && !isGate(st.id) ? st.req : null; const gateRun = st && st.req && isGate(st.id) ? st.req : null;
+  // 고르는 순서 = 지금 도는 요청 → 시작 조건이 된 요청 → 줄 순서. 요청이 2건 이상인 묶음만 표시
+  const cands = run || gateRun ? [run || gateRun] : [...q.filter(ready), ...q];
+  for (const head of cands) { const b = reqBase(head.id);
+  const left = q.filter(r => reqBase(r.id) === b && !r.gateOf); const done = [...new Set(allHist.filter(h => h.topic === '요청' && !isGate(h.id) && reqBase(h.id) === b).map(h => h.id))];
+  const total = done.length + (run && reqBase(run.id) === b ? 1 : 0) + left.length; if (total < 2) continue;
+  const title = String((run || head).title || '').replace(/ GATE 판정$/, '');
+  return { base: b, title, group: wordPrefix([title, ...left.map(r => String(r.title || ''))]), running: !!run, gate: !!gateRun && !run, after: run ? '' : String(head.after || ''), ready: !!run || ready(head), done: done.length, total, pct: Math.floor(done.length / total * 100) }; }
+  return null;
+}
 /** 화면 표시용 */
 function view(x) {
   const now = x.now || Date.now(); const list = x.list ? x.list() : [];
-  if (!ready()) return null; const st = state(); const row = (id, i) => { const p = x.get(id); const q = p ? propState.lastOf(p, x.get, true) || p : null; const e = p ? ended(q, x) : '안 없음'; const tm = timesOf(p, q, e, now); return Object.assign({ no: i + 1, id, title: (p && p.title) || '', status: e || (p && p.status) || '없음', ended: e, wait: (q && q.waitNote) || '', targets: ((p && p.targets) || []).filter(t => !/(^|\/)test\//.test(String(t))).slice(0, 4).map(String) }, tm); };
-  let hist = []; try { hist = fs.readFileSync(path.join(orch(), 'batch_history.jsonl'), 'utf8').trim().split('\n').slice(-5).reverse().map(l => JSON.parse(l)); } catch { /* 없음 */ }
+  if (!ready()) return null; const st = state(); const row = (id, i) => { const p = x.get(id); const q = p ? propState.lastOf(p, x.get, true) || p : null; const e = p ? ended(q, x) : '안 없음'; const tm = timesOf(p, q, e, now); return Object.assign({ no: i + 1, id, title: (p && p.title) || '', status: e || (p && p.status) || '없음', ended: e, wait: (q && q.waitNote) || '', fail: failInfo(p, q, x.get), targets: ((p && p.targets) || []).filter(t => !/(^|\/)test\//.test(String(t))).slice(0, 4).map(String) }, tm); };
+  let allHist = []; try { allHist = fs.readFileSync(path.join(orch(), 'batch_history.jsonl'), 'utf8').trim().split('\n').map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean); } catch { /* 없음 */ }
+  const hist = allHist.slice(-5).reverse();
   const rows = st ? (st.order || st.ids).map(row) : []; const fin = rows.filter(r => r.ended).length; const cur = rows.find(r => !r.ended && r.step) || null; const next = rows.find(r => !r.ended && !r.step) || null;
   const order = ['범위 확정', '플랜', ...(st && st.req && st.req.confirm ? ['사용자 확인'] : []), '순차 진행', '마무리']; const pi = !st ? -1 : st.phase === 'intake' || st.phase === 'scope' ? 0 : st.phase === 'plan' ? 1 : st.phase === 'confirm' ? 2 : order.indexOf('순차 진행');
   const leftP = st && st.order ? st.order.map(id => x.get(id)).filter(p => p && !ended(propState.lastOf(p, x.get, true) || p, x)) : []; const eid = id => !!ended(x.get(id), x);
@@ -152,12 +238,20 @@ function view(x) {
   const turns = pn > 1 && curW.length ? curW.length : 0; const parInfo = { par: pn, cap: capInfo && pn > capInfo.n && now - capInfo.ms < 1800000 ? capInfo : null, can: parN, left: leftP.length, why: !st ? '' : st.phase !== 'run' && st.phase !== 'confirm' ? '플랜이 나온 뒤 정해짐' : !st.deps ? '플랜에 선후 관계가 없어 순차' : parN ? '' : '같이 할 수 있는 항목 없음(대상 파일이 겹치거나 선후 관계 있음)' };
   const c = cfg(); const scopeTo = st && st.phase === 'scope' ? Math.min(Number(st.newMs) + c.batchSettleMin * 60000, Number(st.ms) + c.batchScopeMaxMin * 60000) : 0;
   const drow = id => { const p = x.get(id); return { id, title: (p && p.title) || '' }; };
-  const prog = st ? { total: rows.length, done: fin, applied: rows.filter(r => r.ended === '반영').length, other: fin - rows.filter(r => r.ended === '반영').length, failed: rows.filter(r => !r.ended && r.status === 'apply-failed').length, pct: rows.length ? Math.floor(fin / rows.length * 100) : 0, stages: order, stage: pi, cur, next, eta: st.phase === 'run' && !st.paused ? etaOf(rows, list, now, turns) : null, par: parInfo, curs: rows.filter(r => !r.ended && r.step), since: Number(st.ms) || 0, scopeTo, deferredRows: [...(st.deferred || []).map(drow), ...skipped(st.id).map(k => ({ id: k.from, title: `${k.title} (등록 안 함: ${k.why})` }))], now } : null;
-  return { on: on(), par: par(), parMax: PAR_MAX, parNote: parNote && now - parNote.ms < 600000 ? parNote.text : '', prog, st: st ? { id: st.id, topic: st.topic, phase: st.phase, at: st.at, fixedAt: st.fixedAt || '', title: (st.req && st.req.title) || '', paused: !!st.paused, scopeNote: st.scopeNote || '', planNote: st.planNote || '', rows, deferred: (st.deferred || []).length, human: st.human || [], done: (st.done || []).length, file: `.vibe/orch/batches/${st.id}.md` } : null, reqs: reqs().map(r => ({ id: r.id, title: r.title, at: r.at, after: r.after || '', ready: !r.after || fs.existsSync(path.resolve(P().root, r.after)) })), hist };
+  const prog = st ? { total: rows.length, done: fin, applied: rows.filter(r => r.ended === '반영').length, other: fin - rows.filter(r => r.ended === '반영').length, failed: rows.filter(r => !r.ended && r.status === 'apply-failed').length, retried: (st && st.retried) || 0, pct: rows.length ? Math.floor(fin / rows.length * 100) : 0, stages: order, stage: pi, cur, next, eta: st.phase === 'run' && !st.paused ? etaOf(rows, list, now, turns) : null, par: parInfo, curs: rows.filter(r => !r.ended && r.step), since: Number(st.ms) || 0, scopeTo, deferredRows: [...(st.deferred || []).map(drow), ...skipped(st.id).map(k => ({ id: k.from, title: `${k.title} (등록 안 함: ${k.why})` }))], now } : null;
+  let proj = null; try { proj = projOf(st, reqs(), allHist); } catch (e) { errlog.note('orch-batch', 'proj', e); }
+  return { proj, on: on(), par: par(), parMax: PAR_MAX, parNote: parNote && now - parNote.ms < 600000 ? parNote.text : '', prog, st: st ? { id: st.id, topic: st.topic, phase: st.phase, at: st.at, fixedAt: st.fixedAt || '', title: (st.req && st.req.title) || '', paused: !!st.paused, scopeNote: st.scopeNote || '', planNote: st.planNote || '', rows, deferred: (st.deferred || []).length, human: st.human || [], done: (st.done || []).length, file: `.vibe/orch/batches/${st.id}.md` } : null, reqs: reqs().map(r => ({ id: r.id, title: r.title, at: r.at, after: r.after || '', gate: r.gate || '', ready: !r.after || fs.existsSync(path.resolve(P().root, r.after)), orphan: orphanOf(r, st), producer: producerOf(r, st) })), hist };
 }
 /** BATCH JOB을 한 단계 진행한다. x = { list(), get(id), save(p), eligible(p), agent, detect?() → {more}, say?, now? } 반환 { phase, id, … } */
 let running = false;
+/** 지금 시작할 수 있는 요청이 있는가(선행 파일 조건 충족). 2026-12-02 사용자 지시 'BATCH JOB 사이 불필요한 대기 없이' */
+function readyReq() { try { return reqs().some(r => !r.after || fs.existsSync(path.resolve(P().root, r.after))); } catch { return false; } }
+/** 2026-12-02 같은 지시: 마무리한 호출 안에서 다음 요청(GATE 판정 포함)을 바로 시작. 실측 B20261202_110738 16:53:37 마무리 뒤 GATE 판정 요청이 다음 호출까지 시작 안 함 */
 async function tick(x0) {
+  const r = await tickOnce(x0); if (!r || r.phase !== 'closed' || (x0 && x0.chainNext === false) || !readyReq()) return r; // chainNext false = 종전처럼 다음 호출에서 시작(단계별 시험용)
+  const r2 = await tickOnce(Object.assign({}, x0, { now: Date.now() })); return Object.assign({}, r2, { closedPrev: r });
+}
+async function tickOnce(x0) {
   if (!on() || running) return { off: true }; running = true;
   try {
     const x = Object.assign({ say() { } }, x0); x.now = x.now || Date.now(); const c = cfg(); const all = x.list(); let st = state();
@@ -168,6 +262,7 @@ async function tick(x0) {
       const a = reqs(); const r = a.splice(readyIdx(), 1)[0]; writeJson(reqF(), a); st = { id: r.id.replace(/^BQ/, 'B'), topic: '요청', phase: 'intake', at: nowLocal(x.now), ms: x.now, newMs: x.now, ids: [], deferred: [], planTries: 0, req: r };
       writeJson(stF(), st); mdWrite(st, x); x.say(`BATCH JOB 시작: ${r.title}. 전체 범위 확정 중`);
     }
+    try { orphanCheck(st, x); } catch (e) { errlog.note('orch-batch', 'orphanCheck', e); }
     if (st && st.paused) return { phase: st.phase, paused: true, id: st.id };
     if (st && st.phase === 'intake') { const r = await intake(st, x); if (r) return r; }
     if (st && st.phase === 'confirm') return { phase: 'confirm', id: st.id };
@@ -192,17 +287,18 @@ async function tick(x0) {
         const r = await x.agent.withLock('batchplan', async () => x.agent.runClaude(planPrompt(st, x, busyNote), { label: `${st.topic} BATCH JOB 플랜`, permissionMode: 'default', allowedTools: ['Read', 'Glob', 'Grep'] }));
         if (r && r.busy) return { phase: 'plan', busy: true, id: st.id };
         st.planTries++; const out = x.agent.lastJsonBlock ? x.agent.lastJsonBlock(r && r.text) : null;
-        if (out && Array.isArray(out.order)) { const s = new Set(st.ids); order = uniq([...out.order.map(String).filter(id => s.has(id)), ...st.ids]); st.deps = out.deps && typeof out.deps === 'object' ? out.deps : {}; st.planNote = String(out.why || '').replace(/\s+/g, ' ').slice(0, 500); st.overlap = out.overlap || []; st.extraNotes = (Array.isArray(out.extra) ? out.extra : []).map(String).slice(0, 20); }
+        if (out && Array.isArray(out.order)) { const s = new Set(st.ids); order = uniq([...out.order.map(String).filter(id => s.has(id)), ...st.ids]); st.deps = out.deps && typeof out.deps === 'object' ? out.deps : {}; st.planNote = String(out.why || '').replace(/\s+/g, ' ').slice(0, 500); st.overlap = out.overlap || []; st.extraNotes = (Array.isArray(out.extra) ? out.extra : []).map(String).slice(0, 20); st.shaTargets = (Array.isArray(out.start_sha) ? out.start_sha : []).map(String).slice(0, 200); }
         else if (st.planTries < 2) { writeJson(stF(), st); return { phase: 'plan', retry: true, id: st.id }; }
       }
       st.order = order || st.ids.slice(); if (!order) st.planNote = left.length > 1 ? '플랜 결과 없음, 등록 순서로 진행' : '항목 1건 이하, 등록 순서';
       if (st.req && st.req.confirm) { st.phase = 'confirm'; writeJson(stF(), st); mdWrite(st, x); x.say(`BATCH JOB ${st.req.title}: 플랜 ${st.order.length}건. 사용자 확인 대기`); return { phase: 'confirm', id: st.id }; }
-      st.phase = 'run'; st.runMs = x.now; st.lastEndMs = x.now; st.endedN = 0; writeJson(stF(), st); mdWrite(st, x); x.say(`${st.topic} BATCH JOB ${st.id}: 플랜 확정, ${st.order.length}건 순차 진행`);
+      st.phase = 'run'; st.runMs = x.now; st.lastEndMs = x.now; st.endedN = 0; startSha(st, x); writeJson(stF(), st); mdWrite(st, x); x.say(`${st.topic} BATCH JOB ${st.id}: 플랜 확정, ${st.order.length}건 순차 진행`);
     }
     if (st.phase === 'run') {
       const list = x.list();
       // 실패해 다시 세운 안은 같은 목록의 끝에
       for (const p of list) if (!st.order.includes(p.id) && (st.order.includes(p.repairOf) || list.some(q => q.supersededBy === p.id && st.order.includes(q.id)))) { st.order.push(p.id); if (p.batchWait) { release(p, x); } }
+      { const rt = retryFailed(st, x); if (rt.length) { st.retried = (st.retried || 0) + rt.length; st.retryLog = [...(st.retryLog || []), ...rt.map(r => ({ at: nowLocal(x.now), id: r.id, n: r.n, why: r.why }))].slice(-50); } }
       const ends = st.order.map(id => ended(x.get(id), x)); const n = ends.filter(Boolean).length; if (n !== st.endedN) { st.endedN = n; st.lastEndMs = x.now; }
       // 목록에 없는 새 안 = 마무리 뒤 일괄
       for (const p of list) { if (st.order.includes(p.id) || urgent(p) || !waiting(p, x)) continue; if (!st.deferred.includes(p.id)) st.deferred.push(p.id); if (!(Number(p.autoWaitMs) > x.now + 300000)) { const q = x.get(p.id); if (q) { q.autoWaitMs = x.now + 1200000; q.batchWait = st.id; q.waitNote = `BATCH JOB ${st.id} 마무리 뒤 일괄 진행`; x.save(q); } } }
@@ -212,6 +308,7 @@ async function tick(x0) {
         mdWrite(st, x, `마무리 ${nowLocal(x.now)} · 끝 ${n}/${st.order.length}건${left.length ? ` · 끝나지 않음 ${left.join(', ')}(${st.closeAsked ? `사용자 중단 ${st.closeAsked}` : `${c.batchStuckHours}시간 동안 끝난 항목 없음`})` : ''}${(st.extraNotes || []).length ? ` · 플랜이 적은 범위 밖: ${st.extraNotes.join(' / ')}` : ''}`);
         try { fs.appendFileSync(path.join(orch(), 'batch_history.jsonl'), JSON.stringify({ id: st.id, topic: st.topic, at: st.at, end: nowLocal(x.now), n: st.order.length, done: ends.filter(e => e === '반영').length, ended: n, left, deferred: st.deferred }) + '\n', 'utf8'); } catch (e) { errlog.note('orch-batch', 'history', e); }
         try { fs.unlinkSync(stF()); } catch { /* 없음 */ }
+        gateCheck(st, x);
         x.say(`${st.topic} BATCH JOB ${st.id} 마무리: ${n}/${st.order.length}건, 다음 BATCH JOB으로 넘긴 추가 항목 ${st.deferred.length}건`);
         return { phase: 'closed', id: st.id, ended: n, total: st.order.length, deferred: st.deferred };
       }
@@ -219,6 +316,66 @@ async function tick(x0) {
     }
     return { phase: st.phase, id: st.id };
   } catch (e) { errlog.note('orch-batch', 'tick', e); return { error: e.message }; } finally { running = false; }
+}
+// 2026-12-02 사용자 지시 'BATCH JOB 실행 중 실패 발생 시 원인 확인해서 보완 후 재시도'
+//   반영 실패한 목록 안(apply-failed)을 코드로 먼저 본다. 원인이 같은 BATCH JOB 의 다른 항목에 있고 그 항목이 끝났으면 같은 안을 다시 시도(AI 호출 없음)
+//     A 대상 파일 없음(준비 확인 실패) → 지금 그 파일이 있음(앞 항목이 만듦)
+//     B 실패 뒤 반영된 목록 안이 이 안과 대상 파일이 겹치거나, 플랜 선후 관계(deps)의 앞 항목
+//   그 밖의 원인 = 자가진단 반영 실패 진단(orch-selfcheck repairFailedNext)이 원인 확인 → 고친 안(repairOf, 목록 끝) 또는 다시 시도 또는 사람 판단
+//   같은 안 재시도는 orch.rerunMax(기본 2, batchRetryMax 로 덮어씀)번까지. 합계 = batchRetryN + retryN(진단 재시도). 기록 = 안 history, batchRetry, BATCH JOB 기록 문서
+//   상한 뒤 다시 실패 = needsUser, waitNote(대기 사유), history 1줄, 알림을 한 번 남기고 멈춤(사용자 지시 R372)
+//   실례: 20261202204502_SELF_2 20:48:34 '대상 파일 없음 Doc/vm_multi_project/p3/manifest.json'. 같은 목록의 '3 계층 파일 형식(manifest) 정의'가 병렬로 돌다 20:51:46 끝남
+const failWhat = p => { const h = ((p && p.history) || []).filter(z => /^반영 실패(?!\s*진단)/.test(String(z.what || '').trim())); return h.length ? String(h[h.length - 1].what || '') : ''; };
+function retryCause(st, q, x) {
+  const failMs = propState.lastFailMs(q); const what = failWhat(q); const norm = t => pt.norm(String(t)).toLowerCase(); const isTest = t => /(^|\/)test\//.test(t);
+  if (/대상 파일 없음/.test(what)) { const miss = pt.missing(q, P().root); if (!miss.length) return `대상 파일이 지금 있음(실패 때 없던 파일을 앞 항목이 만듦: ${(what.match(/대상 파일 없음:\s*([^.·]+)/) || [])[1] || ''})`.replace(/: \)$/, ')'); return ''; }
+  const mine = new Set((q.targets || []).map(norm).filter(t => !isTest(t))); const deps = new Set(depsOf(st, q.id));
+  for (const id of st.order) {
+    if (id === q.id) continue; const o = propState.lastOf(x.get(id), x.get, true); if (!o || o.status !== 'applied' || !(Number(o.appliedMs) > failMs)) continue;
+    const hit = (o.targets || []).map(norm).filter(t => mine.has(t));
+    if (hit.length) return `실패 뒤 같은 목록 항목 ${o.id} 가 같은 파일을 반영함(${hit.slice(0, 3).join(', ')})`;
+    if (deps.has(id)) return `실패 뒤 플랜의 앞 항목 ${o.id} 가 반영됨`;
+  }
+  return '';
+}
+/** 재시도 상한: harness orch.batchRetryMax 가 있으면 그 값, 없으면 orch.rerunMax(orch-ledger, 기본 2) */
+function retryMax() {
+  const o = (readJson(require('./vibe-ctx').harnessFileOf(P()), {}) || {}).orch || {};
+  if (o.batchRetryMax != null && o.batchRetryMax !== '') return Number(o.batchRetryMax);
+  try { return Number(require('./orch-ledger').rerunMax(P())); } catch { return 2; }
+}
+/** 재시도 합계 = BATCH JOB 재시도(batchRetryN) + 반영 실패 진단 재시도(retryN) */
+const retriesOf = q => (Number(q && q.batchRetryN) || 0) + (Number(q && q.retryN) || 0);
+function retryFailed(st, x) {
+  const max = retryMax(); if (!(max > 0)) return []; const out = []; let cur = '';
+  try { cur = String((require('./orch-agent').status() || {}).current || ''); } catch { cur = ''; }
+  for (const id of st.order) {
+    const q0 = propState.lastOf(x.get(id), x.get, true); if (!q0 || q0.status !== 'apply-failed' || q0.userHold || q0.needsUser || claimed(q0, x.now)) continue;
+    if (cur === `repair_${q0.id}`) continue; // 반영 실패 진단이 이 안을 보는 중
+    const used = retriesOf(q0);
+    if (used >= max) { // 사용자 지시 R372: 상한 뒤 실패 = 대기 사유와 사람 확인 표시를 남기고 멈춤(needsUser 가 붙으면 위 조건으로 다시 오지 않음)
+      const q = x.get(q0.id); if (!q || q.status !== 'apply-failed' || q.needsUser) continue;
+      q.needsUser = true; q.waitNote = `BATCH JOB 재시도 ${used}/${max} 뒤 ${used + 1}번째 실패, 사람 확인 필요`;
+      (q.history = q.history || []).push({ at: nowLocal(x.now), by: 'VMO', what: `BATCH JOB ${st.id} ${q.waitNote}` }); x.save(q);
+      x.say(`BATCH JOB ${st.id}: 반영 실패 ${q.title || q.id} 재시도 ${used}/${max} 뒤 다시 실패. 사람 확인 필요`); continue;
+    }
+    const why = retryCause(st, q0, x); if (!why) continue;
+    const q = x.get(q0.id); if (!q || q.status !== 'apply-failed') continue;
+    q.batchRetryN = (Number(q.batchRetryN) || 0) + 1; (q.batchRetry = q.batchRetry || []).push({ at: nowLocal(x.now), why, batch: st.id });
+    q.status = 'pending'; q.autoTried = false; q.autoTries = 0; q.autoFp = ''; delete q.autoWaitMs; delete q.batchWait;
+    const n = retriesOf(q); (q.history = q.history || []).push({ at: nowLocal(x.now), by: 'VMO', what: `BATCH JOB ${st.id} 재시도 ${n}/${max}: ${why}` }); x.save(q);
+    out.push({ id: q.id, n: q.batchRetryN, why }); x.say(`BATCH JOB ${st.id}: 반영 실패 ${q.title || q.id} 다시 시도(${n}/${max}). ${why}`);
+  }
+  return out;
+}
+/** 목록 행 실패 표시: 원인, 진행(재시도 n회, 진단 결과, 고친 안) */
+function failInfo(p, q, get) {
+  if (!p) return null; const chain = []; let z = p; const seen = new Set();
+  while (z && !seen.has(z.id)) { seen.add(z.id); chain.push(z); z = z.supersededBy ? get(z.supersededBy) : null; }
+  const failed = chain.filter(y => failWhat(y)); if (!failed.length) return null;
+  const last = failed[failed.length - 1]; const rp = last.repair || null; const retries = chain.reduce((a, y) => a + (Number(y.batchRetryN) || 0), 0);
+  const d = rp && rp.decision; const act = (q && q.status === 'apply-failed') ? (d === 'stop' ? '사람 판단 필요' : d === 'retry' ? '다시 시도 대기' : '원인 확인 중') : (q && q.status === 'applied') ? '보완 뒤 반영' : (q && q.id !== p.id) ? '고친 안으로 다시 시도' : '다시 시도';
+  return { what: failWhat(last).replace(/^반영 실패\s*/, '').slice(0, 300), cause: String((rp && rp.cause) || '').slice(0, 300), act, retries, fixes: chain.length - 1 };
 }
 function release(p, x) { const q = x.get(p.id); if (!q || !q.batchWait) return; delete q.batchWait; delete q.autoWaitMs; if (/^BATCH JOB .* 마무리 뒤 일괄 진행$/.test(q.waitNote || '')) q.waitNote = ''; x.save(q); }
 /** 반영 차례 목록을 BATCH JOB 순서로. 범위 확정·플랜 중이면 끼어들 수 있는 안만 */
@@ -271,22 +428,70 @@ const openable = p => { const st = state(); return !!(on() && st && st.phase ===
 function waves(st, left, max, endedId) { const out = []; let rest = left.slice(); const fin = new Set(); const e = id => endedId(id) || fin.has(id); let guard = 0; while (rest.length && guard++ < 500) { const ok = rest.filter(p => !depsOf(st, p.id).some(d => rest.some(q => q.id === d))); const base = ok.length ? ok : rest; const g = group(st, base, max, e); const s = new Set(g.map(p => p.id)); out.push(g.map(p => p.id)); g.forEach(p => fin.add(p.id)); rest = rest.filter(p => !s.has(p.id)); } return out; }
 /** 반영 결과 JSON 의 followups(범위 밖에서 더 필요한 것)를 개선안으로 올림(BATCH JOB이 끝난 뒤 일괄). 개선안 20261201015103_SELF: 상한 5 → 40(사건 조치 쪽도 이 함수와 이 상한을 씀), 등록하지 않은 것은 제목을 기록 */
 const FOLLOW_MAX = 40;
+// 개선안 20261202051535_SELF: 추가 항목이 끝나지 않은 기존 안과 같으면(dupOf) 새로 등록하지 않고 그 안의 history 에 근거를 더함.
+//   사례 4쌍(20261201095103_SELF/20261201193936_SELF 등) = 문구가 달라 sig 비교(orch-improve.js add)로 못 막음
+const OPEN_ST = /^(pending|approved|applying|planned|apply-failed)$/;
+const isTestT = t => /(^|\/)test\/t_[^/]*\.js$/i.test(pt.norm(t));
+const keyT = t => pt.norm(t).toLowerCase();
+/** f.dupOf 의 안이 있고, 끝나지 않았고, 시험 파일이 아닌 대상이 1개 이상 겹치면 그 안. 하나라도 안 맞으면 null(종전대로 등록) */
+function dupTarget(f, imp, cur) {
+  const id = String((f && f.dupOf) || '').trim(); if (!id || (cur && id === cur.id) || !imp || typeof imp.get !== 'function' || typeof imp.save !== 'function') return null;
+  let p = null; try { p = imp.get(id); } catch { p = null; } if (!p || !OPEN_ST.test(String(p.status || ''))) return null;
+  const mine = new Set((f.targets || []).map(String).filter(t => !isTestT(t)).map(keyT));
+  return (p.targets || []).map(String).some(t => !isTestT(t) && mine.has(keyT(t))) ? p : null;
+}
+const openF = () => path.join(orch(), 'open_proposals.md');
+/** 끝나지 않은 안의 id, 제목, 대상(시험 파일 제외)을 .vibe/orch/open_proposals.md 에 씀. 반환 = 썼으면 true */
+function writeOpen() {
+  try {
+    const dir = path.join(orch(), 'proposals'); const rows = [];
+    for (const n of fs.readdirSync(dir).filter(x => x.endsWith('.json')).sort()) { const p = readJson(path.join(dir, n), null); if (!p || !p.id || !OPEN_ST.test(String(p.status || ''))) continue; rows.push(`- ${p.id} | ${String(p.title || '').replace(/\s+/g, ' ').slice(0, 200)} | 대상: ${(p.targets || []).map(String).filter(t => !isTestT(t)).join(', ')}`); }
+    fs.writeFileSync(openF(), [`# 끝나지 않은 개선안 ${rows.length}건(${nowLocal()})`, '', ...rows, ''].join('\n'), 'utf8'); return true;
+  } catch (e) { errlog.note('orch-batch', 'writeOpen', e); return false; }
+}
 /** opt.incident(사건 조치, 개선안 20261130142048_INC) = 사건 번호. 이때 출처 incident, sig 제목, impact core 는 등록하지 않고 제목만 기록. 없으면 반영 경로 그대로 */
 function takeFollowups(out, cur, imp, opt) {
-  const inc = (opt && opt.incident) || ''; const core = [];
+  const inc = (opt && opt.incident) || ''; const core = []; const merged = [];
   const a = out && Array.isArray(out.followups) ? out.followups : []; const ids = []; const bad = []; const over = []; let n = 0;
   for (const f of a) {
     const t = String((f && f.title) || '').replace(/\s+/g, ' ').trim().slice(0, 200); const no = [!t && '제목', !(f && f.evidence) && '근거', !(f && Array.isArray(f.targets) && f.targets.length) && '대상'].filter(Boolean);
     if (no.length) { bad.push({ title: t || '(제목 없음)', why: `${no.join(', ')} 없음` }); continue; }
     if (inc && f.impact === 'core') { core.push(t); continue; }
     if (n >= FOLLOW_MAX) { over.push({ title: t, why: `상한 ${FOLLOW_MAX}건 넘음` }); continue; }
+    const dp = dupTarget(f, imp, cur); if (dp) { (dp.history = dp.history || []).push({ at: nowLocal(), by: 'VMO', what: `${inc ? '사건 조치' : '반영'} 중 나온 같은 추가 항목의 근거를 더함(원래 안 ${cur.id}): ${t} / ${String(f.evidence).replace(/\s+/g, ' ').slice(0, 500)}` }); imp.save(dp); merged.push(dp.id); continue; }
     n++; const r = inc ? imp.add(Object.assign({}, f, { sig: t, incident: inc }), 'incident') : imp.add(Object.assign({}, f, { selfKey: `FU|${cur.id}`, check: 'FU' }), 'self'); if (r && r.id) ids.push(r.id);
   }
   const push = what => (cur.history = cur.history || []).push({ at: nowLocal(), by: 'VMO', what });
   if (core.length) push(`승인 필요 추가 항목 ${core.length}건(등록 안 함): ${core.join(' / ')}`);
+  if (merged.length) push(`기존 안에 더한 추가 항목 ${merged.length}건: ${merged.join(', ')}`);
   if (ids.length) push(`${inc ? '조치' : '반영'} 중 나온 추가 항목 ${ids.length}건 등록(BATCH JOB 마무리 뒤 일괄): ${ids.join(', ')}`);
   const skip = [...over, ...bad]; if (skip.length) { push(`등록하지 않은 추가 항목 ${skip.length}건: ${skip.map(k => `${k.title}(${k.why})`).join(' / ')}`); noteSkipped(cur, skip); }
   return ids;
+}
+// 개선안 20261201160653_VISION: 반영 결과의 추가 항목은 바로 등록하지 않고 안의 heldFollowups 에 보관(제목이 같으면 1건).
+//   등록 = 반영 성공(게이트 통과 뒤), 실패 진단 끝(revise 는 covered 를 뺀 나머지, stop), 반려. 다시 시도, 되돌림, 창 종료 = 계속 보관
+//   사례 3건(014325_SELF_2, 015105_SELF, 221219_SELF) = 실패 때 등록한 추가 항목과 진단이 고친 안이 같은 내용으로 2번 들어감
+const fuKey = f => String((f && f.title) || '').replace(/\s+/g, ' ').trim().slice(0, 200);
+/** 결과 JSON 의 followups 를 cur.heldFollowups 에 더함. 반환 = 새로 보관한 건수 */
+function holdFollowups(out, cur) {
+  const a = out && Array.isArray(out.followups) ? out.followups : []; if (!a.length || !cur) return 0;
+  const held = Array.isArray(cur.heldFollowups) ? cur.heldFollowups : []; const seen = new Set(held.map(fuKey).filter(Boolean)); let n = 0;
+  for (const f of a) { if (!f || typeof f !== 'object') continue; const k = fuKey(f); if (k && seen.has(k)) continue; if (k) seen.add(k); held.push(Object.assign({}, f)); n++; }
+  cur.heldFollowups = held;
+  if (n) (cur.history = cur.history || []).push({ at: nowLocal(), by: 'VMO', what: `반영 중 나온 추가 항목 ${n}건 보관(지금 ${held.length}건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리` });
+  return n;
+}
+/** 보관한 추가 항목을 등록하고 비움. opt.covered = 고친 안이 이미 담은 제목(등록 안 함), opt.into = 고친 안(이력에 '포함됨'). 반환 = 등록한 id. 저장은 부른 쪽이 함 */
+function releaseHeld(cur, imp, opt) {
+  const held = cur && Array.isArray(cur.heldFollowups) ? cur.heldFollowups : []; if (cur) delete cur.heldFollowups; if (!held.length) return [];
+  const into = opt && opt.into; const cov = new Set((into && Array.isArray(opt.covered) ? opt.covered : []).map(t => fuKey({ title: t })).filter(Boolean));
+  const inc = held.filter(f => cov.has(fuKey(f))); const rest = held.filter(f => !cov.has(fuKey(f)));
+  if (inc.length) {
+    const T = inc.map(fuKey).join(' / ');
+    (into.history = into.history || []).push({ at: nowLocal(), by: 'VMO', what: `반영 실패한 ${cur.id} 의 추가 항목 ${inc.length}건 포함됨: ${T}`.slice(0, 900) });
+    (cur.history = cur.history || []).push({ at: nowLocal(), by: 'VMO', what: `보관한 추가 항목 ${inc.length}건은 고친 안 ${into.id} 에 포함됨(등록 안 함): ${T}`.slice(0, 900) });
+  }
+  return rest.length ? takeFollowups({ followups: rest }, cur, imp) : [];
 }
 /** 등록하지 않은 추가 항목을 진행 중인 BATCH JOB 기록에 적음. batch.json 은 tick 이 다시 쓰므로 따로 덧붙이는 파일에 둠 */
 const skipF = id => path.join(orch(), 'batches', `${id}_skipped.jsonl`);
@@ -298,6 +503,6 @@ function note() {
   if (!on()) return ''; const st = state();
   return ['[보완 절차(사용자 지시 2026-11-30)] 전체 범위 확정 → 플랜 → 목록 순서대로 하나씩 → 마무리 → 그동안 나온 추가 항목 일괄.',
     st ? `지금 BATCH JOB ${st.id}(${st.topic}) 단계 ${st.phase}, 항목 ${(st.order || st.ids).length}개.${fs.existsSync(mdF(st.id)) ? ` 목록 .vibe/orch/batches/${st.id}.md` : ''}` :'지금 진행 중인 BATCH JOB 없음.',
-    '개선안을 반영하는 중에 이 안의 대상 밖에서 더 필요한 것을 찾으면 고치지 않고 결과 JSON 에 "followups": [{"title","evidence","targets","before_after","verify","rollback","impact":"fix"}] 로 적는다. 진단은 중간에 일부만 올리지 않고 입력 항목 전체를 보고 올린다.', ''].join('\n');
+    '개선안을 반영하는 중에 이 안의 대상 밖에서 더 필요한 것을 찾으면 고치지 않고 결과 JSON 에 "followups": [{"title","evidence","targets","before_after","verify","rollback","impact":"fix"}] 로 적는다. verify 에는 확인 명령과 지금 잰 값, 이 안의 변경만으로 달라지는 기대값을 적고 지금 재지 못했으면 반영 전 미측정으로 적는다. 진단은 중간에 일부만 올리지 않고 입력 항목 전체를 보고 올린다.' + (writeOpen() ? ' 끝나지 않은 개선안 목록 .vibe/orch/open_proposals.md 를 먼저 읽는다. 이 목록에 원인과 대상이 같은 안이 있으면 새 안을 적지 말고 그 항목의 "dupOf" 에 그 id 를 적는다. 일부만 같으면 dupOf 를 쓰지 않는다.' : ''), ''].join('\n');
 }
-module.exports = { PAR_MAX, joinable, openable, setParNote, setCap, par, setPar, wave, waves, group, noPar, timesOf, etaOf, request, cancelRequest, control, view, intakePrompt, reqs, init, ready, on, tick, pick, topicOf, takeFollowups, FOLLOW_MAX, note, state, planPrompt, DEF };
+module.exports = { startSha, projOf,reqBase, retryFailed, retryCause, failInfo, readyReq, gateCheck, orphanOf, producerOf, orphanCheck, gatePrompt, GATE_TRY_MAX, PAR_MAX, joinable, openable, setParNote, setCap, par, setPar, wave, waves, group, noPar, timesOf, etaOf, request, cancelRequest, control, view, intakePrompt, reqs, init, ready, on, tick, pick, topicOf, takeFollowups, holdFollowups, releaseHeld, FOLLOW_MAX, note, state, planPrompt, DEF };

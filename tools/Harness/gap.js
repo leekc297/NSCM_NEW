@@ -5,9 +5,11 @@
 //   분류: COVERED(To-Be 에 대응 근거 있음) / INTENDED(allowed_gaps 또는 매핑표 제외·해당없음) / MISSING(대응 없음) / UNMAPPED(매핑표 없어 판단 불가·근거만)
 //   산출: Doc/gap/<ID>_gap.csv, Doc/gap/_summary.csv, Doc/gap/_summary.md
 const fs = require('fs'); const path = require('path');
+// 2026-12-03 VMO 20261202234729_SELF: harness.json 기본 경로 = vibe-ctx.harnessFile()(NSCM = 종전 tools/Harness/harness.json). 해석 실패 = 종전 경로
+const HARNESS_JSON = (() => { try { return require(path.join(__dirname, '..', 'VibeManager', 'vibe-ctx')).harnessFile(); } catch (_) { return path.join(__dirname, 'harness.json'); } })();
 const { readCsv, CsvOut } = require('../TobeFacts/src/util');
 const a = process.argv.slice(2); const opt = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
-const cfg = JSON.parse(fs.readFileSync(opt('--config', path.join(__dirname, 'harness.json')), 'utf8').replace(/^﻿/, ''));
+const cfg = JSON.parse(fs.readFileSync(opt('--config', HARNESS_JSON), 'utf8').replace(/^﻿/, ''));
 const R = cfg.rulesDir || path.join(__dirname, 'rules');
 const gapDir = cfg.gapDir || path.join(path.dirname(cfg.genOutDir), 'gap'); fs.mkdirSync(gapDir, { recursive: true });
 const gaps = readCsv(path.join(R, 'allowed_gaps.csv')), mapCtl = readCsv(path.join(R, 'map_control.csv'));

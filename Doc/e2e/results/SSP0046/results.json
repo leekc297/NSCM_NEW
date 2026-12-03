@@ -1,0 +1,330 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Projects\\NSCM\\tools\\E2E\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "SSP0046",
+      "--grep",
+      "@authcrud"
+    ],
+    "configFile": "C:\\Projects\\NSCM\\tools\\E2E\\playwright.config.ts",
+    "rootDir": "C:/Projects/NSCM/Doc/e2e/specs",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Projects/NSCM/Doc/e2e/results/SSP0046/artifacts",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Projects/NSCM/Doc/e2e/specs",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Projects\\NSCM\\Doc\\e2e\\results\\SSP0046\\artifacts",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "C:\\Projects\\NSCM\\Doc\\e2e\\specs",
+        "snapshotDir": "C:\\Projects\\NSCM\\Doc\\e2e\\specs",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 180000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5173",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "video": "off",
+          "headless": true,
+          "launchOptions": {},
+          "viewport": {
+            "width": 1920,
+            "height": 1080
+          },
+          "locale": "ko-KR",
+          "actionTimeout": 20000,
+          "navigationTimeout": 60000,
+          "browserName": "chromium",
+          "channel": "chrome"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Projects\\NSCM\\Doc\\e2e\\results\\SSP0046\\results.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "C:\\Projects\\NSCM\\Doc\\e2e\\results\\SSP0046\\html",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "SSP0046.authcrud.spec.ts",
+      "file": "SSP0046.authcrud.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "SSP0046 권한별 CRUD @authcrud [kijung03.kim GUEST/SSP Viewer]",
+          "file": "SSP0046.authcrud.spec.ts",
+          "line": 14,
+          "column": 8,
+          "specs": [
+            {
+              "title": "메뉴 접근 → 기대 버튼(SAVE/INSERT/DELETE/EDIT) ↔ 실제 노출·편집 → 허용이면 마커 행 CRUD · 비허용이면 편집 불가",
+              "ok": false,
+              "tags": [
+                "authcrud"
+              ],
+              "tests": [
+                {
+                  "timeout": 540000,
+                  "annotations": [
+                    {
+                      "type": "authcrud",
+                      "description": "tobeGroups=GUEST|SSP Viewer menuAccess=Y expected=SEARCH|COLUMN_SETUP|EXCEL|MEASURE_SELECT dataset=SSP Viewer matrix=-"
+                    },
+                    {
+                      "type": "cascade",
+                      "description": "kijung03.kim div=40 선택=false 후보=[] 권한=[40] 권한밖=0 대표포함=false 연동=-"
+                    },
+                    {
+                      "type": "crud",
+                      "description": "mode=no-save save=N insert=N delete=N editable=- inserted=N saved=N found=N updated=N cleaned=Y restored=Y saveCalls=0 · Save 비노출 · 편집기 판정불가"
+                    },
+                    {
+                      "type": "authcrud",
+                      "description": "kijung03.kim div=40 mode=no-save save=false insert=false delete=false editable=null saved=false found=false cleaned=true restored=true"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 23813,
+                      "error": {
+                        "message": "Error: [kijung03.kim] 대표 Division 40 가 Division 후보에 있음\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m",
+                        "stack": "Error: [kijung03.kim] 대표 Division 40 가 Division 후보에 있음\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m\n    at C:\\Projects\\NSCM\\Doc\\e2e\\specs\\SSP0046.authcrud.spec.ts:32:116",
+                        "location": {
+                          "file": "C:\\Projects\\NSCM\\Doc\\e2e\\specs\\SSP0046.authcrud.spec.ts",
+                          "column": 116,
+                          "line": 32
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 30 |\u001b[39m         \u001b[36mconst\u001b[39m cas \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m divisionCascade(nscm\u001b[33m,\u001b[39m test\u001b[33m.\u001b[39minfo()\u001b[33m,\u001b[39m \u001b[33mPLAN\u001b[39m\u001b[33m,\u001b[39m acc\u001b[33m,\u001b[39m div)\u001b[33m;\u001b[39m\n \u001b[90m 31 |\u001b[39m         \u001b[36mif\u001b[39m (acc\u001b[33m.\u001b[39mexpectedDivs) expect\u001b[33m.\u001b[39msoft(cas\u001b[33m.\u001b[39mleak\u001b[33m,\u001b[39m \u001b[32m`[${acc.id} ${div}] Division 후보 ⊆ 계정 Division 권한(unit_auth) — 권한 밖 Division 노출 0`\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 32 |\u001b[39m         \u001b[36mif\u001b[39m (cas\u001b[33m.\u001b[39mdivListed \u001b[33m!==\u001b[39m \u001b[36mnull\u001b[39m) expect\u001b[33m.\u001b[39msoft(cas\u001b[33m.\u001b[39mdivListed\u001b[33m,\u001b[39m \u001b[32m`[${acc.id}] 대표 Division ${div} 가 Division 후보에 있음`\u001b[39m)\u001b[33m.\u001b[39mtoBeTruthy()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 33 |\u001b[39m         \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m d \u001b[36mof\u001b[39m cas\u001b[33m.\u001b[39mdeps) expect\u001b[33m.\u001b[39msoft(d\u001b[33m.\u001b[39mcount\u001b[33m,\u001b[39m \u001b[32m`[${acc.id} ${div}] Division 연동 조회조건 [${d.label}] 후보 1건 이상(CASCADE)`\u001b[39m)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 34 |\u001b[39m         \u001b[36mconst\u001b[39m calls \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m nscm\u001b[33m.\u001b[39msearch()\u001b[33m;\u001b[39m \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m c \u001b[36mof\u001b[39m calls) expect\u001b[33m.\u001b[39msoft(c\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m`[${acc.id} ${div}] call-proc ${c.sheet}/${c.btn}`\u001b[39m)\u001b[33m.\u001b[39mtoBeLessThan(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 35 |\u001b[39m         \u001b[36mconst\u001b[39m alert \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m nscm\u001b[33m.\u001b[39malertText()\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (alert) \u001b[36mawait\u001b[39m nscm\u001b[33m.\u001b[39mcloseAlert()\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Projects\\NSCM\\Doc\\e2e\\specs\\SSP0046.authcrud.spec.ts",
+                            "column": 116,
+                            "line": 32
+                          },
+                          "message": "Error: [kijung03.kim] 대표 Division 40 가 Division 후보에 있음\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m\n\n  30 |         const cas = await divisionCascade(nscm, test.info(), PLAN, acc, div);\n  31 |         if (acc.expectedDivs) expect.soft(cas.leak, `[${acc.id} ${div}] Division 후보 ⊆ 계정 Division 권한(unit_auth) — 권한 밖 Division 노출 0`).toEqual([]);\n> 32 |         if (cas.divListed !== null) expect.soft(cas.divListed, `[${acc.id}] 대표 Division ${div} 가 Division 후보에 있음`).toBeTruthy();\n     |                                                                                                                    ^\n  33 |         for (const d of cas.deps) expect.soft(d.count, `[${acc.id} ${div}] Division 연동 조회조건 [${d.label}] 후보 1건 이상(CASCADE)`).toBeGreaterThan(0);\n  34 |         const calls = await nscm.search(); for (const c of calls) expect.soft(c.status, `[${acc.id} ${div}] call-proc ${c.sheet}/${c.btn}`).toBeLessThan(400);\n  35 |         const alert = await nscm.alertText(); if (alert) await nscm.closeAlert();\n    at C:\\Projects\\NSCM\\Doc\\e2e\\specs\\SSP0046.authcrud.spec.ts:32:116"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "[required] Division: 칸 없음(Division) ← 'Division 을 선택하세요. Confirm'\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T05:25:47.732Z",
+                      "annotations": [
+                        {
+                          "type": "authcrud",
+                          "description": "tobeGroups=GUEST|SSP Viewer menuAccess=Y expected=SEARCH|COLUMN_SETUP|EXCEL|MEASURE_SELECT dataset=SSP Viewer matrix=-"
+                        },
+                        {
+                          "type": "cascade",
+                          "description": "kijung03.kim div=40 선택=false 후보=[] 권한=[40] 권한밖=0 대표포함=false 연동=-"
+                        },
+                        {
+                          "type": "crud",
+                          "description": "mode=no-save save=N insert=N delete=N editable=- inserted=N saved=N found=N updated=N cleaned=Y restored=Y saveCalls=0 · Save 비노출 · 편집기 판정불가"
+                        },
+                        {
+                          "type": "authcrud",
+                          "description": "kijung03.kim div=40 mode=no-save save=false insert=false delete=false editable=null saved=false found=false cleaned=true restored=true"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Projects\\NSCM\\Doc\\e2e\\results\\SSP0046\\artifacts\\SSP0046.authcrud-SSP0046-권-ece13-용이면-마커-행-CRUD-·-비허용이면-편집-불가-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Projects\\NSCM\\Doc\\e2e\\results\\SSP0046\\artifacts\\SSP0046.authcrud-SSP0046-권-ece13-용이면-마커-행-CRUD-·-비허용이면-편집-불가-chromium\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Projects\\NSCM\\Doc\\e2e\\results\\SSP0046\\artifacts\\SSP0046.authcrud-SSP0046-권-ece13-용이면-마커-행-CRUD-·-비허용이면-편집-불가-chromium\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Projects\\NSCM\\Doc\\e2e\\specs\\SSP0046.authcrud.spec.ts",
+                        "column": 116,
+                        "line": 32
+                      }
+                    },
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 24797,
+                      "error": {
+                        "message": "Error: [kijung03.kim] 대표 Division 40 가 Division 후보에 있음\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m",
+                        "stack": "Error: [kijung03.kim] 대표 Division 40 가 Division 후보에 있음\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m\n    at C:\\Projects\\NSCM\\Doc\\e2e\\specs\\SSP0046.authcrud.spec.ts:32:116",
+                        "location": {
+                          "file": "C:\\Projects\\NSCM\\Doc\\e2e\\specs\\SSP0046.authcrud.spec.ts",
+                          "column": 116,
+                          "line": 32
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 30 |\u001b[39m         \u001b[36mconst\u001b[39m cas \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m divisionCascade(nscm\u001b[33m,\u001b[39m test\u001b[33m.\u001b[39minfo()\u001b[33m,\u001b[39m \u001b[33mPLAN\u001b[39m\u001b[33m,\u001b[39m acc\u001b[33m,\u001b[39m div)\u001b[33m;\u001b[39m\n \u001b[90m 31 |\u001b[39m         \u001b[36mif\u001b[39m (acc\u001b[33m.\u001b[39mexpectedDivs) expect\u001b[33m.\u001b[39msoft(cas\u001b[33m.\u001b[39mleak\u001b[33m,\u001b[39m \u001b[32m`[${acc.id} ${div}] Division 후보 ⊆ 계정 Division 권한(unit_auth) — 권한 밖 Division 노출 0`\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 32 |\u001b[39m         \u001b[36mif\u001b[39m (cas\u001b[33m.\u001b[39mdivListed \u001b[33m!==\u001b[39m \u001b[36mnull\u001b[39m) expect\u001b[33m.\u001b[39msoft(cas\u001b[33m.\u001b[39mdivListed\u001b[33m,\u001b[39m \u001b[32m`[${acc.id}] 대표 Division ${div} 가 Division 후보에 있음`\u001b[39m)\u001b[33m.\u001b[39mtoBeTruthy()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 33 |\u001b[39m         \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m d \u001b[36mof\u001b[39m cas\u001b[33m.\u001b[39mdeps) expect\u001b[33m.\u001b[39msoft(d\u001b[33m.\u001b[39mcount\u001b[33m,\u001b[39m \u001b[32m`[${acc.id} ${div}] Division 연동 조회조건 [${d.label}] 후보 1건 이상(CASCADE)`\u001b[39m)\u001b[33m.\u001b[39mtoBeGreaterThan(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 34 |\u001b[39m         \u001b[36mconst\u001b[39m calls \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m nscm\u001b[33m.\u001b[39msearch()\u001b[33m;\u001b[39m \u001b[36mfor\u001b[39m (\u001b[36mconst\u001b[39m c \u001b[36mof\u001b[39m calls) expect\u001b[33m.\u001b[39msoft(c\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m`[${acc.id} ${div}] call-proc ${c.sheet}/${c.btn}`\u001b[39m)\u001b[33m.\u001b[39mtoBeLessThan(\u001b[35m400\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 35 |\u001b[39m         \u001b[36mconst\u001b[39m alert \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m nscm\u001b[33m.\u001b[39malertText()\u001b[33m;\u001b[39m \u001b[36mif\u001b[39m (alert) \u001b[36mawait\u001b[39m nscm\u001b[33m.\u001b[39mcloseAlert()\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Projects\\NSCM\\Doc\\e2e\\specs\\SSP0046.authcrud.spec.ts",
+                            "column": 116,
+                            "line": 32
+                          },
+                          "message": "Error: [kijung03.kim] 대표 Division 40 가 Division 후보에 있음\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m\n\n  30 |         const cas = await divisionCascade(nscm, test.info(), PLAN, acc, div);\n  31 |         if (acc.expectedDivs) expect.soft(cas.leak, `[${acc.id} ${div}] Division 후보 ⊆ 계정 Division 권한(unit_auth) — 권한 밖 Division 노출 0`).toEqual([]);\n> 32 |         if (cas.divListed !== null) expect.soft(cas.divListed, `[${acc.id}] 대표 Division ${div} 가 Division 후보에 있음`).toBeTruthy();\n     |                                                                                                                    ^\n  33 |         for (const d of cas.deps) expect.soft(d.count, `[${acc.id} ${div}] Division 연동 조회조건 [${d.label}] 후보 1건 이상(CASCADE)`).toBeGreaterThan(0);\n  34 |         const calls = await nscm.search(); for (const c of calls) expect.soft(c.status, `[${acc.id} ${div}] call-proc ${c.sheet}/${c.btn}`).toBeLessThan(400);\n  35 |         const alert = await nscm.alertText(); if (alert) await nscm.closeAlert();\n    at C:\\Projects\\NSCM\\Doc\\e2e\\specs\\SSP0046.authcrud.spec.ts:32:116"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "[required] Division: 칸 없음(Division) ← 'Division 을 선택하세요. Confirm'\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 1,
+                      "startTime": "2026-12-02T05:26:19.028Z",
+                      "annotations": [
+                        {
+                          "type": "authcrud",
+                          "description": "tobeGroups=GUEST|SSP Viewer menuAccess=Y expected=SEARCH|COLUMN_SETUP|EXCEL|MEASURE_SELECT dataset=SSP Viewer matrix=-"
+                        },
+                        {
+                          "type": "cascade",
+                          "description": "kijung03.kim div=40 선택=false 후보=[] 권한=[40] 권한밖=0 대표포함=false 연동=-"
+                        },
+                        {
+                          "type": "crud",
+                          "description": "mode=no-save save=N insert=N delete=N editable=- inserted=N saved=N found=N updated=N cleaned=Y restored=Y saveCalls=0 · Save 비노출 · 편집기 판정불가"
+                        },
+                        {
+                          "type": "authcrud",
+                          "description": "kijung03.kim div=40 mode=no-save save=false insert=false delete=false editable=null saved=false found=false cleaned=true restored=true"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Projects\\NSCM\\Doc\\e2e\\results\\SSP0046\\artifacts\\SSP0046.authcrud-SSP0046-권-ece13-용이면-마커-행-CRUD-·-비허용이면-편집-불가-chromium-retry1\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Projects\\NSCM\\Doc\\e2e\\results\\SSP0046\\artifacts\\SSP0046.authcrud-SSP0046-권-ece13-용이면-마커-행-CRUD-·-비허용이면-편집-불가-chromium-retry1\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Projects\\NSCM\\Doc\\e2e\\results\\SSP0046\\artifacts\\SSP0046.authcrud-SSP0046-권-ece13-용이면-마커-행-CRUD-·-비허용이면-편집-불가-chromium-retry1\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Projects\\NSCM\\Doc\\e2e\\specs\\SSP0046.authcrud.spec.ts",
+                        "column": 116,
+                        "line": 32
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "2a46a9d9789510a60d74-258c99fd2c74229bd0bd",
+              "file": "SSP0046.authcrud.spec.ts",
+              "line": 17,
+              "column": 9
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-02T05:25:47.121Z",
+    "duration": 60620.904,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

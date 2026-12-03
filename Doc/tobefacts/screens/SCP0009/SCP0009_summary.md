@@ -19,8 +19,8 @@
 | features/supply/src/pages/shipment-plan-fg/utils/shipment-plan-fg.buildColumns.ts | util | 42 |
 | features/supply/src/pages/shipment-plan-fg/utils/shipment-plan-fg.drilldown.test.ts | test | 56 |
 | features/supply/src/pages/shipment-plan-fg/utils/shipment-plan-fg.drilldown.ts | util | 34 |
-| features/supply/src/pages/shipment-plan-fg/utils/shipment-plan-fg.editLock.test.ts | test | 216 |
-| features/supply/src/pages/shipment-plan-fg/utils/shipment-plan-fg.editLock.ts | util | 188 |
+| features/supply/src/pages/shipment-plan-fg/utils/shipment-plan-fg.editLock.test.ts | test | 229 |
+| features/supply/src/pages/shipment-plan-fg/utils/shipment-plan-fg.editLock.ts | util | 195 |
 | features/supply/src/pages/shipment-plan-fg/utils/shipment-plan-fg.fix.test.ts | test | 158 |
 | features/supply/src/pages/shipment-plan-fg/utils/shipment-plan-fg.fix.ts | util | 153 |
 | features/supply/src/pages/shipment-plan-fg/utils/shipment-plan-fg.headerMerge.ts | util | 57 |
@@ -28,7 +28,7 @@
 | features/supply/src/pages/shipment-plan-fg/utils/shipment-plan-fg.insert.ts | util | 243 |
 | features/supply/src/pages/shipment-plan-fg/utils/shipment-plan-fg.save.test.ts | test | 60 |
 | features/supply/src/pages/shipment-plan-fg/utils/shipment-plan-fg.save.ts | util | 152 |
-| features/supply/src/pages/shipment-plan-fg/__asis-mapping__.md | mapping | 495 |
+| features/supply/src/pages/shipment-plan-fg/__asis-mapping__.md | mapping | 496 |
 
 ## 2. 엔드포인트 (URL 단위, 살아있는 코드만)
 | url | kind | calls | resolved | where |

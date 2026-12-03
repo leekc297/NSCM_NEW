@@ -3,7 +3,7 @@
   "at": "2026-12-01T18:31:37+09:00",
   "ms": 1796117497685,
   "source": "self",
-  "status": "pending",
+  "status": "applying",
   "sig": "조사 로그와 파일로 확인할 수 있는 미확인 n문장",
   "title": "조사: 로그와 파일로 확인할 수 있는 미확인 13문장",
   "evidence": "_REPORT_session_open_20261201.md 부록 29, 96, 140, 154, 162, 163, 174, 192, 211, 246, 253, 254, 262번",
@@ -18,12 +18,33 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T09:36:54+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T09:42:00+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 175/175개 파일 통과(PASS 4223, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self0936"
+    },
+    {
+      "at": "2026-12-03T09:42:05+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261201015108_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_100507 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796177192009,
-  "batchWait": "B20261202_100507"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796258200660,
+  "autoFp": "4bfacfe3ff",
+  "applyStartMs": 1796258525580
 }

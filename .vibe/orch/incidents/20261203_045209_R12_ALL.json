@@ -1,0 +1,40 @@
+{
+  "id": "20261203_045209_R12_ALL",
+  "at": "2026-12-03T04:52:09+09:00",
+  "ms": 1796241129534,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S5 실행 오류: orch-selfcheck.S13 오류 3회",
+  "screen": "",
+  "sig": "R12|S5|orch-selfcheck.S13 | require(...).harnessFileOf is not a function",
+  "count": 1,
+  "repeat": null,
+  "detail": "require(...).harnessFileOf is not a function · at cfg (c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1\\orch-usercheck.js:28:59) < at Object.check (c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1\\orch-usercheck.js:1116:13) · 마지막 2026-12-03T04:26:06+09:00",
+  "evidence": {
+    "check": "S5",
+    "key": "S5|orch-selfcheck.S13 | require(...).harnessFileOf is not a function",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-03T04:52:10+09:00",
+      "by": "VMO",
+      "what": "에이전트 담당 아님: 규칙 R12 은 agentRules(R1, R2, R3, R4, R5, R10, R11, R13, R14) 밖. 사건은 열린 채 둠"
+    },
+    {
+      "at": "2026-12-03T06:55:54+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S5 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "handler": {
+    "by": "selfdiag",
+    "ref": "",
+    "at": "2026-12-03T04:52:10+09:00"
+  },
+  "progressAt": "2026-12-03T04:52:10+09:00"
+}

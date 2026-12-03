@@ -19,7 +19,7 @@ const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').
 const writeJson = (f, v) => { try { fs.mkdirSync(path.dirname(f), { recursive: true }); require('./fs-retry').writeFileSyncRetry(f + '.t', JSON.stringify(v, null, 1), 'utf8'); require('./fs-retry').renameSyncRetry(f + '.t', f); return true; } catch (e) { errlog.note('orch-userrule', 'writeJson', e); return false; } }; // 2026-11-26 개선안 20261126164445_VISION: 쓰기와 바꾸기 일시 실패 재시도(fs-retry.js)
 const nowLocal = ms => (orchEv ? orchEv.nowLocal(ms) : new Date(ms || Date.now()).toISOString());
 const mod = n => { if (opts.mods && opts.mods[n]) return opts.mods[n]; try { return require(`./${n}`); } catch (e) { errlog.note('orch-userrule', `require ${n}`, e); return null; } };
-function cfg() { const h = readJson(path.join(P().root, 'tools', 'Harness', 'harness.json'), {}); return Object.assign({ userRuleEnabled: true, userRuleEveryHours: 24 }, (h && h.orch) || {}); }
+function cfg() { const h = readJson(require('./vibe-ctx').harnessFileOf(P()), {}); return Object.assign({ userRuleEnabled: true, userRuleEveryHours: 24 }, (h && h.orch) || {}); }
 const ledger = () => readJson(ledgerFile(), { about: '', items: [] });
 const norm = s => String(s || '').toLowerCase().replace(/[^0-9a-z가-힣]/g, '');
 // 점검 대상 = VM 화면(웹뷰 HTML 생성 코드)과 VS Code 입력창을 쓰는 확장 코드. 규칙 scope 가 더 좁으면 그 파일만

@@ -44,6 +44,12 @@ const pre = () => go({ baseline: true });
   chk('저장 stale = 실행(시험 도중 변경이면 stale 저장)', st && kept && clean && a.n === 1, `${st}/${kept}/${clean}/${a.n}`);
   a = await go(); chk('반영 뒤 게이트(baseline 없음) = 같은 지문에도 실행', a.n === 1 && !/재사용/.test(a.g.text), String(a.n));
   harness({ gateReuse: false }); await go(); a = await pre(); const off = a.n; harness(); await go(); a = await pre(); chk('orch.gateReuse false = 실행(되돌리면 재사용)', off === 1 && a.n === 0, `${off}/${a.n}`);
+  // 2026-12-02 같은 내용 다시 쓰기(수정 시각만 바뀜) = 재사용, 내용 변경 = 실행 + 이력 reuseWhy 와 게이트 문구에 바뀐 파일 이름
+  { const f = path.join(root, 'tools', 'Docs', 'a.py'); await pre(); const body = fs.readFileSync(f, 'utf8'); const t2 = new Date(Date.now() + 5000); fs.writeFileSync(f, body); fs.utimesSync(f, t2, t2);
+    a = await pre(); chk('VM 밖 파일 같은 내용 다시 쓰기 = 재사용', a.n === 0 && /재사용/.test(a.g.text), `${a.n} ${a.g.text}`);
+    fs.writeFileSync(f, body + 'z = 1\n'); a = await pre(); const h2 = lastHist();
+    chk('VM 밖 파일 내용 변경 = 실행, 이유에 파일 이름', a.n === 1 && /VM 밖 파일 변경: .*tools\/Docs\/a\.py/.test(h2.reuseWhy || '') && /시험 다시 잼: VM 밖 파일 변경/.test(a.g.text), `${a.n} ${h2.reuseWhy} ${a.g.text}`);
+    W('tools/VibeManager/a.js', 'module.exports = 33;\n'); a = await pre(); chk('VM 파일 변경 = 이유 VM 파일 변경', a.n === 1 && lastHist().reuseWhy === 'VM 파일 변경', lastHist().reuseWhy); }
   try { sc.dispose && sc.dispose(); } catch { }
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

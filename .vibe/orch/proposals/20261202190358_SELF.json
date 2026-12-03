@@ -1,0 +1,35 @@
+{
+  "id": "20261202190358_SELF",
+  "at": "2026-12-02T19:03:58+09:00",
+  "ms": 1796205838917,
+  "source": "self",
+  "status": "pending",
+  "sig": "extension.js 에 전환 모듈 연결",
+  "title": "extension.js 에 전환 모듈 연결",
+  "evidence": "extension.js:778~781 이 감시 모듈을 직접 init 함. 이때 등록된 리스너는 vm-project-switch 해제 목록에 없음. pathsMemo(extension.js:69)를 비울 함수가 밖으로 나와 있지 않음",
+  "targets": [
+    "tools/VibeManager/extension.js",
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_wb_load.js"
+  ],
+  "before_after": "activate 에서 require('./vm-project-switch').init({ paths, resetPaths: () => { pathsMemo = null; }, ctx: context, wbApi, log }) 뒤 778~781 의 init 4줄을 sw.startWatch(p) 로 바꾸고, 프로젝트 선택 명령에서 sw.switchTo(id) 호출",
+  "verify": "node test/t_project_switch.js ALL PASS + run_all.js 전 파일 통과 + 창 다시 로드 뒤 전환 1회와 서버 상태 표시",
+  "rollback": "extension.js 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202171749_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_wb_load.js"
+  ],
+  "waitNote": "앞 차례 대기: 20261202190400_SELF"
+}

@@ -1,42 +1,37 @@
-# VMO 컨설팅 검토 2026-12-02 04:32:19
+# VMO 컨설팅 검토 2026-12-02 14:14:08
 
-- 요청 주제: 방금 끝난 VM 작업: 체인 🔎 CheckList 전체기능 재점검 화면 SSP0014 성공 · 123분 · 결과 Doc\gen\SSP0014\FULLRUN.md / 체인 🔎 CheckList 전체기능 재점검 화면 SCP0028 성공 · 166분 · 결과 Doc\gen\SCP0028\FULLRUN.md / 체인 🔎 CheckList 전체기능 재점검 화면 SSP0005 실패(단계 15) · 492분 · 결과 Doc\gen\SSP0005\FULLRUN.md / 작업 목록 🔎 CheckList 전체기능 재점검 끝(done · 실패 1). 이 작업을 돌리며 드러난 VM·VMO·VMW 의 결함, 느린 단계, 사람이 손으로 한 일, 빠진 기능을 결과 파일·로그·events.jsonl 에서 찾아 바로 개발할 개선안으로 올린다.
+- 요청 주제: 방금 끝난 VM 작업: 체인 🔎 CheckList 전체기능 재점검 화면 SSP0046 실패(단계 1) · 4분 · 결과 Doc\gen\SSP0046\FULLRUN.md / 작업 목록 🔎 CheckList 전체기능 재점검 끝(done · 실패 1). 이 작업을 돌리며 드러난 VM·VMO·VMW 의 결함, 느린 단계, 사람이 손으로 한 일, 빠진 기능을 결과 파일·로그·events.jsonl 에서 찾아 바로 개발할 개선안으로 올린다.
 - 전문가 역할: UI/UX 전문가 · 쓴 스킬 frontend-design
 
-SSP0005 실패(492분)의 원인은 DB MODE 가이드 행 2건을 연 게이트와 조회 0행 대기이며 둘 다 12-02 에 고쳐졌으나, 실패 단계부터 이어서 실행하는 길이 없어 8, 9단계가 사용자 몫으로 남았고 CheckList v8 은 보완 전 1판임. 그 밖에 동시 git fetch 로 SSP0005, SSP0014 가 소스 받기에 실패한 채 측정했고, 퇴행 확인이 권장안 적용 행 5건을 스스로 미검증으로 되돌렸으며, 시험 시간 초과 연쇄를 감시가 올리지 않음. 판정 2건, 재개 1건, 감시 1건, 표시 2건을 올리며 시험과 실화면 확인은 미실행임.
+SSP0046 실패 원인은 진입 확인에서 화면이 'Not Found'(404)로 열린 것이고, 결과 파일과 사건 제목의 '원장 없음'은 뒤따른 미검증 분류 줄이 원인을 가린 것임(문구 2건은 VMO 가 14:02~14:08 에 고침). 404 의 원인은 미확인이며 menu.csv ROUTE_PATH 'demand/shipment-request-ssp0046' 과 페이지 폴더 index.ts 는 둘 다 있음. 남은 결함은 같은 방법의 진입 재확인 65.1초, 엔진 점검 76.1초 뒤에야 진입 실패를 아는 순서, 판정 줄과 다음 할 일이 진입 실패를 말하지 않는 것, 작업 목록 끝 표기 'done · 실패 1'이며 5건을 올림.
 
 ## 현황 진단
 | 영역 | 판단 | 근거 |
 |---|---|---|
-| CheckList | 위험 | Doc/verify/SSP0014/regress_rows.json 5행(V-62f2170d, V-3bb51520, T-d1bd8978, T-bab6f023, T-f5883fbb)은 ai_recommend.csv 에 12-01 22:02:42 applied 로 있는 행과 같음. judge.py:939~945 가 실행마다 권장안을 되돌리고(로그 REC_RESET 2) row_run.py:199 fold, 383 regress 는 다시 적용하지 않음. 해소 게이트는 열린 행 0 으로 통과했고 CheckList v12 에는 ERROR 6 이 적힘 |
-| CheckList | 위험 | SSP0005 체인은 04:20:49 게이트 실패로 8. 퇴행 확인, 9. 문서 갱신이 안 돎. 해소 원장은 1회차에 148행을 닫았으나 산출물 v8 은 01:01 문서 1판(미검증 152행)임. 사건 20261202_042049_R1_SSP0005 의 next_for_user 가 두 명령을 사용자에게 넘김 |
-| UI 개발 | 위험 | SSP0005.log:22~29, SSP0014.log:26~29 'cannot lock ref refs/remotes/common/main'. 3화면이 20:09 같이 시작함. common_sync.py:452~453 은 fetch 실패 1회로 끝남. Doc/verify/SSP0014/screen_sync.json state error, rc 2. SUMMARY.md 와 카드에는 표시 없음 |
-| 시험 | 위험 | SSP0005.log:1942~2214 [차례] 시간 초과 14건, 시험 상한 합 7,020초(117분). run_timing.json seq_min 149.4, e2e 202.6분, 전체 249.2분. 같은 화면 11-20 기록은 e2e 143.7분. 원인은 T791(같은 조회 120.9초 → 4.9초, 12-02)로 1회차 보완이 01:01 에 시작될 때까지 사람도 감시도 올리지 않음 |
-| VMO | 약점 | 이 작업 중 사건은 R4 2건(SCP0028), R6 2건, R1 1건과 R12 임. 시간 초과 사건 없음. R3 은 단계가 끝날 때만, 같은 단계와 화면 표본 3개 이상일 때 판정함(orch-watch.js:183~191). step_stats.json 의 S8.checklistRun:--no-docs/SSP0005 표본은 1개 |
-| UI/UX | 약점 | FULLRUN.md 제목과 다음 할 일은 '15단계', 표는 11행, 단계 이름은 '7. 미검증 해소 게이트', 로그는 [11/11]. 표는 pos(i), 제목은 fail.no 를 씀(workbench.js:1340, 1341, 1344). orch-afterwork.js:37 도 failNo 를 그대로 써 '실패(단계 15)' 로 보고함. frontend-design 기준 '번호는 실제 순서일 때만' 미달 |
-| UI/UX | 약점 | job.json 3화면 모두 unv null. job-runner.js:487 unvOf 는 '미검증 N건 · 처리 대상 N건' 글자를 찾는데 로그는 '↻ 반복 2회차 없음(반복 끝): continue = 0' 임. workbench.js:1395 는 JSON 의 after 를 읽고 quick.json:318~327 은 unverified_worklist.json(open, total, closed)을 씀. VMO 카드용 chain.unv 사건(1397)도 같은 조건임 |
-| 보완 | 강점 | SSP0005 1회차에서 처리 대상 148행이 닫히고 T791~T823 이 _checker_defects.md 에 기록됨. 검사기 게이트 2회 통과. SCP0028 은 58행 닫힘, 퇴행 0행 |
-| 보완 | 약점 | SSP0005 4단계 11,228초, 재측정 8회(_unverified_work.md 라운드 2). 같은 절에 저장 시험이 일자 칸 182개를 하나씩 저장한 사고(T819)와 e2e_results.json 763건이 156건으로 준 사고(T821)가 있고 둘 다 복구와 결함 기록이 끝남 |
-| 운영 | 약점 | '[WARN] AI ... 호출 0건' 이 화면마다 3~4줄씩 나옴. 대상 0건인 정상 실행(예: 사용자의견 0건, 설명 문장 작성 대상 0)에도 WARN 임(run_verify.py:190~191) |
-| 운영 | 강점 | SCP0028 5,798초, SSP0014 3,921초에 측정 단계가 끝나고 두 체인은 문서 갱신까지 자동으로 끝남(FULLRUN.md) |
-| 파싱 | 강점 | SSP0005 facts 단계 0.3분, static 0.7분(run_timing.json 20:09:04) |
+| CheckList | 위험 | Doc/verify/SSP0046/_timing.csv: engine_selfcheck.py 76.1초 rc 0, screen_sync.py 4.0초, 진입 확인 131.2초 rc 7, 전체 213.0초. 측정은 시작하지 않았고 3.5분이 모두 시작 구간에서 쓰임(실행 로그 50줄) |
+| 시험 | 약점 | run_verify.py:288~289 는 Not Found 일 때 고친 것 없이 '1번 더 확인' 함. 실행 로그 35줄 65.9초, 46줄 65.1초, 두 번 다 notFound true. A-13 7항 '같은 방법 재시도 금지'와 어긋남. 회당 1.0분이 걸린 원인은 nscm.ts:368 에서 404 를 찾은 뒤에도 374~376 의 본문 대기(30초)와 383~387 의 주소 재확인(8초)을 하는 것으로 보이며, 시간 분해는 미측정 |
+| UI 개발 | 위험 | open_check.json(14:02:29) authorized true, notFound true. Doc/tobefacts/db/menu.csv:181 ROUTE_PATH demand/shipment-request-ssp0046(12-01 20:10 스냅샷), features/demand/src/pages/shipment-request-ssp0046/index.ts 있음(12-02 09:10 수정), viewRegistry.tsx:24, 69~73 이 같은 키로 찾음. 등록은 맞는데 404 가 남. 원인(계정 메뉴 목록, FE 개발 서버 반영)은 미확인 |
+| UI/UX | 약점 | Doc/gen/SSP0046/FULLRUN.md 3~5줄 '이번 실행 판정 결과 없음 / 다음: 실행 기록에서 단계 결과 확인', 14줄 '다음 할 일: 1단계 ... Task Log 에서 확인'. 다음 행동 줄이 2개이고 서로 다르며 둘 다 화면 404 를 말하지 않음(workbench.js:339~340, 1345~1347). frontend-design 기준 '오류는 무엇이 잘못됐고 어떻게 고치는지 적음', '한 행동은 한 이름' 미달 |
+| UI/UX | 약점 | events.jsonl 14727 job.end status 'done', counts fail 1(화면 1개 전부 실패). orch-afterwork.js:35 가 '끝(done · 실패 1)' 로 영어 상태 코드를 그대로 씀. job-runner.js:323 은 running 이면 결과와 관계없이 done. frontend-design 기준 '일관된 용어, 사용자가 이해하는 이름' 미달 |
+| VMO | 강점 | 사건 20261202_140229_R1_SSP0046 을 14:02:30~14:08:52 에 처리함. run_verify.py:294~308(진입 실패 [ERROR] 표식, 404 사유 분리)과 checklist_run.py:450~453(원장 없으면 분류 건너뜀)을 고치고 개선안 2건(20261202140849_INC, 20261202140851_INC)을 올림 |
+| VMO | 약점 | 같은 사건 처리에 368초, 105턴, 3.98 USD 가 들었고 끝 상태는 need-user 임(events.jsonl 14735, 14738). 알림(14739)은 원인만 적고 사용자가 할 일(어느 계정 메뉴, 어느 서버를 확인할지)은 적지 않음 |
+| 운영 | 위험 | 측정 중인 13:58:56~14:02:29 에 VMO BATCH JOB 반영 게이트 자가진단이 115초 돌고(events.jsonl 14713) 14:00:41 에 vibe_ctx.py 를 반영함. 같은 구간 부하 기록 CPU 최대 66.6%(실행 로그 30줄). 진입 확인 소요에 준 영향은 미측정 |
+| 보완 | 강점 | screen_sync.json state latest, 파일 22건 동일, deps added/missing 0. 소스 받기 4.0초로 끝남(실행 로그 7~24줄) |
 
 ## 개선 로드맵
 | 시점 | 항목 | 이유 | 효과 측정 |
 |---|---|---|---|
-| 지금 | 권장안 적용 행이 퇴행으로 나오지 않게 함 | 결정이 남은 화면마다 문서에 미검증이 되살아남. SSP0005 에는 결정 행 11건이 대기함 | regress_rows.json 중 ai_recommend.csv applied 행 건수(지금 5), CheckList 문서 ERROR 건수(지금 6) |
-| 지금 | 공통 소스 받기 동시 실행 보호 | 3화면 중 2화면이 받기에 실패하고 옛 소스로 측정함 | screen_sync.json state error 건수(지금 2/3) |
-| 지금 | 실패 단계부터 이어서 실행 | 492분 뒤 남은 2단계를 위해 화면 전체를 다시 돌리거나 명령을 손으로 실행해야 함 | 실패로 끝난 체인 중 이어서 실행으로 끝난 건수, 이어서 실행의 소요 초 |
-| 지금 | 시간 초과 연쇄 알림 | 같은 원인으로 14시험이 상한까지 기다렸고 감시가 모름 | 첫 시간 초과부터 알림까지의 분, 알림 뒤 중지 여부 |
-| 다음 | AI 호출 0건 WARN 을 대상 0건과 호출 누락으로 나눔 | 화면마다 3~4줄이 정상인데 WARN 이라 다른 경고와 섞임 | 정상 실행의 WARN 줄 수(지금 화면당 3~4) |
-| 다음 | UI/DB MODE 전환 전 화면 소스 받기 실패 시 동작 결정 | DB MODE 는 로컬 소스로 계속 측정함. UI/DB MODE 에서 같은 규칙을 쓸지 미결정 | 결정 목록 등록 여부, 전환 뒤 screen_sync.json error 건수 |
-| 다음 | SSP0005 퇴행 확인과 문서 갱신 마무리 | 04:27 고친 게이트로 단독 재실행만 통과했고 체인 8, 9단계는 미실행 | CheckList v9 생성 여부, 퇴행 행 수 |
-| 나중 | 행만 다시 재는 실행의 저장 시험 범위 자동 확인 | T819 처럼 동적 칸이 하나씩 저장되는 사고의 재발 여부를 실행 전에 보는 단계가 없음(확인한 근거는 기록뿐) | 저장 시험 1회 실행의 저장 칸 수, 원복 뒤 DB 차이 행 수 |
+| 지금 | 진입 확인 Not Found 는 같은 방법 재확인 안 함 | 고친 것 없는 재확인이 65.1초를 더 씀 | _timing.csv '진입 확인' sec, Not Found 실패 1회당 open_check 실행 횟수(지금 2) |
+| 지금 | Not Found 진입 실패 때 등록 대조 결과를 사유에 붙임 | 등록이 맞는데 404 인 경우와 등록이 빠진 경우를 사람이 손으로 대조함(이번 확인에 menu.csv, viewRegistry.tsx, 폴더를 따로 열어 봄) | open_check.json 의 route 대조 항목 채움 여부, 사건 처리 턴 수(지금 105) |
+| 지금 | CheckList 체인 판정 줄과 다음 할 일을 진입 실패 사유로 채움 | FULLRUN.md 의 다음 행동 2줄이 원인을 말하지 않음 | 측정 전 멈춘 체인의 FULLRUN.md 중 '실행 기록에서 단계 결과 확인' 문구 건수 |
+| 지금 | 작업 목록 끝 표기를 화면 결과로 요약 | 전부 실패한 작업이 'done' 으로 보고됨 | afterwork 주제 문장 중 'done' 이면서 실패 수 = 전체 수인 건수 |
+| 다음 | 진입 확인을 엔진 점검보다 먼저 실행 | UI/DB MODE 에서 새 화면은 페이지 등록이 자주 바뀌어 진입 실패가 늘 수 있음. 이번에는 76.1초 엔진 점검 뒤 실패함 | 진입 실패 실행의 시작 구간 소요(지금 211.3초 = 76.1 + 4.0 + 131.2) |
+| 다음 | 측정 중 VMO 반영 게이트 동시 실행 영향 측정 | 측정 구간과 115초 자가진단이 겹침. 영향은 미측정 | load_samples.csv CPU 와 같은 시각 selfcheck 이벤트 겹침 건수, 겹친 실행과 안 겹친 실행의 진입 확인 sec |
+| 나중 | nscm.ts openScreen 에서 404 를 찾으면 본문 대기를 건너뜀 | E2E 전 시험이 같은 함수를 써서 404 화면마다 최대 38초를 기다림(374~387줄). 공용 라이브러리라 영향 범위 확인 뒤 반영 | open.body 시간(tp 기록), 404 화면 openScreen 1회 소요 |
 
 ## 이번에 올린 개선안
-1. 퇴행 확인과 행 단위 재측정 뒤에 권장안 적용 행을 다시 적용해 스스로 만든 미검증이 문서에 남지 않게 함 (20261202043219_VISION) · fix · 대상 tools/Harness/verify/decide_apply.py, tools/Harness/verify/row_run.py, tools/Harness/verify/test_decide_reapply.py, Doc/verify/_checker_defects.md
-2. 공통 소스 받기(git fetch) 동시 실행 실패를 한 번에 하나씩 받게 하고, 잠금 충돌이면 다시 받음 (20261202043219_VISION_2) · fix · 대상 tools/CommonSync/common_sync.py, tools/CommonSync/test_fetch_lock.py
-3. 실패로 끝난 체인을 실패한 단계부터 이어서 실행하는 버튼과 요청(resume) 추가 (20261202043220_VISION) · core · 대상 tools/VibeManager/workbench.js, tools/VibeManager/job-runner.js, tools/VibeManager/jobs.js, tools/VibeManager/test/t_resume_failed.js
-4. 시험 시간 초과 연쇄를 실행 중에 알림(R17): 같은 위치에서 서로 다른 시험 3개 이상 시간 초과 (20261202043220_VISION_2) · fix · 대상 tools/VibeManager/orch-watch.js, tools/VibeManager/test/t_orch_timeout_burst.js
-5. FULLRUN.md, 작업 보고, 카드의 실패 단계 번호를 화면에 보이는 번호로 통일 (20261202043221_VISION) · fix · 대상 tools/VibeManager/workbench.js, tools/VibeManager/orch-afterwork.js, tools/VibeManager/test/t_fail_step_no.js
-6. CheckList 카드의 미검증 건수를 해소 원장에서 읽고, 보완 뒤 문서가 갱신되지 않은 화면과 소스 받기 실패를 판정 줄에 표시 (20261202043221_VISION_2) · fix · 대상 tools/VibeManager/workbench.js, tools/VibeManager/job-runner.js, tools/VibeManager/jobs.js, tools/VibeManager/test/t_job_unv.js, tools/VibeManager/test/t_job_verdict.js
+1. 진입 확인이 Not Found(권한 있음)면 같은 방법으로 다시 확인하지 않음 (20261202141408_VISION) · fix · 대상 tools/Harness/verify/run_verify.py
+2. Not Found 진입 실패 때 메뉴 경로와 화면 폴더 대조 결과를 사유와 open_check.json 에 적음 (20261202141409_VISION) · fix · 대상 tools/Harness/verify/run_verify.py
+3. CheckList 체인이 측정 전에 멈추면 판정 줄과 다음 할 일에 진입 실패 사유와 결과 파일 링크를 씀 (20261202141409_VISION_2) · fix · 대상 tools/VibeManager/workbench.js, tools/VibeManager/test/t_job_verdict.js
+4. 작업 목록 끝 보고를 화면 결과로 요약('done · 실패 1' → '실패 1/1') (20261202141410_VISION) · fix · 대상 tools/VibeManager/orch-afterwork.js, tools/VibeManager/test/t_afterwork_joblabel.js
+5. run_verify 시작 구간 순서를 진입 확인 → 엔진 점검으로 바꿈(진입 실패면 엔진 점검 생략) (20261202141410_VISION_2) · core · 대상 tools/Harness/verify/run_verify.py

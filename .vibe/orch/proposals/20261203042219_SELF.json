@@ -1,0 +1,29 @@
+{
+  "id": "20261203042219_SELF",
+  "at": "2026-12-03T04:22:19+09:00",
+  "ms": 1796239339198,
+  "source": "self",
+  "status": "pending",
+  "sig": "nonneg_cols 에 sspn ship_frozen 추가 편집 버튼 n n 시작 칸 하한 풀기",
+  "title": "NONNEG_COLS 에 SSP0046 SHIP_FROZEN 추가(편집 버튼 563, 574 시작 칸 하한 풀기)",
+  "evidence": "SSP0046_ShipmentRequest.cs EditButton:528~579 는 DMF0045 EditButton:521~561 과 같은 코드. DMF0045 는 VMO 20261130224534_SELF_2(facts_lockrules.py:2050~2056 nonneg_var)로 LOOP~ 풂, SSP0046 lock_rules.csv 6·8행은 UNRESOLVED. 원인 = facts_lockrules.py:47~49 NONNEG_COLS 에 DMF0045 만 있음. SSP0046 은 FoxDataRequest(\"SSP.SSP0046_GET_SHIPMENT_REQUEST\") cs:624. Doc/asisfacts/db/modules/dbo.SSP0046_GET_SHIPMENT_REQUEST.sql:1904 '[DBO].[FN_GET_ANL_SHIP_FROZEN_DAY_CNT](…) AS SHIP_FROZEN'(1903 ISNULL 형은 주석). dbo.FN_GET_ANL_SHIP_FROZEN_DAY_CNT.sql:21~53: SCP = SCM_MST_SITE.SHIP_FROZEN, SSP = LEFT(ATTRIBUTE6,1)='W' 면 (한 자리 정수+1)*7 - 요일(0~6) >= 1, 그 밖 CAST(SHIP_FROZEN AS INT), 반환 isnull(…,0). SCM_MST_SITE.SHIP_FROZEN 음수 0행 = NONNEG_COLS DMF0045 basis(2026-11-30 22:40 2,723행)",
+  "targets": [
+    "tools/Harness/verify/facts_lockrules.py",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: NONNEG_COLS = {('DMF0045','SHIP_FROZEN'): …}. 후: 같은 dict 에 ('SSP0046','SHIP_FROZEN'): {'sp': 'dbo.SSP0046_GET_SHIPMENT_REQUEST', 'rx': r'FN_GET_ANL_SHIP_FROZEN_DAY_CNT\\]?\\(.*\\bAS\\s+SHIP_FROZEN', 'basis': 'SP :1904 함수 반환, FN_GET_ANL_SHIP_FROZEN_DAY_CNT.sql:21~53 W 구간 >= 1, 그 밖 SCM_MST_SITE.SHIP_FROZEN(DMF0045 basis 음수 0행) 또는 0'} 추가. 주석에 SSP0046 EditButton:563·574 근거. selftest 에 nonneg_cols('SSP0046') == {'SHIP_FROZEN'} 시험 추가",
+  "verify": "1) facts_lockrules.py --selftest ALL PASS 2) lockfacts_scan.py --regen-compare 실패 0, 행 수 차이 0, 바뀐 칸 = SSP0046 lock_rules EditButton 563·574 expand UNRESOLVED → LOOP~ 와 edit_expect existing_row UNKNOWN 칸만(DMF0045 와 같은 결과). 다른 화면 칸 변화 0 3) engine_selfcheck.py PASS 4) lockfacts_scan.py L1 34 → 0(L3 에 'SSP0046 EditButton 근사 칸 범위' 로 옮겨 가는지 함께 기록)",
+  "rollback": "NONNEG_COLS 의 SSP0046 항목과 selftest 1줄 삭제 후 SSP0046 facts_lockrules.py 재실행",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "S16",
+  "selfKey": "L1|SSP0046 existing_row 해석 못 한 잠금: EditButton:N siMain.LockRange(iRow, iStartCol + ",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261202064324_SELF"
+}

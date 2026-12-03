@@ -75,12 +75,76 @@
   "S16|A|VERIFY|T6|tools/Docs/make_docs.py|argv": {
    "rows": 1,
    "at": "2026-12-02 07:12:53"
+  },
+  "S16|A|VERIFY|T6|tools/CommonSync/test_fetch_lock.py|argv": {
+   "rows": 1,
+   "at": "2026-12-02 13:23:24"
+  },
+  "S16|A|VERIFY|T6|tools/Docs/make_testcases.py|argv": {
+   "rows": 1,
+   "at": "2026-12-02 13:23:24"
+  },
+  "S16|A|VERIFY|T6|tools/Docs/md2xlsx.py|argv": {
+   "rows": 1,
+   "at": "2026-12-02 13:23:24"
+  },
+  "S16|A|VERIFY|T6|tools/Docs/ui_design_lookup.py|argv": {
+   "rows": 1,
+   "at": "2026-12-02 13:23:24"
+  },
+  "S16|A|VERIFY|T6|tools/Env/test_keep_locales_dir.py|argv": {
+   "rows": 1,
+   "at": "2026-12-02 13:23:24"
+  },
+  "S16|A|VERIFY|T6|tools/Harness/verify/_tmp_new_sort.py|argv": {
+   "rows": 1,
+   "at": "2026-12-02 13:23:24"
+  },
+  "S16|A|VERIFY|T6|tools/Harness/verify/a1_live.py|argv": {
+   "rows": 1,
+   "at": "2026-12-02 13:23:24"
+  },
+  "S16|A|VERIFY|T6|tools/Harness/verify/align_check.py|argv": {
+   "rows": 1,
+   "at": "2026-12-02 13:23:24"
+  },
+  "S16|A|VERIFY|T6|tools/Harness/verify/all_cols_check.py|argv": {
+   "rows": 1,
+   "at": "2026-12-03 04:28:41"
+  },
+  "S16|A|VERIFY|T6|tools/Harness/verify/asis_fp.py|argv": {
+   "rows": 1,
+   "at": "2026-12-03 04:28:41"
+  },
+  "S16|A|VERIFY|T6|tools/Harness/verify/asis_live_ingest.py|argv": {
+   "rows": 1,
+   "at": "2026-12-03 04:28:41"
+  },
+  "S16|A|VERIFY|T6|tools/Harness/verify/asis_live_rows.py|argv": {
+   "rows": 1,
+   "at": "2026-12-03 04:28:41"
+  },
+  "S16|A|VERIFY|T6|tools/Harness/verify/b7_check.py|argv": {
+   "rows": 1,
+   "at": "2026-12-03 04:28:41"
+  },
+  "S16|A|VERIFY|T6|tools/Harness/verify/bg_style_check.py|argv": {
+   "rows": 1,
+   "at": "2026-12-03 04:28:41"
+  },
+  "S16|A|VERIFY|T6|tools/Harness/verify/checker_regress.py|argv": {
+   "rows": 1,
+   "at": "2026-12-03 04:28:41"
+  },
+  "S16|A|VERIFY|T6|tools/Harness/verify/combo_live_check.py|argv": {
+   "rows": 1,
+   "at": "2026-12-03 04:28:41"
   }
  },
- "lastMs": 1796163173670,
- "lastAt": "2026-12-02 07:12:53",
- "lastResult": "개선안 3건",
- "summary": "항목 8개 = 원인 2개(모르는 옵션을 막는 분기 없음 7건, 결함 아님 1건).\n남은 원인: 없음. 결함 7건을 영역별 개선안 3건에 나눔(ASISLIVE 1, TOOLS 4, DOCS_TOOL 2). 도구 실행 없이 원문만 읽음.\n결함 아님: T6|tools/AsisLocal/gen_foxquery_supplement.py|argv. 쓰기 98행이 89행 if APPLY(11행 --apply) 안에만 있고 DB 는 조회만 함.\n같은 폴더 확인: tools/DbConn 은 meta_apply.py 가 같은 종류라 2번 안에 넣음. golden.py:744~752 는 반영됨. list_asis_programs.py, bucket_day.py 는 파일 쓰기와 DB 쓰기 없음. tools/Docs 는 make_testcases.py, md2xlsx.py 가 같은 종류라 3번 안에 넣음. screen_status.py:252~254 는 반영됨, ops_manual.py, ui_design.py, user_manual.py, vm_intro.py 는 argparse 사용. tools/AsisLive 의 asis_live_excel.py 는 인자가 snap, clos",
+ "lastMs": 1796239721925,
+ "lastAt": "2026-12-03 04:28:41",
+ "lastResult": "개선안 2건",
+ "summary": "항목 8개 = 원인 2개 + 결함 아님 1개. 원인 A: 첫 인자를 화면ID로 그대로 써서 '--help', '-h' 가 DB 쓰기나 Doc/verify/--HELP 폴더 생성까지 감(all_cols_check.py:240-241 → :152 쓰기 접속, :229 DELETE+COMMIT / asis_live_rows.py:150-152 → :152 makedirs, :156 live_rows.csv / bg_style_check.py:85-87 → :77 makedirs, :78 bg_style.csv). 원인 B: '-' 인자를 거르기만 하고 모르는 옵션을 막지 않아 옵션 오타가 정상 쓰기로 감(asis_live_ingest.py:72 → :84~:188 파일 4종 / b7_check.py:126 → :164 b7_check.json, '--help' 만 넣으면 :127 IndexError / checker_regress.py:39 → '--strct' 는 악화가 있어도 rc 0, '--baselin' 은 대조 모드로 기준 파일 씀 / combo_live_check.py:157 → :146 combo_live.csv, '--help' 만 넣으면 :160 ",
  "left": {},
  "remaining": []
 }

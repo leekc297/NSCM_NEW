@@ -2,7 +2,17 @@
 """LOOKUP_GROUP = 'SSP' 범위 : AS-IS 빈 문자열 · NULL 이 TO-BE 에 어떤 값으로 들어가 있는지 열별 집계(읽기 전용)"""
 import sys, collections
 sys.stdout.reconfigure(encoding='utf-8')
-sys.path.insert(0, r'c:\Projects\NSCM\tools\DbConn')
+# 2026-12-03 VMO 20261202234731_SELF_2: 프로젝트 루트 = vibe_ctx.project_root(), 도구 폴더 = vibe_ctx.tools_root()(NSCM = 종전 값). import 실패 = 종전 계산
+import os as _vc_os, sys as _vc_sys
+_HARNESS_DIR = _vc_os.path.join(_vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.abspath(__file__)))), 'Harness')
+try:
+    if _HARNESS_DIR not in _vc_sys.path:
+        _vc_sys.path.append(_HARNESS_DIR)
+    import vibe_ctx as _vc
+    TOOLS = _vc.tools_root()
+except Exception:
+    TOOLS = _vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.abspath(__file__))))
+sys.path.insert(0, _vc_os.path.join(TOOLS, 'DbConn'))
 import dbconn
 t = dbconn.connect('tobe'); tc = t.cursor(); a = dbconn.connect('asis'); a.timeout = 300; ac = a.cursor()
 tc.execute("SELECT TO_CHAR(SYSDATE,'YYYY-MM-DD HH24:MI:SS') FROM DUAL"); print('TO-BE ZIOUI1', tc.fetchone()[0])

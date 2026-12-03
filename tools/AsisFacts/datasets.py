@@ -23,8 +23,16 @@
 import csv, os, re, sys, json, hashlib, time, datetime, collections, threading, queue
 
 csv.field_size_limit(10 ** 9)
-ROOT = r'C:\Projects\NSCM'
-OUT = os.path.join(ROOT, r'Doc\asisfacts')
+# 2026-12-03 VMO 20261203034432_SELF: 프로젝트 루트 = vibe_ctx.project_root()(NSCM = 종전 값). import 실패 = 종전 값
+_HARNESS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'Harness')
+try:
+    if _HARNESS_DIR not in sys.path:
+        sys.path.append(_HARNESS_DIR)
+    import vibe_ctx as _vc
+    ROOT = _vc.project_root()
+except Exception:
+    ROOT = r'C:\Projects\NSCM'
+OUT =os.path.join(ROOT, r'Doc\asisfacts')
 DS = os.path.join(OUT, 'datasets')
 DBS = (('LGCE_SCMDEV', 'db'), ('LGCE_FPDEV_TR', '_fpdb/db'))
 MAXROWS = 1000          # 결과셋마다 저장 상한(사용자 지시: 액션당 최대 1,000행)

@@ -16,10 +16,10 @@
 | features/master/src/pages/sales-future-price-01/components/modals/SalesPriceRangeModal.module.scss | component | 48 |
 | features/master/src/pages/sales-future-price-01/components/modals/SalesPriceRangeModal.tsx | component | 323 |
 | features/master/src/pages/sales-future-price-01/components/modals/SalesPriceVersionModal.module.scss | component | 39 |
-| features/master/src/pages/sales-future-price-01/components/modals/SalesPriceVersionModal.tsx | component | 323 |
+| features/master/src/pages/sales-future-price-01/components/modals/SalesPriceVersionModal.tsx | component | 324 |
 | features/master/src/pages/sales-future-price-01/components/modals/salesPriceVersionModalStore.ts | store | 48 |
 | features/master/src/pages/sales-future-price-01/components/SalesFuturePrice01Form.module.scss | component | 18 |
-| features/master/src/pages/sales-future-price-01/components/SalesFuturePrice01Form.tsx | component | 342 |
+| features/master/src/pages/sales-future-price-01/components/SalesFuturePrice01Form.tsx | component | 332 |
 | features/master/src/pages/sales-future-price-01/components/SalesFuturePrice01Grid.tsx | component | 1389 |
 | features/master/src/pages/sales-future-price-01/hooks/useSalesFuturePrice01Expression.ts | hook | 97 |
 | features/master/src/pages/sales-future-price-01/hooks/useSalesFuturePrice01Validation.ts | hook | 218 |
@@ -27,10 +27,10 @@
 | features/master/src/pages/sales-future-price-01/sales-future-price-01.constants.ts | constants | 459 |
 | features/master/src/pages/sales-future-price-01/sales-future-price-01.types.ts | types | 87 |
 | features/master/src/pages/sales-future-price-01/SalesFuturePrice01.module.scss | style | 148 |
-| features/master/src/pages/sales-future-price-01/SalesFuturePrice01.tsx | page | 1348 |
+| features/master/src/pages/sales-future-price-01/SalesFuturePrice01.tsx | page | 1364 |
 | features/master/src/pages/sales-future-price-01/salesPriceExchange.ts | other | 107 |
 | features/master/src/pages/sales-future-price-01/useSalesFuturePrice01Store.ts | store | 475 |
-| features/master/src/pages/sales-future-price-01/utils/combo.util.ts | util | 91 |
+| features/master/src/pages/sales-future-price-01/utils/combo.util.ts | util | 131 |
 | features/master/src/pages/sales-future-price-01/utils/grid.util.ts | util | 124 |
 | features/master/src/pages/sales-future-price-01/utils/period.util.ts | util | 129 |
 | features/master/src/pages/sales-future-price-01/utils/salesPriceAutoMap.ts | util | 66 |
@@ -39,16 +39,16 @@
 ## 2. 엔드포인트 (URL 단위, 살아있는 코드만)
 | url | kind | calls | resolved | where |
 |---|---|---|---|---|
-| (useTabComboQueries) | hook | 8 | Y | ExchangeRateModal.tsx:126 PriceBatchInputModal.tsx:369 SalesPriceVersionModal.tsx:93 SalesFuturePrice01Form.tsx:69 SalesFuturePrice01Form.tsx:81 SalesFuturePrice01.tsx:155 |
-| DMF0020_01/exchange//call-proc | hook | 3 | Y | ExchangeRateModal.tsx:170 PriceBatchInputModal.tsx:515 SalesFuturePrice01.tsx:247 |
+| (useTabComboQueries) | hook | 8 | Y | ExchangeRateModal.tsx:126 PriceBatchInputModal.tsx:369 SalesPriceVersionModal.tsx:93 SalesFuturePrice01Form.tsx:75 SalesFuturePrice01Form.tsx:87 SalesFuturePrice01.tsx:164 |
+| DMF0020_01/exchange//call-proc | hook | 3 | Y | ExchangeRateModal.tsx:170 PriceBatchInputModal.tsx:515 SalesFuturePrice01.tsx:263 |
 | /DMF0020_01/exchange/SAVE/call-proc | http | 1 | Y | ExchangeRateModal.tsx:381 |
 | DMF0020_01/priceBatch//call-proc | hook | 1 | Y | PriceBatchInputModal.tsx:494 |
-| /DMF0020_01/main/SAVE/call-proc | http | 2 | Y | PriceBatchInputModal.tsx:869 SalesFuturePrice01.tsx:937 |
+| /DMF0020_01/main/SAVE/call-proc | http | 2 | Y | PriceBatchInputModal.tsx:869 SalesFuturePrice01.tsx:953 |
 | /DMF0020_01/priceBatch/SAVE/call-proc | http | 1 | Y | SalesPriceRangeModal.tsx:203 |
 | DMF0020_01/version//call-proc | hook | 1 | Y | SalesPriceVersionModal.tsx:141 |
-| DMF0020_01/main//call-proc | hook | 1 | Y | SalesFuturePrice01.tsx:200 |
-| /DMF0020_01/main/SPREAD_TITLE_DATE/call-proc | http | 1 | Y | SalesFuturePrice01.tsx:223 |
-| /DMF0020_01/main/MDL_GR_PRICE/call-proc | http | 1 | Y | SalesFuturePrice01.tsx:371 |
+| DMF0020_01/main//call-proc | hook | 1 | Y | SalesFuturePrice01.tsx:216 |
+| /DMF0020_01/main/SPREAD_TITLE_DATE/call-proc | http | 1 | Y | SalesFuturePrice01.tsx:239 |
+| /DMF0020_01/main/MDL_GR_PRICE/call-proc | http | 1 | Y | SalesFuturePrice01.tsx:387 |
 | /admin/menu/DMF0020_01/column | http | 2 | Y | useSalesFuturePrice01Store.ts:266 useSalesFuturePrice01Store.ts:298 |
 | /admin/menu/DMF0020_01/measure | http | 1 | Y | useSalesFuturePrice01Store.ts:327 |
 | /admin/menu/DMF0020_01/search-conditions | http | 1 | Y | useSalesFuturePrice01Store.ts:360 |
@@ -99,19 +99,19 @@
 | SearchArea | onSearch | handleFind | jsx | features/master/src/pages/sales-future-price-01/components/modals/SalesPriceVersionModal.tsx | 230 |
 | CustomDropdown | onChange | <arrow> setSearchParams,String | jsx | features/master/src/pages/sales-future-price-01/components/modals/SalesPriceVersionModal.tsx | 243 |
 | PeriodField | onChange | <arrow> setSearchParams | jsx | features/master/src/pages/sales-future-price-01/components/modals/SalesPriceVersionModal.tsx | 252 |
-| InputField | onChange | <arrow> setSearchParams | jsx | features/master/src/pages/sales-future-price-01/components/modals/SalesPriceVersionModal.tsx | 263 |
-| Button | onClick | modalClose | jsx | features/master/src/pages/sales-future-price-01/components/modals/SalesPriceVersionModal.tsx | 305 |
-| Button | onClick | handleApply | jsx | features/master/src/pages/sales-future-price-01/components/modals/SalesPriceVersionModal.tsx | 315 |
-| CustomDropdown | onChange | <arrow> onPick,String(picked??'').split(',').filter,String(picked??'').split,String | jsx | features/master/src/pages/sales-future-price-01/components/SalesFuturePrice01Form.tsx | 169 |
-| SearchArea | onSearch | onSearch | jsx | features/master/src/pages/sales-future-price-01/components/SalesFuturePrice01Form.tsx | 186 |
-| CustomDropdown | onChange | <arrow> confirmIfDirtyKey(tabDirtyKey(tabId),'search').then,confirmIfDirtyKey,tabDirtyKey,set,String | jsx | features/master/src/pages/sales-future-price-01/components/SalesFuturePrice01Form.tsx | 200 |
-| ProjectField | onChange | <arrow> set | jsx | features/master/src/pages/sales-future-price-01/components/SalesFuturePrice01Form.tsx | 253 |
-| PeriodField | onChange | <arrow> set | jsx | features/master/src/pages/sales-future-price-01/components/SalesFuturePrice01Form.tsx | 266 |
-| ItemField | onChange | <arrow> set | jsx | features/master/src/pages/sales-future-price-01/components/SalesFuturePrice01Form.tsx | 285 |
-| OwnerField | onChange | <arrow> set | jsx | features/master/src/pages/sales-future-price-01/components/SalesFuturePrice01Form.tsx | 297 |
-| BucketField | onChange | <arrow> validate.validateBucketChange,set | jsx | features/master/src/pages/sales-future-price-01/components/SalesFuturePrice01Form.tsx | 309 |
-| VersionField | onOpenPopup | onVersionOpen | jsx | features/master/src/pages/sales-future-price-01/components/SalesFuturePrice01Form.tsx | 315 |
-| SearchOverRangeField | onChange | <arrow> thisWeekMonday,end.setDate,start.getDate,set,yyyymmddOf | jsx | features/master/src/pages/sales-future-price-01/components/SalesFuturePrice01Form.tsx | 321 |
+| InputField | onChange | <arrow> setSearchParams | jsx | features/master/src/pages/sales-future-price-01/components/modals/SalesPriceVersionModal.tsx | 264 |
+| Button | onClick | modalClose | jsx | features/master/src/pages/sales-future-price-01/components/modals/SalesPriceVersionModal.tsx | 306 |
+| Button | onClick | handleApply | jsx | features/master/src/pages/sales-future-price-01/components/modals/SalesPriceVersionModal.tsx | 316 |
+| CustomDropdown | onChange | <arrow> onPick,String(picked??'').split(',').filter,String(picked??'').split,String | jsx | features/master/src/pages/sales-future-price-01/components/SalesFuturePrice01Form.tsx | 159 |
+| SearchArea | onSearch | onSearch | jsx | features/master/src/pages/sales-future-price-01/components/SalesFuturePrice01Form.tsx | 176 |
+| CustomDropdown | onChange | <arrow> confirmIfDirtyKey(tabDirtyKey(tabId),'search').then,confirmIfDirtyKey,tabDirtyKey,set,String | jsx | features/master/src/pages/sales-future-price-01/components/SalesFuturePrice01Form.tsx | 190 |
+| ProjectField | onChange | <arrow> set | jsx | features/master/src/pages/sales-future-price-01/components/SalesFuturePrice01Form.tsx | 243 |
+| PeriodField | onChange | <arrow> set | jsx | features/master/src/pages/sales-future-price-01/components/SalesFuturePrice01Form.tsx | 256 |
+| ItemField | onChange | <arrow> set | jsx | features/master/src/pages/sales-future-price-01/components/SalesFuturePrice01Form.tsx | 275 |
+| OwnerField | onChange | <arrow> set | jsx | features/master/src/pages/sales-future-price-01/components/SalesFuturePrice01Form.tsx | 287 |
+| BucketField | onChange | <arrow> validate.validateBucketChange,set | jsx | features/master/src/pages/sales-future-price-01/components/SalesFuturePrice01Form.tsx | 299 |
+| VersionField | onOpenPopup | onVersionOpen | jsx | features/master/src/pages/sales-future-price-01/components/SalesFuturePrice01Form.tsx | 305 |
+| SearchOverRangeField | onChange | <arrow> thisWeekMonday,end.setDate,start.getDate,set,yyyymmddOf | jsx | features/master/src/pages/sales-future-price-01/components/SalesFuturePrice01Form.tsx | 311 |
 | g | formatItem | formatHandler | addHandler | features/master/src/pages/sales-future-price-01/components/SalesFuturePrice01Grid.tsx | 658 |
 | g | beginningEdit | beginningEditHandler | addHandler | features/master/src/pages/sales-future-price-01/components/SalesFuturePrice01Grid.tsx | 823 |
 | g | pastingCell | pastingCellHandler | addHandler | features/master/src/pages/sales-future-price-01/components/SalesFuturePrice01Grid.tsx | 863 |
@@ -121,16 +121,16 @@
 | g | scrollPositionChanged | handleScrollInvalidate | addHandler | features/master/src/pages/sales-future-price-01/components/SalesFuturePrice01Grid.tsx | 1083 |
 | g | updatedLayout | applyHeaderHeight | addHandler | features/master/src/pages/sales-future-price-01/components/SalesFuturePrice01Grid.tsx | 1295 |
 | f | filterApplied | onFilterApplied | addHandler | features/master/src/pages/sales-future-price-01/components/SalesFuturePrice01Grid.tsx | 1321 |
-| SalesFuturePrice01Form | onSearch | handleSearch | jsx | features/master/src/pages/sales-future-price-01/SalesFuturePrice01.tsx | 1050 |
-| SalesFuturePrice01Form | onVersionOpen | <arrow> setOpenVersion | jsx | features/master/src/pages/sales-future-price-01/SalesFuturePrice01.tsx | 1051 |
-| SalesFuturePrice01Grid | onPopupCellDblClick | handlePopupCellDblClick | jsx | features/master/src/pages/sales-future-price-01/SalesFuturePrice01.tsx | 1115 |
-| SalesFuturePrice01Grid | onInsertKeyEdited | handleInsertKeyEdited | jsx | features/master/src/pages/sales-future-price-01/SalesFuturePrice01.tsx | 1116 |
-| ExchangeRateModal | onSavedClose | <arrow> refetchExchange,refetch | jsx | features/master/src/pages/sales-future-price-01/SalesFuturePrice01.tsx | 1130 |
-| PriceBatchInputModal | onSaveResult | <arrow> refetch | jsx | features/master/src/pages/sales-future-price-01/SalesFuturePrice01.tsx | 1148 |
-| PriceBatchInputModal | onRangeOver | <arrow> setRangeRows,setOpenRange | jsx | features/master/src/pages/sales-future-price-01/SalesFuturePrice01.tsx | 1150 |
-| SalesPriceVersionModal | onApply | <arrow> setSearchCondition,normalizeVersionIds | jsx | features/master/src/pages/sales-future-price-01/SalesFuturePrice01.tsx | 1160 |
-| SalesPriceRangeModal | onSaved | <arrow> refetch | jsx | features/master/src/pages/sales-future-price-01/SalesFuturePrice01.tsx | 1168 |
-| ColumnLayoutModal | onSave | <arrow> clearGridOnSettingChange,applyColumnLayout,settings.map,settings.filter,saveTitleSet({menuId:MENU_ID,//⚠️팝업이조회에쓰는값과동일해야한다—상수한곳에서만가져온다.sheetName:TITLESET_SHEET,columnType:TITLESET_COLUMN_TYPE,rows:visible.map((s,i)=>({name:s.COLUMN_NAME,sortOrderNo:i+1,colWidth:s.COL_WIDTH,cellColor:s.CELL_COLOR,textColor:s.TEXT_COLOR,})),}).then,saveTitleSet | jsx | features/master/src/pages/sales-future-price-01/SalesFuturePrice01.tsx | 1187 |
+| SalesFuturePrice01Form | onSearch | handleSearch | jsx | features/master/src/pages/sales-future-price-01/SalesFuturePrice01.tsx | 1066 |
+| SalesFuturePrice01Form | onVersionOpen | <arrow> setOpenVersion | jsx | features/master/src/pages/sales-future-price-01/SalesFuturePrice01.tsx | 1067 |
+| SalesFuturePrice01Grid | onPopupCellDblClick | handlePopupCellDblClick | jsx | features/master/src/pages/sales-future-price-01/SalesFuturePrice01.tsx | 1131 |
+| SalesFuturePrice01Grid | onInsertKeyEdited | handleInsertKeyEdited | jsx | features/master/src/pages/sales-future-price-01/SalesFuturePrice01.tsx | 1132 |
+| ExchangeRateModal | onSavedClose | <arrow> refetchExchange,refetch | jsx | features/master/src/pages/sales-future-price-01/SalesFuturePrice01.tsx | 1146 |
+| PriceBatchInputModal | onSaveResult | <arrow> refetch | jsx | features/master/src/pages/sales-future-price-01/SalesFuturePrice01.tsx | 1164 |
+| PriceBatchInputModal | onRangeOver | <arrow> setRangeRows,setOpenRange | jsx | features/master/src/pages/sales-future-price-01/SalesFuturePrice01.tsx | 1166 |
+| SalesPriceVersionModal | onApply | <arrow> setSearchCondition,normalizeVersionIds | jsx | features/master/src/pages/sales-future-price-01/SalesFuturePrice01.tsx | 1176 |
+| SalesPriceRangeModal | onSaved | <arrow> refetch | jsx | features/master/src/pages/sales-future-price-01/SalesFuturePrice01.tsx | 1184 |
+| ColumnLayoutModal | onSave | <arrow> clearGridOnSettingChange,applyColumnLayout,settings.map,settings.filter,saveTitleSet({menuId:MENU_ID,//⚠️팝업이조회에쓰는값과동일해야한다—상수한곳에서만가져온다.sheetName:TITLESET_SHEET,columnType:TITLESET_COLUMN_TYPE,rows:visible.map((s,i)=>({name:s.COLUMN_NAME,sortOrderNo:i+1,colWidth:s.COL_WIDTH,cellColor:s.CELL_COLOR,textColor:s.TEXT_COLOR,})),}).then,saveTitleSet | jsx | features/master/src/pages/sales-future-price-01/SalesFuturePrice01.tsx | 1203 |
 
 ## 5. 컴포넌트 사용 집계
 | component | count |
@@ -272,7 +272,7 @@
 | LBL00605 | 2 |
 
 ## 8. 주석 속 As-is 참조
-- 화면ID: DMF0020_01(26), DMF0020(9), DMF0042(4), COM0008(4), DMF0082(3), DMF0083(3), SYS0004(3), DMF0003(3), DMF0049(2), DMF0006(2), DMF0043_01(1), DMF0004(1), DMF0040(1), DMF0053(1), DMF0005(1)
+- 화면ID: DMF0020_01(26), DMF0020(9), DMF0042(4), COM0008(4), DMF0082(3), DMF0083(3), SYS0004(3), DMF0003(3), DMF0049(2), DMF0006(2), DMF0003_01(2), DMF0043_01(1), DMF0004(1), DMF0040(1), DMF0053(1), DMF0005(1)
 - SP/PKG: PKG_DMF0020_01(8), P_DMF0020_GET_FUTUREPRICE_INFO(6), PKG_DMF0020(6), DMF0020_GET_SCM_MST_FUTURE_PRICE(5), DMF0020_SAVE_SCM_MST_FUTURE_PRICE_ALL(5), P_DMF0020_GET_SCM_MST_FUTURE_PRICE_M(5), PR_GET_SHEET_COLUMN_LIST(3), P_USER_ID(3), P_DMF0020_01_GET_MDL_GR_PRICE(3), DMF0073_GET_VERSION_SALESPRICE(2), P_START_YYYYMMDD(2), P_END_YYYYMMDD(2), P_CREATED_BY(2), DMF0020_GET_SPREAD_TITLE_DATE(2), P_DMF0000_SAVE_EXCHANGE_POPUP_DATA(2), P_OVER_RANGE(2), P_DMF0020_GET_SPREAD_TITLE_DATE(2), PR_GET_SHEET_MEASURE_LIST(2), P_DMF0020_01_GET_FUTUREPRICE_INFO(1), P_DMF0020_01_SAVE_DM_MST_EXCHANGE_RATE_ALL(1), P_DMF0020_GET_SCM_MST_FUTURE_PRICE_POPUP_DATA(1), P_DMF0020_01_GET_SCM_MST_FUTURE_PRICE_SAVE_PRICE_POPUP(1), P_DMF0020_GET_SCM_MST_FUTURE_PRICE_SAVE_PRICE_POPUP(1), DMF0020_SAVE_SCM_MST_FUTURE_PRICE_POPUP(1), P_DIVISION_ID(1), P_VERSION_TYPE(1), P_DESCRIPTION(1), P_MENU_ID(1), P_DMF0020_01_GET_SCM_MST_FUTURE_PRICE(1), P_MNU_ID(1), P_USERINFO(1), DMF0002_GET_TITLESET_POPUP(1), PR_GET_DAY_RANGE(1), DMF0020_GET_EXCHANGE_POPUP_SPREAD_TITLE(1)
 ## 9. 주석 처리된 코드 (현행 기능 아님)
 | kind | snippet | file | line |
@@ -284,10 +284,10 @@
 | code | 과거 버전 조회 — 편집 진입 자체를 막는다(AS-IS EditButton `if(!isCurVersion) return`, 안내 없음). | features/master/src/pages/sales-future-price-01/components/SalesFuturePrice01Grid.tsx | 719 |
 | code | const object — enum 대체 (NSCM 단일 cursor 표준 'o_rc1' 다수 중복 허용) | features/master/src/pages/sales-future-price-01/sales-future-price-01.constants.ts | 40 |
 | jsx | To-Be: react FlexGrid <Col binding=BASIS_START_DATE2 header=MMDD> + 3단 group header | features/master/src/pages/sales-future-price-01/sales-future-price-01.types.ts | 46 |
-| endpoint | ⭐ master hook §2.3 — Column/Measure 동적 fetch (admin SYS0004 UI Category Setup 변경 즉시 반영) | features/master/src/pages/sales-future-price-01/SalesFuturePrice01.tsx | 107 |
-| endpoint | ⭐ master hook §2.3 + §5 — mount 시 1회 fetch (admin 메타 즉시 반영 baseline) | features/master/src/pages/sales-future-price-01/SalesFuturePrice01.tsx | 264 |
-| endpoint | ⭐ Batch 팝업 컬럼 선-fetch (open 깜박임 방지) | features/master/src/pages/sales-future-price-01/SalesFuturePrice01.tsx | 270 |
-| endpoint | ⭐ master hook §5 — Measure 동적 fetch (SCM_MST_SHEET_MEASURE 의 VALID_YN='Y' COLUMN_NAME 만) | features/master/src/pages/sales-future-price-01/SalesFuturePrice01.tsx | 534 |
+| endpoint | ⭐ master hook §2.3 — Column/Measure 동적 fetch (admin SYS0004 UI Category Setup 변경 즉시 반영) | features/master/src/pages/sales-future-price-01/SalesFuturePrice01.tsx | 112 |
+| endpoint | ⭐ master hook §2.3 + §5 — mount 시 1회 fetch (admin 메타 즉시 반영 baseline) | features/master/src/pages/sales-future-price-01/SalesFuturePrice01.tsx | 280 |
+| endpoint | ⭐ Batch 팝업 컬럼 선-fetch (open 깜박임 방지) | features/master/src/pages/sales-future-price-01/SalesFuturePrice01.tsx | 286 |
+| endpoint | ⭐ master hook §5 — Measure 동적 fetch (SCM_MST_SHEET_MEASURE 의 VALID_YN='Y' COLUMN_NAME 만) | features/master/src/pages/sales-future-price-01/SalesFuturePrice01.tsx | 550 |
 | code | ⭐ 저장된 컬럼 개인화(titleSet) 복원 — fetchStaticColumns 가 await 후 메타에 적용. | features/master/src/pages/sales-future-price-01/useSalesFuturePrice01Store.ts | 80 |
 | endpoint | ⭐ master hook §5 — Measure 동적 fetch (PIVOT 화면 의무) | features/master/src/pages/sales-future-price-01/useSalesFuturePrice01Store.ts | 314 |
 | code | siMain.SetBGColor2(iRow, iResultCol, iRow, iResultCol, Color.Pink); | features/master/src/pages/sales-future-price-01/utils/grid.util.ts | 41 |

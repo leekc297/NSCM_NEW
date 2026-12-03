@@ -1,0 +1,128 @@
+{
+  "id": "20261202223612_SELF",
+  "at": "2026-12-02T22:36:12+09:00",
+  "ms": 1796218572412,
+  "source": "self",
+  "status": "applied",
+  "sig": "batch job 플랜에 적은 시작 전 해시 기록이 실행되지 않음",
+  "title": "BATCH JOB 플랜에 적은 시작 전 해시 기록이 실행되지 않음",
+  "evidence": ".vibe/orch/batches/B20261202_110738xx.md 5줄 '18 의 시작 전 해시는 순서 첫 항목(3) 시작 직전에 564개 원문 sha256 으로 기록함' / Doc/vm_multi_project 아래 시작 전 해시 파일 0개(22:33 Grep sha256)",
+  "targets": [
+    "tools/VibeManager/orch-batch.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_retry.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js"
+  ],
+  "before_after": "플랜 문장에만 있는 시작 전 기록 → 묶음 run 단계 진입 때 플랜의 '시작 전 해시' 대상 sha256 을 .vibe/orch/batches/<id>_start_sha.json 에 기록",
+  "verify": "새 묶음 run 진입 뒤 _start_sha.json 존재, 행 수 = 대상 파일 수",
+  "rollback": "orch-batch.js 해당 줄 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03T08:06:42+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T08:06:50+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 174/174개 파일 통과(PASS 4148, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:59:33), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261203_self0806"
+    },
+    {
+      "at": "2026-12-03T08:06:53+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T08:13:36+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 174/174개 파일 통과(PASS 4152, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-batch.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-03T08:13:36+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 08:07:43 .vibe/orch/batches 의 _start_sha 파일 0개 → 반영 뒤 시험에서 run 진입 때 _start_sha.json 생성, 행 수 1 = 대상 파일 1, 폴더 펼침 시험 4행 = 대상 파일 4. node --check orch-batch.js 통과. node tools/VibeManager/test/run_all.js tools/VibeManager → 'ALL OK  파일 174/174  PASS 4152  FAIL 0  123.8s'. python tools/Docs/doc_style. · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/t_orch_batch.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-03T08-06-53_claude_orch.log",
+      "sec": 275,
+      "costUsd": 1.3285930000000001,
+      "files": [
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/test/t_orch_batch.js",
+        "Doc/_doc_style/t_orch_batch.js.style.csv"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:10:23+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-03T09:09:36+09:00"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202204504_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_retry.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js"
+  ],
+  "waitNote": "준비 확인: 다른 작업이 같은 파일을 고치는 중: tools/VibeManager/orch-batch.js(0af975be)",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796252800875,
+  "autoFp": "9fd96b6037",
+  "applyStartMs": 1796252813175,
+  "verifyJudge": {
+    "at": "2026-12-03T08:11:31+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 174/174개 파일 통과(PASS 4152, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261203_self0806",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-batch.js"
+  ],
+  "appliedMs": 1796253215979,
+  "synced": [
+    "orch-batch.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_batch.js tools/VibeManager → 'PASS run 진입 뒤 _start_sha.json 있음, 행 수 = 대상 파일 수(tools/a.py 1개)', 'PASS 폴더는 하위 파일로 펼침, 겹친 파일 1행, 와일드카드 제외: 4행', 'PASS 이미 기록이 있으면 다시 쓰지 않음', 'PASS 플랜 요청에 start_sha 지시'. 전체 PASS 87, FAIL 0 (08:08:49)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-batch.js",
+      "tools/VibeManager/test/t_orch_batch.js"
+    ],
+    "verify_result": "반영 전 08:07:43 .vibe/orch/batches 의 _start_sha 파일 0개 → 반영 뒤 시험에서 run 진입 때 _start_sha.json 생성, 행 수 1 = 대상 파일 1, 폴더 펼침 시험 4행 = 대상 파일 4. node --check orch-batch.js 통과. node tools/VibeManager/test/run_all.js tools/VibeManager → 'ALL OK  파일 174/174  PASS 4152  FAIL 0  123.8s'. python tools/Docs/doc_style.py tools/VibeManager/orch-batch.js --quiet → 'orch-batch.js | 문장 119 | 위반 0' (반영 전 0 → 반영 뒤 0). t_orch_batch.js 위반 2건은 135, 138, 153줄 기존 문장이고 이번 추가분에는 없음. 08:11:00",
+    "note": "startSha(st, x) 추가와 export. 호출 지점은 plan → run(tick), confirm → run(control) 2곳. 대상 = 플랜 결과 start_sha 경로 + 목록 항목 targets(pt.norm). 폴더는 하위 파일로 펼치고 node_modules, .git 은 뺌. *, ? 경로 제외, 없는 파일은 exists false, sha256 null 행으로 남김. 상한 5000행, 같은 id 기록이 있으면 다시 쓰지 않음, st.startSha 에 경로 기록. planPrompt 에 start_sha 지시와 JSON 필드 추가. 이미 run 단계인 B20261203_045209 는 진입이 지나 기록하지 않음. 운영 묶음의 run 진입 확인은 다음 묶음부터 할 수 있음."
+  },
+  "snap": "prop_20261202223612_SELF",
+  "effectiveMs": 1796256576060,
+  "effectiveAt": "2026-12-03T09:09:36+09:00"
+}

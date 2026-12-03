@@ -10,7 +10,7 @@
 | features/supply/src/pages/plan-control/components/EngineRunGrid.tsx | component | 47 |
 | features/supply/src/pages/plan-control/components/PlanControlForm.tsx | component | 198 |
 | features/supply/src/pages/plan-control/components/PlanControlGrid.module.scss | component | 44 |
-| features/supply/src/pages/plan-control/components/PlanControlGrid.tsx | component | 269 |
+| features/supply/src/pages/plan-control/components/PlanControlGrid.tsx | component | 263 |
 | features/supply/src/pages/plan-control/components/PlanIdCreatePopup.module.scss | component | 160 |
 | features/supply/src/pages/plan-control/components/PlanIdCreatePopup.tsx | component | 892 |
 | features/supply/src/pages/plan-control/hooks/usePlanControlCellActions.ts | hook | 514 |
@@ -62,14 +62,14 @@
 | CustomDropdown | onChange | <arrow> setSearchParams,String | jsx | features/supply/src/pages/plan-control/components/PlanControlForm.tsx | 155 |
 | DatePickerCalendar | onChange | <arrow> setSearchParams,date?.format | jsx | features/supply/src/pages/plan-control/components/PlanControlForm.tsx | 175 |
 | CustomDropdown | onChange | <arrow> setSearchParams,String | jsx | features/supply/src/pages/plan-control/components/PlanControlForm.tsx | 187 |
-| grid | beginningEdit | handleBeginningEdit | addHandler | features/supply/src/pages/plan-control/components/PlanControlGrid.tsx | 192 |
-| grid | formatItem | handleFormatItem | addHandler | features/supply/src/pages/plan-control/components/PlanControlGrid.tsx | 193 |
-| grid.hostElement | keydown | blockComboCellKey | addEventListener | features/supply/src/pages/plan-control/components/PlanControlGrid.tsx | 219 |
-| document | click | finishPlanIdEdit | addEventListener | features/supply/src/pages/plan-control/components/PlanControlGrid.tsx | 240 |
-| document | keydown | finishPlanIdEdit | addEventListener | features/supply/src/pages/plan-control/components/PlanControlGrid.tsx | 241 |
-| DataGrid | cellEditEnded | handleCellEditEnded | jsx | features/supply/src/pages/plan-control/components/PlanControlGrid.tsx | 263 |
-| DataGrid | gotFocus | gotFocus | jsx | features/supply/src/pages/plan-control/components/PlanControlGrid.tsx | 264 |
-| DataGrid | initialized | handleInitialized | jsx | features/supply/src/pages/plan-control/components/PlanControlGrid.tsx | 265 |
+| grid | beginningEdit | handleBeginningEdit | addHandler | features/supply/src/pages/plan-control/components/PlanControlGrid.tsx | 186 |
+| grid | formatItem | handleFormatItem | addHandler | features/supply/src/pages/plan-control/components/PlanControlGrid.tsx | 187 |
+| grid.hostElement | keydown | blockComboCellKey | addEventListener | features/supply/src/pages/plan-control/components/PlanControlGrid.tsx | 213 |
+| document | click | finishPlanIdEdit | addEventListener | features/supply/src/pages/plan-control/components/PlanControlGrid.tsx | 234 |
+| document | keydown | finishPlanIdEdit | addEventListener | features/supply/src/pages/plan-control/components/PlanControlGrid.tsx | 235 |
+| DataGrid | cellEditEnded | handleCellEditEnded | jsx | features/supply/src/pages/plan-control/components/PlanControlGrid.tsx | 257 |
+| DataGrid | gotFocus | gotFocus | jsx | features/supply/src/pages/plan-control/components/PlanControlGrid.tsx | 258 |
+| DataGrid | initialized | handleInitialized | jsx | features/supply/src/pages/plan-control/components/PlanControlGrid.tsx | 259 |
 | DatePickerCalendar | onChange | <arrow> onChange | jsx | features/supply/src/pages/plan-control/components/PlanIdCreatePopup.tsx | 557 |
 | Checkbox | onChange | onToggleNoFrozen | jsx | features/supply/src/pages/plan-control/components/PlanIdCreatePopup.tsx | 584 |
 | CustomDropdown | onChange | <arrow> handleLevelCdChange(setLevels,key),handleLevelCdChange,String | jsx | features/supply/src/pages/plan-control/components/PlanIdCreatePopup.tsx | 613 |

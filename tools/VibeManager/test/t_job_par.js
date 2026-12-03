@@ -87,6 +87,9 @@ const stt = j => j.screens.map(s => `${s.id}:${s.status}`).join(' ');
   chk('Claude 세션 상한 2 = Claude 겹침 2', a.status === 'done' && maxOverlap('.vibe/ctimes.txt') === 2, `Claude 겹침 ${maxOverlap('.vibe/ctimes.txt')}`);
   const ev = fs.readFileSync(path.join(vibeDir, 'orch', 'events.jsonl'), 'utf8').trim().split('\n').map(l => JSON.parse(l));
   chk('세션 자리 대기 사건 기록', ev.some(e => e.type === 'claude.wait' && e.reason === 'gate' && e.ms_wait > 500));
+  { // 개선안 20261201065648_REVIEW: 자리 대기를 그 단계 끝 기록 ms_wait 에 남김(ms_run 은 대기 포함 그대로)
+    const sw = ev.filter(e => e.type === 'step.end' && e.ms_wait > 500);
+    chk('자리 대기한 단계 끝 기록 ms_wait > 500, ms_run ≥ ms_wait', sw.length >= 1 && sw.every(e => e.ms_run >= e.ms_wait), sw.map(e => `${e.screen} ${e.name} run ${e.ms_run} wait ${e.ms_wait}`).join(' | ')); }
   // 6) VMO 일시 중지(서버 이상 사건) → 사건 해결 → 다시 진행
   reset('times.txt'); watch.init(p, {}); jr.attachWatch(watch);
   j = jr.create({ itemLabel: '느린 업무', screens: ['TST0061', 'TST0062', 'TST0063'], mode: 'seq' }); jr.start(j.id); await sleep(400);

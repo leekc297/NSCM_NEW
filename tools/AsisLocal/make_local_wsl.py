@@ -3,7 +3,15 @@
 #   사본의 Framework.config 중 LGCE_SCMDEV 연결만 .env.asis 의 AS-IS DB 로 바꾼다(비밀번호는 출력하지 않음).
 import os, re, shutil, sys
 
-ROOT = r"C:\Projects\NSCM"
+# 2026-12-03 VMO 20261203034432_SELF: 프로젝트 루트 = vibe_ctx.project_root()(NSCM = 종전 값). import 실패 = 종전 값
+_HARNESS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Harness")
+try:
+    if _HARNESS_DIR not in sys.path:
+        sys.path.append(_HARNESS_DIR)
+    import vibe_ctx as _vc
+    ROOT = _vc.project_root()
+except Exception:
+    ROOT = r"C:\Projects\NSCM"
 SRC = os.path.join(ROOT, "GSCM", "04.WSL")
 DST = os.path.join(ROOT, "GSCM", "_asis_local", "04.WSL")
 

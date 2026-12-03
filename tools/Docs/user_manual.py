@@ -15,8 +15,18 @@ user_manual: 모듈별 사용자 매뉴얼 PPTX 생성 (VMW 업무 '📘 사용�
 """
 import argparse, copy, csv, datetime, io, json, os, re, sys, zipfile
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
+# 2026-12-03 VMO 20261202234728_SELF_2: 프로젝트 루트 = vibe_ctx.project_root(), 도구 폴더 = vibe_ctx.tools_root()(NSCM = 종전 tools/Docs/../.. 와 그 아래 tools). import 실패 = 종전 계산
+_HARNESS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'Harness')
+try:
+    if _HARNESS_DIR not in sys.path:
+        sys.path.append(_HARNESS_DIR)
+    import vibe_ctx as _vc
+    ROOT = _vc.project_root()
+    TOOLS = _vc.tools_root()
+except Exception:
+    ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+    TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(TOOLS, 'DbConn'))
 MODULES = {
     'DM': {'tops': ['Demand'], 'report': ('DMF', 'DMD')},
     'SCP': {'tops': ['Supply'], 'report': ('SCP',)},
@@ -188,7 +198,7 @@ def scope_rules():
     """화면 범위 규칙(tools/Harness/rules/vmw_screen_rules.csv). 반환 (넣을 ID 목록, 뺄 ID → 사유, 바꿀 ID → 새 ID). 2026-11-30 사용자: 사내 DB 메뉴 USE_YN 은 임시 작업 값이라 DM 범위 = DMF0003, DMF0020 포함, DMF0003_01, DMF0020_01(ESS 별도 문서) 제외"""
     keep, drop, alias = [], {}, {}
     try:
-        with open(os.path.join(ROOT, 'tools', 'Harness', 'rules', 'vmw_screen_rules.csv'), encoding='utf-8-sig') as fh:
+        with open(os.path.join(TOOLS, 'Harness', 'rules', 'vmw_screen_rules.csv'), encoding='utf-8-sig') as fh:
             for c in (ln.strip().split(',') for ln in fh):
                 if len(c) > 1 and re.fullmatch(r'[A-Z]{2,4}\d{4}(_\d{1,2})?', c[0]):
                     if c[1] == 'keep':
@@ -202,13 +212,13 @@ def scope_rules():
     return keep, drop, alias
 
 
-SPLIT_CSV = ('tools', 'Harness', 'rules', 'ui_design_split.csv')
+SPLIT_CSV = ('Harness', 'rules', 'ui_design_split.csv')  # TOOLS 기준
 
 
 def capture_moves(drop):
     """제외 화면 ID → 그 캡처를 쓰는 화면 ID(ui_design_split.csv capture_id. SYS0018 → SYS0016). 새 이름 캡처를 만들어 capture_id 가 바뀐 뒤에는 Doc/UserManual/_capture_ids.json 기록으로 찾음(2026-12-01 R310)"""
     try:
-        with open(os.path.join(ROOT, *SPLIT_CSV), encoding='utf-8-sig', newline='') as fh:
+        with open(os.path.join(TOOLS, *SPLIT_CSV), encoding='utf-8-sig', newline='') as fh:
             rows = {(r.get('id') or '').strip().upper(): (r.get('capture_id') or '').strip().upper() for r in csv.DictReader(fh)}
     except OSError:
         return {}
@@ -221,7 +231,7 @@ def capture_moves(drop):
 
 def set_capture_id(raw, code):
     """새 이름 캡처(code)를 만든 뒤 ui_design_split.csv capture_id 를 raw → code 로 바꿈. 그 칸 말고는 원문 그대로. 바꾸기 전 짝은 Doc/UserManual/_capture_ids.json 에 적음"""
-    p = os.path.join(ROOT, *SPLIT_CSV)
+    p = os.path.join(TOOLS, *SPLIT_CSV)
     try:
         with open(p, 'rb') as fh:
             lines = fh.read().decode('utf-8').splitlines(keepends=True)
@@ -249,7 +259,7 @@ def set_capture_id(raw, code):
 def meta_ids():
     """매뉴얼 화면 ID → 사내 메뉴 ID(ui_design_split.csv meta_id. SYS0019 → SCM0016). 두 ID 가 다른 화면만(2026-11-30 R309)"""
     try:
-        with open(os.path.join(ROOT, *SPLIT_CSV), encoding='utf-8-sig', newline='') as fh:
+        with open(os.path.join(TOOLS, *SPLIT_CSV), encoding='utf-8-sig', newline='') as fh:
             rows = {(r.get('id') or '').strip().upper(): (r.get('meta_id') or '').strip().upper() for r in csv.DictReader(fh)}
     except OSError:
         return {}
@@ -684,7 +694,7 @@ def texts_of(c):
 def style_hits(c):
     """문장 규칙(tools/VibeManager/rules/50_DOC_STYLE.md) 위반 → ['종류 «걸린 표현»']"""
     try:
-        sys.path.insert(0, os.path.join(ROOT, 'tools', 'Docs')); import doc_style
+        sys.path.insert(0, os.path.join(TOOLS, 'Docs')); import doc_style
     except Exception as e:
         return [f'문장 규칙 검사 실행 안 됨: {e}']
     hits = []

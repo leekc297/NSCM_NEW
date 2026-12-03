@@ -1,0 +1,159 @@
+{
+  "gate": 5,
+  "title": "3화면 원장 재생성 행 비교(사본 뒤 재생성)",
+  "phase": "P3",
+  "started": "2026-12-02 23:08:52",
+  "cmd": "python -u tools/Harness/verify/ledger.py <ID> --asis <ID> (run_verify.py 와 같은 인자)",
+  "method": "P2 방식(p2/gate5_backup)과 같음. 원본 사본 → 재생성 2회 연속(같은 입력) → 행 다중집합 비교 → 사본으로 복원 → sha256 대조",
+  "screens": {
+    "SCP0005": {
+      "original": {
+        "sha256": "9db6755c2b6655db20bded4c604139103a7c4219977fcac35fcf7b22cc27f9dd",
+        "size": 2346316
+      },
+      "backup": "Doc/vm_multi_project/p3/gate5_backup/SCP0005/verify_ledger.csv",
+      "before": {
+        "exit": 0,
+        "sec": 1.3,
+        "stdout_tail": "  [INFO] 실행되지 않는 AS-IS 메서드 6개 문장 제외: SCP0005_DistributionRoute.CSafeSetText, SCP0005_DistributionRoute.GetBodType, SCP0005_DistributionRoute.GetFromSitebyDivision, SCP0005_DistributionRoute.GetToSitebyDivision, SCP0005_DistributionRoute.GetTransMode, SCP0005_DistributionRoute.checkCtiyCode\n[ledger] T451 컬럼 메타 미조회 시트 제외 ['POPUP', 'route'] (조회 기록 ['Distribution Route'])\n  적용성: N 51 · UNKNOWN 141 · Y 742\nSCP0005: 1357행 → C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\verify_ledger.csv\n  RULE_SCREEN 223 · SP 10 · SEARCH 20 · COLUMN 284 · MSG 11 · ASIS 98 · DEFECT 50 · GENERAL 551 · CONFIRMED 110\n",
+        "stderr_tail": "",
+        "rows": 1357,
+        "sha256": "c088c1b53dd520da62bdc16209f5dd253b07a92a73a4a1f1ce5b26faa77bb02b",
+        "copy": "Doc/vm_multi_project/p3/gate5_backup/SCP0005/regen_before.csv(비교 뒤 삭제)"
+      },
+      "after": {
+        "exit": 0,
+        "sec": 1.0,
+        "stdout_tail": "  [INFO] 실행되지 않는 AS-IS 메서드 6개 문장 제외: SCP0005_DistributionRoute.CSafeSetText, SCP0005_DistributionRoute.GetBodType, SCP0005_DistributionRoute.GetFromSitebyDivision, SCP0005_DistributionRoute.GetToSitebyDivision, SCP0005_DistributionRoute.GetTransMode, SCP0005_DistributionRoute.checkCtiyCode\n[ledger] T451 컬럼 메타 미조회 시트 제외 ['POPUP', 'route'] (조회 기록 ['Distribution Route'])\n  적용성: N 51 · UNKNOWN 141 · Y 742\nSCP0005: 1357행 → C:\\Projects\\NSCM\\Doc\\verify\\SCP0005\\verify_ledger.csv\n  RULE_SCREEN 223 · SP 10 · SEARCH 20 · COLUMN 284 · MSG 11 · ASIS 98 · DEFECT 50 · GENERAL 551 · CONFIRMED 110\n",
+        "stderr_tail": "",
+        "rows": 1357,
+        "sha256": "c088c1b53dd520da62bdc16209f5dd253b07a92a73a4a1f1ce5b26faa77bb02b",
+        "copy": "Doc/vm_multi_project/p3/gate5_backup/SCP0005/regen_after.csv(비교 뒤 삭제)"
+      },
+      "header_same": true,
+      "row_order_same": true,
+      "rows_only_before": 0,
+      "rows_only_after": 0,
+      "row_diff": 0,
+      "restored_from_copy": true,
+      "final_sha256": "9db6755c2b6655db20bded4c604139103a7c4219977fcac35fcf7b22cc27f9dd",
+      "final_equals_original": true,
+      "baseline_p0": {
+        "git_show_blob_sha256": "ad955b47d666938f6f9c4af4b140567cd304ed2eeb0a94dd48c0cc140c65036b",
+        "note": "git show 출력은 줄바꿈이 저장소 판(LF)이라 작업 폴더 파일 sha256 과 비교 대상 아님. P2 원장의 baseline_p0.sha256 과 비교함"
+      },
+      "p2_baseline_p0_sha256": "9db6755c2b6655db20bded4c604139103a7c4219977fcac35fcf7b22cc27f9dd",
+      "now_equals_p0": true
+    },
+    "DMF0042": {
+      "original": {
+        "sha256": "7beed1dd6fc87eca13a4a96e4158871e7d5f07ea06608b081fc62c010252f1de",
+        "size": 6460908
+      },
+      "backup": "Doc/vm_multi_project/p3/gate5_backup/DMF0042/verify_ledger.csv",
+      "before": {
+        "exit": 0,
+        "sec": 8.3,
+        "stdout_tail": "  [INFO] 실행되지 않는 AS-IS 메서드 1개 문장 제외: DMF0042_1_RTF.spdMain_Change\n  적용성: N 10 · UNKNOWN 152 · Y 817\nDMF0042: 2685행 → C:\\Projects\\NSCM\\Doc\\verify\\DMF0042\\verify_ledger.csv\n  RULE_SCREEN 224 · SP 57 · SEARCH 119 · COLUMN 354 · MSG 113 · ASIS 1063 · DEFECT 114 · GENERAL 534 · CONFIRMED 107\n",
+        "stderr_tail": "",
+        "rows": 2685,
+        "sha256": "cd48e6562b3810c070256bf43ad28802902ba49e6506bb29c9caa361399eb4de",
+        "copy": "Doc/vm_multi_project/p3/gate5_backup/DMF0042/regen_before.csv(비교 뒤 삭제)"
+      },
+      "after": {
+        "exit": 0,
+        "sec": 6.7,
+        "stdout_tail": "  [INFO] 실행되지 않는 AS-IS 메서드 1개 문장 제외: DMF0042_1_RTF.spdMain_Change\n  적용성: N 10 · UNKNOWN 152 · Y 817\nDMF0042: 2685행 → C:\\Projects\\NSCM\\Doc\\verify\\DMF0042\\verify_ledger.csv\n  RULE_SCREEN 224 · SP 57 · SEARCH 119 · COLUMN 354 · MSG 113 · ASIS 1063 · DEFECT 114 · GENERAL 534 · CONFIRMED 107\n",
+        "stderr_tail": "",
+        "rows": 2685,
+        "sha256": "cd48e6562b3810c070256bf43ad28802902ba49e6506bb29c9caa361399eb4de",
+        "copy": "Doc/vm_multi_project/p3/gate5_backup/DMF0042/regen_after.csv(비교 뒤 삭제)"
+      },
+      "header_same": true,
+      "row_order_same": true,
+      "rows_only_before": 0,
+      "rows_only_after": 0,
+      "row_diff": 0,
+      "restored_from_copy": true,
+      "final_sha256": "7beed1dd6fc87eca13a4a96e4158871e7d5f07ea06608b081fc62c010252f1de",
+      "final_equals_original": true,
+      "baseline_p0": {
+        "git_show_blob_sha256": "5dab27bbd21e07aad8457fbaa87253915a6125798e3204e93d13d6272a76431f",
+        "note": "git show 출력은 줄바꿈이 저장소 판(LF)이라 작업 폴더 파일 sha256 과 비교 대상 아님. P2 원장의 baseline_p0.sha256 과 비교함"
+      },
+      "p2_baseline_p0_sha256": "7beed1dd6fc87eca13a4a96e4158871e7d5f07ea06608b081fc62c010252f1de",
+      "now_equals_p0": true
+    },
+    "SSP0014": {
+      "original": {
+        "sha256": "3b67e02108a73cda6faa155da407352c0bd232c2c974422687e4036ff362f5d5",
+        "size": 2087402
+      },
+      "backup": "Doc/vm_multi_project/p3/gate5_backup/SSP0014/verify_ledger.csv",
+      "before": {
+        "exit": 0,
+        "sec": 3.2,
+        "stdout_tail": "  적용성: N 104 · UNKNOWN 16 · Y 723\nSSP0014: 1068행 → C:\\Projects\\NSCM\\Doc\\verify\\SSP0014\\verify_ledger.csv\n  RULE_SCREEN 133 · SP 4 · SEARCH 59 · COLUMN 98 · MSG 4 · ASIS 60 · DEFECT 48 · GENERAL 552 · CONFIRMED 110\n",
+        "stderr_tail": "",
+        "rows": 1068,
+        "sha256": "d19a695958138180b5468466dfe605e3b4a3675c436a10f20ea5157c5839b30b",
+        "copy": "Doc/vm_multi_project/p3/gate5_backup/SSP0014/regen_before.csv(비교 뒤 삭제)"
+      },
+      "after": {
+        "exit": 0,
+        "sec": 2.1,
+        "stdout_tail": "  적용성: N 104 · UNKNOWN 16 · Y 723\nSSP0014: 1068행 → C:\\Projects\\NSCM\\Doc\\verify\\SSP0014\\verify_ledger.csv\n  RULE_SCREEN 133 · SP 4 · SEARCH 59 · COLUMN 98 · MSG 4 · ASIS 60 · DEFECT 48 · GENERAL 552 · CONFIRMED 110\n",
+        "stderr_tail": "",
+        "rows": 1068,
+        "sha256": "d19a695958138180b5468466dfe605e3b4a3675c436a10f20ea5157c5839b30b",
+        "copy": "Doc/vm_multi_project/p3/gate5_backup/SSP0014/regen_after.csv(비교 뒤 삭제)"
+      },
+      "header_same": true,
+      "row_order_same": true,
+      "rows_only_before": 0,
+      "rows_only_after": 0,
+      "row_diff": 0,
+      "restored_from_copy": true,
+      "final_sha256": "3b67e02108a73cda6faa155da407352c0bd232c2c974422687e4036ff362f5d5",
+      "final_equals_original": true,
+      "baseline_p0": {
+        "git_show_blob_sha256": "a210fcfa33bcb44e63076dc6ca985de8f2f89484d4af3b9dabbe10e0bbc1e591",
+        "note": "git show 출력은 줄바꿈이 저장소 판(LF)이라 작업 폴더 파일 sha256 과 비교 대상 아님. P2 원장의 baseline_p0.sha256 과 비교함"
+      },
+      "p2_baseline_p0_sha256": "3b67e02108a73cda6faa155da407352c0bd232c2c974422687e4036ff362f5d5",
+      "now_equals_p0": true
+    }
+  },
+  "code_same_as_p0": {
+    "tools/Harness/verify/ledger.py": {
+      "p0_sha256": "ce9e89aaae5a2ec72d69bb62888305dd9b1287f866088ebf6aafdaba95bbc5cb",
+      "now_sha256": "ce9e89aaae5a2ec72d69bb62888305dd9b1287f866088ebf6aafdaba95bbc5cb",
+      "same": true,
+      "same_ignoring_crlf": true
+    },
+    "tools/Harness/verify/asis_variant.py": {
+      "p0_sha256": "89b1de23648bf36e07cb4b97bc4f98e1800d7dcb244a2ccdfa2e13498e3fd81e",
+      "now_sha256": "89b1de23648bf36e07cb4b97bc4f98e1800d7dcb244a2ccdfa2e13498e3fd81e",
+      "same": true,
+      "same_ignoring_crlf": true
+    },
+    "tools/Harness/verify/facts_lockrules.py": {
+      "p0_sha256": "d8004207e31e517a74fd8c18c3ed3356ec313111c0343f4a7395f949c06aae7a",
+      "now_sha256": "0ec5112fa615df598f4197c1d88c3484b70c3387d8ea16d197ed29170ee63153",
+      "same": false,
+      "same_ignoring_crlf": true
+    }
+  },
+  "ended": "2026-12-02 23:09:15",
+  "row_diff_total": 0,
+  "restore_ok": true,
+  "exit_ok": true,
+  "code_ok_ignoring_crlf": true,
+  "pass": true,
+  "id": "20261202204507_SELF_2",
+  "p2_result": "Doc/vm_multi_project/p2/gate5_ledger.json(19:33:54~19:34:14, row_diff_total 0, pass true)",
+  "compare": "행 = csv 레코드 전체 열 튜플, 중복 수까지 비교(다중집합). 행 순서 일치도 따로 기록",
+  "restore": "3화면 재생성 뒤 사본으로 복원. final_sha256 = original.sha256 이면 restore_ok",
+  "rollback": "실패 때 gate5_backup/<ID>/verify_ledger.csv 로 Doc/verify/<ID>/verify_ledger.csv 복원, gate5_backup 폴더와 이 파일 삭제",
+  "finalized": "2026-12-02 23:09:15"
+}

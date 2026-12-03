@@ -20,7 +20,14 @@ import dbconn
 import collections
 import time as _time
 HERE = os.path.dirname(os.path.abspath(__file__))
-H = json.load(open(os.path.join(os.path.dirname(HERE), 'Harness', 'harness.json'), encoding='utf-8-sig'))
+# 2026-12-03 VMO 20261202234728_SELF: 프로젝트 루트, harness.json = vibe_ctx(dbconn 이 import, NSCM = 종전 HERE/../.. 와 tools/Harness/harness.json). import 실패 = 종전 계산
+try:
+    HARNESS_JSON = dbconn._vc.harness_file()
+except Exception:
+    HARNESS_JSON = os.path.join(os.path.dirname(HERE), 'Harness', 'harness.json')
+HARNESS_DIR = os.path.dirname(HARNESS_JSON)
+ROOT = dbconn.ROOT
+H = json.load(open(HARNESS_JSON, encoding='utf-8-sig'))
 OUT_DIR = os.path.join(os.path.dirname(H['genOutDir']), 'golden')
 MAX_ROWS = 200000  # 2026-10-28: 5000 상한이 양쪽의 '앞 5000행' 창을 달리 잘라 395/395행 허위 차이를 만들던 결함 — 전량 비교(상한 도달 시 md 에 표기)
 
@@ -108,7 +115,7 @@ def asis_order_keys(sp):
         return _SORTKEYS[k]
     import glob as _g
     lists, bad = set(), False
-    for f in _g.glob(os.path.join(HERE, '..', '..', 'Doc', 'asisfacts', 'screens', '*', 'sort_rules.csv')):
+    for f in _g.glob(os.path.join(ROOT, 'Doc', 'asisfacts', 'screens', '*', 'sort_rules.csv')):
         try:
             with open(f, encoding='utf-8-sig', newline='') as fh:
                 for r in csv.DictReader(fh):
@@ -440,7 +447,7 @@ def write_summary(summary, only_case=None):
     return cnt
 
 
-_ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+_ROOT = ROOT
 _pkey = lambda k: nkey(re.sub(r'^@?p_', '', str(k), flags=re.I))
 
 
@@ -770,7 +777,7 @@ def main(argv=None):
         # 2026-11-18 미검증 해소(SCP0096 A7 3행 '파라미터 값 미정'): 빈 값은 ① AS-IS SP 선언 기본값으로 채우고 ② 본문이 '@인자 = ''' 로 빈 값을 전체로 다루면 의도된 빈 값으로 본다
         _blank_ok = set()
         try:
-            sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'Harness', 'verify'))
+            sys.path.insert(0, os.path.join(HARNESS_DIR, 'verify'))
             import asis_sp_src as _src
             _dd = _src.sp_declared_defaults(sp)
             for _k, _v in list(params.items()):
@@ -790,7 +797,7 @@ def main(argv=None):
         _live_note = ''
         if any(v == '' and k not in _blank_ok for k, v in params.items()):
             try:
-                _ds = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'Doc', 'verify', sc, 'diff', 'diff_summary.csv')
+                _ds = os.path.join(ROOT, 'Doc', 'verify', sc, 'diff', 'diff_summary.csv')
                 with open(_ds, encoding='utf-8-sig', newline='') as _f:
                     for _r in csv.DictReader(_f):
                         if (_r.get('asis_sp') or '').upper() != sp.upper() or _r.get('verdict') not in ('PASS', 'DIFF', 'ROWS_ONLY') or not _r.get('params_asis'):

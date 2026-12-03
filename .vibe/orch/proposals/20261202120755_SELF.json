@@ -1,0 +1,27 @@
+{
+  "id": "20261202120755_SELF",
+  "at": "2026-12-02T12:07:55+09:00",
+  "ms": 1796180875331,
+  "source": "self",
+  "status": "pending",
+  "sig": "pn_report 에 nscm_constants 폴더별 수치 차이 기록",
+  "title": "P0_REPORT 에 nscm_constants 폴더별 수치 차이 기록",
+  "evidence": "2026-12-02 12:07:22 대조: Harness DB 이름 48→122, 화면 ID 223→452, AsisFacts 절대 경로 24→8 등(verify_items 1번). 플랜 1.1절 '파일 수' 열 기준 미기록",
+  "targets": [
+    "Doc/vm_multi_project/p0/P0_REPORT.md"
+  ],
+  "before_after": "차이 기록 없음 → 플랜 1.1절 대비 nscm_constants.csv 집계 표, 집계 범위, 플랜 수치 기준 미기록 사실",
+  "verify": "P0_REPORT 의 표 수치와 nscm_constants.csv 재집계 값 일치",
+  "rollback": "해당 절 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202115704_SELF_2",
+  "kind": "fix",
+  "waitNote": ""
+}

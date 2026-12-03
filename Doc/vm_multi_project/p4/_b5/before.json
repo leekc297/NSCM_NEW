@@ -1,0 +1,145 @@
+{
+ "tag": "before",
+ "py_compile": {
+  "files": 17,
+  "errors": []
+ },
+ "test_ops_struct.py": {
+  "rc": 0,
+  "tail": [
+   "PASS 검사: 다 채우면 실패 0 []",
+   "PASS 검사: AS-IS 로직, TO-BE 에 없는 잡 이름 = 실패 ['AS-IS 로직 들어감 C9 점검: \"SELECT TOP 10 * FROM msdb.dbo.sysjobhistor\" → TO-BE(Oracle, DBMS_SCHEDULER, TO-BE 프로시저) 기준으로 바꿈', 'TO-BE 잡에 없는 잡 이름 1개(jobNotes, processOf): JOB.OLD_ASIS → facts/jobs.csv 의 TO-BE 잡 이름으로']",
+   "ALL PASS"
+  ]
+ },
+ "test_vm_intro.py": {
+  "rc": 0,
+  "tail": [
+   "PASS 표지 작성자 = MARISOFT(VM 솔루션 소개 자료 고정) ['', '', '사내 공유', 'Vibe Manager', 'GSCM → NSCM 전환 자동화 도구', 'MARISOFT\\n2026-11-24']",
+   "PASS 수치 카드 값 = facts 측정값 ('100', '개', '메뉴 항목')",
+   "ALL PASS"
+  ]
+ },
+ "test_ui_design": {
+  "rc": 0,
+  "pass": 42,
+  "fail": 23,
+  "tail": [
+   "PASS 새 판 = 앞 판 이력을 이어 적음 ",
+   "PASS 화면 ID 형식 ",
+   "ALL PASS"
+  ]
+ },
+ "ui_design_selftest": {
+  "rc": 0,
+  "pass": 42,
+  "fail": 23,
+  "tail": [
+   "PASS 새 판 = 앞 판 이력을 이어 적음 ",
+   "PASS 화면 ID 형식 ",
+   "ALL PASS"
+  ]
+ },
+ "ui_design_lookup_selftest": {
+  "rc": 0,
+  "pass": 18,
+  "fail": 0,
+  "tail": [
+   "PASS facts 바로 아래 csv 미생성 ",
+   "PASS 시작 때 지난 결과 지움(실패하면 옛 결과 없음) ",
+   "ALL PASS"
+  ]
+ },
+ "doc_style": [
+  {
+   "cwd": "C:\\Projects\\NSCM",
+   "rc": 1,
+   "stdout": "targets_summary.md | 문장 58 | 위반 0 | \r\n50_DOC_STYLE.md | 문장 128 | 위반 97 | 수식어 12 주어 1 번역투 17 기호 49 추상어 4 용어 14\r\n   기호 · 1건 · …STYLE — 문장 규칙…\r\n   기호 · 1건 · …문장** — 대화 답변…\r\n   기호 · 1건 · …가 쓰는 **모든 문장** — 대화…\r\n   기호 · 1건 · …eckList · ActionItemList · 테스트결과서…\r\n   기호 · 1건 · …테스트결과서 · 화면분석서 · 화면설계서 ·…\r\n   기호 · 1건 · …· 화면설계서 · 업무분석서 · TestCas…\r\n   수식어 · 1건 · …않는다 | 매우 · 다소 ·…\r\n   수식어 · 1건 · …매우 · 다소 · 실제로…\r\n   수식어 · 1건 · …다소 · 실제로 · 모두 ·…\r\n   수식어 · 1건 · …적으로 · 명확히 | 삭제한다…\r\n   수식어 · 1건 · …중요한 · 적절히 · 원활하게…\r\n   수식어 · 1건 · …적절히 · 원활하게 · 효과적으…\r\n   수식어 · 1건 · …활하게 · 효과적으로 · 명확히…\r\n   수식어 · 1건 · …정확히 · 다양한 · 중요한…\r\n   수식어 · 1건 · …다양한 · 중요한 · 적절히…\r\n",
+   "stderr": "",
+   "files": {
+    "50_DOC_STYLE.md.style.csv": "59d19aee0962853da54b95e60b2895b81944991c2ad06c0cd4de4fdc5d954617"
+   }
+  },
+  {
+   "cwd": "C:\\",
+   "rc": 1,
+   "stdout": "targets_summary.md | 문장 58 | 위반 0 | \r\n50_DOC_STYLE.md | 문장 128 | 위반 97 | 수식어 12 주어 1 번역투 17 기호 49 추상어 4 용어 14\r\n   기호 · 1건 · …STYLE — 문장 규칙…\r\n   기호 · 1건 · …문장** — 대화 답변…\r\n   기호 · 1건 · …가 쓰는 **모든 문장** — 대화…\r\n   기호 · 1건 · …eckList · ActionItemList · 테스트결과서…\r\n   기호 · 1건 · …테스트결과서 · 화면분석서 · 화면설계서 ·…\r\n   기호 · 1건 · …· 화면설계서 · 업무분석서 · TestCas…\r\n   수식어 · 1건 · …않는다 | 매우 · 다소 ·…\r\n   수식어 · 1건 · …매우 · 다소 · 실제로…\r\n   수식어 · 1건 · …다소 · 실제로 · 모두 ·…\r\n   수식어 · 1건 · …적으로 · 명확히 | 삭제한다…\r\n   수식어 · 1건 · …중요한 · 적절히 · 원활하게…\r\n   수식어 · 1건 · …적절히 · 원활하게 · 효과적으…\r\n   수식어 · 1건 · …활하게 · 효과적으로 · 명확히…\r\n   수식어 · 1건 · …정확히 · 다양한 · 중요한…\r\n   수식어 · 1건 · …다양한 · 중요한 · 적절히…\r\n",
+   "stderr": "",
+   "files": {
+    "50_DOC_STYLE.md.style.csv": "59d19aee0962853da54b95e60b2895b81944991c2ad06c0cd4de4fdc5d954617"
+   }
+  }
+ ],
+ "module_values": {
+  "C:\\Projects\\NSCM": {
+   "doc_style": {
+    "ROOT": "c:\\projects\\nscm",
+    "OUT_DIR": "c:\\projects\\nscm\\doc\\_doc_style"
+   },
+   "make_docs": "ERR SystemExit: make_docs — 화면 ID 하나로 사람이 보는 Excel 문서 4종을 팀 양식(hook #105 · TestCases4)으로 생성한다.\n\n  python make_docs.py <ID> [<ID> ...] [--out-design Doc/화면설계서] [--out-",
+   "make_testcases": {
+    "ROOT": "c:\\projects\\nscm"
+   },
+   "md2xlsx": "ERR SystemExit: md2xlsx — 화면 문서(MD) + Fact Pack CSV + GAP CSV 를 사용자가 보는 Excel 1권으로 묶는다.\n  python md2xlsx.py <ID> [<ID> ...] [--out Doc\\documents]\n  입력: Doc/asisfacts/",
+   "ops_struct": {
+    "ROOT": "c:\\projects\\nscm",
+    "TOBE_RULES": "c:\\projects\\nscm\\tools\\harness\\rules\\tobe_rule_registry.csv"
+   },
+   "ops_tobe": {
+    "ROOT": "c:\\projects\\nscm"
+   },
+   "screen_status": {
+    "ROOT": "c:\\projects\\nscm"
+   },
+   "ui_design": {
+    "ROOT": "c:\\projects\\nscm"
+   },
+   "user_manual": {
+    "ROOT": "c:\\projects\\nscm"
+   },
+   "vm_intro": {
+    "ROOT": "c:\\projects\\nscm",
+    "VM": "c:\\projects\\nscm\\tools\\vibemanager"
+   },
+   "ops_manual": {
+    "ROOT": "c:\\projects\\nscm"
+   },
+   "ui_design_lookup": {}
+  },
+  "C:\\": {
+   "doc_style": {
+    "ROOT": "c:\\projects\\nscm",
+    "OUT_DIR": "c:\\projects\\nscm\\doc\\_doc_style"
+   },
+   "make_docs": "ERR SystemExit: make_docs — 화면 ID 하나로 사람이 보는 Excel 문서 4종을 팀 양식(hook #105 · TestCases4)으로 생성한다.\n\n  python make_docs.py <ID> [<ID> ...] [--out-design Doc/화면설계서] [--out-",
+   "make_testcases": {
+    "ROOT": "c:\\projects\\nscm"
+   },
+   "md2xlsx": "ERR SystemExit: md2xlsx — 화면 문서(MD) + Fact Pack CSV + GAP CSV 를 사용자가 보는 Excel 1권으로 묶는다.\n  python md2xlsx.py <ID> [<ID> ...] [--out Doc\\documents]\n  입력: Doc/asisfacts/",
+   "ops_struct": {
+    "ROOT": "c:\\projects\\nscm",
+    "TOBE_RULES": "c:\\projects\\nscm\\tools\\harness\\rules\\tobe_rule_registry.csv"
+   },
+   "ops_tobe": {
+    "ROOT": "c:\\projects\\nscm"
+   },
+   "screen_status": {
+    "ROOT": "c:\\projects\\nscm"
+   },
+   "ui_design": {
+    "ROOT": "c:\\projects\\nscm"
+   },
+   "user_manual": {
+    "ROOT": "c:\\projects\\nscm"
+   },
+   "vm_intro": {
+    "ROOT": "c:\\projects\\nscm",
+    "VM": "c:\\projects\\nscm\\tools\\vibemanager"
+   },
+   "ops_manual": {
+    "ROOT": "c:\\projects\\nscm"
+   },
+   "ui_design_lookup": {}
+  }
+ }
+}

@@ -20,5 +20,8 @@
  "orch-ladder.writeJson | UNKNOWN: unknown error, open '<path>'": "2026-11-26T16:31:54+09:00",
  "workbench.postVision | p is not defined": "2026-11-27T09:50:03+09:00",
  "orch-agent.writeJson | UNKNOWN: unknown error, open '<path>'": "2026-11-27T10:46:31+09:00",
- "orch-ledger.writeAll | UNKNOWN: unknown error, open '<path>'": "2026-12-01T20:42:28+09:00"
+ "orch-ledger.writeAll | UNKNOWN: unknown error, open '<path>'": "2026-12-01T20:42:28+09:00",
+ "orch-ladder.tick | require(...).harnessFileOf is not a function": "2026-12-03T03:00:07+09:00",
+ "orch-selfcheck.S13 | require(...).harnessFileOf is not a function": "2026-12-03T04:03:43+09:00",
+ "orch-selfcheck.worklistCycle | require(...).harnessFileOf is not a function": "2026-12-03T04:04:06+09:00"
 }

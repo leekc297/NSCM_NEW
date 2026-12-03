@@ -1,0 +1,132 @@
+{
+  "id": "20261202204500_SELF",
+  "at": "2026-12-02T20:45:00+09:00",
+  "ms": 1796211900085,
+  "source": "self",
+  "status": "applied",
+  "sig": "n base tpl 자리표시 초안 행 단위 n행",
+  "title": "12 BASE-TPL 자리표시 초안, 행 단위 120행",
+  "evidence": "tobe_rule_registry 59, user_rules 25, quick 25, user_checks 6, steps 5",
+  "targets": [
+    "Doc/vm_multi_project/p3/tpl_draft/rows/ (신규)"
+  ],
+  "before_after": "없음 → 행마다 자리표시 판과 쓰는 변수 목록, 상태 '사용자 확인 대기'. 계층 파일(항목 9, 10)은 원문 행 그대로",
+  "verify": "행 120개 각각 값 넣어 합친 결과 = 원문 행 글자 일치",
+  "rollback": "폴더 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T22:12:54+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T22:13:01+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 실패 11, 시험 168/168개 파일 통과(PASS 4003, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 22:01:07), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261202_self2212"
+    },
+    {
+      "at": "2026-12-02T22:13:06+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02 22:15:34",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261202221533_SELF"
+    },
+    {
+      "at": "2026-12-02T22:17:29+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 실패 11, 시험 168/168개 파일 통과(PASS 4003, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T22:17:29+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-02 22:14:02 반영 전: rows 폴더 없음, 0/120 → 2026-12-02 22:15:09 반영 뒤: make_rows_draft.py --verify 출력 '합친 결과 = 원문 행 글자 일치 120/120', 'RESULT PASS'. 파일별 자리표시 tobe_rule_registry 118, user_rules 50, quick 28, user_checks 6행에 14, steps 136. 계층 파일 5개 sha256 앞 16자리 1292fc05, 0dcdbc7f, ca126dc6, 5272a8ab,  · 변경 8개 파일 · 대상 목록 밖 변경 8개: Doc/vm_multi_project/p3/tpl_draft/rows/README.md, Doc/vm_multi_project/p3/tpl_draft/rows/make_rows_draft.py, Doc/vm_multi_project/p3/tpl_draft/rows/manifest_rows.json, Doc/vm_multi_project/p3/tpl_draft/rows/quick.json, Doc/vm_multi_project/p3/tpl_draft/rows/steps.json, Doc/vm_multi_project/p3/tpl_draft/rows/tobe_rule_registry.json",
+      "log": ".vibe\\logs\\2026-12-02T22-13-07_claude_orch.log",
+      "sec": 141,
+      "costUsd": 1.2589571999999998,
+      "files": [
+        "Doc/vm_multi_project/p3/tpl_draft/rows/README.md",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/make_rows_draft.py",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/manifest_rows.json",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/quick.json",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/steps.json",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/tobe_rule_registry.json",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/user_checks.json",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/user_rules.json"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xx",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796217173004,
+  "autoFp": "18b20485be",
+  "applyStartMs": 1796217186291,
+  "verifyJudge": {
+    "at": "2026-12-02T22:15:34+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 실패 11, 시험 168/168개 파일 통과(PASS 4003, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self2212",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796217449059,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p3/tpl_draft/rows/make_rows_draft.py --verify : 행 수 120 (기대 120), 합친 결과 = 원문 행 글자 일치 120/120, RESULT PASS. 반영 전 rows 폴더 없음(0/120). 계층 파일 rows_BASE-TPL.json 5개 sha256 반영 전후 같음"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p3/tpl_draft/rows/make_rows_draft.py",
+      "Doc/vm_multi_project/p3/tpl_draft/rows/README.md",
+      "Doc/vm_multi_project/p3/tpl_draft/rows/manifest_rows.json",
+      "Doc/vm_multi_project/p3/tpl_draft/rows/tobe_rule_registry.json",
+      "Doc/vm_multi_project/p3/tpl_draft/rows/user_rules.json",
+      "Doc/vm_multi_project/p3/tpl_draft/rows/quick.json",
+      "Doc/vm_multi_project/p3/tpl_draft/rows/user_checks.json",
+      "Doc/vm_multi_project/p3/tpl_draft/rows/steps.json"
+    ],
+    "verify_result": "2026-12-02 22:14:02 반영 전: rows 폴더 없음, 0/120 → 2026-12-02 22:15:09 반영 뒤: make_rows_draft.py --verify 출력 '합친 결과 = 원문 행 글자 일치 120/120', 'RESULT PASS'. 파일별 자리표시 tobe_rule_registry 118, user_rules 50, quick 28, user_checks 6행에 14, steps 136. 계층 파일 5개 sha256 앞 16자리 1292fc05, 0dcdbc7f, ca126dc6, 5272a8ab, cbf34de6 반영 전후 같음",
+    "note": "행마다 key, ord, item_id, 자리표시 판(tpl), 쓰는 변수(names), 상태 '사용자 확인 대기'. 자리표시 규칙은 tpl_draft/make_tpl_draft.py make_tpl 재사용. 이름 사전에 없는 18행(quick 17, user_rules 1)은 자리표시 0개, 원문 그대로. 되돌리기 = rows 폴더 삭제",
+    "followups": [
+      {
+        "title": "이름 사전에 없는 BASE-TPL 행 18개",
+        "evidence": "make_rows_draft.py 출력 '변수 0개 행' quick 17, user_rules 1. 분류표 asset_class.csv 분류는 BASE-TPL. placeholders.csv '쓰는 행' 에 해당 item_id 없음",
+        "targets": [
+          "Doc/vm_multi_project/p3/placeholders.csv",
+          "Doc/vm_multi_project/p3/nscm_values.json"
+        ],
+        "before_after": "quick Q006, Q008, Q050, Q051, Q053, Q055, Q057, Q074~Q078, Q091~Q093, Q095, Q099, user_rules UR-R184 자리표시 0개 → 행 글자 안 NSCM 값을 이름 사전에 등록하거나 분류를 BASE 로 고침",
+        "verify": "python -u Doc/vm_multi_project/p3/tpl_draft/rows/make_rows_draft.py 재생성 뒤 변수 0개 행 0, 120/120 일치",
+        "rollback": "placeholders.csv, nscm_values.json 이전 판 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202204500_SELF"
+}

@@ -1,0 +1,2 @@
+﻿"page_key","menu_id","file","line","screen_ids","sp_names","cs_lines","tables","comment"
+"shipping/_misc","","features/shipping/src/hooks/useTabBusyHold.ts","5","SSP0200","","","","전역 스피너(MDIContainer `useIsBusy([tabId])`)를 화면 코드가 직접 켜고 끄게 해 주는 훅. 왜 필요한가: 전역 스피너는 react-query 의 fetch·mutation 개수만 센다. `apiClient.post` 직호출로 도는 저장·승인 연쇄는 거기에 안 잡혀서, 일부 화면이 자체 오버레이(딤 + 원형 스피너)를 따로 그렸다. 그러면 작업 뒤 재조회가 전역 스피너를 켜는 순간 스피너가 두 개로 "

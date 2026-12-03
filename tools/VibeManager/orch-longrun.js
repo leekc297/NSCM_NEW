@@ -8,7 +8,7 @@
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
-const cp = require('child_process');
+const cp = require('./proc-registry').cp('orch-longrun', { keep: true });
 let errlog = { note() { return null; } }; try { errlog = require('./orch-errlog'); } catch { }
 let orchEv = null; try { orchEv = require('./orch-events'); } catch { orchEv = null; }
 
@@ -22,7 +22,7 @@ const nowLocal = ms => (orchEv ? orchEv.nowLocal(ms) : new Date(ms || Date.now()
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return d; } };
 const stateFile = () => path.join(P().vibeDir, 'orch', 'longrun', 'state.json');
 const factsDir = () => path.join(P().root, 'Doc', 'asisfacts');
-const cfg = () => { const h = readJson(path.join(P().root, 'tools', 'Harness', 'harness.json'), {}); return Object.assign({}, DEF, (h && h.orch) || {}); };
+const cfg = () => { const h = readJson(require('./vibe-ctx').harnessFileOf(P()), {}); return Object.assign({}, DEF, (h && h.orch) || {}); };
 const enabled = () => cfg().longRunEnabled !== false;
 const mtime = f => { try { return fs.statSync(f).mtimeMs; } catch { return 0; } };
 const factsMs = () => mtime(path.join(factsDir(), 'endpoint_usage.csv'));
@@ -101,7 +101,7 @@ function groupCounts() {
   if (opts.groups) return Promise.resolve(opts.groups());
   const dir = path.dirname(stateFile()); fs.mkdirSync(dir, { recursive: true }); const out = path.join(dir, 'facts_groups.json'); try { fs.unlinkSync(out); } catch { }
   return new Promise(res => {
-    cp.execFile('python', [path.join(P().root, 'tools', 'Harness', 'verify', 'facts_scan.py'), '--out', out, '--top', '1000000'], { cwd: P().root, windowsHide: true, timeout: 300000, env: Object.assign({}, process.env, { PYTHONIOENCODING: 'utf-8' }) }, err => {
+    cp.execFile('python', [path.join(path.dirname(require('./vibe-ctx').harnessFileOf(P())), 'verify', 'facts_scan.py'), '--out', out, '--top', '1000000'], { cwd: P().root, windowsHide: true, timeout: 300000, env: Object.assign({}, process.env, { PYTHONIOENCODING: 'utf-8' }) }, err => {
       res(err ? null : groupMap(readJson(out, null)));
     });
   });

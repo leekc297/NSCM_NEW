@@ -1,0 +1,464 @@
+{
+ "screen": "SSP0046",
+ "generated": "2026-12-02 14:27:15",
+ "vars": {
+  "dtDivision": {
+   "sp": "UP_FX_GetCommonDataList",
+   "code": "MyDivision",
+   "targets": [
+    "SEARCH:cboDivision"
+   ],
+   "ref": "SSP0046_ShipmentRequest.cs:207 ← SSP0046_ShipmentRequest.cs:201",
+   "unresolved": "실행 중에만 정해지는 인자: @Param1, @Param2"
+  },
+  "dtTeam": {
+   "sp": "UP_FX_GetCommonDataList",
+   "code": "TeambyDivision",
+   "targets": [
+    "SEARCH:clbTeam"
+   ],
+   "ref": "SSP0046_ShipmentRequest.cs:212 ← SSP0046_ShipmentRequest.cs:210",
+   "unresolved": "실행 중에만 정해지는 인자: @Param1, @Param2, @Param3"
+  },
+  "dtCustomer": {
+   "sp": "UP_FX_GetCommonDataList",
+   "code": "EndCustomerByDivisionDept",
+   "targets": [
+    "SEARCH:clbCustomer"
+   ],
+   "ref": "SSP0046_ShipmentRequest.cs:216 ← SSP0046_ShipmentRequest.cs:215",
+   "unresolved": "실행 중에만 정해지는 인자: @Param1, @Param2, @Param3, @Param4"
+  },
+  "dtSalesSite": {
+   "sp": "UP_FX_GetCommonDataList",
+   "code": "SiteByEndCustomer",
+   "targets": [
+    "GRID:FromSite",
+    "SEARCH:clbSalesSite"
+   ],
+   "ref": "SSP0046_ShipmentRequest.cs:221 ← SSP0046_ShipmentRequest.cs:220",
+   "unresolved": "실행 중에만 정해지는 인자: @Param1, @Param2, @Param3, @Param4"
+  },
+  "dtPlantSite": {
+   "sp": "UP_FX_GetCommonDataList",
+   "code": "FromSiteByDivision",
+   "targets": [
+    "SEARCH:clbPlantSite"
+   ],
+   "ref": "SSP0046_ShipmentRequest.cs:224 ← SSP0046_ShipmentRequest.cs:223",
+   "unresolved": "실행 중에만 정해지는 인자: @Param1, @Param2, @Param3"
+  },
+  "dtBucketType": {
+   "sp": "SSP0046_GET_BUCKET_TYPE_CODE",
+   "code": "",
+   "targets": [
+    "SEARCH:cboBucketType"
+   ],
+   "ref": "SSP0046_ShipmentRequest.cs:227 ← SSP0046_ShipmentRequest.cs:226",
+   "unresolved": "SP 매개변수 정보 없음"
+  },
+  "dtFcstType": {
+   "sp": "UP_FX_GetCommonDataList",
+   "code": "FCST_TYPE",
+   "targets": [
+    "GRID:FcstType"
+   ],
+   "ref": "SSP0046_ShipmentRequest.cs:1020 ← SSP0046_ShipmentRequest.cs:1018",
+   "rows": [
+    {
+     "CODE": "AS",
+     "NAME": "A/S(Chargeable)"
+    },
+    {
+     "CODE": "ASF",
+     "NAME": "A/S(Free)"
+    },
+    {
+     "CODE": "ETC",
+     "NAME": "ETC"
+    },
+    {
+     "CODE": "MPS",
+     "NAME": "Mass"
+    },
+    {
+     "CODE": "Recall",
+     "NAME": "Recall"
+    },
+    {
+     "CODE": "RMA",
+     "NAME": "RMA"
+    },
+    {
+     "CODE": "SDC",
+     "NAME": "Sample(Dev/Chargeable)"
+    },
+    {
+     "CODE": "SDF",
+     "NAME": "Sample(Dev/Free)"
+    },
+    {
+     "CODE": "SMC",
+     "NAME": "Sample(Mass/Chargeable)"
+    },
+    {
+     "CODE": "SMF",
+     "NAME": "Sample(Mass/Free)"
+    },
+    {
+     "CODE": "SPF",
+     "NAME": "Spare Parts(FREE)"
+    },
+    {
+     "CODE": "TST",
+     "NAME": "Internal Test"
+    },
+    {
+     "CODE": "WS",
+     "NAME": "WS(Chargeable)"
+    },
+    {
+     "CODE": "WSF",
+     "NAME": "WS(Free)"
+    }
+   ]
+  },
+  "dtMeasure": {
+   "sp": "UP_FX_GetCommonDataList",
+   "code": "Measure",
+   "targets": [
+    "GRID:Measure"
+   ],
+   "ref": "SSP0046_ShipmentRequest.cs:1022 ← SSP0046_ShipmentRequest.cs:232",
+   "rows": [
+    {
+     "CODE": "Immidiate",
+     "NAME": "    └ Immidiate"
+    },
+    {
+     "CODE": "Planning_Forecast",
+     "NAME": "    └ Planning_Forecast"
+    },
+    {
+     "CODE": "Commercial_Agreement",
+     "NAME": "    └ Commercial_Agreement"
+    },
+    {
+     "CODE": "Firm_Temp",
+     "NAME": "    └ Firm_Temp"
+    },
+    {
+     "CODE": "Manumacturing_Material_Temp",
+     "NAME": "    └ Manumacturing_Material_Temp"
+    },
+    {
+     "CODE": "Material_Temp",
+     "NAME": "    └ Material_Temp"
+    },
+    {
+     "CODE": "Backorder",
+     "NAME": "    └ Backorder"
+    },
+    {
+     "CODE": "Cust.FCST_EXCEL[P+P]",
+     "NAME": " └ EXCEL"
+    },
+    {
+     "CODE": "Cust.FCST_RPA[P+P]",
+     "NAME": " └ RPA"
+    },
+    {
+     "CODE": "Immidiate[Org.]",
+     "NAME": "    └ Immidiate[Org.]"
+    },
+    {
+     "CODE": "Planning_Forecast[Org.]",
+     "NAME": "    └ Planning_Forecast[Org.]"
+    },
+    {
+     "CODE": "Commercial_Agreement[Org.]",
+     "NAME": "    └ Commercial_Agreement[Org.]"
+    },
+    {
+     "CODE": "Firm_Temp[Org.]",
+     "NAME": "    └ Firm_Temp[Org.]"
+    },
+    {
+     "CODE": "Manumacturing_Material_Temp[Org.]",
+     "NAME": "    └ Manumacturing_Material_Temp[Org.]"
+    },
+    {
+     "CODE": "Material_Temp[Org.]",
+     "NAME": "    └ Material_Temp[Org.]"
+    },
+    {
+     "CODE": "Backorder[Org.]",
+     "NAME": "    └ Backorder[Org.]"
+    },
+    {
+     "CODE": "Cust.FCST_EXCEL[Org.]",
+     "NAME": " └ EXCEL[Org.]"
+    },
+    {
+     "CODE": "Cust.FCST_RPA[Org.]",
+     "NAME": " └ RPA[Org.]"
+    },
+    {
+     "CODE": "Cust.FCST_EXCEL",
+     "NAME": " └ EXCEL"
+    },
+    {
+     "CODE": "Cust.FCST_RPA",
+     "NAME": " └ RPA"
+    },
+    {
+     "CODE": "Ship Plan",
+     "NAME": "Ship Plan"
+    },
+    {
+     "CODE": "CUST_FCST_EDI",
+     "NAME": " └ EDI"
+    }
+   ],
+   "unresolved": "실행 중에만 정해지는 인자: @Param1, @Param2"
+  },
+  "<meta Data.Type.FCST_TYPE>": {
+   "sp": "UP_FX_GetCommonDataList",
+   "code": "FCST_TYPE",
+   "targets": [
+    "GRID:FCST_TYPE"
+   ],
+   "ref": "SCM_MST_SHEET_COLUMNS SSP0046/Cell Biz/FCST_TYPE ← SCM_MST_SHEET_COLUMNS SSP0046/Pack Biz/FCST_TYPE",
+   "rows": [
+    {
+     "CODE": "AS",
+     "NAME": "A/S(Chargeable)"
+    },
+    {
+     "CODE": "ASF",
+     "NAME": "A/S(Free)"
+    },
+    {
+     "CODE": "ETC",
+     "NAME": "ETC"
+    },
+    {
+     "CODE": "MPS",
+     "NAME": "Mass"
+    },
+    {
+     "CODE": "Recall",
+     "NAME": "Recall"
+    },
+    {
+     "CODE": "RMA",
+     "NAME": "RMA"
+    },
+    {
+     "CODE": "SDC",
+     "NAME": "Sample(Dev/Chargeable)"
+    },
+    {
+     "CODE": "SDF",
+     "NAME": "Sample(Dev/Free)"
+    },
+    {
+     "CODE": "SMC",
+     "NAME": "Sample(Mass/Chargeable)"
+    },
+    {
+     "CODE": "SMF",
+     "NAME": "Sample(Mass/Free)"
+    },
+    {
+     "CODE": "SPF",
+     "NAME": "Spare Parts(FREE)"
+    },
+    {
+     "CODE": "TST",
+     "NAME": "Internal Test"
+    },
+    {
+     "CODE": "WS",
+     "NAME": "WS(Chargeable)"
+    },
+    {
+     "CODE": "WSF",
+     "NAME": "WS(Free)"
+    }
+   ]
+  },
+  "<meta Data.Type.Incoterms>": {
+   "sp": "UP_FX_GetCommonDataList",
+   "code": "Incoterms",
+   "targets": [
+    "GRID:INCOTERMS"
+   ],
+   "ref": "SCM_MST_SHEET_COLUMNS SSP0046/Cell Biz/INCOTERMS ← SCM_MST_SHEET_COLUMNS SSP0046/Pack Biz/INCOTERMS",
+   "rows": [
+    {
+     "CODE": "A01",
+     "NAME": "A01"
+    },
+    {
+     "CODE": "Z01",
+     "NAME": "Z01"
+    },
+    {
+     "CODE": "Z04",
+     "NAME": "Z04"
+    },
+    {
+     "CODE": "EXW",
+     "NAME": "EXW"
+    },
+    {
+     "CODE": "FCA",
+     "NAME": "FCA"
+    },
+    {
+     "CODE": "FAS",
+     "NAME": "FAS"
+    },
+    {
+     "CODE": "FOB",
+     "NAME": "FOB"
+    },
+    {
+     "CODE": "CFR",
+     "NAME": "CFR"
+    },
+    {
+     "CODE": "CIF",
+     "NAME": "CIF"
+    },
+    {
+     "CODE": "CIP",
+     "NAME": "CIP"
+    },
+    {
+     "CODE": "CPT",
+     "NAME": "CPT"
+    },
+    {
+     "CODE": "Z02",
+     "NAME": "Z02"
+    },
+    {
+     "CODE": "DAT",
+     "NAME": "DAT"
+    },
+    {
+     "CODE": "DAP",
+     "NAME": "DAP"
+    },
+    {
+     "CODE": "DDP",
+     "NAME": "DDP"
+    },
+    {
+     "CODE": "DDU",
+     "NAME": "DDU"
+    }
+   ]
+  },
+  "<meta Data.Type.Measure>": {
+   "sp": "UP_FX_GetCommonDataList",
+   "code": "Measure",
+   "targets": [
+    "GRID:MEASURE"
+   ],
+   "ref": "SCM_MST_SHEET_COLUMNS SSP0046/Cell Biz/MEASURE ← SCM_MST_SHEET_COLUMNS SSP0046/Pack Biz/MEASURE",
+   "rows": [
+    {
+     "CODE": "Immidiate",
+     "NAME": "    └ Immidiate"
+    },
+    {
+     "CODE": "Planning_Forecast",
+     "NAME": "    └ Planning_Forecast"
+    },
+    {
+     "CODE": "Commercial_Agreement",
+     "NAME": "    └ Commercial_Agreement"
+    },
+    {
+     "CODE": "Firm_Temp",
+     "NAME": "    └ Firm_Temp"
+    },
+    {
+     "CODE": "Manumacturing_Material_Temp",
+     "NAME": "    └ Manumacturing_Material_Temp"
+    },
+    {
+     "CODE": "Material_Temp",
+     "NAME": "    └ Material_Temp"
+    },
+    {
+     "CODE": "Backorder",
+     "NAME": "    └ Backorder"
+    },
+    {
+     "CODE": "Cust.FCST_EXCEL[P+P]",
+     "NAME": " └ EXCEL"
+    },
+    {
+     "CODE": "Cust.FCST_RPA[P+P]",
+     "NAME": " └ RPA"
+    },
+    {
+     "CODE": "Immidiate[Org.]",
+     "NAME": "    └ Immidiate[Org.]"
+    },
+    {
+     "CODE": "Planning_Forecast[Org.]",
+     "NAME": "    └ Planning_Forecast[Org.]"
+    },
+    {
+     "CODE": "Commercial_Agreement[Org.]",
+     "NAME": "    └ Commercial_Agreement[Org.]"
+    },
+    {
+     "CODE": "Firm_Temp[Org.]",
+     "NAME": "    └ Firm_Temp[Org.]"
+    },
+    {
+     "CODE": "Manumacturing_Material_Temp[Org.]",
+     "NAME": "    └ Manumacturing_Material_Temp[Org.]"
+    },
+    {
+     "CODE": "Material_Temp[Org.]",
+     "NAME": "    └ Material_Temp[Org.]"
+    },
+    {
+     "CODE": "Backorder[Org.]",
+     "NAME": "    └ Backorder[Org.]"
+    },
+    {
+     "CODE": "Cust.FCST_EXCEL[Org.]",
+     "NAME": " └ EXCEL[Org.]"
+    },
+    {
+     "CODE": "Cust.FCST_RPA[Org.]",
+     "NAME": " └ RPA[Org.]"
+    },
+    {
+     "CODE": "Cust.FCST_EXCEL",
+     "NAME": " └ EXCEL"
+    },
+    {
+     "CODE": "Cust.FCST_RPA",
+     "NAME": " └ RPA"
+    },
+    {
+     "CODE": "Ship Plan",
+     "NAME": "Ship Plan"
+    },
+    {
+     "CODE": "CUST_FCST_EDI",
+     "NAME": " └ EDI"
+    }
+   ]
+  }
+ }
+}

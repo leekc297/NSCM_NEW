@@ -1,6 +1,6 @@
 // saveerr 변이 입증(2026-11-25 T550~T554) — 결함 상태(자리표시자 제거 비교 · 경계값 위반 입력 · RAW 지역 변수 · 오류코드 넓힘)를 잡는지 · 실패 1건이라도 있으면 exit 1
 const fs = require('fs'), path = require('path');
-const ts = require(path.join(__dirname, '..', '..', '..', 'nscm-fe', 'node_modules', 'typescript'));
+const ts = require(path.join((() => { try { const c = require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')), r = c.projectRoot(), fe = ((((c.loadProject(r) || {}).data || {}).paths) || {}).fe || 'nscm-fe'; return path.isAbsolute(fe) ? fe : path.join(r, fe); } catch { return path.join(__dirname, '..', '..', '..', 'nscm-fe'); } })(), 'node_modules', 'typescript')); // VMO 20261203021531_SELF: FE 폴더 = vibe-ctx.js projectRoot + project.json paths.fe(NSCM = 종전 nscm-fe 폴더), 모듈 읽기 실패면 종전 경로
 const load = (f) => { const src = fs.readFileSync(path.join(__dirname, f), 'utf8'); const m = { exports: {} }; const req = (q) => (q === './condeval' ? load('condeval.ts') : require(q)); new Function('module', 'exports', 'require', '__dirname', ts.transpileModule(src, { compilerOptions: { module: 'commonjs', target: 'es2020' } }).outputText)(m, m.exports, req, __dirname); return m.exports; };
 const S = load('saveerr.ts'); const S_ce = load('condeval.ts');
 const cases = []; const eq = (n, got, want) => cases.push([n, JSON.stringify(got), JSON.stringify(want)]);

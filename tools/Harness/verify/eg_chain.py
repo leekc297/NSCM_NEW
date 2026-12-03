@@ -7,7 +7,12 @@
 """
 import argparse, json, os, re, shutil, subprocess, sys
 
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..')); E2E = os.path.join(ROOT, 'tools', 'E2E')
+HERE = os.path.dirname(os.path.abspath(__file__))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root, harness_file as _vc_hfile; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
+_ROOT0 = ROOT  # 자기 시험이 ROOT 를 임시 폴더로 바꿨는지 가리는 값(_harness_path)
+E2E = os.path.join(ROOT, 'tools', 'E2E')
 AUTH_TIMEOUT_S = 3600  # 2026-11-30: DMF0042 11-26 권한 검사기 9개 시험이 시간 제한 2400초 중 2300초대에 끝남(결과 파일 22:25:40) → 여유를 둠. 넘으면 남은 시험은 기록 없음 = 다시 돌림
 TIMEOUT_S = 2400  # 측정 실측: DMF0005 eg_auth 17.4분(10-31 r5) · 넘으면 그 검사기만 끊고 ERROR 없이 행 없음으로 남긴다
 
@@ -123,9 +128,14 @@ WALK = '계정 순회'
 BAD = ('FAIL', 'ERROR')
 
 
+def _harness_path():
+    """harness.json 경로 = vibe_ctx harness_file(). 자기 시험이 ROOT 를 임시 폴더로 바꾸면 그 폴더 기준(개선안 20261202234723_SELF_2)"""
+    return _vc_hfile() if ROOT == _ROOT0 else os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
+
+
 def cfg_pop_par():
     try:
-        return max(1, int(json.load(open(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8-sig')).get('egPopPar', 3)))
+        return max(1, int(json.load(open(_harness_path(), encoding='utf-8-sig')).get('egPopPar', 3)))
     except (OSError, ValueError, TypeError):
         return 3
 
@@ -495,10 +505,54 @@ def main():
                       env=dict(aenv, **guard))
         combo()
 
+    # 2026-12-02 사용자 '검사엔진 수행분도 소스나 검사엔진에 변경사항이 없고 패쓰인 경우에는 재검사 없이'(e2e_reuse.eg_decide).
+    #   인자 없는 실행(run_verify 전체 실행)만. 팝업 = 호출 번호 단위(--calls 와 같은 경로), 권한 = 검사기 전체(--auth-only 와 같은 경로). 끄기 = VERIFY_EG_REUSE=0
+    import time as _tr
+    eg_t0 = _tr.time(); egd = None; ran = {'calls': set(), 'auth': False}
+    if not (sel or a.auth or a.auth_only):
+        try:
+            import e2e_reuse as ER, e2e_shard as _sh
+            cur = ER.eg_items(mid)
+            calls_now = {str(call_of(t)) for _f, _full, t in _sh.list_tests(E2E, penv, ['eg_popup'], []) if call_of(t) is not None}
+            egd = ER.eg_decide(mid, cur, calls_now)
+            if egd['all_why']:
+                print(f"[재사용] 검사엔진 전부 실행: {egd['all_why']}", flush=True)
+                ran.update(calls=set(calls_now), auth=True)
+            else:
+                rd_, kp_ = sorted(egd['pop_redo'], key=int), sorted(egd['pop_keep'], key=int)
+                print(f"[재사용] 검사엔진 팝업 호출 {len(calls_now)}개 중 재사용 {len(kp_)}개({','.join(kp_)}) · 재측정 {len(rd_)}개({','.join(rd_)})"
+                      + (' · ' + ', '.join(f'{k} {v}' for k, v in egd['why'].items()) if egd['why'] else '')
+                      + f" · 권한 검사기 {'재측정(' + egd['auth_why'] + ')' if egd['auth_redo'] else '재사용(지난 결과 전부 PASS·NA)'}", flush=True)
+                ran.update(calls=set(rd_), auth=egd['auth_redo'])
+                if not rd_ and not egd['auth_redo']:
+                    ER.eg_save_base(mid, egd, eg_t0, set(), False)
+                    print(f'[eg_chain] {mid} 검사엔진 재측정 대상 없음, 실행 없음', flush=True); return 0
+                if not rd_:
+                    a.auth_only = True
+                else:
+                    if len(rd_) < len(calls_now):
+                        sel = [str(c) for c in rd_]; penv['EG_CALLS'] = ','.join(sel)
+                        if egd['auth_redo']:
+                            a.auth = True   # 고른 호출 + 권한 검사기(전체 흐름)
+                    if not egd['auth_redo']:
+                        if not sel:
+                            sel = [str(c) for c in rd_]; penv['EG_CALLS'] = ','.join(sel)   # 팝업 전체, 권한 재사용 = 팝업만 흐름
+        except Exception as ex:
+            print(f'[WARN] 검사엔진 재사용 판단 실패({type(ex).__name__}: {str(ex)[:160]}) → 전부 실행', flush=True); egd = None
+
+    def eg_save():
+        if egd is None:
+            return
+        try:
+            import e2e_reuse as ER
+            ER.eg_save_base(mid, egd, eg_t0, ran['calls'], ran['auth'])
+        except Exception as ex:
+            print(f'[WARN] 검사엔진 재사용 기준 저장 실패({type(ex).__name__}: {str(ex)[:120]})', flush=True)
+
     # 2026-11-20 D1(사용자 지시 '간섭이 없는 범위에서 동시 수행'): 팝업 검사기와 권한 검사기는 결과 폴더·입력 사실이 따로다. 지난 차례 실행에서 두 스펙의 시험이 모두
     #   서버 상태를 바꾸지 않았으면(e2e_test_kind.jsonl) 동시에 돈다. 기록이 없거나 쓰기 시험이 있으면 종전처럼 차례로(이번 실행이 기록을 남김). 끄기 = --serial · harness.json e2eReadPar 1
     try:
-        par_cfg = int(json.load(open(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8-sig')).get('e2eReadPar') or 3)
+        par_cfg = int(json.load(open(_harness_path(), encoding='utf-8-sig')).get('e2eReadPar') or 3)
     except (OSError, ValueError, TypeError):
         par_cfg = 3
     par_on = par_cfg > 1 and not a.serial
@@ -506,10 +560,12 @@ def main():
     if a.auth_only:
         import time as _t; t0 = _t.time(); auth()
         print(f"[eg_chain] {mid} 권한 검사기만 · rc={rc.get('a')} · {round((_t.time() - t0) / 60, 1)}분", flush=True)
+        eg_save()
         return 0
     if sel and not a.auth:
         import time as _t; t0 = _t.time(); popup()
         print(f"[eg_chain] {mid} 팝업 호출 {','.join(sel)} 만 · rc={rc.get('p')} · {round((_t.time() - t0) / 60, 1)}분", flush=True)
+        eg_save()
         return 0
     import time as _t; t0 = _t.time()
     pred = []
@@ -551,6 +607,7 @@ def main():
     if not os.path.exists(os.path.join(pd, 'popup_results.json')):
         print(f'[eg_chain] {mid} 팝업 검사 결과(popup_results.json) 없음 — 팝업 테스트가 만들어지지 않았거나(팝업 호출 0) 실행 전에 끝남 · 팝업 행은 미측정으로 남는다', flush=True)
     print(f"[eg_chain] {mid} 팝업 rc={rc.get('p')} · 권한 rc={rc.get('a')} · {'동시' if ok else '차례'} {round((_t.time() - t0) / 60, 1)}분", flush=True)
+    eg_save()
     return 0
 
 

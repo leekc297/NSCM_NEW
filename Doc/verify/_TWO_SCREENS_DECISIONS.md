@@ -224,3 +224,57 @@ action_summary.csv 쉼표 미인용으로 칸 밀림 7행(11-17 오전 v27 설�
 | 등록되지 않은 사용자 알림을 8칸 모두 없는 값으로 확인 | 저장 요청은 막고 확인 조회만 보냄 | SSP0014_ShipmentModelPIC.cs:441~493 | lookupguard.ts, _trace.spec.ts 백업 bak_20261201_ssp14u |
 | 저장 버튼에서만 부르는 조회는 조회조건 근거에서 뺌 | 전 화면 적용(9화면 17개) | actions_entries.csv, endpoints.csv | judge.py 백업 bak_20261201_ssp14u |
 | 부르는 곳 없는 메서드의 셀 형식은 사실에서 뺌 | 전 화면 적용(18화면 53행) | SSP0014_ShipmentModelPIC.cs:365 주석 | facts_cellrules.py 백업 bak_20261201_ssp14u |
+
+## 2026-12-02 16:3x VM 멀티 프로젝트 P1 맥락 해석기 권장안 진행(BATCH JOB B20261202_110738)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 | 사용자 확인 |
+|---|---|---|---|---|
+| 해석기 파일 위치 | JS = tools/VibeManager/vibe-ctx.js(설치 폴더에 같이 복사), Python = tools/Harness/vibe_ctx.py | 플랜에 위치 없음(P0_REPORT.md:73~74). 다른 위치면 extension.js 가 저장소 경로를 따로 찾아야 함. 설치 폴더 사본 sha256 저장소와 같음(Doc/vm_multi_project/p1/changed_outside.md) | 두 파일 삭제, extension.js 70~81행 P1 9줄을 extension.js.bak_20261202_self1416 의 pathsCompute 로 되돌림 | 미확인 |
+| VM 판 번호 3.0.0 올리는 시점 | P1 은 2.0.1 유지, P2(프로젝트 선택) 반영 때 3.0.0 | 판을 올리면 설치 폴더 이름이 marisoft.vibe-manager-2.0.1 → 3.0.0 으로 바뀌어 게이트 3 extDir 차이 1건. package.json 2.0.1 그대로(16:3x) | P1 에서 올리려면 package.json version 3.0.0, 게이트 3 판정에서 extDir 제외 | 미확인 |
+| 게이트 3 claude 값 비교 기준 | 같은 시각 종전 계산 대비 차이 0 을 판정 기준으로 함. baseline.json 대비 claude 차이는 설치 판을 적고 판정에서 뺌 | baseline.json claude 값 = Claude Code 확장 2.1.333 경로라 CLI 자동 업데이트로 바뀜. 14:39 실측 종전 계산 대비 33키 차이 0, baseline.json 대비 33키 차이 0(paths_diff.json) | p1_paths_diff.js 판정을 baseline.json 대비 33키 전부로 바꿈 | 미확인 |
+| 게이트 1 기준 파일 수 | 반영 직전 test 폴더 전 파일 통과, FAIL 0. 분모는 그때 실측 파일 수 | 플랜 138/138(11-30), 12-02 12:50 실측 154/154(P0_REPORT.md:57). 15:29 실측 156/156 실행 + 설계상 제외 2, PASS 3615, FAIL 0(gate1_run_all.txt). 138 고정이면 새 시험 파일이 판정에서 빠짐 | 판정 분모를 138 로 고정하고 gate1_run_all.txt 재판정 | 미확인 |
+| 게이트 5 원장 재생성 방식 | SCP0005, DMF0042, SSP0014 에 실행 중 CheckList 가 없을 때 원장 사본을 떠 두고 재생성, 끝나면 사본으로 복원 | ledger.py 출력 폴더가 Doc/verify/<ID> 고정(978줄). 16:10 재생성 행 차이 0, 복원 뒤 P0 sha256 같음(gate5_ledger.json). 출력 폴더 인자 추가는 P1 범위 밖 도구 수정 | Doc/vm_multi_project/p1/gate5_backup/<ID>/verify_ledger.csv 를 Doc/verify/<ID>/ 로 복사 | 미확인 |
+| 창 다시 로드 뒤 실제 VM paths() 확인 | 사용자 확인 대기로 REPORT.md 에 적음. VM 메뉴 열기, Workbench 단계 실행 1회 | 게이트 3 은 VS Code 밖 계산(p1_paths_diff.js). 설치 폴더 extension.js 사본 15:21:12 에 vibe-ctx 호출 있음. 그 뒤 창 다시 로드 기록 15:33:12, 15:51:34(개선안 20261202133650_SELF 이력). 실행 중 VM 화면 확인은 미확인 | 해당 없음(확인 절차만) | 미확인. 확인 시각 지정 필요 |
+| P2 프로젝트 선택 범위(B20261202_110738x) | 창마다 선택. 창 안 값 = 환경변수 VIBE_PROJECT 와 workspaceState, 목록 파일 lastSelected 는 새 창을 열 때 기본값으로만 씀 | 해석 순서가 VIBE_PROJECT → VM 이 고른 프로젝트(VM_MULTI_PROJECT_PLAN_20261202.md:133). 목록 파일 값 하나로 정하면 한 창에서 바꾼 선택이 열린 다른 창 VM, VMO, VMW 경로까지 바꿈 | 선택 저장을 목록 파일 lastSelected 하나로 바꾸고 workspaceState 읽기 삭제 | 미확인 |
+| P2 NSCM 상태 키 이름 | 종전 이름 유지. NSCM 상태에는 프로젝트 이름을 붙이지 않음 | 키 이름을 바꾸면 기존 창 상태, 작업 이력, BATCH JOB 기록을 옮겨야 하고 왕복 시험(바꿨다 돌아와도 NSCM 상태 그대로)의 비교 기준이 종전 키임 | 새 이름 키로 옮기는 변환 1회 실행, 종전 키 읽기 삭제 | 미확인 |
+| P2 패널 제목 | VM#n, VMO, VMW 유지. 고른 프로젝트 이름은 패널 머리 줄에 표시 | 창 이름 VM, VMW, VMO 는 11-20 확정 이름이고 사용자 지시, 매뉴얼, 보고 문장이 이 이름으로 씀 | 패널 제목에 프로젝트 이름을 붙이고 머리 줄 표시 삭제 | 미확인 |
+| P2 VM 판 번호 | 2.0.1 유지. 3.0.0 은 P6 프로젝트 만들기 마법사 반영 때 올림. 결정 목록 D7 회신 시점 미정 | 판을 올리면 설치 폴더 이름이 marisoft.vibe-manager-2.0.1 → 3.0.0 으로 바뀌어 게이트 3 extDir 차이 1건(이 파일 233줄). D7(VM_MULTI_PROJECT_PLAN_20261202.md:595) 사용자 회신 없음 | P2 에서 올리려면 package.json version 3.0.0, 게이트 3 판정에서 extDir 제외 | 미확인 |
+| P2 설치 폴더 반영 | P1 과 같은 방식. 저장소 tools/VibeManager 에서 바뀐 파일만 설치 폴더에 복사하고 sha256 비교 | P1 에서 vibe-ctx.js 설치 폴더 사본 sha256 저장소와 같음(Doc/vm_multi_project/p1/changed_outside.md). 판 번호를 유지하므로 설치 폴더 이름 그대로 | 설치 폴더 사본을 반영 전 .bak 사본으로 덮어씀 | 미확인 |
+
+## 2026-12-02 22:3x VM 멀티 프로젝트 P3 분류 확정 권장안 진행(BATCH JOB B20261202_110738xx)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 | 사용자 확인 |
+|---|---|---|---|---|
+| P3 질문 목록 488행 분류 확인 | 회신 전 행은 원문 그대로 둠. 회신으로 확인한 BASE-TPL 행만 자리표시 기준 파일을 확정판으로 옮김 | Doc/vm_multi_project/p3/questions.csv 488행, 회신 열 비어 있음. 행마다 질문은 QUESTIONS.md | 확정판으로 옮긴 기준 파일 삭제, 원문 계층으로 다시 등록 | 미확인. 행마다 회신 필요 |
+| P3 TO-BE 룰 원장 확인 열이 빈 BASE 33행 | 확정 BASE 로 봄 | confirmed_base.csv 478행에 들어 있음. 다른 안을 고르면 33행이 질문 목록으로 옮겨 가 questions.csv 521행이 됨 | confirmed_base.csv 에서 33행 삭제, questions.csv 에 33행 추가 | 미확인 |
+| P3 코드 파일 자리표시 시점 | 코드 BASE-TPL 은 P3 에서 자리표시하지 않고 P4, P5 로 넘김 | tpl_code_deferred.csv 121행(요청 목록 10줄 기준 119개 파일). P3 에서 자리표시하면 도구 코드 기준 파일이 생기고 게이트 1~5 가 바뀐 코드로 돎 | tpl_code_deferred.csv 상태 열을 넘김 취소로 바꾸고 P3 에서 자리표시 초안 생성 | 미확인 |
+| P3 AS-IS 의존 Y 코드 요구 원장 판 시점 | 코드 82개 파일은 P11 에서 다룸 | spec_code_deferred.csv 82행. 문서 초안은 spec_draft_index.csv 105행으로 P3 에서 만듦 | spec_code_deferred.csv 행을 spec_draft 대상으로 옮기고 코드 초안 생성 | 미확인 |
+| P3 분류표와 기준 파일 위치 | P3 는 결과 폴더 Doc/vm_multi_project/p3/ 에 둠. CORE 폴더는 P5 또는 P9 에서 만듦 | 플랜 436줄 위치는 CORE/inherit/asset_class.csv. 요청 범위는 결과 폴더 | 결과 폴더 파일을 CORE/inherit/ 로 옮기고 manifest.json 경로 갱신 | 미확인 |
+| P3 NSCM 값 파일 위치 | Doc/vm_multi_project/p3/nscm_values.json 에 둠. vibe/project.json 은 고치지 않음 | project.json 에 values 항목을 넣으면 게이트 3 비교 대상이 바뀜 | nscm_values.json 내용을 vibe/project.json values 항목으로 옮기고 게이트 3 기준 다시 잼 | 미확인 |
+| P3 실행 hook BASE-TPL 초안 | 결과 폴더 초안 tpl_draft/.claude/hooks/check-work-mode.ps1 만 둠. 실제 hook 은 그대로 | .claude/hooks 실행 hook 변경은 사용자 승인 대상. 바꿀지와 시점 회신 없음 | 초안 파일 삭제 | 미확인. 자리표시 판 적용 여부와 시점 회신 필요 |
+| P3 VM 설치 폴더 반영 | tools/VibeManager/vibe-merge.js 를 설치 폴더에 복사하지 않음. P6 상속 미리보기 때 복사 | P3 에서 VM 이 vibe-merge.js 를 부르지 않음 | 설치 폴더에 vibe-merge.js 복사하고 sha256 비교 | 미확인 |
+| P3 게이트 7 CheckList 전후 대조 | GATE_PASS 판정에서 뺌. NSCM 화면 1개 CheckList 실행과 판정 건수 대조는 사용자 실행 | CheckList 실행은 사용자 승인 대상(11-19 지시) | GATE_PASS 판정에 게이트 7 결과를 넣고 REPORT.md 재판정 | 미확인. 실행 화면과 시각 지정 필요 |
+
+## 2026-12-03 01:0x VM 멀티 프로젝트 P4 ROOT 사용처 미정 분류 권장안(개선안 20261202234718_SELF_2)
+
+Doc/vm_multi_project/p4/root_usage.csv 238파일 1,578행 중 미정 571행. recommend 열의 D1~D6 이 아래 항목과 같음.
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 | 사용자 확인 |
+|---|---|---|---|---|
+| D1 ROOT 정의 줄 179행(178파일) | ROOT 하나를 PROJECT_ROOT, CORE_ROOT 두 값으로 나눔. 사용 줄이 project 만인 44파일은 PROJECT_ROOT, core 만인 7파일은 CORE_ROOT 하나만 둠 | 179행은 사용 줄에 project 와 core 또는 미정이 섞임. 예: tools/Docs/make_docs.py 19줄 tools/Harness/verify, 37~39줄 Doc | root_usage.csv 정의 줄 recommend 를 지우고 ROOT 하나 유지 | 미확인 |
+| D2 경로 함수 41행 | 함수는 PROJECT_ROOT 기준으로 두고, 'tools' 로 시작하는 호출만 CORE_ROOT 로 바꿈 | P = lambda *a: os.path.join(ROOT, *a) 형태. 예: tools/Harness/verify/ledger.py 28줄 P() 38건 중 core 3, project 34, 미정 1 | 함수 하나가 ROOT 하나를 쓰도록 되돌림 | 미확인 |
+| D3 relpath 206행 | project | os.path.relpath(파일, ROOT) 로 보고서, 원장에 적는 상대 경로. 대상 파일이 Doc, GSCM, nscm-fe 아래임. 예: tools/Docs/ui_design.py 48줄 | 해당 행 class 를 core 로 바꿈 | 미확인 |
+| D4 subprocess cwd=ROOT 41행 | project | 하위 도구를 절대 경로로 부르고 상대 경로 Doc, .vibe 를 cwd 기준으로 읽음. git 명령 cwd 는 프로젝트 저장소. 예: tools/Harness/verify/checklist_run.py 58줄 | 해당 행 class 를 core 로 바꿈 | 미확인 |
+| D5 저장소 루트 항목 12행 | project | _artifacts 6행, .claude 3행, _analysis 2행, .env.asis 1행. 프로젝트 저장소 루트에 있는 폴더, 파일임 | .claude 행만 core 로 바꿈(실행 hook 을 CORE 로 옮길 때) | 미확인. .claude 위치는 P3 실행 hook 결정과 같이 회신 필요 |
+| D6 경로 문자열 없음 92행 | project | ROOT 를 다른 변수 경로와 조합하거나(65행 예: make_docs.py 234줄 self.page_dir) 다른 변수 기본값(22행 예: root = root or ROOT), 함수 인자(5행)로 넘김. 넘긴 값의 실제 경로는 실행 때 정해져 정적 분류 불가 | 해당 행 class 를 core 로 바꿈 | 미확인. P4 수정 때 행마다 호출처 확인 필요 |
+
+## 2026-12-03 01:0x VM 멀티 프로젝트 P4 진행 방식 권장안(BATCH JOB B20261202_110738xxx · 개선안 20261202234722_SELF)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 | 사용자 확인 |
+|---|---|---|---|---|
+| E1 tools/Harness/_verify_next 사본 처리 | P4 수정 대상에서 뺌. 폴더는 옮기지 않고 그대로 둠 | 12-03 01:0x 실측 파일 385개(__pycache__ 11개 제외 374개 = 최상위 189, _orig 174, _patch 11). tools/Harness/verify/toolhealth_scan.py 59·68·124줄이 이미 _verify_next 를 검사 대상에서 뺌 | 묶음 원장에 _verify_next 파일을 추가하고 다른 도구와 같은 방식으로 ROOT, harness.json 수정 | 미확인. 보관 폴더로 옮길지 결정 필요(옮기면 파일 이동 승인 필요) |
+| E2 묶음 게이트와 A-16(구현 다 끝낸 뒤 시험) 순서 | 요청이 정한 묶음 순서(검증 도구 → E2E → AsisLive → DbConn → Docs → 그 밖)대로 한 묶음의 구현 항목을 다 끝낸 뒤 그 묶음 게이트 1~5 를 돌리고 다음 묶음으로 넘어감. 묶음 안에서는 구현 중 구문 검사와 자기 시험만 함 | A-16 은 계획한 구현이 남으면 측정, 통합 시험을 막음. 요청은 묶음마다 게이트 1~5 를 요구함. 묶음 하나를 계획 단위로 보면 두 지시가 겹치지 않음 | 모든 묶음 반영을 끝낸 뒤 게이트 1~5 를 1회만 돌림(묶음 원장 백업본으로 묶음별 되돌리기) | 미확인 |
+| E3 도구 머리 import 방식 | 도구 머리에 vibe_ctx 머리 3줄(경로 추가, import, ROOT 계산)을 넣고 파일마다 있던 종전 ROOT 계산 줄은 지움 | 같은 묶음 3번 안이 tools/Harness/vibe_ctx.py 에 project_root, tools_root, harness_file, load_harness, screen_id_rule 을 만듦. 종전 계산을 남기면 ROOT 가 두 곳에서 정해짐 | 묶음 원장 백업본으로 머리 줄을 종전 계산으로 되돌림 | 미확인 |
+| E4 VM 시험 파일(tools/VibeManager/test) 처리 | 시험 파일 102개 중 실제 저장소 tools/Harness/harness.json 을 읽는 시험만 고침. 임시 폴더에 만든 harness.json 을 읽는 시험은 그대로 둠 | 임시 폴더 시험은 프로젝트 위치와 관계없이 돎. 실제 저장소 파일을 읽는 시험만 다른 프로젝트에서 NSCM 값을 읽음 | 고친 시험 파일을 묶음 원장 백업본으로 되돌림 | 미확인 |
+| E4-1 저장소 harness.json 을 읽는 VM 시험 t_vibe_ctx.js(2026-12-03 개선안 20261202234730_SELF_2) | 고치지 않고 분류표 Doc/vm_multi_project/p4/vm_tests_class.csv 에 '유지(해석기 대조 기준값)'로 적음 | 12-03 03:1x 분류 결과 harness.json 을 적은 시험 101파일 중 fixture 100, 저장소 읽기 1(t_vibe_ctx.js 46, 177줄). 두 줄은 해석기 결과와 비교하는 종전 계산, 종전 경로 기대값이라 해석기를 거치면 같은 값끼리 비교함 | t_vibe_ctx.js 177줄 hf 를 vc.harnessFile() 로, 46줄 docPaths 를 vc.harnessFileOf(root) 로 바꿈 | 미확인 |
+| E5 묶음6 그 밖 폴더에서 고치지 않은 파일(2026-12-03 개선안 20261202234731_SELF_2) | 자기 도구 폴더 안 경로만 쓰는 줄은 그대로 둠: AsisFacts/verify/crosscheck.py 107줄(asisfacts.json), TobeFacts/verify/crosscheck.py 8줄(tobefacts.json), VibeManager/build_vsix.py(자기 폴더 package.json, media), Analysis/ssp_batch_vt/cases/DNM.py 205줄(facts/jobs.csv), Analysis/asis_batch_facts.py 7줄(형제 DbConn), recon.js 12줄(rules 기본값), 자기 폴더 sys.path 줄 14파일 | 저장소 ROOT 를 거치지 않고 파일 위치 기준으로 같은 도구 폴더를 가리킴. 개선안이 형제 import 는 그대로 두라고 정함 | crosscheck 2파일 --config 기본값을 os.path.join(vibe_ctx.tools_root(), 'AsisFacts', 'asisfacts.json') 식으로 바꿈 | 미확인 |

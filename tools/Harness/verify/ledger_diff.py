@@ -12,7 +12,10 @@
 """
 import argparse, collections, csv, datetime, json, os, shutil, sys, tempfile
 
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+HERE = os.path.dirname(os.path.abspath(__file__))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 csv.field_size_limit(10 ** 8)
 KEEP = ('verify_ledger.csv', '_test_timing.jsonl', 'llm_usage.csv', 'llm_review.csv', 'run_verify.result.json', 'unverified_triage.json')
 

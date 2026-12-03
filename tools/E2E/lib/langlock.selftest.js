@@ -1,7 +1,7 @@
 // langlock 끊긴 언어 전환 기록(T251 2026-11-12) 변이 입증 — 실패 1건이라도 있으면 exit 1
 //   실제 Doc/e2e 를 건드리지 않도록 임시 폴더를 저장소 뿌리로 삼아 모듈을 올린다.
 const fs = require('fs'), path = require('path'), os = require('os');
-const ts = require(path.join(__dirname, '..', '..', '..', 'nscm-fe', 'node_modules', 'typescript'));
+const ts = require(path.join((() => { try { const c = require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')), r = c.projectRoot(), fe = ((((c.loadProject(r) || {}).data || {}).paths) || {}).fe || 'nscm-fe'; return path.isAbsolute(fe) ? fe : path.join(r, fe); } catch { return path.join(__dirname, '..', '..', '..', 'nscm-fe'); } })(), 'node_modules', 'typescript')); // VMO 20261202234727_SELF: FE 폴더 = vibe-ctx.js projectRoot + project.json paths.fe(NSCM = 종전 nscm-fe 폴더), 모듈 읽기 실패면 종전 경로
 const src = fs.readFileSync(path.join(__dirname, 'langlock.ts'), 'utf8');
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'langlock_st_'));
 const fakeDir = path.join(root, 'tools', 'E2E', 'lib'); fs.mkdirSync(fakeDir, { recursive: true }); fs.mkdirSync(path.join(root, 'Doc', 'e2e'), { recursive: true });

@@ -1,0 +1,27 @@
+{
+  "id": "20261202123026_SELF",
+  "at": "2026-12-02T12:30:26+09:00",
+  "ms": 1796182226219,
+  "source": "self",
+  "status": "pending",
+  "sig": "powerbuilder 파서 흡수 때 한글 이름 정규식 수정 sql.js pbscript.js",
+  "title": "PowerBuilder 파서 흡수 때 한글 이름 정규식 수정(sql.js, pbscript.js)",
+  "evidence": "sql.js 69행 [\\w.\\[\\]\"]+, node /\\w/.test('제') = false. 원본 한글 SP 호출 24곳 20종 → JSON 3종(SP_PR_CREATE_PLAN_, SP_PR_CREATE_PROC_PLAN_NEW_, SP_PU_)",
+  "targets": [
+    "P7 powerbuilder 팩 파서(신규)"
+  ],
+  "before_after": "\\w → [\\p{L}\\p{N}_] + u 플래그. 한글 SP 이름 20종 그대로 출력",
+  "verify": "원본 한글 SP 20종과 팩 파서 endpoints 이름 대조 차이 0",
+  "rollback": "팩 파서 정규식 원복",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202115704_SELF",
+  "kind": "fix",
+  "waitNote": ""
+}

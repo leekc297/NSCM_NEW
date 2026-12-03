@@ -1,0 +1,12 @@
+{
+ "menu_id": "SSP0046",
+ "at": "2026-12-02 14:14:54",
+ "state": "latest",
+ "path": "features/demand/src/pages/shipment-request-ssp0046",
+ "tip": "95ebbf6d955925ab5c43afb828191f8401a6b7dd",
+ "files": 22,
+ "deps": {
+  "added": [],
+  "missing": []
+ }
+}

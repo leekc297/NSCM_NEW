@@ -21,8 +21,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import user_manual as um  # 모듈 정의, 메뉴 트리, 일자 형식, 장표 복제 재사용
 import ops_struct as OS  # 2026-11-24 사용자 확정 구성(장 순서, 사실 수집, 생성기 장, 검사 규칙)
 
-ROOT = um.ROOT
-sys.path.insert(0, os.path.join(ROOT, 'tools', 'Analysis'))
+ROOT = um.ROOT  # 2026-12-03 VMO 20261202234728_SELF_2: 프로젝트 루트, 도구 폴더 = user_manual 이 vibe_ctx 로 해석
+TOOLS = um.TOOLS
+sys.path.insert(0, os.path.join(TOOLS, 'Analysis'))
 PLAN, AUTO, MAIN = 'plan.json', 'chapters_auto.json', 'chapters.json'
 COMMON_TBL = re.compile(r'^(?:#|@|SCM_ADM_|TB_FX_|SCM_SYS_|SCM_COM_|SCM_MST_TITLESET|SCM_MST_SHEET_|C_BUCKET$)', re.I)
 HEAD_RX = re.compile(r'^\s*(\d{1,2}(?:[.-]\d{1,2})?)\s*\.{0,2}\s+(\D.*?)\s*$')  # 장 번호 1~2자리(표지 일자 '2024. 6. 21' 제외)

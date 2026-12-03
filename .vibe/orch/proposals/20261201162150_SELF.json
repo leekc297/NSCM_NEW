@@ -3,7 +3,7 @@
   "at": "2026-12-01T16:21:50+09:00",
   "ms": 1796109710238,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "intake followups area checker prompt verify rule",
   "title": "BATCH JOB 범위 확정, followups, 작업 영역 진단, 검사기 진단 지시문에 verify 작성 규칙(VERIFY_RULE)이 없어 성립하지 않는 검증 기대값으로 반영이 되돌려지는 결함",
   "evidence": "입력 checks S13 U21(24시간 4건), failed 20261201015106_SELF. VERIFY_RULE(orch-improve.js:52)은 orch-improve.js:343, orch-ladder.js:261, orch-selfcheck.js:807, 971, orch-vision.js:188 지시문에만 들어감. orch-batch.js:95(범위 확정 items 설명)와 299(followups 설명), orch-sessionwork.js TAIL(96~102행, 영역 진단과 세션 작업 진단 공용), orch-checkerscan.js diagPrompt(111행 뒤)에는 없음(VERIFY_RULE 건수 3파일 모두 0). 실패 안의 verify 원문: 20261201015105_SELF '실행 뒤 결과 JSON 이 같은 묶음 수인지 확인', 20261201015106_SELF 'only 지정 때 분기 수가 파일 행 수와 같은지 확인', 20261130221219_SELF '두 파일에서 T1~T6 표기 확인'(셋 다 반영 전 값 없음). 개선안 출처는 selfKey 로 확인: BQ|BQ20261130_112040 2건, FU|20261130112710_SELF_2 1건, T6|tools/Harness/verify/toolhealth_scan.py|scope 1건",
@@ -27,7 +27,54 @@
   "levelWhy": "같은 원인(verify 글)의 반영 실패가 2건 이상: 2026-11-28 뒤 6건(20261128023949_SELF, 20261128171003_SELF, 20261130221219_SELF, 20261201014325_SELF_2, 20261201015105_SELF, 20261201015106_SELF). 6건 모두 규칙이 없는 지시문이 쓴 안임",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T06:06:09+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T06:06:15+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4045, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 06:04:56), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261203_self0606"
+    },
+    {
+      "at": "2026-12-03T06:06:20+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T06:11:05+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4051, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 3개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-batch.js, orch-checkerscan.js, orch-sessionwork.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-03T06:11:05+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v4 반영 뒤 확인(합격 판정에서 뺌): 창 다시 로드 뒤 새로 등록된 BQ, FU, 작업 영역 개선안의 반영 실패 중 사유가 '검증 실패' 인 건수 (창 다시 로드 뒤 확인)"
+    },
+    {
+      "at": "2026-12-03T06:11:05+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건, 반영 뒤 확인 1건. 2026-12-03 06:06:28 반영 전 측정 → 06:08:42 반영 뒤 측정. node --check orch-batch.js, orch-checkerscan.js, orch-sessionwork.js 출력 SYNTAX_OK. VERIFY_RULE 개수 0,0,0 → 1,1,1. 시험 t_orch_batch PASS 81→83 FAIL 0, t_checkerscan PASS 21→22 FAIL 0, t_orch_sessionwork PASS 22→25 FAIL 0, VERIFY_RULE 시험 줄 0 → 6. python to · 변경 6개 파일",
+      "log": ".vibe\\logs\\2026-12-03T06-06-20_claude_orch.log",
+      "sec": 167,
+      "costUsd": 1.0838984000000003,
+      "files": [
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/orch-checkerscan.js",
+        "tools/VibeManager/orch-sessionwork.js",
+        "tools/VibeManager/test/t_checkerscan.js",
+        "tools/VibeManager/test/t_orch_batch.js",
+        "tools/VibeManager/test/t_orch_sessionwork.js"
+      ]
+    },
+    {
+      "at": "2026-12-03T07:26:03+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-03T07:24:58+09:00"
+    }
+  ],
   "plain": {
     "what": "",
     "risk": "",
@@ -43,7 +90,80 @@
     "tools/VibeManager/test/t_orch_proptarget.js",
     "tools/VibeManager/test/t_orch_wave.js"
   ],
-  "waitNote": "BATCH JOB B20261202_100507 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796177192009,
-  "batchWait": "B20261202_100507"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796245567865,
+  "autoFp": "3100a7cea8",
+  "applyStartMs": 1796245580141,
+  "postChecks": [
+    {
+      "n": 4,
+      "text": "반영 뒤 확인(합격 판정에서 뺌): 창 다시 로드 뒤 새로 등록된 BQ, FU, 작업 영역 개선안의 반영 실패 중 사유가 '검증 실패' 인 건수",
+      "why": "창 다시 로드 뒤 확인",
+      "status": "open",
+      "at": "2026-12-03T06:09:10+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-03T06:09:10+09:00",
+    "verified": true,
+    "text": "실행 통과 3건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4051, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261203_self0606",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-batch.js",
+    "orch-checkerscan.js",
+    "orch-sessionwork.js"
+  ],
+  "appliedMs": 1796245865251,
+  "synced": [
+    "orch-batch.js",
+    "orch-checkerscan.js",
+    "orch-sessionwork.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "임시 측정 스크립트(파일 읽어 VERIFY_RULE 개수 셈): 반영 전 orch-batch.js 0, orch-checkerscan.js 0, orch-sessionwork.js 0 → 반영 뒤 1, 1, 1"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "새 시험 줄 반영 전 0 → 반영 뒤 6. intakePrompt, diagPrompt, areaPrompt, workPrompt 가 VERIFY_RULE 포함, note() 가 followups verify 문장 포함. node test/t_orch_batch.js exit 0 PASS 81→83 FAIL 0, t_checkerscan.js exit 0 PASS 21→22 FAIL 0, t_orch_sessionwork.js exit 0 PASS 22→25 FAIL 0"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "실패 안 verify 원문은 시험 파일에 넣지 않음. 4개 지시문이 '반영 전 N → 반영 뒤 기대 M' 문구를 담는지 확인한 시험 5줄 PASS(범위 확정, 검사기 진단, 영역 진단, 세션 작업 진단, 결과 형식 줄 앞 1회)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-batch.js",
+      "tools/VibeManager/orch-checkerscan.js",
+      "tools/VibeManager/orch-sessionwork.js",
+      "tools/VibeManager/test/t_orch_batch.js",
+      "tools/VibeManager/test/t_checkerscan.js",
+      "tools/VibeManager/test/t_orch_sessionwork.js"
+    ],
+    "verify_result": "2026-12-03 06:06:28 반영 전 측정 → 06:08:42 반영 뒤 측정. node --check orch-batch.js, orch-checkerscan.js, orch-sessionwork.js 출력 SYNTAX_OK. VERIFY_RULE 개수 0,0,0 → 1,1,1. 시험 t_orch_batch PASS 81→83 FAIL 0, t_checkerscan PASS 21→22 FAIL 0, t_orch_sessionwork PASS 22→25 FAIL 0, VERIFY_RULE 시험 줄 0 → 6. python tools/Docs/doc_style.py orch-batch.js orch-checkerscan.js orch-sessionwork.js --quiet 출력 'orch-batch.js | 문장 108 | 위반 0', 'orch-checkerscan.js | 문장 22 | 위반 0', 'orch-sessionwork.js | 문장 34 | 위반 0'(반영 전 0,0,0 → 반영 뒤 0,0,0)",
+    "note": "orch-sessionwork.js 는 tail() 함수를 새로 두고 areaPrompt, workPrompt 를 부를 때 orch-improve 를 읽어 결과 형식 줄 앞에 규칙 1줄을 넣음(모듈을 읽을 때 순환 참조 없음). orch-checkerscan.js 의 engine_selfcheck, selftest 지시 줄은 그대로 둠. targets 중 t_fs_retry.js, t_orch_afterwork.js, t_orch_proptarget.js, t_orch_wave.js 는 이번 변경과 관계가 없어 고치지 않음. 새 시험이 반영 전 코드에서 실패하는지는 돌려 보지 않음(반영 전 세 파일의 VERIFY_RULE 0건). v4(창 다시 로드 뒤 검증 실패 건수)는 실행하지 않음. followups 없음."
+  },
+  "snap": "prop_20261201162150_SELF",
+  "effectiveMs": 1796250298828,
+  "effectiveAt": "2026-12-03T07:24:58+09:00"
 }

@@ -1,0 +1,102 @@
+{
+  "id": "20261203004813_SELF",
+  "at": "2026-12-03T00:48:13+09:00",
+  "ms": 1796226493347,
+  "source": "self",
+  "status": "applied",
+  "sig": "n차 반영이 남긴 문장 검사 보고 파일 정리",
+  "title": "1차 반영이 남긴 문장 검사 보고 파일 정리",
+  "evidence": "Doc/_doc_style/targets_summary.md.style.csv 는 git status '??'. 2026-12-03 00:10 VMO 기록에 '대상 밖 변경, 그대로 남음'",
+  "targets": [
+    "Doc/_doc_style/targets_summary.md.style.csv"
+  ],
+  "before_after": "1차 반영 때 만든 보고 csv 남음 → 삭제 또는 현재 판으로 다시 생성",
+  "verify": "git status --porcelain -- Doc/_doc_style/targets_summary.md.style.csv 결과 없음 또는 위반 0 내용",
+  "rollback": "파일 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03T07:50:31+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T07:52:01+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 174/174개 파일 통과(PASS 4148, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:48:29), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self0750"
+    },
+    {
+      "at": "2026-12-03T07:52:07+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T08:01:17+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 174/174개 파일 통과(PASS 4148, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T08:01:17+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 07:52:20 반영 전 git status --porcelain 1줄 '?? Doc/_doc_style/targets_summary.md.style.csv'(2줄 파일, 위반 1건) → 07:52:40 반영 뒤 git status --porcelain 0줄, ls 'cannot access' (반영 전 1줄 → 반영 뒤 0줄) · 변경 2개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/changed_outside.md.style.csv",
+      "log": ".vibe\\logs\\2026-12-03T07-52-08_20261203004813SELF_claude_orch.log",
+      "sec": 46,
+      "costUsd": 0.4349729,
+      "files": [
+        "Doc/_doc_style/changed_outside.md.style.csv",
+        "Doc/vm_multi_project/p4/changed_outside.md"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202234718_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796251813983,
+  "autoFp": "9fd96b6037",
+  "applyStartMs": 1796251927351,
+  "verifyJudge": {
+    "at": "2026-12-03T07:52:58+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 174/174개 파일 통과(PASS 4148, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self0750",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796252477509,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "git status --porcelain -- Doc/_doc_style/targets_summary.md.style.csv: 반영 전 '?? ...' 1줄(위반 1건 내용, L9 수식어 '모두') → 반영 뒤 0줄, 파일 없음(ls 'No such file')"
+      }
+    ],
+    "changed_files": [
+      "Doc/_doc_style/targets_summary.md.style.csv"
+    ],
+    "verify_result": "2026-12-03 07:52:20 반영 전 git status --porcelain 1줄 '?? Doc/_doc_style/targets_summary.md.style.csv'(2줄 파일, 위반 1건) → 07:52:40 반영 뒤 git status --porcelain 0줄, ls 'cannot access' (반영 전 1줄 → 반영 뒤 0줄)",
+    "note": "삭제로 처리함. 원본 Doc/vm_multi_project/p4/targets_summary.md L9 문장이 그대로여서 다시 생성하면 위반 1건 파일이 다시 남음. 복원은 Doc/_doc_style/targets_summary.md.style.csv.bak_20261203_self0750 을 원래 이름으로 복사함. 원본 문서 L9 '모두' 수정은 이번 안의 대상 밖이라 고치지 않음.",
+    "followups": []
+  },
+  "snap": "prop_20261203004813_SELF"
+}

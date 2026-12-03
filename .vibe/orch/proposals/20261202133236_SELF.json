@@ -1,0 +1,149 @@
+{
+  "id": "20261202133236_SELF",
+  "at": "2026-12-02T13:32:36+09:00",
+  "ms": 1796185956315,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/orch batch.js|대기요청화면데이터에막힌선행파일을만들요청진행중batchjob또는gate가같",
+  "title": "사용자 지시 R342 같은 문제: tools/VibeManager/orch-batch.js:184 대기 요청 화면 데이터에 막힌 선행 파일을 만들 요청(진행 중 BATCH JOB 또는 gate가 같은 대기 요청) 이름이 없어 카드에 보이지 않음",
+  "evidence": "규칙 R342 \"BATCH JOB 대기 요청은 막힌 선행 파일과 그 파일을 만들 요청, 대기 사유를 카드에 보이고, 선행 파일이 앞 요청 마무리 뒤 생기지 않으면 사건으로 올림\" (원래 지시 2026-12-02 13:17 \"VMO 의 BATCHJOB 이 대기에만 있고 미수행 상태인데, 어느 시점에 실행이 되나요?\") · tools/VibeManager/orch-batch.js:184 ().map(r => ({ id: r.id, title: r.title, at: r.at, after: r.after || '', gate: r.gate || '', ready: !r.after || fs.existsSync(path.resolve(P().root, r.after)), orphan: orphanOf(r, st) })), hist };",
+  "targets": [
+    "tools/VibeManager/orch-batch.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_wave.js"
+  ],
+  "before_after": "view 의 각 요청에 producer = (st.req 또는 reqs() 중 gate 경로가 r.after 와 같은 요청의 title, id)를 넣음. 카드 표시(orchestra.js 918행 '선행 대기:' 뒤)에 producer 제목을 붙임. orchestra.js 는 다른 작업이 고치는 중이라 그 작업이 끝난 뒤 반영함",
+  "verify": "node --check tools/VibeManager/orch-batch.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orch-batch.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03T08:49:43+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T08:49:48+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 174/174개 파일 통과(PASS 4156, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:49:12), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261203_self0849"
+    },
+    {
+      "at": "2026-12-03T08:49:51+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 08:56:05",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-03T08:58:26+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 174/174개 파일 통과(PASS 4159, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-batch.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-03 08:58:28",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203085826_SELF"
+    },
+    {
+      "at": "2026-12-03T08:58:28+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 08:52:47 반영 전: node --check CHECK_OK · run_all 'ALL OK 파일 174/174 PASS 4156 FAIL 0 135.1s' · doc_style 'orch-batch.js | 문장 121 | 위반 0'. 2026-12-03 08:55:38 반영 뒤: node --check CHECK_OK(orch-batch.js, t_orch_batch.js) · run_all 'ALL OK 파일 174/174 PASS 4159 FAIL 0 140.5s' · doc_style 'orch-b · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-03T08-49-52_claude_orch.log",
+      "sec": 370,
+      "costUsd": 0.8986134,
+      "files": [
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/test/t_orch_batch.js"
+      ]
+    },
+    {
+      "at": "2026-12-03T09:10:24+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-03T09:09:36+09:00"
+    }
+  ],
+  "plain": {
+    "what": "BATCH JOB 대기 요청은 막힌 선행 파일과 그 파일을 만들 요청, 대기 사유를 카드에 보이고, 선행 파일이 앞 요청 마무리 뒤 생기지 않으면 사건으로 올림 규칙을 tools/VibeManager/orch-batch.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R342|tools/VibeManager/orch-batch.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_wave.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796255381693,
+  "autoFp": "01bd1edfc6",
+  "applyStartMs": 1796255391613,
+  "verifyJudge": {
+    "at": "2026-12-03T08:56:05+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 174/174개 파일 통과(PASS 4159, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261203_self0849",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-batch.js"
+  ],
+  "appliedMs": 1796255906328,
+  "synced": [
+    "orch-batch.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/orch-batch.js: 반영 전 CHECK_OK → 반영 뒤 CHECK_OK. node tools/VibeManager/test/run_all.js tools/VibeManager: 반영 전 'ALL OK 파일 174/174 PASS 4156 FAIL 0' → 반영 뒤 'ALL OK 파일 174/174 PASS 4159 FAIL 0', t_orch_batch.js PASS 91 → 94, t_webview_syntax.js PASS 104(웹뷰 파일 변경 없음)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-batch.js",
+      "tools/VibeManager/test/t_orch_batch.js"
+    ],
+    "verify_result": "2026-12-03 08:52:47 반영 전: node --check CHECK_OK · run_all 'ALL OK 파일 174/174 PASS 4156 FAIL 0 135.1s' · doc_style 'orch-batch.js | 문장 121 | 위반 0'. 2026-12-03 08:55:38 반영 뒤: node --check CHECK_OK(orch-batch.js, t_orch_batch.js) · run_all 'ALL OK 파일 174/174 PASS 4159 FAIL 0 140.5s' · doc_style 'orch-batch.js | 문장 121 | 위반 0'(0 → 0)",
+    "note": "orch-batch.js 에 producerOf(r, st) 추가함. 진행 중 BATCH JOB 의 st.req 를 먼저 보고, 없으면 reqs() 에서 gate 경로가 r.after 와 같은 요청(자기 자신 제외)의 {id, title} 을 돌려줌. 없으면 null 임. view().reqs 각 행에 producer 필드를 넣고 module.exports 에 producerOf 를 추가함. 카드 표시(orchestra.js '선행 대기:' 뒤 제목)는 orchestra.js 가 대상 파일에 없고 다른 작업이 고치는 중이라 반영하지 않고 followups 에 적음. t_orch_proptarget.js, t_orch_wave.js 는 고칠 필요가 없었고 통과함(PASS 23, PASS 36).",
+    "followups": [
+      {
+        "title": "BATCH JOB 카드 '선행 대기:' 뒤에 선행 파일을 만들 요청 제목 표시",
+        "evidence": "개선안 20261202133236_SELF before_after 의 카드 표시 부분. view().reqs[].producer({id,title} 또는 null)는 이번에 orch-batch.js 에 들어감. tools/VibeManager/orchestra.js 918행 근처 '선행 대기:' 표시는 아직 producer 를 쓰지 않음",
+        "targets": [
+          "tools/VibeManager/orchestra.js"
+        ],
+        "before_after": "'선행 대기: <after>' → producer 가 있으면 '선행 대기: <after> (만들 요청: <producer.title>)', producer 가 null 이고 orphan 이면 지금 막힘 표시 그대로 둠",
+        "verify": "node --check tools/VibeManager/orchestra.js · node tools/VibeManager/test/t_webview_syntax.js · node tools/VibeManager/test/run_all.js tools/VibeManager. 반영 전 미측정",
+        "rollback": "tools/VibeManager/orchestra.js.bak_<날짜>",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202133236_SELF",
+  "effectiveMs": 1796256576060,
+  "effectiveAt": "2026-12-03T09:09:36+09:00"
+}

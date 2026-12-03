@@ -1,0 +1,70 @@
+{
+  "id": "J20261202_135855",
+  "itemLabel": "🔎 CheckList 전체기능 재점검",
+  "kind": "chain",
+  "status": "done",
+  "mode": "par",
+  "maxPar": 5,
+  "onFail": "continue",
+  "autoAnswer": false,
+  "model": "",
+  "unit": "screen",
+  "inputs": {},
+  "createdAt": "2026-12-02T13:58:55+09:00",
+  "startedAt": "2026-12-02T13:58:55+09:00",
+  "endedAt": "2026-12-02T14:02:30+09:00",
+  "note": "",
+  "screens": [
+    {
+      "id": "SSP0046",
+      "status": "fail",
+      "step": "",
+      "actor": "",
+      "sec": 214,
+      "summary": "✖ 체인 중단: 1/2 '1. CheckList 측정' FAIL · 완료 0단계 · 214s",
+      "why": "[ERROR] 원장 없음: Doc\\verify\\SSP0046\\verify_ledger.csv. 🔎 CheckList 먼저 실행",
+      "md": "Doc\\gen\\SSP0046\\FULLRUN.md",
+      "startedAt": "2026-12-02T13:58:55+09:00",
+      "endedAt": "2026-12-02T14:02:30+09:00",
+      "tries": 1,
+      "prog": "",
+      "unv": null,
+      "verdict": {
+        "text": "이번 실행 판정 결과 없음",
+        "next": "실행 기록에서 단계 결과 확인",
+        "file": "",
+        "docs": [],
+        "counts": null,
+        "e2e": [],
+        "ok": false
+      },
+      "flow": {
+        "at": "2026-12-02T13:58:55+09:00",
+        "steps": [
+          {
+            "no": 1,
+            "name": "1. CheckList 측정",
+            "actor": "script",
+            "st": "fail",
+            "start": "2026-12-02T13:58:55+09:00",
+            "end": "2026-12-02T14:02:29+09:00",
+            "sec": 214,
+            "prog": "",
+            "code": 7
+          },
+          {
+            "no": 2,
+            "name": "2. 문서 1판",
+            "actor": "script",
+            "st": "notrun",
+            "end": "2026-12-02T14:02:30+09:00",
+            "prog": ""
+          }
+        ]
+      },
+      "actorNote": "실행 주체: Script 1단계 · AI Agent 0회 · AI Agent 단계 건너뜀 1 · AI 검토 켬, 이번 실행 0회 호출 · 0행 · 0.00 USD(상한 없음)",
+      "log": ".vibe\\jobs\\J20261202_135855\\SSP0046.log",
+      "outputs": []
+    }
+  ]
+}

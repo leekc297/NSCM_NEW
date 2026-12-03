@@ -1,0 +1,183 @@
+{
+  "id": "20261202171744_SELF",
+  "at": "2026-12-02T17:17:44+09:00",
+  "ms": 1796199464503,
+  "source": "self",
+  "status": "applied",
+  "sig": "n. 해석기의 전역 선택 제거 창별 선택은 vibe_project 로",
+  "title": "2. 해석기의 전역 선택 제거, 창별 선택은 VIBE_PROJECT 로",
+  "evidence": "vibe-ctx.js:129~135 가 projects.json selected 를 2순위로 읽음. 같은 규칙 tools/Harness/vibe_ctx.py. 전역 파일 선택을 모든 창과 도구(.claude/hooks, P4 뒤 Python 도구)가 따르면 한 창에서 시험 프로젝트로 바꿀 때 다른 NSCM 창과 데스크톱 세션 도구도 바뀜. 결정 D6(창마다 1개, 플랜 594줄)과 맞지 않음. 지금 vibe_ctx 호출처 0건(p1/changed_outside.md 23줄)이라 NSCM 동작 영향 0",
+  "targets": [
+    "tools/VibeManager/vibe-ctx.js",
+    "tools/Harness/vibe_ctx.py",
+    "tools/VibeManager/test/t_vibe_ctx.js"
+  ],
+  "before_after": "순서 env → projects.json selected → projectRoot → 위로 찾기 → 종전 계산 → env → projectRoot → 위로 찾기 → 종전 계산. 목록 파일은 id → 루트 변환(VIBE_PROJECT 에 id 를 줄 때)에만 씀. t_vibe_ctx.js C7 을 '목록 파일 lastSelected 는 해석에 쓰지 않음'으로 바꿈",
+  "verify": "node test/t_vibe_ctx.js ALL PASS, python tools/Harness/vibe_ctx.py --selftest ALL PASS, JS·Python 33키 대조 차이 0(p1/ctx_js_py_diff.json 방식)",
+  "rollback": "세 파일 .bak 사본 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T17:22:30+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T17:25:36+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 61개 파일 통과, 시험 160/160개 파일 통과(PASS 3685, FAIL 0)(시험 다시 잼: 앞 S2 도중 변경(사유 미기록)), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261202_self1722"
+    },
+    {
+      "at": "2026-12-02T17:25:41+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T17:35:01+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 5건(어느 안 때문인지 가리지 않음): S1 orch-jarvis.js 정의 안 된 이름 'JV_OBJS': 95줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) / S1 orch-jarvis.js 정의 안 된 이름 '$': 96, 96, 96, 96, 96줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · AI 편집만 되돌림(대상 파일 3개) · 1건씩 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-02T17-25-42_20261202171744SELF_claude_orch.log",
+      "sec": 138,
+      "costUsd": 1.2159584,
+      "files": [
+        "tools/VibeManager/orch-heal.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_heal.js",
+        "tools/Harness/vibe_ctx.py",
+        "tools/VibeManager/orch-jarvis.js",
+        "tools/VibeManager/test/t_state_key.js",
+        "tools/VibeManager/test/t_vibe_ctx.js",
+        "tools/VibeManager/vibe-ctx.js",
+        "tools/VibeManager/vm-state-key.js"
+      ]
+    },
+    {
+      "at": "2026-12-02T17:41:53+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T17:42:51+09:00",
+      "by": "VMO",
+      "what": "반영 시작 전에 VMO 가 다시 시작됨(창 다시 로드). 다시 대기"
+    },
+    {
+      "at": "2026-12-02T17:51:06+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T17:52:42+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 63개 파일 실패 11, 시험 결과 없음(시험 다시 잼: 앞 S2 도중 변경(VM 파일 변경)), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261202_self1751"
+    },
+    {
+      "at": "2026-12-02T17:52:45+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T17:53:59+09:00",
+      "by": "VMO",
+      "what": "반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 실행 기록을 못 찾아 사본 복원 · 대상 파일 3개(vibe-ctx.js 사본으로 복원(실행 기록 경로 없음). 덮기 전 파일 tools/VibeManager/vibe-ctx.js.bak_prerestore_20261202_175359) · 다시 대기(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-02T17:59:41+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T18:01:59+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 63개 파일 실패 11, 시험 161/161개 파일 통과(PASS 3797, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261202_self1759"
+    },
+    {
+      "at": "2026-12-02T18:02:06+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T18:03:03+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: vibe-ctx.js 116~131줄, vibe_ctx.py 316·330~340줄 = 순서 env → projectRoot → 위로 찾기 → 종전 계산, 목록 파일은 VIBE_PROJECT id 변환에만 읽음. t_vibe_ctx.js C7 = lastSelected·selected 미사용 시험으로 이미 변경됨. 대조 스크립트는 저장소 밖 %TEMP%\\c). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-02T18:05:06+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 63개 파일 실패 11, 시험 161/161개 파일 통과(PASS 3797, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vibe-ctx.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-02T18:05:06+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-02 18:02 실행. 대상 3파일에 개선안 변경이 이미 있어 수정 없음(반영 전 = 반영 뒤). node test/t_vibe_ctx.js → ALL PASS 26 · python tools/Harness/vibe_ctx.py --selftest → ALL PASS (25) · 33키 대조 → diffCount 0 · python tools/Docs/doc_style.py tools/VibeManager/vibe-ctx.js --quiet → 'vibe-ctx.js | 문장 6 | 위반 0 |'(반영 전 0 → 0) · 변경 0개 파일",
+      "log": ".vibe\\logs\\2026-12-02T18-02-07_claude_orch.log",
+      "sec": 54,
+      "costUsd": 0.8568907,
+      "files": []
+    },
+    {
+      "at": "2026-12-02T18:09:58+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-02T18:09:06+09:00"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738x",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 2,
+  "autoMs": 1796201979368,
+  "autoFp": "7cc8ba73ab",
+  "applyStartMs": 1796202126554,
+  "verifyJudge": {
+    "at": "2026-12-02T18:03:03+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "noWave": true,
+  "interrupted": true,
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 63개 파일 실패 11, 시험 161/161개 파일 통과(PASS 3797, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261202_self1759",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vibe-ctx.js"
+  ],
+  "appliedMs": 1796202306087,
+  "synced": [
+    "vibe-ctx.js"
+  ],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node test/t_vibe_ctx.js = 'ALL PASS  26'(C7 4건 PASS: 목록 선택 안 씀 = projectRoot 설정 / 위로 찾기, 목록에 없는 id = 다음 순서 + 경고, 목록 id 로 찾음) · python tools/Harness/vibe_ctx.py --selftest = 'ALL PASS (25)' · JS·Python 대조(SettingsCfg 값을 같은 cfg 로 JS resolve 에 넣음, 작업 폴더 C:\\Projects\\NSCM, env 비움) = 'compared 33 (path 19, project 14) diffCount 0'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vibe-ctx.js",
+      "tools/Harness/vibe_ctx.py",
+      "tools/VibeManager/test/t_vibe_ctx.js"
+    ],
+    "verify_result": "2026-12-02 18:02 실행. 대상 3파일에 개선안 변경이 이미 있어 수정 없음(반영 전 = 반영 뒤). node test/t_vibe_ctx.js → ALL PASS 26 · python tools/Harness/vibe_ctx.py --selftest → ALL PASS (25) · 33키 대조 → diffCount 0 · python tools/Docs/doc_style.py tools/VibeManager/vibe-ctx.js --quiet → 'vibe-ctx.js | 문장 6 | 위반 0 |'(반영 전 0 → 0)",
+    "note": "vibe-ctx.js 116~131줄, vibe_ctx.py 316·330~340줄 = 순서 env → projectRoot → 위로 찾기 → 종전 계산, 목록 파일은 VIBE_PROJECT id 변환에만 읽음. t_vibe_ctx.js C7 = lastSelected·selected 미사용 시험으로 이미 변경됨. 대조 스크립트는 저장소 밖 %TEMP%\\ctxdiff_20261202 에 둠. 소요 약 3분, 대조 스크립트 작성 단계가 가장 김"
+  },
+  "snap": "prop_20261202171744_SELF",
+  "effectiveMs": 1796202546921,
+  "effectiveAt": "2026-12-02T18:09:06+09:00"
+}

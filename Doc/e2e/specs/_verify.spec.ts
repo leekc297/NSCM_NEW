@@ -3049,6 +3049,10 @@ test.describe(`정합검증 ${ID} @verify`, () => {
     for (const nm of names.slice(0, 4)) { const b = p.getByRole('button', { name: nm, exact: true }).first(); if (!(await b.isVisible().catch(() => false))) continue; await b.click({ timeout: 5_000 }).catch(() => undefined); await p.waitForTimeout(1_200);
       const info = await dlgInfo(); pre[nm] = { alert: (info.find(d => d.combos === 0 && d.text) || { text: '' }).text, modal: info.some(d => d.combos > 0) }; /* 2026-12-02 T816(SSP0005 T-ff291a6c 팝업 콤보 미기록): 안내창이 없을 때 확인 단추를 누르면 입력 팝업의 OK 가 눌려 안내창이 겹쳐 남고 뒤 조회가 막힌다 → 안내창이 있을 때만 닫는다 */ if (pre[nm].alert) await nscm.closeAlert('ok').catch(() => false); await closeModal(); }
     // ② 조회 뒤 모달
+    /* 2026-12-03 20261202074627_SELF(SCP0028 '[required 팝업] From Site: 후보 없음'): closeModal 은 콤보 있는 팝업만 닫아 ① 이 연 그리드 팝업이 남은 채 search() 가 팝업 Search 를 눌렀다
+       → 조회 전에 남은 팝업을 확인해 문구를 기록하고 취소·닫기(없으면 Esc)로 닫는다. 확인(OK) 단추는 입력이 들어갈 수 있어 누르지 않는다. 판정 기준 변경 없음 */
+    for (let k = 0; k < 3; k++) { const left = await dlgInfo(); if (!left.length) break; console.log(`[버튼 모달] 조회 전 남은 팝업 ${left.length}개 닫음: ${left.map(d => d.text.slice(0, 80)).join(' | ')}`);
+      const dl = p.locator('[role="dialog"]:visible, [role="alertdialog"]:visible').last(); const c = dl.getByRole('button', { name: /^(Cancel|취소|Close|닫기)$/i }).first(); if (await c.isVisible().catch(() => false)) await c.click({ timeout: 3_000 }).catch(() => undefined); else await p.keyboard.press('Escape').catch(() => undefined); await p.waitForTimeout(400); }
     await nscm.search().catch(() => undefined); await probe.waitRows(p).catch(() => undefined); await nscm.clearDialogs(); await ensureRows(nscm, 3, ID).catch(() => undefined);
     const modal: Record<string, { label: string; opts: string[] }[]> = {};
     for (const nm of Object.keys(pre)) { const b = p.getByRole('button', { name: nm, exact: true }).first(); await b.click({ timeout: 5_000 }).catch(() => undefined); await p.waitForTimeout(1_200);

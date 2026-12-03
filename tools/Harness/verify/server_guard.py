@@ -18,7 +18,10 @@
 """
 import argparse, json, os, re, subprocess, sys, time, urllib.error, urllib.request
 
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+HERE = os.path.dirname(os.path.abspath(__file__))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 URL = {8080: 'http://localhost:8080/user/login', 5173: 'http://127.0.0.1:5173/'}
 LABEL = {8080: 'BE 8080', 5173: 'FE 5173'}
 PROTECTED = re.compile(r'^(F5FltSrv|f5fpclientW|BIGIPEdge|svchost|System|lsass|csrss|wininit|services|explorer|Code|vpnagent|vpnui|GlobalProtect|PanGPS|NordVPN|openvpn)', re.I)

@@ -1,0 +1,25 @@
+{
+  "id": "20261202165932_INC",
+  "at": "2026-12-02T16:59:32+09:00",
+  "ms": 1796198372577,
+  "source": "incident",
+  "status": "pending",
+  "sig": "개선안 n_inc 의 재발 서명이 규칙 rn 전체라 효력 뒤 모든 rn 사건을 재발로 셈",
+  "title": "개선안 20261130131200_INC 의 재발 서명이 규칙 R12 전체라 효력 뒤 모든 R12 사건을 재발로 셈",
+  "evidence": "proposals/20261130131200_INC.json recurSig rules ['R12']. orch-recursig.js:9 ruleHit 은 '|' 없는 항목이면 inc.rule 만 비교. orch-ladder.js:203 recurOf 가 이 hits 로 L3 재발을 셈",
+  "targets": [
+    ".vibe/orch/proposals/20261130131200_INC.json",
+    "tools/VibeManager/orch-ladder.js"
+  ],
+  "before_after": "전: rules ['R12'] → R12 사건 전부가 재발. 후: rules ['R12|S13|U3|stuckProp'] 로 좁히고, 진단 사다리 프롬프트(orch-ladder.js:259)에 R12 는 sig 앞부분까지 적도록 문구 추가",
+  "verify": "orch-recursig.hits 에 12-01 09:37 이후 사건을 넣어 R12 전체 건수와 좁힌 건수 비교",
+  "rollback": "개선안 JSON recurSig 원래 값 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261202_153646_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261201231418_INC"
+}

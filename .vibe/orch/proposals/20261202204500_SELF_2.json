@@ -1,0 +1,100 @@
+{
+  "id": "20261202204500_SELF_2",
+  "at": "2026-12-02T20:45:00+09:00",
+  "ms": 1796211900739,
+  "source": "self",
+  "status": "applied",
+  "sig": "n 코드 base tpl 넘김 목록",
+  "title": "13 코드 BASE-TPL 넘김 목록",
+  "evidence": "BASE-TPL 코드 119파일 121행(tools/Harness/verify Python 56, E2E lib JS 40, TS 20 등). 섞인 코드 파일 gen-e2e.js, orch-selfcheck.js, orch-watch.js",
+  "targets": [
+    "Doc/vm_multi_project/p3/tpl_code_deferred.csv (신규)"
+  ],
+  "before_after": "없음 → 파일, 행, NSCM 값 위치(줄), 넘길 단계 P4 또는 P5. 코드 자리표시는 하지 않음(결정 항목 22)",
+  "verify": "121행 대조, 파일 수 119",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T21:21:59+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T21:22:20+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 66개 파일 실패 11, 시험 167/167개 파일 통과(PASS 3969, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 21:16:25), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261202_self2122"
+    },
+    {
+      "at": "2026-12-02T21:22:25+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T21:27:24+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 실패 11, 시험 167/167개 파일 통과(PASS 3969, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T21:27:24+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(21:24:12): ls 결과 'cannot access ... tpl_code_deferred.csv: No such file or directory', 0행. 반영 뒤(21:24:30): tplcode_verify.py 출력 'src 121 out 121 dup 0', 'missing []', 'extra []', 'files 119', 'RESULT PASS'. 원천 asset_class.csv class BASE-TPL 코드 행 121과 키(파일, 항목) 일치. 첫 줄 번호가 파일 줄 수를 넘는 행 0건(bad_po · 변경 2개 파일 · 대상 목록 밖 변경 1개: Doc/vm_multi_project/p3/tpl_code_deferred.csv",
+      "log": ".vibe\\logs\\2026-12-02T21-22-26_20261202204500SELF2_claude_orch.log",
+      "sec": 144,
+      "costUsd": 1.1869615000000002,
+      "files": [
+        "Doc/vm_multi_project/p3/tpl_code_deferred.csv",
+        "tools/VibeManager/vibe-merge.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xx",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796214107957,
+  "autoFp": "87e91e2028",
+  "applyStartMs": 1796214145486,
+  "verifyJudge": {
+    "at": "2026-12-02T21:24:53+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 실패 11, 시험 167/167개 파일 통과(PASS 3969, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self2122",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796214444801,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u .vibe/tmp/tplcode_verify.py 실행. 출력: src 121 out 121 dup 0 / missing [] / extra [] / files 119 / stage_empty 0 / pos_empty 0 / RESULT PASS"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p3/tpl_code_deferred.csv"
+    ],
+    "verify_result": "반영 전(21:24:12): ls 결과 'cannot access ... tpl_code_deferred.csv: No such file or directory', 0행. 반영 뒤(21:24:30): tplcode_verify.py 출력 'src 121 out 121 dup 0', 'missing []', 'extra []', 'files 119', 'RESULT PASS'. 원천 asset_class.csv class BASE-TPL 코드 행 121과 키(파일, 항목) 일치. 첫 줄 번호가 파일 줄 수를 넘는 행 0건(bad_pos_or_missing [])",
+    "note": "원천 = Doc/vm_multi_project/p0/asset_class.csv(class BASE-TPL, 확장자 .py .js .ts .ps1). 넘길 단계 P4 116행(tools/Harness/verify 56, tools/E2E/lib 60), P5 5행(orch-selfcheck.js S10 S16, orch-watch.js R6 R13, .claude/hooks/check-work-mode.ps1 EH019). 섞인 파일 Y = orch-selfcheck.js(BASE 14), orch-watch.js(BASE 14, PACK 1). gen-e2e.js 는 BASE-TPL 행 0건(PROJECT 3, BASE 1)이라 목록에 없음. 코드 자리표시는 하지 않음(결정 항목 22 권장안). 생성 스크립트 .vibe/tmp/tplcode_build.py, 검증 스크립트 .vibe/tmp/tplcode_verify.py 를 남김. confirmed_base.csv, vibe-merge.js 는 읽지도 고치지도 않음. 시간 21:22:42 → 21:24:30, 오래 걸린 단계 = 원천 위치 확인(questions.csv, asset_class.csv 비교)."
+  },
+  "snap": "prop_20261202204500_SELF_2"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "20261202124030_SELF",
+  "at": "2026-12-02T12:40:30+09:00",
+  "ms": 1796182830318,
+  "source": "self",
+  "status": "pending",
+  "sig": "rules_hooks.csv 문서류 n행 ai 읽기 검토 플랜 n절",
+  "title": "rules_hooks.csv 문서류 91행 AI 읽기 검토(플랜 4.2절)",
+  "evidence": "50_DOC_STYLE.md, 10_RULES_KEEP.md 같은 원칙 문서가 grep 1차 분류로 PROJECT 가 됨(플랜 4.1절 예시는 BASE)",
+  "targets": [
+    "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv"
+  ],
+  "before_after": "1차 자동 분류 → 인용 줄을 단 문서별 분류",
+  "verify": "confirm=Y 행마다 근거 줄 인용 확인",
+  "rollback": "이전 판 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202115701_SELF",
+  "kind": "fix",
+  "waitNote": ""
+}

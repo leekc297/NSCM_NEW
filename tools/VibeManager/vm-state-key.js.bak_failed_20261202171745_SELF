@@ -1,0 +1,36 @@
+// VM 창 상태 키(workspaceState, globalState) 앞에 프로젝트 id 를 붙이는 함수
+//   2026-12-02 개선안 20261202171745_SELF, 플랜 Doc/VM_MULTI_PROJECT_PLAN_20261202.md 3.6절(키 앞에 프로젝트 id)
+//   NSCM(또는 id 없음) = 종전 이름 그대로 돌려줌. 저장된 값 이전 없음, 종전 창 상태 그대로 읽힘
+//   그 밖 프로젝트 = `<id>:<name>`. 제외 키(PC 단위 캐시)는 프로젝트와 무관하게 이름 그대로
+//   이 파일은 키 계산만 함. 호출부(extension.js, workbench.js, prompt-panel.js) 연결은 별도 개선안에서 함
+'use strict';
+
+const DEFAULT_PROJECT = 'NSCM';
+
+// 대상 키 표(2026-12-02 실측 위치)
+const TARGET_KEYS = [
+  { name: 'vibeManager.runs', store: 'workspaceState', where: 'extension.js:15,158' },
+  { name: 'vibeManager.lastId', store: 'workspaceState', where: 'extension.js:175,328,454,706, workbench.js:815,3346,3374,3521,3702, prompt-panel.js:121' },
+  { name: 'vibe.wb.state', store: 'workspaceState', where: 'workbench.js:806(2번째 창부터 vibe.wb.state.<n>)' },
+  { name: 'vibe.prompt.state', store: 'workspaceState', where: 'prompt-panel.js:119,136' },
+  { name: 'vibeManager.orch.logOn', store: 'globalState', where: 'workbench.js:3262,3640' },
+];
+
+// 제외 키: 프로젝트와 무관한 PC 캐시
+const EXCLUDE_KEYS = [
+  { name: 'vibeManager.claudeVer', store: 'globalState', where: 'extension.js:27', why: 'Claude 실행 파일 버전 PC 캐시' },
+];
+
+const isExcluded = name => EXCLUDE_KEYS.some(k => k.name === name);
+const isNscm = projectId => { const s = String(projectId == null ? '' : projectId).trim(); return !s || s.toUpperCase() === DEFAULT_PROJECT; };
+
+function key(projectId, name) {
+  const n = String(name);
+  if (isExcluded(n) || isNscm(projectId)) return n;
+  return `${String(projectId).trim()}:${n}`;
+}
+
+// 워크벤치 창 번호별 상태 키(workbench.js:806 과 같은 규칙에 프로젝트 접두)
+const wbStateKey = (projectId, inst) => key(projectId, inst === 1 || inst == null ? 'vibe.wb.state' : `vibe.wb.state.${inst}`);
+
+module.exports = { DEFAULT_PROJECT, TARGET_KEYS, EXCLUDE_KEYS, key, wbStateKey, isExcluded, isNscm };

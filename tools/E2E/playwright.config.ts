@@ -47,9 +47,22 @@ const cfg = JSON.parse(fs.readFileSync(path.join(__dirname, 'e2e.config.json'), 
 const results = process.env.E2E_RESULTS || cfg.resultsDir;
 // 2026-11-20 사용자 지시: TO-BE 실측 화면 방식(창 없이 실행·창 띄우기·녹화) — tools/Harness/harness.json e2eView = hidden|window|record (실행 한 번만 = 환경변수 E2E_VIEW)
 //   window = Chrome 창을 띄우고 동작 사이 e2eSlowMoMs(기본 300ms) 지연 · 작업자 1개 / record = 창 없이 실행하고 시험마다 동영상(<results>/video/<시각>_<pid>/*.webm) / hidden = 종전
-const harnessCfg = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'Harness', 'harness.json'), 'utf8').replace(/^﻿/, '')); } catch { return {}; } })();
+//   2026-12-03 VMO 20261202234726_SELF: harness.json = vibe-ctx.js loadHarness(NSCM = 종전 tools/Harness/harness.json 과 같은 파일) · 모듈 읽기 실패면 종전 경로
+const harnessCfg = (() => { try { return (require(path.join(__dirname, '..', 'VibeManager', 'vibe-ctx.js')) as { loadHarness: () => Record<string, unknown> }).loadHarness(); } catch { try { return JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'Harness', 'harness.json'), 'utf8').replace(/^﻿/, '')); } catch { return {}; } } })() as Record<string, unknown>;
 const VIEW = ['hidden', 'window', 'record'].includes(String(process.env.E2E_VIEW || harnessCfg.e2eView || '').toLowerCase()) ? String(process.env.E2E_VIEW || harnessCfg.e2eView).toLowerCase() : 'hidden';
 const SLOWMO = Number(harnessCfg.e2eSlowMoMs ?? 300) || 0;
+// 2026-12-03 VMO 20261202174937_SELF(규칙 R346): 작업자 수 = (여유 메모리 - max(입장 기준 verifyLoadMemFreeMinMB, 사용자 몫 예약 orch.memReserveMB)) / 작업자 1개 몫 e2eWorkerMemMB, 최소 1, 최대 2.
+//   기준값은 e2e_shard.py cfg_mem·cfg_load 와 같은 값(기본 3072, 6144, 1721) · 여유 메모리를 못 재면 1 · 명령줄 --workers 가 있으면 그 값이 우선(Playwright 규칙)
+const memWorkers = (() => {
+  try {
+    const freeMB = require('node:os').freemem() / 1048576;
+    const num = (v: unknown, d: number) => { const n = Number(v); return Number.isFinite(n) && n > 0 ? n : d; };
+    const orch = (harnessCfg.orch || {}) as Record<string, unknown>;
+    const need = Math.max(num(cfg.verifyLoadMemFreeMinMB, 3072), num(orch.memReserveMB, 6144));
+    if (!Number.isFinite(freeMB) || freeMB <= 0) return 1;
+    return Math.min(2, Math.max(1, Math.floor((freeMB - need) / num(harnessCfg.e2eWorkerMemMB, 1721))));
+  } catch { return 1; }
+})();
 // 2026-11-20 사용자 지시 '중단된 실행도 녹화를 보관 폴더로': Playwright 는 전역 준비 전에 결과 폴더를 비우므로, 설정을 읽는 이 시점에 지난(중단) 실행의 녹화를 옮긴다.
 //   실행 관리 프로세스에서만(작업자 프로세스는 TEST_WORKER_INDEX 가 있음 — 지금 실행 중인 녹화를 건드리지 않게)
 if (VIEW === 'record' && !process.env.TEST_WORKER_INDEX) { try { require('./video_keep.js').rescue(path.join(results, 'artifacts')); } catch { /* 보관 실패 = 녹화만 잃음 · 실행은 계속 */ } }
@@ -62,7 +75,7 @@ export default defineConfig({
   timeout: 180_000,
   expect: { timeout: 20_000 },
   retries: 1,
-  workers: VIEW === 'window' ? 1 : 2,   // 창 띄우기 = 창 1개씩(2026-11-20)
+  workers: VIEW === 'window' ? 1 : memWorkers,   // 창 띄우기 = 창 1개씩(2026-11-20) · 그 밖 = 여유 메모리 기준 1~2(2026-12-03)
   fullyParallel: false,
   reporter: [['list'], ['json', { outputFile: path.join(results, 'results.json') }], ['html', { outputFolder: path.join(results, 'html'), open: 'never' }]],
   use: {

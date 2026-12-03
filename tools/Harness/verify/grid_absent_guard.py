@@ -161,7 +161,9 @@ if __name__ == '__main__':
         sys.exit(selftest())
     if len(sys.argv) > 1:
         csv.field_size_limit(10 ** 9)
-        root = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+        try:
+            sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; root = _vc_root()
+        except Exception: root = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
         ids = [os.path.basename(os.path.dirname(f)) for f in sorted(glob.glob(os.path.join(root, 'Doc', 'verify', '*', 'verify_ledger.csv')))] if sys.argv[1].upper() == 'ALL' else [sys.argv[1].upper()]
         tot = 0
         for m in ids:

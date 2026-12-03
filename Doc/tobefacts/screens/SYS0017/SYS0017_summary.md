@@ -12,7 +12,7 @@
 | features/admin/src/pages/mail-setup/components/MailContentDialog.tsx | component | 90 |
 | features/admin/src/pages/mail-setup/components/MailDialog.module.scss | component | 43 |
 | features/admin/src/pages/mail-setup/components/MailMessageGrid.tsx | component | 77 |
-| features/admin/src/pages/mail-setup/components/MailReceiverPanel.tsx | component | 155 |
+| features/admin/src/pages/mail-setup/components/MailReceiverPanel.tsx | component | 157 |
 | features/admin/src/pages/mail-setup/components/MailSetupForm.module.scss | component | 4 |
 | features/admin/src/pages/mail-setup/components/MailSetupForm.tsx | component | 105 |
 | features/admin/src/pages/mail-setup/components/MailSqlDialog.tsx | component | 97 |
@@ -60,13 +60,13 @@
 | Button | onClick | handleOk | jsx | features/admin/src/pages/mail-setup/components/MailContentDialog.tsx | 74 |
 | Button | onClick | closeContentDialog | jsx | features/admin/src/pages/mail-setup/components/MailContentDialog.tsx | 82 |
 | DataGrid | gotFocus | onFocus | jsx | features/admin/src/pages/mail-setup/components/MailMessageGrid.tsx | 68 |
-| InputField | onChange | <arrow> setReceiverSearchParams | jsx | features/admin/src/pages/mail-setup/components/MailReceiverPanel.tsx | 88 |
-| InputField | onChange | <arrow> setReceiverSearchParams | jsx | features/admin/src/pages/mail-setup/components/MailReceiverPanel.tsx | 98 |
-| Button | onClick | onSearchReceiver | jsx | features/admin/src/pages/mail-setup/components/MailReceiverPanel.tsx | 102 |
-| Button | onClick | onAddReceiver | jsx | features/admin/src/pages/mail-setup/components/MailReceiverPanel.tsx | 120 |
-| Button | onClick | onRemoveReceiver | jsx | features/admin/src/pages/mail-setup/components/MailReceiverPanel.tsx | 123 |
-| InputField | onChange | <arrow>  | jsx | features/admin/src/pages/mail-setup/components/MailReceiverPanel.tsx | 134 |
-| DataGrid | gotFocus | onSelReceiverFocus | jsx | features/admin/src/pages/mail-setup/components/MailReceiverPanel.tsx | 147 |
+| InputField | onChange | <arrow> setReceiverSearchParams | jsx | features/admin/src/pages/mail-setup/components/MailReceiverPanel.tsx | 89 |
+| InputField | onChange | <arrow> setReceiverSearchParams | jsx | features/admin/src/pages/mail-setup/components/MailReceiverPanel.tsx | 100 |
+| Button | onClick | onSearchReceiver | jsx | features/admin/src/pages/mail-setup/components/MailReceiverPanel.tsx | 104 |
+| Button | onClick | onAddReceiver | jsx | features/admin/src/pages/mail-setup/components/MailReceiverPanel.tsx | 122 |
+| Button | onClick | onRemoveReceiver | jsx | features/admin/src/pages/mail-setup/components/MailReceiverPanel.tsx | 125 |
+| InputField | onChange | <arrow>  | jsx | features/admin/src/pages/mail-setup/components/MailReceiverPanel.tsx | 136 |
+| DataGrid | gotFocus | onSelReceiverFocus | jsx | features/admin/src/pages/mail-setup/components/MailReceiverPanel.tsx | 149 |
 | SearchArea | onSearch | onSearch | jsx | features/admin/src/pages/mail-setup/components/MailSetupForm.tsx | 45 |
 | CustomDropdown | onChange | <arrow> setSearchParams | jsx | features/admin/src/pages/mail-setup/components/MailSetupForm.tsx | 61 |
 | CustomDropdown | onChange | <arrow> setSearchParams | jsx | features/admin/src/pages/mail-setup/components/MailSetupForm.tsx | 95 |

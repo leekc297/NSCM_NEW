@@ -3,7 +3,7 @@
   "at": "2026-12-01T18:07:03+09:00",
   "ms": 1796116023316,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "wave own failure goes to repair diagnosis",
   "title": "병렬 반영에서 안 자체가 실패하면 같은 안을 다시 반영하지 않고 반영 실패 진단으로 넘김",
   "evidence": "orch-improve.js:670, 751, 752 · orch-selfcheck.js:985, 987 · orch-propstate.js lastFailMs · orch-usercheck.js:253~256(U11 은 '반영 실패' 줄이 없으면 등록 시각을 실패 시각으로 씀). 사례 = 20261201014325_SELF_2, 20261130221219_SELF, 20261201015106_SELF, 20261201015105_SELF(진단 없이 다시 반영해 실패), 20261130112710_SELF_2(다시 반영해 통과). 진단 사다리 묶음 L3|usercheck|U21. 관련 대기 안: 20261201051946_SELF(waveBack 의 사람 승인 유지), 20261201160653_VISION(followups 등록 시점)이 같은 함수를 고치므로 고치기 직전에 다시 읽음. 원인 2 는 20261201162150_SELF 가 맡음. · 진단 사다리 묶음 L3|usercheck|U21",
@@ -64,7 +64,54 @@
   "levelWhy": "사용자 지적 U21 감지기가 11-26 18:23 해결 뒤 12-01 다시 걸림. 같은 원인(병렬 실패 뒤 진단 없이 다시 반영)의 다시 실패 4건(5건 중). 자동 반영 실패 처리 경로 변경이라 core",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T06:39:54+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T06:40:01+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 171/171개 파일 통과(PASS 4087, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 06:38:40), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261203_self0639"
+    },
+    {
+      "at": "2026-12-03T06:40:06+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T06:48:25+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 172/172개 파일 통과(PASS 4102, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 3개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js · 창 다시 로드 뒤 적용 orch-improve.js, orch-propstate.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-03T06:48:25+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 2건(합격 판정에서 뺌): v3 112710_SELF_2 = 검증 항목 fail)을 병렬 묶음에 넣으면 5건 다 다음 기록이 '반영 실패 진단'이고 그 앞의 '반영 시작'은 0건. (다음 실행이 있어야 확인) / v10 반영 뒤 확인(합격 판정에서 뺌): 창 다시 로드 뒤 병렬에서 검증 실패 또는 반영 안 됨으로 되돌린 안 중 다음 기록이 '반영 시작'인 건수 0 (창 다시 로드 뒤 확인)"
+    },
+    {
+      "at": "2026-12-03T06:48:25+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 8건, 반영 뒤 확인 2건. 2026-12-03 06:41:48 반영 전: t_orch_propstate 13 PASS ALL PASS, t_orch_wave 31 PASS ALL PASS, t_wave_own_fail.js 없음, doc_style orch-improve 0 · orch-propstate 0 · orch-usercheck 0. 반영 뒤(~06:45:30): node --check 4개 파일 SYNTAX OK, t_wave_own_fail ALL PASS('반영 실패 진단 5/5건, 반영 시작 0건', '종전 동작 반영 시작 5/5건'), t_ · 변경 6개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/orch-usercheck.js.style.csv, tools/VibeManager/test/t_wave_own_fail.js",
+      "log": ".vibe\\logs\\2026-12-03T06-40-06_claude_orch.log",
+      "sec": 364,
+      "costUsd": 2.2395492,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-propstate.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_propstate.js",
+        "tools/VibeManager/test/t_wave_own_fail.js"
+      ]
+    },
+    {
+      "at": "2026-12-03T07:26:03+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-03T07:24:58+09:00"
+    }
+  ],
   "newFiles": [
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
@@ -145,7 +192,112 @@
     "tools/VibeManager/test/t_u33_consult.js",
     "tools/VibeManager/test/t_usercheck_u17_u28.js"
   ],
-  "waitNote": "BATCH JOB B20261202_100507 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796177192009,
-  "batchWait": "B20261202_100507"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796247593492,
+  "autoFp": "d89b98c735",
+  "applyStartMs": 1796247606101,
+  "postChecks": [
+    {
+      "n": 3,
+      "text": "112710_SELF_2 = 검증 항목 fail)을 병렬 묶음에 넣으면 5건 다 다음 기록이 '반영 실패 진단'이고 그 앞의 '반영 시작'은 0건.",
+      "why": "다음 실행이 있어야 확인",
+      "status": "open",
+      "at": "2026-12-03T06:46:13+09:00"
+    },
+    {
+      "n": 10,
+      "text": "반영 뒤 확인(합격 판정에서 뺌): 창 다시 로드 뒤 병렬에서 검증 실패 또는 반영 안 됨으로 되돌린 안 중 다음 기록이 '반영 시작'인 건수 0",
+      "why": "창 다시 로드 뒤 확인",
+      "status": "open",
+      "at": "2026-12-03T06:46:13+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-03T06:46:13+09:00",
+    "verified": true,
+    "text": "실행 통과 8건, 반영 뒤 확인 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 172/172개 파일 통과(PASS 4102, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261203_self0639",
+  "needsReload": true,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [
+    "orch-improve.js",
+    "orch-propstate.js"
+  ],
+  "appliedMs": 1796248104948,
+  "synced": [
+    "orch-improve.js",
+    "orch-propstate.js",
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node test/t_wave_own_fail.js . (cwd tools/VibeManager): 반영 전 파일 없음 → 반영 뒤 ALL PASS(15개 PASS)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "t_wave_own_fail.js 묶음 재현: 사건 5건 모양(a=applied false, b~e=검증 항목 fail)을 approveWave → 5건 apply-failed, noWave. repairFailedNext 뒤 '병렬 실패 뒤 다음 기록 반영 실패 진단 5/5건, 그 앞 반영 시작 0건' PASS"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "t_wave_own_fail.js selfRepairEnabled false(종전 waveBack 경로) 재현: '종전 동작: 병렬 실패 뒤 진단 없이 반영 시작 5/5건' PASS. 옛 코드 .bak 에 직접 돌리는 확인은 임시 폴더 복사 명령이 권한에서 막혀 하지 않음"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "t_wave_own_fail.js: retry = pending, noWave, bt.noPar '1건씩' → im.approve 로 1건 반영 완료 PASS. revise = 원래 안 superseded, 고친 안 pending PASS"
+      },
+      {
+        "n": 6,
+        "result": "pass",
+        "note": "t_wave_own_fail.js: Claude exit 안과 게이트 어긋남 안 = pending PASS, by 사용자 안 = pending PASS, selfRepairEnabled false = 5건 pending PASS"
+      },
+      {
+        "n": 7,
+        "result": "pass",
+        "note": "t_wave_own_fail.js: U11(DETECTORS.repairRetry) 등록 8시간 전, 병렬 실패 1분 전 → fail 0건, 7시간 뒤 1건 PASS"
+      },
+      {
+        "n": 8,
+        "result": "pass",
+        "note": "node test/t_orch_propstate.js .: 반영 전 13 PASS(병렬 실패 줄 시험 0) → 반영 뒤 14 PASS, '병렬 실패 줄 = lastFailMs 에 잡힘' 1줄, ALL PASS"
+      },
+      {
+        "n": 9,
+        "result": "pass",
+        "note": "node test/t_orch_wave.js .: 반영 전 31 PASS ALL PASS → 반영 뒤 31 PASS ALL PASS(기존 시험 미변경)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-improve.js",
+      "tools/VibeManager/orch-propstate.js",
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/test/t_orch_propstate.js",
+      "tools/VibeManager/test/t_wave_own_fail.js"
+    ],
+    "verify_result": "2026-12-03 06:41:48 반영 전: t_orch_propstate 13 PASS ALL PASS, t_orch_wave 31 PASS ALL PASS, t_wave_own_fail.js 없음, doc_style orch-improve 0 · orch-propstate 0 · orch-usercheck 0. 반영 뒤(~06:45:30): node --check 4개 파일 SYNTAX OK, t_wave_own_fail ALL PASS('반영 실패 진단 5/5건, 반영 시작 0건', '종전 동작 반영 시작 5/5건'), t_orch_propstate 14 PASS ALL PASS, t_orch_wave 31 PASS ALL PASS, t_orch_usercheck ALL PASS(U11 5줄 PASS), doc_style 'orch-improve.js | 문장 200 | 위반 0', 'orch-propstate.js | 문장 0 | 위반 0', 'orch-usercheck.js | 문장 269 | 위반 0'",
+    "note": "실패 분기는 지금 orch-improve.js:791 에 있음(개선안의 751행에서 밀림). 새 함수 waveOwnFail 을 waveBack 뒤에 둠. selfRepairEnabled 판정 = cfg().selfRepairEnabled === false 면 종전 처리(harness 에 값이 없으면 orch-selfcheck 기본값 true 와 같게 켜진 것으로 봄). repairFailedNext, U21, 폴더 4개 제한, 깊이 3번 제한은 고치지 않음. targets 의 나머지 시험 파일은 고칠 필요가 없어 그대로 둠. git diff 의 orch-improve.js 83줄, orch-usercheck.js 18줄 중 이번에 고친 줄 밖은 마지막 백업 커밋 뒤 다른 작업이 고친 줄이고 손대지 않음. 옛 코드(.bak_20261203_self0639)에 새 시험을 돌려 실패를 보는 확인은 임시 폴더 복사 명령이 권한에서 막혀 하지 않음."
+  },
+  "snap": "prop_20261201180703_SELF",
+  "effectiveMs": 1796250298828,
+  "effectiveAt": "2026-12-03T07:24:58+09:00"
 }

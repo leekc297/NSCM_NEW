@@ -24,7 +24,7 @@ const stamp = () => { const d = new Date(); return `${d.getFullYear()}${two(d.ge
 const mod = n => { if (opts.mods && opts.mods[n]) return opts.mods[n]; try { return require(`./${n}`); } catch (e) { errlog.note('orch-vision', `require ${n}`, e); return null; } };
 const DEF = { visionEnabled: true, visionEveryDays: 1, visionAutoApply: false, visionMaxPerRun: 8 }; // 2026-11-26 사용자 지시('VMO 기능에 한계 없음 · 기능 개선과 추가 · UI MODE 준비 · UI/UX 추천'): 관점 3개를 더해 상한 5 → 8
 /** harness.json orch 절 위에 환경설정(VS Code 설정 · opts.settings) 값을 덮는다. 일수는 1 이상 */
-function cfg() { const h = readJson(path.join(P().root, 'tools', 'Harness', 'harness.json'), {}); let s = {}; try { s = opts.settings ? opts.settings() || {} : {}; } catch { s = {}; } const c = Object.assign({}, DEF, (h && h.orch) || {}, s); c.visionEveryDays = Math.max(1, Number(c.visionEveryDays) || 1); return c; }
+function cfg() { const h = readJson(require('./vibe-ctx').harnessFileOf(P()), {}); let s = {}; try { s = opts.settings ? opts.settings() || {} : {}; } catch { s = {}; } const c = Object.assign({}, DEF, (h && h.orch) || {}, s); c.visionEveryDays = Math.max(1, Number(c.visionEveryDays) || 1); return c; }
 const say = (kind, o) => { const m = Object.assign({ type: 'vision', kind }, o || {}); for (const fn of listeners) { try { fn(m); } catch (e) { errlog.note('orch-vision', 'listener', e); } } };
 function on(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 function ladderSummary() { try { const l = require('./orch-ladder'); if (!l.ready()) l.init({ paths: () => P() }); return l.summary(); } catch (e) { errlog.note('orch-vision', 'ladder', e); return null; } } // 2026-11-20 진단 사다리 요약(Overview)

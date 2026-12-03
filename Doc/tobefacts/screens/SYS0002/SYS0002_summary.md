@@ -10,7 +10,7 @@
 | features/admin/src/pages/user-management/components/AssignGroupModal.module.scss | component | 68 |
 | features/admin/src/pages/user-management/components/AssignGroupModal.tsx | component | 105 |
 | features/admin/src/pages/user-management/components/UserManagementForm.module.scss | component | 9 |
-| features/admin/src/pages/user-management/components/UserManagementForm.tsx | component | 107 |
+| features/admin/src/pages/user-management/components/UserManagementForm.tsx | component | 109 |
 | features/admin/src/pages/user-management/components/UserManagementGrid.module.scss | component | 8 |
 | features/admin/src/pages/user-management/components/UserManagementGrid.tsx | component | 170 |
 | features/admin/src/pages/user-management/index.ts | index | 2 |
@@ -37,10 +37,10 @@
 |---|---|---|---|---|---|
 | Button | onClick | onClose | jsx | features/admin/src/pages/user-management/components/AssignGroupModal.tsx | 97 |
 | SearchArea | onSearch | setFilters | jsx | features/admin/src/pages/user-management/components/UserManagementForm.tsx | 24 |
-| InputField | onChange | <arrow> setSearchParams | jsx | features/admin/src/pages/user-management/components/UserManagementForm.tsx | 36 |
-| InputField | onChange | <arrow> setSearchParams | jsx | features/admin/src/pages/user-management/components/UserManagementForm.tsx | 50 |
-| CustomDropdown | onChange | <arrow> setSearchParams | jsx | features/admin/src/pages/user-management/components/UserManagementForm.tsx | 71 |
-| CustomDropdown | onChange | <arrow> setSearchParams | jsx | features/admin/src/pages/user-management/components/UserManagementForm.tsx | 94 |
+| InputField | onChange | <arrow> setSearchParams | jsx | features/admin/src/pages/user-management/components/UserManagementForm.tsx | 37 |
+| InputField | onChange | <arrow> setSearchParams | jsx | features/admin/src/pages/user-management/components/UserManagementForm.tsx | 52 |
+| CustomDropdown | onChange | <arrow> setSearchParams | jsx | features/admin/src/pages/user-management/components/UserManagementForm.tsx | 73 |
+| CustomDropdown | onChange | <arrow> setSearchParams | jsx | features/admin/src/pages/user-management/components/UserManagementForm.tsx | 96 |
 | DataGrid | formatItem | handleFormatItem | jsx | features/admin/src/pages/user-management/components/UserManagementGrid.tsx | 147 |
 | AssignGroupModal | onClose | <arrow> setOpenAssignGroupModal | jsx | features/admin/src/pages/user-management/components/UserManagementGrid.tsx | 165 |
 

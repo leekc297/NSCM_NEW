@@ -213,10 +213,14 @@ def gate(mid):
     """2026-11-25 해소 게이트: 해소 원장(unverified_worklist) 열린 행 0 이면 통과. 원장이 없으면 종전 해소 확인 결과(unverified_settle.json)"""
     rows, m = wl_refresh(mid)
     if rows:
+        import unverified_resolve as U
+        gd = [w for w in rows if w['state'] == 'open' and w['kind'] == '가이드']
         if not m['open']:
             print(f"[OK] 미검증 해소 게이트 통과: 해소 원장 {m['total']}행 중 열린 행 0 · 닫힘·결정 {m['closed']} · AI 후보 열림 {m.get('open_ai', 0)}(판정 영향 없음, 보완 후보)", flush=True)
+            if gd:
+                print(f"[INFO] FE 가이드로 남긴 {len(gd)}행은 미검증 그대로(DB MODE, 화면 폴더 수정 뒤 재측정): {', '.join(w['row_id'] for w in gd[:20])}", flush=True)
             return 0
-        op = [w for w in rows if w['state'] == 'open' and w['kind'] not in ('집계', 'AI후보', '다음측정')]
+        op = U.wl_blocking(mid, rows)
         print(f"[ERROR] 미검증 해소 전: 열린 행 {len(op)} — 행마다 시도 횟수와 닫는 방법", flush=True)
         for w in op[:40]:
             print(f"  - {w['row_id']} {w['rule_id']} · 유형 {w['kind']} · 시도 {w.get('tries') or 0}회 · {w.get('close_by', '')[:80]}", flush=True)

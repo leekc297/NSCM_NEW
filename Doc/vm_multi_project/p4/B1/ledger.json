@@ -1,0 +1,1283 @@
+{
+  "bundle": "B1",
+  "made": "2026-12-03 01:21:46",
+  "repo": "C:\\Projects\\NSCM",
+  "source": "targets.csv group=검증 도구",
+  "rule": "sha256 = 파일 바이트 전체. 사본 = backup/<상대 경로>. exists false = 원장 때 없던 파일(되돌리기 때 삭제)",
+  "count": 212,
+  "exists": 212,
+  "files": [
+    {
+      "file": "tools/Harness/actions-checklist.js",
+      "exists": true,
+      "sha256": "9a83869eee96a7d9a1dfaeb1e95a7f8d89dd87fab0bbe9bd51c0771e6cfc1936",
+      "size": 2424
+    },
+    {
+      "file": "tools/Harness/check-pkg.js",
+      "exists": true,
+      "sha256": "c6c4dbb4e2a7a2e423b393521abdb276c9b575e5bf1cf04966b0cfcbf360e1be",
+      "size": 13763
+    },
+    {
+      "file": "tools/Harness/check.js",
+      "exists": true,
+      "sha256": "50828aae870dbcb8bf4603ced228cc24fcb3acf6588de5f4cfc588216a0eb7c6",
+      "size": 86703
+    },
+    {
+      "file": "tools/Harness/gap.js",
+      "exists": true,
+      "sha256": "7342354b7edd9617ced2824555a5cf64c1423faf25f59a1d2bd674e036a1efae",
+      "size": 26125
+    },
+    {
+      "file": "tools/Harness/gen-pkg.js",
+      "exists": true,
+      "sha256": "d6d8247dd09ed9cf0dd3c2a07472329fb6775c1237ae5715d1419eb9c8553d49",
+      "size": 12520
+    },
+    {
+      "file": "tools/Harness/gen-register-sql.js",
+      "exists": true,
+      "sha256": "ab500812166de66ad108115b130232ff44fb3af6327a9df9bf54d13a4fd5383a",
+      "size": 23372
+    },
+    {
+      "file": "tools/Harness/gen.js",
+      "exists": true,
+      "sha256": "a6b5a334a3a9742db73d144e3fb4bc94b8dc60d6e4ec88fd5f3576acdb9bf9ab",
+      "size": 31388
+    },
+    {
+      "file": "tools/Harness/mine-examples.js",
+      "exists": true,
+      "sha256": "8318e2307f414724f2762e6c26f9f9648328814c24750b8fec0c8f6a3836d632",
+      "size": 4039
+    },
+    {
+      "file": "tools/Harness/new-screen.ps1",
+      "exists": true,
+      "sha256": "736922b7646a9dd76ae63083ab01c19aa19cadc4ee075ff7341990e2df460fb4",
+      "size": 2803
+    },
+    {
+      "file": "tools/Harness/pipeline.js",
+      "exists": true,
+      "sha256": "f8cd7c384880dc534349118489731fd73d966802ae3a8c494643a7586e82e18b",
+      "size": 12241
+    },
+    {
+      "file": "tools/Harness/plan_release.js",
+      "exists": true,
+      "sha256": "864940bfe05b597f39f37cae2aaa3e174e2206cf4a9aff4bca1452df85038e7d",
+      "size": 3957
+    },
+    {
+      "file": "tools/Harness/plan_state.py",
+      "exists": true,
+      "sha256": "95de0444bd65250584500727e2f5a671ad276ec5a60151fe93318f05821980c7",
+      "size": 5928
+    },
+    {
+      "file": "tools/Harness/refs/build_search_cond.py",
+      "exists": true,
+      "sha256": "cf43ce6444f9802a6c94ca333c1a9c8374b537d39bb5e6e7139b2370338545e8",
+      "size": 26043
+    },
+    {
+      "file": "tools/Harness/repair-loop.js",
+      "exists": true,
+      "sha256": "c5854fc8492d1e16251b6012557f1e9b290bf7d825964e2d6bf37c9cd3fa99ee",
+      "size": 29290
+    },
+    {
+      "file": "tools/Harness/snapshot.js",
+      "exists": true,
+      "sha256": "65f43ebe501bae574df84fc1c32e9158262d8ddda7b9b318448c1d358c2a3e2d",
+      "size": 4124
+    },
+    {
+      "file": "tools/Harness/suggest-rules.js",
+      "exists": true,
+      "sha256": "29d314b29b3c4345b2046c33cee84b18ce509184641c6eacc38e231318ca0582",
+      "size": 6949
+    },
+    {
+      "file": "tools/Harness/test/t_gen_check_smoke.js",
+      "exists": true,
+      "sha256": "2eba4759361237c76b3ed1610d1a855a805fdb2dfd976d06581573a8c041c59a",
+      "size": 8818
+    },
+    {
+      "file": "tools/Harness/verify/_tmp_new_sort.py",
+      "exists": true,
+      "sha256": "f016cbd33e3d15b1032fd30f7ebef2ac5b2c8cf97f0429ba555bbd536dab2bc1",
+      "size": 10660
+    },
+    {
+      "file": "tools/Harness/verify/a1_live.py",
+      "exists": true,
+      "sha256": "dc597c2618c63c72abe773bdde4dfb5e65e017051f9e314368f91f8b5dd0ce76",
+      "size": 23915
+    },
+    {
+      "file": "tools/Harness/verify/ai_usage.py",
+      "exists": true,
+      "sha256": "0d793f3c8f990500e2f7c0ea7f570af0cc4ff376843497a319f377db15bfd59e",
+      "size": 6995
+    },
+    {
+      "file": "tools/Harness/verify/align_check.py",
+      "exists": true,
+      "sha256": "26e3536c4673c0f808396085e804c0ee9e856568850d5480f70787b44fc1d275",
+      "size": 8863
+    },
+    {
+      "file": "tools/Harness/verify/all_cols_check.py",
+      "exists": true,
+      "sha256": "b963c664cf0655ea507abe8bb194f0deb0ad1423ab114f3017696f6001f0c366",
+      "size": 15564
+    },
+    {
+      "file": "tools/Harness/verify/applicability.py",
+      "exists": true,
+      "sha256": "d23ce5d43e6296b4c8a7dd9eed92c1ba250cc30457c5d13443b6eed0296c2a85",
+      "size": 10347
+    },
+    {
+      "file": "tools/Harness/verify/asis_fp.py",
+      "exists": true,
+      "sha256": "41ac7339dbc7268b88b1aa752a322653fd8496df6c2cc415ead1ad368f98daa2",
+      "size": 6793
+    },
+    {
+      "file": "tools/Harness/verify/asis_layout.py",
+      "exists": true,
+      "sha256": "cad179885af1268f51502f048d7361ab8b31cd2668c47846b9f896c4a7ef3da6",
+      "size": 7806
+    },
+    {
+      "file": "tools/Harness/verify/asis_live.py",
+      "exists": true,
+      "sha256": "b494eb8d5d2d555fc720bb74a54ba5f0cf4b03c937f01c2c043ab5ab40208ecc",
+      "size": 9121
+    },
+    {
+      "file": "tools/Harness/verify/asis_live_auto.py",
+      "exists": true,
+      "sha256": "de632411102263427c4a6606daaacde53812fc6321bae8339bceb360a714dffa",
+      "size": 17517
+    },
+    {
+      "file": "tools/Harness/verify/asis_live_doc.py",
+      "exists": true,
+      "sha256": "c82c2eeca5d372a43cfacba39f1ec0b37ea403ebd77cd7514478415f4759ed99",
+      "size": 9358
+    },
+    {
+      "file": "tools/Harness/verify/asis_live_ingest.py",
+      "exists": true,
+      "sha256": "4b9385856afd01c07a0eea6a2e134aadb0ac3f2c88ac34620c7c05ef5295d831",
+      "size": 13866
+    },
+    {
+      "file": "tools/Harness/verify/asis_live_rows.py",
+      "exists": true,
+      "sha256": "143280809a401fc74612455dcb307432a86302e543dbe5fd120194f6fb94a3d9",
+      "size": 15691
+    },
+    {
+      "file": "tools/Harness/verify/asis_sem.py",
+      "exists": true,
+      "sha256": "1c0c1b70312d9f9b85d10cd0920e077d444f83a30d3279a306807376336951c3",
+      "size": 8948
+    },
+    {
+      "file": "tools/Harness/verify/asis_sp_src.py",
+      "exists": true,
+      "sha256": "1577d3ca90702f2fb51c5b91f52d1a5d9c7e331d5415b8e8010a5dcee3a03fa0",
+      "size": 6191
+    },
+    {
+      "file": "tools/Harness/verify/asislive_scan.py",
+      "exists": true,
+      "sha256": "9655040d0f2faa3ff1617f2a1dbaa5d8cbbdb146fedab7f5e30e622e3fda9f4f",
+      "size": 22501
+    },
+    {
+      "file": "tools/Harness/verify/b7_check.py",
+      "exists": true,
+      "sha256": "a710c7309304816170c5adda9c294f19551e1a449c179d6ab878c226c0e0145d",
+      "size": 11431
+    },
+    {
+      "file": "tools/Harness/verify/backlog_types.py",
+      "exists": true,
+      "sha256": "7d7a286fc300faf917a23183ede77643ad6b0c4fd3b387da0ae4a112dc551a01",
+      "size": 11608
+    },
+    {
+      "file": "tools/Harness/verify/bg_style_check.py",
+      "exists": true,
+      "sha256": "9edccc55ddfe9d32e28974fc3fe9d78b440ebdb002a586242c0931c049e3b49b",
+      "size": 5205
+    },
+    {
+      "file": "tools/Harness/verify/checker_defect_scan.py",
+      "exists": true,
+      "sha256": "1de2e515643ae816af7b86a50f64fd90fd13509cc314861400aa93120022328c",
+      "size": 65548
+    },
+    {
+      "file": "tools/Harness/verify/checker_regress.py",
+      "exists": true,
+      "sha256": "44b0ca0c9b124ea81f1ce174c21a35ff6945a7d093c8574ec3ce4befcb4a2212",
+      "size": 8166
+    },
+    {
+      "file": "tools/Harness/verify/checklist_run.py",
+      "exists": true,
+      "sha256": "3fb2455a7164040f9533970c96b8966cf7f4d2cb4c9f5fa726ba1c24087ee5ef",
+      "size": 40827
+    },
+    {
+      "file": "tools/Harness/verify/checklist_selftest.py",
+      "exists": true,
+      "sha256": "80e0dd11abcf6c2750137038e42ee3ed9e99dbaa62096235620e31c50d17a93a",
+      "size": 8414
+    },
+    {
+      "file": "tools/Harness/verify/chkspeed_scan.py",
+      "exists": true,
+      "sha256": "e6922f62d1b0ec4af1c99da7e8fa80aaf10d0afa27bd749d3eb7ad047497ccd6",
+      "size": 51862
+    },
+    {
+      "file": "tools/Harness/verify/cleanup_marker.py",
+      "exists": true,
+      "sha256": "723139da609feeba6deb47f6f6457d62fe6be6c380e81ebdd756f52da87127dd",
+      "size": 14375
+    },
+    {
+      "file": "tools/Harness/verify/combo_branch_filter.py",
+      "exists": true,
+      "sha256": "148d33da640abfec6217bfad72da6f96c6a8527c416a5b36a3b0704808a52166",
+      "size": 5658
+    },
+    {
+      "file": "tools/Harness/verify/combo_live_check.py",
+      "exists": true,
+      "sha256": "582423713d354038835a162481d13d75b52b13e16265bcca8391b5ebff947557",
+      "size": 10872
+    },
+    {
+      "file": "tools/Harness/verify/combo_oracle.py",
+      "exists": true,
+      "sha256": "737934888dfc018d77b181207118c6d3f09ecdb767ddeae7b7a6e1286ccdeb5d",
+      "size": 87403
+    },
+    {
+      "file": "tools/Harness/verify/cond_plan.py",
+      "exists": true,
+      "sha256": "0de0989e3901582a998e402cc6fa23fe66693d92c1764b79b87475685f8dfe02",
+      "size": 41187
+    },
+    {
+      "file": "tools/Harness/verify/coverage.py",
+      "exists": true,
+      "sha256": "dbebfcf01661afd7e804b2d10a77f20b068a825fc35843f815d3a696ee4d44c2",
+      "size": 11177
+    },
+    {
+      "file": "tools/Harness/verify/criteria_build.py",
+      "exists": true,
+      "sha256": "5ffab24ff67ac10267bf8aa40e141c22f2f2d591d2d56494dbc9bb581ca5b934",
+      "size": 43525
+    },
+    {
+      "file": "tools/Harness/verify/db_orphan_sessions.py",
+      "exists": true,
+      "sha256": "ec97faca54954f27e4d7093e4f6e00db7a48f59569d9b0297d4d832c048ad3da",
+      "size": 29421
+    },
+    {
+      "file": "tools/Harness/verify/db_ref_check.py",
+      "exists": true,
+      "sha256": "158280dbfec2fe671714a7f5057537c57e322f6f361dcd6f6dc3985b1e64b38e",
+      "size": 31861
+    },
+    {
+      "file": "tools/Harness/verify/db_snapshot.py",
+      "exists": true,
+      "sha256": "c9a8a0591adf619555aacbd9386a40e6248cb62cecabb6ddb6444180049c0269",
+      "size": 5277
+    },
+    {
+      "file": "tools/Harness/verify/dbq.py",
+      "exists": true,
+      "sha256": "31b934d070d058b0f497b6309f6ba32bc1a4a6ae6adee6d74d72b754f409b9a5",
+      "size": 1653
+    },
+    {
+      "file": "tools/Harness/verify/decide_apply.py",
+      "exists": true,
+      "sha256": "d8820c29ed2f9f1da2bcd46edeb6a0666fcd36443e7a864ff909d46c07450184",
+      "size": 18066
+    },
+    {
+      "file": "tools/Harness/verify/decisions.py",
+      "exists": true,
+      "sha256": "f341b05d464a65d2f9500acbe84de269dcb919491a8780bd37aae4001c73eaf9",
+      "size": 14525
+    },
+    {
+      "file": "tools/Harness/verify/dedup_general.py",
+      "exists": true,
+      "sha256": "6eba33e599e4ab2284231975c2b495a29d117766e60b0b2c3169427696daf587",
+      "size": 14325
+    },
+    {
+      "file": "tools/Harness/verify/dedup_pre.py",
+      "exists": true,
+      "sha256": "e5ec25c452d9515c011e7ae2db796597a831052d0e9d98b4aad7720ba587c6e1",
+      "size": 13951
+    },
+    {
+      "file": "tools/Harness/verify/dedup_same_measure.py",
+      "exists": true,
+      "sha256": "134829b9cec18233efe7402793bc8270b11cfa29ceb290d50c10ffb26720a0ec",
+      "size": 6813
+    },
+    {
+      "file": "tools/Harness/verify/dedup_screen.py",
+      "exists": true,
+      "sha256": "f0eccfe3310631d75c209017442ccdaf764aa77d6539fa01efd2ec69ec923218",
+      "size": 18012
+    },
+    {
+      "file": "tools/Harness/verify/defects_import.py",
+      "exists": true,
+      "sha256": "0c05c1f7b7ab6c1f145172b9c1fb2cd166945e3c05a05265396ddb22d369187f",
+      "size": 6286
+    },
+    {
+      "file": "tools/Harness/verify/defects_sources_merge.py",
+      "exists": true,
+      "sha256": "173903981403c1a4eb287ef504ac8cfdf6c00f507076090a560acfeb5cddf3ce",
+      "size": 11304
+    },
+    {
+      "file": "tools/Harness/verify/delta_scope.py",
+      "exists": true,
+      "sha256": "4f26b1a9c63d570888f6d49d7207107dda1731e0ddc25ec5a8a5d742c894a729",
+      "size": 38389
+    },
+    {
+      "file": "tools/Harness/verify/diagnose_layer.py",
+      "exists": true,
+      "sha256": "6a8d9fdafcbbe81eb564b8afd8b82976cfd9dfaf0b34c1386ba83e3d1f3a8ae4",
+      "size": 13234
+    },
+    {
+      "file": "tools/Harness/verify/dict_sweep.py",
+      "exists": true,
+      "sha256": "5d12af9a03fb0acd84581fb1b3612a31df19f5d0cb35410610b599a804618ed5",
+      "size": 3973
+    },
+    {
+      "file": "tools/Harness/verify/diff_ingest.py",
+      "exists": true,
+      "sha256": "d58f454b5f0019caad03054b943ff0104e944337cc43993a7aeeab4719c7b80c",
+      "size": 12604
+    },
+    {
+      "file": "tools/Harness/verify/diff_verify.py",
+      "exists": true,
+      "sha256": "8dc063edfe064ebe29e2282affec0f01cfb318101ef94449c4739f9037b68213",
+      "size": 46230
+    },
+    {
+      "file": "tools/Harness/verify/display_sort_check.py",
+      "exists": true,
+      "sha256": "dc80ec1673efe7b15ed502d86f713245db3e4a3ecb533fa3a7c451e2570c5fcc",
+      "size": 4411
+    },
+    {
+      "file": "tools/Harness/verify/doc_patterns.py",
+      "exists": true,
+      "sha256": "6ba887b550d90dbfc70c30b8f3d14b3db09f1313d55c50ddddf6abecdab74f11",
+      "size": 10449
+    },
+    {
+      "file": "tools/Harness/verify/doc_proof.py",
+      "exists": true,
+      "sha256": "b18fc6bc22f2bb54a124e70a16c521174514770fcb77184fb27cb99a341f0c56",
+      "size": 13662
+    },
+    {
+      "file": "tools/Harness/verify/dup_audit.py",
+      "exists": true,
+      "sha256": "8e4a022307614550a3e483ad2119693b52746fb457d59ce910cba0d88c70565b",
+      "size": 10168
+    },
+    {
+      "file": "tools/Harness/verify/e2e_paths.py",
+      "exists": true,
+      "sha256": "b82a9d27c8f596fcab458d94fcf3282c6a71dab2f5764b64a6c09e27920664c3",
+      "size": 4177
+    },
+    {
+      "file": "tools/Harness/verify/e2e_reuse.py",
+      "exists": true,
+      "sha256": "16da46b4bde9f551c840e8aec15df5985c5abb07f74ff4d33d08655a76cf33ff",
+      "size": 37035
+    },
+    {
+      "file": "tools/Harness/verify/e2e_shard.py",
+      "exists": true,
+      "sha256": "72eed19022beb46f171511b76b81ad625f4c5cc96e91fc10c6b70992e99a3df3",
+      "size": 95461
+    },
+    {
+      "file": "tools/Harness/verify/e2e_suite.py",
+      "exists": true,
+      "sha256": "d2af6133b8ef16ecb8d1ebb9f17d55ddbd92b593d2acd1374eb1e19e9d891db7",
+      "size": 17234
+    },
+    {
+      "file": "tools/Harness/verify/e2e_suite_ingest.py",
+      "exists": true,
+      "sha256": "9576bc7e20666fcc467247ad705d23150a4f1ac2d0d4c308c35de60ccbc84ec7",
+      "size": 20641
+    },
+    {
+      "file": "tools/Harness/verify/eg_chain.py",
+      "exists": true,
+      "sha256": "dcb4152383bba052aaa46cab9ee141dcb0c3bc65ccf1e3a5d6b726fe55d9a55b",
+      "size": 39347
+    },
+    {
+      "file": "tools/Harness/verify/eg_ingest.py",
+      "exists": true,
+      "sha256": "6497c46bc8207b285c1b23a3881f5cc0c2b06d33824ccebd0ee9fb2144dbb1d2",
+      "size": 28644
+    },
+    {
+      "file": "tools/Harness/verify/engine_audit.py",
+      "exists": true,
+      "sha256": "5fb1f6dea0e8bacc981bc94c6cc4de887d69c8aee7ecd2f1e446c4e94ee50350",
+      "size": 4513
+    },
+    {
+      "file": "tools/Harness/verify/engine_gap_cluster.py",
+      "exists": true,
+      "sha256": "83735d99dbc55bbf1785545b9cc72ff4bfa56dc982b995d286ce689c12abf0ce",
+      "size": 3472
+    },
+    {
+      "file": "tools/Harness/verify/engine_gap_merge.py",
+      "exists": true,
+      "sha256": "7287c0f916cd49106366262598373e3bc9d82f8f3fc701daa8aad4aa28ea8ebf",
+      "size": 3164
+    },
+    {
+      "file": "tools/Harness/verify/engine_gate.py",
+      "exists": true,
+      "sha256": "71bf082acc2e2e15105d413cc5607495115d3b7ed060f2480027b008a369c430",
+      "size": 21096
+    },
+    {
+      "file": "tools/Harness/verify/engine_selfcheck.py",
+      "exists": true,
+      "sha256": "02400428c2fed8a6c38bd2c1c91447438610037aba619bca99fac574d56c66af",
+      "size": 20109
+    },
+    {
+      "file": "tools/Harness/verify/evidence_check.py",
+      "exists": true,
+      "sha256": "d0db62899ef03d9d5e18206d314cc89d99a40648e3e97d9825f19c9462606560",
+      "size": 5712
+    },
+    {
+      "file": "tools/Harness/verify/excel_stage_clean.py",
+      "exists": true,
+      "sha256": "c601e63d568d9c17a93fb970e6d57564cc43bdabdf7e5ab2b3376ee296717194",
+      "size": 4083
+    },
+    {
+      "file": "tools/Harness/verify/expect_rows.py",
+      "exists": true,
+      "sha256": "6d571f6002decb9b49f6fd40f61ae819961db9804392c1068221eda00edf8fc0",
+      "size": 8858
+    },
+    {
+      "file": "tools/Harness/verify/f10_check.py",
+      "exists": true,
+      "sha256": "b89482a5ea5df6ff1add50b9590121c69f886a94bef3d2b993e1034e8ec8ed2f",
+      "size": 11425
+    },
+    {
+      "file": "tools/Harness/verify/facts_append_tables.py",
+      "exists": true,
+      "sha256": "fa98d3286988bbe5a84b626e4d3caeb367122b053a65bd66abcbf4fdb109972e",
+      "size": 5740
+    },
+    {
+      "file": "tools/Harness/verify/facts_auth.py",
+      "exists": true,
+      "sha256": "a05f69f46d79874e489b10fe7f1f7f5f4005882250d61f06edb0a2d9d1d96ef4",
+      "size": 24386
+    },
+    {
+      "file": "tools/Harness/verify/facts_auth_combo.py",
+      "exists": true,
+      "sha256": "79c3ffca14fd6a514e81e72b60636b149c28d8521eb81be1a3c754e3aa1991ed",
+      "size": 4694
+    },
+    {
+      "file": "tools/Harness/verify/facts_auth_db.py",
+      "exists": true,
+      "sha256": "d6cf268aaf2290e9151fe635a726ba0f9f2e38ddde48992fed337fd53f136c5c",
+      "size": 12221
+    },
+    {
+      "file": "tools/Harness/verify/facts_cellclear.py",
+      "exists": true,
+      "sha256": "0f03d7b44f7187c300355042cf1dbac88f14ecff14077c3df755fb6118f6005f",
+      "size": 5436
+    },
+    {
+      "file": "tools/Harness/verify/facts_cellrules.py",
+      "exists": true,
+      "sha256": "ca9f5256cb1a94328c59ffa5f26e6ad904a847c2d44191211d6e106e26cce6f5",
+      "size": 24195
+    },
+    {
+      "file": "tools/Harness/verify/facts_combosrc.py",
+      "exists": true,
+      "sha256": "8f0e542b81f219b1208042ad38e1b06908530279f8a9962427176c928297cc87",
+      "size": 47518
+    },
+    {
+      "file": "tools/Harness/verify/facts_combovalues.py",
+      "exists": true,
+      "sha256": "c1fb4c6e2fb92810091dcc6f6d112ea6eb3be541572daa9b09e5c423600bdb15",
+      "size": 5615
+    },
+    {
+      "file": "tools/Harness/verify/facts_defcols.py",
+      "exists": true,
+      "sha256": "fb1ff48b07b733598181e7546fef46ad127d790fc21c79e33c20878eb95b9f4c",
+      "size": 13255
+    },
+    {
+      "file": "tools/Harness/verify/facts_dyncols.py",
+      "exists": true,
+      "sha256": "39880991f77ebb61bf8a7977dbf4d366aea04c01f46babda609f9a33c248ee80",
+      "size": 11090
+    },
+    {
+      "file": "tools/Harness/verify/facts_gridcols.py",
+      "exists": true,
+      "sha256": "4b120b209ee7f61a68f23ab685e5ecadd0c2af854c484cb612a21dfdb1c6fa8e",
+      "size": 10207
+    },
+    {
+      "file": "tools/Harness/verify/facts_lockrules.py",
+      "exists": true,
+      "sha256": "0ec5112fa615df598f4197c1d88c3484b70c3387d8ea16d197ed29170ee63153",
+      "size": 235431
+    },
+    {
+      "file": "tools/Harness/verify/facts_popup.py",
+      "exists": true,
+      "sha256": "85ed601332d9869c7f4d31045a618b58c7d089019fd89f9c3346eda578cd5795",
+      "size": 23324
+    },
+    {
+      "file": "tools/Harness/verify/facts_popup_golden.py",
+      "exists": true,
+      "sha256": "6380706e752b4501dc81306ea749a06d90ca32461896def6621f3e793b0a5d71",
+      "size": 8024
+    },
+    {
+      "file": "tools/Harness/verify/facts_popup_meta.py",
+      "exists": true,
+      "sha256": "9bd2a9a64191e596434e8f8d5514d30278c7c8663fdf7c14ae92cc39f079e1c7",
+      "size": 3606
+    },
+    {
+      "file": "tools/Harness/verify/facts_prereq.py",
+      "exists": true,
+      "sha256": "4159a2d1129cdaf0b33f8de9892815617eeb60c88f813d5867c7e76b3ea7e674",
+      "size": 7213
+    },
+    {
+      "file": "tools/Harness/verify/facts_scan.py",
+      "exists": true,
+      "sha256": "88110f71f86c1470e166251f60e2c0a6dbf3aceb5535c9ea1df97fa5dfd98319",
+      "size": 27309
+    },
+    {
+      "file": "tools/Harness/verify/facts_sortrules.py",
+      "exists": true,
+      "sha256": "3fce36b9e28e48a67e078d48c8dcf46d7ee75ddb0bae599eeaae1ce4efc2cf45",
+      "size": 19370
+    },
+    {
+      "file": "tools/Harness/verify/fe_gate.py",
+      "exists": true,
+      "sha256": "1eee5844720c4722ef9b45611d5c0272c6c25b902c4d51c16369b597b3b17e28",
+      "size": 9924
+    },
+    {
+      "file": "tools/Harness/verify/feature_inventory.py",
+      "exists": true,
+      "sha256": "0ed08678cb1153e56ab95aefb607733fbaa432f7a72c5f9a74b2b9c0678c4d0b",
+      "size": 12900
+    },
+    {
+      "file": "tools/Harness/verify/form_scen_gen.py",
+      "exists": true,
+      "sha256": "12d8bfb82a918a3ba8c7bd9459d847090358ca7fe538e810455ffd0dcf81994f",
+      "size": 104106
+    },
+    {
+      "file": "tools/Harness/verify/formscen_scan.py",
+      "exists": true,
+      "sha256": "ad562634d44f28e185201f7e96f362ae891e13a57c9c110939f285830c80ab33",
+      "size": 10947
+    },
+    {
+      "file": "tools/Harness/verify/g2_asis.py",
+      "exists": true,
+      "sha256": "aad0491e2a70a9a0133e668a44dc866b8a899a949c85d07cb1d8734c68d27e57",
+      "size": 5170
+    },
+    {
+      "file": "tools/Harness/verify/gap267_setprice_run.py",
+      "exists": true,
+      "sha256": "5644195cf8e4c8eed1b98f04341fe83e1eda7466e2f827bff5e23f9db71f3be6",
+      "size": 9420
+    },
+    {
+      "file": "tools/Harness/verify/gen_candidate_scan.py",
+      "exists": true,
+      "sha256": "904e9220ad2893b44b941d4c2e7814f5b8a27d27c3a04b46f5df6a69927dbe06",
+      "size": 21915
+    },
+    {
+      "file": "tools/Harness/verify/gen_cleanup_spec.py",
+      "exists": true,
+      "sha256": "bb7fecca3265d5c6bb7c01c74286abda515ec5730cf66f4022ec0d4bcd7f6890",
+      "size": 10291
+    },
+    {
+      "file": "tools/Harness/verify/gen_expect.py",
+      "exists": true,
+      "sha256": "cd692799a4c02a4131c28e096fbeb71a45ed7a787c6683501927fa91c0245ca3",
+      "size": 82098
+    },
+    {
+      "file": "tools/Harness/verify/gen_expect_recall.py",
+      "exists": true,
+      "sha256": "546c5d36953b93cca2ecbad4e02efe00c1e2002986811d58344bc9a353d6ada1",
+      "size": 3457
+    },
+    {
+      "file": "tools/Harness/verify/gen_param_map.py",
+      "exists": true,
+      "sha256": "bb44c1f6fc4b71a3277362216da9d6d80cd59f27e34cf4bf08d4c9aa55c7bdd1",
+      "size": 36179
+    },
+    {
+      "file": "tools/Harness/verify/gen_param_map_manual.py",
+      "exists": true,
+      "sha256": "0c26f4c2e91ef77333f264982deeb404802f7aecbc15a0d2055604c2d9bd4997",
+      "size": 4786
+    },
+    {
+      "file": "tools/Harness/verify/grid_absent_guard.py",
+      "exists": true,
+      "sha256": "0a3e2ba545837018c1ef6f91f5eaf7d057c845ebd4d234dd1544e57aed0671f6",
+      "size": 13276
+    },
+    {
+      "file": "tools/Harness/verify/guess_scan.py",
+      "exists": true,
+      "sha256": "e8b70b55a96c10da7813ab5fa774c1f5a9f59503cca1f829952b607a9caf2820",
+      "size": 17580
+    },
+    {
+      "file": "tools/Harness/verify/i18n_lang_check.py",
+      "exists": true,
+      "sha256": "013e3dd96851d75b3b59d88e44d3f5f38ef369eebfa5545f11ad43ec304aaae6",
+      "size": 16254
+    },
+    {
+      "file": "tools/Harness/verify/i18n_static.py",
+      "exists": true,
+      "sha256": "1027df95e496348741568461c860b7e909abe1b7897264fcb6e88d04ad30bd20",
+      "size": 13998
+    },
+    {
+      "file": "tools/Harness/verify/impl_engine.py",
+      "exists": true,
+      "sha256": "aa04f015b9f4409f2a3704d22135718084658aea3123c861d2b1be49f2518df2",
+      "size": 16105
+    },
+    {
+      "file": "tools/Harness/verify/improve_discover.py",
+      "exists": true,
+      "sha256": "30376e0e41b7793287721d8572913027f4691103530465a0d1df3c6c2106c7b8",
+      "size": 37889
+    },
+    {
+      "file": "tools/Harness/verify/judge.py",
+      "exists": true,
+      "sha256": "f2668782ea3d796ed36e426f6ba2cdc75086ce623d2008e86e857b1212223179",
+      "size": 377407
+    },
+    {
+      "file": "tools/Harness/verify/judge_e4f1_selftest.py",
+      "exists": true,
+      "sha256": "1b66304d6aba114e23f92f7f35b98c41530086854437fa07b2a3b6b142b4a9d5",
+      "size": 2590
+    },
+    {
+      "file": "tools/Harness/verify/judge_lockfile_selftest.py",
+      "exists": true,
+      "sha256": "be55ae9c271a47522bfebf92cc674e4c51b93e68e92d977b2973b9c12df95813",
+      "size": 1764
+    },
+    {
+      "file": "tools/Harness/verify/judge_popup_selftest.py",
+      "exists": true,
+      "sha256": "7fd0ff2b65e8229217db8d43e103cbb7b660ad0a5bfd4376f2f58c608e9869d5",
+      "size": 5164
+    },
+    {
+      "file": "tools/Harness/verify/keyset_guard.py",
+      "exists": true,
+      "sha256": "4317929e75514cd6e1f786077662cb46823e37ed4559ceef8325453965933884",
+      "size": 5925
+    },
+    {
+      "file": "tools/Harness/verify/ledger.py",
+      "exists": true,
+      "sha256": "ce9e89aaae5a2ec72d69bb62888305dd9b1287f866088ebf6aafdaba95bbc5cb",
+      "size": 109595
+    },
+    {
+      "file": "tools/Harness/verify/ledger_diff.py",
+      "exists": true,
+      "sha256": "5a1b565933dcc0f22812096a51bf52abb2fbd07867f38db67829fdb5e8d76242",
+      "size": 6723
+    },
+    {
+      "file": "tools/Harness/verify/ledger_guard.py",
+      "exists": true,
+      "sha256": "a1264de7f7675cbddf905300da7d536fc14152fbd63369b3f7d392c39857d004",
+      "size": 6932
+    },
+    {
+      "file": "tools/Harness/verify/llm_call.py",
+      "exists": true,
+      "sha256": "af6823ca28835eb186cc3ae97d3d2a0530806a7976455500075d203f41483169",
+      "size": 18516
+    },
+    {
+      "file": "tools/Harness/verify/llm_desc.py",
+      "exists": true,
+      "sha256": "2964457ce08ead103f321068292720390d1f9a7a94f44dfe870b5389d7c27771",
+      "size": 13521
+    },
+    {
+      "file": "tools/Harness/verify/llm_facts.py",
+      "exists": true,
+      "sha256": "78c97d6641cd657a63446b536a44a4c65d7b044cc6c4092d84af76a703b527a2",
+      "size": 15017
+    },
+    {
+      "file": "tools/Harness/verify/llm_review.py",
+      "exists": true,
+      "sha256": "e3f11ba28907020fa8f7378022849c09d1a0a6b64563ba9ac9ea1464967687a7",
+      "size": 56408
+    },
+    {
+      "file": "tools/Harness/verify/lockfacts_scan.py",
+      "exists": true,
+      "sha256": "51cb04b7f6dc7c129e1e5431f81759d8df11d2e3e2a1c34af6500fc41bd9d201",
+      "size": 40147
+    },
+    {
+      "file": "tools/Harness/verify/lookup_check.py",
+      "exists": true,
+      "sha256": "6a26ae926a66abb624a67ba272b0229003e110c8990c96403f349bedc9a4c811",
+      "size": 9243
+    },
+    {
+      "file": "tools/Harness/verify/make_test_report.py",
+      "exists": true,
+      "sha256": "15e51789c1cc77eba01cb3d48cb4710056181905892dcf579319aaf7ce48a9e3",
+      "size": 31812
+    },
+    {
+      "file": "tools/Harness/verify/make_ui_test_sheet.py",
+      "exists": true,
+      "sha256": "f327b09eae2525b602f5bdab46eb82f4894db705d1d972c162a32ab529d9b6b3",
+      "size": 14885
+    },
+    {
+      "file": "tools/Harness/verify/make_verify_docs.py",
+      "exists": true,
+      "sha256": "1a2279f58aa3406a554c74385acebbc850f18500eb039def5e176e591a6ed93a",
+      "size": 103949
+    },
+    {
+      "file": "tools/Harness/verify/mapping_trace.py",
+      "exists": true,
+      "sha256": "3aee69dcd264961584b17d536c172a9d2a2dcedf6bd870be12f441513119ad37",
+      "size": 235443
+    },
+    {
+      "file": "tools/Harness/verify/master_sweep.py",
+      "exists": true,
+      "sha256": "93ef63178bba3f23339407732be709eda376ff6b8d7e2f41881e46657932431a",
+      "size": 22251
+    },
+    {
+      "file": "tools/Harness/verify/measure_by_site_check.py",
+      "exists": true,
+      "sha256": "7fa5dfef9b07bc5570139c1065718e4060ecd4d0cab170a49c0207036a1fd343",
+      "size": 8700
+    },
+    {
+      "file": "tools/Harness/verify/measure_sweep.py",
+      "exists": true,
+      "sha256": "78bcbc344f15f230e5c530825935c001f2cc7086e7342d79f207e567d91cabe4",
+      "size": 7229
+    },
+    {
+      "file": "tools/Harness/verify/menu_auth_sync.py",
+      "exists": true,
+      "sha256": "b0440975b65f34ca7688b93a27183ce18903ef4d525f63bceee6aca668a07c3d",
+      "size": 11562
+    },
+    {
+      "file": "tools/Harness/verify/meta_live_check.py",
+      "exists": true,
+      "sha256": "0740b334c58c55377937b6a5c1313e78d94d7528e7e9a11cbeaae98e89b74ad2",
+      "size": 17756
+    },
+    {
+      "file": "tools/Harness/verify/new_screen_precheck.py",
+      "exists": true,
+      "sha256": "9461dfcb4350c1f243640b2e242fd1864b4f119ab12aa2bef01f0454c5a98302",
+      "size": 12835
+    },
+    {
+      "file": "tools/Harness/verify/opinion_intake.py",
+      "exists": true,
+      "sha256": "1a34b344f435b621cb26cd6847c36715ecb1195ab8868bba36e326e7088e3308",
+      "size": 16528
+    },
+    {
+      "file": "tools/Harness/verify/oracle_class.py",
+      "exists": true,
+      "sha256": "be4972244fc28fa90cca75eaa10abb1cb5ac807eea59f0c0492e7404de6574fc",
+      "size": 8812
+    },
+    {
+      "file": "tools/Harness/verify/orch_event.py",
+      "exists": true,
+      "sha256": "667b8669128b10d3cd18ea679ab409c3e348f41c8988ee7f96f863edb53fe94b",
+      "size": 2976
+    },
+    {
+      "file": "tools/Harness/verify/pattern_coverage.py",
+      "exists": true,
+      "sha256": "32fbf5c863cd658cc446c1bedff39ec4cd994f583df14fdb1aaa88c6ea188733",
+      "size": 6528
+    },
+    {
+      "file": "tools/Harness/verify/pending_recheck.py",
+      "exists": true,
+      "sha256": "1e9bc3cb475cb4eb2fac629e4268b5d83c311d7f6990fdb994b8951fc9c99d5c",
+      "size": 3658
+    },
+    {
+      "file": "tools/Harness/verify/pkg_asis_map.py",
+      "exists": true,
+      "sha256": "067473d5fc89408d0e7c066fdd0ce2325044a9a9acab0f19f0706e8c445599de",
+      "size": 10798
+    },
+    {
+      "file": "tools/Harness/verify/pkg_gate.py",
+      "exists": true,
+      "sha256": "4c4d690482062fb327daecf371b13d4dbc949a187ea5580bde1974151e4be502",
+      "size": 10010
+    },
+    {
+      "file": "tools/Harness/verify/plain_detail.py",
+      "exists": true,
+      "sha256": "92b3c3d56da27ca636a2321f20a9e1431e1a7871f88ba2b7624c846b07ce55ff",
+      "size": 24716
+    },
+    {
+      "file": "tools/Harness/verify/popup_args_check.py",
+      "exists": true,
+      "sha256": "1a302d813f28c5a29fc0e83e15d788ea255ad23d19e601b80cd7236a3c0782f6",
+      "size": 49530
+    },
+    {
+      "file": "tools/Harness/verify/popup_data_check.py",
+      "exists": true,
+      "sha256": "a0db547cf90bf70ab55a5744b6e3d98e8efed63199b3eed8c0beb4e8293a0543",
+      "size": 20287
+    },
+    {
+      "file": "tools/Harness/verify/port_review.py",
+      "exists": true,
+      "sha256": "5c43887aabcfb64fff1e34c6ab7c33c468ab69290e2c57cab4dd2616de5e41e8",
+      "size": 13958
+    },
+    {
+      "file": "tools/Harness/verify/precision.py",
+      "exists": true,
+      "sha256": "b3eddabf6cff9b7d80ac9564124361c70f900e9ddee26850941243858ca01e60",
+      "size": 6548
+    },
+    {
+      "file": "tools/Harness/verify/prereq.py",
+      "exists": true,
+      "sha256": "fb5e441b2186ec51b416c1d64b4d0a1edb0db0cd3ccc574a8b30f3b6eddbf964",
+      "size": 31676
+    },
+    {
+      "file": "tools/Harness/verify/proc_errmsg.py",
+      "exists": true,
+      "sha256": "41db3236fb2bfd15357573f893cb26af356855df117eb99ceffe0599bca10c92",
+      "size": 3095
+    },
+    {
+      "file": "tools/Harness/verify/proof_backlog.py",
+      "exists": true,
+      "sha256": "2cbe6a29b7e9b653bfc7274226fe42610ee023a9c404ec794f27fa8387a447eb",
+      "size": 18660
+    },
+    {
+      "file": "tools/Harness/verify/regress.py",
+      "exists": true,
+      "sha256": "5a71d38bee2025bfe152e06affbe8699259ee611425249936483142fecb7278c",
+      "size": 19790
+    },
+    {
+      "file": "tools/Harness/verify/repair_apply.py",
+      "exists": true,
+      "sha256": "5496e9ad7760e8a2c6a5a9ccaeb3c3c0778dcfa2d73be547d44883355788213e",
+      "size": 8363
+    },
+    {
+      "file": "tools/Harness/verify/repair_close.py",
+      "exists": true,
+      "sha256": "749d9d55ca0e9313f24184e4bf8f97c9166dcb3da117f4af98888b056fc1a644",
+      "size": 14229
+    },
+    {
+      "file": "tools/Harness/verify/repair_plan.py",
+      "exists": true,
+      "sha256": "13e053f6fc379dc626cac51086c9174b15878e2e1eda2f1fabd6173a6548a99b",
+      "size": 4450
+    },
+    {
+      "file": "tools/Harness/verify/repair_scope.py",
+      "exists": true,
+      "sha256": "c28463cd87fecc8c2dc2108e16eb00a40fce394263ddbf100a4a2fb273930faa",
+      "size": 14323
+    },
+    {
+      "file": "tools/Harness/verify/restore_touched.py",
+      "exists": true,
+      "sha256": "d6768a8f5a050c15824aec7670f33a716b794dda019d10a73d382c3354911125",
+      "size": 25696
+    },
+    {
+      "file": "tools/Harness/verify/row_probe.py",
+      "exists": true,
+      "sha256": "bc2ed09fa2e64d44a63d1d742f72bec51f52622a04701765199e9ba64691a2cf",
+      "size": 5379
+    },
+    {
+      "file": "tools/Harness/verify/row_run.py",
+      "exists": true,
+      "sha256": "2c60b6e70d40a2b3a9aa59bcf046a358fafb64acd1e111e91f97900d7adaeac7",
+      "size": 45302
+    },
+    {
+      "file": "tools/Harness/verify/run_docs_batch.py",
+      "exists": true,
+      "sha256": "3795431554e0f050cd7fbbeb3126ba0e1db06d733bd1ed9a981e27e96194b059",
+      "size": 3937
+    },
+    {
+      "file": "tools/Harness/verify/run_verify.py",
+      "exists": true,
+      "sha256": "882d8f09b51ff2e507da4bf8cd2f720862e9df9b8773b384a7d5542796f5d628",
+      "size": 204263
+    },
+    {
+      "file": "tools/Harness/verify/save_audit.py",
+      "exists": true,
+      "sha256": "f459caf772dbd941a0bc964103bca7a41b5026715cae08ff05193872d7a34de5",
+      "size": 18547
+    },
+    {
+      "file": "tools/Harness/verify/save_diff.py",
+      "exists": true,
+      "sha256": "863fb34a33c8e00932138bd6c242968a567b1f43a4c6b2c46319c644110abe55",
+      "size": 39137
+    },
+    {
+      "file": "tools/Harness/verify/save_diff_targets.py",
+      "exists": true,
+      "sha256": "9ec16926839c9a8800c0aea426bbbdc3991a642ad4ac18fe1c4d7710d51915f3",
+      "size": 16611
+    },
+    {
+      "file": "tools/Harness/verify/save_residue.py",
+      "exists": true,
+      "sha256": "68496ac9164bf71f7a0262b6e9104af70af1faf9fc9e9a37d3b82174b6cca9f4",
+      "size": 3098
+    },
+    {
+      "file": "tools/Harness/verify/scenario_env.py",
+      "exists": true,
+      "sha256": "0ef189f148566817c71300dd78579be90367bff407b658b5324b452e089a0cf3",
+      "size": 8420
+    },
+    {
+      "file": "tools/Harness/verify/server_guard.py",
+      "exists": true,
+      "sha256": "85d0bd38bbcf3538289e5cac0bc867967afbce8b11c1aad99790159eab3bd2de",
+      "size": 11957
+    },
+    {
+      "file": "tools/Harness/verify/session_work_scan.py",
+      "exists": true,
+      "sha256": "45ddaa0d2f62993c55da28d300021140c7b23522d6fd550de19d4f8465a7d09e",
+      "size": 113751
+    },
+    {
+      "file": "tools/Harness/verify/set_auto_improve_scope.py",
+      "exists": true,
+      "sha256": "cd02ee0d9a9cbac380cc475810e1f4121e6de013714ccd31a6ecc2bc49de5680",
+      "size": 6019
+    },
+    {
+      "file": "tools/Harness/verify/set_harness_flag.py",
+      "exists": true,
+      "sha256": "eb36c95ec6b513101bcd9e1d123c3719508bd59784f006c1485e172e2dc5ad4f",
+      "size": 7365
+    },
+    {
+      "file": "tools/Harness/verify/set_live_view.py",
+      "exists": true,
+      "sha256": "eeb977294b17da48e95110b073bc47ca9b5f0a9398a20ab6fd2f15bb7edbfaeb",
+      "size": 6879
+    },
+    {
+      "file": "tools/Harness/verify/set_llm_review.py",
+      "exists": true,
+      "sha256": "3b2f563f3af8edc159b2c32f966408ea57563216df24d448424a3f85198f2e67",
+      "size": 5102
+    },
+    {
+      "file": "tools/Harness/verify/set_scope.py",
+      "exists": true,
+      "sha256": "c5db033fc724f46077ccf93501b67d167376d97f8e81bfe068eaa7a760e31d78",
+      "size": 10629
+    },
+    {
+      "file": "tools/Harness/verify/set_vmo_rerun.py",
+      "exists": true,
+      "sha256": "373fa2c19867e24791b3e7c2da300a4cbaec21de6c2ae40eea32f9d0f7789dcb",
+      "size": 5751
+    },
+    {
+      "file": "tools/Harness/verify/sheet_data_cond.py",
+      "exists": true,
+      "sha256": "89ddffc25e3337806972c6a7ec6d665312ed15b498885e89277ca32a618b70c9",
+      "size": 17768
+    },
+    {
+      "file": "tools/Harness/verify/sheet_nav_gen.py",
+      "exists": true,
+      "sha256": "cd528dcd339b90603f568ac7cdbc0f116a46e020c2f1635426e6123e4c7749f5",
+      "size": 19578
+    },
+    {
+      "file": "tools/Harness/verify/snap_approve.py",
+      "exists": true,
+      "sha256": "1d713f780576731dbf858ddb2e599ee517ce36e4271d6ba810501c15cf5e24c9",
+      "size": 9796
+    },
+    {
+      "file": "tools/Harness/verify/snap_expect.py",
+      "exists": true,
+      "sha256": "15d2e3c225da76ed57c1a7765933855a5ee5b39ae7a04ceba769b121374bd151",
+      "size": 9651
+    },
+    {
+      "file": "tools/Harness/verify/snap_parallel.py",
+      "exists": true,
+      "sha256": "9955091218ec4dac62fb0a3110c60c3248463b2e130cacabafe7509526183914",
+      "size": 3175
+    },
+    {
+      "file": "tools/Harness/verify/snap_validate.py",
+      "exists": true,
+      "sha256": "a1720b0ee033a796f1130fbe938b16fa7655fb674bc9e676eec6a6f9d632eee9",
+      "size": 10027
+    },
+    {
+      "file": "tools/Harness/verify/sort_check.py",
+      "exists": true,
+      "sha256": "32d4fa49347d1bce79041a1b794cbc07a28e7bdf5fab11f6da1934cfcd962718",
+      "size": 28593
+    },
+    {
+      "file": "tools/Harness/verify/sort_ci_check.py",
+      "exists": true,
+      "sha256": "b2b5116e8a2dc987bbfc629fdcc171ad7c95039df7af1b84be50b6a2513f9330",
+      "size": 38932
+    },
+    {
+      "file": "tools/Harness/verify/source_snap.py",
+      "exists": true,
+      "sha256": "9c701abe8b6b068a8e49eef20c8108c47a066295381ccd9e31615614390cb818",
+      "size": 14437
+    },
+    {
+      "file": "tools/Harness/verify/sources_extract.py",
+      "exists": true,
+      "sha256": "dfae45bc8a1013538ca329285c32a04873718f5ad2c6952025bce33291e420a5",
+      "size": 27926
+    },
+    {
+      "file": "tools/Harness/verify/sp_branch_check.py",
+      "exists": true,
+      "sha256": "04bd01a105108de764b98887d4f5b412d3c9bdce843e52e63d03de3353ad6442",
+      "size": 12068
+    },
+    {
+      "file": "tools/Harness/verify/sp_dml_check.py",
+      "exists": true,
+      "sha256": "8d7323a033732c515f3d82d9631fa8383662e0aeb1eaa59decb56f002625dd50",
+      "size": 8083
+    },
+    {
+      "file": "tools/Harness/verify/sqllog_calls.py",
+      "exists": true,
+      "sha256": "a25e4218ecdf5fb097ba959e7144161f10d050342af33b3f77a9fe9d3b32d866",
+      "size": 23965
+    },
+    {
+      "file": "tools/Harness/verify/static_gate.py",
+      "exists": true,
+      "sha256": "3b8fda82a264148abbc9eb641e5f58fbe845ebfc89ba32f77b8040567459c183",
+      "size": 5707
+    },
+    {
+      "file": "tools/Harness/verify/syn_check.py",
+      "exists": true,
+      "sha256": "ca73e36a74ac4fdbc9ecbb16f2a4233ad8707fb2d2f973ac25c9a23a67ce9383",
+      "size": 20636
+    },
+    {
+      "file": "tools/Harness/verify/syn_fix.py",
+      "exists": true,
+      "sha256": "8a2445746d98e5628396eac3c62f41315a9daa7a4572177ad8743e2bc2acb4d8",
+      "size": 10705
+    },
+    {
+      "file": "tools/Harness/verify/test_unverified_gate.py",
+      "exists": true,
+      "sha256": "92147f47a516c9d9951ff8bad8d1dd95f74e9d2d01a64a79eda9217c59c4d92a",
+      "size": 8831
+    },
+    {
+      "file": "tools/Harness/verify/timing_report.py",
+      "exists": true,
+      "sha256": "db2ec9e1d0bfde73567ee08a7ce4468719ca0f704492634302d7c43cbee02bcf",
+      "size": 12896
+    },
+    {
+      "file": "tools/Harness/verify/titleset_check.py",
+      "exists": true,
+      "sha256": "3e4ac2ac30300dc20a2e826b33b37222e612da47c8b3c6dd66692dc85cb06d5e",
+      "size": 10207
+    },
+    {
+      "file": "tools/Harness/verify/titleset_guard.py",
+      "exists": true,
+      "sha256": "ffe62c81167cfd66413046a4b92558c55cb68ec8207c12dad8b7a4620d2ed73c",
+      "size": 3542
+    },
+    {
+      "file": "tools/Harness/verify/tobe_rule_registry.py",
+      "exists": true,
+      "sha256": "b642bbc0e2970cf65ed186846f765d96be8dd72f2acf8545bc2dfb08ea0d41e6",
+      "size": 25409
+    },
+    {
+      "file": "tools/Harness/verify/toolhealth_scan.py",
+      "exists": true,
+      "sha256": "8a86c626ec78f096f6eb5eb8a9f39e771cea5bf5193edcbcbaaa502743f0b41f",
+      "size": 36074
+    },
+    {
+      "file": "tools/Harness/verify/trace_all.py",
+      "exists": true,
+      "sha256": "e1fef47060aa54022d2390dd6b118d76737d641dab7c6b1dd53448d8fbba0f66",
+      "size": 8795
+    },
+    {
+      "file": "tools/Harness/verify/unverified_resolve.py",
+      "exists": true,
+      "sha256": "0237b5565ac7a543c3ae4149f9a156db5df3df98051934e6c061283937e02cce",
+      "size": 58686
+    },
+    {
+      "file": "tools/Harness/verify/validate_classified.py",
+      "exists": true,
+      "sha256": "2fa850651757d6542ea9ef8b81cb79bff4bc8029b1163f099fedd617ef33e552",
+      "size": 9158
+    },
+    {
+      "file": "tools/Harness/verify/verify_if_stale.py",
+      "exists": true,
+      "sha256": "c838489d9edb884260cf329621e045492de7aad6979521a3d525e2be6f722d88",
+      "size": 9681
+    },
+    {
+      "file": "tools/Harness/verify/weaken_check.py",
+      "exists": true,
+      "sha256": "68cc81da32a86f06d93e9991083e29ace3a366cef29abc4d0fd808b49e1f5678",
+      "size": 5956
+    },
+    {
+      "file": "tools/Harness/vibe_ctx.py",
+      "exists": true,
+      "sha256": "322efc9cf894aac25d547d9d50b14b3adc004b4212bc06d923dfc8c7313f25f0",
+      "size": 33522
+    },
+    {
+      "file": "tools/Harness/vibe_merge.py",
+      "exists": true,
+      "sha256": "342db59f3d9a7265aee80ab88b46fb2d2b5d48331940e42e9db6095e12de1d04",
+      "size": 36064
+    }
+  ]
+}

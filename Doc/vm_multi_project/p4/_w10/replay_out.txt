@@ -1,0 +1,23 @@
+항목 7 대상 66 (0539 사본 66 같음 )
+항목 8 대상 51 (0539 사본 51 같음 )
+항목 9 대상 75
+반영 전 원장과 다른 대상 0 []
+되돌린 183 중 대상 목록 밖 0 []
+i7 WRITE 끝줄 파일 66 변환 64 WRITE rc 0
+i8 WRITE 끝줄 파일 51 변환 45 WRITE rc 0
+Edit 30 combo_oracle.py 일치 1
+Edit 31 criteria_build.py 일치 1
+Edit 32 dedup_general.py 일치 1
+Edit 33 dedup_screen.py 일치 1
+Edit 34 dedup_screen.py 일치 1
+Edit 35 e2e_shard.py 일치 1
+Edit 36 e2e_shard.py 일치 6
+Edit 37 eg_chain.py 일치 1
+Edit 38 eg_chain.py 일치 1
+Edit 39 dedup_same_measure.py 일치 1
+Edit 40 e2e_reuse.py 일치 1
+Edit 41 e2e_reuse.py 일치 1
+i9 WRITE 끝줄 changed 73 / 75 rc 0 ERROR 줄 0
+반영 뒤 verify 원장과 다름 183 되돌린 목록과 같음
+  목록에만 [] 반영에만 []
+줄 끝·BOM·제어 문자 다름 0 / 183

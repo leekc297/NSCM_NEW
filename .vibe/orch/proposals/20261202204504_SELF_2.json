@@ -1,0 +1,119 @@
+{
+  "id": "20261202204504_SELF_2",
+  "at": "2026-12-02T20:45:04+09:00",
+  "ms": 1796211904682,
+  "source": "self",
+  "status": "applied",
+  "sig": "n 결정 기록",
+  "title": "19 결정 기록",
+  "evidence": "요청 11번(결정 목록), P2 항목 10 방식",
+  "targets": [
+    "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+  ],
+  "before_after": "P3 결정 없음 → human 결정 항목마다 선택, 근거, 되돌리는 방법",
+  "verify": "P3 결정 줄 수 = human 결정 건수, doc_style.py 위반 0",
+  "rollback": "추가 줄 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T22:28:51+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T22:29:05+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 실패 11, 시험 168/168개 파일 통과(PASS 4003, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 22:26:11), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261202_self2228"
+    },
+    {
+      "at": "2026-12-02T22:29:10+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02 22:30:57",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261202223057_SELF"
+    },
+    {
+      "at": "2026-12-02T22:33:02+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 실패 11, 시험 168/168개 파일 통과(PASS 4003, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T22:33:02+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-02 22:29:51 반영 전: P3 행 0, doc_style 위반 44. 2026-12-02 22:30:30 반영 뒤: P3 행 9 = 사람 결정 9, doc_style 문장 198 → 209, 위반 44 → 44(늘어난 위반 0). 근거 값 실측: questions.csv 488행, confirmed_base.csv 478행, tpl_code_deferred.csv 121행, spec_code_deferred.csv 82행, spec_draft_index.csv 105행, tpl_draft/.claude/hook · 변경 3개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/WORKLOG.md, Doc/vm_multi_project/p3/roundtrip.json",
+      "log": ".vibe\\logs\\2026-12-02T22-29-11_20261202204504SELF2_claude_orch.log",
+      "sec": 101,
+      "costUsd": 0.9236351999999999,
+      "files": [
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "tools/VibeManager/WORKLOG.md",
+        "Doc/vm_multi_project/p3/roundtrip.json"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xx",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796218125210,
+  "autoFp": "18b20485be",
+  "applyStartMs": 1796218150799,
+  "verifyJudge": {
+    "at": "2026-12-02T22:30:57+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 실패 11, 시험 168/168개 파일 통과(PASS 4003, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self2228",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796218382186,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -c '^| P3 ' Doc/verify/_TWO_SCREENS_DECISIONS.md = 9, grep -c '사람 결정:' .vibe/orch/batches/B20261202_110738xx.md = 9 (반영 전 0 → 반영 뒤 9, 일치). python tools/Docs/doc_style.py Doc/verify/_TWO_SCREENS_DECISIONS.md: 반영 전 '문장 198 | 위반 44 | 수식어 7 번역투 2 기호 35' → 반영 뒤 '문장 209 | 위반 44 | 수식어 7 번역투 2 기호 35'. 추가 11문장 위반 0, 위반 44건은 2026-11-17~18 기존 절 몫으로 반영 전부터 있음"
+      }
+    ],
+    "changed_files": [
+      "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+    ],
+    "verify_result": "2026-12-02 22:29:51 반영 전: P3 행 0, doc_style 위반 44. 2026-12-02 22:30:30 반영 뒤: P3 행 9 = 사람 결정 9, doc_style 문장 198 → 209, 위반 44 → 44(늘어난 위반 0). 근거 값 실측: questions.csv 488행, confirmed_base.csv 478행, tpl_code_deferred.csv 121행, spec_code_deferred.csv 82행, spec_draft_index.csv 105행, tpl_draft/.claude/hooks/check-work-mode.ps1 있음, vibe/project.json 있음",
+    "note": "245줄부터 'VM 멀티 프로젝트 P3 분류 확정 권장안 진행(BATCH JOB B20261202_110738xx)' 절과 9행을 추가함. P2 와 같은 5열 형식이고, 기존 줄은 고치지 않음. 요청 목록 10줄은 코드 BASE-TPL 119개 파일, tpl_code_deferred.csv 는 121행이라 두 값을 같이 적음. 같은 묶음 roundtrip.json 은 읽지도 고치지도 않음. 시간 22:29:24~22:30:30, 오래 걸린 단계 = 반영 전 doc_style 실행(PowerShell 표현식, /tmp 권한 차단으로 출력 폴더를 .vibe 아래로 바꿔 실행, 임시 폴더는 삭제함).",
+    "followups": [
+      {
+        "title": "결정 목록 기존 절 문장 규칙 위반 44건 정리",
+        "evidence": "doc_style.py Doc/verify/_TWO_SCREENS_DECISIONS.md 22:30:30 위반 44(수식어 7, 번역투 2, 기호 35). 예: '양쪽 화면 모두', '세션·언어뿐인 경우', '결정 필요 → 11-16'",
+        "targets": [
+          "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+        ],
+        "before_after": "위반 44 → 0. 가운뎃점은 쉼표로, '모두'와 '경우'는 지우거나 다른 말로, 문장을 잇는 화살표는 문장 분리. 원문 인용은 그대로 둠",
+        "verify": "python tools/Docs/doc_style.py Doc/verify/_TWO_SCREENS_DECISIONS.md 위반 0",
+        "rollback": "반영 전 사본으로 덮어씀",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202204504_SELF_2"
+}

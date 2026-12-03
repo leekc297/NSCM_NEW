@@ -1,0 +1,29 @@
+{
+  "id": "20261203055421_SELF",
+  "at": "2026-12-03T05:54:21+09:00",
+  "ms": 1796244861491,
+  "source": "self",
+  "status": "pending",
+  "sig": "package.json keywords lges 설정 설명의 종전 기본 폴더 c projects nscm 문구",
+  "title": "package.json keywords 'LGES', 설정 설명의 종전 기본 폴더 'C:\\Projects\\NSCM' 문구",
+  "evidence": "tools/VibeManager/package.json 20줄 keywords 'LGES', 370줄 description '종전 기본 폴더(Windows C:\\\\Projects\\\\NSCM)'",
+  "targets": [
+    "tools/VibeManager/package.json"
+  ],
+  "before_after": "keywords 'LGES' 삭제. 370줄은 기본 폴더 해석 코드가 그 경로를 쓰면 유지, 아니면 문구 수정(코드 확인 필요)",
+  "verify": "node -e require package.json, S4 정의 정합",
+  "rollback": "문구 되돌리기",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261203031528_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796259339682,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

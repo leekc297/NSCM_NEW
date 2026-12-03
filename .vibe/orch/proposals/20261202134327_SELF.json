@@ -1,0 +1,28 @@
+{
+  "id": "20261202134327_SELF",
+  "at": "2026-12-02T13:43:27+09:00",
+  "ms": 1796186607957,
+  "source": "self",
+  "status": "pending",
+  "sig": "screenid 식 결정을 결정 목록에 기록",
+  "title": "screenId 식 결정을 결정 목록에 기록",
+  "evidence": "Doc/asisfacts/screens 폴더 445개 중 플랜 예시 식 일치 385개, 불일치 60개(13:42:26 실측)",
+  "targets": [
+    "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+    "Doc/VM_MULTI_PROJECT_PLAN_20261202.md"
+  ],
+  "before_after": "결정 항목 없음, 플랜 3.4절 120줄 예시 식 → 결정 항목 추가(항목 screenId 식, 선택 접두어 목록과 GSCM_ 이름을 넣은 식, 근거 445/445 일치, 되돌리기 vibe/project.json screenId 를 예시 식으로), 플랜 120줄 예시 식도 같은 값으로",
+  "verify": "vibe/project.json screenId 와 플랜 120줄 식 글자 비교, 결정 목록 항목 1건 확인",
+  "rollback": "추가한 결정 항목과 플랜 줄을 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202133644_SELF",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261202105219_SELF"
+}

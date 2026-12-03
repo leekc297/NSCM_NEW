@@ -16,7 +16,7 @@
 | features/shipping/src/pages/shipment-requestor-pic/shipment-requestor-pic.constants.ts | constants | 202 |
 | features/shipping/src/pages/shipment-requestor-pic/shipment-requestor-pic.types.ts | types | 30 |
 | features/shipping/src/pages/shipment-requestor-pic/ShipmentRequestorPic.module.scss | style | 12 |
-| features/shipping/src/pages/shipment-requestor-pic/ShipmentRequestorPic.tsx | page | 541 |
+| features/shipping/src/pages/shipment-requestor-pic/ShipmentRequestorPic.tsx | page | 547 |
 | features/shipping/src/pages/shipment-requestor-pic/useShipmentRequestorPicStore.ts | store | 193 |
 | features/shipping/src/pages/shipment-requestor-pic/utils/shipmentRequestorPicColumns.ts | util | 55 |
 | features/shipping/src/pages/shipment-requestor-pic/utils/shipmentRequestorPicEditLock.ts | util | 68 |
@@ -29,7 +29,7 @@
 | SSP0025/popup//call-proc | hook | 1 | Y | RequestorPicItemByDivisionModal.tsx:147 |
 | /SSP0025/main/USER_CHECK/call-proc | http | 1 | Y | useShipmentRequestorPicValidation.ts:46 |
 | SSP0025/main//call-proc | hook | 1 | Y | ShipmentRequestorPic.tsx:139 |
-| /SSP0025/main/SAVE/call-proc | http | 1 | Y | ShipmentRequestorPic.tsx:377 |
+| /SSP0025/main/SAVE/call-proc | http | 1 | Y | ShipmentRequestorPic.tsx:374 |
 | /admin/menu/SSP0025/column | http | 1 | Y | useShipmentRequestorPicStore.ts:136 |
 | /admin/menu/SSP0025/search-conditions | http | 1 | Y | useShipmentRequestorPicStore.ts:160 |
 
@@ -57,13 +57,13 @@
 | g | cellEditEnded | cellEditEndedHandler | addHandler | features/shipping/src/pages/shipment-requestor-pic/components/ShipmentRequestorPicGrid.tsx | 149 |
 | g.hostElement | dblclick | dblClickHandler | addEventListener | features/shipping/src/pages/shipment-requestor-pic/components/ShipmentRequestorPicGrid.tsx | 179 |
 | DataGrid | gotFocus | onFocus | jsx | features/shipping/src/pages/shipment-requestor-pic/components/ShipmentRequestorPicGrid.tsx | 209 |
-| ShipmentRequestorPicForm | onSearch | handleSearch | jsx | features/shipping/src/pages/shipment-requestor-pic/ShipmentRequestorPic.tsx | 449 |
-| ShipmentRequestorPicForm | onItemSearch | handleItemSearch | jsx | features/shipping/src/pages/shipment-requestor-pic/ShipmentRequestorPic.tsx | 450 |
-| ShipmentRequestorPicForm | onModelSearch | handleModelSearch | jsx | features/shipping/src/pages/shipment-requestor-pic/ShipmentRequestorPic.tsx | 451 |
-| ShipmentRequestorPicGrid | onItemCellDblClick | handleItemCellDblClick | jsx | features/shipping/src/pages/shipment-requestor-pic/ShipmentRequestorPic.tsx | 474 |
-| ShipmentRequestorPicGrid | onUserCellDblClick | handleUserCellDblClick | jsx | features/shipping/src/pages/shipment-requestor-pic/ShipmentRequestorPic.tsx | 475 |
-| ShipmentRequestorPicGrid | onDivisionRequired | <arrow> setAlert,msg | jsx | features/shipping/src/pages/shipment-requestor-pic/ShipmentRequestorPic.tsx | 476 |
-| ShipmentRequestorPicGrid | onFocus | <arrow>  | jsx | features/shipping/src/pages/shipment-requestor-pic/ShipmentRequestorPic.tsx | 482 |
+| ShipmentRequestorPicForm | onSearch | handleSearch | jsx | features/shipping/src/pages/shipment-requestor-pic/ShipmentRequestorPic.tsx | 455 |
+| ShipmentRequestorPicForm | onItemSearch | handleItemSearch | jsx | features/shipping/src/pages/shipment-requestor-pic/ShipmentRequestorPic.tsx | 456 |
+| ShipmentRequestorPicForm | onModelSearch | handleModelSearch | jsx | features/shipping/src/pages/shipment-requestor-pic/ShipmentRequestorPic.tsx | 457 |
+| ShipmentRequestorPicGrid | onItemCellDblClick | handleItemCellDblClick | jsx | features/shipping/src/pages/shipment-requestor-pic/ShipmentRequestorPic.tsx | 480 |
+| ShipmentRequestorPicGrid | onUserCellDblClick | handleUserCellDblClick | jsx | features/shipping/src/pages/shipment-requestor-pic/ShipmentRequestorPic.tsx | 481 |
+| ShipmentRequestorPicGrid | onDivisionRequired | <arrow> setAlert,msg | jsx | features/shipping/src/pages/shipment-requestor-pic/ShipmentRequestorPic.tsx | 482 |
+| ShipmentRequestorPicGrid | onFocus | <arrow>  | jsx | features/shipping/src/pages/shipment-requestor-pic/ShipmentRequestorPic.tsx | 488 |
 
 ## 5. 컴포넌트 사용 집계
 | component | count |

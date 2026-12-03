@@ -1,0 +1,124 @@
+{
+  "id": "20261202234726_SELF",
+  "at": "2026-12-02T23:47:26+09:00",
+  "ms": 1796222846454,
+  "source": "self",
+  "status": "applied",
+  "sig": "n 묶음n ene 설정 생성기 fixture 의 harness.json 과 루트 계산",
+  "title": "11 묶음2 E2E: 설정·생성기·fixture 의 harness.json 과 루트 계산",
+  "evidence": "tools/E2E/playwright.config.ts:50 join(__dirname,'..','Harness','harness.json'), gen-e2e.js, video_keep.js harness.json, fixtures/test.ts __dirname '..' 4곳, extract-role-users.py, gen-accounts.py __file__",
+  "targets": [
+    "tools/E2E/playwright.config.ts",
+    "tools/E2E/gen-e2e.js",
+    "tools/E2E/video_keep.js",
+    "tools/E2E/fixtures/test.ts",
+    "tools/E2E/extract-role-users.py",
+    "tools/E2E/gen-accounts.py"
+  ],
+  "before_after": "__dirname 상대 경로 → vibe-ctx.js projectRoot, loadHarness(Python 은 vibe_ctx). NSCM 값 같음",
+  "verify": "node --check, tsc 구문 검사 오류 0, gen-e2e.js 출력 전후 같음",
+  "rollback": "묶음2 되돌리기",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03T02:04:46+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T02:04:53+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4020, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 02:04:10), 정의 정합 통과 · 백업 태그 20261203_self0204"
+    },
+    {
+      "at": "2026-12-03T02:04:57+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 02:07:25",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203020724_SELF"
+    },
+    {
+      "at": "2026-12-03T02:09:21+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4020, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T02:09:21+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 2026-12-03 02:06:54 자기 시험. 판정 항목 v1(node --check, tsc 구문 검사, gen-e2e.js 출력 전후 같음)은 VMO 게이트가 반영 전후로 판정해 이번에 실행 안 함. 반영 전 값: 종전 경로 harness = C:\\Projects\\NSCM\\tools\\Harness\\harness.json, 프로젝트 루트 = C:\\Projects\\NSCM, Python ROOT = C:\\Projects\\NSCM. 반영 전 → 반영 뒤: harnessFile 같은 파일 → 'config/video_keep harn · 변경 5개 파일",
+      "log": ".vibe\\logs\\2026-12-03T02-04-59_20261202234726SELF_claude_orch.log",
+      "sec": 142,
+      "costUsd": 1.1707393000000001,
+      "files": [
+        "tools/E2E/extract-role-users.py",
+        "tools/E2E/fixtures/test.ts",
+        "tools/E2E/gen-e2e.js",
+        "tools/E2E/playwright.config.ts",
+        "tools/E2E/video_keep.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxx",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796231084949,
+  "autoFp": "e30077f5e5",
+  "applyStartMs": 1796231097821,
+  "verifyJudge": {
+    "at": "2026-12-03T02:07:25+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4020, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261203_self0204",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796231360984,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/E2E/playwright.config.ts",
+      "tools/E2E/video_keep.js",
+      "tools/E2E/gen-e2e.js",
+      "tools/E2E/fixtures/test.ts",
+      "tools/E2E/extract-role-users.py"
+    ],
+    "verify_items": [],
+    "verify_result": "2026-12-03 02:06:54 자기 시험. 판정 항목 v1(node --check, tsc 구문 검사, gen-e2e.js 출력 전후 같음)은 VMO 게이트가 반영 전후로 판정해 이번에 실행 안 함. 반영 전 값: 종전 경로 harness = C:\\Projects\\NSCM\\tools\\Harness\\harness.json, 프로젝트 루트 = C:\\Projects\\NSCM, Python ROOT = C:\\Projects\\NSCM. 반영 전 → 반영 뒤: harnessFile 같은 파일 → 'config/video_keep harness 같음 true', 'gen-e2e harness 같음 true', 'fixtures root C:\\Projects\\NSCM 종전 C:\\Projects\\NSCM 같음 true', 'py ROOT C:\\Projects\\NSCM 종전 C:\\Projects\\NSCM'. 구문: 'node --check gen-e2e.js 0', 'node --check video_keep.js 0', 'py_compile 0', 'tsc syntax playwright.config.ts diagnostics 0', 'tsc syntax fixtures/test.ts diagnostics 0'. 줄바꿈 CR: gen-e2e.js 560 → 561, fixtures/test.ts 387 → 394(LF 파일 CR 0 유지), 0x08 0건",
+    "note": "gen-accounts.py 는 도구 폴더 자기 파일(e2e.config.json, accounts.json, scenarios.csv)만 쓰고 루트 계산이 없어 고치지 않음. 5개 파일 모두 vibe-ctx 모듈을 못 읽으면 종전 경로로 되돌아감. fixtures/test.ts 의 require 줄에 eslint no-require-imports 예외 주석 추가. 반영 전 6개 파일이 .bak_20261203_self0204 와 같음을 확인한 뒤 고침. 시작 시각 미측정, 끝 시각 02:06:54.",
+    "followups": [
+      {
+        "title": "gen-e2e.js Harness lib, rules 경로를 vibe-ctx toolsRoot 로",
+        "evidence": "tools/E2E/gen-e2e.js:139 require(path.join(__dirname,'..','Harness','lib','searchcond')), path.join(__dirname,'..','Harness','rules') / :179 require(path.join(__dirname,'..','Harness','lib','dyncol'))",
+        "targets": [
+          "tools/E2E/gen-e2e.js"
+        ],
+        "before_after": "__dirname/../Harness → vibe-ctx.js toolsRoot()/Harness (rules 폴더만 프로젝트 기준, lib 는 도구 코드라 종전 유지 검토). NSCM 값 같음",
+        "verify": "node --check gen-e2e.js, gen-e2e.js 출력 전후 같음",
+        "rollback": "해당 줄 종전 식으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202234726_SELF"
+}

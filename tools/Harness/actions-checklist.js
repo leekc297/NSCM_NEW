@@ -5,8 +5,10 @@
 //   사용: node tools/Harness/actions-checklist.js <화면ID ...> | --all  [--out <파일>(단일 화면)] [--config harness.json]
 //   재실행 = 같은 ID 행의 상태·구현 위치·사유·의미 보존(merge). 원천 = Doc/asisfacts/screens/<AS-IS ID>/actions.csv (AsisFacts pack)
 const fs = require('fs'); const path = require('path');
+// 2026-12-03 VMO 20261202234729_SELF: harness.json 기본 경로 = vibe-ctx.harnessFile()(NSCM = 종전 tools/Harness/harness.json). 해석 실패 = 종전 경로
+const HARNESS_JSON = (() => { try { return require(path.join(__dirname, '..', 'VibeManager', 'vibe-ctx')).harnessFile(); } catch (_) { return path.join(__dirname, 'harness.json'); } })();
 const a = process.argv.slice(2); const opt = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
-const cfg = JSON.parse(fs.readFileSync(opt('--config', path.join(__dirname, 'harness.json')), 'utf8').replace(/^\uFEFF/, ''));
+const cfg = JSON.parse(fs.readFileSync(opt('--config', HARNESS_JSON), 'utf8').replace(/^\uFEFF/, ''));
 const AC = require('./lib/actions');
 let ids = a.filter((x, i) => !x.startsWith('--') && !(i > 0 && a[i - 1].startsWith('--'))).map(x => x.toUpperCase());
 if (a.includes('--all')) ids = fs.readdirSync(path.join(cfg.asisOutDir, 'screens')).filter(d => fs.existsSync(path.join(cfg.asisOutDir, 'screens', d, 'actions.csv'))).sort();

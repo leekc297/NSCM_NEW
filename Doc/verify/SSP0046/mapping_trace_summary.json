@@ -1,0 +1,301 @@
+{
+ "version": 2,
+ "menu_id": "SSP0046",
+ "asis_id": "SSP0046",
+ "generated": "2026-12-02T14:42:55",
+ "mapping_file": "nscm-fe\\features\\demand\\src\\pages\\shipment-request-ssp0046\\__asis-mapping__.md",
+ "rows": 2080,
+ "fe_rows": 115,
+ "action_rows": 1965,
+ "fe_page": "nscm-fe\\features\\demand\\src\\pages\\shipment-request-ssp0046",
+ "fe_mapping_missing": false,
+ "verdict": {
+  "FAIL": 313,
+  "검증완료": 17,
+  "미검증": 1678,
+  "해당없음": 72
+ },
+ "instances": 1068,
+ "instance_result": {
+  "PASS": 139,
+  "ERROR": 207,
+  "FAIL": 30,
+  "NA": 54,
+  "NOT_RUN": 565,
+  "WARN": 1,
+  "REVIEW": 59,
+  "NOPATH": 13
+ },
+ "by_layer": {
+  "동적 생성·조회": {
+   "PASS": 91,
+   "NA": 12,
+   "WARN": 1,
+   "NOT_RUN": 23,
+   "ERROR": 91,
+   "REVIEW": 34,
+   "FAIL": 15
+  },
+  "편집·검증": {
+   "ERROR": 46,
+   "NOT_RUN": 154,
+   "FAIL": 5,
+   "NA": 12,
+   "PASS": 7
+  },
+  "권한": {
+   "FAIL": 1
+  },
+  "팝업": {
+   "NOT_RUN": 93,
+   "ERROR": 7,
+   "NA": 2,
+   "PASS": 1,
+   "NOPATH": 1
+  },
+  "정적 디자인": {
+   "NOT_RUN": 118,
+   "PASS": 31,
+   "FAIL": 8,
+   "REVIEW": 25,
+   "ERROR": 15,
+   "NA": 4,
+   "NOPATH": 2
+  },
+  "콤보 후보": {
+   "NOT_RUN": 36,
+   "ERROR": 15,
+   "NA": 16
+  },
+  "공통 기능": {
+   "PASS": 3
+  },
+  "Cascade": {
+   "NOT_RUN": 125,
+   "ERROR": 33
+  },
+  "CRUD": {
+   "NOT_RUN": 4,
+   "FAIL": 1
+  },
+  "DB 실행·접근": {
+   "NOT_RUN": 12,
+   "NOPATH": 10,
+   "NA": 8,
+   "PASS": 6
+  }
+ },
+ "by_check": {
+  "A1": {
+   "REVIEW": 19
+  },
+  "A10": {
+   "NOT_RUN": 1
+  },
+  "A5": {
+   "REVIEW": 25,
+   "NOT_RUN": 17
+  },
+  "A6": {
+   "REVIEW": 4,
+   "NOT_RUN": 1,
+   "PASS": 2
+  },
+  "B1": {
+   "NOT_RUN": 8,
+   "ERROR": 3,
+   "NA": 3
+  },
+  "B2": {
+   "NOT_RUN": 8,
+   "ERROR": 3,
+   "NA": 3
+  },
+  "B3": {
+   "NOT_RUN": 5,
+   "NA": 5,
+   "ERROR": 3
+  },
+  "B4": {
+   "NOT_RUN": 9,
+   "ERROR": 6,
+   "NA": 5
+  },
+  "B6": {
+   "NOT_RUN": 6
+  },
+  "C1": {
+   "NOT_RUN": 9
+  },
+  "C2": {
+   "ERROR": 9,
+   "NOT_RUN": 16
+  },
+  "C3": {
+   "ERROR": 15,
+   "NOT_RUN": 50
+  },
+  "C4": {
+   "NOT_RUN": 5
+  },
+  "C6": {
+   "ERROR": 9,
+   "NOT_RUN": 45
+  },
+  "D1": {
+   "ERROR": 16,
+   "NOT_RUN": 14
+  },
+  "D3": {
+   "ERROR": 16,
+   "NOT_RUN": 26
+  },
+  "D4": {
+   "NA": 8
+  },
+  "D5": {
+   "ERROR": 7,
+   "NOT_RUN": 35
+  },
+  "D6": {
+   "NOT_RUN": 1
+  },
+  "DB-SYN": {
+   "NOPATH": 10,
+   "NA": 4,
+   "PASS": 4
+  },
+  "E1": {
+   "NA": 1
+  },
+  "E3": {
+   "FAIL": 5,
+   "PASS": 7,
+   "NOT_RUN": 1
+  },
+  "E4": {
+   "NOT_RUN": 77,
+   "ERROR": 7
+  },
+  "E5": {
+   "NA": 3
+  },
+  "F1": {
+   "FAIL": 1
+  },
+  "F2": {
+   "NOT_RUN": 1
+  },
+  "F3": {
+   "NOT_RUN": 1
+  },
+  "F4": {
+   "NOT_RUN": 12,
+   "NA": 4,
+   "PASS": 2
+  },
+  "F5": {
+   "NOT_RUN": 1
+  },
+  "F6": {
+   "NOT_RUN": 1
+  },
+  "G03-WIRE": {
+   "NA": 1
+  },
+  "G1": {
+   "WARN": 1,
+   "PASS": 8,
+   "ERROR": 13,
+   "NOT_RUN": 6
+  },
+  "G3": {
+   "PASS": 1
+  },
+  "G4": {
+   "NOT_RUN": 12,
+   "FAIL": 5,
+   "NOPATH": 2
+  },
+  "G5": {
+   "NOT_RUN": 29,
+   "ERROR": 2,
+   "PASS": 1,
+   "NOPATH": 1
+  },
+  "G6": {
+   "NOT_RUN": 14,
+   "ERROR": 3
+  },
+  "H10": {
+   "PASS": 1
+  },
+  "H2": {
+   "ERROR": 8,
+   "NOT_RUN": 50
+  },
+  "H3": {
+   "NA": 4
+  },
+  "H4": {
+   "NOT_RUN": 1
+  },
+  "H5": {
+   "ERROR": 7,
+   "NOT_RUN": 36
+  },
+  "H6": {
+   "NOT_RUN": 29,
+   "ERROR": 2
+  },
+  "I1": {
+   "NOT_RUN": 1
+  },
+  "J2": {
+   "FAIL": 1
+  },
+  "K-SA": {
+   "PASS": 1
+  },
+  "K4": {
+   "PASS": 1
+  },
+  "M3": {
+   "ERROR": 1,
+   "NOT_RUN": 13
+  },
+  "M4": {
+   "NOT_RUN": 22,
+   "ERROR": 2,
+   "NA": 2
+  },
+  "SC1": {
+   "NOT_RUN": 1
+  },
+  "X-LOC": {
+   "PASS": 81,
+   "FAIL": 1
+  },
+  "X-REASON": {
+   "PASS": 30,
+   "FAIL": 3
+  },
+  "X-REOPEN": {
+   "NOT_RUN": 1
+  },
+  "X-ROW": {
+   "NA": 11,
+   "ERROR": 75,
+   "REVIEW": 11,
+   "FAIL": 14
+  }
+ },
+ "todo_checks": {},
+ "unverified_reasons": {
+  "NOT_RUN": 2785,
+  "WARN": 1,
+  "REVIEW": 829,
+  "ERROR": 1825,
+  "NOPATH": 38
+ }
+}

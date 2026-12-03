@@ -16,7 +16,11 @@
 import argparse, csv, glob, json, os, re, sys, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root, harness_file as _vc_hfile; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
+_ROOT0 = ROOT  # 자기 시험이 ROOT 를 임시 폴더로 바꿨는지 가리는 값(_harness_path)
+def _harness_path(): return _vc_hfile() if ROOT == _ROOT0 else os.path.join(ROOT, 'tools', 'Harness', 'harness.json')  # harness.json = vibe_ctx harness_file()(개선안 20261202234725_SELF)
 VERD = os.path.join(ROOT, 'Doc', 'verify', '_user_verdicts.csv')
 REPORT = os.path.join(ROOT, 'Doc', 'verify', '_regress_report.md')
 # (2026-10-30) 놓친 결함 오라클 — 사용자가 실제로 확인한 결함(expected=FAIL: 검사기가 **측정 FAIL** 로 잡아야 함) · 사용자가 판정오류라 한 행(NOT_FAIL) ·
@@ -39,7 +43,7 @@ def cls(o):
 def _checklist_dirs():
     """CheckList 폴더 목록 = harness.json paths.checklistDir(없으면 Doc/UI_CHECKLIST) + paths.legacyChecklistDirs."""
     try:
-        with open(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8-sig') as f:
+        with open(_harness_path(), encoding='utf-8-sig') as f:
             hp = (json.load(f) or {}).get('paths') or {}
     except (OSError, ValueError):
         hp = {}

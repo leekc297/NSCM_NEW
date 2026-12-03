@@ -1,0 +1,301 @@
+{
+  "file": "tools/Harness/rules/tobe_rule_registry.csv",
+  "layer": "BASE-TPL",
+  "rows": [
+    {
+      "key": "CR-001",
+      "ord": 10,
+      "text": "CR-001,TOBE_DEV,ALL,A5;K2,컬럼/Measure 셋팅(개인화 Default),개인화 정보가 없는 사용자는 모든 화면에서 선택 Div 의 UI Category Default 컬럼·Measure 구성으로 표시한다(Div 전환 시 재구성).,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-C1 전체 UI(컬럼/measure 개인화 default),,확정,confirmed_requirements.csv,NO_ENFORCER"
+    },
+    {
+      "key": "CR-003",
+      "ord": 30,
+      "text": "CR-003,TOBE_DEV,ALL,H4;H9,Main Grid 컬럼 폭,개인화 폭이 없을 때 모든 Main Grid 컬럼 기본 폭은 기준정보(META) width 로 하며 그 값은 헤더 문구 길이 이상이어야 한다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-C4 전체 UI(Auto Size),,확정,confirmed_requirements.csv,NO_ENFORCER"
+    },
+    {
+      "key": "CR-005",
+      "ord": 50,
+      "text": "CR-005,TOBE_DEV,ALL,H6,전체 팝업 버튼 순서,모든 팝업의 확인/닫기 버튼 순서는 OK → CLOSE 로 통일한다.,E2E;LEDGER,_verify.spec.ts:943;ledger.py:643;ledger.py:768,check.js 팝업 표준(버튼 순서) · 정합검증 H6,DM-C6 전체 팝업 UI (팝업),,확정,confirmed_requirements.csv,OK"
+    },
+    {
+      "key": "CR-006",
+      "ord": 60,
+      "text": "CR-006,TOBE_DEV,ALL,H7,Excel Download 양식(공통 모듈),모든 Excel Download 는 공통 모듈로 테두리 없음·헤더 틀고정·UI Category fixed 컬럼 틀고정을 적용한다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-C7 공통,,확정,confirmed_requirements.csv,NO_ENFORCER"
+    },
+    {
+      "key": "CR-008",
+      "ord": 80,
+      "text": "CR-008,TOBE_DEV,ALL,I1;I2,팝업 메시지 다국어(MSG00445 등),FE 에서 사용하는 모든 MSG/LBL 코드는 KO/EN/CN 3개 언어로 등록되어 런타임 언어와 일치해야 한다.,JUDGE;LEDGER,eg_ingest.py:252;eg_ingest.py:255,,DM-P4 공통(다국어),,확정,confirmed_requirements.csv,GEN_UNLINKED"
+    },
+    {
+      "key": "CR-009",
+      "ord": 90,
+      "text": "CR-009,TOBE_DEV,ALL,K1,그리드 필터(F4),모든 그리드에서 필터(F4) 해제 시 필터 조건이 초기화되고 전체 행이 복원된다.,E2E;LEDGER,_verify.spec.ts:4120,,DM-P6 공통(Grid 필터),,확정,confirmed_requirements.csv,GEN_UNLINKED"
+    },
+    {
+      "key": "CR-010",
+      "ord": 100,
+      "text": "CR-010,TOBE_DEV,ALL,B2;B3;B4,그리드 Combo(Sales Site 화면 Insert 시 End Customer·Sold-to Customer),모든 그리드 셀 콤보 후보는 중복 없이 원천 정렬 순서로 표시되고 비어 있지 않아야 한다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-P8 공통(Combo 정렬),,확정,confirmed_requirements.csv,NO_ENFORCER"
+    },
+    {
+      "key": "CR-011",
+      "ord": 110,
+      "text": "CR-011,TOBE_DEV,ALL,A5;K2,컬럼셋팅 팝업 Default,개인화 정보가 없으면 컬럼셋팅 팝업·그리드는 선택 Div 의 Default 컬럼으로 구성한다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-26 Sales Price,,확정,confirmed_requirements.csv,NO_ENFORCER"
+    },
+    {
+      "key": "CR-012",
+      "ord": 120,
+      "text": "CR-012,TOBE_DEV,ALL,C2,그리드 End Customer→Sold-to Customer cascade,그리드의 상위 셀(End Customer 등) 선택·변경 시 종속 셀 후보를 재구성하고 이미 선택된 종속 값은 초기화한다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-P3 Sales Site,,확정,confirmed_requirements.csv,NO_ENFORCER"
+    },
+    {
+      "key": "CR-014",
+      "ord": 140,
+      "text": "CR-014,TOBE_DEV,ALL,C2,그리드 Sales Company→Sales Plant · Sales Site→Company/Plant,그리드 cascade 는 전 화면 전수 정의대로 상위 변경 시 하위 후보 재구성·값 초기화를 수행한다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-P11 Sales Site Project Model,,확정,confirmed_requirements.csv,NO_ENFORCER"
+    },
+    {
+      "key": "CR-015",
+      "ord": 150,
+      "text": "CR-015,TOBE_DEV,ALL,D4;D1;K1;D6,Insert 시 Project 컬럼 · Sort,모든 화면에서 필터·Sort 적용 여부와 관계없이 Insert 는 선택행 위에 추가되고 Sort/Filter 상태와 신규행 편집 가능 여부가 유지된다.,E2E;LEDGER,eg_auth.spec.ts:522;eg_auth.spec.ts:523;gen_expect.py:1128,,DM-32 Demand manager,,확정,confirmed_requirements.csv,GEN_UNLINKED"
+    },
+    {
+      "key": "CR-016",
+      "ord": 160,
+      "text": "CR-016,TOBE_DEV,ALL,H2,입력 불가 컬럼 배경색,\"모든 화면에서 입력 불가 셀 배경은 흰색, 편집 가능 셀은 노랑의 표준 3색을 따른다.\",E2E;LEDGER,_trace.spec.ts:2434;_trace.spec.ts:2489,,DM-33 Demand manager,,확정,confirmed_requirements.csv,GEN_UNLINKED"
+    },
+    {
+      "key": "CR-017",
+      "ord": 170,
+      "text": "CR-017,TOBE_DEV,ALL,M1,Excel Upload 컬럼명 검증 메시지 · 파일 첨부 개수,모든 Excel Upload 는 파일 1개만 선택 가능하고 양식 컬럼명 불일치 시 사용자 문구로 안내한다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-34 Customer FCST Upload,,확정,confirmed_requirements.csv,NO_ENFORCER"
+    },
+    {
+      "key": "CR-018",
+      "ord": 180,
+      "text": "CR-018,TOBE_DEV,ALL,H2;D2,실적 구간 배경색,실적 구간(편집 불가 과거 기간) 셀은 표준 구간색(회색)으로 표시한다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-38 MKT FCST,,확정,confirmed_requirements.csv,NO_ENFORCER"
+    },
+    {
+      "key": "CR-021",
+      "ord": 210,
+      "text": "CR-021,TOBE_DEV,ALL,J1,Division 조회조건 후보,모든 화면의 Division 후보는 로그인 사용자의 그룹 중 해당 메뉴 권한을 가진 그룹의 Div 만으로 구성한다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-44 MKT FCST,,확정,confirmed_requirements.csv,NO_ENFORCER"
+    },
+    {
+      "key": "CR-022",
+      "ord": 220,
+      "text": "CR-022,TOBE_DEV,ALL,H10,편집 중 타 기능 실행 메시지(MSG00680),편집 중인 데이터가 있을 때 다른 기능 실행을 막는 메시지는 모든 화면에서 단일 코드(MSG00680)를 사용한다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-52 FCST&PRICE MGMT,,확정,confirmed_requirements.csv,NO_ENFORCER"
+    },
+    {
+      "key": "CR-023",
+      "ord": 230,
+      "text": "CR-023,TOBE_DEV,ALL,L2,조회조건(Model·Owner 등) 키 입력 · Main Grid,모든 화면에서 조회조건 키 입력·변경은 조회 버튼 전까지 그리드를 재렌더·이동시키지 않는다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-53 FCST&PRICE MGMT,,확정,confirmed_requirements.csv,NO_ENFORCER"
+    },
+    {
+      "key": "CR-024",
+      "ord": 240,
+      "text": "CR-024,TOBE_DEV,ALL,A5;K2;F6,필수 컬럼(Project Code·Plant Site) 표시 · 저장,Div 전환 시 개인화 구성에 해당 Div 의 필수 컬럼이 없으면 자동 추가하여 필수 컬럼이 항상 표시되게 한다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-61 FCST&PRICE MGMT,,확정,confirmed_requirements.csv,NO_ENFORCER"
+    },
+    {
+      "key": "CR-026",
+      "ord": 260,
+      "text": "CR-026,TOBE_DEV,ALL,J1;J4,Division 기본값 · 메뉴 트리(Admin-System),메뉴 트리는 사용자 권한 그룹에 연결된 메뉴만 노출하고 노출 메뉴는 404 없이 열려야 한다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-65 FCST&PRICE MGMT,,확정,confirmed_requirements.csv,NO_ENFORCER"
+    },
+    {
+      "key": "CR-027",
+      "ord": 270,
+      "text": "CR-027,TOBE_DEV,ALL,C3;C2;E4;E5,Sales Company·Sales Plant 셀,콤보 셀은 Key-in 으로 후보 외 값이 저장되지 않도록 차단(또는 검증)한다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-70 Sales Site Project Model,,확정,confirmed_requirements.csv,NO_ENFORCER"
+    },
+    {
+      "key": "CR-028",
+      "ord": 280,
+      "text": "CR-028,TOBE_DEV,ALL,D4;C4;A5,Insert 행 Div · Div 변경 시 그리드,\"신규행의 Div 기본값은 조회조건 Div 로 하고, 조회조건 Div 변경 시 그리드를 초기화하여 이전 Div 행이 남지 않게 한다.\",LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-71 Sales Site,,확정,confirmed_requirements.csv,NO_ENFORCER"
+    },
+    {
+      "key": "CR-029",
+      "ord": 290,
+      "text": "CR-029,TOBE_DIFF,ALL,G3;K4,Condition(F6) 저장 · Sales Report ETC Insert 기능,조회조건 저장(Condition F6)에는 Period 를 포함하지 않는다(전 화면). 판정(2026-11-09 사용자 판정 SCP0131 1번): 기간(Period·From/To) 조건은 Condition 저장·복원 대상에서 제외되는 조건이므로 저장 데이터에 기간 키가 들어 있는 것만으로는 결함이 아니며(조치 필요 아님) 재진입 복원 비교 대상도 아니다.,E2E;JUDGE;LEDGER,smoke-extra.ts:419;smoke-extra.ts:424;smoke-extra.ts:425;smoke-extra.ts:439;judge.py:1516;judge.py:1539;judge.py:1540,smoke-extra.ts Period 비저장 = OK(참고) · 복원 비교 PERIOD_RX 제외(T170),DM-74 Sales Price,,확정,confirmed_requirements.csv,OK"
+    },
+    {
+      "key": "CR-032",
+      "ord": 320,
+      "text": "CR-032,TOBE_DEV,ALL,I1;N1;I4,LBL/MSG/MENU 코드 사전,동일 문구(KO/EN 동일)의 LBL/MSG/MNU 코드는 하나만 채번하고 모든 화면이 재사용한다,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),gen-register-sql · check.js I18N2/I18N3 · msgmap MS1 · check-pkg P41,DM-96 공통(label),,확정,confirmed_requirements.csv,OK"
+    },
+    {
+      "key": "CR-035",
+      "ord": 350,
+      "text": "CR-035,TOBE_DEV,ALL,M1,Excel Upload 헤더 검증 메시지,\"모든 Excel Upload 는 헤더명을 양식과 대조하여 불일치 시 업로드를 차단하고 \"\"Invalid Column Header Title\"\" 를 표시한다\",LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-104 Customer FCST Upload,,확정,confirmed_requirements.csv,NO_ENFORCER"
+    },
+    {
+      "key": "CR-036",
+      "ord": 360,
+      "text": "CR-036,TOBE_DEV,ALL,M1;E4,Excel Upload Validation 메시지(Sales Site/Project/Model),Excel Upload 검증 오류는 행·항목별 실제 원인 메시지를 모두 표시하며 무관한 메시지로 대체하지 않는다,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-105 Customer FCST Upload,,확정,confirmed_requirements.csv,NO_ENFORCER"
+    },
+    {
+      "key": "CR-040",
+      "ord": 400,
+      "text": "CR-040,TOBE_DEV,ALL,G2;G9;B6,Key-in 조회조건(Project·Model/Nickname·Owner 등) 콤마 다중 입력,Key-in 텍스트 조회조건(Project·Model/Nickname·Owner 등)은 모든 화면에서 공통 컴포넌트로 콤마 다중 입력을 허용하고 입력 값 전부를 조회한다,E2E;JUDGE;LEDGER,_verify.spec.ts:4027;judge.py:1181;ledger.py:437,,\"DM-129 전체 UI(조회조건, 콤보)\",,확정,confirmed_requirements.csv,GEN_UNLINKED"
+    },
+    {
+      "key": "CR-041",
+      "ord": 410,
+      "text": "CR-041,TOBE_DEV,ALL,K2;A5,Column Setting 필수 컬럼 표시·Div 전환 End Customer,컬럼셋팅 팝업의 필수 컬럼(USER_SELECTED_FLAG=N)은 빨간색으로 표시하고 해제·이동 불가 시 다국어 메시지를 표시한다,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-P60 Customer FCST Waterfall,,확정,confirmed_requirements.csv,NO_ENFORCER"
+    },
+    {
+      "key": "CR-043",
+      "ord": 430,
+      "text": "CR-043,TOBE_DEV,ALL,H7;A2,Excel Download(TEAM·FCST Type·Measure·Project),모든 화면의 Excel Download 는 코드 컬럼을 Name 으로 표시하고 화면 컬럼 구성과 동일하게 출력한다,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-150 Sales Plan,,확정,confirmed_requirements.csv,NO_ENFORCER"
+    },
+    {
+      "key": "CR-044",
+      "ord": 440,
+      "text": "CR-044,TOBE_DEV,ALL,A5;K2,Div 전환 컬럼 구성·컬럼셋팅 OK 반영,컬럼셋팅 OK 시 팝업이 닫히면서 그리드 컬럼을 즉시 재구성하며 모든 화면이 동일하게 동작한다,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-152 Sales Plan,,확정,confirmed_requirements.csv,NO_ENFORCER"
+    },
+    {
+      "key": "CR-045",
+      "ord": 450,
+      "text": "CR-045,TOBE_DEV,ALL,K2,컬럼·메저 셋팅 Save/OK 재조회,컬럼·메저 셋팅 팝업에서 변경 없이 Save/OK 하면 재조회하지 않는다,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-158 FCST&PRICE MGMT,,확정,confirmed_requirements.csv,NO_ENFORCER"
+    },
+    {
+      "key": "CR-049",
+      "ord": 490,
+      "text": "CR-049,TOBE_DEV,ALL,H6,팝업 No. 컬럼(Model/Owner/Project/Version 팝업),모든 팝업 그리드는 No. 컬럼을 1개만(공통 코너 헤더) 적정 폭으로 표시한다,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-179 Sales Site Project Model,,확정,confirmed_requirements.csv,NO_ENFORCER"
+    },
+    {
+      "key": "CR-050",
+      "ord": 500,
+      "text": "CR-050,TOBE_DEV,ALL,G1;M3,텍스트 조회조건 Like 검색(Owner 팝업 User Name/EN),모든 화면·팝업의 텍스트 조회조건은 부분일치(Like) 검색이 동작하고 검색 대상 컬럼(ID·명칭·영문명)을 모두 포함한다,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-181 Sales Site Project Model,,확정,confirmed_requirements.csv,NO_ENFORCER"
+    },
+    {
+      "key": "CR-053",
+      "ord": 530,
+      "text": "CR-053,TOBE_DEV,ALL,A5;K2,컬럼셋팅 Company ID(필수 표시·Invisible 이동),\"컬럼셋팅에서 필수 컬럼은 Invisible 영역으로 이동할 수 없고, 사용자가 선택한 컬럼은 조회 결과에 반드시 표시되어야 한다\",LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-185 Sales Plan,,확정,confirmed_requirements.csv,NO_ENFORCER"
+    },
+    {
+      "key": "CR-057",
+      "ord": 570,
+      "text": "CR-057,TOBE_DEV,ALL,F5,Delete 버튼·CRUD Status D Flag,Active 컬럼으로 사용여부를 관리하는 화면은 Delete 시 신규행만 제거하고 기존행에 D Flag 를 표시하지 않는다,E2E;JUDGE;LEDGER,_trace.spec.ts:1152;_trace.spec.ts:1163;_trace.spec.ts:1178;_trace.spec.ts:1180;mergecheck.ts:34;judge.py:3313,공용 DataGrid CRUD D Flag · 정합검증 F5,DM-207 전체 UI(D Flag),,확정,confirmed_requirements.csv,OK"
+    },
+    {
+      "key": "CR-058",
+      "ord": 580,
+      "text": "CR-058,TOBE_DEV,ALL,K2,Measure 순서·메저셋팅 순서 저장,메저셋팅 버튼이 있는 모든 화면은 메저셋팅 순서를 저장하고 조회 결과 Measure 를 그 순서로 표시한다,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-210 전체 UI(measure 기준),,확정,confirmed_requirements.csv,NO_ENFORCER"
+    },
+    {
+      "key": "CR-059",
+      "ord": 590,
+      "text": "CR-059,TOBE_DEV,ALL,B4,Active 관리 마스터 기반 조회조건(End Customer·Sold to·Sales Site·Model/Nickname),Active 로 관리되는 마스터 기반 조회조건은 Active Y/N 과 무관하게 전체 데이터를 후보로 표시한다(입력용 셀 콤보와 구분),JUDGE;LEDGER;STATIC,active_policy.py:6;eg_ingest.py:262,,DM-211 전체 UI(combo기준변경),,확정,confirmed_requirements.csv,GEN_UNLINKED"
+    },
+    {
+      "key": "CR-061",
+      "ord": 610,
+      "text": "CR-061,TOBE_DEV,ALL,K2,Measure 순서,메저셋팅이 있는 모든 UI 는 저장된 메저셋팅 순서대로 Measure 를 표시한다,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,DM-244 Demand Plan Waterfall,,확정,confirmed_requirements.csv,NO_ENFORCER"
+    },
+    {
+      "key": "CR-063",
+      "ord": 630,
+      "text": "CR-063,TOBE_DEV,ALL,I2;I1,조회 결과 총/건 표기,조회 결과 건수 표기(총 N건)는 KO/EN/CN 모든 언어 리소스로 표시한다,LEDGER,gen_expect.py:1125,공용 SubTitle 총/건 표기 · 정합검증 I2,SCPSSP-5 공통,,확정,confirmed_requirements.csv,OK"
+    },
+    {
+      "key": "CR-065",
+      "ord": 650,
+      "text": "CR-065,TOBE_DEV,ALL,G4;H5,조회조건 명칭·순서 / 대응 컬럼명,\"모든 화면 조회조건 명칭·순서는 표준표(search_cond)와 일치하고, 명칭 변경 시 대응 그리드 컬럼명도 동일하게 변경한다(Model/Nickname 제외)\",E2E;JUDGE;LEDGER,labelalias.ts:47;labelalias.ts:65;smoke-extra.ts:116;judge.py:1155;judge.py:1165,,SCPSSP-15 BOD,,확정,confirmed_requirements.csv,GEN_UNLINKED"
+    },
+    {
+      "key": "CR-067",
+      "ord": 670,
+      "text": "CR-067,TOBE_DEV,ALL,I1;I2,메시지 문구,FE 가 사용하는 모든 MSG/LBL 코드는 언어별로 등록되어 '_' 폴백이 노출되지 않아야 한다,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,SCPSSP-24 BOD,,확정,confirmed_requirements.csv,NO_ENFORCER"
+    },
+    {
+      "key": "CR-073",
+      "ord": 730,
+      "text": "CR-073,TOBE_DIFF,ALL,H3,그리드 셀 세로 병합 대상 컬럼,\"TO-BE 그리드의 셀 세로 병합은 화면이 정한 키(그룹) 컬럼만 적용한다(예 BOD: BodGrid MERGE_COLUMNS 9개 — Division·Customer·From Site·From City·To Site·To City·To Site VMI·Incoterms·Trans Mode). 값 컬럼(Priority·Route Id·Lead Time·Valid 등)은 AS-IS 가 메타 기본(FPMerge.Restricted)으로 전부 병합하더라도 병합하지 않는다. 공용 CustomMergeManager 는 왼쪽 컬럼이 병합된 범위 안에서만 병합하므로, 비병합 컬럼 오른쪽에 둔 병합 대상 컬럼은 실제로 병합되지 않아도 오류가 아니다(설계 확인 권고만).\",DOC;E2E;JUDGE;LEDGER,_trace.spec.ts:1115;_trace.spec.ts:1116;_trace.spec.ts:1119;_trace.spec.ts:1120;judge.py:2065;judge.py:2071;judge.py:2073;make_verify_docs.py:319,hook datagrid-shared-component §5.4 · KEEP D3 · 정합검증 H3_CR073,\"사용자 판정 2026-10-27 (SCP0007 정합검증서 v51 조치 필요 \"\"셀병합 적용되어 있음 — 실제 오류 아님\"\")\",,확정,confirmed_requirements.csv,OK"
+    },
+    {
+      "key": "CR-078",
+      "ord": 780,
+      "text": "CR-078,TOBE_DEV,ALL,C1;C4;A4,조회조건 Division 콤보(DIVISION_ID 단일 선택 화면) · 하위 조회조건 · 전 그리드,Div 를 1개만 선택하는 화면은 Div 변경 시 모든 그리드와 하위 조회조건을 초기화한다(CR-028 그리드 초기화 + 조회조건 초기화 확장).,E2E;LEDGER,_trace.spec.ts:359;_trace.spec.ts:362,,SSP45REQ-1 공통요건,,확정,confirmed_requirements.csv,GEN_UNLINKED"
+    },
+    {
+      "key": "CR-079",
+      "ord": 790,
+      "text": "CR-079,TOBE_DEV,ALL,B4,조회조건 콤보 후보 · 그리드 셀 콤보 후보(combo SQL 원천),조회조건·그리드 셀 콤보 후보 집합은 AS-IS 원천(+Div·권한·상위값 필터)과 같아야 하며 차이는 분석 후 확정 요구로 등록한다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,SSP45REQ-3·SSP45REQ-19 공통요건,,확정,confirmed_requirements.csv,NO_ENFORCER"
+    },
+    {
+      "key": "CR-082",
+      "ord": 820,
+      "text": "CR-082,TOBE_DEV,ALL,G3;G6,공통 버튼 Reset Condition(F10),Reset Condition(F10) 클릭 시 모든 조회조건이 화면 초기 기본값으로 복원된다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,SSP45REQ-12 공통요건,,확정,confirmed_requirements.csv,NO_ENFORCER"
+    },
+    {
+      "key": "CR-084",
+      "ord": 840,
+      "text": "CR-084,TOBE_DEV,ALL,D1,그리드 편집 가능 컬럼(INPUT_TP_CD · AS-IS EDIT(F2) 컬럼),AS-IS 에서 EDIT(F2) 모드로 편집되던 컬럼은 TO-BE 에서 별도 편집 모드 없이 조회 직후부터 편집 가능해야 한다.,E2E;JUDGE;LEDGER;STATIC,insertpre.ts:95;facts_lockrules.py:258;facts_lockrules.py:781;judge.py:3011;judge.py:3015;judge.py:3016;snap_validate.py:117,,SSP45REQ-15 공통요건,,확정,confirmed_requirements.csv,GEN_UNLINKED"
+    },
+    {
+      "key": "CR-085",
+      "ord": 850,
+      "text": "CR-085,TOBE_DEV,ALL,F5;F1,공통 버튼 Delete(F9) · CRUD Status D · DB 삭제 반영,Delete(F9) 는 신규행은 즉시 제거하고 기존행은 D 상태로 표시한 뒤 Save 시 DB 에서 삭제되어야 한다(Active 관리 화면은 CR-057).,E2E;LEDGER,_trace.spec.ts:1152,,SSP45REQ-17 공통요건,,확정,confirmed_requirements.csv,GEN_UNLINKED"
+    },
+    {
+      "key": "CR-087",
+      "ord": 870,
+      "text": "CR-087,TOBE_DEV,ALL,F1;F2;F6,공통 버튼 Save(F7) 기존행 수정 + Insert 신규행,Save 는 기존행 수정분과 Insert 신규행을 1회 저장으로 DB 에 반영하고 재조회 후 입력값이 변형 없이 보존되어야 한다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,SSP45REQ-20 공통요건,,확정,confirmed_requirements.csv,NO_ENFORCER"
+    },
+    {
+      "key": "CR-090",
+      "ord": 900,
+      "text": "CR-090,TOBE_DEV,ALL,E3,그리드 필수 컬럼(USER_SELECTABLE_FLAG=N · 라벨 *) 미입력 저장,필수 컬럼이 비어 있는 행을 저장하면 어떤 컬럼이 필수인지 알리는 검증 팝업을 띄우고 저장을 차단하며 성공 메시지를 표시하지 않는다.,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,SSP45REQ-24 공통요건,,확정,confirmed_requirements.csv,NO_ENFORCER"
+    },
+    {
+      "key": "CR-091",
+      "ord": 910,
+      "text": "CR-091,TOBE_DEV,ALL,A5;K2;E3,그리드 필수 컬럼 Setting(Div 별 META) · 컬럼셋팅 필수 표시 · 저장 필수 검증,그리드 필수 컬럼은 Div 별 META(USER_SELECTABLE_FLAG=N)로 정의하고 컬럼셋팅의 필수 표시와 저장 필수 검증 집합이 그 정의와 일치해야 한다(검증 방법은 UI 협의 필요 — 원천 비고).,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),,SSP45REQ-25 공통요건,,확정(검증 방법 UI 협의 필요),confirmed_requirements.csv,NO_ENFORCER"
+    },
+    {
+      "key": "CR-093",
+      "ord": 930,
+      "text": "CR-093,TOBE_DIFF,ALL,K4;D1,편집 모드 버튼(Edit F2) 없이 셀 직접 편집,TO-BE 는 Edit(F2) 버튼으로 편집 모드를 켜지 않고 셀을 바로 편집한다 — K4 버튼 구성에서 Edit 누락은 오류가 아니며(사용자 결정 2026-10-30 SCP0111) D1 편집 기대는 AS-IS 편집 모드 ON 상태(SwitchLock 뒤 LockColumn/LockRange 결과)를 기준으로 판정한다.,E2E;JUDGE;LEDGER;STATIC,griddisp.ts:29;griddisp.ts:32;griddisp.ts:44;griddisp.ts:49;insertpre.ts:95;facts_lockrules.py:258;judge.py:3002;judge.py:3009 …(+8),,사용자 결정 2026-10-30(SCP0111 CheckList),,확정,confirmed_requirements.csv,GEN_UNLINKED"
+    },
+    {
+      "key": "CR-095",
+      "ord": 950,
+      "text": "CR-095,TOBE_DIFF,ALL,M1;M3,Excel Form 버튼,Excel Form 은 팝업이 기본이다. 사용자 요구에 따라 팝업 없이 양식 생성 후 다운로드·자동 조회로 바꾼 화면도 오류가 아니며 사용자 판정 항목으로 분류한다(FAIL 금지). 버튼을 눌러도 아무 동작이 없을 때만 FAIL.,E2E;JUDGE;LEDGER,scenario.ts:4;scenario.ts:50;scenario.ts:55;scenario.ts:56;gen_expect.py:280;gen_expect.py:1127;judge.py:290,,사용자 결정 2026-11-03(2회차 교정),,확정,confirmed_requirements.csv,GEN_UNLINKED"
+    },
+    {
+      "key": "CR-102",
+      "ord": 1020,
+      "text": "CR-102,TOBE_DIFF,ALL,J1;J2;J3;J4;K4;D1,화면·버튼·편집 권한 판정(로그인 사용자의 권한 그룹),TO-BE 는 특정 권한 하나만 쓰지 않고 USER_ID 기준으로 그 사용자가 가진 권한을 합집합으로 사용한다. AS-IS 가 한 권한만으로 판정해 막던 것이 TO-BE 에서 다른 보유 권한으로 허용되는 차이는 오류가 아니라 TO-BE 에서 바뀐 룰이다. 검사기의 권한 기대값도 보유 권한 합집합 기준으로 계산한다.,E2E;LEDGER,eg_auth.spec.ts:335;condeval.ts:114;condeval.ts:124,,사용자 결정 2026-11-12 14:2x('권한도 특정 하나의 권한만 사용하는 것이 아니라 USER_ID 기준의 권한을 합집합으로 사용하도록 되어 있으면 이것도 TO-BE 에서 변경된 RULE'),,확정,confirmed_requirements.csv,GEN_UNLINKED"
+    },
+    {
+      "key": "CR-103",
+      "ord": 1030,
+      "text": "CR-103,TOBE_DIFF,ALL,E4;D1;H2;K4,AS-IS 편집(Edit) 버튼 경로의 안내 메시지(EditButton 진입점에서만 닿고 Save 진입점에서 닿지 않는 메시지 — 예 SSP0015 MSG00170·MSG00109·MSG00251),\"TO-BE 는 편집 버튼이 없다. 화면을 조회할 때 편집 가능한 상태면 자동으로 편집 모드가 적용되어 편집 가능 컬럼의 배경색이 바뀌고 편집 가능 상태로 동작하면 된다. 편집 불가일 때는 조회만 되면 된다. AS-IS 편집 버튼 경로의 안내 메시지는 TO-BE 에 없어도 정상이다(메시지 유무를 오류로 판정하지 않는다). 검사는 메시지가 아니라 편집 가능 상태일 때 편집 가능 컬럼의 배경색·편집 가능 여부, 편집 불가 상태일 때 편집이 막히는지를 본다. 반대로 편집 권한이 있는 사용자가 화면을 열고 조회했는데 편집이 불가하면 그것은 오류(FAIL)다.\",E2E;LEDGER,_trace.spec.ts:883;_trace.spec.ts:890;_trace.spec.ts:891;_verify.spec.ts:2646;griddisp.ts:38;griddisp.ts:49,_trace.spec.ts E4(editOnly),사용자 결정 2026-11-12 14:4x(질문 폼 — '화면을 조회할 때 편집 가능한 상태일 때만 편집모드로 자동으로 적용되어 편집 가능 COLUMN 의 BACKCOLOR 가 변경되고 편집 가능 상태로 동작하면 됨. 편집 불가일 때는 그냥 조회만 되면 됨 — 메세지 없어도 정상 으로 인식 요청') · 추가 2026-11-12 14:5x('권한이 있는 사람이 화면을 열고 조회했을 때 편집이 불가하면 그것이 오류 입니다'),,확정,confirmed_requirements.csv,OK"
+    },
+    {
+      "key": "CR-104",
+      "ord": 1040,
+      "text": "CR-104,TOBE_DIFF,ALL,A5;K3,그리드 행 선택용 체크 컬럼(AS-IS CHK 컬럼 + 머리글 전체 체크),AS-IS 의 CHK 컬럼이 TO-BE 그리드 컬럼에 없어도 행 머리 선택기와 머리글 전체 선택이 있으면 오류가 아니라 TO-BE 룰이다(PASS 로 근거 표시). 선택기가 없으면 종전대로 FAIL. CHK 컬럼을 그대로 표시한 화면(SSP0003 등)도 정상이다.,E2E;JUDGE;LEDGER,_trace.spec.ts:444;_trace.spec.ts:447;judge.py:1776,_trace.spec.ts CR-104,사용자 판정 2026-11-16 SSP0020('룰로 인정') · AS-IS SSP0020_Delegate.cs:216~218 · TO-BE Delegate.tsx DelegateGrid useCheckbox,,확정,confirmed_requirements.csv,OK"
+    },
+    {
+      "key": "CR-106",
+      "ord": 1060,
+      "text": "CR-106,TOBE_DIFF,ALL,H6;K2,컬럼 설정 팝업 버튼 구성,TO-BE 공용 컬럼 설정 팝업의 Default·Save 버튼과 제목 줄 닫기 아이콘을 TO-BE 표준으로 본다. OK·Cancel 버튼이 없어도 오류 아님(PASS 로 근거 표시).,LEDGER,(코드에 룰 번호 없음 — ledger 의 CONFIRMED 행 + 산문 기대만),static_verdicts.csv,사용자 확정 2026-11-17 일괄 질의 Q11 '권장안대로 확정' · 결정 24 · AS-IS SCM002_CAPAColumnPopup.designer.cs:256~267 · TO-BE ColumnLayoutModal.tsx:526·552~568,,확정,confirmed_requirements.csv,OK"
+    },
+    {
+      "key": "CR-110",
+      "ord": 1100,
+      "text": "CR-110,TOBE_DIFF,ALL,H8,조회 총 건수 표시,총 건수 표시는 TO-BE 공용 건수 영역(Total N rows)이 활성 그리드 행 수를 보여 주면 오류 아님(PASS 로 근거 표시). AS-IS 상태바 Total 위치·문구와 달라도 같은 취급. 공용 건수 영역이 없거나 숫자가 그리드 행 수와 다르면 FAIL.,E2E;LEDGER,_trace.spec.ts:1767;_trace.spec.ts:1772,_trace.spec.ts CR-110,사용자의견 2026-11-17 SCP0104 v22 11번 '총건수 표기 부분은 TO-BE RULE 로 TO-BE 일반과 동일하면 오류 아님' · 같은 패턴 SSP0024 V-179884cb 사용자 판정,,확정,confirmed_requirements.csv,OK"
+    },
+    {
+      "key": "CR-113",
+      "ord": 1130,
+      "text": "CR-113,TOBE_DIFF,ALL,E2;G1,월 범위 조회조건 기간 역전(시작 > 끝),TO-BE 는 기간 역전이어도 조회를 막지 않는다. AS-IS 기간 검사 안내(MSG00344 등)가 없고 조회 요청이 나가도 오류 아님(PASS 로 근거 표시).,JUDGE;LEDGER,judge.py:2904;judge.py:2912;judge.py:2913,judge.py CR-113,사용자의견 2026-11-19 SCP0111 v64 V-ce8459b6·V-c73d3323 'TO-BE RULE 로 오류에서 제외',,확정,confirmed_requirements.csv,OK"
+    },
+    {
+      "key": "CR-114",
+      "ord": 1140,
+      "text": "CR-114,TOBE_DIFF,ALL,H4,스냅샷 화면샷(패널·헤더 띠 1920/1366) 픽셀 차이,화면샷 차이(컬럼 폭 비율 등 표시 차이)는 오류에서 제외한다(PASS 로 근거와 차이 이미지 경로 표시). 조회조건 겹침·가로 스크롤은 H4 전용 시험이 따로 판정한다.,E2E;LEDGER,_snap.spec.ts:35;_snap.spec.ts:38,_snap.spec.ts CR-114,사용자의견 2026-11-19 SCP0111 v64 V-55556e17·V-e8ca7b9a '오류 아님 - 컬럼 폭 비율은 오류에서 제외',,확정,confirmed_requirements.csv,OK"
+    },
+    {
+      "key": "CR-115",
+      "ord": 1150,
+      "text": "CR-115,TOBE_DIFF,ALL,G4,스냅샷 조회조건 공용 기간 칸 구조·아이콘,TO-BE 공용 월 범위 칸(라벨 · 달력 버튼 · YYYY.MM 입력칸 2개 · ~)은 라벨+시작~끝 한 줄과 같은 형상으로 본다. 이름 없는 아이콘(img) 줄은 형상 비교에서 뺀다. 라벨·칸 구성·순서 차이는 그대로 판정한다.,E2E;LEDGER,snap.ts:96;snap.ts:125;snap.ts:127,snap.ts CR-115,사용자의견 2026-11-19 SCP0111 v64 V-28123894 '오류 아님',,확정,confirmed_requirements.csv,OK"
+    }
+  ]
+}

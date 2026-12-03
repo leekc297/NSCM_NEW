@@ -1,0 +1,152 @@
+{
+  "id": "20261202133654_SELF",
+  "at": "2026-12-02T13:36:54+09:00",
+  "ms": 1796186214090,
+  "source": "self",
+  "status": "applied",
+  "sig": "nscm_constants.csv 를 참고해 pn 이 해석기로 옮긴 고정 값과 pn 로 남긴 고정 값 목록 작성",
+  "title": "nscm_constants.csv 를 참고해 P1 이 해석기로 옮긴 고정 값과 P4 로 남긴 고정 값 목록 작성",
+  "evidence": "요청 'nscm_constants.csv 를 참고 목록으로'. P0_REPORT.md:19(15,830행, 파일 876개), 플랜 6절 P4 행 411줄",
+  "targets": [
+    "Doc/vm_multi_project/p1/constants_scope.csv (신규)"
+  ],
+  "before_after": "없음 → nscm_constants.csv 중 tools/VibeManager/extension.js, package.json 행에 '해석기 경유(P1)' 또는 '남김(P2, P4 대상)' 표시와 근거 줄. 나머지 파일은 단계별 건수만",
+  "verify": "extension.js, package.json 행 수 = nscm_constants.csv 같은 파일 행 수. 표시 없는 행 0",
+  "rollback": "결과 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T14:27:42+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T14:28:01+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 58개 파일 통과, 시험 154/154개 파일 통과(PASS 3573, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 14:25:27), 정의 정합 통과 · 백업 태그 20261202_self1427"
+    },
+    {
+      "at": "2026-12-02T14:28:06+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02 14:31:58",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261202143156_SELF, 20261202143157_SELF"
+    },
+    {
+      "at": "2026-12-02T14:34:00+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 58개 파일 통과, 시험 155/155개 파일 통과(PASS 3598, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T14:34:00+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전: constants_scope.csv 없음(v1, v2 측정 대상 없음) → 반영 뒤(2026-12-02 14:31:33): v1 extension.js 10=10 PASS, package.json 3=3 PASS. v2 표시 없는 행 0. 건수 합 15,830 = 원본 15,830 · 변경 20개 파일 · 대상 목록 밖 변경 17개: Doc/verify/_llm_usage.csv, Doc/verify/SSP0046/_timing_live.json, Doc/verify/SSP0046/auto_expect/_all/scenario_expect.csv, Doc/verify/SSP0046/auto_expect/_all/sum_toggle_expect.csv, Doc/verify/SSP0046/auto_expect/_gen_report.json, Doc/verify/SSP0046/auto_expect/scenario_expect.csv",
+      "log": ".vibe\\logs\\2026-12-02T14-28-06_20261202133654SELF_claude_orch.log",
+      "sec": 226,
+      "costUsd": 0.9126688,
+      "files": [
+        "Doc/verify/_llm_usage.csv",
+        "Doc/verify/SSP0046/_timing_live.json",
+        "Doc/verify/SSP0046/auto_expect/_all/scenario_expect.csv",
+        "Doc/verify/SSP0046/auto_expect/_all/sum_toggle_expect.csv",
+        "Doc/verify/SSP0046/auto_expect/_gen_report.json",
+        "Doc/verify/SSP0046/auto_expect/scenario_expect.csv",
+        "Doc/verify/SSP0046/auto_expect/sum_toggle_expect.csv",
+        "Doc/verify/SSP0046/cond_plan.json",
+        "Doc/verify/SSP0046/cond_plan.md",
+        "Doc/verify/SSP0046/e2e/load_samples.csv",
+        "Doc/verify/SSP0046/llm_cache.json",
+        "Doc/verify/SSP0046/llm_facts.csv",
+        "Doc/verify/SSP0046/llm_facts.json",
+        "Doc/verify/SSP0046/llm_usage.csv",
+        "Doc/verify/SSP0046/scenario_env.json",
+        "Doc/verify/SSP0046/verify_ledger.csv",
+        "Doc/vm_multi_project/p1/REPORT.md",
+        "Doc/vm_multi_project/p1/constants_scope.csv",
+        "Doc/vm_multi_project/p1/gate6_assets.json",
+        "tools/VibeManager/test/t_vibe_ctx.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796189251284,
+  "autoFp": "8fb6d8041c",
+  "applyStartMs": 1796189286492,
+  "verifyJudge": {
+    "at": "2026-12-02T14:31:58+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 58개 파일 통과, 시험 155/155개 파일 통과(PASS 3598, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self1427",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796189640897,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python 으로 nscm_constants.csv 와 constants_scope.csv 행 수 비교: extension.js 원본 10 결과 10, package.json 원본 3 결과 3"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "구분=행 13행 중 표시가 '해석기 경유(P1)'·'남김(P2, P4 대상)' 이 아닌 행 0, 근거 빈 행 0. 표시별 남김 10, 해석기 경유 3"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p1/constants_scope.csv"
+    ],
+    "verify_result": "반영 전: constants_scope.csv 없음(v1, v2 측정 대상 없음) → 반영 뒤(2026-12-02 14:31:33): v1 extension.js 10=10 PASS, package.json 3=3 PASS. v2 표시 없는 행 0. 건수 합 15,830 = 원본 15,830",
+    "note": "행 13건 + 단계 건수 9줄(P2 대상 VM js 146파일 3,345건, P4 대상 7폴더 12,451건, .claude/hooks 단계 미배정 11파일 21건). extension.js 줄 번호는 P0 이후 9줄 밀려 현재 줄 열을 함께 적음. 생성 스크립트는 저장소 밖 %TEMP%/vmp1_scope/make_scope.py. 전체 시험은 지시대로 실행 안 함",
+    "followups": [
+      {
+        "title": "tools/VibeManager 나머지 고정 값 3,345건의 담당 단계 지정",
+        "evidence": "VM_MULTI_PROJECT_PLAN_20261202.md 6절 P2 행 = 'VM js 약 10파일' 선택 기능만. constants_scope.csv 에 P2 대상으로 146파일 3,345건",
+        "targets": [
+          "Doc/VM_MULTI_PROJECT_PLAN_20261202.md"
+        ],
+        "before_after": "P2 행에 VM js 고정 값 범위 없음 → P2 또는 P5 행에 VM js 고정 값 처리 범위와 건수 적음",
+        "verify": "플랜 6절에 tools/VibeManager 고정 값 담당 단계 1곳 기재",
+        "rollback": "플랜 해당 줄 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": ".claude/hooks 고정 값 21건 단계 미배정",
+        "evidence": "nscm_constants.csv 폴더 .claude/hooks 21행 11파일. 플랜 6절 P4 행 묶음(검증 도구, E2E, AsisLive, DbConn, Docs)에 없음",
+        "targets": [
+          "Doc/VM_MULTI_PROJECT_PLAN_20261202.md"
+        ],
+        "before_after": "단계 없음 → P3 또는 P4 묶음에 .claude/hooks 추가",
+        "verify": "constants_scope.csv 단계 미배정 줄 0",
+        "rollback": "플랜 해당 줄 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202133654_SELF"
+}

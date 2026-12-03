@@ -10,7 +10,7 @@
 | features/demand/src/components/versionModal/version-modal.api.ts | api | 85 |
 | features/demand/src/components/versionModal/version-modal.constants.ts | constants | 77 |
 | features/demand/src/components/versionModal/VersionModal.module.scss | style | 103 |
-| features/demand/src/components/versionModal/VersionModal.tsx | page | 660 |
+| features/demand/src/components/versionModal/VersionModal.tsx | page | 661 |
 | features/demand/src/components/versionModal/versionModalStore.ts | store | 32 |
 
 ## 2. 엔드포인트 (URL 단위, 살아있는 코드만)
@@ -38,14 +38,14 @@
 | DivisionField | onChange | <arrow>  | jsx | features/demand/src/components/versionModal/VersionModal.tsx | 459 |
 | CustomDropdown | onChange | <arrow> handleTypeChange,String | jsx | features/demand/src/components/versionModal/VersionModal.tsx | 471 |
 | PeriodField | onChange | <arrow> setSdt,setEdt | jsx | features/demand/src/components/versionModal/VersionModal.tsx | 481 |
-| InputField | onChange | <arrow> setDescription | jsx | features/demand/src/components/versionModal/VersionModal.tsx | 493 |
-| Checkbox | onChange | handleIncludeResult | jsx | features/demand/src/components/versionModal/VersionModal.tsx | 512 |
-| DatePickerCalendar | onChange | <arrow> setBasicDate,date?.format | jsx | features/demand/src/components/versionModal/VersionModal.tsx | 523 |
-| Checkbox | onChange | handleIncludeMv | jsx | features/demand/src/components/versionModal/VersionModal.tsx | 539 |
-| DatePickerCalendar | onChange | <arrow> setMvMonth,date?.format | jsx | features/demand/src/components/versionModal/VersionModal.tsx | 549 |
-| Checkbox | onChange | setUpdateLatest | jsx | features/demand/src/components/versionModal/VersionModal.tsx | 565 |
-| Button | onClick | modalClose | jsx | features/demand/src/components/versionModal/VersionModal.tsx | 643 |
-| Button | onClick | <arrow> adopt,getSelectedRow | jsx | features/demand/src/components/versionModal/VersionModal.tsx | 651 |
+| InputField | onChange | <arrow> setDescription | jsx | features/demand/src/components/versionModal/VersionModal.tsx | 494 |
+| Checkbox | onChange | handleIncludeResult | jsx | features/demand/src/components/versionModal/VersionModal.tsx | 513 |
+| DatePickerCalendar | onChange | <arrow> setBasicDate,date?.format | jsx | features/demand/src/components/versionModal/VersionModal.tsx | 524 |
+| Checkbox | onChange | handleIncludeMv | jsx | features/demand/src/components/versionModal/VersionModal.tsx | 540 |
+| DatePickerCalendar | onChange | <arrow> setMvMonth,date?.format | jsx | features/demand/src/components/versionModal/VersionModal.tsx | 550 |
+| Checkbox | onChange | setUpdateLatest | jsx | features/demand/src/components/versionModal/VersionModal.tsx | 566 |
+| Button | onClick | modalClose | jsx | features/demand/src/components/versionModal/VersionModal.tsx | 644 |
+| Button | onClick | <arrow> adopt,getSelectedRow | jsx | features/demand/src/components/versionModal/VersionModal.tsx | 652 |
 
 ## 5. 컴포넌트 사용 집계
 | component | count |

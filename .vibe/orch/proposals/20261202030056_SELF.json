@@ -136,7 +136,5 @@
     "tools/VibeManager/test/t_s6_group.js",
     "tools/VibeManager/test/t_s8_reload_wait.js"
   ],
-  "waitNote": "BATCH JOB B20261202_100507 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796177192009,
-  "batchWait": "B20261202_100507"
+  "waitNote": "앞 차례 대기: 20261201120856_SELF"
 }

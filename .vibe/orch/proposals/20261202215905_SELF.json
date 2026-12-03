@@ -1,0 +1,150 @@
+{
+  "id": "20261202215905_SELF",
+  "at": "2026-12-02T21:59:05+09:00",
+  "ms": 1796216345834,
+  "source": "self",
+  "status": "applied",
+  "sig": "request ledger and subclause mapping.md n줄 cr 단독 n개 정리",
+  "title": "request-ledger-and-subclause-mapping.md 97줄 CR 단독 1개 정리",
+  "evidence": "make_tpl_draft.py 출력 '줄바꿈 섞임(CRLF 0, LF 97, CR 단독 1, CR 단독 줄 [97])'. 원문 '- 상세 6게이트(G149-1~6) = \\remediation-closure-symptom-reproduction' 의 \\r 이 0x0D 로 저장됨",
+  "targets": [
+    "Doc/_rules_v2/hooks/request-ledger-and-subclause-mapping.md"
+  ],
+  "before_after": "97줄 '= <CR>emediation-closure-symptom-reproduction' → '= `remediation-closure-symptom-reproduction`' (CR 1바이트 제거, 링크 표기 복원)",
+  "verify": "CR 단독 0개 확인 후 python -u Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py 재실행, 합친 결과 sha256 = 원문 23/23",
+  "rollback": "git checkout -- Doc/_rules_v2/hooks/request-ledger-and-subclause-mapping.md",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03T08:59:04+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T08:59:30+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 174/174개 파일 통과(PASS 4159, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:58:23), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261203_self0859"
+    },
+    {
+      "at": "2026-12-03T08:59:35+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 09:00:58",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-03T09:08:03+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 175/175개 파일 통과(PASS 4199, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03 09:08:04",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203090803_SELF"
+    },
+    {
+      "at": "2026-12-03T09:08:04+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 09:00:01 반영 전: CR 단독 1(97줄), make_tpl_draft.py '생성 22개', '뺀 파일 request-ledger-and-subclause-mapping.md : 줄바꿈 섞임(CRLF 0, LF 97, CR 단독 1, CR 단독 줄 [97])', 'sha256 = 원문 22/22'. → 2026-12-03 09:00:15 반영 뒤: CR 단독 0, 97줄 = '= `remediation-closure-symptom-reproduction.md` (#149).', '생성 23개', 'man · 변경 28개 파일 · 대상 목록 밖 변경 26개: Doc/_doc_style/orchestra.js.style.csv, Doc/vm_multi_project/p3/tpl_draft/.claude/hooks/check-work-mode.ps1, Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/claude-md-changelog-policy.md, Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/i18n-ko-en-alignment.md, Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/issue-log-daily-workflow.md, Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/msg-table-cloud-sync-and-insert-only.md",
+      "log": ".vibe\\logs\\2026-12-03T08-59-35_20261202215905SELF_claude_orch.log",
+      "sec": 79,
+      "costUsd": 0.6849667,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "Doc/_rules_v2/hooks/request-ledger-and-subclause-mapping.md",
+        "tools/VibeManager/orchestra.js",
+        "Doc/vm_multi_project/p3/tpl_draft/.claude/hooks/check-work-mode.ps1",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/claude-md-changelog-policy.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/i18n-ko-en-alignment.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/issue-log-daily-workflow.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/msg-table-cloud-sync-and-insert-only.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/pinpoint-request-scope-first.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/plan-complete-before-test.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/procedure-dts-ssot-mandatory.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/remediation-closure-symptom-reproduction.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/request-ledger-and-subclause-mapping.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/screen-entry-asis-baseline.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/search-condition-asis-tobe-catalog.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/sp-cursor-name-response-key.md",
+        "Doc/vm_multi_project/p3/tpl_draft/manifest_tpl.json",
+        "Doc/vm_multi_project/p3/tpl_draft/replace_report.csv",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/prompts/vmo_work_chkspeed.md",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/prompts/vmo_work_gencand.md",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/prompts/vmo_work_toolhealth.md",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/_candidates.md",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/app_level_scope.csv",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/edit_meta_rule.csv",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/improve_discover_ignore.csv",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/sp_replaced.csv",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/vmo_work_areas.csv",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/VibeManager/rules/40_SEARCH_COND.md"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202204459_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796255930397,
+  "autoFp": "582c4e450a",
+  "applyStartMs": 1796255975214,
+  "verifyJudge": {
+    "at": "2026-12-03T09:00:58+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 175/175개 파일 통과(PASS 4199, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261203_self0859",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796256483487,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "바이트 검사 CR 단독 1 → 0(CRLF 0, LF 97). python -u Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py 재실행: '합친 결과 sha256 = 원문 22/22'(이 파일 줄바꿈 섞임으로 빠짐) → '합친 결과 sha256 = 원문 23/23', 'manifest 23 + 뺀 파일 0', '목록 일치 True'. 스크립트 마지막 줄 RESULT FAIL 은 반영 전과 뒤 같음. 원인은 기준 파일 개수 32 ≠ manifest 23(rows/ 8개 + __pycache__ 1개)이고 이번 안과 다른 원인임(followups)"
+      }
+    ],
+    "changed_files": [
+      "Doc/_rules_v2/hooks/request-ledger-and-subclause-mapping.md"
+    ],
+    "verify_result": "2026-12-03 09:00:01 반영 전: CR 단독 1(97줄), make_tpl_draft.py '생성 22개', '뺀 파일 request-ledger-and-subclause-mapping.md : 줄바꿈 섞임(CRLF 0, LF 97, CR 단독 1, CR 단독 줄 [97])', 'sha256 = 원문 22/22'. → 2026-12-03 09:00:15 반영 뒤: CR 단독 0, 97줄 = '= `remediation-closure-symptom-reproduction.md` (#149).', '생성 23개', 'manifest 23 + 뺀 파일 0', '목록 일치 True', '합친 결과 sha256 = 원문 23/23', '자리표시 1개 이상 파일 23/23, 자리표시 합계 709'. git diff --stat 1 file 1+/1-",
+    "note": "원문 97줄에 '.md (#149)' 가 있어 before_after 표기에 .md 를 붙여 원문대로 둠. 바이트 치환 1건이고 다른 줄 변화 없음. 임시 검사 스크립트(tools/Harness/_tmp_*) 삭제함.",
+    "followups": [
+      {
+        "title": "make_tpl_draft.py 기준 파일 개수가 rows/ 하위 폴더와 __pycache__ 까지 세어 RESULT FAIL",
+        "evidence": "make_tpl_draft.py:201-206 os.walk(HERE) 가 하위 폴더 전체를 셈. 216줄 good 조건 len(on_disk) == len(got). 2026-12-03 09:00:15 출력 '기준 파일 32' 대 manifest 23. 차이 9 = rows/{README.md, make_rows_draft.py, manifest_rows.json, quick.json, steps.json, tobe_rule_registry.json, user_checks.json, user_rules.json} 8개 + __pycache__/make_tpl_draft.cpython-311.pyc 1개",
+        "targets": [
+          "Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py"
+        ],
+        "before_after": "on_disk 수집에서 HERE/rows 와 __pycache__ 폴더 제외(os.walk 의 _d 에서 제거) → 기준 파일 32 → 23",
+        "verify": "python -u Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py 실행. 지금 값 '기준 파일 32', 'RESULT FAIL'. 기대값 '기준 파일 23', 'RESULT PASS'",
+        "rollback": "git checkout -- Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202215905_SELF"
+}

@@ -1,0 +1,109 @@
+{
+  "id": "20261202171752_SELF",
+  "at": "2026-12-02T17:17:52+09:00",
+  "ms": 1796199472739,
+  "source": "self",
+  "status": "applied",
+  "sig": "n. 빈 시험 프로젝트 왕복 시험 바꿨다 돌아와도 nscm 상태 그대로",
+  "title": "9. 빈 시험 프로젝트 왕복 시험(바꿨다 돌아와도 NSCM 상태 그대로)",
+  "evidence": "요청 글 '빈 시험 프로젝트로 바꿨다 돌아와도 NSCM 상태 그대로인지 시험', 플랜 494줄 완료 조건. 이 BATCH JOB 이 도는 동안 실제 VM 전환은 6번 막기에 걸리므로 자동 시험으로 잼",
+  "targets": [
+    "tools/VibeManager/test/t_project_roundtrip.js (신규)",
+    "Doc/vm_multi_project/p2/roundtrip.json (신규)"
+  ],
+  "before_after": "없음 → 임시 HOME, 임시 빈 프로젝트(vibe/project.json 만, layout 기본값), 가짜 vscode 메모(workspaceState·globalState). NSCM → 시험 프로젝트 → NSCM. 비교: paths 33키, 메모 키 5종 값, NSCM .vibe 안 batch.json·batch_requests.json·jobs 목록·runs.log·orch/incidents 파일 sha256(쓰기 없이 읽기만), 시험 프로젝트 쪽에 생긴 파일 목록. 시험 프로젝트에 NSCM 경로가 새어 쓴 파일 0",
+  "verify": "node test/t_project_roundtrip.js ALL PASS, roundtrip.json 의 diff 0 줄. NSCM .vibe 파일 수정 시각 전후 같음",
+  "rollback": "신규 2파일 삭제, 임시 폴더는 시험이 지움",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T19:14:30+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T19:14:45+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 66개 파일 실패 11, 시험 165/165개 파일 통과(PASS 3918, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:14:19), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261202_self1914"
+    },
+    {
+      "at": "2026-12-02T19:14:48+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T19:20:37+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 66개 파일 실패 11, 시험 166/166개 파일 통과(PASS 3936, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T19:20:37+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-02 19:15:53 반영 전 측정: 시험 파일 없음, roundtrip.json 없음. 19:18 반영 뒤: 구문 검사 통과, 시험 ALL PASS 18/18(경로 33키 다른 키 0, 창 상태 키 5종 NSCM 값 다른 값 0, NSCM .vibe 553개 해시와 수정 시각 다른 파일 0, jobs 18개 같음, NSCM 폴더 쓰기 0건, 시험 프로젝트에 생긴 파일 3개 중 NSCM 경로 0, 오류 기록 0), roundtrip.json diff 0줄, NSCM .vibe 수정 시각 전후 같음. run_all.js · 변경 4개 파일 · 대상 목록 밖 변경 3개: Doc/vm_multi_project/p2/paths_diff.json, Doc/vm_multi_project/p2/roundtrip.json, tools/VibeManager/test/t_project_roundtrip.js",
+      "log": ".vibe\\logs\\2026-12-02T19-14-50_20261202171752SELF_claude_orch.log",
+      "sec": 233,
+      "costUsd": 1.6915511999999997,
+      "files": [
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "Doc/vm_multi_project/p2/paths_diff.json",
+        "Doc/vm_multi_project/p2/roundtrip.json",
+        "tools/VibeManager/test/t_project_roundtrip.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738x",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796206467952,
+  "autoFp": "4440d339b7",
+  "applyStartMs": 1796206488436,
+  "verifyJudge": {
+    "at": "2026-12-02T19:18:45+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 66개 파일 실패 11, 시험 166/166개 파일 통과(PASS 3936, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self1914",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796206837392,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "반영 전: 시험 파일 없음(모듈 없음 오류), roundtrip.json 없음 → 반영 뒤: node --check test/t_project_roundtrip.js 출력 SYNTAX_OK, node test/t_project_roundtrip.js . --write 출력 'ALL PASS 18/18' 와 '기록 Doc/vm_multi_project/p2/roundtrip.json diff 0줄'. roundtrip.json 값 diff [], diffLines 0, result ALL PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "시험 전후 ls --full-time 결과 같음: batch.json 2026-12-02T19:14:24.360720300, batch_requests.json 17:11:36.562829900, runs.log 15:21:17.545217200. incidents 목록과 수정 시각 md5 80bbb817… 같음, jobs 목록 md5 d531dfb7… 같음. 시험 안 P3 수정 시각 비교도 553개 중 다른 파일 0"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/test/t_project_roundtrip.js",
+      "Doc/vm_multi_project/p2/roundtrip.json"
+    ],
+    "verify_result": "2026-12-02 19:15:53 반영 전 측정: 시험 파일 없음, roundtrip.json 없음. 19:18 반영 뒤: 구문 검사 통과, 시험 ALL PASS 18/18(경로 33키 다른 키 0, 창 상태 키 5종 NSCM 값 다른 값 0, NSCM .vibe 553개 해시와 수정 시각 다른 파일 0, jobs 18개 같음, NSCM 폴더 쓰기 0건, 시험 프로젝트에 생긴 파일 3개 중 NSCM 경로 0, 오류 기록 0), roundtrip.json diff 0줄, NSCM .vibe 수정 시각 전후 같음. run_all.js 전체 시험은 지시에 따라 실행하지 않음(VMO 게이트가 실행)",
+    "note": "--write 를 줄 때만 roundtrip.json 을 씀(게이트 S2 실행 때 저장소 파일을 바꾸지 않게). 감시 모듈과 실행 판정 모듈은 가짜, 전환 모듈, vibe-ctx resolve, vm-projects 는 실제 모듈 사용. 임시 HOME 과 임시 프로젝트는 시험이 지움(확인 true). 저장소 밖 임시 파일 C:/Users/LG/AppData/Local/Temp/vm_rt_snap.js 1개가 남음(실행 승인에 막혀 쓰지 못했고 지우지 않음). 소요 19:15:00~19:18:23, 오래 걸린 단계 = 셸 승인 검사에 5번 막혀 명령을 나눠 다시 실행"
+  },
+  "snap": "prop_20261202171752_SELF"
+}

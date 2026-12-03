@@ -22,7 +22,9 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 RULES = os.path.join(ROOT, 'tools', 'Harness', 'rules')
 OUT = os.path.join(RULES, 'tobe_rule_registry.csv')
 MD = os.path.join(ROOT, 'Doc', 'verify', '_tobe_rule_registry.md')

@@ -20,7 +20,9 @@ try:
 except Exception:
     pass
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 P = lambda *a: os.path.join(ROOT, *a)
 COLS = ['src', 'no', 'menu_id', 'family', 'rule_ids', 'oracle', 'method', 'target', 'condition', 'expected', 'general_rule', 'general_rule_text',
         'detectable', 'undetectable_reason', 'note', 'proposed_new', 'status', 'generalize', 'src_file', 'src_sheet', 'src_row', 'gap_item',

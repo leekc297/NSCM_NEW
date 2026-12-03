@@ -1,0 +1,2 @@
+# file_path=None
+cd /c/Projects/NSCM; date; ls .vibe/orch/batches/ | grep 110738; find . -name targets.csv -path "*" -not -path "./node_modules/*" 2>/dev/null | head; find . -name "vibe_ctx*" -not -path "*/node_modules/*" 2>/dev/null | head; find . -name "tpl_code_deferred.csv" -o -name "p4_bundle.py" 2>/dev/null | grep -v node_modules | head

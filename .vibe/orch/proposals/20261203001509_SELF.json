@@ -1,0 +1,120 @@
+{
+  "id": "20261203001509_SELF",
+  "at": "2026-12-03T00:15:09+09:00",
+  "ms": 1796224509904,
+  "source": "self",
+  "status": "applied",
+  "sig": "sn undef orch jarvis webview globals",
+  "title": "orch-jarvis.js 웹뷰 코드가 쓰는 이름을 eslint global 주석으로 알려 S1 정의 안 된 이름 오탐 11건 제거",
+  "evidence": "orch-jarvis.js:173 function client() 는 :478 에서 client.toString() 으로 웹뷰 스크립트에 들어감. JV_OBJS, JV_ALPHA, jvParse 는 :478 이 같은 스크립트 앞에 정의함. 나머지 이름은 orchestra.js:616 vscode, :620 $, :621 KO, :622 esc, :623 cur, :640 show, :965 st00, :1224 aiWk 에 정의되고 orchestra.js:1328 이 같은 script 안에 넣음. S1 검사(orch-selfcheck.js:104~110)는 파일 단위 eslint no-undef 라 이 연결을 모름. orch-jarvis.js:172 주석에 이미 '$, KO, vscode, show, cur, st00, aiWk, esc 를 씀'이라고 적혀 있음",
+  "targets": [
+    "tools/VibeManager/orch-jarvis.js",
+    "tools/VibeManager/test/t_orch_jarvis.js"
+  ],
+  "before_after": "172줄 주석 다음, function client() 앞에 주석 한 줄 '/* global JV_OBJS, JV_ALPHA, jvParse, $, KO, vscode, show, cur, st00, aiWk, esc */' 추가. client.toString() 범위 밖이라 웹뷰 스크립트와 동작은 그대로임",
+  "verify": "자가진단 S1 의 orch-jarvis.js 정의 안 된 이름 항목 수(.vibe/orch/selfcheck/result.json S1 items 중 file orch-jarvis.js): 반영 전 11(2026-12-03 00:08 자가진단) → 반영 뒤 기대 0. 다른 파일 S1 항목 수는 변하지 않음",
+  "rollback": "추가한 주석 한 줄 삭제",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "검사기 오판 1건(같은 파일 같은 원인 11개 이름)이고 재발 이력 없음. 이 오탐이 열린 사건 11건(20261202_174218_R12_ALL_1~11, 389분 조치 없음)을 만들어 U3 를 걸리게 함",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03T00:17:45+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T00:19:55+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 실패 11, 시험 168/169개 파일 통과(PASS 4004, FAIL 1)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 4 · 반영 전부터 어긋난 항목 6건 · 백업 태그 20261203_self0017"
+    },
+    {
+      "at": "2026-12-03T00:19:59+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T00:22:54+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 168/169개 파일 통과(PASS 4004, FAIL 1), 정의 정합 통과, 문장 규칙 위반 4 → 4 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-jarvis.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-03T00:22:54+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 00:20:19 → 00:20:29. S1 정의 안 된 이름(orch-jarvis.js) 11 → 0, 다른 파일 0 → 0. node --check tools/VibeManager/orch-jarvis.js → CHECK_OK. python tools/Docs/doc_style.py tools/VibeManager/orch-jarvis.js --quiet → '문장 53 | 위반 4 | 수식어 4'(반영 전 4 → 반영 뒤 4). node tools/VibeManager/test/t_orch_jarvis.js  · 변경 2개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-jarvis.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-03T00-20-00_claude_orch.log",
+      "sec": 51,
+      "costUsd": 0.6107541999999999,
+      "files": [
+        "Doc/_doc_style/orch-jarvis.js.style.csv",
+        "tools/VibeManager/orch-jarvis.js"
+      ]
+    },
+    {
+      "at": "2026-12-03T07:25:53+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-03T07:24:58+09:00"
+    }
+  ],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "self": true,
+  "check": "S1",
+  "selfKey": "S1|undef|orch-jarvis.js|JV_OBJS (같은 원인: $, esc, KO, show, cur, aiWk, vscode, st00, JV_ALPHA, jvParse)",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_jarvis.js"
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796224664509,
+  "autoFp": "6169c2dcbd",
+  "applyStartMs": 1796224799884,
+  "verifyJudge": {
+    "at": "2026-12-03T00:20:54+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 168/169개 파일 통과(PASS 4004, FAIL 1), 정의 정합 통과, 문장 규칙 위반 4 → 4"
+  },
+  "selfTag": "20261203_self0017",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-jarvis.js"
+  ],
+  "appliedMs": 1796224974574,
+  "synced": [
+    "orch-jarvis.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node s1_undef_count.js(orch-selfcheck.js undefNames 와 같은 eslint no-undef 설정, VM .js 67개): 반영 전 00:20:19 total 11, orch-jarvis.js [JV_OBJS,$,esc,KO,show,cur,aiWk,vscode,st00,JV_ALPHA,jvParse], 다른 파일 0 → 반영 뒤 00:20:29 total 0, per {}. 다른 파일 S1 항목 수 0 → 0"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-jarvis.js"
+    ],
+    "verify_result": "2026-12-03 00:20:19 → 00:20:29. S1 정의 안 된 이름(orch-jarvis.js) 11 → 0, 다른 파일 0 → 0. node --check tools/VibeManager/orch-jarvis.js → CHECK_OK. python tools/Docs/doc_style.py tools/VibeManager/orch-jarvis.js --quiet → '문장 53 | 위반 4 | 수식어 4'(반영 전 4 → 반영 뒤 4). node tools/VibeManager/test/t_orch_jarvis.js → ALL PASS",
+    "note": "173줄 function client() 앞에 '/* global JV_OBJS, JV_ALPHA, jvParse, $, KO, vscode, show, cur, st00, aiWk, esc */' 1줄 추가. client.toString() 범위 밖이라 웹뷰 스크립트와 동작 변화 없음. targets 의 test/t_orch_jarvis.js 는 고칠 내용이 없어 변경하지 않음. 측정 스크립트는 저장소 밖 %TEMP%/s1_undef_count.js 에 둠. S2 전체 시험은 반영 뒤 게이트에서 VMO 가 실행"
+  },
+  "snap": "prop_20261203001509_SELF",
+  "effectiveMs": 1796250298828,
+  "effectiveAt": "2026-12-03T07:24:58+09:00"
+}

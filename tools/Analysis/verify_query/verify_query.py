@@ -16,7 +16,18 @@ try:
 except Exception:
     pass
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+# 2026-12-03 VMO 20261202234731_SELF_2: 프로젝트 루트 = vibe_ctx.project_root(), 도구 폴더 = vibe_ctx.tools_root()(NSCM = 종전 값). import 실패 = 종전 계산
+import os as _vc_os, sys as _vc_sys
+_HARNESS_DIR = _vc_os.path.join(_vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.abspath(__file__)))), 'Harness')
+try:
+    if _HARNESS_DIR not in _vc_sys.path:
+        _vc_sys.path.append(_HARNESS_DIR)
+    import vibe_ctx as _vc
+    ROOT = _vc.project_root()
+    TOOLS = _vc.tools_root()
+except Exception:
+    ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+    TOOLS = _vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.abspath(__file__))))
 OWNER = 'SCM_MGR'
 APP_USERS = ('SCMP_APP', 'SCMD_APP')
 VQ_DIR = os.path.join(ROOT, 'Doc', 'verify', '_vq')
@@ -260,7 +271,7 @@ def find_prior(rows, sid, kind, text='', n=4):
 # ---------------------------------------------------------------- 사내 DB
 class Db:
     def __init__(self):
-        sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
+        sys.path.insert(0, os.path.join(TOOLS, 'DbConn'))
         import dbconn
         self.mask = dbconn.mask
         self.cx = dbconn.connect('tobe'); self.cx.autocommit = False
@@ -562,7 +573,7 @@ def check_body(f, days=30):
 
 # ---------------------------------------------------------------- 조회 재실행
 def perf_mod():
-    sys.path.insert(0, os.path.join(ROOT, 'tools', 'Analysis', 'perf_check'))
+    sys.path.insert(0, os.path.join(TOOLS, 'Analysis', 'perf_check'))
     import perf_check
     return perf_check
 
@@ -826,7 +837,7 @@ END;
 # ---------------------------------------------------------------- 실행 확인
 def run_blocks(db, text, guard=True):
     """파일을 사내에서 실행. (출력 줄, 오류 목록, 초). 끝에 ROLLBACK. 저장 프로시저 COMMIT 은 세션에서 막음"""
-    sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
+    sys.path.insert(0, os.path.join(TOOLS, 'DbConn'))
     import run_sql
     c = db.cx.cursor(); c.callproc('DBMS_OUTPUT.ENABLE', [None])
     out, err = [], []; t0 = time.time()
@@ -1484,7 +1495,7 @@ def selftest():
     ck('재실행 대상 = 조회만', [t['full'] for t in tg] == ['PKG_A.GET_X'] and len(sk) == 2)
     tg = [dict(full='PKG_A.GET_X', args=[(1, 'P_A', 'IN', 'VARCHAR2'), (2, 'O_RC', 'OUT', 'REF CURSOR')], vals=[v, 'NULL'], ms=1, by='') for v in ("'1'", "'2'")]
     q = repro_sql(dict(id='SSP0001'), tg)
-    sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
+    sys.path.insert(0, os.path.join(TOOLS, 'DbConn'))
     import run_sql, tempfile
     ck('재실행 블록 = 머리 1 + 호출 2 + 끝 1', [k for k, _ in run_sql.split_script(q, {})] == ['block'] * 4)
     ck('재실행 F5', lint_f5(q) == [] and '@@' not in q and '%%' not in q)

@@ -1,0 +1,120 @@
+{
+  "id": "20261202115704_SELF",
+  "at": "2026-12-02T11:57:04+09:00",
+  "ms": 1796180224293,
+  "source": "self",
+  "status": "applied",
+  "sig": "samwon_tool_review.md samwon 분석 도구 검토 결정 dn",
+  "title": "samwon_tool_review.md: SAMWON 분석 도구 검토(결정 D3)",
+  "evidence": "scripts/pb-analysis(run.js, lib/dwsyntax.js, pbscript.js, sql.js, srd.js, config/module-map.json), docs/samwon_func_spec.json 1.3MB, samwon_dw_columns.json 27.7MB",
+  "targets": [
+    "Doc/vm_multi_project/p0/samwon_tool_review.md (신규)"
+  ],
+  "before_after": "없음 → 구조, 입력과 출력, JSON 열과 건수, 플랜 3.3절 파서 계약 대비 맞는 부분과 빠진 부분, 표본 화면 3개의 원본 대조 건수",
+  "verify": "건수 = JSON 실측, 대조 건수 = 원본 소스 인용",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T12:25:20+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T12:25:40+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:21:05), 정의 정합 통과 · 백업 태그 20261202_self1225"
+    },
+    {
+      "at": "2026-12-02T12:25:44+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02 12:30:27",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261202123026_SELF"
+    },
+    {
+      "at": "2026-12-02T12:32:26+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T12:32:26+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전: 대상 파일 없음(ls 12:28:22 'No such file') → 반영 뒤: 파일 생성, verify.py 건수 8종 일치(12:29:32), doc_style.py '문장 109 | 위반 2' → '위반 0'(12:30:03), git status '?? Doc/vm_multi_project/p0/samwon_tool_review.md' · 변경 4개 파일 · 대상 목록 밖 변경 4개: Doc/_doc_style/samwon_tool_review.md.style.csv, Doc/vm_multi_project/p0/asset_class_parts/tools.csv, Doc/vm_multi_project/p0/baseline.json, Doc/vm_multi_project/p0/samwon_tool_review.md",
+      "log": ".vibe\\logs\\2026-12-02T12-25-44_20261202115704SELF_claude_orch.log",
+      "sec": 277,
+      "costUsd": 2.5328858000000003,
+      "files": [
+        "Doc/_doc_style/samwon_tool_review.md.style.csv",
+        "Doc/vm_multi_project/p0/asset_class_parts/tools.csv",
+        "Doc/vm_multi_project/p0/baseline.json",
+        "Doc/vm_multi_project/p0/samwon_tool_review.md"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_103955",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796181908619,
+  "autoFp": "ebaf6df4ae",
+  "applyStartMs": 1796181944202,
+  "verifyJudge": {
+    "at": "2026-12-02T12:30:27+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self1225",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796182346148,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -I verify.py 12:29:32·재실행 12:30 직전: JSON 행 수 8종 기대값 전부 true(dw_columns 72351, sql 4213, func_spec 941, table_map 2352, function_list 349, truncated 434, module 72, screen_list 941). 원본 32,770바이트 파일 434 = export_truncated 434. dw_columns 누락 DW 1건 = dw_cm_setting_020(컬럼수 0). 표본 3화면 원본 인용: w_pr_master_060 425줄·retrieve 125/380행·SELECT 147행·t2_f table column 18, w_cm_master_115 341줄·INSERT 40행·t1 버튼 srd 13/14행, w_pr_master_270 225줄·SP 175/208행·t1 column 11. 대조 24건 일치 21, 출력 안 됨 2, 이름 잘림 1, 건수 불일치 0"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p0/samwon_tool_review.md"
+    ],
+    "verify_result": "반영 전: 대상 파일 없음(ls 12:28:22 'No such file') → 반영 뒤: 파일 생성, verify.py 건수 8종 일치(12:29:32), doc_style.py '문장 109 | 위반 2' → '위반 0'(12:30:03), git status '?? Doc/vm_multi_project/p0/samwon_tool_review.md'",
+    "note": "SAMWON 저장소는 읽기만 함. baseline.json, asset_class_parts/tools.csv 는 읽거나 고치지 않음. 측정 스크립트는 %TEMP%/samwon_review 에 둠(저장소 밖). 미확인 2건(한글 테이블명·컨트롤명 잘림 건수, 도구 재실행 결과 동일 여부)은 문서 7절에 적음.",
+    "followups": [
+      {
+        "title": "PowerBuilder 파서 흡수 때 한글 이름 정규식 수정(sql.js, pbscript.js)",
+        "evidence": "sql.js 69행 [\\w.\\[\\]\"]+, node /\\w/.test('제') = false. 원본 한글 SP 호출 24곳 20종 → JSON 3종(SP_PR_CREATE_PLAN_, SP_PR_CREATE_PROC_PLAN_NEW_, SP_PU_)",
+        "targets": [
+          "P7 powerbuilder 팩 파서(신규)"
+        ],
+        "before_after": "\\w → [\\p{L}\\p{N}_] + u 플래그. 한글 SP 이름 20종 그대로 출력",
+        "verify": "원본 한글 SP 20종과 팩 파서 endpoints 이름 대조 차이 0",
+        "rollback": "팩 파서 정규식 원복",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202115704_SELF"
+}

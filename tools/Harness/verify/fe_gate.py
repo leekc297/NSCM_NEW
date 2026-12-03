@@ -17,7 +17,9 @@ FE 를 만들거나 고친 뒤 "동작한다"를 정규식·타입 검사만으�
 import csv, json, os, re, socket, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 try:
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 except Exception:

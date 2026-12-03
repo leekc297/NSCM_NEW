@@ -25,7 +25,9 @@ import threading
 import time
 from ctypes import wintypes
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Harness"))  # 2026-12-03 VMO 20261202234727_SELF_2: 프로젝트 루트 = tools/Harness/vibe_ctx.py(NSCM = 종전 tools/AsisLive/../.. 값)
+import vibe_ctx  # noqa: E402
+ROOT = vibe_ctx.project_root()
 MODES = ('hidden', 'window', 'record', 'capture')
 NAMES = {'hidden': '창 없이 실행', 'window': '창 띄우기', 'record': '녹화', 'capture': '창 없이 실행 + 캡처'}
 CAP_MAX = 300
@@ -38,7 +40,7 @@ def mode(cfg_path=None):
     v = (os.environ.get('ASIS_LIVE_VIEW') or '').strip().lower()
     if v not in MODES:
         try:
-            v = str(json.load(open(cfg_path or os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8-sig')).get('asisLiveView') or DEFAULT).strip().lower()
+            v = str(json.load(open(cfg_path or vibe_ctx.harness_file(), encoding='utf-8-sig')).get('asisLiveView') or DEFAULT).strip().lower()
         except (OSError, ValueError):
             v = DEFAULT
     return v if v in MODES else DEFAULT
@@ -54,7 +56,7 @@ def ffmpeg_path():
 
 def keep_runs():
     try:
-        v = int(json.load(open(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8-sig')).get('recordKeepRuns') or 5)
+        v = int(json.load(open(vibe_ctx.harness_file(), encoding='utf-8-sig')).get('recordKeepRuns') or 5)
         return max(1, v)
     except (OSError, ValueError, TypeError):
         return 5

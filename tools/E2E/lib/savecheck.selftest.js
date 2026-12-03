@@ -1,7 +1,7 @@
 // savecheck 판정 변이 입증(2026-10-31) — 결함을 흉내 낸 스냅샷으로 FAIL 을, 정상 스냅샷으로 PASS 를 내는지 확인한다
 //   node tools/E2E/lib/savecheck.selftest.js  (TS 를 트랜스파일해 실행) · 실패 1건이라도 있으면 exit 1
 const fs = require('fs'), path = require('path');
-const ts = require(path.join(__dirname, '..', '..', '..', 'nscm-fe', 'node_modules', 'typescript'));
+const ts = require(path.join((() => { try { const c = require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')), r = c.projectRoot(), fe = ((((c.loadProject(r) || {}).data || {}).paths) || {}).fe || 'nscm-fe'; return path.isAbsolute(fe) ? fe : path.join(r, fe); } catch { return path.join(__dirname, '..', '..', '..', 'nscm-fe'); } })(), 'node_modules', 'typescript')); // VMO 20261202234727_SELF: FE 폴더 = vibe-ctx.js projectRoot + project.json paths.fe(NSCM = 종전 nscm-fe 폴더), 모듈 읽기 실패면 종전 경로
 const src = fs.readFileSync(path.join(__dirname, 'savecheck.ts'), 'utf8');
 const m = { exports: {} }; new Function('module', 'exports', ts.transpileModule(src, { compilerOptions: { module: 'commonjs', target: 'es2020' } }).outputText)(m, m.exports);
 const { diffSnap, judgeRowCount, judgeAudit } = m.exports;

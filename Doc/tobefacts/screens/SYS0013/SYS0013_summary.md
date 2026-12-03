@@ -8,7 +8,7 @@
 | file | role | lines |
 |---|---|---|
 | features/admin/src/pages/dynamic-query/components/DynamicQueryColumnsGrid.tsx | component | 50 |
-| features/admin/src/pages/dynamic-query/components/DynamicQueryForm.tsx | component | 85 |
+| features/admin/src/pages/dynamic-query/components/DynamicQueryForm.tsx | component | 87 |
 | features/admin/src/pages/dynamic-query/components/DynamicQueryMainGrid.tsx | component | 153 |
 | features/admin/src/pages/dynamic-query/components/DynamicQueryMetaForm.module.scss | component | 8 |
 | features/admin/src/pages/dynamic-query/components/DynamicQueryMetaForm.tsx | component | 74 |
@@ -55,9 +55,9 @@
 |---|---|---|---|---|---|
 | DataGrid | gotFocus | gotFocus | jsx | features/admin/src/pages/dynamic-query/components/DynamicQueryColumnsGrid.tsx | 46 |
 | SearchArea | onSearch | onSearch | jsx | features/admin/src/pages/dynamic-query/components/DynamicQueryForm.tsx | 29 |
-| InputField | onChange | <arrow> setSearchCondition | jsx | features/admin/src/pages/dynamic-query/components/DynamicQueryForm.tsx | 41 |
-| InputField | onChange | <arrow> setSearchCondition | jsx | features/admin/src/pages/dynamic-query/components/DynamicQueryForm.tsx | 55 |
-| CustomDropdown | onChange | <arrow> setSearchCondition | jsx | features/admin/src/pages/dynamic-query/components/DynamicQueryForm.tsx | 73 |
+| InputField | onChange | <arrow> setSearchCondition | jsx | features/admin/src/pages/dynamic-query/components/DynamicQueryForm.tsx | 42 |
+| InputField | onChange | <arrow> setSearchCondition | jsx | features/admin/src/pages/dynamic-query/components/DynamicQueryForm.tsx | 57 |
+| CustomDropdown | onChange | <arrow> setSearchCondition | jsx | features/admin/src/pages/dynamic-query/components/DynamicQueryForm.tsx | 75 |
 | DataGrid | selectionChanged | handleSelectionChanged | jsx | features/admin/src/pages/dynamic-query/components/DynamicQueryMainGrid.tsx | 134 |
 | DataGrid | cellEditEnded | handleCellEditEnded | jsx | features/admin/src/pages/dynamic-query/components/DynamicQueryMainGrid.tsx | 135 |
 | DynamicQueryModal | onSaved | <arrow> gridRef.current?.collectionView.refresh,gridRef.current?.invalidate | jsx | features/admin/src/pages/dynamic-query/components/DynamicQueryMainGrid.tsx | 145 |

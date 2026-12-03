@@ -1,0 +1,27 @@
+{
+  "id": "20261202202726_SELF",
+  "at": "2026-12-02T20:27:26+09:00",
+  "ms": 1796210846706,
+  "source": "self",
+  "status": "pending",
+  "sig": "report.md 미측정 목록의 항목 n 반영 중 줄과 판정 절 갱신",
+  "title": "REPORT.md 미측정 목록의 항목 16 '반영 중' 줄과 판정 절 갱신",
+  "evidence": "REPORT.md 12줄, 92줄은 changed_outside.md, git_same.md 값을 '반영 중'으로 적음. 두 파일은 19:47~19:48 판정 절 작성 끝",
+  "targets": [
+    "Doc/vm_multi_project/p2/REPORT.md"
+  ],
+  "before_after": "12줄, 92줄 '반영 중' → changed_outside.md 판정 절(P2 실패 사유 0)과 git_same.md(push 0, fetch 0) 값 인용, GATE_PASS 20:26:53 작성 1줄 추가",
+  "verify": "REPORT.md 판정 절과 미측정 목록에 '반영 중' 문구 0건",
+  "rollback": "REPORT.md 해당 줄 원복",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202171801_SELF",
+  "kind": "fix",
+  "waitNote": ""
+}

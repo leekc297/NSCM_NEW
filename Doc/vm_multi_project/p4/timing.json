@@ -1,0 +1,719 @@
+{
+  "proposal": "20261202234732_SELF_2",
+  "title": "27 해석기 경유 소요 전후 측정",
+  "measured_from": "2026-12-03T03:49:04+09:00",
+  "measured_to": "2026-12-03T03:49:26+09:00",
+  "python": "3.11.5",
+  "executable": "C:\\Python3.11.5\\python.exe",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "resolver": {
+    "path": "tools/Harness/vibe_ctx.py",
+    "sha256_12": "322efc9cf894",
+    "call": "vibe_ctx.project_root()"
+  },
+  "selection": {
+    "source": "Doc/verify/*/_timing.csv tool 열(run_verify 하위 호출 기록)",
+    "files": 31,
+    "rows_with_tool": 24660,
+    "rule": "호출 건수 많은 순 10개. 10위 건수와 같은 도구는 파일 순서대로 뒤에 있어 제외",
+    "tied_excluded_at_372_calls": [
+      "facts_cellrules.py",
+      "facts_lockrules.py",
+      "facts_combosrc.py"
+    ]
+  },
+  "method": {
+    "runs_per_side": 10,
+    "stat": "중앙값",
+    "warmup": "도구마다 전후 1회씩 먼저 실행, 집계 제외(pyc 캐시 데움)",
+    "order": "회차마다 전후 실행 순서 번갈아(짝수 회 전→후, 홀수 회 후→전)",
+    "argv": "전후 모두 sys.argv = [도구 경로, \"SELFTEST\"](모듈 최상위 인자 읽기 도구 대비, 화면 처리 없음)",
+    "before": "python -c: verify 폴더를 sys.path 에 넣고 import <도구>(현재 원본 그대로)",
+    "after": "python -c: 같은 import 앞에 sys.path.append(tools/Harness), import vibe_ctx, ROOT = vibe_ctx.project_root() 실행(P4 변환이 넣는 줄)",
+    "import_ms": "자식 프로세스 안 perf_counter, sys.path 설정부터 도구 import 끝까지",
+    "process_ms": "부모에서 잰 자식 python 프로세스 시작부터 끝까지(기동 포함)",
+    "resolve_ms": "후 측정의 vibe_ctx import + project_root() 부분"
+  },
+  "empty_process_ms_median": 27.996,
+  "empty_process_ms_runs": [
+    28.0,
+    28.1,
+    27.6,
+    27.5,
+    29.2,
+    28.0,
+    34.4,
+    28.8,
+    27.7,
+    27.8
+  ],
+  "tools": [
+    {
+      "tool": "mapping_trace.py",
+      "path": "tools/Harness/verify/mapping_trace.py",
+      "sha256_12": "3aee69dcd264",
+      "calls_in_timing_csv": 1425,
+      "uses_vibe_ctx_now": false,
+      "before": {
+        "import_ms_median": 47.934,
+        "process_ms_median": 78.7,
+        "import_ms_runs": [
+          54.131,
+          49.774,
+          48.446,
+          53.542,
+          45.688,
+          48.784,
+          43.411,
+          47.422,
+          45.139,
+          43.866
+        ],
+        "process_ms_runs": [
+          88.7,
+          82.3,
+          81.4,
+          86.9,
+          77.5,
+          79.9,
+          73.3,
+          77.4,
+          75.6,
+          74.7
+        ]
+      },
+      "after": {
+        "import_ms_median": 56.015,
+        "process_ms_median": 88.358,
+        "resolve_ms_median": 36.755,
+        "import_ms_runs": [
+          62.243,
+          65.931,
+          56.668,
+          59.792,
+          57.446,
+          55.305,
+          49.391,
+          55.362,
+          54.458,
+          51.321
+        ],
+        "process_ms_runs": [
+          95.8,
+          100.8,
+          87.3,
+          94.2,
+          91.5,
+          84.3,
+          79.9,
+          89.4,
+          85.1,
+          81.5
+        ]
+      },
+      "diff_import_ms": 8.081,
+      "diff_process_ms": 9.658
+    },
+    {
+      "tool": "eg_ingest.py",
+      "path": "tools/Harness/verify/eg_ingest.py",
+      "sha256_12": "6497c46bc820",
+      "calls_in_timing_csv": 1059,
+      "uses_vibe_ctx_now": false,
+      "before": {
+        "import_ms_median": 25.432,
+        "process_ms_median": 55.022,
+        "import_ms_runs": [
+          24.36,
+          27.048,
+          27.778,
+          28.892,
+          24.936,
+          24.868,
+          26.813,
+          23.948,
+          24.876,
+          25.929
+        ],
+        "process_ms_runs": [
+          55.5,
+          55.4,
+          56.5,
+          57.9,
+          54.4,
+          107.0,
+          54.4,
+          52.4,
+          53.5,
+          54.6
+        ]
+      },
+      "after": {
+        "import_ms_median": 42.926,
+        "process_ms_median": 74.73,
+        "resolve_ms_median": 33.554,
+        "import_ms_runs": [
+          47.378,
+          39.544,
+          43.166,
+          41.269,
+          42.838,
+          41.8,
+          39.396,
+          43.73,
+          46.127,
+          43.014
+        ],
+        "process_ms_runs": [
+          77.2,
+          69.8,
+          74.5,
+          75.0,
+          75.8,
+          72.2,
+          72.3,
+          74.0,
+          77.0,
+          75.6
+        ]
+      },
+      "diff_import_ms": 17.494,
+      "diff_process_ms": 19.708
+    },
+    {
+      "tool": "judge.py",
+      "path": "tools/Harness/verify/judge.py",
+      "sha256_12": "f2668782ea3d",
+      "calls_in_timing_csv": 1059,
+      "uses_vibe_ctx_now": false,
+      "before": {
+        "import_ms_median": 32.529,
+        "process_ms_median": 63.397,
+        "import_ms_runs": [
+          28.887,
+          33.435,
+          33.214,
+          28.665,
+          30.367,
+          36.998,
+          36.824,
+          33.027,
+          30.44,
+          32.03
+        ],
+        "process_ms_runs": [
+          58.9,
+          66.1,
+          67.0,
+          56.4,
+          63.4,
+          72.6,
+          69.6,
+          63.4,
+          61.1,
+          62.4
+        ]
+      },
+      "after": {
+        "import_ms_median": 52.743,
+        "process_ms_median": 89.82,
+        "resolve_ms_median": 39.155,
+        "import_ms_runs": [
+          48.962,
+          49.397,
+          59.575,
+          47.165,
+          55.837,
+          57.457,
+          52.762,
+          52.725,
+          53.264,
+          51.615
+        ],
+        "process_ms_runs": [
+          78.0,
+          82.4,
+          93.5,
+          79.2,
+          91.1,
+          100.2,
+          87.1,
+          89.3,
+          90.3,
+          114.9
+        ]
+      },
+      "diff_import_ms": 20.214,
+      "diff_process_ms": 26.423
+    },
+    {
+      "tool": "make_verify_docs.py",
+      "path": "tools/Harness/verify/make_verify_docs.py",
+      "sha256_12": "1a2279f58aa3",
+      "calls_in_timing_csv": 417,
+      "uses_vibe_ctx_now": false,
+      "before": {
+        "import_ms_median": 322.215,
+        "process_ms_median": 369.398,
+        "import_ms_runs": [
+          313.922,
+          385.069,
+          325.531,
+          295.203,
+          336.796,
+          288.068,
+          348.28,
+          323.179,
+          321.251,
+          288.262
+        ],
+        "process_ms_runs": [
+          358.2,
+          440.2,
+          380.6,
+          338.0,
+          406.1,
+          334.8,
+          394.7,
+          368.9,
+          369.9,
+          337.2
+        ]
+      },
+      "after": {
+        "import_ms_median": 311.635,
+        "process_ms_median": 359.965,
+        "resolve_ms_median": 33.3,
+        "import_ms_runs": [
+          300.182,
+          308.806,
+          322.729,
+          312.799,
+          299.817,
+          315.807,
+          344.491,
+          327.219,
+          310.471,
+          295.997
+        ],
+        "process_ms_runs": [
+          345.9,
+          354.6,
+          373.4,
+          360.2,
+          345.8,
+          361.5,
+          398.7,
+          376.7,
+          359.7,
+          341.3
+        ]
+      },
+      "diff_import_ms": -10.58,
+      "diff_process_ms": -9.433
+    },
+    {
+      "tool": "regress.py",
+      "path": "tools/Harness/verify/regress.py",
+      "sha256_12": "5a71d38bee20",
+      "calls_in_timing_csv": 394,
+      "uses_vibe_ctx_now": false,
+      "before": {
+        "import_ms_median": 24.279,
+        "process_ms_median": 52.721,
+        "import_ms_runs": [
+          24.888,
+          25.403,
+          22.302,
+          24.211,
+          27.429,
+          24.346,
+          21.436,
+          23.719,
+          26.682,
+          23.756
+        ],
+        "process_ms_runs": [
+          52.4,
+          99.9,
+          50.9,
+          53.0,
+          59.1,
+          51.0,
+          49.5,
+          52.0,
+          57.3,
+          55.5
+        ]
+      },
+      "after": {
+        "import_ms_median": 37.809,
+        "process_ms_median": 67.338,
+        "resolve_ms_median": 32.444,
+        "import_ms_runs": [
+          37.404,
+          34.765,
+          36.504,
+          36.428,
+          42.614,
+          48.191,
+          40.019,
+          38.907,
+          38.214,
+          36.285
+        ],
+        "process_ms_runs": [
+          66.6,
+          64.3,
+          67.1,
+          66.1,
+          75.6,
+          81.5,
+          69.1,
+          68.4,
+          66.5,
+          67.6
+        ]
+      },
+      "diff_import_ms": 13.53,
+      "diff_process_ms": 14.617
+    },
+    {
+      "tool": "checker_regress.py",
+      "path": "tools/Harness/verify/checker_regress.py",
+      "sha256_12": "44b0ca0c9b12",
+      "calls_in_timing_csv": 382,
+      "uses_vibe_ctx_now": false,
+      "before": {
+        "import_ms_median": 16.002,
+        "process_ms_median": 43.933,
+        "import_ms_runs": [
+          16.638,
+          13.657,
+          16.579,
+          15.641,
+          16.165,
+          14.807,
+          17.493,
+          13.224,
+          15.84,
+          19.545
+        ],
+        "process_ms_runs": [
+          43.3,
+          41.9,
+          44.2,
+          43.7,
+          45.8,
+          43.4,
+          45.0,
+          40.8,
+          95.8,
+          56.2
+        ]
+      },
+      "after": {
+        "import_ms_median": 35.766,
+        "process_ms_median": 64.647,
+        "resolve_ms_median": 33.807,
+        "import_ms_runs": [
+          38.365,
+          33.246,
+          33.597,
+          32.995,
+          34.101,
+          40.243,
+          36.965,
+          34.566,
+          41.769,
+          48.921
+        ],
+        "process_ms_runs": [
+          69.7,
+          60.7,
+          64.1,
+          61.1,
+          62.7,
+          68.6,
+          64.8,
+          64.5,
+          75.6,
+          87.8
+        ]
+      },
+      "diff_import_ms": 19.764,
+      "diff_process_ms": 20.714
+    },
+    {
+      "tool": "prereq.py",
+      "path": "tools/Harness/verify/prereq.py",
+      "sha256_12": "fb5e441b2186",
+      "calls_in_timing_csv": 376,
+      "uses_vibe_ctx_now": false,
+      "before": {
+        "import_ms_median": 29.078,
+        "process_ms_median": 57.888,
+        "import_ms_runs": [
+          40.175,
+          30.453,
+          26.16,
+          30.332,
+          28.417,
+          27.28,
+          28.225,
+          30.13,
+          26.529,
+          29.738
+        ],
+        "process_ms_runs": [
+          71.5,
+          62.2,
+          55.4,
+          59.2,
+          57.1,
+          56.5,
+          56.9,
+          62.5,
+          56.6,
+          58.7
+        ]
+      },
+      "after": {
+        "import_ms_median": 37.288,
+        "process_ms_median": 67.99,
+        "resolve_ms_median": 31.878,
+        "import_ms_runs": [
+          42.009,
+          39.168,
+          37.383,
+          42.889,
+          36.121,
+          32.83,
+          35.769,
+          38.316,
+          37.192,
+          36.713
+        ],
+        "process_ms_runs": [
+          75.5,
+          68.2,
+          67.8,
+          73.4,
+          113.1,
+          61.5,
+          64.7,
+          67.0,
+          68.5,
+          65.1
+        ]
+      },
+      "diff_import_ms": 8.21,
+      "diff_process_ms": 10.102
+    },
+    {
+      "tool": "facts_gridcols.py",
+      "path": "tools/Harness/verify/facts_gridcols.py",
+      "sha256_12": "4b120b209ee7",
+      "calls_in_timing_csv": 372,
+      "uses_vibe_ctx_now": false,
+      "before": {
+        "import_ms_median": 14.066,
+        "process_ms_median": 42.379,
+        "import_ms_runs": [
+          12.712,
+          13.13,
+          14.775,
+          15.623,
+          12.901,
+          14.623,
+          16.047,
+          14.588,
+          12.53,
+          13.543
+        ],
+        "process_ms_runs": [
+          44.2,
+          42.3,
+          40.9,
+          41.9,
+          40.5,
+          42.8,
+          43.4,
+          42.5,
+          40.5,
+          43.5
+        ]
+      },
+      "after": {
+        "import_ms_median": 33.151,
+        "process_ms_median": 61.021,
+        "resolve_ms_median": 32.066,
+        "import_ms_runs": [
+          34.695,
+          31.272,
+          33.075,
+          32.924,
+          33.927,
+          31.507,
+          33.969,
+          32.503,
+          33.226,
+          34.585
+        ],
+        "process_ms_runs": [
+          63.8,
+          59.6,
+          59.4,
+          60.6,
+          62.0,
+          58.5,
+          62.9,
+          61.4,
+          60.6,
+          111.0
+        ]
+      },
+      "diff_import_ms": 19.085,
+      "diff_process_ms": 18.642
+    },
+    {
+      "tool": "facts_dyncols.py",
+      "path": "tools/Harness/verify/facts_dyncols.py",
+      "sha256_12": "39880991f77e",
+      "calls_in_timing_csv": 372,
+      "uses_vibe_ctx_now": false,
+      "before": {
+        "import_ms_median": 15.04,
+        "process_ms_median": 43.26,
+        "import_ms_runs": [
+          16.308,
+          13.264,
+          20.632,
+          15.798,
+          13.415,
+          14.39,
+          15.69,
+          13.204,
+          13.439,
+          17.126
+        ],
+        "process_ms_runs": [
+          44.0,
+          41.1,
+          51.2,
+          44.4,
+          40.6,
+          43.4,
+          42.6,
+          39.8,
+          43.1,
+          45.6
+        ]
+      },
+      "after": {
+        "import_ms_median": 33.456,
+        "process_ms_median": 62.933,
+        "resolve_ms_median": 32.115,
+        "import_ms_runs": [
+          37.145,
+          34.356,
+          38.98,
+          32.149,
+          33.364,
+          32.777,
+          30.847,
+          32.905,
+          33.724,
+          33.548
+        ],
+        "process_ms_runs": [
+          65.3,
+          66.7,
+          71.1,
+          65.6,
+          62.5,
+          62.7,
+          60.0,
+          61.4,
+          63.2,
+          61.3
+        ]
+      },
+      "diff_import_ms": 18.416,
+      "diff_process_ms": 19.673
+    },
+    {
+      "tool": "facts_cellclear.py",
+      "path": "tools/Harness/verify/facts_cellclear.py",
+      "sha256_12": "0f03d7b44f71",
+      "calls_in_timing_csv": 372,
+      "uses_vibe_ctx_now": false,
+      "before": {
+        "import_ms_median": 15.395,
+        "process_ms_median": 43.319,
+        "import_ms_runs": [
+          17.175,
+          15.677,
+          13.98,
+          18.939,
+          15.112,
+          14.04,
+          16.335,
+          16.159,
+          14.881,
+          13.769
+        ],
+        "process_ms_runs": [
+          45.9,
+          88.3,
+          41.0,
+          50.0,
+          42.9,
+          41.5,
+          43.7,
+          42.8,
+          44.1,
+          42.6
+        ]
+      },
+      "after": {
+        "import_ms_median": 33.576,
+        "process_ms_median": 63.229,
+        "resolve_ms_median": 31.564,
+        "import_ms_runs": [
+          36.632,
+          32.642,
+          31.812,
+          34.227,
+          35.643,
+          31.837,
+          36.47,
+          31.716,
+          37.484,
+          32.926
+        ],
+        "process_ms_runs": [
+          65.7,
+          62.0,
+          61.6,
+          61.7,
+          64.5,
+          60.3,
+          65.6,
+          61.0,
+          65.7,
+          65.0
+        ]
+      },
+      "diff_import_ms": 18.181,
+      "diff_process_ms": 19.91
+    }
+  ],
+  "summary": {
+    "import_ms_median_of_diffs": 17.837,
+    "process_ms_median_of_diffs": 19.157,
+    "resolve_ms_median_of_tools": 32.872,
+    "calls_total_top10": 6228
+  },
+  "note": "10개 도구 모두 측정 시각 기준 vibe_ctx 미사용(uses_vibe_ctx_now). 후 값은 변환 줄을 앞에 붙여 잰 값임"
+}

@@ -25,7 +25,7 @@ const lsDir = d => { try { return fs.readdirSync(d, { withFileTypes: true }); } 
 const nowLocal = ms => (orchEv ? orchEv.nowLocal(ms) : new Date(ms || Date.now()).toISOString());
 const hm = ms => dfmt.fmtDT(ms);
 const mod = n => { if (opts.mods && opts.mods[n]) return opts.mods[n]; try { return require(`./${n}`); } catch (e) { errlog.note('orch-usercheck', `require ${n}`, e); return null; } };
-function cfg() { const h = readJson(path.join(P().root, 'tools', 'Harness', 'harness.json'), {}); return Object.assign({ userCheckEnabled: true, userLearnGapMin: 60, checklistTargetMin: 30, selfLightMin: 10, selfDiagGapMin: 60, reviewEveryHours: 24, approvedStartMin: 30 }, (h && h.orch) || {}); }
+function cfg() { const h = readJson(require('./vibe-ctx').harnessFileOf(P()), {}); return Object.assign({ userCheckEnabled: true, userLearnGapMin: 60, checklistTargetMin: 30, selfLightMin: 10, selfDiagGapMin: 60, reviewEveryHours: 24, approvedStartMin: 30 }, (h && h.orch) || {}); }
 const ledger = () => readJson(ledgerFile(), { items: [] });
 const incidents = () => { const w = mod('orch-watch'); try { return w ? w.list(400) : []; } catch { return []; } };
 const proposals = () => { const i = mod('orch-improve'); try { return i ? i.list() : []; } catch { return []; } };
@@ -163,19 +163,25 @@ const DETECTORS = {
       const line = !q ? order : idle ? q.outside : q.ready; if (q) order = [...q.ready, ...q.held, ...q.blocked, ...q.outside];
       const autos = x.proposals.map(p => Number(p.autoMs) || 0).filter(v => v && v <= x.now && x.now - v < DAY);
       const lastTry = Math.max(0, tries.length ? tries[tries.length - 1] : 0, ...autos, q && q.phase === 'run' ? q.phaseMs : 0);
+      // 개선안 20261202154631_SELF(사건 20261202_152237_R12_ALL): VM 창이 멈춘 구간(watch.suspend from_ms, to_ms)은 반영 시도도 멈추므로 대기 시간에서 뺌.
+      //   이벤트 기록을 읽어 창을 다시 로드해도 값이 같음. 겹치는 구간은 한 번만 셈
+      const susp = x.events.filter(e => e.type === 'watch.suspend' && Number(e.to_ms) > Number(e.from_ms)).map(e => [Number(e.from_ms), Number(e.to_ms)]).sort((a, b) => a[0] - b[0]);
+      const slept = a => { let n = 0, end = a; for (const [f, t] of susp) { const s = Math.max(f, end), u = Math.min(t, x.now); if (u > s) { n += u - s; end = u; } } return n; };
+      const sleptTry = lastTry > 0 ? slept(lastTry) : 0; let sleptHead = 0;
       const head = line[0] || null; let headAge = 0;
       if (!head) delete x.state.u3Head;
       else {
         const hs = x.state.u3Head; if (!hs || hs.id !== head.id) x.state.u3Head = { id: head.id, since: x.now }; let from = x.state.u3Head.since;
         if (q && q.phase === 'run') for (const p of x.proposals) if (p.status === 'applying') from = Math.max(from, Number(p.autoMs) || 0); // 앞 안을 반영하는 동안은 맨 앞 안의 대기로 세지 않음
-        headAge = Math.max(0, x.now - from);
+        sleptHead = slept(from); headAge = Math.max(0, x.now - from - sleptHead);
       }
       const why = !q ? '' : [q.phase && q.phase !== 'none' ? `BATCH JOB 단계 ${q.phase}${q.phaseMs ? ` ${mm(x.now - q.phaseMs)}분째` : ''}${q.paused ? ', 사용자가 멈춤' : ''}` : q.phase === 'none' ? '진행 중인 BATCH JOB 없음' : '', q.held.length ? `체인 실행 중이라 보류 ${q.held.length}건` : '', q.blocked.length ? `준비 확인 ${q.blocked.length}건` : '', q.outside.length ? `${q.phase === 'run' && !q.paused ? 'BATCH JOB 목록 밖' : '줄에 서지 않은 안'} ${q.outside.length}건` : ''].filter(Boolean).join(', ');
       const scopeLim = (Number(x.cfg.batchScopeMaxMin) || 60) * 2 * 60000;
       const phaseOver = !!q && !q.paused && q.phaseMs > 0 && x.now - q.phaseMs > scopeLim && (/^(intake|scope)$/.test(q.phase) || (q.phase === 'plan' && !busy));
-      const base = `최근 시도 ${lastTry ? hm(lastTry) : '없음(24시간)'} · 최근 간격 중앙값 ${med ? `${mm(med)}분(간격 ${gaps.length}개 실측)` : `없음, 주기 ${mm(cyc)}분 기준`} · ${head ? `줄 맨 앞 ${head.id} ${mm(headAge)}분째` : '줄에 설 수 있는 안 없음'}${why ? ` · ${why}` : ''}${nClaim ? ` · 세션이 맡은 안 ${nClaim}건 제외` : ''}`;
+      const slMs = Math.max(sleptTry, sleptHead);
+      const base = `최근 시도 ${lastTry ? hm(lastTry) : '없음(24시간)'}${slMs ? ` · 멈춘 구간 ${mm(slMs)}분 뺌` : ''} · 최근 간격 중앙값 ${med ? `${mm(med)}분(간격 ${gaps.length}개 실측)` : `없음, 주기 ${mm(cyc)}분 기준`} · ${head ? `줄 맨 앞 ${head.id} ${mm(headAge)}분째` : '줄에 설 수 있는 안 없음'}${why ? ` · ${why}` : ''}${nClaim ? ` · 세션이 맡은 안 ${nClaim}건 제외` : ''}`;
       const list = order.slice(0, 8).map((p, i) => `${i + 1}. ${p.id} ${String(p.title).slice(0, 50)} (${mm(x.now - (p.ms || 0))}분${p.waitNote ? ` · ${p.waitNote}` : ''})`).join(' / ');
-      const moving = lastTry > 0 && x.now - lastTry <= win;
+      const moving = lastTry > 0 && x.now - lastTry - sleptTry <= win;
       const fine = !phaseOver && (!head || (headAge <= win && (moving || idle)));
       if (fine) out.push({ level: 'warn', what: `자동 반영 대기 ${pend.length}건(${head && !idle ? '반영 줄 진행 중' : idle ? 'BATCH JOB 시작 전' : '지금 줄에 설 수 있는 안 없음'})`, detail: `${base} · ${list}`, key: 'S13|U3|propQueue' });
       else out.push({ level: 'fail', what: `자동 반영 대상인데 반영 안 된 개선안 ${pend.length}건`, detail: `${phaseOver ? `BATCH JOB ${q.phase} 단계 ${mm(x.now - q.phaseMs)}분째(기준${mm(scopeLim)}분 넘음)` : moving || (idle && headAge > win) ? `같은 안이 줄 맨 앞에서 ${mm(headAge)}분(2주기 ${mm(win)}분 넘음)` : `${mm(win)}분(최근 간격 x 2) 안에 반영 시도 기록 없음`} · ${base} · ${list}`, key: 'S13|U3|stuckProp' });
@@ -251,7 +257,7 @@ const DETECTORS = {
     // 개선안 20261126110058_VISION_2: 실패 시각 = '반영 실패.'(옛 기록 '반영 실패 —', '반영 실패 exit') 줄만. '반영 실패 진단' 줄은 재진단 기록이라 빼고,
     //   repair.at 이 마지막 실패와 같은 시각이어도 재진단 있음으로 봄. repair.decision stop(사람 판단 필요) 안은 fail 대신 '사람 판단 대기' warn 1줄로 묶음
     for (const p of x.proposals) {
-      if (p.status !== 'apply-failed') continue; const fails = (p.history || []).filter(h => /^반영 실패(?!\s*진단)/.test(String(h.what || ''))); const last = fails.length ? Date.parse(String(fails[fails.length - 1].at).replace(' ', 'T')) : (p.ms || 0);
+      if (p.status !== 'apply-failed') continue; const last = propState.lastFailMs(p); // 개선안 20261201180703_SELF: 실패 시각 = orch-propstate(병렬 묶음 실패 줄 포함)
       if (!Number.isFinite(last) || x.now - last < lim) continue; const st = propState.stateOf(p, byId); if (st === 'hold') { human.push(p); continue; } if (st === 'done') continue; // 2026-11-27 00:36 사용자 판단 대기(claim_proposal hold · userHold)로 돌린 안도 방치 fail 로 셈(20261126153056_SELF)
       if (propState.repairAfterFail(p)) continue;
       out.push({ level: 'fail', what: `반영 실패 개선안 ${Math.round((x.now - last) / 3600000)}시간 방치`, detail: `${p.id} ${String(p.title).slice(0, 80)} · 재진단 ${p.repair ? `${p.repair.decision || ''} ${p.repair.at || ''}` : '없음'}`, key: `S13|U11|${p.id}` });
@@ -873,7 +879,7 @@ const DETECTORS = {
   //   로그인 전 실패(user_id 없음) = 판정 안 함
   asisLiveLogin(u, x) {
     const out = []; const prm = u.params || {}; const minMenu = Number(prm.minMenu) || 50; const lbMs = (Number(prm.lookbackH) || 24) * 3600000;
-    const h = readJson(path.join(P().root, 'tools', 'Harness', 'harness.json'), {}) || {}; const want = String(h.asisLiveUser || 'jaeuk.shin').trim();
+    const h = readJson(require('./vibe-ctx').harnessFileOf(P()), {}) || {}; const want = String(h.asisLiveUser || 'jaeuk.shin').trim();
     const base = path.join(P().root, 'Doc', 'asislive');
     const tms = s => { const t = Date.parse(String(s || '').trim().replace(' ', 'T')); return Number.isFinite(t) ? t : 0; };
     for (const e of lsDir(base)) {
@@ -899,7 +905,7 @@ const DETECTORS = {
   //   plan_state.py clear 로 지운 계획은 항목 기록이 없어 판정 못 함(cleared 시각만 남음)
   testBeforePlanDone(u, x) {
     const out = []; const lbMs = (Number((u.params || {}).lookbackH) || 24) * 3600000;
-    const s = readJson(path.join(P().root, 'tools', 'Harness', 'plan_state.json'), null); const items = s && Array.isArray(s.items) ? s.items : []; if (!items.length) return out;
+    const s = readJson(path.join(path.dirname(require('./vibe-ctx').harnessFileOf(P())), 'plan_state.json'), null); const items = s && Array.isArray(s.items) ? s.items : []; if (!items.length) return out;
     const T = v => { const t = Date.parse(String(v || '').trim().replace(' ', 'T')); return Number.isFinite(t) ? t : NaN; };
     const its = items.map(i => ({ name: String(i.name || ''), status: String(i.status || 'todo'), at: T(i.at) }));
     const planAt = Number.isFinite(T(s.at)) ? T(s.at) : Math.min(...its.filter(i => i.status !== 'done' && i.status !== 'dropped' && Number.isFinite(i.at)).map(i => i.at).concat([Infinity]));
@@ -1098,7 +1104,84 @@ const DETECTORS = {
     }
     return out;
   },
+  // U41 BATCH JOB 대기 요청이 선행 파일(GATE_PASS) 없음으로 막힘(개선안 20261203043317_SELF, 2026-12-02 13:17 지적)
+  //   ① gate_blocked.jsonl 최근 24시간 줄(GATE 판정 뒤에도 없음 = gate, 막힌 요청 kind orphan = after)의 파일이 지금도 없고 그 파일을 after 로 기다리는 요청이 batch_requests.json 에 남음 → fail
+  //   ② 선행 파일이 없고 만들 요청(진행 중 BATCH JOB req.gate, 대기 요청 gate)도 없는 요청(orch-batch.js orphanOf 와 같은 조건)을 처음 본 뒤 graceMin(10분) 넘음 → fail
+  //   그 파일을 만들 요청이 줄에 있으면(GATE 판정 재시도 포함) 막힘 아님. 같은 파일은 1건(key S13|U41|<파일>)
+  batchGateBlocked(u, x) {
+    const out = []; if (x.cfg.batchMode === false) { delete x.state.u41; return out; }
+    const graceMs = (Number(u.params.graceMin) || 10) * 60000; const c = batchCtx(); const hit = new Map();
+    const waitOn = f => c.reqs.filter(q => q && q.after && c.abs(q.after) === c.abs(f));
+    const add = (f, src, at, batch) => { const k = c.abs(f); const h = hit.get(k) || { file: String(f).replace(/\\/g, '/'), src: [], at: 0, batch: '' }; h.src.push(src); h.at = Math.max(h.at, at || 0); if (batch && !h.batch) h.batch = batch; hit.set(k, h); };
+    let lines = []; try { lines = fs.readFileSync(path.join(c.od, 'gate_blocked.jsonl'), 'utf8').split('\n'); } catch { /* 기록 없음 */ }
+    for (const ln of lines) {
+      if (!ln.trim()) continue; let g; try { g = JSON.parse(ln); } catch { continue; } const f = g && (g.gate || g.after); const ms = locMs(g && g.at);
+      if (!f || !ms || x.now - ms > DAY || c.has(f) || c.made(f) || !waitOn(f).length) continue;
+      add(f, `gate_blocked.jsonl ${g.at} ${g.kind === 'orphan' ? '막힌 요청' : 'GATE 판정 뒤에도 없음'}`, ms, g.id);
+    }
+    const seen = x.state.u41 || {}; const keep = {};
+    for (const q of c.reqs) {
+      if (!q || !q.after || c.has(q.after) || c.made(q.after)) continue; const since = Number(seen[q.id]) || x.now; keep[q.id] = since;
+      if (x.now - since > graceMs) add(q.after, `막힌 요청 ${q.id} ${Math.round((x.now - since) / 60000)}분(기준 ${Math.round(graceMs / 60000)}분)`, since, '');
+    }
+    x.state.u41 = keep;
+    for (const h of hit.values()) {
+      const w = waitOn(h.file);
+      out.push({ level: 'fail', what: `BATCH JOB 요청 ${w.length}건 선행 파일 없음 ${h.file}`, detail: `${h.src.join(' · ')} · 기다리는 요청 ${w.map(q => `${q.id} ${String(q.title || '').slice(0, 40)}`).join(', ').slice(0, 300)} · 만들 요청 없음 · 기록 ${h.batch ? `.vibe/orch/batches/${h.batch}.md` : '미확인'} · REPORT ${path.posix.dirname(h.file)}/REPORT.md`, key: `S13|U41|${h.file}`, ms: h.at });
+    }
+    return out;
+  },
+  // U43, U44(batchJobStall)는 U46 과 같은 판정. key 를 U46 으로 써서 1건으로 묶음
+  batchJobStall(u, x) { return DETECTORS.batchStepStall(u, x); },
+  // U46 BATCH JOB 이 다음 단계로 넘어가지 않음(개선안 20261203043317_SELF, 2026-12-02 16:55 지적)
+  //   ① batch.json 없음 + 시작 조건이 된 요청(after 없음 또는 after 파일 있음, orch-batch.js readyReq 와 같은 조건)이 stepMin(10분) 넘게 시작 안 됨
+  //      기준 시각 = 요청 등록, after 파일 생성, 마지막 BATCH JOB 마무리(batch_history.jsonl end) 중 늦은 것
+  //   ② phase run 에서 끝난 항목 수(endedN)가 목록 길이와 같은데 마무리(batch.json 지움)가 lastEndMs 뒤 stepMin 넘게 안 됨
+  //   멈춤, batchMode false 는 판정하지 않음
+  batchStepStall(u, x) {
+    const out = []; if (x.cfg.batchMode === false) return out;
+    const stepMs = (Number(u.params.stepMin) || 10) * 60000; const mm = ms => Math.round(ms / 60000); const c = batchCtx(); const b = c.b;
+    if (!b || !b.id) {
+      const q = c.reqs.find(r => r && (!r.after || c.has(r.after))); if (!q) return out;
+      let lastEnd = 0; try { for (const l of fs.readFileSync(path.join(c.od, 'batch_history.jsonl'), 'utf8').trim().split('\n').slice(-20)) { try { lastEnd = Math.max(lastEnd, locMs(JSON.parse(l).end)); } catch { /* 깨진 줄 */ } } } catch { /* 기록 없음 */ }
+      let fm = 0; if (q.after) { try { fm = fs.statSync(c.abs(q.after)).mtimeMs; } catch { /* 없음 */ } }
+      const since = Math.max(locMs(q.at), fm, lastEnd);
+      if (since && x.now - since > stepMs) out.push({ level: 'fail', what: `BATCH JOB 다음 요청 시작 안 됨 ${mm(x.now - since)}분 ${q.id}`, detail: `진행 중 BATCH JOB 없음(batch.json 없음) · 시작 조건이 된 요청 ${q.id} ${String(q.title || '').slice(0, 60)} · 선행 파일 ${q.after || '없음'}${fm ? ` 생성 ${hm(fm)}` : ''} · 등록 ${q.at || '미확인'} · 마지막 마무리 ${lastEnd ? hm(lastEnd) : '기록 없음'} · 기준 ${mm(stepMs)}분 · 대기 요청 ${c.reqs.length}건`, key: `S13|U46|${q.id}`, ms: since });
+      return out;
+    }
+    if (b.phase !== 'run' || b.paused) return out;
+    const order = Array.isArray(b.order) ? b.order : []; const since = Number(b.lastEndMs) || Number(b.runMs) || 0;
+    if (order.length && Number(b.endedN) === order.length && since && x.now - since > stepMs) out.push({ level: 'fail', what: `BATCH JOB 항목 다 끝났는데 마무리 안 됨 ${mm(x.now - since)}분 ${b.id}`, detail: `BATCH JOB ${b.id}${b.req && b.req.title ? ` ${String(b.req.title).slice(0, 60)}` : ''} 단계 run, 끝 ${b.endedN}/${order.length}, 마지막 끝 ${hm(since)}, 기준 ${mm(stepMs)}분, 기록 .vibe/orch/batches/${b.id}.md`, key: `S13|U46|${b.id}`, ms: since });
+    return out;
+  },
+  // U47 BATCH JOB 목록 안이 반영에서 되풀이 실패(개선안 20261203043317_SELF, 2026-12-02 20:16 지적: GATE_PASS 판정 안이 19:58, 20:11 두 번 되돌려짐)
+  //   최근 24시간 selfcheck.autoapply ok false 가 같은 개선안 id 로 countMin(2)회 이상이고 그 id 가 진행 중 BATCH JOB order(없으면 ids)에 있음 → fail
+  //   status pending(준비 확인에서 돌려보냄, 반영 시도 없음)은 세지 않음. 마지막 실패 뒤 같은 id 반영 성공, 지금 반영 완료, 사람 판단 대기면 뺌
+  gatePassRepeatFail(u, x) {
+    const out = []; const minN = Number(u.params.countMin) || 2; const b = batchCtx().b; if (!b || !b.id) return out;
+    const ids = new Set((Array.isArray(b.order) && b.order.length ? b.order : b.ids || []).map(String)); const by = new Map();
+    for (const e of x.events) {
+      if (e.type !== 'selfcheck.autoapply' || !ids.has(String(e.id)) || x.now - (e.ms || 0) > DAY) continue; const r = by.get(String(e.id)) || { fail: [], okMs: 0, title: '' };
+      if (e.ok === true) r.okMs = Math.max(r.okMs, e.ms || 0); else if (e.ok === false && e.status !== 'pending') { r.fail.push(e); r.title = String(e.title || r.title); } by.set(String(e.id), r);
+    }
+    const byId = id => x.proposals.find(p => p && p.id === id);
+    for (const [id, r] of by) {
+      if (r.fail.length < minN) continue; const lastF = Math.max(...r.fail.map(e => e.ms || 0)); if (r.okMs > lastF) continue;
+      const p = byId(id); if (p && propState.stateOf(p, byId) !== 'open') continue;
+      out.push({ level: 'fail', what: `BATCH JOB 항목 반영 ${r.fail.length}회 실패 ${id}`, detail: `BATCH JOB ${b.id} 목록 항목 ${id} ${r.title.slice(0, 80)} · 실패 ${r.fail.map(e => `${hm(e.ms || 0)} ${e.status || ''}`.trim()).join(', ')}(events.jsonl selfcheck.autoapply) · 실패 뒤 반영 성공 없음 · 지금 상태 ${p ? p.status : '안 없음'}`, key: `S13|U47|${id}`, ms: lastF });
+    }
+    return out;
+  },
 };
+/** BATCH JOB 상태 파일 묶음(U41, U46, U47). 선행 파일 판정은 orch-batch.js orphanOf, readyReq 와 같은 조건(같은 batch.json, batch_requests.json 을 읽음) */
+function batchCtx() {
+  const od = path.join(P().vibeDir, 'orch'); const b = readJson(path.join(od, 'batch.json'), null); const rq = readJson(path.join(od, 'batch_requests.json'), []); const reqs = Array.isArray(rq) ? rq : [];
+  const abs = f => path.resolve(P().root, String(f || '')); const has = f => { try { return fs.existsSync(abs(f)); } catch { return false; } };
+  const made = f => { const a = abs(f); const same = q => !!(q && q.gate && abs(q.gate) === a); return same(b && b.req) || reqs.some(same); };
+  return { od, b, reqs, abs, has, made };
+}
+/** 'YYYY-MM-DD HH:MM:SS'(지역 시각) → ms. 못 읽으면 0 */
+function locMs(s) { const v = Date.parse(String(s || '').replace(' ', 'T')); return Number.isFinite(v) ? v : 0; }
 /** CSV 텍스트 → 행 배열(따옴표, 줄바꿈 포함 칸 처리) */
 function csvRows(t) {
   const rows = []; let row = [], cur = '', q = false;

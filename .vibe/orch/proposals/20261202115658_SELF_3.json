@@ -1,0 +1,106 @@
+{
+  "id": "20261202115658_SELF_3",
+  "at": "2026-12-02T11:56:58+09:00",
+  "ms": 1796180218990,
+  "source": "self",
+  "status": "applied",
+  "sig": "factpack_vn.json fact pack csv 헤더 계약",
+  "title": "factpack_v1.json: Fact Pack CSV 헤더 계약",
+  "evidence": "Doc/asisfacts 최상위 CSV(calls, controls, events, files, foxquery_*, grid_code, literals, members, meta_reads, props 등), screens 446개(ls 실측)",
+  "targets": [
+    "Doc/vm_multi_project/p0/factpack_v1.json (신규)",
+    "Doc/vm_multi_project/p0/factpack_header_variants.csv (신규)"
+  ],
+  "before_after": "없음 → CSV 종류별 헤더 열, 열마다 공통 또는 확장(FoxQuery, FarPoint, SCM 메타 dbmeta_dbo_*)과 근거. 446화면을 훑어 열 집합이 다른 파일 목록",
+  "verify": "종류별 헤더 = 실제 파일 1행, 화면 446개 훑은 건수 기록",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T12:04:25+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T12:04:43+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:04:01), 정의 정합 통과 · 백업 태그 20261202_self1204"
+    },
+    {
+      "at": "2026-12-02T12:04:48+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T12:10:38+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T12:10:38+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. Before: 2026-12-02 12:05:08, ls Doc/vm_multi_project/p0 showed neither target file (only _git_status_before.txt). After: 2026-12-02 12:08:18, python tmp_fp_verify.py output 'kinds 68 header_vs_file1row_mismatch 0', 'screens_entries 446 screen_dirs 445 screen_csv_checked 11747 variant_mismatch 0', co · 변경 6개 파일 · 대상 목록 밖 변경 5개: Doc/VM_MULTI_PROJECT_PLAN_20261202.md, Doc/vm_multi_project/p0/asset_class_parts/tobe_rules.csv, Doc/vm_multi_project/p0/factpack_header_variants.csv, Doc/vm_multi_project/p0/factpack_v1.json, Doc/vm_multi_project/p0/nscm_constants.csv",
+      "log": ".vibe\\logs\\2026-12-02T12-04-49_20261202115658SELF3_claude_orch.log",
+      "sec": 228,
+      "costUsd": 1.1840894000000002,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "Doc/vm_multi_project/p0/asset_class_parts/tobe_rules.csv",
+        "Doc/vm_multi_project/p0/factpack_header_variants.csv",
+        "Doc/vm_multi_project/p0/factpack_v1.json",
+        "Doc/vm_multi_project/p0/nscm_constants.csv",
+        "Doc/vm_multi_project/p0/p0_paths.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_103955",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796180657523,
+  "autoFp": "ebaf6df4ae",
+  "applyStartMs": 1796180688939,
+  "verifyJudge": {
+    "at": "2026-12-02T12:08:40+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self1204",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796181038768,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "Generated the two files, then compared them with a separate checker script: kinds 68 header_vs_file1row_mismatch 0 / screens_entries 446 screen_dirs 445 screen_csv_checked 11747 variant_mismatch 0. The 446 screen entries are 445 folders plus _index.csv; both counts are recorded in scan in factpack_v1.json."
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p0/factpack_v1.json",
+      "Doc/vm_multi_project/p0/factpack_header_variants.csv"
+    ],
+    "verify_result": "Before: 2026-12-02 12:05:08, ls Doc/vm_multi_project/p0 showed neither target file (only _git_status_before.txt). After: 2026-12-02 12:08:18, python tmp_fp_verify.py output 'kinds 68 header_vs_file1row_mismatch 0', 'screens_entries 446 screen_dirs 445 screen_csv_checked 11747 variant_mismatch 0', column_class_counts {'공통': 384, '확장_FoxQuery': 30, '확장_FarPoint': 105, '확장_SCM메타': 396}, VAR cell_rules.csv MAIN 27 / V2 5 (extra=cond_cells cell_image) / V3 2 (missing=negative_red fixed_point), dyn_columns.csv MAIN 31 / V2 1 (extra=only_prefix combo_src). Before → after: 0 files → 2 files, 0 types → 68 types.",
+    "note": "No .js file was changed, so the syntax check and per-file tests do not apply. The full test run is left to the VMO gate once the batch ends. The 3 temporary scripts in the repo root (tmp_fp_scan/gen/verify.py) and the scan output are deleted. Did not read or edit p0_paths.js, nscm_constants.csv or asset_class_parts."
+  },
+  "snap": "prop_20261202115658_SELF_3"
+}

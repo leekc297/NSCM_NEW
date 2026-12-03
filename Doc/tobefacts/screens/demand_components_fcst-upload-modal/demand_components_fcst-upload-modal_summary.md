@@ -8,12 +8,12 @@
 | file | role | lines |
 |---|---|---|
 | features/demand/src/components/fcst-upload-modal/FcstUploadModal.module.scss | style | 69 |
-| features/demand/src/components/fcst-upload-modal/FcstUploadModal.tsx | page | 431 |
+| features/demand/src/components/fcst-upload-modal/FcstUploadModal.tsx | page | 435 |
 
 ## 2. 엔드포인트 (URL 단위, 살아있는 코드만)
 | url | kind | calls | resolved | where |
 |---|---|---|---|---|
-| /{menuId}/{sheetName}/UPLOAD/excel-upload | http | 1 | N | FcstUploadModal.tsx:156 |
+| /{menuId}/{sheetName}/UPLOAD/excel-upload | http | 1 | N | FcstUploadModal.tsx:159 |
 
 ## 3. procedures.d.ts 등재 시트
 (없음)
@@ -21,10 +21,10 @@
 ## 4. 이벤트 배선
 | element | event | handler | via | file | line |
 |---|---|---|---|---|---|
-| FileUploader | onFileChange | <arrow> setAlert,t,setFiles,value.slice,resetResult | jsx | features/demand/src/components/fcst-upload-modal/FcstUploadModal.tsx | 330 |
-| Button | onClick | <arrow> handleSave | jsx | features/demand/src/components/fcst-upload-modal/FcstUploadModal.tsx | 365 |
-| Button | onClick | <arrow> handleUpload | jsx | features/demand/src/components/fcst-upload-modal/FcstUploadModal.tsx | 374 |
-| Button | onClick | <arrow> handleClose | jsx | features/demand/src/components/fcst-upload-modal/FcstUploadModal.tsx | 382 |
+| FileUploader | onFileChange | <arrow> setAlert,t,setFiles,value.slice,resetResult | jsx | features/demand/src/components/fcst-upload-modal/FcstUploadModal.tsx | 334 |
+| Button | onClick | <arrow> handleSave | jsx | features/demand/src/components/fcst-upload-modal/FcstUploadModal.tsx | 369 |
+| Button | onClick | <arrow> handleUpload | jsx | features/demand/src/components/fcst-upload-modal/FcstUploadModal.tsx | 378 |
+| Button | onClick | <arrow> handleClose | jsx | features/demand/src/components/fcst-upload-modal/FcstUploadModal.tsx | 386 |
 
 ## 5. 컴포넌트 사용 집계
 | component | count |
@@ -42,7 +42,7 @@
 ## 6. 하드코딩 Grid 컬럼
 | context | binding | header | width | visible | isReadOnly | dataType | via | file | line |
 |---|---|---|---|---|---|---|---|---|---|
-| errorColumns | k | labelOf(k) | 60\|140 | true |  |  | meta-map | features/demand/src/components/fcst-upload-modal/FcstUploadModal.tsx | 125 |
+| errorColumns | k | labelOf(k) | 60\|140 | true |  |  | meta-map | features/demand/src/components/fcst-upload-modal/FcstUploadModal.tsx | 128 |
 
 ## 7. 메시지 코드
 | code | count |

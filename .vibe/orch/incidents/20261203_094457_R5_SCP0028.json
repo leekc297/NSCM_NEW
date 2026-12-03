@@ -1,0 +1,20 @@
+{
+  "id": "20261203_094457_R5_SCP0028",
+  "at": "2026-12-03T09:44:57+09:00",
+  "ms": 1796258697424,
+  "rule": "R5",
+  "ruleName": "진행 없음",
+  "title": "종료 기록 없이 사라진 실행. 체인 🔎 CheckList (테스트: E2E 4종 포함 · AS-IS vs TO-BE → CheckList·ActionItemList)",
+  "screen": "SCP0028",
+  "sig": "R5|gone|chain|🔎 CheckList (테스트: E2E 4종 포함 · AS-IS vs TO-BE → CheckList·ActionItemList)",
+  "count": 1,
+  "repeat": null,
+  "detail": "시작 2026-11-20T00:33:52+09:00 · 주인 PID 23528 · 끝 사건 없음(중지, 창 다시 로드, 강제 종료)",
+  "evidence": {
+    "log": "",
+    "pid": null
+  },
+  "status": "open",
+  "notice": false,
+  "actions": []
+}

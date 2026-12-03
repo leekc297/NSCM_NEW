@@ -1,0 +1,52 @@
+{
+ "tag": "after",
+ "py_compile": {
+  "files": 75,
+  "errors": []
+ },
+ "node_check": {
+  "files": 4,
+  "errors": []
+ },
+ "test_fetch_lock": {
+  "rc": 0,
+  "pass": 9,
+  "fail": 0,
+  "tail": [
+   "⚠ 받기 잠금 대기 1초 초과 — 잠금 없이 받음",
+   "PASS 4-2 주인 살아 있음 → 대기 후 시간 초과 · 획득 False · 1.2초",
+   "PASS 5 다른 실패 → rc 2 · rc 2 · error fetch · 잠금 파일 남음 False",
+   "PASS 8/8"
+  ]
+ },
+ "block_values": {
+  "files": 35,
+  "bad": [],
+  "sample": {
+   "tools/Analysis/asis_batch_facts.py": {
+    "C:\\Projects\\NSCM": {
+     "ROOT": "C:\\Projects\\NSCM",
+     "TOOLS": "C:\\Projects\\NSCM\\tools",
+     "HARNESS_FILE": null
+    },
+    "C:\\": {
+     "ROOT": "C:\\Projects\\NSCM",
+     "TOOLS": "C:\\Projects\\NSCM\\tools",
+     "HARNESS_FILE": null
+    }
+   },
+   "tools/Analysis/lookup_migrate/lookup_migrate.py": {
+    "C:\\Projects\\NSCM": {
+     "ROOT": "C:\\Projects\\NSCM",
+     "TOOLS": "C:\\Projects\\NSCM\\tools",
+     "HARNESS_FILE": null
+    },
+    "C:\\": {
+     "ROOT": "C:\\Projects\\NSCM",
+     "TOOLS": "C:\\Projects\\NSCM\\tools",
+     "HARNESS_FILE": null
+    }
+   }
+  }
+ }
+}

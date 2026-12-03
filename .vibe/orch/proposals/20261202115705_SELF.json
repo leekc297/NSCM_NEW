@@ -1,0 +1,99 @@
+{
+  "id": "20261202115705_SELF",
+  "at": "2026-12-02T11:57:05+09:00",
+  "ms": 1796180225365,
+  "source": "self",
+  "status": "applied",
+  "sig": "pn_report.md 작성",
+  "title": "P0_REPORT.md 작성",
+  "evidence": "요청 7번",
+  "targets": [
+    "Doc/vm_multi_project/p0/P0_REPORT.md (신규)"
+  ],
+  "before_after": "없음 → 항목 1~6 건수, AS-IS 의존 Y 건수, 플랜 수정 사항(계약 확장 열, 플랜 4.2절 수치 157, 51, 10, 14 와 실측 차이, factpack 위치 CORE/contracts → p0), P1 대상 파일 목록, 미측정 목록, 게이트 7 '사용자 확인 대기'",
+  "verify": "건수가 각 결과 파일 실측과 일치",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T12:51:15+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T12:51:21+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:50:55), 정의 정합 통과 · 백업 태그 20261202_self1251"
+    },
+    {
+      "at": "2026-12-02T12:51:25+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T12:56:17+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T12:56:17+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전: P0_REPORT.md 없음(12:51:33 ls, 대조 대상 0) → 반영 뒤: 대조 33건 PASS 33, FAIL 0(12:54:08). 예: asset_class 1,441행 = BASE 479, BASE-TPL 263, PACK 300, PROJECT 399 일치. AS-IS 의존 Y 745 일치. consumers 2,019행, 파일 303 일치. nscm_constants 15,830행, 파일 876 일치. Fact Pack 열 911 = 384, 396, 101, 30 일치. quick.json 100, 감 · 변경 1개 파일 · 대상 목록 밖 변경 1개: Doc/vm_multi_project/p0/P0_REPORT.md",
+      "log": ".vibe\\logs\\2026-12-02T12-51-27_20261202115705SELF_claude_orch.log",
+      "sec": 179,
+      "costUsd": 1.6996606,
+      "files": [
+        "Doc/vm_multi_project/p0/P0_REPORT.md"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_103955",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796183474096,
+  "autoFp": "ebaf6df4ae",
+  "applyStartMs": 1796183485606,
+  "verifyJudge": {
+    "at": "2026-12-02T12:54:28+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 57개 파일 통과, 시험 154/154개 파일 통과(PASS 3564, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self1251",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796183777220,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -X utf8 -u p0_report_verify.py (baseline.json, factpack_v1.json, factpack_header_variants.csv, consumers.csv, asset_class.csv, asset_class_parts/vm_items.csv, hooks.csv, nscm_constants.csv, pb_gap.md 5절을 다시 세어 P0_REPORT.md 문구와 대조) → TOTAL 33 FAIL 0, 12:54:08"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p0/P0_REPORT.md"
+    ],
+    "verify_result": "반영 전: P0_REPORT.md 없음(12:51:33 ls, 대조 대상 0) → 반영 뒤: 대조 33건 PASS 33, FAIL 0(12:54:08). 예: asset_class 1,441행 = BASE 479, BASE-TPL 263, PACK 300, PROJECT 399 일치. AS-IS 의존 Y 745 일치. consumers 2,019행, 파일 303 일치. nscm_constants 15,830행, 파일 876 일치. Fact Pack 열 911 = 384, 396, 101, 30 일치. quick.json 100, 감시 R 17 일치",
+    "note": "검증 스크립트는 저장소 밖 임시 폴더(%TEMP%/p0_report_verify.py)에 둠. p0 밖 저장소 변경 0. 플랜 1.1절 수치와 nscm_constants 파일 수가 다른 원인은 미확인으로 보고서 5절에 적음. 문장 규칙 검사는 다음 항목 115705_SELF_2 범위라 실행 안 함"
+  },
+  "snap": "prop_20261202115705_SELF"
+}

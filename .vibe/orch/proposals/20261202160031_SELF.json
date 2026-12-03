@@ -1,0 +1,28 @@
+{
+  "id": "20261202160031_SELF",
+  "at": "2026-12-02T16:00:31+09:00",
+  "ms": 1796194831732,
+  "source": "self",
+  "status": "pending",
+  "sig": "게이트 n 원장 재생성 경로 확정 ledger.py 단독 재생성 행 수가 지금 원장의 n n",
+  "title": "게이트 5 원장 재생성 경로 확정(ledger.py 단독 재생성 행 수가 지금 원장의 49~59%)",
+  "evidence": "Doc/vm_multi_project/p1/gate5_ledger.json screens.*.rows_only_before/after, stdout_tail(SCP0005 1357행 RULE_SCREEN 223 · GENERAL 551 등)",
+  "targets": [
+    "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 4.3절 5",
+    "tools/Harness/verify/ledger.py"
+  ],
+  "before_after": "게이트 5 = ledger.py 단독 재생성 비교 → 원장을 만드는 전체 단계(CheckList 실행 중 원장 추가 단계 포함) 순서로 재생성 비교, 또는 비교 대상을 ledger.py 생성 행으로 한정",
+  "verify": "3화면 행 차이 0",
+  "rollback": "플랜 문구 원복",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202133651_SELF_2",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261202143157_SELF"
+}

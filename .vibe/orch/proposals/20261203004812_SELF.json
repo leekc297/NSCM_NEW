@@ -1,0 +1,102 @@
+{
+  "id": "20261203004812_SELF",
+  "at": "2026-12-03T00:48:12+09:00",
+  "ms": 1796226492644,
+  "source": "self",
+  "status": "applied",
+  "sig": "절대 경로 고정 n파일 c projects nscm 을 pn 수정 범위에 넣을지 플랜에 결정 기록",
+  "title": "절대 경로 고정 25파일(c:\\Projects\\NSCM)을 P4 수정 범위에 넣을지 플랜에 결정 기록",
+  "evidence": "targets.csv kind '절대 경로 고정' 25행(그 밖 Analysis 18, AsisLocal 4, 검증 도구 1, AsisFacts 1, Recon 1). 예: tools/Analysis/ssp_it_precheck/gen_kpi_sql.py 8줄, tools/AsisLocal/audit_foxquery.py 7줄. 플랜 1.2절은 ROOT 상대 계산과 harness.json 만 셈",
+  "targets": [
+    "Doc/VM_MULTI_PROJECT_PLAN_20261202.md"
+  ],
+  "before_after": "P4 범위에 절대 경로 고정 파일 언급 없음 → 포함 여부와 묶음 1줄 기록",
+  "verify": "플랜 P4 행에 25파일 처리 방침 1줄 있음",
+  "rollback": "플랜 해당 줄 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03T05:39:13+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T05:40:15+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4037, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 05:37:21), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261203_self0539"
+    },
+    {
+      "at": "2026-12-03T05:40:21+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T05:45:56+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4037, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T05:45:56+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 05:40:56 반영 전 Grep '25파일' 0건 → 반영 뒤 P4 행(496줄) 일치 1건. targets.csv '절대 경로 고정' 35행 = 대상 25(검증 도구 1, Analysis 18, AsisLocal 4, AsisFacts 1, Recon 1) + 제외 10(_scratch 3, .bak 7) · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-03T05-40-22_20261203004812SELF_claude_orch.log",
+      "sec": 49,
+      "costUsd": 0.5494424,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "Doc/vm_multi_project/p4/p4_bundle.py",
+        "tools/VibeManager/vibe-ctx.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202234718_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796243924135,
+  "autoFp": "ee821d4b1e",
+  "applyStartMs": 1796244021876,
+  "verifyJudge": {
+    "at": "2026-12-03T05:41:18+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4037, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261203_self0539",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796244356130,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "Grep '^\\| P4 .*절대 경로 고정\\(c:\\\\Projects\\\\NSCM\\) 25파일 포함' Doc/VM_MULTI_PROJECT_PLAN_20261202.md → 1건(반영 전 '25파일' 검색 0건)"
+      }
+    ],
+    "changed_files": [
+      "Doc/VM_MULTI_PROJECT_PLAN_20261202.md"
+    ],
+    "verify_result": "2026-12-03 05:40:56 반영 전 Grep '25파일' 0건 → 반영 뒤 P4 행(496줄) 일치 1건. targets.csv '절대 경로 고정' 35행 = 대상 25(검증 도구 1, Analysis 18, AsisLocal 4, AsisFacts 1, Recon 1) + 제외 10(_scratch 3, .bak 7)",
+    "note": "P4 행 대상 칸에 방침 1줄 추가: 25파일 포함, test_unverified_gate.py 는 검증 도구 묶음, 24건은 그 밖 묶음에서 ROOT 상대 계산으로 교체, _scratch, .bak 제외. 묶음 수 6개 표기는 바꾸지 않음. .md 파일이라 구문 검사, run_all.js 대상 아님"
+  },
+  "snap": "prop_20261203004812_SELF"
+}

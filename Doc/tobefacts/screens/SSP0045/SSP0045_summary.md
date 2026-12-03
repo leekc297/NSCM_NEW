@@ -11,17 +11,17 @@
 | features/shipping/src/pages/shipment-request-semi/components/modals/BodItemRouteModal.tsx | component | 261 |
 | features/shipping/src/pages/shipment-request-semi/components/ShipmentRequestSemiForm.tsx | component | 338 |
 | features/shipping/src/pages/shipment-request-semi/components/ShipmentRequestSemiGrid.module.scss | component | 70 |
-| features/shipping/src/pages/shipment-request-semi/components/ShipmentRequestSemiGrid.tsx | component | 555 |
+| features/shipping/src/pages/shipment-request-semi/components/ShipmentRequestSemiGrid.tsx | component | 556 |
 | features/shipping/src/pages/shipment-request-semi/hooks/useShipmentRequestSemiSave.ts | hook | 200 |
 | features/shipping/src/pages/shipment-request-semi/hooks/useShipmentRequestSemiValidation.ts | hook | 71 |
 | features/shipping/src/pages/shipment-request-semi/index.ts | index | 2 |
-| features/shipping/src/pages/shipment-request-semi/shipment-request-semi.constants.ts | constants | 249 |
+| features/shipping/src/pages/shipment-request-semi/shipment-request-semi.constants.ts | constants | 255 |
 | features/shipping/src/pages/shipment-request-semi/shipment-request-semi.types.ts | types | 82 |
 | features/shipping/src/pages/shipment-request-semi/ShipmentRequestSemi.tsx | page | 416 |
 | features/shipping/src/pages/shipment-request-semi/useShipmentRequestSemiStore.ts | store | 266 |
 | features/shipping/src/pages/shipment-request-semi/utils/shipmentRequestSemi.columns.ts | util | 279 |
 | features/shipping/src/pages/shipment-request-semi/utils/shipmentRequestSemi.editLock.ts | util | 111 |
-| features/shipping/src/pages/shipment-request-semi/utils/shipmentRequestSemi.save.ts | util | 232 |
+| features/shipping/src/pages/shipment-request-semi/utils/shipmentRequestSemi.save.ts | util | 234 |
 | features/shipping/src/pages/shipment-request-semi/__asis-mapping__.md | mapping | 320 |
 
 ## 2. 엔드포인트 (URL 단위, 살아있는 코드만)
@@ -57,14 +57,14 @@
 | g | formatItem | formatItemHandler | addHandler | features/shipping/src/pages/shipment-request-semi/components/ShipmentRequestSemiGrid.tsx | 328 |
 | g | beginningEdit | beginningEditHandler | addHandler | features/shipping/src/pages/shipment-request-semi/components/ShipmentRequestSemiGrid.tsx | 344 |
 | g | pastingCell | beginningEditHandler | addHandler | features/shipping/src/pages/shipment-request-semi/components/ShipmentRequestSemiGrid.tsx | 346 |
-| g | cellEditEnding | clampQtyOnCommit | addHandler | features/shipping/src/pages/shipment-request-semi/components/ShipmentRequestSemiGrid.tsx | 363 |
-| g | pastedCell | clampQtyOnPaste | addHandler | features/shipping/src/pages/shipment-request-semi/components/ShipmentRequestSemiGrid.tsx | 380 |
-| g | cellEditEnded | cellEditEndedHandler | addHandler | features/shipping/src/pages/shipment-request-semi/components/ShipmentRequestSemiGrid.tsx | 393 |
-| g.hostElement | click | clickHandler | addEventListener | features/shipping/src/pages/shipment-request-semi/components/ShipmentRequestSemiGrid.tsx | 415 |
-| g.hostElement | dblclick | dblClickHandler | addEventListener | features/shipping/src/pages/shipment-request-semi/components/ShipmentRequestSemiGrid.tsx | 432 |
-| g | updatedLayout | applyDrillVisibility | addHandler | features/shipping/src/pages/shipment-request-semi/components/ShipmentRequestSemiGrid.tsx | 482 |
-| g | updatedLayout | applyHeaderHeight | addHandler | features/shipping/src/pages/shipment-request-semi/components/ShipmentRequestSemiGrid.tsx | 521 |
-| DataGrid | gotFocus | onFocus | jsx | features/shipping/src/pages/shipment-request-semi/components/ShipmentRequestSemiGrid.tsx | 551 |
+| g | cellEditEnding | clampQtyOnCommit | addHandler | features/shipping/src/pages/shipment-request-semi/components/ShipmentRequestSemiGrid.tsx | 364 |
+| g | pastedCell | clampQtyOnPaste | addHandler | features/shipping/src/pages/shipment-request-semi/components/ShipmentRequestSemiGrid.tsx | 381 |
+| g | cellEditEnded | cellEditEndedHandler | addHandler | features/shipping/src/pages/shipment-request-semi/components/ShipmentRequestSemiGrid.tsx | 394 |
+| g.hostElement | click | clickHandler | addEventListener | features/shipping/src/pages/shipment-request-semi/components/ShipmentRequestSemiGrid.tsx | 416 |
+| g.hostElement | dblclick | dblClickHandler | addEventListener | features/shipping/src/pages/shipment-request-semi/components/ShipmentRequestSemiGrid.tsx | 433 |
+| g | updatedLayout | applyDrillVisibility | addHandler | features/shipping/src/pages/shipment-request-semi/components/ShipmentRequestSemiGrid.tsx | 483 |
+| g | updatedLayout | applyHeaderHeight | addHandler | features/shipping/src/pages/shipment-request-semi/components/ShipmentRequestSemiGrid.tsx | 522 |
+| DataGrid | gotFocus | onFocus | jsx | features/shipping/src/pages/shipment-request-semi/components/ShipmentRequestSemiGrid.tsx | 552 |
 | ShipmentRequestSemiForm | onSearch | handleSearch | jsx | features/shipping/src/pages/shipment-request-semi/ShipmentRequestSemi.tsx | 331 |
 | ShipmentRequestSemiForm | onModelSearch | <arrow> setModelPopupOpen | jsx | features/shipping/src/pages/shipment-request-semi/ShipmentRequestSemi.tsx | 332 |
 | Checkbox | onChange | <arrow> set | jsx | features/shipping/src/pages/shipment-request-semi/ShipmentRequestSemi.tsx | 351 |

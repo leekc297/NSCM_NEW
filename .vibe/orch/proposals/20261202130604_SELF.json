@@ -1,0 +1,130 @@
+{
+  "id": "20261202130604_SELF",
+  "at": "2026-12-02T13:06:04+09:00",
+  "ms": 1796184364076,
+  "source": "self",
+  "status": "applied",
+  "sig": "pn 결과 파일 문장 규칙 검사 출력을 pn 안으로",
+  "title": "p0 결과 파일 문장 규칙 검사 출력을 p0 안으로",
+  "evidence": "Doc/_doc_style/samwon_tool_review.md.style.csv 12:29:57 생성, 항목 16(20261202115704_SELF) 산출, GATE_PASS p0 밖 0건 조건 불충족",
+  "targets": [
+    "Doc/_doc_style/samwon_tool_review.md.style.csv",
+    "tools/Docs/doc_style.py 호출 인자(다음 단계 요청 본문)"
+  ],
+  "before_after": "doc_style.py 결과가 Doc/_doc_style 에 남음 → 사람 결정 뒤 파일 정리, 다음 단계 요청은 결과를 p<번호> 폴더나 저장소 밖에 씀",
+  "verify": "p0_gate.py measure 재실행 시 p0 밖 BATCH JOB 산출 0건",
+  "rollback": "파일 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03T07:50:42+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T07:52:25+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 174/174개 파일 통과(PASS 4148, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:48:29), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self0750"
+    },
+    {
+      "at": "2026-12-03T07:52:29+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 07:56:09",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-03T08:01:20+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 174/174개 파일 통과(PASS 4148, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03 08:01:21",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203080120_SELF"
+    },
+    {
+      "at": "2026-12-03T08:01:21+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 07:54:45 p0_gate.py measure 반영 전 'OUT 1908', OUT 목록에 '?? Doc/_doc_style/samwon_tool_review.md.style.csv' → 07:55:42 반영 뒤 'OUT 1907', samwon 줄은 '?? Doc/_doc_style/samwon_tool_review.md.style.csv.bak_20261203_self0750'(VMO 백업)만. batch_requests.json 수정 스크립트 재실행 'matched 9 inserted 0 requests · 변경 5개 파일 · 대상 목록 밖 변경 1개: Doc/vm_multi_project/p0/_doc_style/samwon_tool_review.md.style.csv",
+      "log": ".vibe\\logs\\2026-12-03T07-52-30_20261202130604SELF_claude_orch.log",
+      "sec": 216,
+      "costUsd": 1.2635479,
+      "files": [
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/Harness/verify/_tmp_new_sort.py",
+        "tools/Harness/verify/session_work_scan.py",
+        "Doc/vm_multi_project/p0/_doc_style/samwon_tool_review.md.style.csv",
+        "Doc/vm_multi_project/p4/changed_outside.md"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202115706_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796251815718,
+  "autoFp": "9fd96b6037",
+  "applyStartMs": 1796251949974,
+  "verifyJudge": {
+    "at": "2026-12-03T07:56:09+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 174/174개 파일 통과(PASS 4148, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self0750",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796252480329,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u %TEMP%/p0_gate.py measure. 반영 전 07:54:45: OUT 1908, 그 가운데 BATCH JOB 산출 'Doc/_doc_style/samwon_tool_review.md.style.csv' 1건 → 반영 뒤 07:55:42: OUT 1907, BATCH JOB 산출 0건(grep samwon 결과 = VMO 백업 .bak_20261203_self0750 1줄만). 남은 OUT 은 기준(12-02 12:01:50) 이후 다른 작업 변경, missing_7 []"
+      }
+    ],
+    "changed_files": [
+      "Doc/_doc_style/samwon_tool_review.md.style.csv (이동 → Doc/vm_multi_project/p0/_doc_style/samwon_tool_review.md.style.csv)",
+      ".vibe/orch/batch_requests.json"
+    ],
+    "verify_result": "2026-12-03 07:54:45 p0_gate.py measure 반영 전 'OUT 1908', OUT 목록에 '?? Doc/_doc_style/samwon_tool_review.md.style.csv' → 07:55:42 반영 뒤 'OUT 1907', samwon 줄은 '?? Doc/_doc_style/samwon_tool_review.md.style.csv.bak_20261203_self0750'(VMO 백업)만. batch_requests.json 수정 스크립트 재실행 'matched 9 inserted 0 requests 9 with_out 9'",
+    "note": "doc_style.py 는 --out 인자가 이미 있어(8줄 사용법, 666줄) 코드 변경 없음. 다음 단계 요청 본문 = .vibe/orch/batch_requests.json 의 대기 요청 9건(P5 이후) text 에 '결과 폴더' 줄 다음 한 줄 추가. 원본 파일은 지우지 않고 p0 폴더 안으로 옮김(되돌리기 = 역방향 mv, 요청 본문은 추가한 줄 삭제). VMO 백업 .bak 은 건드리지 않음.",
+    "followups": [
+      {
+        "title": "P0_REPORT.md, _git_status_after.txt 의 style.csv 경로 갱신",
+        "evidence": "Doc/vm_multi_project/p0/P0_REPORT.md 106줄, _git_status_after.txt 27줄이 Doc/_doc_style/samwon_tool_review.md.style.csv 를 가리킴. 이번 반영으로 p0/_doc_style/ 로 이동",
+        "targets": [
+          "Doc/vm_multi_project/p0/P0_REPORT.md",
+          "Doc/vm_multi_project/p0/_git_status_after.txt"
+        ],
+        "before_after": "옛 경로 Doc/_doc_style/... → Doc/vm_multi_project/p0/_doc_style/... 와 이동 시각 07:55 기록",
+        "verify": "grep -n 'Doc/_doc_style/samwon' Doc/vm_multi_project/p0/*.md *.txt: 지금 2줄(07:56 측정) → 기대 0줄",
+        "rollback": "파일 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202130604_SELF"
+}

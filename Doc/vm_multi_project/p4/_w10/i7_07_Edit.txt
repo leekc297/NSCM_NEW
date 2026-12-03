@@ -1,0 +1,4 @@
+# file_path=C:\Projects\NSCM\tools\Harness\verify\dedup_same_measure.py
+        try:
+            sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; root = _vc_root()
+        except Exception: root = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))

@@ -1,0 +1,265 @@
+make_test_report.py:39: HERE = os.path.dirname(os.path.abspath(__file__))
+make_test_report.py:40: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+make_test_report.py:42: sys.path.insert(0, HERE)
+make_test_report.py:43: sys.path.insert(0, P('tools', 'Docs'))
+make_test_report.py:519: sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'tools', 'Docs')); import doc_style; doc_style.before_save(wb, gaejo=doc_style.CHECKLIST_G
+make_test_report.py:523: sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'tools', 'Docs')); import doc_style; doc_style.after_save(out)
+make_ui_test_sheet.py:43: HERE = os.path.dirname(os.path.abspath(__file__))
+make_ui_test_sheet.py:44: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+make_ui_test_sheet.py:50: """개선안 20261124012048_SELF_3(R83): 산출물 폴더 = harness.json paths 1곳(make_verify_docs·criteria_build·verify_if_stale 와 같은 값)"""
+make_ui_test_sheet.py:52: with open(P('tools', 'Harness', 'harness.json'), encoding='utf-8-sig') as f:
+make_ui_test_sheet.py:64: """시험 Excel 폴더 = harness.json paths.uiTestDir · 없으면 Doc/UI_TEST(SCP&SSP)"""
+make_ui_test_sheet.py:69: """CheckList 폴더 = harness.json paths.checklistDir · 없으면 Doc/UI_CHECKLIST"""
+make_ui_test_sheet.py:325: sys.path.insert(0, P('tools', 'Docs'))
+make_verify_docs.py:6: 산출  Doc/UI_CHECKLIST/<ID>_<화면명>_CheckList_v<N>.xlsx    (2026-10-28 정합검증서 → CheckList · 폴더 = harness.json paths.checklistDir, 기본 Doc/UI_CHECKLIST)
+make_verify_docs.py:10: Doc/UI_CHECKLIST/old/ 로 옮긴다(이전 위치 Doc/화면분석서 의 정합검증서·보완대상 포함 — tools/Docs/doc_archive.py). 보완 범위 = --scope 또는 tools/Harness/harness.json repairScope(기본 DB_ONLY).
+make_verify_docs.py:36: ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+make_verify_docs.py:39: """개선안 20261124012047_SELF_2(R83): 산출물 폴더 = harness.json paths 1곳. 값이 없으면 checklistDir 기본값만 쓴다."""
+make_verify_docs.py:41: with open(P('tools', 'Harness', 'harness.json'), encoding='utf-8-sig') as f:
+make_verify_docs.py:57: sys.path.insert(0, P('tools', 'Docs'))
+make_verify_docs.py:127: with open(P('tools', 'Harness', 'harness.json'), encoding='utf-8-sig') as f:
+make_verify_docs.py:1170: sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'tools', 'Docs')); import doc_style; doc_style.before_save(wb, gaejo=doc_style.CHECKLIST_G
+make_verify_docs.py:1174: sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'tools', 'Docs')); import doc_style; doc_style.after_save(p1)
+make_verify_docs.py:1234: s0.append([f'작업 모드 repairScope = {scope}  (tools/Harness/harness.json · Vibe_Manager 환경설정 🧭 작업 모드에서 변경)'])
+make_verify_docs.py:1259: sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'tools', 'Docs')); import doc_style; doc_style.before_save(wb2, gaejo=doc_style.CHECKLIST_
+make_verify_docs.py:1263: sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'tools', 'Docs')); import doc_style; doc_style.after_save(p2)
+mapping_trace.py:31: sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # 2026-11-09 T174: python -I 실행 시에도 같은 폴더 asis_variant 를 찾도록(import 보다 먼저)
+mapping_trace.py:33: ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+mapping_trace.py:34: HERE = os.path.dirname(os.path.abspath(__file__))
+mapping_trace.py:268: sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
+mapping_trace.py:518: sys.path.insert(0, HERE); from asis_live import dead_methods
+mapping_trace.py:1645: sys.path.insert(0, HERE); from impl_engine import msg_mapper as _mm; return _mm()
+master_sweep.py:14: _HERE_ = os.path.dirname(os.path.abspath(__file__)); _ROOT_ = os.path.abspath(os.path.join(_HERE_, '..', '..', '..'))
+master_sweep.py:34: HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+master_sweep.py:35: sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn')); sys.path.insert(0, HERE)
+measure_by_site_check.py:17: HERE = os.path.dirname(os.path.abspath(__file__))
+measure_by_site_check.py:18: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+measure_by_site_check.py:19: sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn')); sys.path.insert(0, HERE)
+measure_sweep.py:14: HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+measure_sweep.py:15: sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn')); sys.path.insert(0, HERE)
+menu_auth_sync.py:21: HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+menu_auth_sync.py:82: sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
+menu_auth_sync.py:101: sys.path.insert(0, HERE); from asis_variant import main_files
+meta_live_check.py:25: HERE = os.path.dirname(os.path.abspath(__file__))
+meta_live_check.py:26: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+meta_live_check.py:27: sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
+new_screen_precheck.py:20: HERE = os.path.dirname(os.path.abspath(__file__))
+new_screen_precheck.py:21: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+new_screen_precheck.py:22: sys.path.insert(0, HERE)
+opinion_intake.py:32: HERE = os.path.dirname(os.path.abspath(__file__))
+opinion_intake.py:33: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+opinion_intake.py:34: sys.path.insert(0, HERE)
+opinion_intake.py:239: print('[의견 처리] 꺼짐(harness.json llmReview·llmReviewKinds) — 건너뜀'); return 0
+oracle_class.py:16: HERE = os.path.dirname(os.path.abspath(__file__))
+oracle_class.py:17: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+orch_event.py:20: ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+pattern_coverage.py:26: HERE = os.path.dirname(os.path.abspath(__file__))
+pattern_coverage.py:27: sys.path.insert(0, HERE)
+pending_recheck.py:15: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+pkg_asis_map.py:18: HERE = os.path.dirname(os.path.abspath(__file__))
+pkg_asis_map.py:19: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+pkg_asis_map.py:90: sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
+pkg_gate.py:19: HERE = os.path.dirname(os.path.abspath(__file__))
+pkg_gate.py:20: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+plain_detail.py:16: ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+popup_args_check.py:29: sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from asis_live import dead_methods, dead_sps, sp_base  # noqa: E402
+popup_args_check.py:33: HERE = os.path.dirname(os.path.abspath(__file__))
+popup_args_check.py:34: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+popup_data_check.py:34: HERE = os.path.dirname(os.path.abspath(__file__))
+popup_data_check.py:35: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+popup_data_check.py:37: sys.path.insert(0, HERE)
+popup_data_check.py:38: sys.path.insert(0, P('tools', 'DbConn'))
+port_review.py:21: HERE = os.path.dirname(os.path.abspath(__file__))
+port_review.py:22: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+port_review.py:23: sys.path.insert(0, HERE)
+port_review.py:210: print(f'[AI] 꺼짐(harness.json llmReviewKinds 에 {kind} 없음) — 건너뜀'); return 0
+precision.py:16: HERE = os.path.dirname(os.path.abspath(__file__))
+precision.py:17: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+precision.py:18: sys.path.insert(0, HERE)
+prereq.py:21: HERE_PR = os.path.dirname(os.path.abspath(__file__))
+prereq.py:23: HERE = os.path.dirname(os.path.abspath(__file__))
+prereq.py:24: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+prereq.py:38: sys.path.insert(0, HERE_PR); from asis_variant import is_main
+proc_errmsg.py:12: ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+proc_errmsg.py:52: sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
+proof_backlog.py:15: HERE = os.path.dirname(os.path.abspath(__file__))
+proof_backlog.py:16: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+regress.py:7: 1 --harvest(또는 오라클 파일이 없을 때): 모든 CheckList 판(harness.json paths.checklistDir·legacyChecklistDirs 와 그 old, 옛 Doc/화면분석서)의 '사용자의견/사용자판정' 열을 모아
+regress.py:18: HERE = os.path.dirname(os.path.abspath(__file__))
+regress.py:19: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+regress.py:21: REPORT = os.path.join(ROOT, 'Doc', 'verify', '_regress_report.md')
+regress.py:40: """CheckList 폴더 목록 = harness.json paths.checklistDir(없으면 Doc/UI_CHECKLIST) + paths.legacyChecklistDirs."""
+regress.py:42: with open(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8-sig') as f:
+regress.py:53: # 개선안 20261124012047_SELF_4(R83): CheckList 폴더 = harness.json paths.checklistDir + legacyChecklistDirs(make_verify_docs·judge 와 같은 값)
+repair_apply.py:14: HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+repair_apply.py:15: sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
+repair_close.py:28: HERE = os.path.dirname(os.path.abspath(__file__))
+repair_close.py:29: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+repair_plan.py:12: HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+repair_scope.py:27: HERE = os.path.dirname(os.path.abspath(__file__))
+repair_scope.py:28: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+repair_scope.py:29: sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
+restore_touched.py:14: HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+restore_touched.py:15: sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
+row_probe.py:14: HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+row_probe.py:15: sys.path.insert(0, HERE)
+row_run.py:20: HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..')); E2E = os.path.join(ROOT, 'tools', 'E2E')
+row_run.py:21: sys.path.insert(0, HERE)
+run_docs_batch.py:10: HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+run_verify.py:47: ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+run_verify.py:48: HERE = os.path.dirname(os.path.abspath(__file__))
+run_verify.py:139: """AI 검토(2026-11-19) 이 종류를 켰는가 — tools/Harness/harness.json llmReview·llmReviewKinds · env LLM_REVIEW=0|1"""
+run_verify.py:151: sub(name, skip or 'AI 검토 꺼짐(harness.json llmReview)')
+run_verify.py:201: sub('make_verify_docs.py --plan-only', 'AI 검토 꺼짐(harness.json llmReview)'); sub('llm_desc.py', 'AI 검토 꺼짐(harness.json llmReview)')
+run_verify.py:548: ROOT = _d
+run_verify.py:572: ROOT = _root; _TM.clear(); _TM.update(_tm); shutil.rmtree(_d, ignore_errors=True)
+run_verify.py:580: ROOT = _d; sys.argv = ['run_verify.py', 'ZZZ0001']; GATE_BLOCKED = False
+run_verify.py:606: ROOT = _d
+run_verify.py:625: ROOT = _root; GATE_WARN[:] = _gw; shutil.rmtree(_d, ignore_errors=True)
+run_verify.py:659: ROOT = _d; _rn = []
+run_verify.py:728: ROOT = _root; _g.update(_gl); shutil.rmtree(_d, ignore_errors=True)
+run_verify.py:1139: """끊긴 뒤 이 시간이 지나면 재개 거부, VM 설정 vibeManager.jobs.interruptedKeepHours 를 VM 이 VM_RESUME_KEEP_HOURS 로 넘긴다(없으면 harness.json interruptedKeepHours, 기본 24, 0 = 기한 없음)"""
+run_verify.py:1147: v = json.load(open(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8-sig')).get('interruptedKeepHours')
+run_verify.py:1875: sys.path.insert(0, HERE); import judge as _judge
+run_verify.py:1976: #   조건 미충족이면 종전 1개 실행. 끄기 = harness.json e2eReadPar 1
+run_verify.py:2084: sys.path.insert(0, _p)
+run_verify.py:2187: # 2026-11-19 사용자 상시 승인('checklist 생성 시 필요하면 스냅샷 승인 권한 부여'): harness.json snapAutoApprove=true 이면 대조 OK·NA(사람 확인 종류)인 수신본을 골든으로 승인.
+run_verify.py:2190: _auto = bool(json.load(open(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8-sig')).get('snapAutoApprove'))
+run_verify.py:2194: run([py, os.path.join(HERE, 'snap_approve.py'), mid, '--by', '사용자 상시 승인(2026-11-19 · harness.json snapAutoApprove)', '--opinion', 'CheckList 자동 승인: snap_validate OK·NA 수신본'])
+run_verify.py:2196: sub('snap_approve.py', '자동 승인 꺼짐(harness.json snapAutoApprove 또는 CL_MUTATE)')
+run_verify.py:2271: #   AI 판정 검토는 대표 행만 · 문서는 대표 행만(구성원은 '중복 정리' 시트). 끄기 = harness.json dedupScreen false · 실패해도 체인 계속
+run_verify.py:2373: sys.path.insert(0, HERE)
+run_verify.py:2402: for kind in ('CheckList', 'ActionItemList'):  # 2026-10-28 정합검증서 → CheckList · 폴더 = harness.json paths.checklistDir(_checklist_dir)
+run_verify.py:2662: """개선안 20261124012047_SELF_5(R83): CheckList 폴더 = harness.json paths.checklistDir(make_verify_docs·judge·regress 와 같은 값)."""
+run_verify.py:2664: with open(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8-sig') as f:
+run_verify.py:2703: os.environ['LLM_RUN_START'] = STARTED  # 2026-11-19 AI 검토 비용 상한(harness.json llmReviewBudgetUsd)은 이 실행이 쓴 합으로 센다(llm_call.spent)
+save_audit.py:20: HERE = os.path.dirname(os.path.abspath(__file__))
+save_audit.py:21: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+save_audit.py:127: sys.path.insert(0, HERE); from asis_live import live_golden, asis_of
+save_audit.py:242: sys.path.insert(0, HERE); from asis_live import live_golden, asis_of
+save_diff.py:31: HERE = os.path.dirname(os.path.abspath(__file__))
+save_diff.py:32: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+save_diff.py:33: sys.path.insert(0, HERE)
+save_diff.py:34: sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
+save_diff_targets.py:22: HERE = os.path.dirname(os.path.abspath(__file__))
+save_diff_targets.py:23: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+save_diff_targets.py:143: sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
+save_residue.py:9: HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+save_residue.py:10: sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
+scenario_env.py:26: HERE = os.path.dirname(os.path.abspath(__file__))
+scenario_env.py:27: sys.path.insert(0, HERE)
+scenario_env.py:32: ROOT = ER.ROOT
+server_guard.py:21: HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+session_work_scan.py:23: HERE = os.path.dirname(os.path.abspath(__file__))
+session_work_scan.py:24: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+session_work_scan.py:37: sys.path.insert(0, HERE)
+set_auto_improve_scope.py:2: """작업 종료 뒤 개선안 이어 진행 대상 세션 범위 — tools/Harness/harness.json orch.autoImproveScope 를 읽고 쓴다
+set_auto_improve_scope.py:12: harness.json 의 다른 줄은 건드리지 않는다(orch.autoImproveScope 값만 바꾸거나, 없으면 orch 첫 줄에 넣는다).
+set_auto_improve_scope.py:13: 종료코드 0 · 2 = 값 오류 · 3 = harness.json 쓰기 실패·orch 없음
+set_auto_improve_scope.py:20: PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'harness.json'))
+set_auto_improve_scope.py:47: """harness.json 원문에서 orch.autoImproveScope 값만 바꾼 글. 키가 없으면 orch 첫 줄에 넣는다. orch 가 없으면 None"""
+set_auto_improve_scope.py:88: print(f'[FAIL] harness.json 읽기 실패: {e}')
+set_auto_improve_scope.py:100: print('[FAIL] harness.json 에 orch 가 없음')
+set_auto_improve_scope.py:110: print('적용: 다음 작업 턴 종료부터(hook 이 턴마다 harness.json 을 읽음)')
+set_harness_flag.py:2: """harness.json 켜고 끄는 키 설정. 개선안 20261124040955_SELF_2, 사용자 지시 R131(harness.json 에서 켜고 끄는 기능 설정은 VM 환경설정 화면에 항목을 둠)
+set_harness_flag.py:10: harness.json 의 다른 줄은 건드리지 않는다(그 키 값만 바꾼다). orch.* 키는 "orch" 절 안의 값만 바꾼다.
+set_harness_flag.py:11: 종료코드 0, 2 = 키·값 오류, 3 = harness.json 에 키 없음 또는 쓰기 실패
+set_harness_flag.py:18: PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'harness.json'))
+set_harness_flag.py:43: return f"{FLAGS[key][0]} = {'켬' if get(cfg, key) else '끔'}  (harness.json {key})"
+set_harness_flag.py:61: """harness.json 원문에서 그 키 값만 바꾼 글. 키가 없으면 None"""
+set_harness_flag.py:148: print(f'[ERROR] harness.json 에 {key} 키가 없음. tools/Harness/harness.json 에 그 줄을 먼저 넣는다')
+set_harness_flag.py:155: print(f'[ERROR] harness.json 쓰기 실패: {e}')
+set_harness_flag.py:158: print('VMO 키(orch.*)는 VM 이 harness.json 을 다시 읽을 때, CheckList 키는 다음 CheckList 실행부터 적용된다.')
+set_live_view.py:2: """AS-IS·TO-BE 실측 화면 방식 설정 — tools/Harness/harness.json 의 asisLiveView · e2eView 를 읽고 쓴다(2026-11-20 사용자 지시 '환경설정에 AS-IS 설정 · TO-BE 설정 2개 · 창 없이 실행/창 띄우기/녹화')
+set_live_view.py:20: harness.json 의 다른 줄은 건드리지 않는다(키가 없으면 llmReview 줄 뒤에 한 줄 넣음).
+set_live_view.py:28: PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'harness.json'))
+set_live_view.py:109: print(f'[ERROR] harness.json 쓰기 실패: {e}'); return 3
+set_llm_review.py:2: """AI 검토 켜고 끄기 — tools/Harness/harness.json 의 llmReview 를 읽고 쓴다(단일 원천 · 2026-11-19 사용자 지시 'VM 환경설정에 AI 검토 켜고 끄는 항목')
+set_llm_review.py:10: 다른 설정(llmReviewKinds 단계 · llmReviewModel 모델 · llmReviewEffort · llmReviewBudgetUsd 상한)은 harness.json 에서 직접 고친다. 모델이 빈 값이면 VM 워크벤치 모델을 쓴다.
+set_llm_review.py:11: harness.json 의 다른 줄은 건드리지 않는다(llmReview 값만 바꾼다).
+set_llm_review.py:12: 종료코드 0 · 2 = 값 오류 · 3 = harness.json 에 llmReview 키 없음·쓰기 실패
+set_llm_review.py:19: PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'harness.json'))
+set_llm_review.py:41: """harness.json 원문에서 llmReview 값만 바꾼 글 — 키가 없으면 None"""
+set_llm_review.py:86: print('[ERROR] harness.json 에 llmReview 키가 없음 — tools/Harness/harness.json 에 "llmReview": true 줄을 먼저 넣는다')
+set_llm_review.py:93: print(f'[ERROR] harness.json 쓰기 실패: {e}')
+set_scope.py:1: """보완 범위 환경설정 — tools/Harness/harness.json 의 repairScope 를 읽고 쓴다(단일 원천)
+set_scope.py:6: python tools/Harness/verify/set_scope.py --selftest 임시 harness.json, 임시 events.jsonl 로 기록 시험(실제 작업 모드 안 바꿈)
+set_scope.py:7: --path <harness.json> · --events <events.jsonl> 로 대상 파일을 바꿀 수 있다.
+set_scope.py:12: 2026-11-29 개선안 20261129210407_VISION: harness.json 의 최상위 repairScope 값만 바꾼다(없으면 첫 줄에 넣음). 다른 줄과 줄바꿈(CRLF, LF)은 그대로 둔다.
+set_scope.py:13: 종료 코드 0 · 2 = 값 오류 · 3 = harness.json 쓰기 실패(repairScope 외 값이 달라지는 글이면 쓰지 않음)
+set_scope.py:23: ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+set_scope.py:24: PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'harness.json'))
+set_scope.py:46: """harness.json 원문에서 최상위 repairScope 값만 바꾼 글. repairScope 외 값이 달라지면 None(안쪽 객체의 같은 이름 키는 이 비교로 거른다)"""
+set_scope.py:153: hp = os.path.join(d, 'harness.json')
+set_vmo_rerun.py:2: """VMO 보완 뒤 재수행 — tools/Harness/harness.json orch.rerunAfterFix 를 읽고 쓴다(단일 원천 · 2026-11-20 사용자 지시)
+set_vmo_rerun.py:13: harness.json 의 다른 줄은 건드리지 않는다(orch.rerunAfterFix 값만 바꾸거나, 없으면 orch 첫 줄에 넣는다).
+set_vmo_rerun.py:14: 종료코드 0 · 2 = 값 오류 · 3 = harness.json 쓰기 실패·orch 없음
+set_vmo_rerun.py:21: PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'harness.json'))
+set_vmo_rerun.py:49: """harness.json 원문에서 orch.rerunAfterFix 값만 바꾼 글. 키가 없으면 orch 첫 줄에 넣는다. orch 가 없으면 None"""
+set_vmo_rerun.py:87: print(f'[FAIL] harness.json 읽기 실패: {e}')
+set_vmo_rerun.py:99: print('[FAIL] harness.json 에 orch 가 없음')
+set_vmo_rerun.py:109: print('적용: 바로(VMO 가 조치할 때마다 harness.json 을 읽음)')
+sheet_data_cond.py:23: HERE = os.path.dirname(os.path.abspath(__file__))
+sheet_data_cond.py:24: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+sheet_data_cond.py:26: sys.path.insert(0, HERE); sys.path.insert(0, P('tools', 'DbConn'))
+sheet_nav_gen.py:19: HERE = os.path.dirname(os.path.abspath(__file__))
+sheet_nav_gen.py:20: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+sheet_nav_gen.py:21: sys.path.insert(0, HERE)
+snap_approve.py:13: HERE = os.path.dirname(os.path.abspath(__file__))
+snap_approve.py:14: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+snap_expect.py:11: HERE = os.path.dirname(os.path.abspath(__file__))
+snap_expect.py:12: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+snap_expect.py:47: sys.path.insert(0, P('tools', 'DbConn'))
+snap_parallel.py:7: HERE = os.path.dirname(os.path.abspath(__file__))
+snap_parallel.py:8: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+snap_validate.py:13: HERE = os.path.dirname(os.path.abspath(__file__))
+snap_validate.py:14: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+sort_check.py:13: ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+sort_check.py:15: sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
+sort_check.py:16: sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sort_check.py:36: sys.path.insert(0, os.path.join(ROOT, 'tools', 'AsisLive'))
+sort_check.py:321: pairs = {r.get('asis_sp', '').upper(): r.get('tobe_proc', '') for r in rdcsv(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'rules', 'sp_pair.csv')) if r.get('menu_id', '').upper() == 
+sort_ci_check.py:13: HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+sort_ci_check.py:14: sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
+source_snap.py:22: HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+source_snap.py:23: sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
+sources_extract.py:34: ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+sp_branch_check.py:14: HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..')); DOC = os.path.join(ROOT, 'Doc')
+sp_branch_check.py:15: sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn')); sys.path.insert(0, HERE)
+sp_dml_check.py:13: HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..')); DOC = os.path.join(ROOT, 'Doc')
+sp_dml_check.py:14: sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn')); sys.path.insert(0, HERE)
+sqllog_calls.py:17: HERE = os.path.dirname(os.path.abspath(__file__))
+sqllog_calls.py:18: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+sqllog_calls.py:296: sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
+static_gate.py:12: HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+syn_check.py:21: ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+syn_check.py:22: sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
+syn_check.py:58: sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+syn_fix.py:15: HERE = os.path.dirname(os.path.abspath(__file__))
+syn_fix.py:16: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+syn_fix.py:17: sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
+test_unverified_gate.py:3: sys.path.insert(0, r'c:\Projects\NSCM\tools\Harness\verify')
+timing_report.py:24: ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+titleset_check.py:14: HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+titleset_check.py:15: sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn')); sys.path.insert(0, HERE)
+titleset_guard.py:14: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+titleset_guard.py:15: sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
+tobe_rule_registry.py:24: HERE = os.path.dirname(os.path.abspath(__file__))
+tobe_rule_registry.py:25: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+toolhealth_scan.py:23: HERE = os.path.dirname(os.path.abspath(__file__))
+toolhealth_scan.py:24: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+toolhealth_scan.py:25: sys.path.insert(0, HERE)
+trace_all.py:12: ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+trace_all.py:13: HERE = os.path.dirname(os.path.abspath(__file__))
+unverified_resolve.py:25: HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+unverified_resolve.py:381: return json.load(open(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8-sig')).get('repairScope', '')
+unverified_resolve.py:680: _scope = json.load(open(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8-sig')).get('repairScope', '')
+validate_classified.py:23: ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+verify_if_stale.py:16: HERE = os.path.dirname(os.path.abspath(__file__))
+verify_if_stale.py:17: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+verify_if_stale.py:18: sys.path.insert(0, HERE)
+verify_if_stale.py:19: sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
+verify_if_stale.py:36: """개선안 20261124012048_SELF(R83): CheckList 폴더 = harness.json paths.checklistDir 1곳(make_verify_docs 와 같은 값) · 없으면 Doc/UI_CHECKLIST"""
+verify_if_stale.py:38: with open(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8-sig') as f:
+weaken_check.py:25: sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+weaken_check.py:28: ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))

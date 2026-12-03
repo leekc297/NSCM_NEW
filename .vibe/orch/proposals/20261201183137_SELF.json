@@ -3,7 +3,7 @@
   "at": "2026-12-01T18:31:37+09:00",
   "ms": 1796117497164,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "조사 as is 실측 초기 n n n n 원인 미확인 n문장",
   "title": "조사: AS-IS 실측 초기(11-12~11-15) 원인 미확인 14문장",
   "evidence": "_REPORT_session_open_20261201.md 부록 37, 38, 40, 42, 51, 55, 56, 57, 59, 60, 70, 82, 83, 84번",
@@ -18,12 +18,190 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T08:59:12+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T08:59:41+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 174/174개 파일 통과(PASS 4159, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:58:23), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261203_self0859"
+    },
+    {
+      "at": "2026-12-03T08:59:46+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 09:05:59",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 5건 보관(지금 5건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-03T09:08:09+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 175/175개 파일 통과(PASS 4199, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03 09:08:13",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 5건 등록(BATCH JOB 마무리 뒤 일괄): 20261203090809_SELF, 20261203090810_SELF, 20261203090811_SELF, 20261203090811_SELF_2, 20261203090812_SELF"
+    },
+    {
+      "at": "2026-12-03T09:08:13+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 ls 대상 파일 없음(표 0행, 2026-12-03 09:04:22) → 반영 뒤 f3_verify.py 출력 'rows 14 empty_evidence 0', 'expected nums match True'(09:05:30). tools/Docs/doc_style.py 출력 '문장 26 | 위반 1 | 번역투 1' 은 57번 원문 인용 칸(…문서가 열리는 경우는…)이라 고치지 않음 · 변경 39개 파일 · 대상 목록 밖 변경 32개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/orchestra.js.style.csv, tools/Harness/gate_baseline.tsv, tools/VibeManager/orch-state.js, Doc/_doc_style/_REPORT_asislive_open_20261201.md.style.csv, Doc/verify/_REPORT_asislive_open_20261201.md",
+      "log": ".vibe\\logs\\2026-12-03T08-59-46_20261201183137SELF_claude_orch.log",
+      "sec": 370,
+      "costUsd": 3.1048749999999994,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "Doc/_rules_v2/hooks/request-ledger-and-subclause-mapping.md",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/orch-state.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_bjrun.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json",
+        "Doc/_doc_style/_REPORT_asislive_open_20261201.md.style.csv",
+        "Doc/verify/_REPORT_asisfacts_union_param_20261201.md",
+        "Doc/verify/_REPORT_asislive_open_20261201.md",
+        "Doc/vm_multi_project/p3/tpl_draft/.claude/hooks/check-work-mode.ps1",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/claude-md-changelog-policy.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/i18n-ko-en-alignment.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/issue-log-daily-workflow.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/msg-table-cloud-sync-and-insert-only.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/pinpoint-request-scope-first.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/plan-complete-before-test.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/procedure-dts-ssot-mandatory.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/remediation-closure-symptom-reproduction.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/request-ledger-and-subclause-mapping.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/screen-entry-asis-baseline.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/search-condition-asis-tobe-catalog.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/sp-cursor-name-response-key.md",
+        "Doc/vm_multi_project/p3/tpl_draft/manifest_tpl.json",
+        "Doc/vm_multi_project/p3/tpl_draft/replace_report.csv",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/prompts/vmo_work_chkspeed.md",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/prompts/vmo_work_gencand.md",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/prompts/vmo_work_toolhealth.md",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/_candidates.md",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/app_level_scope.csv",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/edit_meta_rule.csv",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/improve_discover_ignore.csv",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/sp_replaced.csv",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/vmo_work_areas.csv",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/VibeManager/rules/40_SEARCH_COND.md",
+        "tools/VibeManager/test/t_orch_state_pidreuse.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261201015108_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_100507 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796177192009,
-  "batchWait": "B20261202_100507"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796255931814,
+  "autoFp": "582c4e450a",
+  "applyStartMs": 1796255986476,
+  "verifyJudge": {
+    "at": "2026-12-03T09:05:59+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 175/175개 파일 통과(PASS 4199, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261203_self0859",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796256489393,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u f3_verify.py(2026-12-03 09:05:30): '## 2. 문장별 판정' 표 rows 14 empty_evidence 0, 번호 37~84 14개 일치, 판정 닫힘 7 남음 7. 반영 전 파일 없음(ls: No such file, 09:04:22) 0행 → 반영 뒤 14행"
+      }
+    ],
+    "changed_files": [
+      "Doc/verify/_REPORT_asislive_open_20261201.md"
+    ],
+    "verify_result": "반영 전 ls 대상 파일 없음(표 0행, 2026-12-03 09:04:22) → 반영 뒤 f3_verify.py 출력 'rows 14 empty_evidence 0', 'expected nums match True'(09:05:30). tools/Docs/doc_style.py 출력 '문장 26 | 위반 1 | 번역투 1' 은 57번 원문 인용 칸(…문서가 열리는 경우는…)이라 고치지 않음",
+    "note": "닫힘 7(40,42,51,56,82,83,84), 남음 7(37,38,55,57,59,60,70). 런처 실행 0회, DB 조회 0회. 84번 원문 대상은 콤보가 아니라 DMF0081 열기 실패였고 vmw_screen_rules.csv:5 제외로 닫힘. 걸린 시간 미측정(끝 09:05:30).",
+    "followups": [
+      {
+        "title": "SCP0095, SCP0100 화면 열기 실패 창 문구 실측",
+        "evidence": "SCP0095 5회 'no response within 180s (cmd=open)', SCP0100 5회 'UI thread busy (modal dialog?)', run.json dialogs 0건, 11-13 12:01 뒤 실측 0회",
+        "targets": [
+          "tools/AsisLive/asis_live_run.py 실행(코드 변경 없음)",
+          "Doc/asislive/SCP0095",
+          "Doc/asislive/SCP0100"
+        ],
+        "before_after": "열기 실패 원인 기록 0건 → 막힌 창 제목, 문구, 캡처 기록",
+        "verify": "새 run 폴더 run.json dialogs 또는 shots 1건 이상. 반영 전 미측정",
+        "rollback": "새 run 폴더 삭제",
+        "impact": "fix"
+      },
+      {
+        "title": "SCP0037 btnItemId 실행 때 제목 없는 창 종류 기록",
+        "evidence": "_scen_run_windows.log:212~213 11:38:58 창 10, 11:39:28 창 6. 제목 없는 창 클래스 기록 없음",
+        "targets": [
+          "Doc/asislive/SCP0037"
+        ],
+        "before_after": "창 수만 기록 → 창 클래스와 소유 폼 기록",
+        "verify": "SCP0037 btnItemId 1회 실행 뒤 창 목록 기록. 반영 전 미측정",
+        "rollback": "기록 파일 삭제",
+        "impact": "fix"
+      },
+      {
+        "title": "사용 중 Excel 안에 런처 문서가 열릴 때 문서만 닫히는지 실행 확인",
+        "evidence": "acts.json Excel 기록 39건 중 그 경우 0건, tools/AsisLive/excel_guard.ps1:5~8",
+        "targets": [
+          "Doc/asislive/SSP0023"
+        ],
+        "before_after": "그 경우 실행 기록 0건 → 1건(런처 문서 closed true, 사용자 문서 left)",
+        "verify": "Excel 문서 1개를 연 상태로 SSP0023 formDown 1회 실행 후 acts.json excel, excel_left 확인. 반영 전 미측정",
+        "rollback": "새 run 폴더 삭제",
+        "impact": "fix"
+      },
+      {
+        "title": "버튼 실패 '컨트롤 없음' 47건 컨트롤별 원인 분류",
+        "evidence": "_scen_run_fail.csv 50건 중 실측 덤프에 없는 47건(Designer 선언 17, 소스 다른 줄 15, 화면 폴더 소스 없음 15)",
+        "targets": [
+          "Doc/verify/_REPORT_asislive_btnfail_20261203.md (신규)"
+        ],
+        "before_after": "원인 칸 '컨트롤 없음' 1종 → 팝업 소속, 탭 숨김, 동적 생성, 폴더 이름 불일치로 47건 분류",
+        "verify": "표 47행, 원인 칸 빈 행 0. 반영 전 0행",
+        "rollback": "보고서 파일 삭제",
+        "impact": "fix"
+      },
+      {
+        "title": "SCP0016 CheckList v23 smoke 결과 파일 미갱신 대상 확인",
+        "evidence": "0af975be.jsonl:9221 다른 세션 보고 인용, Doc/verify/SCP0016 아래 이름에 smoke 가 들어간 파일 0건",
+        "targets": [
+          "Doc/verify/_REPORT_asislive_open_20261201.md 70번 행"
+        ],
+        "before_after": "smoke 파일 경로 미확인 → 경로와 갱신 시각 기록",
+        "verify": "엔진 점검 세션 기록에서 경로 1건 확인. 반영 전 미측정",
+        "rollback": "70번 행 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261201183137_SELF"
 }

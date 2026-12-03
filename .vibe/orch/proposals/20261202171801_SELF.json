@@ -1,0 +1,199 @@
+{
+  "id": "20261202171801_SELF",
+  "at": "2026-12-02T17:18:01+09:00",
+  "ms": 1796199481666,
+  "source": "self",
+  "status": "applied",
+  "sig": "n. gate_pass 판정",
+  "title": "18. GATE_PASS 판정",
+  "evidence": "요청 '전부 통과한 때만 GATE_PASS(통과 시각 1줄), 아니면 실패 항목을 human 에'",
+  "targets": [
+    "Doc/vm_multi_project/p2/GATE_PASS (신규)"
+  ],
+  "before_after": "게이트 1~6 과 왕복 시험이 전부 통과면 통과 시각 1줄. 하나라도 실패·미측정이면 만들지 않고 실패 항목을 human 에 적음",
+  "verify": "REPORT.md 판정 절과 GATE_PASS 유무가 맞음",
+  "rollback": "GATE_PASS 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T19:52:49+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T19:52:56+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 66개 파일 실패 11, 시험 166/166개 파일 통과(PASS 3936, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:50:41), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261202_self1952"
+    },
+    {
+      "at": "2026-12-02T19:53:01+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T19:58:12+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 게이트에서 새로 어긋난 항목 5건: S1 orch-jarvis.js 정의 안 된 이름 'JV_OBJS': 169줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) / S1 orch-jarvis.js 정의 안 된 이름 '$': 170, 170, 170, 170, 170줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) / S1 orch-jarvis.js 정의 안 된 이름 'esc': 176, 225, 303줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · 구문 검사 66개 파일 실패 11, 시험 166/166개 파일 통과(PASS 3944, FAIL 0), 정의 정합 통과 · 대상 파일 0개 복원",
+      "log": ".vibe\\logs\\2026-12-02T19-53-02_20261202171801SELF_claude_orch.log",
+      "sec": 52,
+      "costUsd": 0.8301437,
+      "files": [
+        "Doc/vm_multi_project/p2/GATE_PASS"
+      ]
+    },
+    {
+      "at": "2026-12-02T19:58:12+09:00",
+      "by": "VMO",
+      "what": "대상 밖 새 파일 1개 치움(이름 끝 .bak_failed_20261202171801_SELF): Doc/vm_multi_project/p2/GATE_PASS"
+    },
+    {
+      "at": "2026-12-02T20:00:42+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 환경 문제로 판단해 다시 시도. 원인 새로 어긋난 5건(JV_OBJS, $, esc, KO, show)은 대상 밖 파일 tools/VibeManager/orch-jarvis.js:169~459 에 있음. 169줄 'const O = JV_OBJS;' 는 client() 안에 있고 474줄이 client.toString() 으로 창 스크립트에 넣으며 JV_OBJS 를 같이 정의함. 반영 전 게이트 19:52:56 에는 없었고 반영 뒤 게이트 19:58:12(.vibe/orch/selfcheck/result.json) 에서 처음 나옴. 같은 시각 0af975be 작업이 orch-jarvis.js 를 고치는 중이었음. 안의 대상은 Doc/vm_multi_project/p2/GATE_PASS 1개이고 반영 Claude 의 대조 1건은 통과함(verified true)"
+    },
+    {
+      "at": "2026-12-02T20:03:41+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T20:06:13+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 66개 파일 실패 11, 시험 166/166개 파일 통과(PASS 3944, FAIL 0)(시험 다시 잼: VM 밖 파일 변경: vm/user_checks.json, vm/user_rules.json), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261202_self2003"
+    },
+    {
+      "at": "2026-12-02T20:06:18+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T20:11:37+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 게이트에서 새로 어긋난 항목 5건: S1 orch-jarvis.js 정의 안 된 이름 'JV_OBJS': 174줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) / S1 orch-jarvis.js 정의 안 된 이름 '$': 175, 175, 175, 175, 175줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) / S1 orch-jarvis.js 정의 안 된 이름 'esc': 181, 230, 308줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · 구문 검사 66개 파일 실패 11, 시험 166/166개 파일 통과(PASS 3946, FAIL 0), 정의 정합 통과 · 대상 파일 0개 복원",
+      "log": ".vibe\\logs\\2026-12-02T20-06-20_20261202171801SELF_claude_orch.log",
+      "sec": 56,
+      "costUsd": 0.6676199,
+      "files": [
+        "Doc/vm_multi_project/p2/GATE_PASS"
+      ]
+    },
+    {
+      "at": "2026-12-02T20:11:37+09:00",
+      "by": "VMO",
+      "what": "대상 밖 새 파일 1개 치움(이름 끝 .bak_failed_20261202171801_SELF): Doc/vm_multi_project/p2/GATE_PASS"
+    },
+    {
+      "at": "2026-12-02T20:20:39+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 환경 문제로 판단해 다시 시도. 원인 새로 어긋난 5건(JV_OBJS, $, esc, KO, show)은 대상 밖 파일 tools/VibeManager/orch-jarvis.js 의 정의 안 된 이름이고 반영 전 게이트 20:06:13 에 이미 5건 있었음('반영 전부터 어긋난 항목 5건'). 19:58:12 기록 169, 170, 176줄이 반영 뒤 게이트 20:11:37 에서 174, 175, 181줄로 5줄 밀림. 같은 시각 0af975be 작업이 orch-jarvis.js 를 고치는 중이었음(파일 수정 시각 20:18:26). tools/VibeManager/orch-improve.js:456 gateKey 는 PASS, FAIL 수만 지우고 줄 번호를 남겨 같은 오류를 새로 어긋난 항목으로 셈. 안의 대상은 Doc/vm_multi_project/p2/GATE_PASS 1개이고 반영 Claude 대조 1건 통과(20:07:00 '기대 GATE_PASS True 실제 있음 True 일치'). 추가 확인 후보(대상 밖, 고치지 않음): orch-improve.js:456 gateKey 에서 줄 번호 제거"
+    },
+    {
+      "at": "2026-12-02T20:24:05+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T20:26:16+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 66개 파일 실패 11, 시험 166/166개 파일 통과(PASS 3950, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261202_self2024"
+    },
+    {
+      "at": "2026-12-02T20:26:21+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02 20:27:27",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261202202726_SELF"
+    },
+    {
+      "at": "2026-12-02T20:29:24+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 66개 파일 실패 11, 시험 166/166개 파일 통과(PASS 3950, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T20:29:24+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 20:26:53 GATE_PASS 없음(판정 절과 불일치) → 반영 뒤 20:27:05 GATE_PASS 있음(판정 절과 일치). 판정 입력 20:26:50 재확인: gate1 'ALL OK 파일 166/166 PASS 3936 FAIL 0', gate2 '결과 PASS' 2건, paths_diff diff_total 0, gate4 verdict PASS generated_diff 0, gate5 pass True row_diff_total 0, gate6 pass True hash_diff_by_p2 0, roundtr · 변경 1개 파일 · 대상 목록 밖 변경 1개: Doc/vm_multi_project/p2/GATE_PASS",
+      "log": ".vibe\\logs\\2026-12-02T20-26-23_20261202171801SELF_claude_orch.log",
+      "sec": 58,
+      "costUsd": 0.6594813000000002,
+      "files": [
+        "Doc/vm_multi_project/p2/GATE_PASS"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738x",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796210643562,
+  "autoFp": "d2243c79ab",
+  "applyStartMs": 1796210781030,
+  "verifyJudge": {
+    "at": "2026-12-02T20:27:27+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python 으로 REPORT.md '## 판정' 절과 GATE_PASS 유무 대조. 반영 전 20:26:53 ls GATE_PASS = No such file, 판정 절은 'GATE_PASS 는 항목 18 에서 판정함', 게이트 1~6 통과라 불일치. 반영 뒤 20:27:05 판정 절 '게이트 1~6 결과 파일 판정 통과, 게이트 7 사용자 확인 대기', GATE_PASS exists True, 첫 줄 '2026-12-02 20:26:53 P2 GATE_PASS 판정 통과(게이트 1~6, 왕복 시험), 게이트 7 사용자 확인 대기'"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p2/GATE_PASS"
+    ],
+    "verify_result": "반영 전 20:26:53 GATE_PASS 없음(판정 절과 불일치) → 반영 뒤 20:27:05 GATE_PASS 있음(판정 절과 일치). 판정 입력 20:26:50 재확인: gate1 'ALL OK 파일 166/166 PASS 3936 FAIL 0', gate2 '결과 PASS' 2건, paths_diff diff_total 0, gate4 verdict PASS generated_diff 0, gate5 pass True row_diff_total 0, gate6 pass True hash_diff_by_p2 0, roundtrip ALL PASS 18/0, tobe_catalog.csv sha256 a74c7b3dc59b",
+    "note": "이전 판정 2회(19:53:27, 20:06:46)는 다른 작업의 자비스 모드 파일 검사 오류로 되돌려졌음. 이번에는 GATE_PASS 1개만 새로 씀. REPORT.md 는 대상 밖이라 고치지 않음.",
+    "followups": [
+      {
+        "title": "REPORT.md 미측정 목록의 항목 16 '반영 중' 줄과 판정 절 갱신",
+        "evidence": "REPORT.md 12줄, 92줄은 changed_outside.md, git_same.md 값을 '반영 중'으로 적음. 두 파일은 19:47~19:48 판정 절 작성 끝",
+        "targets": [
+          "Doc/vm_multi_project/p2/REPORT.md"
+        ],
+        "before_after": "12줄, 92줄 '반영 중' → changed_outside.md 판정 절(P2 실패 사유 0)과 git_same.md(push 0, fetch 0) 값 인용, GATE_PASS 20:26:53 작성 1줄 추가",
+        "verify": "REPORT.md 판정 절과 미측정 목록에 '반영 중' 문구 0건",
+        "rollback": "REPORT.md 해당 줄 원복",
+        "impact": "fix"
+      }
+    ]
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 66개 파일 실패 11, 시험 166/166개 파일 통과(PASS 3950, FAIL 0), 정의 정합 통과"
+  },
+  "repair": {
+    "at": "2026-12-02T20:20:39+09:00",
+    "decision": "retry",
+    "cause": "새로 어긋난 5건(JV_OBJS, $, esc, KO, show)은 대상 밖 파일 tools/VibeManager/orch-jarvis.js 의 정의 안 된 이름이고 반영 전 게이트 20:06:13 에 이미 5건 있었음('반영 전부터 어긋난 항목 5건'). 19:58:12 기록 169, 170, 176줄이 반영 뒤 게이트 20:11:37 에서 174, 175, 181줄로 5줄 밀림. 같은 시각 0af975be 작업이 orch-jarvis.js 를 고치는 중이었음(파일 수정 시각 20:18:26). tools/VibeManager/orch-improve.js:456 gateKey 는 PASS, FAIL 수만 지우고 줄 번호를 남겨 같은 오류를 새로 어긋난 항목으로 셈. 안의 대상은 Doc/vm_multi_project/p2/GATE_PASS 1개이고 반영 Claude 대조 1건 통과(20:07:00 '기대 GATE_PASS True 실제 있음 True 일치'). 추가 확인 후보(대상 밖, 고치지 않음): orch-improve.js:456 gateKey 에서 줄 번호 제거",
+    "reason": "다른 작업이 같은 시각에 orch-jarvis.js 를 고쳐 기존 오류 5건의 줄 번호가 바뀐 탓으로 실패함. 0af975be 작업이 끝난 뒤 같은 안을 다시 반영함",
+    "log": ".vibe\\logs\\2026-12-02T20-19-39_claude_orch.log",
+    "costUsd": 0.491538,
+    "sec": 59
+  },
+  "retryN": 2,
+  "selfTag": "20261202_self2024",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796210964802,
+  "synced": [],
+  "snap": "prop_20261202171801_SELF"
+}

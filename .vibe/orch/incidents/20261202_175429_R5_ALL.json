@@ -1,0 +1,33 @@
+{
+  "id": "20261202_175429_R5_ALL",
+  "at": "2026-12-02T17:54:29+09:00",
+  "ms": 1796201669385,
+  "rule": "R5",
+  "ruleName": "진행 없음",
+  "title": "창 다시 로드로 끊긴 실행 1건(알림)",
+  "screen": "",
+  "sig": "R5|reloadcut|24872",
+  "count": 1,
+  "repeat": null,
+  "detail": "Claude 개선안 반영 2. 해석기의 전역 선택 제거, 창별 선택은 VIBE_PROJECT 로 · 시작 17:52",
+  "evidence": {
+    "owner": 24872,
+    "runs": [
+      {
+        "what": "claude",
+        "screen": "",
+        "label": "개선안 반영 2. 해석기의 전역 선택 제거, 창별 선택은 VIBE_PROJECT 로",
+        "log": ""
+      }
+    ]
+  },
+  "status": "resolved",
+  "notice": true,
+  "actions": [
+    {
+      "at": "2026-12-02T17:54:29+09:00",
+      "by": "VMO",
+      "what": "알림(사건 아님). Claude 조치 없음"
+    }
+  ]
+}

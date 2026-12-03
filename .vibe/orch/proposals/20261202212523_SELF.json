@@ -1,0 +1,27 @@
+{
+  "id": "20261202212523_SELF",
+  "at": "2026-12-02T21:25:23+09:00",
+  "ms": 1796214323126,
+  "source": "self",
+  "status": "pending",
+  "sig": "항목 n 시험에 vibe merge.js selftest n건 표본 옮기기",
+  "title": "항목 5 시험에 vibe-merge.js --selftest 22건 표본 옮기기",
+  "evidence": "vibe-merge.js selftest 22건이 항목 5 before_after 표본 8종을 이미 포함. test/t_vibe_merge.js 없음(21:24)",
+  "targets": [
+    "tools/VibeManager/test/t_vibe_merge.js"
+  ],
+  "before_after": "없음 → require('../vibe-merge') 로 같은 표본을 PASS/FAIL 줄 형식으로 실행해 run_all.js 가 집계",
+  "verify": "node test/t_vibe_merge.js ALL PASS",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202204453_SELF",
+  "kind": "detector",
+  "waitNote": ""
+}

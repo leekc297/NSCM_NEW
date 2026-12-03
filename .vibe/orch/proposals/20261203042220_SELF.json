@@ -1,0 +1,29 @@
+{
+  "id": "20261203042220_SELF",
+  "at": "2026-12-03T04:22:20+09:00",
+  "ms": 1796239340445,
+  "source": "self",
+  "status": "pending",
+  "sig": "추가된 행에서 getmaxrowindex n 을 참으로 접기 insert 뒤 또는 action i 분기 안",
+  "title": "추가된 행에서 GetMaxRowIndex() > 0 을 참으로 접기(Insert() 뒤 또는 Action 'I' 분기 안)",
+  "evidence": "SpreadInfo.cs:6670~6673 GetMaxRowIndex() = sv.RowCount - 1. DMF0045 InsertRow:988 siMain.Insert() → :1013 'if (siMain.GetMaxRowIndex() > 0)' → 1015~1017 잠금. SSP0046 InsertRow 같은 구조(1030 가드 → 1032~1034). DMF0003_1_MktFcst.cs EditButton:1241 'GetText(iRow, …StringAction) == CAppSetting.StringI && IsEditMode == true' 분기 안 :1246 가드 → :1248, DMF0003_MktFcst.cs :1142 같은 구조. facts_lockrules.py:830~835 T264 ① '검사는 조회 행이 있을 때만 잰다'(RowCount > 0 = TRUE). 조회 행 1개 이상 + 추가 행 1개 = RowCount >= 2 = GetMaxRowIndex() > 0 참",
+  "targets": [
+    "tools/Harness/verify/facts_lockrules.py",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: RAW(siMain.GetMaxRowIndex() > 0) 8원자. 후: atom() 에 '<ctl>.GetMaxRowIndex() (> 0|>= 1)' 처리 추가. 조건 ① 같은 메서드에서 가드 줄 앞에 같은 컨트롤 '<ctl>.Insert(' 호출(주석 제외)이 있거나 ② 감싸는 가드에 'GetText(<행>, <ctl>.GetColumnIndex(CAppSetting.StringAction)) == CAppSetting.StringI' 가 있을 때만 TRUE. 그 밖(> 1 등, 조건 불일치)은 RAW 유지. 주석에 DMF0045 InsertRow:988·1013, DMF0003_1 EditButton:1241·1246, SpreadInfo.cs:6670 근거. selftest 에 Insert 뒤 TRUE, StringI 분기 TRUE, 둘 다 없음 RAW, '> 1' RAW 4건 추가",
+  "verify": "1) --selftest ALL PASS 2) --regen-compare 실패 0, 행 수 차이 0, 바뀐 칸 = DMF0003 EditButton 1248(1_MktFcst)·1142(MktFcst), DMF0045 InsertRow 1015~1017, SSP0046 InsertRow 1032~1034 의 cond RAW 제거와 SOLD_TO_CUSTOMER, DIVISION~LAST_UPDATED_BY 신규 행 잠금 기대 Y. 다른 화면 칸이 바뀌면 원문에서 Insert() 앞섬 또는 'I' 분기를 확인하고 맞을 때만 둠 3) engine_selfcheck.py PASS 4) lockfacts_scan.py 이 묶음 8 → 0",
+  "rollback": "atom() 의 GetMaxRowIndex 분기와 selftest 4건 삭제 후 DMF0003, DMF0045, SSP0046 재생성",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "S16",
+  "selfKey": "L2|siMain.GetMaxRowIndex() > N",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261203042219_SELF_2"
+}

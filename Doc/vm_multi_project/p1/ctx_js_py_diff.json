@@ -1,0 +1,330 @@
+{
+  "title": "Python 해석기 자기 시험과 JS 결과 대조 (개선안 20261202133648_SELF)",
+  "measuredAt": "2026-12-02T05:38:03.111Z",
+  "input": {
+    "repo": "C:\\Projects\\NSCM",
+    "workspaceFolders": [
+      "C:\\Projects\\NSCM"
+    ],
+    "extensionPath": "C:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1",
+    "cfg": "작업 폴더 .vscode/settings.json → 사용자 settings.json → VM package.json 기본값",
+    "env_VIBE_PROJECT": ""
+  },
+  "commands": [
+    "python tools/Harness/vibe_ctx.py --selftest",
+    "python tools/Harness/vibe_ctx.py --json --ws C:\\Projects\\NSCM",
+    "node: require('tools/VibeManager/vibe-ctx.js').resolve({ cfg, workspaceFolders:[repo], extensionPath })"
+  ],
+  "selftest": "python tools/Harness/vibe_ctx.py --selftest = ALL PASS (23)",
+  "compared": 33,
+  "pathKeys": 19,
+  "projectKeys": 14,
+  "diffCount": 0,
+  "diffs": [],
+  "rows": [
+    {
+      "key": "root",
+      "js": "C:\\Projects\\NSCM",
+      "py": "C:\\Projects\\NSCM",
+      "same": true
+    },
+    {
+      "key": "toolsDir",
+      "js": "C:\\Projects\\NSCM\\tools\\AsisFacts",
+      "py": "C:\\Projects\\NSCM\\tools\\AsisFacts",
+      "same": true
+    },
+    {
+      "key": "harnessDir",
+      "js": "C:\\Projects\\NSCM\\tools\\Harness",
+      "py": "C:\\Projects\\NSCM\\tools\\Harness",
+      "same": true
+    },
+    {
+      "key": "outDir",
+      "js": "C:\\Projects\\NSCM\\Doc\\asisfacts",
+      "py": "C:\\Projects\\NSCM\\Doc\\asisfacts",
+      "same": true
+    },
+    {
+      "key": "tobeDir",
+      "js": "C:\\Projects\\NSCM\\nscm-fe",
+      "py": "C:\\Projects\\NSCM\\nscm-fe",
+      "same": true
+    },
+    {
+      "key": "tobeOutDir",
+      "js": "C:\\Projects\\NSCM\\Doc\\tobefacts",
+      "py": "C:\\Projects\\NSCM\\Doc\\tobefacts",
+      "same": true
+    },
+    {
+      "key": "rulesDir",
+      "js": "C:\\Projects\\NSCM\\rules",
+      "py": "C:\\Projects\\NSCM\\rules",
+      "same": true
+    },
+    {
+      "key": "gapDir",
+      "js": "C:\\Projects\\NSCM\\Doc\\gap",
+      "py": "C:\\Projects\\NSCM\\Doc\\gap",
+      "same": true
+    },
+    {
+      "key": "genDir",
+      "js": "C:\\Projects\\NSCM\\Doc\\gen",
+      "py": "C:\\Projects\\NSCM\\Doc\\gen",
+      "same": true
+    },
+    {
+      "key": "vibeDir",
+      "js": "C:\\Projects\\NSCM\\.vibe",
+      "py": "C:\\Projects\\NSCM\\.vibe",
+      "same": true
+    },
+    {
+      "key": "promptsDir",
+      "js": "C:\\Projects\\NSCM\\tools\\Harness\\prompts",
+      "py": "C:\\Projects\\NSCM\\tools\\Harness\\prompts",
+      "same": true
+    },
+    {
+      "key": "dbconnDir",
+      "js": "C:\\Projects\\NSCM\\tools\\DbConn",
+      "py": "C:\\Projects\\NSCM\\tools\\DbConn",
+      "same": true
+    },
+    {
+      "key": "reconDir",
+      "js": "C:\\Projects\\NSCM\\tools\\Recon",
+      "py": "C:\\Projects\\NSCM\\tools\\Recon",
+      "same": true
+    },
+    {
+      "key": "e2eDir",
+      "js": "C:\\Projects\\NSCM\\tools\\E2E",
+      "py": "C:\\Projects\\NSCM\\tools\\E2E",
+      "same": true
+    },
+    {
+      "key": "dbOutDir",
+      "js": "C:\\Projects\\NSCM\\Doc\\db",
+      "py": "C:\\Projects\\NSCM\\Doc\\db",
+      "same": true
+    },
+    {
+      "key": "reconOutDir",
+      "js": "C:\\Projects\\NSCM\\Doc\\recon",
+      "py": "C:\\Projects\\NSCM\\Doc\\recon",
+      "same": true
+    },
+    {
+      "key": "e2eOutDir",
+      "js": "C:\\Projects\\NSCM\\Doc\\e2e",
+      "py": "C:\\Projects\\NSCM\\Doc\\e2e",
+      "same": true
+    },
+    {
+      "key": "goldenDir",
+      "js": "C:\\Projects\\NSCM\\Doc\\golden",
+      "py": "C:\\Projects\\NSCM\\Doc\\golden",
+      "same": true
+    },
+    {
+      "key": "checklistDir",
+      "js": "C:\\Projects\\NSCM\\Doc\\UI_CHECKLIST",
+      "py": "C:\\Projects\\NSCM\\Doc\\UI_CHECKLIST",
+      "same": true
+    },
+    {
+      "key": "project.id",
+      "js": "NSCM",
+      "py": "NSCM",
+      "same": true
+    },
+    {
+      "key": "project.name",
+      "js": "LGES NSCM",
+      "py": "LGES NSCM",
+      "same": true
+    },
+    {
+      "key": "project.kind",
+      "js": "conversion",
+      "py": "conversion",
+      "same": true
+    },
+    {
+      "key": "project.layout",
+      "js": "legacy-in-repo",
+      "py": "legacy-in-repo",
+      "same": true
+    },
+    {
+      "key": "project.packs",
+      "js": {
+        "asisLang": "csharp-winforms",
+        "asisDb": "mssql",
+        "tobeFe": "react18-nscm",
+        "tobeGrid": "wijmo-flexgrid",
+        "tobeBe": "springboot35-mybatis",
+        "tobeDb": "oracle19c",
+        "devMode": "db-first"
+      },
+      "py": {
+        "asisLang": "csharp-winforms",
+        "asisDb": "mssql",
+        "tobeFe": "react18-nscm",
+        "tobeGrid": "wijmo-flexgrid",
+        "tobeBe": "springboot35-mybatis",
+        "tobeDb": "oracle19c",
+        "devMode": "db-first"
+      },
+      "same": true
+    },
+    {
+      "key": "project.paths",
+      "js": {
+        "asisSrc": "GSCM",
+        "fe": "nscm-fe",
+        "be": "nscm-be",
+        "doc": "Doc",
+        "tools": "tools"
+      },
+      "py": {
+        "asisSrc": "GSCM",
+        "fe": "nscm-fe",
+        "be": "nscm-be",
+        "doc": "Doc",
+        "tools": "tools"
+      },
+      "same": true
+    },
+    {
+      "key": "project.screenId",
+      "js": "^(?:(?:DEMO|DMF|DM|FDM|FM|FPC|FP|GSD|MM|NLE|NMM|NPP|NSD|SCM|SCP|SSP)\\d+|GSCM_[A-Z]+)$",
+      "py": "^(?:(?:DEMO|DMF|DM|FDM|FM|FPC|FP|GSD|MM|NLE|NMM|NPP|NSD|SCM|SCP|SSP)\\d+|GSCM_[A-Z]+)$",
+      "same": true
+    },
+    {
+      "key": "project.screenIdRe",
+      "js": "^(?:(?:DEMO|DMF|DM|FDM|FM|FPC|FP|GSD|MM|NLE|NMM|NPP|NSD|SCM|SCP|SSP)\\d+|GSCM_[A-Z]+)$",
+      "py": "^(?:(?:DEMO|DMF|DM|FDM|FM|FPC|FP|GSD|MM|NLE|NMM|NPP|NSD|SCM|SCP|SSP)\\d+|GSCM_[A-Z]+)$",
+      "same": true
+    },
+    {
+      "key": "project.git",
+      "js": {
+        "backup": {
+          "repo": ".",
+          "remote": "origin",
+          "url": "https://github.com/leekc297/NSCM_NEW.git",
+          "branch": "main",
+          "credUser": "leekc297",
+          "source": "tools/VibeManager/quick.json ⬆️ Source Backup"
+        },
+        "download": {
+          "repo": "nscm-fe",
+          "remote": "common",
+          "url": "https://github.com/eunjoo-hwang/nscm-fe.git",
+          "branch": "main",
+          "credUser": "gyucheollee297",
+          "pushUrl": "no_push",
+          "readOnly": true,
+          "areas": {
+            "fe": "nscm-fe",
+            "be": "nscm-be/src"
+          },
+          "source": "tools/VibeManager/quick.json ⬇️🔀 Source Download & Merge, Source Download & Merge(BE) · tools/CommonSync/common_sync.py"
+        },
+        "uploadUi": {
+          "repo": "nscm-fe",
+          "remote": "common",
+          "url": "https://github.com/eunjoo-hwang/nscm-fe.git",
+          "baseBranch": "main",
+          "branchPattern": "feat/<id>-<yyyymmdd>",
+          "credUser": "gyucheollee297",
+          "source": "tools/VibeManager/quick.json 📤 Source Upload(UI) · workbench.js git-upload-ui"
+        }
+      },
+      "py": {
+        "backup": {
+          "repo": ".",
+          "remote": "origin",
+          "url": "https://github.com/leekc297/NSCM_NEW.git",
+          "branch": "main",
+          "credUser": "leekc297",
+          "source": "tools/VibeManager/quick.json ⬆️ Source Backup"
+        },
+        "download": {
+          "repo": "nscm-fe",
+          "remote": "common",
+          "url": "https://github.com/eunjoo-hwang/nscm-fe.git",
+          "branch": "main",
+          "credUser": "gyucheollee297",
+          "pushUrl": "no_push",
+          "readOnly": true,
+          "areas": {
+            "fe": "nscm-fe",
+            "be": "nscm-be/src"
+          },
+          "source": "tools/VibeManager/quick.json ⬇️🔀 Source Download & Merge, Source Download & Merge(BE) · tools/CommonSync/common_sync.py"
+        },
+        "uploadUi": {
+          "repo": "nscm-fe",
+          "remote": "common",
+          "url": "https://github.com/eunjoo-hwang/nscm-fe.git",
+          "baseBranch": "main",
+          "branchPattern": "feat/<id>-<yyyymmdd>",
+          "credUser": "gyucheollee297",
+          "source": "tools/VibeManager/quick.json 📤 Source Upload(UI) · workbench.js git-upload-ui"
+        }
+      },
+      "same": true
+    },
+    {
+      "key": "project.inherit",
+      "js": {
+        "rules": "all",
+        "hooks": "all"
+      },
+      "py": {
+        "rules": "all",
+        "hooks": "all"
+      },
+      "same": true
+    },
+    {
+      "key": "project.skills",
+      "js": {
+        "required": [],
+        "recommended": []
+      },
+      "py": {
+        "required": [],
+        "recommended": []
+      },
+      "same": true
+    },
+    {
+      "key": "project.source",
+      "js": "walkup",
+      "py": "walkup",
+      "same": true
+    },
+    {
+      "key": "project.file",
+      "js": "C:\\Projects\\NSCM\\vibe\\project.json",
+      "py": "C:\\Projects\\NSCM\\vibe\\project.json",
+      "same": true
+    },
+    {
+      "key": "project.warnings",
+      "js": [],
+      "py": [],
+      "same": true
+    }
+  ],
+  "jsResolveMs": 2,
+  "pyProcessMs": 61
+}

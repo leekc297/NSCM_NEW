@@ -1,0 +1,52 @@
+tools/Harness/verify/f10_check.py | 줄 13: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..')) → 3줄, harness 경로 0곳
+tools/Harness/verify/facts_append_tables.py | 줄 21: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..')) → 3줄, harness 경로 0곳
+tools/Harness/verify/facts_auth.py | 줄 24: HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat → 4줄, harness 경로 0곳
+tools/Harness/verify/facts_auth_combo.py | 줄 16: HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat → 4줄, harness 경로 0곳
+tools/Harness/verify/facts_auth_db.py | 줄 19: HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat → 4줄, harness 경로 0곳
+tools/Harness/verify/facts_cellclear.py | 줄 15: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),  → 3줄, harness 경로 0곳
+tools/Harness/verify/facts_cellrules.py | 줄 20: ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..') → 3줄, harness 경로 0곳
+tools/Harness/verify/facts_combosrc.py | 줄 26: ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..') → 3줄, harness 경로 0곳
+tools/Harness/verify/facts_combovalues.py | 줄 14: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..')) → 3줄, harness 경로 0곳
+tools/Harness/verify/facts_defcols.py | 줄 18: HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat → 4줄, harness 경로 0곳
+tools/Harness/verify/facts_dyncols.py | 줄 16: ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..') → 3줄, harness 경로 0곳
+tools/Harness/verify/facts_gridcols.py | 줄 27: ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..') → 3줄, harness 경로 0곳
+tools/Harness/verify/facts_lockrules.py | 줄 30: ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..') → 3줄, harness 경로 0곳
+tools/Harness/verify/facts_popup.py | 줄 25: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..')) → 3줄, harness 경로 0곳
+tools/Harness/verify/facts_popup_golden.py | 줄 18: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..')) → 3줄, harness 경로 0곳
+tools/Harness/verify/facts_popup_meta.py | 줄 17: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..')) → 3줄, harness 경로 0곳
+tools/Harness/verify/facts_prereq.py | 줄 29: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),  → 3줄, harness 경로 0곳
+tools/Harness/verify/facts_scan.py | 줄 35: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..')) → 3줄, harness 경로 0곳
+tools/Harness/verify/facts_sortrules.py | 줄 21: ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..') → 3줄, harness 경로 0곳
+tools/Harness/verify/fe_gate.py | 줄 20: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..')) → 3줄, harness 경로 0곳
+tools/Harness/verify/feature_inventory.py | 줄 30: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..')) → 3줄, harness 경로 0곳
+tools/Harness/verify/form_scen_gen.py | 줄 63: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..')) → 3줄, harness 경로 0곳
+tools/Harness/verify/formscen_scan.py | 줄 23: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..')) → 3줄, harness 경로 0곳
+tools/Harness/verify/g2_asis.py | 바꾸지 않음(형제 import 또는 다른 모듈 ROOT)
+tools/Harness/verify/gap267_setprice_run.py | 줄 19: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),  → 3줄, harness 경로 0곳
+tools/Harness/verify/gen_candidate_scan.py | 줄 22: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..')) → 3줄, harness 경로 0곳
+tools/Harness/verify/gen_cleanup_spec.py | 줄 11: HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat → 4줄, harness 경로 0곳
+tools/Harness/verify/gen_expect.py | 바꾸지 않음(형제 import 또는 다른 모듈 ROOT)
+tools/Harness/verify/gen_expect_recall.py | 바꾸지 않음(형제 import 또는 다른 모듈 ROOT)
+tools/Harness/verify/gen_param_map.py | 줄 21: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..')) → 5줄, harness 경로 4곳
+tools/Harness/verify/gen_param_map_manual.py | 줄 12: HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat → 4줄, harness 경로 0곳
+tools/Harness/verify/grid_absent_guard.py | 줄 164: 함수 안 root → 3줄
+tools/Harness/verify/guess_scan.py | 줄 30: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..')) → 3줄, harness 경로 0곳
+tools/Harness/verify/i18n_lang_check.py | 줄 14: HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat → 4줄, harness 경로 0곳
+tools/Harness/verify/i18n_static.py | 줄 13: HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat → 5줄, harness 경로 0곳
+tools/Harness/verify/impl_engine.py | 줄 27: ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..') → 5줄, harness 경로 1곳
+tools/Harness/verify/improve_discover.py | 줄 27: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..')) → 3줄, harness 경로 0곳
+tools/Harness/verify/judge.py | 줄 24: ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..') → 5줄, harness 경로 5곳
+tools/Harness/verify/judge_e4f1_selftest.py | 바꾸지 않음(형제 import 또는 다른 모듈 ROOT)
+tools/Harness/verify/judge_lockfile_selftest.py | 바꾸지 않음(형제 import 또는 다른 모듈 ROOT)
+tools/Harness/verify/judge_popup_selftest.py | 바꾸지 않음(형제 import 또는 다른 모듈 ROOT)
+tools/Harness/verify/keyset_guard.py | 줄 17: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),  → 3줄, harness 경로 0곳
+tools/Harness/verify/ledger.py | 줄 26: ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..') → 5줄, harness 경로 1곳
+tools/Harness/verify/ledger_diff.py | 줄 15: HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat → 4줄, harness 경로 0곳
+tools/Harness/verify/ledger_guard.py | 줄 17: ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..') → 3줄, harness 경로 0곳
+tools/Harness/verify/llm_call.py | 줄 38: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..')) → 5줄, harness 경로 1곳
+tools/Harness/verify/llm_desc.py | 줄 24: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..')) → 3줄, harness 경로 0곳
+tools/Harness/verify/llm_facts.py | 줄 27: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..')) → 3줄, harness 경로 0곳
+tools/Harness/verify/llm_review.py | 줄 37: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..')) → 5줄, harness 경로 1곳
+tools/Harness/verify/lockfacts_scan.py | 줄 32: ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..')) → 3줄, harness 경로 0곳
+tools/Harness/verify/lookup_check.py | 줄 16: HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat → 4줄, harness 경로 0곳
+파일 51 변환 45 WRITE

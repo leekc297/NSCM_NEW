@@ -19,7 +19,12 @@ Division 계열      40 · 81 · 82 (SCM_MST_DIVISION.ATTRIBUTE3 기준. EE 제�
   사용  명부는 계정 풀이다 — 기본 테스트는 화면당 ADMIN/PLANNER 1계정, 권한×Division 전수는 사용자가 화면을 지정할 때만(users.json screens[ID].mode=division)
 """
 import sys, os, csv, json, datetime, shutil, importlib.util, collections
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+HERE = os.path.dirname(os.path.abspath(__file__))
+# 2026-12-03 VMO 20261202234726_SELF: 프로젝트 루트 = tools/Harness/vibe_ctx.py project_root(NSCM = 종전 HERE/../.. 과 같은 값) · 모듈 읽기 실패면 종전 계산
+try:
+    sys.path.insert(0, os.path.join(HERE, '..', 'Harness')); import vibe_ctx; ROOT = vibe_ctx.project_root()
+except Exception:
+    ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 ROLES = {'SCP': ['SCP Planner', 'SCP Tester', 'SCM Viewer', 'ADMIN', 'SCM PI Admin'], 'SSP': ['SSP ADMIN', 'SSP Planner', 'SSP Viewer']}
 FAMILIES = ['40', '81', '82']
 TODAY = datetime.date.today().strftime('%Y%m%d')

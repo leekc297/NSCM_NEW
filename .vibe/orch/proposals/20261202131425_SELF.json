@@ -1,0 +1,29 @@
+{
+  "id": "20261202131425_SELF",
+  "at": "2026-12-02T13:14:25+09:00",
+  "ms": 1796184865824,
+  "source": "self",
+  "status": "pending",
+  "sig": "dmfn editbutton 출하 동결 칸 범위 frozencnt 예외 행 추가",
+  "title": "DMF0045 EditButton 출하 동결 칸 범위(FrozenCnt) 예외 행 추가",
+  "evidence": "입력 key L3|DMF0045 EditButton 근사 칸 범위(EditButton:539, 545, 556). DMF0045_ShipmentRequest.cs:512~516 FrozenCnt = 행 ShipFrozen 값, ToSite '-' 행은 앞 행 값 유지. :519~533 D_ 칸 수를 칸 위치로 바꾸는 계산은 ToSite != '-' 행에서만 함. :539, :545, :556 끝 칸 = iStartCol + FrozenCnt. 기존 예외 26행(DMF0045 InsertRow:1042 '칸 순서로 평가할 재료 없음')과 같은 종류. T825 예정",
+  "targets": [
+    "tools/Harness/rules/lockfacts_scan_ignore.csv",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "변경 전: L3 DMF0045 EditButton 3건 미해석. 변경 후: lockfacts_scan_ignore.csv 끝에 행 추가 → DMF0045,EditButton:\\d+,^LOOP~ .*iStartCol \\+ FrozenCnt\\b,\"끝 칸 = iStartCol + FrozenCnt. FrozenCnt = 행 ShipFrozen 값을 D_ 칸 수로 바꾼 위치, ToSite '-' 행은 앞 행 값 이어 씀(DMF0045_ShipmentRequest.cs:510~556) · 행 순서와 제목 SP 칸 순서가 필요해 평가 재료 없음\",<date 실행값>,VMO 원문 확인. _checker_defects.md 에 T825 행, _ENGINE_MASTER.md 에 '- HH:MM 추가:' 1줄",
+  "verify": "1) python tools/Harness/verify/lockfacts_scan.py 결과 L3 DMF0045 EditButton 묶음 0건, ignored 새 사유 3건, L5 0건(열 수 6, 일치 3건) 2) 같은 스캔에서 DMF0045 InsertRow:1042 예외 건수 변동 없음 3) python tools/Harness/verify/engine_selfcheck.py PASS",
+  "rollback": "lockfacts_scan_ignore.csv 에서 추가한 1행을 지우고 두 문서의 추가 행을 지움",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "S16",
+  "selfKey": "L3|DMF0045 EditButton 근사 칸 범위",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261201155213_SELF"
+}

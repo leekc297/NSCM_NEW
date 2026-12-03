@@ -9,7 +9,7 @@
 //   설정 harness.json orch: sessionWorkEnabled(기본 켬) · sessionWorkDays(7) · sessionWorkDiagGapHours(6) · workAreaDiagGapHours(6) · lockfactsScanEnabled(LOCKFACTS 영역 끄기)
 //   호출: orch-checkerscan.js check()·maybeDiagnose() (S16 점검 · 작업 종료 뒤 orch-afterwork.js)
 'use strict';
-const fs = require('fs'); const path = require('path'); const { spawn } = require('child_process');
+const fs = require('fs'); const path = require('path'); const { spawn } = require('./proc-registry').cp('orch-sessionwork');
 let errlog = { note() { } }; try { errlog = require('./orch-errlog'); } catch { /* 없음 */ }
 let getPaths = null;
 const P = () => getPaths();
@@ -29,7 +29,7 @@ const DEF = { sessionWorkEnabled: true, sessionWorkDays: 7, sessionWorkDiagGapHo
 
 function init(o) { getPaths = o.paths; }
 function ready() { return !!getPaths; }
-function cfg(extra) { const h = readJson(path.join(P().root, 'tools', 'Harness', 'harness.json'), {}); return Object.assign({}, DEF, (h && h.orch) || {}, extra || {}); }
+function cfg(extra) { const h = readJson(require('./vibe-ctx').harnessFileOf(P()), {}); return Object.assign({}, DEF, (h && h.orch) || {}, extra || {}); }
 
 /** 따옴표를 아는 작은 CSV 읽기 → [{열: 값}] */
 function parseCsv(text) {
@@ -101,9 +101,11 @@ const TAIL = [
   `- ${require('./orch-proptarget').FIELDS_RULE}`,
   '- 결과는 마지막에 JSON 블록 하나: {"summary": "…", "remaining": ["입력 항목 key"], "proposals": [{"key": "…", "title": "…", "evidence": "…", "targets": ["…"], "newFiles": [], "deletes": [], "before_after": "…", "verify": "…", "rollback": "…", "impact": "fix"}]}',
 ];
+// 개선안 20261201162150_SELF: verify 작성 규칙을 결과 형식 줄 앞에 둠. TAIL 은 모듈을 읽을 때 만들어지므로 orch-improve 는 부를 때 불러 순환 참조를 피함
+function tail() { return [...TAIL.slice(0, -1), `- ${require('./orch-improve').VERIFY_RULE}`, TAIL[TAIL.length - 1]]; }
 function areaPrompt(a, inRel) {
   let hint = ''; try { hint = fs.readFileSync(path.join(P().root, a.hint), 'utf8'); } catch { hint = `(진단 지시 파일 ${a.hint || '없음'} 을 읽지 못함 · 영역 이름과 탐지기 출력만으로 판단)`; }
-  return [...HEAD, `이번 일은 VMO 작업 영역 ${a.area}(${a.name}) 진단이다. 입력 파일 ${inRel} 을 읽는다(items = 탐지기 ${a.scan_cmd} 의 새 묶음).`, '아래는 이 영역 진단 지시다.', hint, '공통 규칙', ...TAIL].join('\n');
+  return [...HEAD, `이번 일은 VMO 작업 영역 ${a.area}(${a.name}) 진단이다. 입력 파일 ${inRel} 을 읽는다(items = 탐지기 ${a.scan_cmd} 의 새 묶음).`, '아래는 이 영역 진단 지시다.', hint, '공통 규칙', ...tail()].join('\n');
 }
 function workPrompt(inRel) {
   return [...HEAD,
@@ -115,7 +117,7 @@ function workPrompt(inRel) {
     '  (다) 세션이 남긴 미완료(기록의 남은 것·미확인·다음 단계)가 있고 VMO 가 할 수 있으면 그 일을 이어 하는 개선안.',
     'kind G = VMO 가 맡은 영역인데 사람이 계속 고친 곳. 맡은 점검 결과(.vibe/orch/selfcheck/work_<영역>.json, S16 원장 판정 결함은 checker_scan.json, VM 자가진단은 .vibe/orch/selfcheck 결과)가 세션이 고친 결함을 잡았는지 세션 기록(T번호 행·고친 파일)과 대조한다. 못 잡은 유형이면 탐지기·진단 지시를 보완하는 개선안. 잡고 있었으면 summary 에만 적는다.',
     "verify 에 넣을 것: 새로 만들거나 고친 탐지기 '--selftest ALL PASS' · 탐지기 실행 결과 JSON 생성 · 'python tools/Harness/verify/session_work_scan.py' 에서 그 영역이 W 에서 빠짐(covered 또는 human) · 'python tools/Harness/verify/engine_selfcheck.py PASS'.",
-    '공통 규칙', ...TAIL].join('\n');
+    '공통 규칙', ...tail()].join('\n');
 }
 
 async function diagRun(o, meta, metaF, fresh, inF, input, prompt, label, lockKey) {

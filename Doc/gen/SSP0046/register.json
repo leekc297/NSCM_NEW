@@ -1,0 +1,346 @@
+{
+  "menuId": "SSP0046",
+  "screenName": "ShipmentRequest",
+  "feature": "demand",
+  "pageDir": "shipment-request-ssp0046",
+  "routePath": "demand/shipment-request-ssp0046",
+  "sheets": [
+    {
+      "sheetName": "0",
+      "rule": "코드 하드코딩 전용(메타 없음)",
+      "columns": 9,
+      "popup": false
+    },
+    {
+      "sheetName": "BOD Item Master",
+      "rule": "코드 하드코딩 전용(메타 없음)",
+      "columns": 24,
+      "popup": false
+    },
+    {
+      "sheetName": "Cell Biz",
+      "rule": "META+코드연결",
+      "columns": 16,
+      "popup": false
+    },
+    {
+      "sheetName": "ItemPopup",
+      "rule": "META+코드연결",
+      "columns": 16,
+      "popup": true
+    },
+    {
+      "sheetName": "Pack Biz",
+      "rule": "META+코드연결",
+      "columns": 16,
+      "popup": false
+    },
+    {
+      "sheetName": "ProjectPopup",
+      "rule": "META+코드연결",
+      "columns": 13,
+      "popup": true
+    },
+    {
+      "sheetName": "spreadTitle",
+      "rule": "동적 헤더(기간 컬럼) — SSP0046_GET_SPREAD_TITLE",
+      "columns": 0,
+      "popup": false
+    }
+  ],
+  "procs": [
+    {
+      "asis_endpoint": "biz:CommonData.CommonDataList",
+      "asis_sp": "",
+      "status": "BIZ_MATCH",
+      "entries": [],
+      "methods": [
+        "InitControls",
+        "FindData",
+        "InsertRow",
+        "spdMain_ComboSelChange",
+        "spdMain_Changed"
+      ],
+      "tobe_pkg_candidate": "PKG_SSP0046.P_",
+      "sheet": "0",
+      "btn": "ACTION"
+    },
+    {
+      "asis_endpoint": "SSP.SSP0046_GET_SHIPMENT_REQUEST",
+      "asis_sp": "SSP0046_GET_SHIPMENT_REQUEST",
+      "status": "MATCH",
+      "entries": [
+        "button:FindButton",
+        "button:SaveButton"
+      ],
+      "methods": [
+        "FindData"
+      ],
+      "tobe_pkg_candidate": "PKG_SSP0046.P_SSP0046_GET_SHIPMENT_REQUEST",
+      "sheet": "0",
+      "btn": "SEARCH"
+    },
+    {
+      "asis_endpoint": "SSP.SSP0046_SAVE_SHIPMENT_REQUEST",
+      "asis_sp": "SSP0046_SAVE_SHIPMENT_REQUEST",
+      "status": "MATCH",
+      "entries": [
+        "button:SaveButton"
+      ],
+      "methods": [
+        "SaveData"
+      ],
+      "tobe_pkg_candidate": "PKG_SSP0046.P_SSP0046_SAVE_SHIPMENT_REQUEST",
+      "sheet": "0",
+      "btn": "SAVE"
+    },
+    {
+      "asis_endpoint": "SSP.SSP0046_GET_SPREAD_TITLE",
+      "asis_sp": "SSP0046_GET_SPREAD_TITLE",
+      "status": "MATCH",
+      "entries": [
+        "event:this.btnMeasure.Click",
+        "event:this.cboDivision.SelectedIndexChanged",
+        "event:this.btnColumn.Click",
+        "event:this.Load",
+        "button:FindButton",
+        "button:SaveButton"
+      ],
+      "methods": [
+        "GetSpdTitle"
+      ],
+      "tobe_pkg_candidate": "PKG_SSP0046.P_SSP0046_GET_SPREAD_TITLE",
+      "sheet": "spreadTitle",
+      "btn": "SEARCH",
+      "allowed_gap": "그리드 헤더 메타 → /admin/menu/{MENU}/column(SCM_MST_SHEET_COLUMNS) + spreadTitle 시트(동적 헤더 SP)"
+    },
+    {
+      "asis_endpoint": "SSP.SSP0046_GET_BUCKET_TYPE_CODE",
+      "asis_sp": "SSP0046_GET_BUCKET_TYPE_CODE",
+      "status": "MATCH",
+      "entries": [
+        "event:this.Load"
+      ],
+      "methods": [
+        "GetBucketType"
+      ],
+      "tobe_pkg_candidate": "PKG_SSP0046.P_SSP0046_GET_BUCKET_TYPE_CODE",
+      "sheet": "0",
+      "btn": "SEARCH",
+      "allowed_gap": "공통코드 콤보 → 등록 콤보ID(useTabComboQueries)"
+    },
+    {
+      "asis_endpoint": "SSP.SSP0046_GET_BIZ_TYPE_BY_DIVISION",
+      "asis_sp": "SSP0046_GET_BIZ_TYPE_BY_DIVISION",
+      "status": "MATCH",
+      "entries": [
+        "unreached:(진입점 미연결)"
+      ],
+      "methods": [
+        "GetBizTypebyDivision"
+      ],
+      "tobe_pkg_candidate": "PKG_SSP0046.P_SSP0046_GET_BIZ_TYPE_BY_DIVISION",
+      "sheet": "Cell Biz",
+      "btn": "BIZ_TYPE_BY_DIVISION",
+      "allowed_gap": "공통코드 콤보 → 등록 콤보ID(useTabComboQueries)"
+    },
+    {
+      "asis_endpoint": "SSP.SSP0002_GET_USER_INFO_LIST",
+      "asis_sp": "SSP0002_GET_USER_INFO_LIST",
+      "status": "MATCH",
+      "entries": [
+        "event:this.cboBucketType.SelectedIndexChanged",
+        "button:EditButton"
+      ],
+      "methods": [
+        "GetSSPUserCheck"
+      ],
+      "tobe_pkg_candidate": "PKG_SSP0046.P_SSP0002_GET_USER_INFO_LIST",
+      "sheet": "0",
+      "btn": "USER_INFO_LIST"
+    },
+    {
+      "asis_endpoint": "SSP.SSP0046_GET_BODITEM_FOR_PRJROUTE_POPUP",
+      "asis_sp": "SSP0046_GET_BODITEM_FOR_PRJROUTE_POPUP",
+      "status": "MATCH",
+      "entries": [
+        "event:this.Load",
+        "button:FindButton"
+      ],
+      "methods": [
+        "FindData"
+      ],
+      "tobe_pkg_candidate": "PKG_SSP0046.P_SSP0046_GET_BODITEM_FOR_PRJROUTE_POPUP",
+      "sheet": "ItemPopup",
+      "btn": "SEARCH"
+    },
+    {
+      "asis_endpoint": "SSP.SSP0046_GET_ITEM_BY_DIVISION_POPUPEx",
+      "asis_sp": "SSP0046_GET_ITEM_BY_DIVISION_POPUPEx",
+      "status": "MATCH",
+      "entries": [
+        "event:this.txtItemID.KeyDown",
+        "event:this.btnButtonList.UsrButtonList_Click_Detected",
+        "event:this.Load",
+        "button:FindButton"
+      ],
+      "methods": [
+        "FindData"
+      ],
+      "tobe_pkg_candidate": "PKG_SSP0046.P_SSP0046_GET_ITEM_BY_DIVISION_POPUPEX",
+      "sheet": "ItemPopup",
+      "btn": "SEARCH"
+    },
+    {
+      "asis_endpoint": "SSP.SSP0046_GET_COMMON_SPREAD_TITLE",
+      "asis_sp": "SSP0046_GET_COMMON_SPREAD_TITLE",
+      "status": "MATCH",
+      "entries": [
+        "event:this.txtItemID.KeyDown",
+        "event:this.btnButtonList.UsrButtonList_Click_Detected",
+        "event:this.Load",
+        "button:FindButton"
+      ],
+      "methods": [
+        "GetSpdTitle"
+      ],
+      "tobe_pkg_candidate": "PKG_SSP0046.P_SSP0046_GET_COMMON_SPREAD_TITLE",
+      "sheet": "spreadTitle",
+      "btn": "SEARCH",
+      "allowed_gap": "그리드 헤더 메타 → /admin/menu/{MENU}/column(SCM_MST_SHEET_COLUMNS) + spreadTitle 시트(동적 헤더 SP)"
+    },
+    {
+      "asis_endpoint": "SSP.SSP0046_GET_DIVISION",
+      "asis_sp": "SSP0046_GET_DIVISION",
+      "status": "MATCH",
+      "entries": [
+        "unreached:(진입점 미연결)"
+      ],
+      "methods": [
+        "GetDivision"
+      ],
+      "tobe_pkg_candidate": "PKG_SSP0046.P_SSP0046_GET_DIVISION",
+      "sheet": "0",
+      "btn": "DIVISION"
+    },
+    {
+      "asis_endpoint": "SSP.SSP0046_GET_SITE_BY_DIVISION",
+      "asis_sp": "SSP0046_GET_SITE_BY_DIVISION",
+      "status": "MATCH",
+      "entries": [
+        "event:this.clbDivision.SelectedIndexChanged"
+      ],
+      "methods": [
+        "GetDivisionbyScmSite"
+      ],
+      "tobe_pkg_candidate": "PKG_SSP0046.P_SSP0046_GET_SITE_BY_DIVISION",
+      "sheet": "0",
+      "btn": "SITE_BY_DIVISION"
+    },
+    {
+      "asis_endpoint": "SSP.SSP0046_GET_TEAM_BY_DIVISION",
+      "asis_sp": "SSP0046_GET_TEAM_BY_DIVISION",
+      "status": "MATCH",
+      "entries": [
+        "unreached:(진입점 미연결)"
+      ],
+      "methods": [
+        "GetTeambyDivision"
+      ],
+      "tobe_pkg_candidate": "PKG_SSP0046.P_SSP0046_GET_TEAM_BY_DIVISION",
+      "sheet": "0",
+      "btn": "TEAM_BY_DIVISION"
+    },
+    {
+      "asis_endpoint": "SSP.SSP0046_GET_CUSTOMER_BY_DIVISION",
+      "asis_sp": "SSP0046_GET_CUSTOMER_BY_DIVISION",
+      "status": "MATCH",
+      "entries": [
+        "unreached:(진입점 미연결)"
+      ],
+      "methods": [
+        "GetEndCustomerbyDivision"
+      ],
+      "tobe_pkg_candidate": "PKG_SSP0046.P_SSP0046_GET_CUSTOMER_BY_DIVISION",
+      "sheet": "0",
+      "btn": "CUSTOMER_BY_DIVISION"
+    },
+    {
+      "asis_endpoint": "SSP.SSP0046_GET_PROJECT_BY_DIVISION_POPUPEX",
+      "asis_sp": "SSP0046_GET_PROJECT_BY_DIVISION_POPUPEX",
+      "status": "MATCH",
+      "entries": [
+        "event:this.txtProject.KeyDown",
+        "event:this.btnButtonList.UsrButtonList_Click_Detected",
+        "event:this.Load",
+        "button:FindButton"
+      ],
+      "methods": [
+        "FindData"
+      ],
+      "tobe_pkg_candidate": "PKG_SSP0046.P_SSP0046_GET_PROJECT_BY_DIVISION_POPUPEX",
+      "sheet": "ItemPopup",
+      "btn": "SEARCH"
+    },
+    {
+      "asis_endpoint": "SSP.SSP0046_GET_COMMON_SPREAD_TITLE_EX",
+      "asis_sp": "SSP0046_GET_COMMON_SPREAD_TITLE_EX",
+      "status": "MATCH",
+      "entries": [
+        "event:this.txtProject.KeyDown",
+        "event:this.btnButtonList.UsrButtonList_Click_Detected",
+        "event:this.Load",
+        "button:FindButton"
+      ],
+      "methods": [
+        "GetSpdTitle"
+      ],
+      "tobe_pkg_candidate": "PKG_SSP0046.P_SSP0046_GET_COMMON_SPREAD_TITLE_EX",
+      "sheet": "spreadTitle",
+      "btn": "SEARCH"
+    },
+    {
+      "asis_endpoint": "SSP.SSP0046__GET_SITE_BY_DIVISION",
+      "asis_sp": "",
+      "status": "NOT_IN_FOXQUERY",
+      "entries": [
+        "unreached:(진입점 미연결)"
+      ],
+      "methods": [
+        "GetScmSitebyDivision"
+      ],
+      "tobe_pkg_candidate": "PKG_SSP0046.P_",
+      "sheet": "0",
+      "btn": "ACTION"
+    },
+    {
+      "asis_endpoint": "SSP.SSP0046_GET_TITLESET_POPUP",
+      "asis_sp": "SSP0046_GET_TITLESET_POPUP",
+      "status": "MATCH",
+      "entries": [
+        "ctor:.ctor"
+      ],
+      "methods": [
+        "GetTitleSet"
+      ],
+      "tobe_pkg_candidate": "PKG_SSP0046.P_SSP0046_GET_TITLESET_POPUP",
+      "sheet": "ItemPopup",
+      "btn": "TITLESET_POPUP"
+    },
+    {
+      "asis_endpoint": "SSP.SSP0046_SET_TITLESET_POPUP",
+      "asis_sp": "SSP0046_SET_TITLESET_POPUP",
+      "status": "MATCH",
+      "entries": [
+        "event:this.usrButtonList1.UsrButtonList_Click_Detected"
+      ],
+      "methods": [
+        "SaveTitleSet"
+      ],
+      "tobe_pkg_candidate": "PKG_SSP0046.P_SSP0046_SET_TITLESET_POPUP",
+      "sheet": "0",
+      "btn": "SAVE"
+    }
+  ],
+  "note": "PKG_NSCM_SCREEN_REGISTRATION.P_REGISTER_SCREEN 입력 초안 — tobe_pkg_candidate 는 명명 규칙 추정값, Oracle 배포 PKG 명과 대사 필요"
+}

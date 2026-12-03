@@ -1,0 +1,202 @@
+﻿파일,자리표시 이름,NSCM 값,바꾼 수,줄(앞 30개)
+.claude/hooks/check-work-mode.ps1,beRoot,nscm-be,1,55
+.claude/hooks/check-work-mode.ps1,feRoot,nscm-fe,1,55
+Doc/_rules_v2/hooks/claude-md-changelog-policy.md,screen.DMF0072,DMF0072,1,159
+Doc/_rules_v2/hooks/i18n-ko-en-alignment.md,dbTable.SCM_ADM_MSG_M,SCM_ADM_MSG_M,7,36 69 70 75 76 80 118
+Doc/_rules_v2/hooks/i18n-ko-en-alignment.md,feRoot,nscm-fe,5,51 52 91 92 98
+Doc/_rules_v2/hooks/i18n-ko-en-alignment.md,screen.DMF0020,DMF0020,2,9 107
+Doc/_rules_v2/hooks/issue-log-daily-workflow.md,repoRoot.win,C:\Projects\NSCM,4,13 15 16
+Doc/_rules_v2/hooks/msg-table-cloud-sync-and-insert-only.md,beRoot,nscm-be,1,71
+Doc/_rules_v2/hooks/msg-table-cloud-sync-and-insert-only.md,db.SCM_MGR,SCM_MGR,2,102 106
+Doc/_rules_v2/hooks/msg-table-cloud-sync-and-insert-only.md,dbTable.SCM_ADM_MSG_M,SCM_ADM_MSG_M,6,5 18 99 102 106 114
+Doc/_rules_v2/hooks/msg-table-cloud-sync-and-insert-only.md,feRoot,nscm-fe,2,26 71
+Doc/_rules_v2/hooks/pinpoint-request-scope-first.md,account.minyonglee1,minyonglee1,1,34
+Doc/_rules_v2/hooks/pinpoint-request-scope-first.md,screen.DMF0082,DMF0082,3,9 18
+Doc/_rules_v2/hooks/plan-complete-before-test.md,screen.SCP0005,SCP0005,1,3
+Doc/_rules_v2/hooks/procedure-dts-ssot-mandatory.md,feRoot,nscm-fe,1,11
+Doc/_rules_v2/hooks/remediation-closure-symptom-reproduction.md,screen.DMF0021,DMF0021,1,21
+Doc/_rules_v2/hooks/remediation-closure-symptom-reproduction.md,screen.DMF0082,DMF0082,2,14 21
+Doc/_rules_v2/hooks/request-ledger-and-subclause-mapping.md,feRoot,nscm-fe,1,55
+Doc/_rules_v2/hooks/request-ledger-and-subclause-mapping.md,screen.DMF0021,DMF0021,1,84
+Doc/_rules_v2/hooks/request-ledger-and-subclause-mapping.md,screen.DMF0082,DMF0082,3,13 18 84
+Doc/_rules_v2/hooks/screen-entry-asis-baseline.md,screen.DMF0043,DMF0043,1,83
+Doc/_rules_v2/hooks/screen-entry-asis-baseline.md,screen.DMF0099,DMF0099,3,29
+Doc/_rules_v2/hooks/search-condition-asis-tobe-catalog.md,dbTable.SHEET_COLUMNS,SHEET_COLUMNS,1,142
+Doc/_rules_v2/hooks/search-condition-asis-tobe-catalog.md,screen.SCP0013,SCP0013,1,65
+Doc/_rules_v2/hooks/search-condition-asis-tobe-catalog.md,screen.SCP0084,SCP0084,2,131 147
+Doc/_rules_v2/hooks/search-condition-asis-tobe-catalog.md,screenPrefix.SCP,SCP,15,1 5 8 9 17 22 29 30 70 123 125 127 141 149
+Doc/_rules_v2/hooks/search-condition-asis-tobe-catalog.md,screenPrefix.SSP,SSP,11,22 29 30 70 125 127 141 142 149
+Doc/_rules_v2/hooks/sp-cursor-name-response-key.md,dbTable.SCM_ADM_PROC_M,SCM_ADM_PROC_M,1,104
+Doc/_rules_v2/hooks/sp-cursor-name-response-key.md,screen.DMF0008,DMF0008,9,5 14 17 18 27 87 139 140 141
+tools/Harness/prompts/vmo_work_chkspeed.md,asisSrcRoot,GSCM,1,22
+tools/Harness/prompts/vmo_work_chkspeed.md,beRoot,nscm-be,1,22
+tools/Harness/prompts/vmo_work_chkspeed.md,feRoot,nscm-fe,1,22
+tools/Harness/prompts/vmo_work_gencand.md,asisSrcRoot,GSCM,1,31
+tools/Harness/prompts/vmo_work_gencand.md,beRoot,nscm-be,1,31
+tools/Harness/prompts/vmo_work_gencand.md,feRoot,nscm-fe,1,31
+tools/Harness/prompts/vmo_work_toolhealth.md,asisSrcRoot,GSCM,1,26
+tools/Harness/prompts/vmo_work_toolhealth.md,beRoot,nscm-be,1,26
+tools/Harness/prompts/vmo_work_toolhealth.md,feRoot,nscm-fe,1,26
+tools/Harness/rules/_candidates.md,screen.DMF0003,DMF0003,4,17 38 75 96
+tools/Harness/rules/_candidates.md,screen.DMF0004,DMF0004,2,39 78
+tools/Harness/rules/_candidates.md,screen.DMF0005,DMF0005,1,39
+tools/Harness/rules/_candidates.md,screen.DMF0006,DMF0006,1,40
+tools/Harness/rules/_candidates.md,screen.DMF0007,DMF0007,1,40
+tools/Harness/rules/_candidates.md,screen.DMF0013,DMF0013,2,41 42
+tools/Harness/rules/_candidates.md,screen.DMF0014,DMF0014,2,41 42
+tools/Harness/rules/_candidates.md,screen.DMF0020,DMF0020,2,14 40
+tools/Harness/rules/_candidates.md,screen.DMF0021,DMF0021,3,17 43 64
+tools/Harness/rules/_candidates.md,screen.DMF0022,DMF0022,6,14 17 24 25 43 44
+tools/Harness/rules/_candidates.md,screen.DMF0035,DMF0035,4,17 24 25 44
+tools/Harness/rules/_candidates.md,screen.DMF0040,DMF0040,1,25
+tools/Harness/rules/_candidates.md,screen.DMF0042,DMF0042,2,38 64
+tools/Harness/rules/_candidates.md,screen.DMF0044,DMF0044,1,45
+tools/Harness/rules/_candidates.md,screen.DMF0048,DMF0048,3,17 43 64
+tools/Harness/rules/_candidates.md,screen.DMF0049,DMF0049,1,45
+tools/Harness/rules/_candidates.md,screen.DMF0053,DMF0053,3,24 25 44
+tools/Harness/rules/_candidates.md,screen.DMF0068,DMF0068,2,24 45
+tools/Harness/rules/_candidates.md,screen.DMF0074,DMF0074,2,41 42
+tools/Harness/rules/_candidates.md,screen.DMF0082,DMF0082,1,38
+tools/Harness/rules/_candidates.md,screen.SCP0002,SCP0002,3,16 18 46
+tools/Harness/rules/_candidates.md,screen.SCP0005,SCP0005,1,47
+tools/Harness/rules/_candidates.md,screen.SCP0006,SCP0006,1,27
+tools/Harness/rules/_candidates.md,screen.SCP0009,SCP0009,13,14 19 20 21 22 28 48 49 50 72 80 93 100
+tools/Harness/rules/_candidates.md,screen.SCP0010,SCP0010,7,14 19 20 28 29 48 49
+tools/Harness/rules/_candidates.md,screen.SCP0011,SCP0011,6,14 22 50 51 79 99
+tools/Harness/rules/_candidates.md,screen.SCP0013,SCP0013,7,19 22 29 48 49 50 51
+tools/Harness/rules/_candidates.md,screen.SCP0018,SCP0018,2,20 28
+tools/Harness/rules/_candidates.md,screen.SCP0020,SCP0020,1,16
+tools/Harness/rules/_candidates.md,screen.SCP0024,SCP0024,4,16 19 29 51
+tools/Harness/rules/_candidates.md,screen.SCP0025,SCP0025,5,19 20 21 28 29
+tools/Harness/rules/_candidates.md,screen.SCP0028,SCP0028,1,47
+tools/Harness/rules/_candidates.md,screen.SCP0030,SCP0030,1,47
+tools/Harness/rules/_candidates.md,screen.SCP0049,SCP0049,4,16 18 46 52
+tools/Harness/rules/_candidates.md,screen.SCP0080,SCP0080,1,18
+tools/Harness/rules/_candidates.md,screen.SCP0085,SCP0085,1,21
+tools/Harness/rules/_candidates.md,screen.SCP0095,SCP0095,1,22
+tools/Harness/rules/_candidates.md,screen.SCP0101,SCP0101,2,21 39
+tools/Harness/rules/_candidates.md,screen.SCP0104,SCP0104,1,26
+tools/Harness/rules/_candidates.md,screen.SCP0108,SCP0108,2,16 18
+tools/Harness/rules/_candidates.md,screen.SCP0111,SCP0111,1,22
+tools/Harness/rules/_candidates.md,screen.SCP0120,SCP0120,1,81
+tools/Harness/rules/_candidates.md,screen.SCP0121,SCP0121,2,18 46
+tools/Harness/rules/_candidates.md,screen.SCP0127,SCP0127,1,30
+tools/Harness/rules/_candidates.md,screen.SCP0128,SCP0128,1,30
+tools/Harness/rules/_candidates.md,screen.SCP0129,SCP0129,1,30
+tools/Harness/rules/_candidates.md,screen.SCP0133,SCP0133,1,30
+tools/Harness/rules/_candidates.md,screen.SSP0003,SSP0003,13,15 31 32 33 34 35 53 54 55 56 57 82 101
+tools/Harness/rules/_candidates.md,screen.SSP0015,SSP0015,3,15 36 58
+tools/Harness/rules/_candidates.md,screen.SSP0021,SSP0021,2,83 84
+tools/Harness/rules/_candidates.md,screen.SSP0022,SSP0022,5,15 36 37 52 58
+tools/Harness/rules/_candidates.md,screen.SSP0026,SSP0026,4,15 36 52 58
+tools/Harness/rules/_candidates.md,screen.SSP0045,SSP0045,2,20 21
+tools/Harness/rules/_candidates.md,screen.SSP0060,SSP0060,4,36 37 83 84
+tools/Harness/rules/_candidates.md,screen.SSP0200,SSP0200,11,15 27 31 32 33 34 35 37 55 56 57
+tools/Harness/rules/_candidates.md,screen.SSP0201,SSP0201,11,27 31 32 33 34 35 37 55 56 83 84
+tools/Harness/rules/_candidates.md,screen.SSP0202,SSP0202,9,27 31 32 33 34 35 53 54 57
+tools/Harness/rules/_candidates.md,screenPrefix.SCP,SCP,3,76 97
+tools/Harness/rules/_candidates.md,screenPrefix.SSP,SSP,12,71 73 77 82 92 94 98 101
+tools/Harness/rules/app_level_scope.csv,screen.SCP0111,SCP0111,2,2 3
+tools/Harness/rules/edit_meta_rule.csv,feRoot,nscm-fe,2,2 3
+tools/Harness/rules/edit_meta_rule.csv,screen.SCP0104,SCP0104,2,2 3
+tools/Harness/rules/improve_discover_ignore.csv,screen.SCP0005,SCP0005,1,7
+tools/Harness/rules/sp_replaced.csv,screen.SCP0016,SCP0016,2,2
+tools/Harness/rules/vmo_work_areas.csv,asisSrcRoot,GSCM,1,26
+tools/Harness/rules/vmo_work_areas.csv,beRoot,nscm-be,1,17
+tools/Harness/rules/vmo_work_areas.csv,feRoot,nscm-fe,1,16
+tools/Harness/rules/vmo_work_areas.csv,screen.SCP0005,SCP0005,1,8
+tools/Harness/rules/vmo_work_areas.csv,screenPrefix.SSP,SSP,2,19
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0001,SCP0001,2,173 175
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0002,SCP0002,2,189 191
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0006,SCP0006,2,206 208
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0007,SCP0007,2,276 278
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0008,SCP0008,2,224 226
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0009,SCP0009,2,734 736
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0010,SCP0010,2,765 767
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0011,SCP0011,2,651 653
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0012,SCP0012,2,831 833
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0013,SCP0013,2,677 679
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0015,SCP0015,2,637 639
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0016,SCP0016,2,1395 1397
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0017,SCP0017,2,1370 1372
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0018,SCP0018,2,1415 1417
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0019,SCP0019,2,315 317
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0020,SCP0020,2,365 367
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0022,SCP0022,2,351 353
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0023,SCP0023,2,395 397
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0024,SCP0024,2,711 713
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0025,SCP0025,2,792 794
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0026,SCP0026,2,262 264
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0027,SCP0027,2,410 412
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0030,SCP0030,2,295 297
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0031,SCP0031,2,854 856
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0033,SCP0033,2,1628 1630
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0034,SCP0034,2,877 879
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0037,SCP0037,2,478 480
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0038,SCP0038,2,900 902
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0039,SCP0039,2,159 161
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0040,SCP0040,2,381 383
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0041,SCP0041,2,441 443
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0046,SCP0046,2,461 463
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0048,SCP0048,2,426 428
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0049,SCP0049,2,494 496
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0050,SCP0050,2,531 533
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0053,SCP0053,2,551 553
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0055,SCP0055,2,1434 1436
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0080,SCP0080,2,243 245
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0084,SCP0084,2,1457 1459
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0085,SCP0085,2,1530 1532
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0087,SCP0087,2,568 570
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0095,SCP0095,2,925 927
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0096,SCP0096,2,334 336
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0097,SCP0097,2,582 584
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0098,SCP0098,2,596 598
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0100,SCP0100,2,943 945
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0101,SCP0101,2,1514 1516
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0102,SCP0102,2,1548 1550
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0104,SCP0104,2,1018 1020
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0105,SCP0105,2,1039 1041
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0106,SCP0106,2,1060 1062
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0107,SCP0107,2,1106 1108
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0108,SCP0108,2,1082 1084
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0110,SCP0110,2,621 623
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0111,SCP0111,2,969 971
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0112,SCP0112,2,1573 1575
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0113,SCP0113,2,1472 1474
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0114,SCP0114,2,1005 1007
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0115,SCP0115,2,1495 1497
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0120,SCP0120,2,1125 1127
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0121,SCP0121,2,1169 1171
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0122,SCP0122,2,1187 1189
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0123,SCP0123,2,1139 1141
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0124,SCP0124,2,1153 1155
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0125,SCP0125,2,1201 1203
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0126,SCP0126,2,1217 1219
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0127,SCP0127,2,1239 1241
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0128,SCP0128,2,1258 1260
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0129,SCP0129,2,1277 1279
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0130,SCP0130,2,1295 1297
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0131,SCP0131,2,1314 1316
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0132,SCP0132,2,1331 1333
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SCP0133,SCP0133,2,1351 1353
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SSP0003,SSP0003,2,2164 2166
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SSP0005,SSP0005,2,1611 1613
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SSP0012,SSP0012,2,2050 2052
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SSP0014,SSP0014,2,1642 1644
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SSP0015,SSP0015,2,1832 1834
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SSP0017,SSP0017,2,2087 2089
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SSP0019,SSP0019,2,2066 2068
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SSP0020,SSP0020,2,1659 1661
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SSP0021,SSP0021,2,1709 1711
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SSP0022,SSP0022,2,2000 2002
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SSP0023,SSP0023,2,1943 1945
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SSP0024,SSP0024,2,1677 1679
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SSP0025,SSP0025,2,1693 1695
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SSP0026,SSP0026,2,1903 1905
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SSP0045,SSP0045,5,137 813 815 1591 1593
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SSP0060,SSP0060,2,1766 1768
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SSP0200,SSP0200,2,2103 2105
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SSP0201,SSP0201,2,2135 2137
+tools/VibeManager/rules/40_SEARCH_COND.md,screen.SSP0202,SSP0202,2,2194 2196
+tools/VibeManager/rules/40_SEARCH_COND.md,screenPrefix.SCP,SCP,129,1 4 5 12 13 25 86 93 101 109 112 127 137 141 142 143 144 145 146 147 148 149 150 151 157 161 175 191 208 226
+tools/VibeManager/rules/40_SEARCH_COND.md,screenPrefix.SSP,SSP,84,1 4 5 12 13 128 137 143 144 145 146 147 148 149 150 151 280 282 290 1589 1593 1613 1630 1644 1648 1661 1679 1695 1711 1715

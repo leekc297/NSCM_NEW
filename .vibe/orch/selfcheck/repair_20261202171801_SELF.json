@@ -1,0 +1,56 @@
+{
+ "proposal": {
+  "id": "20261202171801_SELF",
+  "title": "18. GATE_PASS 판정",
+  "evidence": "요청 '전부 통과한 때만 GATE_PASS(통과 시각 1줄), 아니면 실패 항목을 human 에'",
+  "targets": [
+   "Doc/vm_multi_project/p2/GATE_PASS (신규)"
+  ],
+  "before_after": "게이트 1~6 과 왕복 시험이 전부 통과면 통과 시각 1줄. 하나라도 실패·미측정이면 만들지 않고 실패 항목을 human 에 적음",
+  "verify": "REPORT.md 판정 절과 GATE_PASS 유무가 맞음",
+  "sig": "n. gate_pass 판정",
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738x"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "python 으로 REPORT.md '## 판정' 절 게이트 1~6 행 판정과 roundtrip.json result 를 읽고 GATE_PASS 유무와 대조. 출력 'REPORT 게이트 행 6 통과 6 왕복 ALL PASS 기대 GATE_PASS True 실제 있음 True 일치' (2026-12-02 20:07:00)"
+   }
+  ],
+  "changed_files": [
+   "Doc/vm_multi_project/p2/GATE_PASS"
+  ],
+  "verify_result": "반영 전 20:06:46 ls GATE_PASS = 'No such file or directory' 로 REPORT 판정(6/6 통과, 왕복 ALL PASS)과 불일치 → 반영 뒤 20:07:00 대조 스크립트 출력 '기대 GATE_PASS True 실제 있음 True 일치', wc -l GATE_PASS 14줄. 근거 재확인 20:06:43: gate1 'ALL OK 파일 166/166 PASS 3936 FAIL 0', gate2 PASS 2건, paths_diff diff_total 0, gate4 verdict PASS generated_diff 0, gate5 pass True row_diff_total 0, gate6 pass True hash_diff_by_p2 0, roundtrip ALL PASS 18/0, tobe_catalog.csv sha256 a74c7b3dc59b",
+  "note": "재시도 1회. 게이트 1~6 과 왕복 시험이 전부 통과라 GATE_PASS 작성, human 추가 없음. 게이트 7 과 창 다시 로드 뒤 표시는 GATE_PASS 끝 2줄에 사용자 확인 대기로 적음. 1차 실패 원인 orch-jarvis.js 정의 안 된 이름 5건은 0af975be 작업 대상이라 손대지 않음. REPORT.md 12줄 'GATE_PASS 는 항목 18 에서 판정함' 문구는 대상 밖이라 고치지 않음"
+ },
+ "gate": {
+  "ok": false,
+  "text": "구문 검사 66개 파일 실패 11, 시험 166/166개 파일 통과(PASS 3946, FAIL 0), 정의 정합 통과",
+  "newBad": [
+   "S1 orch-jarvis.js 정의 안 된 이름 'JV_OBJS': 174줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음)",
+   "S1 orch-jarvis.js 정의 안 된 이름 '$': 175, 175, 175, 175, 175줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음)",
+   "S1 orch-jarvis.js 정의 안 된 이름 'esc': 181, 230, 308줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음)",
+   "S1 orch-jarvis.js 정의 안 된 이름 'KO': 181, 230, 230, 230, 232줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음)",
+   "S1 orch-jarvis.js 정의 안 된 이름 'show': 267, 279, 280, 461줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음)"
+  ]
+ },
+ "history": [
+  "19:58:12 VMO: 반영 실패. 게이트에서 새로 어긋난 항목 5건: S1 orch-jarvis.js 정의 안 된 이름 'JV_OBJS': 169줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) / S1 orch-jarvis.js 정의 안 된 이름 '$': 170, 170, 170, 170, 170줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) / S1 orch-jarvis.js 정의 안 된 이름 'esc': 176, 225, 303줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · 구문 검사 66개 파일 실패 11, 시험 166/166개 파일 통과(PASS 3944, FAIL 0), 정의 정합 통과 · 대상 파일 0개 복원",
+  "19:58:12 VMO: 대상 밖 새 파일 1개 치움(이름 끝 .bak_failed_20261202171801_SELF): Doc/vm_multi_project/p2/GATE_PASS",
+  "20:00:42 VMO: 반영 실패 진단: 환경 문제로 판단해 다시 시도. 원인 새로 어긋난 5건(JV_OBJS, $, esc, KO, show)은 대상 밖 파일 tools/VibeManager/orch-jarvis.js:169~459 에 있음. 169줄 'const O = JV_OBJS;' 는 client() 안에 있고 474줄이 client.toString() 으로 창 스크립트에 넣으며 JV_OBJS 를 같이 정의함. 반영 전 게이트 19:52:56 에는 없었고 반영 뒤 게이트 19:58:12(.vibe/orch/selfcheck/result.json) 에서 처음 나옴. 같은 시각 0af975be 작업이 orch-jarvis.js 를 고치는 중이었음. 안의 대상은 Doc/vm_multi_project/p2/GATE_PASS 1개이고 반영 Claude 의 대조 1건은 통과함(verified true)",
+  "20:03:41 VMO 자동(게이트 통과 조건): 승인",
+  "20:06:13 VMO: 반영 전 게이트: 구문 검사 66개 파일 실패 11, 시험 166/166개 파일 통과(PASS 3944, FAIL 0)(시험 다시 잼: VM 밖 파일 변경: vm/user_checks.json, vm/user_rules.json), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261202_self2003",
+  "20:06:18 VMO: 반영 시작",
+  "20:11:37 VMO: 반영 실패. 게이트에서 새로 어긋난 항목 5건: S1 orch-jarvis.js 정의 안 된 이름 'JV_OBJS': 174줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) / S1 orch-jarvis.js 정의 안 된 이름 '$': 175, 175, 175, 175, 175줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) / S1 orch-jarvis.js 정의 안 된 이름 'esc': 181, 230, 308줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음) · 구문 검사 66개 파일 실패 11, 시험 166/166개 파일 통과(PASS 3946, FAIL 0), 정의 정합 통과 · 대상 파일 0개 복원",
+  "20:11:37 VMO: 대상 밖 새 파일 1개 치움(이름 끝 .bak_failed_20261202171801_SELF): Doc/vm_multi_project/p2/GATE_PASS"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261202171801_SELF"
+}

@@ -4,7 +4,7 @@
 "admin/mail-setup","SYS0017","page","admin","mail-setup","features/admin/src/pages/mail-setup/components/MailContentDialog.tsx","component","90"
 "admin/mail-setup","SYS0017","page","admin","mail-setup","features/admin/src/pages/mail-setup/components/MailDialog.module.scss","component","43"
 "admin/mail-setup","SYS0017","page","admin","mail-setup","features/admin/src/pages/mail-setup/components/MailMessageGrid.tsx","component","77"
-"admin/mail-setup","SYS0017","page","admin","mail-setup","features/admin/src/pages/mail-setup/components/MailReceiverPanel.tsx","component","155"
+"admin/mail-setup","SYS0017","page","admin","mail-setup","features/admin/src/pages/mail-setup/components/MailReceiverPanel.tsx","component","157"
 "admin/mail-setup","SYS0017","page","admin","mail-setup","features/admin/src/pages/mail-setup/components/MailSetupForm.module.scss","component","4"
 "admin/mail-setup","SYS0017","page","admin","mail-setup","features/admin/src/pages/mail-setup/components/MailSetupForm.tsx","component","105"
 "admin/mail-setup","SYS0017","page","admin","mail-setup","features/admin/src/pages/mail-setup/components/MailSqlDialog.tsx","component","97"

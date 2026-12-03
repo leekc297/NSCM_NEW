@@ -1,0 +1,27 @@
+{
+  "id": "20261202120659_SELF",
+  "at": "2026-12-02T12:06:59+09:00",
+  "ms": 1796180819944,
+  "source": "self",
+  "status": "pending",
+  "sig": "rulesdir 기본값 불일치 package.json rules 와 코드 대체 값 tools/harness/rules",
+  "title": "rulesDir 기본값 불일치(package.json 'rules' 와 코드 대체 값 'tools/Harness/rules')",
+  "evidence": "tools/VibeManager/package.json:386~389 vibeManager.rulesDir default 'rules'. extension.js:77 은 c.get('rulesDir') || 'tools/Harness/rules' 인데 기본값 'rules' 가 먼저 쓰여 paths().rulesDir = C:\\Projects\\NSCM\\rules (p0_paths.js 실행값)",
+  "targets": [
+    "tools/VibeManager/package.json"
+  ],
+  "before_after": "rulesDir default 'rules' → 'tools/Harness/rules' 또는 실제 쓰는 폴더 확인 뒤 결정 (rules 폴더가 있는지 미확인)",
+  "verify": "node Doc/vm_multi_project/p0/p0_paths.js 의 rulesDir 값과 그 폴더가 있는지 확인",
+  "rollback": "package.json 기본값 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202115657_SELF",
+  "kind": "fix",
+  "waitNote": ""
+}

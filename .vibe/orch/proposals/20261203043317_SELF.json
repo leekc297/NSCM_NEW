@@ -1,0 +1,243 @@
+{
+  "id": "20261203043317_SELF",
+  "at": "2026-12-03T04:33:17+09:00",
+  "ms": 1796239997564,
+  "source": "self",
+  "status": "applied",
+  "sig": "batch job 요청 막힘 다음 단계 정체 gate 판정 반복 실패 감지기 n개 구현 un un un un un 후 밀린 감지기 개선안 n건 대체",
+  "title": "BATCH JOB 요청 막힘, 다음 단계 정체, GATE 판정 반복 실패 감지기 3개 구현(U41, U43, U44, U46, U47) 후 밀린 감지기 개선안 4건 대체",
+  "evidence": "세션 0af975be 12-02 04:17 'VMO 의 BATCHJOB 이 대기에만 있고 미수행 상태인데, 어느 시점에 실행이 되나요?', 04:21 '앞으로는 GATE_PASS 누락되지 않도록 기능 보완해주세요'; e0cb01f9 16:55 'P1 의 STEP 별 JOB 완료되었는데 다음 STEP 으로 넘어가지 않습니다'; a02a1add 20:16 'gate pass 가 반복해서 실패한것 같아요'. tools/VibeManager/user_checks.json:494,514,524,544,554 detector batchGateBlocked, batchJobStall(2건), batchStepStall, gatePassRepeatFail 모두 status pending-detector. tools/VibeManager/orch-usercheck.js:1073 batchRunShown 은 batch.json 없음, 멈춤, closed 면 바로 반환해 요청 대기열 막힘을 보지 않음. :1097 stall 은 phase run, 대기 사유 없음, 60분 warn 만. tools/VibeManager/orch-batch.js:89-91 gateCheck 재판정 뒤에도 GATE 파일이 없으면 gate_blocked.jsonl 기록과 x.say 만 함. :94 orphanOf 는 view(:184)에서만 씀. 실측: .vibe/orch/gate_blocked.jsonl 2026-12-03 04:15:42 gate Doc/vm_multi_project/p4/GATE_PASS(파일 없음, Glob 확인), batch_requests.json 대기 9건 after p4~p12 GATE_PASS, events.jsonl 04:15~04:28 incident 는 R18, S5, S7 만 있음. 감지기 개선안 20261202132921_SELF, 20261202165312_SELF, 20261202175604_SELF, 20261202233533_SELF 가 status pending, history 0건, targets 19개 같음.",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/user_checks.json",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js"
+  ],
+  "before_after": "전: U41, U43, U44, U46, U47 감지기 코드 없음. 요청이 GATE 파일 없음으로 막혀도 알림 문구만 나가고 사건 0건. 감지기 개선안 4건이 같은 19파일을 쥐고 반영 안 됨. 후: orch-usercheck.js DETECTORS 에 3개 추가. ① batchGateBlocked(U41): gate_blocked.jsonl 최근 24시간 줄 중 gate 파일이 지금도 없고 blocked 요청이 batch_requests.json 에 남은 것, 또는 orch-batch.orphanOf 가 참인 요청이 graceMin(기본 10분) 넘게 남은 것 → fail '요청 N건 선행 파일 없음 <gate>', detail 에 batches/<id>.md 와 REPORT 경로, key S13|U41|<gate>. ② batchStepStall(U46, U43, U44 는 batchJobStall 을 같은 함수로 연결): batch.json 이 없는데 orch-batch.readyReq() 가 참인 상태가 stepMin(기본 10분) 넘음, 또는 phase run 에서 endedN 이 order 길이와 같은데 마무리가 stepMin 넘게 안 됨 → fail, key S13|U46|<요청 id 또는 batch id>. ③ gatePassRepeatFail(U47): 최근 24시간 selfcheck.autoapply ok false 가 같은 개선안 id 로 2회 이상이고 그 id 가 BATCH JOB order 에 있음 → fail, key S13|U47|<id>. user_checks.json 5행 status pending-detector → active. 개선안 4건(20261202132921_SELF, 20261202165312_SELF, 20261202175604_SELF, 20261202233533_SELF)은 이 안으로 대체(superseded). 대상 파일 19 → 3.",
+  "verify": "node --check tools/VibeManager/orch-usercheck.js 통과. node tools/VibeManager/test/t_orch_usercheck.js . ALL PASS. 새 시험: 12-03 04:15:42 gate_blocked 줄 + p4/GATE_PASS 없음 + 대기 1건 → U41 fail 1, GATE 파일 있으면 0; batch.json 없음 + 준비된 요청 11분 → U46 fail 1, 9분 → 0; endedN=order 길이 + 마무리 없음 11분 → fail 1; 같은 id autoapply 실패 2회 → U47 fail 1, 1회 → 0. node tools/VibeManager/test/run_all.js . 전체 PASS. 반영 뒤 실제 .vibe 를 쓰지 않는 사본에서 S13 1회 → p4/GATE_PASS 차단 fail 1건. python tools/Harness/verify/session_work_scan.py 실행 결과 JSON 생성. python tools/Harness/verify/engine_selfcheck.py PASS.",
+  "rollback": "세 파일을 반영 전 사본으로 되돌리고 user_checks.json 5행 status 를 pending-detector 로 되돌림. 대체 처리한 개선안 4건 status 를 pending 으로 되돌림.",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03T08:58:58+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T08:59:25+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 174/174개 파일 통과(PASS 4159, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:58:23), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261203_self0859"
+    },
+    {
+      "at": "2026-12-03T08:59:29+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 09:05:09",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-03T09:08:08+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 175/175개 파일 통과(PASS 4199, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js"
+    },
+    {
+      "at": "2026-12-03 09:08:08",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203090808_SELF"
+    },
+    {
+      "at": "2026-12-03T09:08:08+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v6 python tools/Harness/verify/engine_selfcheck.py PASS. (engine_selfcheck.py 는 전체 시험. 지시('전체 시험(run_all.js, engine_se)"
+    },
+    {
+      "at": "2026-12-03T09:08:08+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 5건, 실행 못 함 1건. 2026-12-03 08:59~09:04. node --check orch-usercheck.js 통과(반영 전 → 반영 뒤 같음). t_orch_usercheck.js PASS 440 ALL PASS → PASS 470 ALL PASS. 사본 S13 1회 U41 fail 1건(p4/GATE_PASS). session_work_scan.py JSON 생성. python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet: '문장 281 | 위반 0' (반영 전 ' · 변경 37개 파일 · 대상 목록 밖 변경 30개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/orchestra.js.style.csv, tools/Harness/gate_baseline.tsv, tools/VibeManager/orch-state.js, Doc/vm_multi_project/p3/tpl_draft/.claude/hooks/check-work-mode.ps1, Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/claude-md-changelog-policy.md",
+      "log": ".vibe\\logs\\2026-12-03T08-59-30_20261203043317SELF_claude_orch.log",
+      "sec": 337,
+      "costUsd": 2.7276633,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "Doc/_rules_v2/hooks/request-ledger-and-subclause-mapping.md",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/orch-state.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_bjrun.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json",
+        "Doc/verify/_REPORT_asisfacts_union_param_20261201.md",
+        "Doc/vm_multi_project/p3/tpl_draft/.claude/hooks/check-work-mode.ps1",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/claude-md-changelog-policy.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/i18n-ko-en-alignment.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/issue-log-daily-workflow.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/msg-table-cloud-sync-and-insert-only.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/pinpoint-request-scope-first.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/plan-complete-before-test.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/procedure-dts-ssot-mandatory.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/remediation-closure-symptom-reproduction.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/request-ledger-and-subclause-mapping.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/screen-entry-asis-baseline.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/search-condition-asis-tobe-catalog.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/sp-cursor-name-response-key.md",
+        "Doc/vm_multi_project/p3/tpl_draft/manifest_tpl.json",
+        "Doc/vm_multi_project/p3/tpl_draft/replace_report.csv",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/prompts/vmo_work_chkspeed.md",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/prompts/vmo_work_gencand.md",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/prompts/vmo_work_toolhealth.md",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/_candidates.md",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/app_level_scope.csv",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/edit_meta_rule.csv",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/improve_discover_ignore.csv",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/sp_replaced.csv",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/vmo_work_areas.csv",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/VibeManager/rules/40_SEARCH_COND.md",
+        "tools/VibeManager/test/t_orch_state_pidreuse.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S16|W|G|VM",
+  "kind": "detector",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796255929775,
+  "autoFp": "582c4e450a",
+  "applyStartMs": 1796255969747,
+  "postChecks": [
+    {
+      "n": 6,
+      "text": "python tools/Harness/verify/engine_selfcheck.py PASS.",
+      "why": "engine_selfcheck.py 는 전체 시험. 지시('전체 시험(run_all.js, engine_selfcheck.py 전체)은 실행하지 않는다, 묶음 마지막 안이 끝난 뒤 VMO 게이트가 1회 실행')에 따라 실행하지 않음",
+      "status": "open",
+      "at": "2026-12-03T09:05:09+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-03T09:05:09+09:00",
+    "verified": true,
+    "text": "실행 통과 5건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 175/175개 파일 통과(PASS 4199, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261203_self0859",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1796256488012,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/orch-usercheck.js: 반영 전, 반영 뒤 모두 출력 없음(통과)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager: 반영 전 PASS 440 ALL PASS → 반영 뒤 PASS 470 ALL PASS, FAIL 0"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "새 표본 30건 PASS: gate_blocked 줄(12-03 04:15:42 실례와 같은 형식, 시각만 지금 기준) + p4/GATE_PASS 없음 + 대기 1건 → U41 fail 1, GATE 파일 있으면 0. batch.json 없음 + 준비된 요청 11분 → U46 fail 1(U43, U44, U46 1건), 9분 → 0. endedN=order 길이 + 마무리 없음 11분 → fail 1, 9분 → 0. 같은 id 반영 실패 2회 → U47 fail 1, 1회 → 0. run_all.js 전체 PASS 부분은 지시('전체 시험 실행하지 않음, 묶음 마지막 VMO 게이트가 1회 실행')에 따라 실행하지 않음"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "%TEMP%/u41_s13/run.js 가 batch.json, batch_requests.json, gate_blocked.jsonl, batch_history.jsonl, usercheck 상태를 사본 .vibe 에 복사하고 check() 1회 실행(events, proposals 는 읽기만): U41 fail 1건 key S13|U41|Doc/vm_multi_project/p4/GATE_PASS, '요청 1건 선행 파일 없음', 기다리는 요청 BQ20261202_110738xxxx. U46, U47 은 0건"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/session_work_scan.py --out .vibe/orch/tmp_session_work_scan.json: '세션 993개 중 사람 세션 31개, 영역 27개, W 0개, G 8개'. JSON 키 at, days, sessions_read, areas, clusters, open_items 등 확인 뒤 임시 파일 삭제"
+      },
+      {
+        "n": 6,
+        "result": "blocked",
+        "note": "engine_selfcheck.py 는 전체 시험. 지시('전체 시험(run_all.js, engine_selfcheck.py 전체)은 실행하지 않는다, 묶음 마지막 안이 끝난 뒤 VMO 게이트가 1회 실행')에 따라 실행하지 않음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/user_checks.json",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "2026-12-03 08:59~09:04. node --check orch-usercheck.js 통과(반영 전 → 반영 뒤 같음). t_orch_usercheck.js PASS 440 ALL PASS → PASS 470 ALL PASS. 사본 S13 1회 U41 fail 1건(p4/GATE_PASS). session_work_scan.py JSON 생성. python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet: '문장 281 | 위반 0' (반영 전 '문장 269 | 위반 0' → 반영 뒤 0, 늘지 않음). run_all.js 전체 시험, engine_selfcheck.py 는 지시에 따라 미실행",
+    "note": "DETECTORS 에 batchGateBlocked(U41), batchJobStall(U43, U44 → batchStepStall 호출), batchStepStall(U46), gatePassRepeatFail(U47)과 도움 함수 batchCtx, locMs 를 추가함. 선행 파일 판정은 orch-batch.js orphanOf, readyReq 와 같은 조건이고, 같은 batch.json, batch_requests.json 을 직접 읽음(orch-batch 초기화와 무관). U41 ② 처음 본 시각은 usercheck/state.json u41 에 둠. U47 은 status pending(준비 확인 돌려보냄, 실기록 33건)을 세지 않음. user_checks.json 5행 active. 개선안 4건 superseded 처리는 상태 파일(.vibe/orch/proposals)이 targets 밖이라 하지 않음(followups). targets 의 시험 파일 16개는 변경 필요 없음. 작업 모드 DB_ONLY 이나 tools/VibeManager 는 FE, BE 가 아니라 hook 차단 없음",
+    "followups": [
+      {
+        "title": "감지기 개선안 4건을 20261203043317_SELF 로 대체 처리",
+        "evidence": "개선안 before_after '개선안 4건(20261202132921_SELF, 20261202165312_SELF, 20261202175604_SELF, 20261202233533_SELF)은 이 안으로 대체(superseded)'. 대상 파일 .vibe/orch/proposals/<id>.json 은 이번 targets 밖",
+        "targets": [
+          ".vibe/orch/proposals/20261202132921_SELF.json",
+          ".vibe/orch/proposals/20261202165312_SELF.json",
+          ".vibe/orch/proposals/20261202175604_SELF.json",
+          ".vibe/orch/proposals/20261202233533_SELF.json"
+        ],
+        "before_after": "전: 4건 status pending, 같은 감지기 5종을 대상으로 대기. 후: status superseded, supersededBy 20261203043317_SELF, history 1줄",
+        "verify": "4건 JSON 의 status 확인. 지금 값은 반영 전 미측정. 기대값 superseded 4건",
+        "rollback": "4건 status 를 pending 으로, supersededBy 를 지움",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261203043317_SELF"
+}

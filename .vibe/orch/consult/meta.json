@@ -1,8 +1,8 @@
 {
- "lastMs": 1796153539048,
- "lastAt": "2026-12-02 04:32:19",
+ "lastMs": 1796188448413,
+ "lastAt": "2026-12-02 14:14:08",
  "manual": false,
- "topic": "방금 끝난 VM 작업: 체인 🔎 CheckList 전체기능 재점검 화면 SSP0014 성공 · 123분 · 결과 Doc\\gen\\SSP0014\\FULLRUN.md / 체인 🔎 CheckList 전체기능 재점검 화면 SCP0028 성공 · 166분 · 결과 Doc\\gen\\SCP0028\\FULLRUN.md / 체인 🔎 CheckList 전체기능 재점검 화면 SSP0005 실패(단계 15) · 492분 · 결과 Doc\\gen\\SSP0005\\FULLRUN.md / 작업 목록 🔎 CheckList 전체기능 재점검 끝(done · 실패 1). 이 작업을 돌리며 드러난 VM·VMO·VMW 의 결함, 느린 단계, 사람이 손으로 한 일, 빠진 기능을 결과 파일·로그·events.jsonl 에서 찾아 바로 개발할 개선안으로 올린다.",
+ "topic": "방금 끝난 VM 작업: 체인 🔎 CheckList 전체기능 재점검 화면 SSP0046 실패(단계 1) · 4분 · 결과 Doc\\gen\\SSP0046\\FULLRUN.md / 작업 목록 🔎 CheckList 전체기능 재점검 끝(done · 실패 1). 이 작업을 돌리며 드러난 VM·VMO·VMW 의 결함, 느린 단계, 사람이 손으로 한 일, 빠진 기능을 결과 파일·로그·events.jsonl 에서 찾아 바로 개발할 개선안으로 올린다.",
  "roles": [
   "ui"
  ],
@@ -10,9 +10,9 @@
   "frontend-design"
  ],
  "skillsMissing": [],
- "sec": 580,
- "log": ".vibe\\logs\\2026-12-02T04-28-03_claude_orch.log",
- "file": ".vibe/orch/consult/20261202_043221.md",
- "lastResult": "진단 12건, 로드맵 8건, 개선안 6건 등록",
- "summary": "SSP0005 실패(492분)의 원인은 DB MODE 가이드 행 2건을 연 게이트와 조회 0행 대기이며 둘 다 12-02 에 고쳐졌으나, 실패 단계부터 이어서 실행하는 길이 없어 8, 9단계가 사용자 몫으로 남았고 CheckList v8 은 보완 전 1판임. 그 밖에 동시 git fetch 로 SSP0005, SSP0014 가 소스 받기에 실패한 채 측정했고, 퇴행 확인이 권장안 적용 행 5건을 스스로 미검증으로 되돌렸으며, 시험 시간 초과 연쇄를 감시가 올리지 않음. 판정 2건, 재개 1건, 감시 1건, 표시 2건을 올리며 시험과 실화면 확인은 미실행임."
+ "sec": 599,
+ "log": ".vibe\\logs\\2026-12-02T14-08-55_claude_orch.log",
+ "file": ".vibe/orch/consult/20261202_141411.md",
+ "lastResult": "진단 9건, 로드맵 7건, 개선안 5건 등록",
+ "summary": "SSP0046 실패 원인은 진입 확인에서 화면이 'Not Found'(404)로 열린 것이고, 결과 파일과 사건 제목의 '원장 없음'은 뒤따른 미검증 분류 줄이 원인을 가린 것임(문구 2건은 VMO 가 14:02~14:08 에 고침). 404 의 원인은 미확인이며 menu.csv ROUTE_PATH 'demand/shipment-request-ssp0046' 과 페이지 폴더 index.ts 는 둘 다 있음. 남은 결함은 같은 방법의 진입 재확인 65.1초, 엔진 점검 76.1초 뒤에야 진입 실패를 아는 순서, 판정 줄과 다음 할 일이 진입 실패를 말하지 않는 것, 작업 목록 끝 표기 'done · 실패 1'이며 5건을 올림."
 }

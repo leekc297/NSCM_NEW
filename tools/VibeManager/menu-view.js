@@ -8,6 +8,8 @@
 //   · 메뉴 이름·고정 문구는 언어 설정 vibeManager.language 를 따른다(ko = 한글 · en = 영문). 괄호 설명은 두 언어 모두 화면에서 뺀다.
 //   · 구 트리는 설정 vibeManager.menuStyle = "tree" 로 되돌릴 수 있다(뷰 vibeManager.menuTree).
 const vscode = require('vscode');
+// 개선안 20261202171748_SELF(VM 멀티 프로젝트 P2): 지금 프로젝트 id(paths().project.id, 없으면 NSCM)
+const projIdOf = api => { try { return String(((api.paths() || {}).project || {}).id || 'NSCM'); } catch { return 'NSCM'; } };
 
 // ───────────────────────── 단일 색상 아이콘 (24×24 · stroke=currentColor) ─────────────────────────
 const C9 = '<circle cx="12" cy="12" r="9"/>';
@@ -162,7 +164,7 @@ class MenuViewProvider {
     this.api = api; this.view = null; this.reg = new Map(); this.seq = 0; this.timer = null; this.unmapped = new Set();
     api.menuTree.onDidChangeTreeData(() => this.changed());
   }
-  changed() { if (!this.view) return; const lang = this.api.paths().language === 'ko' ? 'ko' : 'en'; if (this.lang && lang !== this.lang) { try { this.view.webview.html = this.html(); } catch { } return; } clearTimeout(this.timer); this.timer = setTimeout(() => { try { this.view.webview.postMessage({ type: 'changed' }); } catch { } }, 150); }
+  changed() { if (!this.view) return; const lang = this.api.paths().language === 'ko' ? 'ko' : 'en'; if ((this.lang && lang !== this.lang) || (this.pid != null && projIdOf(this.api) !== this.pid)) { try { /* 프로젝트가 바뀌면 웹뷰 상태 칸(boot.pid)이 달라 다시 그림 */ this.view.webview.html = this.html(); } catch { } return; } clearTimeout(this.timer); this.timer = setTimeout(() => { try { this.view.webview.postMessage({ type: 'changed' }); } catch { } }, 150); }
   resolveWebviewView(view) {
     this.view = view; view.webview.options = { enableScripts: true };
     view.webview.html = this.html();
@@ -214,8 +216,8 @@ class MenuViewProvider {
   html() {
     const nonce = Array.from({ length: 24 }, () => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 62)]).join('');
     // 메뉴 이름을 영문으로 통일했으므로(사용자 지시) 메뉴 안 고정 문구도 영문
-    EN = this.api.paths().language !== 'ko'; this.lang = EN ? 'en' : 'ko';
-    const boot = { icons: ICONS, s: EN
+    EN = this.api.paths().language !== 'ko'; this.lang = EN ? 'en' : 'ko'; this.pid = projIdOf(this.api);
+    const boot = { icons: ICONS, pid: this.pid, s: EN
       ? { search: 'Search menu', back: 'Back', empty: 'No items', none: 'No matches', noroot: 'Project root not found. Set vibeManager.projectRoot.', settings: 'Open Settings', toggle: 'Toggle hook on/off', open: 'Open', needId: 'Needs a screen ID' }
       : { search: '메뉴 검색', back: '뒤로', empty: '항목이 없습니다', none: '검색 결과가 없습니다', noroot: '프로젝트 루트를 찾지 못했습니다. 설정 vibeManager.projectRoot 를 지정하세요.', settings: '설정 열기', toggle: 'Hook 켜기/끄기', open: '열기', needId: '화면 ID 필요' } };
     return `<!doctype html><html lang="${this.lang}"><head><meta charset="utf-8">
@@ -307,9 +309,12 @@ h1{margin:0;font-size:14px;font-weight:600;letter-spacing:-.01em;line-height:1.2
 function client() {
   const vscode = acquireVsCodeApi();
   const B = JSON.parse(document.getElementById('boot').textContent); const S = B.s; const IC = B.icons;
-  let st = Object.assign({ tab: '', stack: [], fold: {}, closed: false }, vscode.getState() || {});
+  // 개선안 20261202171748_SELF: 웹뷰 상태 칸 = 프로젝트 id 별. NSCM(기본) = 종전 최상위, 그 밖 = 'p:<id>' 칸
+  const PK = (!B.pid || String(B.pid).toUpperCase() === 'NSCM') ? '' : 'p:' + B.pid;
+  const st0 = vscode.getState() || {};
+  let st = Object.assign({ tab: '', stack: [], fold: {}, closed: false }, PK ? (st0[PK] || {}) : st0);
   if (!st.fold || typeof st.fold !== 'object') st.fold = {};
-  const save = () => vscode.setState(st);
+  const save = () => { if (!PK) { vscode.setState(st); return; } const a = Object.assign({}, vscode.getState() || {}); a[PK] = st; vscode.setState(a); };
   let seq = 0; let cur = null; let lastKey = '';
   const $ = id => document.getElementById(id);
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };

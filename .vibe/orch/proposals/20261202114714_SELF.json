@@ -1,0 +1,28 @@
+{
+  "id": "20261202114714_SELF",
+  "at": "2026-12-02T11:47:14+09:00",
+  "ms": 1796179634540,
+  "source": "self",
+  "status": "pending",
+  "sig": "perf_check.py reply 가 vmw 업무 입력 _reply_inputs.json 의 회신 파일 목록을 읽게 함",
+  "title": "perf_check.py reply 가 VMW 업무 입력(_reply_inputs.json)의 회신 파일 목록을 읽게 함",
+  "evidence": "tools/Analysis/perf_check/perf_check.py 1131줄 reply 는 명령 인자 경로만 받음. job-runner.js 144~149줄 업무 입력은 inputsFile JSON 으로만 전달",
+  "targets": [
+    "tools/Analysis/perf_check/perf_check.py",
+    "tools/VibeManager/quick.json"
+  ],
+  "before_after": "회신 파일 = 출력 폴더 *_RESULT* 만 → quick.json perfbatchreply, perfuireply 에 jobInputs replies(type file, multi, optional) + inputsFile 추가, reply 가 그 파일의 경로 목록을 읽음",
+  "verify": "python tools/Analysis/perf_check/perf_check.py --selftest; node tools/VibeManager/test/t_perf_job.js",
+  "rollback": "두 파일의 .bak",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201172841_SELF",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261201165947_SELF"
+}

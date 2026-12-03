@@ -1,0 +1,45 @@
+--- 
++++ 
+@@ -22,3 +22,5 @@
+ HERE = os.path.dirname(os.path.abspath(__file__))
+-ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
++try:
++    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
++except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+ csv.field_size_limit(10 ** 8)
+--- 
++++ 
+@@ -23,3 +23,7 @@
+ 
+-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
++try:
++    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root, harness_file as _vc_hfile; ROOT = _vc_root()
++except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
++_ROOT0 = ROOT  # 자기 시험이 ROOT 를 임시 폴더로 바꿨는지 가리는 값(_harness_path)
++def _harness_path(): return _vc_hfile() if ROOT == _ROOT0 else os.path.join(ROOT, 'tools', 'Harness', 'harness.json')  # harness.json = vibe_ctx harness_file()(개선안 20261202234724_SELF)
+ P = lambda *a: os.path.join(ROOT, *a)
+@@ -687,3 +691,3 @@
+     try:
+-        root = json.load(open(P('tools', 'Harness', 'harness.json'), encoding='utf-8')).get('asisSrcRoot') or P('GSCM')
++        root = json.load(open(_harness_path(), encoding='utf-8')).get('asisSrcRoot') or P('GSCM')
+     except (OSError, ValueError):
+@@ -712,3 +716,3 @@
+     try:
+-        root = json.load(open(P('tools', 'Harness', 'harness.json'), encoding='utf-8')).get('asisSrcRoot') or P('GSCM')
++        root = json.load(open(_harness_path(), encoding='utf-8')).get('asisSrcRoot') or P('GSCM')
+     except (OSError, ValueError):
+@@ -2328,3 +2332,3 @@
+         try:
+-            _hp = json.load(open(P('tools', 'Harness', 'harness.json'), encoding='utf-8-sig')).get('paths') or {}
++            _hp = json.load(open(_harness_path(), encoding='utf-8-sig')).get('paths') or {}
+         except (OSError, ValueError):
+@@ -2631,3 +2635,3 @@
+             try:
+-                _rt = json.load(open(P('tools', 'Harness', 'harness.json'), encoding='utf-8')).get('asisSrcRoot') or P('GSCM')
++                _rt = json.load(open(_harness_path(), encoding='utf-8')).get('asisSrcRoot') or P('GSCM')
+             except (OSError, ValueError):
+@@ -2980,3 +2984,3 @@
+         try:
+-            _ja = json.load(open(P('tools', 'Harness', 'harness.json'), encoding='utf-8-sig')).get('llmJudgeApply', False)
++            _ja = json.load(open(_harness_path(), encoding='utf-8-sig')).get('llmJudgeApply', False)
+         except (OSError, ValueError):

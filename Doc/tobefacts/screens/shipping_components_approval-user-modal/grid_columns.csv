@@ -1,0 +1,5 @@
+﻿"page_key","menu_id","file","line","in_function","context","binding","header","width","visible","isReadOnly","dataType","format","other_props","via"
+"shipping/components/approval-user-modal","","features/shipping/src/components/approval-user-modal/ApprovalUserModal.tsx","98","(module)","POPUP_COLUMNS","USERID","User ID","80","true","","","","horzAlgnCd visible","meta-shape"
+"shipping/components/approval-user-modal","","features/shipping/src/components/approval-user-modal/ApprovalUserModal.tsx","106","(module)","POPUP_COLUMNS","USERNAME","User Name","120","true","","","","horzAlgnCd visible","meta-shape"
+"shipping/components/approval-user-modal","","features/shipping/src/components/approval-user-modal/ApprovalUserModal.tsx","114","(module)","POPUP_COLUMNS","USERNAME_E","English Name","120","true","","","","horzAlgnCd visible","meta-shape"
+"shipping/components/approval-user-modal","","features/shipping/src/components/approval-user-modal/ApprovalUserModal.tsx","122","(module)","POPUP_COLUMNS","DEPT_NAME","Dept Name","240","true","","","","horzAlgnCd visible","meta-shape"

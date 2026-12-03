@@ -1,0 +1,53 @@
+{
+ "proposal": {
+  "id": "20261202204509_SELF",
+  "title": "26 결과 폴더 밖 변경 판정, Git 동작 차이",
+  "evidence": "요청 '결과 폴더 밖 변경 판정' 문단, p2/changed_outside.md·git_same.md 방식",
+  "targets": [
+   "Doc/vm_multi_project/p3/changed_outside.md (신규)",
+   "Doc/vm_multi_project/p3/git_same.md (신규)"
+  ],
+  "before_after": "없음 → 이번 항목 changed_files 와 다른 세션·.vibe/orch·user_checks.json·user_rules.json·도구 부산물 구분. vibe/project.json git 항목과 원격·로컬 git 설정 전후 같음",
+  "verify": "P3 밖 변경 = 신규 도구 3개, 시험 1개, 결정 기록 1개만. git 설정 차이 0",
+  "sig": "n 결과 폴더 밖 변경 판정 git 동작 차이",
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xx"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": false,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "fail",
+    "note": "python -u %TEMP%/p3_outside/p3_outside.py before2(23:13:19) / after2(23:14:47): cf_out 4건 = tools/VibeManager/vibe-merge.js, tools/Harness/vibe_merge.py(신규 도구 2개), tools/VibeManager/test/t_vibe_merge.js(시험 1개), Doc/verify/_TWO_SCREENS_DECISIONS.md(결정 기록 1개), cf_out_not_in_after []. 기대 신규 도구 3개와 1개 다름. 항목 1~25 개선안 targets 의 결과 폴더 밖 대상도 같은 4건(204453, 204454, 204455, 204504_SELF_2)이라 기대값 3개가 문구 오류. 정정 개선안 20261202224331_SELF 대기"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "note": "같은 스크립트: NSCM/nscm-fe/nscm-be .git/config, ~/.gitconfig sha16 반영 전 9e88c6a4d0cf6747/30a7c19101d6d8e9/3892fb9a9a3fba75/062f801b2fba660b → 반영 뒤 같음. remote.origin.url, remote.common.url, pushurl no_push, credential username P2 값 8건과 같음. remotes 로그 20:36:57 이후 수정 0건(push 0, fetch 0). project.json git sha256 d698f1c6... 반영 전후, P2 와 같음"
+   }
+  ],
+  "changed_files": [
+   "Doc/vm_multi_project/p3/changed_outside.md",
+   "Doc/vm_multi_project/p3/git_same.md"
+  ],
+  "verify_result": "반영 전 2026-12-02 23:13:19: git status 48,290줄, 시작 뒤 628줄(p3 183, .vibe/orch 425, 백업 3, 다른 작업 12, 미확인 1, P3 밖 changed_files 4건), git 설정 차이 0 → 반영 뒤 23:14:47: 48,292줄, 시작 뒤 630줄(p3 185 = changed_outside.md, git_same.md 추가), P3 밖 4건 같음, git 설정 차이 0. tools/Docs/doc_style.py 23:15:08 changed_outside.md 문장 57 위반 0, git_same.md 문장 24 위반 0",
+  "note": "v1 불합격 사유는 검증 문구 기대값(신규 도구 3개)이고, 측정값(2개)은 계획한 targets 와 같음. 22:39 1차 시도와 같은 결과이고 기대값 정정 개선안 20261202224331_SELF 가 반영되면 합격 조건 충족. 대조 스크립트에 항목 20~24 개선안 5개(204505, 204505_SELF_2, 204506, 204507, 204507_SELF_2)를 더해 대상 개선안 25개, changed_files 합 82건으로 다시 셈. 기록 보완 1건(20261202204456_SELF changed_files 에 confirmed_base.csv 빠짐)과 귀속 미확인 1건(tools/Harness/gate_baseline.tsv)은 문서에 적고 고치지 않음. 1차 시도 보관본 .bak_failed 2개는 그대로 둠. doc_style.py 가 Doc/_doc_style 아래 검사 결과 파일을 남김(검사 부산물)."
+ },
+ "gate": null,
+ "history": [
+  "22:43:33 VMO: 반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261202224331_SELF, 20261202224332_SELF",
+  "22:43:33 VMO: 대상 밖 새 파일 2개 치움(이름 끝 .bak_failed_20261202204509_SELF): Doc/vm_multi_project/p3/changed_outside.md, Doc/vm_multi_project/p3/git_same.md",
+  "22:43:33 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 반영 전 22:40:34: git status 48,275줄, 시작 뒤 611줄(p3 173, .vibe/orch 417, .vibe 그 밖 5, tools/VibeManager 9, tools/Harness 2, Doc/verify 1, Doc/_doc_style 1, .bak 3), P3 밖 changed_files 4건 → 반영 뒤 22:42:29: 611줄(p3 176 = +changed_outside.md, git_same.md, gate1_run_all.txt(항목 20), .v · AI 편집만 되돌림(대상 파일 0개) · 1건씩 다시(실패로 세지 않음)",
+  "23:12:16 VMO 자동(게이트 통과 조건): 승인",
+  "23:12:24 VMO: 반영 전 게이트: 구문 검사 67개 파일 실패 11, 시험 168/168개 파일 통과(PASS 4003, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 23:12:06), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261202_self2312",
+  "23:12:28 VMO: 반영 시작",
+  "23:15:30 VMO: 반영 실패. 검증 실패: 실행한 항목 실패 1건(v1). 반영 전 2026-12-02 23:13:19: git status 48,290줄, 시작 뒤 628줄(p3 183, .vibe/orch 425, 백업 3, 다른 작업 12, 미확인 1, P3 밖 changed_files 4건), git 설정 차이 0 → 반영 뒤 23:14:47: 48,292줄, 시작 뒤 630줄(p3 185 = changed_outside. · 대상 파일 0개 복원",
+  "23:15:30 VMO: 대상 밖 새 파일 2개 치움(이름 끝 .bak_failed_20261202204509_SELF): Doc/vm_multi_project/p3/changed_outside.md, Doc/vm_multi_project/p3/git_same.md"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261202204509_SELF"
+}

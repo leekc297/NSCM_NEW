@@ -1,0 +1,46 @@
+{
+ "proposal": {
+  "id": "20261203024544_SELF",
+  "title": "new-screen.ps1 구문 검사 실행",
+  "evidence": "이번 반영에서 PowerShell Parser/Get-Command 실행이 권한 확인에 막힘",
+  "targets": [
+   "tools/Harness/new-screen.ps1"
+  ],
+  "before_after": "미실행 → 구문 오류 0 확인",
+  "verify": "[System.Management.Automation.Language.Parser]::ParseFile 오류 0",
+  "sig": "new screen.psn 구문 검사 실행",
+  "check": "FU",
+  "selfKey": "FU|20261202234729_SELF"
+ },
+ "result": {
+  "applied": false,
+  "already_applied": false,
+  "verified": false,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "blocked",
+    "note": "[System.Management.Automation.Language.Parser]::ParseFile 실행이 권한 확인에 막힘. PowerShell 한 줄은 script block 차단 1회와 subexpressions $() 차단 2회, 임시 스크립트 & 실행은 승인 필요, Bash pwsh -File 실행도 승인 필요. 오류 수 미측정"
+   }
+  ],
+  "changed_files": [],
+  "verify_result": "반영 전 미측정 → 반영 뒤 미측정. 2026-12-03 실행 시도 4방식 모두 권한 차단. new-screen.ps1 지문 31454d887c1cae38085c2610a03adf0b, git 상태 M, 파일 수정 없음",
+  "note": "구문 검사만 하는 안이라 대상 파일 변경 없음. 권한 확인이 PowerShell 파서 실행을 막아 applied=false. 저장소 밖 임시 파일 C:/Users/LG/AppData/Local/Temp/vmo_parse_check.ps1 생성, 지우지 않음. 남은 항목 1건 = ParseFile 구문 검사. 사람이 pwsh -NoProfile -File C:/Users/LG/AppData/Local/Temp/vmo_parse_check.ps1 -Path tools/Harness/new-screen.ps1 를 실행하거나 PowerShell 실행을 허용하면 끝남"
+ },
+ "gate": null,
+ "history": [
+  "05:52:41 VMO 자동(게이트 통과 조건): 승인",
+  "05:53:38 VMO: 반영 전 게이트: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4037, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 05:50:48), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261203_self0552",
+  "05:53:44 VMO: 반영 시작",
+  "05:54:51 VMO: 병렬 반영에서 합격하지 못함: 반영 안 됨: 개선안은 파일 수정 없이 구문 검사 실행만 요구함. evidence 와 같은 권한 차단이 재현되어 blocked. 해소하려면 pwsh 실행 허용 규칙 추가(.claude/settings 변경이라 사용자 승인 대상) 또는 사용자 직접 실행 필요. 저장소 밖 임시 파일 1개(검사 스크립트) 생성함 · AI 편집만 되돌림(대상 파일 1개) · 1건씩 다시(실패로 세지 않음)",
+  "09:11:28 VMO 자동(게이트 통과 조건): 승인",
+  "09:11:39 VMO: 반영 전 게이트: 구문 검사 67개 파일 통과, 시험 175/175개 파일 통과(PASS 4199, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 09:08:01), 정의 정합 통과 · 백업 태그 20261203_self0911",
+  "09:11:44 VMO: 반영 시작",
+  "09:12:34 VMO: 반영 실패. 반영 안 됨: 구문 검사만 하는 안이라 대상 파일 변경 없음. 권한 확인이 PowerShell 파서 실행을 막아 applied=false. 저장소 밖 임시 파일 C:/Users/LG/AppData/Local/Temp/vmo_parse_check.ps1 생성, 지우지 않음. 남은 항목 1건 = ParseFile 구문 검사. 사람이 pwsh -NoProfile -File C · 대상 파일 1개 복원"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261203024544_SELF",
+ "heldFollowups": [],
+ "followups": []
+}

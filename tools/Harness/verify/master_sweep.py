@@ -11,7 +11,10 @@
 """
 import csv, json, os, re, sys, time
 
-_HERE_ = os.path.dirname(os.path.abspath(__file__)); _ROOT_ = os.path.abspath(os.path.join(_HERE_, '..', '..', '..'))
+_HERE_ = os.path.dirname(os.path.abspath(__file__))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; _ROOT_ = _vc_root()
+except Exception: _ROOT_ = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 CACHE_PATH = os.path.join(_ROOT_, 'Doc', 'verify', '_master_sweep_cache.json'); CACHE_TTL_SEC = 12 * 3600
 try:
     _CACHE = json.load(open(CACHE_PATH, encoding='utf-8')) if os.path.exists(CACHE_PATH) else {}
@@ -31,7 +34,10 @@ def _cache_save():
     except OSError:
         pass
 
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+HERE = os.path.dirname(os.path.abspath(__file__))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn')); sys.path.insert(0, HERE)
 from facts_sortrules import strip_comments  # noqa: E402  # SQL 주석 제거(T37)
 csv.field_size_limit(10 ** 8)

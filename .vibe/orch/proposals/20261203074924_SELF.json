@@ -1,0 +1,30 @@
+{
+  "id": "20261203074924_SELF",
+  "at": "2026-12-03T07:49:24+09:00",
+  "ms": 1796251764921,
+  "source": "self",
+  "status": "pending",
+  "sig": "bn 원장에 묶음n tools/harness 최상위 n파일이 들어 있어 bn 게이트 실패 때 되돌리기가 묶음n 변경을 지움",
+  "title": "B1 원장에 묶음6 tools/Harness 최상위 19파일이 들어 있어 B1 게이트 실패 때 되돌리기가 묶음6 변경을 지움",
+  "evidence": "Doc/vm_multi_project/p4/B1/_status_after.txt 07:45:47: 원장 212개 중 다름 202 = verify 183 + tools/Harness/actions-checklist.js, check-pkg.js, check.js, gap.js, gen-pkg.js, gen-register-sql.js, gen.js, mine-examples.js, new-screen.ps1, pipeline.js, plan_release.js, plan_state.py, refs/build_search_cond.py, repair-loop.js, snapshot.js, suggest-rules.js, test/t_gen_check_smoke.js, vibe_ctx.py, vibe_merge.py(묶음6 20261202234729_SELF 반영분). p4_bundle.py cmd_revert 는 원장과 다른 파일 전부를 원장 사본으로 되돌림(166~180줄)",
+  "targets": [
+    "Doc/vm_multi_project/p4/p4_bundle.py",
+    "Doc/vm_multi_project/p4/B1/ledger.json"
+  ],
+  "before_after": "B1 게이트 실패 → 원장과 다른 202파일 되돌림(묶음6 19파일 포함) → B1 되돌리기는 tools/Harness/verify 183파일로 한정(ledger 에서 묶음6 대상 제외 또는 revert 에 --only 접두어 인자)",
+  "verify": "python -u Doc/vm_multi_project/p4/p4_bundle.py status B1 → 지금 '원장과 다름 202개'(07:45:47). 변경 뒤 기대: B1 대상 다름 183개, 묶음6 19파일은 B1 되돌리기 대상 아님. 반영 전 미측정 항목 없음",
+  "rollback": "p4_bundle.py 와 ledger.json 을 VMO 백업(.bak)으로 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261203020146_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796259339682,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

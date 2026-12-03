@@ -9,8 +9,11 @@
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const ROOT = path.resolve(__dirname, '..', '..');
+// 2026-12-03 VMO 20261202234729_SELF: 프로젝트 루트 = vibe-ctx.projectRoot(), harness.json = vibe-ctx.harnessFile()(NSCM = 종전 tools/Harness/../.. 와 tools/Harness/harness.json). 해석 실패 = 종전 계산
 const VM = path.resolve(__dirname, '..', 'VibeManager');
+const CTX = (() => { try { const c = require(path.join(VM, 'vibe-ctx')); return { root: c.projectRoot(), harness: c.harnessFile() }; } catch (_) { return null; } })();
+const ROOT = CTX ? CTX.root : path.resolve(__dirname, '..', '..');
+const HARNESS_REL = CTX ? path.relative(CTX.root, CTX.harness).split(path.sep).join('/') : 'tools/Harness/harness.json';
 
 /** root 의 계획을 planRelease 로 정리. 반환 { r, errs }. planRelease 가 삼키는 오류는 errlog 구독으로 받음 */
 function release(root) {
@@ -31,7 +34,7 @@ function dryRelease(root) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'planrel-dry-'));
   try {
     const copy = rel => { const from = path.join(root, rel); if (!fs.existsSync(from)) return; const to = path.join(tmp, rel); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(from, to); };
-    copy('tools/Harness/plan_state.json'); copy('tools/Harness/harness.json');
+    copy('tools/Harness/plan_state.json'); copy(HARNESS_REL);
     const pd = '.vibe/orch/proposals';
     if (fs.existsSync(path.join(root, pd))) for (const n of fs.readdirSync(path.join(root, pd))) if (n.endsWith('.json')) copy(`${pd}/${n}`);
     return release(tmp);

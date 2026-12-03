@@ -1,0 +1,40 @@
+{
+  "id": "20261203_001955_R12_ALL",
+  "at": "2026-12-03T00:19:55+09:00",
+  "ms": 1796224795580,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S2 시험: t_log_retention.js 실패",
+  "screen": "",
+  "sig": "R12|S2|t_log_retention.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "exit 1 · PASS 13 · FAIL 1 · FAIL 다음 날 분할 = _part10_20261202 생김, 12일 지난 _part9_20261120 지움 [\"2026-12-01T09-00-00_NSCM_BE_part1_20261201.log\",\"2026-12-01T09-00-00_NSCM_BE_part9_20261120.log\"] / SOME FAIL",
+  "evidence": {
+    "check": "S2",
+    "key": "S2|t_log_retention.js",
+    "file": "t_log_retention.js",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-03T00:22:56+09:00",
+      "by": "VMO",
+      "what": "에이전트 담당 아님: 규칙 R12 은 agentRules(R1, R2, R3, R4, R5, R10, R11, R13, R14) 밖. 사건은 열린 채 둠"
+    },
+    {
+      "at": "2026-12-03T00:32:02+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "handler": {
+    "by": "selfdiag",
+    "ref": "",
+    "at": "2026-12-03T00:22:56+09:00"
+  },
+  "progressAt": "2026-12-03T00:22:56+09:00"
+}

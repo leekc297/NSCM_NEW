@@ -16,7 +16,9 @@
                                  · tobe_ref '수동 결정(AI·근거 확인) …' — 확인 실패면 반영하지 않고 판정필요로 남긴다
 """
 import csv, os, re, sys, json, collections, datetime
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 DOC = os.path.join(ROOT, 'Doc')
 csv.field_size_limit(10 ** 8)
 rdcsv = lambda p: list(csv.DictReader(open(p, encoding='utf-8-sig'))) if os.path.exists(p) else []

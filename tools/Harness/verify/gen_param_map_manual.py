@@ -9,7 +9,10 @@ status 가 MANUAL 로 시작하는 행은 gen_param_map.py 가 다시 돌아도 
 입력 Doc/tobefacts/db/proc_params.csv · Doc/asisfacts/db/db_params.csv · 출력 tools/Harness/rules/param_map.csv(덧붙임)
 """
 import csv, os, re, sys
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+HERE = os.path.dirname(os.path.abspath(__file__))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 try: sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 except Exception: pass
 P = lambda *a: os.path.join(ROOT, *a)

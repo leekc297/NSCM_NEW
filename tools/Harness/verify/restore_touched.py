@@ -11,7 +11,10 @@
 """
 import csv, datetime, json, os, sys
 
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+HERE = os.path.dirname(os.path.abspath(__file__))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
 ACCOUNT = (os.environ.get('E2E_RESTORE_ACCOUNT') or 'minyonglee1').lower()  # 2026-11-03 명부 계정 실저장(시나리오 user 열) 복원
 

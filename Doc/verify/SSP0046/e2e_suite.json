@@ -1,0 +1,41 @@
+{
+ "crud": {
+  "mode": "admin",
+  "mode_src": "기본(계정 1개 · 사용자 지시 2026-10-27)",
+  "at": "2026-12-02 14:19:38",
+  "measured_at": "2026-12-02 14:19:38",
+  "ran": true,
+  "rc": 1,
+  "fresh": true,
+  "rows": 1,
+  "passed": 0,
+  "sec": 320.3,
+  "reason": "실행 · FAIL 포함(판정 반입)"
+ },
+ "auth": {
+  "mode": "admin",
+  "mode_src": "기본(계정 1개 · 사용자 지시 2026-10-27)",
+  "at": "2026-12-02 14:24:59",
+  "measured_at": "2026-12-02 14:24:59",
+  "ran": true,
+  "rc": 0,
+  "fresh": true,
+  "rows": 1,
+  "passed": 1,
+  "sec": 38.6,
+  "reason": "실행 · 전부 PASS"
+ },
+ "authcrud": {
+  "mode": "admin",
+  "mode_src": "기본(계정 1개 · 사용자 지시 2026-10-27)",
+  "at": "2026-12-02 14:25:37",
+  "measured_at": "2026-12-02 14:25:37",
+  "ran": true,
+  "rc": 1,
+  "fresh": true,
+  "rows": 1,
+  "passed": 0,
+  "sec": 70.8,
+  "reason": "실행 · FAIL 포함(판정 반입)"
+ }
+}

@@ -1,0 +1,153 @@
+{
+  "id": "20261203002427_SELF",
+  "at": "2026-12-03T00:24:27+09:00",
+  "ms": 1796225067694,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/orch batch.js|batchjob항목재시도가상한batchretrymaxn에닿으면조용히건너뛰",
+  "title": "사용자 지시 R372 같은 문제: tools/VibeManager/orch-batch.js:286 BATCH JOB 항목 재시도가 상한(batchRetryMax 2)에 닿으면 조용히 건너뛰어 대기 사유, 사람 확인 표시가 남지 않음. 상한도 harness.js",
+  "evidence": "규칙 R372 \"VMO 는 사용자 지시 없이 BATCH JOB 항목 실패를 사건으로 올려 원인 확인, 보완 뒤 그 항목을 다시 실행하고, 재시도 횟수는 작업마다 2번까지로 두며 3번째 실패면 대기 사유와 함께 멈춤\" (원래 지시 2026-12-02 20:52 \"batch job실행 중 실패 발생 시 원인 확인해서 보완 후 재시도 하도록 기능 추가해주세요\") · tools/VibeManager/orch-batch.js:286 if ((Number(q0.batchRetryN) || 0) >= max) continue;",
+  "targets": [
+    "tools/VibeManager/orch-batch.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_retry.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_preflight_batch_deps.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js"
+  ],
+  "before_after": "286줄 상한 도달 때 q.needsUser = true, q.waitNote = 'BATCH JOB 재시도 n/max 뒤 3번째 실패, 사람 확인 필요', history 1줄, x.say 알림을 남기고 저장함(한 번만). 상한 = require('./orch-ledger').rerunMax() 를 기본값으로 쓰고 batchRetryMax 는 덮어쓸 때만 씀. 재시도 합계는 batchRetryN + retryN 으로 세어 orch-selfcheck repairDue 도 같은 상한을 넘으면 진단하지 않고 같은 대기 사유를 남기게 맞춤",
+  "verify": "node --check tools/VibeManager/orch-batch.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orch-batch.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03T07:12:24+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T07:12:31+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 173/173개 파일 통과(PASS 4135, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 07:11:10), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261203_self0712"
+    },
+    {
+      "at": "2026-12-03T07:12:36+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 07:18:38",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203071837_SELF"
+    },
+    {
+      "at": "2026-12-03T07:20:43+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 173/173개 파일 통과(PASS 4139, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-batch.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-03T07:20:43+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03. node --check orch-batch.js: CHECK_OK → CHECK_OK. run_all.js: PASS 4135 FAIL 0 (173/173) → PASS 4139 FAIL 0 (173/173), 07:18:09. doc_style.py orch-batch.js --quiet: '위반 0' → 'orch-batch.js | 문장 118 | 위반 0 |'. t_orch_batch_retry.js 단독: ALL PASS 22건(새 확인 4건: 상한 뒤 실패 = needsUser + 대기 사유, his · 변경 3개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-03T07-12-37_claude_orch.log",
+      "sec": 358,
+      "costUsd": 1.0224152000000002,
+      "files": [
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/test/t_orch_batch_retry.js"
+      ]
+    },
+    {
+      "at": "2026-12-03T07:25:51+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-03T07:24:58+09:00"
+    }
+  ],
+  "plain": {
+    "what": "VMO 는 사용자 지시 없이 BATCH JOB 항목 실패를 사건으로 올려 원인 확인, 보완 뒤 그 항목을 다시 실행하고, 재시도 횟수는 작업마다 2번까지로 두며 3번째 실패면 대기 사유와 함께 멈춤 규칙을 tools/VibeManager/orch-batch.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R372|tools/VibeManager/orch-batch.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_retry.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_preflight_batch_deps.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796249543120,
+  "autoFp": "8eacb950bf",
+  "applyStartMs": 1796249556343,
+  "verifyJudge": {
+    "at": "2026-12-03T07:18:38+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 173/173개 파일 통과(PASS 4139, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261203_self0712",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-batch.js"
+  ],
+  "appliedMs": 1796250043239,
+  "synced": [
+    "orch-batch.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/orch-batch.js → CHECK_OK(반영 전, 반영 뒤 같음). node tools/VibeManager/test/run_all.js tools/VibeManager → 반영 전 'ALL OK 파일 173/173 PASS 4135 FAIL 0'(07:13:16~07:15:19) → 반영 뒤 'ALL OK 파일 173/173 PASS 4139 FAIL 0'(07:16:08~07:18:09), t_orch_batch_retry.js PASS 22. orch-batch.js 는 웹뷰 파일이 아니라서 t_webview_syntax 는 해당 없음(run_all 안에서 같이 통과)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-batch.js",
+      "tools/VibeManager/test/t_orch_batch_retry.js"
+    ],
+    "verify_result": "2026-12-03. node --check orch-batch.js: CHECK_OK → CHECK_OK. run_all.js: PASS 4135 FAIL 0 (173/173) → PASS 4139 FAIL 0 (173/173), 07:18:09. doc_style.py orch-batch.js --quiet: '위반 0' → 'orch-batch.js | 문장 118 | 위반 0 |'. t_orch_batch_retry.js 단독: ALL PASS 22건(새 확인 4건: 상한 뒤 실패 = needsUser + 대기 사유, history 1줄과 알림 1건, 다음 차례에 다시 남기지 않음, rerunMax 1 + 진단 재시도 1회 = 사람 확인)",
+    "note": "retryFailed: 상한 = retryMax()(harness orch.batchRetryMax 가 있으면 그 값, 없으면 orch-ledger rerunMax, 기본 2). DEF 의 batchRetryMax 2 삭제. 합계 = batchRetryN + retryN. 상한 도달 + apply-failed 이면 needsUser true, waitNote 'BATCH JOB 재시도 n/max 뒤 n+1번째 실패, 사람 확인 필요', history 1줄, x.say 1건, 저장. needsUser 가 붙은 항목은 285줄 조건으로 다시 처리하지 않음. 고치지 않은 새 시험을 돌려 실패하는지 보는 확인은 하지 않음. orch-selfcheck.js repairDue 를 같은 상한으로 맞추는 일은 대상 파일 밖이라 followups 로 올림.",
+    "followups": [
+      {
+        "title": "orch-selfcheck.js repairDue 를 BATCH JOB 재시도 상한(rerunMax, batchRetryN + retryN 합계)으로 맞추고 상한 뒤에는 진단하지 않고 같은 대기 사유를 남김",
+        "evidence": "tools/VibeManager/orch-selfcheck.js:1032 const repairDue = p => !p.repair || (p.repair.decision === 'retry' && (p.retryN || 1) < 3 && !propState.repairAfterFail(p)); 상한이 고정값 3이고 batchRetryN 을 세지 않음. 개선안 20261203002427_SELF before_after 에 포함된 내용인데 targets 에 orch-selfcheck.js 가 없음",
+        "targets": [
+          "tools/VibeManager/orch-selfcheck.js"
+        ],
+        "before_after": "(p.retryN || 1) < 3 → (batchRetryN + retryN) < 상한(orch.batchRetryMax 가 있으면 그 값, 없으면 rerunMax). 상한 이상이면 진단하지 않고 needsUser = true, waitNote 'BATCH JOB 재시도 n/max 뒤 n+1번째 실패, 사람 확인 필요' 를 남김. orch-batch.js 의 retryMax, retriesOf 를 export 해서 같이 씀",
+        "verify": "node --check tools/VibeManager/orch-selfcheck.js · node tools/VibeManager/test/run_all.js tools/VibeManager",
+        "rollback": "tools/VibeManager/orch-selfcheck.js.bak_<날짜>",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261203002427_SELF",
+  "effectiveMs": 1796250298828,
+  "effectiveAt": "2026-12-03T07:24:58+09:00"
+}

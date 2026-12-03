@@ -1,7 +1,6 @@
 ﻿"page_key","menu_id","file","line","in_function","element","event","handler","via"
 "supply/plan-group-master","SCP0121","features/supply/src/pages/plan-group-master/components/modals/OwnerSelectModal.tsx","229","OwnerSelectModal","SearchArea","onSearch","handleSearch","jsx"
-"supply/plan-group-master","SCP0121","features/supply/src/pages/plan-group-master/components/modals/OwnerSelectModal.tsx","239","OwnerSelectModal","InputField","onChange","<arrow> setUserInput","jsx"
-"supply/plan-group-master","SCP0121","features/supply/src/pages/plan-group-master/components/modals/OwnerSelectModal.tsx","240","OwnerSelectModal","InputField","onKeyDown","<arrow> handleSearch","jsx"
+"supply/plan-group-master","SCP0121","features/supply/src/pages/plan-group-master/components/modals/OwnerSelectModal.tsx","240","OwnerSelectModal","InputField","onChange","<arrow> setUserInput","jsx"
 "supply/plan-group-master","SCP0121","features/supply/src/pages/plan-group-master/components/modals/OwnerSelectModal.tsx","279","OwnerSelectModal","Button","onClick","handleMoveToUser","jsx"
 "supply/plan-group-master","SCP0121","features/supply/src/pages/plan-group-master/components/modals/OwnerSelectModal.tsx","286","OwnerSelectModal","Button","onClick","handleMoveToBase","jsx"
 "supply/plan-group-master","SCP0121","features/supply/src/pages/plan-group-master/components/modals/OwnerSelectModal.tsx","318","OwnerSelectModal","Button","onClick","handleConfirm","jsx"

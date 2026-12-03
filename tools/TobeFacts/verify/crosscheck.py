@@ -5,7 +5,18 @@ import sys, os, re, csv, json, collections
 args = sys.argv[1:]
 def opt(k, d=None):
     return args[args.index(k) + 1] if k in args else d
-fe = opt('--fe'); out = opt('--out'); cfgp = opt('--config', os.path.join(os.path.dirname(__file__), '..', 'tobefacts.json'))
+# 2026-12-03 VMO 20261203032755_SELF: --config 기본값 = vibe_ctx.tools_root()/TobeFacts(NSCM = 종전 값). import 실패 = 종전 계산
+def _tools_root():
+    tools = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    try:
+        hd = os.path.join(tools, 'Harness')
+        if hd not in sys.path:
+            sys.path.append(hd)
+        import vibe_ctx as _vc
+        return _vc.tools_root()
+    except Exception:
+        return tools
+fe = opt('--fe'); out = opt('--out'); cfgp = opt('--config', os.path.join(_tools_root(), 'TobeFacts', 'tobefacts.json'))
 cfg = json.load(open(cfgp, encoding='utf-8-sig'))
 # fe.js 와 같은 규칙: callProc 류·hooks 는 끝 이름(tail) 일치, http 는 점 포함 전체 이름 일치
 tails = set(s.split('.')[-1] for s in cfg['sinks']['callProc'] + cfg['sinks']['hooks'])

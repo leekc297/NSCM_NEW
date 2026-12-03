@@ -20,7 +20,9 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 csv.field_size_limit(10 ** 8)
 SESSION_POINT = [(re.compile(r'검증 보완|미검증 해소'), 'resolve'), (re.compile(r'자동 보완|🧯'), 'repair'), (re.compile(r'수선|이식|FE TODO|PKG'), 'port'),
                  (re.compile(r'개선안|자가진단|사건|incident', re.I), 'orch')]

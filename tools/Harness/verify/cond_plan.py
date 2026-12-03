@@ -18,7 +18,9 @@ import csv, datetime, hashlib, itertools, json, os, re, sys, time
 from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 P = lambda *a: os.path.join(ROOT, *a)  # noqa: E731
 sys.path.insert(0, HERE); sys.path.insert(0, P('tools', 'DbConn'))
 import dbconn, golden  # noqa: E402

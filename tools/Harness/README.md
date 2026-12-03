@@ -147,7 +147,7 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 ### 도구 등록부
 
 <!-- TOOL-REGISTRY:BEGIN -->
-> 자동 생성 — `python scripts/rules/inventory_check.py --write-registry` (2026-12-02 07:51 · 도구 300개 · 손 실행 46개). 직접 고치지 말고 다시 생성한다.
+> 자동 생성 — `python scripts/rules/inventory_check.py --write-registry` (2026-12-02 16:59 · 도구 301개 · 손 실행 44개). 직접 고치지 말고 다시 생성한다.
 > 진입 열: `체인 <단계>` = `run_verify.py`(CheckList) 가 그 단계에서 실행 · `VM <작업 id>` = `tools/VibeManager/steps.json` 작업 · `다른 도구가 사용` = import·호출만 · `손 실행` = 어떤 진입점에도 연결 없음(명령줄에서 직접).
 
 
@@ -205,7 +205,7 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | 도구 | 진입 | 머리말 첫 줄 |
 |---|---|---|
 | `asis_env_check.py` | VM S1.liveCheck | AS-IS 로컬 실행 환경 점검 (2026-11-12 · 승인 플랜 velvet-conjuring-lake P1) |
-| `asis_iis.cmd` | 다른 도구가 사용: asis_env_check.py, asis_live_auto.py | if not exist "%IIS%" ( echo [FAIL] IIS Express not found: %IIS% & exit /b 2 ) |
+| `asis_iis.cmd` | 다른 도구가 사용: asis_env_check.py, asis_live_auto.py, orch-mem.js | if not exist "%IIS%" ( echo [FAIL] IIS Express not found: %IIS% & exit /b 2 ) |
 | `audit_foxquery.py` | 손 실행(진입점 연결 없음) | AS-IS 소스가 호출하는 FoxQuery id ↔ FoxQuery/*.foxml 정의 대조 (2026-11-12) |
 | `force_asis_mssql.py` | 손 실행(진입점 연결 없음) | 로컬 AS-IS 실행 사본의 모든 DB 연결을 AS-IS MSSQL(.env.asis) 로만 강제 (2026-11-12 사용자 지시 "DB 연결은 AS-IS MSSQL 로만") |
 | `gen_foxquery_supplement.py` | 손 실행(진입점 연결 없음) | 코드는 호출하지만 FoxQuery 에 정의가 없고 DB 프로시저는 있는 id → 로컬 사본 foxml 에 보충 정의 생성 (2026-11-12) |
@@ -297,7 +297,7 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | `all_cols_check.py` | 체인 post | 전 컬럼 선택 조회 SQL 오류(2026-11-03 엔진 갭 EG213 · GAP-340 Forecast Info All ORA-01722 유형) |
 | `applicability.py` | 다른 도구가 사용: e2e_suite_ingest.py, judge.py | GENERAL(타 화면 결함 일반화)·DEFECT·CONFIRMED·RULE_SCREEN 행의 '이 화면 적용 여부'(2026-11-06 플랜 1-4) |
 | `asis_delete.py` | 다른 도구가 사용: _trace.spec.ts, asisdelete.selftest.js, gen_expect.py 외 1 | AS-IS Delete 동작 판정 단일 원천(2026-11-09 T173 — SSP0025 2·4번 허위 FAIL) |
-| `asis_fp.py` | 다른 도구가 사용: asis_live_auto.py, asis_live_screen.py, source_snap.py | AS-IS 실측 재사용 기준 = 원장 지문 (2026-11-20 사용자 지시) |
+| `asis_fp.py` | 다른 도구가 사용: asis_live_auto.py, asis_live_screen.py, run_verify.py 외 1 | AS-IS 실측 재사용 기준 = 원장 지문 (2026-11-20 사용자 지시) |
 | `asis_layout.py` | 다른 도구가 사용: judge.py | AS-IS 조회조건 패널 배치 순서 — 디자이너 LayoutControl 좌표(그룹 오프셋 누적) 기준 위→아래 줄, 줄 안 왼→오른 (2026-10-30 SCP0100 조치 필요 6번 계기 · 검사기 결함 T11) |
 | `asis_live.py` | 다른 도구가 사용: b7_check.py, checker_defect_scan.py, facts_auth.py 외 3 | AS-IS 실행되지 않는 코드(진입점 미연결 메서드) 판정 — 검사기 공통 (2026-10-30 SCP0041 조치 필요 3번 계기 · 검사기 결함 T4) |
 | `asis_live_auto.py` | 체인 diff | CheckList 실행 중 AS-IS 런처 자동 구동 (사용자 2026-11-13: "VM CHECKLIST 실행 시 AS-IS 실구동 런처 자동구동해서 필요한 데이터 취합") |
@@ -315,12 +315,12 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | `checker_regress.py` | 체인 docs | 검사기 자체 회귀(P3 · 2026-11-06 근본 보완 · W8 플랜 1-6 확장) — 골든 화면의 원장 판정 스냅숏을 기준으로, 검사기·공용 컴포넌트를 고친 뒤 판정이 어떻게 바뀌었는지 대조한다. |
 | `checklist_run.py` | VM S8.checklistRecheck·S8.checklistRun·S8.wlRound·S8.unverifiedGate 외 2 | VM 🔎 CheckList 체인의 1단계·3단계 실행기 (2026-11-18 사용자 지시) |
 | `checklist_selftest.py` | 다른 도구가 사용: mutate.ts | CheckList 자기검증(변이 시험) — 검사기가 오류를 실제로 잡는지 화면마다 기계적으로 증명 (2026-10-28) |
-| `chkspeed_scan.py` | 손 실행(진입점 연결 없음) | chkspeed_scan.py — CheckList 속도 저하 묶음 탐지(2026-11-30 사용자 지시 '탐지기 넣기' · VMO 작업 영역 CHKSPEED) |
+| `chkspeed_scan.py` | 다른 도구가 사용: test.ts | chkspeed_scan.py — CheckList 속도 저하 묶음 탐지(2026-11-30 사용자 지시 '탐지기 넣기' · VMO 작업 영역 CHKSPEED) |
 | `cleanup_marker.py` | 체인 post | 정합검증 CRUD 실제 저장 마커 행 정리 — 사내 DB(tobe)에서 E2E 마커 행과 그 저장이 연쇄로 만든 행을 백업 후 삭제(2026-10-24) |
 | `combo_branch_filter.py` | 다른 도구가 사용: eg_auth.spec.ts | AS-IS 조회조건 콤보가 BigFilter(SSP_BIGFILTER)를 거칠 때, 그 결과셋을 만드는 SP @Code 분기 본문의 ATTRIBUTE3 필터를 찾는다. |
 | `combo_live_check.py` | 체인 post | 콤보 응답 ↔ DB 최신 후보 대조(B7 · EG075 · DM-P1/DM-216) — Doc/verify/<ID>/combo_live.csv (2026-11-03) |
 | `combo_oracle.py` | 체인 post | 콤보 후보 AS-IS 원천 비교(W1 · B4 집합 / B3 순서) — Doc/verify/<ID>/combo_oracle.json (2026-10-24) |
-| `cond_plan.py` | 손 실행(진입점 연결 없음) | 조회조건 계획 생성기 — 사전 데이터 분석으로 시험에 쓸 조회조건과 시나리오를 만든다(2026-12-02 개선안 20261202070651_SELF). |
+| `cond_plan.py` | 체인 facts | 조회조건 계획 생성기 — 사전 데이터 분석으로 시험에 쓸 조회조건과 시나리오를 만든다(2026-12-02 개선안 20261202070651_SELF). |
 | `coverage.py` | 체인 post | 검사 커버리지 집계 — Doc/verify/<ID>/coverage.csv + 봉투 summary.coverage (2026-10-30 WP8-b · 검사기 결함 T13 "Playwright passed ≠ 판정") |
 | `criteria_build.py` | 다른 도구가 사용: judge.py, make_verify_docs.py, port_review.py 외 1 | 기준 원장(대조표 원장의 기준) 정리 — AS-IS 파싱 목록 · AS-IS 실측 목록 · TO-BE RULE 을 화면 요소에 묶는다 (2026-11-20 사용자 지시) |
 | `db_orphan_sessions.py` | 체인 docs·post | 검증 실행이 사내 Oracle 에 남긴 장시간 세션 찾기·종료 (2026-11-12 T250) |
@@ -345,7 +345,8 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | `doc_proof.py` | 다른 도구가 사용: doc_patterns.py, engine_audit.py, run_docs_batch.py | 3개 문서(defects_classified.csv) 기준 검증엔진 입증 현황 — 진행율의 단일 출처(2026-10-31 사용자: 감·예측 금지, 3개 문서 전체 확인 가능해야 함) |
 | `dup_audit.py` | 다른 도구가 사용: session_work_scan.py | CheckList 중복 실태표(2026-11-25 사용자 승인 플랜 '검사 대상 중복 제거' D0) |
 | `e2e_paths.py` | 다른 도구가 사용: e2e_suite.py, e2e_suite_ingest.py, judge.py 외 4 | e2e_paths — 화면별 E2E 결과·로그 위치 찾기 (2026-11-06 사용자 지시: 화면 ID 중간 폴더) |
-| `e2e_shard.py` | 다른 도구가 사용: _verify.spec.ts, eg_chain.py, langacct.ts 외 5 | 한 화면 E2E 나눠 동시 실행 (2026-11-20 D1 · 사용자 지시) |
+| `e2e_reuse.py` | 다른 도구가 사용: eg_chain.py, judge.py, run_verify.py | 본 E2E(_verify, _trace, _snap) 시험 단위 재사용 (2026-12-02 사용자 지시) |
+| `e2e_shard.py` | 다른 도구가 사용: _verify.spec.ts, e2e_reuse.py, eg_chain.py 외 7 | 한 화면 E2E 나눠 동시 실행 (2026-11-20 D1 · 사용자 지시) |
 | `e2e_suite.py` | 다른 도구가 사용: check-plan-before-test.ps1, e2e_suite_ingest.py, row_run.py 외 2 | CheckList 안에서 E2E 테스트 4종 실행 (2026-11-18 사용자 지시) |
 | `e2e_suite_ingest.py` | 다른 도구가 사용: e2e_suite.py, row_run.py, run_verify.py | E2E 테스트 결과 중 CheckList 판정에 들어가지 않던 기능 시험 → 원장 ES- 행 (2026-11-18 사용자 지시 |
 | `eg_chain.py` | 체인 eg | 엔진 갭 전용 검사기 실행(2026-11-01) — 팝업(eg_popup)·Division·권한(eg_auth). run_verify 가 화면 잠금을 쥔 채로 부른다(--tier all/slow) |
@@ -469,7 +470,7 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | `snap_validate.py` | 체인 post | 수신 스냅샷(snap/received) ↔ AS-IS 유래 기대(snap/expected) 대조 — 골든 승인 전 기계 검증(2026-11-06 플랜 3-4) |
 | `sort_check.py` | 체인 static | 결과 정렬(A6) 정적 대조 — AS-IS SP ORDER BY(sort_rules.csv) ↔ TO-BE PKG 프로시저 ORDER BY(사내오라클 ALL_SOURCE 새로 조회) (2026-10-26) |
 | `sort_ci_check.py` | 체인 post | 문자 정렬 키의 대소문자 무시·NULL 먼저 점검(2026-11-02 엔진 갭 EG034) |
-| `source_snap.py` | 다른 도구가 사용: delta_scope.py, engine_gate.py, run_verify.py | 화면 소스 기준선(지문) — 수정분 재점검의 바탕 (2026-11-20 사용자 지시) |
+| `source_snap.py` | 다른 도구가 사용: delta_scope.py, e2e_reuse.py, engine_gate.py 외 1 | 화면 소스 기준선(지문) — 수정분 재점검의 바탕 (2026-11-20 사용자 지시) |
 | `sources_extract.py` | VM S8.sources | 검증 지식 원천 xlsx 3개 → MD + 기계판독 CSV + 이미지 (누락 0 증명 포함) — Doc/verify/sources/ |
 | `sp_branch_check.py` | 체인 post | 저장 SP 검증 분기 대조(2026-11-01 엔진 갭 EG161) — AS-IS 저장 SP 의 오류 문구 ↔ TO-BE 저장 PROC·화면 코드 |
 | `sp_dml_check.py` | 체인 post | 저장 SP 쓰기 컬럼 대조(2026-11-01 엔진 갭 EG238·EG230·EG223) — AS-IS 저장 SP 가 쓰는 표·컬럼 ↔ TO-BE 저장 PROC |

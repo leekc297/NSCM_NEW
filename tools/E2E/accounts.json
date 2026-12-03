@@ -1462,7 +1462,7 @@
   ],
   "loginProbe": {
     "be": "http://localhost:8080",
-    "at": "2026-12-01T17:50:39.199Z",
+    "at": "2026-12-02T05:25:42.851Z",
     "ok": [
       "jaehun_cho",
       "minyonglee1",

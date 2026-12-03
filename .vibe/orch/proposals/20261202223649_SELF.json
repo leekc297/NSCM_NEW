@@ -1,0 +1,27 @@
+{
+  "id": "20261202223649_SELF",
+  "at": "2026-12-02T22:36:49+09:00",
+  "ms": 1796218609621,
+  "source": "self",
+  "status": "pending",
+  "sig": "tools/harness/prompts/examples n개 분류표 누락",
+  "title": "tools/Harness/prompts/examples 39개 분류표 누락",
+  "evidence": "Doc/vm_multi_project/p3/gate6_assets.json totals.roundtrip_missing_asset_file 39, 모두 tools/Harness/prompts/examples",
+  "targets": [
+    "Doc/vm_multi_project/p0/asset_class.csv"
+  ],
+  "before_after": "examples 39개 행 없음 → 분류 행 추가 후 항목 17 왕복 대상 포함",
+  "verify": "roundtrip.json files 564 → 603, diffCount 0",
+  "rollback": "추가 행 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202204508_SELF",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261202214435_SELF"
+}

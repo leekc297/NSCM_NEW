@@ -21,12 +21,23 @@
   tools/E2E/users.json         권한·Division 대표 사용자
 """
 import sys, os, re, csv, json, glob, datetime, collections
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+HERE = os.path.dirname(os.path.abspath(__file__))
+# 2026-12-03 VMO 20261202234728_SELF_2: 프로젝트 루트 = vibe_ctx.project_root(), 도구 폴더 = vibe_ctx.tools_root()(NSCM = 종전 tools/Docs/../.. 와 그 아래 tools). import 실패 = 종전 계산
+_HARNESS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'Harness')
+try:
+    if _HARNESS_DIR not in sys.path:
+        sys.path.append(_HARNESS_DIR)
+    import vibe_ctx as _vc
+    ROOT = _vc.project_root()
+    TOOLS = _vc.tools_root()
+except Exception:
+    ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+    TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 from openpyxl.cell.cell import ILLEGAL_CHARACTERS_RE
 import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'tools', 'Harness', 'verify'))  # asis_variant
+sys.path.insert(0, os.path.join(TOOLS, 'Harness', 'verify'))  # asis_variant
 from asis_variant import is_main  # 2026-11-09 T172: variant 'only' 화면(SSP 등 180) = 현행 — 판정 단일 원천
 
 TODAY = datetime.date.today().strftime('%Y-%m-%d')
@@ -124,7 +135,7 @@ class Screen:
         self.msg_map = {m['asis']: m for m in (read_json(os.path.join(G, 'msg_map.json'), {}) or {}).get('map', [])}
         self.ledger = rc(os.path.join(V, 'verify_ledger.csv'), '정합검증 원장')
         self.trace = {r['row_id']: r for r in read_csv(os.path.join(V, 'mapping_trace.csv'))}
-        self.users = read_json(os.path.join(ROOT, 'tools', 'E2E', 'users.json'), {}) or {}
+        self.users = read_json(os.path.join(TOOLS, 'E2E', 'users.json'), {}) or {}
         # 2026-10-27: 명부 영역 분리 — SCP·SSP 화면은 areas.SCP/SSP, 그 외(DM UI·공통 UI)는 areas.DM. 구 구조(최상위 divisions/admins)도 읽는다
         ar = self.users.get('areas') or {}
         self.roster_area = 'SCP' if ID.startswith('SCP') else 'SSP' if ID.startswith('SSP') else 'DM'
@@ -722,7 +733,7 @@ def flow_for(text):
     if re.search(r'Init|Load|Create|Layout|Form_', t, re.I): return 'DS'
     return 'ET'
 
-RULE_NAME = {r['rule_id']: r['name'] for r in read_csv(os.path.join(ROOT, 'tools', 'Harness', 'verify', 'detect_rules.csv'))}
+RULE_NAME = {r['rule_id']: r['name'] for r in read_csv(os.path.join(TOOLS, 'Harness', 'verify', 'detect_rules.csv'))}
 RULE_FLOW = {'A': 'SR', 'B': 'SC', 'C': 'IN', 'D': 'UP', 'E': 'SV', 'F': 'SV', 'G': 'SC', 'H': 'DS', 'I': 'DS', 'J': 'RD', 'K': 'SR', 'L': 'SR', 'M': 'ET', 'N': 'ET'}
 
 def add_leftovers(B, L):
@@ -972,11 +983,11 @@ def save(wb, ID, name, out):
     prefix = f'{ID}_{safe_name(name) or ID}_TestCases4'
     p = os.path.join(out, f'{prefix}_v{next_version(out, prefix)}.0.xlsx')
     try:  # 2026-11-13 문장 규칙 4·7 — 저장 직전 기호 정리(줄표·장식 기호·가운뎃점 나열) + '설명' 칸 개조식. 사용자 기입 칸은 그대로
-        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'tools', 'Docs')); import doc_style; doc_style.before_save(wb)
+        sys.path.insert(0, os.path.join(TOOLS, 'Docs')); import doc_style; doc_style.before_save(wb)
     except Exception as _e: print('[문장 규칙] ERROR 저장 전 정리 못함:', _e)
     wb.save(p)
     try:  # 2026-11-13 문장 규칙(수식어·아는 주어·번역투) 검사 — 보고만 하고 문서 생성은 막지 않는다(tools/Docs/doc_style.py)
-        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'tools', 'Docs')); import doc_style; doc_style.after_save(p)
+        sys.path.insert(0, os.path.join(TOOLS, 'Docs')); import doc_style; doc_style.after_save(p)
     except Exception as _e: print('[문장 규칙] ERROR 검사 못함:', _e)
     import doc_archive; doc_archive.archive_previous(p)  # 같은 UI 의 이전 버전 → <폴더>/old/ (2026-10-28 사용자)
     return p

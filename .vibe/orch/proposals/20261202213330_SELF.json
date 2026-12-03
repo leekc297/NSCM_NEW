@@ -1,0 +1,27 @@
+{
+  "id": "20261202213330_SELF",
+  "at": "2026-12-02T21:33:30+09:00",
+  "ms": 1796214810072,
+  "source": "self",
+  "status": "pending",
+  "sig": "tobe_rule_registry.csv 분류표 n행과 원문 n행 차이 n행 찾기",
+  "title": "tobe_rule_registry.csv 분류표 358행과 원문 357행 차이 1행 찾기",
+  "evidence": "python vibe_merge.py --compare: 원문 357행 모두 분류표 키와 맞음(분류표에 없음 0). 분류표 asset_class.csv 는 358행. inherit_format.md 7절에 늘어난 1행 출처 미확인으로 적힘",
+  "targets": [
+    "Doc/vm_multi_project/p0/asset_class.csv"
+  ],
+  "before_after": "분류표에만 있는 1행 미확인 → 그 행의 item_id 와 처리(삭제 또는 근거 기록) 확정",
+  "verify": "분류표 tobe_rule_registry.csv item_id 집합 - 원문 rule_id 집합 = 1건 확인",
+  "rollback": "분류표 이전 판 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202204455_SELF",
+  "kind": "fix",
+  "waitNote": ""
+}

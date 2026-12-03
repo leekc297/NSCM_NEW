@@ -1,7 +1,7 @@
 // condmemo(2026-12-01 행이 나온 조회조건 재사용) 자체 시험. 실패 1건이라도 있으면 exit 1
 const fs = require('fs'), path = require('path'), os = require('os');
 const ROOT = path.join(__dirname, '..', '..', '..');
-const ts = require(path.join(ROOT, 'nscm-fe', 'node_modules', 'typescript'));
+const ts = require(path.join((() => { try { const c = require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')), r = c.projectRoot(), fe = ((((c.loadProject(r) || {}).data || {}).paths) || {}).fe || 'nscm-fe'; return path.isAbsolute(fe) ? fe : path.join(r, fe); } catch { return path.join(ROOT, 'nscm-fe'); } })(), 'node_modules', 'typescript')); // VMO 20261202234727_SELF: FE 폴더 = vibe-ctx.js projectRoot + project.json paths.fe(NSCM = 종전 nscm-fe 폴더), 모듈 읽기 실패면 종전 경로
 const load = () => { const m = { exports: {} }; new Function('module', 'exports', 'require', '__dirname', ts.transpileModule(fs.readFileSync(path.join(__dirname, 'condmemo.ts'), 'utf8'), { compilerOptions: { module: 'commonjs', target: 'es2020', esModuleInterop: true } }).outputText)(m, m.exports, require, __dirname); return m.exports; };
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cmemo-')); const F = path.join(dir, 'a', '_cond_memo.jsonl'); process.env.COND_MEMO_FILE = F; delete process.env.CL_MUTATE; delete process.env.COND_RUN_ID;
 process.env.VERIFY_ID = 'SSP0005'; process.env.VERIFY_RUN_ID = 'R1'; let c = load(); let fail = 0; const chk = (n, v) => { console.log(v ? 'PASS' : 'FAIL', n); if (!v) fail++; };

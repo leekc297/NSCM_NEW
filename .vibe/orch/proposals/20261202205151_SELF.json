@@ -1,0 +1,28 @@
+{
+  "id": "20261202205151_SELF",
+  "at": "2026-12-02T20:51:51+09:00",
+  "ms": 1796212311252,
+  "source": "self",
+  "status": "pending",
+  "sig": "분류표 행 수와 원문 행 수 차이 대조",
+  "title": "분류표 행 수와 원문 행 수 차이 대조",
+  "evidence": "user_rules.json items 367 vs asset_class 340행, user_checks.json items 46 vs 40행, tobe_rule_registry.csv PROJECT 240행 vs 부분표 2 239행(2026-12-02 20:48 측정)",
+  "targets": [
+    "Doc/vm_multi_project/p0/asset_class.csv",
+    "Doc/vm_multi_project/p3/manifest.json"
+  ],
+  "before_after": "빠진 행 키 미확인 → 빠진 행 키 목록과 PROJECT 계층 원문 등록 대상 확정",
+  "verify": "원문 id 집합과 분류표 item_id 집합 차이 행 수 = 27, 6, 1 과 일치",
+  "rollback": "목록 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202204452_SELF",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261202213330_SELF"
+}

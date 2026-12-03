@@ -1,0 +1,203 @@
+{
+  "id": "20261202171758_SELF",
+  "title": "P2 게이트 6 합친 룰·hook·프롬프트 목록과 전환 전 목록 비교(이름·해시)",
+  "made": "2026-12-02 19:34:54",
+  "method": "P1 gate6.js 와 같은 방법(vibe-ctx.js assetLists 대 baseline.json assets). P2 추가 = P1 판정(17:05:28) 뒤 수정 파일 표시, P2 개선안 14건 대상·변경 파일과 겹침 표시, 해석기가 낸 sha256 과 디스크 파일 sha256 직접 대조",
+  "p1_result": "Doc/vm_multi_project/p1/gate6_assets.json(14:29, 이름 차이 0, 해시 차이 1 tobe_catalog.csv, P1 밖 변경으로 판정에서 뺌)",
+  "baseline": {
+    "file": "Doc/vm_multi_project/p0/baseline.json",
+    "assets_id": "20261202115658_SELF_2",
+    "made": "2026-12-02 12:34"
+  },
+  "resolver": {
+    "file": "tools/VibeManager/vibe-ctx.js",
+    "sha256": "3863c3a96e330aec75069955cd7e2248b9d88fe27c7f17c3a76e2d99c3edeb68",
+    "call": "assetLists(resolve({cfg:{},workspaceFolders:[root],env:{}}), {includeBak:true,hash:true,recursive:true})",
+    "root": "C:\\Projects\\NSCM",
+    "source": "walkup",
+    "layers": [
+      "NSCM"
+    ],
+    "call_ms": 48
+  },
+  "cutoff_other_work": "2026-12-02 12:26",
+  "cutoff_after_p1": "2026-12-02 17:05:28",
+  "p2_changed_files_count": 84,
+  "rule": "이름 = 폴더 기준 상대 이름, 해시 = sha256 파일 바이트 전체. 합격 판정 = .bak 제외 파일과 하위 폴더 파일. .bak 포함 비교는 참고값. 해시 차이 파일마다 P1 때 이미 차이(p1_known), P1 판정 뒤 수정(after_p1), P2 변경 파일(p2_change), 해석기 원인(resolver_cause = 해석기 sha256 과 디스크 sha256 다름)을 표시",
+  "items": {
+    "Doc/_rules_v2/hooks": {
+      "label": "룰 hook 문서",
+      "dir": "Doc/_rules_v2/hooks",
+      "main": {
+        "baseline_count": 157,
+        "resolver_count": 157,
+        "name_only_baseline": [],
+        "name_only_resolver": [],
+        "hash_diff_count": 0,
+        "hash_diff": [],
+        "resolver_vs_disk_mismatch": 0,
+        "other_work_after_cutoff": [],
+        "changed_after_p1": []
+      },
+      "bak_reference": {
+        "baseline_count": 3,
+        "resolver_count": 3,
+        "name_only_baseline": [],
+        "name_only_resolver": [],
+        "hash_diff_count": 0,
+        "hash_diff": [],
+        "resolver_vs_disk_mismatch": 0,
+        "other_work_after_cutoff": [],
+        "changed_after_p1": []
+      }
+    },
+    "tools/Harness/rules": {
+      "label": "하네스 규칙",
+      "dir": "tools/Harness/rules",
+      "main": {
+        "baseline_count": 51,
+        "resolver_count": 51,
+        "name_only_baseline": [],
+        "name_only_resolver": [],
+        "hash_diff_count": 1,
+        "hash_diff": [
+          {
+            "name": "tobe_catalog.csv",
+            "path": "tools/Harness/rules/tobe_catalog.csv",
+            "baseline_sha256": "71be296fdc52f6961a4d09dd3d19d90262abc0e4a9fa587d36233c1110bad336",
+            "now_sha256": "a74c7b3dc59b0a72dc43185f3b6fa888855cb7268c093423e362627eb9a97f26",
+            "disk_sha256": "a74c7b3dc59b0a72dc43185f3b6fa888855cb7268c093423e362627eb9a97f26",
+            "mtime": "2026-12-02T05:16:02.317Z",
+            "after_cutoff": true,
+            "after_p1": false,
+            "p1_known": true,
+            "p2_change": false,
+            "resolver_cause": false,
+            "git_last_commit": "a81b5b38c 2026-11-27 09:58 BACKUP_20261127_095736",
+            "git_status": "M tools/Harness/rules/tobe_catalog.csv"
+          }
+        ],
+        "resolver_vs_disk_mismatch": 0,
+        "other_work_after_cutoff": [
+          {
+            "name": "tobe_catalog.csv",
+            "mtime": "2026-12-02T05:16:02.317Z"
+          }
+        ],
+        "changed_after_p1": []
+      },
+      "bak_reference": {
+        "baseline_count": 93,
+        "resolver_count": 93,
+        "name_only_baseline": [],
+        "name_only_resolver": [],
+        "hash_diff_count": 0,
+        "hash_diff": [],
+        "resolver_vs_disk_mismatch": 0,
+        "other_work_after_cutoff": [],
+        "changed_after_p1": []
+      }
+    },
+    "tools/Harness/prompts": {
+      "label": "프롬프트",
+      "dir": "tools/Harness/prompts",
+      "main": {
+        "baseline_count": 49,
+        "resolver_count": 49,
+        "name_only_baseline": [],
+        "name_only_resolver": [],
+        "hash_diff_count": 0,
+        "hash_diff": [],
+        "resolver_vs_disk_mismatch": 0,
+        "other_work_after_cutoff": [],
+        "changed_after_p1": []
+      },
+      "bak_reference": {
+        "baseline_count": 19,
+        "resolver_count": 19,
+        "name_only_baseline": [],
+        "name_only_resolver": [],
+        "hash_diff_count": 0,
+        "hash_diff": [],
+        "resolver_vs_disk_mismatch": 0,
+        "other_work_after_cutoff": [],
+        "changed_after_p1": []
+      }
+    },
+    ".claude/hooks": {
+      "label": "실행 hook",
+      "dir": ".claude/hooks",
+      "main": {
+        "baseline_count": 19,
+        "resolver_count": 19,
+        "name_only_baseline": [],
+        "name_only_resolver": [],
+        "hash_diff_count": 0,
+        "hash_diff": [],
+        "resolver_vs_disk_mismatch": 0,
+        "other_work_after_cutoff": [],
+        "changed_after_p1": []
+      },
+      "bak_reference": {
+        "baseline_count": 9,
+        "resolver_count": 9,
+        "name_only_baseline": [],
+        "name_only_resolver": [],
+        "hash_diff_count": 0,
+        "hash_diff": [],
+        "resolver_vs_disk_mismatch": 0,
+        "other_work_after_cutoff": [],
+        "changed_after_p1": []
+      }
+    },
+    ".claude/rules": {
+      "label": ".claude/rules",
+      "dir": ".claude/rules",
+      "main": {
+        "baseline_count": 4,
+        "resolver_count": 4,
+        "name_only_baseline": [],
+        "name_only_resolver": [],
+        "hash_diff_count": 0,
+        "hash_diff": [],
+        "resolver_vs_disk_mismatch": 0,
+        "other_work_after_cutoff": [],
+        "changed_after_p1": []
+      },
+      "bak_reference": {
+        "baseline_count": 2,
+        "resolver_count": 2,
+        "name_only_baseline": [],
+        "name_only_resolver": [],
+        "hash_diff_count": 0,
+        "hash_diff": [],
+        "resolver_vs_disk_mismatch": 0,
+        "other_work_after_cutoff": [],
+        "changed_after_p1": []
+      }
+    }
+  },
+  "totals": {
+    "name_only_baseline": 0,
+    "name_only_resolver": 0,
+    "hash_diff": 1,
+    "compared": 280,
+    "bak_name_diff": 0,
+    "bak_hash_diff": 0,
+    "resolver_vs_disk_mismatch": 0,
+    "hash_diff_p2_change": 0,
+    "hash_diff_resolver_cause": 0,
+    "hash_diff_p1_known": 1,
+    "hash_diff_after_p1_other_work": 0,
+    "other_work_after_p1_files": 0
+  },
+  "verdict": {
+    "name_diff": 0,
+    "hash_diff": 1,
+    "hash_diff_by_p2": 0,
+    "hash_diff_p1_known": 1,
+    "hash_diff_after_p1_other_work": 0,
+    "pass": true,
+    "pass_rule": "이름 차이 0, P2 변경(P2 대상 파일 또는 해석기 원인)이 만든 해시 차이 0, 해석기 sha256 과 디스크 sha256 불일치 0"
+  }
+}

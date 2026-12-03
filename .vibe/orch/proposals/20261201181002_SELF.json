@@ -3,7 +3,7 @@
   "at": "2026-12-01T18:10:02+09:00",
   "ms": 1796116202975,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "wave own verify fail to repair diagnosis",
   "title": "병렬 반영에서 실행한 검증 항목이 실패한 안은 같은 안을 다시 반영하지 않고 반영 실패 진단으로 보냄",
   "evidence": "orch-improve.js:670, :751, :752. orch-selfcheck.js:988, :1004, :1083. 개선안 20261201014325_SELF_2, 20261201015105_SELF, 20261130221219_SELF, 20261201015106_SELF 의 history. 단독 시도 143+168+50+159 = 520초 · 진단 사다리 묶음 L3|applyfail|toolhealth_scan.py",
@@ -55,7 +55,50 @@
   "levelWhy": "toolhealth_scan.py 반영 실패 2건 ≥ 2(7일). 병렬 검증 실패 5건 중 4건이 단독 시도에서 다시 실패",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T06:49:32+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T06:49:39+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 172/172개 파일 통과(PASS 4102, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 06:48:23), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261203_self0649"
+    },
+    {
+      "at": "2026-12-03T06:49:43+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 06:53:20",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203065319_SELF"
+    },
+    {
+      "at": "2026-12-03T06:55:22+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 172/172개 파일 통과(PASS 4107, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-improve.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-03T06:55:22+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-03 06:52 전후. node tools/VibeManager/test/t_orch_wave.js tools/VibeManager: 반영 전 사본 SOME FAIL(새 시험 표본 1~4 FAIL, pending, result 없음) → 반영 뒤 ALL PASS(37건). python tools/Docs/doc_style.py tools/VibeManager/orch-improve.js --quiet: 'orch-improve.js | 문장 200 | 위반 0 |' (반영 전 0 → 반영 뒤 0). 측정 종료 date · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-03T06-49-44_claude_orch.log",
+      "sec": 213,
+      "costUsd": 1.3858062000000002,
+      "files": [
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_orch_wave.js"
+      ]
+    },
+    {
+      "at": "2026-12-03T07:26:02+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-03T07:24:58+09:00"
+    }
+  ],
   "plain": {
     "what": "여러 건을 같이 반영하다 그 안의 확인 항목이 실패하면, 같은 안을 다시 돌리지 않고 원인 진단으로 바로 보냅니다.",
     "risk": "다른 안의 영향으로 실패한 건도 진단을 1회 거칩니다. 진단이 환경 문제로 보면 1건씩 다시 합니다.",
@@ -117,7 +160,77 @@
     "tools/VibeManager/test/t_preflight_newfile.js",
     "tools/VibeManager/test/t_run_end.js"
   ],
-  "waitNote": "BATCH JOB B20261202_100507 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796177192009,
-  "batchWait": "B20261202_100507"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796248171005,
+  "autoFp": "089d6ffea8",
+  "applyStartMs": 1796248183467,
+  "verifyJudge": {
+    "at": "2026-12-03T06:53:20+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 172/172개 파일 통과(PASS 4107, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261203_self0649",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-improve.js"
+  ],
+  "appliedMs": 1796248521920,
+  "synced": [
+    "orch-improve.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_wave.js tools/VibeManager → 'PASS 표본 1~4 검증 항목 실패, selfRepairEnabled true = 반영 실패 진단으로(apply-failed, 1건씩 표시, 결과 저장), 묶음의 다른 안은 반영', 'PASS 검증 항목 실패, selfRepairEnabled false = 종전대로 대기, 1건씩', 마지막 줄 'ALL PASS'. stderr 'error: short read while indexing tools/VibeManager/a.js' 1줄은 임시 저장소 git 출력이고 판정에 영향 없음. 편집 전 기존 시험 실행은 미측정"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 사본(HEAD orch-improve.js 918줄, waveOwnFail 없음) + 새 시험 → 'FAIL 표본 1~4 ... [\"pending\",true,false,\"applied\", ... \"병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) ok · ... 1건씩 다시(실패로 세지 않음)\"]', 'SOME FAIL', exit 1 → 반영 뒤 같은 시험 PASS 4건"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "반영 뒤 같은 실행 출력: 'PASS 고치지 못한 안만 대기, 나머지 반영', 'PASS 게이트 어긋남 = 둘 다 대기로, 1건씩 표시, 실패로 세지 않음'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-improve.js",
+      "tools/VibeManager/test/t_orch_wave.js"
+    ],
+    "verify_result": "2026-12-03 06:52 전후. node tools/VibeManager/test/t_orch_wave.js tools/VibeManager: 반영 전 사본 SOME FAIL(새 시험 표본 1~4 FAIL, pending, result 없음) → 반영 뒤 ALL PASS(37건). python tools/Docs/doc_style.py tools/VibeManager/orch-improve.js --quiet: 'orch-improve.js | 문장 200 | 위반 0 |' (반영 전 0 → 반영 뒤 0). 측정 종료 date 2026-12-03 06:52:53",
+    "note": "핵심 분기(waveOwnFail, 701~710줄과 791줄)는 개선안 20261201180703_SELF 로 이미 들어가 있어 orch-improve.js 는 642줄 병렬 반영 설명 주석만 고침. 시험 t_orch_wave.js 에 가짜 claude 검증 항목 실패 방식, 실제 4건 표본 시험(selfRepairEnabled true), false 시험 1건 추가. 지금 코드는 '반영 안 됨'과 fails 0건 검증 실패도 진단으로 보냄. 이 안의 before_after(그 경우 waveBack)와 다르지만 180703 의 반영을 되돌리지 않으려고 좁히지 않음(followups 참고). 나머지 targets(t_* 시험 34개)는 고칠 내용이 없어 손대지 않음.",
+    "followups": [
+      {
+        "title": "병렬 반영에서 '반영 안 됨'과 결과 없는 항목만 있는 검증 실패를 진단으로 보낼지 1건씩 다시 할지 하나로 정함",
+        "evidence": "orch-improve.js:791 은 r.ok && out 이면 waveOwnFail 호출(20261201180703_SELF). 20261201181002_SELF before_after 는 applied 아님은 waveBack, 검증 실패는 vj.fails 1건 이상일 때만 진단",
+        "targets": [
+          "tools/VibeManager/orch-improve.js",
+          "tools/VibeManager/test/t_orch_wave.js"
+        ],
+        "before_after": "전: applied 아님, fails 0건 검증 실패도 apply-failed(진단). 후: 결정한 한 기준으로 waveOwnFail 조건을 맞추고 시험 추가",
+        "verify": "node tools/VibeManager/test/t_orch_wave.js 에 applied false 와 결과 없는 항목 시험 추가 후 ALL PASS",
+        "rollback": "orch-improve.js, t_orch_wave.js 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261201181002_SELF",
+  "effectiveMs": 1796250298828,
+  "effectiveAt": "2026-12-03T07:24:58+09:00"
 }

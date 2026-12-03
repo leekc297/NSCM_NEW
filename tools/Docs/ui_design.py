@@ -18,8 +18,18 @@ ui_design: 화면별 분석서, UI 설계서 Excel 생성 (VMW 업무 'UI 설계
 import argparse, csv, datetime, filecmp, glob, hashlib, json, os, re, shutil, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-sys.path[:0] = [HERE, os.path.join(ROOT, 'tools', 'DbConn'), os.path.join(ROOT, 'tools', 'Harness', 'verify')]
+# 2026-12-03 VMO 20261202234728_SELF_2: 프로젝트 루트 = vibe_ctx.project_root(), 도구 폴더 = vibe_ctx.tools_root()(NSCM = 종전 tools/Docs/../.. 와 그 아래 tools). import 실패 = 종전 계산
+_HARNESS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'Harness')
+try:
+    if _HARNESS_DIR not in sys.path:
+        sys.path.append(_HARNESS_DIR)
+    import vibe_ctx as _vc
+    ROOT = _vc.project_root()
+    TOOLS = _vc.tools_root()
+except Exception:
+    ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+    TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [HERE, os.path.join(TOOLS, 'DbConn'), os.path.join(TOOLS, 'Harness', 'verify')]
 csv.field_size_limit(10 ** 9)
 for _s in (sys.stdout, sys.stderr):
     try:
@@ -96,7 +106,7 @@ def asis_id_of(sid):
     sp = split_rule(sid) or {}
     if sp.get('asis_id'):  # 2026-11-30 SYS0016: map_screen 은 옛 번호(Code)라 사용자가 정한 AS-IS 를 먼저 씀
         return sp['asis_id'].upper(), '연결 규칙 ui_design_split.csv'
-    for r in rcsv(os.path.join(ROOT, 'tools', 'Harness', 'rules', 'map_screen.csv')):
+    for r in rcsv(os.path.join(TOOLS, 'Harness', 'rules', 'map_screen.csv')):
         if (r.get('tobe_id') or '').upper() == sid and r.get('asis_id'):
             if r['asis_id'].upper() == sid and not pack(sid):  # 2026-11-30 SYS0001: 신규 화면은 AS-IS ID 를 TO-BE ID 로 적어 둠. AS-IS 로 보면 파서 전체 실행이 돎
                 return '', 'AS-IS 대응 화면 없음(신규 화면)' if r.get('stage') == '신규' or '신규' in ','.join(str(v) for v in r.values()) else 'AS-IS 분석 자료 없음'
@@ -126,14 +136,14 @@ def run(cmd, timeout):
 def refresh_sources(sid, asis):
     """파싱과 메타를 최신으로. AS-IS 대응이 있으면 문서 사전 준비(prereq.py --docs), 없으면 TO-BE 메타만"""
     if asis:
-        rc, ev = run([sys.executable, os.path.join(ROOT, 'tools', 'Harness', 'verify', 'prereq.py'), sid, '--docs', '--asis', asis], 7200)
+        rc, ev = run([sys.executable, os.path.join(TOOLS, 'Harness', 'verify', 'prereq.py'), sid, '--docs', '--asis', asis], 7200)
         out(ev[-1500:])
         if rc or re.search(r'(?m)^\[ERROR\] TO-BE', ev):  # AS-IS DB 접속 오류는 문서에 쓰지 않으므로 넘어감. 사내 DB 는 뒤에서 직접 접속
             raise SystemExit(f'[FAIL] 문서 사전 준비 실패(종료코드 {rc}). 위 [FAIL], [ERROR] 항목 확인')
     else:
         f = os.path.join(ROOT, 'Doc', 'tobefacts', 'db', 'menu.csv')
         if not os.path.exists(f) or (time.time() - os.path.getmtime(f)) / 3600 > META_MAX_H:
-            rc, ev = run([sys.executable, os.path.join(ROOT, 'tools', 'DbConn', 'export_tobe_meta.py')], 1800)
+            rc, ev = run([sys.executable, os.path.join(TOOLS, 'DbConn', 'export_tobe_meta.py')], 1800)
             if rc:
                 raise SystemExit(f'[FAIL] TO-BE 메타 조회 실패(종료코드 {rc}): {ev[-300:]}')
 
@@ -330,7 +340,7 @@ def tobe_items(sid, td, wiring, procs):
 
 def screen_rule(sid):
     """VMW 화면 규칙(쓰지 않는 메뉴, 바뀐 ID). 없으면 None"""
-    return next((r for r in rcsv(os.path.join(ROOT, 'tools', 'Harness', 'rules', 'vmw_screen_rules.csv')) if (r.get('id') or '').upper() == sid and r.get('rule') in ('exclude', 'alias')), None)
+    return next((r for r in rcsv(os.path.join(TOOLS, 'Harness', 'rules', 'vmw_screen_rules.csv')) if (r.get('id') or '').upper() == sid and r.get('rule') in ('exclude', 'alias')), None)
 
 
 def stop_in_job(sid, why):
@@ -345,7 +355,7 @@ def stop_in_job(sid, why):
 
 def split_rule(sid):
     """메뉴 ID 하나를 화면 2개가 같이 쓰는 경우 이 화면 것만 고르는 규칙(tools/Harness/rules/ui_design_split.csv). 없으면 None"""
-    return next((r for r in rcsv(os.path.join(ROOT, 'tools', 'Harness', 'rules', 'ui_design_split.csv')) if (r.get('id') or '').upper() == sid), None)
+    return next((r for r in rcsv(os.path.join(TOOLS, 'Harness', 'rules', 'ui_design_split.csv')) if (r.get('id') or '').upper() == sid), None)
 
 
 def split_tobe(sp, d):

@@ -1,6 +1,6 @@
 // lookupguard 자기 시험(2026-12-01 T771) — 조회 SP 확인형 검증의 대상 칸 찾기와 판정. 실패 1건이라도 있으면 종료코드 1
 const fs = require('fs'), path = require('path');
-const ts = require(path.join(__dirname, '..', '..', '..', 'nscm-fe', 'node_modules', 'typescript'));
+const ts = require(path.join((() => { try { const c = require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')), r = c.projectRoot(), fe = ((((c.loadProject(r) || {}).data || {}).paths) || {}).fe || 'nscm-fe'; return path.isAbsolute(fe) ? fe : path.join(r, fe); } catch { return path.join(__dirname, '..', '..', '..', 'nscm-fe'); } })(), 'node_modules', 'typescript')); // VMO 20261202234727_SELF: FE 폴더 = vibe-ctx.js projectRoot + project.json paths.fe(NSCM = 종전 nscm-fe 폴더), 모듈 읽기 실패면 종전 경로
 const src = fs.readFileSync(path.join(__dirname, 'lookupguard.ts'), 'utf8'); const mod = { exports: {} };
 new Function('exports', 'module', 'require', ts.transpileModule(src, { compilerOptions: { module: 'CommonJS', target: 'ES2020' } }).outputText)(mod.exports, mod, require);
 const L = mod.exports; const cases = []; const eq = (n, got, want) => cases.push([n, JSON.stringify(got), JSON.stringify(want)]);

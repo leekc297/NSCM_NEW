@@ -6,7 +6,10 @@
   키 = 그 테이블 PK(없으면 유일 인덱스) 중 행 dataItem 에 값이 있는 컬럼. 키가 하나도 안 맞거나 PK 일부만 맞아 20000행을 넘으면 skipped(잴 수 없음을 숨기지 않는다)
 """
 import datetime, json, os, re, sys
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+HERE = os.path.dirname(os.path.abspath(__file__))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
 from dbconn import connect  # noqa: E402
 

@@ -1,0 +1,48 @@
+{
+ "schema": "vibe-result/1",
+ "ts": "2026-12-02T05:42:37.741Z",
+ "producer": "check.js",
+ "id": "SSP0046",
+ "final": false,
+ "page": "nscm-fe/features/demand/src/pages/shipment-request-ssp0046",
+ "state": "completed",
+ "verdict": "fail",
+ "summary": {
+  "block": 2,
+  "warn": 46
+ },
+ "issues": [
+  {
+   "id": "F05",
+   "class": "BLOCK",
+   "msg": "inline style 금지 — SCSS Module",
+   "where": "ShipmentRequestSsp0046.tsx:579",
+   "evidence": [
+    {
+     "kind": "exec",
+     "ref": "check.js F05"
+    }
+   ],
+   "grade": "hard"
+  },
+  {
+   "id": "F05",
+   "class": "BLOCK",
+   "msg": "inline style 금지 — SCSS Module",
+   "where": "ShipmentRequestSsp0046.tsx:588",
+   "evidence": [
+    {
+     "kind": "exec",
+     "ref": "check.js F05"
+    }
+   ],
+   "grade": "hard"
+  }
+ ],
+ "evidence": [
+  {
+   "kind": "exec",
+   "ref": "check.js"
+  }
+ ]
+}

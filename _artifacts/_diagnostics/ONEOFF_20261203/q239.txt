@@ -1,0 +1,6 @@
+now/schema/db ('2026-12-03 09:47:43', 'SCM_MGR', 'ZIOUI1')
+stats [('SCP_MST_SHIPMENT_LOT_SIZE', 929, '2026-11-25'), ('SCP_MST_SHIPMENT_LOT_SIZE_H', 1319, '2026-11-23')]
+SCP_MST_SHIPMENT_LOT_SIZE rows 0 (0.0s)
+  minyonglee1 last-updated rows (all time) (0, None)
+SCP_MST_SHIPMENT_LOT_SIZE_H rows 0 (0.1s)
+  minyonglee1 last-updated rows (all time) (4, '2026-12-01 20:13')

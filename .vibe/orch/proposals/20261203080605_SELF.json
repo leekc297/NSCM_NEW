@@ -1,0 +1,31 @@
+{
+  "id": "20261203080605_SELF",
+  "at": "2026-12-03T08:06:05+09:00",
+  "ms": 1796252765809,
+  "source": "self",
+  "status": "pending",
+  "sig": "session_work_scan.py 사전 키를 풀지 못한 패치 스크립트 쓰기가 편집 n 풀지 못한 쓰기 n으로 사라지는 결함 rn",
+  "title": "session_work_scan.py: 사전 키를 풀지 못한 패치 스크립트 쓰기가 편집 0, 풀지 못한 쓰기 0으로 사라지는 결함(검증을 대상 3건 기준으로 다시 잡음)",
+  "evidence": "원안 20261202071654_SELF 근거 그대로임. 세션 1a09d305의 par10.py(11-30T22:19:29Z), parnow.py(12-01T00:22:17Z), cmpatch.py(12-01T14:23:59Z)는 out[os.path.join(R,*f.split('/'))]=s 로 모은 뒤 for p,s in out.items(): open(p,'w') 로 씀. session_work_scan.py bind(:432-435)와 ast.Dict(:501-505)가 키를 풀지 못하면 사전에서 뺌. 그래서 반복(:466-469)이 0번 돌고, 편집과 풀지 못한 쓰기가 둘 다 0이 됨. os.path.join(:556-557)도 *f.split('/') 를 풀지 못함(:540). 12-03 07:52~07:56 1차 반영 실측: 고친 뒤 par10.py 5파일, parnow.py와 cmpatch.py 풀지 못한 쓰기 1, --selftest 89 → 90줄 ALL PASS. 1차는 verify 기대값 '732건 전부 빈 것 0건'을 확인하지 못해 되돌림. 남은 139건은 별도 항목(heldFollowups)으로 등록함. (반영 실패한 20261202071654_SELF 를 고친 안 · 원인 반영은 3건을 해소함: par10.py(11-30T22:19:29Z) 편집 0 → 5파일, parnow.py와 cmpatch.py 풀지 못한 쓰기 0 → 1. --selftest 89줄 ALL PASS → 90줄 ALL PASS. 실패 원인은 안의 verify 기대값임. '732건을 다시 돌려 전부 빈 것 0건'이 대상 밖 꼴까지 묶은 절대값이고, 732건 모집단을 만드는 절차가 안에 적혀 있지 않아 재현하지 못함(repair_20261202071654_SELF.json result.verify_items[0].note, 12-03 07:56). 대체 모집단 1579건에서 142 → 139건으로 줄었고, 남은 139건은 이번 targets 밖 원인이라 이 안으로는 0이 될 수 없음. 'engine_selfcheck.py PASS'도 전체 상태에 걸린 절대값이라 보류됨. 게이트는 실행 전(gate null)이라 시험 깨짐은 없음.)",
+  "targets": [
+    "tools/Harness/verify/session_work_scan.py",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: 키를 풀지 못한 사전 항목을 버려 쓰기가 집계에서 빠짐. 후: ① bind와 ast.Dict가 풀지 못한 키를 '모르는 키' 1개로 사전에 남김. items, keys 반복과 sorted에서 값 None으로 나오고, open(None,'w')는 풀지 못한 쓰기 1건이 됨. get, 첨자 읽기, {**x} 합치기는 모르는 키가 있어도 오류를 내지 않음 ② 글자 값의 split(글자 인자)와 호출의 * 인자 펼치기를 풀어 os.path.join(R,*f.split('/'))를 경로로 만듦. 그 밖의 식은 종전대로 풀지 못함 ③ REC_V 4 → 5. 대기 안 20261201130154_SELF도 같은 파일의 REC_V를 고치므로 편집 직전에 REC_V를 다시 읽고 그 값에서 1 올림 ④ _ENGINE_MASTER.md에 기록 1줄을 남기고 검사기 결함 번호는 붙이지 않음",
+  "verify": "1) python tools/Harness/verify/session_work_scan.py --selftest: 반영 전 89줄 ALL PASS(12-03 07:52 측정) → 반영 뒤 시험 1개 이상 늘고 ALL PASS. 추가 시험: os.path.join(R,*f.split('/'))를 키로 모아 items()로 쓰는 스크립트, R이 글자면 그 파일들이 편집, R=sys.argv[1]이면 편집 0과 풀지 못한 쓰기 1. 기존 명령 편집 ①~⑬ 결과는 그대로임. 2) 실기록 재현(세션 1a09d305 jsonl의 해당 호출 입력을 cmd_edits에 넣음): par10.py(11-30T22:19:29Z) 반영 전 편집 0, 풀지 못한 쓰기 없음 → 반영 뒤 orch-batch.js, orch-improve.js, orch-selfcheck.js, orchestra.js 포함. parnow.py(12-01T00:22:17Z), cmpatch.py(12-01T14:23:59Z) 반영 전 편집 0, 풀지 못한 쓰기 없음 → 반영 뒤 풀지 못한 쓰기 1. 같은 세션 dup.py(11-30T22:39:59Z)는 반영 전후 jobs.js, job-runner.js 그대로임. 3) python tools/Harness/verify/session_work_scan.py --out <임시 json>: 오류 없이 생성됨. 전체 모집단의 전부 빈 건수는 이 안의 기대값이 아님(남은 139건은 별도 항목)",
+  "rollback": "VMO 백업 태그에서 tools/Harness/verify/session_work_scan.py와 Doc/verify/_ENGINE_MASTER.md를 되돌림. REC_V가 되돌아가면 상태를 처음부터 다시 읽음",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S16|W|G|VM|dict_key_silent",
+  "kind": "fix",
+  "repairOf": "20261202071654_SELF",
+  "repairRoot": "20261202071654_SELF",
+  "repairDepth": 1,
+  "waitNote": ""
+}

@@ -12,7 +12,19 @@ except Exception: pass
 import sys, os, csv, glob, re
 import openpyxl
 HERE = os.path.dirname(os.path.abspath(__file__))
-doc = sys.argv[sys.argv.index('--doc') + 1] if '--doc' in sys.argv else r'C:\Projects\NSCM\Doc'
+# 2026-12-03 VMO 20261202234731_SELF_2: 프로젝트 루트 = vibe_ctx.project_root(), 도구 폴더 = vibe_ctx.tools_root()(NSCM = 종전 값). import 실패 = 종전 계산
+import os as _vc_os, sys as _vc_sys
+_HARNESS_DIR = _vc_os.path.join(_vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.abspath(__file__))), 'Harness')
+try:
+    if _HARNESS_DIR not in _vc_sys.path:
+        _vc_sys.path.append(_HARNESS_DIR)
+    import vibe_ctx as _vc
+    ROOT = _vc.project_root()
+    TOOLS = _vc.tools_root()
+except Exception:
+    ROOT = os.path.dirname(os.path.dirname(HERE))
+    TOOLS = _vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.abspath(__file__)))
+doc = sys.argv[sys.argv.index('--doc') + 1] if '--doc' in sys.argv else os.path.join(ROOT, 'Doc')
 rules = sys.argv[sys.argv.index('--rules') + 1] if '--rules' in sys.argv else os.path.join(os.path.dirname(HERE), 'Harness', 'rules')
 out = os.path.join(doc, 'recon', '_input'); os.makedirs(out, exist_ok=True)
 

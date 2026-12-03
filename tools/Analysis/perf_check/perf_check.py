@@ -12,7 +12,18 @@
   배치 쿼리 원형 = Doc/통합테스트_SSP/PR_SSP_ANL_SHIP_PLAN_40_실행로그_점검쿼리_20261125.sql(2026-11-25 nscm-12 세션)
   UI 쿼리 원형 = Doc/verify/DMF0045/cloud_perf/DMF0045_CLOUD_QUERY_CHECK_20261125.sql(2026-11-25 DMF0045 세션)"""
 import sys, os, io, re, json, datetime, collections
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+# 2026-12-03 VMO 20261202234731_SELF_2: 프로젝트 루트 = vibe_ctx.project_root(), 도구 폴더 = vibe_ctx.tools_root()(NSCM = 종전 값). import 실패 = 종전 계산
+import os as _vc_os, sys as _vc_sys
+_HARNESS_DIR = _vc_os.path.join(_vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.abspath(__file__)))), 'Harness')
+try:
+    if _HARNESS_DIR not in _vc_sys.path:
+        _vc_sys.path.append(_HARNESS_DIR)
+    import vibe_ctx as _vc
+    ROOT = _vc.project_root()
+    TOOLS = _vc.tools_root()
+except Exception:
+    ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+    TOOLS = _vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.dirname(_vc_os.path.abspath(__file__))))
 OWNER = 'SCM_MGR'
 LINE = '-- ' + '=' * 110
 STEP_RE = r"'^\s*/\*\s*[0-9](-[0-9]+)*(\.|\s)'"
@@ -26,7 +37,7 @@ class InputError(Exception):
 
 
 def item_def(chain):
-    q = json.load(io.open(os.path.join(ROOT, 'tools', 'VibeManager', 'quick.json'), encoding='utf-8-sig'))
+    q = json.load(io.open(os.path.join(TOOLS, 'VibeManager', 'quick.json'), encoding='utf-8-sig'))
     for g in q.get('groups', []):
         for it in g.get('items', []):
             if it.get('chainId') == chain:
@@ -60,7 +71,7 @@ def inlist(xs):
 
 
 def connect():
-    sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
+    sys.path.insert(0, os.path.join(TOOLS, 'DbConn'))
     import dbconn
     t = dbconn.connect('tobe')
     t.autocommit = False
@@ -653,11 +664,36 @@ def gen_ui(sid):
 
 
 # ======================================================================== 검증
+SKIP_MARK = '-- 미실행 쿼리 : ZIOUI1 실행 확인 건너뜀(사용자 선택 N). 오류, 소요 확인 안 됨'
+
+
+def skip_verify(d, meta):
+    """verify = N: DB 접속 없이 _검증.txt 에 미실행 기록, 생성 파일 머리 주석에 미실행 쿼리 표시"""
+    f = os.path.join(d, meta['base'] + '_검증.txt')
+    io.open(f, 'w', encoding='utf-8').write('\n'.join(['속도 점검 쿼리 로컬 검증 ' + now(), '결과 : 미실행(사용자 선택 N)']) + '\n')
+    for n in (meta.get('file'), meta.get('batch_file')):
+        p = os.path.join(d, n) if n else ''
+        if not p or not os.path.exists(p):
+            continue
+        s = io.open(p, encoding='utf-8', newline='').read()
+        if SKIP_MARK in s:
+            continue
+        i = s.find('\n') + 1
+        io.open(p, 'w', encoding='utf-8', newline='').write(s[:i] + SKIP_MARK + '\r\n' + s[i:])
+    print('[SKIP] 입력 ZIOUI1 실행 확인 = N. DB 에 접속하지 않음(미실행)')
+    print('[OUT]', os.path.relpath(f, ROOT).replace(os.sep, '/'))
+    print('결과 : 미실행(사용자 선택 N)')
+    return 0
+
+
 def verify(unit, kind):
     chain = 'perfbatch' if kind == 'batch' else 'perfui'
     unit = unit.strip().upper()
     d = out_dir(chain, unit)
     meta = json.load(io.open(os.path.join(d, '_statements.json'), encoding='utf-8'))
+    # 2026-12-03 개선안 20261202110608_SELF: 업무 입력 verify = N 이면 DB 접속 없이 미실행 표시(lookup_migrate.py verify 와 같은 틀)
+    if str(read_inputs(chain, unit).get('verify') or 'Y').strip().upper() == 'N':
+        return skip_verify(d, meta)
     t, c = connect()
     log, fail, slow, plans = [], [], [], []
     def P(*a):

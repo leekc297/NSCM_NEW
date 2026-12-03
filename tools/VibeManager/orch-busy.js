@@ -70,7 +70,8 @@ function propBusy(list, o) {
 const memo = new Map();
 /** { files: [{file, by, at, how}] } 60초 기억(같은 저장소, 같은 excludeSession) */
 function collect(x, o) {
-  o = o || {}; const cfg = (readJson(path.join(x.root, 'tools', 'Harness', 'harness.json'), {}) || {}).orch || {}; if (cfg.busyCheck === false) return [];
+  o = o || {}; let hf; try { hf = require('./vibe-ctx').harnessFileOf(x); } catch { hf = path.join(x.root, 'tools', 'Harness', 'harness.json'); } /* claim_proposal.js 와 둘만 복사해 쓰는 경우 vibe-ctx.js 없음 = 종전 경로 */
+  const cfg = (readJson(hf, {}) || {}).orch || {}; if (cfg.busyCheck === false) return [];
   const now = o.now || Date.now(); let ses = null; const ex = String(o.excludeSession || '').slice(0, 8); const mk = ex ? `${x.root}|${ex}` : x.root; const m = memo.get(mk);
   if (!o.fresh && m && now - m.ms < 60000) ses = m.v; else { try { ses = sessionEdits(x.root, { now, busyMin: cfg.busyMin, home: o.home, excludeSession: ex }); } catch (e) { errlog.note('orch-busy', 'sessionEdits', e); ses = []; } memo.set(mk, { ms: now, v: ses }); }
   return [...propBusy(o.proposals || proposals(x.vibeDir), { now, excludeId: o.excludeId }), ...ses];

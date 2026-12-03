@@ -1,0 +1,265 @@
+33
+===== tools/AsisLive/asis_live_batch.py 12
+11 import argparse, csv, json, os, sys, time
+12 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+13 import asis_live_run as R
+===== tools/AsisLive/asis_live_cell_facts.py 24
+23 
+24 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+25 P = lambda *a: os.path.join(ROOT, *a)
+===== tools/AsisLive/asis_live_cond.py 21 168
+20 
+21 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+22 P = lambda *a: os.path.join(ROOT, *a)
+167     if not ids:
+168         ids = sorted({os.path.basename(os.path.dirname(os.path.dirname(f))) for f in glob.glob(P("Doc", "verify", "*", "calls", "*.json"))})
+169         ids = [i for i in ids if not i.startswith("FP") and i != "SSP0060" and os.path.exists(P("Doc", "asislive", i, "latest.json"))]
+===== tools/AsisLive/asis_live_datafind.py 22 23 25
+21 
+22 HERE = os.path.dirname(os.path.abspath(__file__))
+23 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+22 HERE = os.path.dirname(os.path.abspath(__file__))
+23 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+24 P = lambda *a: os.path.join(ROOT, *a)
+24 P = lambda *a: os.path.join(ROOT, *a)
+25 sys.path.insert(0, HERE); sys.path.insert(0, P('tools', 'DbConn'))
+26 
+===== tools/AsisLive/asis_live_excel.py 13 15
+12 
+13 HERE = os.path.dirname(os.path.abspath(__file__))
+14 PS1 = os.path.join(HERE, "excel_guard.ps1")
+14 PS1 = os.path.join(HERE, "excel_guard.ps1")
+15 LDIR = os.path.abspath(os.path.join(HERE, "..", "..", "GSCM", "02.Launcher", "GSCM.Launcher", "bin", "Debug"))
+16 
+===== tools/AsisLive/asis_live_fill.py 52 93
+51     if k in _FP_DATE: return _FP_DATE[k]
+52     sys.path.insert(0, os.path.join(R.ROOT, "tools", "DbConn"))
+53     from dbconn import connect
+92     if instance in _FP_DATE: return _FP_DATE[instance]
+93     sys.path.insert(0, os.path.join(R.ROOT, "tools", "DbConn"))
+94     from dbconn import connect
+===== tools/AsisLive/asis_live_msg_cover.py 19 122
+18 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+19 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+20 P = lambda *a: os.path.join(ROOT, *a)
+121     try:
+122         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+123         import asis_live_batch as _B; EXCL = set(_B.EXCLUDED)
+===== tools/AsisLive/asis_live_overlap.py 15
+14 
+15 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+16 try: sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+===== tools/AsisLive/asis_live_proof_answers.py 17 306
+16 
+17 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+18 try: sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+305 
+306 _ROOTS = {}
+307 def sp_decided(mid, sp):
+===== tools/AsisLive/asis_live_proof_join.py 12
+11 
+12 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+13 try: sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+===== tools/AsisLive/asis_live_proof_targets.py 16 70
+15 
+16 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+17 try: sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+69     rows = [r for r in csv.DictReader(open(src, encoding="utf-8-sig")) if r["bucket"][:3] in OPEN and (not ids or r["menu_id"] in ids)]
+70     sys.path.insert(0, HERE)
+71     try:
+===== tools/AsisLive/asis_live_rule_map.py 18 19 36
+17 
+18 HERE = os.path.dirname(os.path.abspath(__file__))
+19 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+18 HERE = os.path.dirname(os.path.abspath(__file__))
+19 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+20 P = lambda *a: os.path.join(ROOT, *a)
+35     try:
+36         sys.path.insert(0, P("tools", "DbConn")); import dbconn
+37         cur = dbconn.connect("asis").cursor(); cur.execute("exec UP_FX_GetMessageInfoList @Search=?", None)
+===== tools/AsisLive/asis_live_run.py 13 84 85 276 278 289 331 342
+12 
+13 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+14 GSCM = os.path.join(ROOT, "GSCM")
+83         self.proc = subprocess.Popen([HOST_EXE, "--cmddir", self.cmddir], cwd=LAUNCH_DIR)
+84         try:  # 2026-11-20 사용자 지시: 실측 화면 방식(창 없이 실행·창 띄우기·녹화) — harness.json asisLiveView · tools/AsisLive/asis_view.py
+85             sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import asis_view; self.view = asis_view.start(self.proc.pid, self.cmddir)
+84         try:  # 2026-11-20 사용자 지시: 실측 화면 방식(창 없이 실행·창 띄우기·녹화) — harness.json asisLiveView · tools/AsisLive/asis_view.py
+85             sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import asis_view; self.view = asis_view.start(self.proc.pid, self.cmddir)
+86         except Exception as e:
+275 def live_user():
+276     """실측 로그인 계정 = tools/Harness/harness.json asisLiveUser(없으면 jaeuk.shin: 2026-11-20 실측 정상 계정, 메뉴 273개)"""
+277     try:
+277     try:
+278         h = json.load(open(os.path.join(ROOT, "tools", "Harness", "harness.json"), encoding="utf-8-sig"))
+279         return str(h.get("asisLiveUser") or "jaeuk.shin").strip()
+288     try:
+289         sys.path.insert(0, os.path.join(ROOT, "tools", "DbConn")); import dbconn
+290         c = dbconn.connect("asis")
+330     if re.search(r"Login\s*:\s*Guest", who, re.I) or n < MIN_MENU:
+331         host.stop(); return None, info, "로그인 계정 %s = AS-IS %s(메뉴 %d개, 기준 %d개 이상). harness.json asisLiveUser 를 AS-IS 권한 계정으로 지정" % (info.get("user_id"), "Guest" if "Guest" in who else "권한 부족", n, MIN_MENU)
+332     host.send("maximize", timeout=30)
+341         if _DBX["cx"] is None:
+342             sys.path.insert(0, os.path.join(ROOT, "tools", "DbConn"))
+343             from dbconn import connect
+===== tools/AsisLive/asis_live_save.py 29 30
+28 
+29 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+30 ROOT = os.path.abspath(os.path.join(HERE, "..", "..")); sys.path.insert(0, os.path.join(ROOT, "tools", "DbConn"))
+29 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+30 ROOT = os.path.abspath(os.path.join(HERE, "..", "..")); sys.path.insert(0, os.path.join(ROOT, "tools", "DbConn"))
+31 import asis_live_run as R
+===== tools/AsisLive/asis_live_save_cmp.py 16 17 75
+15 
+16 HERE = os.path.dirname(os.path.abspath(__file__))
+17 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+16 HERE = os.path.dirname(os.path.abspath(__file__))
+17 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+18 P = lambda *a: os.path.join(ROOT, *a)
+74     ids = [a.upper() for a in sys.argv[1:] if not a.startswith("-")]
+75     if not ids: ids = sorted({os.path.basename(os.path.dirname(os.path.dirname(f))) for f in glob.glob(P("Doc", "asislive", "*", "run_*_save*", "save.json"))})
+76     for mid in ids:
+===== tools/AsisLive/asis_live_save_draft.py 18 19 25
+17 
+18 HERE = os.path.dirname(os.path.abspath(__file__))
+19 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+18 HERE = os.path.dirname(os.path.abspath(__file__))
+19 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+20 P = lambda *a: os.path.join(ROOT, *a)
+24     except Exception: pass
+25 sys.path.insert(0, P("tools", "DbConn"))
+26 SAVE = re.compile(r"save|delete|insert|upload|confirm|copy|create|apply|release|approve|reject|import|update|merge|set_", re.I)
+===== tools/AsisLive/asis_live_scen.py 19
+18 
+19 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+20 P = lambda *a: os.path.join(ROOT, *a)
+===== tools/AsisLive/asis_live_scen_cmp.py 25 26
+24 
+25 HERE = os.path.dirname(os.path.abspath(__file__))
+26 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+25 HERE = os.path.dirname(os.path.abspath(__file__))
+26 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+27 P = lambda *a: os.path.join(ROOT, *a)
+===== tools/AsisLive/asis_live_scen_cov.py 17
+16 
+17 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+18 P = lambda *a: os.path.join(ROOT, *a)
+===== tools/AsisLive/asis_live_scen_event.py 22 23
+21 
+22 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+23 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+22 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+23 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+24 import asis_live_run as R
+===== tools/AsisLive/asis_live_scen_input.py 20 21
+19 
+20 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+21 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+20 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+21 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+22 import asis_live_run as R
+===== tools/AsisLive/asis_live_scen_loop.py 13
+12 
+13 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+14 P = lambda *a: os.path.join(ROOT, *a)
+===== tools/AsisLive/asis_live_scen_matrix.py 14 15 65
+13 
+14 HERE = os.path.dirname(os.path.abspath(__file__))
+15 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+14 HERE = os.path.dirname(os.path.abspath(__file__))
+15 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+16 P = lambda *a: os.path.join(ROOT, *a)
+64     ids = [a.upper() for a in sys.argv[1:] if not a.startswith("-")]
+65     if not ids: ids = sorted({os.path.basename(os.path.dirname(os.path.dirname(f))) for f in glob.glob(P("Doc", "asislive", "*", "run_*_acts*", "acts.json"))})
+66     for mid in ids:
+===== tools/AsisLive/asis_live_scen_run.py 21
+20 
+21 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+22 import asis_live_run as R
+===== tools/AsisLive/asis_live_scen_spec.py 29 30 36
+28 
+29 HERE = os.path.dirname(os.path.abspath(__file__))
+30 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+29 HERE = os.path.dirname(os.path.abspath(__file__))
+30 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+31 P = lambda *a: os.path.join(ROOT, *a)
+35     except Exception: pass
+36 sys.path.insert(0, HERE)
+37 
+===== tools/AsisLive/asis_live_scen_src.py 23
+22 
+23 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+24 P = lambda *a: os.path.join(ROOT, *a)
+===== tools/AsisLive/asis_live_scen_unreached.py 20 21 23
+19 
+20 HERE = os.path.dirname(os.path.abspath(__file__))
+21 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+20 HERE = os.path.dirname(os.path.abspath(__file__))
+21 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+22 P = lambda *a: os.path.join(ROOT, *a)
+22 P = lambda *a: os.path.join(ROOT, *a)
+23 sys.path.insert(0, P("tools", "Harness", "verify"))
+24 import asis_variant as V
+===== tools/AsisLive/asis_live_scen_values.py 23 24 199
+22 
+23 HERE = os.path.dirname(os.path.abspath(__file__))
+24 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+23 HERE = os.path.dirname(os.path.abspath(__file__))
+24 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+25 P = lambda *a: os.path.join(ROOT, *a)
+198         if run and not ALL and (s["todo_divisions"] or s["todo_groups"] or s["todo_conds"]):
+199             sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import asis_live_screen as SCR      # 11-14: 화면 묶음과 같은 화면 잠금(PID 기준)으로 런처 동시 실행을 막는다
+200             if not SCR.lock(mid): print("   [ERROR] 다른 화면의 AS-IS 실측이 60분 안에 끝나지 않음 — 실행 안 함(미실행)"); rc = max(rc, 3); continue
+===== tools/AsisLive/asis_live_screen.py 26 27 257 342
+25 
+26 HERE = os.path.dirname(os.path.abspath(__file__))
+27 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+26 HERE = os.path.dirname(os.path.abspath(__file__))
+27 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+28 P = lambda *a: os.path.join(ROOT, *a)
+256         # 2026-11-20 사용자 지시: 나이(24시간) 대신 원장 지문(tools/Harness/verify/asis_fp.py) — 원장이 같으면 오래돼도 재사용. VERIFY_ASIS_LIVE_MAX_AGE_H 를 지정했을 때만 나이도 본다
+257         sys.path.insert(0, P("tools", "Harness", "verify")); import asis_fp
+258         fp_ok, fp_why = asis_fp.same(mid, "bundle")
+341             try:
+342                 sys.path.insert(0, P("tools", "Harness", "verify")); import asis_fp; asis_fp.record(mid, "bundle", "screen_bundle")
+343             except Exception as _e: print("[원장 지문 기록 실패] %s" % _e)
+===== tools/AsisLive/asis_live_sheet_nav.py 15 16 18
+14 
+15 HERE = os.path.dirname(os.path.abspath(__file__))
+16 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+15 HERE = os.path.dirname(os.path.abspath(__file__))
+16 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+17 P = lambda *a: os.path.join(ROOT, *a)
+17 P = lambda *a: os.path.join(ROOT, *a)
+18 sys.path.insert(0, P('tools', 'Harness', 'verify'))
+19 import asis_variant as AV  # noqa: E402
+===== tools/AsisLive/asis_view.py 4 28 34 41 57 401 424
+3 
+4   값: tools/Harness/harness.json "asisLiveView" = "hidden" | "window" | "record" | "capture"  (없거나 잘못된 값이면 capture · 실행 한 번만 바꾸기 = 환경변수 ASIS_LIVE_VIEW)
+5       2026-11-28 R270(개선안 20261128162904_SELF): 기본값 window → capture(기능에 지장 없는 가장 가벼운 방식 = 창 없이 실행 + 필요한 때만 캡처)
+27 
+28 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+29 MODES = ('hidden', 'window', 'record', 'capture')
+33 
+34 DEFAULT = 'capture'   # harness.json asisLiveView 가 없거나 잘못된 값일 때(R270)
+35 
+40         try:
+41             v = str(json.load(open(cfg_path or os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8-sig')).get('asisLiveView') or DEFAULT).strip().lower()
+42         except (OSError, ValueError):
+56     try:
+57         v = int(json.load(open(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8-sig')).get('recordKeepRuns') or 5)
+58         return max(1, v)
+400     v = View(pid, cmddir).begin()
+401     print(f'[AS-IS 실측 화면] {NAMES[v.mode]}(harness.json asisLiveView={v.mode})', flush=True)
+402     return v
+423     chk('설정 값 window 는 그대로', mode(os.path.join(td, 'h.json')) == 'window')
+424     chk('저장소 harness.json 값과 기본값 일치(capture)', mode() == 'capture')
+425     chk('녹화 경로 — 실행 폴더', gif_path(os.path.join(ROOT, 'Doc', 'asislive', 'X', 'run_1', '_cmd')).endswith(os.path.join('run_1', 'record.gif')))
+===== tools/AsisLive/backfill_calls.py 8
+7 import argparse, csv, json, os, sys, datetime as dt
+8 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+9 import asis_live_run as R
+===== tools/AsisLive/probe.py 6
+5 import json, os, sys, time
+6 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+7 import asis_live_run as R

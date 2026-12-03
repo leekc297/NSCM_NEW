@@ -1,0 +1,8 @@
+바뀐 파일 73 / 75 줄 끝·제어 문자·BOM 다름 0
+ERR mapping_trace C:\Projects\NSCM usage: x [-h] [--asis ASIS] [--to-ledger] menu
+x: error: the following arguments are required: menu
+
+ERR mapping_trace C:\Projects\NSCM\Doc/vm_multi_project/p4/_w9/cwd2 usage: x [-h] [--asis ASIS] [--to-ledger] menu
+x: error: the following arguments are required: menu
+
+import 대조 148 건 같음 146 다름 0 오류 2

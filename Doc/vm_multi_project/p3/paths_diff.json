@@ -1,0 +1,121 @@
+{
+  "id": "20261202204506_SELF",
+  "made": "2026-12-02 22:54:37",
+  "gate": "게이트 3 paths() 전후 비교(플랜 Doc/VM_MULTI_PROJECT_PLAN_20261202.md 443줄), P3 단계",
+  "baseline": "Doc/vm_multi_project/p0/baseline.json paths.values (2026-12-02 12:15, 33키)",
+  "resolver": "tools/VibeManager/vibe-ctx.js resolve()",
+  "method": "P2 paths_diff.json 과 같은 방식. cfg 대체 = 작업 폴더 .vscode/settings.json → 사용자 settings.json → package.json 기본값. 작업 폴더 = 저장소 루트. extDir, claude 2키는 baseline 값을 extensionPath, resolveClaude 로 넘김(설치 폴더, CLI 자동 선택은 해석기 밖). 경우마다 USERPROFILE, HOME, VIBE_PROJECT 를 바꾼 자식 node 프로세스에서 계산, 임시 폴더는 계산 뒤 삭제. P3 는 vibe/project.json 을 고치지 않음(NSCM 값 = Doc/vm_multi_project/p3/nscm_values.json)",
+  "summary": {
+    "cases": 3,
+    "diff_total": 0,
+    "per_case": [
+      {
+        "case": "(가) 목록 파일 없음",
+        "same": 33,
+        "diff": 0,
+        "root_source": "walkup",
+        "project_id": "NSCM",
+        "warnings": 0
+      },
+      {
+        "case": "(나) 임시 HOME 목록 파일에 NSCM, 시험 프로젝트 2건, lastSelected = 시험 프로젝트",
+        "same": 33,
+        "diff": 0,
+        "root_source": "walkup",
+        "project_id": "NSCM",
+        "warnings": 0
+      },
+      {
+        "case": "(다) VIBE_PROJECT = NSCM 루트",
+        "same": 33,
+        "diff": 0,
+        "root_source": "env:VIBE_PROJECT",
+        "project_id": "NSCM",
+        "warnings": 0
+      }
+    ]
+  },
+  "cases": [
+    {
+      "case": "(가) 목록 파일 없음",
+      "setup": {
+        "USERPROFILE": "C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_p3_home_sqJjwH\\homeA",
+        "registry_file": "C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_p3_home_sqJjwH\\homeA\\.vibe-manager\\projects.json",
+        "registry_exists": false,
+        "VIBE_PROJECT": "(없음)"
+      },
+      "project": {
+        "id": "NSCM",
+        "source": "walkup",
+        "file": "C:\\Projects\\NSCM\\vibe\\project.json",
+        "warnings": []
+      },
+      "compare": {
+        "keys_baseline": 33,
+        "keys_after": 33,
+        "same": 33,
+        "diff": 0,
+        "diff_rows": []
+      }
+    },
+    {
+      "case": "(나) 임시 HOME 목록 파일에 NSCM, 시험 프로젝트 2건, lastSelected = 시험 프로젝트",
+      "setup": {
+        "USERPROFILE": "C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_p3_home_sqJjwH\\homeB",
+        "registry_file": "C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_p3_home_sqJjwH\\homeB\\.vibe-manager\\projects.json",
+        "registry_exists": true,
+        "registry": {
+          "projects": [
+            {
+              "id": "NSCM",
+              "name": "NSCM",
+              "root": "C:\\Projects\\NSCM"
+            },
+            {
+              "id": "TESTPRJ",
+              "name": "시험 프로젝트",
+              "root": "C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_p3_home_sqJjwH\\TESTPRJ"
+            }
+          ],
+          "lastSelected": "TESTPRJ",
+          "selected": "TESTPRJ"
+        },
+        "test_project_json": "C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_p3_home_sqJjwH\\TESTPRJ\\vibe\\project.json",
+        "VIBE_PROJECT": "(없음)"
+      },
+      "project": {
+        "id": "NSCM",
+        "source": "walkup",
+        "file": "C:\\Projects\\NSCM\\vibe\\project.json",
+        "warnings": []
+      },
+      "compare": {
+        "keys_baseline": 33,
+        "keys_after": 33,
+        "same": 33,
+        "diff": 0,
+        "diff_rows": []
+      }
+    },
+    {
+      "case": "(다) VIBE_PROJECT = NSCM 루트",
+      "setup": {
+        "USERPROFILE": "C:\\Users\\LG",
+        "VIBE_PROJECT": "C:\\Projects\\NSCM"
+      },
+      "project": {
+        "id": "NSCM",
+        "source": "env:VIBE_PROJECT",
+        "file": "C:\\Projects\\NSCM\\vibe\\project.json",
+        "warnings": []
+      },
+      "compare": {
+        "keys_baseline": 33,
+        "keys_after": 33,
+        "same": 33,
+        "diff": 0,
+        "diff_rows": []
+      }
+    }
+  ]
+}

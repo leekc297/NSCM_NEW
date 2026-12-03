@@ -15,8 +15,11 @@ let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x 
 const rd = f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8').replace(/^﻿/, ''));
 const all = rd('quick.json').groups.flatMap(g => g.items || []);
 const pb = all.find(x => x.chainId === 'perfbatch'); const pu = all.find(x => x.chainId === 'perfui');
-chk('quick.json: perfbatch = 모듈 단위(SSP, SCP, DM, SCM), 묶음, 입력 targets · days', !!pb && pb.batch === true && pb.unit === 'module' && pb.combine === true && pb.modules.join() === 'SSP,SCP,DM,SCM' && pb.jobInputs.map(x => x.name).join() === 'targets,days' && pb.jobInputs[0].optional !== true);
-chk('quick.json: perfui = 화면 단위(unit 없음), 입력 없음', !!pu && pu.batch === true && !pu.unit && !(pu.jobInputs || []).length);
+chk('quick.json: perfbatch = 모듈 단위(SSP, SCP, DM, SCM), 묶음, 입력 targets · days · verify', !!pb && pb.batch === true && pb.unit === 'module' && pb.combine === true && pb.modules.join() === 'SSP,SCP,DM,SCM' && pb.jobInputs.map(x => x.name).join() === 'targets,days,verify' && pb.jobInputs[0].optional !== true);
+// 2026-12-03 개선안 20261202110608_SELF: 실행 확인 건너뛰기 선택칸(Y 실행, N 건너뜀, 기본 Y)
+const vsel = f => !!f && f.name === 'verify' && f.type === 'select' && f.default === 'Y' && (f.options || []).map(o => o.v).join() === 'Y,N';
+chk('quick.json: perfbatch verify 선택칸(Y, N, 기본 Y)', !!pb && vsel(pb.jobInputs[2]));
+chk('quick.json: perfui = 화면 단위(unit 없음), verify 입력 1개, 입력 파일 Doc/PERF_점검/UI/${id}/_inputs.json', !!pu && pu.batch === true && !pu.unit && (pu.jobInputs || []).length === 1 && vsel(pu.jobInputs[0]) && pu.inputsFile === 'Doc/PERF_점검/UI/${id}/_inputs.json');
 chk('단계: PF.batch → PF.batchVerify · PF.ui → PF.uiVerify', !!pb && !!pu && pb.steps.map(s => s.task).join() === 'PF.batch,PF.batchVerify' && pu.steps.map(s => s.task).join() === 'PF.ui,PF.uiVerify');
 const tasks = rd('steps.json').steps.flatMap(g => g.tasks || []); const T = id => tasks.find(t => t.id === id) || {};
 chk('steps.json: perf_check.py batch / ui / verify --kind', /perf_check\.py$/.test(T('PF.batch').script || '') && T('PF.batch').args[0] === 'batch' && T('PF.ui').args[0] === 'ui' && T('PF.batchVerify').args.slice(-2).join() === '--kind,batch' && T('PF.uiVerify').args.slice(-2).join() === '--kind,ui');
@@ -35,6 +38,29 @@ const lines = String(r3.stdout).trim().split(/\r?\n/);
 chk('저장 낱말 걸러내기: 저장 5개 걸러냄, 조회 4개 통과', lines[0] === '5 4', String(r3.stdout || r3.stderr).slice(0, 200));
 chk('호출 인자 나누기(따옴표 안 쉼표, 두 번 쓴 따옴표)', lines[1] === "[\"'a'\", \"'b''c'\", 'NULL', '1']", lines[1]);
 chk('리터럴 & : → CHR()', lines[2] === "'x' || CHR(38) || 'y' || CHR(58) || 'z'", lines[2]);
+// 2026-12-03 개선안 20261202110608_SELF: verify N = DB 접속 없이 미실행 표시, Y(또는 입력 없음) = DB 접속 시도
+const r4 = cp.spawnSync('python', ['-c', ['import sys, os, io, json, tempfile; sys.path.insert(0, r"' + path.dirname(py) + '"); import perf_check as P',
+  'P.ROOT = tempfile.mkdtemp()',
+  'calls = []',
+  'def fake():', '    calls.append(1); raise RuntimeError("DB접속")',
+  'P.connect = fake',
+  'def mk(rel, unit, v):',
+  '    d = os.path.join(P.ROOT, rel, unit); os.makedirs(d)',
+  '    for n in ("X.sql", "X_일괄.sql"): io.open(os.path.join(d, n), "w", encoding="utf-8", newline="").write(P.LINE + "\\r\\n-- 머리\\r\\nSELECT 1 FROM DUAL;\\r\\n")',
+  '    json.dump(dict(base="X", file="X.sql", batch_file="X_일괄.sql", statements=[]), io.open(os.path.join(d, "_statements.json"), "w", encoding="utf-8"))',
+  '    if v is not None: json.dump(dict(verify=v), io.open(os.path.join(d, "_inputs.json"), "w", encoding="utf-8"))',
+  '    return d',
+  'd = mk("Doc/PERF_점검/UI", "DMF0045", "N")',
+  'rc = P.verify("DMF0045", "ui"); rc2 = P.verify("DMF0045", "ui")',
+  'v = io.open(os.path.join(d, "X_검증.txt"), encoding="utf-8").read(); s = io.open(os.path.join(d, "X.sql"), encoding="utf-8", newline="").read(); b = io.open(os.path.join(d, "X_일괄.sql"), encoding="utf-8", newline="").read()',
+  'print("N", rc, rc2, len(calls), "미실행(사용자 선택 N)" in v, s.count("미실행 쿼리"), b.count("미실행 쿼리"), s.startswith(P.LINE + "\\r\\n" + P.SKIP_MARK + "\\r\\n"))',
+  'for rel, u, k, v in (("Doc/PERF_점검/BATCH", "SSP", "batch", "Y"), ("Doc/PERF_점검/UI", "SCP0007", "ui", None)):',
+  '    mk(rel, u, v)',
+  '    try: P.verify(u, k); print("Y 접속 안 함")',
+  '    except RuntimeError: print("Y 접속", len(calls))'].join('\n')], { encoding: 'utf8', env: Object.assign({}, process.env, { PYTHONIOENCODING: 'utf-8' }) });
+const l4 = String(r4.stdout).trim().split(/\r?\n/).filter(x => /^(N|Y) /.test(x));
+chk('verify N = DB 접속 없음, 종료 코드 0, _검증.txt 미실행(사용자 선택 N), 쿼리 파일 2개 머리 주석 미실행 쿼리 1번(두 번 실행해도 1번)', l4[0] === 'N 0 0 0 True 1 1 True', String(r4.stdout || '') + String(r4.stderr || '').slice(-300));
+chk('verify Y, 입력 파일 없음 = DB 접속(종전과 같음)', l4[1] === 'Y 접속 1' && l4[2] === 'Y 접속 2', l4.slice(1).join(' / '));
 // 업무 만들기(임시 저장소, 단계는 시험용 node)
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'job-')); const vibeDir = path.join(root, '.vibe');
 const W = (rel, s) => { const f = path.join(root, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); return f; };

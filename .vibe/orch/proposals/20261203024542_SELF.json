@@ -1,0 +1,116 @@
+{
+  "id": "20261203024542_SELF",
+  "at": "2026-12-03T02:45:42+09:00",
+  "ms": 1796233542842,
+  "source": "self",
+  "status": "applied",
+  "sig": "check.js 프로젝트 자료 경로 __dirname/../.. n곳을 vibe ctx.projectroot 로",
+  "title": "check.js 프로젝트 자료 경로 __dirname/../.. 5곳을 vibe-ctx.projectRoot() 로",
+  "evidence": "tools/Harness/check.js 312(Doc/tobefacts/db/sheet_columns.csv), 345(Doc/gen 기본값), 609 cwd, 610(Doc/verify/<ID>/static_gate.json), 673(page 상대 경로) 가 path.resolve(__dirname,'..','..') 로 계산함",
+  "targets": [
+    "tools/Harness/check.js"
+  ],
+  "before_after": "path.join(__dirname,'..','..',…) → vibe-ctx.projectRoot() 기준(해석 실패 = 종전)",
+  "verify": "node --check, t_gen_check_smoke.js PASS",
+  "rollback": "check.js 해당 줄 되돌리기",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03T05:52:24+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T05:53:04+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4037, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 05:50:48), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261203_self0552"
+    },
+    {
+      "at": "2026-12-03T05:53:09+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T06:00:12+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4045, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T06:00:12+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 05:54:50. 반영 전: node --check 통과, t_gen_check_smoke.js ALL PASS → 반영 뒤: node --check 통과, t_gen_check_smoke.js ALL PASS. vibe-ctx.projectRoot() = C:\\Projects\\NSCM(종전 __dirname/../.. 과 같음). check.js 안에 남은 '..','..' 은 11줄 해석 실패 때 쓰는 종전 경로 1곳 · 변경 17개 파일 · 대상 목록 밖 변경 2개: Doc/e2e/specs/_index.lock, Doc/vm_multi_project/p4/_b2/st_20261203021531_before.json",
+      "log": ".vibe\\logs\\2026-12-03T05-53-10_20261203024542SELF_claude_orch.log",
+      "sec": 115,
+      "costUsd": 0.7265663,
+      "files": [
+        "tools/E2E/lib/excelcheck.selftest.js",
+        "tools/E2E/lib/insertpre.selftest.js",
+        "tools/E2E/lib/m1upload.selftest.js",
+        "tools/E2E/lib/mergecheck.selftest.js",
+        "tools/E2E/lib/nscm.ts",
+        "tools/E2E/lib/rowlink.u4.selftest.js",
+        "tools/E2E/lib/rowlink.u5.selftest.js",
+        "tools/E2E/lib/saveerr.selftest.js",
+        "tools/E2E/lib/share5xx.selftest.js",
+        "tools/Harness/check.js",
+        "tools/VibeManager/package.json",
+        "Doc/e2e/specs/_index.lock",
+        "Doc/vm_multi_project/p4/_b2/apply_20261203021531.py",
+        "Doc/vm_multi_project/p4/_b2/st_20261203021531_before.json",
+        "Doc/vm_multi_project/p4/_b2/ts_syntax_nscm.js",
+        "tools/VibeManager/vm-projects.js",
+        "vibe/project.json"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202234729_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796244727076,
+  "autoFp": "6afa965b4e",
+  "applyStartMs": 1796244789870,
+  "verifyJudge": {
+    "at": "2026-12-03T05:55:08+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4045, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261203_self0552",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796245212010,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/Harness/check.js 출력 없음(반영 전, 반영 뒤 통과). node tools/Harness/test/t_gen_check_smoke.js 반영 전 13항목 PASS + ALL PASS → 반영 뒤 13항목 PASS + ALL PASS(check.js BLOCK 실측 {\"MS1\":1} = 기대 {\"MS1\":1}, B28 BLOCK 1)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/check.js"
+    ],
+    "verify_result": "2026-12-03 05:54:50. 반영 전: node --check 통과, t_gen_check_smoke.js ALL PASS → 반영 뒤: node --check 통과, t_gen_check_smoke.js ALL PASS. vibe-ctx.projectRoot() = C:\\Projects\\NSCM(종전 __dirname/../.. 과 같음). check.js 안에 남은 '..','..' 은 11줄 해석 실패 때 쓰는 종전 경로 1곳",
+    "note": "check.js:11 에 PROJ_ROOT 추가(vibe-ctx.projectRoot(), 실패 = path.resolve(__dirname,'..','..')). 316(sheet_columns.csv), 349(Doc/gen 기본값), 613(cwd), 614(static_gate.json), 677(page 상대 경로)을 PROJ_ROOT 기준으로 바꿈. run_all.js 전체 시험은 묶음 지시대로 실행하지 않음(VMO 게이트가 1회 실행)."
+  },
+  "snap": "prop_20261203024542_SELF"
+}

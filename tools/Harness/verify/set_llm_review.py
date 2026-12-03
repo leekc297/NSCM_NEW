@@ -16,7 +16,9 @@ import os
 import re
 import sys
 
-PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'harness.json'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import harness_file as _vc_hfile; PATH = _vc_hfile()  # harness.json = vibe_ctx harness_file()(개선안 20261202234725_SELF)
+except Exception: PATH = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'harness.json'))
 ON_WORDS = {'ON', '1', 'TRUE', 'Y', 'YES', '켜기', '켬'}
 OFF_WORDS = {'OFF', '0', 'FALSE', 'N', 'NO', '끄기', '끔'}
 RX = re.compile(r'("llmReview"\s*:\s*)(true|false)')

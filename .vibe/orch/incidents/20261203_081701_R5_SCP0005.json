@@ -1,0 +1,80 @@
+{
+  "id": "20261203_081701_R5_SCP0005",
+  "at": "2026-12-03T08:17:01+09:00",
+  "ms": 1796253421332,
+  "rule": "R5",
+  "ruleName": "진행 없음",
+  "title": "종료 기록 없이 사라진 실행. 프로세스 미검증 해소 확인 — 🧪 보완 뒤 처리 대상 행의 규칙만 다시 측정(run_verify --only, 전체로 넓히지 않음) → 재분류 · 잴 수 없으면 반복 끝",
+  "screen": "SCP0005",
+  "sig": "R5|gone|proc|미검증 해소 확인 — 🧪 보완 뒤 처리 대상 행의 규칙만 다시 측정(run_verify --only, 전체로 넓히지 않음) → 재분류 · 잴 수 없으면 반복 끝",
+  "count": 1,
+  "repeat": null,
+  "detail": "시작 2026-11-25T08:15:27+09:00 · 주인 PID 12548 · 끝 사건 없음(중지, 창 다시 로드, 강제 종료)",
+  "evidence": {
+    "log": ".vibe\\logs\\2026-11-25T08-15-27_SCP0005_9________________________________________run_verify_--only__________________________________.log",
+    "pid": 40240
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-03T08:27:51+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-03T08:28:53+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 11-25 08:15 시작해 09:23 AI 검토 단계에서 끝 기록 없이 끊긴 SCP0005 해소 확인 재측정(로그 846줄, events.jsonl:4774 proc.start, proc.end 없음)을 12-03 감시 상태가 기록 파일을 처음부터 다시 읽으며 상태에 넣었고(orch-state.js:96), 진행 없음 검사가 하위 PID 생존을 보지 않아(orch-watch.js:515-524) events.jsonl:16860 R5 gone 사건이 생김. 주인 PID 12548 은 지금 copilotapp.exe 가 재사용 중. · 같은 개선안이 이미 있음 20261203082747_INC(pending, 자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-03T08-27-55_claude_orch.log",
+      "sec": 55,
+      "turns": 15,
+      "costUsd": 0.8474887999999999,
+      "files": []
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "11-25 08:15 시작해 09:23 AI 검토 단계에서 끝 기록 없이 끊긴 SCP0005 해소 확인 재측정(로그 846줄, events.jsonl:4774 proc.start, proc.end 없음)을 12-03 감시 상태가 기록 파일을 처음부터 다시 읽으며 상태에 넣었고(orch-state.js:96), 진행 없음 검사가 하위 PID 생존을 보지 않아(orch-watch.js:515-524) events.jsonl:16860 R5 gone 사건이 생김. 주인 PID 12548 은 지금 copilotapp.exe 가 재사용 중. 지금 진행 중인 SCP0005 체인과 관계없음",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "실행 로그 1~395줄, 800~846줄 읽기, events.jsonl 에서 시작, 사건, run.cut 줄 조회, open_proposals.md 와 20261203082747_INC.json 대조",
+        "result": "로그 마지막 기록 11-25 09:23 llm_review 시작, 끝 표시 없음. 20261203082747_INC 근거에 이 사건 id 와 같은 소스 줄 있음"
+      },
+      {
+        "grade": "A",
+        "what": "tasklist 로 PID 40240, 12548 조회(2026-12-03 08:28:24)",
+        "result": "40240 없음, 12548 = copilotapp.exe(번호 재사용)"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 고친 파일 없음. 반증 확인: PID 40240 생존 없음, 로그에 12-03 기록 없음(2026-12-03 08:28:24). 수정 검증은 20261203082747_INC 의 시험 2건(t_orch_state_old.js)으로 함",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "감시 상태가 기록 파일을 처음부터 다시 읽을 때 옛 실행을 넣지 않게 하고, 하위 PID 가 없는 실행은 진행 없음으로 올리지 않음",
+      "evidence": "events.jsonl:4774 proc.start 2026-11-25 주인 12548 하위 40240 proc.end 없음 · :16860 R5 gone 12-03 08:17:01 · 로그 마지막 줄 846 = 11-25 09:23 llm_review · tasklist 08:28:24 40240 없음, 12548 = copilotapp.exe",
+      "targets": [
+        "tools/VibeManager/orch-state.js",
+        "tools/VibeManager/orch-watch.js",
+        "tools/VibeManager/test/t_orch_state_old.js"
+      ],
+      "before_after": "20261203082747_INC 와 같음",
+      "verify": "20261203082747_INC 와 같음",
+      "rollback": "20261203082747_INC 와 같음",
+      "dupOf": "20261203082747_INC",
+      "level": "L2",
+      "levelWhy": "같은 원인 사건 2건(20261203_081631_R5_SCP0005, 20261203_081701_R5_SCP0005), 같은 서명 재발 이력 0건으로 L3 조건(재발 2건 이상) 미달"
+    },
+    "followups": []
+  },
+  "proposal": "20261203082747_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261203082747_INC",
+    "at": "2026-12-03T08:28:53+09:00"
+  },
+  "progressAt": "2026-12-03T08:28:53+09:00"
+}

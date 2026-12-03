@@ -1,0 +1,11 @@
+# file_path=C:\Projects\NSCM\tools\Harness\verify\e2e_shard.py
+    except (OSError, ValueError):
+        return {}
+
+
+def _harness_path():
+    """harness.json 경로 = vibe_ctx harness_file(). 자기 시험이 ROOT 를 임시 폴더로 바꾸면 그 폴더 기준(개선안 20261202234723_SELF_2)"""
+    return _vc_hfile() if ROOT == _ROOT0 else os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
+
+
+def cfg_par():

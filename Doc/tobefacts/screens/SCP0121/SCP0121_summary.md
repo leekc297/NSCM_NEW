@@ -1,7 +1,7 @@
 # SCP0121 — To-Be Fact Pack 요약
 
 - page_key: `supply/plan-group-master` · feature: supply · As-is Fact Pack 있음
-- 파일 18 · 엔드포인트 호출 12 (미해결 2, 주석 속 1) · 이벤트 32 · 컴포넌트 사용 51 · 하드코딩 컬럼 0 · 메시지 23
+- 파일 18 · 엔드포인트 호출 12 (미해결 2, 주석 속 1) · 이벤트 31 · 컴포넌트 사용 51 · 하드코딩 컬럼 0 · 메시지 23
 - Grid 컬럼 출처: 메타(/column·titleSet) 사용 · spreadTitle(동적 헤더 SP) 미사용 · 하드코딩 컬럼 정의 0건
 
 ## 1. 파일
@@ -51,8 +51,7 @@
 | element | event | handler | via | file | line |
 |---|---|---|---|---|---|
 | SearchArea | onSearch | handleSearch | jsx | features/supply/src/pages/plan-group-master/components/modals/OwnerSelectModal.tsx | 229 |
-| InputField | onChange | <arrow> setUserInput | jsx | features/supply/src/pages/plan-group-master/components/modals/OwnerSelectModal.tsx | 239 |
-| InputField | onKeyDown | <arrow> handleSearch | jsx | features/supply/src/pages/plan-group-master/components/modals/OwnerSelectModal.tsx | 240 |
+| InputField | onChange | <arrow> setUserInput | jsx | features/supply/src/pages/plan-group-master/components/modals/OwnerSelectModal.tsx | 240 |
 | Button | onClick | handleMoveToUser | jsx | features/supply/src/pages/plan-group-master/components/modals/OwnerSelectModal.tsx | 279 |
 | Button | onClick | handleMoveToBase | jsx | features/supply/src/pages/plan-group-master/components/modals/OwnerSelectModal.tsx | 286 |
 | Button | onClick | handleConfirm | jsx | features/supply/src/pages/plan-group-master/components/modals/OwnerSelectModal.tsx | 318 |

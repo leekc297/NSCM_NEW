@@ -15,7 +15,9 @@ BE 는 모든 PROC 호출을 SCM_COM_SQL_LOG(sql_id = com.lgcns.nscm.callProc)�
 import json, os, re, sys, time, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 try:
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 except Exception:

@@ -1,0 +1,744 @@
+{
+  "bundle": "B1",
+  "at": "2026-12-03 02:00:11",
+  "reason": "게이트 1 VM 시험 run_all.js 실패(gate1.json)",
+  "ledger_files": 212,
+  "changed_before_revert": 183,
+  "actions": [
+    {
+      "file": "tools/Harness/verify/a1_live.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/ai_usage.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/align_check.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/all_cols_check.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/applicability.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/asis_fp.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/asis_layout.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/asis_live.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/asis_live_auto.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/asis_live_doc.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/asis_live_ingest.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/asis_live_rows.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/asis_sem.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/asis_sp_src.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/asislive_scan.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/b7_check.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/backlog_types.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/bg_style_check.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/checker_defect_scan.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/checker_regress.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/checklist_run.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/checklist_selftest.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/chkspeed_scan.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/cleanup_marker.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/combo_branch_filter.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/combo_live_check.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/combo_oracle.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/cond_plan.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/coverage.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/criteria_build.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/db_orphan_sessions.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/db_ref_check.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/db_snapshot.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/dbq.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/decide_apply.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/decisions.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/dedup_general.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/dedup_pre.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/dedup_same_measure.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/dedup_screen.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/defects_import.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/defects_sources_merge.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/delta_scope.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/diagnose_layer.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/dict_sweep.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/diff_ingest.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/diff_verify.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/display_sort_check.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/doc_proof.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/dup_audit.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/e2e_paths.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/e2e_reuse.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/e2e_shard.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/e2e_suite.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/e2e_suite_ingest.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/eg_chain.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/eg_ingest.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/engine_audit.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/engine_gap_cluster.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/engine_gap_merge.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/engine_gate.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/engine_selfcheck.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/evidence_check.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/excel_stage_clean.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/expect_rows.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/f10_check.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/facts_append_tables.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/facts_auth.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/facts_auth_combo.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/facts_auth_db.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/facts_cellclear.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/facts_cellrules.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/facts_combosrc.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/facts_combovalues.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/facts_defcols.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/facts_dyncols.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/facts_gridcols.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/facts_lockrules.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/facts_popup.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/facts_popup_golden.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/facts_popup_meta.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/facts_prereq.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/facts_scan.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/facts_sortrules.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/fe_gate.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/feature_inventory.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/form_scen_gen.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/formscen_scan.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/gap267_setprice_run.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/gen_candidate_scan.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/gen_cleanup_spec.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/gen_param_map.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/gen_param_map_manual.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/grid_absent_guard.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/guess_scan.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/i18n_lang_check.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/i18n_static.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/impl_engine.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/improve_discover.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/judge.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/keyset_guard.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/ledger.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/ledger_diff.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/ledger_guard.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/llm_call.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/llm_desc.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/llm_facts.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/llm_review.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/lockfacts_scan.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/lookup_check.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/make_test_report.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/make_ui_test_sheet.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/make_verify_docs.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/mapping_trace.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/master_sweep.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/measure_by_site_check.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/measure_sweep.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/menu_auth_sync.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/meta_live_check.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/new_screen_precheck.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/opinion_intake.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/oracle_class.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/orch_event.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/pending_recheck.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/pkg_asis_map.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/pkg_gate.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/plain_detail.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/popup_args_check.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/popup_data_check.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/port_review.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/precision.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/prereq.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/proc_errmsg.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/proof_backlog.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/regress.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/repair_apply.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/repair_close.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/repair_plan.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/repair_scope.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/restore_touched.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/row_probe.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/row_run.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/run_docs_batch.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/run_verify.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/save_audit.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/save_diff.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/save_diff_targets.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/save_residue.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/server_guard.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/session_work_scan.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/set_auto_improve_scope.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/set_harness_flag.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/set_live_view.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/set_llm_review.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/set_scope.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/set_vmo_rerun.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/sheet_data_cond.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/sheet_nav_gen.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/snap_approve.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/snap_expect.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/snap_parallel.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/snap_validate.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/sort_check.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/sort_ci_check.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/source_snap.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/sources_extract.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/sp_branch_check.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/sp_dml_check.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/sqllog_calls.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/static_gate.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/syn_check.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/syn_fix.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/test_unverified_gate.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/timing_report.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/titleset_check.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/titleset_guard.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/tobe_rule_registry.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/toolhealth_scan.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/trace_all.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/unverified_resolve.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/validate_classified.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/verify_if_stale.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/weaken_check.py",
+      "action": "restore"
+    }
+  ],
+  "diff_after_revert": 0,
+  "left": [],
+  "ok": true
+}

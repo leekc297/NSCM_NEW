@@ -6,7 +6,19 @@
 """
 import sys, os, re, json, glob, html, collections, datetime
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+# 2026-12-03 VMO 20261202234728_SELF_2: 프로젝트 루트 = vibe_ctx.project_root(), 도구 폴더 = vibe_ctx.tools_root()(NSCM = 종전 tools/Docs/../.. 와 그 아래 tools). import 실패 = 종전 계산
+_HARNESS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'Harness')
+try:
+    if _HARNESS_DIR not in sys.path:
+        sys.path.append(_HARNESS_DIR)
+    import vibe_ctx as _vc
+    ROOT = _vc.project_root()
+    TOOLS = _vc.tools_root()
+    HARNESS_FILE = _vc.harness_file()
+except Exception:
+    ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+    TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    HARNESS_FILE = os.path.join(TOOLS, 'Harness', 'harness.json')
 RESULTS = ['PASS', 'FAIL', '판정필요', '미검증', '해당없음']
 
 
@@ -28,7 +40,7 @@ def norm_result(v):
 def checklist_dir():
     """개선안 20261124012048_SELF_6(R83): CheckList 폴더 = harness.json paths.checklistDir 1곳(verify_if_stale·criteria_build 와 같은 값) · 없으면 Doc/UI_CHECKLIST"""
     try:
-        with open(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'), encoding='utf-8-sig') as f:
+        with open(HARNESS_FILE, encoding='utf-8-sig') as f:
             hp = (json.load(f) or {}).get('paths')
     except (OSError, ValueError):
         hp = None
@@ -150,7 +162,7 @@ def collect(sid):
     }
     # 2026-11-19 사용자: 미검증 해소 보완 뒤 CheckList 재수행 전이면 보완 전 CheckList 건수를 보여 주지 않는다(재수행 뒤 건수만)
     try:
-        sys.path.insert(0, os.path.join(ROOT, 'tools', 'Harness', 'verify'))
+        sys.path.insert(0, os.path.join(TOOLS, 'Harness', 'verify'))
         import pending_recheck
         data['pending_recheck'] = pending_recheck.pending(sid)
     except Exception:

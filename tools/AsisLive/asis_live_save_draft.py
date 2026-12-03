@@ -16,7 +16,9 @@
 import csv, glob, json, os, re, sys, collections
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+sys.path.append(os.path.join(HERE, "..", "Harness"))  # 2026-12-03 VMO 20261202234727_SELF_2: 프로젝트 루트 = tools/Harness/vibe_ctx.py(NSCM = 종전 tools/AsisLive/../.. 값)
+import vibe_ctx  # noqa: E402
+ROOT = vibe_ctx.project_root()
 P = lambda *a: os.path.join(ROOT, *a)
 csv.field_size_limit(10 ** 8)
 for _s in (sys.stdout, sys.stderr):

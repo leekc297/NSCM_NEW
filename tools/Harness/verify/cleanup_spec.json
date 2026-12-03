@@ -1220,5 +1220,18 @@
   "unresolved_tables": [
    "SCM_SYS_LOG_BATCH"
   ]
+ },
+ "SSP0046": {
+  "mode": "editonly",
+  "_generated": "2026-10-31 gen_cleanup_spec.py",
+  "_why": "키가 화면 컬럼 아님 · 대표 DM_PLN_SHIPMENT_REQ(PK);화면에 없는 키 TRANSPORT_MODE,PLANT_SITE_ID",
+  "tables": [
+   "DM_PLN_SHIPMENT_REQ",
+   "DM_PLN_SHIPMENT_REQ_H"
+  ],
+  "unresolved_tables": [
+   "SCM_SYS_LOG_BATCH",
+   "SCM_MST_TITLESET_USER"
+  ]
  }
 }

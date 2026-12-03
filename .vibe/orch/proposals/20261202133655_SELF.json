@@ -1,0 +1,101 @@
+{
+  "id": "20261202133655_SELF",
+  "at": "2026-12-02T13:36:55+09:00",
+  "ms": 1796186215440,
+  "source": "self",
+  "status": "applied",
+  "sig": "마무리 report.md 작성과 gate_pass 판정",
+  "title": "마무리: REPORT.md 작성과 GATE_PASS 판정",
+  "evidence": "요청 마무리 조건. 플랜 6절 P1 완료 조건 '게이트 1~3. NSCM 동작 차이 0'(408줄), 6.1절 442~443줄(게이트 1~6 통과 때만 GATE_PASS, 게이트 7 은 사용자 확인 대기)",
+  "targets": [
+    "Doc/vm_multi_project/p1/REPORT.md (신규)",
+    "Doc/vm_multi_project/p1/GATE_PASS (신규, 통과 때만)"
+  ],
+  "before_after": "없음 → 완료 조건, 게이트 1~6 값, 시각, 출처 파일. 게이트 7 = 사용자 확인 대기. 미측정 목록. 걸린 시간. 전부 통과면 GATE_PASS(통과 시각 1줄), 아니면 만들지 않고 실패 항목을 human 에 적음",
+  "verify": "REPORT.md 문장 규칙 검사(tools/Docs/doc_style.py) 위반 0. 게이트 6개 값이 각 결과 파일과 같음",
+  "rollback": "REPORT.md, GATE_PASS 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T16:42:02+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T16:44:03+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 61개 파일 통과, 시험 159/159개 파일 통과(PASS 3668, FAIL 0), 정의 정합 통과 · 백업 태그 20261202_self1642"
+    },
+    {
+      "at": "2026-12-02T16:44:07+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02T16:48:07+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 61개 파일 통과, 시험 159/159개 파일 통과(PASS 3668, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T16:48:07+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-02 16:45:51. doc_style.py 위반 1 → 0(문장 47). 게이트 값 대조 16/16 OK: g1 파일 156/156 PASS 3615 FAIL 0, g2 PASS 2건, g3 키 33 차이 0/0, g4 PASS 77 일치 다름 0, g5 row_diff_total 0(SCP0005 1,357, DMF0042 2,685, SSP0014 1,068행, 복원 sha256 같음), g6 비교 280 이름 0 해시 1 pass False, GATE_PASS 없음 확인(ls: No such file) · 변경 2개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/REPORT.md.style.csv, Doc/vm_multi_project/p1/REPORT.md",
+      "log": ".vibe\\logs\\2026-12-02T16-44-09_20261202133655SELF_claude_orch.log",
+      "sec": 118,
+      "costUsd": 1.1991462,
+      "files": [
+        "Doc/_doc_style/REPORT.md.style.csv",
+        "Doc/vm_multi_project/p1/REPORT.md"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796197321139,
+  "autoFp": "81560ce8f8",
+  "applyStartMs": 1796197447746,
+  "verifyJudge": {
+    "at": "2026-12-02T16:46:10+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 61개 파일 통과, 시험 159/159개 파일 통과(PASS 3668, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self1642",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796197687767,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Docs/doc_style.py Doc/vm_multi_project/p1/REPORT.md → 반영 전 '문장 10 | 위반 1 | 용어 1(claude-stub)' → 반영 뒤 'REPORT.md | 문장 47 | 위반 0'. python -u p1_report_check.py(REPORT.md 값과 gate1_run_all.txt, gate2_selfcheck.txt, paths_diff.json, gate4_factpack.json, gate5_ledger.json, gate6_assets.json 대조) → 'RESULT ALL OK 16 / 16'. 반영 전에는 REPORT.md 에 게이트 값이 없어 대조 대상 0"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p1/REPORT.md"
+    ],
+    "verify_result": "2026-12-02 16:45:51. doc_style.py 위반 1 → 0(문장 47). 게이트 값 대조 16/16 OK: g1 파일 156/156 PASS 3615 FAIL 0, g2 PASS 2건, g3 키 33 차이 0/0, g4 PASS 77 일치 다름 0, g5 row_diff_total 0(SCP0005 1,357, DMF0042 2,685, SSP0014 1,068행, 복원 sha256 같음), g6 비교 280 이름 0 해시 1 pass False, GATE_PASS 없음 확인(ls: No such file)",
+    "note": "GATE_PASS 만들지 않음. 게이트 6 결과 파일 판정 pass false(tools/Harness/rules/tobe_catalog.csv 해시 차이 1건, 14:16 다른 작업 tools/TobeFacts/framework.js 재생성, 해석기 원인 0). human: 1) tobe_catalog.csv 차이를 P1 밖 변경으로 판정에서 뺄지 결정(빼면 GATE_PASS 생성 후 P2 시작, 아니면 baseline 자산 목록 재측정 뒤 게이트 6 재측정) 2) 게이트 7 CheckList 사용자 실행 3) 창 다시 로드 뒤 VM 메뉴 열기, Workbench 단계 실행 1회 확인. 기존 REPORT.md(14:31, t_vibe_ctx.js 절)는 내용 유지하고 'claude-stub' → '시험용 가짜 값' 1곳만 바꿈. 검사 스크립트는 저장소 밖 %TEMP%/p1_top.py, p1_report_check.py"
+  },
+  "snap": "prop_20261202133655_SELF"
+}

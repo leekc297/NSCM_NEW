@@ -1,0 +1,2 @@
+﻿"page_key","menu_id","file","line","kind","snippet"
+"shipping/components/approval-user-modal","","features/shipping/src/components/approval-user-modal/ApprovalUserModal.tsx","90","code","· `display` 누락 -> `DataGrid.tsx:979` 의 `filter(column => column.display)` 에서 전건 탈락"

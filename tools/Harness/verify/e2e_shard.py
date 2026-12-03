@@ -28,7 +28,11 @@
 """
 import csv, hashlib, json, os, re, subprocess, sys, threading, time
 
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+HERE = os.path.dirname(os.path.abspath(__file__))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root, harness_file as _vc_hfile; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')); _vc_hfile = lambda: os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
+_ROOT0 = ROOT  # 자기 시험이 ROOT 를 임시 폴더로 바꿨는지 가리는 값(_harness_path)
 csv.field_size_limit(10 ** 8)
 TEST_LINE = re.compile(r'^\s+(ok|x|✘|-|✓)\s+(\d+)\s+(.*)$')
 
@@ -40,18 +44,32 @@ def _json(p):
         return {}
 
 
+def _harness_path():
+    """harness.json 경로 = vibe_ctx harness_file(). 자기 시험이 ROOT 를 임시 폴더로 바꾸면 그 폴더 기준(개선안 20261202234723_SELF_2)"""
+    return _vc_hfile() if ROOT == _ROOT0 else os.path.join(ROOT, 'tools', 'Harness', 'harness.json')
+
+
 def cfg_par():
     """읽기 작업자 최대(harness.json e2eReadPar, 기본 10, 2026-11-20 사용자 지시 3 → 10)"""
     try:
-        v = _json(os.path.join(ROOT, 'tools', 'Harness', 'harness.json')).get('e2eReadPar')
+        v = _json(_harness_path()).get('e2eReadPar')
         return max(1, int(10 if v is None else v))
     except (ValueError, TypeError):
         return 10
 
 
+def cfg_mem():
+    """(작업자 1개 몫 MB, 사용자 몫 예약 MB) — harness.json e2eWorkerMemMB(기본 1721, 2026-12-02 실측), orch.memReserveMB(기본 6144, 결정 MD6)"""
+    h = _json(_harness_path())
+    try:
+        return int(h.get('e2eWorkerMemMB', 1721)), int(((h.get('orch') or {}).get('memReserveMB', 6144)))
+    except (ValueError, TypeError, AttributeError):
+        return 1721, 6144
+
+
 def cfg_load():
     """(CPU 상한 %, 여유 메모리 하한 MB, 작업자 늘린 뒤 대기 초) — e2e.config.json 의 CheckList 입장 기준과 같은 값"""
-    e = _json(os.path.join(ROOT, 'tools', 'E2E', 'e2e.config.json')); h = _json(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'))
+    e = _json(os.path.join(ROOT, 'tools', 'E2E', 'e2e.config.json')); h = _json(_harness_path())
     try:
         return float(e.get('verifyLoadCpuMax', 80)), int(e.get('verifyLoadMemFreeMinMB', 3072)), int(h.get('e2eReadRampSec', 20))
     except (ValueError, TypeError):
@@ -272,6 +290,75 @@ def _still_write(u, rx):
 WRITE_TITLES = frozenset({'문서 시나리오 언어'})
 
 
+# 2026-12-02 사용자 승인 S5(Doc/CHECKLIST_SPEED_ROOT_20261202.md): 차례 단계를 두 줄로. 쓰기 요청이 계정 언어·시간대 전환(/user/session/lang-cd, tmz-cd)뿐인 시험은
+#   계정별 설정만 바꾼다(언어 시험은 lib/langacct.ts takeLangAccount 로 자기 명부 계정을 잠그고 그 계정 언어만 바꿈). 업무 데이터 저장 시험과 동시에 돌려도 서로 건드리는 행이 없음.
+#   업무 데이터 저장(call-proc SAVE류, 업로드 등) 시험은 지금처럼 작업자 1개로 차례 실행(시험마다 고르는 행이 실행 중 정해져 구획을 미리 정할 수 없음, 정합성 우선)
+#   실측(12-01~02 마지막 차례 기록): 쓰기 시험 SSP0005 5개 중 2, SCP0028 8개 중 2, SSP0014 5개 중 3, SCP0005 11개 중 1, SSP0046 3개 중 1 이 언어 전환뿐. 끄기 = E2E_SERIAL_LANG_LANE=0
+SESSION_ONLY = re.compile(r'/user/session/(lang-cd|tmz-cd)\b', re.I)
+
+
+def session_only_tests(mid):
+    """{(file, title)} — 마지막 차례 기록의 쓰기 주소(지금 읽기 목록으로 다시 판정)가 1개 이상이고 전부 계정 언어·시간대 전환인 시험"""
+    p = os.path.join(ROOT, 'Doc', 'verify', mid, 'e2e_test_kind.jsonl'); last = {}
+    try:
+        for ln in open(p, encoding='utf-8'):
+            try:
+                x = json.loads(ln)
+            except ValueError:
+                continue
+            if x.get('phase') == 'serial':
+                last[(x.get('file', ''), x.get('title', ''))] = x
+    except OSError:
+        return set()
+    rx = read_api_rx(); out = set()
+    for k, x in last.items():
+        if not x.get('write') or x.get('blocked'):
+            continue
+        ws = [u for u in (x.get('urls') or []) if (not rx) or _still_write(u, rx)]
+        if ws and len(x.get('urls') or []) < 8 and all(SESSION_ONLY.search(u) for u in ws):
+            out.add(k)
+    # 지난 차례 기록 중 한 번이라도 다른 쓰기(주소 8개 이상으로 잘린 기록 포함)가 있었던 시험은 뺌
+    try:
+        for ln in open(p, encoding='utf-8'):
+            try:
+                x = json.loads(ln)
+            except ValueError:
+                continue
+            k = (x.get('file', ''), x.get('title', ''))
+            if k in out and x.get('phase') == 'session' and x.get('blocked'):
+                out.discard(k); continue
+            if k in out and x.get('phase') == 'serial' and x.get('write'):
+                us = x.get('urls') or []
+                if len(us) >= 8 or any(not SESSION_ONLY.search(u) for u in us if (not rx) or _still_write(u, rx)):
+                    out.discard(k)
+    except OSError:
+        pass
+    return out
+
+
+def lane_blocked(mid, lane, since_iso):
+    """계정 설정 줄(E2E_PHASE=session)에서 since_iso(UTC) 뒤 쓰기를 끊은 시험(lane 안)"""
+    keys = {(t[0], t[2]): t for t in lane}; out = []
+    try:
+        for ln in open(os.path.join(ROOT, 'Doc', 'verify', mid, 'e2e_test_kind.jsonl'), encoding='utf-8'):
+            try:
+                x = json.loads(ln)
+            except ValueError:
+                continue
+            k = (x.get('file', ''), x.get('title', ''))
+            if x.get('phase') == 'session' and x.get('blocked') and (x.get('at') or '') >= since_iso and k in keys and keys[k] not in out:
+                out.append(keys[k])
+    except OSError:
+        pass
+    return out
+
+
+def serial_lanes(todo, sess):
+    """(업무 데이터 줄, 계정 설정 줄). 두 줄 모두 시험이 있을 때만 나눔(한쪽뿐이면 종전 한 줄)"""
+    b = [t for t in todo if (t[0], t[2]) in sess]; a = [t for t in todo if (t[0], t[2]) not in sess]
+    return (a, b) if a and b else (list(todo), [])
+
+
 def kinds(mid):
     """{(file, title): 'read'|'write'} — 차례 실행 기록의 마지막 값. 동시 실행 단계 위반(blocked)과 WRITE_TITLES 는 쓰기"""
     p = os.path.join(ROOT, 'Doc', 'verify', mid, 'e2e_test_kind.jsonl'); out = {}
@@ -303,7 +390,7 @@ def kinds(mid):
 #   정합: 쓰기 요청은 서버로 보내지 않고 끊김(writeguard). 끊긴 시험, 이번 실행 기록이 없는 시험, 통과하지 못한 시험은 차례 실행에서 다시 돌아 그 결과가 남는다.
 #   끄기 = harness.json e2eReadPredict false
 def predict_on():
-    return _json(os.path.join(ROOT, 'tools', 'Harness', 'harness.json')).get('e2eReadPredict', True) is not False
+    return _json(_harness_path()).get('e2eReadPredict', True) is not False
 
 
 def other_kinds(mid):
@@ -373,7 +460,7 @@ SHARE_NOT = re.compile(r'다국어|언어|권한별|REOPEN|화면 틀|메뉴 오
 
 
 def share_on(env):
-    h = _json(os.path.join(ROOT, 'tools', 'Harness', 'harness.json'))
+    h = _json(_harness_path())
     return h.get('e2eReadShare', True) is not False and str(env.get('E2E_VIEW') or h.get('e2eView') or '').lower() != 'record'
 
 
@@ -717,7 +804,7 @@ def load_sample():
 
 def cfg_sample_sec():
     try:
-        return int(_json(os.path.join(ROOT, 'tools', 'Harness', 'harness.json')).get('e2eLoadSampleSec', 30))
+        return int(_json(_harness_path()).get('e2eLoadSampleSec', 30))
     except (ValueError, TypeError):
         return 30
 
@@ -922,9 +1009,13 @@ def run(mid, env, spec_files, tier_args, out_dir, e2e_dir, resume=False):
     accts = take_accounts(env, min(par, len(grp)), f'e2e-read {mid}')
     maxw = max(1, min(par, len(accts) or 1, len(grp)))
     cpu_max, mem_min, ramp = cfg_load(); target = total / (maxw * 2)
+    # 2026-12-02 메모리 플랜 M4-2: 작업자를 하나 더 띄우려면 여유 메모리 >= max(입장 기준, 사용자 몫 예약 orch.memReserveMB) + 작업자 1개 몫(e2eWorkerMemMB).
+    #   종전 = 여유 >= 3072MB 만 보고 늘림 → 늘린 뒤 브라우저가 커져 여유 최소 318MB(작업자 4개, load_samples.csv 11-30~12-02 표본 24개)
+    #   작업자 1개 몫 1721MB = 같은 표본 1,094개 최소제곱(브라우저 1138MB + node 583MB, 작업자 1→9)
+    w_mb, reserve = cfg_mem(); mem_need = max(mem_min, reserve) + w_mb
     print(f"[INFO] E2E 나눠 실행: 시험 {len(tests)}개 = 읽기 {len(read)}개(연관 기능 묶음 {len(grp)}개, 지난 소요 합 {round(total / 60000, 1)}분) + 차례 {len(serial)}개(쓰기 또는 처음 보는 시험)", flush=True)
     print(f"[INFO] 읽기 작업자 최대 {maxw}개 = min(설정 e2eReadPar {par}, 쓸 수 있는 계정 {len(accts)}개, 묶음 {len(grp)}개) · 계정 {', '.join(accts) or '(기본 계정 없음)'}"
-          f" · 늘리는 기준 CPU < {cpu_max:g}%, 여유 메모리 >= {mem_min}MB, 늘린 뒤 {ramp}초 대기", flush=True)
+          f" · 늘리는 기준 CPU < {cpu_max:g}%, 여유 메모리 >= {mem_need}MB(max(입장 {mem_min}, 예약 {reserve}) + 작업자 1개 {w_mb}), 늘린 뒤 {ramp}초 대기", flush=True)
     print(f"Running {len(tests)} tests using up to {maxw} workers(읽기) + 1 worker(차례)", flush=True)
     counter = [0]; lock = threading.Lock(); reports = list(carry); rc_all = 0; t0 = time.time()
     s_on = share_on(env); s_off = share_off_titles(mid) if s_on else set(); s_all = set()
@@ -950,7 +1041,7 @@ def run(mid, env, spec_files, tier_args, out_dir, e2e_dir, resume=False):
                 lc['v'] = (None, None)
             lc['at'] = time.time()
         cpu, mem = lc['v']
-        return (cpu is not None and cpu < cpu_max and mem is not None and mem >= mem_min), cpu, mem
+        return (cpu is not None and cpu < cpu_max and mem is not None and mem >= mem_need), cpu, mem
 
     def launch(k, acct):
         job, ms = next_job(queue, target); runs[0] += 1; n = runs[0]
@@ -999,11 +1090,11 @@ def run(mid, env, spec_files, tier_args, out_dir, e2e_dir, resume=False):
                     elif ok:
                         launch(idle[0], accts[idle[0] - 1]); last_up = time.time(); lc['at'] = 0.0
                     elif lc['fresh']:
-                        hold_add(hold, cpu, mem, cpu_max, mem_min)
+                        hold_add(hold, cpu, mem, cpu_max, mem_need)
                     if not ok and time.time() - lc['said'] > 120:
                         lc['said'] = time.time()
                         with lock:
-                            print(f"[부하 조절] 작업자 {len(slots)}개 유지 · CPU {cpu if cpu is not None else '미측정'}% · 여유 메모리 {mem if mem is not None else '미측정'}MB (늘리는 기준 CPU < {cpu_max:g}%, 메모리 >= {mem_min}MB)", flush=True)
+                            print(f"[부하 조절] 작업자 {len(slots)}개 유지 · CPU {cpu if cpu is not None else '미측정'}% · 여유 메모리 {mem if mem is not None else '미측정'}MB (늘리는 기준 CPU < {cpu_max:g}%, 메모리 >= {mem_need}MB)", flush=True)
             peak = max(peak, len(slots))
             if not wsamp or wsamp[-1][1] != len(slots):
                 wsamp.append((time.time(), len(slots)))
@@ -1055,17 +1146,47 @@ def run(mid, env, spec_files, tier_args, out_dir, e2e_dir, resume=False):
         except OSError:
             pass
         e = dict(env, E2E_SHARD='serial', E2E_RESULTS=os.path.join(e2e_out, 'serial'), PLAYWRIGHT_JSON_OUTPUT_NAME=rp); e.pop('E2E_PHASE', None); e.pop('E2E_SHARE_LIST', None)
-        cmd = ['node', os.path.join('node_modules', '@playwright', 'test', 'cli.js'), 'test', *spec_files, '--grep', grep_of(todo), *tier_inv, '--workers', '1', '--reporter=list,json']
-        logf = open(os.path.join(e2e_out, 'serial.log'), 'w', encoding='utf-8')
-        p = subprocess.Popen(cmd, cwd=e2e_dir, env=e, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-        th = threading.Thread(target=_pump, args=(p, '차례', counter, lock, logf), daemon=True); th.start()
-        rc_all = max(rc_all, p.wait() or 0); th.join(timeout=30); logf.close()
+        # 2026-12-02 사용자 승인 S4(Doc/CHECKLIST_SPEED_ROOT_20261202.md): 차례 단계도 같은 워커의 앞 시험 로그인 세션(쿠키, localStorage)을 다시 씀(lib/nscm.ts D2 장치).
+        #   12-01 차례 단계 로그인 304회 12.1분(_test_timing.jsonl). 화면은 시험마다 새로 엶(새 page). 다른 계정 로그인, 언어·시간대 변경, 로그아웃이면 그 세션을 버림. 끄기 = E2E_SESSION_REUSE=0
+        if e.get('E2E_SESSION_REUSE') != '0':
+            e['E2E_SESSION_REUSE'] = '1'
+        lane_a, lane_b = serial_lanes(todo, session_only_tests(mid) if os.environ.get('E2E_SERIAL_LANG_LANE') != '0' else set())
+        if lane_b:
+            print(f"[INFO] 차례 단계 두 줄(S5): 업무 데이터 저장 {len(lane_a)}개(작업자 1) + 계정 언어·시간대 전환뿐 {len(lane_b)}개(동시, 자기 명부 계정): " + ' | '.join(t[2] for t in lane_b)[:300], flush=True)
+        procs = []; t_lane = time.strftime('%Y-%m-%dT%H:%M:%S', time.gmtime(time.time() - 5))
+
+        def start_lane(tag, lane, rpx, sub, phase=None):
+            if rpx != rp:
+                reports.append(rpx)
+                try:
+                    os.remove(rpx)
+                except OSError:
+                    pass
+            ex = dict(e, E2E_RESULTS=os.path.join(e2e_out, sub), PLAYWRIGHT_JSON_OUTPUT_NAME=rpx)
+            if phase:
+                ex['E2E_PHASE'] = phase   # session = 언어·시간대 전환만 보내고 그 밖 쓰기는 끊음(lib/writeguard.ts)
+            cmd = ['node', os.path.join('node_modules', '@playwright', 'test', 'cli.js'), 'test', *spec_files, '--grep', grep_of(lane), *tier_inv, '--workers', '1', '--reporter=list,json']
+            logf = open(os.path.join(e2e_out, sub + '.log'), 'w', encoding='utf-8')
+            p = subprocess.Popen(cmd, cwd=e2e_dir, env=ex, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            th = threading.Thread(target=_pump, args=(p, tag, counter, lock, logf), daemon=True); th.start()
+            return p, th, logf
+        procs.append(start_lane('차례', lane_a, rp, 'serial'))
+        if lane_b:
+            procs.append(start_lane('차례(언어)', lane_b, os.path.join(e2e_out, 'results_serial_lang.json'), 'serial_lang', 'session'))
+        for p, th, logf in procs:
+            rc_all = max(rc_all, p.wait() or 0); th.join(timeout=30); logf.close()
+        # S5: 계정 설정 줄에서 다른 쓰기가 끊긴 시험 = 업무 데이터 저장 시험. 업무 데이터 줄이 끝난 뒤 작업자 1개로 다시 돌림(보고서는 뒤 것이 남음)
+        rb = lane_blocked(mid, lane_b, t_lane) if lane_b else []
+        if rb:
+            print(f"[INFO] 계정 설정 줄에서 다른 쓰기가 끊긴 시험 {len(rb)}개 → 차례 실행으로 다시: " + ' | '.join(t[2] for t in rb)[:300], flush=True)
+            p, th, logf = start_lane('차례(다시)', rb, os.path.join(e2e_out, 'results_serial_redo.json'), 'serial_redo')
+            rc_all = max(rc_all, p.wait() or 0); th.join(timeout=30); logf.close()
     merge_reports(reports, os.path.join(e2e_out, 'results.json'))
     rec_report(e2e_out)
     # 필수 조건 자동 채움 행 확정(finalize_req_notes)은 run_verify 가 E2E 뒤 한 번 한다(2026-11-20: 여기서도 부르면 기록 파일이 지워진 뒤 두 번째 호출이 0건 PASS 로 덮었다)
     print(f"[시간] E2E 나눠 실행 · 읽기 {round((t1 - t0) / 60, 1)}분(작업자 동시 최대 {peak}) · 차례 {round((time.time() - t1) / 60, 1)}분(시험 {len(todo)}) · 합계 {round((time.time() - t0) / 60, 1)}분", flush=True)
     write_stats(out_dir, dict({'set_max': par, 'acct_n': len(accts), 'workers_max': peak, 'workers_cap': maxw, 'workers_avg': worker_avg(wsamp, t1)}, **hold,
-                              read_min=round((t1 - t0) / 60, 1), seq_min=round((time.time() - t1) / 60, 1), seq_workers=1 if todo else 0, seq_tests=len(todo)))
+                              read_min=round((t1 - t0) / 60, 1), seq_min=round((time.time() - t1) / 60, 1), seq_workers=(2 if lane_b else 1) if todo else 0, seq_tests=len(todo)))
     return rc_all
 
 
@@ -1075,6 +1196,34 @@ def selftest():
     def chk(n, c):
         nonlocal ok
         print('PASS' if c else 'FAIL', n); ok = ok and bool(c)
+    # 2026-12-02 S5 차례 단계 두 줄
+    import tempfile as _tf
+    _d = _tf.mkdtemp(); _r0 = globals()['ROOT']
+    try:
+        os.makedirs(os.path.join(_d, 'Doc', 'verify', 'ZZ1'))
+        with open(os.path.join(_d, 'Doc', 'verify', 'ZZ1', 'e2e_test_kind.jsonl'), 'w', encoding='utf-8') as f:
+            for x in ({'file': 'f', 'title': 'lang', 'phase': 'serial', 'write': True, 'urls': ['/api/user/session/lang-cd']},
+                      {'file': 'f', 'title': 'save', 'phase': 'serial', 'write': True, 'urls': ['/api/SSP0005/main/SAVE/call-proc']},
+                      {'file': 'f', 'title': 'mix', 'phase': 'serial', 'write': True, 'urls': ['/api/user/session/lang-cd', '/api/SSP0005/main/SAVE/call-proc']},
+                      {'file': 'f', 'title': 'nourl', 'phase': 'serial', 'write': True, 'urls': []},
+                      {'file': 'f', 'title': 'tmz', 'phase': 'serial', 'write': True, 'urls': ['/api/user/session/tmz-cd']},
+                      {'file': 'f', 'title': 'blk', 'phase': 'read', 'blocked': True, 'write': True, 'urls': ['/api/user/session/lang-cd']}):
+                f.write(json.dumps(x) + '\n')
+        globals()['ROOT'] = _d
+        so = session_only_tests('ZZ1')
+        chk('S5: 언어·시간대 전환뿐 = 계정 설정 줄, 저장 섞임·주소 없음·동시 단계 기록은 아님', so == {('f', 'lang'), ('f', 'tmz')})
+        td = [('f', 'X lang', 'lang'), ('f', 'X save', 'save'), ('f', 'X mix', 'mix')]
+        a_, b_ = serial_lanes(td, so)
+        chk('S5: 두 줄 나눔', [t[2] for t in a_] == ['save', 'mix'] and [t[2] for t in b_] == ['lang'])
+        chk('S5: 한쪽뿐이면 한 줄', serial_lanes(td[:1], so) == (td[:1], []) and serial_lanes(td[1:], so) == (td[1:], []))
+        with open(os.path.join(_d, 'Doc', 'verify', 'ZZ1', 'e2e_test_kind.jsonl'), 'a', encoding='utf-8') as f:
+            f.write(json.dumps({'file': 'f', 'title': 'tmz', 'phase': 'session', 'blocked': True, 'write': True, 'urls': ['/api/X/main/SAVE/call-proc'], 'at': '2026-12-02T10:00:00'}) + '\n')
+        lb = [('f', 'X lang', 'lang'), ('f', 'X tmz', 'tmz')]
+        chk('S5: 계정 설정 줄에서 끊긴 시험 = 다시 돌릴 대상(시각 뒤만)', lane_blocked('ZZ1', lb, '2026-12-02T09:00:00') == [lb[1]] and lane_blocked('ZZ1', lb, '2026-12-02T11:00:00') == [])
+        chk('S5: 끊긴 기록 있는 시험은 다음 실행부터 계정 설정 줄에서 뺌', session_only_tests('ZZ1') == {('f', 'lang')})
+    finally:
+        globals()['ROOT'] = _r0
+        import shutil as _sh; _sh.rmtree(_d, ignore_errors=True)
     t = [('_verify.spec.ts', '정합검증 X @verify 합계 값(A3)', '합계 값(A3)'), ('_verify.spec.ts', '정합검증 X @verify 조회 전 합계 값(A3)', '조회 전 합계 값(A3)'), ('_trace.spec.ts', '추적 X @trace a.b(c)', 'a.b(c)')]
     g = re.compile(grep_of(t[:1]))
     chk('grep: 같은 꼬리 다른 시험은 고르지 않음', g.search('정합검증 X @verify 합계 값(A3)') and not g.search('정합검증 X @verify 조회 전 합계 값(A3)'))

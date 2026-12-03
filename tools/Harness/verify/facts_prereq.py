@@ -26,7 +26,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from asis_variant import is_cur  # variant 'only' = 현행(T172)
 from facts_cellclear import const_map, rd
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 csv.field_size_limit(10 ** 8)
 HANDLER = re.compile(r'CellClick|CellDoubleClick|EditModeOn|ButtonClicked|EnterCell|LeaveCell')
 EMPTY_IF = re.compile(r'^if \(\s*(?:!\s*)?(?:string|String)\.IsNullOrEmpty\(\s*(\w+)(?:\.Trim\(\))?\s*\)'

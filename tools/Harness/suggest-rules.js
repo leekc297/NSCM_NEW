@@ -3,9 +3,11 @@
 // 룰 보완 후보 — Doc/gap/*_gap.csv 의 MISSING/UNMAPPED 를 유형별로 집계해, 사전에 붙여 넣을 수 있는 CSV 행 초안을 만든다 (6단계 "원천 차단" 루프의 입력).
 //   node suggest-rules.js [--config harness.json] [--min 3]   → rules/_candidates.md, rules/_candidates.csv
 const fs = require('fs'); const path = require('path');
+// 2026-12-03 VMO 20261202234729_SELF: harness.json 기본 경로 = vibe-ctx.harnessFile()(NSCM = 종전 tools/Harness/harness.json). 해석 실패 = 종전 경로
+const HARNESS_JSON = (() => { try { return require(path.join(__dirname, '..', 'VibeManager', 'vibe-ctx')).harnessFile(); } catch (_) { return path.join(__dirname, 'harness.json'); } })();
 const { readCsv, CsvOut } = require('../TobeFacts/src/util');
 const a = process.argv.slice(2); const opt = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
-const cfg = JSON.parse(fs.readFileSync(opt('--config', path.join(__dirname, 'harness.json')), 'utf8').replace(/^﻿/, ''));
+const cfg = JSON.parse(fs.readFileSync(opt('--config', HARNESS_JSON), 'utf8').replace(/^﻿/, ''));
 const R = cfg.rulesDir || path.join(__dirname, 'rules'); const gapDir = cfg.gapDir; const MIN = Number(opt('--min', 3));
 const files = fs.readdirSync(gapDir).filter(f => /_gap\.csv$/.test(f));
 const agg = { ctl_type: {}, ctl_name: {}, event: {}, sp_family: {}, sp: {} };

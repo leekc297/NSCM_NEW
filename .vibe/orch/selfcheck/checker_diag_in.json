@@ -1,86 +1,165 @@
 {
- "at": "2026-12-02 06:34:55",
- "scanAt": "2026-12-02 04:33:44",
+ "at": "2026-12-02 16:56:37",
+ "scanAt": "2026-12-02 15:22:23",
  "items": [
   {
-   "key": "S16|C|X-LOC|이 표에 구현 위치 열이 없고 행에도 파일 참조 없음 — 구현 위치 기입",
-   "what": "미검증 묶음 X-LOC ERROR 294행/13화면",
-   "rule_id": "X-LOC",
+   "key": "S16|C|X-ROW|진입점 집계 #검사 — <C>:# (미실행 검사가 남아 판정필요)",
+   "what": "미검증 묶음 X-ROW ERROR 322행/26화면",
+   "rule_id": "X-ROW",
    "result": "ERROR",
-   "sig": "이 표에 구현 위치 열이 없고 행에도 파일 참조 없음 — 구현 위치 기입(대조표 서술 보강) 필요 → 기계 판정 불가 — 수동 검수 대상(작업 원장 W#)",
-   "rows": 294,
+   "sig": "진입점 집계 #검사 — <C>:# (미실행 검사가 남아 판정필요)",
+   "rows": 322,
    "screens": [
-    "DMF0042",
+    "DMF0006",
+    "DMF0014",
+    "DMF0035",
+    "DMF0040",
+    "DMF0045",
+    "DMF0048",
+    "DMF0053",
+    "DMF0068",
+    "DMF0072",
+    "DMF0074",
+    "SCP0007",
     "SCP0016",
     "SCP0020",
-    "SCP0037",
     "SCP0041",
+    "SCP0084",
+    "SCP0100",
     "SCP0108",
-    "SCP0131",
     "SSP0003",
-    "SSP0005",
+    "SSP0015",
     "SSP0021",
     "SSP0023",
+    "SSP0024",
+    "SSP0025",
+    "SSP0046",
     "SSP0060",
     "SSP0200"
    ],
    "samples": [
     {
-     "menu_id": "DMF0042",
-     "row_id": "T-f574b22b",
-     "target": "— · 파리티 확인(무변경): 분모0 가드 기구현 / Cutoff 재조회 없음=파리티·Replace 재조회=기적용 / 6년 자동보정 ",
-     "evidence": "이 표에 구현 위치 열이 없고 행에도 파일 참조 없음 — 구현 위치 기입(대조표 서술 보강) 필요 → 기계 판정 불가 — 수동 검수 대상(작업 원장 W7)"
+     "menu_id": "DMF0006",
+     "row_id": "T-55232420",
+     "target": "DMF0006_CustomerModelMapping.Form_Load",
+     "evidence": "진입점 집계 1검사 — NOT_RUN:1 (미실행 검사가 남아 판정필요)"
     },
     {
-     "menu_id": "SCP0016",
-     "row_id": "T-3ba7861f",
-     "target": "3 · BtnProject_Click(1304)",
-     "evidence": "이 표에 구현 위치 열이 없고 행에도 파일 참조 없음 — 구현 위치 기입(대조표 서술 보강) 필요 → 기계 판정 불가 — 수동 검수 대상(작업 원장 W7)"
+     "menu_id": "DMF0014",
+     "row_id": "T-1559bb7b",
+     "target": "DMF0014_CustFcstUpload.CreateSpread",
+     "evidence": "진입점 집계 4검사 — NOT_RUN:4 (미실행 검사가 남아 판정필요)"
     },
     {
-     "menu_id": "SCP0020",
-     "row_id": "T-0b8653ba",
-     "target": "1 Layout · usrLayoutControl1 / layoutControlGroup1 (orphan dead)",
-     "evidence": "이 표에 구현 위치 열이 없고 행에도 파일 참조 없음 — 구현 위치 기입(대조표 서술 보강) 필요 → 기계 판정 불가 — 수동 검수 대상(작업 원장 W7)"
+     "menu_id": "DMF0035",
+     "row_id": "T-5784740c",
+     "target": "DMF0035_MktFcstWaterfall.CreateSpread",
+     "evidence": "진입점 집계 4검사 — NOT_RUN:4 (미실행 검사가 남아 판정필요)"
     }
    ]
   },
   {
-   "key": "S16|C|X-LOC|이 표에 구현 위치 열이 없고 행에도 파일 참조 없음 — 구현 위치 기입|판정필요",
-   "what": "미검증 묶음 X-LOC 판정필요 99행/9화면",
-   "rule_id": "X-LOC",
-   "result": "판정필요",
-   "sig": "이 표에 구현 위치 열이 없고 행에도 파일 참조 없음 — 구현 위치 기입(대조표 서술 보강) 필요",
-   "rows": 99,
+   "key": "S16|C|X-ROW|진입점 집계 #검사 — <C>:# · <C>:#",
+   "what": "미검증 묶음 X-ROW ERROR 113행/25화면",
+   "rule_id": "X-ROW",
+   "result": "ERROR",
+   "sig": "진입점 집계 #검사 — <C>:# · <C>:#",
+   "rows": 113,
    "screens": [
-    "DMF0035",
-    "DMF0040",
+    "DMF0005",
+    "DMF0006",
+    "DMF0042",
+    "DMF0045",
     "DMF0048",
-    "DMF0053",
     "DMF0072",
-    "DMF0074",
+    "SCP0005",
+    "SCP0007",
+    "SCP0020",
+    "SCP0033",
+    "SCP0037",
     "SCP0100",
-    "SYS0010",
-    "SYS0014"
+    "SCP0108",
+    "SCP0122",
+    "SCP0127",
+    "SCP0131",
+    "SSP0003",
+    "SSP0015",
+    "SSP0021",
+    "SSP0023",
+    "SSP0024",
+    "SSP0025",
+    "SSP0046",
+    "SSP0060",
+    "SSP0200"
    ],
    "samples": [
     {
-     "menu_id": "DMF0035",
-     "row_id": "T-a5d844b6",
-     "target": "mktFcstWaterfall · PKG_DMF0035.P_DMF0035_GET_MKT_FCST_WATERFALL",
-     "evidence": "이 표에 구현 위치 열이 없고 행에도 파일 참조 없음 — 구현 위치 기입(대조표 서술 보강) 필요"
+     "menu_id": "DMF0005",
+     "row_id": "T-25df7678",
+     "target": "DMF0005_SaleSite_PjtModelMapping.InitControls",
+     "evidence": "진입점 집계 17검사 — PASS:11 · ERROR:6"
     },
     {
-     "menu_id": "DMF0040",
-     "row_id": "T-46fa7d3d",
-     "target": "FilterTeambyDivision (#1) · Division",
-     "evidence": "이 표에 구현 위치 열이 없고 행에도 파일 참조 없음 — 구현 위치 기입(대조표 서술 보강) 필요"
+     "menu_id": "DMF0006",
+     "row_id": "T-ac9f5b96",
+     "target": "DMF0006_CustomerModelMapping.clbDivision_SelectedIndexChanged",
+     "evidence": "진입점 집계 13검사 — NOT_RUN:10 · ERROR:3"
     },
     {
-     "menu_id": "DMF0048",
-     "row_id": "T-564a9f44",
-     "target": "DB SP · `_artifacts/_deploy_packages/DMF0048_SALES_MONITORING_20260704/01_SP/`",
-     "evidence": "이 표에 구현 위치 열이 없고 행에도 파일 참조 없음 — 구현 위치 기입(대조표 서술 보강) 필요"
+     "menu_id": "DMF0042",
+     "row_id": "T-7caa02ca",
+     "target": "DMF0042_1_RTF.Dispose",
+     "evidence": "진입점 집계 2검사 — PASS:1 · ERROR:1"
+    }
+   ]
+  },
+  {
+   "key": "S16|C|X-ROW|진입점 집계 #검사 — <C>:#",
+   "what": "미검증 묶음 X-ROW ERROR 106행/20화면",
+   "rule_id": "X-ROW",
+   "result": "ERROR",
+   "sig": "진입점 집계 #검사 — <C>:#",
+   "rows": 106,
+   "screens": [
+    "DMF0005",
+    "DMF0042",
+    "SCP0007",
+    "SCP0020",
+    "SCP0033",
+    "SCP0041",
+    "SCP0084",
+    "SCP0108",
+    "SCP0122",
+    "SCP0127",
+    "SCP0131",
+    "SSP0003",
+    "SSP0015",
+    "SSP0021",
+    "SSP0023",
+    "SSP0024",
+    "SSP0025",
+    "SSP0046",
+    "SSP0060",
+    "SSP0200"
+   ],
+   "samples": [
+    {
+     "menu_id": "DMF0005",
+     "row_id": "T-1b67519f",
+     "target": "DMF0005_SaleSite_PjtModelMapping.shtSubDataModel_Changed",
+     "evidence": "진입점 집계 7검사 — ERROR:7"
+    },
+    {
+     "menu_id": "DMF0042",
+     "row_id": "T-f4cc02b3",
+     "target": "DMF0042_1_RTF.CreateSpread",
+     "evidence": "진입점 집계 1검사 — ERROR:1"
+    },
+    {
+     "menu_id": "SCP0007",
+     "row_id": "T-8f578a07",
+     "target": "SCP0007_BOD.SpdMain_TopChange",
+     "evidence": "진입점 집계 1검사 — ERROR:1"
     }
    ]
   }

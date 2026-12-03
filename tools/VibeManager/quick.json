@@ -1315,6 +1315,26 @@
               "label_en": "History days",
               "default": "14",
               "optional": true
+            },
+            {
+              "name": "verify",
+              "label": "ZIOUI1 실행 확인",
+              "label_en": "ZIOUI1 run check",
+              "type": "select",
+              "default": "Y",
+              "optional": true,
+              "options": [
+                {
+                  "v": "Y",
+                  "label": "실행(ZIOUI1 에서 쿼리 실행)",
+                  "label_en": "Run (ZIOUI1)"
+                },
+                {
+                  "v": "N",
+                  "label": "건너뜀",
+                  "label_en": "Skip"
+                }
+              ]
             }
           ],
           "steps": [
@@ -1346,6 +1366,29 @@
           "sub_en": "Analysis & Docs",
           "sub_icon": "🔭",
           "hint": "화면마다 클라우드에서 실행할 점검 쿼리 파일 1개. 대상 = PKG_<화면ID> 패키지(사내 ZIOUI1). 쿼리 = 화면 호출 로그(SCM_COM_SQL_LOG) 프로시저별 소요와 느린 호출 30건, 버튼 로그(SCM_COM_SYS_LOG) 전체 시간과 DB 시간, 조회 프로시저 1회 재실행(ZIOUI1 최근 호출 조건값), 임시 테이블 건수, 패키지 안 문장별 소요, 상위 5문장 실행계획, 참조 테이블 통계와 인덱스, ROLLBACK. 끝나면 ZIOUI1 에서 쿼리를 한 번씩 실행해 오류를 확인(재실행 뒤 ROLLBACK). 블록별 소요를 재고 5초 넘는 블록은 실행계획(EXPLAIN PLAN)을 확인해 범위를 줄인 뒤 제공(검증 결과 SLOW, _검증.txt 에 실행계획). 결과 = Doc/PERF_점검/UI/<화면ID>/UI_속도점검_<화면ID>_<일시>.sql 2026-11-25 클라우드 적용 회신 반영: 첫 쿼리 [U0-0] 현재 스키마 SCM_MGR 고정, [U0-1] 클라우드 패키지 원문이 사내 원문과 같은지 대조, [U4-*] 재실행이 끝나지 않을 때 새 접속 창에서 돌리는 실행 중 감시 [U4-M1] ~ [U4-M4](세션과 줄 번호, 60분 진행 이력, 실행계획, 읽기 진행률).",
+          "jobInputs": [
+            {
+              "name": "verify",
+              "label": "ZIOUI1 실행 확인",
+              "label_en": "ZIOUI1 run check",
+              "type": "select",
+              "default": "Y",
+              "optional": true,
+              "options": [
+                {
+                  "v": "Y",
+                  "label": "실행(ZIOUI1 에서 쿼리 실행, 재실행 뒤 ROLLBACK)",
+                  "label_en": "Run (ZIOUI1, rollback)"
+                },
+                {
+                  "v": "N",
+                  "label": "건너뜀",
+                  "label_en": "Skip"
+                }
+              ]
+            }
+          ],
+          "inputsFile": "Doc/PERF_점검/UI/${id}/_inputs.json",
           "steps": [
             {
               "task": "PF.ui",
@@ -1360,6 +1403,63 @@
           ],
           "outputs": [
             "Doc/PERF_점검/UI/${id}/UI_속도점검_${id}_*.*"
+          ]
+        },
+        {
+          "label": "⏱ BATCHJOB 속도 점검 회신 정리",
+          "desc": "클라우드 회신 결과 → 회신정리 Excel, 이어서 실행 SQL",
+          "label_en": "⏱ BATCHJOB speed check reply",
+          "desc_en": "cloud reply → reply Excel, resume SQL",
+          "batch": true,
+          "kind": "chain",
+          "chainId": "perfbatchreply",
+          "needsId": true,
+          "unit": "module",
+          "modules": [
+            "SSP",
+            "SCP",
+            "DM",
+            "SCM"
+          ],
+          "sub": "분석·문서",
+          "sub_en": "Analysis & Docs",
+          "sub_icon": "🔭",
+          "hint": "회신 파일 = 클라우드에서 받은 실행 결과(log, txt, lst, html, 이름에 _RESULT 가 든 파일)를 Doc/PERF_점검/BATCH/<모듈> 폴더에 넣고 실행. 보낸 쿼리 기록(_statements.json)과 맞춰 보낸 쿼리 파일마다 <쿼리 파일 이름>_회신정리.xlsx 1개. 끝 표지가 없는 회차가 있으면 끝난 블록을 건너뛰는 <쿼리 파일 이름>_일괄_이어서.sql 을 만듦(DB 에 쓰지 않음).",
+          "steps": [
+            {
+              "task": "PF.batchReply",
+              "title": "회신 정리",
+              "desc": "*_RESULT* → _회신정리.xlsx"
+            }
+          ],
+          "outputs": [
+            "Doc/PERF_점검/BATCH/${id}/BATCH_속도점검_*_회신정리.xlsx",
+            "Doc/PERF_점검/BATCH/${id}/BATCH_속도점검_*_일괄_이어서.sql"
+          ]
+        },
+        {
+          "label": "⏱ UI 속도 점검 회신 정리",
+          "desc": "클라우드 회신 결과 → 회신정리 Excel, 이어서 실행 SQL",
+          "label_en": "⏱ UI speed check reply",
+          "desc_en": "cloud reply → reply Excel, resume SQL",
+          "batch": true,
+          "kind": "chain",
+          "chainId": "perfuireply",
+          "needsId": true,
+          "sub": "분석·문서",
+          "sub_en": "Analysis & Docs",
+          "sub_icon": "🔭",
+          "hint": "회신 파일 = 클라우드에서 받은 실행 결과(log, txt, lst, html, 이름에 _RESULT 가 든 파일)를 Doc/PERF_점검/UI/<화면ID> 폴더에 넣고 실행. 보낸 쿼리 기록(_statements.json)과 맞춰 보낸 쿼리 파일마다 <쿼리 파일 이름>_회신정리.xlsx 1개. 끝 표지가 없는 회차가 있으면 끝난 블록을 건너뛰는 <쿼리 파일 이름>_일괄_이어서.sql 을 만듦(DB 에 쓰지 않음).",
+          "steps": [
+            {
+              "task": "PF.uiReply",
+              "title": "회신 정리",
+              "desc": "*_RESULT* → _회신정리.xlsx"
+            }
+          ],
+          "outputs": [
+            "Doc/PERF_점검/UI/${id}/UI_속도점검_${id}_*_회신정리.xlsx",
+            "Doc/PERF_점검/UI/${id}/UI_속도점검_${id}_*_일괄_이어서.sql"
           ]
         },
         {

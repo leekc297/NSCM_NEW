@@ -1,0 +1,53 @@
+# file_path=C:\Users\LG\AppData\Local\Temp\p4b1\root_eq.py
+"""반영 뒤 모듈 ROOT 값 = 종전 계산 글자, harness 경로 = 종전 경로. cwd 2곳(저장소, 임시 폴더)
+python -u root_eq.py
+"""
+import importlib.util, json, os, subprocess, sys, tempfile
+sys.stdout.reconfigure(encoding='utf-8')
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = r'C:\Projects\NSCM'
+files = [l.strip() for l in open(os.path.join(HERE, 'files.txt'), encoding='utf-8') if l.strip()]
+CHILD = r'''
+import importlib.util, json, os, sys, io, contextlib
+f = sys.argv[1]
+old = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(f)), '..', '..', '..'))
+out = {'file': f, 'old': old}
+try:
+    sys.argv = [f]
+    spec = importlib.util.spec_from_file_location('m_' + os.path.basename(f)[:-3], f)
+    m = importlib.util.module_from_spec(spec)
+    with contextlib.redirect_stdout(io.StringIO()):
+        spec.loader.exec_module(m)
+    out['root'] = getattr(m, 'ROOT', None)
+    out['vc'] = getattr(m, '_vc_root', None) is not None
+    if hasattr(m, '_vc_harness'):
+        out['harness_eq'] = m._vc_harness() == json.load(open(os.path.join(old, 'tools', 'Harness', 'harness.json'), encoding='utf-8-sig'))
+    if hasattr(m, '_harness_path'):
+        out['hpath_eq'] = os.path.normcase(os.path.normpath(m._harness_path())) == os.path.normcase(os.path.join(old, 'tools', 'Harness', 'harness.json'))
+except BaseException as e:
+    out['err'] = type(e).__name__ + ': ' + str(e)[:200]
+print('@@' + json.dumps(out, ensure_ascii=False))
+'''
+tmp = tempfile.mkdtemp(prefix='p4b1_cwd_')
+bad = 0
+rows = []
+for cwd in (REPO, tmp):
+    for f in files:
+        p = os.path.join(REPO, f)
+        env = dict(os.environ, PYTHONUTF8='1', PYTHONIOENCODING='utf-8')
+        env.pop('VIBE_PROJECT', None)
+        r = subprocess.run([sys.executable, '-c', CHILD, p], cwd=cwd, capture_output=True, timeout=120, env=env)
+        line = [l for l in r.stdout.decode('utf-8', 'replace').splitlines() if l.startswith('@@')]
+        d = json.loads(line[-1][2:]) if line else {'file': f, 'err': 'no output ' + r.stderr.decode('utf-8', 'replace')[-200:]}
+        d['cwd'] = 'repo' if cwd == REPO else 'tmp'
+        ok = 'err' not in d and (d.get('root') is None or d['root'] == d['old']) and d.get('harness_eq', True) and d.get('hpath_eq', True)
+        d['ok'] = ok
+        rows.append(d)
+        if not ok:
+            bad += 1
+            print('DIFF', json.dumps(d, ensure_ascii=False))
+os.rmdir(tmp)
+json.dump(rows, open(os.path.join(HERE, 'root_eq.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print('검사', len(rows), '같음', len(rows) - bad, '다름', bad,
+      'ROOT 있음', sum(1 for d in rows if d.get('root')), 'vibe_ctx 사용', sum(1 for d in rows if d.get('vc')),
+      'harness 대조', sum(1 for d in rows if 'harness_eq' in d or 'hpath_eq' in d))

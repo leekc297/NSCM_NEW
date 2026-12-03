@@ -13,6 +13,8 @@ import type { Page, Request, Route } from '@playwright/test';
 const ROOT = path.join(__dirname, '..', '..', '..');
 const RUN = process.env.VERIFY_RUN_ID || new Date().toISOString();
 export const PHASE = (process.env.E2E_PHASE || '').toLowerCase();
+/** 2026-12-02 S5: 계정별 설정만 바꾸는 쓰기(언어, 시간대). E2E_PHASE=session 에서만 보냄 */
+export const SESSION_WRITE = /\/api\/user\/session\/(lang-cd|tmz-cd)(?:\?|$)/i;
 const FAKE_SAVE = !!(process.env.VERIFY_NO_SAVE || process.env.CL_FAKE_SAVE);
 // 상태를 바꾸지 않는 POST 경로(로그인·조회형). 모르면 쓰기
 // 2026-11-20 사용자 지시(E2E 시간 단축): admin/lookup(-muti) = 조회만(LookupController.java:52 → LookupServiceImpl selectList) · admin/log/menu-access = 화면을 처음 열 때 접속 기록 1건(LogController.java:80 · 시험이 확인하는 화면 데이터와 무관)
@@ -33,9 +35,11 @@ export type Guard = { writes: string[]; blocked: string[] };
 export async function installWriteGuard(page: Page): Promise<Guard> {
   const g: Guard = { writes: [], blocked: [] };
   const note = (rq: Request) => { const u = rq.url().replace(/^.*?\/api\//, '/api/').slice(0, 160); if (!g.writes.includes(u)) g.writes.push(u); return u; };
-  if (PHASE === 'read') {
+  if (PHASE === 'read' || PHASE === 'session') {
+    // 2026-12-02 S5: E2E_PHASE=session(차례 단계 계정 설정 줄) = 계정 언어·시간대 전환만 보내고 그 밖 쓰기는 끊음. 끊긴 시험은 e2e_shard 가 업무 데이터 줄에서 다시 돌림
     await page.route(/\/api\//, async (route: Route) => {
       const rq = route.request();
+      if (PHASE === 'session' && SESSION_WRITE.test(rq.url())) { note(rq); await route.fallback(); return; }
       if (isWrite(rq.method(), rq.url())) { const u = note(rq); g.blocked.push(u); console.log(`[동시 실행 보호] 쓰기 요청을 보내지 않음 ${rq.method()} ${u} — 이 시험은 차례 실행 단계에서 다시 돈다`); await route.abort('blockedbyclient'); return; }
       await route.fallback();
     });

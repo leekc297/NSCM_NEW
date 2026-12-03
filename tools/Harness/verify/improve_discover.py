@@ -24,7 +24,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 from scan_io import write_json  # noqa: E402  쓰기 실패 다시 시도(VMO 20261130112707_SELF)
-ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 OUT_DEF = os.path.join(ROOT, '.vibe', 'orch', 'selfcheck', 'work_DISCOVER.json')
 IGN = os.path.join(ROOT, 'tools', 'Harness', 'rules', 'improve_discover_ignore.csv')
 SW = os.path.join(ROOT, '.vibe', 'orch', 'selfcheck', 'session_work.json')

@@ -1,0 +1,156 @@
+{
+  "id": "20261202234731_SELF",
+  "at": "2026-12-02T23:47:31+09:00",
+  "ms": 1796222851108,
+  "source": "self",
+  "status": "applied",
+  "sig": "n 묶음n extension.js package.json 에 남은 nscm 값 n행",
+  "title": "23 묶음6 extension.js, package.json 에 남은 NSCM 값 10행",
+  "evidence": "Doc/vm_multi_project/p1/constants_scope.csv 4~13줄 '남김(P2, P4 대상)'. 현재 extension.js:333 기본 화면 DMF0052, 418줄 ['SCP','SSP'] 고정, package.json 61·364줄 C:\\Projects\\NSCM 문구",
+  "targets": [
+    "tools/VibeManager/extension.js",
+    "tools/VibeManager/package.json",
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_wb_load.js"
+  ],
+  "before_after": "고정 값 → project.json 값(화면 ID 규칙, 기본 화면, 도메인 목록). 문구는 프로젝트 이름으로. NSCM 표시 같음",
+  "verify": "node --check, t_vibe_ctx.js, run_all FAIL 0, NSCM 에서 메뉴 라벨 문자열 전후 같음",
+  "rollback": "묶음6 되돌리기",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03T03:07:40+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T03:07:47+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4020, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 03:07:33), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261203_self0307"
+    },
+    {
+      "at": "2026-12-03T03:07:52+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 03:15:28",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261203031526_SELF, 20261203031528_SELF"
+    },
+    {
+      "at": "2026-12-03T03:17:22+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4025, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 extension.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-03T03:17:22+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 2026-12-03 03:11:24 → 반영 뒤 03:14:56. node --check extension.js CHECK_OK → CHECK_OK. t_vibe_ctx.js ALL PASS 39 → ALL PASS 39. run_all ALL OK 169/169 PASS 4020 FAIL 0 → ALL OK 169/169 PASS 4025 FAIL 0(111.3s → 111s). t_wb_load.js PASS 5 → PASS 10, FAIL 0. doc_style 'extension.js | 문장 257 | 위반 0'  · 변경 5개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/extension.js.style.csv, tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-03T03-07-53_claude_orch.log",
+      "sec": 450,
+      "costUsd": 1.7356106999999998,
+      "files": [
+        "Doc/_doc_style/extension.js.style.csv",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/extension.js",
+        "tools/VibeManager/package.json",
+        "tools/VibeManager/test/t_wb_load.js"
+      ]
+    },
+    {
+      "at": "2026-12-03T07:25:54+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-03T07:24:58+09:00"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxx",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_wb_load.js"
+  ],
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796234858706,
+  "autoFp": "f0dcc61e19",
+  "applyStartMs": 1796234872314,
+  "verifyJudge": {
+    "at": "2026-12-03T03:15:28+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4025, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261203_self0307",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "extension.js"
+  ],
+  "appliedMs": 1796235442968,
+  "synced": [
+    "extension.js",
+    "package.json"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check extension.js 반영 전 CHECK_OK → 반영 뒤 CHECK_OK. t_vibe_ctx.js ALL PASS 39 → ALL PASS 39. run_all 'ALL OK 파일 169/169 PASS 4020 FAIL 0' → 'ALL OK 파일 169/169 PASS 4025 FAIL 0'. NSCM 메뉴 라벨 문자열 전후 같음: t_wb_load.js 'PASS 묶음6 NSCM 라벨 전후 같음'(골격 생성 + nscm-fe 적용 + 1차 게이트|Git Hook (nscm-fe/.husky)|typescript(nscm-fe)|UI_TEST(SCP&SSP)|DMF0052|SCP,SSP|Doc)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/extension.js",
+      "tools/VibeManager/package.json",
+      "tools/VibeManager/test/t_wb_load.js"
+    ],
+    "verify_result": "반영 전 2026-12-03 03:11:24 → 반영 뒤 03:14:56. node --check extension.js CHECK_OK → CHECK_OK. t_vibe_ctx.js ALL PASS 39 → ALL PASS 39. run_all ALL OK 169/169 PASS 4020 FAIL 0 → ALL OK 169/169 PASS 4025 FAIL 0(111.3s → 111s). t_wb_load.js PASS 5 → PASS 10, FAIL 0. doc_style 'extension.js | 문장 257 | 위반 0' → '위반 0'. package.json JSON.parse PKG_JSON_OK. package.json 문구 검사는 HEAD 원문에 적용해 old_match true 확인",
+    "note": "extension.js: projLabels(p) 추가. project.json defaultScreen, domains, paths.doc, 해석기 tobeDir 값을 쓰고 없으면 DMF0052, SCP·SSP, nscm-fe, Doc. 바꾼 곳은 화면 ID 기본값, 골격 생성 설명, Git Hook 라벨, VALIDATION 도메인 목록, 테스트결과서 Doc 폴더와 UI_TEST 폴더, typescript 라벨, module.exports _projLabels 7곳. package.json: 루트 못 찾음 안내와 projectRoot 설명을 루트 찾는 순서로 고침. 종전 기본 폴더 C:\\Projects\\NSCM 은 실제 동작이라 설명에 남김. t_chain_abort.js, t_orch_selfcheck.js 는 고칠 것 없음(run_all 통과). SCP0100 주석은 사고 기록이라 둠. 저장소 vibe/project.json 은 대상 밖이라 defaultScreen, domains 미기재(NSCM 은 종전 값으로 동작)",
+    "followups": [
+      {
+        "title": "project.json 양식에 defaultScreen, domains 항목 추가",
+        "evidence": "extension.js projLabels 가 project.json defaultScreen, domains 를 읽으나 vibe/project.json 과 프로젝트 생성 양식에 해당 키 없음",
+        "targets": [
+          "vibe/project.json",
+          "tools/VibeManager/vm-projects.js"
+        ],
+        "before_after": "키 없음(종전 값 사용) → 프로젝트 생성 때 defaultScreen, domains 기록",
+        "verify": "t_wb_load.js 묶음6 시험, t_vm_projects.js",
+        "rollback": "키 삭제",
+        "impact": "fix"
+      },
+      {
+        "title": "package.json 4, 16줄 NSCM 전환 설명 문구",
+        "evidence": "package.json description 'NSCM 전환(As-is C#.NET → To-Be React/Oracle) 6단계', keywords 'NSCM'",
+        "targets": [
+          "tools/VibeManager/package.json"
+        ],
+        "before_after": "NSCM 고정 설명 → 프로젝트 공통 설명",
+        "verify": "S4 정의 정합, run_all",
+        "rollback": "문구 되돌리기",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202234731_SELF",
+  "effectiveMs": 1796250298828,
+  "effectiveAt": "2026-12-03T07:24:58+09:00"
+}

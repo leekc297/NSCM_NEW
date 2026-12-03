@@ -8,7 +8,7 @@
 | file | role | lines |
 |---|---|---|
 | features/demand/src/pages/mkt-fcst-comparison/components/ComparisonVersionModal.module.scss | component | 35 |
-| features/demand/src/pages/mkt-fcst-comparison/components/ComparisonVersionModal.tsx | component | 325 |
+| features/demand/src/pages/mkt-fcst-comparison/components/ComparisonVersionModal.tsx | component | 326 |
 | features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonForm.module.scss | component | 17 |
 | features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonForm.tsx | component | 509 |
 | features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonGrid.tsx | component | 593 |
@@ -52,9 +52,9 @@
 | Checkbox | onChange | <arrow> setChkDay | jsx | features/demand/src/pages/mkt-fcst-comparison/components/ComparisonVersionModal.tsx | 248 |
 | Checkbox | onChange | <arrow> setChkWeek | jsx | features/demand/src/pages/mkt-fcst-comparison/components/ComparisonVersionModal.tsx | 253 |
 | Checkbox | onChange | <arrow> setChkManual | jsx | features/demand/src/pages/mkt-fcst-comparison/components/ComparisonVersionModal.tsx | 258 |
-| InputField | onChange | <arrow> setDescription | jsx | features/demand/src/pages/mkt-fcst-comparison/components/ComparisonVersionModal.tsx | 270 |
-| Button | onClick | modalClose | jsx | features/demand/src/pages/mkt-fcst-comparison/components/ComparisonVersionModal.tsx | 307 |
-| Button | onClick | handleApply | jsx | features/demand/src/pages/mkt-fcst-comparison/components/ComparisonVersionModal.tsx | 317 |
+| InputField | onChange | <arrow> setDescription | jsx | features/demand/src/pages/mkt-fcst-comparison/components/ComparisonVersionModal.tsx | 271 |
+| Button | onClick | modalClose | jsx | features/demand/src/pages/mkt-fcst-comparison/components/ComparisonVersionModal.tsx | 308 |
+| Button | onClick | handleApply | jsx | features/demand/src/pages/mkt-fcst-comparison/components/ComparisonVersionModal.tsx | 318 |
 | CustomDropdown | onChange | <arrow> onPick,String(picked??'').split(',').filter,String(picked??'').split,String | jsx | features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonForm.tsx | 162 |
 | SearchArea | onSearch | onSubmit | jsx | features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonForm.tsx | 243 |
 | CustomDropdown | onChange | <arrow> String,setSearchParams,onDivisionChange | jsx | features/demand/src/pages/mkt-fcst-comparison/components/MktFcstComparisonForm.tsx | 258 |

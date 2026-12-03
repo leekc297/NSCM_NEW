@@ -14,7 +14,9 @@ oracle_class: ASIS(AS-IS 실행 결과·원문과 직접 비교) / RULE(TO-BE �
 import csv, datetime, glob, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 P = lambda *a: os.path.join(ROOT, *a)
 MASTER = P('Doc', 'verify', '_oracle_class.csv')
 COLS = ['rule_id', 'oracle_class', 'asis_source', 'compare_method', 'hold_reason', 'origin', 'classified_by', 'classified_at']

@@ -13,7 +13,9 @@ AS-IS 시트(스프레드 시트)가 TabPage 안 그리드에 있으면 런처�
 import csv, glob, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+sys.path.append(os.path.join(HERE, "..", "Harness"))  # 2026-12-03 VMO 20261202234727_SELF_2: 프로젝트 루트 = tools/Harness/vibe_ctx.py(NSCM = 종전 tools/AsisLive/../.. 값)
+import vibe_ctx  # noqa: E402
+ROOT = vibe_ctx.project_root()
 P = lambda *a: os.path.join(ROOT, *a)
 sys.path.insert(0, P('tools', 'Harness', 'verify'))
 import asis_variant as AV  # noqa: E402

@@ -69,6 +69,15 @@ const sleep = t => new Promise(r => setTimeout(r, t));
   for (let i = 0; i < 3; i++) E('step.end', { screen: 'TST0001', runId: 'r2', no: 1, name: 'S1.live', task: 'S1.live', actor: 'script', status: 'OK', ms_run: 10000 });
   E('step.end', { screen: 'TST0001', runId: 'r2', no: 1, name: 'S1.live', task: 'S1.live', actor: 'script', status: 'OK', ms_run: 31000 });
   chk('R3 단계 지연', got[got.length - 1].rule === 'R3', got[got.length - 1].title);
+  // 개선안 20261201065648_REVIEW: R3 비교값과 새 표본 = ms_run - ms_wait(AI 자리 대기). 표본 중앙값 100초
+  { const sw = d => E('step.end', Object.assign({ screen: 'TST0009', runId: 'rw', no: 1, name: 'AI 단계', task: 'S2.waitR3', actor: 'claude', status: 'OK' }, d));
+    const r3 = from => got.slice(from).filter(x => x.rule === 'R3' && x.sig === 'R3|S2.waitR3|TST0009');
+    for (let i = 0; i < 3; i++) sw({ ms_run: 100000 });
+    let b = got.length; sw({ ms_run: 1000000, ms_wait: 900000 });
+    chk('R3: ms_run 1000초, ms_wait 900초(대기 뺀 100초) = R3 없음', r3(b).length === 0, got.slice(b).map(x => x.title).join(' | '));
+    b = got.length; sw({ ms_run: 1000000, ms_wait: 0 });
+    const hit = r3(b); const evd = hit[0] && w.get(hit[0].id).evidence;
+    chk('R3: ms_run 1000초, ms_wait 0 = R3 1건, 표본 4개 모두 100초(대기 뺀 값 저장)', hit.length === 1 && evd && evd.ms_wait === 0 && evd.ms_net === 1000000 && evd.median_ms === 100000 && evd.samples.length === 4 && evd.samples.every(x => x === 100000), JSON.stringify(evd)); }
   // R7: claude 비정상 종료
   E('claude.start', { wb: 1, screen: 'TST0001', label: '검증 보완', childPid: me });
   E('claude.end', { wb: 1, screen: 'TST0001', label: '검증 보완', exit: 1, anyOutput: false, stderrTail: 'Error: No conversation found with session ID x', log: 'c.log' });

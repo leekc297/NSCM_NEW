@@ -1,0 +1,29 @@
+// 창 상태 키 함수 시험(2026-12-02 개선안 20261202171745_SELF)
+//   NSCM 5키 = 종전 문자열과 같음, 다른 id = 접두 붙음, 제외 키 접두 없음
+//   사용: node test/t_state_key.js [VibeManager 폴더]
+const path = require('path');
+const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
+const sk = require(path.join(dir, 'vm-state-key.js'));
+let bad = 0; let n = 0;
+const eq = (label, got, want) => { n++; if (got === want) console.log(`PASS ${label}: ${got}`); else { bad++; console.log(`FAIL ${label}: ${got} (기대 ${want})`); } };
+
+const OLD5 = ['vibeManager.runs', 'vibeManager.lastId', 'vibe.wb.state', 'vibe.prompt.state', 'vibeManager.orch.logOn'];
+eq('대상 키 수', String(sk.TARGET_KEYS.length), '5');
+eq('대상 키 이름', sk.TARGET_KEYS.map(k => k.name).join(','), OLD5.join(','));
+for (const k of OLD5) {
+  eq(`NSCM ${k}`, sk.key('NSCM', k), k);
+  eq(`nscm 소문자 ${k}`, sk.key('nscm', k), k);
+  eq(`id 없음 ${k}`, sk.key('', k), k);
+  eq(`id undefined ${k}`, sk.key(undefined, k), k);
+  eq(`SAMWON ${k}`, sk.key('PartnerERP_SAMWON', k), `PartnerERP_SAMWON:${k}`);
+}
+eq('NSCM 창 1', sk.wbStateKey('NSCM', 1), 'vibe.wb.state');
+eq('NSCM 창 2', sk.wbStateKey('NSCM', 2), 'vibe.wb.state.2');
+eq('SAMWON 창 2', sk.wbStateKey('PartnerERP_SAMWON', 2), 'PartnerERP_SAMWON:vibe.wb.state.2');
+eq('제외 키 수', String(sk.EXCLUDE_KEYS.length), '1');
+eq('제외 NSCM claudeVer', sk.key('NSCM', 'vibeManager.claudeVer'), 'vibeManager.claudeVer');
+eq('제외 SAMWON claudeVer', sk.key('PartnerERP_SAMWON', 'vibeManager.claudeVer'), 'vibeManager.claudeVer');
+eq('제외 키는 대상 표에 없음', String(sk.TARGET_KEYS.some(k => sk.isExcluded(k.name))), 'false');
+
+console.log(bad ? `SOME FAIL ${bad}/${n}` : `ALL PASS ${n}`);
+process.exit(bad ? 1 : 0);

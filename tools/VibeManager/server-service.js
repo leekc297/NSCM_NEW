@@ -8,7 +8,7 @@
 //   보호 프로세스(VPN 등 PROTECTED_PROC)는 종료하지 않는다 — 종전 규칙 그대로.
 'use strict';
 const vscode = require('vscode');
-const cp = require('child_process');
+const cp = require('./proc-registry').cp('server-service', { keep: true });
 const fs = require('fs');
 const path = require('path');
 let errlog = { note() { return null; }, init() { return ''; } }; try { errlog = require('./orch-errlog'); } catch { } // 2026-11-19 자가진단 Q1: 삼키던 오류를 .vibe/orch/vm_errors.jsonl 에 남긴다
@@ -224,15 +224,15 @@ function watchGuardLogs(recent) {
 //   (2026-11-26 처음 만든 '복사 뒤 비우기' 방식은 시험 t_spawn_logcap 6회 중 2회 1~3줄 누락으로 버림)
 const LOGPIPE = path.join(__dirname, 'logpipe.js');
 function logCapCfg() {
-  let o = {}; try { o = (JSON.parse(fs.readFileSync(path.join(root, 'tools', 'Harness', 'harness.json'), 'utf8').replace(/^﻿/, '')).orch) || {}; } catch { o = {}; }
-  const mb = Number(o.serverLogMaxMB); const keep = Number(o.serverLogKeep);
-  return { maxBytes: (Number.isFinite(mb) && mb > 0 ? mb : 200) * 1048576, keep: Number.isFinite(keep) && keep >= 1 ? Math.floor(keep) : 5, off: mb === 0 };
+  let o = {}; try { o = (JSON.parse(fs.readFileSync(require('./vibe-ctx').harnessFileOf(root), 'utf8').replace(/^﻿/, '')).orch) || {}; } catch { o = {}; }
+  const mb = Number(o.serverLogMaxMB); const keep = Number(o.serverLogKeep); const kd = Number(o.logKeepDays); // 2026-12-02 사용자 지시 '날짜별로 나누고 오래된 건 지우기': 보관 일수(기본 7, 0 = 일수 기준 끔)
+  return { maxBytes: (Number.isFinite(mb) && mb > 0 ? mb : 200) * 1048576, keep: Number.isFinite(keep) && keep >= 1 ? Math.floor(keep) : 5, keepDays: Number.isFinite(kd) && kd >= 0 ? kd : 7, off: mb === 0 };
 }
 /** 서버 기동 명령. 상한을 쓰면 { cmd: 실행 파일, args: [logpipe.js, 로그, 상한, 개수, '--', 'cmd /c <명령>'], env, pipe: true } */
 function serverSpawnArgs(itCmd, logF, cfgOver) {
   const c = cfgOver || logCapCfg();
   if (c.off || !fs.existsSync(LOGPIPE)) return { cmd: 'cmd', args: ['/c', itCmd], pipe: false };
-  return { cmd: process.execPath, args: [LOGPIPE, logF, String(c.maxBytes), String(c.keep), '--', `cmd /c ${itCmd}`], env: { ELECTRON_RUN_AS_NODE: '1' }, pipe: true }; // VS Code 안에서 process.execPath = Code.exe → node 로 실행
+  return { cmd: process.execPath, args: [LOGPIPE, logF, String(c.maxBytes), String(c.keep), '--', `cmd /c ${itCmd}`], env: { ELECTRON_RUN_AS_NODE: '1', LOGPIPE_KEEP_DAYS: String(c.keepDays != null ? c.keepDays : 7) }, pipe: true }; // VS Code 안에서 process.execPath = Code.exe → node 로 실행
 }
 
 // ── 기동 ──

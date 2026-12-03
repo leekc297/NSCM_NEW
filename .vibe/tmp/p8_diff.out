@@ -1,0 +1,10 @@
+run 2026-12-01 20:09:04 span 2026-12-01 20:09:04 2026-12-02 00:19:49.100000 prev runs ['2026-11-10 10:24:57', '2026-11-12 06:24:21', '2026-11-13 04:30:06', '2026-11-14 19:46:41', '2026-11-20 06:07:32']
+records total 1062
+A scanner(cond_waits): 110 712 20468
+B window all status: (110, 712, {'rows': 20417, 'noResp': 50}, {'passed': 80, 'timedOut': 30}, {'_open.spec.ts': 1, '_verify.spec.ts': 76, '_trace.spec.ts': 20, '_snap.spec.ts': 4, 'eg_auth.spec.ts': 9})
+C by date 2026-12-01 2026-12-03 (260, 1117, {'rows': 23523, 'noResp': 126, 'empty': 800, 'knownEmpty': 20})
+vrun in window Counter({'20261201200958': 100, '': 9, '20261201201002': 1})
+D vrun 20261201201002 all recs (1, 0, {}, {'passed': 1})
+D vrun 20261201200958 all recs (100, 676, {'rows': 19479, 'noResp': 50}, {'passed': 71, 'timedOut': 29})
+D vrun  all recs (47, 223, {'rows': 1891, 'empty': 595}, {'passed': 44, 'failed': 1, 'timedOut': 2})
+first/last at ['2026-11-10T00:12:06.612Z'] ['2026-12-01T19:17:57.722Z']

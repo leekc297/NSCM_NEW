@@ -10,7 +10,7 @@
 | features/admin/src/pages/ui-catrgory-setup/components/UICategoryColumnGrid.tsx | component | 35 |
 | features/admin/src/pages/ui-catrgory-setup/components/UICategoryMeasureGrid.tsx | component | 35 |
 | features/admin/src/pages/ui-catrgory-setup/components/UICategorySetupForm.module.scss | component | 18 |
-| features/admin/src/pages/ui-catrgory-setup/components/UICategorySetupForm.tsx | component | 115 |
+| features/admin/src/pages/ui-catrgory-setup/components/UICategorySetupForm.tsx | component | 116 |
 | features/admin/src/pages/ui-catrgory-setup/index.ts | index | 2 |
 | features/admin/src/pages/ui-catrgory-setup/ui-category-setup.constants.ts | constants | 18 |
 | features/admin/src/pages/ui-catrgory-setup/ui-category-setup.types.ts | types | 8 |
@@ -41,7 +41,7 @@
 | InputField | onChange | <arrow> setSearchParams | jsx | features/admin/src/pages/ui-catrgory-setup/components/UICategorySetupForm.tsx | 53 |
 | CustomDropdown | onChange | <arrow> setSearchParams | jsx | features/admin/src/pages/ui-catrgory-setup/components/UICategorySetupForm.tsx | 71 |
 | InputField | onChange | <arrow> setSearchParams | jsx | features/admin/src/pages/ui-catrgory-setup/components/UICategorySetupForm.tsx | 87 |
-| InputField | onChange | <arrow> setSearchParams | jsx | features/admin/src/pages/ui-catrgory-setup/components/UICategorySetupForm.tsx | 103 |
+| InputField | onChange | <arrow> setSearchParams | jsx | features/admin/src/pages/ui-catrgory-setup/components/UICategorySetupForm.tsx | 104 |
 
 ## 5. 컴포넌트 사용 집계
 | component | count |

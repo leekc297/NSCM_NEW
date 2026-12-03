@@ -1,0 +1,121 @@
+{
+  "id": "20261202204452_SELF",
+  "at": "2026-12-02T20:44:52+09:00",
+  "ms": 1796211892333,
+  "source": "self",
+  "status": "applied",
+  "sig": "n 계층 파일 형식 manifest 정의",
+  "title": "3 계층 파일 형식(manifest) 정의",
+  "evidence": "섞인 파일 8개(python 집계), 플랜 438줄 글자 비교 조건",
+  "targets": [
+    "Doc/vm_multi_project/p3/inherit_format.md (신규)"
+  ],
+  "before_after": "없음 → 파일 방식 3가지(통째 whole, 행 rows, 자리표시 text), 계층(BASE, BASE-TPL, PACK, PROJECT), 행 순서 번호, 줄바꿈(CRLF, LF), BOM, 끝 줄바꿈 유무, 원문 '{{' 이스케이프 규칙",
+  "verify": "doc_style.py 위반 0. 섞인 파일 8개마다 어느 방식을 쓰는지 1줄",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-02T20:48:40+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-02T20:48:56+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 66개 파일 실패 11, 시험 166/166개 파일 통과(PASS 3950, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 20:42:20), 정의 정합 통과 · 반영 전부터 어긋난 항목 5건 · 백업 태그 20261202_self2048"
+    },
+    {
+      "at": "2026-12-02T20:49:01+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-02 20:51:52",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261202205151_SELF"
+    },
+    {
+      "at": "2026-12-02T20:53:58+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 66개 파일 실패 11, 시험 166/166개 파일 통과(PASS 3950, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-02T20:53:58+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전: 파일 없음(doc_style.py ERROR, 2026-12-02 20:50:29) → 반영 뒤: doc_style.py 위반 0(2026-12-02 20:51:24), 섞인 파일 8개 방식 줄 8건. 섞인 파일 8개 = asset_class.csv file 별 class 2가지 이상 python 집계(564개 중 8개) · 변경 4개 파일 · 대상 목록 밖 변경 4개: Doc/_doc_style/inherit_format.md.style.csv, Doc/vm_multi_project/p3/QUESTIONS.md, Doc/vm_multi_project/p3/inherit_format.md, Doc/vm_multi_project/p3/questions.csv",
+      "log": ".vibe\\logs\\2026-12-02T20-49-02_20261202204452SELF_claude_orch.log",
+      "sec": 163,
+      "costUsd": 1.2544521000000004,
+      "files": [
+        "Doc/_doc_style/inherit_format.md.style.csv",
+        "Doc/vm_multi_project/p3/QUESTIONS.md",
+        "Doc/vm_multi_project/p3/inherit_format.md",
+        "Doc/vm_multi_project/p3/questions.csv"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xx",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796212119078,
+  "autoFp": "0d64f9d0e9",
+  "applyStartMs": 1796212141391,
+  "verifyJudge": {
+    "at": "2026-12-02T20:51:52+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 66개 파일 실패 11, 시험 166/166개 파일 통과(PASS 3950, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261202_self2048",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796212438046,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Docs/doc_style.py Doc/vm_multi_project/p3/inherit_format.md → 반영 전 'ERROR 파일 없음'(20:50:29) → 1차 '문장 76 | 위반 2'(수식어 1, 번역투 1) 수정 → '문장 76 | 위반 0'(20:51:24). 7절 표 섞인 파일 8개 행 Grep '^\\| tools/' 8건, 파일마다 방식 1줄(rows 5, whole 3)"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p3/inherit_format.md"
+    ],
+    "verify_result": "반영 전: 파일 없음(doc_style.py ERROR, 2026-12-02 20:50:29) → 반영 뒤: doc_style.py 위반 0(2026-12-02 20:51:24), 섞인 파일 8개 방식 줄 8건. 섞인 파일 8개 = asset_class.csv file 별 class 2가지 이상 python 집계(564개 중 8개)",
+    "note": "대상 파일만 새로 만듦. VM .js 수정 없음이라 S1, S2 해당 없음. 측정: 줄바꿈과 BOM과 끝 줄바꿈은 바이트 측정, JSON 재직렬화 비교에서 steps.json 다름. 임시 스크립트 C:/Users/LG/AppData/Local/Temp/vmo_jsoncheck_204452.py 는 저장소 밖 삭제 승인 필요로 남음.",
+    "followups": [
+      {
+        "title": "분류표 행 수와 원문 행 수 차이 대조",
+        "evidence": "user_rules.json items 367 vs asset_class 340행, user_checks.json items 46 vs 40행, tobe_rule_registry.csv PROJECT 240행 vs 부분표 2 239행(2026-12-02 20:48 측정)",
+        "targets": [
+          "Doc/vm_multi_project/p0/asset_class.csv",
+          "Doc/vm_multi_project/p3/manifest.json"
+        ],
+        "before_after": "빠진 행 키 미확인 → 빠진 행 키 목록과 PROJECT 계층 원문 등록 대상 확정",
+        "verify": "원문 id 집합과 분류표 item_id 집합 차이 행 수 = 27, 6, 1 과 일치",
+        "rollback": "목록 파일 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202204452_SELF"
+}

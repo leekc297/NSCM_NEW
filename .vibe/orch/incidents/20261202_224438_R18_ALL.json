@@ -1,0 +1,28 @@
+{
+  "id": "20261202_224438_R18_ALL",
+  "at": "2026-12-02T22:44:38+09:00",
+  "ms": 1796219078726,
+  "rule": "R18",
+  "ruleName": "PC 메모리 부족",
+  "title": "부모가 끝난 프로세스 2건(VM 원장에 없음, 자동 종료 안 함)",
+  "screen": "",
+  "sig": "R18|orphan",
+  "count": 1,
+  "repeat": null,
+  "detail": "cmd.exe 22580(4MB, 11-24 18:45~) cmd /c .\\asis_iis.cmd\npwsh.exe 51308(45MB, 12-01 23:14~) \"C:\\Program Files\\PowerShell\\7\\pwsh.exe\" -NoProfile -NonInteractive -ExecutionPolicy Bypas",
+  "evidence": {
+    "pids": [
+      22580,
+      51308
+    ]
+  },
+  "status": "resolved",
+  "notice": true,
+  "actions": [
+    {
+      "at": "2026-12-02T22:44:38+09:00",
+      "by": "VMO",
+      "what": "알림(사건 아님). Claude 조치 없음"
+    }
+  ]
+}

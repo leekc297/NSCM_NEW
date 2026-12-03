@@ -4,7 +4,7 @@
 //   새로 생기거나 늘어난 항목이 있으면 검사기 전용 Claude 진단(읽기 전용)을 돌려 개선안(자가진단 SELF)으로 올린다. 대상이 tools/·Doc/ 라 자동 반영 경로(autoEligible)를 탄다.
 //   사용자 결정 예외 = tools/Harness/rules/checker_scan_ignore.csv(스캔이 빼고 셈). 진단 간격 = harness.json orch.checkerDiagGapHours(기본 6시간) · 끄기 = orch.checkerScanEnabled false
 'use strict';
-const fs = require('fs'); const path = require('path'); const { spawn } = require('child_process');
+const fs = require('fs'); const path = require('path'); const { spawn } = require('./proc-registry').cp('orch-checkerscan');
 let errlog = { note() { } }; try { errlog = require('./orch-errlog'); } catch { /* 없음 */ }
 let getPaths = null;
 const P = () => getPaths();
@@ -109,6 +109,7 @@ function diagPrompt(rel) {
     '- 개선안마다 근거(입력 항목 key, 원장 화면·행 번호, 소스 파일:줄)를 적는다. 소스에서 확인하지 못한 것은 올리지 않는다.',
     '- targets 는 저장소 기준 경로(tools/Harness/verify/…, Doc/e2e/specs/…, tools/E2E/lib/…). impact = fix(검사기 결함 수정) 또는 core(판정 기준 자체를 바꿈).',
     "- verify 에 'python tools/Harness/verify/engine_selfcheck.py PASS' 와 고친 파이썬 파일의 '--selftest ALL PASS'(있으면), spec 을 고쳤으면 'npx playwright test <spec> --list 로드 정상'(tools/E2E 에서 VERIFY_ID=<화면>)을 넣는다. 원장 변화 확인은 '다음 CheckList 실행 뒤 checker_defect_scan.py 로 해당 탐지 행 수 감소 확인' 으로 적는다.",
+    `- ${require('./orch-improve').VERIFY_RULE}`,
     `- ${require('./orch-proptarget').FIELDS_RULE}`,
     '- 결과는 마지막에 JSON 블록 하나: {"summary": "…", "proposals": [{"key": "S16|…", "title": "…", "evidence": "…", "targets": ["…"], "newFiles": [], "deletes": [], "before_after": "…", "verify": "…", "rollback": "…", "impact": "fix"}]}',
   ].join('\n');

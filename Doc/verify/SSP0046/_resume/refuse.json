@@ -1,0 +1,12 @@
+{
+ "at": "2026-12-02 14:14:53",
+ "ms": 1796188493235,
+ "screen": "SSP0046",
+ "stage": "pre",
+ "code": "no_signal",
+ "why": "재개 신호 없음(VM_RESUME=1, --resume 없음)",
+ "changed": [],
+ "old_run_id": "20261202140012",
+ "old_done": [],
+ "old_cur": ""
+}

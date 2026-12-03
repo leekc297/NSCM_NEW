@@ -11,9 +11,11 @@
 //     기록 없음·경과 시간 초과(VM_INTERRUPTED_KEEP_HOURS 또는 harness.json interruptedKeepHours, 기본 24, 0 = 기한 없음)·화면 ID/모드/인자 다름·기록 깨짐 = 처음부터 + 사유 출력.
 //     정상 종료(REPAIR.md 기록) 때 기록 삭제. 모의 시험: node repair-loop.js --selftest (AI·게이트를 가짜 명령으로 바꿔 실행)
 const fs = require('fs'); const path = require('path'); const { spawnSync } = require('child_process'); const crypto = require('crypto');
+// 2026-12-03 VMO 20261202234729_SELF: harness.json 기본 경로 = vibe-ctx.harnessFile()(NSCM = 종전 tools/Harness/harness.json). 해석 실패 = 종전 경로
+const HARNESS_JSON = (() => { try { return require(path.join(__dirname, '..', 'VibeManager', 'vibe-ctx')).harnessFile(); } catch (_) { return path.join(__dirname, 'harness.json'); } })();
 const a = process.argv.slice(2); const opt = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
 if (a.includes('--selftest')) process.exit(selftest());
-const cfg = JSON.parse(fs.readFileSync(opt('--config', path.join(__dirname, 'harness.json')), 'utf8').replace(/^﻿/, ''));
+const cfg = JSON.parse(fs.readFileSync(opt('--config', HARNESS_JSON), 'utf8').replace(/^﻿/, ''));
 const MAX = Number(opt('--max', 3)); const DRY = a.includes('--dry'); const NOGEN = a.includes('--no-gen'); const PKG = a.includes('--pkg');
 const DESIGN = opt('--design', ''); // 화면설계서(md) 경로 — 지정 시 Fact Pack 보다 설계서를 우선 적용(사용자가 고친 설계 반영)
 const repo = path.dirname(cfg.feRoot);
@@ -72,7 +74,7 @@ function pageDirOf(id) {
 }
 function gate(id, pageDir, round) {
   if (GATE_MOCK) { const m = run(process.execPath, [GATE_MOCK, id, String(round)], { shell: false }); const ln = m.out.split(/\r?\n/).find(l => l.startsWith('{')); try { return JSON.parse(ln); } catch { return { block: 1, warn: 0, findings: [{ level: 'BLOCK', code: 'X00', msg: 'mock gate 출력 해석 실패: ' + m.out.slice(0, 300) }] }; } }
-  const args = PKG ? [path.join(__dirname, 'check-pkg.js'), id, '--json', '--config', opt('--config', path.join(__dirname, 'harness.json'))] : [path.join(__dirname, 'check.js'), '--page', pageDir, '--id', id, '--final', '--json', '--config', opt('--config', path.join(__dirname, 'harness.json'))];
+  const args = PKG ? [path.join(__dirname, 'check-pkg.js'), id, '--json', '--config', opt('--config', HARNESS_JSON)] : [path.join(__dirname, 'check.js'), '--page', pageDir, '--id', id, '--final', '--json', '--config', opt('--config', HARNESS_JSON)];
   const r = run(process.execPath, args, { shell: false });
   const line = r.out.split(/\r?\n/).find(l => l.startsWith('{'));
   try { return JSON.parse(line); } catch { return { block: 1, warn: 0, findings: [{ level: 'BLOCK', code: 'X00', msg: 'check.js 출력 해석 실패: ' + r.out.slice(0, 300) }] }; }
@@ -117,9 +119,9 @@ for (const id0 of ids) {
   let pg = pageDirOf(id);
   if (PKG) {
     if (!pg) { console.log(`[SKIP] ${id}: register.json 없음 (gen.js 먼저)`); summary.push([id, 'NO_PLAN', 0, 0, 0, 0]); continue; }
-    if (!NOGEN && !fs.existsSync(path.join(cfg.genOutDir, id, `${id}_PKG.sql`))) { const g = run(process.execPath, [path.join(__dirname, 'gen-pkg.js'), id, '--config', opt('--config', path.join(__dirname, 'harness.json'))], { shell: false }); log.push('## gen-pkg', '```', g.out.trim().slice(-800), '```', ''); }
+    if (!NOGEN && !fs.existsSync(path.join(cfg.genOutDir, id, `${id}_PKG.sql`))) { const g = run(process.execPath, [path.join(__dirname, 'gen-pkg.js'), id, '--config', opt('--config', HARNESS_JSON)], { shell: false }); log.push('## gen-pkg', '```', g.out.trim().slice(-800), '```', ''); }
   } else if (!NOGEN && !(pg && fs.existsSync(pg.dir))) {
-    const args = [path.join(__dirname, 'gen.js'), id, '--apply', '--config', opt('--config', path.join(__dirname, 'harness.json'))]; if (opt('--feature')) args.push('--feature', opt('--feature')); if (opt('--page')) args.push('--page', opt('--page'));
+    const args = [path.join(__dirname, 'gen.js'), id, '--apply', '--config', opt('--config', HARNESS_JSON)]; if (opt('--feature')) args.push('--feature', opt('--feature')); if (opt('--page')) args.push('--page', opt('--page'));
     const g = run(process.execPath, args, { shell: false }); log.push('## gen --apply', '```', g.out.trim().slice(-1500), '```', '');
     pg = pageDirOf(id);
     if (!pg || !fs.existsSync(pg.dir)) { log.push('**골격 생성 실패 — 사람 확인 필요**'); summary.push([id, 'GEN_FAIL', 0, 0, 0, Math.round((Date.now() - t0) / 1000)]); fs.mkdirSync(path.join(cfg.genOutDir, id), { recursive: true }); fs.writeFileSync(path.join(cfg.genOutDir, id, 'REPAIR.md'), log.join('\n') + '\n', 'utf8'); console.log(`[GEN_FAIL] ${id}`); continue; }

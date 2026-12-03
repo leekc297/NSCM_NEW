@@ -17,7 +17,7 @@ const tool = W('tools/Harness/verify/engine_selfcheck.py', ['import os, sys, jso
   'json.dump({"at": time.strftime("%Y-%m-%d %H:%M:%S"), "result": "FAIL" if m == "new" else "PASS", "new": new}, open(os.path.join(R, "Doc", "verify", "_engine_selfcheck.json"), "w", encoding="utf-8"), ensure_ascii=False)', 'sys.exit(1 if m == "new" else 0)', ''].join('\n'));
 const calls = () => { try { return fs.readFileSync(path.join(vibeDir, 'eng_calls.txt'), 'utf8').split('\n').filter(Boolean).length; } catch { return 0; } };
 const sc = require(path.join(dir, 'orch-selfcheck')); sc.init({ paths: () => ({ root, vibeDir }), vmDir: vm, timer: false, incidents: false, docStyle: false });
-const gateKey = x => String(x).replace(/\b(?:PASS|FAIL) \d+(?: · |$)/g, ''); // orch-improve.js 와 같은 비교
+const { gateNewBad } = require(path.join(dir, 'orch-improve')); // 개선안 20261202201841_SELF: orch-improve.js 와 같은 비교 함수(복사본 없앰)
 const HT = ['tools/Harness/verify/facts_scan.py (신규)', 'tools\\Harness\\rules\\vmo_work_areas.csv'];
 chk('engTargets = verify, rules 경로만(괄호 뗌, 역슬래시 정리)', JSON.stringify(sc.engTargets([...HT, 'tools/Harness/check.js', 'tools/VibeManager/a.js'])) === JSON.stringify(['tools/Harness/verify/facts_scan.py', 'tools/Harness/rules/vmo_work_areas.csv']));
 chk('gateSpec 에 G-ENG(Harness 대상)', sc.gateSpec(HT).some(x => x.id === 'G-ENG' && /engine_selfcheck\.py/.test(x.cmd)));
@@ -30,9 +30,9 @@ chk('gateSpec 에 G-ENG 없음(VM 대상만)', !sc.gateSpec(['tools/VibeManager/
   // 반영 전·후 게이트 비교(orch-improve 와 같은 방식)
   mode('none'); const pre = await sc.gate({ targets: HT });
   chk('반영 전 게이트 = 통과, 문구에 엔진 자기점검', pre.ok && /엔진 자기점검 신규 실패 0/.test(pre.text) && pre.eng && pre.eng.ok, pre.text);
-  mode('new'); let post = await sc.gate({ targets: HT, engBase: pre.eng }); const preBad = new Set(pre.detail.map(gateKey)); let newBad = post.detail.filter(x => !preBad.has(gateKey(x)));
+  mode('new'); let post = await sc.gate({ targets: HT, engBase: pre.eng }); let newBad = gateNewBad(pre, post);
   chk('반영 뒤 신규 실패 = G-ENG 새로 어긋남(게이트 실패)', !post.ok && post.bad.includes('G-ENG') && newBad.length === 1 && /^G-ENG SELFTEST_PY/.test(newBad[0]), JSON.stringify(newBad));
-  const pre2 = await sc.gate({ targets: HT }); post = await sc.gate({ targets: HT, engBase: pre2.eng }); newBad = post.detail.filter(x => !new Set(pre2.detail.map(gateKey)).has(gateKey(x)));
+  const pre2 = await sc.gate({ targets: HT }); post = await sc.gate({ targets: HT, engBase: pre2.eng }); newBad = gateNewBad(pre2, post);
   chk('반영 전부터 있던 실패 = 새로 어긋남 아님', !pre2.ok && newBad.length === 0, JSON.stringify(newBad));
   mode('nowrite'); post = await sc.gate({ targets: HT, engBase: pre.eng });
   chk('반영 전 쟀는데 반영 뒤 측정 못함 = G-ENG', post.bad.includes('G-ENG') && post.detail.some(x => /G-ENG 엔진 자기점검 측정 못함/.test(x)));

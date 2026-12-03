@@ -596,6 +596,7 @@ def selftest():
         nonlocal ok
         U.out('PASS' if c else 'FAIL', n, x if not c else ''); ok = ok and bool(c)
     tmp = tempfile.mkdtemp(prefix='udlookup_'); oroot, oenv = U.ROOT, os.environ.get('UIDESIGN_DIR')
+    otools = U.TOOLS; U.TOOLS = os.path.join(tmp, 'tools')  # 2026-12-03 VMO 20261202234728_SELF_2: 도구 폴더도 임시 폴더로(종전 U.ROOT/tools 와 같음)
     wd = os.path.join(tmp, 'work'); U.ROOT = tmp; os.environ['UIDESIGN_DIR'] = wd
 
     def W(rel, s):
@@ -665,7 +666,7 @@ def selftest():
         os.remove(os.path.join(tmp, w, 'plan.json')); rc, o = go(S)
         chk('시작 때 지난 결과 지움(실패하면 옛 결과 없음)', rc == 1 and not os.path.exists(lk('lookup.md')) and not os.path.exists(lk('index.json')), o)
     finally:
-        U.ROOT = oroot
+        U.ROOT = oroot; U.TOOLS = otools
         if oenv is None:
             os.environ.pop('UIDESIGN_DIR', None)
         else:

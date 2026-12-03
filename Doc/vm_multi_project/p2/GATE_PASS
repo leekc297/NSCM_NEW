@@ -1,0 +1,14 @@
+2026-12-02 20:26:53 P2 GATE_PASS 판정 통과(게이트 1~6, 왕복 시험), 게이트 7 사용자 확인 대기
+개선안 20261202171801_SELF, BATCH JOB B20261202_110738x 항목 18. 19:53:27, 20:06:46 판정은 다른 작업(자비스 모드 파일)의 반영 뒤 검사 오류로 되돌려짐
+판정 직전 확인 20:26:50: 결과 파일 9개 다시 읽음. tools/Harness/rules/tobe_catalog.csv sha256 앞 12자리 a74c7b3dc59b 가 P1 GATE_PASS 값과 같음
+
+게이트 1 VM 시험 run_all.js: 파일 166/166, PASS 3936, FAIL 0, 19:21:45, gate1_run_all.txt ALL OK 줄, 통과
+게이트 2 engine_selfcheck.py, inventory_check.py: 둘 다 PASS, 19:21:56~19:23:35, gate2_selfcheck.txt, 통과
+게이트 3 paths() 전후 비교: 키 33개, 3경우 diff_total 0, 19:16:15, paths_diff.json, 통과
+게이트 4 Fact Pack 재생성 해시: 생성 77개 일치, 다름 0, 기준에 없는 생성 0, 19:32:28~19:33:25, gate4_factpack.json verdict PASS, 통과
+게이트 5 원장 재생성 행 비교: row_diff_total 0(SCP0005, DMF0042, SSP0014), 19:33:54~19:34:14, gate5_ledger.json pass true, 통과
+게이트 6 룰, hook, 프롬프트 목록: 이름 차이 0, 해시 차이 1(tobe_catalog.csv, P1 에서 판정에서 뺀 차이), P2 원인 0, 19:34:54, gate6_assets.json pass true, 통과
+왕복 시험 NSCM → RTTEST → NSCM: PASS 18, FAIL 0, NSCM .vibe 553개 sha256 차이 0, 19:18:12, roundtrip.json result ALL PASS, 통과
+결과 폴더 밖 변경: 그 밖 448줄(미확인 4 포함)은 P2 실패 사유로 세지 않음(changed_outside.md 판정 절). Git 원격 url, pushurl 변경 0, push 0, fetch 0(git_same.md)
+게이트 7 NSCM 화면 1개 CheckList 판정 건수 전후 대조: 미측정, 사용자 확인 대기
+창 다시 로드 뒤 상태 표시줄 프로젝트 항목, VM, VMW, VMO 머리 표시, 실제 창 전환: 미측정, 사용자 확인 대기

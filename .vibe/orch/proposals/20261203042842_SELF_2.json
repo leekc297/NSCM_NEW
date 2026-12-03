@@ -1,0 +1,30 @@
+{
+  "id": "20261203042842_SELF_2",
+  "at": "2026-12-03T04:28:42+09:00",
+  "ms": 1796239722713,
+  "source": "self",
+  "status": "pending",
+  "sig": "모르는 옵션을 거르기만 하지 말고 막기 asis_live_ingest bn_check checker_regress combo_live_check",
+  "title": "모르는 '-' 옵션을 거르기만 하지 말고 막기(asis_live_ingest, b7_check, checker_regress, combo_live_check)",
+  "evidence": "T6 입력 키 asis_live_ingest.py, b7_check.py, checker_regress.py(영역 CHECKER), combo_live_check.py. asis_live_ingest.py:72 '-' 인자를 버리기만 함 → 'SCP0104 --bogus' 는 :84 이후 live_calls.csv 등 4종을 씀. b7_check.py:126 같은 방식 → :164 b7_check.json 씀, '--help' 만 넣으면 :127 IndexError. checker_regress.py:39 같은 방식 → '--strct' 는 악화가 있어도 rc 0, '--baselin' 은 대조 모드로 기준 파일과 received 를 씀. combo_live_check.py:157 같은 방식 → :146 combo_live.csv 씀, '--help' 만 넣으면 :160 IndexError. 호출자 옵션: run_verify.py:1708 b7_check '--asis', snap_approve.py:145 checker_regress '--baseline --only', run_verify.py:2162, :2337, :2225 는 <ID> 만 넘김.",
+  "targets": [
+    "tools/Harness/verify/asis_live_ingest.py",
+    "tools/Harness/verify/b7_check.py",
+    "tools/Harness/verify/checker_regress.py",
+    "tools/Harness/verify/combo_live_check.py"
+  ],
+  "before_after": "전: 옵션 오타가 조용히 무시되고 정상 쓰기로 감. '--help' 는 IndexError(b7_check, combo_live_check) 또는 rc 2(asis_live_ingest, checker_regress). 후: main 시작에서 허용 목록 밖의 '-' 인자를 막음. 허용 목록은 asis_live_ingest = 없음, b7_check = '--asis', '--selftest', checker_regress = '--baseline', '--only', '--approve', '--by', '--strict', combo_live_check = '--user', '--selftest'. 값을 받는 옵션(--asis, --only, --by, --user)의 바로 다음 인자는 값으로 건너뜀. '--help', '-h' 는 __doc__ 출력 뒤 0, 그 밖은 사용법 출력 뒤 2(asis_live_ingest 머리 글 '2 인자 오류', checker_regress 의 종전 인자 없음 2 와 같음). 정상 인자 동작은 그대로임.",
+  "verify": "1) 임시 폴더 사본에서 네 도구에 '--help', '-h', 'ZZTEST --bogus' 를 넣어 새 파일 0, rc(0, 0, 2) 확인. 정상 인자(b7_check 'ZZTEST --asis ZZTEST', checker_regress 'ZZTEST --baseline --only 스냅샷', combo_live_check 'ZZTEST --user u1')는 종전과 같은 경로를 지나는지 확인. b7_check 는 connect 를 가짜 접속으로 바꾼 사본에서 확인. 2) b7_check, combo_live_check '--selftest' PASS, python -m py_compile 4개 통과. 3) python tools/Harness/verify/toolhealth_scan.py --selftest ALL PASS, 실행 결과에서 T6 묶음 4개 없어짐. 4) python tools/Harness/verify/engine_selfcheck.py PASS.",
+  "rollback": "네 파일의 .bak_<날짜>_argguard 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "S16",
+  "selfKey": "T6|tools/Harness/verify/asis_live_ingest.py|argv",
+  "kind": "fix",
+  "waitNote": ""
+}

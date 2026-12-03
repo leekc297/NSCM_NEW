@@ -8,7 +8,9 @@
 const fs = require('fs'); const path = require('path');
 const { readCsv, CsvOut } = require('../TobeFacts/src/util');
 const a = process.argv.slice(2); const opt = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
-const cfg = JSON.parse(fs.readFileSync(opt('--config', path.join(__dirname, '..', 'Harness', 'harness.json')), 'utf8').replace(/^﻿/, ''));
+// 2026-12-03 VMO 20261202234731_SELF_2: harness.json 기본 경로 = vibe-ctx.harnessFile()(NSCM = 종전 tools/Harness/harness.json). 해석 실패 = 종전 경로
+const HARNESS_JSON = (() => { try { return require(path.join(__dirname, '..', 'VibeManager', 'vibe-ctx')).harnessFile(); } catch (_) { return path.join(__dirname, '..', 'Harness', 'harness.json'); } })();
+const cfg = JSON.parse(fs.readFileSync(opt('--config', HARNESS_JSON), 'utf8').replace(/^﻿/, ''));
 const R = cfg.rulesDir || path.join(__dirname, '..', 'Harness', 'rules');
 const DOC = path.dirname(cfg.genOutDir);
 const reconDir = path.join(DOC, 'recon'), inDir = path.join(reconDir, '_input'); fs.mkdirSync(inDir, { recursive: true });

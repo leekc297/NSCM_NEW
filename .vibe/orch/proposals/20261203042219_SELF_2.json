@@ -1,0 +1,29 @@
+{
+  "id": "20261203042219_SELF_2",
+  "at": "2026-12-03T04:22:19+09:00",
+  "ms": 1796239339839,
+  "source": "self",
+  "status": "pending",
+  "sig": "수정 모드 전환 switchlock 뒤 행 상태 칸 visible 검사 해석 columns.get 형 전환 뒤 방향",
+  "title": "수정 모드 전환(SwitchLock()) 뒤 행 상태 칸 Visible 검사 해석(Columns.Get 형 + 전환 뒤 방향)",
+  "evidence": "DMF0045_ShipmentRequest.cs EditButton:444 siMain.SwitchLock() → :453 'Columns.Get(GetColumnFromTag(null, CAppSetting.StringAction).Index).Visible == false', 주석 :452 'F2를 눌러서 Edit 를 종료했을 경우 --> 원래대로 초기화', 블록 끝 return. SSP0046 cs:462 → :471 같은 구조. SpreadInfo.cs:9643~9683 SwitchLock(): 숨김이면 보이게 + 잠금 해제 + IsEditMode=true, 보이면 숨김 + 잠금. 그래서 전환 뒤 숨김 = 수정 모드 끝 = 편집 기대 기준 FALSE. 기존 T684(facts_lockrules.py:763~774)는 DMF0082 EditButton:1570 처럼 전환 전에 검사하는 형('siMain.SwitchLock(); 대신' 주석 :1567)과 Columns[x] 형만 다룸. 같은 형 7화면 원문 확인: DMF0066 :489→:498, FP02843 :1204→:1216, SCP0045 :411→:419, SCP0046 :655→:662(Visible == true '//수정모드일시'), SSP0045 :450→:458, DMF0045, SSP0046 전부 전환 호출이 검사보다 앞",
+  "targets": [
+    "tools/Harness/verify/facts_lockrules.py",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: atom() 의 mv_ 정규식이 '[\\w.]+\\.Columns\\[ix\\]\\.Visible' 만 받아 Columns.Get(…GetColumnFromTag(null, CAppSetting.StringAction).Index) 형은 RAW. 후: ① 'X.Columns.Get(<ix>).Visible ==/!= true/false' 도 받고 <ix> 가 'X.GetColumnFromTag(null, CAppSetting.StringAction).Index' 면 행 상태 칸으로 봄 ② EditButton 안에서 검사 줄 앞에 주석 뺀 '<ctl>.SwitchLock()'(인자 없음) 호출이 있으면 방향을 뒤집음(숨김 == 수정 모드 끝 = FALSE, Visible == true = TRUE). 호출이 없으면 종전 T684 방향. 주석에 DMF0045 EditButton:444·453, SpreadInfo.cs:9655~9683 근거. selftest 에 전환 뒤 Visible == false = FALSE, Visible == true = TRUE, else = TRUE, 전환 없는 Columns.Get 형 = TRUE(T684 방향), EditButton 밖 = RAW 5건 추가",
+  "verify": "1) --selftest ALL PASS(T684 기존 3건 포함) 2) --regen-compare 실패 0, 행 수 차이 0, 바뀐 칸 = DMF0045 EditButton:456, SSP0046 :474 cond RAW → FALSE 와 그 전 칸 잠금 기대 변화. 그 밖에 lock_rules 가 있는 DMF0066, FP02843, SCP0045, SCP0046, SSP0045 의 같은 줄만 바뀔 수 있음, 원문(위 줄 번호)에서 전환 호출이 앞에 있는지 보고 둠. 다른 칸 변화 0 3) engine_selfcheck.py PASS 4) lockfacts_scan.py 이 묶음 2 → 0",
+  "rollback": "atom() 의 Columns.Get 분기와 SwitchLock 선행 판정 삭제, selftest 5건 삭제 후 해당 화면 재생성",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "S16",
+  "selfKey": "L2|fps.ActiveSheet.Columns.Get(fps.ActiveSheet.GetColumnFromTag(null, CAppSetting.S",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261203042219_SELF"
+}

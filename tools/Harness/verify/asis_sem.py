@@ -18,7 +18,9 @@
 import csv, hashlib, json, os, subprocess, sys, tempfile, threading
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 ASIS = os.path.join(ROOT, 'GSCM')
 TOOL = os.path.join(ROOT, 'tools', 'AsisFacts')
 DLL = os.path.join(TOOL, '_bin', 'AsisFacts.dll')

@@ -9,7 +9,9 @@
 """
 import json, os, re, sys
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 MSG_RX = re.compile(r"(?i)\b\w*(?:MSG|MESSAGE)\w*\s*:=\s*'((?:[^']|'')*)'")
 
 

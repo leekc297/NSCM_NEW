@@ -10,10 +10,18 @@ import sys as _sys
 try: _sys.stdout.reconfigure(encoding='utf-8', errors='replace'); _sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 except Exception: pass
 import sys, os, csv, json, re
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'tools', 'Harness', 'verify'))  # asis_variant
-from asis_variant import is_main  # 2026-11-09 T172: variant 'only' 화면(SSP 등 180) = 현행 — 판정 단일 원천
 HERE = os.path.dirname(os.path.abspath(__file__))
-H = json.load(open(os.path.join(os.path.dirname(HERE), 'Harness', 'harness.json'), encoding='utf-8-sig'))
+# 2026-12-03 VMO 20261202234728_SELF: harness.json 경로 = tools/Harness/vibe_ctx.py(NSCM = 종전 tools/Harness/harness.json). import 실패 = 종전 계산
+sys.path.append(os.path.join(os.path.dirname(HERE), 'Harness'))
+try:
+    import vibe_ctx as _vc
+    HARNESS_JSON = _vc.harness_file()
+except Exception:
+    HARNESS_JSON = os.path.join(os.path.dirname(HERE), 'Harness', 'harness.json')
+HARNESS_DIR = os.path.dirname(HARNESS_JSON)
+sys.path.insert(0, os.path.join(HARNESS_DIR, 'verify'))  # asis_variant
+from asis_variant import is_main  # 2026-11-09 T172: variant 'only' 화면(SSP 등 180) = 현행 — 판정 단일 원천
+H = json.load(open(HARNESS_JSON, encoding='utf-8-sig'))
 ASIS, TOBE = H['asisOutDir'], H['tobeOutDir']
 OUT_DIR = os.path.join(os.path.dirname(H['genOutDir']), 'golden')
 DEFAULTS = {k.lower(): v for k, v in json.load(open(os.path.join(HERE, 'param_defaults.json'), encoding='utf-8-sig')).items() if not k.startswith('_')}
@@ -46,7 +54,7 @@ def norm(s): return re.sub(r'[^A-Z0-9]', '', s.upper())
 # 2026-11-19 SSP0014 미검증 해소(T358): 이름이 다른 짝(SSP0014_GET_SHIPMENT_MODEL_PIC → P_SSP0014_GET_MODEL_PIC)은 이름 비교로 못 찾아 '미매칭' → A1·A6 미검증.
 #   차등 검증 짝 원장 tools/Harness/rules/sp_pair.csv(명세·수동 지정 근거)를 먼저 본다 · kind 도 그 원장 값 우선
 SP_PAIR = {}
-for _r in rcsv(os.path.join(os.path.dirname(HERE), 'Harness', 'rules', 'sp_pair.csv')):
+for _r in rcsv(os.path.join(HARNESS_DIR, 'rules', 'sp_pair.csv')):
     if _r.get('tobe_proc'): SP_PAIR[(_r.get('menu_id', '').upper(), _r.get('asis_sp', '').upper())] = _r
 def match_tobe(sp, menu):
     """As-is SP 이름 → To-Be PKG.PROC 후보: sp_pair.csv 짝 > 같은 메뉴 등록분 우선, 이름 토큰 동일(P_ 접두 제거) > 포함"""

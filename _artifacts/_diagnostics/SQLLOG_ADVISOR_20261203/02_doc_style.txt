@@ -1,0 +1,1 @@
+_REPORT_sqllog_calls_advisor_20261201.md | 문장 24 | 위반 0 | 

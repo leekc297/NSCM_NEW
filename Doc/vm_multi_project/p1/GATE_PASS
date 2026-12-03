@@ -1,0 +1,16 @@
+2026-12-02 17:05:28 P1 GATE_PASS 판정 통과(게이트 1~6), 게이트 7 사용자 확인 대기
+개선안 20261202170041_SELF, BATCH JOB B20261202_110738 마무리 줄 16:59
+판정 직전 확인 17:05:24: tools/Harness/rules/tobe_catalog.csv sha256 a74c7b3dc59b 가 gate6_assets.json now_sha256 과 같음. tools/VibeManager/extension.js sha256 앞 12자리 d96743f702a2 가 changed_outside.md 18줄과 같음. P1 변경 5건 있음
+
+게이트 1 VM 시험 run_all.js: 파일 156/156, PASS 3615, FAIL 0, 15:27:09, gate1_run_all.txt, 통과
+게이트 2 engine_selfcheck.py, inventory_check.py: 둘 다 PASS, 15:32:58~15:34:37, gate2_selfcheck.txt, 통과
+게이트 3 paths() 전후 비교: 키 33개 차이 0, 14:39:00, paths_diff.json, 통과
+게이트 4 Fact Pack 재생성 해시: 77개 일치, 다름 0, 15:35:28~15:36:08, gate4_factpack.json, 통과
+게이트 5 원장 재생성 행 비교: 행 차이 0(3화면), 16:10:35~16:10:55, gate5_ledger.json, 통과
+게이트 6 룰, hook, 프롬프트 목록: 비교 280건, 이름 차이 0, 해시 차이 1, 14:29, gate6_assets.json. 차이 1건을 P1 밖 변경으로 보고 판정에서 뺌, 통과
+  (가) P1 밖 다른 작업 변경 1건: tools/Harness/rules/tobe_catalog.csv, 14:16 tools/TobeFacts/framework.js 72줄이 다시 만듦. P1 changed_files 5건에 없음(changed_outside.md 26~27줄). 해석기 원인 0(gate6_assets.json 166줄 hash_diff_resolver_cause 0)
+  (나) P1 변경이 만든 차이 0건
+  (다) 원인 미확인 차이 0건
+  기록 문제 1건(판정 영향 없음): 20261202133650_SELF changed_files 에 gate2_selfcheck.txt, 20261202133651_SELF changed_files 에 gate4_factpack.json 빠짐(15:33:12 창 다시 로드로 첫 반영 기록 끊김)
+게이트 7 NSCM 화면 1개 CheckList 판정 건수 전후 대조: 미측정, 사용자 확인 대기
+창 다시 로드 뒤 VM paths() 와 메뉴 동작 확인: 미측정, 사용자 확인 대기

@@ -9,7 +9,9 @@
   검증 결과는 기존 증거(정합검증 원장·E2E 요약·게이트·시노님 검사)만으로 만든다 — 이 스크립트는 E2E 를 돌리지 않는다.
 """
 import csv, json, os, re, subprocess, sys, datetime, collections
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 HERE = os.path.dirname(os.path.abspath(__file__))
 DOC = os.path.join(ROOT, 'Doc')
 py = sys.executable

@@ -1,0 +1,27 @@
+{
+  "id": "20261202223057_SELF",
+  "at": "2026-12-02T22:30:57+09:00",
+  "ms": 1796218257065,
+  "source": "self",
+  "status": "pending",
+  "sig": "결정 목록 기존 절 문장 규칙 위반 n건 정리",
+  "title": "결정 목록 기존 절 문장 규칙 위반 44건 정리",
+  "evidence": "doc_style.py Doc/verify/_TWO_SCREENS_DECISIONS.md 22:30:30 위반 44(수식어 7, 번역투 2, 기호 35). 예: '양쪽 화면 모두', '세션·언어뿐인 경우', '결정 필요 → 11-16'",
+  "targets": [
+    "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+  ],
+  "before_after": "위반 44 → 0. 가운뎃점은 쉼표로, '모두'와 '경우'는 지우거나 다른 말로, 문장을 잇는 화살표는 문장 분리. 원문 인용은 그대로 둠",
+  "verify": "python tools/Docs/doc_style.py Doc/verify/_TWO_SCREENS_DECISIONS.md 위반 0",
+  "rollback": "반영 전 사본으로 덮어씀",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202204504_SELF_2",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261202134327_SELF"
+}

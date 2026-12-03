@@ -13,9 +13,10 @@ import sys as _sys
 try: _sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 except Exception: pass
 import os, re, sys, subprocess, datetime, difflib, hashlib, json
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import dbconn
+ROOT = dbconn.ROOT  # 2026-12-03 VMO 20261202234728_SELF: 프로젝트 루트 = vibe_ctx(dbconn 이 해석, NSCM = 종전 HERE/../.. 값)
 
 def file_blocks(text):
     """<ID>_PKG.sql 의 CREATE OR REPLACE PACKAGE [BODY] 블록 → [(TYPE, NAME, 본문 줄[])] (ALL_SOURCE 와 같은 형태: 'PACKAGE …' 부터, 종결 '/' 줄 제외)"""

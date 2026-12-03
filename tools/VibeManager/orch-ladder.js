@@ -23,7 +23,7 @@ const writeJson = (f, v) => { try { fs.mkdirSync(path.dirname(f), { recursive: t
 /** events.jsonl 끝 maxBytes 를 읽어 JSON 줄 목록(개선안 20261124000457_VISION: L4-2 효력 뒤 CheckList 실측) */
 function readEventsTail(maxBytes) { const f = path.join(orchDir(), 'events.jsonl'); const out = []; try { const st = fs.statSync(f); const n = Math.min(st.size, maxBytes); const fd = fs.openSync(f, 'r'); const buf = Buffer.alloc(n); try { fs.readSync(fd, buf, 0, n, st.size - n); } finally { fs.closeSync(fd); } const lines = buf.toString('utf8').split(/\r?\n/); if (n < st.size) lines.shift(); for (const ln of lines) { if (!ln.trim()) continue; try { out.push(JSON.parse(ln)); } catch { /* 깨진 줄 */ } } } catch { /* 기록 없음 */ } return out; }
 const mod = n => { if (D[n]) return D[n]; try { return require(`./${n}`); } catch (e) { errlog.note('orch-ladder', `require ${n}`, e); return null; } };
-function cfg() { const h = readJson(path.join(P().root, 'tools', 'Harness', 'harness.json'), {}); return Object.assign({}, DEF, (h && h.orch) || {}); }
+function cfg() { const h = readJson(require('./vibe-ctx').harnessFileOf(P()), {}); return Object.assign({}, DEF, (h && h.orch) || {}); }
 function init(o) { if (o.paths) getPaths = o.paths; for (const k of ['improve', 'agent', 'ledger', 'history', 'selfcheck', 'worklist']) if (o[k]) D[k] = o[k]; }
 const ready = () => !!getPaths;
 const normPurpose = s => String(s || '').replace(/\s+/g, '').replace(/[(),.·:'"`]/g, '').slice(0, 24);
@@ -361,7 +361,7 @@ function purposeLedger(o) {
   const raw = readJson((o && o.file) || purposeFile(), null); if (!raw || !raw.purposes) return {};
   const acts = []; try { for (const ln of fs.readFileSync(path.join(orchDir(), 'activations.jsonl'), 'utf8').split('\n')) { if (!ln.trim()) continue; let a; try { a = JSON.parse(ln); } catch { continue; } if (a && !a.kind && Number(a.ms) > 0) acts.push(Number(a.ms)); } } catch { /* 창 로드 기록 없음 */ }
   acts.sort((a, b) => a - b);
-  const ps = readJson((o && o.planFile) || path.join(P().root, 'tools', 'Harness', 'plan_state.json'), {});
+  const ps = readJson((o && o.planFile) || path.join(path.dirname(require('./vibe-ctx').harnessFileOf(P())), 'plan_state.json'), {});
   const out = {};
   for (const [key, v] of Object.entries(raw.purposes)) {
     const srcs = (v.sources || []).map(s => { const ms = Date.parse(String(s.at || '')); const eff = !Number.isFinite(ms) ? null : s.reload ? (acts.find(m => m > ms) || null) : ms; return { kind: s.kind || '', ref: s.ref || '', at: s.at || '', ms: Number.isFinite(ms) ? ms : null, effMs: eff }; });

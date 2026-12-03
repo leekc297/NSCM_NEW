@@ -16,6 +16,8 @@ chk('② 처음 보는 항목 = 새 항목', cs.newItems(it, {}).length === 2);
 chk('② 행 수 같으면 새 항목 아님 · 늘면 새 항목', cs.newItems(it, { 'S16|K1': { rows: 3 }, [it[1].key]: { rows: 39 } }).map(x => x.key).join() === it[1].key);
 const dp = cs.diagPrompt('.vibe/orch/selfcheck/checker_diag_in.json');
 chk('③ 지시문 = 읽기 전용 · 사용자 결정 예외 · 미검증 원칙 · engine_selfcheck', /고치지 않는다/.test(dp) && /checker_scan_ignore\.csv/.test(dp) && /미검증\(ERROR\)/.test(dp) && /engine_selfcheck\.py/.test(dp));
+// 개선안 20261201162150_SELF: verify 작성 규칙 1줄 추가, engine_selfcheck 지시 줄은 그대로
+{ const VR = require(path.join(dir, 'orch-improve')).VERIFY_RULE; chk('VERIFY_RULE 검사기 진단 지시문에 포함(반영 전 N → 반영 뒤 기대 M), engine_selfcheck 줄 유지', dp.includes(`- ${VR}`) && dp.includes('반영 전 N → 반영 뒤 기대 M') && /--selftest ALL PASS/.test(dp)); }
 
 // 2026-11-29 개선안 20261129210410_VISION: 재측정 대기 화면 순서 1줄
 const jr = Object.assign({}, j, { rerun_order: Array.from({ length: 10 }, (_, i) => ({ screen: 'S' + i, rows: 20 - i, defects: { T652: 15 - i, T657: 5 }, kind: i ? '다시 잼' : '판정만 다시', measured_at: '2026-11-14 23:43', judged_at: '2026-11-15 08:58' })) });

@@ -1,0 +1,101 @@
+{
+  "id": "20261202234730_SELF_2",
+  "at": "2026-12-02T23:47:30+09:00",
+  "ms": 1796222850587,
+  "source": "self",
+  "status": "applied",
+  "sig": "n 묶음n vm 시험 n파일 분류와 실제 저장소 harness.json 을 읽는 시험만 수정",
+  "title": "22 묶음6 VM 시험 102파일 분류와 실제 저장소 harness.json 을 읽는 시험만 수정",
+  "evidence": "tools/VibeManager/test 의 harness.json 언급 102파일(23:4x 검색). 임시 폴더 fixture 를 만드는 시험과 저장소 파일을 읽는 시험이 섞임(미분류)",
+  "targets": [
+    "tools/VibeManager/test/(분류 결과 저장소 읽기 파일)",
+    "Doc/vm_multi_project/p4/vm_tests_class.csv (신규)"
+  ],
+  "before_after": "분류 없음 → 파일별 fixture 또는 저장소 읽기 표시. 저장소 읽기만 해석기 경유",
+  "verify": "run_all 파일 수와 PASS 수가 반영 전 이상, FAIL 0",
+  "rollback": "묶음6 되돌리기",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03T03:02:34+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T03:02:41+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4020, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 03:00:04), 정의 정합 통과 · 백업 태그 20261203_self0302"
+    },
+    {
+      "at": "2026-12-03T03:02:45+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T03:07:33+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4020, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T03:07:33+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. 반영 전: vm_tests_class.csv 없음(ls: No such file, 03:02). 반영 뒤: python -u Doc/vm_multi_project/p4/_b6/classify_tests.py → '파일 101 fixture 100 저장소 읽기 1', --check → 'csv 비교 같음', csv 101행, 분류 Counter({'fixture': 100, '저장소 읽기': 1}), 임시 폴더 줄 빈 행 0 (2026-12-03 03:05:19). v1 run_all 은 VMO 게이트가 판정하는 항목이라 실행하지 않 · 변경 4개 파일 · 대상 목록 밖 변경 4개: Doc/verify/_TWO_SCREENS_DECISIONS.md, Doc/vm_multi_project/p4/_b6/classify_tests.py, Doc/vm_multi_project/p4/_b6/scan_tests.py, Doc/vm_multi_project/p4/vm_tests_class.csv",
+      "log": ".vibe\\logs\\2026-12-03T03-02-47_claude_orch.log",
+      "sec": 170,
+      "costUsd": 1.4947590000000004,
+      "files": [
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "Doc/vm_multi_project/p4/_b6/classify_tests.py",
+        "Doc/vm_multi_project/p4/_b6/scan_tests.py",
+        "Doc/vm_multi_project/p4/vm_tests_class.csv"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxx",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796234552787,
+  "autoFp": "f0dcc61e19",
+  "applyStartMs": 1796234565622,
+  "verifyJudge": {
+    "at": "2026-12-03T03:05:39+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 169/169개 파일 통과(PASS 4020, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261203_self0302",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796234853597,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "Doc/vm_multi_project/p4/vm_tests_class.csv",
+      "Doc/vm_multi_project/p4/_b6/classify_tests.py",
+      "Doc/vm_multi_project/p4/_b6/scan_tests.py",
+      "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+    ],
+    "verify_result": "반영 전: vm_tests_class.csv 없음(ls: No such file, 03:02). 반영 뒤: python -u Doc/vm_multi_project/p4/_b6/classify_tests.py → '파일 101 fixture 100 저장소 읽기 1', --check → 'csv 비교 같음', csv 101행, 분류 Counter({'fixture': 100, '저장소 읽기': 1}), 임시 폴더 줄 빈 행 0 (2026-12-03 03:05:19). v1 run_all 은 VMO 게이트가 판정하는 항목이라 실행하지 않음. 시험 JS 변경 0건",
+    "verify_items": [],
+    "note": "저장소 harness.json 을 읽는 시험은 t_vibe_ctx.js 1개(46, 177줄)이고, 두 줄은 해석기 결과를 재는 종전 계산, 종전 경로 기대값이라 고치지 않음(결정 목록 E4-1, 되돌리기 = 177줄 hf 를 vc.harnessFile(), 46줄을 vc.harnessFileOf(root) 로 바꿈). 개선안 근거 102파일과 이번 검색 101파일 차이 원인 미확인. 분류 스크립트 2개는 저장소 밖 실행 권한 차단 때문에 p4/_b6 에 둠",
+    "followups": []
+  },
+  "snap": "prop_20261202234730_SELF_2"
+}

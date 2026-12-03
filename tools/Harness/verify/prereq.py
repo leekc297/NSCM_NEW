@@ -21,7 +21,9 @@ import argparse, csv, datetime, glob, json, os, re, subprocess, sys, time
 HERE_PR = os.path.dirname(os.path.abspath(__file__))
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 PY = sys.executable
 D = lambda *a: os.path.join(ROOT, *a)  # noqa: E731
 PACK_CORE = ['controls.csv', 'actions.csv', 'files.csv', 'endpoints.csv']   # ledger·facts_*·combo 원천이 읽는 Fact Pack 핵심
@@ -148,6 +150,30 @@ def producer_lock(name, work, timeout_s=7200, skip_if_waited=True):
 RX_PW_DONE = re.compile(r'^\s*\d+ (passed|failed|flaky|skipped|interrupted|did not run)\b', re.M)
 
 
+SUITE_OK = ('PASS', 'NA')
+
+
+def not_pass_why(mid, kind, rows=None, ledger=None):
+    """2026-12-02 사용자 'smoke, E2E 4종도 PASS 아니면 재실행': 지난 결과를 재사용하지 않을 사유('' = 전부 PASS·NA).
+       ① 요약(_summary.csv) 이 종류 행 status ② 판정 원장(verify_ledger.csv, 사전 단계라 지난 판정 그대로)의 이 종류 행(ES-, tobe_ref 'E2E @e2e-<종류> ')"""
+    import e2e_paths
+    rows = e2e_paths.summary_rows(mid, kind) if rows is None else rows
+    bad = [r for r in rows if (r.get('status') or '').strip().upper() not in SUITE_OK]
+    if bad:
+        return f"지난 요약 PASS 아님 {len(bad)}행({', '.join(sorted({(r.get('status') or '빈 값') for r in bad}))})"
+    if ledger is None:
+        try:
+            csv.field_size_limit(10 ** 8)
+            with open(D('Doc', 'verify', mid, 'verify_ledger.csv'), encoding='utf-8-sig', newline='') as f:
+                ledger = list(csv.DictReader(f))
+        except OSError:
+            ledger = []
+    lb = [r for r in ledger if (r.get('tobe_ref') or '').startswith(f'E2E @e2e-{kind} ') and (r.get('result') or '') not in SUITE_OK]
+    if lb:
+        return f"지난 판정 PASS 아님 {len(lb)}행({', '.join(sorted({(r.get('result') or '빈 값') for r in lb}))})"
+    return ''
+
+
 def smoke_ran_at(logs):
     out = 0
     for f in logs:
@@ -177,6 +203,15 @@ def selftest():
                                  ('끝난 실행은 그 시각', [new, bad, old], 3000), ('로그 없음', [], 0), ('없는 파일', [os.path.join(d, 'x.log')], 0)]:
             got = smoke_ran_at(logs); ok = ok and got == want
             print(f"[{'PASS' if got == want else 'FAIL'}] {name}: {got} (기대 {want})")
+    # 2026-12-02 PASS 아니면 재실행(not_pass_why)
+    L = [{'tobe_ref': 'E2E @e2e-auth @12-02', 'result': 'PASS'}, {'tobe_ref': 'E2E @e2e-authcrud @12-02', 'result': 'ERROR'}, {'tobe_ref': 'E2E @e2e-crud @12-02', 'result': 'NA'}]
+    for name, rows, kind, want in [('요약 PASS·NA, 판정 PASS = 재사용', [{'status': 'PASS'}, {'status': 'NA'}], 'auth', False),
+                                   ('요약 FAIL = 재실행', [{'status': 'PASS'}, {'status': 'FAIL'}], 'auth', True),
+                                   ('요약 SKIP = 재실행', [{'status': 'SKIP'}], 'crud', True),
+                                   ('판정 원장 ERROR = 재실행(auth 와 authcrud 구분)', [{'status': 'PASS'}], 'authcrud', True),
+                                   ('판정 원장 NA = 재사용', [{'status': 'PASS'}], 'crud', False)]:
+        got = bool(not_pass_why('ZZT0001', kind, rows, L)); ok = ok and got == want
+        print(f"[{'PASS' if got == want else 'FAIL'}] {name}: {got} (기대 {want})")
     print('ALL PASS' if ok else 'FAIL')
     return 0 if ok else 1
 
@@ -346,7 +381,11 @@ def main():
     #   smoke 엔진 파일·이 화면 smoke 스펙이 결과보다 새로우면 다시 실행한다.
     eng = [D('tools', 'E2E', 'lib', 'smoke-extra.ts'), D('tools', 'E2E', 'lib', 'nscm.ts'), D('Doc', 'e2e', 'specs', f'{mid}.smoke.spec.ts')]
     eng_at = max((mtime(f) for f in eng if os.path.exists(f)), default=0)
-    if os.path.exists(spec) and (not last or smoke_at < newest(pdir) or smoke_at < eng_at):
+    # 2026-12-02 사용자: 소스·기능이 바뀐 경우가 아니면 전체기능 재점검도 smoke 결과 재사용(같은 날 넣은 VERIFY_FULL 강제 재실행 폐지). 지난 결과가 PASS·NA 가 아니면 다시 실행
+    np_why = not_pass_why(mid, 'smoke', last) if last else ''
+    if np_why:
+        print(f'[INFO] smoke 다시 실행: {np_why}', flush=True)
+    if os.path.exists(spec) and (not last or np_why or smoke_at < newest(pdir) or smoke_at < eng_at):
         # 2026-11-06: run-e2e.cmd smoke <ID> 는 화면별 잠금(_run.e2e.<ID>.lock)·화면 폴더라 다른 화면 smoke 와 동시에 돈다.
         #   잠금(rc 4)은 같은 화면 E2E 또는 공용(여러 화면·전체) E2E 가 도는 중일 때만 — 그때는 풀릴 때까지 30초 간격 재시도(최대 120분) 후 진행
         sw = 0

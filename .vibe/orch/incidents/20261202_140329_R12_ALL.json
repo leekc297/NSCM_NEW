@@ -1,0 +1,40 @@
+{
+  "id": "20261202_140329_R12_ALL",
+  "at": "2026-12-02T14:03:29+09:00",
+  "ms": 1796187809646,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U14 VMW 화면 목록 명칭 빠짐 1건",
+  "screen": "",
+  "sig": "R12|S13|U14|names",
+  "count": 1,
+  "repeat": null,
+  "detail": "메뉴(Doc\\tobefacts\\db\\menu.csv mnu_desc)에 이름이 있는데 목록 이름이 비었거나 ID 와 같음: SSP0046 'Shipment Request(Auto & ESS)' · 웹뷰 보고 2026-12-02 14:02",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U14|names",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-02T14:08:52+09:00",
+      "by": "VMO",
+      "what": "에이전트 담당 아님: 규칙 R12 은 agentRules(R1, R2, R3, R4, R5, R10, R11, R13, R14) 밖. 사건은 열린 채 둠"
+    },
+    {
+      "at": "2026-12-02T14:27:16+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "handler": {
+    "by": "selfdiag",
+    "ref": "",
+    "at": "2026-12-02T14:08:52+09:00"
+  },
+  "progressAt": "2026-12-02T14:08:52+09:00"
+}

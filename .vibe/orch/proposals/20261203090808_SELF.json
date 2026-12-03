@@ -1,0 +1,32 @@
+{
+  "id": "20261203090808_SELF",
+  "at": "2026-12-03T09:08:08+09:00",
+  "ms": 1796256488271,
+  "source": "self",
+  "status": "pending",
+  "sig": "감지기 개선안 n건을 n_self 로 대체 처리",
+  "title": "감지기 개선안 4건을 20261203043317_SELF 로 대체 처리",
+  "evidence": "개선안 before_after '개선안 4건(20261202132921_SELF, 20261202165312_SELF, 20261202175604_SELF, 20261202233533_SELF)은 이 안으로 대체(superseded)'. 대상 파일 .vibe/orch/proposals/<id>.json 은 이번 targets 밖",
+  "targets": [
+    ".vibe/orch/proposals/20261202132921_SELF.json",
+    ".vibe/orch/proposals/20261202165312_SELF.json",
+    ".vibe/orch/proposals/20261202175604_SELF.json",
+    ".vibe/orch/proposals/20261202233533_SELF.json"
+  ],
+  "before_after": "전: 4건 status pending, 같은 감지기 5종을 대상으로 대기. 후: status superseded, supersededBy 20261203043317_SELF, history 1줄",
+  "verify": "4건 JSON 의 status 확인. 지금 값은 반영 전 미측정. 기대값 superseded 4건",
+  "rollback": "4건 status 를 pending 으로, supersededBy 를 지움",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261203043317_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796259339682,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

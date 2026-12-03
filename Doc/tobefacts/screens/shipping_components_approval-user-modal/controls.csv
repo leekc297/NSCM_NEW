@@ -1,0 +1,7 @@
+﻿"page_key","menu_id","file","line","in_function","component","props"
+"shipping/components/approval-user-modal","","features/shipping/src/components/approval-user-modal/ApprovalUserModal.tsx","233","ApprovalUserModal","CustomDialog","type=modal | title=t(LBL.APPROVAL, '_Approval')"
+"shipping/components/approval-user-modal","","features/shipping/src/components/approval-user-modal/ApprovalUserModal.tsx","250","ApprovalUserModal","InputField","value=keyword"
+"shipping/components/approval-user-modal","","features/shipping/src/components/approval-user-modal/ApprovalUserModal.tsx","257","ApprovalUserModal","Button",""
+"shipping/components/approval-user-modal","","features/shipping/src/components/approval-user-modal/ApprovalUserModal.tsx","267","ApprovalUserModal","DataGrid",""
+"shipping/components/approval-user-modal","","features/shipping/src/components/approval-user-modal/ApprovalUserModal.tsx","279","ApprovalUserModal","Button",""
+"shipping/components/approval-user-modal","","features/shipping/src/components/approval-user-modal/ApprovalUserModal.tsx","282","ApprovalUserModal","Button",""

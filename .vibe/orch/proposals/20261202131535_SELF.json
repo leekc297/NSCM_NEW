@@ -1,0 +1,29 @@
+{
+  "id": "20261202131535_SELF",
+  "at": "2026-12-02T13:15:35+09:00",
+  "ms": 1796184935583,
+  "source": "self",
+  "status": "pending",
+  "sig": "남은 일 판정 남은 것은 없습니다 로 끝나는 끝난 보고를 남은 일에서 뺌",
+  "title": "남은 일 판정: '남은 것은 없습니다'로 끝나는 끝난 보고를 남은 일에서 뺌",
+  "evidence": "입력 key D7|session:dbd126e9 · 세션 dbd126e9 2026-11-30 13:37 jsonl 333줄 원문 '## 남은 항목과 시간 / - 문서 작업에서 남은 것은 없습니다. 이번 턴에 띄운 백그라운드 작업도 없습니다.' · tools/Harness/verify/improve_discover.py:104 RX_DESC2 끝난 보고 제외 대상은 '남은 일(?:이 없음을 확인했|은 0건입니다)'만 있음 · :117-119 record_open 이 RX_DESC2 를 지운 뒤 RX_OPEN(:34 '남은 것')으로 판정 · session_work_scan.py:38 이 같은 record_open 을 씀 · 기록 T번호 = 반영 때 _checker_defects.md 마지막 번호(13:14 기준 T824) + 1",
+  "targets": [
+    "tools/Harness/verify/improve_discover.py",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "변경 전: improve_discover.py:109 RX_DESC2 끝 대안 '|미확인이라고 적은 …확인했습니다')' 뒤에 대안이 없어 '문서 작업에서 남은 것은 없습니다.'가 D7 남은 일로 올라옴. 변경 후: RX_DESC2 끝에 대안 r'|남은 (?:것|일|항목)(?:은|이) 없습니다(?=[.\\s]*$)' 를 더함(문장 끝일 때만 지움, '없는지 미확인'·'없음을 확인하지 못했습니다'·'남은 것은 없습니다만 원인은 미확인' 은 그대로 남은 일). 주석 1줄 '# VMO DISCOVER 2026-12-02(T825): 남은 것이 없다고 끝낸 보고(세션 dbd126e9 13:37)'. selftest :422-424 끝난 보고 제외 목록에 '문서 작업에서 남은 것은 없습니다.' 추가, :425-427 유지 목록에 '남은 것은 없습니다만 원인은 미확인입니다.' 추가. _checker_defects.md 새 T행(유형 = 탐지 규칙 결함: 부정 끝맺음 '남은 것은 없습니다' 미제외 · 재발 방지 = selftest 표본 추가) · _ENGINE_MASTER.md '- HH:MM 추가:' 한 줄",
+  "verify": "python tools/Harness/verify/improve_discover.py --selftest ALL PASS · python tools/Harness/verify/session_work_scan.py --selftest ALL PASS(같은 판정 함수 사용) · python tools/Harness/verify/engine_selfcheck.py PASS · python tools/Harness/verify/improve_discover.py 실행 결과에서 D7|session:dbd126e9 묶음이 빠지고 D7 합계 13 → 12",
+  "rollback": "improve_discover.py RX_DESC2 에 더한 대안 1개와 주석 1줄, selftest 표본 2개를 지움 · _checker_defects.md T행과 _ENGINE_MASTER.md 추가 줄을 지움",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "S16",
+  "selfKey": "D7|session:dbd126e9",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261202064724_SELF"
+}

@@ -49,7 +49,5 @@
     "tools/VibeManager/test/t_orch_userrule.js",
     "tools/VibeManager/test/t_s6_group.js"
   ],
-  "waitNote": "BATCH JOB B20261202_100507 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796177192009,
-  "batchWait": "B20261202_100507"
+  "waitNote": ""
 }

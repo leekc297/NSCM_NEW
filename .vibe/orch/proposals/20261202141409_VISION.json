@@ -1,0 +1,24 @@
+{
+  "id": "20261202141409_VISION",
+  "at": "2026-12-02T14:14:09+09:00",
+  "ms": 1796188449177,
+  "source": "vision",
+  "status": "pending",
+  "sig": "컨설팅 not found 진입 실패 때 메뉴 경로와 화면 폴더 대조 결과를 사유와 open_check.json 에 적음",
+  "title": "컨설팅: Not Found 진입 실패 때 메뉴 경로와 화면 폴더 대조 결과를 사유와 open_check.json 에 적음",
+  "evidence": "run_verify.py:307 사유는 '메뉴 ROUTE_PATH 와 FE 화면 폴더 index.ts, FE 개발 서버 반영 확인' 으로 3가지를 사람에게 넘김. 이번에는 menu.csv:181 ROUTE_PATH demand/shipment-request-ssp0046, index.ts 있음(12-02 09:10)으로 앞 2가지는 맞았고, VMO 사건 처리에 105턴, 368초가 듦(events.jsonl 14735). viewRegistry.tsx:69~73 은 routePath, mnuUrl 끝 세그먼트 순서로 찾음",
+  "targets": [
+    "tools/Harness/verify/run_verify.py"
+  ],
+  "before_after": "전: 'Not Found · 메뉴 ROUTE_PATH 와 FE 화면 폴더 index.ts, FE 개발 서버 반영 확인' → 후: Doc/tobefacts/db/menu.csv 의 ROUTE_PATH, MNU_URL 과 nscm-fe/features/<도메인>/src/pages/<폴더>/index.ts 존재를 읽어 'ROUTE_PATH 없음', '폴더 없음', '등록 일치(계정 메뉴 목록 또는 FE 개발 서버 반영 확인, index.ts 수정 12-02 09:10, menu.csv 스냅샷 12-01 20:10)' 중 하나로 적고 open_check.json 에 route 항목(routePath, pageIndex, indexMtime, menuCsvAt)을 더함. DB 조회는 하지 않음",
+  "verify": "반영 때: python tools/Harness/verify/run_verify.py --selftest(임시 menu.csv, 임시 페이지 폴더로 3갈래 문구 시험 추가), python tools/Harness/verify/engine_selfcheck.py, node tools/VibeManager/test/t_orch_openfail.js. 반영 뒤: SSP0046 open_check.json route 항목과 사유 문구 확인",
+  "rollback": "run_verify.py 를 반영 직전 .bak 판으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261202141408_VISION"
+}

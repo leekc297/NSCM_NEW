@@ -9,7 +9,10 @@
 자동 승인: 사용자 판정 행(tobe_ref '수동 사용자판정' 또는 _user_verdicts_direct.csv) 은 대조 때 기준을 그 값으로 갱신한다(approved_by=사용자) — '사용자 판정 = 승인'
 """
 import csv, datetime, os, sys
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+HERE = os.path.dirname(os.path.abspath(__file__))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 csv.field_size_limit(10 ** 8)
 GOLD = os.path.join(ROOT, 'Doc', 'verify', '_checker_golden')
 BAD = ('FAIL',)

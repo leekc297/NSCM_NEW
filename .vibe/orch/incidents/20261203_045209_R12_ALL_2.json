@@ -1,0 +1,121 @@
+{
+  "id": "20261203_045209_R12_ALL_2",
+  "at": "2026-12-03T04:52:09+09:00",
+  "ms": 1796241129583,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S5 실행 오류: orch-selfcheck.worklistCycle 오류 3회",
+  "screen": "",
+  "sig": "R12|S5|orch-selfcheck.worklistCycle | require(...).harnessFileOf is not a function",
+  "count": 1,
+  "repeat": null,
+  "detail": "require(...).harnessFileOf is not a function · at cfg (c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1\\orch-worklist.js:44:59) < at Object.tick (c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1\\orch-worklist.js:222:13) · 마지막 2026-12-03T04:26:16+09:00",
+  "evidence": {
+    "check": "S5",
+    "key": "S5|orch-selfcheck.worklistCycle | require(...).harnessFileOf is not a function",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-03T04:52:10+09:00",
+      "by": "VMO",
+      "what": "에이전트 담당 아님: 규칙 R12 은 agentRules(R1, R2, R3, R4, R5, R10, R11, R13, R14) 밖. 사건은 열린 채 둠"
+    },
+    {
+      "at": "2026-12-03T06:55:23+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-03T06:55:54+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S5 항목에서 사라짐",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-03T06:57:10+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: 03:00:05 자가 보완 묶음(28개 파일) 적용 때 orch-selfcheck.js hotReload(153-184줄)가 orch-ladder.js, orch-usercheck.js, orch-worklist.js 만 새 코드로 다시 읽고 이 3개가 부르는 vibe-ctx.js 는 158줄에서 창 다시 로드 대상으로 넘겼다(events.jsonl 03:00:05 selfcheck.hotreload reload 목록에 vibe-ctx.js). 실행 중 프로세스(pid 8412)의 vibe-ctx 는 harnessFileOf 가 없 · 허용 범위 밖 파일 변경 2개: tools/VibeManager/orchestra.js, tools/VibeManager/orch-jarvis.js · 개선안 등록 20261203065708_INC(자동 반영 순서 대기) · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203065709_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-03T06-55-28_claude_orch.log",
+      "sec": 95,
+      "turns": 12,
+      "costUsd": 1.0111965,
+      "files": []
+    },
+    {
+      "at": "2026-12-03T08:03:38+09:00",
+      "by": "사용자",
+      "what": "사용자 조치 지시 접수. 에이전트 대기열에서 차례를 기다림"
+    },
+    {
+      "at": "2026-12-03T08:03:39+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-03T08:04:58+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 완료 · 원인 engine: 03:00:05 자가 보완 묶음 적용 때 orch-selfcheck.js 다시 읽기(153-184줄)가 orch-ladder.js, orch-usercheck.js, orch-worklist.js 만 새 코드로 다시 읽고 이 3개가 부르는 vibe-ctx.js 는 창 다시 로드 대상으로 넘겼다. 프로세스 8412 의 vibe-ctx 는 harnessFileOf 가 없는 옛 판이라 orch-worklist.js:44 등에서 오류가 났다(vm_errors.jsonl 03:00:07~07:20:45, 78줄). 07:25:39 프로세스가 · 같은 개선안이 이미 있음 20261203065708_INC(pending, 자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-03T08-03-44_claude_orch.log",
+      "sec": 68,
+      "turns": 19,
+      "costUsd": 0.8186249999999999,
+      "files": []
+    }
+  ],
+  "handler": {
+    "by": "selfdiag",
+    "ref": "",
+    "at": "2026-12-03T04:52:10+09:00"
+  },
+  "progressAt": "2026-12-03T04:52:10+09:00",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "03:00:05 자가 보완 묶음 적용 때 orch-selfcheck.js 다시 읽기(153-184줄)가 orch-ladder.js, orch-usercheck.js, orch-worklist.js 만 새 코드로 다시 읽고 이 3개가 부르는 vibe-ctx.js 는 창 다시 로드 대상으로 넘겼다. 프로세스 8412 의 vibe-ctx 는 harnessFileOf 가 없는 옛 판이라 orch-worklist.js:44 등에서 오류가 났다(vm_errors.jsonl 03:00:07~07:20:45, 78줄). 07:25:39 프로세스가 30912 로 바뀐 뒤 같은 오류 0건.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "vm_errors.jsonl 의 harnessFileOf 오류 줄 시각 확인",
+        "result": "78줄, 마지막 276줄 2026-12-03T07:20:45 orch-ladder.tick. 그 뒤 277~279줄(07:23:48, 07:52:43, 07:57:22)은 orch-improve.restore 기록이고 같은 오류 없음"
+      },
+      {
+        "grade": "A",
+        "what": "events.jsonl 의 VM 프로세스 번호 변경 확인",
+        "result": "07:23:48 까지 pid 8412, 07:25:39 부터 pid 30912, 08:03:44 부터 pid 38156. 옛 모듈을 들고 있던 프로세스가 끝남"
+      },
+      {
+        "grade": "A",
+        "what": "open_proposals.md 에서 같은 원인 안 검색",
+        "result": "337줄 20261203065708_INC(다시 읽기 의존 모듈 미룸, orch-selfcheck.js), 338줄 20261203065709_INC(S5 해결 판정). proposals/20261203065708_INC.json status pending"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-03 08:04 기준 vm_errors.jsonl 에서 harnessFileOf 오류 마지막 줄 = 07:20:45(276줄), 프로세스가 바뀐 07:25:39 뒤 0건. 원인 수정은 20261203065708_INC 반영 뒤 VMO 게이트에서 검증(미실행)",
+    "status": "resolved",
+    "next_for_user": "",
+    "proposal": {
+      "dupOf": "20261203065708_INC",
+      "title": "다시 읽기(hotReload) 때 같은 묶음에서 창 다시 로드로 미룬 모듈을 부르는 모듈은 같이 미룸",
+      "evidence": "events.jsonl 2026-12-03T03:00:05 selfcheck.hotreload, vm_errors.jsonl 같은 오류 78줄(03:00:07~07:20:45), 07:25:39 프로세스 8412 → 30912 뒤 0건",
+      "targets": [
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_orch_hotreload.js"
+      ],
+      "before_after": "20261203065708_INC 와 같음",
+      "verify": "20261203065708_INC 와 같음",
+      "rollback": "20261203065708_INC 와 같음",
+      "level": "L2",
+      "levelWhy": "결함 1건. 같은 오류 사건 2건(04:18, 04:52)은 같은 미해소 원인이 이어진 것이고 고친 뒤 다시 난 건 0건이라 L3 조건 해당 없음"
+    },
+    "followups": []
+  },
+  "proposal": "20261203065708_INC",
+  "shownAt": "2026-12-03T06:57:11+09:00",
+  "shownMs": 1796248631699,
+  "userAsked": "2026-12-03T08:03:38+09:00"
+}

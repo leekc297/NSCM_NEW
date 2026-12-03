@@ -1,0 +1,67 @@
+# P2 게이트 Git 동작 차이 0 (개선안 20261202171759_SELF)
+
+- 측정 시각: 2026-12-02 19:38:53(반영 전), 반영 뒤 시각은 '전후 비교' 표
+- 대조 스크립트: %TEMP%\p2_outside\p2_outside.py(저장소 밖, git 쓰기 명령 없음)
+- git config --get remote.origin.url(NSCM 루트) 실행 결과 = https://github.com/leekc297/NSCM_NEW.git
+- nscm-fe, nscm-be 의 git config --get 은 다른 폴더 저장소 명령이라 권한 승인 대기로 막힘. P1 과 같이 .git/config 파일을 직접 읽음
+- 결과: project.json git 값 19건 P1 과 불일치 0, 원격 url·pushurl 변경 0, 전역 git 설정 변경 0, push 0
+
+## 1. vibe/project.json git 항목
+
+- 파일 수정 시각 2026-12-02 13:42:51 = P1 작성 시각(p1/changed_outside.md). P2 에서 고친 적 없음
+- git 항목 sha256(키 정렬 JSON, 구분자 ',' ':') = d698f1c69556ae7c4f8581809293d2b46db18cbb0e2dcdecc702da1d98613ab9
+- P1 문서에 git 항목 sha256 기록이 없어 P1 git_same.md 1절 표 값 19건과 키별로 대조함. 불일치 0
+
+| 키 | P1 값 | 지금 값 |
+|---|---|---|
+| backup.repo, remote, branch | ., origin, main | 같음 |
+| backup.url | https://github.com/leekc297/NSCM_NEW.git | 같음 |
+| backup.credUser | leekc297 | 같음 |
+| download.repo, remote, branch | nscm-fe, common, main | 같음 |
+| download.url | https://github.com/eunjoo-hwang/nscm-fe.git | 같음 |
+| download.credUser, pushUrl | gyucheollee297, no_push | 같음 |
+| download.areas.fe, be | nscm-fe, nscm-be/src | 같음 |
+| uploadUi.repo, remote, baseBranch | nscm-fe, common, main | 같음 |
+| uploadUi.url | https://github.com/eunjoo-hwang/nscm-fe.git | 같음 |
+| uploadUi.credUser, branchPattern | gyucheollee297, feat/<id>-<yyyymmdd> | 같음 |
+
+## 2. project.json git 값을 읽는 코드
+
+- tools 아래 .js, .py, .ps1, .cjs, .mjs, .ts 검색. 패턴 = project.git, ctx.git, pj.git, ['git'], .get('git'), git.backup|download|uploadUi
+- 걸린 곳 2건: tools/Harness/vibe_ctx.py:445, tools/VibeManager/vibe-ctx.js:192. 둘 다 project 결과에 복사만 함(P1 454, 198줄에서 줄 위치만 바뀜)
+- P2 새 파일(vm-projects.js, vm-state-key.js, vm-project-switch.js)에서 git 값을 읽는 코드 0건. Git 메뉴는 종전대로 quick.json, workbench.js, common_sync.py 값만 씀
+
+## 3. git 설정 값
+
+| 저장소 | 키 | 값 |
+|---|---|---|
+| NSCM(루트) | remote.origin.url | https://github.com/leekc297/NSCM_NEW.git |
+| NSCM(루트) | remote.origin.pushurl | 없음 |
+| nscm-fe | remote.origin.url | http://10.94.57.6:8080/project/nscm-2025/nscm-fe.git |
+| nscm-fe | remote.common.url | https://gyucheollee297@github.com/eunjoo-hwang/nscm-fe.git |
+| nscm-fe | remote.common.pushurl | no_push |
+| nscm-be | remote.origin.url | http://10.94.57.6:8080/project/nscm-2025/nscm-be.git |
+| nscm-be | remote.common | 없음 |
+| 전역 ~/.gitconfig | credential.https://github.com.username | gyucheol_lee@zionex.com |
+
+- 값 8건 P1 git_same.md 3절과 같음
+
+## 4. 설정 파일 SHA-256 앞 16자리
+
+| 파일 | P1 14:39:20 | P2 반영 전 19:38:53 | P2 반영 뒤 19:41:58 |
+|---|---|---|---|
+| NSCM .git/config | a2e991d2dd699f55 | 4934abfb6bb17470 | 4d480c47f862d1bc |
+| nscm-fe .git/config | f2a94c3b28a79dde | 303664ce031ffa65 | 303664ce031ffa65 |
+| nscm-be .git/config | 3892fb9a9a3fba75 | 3892fb9a9a3fba75 | 3892fb9a9a3fba75 |
+| ~/.gitconfig | 062f801b2fba660b | 062f801b2fba660b | 062f801b2fba660b |
+
+- NSCM .git/config 수정 시각 19:32:34. branch "main" 의 gk-last-accessed = 2026-12-02T10:32:34.736Z(한국 시각 19:32:34)와 같음
+- nscm-fe .git/config 수정 시각 19:30:21. 96줄 gk-last-accessed = 2026-12-02T10:30:21.055Z(한국 시각 19:30:21)와 같음
+- NSCM .git/config 는 반영 중 19:41:25 에 다시 바뀜. gk-last-accessed, gk-last-modified = 2026-12-02T10:41:25.460Z(한국 시각 19:41:25)와 같음. 이번 반영은 git 쓰기 명령을 실행하지 않음
+- 해시 차이는 gk- 키 기록 시각. remote 절 url, pushurl 값은 3절과 같음(반영 뒤 재실행에서도 같음). gk- 키를 쓰는 프로그램은 미확인
+
+## 5. push, fetch 기록
+
+- .git/logs/refs/remotes 아래 17:11:36 이후 수정 파일 0건(NSCM, nscm-fe, nscm-be 3개 저장소)
+- 마지막 기록: NSCM origin/main 11:08:44(BACKUP_20261202_110808), nscm-fe common/main 14:00:17, nscm-be origin/dev 2026-07-29 13:08:56
+- P2 기간 push 0건, fetch 0건. 이번 반영에서 실행한 git 쓰기 명령 0건

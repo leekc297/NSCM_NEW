@@ -7,7 +7,7 @@
 ## 1. 파일
 | file | role | lines |
 |---|---|---|
-| features/shipping/src/components/index.ts | other | 3 |
+| features/shipping/src/components/index.ts | other | 4 |
 
 ## 2. 엔드포인트 (URL 단위, 살아있는 코드만)
 (없음)

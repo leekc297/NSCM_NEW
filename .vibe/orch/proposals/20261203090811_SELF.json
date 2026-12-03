@@ -1,0 +1,29 @@
+{
+  "id": "20261203090811_SELF",
+  "at": "2026-12-03T09:08:11+09:00",
+  "ms": 1796256491206,
+  "source": "self",
+  "status": "pending",
+  "sig": "사용 중 excel 안에 런처 문서가 열릴 때 문서만 닫히는지 실행 확인",
+  "title": "사용 중 Excel 안에 런처 문서가 열릴 때 문서만 닫히는지 실행 확인",
+  "evidence": "acts.json Excel 기록 39건 중 그 경우 0건, tools/AsisLive/excel_guard.ps1:5~8",
+  "targets": [
+    "Doc/asislive/SSP0023"
+  ],
+  "before_after": "그 경우 실행 기록 0건 → 1건(런처 문서 closed true, 사용자 문서 left)",
+  "verify": "Excel 문서 1개를 연 상태로 SSP0023 formDown 1회 실행 후 acts.json excel, excel_left 확인. 반영 전 미측정",
+  "rollback": "새 run 폴더 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201183137_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796259339682,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}
