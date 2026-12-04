@@ -3,7 +3,7 @@
   "at": "2026-12-01T16:51:11+09:00",
   "ms": 1796111471362,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "apply_all.psn 사전점검 구역의 행 번호 변수 t 와 글자 변수 t 가 같은 변수라 덮어써지고 n줄 현재 n줄 valuen 대입이 실패함",
   "title": "apply_all.ps1 사전점검 구역의 행 번호 변수 $T 와 글자 변수 $t 가 같은 변수라 덮어써지고, 28줄(현재 44줄) Value2 대입이 실패함",
   "evidence": "PowerShell 변수는 대소문자를 구분하지 않음. $T = 301(현재 33줄)을 for 문의 $t = [string]$row[$c](현재 44줄)가 덮어씀. 반영 전 원본 실행에서 pwsh 7 'Unable to cast object of type System.String to type System.Int32', 5.1 'Specified cast is not valid'. 대입 오류의 원인은 미확인. 5.1 에서는 $xl.CutCopyMode = 0 도 XlCutCopyMode 변환 오류. pwsh 7 에서는 Range PasteSpecial 오류 1회(3회 실행 중 1회, 원인 미확인)",
@@ -18,10 +18,101 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T12:36:23+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T12:37:03+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:33:42), 정의 정합 통과 · 백업 태그 20261203_self1236"
+    },
+    {
+      "at": "2026-12-03T12:37:07+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T12:49:29+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T12:49:29+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 12:40~12:47, powershell 5.1 -File apply_pre.ps1(임시 사본). 반영 전: rc 1 'Specified cast is not valid.' at 43줄 → 1차 수정($txt, CutCopyMode=[bool]$false) 뒤: rc 1 'Cannot convert value \"False\" to type XlCutCopyMode' at 50줄 → 최종(InvokeMember SetProperty): rc 0 '사전점검 : 케이스 41건 · 마지막 행 47' '저장 완료'. 참고 · 변경 18개 파일 · 대상 목록 밖 변경 6개: Doc/PERF_점검/UI/DMF0045/_statements.json, Doc/_doc_style/make_docs.py.style.csv, Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1238.sql, Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1238_일괄.sql, Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1240.sql, Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1240_일괄.sql",
+      "log": ".vibe\\logs\\2026-12-03T12-37-07_20261201165111SELF_claude_orch.log",
+      "sec": 668,
+      "costUsd": 1.4750206000000003,
+      "files": [
+        "Doc/PERF_점검/UI/DMF0045/_statements.json",
+        "Doc/_doc_style/make_docs.py.style.csv",
+        "tools/Analysis/lookup_migrate/lookup_migrate.py",
+        "tools/Analysis/perf_check/perf_check.py",
+        "tools/Analysis/ssp_batch_vt/dedup.py",
+        "tools/Analysis/ssp_it_precheck/apply_all.ps1",
+        "tools/Analysis/ssp_it_precheck/gen_sql_files.py",
+        "tools/DbConn/export_tobe_meta.py",
+        "tools/DbConn/gen_golden_cases.py",
+        "tools/DbConn/meta_apply.py",
+        "tools/DbConn/probe.py",
+        "tools/DbConn/run_sql.py",
+        "tools/Docs/make_docs.py",
+        "tools/Docs/ops_manual.py",
+        "Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1238.sql",
+        "Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1238_일괄.sql",
+        "Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1240.sql",
+        "Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1240_일괄.sql"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261130205952_SELF_2",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796268964738,
+  "autoFp": "f2ac4d0565",
+  "applyStartMs": 1796269027053,
+  "aiEndMs": 1796269696103,
+  "verifyJudge": {
+    "at": "2026-12-03T12:48:19+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261203_self1236",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796269769678,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "V10 사본의 사전점검 시트를 원본 틀(■ 2행·10행, E4 빈칸, 18행)로 되돌리고 apply_all.ps1 1~사전점검 구역 + 저장 부분만 자른 사본을 Windows PowerShell 5.1 로 실행. 반영 전 rc 1 'Specified cast is not valid.'(43줄 Value2 대입) → 반영 뒤 rc 0, '사전점검 : 케이스 41건 · 마지막 행 47', '저장 완료'. 41건 = scn_rows.py 3구역 7+7+27. pwsh 7 실행은 권한 승인 필요로 막혀 5.1 만 확인"
+      }
+    ],
+    "changed_files": [
+      "tools/Analysis/ssp_it_precheck/apply_all.ps1"
+    ],
+    "verify_result": "2026-12-03 12:40~12:47, powershell 5.1 -File apply_pre.ps1(임시 사본). 반영 전: rc 1 'Specified cast is not valid.' at 43줄 → 1차 수정($txt, CutCopyMode=[bool]$false) 뒤: rc 1 'Cannot convert value \"False\" to type XlCutCopyMode' at 50줄 → 최종(InvokeMember SetProperty): rc 0 '사전점검 : 케이스 41건 · 마지막 행 47' '저장 완료'. 참고 실행: 전체 스크립트 새 사본 rc 0 '목록별쿼리(사전점검) : 쿼리 25건(행 2 ~ 26) · 안내 2줄', '검증쿼리(사전점검) : 목록 25행 · 5열'. 임시 폴더 삭제함",
+    "note": "before_after 의 'CutCopyMode 를 [bool] 로 대입'은 5.1 에서 XlCutCopyMode 변환 오류로 실패해 같은 목적(복사 표시 지움)을 Clear-CutCopy 함수(InvokeMember SetProperty, 값 $false)로 바꿈(50·75줄 2곳). $t → $txt 변경은 사전점검 구역 43줄과 안내 줄 74줄 2곳. pwsh 7 PasteSpecial 간헐 오류(3회 중 1회)는 pwsh 7 실행이 권한 승인 필요로 막혀 재현·확인 못 함, 원인 미확인. 반영 전 원본 틀 파일이 없어(V10 은 이미 반영된 판) V10 사본을 원본 틀로 되돌려 시험함."
+  },
+  "snap": "prop_20261201165111_SELF"
 }

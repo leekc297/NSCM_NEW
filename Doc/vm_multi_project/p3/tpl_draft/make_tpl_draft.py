@@ -199,7 +199,11 @@ def verify():
     got = sorted(e['file'] for e in man['files'])
     on_disk = []
     for root, _d, fs in os.walk(HERE):
+        # rows/(HERE 바로 아래 별도 생성기 폴더), __pycache__ 는 기준 파일이 아님
+        _d[:] = [x for x in _d if x != '__pycache__' and not (x == 'rows' and root == HERE)]
         for f in fs:
+            if '.bak_' in f:  # VMO 반영 백업(<파일>.bak_<태그>)은 세지 않음
+                continue
             p = rel(os.path.join(root, f))
             if p.endswith(('make_tpl_draft.py', 'manifest_tpl.json', 'replace_report.csv', 'README.md')) and os.path.dirname(os.path.join(root, f)) == HERE:
                 continue

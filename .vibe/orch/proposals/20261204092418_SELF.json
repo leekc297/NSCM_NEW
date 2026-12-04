@@ -1,0 +1,45 @@
+{
+  "id": "20261204092418_SELF",
+  "at": "2026-12-04T09:24:18+09:00",
+  "ms": 1796343858156,
+  "source": "self",
+  "status": "pending",
+  "sig": "userrule|rn|tools/vibemanager/webview kit.js|vma와vmuconsole만초록을뺌workbenchjsn나머지웹뷰글",
+  "title": "사용자 지시 R405 같은 문제: tools/VibeManager/webview-kit.js:110 VMA 와 VMU Console 만 초록을 뺌(workbench.js:2700). 나머지 웹뷰 글자색은 초록 계열을 그대로 씀: orchestra.js:32, j",
+  "evidence": "규칙 R405 \"VM 웹뷰 글자색은 VS Code 테마 전경색을 쓰고 초록 계열 고정색을 쓰지 않으며 CONSOLE 글자 크기는 Claude Code 와 같게 씀\" (원래 지시 2026-12-03 20:25 \"VMA 의 FONT COLOR 가 맘에 들지 않네요. 초록색 계열은 보기 좋지 않네요. FONT SIZE 도 클로드코드처럼 좀 더 줄이고 FONT COLOR 도 초록색 사용하지 마세요.\") · tools/VibeManager/webview-kit.js:110 function glassCss(reduce) { return reduce === false ? GLASS_VARS : `${GLASS_VARS}\\n${GLASS_REDUCE}`; }",
+  "targets": [
+    "tools/VibeManager/webview-kit.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_webview_kit.js"
+  ],
+  "before_after": "성공 표시 색(--ok)을 GLASS_VARS 한 곳에 두고 값은 workbench.js:2700 body.vma 의 파랑 회색 color-mix 로 맞춤. 각 파일의 --ok 정의와 #3fb950, #56d364 고정값을 지우고 glassCss 의 변수를 씀. 본문 글자는 var(--vscode-foreground) 유지",
+  "verify": "node --check tools/VibeManager/webview-kit.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/webview-kit.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "VM 웹뷰 글자색은 VS Code 테마 전경색을 쓰고 초록 계열 고정색을 쓰지 않으며 CONSOLE 글자 크기는 Claude Code 와 같게 씀 규칙을 tools/VibeManager/webview-kit.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R405|tools/VibeManager/webview-kit.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_webview_kit.js"
+  ],
+  "park": {
+    "group": "보완",
+    "at": "2026-12-04 09:24:22",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801527862866,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

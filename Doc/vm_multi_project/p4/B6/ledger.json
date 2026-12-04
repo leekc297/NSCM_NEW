@@ -1,0 +1,549 @@
+{
+  "bundle": "B6",
+  "made": "2026-12-04 07:21:44",
+  "repo": "C:\\Projects\\NSCM",
+  "source": "changed_files 20261202234729_SELF, 20261202234730_SELF, 20261202234731_SELF, 20261202234731_SELF_2 + B1/ledger.json excluded 19. 반영 전 사본 = git 008e3d077 판(cat-file --filters)",
+  "rule": "sha256 = 파일 바이트 전체. 사본 = backup/<상대 경로>. exists false = 원장 때 없던 파일(되돌리기 때 삭제)",
+  "title": "묶음6 그 밖",
+  "pre_rev": "008e3d077",
+  "count": 77,
+  "exists": 77,
+  "files": [
+    {
+      "file": "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+      "exists": true,
+      "sha256": "e7ed226310f6acdc1ca0eb6a32b8e3433452ef77a0cc3aadeb66a5d5e9e6080c",
+      "size": 47611
+    },
+    {
+      "file": "tools/Analysis/asis_batch_facts.py",
+      "exists": true,
+      "sha256": "5dcffbcbf7350c660e80992b810b6bc38a323c74f8c5377e96b2cdeafe97207c",
+      "size": 3446
+    },
+    {
+      "file": "tools/Analysis/lookup_migrate/lookup_migrate.py",
+      "exists": true,
+      "sha256": "1f610f95e55e406b60830d753d805f3c265b175eac1ed38d46922008c19ef1a0",
+      "size": 61620
+    },
+    {
+      "file": "tools/Analysis/perf_check/perf_check.py",
+      "exists": true,
+      "sha256": "0373a161c2647a1de2e90b49d1cb0291ef42b02b7574786f786a00e4275e2174",
+      "size": 86872
+    },
+    {
+      "file": "tools/Analysis/ssp_batch_vt/fetch_facts.py",
+      "exists": true,
+      "sha256": "f9bd0b8501ddf3b9577304374c67387be7ed4a87387e5cd59cba4eec1d3ac7a6",
+      "size": 5250
+    },
+    {
+      "file": "tools/Analysis/ssp_batch_vt/fix6_gen.py",
+      "exists": true,
+      "sha256": "b3cfef38b374cf0cb0c3f40606ec304d8b28f237bbf40b9bd5300153f232f2e8",
+      "size": 10488
+    },
+    {
+      "file": "tools/Analysis/ssp_batch_vt/vt.py",
+      "exists": true,
+      "sha256": "a6a5ce52ebc7af94009a9932d9591017617a68adb87e403d205ca6b1c8e79cca",
+      "size": 13098
+    },
+    {
+      "file": "tools/Analysis/ssp_flow.py",
+      "exists": true,
+      "sha256": "24b99b14cf032e6f6fb6a533819d613f9113dd30f36a622003c6a4a7fb5291ff",
+      "size": 67600
+    },
+    {
+      "file": "tools/Analysis/ssp_it_precheck/dbeaver_test.py",
+      "exists": true,
+      "sha256": "2a906e09c696debd795089b378cd5701c09f50bd653c4769661e46005716dadf",
+      "size": 4927
+    },
+    {
+      "file": "tools/Analysis/ssp_it_precheck/gen_cutoff_sql.py",
+      "exists": true,
+      "sha256": "adcad7abb9d04ff2ac783477ebfa003b0024a0d8083746920b13e31acd041a17",
+      "size": 12158
+    },
+    {
+      "file": "tools/Analysis/ssp_it_precheck/gen_kpi_br_diag.py",
+      "exists": true,
+      "sha256": "2da2c378f9a135dae1ce01cdc291a61bcf56e29bddb012493aa45b1b7e04e369",
+      "size": 8638
+    },
+    {
+      "file": "tools/Analysis/ssp_it_precheck/gen_kpi_sql.py",
+      "exists": true,
+      "sha256": "7ec5e6521d2c141b5efeff171a85829e5884d907d623f522488cd53e4978cfad",
+      "size": 10120
+    },
+    {
+      "file": "tools/Analysis/ssp_it_precheck/gen_sql_files.py",
+      "exists": true,
+      "sha256": "789b690d040a0a4104428c86c9dcd9b87312c1a12d4458ca02a606b1dfa2f686",
+      "size": 23120
+    },
+    {
+      "file": "tools/Analysis/ssp_it_precheck/invalid_diag.py",
+      "exists": true,
+      "sha256": "b7c42facd02bbcc7e1ba679b12393ab90622e2cf9885a765a487cdbe5bcadf2f",
+      "size": 7569
+    },
+    {
+      "file": "tools/Analysis/ssp_it_precheck/lookup_emptyconv.py",
+      "exists": true,
+      "sha256": "9303f8c520bf206fb5d7f7de812405024f06b5f5469e91607d8364d35fe7f008",
+      "size": 2371
+    },
+    {
+      "file": "tools/Analysis/ssp_it_precheck/lookup_group.py",
+      "exists": true,
+      "sha256": "02432c64c8d091cb5b784b11220d16ff847b2edf930b69fac949cf5c3adf1f62",
+      "size": 3911
+    },
+    {
+      "file": "tools/Analysis/ssp_it_precheck/lookup_merge_verify.py",
+      "exists": true,
+      "sha256": "6362d02f431e2412966579fc3934172ebda0322019262dc26bb69f40fd8929ae",
+      "size": 5531
+    },
+    {
+      "file": "tools/Analysis/ssp_it_precheck/lookup_rowdiff.py",
+      "exists": true,
+      "sha256": "564961dbb025ad93a21581610f9bb01e692611724156245389ff53950e064446",
+      "size": 6489
+    },
+    {
+      "file": "tools/Analysis/ssp_it_precheck/lookup_scan.py",
+      "exists": true,
+      "sha256": "e2466b0c89691011ea6343b72eacf9c1a347f42f64b49794e5f2bc53ce0923a6",
+      "size": 4963
+    },
+    {
+      "file": "tools/Analysis/ssp_it_precheck/lookup_ssp_target.py",
+      "exists": true,
+      "sha256": "1b8a81aa091ecad530c7f0fb749762089d107e5e9a8881d6ed0f13106e598313",
+      "size": 4855
+    },
+    {
+      "file": "tools/Analysis/ssp_it_precheck/lookup_writers.py",
+      "exists": true,
+      "sha256": "81c0b8d146352783c25500e5497e6dafe2d162f6887200cf4e17558b4dffd675",
+      "size": 2798
+    },
+    {
+      "file": "tools/Analysis/ssp_it_precheck/planid_check.py",
+      "exists": true,
+      "sha256": "aa25da5f636934fcc8b47d3857162ab17a5ec467713f74b75f9eac4e6bd1e3d5",
+      "size": 9019
+    },
+    {
+      "file": "tools/Analysis/ssp_it_precheck/sqlplus_dryrun.py",
+      "exists": true,
+      "sha256": "6b017a8021236da9a4f767780cb0a70301b58ee53dc9ffb1226d1e679ef949a0",
+      "size": 2662
+    },
+    {
+      "file": "tools/Analysis/ssp_it_precheck/vq_asis_test.py",
+      "exists": true,
+      "sha256": "1a40703b4b284e46e481e4ba0af44243e1daad7eb626e7c09f50c8e33caeb4e7",
+      "size": 3100
+    },
+    {
+      "file": "tools/Analysis/ssp_it_precheck/vq_test.py",
+      "exists": true,
+      "sha256": "6ed2f3c5f72fbea9bfa03b052307d4db6c599d29f7e195b1eeaeb4b9111a32b1",
+      "size": 1235
+    },
+    {
+      "file": "tools/Analysis/ssp_master.py",
+      "exists": true,
+      "sha256": "a61c0d46b862a4369530d1dd5ef22385c196ef43b6c9de59a508896f851e21dd",
+      "size": 23932
+    },
+    {
+      "file": "tools/Analysis/ssp_ref.py",
+      "exists": true,
+      "sha256": "61ecf2e7cb9b002b796ce1b5cfe270f7b9eb6d2c43b734b4c9a3c9bb61e635aa",
+      "size": 69994
+    },
+    {
+      "file": "tools/Analysis/ssp_ref_extract.py",
+      "exists": true,
+      "sha256": "c8ea430cee56ed51349d883e3fa26ccdeb9148908f7a966694feda65618cb5c6",
+      "size": 20774
+    },
+    {
+      "file": "tools/Analysis/ssp_shipplan.py",
+      "exists": true,
+      "sha256": "032e819e4ef58ebebcd3f0fc2584fdc079acd1669295e1355759252939c0aa04",
+      "size": 22020
+    },
+    {
+      "file": "tools/Analysis/verify_query/verify_query.py",
+      "exists": true,
+      "sha256": "589454d97d7e03c8887d7004198516f66833c96705e8bc2f6289ed53eda3910c",
+      "size": 100767
+    },
+    {
+      "file": "tools/AsisLocal/asis_env_check.py",
+      "exists": true,
+      "sha256": "2999a9725936e8b3a0dfbd81bb13df3d4f3b725fc2e09ef20fad8aaa2c435029",
+      "size": 7735
+    },
+    {
+      "file": "tools/CloudPkg/cloud_pkg.py",
+      "exists": true,
+      "sha256": "56c7efcb98903b14d8e5c6b8e6617c2178d905be449c692e64a74b25e4b72e5f",
+      "size": 107251
+    },
+    {
+      "file": "tools/CommonSync/common_sync.py",
+      "exists": true,
+      "sha256": "7b7d69ac6f0c850baa89c5de4bcdf9c4e8a9ab9483bcdc47c7e07a3c86a767c4",
+      "size": 84812
+    },
+    {
+      "file": "tools/CommonSync/screen_sync.py",
+      "exists": true,
+      "sha256": "98fb58f44ad8a0e1da89a8401537fff47b140f9c42f47d9a4a99c5a658b01414",
+      "size": 10925
+    },
+    {
+      "file": "tools/Env/fe_gen_i18n.py",
+      "exists": true,
+      "sha256": "99d092db9692ef3d646519be55693bb1d8f865af9e35e3b1da4b811ba45b0380",
+      "size": 3432
+    },
+    {
+      "file": "tools/Harness/actions-checklist.js",
+      "exists": true,
+      "sha256": "d5125fe6c890e169136df44783b87770e36ed47504115f6103bfef916f9640fc",
+      "size": 2449
+    },
+    {
+      "file": "tools/Harness/check-pkg.js",
+      "exists": true,
+      "sha256": "c6c4dbb4e2a7a2e423b393521abdb276c9b575e5bf1cf04966b0cfcbf360e1be",
+      "size": 13763
+    },
+    {
+      "file": "tools/Harness/check.js",
+      "exists": true,
+      "sha256": "50828aae870dbcb8bf4603ced228cc24fcb3acf6588de5f4cfc588216a0eb7c6",
+      "size": 86703
+    },
+    {
+      "file": "tools/Harness/gap.js",
+      "exists": true,
+      "sha256": "da2e60abe9c40b1630c60f03d68869f432ae1e927f7839cf655d2ac1fb9f1214",
+      "size": 26314
+    },
+    {
+      "file": "tools/Harness/gen-pkg.js",
+      "exists": true,
+      "sha256": "d9446867a3bd35be6f4c4aa38a974f27cd589a426a62b6b187f35de7dda70bbc",
+      "size": 12646
+    },
+    {
+      "file": "tools/Harness/gen-register-sql.js",
+      "exists": true,
+      "sha256": "278f05fb8ff955338498e4494f5dd06bbbe300242d833d16d48ddd6f368ac669",
+      "size": 23574
+    },
+    {
+      "file": "tools/Harness/gen.js",
+      "exists": true,
+      "sha256": "a6b5a334a3a9742db73d144e3fb4bc94b8dc60d6e4ec88fd5f3576acdb9bf9ab",
+      "size": 31388
+    },
+    {
+      "file": "tools/Harness/mine-examples.js",
+      "exists": true,
+      "sha256": "0a4c63ad0bb06b3d1634e046503123976b03236b6cf89f9b33020926817ab3e5",
+      "size": 4075
+    },
+    {
+      "file": "tools/Harness/new-screen.ps1",
+      "exists": true,
+      "sha256": "23293a01b2452b1479fa2ae42a0a287bbe59a5dd51e7f93bdf01f0a8b6fb35f7",
+      "size": 2832
+    },
+    {
+      "file": "tools/Harness/pipeline.js",
+      "exists": true,
+      "sha256": "f8cd7c384880dc534349118489731fd73d966802ae3a8c494643a7586e82e18b",
+      "size": 12241
+    },
+    {
+      "file": "tools/Harness/plan_release.js",
+      "exists": true,
+      "sha256": "7f5c316c2e32c46ee6c8380c1c6209294702088cd04f3afe6c4d6a8f4b62486d",
+      "size": 4014
+    },
+    {
+      "file": "tools/Harness/plan_state.py",
+      "exists": true,
+      "sha256": "1744ee257e4411695a5535527046b4ca196416550a5eb55e6259e06c27c9c0a6",
+      "size": 6029
+    },
+    {
+      "file": "tools/Harness/refs/build_search_cond.py",
+      "exists": true,
+      "sha256": "cf43ce6444f9802a6c94ca333c1a9c8374b537d39bb5e6e7139b2370338545e8",
+      "size": 26043
+    },
+    {
+      "file": "tools/Harness/repair-loop.js",
+      "exists": true,
+      "sha256": "7aae6ff909ef671471e433de14a4e82eaed9ee0af537f1dc43c0c7dc5eeef09f",
+      "size": 29551
+    },
+    {
+      "file": "tools/Harness/snapshot.js",
+      "exists": true,
+      "sha256": "87b031c2585cba7f7be5ffa1a3e9683a77336941ecaa27cdf8dd691b2add3f8d",
+      "size": 4160
+    },
+    {
+      "file": "tools/Harness/suggest-rules.js",
+      "exists": true,
+      "sha256": "666781160c8526ba5b53aef9b2b519d9d32cf7da0a04a39b47986397f7678bf4",
+      "size": 6995
+    },
+    {
+      "file": "tools/Harness/test/t_gen_check_smoke.js",
+      "exists": true,
+      "sha256": "c325c65555ad58f200d76e2193c6d5549ca2acd60502dc9026c4bbe73fb2aac1",
+      "size": 8892
+    },
+    {
+      "file": "tools/Recon/recon.js",
+      "exists": true,
+      "sha256": "c5ed37a271eebb587daf3f3eaf0a9e20a1baf0c5a3da5b3dcb32f6650bbab7ff",
+      "size": 22899
+    },
+    {
+      "file": "tools/Recon/xlsx_to_csv.py",
+      "exists": true,
+      "sha256": "4b51c93b00898a81cfcbc040361e5d56ea1687b043e1e5d22628e83b1f39357f",
+      "size": 5966
+    },
+    {
+      "file": "tools/VibeManager/chain-runner.js",
+      "exists": true,
+      "sha256": "50fd6f1fa49666b3010aad999ef749ec60e41ae27760c52c42263cadc661a996",
+      "size": 8817
+    },
+    {
+      "file": "tools/VibeManager/flow-panel.js",
+      "exists": true,
+      "sha256": "e7c2173321b90c790e4f56fe57daed27b01410c778dc402eb434af97ca8b387e",
+      "size": 41829
+    },
+    {
+      "file": "tools/VibeManager/job-runner.js",
+      "exists": true,
+      "sha256": "ae412754ab8c9808b615bd4d048522e3dcd28b27cf3cbb1f6a571aa656277681",
+      "size": 66402
+    },
+    {
+      "file": "tools/VibeManager/jobs.js",
+      "exists": true,
+      "sha256": "b76a14e9f23fc7b533c7c13474cbedc5547fb6c630edb8366f3ff138ca2cf38b",
+      "size": 104604
+    },
+    {
+      "file": "tools/VibeManager/orch-afterwork.js",
+      "exists": true,
+      "sha256": "04b1e19e4b624677da5d8551f56b32128c4e0665a03d6ec8d07d39264a563538",
+      "size": 8253
+    },
+    {
+      "file": "tools/VibeManager/orch-batch.js",
+      "exists": true,
+      "sha256": "89b9cf181af20320221ebabd7dda874773c7e9dea90461c2b85e1ecbc113a6f6",
+      "size": 41915
+    },
+    {
+      "file": "tools/VibeManager/orch-busy.js",
+      "exists": true,
+      "sha256": "346533a089abdc2ad780e48ece65ff02f091c81a35c86be241468142349e6599",
+      "size": 12178
+    },
+    {
+      "file": "tools/VibeManager/orch-consult.js",
+      "exists": true,
+      "sha256": "2c36d8da7b91d1de2247866d7005d849be89f592a9de47b33cc1d71c74effe1a",
+      "size": 25667
+    },
+    {
+      "file": "tools/VibeManager/orch-history.js",
+      "exists": true,
+      "sha256": "07fd2d19fe5e6f67854934225cc59cee9122106b7bd2350bd6c5ca9ff84dc02e",
+      "size": 62607
+    },
+    {
+      "file": "tools/VibeManager/orch-ladder.js",
+      "exists": true,
+      "sha256": "4bbeb116042587ca3792c9253a27e3e4fd7668cd201951aec562cb6249b29d8f",
+      "size": 80202
+    },
+    {
+      "file": "tools/VibeManager/orch-ledger.js",
+      "exists": true,
+      "sha256": "1119667ddb52c70f9245d45bb48a86e4986330c57b1b4ae23dd10e59f155d5ab",
+      "size": 24948
+    },
+    {
+      "file": "tools/VibeManager/orch-longrun.js",
+      "exists": true,
+      "sha256": "0eda2e51bb82621449667acde52f211ec1e6c78e34b096c0b2c86d1f1192350a",
+      "size": 27068
+    },
+    {
+      "file": "tools/VibeManager/orch-selfcheck.js",
+      "exists": true,
+      "sha256": "ccf8c5d87bd35b2f965f9090b4fa9f41f52ef4e2833abc6934fdfc191050549b",
+      "size": 174471
+    },
+    {
+      "file": "tools/VibeManager/orch-sessionwork.js",
+      "exists": true,
+      "sha256": "e708a7376ffe8c91aaeda9f5e8c1f8fe7a428ad894b0cf89293c31c9660cb456",
+      "size": 19103
+    },
+    {
+      "file": "tools/VibeManager/orch-usercheck.js",
+      "exists": true,
+      "sha256": "d025e5500acc2a210ac61f353375c2da0f251a0b11e9cf93f29a50305cd0c3e1",
+      "size": 185117
+    },
+    {
+      "file": "tools/VibeManager/orch-userrule.js",
+      "exists": true,
+      "sha256": "355320a4082aeb9a615dd9ce0bd70c73d86463fafc93422574e0eda65c333d20",
+      "size": 13863
+    },
+    {
+      "file": "tools/VibeManager/orch-vision.js",
+      "exists": true,
+      "sha256": "a7f85119d6073dca8556143135b17cacb4058581fbe3537118cd2b51d483e945",
+      "size": 38792
+    },
+    {
+      "file": "tools/VibeManager/orch-watch.js",
+      "exists": true,
+      "sha256": "373d61dadd72040162b87cfbf2903bb0186c05c96bf81513c73e2f3fdf21aecb",
+      "size": 74704
+    },
+    {
+      "file": "tools/VibeManager/orch-worklist.js",
+      "exists": true,
+      "sha256": "6b901bbdd571621c8c550aca2df9d8111fbd77764bc641a94caf331685974e11",
+      "size": 33387
+    },
+    {
+      "file": "tools/VibeManager/package.json",
+      "exists": true,
+      "sha256": "9a3b3a6f4d62354ac84f3be8d1faabdf34c1eb33a53a7fe234f62c439ff25616",
+      "size": 21310
+    },
+    {
+      "file": "tools/VibeManager/server-service.js",
+      "exists": true,
+      "sha256": "cf3cc96547aa0d6626889a235c298b10a7acc52efd07a1278609930fba2f56de",
+      "size": 32950
+    },
+    {
+      "file": "tools/VibeManager/test/t_wb_load.js",
+      "exists": true,
+      "sha256": "ad825de3cd7af2c9c6856cdd1fa5511e5c1e9083afc5ffab6f49acc671c0e428",
+      "size": 798
+    },
+    {
+      "file": "tools/VibeManager/vq-route.js",
+      "exists": true,
+      "sha256": "fcc4d482b61dbb45ef9de32b09ae62100e89d401405b9b74b39c260c4b543a3f",
+      "size": 5658
+    }
+  ],
+  "excluded": [
+    {
+      "file": "tools/Harness/vibe_ctx.py",
+      "exists": false,
+      "sha256": null,
+      "size": null,
+      "excluded_at": "2026-12-04 07:21:41",
+      "reason": "008e3d077 판에 없는 파일. 게이트 5 바꿔 끼우기 때 지우면 해석기 import 가 끊겨 묶음과 무관한 실패가 남. 바꿔 끼우기에서 뺌"
+    },
+    {
+      "file": "tools/Harness/vibe_merge.py",
+      "exists": false,
+      "sha256": null,
+      "size": null,
+      "excluded_at": "2026-12-04 07:21:41",
+      "reason": "008e3d077 판에 없는 파일. 게이트 5 바꿔 끼우기 때 지우면 해석기 import 가 끊겨 묶음과 무관한 실패가 남. 바꿔 끼우기에서 뺌"
+    },
+    {
+      "file": "tools/VibeManager/extension.js",
+      "exists": true,
+      "sha256": "67487279dcb01f0df580ba31c9bc96de071747df27c298d7679f521b1b871d22",
+      "size": 110281,
+      "excluded_at": "2026-12-04 07:21:42",
+      "reason": "다른 작업 d352ef74 가 지금 고치는 파일. 게이트 5 바꿔 끼우기에서 뺌"
+    },
+    {
+      "file": "tools/VibeManager/log-retention.js",
+      "exists": false,
+      "sha256": null,
+      "size": null,
+      "excluded_at": "2026-12-04 07:21:42",
+      "reason": "008e3d077 판에 없는 파일. 게이트 5 바꿔 끼우기 때 지우면 해석기 import 가 끊겨 묶음과 무관한 실패가 남. 바꿔 끼우기에서 뺌"
+    },
+    {
+      "file": "tools/VibeManager/orch-agent.js",
+      "exists": true,
+      "sha256": "d114ec3cab50d55fe435e2e9d1b63ee5e6dfbef67e949c2ae0968515df4407f8",
+      "size": 63089,
+      "excluded_at": "2026-12-04 07:21:42",
+      "reason": "다른 작업 d352ef74 가 지금 고치는 파일. 게이트 5 바꿔 끼우기에서 뺌"
+    },
+    {
+      "file": "tools/VibeManager/orch-improve.js",
+      "exists": true,
+      "sha256": "dbbcc27c3387740bafbad5759b852b466f781594315b6674280e4cbb9ecd85dd",
+      "size": 124333,
+      "excluded_at": "2026-12-04 07:21:43",
+      "reason": "다른 작업 d352ef74 가 지금 고치는 파일. 게이트 5 바꿔 끼우기에서 뺌"
+    },
+    {
+      "file": "tools/VibeManager/orch-mem.js",
+      "exists": false,
+      "sha256": null,
+      "size": null,
+      "excluded_at": "2026-12-04 07:21:43",
+      "reason": "008e3d077 판에 없는 파일. 게이트 5 바꿔 끼우기 때 지우면 해석기 import 가 끊겨 묶음과 무관한 실패가 남. 바꿔 끼우기에서 뺌"
+    },
+    {
+      "file": "tools/VibeManager/vibe-ctx.js",
+      "exists": false,
+      "sha256": null,
+      "size": null,
+      "excluded_at": "2026-12-04 07:21:44",
+      "reason": "008e3d077 판에 없는 파일. 게이트 5 바꿔 끼우기 때 지우면 해석기 import 가 끊겨 묶음과 무관한 실패가 남. 바꿔 끼우기에서 뺌"
+    },
+    {
+      "file": "tools/VibeManager/workbench.js",
+      "exists": true,
+      "sha256": "53cde6d3ac73da60dcc3ac68f8c7d9354838cbeb75988185bb62c9559a07e88c",
+      "size": 513213,
+      "excluded_at": "2026-12-04 07:21:44",
+      "reason": "다른 작업 d352ef74 가 지금 고치는 파일. 게이트 5 바꿔 끼우기에서 뺌"
+    }
+  ]
+}

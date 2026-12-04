@@ -1,0 +1,32 @@
+{
+  "id": "20261204075515_INC",
+  "at": "2026-12-04T07:55:15+09:00",
+  "ms": 1796338515500,
+  "source": "incident",
+  "status": "pending",
+  "sig": "창 다시 로드 때 이미 컨설팅 주기를 넘었으면 n분 대신 n초 뒤 첫 실행",
+  "title": "창 다시 로드 때 이미 컨설팅 주기를 넘었으면 25분 대신 60초 뒤 첫 실행",
+  "evidence": "tools/VibeManager/orch-consult.js:204 firstDelayMs = lastMs 있으면 25*60000 · orch-consult.js:201 주석(R254 는 기록 없을 때만 60초) · activations.jsonl 2026-12-04 07:11:13 창 로드 · consult/meta.json lastAt 2026-12-02 14:14:08 · events.jsonl 07:36:17 consult.hold(창 로드 25분 4초 뒤) · 사건 20261204_072240_R12_ALL(U32, 미기동 11분) · user_checks.json U32 원문 '리로드 했습니다. VMO 의 컨설팅 기능 기동되도록 해주세요.'",
+  "targets": [
+    "tools/VibeManager/orch-consult.js",
+    "tools/VibeManager/test/t_orch_consult.js"
+  ],
+  "before_after": "firstDelayMs: 기록 있음 = 25분 고정 → 기록 없음 또는 due() 참(주기 넘음) = 60초, 주기 전 = 25분(그대로). 시험 t_orch_consult.js 에 'lastMs 가 2일 전이면 60000' 사례 1건 추가, 기존 ⑤(방금 실행 = 25분) 유지. BATCH JOB 진행 중 미룸(orch-consult.js:147)은 바꾸지 않음",
+  "verify": "node tools/VibeManager/test/t_orch_consult.js tools/VibeManager : 반영 전 미측정(권한 대기), 반영 뒤 기대 FAIL 0, 추가 사례 PASS · 실데이터(읽기만): meta.json lastMs 1796188448413, 창 로드 1796335873373 기준 firstDelayMs 반영 전 1500000 → 반영 뒤 60000 · 다음 창 로드 뒤 events.jsonl 에 consult.request 또는 consult.hold 가 창 로드 2분 안에 남음",
+  "rollback": "두 파일을 반영 전 사본(.bak_)으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "같은 서명 과거 사건 0건, 원인 1곳(firstDelayMs). U32 재발 기록 2건 이상 미확인이라 L3 아님. 20261204044617_SELF 는 대상(orch-usercheck.js)과 원인(미룸 기록 미반영)이 달라 dupOf 안 씀",
+  "incident": "20261204_072240_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-04 08:00:55",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801522855072,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

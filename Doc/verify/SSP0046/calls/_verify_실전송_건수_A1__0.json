@@ -7,9 +7,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 190,
-  "at": "2026-12-02T05:44:43.160Z",
-  "user": "brightboy",
+  "dur": 162,
+  "at": "2026-12-03T13:18:29.487Z",
+  "user": "bindy122678",
   "test": "실전송 건수(A1)"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 206,
-  "at": "2026-12-02T05:44:43.177Z",
-  "user": "brightboy",
+  "dur": 175,
+  "at": "2026-12-03T13:18:29.489Z",
+  "user": "bindy122678",
   "test": "실전송 건수(A1)"
  },
  {
@@ -33,9 +33,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"81\"}",
   "status": 200,
   "rows": 16,
-  "dur": 140,
-  "at": "2026-12-02T05:44:46.300Z",
-  "user": "brightboy",
+  "dur": 121,
+  "at": "2026-12-03T13:18:32.663Z",
+  "user": "bindy122678",
   "test": "실전송 건수(A1)"
  },
  {
@@ -43,12 +43,12 @@
   "sheet": "spreadTitle",
   "btn": "SEARCH",
   "url": "http://127.0.0.1:5173/api/SSP0046/spreadTitle/SEARCH/call-proc",
-  "postData": "{\"startYyyymmdd\":\"20261202\",\"endYyyymmdd\":\"20270126\",\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\"}",
+  "postData": "{\"startYyyymmdd\":\"20261203\",\"endYyyymmdd\":\"20270127\",\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\"}",
   "status": 200,
   "rows": 84,
-  "dur": 913,
-  "at": "2026-12-02T05:44:46.303Z",
-  "user": "brightboy",
+  "dur": 120,
+  "at": "2026-12-03T13:18:32.671Z",
+  "user": "bindy122678",
   "test": "실전송 건수(A1)"
  },
  {
@@ -56,12 +56,12 @@
   "sheet": "Pack Biz",
   "btn": "SEARCH",
   "url": "http://127.0.0.1:5173/api/SSP0046/Pack%20Biz/SEARCH/call-proc",
-  "postData": "{\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\",\"teamId\":\"ALL\",\"customer\":\"ALL\",\"scmSiteId\":\"ALL\",\"plantSiteId\":\"ALL\",\"projectCode\":\"\",\"itemId\":\"\",\"fromYyyymmdd\":\"20261202\",\"toYyyymmdd\":\"20270126\"}",
+  "postData": "{\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\",\"teamId\":\"ALL\",\"customer\":\"ALL\",\"scmSiteId\":\"ALL\",\"plantSiteId\":\"ALL\",\"projectCode\":\"\",\"itemId\":\"\",\"fromYyyymmdd\":\"20261203\",\"toYyyymmdd\":\"20270127\"}",
   "status": 200,
   "rows": 464,
-  "dur": 4346,
-  "at": "2026-12-02T05:44:50.507Z",
-  "user": "brightboy",
+  "dur": 2715,
+  "at": "2026-12-03T13:18:35.281Z",
+  "user": "bindy122678",
   "test": "실전송 건수(A1)"
  }
 ]

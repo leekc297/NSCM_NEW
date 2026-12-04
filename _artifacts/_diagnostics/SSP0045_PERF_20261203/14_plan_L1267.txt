@@ -1,0 +1,428 @@
+EXPLAINED SQL STATEMENT:
+------------------------
+INSERT INTO GT_SSP0045_SHIP_ROW ( DIVISION_ID, ITEM_ID, NICK_NAME, 
+FROM_SITE, TO_SITE, TR_MODE, INCOTERMS, BOD_ID , LT_DAY, MEASURE, 
+YYYYMMDD, QTY, PROJECT_CODE, FCST_TYPE, SEQ ) SELECT TOT.DIVISION_ID , 
+TOT.ITEM_ID , MAX(NVL(I.NICK_NAME, ' ')) AS NICK_NAME , TOT.FROM_SITE , 
+TOT.TO_SITE , TOT.TR_MODE , TOT.INCOTERMS , TOT.BOD_ID AS BOD_ID , 
+TO_CHAR(MAX(NVL(BOD.LT_TOTAL, 0))) AS LT_DAY , TOT.MEASURE , 
+TOT.YYYYMMDD , SUM(ROUND(TOT.QTY, 0)) AS QTY , TOT.PROJECT_CODE , 
+TOT.FCST_TYPE , TOT.SEQ FROM ( SELECT FP.DIVISION_ID , FP.ITEM_ID , 
+FP.SCM_SITE_ID AS FROM_SITE , '-' AS TO_SITE , '-' AS TR_MODE , '-' AS 
+INCOTERMS , '-' AS BOD_ID , 'INSP_PLAN' AS MEASURE , 
+TO_CHAR(FP.PLAN_DATE, 'YYYYMMDD') AS YYYYMMDD , FP.PLAN_QTY AS QTY , 
+'-' AS PROJECT_CODE , '-' AS FCST_TYPE , 7 AS SEQ FROM 
+SCM_DNM_PLAN_FROZEN_V FP , SCM_MST_SITE FS , GT_SSP0045_FILTER F WHERE 
+FP.DIVISION_ID = FS.DIVISION_ID AND FP.SCM_SITE_ID = FS.SCM_SITE_ID AND 
+FP.DIVISION_ID = F.DIVISION_ID AND FP.ITEM_ID = F.ITEM_ID AND FP.SCM_SI
+ 
+Plan hash value: 3206114868
+ 
+----------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                                                   | Name                                   | Rows  |
+----------------------------------------------------------------------------------------------------------------------
+|   0 | INSERT STATEMENT                                            |                                        |       |
+|   1 |  LOAD TABLE CONVENTIONAL                                    | GT_SSP0045_SHIP_ROW                    |       |
+|   2 |   COUNT STOPKEY                                             |                                        |       |
+|   3 |    TABLE ACCESS BY INDEX ROWID BATCHED                      | SCM_ITEM_M                             |     1 |
+|   4 |     INDEX RANGE SCAN                                        | IX_SCM_ITEM_M_FBI01                    |     1 |
+|   5 |   HASH GROUP BY                                             |                                        |    28 |
+|   6 |    NESTED LOOPS OUTER                                       |                                        |    28 |
+|   7 |     HASH JOIN OUTER                                         |                                        |     1 |
+|   8 |      VIEW                                                   |                                        |     1 |
+|   9 |       FILTER                                                |                                        |       |
+|  10 |        NESTED LOOPS                                         |                                        |     1 |
+|  11 |         NESTED LOOPS                                        |                                        |     1 |
+|  12 |          HASH JOIN                                          |                                        |     1 |
+|  13 |           VIEW                                              | SCM_DNM_PLAN_FROZEN_V                  |     6 |
+|  14 |            FILTER                                           |                                        |       |
+|  15 |             NESTED LOOPS OUTER                              |                                        |     6 |
+|  16 |              VIEW                                           | IF_FP_RELEASE_PLAN_V                   |     6 |
+|  17 |               TEMP TABLE TRANSFORMATION                     |                                        |       |
+|  18 |                LOAD AS SELECT (CURSOR DURATION MEMORY)      | SYS_TEMP_0FD9E03F0_49C63B              |       |
+|  19 |                 COLLECTION ITERATOR PICKLER FETCH           | SY_FN_GET_JV_REAL_ESS_VIRTUAL_LINE_MAP |  8168 |
+|  20 |                UNION-ALL                                    |                                        |   111 |
+|  21 |                 FILTER                                      |                                        |       |
+|  22 |                  FILTER                                     |                                        |       |
+|  23 |                   MERGE JOIN OUTER                          |                                        |     3 |
+|  24 |                    NESTED LOOPS                             |                                        |     1 |
+|  25 |                     HASH JOIN                               |                                        |     1 |
+|  26 |                      HASH JOIN                              |                                        |     6 |
+|  27 |                       TABLE ACCESS BY INDEX ROWID BATCHED   | SCM_SYS_LOOKUP_VALUE                   |     7 |
+|  28 |                        INDEX RANGE SCAN                     | PK_SCM_SYS_LOOKUP_VALUE                |    10 |
+|  29 |                       INDEX FULL SCAN                       | PK_SCM_PLANT_M                         |    46 |
+|  30 |                      TABLE ACCESS BY INDEX ROWID BATCHED    | SCM_SYS_LOOKUP_VALUE                   |    19 |
+|  31 |                       INDEX RANGE SCAN                      | PK_SCM_SYS_LOOKUP_VALUE                |    26 |
+|  32 |                     TABLE ACCESS BY INDEX ROWID BATCHED     | FP_DAILY_PRODUCTIOIN_PLAN_H            |     1 |
+|  33 |                      INDEX SKIP SCAN                        | IX05_FP_DAILY_PRODUCTIOIN_PLAN_H       |  1448 |
+|  34 |                    BUFFER SORT                              |                                        |   408 |
+|  35 |                     VIEW                                    | VW_LAT_F8A4F835                        |   408 |
+|  36 |                      FILTER                                 |                                        |       |
+|  37 |                       VIEW                                  |                                        |  8168 |
+|  38 |                        TABLE ACCESS FULL                    | SYS_TEMP_0FD9E03F0_49C63B              |  8168 |
+|  39 |                       COUNT STOPKEY                         |                                        |       |
+|  40 |                        INDEX RANGE SCAN                     | PK_SCM_ITEM_M                          |     1 |
+|  41 |                 FILTER                                      |                                        |       |
+|  42 |                  FILTER                                     |                                        |       |
+|  43 |                   MERGE JOIN OUTER                          |                                        |     1 |
+|  44 |                    NESTED LOOPS                             |                                        |     1 |
+|  45 |                     NESTED LOOPS                            |                                        |     1 |
+|  46 |                      HASH JOIN                              |                                        |     1 |
+|  47 |                       TABLE ACCESS BY INDEX ROWID BATCHED   | SCM_DAILY_PRODUCT_RESULT_H             |     3 |
+|  48 |                        INDEX SKIP SCAN                      | IX01_SCM_DAILY_PRODUCT_RESULT_H        |  1316 |
+|  49 |                       TABLE ACCESS BY INDEX ROWID BATCHED   | SCM_SYS_LOOKUP_VALUE                   |    19 |
+|  50 |                        INDEX RANGE SCAN                     | PK_SCM_SYS_LOOKUP_VALUE                |    26 |
+|  51 |                      TABLE ACCESS BY INDEX ROWID BATCHED    | SCM_SYS_LOOKUP_VALUE                   |     1 |
+|  52 |                       INDEX RANGE SCAN                      | PK_SCM_SYS_LOOKUP_VALUE                |     1 |
+|  53 |                     INDEX FULL SCAN                         | PK_SCM_PLANT_M                         |     1 |
+|  54 |                    BUFFER SORT                              |                                        |   408 |
+|  55 |                     VIEW                                    | VW_LAT_99F39FA5                        |   408 |
+|  56 |                      FILTER                                 |                                        |       |
+|  57 |                       VIEW                                  |                                        |  8168 |
+|  58 |                        TABLE ACCESS FULL                    | SYS_TEMP_0FD9E03F0_49C63B              |  8168 |
+|  59 |                       COUNT STOPKEY                         |                                        |       |
+|  60 |                        INDEX RANGE SCAN                     | PK_SCM_ITEM_M                          |     1 |
+|  61 |                 VIEW                                        |                                        |     1 |
+|  62 |                  WINDOW SORT PUSHED RANK                    |                                        |     1 |
+|  63 |                   TABLE ACCESS BY INDEX ROWID BATCHED       | SCM_AGING_ITEM_FLOW_M                  |     1 |
+|  64 |                    INDEX RANGE SCAN                         | PK_SCM_AGING_ITEM_FLOW_M               |     1 |
+|  65 |                     COUNT STOPKEY                           |                                        |       |
+|  66 |                      TABLE ACCESS BY INDEX ROWID BATCHED    | SCM_SYS_LOOKUP_VALUE                   |     1 |
+|  67 |                       INDEX RANGE SCAN                      | PK_SCM_SYS_LOOKUP_VALUE                |     1 |
+|  68 |                 TABLE ACCESS BY INDEX ROWID                 | SCM_FORMATION_YIELD_M                  |     1 |
+|  69 |                  INDEX UNIQUE SCAN                          | PK_SCM_FORMATION_YIELD_M               |     1 |
+|  70 |                 FILTER                                      |                                        |       |
+|  71 |                  MERGE JOIN OUTER                           |                                        |     1 |
+|  72 |                   NESTED LOOPS                              |                                        |     1 |
+|  73 |                    NESTED LOOPS                             |                                        |     1 |
+|  74 |                     MERGE JOIN CARTESIAN                    |                                        |     1 |
+|  75 |                      TABLE ACCESS BY INDEX ROWID BATCHED    | SCM_SYS_LOOKUP_VALUE                   |     1 |
+|  76 |                       INDEX RANGE SCAN                      | PK_SCM_SYS_LOOKUP_VALUE                |    18 |
+|  77 |                      BUFFER SORT                            |                                        |     1 |
+|  78 |                       VIEW                                  |                                        |     1 |
+|  79 |                        HASH JOIN                            |                                        |     1 |
+|  80 |                         HASH JOIN                           |                                        |     6 |
+|  81 |                          TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE                   |     7 |
+|  82 |                           INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE                |    10 |
+|  83 |                          INDEX FULL SCAN                    | PK_SCM_PLANT_M                         |    46 |
+|  84 |                         TABLE ACCESS BY INDEX ROWID BATCHED | SCM_SYS_LOOKUP_VALUE                   |    19 |
+|  85 |                          INDEX RANGE SCAN                   | PK_SCM_SYS_LOOKUP_VALUE                |    26 |
+|  86 |                     TABLE ACCESS BY INDEX ROWID BATCHED     | FP_DAILY_PRODUCTIOIN_PLAN_H            |     1 |
+|  87 |                      INDEX RANGE SCAN                       | IX01_FP_DAILY_PRODUCTIOIN_PLAN_H       |   735 |
+|  88 |                    TABLE ACCESS BY INDEX ROWID              | SCM_ITEM_M                             |     1 |
+|  89 |                     INDEX UNIQUE SCAN                       | PK_SCM_ITEM_M                          |     1 |
+|  90 |                   BUFFER SORT                               |                                        |   408 |
+|  91 |                    VIEW                                     | VW_LAT_DA90B28F                        |   408 |
+|  92 |                     FILTER                                  |                                        |       |
+|  93 |                      VIEW                                   |                                        |  8168 |
+|  94 |                       TABLE ACCESS FULL                     | SYS_TEMP_0FD9E03F0_49C63B              |  8168 |
+|  95 |                      COUNT STOPKEY                          |                                        |       |
+|  96 |                       INDEX RANGE SCAN                      | PK_SCM_ITEM_M                          |     1 |
+|  97 |                 VIEW                                        |                                        |     1 |
+|  98 |                  WINDOW SORT PUSHED RANK                    |                                        |     1 |
+|  99 |                   TABLE ACCESS BY INDEX ROWID BATCHED       | SCM_AGING_ITEM_FLOW_M                  |     1 |
+| 100 |                    INDEX RANGE SCAN                         | PK_SCM_AGING_ITEM_FLOW_M               |     1 |
+| 101 |                     COUNT STOPKEY                           |                                        |       |
+| 102 |                      TABLE ACCESS BY INDEX ROWID BATCHED    | SCM_SYS_LOOKUP_VALUE                   |     1 |
+| 103 |                       INDEX RANGE SCAN                      | PK_SCM_SYS_LOOKUP_VALUE                |     1 |
+| 104 |                 TABLE ACCESS BY INDEX ROWID                 | SCM_FORMATION_YIELD_M                  |     1 |
+| 105 |                  INDEX UNIQUE SCAN                          | PK_SCM_FORMATION_YIELD_M               |     1 |
+| 106 |                 FILTER                                      |                                        |       |
+| 107 |                  FILTER                                     |                                        |       |
+| 108 |                   MERGE JOIN OUTER                          |                                        |     1 |
+| 109 |                    NESTED LOOPS                             |                                        |     1 |
+| 110 |                     NESTED LOOPS                            |                                        |     1 |
+| 111 |                      NESTED LOOPS                           |                                        |     1 |
+| 112 |                       HASH JOIN                             |                                        |     1 |
+| 113 |                        NESTED LOOPS                         |                                        |    12 |
+| 114 |                         TABLE ACCESS BY INDEX ROWID BATCHED | SCM_SYS_LOOKUP_VALUE                   |     1 |
+| 115 |                          INDEX RANGE SCAN                   | PK_SCM_SYS_LOOKUP_VALUE                |    18 |
+| 116 |                         TABLE ACCESS BY INDEX ROWID BATCHED | SCM_DAILY_PRODUCT_RESULT_H             |    30 |
+| 117 |                          INDEX RANGE SCAN                   | IX01_SCM_DAILY_PRODUCT_RESULT_H        | 16873 |
+| 118 |                        TABLE ACCESS BY INDEX ROWID BATCHED  | SCM_SYS_LOOKUP_VALUE                   |    19 |
+| 119 |                         INDEX RANGE SCAN                    | PK_SCM_SYS_LOOKUP_VALUE                |    26 |
+| 120 |                       TABLE ACCESS BY INDEX ROWID BATCHED   | SCM_SYS_LOOKUP_VALUE                   |     1 |
+| 121 |                        INDEX RANGE SCAN                     | PK_SCM_SYS_LOOKUP_VALUE                |     1 |
+| 122 |                      INDEX FULL SCAN                        | PK_SCM_PLANT_M                         |     1 |
+| 123 |                     TABLE ACCESS BY INDEX ROWID             | SCM_ITEM_M                             |     1 |
+| 124 |                      INDEX UNIQUE SCAN                      | PK_SCM_ITEM_M                          |     1 |
+| 125 |                    BUFFER SORT                              |                                        |   408 |
+| 126 |                     VIEW                                    | VW_LAT_96C71FFC                        |   408 |
+| 127 |                      FILTER                                 |                                        |       |
+| 128 |                       VIEW                                  |                                        |  8168 |
+| 129 |                        TABLE ACCESS FULL                    | SYS_TEMP_0FD9E03F0_49C63B              |  8168 |
+| 130 |                       COUNT STOPKEY                         |                                        |       |
+| 131 |                        INDEX RANGE SCAN                     | PK_SCM_ITEM_M                          |     1 |
+| 132 |                  VIEW                                       |                                        |     1 |
+| 133 |                   WINDOW SORT PUSHED RANK                   |                                        |     1 |
+| 134 |                    TABLE ACCESS BY INDEX ROWID BATCHED      | SCM_AGING_ITEM_FLOW_M                  |     1 |
+| 135 |                     INDEX RANGE SCAN                        | PK_SCM_AGING_ITEM_FLOW_M               |     1 |
+| 136 |                      COUNT STOPKEY                          |                                        |       |
+| 137 |                       TABLE ACCESS BY INDEX ROWID BATCHED   | SCM_SYS_LOOKUP_VALUE                   |     1 |
+| 138 |                        INDEX RANGE SCAN                     | PK_SCM_SYS_LOOKUP_VALUE                |     1 |
+| 139 |              TABLE ACCESS BY INDEX ROWID                    | SCP_MST_FINAL_ITEM                     |     1 |
+| 140 |               INDEX UNIQUE SCAN                             | PK_SCP_MST_FINAL_ITEM                  |     1 |
+| 141 |           TABLE ACCESS FULL                                 | GT_SSP0045_FILTER                      |    13 |
+| 142 |          INDEX UNIQUE SCAN                                  | PK_SCM_MST_SITE                        |     1 |
+| 143 |         TABLE ACCESS BY INDEX ROWID                         | SCM_MST_SITE                           |     1 |
+| 144 |        COLLECTION ITERATOR PICKLER FETCH                    | STRING_SPLIT                           |     1 |
+| 145 |        COLLECTION ITERATOR PICKLER FETCH                    |                                        |     1 |
+| 146 |      VIEW                                                   |                                        |    16 |
+| 147 |       SORT GROUP BY                                         |                                        |    16 |
+| 148 |        NESTED LOOPS                                         |                                        |    16 |
+| 149 |         NESTED LOOPS                                        |                                        |    52 |
+| 150 |          TABLE ACCESS FULL                                  | GT_SSP0045_FILTER                      |    13 |
+| 151 |          INDEX RANGE SCAN                                   | PK_SCM_ITEM_M                          |     4 |
+| 152 |         TABLE ACCESS BY INDEX ROWID                         | SCM_ITEM_M                             |     1 |
+| 153 |     VIEW                                                    | SCP_MST_BOD_N_V                        |    28 |
+| 154 |      SORT UNIQUE                                            |                                        |       |
+| 155 |       UNION-ALL PARTITION                                   |                                        |       |
+| 156 |        NESTED LOOPS OUTER                                   |                                        |     1 |
+| 157 |         NESTED LOOPS OUTER                                  |                                        |     1 |
+| 158 |          NESTED LOOPS                                       |                                        |     1 |
+| 159 |           NESTED LOOPS                                      |                                        |     1 |
+| 160 |            NESTED LOOPS                                     |                                        |     1 |
+| 161 |             TABLE ACCESS BY INDEX ROWID                     | SCP_MST_BOD                            |     1 |
+| 162 |              INDEX UNIQUE SCAN                              | PK_SCP_MST_BOD                         |     1 |
+| 163 |             TABLE ACCESS BY INDEX ROWID                     | SCM_MST_SITE                           |     1 |
+| 164 |              INDEX UNIQUE SCAN                              | PK_SCM_MST_SITE                        |     1 |
+| 165 |            INDEX UNIQUE SCAN                                | PK_SCM_MST_SITE                        |     1 |
+| 166 |           TABLE ACCESS BY INDEX ROWID                       | SCP_MST_DISTRIBUTION_ROUTE             |     1 |
+| 167 |            INDEX UNIQUE SCAN                                | PK_SCP_MST_DISTRIBUTION_ROUTE          |     1 |
+| 168 |          TABLE ACCESS BY INDEX ROWID BATCHED                | SCM_ADM_LOOKUP_MASTER_DETAIL           |     1 |
+| 169 |           INDEX RANGE SCAN                                  | IDX01_SCM_ADM_LOOKUP_MASTER_DETAIL     |     1 |
+| 170 |         TABLE ACCESS BY INDEX ROWID BATCHED                 | SCM_ADM_LOOKUP_MASTER_DETAIL           |     1 |
+| 171 |          INDEX RANGE SCAN                                   | IDX01_SCM_ADM_LOOKUP_MASTER_DETAIL     |     1 |
+| 172 |        NESTED LOOPS                                         |                                        |     1 |
+| 173 |         NESTED LOOPS                                        |                                        |   112 |
+| 174 |          NESTED LOOPS OUTER                                 |                                        |     1 |
+| 175 |           NESTED LOOPS OUTER                                |                                        |     1 |
+| 176 |            NESTED LOOPS                                     |                                        |     1 |
+| 177 |             NESTED LOOPS                                    |                                        |     1 |
+| 178 |              TABLE ACCESS BY INDEX ROWID                    | SCP_MST_BOD                            |     1 |
+| 179 |               INDEX UNIQUE SCAN                             | PK_SCP_MST_BOD                         |     1 |
+| 180 |              INDEX UNIQUE SCAN                              | PK_SCM_MST_SITE                        |     1 |
+| 181 |             TABLE ACCESS BY INDEX ROWID                     | SCP_MST_DISTRIBUTION_ROUTE             |     1 |
+| 182 |              INDEX UNIQUE SCAN                              | PK_SCP_MST_DISTRIBUTION_ROUTE          |     1 |
+| 183 |            TABLE ACCESS BY INDEX ROWID BATCHED              | SCM_ADM_LOOKUP_MASTER_DETAIL           |     1 |
+| 184 |             INDEX RANGE SCAN                                | IDX01_SCM_ADM_LOOKUP_MASTER_DETAIL     |     1 |
+| 185 |           TABLE ACCESS BY INDEX ROWID BATCHED               | SCM_ADM_LOOKUP_MASTER_DETAIL           |     1 |
+| 186 |            INDEX RANGE SCAN                                 | IDX01_SCM_ADM_LOOKUP_MASTER_DETAIL     |     1 |
+| 187 |          INDEX RANGE SCAN                                   | IDX02_SCM_MST_SITE                     |   112 |
+| 188 |         TABLE ACCESS BY INDEX ROWID                         | SCM_MST_SITE                           |     1 |
+----------------------------------------------------------------------------------------------------------------------
+ 
+EXPLAINED SQL STATEMENT:
+------------------------
+INSERT INTO GT_SSP0045_SHIP_ROW ( DIVISION_ID, ITEM_ID, NICK_NAME, 
+FROM_SITE, TO_SITE, TR_MODE, INCOTERMS, BOD_ID , LT_DAY, MEASURE, 
+YYYYMMDD, QTY, PROJECT_CODE, FCST_TYPE, SEQ ) SELECT TOT.DIVISION_ID , 
+TOT.ITEM_ID , MAX(NVL(I.NICK_NAME, ' ')) AS NICK_NAME , TOT.FROM_SITE , 
+TOT.TO_SITE , TOT.TR_MODE , TOT.INCOTERMS , TOT.BOD_ID AS BOD_ID , 
+TO_CHAR(MAX(NVL(BOD.LT_TOTAL, 0))) AS LT_DAY , TOT.MEASURE , 
+TOT.YYYYMMDD , SUM(ROUND(TOT.QTY, 0)) AS QTY , TOT.PROJECT_CODE , 
+TOT.FCST_TYPE , TOT.SEQ FROM ( SELECT FP.DIVISION_ID , FP.ITEM_ID , 
+FP.SCM_SITE_ID AS FROM_SITE , '-' AS TO_SITE , '-' AS TR_MODE , '-' AS 
+INCOTERMS , '-' AS BOD_ID , 'INSP_PLAN' AS MEASURE , 
+TO_CHAR(FP.PLAN_DATE, 'YYYYMMDD') AS YYYYMMDD , FP.PLAN_QTY AS QTY , 
+'-' AS PROJECT_CODE , '-' AS FCST_TYPE , 7 AS SEQ FROM 
+SCM_DNM_PLAN_FROZEN_V FP , SCM_MST_SITE FS , GT_SSP0045_FILTER F WHERE 
+FP.DIVISION_ID = FS.DIVISION_ID AND FP.SCM_SITE_ID = FS.SCM_SITE_ID AND 
+FP.DIVISION_ID = F.DIVISION_ID AND FP.ITEM_ID = F.ITEM_ID AND FP.SCM_SI
+ 
+Plan hash value: 1197158246
+ 
+----------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                                                   | Name                                   | Rows  |
+----------------------------------------------------------------------------------------------------------------------
+|   0 | INSERT STATEMENT                                            |                                        |       |
+|   1 |  LOAD TABLE CONVENTIONAL                                    | GT_SSP0045_SHIP_ROW                    |       |
+|   2 |   COUNT STOPKEY                                             |                                        |       |
+|   3 |    TABLE ACCESS BY INDEX ROWID BATCHED                      | SCM_ITEM_M                             |     1 |
+|   4 |     INDEX RANGE SCAN                                        | IX_SCM_ITEM_M_FBI01                    |     1 |
+|   5 |   HASH GROUP BY                                             |                                        |    28 |
+|   6 |    NESTED LOOPS OUTER                                       |                                        |    28 |
+|   7 |     HASH JOIN OUTER                                         |                                        |     1 |
+|   8 |      VIEW                                                   |                                        |     1 |
+|   9 |       FILTER                                                |                                        |       |
+|  10 |        NESTED LOOPS                                         |                                        |     1 |
+|  11 |         NESTED LOOPS                                        |                                        |     1 |
+|  12 |          HASH JOIN                                          |                                        |     1 |
+|  13 |           TABLE ACCESS FULL                                 | GT_SSP0045_FILTER                      |     1 |
+|  14 |           VIEW                                              | SCM_DNM_PLAN_FROZEN_V                  |     6 |
+|  15 |            FILTER                                           |                                        |       |
+|  16 |             NESTED LOOPS OUTER                              |                                        |     6 |
+|  17 |              VIEW                                           | IF_FP_RELEASE_PLAN_V                   |     6 |
+|  18 |               TEMP TABLE TRANSFORMATION                     |                                        |       |
+|  19 |                LOAD AS SELECT (CURSOR DURATION MEMORY)      | SYS_TEMP_0FD9E03F1_49C63B              |       |
+|  20 |                 COLLECTION ITERATOR PICKLER FETCH           | SY_FN_GET_JV_REAL_ESS_VIRTUAL_LINE_MAP |  8168 |
+|  21 |                UNION-ALL                                    |                                        |   111 |
+|  22 |                 FILTER                                      |                                        |       |
+|  23 |                  FILTER                                     |                                        |       |
+|  24 |                   MERGE JOIN OUTER                          |                                        |     3 |
+|  25 |                    NESTED LOOPS                             |                                        |     1 |
+|  26 |                     HASH JOIN                               |                                        |     1 |
+|  27 |                      HASH JOIN                              |                                        |     6 |
+|  28 |                       TABLE ACCESS BY INDEX ROWID BATCHED   | SCM_SYS_LOOKUP_VALUE                   |     7 |
+|  29 |                        INDEX RANGE SCAN                     | PK_SCM_SYS_LOOKUP_VALUE                |    10 |
+|  30 |                       INDEX FULL SCAN                       | PK_SCM_PLANT_M                         |    46 |
+|  31 |                      TABLE ACCESS BY INDEX ROWID BATCHED    | SCM_SYS_LOOKUP_VALUE                   |    19 |
+|  32 |                       INDEX RANGE SCAN                      | PK_SCM_SYS_LOOKUP_VALUE                |    26 |
+|  33 |                     TABLE ACCESS BY INDEX ROWID BATCHED     | FP_DAILY_PRODUCTIOIN_PLAN_H            |     1 |
+|  34 |                      INDEX SKIP SCAN                        | IX05_FP_DAILY_PRODUCTIOIN_PLAN_H       |  1448 |
+|  35 |                    BUFFER SORT                              |                                        |   408 |
+|  36 |                     VIEW                                    | VW_LAT_F8A4F835                        |   408 |
+|  37 |                      FILTER                                 |                                        |       |
+|  38 |                       VIEW                                  |                                        |  8168 |
+|  39 |                        TABLE ACCESS FULL                    | SYS_TEMP_0FD9E03F1_49C63B              |  8168 |
+|  40 |                       COUNT STOPKEY                         |                                        |       |
+|  41 |                        INDEX RANGE SCAN                     | PK_SCM_ITEM_M                          |     1 |
+|  42 |                 FILTER                                      |                                        |       |
+|  43 |                  FILTER                                     |                                        |       |
+|  44 |                   MERGE JOIN OUTER                          |                                        |     1 |
+|  45 |                    NESTED LOOPS                             |                                        |     1 |
+|  46 |                     NESTED LOOPS                            |                                        |     1 |
+|  47 |                      HASH JOIN                              |                                        |     1 |
+|  48 |                       TABLE ACCESS BY INDEX ROWID BATCHED   | SCM_DAILY_PRODUCT_RESULT_H             |     3 |
+|  49 |                        INDEX SKIP SCAN                      | IX01_SCM_DAILY_PRODUCT_RESULT_H        |  1316 |
+|  50 |                       TABLE ACCESS BY INDEX ROWID BATCHED   | SCM_SYS_LOOKUP_VALUE                   |    19 |
+|  51 |                        INDEX RANGE SCAN                     | PK_SCM_SYS_LOOKUP_VALUE                |    26 |
+|  52 |                      TABLE ACCESS BY INDEX ROWID BATCHED    | SCM_SYS_LOOKUP_VALUE                   |     1 |
+|  53 |                       INDEX RANGE SCAN                      | PK_SCM_SYS_LOOKUP_VALUE                |     1 |
+|  54 |                     INDEX FULL SCAN                         | PK_SCM_PLANT_M                         |     1 |
+|  55 |                    BUFFER SORT                              |                                        |   408 |
+|  56 |                     VIEW                                    | VW_LAT_99F39FA5                        |   408 |
+|  57 |                      FILTER                                 |                                        |       |
+|  58 |                       VIEW                                  |                                        |  8168 |
+|  59 |                        TABLE ACCESS FULL                    | SYS_TEMP_0FD9E03F1_49C63B              |  8168 |
+|  60 |                       COUNT STOPKEY                         |                                        |       |
+|  61 |                        INDEX RANGE SCAN                     | PK_SCM_ITEM_M                          |     1 |
+|  62 |                 VIEW                                        |                                        |     1 |
+|  63 |                  WINDOW SORT PUSHED RANK                    |                                        |     1 |
+|  64 |                   TABLE ACCESS BY INDEX ROWID BATCHED       | SCM_AGING_ITEM_FLOW_M                  |     1 |
+|  65 |                    INDEX RANGE SCAN                         | PK_SCM_AGING_ITEM_FLOW_M               |     1 |
+|  66 |                     COUNT STOPKEY                           |                                        |       |
+|  67 |                      TABLE ACCESS BY INDEX ROWID BATCHED    | SCM_SYS_LOOKUP_VALUE                   |     1 |
+|  68 |                       INDEX RANGE SCAN                      | PK_SCM_SYS_LOOKUP_VALUE                |     1 |
+|  69 |                 TABLE ACCESS BY INDEX ROWID                 | SCM_FORMATION_YIELD_M                  |     1 |
+|  70 |                  INDEX UNIQUE SCAN                          | PK_SCM_FORMATION_YIELD_M               |     1 |
+|  71 |                 FILTER                                      |                                        |       |
+|  72 |                  MERGE JOIN OUTER                           |                                        |     1 |
+|  73 |                   NESTED LOOPS                              |                                        |     1 |
+|  74 |                    NESTED LOOPS                             |                                        |     1 |
+|  75 |                     MERGE JOIN CARTESIAN                    |                                        |     1 |
+|  76 |                      TABLE ACCESS BY INDEX ROWID BATCHED    | SCM_SYS_LOOKUP_VALUE                   |     1 |
+|  77 |                       INDEX RANGE SCAN                      | PK_SCM_SYS_LOOKUP_VALUE                |    18 |
+|  78 |                      BUFFER SORT                            |                                        |     1 |
+|  79 |                       VIEW                                  |                                        |     1 |
+|  80 |                        HASH JOIN                            |                                        |     1 |
+|  81 |                         HASH JOIN                           |                                        |     6 |
+|  82 |                          TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE                   |     7 |
+|  83 |                           INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE                |    10 |
+|  84 |                          INDEX FULL SCAN                    | PK_SCM_PLANT_M                         |    46 |
+|  85 |                         TABLE ACCESS BY INDEX ROWID BATCHED | SCM_SYS_LOOKUP_VALUE                   |    19 |
+|  86 |                          INDEX RANGE SCAN                   | PK_SCM_SYS_LOOKUP_VALUE                |    26 |
+|  87 |                     TABLE ACCESS BY INDEX ROWID BATCHED     | FP_DAILY_PRODUCTIOIN_PLAN_H            |     1 |
+|  88 |                      INDEX RANGE SCAN                       | IX01_FP_DAILY_PRODUCTIOIN_PLAN_H       |   735 |
+|  89 |                    TABLE ACCESS BY INDEX ROWID              | SCM_ITEM_M                             |     1 |
+|  90 |                     INDEX UNIQUE SCAN                       | PK_SCM_ITEM_M                          |     1 |
+|  91 |                   BUFFER SORT                               |                                        |   408 |
+|  92 |                    VIEW                                     | VW_LAT_DA90B28F                        |   408 |
+|  93 |                     FILTER                                  |                                        |       |
+|  94 |                      VIEW                                   |                                        |  8168 |
+|  95 |                       TABLE ACCESS FULL                     | SYS_TEMP_0FD9E03F1_49C63B              |  8168 |
+|  96 |                      COUNT STOPKEY                          |                                        |       |
+|  97 |                       INDEX RANGE SCAN                      | PK_SCM_ITEM_M                          |     1 |
+|  98 |                 VIEW                                        |                                        |     1 |
+|  99 |                  WINDOW SORT PUSHED RANK                    |                                        |     1 |
+| 100 |                   TABLE ACCESS BY INDEX ROWID BATCHED       | SCM_AGING_ITEM_FLOW_M                  |     1 |
+| 101 |                    INDEX RANGE SCAN                         | PK_SCM_AGING_ITEM_FLOW_M               |     1 |
+| 102 |                     COUNT STOPKEY                           |                                        |       |
+| 103 |                      TABLE ACCESS BY INDEX ROWID BATCHED    | SCM_SYS_LOOKUP_VALUE                   |     1 |
+| 104 |                       INDEX RANGE SCAN                      | PK_SCM_SYS_LOOKUP_VALUE                |     1 |
+| 105 |                 TABLE ACCESS BY INDEX ROWID                 | SCM_FORMATION_YIELD_M                  |     1 |
+| 106 |                  INDEX UNIQUE SCAN                          | PK_SCM_FORMATION_YIELD_M               |     1 |
+| 107 |                 FILTER                                      |                                        |       |
+| 108 |                  FILTER                                     |                                        |       |
+| 109 |                   MERGE JOIN OUTER                          |                                        |     1 |
+| 110 |                    NESTED LOOPS                             |                                        |     1 |
+| 111 |                     NESTED LOOPS                            |                                        |     1 |
+| 112 |                      NESTED LOOPS                           |                                        |     1 |
+| 113 |                       HASH JOIN                             |                                        |     1 |
+| 114 |                        NESTED LOOPS                         |                                        |    12 |
+| 115 |                         TABLE ACCESS BY INDEX ROWID BATCHED | SCM_SYS_LOOKUP_VALUE                   |     1 |
+| 116 |                          INDEX RANGE SCAN                   | PK_SCM_SYS_LOOKUP_VALUE                |    18 |
+| 117 |                         TABLE ACCESS BY INDEX ROWID BATCHED | SCM_DAILY_PRODUCT_RESULT_H             |    30 |
+| 118 |                          INDEX RANGE SCAN                   | IX01_SCM_DAILY_PRODUCT_RESULT_H        | 16873 |
+| 119 |                        TABLE ACCESS BY INDEX ROWID BATCHED  | SCM_SYS_LOOKUP_VALUE                   |    19 |
+| 120 |                         INDEX RANGE SCAN                    | PK_SCM_SYS_LOOKUP_VALUE                |    26 |
+| 121 |                       TABLE ACCESS BY INDEX ROWID BATCHED   | SCM_SYS_LOOKUP_VALUE                   |     1 |
+| 122 |                        INDEX RANGE SCAN                     | PK_SCM_SYS_LOOKUP_VALUE                |     1 |
+| 123 |                      INDEX FULL SCAN                        | PK_SCM_PLANT_M                         |     1 |
+| 124 |                     TABLE ACCESS BY INDEX ROWID             | SCM_ITEM_M                             |     1 |
+| 125 |                      INDEX UNIQUE SCAN                      | PK_SCM_ITEM_M                          |     1 |
+| 126 |                    BUFFER SORT                              |                                        |   408 |
+| 127 |                     VIEW                                    | VW_LAT_96C71FFC                        |   408 |
+| 128 |                      FILTER                                 |                                        |       |
+| 129 |                       VIEW                                  |                                        |  8168 |
+| 130 |                        TABLE ACCESS FULL                    | SYS_TEMP_0FD9E03F1_49C63B              |  8168 |
+| 131 |                       COUNT STOPKEY                         |                                        |       |
+| 132 |                        INDEX RANGE SCAN                     | PK_SCM_ITEM_M                          |     1 |
+| 133 |                  VIEW                                       |                                        |     1 |
+| 134 |                   WINDOW SORT PUSHED RANK                   |                                        |     1 |
+| 135 |                    TABLE ACCESS BY INDEX ROWID BATCHED      | SCM_AGING_ITEM_FLOW_M                  |     1 |
+| 136 |                     INDEX RANGE SCAN                        | PK_SCM_AGING_ITEM_FLOW_M               |     1 |
+| 137 |                      COUNT STOPKEY                          |                                        |       |
+| 138 |                       TABLE ACCESS BY INDEX ROWID BATCHED   | SCM_SYS_LOOKUP_VALUE                   |     1 |
+| 139 |                        INDEX RANGE SCAN                     | PK_SCM_SYS_LOOKUP_VALUE                |     1 |
+| 140 |              TABLE ACCESS BY INDEX ROWID                    | SCP_MST_FINAL_ITEM                     |     1 |
+| 141 |               INDEX UNIQUE SCAN                             | PK_SCP_MST_FINAL_ITEM                  |     1 |
+| 142 |          INDEX UNIQUE SCAN                                  | PK_SCM_MST_SITE                        |     1 |
+| 143 |         TABLE ACCESS BY INDEX ROWID                         | SCM_MST_SITE                           |     1 |
+| 144 |        COLLECTION ITERATOR PICKLER FETCH                    | STRING_SPLIT                           |     1 |
+| 145 |        COLLECTION ITERATOR PICKLER FETCH                    |                                        |     1 |
+| 146 |      VIEW                                                   |                                        |     1 |
+| 147 |       SORT GROUP BY                                         |                                        |     1 |
+| 148 |        NESTED LOOPS                                         |                                        |     1 |
+| 149 |         NESTED LOOPS                                        |                                        |     4 |
+| 150 |          TABLE ACCESS FULL                                  | GT_SSP0045_FILTER                      |     1 |
+| 151 |          INDEX RANGE SCAN                                   | PK_SCM_ITEM_M                          |     4 |
+| 152 |         TABLE ACCESS BY INDEX ROWID                         | SCM_ITEM_M                             |     1 |
+| 153 |     VIEW                                                    | SCP_MST_BOD_N_V                        |    28 |
+| 154 |      SORT UNIQUE                                            |                                        |       |
+| 155 |       UNION-ALL PARTITION                                   |                                        |       |
+| 156 |        NESTED LOOPS OUTER                                   |                                        |     1 |
+| 157 |         NESTED LOOPS OUTER                                  |                                        |     1 |
+| 158 |          NESTED LOOPS                                       |                                        |     1 |
+| 159 |           NESTED LOOPS                                      |                                        |     1 |
+| 160 |            NESTED LOOPS                                     |                                        |     1 |
+| 161 |             TABLE ACCESS BY INDEX ROWID                     | SCP_MST_BOD                            |     1 |
+| 162 |              INDEX UNIQUE SCAN                              | PK_SCP_MST_BOD                         |     1 |
+| 163 |             TABLE ACCESS BY INDEX ROWID                     | SCM_MST_SITE                           |     1 |
+| 164 |              INDEX UNIQUE SCAN                              | PK_SCM_MST_SITE                        |     1 |
+| 165 |            INDEX UNIQUE SCAN                                | PK_SCM_MST_SITE                        |     1 |
+| 166 |           TABLE ACCESS BY INDEX ROWID                       | SCP_MST_DISTRIBUTION_ROUTE             |     1 |
+| 167 |            INDEX UNIQUE SCAN                                | PK_SCP_MST_DISTRIBUTION_ROUTE          |     1 |
+| 168 |          TABLE ACCESS BY INDEX ROWID BATCHED                | SCM_ADM_LOOKUP_MASTER_DETAIL           |     1 |
+| 169 |           INDEX RANGE SCAN                                  | IDX01_SCM_ADM_LOOKUP_MASTER_DETAIL     |     1 |
+| 170 |         TABLE ACCESS BY INDEX ROWID BATCHED                 | SCM_ADM_LOOKUP_MASTER_DETAIL           |     1 |
+| 171 |          INDEX RANGE SCAN                                   | IDX01_SCM_ADM_LOOKUP_MASTER_DETAIL     |     1 |
+| 172 |        NESTED LOOPS                                         |                                        |     1 |
+| 173 |         NESTED LOOPS                                        |                                        |   112 |
+| 174 |          NESTED LOOPS OUTER                                 |                                        |     1 |
+| 175 |           NESTED LOOPS OUTER                                |                                        |     1 |
+| 176 |            NESTED LOOPS                                     |                                        |     1 |
+| 177 |             NESTED LOOPS                                    |                                        |     1 |
+| 178 |              TABLE ACCESS BY INDEX ROWID                    | SCP_MST_BOD                            |     1 |
+| 179 |               INDEX UNIQUE SCAN                             | PK_SCP_MST_BOD                         |     1 |
+| 180 |              INDEX UNIQUE SCAN                              | PK_SCM_MST_SITE                        |     1 |
+| 181 |             TABLE ACCESS BY INDEX ROWID                     | SCP_MST_DISTRIBUTION_ROUTE             |     1 |
+| 182 |              INDEX UNIQUE SCAN                              | PK_SCP_MST_DISTRIBUTION_ROUTE          |     1 |
+| 183 |            TABLE ACCESS BY INDEX ROWID BATCHED              | SCM_ADM_LOOKUP_MASTER_DETAIL           |     1 |
+| 184 |             INDEX RANGE SCAN                                | IDX01_SCM_ADM_LOOKUP_MASTER_DETAIL     |     1 |
+| 185 |           TABLE ACCESS BY INDEX ROWID BATCHED               | SCM_ADM_LOOKUP_MASTER_DETAIL           |     1 |
+| 186 |            INDEX RANGE SCAN                                 | IDX01_SCM_ADM_LOOKUP_MASTER_DETAIL     |     1 |
+| 187 |          INDEX RANGE SCAN                                   | IDX02_SCM_MST_SITE                     |   112 |
+| 188 |         TABLE ACCESS BY INDEX ROWID                         | SCM_MST_SITE                           |     1 |
+----------------------------------------------------------------------------------------------------------------------
+ 

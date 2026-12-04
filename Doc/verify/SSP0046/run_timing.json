@@ -1,0 +1,77 @@
+[
+ {
+  "run_at": "2026-12-02 14:13:12",
+  "stopped": true,
+  "wall_min": 29.8,
+  "stage_sum_min": 29.6,
+  "unattributed_min": 0.2,
+  "stage_min": {
+   "pre": 13.6,
+   "facts": 15.3,
+   "static": 0.7,
+   "e2e": 0.1
+  },
+  "top": [
+   {
+    "stage": "facts",
+    "tool": "criteria_build.py",
+    "start": "14:29:35",
+    "min": 12.7
+   },
+   {
+    "stage": "pre",
+    "tool": "e2e_suite.py",
+    "start": "14:19:38",
+    "min": 7.2
+   },
+   {
+    "stage": "pre",
+    "tool": "prereq.py",
+    "start": "14:15:19",
+    "min": 4.3
+   },
+   {
+    "stage": "facts",
+    "tool": "llm_facts.py",
+    "start": "14:27:19",
+    "min": 2.2
+   },
+   {
+    "stage": "pre",
+    "tool": "engine_selfcheck.py",
+    "start": "14:13:12",
+    "min": 1.7
+   },
+   {
+    "stage": "pre",
+    "tool": "진입 확인",
+    "start": "14:14:59",
+    "min": 0.3
+   },
+   {
+    "stage": "static",
+    "tool": "mapping_trace.py",
+    "start": "14:42:36",
+    "min": 0.3
+   },
+   {
+    "stage": "facts",
+    "tool": "facts_combovalues.py",
+    "start": "14:27:01",
+    "min": 0.2
+   },
+   {
+    "stage": "static",
+    "tool": "b7_check.py",
+    "start": "14:42:30",
+    "min": 0.1
+   },
+   {
+    "stage": "static",
+    "tool": "syn_check.py",
+    "start": "14:42:15",
+    "min": 0.1
+   }
+  ]
+ }
+]

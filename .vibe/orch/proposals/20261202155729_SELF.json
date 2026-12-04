@@ -3,7 +3,7 @@
   "at": "2026-12-02T15:57:29+09:00",
   "ms": 1796194649232,
   "source": "self",
-  "status": "apply-failed",
+  "status": "applied",
   "sig": "gaten 임시 폴더 남은 파일 정리",
   "title": "gate4 임시 폴더 남은 파일 정리",
   "evidence": "15:57 ls %TEMP%/gate4_factpack: gate4.py, pack_stdout.txt 남음. 결과 파일 note 에는 임시 폴더 삭제함이라고 적혀 있음",
@@ -29,6 +29,11 @@
       "at": "2026-12-03T05:22:58+09:00",
       "by": "VMO",
       "what": "반영 실패 진단: 자동으로 풀 수 없음. 지울 파일이 저장소 밖 사용자 임시 폴더에 있어 VMO 자동 반영 대상이 아님. 사용자가 C:\\Users\\LG\\AppData\\Local\\Temp\\gate4_factpack 폴더와 gate4_verify.py 삭제 여부를 정해야 함 원인 대상 %TEMP%/gate4_factpack, %TEMP%/gate4_verify.py 는 저장소 밖 사용자 임시 폴더(C:\\Users\\LG\\AppData\\Local\\Temp) 파일임. 준비 확인 orch-proptarget.js:81 missing() 이 %TEMP% 를 풀지 않고 저장소 기준 경로로 붙여 없다고 봄. deletes 칸 없음, 제목에 '삭제' 없음이라 orch-proptarget.js:36-38 isDelete 거짓, orch-selfcheck.js:904 삭제 예외 미적용. 05:09:07 '반영 실패(준비 확인): 대상 파일 없음' 기록, Claude 호출 0회. 2026-12-03 확인 때 gate4_factpack(gate4.py, pack_stdout.txt), gate4_verify.py 남아 있음. 두 파일을 만드는 코드는 tools 아래에 없음(CHANGELOG.md:596 기록만 있음)"
+    },
+    {
+      "at": "2026-12-03T11:53:59+09:00",
+      "by": "Claude Code 세션",
+      "what": "반영 완료(세션 직접 보완) · 2026-12-03 11:38:31 사용자 지시로 C:\\Users\\LG\\AppData\\Local\\Temp\\gate4_factpack(gate4.py, pack_stdout.txt)와 gate4_verify.py 삭제. ls 확인 = 없음"
     }
   ],
   "self": true,
@@ -57,5 +62,6 @@
     "what": "gate4 임시 폴더 남은 파일 정리",
     "risk": "지울 파일이 저장소 밖 사용자 임시 폴더에 있어 VMO 자동 반영 대상이 아님. 사용자가 C:\\Users\\LG\\AppData\\Local\\Temp\\gate4_factpack 폴더와 gate4_verify.py 삭제 여부를 정해야 함",
     "undo": "개선안 탭에서 반려하거나 직접 지시"
-  }
+  },
+  "appliedMs": 1796266439121
 }

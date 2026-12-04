@@ -3,7 +3,7 @@
   "at": "2026-12-01T11:29:55+09:00",
   "ms": 1796092195412,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/harness/verify/unverified_resolve.py|담당별로나누지만앞회차미검증합계와비교하지않음건수가늘어도늘어난행의종류와사유가",
   "title": "사용자 지시 R325 같은 문제: tools/Harness/verify/unverified_resolve.py:678 담당별로 나누지만 앞 회차 미검증 합계와 비교하지 않음. 건수가 늘어도 늘어난 행의 종류와 사유가 없음(728행은 새 처리 대상 건수와 행 ID 5개만). 526",
   "evidence": "규칙 R325 \"미검증 건수를 보이는 곳은 처리 대상, 담당 결정, 집계 행을 나눠 보이고 앞 회차보다 늘면 늘어난 행의 종류와 사유를 함께 적음\" (원래 지시 2026-11-25 19:43 \"제가 의문이 생기는 지점은 방금 미검증 해소를 해서 미검증 41을 처리했는데, 지금 실행한 미검증 해소에 미검증이 103건으로 표기되는 이유가 무었인지 확인해주세요.?\") · tools/Harness/verify/unverified_resolve.py:678 f'미검증 {before[\"total\"]} → {after[\"total\"]}행, 처리 대상 {after[\"actionable\"]}(AI 판정 검토가 가린 엔진 보완 대상 {ai_n} 포함)",
@@ -18,7 +18,64 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T17:27:24+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T17:29:47+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4486, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:22:57), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1727"
+    },
+    {
+      "at": "2026-12-03T17:29:52+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T17:37:08+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4490, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T17:37:08+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js (node tools/VibeManager/test/run_all.js 는 전체 시험이라 묶음 지시('전체 시)"
+    },
+    {
+      "at": "2026-12-03T17:37:08+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 2026-12-03 17:30:19 반영 전 --selftest → 'selftest OK' · 2026-12-03 17:31:27 반영 뒤 py_compile → compile_ok, --selftest → 'selftest OK'(늘면 집계, 사유 새 규칙과 전체 재측정, 담당별, 부분 재측정, 늘지 않으면 없음, 앞 회차 기록 없음, 표시 문장 7건 포함) · run_all.js 는 blocked(묶음 게이트가 실행) · 변경 16개 파일 · 대상 목록 밖 변경 2개: Doc/asisfacts/screens/DMF0020/edit_expect.csv, Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+      "log": ".vibe\\logs\\2026-12-03T17-29-54_20261201112955SELF_claude_orch.log",
+      "sec": 108,
+      "costUsd": 0.8443788999999999,
+      "files": [
+        "Doc/asisfacts/screens/DMF0020/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+        "tools/Analysis/verify_query/verify_query.py",
+        "tools/AsisLive/asis_live_scen_run.py",
+        "tools/CloudPkg/cloud_pkg.py",
+        "tools/Docs/make_testcases.py",
+        "tools/Harness/verify/asis_live.py",
+        "tools/Harness/verify/form_scen_gen.py",
+        "tools/Harness/verify/gen_expect.py",
+        "tools/Harness/verify/ledger_diff.py",
+        "tools/Harness/verify/sort_check.py",
+        "tools/Harness/verify/source_snap.py",
+        "tools/Harness/verify/unverified_resolve.py",
+        "tools/Harness/verify/verify_if_stale.py",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ]
+    },
+    {
+      "at": "2026-12-03T17:41:11+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-03T17:36:14+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
   "plain": {
     "what": "미검증 건수를 보이는 곳은 처리 대상, 담당 결정, 집계 행을 나눠 보이고 앞 회차보다 늘면 늘어난 행의 종류와 사유를 함께 적음 규칙을 tools/Harness/verify/unverified_resolve.py 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -28,5 +85,59 @@
   "check": "S13",
   "selfKey": "S13|R325|tools/Harness/verify/unverified_resolve.py",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796286406133,
+  "autoFp": "9f91585395",
+  "applyStartMs": 1796286592867,
+  "aiEndMs": 1796286702097,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "node tools/VibeManager/test/run_all.js 는 전체 시험이라 묶음 지시('전체 시험은 실행하지 않는다, 묶음 마지막 안이 끝난 뒤 VMO 게이트가 1회 실행')에 따라 실행하지 않음. 고친 파일은 .py 라 t_webview_syntax.js 대상이 아님. 대신 고친 파일 구문 검사(python -m py_compile → com",
+      "status": "closed",
+      "at": "2026-12-03T17:31:48+09:00",
+      "closedAt": "2026-12-03T17:41:11+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-03T17:36:14+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-03T17:31:48+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4490, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1727",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796287028700,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "node tools/VibeManager/test/run_all.js 는 전체 시험이라 묶음 지시('전체 시험은 실행하지 않는다, 묶음 마지막 안이 끝난 뒤 VMO 게이트가 1회 실행')에 따라 실행하지 않음. 고친 파일은 .py 라 t_webview_syntax.js 대상이 아님. 대신 고친 파일 구문 검사(python -m py_compile → compile_ok)와 python tools/Harness/verify/unverified_resolve.py --selftest(반영 전 OK → 반영 뒤 OK, growth 시험 7건 추가) 실행"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/unverified_resolve.py"
+    ],
+    "verify_result": "2026-12-03 17:30:19 반영 전 --selftest → 'selftest OK' · 2026-12-03 17:31:27 반영 뒤 py_compile → compile_ok, --selftest → 'selftest OK'(늘면 집계, 사유 새 규칙과 전체 재측정, 담당별, 부분 재측정, 늘지 않으면 없음, 앞 회차 기록 없음, 표시 문장 7건 포함) · run_all.js 는 blocked(묶음 게이트가 실행)",
+    "note": "growth()와 growth_line() 추가. 덮어쓰기 전에 unverified_history.csv 마지막 줄 after 와 직전 unverified_triage.csv 행(id_bridge 로 지금 ID 로 바꿈)을 읽음. 늘었으면 직전 분류에 없던 행을 유형(class), 담당(actor), 사유(새 규칙, 부분 재측정, 전체 재측정, 같은 원장 재분류)별로 세어 [세부 3/3] 다음 줄 [INFO], unverified_triage.md 머리, unverified_triage.json 'added' 에 적음. 보완 전 원장(prc)이면 계산하지 않음. 다른 안이 고치는 파일은 읽거나 고치지 않음. 실데이터 실행은 하지 않음(자체 시험만 함)."
+  },
+  "snap": "prop_20261201112955_SELF"
 }

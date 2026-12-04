@@ -3,7 +3,7 @@
   "at": "2026-12-02T12:06:59+09:00",
   "ms": 1796180819944,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "rulesdir 기본값 불일치 package.json rules 와 코드 대체 값 tools/harness/rules",
   "title": "rulesDir 기본값 불일치(package.json 'rules' 와 코드 대체 값 'tools/Harness/rules')",
   "evidence": "tools/VibeManager/package.json:386~389 vibeManager.rulesDir default 'rules'. extension.js:77 은 c.get('rulesDir') || 'tools/Harness/rules' 인데 기본값 'rules' 가 먼저 쓰여 paths().rulesDir = C:\\Projects\\NSCM\\rules (p0_paths.js 실행값)",
@@ -18,10 +18,118 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T13:23:16+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T13:25:38+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 13:18:46), 정의 정합 통과, 문장 규칙 위반 3, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1323"
+    },
+    {
+      "at": "2026-12-03T13:25:44+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 13:26:49",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-03T13:38:02+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 186/186개 파일 통과(PASS 4402, FAIL 0), 정의 정합 통과, 문장 규칙 위반 3 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 설치 폴더 복사 1개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03 13:38:07",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203133803_SELF"
+    },
+    {
+      "at": "2026-12-03T13:38:07+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 13:25:56 반영 전 p0_paths.js rulesDir = C:\\Projects\\NSCM\\rules, 폴더 없음 → 2026-12-03 13:26:25 반영 뒤 rulesDir = C:\\Projects\\NSCM\\tools\\Harness\\rules, 폴더와 allowed_gaps.csv 있음. node -e JSON.parse(package.json) 출력 'package.json JSON OK'. 전체 시험(run_all.js)은 지시대로 실행 안 함(묶음 끝 VMO 게이트) · 변경 10개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-jarvis.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-03T13-25-44_20261202120659SELF_claude_orch.log",
+      "sec": 58,
+      "costUsd": 0.5538867000000001,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "Doc/_doc_style/orch-jarvis.js.style.csv",
+        "Doc/vm_multi_project/p1/constants_scope.csv",
+        "tools/VibeManager/orch-afterwork.js",
+        "tools/VibeManager/orch-dict.js",
+        "tools/VibeManager/orch-jarvis.js",
+        "tools/VibeManager/package.json",
+        "tools/VibeManager/server-service.js",
+        "tools/VibeManager/test/t_orch_afterwork.js",
+        "tools/VibeManager/test/t_afterwork_joblabel.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261202115657_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796271761318,
+  "autoFp": "2abeaf9635",
+  "applyStartMs": 1796271944222,
+  "aiEndMs": 1796272003120,
+  "verifyJudge": {
+    "at": "2026-12-03T13:26:49+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 186/186개 파일 통과(PASS 4402, FAIL 0), 정의 정합 통과, 문장 규칙 위반 3 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼"
+  },
+  "selfTag": "20261203_self1323",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796272682806,
+  "synced": [
+    "package.json"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node Doc/vm_multi_project/p0/p0_paths.js 실행. 반영 전 rulesDir = C:\\Projects\\NSCM\\rules(ls: cannot access 'rules': No such file or directory) → 반영 뒤 \"rulesDir\": \"C:\\\\Projects\\\\NSCM\\\\tools\\\\Harness\\\\rules\", ls tools/Harness/rules/allowed_gaps.csv 있음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/package.json"
+    ],
+    "verify_result": "2026-12-03 13:25:56 반영 전 p0_paths.js rulesDir = C:\\Projects\\NSCM\\rules, 폴더 없음 → 2026-12-03 13:26:25 반영 뒤 rulesDir = C:\\Projects\\NSCM\\tools\\Harness\\rules, 폴더와 allowed_gaps.csv 있음. node -e JSON.parse(package.json) 출력 'package.json JSON OK'. 전체 시험(run_all.js)은 지시대로 실행 안 함(묶음 끝 VMO 게이트)",
+    "note": "package.json:394 vibeManager.rulesDir default 'rules' → 'tools/Harness/rules'. 결정 근거 = allowed_gaps.csv 가 tools/Harness/rules 에만 있음, extension.js:98 대체 값과 같음. 추가 확인 후보(범위 밖, 고치지 않음): tools/VibeManager/vibe-ctx.js:9 주석이 기본값을 'rules' 로 적음, 180행 val('rulesDir','rules',...) 의 두 번째 인자가 이 기본값과 같은 뜻인지 미확인",
+    "followups": [
+      {
+        "title": "vibe-ctx.js rulesDir 기본 'rules' 표기 정리",
+        "evidence": "tools/VibeManager/vibe-ctx.js:9 주석 'rulesDir 기본 'rules' = package.json 기본값 그대로', 180행 val('rulesDir', 'rules', t('Harness/rules'))",
+        "targets": [
+          "tools/VibeManager/vibe-ctx.js"
+        ],
+        "before_after": "주석의 기본값 'rules' → 'tools/Harness/rules'. 180행 두 번째 인자의 뜻(project.json 키인지 기본값인지) 확인 뒤 결정",
+        "verify": "반영 전 미측정. 확인 명령 node -e 로 vibe-ctx 경로 계산 rulesDir 출력",
+        "rollback": "vibe-ctx.js 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202120659_SELF"
 }

@@ -1,0 +1,36 @@
+{
+  "id": "20261201140641_SELF",
+  "at": "2026-12-01T14:06:41+09:00",
+  "ms": 1796101601178,
+  "source": "self",
+  "status": "pending",
+  "sig": "userrule|rn|tools/vibemanager/vq route.js|looks가맞으면글에실행하지말고쿼리만이있어도생성기를그대로돌려사내db에서실",
+  "title": "사용자 지시 R332 같은 문제: tools/VibeManager/vq-route.js:33 looks 가 맞으면 글에 '실행하지 말고 쿼리만' 이 있어도 생성기를 그대로 돌려 사내 DB 에서 실행함. 결과 안내(verdict)도 사내 실행 결과가 있다고",
+  "evidence": "규칙 R332 \"쿼리 변환, 쿼리 제공 요청에서 사용자가 실행하지 말라고 하면 DB 실행 없이 쿼리만 바로 주고, 실행으로 확인하지 못한 쿼리는 미실행으로 표시함\" (원래 지시 2026-12-01 13:17 \"실행하지 말고 쿼리만 제공해주세요.\") · tools/VibeManager/vq-route.js:33 const args = ['-u', py, 'ask', '--text-file', inF, '--out', outF].concat(sid ? ['--id', sid] : []);",
+  "targets": [
+    "tools/VibeManager/vq-route.js",
+    "tools/VibeManager/test/t_vq_route.js"
+  ],
+  "before_after": "NO_RUN 정규식(실행하지 말, 실행 없이, 실행 금지, 쿼리만 제공/주세요)을 두고 맞으면 args 에 '--no-run' 추가. verdict 에 noRun 인자를 넣어 note 에 '사용자가 실행 금지. DB 를 실행하지 않고 미실행으로 표시' 를 붙임. '20번 실행 시 오류' 같은 글은 걸리지 않게 하고 t_vq_route.js 에 두 문장을 시험으로 추가",
+  "verify": "node --check tools/VibeManager/vq-route.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/vq-route.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "쿼리 변환, 쿼리 제공 요청에서 사용자가 실행하지 말라고 하면 DB 실행 없이 쿼리만 바로 주고, 실행으로 확인하지 못한 쿼리는 미실행으로 표시함 규칙을 tools/VibeManager/vq-route.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R332|tools/VibeManager/vq-route.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_vq_route.js"
+  ],
+  "waitNote": "앞 차례 대기: 20261202110609_SELF"
+}

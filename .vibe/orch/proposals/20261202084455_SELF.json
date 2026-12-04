@@ -3,7 +3,7 @@
   "at": "2026-12-02T08:44:55+09:00",
   "ms": 1796168695032,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "readme 도구 등록부의 cond_plan.py 진입점 표기를 run_verify 연결로 고침",
   "title": "README 도구 등록부의 cond_plan.py 진입점 표기를 run_verify 연결로 고침",
   "evidence": "tools/Harness/README.md:323 '손 실행(진입점 연결 없음)'. 이번 반영으로 run_verify.py:1535 가 실행함",
@@ -18,10 +18,108 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T13:00:20+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T13:02:21+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:59:13), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1300"
+    },
+    {
+      "at": "2026-12-03T13:02:24+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 13:03:12",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-03T13:08:10+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03 13:08:11",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203130810_SELF"
+    },
+    {
+      "at": "2026-12-03T13:08:11+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 13:02:47 grep 확인. 반영 전 323행 '| `cond_plan.py` | 체인 facts | 조회조건 계획 생성기 ...' (run_verify 표기 없음, '진입점 연결 없음' 이미 없음) → 반영 뒤 323행 '| `cond_plan.py` | 체인 facts(run_verify facts 단계, E2E 앞에서 실행 · 부분 재측정과 정적 게이트는 있는 cond_plan.json 사용) | ...'. 근거 tools/Harness/verify/run_verify.py:1608-1614 (E2E 앞 · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-03T13-02-26_20261202084455SELF_claude_orch.log",
+      "sec": 38,
+      "costUsd": 0.450746,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "tools/Harness/README.md"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261202070651_SELF_2",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796270396247,
+  "autoFp": "2abeaf9635",
+  "applyStartMs": 1796270544972,
+  "aiEndMs": 1796270584843,
+  "verifyJudge": {
+    "at": "2026-12-03T13:03:12+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1300",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796270890597,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -n 'cond_plan.py' tools/Harness/README.md → 323행 '체인 facts(run_verify facts 단계, E2E 앞에서 실행 · 부분 재측정과 정적 게이트는 있는 cond_plan.json 사용)'. 그 행의 run_verify 일치 1건, '진입점 연결 없음' 0건. 반영 전: 행에 run_verify 0건, '진입점 연결 없음' 0건(불합격) → 반영 뒤 run_verify 1건, '진입점 연결 없음' 0건(합격)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/README.md"
+    ],
+    "verify_result": "2026-12-03 13:02:47 grep 확인. 반영 전 323행 '| `cond_plan.py` | 체인 facts | 조회조건 계획 생성기 ...' (run_verify 표기 없음, '진입점 연결 없음' 이미 없음) → 반영 뒤 323행 '| `cond_plan.py` | 체인 facts(run_verify facts 단계, E2E 앞에서 실행 · 부분 재측정과 정적 게이트는 있는 cond_plan.json 사용) | ...'. 근거 tools/Harness/verify/run_verify.py:1608-1614 (E2E 앞 실행, --static·--only 는 있는 cond_plan.json 사용)",
+    "note": "개선안 evidence 의 '손 실행(진입점 연결 없음)' 문구는 반영 전 이미 행에서 빠져 있었고 run_verify 표기만 없었음. 행 2번째 칸에만 표기를 넣음. 파일 전체 '진입점 연결 없음' 44건은 다른 도구 행이라 범위 밖. README 등록부 표를 생성기가 다시 쓰는지 미확인. 다시 쓰면 이번 표기가 덮이므로 추가 확인 후보로 둠.",
+    "followups": [
+      {
+        "title": "README 도구 등록부 표 생성기가 cond_plan.py 행을 다시 쓰는지 확인",
+        "evidence": "tools/Harness/README.md:323 표가 '체인 facts', '다른 도구가 사용: ...' 같은 자동 형식으로 적혀 있음. 생성기 존재 미확인",
+        "targets": [
+          "tools/Harness/README.md 등록부 생성 스크립트(미확인)"
+        ],
+        "before_after": "전: 생성기가 run_verify 연결 표기 없이 행을 다시 쓸 수 있음(미확인). 후: 생성기가 run_verify facts 단계 연결을 표기함",
+        "verify": "생성기 실행 뒤 grep -n 'cond_plan.py' tools/Harness/README.md 에 run_verify 표기 유지. 반영 전 미측정",
+        "rollback": "생성 스크립트 사본으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202084455_SELF"
 }

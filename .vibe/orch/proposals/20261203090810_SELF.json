@@ -1,29 +1,41 @@
 {
-  "id": "20261203090810_SELF",
-  "at": "2026-12-03T09:08:10+09:00",
-  "ms": 1796256490424,
-  "source": "self",
-  "status": "pending",
-  "sig": "scpn btnitemid 실행 때 제목 없는 창 종류 기록",
-  "title": "SCP0037 btnItemId 실행 때 제목 없는 창 종류 기록",
-  "evidence": "_scen_run_windows.log:212~213 11:38:58 창 10, 11:39:28 창 6. 제목 없는 창 클래스 기록 없음",
-  "targets": [
-    "Doc/asislive/SCP0037"
-  ],
-  "before_after": "창 수만 기록 → 창 클래스와 소유 폼 기록",
-  "verify": "SCP0037 btnItemId 1회 실행 뒤 창 목록 기록. 반영 전 미측정",
-  "rollback": "기록 파일 삭제",
-  "impact": "fix",
-  "level": "",
-  "levelWhy": "",
-  "incident": "",
-  "screen": "",
-  "history": [],
-  "self": true,
-  "check": "FU",
-  "selfKey": "FU|20261201183137_SELF",
-  "kind": "fix",
-  "autoWaitMs": 1796259339682,
-  "batchWait": "B20261203_045209",
-  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+ "id": "20261203090810_SELF",
+ "at": "2026-12-03T09:08:10+09:00",
+ "ms": 1796256490424,
+ "source": "self",
+ "status": "pending",
+ "sig": "scpn btnitemid 실행 때 제목 없는 창 종류 기록",
+ "title": "SCP0037 btnItemId 실행 때 제목 없는 창 종류 기록",
+ "evidence": "_scen_run_windows.log:212~213 11:38:58 창 10, 11:39:28 창 6. 제목 없는 창 클래스 기록 없음",
+ "targets": [
+  "Doc/asislive/SCP0037"
+ ],
+ "before_after": "창 수만 기록 → 창 클래스와 소유 폼 기록",
+ "verify": "SCP0037 btnItemId 1회 실행 뒤 창 목록 기록. 반영 전 미측정",
+ "rollback": "기록 파일 삭제",
+ "impact": "fix",
+ "level": "",
+ "levelWhy": "",
+ "incident": "",
+ "screen": "",
+ "history": [
+  {
+   "at": "2026-12-03 18:26:24",
+   "by": "사용자",
+   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
+  }
+ ],
+ "self": true,
+ "check": "FU",
+ "selfKey": "FU|20261201183137_SELF",
+ "kind": "fix",
+ "autoWaitMs": 1801473984264,
+ "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+ "park": {
+  "group": "보완",
+  "at": "2026-12-03 18:26:24",
+  "by": "사용자 지시 2026-12-03 재취합",
+  "from": "미룬 항목"
+ },
+ "autoTried": false
 }

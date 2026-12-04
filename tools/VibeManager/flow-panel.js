@@ -74,6 +74,23 @@ function gateBaseline(p) {
   } catch { v = null; }
   gbCache = { ms: now, v }; return v;
 }
+// 개선안 20261201112957_SELF_2(규칙 R325 · 2026-11-25 사용자 지시): 미검증 합계만 보이지 않고 처리 대상, 담당 결정, 집계로 나눠 보인다.
+//   근거 = Doc/verify/<ID>/unverified_triage.json. 분류가 지금 원장(verify_ledger.csv)과 이번 CheckList(run_verify started) 기준일 때만 나눈 건수를 쓴다.
+//   원장 시각 = 분류가 적어 둔 ledger_mtime 과 지금 원장 파일 시각 차이 2초 이내. ledger_mtime 이 없으면 분류 시각(at)이 CheckList 시작 이후인지로 본다.
+//   어긋나면 fresh false = '분류 미갱신'(나눈 건수를 보이지 않음). 결정 = 담당 결정(decide) + 사람 확인(human).
+function triageSplit(vd, env) {
+  let t = null; try { t = JSON.parse(rd(path.join(vd, 'unverified_triage.json')).replace(/^﻿/, '')); } catch { return null; }
+  if (!t || typeof t !== 'object') return null;
+  const T = v => { const ms = Date.parse(String(v || '').replace(' ', 'T')); return Number.isFinite(ms) ? ms : NaN; };
+  let fresh, why = '';
+  const lm = Number(t.ledger_mtime); let fm = NaN; try { fm = fs.statSync(path.join(vd, 'verify_ledger.csv')).mtimeMs / 1000; } catch { }
+  if (Number.isFinite(lm) && lm > 0) { fresh = Number.isFinite(fm) && Math.abs(fm - lm) <= 2; if (!fresh) why = Number.isFinite(fm) ? '분류 뒤 원장 바뀜' : '원장 없음'; }
+  else { const ta = T(t.at), rs = T(env && env.started); fresh = Number.isFinite(ta) && Number.isFinite(rs) && ta >= rs; if (!fresh) why = '분류 시각이 CheckList 시작 전'; }
+  if (fresh && env && env.started && Number.isFinite(T(t.at)) && Number.isFinite(T(env.started)) && T(t.at) < T(env.started)) { fresh = false; why = '분류 시각이 CheckList 시작 전'; }
+  const a = t.after || {}; const n = v => Array.isArray(v) ? v.length : (Number(v) || 0);
+  const act = t.actionable != null ? n(t.actionable) : n(a.actionable);
+  return { fresh, why, at: t.at || '', 처리대상: act, 결정: n(a.decide) + n(a.human != null ? a.human : t.human), 집계: n(a.aggregate), 분류합계: a.total == null ? null : n(a.total) };
+}
 function stageStatus(p, id) {
   const g = path.join(p.genDir, id); const s = {};
   const pack = path.join(p.outDir, 'screens', id); s.pack = has(path.join(pack, `${id}_summary.md`)) ? 'ok' : (has(pack) ? 'warn' : 'none');
@@ -93,8 +110,11 @@ function stageStatus(p, id) {
   const prc = require('./recheck').pendingRecheck(vd);
   if (prc && env && env.summary) { s.chk = 'warn'; s.chkN = '재수행 전'; s.chkTip = prc.note; s.chkPending = prc; }
   else if (env && env.summary) { const sm = env.summary; const unv = cc ? cc.unverified_sheet : null; const clean = !sm.FAIL && !sm['판정필요'] && !sm['미검증'] && unv === 0 && env.state === 'completed';
-    s.chk = clean ? 'ok' : (env.state !== 'completed' || sm['미검증'] ? 'bad' : 'warn'); s.chkN = `F ${sm.FAIL}`; s.chkTip = `FAIL ${sm.FAIL} · 판정필요 ${sm['판정필요']} · 미검증 ${sm['미검증']} · 미검증 시트 ${unv == null ? '미집계' : unv} · ${env.started || ''}`;
-    s.chkCounts = { FAIL: sm.FAIL, 판정필요: sm['판정필요'], 미검증: sm['미검증'], 미검증시트: unv, started: env.started || '', state: env.state }; }
+    s.chk = clean ? 'ok' : (env.state !== 'completed' || sm['미검증'] ? 'bad' : 'warn'); s.chkN = `F ${sm.FAIL}`; const tri = triageSplit(vd, env);
+    const triTxt = !tri ? '' : tri.fresh ? ` (처리 대상 ${tri['처리대상']} · 결정 ${tri['결정']} · 집계 ${tri['집계']})` : ` (분류 미갱신: ${tri.why})`;
+    s.chkTip = `FAIL ${sm.FAIL} · 판정필요 ${sm['판정필요']} · 미검증 ${sm['미검증']}${triTxt} · 미검증 시트 ${unv == null ? '미집계' : unv} · ${env.started || ''}`;
+    s.chkCounts = { FAIL: sm.FAIL, 판정필요: sm['판정필요'], 미검증: sm['미검증'], 미검증시트: unv, started: env.started || '', state: env.state };
+    if (tri) Object.assign(s.chkCounts, tri.fresh ? { 처리대상: tri['처리대상'], 결정: tri['결정'], 집계: tri['집계'], 분류시각: tri.at } : { 분류: '분류 미갱신', 분류사유: tri.why, 분류시각: tri.at }); }
   else s.chk = 'none';
   const fxF = path.join(vd, 'fixlist.csv');
   if (has(fxF)) { const rows = csvObjs(fxF).filter(r => (r.action_needed || '').toUpperCase() === 'Y'); const open = rows.filter(r => !/^(적용|검증완료)/.test(r.status || '')).length; s.repair = !rows.length || !open ? 'ok' : (open < rows.length ? 'warn' : 'bad'); s.repairN = `${rows.length - open}/${rows.length}`; s.repairTip = `조치 필요 ${rows.length} · 처리 ${rows.length - open} · 남음 ${open}`; s.fixOpen = open; s.fixTot = rows.length; }
@@ -317,7 +337,7 @@ let panel = null;
 function open(api) {
   const render = (filter) => {
     const p = api.paths(); const rows = loadRows(p, filter);
-    panel.webview.html = html(p, rows, filter); panel._rows = rows;
+    panel.webview.html = require('./tiptheme').inject(html(p, rows, filter)); panel._rows = rows;
   };
   if (panel) { panel.reveal(); render(panel._filter || ''); return; }
   panel = vscode.window.createWebviewPanel('vibeManager.flow', 'NSCM FLOW 진척, Vibe Manager ' + require('./package.json').version, vscode.ViewColumn.One, { enableScripts: true, retainContextWhenHidden: true });
@@ -326,7 +346,7 @@ function open(api) {
     const p = api.paths();
     if (m.type === 'refresh') { panel._filter = m.filter || ''; render(panel._filter); }
     else if (m.type === 'task') await api.runTaskById(m.task, { id: m.id, ids: m.id, dir: pageDirOf(p, m.id) });
-    else if (m.type === 'pipeline') { if (!(await require('./workbench').runFlowEnd(m.id))) vscode.window.showWarningMessage('Vibe_Manager: Workbench 를 열 수 없어 Batch Run 을 실행하지 못했습니다'); } // 2026-10-22: 기존 화면 🚒 / 새 화면 🚀
+    else if (m.type === 'pipeline') { if (!(await require('./workbench').runFlowEnd(m.id))) vscode.window.showWarningMessage('Vibe_Manager: VMU 를 열 수 없어 Batch Run 을 실행하지 못했습니다'); } // 2026-10-22: 기존 화면 🚒 / 새 화면 🚀
     else if (m.type === 'open') api.openPath(path.join(p.genDir, m.id));
     else if (m.type === 'csv') { const out = path.join(p.vibeDir, 'reports', `flow_${require('./history').nowLocal().slice(0, 10)}.csv`); fs.mkdirSync(path.dirname(out), { recursive: true }); const rows = panel._rows || []; const head = ['id', 'asis', 'title', 'status', ...STAGES.map(s => s.key), 'dod', 'pipeline']; fs.writeFileSync(out, '﻿' + [head.join(','), ...rows.map(r => [r.id, r.asis, r.title, r.status, ...STAGES.map(s => r.s[s.key]), r.s.dod, r.s.pipeline].map(v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`).join(','))].join('\n'), 'utf8'); vscode.window.showInformationMessage(`FLOW CSV → ${out}`); }
   });
@@ -337,4 +357,4 @@ function refresh() { if (panel) open._api && open(open._api); }
 // 워크벤치 내부 탭용: 전체 HTML 문서가 아닌 콘텐츠 영역만 반환
 function innerHtml(p, filter) { return body(p, loadRows(p, filter), filter, {}); }
 
-module.exports = { open, html, refresh, STAGES, COLS, stageStatus, targets, screenRules, innerHtml, FLOW_CSS };
+module.exports = { open, html, refresh, STAGES, COLS, stageStatus, triageSplit, targets, screenRules, innerHtml, FLOW_CSS };

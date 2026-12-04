@@ -7,8 +7,8 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 209,
-  "at": "2026-12-02T05:48:51.275Z",
+  "dur": 177,
+  "at": "2026-12-03T13:22:04.806Z",
   "user": "minyonglee1",
   "test": "G4 조회조건 팝업 버튼(BTN) = AS-IS 버튼 → TO-BE 칸 버튼"
  },
@@ -20,8 +20,8 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 243,
-  "at": "2026-12-02T05:48:51.281Z",
+  "dur": 194,
+  "at": "2026-12-03T13:22:04.843Z",
   "user": "minyonglee1",
   "test": "G4 조회조건 팝업 버튼(BTN) = AS-IS 버튼 → TO-BE 칸 버튼"
  }

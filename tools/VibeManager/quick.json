@@ -1425,6 +1425,26 @@
           "sub_en": "Analysis & Docs",
           "sub_icon": "🔭",
           "hint": "회신 파일 = 클라우드에서 받은 실행 결과(log, txt, lst, html, 이름에 _RESULT 가 든 파일)를 Doc/PERF_점검/BATCH/<모듈> 폴더에 넣고 실행. 보낸 쿼리 기록(_statements.json)과 맞춰 보낸 쿼리 파일마다 <쿼리 파일 이름>_회신정리.xlsx 1개. 끝 표지가 없는 회차가 있으면 끝난 블록을 건너뛰는 <쿼리 파일 이름>_일괄_이어서.sql 을 만듦(DB 에 쓰지 않음).",
+          "jobInputs": [
+            {
+              "name": "replies",
+              "label": "회신 파일(여러 개, 안 고르면 폴더의 *_RESULT*)",
+              "label_en": "Reply files (multiple, default folder *_RESULT*)",
+              "type": "file",
+              "filters": {
+                "회신 결과": [
+                  "log",
+                  "txt",
+                  "lst",
+                  "html",
+                  "htm"
+                ]
+              },
+              "multi": true,
+              "optional": true
+            }
+          ],
+          "inputsFile": "Doc/PERF_점검/BATCH/${id}/_reply_inputs.json",
           "steps": [
             {
               "task": "PF.batchReply",
@@ -1450,6 +1470,26 @@
           "sub_en": "Analysis & Docs",
           "sub_icon": "🔭",
           "hint": "회신 파일 = 클라우드에서 받은 실행 결과(log, txt, lst, html, 이름에 _RESULT 가 든 파일)를 Doc/PERF_점검/UI/<화면ID> 폴더에 넣고 실행. 보낸 쿼리 기록(_statements.json)과 맞춰 보낸 쿼리 파일마다 <쿼리 파일 이름>_회신정리.xlsx 1개. 끝 표지가 없는 회차가 있으면 끝난 블록을 건너뛰는 <쿼리 파일 이름>_일괄_이어서.sql 을 만듦(DB 에 쓰지 않음).",
+          "jobInputs": [
+            {
+              "name": "replies",
+              "label": "회신 파일(여러 개, 안 고르면 폴더의 *_RESULT*)",
+              "label_en": "Reply files (multiple, default folder *_RESULT*)",
+              "type": "file",
+              "filters": {
+                "회신 결과": [
+                  "log",
+                  "txt",
+                  "lst",
+                  "html",
+                  "htm"
+                ]
+              },
+              "multi": true,
+              "optional": true
+            }
+          ],
+          "inputsFile": "Doc/PERF_점검/UI/${id}/_reply_inputs.json",
           "steps": [
             {
               "task": "PF.uiReply",
@@ -2558,16 +2598,11 @@
       "title": "Overview & Reports",
       "items": [
         {
-          "label": "🧰 Workbench",
+          "label": "🎼 VMO (기능, 감시)",
           "kind": "command",
-          "command": "vibeManager.openWorkbench",
-          "label_en": "🧰 Workbench"
-        },
-        {
-          "label": "➕ 새 창 (멀티)",
-          "kind": "command",
-          "command": "vibeManager.openWorkbenchNew",
-          "label_en": "➕ New Window (multi)"
+          "command": "vibeManager.openOrchestra",
+          "label_en": "🎼 VMO",
+          "hint": "서버, Source Download, Source Backup, BE/FE Log, 상황판, 사건, 개선안, 에이전트"
         },
         {
           "label": "🗂️ VMW (업무 작업 · 화면 여러 개 일괄)",
@@ -2577,11 +2612,23 @@
           "hint": "업무 1개(문서 생성, CheckList 등)를 골라 화면 여러 개에 순차 실행. 이어서 실행, 실패분만 다시"
         },
         {
-          "label": "🎼 VMO (기능, 감시)",
+          "label": "🧰 VMU",
           "kind": "command",
-          "command": "vibeManager.openOrchestra",
-          "label_en": "🎼 VMO",
-          "hint": "서버, Source Download, Source Backup, BE/FE Log, 상황판, 사건, 개선안, 에이전트"
+          "command": "vibeManager.openWorkbench",
+          "label_en": "🧰 VMU"
+        },
+        {
+          "label": "➕ 새 창 (멀티)",
+          "kind": "command",
+          "command": "vibeManager.openWorkbenchNew",
+          "label_en": "➕ New Window (multi)"
+        },
+        {
+          "label": "🧭 VMA (화면 ID 없이 BATCH JOB, VM 작업)",
+          "kind": "command",
+          "command": "vibeManager.openWorkbenchFree",
+          "label_en": "🧭 VMA (no screen ID)",
+          "hint": "화면 ID 없이 BATCH JOB, VM, VMO, 도구 작업을 AI Agent 로 진행. 창 이름 VMA - 간단명칭"
         },
         {
           "label": "🛰️ 전환 흐름 대시보드",
@@ -2594,7 +2641,7 @@
           "label": "📶 FLOW 진척",
           "kind": "flowtab",
           "label_en": "📶 FLOW Progress",
-          "hint": "화면별 단계 진척(파싱→…→E2E 4단계)을 Workbench 탭으로 연다(1.9.0: 고정 탭에서 제외, 닫을 수 있음)"
+          "hint": "화면별 단계 진척(파싱→…→E2E 4단계)을 VMU 탭으로 연다(1.9.0: 고정 탭에서 제외, 닫을 수 있음)"
         },
         {
           "label": "🕒 Revision (일자별/화면별 · 수정 전후 비교)",

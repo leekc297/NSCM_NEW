@@ -1,0 +1,284 @@
+{
+  "bundle": "B2",
+  "made": "2026-12-04 07:21:31",
+  "repo": "C:\\Projects\\NSCM",
+  "source": "changed_files 20261202234726_SELF, 20261202234727_SELF. 반영 전 사본 = git 008e3d077 판(cat-file --filters)",
+  "rule": "sha256 = 파일 바이트 전체. 사본 = backup/<상대 경로>. exists false = 원장 때 없던 파일(되돌리기 때 삭제)",
+  "title": "묶음2 E2E",
+  "pre_rev": "008e3d077",
+  "count": 45,
+  "exists": 45,
+  "files": [
+    {
+      "file": "tools/E2E/extract-role-users.py",
+      "exists": true,
+      "sha256": "bafbe96152e6a944d3f00270c2ab6d1fe986e3de113bfc8611af3ce0fc759009",
+      "size": 9414
+    },
+    {
+      "file": "tools/E2E/fixtures/test.ts",
+      "exists": true,
+      "sha256": "3a51186d6d9bbd526241826a53e18ef836e35f3ee62cb8348add44a4b4fe7d42",
+      "size": 35004
+    },
+    {
+      "file": "tools/E2E/gen-e2e.js",
+      "exists": true,
+      "sha256": "947997a0a87c3231b57d82e8c191f514d7fa37e80516037db88eef43dd7912a5",
+      "size": 71318
+    },
+    {
+      "file": "tools/E2E/lib/asisdelete.selftest.js",
+      "exists": true,
+      "sha256": "13ff4a1c45fcf62bf9e746de5c3120905cd29248bb44bb3cca2d0a26ee5f9441",
+      "size": 4698
+    },
+    {
+      "file": "tools/E2E/lib/btnmodal.selftest.js",
+      "exists": true,
+      "sha256": "46d1d5cd41fbfbe978c497307a3d817d7119846408296351e934df2508457272",
+      "size": 2707
+    },
+    {
+      "file": "tools/E2E/lib/btnpopup.selftest.js",
+      "exists": true,
+      "sha256": "fb44680d494e403dd1ce7f1eeecf9f225ff4a207f62069ad4cf6d3af4e690593",
+      "size": 7378
+    },
+    {
+      "file": "tools/E2E/lib/cellclear.selftest.js",
+      "exists": true,
+      "sha256": "d5acab37b411f75b244bcf546aa0abc72200ec748059c750cc3c5bb69a3a8ddf",
+      "size": 2511
+    },
+    {
+      "file": "tools/E2E/lib/celledit.selftest.js",
+      "exists": true,
+      "sha256": "39bfb239193c470875116ad16a30f651e928008c57373cc0e191d2b37dd2118a",
+      "size": 2079
+    },
+    {
+      "file": "tools/E2E/lib/cellfill.selftest.js",
+      "exists": true,
+      "sha256": "95837e68733322dec14b299cda0d1689e96dc5d488d89a5e04ac771b2d5bd09f",
+      "size": 1593
+    },
+    {
+      "file": "tools/E2E/lib/colsetting.selftest.js",
+      "exists": true,
+      "sha256": "63424d5cdaa93dee33f532008a8d7f77ef70be05d2a7efd75f10bb93a0c8ab0e",
+      "size": 2840
+    },
+    {
+      "file": "tools/E2E/lib/condcol.selftest.js",
+      "exists": true,
+      "sha256": "65b8b0609601e086f4888f870ebf423aec0ff401f023f15c62aa0bc8d64e78d8",
+      "size": 1964
+    },
+    {
+      "file": "tools/E2E/lib/condeval.selftest.js",
+      "exists": true,
+      "sha256": "384019900fc713437ece8dc150ccd8a83afd3f4dcf2c7b565658ceaebf88cd9a",
+      "size": 9617
+    },
+    {
+      "file": "tools/E2E/lib/condmemo.selftest.js",
+      "exists": true,
+      "sha256": "fe4c400869fda7c7fc2952af978ac44b6b58de14afa452588f94987ab8522233",
+      "size": 5812
+    },
+    {
+      "file": "tools/E2E/lib/condplan.selftest.js",
+      "exists": true,
+      "sha256": "af6c8d4f9499dc6089aed1c428144c2d3608d5c3a1823b2f514809076f59bfdc",
+      "size": 9320
+    },
+    {
+      "file": "tools/E2E/lib/disp2.selftest.js",
+      "exists": true,
+      "sha256": "f8f44c1bc11afc25a9d1cdbba5f8c89f676f452fa16be217e3d9accfcb39d13a",
+      "size": 5684
+    },
+    {
+      "file": "tools/E2E/lib/docui.selftest.js",
+      "exists": true,
+      "sha256": "f7dae44e30bc136951c725a33cbcfbbcbe107343075d97e3dc72c47a0ab4f23b",
+      "size": 1830
+    },
+    {
+      "file": "tools/E2E/lib/dynperiod.selftest.js",
+      "exists": true,
+      "sha256": "fb4317fd08287bab8baaf3252ed244a9cd63c24f6edddd0a95578c360c5b1600",
+      "size": 2585
+    },
+    {
+      "file": "tools/E2E/lib/exceldl.selftest.js",
+      "exists": true,
+      "sha256": "0981696e7b3494eda556739b497a1913e031df9af2745151278ed77489394367",
+      "size": 1760
+    },
+    {
+      "file": "tools/E2E/lib/extrabtn.selftest.js",
+      "exists": true,
+      "sha256": "b8e23a67c2b3f8516c0ec62578e1765516c650108c85c9cb53c2749556e7404d",
+      "size": 1576
+    },
+    {
+      "file": "tools/E2E/lib/filterkeep.selftest.js",
+      "exists": true,
+      "sha256": "a095e96247a4d7459b604d52d803046a8a5b4f26dbfb2915cf2c6f041cba4701",
+      "size": 1534
+    },
+    {
+      "file": "tools/E2E/lib/griddisp.selftest.js",
+      "exists": true,
+      "sha256": "b174094621bac7b69bd3b4b9180da7dd756abe6781cc6b91cfa914728a8a8c8c",
+      "size": 8594
+    },
+    {
+      "file": "tools/E2E/lib/inputcheck.selftest.js",
+      "exists": true,
+      "sha256": "ef2716ae92d8d0031ed4e9e3dc4de6dc3022179efc6fee070e2be87d5dc2165c",
+      "size": 3067
+    },
+    {
+      "file": "tools/E2E/lib/insertrowconds.selftest.js",
+      "exists": true,
+      "sha256": "e81f4bbe9a677a329c0441b998107fd3f5f60a196d363cf7fbeb0979e4bf4ff2",
+      "size": 4140
+    },
+    {
+      "file": "tools/E2E/lib/langlock.selftest.js",
+      "exists": true,
+      "sha256": "17ee2104ab2ad7b70220512fb03ef03d2889b4b098aec6603104bff15e1a4be7",
+      "size": 3186
+    },
+    {
+      "file": "tools/E2E/lib/layout2.selftest.js",
+      "exists": true,
+      "sha256": "6baae044a42d9d5b769f7e3c6f5aa39cb4bef6f8d18f2593735063df973beafd",
+      "size": 4030
+    },
+    {
+      "file": "tools/E2E/lib/lookupguard.selftest.js",
+      "exists": true,
+      "sha256": "74072cffb3b1949939b7d925036b826e9693c9f0ea9b1f29bb48b9919fced705",
+      "size": 3426
+    },
+    {
+      "file": "tools/E2E/lib/multisel.selftest.js",
+      "exists": true,
+      "sha256": "830e400f6cba0a30b1080187bacfb277983d9c71bad63d8513bc30eb3d92f4fb",
+      "size": 2128
+    },
+    {
+      "file": "tools/E2E/lib/newrow.selftest.js",
+      "exists": true,
+      "sha256": "37ef45de04575feaef876aa084f0a69dec149807b3668de0f372802534c74af2",
+      "size": 2900
+    },
+    {
+      "file": "tools/E2E/lib/nscm.required.selftest.js",
+      "exists": true,
+      "sha256": "5761976a3c496fe1df92649c9dea525e6f41035c36f43a68d646573454fbf3d8",
+      "size": 1882
+    },
+    {
+      "file": "tools/E2E/lib/numguard.selftest.js",
+      "exists": true,
+      "sha256": "27a9d9ae73f0669de04ecd711dbba0ccf83a9d33936091f6b83a46a5c4d7dd22",
+      "size": 4422
+    },
+    {
+      "file": "tools/E2E/lib/pagereg.selftest.js",
+      "exists": true,
+      "sha256": "49d54907332f225df9c8e67043cac753404316ae883bbc29ac971336a52feaef",
+      "size": 10207
+    },
+    {
+      "file": "tools/E2E/lib/periodasis.selftest.js",
+      "exists": true,
+      "sha256": "a95f8b6145594dc1148416937197b1d66adde239edbd3a537b2234096e23784a",
+      "size": 1854
+    },
+    {
+      "file": "tools/E2E/lib/popk3.selftest.js",
+      "exists": true,
+      "sha256": "8955d09ebcf1fa2f198418749936a4a7970fc161ae0ef5ea6b1ef46ac05df88d",
+      "size": 8329
+    },
+    {
+      "file": "tools/E2E/lib/rowlink.selftest.js",
+      "exists": true,
+      "sha256": "dbd9a9436ed0942c0c1571cb7b3aa672cf8f211130137a7b91d9462979393fe9",
+      "size": 1979
+    },
+    {
+      "file": "tools/E2E/lib/rowstate.selftest.js",
+      "exists": true,
+      "sha256": "340fd473bc27120d7f5c4ac42b5ea6639bc0f8a133f8dccfda05174dbac6cd6a",
+      "size": 4840
+    },
+    {
+      "file": "tools/E2E/lib/savecheck.selftest.js",
+      "exists": true,
+      "sha256": "3b35a71873f0b51ad985cd6595cfd61cb3bf5867083b1a9b01f4ee2be6ceaefa",
+      "size": 4984
+    },
+    {
+      "file": "tools/E2E/lib/savehist.selftest.js",
+      "exists": true,
+      "sha256": "4a089918ebc3040c64c4506b5ef85b57bbea97399261491a801b46a748b00db5",
+      "size": 3136
+    },
+    {
+      "file": "tools/E2E/lib/savepath.selftest.js",
+      "exists": true,
+      "sha256": "e6c4336d72cc2e477b7ddbfe5df9a937296629bd4c23c20f63b1652c829f8d5c",
+      "size": 3218
+    },
+    {
+      "file": "tools/E2E/lib/scenario.selftest.js",
+      "exists": true,
+      "sha256": "0071f30a1618a7788dd0a45f2193c6987a388f6a554f65a2b869000c3b99e7aa",
+      "size": 7334
+    },
+    {
+      "file": "tools/E2E/lib/shellcheck.selftest.js",
+      "exists": true,
+      "sha256": "a4ec851357caf0576a1d77a3710094ac98f7e0d64a305ec83cc979f2a088eaa8",
+      "size": 3931
+    },
+    {
+      "file": "tools/E2E/lib/snap.selftest.js",
+      "exists": true,
+      "sha256": "37f489e4cd4bb0e30898042ff04c6aa76b08a2db74d9e1946c48a6e0c019721b",
+      "size": 2680
+    },
+    {
+      "file": "tools/E2E/lib/sumcheck.selftest.js",
+      "exists": true,
+      "sha256": "81f0fd5974c9f0600f93a92bc7375e1eb55c7f2cec2ca1dbc7e78af6e62a6ca5",
+      "size": 1335
+    },
+    {
+      "file": "tools/E2E/lib/viewcheck.selftest.js",
+      "exists": true,
+      "sha256": "bade8907af60b8884c3ec8d778482c4e0b1e07378b538d3d6e87e5753bf88dd8",
+      "size": 2787
+    },
+    {
+      "file": "tools/E2E/playwright.config.ts",
+      "exists": true,
+      "sha256": "029c868e93c92ceea7b2f1310410d832d30a729aa28a72577e1ebdb00495e2fc",
+      "size": 8263
+    },
+    {
+      "file": "tools/E2E/video_keep.js",
+      "exists": true,
+      "sha256": "7cce9c5d60d5fb4b09e3cf333a24c7207fa53cb1173608f60c55e23746a1e3d5",
+      "size": 5995
+    }
+  ],
+  "excluded": []
+}

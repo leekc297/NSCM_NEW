@@ -1,0 +1,94 @@
+{
+  "bundle": "B5",
+  "started": "2026-12-04 07:35:28",
+  "ended": "2026-12-04 07:38:17",
+  "order": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "ledger_changed_files": 12,
+  "changed_files": [
+    "tools/Docs/doc_style.py",
+    "tools/Docs/make_docs.py",
+    "tools/Docs/make_testcases.py",
+    "tools/Docs/md2xlsx.py",
+    "tools/Docs/ops_manual.py",
+    "tools/Docs/ops_struct.py",
+    "tools/Docs/ops_tobe.py",
+    "tools/Docs/screen_status.py",
+    "tools/Docs/ui_design.py",
+    "tools/Docs/ui_design_lookup.py",
+    "tools/Docs/user_manual.py",
+    "tools/Docs/vm_intro.py"
+  ],
+  "gates": [
+    {
+      "gate": 1,
+      "title": "VM 시험 run_all.js",
+      "pass": true,
+      "file": "gate1.json"
+    },
+    {
+      "gate": 2,
+      "title": "engine_selfcheck.py, inventory_check.py",
+      "pass": true,
+      "file": "gate2.json"
+    },
+    {
+      "gate": 3,
+      "title": "paths() 값 전후 비교",
+      "pass": false,
+      "file": "gate3.json"
+    },
+    {
+      "gate": 4,
+      "title": "Fact Pack 재생성 해시",
+      "pass": false,
+      "file": "gate4.json"
+    },
+    {
+      "gate": 5,
+      "title": "원장 재생성 행 비교",
+      "pass": true,
+      "file": "gate5.json"
+    }
+  ],
+  "check_mode": true,
+  "merged": "확인 모드(--check)는 첫 실패에서 멈춤. 실패 뒤 남은 게이트를 하나씩 이어 돌려 합침(개선안 20261204031256_SELF). 앞 실행 요약 summary_g123.json",
+  "runs": [
+    {
+      "started": "2026-12-04 07:35:28",
+      "ended": "2026-12-04 07:37:27",
+      "gates": [
+        1,
+        2,
+        3
+      ],
+      "failed_gate": 3
+    },
+    {
+      "started": "2026-12-04 07:37:27",
+      "ended": "2026-12-04 07:37:46",
+      "gates": [
+        4
+      ],
+      "failed_gate": 4
+    },
+    {
+      "started": "2026-12-04 07:37:46",
+      "ended": "2026-12-04 07:38:17",
+      "gates": [
+        5
+      ],
+      "failed_gate": null
+    }
+  ],
+  "failed_gates": [
+    3,
+    4
+  ],
+  "pass": false
+}

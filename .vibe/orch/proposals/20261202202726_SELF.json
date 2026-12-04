@@ -3,7 +3,7 @@
   "at": "2026-12-02T20:27:26+09:00",
   "ms": 1796210846706,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "report.md 미측정 목록의 항목 n 반영 중 줄과 판정 절 갱신",
   "title": "REPORT.md 미측정 목록의 항목 16 '반영 중' 줄과 판정 절 갱신",
   "evidence": "REPORT.md 12줄, 92줄은 changed_outside.md, git_same.md 값을 '반영 중'으로 적음. 두 파일은 19:47~19:48 판정 절 작성 끝",
@@ -18,10 +18,111 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T11:28:22+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T11:32:51+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 180/182개 파일 통과(PASS 4312, FAIL 3)(시험 다시 잼: 앞 S2 도중 변경(VM 밖 파일 변경: vm/user_checks.json, vm/user_rules.json)), 정의 정합 통과, 문장 규칙 위반 0, 점검 도중 VM 파일이 계속 바뀜(3회), 재측정 필요 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261203_self1128"
+    },
+    {
+      "at": "2026-12-03T11:32:56+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 11:33:50",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-03T11:36:22+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 182/182개 파일 통과(PASS 4315, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03 11:36:23",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203113622_SELF"
+    },
+    {
+      "at": "2026-12-03T11:36:23+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. python -c 절별 count('반영 중'): 반영 전(2026-12-03 11:33:13) 판정 1, 미측정 목록 1 → 반영 뒤(11:33:28) 판정 0, 미측정 목록 0. 파일 전체 2건 남음(43줄 거절 조건 'VMO 반영 중 안' 원래 문구, 108줄 걸린 시간 표 = 대상 밖). 줄바꿈 LF 110, CR 0(백업 CR 0과 같음) · 변경 6개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/orch-usercheck.js.style.csv, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/test/t_batch_dep_stall.js",
+      "log": ".vibe\\logs\\2026-12-03T11-32-56_20261202202726SELF_claude_orch.log",
+      "sec": 47,
+      "costUsd": 0.5891449000000001,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "Doc/vm_multi_project/p2/REPORT.md",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_batch_dep_stall.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261202171801_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796264875196,
+  "autoFp": "1e0a2e16d6",
+  "applyStartMs": 1796265176040,
+  "verifyJudge": {
+    "at": "2026-12-03T11:33:50+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 182/182개 파일 통과(PASS 4315, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261203_self1128",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796265382189,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python 으로 REPORT.md '## 판정', '## 미측정 목록' 절의 '반영 중' 수 셈. 반영 전 11:33:13 판정 1, 미측정 목록 1 → 반영 뒤 11:33:28 판정 0, 미측정 목록 0"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p2/REPORT.md"
+    ],
+    "verify_result": "python -c 절별 count('반영 중'): 반영 전(2026-12-03 11:33:13) 판정 1, 미측정 목록 1 → 반영 뒤(11:33:28) 판정 0, 미측정 목록 0. 파일 전체 2건 남음(43줄 거절 조건 'VMO 반영 중 안' 원래 문구, 108줄 걸린 시간 표 = 대상 밖). 줄바꿈 LF 110, CR 0(백업 CR 0과 같음)",
+    "note": "12줄을 3줄로 교체: changed_outside.md 판정 절(P2 산출 21건, 그 밖 448줄 P2 실패 사유 0), git_same.md(url, pushurl 변경 0, push 0, fetch 0, project.json git 항목 sha256 전후 같음), GATE_PASS 2026-12-02 20:26:53 작성 1줄. 92줄은 측정 끝남과 두 파일 값 인용으로 교체.",
+    "followups": [
+      {
+        "title": "REPORT.md 걸린 시간 표의 항목 16 행 '다시 반영 중' 갱신",
+        "evidence": "REPORT.md 108줄(반영 뒤 기준 110줄) '20261202194314_SELF 로 다시 반영 중'. changed_outside.md, git_same.md 는 19:46:32~19:47:56 측정 끝남",
+        "targets": [
+          "Doc/vm_multi_project/p2/REPORT.md"
+        ],
+        "before_after": "'다시 반영 중' → 20261202194314_SELF 반영 끝 시각과 소요(proposals json applyStartMs, appliedMs)",
+        "verify": "REPORT.md 전체 '반영 중' 수 = 1(43줄 거절 조건만). 지금 2",
+        "rollback": "REPORT.md 해당 줄 원복",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202202726_SELF"
 }

@@ -3,7 +3,7 @@
   "at": "2026-12-02T13:29:21+09:00",
   "ms": 1796185761483,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "sn|newdet|batchgateblocked",
   "title": "사용자 지적 감지기 추가 U41 batchGateBlocked: VMO BATCH JOB 요청 13건(P1~P13)이 대기에만 있고 실행되지 않음. 앞 요청(B20261202_103955) 마무리 때 GATE",
   "evidence": "사용자 지적(2026-12-02T13:17:54+09:00) \"VMO 의 BATCHJOB 이 대기에만 있고 미수행 상태인데, 어느 시점에 실행이 되나요?\"",
@@ -36,7 +36,51 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T11:27:56+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T11:32:12+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 180/182개 파일 통과(PASS 4312, FAIL 3)(시험 다시 잼: 앞 S2 도중 변경(VM 밖 파일 변경: vm/user_checks.json, vm/user_rules.json)), 정의 정합 통과, 문장 규칙 위반 0, 점검 도중 VM 파일이 계속 바뀜(3회), 재측정 필요 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261203_self1127"
+    },
+    {
+      "at": "2026-12-03T11:32:16+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T11:33:59+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: batchGateBlocked 감지기(orch-usercheck.js:1111~1133), user_checks.json U41 detector batchGateBlocked, status active, t_orch_usercheck.js:820~839 의 U41 표본이 이미 들어가 있어 고치지 않음. 반영된 판정은 gate_blocked.jsonl 24시). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-03T11:36:27+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 182/182개 파일 통과(PASS 4315, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T11:36:27+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 11:33:35 실행. node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS(exit 0). 반영 전과 반영 뒤가 같음(변경 0건). node --check tools/VibeManager/orch-usercheck.js → 출력 없음, exit 0. python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet → 'orch-usercheck.js | 문장  · 변경 8개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/orch-usercheck.js.style.csv, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/test/t_batch_dep_stall.js",
+      "log": ".vibe\\logs\\2026-12-03T11-32-18_20261202132921SELF_claude_orch.log",
+      "sec": 95,
+      "costUsd": 0.6874904999999999,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "Doc/vm_multi_project/p0/P0_REPORT.md",
+        "Doc/vm_multi_project/p2/REPORT.md",
+        "tools/VibeManager/orch-selfcheck.js",
+        "Doc/vm_multi_project/p2/p2_paths3.js",
+        "tools/VibeManager/test/t_batch_dep_stall.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "S13",
   "selfKey": "S13|U41",
@@ -59,5 +103,44 @@
     "tools/VibeManager/test/t_u33_consult.js",
     "tools/VibeManager/test/t_usercheck_u17_u28.js"
   ],
-  "waitNote": "앞 차례 대기: 20261202165312_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796264872573,
+  "autoFp": "1e0a2e16d6",
+  "applyStartMs": 1796265136384,
+  "verifyJudge": {
+    "at": "2026-12-03T11:33:59+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 182/182개 파일 통과(PASS 4315, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261203_self1127",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796265386973,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → exit 0, 마지막 줄 ALL PASS. U41 통과 표본(GATE 파일 있음 = 0, 만들 요청 있음 = 0, 진행 중 BATCH JOB 이 만듦 = 0, 기다리는 요청 없음 = 0, 처음 봄 = 0, 9분 = 0, batchMode false = 판정 안 함 등) 10건과 실패 표본(gate_blocked 줄 + p4/GATE_PASS 없음 = 실패 1, 막힌 요청 11분 = 실패 1) 2건 PASS, '원장 U41 ... active + 감지기 함수 있음' PASS"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-03 11:33:35 실행. node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS(exit 0). 반영 전과 반영 뒤가 같음(변경 0건). node --check tools/VibeManager/orch-usercheck.js → 출력 없음, exit 0. python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet → 'orch-usercheck.js | 문장 290 | 위반 0 | 제외 1'(반영 전 0 → 반영 뒤 0)",
+    "note": "batchGateBlocked 감지기(orch-usercheck.js:1111~1133), user_checks.json U41 detector batchGateBlocked, status active, t_orch_usercheck.js:820~839 의 U41 표본이 이미 들어가 있어 고치지 않음. 반영된 판정은 gate_blocked.jsonl 24시간 줄 또는 막힌 요청을 처음 본 시각에서 10분 경과를 기준으로 함. batch_history.jsonl 마무리 시각은 읽지 않음. 개선안 before_after 와 막힌 시점 기준이 다르고 맞출지는 미결. 시험 파일 16개는 before_after 에 변경 내용이 없어 손대지 않음. 전체 시험 run_all.js 는 지시대로 실행 안 함"
+  },
+  "snap": "prop_20261202132921_SELF"
 }

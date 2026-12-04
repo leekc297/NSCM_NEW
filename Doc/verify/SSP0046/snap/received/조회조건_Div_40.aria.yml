@@ -10,9 +10,9 @@
 - button "Open"
 - img
 - text: Period
-- textbox "YYYY.MM.DD" [disabled]: 2026.12.02
+- textbox "YYYY.MM.DD" [disabled]: 2026.12.03
 - text: ~
-- textbox "YYYY.MM.DD" [disabled]: 2027.01.26
+- textbox "YYYY.MM.DD" [disabled]: 2027.01.27
 - text: Sales Site
 - combobox "ALL"
 - button "Open"

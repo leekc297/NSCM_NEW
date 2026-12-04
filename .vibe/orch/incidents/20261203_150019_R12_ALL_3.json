@@ -1,0 +1,34 @@
+{
+  "id": "20261203_150019_R12_ALL_3",
+  "at": "2026-12-03T15:00:19+09:00",
+  "ms": 1796277619608,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U8 VMO prop 화면 표시 누락",
+  "screen": "",
+  "sig": "R12|S13|U8|prop",
+  "count": 1,
+  "repeat": null,
+  "detail": "2026-12-03 14:54 화면이 받은 최신 활동 2026-12-03T14:41:54+09:00 · 원본 최신 2026-12-03T14:53:53+09:00 (20261201160652_VISION) · 받은 100건 / 원본 1396건",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U8|prop",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "open",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-04T02:54:54+09:00",
+      "by": "VMO",
+      "what": "에이전트 담당 아님: 규칙 R12 은 agentRules(R1, R2, R3, R4, R5, R10, R11, R13, R14) 밖. 사건은 열린 채 둠"
+    }
+  ],
+  "handler": {
+    "by": "vision",
+    "ref": "20261204025953_VISION",
+    "at": "2026-12-04T02:59:54+09:00"
+  },
+  "progressAt": "2026-12-04T02:59:54+09:00"
+}

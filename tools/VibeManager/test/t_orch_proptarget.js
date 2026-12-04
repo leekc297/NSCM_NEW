@@ -58,7 +58,7 @@ try {
 
   // ⑥
   const S6 = '.claude/settings.json(hook 등록, 승인)'; const e6 = sc.autoEligible({ impact: 'fix', title: 'hook', targets: [S6] });
-  chk("⑥ '.claude/settings.json(hook 등록, 승인)' = sessionOnly 와 autoEligible 이 같은 경로", sc.sessionOnly({ targets: [S6] }).join() === '.claude/settings.json' && e6.ok === false && /^\.claude\/settings\.json 는 /.test(e6.why), e6);
+  chk("⑥ '.claude/settings.json(hook 등록, 승인)' = sessionOnly 와 autoEligible 이 같은 경로", sc.sessionOnly({ targets: [S6] }).join() === '.claude/settings.json' && (sc.allowSession() ? e6.ok === true : (e6.ok === false && /^\.claude\/settings\.json 는 /.test(e6.why))), e6); // 2026-12-04 전체 자동(금지 목록에 settings 없음) = 자동 반영
 
   // 병렬 판정(orch-batch noPar)
   ob.init({ paths: () => p });

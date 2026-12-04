@@ -1,0 +1,10 @@
+[lockfacts_regen] 52화면 · 실패 0 · 행 수 차이 0 · 바뀐 칸 20 {'DMF0043': 20} · UNKNOWN 80 → 80 · RAW 규칙 208 → 206 · RAW 원자 859 → 857 · 근사 범위 51 → 51 · 칸 미해석 2 → 2 → .vibe\orch\selfcheck\lockfacts_regen.json
+   20 NONE/COND → NONE/COND
+   예 DMF0043 ContributeSalesList.EDIT_FLAG: RULES:[{"g": "RAW(usrHis.Checked == false)", "lock": "Y", "ref": "EditButton:198"}] → RULES:[{"g": "SRCH(his)==\"N\"", "lock": "Y", "ref": "EditButton:198"}]
+   예 DMF0043 ContributeSalesList.DEPARTMENT_NAME: RULES:[{"g": "RAW(usrHis.Checked == false)", "lock": "Y", "ref": "EditButton:198"}] → RULES:[{"g": "SRCH(his)==\"N\"", "lock": "Y", "ref": "EditButton:198"}]
+   예 DMF0043 ContributeMain.PRODUCT_GROUP: RULES:[{"g": "RAW(usrHis.Checked == false)", "lock": "Y", "ref": "EditButton:198"}] → RULES:[{"g": "SRCH(his)==\"N\"", "lock": "Y", "ref": "EditButton:198"}]
+   예 DMF0043 ContributeMain.DEPT_ID: RULES:[{"g": "RAW(usrHis.Checked == false)", "lock": "Y", "ref": "EditButton:198"}] → RULES:[{"g": "SRCH(his)==\"N\"", "lock": "Y", "ref": "EditButton:198"}]
+   예 DMF0043 ContributeMain.DEPARTMENT_ID: RULES:[{"g": "RAW(usrHis.Checked == false)", "lock": "Y", "ref": "EditButton:198"}] → RULES:[{"g": "SRCH(his)==\"N\"", "lock": "Y", "ref": "EditButton:198"}]
+   예 DMF0043 ContributeSalesList.SHIPTO_CODE: RULES:[{"g": "RAW(usrHis.Checked == false)", "lock": "Y", "ref": "EditButton:198"}] → RULES:[{"g": "SRCH(his)==\"N\"", "lock": "Y", "ref": "EditButton:198"}]
+   예 DMF0043 ContributeMain.END_CUST_REPORT: RULES:[{"g": "RAW(usrHis.Checked == false)", "lock": "Y", "ref": "EditButton:198"}] → RULES:[{"g": "SRCH(his)==\"N\"", "lock": "Y", "ref": "EditButton:198"}]
+   예 DMF0043 ContributeMain.DM_BIZ_TYPE: RULES:[{"g": "RAW(usrHis.Checked == false)", "lock": "Y", "ref": "EditButton:198"}] → RULES:[{"g": "SRCH(his)==\"N\"", "lock": "Y", "ref": "EditButton:198"}]

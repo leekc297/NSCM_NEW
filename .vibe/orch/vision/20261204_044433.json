@@ -1,0 +1,108 @@
+{
+ "at": "2026-12-04T04:44:33+09:00",
+ "summary": "CheckList 속도 구현 D2, D3, D4 는 11-29 반영됐습니다. 그런데 SCP0005 반영 전후 대조에서 47행이 바뀌어 목적 원장에 계속 남은 구현으로 남아 있고, 11-29 뒤 판정할 수 있는 실행 4건(측정 1회와 문서 1판 66.4~418.2분)이 모두 30분을 넘어 같은 목적이 3번 연속 어긋남입니다. 자동 반영 판정(orch-selfcheck.js:940)은 12-03 지시와 달리 저장소 밖 작업 파일을 대상으로 한 안 2건을 막고 있습니다. 문장 규칙 정리 안은 BATCH JOB 보류에 묶여 24시간 시한을 넘긴 위반 1건이 남아 있습니다.",
+ "purposes": [
+  {
+   "purpose": "CheckList 화면 1개 10분, 길어야 30분(측정 1회와 문서 1판, 판정 결과 같음)",
+   "source": "memory feedback_checklist_speed_accuracy_first_20261120.md, user_checks.json U2",
+   "verdict": "어긋남",
+   "evidence": "effAt 2026-11-26T16:29:09(effFrom ledger), remaining D2, D3, D4, runsAfter 17건. 판정에 쓴 실행: SCP0005_1796044059329 66.4분(e2e 41.7), SSP0014_1796123342070 69.2분(e2e 27.2, diff 15.5), SSP0005_1796123342037 292.1분(e2e 202.6, eg 21.2), DMF0042 직접 실행(runId 없음) 418.2분(e2e 155.2, eg 79.2, diff 61.7). 4건 모두 30분 넘음, concurrent 0~2, budget null 이라 예산 초과 단계 표시 없음. DMF0042 는 끝난 시각이 effAt 뒤 70분이고 소요가 418분이라 시작은 효력 전임. 미확인으로 둔 실행: SCP0028_1796123341987 100.1분(단계 밖 17.5분, 17.5%), SCP0005 직접 실행(끝 기록 없는 체인 SCP0005_1795743589336). 1판 전 중지 6건은 표시만 함. D2~D4 개선안 20261129154318/19/20_VISION 은 11-29 16:04~16:51 반영됐는데, Doc/verify/SCP0005/ledger_diff.json(12-01 08:29) 기준선 D4_before 대비 same false, changed 47, only_before 28, only_after 36, 행 2280 → 2288. 판정 이력 11-29 어긋남, 12-01 어긋남, 이번 어긋남(.vibe/orch/vision/20261129_140137.json, 20261201_160654.json)"
+  },
+  {
+   "purpose": "VM 고정 문구가 문장 규칙을 지킴(S11)",
+   "source": "memory feedback_sentence_rule_3_20261113.md, 50_DOC_STYLE.md",
+   "verdict": "어긋남",
+   "evidence": "effAt 2026-11-27T10:28:30(effPlan 20261125000616_VISION), remain 2(remainAt 2026-12-04T02:58:29, orch-selfcheck.js 1, workbench.js 1), overdueAfterEff 1. 효력 뒤 증가: 11-27 11:00 0→9 cleanMin 102, 11-30 10:45 0→3 cleanMin 889, 12-02 17:50 0→4 openMin 2088(24시간 넘음), 12-03 12:03 3→4 cleanMin 177, 12-03 19:00 1→2 openMin 579(시한까지 861분 남음). 정리 안 20261203150018_SELF(selfKey S11|L1)는 12-03 18:26 보완 묶음으로 보류(park)돼 autoWaitMs 1801473984264 로 밀려 있음. 시한 넘긴 증가분과 이 안의 대응은 미확인"
+  },
+  {
+   "purpose": "실행 중 문제를 사람보다 먼저 감지, 원인, 해결, 확인, 다시 실행까지 VMO 가 닫음",
+   "source": "memory feedback_vmo_self_heal_restart_20261120.md",
+   "verdict": "어긋남",
+   "evidence": "incidents7d R7 need-user 3(Claude 응답 중 종료), R12 open 7, R4 acting 1. S13 fail U11(반영 실패 개선안 17시간 방치), U8(prop 화면 표시 누락). claude.unfinished 3건(live false, 끝 기록 없음). 판정 이력 12-01 어긋남"
+  },
+  {
+   "purpose": "VMO, BATCH JOB 은 사람 판단을 기다리지 않고 권장안으로 처리(저장소 밖 파일 포함)",
+   "source": "memory feedback_vmo_no_human_wait_20261203.md, orch-selfcheck.js:1012 NO_HUMAN_RULE",
+   "verdict": "어긋남",
+   "evidence": "orch-selfcheck.js:940 autoEligible 이 autoApplyAll 분기(945행) 전에 절대 경로 대상 안을 '저장소 밖 경로'로 막음. 지금 막힌 안 2건(12-04 proposals 폴더 조회): 20261202163134_SELF apply-failed(C:/Users/LG/p1_scratch), 20261204035313_SELF pending(C:/Users/LG/AppData/Local/Temp/p4_regate, BATCH JOB B20261202_110738xxxg2 2번 항목, 표에 '승인 대상(자동 반영 제외)' 표시)"
+  },
+  {
+   "purpose": "VMO 개선안 승인 최소화와 반영 완결",
+   "source": "memory feedback_vmo_approval_core_only_20261120.md",
+   "verdict": "어긋남",
+   "evidence": "proposals self:pending 202, vision:pending 9, incident:pending 14, review:pending 6. S13 U3 warn '자동 반영 대기 197건(지금 줄에 설 수 있는 안 없음)'. applyFailed 2건. 대기 안 중 다수는 12-03 사용자 재취합 지시로 보류(park)된 것이라 목적 어긋남으로 세는 범위는 applyFailed 2건과 U11 fail. 판정 이력 12-01 어긋남"
+  },
+  {
+   "purpose": "BATCH JOB 절차(전체 범위 확정, 플랜, 하나씩, 마무리, 추가 항목 일괄)",
+   "source": "memory feedback_vmo_batch_job_20261130.md",
+   "verdict": "미확인",
+   "evidence": "B20261202_110738xxxg2 범위 확정 12-04 03:10:37, 진행 1/2, 단계 run, 기록 04:38:22, 추가 항목 27건(.vibe/orch/batches/B20261202_110738xxxg2.md). 2번 항목은 자동 반영 제외 대상인데, orch-batch.js:66 ended() 가 그 상태를 끝 사유로 돌려주는데도 진행이 1/2 로 남는 이유는 미확인"
+  },
+  {
+   "purpose": "사용자 지적 재발 감시(S13)와 프롬프트 수정 규칙화",
+   "source": "memory feedback_vmo_user_issue_selfcheck_20261120.md, feedback_vmo_user_fix_rules_20261123.md",
+   "verdict": "어긋남",
+   "evidence": "user_checks.json pending-detector 11건(U48~U58), 가장 오래된 U48 12-03 08:52 부터 점검 시점 04:39 까지 19시간 47분. userPromptsPending 95. 학습 마지막 12-04 04:26(새 프롬프트 40건, 새 감지기 개선안 3). 감지기 안 U50, U51, U52 pending, 학습 정지 안 20261204042035_SELF pending"
+  },
+  {
+   "purpose": "VM 전 과정 감시와 보완(디스크, 로그 포함)",
+   "source": "memory feedback_vmo_purpose_unlimited_20261126.md",
+   "verdict": "어긋남",
+   "evidence": "S10 warn 5건: nscm-be/logs/nscm.20261130.log 6.9GB, nscm.20261127.log 6.6GB, nscm.20261201.log 2.8GB, nscm.log 1.6GB, .vibe/logs/2026-11-23T11-24-48_NSCM_BE.log 1.6GB. 정리 안 20261126223020_SELF_2(54.9GB), 20261201104726_SELF(106,084,617,866바이트), 20261202174944_SELF 모두 pending. S12 orch.memReserveMB 를 읽는 코드 없음(대기 안 20261202174938_SELF 와 같음)"
+  },
+  {
+   "purpose": "AI 주간 한도는 다 쓴 때만 멈춤",
+   "source": "memory feedback_vmo_ai_weekly_limit_stop_20261124.md",
+   "verdict": "미확인",
+   "evidence": ".vibe/orch/ai_usage.json 값은 이번에 읽지 않음. 7일 R18 hold 13건은 메모리 커밋 85.7% 사유이고 한도 사유가 아님"
+  },
+  {
+   "purpose": "VMO 보완 뒤 재수행, 화면마다 2번까지",
+   "source": "memory feedback_vmo_rerun_after_fix_20261120.md",
+   "verdict": "미확인",
+   "evidence": "7일 stopActions 중 VMO 다시 실행은 1건(11-30 14:55 SYS0001). 2번 상한이 적용된 사례 없음"
+  },
+  {
+   "purpose": "생성기 추가 판단(GENCAND)과 적용 전후 소요 측정",
+   "source": "memory feedback_vmo_generator_role_20261130.md",
+   "verdict": "미확인",
+   "evidence": "생성기 후보 탐지 결함 안 20261204041324_SELF pending. 생성기를 적용한 뒤 소요를 잰 기록은 이번에 찾지 못함"
+  },
+  {
+   "purpose": "VMO 컨설팅 역할 실행",
+   "source": "memory feedback_vmo_consult_roles_20261126.md",
+   "verdict": "맞음",
+   "evidence": "digest7d byPurpose 컨설팅 14건 3248.6초 fail 0. 결과 화면 표시는 미확인(S15 L2 진단 대기 U32, U33)"
+  },
+  {
+   "purpose": "차주 UI/DB MODE 화면 전환이 누락 없이 끝까지 돎",
+   "source": "memory feedback_vmo_purpose_unlimited_20261126.md",
+   "verdict": "미확인",
+   "evidence": "7일 체인은 perfbatch 1, uidesign 45, checklist 15건뿐이고 UI 생성, UI 보완 체인 실행 0건이라 실측 근거 없음. 화면 최종 게이트 안 20261201160653_VISION_2, AS-IS 유무 안 20261203133834~43_SELF 모두 pending. tools/Harness/gen.js, check.js 있음. set_scope.py 위치는 미확인"
+  },
+  {
+   "purpose": "VMO 진단 사다리 L1 → L4 스스로 올림",
+   "source": "plans/vm-ui-snug-mountain.md",
+   "verdict": "맞음",
+   "evidence": "S15 개념 재정립 대기 2건, 12-04 개념 문서 3개(.vibe/orch/vision/concept_20261204_*), vision 개선안 pending 9"
+  },
+  {
+   "purpose": "계획한 구현을 끝낸 뒤 시험(A-16)",
+   "source": "memory feedback_plan_complete_before_test_20261125.md",
+   "verdict": "미확인",
+   "evidence": "plan_state.py status '(없음) · 남은 항목 0개'(12-04 조회). 계획이 등록되지 않아 0인지, 구현이 끝나 0인지 구분할 수 없음"
+  },
+  {
+   "purpose": "감·예측 금지",
+   "source": "memory feedback_no_guess_answers.md",
+   "verdict": "미확인",
+   "evidence": "답변 문장을 검사하는 감지기 기록은 이번에 확인하지 않음"
+  }
+ ],
+ "proposals": [
+  "20261204044431_VISION",
+  "20261204044432_VISION",
+  "20261204044432_VISION_2"
+ ],
+ "log": ".vibe\\logs\\2026-12-04T04-39-21_claude_orch.log"
+}

@@ -1,0 +1,71 @@
+// VMA 작업 고르기(2026-12-04 사용자 지시 '지난 Claude Code 프롬프트 목록을 취합해서 직접 입력하지 않아도 작업을 선택.
+//   자주 했던 작업은 답을 얻기까지의 과정을 기억해서 바로 답을 낼 수 있도록')
+//   목록 = .vibe/prompt_catalog/catalog.json (scripts/prompt_catalog.py 가 만듦 · 대분류 → 중분류 → 상세)
+//   고른 상세 = 지난 프롬프트 글 + 지난 과정(실행 횟수, 걸린 시간 중간값, 자주 쓴 단계)을 입력 칸에 채움. 보내기는 사용자가 함
+//   vscode 를 쓰지 않는 순수 함수만 둠(시험 test/t_task_pick.js). QuickPick 은 workbench.js case 'pickTask'
+const fs = require('fs');
+const path = require('path');
+
+const REBUILD = '↻ 목록 다시 취합';
+
+function catalogPath(root) { return path.join(root, '.vibe', 'prompt_catalog', 'catalog.json'); }
+
+function load(root) {
+  try { const c = JSON.parse(fs.readFileSync(catalogPath(root), 'utf8')); return c && Array.isArray(c.tree) ? c : null; } catch { return null; }
+}
+
+function day(s) { const m = /^\d{4}-(\d{2})-(\d{2})/.exec(String(s || '')); return m ? `${m[1]}-${m[2]}` : ''; }
+
+function secText(s) { if (!(s > 0)) return ''; return s < 60 ? `${Math.round(s)}초` : `${Math.round(s / 60)}분`; }
+
+function oneLine(s, n) { const t = String(s || '').replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n - 1) + '…' : t; }
+
+// 1단계 = 대분류. 맨 위에 목록 다시 취합
+function level1(cat) {
+  const out = [{ label: REBUILD, description: cat && cat.at ? `취합 ${String(cat.at).slice(0, 16).replace('T', ' ')}` : '목록 없음', rebuild: true }];
+  for (const t of (cat && cat.tree) || []) {
+    if (!t.n) continue;
+    out.push({ label: t.cat1, description: `${t.n}건`, detail: (t.subs || []).filter(s => s.n).map(s => `${s.cat2} ${s.n}`).join(', '), node: t });
+  }
+  return out;
+}
+
+// 2단계 = 중분류
+function level2(node) {
+  return ((node && node.subs) || []).filter(s => s.n).map(s => ({
+    label: s.cat2,
+    description: [`${s.n}건`, s.medianSec ? `중간 ${secText(s.medianSec)}` : ''].filter(Boolean).join(' · '),
+    detail: (s.screens || []).slice(0, 5).map(x => `${x[0]} ${x[1]}`).join(', '),
+    node: s,
+  }));
+}
+
+// 3단계 = 상세(같은 글 묶음). 많이 한 것, 최근 것 먼저
+function level3(sub) {
+  const ds = ((sub && sub.details) || []).slice().sort((a, b) => (b.n || 0) - (a.n || 0) || String(b.last || '').localeCompare(String(a.last || '')));
+  return ds.map(d => ({
+    label: oneLine(d.detail || d.text, 90),
+    description: [`${d.n || 1}회`, day(d.last), d.recipe && d.recipe.medianSec ? `중간 ${secText(d.recipe.medianSec)}` : ''].filter(Boolean).join(' · '),
+    detail: oneLine(d.text, 160),
+    node: d,
+  }));
+}
+
+// 입력 칸에 채울 글 = 지난 프롬프트 + 지난 과정. 과정 단계는 상세 묶음 것이 없으면 중분류 공통 단계
+//   글에 화면ID 가 없고 묶음 화면이 있으면 앞에 화면ID(VMU 창에서 화면을 고른 채 보낸 글). 화면 1개면 단계의 'SCP#' 자리도 그 화면ID
+function prefillText(sub, d) {
+  const scr = ((d && d.screens) || []).filter(Boolean);
+  let text = String((d && d.text) || '').trim();
+  if (scr.length && !scr.some(s => text.includes(s))) text = `${scr.join(', ')} ${text}`;
+  const r = d && d.recipe;
+  const one = scr.length === 1 ? /^([A-Z]+)\d+/.exec(scr[0]) : null;
+  const steps = ((r && r.steps && r.steps.length ? r.steps : (sub && sub.common)) || []).slice(0, 5).map(s => s.step).filter(Boolean)
+    .map(s => one ? s.split(one[1] + '#').join(scr[0]) : s);
+  const bits = [];
+  if (r && r.runs) bits.push(`지난 ${r.runs}회`);
+  if (r && r.medianSec) bits.push(`걸린 시간 중간값 ${secText(r.medianSec)}`);
+  if (steps.length) bits.push(`자주 쓴 단계: ${steps.join(', ')}`);
+  return bits.length ? `${text}\n\n[지난 과정 참고: ${bits.join(' · ')}]` : text;
+}
+
+module.exports = { REBUILD, catalogPath, load, level1, level2, level3, prefillText, _t: { day, secText, oneLine } };

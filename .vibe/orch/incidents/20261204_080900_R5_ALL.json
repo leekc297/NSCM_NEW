@@ -1,0 +1,33 @@
+{
+  "id": "20261204_080900_R5_ALL",
+  "at": "2026-12-04T08:09:00+09:00",
+  "ms": 1796339340813,
+  "rule": "R5",
+  "ruleName": "진행 없음",
+  "title": "창 다시 로드로 끊긴 실행 1건(알림)",
+  "screen": "",
+  "sig": "R5|reloadcut|13492",
+  "count": 1,
+  "repeat": null,
+  "detail": "Claude 요청 BATCH JOB 플랜 · 시작 08:07",
+  "evidence": {
+    "owner": 13492,
+    "runs": [
+      {
+        "what": "claude",
+        "screen": "",
+        "label": "요청 BATCH JOB 플랜",
+        "log": ""
+      }
+    ]
+  },
+  "status": "resolved",
+  "notice": true,
+  "actions": [
+    {
+      "at": "2026-12-04T08:09:00+09:00",
+      "by": "VMO",
+      "what": "알림(사건 아님). Claude 조치 없음"
+    }
+  ]
+}

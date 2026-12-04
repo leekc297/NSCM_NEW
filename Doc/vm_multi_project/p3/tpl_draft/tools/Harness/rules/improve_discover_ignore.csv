@@ -1,19 +1,18 @@
 source,pattern,reason,decided_at,by
-^unverified_resolve\.py:KeyError$,KeyError: +'order',unverified_resolve.py:38-39 utf-8-sig 수정 완료 · 2026-11-27 13:2x --selftest OK(S-C 확인),2026-11-27,VMO 확인
 ^tools/Harness/verify/mapping_trace\.py$,## TODO — 검증 엔진 구현 대상,mapping_trace.py:2591 보고서 제목 문자열(미완 코드 아님),2026-11-27,VMO 확인
-^session:e0c530f6$,hold 안이 VMO 자동 반영 대상,claim_proposal.js:45 autoWaitMs(2026-11-26 16:05) + orch-selfcheck.js:909 pend0 제외로 해소,2026-11-28,VMO 확인
 ^ENGINE_MASTER$,미구현: 데이터전제 행 1단계 재측정,row_run.py:266·273 과 unverified_resolve.py:351·439 로 해소,2026-11-29,VMO 확인
 ^ENGINE_MASTER$,spdMain_ClipboardPasted:6556·6577·6582 묶음 2개 5건,lockfacts_scan_ignore.csv:18 예외 등록으로 해소(11-28 21:52),2026-11-29,VMO 확인
-^ENGINE_MASTER$,"실제 동시 작업자 수, 다중 계정 로그인","J20261125_210634 {{screen.SCP0005}}.log:363·4058 동시 8, 읽기 8.0분, 합계 42.0분",2026-11-29,VMO 확인
 ^ENGINE_MASTER$,traptest RESULT PASS 와 facts_scan 묶음 2bcf4e21 확인,_ENGINE_MASTER.md:1938 · run.ps1:31 · endpoint_usage.csv default:part_service 0건,2026-11-29,VMO 확인
 ^ENGINE_MASTER$,"축소 스캔 미실행, 컴파일 미확인, 반영 뒤 수치 미측정|묶음 6753fe69 0 확인","_ENGINE_MASTER.md:1938 · run.ps1:31 · work_FACTS.json 12:44 WRAPS_FOX_REQUEST 733, 6753fe69 없음",2026-11-29,VMO 확인
 ^ENGINE_MASTER$,run\.ps1 전체 실행이 끝난 뒤 INPUT_MIXED 0,_ENGINE_MASTER.md:1938 INPUT_MIXED 0 · INPUT_STALE 0(07:13),2026-11-29,VMO 확인
-^session:4f30164e$,이전 판과의 차이는 미확인입니다,세션 4f30164e 11-29 06:53 답변에서 값 같음으로 정정,2026-11-29,VMO 확인
-^session:4f30164e$,facts_scan\.py 는 VMO 가 20261129062611_SELF,facts_scan.py:259~262 · _ENGINE_MASTER.md:1945,2026-11-29,VMO 확인
-^session:4f30164e$,새 orch-verify\.js 를 다시 읽었는지는 미확인,activations.jsonl:129 창 로드 11-30 09:01:58 이 설치본 06:54:43 뒤,2026-11-30,VMO 확인
 ^session:0af975be$,"반복 실행.{0,12}예약이 남아 있는지는 미확인","세션 d1e7f3cd 11-30 10:49 멈춤, B20261130_104034.md:26",2026-11-30,VMO 확인
 ^session:0af975be$,세션에 남은 일을 VMO 로 옮길까요,"세션 0af975be 11-30 10:41 옮김, _ENGINE_MASTER.md:1991",2026-11-30,VMO 확인
 ^session:0af975be$,세션에 남은 일 21건,"세션 0af975be 11-30 10:41 VMO 로 옮김, _ENGINE_MASTER.md:1991",2026-11-30,VMO 확인
 ^session:8a8d6c8b$,20261130092536_SELF로 닫아 겹침 여부,"세션 8a8d6c8b 11-30 09:57 확인, _ENGINE_MASTER.md:1985",2026-11-30,VMO 확인
 ^session:f9277565$,로그 테이블에 행이 남았는지는,"SCM_SYS_LOG_BATCH 4행 남음, 11-30 18:17:31 조회, _ENGINE_MASTER.md:1997",2026-11-30,VMO 확인
-^session:cb30e3d5$,exit 1의 원인은 미확인입니다,events.jsonl 2026-11-30 21:50 claude.end stoppedBy VS Code 종료(로그 2026-11-30T21-48-36) · 새 창 로드 activations.jsonl:133 21:50:56 · 조치 경로 수정은 20261130215843_VISION,2026-12-01,VMO 확인
+^ENGINE_MASTER$,남은 UNKNOWN 54칸 = DMF0045,"_ENGINE_MASTER.md:2005·2007 L1 20 → 4 → 0, work_LOCKFACTS.json 12-02 01:50:12 totals 에 L1 없음, DMF0045 edit_expect.csv UNKNOWN 0",2026-12-02,VMO 확인
+^ENGINE_MASTER$,BATCH JOB 요청 BQ20261130_104034,"B20261130_104034.md:4 진행 39/39, 80행 마무리 12-01 01:25:43(사람 결정 11건은 그 파일에 남음)",2026-12-02,VMO 확인
+^session:1a09d305$,실제 화면에서 조건이 재사용되는 것은,SSP0005 e2e/row_run_results.json:271 '(앞 시험이 찾은 조건 → 3행)',2026-12-02,VMO 확인
+^session:1a09d305$,EG022 의 .Div 선택 실패. ERROR 7건,"T792(_checker_defects.md:985, 실화면 3건 선택 일치), _ENGINE_MASTER.md:2013 SSP0005 95행 중 86행 닫힘, 남은 9행은 Plant Site",2026-12-02,VMO 확인
+^session:a1e9e1e0$,클라우드 오류 원인은 미확인입니다,"같은 세션 11-30 10:49 답변, Doc/verify/SSP0046/CLOUD_FIX_GRANT_PKG_SSP0046_20261130.sql:3 앱 계정 EXECUTE 없음(PLS-00201)",2026-12-02,VMO 확인
+^session:cb30e3d5$,운영 DB 이름이 SP에 남은 것으로 판정합니다,"세션 기록 1356행 판정 문장의 '남은 것' 낱말, 클라우드 SP 원문 미확인은 16:08 문장이 따로 셈",2026-12-02,VMO 확인

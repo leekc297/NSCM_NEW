@@ -1,0 +1,45 @@
+{
+ "new": {
+  "7ckttk1hk08cw": "11 대상 품목 있음 확인(12-03 추가) (힌트)",
+  "d48grvksbcpub": "17 W/H BOH(Plan) (힌트)",
+  "50fvz7chpwvub": "20 출하 행 추가 1 (힌트)",
+  "cy1pva8kj8zx1": "18 W/H BOH(Req) (힌트)",
+  "ckkgvyfz1j3t8": "19 Requestor (힌트)",
+  "ft2hwzjjjdf1j": "09 소형(40) 기준 (힌트)",
+  "bkcby3janxj2c": "02 FG 출하계획 대상 (힌트)",
+  "1472umdc0tvtg": "21 출하 행 추가 2 (힌트)",
+  "6fu0s40bnxx0v": "07 OWMS 출하 요청 (힌트)",
+  "4wjgg5fyny95z": "08 대상 품목 (힌트)",
+  "gv7wh8ybt6hyq": "12 특성 공정 목록(12-03 추가) (힌트)",
+  "3zqjdudpy6kna": "16 계산 수량 (힌트)",
+  "0hwhv1bdh6tft": "13 Inspection plan(12-03 분리) (힌트)",
+  "0d68d259c70d8": "06 Ship Req 출하 요청 (힌트)",
+  "czt6ud2axz1bh": "22 피벗 자료 (힌트)",
+  "9aw2tuj4bm60v": "04 Ship Plan(일별) (힌트)",
+  "av4w9kqgmv9fr": "14 LT DAY 정리 (힌트)",
+  "cytmpzd7f3b2s": "15 재고 (힌트)",
+  "f4u5bud3sztpm": "01 계획 버전 조회 (힌트)"
+ },
+ "miss": [
+  [
+   "0fm75u5q08mys",
+   359,
+   "INSERT /*+ OPT_PARAM('optimizer_adaptive_plans' 'true') OPT_PARAM('optimizer_dynamic_sampl"
+  ],
+  [
+   "1tkkw2ugw4t4u",
+   1970,
+   "SELECT /*+ OPT_PARAM('optimizer_adaptive_plans' 'true') OPT_PARAM('optimizer_dynamic_sampl"
+  ],
+  [
+   "f446f16n3jany",
+   578,
+   "INSERT /*+ OPT_PARAM('optimizer_adaptive_plans' 'true') OPT_PARAM('optimizer_dynamic_sampl"
+  ],
+  [
+   "ds9c61dwcfxsc",
+   930,
+   "INSERT /*+ OPT_PARAM('optimizer_adaptive_plans' 'true') OPT_PARAM('optimizer_dynamic_sampl"
+  ]
+ ]
+}

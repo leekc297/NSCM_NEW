@@ -1,0 +1,173 @@
+{
+  "id": "20261204080741_SELF",
+  "at": "2026-12-04T08:07:41+09:00",
+  "ms": 1796339261089,
+  "source": "self",
+  "status": "applied",
+  "sig": "팩 소속 목록 작성 파일 이동 없음 목록만 과 pn 팩 이름 정규화",
+  "title": "팩 소속 목록 작성(파일 이동 없음, 목록만)과 P0 팩 이름 정규화",
+  "evidence": "08:05 측정: tools, .claude/hooks 코드 1,221파일 중 팩 낱말 해당 476. csharp-winforms 103, mssql 85, react18-nscm 265, wijmo-flexgrid 25, springboot35-mybatis 48, oracle19c 75, db-first 90. P0 asset_class.csv PACK 300행의 pack 열은 react, react-fe, oracle, wijmo, spring, farpoint, playwright 처럼 7팩 이름과 다름(1,480행 중 빈 값 1,049)",
+  "targets": [
+    "Doc/vm_multi_project/p5/pack_members.csv (신규)",
+    "Doc/vm_multi_project/p5/pack_name_map.csv (신규)"
+  ],
+  "before_after": "전: 코드 파일의 팩 소속 표 없음. 후: 파일, 팩, 근거 줄, 낱말, 섞인 파일(Y/N), 맡는 계약 열. 룰 hook 문서 PACK 300행은 7팩 이름으로 바꿔 같은 표에 넣음. 이름 대응 표(react, react-fe → react18-nscm, oracle → oracle19c, wijmo → wijmo-flexgrid, spring, springboot3 → springboot35-mybatis, farpoint → csharp-winforms, playwright → 결정 목록 항목)",
+  "verify": "팩별 코드 파일 수를 위 측정값과 대조: 반영 전 표 없음 → 반영 뒤 csharp-winforms 103, mssql 85, react18-nscm 265, wijmo-flexgrid 25, springboot35-mybatis 48, oracle19c 75, db-first 90, 합 476(같은 정규식). 팩 이름 열 값 7종 밖 0",
+  "rollback": "두 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T08:18:00+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T08:18:04+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 77개 파일 통과, 시험 209/209개 파일 통과(PASS 5024, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:17:42), 정의 정합 통과 · 백업 태그 20261204_self0818"
+    },
+    {
+      "at": "2026-12-04T08:18:08+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T08:48:14+09:00",
+      "by": "VMO",
+      "what": "반영 실패. Claude exit 1 (시간 초과) · 대상 파일 2개 복원",
+      "log": ".vibe\\logs\\2026-12-04T08-18-09_20261204080741SELF_claude_orch.log",
+      "sec": 1800,
+      "costUsd": 1.2626094,
+      "files": [
+        "Doc/vm_multi_project/p5/pack_members.csv",
+        "Doc/vm_multi_project/p5/pack_name_map.csv"
+      ]
+    },
+    {
+      "at": "2026-12-04T08:49:54+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 환경 문제로 판단해 다시 시도. 원인 안의 내용과 검증은 맞음. .vibe/logs/2026-12-04T08-18-09_20261204080741SELF_claude_orch.log 159행: 08:22:24 결과 success(254,768ms, 25턴), v1 103/85/265/25/48/75/90 합 476 일치, v2 7종 밖 0. 57~63행: 08:18 저장소 전체 grep -rl 명령이 60초 제한을 넘어 백그라운드 작업 bdlstr8as로 넘어감. 160~211행은 keep_alive 50줄만 이어짐. tools/VibeManager/orch-agent.js:335 는 결과를 받으면 입력만 닫는데, 남은 백그라운드 작업 때문에 CLI 프로세스가 끝나지 않음. 324행 제한 시간(harness.json agentTimeoutMin 30)이 08:48 taskkill로 끊었고 353행에서 ok=false(killed) 판정, 대상 파일 2개 복원. 원인은 반영 실행 환경(결과 뒤 남은 백그라운드 명령)임. 생성 스크립트 %TEMP%/p5scope/make_pack_members.py 는 남아 있어 다시 시도하면 바로 생성할 수 있음. 추가 확인 후보: 결과를 받은 뒤 백그라운드 작업"
+    },
+    {
+      "at": "2026-12-04T09:15:28+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T09:16:42+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 77개 파일 통과, 시험 209/209개 파일 통과(PASS 5028, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과 · 백업 태그 20261204_self0915"
+    },
+    {
+      "at": "2026-12-04T09:16:45+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T09:19:07+09:00",
+      "by": "VMO",
+      "what": "반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 편집만 되돌림 · 대상 파일 2개 · 다시 대기(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-04T09:24:31+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T09:24:43+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 77개 파일 통과, 시험 209/209개 파일 통과(PASS 5028, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 09:16:42), 정의 정합 통과 · 백업 태그 20261204_self0924"
+    },
+    {
+      "at": "2026-12-04T09:24:48+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T09:35:34+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 77개 파일 통과, 시험 209/209개 파일 통과(PASS 5029, FAIL 0), 정의 정합 통과, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-04T09:35:34+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전 09:25:17 ls Doc/vm_multi_project/p5 = 빈 폴더(표 없음) → 반영 뒤 09:25:34 make_pack_members.py 실행(scanned 1221, union 476, sec 7.6, unknown_names 0), 09:25:45 CSV 재읽기 v1 103/85/265/25/48/75/90 합 476 PASS, v2 7종 밖 0 PASS. P0 PACK 300행 중 287행 반영(497행), playwright 만 있는 13행 보류 · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-04T09-24-49_20261204080741SELF_claude_orch.log",
+      "sec": 72,
+      "costUsd": 0.5475203999999999,
+      "files": [
+        "Doc/vm_multi_project/p5/pack_members.csv",
+        "Doc/vm_multi_project/p5/pack_name_map.csv"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796343869335,
+  "autoFp": "ede296a346",
+  "applyStartMs": 1796343888513,
+  "aiEndMs": 1796343961165,
+  "verifyJudge": {
+    "at": "2026-12-04T09:26:05+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "09:25:45 python -I check_p5.py 로 pack_members.csv 재읽기. 원천=코드 행의 팩별 파일 수 csharp-winforms 103, mssql 85, react18-nscm 265, wijmo-flexgrid 25, springboot35-mybatis 48, oracle19c 75, db-first 90, 합집합 476, 'v1 PASS'. 생성 스크립트 출력 scanned 1221, union 476 일치"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "같은 실행 'pack_outside_7 0 empty 0 v2 PASS'(전체 1,188행). pack_name_map.csv 7종 밖 0, playwright 는 팩 칸 비우고 결정 목록 항목 표시"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p5/pack_members.csv",
+      "Doc/vm_multi_project/p5/pack_name_map.csv"
+    ],
+    "verify_result": "반영 전 09:25:17 ls Doc/vm_multi_project/p5 = 빈 폴더(표 없음) → 반영 뒤 09:25:34 make_pack_members.py 실행(scanned 1221, union 476, sec 7.6, unknown_names 0), 09:25:45 CSV 재읽기 v1 103/85/265/25/48/75/90 합 476 PASS, v2 7종 밖 0 PASS. P0 PACK 300행 중 287행 반영(497행), playwright 만 있는 13행 보류",
+    "note": "생성 스크립트 %TEMP%/p5scope/make_pack_members.py(08:21 작성본)를 내용 확인 뒤 timeout 300 으로 실행, 출력 쓰기는 p5 대상 2파일만. 검증 스크립트 %TEMP%/p5scope/check_p5.py 별도 작성. 열 = 원천, 파일, 팩, 근거 줄, 낱말, 섞인 파일(Y/N), 맡는 계약, 원래 이름. 대응 표에 foxquery → csharp-winforms, spring-be → springboot35-mybatis 포함. 다른 작업 대상 orch-jarvis.js 는 건드리지 않음. 백그라운드 명령 사용 없음. 걸린 시간 09:25:17~09:25:45, 가장 긴 단계 생성 7.6초",
+    "followups": []
+  },
+  "repair": {
+    "at": "2026-12-04T08:49:54+09:00",
+    "decision": "retry",
+    "cause": "안의 내용과 검증은 맞음. .vibe/logs/2026-12-04T08-18-09_20261204080741SELF_claude_orch.log 159행: 08:22:24 결과 success(254,768ms, 25턴), v1 103/85/265/25/48/75/90 합 476 일치, v2 7종 밖 0. 57~63행: 08:18 저장소 전체 grep -rl 명령이 60초 제한을 넘어 백그라운드 작업 bdlstr8as로 넘어감. 160~211행은 keep_alive 50줄만 이어짐. tools/VibeManager/orch-agent.js:335 는 결과를 받으면 입력만 닫는데, 남은 백그라운드 작업 때문에 CLI 프로세스가 끝나지 않음. 324행 제한 시간(harness.json agentTimeoutMin 30)이 08:48 taskkill로 끊었고 353행에서 ok=false(killed) 판정, 대상 파일 2개 복원. 원인은 반영 실행 환경(결과 뒤 남은 백그라운드 명령)임. 생성 스크립트 %TEMP%/p5scope/make_pack_members.py 는 남아 있어 다시 시도하면 바로 생성할 수 있음. 추가 확인 후보: 결과를 받은 뒤 백그라운드 작업",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-04T08-48-21_claude_orch.log",
+    "costUsd": 0.8686140000000002,
+    "sec": 93
+  },
+  "retryN": 1,
+  "interrupted": true,
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 77개 파일 통과, 시험 209/209개 파일 통과(PASS 5029, FAIL 0), 정의 정합 통과, 점검 도중 VM 파일 변경으로 1회 다시 잼"
+  },
+  "selfTag": "20261204_self0924",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796344534377,
+  "synced": [],
+  "snap": "prop_20261204080741_SELF"
+}

@@ -37,13 +37,16 @@
 ### 1.3 VM 이 프로젝트를 정하는 방식
 - `extension.js:57` findRoot: 설정 projectRoot → 작업 폴더 중 tools/AsisFacts 있는 곳 → 기본값 `C:\Projects\NSCM`
 - `extension.js:71` pathsCompute: 폴더 16종 기본값이 NSCM 구조(nscm-fe, Doc/asisfacts 등)
-- VS Code 설정 키 32개, harness.json 최상위 40개 + orch 68개, steps.json 10단계, quick.json 5그룹 98항목
+- VS Code 설정 키 32개, harness.json 최상위 40개 + orch 68개, steps.json 10단계, quick.json 5그룹 100항목
 - 상태 폴더 `.vibe/` 는 저장소 루트 아래 1개
 
 ### 1.4 룰·hook·하네스 자산
 - 룰 hook 문서 157종. 분류표 `30_HOOK_DISPOSITION.csv`: KEEP-RULE 70, KEEP-GATE 48, SKIP 27, REF 12
-- TO-BE 룰 원장 357행(`tobe_rule_registry.csv`), 하네스 규칙 파일 51개, 프롬프트 10개
-- 실행 hook 14개(`.claude/settings.json` 4개 시점), 경로별 규약 4개(`.claude/rules`), 에이전트 1개, 프로젝트 스킬 2개
+- TO-BE 룰 원장 357행(`tobe_rule_registry.csv`), 하네스 규칙 파일 51개
+- 프롬프트 = `tools/Harness/prompts` 바로 아래 .bak 뺀 파일 10개. 하위 폴더 `examples` 39개(INDEX 1, control 20, event 18)는 따로 셈(12-03 12:52 측정)
+- 실행 hook = `.claude/settings.json` 등록 명령 15개(4개 시점: PreToolUse, PostToolUse, UserPromptSubmit, Stop). 그중 `.claude/hooks` 스크립트 12개, `tools/Harness/hooks` 3개. `settings.local.json` Stop 1개(auto-improve-on-stop.js)는 따로 셈
+- `.claude/hooks` 폴더 .bak 뺀 파일 19개 = 등록 스크립트 12 + auto-improve-on-stop.js 1 + 미등록 .sh 5 + README.md 1(12-03 12:52 측정)
+- 경로별 규약 4개(`.claude/rules`), 에이전트 1개, 프로젝트 스킬 2개
 - AS-IS 파서 = C# Roslyn(csproj 1개, .cs 27개) + Python 교차검증. 출력 = 화면별 Fact Pack CSV(446화면)
 - 설치된 사용자 스킬 14개(`~/.claude/skills`): csharp-expert, winforms-expert, java-springboot, vercel-react-best-practices, db 등. PowerBuilder 스킬 없음
 
@@ -117,7 +120,7 @@ Fact Pack 열 정의는 P0 에서 현행 CSV 헤더를 그대로 떠서 `CORE/co
   "id": "NSCM", "name": "LGES NSCM", "core": ">=3.0", "kind": "conversion",
   "packs": { "asisLang": "csharp-winforms", "asisDb": "mssql", "tobeFe": "react18-nscm", "tobeGrid": "wijmo-flexgrid", "tobeBe": "springboot35-mybatis", "tobeDb": "oracle19c", "devMode": "db-first" },
   "paths": { "asisSrc": "GSCM", "fe": "nscm-fe", "be": "nscm-be", "doc": "Doc", "tools": "tools" },
-  "screenId": "^(DMF|SCM|SCP|SSP|FP)\\w+$",
+  "screenId": "^(?:(?:DEMO|DMF|DM|FDM|FM|FPC|FP|GSD|MM|NLE|NMM|NPP|NSD|SCM|SCP|SSP)\\d+|GSCM_[A-Z]+)$",
   "layout": "legacy-in-repo",
   "skills": { "required": [], "recommended": [] },
   "inherit": { "rules": "all", "hooks": "all" }
@@ -130,7 +133,7 @@ Fact Pack 열 정의는 P0 에서 현행 CSV 헤더를 그대로 떠서 `CORE/co
 - `layout: legacy-in-repo` = 도구가 프로젝트 저장소 안에 있는 NSCM 방식. 이 값이면 경로 계산이 지금과 같음
 
 ### 3.5 프로젝트 맥락 해석기(모든 도구의 단일 진입)
-- JS `vibe-ctx.js`, Python `vibe_ctx.py`. 순서: 환경변수 VIBE_PROJECT → VM 이 고른 프로젝트 → 현재 폴더에서 위로 올라가 `vibe/project.json` 찾기 → 없으면 NSCM 종전 계산
+- JS `vibe-ctx.js`, Python `vibe_ctx.py`. 순서: 환경변수 VIBE_PROJECT(폴더, project.json 경로, VM 프로젝트 목록 id) → VS Code 설정 `vibeManager.projectRoot` → 작업 폴더(없으면 현재 폴더)에서 위로 올라가 `vibe/project.json` 찾기 → 없으면 NSCM 종전 계산. VM 프로젝트 목록 `~/.vibe-manager/projects.json` 은 VIBE_PROJECT id 를 폴더로 바꿀 때만 읽고, 목록의 selected 는 순서에 넣지 않음(개선안 20261202171744_SELF, `vibe-ctx.js` pickRoot 113~146줄)
 - 돌려주는 값: 루트, 폴더 16종, 팩 목록, 화면 ID 규칙, 계층을 합친 룰·hook·프롬프트 파일 목록
 - VM `paths()` 는 이 해석기를 부르게 바꿈. NSCM 에서 돌려주는 값이 지금과 글자까지 같아야 함(P1 게이트)
 
@@ -432,7 +435,7 @@ TO-BE 소스 위치를 공유하는 프로젝트는 소스 분석으로 TO-BE RU
 분류와 별도로 행마다 `AS-IS 의존` 표시(Y, N)를 둠. Y 인 BASE·BASE-TPL 자산(예: AS-IS 4축 커버리지, 대조표 카운트 일치, AS-IS 원문 인용)은 신규 프로젝트에서 '요구 원장 기준' 판으로 바꾼 기준 파일을 함께 만듦(P3).
 
 ### 4.2 분류 대상과 방법
-- 대상: 룰 hook 157종, TO-BE 룰 원장 357행, 하네스 규칙 51개, 프롬프트 10개, 실행 hook 14개, `.claude/rules` 4개, VM 규칙 6개(00~50), user_rules·user_checks, 검증 도구(tools/Harness/verify), E2E lib, 스펙 4종, steps.json 10단계, quick.json 98항목, VMO 점검 S1~S16·감시 R1~R16
+- 대상: 룰 hook 157종, TO-BE 룰 원장 357행, 하네스 규칙 51개, 프롬프트 10개와 examples 39개, 실행 hook 15개(settings.json 등록 명령 기준)와 settings.local.json 1개, `.claude/rules` 4개, VM 규칙 파일 7개(00~50 번호 6개와 env.json), user_rules·user_checks, 검증 도구(tools/Harness/verify), E2E lib, E2E 스펙 4종(smoke, crud, auth, authcrud, gen-e2e.js 생성 틀), steps.json 10단계, quick.json 100항목, VMO 점검 S1~S16·감시 R1~R17
 - 방법: 1.1·1.2 의 grep 결과로 1차 자동 분류(기술 낱말이 0곳이면 BASE 후보) → 문서류는 AI 읽기 검토(인용 줄 첨부) → 분류표 `CORE/inherit/asset_class.csv`(파일, 분류, 근거 줄, 팩 이름) → 사용자 확인은 BASE-TPL 과 애매한 것만
 - 기존 분류표 `30_HOOK_DISPOSITION.csv`(class·disposition 열)를 출발점으로 씀
 - BASE-TPL 은 `{{feRoot}}`, `{{screenIdRule}}`, `{{gridComponent}}` 같은 자리표시를 둔 기준 파일 + NSCM 값 파일로 나눔. NSCM 에서 합친 결과가 원문과 같아야 함(글자 비교)
@@ -442,7 +445,7 @@ TO-BE 소스 위치를 공유하는 프로젝트는 소스 분석으로 TO-BE RU
 2. `engine_selfcheck.py` PASS, `inventory_check.py` PASS
 3. `paths()` 값 전후 JSON 비교 차이 0
 4. 화면 3개(SCP0005, DMF0042, SSP0014) Fact Pack 재생성 전후 파일 해시 차이 0
-5. 같은 3개 화면 원장(`ledger.py`) 재생성 전후 행 차이 0
+5. 같은 3개 화면 원장 재생성 전후 행 차이 0. 비교 대상은 `ledger.py` 생성 행으로 한정함. `python -u tools/Harness/verify/ledger.py <ID> --asis <ID> --out <임시 경로>` 를 같은 입력으로 2회 실행해 두 출력의 행 다중집합을 비교함. `Doc/verify/<ID>/verify_ledger.csv` 는 CheckList 뒤 단계(mapping_trace --to-ledger, judge, eg_ingest)가 행을 덧붙인 파일이라 비교 기준으로 쓰지 않고 덮어쓰지 않음(12-02 15:59 이 파일과 비교해 행 차이 14,764, `ledger.py` 출력 행 수 = 원장의 49~59%)
 6. 합친 룰·hook 목록이 전환 전 목록과 같음(이름·해시)
 7. 사용자가 NSCM 화면 1개 CheckList 실행 → 판정 건수 전후 대조(사용자 실행 항목)
 
@@ -468,7 +471,7 @@ TO-BE 소스 위치를 공유하는 프로젝트는 소스 분석으로 TO-BE RU
 ### 5.3 단계·메뉴의 프로젝트화
 - steps.json 10단계는 CORE 틀(분석 → 실측 → TO-BE 분석 → 문서 → 개발 → 테스트 → 보완 → 결과 → 룰 보완 → 이관)로 두고, 단계 안 작업은 팩이 제공. 팩에 없는 작업은 회색 처리와 사유 표시
 - 신규 프로젝트는 3.8.2절 표대로 단계 1·2·4·5·6 의 작업이 바뀜. 단계 2 는 '대상 아님'으로 표시
-- quick.json 98항목: CORE 공통, 팩 제공, 프로젝트 전용(클라우드 이관, 사내 DB 등)으로 나눠 합침
+- quick.json 100항목: CORE 공통, 팩 제공, 프로젝트 전용(클라우드 이관, 사내 DB 등)으로 나눠 합침
 - VMW 업무(BATCHJOB 속도 점검, LOOKUP 이관, 매뉴얼, 소개 자료 등)는 NSCM 프로젝트 전용으로 분류하고 공통화는 뒤로 미룸
 
 ### 5.4 스킬 관리
@@ -479,7 +482,7 @@ TO-BE 소스 위치를 공유하는 프로젝트는 소스 분석으로 TO-BE RU
 - 사용: 지금 코드에 고정된 스킬 이름(`orch-agent.js` SKILL_NOTE, `orch.consultSkills`, 반영 지시문)을 맥락 해석기의 '단계별 스킬 목록'으로 바꿈. 컨설팅 역할(DB, UI/UX, C#.NET, React, Spring)도 팩에서 읽음
 
 ### 5.5 VMO
-- 자가진단 S1~S16, 감시 R1~R16, 작업 영역 표, 탐지기는 CORE 틀 + 팩 탐지기로 나눔. 프로젝트마다 영역 표를 가짐
+- 자가진단 S1~S16, 감시 R1~R17, 작업 영역 표, 탐지기는 CORE 틀 + 팩 탐지기로 나눔. 프로젝트마다 영역 표를 가짐
 - VM 자체 보완 BATCH JOB 은 CORE 저장소 대상. 프로젝트 보완 BATCH JOB 은 그 프로젝트 대상. 카드에 대상 표시
 - CORE 를 고치면 등록된 모든 프로젝트의 회귀 게이트(4.3 의 1~6)를 돌림
 
@@ -491,9 +494,9 @@ TO-BE 소스 위치를 공유하는 프로젝트는 소스 분석으로 TO-BE RU
 |---|---|---|---|
 | P0 기준선 | 회귀 게이트 4.3 의 기준값 저장. Fact Pack 열 정의 고정. 자산 분류표 초안(자동 1차) | 읽기만. 분류 대상 약 900파일 | 기준값 파일, 계약 파일, 분류표 초안. 코드 변경 0 |
 | P1 맥락 해석기 | vibe-ctx.js·vibe_ctx.py, NSCM project.json, VM paths() 연결 | 새 파일 3, 수정 extension.js 1 | 게이트 1~3. NSCM 동작 차이 0 |
-| P2 선택 기능 | 프로젝트 목록, 선택, 상태 표시, 창 상태 키 분리, 감시 교체 | VM js 약 10파일 | 게이트 1~3. 빈 시험 프로젝트로 바꿨다 돌아와도 NSCM 상태 그대로 |
+| P2 선택 기능 | 프로젝트 목록, 선택, 상태 표시, 창 상태 키 분리, 감시 교체. tools/VibeManager 고정 값(경로, 폴더 이름, 화면 ID 규칙)을 해석기 값으로 바꿈: VM js 146파일 3,345건과 extension.js 8곳, package.json 2곳(p1/constants_scope.csv 표시 'P2 대상', '남김(P2, P4 대상)') | 선택 기능 VM js 약 10파일 + 고정 값 VM js 146파일 3,345건, extension.js 8곳, package.json 2곳 | 게이트 1~3. 빈 시험 프로젝트로 바꿨다 돌아와도 NSCM 상태 그대로. tools/VibeManager 고정 값 남은 건수 0(해석기 경유 3곳 제외) |
 | P3 분류 확정 | 분류표 사람 확인(BASE-TPL·애매한 것), BASE 기준 파일 만들기, 합치기 도구 | 룰 157 + 357행 + 51 + hook 14 | 게이트 6. NSCM 합친 결과 = 원문 |
-| P4 도구의 맥락 읽기 | Python 228파일·harness.json 읽는 207파일을 해석기 경유로. 묶음 단위(검증 도구, E2E, AsisLive, DbConn, Docs). 절대 경로 고정(c:\Projects\NSCM) 25파일 포함: test_unverified_gate.py 1건은 검증 도구 묶음, 24건(Analysis 18, AsisLocal 4, AsisFacts 1, Recon 1)은 그 밖 묶음에서 ROOT 상대 계산으로 바꿈. _scratch 3건, .bak 7건 제외(p4/targets.csv) | 약 440파일(겹침 포함), 묶음 6개 | 묶음마다 게이트 1~5 |
+| P4 도구의 맥락 읽기 | Python 228파일·harness.json 읽는 207파일을 해석기 경유로. 묶음 단위(검증 도구, E2E, AsisLive, DbConn, Docs). 절대 경로 고정(c:\Projects\NSCM) 25파일 포함: test_unverified_gate.py 1건은 검증 도구 묶음, 24건(Analysis 18, AsisLocal 4, AsisFacts 1, Recon 1)은 그 밖 묶음에서 ROOT 상대 계산으로 바꿈. _scratch 3건, .bak 7건 제외(p4/targets.csv). .claude/hooks 묶음: 실행 hook 스크립트 11파일 21건(ps1 8, sh 2, README.md 1. p0/nscm_constants.csv 폴더 열 기준)을 해석기 값으로 바꿈. 실행 hook 수정이라 사용자 승인 뒤 반영 | 약 451파일(겹침 포함), 묶음 7개 | 묶음마다 게이트 1~5 |
 | P5 팩 추출(NSCM) | NSCM 전용 코드를 팩 폴더 표시로 구분(처음에는 옮기지 않고 목록만), 계약 함수 이름으로 감쌈 | 팩 7개 | 게이트 1~6. 팩 selftest |
 | P6 생성 마법사 | 5.2 전체, 스킬 표 5.4, TO-BE 구성 제안·선택 3.11 | VM js 약 8파일 + 템플릿 | 임시 폴더에 전환 1종, 신규 1종 생성 시험. 있는 파일 덮기 0 |
 | P7 SAMWON 팩 | powerbuilder 파서(계약 3.3, srd 형식 5·8·10.5 와 2025 에서 저장한 형식 모두), tanstack-table 프로브, react19·express·mssql 사실 추출, SP 우선 룰 | 새 팩 5개 | 파서 교차검증 차이 0, 화면 3개 Fact Pack, 기존 산출물(samwon_func_spec.json)과 건수 대조 |

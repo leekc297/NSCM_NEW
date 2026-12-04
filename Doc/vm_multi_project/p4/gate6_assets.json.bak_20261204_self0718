@@ -1,0 +1,236 @@
+{
+ "id": "20261202234733_SELF",
+ "title": "P4 게이트 6 룰·hook·프롬프트 목록 이름·해시",
+ "made": "2026-12-03 03:48:58",
+ "method": "P3 gate6_assets.json 과 같은 비교(vibe-ctx.js assetLists 대 p0/baseline.json assets). 해시 차이 파일마다 P1 때 이미 차이(p1_known), P3 때 이미 차이(p3_known), P4 변경 파일(p4_change), P4 시작 뒤 수정(after_p4_start), 해석기 원인(resolver_cause) 표시. 합친 결과는 P3 게이트 6 입력(vibe_merge.py, vibe-merge.js, nscm_values.json, manifest 2개, layers 폴더)이 P4 에서 바뀌었는지 sha256, 수정 시각으로 확인",
+ "p3_result": "Doc/vm_multi_project/p3/gate6_assets.json(2026-12-02 22:36:23, 비교 280건, 이름 차이 0, 해시 차이 1)",
+ "baseline": {
+  "file": "Doc/vm_multi_project/p0/baseline.json",
+  "made": "2026-12-02 12:34"
+ },
+ "resolver": {
+  "file": "tools/VibeManager/vibe-ctx.js",
+  "sha256": "e3db4cc4a8b6be9f0940be64adf18f4fd721e2791db0f115a0000b29a1b76f6b",
+  "modified": "2026-12-03 02:52:14",
+  "root": "C:\\Projects\\NSCM",
+  "layers": [
+   "NSCM"
+  ],
+  "call_ms": 58,
+  "call": "assetLists(resolve({cfg:{},workspaceFolders:[root],env:{}}), {includeBak:true,hash:true,recursive:true})"
+ },
+ "p4_start": "2026-12-02 23:41:06",
+ "p4_change_set": {
+  "count": 468,
+  "from_targets_csv": 465,
+  "from_B1_ledger": 212,
+  "hook_drafts_not_applied": [
+   ".claude/hooks/auto-improve-on-stop.js",
+   ".claude/hooks/check-work-mode.ps1",
+   "tools/Harness/hooks/harness-stop-gate.ps1"
+  ],
+  "rule": "targets.csv status 대상 + B1/ledger.json files + 실행 hook 초안 대상 3개. 상대 경로를 자산 폴더/이름과 대조"
+ },
+ "rule": "이름 = 폴더 기준 상대 이름, 해시 = sha256 파일 바이트 전체. 합격 판정 = .bak 제외 파일과 하위 폴더 파일. .bak 포함 비교는 참고값",
+ "totals": {
+  "compared": 280,
+  "name_only_baseline": 0,
+  "name_only_resolver": 0,
+  "hash_diff": 1,
+  "resolver_vs_disk_mismatch": 0,
+  "bak_name_diff": 0,
+  "bak_hash_diff": 0,
+  "hash_diff_p1_known": 1,
+  "hash_diff_p3_known": 1,
+  "hash_diff_p4_change": 0,
+  "hash_diff_after_p4_start": 0,
+  "hash_diff_resolver_cause": 0,
+  "changed_after_p4_start": 0,
+  "p4_target_in_assets": 2
+ },
+ "merge_inputs": {
+  "files": {
+   "tools/Harness/vibe_merge.py": {
+    "sha256": "bee0e23e4e0541345222977fb88f1e01db1192679a8bc6d13c64745a57c453e3",
+    "modified": "2026-12-03 02:44:34",
+    "p3_sha256": "342db59f3d9a7265aee80ab88b46fb2d2b5d48331940e42e9db6095e12de1d04",
+    "same_as_p3": false,
+    "after_p4_start": true,
+    "p4_change": true
+   },
+   "tools/VibeManager/vibe-merge.js": {
+    "sha256": "6b76e51bda2cc9af7fe0ddf411f63fb622c48aada8791e4e5bbb51bb702c1194",
+    "modified": "2026-12-02 21:24:35",
+    "p3_sha256": null,
+    "same_as_p3": null,
+    "after_p4_start": false,
+    "p4_change": false
+   },
+   "Doc/vm_multi_project/p3/nscm_values.json": {
+    "sha256": "f4cc50b6eef575a956ae877d4e7c2ad65de36bbaada3d83fcdb18a2bb76043f8",
+    "modified": "2026-12-02 21:13:35",
+    "p3_sha256": null,
+    "same_as_p3": null,
+    "after_p4_start": false,
+    "p4_change": false
+   },
+   "Doc/vm_multi_project/p3/manifest.json": {
+    "sha256": "31c8dc69efa672de1b7c24a464478cd0bd0cd2b21f9b2315c0bfe665bcc16202",
+    "modified": "2026-12-02 21:39:40",
+    "p3_sha256": null,
+    "same_as_p3": null,
+    "after_p4_start": false,
+    "p4_change": false
+   },
+   "Doc/vm_multi_project/p3/tpl_draft/manifest_tpl.json": {
+    "sha256": "02cb14619636e8ae0b851c1188cd4b7d04f33e6f6e19c0f3b4c114f3c79a2415",
+    "modified": "2026-12-02 21:58:16",
+    "p3_sha256": null,
+    "same_as_p3": null,
+    "after_p4_start": false,
+    "p4_change": false
+   }
+  },
+  "layers_changed_after_p4_start": [],
+  "changed_count": 1,
+  "vibe_merge_py_check": {
+   "p3_copy": "Doc/vm_multi_project/p4/B1/backup/tools/Harness/vibe_merge.py(sha256 342db59f = P3 게이트 6 tool_sha256)",
+   "diff": "848줄 1곳. --compare 의 --repo 기본값만 vibe_ctx.project_root() 로 바뀜(개선안 20261202234729_SELF). merge, merge_all, split_rows, render_text 함수 변경 없음",
+   "selftest": "python tools/Harness/vibe_merge.py --selftest 결과 ALL PASS 25/25, 2026-12-03 03:49",
+   "merged_result": "합치는 함수, 값 파일, manifest 2개, layers 폴더가 P3 때와 같고 자산 279개 sha256 이 전환 전과 같아 P3 합친 결과 280건 = 디스크 원문 판정 유지. 합친 결과 재생성은 하지 않음"
+  }
+ },
+ "verdict": {
+  "name_diff": 0,
+  "hash_diff": 1,
+  "hash_diff_by_p4": 0,
+  "hash_diff_p1_known": 1,
+  "hash_diff_p3_known": 1,
+  "resolver_vs_disk_mismatch": 0,
+  "merge_inputs_changed": 1,
+  "pass": true,
+  "pass_rule": "이름 차이 0, P4 원인 해시 차이 0(P4 변경 파일, P4 시작 23:41:06 뒤 수정, 해석기 원인), 해석기 sha256 과 디스크 sha256 불일치 0"
+ },
+ "items": {
+  "Doc/_rules_v2/hooks": {
+   "label": "룰 hook 문서",
+   "dir": "Doc/_rules_v2/hooks",
+   "main": {
+    "baseline_count": 157,
+    "resolver_count": 157,
+    "name_only_baseline": [],
+    "name_only_resolver": [],
+    "hash_diff_count": 0,
+    "hash_diff": [],
+    "resolver_vs_disk_mismatch": 0,
+    "changed_after_p4_start": []
+   },
+   "bak_ref": {
+    "baseline": 3,
+    "resolver": 3,
+    "name_diff": [],
+    "hash_diff": []
+   }
+  },
+  "tools/Harness/rules": {
+   "label": "하네스 규칙",
+   "dir": "tools/Harness/rules",
+   "main": {
+    "baseline_count": 51,
+    "resolver_count": 51,
+    "name_only_baseline": [],
+    "name_only_resolver": [],
+    "hash_diff_count": 1,
+    "hash_diff": [
+     {
+      "name": "tobe_catalog.csv",
+      "baseline_sha256": "71be296fdc52f6961a4d09dd3d19d90262abc0e4a9fa587d36233c1110bad336",
+      "resolver_sha256": "a74c7b3dc59b0a72dc43185f3b6fa888855cb7268c093423e362627eb9a97f26",
+      "disk_sha256": "a74c7b3dc59b0a72dc43185f3b6fa888855cb7268c093423e362627eb9a97f26",
+      "modified": "2026-12-02 14:16:02",
+      "p1_known": true,
+      "p3_known": true,
+      "p4_change": false,
+      "after_p4_start": false,
+      "resolver_cause": false
+     }
+    ],
+    "resolver_vs_disk_mismatch": 0,
+    "changed_after_p4_start": []
+   },
+   "bak_ref": {
+    "baseline": 93,
+    "resolver": 93,
+    "name_diff": [],
+    "hash_diff": []
+   }
+  },
+  "tools/Harness/prompts": {
+   "label": "프롬프트",
+   "dir": "tools/Harness/prompts",
+   "main": {
+    "baseline_count": 49,
+    "resolver_count": 49,
+    "name_only_baseline": [],
+    "name_only_resolver": [],
+    "hash_diff_count": 0,
+    "hash_diff": [],
+    "resolver_vs_disk_mismatch": 0,
+    "changed_after_p4_start": []
+   },
+   "bak_ref": {
+    "baseline": 19,
+    "resolver": 19,
+    "name_diff": [],
+    "hash_diff": []
+   }
+  },
+  ".claude/hooks": {
+   "label": "실행 hook",
+   "dir": ".claude/hooks",
+   "main": {
+    "baseline_count": 19,
+    "resolver_count": 19,
+    "name_only_baseline": [],
+    "name_only_resolver": [],
+    "hash_diff_count": 0,
+    "hash_diff": [],
+    "resolver_vs_disk_mismatch": 0,
+    "changed_after_p4_start": []
+   },
+   "bak_ref": {
+    "baseline": 9,
+    "resolver": 9,
+    "name_diff": [],
+    "hash_diff": []
+   }
+  },
+  ".claude/rules": {
+   "label": ".claude/rules",
+   "dir": ".claude/rules",
+   "main": {
+    "baseline_count": 4,
+    "resolver_count": 4,
+    "name_only_baseline": [],
+    "name_only_resolver": [],
+    "hash_diff_count": 0,
+    "hash_diff": [],
+    "resolver_vs_disk_mismatch": 0,
+    "changed_after_p4_start": []
+   },
+   "bak_ref": {
+    "baseline": 2,
+    "resolver": 2,
+    "name_diff": [],
+    "hash_diff": []
+   }
+  }
+ },
+ "seconds": 0.2,
+ "notes": [
+  "해시 차이 1건 tools/Harness/rules/tobe_catalog.csv(2026-12-02 14:16:02 수정, sha256 앞 12자리 a74c7b3dc59b = P1, P2, P3 GATE_PASS 값). P1 게이트 6 부터 단계 밖 변경으로 판정에서 뺀 차이. P4 변경 파일 아님, P4 시작 23:41:06 뒤 수정 아님, 해석기 원인 아님",
+  "자산 안 P4 대상 2건(.claude/hooks/auto-improve-on-stop.js, check-work-mode.ps1)은 hook_drafts 초안만 있고 적용 안 함. 두 파일 sha256 = 전환 전 값",
+  "P4 변경 파일 집합 468개 = targets.csv 대상 465 + B1 원장 212(겹침 제외) + 실행 hook 초안 대상 3",
+  "Doc/vm_multi_project/p4/timing.json(항목 27, 같은 묶음 반영 중)은 읽지 않음"
+ ]
+}

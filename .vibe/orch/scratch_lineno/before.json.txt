@@ -1,0 +1,181 @@
+DMF0045 design 함수 / N | Rows.Count > 0, 근거: grid_code InitSpread/277
+DMF0045 design 함수 / N | Name일 때만 동작합니다, 근거: grid_code InsertRow/1005
+DMF0045 analysis 함수 / N | Rows.Count > 0, 근거: grid_code InitSpread/277
+DMF0045 analysis 함수 / N | Name일 때만 동작합니다, 근거: grid_code InsertRow/1005
+SCP0005 design 파일:N | de의 GetCheckedListValue(CODE)@FindDataMain:404) 연계 여부는 확인 필요
+SCP0005 analysis 파일:N | de의 GetCheckedListValue(CODE)@FindDataMain:404) 연계 여부는 확인 필요
+SCP0007 design 파일:N | dtErr.Rows[0]["ERR_MESSAGE"] (SaveData_Main:930), 메시지 ID, 성공 판정 값 확
+SCP0007 design 함수 / N | Sel_InputStatus == "C")), 근거: InsertButton/424/425, "R"일 때의 동작은 확인
+SCP0007 design 함수 / N | ist [code=incotermsEdit], 근거: InsertButton/425
+SCP0007 design 함수 / N | LookupCommon "INCOTERMS", 근거: EditButton/484/490, boolEditChange
+SCP0007 design 함수 / N |  FindData_Main으로 다시 조회한다, 근거: SaveData_Main/930, 성공/실패 판정 값, 메시지 ID
+SCP0007 analysis 파일:N | dtErr.Rows[0]["ERR_MESSAGE"] (SaveData_Main:930), 메시지 ID, 성공 판정 값 확
+SCP0007 analysis 함수 / N | Sel_InputStatus == "C")), 근거: InsertButton/424/425, "R"일 때의 동작은 확인
+SCP0007 analysis 함수 / N | ist [code=incotermsEdit], 근거: InsertButton/425
+SCP0007 analysis 함수 / N | LookupCommon "INCOTERMS", 근거: EditButton/484/490, boolEditChange
+SCP0007 analysis 함수 / N |  FindData_Main으로 다시 조회한다, 근거: SaveData_Main/930, 성공/실패 판정 값, 메시지 ID
+SCP0020 design 파일:N | SP 4종 모두 결과의 ERR_MESSAGE를 읽는다(SaveData_Packer:1622, SaveData_Main:1874
+SCP0020 design 파일:N | GE를 읽는다(SaveData_Packer:1622, SaveData_Main:1874, SaveData_Except_Pa
+SCP0020 design 파일:N | ker:1622, SaveData_Main:1874, SaveData_Except_Packer:2094, SaveData_Except:22
+SCP0020 design 파일:N |  SaveData_Except_Packer:2094, SaveData_Except:2297), 근거: meta_reads.cs
+SCP0020 design N줄 | 1)/SetSheetHeaderColumn(449). 442줄에서 siMain.ActiveShee
+SCP0020 analysis 파일:N | SP 4종 모두 결과의 ERR_MESSAGE를 읽는다(SaveData_Packer:1622, SaveData_Main:1874
+SCP0020 analysis 파일:N | GE를 읽는다(SaveData_Packer:1622, SaveData_Main:1874, SaveData_Except_Pa
+SCP0020 analysis 파일:N | ker:1622, SaveData_Main:1874, SaveData_Except_Packer:2094, SaveData_Except:22
+SCP0020 analysis 파일:N |  SaveData_Except_Packer:2094, SaveData_Except:2297), 근거: meta_reads.cs
+SCP0020 analysis N줄 | 1)/SetSheetHeaderColumn(449). 442줄에서 siMain.ActiveShee
+SCP0028 design 파일:N | em Division.Text = Division* (Designer:472), 화면에 필수 표시(*)가 있습니
+SCP0028 design N줄 | 조회조건 구성 규칙: FindData는 332, 333, 334, 335, 336줄에서 CString.GetChecke
+SCP0028 analysis 파일:N | em Division.Text = Division* (Designer:472), 화면에 필수 표시(*)가 있습니
+SCP0028 analysis N줄 | 조회조건 구성 규칙: FindData는 332, 333, 334, 335, 336줄에서 CString.GetChecke
+SCP0033 design N줄 |  SP에 넘어감, 사실(호출만 확인). 241·242·244줄의 대상 컨트롤과 파라미터 매핑은 확
+SCP0033 analysis N줄 |  SP에 넘어감, 사실(호출만 확인). 241·242·244줄의 대상 컨트롤과 파라미터 매핑은 확
+SCP0041 design 함수 / N | 메타 소비 메서드: SetChangedControl, FindData_Main/640, FindData_Pack/713/
+SCP0041 design 함수 / N | edControl, FindData_Main/640, FindData_Pack/713/718, FindData_Pack은
+SCP0041 design 함수 / N | ·TO_VALUE, 근거: meta_reads.csv setPeriod/559, 적용 대상(dCalendar / 
+SCP0041 analysis 함수 / N | 메타 소비 메서드: SetChangedControl, FindData_Main/640, FindData_Pack/713/
+SCP0041 analysis 함수 / N | edControl, FindData_Main/640, FindData_Pack/713/718, FindData_Pack은
+SCP0041 analysis 함수 / N | ·TO_VALUE, 근거: meta_reads.csv setPeriod/559, 적용 대상(dCalendar / 
+SCP0096 design 파일:N | 표시, chkSum 초기값 Checked=false(DefineProperty:121), Designer Visible=
+SCP0096 analysis 파일:N | 표시, chkSum 초기값 Checked=false(DefineProperty:121), Designer Visible=
+SCP0100 design 파일:N | 필수값·검증: getPlanStartYYYYMMDD:215
+SCP0100 design 파일:N | 필수값·검증: getFromSite:306
+SCP0100 design 파일:N | 필수값·검증: getToSite:325
+SCP0100 design 파일:N | 필수값·검증: getPlanType:344
+SCP0100 design 파일:N | 필수값·검증: getSearchLevel:412
+SCP0100 design 파일:N | 필수값·검증: getDivision:466
+SCP0100 design 파일:N | hLevel.Enabled = !_is_detail (EnableSearchLevel:1874)
+SCP0100 analysis 파일:N | 필수값·검증: getPlanStartYYYYMMDD:215
+SCP0100 analysis 파일:N | 필수값·검증: getFromSite:306
+SCP0100 analysis 파일:N | 필수값·검증: getToSite:325
+SCP0100 analysis 파일:N | 필수값·검증: getPlanType:344
+SCP0100 analysis 파일:N | 필수값·검증: getSearchLevel:412
+SCP0100 analysis 파일:N | 필수값·검증: getDivision:466
+SCP0100 analysis 파일:N | hLevel.Enabled = !_is_detail (EnableSearchLevel:1874)
+SCP0111 design 함수 / N | rMonth로 다시 채웁니다, 근거: flow.csv SetChangedPeriod/288, DataBind/291
+SCP0111 design 함수 / N | low.csv SetChangedPeriod/288, DataBind/291
+SCP0111 design 함수 / N | 시작하면 표시합니다, 근거: grid_code.csv SetSpreadColumn/396, Tag를 붙이는 쪽(GET SP 
+SCP0111 design 파일:N | , 근거: flow.csv, 분기 조건은 확인 필요. SaveData:1159에서 NowGroupID를 읽는 사실
+SCP0111 analysis 함수 / N | rMonth로 다시 채웁니다, 근거: flow.csv SetChangedPeriod/288, DataBind/291
+SCP0111 analysis 함수 / N | low.csv SetChangedPeriod/288, DataBind/291
+SCP0111 analysis 함수 / N | 시작하면 표시합니다, 근거: grid_code.csv SetSpreadColumn/396, Tag를 붙이는 쪽(GET SP 
+SCP0111 analysis 파일:N | , 근거: flow.csv, 분기 조건은 확인 필요. SaveData:1159에서 NowGroupID를 읽는 사실
+SCP0122 design 파일:N |  헤더 NoteIndicatorColor = Red (Designer.cs:253)
+SCP0122 analysis 파일:N |  헤더 NoteIndicatorColor = Red (Designer.cs:253)
+SSP0014 design 파일:N | Division은 필수, 라벨 원문 Division*(props.csv:325), 라벨 * 기준. 코드에서 검증하
+SSP0014 analysis 파일:N | Division은 필수, 라벨 원문 Division*(props.csv:325), 라벨 * 기준. 코드에서 검증하
+SSP0015 design 함수 / N | gmAuthId != null일 때만 만든다, 근거: CreateSpread/731/732, InitSpread/967
+SSP0015 design 함수 / N | 든다, 근거: CreateSpread/731/732, InitSpread/967
+SSP0015 design 함수 / N | ter GROUP_ID·USER_ID를 쓴다, 근거: SetChangeControl/450, InitControls, SpdM
+SSP0015 design 파일:N | GetSSPInnerTable(SetChangeControl:456~491)은 CODE, NAME, C
+SSP0015 analysis 함수 / N | gmAuthId != null일 때만 만든다, 근거: CreateSpread/731/732, InitSpread/967
+SSP0015 analysis 함수 / N | 든다, 근거: CreateSpread/731/732, InitSpread/967
+SSP0015 analysis 함수 / N | ter GROUP_ID·USER_ID를 쓴다, 근거: SetChangeControl/450, InitControls, SpdM
+SSP0015 analysis 파일:N | GetSSPInnerTable(SetChangeControl:456~491)은 CODE, NAME, C
+SSP0017 design 파일:N | 로 보이나 실제 반영 방식은 확인 필요입니다, 근거: meta_reads.csv:46, 확인 필요
+SSP0017 analysis 파일:N | 로 보이나 실제 반영 방식은 확인 필요입니다, 근거: meta_reads.csv:46, 확인 필요
+SSP0019 design N줄 | 룹 기준 조건, SetChangeControl(163·164줄)과 SetChangedControl
+SSP0019 design N줄 | ·164줄)과 SetChangedControl(298·303줄)에서 NowGroupID를 사용하고
+SSP0019 analysis N줄 | 룹 기준 조건, SetChangeControl(163·164줄)과 SetChangedControl
+SSP0019 analysis N줄 | ·164줄)과 SetChangedControl(298·303줄)에서 NowGroupID를 사용하고
+SSP0021 design N줄 | 의 SelectedIndexChanged를 해제(-= 5933줄)했다가 재연결(+= 5937줄)한다
+SSP0021 design N줄 | anged를 해제(-= 5933줄)했다가 재연결(+= 5937줄)한다. 회사 변경 중 Plan-da
+SSP0021 design N줄 | ntrol은 GROUP_ID·USER_ID로 필터한다(338~339줄), 근거: 분석 자료 4장
+SSP0021 design N줄 | DE·NAME·FROM_DATE·TO_DATE를 쓴다(5540~5559줄). Plan-date 콤보의 데이터
+SSP0021 design N줄 |  DAILY = D_·W_ 열 Visible=true(4469줄), 이어서 M_·W_ 열 Visib
+SSP0021 design N줄 | _·W_ 열 Visible=chkSum.Checked(4474줄). W_ 열의 최종값은 실행 순서상
+SSP0021 design N줄 |  순서상 확인 필요. WEEKLY = D_ false(4481줄), W_ true(4485줄), M
+SSP0021 design N줄 | LY = D_ false(4481줄), W_ true(4485줄), M_ = chkSum.Check
+SSP0021 design N줄 | e(4485줄), M_ = chkSum.Checked(4490줄). MONTHLY = D_·W_ f
+SSP0021 design N줄 | 4490줄). MONTHLY = D_·W_ false(4497줄), M_ true(4501줄), 근
+SSP0021 design N줄 | = D_·W_ false(4497줄), M_ true(4501줄), 근거: grid_code.csv
+SSP0021 design N줄 | ock, "MES" → MES Stock Detail(2088~2089줄)·MES Stock(2093~209
+SSP0021 design N줄 |  Detail(2088~2089줄)·MES Stock(2093~2094줄), 근거: SpdMain_CellD
+SSP0021 design N줄 |  행(SONoValidationdr)을 따로 검증한다(3006~3011, 3053~3058, 3143~3148줄). 각 필드의 검증 조건식과 메시지
+SSP0021 design N줄 | ables[0].Rows[0]["CNT"]를 확인한다(3853줄). 판정 기준값은 확인 필요, 근거
+SSP0021 design N줄 | ]의 CONFIRM_ID를 확인한다(3882·3896·3911줄). 테이블별 의미는 확인 필요, 근
+SSP0021 design N줄 | RPBlockYnIF.Rows[0]의 BLOCK_YN(2930줄)·PERIOD(2939줄)를 읽는다
+SSP0021 design N줄 | ws[0]의 BLOCK_YN(2930줄)·PERIOD(2939줄)를 읽는다. 조회 호출 SP와 차단
+SSP0021 design N줄 | 클릭으로 전체 선택/해제를 토글한다(1802·1837·1841줄), 근거: grid_code.csv
+SSP0021 design N줄 | sure 컬럼 기준으로 합계를 낸다(5630·5753·4675줄). 계산식은 확인 필요, 근거: 분
+SSP0021 design N줄 | LD_QTY Width = 75 (InitSpread 727줄, p_division_id.ToSt
+SSP0021 analysis N줄 | 의 SelectedIndexChanged를 해제(-= 5933줄)했다가 재연결(+= 5937줄)한다
+SSP0021 analysis N줄 | anged를 해제(-= 5933줄)했다가 재연결(+= 5937줄)한다. 회사 변경 중 Plan-da
+SSP0021 analysis N줄 | ntrol은 GROUP_ID·USER_ID로 필터한다(338~339줄), 근거: 분석 자료 4장
+SSP0021 analysis N줄 | DE·NAME·FROM_DATE·TO_DATE를 쓴다(5540~5559줄). Plan-date 콤보의 데이터
+SSP0021 analysis N줄 |  DAILY = D_·W_ 열 Visible=true(4469줄), 이어서 M_·W_ 열 Visib
+SSP0021 analysis N줄 | _·W_ 열 Visible=chkSum.Checked(4474줄). W_ 열의 최종값은 실행 순서상
+SSP0021 analysis N줄 |  순서상 확인 필요. WEEKLY = D_ false(4481줄), W_ true(4485줄), M
+SSP0021 analysis N줄 | LY = D_ false(4481줄), W_ true(4485줄), M_ = chkSum.Check
+SSP0021 analysis N줄 | e(4485줄), M_ = chkSum.Checked(4490줄). MONTHLY = D_·W_ f
+SSP0021 analysis N줄 | 4490줄). MONTHLY = D_·W_ false(4497줄), M_ true(4501줄), 근
+SSP0021 analysis N줄 | = D_·W_ false(4497줄), M_ true(4501줄), 근거: grid_code.csv
+SSP0021 analysis N줄 | ock, "MES" → MES Stock Detail(2088~2089줄)·MES Stock(2093~209
+SSP0021 analysis N줄 |  Detail(2088~2089줄)·MES Stock(2093~2094줄), 근거: SpdMain_CellD
+SSP0021 analysis N줄 |  행(SONoValidationdr)을 따로 검증한다(3006~3011, 3053~3058, 3143~3148줄). 각 필드의 검증 조건식과 메시지
+SSP0021 analysis N줄 | ables[0].Rows[0]["CNT"]를 확인한다(3853줄). 판정 기준값은 확인 필요, 근거
+SSP0021 analysis N줄 | ]의 CONFIRM_ID를 확인한다(3882·3896·3911줄). 테이블별 의미는 확인 필요, 근
+SSP0021 analysis N줄 | RPBlockYnIF.Rows[0]의 BLOCK_YN(2930줄)·PERIOD(2939줄)를 읽는다
+SSP0021 analysis N줄 | ws[0]의 BLOCK_YN(2930줄)·PERIOD(2939줄)를 읽는다. 조회 호출 SP와 차단
+SSP0021 analysis N줄 | 클릭으로 전체 선택/해제를 토글한다(1802·1837·1841줄), 근거: grid_code.csv
+SSP0021 analysis N줄 | sure 컬럼 기준으로 합계를 낸다(5630·5753·4675줄). 계산식은 확인 필요, 근거: 분
+SSP0021 analysis N줄 | LD_QTY Width = 75 (InitSpread 727줄, p_division_id.ToSt
+SSP0022 design 파일:N | 날짜·기간 규칙: InitControls:488~491은 dtShipmentInpu
+SSP0022 design 파일:N | YS_CALENDAR_M) 결과 행마다 하나씩 만든다(InitSpreadDateColumn:753~799).
+SSP0022 design 파일:N | M"이 아니고 날짜가 기준일보다 과거인 컬럼을 숨긴다(SetSpreadColumn:2081). chkPastPeriod는 Vi
+SSP0022 design 파일:N | 규칙: Bucket: DAILY, ?_D_: 표시, ?_W_: 1917에서 표시 → 1922에서 chkSu
+SSP0022 design 파일:N | 저장·입력 규칙: InsertRow:1481 — siDetail.IsLock(.
+SSP0022 analysis 파일:N | 날짜·기간 규칙: InitControls:488~491은 dtShipmentInpu
+SSP0022 analysis 파일:N | YS_CALENDAR_M) 결과 행마다 하나씩 만든다(InitSpreadDateColumn:753~799).
+SSP0022 analysis 파일:N | M"이 아니고 날짜가 기준일보다 과거인 컬럼을 숨긴다(SetSpreadColumn:2081). chkPastPeriod는 Vi
+SSP0022 analysis 파일:N | 규칙: Bucket: DAILY, ?_D_: 표시, ?_W_: 1917에서 표시 → 1922에서 chkSu
+SSP0022 analysis 파일:N | 저장·입력 규칙: InsertRow:1481 — siDetail.IsLock(.
+SSP0024 design 파일:N | eByFactoryEEOperation으로 조회합니다(SetChangedControl:189에서 GetCheckedListVal
+SSP0024 analysis 파일:N | eByFactoryEEOperation으로 조회합니다(SetChangedControl:189에서 GetCheckedListVal
+SSP0025 design 파일:N |  근거: grid_code.csv InsertRow, meta_reads.csv:45, 사용자 그룹에 따라 목록이 달라짐
+SSP0025 analysis 파일:N |  근거: grid_code.csv InsertRow, meta_reads.csv:45, 사용자 그룹에 따라 목록이 달라짐
+SSP0026 design 함수 / N | SHIPMENT_REQUEST_CELL입니다, 근거: FindData / 848
+SSP0026 design 함수 / N | 26_SAVE_SHIP_REQ_CELL입니다, 근거: SaveData / 1580
+SSP0026 design 함수 / N | 에 따른 것으로 보이지만 확인되지 않았습니다, 근거: FindData_Detail/1115, FindData_Detail_Db
+SSP0026 design 함수 / N | 니다, 근거: FindData_Detail/1115, FindData_Detail_DblClick/1274
+SSP0026 design 파일:N | 사 SSP0002_GET_BOD_VALID_CHECK(BodValidChk_Main:3794, BodValidChk:3862)는
+SSP0026 design 파일:N | _CHECK(BodValidChk_Main:3794, BodValidChk:3862)는 진입점이 연결되어 있지 않아 현
+SSP0026 analysis 함수 / N | SHIPMENT_REQUEST_CELL입니다, 근거: FindData / 848
+SSP0026 analysis 함수 / N | 26_SAVE_SHIP_REQ_CELL입니다, 근거: SaveData / 1580
+SSP0026 analysis 함수 / N | 에 따른 것으로 보이지만 확인되지 않았습니다, 근거: FindData_Detail/1115, FindData_Detail_Db
+SSP0026 analysis 함수 / N | 니다, 근거: FindData_Detail/1115, FindData_Detail_DblClick/1274
+SSP0026 analysis 파일:N | 사 SSP0002_GET_BOD_VALID_CHECK(BodValidChk_Main:3794, BodValidChk:3862)는
+SSP0026 analysis 파일:N | _CHECK(BodValidChk_Main:3794, BodValidChk:3862)는 진입점이 연결되어 있지 않아 현
+SSP0045 design 파일:N | 간: drpPeriod.Enabled = false (CreateSpread:291). 사용자는 기간을 편집할 수 없다
+SSP0045 design 파일:N | 0001_GET_SCP_DAY_PERIOD를 호출한다(GetDayRange:647). 이 SP는 SCM_SYS_CAL
+SSP0045 design N줄 | 버킷: DAILY일 때 W_ 컬럼은 1140줄과 1144줄 조건에 모두 해당한다.
+SSP0045 design N줄 | 버킷: DAILY일 때 W_ 컬럼은 1140줄과 1144줄 조건에 모두 해당한다. 최종 표시 
+SSP0045 design N줄 | 이 규칙은 siMain != null일 때만 적용된다(1125, 1130줄).
+SSP0045 design N줄 | ") > 0) 텍스트 컬럼(폭 0, 숨김)으로 만든다(354줄). 그 외는 숫자 컬럼(폭 70, 
+SSP0045 design N줄 | 354줄). 그 외는 숫자 컬럼(폭 70, 표시)이다(358줄).
+SSP0045 design N줄 | DE가 SAT이면 글자색 Blue, SUN이면 Red(362줄)이다.
+SSP0045 design N줄 | 소분류이며, 그룹 시작 열에 "SUM" 헤더가 붙는다(368~396줄).
+SSP0045 design N줄 | , cboBizType.ControlValues)이다(772, 803줄).
+SSP0045 analysis 파일:N | 간: drpPeriod.Enabled = false (CreateSpread:291). 사용자는 기간을 편집할 수 없다
+SSP0045 analysis 파일:N | 0001_GET_SCP_DAY_PERIOD를 호출한다(GetDayRange:647). 이 SP는 SCM_SYS_CAL
+SSP0045 analysis N줄 | 버킷: DAILY일 때 W_ 컬럼은 1140줄과 1144줄 조건에 모두 해당한다.
+SSP0045 analysis N줄 | 버킷: DAILY일 때 W_ 컬럼은 1140줄과 1144줄 조건에 모두 해당한다. 최종 표시 
+SSP0045 analysis N줄 | 이 규칙은 siMain != null일 때만 적용된다(1125, 1130줄).
+SSP0045 analysis N줄 | ") > 0) 텍스트 컬럼(폭 0, 숨김)으로 만든다(354줄). 그 외는 숫자 컬럼(폭 70, 
+SSP0045 analysis N줄 | 354줄). 그 외는 숫자 컬럼(폭 70, 표시)이다(358줄).
+SSP0045 analysis N줄 | DE가 SAT이면 글자색 Blue, SUN이면 Red(362줄)이다.
+SSP0045 analysis N줄 | 소분류이며, 그룹 시작 열에 "SUM" 헤더가 붙는다(368~396줄).
+SSP0045 analysis N줄 | , cboBizType.ControlValues)이다(772, 803줄).
+SSP0200 design 함수 / N | 니다. 그 외에는 각각 100, 120입니다, 근거: InitSpread/608/618/619
+SSP0200 design 함수 / N |  "Confirmed"/"Change"입니다, 근거: InitSpread/723, web_components §3-
+SSP0200 design 함수 / N | ype이 "Exist"이면 CHK를 숨깁니다, 근거: SetChangeRequestSOGrid/2294
+SSP0200 design 함수 / N | 거: tobe_design §3 (InsertRow, BtnNew_Click/3422)
+SSP0200 analysis 함수 / N | 니다. 그 외에는 각각 100, 120입니다, 근거: InitSpread/608/618/619
+SSP0200 analysis 함수 / N |  "Confirmed"/"Change"입니다, 근거: InitSpread/723, web_components §3-
+SSP0200 analysis 함수 / N | ype이 "Exist"이면 CHK를 숨깁니다, 근거: SetChangeRequestSOGrid/2294
+SSP0200 analysis 함수 / N | 거: tobe_design §3 (InsertRow, BtnNew_Click/3422)
+SSP0202 design N줄 | 1262줄의 SCP.GET_DATE_RANGE
+SSP0202 design 함수 / N |  모아 전달합니다(4회), 근거: 분석 자료 §4-2 FindData_Main/594/598/600, 파라미터별 대응 컨
+SSP0202 analysis N줄 | 1262줄의 SCP.GET_DATE_RANGE
+SSP0202 analysis 함수 / N |  모아 전달합니다(4회), 근거: 분석 자료 §4-2 FindData_Main/594/598/600, 파라미터별 대응 컨
+screens 31 counts {'N줄': 70, '파일:N': 62, '함수 / N': 48, 'L번호': 0} total 180

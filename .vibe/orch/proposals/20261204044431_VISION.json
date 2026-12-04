@@ -1,0 +1,43 @@
+{
+  "id": "20261204044431_VISION",
+  "at": "2026-12-04T04:44:31+09:00",
+  "ms": 1796327071474,
+  "source": "vision",
+  "status": "pending",
+  "sig": "concept|checklisttime|contrast same point",
+  "title": "개념 재정립: CheckList 속도 구현 완료 판정을 같은 시점 종전·새 방식 대조와 차이 원인 분류로 바꿈",
+  "evidence": "purpose_ledger.json checklistTime items D2, D3, D4 status open(12-04 조회). 개선안 20261129154318/19/20_VISION applied 11-29 16:04, 16:28, 16:51. Doc/verify/SCP0005/ledger_diff.json 12-01 08:29 before '기준선 D4_before' same false changed 47 only_before 28 only_after 36. orch-worklist.js:184 purposeContrast 는 same true 만 받고, :207 은 차이가 나도 '전후 원장 대조 없음'으로 기다리기만 함. 차이 원인을 나누는 코드와 차이 난 시험을 되돌리는 코드가 없음. 기준선(11-29)과 대조(12-01) 사이에 검사기 수정과 데이터 변경이 섞여 차이 47행의 원인을 가를 수 없음. 효력 뒤 1판: SCP0005 66.4, SSP0014 69.2, SSP0005 292.1, DMF0042 418.2분. e2e 단계 41.7, 27.2, 202.6, 155.2분",
+  "targets": [
+    "tools/VibeManager/orch-worklist.js",
+    "tools/Harness/verify/ledger_diff.py",
+    ".vibe/orch/purpose_ledger.json",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    ".vibe/orch/vision/concept_20261204_L4_useraxis_checklistTime.md"
+  ],
+  "before_after": "지금 개념: 속도 구현 항목은 반영 전 기준선 원장과 며칠 뒤 측정 원장의 차이가 0건일 때만 끝으로 보고, 차이가 나면 담당 없이 남은 구현으로 둠 → 새 개념: 속도 구현 항목의 판정 동일성은 같은 검사기 지문, 같은 데이터 시점에서 종전 방식과 새 방식을 이어 돌린 두 원장의 대조로 정함. 차이 행은 속도 방식, 검사기 변경, 데이터 변경으로 나눔. 속도 방식 원인 행이 있으면 그 시험만 종전 방식으로 되돌리는 안을 등록함. 나누지 못한 행이 남으면 미확인으로 두고 목적 판정 근거에 붙임",
+  "verify": "python tools/Harness/verify/ledger_diff.py SCP0005 --base D4_before 반영 전 같음 아님(changed 47, only_before 28, only_after 36, 12-01 08:29 결과 파일) → 반영 뒤 기대: 같은 출력에 차이 행마다 원인 분류 칸이 생기고 3분류 합이 차이 행 수와 같음. node tools/VibeManager/test/t_orch_worklist.js 반영 전 미측정 → 반영 뒤 same false 표본 시험 1건 이상 늘어남. purpose_ledger.json D2~D4 open 3건은 이 안의 변경만으로 바뀌지 않음(대조 실행 뒤 바뀜)",
+  "rollback": "반영 백업으로 orch-worklist.js, ledger_diff.py, t_orch_worklist.js, purpose_ledger.json 복원. 개념 문서 삭제",
+  "impact": "core",
+  "level": "L4",
+  "levelWhy": "같은 목적 3번 연속 어긋남(11-29, 12-01, 12-04). 앞 L4 안 20261123000419_VISION, 목적 원장 개념(concept_20261126_L4_useraxis_checklistTime.md)과 D2~D4 구현 반영(11-29) 뒤에도 30분 초과 실행 4건",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    ".vibe/orch/vision/concept_20261204_L4_useraxis_checklistTime.md"
+  ],
+  "plain": {
+    "what": "CheckList 속도 개선이 판정을 바꿨는지 확인할 때, 며칠 간격의 두 결과가 아니라 같은 시점에 예전 방식과 새 방식을 각각 돌린 결과를 비교합니다. 다른 행은 원인별로 나눠 속도 개선 때문인 것만 되돌립니다.",
+    "risk": "같은 시점 대조를 위해 대조 화면 2개(SCP0005, SCP0028)를 한 번씩 더 돌립니다. 속도 개선마다 예전 방식으로 돌리는 스위치가 있는지는 미확인이라 없으면 스위치를 새로 만들어야 합니다.",
+    "undo": "개선안 탭에서 되돌리기. 목적 원장 항목은 그대로 남습니다."
+  },
+  "kind": "fix",
+  "park": {
+    "group": "기능 추가",
+    "at": "2026-12-04 04:44:37",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801511077407,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

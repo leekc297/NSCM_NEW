@@ -1,0 +1,159 @@
+{
+  "bundle": "B6",
+  "started": "2026-12-04 07:38:17",
+  "ended": "2026-12-04 07:41:20",
+  "order": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "ledger_changed_files": 77,
+  "changed_files": [
+    "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+    "tools/Analysis/asis_batch_facts.py",
+    "tools/Analysis/lookup_migrate/lookup_migrate.py",
+    "tools/Analysis/perf_check/perf_check.py",
+    "tools/Analysis/ssp_batch_vt/fetch_facts.py",
+    "tools/Analysis/ssp_batch_vt/fix6_gen.py",
+    "tools/Analysis/ssp_batch_vt/vt.py",
+    "tools/Analysis/ssp_flow.py",
+    "tools/Analysis/ssp_it_precheck/dbeaver_test.py",
+    "tools/Analysis/ssp_it_precheck/gen_cutoff_sql.py",
+    "tools/Analysis/ssp_it_precheck/gen_kpi_br_diag.py",
+    "tools/Analysis/ssp_it_precheck/gen_kpi_sql.py",
+    "tools/Analysis/ssp_it_precheck/gen_sql_files.py",
+    "tools/Analysis/ssp_it_precheck/invalid_diag.py",
+    "tools/Analysis/ssp_it_precheck/lookup_emptyconv.py",
+    "tools/Analysis/ssp_it_precheck/lookup_group.py",
+    "tools/Analysis/ssp_it_precheck/lookup_merge_verify.py",
+    "tools/Analysis/ssp_it_precheck/lookup_rowdiff.py",
+    "tools/Analysis/ssp_it_precheck/lookup_scan.py",
+    "tools/Analysis/ssp_it_precheck/lookup_ssp_target.py",
+    "tools/Analysis/ssp_it_precheck/lookup_writers.py",
+    "tools/Analysis/ssp_it_precheck/planid_check.py",
+    "tools/Analysis/ssp_it_precheck/sqlplus_dryrun.py",
+    "tools/Analysis/ssp_it_precheck/vq_asis_test.py",
+    "tools/Analysis/ssp_it_precheck/vq_test.py",
+    "tools/Analysis/ssp_master.py",
+    "tools/Analysis/ssp_ref.py",
+    "tools/Analysis/ssp_ref_extract.py",
+    "tools/Analysis/ssp_shipplan.py",
+    "tools/Analysis/verify_query/verify_query.py",
+    "tools/AsisLocal/asis_env_check.py",
+    "tools/CloudPkg/cloud_pkg.py",
+    "tools/CommonSync/common_sync.py",
+    "tools/CommonSync/screen_sync.py",
+    "tools/Env/fe_gen_i18n.py",
+    "tools/Harness/actions-checklist.js",
+    "tools/Harness/check-pkg.js",
+    "tools/Harness/check.js",
+    "tools/Harness/gap.js",
+    "tools/Harness/gen-pkg.js",
+    "tools/Harness/gen-register-sql.js",
+    "tools/Harness/gen.js",
+    "tools/Harness/mine-examples.js",
+    "tools/Harness/new-screen.ps1",
+    "tools/Harness/pipeline.js",
+    "tools/Harness/plan_release.js",
+    "tools/Harness/plan_state.py",
+    "tools/Harness/refs/build_search_cond.py",
+    "tools/Harness/repair-loop.js",
+    "tools/Harness/snapshot.js",
+    "tools/Harness/suggest-rules.js",
+    "tools/Harness/test/t_gen_check_smoke.js",
+    "tools/Recon/recon.js",
+    "tools/Recon/xlsx_to_csv.py",
+    "tools/VibeManager/chain-runner.js",
+    "tools/VibeManager/flow-panel.js",
+    "tools/VibeManager/job-runner.js",
+    "tools/VibeManager/jobs.js",
+    "tools/VibeManager/orch-afterwork.js",
+    "tools/VibeManager/orch-batch.js",
+    "tools/VibeManager/orch-busy.js",
+    "tools/VibeManager/orch-consult.js",
+    "tools/VibeManager/orch-history.js",
+    "tools/VibeManager/orch-ladder.js",
+    "tools/VibeManager/orch-ledger.js",
+    "tools/VibeManager/orch-longrun.js",
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/orch-sessionwork.js",
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/orch-userrule.js",
+    "tools/VibeManager/orch-vision.js",
+    "tools/VibeManager/orch-watch.js",
+    "tools/VibeManager/orch-worklist.js",
+    "tools/VibeManager/package.json",
+    "tools/VibeManager/server-service.js",
+    "tools/VibeManager/test/t_wb_load.js",
+    "tools/VibeManager/vq-route.js"
+  ],
+  "gates": [
+    {
+      "gate": 1,
+      "title": "VM 시험 run_all.js",
+      "pass": true,
+      "file": "gate1.json"
+    },
+    {
+      "gate": 2,
+      "title": "engine_selfcheck.py, inventory_check.py",
+      "pass": true,
+      "file": "gate2.json"
+    },
+    {
+      "gate": 3,
+      "title": "paths() 값 전후 비교",
+      "pass": false,
+      "file": "gate3.json"
+    },
+    {
+      "gate": 4,
+      "title": "Fact Pack 재생성 해시",
+      "pass": false,
+      "file": "gate4.json"
+    },
+    {
+      "gate": 5,
+      "title": "원장 재생성 행 비교",
+      "pass": true,
+      "file": "gate5.json"
+    }
+  ],
+  "check_mode": true,
+  "merged": "확인 모드(--check)는 첫 실패에서 멈춤. 실패 뒤 남은 게이트를 하나씩 이어 돌려 합침(개선안 20261204031256_SELF). 앞 실행 요약 summary_g123.json",
+  "runs": [
+    {
+      "started": "2026-12-04 07:38:17",
+      "ended": "2026-12-04 07:40:26",
+      "gates": [
+        1,
+        2,
+        3
+      ],
+      "failed_gate": 3
+    },
+    {
+      "started": "2026-12-04 07:40:26",
+      "ended": "2026-12-04 07:40:46",
+      "gates": [
+        4
+      ],
+      "failed_gate": 4
+    },
+    {
+      "started": "2026-12-04 07:40:46",
+      "ended": "2026-12-04 07:41:20",
+      "gates": [
+        5
+      ],
+      "failed_gate": null
+    }
+  ],
+  "failed_gates": [
+    3,
+    4
+  ],
+  "pass": false
+}

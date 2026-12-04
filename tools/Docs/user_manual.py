@@ -266,6 +266,16 @@ def meta_ids():
     return {sid: m for sid, m in rows.items() if sid and m and m != sid}
 
 
+def asis_ids():
+    """매뉴얼 화면 ID → AS-IS 화면 ID(ui_design_split.csv asis_id. SYS0016 → SCM0010). 두 ID 가 다른 화면만(2026-12-03 VMO 20261201172535_SELF)"""
+    try:
+        with open(os.path.join(TOOLS, *SPLIT_CSV), encoding='utf-8-sig', newline='') as fh:
+            rows = {(r.get('id') or '').strip().upper(): (r.get('asis_id') or '').strip().upper() for r in csv.DictReader(fh)}
+    except OSError:
+        return {}
+    return {sid: a for sid, a in rows.items() if sid and a and a != sid}
+
+
 SCOPE_DIFF = []  # 화면 범위 규칙과 사내 메뉴 USE_YN 이 다른 화면(마지막 menu_tree 조회 기준)
 
 
@@ -531,6 +541,7 @@ def cmd_prep(a):
     seen = set()
     _, drop, alias = scope_rules()
     meta = meta_ids(); mid = lambda c: meta.get(c, c)  # 메뉴, 버튼, 소스는 사내 메뉴 ID 로 찾음. 장표와 파일 이름의 ID 는 매뉴얼 화면 ID 그대로(R309)
+    asis = asis_ids()  # asis_id 가 있으면 Doc/asisfacts/screens/<asis_id>/ 를 facts 에 넣음(2026-12-03 VMO 20261201172535_SELF)
     moves, moved = capture_moves(drop), {}  # 제외 화면 ID 로 적힌 캡처를 쓰는 화면(2026-12-01 R310), 이번에 바꾼 화면ID → 캡처에 적힌 ID
     for fi, cap in enumerate(caps, 1):
         part = []
@@ -553,12 +564,17 @@ def cmd_prep(a):
                         moved[code] = alias.get(raw, raw)
                     part.append(((fi, s['no']), code, s, f'파일 {fi} {how}' if len(caps) > 1 else how, cap['names'].get(raw) or s['title'] or sc['name']))
         else:
+            # 2026-12-03 VMO 20261201172533_SELF: 사내 메뉴 ID(SCM0016) → 매뉴얼 화면 ID(SYS0019). seen 비교와 entries 는 매뉴얼 화면 ID, 장표는 두 ID 로 찾음
+            rev = {m: s_ for s_, m in meta.items()}
             for sc in sorted(mine, key=lambda x: x.get('sort', 0)):
-                if sc['id'] in seen:
+                code = rev.get(sc['id'], sc['id'])
+                if code in seen or code in {e[1] for e in part}:
                     continue
-                s, how = match_capture(cap, sc)
+                s, how = match_capture(cap, dict(sc, id=code))
+                if not s and code != sc['id']:
+                    s, how = match_capture(cap, sc)
                 if s:
-                    part.append(((fi, s['no']), sc['id'], s, f'파일 {fi} {how}' if len(caps) > 1 else how, s['title'] or sc['name']))
+                    part.append(((fi, s['no']), code, s, f'파일 {fi} {how}' if len(caps) > 1 else how, s['title'] or sc['name']))
         for e in part:
             seen.add(e[1])
         entries += part
@@ -597,7 +613,8 @@ def cmd_prep(a):
                 draft.update({k: old[k] for k in ('definition', 'overview', 'pages', 'keyPoint') if k in old}); draft['reusedFrom'] = moved[code]
         draft.pop('legacy', None)
         draft.update({'id': code, 'uiName': name, 'menuPath': mp, 'captures': files,
-                      'facts': [f for x in dict.fromkeys((mid(code), code)) for f in [f'Doc/tobefacts/screens/{x}/', f'Doc/asisfacts/screens/{x}/', f'Doc/gen/{x}/'] if os.path.isdir(os.path.join(ROOT, f))],
+                      'facts': list(dict.fromkeys([f for x in dict.fromkeys((mid(code), code)) for f in [f'Doc/tobefacts/screens/{x}/', f'Doc/asisfacts/screens/{x}/', f'Doc/gen/{x}/'] if os.path.isdir(os.path.join(ROOT, f))]
+                                                  + [f for x in [asis.get(code), asis.get(mid(code))] if x for f in [f'Doc/asisfacts/screens/{x}/'] if os.path.isdir(os.path.join(ROOT, f))])),
                       'buttons': di.get('buttons', [])})
         draft.setdefault('definition', ''); draft.setdefault('pages', [])
         wj(cf, draft)

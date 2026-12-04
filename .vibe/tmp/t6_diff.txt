@@ -1,0 +1,2 @@
+gone ['T6|tools/Harness/verify/gen_candidate_scan.py|argv']
+new []

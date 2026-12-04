@@ -71,7 +71,7 @@ function begin(p, id, taskId, note, scopeOverride, extra = {}) {
   if (scope !== 'none') { const before = path.join(dir, 'before'); fs.mkdirSync(before, { recursive: true }); for (const s of srcs) copyTree(s.dir, path.join(before, s.name), s.rels); }
   let user = ''; try { user = os.userInfo().username; } catch { }
   const meta = { id: sid || NOID, task: taskId, scope, note: note || '', start: nowLocal(), end: null, exit: null, sources: srcs.map(s => ({ name: s.name, dir: s.dir, files: s.rels.length })),
-    source: extra.source || (taskId === 'claude' ? 'prompt' : 'task'), label: extra.label || '', text: String(extra.text || '').slice(0, 20000), user, host: os.hostname(), job: extra.job || '' }; // job = 업무 작업 번호(업무 작업창에서 실행한 기록 · 2026-11-20)
+    source: extra.source || (taskId === 'claude' ? 'prompt' : 'task'), label: extra.label || '', text: String(extra.text || '').slice(0, 20000), user, host: os.hostname(), job: extra.job || '', win: extra.win || '' }; // job = 업무 작업 번호(업무 작업창에서 실행한 기록 · 2026-11-20)
   require('./fs-retry').writeFileSyncRetry(path.join(dir, 'meta.json'), JSON.stringify(meta, null, 2), 'utf8'); LIVE.add(dir); return dir;
 }
 // 즉시 끝나는 메뉴(터미널·서버·Git 등) — 실행 사실만 기록
@@ -184,7 +184,7 @@ function currentSnapshot(p, meta) {
 
 let panel = null;
 function open(api) {
-  const render = () => { const p = api.paths(); panel.webview.html = html(list(p).filter(it => it.scope !== 'none'), panel._mode || 'date', panel._sel || '', liveOf(p)); };
+  const render = () => { const p = api.paths(); panel.webview.html = require('./tiptheme').inject(html(list(p).filter(it => it.scope !== 'none'), panel._mode || 'date', panel._sel || '', liveOf(p))); };
   if (panel) { panel.reveal(); render(); return; }
   panel = vscode.window.createWebviewPanel('vibeManager.history', 'Revision, Vibe Manager ' + require('./package.json').version, vscode.ViewColumn.One, { enableScripts: true, retainContextWhenHidden: true });
   panel.onDidDispose(() => { panel = null; });
@@ -208,7 +208,7 @@ function html(items, mode, sel, isLive) {
   const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const groups = {}; for (const it of items) { const k = mode === 'date' ? it.date : it.id; (groups[k] = groups[k] || []).push(it); }
   const keys = Object.keys(groups).sort((a, b) => mode === 'date' ? b.localeCompare(a) : a.localeCompare(b));
-  const row = it => `<div class="it${it.dir === sel ? ' sel' : ''}" tabindex="0" data-dir="${esc(it.dir)}"${isLive(it) ? ' data-live="1"' : ''}><b>${esc(it.id)}</b> <span class="task">${esc(it.task)}</span> <span class="when">${esc(fmtLocal(it.start))}</span> <span class="st ${it.exit === 0 ? 'ok' : it.end ? 'bad' : 'run'}">${it.exit === 0 ? '✓' : it.end ? `exit ${esc(it.exit)}` : isLive(it) ? '진행중' : '미종료'}</span>${isLive(it) ? ` <span class="n">${elSpan(it)}</span>` : ''} <span class="n">${it.changed ? `변경 ${it.changed.length}` : ''}</span>${it.id && it.id !== NOID ? ` <a class="wb" tabindex="0" data-wb="${esc(it.id)}" title="이 화면의 Workbench 열기">↗</a>` : ''}${it.note ? `<div class="note">${esc(it.note)}</div>` : ''}</div>`; // 2026-11-26 R151: 화면 ID 행 오른쪽 ↗ = 그 화면 Workbench(jobs.js openWb 와 같은 경로)
+  const row = it => `<div class="it${it.dir === sel ? ' sel' : ''}" tabindex="0" data-dir="${esc(it.dir)}"${isLive(it) ? ' data-live="1"' : ''}><b>${esc(it.id)}</b> <span class="task">${esc(it.task)}</span> <span class="when">${esc(fmtLocal(it.start))}</span> <span class="st ${it.exit === 0 ? 'ok' : it.end ? 'bad' : 'run'}">${it.exit === 0 ? '✓' : it.end ? `exit ${esc(it.exit)}` : isLive(it) ? '진행중' : '미종료'}</span>${isLive(it) ? ` <span class="n">${elSpan(it)}</span>` : ''} <span class="n">${it.changed ? `변경 ${it.changed.length}` : ''}</span>${it.id && it.id !== NOID ? ` <a class="wb" tabindex="0" data-wb="${esc(it.id)}" title="이 화면의 VMU 열기">↗</a>` : ''}${it.note ? `<div class="note">${esc(it.note)}</div>` : ''}</div>`; // 2026-11-26 R151: 화면 ID 행 오른쪽 ↗ = 그 화면 VMU(jobs.js openWb 와 같은 경로)
   const left = keys.map(k => `<details open><summary>${esc(k)} <span class="n">(${groups[k].length})</span></summary>${groups[k].map(row).join('')}</details>`).join('');
   const cur = items.find(i => i.dir === sel); let right = '<div class="hint">왼쪽에서 이력을 선택하면 변경 파일 목록이 나옵니다. 파일 클릭 = 작업전 ↔ 작업후 diff.</div>';
   if (cur) {
@@ -293,17 +293,20 @@ function histBoot(img) {
   histScroll(R.querySelector('.hist-l'), k, W.box[v] || (W.box[v] = { top: {}, seen: [] }), () => {});
 }
 const BOOT = [elText, histTick, histScroll, histBoot].map(f => f.toString()).join('\n') + '\nhistBoot(this);';
-function innerHtml(p, mode, sel, src, view) {
+// 2026-12-03 사용자 지시 'VMA 의 HISTORY 는 VMA 의 목록만': 실행한 창 종류(meta.win = 'vma' | 'vmu', 12-03 부터 기록).
+//   그 전 기록은 VMA 프롬프트 머리말 '[화면 ID 없음 · VMA]' 로 가림(머리말 없는 화면 ID 없음 기록은 VMU 쪽)
+const isVma = it => it.win === 'vma' || (!it.win && /^\[화면 ID 없음 · VMA\]/.test(String(it.note || it.text || '').trim()));
+function innerHtml(p, mode, sel, src, view, win) {
   const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const isLive = liveOf(p); mode = mode || 'date'; src = src || 'all'; view = view === 'task' ? 'task' : 'rev';
-  const all = view === 'rev' ? list(p).filter(it => it.scope !== 'none') : list(p); const items = view === 'rev' || src === 'all' ? all : all.filter(it => srcOf(it) === src);
+  const all = (view === 'rev' ? list(p).filter(it => it.scope !== 'none') : list(p)).filter(it => win !== 'vma' || isVma(it)); const items = view === 'rev' || src === 'all' ? all : all.filter(it => srcOf(it) === src);
   const groups = {}; for (const it of items) { const k = mode === 'date' ? it.date : it.id; (groups[k] = groups[k] || []).push(it); }
   const keys = Object.keys(groups).sort((a, b) => mode === 'date' ? b.localeCompare(a) : a.localeCompare(b));
   const stOf = it => it.exit === 'event' ? ['ok', '▶ 실행'] : it.exit === 0 ? ['ok', '✓'] : it.end ? ['bad', `exit ${it.exit}`] : ['run', isLive(it) ? '진행중' : '미종료'];
   const row = it => { const [ic] = SRC[srcOf(it)] || ['•']; const [sc, sl] = stOf(it); const title = it.label || (srcOf(it) === 'prompt' ? (it.text || it.note || '').replace(/\s+/g, ' ').slice(0, 70) : it.task);
     // 2026-11-17 사용자: 검색 — 행 검색 문자열(data-s) = 화면 ID · 메뉴 이름 · 작업 · 프롬프트 원문 · 메모 · 출처 · 시각 · 상태 · 변경 파일 경로 (소문자)
     const hs = [it.id === NOID ? '' : it.id, it.label, it.task, it.text, it.note, it.job ? `업무 작업 ${it.job}` : '', (SRC[srcOf(it)] || [, ''])[1], fmtLocal(it.start), sl, ...(it.changed || []).map(c => c.file)].filter(Boolean).join(' ').replace(/\s+/g, ' ').toLowerCase();
-    return `<div class="hit${it.dir === sel ? ' hsel' : ''}" tabindex="0" data-dir="${esc(it.dir)}" data-id="${esc(it.id === NOID ? '' : String(it.id || '').toUpperCase())}" data-s="${esc(hs)}"${isLive(it) ? ' data-live="1"' : ''}><span title="${esc((SRC[srcOf(it)] || [, ''])[1])}">${ic}</span> <span class="when">${esc(mode === 'date' ? fmtTime(it.start) : fmtLocal(it.start))}</span> <b>${esc(it.id === NOID ? '' : it.id)}</b> <span class="task">${esc(title)}</span>${it.job ? ` <span class="n" title="업무 작업 ${esc(it.job)} 에서 실행">업무 작업</span>` : ''} <span class="st ${sc}">${esc(sl)}</span> <span class="n">${isLive(it) ? elSpan(it) : durOf(it)}${it.changed && it.changed.length ? ` · 변경 ${it.changed.length}` : ''}${it.afterMode === 'view' ? ' · 작업후 미기록(열람시점 비교)' : ''}</span>${it.id && it.id !== NOID ? ` <a class="lk hwb" tabindex="0" data-wb="${esc(it.id)}" title="이 화면의 Workbench 열기" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();this.click();}" onclick="event.stopPropagation();vscode.postMessage({type:'orch:openWb',screen:this.dataset.wb})">↗</a>` : ''}</div>`; };
+    return `<div class="hit${it.dir === sel ? ' hsel' : ''}" tabindex="0" data-dir="${esc(it.dir)}" data-id="${esc(it.id === NOID ? '' : String(it.id || '').toUpperCase())}" data-s="${esc(hs)}"${isLive(it) ? ' data-live="1"' : ''}><span title="${esc((SRC[srcOf(it)] || [, ''])[1])}">${ic}</span> <span class="when">${esc(mode === 'date' ? fmtTime(it.start) : fmtLocal(it.start))}</span> <b>${esc(it.id === NOID ? '' : it.id)}</b> <span class="task">${esc(title)}</span>${it.job ? ` <span class="n" title="업무 작업 ${esc(it.job)} 에서 실행">업무 작업</span>` : ''} <span class="st ${sc}">${esc(sl)}</span> <span class="n">${isLive(it) ? elSpan(it) : durOf(it)}${it.changed && it.changed.length ? ` · 변경 ${it.changed.length}` : ''}${it.afterMode === 'view' ? ' · 작업후 미기록(열람시점 비교)' : ''}</span>${it.id && it.id !== NOID ? ` <a class="lk hwb" tabindex="0" data-wb="${esc(it.id)}" title="이 화면의 VMU 열기" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();this.click();}" onclick="event.stopPropagation();vscode.postMessage({type:'orch:openWb',screen:this.dataset.wb})">↗</a>` : ''}</div>`; };
     // 2026-11-26 R151: Workbench History 탭 행 ↗ = workbench.js 'orch:openWb' → openForScreen(jobs.js:114 와 같은 함수). 행 선택(.hit 클릭)으로 번지지 않게 stopPropagation
   const left = keys.map(k => `<details open><summary>${mode === 'date' ? '📅' : '🎯'} ${esc(k === NOID ? '(화면 ID 없음)' : k)} <span class="n">(${groups[k].length})</span></summary>${groups[k].map(row).join('')}</details>`).join('');
   const cur = items.find(i => i.dir === sel);
@@ -336,4 +339,4 @@ function innerHtml(p, mode, sel, src, view) {
   </div>`;
 }
 
-module.exports = { begin, finish, event, list, open, SNAP_TASKS, GLASS_CSS, innerHtml, afterLabel, nowLocal, fmtLocal, addLog, consoleLogs, tailText, replayLines, recStart, recAdd, recStop, recRead, hasRec };
+module.exports = { isVma, begin, finish, event, list, open, SNAP_TASKS, GLASS_CSS, innerHtml, afterLabel, nowLocal, fmtLocal, addLog, consoleLogs, tailText, replayLines, recStart, recAdd, recStop, recRead, hasRec };

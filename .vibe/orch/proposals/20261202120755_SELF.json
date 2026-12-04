@@ -3,7 +3,7 @@
   "at": "2026-12-02T12:07:55+09:00",
   "ms": 1796180875331,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "pn_report 에 nscm_constants 폴더별 수치 차이 기록",
   "title": "P0_REPORT 에 nscm_constants 폴더별 수치 차이 기록",
   "evidence": "2026-12-02 12:07:22 대조: Harness DB 이름 48→122, 화면 ID 223→452, AsisFacts 절대 경로 24→8 등(verify_items 1번). 플랜 1.1절 '파일 수' 열 기준 미기록",
@@ -18,10 +18,91 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T11:28:14+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T11:32:35+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 180/182개 파일 통과(PASS 4312, FAIL 3)(시험 다시 잼: 앞 S2 도중 변경(VM 밖 파일 변경: vm/user_checks.json, vm/user_rules.json)), 정의 정합 통과, 문장 규칙 위반 0, 점검 도중 VM 파일이 계속 바뀜(3회), 재측정 필요 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261203_self1128"
+    },
+    {
+      "at": "2026-12-03T11:32:41+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T11:36:28+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 182/182개 파일 통과(PASS 4315, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T11:36:28+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 11:34:17 실행. 반영 전 → 반영 뒤 = 대조표 칸 0 → 70칸 일치, 불일치 0. 재집계(p0_const_count.py): 15,830행, 파일 876, VibeManager 148파일(화면 ID 109, DB 12, FEBE 69, GSCM 16, 절대 경로 16, 계정 10), Harness 524파일(화면 ID 452, DB 122, FEBE 90, GSCM 112, 절대 경로 11, 계정 29), AsisFacts 18파일(절대 경로 8, GSCM 7, DB 3, 화면 ID 14, 계정 5) · 변경 9개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/orch-usercheck.js.style.csv, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/test/t_batch_dep_stall.js",
+      "log": ".vibe\\logs\\2026-12-03T11-32-42_20261202120755SELF_claude_orch.log",
+      "sec": 115,
+      "costUsd": 0.9163745000000001,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "Doc/vm_multi_project/p0/P0_REPORT.md",
+        "Doc/vm_multi_project/p2/REPORT.md",
+        "Doc/vm_multi_project/p3/manifest.json",
+        "tools/VibeManager/orch-selfcheck.js",
+        "Doc/vm_multi_project/p2/p2_paths3.js",
+        "tools/VibeManager/test/t_batch_dep_stall.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261202115704_SELF_2",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796264874173,
+  "autoFp": "1e0a2e16d6",
+  "applyStartMs": 1796265161207,
+  "verifyJudge": {
+    "at": "2026-12-03T11:34:40+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 182/182개 파일 통과(PASS 4315, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261203_self1128",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796265388580,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u .vibe/tmp/p0_const_verify.py Doc/vm_multi_project/p0/P0_REPORT.md Doc/vm_multi_project/p0/nscm_constants.csv → 'ok 70 bad 0'(표 10행 x 7열 전부 csv 재집계 값과 일치). 반영 전 백업(P0_REPORT.md.bak_20261203_self1128) 같은 명령 → 'ok 0 bad 0'(대조표 없음). 플랜 쪽 값은 PLAN 14~22행과 눈으로 대조해 일치"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p0/P0_REPORT.md"
+    ],
+    "verify_result": "2026-12-03 11:34:17 실행. 반영 전 → 반영 뒤 = 대조표 칸 0 → 70칸 일치, 불일치 0. 재집계(p0_const_count.py): 15,830행, 파일 876, VibeManager 148파일(화면 ID 109, DB 12, FEBE 69, GSCM 16, 절대 경로 16, 계정 10), Harness 524파일(화면 ID 452, DB 122, FEBE 90, GSCM 112, 절대 경로 11, 계정 29), AsisFacts 18파일(절대 경로 8, GSCM 7, DB 3, 화면 ID 14, 계정 5)",
+    "note": "3.2절 한 줄 기록을 9개 폴더와 합계(csv) 대조표, 집계 범위(확장자 14종, .bak 0), 플랜 '파일 수' 열 기준 차이, 플랜 1.1절 검색 기준 미기록 사실로 바꿈. 5절 미측정 줄에 3.2절 참조를 덧붙임. 차이 원인은 미확인으로 둠. 임시 집계 스크립트 .vibe/tmp/p0_const_count.py, p0_const_ext.py, p0_const_verify.py 를 만듦(대상 밖 산출물). followups 후보: nscm_constants.csv 생성 패턴과 플랜 1.1절 grep 기준 대조(미착수)."
+  },
+  "snap": "prop_20261202120755_SELF"
 }

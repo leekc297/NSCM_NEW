@@ -3,7 +3,7 @@
   "at": "2026-12-01T10:30:46+09:00",
   "ms": 1796088646431,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "asis_live_scen_run.py 도 only 를 읽지 않음",
   "title": "asis_live_scen_run.py 도 --only= 를 읽지 않음",
   "evidence": "tools/AsisLive/asis_live_scen_run.py 에서 '--only' 문자열 검색 0건, 같은 파일에서 sys.argv 를 쓰는 줄은 1664행 1곳. asis_live_screen.py:319~323 이 run, conds, cells 단계에 --only= 를 붙여 호출",
@@ -18,10 +18,144 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T16:30:40+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T16:35:00+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4472, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1630"
+    },
+    {
+      "at": "2026-12-03T16:35:11+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 16:38:11",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-03T17:07:13+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4483, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03 17:07:15",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203170714_SELF"
+    },
+    {
+      "at": "2026-12-03T17:07:15+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. python -m py_compile tools/AsisLive/asis_live_scen_run.py → COMPILE_OK. 계획 출력 시험 결과는 _artifacts/_diagnostics/scen_run_only_20261203/out.txt (2026-12-03 16:37:24). 반영 전: --only= 를 읽는 코드 0건이라 목록과 관계없이 전체 대상을 실행함(예: DMF0042 run 분기 37, conds 60, cells 51). 반영 뒤: 목록 적용 후 15, 20, 43. 반영 전 파일에는 --plan 이 없어 · 변경 38개 파일 · 대상 목록 밖 변경 21개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/tobefacts/screens/SCP0015/SCP0015_summary.md, Doc/tobefacts/screens/SCP0015/asis_refs.csv, Doc/tobefacts/screens/SCP0015/commented_code.csv, Doc/tobefacts/screens/SCP0015/constants.csv, Doc/tobefacts/screens/SCP0015/controls.csv",
+      "log": ".vibe\\logs\\2026-12-03T16-35-11_20261201103046SELF_claude_orch.log",
+      "sec": 172,
+      "costUsd": 1.3213207,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/e2e/specs/eg_popup.spec.ts",
+        "Doc/tobefacts/_index.csv",
+        "Doc/tobefacts/screens/SCP0015/SCP0015_summary.md",
+        "Doc/tobefacts/screens/SCP0015/asis_refs.csv",
+        "Doc/tobefacts/screens/SCP0015/commented_code.csv",
+        "Doc/tobefacts/screens/SCP0015/constants.csv",
+        "Doc/tobefacts/screens/SCP0015/controls.csv",
+        "Doc/tobefacts/screens/SCP0015/endpoints.csv",
+        "Doc/tobefacts/screens/SCP0015/events.csv",
+        "Doc/tobefacts/screens/SCP0015/files.csv",
+        "Doc/tobefacts/screens/SCP0015/messages.csv",
+        "Doc/tobefacts/screens/SCP0015/procedures_dts.csv",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "tools/Analysis/verify_query/verify_query.py",
+        "tools/AsisLive/asis_live_scen_cmp.py",
+        "tools/AsisLive/asis_live_scen_matrix.py",
+        "tools/AsisLive/asis_live_scen_run.py",
+        "tools/AsisLive/asis_live_screen.py",
+        "tools/CloudPkg/cloud_pkg.py",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json",
+        "Doc/PERF_점검/UI/SSP0045/FP_인덱스_SSP0045_20261203_1627_측정.sql",
+        "Doc/PERF_점검/UI/SSP0045/FP_인덱스_가이드_SSP0045_20261203_1627.md",
+        "Doc/_doc_style/FP_인덱스_가이드_SSP0045_20261203_1627.md.style.csv",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/31_run/FP_인덱스_SSP0045_20261203_1627_측정.out",
+        "_artifacts/_diagnostics/SWS_CMDEDIT_20261203/measure.py",
+        "_artifacts/_diagnostics/VMO_20261201083449/after.txt",
+        "_artifacts/_diagnostics/VMO_20261201083449/before.txt",
+        "_artifacts/_diagnostics/VMO_20261201083449/run_copy.py",
+        "_artifacts/_diagnostics/VMO_20261201103044_SELF/plan_test.py",
+        "_artifacts/_diagnostics/scen_run_only_20261203/out.txt",
+        "_artifacts/_diagnostics/scen_run_only_20261203/plan_check.py",
+        "_artifacts/_diagnostics/u39_ev.py",
+        "_artifacts/_diagnostics/u39_run_tests.js",
+        "_artifacts/vq_st_before.txt"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261201015106_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796283006456,
+  "autoFp": "89d7c646ec",
+  "applyStartMs": 1796283311149,
+  "aiEndMs": 1796283484443,
+  "verifyJudge": {
+    "at": "2026-12-03T16:38:11+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4483, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1630",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796285233372,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u _artifacts/_diagnostics/scen_run_only_20261203/plan_check.py (2026-12-03 16:37:24). 화면 5개(SCP0005, SCP0028, SSP0014, SSP0005, DMF0042) x 단계 3개(run, conds, cells)에서 --plan 을 --only 없이 한 번, scen_only_<단계>.txt 로 한 번 실행함. 15건 모두 '실행 분기 = 목록 일치 + 정적 판정 없이 남긴 분기' 이고 계획 출력의 실행 분기 수와 일치함. 예: DMF0042 run 목록 32행, 버튼 9 분기 37 → 버튼 7 분기 15(목록 9 + 남김 6, 정적 판정 제외 22). DMF0042 conds 목록 19행, 컨트롤 6 분기 60 → 컨트롤 4 분기 20. DMF0042 cells 목록 84행, 51 → 43. SSP0005 run 목록 8행, 9 → 7. SCP0028 run 목록 1행, 5 → 2. 빈 목록(conds 4화면)은 전체 실행 문구를 출력하고 대상 수가 바뀌지 않음. 런처는 띄우지 않음."
+      }
+    ],
+    "changed_files": [
+      "tools/AsisLive/asis_live_scen_run.py"
+    ],
+    "verify_result": "python -m py_compile tools/AsisLive/asis_live_scen_run.py → COMPILE_OK. 계획 출력 시험 결과는 _artifacts/_diagnostics/scen_run_only_20261203/out.txt (2026-12-03 16:37:24). 반영 전: --only= 를 읽는 코드 0건이라 목록과 관계없이 전체 대상을 실행함(예: DMF0042 run 분기 37, conds 60, cells 51). 반영 뒤: 목록 적용 후 15, 20, 43. 반영 전 파일에는 --plan 이 없어 반영 전 값은 새 --plan 을 --only 없이 돌려 같은 대상 계산(plan, cond_targets, cell_targets)으로 쟀음.",
+    "note": "추가한 것: only_ids, only_pick(asis_live_scen_input.py.bak_prerestore_20261201_103047 의 규칙을 그대로 옮김. 지금 asis_live_scen_input.py 에는 only_pick 이 없어 import 하지 않음), only_go, only_todo, only_targets, print_plan(--plan) 과 사용법 2줄. 적용한 곳: run_screen 실행 버튼 목록(수정 모드 재실행 포함), run_conds, run_cells, main 의 런처 띄우기 전 0건 검사 4곳. states, pick, pickbtn, msgbtn, msgcell, insert 단계는 asis_live_screen.py 가 --only 를 붙이지 않아 손대지 않음. cells 는 시나리오 ID 만 줄이고, 열을 고르는 조건식 글자는 종전대로 전체 분기에서 가져와 누락이 생기지 않게 함. S1(node --check)과 S2 는 .py 파일이라 해당 없음. 전체 시험은 실행하지 않음.",
+    "followups": [
+      {
+        "title": "버튼 단계 목록(scen_only_run.txt) 행이 asis_live_scen_run 의 버튼 대상과 대부분 겹치지 않음",
+        "evidence": "계획 출력 시험 2026-12-03 16:37:24: '이 도구의 진입 경로가 아닌 목록 행' SCP0005 9/9, SCP0028 1/1, SSP0014 6/6, SSP0005 8/8, DMF0042 23/32. 목록 밖이지만 정적 판정이 없어 남긴 분기도 SSP0005 7, DMF0042 6",
+        "targets": [
+          "tools/AsisLive/asis_live_screen.py"
+        ],
+        "before_after": "전: classify 의 run 묶음 규칙이 plan()(진입점 = 버튼 Click 이고 아직 실행 안 된 분기)과 다른 분기를 담음. 후: run 묶음을 plan() 대상과 같은 진입점 규칙으로 만듦(원인 확인 뒤)",
+        "verify": "python -u _artifacts/_diagnostics/scen_run_only_20261203/plan_check.py. 지금 값: '진입 경로 아닌 목록 행' SCP0005 9, DMF0042 23. 기대값: 0에 가까워짐. 원인 미확인이라 기대값 확정 전",
+        "rollback": "asis_live_screen.py 를 반영 전 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261201103046_SELF"
 }

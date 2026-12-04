@@ -10,7 +10,8 @@
           화면 FE 가 컬럼 정렬을 직접 지정(`align:`)하면 그 값을 우선(같은 줄에 binding 이름이 있는 경우)
 판정  PASS = 같은 정렬 · FAIL = 다름 · NA = TO-BE 에 그 컬럼이 없거나 숨김(표시 구성 A5 가 판정) · AS-IS 정렬 근거 없음
 
-  python align_check.py <MENU_ID>   → Doc/verify/<ID>/align_check.csv
+  python align_check.py <MENU_ID> [--asis <AS-IS ID>]   → Doc/verify/<ID>/align_check.csv
+  python align_check.py --help | -h                      → 이 사용법(rc 0) · 그 밖의 '-' 인자, 값 없는 --asis, 화면ID 없음 = 사용법(rc 2)
 """
 import csv, os, re, sys, glob
 try:
@@ -53,10 +54,37 @@ def fe_overrides(mid):
     return out
 
 
+def read_args(argv):
+    """argv[1:] → (화면ID, --asis 값 또는 None, 종료 코드 또는 None)
+    2026-12-03 개선안 20261202132324_SELF: 위치 인자 1개(화면ID)와 '--asis <ID>' 만 받음. '--help', '-h' = 사용법 rc 0,
+    그 밖의 '-' 인자, '--asis' 뒤 값 없음, 화면ID 없음이나 2개 이상 = 사용법 rc 2('SCP0104 --asiss X' 가 csv 를 덮어쓰던 문제)"""
+    pos, aid, i = [], None, 0
+    while i < len(argv):
+        x = argv[i]
+        if x in ('--help', '-h'):
+            return None, None, 0
+        if x == '--asis':
+            if aid is not None or i + 1 >= len(argv) or argv[i + 1].startswith('-'):
+                return None, None, 2
+            aid, i = argv[i + 1], i + 2
+            continue
+        if x.startswith('-'):
+            return None, None, 2
+        pos.append(x)
+        i += 1
+    if len(pos) != 1:
+        return None, None, 2
+    return pos[0], aid, None
+
+
 def main():
-    mid = sys.argv[1].upper()
+    mid, aid, rc = read_args(sys.argv[1:])
+    if rc is not None:
+        print(__doc__.strip(), file=sys.stdout if rc == 0 else sys.stderr)
+        return rc
+    mid = mid.upper()
     # facts_gridcols 산출 = AS-IS ID 폴더(2026-10-28: TO-BE≠AS-IS ID 화면은 mid 로 읽으면 빈 입력) — --asis 또는 map_screen.csv
-    aid = sys.argv[sys.argv.index('--asis') + 1].upper() if '--asis' in sys.argv else next(
+    aid = aid.upper() if aid is not None else next(
         (m['asis_id'].upper() for m in read_csv(os.path.join(ROOT, 'tools', 'Harness', 'rules', 'map_screen.csv')) if (m.get('tobe_id') or '').upper() == mid), mid)
     asis = read_csv(os.path.join(ROOT, 'Doc', 'asisfacts', 'screens', aid, 'grid_columns_asis.csv'))
     if not asis:
@@ -133,4 +161,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

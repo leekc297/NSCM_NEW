@@ -86,7 +86,8 @@
   "captures/SYS0010.png"
  ],
  "facts": [
-  "Doc/tobefacts/screens/SYS0010/"
+  "Doc/tobefacts/screens/SYS0010/",
+  "Doc/gen/SYS0010/"
  ],
  "buttons": [
   "lookupDetail:DELETE",

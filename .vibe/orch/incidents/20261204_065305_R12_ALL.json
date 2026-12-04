@@ -1,0 +1,40 @@
+{
+  "id": "20261204_065305_R12_ALL",
+  "at": "2026-12-04T06:53:05+09:00",
+  "ms": 1796334785163,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S2 시험: t_proc_registry.js 실패",
+  "screen": "",
+  "sig": "R12|S2|t_proc_registry.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "exit 1 · PASS 16 · FAIL 1 · FAIL VM js 에 child_process 직접 require 없음 [\"claude-login.js\"] / SOME FAIL",
+  "evidence": {
+    "check": "S2",
+    "key": "S2|t_proc_registry.js",
+    "file": "t_proc_registry.js",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-04T07:11:30+09:00",
+      "by": "VMO",
+      "what": "에이전트 담당 아님: 규칙 R12 은 agentRules(R1, R2, R3, R4, R5, R10, R11, R13, R14) 밖. 사건은 열린 채 둠"
+    },
+    {
+      "at": "2026-12-04T07:14:52+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "handler": {
+    "by": "selfdiag",
+    "ref": "",
+    "at": "2026-12-04T07:11:30+09:00"
+  },
+  "progressAt": "2026-12-04T07:11:30+09:00"
+}

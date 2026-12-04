@@ -1,0 +1,141 @@
+{
+  "id": "20261203120715_SELF",
+  "at": "2026-12-03T12:07:15+09:00",
+  "ms": 1796267235548,
+  "source": "self",
+  "status": "applied",
+  "sig": "base tpl hn scm_com_sql_log 자리표시 추가 rn",
+  "title": "BASE-TPL 문서 H120 의 SCM_COM_SQL_LOG 자리표시 추가",
+  "evidence": "Doc/_rules_v2/hooks/sp-cursor-name-response-key.md 105줄 `SCM_COM_SQL_LOG.PARAMS`. Doc/vm_multi_project/p0/asset_class.csv 121줄 H120 분류 BASE-TPL. placeholders.csv 에 같은 파일 104줄 SCM_ADM_PROC_M 만 dbTable.SCM_ADM_PROC_M(174행)으로 있고 SCM_COM_SQL_LOG 없음. SCM_MST_FOO(H101 29줄)는 예시 이름이라 NSCM 값 아님. SCM_MST_SITE_ITEM 근거 DD-093 은 PROJECT(asset_class.csv 367줄), Q038 H031 은 PACK 이라 자리표시 대상 아님. questions.csv 회신 0건이지만 사용자 상시 지시(2026-12-03, 사람 판단을 기다리지 않고 권장안 처리)에 따라 원장 분류를 권장안으로 씀 (반영 실패한 20261202211424_SELF 를 고친 안 · 원인 안의 before_after 조건이 '사용자가 NSCM 값으로 확정한 테이블 이름만 추가'라 Doc/vm_multi_project/p3/questions.csv 회신 열 488건이 빈 칸인 동안 바뀌는 파일 0개(result.verify_result 2026-12-03 11:41:43, history 11:42:10). 원장 확인(12:06): Doc/vm_multi_project/p0/asset_class.csv 121줄 H120 sp-cursor-name-response-key.md = BASE-TPL이고 그 파일 105줄 SCM_COM_SQL_LOG 가 placeholders.csv 에 없음(같은 파일 104줄 SCM_ADM_PROC_M 은 174행 dbTable.SCM_ADM_PROC_M 로 있음). 102줄 H101 screen-entry-asis-baseline.md 29줄 SCM_MST_FOO 는 예시 행의 가짜 이름. 367줄 DD-093 = PROJECT, Q038 H031 = PACK 이라 SCM_MST_SITE_ITEM 은 BASE-TPL 자리표시 대상 아님)",
+  "targets": [
+    "Doc/vm_multi_project/p3/placeholders.csv",
+    "Doc/vm_multi_project/p3/nscm_values.json"
+  ],
+  "before_after": "placeholders.csv 에 행 1개 추가: dbTable.SCM_COM_SQL_LOG,{{dbTable.SCM_COM_SQL_LOG}},DB 객체 이름,TBL,SCM_COM_SQL_LOG,\"asset_class.csv H120 근거(DB 이름 1줄, 105줄)\",1,1,Doc/_rules_v2/hooks/sp-cursor-name-response-key.md#H120. nscm_values.json values 에 \"dbTable.SCM_COM_SQL_LOG\": \"SCM_COM_SQL_LOG\" 키 추가(기존 dbTable 3키 뒤). SCM_MST_FOO, SCM_MST_SITE_ITEM 은 추가하지 않음. 파일 인코딩(placeholders.csv utf-8-sig)과 줄 끝 유지",
+  "verify": "python 으로 placeholders.csv 행 수, 값 종류 'DB 객체 이름' 행 수, nscm_values.json values 키 수 집계. 반영 전(12:06 실측) 174행, DB 객체 이름 3, values 174키 → 반영 뒤 기대 175행, DB 객체 이름 4, values 175키. dbTable.SCM_COM_SQL_LOG 가 csv와 json 양쪽에 1개씩. SCM_MST_FOO, SCM_MST_SITE_ITEM 키 0 → 0",
+  "rollback": "placeholders.csv 의 dbTable.SCM_COM_SQL_LOG 행과 nscm_values.json 의 같은 키 삭제",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03T15:04:44+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T15:07:14+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 188/188개 파일 통과(PASS 4460, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 15:03:54), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1504"
+    },
+    {
+      "at": "2026-12-03T15:07:19+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T15:14:48+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4462, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T15:14:48+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. python -u C:/Users/LG/AppData/Local/Temp/v_ph.py 를 반영 전(2026-12-03 15:07:45)과 반영 뒤(2026-12-03 15:08:09)에 실행함. 반영 전 → 반영 뒤: 'rows 174' → 'rows 175', 'db_obj_rows 3' → 'db_obj_rows 4', 'values 174' → 'values 175', 'dbTable.SCM_COM_SQL_LOG csv 0 json 0' → 'csv 1 json 1', 'SCM_MST_FOO csv 0 json 0', 'SC · 변경 22개 파일 · 대상 목록 밖 변경 10개: Doc/PERF_점검/UI/SSP0045/UI_구간점검_SSP0045_20261203_1459.sql, _artifacts/_diagnostics/SSP0045_PERF_20261203/20_build_section_check.py, _artifacts/_diagnostics/SSP0045_PERF_20261203/21_run/_k7.sql, _artifacts/_diagnostics/SSP0045_PERF_20261203/21_run/_r7.sql, _artifacts/_diagnostics/vmo_1830/v1_before.txt, _artifacts/_diagnostics/vmo_1830/v2_before.txt",
+      "log": ".vibe\\logs\\2026-12-03T15-07-20_20261203120715SELF_claude_orch.log",
+      "sec": 65,
+      "costUsd": 0.5797314000000001,
+      "files": [
+        "Doc/vm_multi_project/p3/nscm_values.json",
+        "Doc/vm_multi_project/p3/placeholders.csv",
+        "tools/E2E/lib/condeval.selftest.js",
+        "tools/E2E/lib/condeval.ts",
+        "tools/Harness/verify/facts_lockrules.py",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/test/t_perf_job.js",
+        "Doc/PERF_점검/UI/SSP0045/UI_구간점검_SSP0045_20261203_1459.sql",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/20_build_section_check.py",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/21_run/_k7.sql",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/21_run/_r7.sql",
+        "_artifacts/_diagnostics/SWS_20261203080605/repro.py",
+        "_artifacts/_diagnostics/recursig_20261202165932/v1_recur.js",
+        "_artifacts/_diagnostics/self_20261203123302/apply.py",
+        "_artifacts/_diagnostics/self_20261203123302/inspect.py",
+        "_artifacts/_diagnostics/vmo_1830/v1_before.txt",
+        "_artifacts/_diagnostics/vmo_1830/v2_before.txt",
+        "_artifacts/_diagnostics/vmo_1830/v3_before.txt",
+        "_artifacts/fs_before.json",
+        "_artifacts/fs_before.txt",
+        "_artifacts/pr_before.txt",
+        "tools/VibeManager/test/t_harness_ps1_parse.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202204451_SELF",
+  "kind": "fix",
+  "repairOf": "20261202211424_SELF",
+  "repairRoot": "20261202211424_SELF",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796277853194,
+  "autoFp": "70ee397d5c",
+  "applyStartMs": 1796278039481,
+  "aiEndMs": 1796278105907,
+  "verifyJudge": {
+    "at": "2026-12-03T15:08:34+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4462, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1504",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796278488088,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u %TEMP%/v_ph.py 로 집계함. 반영 전(15:07:45) rows 174, db_obj_rows 4가 아닌 3, values 174. 반영 뒤(15:08:09) rows 175, db_obj_rows 4, values 175"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 174행/DB 객체 이름 3/values 174키는 12:06 기준값과 일치함. 반영 뒤 175행/4/175키는 기대값과 일치함"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "dbTable.SCM_COM_SQL_LOG 건수: 반영 전 csv 0, json 0 → 반영 뒤 csv 1, json 1"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "SCM_MST_FOO csv 0 json 0 → 0/0, SCM_MST_SITE_ITEM csv 0 json 0 → 0/0"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p3/placeholders.csv",
+      "Doc/vm_multi_project/p3/nscm_values.json"
+    ],
+    "verify_result": "python -u C:/Users/LG/AppData/Local/Temp/v_ph.py 를 반영 전(2026-12-03 15:07:45)과 반영 뒤(2026-12-03 15:08:09)에 실행함. 반영 전 → 반영 뒤: 'rows 174' → 'rows 175', 'db_obj_rows 3' → 'db_obj_rows 4', 'values 174' → 'values 175', 'dbTable.SCM_COM_SQL_LOG csv 0 json 0' → 'csv 1 json 1', 'SCM_MST_FOO csv 0 json 0', 'SCM_MST_SITE_ITEM csv 0 json 0' 는 변화 없음. csv 는 'bom True crlf 175 lf 175' → 'bom True crlf 176 lf 176' 로 BOM 과 CRLF 를 유지함. json 은 'crlf 0' 을 유지하고 json.loads 가 성공함",
+    "note": "근거 재확인: sp-cursor-name-response-key.md 105줄에 SCM_COM_SQL_LOG.PARAMS 가 있음. csv 새 행은 SCM_ADM_PROC_M 행 다음, SHEET_COLUMNS 행 앞에 이름순으로 넣음. json 키는 before_after 대로 기존 dbTable 3키 뒤에 넣음. 대상 밖 파일은 고치지 않았고 followups 는 없음. 지금 다른 작업이 고치는 파일 목록의 20261203120715_SELF 는 이번 안이라 해당 없음. 측정 스크립트는 저장소 밖 %TEMP%/v_ph.py 임"
+  },
+  "snap": "prop_20261203120715_SELF"
+}

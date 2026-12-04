@@ -13099,215 +13099,6 @@
   }
  },
  {
-  "row_id": "EG-1d8112a8",
-  "result": "PASS",
-  "evidence": "기대 제목 등록 문구 · '_' 폴백/코드 노출 0 · 실제 제목 'Excel Upload' · 근거 문서 SCPSSP-16·GAP-33",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 1,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-8e2f8c30",
-  "result": "PASS",
-  "evidence": "기대 AS-IS 팝업 'ExcelUpload'(ExcelUploadForm2) 과 같은 팝업 · 실제 TO-BE 제목 'Excel Upload' · 제목 공통 토큰 [excelupload] · 클래스 공통 토큰 [excel,upload] · 호출  · 근거 SCP0005_DistributionRoute.cs:376 · 01.Framework/GSCM.Windows.Forms/UI/ExcelUploadForm2.cs",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 1,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-06fc42a7",
-  "result": "PASS",
-  "evidence": "기대 버튼 순서 OK → CLOSE · 실제 확인·닫기 버튼 순서 [OK, Cancel] · 비교 제외(조회영역 등) [0 KB\n/ 10MB] · 근거 문서 DM-C6 · CR-005",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 1,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-e045fbfd",
-  "result": "NA",
-  "evidence": "기대 No. 컬럼 1개·건수 표시 · 실제 팝업에 그리드 없음 · 근거 ",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 1,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-addb9943",
-  "result": "PASS",
-  "evidence": "기대 AS-IS 조건 라벨 [] · 실제 TO-BE [Excel File:other, Upload Result:period] · 누락 [] · 라벨 차이 [] · 근거 01.Framework/GSCM.Windows.Forms/UI/ExcelUploadForm2.cs",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 1,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-6fba2eee",
-  "result": "NA",
-  "evidence": "기대 팝업 Period = 메인 Period · 실제 메인 기간 조회조건 없음(TO-BE 메인 기간 칸 0 · AS-IS SCP0005_DistributionRoute 날짜·기간 컨트롤 0건 · controls.csv) · AS-IS 호출 인자 [\"SCP0005\", this.spdMain.ActiveSheet.SheetName] 기간 값 없음 · 팝업 [ ~  ~ ] · 근거 SCP0005_DistributionRoute.cs:376",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 1,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-996219a8",
-  "result": "NA",
-  "evidence": "기대 팝업 조회 오류 없음 · 데이터 있음(No Permission 0) · 실제 자동 조회 0건 · Search 버튼 없음 · 행 -1 · 오류 없음 · 알림 '' · 근거 ",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 1,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-5565f54d",
-  "result": "NA",
-  "evidence": "기대 팝업 목록 순서 = AS-IS ORDER BY · 실제 행 0 — 순서 대조 불가 · 근거 ",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 1,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-03c37b8e",
-  "result": "NA",
-  "evidence": "기대 팝업 기간 동적 컬럼 · 실제 AS-IS 팝업에 루프 컬럼 생성 facts 없음 · 근거 ",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 1,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-f7083de9",
-  "result": "PASS",
-  "evidence": "기대 팝업·닫기·버튼 모두 뷰포트 안 · 실제 rect {\"x\":480,\"y\":135,\"w\":960,\"h\":810} · 뷰포트 1920x1080 · 닫기 아이콘 true · 밖 버튼 [] · 근거 문서 GAPPI-24",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 1,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-3786fadf",
-  "result": "PASS",
-  "evidence": "기대 스크롤바 없이 버튼까지 한 화면(그리드 내부 제외) · 실제 paperV=false paperH=false · 내용 초과 0px · 본문 스크롤 [] · 근거 문서 DM-175",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 1,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-eb0d61a8",
-  "result": "PASS",
-  "evidence": "기대 머리 아래~첫 내용 사이 가로줄 없음 · 실제 머리 높이 32 · 가로줄 [{\"y\":48,\"w\":910,\"color\":\"rgb(221, 224, 223)\",\"cls\":\"_inputContainer_1xp9g_80\",\"side\":\"top\",\"box\":true}] · 근거 문서 GAPPI-30·GAPPI-34",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 1,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-3afa56ab",
-  "result": "NA",
-  "evidence": "기대 섹션 타이틀 = 테두리 밖 · 실제 타이틀 [] · 근거 문서 DM-202",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 1,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-9f6a6102",
-  "result": "PASS",
-  "evidence": "기대 화면 밖으로 드래그 시도 → 뷰포트 안 유지 · 실제 드래그 후 rect {\"x\":480,\"y\":135,\"w\":960,\"h\":810} · 뷰포트 1920x1080 · 근거 문서 GAPPI-24",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 1,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-1bfc4268",
-  "result": "PASS",
-  "evidence": "기대 반대 방향 드래그 → 뷰포트 안 · 실제 rect {\"x\":480,\"y\":135,\"w\":960,\"h\":810} · 근거 문서 GAPPI-24",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 1,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-3128c332",
-  "result": "PASS",
-  "evidence": "기대 가로만 조절 → 세로 불변(810) · 실제 조절 후 {\"x\":360,\"y\":135,\"w\":1200,\"h\":810} · 근거 문서 GAPPI-24",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 1,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-5301325c",
-  "result": "PASS",
-  "evidence": "기대 크게 조절 → 뷰포트 안 · 닫기 보임 · 실제 rect {\"x\":32,\"y\":32,\"w\":1856,\"h\":1016} · 닫기 true · 근거 문서 GAPPI-24",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 1,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-e9ebf3d5",
-  "result": "NA",
-  "evidence": "기대 축소 → 조건·버튼 간섭 없음 · 실제 리사이즈 핸들 없음 · 근거 ",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 1,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-adc55970",
-  "result": "PASS",
-  "evidence": "기대 버튼 테두리 포함 전 영역 클릭 → 팝업 열림 · 실제 TO-BE 버튼 'Excel Upload' · 좌상:열림 · 우상:열림 · 좌하:열림 · 우하:열림 · 중앙:열림 · 버튼 113x28 · 근거 문서 SCPSSP-4",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 1,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
   "row_id": "EG-8dcb32e9",
   "result": "PASS",
   "evidence": "기대 제목 등록 문구 · '_' 폴백/코드 노출 0 · 실제 제목 'Region Popup' · 근거 문서 SCPSSP-16·GAP-33",
@@ -13682,842 +13473,6 @@
   }
  },
  {
-  "row_id": "EG-6bbc1990",
-  "result": "PASS",
-  "evidence": "기대 제목 등록 문구 · '_' 폴백/코드 노출 0 · 실제 제목 'Region Popup' · 근거 문서 SCPSSP-16·GAP-33",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 2,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-379146ee",
-  "result": "PASS",
-  "evidence": "기대 AS-IS 팝업 'City by Country'(SCM0002_CitybyCountry) → TO-BE 룰 공용 모달 RegionModal(제목 단어 [region]) · 실제 TO-BE 제목 'Region Popup' · 제목 단어 일치 [region] — AS-IS 제목과 달라도 TO-BE 룰 공용 모달 대체 · 근거 SCP0005_DistributionRoute.cs:362 · Doc/_rules_v2/_tobe/10_popup_modal.md:28",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 2,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-09469e15",
-  "result": "FAIL",
-  "evidence": "기대 버튼 순서 OK → CLOSE · 실제 확인·닫기 버튼 순서 [Close, OK] · 비교 제외(조회영역 등) [Search] · 근거 문서 DM-C6 · CR-005",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 2,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-841a5b3e",
-  "result": "PASS",
-  "evidence": "기대 왼쪽 No. 컬럼 1개 · 실제 코너 [No] · 첫 컬럼 'Country' · No. 1개 · 행머리 폭 50px · 근거 문서 DM-C8·DM-179",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 2,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-de087bbe",
-  "result": "PASS",
-  "evidence": "기대 No. 폭 ≥ 행수 자릿수 표시 폭(41px, 89417행) · 실제 행머리 폭 50px · No 컬럼 폭 0px · 근거 문서 DM-179",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 2,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-b3f3ae62",
-  "result": "PASS",
-  "evidence": "기대 조회 건수 표시 · 실제 '총89,417' · 근거 문서 DM-C8",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 2,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-d970d485",
-  "result": "PASS",
-  "evidence": "기대 AS-IS 병합 호출 facts · 실제 AS-IS 병합 호출 없음(원문 확인) · TO-BE allowMerging=2(셀 병합 없음) — 양쪽 셀 병합 없음(같음) · 근거 ",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 2,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-118fefbf",
-  "result": "PASS",
-  "evidence": "기대 팝업 조건 'Country' 입력 가능(AS-IS 비활성 문장 없음) · 실제 TO-BE 'Country' disabled=false · 값 [] · 근거 06.UIL/GSCM.SCM.Popup.UIL/SCM0002_CitybyCountry.cs:SCM0002_CitybyCountry.Designer.cs:42",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 2,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-10b39630",
-  "result": "PASS",
-  "evidence": "기대 AS-IS 조건 라벨 [City, Country] · 실제 TO-BE [Country:text, City:text] · 누락 [] · 라벨 차이 [] · 근거 06.UIL/GSCM.SCM.Popup.UIL/SCM0002_CitybyCountry.cs",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 2,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-703d1b95",
-  "result": "NA",
-  "evidence": "기대 팝업 Period = 메인 Period · 실제 팝업에 기간 칸 없음 — 조건 [Country, City] · 근거 ",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 2,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-5946e9b2",
-  "result": "PASS",
-  "evidence": "기대 팝업 조회 오류 없음 · 데이터 있음(No Permission 0) · 실제 자동 조회 2건 · 행 89417 · 오류 없음 · 알림 '' · 근거 ",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 2,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-149f6e98",
-  "result": "NA",
-  "evidence": "기대 AS-IS SCM0002_GET_CITY_BY_COUNTY_POPUP ORDER BY 없음 · 실제 행 3000 · 근거 Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 2,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-e7b4d873",
-  "result": "NA",
-  "evidence": "기대 팝업 기간 동적 컬럼 · 실제 AS-IS 팝업에 루프 컬럼 생성 facts 없음 · 근거 ",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 2,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-8252fd6a",
-  "result": "PASS",
-  "evidence": "기대 F3(정렬 스위치) + 머리글 클릭 → COUNTRY 오름/내림 토글(공통 그리드 규칙 CR-034) · 실제 스위치 true · 1회 COUNTRY ASC · 2회 COUNTRY DESC · 첫 행 'AD'→'ZW' · 근거 문서 DM-C8",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 2,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-504791c5",
-  "result": "PASS",
-  "evidence": "기대 F4 필터 UI → 값 적용 시 행 감소 · 해제 시 복원 · 실제 아이콘 0→2 · 행 89417→56→89417 · 건수 문구 '총56'  · 근거 문서 DM-C8·DM-P64",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 2,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-bc2a11ad",
-  "result": "PASS",
-  "evidence": "기대 필터 후 건수 표시 · 실제 '총56' · 근거 문서 DM-C8",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 2,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-2b0c29d0",
-  "result": "PASS",
-  "evidence": "기대 ↓ 키 → 다음 행 선택(공통 그리드 단축키) · 실제 선택 행 1 · 근거 문서 DM-C8",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 2,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-760f2d1a",
-  "result": "PASS",
-  "evidence": "기대 AS-IS 잠금 호출 있음(SCM0002_CitybyCountry.cs:222 siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true);) · 실제 편집 가능 컬럼 [] · 첫 셀 클래스 'wj-cell wj-align-center' · 근거 SCM0002_CitybyCountry.cs:222",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 2,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-b9456d64",
-  "result": "PASS",
-  "evidence": "기대 'City'='ZWBAT' 조회 요청 본문에 값 포함(고정 '%' 금지) · 실제 요청 1건 · 본문 {\"country\":\"\",\"city\":\"ZWBAT\"} · 근거 문서 GAPPI-23·DM-220",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 8,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-4487599b",
-  "result": "PASS",
-  "evidence": "기대 'City'='ZWBAT' → 값 포함 행만(기준 89417행 중) · 실제 1행 · 전행 포함 true · 컬럼 'City' · 근거 Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql (AS-IS LIKE)",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 8,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-3f984b58",
-  "result": "PASS",
-  "evidence": "기대 AS-IS LIKE 부분 일치 — 'WBA' → 포함 행(≥ 1) · 실제 14행 · 전행 포함 true · TO-BE 부분 일치=true · AS-IS LIKE=true · 근거 Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql (AS-IS LIKE)",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 9,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-c2a86662",
-  "result": "PASS",
-  "evidence": "기대 대소문자 무시 — 'zwbat' 행수 = 'ZWBAT' 행수 · 실제 1 vs 1 · AS-IS UPPER=false · 근거 문서 GAP-506·SSP45REQ-13",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 10,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-06c192ac",
-  "result": "PASS",
-  "evidence": "기대 콤마 'ZWBAT,ZWBBG' → 두 값 모두 조회 · 실제 2행 · 'ZWBAT' true · 'ZWBBG' true · AS-IS 콤마 분해=false · 근거 문서 SSP45REQ-14",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 11,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-6ffd9515",
-  "result": "PASS",
-  "evidence": "기대 조건 비우고 재조회 → 기준 89417행 · 실제 89417행 · 근거 문서 DM-P29",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 12,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-35e254aa",
-  "result": "PASS",
-  "evidence": "기대 팝업·닫기·버튼 모두 뷰포트 안 · 실제 rect {\"x\":210,\"y\":135,\"w\":1500,\"h\":810} · 뷰포트 1920x1080 · 닫기 아이콘 true · 밖 버튼 [] · 근거 문서 GAPPI-24",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 12,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-04e50a5f",
-  "result": "PASS",
-  "evidence": "기대 스크롤바 없이 버튼까지 한 화면(그리드 내부 제외) · 실제 paperV=false paperH=false · 내용 초과 162px · 본문 스크롤 [] · 근거 문서 DM-175",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 12,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-a8056b9c",
-  "result": "PASS",
-  "evidence": "기대 머리 아래~첫 내용 사이 가로줄 없음 · 실제 머리 높이 32 · 가로줄 [{\"y\":48,\"w\":1450,\"color\":\"rgb(221, 224, 223)\",\"cls\":\"MuiBox-root css-jkvobk\",\"side\":\"top\",\"box\":true}] · 근거 문서 GAPPI-30·GAPPI-34",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 12,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-76606ae5",
-  "result": "NA",
-  "evidence": "기대 섹션 타이틀 = 테두리 밖 · 실제 타이틀 [] · 근거 문서 DM-202",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 12,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-92dbcec3",
-  "result": "PASS",
-  "evidence": "기대 화면 밖으로 드래그 시도 → 뷰포트 안 유지 · 실제 드래그 후 rect {\"x\":210,\"y\":135,\"w\":1500,\"h\":810} · 뷰포트 1920x1080 · 근거 문서 GAPPI-24",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 12,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-0be8da9f",
-  "result": "PASS",
-  "evidence": "기대 반대 방향 드래그 → 뷰포트 안 · 실제 rect {\"x\":210,\"y\":135,\"w\":1500,\"h\":810} · 근거 문서 GAPPI-24",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 12,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-ccd8aa8c",
-  "result": "PASS",
-  "evidence": "기대 가로만 조절 → 세로 불변(810) · 실제 조절 후 {\"x\":98,\"y\":135,\"w\":1725,\"h\":810} · 근거 문서 GAPPI-24",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 12,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-ffe50ca8",
-  "result": "PASS",
-  "evidence": "기대 크게 조절 → 뷰포트 안 · 닫기 보임 · 실제 rect {\"x\":32,\"y\":32,\"w\":1856,\"h\":1016} · 닫기 true · 근거 문서 GAPPI-24",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 12,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-0ccbaafd",
-  "result": "PASS",
-  "evidence": "기대 축소 → 조건·버튼 겹침 없음 · 실제 rect {\"x\":360,\"y\":315,\"w\":1200,\"h\":450} · 겹침 [] · 근거 문서 DM-166",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 12,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-dc8dfa3c",
-  "result": "PASS",
-  "evidence": "기대 버튼 테두리 포함 전 영역 클릭 → 팝업 열림 · 실제 TO-BE 칸 'To City' · 좌상:열림 · 우상:열림 · 좌하:열림 · 우하:열림 · 중앙:열림 · 버튼 36x36 · 근거 문서 SCPSSP-4",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 5,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-723a3554",
-  "result": "PASS",
-  "evidence": "기대 제목 등록 문구 · '_' 폴백/코드 노출 0 · 실제 제목 'Region Popup' · 근거 문서 SCPSSP-16·GAP-33",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 3,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-b7b794bd",
-  "result": "PASS",
-  "evidence": "기대 AS-IS 팝업 'City by Country'(SCM0002_CitybyCountry) → TO-BE 룰 공용 모달 RegionModal(제목 단어 [region]) · 실제 TO-BE 제목 'Region Popup' · 제목 단어 일치 [region] — AS-IS 제목과 달라도 TO-BE 룰 공용 모달 대체 · 근거 SCP0005_DistributionRoute.cs:1138 · Doc/_rules_v2/_tobe/10_popup_modal.md:28",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 3,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-813457a4",
-  "result": "FAIL",
-  "evidence": "기대 버튼 순서 OK → CLOSE · 실제 확인·닫기 버튼 순서 [Close, OK] · 비교 제외(조회영역 등) [Search] · 근거 문서 DM-C6 · CR-005",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 3,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-545b85e8",
-  "result": "PASS",
-  "evidence": "기대 왼쪽 No. 컬럼 1개 · 실제 코너 [No] · 첫 컬럼 'Country' · No. 1개 · 행머리 폭 50px · 근거 문서 DM-C8·DM-179",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 3,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-c3fb30f5",
-  "result": "PASS",
-  "evidence": "기대 No. 폭 ≥ 행수 자릿수 표시 폭(41px, 89417행) · 실제 행머리 폭 50px · No 컬럼 폭 0px · 근거 문서 DM-179",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 3,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-4492e347",
-  "result": "PASS",
-  "evidence": "기대 조회 건수 표시 · 실제 '총89,417' · 근거 문서 DM-C8",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 3,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-3998502e",
-  "result": "PASS",
-  "evidence": "기대 AS-IS 병합 호출 facts · 실제 AS-IS 병합 호출 없음(원문 확인) · TO-BE allowMerging=2(셀 병합 없음) — 양쪽 셀 병합 없음(같음) · 근거 ",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 3,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-04bf7b7a",
-  "result": "PASS",
-  "evidence": "기대 팝업 조건 'Country' 입력 가능(AS-IS 비활성 문장 없음) · 실제 TO-BE 'Country' disabled=false · 값 [] · 근거 06.UIL/GSCM.SCM.Popup.UIL/SCM0002_CitybyCountry.cs:SCM0002_CitybyCountry.Designer.cs:42",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 3,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-76f3ba28",
-  "result": "PASS",
-  "evidence": "기대 AS-IS 조건 라벨 [City, Country] · 실제 TO-BE [Country:text, City:text] · 누락 [] · 라벨 차이 [] · 근거 06.UIL/GSCM.SCM.Popup.UIL/SCM0002_CitybyCountry.cs",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 3,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-1c2c516e",
-  "result": "NA",
-  "evidence": "기대 팝업 Period = 메인 Period · 실제 팝업에 기간 칸 없음 — 조건 [Country, City] · 근거 ",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 3,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-7e3f2ada",
-  "result": "PASS",
-  "evidence": "기대 팝업 조회 오류 없음 · 데이터 있음(No Permission 0) · 실제 자동 조회 2건 · 행 89417 · 오류 없음 · 알림 '' · 근거 ",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 3,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-064cf785",
-  "result": "NA",
-  "evidence": "기대 AS-IS SCM0002_GET_CITY_BY_COUNTY_POPUP ORDER BY 없음 · 실제 행 3000 · 근거 Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 3,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-23585e3e",
-  "result": "NA",
-  "evidence": "기대 팝업 기간 동적 컬럼 · 실제 AS-IS 팝업에 루프 컬럼 생성 facts 없음 · 근거 ",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 3,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-08cf39b1",
-  "result": "PASS",
-  "evidence": "기대 F3(정렬 스위치) + 머리글 클릭 → COUNTRY 오름/내림 토글(공통 그리드 규칙 CR-034) · 실제 스위치 true · 1회 COUNTRY ASC · 2회 COUNTRY DESC · 첫 행 'AD'→'ZW' · 근거 문서 DM-C8",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 3,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-a41f9c15",
-  "result": "PASS",
-  "evidence": "기대 F4 필터 UI → 값 적용 시 행 감소 · 해제 시 복원 · 실제 아이콘 0→2 · 행 89417→56→89417 · 건수 문구 '총56'  · 근거 문서 DM-C8·DM-P64",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 3,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-dffd1694",
-  "result": "PASS",
-  "evidence": "기대 필터 후 건수 표시 · 실제 '총56' · 근거 문서 DM-C8",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 3,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-03140ea1",
-  "result": "PASS",
-  "evidence": "기대 ↓ 키 → 다음 행 선택(공통 그리드 단축키) · 실제 선택 행 1 · 근거 문서 DM-C8",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 3,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-c2f24c4b",
-  "result": "PASS",
-  "evidence": "기대 AS-IS 잠금 호출 있음(SCM0002_CitybyCountry.cs:222 siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true);) · 실제 편집 가능 컬럼 [] · 첫 셀 클래스 'wj-cell wj-align-center' · 근거 SCM0002_CitybyCountry.cs:222",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 3,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-7292e83f",
-  "result": "PASS",
-  "evidence": "기대 'City'='ZWBAT' 조회 요청 본문에 값 포함(고정 '%' 금지) · 실제 요청 1건 · 본문 {\"country\":\"\",\"city\":\"ZWBAT\"} · 근거 문서 GAPPI-23·DM-220",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 9,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-2a9055af",
-  "result": "PASS",
-  "evidence": "기대 'City'='ZWBAT' → 값 포함 행만(기준 89417행 중) · 실제 1행 · 전행 포함 true · 컬럼 'City' · 근거 Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql (AS-IS LIKE)",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 9,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-d49a3bcf",
-  "result": "PASS",
-  "evidence": "기대 AS-IS LIKE 부분 일치 — 'WBA' → 포함 행(≥ 1) · 실제 14행 · 전행 포함 true · TO-BE 부분 일치=true · AS-IS LIKE=true · 근거 Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql (AS-IS LIKE)",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 10,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-85171478",
-  "result": "PASS",
-  "evidence": "기대 대소문자 무시 — 'zwbat' 행수 = 'ZWBAT' 행수 · 실제 1 vs 1 · AS-IS UPPER=false · 근거 문서 GAP-506·SSP45REQ-13",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 11,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-fb448dc0",
-  "result": "PASS",
-  "evidence": "기대 콤마 'ZWBAT,ZWBBG' → 두 값 모두 조회 · 실제 2행 · 'ZWBAT' true · 'ZWBBG' true · AS-IS 콤마 분해=false · 근거 문서 SSP45REQ-14",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 12,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-e0c8d05d",
-  "result": "PASS",
-  "evidence": "기대 조건 비우고 재조회 → 기준 89417행 · 실제 89417행 · 근거 문서 DM-P29",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 13,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-13cdb42f",
-  "result": "PASS",
-  "evidence": "기대 팝업·닫기·버튼 모두 뷰포트 안 · 실제 rect {\"x\":210,\"y\":135,\"w\":1500,\"h\":810} · 뷰포트 1920x1080 · 닫기 아이콘 true · 밖 버튼 [] · 근거 문서 GAPPI-24",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 13,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-d29e7a32",
-  "result": "PASS",
-  "evidence": "기대 스크롤바 없이 버튼까지 한 화면(그리드 내부 제외) · 실제 paperV=false paperH=false · 내용 초과 162px · 본문 스크롤 [] · 근거 문서 DM-175",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 13,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-38dc9509",
-  "result": "PASS",
-  "evidence": "기대 머리 아래~첫 내용 사이 가로줄 없음 · 실제 머리 높이 32 · 가로줄 [{\"y\":48,\"w\":1450,\"color\":\"rgb(221, 224, 223)\",\"cls\":\"MuiBox-root css-jkvobk\",\"side\":\"top\",\"box\":true}] · 근거 문서 GAPPI-30·GAPPI-34",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 13,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-433d1ea1",
-  "result": "NA",
-  "evidence": "기대 섹션 타이틀 = 테두리 밖 · 실제 타이틀 [] · 근거 문서 DM-202",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 13,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-83cc2471",
-  "result": "PASS",
-  "evidence": "기대 화면 밖으로 드래그 시도 → 뷰포트 안 유지 · 실제 드래그 후 rect {\"x\":210,\"y\":135,\"w\":1500,\"h\":810} · 뷰포트 1920x1080 · 근거 문서 GAPPI-24",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 13,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-39d90c14",
-  "result": "PASS",
-  "evidence": "기대 반대 방향 드래그 → 뷰포트 안 · 실제 rect {\"x\":210,\"y\":135,\"w\":1500,\"h\":810} · 근거 문서 GAPPI-24",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 13,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-6efcc167",
-  "result": "PASS",
-  "evidence": "기대 가로만 조절 → 세로 불변(810) · 실제 조절 후 {\"x\":98,\"y\":135,\"w\":1725,\"h\":810} · 근거 문서 GAPPI-24",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 13,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-e6ac52b5",
-  "result": "PASS",
-  "evidence": "기대 크게 조절 → 뷰포트 안 · 닫기 보임 · 실제 rect {\"x\":32,\"y\":32,\"w\":1856,\"h\":1016} · 닫기 true · 근거 문서 GAPPI-24",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 13,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-c84c4ce0",
-  "result": "NA",
-  "evidence": "기대 축소 → 조건·버튼 간섭 없음 · 실제 리사이즈 핸들 없음 · 근거 ",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 13,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-50fe3754",
-  "result": "PASS",
-  "evidence": "기대 AS-IS _bMultiSelect=false → OK 때 1건 값만 칸에 · 실제 선택 표시 Ctrl+클릭 2행 → 2행 · selectionMode=6 · Ctrl+클릭 행 2·3(선택 2행) → OK · 팝업 닫힘 · 칸 'AD' · 근거 SCP0005_DistributionRoute.cs:1138 · 문서 GAPPI-27",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 5,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-36b4c687",
-  "result": "PASS",
-  "evidence": "기대 OK → 대상 칸에 선택 값 · 실제 대상 'AD' → 'AD' · 고른 행 1 · OK 버튼 'OK' · 닫힘 true · 대응 컬럼 [COUNTRY] · 칸 값 = 고른 행(1행) 값 · 같은 행 반영 칸 [FROM_CITY 'ADCAN'→'ADALV', FROM_CITY_NAME 'CANILLO, ANDORRA'→'ANDORRA LA VELLA, ANDORRA'] · 근거 SCP0005_DistributionRoute.cs:1138",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 6,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-cad2f0e1",
-  "result": "NA",
-  "evidence": "기대 팝업 기간 → 메인 Period 반영 · 실제 AS-IS 기간 대입 0건 · 팝업 기간 0 · 메인 기간 0 · 근거 ",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 6,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-3cc6c061",
-  "result": "PASS",
-  "evidence": "기대 AS-IS 더블클릭 팝업 컬럼(SCP0005_DistributionRoute.cs:1138) → 메타 FPModal/FPTextModal · 실제 FROM_COUNTRY 메타 입력 방식 [FPTextModal,FPText] · 직접 편집 true (행 0) · 근거 문서 GAPPI-1·GAPPI-16 · SCP0005_DistributionRoute.cs:1138",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 2,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-b33a4891",
-  "result": "PASS",
-  "evidence": "기대 FPTextModal = 키인 가능 + 팝업 · 실제 editor 열림 true(행 0) — 행 조건 잠금이면 다른 행 필요 · 근거 문서 GAPPI-16",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 2,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-4a7a07b6",
-  "result": "PASS",
-  "evidence": "기대 팝업 셀 아이콘 표시 · 실제 아이콘 true · 셀 클래스 'wj-cell wj-state-selected wj-state-active wj-align-center wj-cell-editable wj-cell-popup' · 메타 [FPTextModal,FPText] · 근거 ",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 2,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-c2859962",
-  "result": "NA",
-  "evidence": "기대 Delete 키 값 삭제 허용 · 실제 'CA'→'CA' · 근거 문서 DM-18",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 2,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-d6b57958",
-  "result": "PASS",
-  "evidence": "기대 붙여넣기 → FROM_COUNTRY = 원천값 · 코드 컬럼 동반(문서 DM-18) · 실제 값 ''→'CN' (원천 'CN') · 바뀐 컬럼 [FROM_COUNTRY] · 원천과 같은 [FROM_COUNTRY] · 근거 문서 DM-18",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 2,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-f6fc1fb7",
-  "result": "PASS",
-  "evidence": "기대 팝업 셀 Key-in 잘못된 값 → 되돌림/메시지 · 저장 본문에 안 실림(서버 검증 거부 포함) · 실제 입력 'ZZ_E2E_BAD_KEY' → 값 'ZZ' · 메시지 '' · 근거 문서 SSP45REQ-23",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 2,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
   "row_id": "EG-a1c25099",
   "result": "FAIL",
   "evidence": "기대 AS-IS spdMain_CellDoubleClick 팝업(SCP0005_DistributionRoutePopup) 열림 · 실제 신규행 ROUTE_ID 더블클릭: 클릭 후 대화상자 없음 · 근거 SCP0005_DistributionRoute.cs:1100",
@@ -14579,468 +13534,6 @@
   "tobe_ref": "E2E @eg-popup",
   "mctx": {
    "calls": 2,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-9829a356",
-  "result": "PASS",
-  "evidence": "기대 제목 등록 문구 · '_' 폴백/코드 노출 0 · 실제 제목 'Region Popup' · 근거 문서 SCPSSP-16·GAP-33",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 3,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-0f890cb0",
-  "result": "PASS",
-  "evidence": "기대 AS-IS 팝업 'City by Country'(SCM0002_CitybyCountry) → TO-BE 룰 공용 모달 RegionModal(제목 단어 [region]) · 실제 TO-BE 제목 'Region Popup' · 제목 단어 일치 [region] — AS-IS 제목과 달라도 TO-BE 룰 공용 모달 대체 · 근거 SCP0005_DistributionRoute.cs:1138 · Doc/_rules_v2/_tobe/10_popup_modal.md:28",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 3,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-e97f075b",
-  "result": "FAIL",
-  "evidence": "기대 버튼 순서 OK → CLOSE · 실제 확인·닫기 버튼 순서 [Close, OK] · 비교 제외(조회영역 등) [Search] · 근거 문서 DM-C6 · CR-005",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 3,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-d6e1b619",
-  "result": "PASS",
-  "evidence": "기대 왼쪽 No. 컬럼 1개 · 실제 코너 [No] · 첫 컬럼 'Country' · No. 1개 · 행머리 폭 50px · 근거 문서 DM-C8·DM-179",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 3,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-743d1740",
-  "result": "PASS",
-  "evidence": "기대 No. 폭 ≥ 행수 자릿수 표시 폭(41px, 89417행) · 실제 행머리 폭 50px · No 컬럼 폭 0px · 근거 문서 DM-179",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 3,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-7a21f483",
-  "result": "PASS",
-  "evidence": "기대 조회 건수 표시 · 실제 '총89,417' · 근거 문서 DM-C8",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 3,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-47c0d8d8",
-  "result": "PASS",
-  "evidence": "기대 AS-IS 병합 호출 facts · 실제 AS-IS 병합 호출 없음(원문 확인) · TO-BE allowMerging=2(셀 병합 없음) — 양쪽 셀 병합 없음(같음) · 근거 ",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 3,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-6d4b53f8",
-  "result": "PASS",
-  "evidence": "기대 팝업 조건 'Country' 입력 가능(AS-IS 비활성 문장 없음) · 실제 TO-BE 'Country' disabled=false · 값 [] · 근거 06.UIL/GSCM.SCM.Popup.UIL/SCM0002_CitybyCountry.cs:SCM0002_CitybyCountry.Designer.cs:42",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 3,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-b64d7a61",
-  "result": "PASS",
-  "evidence": "기대 AS-IS 조건 라벨 [City, Country] · 실제 TO-BE [Country:text, City:text] · 누락 [] · 라벨 차이 [] · 근거 06.UIL/GSCM.SCM.Popup.UIL/SCM0002_CitybyCountry.cs",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 3,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-00cd8524",
-  "result": "NA",
-  "evidence": "기대 팝업 Period = 메인 Period · 실제 팝업에 기간 칸 없음 — 조건 [Country, City] · 근거 ",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 3,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-8eae0725",
-  "result": "PASS",
-  "evidence": "기대 팝업 조회 오류 없음 · 데이터 있음(No Permission 0) · 실제 자동 조회 2건 · 행 89417 · 오류 없음 · 알림 '' · 근거 ",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 3,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-96e9cc9b",
-  "result": "NA",
-  "evidence": "기대 AS-IS SCM0002_GET_CITY_BY_COUNTY_POPUP ORDER BY 없음 · 실제 행 3000 · 근거 Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 3,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-4d2fc88d",
-  "result": "NA",
-  "evidence": "기대 팝업 기간 동적 컬럼 · 실제 AS-IS 팝업에 루프 컬럼 생성 facts 없음 · 근거 ",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 3,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-b2181865",
-  "result": "PASS",
-  "evidence": "기대 F3(정렬 스위치) + 머리글 클릭 → COUNTRY 오름/내림 토글(공통 그리드 규칙 CR-034) · 실제 스위치 true · 1회 COUNTRY ASC · 2회 COUNTRY DESC · 첫 행 'AD'→'ZW' · 근거 문서 DM-C8",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 4,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-55dc9420",
-  "result": "PASS",
-  "evidence": "기대 F4 필터 UI → 값 적용 시 행 감소 · 해제 시 복원 · 실제 아이콘 0→2 · 행 89417→56→89417 · 건수 문구 '총56'  · 근거 문서 DM-C8·DM-P64",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 4,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-f24e00e7",
-  "result": "PASS",
-  "evidence": "기대 필터 후 건수 표시 · 실제 '총56' · 근거 문서 DM-C8",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 4,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-1c6fe4ba",
-  "result": "PASS",
-  "evidence": "기대 ↓ 키 → 다음 행 선택(공통 그리드 단축키) · 실제 선택 행 1 · 근거 문서 DM-C8",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 4,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-4bae9e44",
-  "result": "PASS",
-  "evidence": "기대 AS-IS 잠금 호출 있음(SCM0002_CitybyCountry.cs:222 siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true);) · 실제 편집 가능 컬럼 [] · 첫 셀 클래스 'wj-cell wj-align-center' · 근거 SCM0002_CitybyCountry.cs:222",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 4,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-e7ad5163",
-  "result": "PASS",
-  "evidence": "기대 'City'='ZWBAT' 조회 요청 본문에 값 포함(고정 '%' 금지) · 실제 요청 1건 · 본문 {\"country\":\"\",\"city\":\"ZWBAT\"} · 근거 문서 GAPPI-23·DM-220",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 10,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-1c25f85d",
-  "result": "PASS",
-  "evidence": "기대 'City'='ZWBAT' → 값 포함 행만(기준 89417행 중) · 실제 1행 · 전행 포함 true · 컬럼 'City' · 근거 Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql (AS-IS LIKE)",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 10,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-b7b5b80f",
-  "result": "PASS",
-  "evidence": "기대 AS-IS LIKE 부분 일치 — 'WBA' → 포함 행(≥ 1) · 실제 14행 · 전행 포함 true · TO-BE 부분 일치=true · AS-IS LIKE=true · 근거 Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql (AS-IS LIKE)",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 11,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-a52afb63",
-  "result": "PASS",
-  "evidence": "기대 대소문자 무시 — 'zwbat' 행수 = 'ZWBAT' 행수 · 실제 1 vs 1 · AS-IS UPPER=false · 근거 문서 GAP-506·SSP45REQ-13",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 12,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-5eca8224",
-  "result": "PASS",
-  "evidence": "기대 콤마 'ZWBAT,ZWBBG' → 두 값 모두 조회 · 실제 2행 · 'ZWBAT' true · 'ZWBBG' true · AS-IS 콤마 분해=false · 근거 문서 SSP45REQ-14",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 13,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-8507ed5f",
-  "result": "PASS",
-  "evidence": "기대 조건 비우고 재조회 → 기준 89417행 · 실제 89417행 · 근거 문서 DM-P29",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 14,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-0a11b308",
-  "result": "PASS",
-  "evidence": "기대 팝업·닫기·버튼 모두 뷰포트 안 · 실제 rect {\"x\":210,\"y\":135,\"w\":1500,\"h\":810} · 뷰포트 1920x1080 · 닫기 아이콘 true · 밖 버튼 [] · 근거 문서 GAPPI-24",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 14,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-9ab04bc7",
-  "result": "PASS",
-  "evidence": "기대 스크롤바 없이 버튼까지 한 화면(그리드 내부 제외) · 실제 paperV=false paperH=false · 내용 초과 162px · 본문 스크롤 [] · 근거 문서 DM-175",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 14,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-d0897c6a",
-  "result": "PASS",
-  "evidence": "기대 머리 아래~첫 내용 사이 가로줄 없음 · 실제 머리 높이 32 · 가로줄 [{\"y\":48,\"w\":1450,\"color\":\"rgb(221, 224, 223)\",\"cls\":\"MuiBox-root css-jkvobk\",\"side\":\"top\",\"box\":true}] · 근거 문서 GAPPI-30·GAPPI-34",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 14,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-c8aacfc6",
-  "result": "NA",
-  "evidence": "기대 섹션 타이틀 = 테두리 밖 · 실제 타이틀 [] · 근거 문서 DM-202",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 14,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-08a695ce",
-  "result": "PASS",
-  "evidence": "기대 화면 밖으로 드래그 시도 → 뷰포트 안 유지 · 실제 드래그 후 rect {\"x\":210,\"y\":135,\"w\":1500,\"h\":810} · 뷰포트 1920x1080 · 근거 문서 GAPPI-24",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 14,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-b6b94004",
-  "result": "PASS",
-  "evidence": "기대 반대 방향 드래그 → 뷰포트 안 · 실제 rect {\"x\":210,\"y\":135,\"w\":1500,\"h\":810} · 근거 문서 GAPPI-24",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 14,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-4175e54a",
-  "result": "PASS",
-  "evidence": "기대 가로만 조절 → 세로 불변(810) · 실제 조절 후 {\"x\":98,\"y\":135,\"w\":1725,\"h\":810} · 근거 문서 GAPPI-24",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 14,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-754940a0",
-  "result": "PASS",
-  "evidence": "기대 크게 조절 → 뷰포트 안 · 닫기 보임 · 실제 rect {\"x\":32,\"y\":32,\"w\":1856,\"h\":1016} · 닫기 true · 근거 문서 GAPPI-24",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 14,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-8f15347c",
-  "result": "PASS",
-  "evidence": "기대 축소 → 조건·버튼 겹침 없음 · 실제 rect {\"x\":360,\"y\":315,\"w\":1200,\"h\":450} · 겹침 [] · 근거 문서 DM-166",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 14,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-c66ff585",
-  "result": "PASS",
-  "evidence": "기대 AS-IS _bMultiSelect=false → OK 때 1건 값만 칸에 · 실제 선택 표시 Ctrl+클릭 2행 → 2행 · selectionMode=6 · Ctrl+클릭 행 2·3(선택 2행) → OK · 팝업 닫힘 · 칸 'ADCAN' · 근거 SCP0005_DistributionRoute.cs:1138 · 문서 GAPPI-27",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 7,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-c6d2f8ac",
-  "result": "PASS",
-  "evidence": "기대 OK → 대상 칸에 선택 값 · 실제 대상 'ADCAN' → 'ADALV' · 고른 행 1 · OK 버튼 'OK' · 닫힘 true · 대응 컬럼 [CITY] · 근거 SCP0005_DistributionRoute.cs:1138",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 9,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-d92323d2",
-  "result": "NA",
-  "evidence": "기대 팝업 기간 → 메인 Period 반영 · 실제 AS-IS 기간 대입 0건 · 팝업 기간 0 · 메인 기간 0 · 근거 ",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 9,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-b6fc0877",
-  "result": "PASS",
-  "evidence": "기대 AS-IS 더블클릭 팝업 컬럼(SCP0005_DistributionRoute.cs:1138) → 메타 FPModal/FPTextModal · 실제 FROM_CITY 메타 입력 방식 [FPTextModal,FPText] · 직접 편집 true (행 0) · 근거 문서 GAPPI-1·GAPPI-16 · SCP0005_DistributionRoute.cs:1138",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 2,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-22785298",
-  "result": "PASS",
-  "evidence": "기대 FPTextModal = 키인 가능 + 팝업 · 실제 editor 열림 true(행 0) — 행 조건 잠금이면 다른 행 필요 · 근거 문서 GAPPI-16",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 2,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-7f465a85",
-  "result": "PASS",
-  "evidence": "기대 팝업 셀 아이콘 표시 · 실제 아이콘 true · 셀 클래스 'wj-cell wj-state-selected wj-state-active wj-align-center wj-cell-editable wj-cell-popup' · 메타 [FPTextModal,FPText] · 근거 ",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 2,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-c311fb77",
-  "result": "NA",
-  "evidence": "기대 Delete 키 값 삭제 허용 · 실제 'CAWND'→'CAWND' · 근거 문서 DM-18",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 5,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-e24f585e",
-  "result": "PASS",
-  "evidence": "기대 붙여넣기 → FROM_CITY = 원천값 · 코드 컬럼 동반(문서 DM-18) · 실제 값 'CAWND'→'CNCKG' (원천 'CNCKG') · 바뀐 컬럼 [FROM_CITY,FROM_COUNTRY,FROM_CITY_NAME] · 원천과 같은 [FROM_CITY,FROM_COUNTRY,FROM_CITY_NAME] · 근거 문서 DM-18",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 6,
-   "rows": 89418,
-   "req": 0
-  }
- },
- {
-  "row_id": "EG-629685d3",
-  "result": "PASS",
-  "evidence": "기대 팝업 셀 Key-in 잘못된 값 → 되돌림/메시지 · 저장 본문에 안 실림(서버 검증 거부 포함) · 실제 입력 'ZZ_E2E_BAD_KEY' → 값 'ZZ_E2' · 메시지 '' · 근거 문서 SSP45REQ-23",
-  "tobe_ref": "E2E @eg-popup",
-  "mctx": {
-   "calls": 7,
    "rows": 89418,
    "req": 0
   }
@@ -15966,6 +14459,1513 @@
   "mctx": {
    "calls": 2,
    "rows": 89418,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-1d8112a8",
+  "result": "PASS",
+  "evidence": "기대 제목 등록 문구 · '_' 폴백/코드 노출 0 · 실제 제목 'Excel Upload' · 근거 문서 SCPSSP-16·GAP-33",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 1,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-8e2f8c30",
+  "result": "PASS",
+  "evidence": "기대 AS-IS 팝업 'ExcelUpload'(ExcelUploadForm2) 과 같은 팝업 · 실제 TO-BE 제목 'Excel Upload' · 제목 공통 토큰 [excelupload] · 클래스 공통 토큰 [excel,upload] · 호출  · 근거 SCP0005_DistributionRoute.cs:376 · 01.Framework/GSCM.Windows.Forms/UI/ExcelUploadForm2.cs",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 1,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-06fc42a7",
+  "result": "PASS",
+  "evidence": "기대 버튼 순서 OK → CLOSE · 실제 확인·닫기 버튼 순서 [OK, Cancel] · 비교 제외(조회영역 등) [0 KB\n/ 10MB] · 근거 문서 DM-C6 · CR-005",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 1,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-e045fbfd",
+  "result": "NA",
+  "evidence": "기대 No. 컬럼 1개·건수 표시 · 실제 팝업에 그리드 없음 · 근거 ",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 1,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-addb9943",
+  "result": "PASS",
+  "evidence": "기대 AS-IS 조건 라벨 [] · 실제 TO-BE [Excel File:other, Upload Result:period] · 누락 [] · 라벨 차이 [] · 근거 01.Framework/GSCM.Windows.Forms/UI/ExcelUploadForm2.cs",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 1,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-6fba2eee",
+  "result": "NA",
+  "evidence": "기대 팝업 Period = 메인 Period · 실제 메인 기간 조회조건 없음(TO-BE 메인 기간 칸 0 · AS-IS SCP0005_DistributionRoute 날짜·기간 컨트롤 0건 · controls.csv) · AS-IS 호출 인자 [\"SCP0005\", this.spdMain.ActiveSheet.SheetName] 기간 값 없음 · 팝업 [ ~  ~ ] · 근거 SCP0005_DistributionRoute.cs:376",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 1,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-996219a8",
+  "result": "NA",
+  "evidence": "기대 팝업 조회 오류 없음 · 데이터 있음(No Permission 0) · 실제 자동 조회 0건 · Search 버튼 없음 · 행 -1 · 오류 없음 · 알림 '' · 근거 ",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 1,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-5565f54d",
+  "result": "NA",
+  "evidence": "기대 팝업 목록 순서 = AS-IS ORDER BY · 실제 행 0 — 순서 대조 불가 · 근거 ",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 1,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-03c37b8e",
+  "result": "NA",
+  "evidence": "기대 팝업 기간 동적 컬럼 · 실제 AS-IS 팝업에 루프 컬럼 생성 facts 없음 · 근거 ",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 1,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-f7083de9",
+  "result": "PASS",
+  "evidence": "기대 팝업·닫기·버튼 모두 뷰포트 안 · 실제 rect {\"x\":480,\"y\":135,\"w\":960,\"h\":810} · 뷰포트 1920x1080 · 닫기 아이콘 true · 밖 버튼 [] · 근거 문서 GAPPI-24",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 1,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-3786fadf",
+  "result": "PASS",
+  "evidence": "기대 스크롤바 없이 버튼까지 한 화면(그리드 내부 제외) · 실제 paperV=false paperH=false · 내용 초과 0px · 본문 스크롤 [] · 근거 문서 DM-175",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 1,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-eb0d61a8",
+  "result": "PASS",
+  "evidence": "기대 머리 아래~첫 내용 사이 가로줄 없음 · 실제 머리 높이 32 · 가로줄 [{\"y\":48,\"w\":910,\"color\":\"rgb(221, 224, 223)\",\"cls\":\"_inputContainer_1xp9g_80\",\"side\":\"top\",\"box\":true}] · 근거 문서 GAPPI-30·GAPPI-34",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 1,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-3afa56ab",
+  "result": "NA",
+  "evidence": "기대 섹션 타이틀 = 테두리 밖 · 실제 타이틀 [] · 근거 문서 DM-202",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 1,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-9f6a6102",
+  "result": "PASS",
+  "evidence": "기대 화면 밖으로 드래그 시도 → 뷰포트 안 유지 · 실제 드래그 후 rect {\"x\":480,\"y\":135,\"w\":960,\"h\":810} · 뷰포트 1920x1080 · 근거 문서 GAPPI-24",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 1,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-1bfc4268",
+  "result": "PASS",
+  "evidence": "기대 반대 방향 드래그 → 뷰포트 안 · 실제 rect {\"x\":480,\"y\":135,\"w\":960,\"h\":810} · 근거 문서 GAPPI-24",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 1,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-3128c332",
+  "result": "PASS",
+  "evidence": "기대 가로만 조절 → 세로 불변(810) · 실제 조절 후 {\"x\":360,\"y\":135,\"w\":1200,\"h\":810} · 근거 문서 GAPPI-24",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 1,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-5301325c",
+  "result": "PASS",
+  "evidence": "기대 크게 조절 → 뷰포트 안 · 닫기 보임 · 실제 rect {\"x\":32,\"y\":32,\"w\":1856,\"h\":1016} · 닫기 true · 근거 문서 GAPPI-24",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 1,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-e9ebf3d5",
+  "result": "PASS",
+  "evidence": "기대 축소 → 조건·버튼 겹침 없음 · 실제 rect {\"x\":360,\"y\":315,\"w\":1200,\"h\":450} · 겹침 [] · Wijmo 평가판 안내(시험 환경 표시)가 핸들을 덮어 숨기고 잼 · 근거 문서 DM-166",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 1,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-adc55970",
+  "result": "PASS",
+  "evidence": "기대 버튼 테두리 포함 전 영역 클릭 → 팝업 열림 · 실제 TO-BE 버튼 'Excel Upload' · 좌상:열림 · 우상:열림 · 좌하:열림 · 우하:열림 · 중앙:열림 · 버튼 113x28 · 근거 문서 SCPSSP-4",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 1,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-6bbc1990",
+  "result": "PASS",
+  "evidence": "기대 제목 등록 문구 · '_' 폴백/코드 노출 0 · 실제 제목 'Region Popup' · 근거 문서 SCPSSP-16·GAP-33",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 2,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-379146ee",
+  "result": "PASS",
+  "evidence": "기대 AS-IS 팝업 'City by Country'(SCM0002_CitybyCountry) → TO-BE 룰 공용 모달 RegionModal(제목 단어 [region]) · 실제 TO-BE 제목 'Region Popup' · 제목 단어 일치 [region] — AS-IS 제목과 달라도 TO-BE 룰 공용 모달 대체 · 근거 SCP0005_DistributionRoute.cs:362 · Doc/_rules_v2/_tobe/10_popup_modal.md:28",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 2,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-09469e15",
+  "result": "FAIL",
+  "evidence": "기대 버튼 순서 OK → CLOSE · 실제 확인·닫기 버튼 순서 [Close, OK] · 비교 제외(조회영역 등) [Search] · 근거 문서 DM-C6 · CR-005",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 2,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-841a5b3e",
+  "result": "PASS",
+  "evidence": "기대 왼쪽 No. 컬럼 1개 · 실제 코너 [No] · 첫 컬럼 'Country' · No. 1개 · 행머리 폭 50px · 근거 문서 DM-C8·DM-179",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 2,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-de087bbe",
+  "result": "PASS",
+  "evidence": "기대 No. 폭 ≥ 행수 자릿수 표시 폭(41px, 89417행) · 실제 행머리 폭 50px · No 컬럼 폭 0px · 근거 문서 DM-179",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 2,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-b3f3ae62",
+  "result": "PASS",
+  "evidence": "기대 조회 건수 표시 · 실제 '총89,417' · 근거 문서 DM-C8",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 2,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-d970d485",
+  "result": "PASS",
+  "evidence": "기대 AS-IS 병합 호출 facts · 실제 AS-IS 병합 호출 없음(원문 확인) · TO-BE allowMerging=2(셀 병합 없음) — 양쪽 셀 병합 없음(같음) · 근거 ",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 2,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-118fefbf",
+  "result": "PASS",
+  "evidence": "기대 팝업 조건 'Country' 입력 가능(AS-IS 비활성 문장 없음) · 실제 TO-BE 'Country' disabled=false · 값 [] · 근거 06.UIL/GSCM.SCM.Popup.UIL/SCM0002_CitybyCountry.cs:SCM0002_CitybyCountry.Designer.cs:42",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 2,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-10b39630",
+  "result": "PASS",
+  "evidence": "기대 AS-IS 조건 라벨 [City, Country] · 실제 TO-BE [Country:text, City:text] · 누락 [] · 라벨 차이 [] · 근거 06.UIL/GSCM.SCM.Popup.UIL/SCM0002_CitybyCountry.cs",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 2,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-703d1b95",
+  "result": "NA",
+  "evidence": "기대 팝업 Period = 메인 Period · 실제 팝업에 기간 칸 없음 — 조건 [Country, City] · 근거 ",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 2,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-5946e9b2",
+  "result": "PASS",
+  "evidence": "기대 팝업 조회 오류 없음 · 데이터 있음(No Permission 0) · 실제 자동 조회 2건 · 행 89417 · 오류 없음 · 알림 '' · 근거 ",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 2,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-149f6e98",
+  "result": "NA",
+  "evidence": "기대 AS-IS SCM0002_GET_CITY_BY_COUNTY_POPUP ORDER BY 없음 · 실제 행 3000 · 근거 Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 2,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-e7b4d873",
+  "result": "NA",
+  "evidence": "기대 팝업 기간 동적 컬럼 · 실제 AS-IS 팝업에 루프 컬럼 생성 facts 없음 · 근거 ",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 2,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-8252fd6a",
+  "result": "PASS",
+  "evidence": "기대 F3(정렬 스위치) + 머리글 클릭 → COUNTRY 오름/내림 토글(공통 그리드 규칙 CR-034) · 실제 스위치 true · 1회 COUNTRY ASC · 2회 COUNTRY DESC · 첫 행 'AD'→'ZW' · 근거 문서 DM-C8",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 2,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-504791c5",
+  "result": "PASS",
+  "evidence": "기대 F4 필터 UI → 값 적용 시 행 감소 · 해제 시 복원 · 실제 아이콘 0→2 · 행 89417→56→89417 · 건수 문구 '총56'  · 근거 문서 DM-C8·DM-P64",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 2,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-bc2a11ad",
+  "result": "PASS",
+  "evidence": "기대 필터 후 건수 표시 · 실제 '총56' · 근거 문서 DM-C8",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 2,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-2b0c29d0",
+  "result": "PASS",
+  "evidence": "기대 ↓ 키 → 다음 행 선택(공통 그리드 단축키) · 실제 선택 행 1 · 근거 문서 DM-C8",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 2,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-760f2d1a",
+  "result": "PASS",
+  "evidence": "기대 AS-IS 잠금 호출 있음(SCM0002_CitybyCountry.cs:222 siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true);) · 실제 편집 가능 컬럼 [] · 첫 셀 클래스 'wj-cell wj-align-center' · 근거 SCM0002_CitybyCountry.cs:222",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 2,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-b9456d64",
+  "result": "PASS",
+  "evidence": "기대 'City'='ZWBAT' 조회 요청 본문에 값 포함(고정 '%' 금지) · 실제 요청 1건 · 본문 {\"country\":\"\",\"city\":\"ZWBAT\"} · 근거 문서 GAPPI-23·DM-220",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 8,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-4487599b",
+  "result": "PASS",
+  "evidence": "기대 'City'='ZWBAT' → 값 포함 행만(기준 89417행 중) · 실제 1행 · 전행 포함 true · 컬럼 'City' · 근거 Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql (AS-IS LIKE)",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 8,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-3f984b58",
+  "result": "PASS",
+  "evidence": "기대 AS-IS LIKE 부분 일치 — 'WBA' → 포함 행(≥ 1) · 실제 14행 · 전행 포함 true · TO-BE 부분 일치=true · AS-IS LIKE=true · 근거 Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql (AS-IS LIKE)",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 9,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-c2a86662",
+  "result": "PASS",
+  "evidence": "기대 대소문자 무시 — 'zwbat' 행수 = 'ZWBAT' 행수 · 실제 1 vs 1 · AS-IS UPPER=false · 근거 문서 GAP-506·SSP45REQ-13",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 10,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-06c192ac",
+  "result": "PASS",
+  "evidence": "기대 콤마 'ZWBAT,ZWBBG' → 두 값 모두 조회 · 실제 2행 · 'ZWBAT' true · 'ZWBBG' true · AS-IS 콤마 분해=false · 근거 문서 SSP45REQ-14",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 11,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-6ffd9515",
+  "result": "PASS",
+  "evidence": "기대 조건 비우고 재조회 → 기준 89417행 · 실제 89417행 · 근거 문서 DM-P29",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 12,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-35e254aa",
+  "result": "PASS",
+  "evidence": "기대 팝업·닫기·버튼 모두 뷰포트 안 · 실제 rect {\"x\":210,\"y\":135,\"w\":1500,\"h\":810} · 뷰포트 1920x1080 · 닫기 아이콘 true · 밖 버튼 [] · 근거 문서 GAPPI-24",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 12,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-04e50a5f",
+  "result": "PASS",
+  "evidence": "기대 스크롤바 없이 버튼까지 한 화면(그리드 내부 제외) · 실제 paperV=false paperH=false · 내용 초과 162px · 본문 스크롤 [] · 근거 문서 DM-175",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 12,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-a8056b9c",
+  "result": "PASS",
+  "evidence": "기대 머리 아래~첫 내용 사이 가로줄 없음 · 실제 머리 높이 32 · 가로줄 [{\"y\":48,\"w\":1450,\"color\":\"rgb(221, 224, 223)\",\"cls\":\"MuiBox-root css-jkvobk\",\"side\":\"top\",\"box\":true}] · 근거 문서 GAPPI-30·GAPPI-34",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 12,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-76606ae5",
+  "result": "NA",
+  "evidence": "기대 섹션 타이틀 = 테두리 밖 · 실제 타이틀 [] · 근거 문서 DM-202",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 12,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-92dbcec3",
+  "result": "PASS",
+  "evidence": "기대 화면 밖으로 드래그 시도 → 뷰포트 안 유지 · 실제 드래그 후 rect {\"x\":210,\"y\":135,\"w\":1500,\"h\":810} · 뷰포트 1920x1080 · 근거 문서 GAPPI-24",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 12,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-0be8da9f",
+  "result": "PASS",
+  "evidence": "기대 반대 방향 드래그 → 뷰포트 안 · 실제 rect {\"x\":210,\"y\":135,\"w\":1500,\"h\":810} · 근거 문서 GAPPI-24",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 12,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-ccd8aa8c",
+  "result": "PASS",
+  "evidence": "기대 가로만 조절 → 세로 불변(810) · 실제 조절 후 {\"x\":98,\"y\":135,\"w\":1725,\"h\":810} · 근거 문서 GAPPI-24",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 12,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-ffe50ca8",
+  "result": "PASS",
+  "evidence": "기대 크게 조절 → 뷰포트 안 · 닫기 보임 · 실제 rect {\"x\":32,\"y\":32,\"w\":1856,\"h\":1016} · 닫기 true · 근거 문서 GAPPI-24",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 12,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-0ccbaafd",
+  "result": "PASS",
+  "evidence": "기대 축소 → 조건·버튼 겹침 없음 · 실제 rect {\"x\":360,\"y\":315,\"w\":1200,\"h\":450} · 겹침 [] · 근거 문서 DM-166",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 12,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-dc8dfa3c",
+  "result": "PASS",
+  "evidence": "기대 버튼 테두리 포함 전 영역 클릭 → 팝업 열림 · 실제 TO-BE 칸 'To City' · 좌상:열림 · 우상:열림 · 좌하:열림 · 우하:열림 · 중앙:열림 · 버튼 36x36 · 근거 문서 SCPSSP-4",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 5,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-723a3554",
+  "result": "PASS",
+  "evidence": "기대 제목 등록 문구 · '_' 폴백/코드 노출 0 · 실제 제목 'Region Popup' · 근거 문서 SCPSSP-16·GAP-33",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 3,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-b7b794bd",
+  "result": "PASS",
+  "evidence": "기대 AS-IS 팝업 'City by Country'(SCM0002_CitybyCountry) → TO-BE 룰 공용 모달 RegionModal(제목 단어 [region]) · 실제 TO-BE 제목 'Region Popup' · 제목 단어 일치 [region] — AS-IS 제목과 달라도 TO-BE 룰 공용 모달 대체 · 근거 SCP0005_DistributionRoute.cs:1138 · Doc/_rules_v2/_tobe/10_popup_modal.md:28",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 3,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-813457a4",
+  "result": "FAIL",
+  "evidence": "기대 버튼 순서 OK → CLOSE · 실제 확인·닫기 버튼 순서 [Close, OK] · 비교 제외(조회영역 등) [Search] · 근거 문서 DM-C6 · CR-005",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 3,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-545b85e8",
+  "result": "PASS",
+  "evidence": "기대 왼쪽 No. 컬럼 1개 · 실제 코너 [No] · 첫 컬럼 'Country' · No. 1개 · 행머리 폭 50px · 근거 문서 DM-C8·DM-179",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 3,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-c3fb30f5",
+  "result": "PASS",
+  "evidence": "기대 No. 폭 ≥ 행수 자릿수 표시 폭(41px, 89417행) · 실제 행머리 폭 50px · No 컬럼 폭 0px · 근거 문서 DM-179",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 3,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-4492e347",
+  "result": "PASS",
+  "evidence": "기대 조회 건수 표시 · 실제 '총89,417' · 근거 문서 DM-C8",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 3,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-3998502e",
+  "result": "PASS",
+  "evidence": "기대 AS-IS 병합 호출 facts · 실제 AS-IS 병합 호출 없음(원문 확인) · TO-BE allowMerging=2(셀 병합 없음) — 양쪽 셀 병합 없음(같음) · 근거 ",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 3,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-04bf7b7a",
+  "result": "PASS",
+  "evidence": "기대 팝업 조건 'Country' 입력 가능(AS-IS 비활성 문장 없음) · 실제 TO-BE 'Country' disabled=false · 값 [] · 근거 06.UIL/GSCM.SCM.Popup.UIL/SCM0002_CitybyCountry.cs:SCM0002_CitybyCountry.Designer.cs:42",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 3,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-76f3ba28",
+  "result": "PASS",
+  "evidence": "기대 AS-IS 조건 라벨 [City, Country] · 실제 TO-BE [Country:text, City:text] · 누락 [] · 라벨 차이 [] · 근거 06.UIL/GSCM.SCM.Popup.UIL/SCM0002_CitybyCountry.cs",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 3,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-1c2c516e",
+  "result": "NA",
+  "evidence": "기대 팝업 Period = 메인 Period · 실제 팝업에 기간 칸 없음 — 조건 [Country, City] · 근거 ",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 3,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-7e3f2ada",
+  "result": "PASS",
+  "evidence": "기대 팝업 조회 오류 없음 · 데이터 있음(No Permission 0) · 실제 자동 조회 2건 · 행 89417 · 오류 없음 · 알림 '' · 근거 ",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 3,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-064cf785",
+  "result": "NA",
+  "evidence": "기대 AS-IS SCM0002_GET_CITY_BY_COUNTY_POPUP ORDER BY 없음 · 실제 행 3000 · 근거 Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 3,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-23585e3e",
+  "result": "NA",
+  "evidence": "기대 팝업 기간 동적 컬럼 · 실제 AS-IS 팝업에 루프 컬럼 생성 facts 없음 · 근거 ",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 3,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-08cf39b1",
+  "result": "PASS",
+  "evidence": "기대 F3(정렬 스위치) + 머리글 클릭 → COUNTRY 오름/내림 토글(공통 그리드 규칙 CR-034) · 실제 스위치 true · 1회 COUNTRY ASC · 2회 COUNTRY DESC · 첫 행 'AD'→'ZW' · 근거 문서 DM-C8",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 3,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-a41f9c15",
+  "result": "PASS",
+  "evidence": "기대 F4 필터 UI → 값 적용 시 행 감소 · 해제 시 복원 · 실제 아이콘 0→2 · 행 89417→56→89417 · 건수 문구 '총56'  · 근거 문서 DM-C8·DM-P64",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 3,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-dffd1694",
+  "result": "PASS",
+  "evidence": "기대 필터 후 건수 표시 · 실제 '총56' · 근거 문서 DM-C8",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 3,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-03140ea1",
+  "result": "PASS",
+  "evidence": "기대 ↓ 키 → 다음 행 선택(공통 그리드 단축키) · 실제 선택 행 1 · 근거 문서 DM-C8",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 3,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-c2f24c4b",
+  "result": "PASS",
+  "evidence": "기대 AS-IS 잠금 호출 있음(SCM0002_CitybyCountry.cs:222 siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true);) · 실제 편집 가능 컬럼 [] · 첫 셀 클래스 'wj-cell wj-align-center' · 근거 SCM0002_CitybyCountry.cs:222",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 3,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-7292e83f",
+  "result": "PASS",
+  "evidence": "기대 'City'='ZWBAT' 조회 요청 본문에 값 포함(고정 '%' 금지) · 실제 요청 1건 · 본문 {\"country\":\"\",\"city\":\"ZWBAT\"} · 근거 문서 GAPPI-23·DM-220",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 9,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-2a9055af",
+  "result": "PASS",
+  "evidence": "기대 'City'='ZWBAT' → 값 포함 행만(기준 89417행 중) · 실제 1행 · 전행 포함 true · 컬럼 'City' · 근거 Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql (AS-IS LIKE)",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 9,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-d49a3bcf",
+  "result": "PASS",
+  "evidence": "기대 AS-IS LIKE 부분 일치 — 'WBA' → 포함 행(≥ 1) · 실제 14행 · 전행 포함 true · TO-BE 부분 일치=true · AS-IS LIKE=true · 근거 Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql (AS-IS LIKE)",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 10,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-85171478",
+  "result": "PASS",
+  "evidence": "기대 대소문자 무시 — 'zwbat' 행수 = 'ZWBAT' 행수 · 실제 1 vs 1 · AS-IS UPPER=false · 근거 문서 GAP-506·SSP45REQ-13",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 11,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-fb448dc0",
+  "result": "PASS",
+  "evidence": "기대 콤마 'ZWBAT,ZWBBG' → 두 값 모두 조회 · 실제 2행 · 'ZWBAT' true · 'ZWBBG' true · AS-IS 콤마 분해=false · 근거 문서 SSP45REQ-14",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 12,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-e0c8d05d",
+  "result": "PASS",
+  "evidence": "기대 조건 비우고 재조회 → 기준 89417행 · 실제 89417행 · 근거 문서 DM-P29",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 13,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-13cdb42f",
+  "result": "PASS",
+  "evidence": "기대 팝업·닫기·버튼 모두 뷰포트 안 · 실제 rect {\"x\":210,\"y\":135,\"w\":1500,\"h\":810} · 뷰포트 1920x1080 · 닫기 아이콘 true · 밖 버튼 [] · 근거 문서 GAPPI-24",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 13,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-d29e7a32",
+  "result": "PASS",
+  "evidence": "기대 스크롤바 없이 버튼까지 한 화면(그리드 내부 제외) · 실제 paperV=false paperH=false · 내용 초과 162px · 본문 스크롤 [] · 근거 문서 DM-175",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 13,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-38dc9509",
+  "result": "PASS",
+  "evidence": "기대 머리 아래~첫 내용 사이 가로줄 없음 · 실제 머리 높이 32 · 가로줄 [{\"y\":48,\"w\":1450,\"color\":\"rgb(221, 224, 223)\",\"cls\":\"MuiBox-root css-jkvobk\",\"side\":\"top\",\"box\":true}] · 근거 문서 GAPPI-30·GAPPI-34",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 13,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-433d1ea1",
+  "result": "NA",
+  "evidence": "기대 섹션 타이틀 = 테두리 밖 · 실제 타이틀 [] · 근거 문서 DM-202",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 13,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-83cc2471",
+  "result": "PASS",
+  "evidence": "기대 화면 밖으로 드래그 시도 → 뷰포트 안 유지 · 실제 드래그 후 rect {\"x\":210,\"y\":135,\"w\":1500,\"h\":810} · 뷰포트 1920x1080 · 근거 문서 GAPPI-24",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 13,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-39d90c14",
+  "result": "PASS",
+  "evidence": "기대 반대 방향 드래그 → 뷰포트 안 · 실제 rect {\"x\":210,\"y\":135,\"w\":1500,\"h\":810} · 근거 문서 GAPPI-24",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 13,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-6efcc167",
+  "result": "PASS",
+  "evidence": "기대 가로만 조절 → 세로 불변(810) · 실제 조절 후 {\"x\":98,\"y\":135,\"w\":1725,\"h\":810} · 근거 문서 GAPPI-24",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 13,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-e6ac52b5",
+  "result": "PASS",
+  "evidence": "기대 크게 조절 → 뷰포트 안 · 닫기 보임 · 실제 rect {\"x\":32,\"y\":32,\"w\":1856,\"h\":1016} · 닫기 true · 근거 문서 GAPPI-24",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 13,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-c84c4ce0",
+  "result": "PASS",
+  "evidence": "기대 축소 → 조건·버튼 겹침 없음 · 실제 rect {\"x\":360,\"y\":315,\"w\":1200,\"h\":450} · 겹침 [] · Wijmo 평가판 안내(시험 환경 표시)가 핸들을 덮어 숨기고 잼 · 근거 문서 DM-166",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 13,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-50fe3754",
+  "result": "PASS",
+  "evidence": "기대 AS-IS _bMultiSelect=false → OK 때 1건 값만 칸에 · 실제 선택 표시 Ctrl+클릭 2행 → 2행 · selectionMode=6 · Ctrl+클릭 행 2·3(선택 2행) → OK · 팝업 닫힘 · 칸 'AD' · 근거 SCP0005_DistributionRoute.cs:1138 · 문서 GAPPI-27",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 5,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-36b4c687",
+  "result": "PASS",
+  "evidence": "기대 OK → 대상 칸에 선택 값 · 실제 대상 'AD' → 'AD' · 고른 행 1 · OK 버튼 'OK' · 닫힘 true · 대응 컬럼 [COUNTRY] · 칸 값 = 고른 행(1행) 값 · 같은 행 반영 칸 [FROM_CITY 'ADCAN'→'ADALV', FROM_CITY_NAME 'CANILLO, ANDORRA'→'ANDORRA LA VELLA, ANDORRA'] · 근거 SCP0005_DistributionRoute.cs:1138",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 6,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-cad2f0e1",
+  "result": "NA",
+  "evidence": "기대 팝업 기간 → 메인 Period 반영 · 실제 AS-IS 기간 대입 0건 · 팝업 기간 0 · 메인 기간 0 · 근거 ",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 6,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-3cc6c061",
+  "result": "PASS",
+  "evidence": "기대 AS-IS 더블클릭 팝업 컬럼(SCP0005_DistributionRoute.cs:1138) → 메타 FPModal/FPTextModal · 실제 FROM_COUNTRY 메타 입력 방식 [FPTextModal,FPText] · 직접 편집 true (행 0) · 근거 문서 GAPPI-1·GAPPI-16 · SCP0005_DistributionRoute.cs:1138",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 2,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-b33a4891",
+  "result": "PASS",
+  "evidence": "기대 FPTextModal = 키인 가능 + 팝업 · 실제 editor 열림 true(행 0) — 행 조건 잠금이면 다른 행 필요 · 근거 문서 GAPPI-16",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 2,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-4a7a07b6",
+  "result": "PASS",
+  "evidence": "기대 팝업 셀 아이콘 표시 · 실제 아이콘 true · 셀 클래스 'wj-cell wj-state-selected wj-state-active wj-align-center wj-cell-editable wj-cell-popup' · 메타 [FPTextModal,FPText] · 근거 ",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 2,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-c2859962",
+  "result": "NA",
+  "evidence": "기대 Delete 키 값 삭제 허용 · 실제 'CA'→'CA' · 근거 문서 DM-18",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 2,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-d6b57958",
+  "result": "PASS",
+  "evidence": "기대 붙여넣기 → FROM_COUNTRY = 원천값 · 코드 컬럼 동반(문서 DM-18) · 실제 값 ''→'CN' (원천 'CN') · 바뀐 컬럼 [FROM_COUNTRY] · 원천과 같은 [FROM_COUNTRY] · 근거 문서 DM-18",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 2,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-f6fc1fb7",
+  "result": "PASS",
+  "evidence": "기대 팝업 셀 Key-in 잘못된 값 → 되돌림/메시지 · 저장 본문에 안 실림(서버 검증 거부 포함) · 실제 입력 'ZZ_E2E_BAD_KEY' → 값 'ZZ' · 메시지 '' · 근거 문서 SSP45REQ-23",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 2,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-9829a356",
+  "result": "PASS",
+  "evidence": "기대 제목 등록 문구 · '_' 폴백/코드 노출 0 · 실제 제목 'Region Popup' · 근거 문서 SCPSSP-16·GAP-33",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 3,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-0f890cb0",
+  "result": "PASS",
+  "evidence": "기대 AS-IS 팝업 'City by Country'(SCM0002_CitybyCountry) → TO-BE 룰 공용 모달 RegionModal(제목 단어 [region]) · 실제 TO-BE 제목 'Region Popup' · 제목 단어 일치 [region] — AS-IS 제목과 달라도 TO-BE 룰 공용 모달 대체 · 근거 SCP0005_DistributionRoute.cs:1138 · Doc/_rules_v2/_tobe/10_popup_modal.md:28",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 3,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-e97f075b",
+  "result": "FAIL",
+  "evidence": "기대 버튼 순서 OK → CLOSE · 실제 확인·닫기 버튼 순서 [Close, OK] · 비교 제외(조회영역 등) [Search] · 근거 문서 DM-C6 · CR-005",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 3,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-d6e1b619",
+  "result": "PASS",
+  "evidence": "기대 왼쪽 No. 컬럼 1개 · 실제 코너 [No] · 첫 컬럼 'Country' · No. 1개 · 행머리 폭 50px · 근거 문서 DM-C8·DM-179",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 3,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-743d1740",
+  "result": "PASS",
+  "evidence": "기대 No. 폭 ≥ 행수 자릿수 표시 폭(41px, 89417행) · 실제 행머리 폭 50px · No 컬럼 폭 0px · 근거 문서 DM-179",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 3,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-7a21f483",
+  "result": "PASS",
+  "evidence": "기대 조회 건수 표시 · 실제 '총89,417' · 근거 문서 DM-C8",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 3,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-47c0d8d8",
+  "result": "PASS",
+  "evidence": "기대 AS-IS 병합 호출 facts · 실제 AS-IS 병합 호출 없음(원문 확인) · TO-BE allowMerging=2(셀 병합 없음) — 양쪽 셀 병합 없음(같음) · 근거 ",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 3,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-6d4b53f8",
+  "result": "PASS",
+  "evidence": "기대 팝업 조건 'Country' 입력 가능(AS-IS 비활성 문장 없음) · 실제 TO-BE 'Country' disabled=false · 값 [] · 근거 06.UIL/GSCM.SCM.Popup.UIL/SCM0002_CitybyCountry.cs:SCM0002_CitybyCountry.Designer.cs:42",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 3,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-b64d7a61",
+  "result": "PASS",
+  "evidence": "기대 AS-IS 조건 라벨 [City, Country] · 실제 TO-BE [Country:text, City:text] · 누락 [] · 라벨 차이 [] · 근거 06.UIL/GSCM.SCM.Popup.UIL/SCM0002_CitybyCountry.cs",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 3,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-00cd8524",
+  "result": "NA",
+  "evidence": "기대 팝업 Period = 메인 Period · 실제 팝업에 기간 칸 없음 — 조건 [Country, City] · 근거 ",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 3,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-8eae0725",
+  "result": "PASS",
+  "evidence": "기대 팝업 조회 오류 없음 · 데이터 있음(No Permission 0) · 실제 자동 조회 2건 · 행 89417 · 오류 없음 · 알림 '' · 근거 ",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 3,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-96e9cc9b",
+  "result": "NA",
+  "evidence": "기대 AS-IS SCM0002_GET_CITY_BY_COUNTY_POPUP ORDER BY 없음 · 실제 행 3000 · 근거 Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 3,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-4d2fc88d",
+  "result": "NA",
+  "evidence": "기대 팝업 기간 동적 컬럼 · 실제 AS-IS 팝업에 루프 컬럼 생성 facts 없음 · 근거 ",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 3,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-b2181865",
+  "result": "PASS",
+  "evidence": "기대 F3(정렬 스위치) + 머리글 클릭 → COUNTRY 오름/내림 토글(공통 그리드 규칙 CR-034) · 실제 스위치 true · 1회 COUNTRY ASC · 2회 COUNTRY DESC · 첫 행 'AD'→'ZW' · 근거 문서 DM-C8",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 4,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-55dc9420",
+  "result": "PASS",
+  "evidence": "기대 F4 필터 UI → 값 적용 시 행 감소 · 해제 시 복원 · 실제 아이콘 0→2 · 행 89417→56→89417 · 건수 문구 '총56'  · 근거 문서 DM-C8·DM-P64",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 4,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-f24e00e7",
+  "result": "PASS",
+  "evidence": "기대 필터 후 건수 표시 · 실제 '총56' · 근거 문서 DM-C8",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 4,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-1c6fe4ba",
+  "result": "PASS",
+  "evidence": "기대 ↓ 키 → 다음 행 선택(공통 그리드 단축키) · 실제 선택 행 1 · 근거 문서 DM-C8",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 4,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-4bae9e44",
+  "result": "PASS",
+  "evidence": "기대 AS-IS 잠금 호출 있음(SCM0002_CitybyCountry.cs:222 siMain.LockColumn(0, siMain.GetMaxColumnIndex(), true);) · 실제 편집 가능 컬럼 [] · 첫 셀 클래스 'wj-cell wj-align-center' · 근거 SCM0002_CitybyCountry.cs:222",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 4,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-e7ad5163",
+  "result": "PASS",
+  "evidence": "기대 'City'='ZWBAT' 조회 요청 본문에 값 포함(고정 '%' 금지) · 실제 요청 1건 · 본문 {\"country\":\"\",\"city\":\"ZWBAT\"} · 근거 문서 GAPPI-23·DM-220",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 10,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-1c25f85d",
+  "result": "PASS",
+  "evidence": "기대 'City'='ZWBAT' → 값 포함 행만(기준 89417행 중) · 실제 1행 · 전행 포함 true · 컬럼 'City' · 근거 Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql (AS-IS LIKE)",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 10,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-b7b5b80f",
+  "result": "PASS",
+  "evidence": "기대 AS-IS LIKE 부분 일치 — 'WBA' → 포함 행(≥ 1) · 실제 14행 · 전행 포함 true · TO-BE 부분 일치=true · AS-IS LIKE=true · 근거 Doc/asisfacts/db/modules/dbo.SCM0002_GET_CITY_BY_COUNTY_POPUP.sql (AS-IS LIKE)",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 11,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-a52afb63",
+  "result": "PASS",
+  "evidence": "기대 대소문자 무시 — 'zwbat' 행수 = 'ZWBAT' 행수 · 실제 1 vs 1 · AS-IS UPPER=false · 근거 문서 GAP-506·SSP45REQ-13",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 12,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-5eca8224",
+  "result": "PASS",
+  "evidence": "기대 콤마 'ZWBAT,ZWBBG' → 두 값 모두 조회 · 실제 2행 · 'ZWBAT' true · 'ZWBBG' true · AS-IS 콤마 분해=false · 근거 문서 SSP45REQ-14",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 13,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-8507ed5f",
+  "result": "PASS",
+  "evidence": "기대 조건 비우고 재조회 → 기준 89417행 · 실제 89417행 · 근거 문서 DM-P29",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 14,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-0a11b308",
+  "result": "PASS",
+  "evidence": "기대 팝업·닫기·버튼 모두 뷰포트 안 · 실제 rect {\"x\":210,\"y\":135,\"w\":1500,\"h\":810} · 뷰포트 1920x1080 · 닫기 아이콘 true · 밖 버튼 [] · 근거 문서 GAPPI-24",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 14,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-9ab04bc7",
+  "result": "PASS",
+  "evidence": "기대 스크롤바 없이 버튼까지 한 화면(그리드 내부 제외) · 실제 paperV=false paperH=false · 내용 초과 162px · 본문 스크롤 [] · 근거 문서 DM-175",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 14,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-d0897c6a",
+  "result": "PASS",
+  "evidence": "기대 머리 아래~첫 내용 사이 가로줄 없음 · 실제 머리 높이 32 · 가로줄 [{\"y\":48,\"w\":1450,\"color\":\"rgb(221, 224, 223)\",\"cls\":\"MuiBox-root css-jkvobk\",\"side\":\"top\",\"box\":true}] · 근거 문서 GAPPI-30·GAPPI-34",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 14,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-c8aacfc6",
+  "result": "NA",
+  "evidence": "기대 섹션 타이틀 = 테두리 밖 · 실제 타이틀 [] · 근거 문서 DM-202",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 14,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-08a695ce",
+  "result": "PASS",
+  "evidence": "기대 화면 밖으로 드래그 시도 → 뷰포트 안 유지 · 실제 드래그 후 rect {\"x\":210,\"y\":135,\"w\":1500,\"h\":810} · 뷰포트 1920x1080 · 근거 문서 GAPPI-24",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 14,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-b6b94004",
+  "result": "PASS",
+  "evidence": "기대 반대 방향 드래그 → 뷰포트 안 · 실제 rect {\"x\":210,\"y\":135,\"w\":1500,\"h\":810} · 근거 문서 GAPPI-24",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 14,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-4175e54a",
+  "result": "PASS",
+  "evidence": "기대 가로만 조절 → 세로 불변(810) · 실제 조절 후 {\"x\":98,\"y\":135,\"w\":1725,\"h\":810} · 근거 문서 GAPPI-24",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 14,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-754940a0",
+  "result": "PASS",
+  "evidence": "기대 크게 조절 → 뷰포트 안 · 닫기 보임 · 실제 rect {\"x\":32,\"y\":32,\"w\":1856,\"h\":1016} · 닫기 true · 근거 문서 GAPPI-24",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 14,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-8f15347c",
+  "result": "PASS",
+  "evidence": "기대 축소 → 조건·버튼 겹침 없음 · 실제 rect {\"x\":360,\"y\":315,\"w\":1200,\"h\":450} · 겹침 [] · 근거 문서 DM-166",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 14,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-c66ff585",
+  "result": "ERROR",
+  "evidence": "기대 AS-IS _bMultiSelect=false → OK 때 1건 값만 칸에 · 실제 선택 표시 Ctrl+클릭 2행 → 2행 · selectionMode=6 · Ctrl+클릭 행 2·3(선택 2행) → OK · 팝업 닫힘 · 칸 'CAWND' — [측정 실패] 행 2·3 값과 맞지 않음 · 근거 SCP0005_DistributionRoute.cs:1138 · 문서 GAPPI-27",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 7,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-c6d2f8ac",
+  "result": "ERROR",
+  "evidence": "기대 OK → 대상 칸에 선택 값 · 실제 대상 'CAWND' → 'CAWND' · 고른 행 1 · OK 버튼 'OK' · 닫힘 true · 대응 컬럼 [] · 고른 행 값 {\"COUNTRY\":\"AD\",\"CITY\":\"ADALV\",\"STATE_NM\":\"\",\"CITY_NAME\":\"ANDORRA LA VELLA, ANDORRA\",\"COUNTRY_NAME\":\"ANDORRA\"} · 메인 행 바뀐 칸 [없음] · 다시 읽음 3000ms · 근거 SCP0005_DistributionRoute.cs:1138",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 9,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-d92323d2",
+  "result": "NA",
+  "evidence": "기대 팝업 기간 → 메인 Period 반영 · 실제 AS-IS 기간 대입 0건 · 팝업 기간 0 · 메인 기간 0 · 근거 ",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 9,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-b6fc0877",
+  "result": "PASS",
+  "evidence": "기대 AS-IS 더블클릭 팝업 컬럼(SCP0005_DistributionRoute.cs:1138) → 메타 FPModal/FPTextModal · 실제 FROM_CITY 메타 입력 방식 [FPTextModal,FPText] · 직접 편집 true (행 0) · 근거 문서 GAPPI-1·GAPPI-16 · SCP0005_DistributionRoute.cs:1138",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 2,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-22785298",
+  "result": "PASS",
+  "evidence": "기대 FPTextModal = 키인 가능 + 팝업 · 실제 editor 열림 true(행 0) — 행 조건 잠금이면 다른 행 필요 · 근거 문서 GAPPI-16",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 2,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-7f465a85",
+  "result": "PASS",
+  "evidence": "기대 팝업 셀 아이콘 표시 · 실제 아이콘 true · 셀 클래스 'wj-cell wj-state-selected wj-state-active wj-align-center wj-cell-editable wj-cell-popup' · 메타 [FPTextModal,FPText] · 근거 ",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 3,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-c311fb77",
+  "result": "NA",
+  "evidence": "기대 Delete 키 값 삭제 허용 · 실제 'CAWND'→'CAWND' · 근거 문서 DM-18",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 4,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-e24f585e",
+  "result": "PASS",
+  "evidence": "기대 붙여넣기 → FROM_CITY = 원천값 · 코드 컬럼 동반(문서 DM-18) · 실제 값 'CAWND'→'CNCKG' (원천 'CNCKG') · 바뀐 컬럼 [FROM_CITY,FROM_COUNTRY,FROM_CITY_NAME] · 원천과 같은 [FROM_CITY,FROM_COUNTRY,FROM_CITY_NAME] · 근거 문서 DM-18",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 5,
+   "rows": 89417,
+   "req": 0
+  }
+ },
+ {
+  "row_id": "EG-629685d3",
+  "result": "PASS",
+  "evidence": "기대 팝업 셀 Key-in 잘못된 값 → 되돌림/메시지 · 저장 본문에 안 실림(서버 검증 거부 포함) · 실제 입력 'ZZ_E2E_BAD_KEY' → 값 'ZZ_E2' · 메시지 '' · 근거 문서 SSP45REQ-23",
+  "tobe_ref": "E2E @eg-popup",
+  "mctx": {
+   "calls": 6,
+   "rows": 89417,
    "req": 0
   }
  },
@@ -17138,7 +17138,7 @@
  {
   "row_id": "EG-9afd4a78",
   "result": "PASS",
-  "evidence": "문자 키 4건 대소문자 무시·NULL 먼저 — ORDER BY 에 없는 항목은 TO-BE 원본 표 데이터 실측으로 차이 0 확인(CR-075 ④) · 근거: FROM_COUNTRY·FROM_CITY·TO_COUNTRY·TO_CITY SCP_MST_DISTRIBUTION_ROUTE 쓰기 경로 전부 UPPER — AS-IS 쓰기 4곳(Doc/asisfacts/db/modules/dbo.SCP0005_DISTRIBUTION_ROUTE_EXCEL_UPLOAD.sql:242,198, Doc/asisfacts/db/modules/dbo.SCP0005_SAVE_DISTRIBUTION_ROUTE.sql:378,327) · TO-BE 쓰기 4곳(PKG_SCP0005(PACKAGE BODY):1212,1522,1169,1480) · 소문자 0/8078행 실측 2026-11-30 23:05 / FROM_COUNTRY·FROM_CITY·TO_COUNTRY·TO_CITY NULL 0행(TO-BE SCP_MST_DISTRIBUTION_ROUTE 전 8078행 데이터 실측 2026-11-30 23:05 · 표는 NULL 허용)",
+  "evidence": "문자 키 4건 대소문자 무시·NULL 먼저 — ORDER BY 에 없는 항목은 TO-BE 원본 표 데이터 실측으로 차이 0 확인(CR-075 ④) · 근거: FROM_COUNTRY SCP_MST_DISTRIBUTION_ROUTE 쓰기 경로 전부 UPPER — AS-IS 쓰기 4곳(Doc/asisfacts/db/modules/dbo.SCP0005_DISTRIBUTION_ROUTE_EXCEL_UPLOAD.sql:242,198, Doc/asisfacts/db/modules/dbo.SCP0005_SAVE_DISTRIBUTION_ROUTE.sql:378,327) · TO-BE 쓰기 4곳(PKG_SCP0005(PACKAGE BODY):1212,1522,1169,1480) · 소문자 0/8078행 실측 2026-12-03 16:45 / FROM_COUNTRY NULL 0행(TO-BE SCP_MST_DISTRIBUTION_ROUTE 전 8078행 데이터 실측 2026-12-03 16:45 · 표는 NULL 허용) / FROM_CITY·TO_COUNTRY·TO_CITY SCP_MST_DISTRIBUTION_ROUTE 쓰기 경로 전부 UPPER — AS-IS 쓰기 4곳(Doc/asisfacts/db/modules/dbo.SCP0005_DISTRIBUTION_ROUTE_EXCEL_UPLOAD.sql:242,198, Doc/asisfacts/db/modules/dbo.SCP0005_SAVE_DISTRIBUTION_ROUTE.sql:378,327) · TO-BE 쓰기 4곳(PKG_SCP0005(PACKAGE BODY):1212,1522,1169,1480) · 소문자 0/8078행 실측 2026-12-03 16:46 / FROM_CITY·TO_COUNTRY·TO_CITY NULL 0행(TO-BE SCP_MST_DISTRIBUTION_ROUTE 전 8078행 데이터 실측 2026-12-03 16:46 · 표는 NULL 허용)",
   "tobe_ref": "E2E @sort-ci",
   "mctx": {
    "calls": 1,
@@ -17149,7 +17149,7 @@
  {
   "row_id": "EG-89828767",
   "result": "PASS",
-  "evidence": "문자 키 4건 대소문자 무시·NULL 먼저 — ORDER BY 에 없는 항목은 TO-BE 원본 표 데이터 실측으로 차이 0 확인(CR-075 ④) · 근거: FROM_COUNTRY·FROM_CITY·TO_COUNTRY·TO_CITY SCP_MST_DISTRIBUTION_ROUTE 쓰기 경로 전부 UPPER — AS-IS 쓰기 4곳(Doc/asisfacts/db/modules/dbo.SCP0005_DISTRIBUTION_ROUTE_EXCEL_UPLOAD.sql:242,198, Doc/asisfacts/db/modules/dbo.SCP0005_SAVE_DISTRIBUTION_ROUTE.sql:378,327) · TO-BE 쓰기 4곳(PKG_SCP0005(PACKAGE BODY):1212,1522,1169,1480) · 소문자 0/8078행 실측 2026-11-30 23:05 / FROM_COUNTRY·FROM_CITY·TO_COUNTRY·TO_CITY NULL 0행(TO-BE SCP_MST_DISTRIBUTION_ROUTE 전 8078행 데이터 실측 2026-11-30 23:05 · 표는 NULL 허용)",
+  "evidence": "문자 키 4건 대소문자 무시·NULL 먼저 — ORDER BY 에 없는 항목은 TO-BE 원본 표 데이터 실측으로 차이 0 확인(CR-075 ④) · 근거: FROM_COUNTRY SCP_MST_DISTRIBUTION_ROUTE 쓰기 경로 전부 UPPER — AS-IS 쓰기 4곳(Doc/asisfacts/db/modules/dbo.SCP0005_DISTRIBUTION_ROUTE_EXCEL_UPLOAD.sql:242,198, Doc/asisfacts/db/modules/dbo.SCP0005_SAVE_DISTRIBUTION_ROUTE.sql:378,327) · TO-BE 쓰기 4곳(PKG_SCP0005(PACKAGE BODY):1212,1522,1169,1480) · 소문자 0/8078행 실측 2026-12-03 16:45 / FROM_COUNTRY NULL 0행(TO-BE SCP_MST_DISTRIBUTION_ROUTE 전 8078행 데이터 실측 2026-12-03 16:45 · 표는 NULL 허용) / FROM_CITY·TO_COUNTRY·TO_CITY SCP_MST_DISTRIBUTION_ROUTE 쓰기 경로 전부 UPPER — AS-IS 쓰기 4곳(Doc/asisfacts/db/modules/dbo.SCP0005_DISTRIBUTION_ROUTE_EXCEL_UPLOAD.sql:242,198, Doc/asisfacts/db/modules/dbo.SCP0005_SAVE_DISTRIBUTION_ROUTE.sql:378,327) · TO-BE 쓰기 4곳(PKG_SCP0005(PACKAGE BODY):1212,1522,1169,1480) · 소문자 0/8078행 실측 2026-12-03 16:46 / FROM_CITY·TO_COUNTRY·TO_CITY NULL 0행(TO-BE SCP_MST_DISTRIBUTION_ROUTE 전 8078행 데이터 실측 2026-12-03 16:46 · 표는 NULL 허용)",
   "tobe_ref": "E2E @sort-ci",
   "mctx": {
    "calls": 1,
@@ -17160,7 +17160,7 @@
  {
   "row_id": "EG-e6b3240d",
   "result": "PASS",
-  "evidence": "문자 키 4건 대소문자 무시·NULL 먼저 — ORDER BY 에 없는 항목은 TO-BE 원본 표 데이터 실측으로 차이 0 확인(CR-075 ④) · 근거: FROM_COUNTRY 소문자 0행(TO-BE SCP_MST_DISTRIBUTION_ROUTE_H 전 10128행 데이터 실측 2026-11-30 23:05) · 쓰기 경로 증명 못 함: UPPER 아닌 쓰기 3곳(AS-IS Doc/asisfacts/db/modules/dbo.PR_SCP_MST_DISTRIBUTION_ROUTE_HIST.sql:73 INSERT @p_from_country; TO-BE PKG_SCP0005(PACKAGE BODY):488 INSERT P / FROM_COUNTRY·FROM_CITY·TO_COUNTRY·TO_CITY NULL 0행(TO-BE SCP_MST_DISTRIBUTION_ROUTE_H 전 10128행 데이터 실측 2026-11-30 23:05 · 표는 NULL 허용) / FROM_CITY 소문자 0행(TO-BE SCP_MST_DISTRIBUTION_ROUTE_H 전 10128행 데이터 실측 2026-11-30 23:05) · 쓰기 경로 증명 못 함: UPPER 아닌 쓰기 3곳(AS-IS Doc/asisfacts/db/modules/dbo.PR_SCP_MST_DISTRIBUTION_ROUTE_HIST.sql:73 INSERT @p_from_city; TO-BE PKG_SCP0005(PACKAGE BODY):488 INSERT P_RO / TO_COUNTRY 소문자 0행(TO-BE SCP_MST_DISTRIBUTION_ROUTE_H 전 10128행 데이터 실측 2026-11-30 23:05) · 쓰기 경로 증명 못 함: UPPER 아닌 쓰기 3곳(AS-IS Doc/asisfacts/db/modules/dbo.PR_SCP_MST_DISTRIBUTION_ROUTE_HIST.sql:73 INSERT @p_to_country; TO-BE PKG_SCP0005(PACKAGE BODY):488 INSERT P_R / TO_CITY 소문자 0행(TO-BE SCP_MST_DISTRIBUTION_ROUTE_H 전 10128행 데이터 실측 2026-11-30 23:05) · 쓰기 경로 증명 못 함: UPPER 아닌 쓰기 3곳(AS-IS Doc/asisfacts/db/modules/dbo.PR_SCP_MST_DISTRIBUTION_ROUTE_HIST.sql:73 INSERT @p_to_city; TO-BE PKG_SCP0005(PACKAGE BODY):488 INSERT P_ROW.",
+  "evidence": "문자 키 4건 대소문자 무시·NULL 먼저 — ORDER BY 에 없는 항목은 TO-BE 원본 표 데이터 실측으로 차이 0 확인(CR-075 ④) · 근거: FROM_COUNTRY 소문자 0행(TO-BE SCP_MST_DISTRIBUTION_ROUTE_H 전 10128행 데이터 실측 2026-12-03 16:46) · 쓰기 경로 증명 못 함: UPPER 아닌 쓰기 3곳(AS-IS Doc/asisfacts/db/modules/dbo.PR_SCP_MST_DISTRIBUTION_ROUTE_HIST.sql:73 INSERT @p_from_country; TO-BE PKG_SCP0005(PACKAGE BODY):488 INSERT P / FROM_COUNTRY·FROM_CITY·TO_COUNTRY·TO_CITY NULL 0행(TO-BE SCP_MST_DISTRIBUTION_ROUTE_H 전 10128행 데이터 실측 2026-12-03 16:46 · 표는 NULL 허용) / FROM_CITY 소문자 0행(TO-BE SCP_MST_DISTRIBUTION_ROUTE_H 전 10128행 데이터 실측 2026-12-03 16:46) · 쓰기 경로 증명 못 함: UPPER 아닌 쓰기 3곳(AS-IS Doc/asisfacts/db/modules/dbo.PR_SCP_MST_DISTRIBUTION_ROUTE_HIST.sql:73 INSERT @p_from_city; TO-BE PKG_SCP0005(PACKAGE BODY):488 INSERT P_RO / TO_COUNTRY 소문자 0행(TO-BE SCP_MST_DISTRIBUTION_ROUTE_H 전 10128행 데이터 실측 2026-12-03 16:46) · 쓰기 경로 증명 못 함: UPPER 아닌 쓰기 3곳(AS-IS Doc/asisfacts/db/modules/dbo.PR_SCP_MST_DISTRIBUTION_ROUTE_HIST.sql:73 INSERT @p_to_country; TO-BE PKG_SCP0005(PACKAGE BODY):488 INSERT P_R / TO_CITY 소문자 0행(TO-BE SCP_MST_DISTRIBUTION_ROUTE_H 전 10128행 데이터 실측 2026-12-03 16:46) · 쓰기 경로 증명 못 함: UPPER 아닌 쓰기 3곳(AS-IS Doc/asisfacts/db/modules/dbo.PR_SCP_MST_DISTRIBUTION_ROUTE_HIST.sql:73 INSERT @p_to_city; TO-BE PKG_SCP0005(PACKAGE BODY):488 INSERT P_ROW.",
   "tobe_ref": "E2E @sort-ci",
   "mctx": {
    "calls": 1,
@@ -17380,7 +17380,7 @@
  {
   "row_id": "EG-692ad333",
   "result": "PASS",
-  "evidence": "SCM_ADM_LOOKUP_MASTER_DETAIL AS-IS 키 16건 전부 TO-BE 에 있음(TO-BE 전용 0건) · 범위 = 화면 PKG 조건 값 3종(AS-IS 키 16/64535건 · 범위 밖 88건 제외)",
+  "evidence": "SCM_ADM_LOOKUP_MASTER_DETAIL AS-IS 키 16건 전부 TO-BE 에 있음(TO-BE 전용 0건) · 범위 = 화면 PKG 조건 값 3종(AS-IS 키 16/64535건 · 범위 밖 107건 제외)",
   "tobe_ref": "E2E @master_sweep",
   "mctx": {
    "calls": 1,
@@ -17466,18 +17466,6 @@
   }
  },
  {
-  "row_id": "ES-0967e6d0",
-  "result": "NA",
-  "evidence": "AS-IS 화면 컨트롤 32 중 Division 조회조건 0건(controls.csv) · TO-BE Division 선택 칸 없음(set=false) — Division 별 조회 대상 아님 · 40 set=false rows=8079 alert=",
-  "tobe_ref": "E2E @e2e-auth"
- },
- {
-  "row_id": "ES-fe8e48bc",
-  "result": "NA",
-  "evidence": "AS-IS 화면 컨트롤 32 중 Division 조회조건 0건(controls.csv) · TO-BE Division 선택 칸 없음(set=false) — Division 별 조회 대상 아님 · 40 set=false rows=8079 alert=",
-  "tobe_ref": "E2E @e2e-auth"
- },
- {
   "row_id": "ES-836708a8",
   "result": "PASS",
   "evidence": "저장 왕복 확인 · mode=insert save=Y insert=Y delete=Y editable=- inserted=Y saved=Y found=Y updated=Y cleaned=Y restored=Y saveCalls=2 · 필수 칸 채움(T166): LT_TYPE(미사용 후보 없음 → 첫 후보), LT_TYPE=AVERAGE, FROM_COUNTRY=CA, FROM_CITY=CAWND, TRANSPORT_MODE=FERRY, PRIORITY=6, D_COUNTRY=-, D_PORT_CODE=-, A_PORT_NAME=E2E_JOOYONF6I",
@@ -17536,5 +17524,11 @@
   "result": "NA",
   "evidence": "BE 5xx 가 이 화면 밖 공통 경로만(notice/44/attachments)), 화면 판정 대상 아님(참고) · BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: ",
   "tobe_ref": "E2E @e2e-smoke"
+ },
+ {
+  "row_id": "ES-b68371f1",
+  "result": "ERROR",
+  "evidence": "[미측정] 실행 실패 rc=6",
+  "tobe_ref": "E2E @e2e-auth"
  }
 ]

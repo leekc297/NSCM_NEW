@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-04T01:21:26+09:00",
+  "end": "2026-12-04T01:40:57+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "VMA 의 기능으로 현재까지 클로드코드를 통해서 작업했던 프롬프트의 목록을 취합해서 사용자가 직접 입력하지 않아도 되도록 작업을 선택할 수 있도록 하고자 합니다. 이를 위해서 먼저 클로드코드를 통해서 작업했던 목록을 취합하고 분류하는 작업이 필요해 보입니다. 이작업을 먼저 진행해주세요. 자주 했던 작업의 경우 작업을 선택하면 답을 얻기까지의 과정까지를 기억해서 바로 답을 낼 수 있도록 하기 위함 입니다. 플랜이 필요하면 플랜 수립 후 작업을 진행해주세요.",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-04T01-21-26_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

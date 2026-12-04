@@ -116,7 +116,7 @@ function open(api, focusId) {
     if (kind === 'job') post({ type: 'job', job: data }); else if (kind === 'log') post({ type: 'log', screen: data.screen, text: data.text, stream: data.stream || '', append: true }); // 개선안 20261124040952_SELF_5: stream 'claude' = AI 답변(마크다운 렌더)
   });
   panel.onDidDispose(() => { try { un(); } catch { } clearTimeout(barT); panels.delete(st); });
-  panel.webview.html = html(p0);
+  panel.webview.html = require('./tiptheme').inject(html(p0));
   panel.webview.onDidReceiveMessage(async m => {
     const p = api.paths();
     try {
@@ -455,7 +455,7 @@ function paintList(){ const rows=shown(); $('cnt').textContent=(KO?'보이는 ':
 /* 개선안 20261121001943_SELF: 그린 목록을 감시(orch-usercheck noteUi)에 보고. 같은 내용은 60초에 1번, 내용이 바뀌면 바로 */
 const UIS={};
 function uiStat(tab,o){ const k=JSON.stringify(o); const u=UIS[tab]; const t=Date.now(); if(u&&u.k===k&&t-u.t<60000) return; UIS[tab]={k:k,t:t,o:o}; vscode.postMessage(Object.assign({type:'orch:uiStat',tab:tab},o)); }
-setInterval(()=>{ for(const tab of Object.keys(UIS)){ const u=UIS[tab]; if(Date.now()-u.t>=60000) uiStat(tab,u.o); } },60000);
+setInterval(()=>{ for(const tab of Object.keys(UIS)){ const u=UIS[tab]; if(tab==='card') continue; /* card 는 그릴 때만 보냄(지난 상태 변경 보고를 다시 보내지 않음) */ if(Date.now()-u.t>=60000) uiStat(tab,u.o); } },60000);
 /* 2026-12-01 사용자: 같은 업무로 실행 중인 화면은 다시 실행하지 못하게. 누른 뒤 응답이 올 때까지도 막음 */
 let goPend=0;
 function busyUnits(){ const l=$('item').value; const b=new Set(); for(const j of JOBS) if(j.itemLabel===l) for(const u of j.units||[]) b.add(u); return b; }
@@ -504,8 +504,11 @@ function cardFocusKey(){ const a=document.activeElement; const c=a&&a.closest?a.
 function cardRefocus(g,fk){ if(!fk) return; const c=[...g.querySelectorAll('.card')].find(x=>x.dataset.s===fk.s); if(!c) return; const a=fk.k?[...c.querySelectorAll('a.lk')].find(x=>lkKey(x)===fk.k):null; (a||c).focus({preventScroll:true}); }
 /* 2026-11-30 사용자: 화면 상태가 바뀌면 작업 중인 카드로 목록을 옮김. 상태가 같으면 보던 위치 그대로(다시 그릴 때 맨 위로 튀지 않게) */
 let gridSig='';
-function gridKeep(g,j,top){ const sig=j.id+'|'+j.screens.map(s=>s.id+':'+s.status).join(','); const same=gridSig.split('|')[0]===j.id, chg=sig!==gridSig; gridSig=sig; if(same) g.scrollTop=top; if(!chg) return;
-  const t=j.screens.find(s=>s.status==='run')||j.screens.find(s=>s.status==='admit'||s.status==='busy'); if(!t) return; const c=[...g.querySelectorAll('.card')].find(x=>x.dataset.s===t.id); if(c) g.scrollTop+=c.getBoundingClientRect().top-g.getBoundingClientRect().top-10; }
+function gridKeep(g,j,top){ const sig=j.id+'|'+j.screens.map(s=>s.id+':'+s.status).join(','); const same=gridSig.split('|')[0]===j.id, chg=sig!==gridSig; gridSig=sig; if(same) g.scrollTop=top; if(!chg) return false;
+  const t=j.screens.find(s=>s.status==='run')||j.screens.find(s=>s.status==='admit'||s.status==='busy'); if(!t) return true; const c=[...g.querySelectorAll('.card')].find(x=>x.dataset.s===t.id); if(c) g.scrollTop+=c.getBoundingClientRect().top-g.getBoundingClientRect().top-10; return true; }
+/* 개선안 20261202054431_SELF: 실행 중 카드의 진도 글, 경과 글, 목록 안에 보이는지를 VMO 에 보냄(U36 판정 자료). chg = 화면 상태가 바뀌어 목록을 옮긴 그리기. 목록이 숨은 때는 보내지 않음 */
+function cardStat(g,j,chg){ if(j.status!=='running'||!g.getClientRects().length) return; const s=j.screens.find(x=>x.status==='run'); if(!s) return; const c=[...g.querySelectorAll('.card')].find(x=>x.dataset.s===s.id); const b=c&&c.querySelector('.ring b'), e=c&&c.querySelector('.meta .el'); let vis=false;
+  if(c){ const r=c.getBoundingClientRect(), q=g.getBoundingClientRect(); vis=r.bottom>q.top&&r.top<q.bottom; } uiStat('card',{jobId:j.id,screenId:s.id,pctText:b?b.textContent.trim():'',elText:e?e.textContent.trim():'',runCardVisible:vis,changed:!!chg}); }
 function paintJob(){ const j=job; const has=!!j; const g=$('grid'); const gTop=g.scrollTop; const fk=cardFocusKey(); g.querySelectorAll('.card').forEach(c=>c.remove()); $('noJob').style.display=has?'none':'';
   if(!has){ $('jst').textContent=KO?'작업 없음':'No job'; $('jdot').className='dot'; $('jc').textContent=''; $('jel').textContent=''; $('jn').textContent=''; $('jm').textContent=''; for(const b of ['bResume','bRetry','bPause','bStop','bSum','bDel']) $(b).disabled=true; uiStat('job',{received:0,jobIds:[]}); paintDetail(); return; }
   const c={}; for(const s of j.screens) c[s.status]=(c[s.status]||0)+1; const fin=j.screens.filter(s=>['done','warn','hold','fail','cancel','skip'].includes(s.status)).length;
@@ -520,7 +523,7 @@ function paintJob(){ const j=job; const has=!!j; const g=$('grid'); const gTop=g
       +(why&&s.status!=='run'?'<div class="why'+(bad?'':' ok')+'" title="'+esc(why)+'">'+esc(why)+'</div>':'')
       +((s.outputs||[]).length?'<div class="outs">'+(s.outputs||[]).map(o=>'<div class="out" title="'+esc(o)+'">📦 <a class="lk ok" data-out="'+esc(o)+'">'+esc(o.split('/').pop())+'</a> <a class="lk" data-out="'+esc(o)+'" data-rv="1" title="'+(KO?'폴더 열기':'Reveal')+'">📂</a><div class="opath">'+esc(o)+'</div></div>').join('')+'</div>':'')+(s.actorNote?'<div class="prog" title="'+esc(s.actorNote)+'">'+esc(s.actorNote)+'</div>':'')
       +'<div class="meta">'+(s.actor?'<span class="actor '+(s.actor==='claude'?'claude':'')+'">'+(s.actor==='claude'?'AI Agent':'Script')+'</span>':'')+'<span class="sp"></span>'+(live&&s.startedAt?'<span title="'+(KO?'시작 ':'start ')+esc(fmtD(s.startedAt))+'">'+(KO?'경과 ':'elapsed ')+'<span class="el" data-t0="'+esc(s.startedAt)+'">'+esc(elTxt(s.startedAt))+'</span></span>':waitTxt(s)?'<span title="'+(KO?'대기 시작 ':'waiting since ')+esc(fmtD(s.waitAt))+'">'+waitTxt(s)+'</span>':s.sec?'<span>'+sec(s.sec)+'</span>':'')
-      +' <a class="lk" data-wb="'+esc(s.id)+'" title="'+(KO?'이 화면의 Workbench 열기':'Open Workbench')+'">↗</a>'+(s.md?' <a class="lk" data-f="'+esc(s.md)+'" title="'+(KO?'실행 기록':'Run record')+'">📄</a>':'')+(s.log?' <a class="lk" data-f="'+esc(s.log)+'" title="'+(KO?'로그 파일':'Log file')+'">≡</a>':'')+'</div>';
+      +' <a class="lk" data-wb="'+esc(s.id)+'" title="'+(KO?'이 화면의 VMU 열기':'Open VMU')+'">↗</a>'+(s.md?' <a class="lk" data-f="'+esc(s.md)+'" title="'+(KO?'실행 기록':'Run record')+'">📄</a>':'')+(s.log?' <a class="lk" data-f="'+esc(s.log)+'" title="'+(KO?'로그 파일':'Log file')+'">≡</a>':'')+'</div>';
     d.onclick=e=>{ const a=e.target.closest('a.lk'); if(a){ if(a.dataset.out) vscode.postMessage({type:'openOut',path:a.dataset.out,reveal:!!a.dataset.rv}); else if(a.dataset.wb) vscode.postMessage({type:'openWb',screen:a.dataset.wb}); else vscode.postMessage({type:'openFile',path:a.dataset.f}); return; } logScreen=s.id; window._pin=true; detailOpen=true; $('log').textContent=''; vscode.postMessage({type:'log',id:j.id,screen:s.id}); paintJob(); };
     /* 2026-11-29 개선안 20261129140136_VISION: Tab 으로 카드와 링크를 고르고 Enter, Space 로 엶(클릭과 같은 처리). 누르고 있으면 1번만 */
     d.setAttribute('tabindex','0'); d.setAttribute('role','button'); d.setAttribute('aria-label',s.id+' '+vdSt(s)+(vdOn(s)?' '+s.verdict.text:'')+(s.status==='run'?' '+p+'%':''));
@@ -530,7 +533,7 @@ function paintJob(){ const j=job; const has=!!j; const g=$('grid'); const gTop=g
   cardRefocus(g,fk);
   { const drawn=g.querySelectorAll('.card').length?[j.id]:[]; uiStat('job',{received:drawn.length,jobIds:drawn,runIds:drawn.length?j.screens.filter(s=>s.resume&&s.resume.runId).map(s=>s.resume.runId):[]}); } /* 개선안 20261125000907_VISION 재개 원장: 카드에 그린 재개 표시의 원장 runId 도 보고 */ /* 카드로 그린 작업만(최근 작업 선택 목록은 넣지 않음) */
   $('logWho').textContent=logScreen||'';
-  const runS=j.screens.find(s=>s.status==='run'); if(runS&&(!logScreen||!j.screens.some(s=>s.id===logScreen&&s.status==='run'))&&logScreen!==runS.id&&j.status==='running'&&!window._pin){ logScreen=runS.id; $('logWho').textContent=logScreen; $('log').textContent=''; vscode.postMessage({type:'log',id:j.id,screen:runS.id}); } paintDetail(); gridKeep(g,j,gTop); }
+  const runS=j.screens.find(s=>s.status==='run'); if(runS&&(!logScreen||!j.screens.some(s=>s.id===logScreen&&s.status==='run'))&&logScreen!==runS.id&&j.status==='running'&&!window._pin){ logScreen=runS.id; $('logWho').textContent=logScreen; $('log').textContent=''; vscode.postMessage({type:'log',id:j.id,screen:runS.id}); } paintDetail(); cardStat(g,j,gridKeep(g,j,gTop)); }
 /* 2026-11-23 사용자 'VMW 작업 현황을 누르면 상세 프로세스': 화면(모듈) 1개의 단계별 진행. 자료 = job-runner 의 s.flow(단계 시작, 끝, 소요, 보완 회차, 세부, 진행 문구) */
 let detailOpen=null, detailJob='';
 const FK={wait:['○','대기','waiting'],run:['●','실행 중','running'],repair:['🔧','보완','repairing'],ok:['✓','완료','done'],warn:['!','완료(경고)','done (warning)'],hold:['?','사람 확인 필요','needs review'],fail:['✕','실패','failed'],skip:['–','건너뜀','skipped'],notrun:['–','실행 안 함','not run'],cut:['⏸','중단','interrupted']};

@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-04T02:42:24+09:00",
+  "end": "2026-12-04T02:52:14+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "작업 고르기 클릭 시 \"목록 읽는 중\"에 시간이 많이 소요 됩니다. 사전에 당일 이전까지의 목록은 취합해서 바로 사용할 수 있도록 JSON 파일로 생성해 놓고, 당일 프롬프트만 추가로 반영될 수 있도록 해주세요. 아니면 당일 프롬프트도 JSON 파일에 바로 바로 취합/분류 할 수 있도록 해주세요. ",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-04T02-42-24_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

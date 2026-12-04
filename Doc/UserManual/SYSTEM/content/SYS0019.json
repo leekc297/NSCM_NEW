@@ -87,10 +87,18 @@
  ],
  "id": "SYS0019",
  "uiName": "Batch Log",
- "menuPath": "SYSTEM> 메뉴 미등록> Batch Log",
+ "menuPath": "SYSTEM> System> Batch Log",
  "captures": [
   "captures/SYS0019.png"
  ],
- "facts": [],
- "buttons": []
+ "facts": [
+  "Doc/tobefacts/screens/SCM0016/",
+  "Doc/asisfacts/screens/SCM0016/",
+  "Doc/gen/SYS0019/"
+ ],
+ "buttons": [
+  "batchLog:SEARCH",
+  "batchLogHist:SEARCH",
+  "stepInfo:SEARCH"
+ ]
 }

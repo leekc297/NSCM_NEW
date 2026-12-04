@@ -1,0 +1,38 @@
+{
+ "id": "20261203095819_INC",
+ "at": "2026-12-03T09:58:19+09:00",
+ "ms": 1796259499255,
+ "source": "incident",
+ "status": "pending",
+ "sig": "원인이 같은 대기 개선안이 있는 사건은 claude 조치를 다시 부르지 않고 그 안에 묶음",
+ "title": "원인이 같은 대기 개선안이 있는 사건은 Claude 조치를 다시 부르지 않고 그 안에 묶음",
+ "evidence": "같은 서명 R5|미검증 해소 확인 사건이 08:16, 09:44 두 번 Claude 조치를 부름. 두 번 모두 결론은 20261203082747_INC(pending, batchWait B20261203_045209)",
+ "targets": [
+  "tools/VibeManager/orch-agent.js"
+ ],
+ "before_after": "변경 전: VM 다시 로드마다 같은 서명 사건에 Claude 조치 시작. 변경 후: 같은 서명 과거 사건의 개선안이 pending 이면 사건 actions 에 '대기 개선안 <id> 에 묶음'만 남기고 Claude 를 부르지 않음",
+ "verify": "반영 전 미측정. 같은 서명 사건 1줄을 넣는 재현 시험에서 Claude 호출 0회 기대(지금 1회)",
+ "rollback": "orch-agent.js 를 .bak_<날짜>_orch 로 되돌림",
+ "impact": "fix",
+ "level": "",
+ "levelWhy": "",
+ "incident": "20261203_094424_R5_SCP0005",
+ "screen": "",
+ "history": [
+  {
+   "at": "2026-12-03 18:26:24",
+   "by": "사용자",
+   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
+  }
+ ],
+ "kind": "fix",
+ "autoWaitMs": 1801473984264,
+ "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+ "park": {
+  "group": "보완",
+  "at": "2026-12-03 18:26:24",
+  "by": "사용자 지시 2026-12-03 재취합",
+  "from": "미룬 항목"
+ },
+ "autoTried": false
+}

@@ -1,6 +1,6 @@
 {
  "menu_id": "SSP0046",
- "at": "2026-12-02 14:42:15",
+ "at": "2026-12-03 21:44:02",
  "ledger": "Doc/verify/SSP0046/verify_ledger.csv",
  "ledger_rows": 1380,
  "elements": 142,
@@ -13,21 +13,21 @@
  "family_rows": 710,
  "family": {
   "same": 100,
-  "element": 115,
-  "screen": 238,
+  "element": 114,
+  "screen": 239,
   "absent_confirmed": 222,
   "absent_wait": 22
  },
- "rules_applied": 399,
+ "rules_applied": 375,
  "rules_quote_fail": 0,
  "user_fixed": 0,
  "live_links": 42,
  "live_wait": 40,
  "ai": {
-  "calls": 39,
-  "cached": 0,
+  "calls": 1,
+  "cached": 38,
   "failed": 0,
-  "cost": 16.7715774,
+  "cost": 0.6400321999999999,
   "nochange": 0
  },
  "batches": 39

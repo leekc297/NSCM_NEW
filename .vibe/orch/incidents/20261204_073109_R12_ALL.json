@@ -1,0 +1,118 @@
+{
+  "id": "20261204_073109_R12_ALL",
+  "at": "2026-12-04T07:31:09+09:00",
+  "ms": 1796337069806,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S8 개선안 효과: 개선안 반영 뒤 같은 사건 1건: 작업 모드 대기 경로(holdPreflight)에서 사람 승인 이력 '승인' 줄을 남김",
+  "screen": "",
+  "sig": "R12|S8|20261202092745_INC",
+  "count": 1,
+  "repeat": null,
+  "detail": "개선안 20261202092745_INC 반영 2026-12-04 02:48 · 재발 20261204_072239_R12_ALL",
+  "evidence": {
+    "check": "S8",
+    "key": "S8|20261202092745_INC",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "need-user",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-04T07:55:18+09:00",
+      "by": "VMO",
+      "what": "에이전트 담당 아님: 규칙 R12 은 agentRules(R1, R2, R3, R4, R5, R10, R11, R13, R14) 밖. 사건은 열린 채 둠"
+    },
+    {
+      "at": "2026-12-04T09:01:29+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 65분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(1번째)"
+    },
+    {
+      "at": "2026-12-04T09:08:26+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-04T09:10:11+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: 사건 조치에서 나온 추가 항목을 등록할 때 orch-batch.js:616 이 원래 사건 번호(incident)를 그대로 적고, S8(orch-selfcheck.js:391)은 incident 가 있는 안을 그 사건을 고친 안으로 보고 같은 서명 사건을 재발로 셈. 20261202092745_INC(holdPreflight 승인 이력 1줄, orch-improve.js:596 반영, 07:11:13 효력)는 원래 사건 20261202_000107_R12_ALL 의 추가 항목이고, 그 사건의 원인 안은 20261202092744_IN · 허용 범위 밖 파일 변경 3개: tools/VibeManager/orch-jarvis.js, Doc/vm_media/VM_JARVIS_BLACKHOLE_20261204.webm, tools/VibeManager/test/t_jv_blackhole.js · 개선안 등록 20261204091010_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-04T09-08-30_claude_orch.log",
+      "sec": 96,
+      "turns": 26,
+      "costUsd": 1.3993674000000003,
+      "files": []
+    },
+    {
+      "at": "2026-12-04T09:59:36+09:00",
+      "by": "사용자",
+      "what": "사용자 조치 지시 접수. 에이전트 대기열에서 차례를 기다림"
+    },
+    {
+      "at": "2026-12-04T10:03:07+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-04T10:03:52+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: 사건 조치에서 나온 추가 항목을 등록할 때 orch-batch.js:616 이 원래 사건 번호(incident)를 그대로 적고, orch-selfcheck.js:391 S8 은 incident 가 있는 안을 그 사건을 고친 안으로 보고 같은 서명 뒤 사건을 재발로 셈. 20261202092745_INC 는 사건 20261202_000107_R12_ALL 의 추가 항목이라 재발 판정 대상이 아님 · 허용 범위 밖 파일 변경 3개: tools/VibeManager/extension.js, tools/VibeManager/orch-decide.js, tools/VibeManager/test/t_orch_decide.js · 같은 개선안이 이미 있음 20261204091010_INC(pending, 자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-04T10-03-12_claude_orch.log",
+      "sec": 36,
+      "turns": 11,
+      "costUsd": 0.6047822,
+      "files": []
+    }
+  ],
+  "handler": {
+    "by": "selfdiag",
+    "ref": "",
+    "at": "2026-12-04T07:55:18+09:00"
+  },
+  "progressAt": "2026-12-04T07:55:18+09:00",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "사건 조치에서 나온 추가 항목을 등록할 때 orch-batch.js:616 이 원래 사건 번호(incident)를 그대로 적고, orch-selfcheck.js:391 S8 은 incident 가 있는 안을 그 사건을 고친 안으로 보고 같은 서명 뒤 사건을 재발로 셈. 20261202092745_INC 는 사건 20261202_000107_R12_ALL 의 추가 항목이라 재발 판정 대상이 아님",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "orch-batch.js:616, orch-selfcheck.js:391 다시 읽기(2026-12-04 10:03)",
+        "result": "09:10 조치 때와 같은 코드. incidentRole 분기 없음"
+      },
+      {
+        "grade": "A",
+        "what": "open_proposals.md, proposals/20261204091010_INC.json, 20261204090329_SELF.json 상태 확인",
+        "result": "091010_INC pending, 원인과 대상 같음. 090329_SELF pending, 일부만 같음"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 고친 파일 없음. 2026-12-04 10:03 소스와 개선안 상태 읽기만 함",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "S8 재발 판정: 사건 조치에서 나온 추가 항목 안은 원래 사건의 재발로 세지 않음",
+      "dupOf": "20261204091010_INC",
+      "evidence": "orch-batch.js:616 imp.add(..., { sig: t, incident: inc }, 'incident') · orch-selfcheck.js:391 if (p.incident) 같은 rule, sig 뒤 사건을 재발로 셈 · proposals/20261204091010_INC.json status pending",
+      "targets": [
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_orch_batch.js",
+        "tools/VibeManager/test/t_orch_selfcheck.js"
+      ],
+      "before_after": "20261204091010_INC 와 같음",
+      "verify": "20261204091010_INC 와 같음. 지금 잰 값: S8 항목 S8|20261202092745_INC 1건. 반영 뒤 기대값 0건. 반영 전 미측정",
+      "rollback": "반영 백업 태그로 대상 4개 파일 복원",
+      "impact": "fix",
+      "level": "L2",
+      "levelWhy": "판정 결함 1건이 S8 항목 1건으로 나타남. 같은 원인 재발 2건 이상은 미확인"
+    },
+    "followups": []
+  },
+  "proposal": "20261204091010_INC",
+  "shownAt": "2026-12-04T09:10:12+09:00",
+  "shownMs": 1796343012048
+}

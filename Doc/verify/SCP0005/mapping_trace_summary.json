@@ -2,7 +2,7 @@
  "version": 2,
  "menu_id": "SCP0005",
  "asis_id": "SCP0005",
- "generated": "2026-11-30T23:11:36",
+ "generated": "2026-12-03T18:17:24",
  "mapping_file": "nscm-fe\\features\\shipping\\src\\pages\\distribution-route\\__asis-mapping__.md",
  "rows": 714,
  "fe_rows": 39,
@@ -18,11 +18,12 @@
  },
  "instances": 560,
  "instance_result": {
-  "PASS": 364,
+  "PASS": 361,
   "NA": 117,
   "FAIL": 55,
-  "ERROR": 21,
-  "WARN": 3
+  "ERROR": 23,
+  "WARN": 3,
+  "REVIEW": 1
  },
  "by_layer": {
   "동적 생성·조회": {
@@ -47,9 +48,10 @@
   },
   "팝업": {
    "FAIL": 17,
-   "PASS": 32,
-   "ERROR": 7,
-   "NA": 13
+   "PASS": 29,
+   "ERROR": 9,
+   "NA": 13,
+   "REVIEW": 1
   },
   "DB 실행·접근": {
    "ERROR": 3,
@@ -214,8 +216,9 @@
    "FAIL": 1
   },
   "M4": {
-   "PASS": 15,
-   "ERROR": 2
+   "PASS": 12,
+   "ERROR": 4,
+   "REVIEW": 1
   },
   "SC1": {
    "NA": 1
@@ -240,7 +243,8 @@
  },
  "todo_checks": {},
  "unverified_reasons": {
-  "ERROR": 67,
-  "WARN": 33
+  "ERROR": 66,
+  "WARN": 33,
+  "REVIEW": 1
  }
 }

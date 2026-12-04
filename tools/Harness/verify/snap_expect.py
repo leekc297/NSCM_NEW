@@ -49,6 +49,10 @@ def prsl_cols(mid, sheet, user, div):
         sys.path.insert(0, P('tools', 'DbConn'))
         import dbconn, oracledb  # noqa: E402
         cx = dbconn.connect('tobe'); cur = cx.cursor()
+        # 2026-12-03 사용자 지시 '조회 5분 이상 = 오류 · 무한정 기다리지 않음': 조회 상한 300초(query_limit) · 초과면 아래 except 가 사유를 출력하고 메타 기대로 폴백
+        try:
+            sys.path.insert(0, HERE); import query_limit; query_limit.apply(ct=cx)  # noqa: E402,E702
+        except Exception: pass  # noqa: BLE001
         try:
             cur.execute("SELECT MAX(SEGMENT3) FROM SCM_MGR.SCM_ADM_LOOKUP_MASTER_DETAIL WHERE LOOKUP_TYPE = 'SHEET_PRSL_YN' AND SEGMENT1 = :m AND SEGMENT2 = :s", m=mid, s=sheet)
             if (cur.fetchone() or [None])[0] != 'Y':

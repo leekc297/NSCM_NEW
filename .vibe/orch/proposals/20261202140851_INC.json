@@ -1,26 +1,40 @@
 {
-  "id": "20261202140851_INC",
-  "at": "2026-12-02T14:08:51+09:00",
-  "ms": 1796188131083,
-  "source": "incident",
-  "status": "pending",
-  "sig": "run_verify 종료 코드 n 이 진입 실패와 판정 단계 실패를 함께 씀",
-  "title": "run_verify 종료 코드 7 이 진입 실패와 판정 단계 실패를 함께 씀",
-  "evidence": "run_verify.py:1423(진입 확인), 2111, 2130, 2160(judge.py 실패) 모두 return 7. run_verify.result.json why 'exit 7, 멈춘 단계: 판정(judge)' 로 진입 실패를 판정 단계로 표시",
-  "targets": [
-    "tools/Harness/verify/run_verify.py",
-    "tools/Harness/verify/checklist_run.py",
-    "tools/VibeManager/workbench.js"
-  ],
-  "before_after": "전: 진입 실패도 '멈춘 단계: 판정' 으로 기록 → 후: 진입 실패 전용 종료 코드 또는 result.json 멈춘 단계 '진입 확인' 기록",
-  "verify": "run_verify --selftest, checklist_run --selftest 에 진입 실패 코드 갈래 추가",
-  "rollback": "두 파일 .bak 판으로 되돌림",
-  "impact": "fix",
-  "level": "",
-  "levelWhy": "",
-  "incident": "20261202_140229_R1_SSP0046",
-  "screen": "",
-  "history": [],
-  "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261202141410_VISION_2"
+ "id": "20261202140851_INC",
+ "at": "2026-12-02T14:08:51+09:00",
+ "ms": 1796188131083,
+ "source": "incident",
+ "status": "pending",
+ "sig": "run_verify 종료 코드 n 이 진입 실패와 판정 단계 실패를 함께 씀",
+ "title": "run_verify 종료 코드 7 이 진입 실패와 판정 단계 실패를 함께 씀",
+ "evidence": "run_verify.py:1423(진입 확인), 2111, 2130, 2160(judge.py 실패) 모두 return 7. run_verify.result.json why 'exit 7, 멈춘 단계: 판정(judge)' 로 진입 실패를 판정 단계로 표시",
+ "targets": [
+  "tools/Harness/verify/run_verify.py",
+  "tools/Harness/verify/checklist_run.py",
+  "tools/VibeManager/workbench.js"
+ ],
+ "before_after": "전: 진입 실패도 '멈춘 단계: 판정' 으로 기록 → 후: 진입 실패 전용 종료 코드 또는 result.json 멈춘 단계 '진입 확인' 기록",
+ "verify": "run_verify --selftest, checklist_run --selftest 에 진입 실패 코드 갈래 추가",
+ "rollback": "두 파일 .bak 판으로 되돌림",
+ "impact": "fix",
+ "level": "",
+ "levelWhy": "",
+ "incident": "20261202_140229_R1_SSP0046",
+ "screen": "",
+ "history": [
+  {
+   "at": "2026-12-03 18:26:24",
+   "by": "사용자",
+   "what": "BATCH JOB 재취합: 보완 → VM 전환 연결 묶음으로 보류. 종전 위치 지금 묶음"
+  }
+ ],
+ "kind": "fix",
+ "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+ "park": {
+  "group": "VM 전환 연결",
+  "at": "2026-12-03 18:26:24",
+  "by": "사용자 지시 2026-12-03 재취합",
+  "from": "지금 묶음"
+ },
+ "autoWaitMs": 1801473984264,
+ "autoTried": false
 }

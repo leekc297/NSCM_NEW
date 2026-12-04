@@ -1,0 +1,26 @@
+{
+  "id": "20261203_185814_R9_SCP0005",
+  "at": "2026-12-03T18:58:14+09:00",
+  "ms": 1796291894147,
+  "rule": "R9",
+  "ruleName": "죽은 잠금",
+  "title": "죽은 잠금. _run.verify.SCP0005.lock (PID 32000 없음)",
+  "screen": "SCP0005",
+  "sig": "R9|_run.verify.SCP0005.lock",
+  "count": 1,
+  "repeat": null,
+  "detail": "시작 2026-12-03T09:55:35.734Z · 인자 verify SCP0005",
+  "evidence": {
+    "file": "Doc/e2e/_run.verify.SCP0005.lock",
+    "pid": 32000
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-04T02:56:22+09:00",
+      "by": "VMO",
+      "what": "잠금 파일이 이미 없음: Doc/e2e/_run.verify.SCP0005.lock"
+    }
+  ]
+}

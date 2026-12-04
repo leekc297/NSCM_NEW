@@ -13,6 +13,10 @@
 
   캐시: Doc/verify/_asis_sem_cache.json — 키 = 종류·파일·줄·식 + 그 파일 sha256(파일이 바뀌면 다시 조회)
   실패(도구 없음·빌드 안 됨·시간 초과): 빈 결과를 돌려주고 호출자는 종전 정규식 결과를 쓴다(누락 없이 종전 동작 유지)
+  언어 팩 선택(2026-12-03 규칙 R335): 프로젝트 설정 vibe/project.json packs.asisLang 값으로 의미 분석기를 고른다.
+      csharp-winforms = Roslyn(AsisFacts resolve) · 값 없음·설정 파일 없음 = csharp-winforms(종전 동작)
+      분석기가 없는 언어(powerbuilder, visual-basic-6, visual-basic-net, miplatform, xplatform 등) = '미지원 언어'로 멈춤
+      (Roslyn 을 부르지 않고 빈 결과, LAST['error'] = '미지원 언어: <값>', 표준 오류에 1회 표시)
   python tools/Harness/verify/asis_sem.py --selftest
 """
 import csv, hashlib, json, os, subprocess, sys, tempfile, threading
@@ -29,6 +33,42 @@ CACHE = os.path.join(ROOT, 'Doc', 'verify', '_asis_sem_cache.json')
 _lock = threading.Lock()
 _sha = {}
 LAST = {'requested': 0, 'cached': 0, 'resolved': 0, 'error': ''}
+
+# 언어 팩 → 의미 분석기. 분석기가 생기면 여기에 줄을 더한다.
+DEFAULT_LANG = 'csharp-winforms'
+ANALYZERS = {'csharp-winforms': 'roslyn'}
+_lang = {}
+
+
+def asis_lang(root=None):
+    """프로젝트 설정의 AS-IS 언어 값(packs.asisLang). 없거나 읽지 못하면 DEFAULT_LANG"""
+    root = root or ROOT
+    if root not in _lang:
+        v = ''
+        try:
+            with open(os.path.join(root, 'vibe', 'project.json'), encoding='utf-8-sig') as f:
+                d = json.load(f)
+            p = d.get('packs') if isinstance(d, dict) else None
+            v = p.get('asisLang') if isinstance(p, dict) else ''
+        except (OSError, ValueError):
+            v = ''
+        _lang[root] = v.strip().lower() if isinstance(v, str) and v.strip() else DEFAULT_LANG
+    return _lang[root]
+
+
+def analyzer(lang=None):
+    """언어 팩 → 분석기 이름. 팩이 없는 언어면 None"""
+    return ANALYZERS.get(lang or asis_lang())
+
+
+_warned = set()
+
+
+def _unsupported(lang):
+    LAST['error'] = f'미지원 언어: {lang}'
+    if lang not in _warned:
+        _warned.add(lang)
+        print(f'[asis_sem] 미지원 언어: {lang} (packs.asisLang) · 의미 분석 멈춤, 종전 정규식 결과만 씀', file=sys.stderr)
 
 
 def _file_sha(rel):
@@ -85,7 +125,10 @@ def _run(kind, items, timeout=1800):
 def _query(kind, items, conv):
     if os.environ.get('ASIS_SEM_OFF') == '1':   # 대조용: 의미 분석 끔(종전 정규식 결과만)
         LAST.update(requested=0, cached=0, resolved=0, error='ASIS_SEM_OFF'); return {}
-    items = list(dict.fromkeys((str(f).replace('/', '\\'), int(l), str(e)) for f, l, e in items))
+    lang = asis_lang()
+    if analyzer(lang) is None:   # 언어 팩 분석기 없음 = 미지원 언어로 멈춤(Roslyn 을 부르지 않음)
+        LAST.update(requested=0, cached=0, resolved=0); _unsupported(lang); return {}
+    items =list(dict.fromkeys((str(f).replace('/', '\\'), int(l), str(e)) for f, l, e in items))
     LAST.update(requested=len(items), cached=0, resolved=0, error='')
     with _lock:
         cache = _load()
@@ -181,6 +224,32 @@ def selftest():
     chk('값 변환: 실패면 빈 목록', _conv_value([{'status': 'NOT_FOUND', 'values': ''}])['values'] == [])
     chk('정의 변환', _conv_defs([{'status': 'OK', 'values': 'Data.Get()', 'def_file': 'f.cs', 'def_line': '3', 'def_how': 'assign'}])[0]['line'] == 3)
     chk('리터럴 판정', is_literal('DM.X') and not is_literal('{?a}') and not is_literal('{p:x}'))
+    # 언어 팩 선택(R335)
+    with tempfile.TemporaryDirectory() as t:
+        chk('언어: 설정 파일 없음 = csharp-winforms', asis_lang(os.path.join(t, 'none')) == 'csharp-winforms')
+        cases = {'cs': {'packs': {'asisLang': 'csharp-winforms'}}, 'pb': {'packs': {'asisLang': 'PowerBuilder'}},
+                 'nopack': {'name': 'x'}, 'blank': {'packs': {'asisLang': ' '}}}
+        for k, data in cases.items():
+            os.makedirs(os.path.join(t, k, 'vibe'))
+            with open(os.path.join(t, k, 'vibe', 'project.json'), 'w', encoding='utf-8') as f:
+                json.dump(data, f)
+        os.makedirs(os.path.join(t, 'bad', 'vibe'))
+        with open(os.path.join(t, 'bad', 'vibe', 'project.json'), 'w', encoding='utf-8') as f:
+            f.write('{bad')
+        chk('언어: csharp-winforms = roslyn', analyzer(asis_lang(os.path.join(t, 'cs'))) == 'roslyn')
+        chk('언어: packs 없음, 빈 값, 구문 오류 = 종전(roslyn)', all(analyzer(asis_lang(os.path.join(t, k))) == 'roslyn' for k in ('nopack', 'blank', 'bad')))
+        chk('언어: powerbuilder = 미지원(None)', asis_lang(os.path.join(t, 'pb')) == 'powerbuilder' and analyzer('powerbuilder') is None)
+        chk('언어: vb6, vb.net, miplatform, xplatform = 미지원', all(analyzer(x) is None for x in ('visual-basic-6', 'visual-basic-net', 'miplatform', 'xplatform')))
+        saved = dict(_lang); saved_env = os.environ.pop('ASIS_SEM_OFF', None)
+        try:
+            _lang[ROOT] = 'powerbuilder'
+            r = values([('a.cs', 1, 'x')])
+            chk('미지원 언어로 멈춤: 빈 결과, 오류 문구', r == {} and LAST['error'] == '미지원 언어: powerbuilder', str(r) + LAST['error'])
+        finally:
+            _lang.clear(); _lang.update(saved)
+            if saved_env is not None:
+                os.environ['ASIS_SEM_OFF'] = saved_env
+    chk('이 프로젝트 언어 = ' + asis_lang(), analyzer() == 'roslyn')
     if '--live' in sys.argv:   # 실제 AsisFacts 호출(컴파일 수십 초)
         r = values([(r'06.UIL\GSCM.DM.Plan.UIL\DMF0046_GetBODItemPrjRoutePopup.cs', 294, 'procdName')])
         chk('실호출: DMF0046 procdName', list(r.values())[0] and list(r.values())[0]['values'] == ['DM.DMF0046_GET_BODITEM_FOR_PRJROUTE_POPUP'], str(r) + LAST['error'])

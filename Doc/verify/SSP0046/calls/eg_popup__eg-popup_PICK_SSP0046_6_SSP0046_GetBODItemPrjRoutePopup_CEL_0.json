@@ -1,0 +1,67 @@
+[
+ {
+  "menu": "SSP0046",
+  "sheet": "titleSet",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/titleSet/SEARCH/call-proc",
+  "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
+  "status": 200,
+  "rows": 0,
+  "dur": 170,
+  "at": "2026-12-03T13:44:09.226Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup PICK SSP0046 #6 SSP0046_GetBODItemPrjRoutePopup CELL:TR_MODE"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "titleSet",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/titleSet/SEARCH/call-proc",
+  "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
+  "status": 200,
+  "rows": 0,
+  "dur": 196,
+  "at": "2026-12-03T13:44:09.268Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup PICK SSP0046 #6 SSP0046_GetBODItemPrjRoutePopup CELL:TR_MODE"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "titleSet",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/titleSet/SEARCH/call-proc",
+  "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"81\"}",
+  "status": 200,
+  "rows": 16,
+  "dur": 88,
+  "at": "2026-12-03T13:44:13.424Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup PICK SSP0046 #6 SSP0046_GetBODItemPrjRoutePopup CELL:TR_MODE"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "spreadTitle",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/spreadTitle/SEARCH/call-proc",
+  "postData": "{\"startYyyymmdd\":\"20261203\",\"endYyyymmdd\":\"20270127\",\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\"}",
+  "status": 200,
+  "rows": 84,
+  "dur": 108,
+  "at": "2026-12-03T13:44:13.464Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup PICK SSP0046 #6 SSP0046_GetBODItemPrjRoutePopup CELL:TR_MODE"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "Pack Biz",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/Pack%20Biz/SEARCH/call-proc",
+  "postData": "{\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\",\"teamId\":\"ALL\",\"customer\":\"ALL\",\"scmSiteId\":\"ALL\",\"plantSiteId\":\"ALL\",\"projectCode\":\"\",\"itemId\":\"\",\"fromYyyymmdd\":\"20261203\",\"toYyyymmdd\":\"20270127\"}",
+  "status": 200,
+  "rows": 464,
+  "dur": 2631,
+  "at": "2026-12-03T13:44:15.967Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup PICK SSP0046 #6 SSP0046_GetBODItemPrjRoutePopup CELL:TR_MODE"
+ }
+]

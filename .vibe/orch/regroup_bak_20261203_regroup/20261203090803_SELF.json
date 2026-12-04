@@ -1,0 +1,29 @@
+{
+  "id": "20261203090803_SELF",
+  "at": "2026-12-03T09:08:03+09:00",
+  "ms": 1796256483686,
+  "source": "self",
+  "status": "pending",
+  "sig": "make_tpl_draft.py 기준 파일 개수가 rows/ 하위 폴더와 __pycache__ 까지 세어 result fail",
+  "title": "make_tpl_draft.py 기준 파일 개수가 rows/ 하위 폴더와 __pycache__ 까지 세어 RESULT FAIL",
+  "evidence": "make_tpl_draft.py:201-206 os.walk(HERE) 가 하위 폴더 전체를 셈. 216줄 good 조건 len(on_disk) == len(got). 2026-12-03 09:00:15 출력 '기준 파일 32' 대 manifest 23. 차이 9 = rows/{README.md, make_rows_draft.py, manifest_rows.json, quick.json, steps.json, tobe_rule_registry.json, user_checks.json, user_rules.json} 8개 + __pycache__/make_tpl_draft.cpython-311.pyc 1개",
+  "targets": [
+    "Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py"
+  ],
+  "before_after": "on_disk 수집에서 HERE/rows 와 __pycache__ 폴더 제외(os.walk 의 _d 에서 제거) → 기준 파일 32 → 23",
+  "verify": "python -u Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py 실행. 지금 값 '기준 파일 32', 'RESULT FAIL'. 기대값 '기준 파일 23', 'RESULT PASS'",
+  "rollback": "git checkout -- Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202215905_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796288491888,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

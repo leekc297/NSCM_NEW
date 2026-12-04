@@ -1,31 +1,43 @@
 {
-  "id": "20261203090809_SELF",
-  "at": "2026-12-03T09:08:09+09:00",
-  "ms": 1796256489634,
-  "source": "self",
-  "status": "pending",
-  "sig": "scpn scpn 화면 열기 실패 창 문구 실측",
-  "title": "SCP0095, SCP0100 화면 열기 실패 창 문구 실측",
-  "evidence": "SCP0095 5회 'no response within 180s (cmd=open)', SCP0100 5회 'UI thread busy (modal dialog?)', run.json dialogs 0건, 11-13 12:01 뒤 실측 0회",
-  "targets": [
-    "tools/AsisLive/asis_live_run.py 실행(코드 변경 없음)",
-    "Doc/asislive/SCP0095",
-    "Doc/asislive/SCP0100"
-  ],
-  "before_after": "열기 실패 원인 기록 0건 → 막힌 창 제목, 문구, 캡처 기록",
-  "verify": "새 run 폴더 run.json dialogs 또는 shots 1건 이상. 반영 전 미측정",
-  "rollback": "새 run 폴더 삭제",
-  "impact": "fix",
-  "level": "",
-  "levelWhy": "",
-  "incident": "",
-  "screen": "",
-  "history": [],
-  "self": true,
-  "check": "FU",
-  "selfKey": "FU|20261201183137_SELF",
-  "kind": "fix",
-  "autoWaitMs": 1796259339682,
-  "batchWait": "B20261203_045209",
-  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+ "id": "20261203090809_SELF",
+ "at": "2026-12-03T09:08:09+09:00",
+ "ms": 1796256489634,
+ "source": "self",
+ "status": "pending",
+ "sig": "scpn scpn 화면 열기 실패 창 문구 실측",
+ "title": "SCP0095, SCP0100 화면 열기 실패 창 문구 실측",
+ "evidence": "SCP0095 5회 'no response within 180s (cmd=open)', SCP0100 5회 'UI thread busy (modal dialog?)', run.json dialogs 0건, 11-13 12:01 뒤 실측 0회",
+ "targets": [
+  "tools/AsisLive/asis_live_run.py 실행(코드 변경 없음)",
+  "Doc/asislive/SCP0095",
+  "Doc/asislive/SCP0100"
+ ],
+ "before_after": "열기 실패 원인 기록 0건 → 막힌 창 제목, 문구, 캡처 기록",
+ "verify": "새 run 폴더 run.json dialogs 또는 shots 1건 이상. 반영 전 미측정",
+ "rollback": "새 run 폴더 삭제",
+ "impact": "fix",
+ "level": "",
+ "levelWhy": "",
+ "incident": "",
+ "screen": "",
+ "history": [
+  {
+   "at": "2026-12-03 18:26:24",
+   "by": "사용자",
+   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
+  }
+ ],
+ "self": true,
+ "check": "FU",
+ "selfKey": "FU|20261201183137_SELF",
+ "kind": "fix",
+ "autoWaitMs": 1801473984264,
+ "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+ "park": {
+  "group": "보완",
+  "at": "2026-12-03 18:26:24",
+  "by": "사용자 지시 2026-12-03 재취합",
+  "from": "미룬 항목"
+ },
+ "autoTried": false
 }

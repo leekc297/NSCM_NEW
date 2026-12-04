@@ -1,7 +1,7 @@
 {
  "menu_id": "SSP0046",
  "asis_id": "SSP0046",
- "generated": "2026-12-02 14:19:38",
+ "generated": "2026-12-03 21:35:16",
  "rc": 0,
  "items": [
   {
@@ -23,14 +23,14 @@
    "what": "TO-BE DB 메타(Doc/tobefacts/db)",
    "status": "DONE",
    "producer": "tools/DbConn/export_tobe_meta.py",
-   "evidence": "18시간 지난 메타 → 다시 export · rc=0 · 19s · _meta.csv 1560행 proc_params.csv 8825행 sheet_columns.csv 17288행 sheet_measures.csv 1763행 combo_sql.csv 750행 menu.csv 215행 msg_master.csv 5267행 btn_auth.csv 15161행 user_group.csv 23행 user_group_user.csv 13091행 user_group_menu.csv 2220행 users.csv 8614행 division.csv 14행 unit_auth.csv 25083행 tables.csv 7505행 columns.csv 19861행 procs_catalog.csv 2181행 완료: C:\\Projects\\NSCM\\Doc\\tobefacts\\db (성공 17 / 실패 0)"
+   "evidence": "31시간 지난 메타 → 다시 export · rc=0 · 18s · _meta.csv 1562행 proc_params.csv 8831행 sheet_columns.csv 17295행 sheet_measures.csv 1763행 combo_sql.csv 750행 menu.csv 215행 msg_master.csv 5267행 btn_auth.csv 15163행 user_group.csv 23행 user_group_user.csv 13091행 user_group_menu.csv 2220행 users.csv 8614행 division.csv 14행 unit_auth.csv 25083행 tables.csv 7551행 columns.csv 19962행 procs_catalog.csv 2202행 완료: C:\\Projects\\NSCM\\Doc\\tobefacts\\db (성공 17 / 실패 0)"
   },
   {
    "key": "tobe_index",
    "what": "TO-BE 화면 인덱스(Doc/tobefacts/screens)",
-   "status": "DONE",
+   "status": "OK",
    "producer": "tools/TobeFacts/run.ps1",
-   "evidence": "인덱스에 화면 없음 → 재추출 · rc=0 · 20s · ojects\\NSCM\\Doc\\tobefacts 4/4 프레임워크·공통 카탈로그 framework: export 527 (component 72, constant 85, function 173, hook 27, store 27, type 109, class 3, enum 13, namespace-object 6, value 12) → C:\\Projects\\NSCM\\Doc\\tobefacts\\framework · 카탈로그 C:\\Projects\\NSCM\\tools\\Harness\\rules/tobe_catalog.csv 완료: C:\\Projects\\NSCM\\Doc\\tobefacts (화면별: C:\\Projects\\NSCM\\Doc\\tobefacts\\screens\\<MENU_ID>\\<MENU_ID>_summary.md)"
+   "evidence": "nscm-fe\\features\\demand\\src\\pages\\shipment-request-ssp0046 · 인덱스 최신"
   },
   {
    "key": "mapping_md",
@@ -49,30 +49,30 @@
   {
    "key": "golden",
    "what": "골든 케이스(golden_cases.csv)",
-   "status": "DONE",
-   "producer": "tools/DbConn/gen_golden_cases.py <ID>",
-   "evidence": "6건 생성 (GET 5 · SAVE 1) · rc=0 · 1s · 골든 케이스 283건 → C:\\Projects\\NSCM\\Doc\\golden\\golden_cases.csv (To-Be 매칭 229 / 파라미터 완비 32 / 수동보존 12) · TO-BE PROC 미매칭 2건(SSP0046:SSP0046_GET_BUCKET_TYPE_CODE, SSP0046:SSP0046_GET_BIZ_TYPE_BY_DIVISION) — golden.py 가 SKIP(사람이 tobe_proc 지정)"
+   "status": "OK",
+   "producer": "tools/DbConn/gen_golden_cases.py",
+   "evidence": "6건 있음 · TO-BE PROC 미매칭 2건(SSP0046:SSP0046_GET_BUCKET_TYPE_CODE, SSP0046:SSP0046_GET_BIZ_TYPE_BY_DIVISION) — golden.py 가 SKIP(사람이 tobe_proc 지정)"
   },
   {
    "key": "e2e_plan",
    "what": "E2E plan(Doc/gen/<ID>/e2e_plan.json)",
-   "status": "DONE",
-   "producer": "tools/Harness/gen.js <ID> --plan-only",
-   "evidence": "plan-only 생성 · rc=0 · 0s · demand pageDir=shipment-request-ssp0046 상위=Shipping_Schedule USE_YN=Y (Shipment Request(Auto & ESS)) VALIDATION 취합: Doc/화면분석서/SSP_화면_VALIDATION_취합_20261022/SSP0046.md (차단 20행 · 보정_필터 25행 · 제외 4행) — TO-BE 적용여부: TO-BE 미개발 19 · 적용 1 / 적용 TAG: 없음 액션 대조표: 862행 · 의미 확인 필요 21 SSP0046 --plan-only → C:\\Projects\\NSCM\\Doc\\gen\\SSP0046 (e2e_plan.json, register.json) fields=10 buttons=4 sheets=4+2popup procs=19"
+   "status": "OK",
+   "producer": "tools/Harness/gen.js",
+   "evidence": "있음"
   },
   {
    "key": "e2e_spec",
    "what": "E2E 스펙(Doc/e2e/specs/<ID>.*)",
    "status": "DONE",
    "producer": "tools/E2E/gen-e2e.js <ID>",
-   "evidence": "rc=0 · 0s · SSP0046: AS-IS 팝업 클래스 안 시트 메인 제외 — 0, BOD Item Master, ItemPopup, ProjectPopup SSP0046 테스트 모드 single (기본 single(사용자 미지정 · Division 조회조건 있음)) → 계정 1: jinhuannj SSP0046 → SSP0046 smoke/crud(save)/auth(1계정)/authcrud(기대 있음 1계정) 메타컬럼 N 스펙 1화면 × 4(smoke·crud·auth·authcrud) → C:\\Projects\\NSCM\\Doc\\e2e\\specs (계정×DIV 매트릭스 1행 · 색인 전체 30화면/36행)"
+   "evidence": "rc=0 · 1s · SSP0046: AS-IS 팝업 클래스 안 시트 메인 제외 — 0, BOD Item Master, ItemPopup, ProjectPopup SSP0046 테스트 모드 admin (users.json screens) → 계정 1: kijung03.kim SSP0046 → SSP0046 smoke/crud(save)/auth(1계정)/authcrud(기대 있음 1계정) 메타컬럼 N 스펙 1화면 × 4(smoke·crud·auth·authcrud) → C:\\Projects\\NSCM\\Doc\\e2e\\specs (계정×DIV 매트릭스 1행 · 색인 전체 30화면/36행) ⚠ SSP0046: 명부(users.json admins)에 SSP ADMIN 계정이 없어 ADMIN 검증 생략"
   },
   {
    "key": "smoke",
    "what": "smoke 결과(Doc/e2e/results/<ID>/_summary.csv · 없으면 공용)",
    "status": "DONE",
    "producer": "tools/E2E/run-e2e.cmd smoke <ID>",
-   "evidence": "smoke 3건 실행 (FAIL 포함 — 결과는 판정 근거로 반입) · rc=1 · 214s · \\Doc\\e2e\\specs\\SSP0046.smoke.spec.ts:106:7 › SSP0046 ShipmentRequest 스모크 @smoke › 조회조건 동작 — 조건별 값 변경 → 조회 · 기준표 순서 · Checkbox/Radio 디자인 1 passed (3.4m) # E2E 결과 — 2026-12-02 14:19 테스트 3 · PASS 1 · FAIL 2 · FLAKY 0 · SKIP 0 → C:\\Projects\\NSCM\\Doc\\e2e\\results\\SSP0046\\_summary.md · 색인 C:\\Projects\\NSCM\\Doc\\e2e\\results\\_summary.md log: C:\\Projects\\NSCM\\Doc\\e2e\\logs\\SSP0046\\run_20261202_141604_smoke.log"
+   "evidence": "smoke 3건 실행 (FAIL 포함 — 결과는 판정 근거로 반입) · rc=1 · 308s · \\Doc\\e2e\\specs\\SSP0046.smoke.spec.ts:106:7 › SSP0046 ShipmentRequest 스모크 @smoke › 조회조건 동작 — 조건별 값 변경 → 조회 · 기준표 순서 · Checkbox/Radio 디자인 1 passed (4.9m) # E2E 결과 — 2026-12-03 21:35 테스트 6 · PASS 2 · FAIL 4 · FLAKY 0 · SKIP 0 → C:\\Projects\\NSCM\\Doc\\e2e\\results\\SSP0046\\_summary.md · 색인 C:\\Projects\\NSCM\\Doc\\e2e\\results\\_summary.md log: C:\\Projects\\NSCM\\Doc\\e2e\\logs\\SSP0046\\run_20261203_213009_smoke.log"
   }
  ]
 }

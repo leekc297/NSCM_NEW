@@ -8,7 +8,7 @@
       "_trace",
       "_snap",
       "--grep",
-      "(?:(?:^| )정합검증\\ SSP0046\\ @verify\\ 실적\\ 구간\\ 색\\(H2\\)(?: @\\S+)*$|(?:^| )정합검증\\ SSP0046\\ @verify\\ 문서\\ 표시\\ 문구\\(H5\\)(?: @\\S+)*$|(?:^| )정합검증\\ SSP0046\\ @verify\\ 문서\\ 시나리오\\ 1/4(?: @\\S+)*$|(?:^| )정합검증\\ SSP0046\\ @verify\\ 문서\\ 시나리오\\ 3/4(?: @\\S+)*$)",
+      "(?:(?:^| )정합검증\\ SSP0046\\ @verify\\ 후보\\ 갱신\\(B7\\)\\ —\\ 저장→콤보\\ 원천\\ 대조\\(a\\)·재진입/재조회\\ 시\\ 콤보\\ 재조회\\(b\\)(?: @\\S+)*$|(?:^| )정합검증\\ SSP0046\\ @verify\\ 조회\\ 전\\ 합계·기간\\ 이상값·정렬\\ Copy\\(A10·N1·K1\\)(?: @\\S+)*$|(?:^| )정합검증\\ SSP0046\\ @verify\\ 컬럼\\ 설정\\ 필수\\ 컬럼\\(K2\\)(?: @\\S+)*$|(?:^| )정합검증\\ SSP0046\\ @verify\\ 편집\\ 모드\\ 구분\\(D1\\)(?: @\\S+)*$|(?:^| )검증엔진\\ SSP0046\\ @trace\\ W4\\ E4\\ 업무\\ 검증\\ 메시지\\ =\\ AS\\-IS\\(저장\\ 차단\\)(?: @\\S+)*$|(?:^| )정합검증\\ SSP0046\\ @verify\\ 그리드\\ 표시\\ 묶음\\(N1·H8·A5\\)(?: @\\S+)*$|(?:^| )정합검증\\ SSP0046\\ @verify\\ 실전송\\ 건수\\(A1\\)(?: @\\S+)*$|(?:^| )정합검증\\ SSP0046\\ @verify\\ 이름·ID\\ 조건\\ 건수\\(A1\\)(?: @\\S+)*$|(?:^| )정합검증\\ SSP0046\\ @verify\\ Excel\\ 다운로드\\ 내용\\(H7\\)(?: @\\S+)*$|(?:^| )정합검증\\ SSP0046\\ @verify\\ 버튼\\ 경로\\ 메시지·모달\\ 조건\\(E4·B3·B4·G4\\)(?: @\\S+)*$|(?:^| )정합검증\\ SSP0046\\ @verify\\ Excel\\ 2단계\\ 차단\\(M1\\)(?: @\\S+)*$|(?:^| )정합검증\\ SSP0046\\ @verify\\ Excel\\ 양식·업로드\\(M1\\)(?: @\\S+)*$|(?:^| )정합검증\\ SSP0046\\ @verify\\ 셀\\ 연쇄\\ 초기화\\(C2\\)(?: @\\S+)*$)",
       "--workers",
       "1",
       "--reporter=list,json"
@@ -107,6 +107,69 @@
   },
   "suites": [
     {
+      "title": "_trace.spec.ts",
+      "file": "_trace.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "검증엔진 SSP0046 @trace",
+          "file": "_trace.spec.ts",
+          "line": 746,
+          "column": 6,
+          "specs": [
+            {
+              "title": "W4 E4 업무 검증 메시지 = AS-IS(저장 차단)",
+              "ok": true,
+              "tags": [
+                "trace"
+              ],
+              "tests": [
+                {
+                  "timeout": 900000,
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 12861,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T13:18:08.263Z",
+                      "annotations": [
+                        {
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "61ae7fb993b6ecef23da-c3bd412129353664ab23",
+              "file": "_trace.spec.ts",
+              "line": 1393,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
       "title": "_verify.spec.ts",
       "file": "_verify.spec.ts",
       "column": 0,
@@ -120,7 +183,359 @@
           "column": 6,
           "specs": [
             {
-              "title": "실적 구간 색(H2)",
+              "title": "실전송 건수(A1)",
+              "ok": true,
+              "tags": [
+                "verify"
+              ],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8133,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T13:18:25.065Z",
+                      "annotations": [
+                        {
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d557cdbda6ec1bc6afb1-b1ca4ea98f4ad157d251",
+              "file": "_verify.spec.ts",
+              "line": 2477,
+              "column": 7
+            },
+            {
+              "title": "Excel 2단계 차단(M1)",
+              "ok": true,
+              "tags": [
+                "verify"
+              ],
+              "tests": [
+                {
+                  "timeout": 420000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5413,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[파일 쓰기 재시도] writeFileSync C:\\Projects\\NSCM\\Doc\\verify\\SSP0046\\e2e_results.json — UNKNOWN\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T13:18:36.160Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d557cdbda6ec1bc6afb1-53faf5b05c174539887c",
+              "file": "_verify.spec.ts",
+              "line": 2584,
+              "column": 7
+            },
+            {
+              "title": "Excel 양식·업로드(M1)",
+              "ok": true,
+              "tags": [
+                "verify"
+              ],
+              "tests": [
+                {
+                  "timeout": 600000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3795,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T13:18:41.604Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d557cdbda6ec1bc6afb1-5b9bad45c84e8dfc98f9",
+              "file": "_verify.spec.ts",
+              "line": 2598,
+              "column": 7
+            },
+            {
+              "title": "셀 연쇄 초기화(C2)",
+              "ok": true,
+              "tags": [
+                "verify"
+              ],
+              "tests": [
+                {
+                  "timeout": 1200000,
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 10269,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T13:18:45.431Z",
+                      "annotations": [
+                        {
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d557cdbda6ec1bc6afb1-22e1bad643e0b0b95ef3",
+              "file": "_verify.spec.ts",
+              "line": 2701,
+              "column": 7
+            },
+            {
+              "title": "컬럼 설정 필수 컬럼(K2)",
+              "ok": true,
+              "tags": [
+                "verify"
+              ],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13910,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T13:18:59.197Z",
+                      "annotations": [
+                        {
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d557cdbda6ec1bc6afb1-aacce60e226ecd118a77",
+              "file": "_verify.spec.ts",
+              "line": 2768,
+              "column": 7
+            },
+            {
+              "title": "조회 전 합계·기간 이상값·정렬 Copy(A10·N1·K1)",
+              "ok": true,
+              "tags": [
+                "verify"
+              ],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 12418,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T13:19:16.633Z",
+                      "annotations": [
+                        {
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d557cdbda6ec1bc6afb1-c3bd374e0ddfa577bfea",
+              "file": "_verify.spec.ts",
+              "line": 2915,
+              "column": 7
+            },
+            {
+              "title": "버튼 경로 메시지·모달 조건(E4·B3·B4·G4)",
+              "ok": true,
+              "tags": [
+                "verify"
+              ],
+              "tests": [
+                {
+                  "timeout": 600000,
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9783,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T13:19:31.993Z",
+                      "annotations": [
+                        {
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d557cdbda6ec1bc6afb1-4cc489d4665e3dc128a8",
+              "file": "_verify.spec.ts",
+              "line": 3033,
+              "column": 7
+            },
+            {
+              "title": "편집 모드 구분(D1)",
+              "ok": true,
+              "tags": [
+                "verify"
+              ],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 10871,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-03T13:19:44.718Z",
+                      "annotations": [
+                        {
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d557cdbda6ec1bc6afb1-829f949281251f00cae4",
+              "file": "_verify.spec.ts",
+              "line": 3089,
+              "column": 7
+            },
+            {
+              "title": "이름·ID 조건 건수(A1)",
               "ok": true,
               "tags": [
                 "verify"
@@ -128,7 +543,12 @@
               "tests": [
                 {
                   "timeout": 180000,
-                  "annotations": [],
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
                   "projectName": "chromium",
@@ -137,34 +557,44 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 313,
+                      "duration": 239,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T05:49:26.654Z",
-                      "annotations": [],
+                      "startTime": "2026-12-03T13:19:58.853Z",
+                      "annotations": [
+                        {
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                        }
+                      ],
                       "attachments": []
                     }
                   ],
                   "status": "expected"
                 }
               ],
-              "id": "d557cdbda6ec1bc6afb1-51b02291c9f9218750d9",
+              "id": "d557cdbda6ec1bc6afb1-133ff59adeea80b0e3f4",
               "file": "_verify.spec.ts",
-              "line": 3102,
+              "line": 3118,
               "column": 7
             },
             {
-              "title": "문서 표시 문구(H5)",
+              "title": "그리드 표시 묶음(N1·H8·A5)",
               "ok": true,
               "tags": [
                 "verify"
               ],
               "tests": [
                 {
-                  "timeout": 180000,
-                  "annotations": [],
+                  "timeout": 240000,
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
                   "projectName": "chromium",
@@ -173,34 +603,44 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 231,
+                      "duration": 7905,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T05:49:31.966Z",
-                      "annotations": [],
+                      "startTime": "2026-12-03T13:20:02.433Z",
+                      "annotations": [
+                        {
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                        }
+                      ],
                       "attachments": []
                     }
                   ],
                   "status": "expected"
                 }
               ],
-              "id": "d557cdbda6ec1bc6afb1-876691d3bb3760fb3b62",
+              "id": "d557cdbda6ec1bc6afb1-2edd34de6f495f5e2051",
               "file": "_verify.spec.ts",
-              "line": 3146,
+              "line": 3557,
               "column": 7
             },
             {
-              "title": "문서 시나리오 1/4",
+              "title": "Excel 다운로드 내용(H7)",
               "ok": true,
               "tags": [
                 "verify"
               ],
               "tests": [
                 {
-                  "timeout": 1500000,
-                  "annotations": [],
+                  "timeout": 420000,
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
                   "projectName": "chromium",
@@ -209,41 +649,44 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 66002,
+                      "duration": 9589,
                       "errors": [],
-                      "stdout": [
-                        {
-                          "text": "[시나리오] SSP0046 '[자동] 기존 행 동적 기간 칸 수정 저장 → 입력된 필수 칸 오탐 없음' 시작 14:49:39\n"
-                        },
-                        {
-                          "text": "[시나리오] SSP0046 '[자동] Bucket 반복 전환 조회 SQL 오류 0' 시작 14:50:07\n"
-                        }
-                      ],
+                      "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T05:49:35.754Z",
-                      "annotations": [],
+                      "startTime": "2026-12-03T13:20:13.689Z",
+                      "annotations": [
+                        {
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                        }
+                      ],
                       "attachments": []
                     }
                   ],
                   "status": "expected"
                 }
               ],
-              "id": "d557cdbda6ec1bc6afb1-9adcf64f75ba57ed863e",
+              "id": "d557cdbda6ec1bc6afb1-26ee3c37534a2167dc4b",
               "file": "_verify.spec.ts",
-              "line": 3167,
-              "column": 48
+              "line": 3629,
+              "column": 7
             },
             {
-              "title": "문서 시나리오 3/4",
+              "title": "후보 갱신(B7) — 저장→콤보 원천 대조(a)·재진입/재조회 시 콤보 재조회(b)",
               "ok": true,
               "tags": [
                 "verify"
               ],
               "tests": [
                 {
-                  "timeout": 1500000,
-                  "annotations": [],
+                  "timeout": 240000,
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
                   "projectName": "chromium",
@@ -252,30 +695,28 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 26287,
+                      "duration": 15397,
                       "errors": [],
-                      "stdout": [
-                        {
-                          "text": "[시나리오] SSP0046 '[자동] 조회 중 Loading 토스트 없음' 시작 14:50:48\n"
-                        },
-                        {
-                          "text": "[시나리오] SSP0046 '[자동] 값 있는 편집 구간 수량 셀 편집' 시작 14:51:00\n"
-                        }
-                      ],
+                      "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T05:50:45.248Z",
-                      "annotations": [],
+                      "startTime": "2026-12-03T13:20:26.249Z",
+                      "annotations": [
+                        {
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                        }
+                      ],
                       "attachments": []
                     }
                   ],
                   "status": "expected"
                 }
               ],
-              "id": "d557cdbda6ec1bc6afb1-02ebfc543ab2e88c824a",
+              "id": "d557cdbda6ec1bc6afb1-0eb31f28af4d8445dbd1",
               "file": "_verify.spec.ts",
-              "line": 3167,
-              "column": 48
+              "line": 4330,
+              "column": 7
             }
           ]
         }
@@ -284,9 +725,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-02T05:49:24.302Z",
-    "duration": 111492.99500000001,
-    "expected": 4,
+    "startTime": "2026-12-03T13:18:06.677Z",
+    "duration": 158998.10700000002,
+    "expected": 13,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

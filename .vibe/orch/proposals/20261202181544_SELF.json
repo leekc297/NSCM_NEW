@@ -3,7 +3,7 @@
   "at": "2026-12-02T18:15:44+09:00",
   "ms": 1796202944906,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/orch jarvis.js|자비스모드에서칸마다있는닫기단추jvsxn줄는마우스로만쓸수있음사건닫아라고",
   "title": "사용자 지시 R358 같은 문제: tools/VibeManager/orch-jarvis.js:48 자비스 모드에서 칸마다 있는 닫기 단추(.jvsx, 207줄)는 마우스로만 쓸 수 있음. '사건 닫아'라고 말하거나 입력해도 객체 낱말보다 닫기를 먼저 봐서 칸 ",
   "evidence": "규칙 R358 \"마우스로 고르는 자비스 모드 객체는 음성 명령으로도 고를 수 있고, 인식 언어가 없는 PC 에서는 같은 명령을 입력칸으로 받음\" (원래 지시 2026-12-02 17:31 \"마우스 선택에 더해서 음성모드도 추가해주세요.\") · tools/VibeManager/orch-jarvis.js:48 if (/닫|close|그만/.test(t)) return { act: 'close' };",
@@ -19,7 +19,67 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T14:31:36+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T14:34:13+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0)(시험 다시 잼: VM 밖 파일 변경: tools/Harness/plan_state.json), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1431"
+    },
+    {
+      "at": "2026-12-03T14:34:20+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T14:41:53+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4443, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-jarvis.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-03T14:41:53+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤. node --check orch-jarvis.js: CHECK_OK → CHECK_OK. t_orch_jarvis.js: 'PASS 204, ALL PASS' → 'PASS 210, ALL PASS'. 추가 줄 인용: \"PASS 명령 '사건 닫아' → drop inc {\\\"act\\\":\\\"drop\\\",\\\"k\\\":\\\"inc\\\"}\", \"PASS ko: 음성 drop = 그 칸만 닫음(zoom 중이면 그 세계만), 전체 닫기와 따로\". t_webview_syntax.js: 반영 뒤 'PASS 104, ALL PASS · 변경 24개 파일 · 대상 목록 밖 변경 18개: tools/Harness/plan_state.json, _artifacts/_deploy_packages/SSP0045_PERF_CLOUD_20261203/A_DB/00_PRECHECK.sql, _artifacts/_deploy_packages/SSP0045_PERF_CLOUD_20261203/A_DB/10_PATCH.sql, _artifacts/_deploy_packages/SSP0045_PERF_CLOUD_20261203/A_DB/90_VERIFY.sql, _artifacts/_deploy_packages/SSP0045_PERF_CLOUD_20261203/A_DB/95_PERF_CHECK.sql, _artifacts/_deploy_packages/SSP0045_PERF_CLOUD_20261203/A_DB/99_ROLLBACK.sql",
+      "log": ".vibe\\logs\\2026-12-03T14-34-21_20261202181544SELF_claude_orch.log",
+      "sec": 84,
+      "costUsd": 0.8790665000000002,
+      "files": [
+        "tools/Harness/README.md",
+        "tools/Harness/plan_state.json",
+        "tools/Harness/verify/judge.py",
+        "tools/Harness/verify/mapping_trace.py",
+        "tools/Harness/verify/toolhealth_scan.py",
+        "tools/VibeManager/orch-jarvis.js",
+        "tools/VibeManager/test/t_orch_jarvis.js",
+        "_artifacts/_deploy_packages/SSP0045_PERF_CLOUD_20261203/A_DB/00_PRECHECK.sql",
+        "_artifacts/_deploy_packages/SSP0045_PERF_CLOUD_20261203/A_DB/10_PATCH.sql",
+        "_artifacts/_deploy_packages/SSP0045_PERF_CLOUD_20261203/A_DB/90_VERIFY.sql",
+        "_artifacts/_deploy_packages/SSP0045_PERF_CLOUD_20261203/A_DB/95_PERF_CHECK.sql",
+        "_artifacts/_deploy_packages/SSP0045_PERF_CLOUD_20261203/A_DB/99_ROLLBACK.sql",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/11_apply_tuning.py",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/12_build_cloud_pkg.py",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/13_sqlplus_test.py",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/out_AFTER1_40A.tsv",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/out_AFTER1_40P.tsv",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/out_AFTER1_81A.tsv",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/out_AFTER1_81P.tsv",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/out_AFTER1_82P.tsv",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/out_AFTER2_40A.tsv",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/out_AFTER2_40P.tsv",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/out_AFTER2_81P.tsv",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/out_AFTER2_82P.tsv"
+      ]
+    },
+    {
+      "at": "2026-12-03T14:55:24+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-03T14:53:51+09:00"
+    }
+  ],
   "plain": {
     "what": "마우스로 고르는 자비스 모드 객체는 음성 명령으로도 고를 수 있고, 인식 언어가 없는 PC 에서는 같은 명령을 입력칸으로 받음 규칙을 tools/VibeManager/orch-jarvis.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -32,5 +92,54 @@
   "testsAdded": [
     "tools/VibeManager/test/t_orch_jarvis.js"
   ],
-  "waitNote": "앞 차례 대기: 20261202175053_SELF"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-jarvis.js",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796275883985,
+  "autoFp": "ae690441b0",
+  "applyStartMs": 1796276060905,
+  "aiEndMs": 1796276145641,
+  "verifyJudge": {
+    "at": "2026-12-03T14:35:50+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4443, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼"
+  },
+  "selfTag": "20261203_self1431",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-jarvis.js"
+  ],
+  "appliedMs": 1796276512978,
+  "synced": [
+    "orch-jarvis.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/orch-jarvis.js → CHECK_OK(14:35:20). node tools/VibeManager/test/t_orch_jarvis.js tools/VibeManager → PASS 210, ALL PASS(반영 전 204, ALL PASS 14:34:52). node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager → PASS 104, ALL PASS(14:35:30). node tools/VibeManager/test/run_all.js 는 blocked: 같은 묶음 다른 안 2건이 반영 중이라 실행하지 않음, 묶음 끝에 VMO 게이트가 1회 실행"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-jarvis.js",
+      "tools/VibeManager/test/t_orch_jarvis.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤. node --check orch-jarvis.js: CHECK_OK → CHECK_OK. t_orch_jarvis.js: 'PASS 204, ALL PASS' → 'PASS 210, ALL PASS'. 추가 줄 인용: \"PASS 명령 '사건 닫아' → drop inc {\\\"act\\\":\\\"drop\\\",\\\"k\\\":\\\"inc\\\"}\", \"PASS ko: 음성 drop = 그 칸만 닫음(zoom 중이면 그 세계만), 전체 닫기와 따로\". t_webview_syntax.js: 반영 뒤 'PASS 104, ALL PASS'(반영 전 미측정). python tools/Docs/doc_style.py tools/VibeManager/orch-jarvis.js --quiet: 'orch-jarvis.js | 문장 64 | 위반 0 |' → 'orch-jarvis.js | 문장 64 | 위반 0 |'. 시각 2026-12-03 14:34:52 ~ 14:35:30",
+    "note": "parseCmd 는 객체 낱말을 먼저 찾고, 닫기 낱말이 있으면 객체 낱말이 있을 때 { act: 'drop', k }, 없을 때 { act: 'close' } 를 돌려줌. 일반 모드 판정 순서는 그대로임. runCmd 의 drop 분기는 O.findIndex 로 i 를 찾아 zI === i 이면 zShut(false), 아니면 drop(i) 를 부르고, 응답은 '<객체 이름> 닫음' 임. 다른 세션 0af975be 와 겹치지 않도록 고치기 직전에 대상 줄을 다시 읽고, 해당 줄만 Edit 로 고침. 같은 묶음 다른 안의 파일(judge.py, mapping_trace.py, toolhealth_scan.py, README.md)은 읽지도 고치지도 않음."
+  },
+  "snap": "prop_20261202181544_SELF",
+  "effectiveMs": 1796277231329,
+  "effectiveAt": "2026-12-03T14:53:51+09:00"
 }

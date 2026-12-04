@@ -1,0 +1,29 @@
+{
+  "id": "20261203124920_SELF",
+  "at": "2026-12-03T12:49:20+09:00",
+  "ms": 1796269760628,
+  "source": "self",
+  "status": "pending",
+  "sig": "sspn 설계서 조회조건에 상세 폼 입력칸 n행이 들어감",
+  "title": "SSP0202 설계서 조회조건에 상세 폼 입력칸 10행이 들어감",
+  "evidence": "반영 뒤 SSP0202 4.조회조건·버튼에 usrLayoutControl3(panel1) 안의 txtRequestNo~txtRejectReason 10행이 '입력칸'으로 나옴. 상세 폼 컨트롤이고 조회조건 아님",
+  "targets": [
+    "tools/Docs/make_docs.py"
+  ],
+  "before_after": "build_design 조회조건 행을 controls.csv parent 기준으로 조회조건 영역(UsrConditionPanel 아래) 컨트롤만 남김",
+  "verify": "probe_make_docs.py SSP0202 4.조회조건·버튼 행 수. 지금 조회조건 17행(입력칸 10행 포함) → 기대 7행. SCP0111, DMF0045 차이 없음",
+  "rollback": "tools/Docs/make_docs.py.bak_<날짜>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201154712_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796288491888,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

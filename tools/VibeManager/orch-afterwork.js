@@ -29,10 +29,25 @@ function wants(ev) {
   return !/^(interrupted|stopped|paused|cancel)/i.test(String(ev.status || ''));
 }
 
+/** 작업 목록 끝 결과 = 화면 결과 요약(2026-12-03 개선안 20261202141410_VISION · job.status 영어 코드는 쓰지 않음)
+ *  전부 실패 '실패 1/1' · 섞임 '성공 2, 실패 1 / 3' · 전부 성공 '성공 3/3' · 중지 '취소' */
+const JOB_RES = [['ok', '성공'], ['fail', '실패'], ['hold', '사람 확인 필요'], ['skip', '건너뜀'], ['cancel', '중지'], ['etc', '미완료']];
+function jobResult(e) {
+  const c = e.counts || {}; const n = k => Number(c[k]) || 0;
+  const g = { ok: n('done') + n('warn') + n('ok'), fail: n('fail'), hold: n('hold'), skip: n('skip'), cancel: n('cancel') };
+  const total = Object.values(c).reduce((a, v) => a + (Number(v) || 0), 0);
+  g.etc = Math.max(0, total - g.ok - g.fail - g.hold - g.skip - g.cancel);
+  if (/^(stopped|cancel)/i.test(String(e.status || '')) || (total > 0 && g.cancel === total)) return '취소';
+  if (!total) return '화면 0';
+  const nz = JOB_RES.filter(([k]) => g[k]);
+  if (nz.length === 1) return `${nz[0][1]} ${g[nz[0][0]]}/${total}`;
+  return `${nz.map(([k, l]) => `${l} ${g[k]}`).join(', ')} / ${total}`;
+}
+
 /** 끝난 작업들을 컨설팅 주제 문장으로 */
 function topicOf(evs) {
   const parts = evs.slice(-5).map(e => {
-    if (e.type === 'job.end') { const c = e.counts || {}; return `작업 목록 ${e.label || e.job || ''} 끝(${e.status || ''}${c.ok != null ? ` · 성공 ${c.ok}` : ''}${c.fail != null ? ` · 실패 ${c.fail}` : ''})`; }
+    if (e.type === 'job.end') return `작업 목록 ${e.label || e.job || ''} 끝(${jobResult(e)})`;
     const min = e.ms_run ? Math.round(e.ms_run / 60000) : null;
     return `체인 ${e.chainLabel || e.chain || ''}${e.screen ? ` 화면 ${e.screen}` : ''} ${e.ok ? '성공' : `실패(단계 ${e.failNo || '-'})`}${min != null ? ` · ${min}분` : ''}${e.hold ? ` · 보류 ${e.hold}` : ''}${e.repairs ? ` · 보완 ${e.repairs}` : ''}${e.md ? ` · 결과 ${e.md}` : ''}`;
   });
@@ -103,4 +118,4 @@ function init(o) {
 function dispose() { if (unsub) { try { unsub(); } catch { /* 무시 */ } unsub = null; } if (timer) { clearTimeout(timer); timer = null; } pending = []; }
 const ready = () => !!getPaths;
 
-module.exports = { init, dispose, ready, runOnce, wants, topicOf, onEvent, meta, DEF };
+module.exports = { init, dispose, ready, runOnce, wants, topicOf, jobResult, onEvent, meta, DEF };

@@ -3,7 +3,7 @@
   "at": "2026-12-02T06:43:23+09:00",
   "ms": 1796161403196,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "dmfn editbutton n n 의 usrhis.checked false 를 조회 파라미터 값 his 비교로 해석",
   "title": "DMF0043 EditButton:198, 204 의 usrHis.Checked == false 를 조회 파라미터 값(his) 비교로 해석",
   "evidence": "입력 key L2|usrHis.Checked == false(2원자). DMF0043_Contribute_Main.cs:193 if (usrHis.Checked == false) 안에서 196 SwitchLock, 198 LockColumn, 204 LockRange 실행. 같은 파일 :294 request.Parameters[\"p_his\"] = (usrHis.Checked == true) ? \"Y\" : \"N\" (p_his 대입 1곳). TO-BE 조회도 his 를 보냄: nscm-fe/features/master/src/pages/contribute-main/types.ts:65 his: 'Y' | 'N', useContributeMainStore.ts:82. 평가기 SRCH 는 조회 요청 본문 키로 찾음(condeval.ts evalAtom SRCH). 조회조건 값을 조회 파라미터로 잇는 선례 T738 date_search_param. 지금 Doc/asisfacts/screens/DMF0043/edit_expect.csv 11행, edit_expect_sheets.csv 9행의 기존 행 조건에 RAW(usrHis.Checked == false) 가 있어 평가 불가",
@@ -20,10 +20,174 @@
   "levelWhy": "한 원자의 해석 누락. 같은 파일 재발로 올리는 조건은 확인하지 않음",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T20:27:35+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T20:32:36+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 69개 파일 통과, 시험 197/197개 파일 통과(PASS 4703, FAIL 0)(시험 다시 잼: 앞 S2 도중 변경(VM 밖 파일 변경: tools/Harness/plan_state.json)), 정의 정합 통과, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 2회 다시 잼 · 백업 태그 20261203_self2027"
+    },
+    {
+      "at": "2026-12-03T20:32:41+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T20:34:55+09:00",
+      "by": "VMO",
+      "what": "반영 도중 창 종료로 끊김(stoppedBy VS Code 종료, 128초). AI 편집만 되돌림 · 대상 파일 3개 · 다시 대기(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-03T20-32-44_20261202064323SELF_claude_orch.log",
+      "sec": 128,
+      "costUsd": null,
+      "files": [
+        "Doc/asisfacts/screens/DMF0003/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0005/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0005/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0006/lock_rules.csv",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/plan_state.json",
+        "tools/VibeManager/workbench.js",
+        "tools/VibeManager/test/t_wb_ccview.js"
+      ]
+    },
+    {
+      "at": "2026-12-03T20:36:38+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T20:39:12+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 69개 파일 통과, 시험 197/197개 파일 통과(PASS 4709, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self2036"
+    },
+    {
+      "at": "2026-12-03T20:39:17+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T20:48:47+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 69개 파일 통과, 시험 197/197개 파일 통과(PASS 4716, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T20:48:47+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. 2026-12-03 20:39:48 시작. 반영 전 selftest ALL PASS, lockfacts_scan L2 97, 묶음 46, usrHis 묶음 2. 반영 뒤 20:42 selftest ALL PASS(T831 2건 추가), 20:43 regen-compare 실패 0, 행 수 차이 0, 바뀐 칸 DMF0043 20(11+9), 20:44 lockfacts_scan L2 95, 묶음 45, usrHis 0, 20:45 engine_selfcheck PASS · 변경 36개 파일 · 대상 목록 밖 변경 33개: Doc/asisfacts/screens/DMF0003/lock_rules.csv, Doc/asisfacts/screens/DMF0005/edit_expect.csv, Doc/asisfacts/screens/DMF0005/lock_rules.csv, Doc/asisfacts/screens/DMF0006/lock_rules.csv, Doc/asisfacts/screens/DMF0020/edit_expect.csv, Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+      "log": ".vibe\\logs\\2026-12-03T20-39-19_20261202064323SELF_claude_orch.log",
+      "sec": 432,
+      "costUsd": 1.4865613,
+      "files": [
+        "Doc/asisfacts/screens/DMF0003/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0005/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0005/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0006/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0020/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0021/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0021/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0042/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0042/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0043/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0043/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/DMF0043/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0044/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0044/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0049/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0049/lock_rules.csv",
+        "Doc/asisfacts/screens/SCP0020/color_rules.csv",
+        "Doc/asisfacts/screens/SSP0015/edit_expect.csv",
+        "Doc/asisfacts/screens/SSP0015/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0020/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0021/edit_expect.csv",
+        "Doc/asisfacts/screens/SSP0021/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0046/color_rules.csv",
+        "Doc/asisfacts/screens/SSP0046/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0060/edit_expect.csv",
+        "Doc/asisfacts/screens/SSP0060/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/SSP0060/lock_rules.csv",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/plan_state.json",
+        "tools/Harness/verify/facts_lockrules.py",
+        "tools/VibeManager/workbench.js",
+        "tools/VibeManager/test/t_wb_ccview.js",
+        "tools/VibeManager/test/t_wb_vma_style.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "S16",
   "selfKey": "lockfacts-checkbox-search-param",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261201183138_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796297796697,
+  "autoFp": "50f2dd4ab7",
+  "applyStartMs": 1796297957130,
+  "aiEndMs": 1796298391504,
+  "interrupted": true,
+  "verifyJudge": {
+    "at": "2026-12-03T20:46:35+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 69개 파일 통과, 시험 197/197개 파일 통과(PASS 4716, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self2036",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796298527633,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/facts_lockrules.py --selftest: 반영 전 ALL PASS(154줄) → 반영 뒤 ALL PASS(156줄). 'PASS T831 대입 1종: == false = SRCH(his)==\"N\" · == true = SRCH(his)==\"Y\"', 'PASS T831 대조: 대입 없음 · 2종 · 주석 줄 · 다른 컨트롤 · 삼항 모양 다름 = RAW 유지'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python tools/Harness/verify/lockfacts_scan.py --regen-compare: '52화면 · 실패 0 · 행 수 차이 0 · 바뀐 칸 20 {'DMF0043': 20} · RAW 규칙 208 → 206 · RAW 원자 859 → 857'. 스냅샷 20261203_204142 대비 DMF0043 edit_expect.csv 11행, edit_expect_sheets.csv 9행, lock_rules.csv 2행 변경. 예: EDIT_FLAG RAW(usrHis.Checked == false) → SRCH(his)==\"N\". 다른 화면 변동 0(DMF0003, DMF0021, DMF0035 chkColor 는 맞는 대입 없음)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python tools/Harness/verify/engine_selfcheck.py: '[selfcheck] full · 98.7초 · PY_COMPILE 0(신규 0) ... SELFTEST_PY 0(신규 0) ... GEN_SMOKE 0(신규 0)', '[selfcheck] PASS'"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "python tools/Harness/verify/lockfacts_scan.py: 반영 전 'L2 97 · 묶음 46개', 'L2|usrHis.Checked == false' count 2 → 반영 뒤 'L2 95 · 묶음 45개', usrHis 묶음 0"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/facts_lockrules.py",
+      "Doc/verify/_checker_defects.md",
+      "Doc/verify/_ENGINE_MASTER.md",
+      "Doc/asisfacts/screens/DMF0043/edit_expect.csv",
+      "Doc/asisfacts/screens/DMF0043/edit_expect_sheets.csv",
+      "Doc/asisfacts/screens/DMF0043/lock_rules.csv"
+    ],
+    "verify_result": "2026-12-03 20:39:48 시작. 반영 전 selftest ALL PASS, lockfacts_scan L2 97, 묶음 46, usrHis 묶음 2. 반영 뒤 20:42 selftest ALL PASS(T831 2건 추가), 20:43 regen-compare 실패 0, 행 수 차이 0, 바뀐 칸 DMF0043 20(11+9), 20:44 lockfacts_scan L2 95, 묶음 45, usrHis 0, 20:45 engine_selfcheck PASS",
+    "note": "T831. atom() 에 'X.Checked == true|false' 분기를 식 == true/false 공통 처리보다 앞에 두고 checked_param() 추가. 같은 파일 주석 뗀 줄에서 X.Checked 를 쓰는 p_ 대입이 전부 '(X.Checked == true) ? \"a\" : \"b\";' 모양이고 1종일 때만 SRCH(k)==값, 아니면 종전 RAW. DMF0043 asisfacts 3파일은 regen-compare 가 다시 만듦(rollback 은 facts_lockrules.py 되돌린 뒤 DMF0043 재실행). his='Y' 조회는 condeval srchLits 상수가 N 하나라 평가 불가로 남음(개선안 기재 동작). DMF0043 판정 변화는 다음 CheckList 실행에서 확인. 걸린 시간 약 7분, 오래 걸린 단계 engine_selfcheck 98.7초, regen-compare 약 1분",
+    "followups": []
+  },
+  "snap": "prop_20261202064323_SELF"
 }

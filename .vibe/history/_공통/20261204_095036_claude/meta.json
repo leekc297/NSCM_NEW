@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-04T09:50:36+09:00",
+  "end": "2026-12-04T10:15:19+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "어제부터 오늘 까지 VMA 에 적용한 내용중 아래 내용은 VMU 에도 적용해주세요. \n- 동작 스피너 -  이중관절 애니메이션 아이콘 대체\n- 입력 프롬프트 - 상단 TABPAGE 에 위치, 더블클릭 시 액션 \n- CONSOLE 창의 FONT 사이즈, BOLD, 윤곽 등 스타일\n- 프롬프트 하단 작업 고르기 추가 - 작업 고리기 중 UI 전용에 대해서 사용 가능 하도록 기능 추가",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-04T09-50-36_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

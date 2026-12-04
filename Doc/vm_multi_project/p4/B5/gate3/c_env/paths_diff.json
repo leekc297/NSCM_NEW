@@ -1,0 +1,683 @@
+{
+  "id": "20261202133648_SELF_2",
+  "made": "2026-12-04 07:37:27",
+  "summary": {
+    "keys": 33,
+    "compare1_vs_p0_same_time": {
+      "label": "(1) 같은 시각 p0_paths.js 종전 계산 대비",
+      "same": 33,
+      "diff": 0,
+      "diff_keys": []
+    },
+    "compare2_vs_baseline": {
+      "label": "(2) baseline.json values(12:15) 대비",
+      "baseline": "Doc/vm_multi_project/p0/baseline.json",
+      "same": 31,
+      "diff": 2,
+      "diff_keys": [
+        "rulesDir",
+        "claude"
+      ],
+      "diff_env_keys": [
+        "claude"
+      ],
+      "diff_non_env_keys": [
+        "rulesDir"
+      ]
+    },
+    "root_source": "env:VIBE_PROJECT",
+    "project_file": "C:\\Projects\\NSCM\\vibe\\project.json",
+    "warnings": []
+  },
+  "compare1": [
+    {
+      "key": "root",
+      "before": "C:\\Projects\\NSCM",
+      "after": "C:\\Projects\\NSCM",
+      "same": true,
+      "cause": ""
+    },
+    {
+      "key": "toolsDir",
+      "before": "C:\\Projects\\NSCM\\tools\\AsisFacts",
+      "after": "C:\\Projects\\NSCM\\tools\\AsisFacts",
+      "same": true,
+      "cause": ""
+    },
+    {
+      "key": "harnessDir",
+      "before": "C:\\Projects\\NSCM\\tools\\Harness",
+      "after": "C:\\Projects\\NSCM\\tools\\Harness",
+      "same": true,
+      "cause": ""
+    },
+    {
+      "key": "outDir",
+      "before": "C:\\Projects\\NSCM\\Doc\\asisfacts",
+      "after": "C:\\Projects\\NSCM\\Doc\\asisfacts",
+      "same": true,
+      "cause": ""
+    },
+    {
+      "key": "tobeDir",
+      "before": "C:\\Projects\\NSCM\\nscm-fe",
+      "after": "C:\\Projects\\NSCM\\nscm-fe",
+      "same": true,
+      "cause": ""
+    },
+    {
+      "key": "tobeOutDir",
+      "before": "C:\\Projects\\NSCM\\Doc\\tobefacts",
+      "after": "C:\\Projects\\NSCM\\Doc\\tobefacts",
+      "same": true,
+      "cause": ""
+    },
+    {
+      "key": "rulesDir",
+      "before": "C:\\Projects\\NSCM\\tools\\Harness\\rules",
+      "after": "C:\\Projects\\NSCM\\tools\\Harness\\rules",
+      "same": true,
+      "cause": ""
+    },
+    {
+      "key": "gapDir",
+      "before": "C:\\Projects\\NSCM\\Doc\\gap",
+      "after": "C:\\Projects\\NSCM\\Doc\\gap",
+      "same": true,
+      "cause": ""
+    },
+    {
+      "key": "genDir",
+      "before": "C:\\Projects\\NSCM\\Doc\\gen",
+      "after": "C:\\Projects\\NSCM\\Doc\\gen",
+      "same": true,
+      "cause": ""
+    },
+    {
+      "key": "vibeDir",
+      "before": "C:\\Projects\\NSCM\\.vibe",
+      "after": "C:\\Projects\\NSCM\\.vibe",
+      "same": true,
+      "cause": ""
+    },
+    {
+      "key": "extDir",
+      "before": "C:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1",
+      "after": "C:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1",
+      "same": true,
+      "cause": ""
+    },
+    {
+      "key": "promptsDir",
+      "before": "C:\\Projects\\NSCM\\tools\\Harness\\prompts",
+      "after": "C:\\Projects\\NSCM\\tools\\Harness\\prompts",
+      "same": true,
+      "cause": ""
+    },
+    {
+      "key": "dbconnDir",
+      "before": "C:\\Projects\\NSCM\\tools\\DbConn",
+      "after": "C:\\Projects\\NSCM\\tools\\DbConn",
+      "same": true,
+      "cause": ""
+    },
+    {
+      "key": "reconDir",
+      "before": "C:\\Projects\\NSCM\\tools\\Recon",
+      "after": "C:\\Projects\\NSCM\\tools\\Recon",
+      "same": true,
+      "cause": ""
+    },
+    {
+      "key": "e2eDir",
+      "before": "C:\\Projects\\NSCM\\tools\\E2E",
+      "after": "C:\\Projects\\NSCM\\tools\\E2E",
+      "same": true,
+      "cause": ""
+    },
+    {
+      "key": "dbOutDir",
+      "before": "C:\\Projects\\NSCM\\Doc\\db",
+      "after": "C:\\Projects\\NSCM\\Doc\\db",
+      "same": true,
+      "cause": ""
+    },
+    {
+      "key": "reconOutDir",
+      "before": "C:\\Projects\\NSCM\\Doc\\recon",
+      "after": "C:\\Projects\\NSCM\\Doc\\recon",
+      "same": true,
+      "cause": ""
+    },
+    {
+      "key": "e2eOutDir",
+      "before": "C:\\Projects\\NSCM\\Doc\\e2e",
+      "after": "C:\\Projects\\NSCM\\Doc\\e2e",
+      "same": true,
+      "cause": ""
+    },
+    {
+      "key": "goldenDir",
+      "before": "C:\\Projects\\NSCM\\Doc\\golden",
+      "after": "C:\\Projects\\NSCM\\Doc\\golden",
+      "same": true,
+      "cause": ""
+    },
+    {
+      "key": "checklistDir",
+      "before": "C:\\Projects\\NSCM\\Doc\\UI_CHECKLIST",
+      "after": "C:\\Projects\\NSCM\\Doc\\UI_CHECKLIST",
+      "same": true,
+      "cause": ""
+    },
+    {
+      "key": "python",
+      "before": "python",
+      "after": "python",
+      "same": true,
+      "cause": ""
+    },
+    {
+      "key": "powershell",
+      "before": "powershell",
+      "after": "powershell",
+      "same": true,
+      "cause": ""
+    },
+    {
+      "key": "node",
+      "before": "node",
+      "after": "node",
+      "same": true,
+      "cause": ""
+    },
+    {
+      "key": "claude",
+      "before": "claude",
+      "after": "claude",
+      "same": true,
+      "cause": ""
+    },
+    {
+      "key": "claudeModel",
+      "before": "",
+      "after": "",
+      "same": true,
+      "cause": ""
+    },
+    {
+      "key": "modelList",
+      "before": [
+        {
+          "id": "claude-opus-5-5",
+          "label": "Opus 5.5"
+        },
+        {
+          "id": "claude-fable-5-1",
+          "label": "Fable 5.1"
+        },
+        {
+          "id": "claude-sonnet-5-5",
+          "label": "Sonnet 5.5"
+        },
+        {
+          "id": "claude-haiku-5-5",
+          "label": "Haiku 5.5"
+        },
+        {
+          "id": "opus",
+          "label": "opus (최신 Opus 별칭)"
+        },
+        {
+          "id": "sonnet",
+          "label": "sonnet (최신 Sonnet 별칭)"
+        },
+        {
+          "id": "haiku",
+          "label": "haiku (최신 Haiku 별칭)"
+        }
+      ],
+      "after": [
+        {
+          "id": "claude-opus-5-5",
+          "label": "Opus 5.5"
+        },
+        {
+          "id": "claude-fable-5-1",
+          "label": "Fable 5.1"
+        },
+        {
+          "id": "claude-sonnet-5-5",
+          "label": "Sonnet 5.5"
+        },
+        {
+          "id": "claude-haiku-5-5",
+          "label": "Haiku 5.5"
+        },
+        {
+          "id": "opus",
+          "label": "opus (최신 Opus 별칭)"
+        },
+        {
+          "id": "sonnet",
+          "label": "sonnet (최신 Sonnet 별칭)"
+        },
+        {
+          "id": "haiku",
+          "label": "haiku (최신 Haiku 별칭)"
+        }
+      ],
+      "same": true,
+      "cause": ""
+    },
+    {
+      "key": "permissionMode",
+      "before": "bypassPermissions",
+      "after": "bypassPermissions",
+      "same": true,
+      "cause": ""
+    },
+    {
+      "key": "language",
+      "before": "ko",
+      "after": "ko",
+      "same": true,
+      "cause": ""
+    },
+    {
+      "key": "claudeDelay",
+      "before": 6000,
+      "after": 6000,
+      "same": true,
+      "cause": ""
+    },
+    {
+      "key": "agentDriver",
+      "before": "claude-cli",
+      "after": "claude-cli",
+      "same": true,
+      "cause": ""
+    },
+    {
+      "key": "agentModel",
+      "before": "claude-opus-5-5",
+      "after": "claude-opus-5-5",
+      "same": true,
+      "cause": ""
+    },
+    {
+      "key": "excludeScreens",
+      "before": [
+        "^DM0\\d+"
+      ],
+      "after": [
+        "^DM0\\d+"
+      ],
+      "same": true,
+      "cause": ""
+    },
+    {
+      "key": "envFiles",
+      "before": [
+        ".env.asis",
+        "tools/AsisFacts/asisfacts.json",
+        "tools/TobeFacts/tobefacts.json",
+        "tools/Harness/harness.json",
+        ".claude/settings.json",
+        "tools/DbConn/dbconn.json"
+      ],
+      "after": [
+        ".env.asis",
+        "tools/AsisFacts/asisfacts.json",
+        "tools/TobeFacts/tobefacts.json",
+        "tools/Harness/harness.json",
+        ".claude/settings.json",
+        "tools/DbConn/dbconn.json"
+      ],
+      "same": true,
+      "cause": ""
+    }
+  ],
+  "compare2": [
+    {
+      "key": "root",
+      "before": "C:\\Projects\\NSCM",
+      "after": "C:\\Projects\\NSCM",
+      "same": true,
+      "env_key": false,
+      "cause": ""
+    },
+    {
+      "key": "toolsDir",
+      "before": "C:\\Projects\\NSCM\\tools\\AsisFacts",
+      "after": "C:\\Projects\\NSCM\\tools\\AsisFacts",
+      "same": true,
+      "env_key": false,
+      "cause": ""
+    },
+    {
+      "key": "harnessDir",
+      "before": "C:\\Projects\\NSCM\\tools\\Harness",
+      "after": "C:\\Projects\\NSCM\\tools\\Harness",
+      "same": true,
+      "env_key": false,
+      "cause": ""
+    },
+    {
+      "key": "outDir",
+      "before": "C:\\Projects\\NSCM\\Doc\\asisfacts",
+      "after": "C:\\Projects\\NSCM\\Doc\\asisfacts",
+      "same": true,
+      "env_key": false,
+      "cause": ""
+    },
+    {
+      "key": "tobeDir",
+      "before": "C:\\Projects\\NSCM\\nscm-fe",
+      "after": "C:\\Projects\\NSCM\\nscm-fe",
+      "same": true,
+      "env_key": false,
+      "cause": ""
+    },
+    {
+      "key": "tobeOutDir",
+      "before": "C:\\Projects\\NSCM\\Doc\\tobefacts",
+      "after": "C:\\Projects\\NSCM\\Doc\\tobefacts",
+      "same": true,
+      "env_key": false,
+      "cause": ""
+    },
+    {
+      "key": "rulesDir",
+      "before": "C:\\Projects\\NSCM\\rules",
+      "after": "C:\\Projects\\NSCM\\tools\\Harness\\rules",
+      "same": false,
+      "env_key": false,
+      "cause": "12:15 이후 설정 또는 파일 변경(종전 계산도 같은 값)"
+    },
+    {
+      "key": "gapDir",
+      "before": "C:\\Projects\\NSCM\\Doc\\gap",
+      "after": "C:\\Projects\\NSCM\\Doc\\gap",
+      "same": true,
+      "env_key": false,
+      "cause": ""
+    },
+    {
+      "key": "genDir",
+      "before": "C:\\Projects\\NSCM\\Doc\\gen",
+      "after": "C:\\Projects\\NSCM\\Doc\\gen",
+      "same": true,
+      "env_key": false,
+      "cause": ""
+    },
+    {
+      "key": "vibeDir",
+      "before": "C:\\Projects\\NSCM\\.vibe",
+      "after": "C:\\Projects\\NSCM\\.vibe",
+      "same": true,
+      "env_key": false,
+      "cause": ""
+    },
+    {
+      "key": "extDir",
+      "before": "C:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1",
+      "after": "C:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1",
+      "same": true,
+      "env_key": true,
+      "cause": ""
+    },
+    {
+      "key": "promptsDir",
+      "before": "C:\\Projects\\NSCM\\tools\\Harness\\prompts",
+      "after": "C:\\Projects\\NSCM\\tools\\Harness\\prompts",
+      "same": true,
+      "env_key": false,
+      "cause": ""
+    },
+    {
+      "key": "dbconnDir",
+      "before": "C:\\Projects\\NSCM\\tools\\DbConn",
+      "after": "C:\\Projects\\NSCM\\tools\\DbConn",
+      "same": true,
+      "env_key": false,
+      "cause": ""
+    },
+    {
+      "key": "reconDir",
+      "before": "C:\\Projects\\NSCM\\tools\\Recon",
+      "after": "C:\\Projects\\NSCM\\tools\\Recon",
+      "same": true,
+      "env_key": false,
+      "cause": ""
+    },
+    {
+      "key": "e2eDir",
+      "before": "C:\\Projects\\NSCM\\tools\\E2E",
+      "after": "C:\\Projects\\NSCM\\tools\\E2E",
+      "same": true,
+      "env_key": false,
+      "cause": ""
+    },
+    {
+      "key": "dbOutDir",
+      "before": "C:\\Projects\\NSCM\\Doc\\db",
+      "after": "C:\\Projects\\NSCM\\Doc\\db",
+      "same": true,
+      "env_key": false,
+      "cause": ""
+    },
+    {
+      "key": "reconOutDir",
+      "before": "C:\\Projects\\NSCM\\Doc\\recon",
+      "after": "C:\\Projects\\NSCM\\Doc\\recon",
+      "same": true,
+      "env_key": false,
+      "cause": ""
+    },
+    {
+      "key": "e2eOutDir",
+      "before": "C:\\Projects\\NSCM\\Doc\\e2e",
+      "after": "C:\\Projects\\NSCM\\Doc\\e2e",
+      "same": true,
+      "env_key": false,
+      "cause": ""
+    },
+    {
+      "key": "goldenDir",
+      "before": "C:\\Projects\\NSCM\\Doc\\golden",
+      "after": "C:\\Projects\\NSCM\\Doc\\golden",
+      "same": true,
+      "env_key": false,
+      "cause": ""
+    },
+    {
+      "key": "checklistDir",
+      "before": "C:\\Projects\\NSCM\\Doc\\UI_CHECKLIST",
+      "after": "C:\\Projects\\NSCM\\Doc\\UI_CHECKLIST",
+      "same": true,
+      "env_key": false,
+      "cause": ""
+    },
+    {
+      "key": "python",
+      "before": "python",
+      "after": "python",
+      "same": true,
+      "env_key": false,
+      "cause": ""
+    },
+    {
+      "key": "powershell",
+      "before": "powershell",
+      "after": "powershell",
+      "same": true,
+      "env_key": false,
+      "cause": ""
+    },
+    {
+      "key": "node",
+      "before": "node",
+      "after": "node",
+      "same": true,
+      "env_key": false,
+      "cause": ""
+    },
+    {
+      "key": "claude",
+      "before": "C:\\Users\\LG\\.vscode\\extensions\\anthropic.claude-code-2.1.333-win32-x64\\resources\\native-binary\\claude.exe",
+      "after": "claude",
+      "same": false,
+      "env_key": true,
+      "cause": "Claude CLI 자동 선택 결과가 바뀜(설치된 Claude Code 확장 2.1.333 → claude). 계산식 차이 아님. 후보 = C:\\Users\\LG\\.local\\bin\\claude.exe = ? ; C:\\Users\\LG\\.vscode\\extensions\\anthropic.claude-code-2.1.330-win32-x64\\resources\\native-binary\\claude.exe = ? ; C:\\Users\\LG\\.vscode\\extensions\\anthropic.claude-code-2.1.331-win32-x64\\resources\\native-binary\\claude.exe = ? ; C:\\Users\\LG\\.vscode\\extensions\\anthropic.claude-code-2.1.332-win32-x64\\resources\\native-binary\\claude.exe = ? ; C:\\Users\\LG\\.vscode\\extensions\\anthropic.claude-code-2.1.333-win32-x64\\resources\\native-binary\\claude.exe = ? ; C:\\Users\\LG\\.vscode\\extensions\\anthropic.claude-code-2.1.334-win32-x64\\resources\\native-binary\\claude.exe = ? ; C:\\Users\\LG\\.vscode\\extensions\\anthropic.claude-code-2.1.335-win32-x64\\resources\\native-binary\\claude.exe = ?"
+    },
+    {
+      "key": "claudeModel",
+      "before": "",
+      "after": "",
+      "same": true,
+      "env_key": false,
+      "cause": ""
+    },
+    {
+      "key": "modelList",
+      "before": [
+        {
+          "id": "claude-opus-5-5",
+          "label": "Opus 5.5"
+        },
+        {
+          "id": "claude-fable-5-1",
+          "label": "Fable 5.1"
+        },
+        {
+          "id": "claude-sonnet-5-5",
+          "label": "Sonnet 5.5"
+        },
+        {
+          "id": "claude-haiku-5-5",
+          "label": "Haiku 5.5"
+        },
+        {
+          "id": "opus",
+          "label": "opus (최신 Opus 별칭)"
+        },
+        {
+          "id": "sonnet",
+          "label": "sonnet (최신 Sonnet 별칭)"
+        },
+        {
+          "id": "haiku",
+          "label": "haiku (최신 Haiku 별칭)"
+        }
+      ],
+      "after": [
+        {
+          "id": "claude-opus-5-5",
+          "label": "Opus 5.5"
+        },
+        {
+          "id": "claude-fable-5-1",
+          "label": "Fable 5.1"
+        },
+        {
+          "id": "claude-sonnet-5-5",
+          "label": "Sonnet 5.5"
+        },
+        {
+          "id": "claude-haiku-5-5",
+          "label": "Haiku 5.5"
+        },
+        {
+          "id": "opus",
+          "label": "opus (최신 Opus 별칭)"
+        },
+        {
+          "id": "sonnet",
+          "label": "sonnet (최신 Sonnet 별칭)"
+        },
+        {
+          "id": "haiku",
+          "label": "haiku (최신 Haiku 별칭)"
+        }
+      ],
+      "same": true,
+      "env_key": false,
+      "cause": ""
+    },
+    {
+      "key": "permissionMode",
+      "before": "bypassPermissions",
+      "after": "bypassPermissions",
+      "same": true,
+      "env_key": false,
+      "cause": ""
+    },
+    {
+      "key": "language",
+      "before": "ko",
+      "after": "ko",
+      "same": true,
+      "env_key": false,
+      "cause": ""
+    },
+    {
+      "key": "claudeDelay",
+      "before": 6000,
+      "after": 6000,
+      "same": true,
+      "env_key": false,
+      "cause": ""
+    },
+    {
+      "key": "agentDriver",
+      "before": "claude-cli",
+      "after": "claude-cli",
+      "same": true,
+      "env_key": false,
+      "cause": ""
+    },
+    {
+      "key": "agentModel",
+      "before": "claude-opus-5-5",
+      "after": "claude-opus-5-5",
+      "same": true,
+      "env_key": false,
+      "cause": ""
+    },
+    {
+      "key": "excludeScreens",
+      "before": [
+        "^DM0\\d+"
+      ],
+      "after": [
+        "^DM0\\d+"
+      ],
+      "same": true,
+      "env_key": false,
+      "cause": ""
+    },
+    {
+      "key": "envFiles",
+      "before": [
+        ".env.asis",
+        "tools/AsisFacts/asisfacts.json",
+        "tools/TobeFacts/tobefacts.json",
+        "tools/Harness/harness.json",
+        ".claude/settings.json",
+        "tools/DbConn/dbconn.json"
+      ],
+      "after": [
+        ".env.asis",
+        "tools/AsisFacts/asisfacts.json",
+        "tools/TobeFacts/tobefacts.json",
+        "tools/Harness/harness.json",
+        ".claude/settings.json",
+        "tools/DbConn/dbconn.json"
+      ],
+      "same": true,
+      "env_key": false,
+      "cause": ""
+    }
+  ]
+}

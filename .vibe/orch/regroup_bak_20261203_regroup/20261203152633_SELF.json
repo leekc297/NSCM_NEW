@@ -1,0 +1,31 @@
+{
+  "id": "20261203152633_SELF",
+  "at": "2026-12-03T15:26:33+09:00",
+  "ms": 1796279193941,
+  "source": "self",
+  "status": "pending",
+  "sig": "base tpl 파일 초안 n개가 원문 변경 뒤 갱신 안 됨",
+  "title": "BASE-TPL 파일 초안 2개가 원문 변경 뒤 갱신 안 됨",
+  "evidence": "15:22 make_tpl_draft.py --verify 21/23. FAIL 파일은 tools/Harness/rules/improve_discover_ignore.csv(원문 aa694993ddd3, 초안 17357fc589b4)와 tools/Harness/rules/vmo_work_areas.csv(원문 26b8483b4668, 초안 04becace5675)",
+  "targets": [
+    "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/improve_discover_ignore.csv",
+    "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/vmo_work_areas.csv",
+    "Doc/vm_multi_project/p3/tpl_draft/manifest_tpl.json"
+  ],
+  "before_after": "초안 sha256 불일치 2개 → make_tpl_draft.py 재생성으로 23/23",
+  "verify": "python -u Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py --verify 지금 값 21/23 RESULT FAIL. 기대 23/23 RESULT PASS",
+  "rollback": "tpl_draft 폴더 이전 판 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202221533_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796288491888,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

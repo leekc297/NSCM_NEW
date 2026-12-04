@@ -1,0 +1,14 @@
+{
+ "at": "2026-12-03 19:12:57",
+ "screens": 1,
+ "fingerprint": "ae8146cd07f3d940cfc761a4956cd451efd95911",
+ "totals": {
+  "L5": 0,
+  "L6": 0
+ },
+ "clusters": [],
+ "cluster_count": 0,
+ "ignored": {},
+ "l6_unmeasured": [],
+ "tool": "tools/Harness/verify/lockfacts_scan.py"
+}

@@ -3,7 +3,7 @@
   "at": "2026-12-01T11:00:38+09:00",
   "ms": 1796090438704,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "scpn testcasesn 문서의 .csv n곳",
   "title": "SCP0096 TestCases4 문서의 «.csv» 38곳",
   "evidence": "make_docs.py SCP0096 반영 뒤 출력: 0.개요 «.csv» 39, 41행(2곳), 테스트 «.csv» 31~637행(36곳)",
@@ -18,10 +18,133 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T17:10:46+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T17:14:28+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4483, FAIL 0)(시험 다시 잼: VM 밖 파일 변경: cl), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1710"
+    },
+    {
+      "at": "2026-12-03T17:14:33+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T17:24:30+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4486, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T17:24:30+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 17:15~17:17. py_compile 통과. make_docs.py SCP0096 임시 생성 후 TestCases4 .csv 셀 40 → 0(0.개요 B39, B41 2셀 + 테스트 시트 38셀). 시트 행 수 반영 전후 같음(0.개요 43, 테스트 640, 권한·Division 매트릭스 9, 권한·Division 차이 목록 16, 자동검증 전용 70, 커버리지 대조 12). 바뀐 문장 예: B39 '정합검증 원장의 연결 행 판정: ...', AQ633 '키 전체 목록 이관 누락 키 목록', W317 '별칭 · 변경 50개 파일 · 대상 목록 밖 변경 41개: Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_TestCases4_v1.0.xlsx.style.csv, Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_UI분석서_v1.0.xlsx.style.csv, Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_화면설계서_v1.0.xlsx.style.csv, Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/make_testcases.py.style.csv, Doc/_doc_style/make_testcases_head.py.style.csv",
+      "log": ".vibe\\logs\\2026-12-03T17-14-34_20261201110038SELF_claude_orch.log",
+      "sec": 212,
+      "costUsd": 1.5280566999999998,
+      "files": [
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_TestCases4_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_UI분석서_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_화면설계서_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_common/CLOUD_USER_ERROR_LIST_20261123.sql",
+        "tools/Analysis/verify_query/verify_query.py",
+        "tools/CloudPkg/cloud_pkg.py",
+        "tools/Docs/make_testcases.py",
+        "tools/Harness/prompts/vmo_work_facts.md",
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "Doc/_doc_style/make_testcases.py.style.csv",
+        "Doc/_doc_style/make_testcases_head.py.style.csv",
+        "_artifacts/_tmp/count_csv_tc.py",
+        "_artifacts/_tmp/sample_tc.py",
+        "_artifacts/_tmp/tc_csv_after/SCP0096_ShipmentWorkingDayOSP_GAP_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_after/SCP0096_ShipmentWorkingDayOSP_TestCases4_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_after/SCP0096_ShipmentWorkingDayOSP_UI분석서_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_after/SCP0096_ShipmentWorkingDayOSP_화면설계서_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_after/count.txt",
+        "_artifacts/_tmp/tc_csv_after/log.txt",
+        "_artifacts/_tmp/tc_csv_after/sample.txt",
+        "_artifacts/_tmp/tc_csv_after2/SCP0096_ShipmentWorkingDayOSP_GAP_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_after2/SCP0096_ShipmentWorkingDayOSP_TestCases4_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_after2/SCP0096_ShipmentWorkingDayOSP_UI분석서_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_after2/SCP0096_ShipmentWorkingDayOSP_화면설계서_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_after2/count.txt",
+        "_artifacts/_tmp/tc_csv_after2/log.txt",
+        "_artifacts/_tmp/tc_csv_after2/make_testcases_head.py",
+        "_artifacts/_tmp/tc_csv_after2/sample.txt",
+        "_artifacts/_tmp/tc_csv_after2/style.txt",
+        "_artifacts/_tmp/tc_csv_after2/style_head.txt",
+        "_artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_GAP_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_TestCases4_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_UI분석서_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_화면설계서_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_before/count.txt",
+        "_artifacts/_tmp/tc_csv_before/log.txt",
+        "_artifacts/_tmp/vmo723/after.json",
+        "_artifacts/_tmp/vmo723/after4.json",
+        "_artifacts/_tmp/vmo723/before.json",
+        "_artifacts/_tmp/vmo723/before4.json",
+        "_artifacts/_tmp/vmo723/run_after.txt",
+        "_artifacts/_tmp/vmo723/run_after4.txt",
+        "_artifacts/_tmp/vmo723/run_before.txt",
+        "_artifacts/_tmp/vmo723/run_before4.txt",
+        "_artifacts/_tmp/vmo723/st_after.txt",
+        "_artifacts/_tmp/vmo723/st_before.txt"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261130220900_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796285405661,
+  "autoFp": "82d25645bb",
+  "applyStartMs": 1796285673512,
+  "aiEndMs": 1796285886774,
+  "verifyJudge": {
+    "at": "2026-12-03T17:18:12+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4486, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1710",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796286270460,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Docs/make_docs.py SCP0096 --out-design/--out-analysis/--out-test _artifacts/_tmp/tc_csv_after2 (17:17:12~17:17:18) 뒤 _artifacts/_tmp/count_csv_tc.py 로 TestCases4 전 시트 셀의 .csv 표기 계수: 반영 전(_artifacts/_tmp/tc_csv_before, 17:15:18) 'TOTAL SCP0096_ShipmentWorkingDayOSP_TestCases4_v1.0.xlsx 40' → 반영 뒤 'TOTAL SCP0096_ShipmentWorkingDayOSP_TestCases4_v1.0.xlsx 0'. %TEMP% 쓰기는 세션 권한(작업 폴더 밖 차단)에 막혀 저장소 안 임시 폴더 _artifacts/_tmp 사용"
+      }
+    ],
+    "changed_files": [
+      "tools/Docs/make_testcases.py"
+    ],
+    "verify_result": "2026-12-03 17:15~17:17. py_compile 통과. make_docs.py SCP0096 임시 생성 후 TestCases4 .csv 셀 40 → 0(0.개요 B39, B41 2셀 + 테스트 시트 38셀). 시트 행 수 반영 전후 같음(0.개요 43, 테스트 640, 권한·Division 매트릭스 9, 권한·Division 차이 목록 16, 자동검증 전용 70, 커버리지 대조 12). 바뀐 문장 예: B39 '정합검증 원장의 연결 행 판정: ...', AQ633 '키 전체 목록 이관 누락 키 목록', W317 '별칭(컬럼 별칭표) 적용 후'. doc_style.py: HEAD 판 위반 63 → 지금 판 위반 63(새 위반 0). CR 수 HEAD 0, 지금 0(줄 끝 변화 없음).",
+    "note": "변경: (1) biz_words() 와 CSV_WORD 대응표 추가. 경로 포함 .csv 이름을 업무 말로 바꾸고, 대응표에 없는 이름은 '<이름> 목록', *.order.csv 는 '정렬 골든'으로 바꿈. (2) write_tc_sheet 셀 값과 Plain.row 셀 값에 적용. (3) 0.개요 '원천' 칸을 '라벨 (N행)'으로 바꿔 경로를 뺌. (4) 0.개요 '자동검증 결과' 설명의 경로 괄호를 지움(중복 '정합검증 원장(정합검증 원장)' 방지). 임시 산출물은 _artifacts/_tmp/tc_csv_before, tc_csv_after, tc_csv_after2 와 측정 스크립트 count_csv_tc.py, sample_tc.py 에 있음. 추가 확인 후보: 같은 실행의 화면설계서, UI분석서, GAP 문서의 .csv 표기 수는 반영 전 미측정이고 이번 대상 밖이라 고치지 않음."
+  },
+  "snap": "prop_20261201110038_SELF"
 }

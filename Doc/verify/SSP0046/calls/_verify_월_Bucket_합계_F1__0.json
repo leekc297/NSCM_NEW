@@ -7,8 +7,8 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 177,
-  "at": "2026-12-02T05:50:31.397Z",
+  "dur": 175,
+  "at": "2026-12-03T13:22:57.503Z",
   "user": "minyonglee1",
   "test": "월 Bucket 합계(F1)"
  },
@@ -20,8 +20,8 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 207,
-  "at": "2026-12-02T05:50:31.438Z",
+  "dur": 192,
+  "at": "2026-12-03T13:22:57.506Z",
   "user": "minyonglee1",
   "test": "월 Bucket 합계(F1)"
  }

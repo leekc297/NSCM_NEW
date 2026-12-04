@@ -3,7 +3,7 @@
   "at": "2026-12-01T16:17:55+09:00",
   "ms": 1796109475499,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "asis_live_screen.py 의 단계별 목록 정규식이 도구의 진입 이벤트와 다름",
   "title": "asis_live_screen.py 의 단계별 목록 정규식이 도구의 진입 이벤트와 다름",
   "evidence": "asis_live_screen.py:169~176 RUN_KIND. input: 목록에서 빠진 동적 분기 366건(.Changed 269, _Changed 76, .EditChange 14, .CellChanged 3, ActiveSheetChanging 2, ActiveSheetChanged 2), 이 중 323건은 어느 단계 목록에도 없음. 목록에 있으나 도구 대상이 아닌 1980건(SHEET 축 1968, TextChanged 7, SelectionChanged 5). event: ClipboardPasting 2건(SCP0046), TopChange 1건(SCP0104). 2026-12-01 why.py 출력",
@@ -18,10 +18,102 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T17:10:36+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T17:14:10+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4483, FAIL 0)(시험 다시 잼: VM 밖 파일 변경: cl), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1710"
+    },
+    {
+      "at": "2026-12-03T17:14:14+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T17:15:54+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: asis_live_screen.py:175~176 에서 input·event 가 이미 정규식 대신 각 단계 도구 targets() 분기 ID 기준(stage_targets 181행, stage_lists 199행)임. 2026-12-03 VMO 20261201103044_SELF 가 반영함. 이 개선안의 before_after(목록을 도구 진입 기준으로 만). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-03T17:24:21+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4486, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T17:24:22+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 17:15 실행. v_1755_stage.py 출력 screens 145 of 145, mismatch 0, read_fail 0, input 목록 721/도구 대상 832, event 383/522(목록 밖 분기는 정적·정적 우선이라 목록 대상 아님). python -m py_compile tools/AsisLive/asis_live_screen.py 결과 compile_ok. 반영 전 → 반영 뒤 = 같은 값(파일 변경 없음, 이미 반영된 상태에서 1회 측정) · 변경 16개 파일 · 대상 목록 밖 변경 12개: Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_UI분석서_v1.0.xlsx.style.csv, Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_화면설계서_v1.0.xlsx.style.csv, _artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_GAP_v1.0.xlsx, _artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_TestCases4_v1.0.xlsx, _artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_UI분석서_v1.0.xlsx, _artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_화면설계서_v1.0.xlsx",
+      "log": ".vibe\\logs\\2026-12-03T17-14-16_20261201161755SELF_claude_orch.log",
+      "sec": 90,
+      "costUsd": 0.6304639,
+      "files": [
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_UI분석서_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_화면설계서_v1.0.xlsx.style.csv",
+        "Doc/verify/_common/CLOUD_USER_ERROR_LIST_20261123.sql",
+        "tools/Harness/prompts/vmo_work_facts.md",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "_artifacts/_tmp/count_csv_tc.py",
+        "_artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_GAP_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_TestCases4_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_UI분석서_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_화면설계서_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_before/count.txt",
+        "_artifacts/_tmp/tc_csv_before/log.txt",
+        "_artifacts/_tmp/vmo723/before.json",
+        "_artifacts/_tmp/vmo723/run_before.txt",
+        "_artifacts/_tmp/vmo723/st_before.txt",
+        "_artifacts/_vq_selftest_before.txt"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261201015106_SELF",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261201103044_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796285403031,
+  "autoFp": "82d25645bb",
+  "applyStartMs": 1796285654978,
+  "aiEndMs": 1796285746071,
+  "verifyJudge": {
+    "at": "2026-12-03T17:15:54+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4486, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1710",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796286261950,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u C:/Users/LG/AppData/Local/Temp/v_1755_stage.py: scenarios_src.csv 가 있는 145화면 전부에서 unit_of 로 동적 분기를 만들고 stage_lists 를 불러, input·event 목록이 (도구 targets() 분기 ID ∩ 동적 분기)와 같은지 비교함. 출력 'screens 145 of 145', 'input list/targets [721, 832] event list/targets [383, 522]', 'mismatch 0', 'read_fail 0'"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-03 17:15 실행. v_1755_stage.py 출력 screens 145 of 145, mismatch 0, read_fail 0, input 목록 721/도구 대상 832, event 383/522(목록 밖 분기는 정적·정적 우선이라 목록 대상 아님). python -m py_compile tools/AsisLive/asis_live_screen.py 결과 compile_ok. 반영 전 → 반영 뒤 = 같은 값(파일 변경 없음, 이미 반영된 상태에서 1회 측정)",
+    "note": "asis_live_screen.py:175~176 에서 input·event 가 이미 정규식 대신 각 단계 도구 targets() 분기 ID 기준(stage_targets 181행, stage_lists 199행)임. 2026-12-03 VMO 20261201103044_SELF 가 반영함. 이 개선안의 before_after(목록을 도구 진입 기준으로 만듦)가 이미 충족돼 파일을 고치지 않음. 대조 스크립트는 저장소 밖 %TEMP%/v_1755_stage.py 에 둠"
+  },
+  "snap": "prop_20261201161755_SELF"
 }

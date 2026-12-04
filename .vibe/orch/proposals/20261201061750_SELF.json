@@ -1,27 +1,41 @@
 {
-  "id": "20261201061750_SELF",
-  "at": "2026-12-01T06:17:50+09:00",
-  "ms": 1796073470928,
-  "source": "self",
-  "status": "pending",
-  "sig": "toolhealth_scan tn 값 추적 taint 이 이름만 보아 다른 함수의 변수까지 argv 값으로 봄",
-  "title": "toolhealth_scan T6: 값 추적(taint)이 이름만 보아 다른 함수의 변수까지 argv 값으로 봄",
-  "evidence": "asis_live_scen_src.py 호출 추적 taint 에 a, argv, c, cg, cm, e, ename, es, g, guard, ids, k, k_, m, method, mid, names, obs, out, parts, r, real, roots, s, sid, todo, tr, v, x 가 들어감. out 은 resolve 안의 for x in s: if x not in out: out.append(x) 로 bad 가 됨. 저장소 밖 사본에서 taint 를 (함수, 이름)으로 나눈 결과 112 → 114개(tools/AsisLive/asis_live_scen_run.py argv 1664 쓰기 1681, tools/Harness/verify/combo_oracle.py argv 857 쓰기 1326), 사라진 파일 0. scen_src.py 는 이 사본에서도 안 나옴(남은 경로의 원인은 미확인).",
-  "targets": [
-    "tools/Harness/verify/toolhealth_scan.py"
-  ],
-  "before_after": "전: taint 는 이름 집합. 후: taint 를 (함수, 이름)으로 바꾸고 보이는 범위는 같은 함수, 바깥 함수, 모듈 맨 위. 추가로 scen_src.py 가 남는 경로(함수 인자, 파일을 읽은 값을 도는 for)를 확인하고 막을지 정함.",
-  "verify": "안에 적힌 한 함수 표본이 나옴, scen_src.py 가 나옴, 사라진 파일 0건, 새로 나온 파일 원문 확인, 기존 selftest ALL PASS.",
-  "rollback": "toolhealth_scan.py 를 반영 전 .bak 으로 되돌림",
-  "impact": "fix",
-  "level": "",
-  "levelWhy": "",
-  "incident": "",
-  "screen": "",
-  "history": [],
-  "self": true,
-  "check": "FU",
-  "selfKey": "FU|20261201014325_SELF_2",
-  "kind": "fix",
-  "waitNote": ""
+ "id": "20261201061750_SELF",
+ "at": "2026-12-01T06:17:50+09:00",
+ "ms": 1796073470928,
+ "source": "self",
+ "status": "pending",
+ "sig": "toolhealth_scan tn 값 추적 taint 이 이름만 보아 다른 함수의 변수까지 argv 값으로 봄",
+ "title": "toolhealth_scan T6: 값 추적(taint)이 이름만 보아 다른 함수의 변수까지 argv 값으로 봄",
+ "evidence": "asis_live_scen_src.py 호출 추적 taint 에 a, argv, c, cg, cm, e, ename, es, g, guard, ids, k, k_, m, method, mid, names, obs, out, parts, r, real, roots, s, sid, todo, tr, v, x 가 들어감. out 은 resolve 안의 for x in s: if x not in out: out.append(x) 로 bad 가 됨. 저장소 밖 사본에서 taint 를 (함수, 이름)으로 나눈 결과 112 → 114개(tools/AsisLive/asis_live_scen_run.py argv 1664 쓰기 1681, tools/Harness/verify/combo_oracle.py argv 857 쓰기 1326), 사라진 파일 0. scen_src.py 는 이 사본에서도 안 나옴(남은 경로의 원인은 미확인).",
+ "targets": [
+  "tools/Harness/verify/toolhealth_scan.py"
+ ],
+ "before_after": "전: taint 는 이름 집합. 후: taint 를 (함수, 이름)으로 바꾸고 보이는 범위는 같은 함수, 바깥 함수, 모듈 맨 위. 추가로 scen_src.py 가 남는 경로(함수 인자, 파일을 읽은 값을 도는 for)를 확인하고 막을지 정함.",
+ "verify": "안에 적힌 한 함수 표본이 나옴, scen_src.py 가 나옴, 사라진 파일 0건, 새로 나온 파일 원문 확인, 기존 selftest ALL PASS.",
+ "rollback": "toolhealth_scan.py 를 반영 전 .bak 으로 되돌림",
+ "impact": "fix",
+ "level": "",
+ "levelWhy": "",
+ "incident": "",
+ "screen": "",
+ "history": [
+  {
+   "at": "2026-12-03 18:26:24",
+   "by": "사용자",
+   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 묶음 밖"
+  }
+ ],
+ "self": true,
+ "check": "FU",
+ "selfKey": "FU|20261201014325_SELF_2",
+ "kind": "fix",
+ "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+ "park": {
+  "group": "보완",
+  "at": "2026-12-03 18:26:24",
+  "by": "사용자 지시 2026-12-03 재취합",
+  "from": "묶음 밖"
+ },
+ "autoWaitMs": 1801473984264,
+ "autoTried": false
 }

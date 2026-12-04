@@ -53,7 +53,8 @@
   "captures/SYS0007.png"
  ],
  "facts": [
-  "Doc/tobefacts/screens/SYS0007/"
+  "Doc/tobefacts/screens/SYS0007/",
+  "Doc/gen/SYS0007/"
  ],
  "buttons": [
   "groupMgmt:DELETE",

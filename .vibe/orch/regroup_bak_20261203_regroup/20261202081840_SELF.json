@@ -1,0 +1,27 @@
+{
+  "id": "20261202081840_SELF",
+  "at": "2026-12-02T08:18:40+09:00",
+  "ms": 1796167120741,
+  "source": "self",
+  "status": "pending",
+  "sig": "입장 잠금을 잡은 채 중단되면 내용 없는 _run.admit.lock 이 남는 경로 확인",
+  "title": "입장 잠금을 잡은 채 중단되면 내용 없는 _run.admit.lock 이 남는 경로 확인",
+  "evidence": "run_verify.py _admit_loop: 잠금 파일을 빈 내용으로 만든 뒤 내용을 쓰거나 지우기 전에 프로세스가 중단되면 빈 파일이 남고, 읽는 쪽은 JSONDecodeError 를 '다른 화면이 입장 중'으로 처리해 지우지 않음. 소스로만 확인, 로그 사례 미확인. 이번 변경 전부터 있던 코드",
+  "targets": [
+    "tools/Harness/verify/run_verify.py"
+  ],
+  "before_after": "전: 빈 잠금 파일이 남으면 다른 화면이 최대 대기 240분까지 기다림. 후: 만든 지 120초 넘은 빈 잠금 파일은 지우고 다시 시도",
+  "verify": "run_verify.py --selftest 에 121초 지난 빈 _run.admit.lock 삭제, 10초 지난 빈 파일 유지 시험 추가",
+  "rollback": "run_verify.py 백업본 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201072653_INC",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261201204533_INC"
+}

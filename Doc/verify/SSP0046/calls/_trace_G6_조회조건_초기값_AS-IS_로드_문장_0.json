@@ -7,9 +7,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 203,
-  "at": "2026-12-02T05:46:43.558Z",
-  "user": "cnsytchoi",
+  "dur": 169,
+  "at": "2026-12-03T13:21:39.831Z",
+  "user": "minyonglee1",
   "test": "G6 조회조건 초기값 = AS-IS 로드 문장"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 226,
-  "at": "2026-12-02T05:46:43.571Z",
-  "user": "cnsytchoi",
+  "dur": 191,
+  "at": "2026-12-03T13:21:39.834Z",
+  "user": "minyonglee1",
   "test": "G6 조회조건 초기값 = AS-IS 로드 문장"
  }
 ]

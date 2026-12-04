@@ -7,9 +7,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 219,
-  "at": "2026-12-02T05:43:46.286Z",
-  "user": "bindy122678",
+  "dur": 167,
+  "at": "2026-12-03T13:18:12.183Z",
+  "user": "minyonglee1",
   "test": "W4 D3 행 조건부 잠금 = AS-IS lock_rules"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 244,
-  "at": "2026-12-02T05:43:46.297Z",
-  "user": "bindy122678",
+  "dur": 181,
+  "at": "2026-12-03T13:18:12.187Z",
+  "user": "minyonglee1",
   "test": "W4 D3 행 조건부 잠금 = AS-IS lock_rules"
  },
  {
@@ -33,9 +33,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"81\"}",
   "status": 200,
   "rows": 16,
-  "dur": 90,
-  "at": "2026-12-02T05:43:51.370Z",
-  "user": "bindy122678",
+  "dur": 112,
+  "at": "2026-12-03T13:18:17.357Z",
+  "user": "minyonglee1",
   "test": "W4 D3 행 조건부 잠금 = AS-IS lock_rules"
  },
  {
@@ -43,12 +43,12 @@
   "sheet": "spreadTitle",
   "btn": "SEARCH",
   "url": "http://127.0.0.1:5173/api/SSP0046/spreadTitle/SEARCH/call-proc",
-  "postData": "{\"startYyyymmdd\":\"20261202\",\"endYyyymmdd\":\"20270126\",\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\"}",
+  "postData": "{\"startYyyymmdd\":\"20261203\",\"endYyyymmdd\":\"20270127\",\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\"}",
   "status": 200,
   "rows": 84,
-  "dur": 93,
-  "at": "2026-12-02T05:43:51.376Z",
-  "user": "bindy122678",
+  "dur": 112,
+  "at": "2026-12-03T13:18:17.364Z",
+  "user": "minyonglee1",
   "test": "W4 D3 행 조건부 잠금 = AS-IS lock_rules"
  },
  {
@@ -56,12 +56,12 @@
   "sheet": "Pack Biz",
   "btn": "SEARCH",
   "url": "http://127.0.0.1:5173/api/SSP0046/Pack%20Biz/SEARCH/call-proc",
-  "postData": "{\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\",\"teamId\":\"ALL\",\"customer\":\"ALL\",\"scmSiteId\":\"ALL\",\"plantSiteId\":\"ALL\",\"projectCode\":\"\",\"itemId\":\"\",\"fromYyyymmdd\":\"20261202\",\"toYyyymmdd\":\"20270126\"}",
+  "postData": "{\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\",\"teamId\":\"ALL\",\"customer\":\"ALL\",\"scmSiteId\":\"ALL\",\"plantSiteId\":\"ALL\",\"projectCode\":\"\",\"itemId\":\"\",\"fromYyyymmdd\":\"20261203\",\"toYyyymmdd\":\"20270127\"}",
   "status": 200,
   "rows": 464,
-  "dur": 2610,
-  "at": "2026-12-02T05:43:53.892Z",
-  "user": "bindy122678",
+  "dur": 2664,
+  "at": "2026-12-03T13:18:19.932Z",
+  "user": "minyonglee1",
   "test": "W4 D3 행 조건부 잠금 = AS-IS lock_rules"
  }
 ]

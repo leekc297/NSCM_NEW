@@ -1,0 +1,14 @@
+{
+ "queue": [],
+ "run": null,
+ "last": {
+  "at": "2026-12-03T14:57:16+09:00",
+  "ok": true,
+  "why": "교체 23개 파일",
+  "ms_run": 2578873,
+  "startMs": 1796274857648,
+  "csvMs": 1796276647229.6743,
+  "log": ".vibe/logs/longrun_20261203141417.log",
+  "backup": "C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_longrun\\20261203141417\\prev"
+ }
+}

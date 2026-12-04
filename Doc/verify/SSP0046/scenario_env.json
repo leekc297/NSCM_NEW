@@ -2,7 +2,7 @@
  "menu_id": "SSP0046",
  "asis_id": "SSP0046",
  "area": "SSP",
- "generated": "2026-12-02 14:29:32",
+ "generated": "2026-12-03 21:41:54",
  "division_cond": {
   "present": true,
   "labels": [
@@ -63,9 +63,10 @@
  "popup_conds": [],
  "bucket_cond": "Bucket",
  "observed": {
-  "source": "e2e_results.json 없음",
-  "max_rows_after_search": null,
-  "zero_row_failures": []
+  "source": "e2e_results.json 2026-12-02 15:21 · 행 수 근거 19행",
+  "max_rows_after_search": 464,
+  "zero_row_failures": [],
+  "zero_row_count": 0
  },
  "warnings": []
 }

@@ -23,7 +23,28 @@
   "levelWhy": "파일 정리 1건. 원인 코드(삭제 안이 대상을 복사함)는 11-26 22:47 절과 11-27 11:06 절에서 고쳐져 있음. L3 올림 조건 해당 없음",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 묶음 밖"
+    },
+    {
+      "at": "2026-12-04T07:25:18+09:00",
+      "by": "사용자",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T07:25:18+09:00",
+      "by": "VMO",
+      "what": "반영 대기(작업 모드): DB MODE 라 FE·BE 파일은 실행 hook 이 막음. UI/DB MODE 전환 뒤 반영하거나 사람이 직접 처리(대상 nscm-be/logs/nscm.20261114.log.bak_20261123_self1121.bak_20261127_self1029, nscm-be/logs/nscm.20261114.log.bak_20261123_self1121.bak_20261127_self1245, nscm-be/logs/nscm.20261114.log.bak_20261123_self1129.bak_20261127_self1029 외 3개). 반영 전 사본 안 만듦 · 승인 유지"
+    },
+    {
+      "at": "2026-12-04T11:01:07+09:00",
+      "by": "VMO",
+      "what": "보류 해제: 2026-12-04 사용자 지시 '해서는 안 되는 것만 사용자가 지정, 그 밖은 전부 자동'. 새 기준 자동 반영 대상(.claude 아래 = 권한 확인 없는 반영 세션, BE 로그 사본 = VMO 직접 삭제)"
+    }
+  ],
   "deletes": [
     "nscm-be/logs/nscm.20261114.log.bak_20261123_self1121.bak_20261127_self1029",
     "nscm-be/logs/nscm.20261114.log.bak_20261123_self1121.bak_20261127_self1245",
@@ -40,5 +61,21 @@
   "self": true,
   "check": "S10",
   "selfKey": "S10|belog|nscm.20261114.log.bak_20261123_self1121.bak_20261127_self1029",
-  "kind": "fix"
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-03 18:26:24",
+    "by": "사용자 지시 2026-12-03 재취합",
+    "from": "묶음 밖"
+  },
+  "autoWaitMs": 1801473984264,
+  "autoTried": false,
+  "waitNote": "자동 반영 순서 대기(2026-12-04 사용자 지시 전체 자동)",
+  "approvedWait": {
+    "by": "사용자",
+    "ms": 1796336718450,
+    "why": "반영 대기(작업 모드): DB MODE 라 FE·BE 파일은 실행 hook 이 막음. UI/DB MODE 전환 뒤 반영하거나 사람이 직접 처리(대상 nscm-be/logs/nscm.20261114.log.bak_20261123_self1121.bak_20261127_self1029, nscm-be/logs/nscm.20261114.log.bak_20261123_self1121.bak_20261127_self1245, nscm-be/logs/nscm.20261114.log.bak_20261123_self1129.bak_20261127_self1029 외 3개)",
+    "nextMs": 1796352775795,
+    "tries": 1
+  }
 }

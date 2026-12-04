@@ -1,0 +1,41 @@
+{
+ "id": "20261203141038_SELF",
+ "at": "2026-12-03T14:10:38+09:00",
+ "ms": 1796274638441,
+ "source": "self",
+ "status": "pending",
+ "sig": "검증 업무 규칙 글에 식별자 없이 남은 소스 줄 번호",
+ "title": "검증, 업무 규칙 글에 식별자 없이 남은 소스 줄 번호",
+ "evidence": "반영 뒤 7.VALIDATION 글: SCP0005 'events.csv 970/1082, 1135/1164', SCP0007 '(1284 해제 / 1315 재등록)', SCP0096 'Visible=false(346)', SSP0005 'events 725/821', SSP0022 '?_W_: 1917에서 표시 → 1922에서', SCP0020 'SetSheetHeaderColumn(449)'",
+ "targets": [
+  "tools/Docs/make_docs.py"
+ ],
+ "before_after": "drop_line_no 에 '파일명 N/M', '(N 해제 / M 재등록)', '함수(N)', 'N에서' 형태 줄 번호 제거 추가. 업무 숫자(폭, Width, 회수)는 남김",
+ "verify": "python .vibe/orch/scratch_lineno/measure.py 로 31화면 두 시트 재측정 + compare.py 업무 숫자 손실 0건. 지금 잰 값: 이번 안의 측정 패턴 기준 2건 남음. 식별자 없는 형태는 반영 전 미측정",
+ "rollback": "tools/Docs/make_docs.py 백업본",
+ "impact": "fix",
+ "level": "",
+ "levelWhy": "",
+ "incident": "",
+ "screen": "",
+ "history": [
+  {
+   "at": "2026-12-03 18:26:24",
+   "by": "사용자",
+   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
+  }
+ ],
+ "self": true,
+ "check": "FU",
+ "selfKey": "FU|20261201162929_SELF",
+ "kind": "fix",
+ "autoWaitMs": 1801473984264,
+ "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+ "park": {
+  "group": "보완",
+  "at": "2026-12-03 18:26:24",
+  "by": "사용자 지시 2026-12-03 재취합",
+  "from": "미룬 항목"
+ },
+ "autoTried": false
+}

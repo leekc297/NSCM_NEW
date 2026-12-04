@@ -1,0 +1,29 @@
+{
+  "id": "20261203175427_SELF",
+  "at": "2026-12-03T17:54:27+09:00",
+  "ms": 1796288067452,
+  "source": "self",
+  "status": "pending",
+  "sig": "결정 목록의 옛 행 id 를 지금 id 로 이어 사람 행 닫기",
+  "title": "결정 목록의 옛 행 ID 를 지금 ID 로 이어 사람 행 닫기",
+  "evidence": "wl_linked_closed 는 read_decisions 키를 그대로 비교함. decision_rows 는 remap 으로 옛 ID 를 잇지만 id_bridge 는 row_keys.json 을 쓰므로 게이트 판정 함수에서 부르지 않음",
+  "targets": [
+    "tools/Harness/verify/unverified_resolve.py"
+  ],
+  "before_after": "row_keys.json 을 읽기만 하는 이어 붙이기 함수를 두고 wl_linked_closed 에서 결정 목록 키에 적용",
+  "verify": "test_unverified_gate.py 에 옛 ID 로 결정을 적은 사례 추가 · 반영 전 미측정",
+  "rollback": "함수 원복",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202042754_INC_2",
+  "kind": "fix",
+  "autoWaitMs": 1796289276963,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

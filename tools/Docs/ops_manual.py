@@ -196,6 +196,7 @@ def cmd_prep(a):
         COLS += [{'table': r[0], 'column': r[1], 'type': r[2], 'no': r[3]} for r in db.cur.fetchall()]
     wcsv(os.path.join(d, 'facts', 'columns.csv'), COLS, ['table', 'column', 'type', 'no'])
     db.close()
+    plan['scopeDiff'] = list(um.SCOPE_DIFF)  # 화면 범위 규칙과 사내 메뉴 USE_YN 이 다른 화면(menu_tree 마지막 조회 기준)
     um.wj(os.path.join(d, PLAN), plan)
     um.wj(os.path.join(d, 'content', AUTO), OS.auto_draft(plan, OS.facts(d), key))
     t = plan['template']; st = plan['struct']

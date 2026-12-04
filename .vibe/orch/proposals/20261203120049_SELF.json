@@ -1,0 +1,45 @@
+{
+  "id": "20261203120049_SELF",
+  "at": "2026-12-03T12:00:49+09:00",
+  "ms": 1796266849004,
+  "source": "self",
+  "status": "applied",
+  "sig": "p4_bundle 게이트 5 원장 비교 기준을 지금 재생성 방식에 맞춤",
+  "title": "p4_bundle 게이트 5 원장 비교 기준을 지금 재생성 방식에 맞춤",
+  "evidence": "Doc/vm_multi_project/p4/B1/gate5.json 11:43 SCP0005 원본 2288행, 재생성 1357행, 재생성 1회와 2회는 같음(row_diff 0). B1 이전 코드로 재생성해도 1357행(11:45 실측). 저장된 원장이 지금 ledger.py 재생성과 다른 방식으로 만들어진 것이 원인이고 B1 변경 탓 아님. 이 실패로 B1 파일 203개가 01:21 백업으로 되돌려졌고 12:00 git HEAD 로 복구함",
+  "targets": [
+    "Doc/vm_multi_project/p4/p4_bundle.py"
+  ],
+  "before_after": "gate5 비교 대상: 저장된 원장(original) 대 재생성 1회 → B1 이전 코드(backup)로 재생성한 원장 대 B1 코드로 재생성한 원장. 재생성 1회 대 2회 비교는 유지. 원장 파일은 끝에 원본 사본으로 복원(종전과 같음)",
+  "verify": "python Doc/vm_multi_project/p4/p4_bundle.py 자체 시험 통과, 그리고 B1 게이트 5 를 B1 파일을 되돌리지 않는 확인 모드로 실행해 SCP0005 기준 대 B1 재생성 row_diff 0 확인. 게이트 실패 때 파일 되돌리기가 일어나므로 실행 전 B1 파일 git diff HEAD 0건 확인",
+  "rollback": "p4_bundle.py 를 반영 전 사본으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "게이트 비교 기준 결함. 같은 원인으로 B1 파일 자동 되돌리기 발생",
+  "incident": "",
+  "screen": "SCP0005",
+  "history": [
+    {
+      "at": "2026-12-03T12:00:49+09:00",
+      "by": "claude-code a02a1add",
+      "what": "등록. 1번 안(20261203020147_SELF) 처리 중 게이트 5 실패 원인 확인 결과"
+    },
+    {
+      "at": "2026-12-03T12:01:44+09:00",
+      "by": "S-G5",
+      "what": "세션이 맡음(VMO 자동 반영 8시간 보류)"
+    },
+    {
+      "at": "2026-12-03T12:05:29+09:00",
+      "by": "S-G5",
+      "what": "반영 완료(세션 직접 보완) · 12:04 p4_bundle.py 게이트 5 = 묶음 이전 코드 재생성 대 묶음 코드 재생성 비교로 바꿈, --check 확인 모드 추가. 자체 시험 30/30 통과(12:03). B1 실측 --gates 5 --check 통과: SCP0005 1357/1357, DMF0042 2685/2685, SSP0014 1068/1068 row_diff 0, 바꿔 끼운 파일 203개 복구 conflict 0, 원장 파일 sha256 원본과 같음, B1 파일 git HEAD 와 다름 0"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261203020147_SELF",
+  "kind": "fix",
+  "claimedBy": "S-G5",
+  "waitNote": "",
+  "appliedMs": 1796267129908
+}

@@ -1,0 +1,118 @@
+{
+  "id": "20261204_070354_R12_ALL",
+  "at": "2026-12-04T07:03:54+09:00",
+  "ms": 1796335434465,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S8 개선안 효과: 개선안 반영 뒤 같은 사건 1건: 같은 사유로 막힌 승인 안의 다음 시도 시각 갱신(기존 안 20261201193936_SELF 와 같음, 새",
+  "screen": "",
+  "sig": "R12|S8|20261202092744_INC",
+  "count": 1,
+  "repeat": null,
+  "detail": "개선안 20261202092744_INC 반영 2026-12-04 02:34 · 재발 20261204_065527_R12_ALL",
+  "evidence": {
+    "check": "S8",
+    "key": "S8|20261202092744_INC",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-04T07:11:30+09:00",
+      "by": "VMO",
+      "what": "에이전트 담당 아님: 규칙 R12 은 agentRules(R1, R2, R3, R4, R5, R10, R11, R13, R14) 밖. 사건은 열린 채 둠"
+    },
+    {
+      "at": "2026-12-04T07:18:11+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 1분(시한 60분). 담당(자가진단 진단)에게 넘김. 진단 결과 개선안 2건 등록"
+    },
+    {
+      "at": "2026-12-04T08:51:50+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "열린 일 장부: 마지막 기록 뒤 91분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(2번째)"
+    },
+    {
+      "at": "2026-12-04T08:57:06+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-04T08:58:23+09:00",
+      "by": "VMO",
+      "grade": "A",
+      "what": "조치: 원인 확인 끝. 결함 orch-improve.js:1052 반영 중 분기는 개선안 20261204071809_SELF(selfKey S8|20261202092744_INC, pending)가 고침. 기다림 사유: 개선안 20261204071809_SELF 진행(BATCH JOB B20261202_110738xxxx 마무리 뒤 일괄). 다시 넘김 원인 = orch-improve.js:118 linkIncidents 가 S8 selfKey 사건을 잇지 않아 handler.ref 빈 값. 새 개선안 1건 올림"
+    },
+    {
+      "at": "2026-12-04T08:58:59+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 재발 결함은 orch-improve.js:1052 반영 중 분기(if (pumping) return '')이고 같은 결함 안 20261204071809_SELF(selfKey S8|20261202092744_INC, pending, BATCH JOB B20261202_110738xxxx 대기)가 있음. 사건이 60분마다 다시 넘겨진 원인은 orch-improve.js:118-127 linkIncidents 가 pr.incident 와 S13 U<n> 서명만 잇고 S8 selfKey('R12|'+selfKey == 사건 sig)는 잇 · 개선안 등록 20261204085857_INC(자동 반영 순서 대기) · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261204085859_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-04T08-57-10_claude_orch.log",
+      "sec": 105,
+      "turns": 24,
+      "costUsd": 1.0695729999999999,
+      "files": []
+    }
+  ],
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261204085857_INC",
+    "at": "2026-12-04T08:58:59+09:00"
+  },
+  "progressAt": "2026-12-04T08:58:59+09:00",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "재발 결함은 orch-improve.js:1052 반영 중 분기(if (pumping) return '')이고 같은 결함 안 20261204071809_SELF(selfKey S8|20261202092744_INC, pending, BATCH JOB B20261202_110738xxxx 대기)가 있음. 사건이 60분마다 다시 넘겨진 원인은 orch-improve.js:118-127 linkIncidents 가 pr.incident 와 S13 U<n> 서명만 잇고 S8 selfKey('R12|'+selfKey == 사건 sig)는 잇지 않아 사건 handler.ref 가 '' 로 남고, orch-worklist.js:85-108 이 기다림 사유를 찾지 못한 것임",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "사건 파일, 개선안 20261204071809_SELF, 20261204075340_INC, 20261202092744_INC, 20261201120856_SELF, orch-improve.js:118-127, 1051-1053, orch-worklist.js:48-62, 85-95 읽기",
+        "result": "원인 위와 같이 확인. orch-improve.js:1052 결함 코드 그대로 남음(08:57 확인)"
+      },
+      {
+        "grade": "A",
+        "what": "사건 20261204_070354_R12_ALL 에 조치 기록 추가, handler.ref = 20261204071809_SELF, progressAt 갱신",
+        "result": "08:58:23 기록. actions 5건, JSON 다시 읽기 성공"
+      }
+    ],
+    "changed_files": [
+      ".vibe/orch/incidents/20261204_070354_R12_ALL.json"
+    ],
+    "verify": "2026-12-04 08:58:23 python json.load 로 사건 파일 다시 읽기 성공(json ok). 코드 수정은 C 등급이라 미실행",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "자가진단 S8 개선안을 같은 서명 사건(R12|S8|<id>)에 잇지 않아 사건이 기다림 사유 없이 60분마다 다시 넘겨지는 결함",
+      "evidence": "orch-improve.js:118-127 linkIncidents 연결 조건 = pr.incident 일치 또는 /^R12\\|S13\\|(U\\d+)\\|/ 만. 개선안 20261204071809_SELF selfKey 'S8|20261202092744_INC', incident '' · 사건 20261204_070354_R12_ALL sig 'R12|S8|20261202092744_INC', handler.ref ''(08:57 읽음) · 사건 actions 08:51:50 '조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(2번째)'. 상태 조건 /^(open|need-user)$/ 이라 acting 사건도 빠짐",
+      "targets": [
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_orch_improve.js"
+      ],
+      "before_after": "linkIncidents: S13 U<n> 와 incident 일치만 잇기 → 추가로 pr.selfKey 가 있고 사건 sig === 'R12|'+pr.selfKey 이면 잇기, 상태 조건에 acting 추가. t_orch_improve.js 에 selfKey 'S8|X' 개선안 등록 시 sig 'R12|S8|X' 사건 handler.ref 가 그 안 id 로 바뀌는 사례와, sig 'R12|S8|Y' 사건은 바뀌지 않는 사례 추가",
+      "verify": "node tools/VibeManager/test/t_orch_improve.js 와 test/run_all.js 통과. 지금 잰 값: 사건 20261204_070354_R12_ALL handler.ref '' (08:57, 이번에 수기로 채움). 기대값: 반영 뒤 새 S8 사건에 개선안이 붙으면 handler.ref 가 자동으로 채워짐. 장부 대기 판정은 20261201120856_SELF 반영이 함께 필요",
+      "rollback": "orch-improve.js, t_orch_improve.js 를 반영 전 백업으로 되돌림",
+      "impact": "fix",
+      "level": "L2",
+      "levelWhy": "linkIncidents 연결 조건 1곳 결함이 사건 1건(20261204_070354_R12_ALL)의 다시 넘김 2번으로 나타남. 이 함수를 고친 뒤 다시 난 기록은 없어 L3 조건 해당 없음. 장부 쪽 20261201120856_SELF 와 원인 일부만 같아 dupOf 없음"
+    },
+    "followups": [
+      {
+        "title": "개선안 20261204075340_INC 가 20261204071809_SELF 와 같은 안인데 dupOf 없이 따로 pending",
+        "evidence": "20261204075340_INC title '(20261204071809_SELF 와 같음)', before_after '20261204071809_SELF 와 같음', dupOf null, status pending(08:57 읽음)",
+        "targets": [
+          ".vibe/orch/proposals/20261204075340_INC.json"
+        ],
+        "before_after": "pending 두 건 → 20261204075340_INC 에 dupOf 20261204071809_SELF 적고 반영 대상에서 뺌",
+        "verify": "open_proposals.md 에 orch-improve.js 반영 중 분기 안이 1건만 남는지 확인. 지금 2건(241, 242줄)",
+        "rollback": "dupOf 필드 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "proposal": "20261204085857_INC"
+}

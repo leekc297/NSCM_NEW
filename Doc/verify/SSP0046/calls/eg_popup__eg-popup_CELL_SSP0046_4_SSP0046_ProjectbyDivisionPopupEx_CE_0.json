@@ -1,0 +1,67 @@
+[
+ {
+  "menu": "SSP0046",
+  "sheet": "titleSet",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/titleSet/SEARCH/call-proc",
+  "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
+  "status": 200,
+  "rows": 0,
+  "dur": 166,
+  "at": "2026-12-03T13:41:38.575Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup CELL SSP0046 #4 SSP0046_ProjectbyDivisionPopupEx CELL:PROJECT_CODE"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "titleSet",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/titleSet/SEARCH/call-proc",
+  "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
+  "status": 200,
+  "rows": 0,
+  "dur": 177,
+  "at": "2026-12-03T13:41:38.577Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup CELL SSP0046 #4 SSP0046_ProjectbyDivisionPopupEx CELL:PROJECT_CODE"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "titleSet",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/titleSet/SEARCH/call-proc",
+  "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"81\"}",
+  "status": 200,
+  "rows": 16,
+  "dur": 116,
+  "at": "2026-12-03T13:41:42.704Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup CELL SSP0046 #4 SSP0046_ProjectbyDivisionPopupEx CELL:PROJECT_CODE"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "spreadTitle",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/spreadTitle/SEARCH/call-proc",
+  "postData": "{\"startYyyymmdd\":\"20261203\",\"endYyyymmdd\":\"20270127\",\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\"}",
+  "status": 200,
+  "rows": 84,
+  "dur": 115,
+  "at": "2026-12-03T13:41:42.705Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup CELL SSP0046 #4 SSP0046_ProjectbyDivisionPopupEx CELL:PROJECT_CODE"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "Pack Biz",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/Pack%20Biz/SEARCH/call-proc",
+  "postData": "{\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\",\"teamId\":\"ALL\",\"customer\":\"ALL\",\"scmSiteId\":\"ALL\",\"plantSiteId\":\"ALL\",\"projectCode\":\"\",\"itemId\":\"\",\"fromYyyymmdd\":\"20261203\",\"toYyyymmdd\":\"20270127\"}",
+  "status": 200,
+  "rows": 464,
+  "dur": 2499,
+  "at": "2026-12-03T13:41:45.113Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup CELL SSP0046 #4 SSP0046_ProjectbyDivisionPopupEx CELL:PROJECT_CODE"
+ }
+]

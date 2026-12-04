@@ -34,6 +34,25 @@ $forceFull = $prompt -match '^\s*!full\b'
 $forceLite = $prompt -match '^\s*!lite\b'
 $p = $prompt -replace '^\s*!(full|lite)\b\s*', ''
 
+# ── 0-1. 판별용 글 $ask (R328, 2026-12-04) ──────────────────────────────────
+# 붙여 넣은 코드 블록, SQL, 로그, 표 줄을 빼고 사람이 쓴 요청 문장만으로 LITE 와 키워드를 판별한다.
+# 남은 글이 없으면 원문($p)으로 판별해 룰 누락을 막는다.
+$ask = $p -replace '(?s)```.*?(```|$)', "`n"
+$ask = $ask -replace '(?s)<pasted_content\b[^>]*>.*?(</pasted_content>|$)', "`n"
+$hangulRe = '[가-힣]'
+$sqlLineRe = '^\s*(?:(?:SELECT|INSERT|UPDATE|DELETE|MERGE|WITH|FROM|WHERE|AND|OR|ON|JOIN|LEFT|RIGHT|INNER|OUTER|FULL|CROSS|GROUP\s+BY|ORDER\s+BY|HAVING|UNION|VALUES|SET|INTO|CREATE|ALTER|DROP|TRUNCATE|BEGIN|END|DECLARE|EXEC|EXECUTE|CALL|COMMIT|ROLLBACK|GRANT|CASE|WHEN|THEN|ELSE|RETURN|IS|AS|LOOP|IF|ELSIF|CURSOR|OPEN|FETCH|CLOSE|PROCEDURE|FUNCTION|PACKAGE)\b|--|/\*|\*/)'
+$logLineRe = '^\s*(?:\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}|\d{2}:\d{2}:\d{2}[.,]\d|\[(?:INFO|WARN|WARNING|ERROR|DEBUG|TRACE|FATAL)\]|(?:INFO|WARN|WARNING|ERROR|DEBUG|TRACE|FATAL)\s|at\s+[\w.$<>]+\(|(?:ORA|PLS|SP2|DPY|TNS)-\d{4,5}:|Caused by:|Exception in |Traceback |File\s+"|\^)'
+$tableLineRe = '^\s*\||\t.*\t'
+$askLines = @($ask -split "\r?\n" | Where-Object {
+  $line = $_
+  if ($line -match $tableLineRe) { return $false }
+  if ($line -match $logLineRe) { return $false }
+  if (($line -cmatch $sqlLineRe -or $line -match ';\s*$') -and $line -notmatch $hangulRe) { return $false }
+  return $true
+})
+$ask = ($askLines -join "`n").Trim()
+if (-not $ask) { $ask = $p }
+
 # 산출물이 생기는 동사 (하나라도 있으면 FULL)
 $actionRe = '만들|생성|작성|수정|변경|추가|삭제|적용|구현|변환|배포|이관|저장해|고쳐|바꿔|재작업|보완|리팩|정정|등록|반영|패치|컴파일|빌드|실행해|돌려|테스트\s*케이스|분석서|설계서|패키지|' +
             '\b(create|implement|add|update|write|refactor|deploy|apply|migrate|fix|modify|change|generate|build|convert|register|patch|rework)\b'
@@ -43,7 +62,7 @@ $questionRe = '\?|뭐|무엇|어디|몇|왜|어떻게|알려|설명|확인만|�
 $isLite = $false
 if ($forceLite) { $isLite = $true }
 elseif ($forceFull) { $isLite = $false }
-elseif ($p.Length -lt 300 -and $p -imatch $questionRe -and $p -inotmatch $actionRe) { $isLite = $true }
+elseif ($ask.Length -lt 300 -and $ask -imatch $questionRe -and $ask -inotmatch $actionRe) { $isLite = $true }
 
 if ($isLite) {
   Write-Output "===== attach-context: [LITE] 질의 모드 ====="
@@ -61,7 +80,7 @@ $attachments += "$v2\anti-simplification.md"
 $attachments += "$cons\TRIGGER_ROUTER.md"
 
 # SQL / DBeaver / INSERT / SP / Oracle (T08/T10/T18/T19)
-if ($p -imatch 'SQL|INSERT|DELETE|UPDATE|DBeaver|ORA-|PLS-|PROC_M|MSG_M|MNU_M|API_M|SHEET_COLUMNS|USER_GR|\bSP\b|PKG_|cursor|MERGE|\bDB\b|PKG|패키지|프로시저|재반영|원복') {
+if ($ask -imatch 'SQL|INSERT|DELETE|UPDATE|DBeaver|ORA-|PLS-|PROC_M|MSG_M|MNU_M|API_M|SHEET_COLUMNS|USER_GR|\bSP\b|PKG_|cursor|MERGE|\bDB\b|PKG|패키지|프로시저|재반영|원복') {
   $triggers += 'T08/T10/T18/T19'
   $attachments += "$v2\hooks\oracle-db-workflow.md"
   $attachments += "$v2\hooks\db-source-refresh-before-work.md"
@@ -71,7 +90,7 @@ if ($p -imatch 'SQL|INSERT|DELETE|UPDATE|DBeaver|ORA-|PLS-|PROC_M|MSG_M|MNU_M|AP
 }
 
 # FE / import / 화면 / Grid / Modal (T04/T05/T06)
-if ($p -imatch 'import|컴포넌트|화면|tsx|모달|Wijmo|Grid|DataGrid|Form|Dropdown|CustomDialog|SearchArea|combo|cascade') {
+if ($ask -imatch 'import|컴포넌트|화면|tsx|모달|Wijmo|Grid|DataGrid|Form|Dropdown|CustomDialog|SearchArea|combo|cascade') {
   $triggers += 'T04/T05/T06'
   $attachments += "$v2\hooks\datagrid-shared-component-mandatory.md"
   $attachments += "$v2\hooks\screen-shell-composition-mandatory.md"
@@ -80,13 +99,13 @@ if ($p -imatch 'import|컴포넌트|화면|tsx|모달|Wijmo|Grid|DataGrid|Form|D
 }
 
 # As-Is 매핑 (T02/T03)
-if ($p -imatch 'as-is|As-Is|매핑|validation|expression|이벤트|핸들러|\.cs\b') {
+if ($ask -imatch 'as-is|As-Is|매핑|validation|expression|이벤트|핸들러|\.cs\b') {
   $triggers += 'T02/T03'
   $attachments += "$v2\hooks\asis-coverage-check.md"
 }
 
 # 신규 화면 생성 (T01)
-if ($p -imatch '화면\s*(생성|추가|신규|만들|개발|작성)|신규\s*화면|신규\s*생성|신규\s*UI|to-be\s*화면|create\s+(new\s+)?(screen|page)|new\s+(screen|page)|add\s+(screen|page)|build\s+page|(DMF|FPF|SCF|SSF|CMF|SPF|MNF|ATF)\d{4}.*(만들|추가|생성|작성|개발|create|build|add)') {
+if ($ask -imatch '화면\s*(생성|추가|신규|만들|개발|작성)|신규\s*화면|신규\s*생성|신규\s*UI|to-be\s*화면|create\s+(new\s+)?(screen|page)|new\s+(screen|page)|add\s+(screen|page)|build\s+page|(DMF|FPF|SCF|SSF|CMF|SPF|MNF|ATF)\d{4}.*(만들|추가|생성|작성|개발|create|build|add)') {
   $triggers += 'T01'
   $attachments += "$cons\UI_MANDATORY_CHECKLIST.md"
   $attachments += "$v2\hooks\ui-work-entry-playbook.md"
@@ -98,7 +117,7 @@ if ($p -imatch '화면\s*(생성|추가|신규|만들|개발|작성)|신규\s*�
 }
 
 # 화면 수정 (T01M)
-if ($p -imatch '보완|(화면|컬럼|column|grid|속성|메타|UI|팝업|popup|modal|모달).*(수정|변경|교체|고쳐|바꿔|재작업|modify|change|update|fix|rework)|(수정|변경|재작업).*(화면|컬럼|column|grid|UI)') {
+if ($ask -imatch '보완|(화면|컬럼|column|grid|속성|메타|UI|팝업|popup|modal|모달).*(수정|변경|교체|고쳐|바꿔|재작업|modify|change|update|fix|rework)|(수정|변경|재작업).*(화면|컬럼|column|grid|UI)') {
   $triggers += 'T01M'
   $attachments += "$cons\UI_MANDATORY_CHECKLIST.md"
   $attachments += "$v2\hooks\ui-work-entry-playbook.md"

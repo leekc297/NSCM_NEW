@@ -11,6 +11,7 @@
 //     M7 값 빠짐 = MISSING_VALUE 오류(rows BASE-TPL 행, text 모드)
 //     M8 모르는 변수 = UNKNOWN_NAME 오류(변수 사전 지정 때), 사전 없으면 값 빠짐 오류
 //     M9 같은 이름: P3 는 덮어쓰지 않고 멈춤(inherit_format.md 17줄). 같은 행 키 = DUP_KEY, 문구는 읽는 순서 BASE → PROJECT. 같은 file 두 항목 = MANIFEST
+//     M10 vibe-merge.js --selftest 22건 표본(S1~S22, 개선안 20261202212523_SELF): lb, RESERVED, EOL_MIXED, DUP_ORD, FRAME_COUNT, LAYER, SEP_MIXED, whole, sha256 대조, detectFormat
 'use strict';
 const path = require('path');
 
@@ -158,6 +159,53 @@ const lay3 = n => (n % 3 === 1 ? 'BASE' : n % 3 === 2 ? 'PROJECT' : 'PACK');
   ok(errCode(() => mergeAll({ files: [{ ...w, file: 'a.txt' }, { ...w, file: 'a.txt' }] }, VALS)) === 'MANIFEST', 'M9 같은 file 두 항목 = MANIFEST');
   // 값 파일: values 칸이 있으면 그 칸만 씀(겉 칸 같은 이름은 안 씀)
   ok(renderText('{{feRoot}}', { feRoot: 'outer', values: { feRoot: 'inner' } }) === 'inner', 'M9 값 파일 values 칸 우선');
+}
+
+// ── M10 vibe-merge.js --selftest 22건 표본(개선안 20261202212523_SELF, 2026-12-03) ──
+{
+  const sha256 = vm.sha256;
+  const vals = { values: { feRoot: 'nscm-fe', 'screen.DMF0004': 'DMF0004' } };
+  const throwsCode = (name, fn, code) => { const c = errCode(fn); ok(c === code, name + ' = ' + code + (c === code ? '' : ' (실제 ' + c + ')')); };
+
+  // text: 값 치환, lb 이스케이프, 바꾼 값 다시 안 훑음
+  ok(renderText('a {{feRoot}} b {{screen.DMF0004}}', vals) === 'a nscm-fe b DMF0004', 'M10 S1 text 치환');
+  ok(renderText('x {{lb}}y}} z', vals) === 'x {{y}} z', 'M10 S2 lb → {{');
+  ok(renderText('{{a}}', { a: '{{feRoot}}' }) === '{{feRoot}}', 'M10 S3 값 안 {{ 다시 안 훑음');
+  ok(renderText(escapeText('p {{{q}} r'), {}) === 'p {{{q}} r', 'M10 S4 escape 왕복 {{{');
+  throwsCode('M10 S5 값 빠짐', () => renderText('{{nope}}', vals), 'MISSING_VALUE');
+  throwsCode('M10 S6 모르는 자리표시(사전)', () => renderText('{{nope}}', vals, { names: ['feRoot'] }), 'UNKNOWN_NAME');
+  throwsCode('M10 S7 형식 아닌 {{', () => renderText('a {{ b', vals), 'BAD_PLACEHOLDER');
+  throwsCode('M10 S8 예약어 lb 값', () => renderText('x', { lb: '{' }), 'RESERVED');
+
+  // text 파일: BOM, CRLF, 끝 줄바꿈 없음
+  const tEntry = { file: 't.md', mode: 'text', layer: 'BASE-TPL', eol: 'CRLF', bom: true, final_newline: false, content: 'L1 {{feRoot}}\r\nL2\r\n' };
+  ok(merge(tEntry, vals).equals(Buffer.concat([BOM, Buffer.from('L1 nscm-fe\r\nL2', 'utf8')])), 'M10 S9 text BOM CRLF 끝 줄바꿈 없음');
+  throwsCode('M10 S10 text 줄바꿈 섞임', () => merge({ ...tEntry, content: 'a\r\nb\n' }, vals), 'EOL_MIXED');
+
+  // rows 왕복: CRLF + BOM + 끝 줄바꿈, 행 순서 복원, BASE-TPL 원문 {{ 이스케이프
+  const orig = Buffer.concat([BOM, Buffer.from('id,v\r\nR1,a\r\nR2,{{x}}\r\nR3,c\r\n', 'utf8')]);
+  const t = orig.subarray(3).toString('utf8');
+  const rg = ['R1', 'R2', 'R3'].map(k => { const s = t.indexOf(k + ','); return { key: k, start: s, end: t.indexOf('\r\n', s) }; });
+  rg[0].layer = 'PROJECT'; rg[1].layer = 'BASE-TPL'; rg[2].layer = 'BASE';
+  const sp = splitRows(orig, rg);
+  const rEntry = { file: 'r.csv', mode: 'rows', frame: sp.frame, layers: sp.layers, ...sp.format };
+  ok(merge(rEntry, vals).equals(orig), 'M10 S11 rows 왕복 바이트 같음');
+  ok(sp.layers.BASE[0].ord === 30 && sp.layers.PROJECT[0].ord === 10, 'M10 S12 rows 계층 순서와 무관하게 ord 순');
+  ok(merge({ ...rEntry, frame: { head: sp.frame.parts[0], sep: '\r\n', tail: sp.frame.parts[3] } }, vals).equals(orig), 'M10 S13 rows {head,sep,tail} 틀');
+  throwsCode('M10 S14 같은 키 두 계층', () => merge({ ...rEntry, layers: { ...sp.layers, PACK: [{ key: 'R1', ord: 40, text: 'z' }] } }, vals), 'DUP_KEY');
+  throwsCode('M10 S15 같은 ord', () => merge({ ...rEntry, layers: { ...sp.layers, PACK: [{ key: 'R9', ord: 20, text: 'z' }] } }, vals), 'DUP_ORD');
+  throwsCode('M10 S16 행 수와 틀 자리 수 차이', () => merge({ ...rEntry, layers: { ...sp.layers, PACK: [{ key: 'R9', ord: 40, text: 'z' }] } }, vals), 'FRAME_COUNT');
+  throwsCode('M10 S17 모르는 계층', () => merge({ ...rEntry, layers: { ...sp.layers, CORE: [] } }, vals), 'LAYER');
+  throwsCode('M10 S18 구분자 2가지', () => splitRows(Buffer.from('[1,2, 3]'), [{ key: 'a', layer: 'BASE', start: 1, end: 2 }, { key: 'b', layer: 'BASE', start: 3, end: 4 }, { key: 'c', layer: 'BASE', start: 6, end: 7 }]), 'SEP_MIXED');
+  throwsCode('M10 S19 원문 줄바꿈 섞임', () => splitRows(Buffer.from('a\r\nb\nc'), []), 'EOL_MIXED');
+
+  // whole: 바이트 그대로(LF, 끝 줄바꿈 없음, 깨진 utf-8 포함)
+  const wb = Buffer.from([0x61, 0x0A, 0xFF, 0x62]);
+  ok(merge({ file: 'w.bin', mode: 'whole', layer: 'PROJECT', content: wb }, vals).equals(wb), 'M10 S20 whole 바이트 그대로');
+  const all = mergeAll({ files: [{ ...rEntry, sha256: sha256(orig) }, { file: 'w.bin', mode: 'whole', content: wb, sha256: '0' }] }, vals);
+  ok(all[0].match === true && all[1].match === false, 'M10 S21 mergeAll sha256 대조');
+  const f = detectFormat(orig);
+  ok(f.bom && f.eol === 'CRLF' && f.final_newline && f.encoding === 'utf-8', 'M10 S22 detectFormat');
 }
 
 console.log(fails ? `SOME FAIL ${fails}/${passes + fails}` : `ALL PASS ${passes}/${passes}`);

@@ -1,0 +1,141 @@
+{
+  "id": "20261203193349_SELF",
+  "at": "2026-12-03T19:33:49+09:00",
+  "ms": 1796294029786,
+  "source": "self",
+  "status": "applied",
+  "sig": "make_tpl_draft.py 기준 파일 개수가 rows/ 폴더 __pycache__ 반영 백업까지 세어 result fail rn",
+  "title": "make_tpl_draft.py 기준 파일 개수가 rows/ 폴더, __pycache__, 반영 백업(.bak_*)까지 세어 RESULT FAIL",
+  "evidence": "make_tpl_draft.py:201-206 의 os.walk(HERE) 가 하위 폴더 전체와 이름에 .bak_ 가 들어간 파일을 셈. 216줄 good 조건은 len(on_disk) == len(got). 19:23:33 실측 '기준 파일 36' 대 manifest 23. 차이 13 = rows/ 11개 + __pycache__/make_tpl_draft.cpython-311.pyc 1개 + make_tpl_draft.py.bak_20261203_self1921 1개. 1차 반영에서 rows, __pycache__ 만 뺀 결과 '기준 파일 24' 로 남음. VMO 는 반영할 때마다 같은 폴더에 make_tpl_draft.py.bak_<태그> 를 새로 만듦 (반영 실패한 20261203090803_SELF 를 고친 안 · 원인 안이 고칠 범위를 rows/ 폴더와 __pycache__ 폴더로만 잡았음. VMO 가 반영 직전에 대상 파일과 같은 폴더에 백업 make_tpl_draft.py.bak_20261203_self1921 을 만들었고(19:23:09 백업 태그 20261203_self1921), make_tpl_draft.py:201-206 수집이 그 백업도 셈. 결과는 고친 뒤 19:23:52 '기준 파일 24', 'RESULT FAIL'. 216줄 조건 len(on_disk) == len(got) 때문에 기대값 23, PASS 는 반영할 때마다 생기는 백업이 남는 한 나올 수 없음. 안이 적은 지금 값 32 도 09:00 기준이라 반영 전 실측 36 과 다름. 19:33:31 폴더 목록: rows/ 11개(.bak_20261203_self1528 3개 포함), __pycache__ 1개, 최상위 .bak_ 1개. 지금 상태 그대로임)",
+  "targets": [
+    "Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py"
+  ],
+  "before_after": "201~206줄 on_disk 수집에서 os.walk 의 _d 에서 '__pycache__' 와 'rows' 폴더(HERE 바로 아래)를 제거하고(_d[:] = [...]), 파일 이름에 '.bak_' 가 들어간 파일을 건너뜀. 기준 파일 36 → 23, RESULT FAIL → PASS",
+  "verify": "python -u Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py --verify 실행. 반영 전 '기준 파일 36', 'RESULT FAIL'(19:23:33 실측, 19:33:31 폴더 목록으로 파일 구성 같음 확인). 반영 뒤 기대 '기준 파일 23', 'RESULT PASS'. 반영 때 새로 생기는 make_tpl_draft.py.bak_<태그> 는 세지 않아야 함",
+  "rollback": "git checkout -- Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 19:33:51",
+      "by": "VMO",
+      "what": "반영 실패한 20261203090803_SELF 의 추가 항목 1건 포함됨: make_tpl_draft.py 기준 파일 개수가 VMO 백업(.bak_*) 파일까지 세어 RESULT FAIL"
+    },
+    {
+      "at": "2026-12-03T19:59:02+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T19:59:07+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 69개 파일 통과, 시험 195/195개 파일 통과(PASS 4681, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:54:20), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1959"
+    },
+    {
+      "at": "2026-12-03T19:59:11+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T20:00:00+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T20:00:00+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. python -u Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py --verify : 반영 전 19:59:33 '기준 파일 39' RESULT FAIL → 반영 뒤 19:59:40 '기준 파일 23' RESULT PASS(목록 일치 True, sha256 23/23). python -m py_compile COMPILE_OK · 변경 13개 파일 · 대상 목록 밖 변경 6개: Doc/vm_multi_project/p3/tpl_draft/rows/manifest_rows.json, Doc/vm_multi_project/p3/tpl_draft/rows/quick.json, Doc/vm_multi_project/p3/tpl_draft/rows/user_checks.json, Doc/vm_multi_project/p3/tpl_draft/rows/user_rules.json, tools/VibeManager/CHANGELOG.md, tools/VibeManager/orchestra.js",
+      "log": ".vibe\\logs\\2026-12-03T19-59-12_20261203193349SELF_claude_orch.log",
+      "sec": 41,
+      "costUsd": 0.5164822,
+      "files": [
+        "Doc/e2e/specs/eg_popup.spec.ts",
+        "Doc/vm_multi_project/p0/asset_class.csv",
+        "Doc/vm_multi_project/p1/gate5_ledger.json",
+        "Doc/vm_multi_project/p3/layers/quick/rows_BASE-TPL.json",
+        "Doc/vm_multi_project/p3/layers/quick/rows_BASE.json",
+        "Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/make_rows_draft.py",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/manifest_rows.json",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/quick.json",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/user_checks.json",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/user_rules.json",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orchestra.js"
+      ]
+    },
+    {
+      "at": "2026-12-03T20:11:56+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 69개 파일 통과, 시험 195/195개 파일 통과(PASS 4683, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202215905_SELF",
+  "kind": "fix",
+  "repairOf": "20261203090803_SELF",
+  "repairRoot": "20261203090803_SELF",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796295540889,
+  "autoFp": "53a4d772fa",
+  "applyStartMs": 1796295551395,
+  "aiEndMs": 1796295593882,
+  "verifyJudge": {
+    "at": "2026-12-03T20:00:00+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261203_self1959",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796295600418,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py --verify 를 반영 전 19:59:33, 반영 뒤 19:59:40 에 실행함. py_compile COMPILE_OK"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 19:59:33 실측 '기준 파일 39', 'RESULT FAIL'. 안이 적은 36 보다 3 많음. 늘어난 원인은 그 사이 생긴 백업 make_tpl_draft.py.bak_20261203_self1959, manifest_tpl.json.bak_20261203_self1956 임. FAIL 원인은 안의 내용과 같음"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "반영 뒤 19:59:40 '기준 파일 23', '목록 일치 True', '합친 결과 sha256 = 원문 23/23', 'RESULT PASS'"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "폴더 최상위 .bak_ 파일 3개(make_tpl_draft.py.bak_20261203_self1921, make_tpl_draft.py.bak_20261203_self1959, manifest_tpl.json.bak_20261203_self1956)가 있는 상태에서 기준 파일 23. 백업 미집계 확인"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py"
+    ],
+    "verify_result": "python -u Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py --verify : 반영 전 19:59:33 '기준 파일 39' RESULT FAIL → 반영 뒤 19:59:40 '기준 파일 23' RESULT PASS(목록 일치 True, sha256 23/23). python -m py_compile COMPILE_OK",
+    "note": "201~209줄 os.walk 에서 _d[:] 로 __pycache__ 와 HERE 바로 아래 rows 를 빼고, 파일 이름에 '.bak_' 가 들어간 파일은 건너뜀. 반영 전 값 39 는 안의 36 이후 생긴 백업 2개(make_tpl_draft.py.bak_20261203_self1959, manifest_tpl.json.bak_20261203_self1956)가 더해진 값임. 다른 반영 중 안 대상 파일은 읽거나 고치지 않음. 전체 시험(run_all.js)은 지시에 따라 실행하지 않음. 걸린 시간은 19:59:33 → 19:59:40 으로 7초, 오래 걸린 단계 없음"
+  },
+  "snap": "prop_20261203193349_SELF",
+  "earlyClosed": "2026-12-03T20:00:00+09:00"
+}

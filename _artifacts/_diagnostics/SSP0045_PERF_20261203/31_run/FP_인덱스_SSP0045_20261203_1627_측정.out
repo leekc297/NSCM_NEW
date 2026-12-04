@@ -1,0 +1,97 @@
+===== [M0] 접속, 인덱스 상태 (IX06 없으면 0행)
+
+DB_NAME
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SESSION_USER
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+NOW
+-------------------
+ZIOUI1
+SYSTEM
+2026-12-03 16:36:01
+
+
+
+INDEX_NAME															 VISIBILIT STATUS     NUM_ROWS LAST_ANALYZED
+-------------------------------------------------------------------------------------------------------------------------------- --------- -------- ---------- ----------------
+COLS
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+IDX01_NERP_FP_DAILY_PRODUCTIOIN_PLAN_H												 VISIBLE   VALID       8130261 2026-11-22 14:41
+PLAN_TYPE
+
+IX01_FP_DAILY_PRODUCTIOIN_PLAN_H												 VISIBLE   VALID       7839838 2026-11-22 14:41
+DIVISION_ID,COMPANY_ID,PLAN_DATE
+
+IX02_FP_DAILY_PRODUCTIOIN_PLAN_H												 VISIBLE   VALID       7839838 2026-11-22 14:41
+UPDATE_TIME,FACTORY_ID,INSTANCE_TYPE,PLAN_TYPE,PLAN_DATE
+
+IX03_FP_DAILY_PRODUCTIOIN_PLAN_H												 VISIBLE   VALID       8177313 2026-11-22 14:41
+PLAN_DATE
+
+IX04_FP_DAILY_PRODUCTIOIN_PLAN_H												 VISIBLE   VALID       7839838 2026-11-22 14:41
+OPERATION_ID,PLAN_TYPE,PLAN_DATE,PLAN_QTY
+
+IX05_FP_DAILY_PRODUCTIOIN_PLAN_H												 VISIBLE   VALID       7839838 2026-11-22 14:41
+FACTORY_ID,LINE_ID,OPERATION_ID,PLAN_TYPE,INSTANCE_TYPE,PLAN_DATE
+
+PK_FP_DAILY_PRODUCTIOIN_PLAN_H													 VISIBLE   VALID       8109425 2026-11-22 14:41
+FACTORY_ID,INSTANCE_TYPE,PLAN_TYPE,ITEM_ID,LINE_ID,PLAN_DATE,TOP_ITEM_ID,OPERATION_ID,FP_PRODUCTION_TYPE,MARKET,EQUIPMENT_ID,WORK_REQUEST_MODEL_ID,VERSION,PROD_SEQ,PLM_EC_NO
+
+
+7 행이 선택되었습니다.
+
+===== [M0-2] FP_MGR, SCM_MGR 의 INVISIBLE 인덱스 (M2 가 함께 쓸 수 있음)
+
+OWNER
+--------------------------------------------------------------------------------------------------------------------------------
+TABLE_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+INDEX_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+FP_MGR
+SCM_DAILY_PRODUCT_RESULT_H
+IX03_SCM_DAILY_PRODUCT_RESULT_H
+
+FP_MGR
+SCM_MODEL_COMP_TEMP
+IDX4_SCM_MODEL_COMP_TEMP
+
+
+[뷰 힌트] IX01 있음 · IX06 없음 · 뷰 길이 27623
+
+PL/SQL 처리가 정상적으로 완료되었습니다.
+
+===== [M1] 지금 설정으로 조회 (사업부 82, 오늘부터 55일, 특성 공정 목록)
+===== [M2] INVISIBLE 인덱스 사용 세션으로 같은 조회
+특성 공정 4개
+[M1] ROWS_CNT 558 · QTY_SUM 12696787 · IN_QTY_SUM 12797519 · 초 26.19 · GETS 711854 · DISK_READS 118
+[M2] ROWS_CNT 558 · QTY_SUM 12696787 · IN_QTY_SUM 12797519 · 초 1.69 · GETS 376869 · DISK_READS 0
+
+PL/SQL 처리가 정상적으로 완료되었습니다.
+
+===== [M3] 두 조회가 쓴 FP_DAILY_PRODUCTIOIN_PLAN_H 인덱스 (V$SQL_PLAN 권한 없으면 오류로 빠짐)
+
+RU OBJECT_NAME															    OP									 CNT
+-- -------------------------------------------------------------------------------------------------------------------------------- ------------------------------------------------------------- ----------
+M1 FP_DAILY_PRODUCTIOIN_PLAN_H													    TABLE ACCESS BY INDEX ROWID 					   1
+M1 FP_DAILY_PRODUCTIOIN_PLAN_H													    TABLE ACCESS BY INDEX ROWID BATCHED 				   5
+M1 IX01_FP_DAILY_PRODUCTIOIN_PLAN_H												    INDEX RANGE SCAN							   2
+M1 IX04_FP_DAILY_PRODUCTIOIN_PLAN_H												    INDEX RANGE SCAN							   3
+M1 IX05_FP_DAILY_PRODUCTIOIN_PLAN_H												    INDEX SKIP SCAN							   1
+M2 FP_DAILY_PRODUCTIOIN_PLAN_H													    TABLE ACCESS BY INDEX ROWID 					   1
+M2 FP_DAILY_PRODUCTIOIN_PLAN_H													    TABLE ACCESS BY INDEX ROWID BATCHED 				   5
+M2 IX01_FP_DAILY_PRODUCTIOIN_PLAN_H												    INDEX RANGE SCAN							   2
+M2 IX04_FP_DAILY_PRODUCTIOIN_PLAN_H												    INDEX RANGE SCAN							   3
+M2 IX05_FP_DAILY_PRODUCTIOIN_PLAN_H												    INDEX SKIP SCAN							   1
+
+10 행이 선택되었습니다.
+
+===== [M4] M1, M2 중 한쪽 계획에만 있는 인덱스 (IX06 외 INVISIBLE 인덱스가 M2 에 섞였는지 확인)
+===== 사내 12-03 측정: M2 가 INVISIBLE IX03_SCM_DAILY_PRODUCT_RESULT_H 를 써서 126초. 이런 행이 나오면 M2 초는 IX06 효과로 보지 않음
+
+OBJECT_NAME															 I I VISIBILIT
+-------------------------------------------------------------------------------------------------------------------------------- - - ---------
+IX01_SCM_DAILY_PRODUCT_RESULT_H 												 Y   VISIBLE
+IX03_SCM_DAILY_PRODUCT_RESULT_H 												   Y INVISIBLE
+
+===== END

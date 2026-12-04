@@ -1,0 +1,20 @@
+PASS 한 번 끝난 작업도 후보 
+PASS 뜻이 같은 요청 = 묶음 1개, 실행 2회(이어진 실행 합산) 390
+PASS AI 가 만든 스크립트 표본 
+PASS 짧은 작업 제외 
+PASS 제외 목록 
+PASS 기한 지난 제외는 쓰지 않음 
+PASS 업무 AI 단계(중지, 짧은 것 제외) 
+PASS 실행 2회 = count 1(다시 진단하지 않음) 
+PASS 실행 3회 = count 3 
+PASS VMO 작업은 3회부터 
+PASS 느린 스크립트(checklist 제외) 
+PASS 효과 있으면 후보, 오류에 없음 [{'key': 'G2|매뉴얼 내용 작성', 'name': '매뉴얼', 'baseline_sec': 2000.0, 'after_n': 3, 'after_sec': 433, 'fails': 0}]
+PASS 효과 없으면 G5 
+PASS 생성기 단계 실패 = G5 
+PASS 생성기 파일 없음 = G5 
+PASS 이어진 실행 2회(도구 1건, 2건) = refs 2개, tools 합 3건 {'Bash': 2, 'Read': 1}
+PASS 5MB 로그의 앞부분 도구 호출도 셈 {'Bash': 1, 'Read': 2}
+PASS 실행 6회 = refs 4개(첫 실행 + 긴 실행, 시각 순), tools 는 6회 합 ['.vibe/logs/20.log', '.vibe/logs/23.log', '.vibe/logs/24.log', '.vibe/logs/25.log']
+PASS 로그 없음 = 빈 값 
+ALL PASS

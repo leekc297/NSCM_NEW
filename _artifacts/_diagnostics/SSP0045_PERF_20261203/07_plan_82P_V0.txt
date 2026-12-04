@@ -1,0 +1,300 @@
+SQL_ID  dt8nvxps4dakf, child number 0
+-------------------------------------
+SELECT /*+ GATHER_PLAN_STATISTICS */ COUNT(*), SUM(FP.PLAN_QTY), 
+COUNT(DISTINCT FP.ITEM_ID||'|'||FP.SCM_SITE_ID)   FROM 
+SCM_DNM_PLAN_FROZEN_V FP, SCM_MST_SITE FS  WHERE FP.DIVISION_ID = 
+FS.DIVISION_ID AND FP.SCM_SITE_ID = FS.SCM_SITE_ID    AND FS.SITE_TYPE 
+= 'PLANT' AND FS.OPERATION_GROUP = :opg AND FS.VALID_YN = 'Y'    AND 
+FP.DIVISION_ID = :div    AND FP.PLAN_DATE >= TO_DATE(:fdt, 'YYYYMMDD') 
+AND FP.PLAN_DATE <= TO_DATE(:tdt, 'YYYYMMDD')    AND FP.PLAN_QTY > 0 
+AND FP.PLAN_IN_QTY > 0    AND FP.DIVISION_ID <> '40'    AND 
+FP.OPERATION_ID IN (SELECT SEGMENT1 FROM SCM_ADM_LOOKUP_MASTER_DETAIL 
+WHERE LOOKUP_TYPE = 'OPERATION_CHAR' AND VALID_YN = 'Y')
+ 
+Plan hash value: 1791812662
+ 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation                                                 | Name                                   | Starts | E-Rows | A-Rows |   A-Time   | Buffers |  OMem |  1Mem | Used-Mem |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT                                          |                                        |      1 |        |      1 |00:00:05.88 |    1779K|       |       |          |
+|*  1 |  COUNT STOPKEY                                            |                                        |     14 |        |     14 |00:00:00.01 |     253 |       |       |          |
+|*  2 |   TABLE ACCESS BY INDEX ROWID BATCHED                     | SCM_ITEM_M                             |     14 |      1 |     14 |00:00:00.01 |     253 |       |       |          |
+|*  3 |    INDEX RANGE SCAN                                       | IX_SCM_ITEM_M_FBI01                    |     14 |      1 |   1669 |00:00:00.01 |      58 |       |       |          |
+|   4 |  SORT AGGREGATE                                           |                                        |      1 |      1 |      1 |00:00:05.88 |    1779K|       |       |          |
+|   5 |   VIEW                                                    | VW_DAG_0                               |      1 |      1 |      0 |00:00:05.88 |    1779K|       |       |          |
+|   6 |    HASH GROUP BY                                          |                                        |      1 |      1 |      0 |00:00:05.88 |    1779K|   682K|   682K|          |
+|   7 |     NESTED LOOPS                                          |                                        |      1 |      1 |      0 |00:00:05.88 |    1779K|       |       |          |
+|   8 |      NESTED LOOPS                                         |                                        |      1 |      1 |    558 |00:00:00.49 |    1778K|       |       |          |
+|*  9 |       HASH JOIN RIGHT SEMI                                |                                        |      1 |      1 |    558 |00:00:00.49 |    1778K|  1995K|  1995K|  682K (0)|
+|  10 |        JOIN FILTER CREATE                                 | :BF0000                                |      1 |     13 |      4 |00:00:00.01 |       4 |       |       |          |
+|* 11 |         TABLE ACCESS BY INDEX ROWID BATCHED               | SCM_ADM_LOOKUP_MASTER_DETAIL           |      1 |     13 |      4 |00:00:00.01 |       4 |       |       |          |
+|* 12 |          INDEX RANGE SCAN                                 | PK_SCM_ADM_LOOKUP_MASTER_DETAIL        |      1 |     18 |      4 |00:00:00.01 |       3 |       |       |          |
+|  13 |        VIEW                                               | SCM_DNM_PLAN_FROZEN_V                  |      1 |     38 |    558 |00:00:00.48 |    1778K|       |       |          |
+|* 14 |         FILTER                                            |                                        |      1 |        |    558 |00:00:00.48 |    1778K|       |       |          |
+|  15 |          JOIN FILTER USE                                  | :BF0000                                |      1 |     38 |    558 |00:00:00.48 |    1778K|       |       |          |
+|  16 |           NESTED LOOPS OUTER                              |                                        |      1 |     38 |   5929 |00:00:00.61 |    1778K|       |       |          |
+|* 17 |            VIEW                                           | IF_FP_RELEASE_PLAN_V                   |      1 |     38 |   5929 |00:00:00.60 |    1776K|       |       |          |
+|  18 |             TEMP TABLE TRANSFORMATION                     |                                        |      1 |        |   5929 |00:00:00.60 |    1776K|       |       |          |
+|  19 |              LOAD AS SELECT (CURSOR DURATION MEMORY)      | SYS_TEMP_0FD9E03EA_49C63B              |      1 |        |      0 |00:00:00.01 |     949 |  1024 |  1024 |          |
+|  20 |               COLLECTION ITERATOR PICKLER FETCH           | SY_FN_GET_JV_REAL_ESS_VIRTUAL_LINE_MAP |      1 |   8168 |     16 |00:00:00.01 |     948 |       |       |          |
+|  21 |              UNION-ALL                                    |                                        |      1 |   1088 |   5929 |00:00:00.59 |    1775K|       |       |          |
+|* 22 |               FILTER                                      |                                        |      1 |        |   5929 |00:00:00.59 |    1090K|       |       |          |
+|* 23 |                FILTER                                     |                                        |      1 |        |   5929 |00:00:00.59 |    1090K|       |       |          |
+|  24 |                 MERGE JOIN OUTER                          |                                        |      1 |     28 |  44490 |00:00:01.39 |    1090K|       |       |          |
+|  25 |                  NESTED LOOPS                             |                                        |      1 |      1 |  44490 |00:00:01.13 |    1090K|       |       |          |
+|* 26 |                   HASH JOIN                               |                                        |      1 |      1 |     27 |00:00:00.01 |       9 |   892K|   892K| 1332K (0)|
+|* 27 |                    HASH JOIN                              |                                        |      1 |      6 |     96 |00:00:00.01 |       5 |   962K|   962K|  862K (0)|
+|* 28 |                     TABLE ACCESS BY INDEX ROWID BATCHED   | SCM_SYS_LOOKUP_VALUE                   |      1 |      7 |     10 |00:00:00.01 |       4 |       |       |          |
+|* 29 |                      INDEX RANGE SCAN                     | PK_SCM_SYS_LOOKUP_VALUE                |      1 |     10 |     10 |00:00:00.01 |       2 |       |       |          |
+|  30 |                     INDEX FULL SCAN                       | PK_SCM_PLANT_M                         |      1 |     46 |     46 |00:00:00.01 |       1 |       |       |          |
+|* 31 |                    TABLE ACCESS BY INDEX ROWID BATCHED    | SCM_SYS_LOOKUP_VALUE                   |      1 |     19 |     25 |00:00:00.01 |       4 |       |       |          |
+|* 32 |                     INDEX RANGE SCAN                      | PK_SCM_SYS_LOOKUP_VALUE                |      1 |     26 |     26 |00:00:00.01 |       3 |       |       |          |
+|* 33 |                   TABLE ACCESS BY INDEX ROWID BATCHED     | FP_DAILY_PRODUCTIOIN_PLAN_H            |     27 |      1 |  44490 |00:00:02.31 |    1090K|       |       |          |
+|* 34 |                    INDEX SKIP SCAN                        | IX04_FP_DAILY_PRODUCTIOIN_PLAN_H       |     27 |   3728 |   1713K|00:00:02.06 |   32589 |       |       |          |
+|  35 |                  BUFFER SORT                              |                                        |  44490 |    408 |   2257 |00:00:00.19 |     225 |  2048 |  2048 | 2048  (0)|
+|  36 |                   VIEW                                    | VW_LAT_7C035472                        |  44490 |    408 |   2257 |00:00:00.16 |     225 |       |       |          |
+|* 37 |                    FILTER                                 |                                        |  44490 |        |   2257 |00:00:00.15 |     225 |       |       |          |
+|* 38 |                     VIEW                                  |                                        |  44490 |   8168 |   2269 |00:00:00.14 |       0 |       |       |          |
+|  39 |                      TABLE ACCESS FULL                    | SYS_TEMP_0FD9E03EA_49C63B              |  44490 |   8168 |    711K|00:00:00.11 |       0 |       |       |          |
+|* 40 |                     COUNT STOPKEY                         |                                        |     90 |        |     83 |00:00:00.01 |     225 |       |       |          |
+|* 41 |                      INDEX RANGE SCAN                     | PK_SCM_ITEM_M                          |     90 |      1 |     83 |00:00:00.01 |     225 |       |       |          |
+|* 42 |               FILTER                                      |                                        |      1 |        |      0 |00:00:00.01 |      25 |       |       |          |
+|* 43 |                FILTER                                     |                                        |      1 |        |      0 |00:00:00.01 |      25 |       |       |          |
+|  44 |                 MERGE JOIN OUTER                          |                                        |      1 |      1 |      0 |00:00:00.01 |      25 |       |       |          |
+|  45 |                  NESTED LOOPS                             |                                        |      1 |      1 |      0 |00:00:00.01 |      25 |       |       |          |
+|  46 |                   NESTED LOOPS                            |                                        |      1 |      1 |      0 |00:00:00.01 |      25 |       |       |          |
+|* 47 |                    HASH JOIN                              |                                        |      1 |      1 |      0 |00:00:00.01 |      25 |   962K|   962K|  807K (0)|
+|* 48 |                     TABLE ACCESS BY INDEX ROWID BATCHED   | SCM_SYS_LOOKUP_VALUE                   |      1 |      7 |     10 |00:00:00.01 |       4 |       |       |          |
+|* 49 |                      INDEX RANGE SCAN                     | PK_SCM_SYS_LOOKUP_VALUE                |      1 |     10 |     10 |00:00:00.01 |       2 |       |       |          |
+|* 50 |                     TABLE ACCESS BY INDEX ROWID BATCHED   | SCM_DAILY_PRODUCT_RESULT_H             |      1 |     59 |      0 |00:00:00.01 |      21 |       |       |          |
+|* 51 |                      INDEX SKIP SCAN                      | IX01_SCM_DAILY_PRODUCT_RESULT_H        |      1 |   1316 |      0 |00:00:00.01 |      21 |       |       |          |
+|* 52 |                    TABLE ACCESS BY INDEX ROWID BATCHED    | SCM_SYS_LOOKUP_VALUE                   |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 53 |                     INDEX RANGE SCAN                      | PK_SCM_SYS_LOOKUP_VALUE                |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 54 |                   INDEX FULL SCAN                         | PK_SCM_PLANT_M                         |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|  55 |                  BUFFER SORT                              |                                        |      0 |    408 |      0 |00:00:00.01 |       0 | 73728 | 73728 |          |
+|  56 |                   VIEW                                    | VW_LAT_4065EA0F                        |      0 |    408 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 57 |                    FILTER                                 |                                        |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+|* 58 |                     VIEW                                  |                                        |      0 |   8168 |      0 |00:00:00.01 |       0 |       |       |          |
+|  59 |                      TABLE ACCESS FULL                    | SYS_TEMP_0FD9E03EA_49C63B              |      0 |   8168 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 60 |                     COUNT STOPKEY                         |                                        |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+|* 61 |                      INDEX RANGE SCAN                     | PK_SCM_ITEM_M                          |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 62 |               VIEW                                        |                                        |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 63 |                WINDOW SORT PUSHED RANK                    |                                        |      0 |      1 |      0 |00:00:00.01 |       0 | 73728 | 73728 |          |
+|* 64 |                 TABLE ACCESS BY INDEX ROWID BATCHED       | SCM_AGING_ITEM_FLOW_M                  |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 65 |                  INDEX RANGE SCAN                         | PK_SCM_AGING_ITEM_FLOW_M               |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 66 |                   COUNT STOPKEY                           |                                        |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+|* 67 |                    TABLE ACCESS BY INDEX ROWID BATCHED    | SCM_SYS_LOOKUP_VALUE                   |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 68 |                     INDEX RANGE SCAN                      | PK_SCM_SYS_LOOKUP_VALUE                |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|  69 |               TABLE ACCESS BY INDEX ROWID                 | SCM_FORMATION_YIELD_M                  |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 70 |                INDEX UNIQUE SCAN                          | PK_SCM_FORMATION_YIELD_M               |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 71 |               FILTER                                      |                                        |      1 |        |      0 |00:00:00.97 |     224K|       |       |          |
+|  72 |                MERGE JOIN OUTER                           |                                        |      1 |      8 |   4296 |00:00:00.19 |     224K|       |       |          |
+|  73 |                 NESTED LOOPS                              |                                        |      1 |      1 |   4296 |00:00:00.17 |     224K|       |       |          |
+|  74 |                  NESTED LOOPS                             |                                        |      1 |      1 |   4296 |00:00:00.16 |     213K|       |       |          |
+|  75 |                   MERGE JOIN CARTESIAN                    |                                        |      1 |      1 |     54 |00:00:00.01 |      12 |       |       |          |
+|* 76 |                    TABLE ACCESS BY INDEX ROWID BATCHED    | SCM_SYS_LOOKUP_VALUE                   |      1 |      1 |      2 |00:00:00.01 |       3 |       |       |          |
+|* 77 |                     INDEX RANGE SCAN                      | PK_SCM_SYS_LOOKUP_VALUE                |      1 |     18 |     18 |00:00:00.01 |       2 |       |       |          |
+|  78 |                    BUFFER SORT                            |                                        |      2 |      1 |     54 |00:00:00.01 |       9 |  2048 |  2048 | 2048  (0)|
+|  79 |                     VIEW                                  |                                        |      1 |      1 |     27 |00:00:00.01 |       9 |       |       |          |
+|* 80 |                      HASH JOIN                            |                                        |      1 |      1 |     27 |00:00:00.01 |       9 |   913K|   913K| 1334K (0)|
+|* 81 |                       HASH JOIN                           |                                        |      1 |      6 |     96 |00:00:00.01 |       5 |  1000K|  1000K|  842K (0)|
+|* 82 |                        TABLE ACCESS BY INDEX ROWID BATCHED| SCM_SYS_LOOKUP_VALUE                   |      1 |      7 |     10 |00:00:00.01 |       4 |       |       |          |
+|* 83 |                         INDEX RANGE SCAN                  | PK_SCM_SYS_LOOKUP_VALUE                |      1 |     10 |     10 |00:00:00.01 |       2 |       |       |          |
+|  84 |                        INDEX FULL SCAN                    | PK_SCM_PLANT_M                         |      1 |     46 |     46 |00:00:00.01 |       1 |       |       |          |
+|* 85 |                       TABLE ACCESS BY INDEX ROWID BATCHED | SCM_SYS_LOOKUP_VALUE                   |      1 |     19 |     25 |00:00:00.01 |       4 |       |       |          |
+|* 86 |                        INDEX RANGE SCAN                   | PK_SCM_SYS_LOOKUP_VALUE                |      1 |     26 |     26 |00:00:00.01 |       3 |       |       |          |
+|* 87 |                   TABLE ACCESS BY INDEX ROWID BATCHED     | FP_DAILY_PRODUCTIOIN_PLAN_H            |     54 |      1 |   4296 |00:00:00.94 |     213K|       |       |          |
+|* 88 |                    INDEX RANGE SCAN                       | IX01_FP_DAILY_PRODUCTIOIN_PLAN_H       |     54 |    735 |   1854K|00:00:00.23 |   10438 |       |       |          |
+|  89 |                  TABLE ACCESS BY INDEX ROWID              | SCM_ITEM_M                             |   4296 |      1 |   4296 |00:00:00.01 |   11302 |       |       |          |
+|* 90 |                   INDEX UNIQUE SCAN                       | PK_SCM_ITEM_M                          |   4296 |      1 |   4296 |00:00:00.01 |    7006 |       |       |          |
+|  91 |                 BUFFER SORT                               |                                        |   4296 |    408 |      0 |00:00:00.02 |       0 |  1024 |  1024 |          |
+|  92 |                  VIEW                                     | VW_LAT_2D922DD4                        |   4296 |    408 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 93 |                   FILTER                                  |                                        |   4296 |        |      0 |00:00:00.01 |       0 |       |       |          |
+|* 94 |                    VIEW                                   |                                        |   4296 |   8168 |      0 |00:00:00.01 |       0 |       |       |          |
+|  95 |                     TABLE ACCESS FULL                     | SYS_TEMP_0FD9E03EA_49C63B              |   4296 |   8168 |  68736 |00:00:00.01 |       0 |       |       |          |
+|* 96 |                    COUNT STOPKEY                          |                                        |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+|* 97 |                     INDEX RANGE SCAN                      | PK_SCM_ITEM_M                          |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 98 |               VIEW                                        |                                        |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|* 99 |                WINDOW SORT PUSHED RANK                    |                                        |      0 |      1 |      0 |00:00:00.01 |       0 | 73728 | 73728 |          |
+|*100 |                 TABLE ACCESS BY INDEX ROWID BATCHED       | SCM_AGING_ITEM_FLOW_M                  |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|*101 |                  INDEX RANGE SCAN                         | PK_SCM_AGING_ITEM_FLOW_M               |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|*102 |                   COUNT STOPKEY                           |                                        |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+|*103 |                    TABLE ACCESS BY INDEX ROWID BATCHED    | SCM_SYS_LOOKUP_VALUE                   |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|*104 |                     INDEX RANGE SCAN                      | PK_SCM_SYS_LOOKUP_VALUE                |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+| 105 |               TABLE ACCESS BY INDEX ROWID                 | SCM_FORMATION_YIELD_M                  |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|*106 |                INDEX UNIQUE SCAN                          | PK_SCM_FORMATION_YIELD_M               |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|*107 |               FILTER                                      |                                        |      1 |        |      0 |00:00:01.00 |     459K|       |       |          |
+|*108 |                FILTER                                     |                                        |      1 |        |      0 |00:00:01.00 |     459K|       |       |          |
+| 109 |                 MERGE JOIN OUTER                          |                                        |      1 |      9 |  34243 |00:00:01.02 |     459K|       |       |          |
+| 110 |                  NESTED LOOPS                             |                                        |      1 |      1 |  34243 |00:00:00.83 |     459K|       |       |          |
+| 111 |                   NESTED LOOPS                            |                                        |      1 |      1 |  34243 |00:00:00.77 |     369K|       |       |          |
+| 112 |                    NESTED LOOPS                           |                                        |      1 |      1 |  34243 |00:00:00.67 |     369K|       |       |          |
+|*113 |                     HASH JOIN                             |                                        |      1 |      1 |  34243 |00:00:00.62 |     369K|  8173K|  2145K| 8552K (0)|
+| 114 |                      NESTED LOOPS                         |                                        |      1 |     12 |  34243 |00:00:00.74 |     369K|       |       |          |
+|*115 |                       TABLE ACCESS BY INDEX ROWID BATCHED | SCM_SYS_LOOKUP_VALUE                   |      1 |      1 |      2 |00:00:00.01 |       3 |       |       |          |
+|*116 |                        INDEX RANGE SCAN                   | PK_SCM_SYS_LOOKUP_VALUE                |      1 |     18 |     18 |00:00:00.01 |       2 |       |       |          |
+|*117 |                       TABLE ACCESS BY INDEX ROWID BATCHED | SCM_DAILY_PRODUCT_RESULT_H             |      2 |     30 |  34243 |00:00:00.74 |     369K|       |       |          |
+|*118 |                        INDEX RANGE SCAN                   | IX01_SCM_DAILY_PRODUCT_RESULT_H        |      2 |  16873 |    574K|00:00:00.10 |    6360 |       |       |          |
+|*119 |                      TABLE ACCESS BY INDEX ROWID BATCHED  | SCM_SYS_LOOKUP_VALUE                   |      1 |     19 |     25 |00:00:00.01 |       4 |       |       |          |
+|*120 |                       INDEX RANGE SCAN                    | PK_SCM_SYS_LOOKUP_VALUE                |      1 |     26 |     26 |00:00:00.01 |       3 |       |       |          |
+|*121 |                     TABLE ACCESS BY INDEX ROWID BATCHED   | SCM_SYS_LOOKUP_VALUE                   |  34243 |      1 |  34243 |00:00:00.04 |      10 |       |       |          |
+|*122 |                      INDEX RANGE SCAN                     | PK_SCM_SYS_LOOKUP_VALUE                |  34243 |      1 |  34243 |00:00:00.02 |       8 |       |       |          |
+|*123 |                    INDEX FULL SCAN                        | PK_SCM_PLANT_M                         |  34243 |      1 |  34243 |00:00:00.09 |       3 |       |       |          |
+| 124 |                   TABLE ACCESS BY INDEX ROWID             | SCM_ITEM_M                             |  34243 |      1 |  34243 |00:00:00.05 |   90814 |       |       |          |
+|*125 |                    INDEX UNIQUE SCAN                      | PK_SCM_ITEM_M                          |  34243 |      1 |  34243 |00:00:00.03 |   56571 |       |       |          |
+| 126 |                  BUFFER SORT                              |                                        |  34243 |    408 |      0 |00:00:00.13 |       0 |  1024 |  1024 |          |
+| 127 |                   VIEW                                    | VW_LAT_602582ED                        |  34243 |    408 |      0 |00:00:00.11 |       0 |       |       |          |
+|*128 |                    FILTER                                 |                                        |  34243 |        |      0 |00:00:00.10 |       0 |       |       |          |
+|*129 |                     VIEW                                  |                                        |  34243 |   8168 |      0 |00:00:00.09 |       0 |       |       |          |
+| 130 |                      TABLE ACCESS FULL                    | SYS_TEMP_0FD9E03EA_49C63B              |  34243 |   8168 |    547K|00:00:00.07 |       0 |       |       |          |
+|*131 |                     COUNT STOPKEY                         |                                        |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+|*132 |                      INDEX RANGE SCAN                     | PK_SCM_ITEM_M                          |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|*133 |                VIEW                                       |                                        |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|*134 |                 WINDOW SORT PUSHED RANK                   |                                        |      0 |      1 |      0 |00:00:00.01 |       0 | 73728 | 73728 |          |
+|*135 |                  TABLE ACCESS BY INDEX ROWID BATCHED      | SCM_AGING_ITEM_FLOW_M                  |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|*136 |                   INDEX RANGE SCAN                        | PK_SCM_AGING_ITEM_FLOW_M               |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|*137 |                    COUNT STOPKEY                          |                                        |      0 |        |      0 |00:00:00.01 |       0 |       |       |          |
+|*138 |                     TABLE ACCESS BY INDEX ROWID BATCHED   | SCM_SYS_LOOKUP_VALUE                   |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+|*139 |                      INDEX RANGE SCAN                     | PK_SCM_SYS_LOOKUP_VALUE                |      0 |      1 |      0 |00:00:00.01 |       0 |       |       |          |
+| 140 |            TABLE ACCESS BY INDEX ROWID                    | SCP_MST_FINAL_ITEM                     |   5929 |      1 |   1555 |00:00:00.01 |    2094 |       |       |          |
+|*141 |             INDEX UNIQUE SCAN                             | PK_SCP_MST_FINAL_ITEM                  |   5929 |      1 |   1555 |00:00:00.01 |     539 |       |       |          |
+|*142 |       INDEX UNIQUE SCAN                                   | PK_SCM_MST_SITE                        |    558 |      1 |    558 |00:00:00.01 |      37 |       |       |          |
+|*143 |      TABLE ACCESS BY INDEX ROWID                          | SCM_MST_SITE                           |    558 |      1 |      0 |00:00:00.01 |     558 |       |       |          |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ 
+Predicate Information (identified by operation id):
+---------------------------------------------------
+ 
+   1 - filter(ROWNUM=1)
+   2 - filter("SA"."ITEM_ID"=NVL(:B1,:B2))
+   3 - access("SA"."DIVISION_ID"=:B1 AND "SA"."SYS_NC00079$"=SUBSTR(NVL(:B2,:B3),1,12))
+   9 - access("FP"."OPERATION_ID"="SEGMENT1")
+  11 - filter("VALID_YN"='Y')
+  12 - access("LOOKUP_TYPE"='OPERATION_CHAR')
+  14 - filter(('40'<>:DIV AND TO_DATE(:TDT,'YYYYMMDD')>=TO_DATE(:FDT,'YYYYMMDD')))
+  17 - filter((CASE  WHEN "A"."PLAN_IN_QTY"<=0 THEN "A"."PLAN_QTY" ELSE "A"."PLAN_IN_QTY" END >0 AND "A"."PLAN_QTY">0 AND "A"."PLAN_DATE"<=TO_DATE(:TDT,'YYYYMMDD') AND 
+              "A"."PLAN_DATE">=TO_DATE(:FDT,'YYYYMMDD')))
+  22 - filter(TO_DATE(:TDT,'YYYYMMDD')>=TO_DATE(:FDT,'YYYYMMDD'))
+  23 - filter((NVL("ITEM_38","DPP"."DIVISION_ID")=:DIV AND NVL("ITEM_38","DPP"."DIVISION_ID")<>'40'))
+  26 - access("SLP"."SEGMENT2"="SLV"."SEGMENT2" AND "PM"."PLANT_ID"="SLP"."SEGMENT1")
+  27 - access("PM"."SITE_ID"="SLV"."SEGMENT1")
+  28 - filter("SLV"."ACTIVE_FLAG"='Y')
+  29 - access("SLV"."LOOKUP_TYPE_CODE"='AUTO_PLAN_CALL_FLAG')
+  31 - filter("SLP"."ACTIVE_FLAG"='Y')
+  32 - access("SLP"."LOOKUP_TYPE_CODE"='BASIS_START_TIME_PLANT')
+  33 - filter(("DPP"."PLANT_ID"="SLP"."SEGMENT1" AND "DPP"."SITE_ID"="SLV"."SEGMENT1" AND CASE  WHEN "DPP"."PLAN_IN_QTY"<=0 THEN "DPP"."PLAN_QTY" ELSE "DPP"."PLAN_IN_QTY" END 
+              >0 AND (("DPP"."PLAN_TYPE"='RELEASE' AND "DPP"."OPERATION_ID"<>'F5500' AND "DPP"."OPERATION_ID"<>'F6200' AND "DPP"."OPERATION_ID"<>'F5300' AND "DPP"."OPERATION_ID"<>'F5400' AND 
+              "DPP"."OPERATION_ID"<>'F5600') OR ("DPP"."PLAN_TYPE"='WPP' AND INTERNAL_FUNCTION("DPP"."OPERATION_ID")) OR ("DPP"."OPERATION_ID"='F6200' AND (("DPP"."PLAN_TYPE"='RELEASE' AND 
+              "DPP"."PLANT_ID"<>'HQ06') OR ("DPP"."PLANT_ID"='HQ06' AND "DPP"."PLAN_TYPE"='WPP')))) AND "DPP"."FP_PRODUCTION_TYPE"<>'TEST' AND "DPP"."FP_PRODUCTION_TYPE"<>'REWORK' AND 
+              "DPP"."FP_PRODUCTION_TYPE"<>'M/C'))
+  34 - access("DPP"."PLAN_DATE">=TO_DATE(:FDT,'YYYYMMDD') AND "DPP"."PLAN_QTY">0 AND "DPP"."PLAN_DATE"<=TO_DATE(:TDT,'YYYYMMDD'))
+       filter(("DPP"."PLAN_QTY">0 AND "DPP"."PLAN_DATE">=TO_DATE(:FDT,'YYYYMMDD') AND (("DPP"."PLAN_DATE">=TO_DATE("SLV"."ATTRIBUTE1"||' 00:00:00','YYYYMMDD HH24:MI:SS') AND 
+              "DPP"."OPERATION_ID"<>'F5300' AND "DPP"."OPERATION_ID"<>'F5400' AND "DPP"."OPERATION_ID"<>'F5500' AND "DPP"."OPERATION_ID"<>'F5600' AND "DPP"."OPERATION_ID"<>'F6000') OR 
+              (INTERNAL_FUNCTION("DPP"."OPERATION_ID") AND "DPP"."PLAN_DATE">=CASE  WHEN (INTERNAL_FUNCTION("SLV"."MODIFY_DATE")+.125<SYSDATE@!) THEN TO_DATE("SLV"."ATTRIBUTE1"||' 
+              00:00:00','YYYYMMDD HH24:MI:SS') ELSE TO_DATE("SLV"."ATTRIBUTE1"||' 00:00:00','YYYYMMDD HH24:MI:SS')-1 END )) AND "DPP"."PLAN_DATE"<=TO_DATE(:TDT,'YYYYMMDD')))
+  37 - filter( IS NOT NULL)
+  38 - filter(("MP"."RL_COMPANY_ID"="DPP"."COMPANY_ID" AND "MP"."RL_DIVISION_ID"="DPP"."DIVISION_ID" AND "MP"."RL_SITE_ID"="DPP"."SITE_ID" AND 
+              "MP"."RL_PLANT_ID"="DPP"."PLANT_ID" AND "MP"."RL_FACTORY_ID"="DPP"."FACTORY_ID" AND "MP"."RL_LINE_ID"="DPP"."LINE_ID"))
+  40 - filter(ROWNUM=1)
+  41 - access("EI"."ITEM_ID"=:B1 AND "EI"."COMPANY_ID"=:B2 AND "EI"."DIVISION_ID"=:B3)
+  42 - filter(TO_DATE(:TDT,'YYYYMMDD')>=TO_DATE(:FDT,'YYYYMMDD'))
+  43 - filter((NVL("ITEM_26","DPR"."DIVISION_ID")=:DIV AND NVL("ITEM_26","DPR"."DIVISION_ID")<>'40'))
+  47 - access("DPR"."SITE_ID"="SLV"."SEGMENT1")
+       filter(((("DPR"."PLAN_DATE"<TO_DATE("SLV"."ATTRIBUTE1"||' 00:00:00','YYYYMMDD HH24:MI:SS') AND "DPR"."OPERATION_ID"<>'F5300' AND "DPR"."OPERATION_ID"<>'F5400' AND 
+              "DPR"."OPERATION_ID"<>'F5500' AND "DPR"."OPERATION_ID"<>'F5600' AND "DPR"."OPERATION_ID"<>'F6000') OR (INTERNAL_FUNCTION("DPR"."OPERATION_ID") AND "DPR"."PLAN_DATE"<CASE  WHEN 
+              (INTERNAL_FUNCTION("SLV"."MODIFY_DATE")+.125<SYSDATE@!) THEN TO_DATE("SLV"."ATTRIBUTE1"||' 00:00:00','YYYYMMDD HH24:MI:SS') ELSE TO_DATE("SLV"."ATTRIBUTE1"||' 
+              00:00:00','YYYYMMDD HH24:MI:SS')-1 END )) AND "DPR"."PLAN_DATE">=TO_DATE(' 1900-01-01 00:00:00', 'syyyy-mm-dd 
+              hh24:mi:ss')+TRUNC((TO_DATE("SLV"."ATTRIBUTE1",'YYYYMMDD')-TO_DATE(' 1900-01-01 00:00:00', 'syyyy-mm-dd hh24:mi:ss')-56)/7)*7))
+  48 - filter(("SLV"."ACTIVE_FLAG"='Y' AND TO_DATE(' 1900-01-01 00:00:00', 'syyyy-mm-dd hh24:mi:ss')+TRUNC((TO_DATE("SLV"."ATTRIBUTE1",'YYYYMMDD')-TO_DATE(' 1900-01-01 
+              00:00:00', 'syyyy-mm-dd hh24:mi:ss')-56)/7)*7<=TO_DATE(:TDT,'YYYYMMDD')))
+  49 - access("SLV"."LOOKUP_TYPE_CODE"='AUTO_PLAN_CALL_FLAG')
+  50 - filter((CASE  WHEN "DPR"."ACTUAL_QTY"<=0 THEN "DPR"."ACTUAL_GOOD_QTY" ELSE "DPR"."ACTUAL_QTY" END >0 AND "DPR"."ACTUAL_GOOD_QTY">0 AND "DPR"."FP_PRODUCTION_TYPE"<>'TEST' 
+              AND "DPR"."FP_PRODUCTION_TYPE"<>'REWORK' AND "DPR"."FP_PRODUCTION_TYPE"<>'M/C'))
+  51 - access("DPR"."PLAN_DATE">=TO_DATE(:FDT,'YYYYMMDD') AND "DPR"."PLAN_DATE"<=TO_DATE(:TDT,'YYYYMMDD'))
+       filter(("DPR"."PLAN_DATE">=TO_DATE(:FDT,'YYYYMMDD') AND "DPR"."PLAN_DATE"<=TO_DATE(:TDT,'YYYYMMDD')))
+  52 - filter("SLP"."ACTIVE_FLAG"='Y')
+  53 - access("SLP"."LOOKUP_TYPE_CODE"='BASIS_START_TIME_PLANT' AND "SLP"."SEGMENT1"="DPR"."PLANT_ID" AND "SLP"."SEGMENT2"="SLV"."SEGMENT2")
+  54 - access("PM"."SITE_ID"="SLV"."SEGMENT1" AND "PM"."PLANT_ID"="SLP"."SEGMENT1")
+       filter(("PM"."PLANT_ID"="SLP"."SEGMENT1" AND "PM"."SITE_ID"="SLV"."SEGMENT1"))
+  57 - filter( IS NOT NULL)
+  58 - filter(("MP"."RL_COMPANY_ID"="DPR"."COMPANY_ID" AND "MP"."RL_DIVISION_ID"="DPR"."DIVISION_ID" AND "MP"."RL_SITE_ID"="DPR"."SITE_ID" AND 
+              "MP"."RL_PLANT_ID"="DPR"."PLANT_ID" AND "MP"."RL_FACTORY_ID"="DPR"."FACTORY_ID" AND "MP"."RL_LINE_ID"="DPR"."LINE_ID"))
+  60 - filter(ROWNUM=1)
+  61 - access("EI"."ITEM_ID"=:B1 AND "EI"."COMPANY_ID"=:B2 AND "EI"."DIVISION_ID"=:B3)
+  62 - filter("ROW_NUM"=1)
+  63 - filter(ROW_NUMBER() OVER ( ORDER BY "AIF"."OPERATION_SEQ","OPERATION_STEP")<=1)
+  64 - filter(("AIF"."DEFAULT_FLAG"='B' AND "AIF"."DEFAULT_ROUTE"='Y'))
+  65 - access("AIF"."COMPANY_ID"=:B1 AND "AIF"."DIVISION_ID"=:B2 AND "AIF"."SITE_ID"=:B3 AND "AIF"."PLANT_ID"=:B4 AND "AIF"."FACTORY_ID"=:B5 AND "AIF"."ITEM_ID"=:B6 AND 
+              "AIF"."LINE_ID"=)
+       filter("AIF"."LINE_ID"=)
+  66 - filter(ROWNUM=1)
+  67 - filter("FL"."ACTIVE_FLAG"='Y')
+  68 - access("FL"."LOOKUP_TYPE_CODE"='FORMATION_LINE_MAPPING' AND "FL"."SEGMENT1"=:B1 AND "FL"."SEGMENT5"=:B2)
+       filter("FL"."SEGMENT5"=:B1)
+  70 - access("D"."COMPANY_ID"=:B1 AND "D"."DIVISION_ID"=:B2 AND "D"."SITE_ID"=:B3 AND "D"."PLANT_ID"=:B4 AND "D"."FACTORY_ID"=:B5 AND "D"."LINE_ID"=:B6 AND "D"."ITEM_ID"=:B7)
+  71 - filter((NVL("ITEM_14","DPP"."DIVISION_ID")=:DIV AND NVL("ITEM_14","DPP"."DIVISION_ID")<>'40'))
+  76 - filter(("FLO"."ATTRIBUTE2"='Y' AND "FLO"."ACTIVE_FLAG"='Y'))
+  77 - access("FLO"."LOOKUP_TYPE_CODE"='FORMATION_MMD_ROUTE_CONVERT')
+  80 - access("SLP"."SEGMENT2"="SLV"."SEGMENT2" AND "PM"."PLANT_ID"="SLP"."SEGMENT1")
+  81 - access("PM"."SITE_ID"="SLV"."SEGMENT1")
+  82 - filter("SLV"."ACTIVE_FLAG"='Y')
+  83 - access("SLV"."LOOKUP_TYPE_CODE"='AUTO_PLAN_CALL_FLAG')
+  85 - filter("SLP"."ACTIVE_FLAG"='Y')
+  86 - access("SLP"."LOOKUP_TYPE_CODE"='BASIS_START_TIME_PLANT')
+  87 - filter(("DPP"."OPERATION_ID"="FLO"."SEGMENT3" AND "SLV"."PLANT_ID"="DPP"."PLANT_ID" AND "DPP"."SITE_ID"="FLO"."SEGMENT1" AND "DPP"."SITE_ID"="SLV"."SEGMENT1" AND 
+              "DPP"."PLAN_TYPE"='RELEASE' AND "DPP"."FP_PRODUCTION_TYPE"<>'TEST' AND "DPP"."FP_PRODUCTION_TYPE"<>'REWORK' AND "DPP"."FP_PRODUCTION_TYPE"<>'M/C'))
+  88 - access("DPP"."DIVISION_ID"="FLO"."SEGMENT2" AND "DPP"."COMPANY_ID"="FLO"."SEGMENT4" AND "DPP"."PLAN_DATE">=TO_DATE("SLV"."ATTRIBUTE1"||' 00:00:00','YYYYMMDD HH24:MI:SS'))
+  90 - access("SI"."ITEM_ID"="DPP"."ITEM_ID" AND "SI"."COMPANY_ID"="DPP"."COMPANY_ID" AND "SI"."DIVISION_ID"="DPP"."DIVISION_ID" AND "SI"."SITE_ID"="DPP"."SITE_ID")
+  93 - filter( IS NOT NULL)
+  94 - filter(("MP"."RL_COMPANY_ID"="DPP"."COMPANY_ID" AND "MP"."RL_DIVISION_ID"="DPP"."DIVISION_ID" AND "MP"."RL_SITE_ID"="DPP"."SITE_ID" AND 
+              "MP"."RL_PLANT_ID"="DPP"."PLANT_ID" AND "MP"."RL_FACTORY_ID"="DPP"."FACTORY_ID" AND "MP"."RL_LINE_ID"="DPP"."LINE_ID"))
+  96 - filter(ROWNUM=1)
+  97 - access("EI"."ITEM_ID"=:B1 AND "EI"."COMPANY_ID"=:B2 AND "EI"."DIVISION_ID"=:B3)
+  98 - filter("ROW_NUM"=1)
+  99 - filter(ROW_NUMBER() OVER ( ORDER BY "AIF"."OPERATION_SEQ","OPERATION_STEP")<=1)
+ 100 - filter(("AIF"."DEFAULT_FLAG"='B' AND "AIF"."DEFAULT_ROUTE"='Y'))
+ 101 - access("AIF"."COMPANY_ID"=:B1 AND "AIF"."DIVISION_ID"=:B2 AND "AIF"."SITE_ID"=:B3 AND "AIF"."PLANT_ID"=:B4 AND "AIF"."FACTORY_ID"=:B5 AND "AIF"."ITEM_ID"=:B6 AND 
+              "AIF"."LINE_ID"=)
+       filter("AIF"."LINE_ID"=)
+ 102 - filter(ROWNUM=1)
+ 103 - filter("FL"."ACTIVE_FLAG"='Y')
+ 104 - access("FL"."LOOKUP_TYPE_CODE"='FORMATION_LINE_MAPPING' AND "FL"."SEGMENT1"=:B1 AND "FL"."SEGMENT5"=:B2)
+       filter("FL"."SEGMENT5"=:B1)
+ 106 - access("D"."COMPANY_ID"=:B1 AND "D"."DIVISION_ID"=:B2 AND "D"."SITE_ID"=:B3 AND "D"."PLANT_ID"=:B4 AND "D"."FACTORY_ID"=:B5 AND "D"."LINE_ID"=:B6 AND "D"."ITEM_ID"=:B7)
+ 107 - filter("DPP"."PLAN_DATE">=TO_DATE("SLV"."ATTRIBUTE1"||' 00:00:00','YYYYMMDD HH24:MI:SS')-NVL(,TO_NUMBER("FLO"."ATTRIBUTE3"))-2)
+ 108 - filter((NVL("ITEM_2","DPP"."DIVISION_ID")=:DIV AND NVL("ITEM_2","DPP"."DIVISION_ID")<>'40'))
+ 113 - access("SLP"."SEGMENT1"="DPP"."PLANT_ID")
+ 115 - filter(("FLO"."ATTRIBUTE2"='Y' AND "FLO"."ACTIVE_FLAG"='Y'))
+ 116 - access("FLO"."LOOKUP_TYPE_CODE"='FORMATION_MMD_ROUTE_CONVERT')
+ 117 - filter(("DPP"."OPERATION_ID"="FLO"."SEGMENT3" AND "DPP"."SITE_ID"="FLO"."SEGMENT1" AND "DPP"."FP_PRODUCTION_TYPE"<>'TEST' AND "DPP"."FP_PRODUCTION_TYPE"<>'REWORK' AND 
+              "DPP"."FP_PRODUCTION_TYPE"<>'M/C'))
+ 118 - access("DPP"."DIVISION_ID"="FLO"."SEGMENT2" AND "DPP"."COMPANY_ID"="FLO"."SEGMENT4")
+       filter("DPP"."COMPANY_ID"="FLO"."SEGMENT4")
+ 119 - filter("SLP"."ACTIVE_FLAG"='Y')
+ 120 - access("SLP"."LOOKUP_TYPE_CODE"='BASIS_START_TIME_PLANT')
+ 121 - filter("SLV"."ACTIVE_FLAG"='Y')
+ 122 - access("SLV"."LOOKUP_TYPE_CODE"='AUTO_PLAN_CALL_FLAG' AND "DPP"."SITE_ID"="SLV"."SEGMENT1" AND "SLP"."SEGMENT2"="SLV"."SEGMENT2")
+ 123 - access("PM"."SITE_ID"="SLV"."SEGMENT1" AND "PM"."PLANT_ID"="SLP"."SEGMENT1")
+       filter(("PM"."PLANT_ID"="SLP"."SEGMENT1" AND "PM"."SITE_ID"="SLV"."SEGMENT1"))
+ 125 - access("SI"."ITEM_ID"="DPP"."ITEM_ID" AND "SI"."COMPANY_ID"="DPP"."COMPANY_ID" AND "SI"."DIVISION_ID"="DPP"."DIVISION_ID" AND "SI"."SITE_ID"="DPP"."SITE_ID")
+ 128 - filter( IS NOT NULL)
+ 129 - filter(("MP"."RL_COMPANY_ID"="DPP"."COMPANY_ID" AND "MP"."RL_DIVISION_ID"="DPP"."DIVISION_ID" AND "MP"."RL_SITE_ID"="DPP"."SITE_ID" AND 
+              "MP"."RL_PLANT_ID"="DPP"."PLANT_ID" AND "MP"."RL_FACTORY_ID"="DPP"."FACTORY_ID" AND "MP"."RL_LINE_ID"="DPP"."LINE_ID"))
+ 131 - filter(ROWNUM=1)
+ 132 - access("EI"."ITEM_ID"=:B1 AND "EI"."COMPANY_ID"=:B2 AND "EI"."DIVISION_ID"=:B3)
+ 133 - filter("ROW_NUM"=1)
+ 134 - filter(ROW_NUMBER() OVER ( ORDER BY "AIF"."OPERATION_SEQ","OPERATION_STEP")<=1)
+ 135 - filter(("AIF"."DEFAULT_FLAG"='B' AND "AIF"."DEFAULT_ROUTE"='Y'))
+ 136 - access("AIF"."COMPANY_ID"=:B1 AND "AIF"."DIVISION_ID"=:B2 AND "AIF"."SITE_ID"=:B3 AND "AIF"."PLANT_ID"=:B4 AND "AIF"."FACTORY_ID"=:B5 AND "AIF"."ITEM_ID"=:B6 AND 
+              "AIF"."LINE_ID"=)
+       filter("AIF"."LINE_ID"=)
+ 137 - filter(ROWNUM=1)
+ 138 - filter("FL"."ACTIVE_FLAG"='Y')
+ 139 - access("FL"."LOOKUP_TYPE_CODE"='FORMATION_LINE_MAPPING' AND "FL"."SEGMENT1"=:B1 AND "FL"."SEGMENT5"=:B2)
+       filter("FL"."SEGMENT5"=:B1)
+ 141 - access("B"."DIVISION_ID"=:DIV AND "A"."ITEM_ID"="B"."ITEM_ID")
+       filter("B"."DIVISION_ID"<>'40')
+ 142 - access("FS"."DIVISION_ID"=:DIV AND "FP"."SCM_SITE_ID"="FS"."SCM_SITE_ID")
+       filter("FS"."DIVISION_ID"<>'40')
+ 143 - filter(("FS"."SITE_TYPE"='PLANT' AND "FS"."OPERATION_GROUP"=:OPG AND "FS"."VALID_YN"='Y'))
+ 

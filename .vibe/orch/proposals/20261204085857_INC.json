@@ -1,0 +1,27 @@
+{
+  "id": "20261204085857_INC",
+  "at": "2026-12-04T08:58:57+09:00",
+  "ms": 1796342337922,
+  "source": "incident",
+  "status": "pending",
+  "sig": "자가진단 sn 개선안을 같은 서명 사건 rn|sn| id 에 잇지 않아 사건이 기다림 사유 없이 n분마다 다시 넘겨지는 결함",
+  "title": "자가진단 S8 개선안을 같은 서명 사건(R12|S8|<id>)에 잇지 않아 사건이 기다림 사유 없이 60분마다 다시 넘겨지는 결함",
+  "evidence": "orch-improve.js:118-127 linkIncidents 연결 조건 = pr.incident 일치 또는 /^R12\\|S13\\|(U\\d+)\\|/ 만. 개선안 20261204071809_SELF selfKey 'S8|20261202092744_INC', incident '' · 사건 20261204_070354_R12_ALL sig 'R12|S8|20261202092744_INC', handler.ref ''(08:57 읽음) · 사건 actions 08:51:50 '조치 기록과 기다리는 사유 없음. 담당(에이전트)에게 다시 넘김(2번째)'. 상태 조건 /^(open|need-user)$/ 이라 acting 사건도 빠짐",
+  "targets": [
+    "tools/VibeManager/orch-improve.js",
+    "tools/VibeManager/test/t_orch_improve.js"
+  ],
+  "before_after": "linkIncidents: S13 U<n> 와 incident 일치만 잇기 → 추가로 pr.selfKey 가 있고 사건 sig === 'R12|'+pr.selfKey 이면 잇기, 상태 조건에 acting 추가. t_orch_improve.js 에 selfKey 'S8|X' 개선안 등록 시 sig 'R12|S8|X' 사건 handler.ref 가 그 안 id 로 바뀌는 사례와, sig 'R12|S8|Y' 사건은 바뀌지 않는 사례 추가",
+  "verify": "node tools/VibeManager/test/t_orch_improve.js 와 test/run_all.js 통과. 지금 잰 값: 사건 20261204_070354_R12_ALL handler.ref '' (08:57, 이번에 수기로 채움). 기대값: 반영 뒤 새 S8 사건에 개선안이 붙으면 handler.ref 가 자동으로 채워짐. 장부 대기 판정은 20261201120856_SELF 반영이 함께 필요",
+  "rollback": "orch-improve.js, t_orch_improve.js 를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "linkIncidents 연결 조건 1곳 결함이 사건 1건(20261204_070354_R12_ALL)의 다시 넘김 2번으로 나타남. 이 함수를 고친 뒤 다시 난 기록은 없어 L3 조건 해당 없음. 장부 쪽 20261201120856_SELF 와 원인 일부만 같아 dupOf 없음",
+  "incident": "20261204_070354_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "autoWaitMs": 1796352969906,
+  "batchWait": "B20261202_110738xxxx",
+  "waitNote": "BATCH JOB B20261202_110738xxxx 마무리 뒤 일괄 진행"
+}

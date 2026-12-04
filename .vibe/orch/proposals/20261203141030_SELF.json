@@ -1,0 +1,41 @@
+{
+ "id": "20261203141030_SELF",
+ "at": "2026-12-03T14:10:30+09:00",
+ "ms": 1796274630102,
+ "source": "self",
+ "status": "pending",
+ "sig": "make_test_report.py 콘솔 출력 문구 as is 실측 시트 가 바뀐 시트 이름과 다름",
+ "title": "make_test_report.py 콘솔 출력 문구 'AS-IS 실측 시트'가 바뀐 시트 이름과 다름",
+ "evidence": "tools/Harness/verify/make_test_report.py:529 print('  AS-IS 실측 시트: ' ...)",
+ "targets": [
+  "tools/Harness/verify/make_test_report.py"
+ ],
+ "before_after": "529행 'AS-IS 실측 시트' → 'AS-IS 실행 화면 시트'",
+ "verify": "make_test_report.py SCP0096 출력 줄 확인. 지금 값 '  AS-IS 실측 시트: 캡처 2 ...'. 기대값 '  AS-IS 실행 화면 시트: 캡처 2 ...'",
+ "rollback": "529행 문구 원복",
+ "impact": "fix",
+ "level": "",
+ "levelWhy": "",
+ "incident": "",
+ "screen": "",
+ "history": [
+  {
+   "at": "2026-12-03 18:26:24",
+   "by": "사용자",
+   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
+  }
+ ],
+ "self": true,
+ "check": "FU",
+ "selfKey": "FU|20261201162701_SELF",
+ "kind": "fix",
+ "autoWaitMs": 1801473984264,
+ "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+ "park": {
+  "group": "보완",
+  "at": "2026-12-03 18:26:24",
+  "by": "사용자 지시 2026-12-03 재취합",
+  "from": "미룬 항목"
+ },
+ "autoTried": false
+}

@@ -1,0 +1,34 @@
+{
+  "id": "20261204040426_SELF_2",
+  "at": "2026-12-04T04:04:26+09:00",
+  "ms": 1796324666839,
+  "source": "self",
+  "status": "pending",
+  "sig": "improve_discover_ignore.csv 에 세션 dnefn 남은 것은 작업 n개 작업 고르기 목록 건수 설명 예외 행 추가",
+  "title": "improve_discover_ignore.csv 에 세션 d352ef74 '남은 것은 작업 8개'(작업 고르기 목록 건수 설명) 예외 행 추가",
+  "evidence": "입력 D7|session:d352ef74 표본 '세션 d352ef74 2026-12-04 02:29 그래서 남은 것은 작업 8개입니다.' 원문 = ~/.claude/projects/c--Projects-NSCM/d352ef74-32a9-40c9-b84f-aa40d517aa08.jsonl 5627행(2026-12-03T17:29:01Z), '[LITE] … 단순작업과 반복이 거의 없던 작업을 빼서 8개만 보입니다(목록 파일 catalog.json, 02:08:48 취합 기준) … 고르기 목록에서 다시 뺀 것 … 그래서 남은 것은 작업 8개입니다.' 작업 고르기 목록에 남은 항목 수를 설명한 문장이고 할 일이 아님. 같은 묶음의 다른 표본 5건(VS Code 다시 로드 뒤 실화면, 내보내기 zip 없음)은 사람 확인 대상이라 예외에 넣지 않음.",
+  "targets": [
+    "tools/Harness/rules/improve_discover_ignore.csv"
+  ],
+  "before_after": "전: 예외 행 18개, d352ef74 묶음 표본 6건에 목록 건수 설명 문장 포함. 후: 행 추가 '^session:d352ef74$,남은 것은 작업 8개,\"세션 d352ef74 기록 5627행 12-04 02:29 답변, 작업 고르기 목록 건수 설명(남은 일 아님)\",2026-12-04,VMO 확인'",
+  "verify": "python tools/Harness/verify/improve_discover.py → D7|session:d352ef74 count 반영 전 6(입력 scanAt 03:54:34) → 반영 뒤 5, ignored 에 이 행 1건. 묶음 자체는 남음(다시 로드 확인 5건).",
+  "rollback": "improve_discover_ignore.csv 에서 추가한 행 1줄 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "S16",
+  "selfKey": "D7|session:d352ef74",
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-04 04:21:22",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801509682032,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

@@ -45,7 +45,7 @@ function cfg() { const h = readJson(require('./vibe-ctx').harnessFileOf(P()), {}
 const tms = s => { const v = Date.parse(String(s || '')); return Number.isFinite(v) ? v : 0; };
 const lastAt = arr => (arr || []).reduce((m, h) => Math.max(m, tms(h && h.at)), 0);
 
-function ownerOfIncident(inc, c) { if (inc.rule === 'R12') return 'selfdiag'; if ((c.agentRules || []).includes(inc.rule)) return 'agent'; if (CODE_RULES.includes(inc.rule)) return 'code'; return 'none'; }
+function ownerOfIncident(inc, c) { if (c.agentAllIncidents !== false && !CODE_RULES.includes(inc.rule)) return 'agent'; /* 2026-12-04 사용자 지시: 사건 창 목록 = 에이전트 자동 진행(R12 포함) */ if (inc.rule === 'R12') return 'selfdiag'; if ((c.agentRules || []).includes(inc.rule)) return 'agent'; if (CODE_RULES.includes(inc.rule)) return 'code'; return 'none'; }
 /** need-user 사건의 담당(계약). 반환 { owner: 'user'|'vmo', why, next, wait } */
 //   원인 글 = agent.cause(결과 JSON 이 없을 때만 마지막 기록). 기록 글의 '허용 범위 밖 파일 변경: tools/VibeManager/CHANGELOG.md' 같은 부기를 원인으로 읽지 않음
 //   getProp(id) = 개선안 조회(선택). 개선안이 끝난 상태(반영, 반려 등)면 기다리는 사유 없이 VMO 가 확인 뒤 닫기를 이어 감

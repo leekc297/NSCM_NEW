@@ -7,9 +7,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 237,
-  "at": "2026-12-02T05:49:59.480Z",
-  "user": "crjung",
+  "dur": 167,
+  "at": "2026-12-03T13:19:49.521Z",
+  "user": "bindy122678",
   "test": "편집 모드 구분(D1)"
  },
  {
@@ -20,22 +20,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 278,
-  "at": "2026-12-02T05:49:59.550Z",
-  "user": "crjung",
-  "test": "편집 모드 구분(D1)"
- },
- {
-  "menu": "SSP0046",
-  "sheet": "spreadTitle",
-  "btn": "SEARCH",
-  "url": "http://127.0.0.1:5173/api/SSP0046/spreadTitle/SEARCH/call-proc",
-  "postData": "{\"startYyyymmdd\":\"20261202\",\"endYyyymmdd\":\"20270126\",\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\"}",
-  "status": 200,
-  "rows": 84,
-  "dur": 126,
-  "at": "2026-12-02T05:50:02.720Z",
-  "user": "crjung",
+  "dur": 189,
+  "at": "2026-12-03T13:19:49.531Z",
+  "user": "bindy122678",
   "test": "편집 모드 구분(D1)"
  },
  {
@@ -46,9 +33,22 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"81\"}",
   "status": 200,
   "rows": 16,
-  "dur": 131,
-  "at": "2026-12-02T05:50:02.722Z",
-  "user": "crjung",
+  "dur": 103,
+  "at": "2026-12-03T13:19:52.602Z",
+  "user": "bindy122678",
+  "test": "편집 모드 구분(D1)"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "spreadTitle",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/spreadTitle/SEARCH/call-proc",
+  "postData": "{\"startYyyymmdd\":\"20261203\",\"endYyyymmdd\":\"20270127\",\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\"}",
+  "status": 200,
+  "rows": 84,
+  "dur": 105,
+  "at": "2026-12-03T13:19:52.612Z",
+  "user": "bindy122678",
   "test": "편집 모드 구분(D1)"
  },
  {
@@ -56,12 +56,12 @@
   "sheet": "Pack Biz",
   "btn": "SEARCH",
   "url": "http://127.0.0.1:5173/api/SSP0046/Pack%20Biz/SEARCH/call-proc",
-  "postData": "{\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\",\"teamId\":\"ALL\",\"customer\":\"ALL\",\"scmSiteId\":\"ALL\",\"plantSiteId\":\"ALL\",\"projectCode\":\"\",\"itemId\":\"\",\"fromYyyymmdd\":\"20261202\",\"toYyyymmdd\":\"20270126\"}",
+  "postData": "{\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\",\"teamId\":\"ALL\",\"customer\":\"ALL\",\"scmSiteId\":\"ALL\",\"plantSiteId\":\"ALL\",\"projectCode\":\"\",\"itemId\":\"\",\"fromYyyymmdd\":\"20261203\",\"toYyyymmdd\":\"20270127\"}",
   "status": 200,
   "rows": 464,
-  "dur": 4912,
-  "at": "2026-12-02T05:50:07.510Z",
-  "user": "crjung",
+  "dur": 3346,
+  "at": "2026-12-03T13:19:55.840Z",
+  "user": "bindy122678",
   "test": "편집 모드 구분(D1)"
  }
 ]

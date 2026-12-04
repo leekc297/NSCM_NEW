@@ -20,136 +20,196 @@
     {
       "key": "groups[1].items[0]",
       "ord": 410,
-      "text": "{\r\n          \"label\": \"🧰 Workbench\",\r\n          \"kind\": \"command\",\r\n          \"command\": \"vibeManager.openWorkbench\",\r\n          \"label_en\": \"🧰 Workbench\"\r\n        }"
+      "text": "{\r\n          \"label\": \"🎼 VMO (기능, 감시)\",\r\n          \"kind\": \"command\",\r\n          \"command\": \"vibeManager.openOrchestra\",\r\n          \"label_en\": \"🎼 VMO\",\r\n          \"hint\": \"서버, Source Download, Source Backup, BE/FE Log, 상황판, 사건, 개선안, 에이전트\"\r\n        }"
     },
     {
       "key": "groups[1].items[1]",
       "ord": 420,
-      "text": "{\r\n          \"label\": \"➕ 새 창 (멀티)\",\r\n          \"kind\": \"command\",\r\n          \"command\": \"vibeManager.openWorkbenchNew\",\r\n          \"label_en\": \"➕ New Window (multi)\"\r\n        }"
+      "text": "{\r\n          \"label\": \"🗂️ VMW (업무 작업 · 화면 여러 개 일괄)\",\r\n          \"kind\": \"command\",\r\n          \"command\": \"vibeManager.openJobs\",\r\n          \"label_en\": \"🗂️ Jobs (many screens)\",\r\n          \"hint\": \"업무 1개(문서 생성, CheckList 등)를 골라 화면 여러 개에 순차 실행. 이어서 실행, 실패분만 다시\"\r\n        }"
     },
     {
       "key": "groups[1].items[2]",
       "ord": 430,
-      "text": "{\r\n          \"label\": \"🗂️ VMW (업무 작업 · 화면 여러 개 일괄)\",\r\n          \"kind\": \"command\",\r\n          \"command\": \"vibeManager.openJobs\",\r\n          \"label_en\": \"🗂️ Jobs (many screens)\",\r\n          \"hint\": \"업무 1개(문서 생성, CheckList 등)를 골라 화면 여러 개에 순차 실행. 이어서 실행, 실패분만 다시\"\r\n        }"
+      "text": "{\r\n          \"label\": \"🧰 VMU\",\r\n          \"kind\": \"command\",\r\n          \"command\": \"vibeManager.openWorkbench\",\r\n          \"label_en\": \"🧰 VMU\"\r\n        }"
     },
     {
       "key": "groups[1].items[3]",
       "ord": 440,
-      "text": "{\r\n          \"label\": \"🎼 VMO (기능, 감시)\",\r\n          \"kind\": \"command\",\r\n          \"command\": \"vibeManager.openOrchestra\",\r\n          \"label_en\": \"🎼 VMO\",\r\n          \"hint\": \"서버, Source Download, Source Backup, BE/FE Log, 상황판, 사건, 개선안, 에이전트\"\r\n        }"
-    },
-    {
-      "key": "groups[1].items[4]",
-      "ord": 450,
-      "text": "{\r\n          \"label\": \"🛰️ 전환 흐름 대시보드\",\r\n          \"kind\": \"command\",\r\n          \"command\": \"vibeManager.openDashboard\",\r\n          \"hint\": \"전체 단계 상태·게이트 요약 webview\",\r\n          \"label_en\": \"🛰️ Migration Flow Dashboard\"\r\n        }"
+      "text": "{\r\n          \"label\": \"➕ 새 창 (멀티)\",\r\n          \"kind\": \"command\",\r\n          \"command\": \"vibeManager.openWorkbenchNew\",\r\n          \"label_en\": \"➕ New Window (multi)\"\r\n        }"
     },
     {
       "key": "groups[1].items[5]",
       "ord": 460,
-      "text": "{\r\n          \"label\": \"📶 FLOW 진척\",\r\n          \"kind\": \"flowtab\",\r\n          \"label_en\": \"📶 FLOW Progress\",\r\n          \"hint\": \"화면별 단계 진척(파싱→…→E2E 4단계)을 Workbench 탭으로 연다(1.9.0: 고정 탭에서 제외, 닫을 수 있음)\"\r\n        }"
+      "text": "{\r\n          \"label\": \"🛰️ 전환 흐름 대시보드\",\r\n          \"kind\": \"command\",\r\n          \"command\": \"vibeManager.openDashboard\",\r\n          \"hint\": \"전체 단계 상태·게이트 요약 webview\",\r\n          \"label_en\": \"🛰️ Migration Flow Dashboard\"\r\n        }"
     },
     {
       "key": "groups[1].items[6]",
       "ord": 470,
-      "text": "{\r\n          \"label\": \"🕒 Revision (일자별/화면별 · 수정 전후 비교)\",\r\n          \"kind\": \"command\",\r\n          \"command\": \"vibeManager.openHistory\",\r\n          \"label_en\": \"🕒 Revision (by date/screen · before/after diff)\"\r\n        }"
+      "text": "{\r\n          \"label\": \"📶 FLOW 진척\",\r\n          \"kind\": \"flowtab\",\r\n          \"label_en\": \"📶 FLOW Progress\",\r\n          \"hint\": \"화면별 단계 진척(파싱→…→E2E 4단계)을 VMU 탭으로 연다(1.9.0: 고정 탭에서 제외, 닫을 수 있음)\"\r\n        }"
     },
     {
       "key": "groups[1].items[7]",
       "ord": 480,
-      "text": "{\r\n          \"label\": \"🧾 Task History (메뉴·프롬프트 실행 내역)\",\r\n          \"kind\": \"command\",\r\n          \"command\": \"vibeManager.openTaskHistory\",\r\n          \"label_en\": \"🧾 Task History (menu & prompt runs)\"\r\n        }"
+      "text": "{\r\n          \"label\": \"🕒 Revision (일자별/화면별 · 수정 전후 비교)\",\r\n          \"kind\": \"command\",\r\n          \"command\": \"vibeManager.openHistory\",\r\n          \"label_en\": \"🕒 Revision (by date/screen · before/after diff)\"\r\n        }"
     },
     {
       "key": "groups[1].items[8]",
       "ord": 490,
+      "text": "{\r\n          \"label\": \"🧾 Task History (메뉴·프롬프트 실행 내역)\",\r\n          \"kind\": \"command\",\r\n          \"command\": \"vibeManager.openTaskHistory\",\r\n          \"label_en\": \"🧾 Task History (menu & prompt runs)\"\r\n        }"
+    },
+    {
+      "key": "groups[1].items[9]",
+      "ord": 500,
       "text": "{\r\n          \"label\": \"💻 새 AI 터미널\",\r\n          \"kind\": \"command\",\r\n          \"command\": \"vibeManager.claudeNew\",\r\n          \"hint\": \"워크벤치 밖에서 Claude Code CLI 를 직접 띄움\",\r\n          \"label_en\": \"💻 New AI Terminal\"\r\n        }"
+    },
+    {
+      "key": "groups[1].items[10]",
+      "ord": 510,
+      "text": "{\r\n          \"label\": \"👤 계정 확인\",\r\n          \"kind\": \"task\",\r\n          \"task\": \"S7.probe\",\r\n          \"label_en\": \"👤 Check Accounts\"\r\n        }"
     },
     {
       "key": "groups[1].items[11]",
       "ord": 520,
+      "text": "{\r\n          \"label\": \"📋 대조표\",\r\n          \"kind\": \"task\",\r\n          \"task\": \"S1.recondash\",\r\n          \"label_en\": \"📋 Reconciliation Table\"\r\n        }"
+    },
+    {
+      "key": "groups[1].items[12]",
+      "ord": 530,
       "text": "{\r\n          \"label\": \"📈 E2E 리포트\",\r\n          \"kind\": \"task\",\r\n          \"task\": \"S7.html\",\r\n          \"label_en\": \"📈 E2E Report\"\r\n        }"
     },
     {
-      "key": "groups[1].items[15]",
-      "ord": 560,
+      "key": "groups[1].items[13]",
+      "ord": 540,
+      "text": "{\r\n          \"label\": \"📜 이관 룰셋\",\r\n          \"kind\": \"open\",\r\n          \"path\": \"${root}\\\\tools\\\\VibeManager\\\\rules\\\\10_RULES_KEEP.md\",\r\n          \"label_en\": \"📜 Migration Rule Set\"\r\n        }"
+    },
+    {
+      "key": "groups[1].items[16]",
+      "ord": 570,
       "text": "{\r\n          \"label\": \"📊 Agent 게이트 집계\",\r\n          \"kind\": \"command\",\r\n          \"command\": \"vibeManager.gateReport\",\r\n          \"hint\": \"Doc/asisfacts/agent/*/_gate.csv 집계 — PASS/FAIL · 미실행 화면\",\r\n          \"label_en\": \"📊 Agent Gate Summary\"\r\n        }"
     },
     {
+      "key": "groups[1].items[17]",
+      "ord": 580,
+      "text": "{\r\n          \"label\": \"📂 산출물 폴더 (Doc/asisfacts)\",\r\n          \"kind\": \"command\",\r\n          \"command\": \"vibeManager.openOutputFolder\",\r\n          \"label_en\": \"📂 Output Folder (Doc/asisfacts)\"\r\n        }"
+    },
+    {
       "key": "groups[3].items[3]",
-      "ord": 720,
+      "ord": 730,
       "text": "{\r\n          \"label\": \"👁️ Source Update Status\",\r\n          \"kind\": \"git-status\",\r\n          \"cwd\": \"${root}\",\r\n          \"hint\": \"git status -s + 최근 커밋 5건\",\r\n          \"label_en\": \"👁️ Source Update Status\"\r\n        }"
     },
     {
+      "key": "groups[4].items[0]",
+      "ord": 750,
+      "text": "{\r\n          \"label\": \"🔌 DB 접속 (.env.asis)\",\r\n          \"kind\": \"open\",\r\n          \"path\": \"${root}\\\\.env.asis\",\r\n          \"label_en\": \"🔌 DB Connection (.env.asis)\"\r\n        }"
+    },
+    {
+      "key": "groups[4].items[1]",
+      "ord": 760,
+      "text": "{\r\n          \"label\": \"🗄️ AS-IS (asisfacts.json)\",\r\n          \"kind\": \"open\",\r\n          \"path\": \"${root}\\\\tools\\\\AsisFacts\\\\asisfacts.json\",\r\n          \"label_en\": \"🗄️ AS-IS (asisfacts.json)\"\r\n        }"
+    },
+    {
+      "key": "groups[4].items[2]",
+      "ord": 770,
+      "text": "{\r\n          \"label\": \"🏗️ TO-BE (tobefacts.json)\",\r\n          \"kind\": \"open\",\r\n          \"path\": \"${root}\\\\tools\\\\TobeFacts\\\\tobefacts.json\",\r\n          \"label_en\": \"🏗️ TO-BE (tobefacts.json)\"\r\n        }"
+    },
+    {
+      "key": "groups[4].items[3]",
+      "ord": 780,
+      "text": "{\r\n          \"label\": \"🔩 하네스 (harness.json)\",\r\n          \"kind\": \"open\",\r\n          \"path\": \"${root}\\\\tools\\\\Harness\\\\harness.json\",\r\n          \"label_en\": \"🔩 Harness (harness.json)\"\r\n        }"
+    },
+    {
       "key": "groups[4].items[5]",
-      "ord": 790,
+      "ord": 800,
       "text": "{\r\n          \"label\": \"🧠 AI 검토 (켜기 / 끄기)\",\r\n          \"kind\": \"task\",\r\n          \"task\": \"S8.llmReview\",\r\n          \"label_en\": \"🧠 AI Review (On / Off)\",\r\n          \"hint\": \"CheckList 수행 때 Claude Code 로 사용자의견 처리, AS-IS 사실 추출 검토, 판정 검토, 설명 문장 작성을 할지 정한다. 끄면 검사엔진 판정만 하고 지난 AI 검토 결과도 판정에 넣지 않는다. 값은 tools/Harness/harness.json llmReview. 모델은 워크벤치에서 고른 모델을 쓴다. 사용량 Doc/verify/_llm_usage.csv\"\r\n        }"
     },
     {
       "key": "groups[4].items[6]",
-      "ord": 800,
+      "ord": 810,
       "text": "{\r\n          \"label\": \"📸 스냅샷 자동 승인 (켜기 / 끄기)\",\r\n          \"kind\": \"task\",\r\n          \"task\": \"S8.flagSnapAutoApprove\",\r\n          \"label_en\": \"📸 Snapshot Auto Approve (On / Off)\",\r\n          \"hint\": \"CheckList 때 대조 OK·NA 수신본을 기준본으로 자동 승인할지 정한다. 대조 불일치는 켜도 승인하지 않는다. 값은 tools/Harness/harness.json snapAutoApprove\"\r\n        }"
     },
     {
       "key": "groups[4].items[7]",
-      "ord": 810,
+      "ord": 820,
       "text": "{\r\n          \"label\": \"🪶 AI 검토 가벼운 호출 (켜기 / 끄기)\",\r\n          \"kind\": \"task\",\r\n          \"task\": \"S8.flagLlmReviewLean\",\r\n          \"label_en\": \"🪶 AI Review Lean Call (On / Off)\",\r\n          \"hint\": \"AI 검토 때 Claude Code 호출에 CLAUDE.md, 메모리, hook, MCP, 스킬을 싣지 않을지 정한다. 2026-11-19 실측 한 줄 읽기 1회 기본 호출 1.245 USD 76초, 가벼운 호출 0.120 USD 17초. 값은 tools/Harness/harness.json llmReviewLean · 기본 켬\"\r\n        }"
     },
     {
       "key": "groups[4].items[8]",
-      "ord": 820,
+      "ord": 830,
       "text": "{\r\n          \"label\": \"🧩 공용 결함 중복 정리 (켜기 / 끄기)\",\r\n          \"kind\": \"task\",\r\n          \"task\": \"S8.flagDedupGeneral\",\r\n          \"label_en\": \"🧩 General Defect Dedup (On / Off)\",\r\n          \"hint\": \"여러 화면의 같은 결함을 CheckList GENERAL 행 1개로 묶을지 정한다. 값은 tools/Harness/harness.json dedupGeneral · 기본 켬\"\r\n        }"
     },
     {
       "key": "groups[4].items[9]",
-      "ord": 830,
+      "ord": 840,
       "text": "{\r\n          \"label\": \"🧹 화면 안 중복 정리 (켜기 / 끄기)\",\r\n          \"kind\": \"task\",\r\n          \"task\": \"S8.flagDedupScreen\",\r\n          \"label_en\": \"🧹 Screen Dedup (On / Off)\",\r\n          \"hint\": \"같은 화면에서 같은 원인 행을 대표 행으로 묶을지 정한다. 켜면 AI 판정 검토와 문서는 대표 행만, 구성원은 '중복 정리' 시트에 둔다. 값은 tools/Harness/harness.json dedupScreen · 기본 켬\"\r\n        }"
     },
     {
       "key": "groups[4].items[10]",
-      "ord": 840,
+      "ord": 850,
       "text": "{\r\n          \"label\": \"🤖 VMO 에이전트 자동 진단 (켜기 / 끄기)\",\r\n          \"kind\": \"task\",\r\n          \"task\": \"S8.flagAgentEnabled\",\r\n          \"label_en\": \"🤖 VMO Agent Auto Diagnosis (On / Off)\",\r\n          \"hint\": \"사건이 생기면 VMO 에이전트가 원인 확인과 조치를 스스로 시작할지 정한다. 끄면 사람이 직접 지시한 진단만 실행한다. 값은 tools/Harness/harness.json orch.agentEnabled · 기본 켬\"\r\n        }"
     },
     {
       "key": "groups[4].items[11]",
-      "ord": 850,
+      "ord": 860,
       "text": "{\r\n          \"label\": \"🛑 VMO 중지 뒤 계속 실행 감시 (켜기 / 끄기)\",\r\n          \"kind\": \"task\",\r\n          \"task\": \"S8.flagR14Enabled\",\r\n          \"label_en\": \"🛑 VMO Run-After-Stop Watch (On / Off)\",\r\n          \"hint\": \"사용자가 중지한 작업이 계속 단계나 프로세스를 띄우면 사건으로 올릴지 정한다. 값은 tools/Harness/harness.json orch.r14Enabled · 기본 켬\"\r\n        }"
     },
     {
       "key": "groups[4].items[12]",
-      "ord": 860,
+      "ord": 870,
       "text": "{\r\n          \"label\": \"♻ 작업 종료 뒤 개선안 이어 진행 (켜기 / 끄기)\",\r\n          \"kind\": \"task\",\r\n          \"task\": \"S8.flagAutoImproveOnStop\",\r\n          \"label_en\": \"♻ Continue VMO proposals after a turn ends (On / Off)\",\r\n          \"hint\": \"Claude Code 작업 턴이 끝날 때 맡은 세션이 없는 VMO 대기 개선안이 있으면 이어서 진행할지 정한다(.claude/hooks/auto-improve-on-stop.js). 값은 tools/Harness/harness.json orch.autoImproveOnStop · 기본 켬 · 세션마다 이어가기 상한 orch.autoImproveMaxPerSession(기본 20) · 대상 세션 범위는 아래 항목\"\r\n        }"
     },
     {
       "key": "groups[4].items[13]",
-      "ord": 870,
+      "ord": 880,
       "text": "{\r\n          \"label\": \"♻ 작업 종료 뒤 개선안 이어 진행 대상 (개선 세션만 / 전체 세션)\",\r\n          \"kind\": \"task\",\r\n          \"task\": \"S8.autoImproveScope\",\r\n          \"label_en\": \"♻ Sessions that continue VMO proposals (Improve sessions / All)\",\r\n          \"hint\": \"작업 턴이 끝날 때 대기 개선안을 이어서 진행할 세션 범위를 정한다(.claude/hooks/auto-improve-on-stop.js 19행). 개선 세션만 = 세션 기록에 claim_proposal.js claim, done, hold, release 가 있는 세션(기본, 2026-11-26 사용자 결정). 전체 세션 = Claude Code 데스크톱 세션 전부. 값은 tools/Harness/harness.json orch.autoImproveScope\"\r\n        }"
     },
     {
       "key": "groups[4].items[14]",
-      "ord": 880,
+      "ord": 890,
       "text": "{\r\n          \"label\": \"🔁 VMO 보완 뒤 재수행 (재수행 / 수행 없음)\",\r\n          \"label_en\": \"🔁 VMO rerun after fix (rerun / none)\",\r\n          \"kind\": \"task\",\r\n          \"task\": \"S8.vmoRerun\"\r\n        }"
     },
     {
       "key": "groups[4].items[16]",
-      "ord": 900,
+      "ord": 910,
       "text": "{\r\n          \"label\": \"🌐 TO-BE 실측 화면 (창 없이 실행 / 창 띄우기 / 녹화)\",\r\n          \"kind\": \"task\",\r\n          \"task\": \"S8.tobeView\",\r\n          \"label_en\": \"🌐 TO-BE Live View (Hidden / Window / Record)\",\r\n          \"hint\": \"TO-BE 실측(Playwright)을 창 없이 실행할지, Chrome 창을 띄울지, 녹화할지 정한다. 창 띄우기 = 동작 사이 300ms 지연 · 작업자 1개라 CheckList 가 길어짐. 녹화 = 창 없이 실행하고 시험마다 동영상(webm · 1280×720)을 <E2E 결과 폴더>/video/<시각>_<pid>/ 에 남김(Playwright 전용 ffmpeg). 값은 tools/Harness/harness.json e2eView · 기본 창 없이 실행\"\r\n        }"
     },
     {
-      "key": "groups[4].items[20]",
+      "key": "groups[4].items[17]",
+      "ord": 920,
+      "text": "{\r\n          \"label\": \"🎭 E2E (e2e.config.json)\",\r\n          \"kind\": \"open\",\r\n          \"path\": \"${root}\\\\tools\\\\E2E\\\\e2e.config.json\",\r\n          \"label_en\": \"🎭 E2E (e2e.config.json)\"\r\n        }"
+    },
+    {
+      "key": "groups[4].items[18]",
+      "ord": 930,
+      "text": "{\r\n          \"label\": \"🧾 환경 요약 (env.json)\",\r\n          \"kind\": \"open\",\r\n          \"path\": \"${root}\\\\tools\\\\VibeManager\\\\rules\\\\env.json\",\r\n          \"label_en\": \"🧾 Environment Summary (env.json)\"\r\n        }"
+    },
+    {
+      "key": "groups[4].items[19]",
       "ord": 940,
+      "text": "{\r\n          \"label\": \"🩺 DB 접속 확인 (probe)\",\r\n          \"kind\": \"task\",\r\n          \"task\": \"S2.probe\",\r\n          \"label_en\": \"🩺 Check DB Connection (probe)\"\r\n        }"
+    },
+    {
+      "key": "groups[4].items[20]",
+      "ord": 950,
       "text": "{\r\n          \"label\": \"🧪 환경 점검 (node·python·claude …)\",\r\n          \"kind\": \"command\",\r\n          \"command\": \"vibeManager.checkEnv\",\r\n          \"label_en\": \"🧪 Environment Check (node · python · claude …)\"\r\n        }"
     },
     {
-      "key": "groups[4].items[22]",
+      "key": "groups[4].items[21]",
       "ord": 960,
+      "text": "{\r\n          \"label\": \"🔧 환경 노트\",\r\n          \"kind\": \"open\",\r\n          \"path\": \"${root}\\\\tools\\\\VibeManager\\\\rules\\\\00_ENV.md\",\r\n          \"label_en\": \"🔧 Environment Notes\"\r\n        }"
+    },
+    {
+      "key": "groups[4].items[22]",
+      "ord": 970,
       "text": "{\r\n          \"label\": \"✎ 단계 정의 (steps.json)\",\r\n          \"kind\": \"command\",\r\n          \"command\": \"vibeManager.editSteps\",\r\n          \"label_en\": \"✎ Step Definitions (steps.json)\"\r\n        }"
     },
     {
       "key": "groups[4].items[23]",
-      "ord": 970,
+      "ord": 980,
       "text": "{\r\n          \"label\": \"🎛️ VS Code 설정 (vibeManager)\",\r\n          \"kind\": \"command\",\r\n          \"command\": \"vibeManager.openSettings\",\r\n          \"label_en\": \"🎛️ VS Code Settings (vibeManager)\"\r\n        }"
     },
     {
       "key": "groups[4].items[24]",
-      "ord": 980,
+      "ord": 990,
       "text": "{\r\n          \"label\": \"📒 실행 기록 (runs.log)\",\r\n          \"kind\": \"command\",\r\n          \"command\": \"vibeManager.openTaskLog\",\r\n          \"label_en\": \"📒 Run Log (runs.log)\"\r\n        }"
     }
   ]

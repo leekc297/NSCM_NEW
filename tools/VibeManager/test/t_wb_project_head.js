@@ -49,7 +49,7 @@ chk('머리 이름 이스케이프', /프로젝트: a&lt;b/.test(H.projHeadHtml(
   let n = -1; try { n = wbm.projectChanged(api); } finally { ps.delete(fake); }
   const m = sent.find(x => x.type === 'project');
   chk('project 메시지(id, name, 새 키 상태의 화면 ID)', !!m && m.id === 'PX' && m.name === '시험 프로젝트' && m.screenId === 'scp0104', JSON.stringify(m));
-  chk('패널 제목 = VM-<ID> 규칙 그대로(새 상태 화면 ID)', fake.panel.title === 'VM-SCP0104' && fake.titleId === 'SCP0104', fake.panel.title);
+  chk('패널 제목 = VMU-<ID> 규칙 그대로(새 상태 화면 ID)', fake.panel.title === 'VMU-SCP0104' && fake.titleId === 'SCP0104', fake.panel.title);
   chk('알린 창 수 1', n === 1, String(n));
 }
 

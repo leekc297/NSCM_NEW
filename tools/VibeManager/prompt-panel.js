@@ -86,10 +86,10 @@ class _LegacyPromptViewProvider {
   constructor(ctx, api) { this.ctx = ctx; this.api = api; this.view = null; }
   resolveWebviewView(view) {
     this.view = view; view.webview.options = { enableScripts: true };
-    view.webview.html = this.html();
+    view.webview.html = require('./tiptheme').inject(this.html());
     view.webview.onDidReceiveMessage(m => this.onMessage(m));
   }
-  refresh() { if (this.view) this.view.webview.html = this.html(); }
+  refresh() { if (this.view) this.view.webview.html = require('./tiptheme').inject(this.html()); }
   async onMessage(m) {
     const p = this.api.paths(); const id = (m.id || '').trim().toUpperCase(); const vars = { root: p.root, id };
     const withCtx = (text) => {
@@ -103,7 +103,7 @@ class _LegacyPromptViewProvider {
     const autoHarness = (userH, item) => !!userH || !!id || (item && item.needsId === true);
     try {
       switch (m.type) {
-        case 'send': case 'new': case 'continue': await vscode.commands.executeCommand('vibeManager.openWorkbench'); if (m.type === 'send' && this.api.workbenchAsk) this.api.workbenchAsk(withCtx(m.text), autoHarness(m.harness, null)); break; // 1.4: 터미널 대신 워크벤치 패널에서 대화
+        case 'send': case 'new': case 'continue': await vscode.commands.executeCommand('vibeManager.openWorkbench'); if (m.type === 'send' && this.api.workbenchAsk) this.api.workbenchAsk(withCtx(m.text), autoHarness(m.harness, null)); break; // 1.4: 터미널 대신 VMU 패널에서 대화
         case 'quick': {
           const item = m.item; if (item.needsId && !id) { vscode.window.showWarningMessage('화면ID 를 먼저 입력하세요.'); return; }
           if (item.kind === 'terminal' || item.kind === 'multi' || item.kind === 'task' || item.kind === 'claude' || /^git-/.test(item.kind) || item.kind === 'command') { await vscode.commands.executeCommand('vibeManager.openWorkbench'); if (this.api.workbenchQuick) await this.api.workbenchQuick(item, id, autoHarness(m.harness, item)); break; }
@@ -159,9 +159,9 @@ button.sec{background:var(--vscode-button-secondaryBackground);color:var(--vscod
 .qb.nid::after{content:' ·ID';opacity:.5}
 label{user-select:none}.hint{opacity:.6;font-size:11px;margin-top:4px}
 </style></head><body>
-<div class="row"><b>Vibe_Manager</b><span class="hint">입력은 워크벤치(에디터) 패널로 전달됩니다. 터미널 없음</span></div>
+<div class="row"><b>Vibe_Manager</b><span class="hint">입력은 VMU(에디터) 패널로 전달됩니다. 터미널 없음</span></div>
 <div class="glass box"><textarea id="t" placeholder="프롬프트 입력. Enter 전송, Shift+Enter 줄바꿈"></textarea></div>
-<div class="row glass"><button id="send">전송 (Enter)</button><button class="sec" id="new">워크벤치 열기</button><button class="sec" id="newScr" title="화면ID 를 새로 입력합니다. 이전 화면 컨텍스트가 자동 prefix 로 섞이지 않도록 리셋합니다.">새 화면</button><button class="sec" id="cont" style="display:none"></button></div>
+<div class="row glass"><button id="send">전송 (Enter)</button><button class="sec" id="new">VMU 열기</button><button class="sec" id="newScr" title="화면ID 를 새로 입력합니다. 이전 화면 컨텍스트가 자동 prefix 로 섞이지 않도록 리셋합니다.">새 화면</button><button class="sec" id="cont" style="display:none"></button></div>
 <div class="row">화면ID <input id="id" type="text" value="${esc(st.id || '')}" placeholder="DMF0052"><label title="화면ID 가 있으면 자동으로 컨텍스트 prefix 가 붙습니다. 체크를 꺼도 ID 가 있으면 자동 적용. 체크는 ID 없이 강제할 때."><input id="ctx" type="checkbox" ${st.ctx ? 'checked' : ''}> 컨텍스트(자동)</label><label title="신규 UI 생성·GAP 분석/보완 작업은 자동으로 하네스 모드가 됩니다. 체크 안 해도 자동. 체크는 다른 Claude 지시에도 강제할 때."><input id="harness" type="checkbox" ${st.harness ? 'checked' : ''}> 하네스(자동)</label></div>
 ${groups}
 <div class="row"><button class="sec" id="editq">메뉴 편집 (quick.json)</button></div>

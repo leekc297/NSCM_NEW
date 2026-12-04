@@ -183,7 +183,9 @@ try {
     const sr = vc.screenIdRule({}, REPO, REG_EMPTY);
     ok(sr instanceof RegExp && sr.test('DMF0004') && !sr.test('XYZ'), `L1 screenIdRule=${sr}`);
     const r = run({ cfg: mkCfg(), workspaceFolders: [REPO] });
-    ok(sameRoot(vc.projectRoot({}, REPO, REG_EMPTY), r.root) && vc.harnessFile({}, REPO, REG_EMPTY) === path.join(r.harnessDir, 'harness.json'), `L1 경량 = resolve root·harnessDir (${r.root})`);
+    // 2026-12-03: 경량 함수는 저장소 루트를 이 파일 기준 글자 그대로 씀(종전 ROOT 와 같은 글자), resolve 는 드라이브 글자를 대문자로 바꿈.
+    //   현재 폴더가 'c:\...'(소문자)이면 글자만 달라 실패했음(13:53, 13:55 run_all). 같은 경로인지만 봄
+    ok(sameRoot(vc.projectRoot({}, REPO, REG_EMPTY), r.root) && sameRoot(vc.harnessFile({}, REPO, REG_EMPTY), path.join(r.harnessDir, 'harness.json')), `L1 경량 = resolve root·harnessDir (${r.root})`);
     vc.liteReset(); const p1 = vc.projectRoot(); ok(typeof p1 === 'string' && p1 === vc.projectRoot(), `L1 인자 없는 호출 기억 ${p1}`);
   }
   // L2 경량 함수 VIBE_PROJECT, 위로 찾기, 다른 layout
@@ -219,6 +221,35 @@ try {
     });
     ok(pyOut && diffs.length === 0, `P1 JS·Python 5함수 ${cases.length}사례 값 차이 ${diffs.length}${diffs.length ? ': ' + diffs.slice(0, 3).join(' | ') : ''}`);
     vc.liteReset();
+  }
+  // K1 팩 목록 packList (개선안 20261204080747_SELF_2). NSCM 7축 없음 0, 시험 팩 5축, JS·Python pack_list 값 대조
+  {
+    const pl = vc.packList(run({ cfg: mkCfg(), workspaceFolders: [REPO] }));
+    const miss = pl.filter(p => p.missing || p.error).map(p => p.axis);
+    ok(pl.length === 7 && miss.length === 0, `K1 NSCM 팩 ${pl.length}축(기대 7), 없음·오류 ${miss.length}${miss.length ? ': ' + miss.join(', ') : ''}`);
+    ok(pl.every(p => p.provides.length > 0) && pl.some(p => p.axis === 'asisLang' && p.dir === 'asis-lang'), `K1 NSCM provides 값 있음 ${pl.filter(p => p.provides.length).length}/7, 축 폴더 kebab`);
+    const KP = mk('k1_pack');
+    writePj(KP, { id: 'KP', layout: 'tools-outside', paths: { tools: 'tl' }, packs: { tobeFe: 'x1', asisDb: 'x2', tobeDb: 'x3', devMode: 'x4', tobeBe: 'nope' } });
+    const wp = (rel, txt) => { const f = path.join(KP, 'tl', 'packs', rel, 'pack.json'); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, txt); };
+    wp('tobe-fe/x1', JSON.stringify({ name: 'x1n', provides: ['a', 1, 'b'], skills: { required: ['s1'], recommended: ['s2'] }, members: [{}, {}] }));
+    wp('asis-db/x2', JSON.stringify({ pack: 'x2p', skills: ['s3'], label: 'L2' }));
+    wp('tobe-db/x3', '{ "name": '); wp('dev-mode/x4', '[1]');
+    const kp = vc.packList(run({ cfg: mkCfg(), workspaceFolders: [], cwd: KP })); const by = Object.fromEntries(kp.map(p => [p.axis, p]));
+    ok(by.tobeFe && by.tobeFe.file === path.join(normDrive(KP), 'tl', 'packs', 'tobe-fe', 'x1', 'pack.json') && by.tobeFe.name === 'x1n' && ser(by.tobeFe.provides) === '["a","b"]' && ser(by.tobeFe.skills) === '{"required":["s1"],"recommended":["s2"]}' && by.tobeFe.members === 2, `K1 다른 layout 도구 폴더, name, provides, skills, members ${ser(by.tobeFe)}`);
+    ok(by.asisDb.name === 'x2p' && ser(by.asisDb.skills) === '{"required":["s3"],"recommended":[]}' && by.asisDb.label === 'L2' && by.asisDb.members === 0, `K1 pack 키 이름, skills 배열 ${ser(by.asisDb)}`);
+    ok(by.tobeDb.error === '구문 오류' && !by.tobeDb.missing && by.devMode.error === '형식 오류', `K1 구문 오류 ${by.tobeDb.error}, 형식 오류 ${by.devMode.error}`);
+    ok(by.tobeBe.missing === true && by.tobeBe.name === 'nope' && kp.map(p => p.axis).join(',') === 'tobeFe,asisDb,tobeDb,devMode,tobeBe', `K1 없음 표시 tobeBe missing=${by.tobeBe.missing}, 순서 ${kp.map(p => p.axis).join(',')}`);
+    const C2 = path.join(TMP, 'c2_noproj');
+    ok(vc.packList(run({ cfg: mkCfg(), workspaceFolders: [C2] })).length === 0, 'K1 packs 없음 = 빈 목록');
+    // JS·Python 대조(같은 resolve 입력: NSCM 저장소, 시험 팩 폴더)
+    const py = `import sys, json\nsys.path.insert(0, sys.argv[1])\nimport vibe_ctx as v\nout = []\nfor d in json.loads(sys.argv[2]):\n    out.append(v.pack_list(v.resolve(cfg={}, workspace_folders=[d], env={})))\nsys.stdout.write(json.dumps(out, ensure_ascii=False))\n`;
+    const pyCmd = mkCfg().get('pythonCommand') || 'python';
+    const sp = require('child_process').spawnSync(pyCmd, ['-c', py, path.join(REPO, 'tools', 'Harness'), JSON.stringify([REPO, KP])], { encoding: 'utf8', timeout: 30000, windowsHide: true, env: Object.assign({}, process.env, { PYTHONIOENCODING: 'utf-8' }) });
+    let pyOut = null; try { pyOut = JSON.parse(sp.stdout); } catch { }
+    const js = [REPO, KP].map(d => vc.packList(run({ cfg: mkCfg(), workspaceFolders: [d] })));
+    const diffs = [];
+    if (Array.isArray(pyOut)) js.forEach((list, i) => { const pl2 = pyOut[i] || []; if (pl2.length !== list.length) diffs.push(`사례 ${i} 축 수 JS ${list.length} Python ${pl2.length}`); list.forEach((p, j) => { if (JSON.stringify(p) !== JSON.stringify(pl2[j])) diffs.push(`사례 ${i} ${p.axis}: JS=${JSON.stringify(p).slice(0, 120)} Python=${JSON.stringify(pl2[j] || null).slice(0, 120)}`); }); });
+    ok(Array.isArray(pyOut) && diffs.length === 0, `K1 JS·Python 팩 목록 2사례(${js[0].length}+${js[1].length}축) 차이 ${Array.isArray(pyOut) ? diffs.length : '(Python 실행 실패 ' + String(sp.stderr || (sp.error && sp.error.message) || '').split('\n').slice(-2).join(' ') + ')'}${diffs.length ? ': ' + diffs.slice(0, 2).join(' | ') : ''}`);
   }
   // T1 소요: resolve 1,000회 vs 종전 계산 1,000회 (NSCM 저장소, 같은 설정)
   {

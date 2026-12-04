@@ -23,6 +23,10 @@ tail = lambda s: re.sub(r'^(P_|UP_|SP_)', '', s.split('.')[-1].upper())
 
 
 def asis_of(mid):
+    # 2026-12-03 개선안 20261201125323_SELF: ui_design_split.csv asis_id → map_screen.csv → 같은 ID(run_verify.asis_of 순서)
+    for r in rdcsv(os.path.join(ROOT, 'tools', 'Harness', 'rules', 'ui_design_split.csv')):
+        if (r.get('id') or '').strip().upper() == mid and (r.get('asis_id') or '').strip():
+            return r['asis_id'].strip().upper()
     for r in rdcsv(os.path.join(ROOT, 'tools', 'Harness', 'rules', 'map_screen.csv')):
         if r.get('tobe_id', '').upper() == mid: return r['asis_id'].upper()
     return mid

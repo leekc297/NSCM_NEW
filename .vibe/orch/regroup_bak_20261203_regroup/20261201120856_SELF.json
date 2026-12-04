@@ -1,0 +1,43 @@
+{
+  "id": "20261201120856_SELF",
+  "at": "2026-12-01T12:08:56+09:00",
+  "ms": 1796094536218,
+  "source": "self",
+  "status": "pending",
+  "sig": "worklist selfdiag handler ref 개선안 진행 대기",
+  "title": "자가진단 담당 사건에 처리 중인 개선안(handler.ref)이 있어도 열린 일 장부가 60분마다 다시 진단에 넘겨 Claude 를 부르는 결함",
+  "evidence": "입력 openIncidents 20261201_090105_R12_ALL: 사건 파일에 handler {by selfdiag, ref 20261201090516_SELF, 09:05:16} 가 있고 그 개선안은 pending 인데 09:41:08, 10:47:27 조치 기록에서 다시 진단에 넘김. .vibe/orch/worklist.json(12:04:18) 에서 그 사건은 owner selfdiag, wait 빈 값, overdue true, handed 3. 20261201_041515_R12_ALL(U3): handler ref 20261201043355_SELF_2(04:33, pending) 뒤 05:51, 07:34 에 다시 넘김, 지금 stuck('다시 넘김 3번 뒤에도 시한 안 진척 없음'). 소스 tools/VibeManager/orch-worklist.js:89 은 inc.proposal && handler.by autoapply 만 '개선안 진행' 대기로 보고, 103~108행 selfdiag 분기는 handler 를 보지 않음. orch-usercheck.js:127 은 handler.ref 가 있으면 진행으로 보아 같은 사건의 판정이 서로 다름. 12:04:47 events.jsonl worklist handed 1 이 이번 진단 1회(로그 2026-12-01T12-04-47_claude_orch.log)",
+  "targets": [
+    "tools/VibeManager/orch-worklist.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js"
+  ],
+  "before_after": "selfdiag 담당 사건은 진단 간격과 에이전트 상태만 대기 사유로 봄 → inc.handler.ref 개선안을 imp.get 으로 읽고 superseded 면 orch-propstate.lastOf 로 이어진 안까지 따라가, 상태가 pending, approved, applying, apply-failed 이면 wait 를 '개선안 <id> 진행'으로 두어 다시 넘기지 않고 stuck 으로 세지 않음. 반영 완료, 반려, 개선안 없음, 조회 실패, ref 빈 값이면 종전대로 시한 뒤 넘김(반영 뒤에도 남은 사건은 다시 진단). 개선안 자체의 시한은 같은 장부의 proposal 항목(담당 자동 반영, 실패 진단, 사용자)이 그대로 봄. need-user 계약 분기와 handler autoapply 분기는 그대로",
+  "verify": "① node tools/VibeManager/test/t_orch_worklist.js tools/VibeManager : 반영 전 미측정(이번 세션 권한 없음) → 반영 뒤 FAIL 0 이고 추가 시험(아래)이 PASS ② 추가 시험: handler.ref 가 pending 인 R12 사건은 시한이 지나도 wait 가 '개선안 … 진행'이고 tick 의 diagIds 에 없음(반영 전 diagIds 에 있음을 worklist.json 090105 handed 3 으로 확인), applied, rejected, ref 빈 값, 개선안 없음은 diagIds 에 있음, superseded 는 이어진 안의 상태를 따름",
+  "rollback": "대상 2개 파일을 반영 백업으로 복원",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "장부 판정 조건 1곳 누락. 같은 원인 사례 2건(20261201_090105_R12_ALL, 20261201_041515_R12_ALL)이나 같은 코드 줄의 결함 1건이고 고친 뒤 재발이 아님",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|U8|prop",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js"
+  ],
+  "waitNote": ""
+}

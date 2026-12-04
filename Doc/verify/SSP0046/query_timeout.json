@@ -1,0 +1,37 @@
+{
+ "d6acda4dfccb": {
+  "side": "tobe",
+  "proc": "PKG_SSP0046.P_SSP0046_GET_SHIPMENT_REQUEST",
+  "params": {
+   "sheet": "Cell Biz",
+   "divisionId": "82",
+   "kind": "rec"
+  },
+  "sec": 1712.0,
+  "limit": 300,
+  "tool": "sheet_data_cond",
+  "err": "23:28:11 ALTER SYSTEM CANCEL SQL(SID 378, sql_id dfgtgna88uqmv PKG 1246행 INSERT GT_SSP0046_BOH) → ORA-01013",
+  "at": "2026-12-03 23:28:34",
+  "first_at": "2026-12-03 23:28:34",
+  "count": 1,
+  "verdict": "FAIL",
+  "action": "조치 대상"
+ },
+ "09e40b44e920": {
+  "side": "tobe",
+  "proc": "sql_id dfgtgna88uqmv",
+  "params": {
+   "sid": 378,
+   "text": "INSERT INTO GT_SSP0046_BOH ( DIVISION_ID, ITEM_ID, FROM_SITE, YYYYMMDD, QTY ) SELECT IA.DIVISION_ID , IA.ITEM_ID , IA.FR"
+  },
+  "sec": 305.0,
+  "limit": 300,
+  "tool": "sheet_data_cond(밖 감시)",
+  "err": "23:57:45 CANCEL SQL → ORA-01013",
+  "at": "2026-12-03 23:57:45",
+  "first_at": "2026-12-03 23:45:21",
+  "count": 2,
+  "verdict": "FAIL",
+  "action": "조치 대상"
+ }
+}

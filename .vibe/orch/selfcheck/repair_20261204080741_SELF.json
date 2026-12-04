@@ -1,0 +1,52 @@
+{
+ "proposal": {
+  "id": "20261204080741_SELF",
+  "title": "팩 소속 목록 작성(파일 이동 없음, 목록만)과 P0 팩 이름 정규화",
+  "evidence": "08:05 측정: tools, .claude/hooks 코드 1,221파일 중 팩 낱말 해당 476. csharp-winforms 103, mssql 85, react18-nscm 265, wijmo-flexgrid 25, springboot35-mybatis 48, oracle19c 75, db-first 90. P0 asset_class.csv PACK 300행의 pack 열은 react, react-fe, oracle, wijmo, spring, farpoint, playwright 처럼 7팩 이름과 다름(1,480행 중 빈 값 1,049)",
+  "targets": [
+   "Doc/vm_multi_project/p5/pack_members.csv (신규)",
+   "Doc/vm_multi_project/p5/pack_name_map.csv (신규)"
+  ],
+  "before_after": "전: 코드 파일의 팩 소속 표 없음. 후: 파일, 팩, 근거 줄, 낱말, 섞인 파일(Y/N), 맡는 계약 열. 룰 hook 문서 PACK 300행은 7팩 이름으로 바꿔 같은 표에 넣음. 이름 대응 표(react, react-fe → react18-nscm, oracle → oracle19c, wijmo → wijmo-flexgrid, spring, springboot3 → springboot35-mybatis, farpoint → csharp-winforms, playwright → 결정 목록 항목)",
+  "verify": "팩별 코드 파일 수를 위 측정값과 대조: 반영 전 표 없음 → 반영 뒤 csharp-winforms 103, mssql 85, react18-nscm 265, wijmo-flexgrid 25, springboot35-mybatis 48, oracle19c 75, db-first 90, 합 476(같은 정규식). 팩 이름 열 값 7종 밖 0",
+  "sig": "팩 소속 목록 작성 파일 이동 없음 목록만 과 pn 팩 이름 정규화",
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxx"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "08:22:04 python -I 로 Doc/vm_multi_project/p5/pack_members.csv 를 다시 읽어 원천=코드 행의 팩별 파일 수를 셈: csharp-winforms 103, mssql 85, react18-nscm 265, wijmo-flexgrid 25, springboot35-mybatis 48, oracle19c 75, db-first 90, 합집합 476. 생성 스크립트 출력 scanned 1221, union 476 과 같음. 정규식은 08:03 측정 세션(892e5e86) 원문 그대로"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "note": "같은 실행에서 팩 열 값 7종 밖 0, 빈 값 0(전체 1,188행)"
+   }
+  ],
+  "changed_files": [
+   "Doc/vm_multi_project/p5/pack_members.csv",
+   "Doc/vm_multi_project/p5/pack_name_map.csv"
+  ],
+  "verify_result": "반영 전 08:18:17 ls Doc/vm_multi_project/p5 = 폴더 없음(표 없음) → 반영 뒤 08:22:04 CSV 재읽기: v1 103/85/265/25/48/75/90, 합 476 일치. v2 7종 밖 0. P0 PACK 300행 = 287행 반영 + playwright 만 있는 13행 보류(pack_name_map 에 파일 목록)",
+  "note": "생성 스크립트는 저장소 밖 %TEMP%/p5scope/make_pack_members.py 에 둠(targets 아님). pack_members 열은 요청 6열에 원천, 원래 이름 2열을 더함. 맡는 계약 = tools/packs/contract_v1.json axes 의 required + optional(선택). 대응 표에 foxquery → csharp-winforms, spring-be → springboot35-mybatis 를 추가로 넣고 oracle19c 는 같은 이름으로 둠. 미대응 이름 0. playwright 21행은 팩 칸을 비우고 결정 목록 항목(20261204080750_SELF_2)으로 표시. 다른 작업 대상 파일(d352ef74 의 t_jv_blackhole.js)은 건드리지 않음. 걸린 시간 08:18:17~08:22:04, 정규식 출처 찾기가 가장 오래 걸림",
+  "followups": []
+ },
+ "gate": null,
+ "history": [
+  "08:18:00 VMO 자동(게이트 통과 조건): 승인",
+  "08:18:04 VMO: 반영 전 게이트: 구문 검사 77개 파일 통과, 시험 209/209개 파일 통과(PASS 5024, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 08:17:42), 정의 정합 통과 · 백업 태그 20261204_self0818",
+  "08:18:08 VMO: 반영 시작",
+  "08:48:14 VMO: 반영 실패. Claude exit 1 (시간 초과) · 대상 파일 2개 복원"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261204080741_SELF",
+ "heldFollowups": [],
+ "followups": []
+}

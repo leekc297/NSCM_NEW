@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-04T00:43:34+09:00",
+  "end": "2026-12-04T00:48:00+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "VS Code 다시 로드 뒤 화면 확인: 탭 줄 고정 프롬프트, 이중 진자 표시, 탭 이름 '✔ ', VMA History - 이작업은 진행 \nPKG_SSP0046 조회 속도 조치 - 남은 항목 제거 입니다.",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-04T00-43-34_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

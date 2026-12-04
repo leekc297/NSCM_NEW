@@ -34,8 +34,13 @@ cloud_pkg — 클라우드 이관 패키지 결정적 빌더 (2026-10-30 신설 
   - 화면 소유 DB 객체 = SCM_MGR 객체 중 이름에 _<ID>_ 경계로 ID 가 든 것(백업·임시 사본 제외).
     PKG/PROC/FUNC/VIEW = 사내 최신 원문 전체(CREATE OR REPLACE) — 05 백업 + 99 원복으로 되돌릴 수 있음.
     GTT = 구조 비교 후 없음 CREATE / 다름 DROP+CREATE(+인덱스·권한) / 같음 SKIP.
-    영구 테이블·TYPE·SEQUENCE = 없을 때만 생성. 컬럼 차이는 00 PRECHECK 에 보고(데이터·PK 영향 → 자동 변경 안 함).
-  - 공용 객체(화면 소유가 아닌 참조 객체) = 넣지 않는다. 00 PRECHECK 에서 존재·VALID·컬럼 누락만 확인.
+    TYPE·SEQUENCE = 없을 때만 생성.
+    영구 테이블 = 없으면 생성. 있으면 10_DDL 이 컬럼마다 클라우드 값과 비교함(R322, 2026-12-03).
+      없는 컬럼 ADD · 길이 늘림, NULL 허용 = MODIFY · 줄임, 정밀도 변경(바로 MODIFY 실패), 타입 변경(CLOB 전환) = 새 컬럼 복사 → 원 컬럼 DROP → 이름 바꿈.
+      인덱스·제약이 쓰는 컬럼, 값 변환 실패, NOT NULL 적용 실패 = 바꾸지 않고 Output 에 MANUAL 줄.
+      가상 컬럼, IDENTITY, LONG 등 변경 문장을 만들지 못한 컬럼 = README 와 경고(이관 목록 아래)에 테이블.컬럼, 사내 값, 사유.
+      99_ROLLBACK 은 영구 테이블을 DROP 하지 않음(데이터 보존) — 컬럼 원복은 MANUAL.
+  - 공용 객체(화면 소유가 아닌 참조 객체) = 넣지 않는다. 00 PRECHECK 에서 존재·VALID·컬럼 누락·컬럼 속성(타입·길이·NULL) 차이만 확인.
     이 화면 몫 패치 파일(Doc/gen/<ID>/<공용객체>_*_<ID>.sql · 룰 H14)이 있으면 25_SHARED_*_<ID>.sql 로 동봉.
   - META = 화면 전용 행 MERGE(없으면 INSERT · 값이 다르면 UPDATE) / 공용·권한·메뉴 행 = 없을 때만 INSERT /
     MSG_M·콤보 = INSERT … NOT EXISTS 전용(#140) · 감사 컬럼 'admin'/SYSDATE · ON 키 = PK 실측(PK 없으면 유일 키 실측).
@@ -199,10 +204,13 @@ def collect_db(c, ID, ctx):
         ti = c.q("SELECT TEMPORARY, DURATION FROM ALL_TABLES WHERE OWNER = :o AND TABLE_NAME = :t", o=OWNER, t=t)
         if not ti:
             continue
-        cols = c.q("""SELECT COLUMN_NAME, DATA_TYPE, CHAR_LENGTH, CHAR_USED, DATA_LENGTH, DATA_PRECISION, DATA_SCALE, NULLABLE, DATA_DEFAULT
+        cols = c.q("""SELECT COLUMN_NAME, DATA_TYPE, CHAR_LENGTH, CHAR_USED, DATA_LENGTH, DATA_PRECISION, DATA_SCALE, NULLABLE, DATA_DEFAULT, IDENTITY_COLUMN
                         FROM ALL_TAB_COLUMNS WHERE OWNER = :o AND TABLE_NAME = :t ORDER BY COLUMN_ID""", o=OWNER, t=t)
+        # 2026-12-03 VMO 20261201112952_SELF(R322): 영구 테이블 컬럼 동기화에서 가상 컬럼은 변경 SQL 대상 아님 → 표시
+        virt = {x['COLUMN_NAME'] for x in c.q("SELECT COLUMN_NAME FROM ALL_TAB_COLS WHERE OWNER = :o AND TABLE_NAME = :t AND VIRTUAL_COLUMN = 'YES' AND HIDDEN_COLUMN = 'NO'", o=OWNER, t=t)}
         for cc in cols:
             cc['DATA_DEFAULT'] = (c.lob(cc['DATA_DEFAULT']) or '').strip() or None
+            cc['VIRTUAL'] = cc['COLUMN_NAME'] in virt
         idx = []
         for ix in c.q("SELECT INDEX_NAME, UNIQUENESS FROM ALL_INDEXES WHERE TABLE_OWNER = :o AND TABLE_NAME = :t AND INDEX_TYPE LIKE '%NORMAL%' ORDER BY 1", o=OWNER, t=t):
             ic = c.q("SELECT COLUMN_NAME, DESCEND FROM ALL_IND_COLUMNS WHERE INDEX_OWNER = :o AND INDEX_NAME = :i ORDER BY COLUMN_POSITION", o=OWNER, i=ix['INDEX_NAME'])
@@ -220,9 +228,10 @@ def collect_db(c, ID, ctx):
     # TYPE / SEQUENCE DDL(없을 때만 생성용)
     D['seq_ddl'] = {o['OBJECT_NAME']: metadata_ddl(c, 'SEQUENCE', o['OBJECT_NAME']) for o in objs if o['OBJECT_TYPE'] == 'SEQUENCE'}
     # 권한·시노님
-    D['grants'] = c.q(f"""SELECT TABLE_NAME, GRANTEE, LISTAGG(PRIVILEGE, ', ') WITHIN GROUP (ORDER BY PRIVILEGE) PRIVS
-                           FROM ALL_TAB_PRIVS WHERE TABLE_SCHEMA = '{OWNER}' AND TABLE_NAME IN ({inlist(names)})
-                          GROUP BY TABLE_NAME, GRANTEE ORDER BY 1, 2""")
+    # 2026-12-03 VMO 20261201112958_SELF_2(R327): DBA_TAB_PRIVS(OWNER 조건) 먼저, 읽을 권한 없으면 ALL_TAB_PRIVS
+    D['grants'], D['grants_src'] = collect_grants(c, names, inlist)
+    # R327: 패키지·프로시저·함수의 EXECUTE 받는 앱 계정을 같은 모듈 기존 객체와 대조 → 빠진 권한 추가, 권한 0건 객체 표시
+    D['grant_added'], D['grant_zero'] = grant_gap(c, ID, D, inlist)
     D['synonyms'] = c.q(f"""SELECT OWNER, SYNONYM_NAME, TABLE_OWNER, TABLE_NAME FROM ALL_SYNONYMS
                             WHERE TABLE_OWNER = '{OWNER}' AND TABLE_NAME IN ({inlist(names)}) AND OWNER <> 'PUBLIC' ORDER BY 1, 2""")
     # 공용 의존(화면 소유가 아닌 참조)
@@ -252,11 +261,66 @@ def collect_db(c, ID, ctx):
                      WHERE OWNER = :o AND OBJECT_NAME = :n AND OBJECT_TYPE IN (:t, :t || ' BODY')""", o=d['RO'], n=d['RN'], t=d['RT'])
         d['STATUS'], d['LAST_DDL'] = (st[0]['ST'], st[0]['LD']) if st else (None, None)
         if d['RT'] in ('TABLE', 'VIEW'):
-            d['COLS'] = [x['COLUMN_NAME'] for x in c.q("SELECT COLUMN_NAME FROM ALL_TAB_COLUMNS WHERE OWNER = :o AND TABLE_NAME = :t ORDER BY COLUMN_ID", o=d['RO'], t=d['RN'])]
+            # R322: 공용 테이블은 컬럼 속성(타입·길이·NULL)도 받아 00_PRECHECK 속성 차이 조회에 씀
+            ca = c.q("SELECT COLUMN_NAME, DATA_TYPE, CHAR_LENGTH, DATA_LENGTH, DATA_PRECISION, DATA_SCALE, NULLABLE FROM ALL_TAB_COLUMNS WHERE OWNER = :o AND TABLE_NAME = :t ORDER BY COLUMN_ID", o=d['RO'], t=d['RN'])
+            d['COLS'] = [x['COLUMN_NAME'] for x in ca]
+            d['COLATTR'] = ca
     D['deps'] = deps
     # META
     D['meta'] = collect_meta(c, ID, D, ctx)
     return D
+
+
+GRANT_SRC = {'DBA_TAB_PRIVS': 'OWNER', 'ALL_TAB_PRIVS': 'TABLE_SCHEMA'}   # 권한 원천 뷰 → 소유자 컬럼
+EXEC_TYPES = ('PACKAGE', 'PROCEDURE', 'FUNCTION')
+
+
+def collect_grants(c, names, inlist):
+    """R327: 화면 객체 권한. DBA_TAB_PRIVS(OWNER) 먼저, 실패(ORA-00942 등)면 ALL_TAB_PRIVS → (행, 원천 뷰)"""
+    last = None
+    for src, oc in GRANT_SRC.items():
+        try:
+            rows = c.q(f"""SELECT TABLE_NAME, GRANTEE, LISTAGG(PRIVILEGE, ', ') WITHIN GROUP (ORDER BY PRIVILEGE) PRIVS
+                             FROM {src} WHERE {oc} = '{OWNER}' AND TABLE_NAME IN ({inlist(names)})
+                            GROUP BY TABLE_NAME, GRANTEE ORDER BY 1, 2""")
+            return rows, src
+        except Exception as ex:
+            last = ex
+            print(f'[WARN] 권한 조회 {src} 실패, 다음 뷰로: {str(ex).splitlines()[0]}')
+    raise last
+
+
+def grant_gap(c, ID, D, inlist):
+    """R327: 같은 모듈(화면ID 앞 영문) 기존 PACKAGE·PROCEDURE·FUNCTION 이 EXECUTE 를 준 앱 계정(*_APP)과 대조.
+    → (추가할 권한 행 [{TABLE_NAME, GRANTEE, PRIVS, BASE}], 사내 권한 0건 객체 이름 목록)"""
+    execs = sorted({o['OBJECT_NAME'] for o in D['objects'] if o['OBJECT_TYPE'] in EXEC_TYPES})
+    have = {}
+    for g in D['grants']:
+        have.setdefault(g['TABLE_NAME'], set())
+        if 'EXECUTE' in (g['PRIVS'] or ''):
+            have[g['TABLE_NAME']].add(g['GRANTEE'])
+    zero = [n for n in execs if n not in have]
+    m = re.match(r'[A-Z]+', ID or '')
+    if not execs or not m:
+        return [], zero
+    src = D.get('grants_src') or 'ALL_TAB_PRIVS'
+    oc = GRANT_SRC[src]
+    try:
+        base = c.q(f"""SELECT P.GRANTEE, COUNT(DISTINCT P.TABLE_NAME) N
+                         FROM {src} P
+                         JOIN ALL_OBJECTS O ON O.OWNER = P.{oc} AND O.OBJECT_NAME = P.TABLE_NAME AND O.OBJECT_TYPE IN ('PACKAGE','PROCEDURE','FUNCTION')
+                        WHERE P.{oc} = '{OWNER}' AND P.PRIVILEGE = 'EXECUTE' AND REGEXP_LIKE(P.GRANTEE, '_APP$')
+                          AND REGEXP_LIKE(P.TABLE_NAME, :r) AND P.TABLE_NAME NOT IN ({inlist(D['names'])})
+                        GROUP BY P.GRANTEE ORDER BY 1""", r=f'(^|_){m.group(0)}[0-9]')
+    except Exception as ex:
+        print(f'[WARN] 같은 모듈 권한 대조 실패({src}): {str(ex).splitlines()[0]}')
+        return [], zero
+    added = []
+    for n in execs:
+        for b in base:
+            if b['GRANTEE'] not in have.get(n, set()):
+                added.append({'TABLE_NAME': n, 'GRANTEE': b['GRANTEE'], 'PRIVS': 'EXECUTE', 'BASE': b['N']})
+    return added, zero
 
 
 def metadata_ddl(c, typ, name):
@@ -519,10 +583,59 @@ def be_judge(ID, tip_ref, full=False):
 
 
 # ───────────────────────── SQL 생성 ─────────────────────────
-def hdr(title, ctx, extra=''):
+# 2026-12-03 VMO 20261201112954_SELF(R324): 실행 앞부분에서 로그인 계정·CURRENT_SCHEMA·필요 권한 확인.
+#   다르거나 권한이 없으면 사유·조치 문구를 출력하고 변경 전에 멈춤(RAISE). 도구 설정에 따라 다음 문장이 계속 실행되므로
+#   파일 머리 확인 블록 + 변경 블록(DECLARE) 첫머리에도 같은 검사, 일반 DML(30)은 GUARD_PRED 로 0행 처리.
+GUARD_PRED = f"SYS_CONTEXT('USERENV', 'SESSION_USER') = '{OWNER}' AND SYS_CONTEXT('USERENV', 'CURRENT_SCHEMA') = '{OWNER}'"
+CODE_PRIV = {'PACKAGE': 'CREATE PROCEDURE', 'PACKAGE BODY': 'CREATE PROCEDURE', 'PROCEDURE': 'CREATE PROCEDURE',
+             'FUNCTION': 'CREATE PROCEDURE', 'TYPE': 'CREATE TYPE', 'TYPE BODY': 'CREATE TYPE', 'VIEW': 'CREATE VIEW'}
+
+
+def acct_guard(privs=(), indent='    ', stop=True, ok=False):
+    """PL/SQL 블록(DECLARE … END;) 문자열. stop=True 면 다를 때 RAISE_APPLICATION_ERROR(-20980/-20981), False 면 출력만."""
+    pv = sorted(set(p for p in privs if p))
+    tag = 'STOP   ' if stop else 'WARN   '
+    s = [
+        "DECLARE",
+        "    g_user   VARCHAR2(128) := SYS_CONTEXT('USERENV', 'SESSION_USER');",
+        "    g_schema VARCHAR2(128) := SYS_CONTEXT('USERENV', 'CURRENT_SCHEMA');",
+        "    g_miss   VARCHAR2(1000);",
+        "BEGIN",
+        f"    IF g_user <> '{OWNER}' OR g_schema <> '{OWNER}' THEN",
+        f"        DBMS_OUTPUT.PUT_LINE('{tag} 실행 계정 ' || g_user || ' · CURRENT_SCHEMA ' || g_schema || ' — {OWNER} 이 아님');",
+        f"        DBMS_OUTPUT.PUT_LINE('        조치: {OWNER} 계정으로 접속해 이 파일을 다시 실행(CURRENT_SCHEMA 만 다르면 ALTER SESSION SET CURRENT_SCHEMA = {OWNER} 실행 뒤)');",
+    ]
+    if stop:
+        s.append(f"        RAISE_APPLICATION_ERROR(-20980, '실행 계정 ' || g_user || ' / CURRENT_SCHEMA ' || g_schema || ' 가 {OWNER} 아님 — 변경 전에 멈춤');")
+    s.append("    END IF;")
+    if pv:
+        rows = ' UNION ALL '.join(f"SELECT '{p}' P FROM DUAL" for p in pv)
+        s += [
+            "    SELECT LISTAGG(R.P, ', ') WITHIN GROUP (ORDER BY R.P) INTO g_miss",
+            f"      FROM ({rows}) R",
+            "     WHERE NOT EXISTS (SELECT 1 FROM SESSION_PRIVS S WHERE S.PRIVILEGE IN (R.P, REPLACE(R.P, 'CREATE ', 'CREATE ANY ')));",
+            "    IF g_miss IS NOT NULL THEN",
+            f"        DBMS_OUTPUT.PUT_LINE('{tag} 권한 없음: ' || g_miss || ' (실행 계정 ' || g_user || ')');",
+            f"        DBMS_OUTPUT.PUT_LINE('        조치: DBA 가 GRANT ' || g_miss || ' TO {OWNER} 실행 뒤 이 파일을 다시 실행');",
+        ]
+        if stop:
+            s.append("        RAISE_APPLICATION_ERROR(-20981, '권한 없음: ' || g_miss || ' — 변경 전에 멈춤');")
+        s.append("    END IF;")
+    if ok:
+        s.append(f"    IF g_user = '{OWNER}' AND g_schema = '{OWNER}' AND g_miss IS NULL THEN DBMS_OUTPUT.PUT_LINE('OK      실행 계정 {OWNER} · CURRENT_SCHEMA {OWNER}"
+                 + (" · 권한 " + ', '.join(pv) if pv else '') + "'); END IF;")
+    s.append("END;")
+    return '\n'.join(indent + x for x in s) + '\n'
+
+
+def hdr(title, ctx, extra='', privs=(), stop=True):
     return (f"-- SOURCE-FRESH: {OWNER} 화면 {ctx['ID']} 객체·META (DB={ctx['db']} SERVER_HOST={ctx['host']}) FETCHED={ctx['fetched']}\n"
             f"/* {title}\n * 패키지 {ctx['pkg']} · 생성 tools/CloudPkg/cloud_pkg.py {VERSION} · {ctx['built']:%Y-%m-%d %H:%M}\n"
-            f" * 실행 계정 = SCM_MGR (전체 F5 · 반복 실행 안전){extra}\n */\nSET DEFINE OFF\nSET SERVEROUTPUT ON SIZE UNLIMITED\n")
+            f" * 실행 계정 = SCM_MGR (전체 F5 · 반복 실행 안전){extra}\n"
+            f" * 실행 계정 확인(R324): 로그인 계정·CURRENT_SCHEMA 가 {OWNER} 아니거나 필요 권한({', '.join(sorted(set(privs))) or '없음'})이 없으면 "
+            + ("STOP 줄 출력 후 변경 전에 멈춤" if stop else "WARN 줄 출력(읽기 전용)") +
+            "\n */\nSET DEFINE OFF\nSET SERVEROUTPUT ON SIZE UNLIMITED\n"
+            "/* 실행 계정·권한 확인 */\n" + acct_guard(privs, indent='', stop=stop, ok=True) + "/\n")
 
 
 def coldef(cc):
@@ -548,6 +661,217 @@ def gtt_ddl(t, info):
     return f"CREATE GLOBAL TEMPORARY TABLE {t} (\n{body}\n) ON COMMIT {'PRESERVE' if info['duration'] == 'SYS$SESSION' else 'DELETE'} ROWS"
 
 
+# R322(2026-12-03 VMO 20261201112952_SELF): 영구 테이블 컬럼 속성 동기화용 타입 문자열. None = 변경 문장 미지원
+_CT_SIMPLE = re.compile(r'^(DATE|CLOB|NCLOB|BLOB|BINARY_FLOAT|BINARY_DOUBLE|TIMESTAMP\(\d\)( WITH (LOCAL )?TIME ZONE)?|INTERVAL YEAR\(\d\) TO MONTH|INTERVAL DAY\(\d\) TO SECOND\(\d\))$')
+
+
+def coltype(cc):
+    dt = cc['DATA_TYPE']
+    if dt in ('VARCHAR2', 'NVARCHAR2', 'CHAR', 'NCHAR', 'NUMBER', 'RAW'):
+        return coldef({**cc, 'DATA_DEFAULT': None, 'NULLABLE': 'Y'}).split(' ', 1)[1]
+    if dt == 'FLOAT':
+        return f"FLOAT({cc['DATA_PRECISION']})" if cc.get('DATA_PRECISION') else 'FLOAT'
+    return dt if _CT_SIMPLE.match(dt or '') else None
+
+
+def col_manual_reason(cc):
+    """변경 문장을 만들지 못하는 사유(None = 만들 수 있음)"""
+    if cc.get('VIRTUAL'):
+        return '가상 컬럼(식 컬럼) — ADD·MODIFY 문장 만들지 않음'
+    if cc.get('IDENTITY_COLUMN') == 'YES':
+        return 'IDENTITY 컬럼 — 클라우드 시퀀스가 달라 ADD·MODIFY 문장 만들지 않음'
+    if coltype(cc) is None:
+        return f"데이터 타입 {cc['DATA_TYPE']} — 변경 문장 미지원"
+    return None
+
+
+def corp_coldesc(cc):
+    return (coltype(cc) or cc['DATA_TYPE']) + (' NOT NULL' if cc['NULLABLE'] == 'N' else '')
+
+
+def perm_col_manual(D, inc_tabs):
+    """[(테이블, 컬럼, 사내 값, 사유)] — 이관 대상 영구 테이블 중 컬럼 변경 문장을 만들지 못한 컬럼"""
+    out = []
+    for t in inc_tabs:
+        info = D['tables'][t]
+        if info['temp']:
+            continue
+        for cc in info['cols']:
+            why = col_manual_reason(cc)
+            if why:
+                out.append((t, cc['COLUMN_NAME'], corp_coldesc(cc), why))
+    return out
+
+
+def _sqlnum(v):
+    return 'CAST(NULL AS NUMBER)' if v is None else str(int(v)) if float(v).is_integer() else str(v)
+
+
+def sync_call(t, cc):
+    """10_DDL 영구 테이블 컬럼 한 줄(PL/SQL 호출)"""
+    why = col_manual_reason(cc)
+    if why:
+        return f"        chk_col('{t}', '{cc['COLUMN_NAME']}', {lit(cc['DATA_TYPE'])}, '{cc['NULLABLE']}', {lit(corp_coldesc(cc))}, {lit(why)});"
+    ln = cc['DATA_LENGTH'] if cc['DATA_TYPE'] == 'RAW' else cc['CHAR_LENGTH']
+    return (f"        sync_col('{t}', '{cc['COLUMN_NAME']}', {lit(cc['DATA_TYPE'])}, {_sqlnum(ln)}, {lit(cc.get('CHAR_USED'))}, "
+            f"{_sqlnum(cc['DATA_PRECISION'])}, {_sqlnum(cc['DATA_SCALE'])}, '{cc['NULLABLE']}', {lit(coltype(cc))}, {lit(cc['DATA_DEFAULT'])});")
+
+
+SYNC_FN = """
+    /* R322 영구 테이블 컬럼 속성 동기화 — 클라우드 값과 비교해 ADD·MODIFY, 못 하면 MANUAL 줄 */
+    PROCEDURE manual(p_tab VARCHAR2, p_col VARCHAR2, p_corp VARCHAR2, p_why VARCHAR2) IS
+    BEGIN
+        v_man := v_man + 1;
+        DBMS_OUTPUT.PUT_LINE('MANUAL  ' || p_tab || '.' || p_col || ' 사내 ' || p_corp || ' : ' || p_why);
+    END;
+
+    PROCEDURE alt(p_sql VARCHAR2, p_tab VARCHAR2, p_what VARCHAR2) IS
+    BEGIN
+        run(p_sql, p_tab); v_alt := v_alt + 1;
+        DBMS_OUTPUT.PUT_LINE(RPAD(p_what, 8) || p_sql);
+    END;
+
+    PROCEDURE set_null(p_tab VARCHAR2, p_col VARCHAR2, p_null VARCHAR2, p_corp VARCHAR2) IS
+    BEGIN
+        alt('ALTER TABLE ' || p_tab || ' MODIFY (' || p_col || CASE WHEN p_null = 'N' THEN ' NOT NULL)' ELSE ' NULL)' END, p_tab, 'NULL');
+    EXCEPTION WHEN OTHERS THEN
+        IF SQLCODE = -20901 THEN RAISE; END IF;
+        manual(p_tab, p_col, p_corp, 'NULL 여부 변경 실패 ' || SQLERRM);
+    END;
+
+    FUNCTION col_used(p_tab VARCHAR2, p_col VARCHAR2) RETURN BOOLEAN IS n PLS_INTEGER;
+    BEGIN
+        SELECT COUNT(*) INTO n FROM (
+            SELECT 1 FROM USER_IND_COLUMNS I WHERE I.TABLE_NAME = p_tab AND I.COLUMN_NAME = p_col
+            UNION ALL
+            SELECT 1 FROM USER_CONS_COLUMNS K JOIN USER_CONSTRAINTS C ON C.CONSTRAINT_NAME = K.CONSTRAINT_NAME
+             WHERE K.TABLE_NAME = p_tab AND K.COLUMN_NAME = p_col
+               AND (C.CONSTRAINT_TYPE IN ('P', 'U', 'R')
+                    OR (C.CONSTRAINT_TYPE = 'C' AND NVL(C.SEARCH_CONDITION_VC, '~') <> '"' || p_col || '" IS NOT NULL')));
+        RETURN n > 0;
+    END;
+
+    /* 바로 MODIFY 못 하는 변경(타입 변경·줄임): 새 컬럼 ADD → 값 복사 → 원 컬럼 DROP → 이름 바꿈. 값 변환 실패면 원 컬럼 유지 */
+    PROCEDURE copy_col(p_tab VARCHAR2, p_col VARCHAR2, p_tdef VARCHAR2, p_dflt VARCHAR2, p_expr VARCHAR2, p_corp VARCHAR2) IS
+        v_tmp VARCHAR2(128) := SUBSTR(p_col, 1, 120) || '$NEW';
+        n PLS_INTEGER;
+    BEGIN
+        IF col_used(p_tab, p_col) THEN
+            manual(p_tab, p_col, p_corp, '인덱스·제약이 쓰는 컬럼 — 복사 변경 안 함'); RETURN;
+        END IF;
+        SELECT COUNT(*) INTO n FROM USER_TAB_COLUMNS WHERE TABLE_NAME = p_tab AND COLUMN_NAME = v_tmp;
+        IF n > 0 THEN
+            manual(p_tab, p_col, p_corp, '임시 컬럼 ' || v_tmp || ' 이 이미 있음(앞 실행 중단) — 값 확인 뒤 삭제하고 다시 실행'); RETURN;
+        END IF;
+        alt('ALTER TABLE ' || p_tab || ' ADD (' || v_tmp || ' ' || p_tdef || CASE WHEN p_dflt IS NOT NULL THEN ' DEFAULT ' || p_dflt END || ')', p_tab, 'COPY');
+        BEGIN
+            EXECUTE IMMEDIATE 'UPDATE ' || p_tab || ' SET ' || v_tmp || ' = ' || REPLACE(p_expr, '#C', p_col);
+            DBMS_OUTPUT.PUT_LINE('  COPY  ' || p_tab || '.' || p_col || ' -> ' || v_tmp || ' ' || SQL%ROWCOUNT || '행');
+            COMMIT;
+        EXCEPTION WHEN OTHERS THEN
+            ROLLBACK;
+            manual(p_tab, p_col, p_corp, '값 변환 실패 ' || SQLERRM || ' — 원 컬럼 유지');
+            EXECUTE IMMEDIATE 'ALTER TABLE ' || p_tab || ' DROP COLUMN ' || v_tmp;
+            RETURN;
+        END;
+        alt('ALTER TABLE ' || p_tab || ' DROP COLUMN ' || p_col, p_tab, 'DROP');
+        alt('ALTER TABLE ' || p_tab || ' RENAME COLUMN ' || v_tmp || ' TO ' || p_col, p_tab, 'RENAME');
+    END;
+
+    /* 변경 문장을 만들지 못한 컬럼(가상·IDENTITY·미지원 타입): 클라우드에 없거나 타입·NULL 이 다르면 MANUAL */
+    PROCEDURE chk_col(p_tab VARCHAR2, p_col VARCHAR2, p_dt VARCHAR2, p_null VARCHAR2, p_corp VARCHAR2, p_why VARCHAR2) IS n PLS_INTEGER;
+    BEGIN
+        SELECT COUNT(*) INTO n FROM USER_TAB_COLUMNS WHERE TABLE_NAME = p_tab AND COLUMN_NAME = p_col AND DATA_TYPE = p_dt AND NULLABLE = p_null;
+        IF n = 0 THEN manual(p_tab, p_col, p_corp, p_why); END IF;
+    END;
+
+    PROCEDURE sync_col(p_tab VARCHAR2, p_col VARCHAR2, p_dt VARCHAR2, p_len NUMBER, p_cu VARCHAR2, p_prec NUMBER, p_scale NUMBER,
+                       p_null VARCHAR2, p_tdef VARCHAR2, p_dflt VARCHAR2) IS
+        c_chr  CONSTANT VARCHAR2(100) := ',VARCHAR2,NVARCHAR2,CHAR,NCHAR,';
+        c_cast CONSTANT VARCHAR2(100) := ',VARCHAR2,NVARCHAR2,CHAR,NCHAR,NUMBER,FLOAT,DATE,';
+        v_corp VARCHAR2(400) := p_tdef || CASE WHEN p_null = 'N' THEN ' NOT NULL' END;
+        v_dt VARCHAR2(128); v_len NUMBER; v_cu VARCHAR2(1); v_prec NUMBER; v_scale NUMBER; v_null VARCHAR2(1);
+        v_expr VARCHAR2(400); v_max NUMBER; v_sql VARCHAR2(1000);
+    BEGIN
+        BEGIN
+            SELECT DATA_TYPE, CASE WHEN DATA_TYPE = 'RAW' THEN DATA_LENGTH ELSE CHAR_LENGTH END, CHAR_USED, DATA_PRECISION, DATA_SCALE, NULLABLE
+              INTO v_dt, v_len, v_cu, v_prec, v_scale, v_null
+              FROM USER_TAB_COLUMNS WHERE TABLE_NAME = p_tab AND COLUMN_NAME = p_col;
+        EXCEPTION WHEN NO_DATA_FOUND THEN
+            v_dt := NULL;
+        END;
+        IF v_dt IS NULL THEN
+            BEGIN
+                alt('ALTER TABLE ' || p_tab || ' ADD (' || p_col || ' ' || p_tdef || CASE WHEN p_dflt IS NOT NULL THEN ' DEFAULT ' || p_dflt END || ')', p_tab, 'ADD');
+            EXCEPTION WHEN OTHERS THEN
+                IF SQLCODE = -20901 THEN RAISE; END IF;
+                manual(p_tab, p_col, v_corp, '컬럼 ADD 실패 ' || SQLERRM); RETURN;
+            END;
+            IF p_null = 'N' THEN set_null(p_tab, p_col, 'N', v_corp); END IF;
+            RETURN;
+        END IF;
+        IF v_dt = p_dt THEN
+            IF NVL(v_len, -1) <> NVL(p_len, -1) OR NVL(v_cu, '~') <> NVL(p_cu, '~') OR NVL(v_prec, -1) <> NVL(p_prec, -1) OR NVL(v_scale, -1) <> NVL(p_scale, -1) THEN
+                v_sql := 'ALTER TABLE ' || p_tab || ' MODIFY (' || p_col || ' ' || p_tdef || ')';
+                IF c_dry THEN run(v_sql, p_tab); END IF;
+                BEGIN
+                    EXECUTE IMMEDIATE v_sql;
+                    v_alt := v_alt + 1; DBMS_OUTPUT.PUT_LINE('MODIFY  ' || v_sql);
+                EXCEPTION WHEN OTHERS THEN
+                    -- 줄임·정밀도 변경을 바로 못 함(ORA-01440, ORA-01441 등) → 새 컬럼 복사
+                    DBMS_OUTPUT.PUT_LINE('  MODIFY 불가 ' || p_tab || '.' || p_col || ' (' || SUBSTR(SQLERRM, 1, 120) || ') -> 새 컬럼 복사');
+                    copy_col(p_tab, p_col, p_tdef, p_dflt, 'CAST(#C AS ' || p_tdef || ')', v_corp);
+                END;
+            END IF;
+        ELSE
+            IF p_dt IN ('CLOB', 'NCLOB') AND (INSTR(c_chr, ',' || v_dt || ',') > 0 OR v_dt IN ('CLOB', 'NCLOB')) THEN
+                v_expr := CASE p_dt WHEN 'CLOB' THEN 'TO_CLOB(#C)' ELSE 'TO_NCLOB(#C)' END;
+            ELSIF INSTR(c_chr, ',' || p_dt || ',') > 0 AND v_dt IN ('CLOB', 'NCLOB') THEN
+                EXECUTE IMMEDIATE 'SELECT NVL(MAX(DBMS_LOB.GETLENGTH(' || p_col || ')), 0) FROM ' || p_tab INTO v_max;
+                IF v_max > p_len THEN
+                    manual(p_tab, p_col, v_corp, '클라우드 값 최대 ' || v_max || '자 > 사내 길이 ' || p_len); RETURN;
+                END IF;
+                v_expr := 'DBMS_LOB.SUBSTR(#C, ' || p_len || ', 1)';
+            ELSIF (INSTR(c_cast, ',' || p_dt || ',') > 0 OR p_dt LIKE 'TIMESTAMP%') AND (INSTR(c_cast, ',' || v_dt || ',') > 0 OR v_dt LIKE 'TIMESTAMP%') THEN
+                v_expr := 'CAST(#C AS ' || p_tdef || ')';
+            END IF;
+            IF v_expr IS NULL THEN
+                manual(p_tab, p_col, v_corp, '클라우드 ' || v_dt || ' -> 사내 ' || p_dt || ' 변환 문장 없음'); RETURN;
+            END IF;
+            copy_col(p_tab, p_col, p_tdef, p_dflt, v_expr, v_corp);
+        END IF;
+        SELECT NULLABLE INTO v_null FROM USER_TAB_COLUMNS WHERE TABLE_NAME = p_tab AND COLUMN_NAME = p_col;
+        IF v_null <> p_null THEN set_null(p_tab, p_col, p_null, v_corp); END IF;
+    END;
+
+    /* 컬럼 순서를 사내와 맞춤(ADD·복사로 뒤로 간 컬럼). 한 컬럼씩 INVISIBLE → VISIBLE 로 끝으로 보냄. 사내 컬럼이 다 있을 때만 */
+    PROCEDURE fix_order(p_tab VARCHAR2, p_cols SYS.ODCIVARCHAR2LIST) IS
+        v_cloud SYS.ODCIVARCHAR2LIST;
+        v_first PLS_INTEGER := 0;
+    BEGIN
+        SELECT C.COLUMN_NAME BULK COLLECT INTO v_cloud FROM USER_TAB_COLUMNS C
+         WHERE C.TABLE_NAME = p_tab AND C.COLUMN_ID IS NOT NULL AND C.COLUMN_NAME IN (SELECT COLUMN_VALUE FROM TABLE(p_cols))
+         ORDER BY C.COLUMN_ID;
+        IF v_cloud.COUNT <> p_cols.COUNT THEN RETURN; END IF;
+        FOR i IN 1 .. p_cols.COUNT LOOP
+            IF v_cloud(i) <> p_cols(i) THEN v_first := i; EXIT; END IF;
+        END LOOP;
+        IF v_first = 0 THEN RETURN; END IF;
+        FOR i IN v_first .. p_cols.COUNT LOOP
+            BEGIN
+                alt('ALTER TABLE ' || p_tab || ' MODIFY (' || p_cols(i) || ' INVISIBLE)', p_tab, 'ORDER');
+                alt('ALTER TABLE ' || p_tab || ' MODIFY (' || p_cols(i) || ' VISIBLE)', p_tab, 'ORDER');
+            EXCEPTION WHEN OTHERS THEN
+                IF SQLCODE = -20901 THEN RAISE; END IF;
+                BEGIN EXECUTE IMMEDIATE 'ALTER TABLE ' || p_tab || ' MODIFY (' || p_cols(i) || ' VISIBLE)'; EXCEPTION WHEN OTHERS THEN NULL; END;
+                manual(p_tab, '(컬럼 순서)', p_cols(i) || ' 이후 순서', '순서 맞춤 실패 ' || SQLERRM);
+                RETURN;
+            END;
+        END LOOP;
+    END;
+"""
+
+
 SIG_FN = """    FUNCTION cur_sig(p_tab VARCHAR2) RETURN VARCHAR2 IS
         v VARCHAR2(4000);
     BEGIN
@@ -560,8 +884,11 @@ SIG_FN = """    FUNCTION cur_sig(p_tab VARCHAR2) RETURN VARCHAR2 IS
 
 
 def build_10(ctx, D, inc_tabs, inc_seq):
-    L = [hdr('10_DDL — 화면 소유 테이블(GTT 구조 동기화 · 영구 테이블/SEQUENCE 없을 때만 생성)', ctx,
-             '\n * GTT: 없음 CREATE · 구조 다름 DROP 후 CREATE(+인덱스·권한, 세션 임시 데이터만이라 손실 없음) · 같음 SKIP\n * ORA-14452 = 이 GTT 를 쓰는 세션이 살아 있음 → BE 재기동 후 재실행')]
+    L = [hdr('10_DDL — 화면 소유 테이블(GTT 구조 동기화 · 영구 테이블 생성·컬럼 속성 동기화 · SEQUENCE 없을 때만 생성)', ctx,
+             '\n * GTT: 없음 CREATE · 구조 다름 DROP 후 CREATE(+인덱스·권한, 세션 임시 데이터만이라 손실 없음) · 같음 SKIP\n * ORA-14452 = 이 GTT 를 쓰는 세션이 살아 있음 → BE 재기동 후 재실행'
+             '\n * 영구 테이블: 없음 CREATE · 있으면 컬럼마다 사내 값(타입·길이·NULL)과 비교 → ADD / MODIFY(늘림·NULL 허용) / 새 컬럼 복사·이름 바꿈(줄임·타입 변경, CLOB 전환)'
+             '\n *   바꾸지 못한 컬럼은 Output 에 MANUAL 줄(테이블.컬럼, 사내 값, 사유) → 그대로 전달. 컬럼 원복은 99 가 하지 않음(데이터 보존)',
+             privs=(['CREATE TABLE'] if inc_tabs else []) + (['CREATE SEQUENCE'] if inc_seq else []))]
     grants = {}
     for g in D['grants']:
         grants.setdefault(g['TABLE_NAME'], []).append(g)
@@ -570,6 +897,8 @@ def build_10(ctx, D, inc_tabs, inc_seq):
     v_cre   PLS_INTEGER := 0;
     v_rebld PLS_INTEGER := 0;
     v_skip  PLS_INTEGER := 0;
+    v_alt   PLS_INTEGER := 0;
+    v_man   PLS_INTEGER := 0;
 """ + SIG_FN + """
     PROCEDURE run(p_sql VARCHAR2, p_tab VARCHAR2) IS
     BEGIN
@@ -626,7 +955,8 @@ def build_10(ctx, D, inc_tabs, inc_seq):
         SELECT COUNT(*) INTO n FROM USER_INDEXES WHERE INDEX_NAME = p_idx;
         IF n = 0 THEN run(p_ddl, p_tab); DBMS_OUTPUT.PUT_LINE('  INDEX ' || p_idx); END IF;
     END;
-BEGIN""")
+""" + (SYNC_FN if any(not D['tables'][t]['temp'] for t in inc_tabs) else '') + """BEGIN""")
+    L.append(acct_guard((['CREATE TABLE'] if inc_tabs else []) + (['CREATE SEQUENCE'] if inc_seq else [])).rstrip('\n'))
     for t in inc_tabs:
         info = D['tables'][t]
         if info['temp']:
@@ -643,16 +973,21 @@ BEGIN""")
                 ixd = f"CREATE {'UNIQUE ' if ix['unique'] else ''}INDEX {ix['name']} ON {t} ({', '.join(ix['cols'])})"
                 L.append(f"    ensure_index('{t}', '{ix['name']}', {qq(ixd)});")
         else:
-            L.append(f"    /* {t} : 영구 테이블 — 없을 때만 생성(있으면 컬럼 차이는 00_PRECHECK 보고만) */")
+            L.append(f"    /* {t} : 영구 테이블 {len(info['cols'])} cols — 없으면 생성, 있으면 컬럼마다 사내 값과 비교해 ADD·MODIFY(R322) */")
             L.append(f"    IF NOT exists_tab('{t}') THEN")
             L.append(f"        run({qq(info['ddl'])}, '{t}'); v_cre := v_cre + 1; DBMS_OUTPUT.PUT_LINE('CREATE  {t}');")
             for g in grants.get(t, []):
                 L.append(f"        grant_to('{t}', '{g['GRANTEE']}', '{g['PRIVS']}');")
-            L.append(f"    ELSE DBMS_OUTPUT.PUT_LINE('EXISTS  {t} (구조 차이는 00_PRECHECK 참조)'); END IF;")
+            L.append("    ELSE")
+            L.append(f"        DBMS_OUTPUT.PUT_LINE('EXISTS  {t} (컬럼 속성 비교)');")
+            for cc in info['cols']:
+                L.append(sync_call(t, cc))
+            L.append(f"        fix_order('{t}', SYS.ODCIVARCHAR2LIST({', '.join(lit(cc['COLUMN_NAME']) for cc in info['cols'])}));")
+            L.append("    END IF;")
         L.append('')
     for s in inc_seq:
         L.append(f"    IF NOT exists_obj('{s}', 'SEQUENCE') THEN run({qq(D['seq_ddl'][s])}, '{s}'); DBMS_OUTPUT.PUT_LINE('CREATE  {s}'); END IF;")
-    L.append("""    DBMS_OUTPUT.PUT_LINE('RESULT  CREATE=' || v_cre || '  REBUILD=' || v_rebld || '  SKIP=' || v_skip);
+    L.append("""    DBMS_OUTPUT.PUT_LINE('RESULT  CREATE=' || v_cre || '  REBUILD=' || v_rebld || '  SKIP=' || v_skip || '  ALTER=' || v_alt || '  MANUAL=' || v_man);
 END;
 /
 """)
@@ -670,7 +1005,8 @@ def build_20(ctx, D, name, types):
     클라우드 USER_SOURCE 지문(SUM(ORA_HASH(LINE~TEXT))·줄수)이 사내와 같으면 SKIP — 바뀐 타입만 컴파일(세션 무효화 최소)."""
     L = [hdr(f'20_PKG {name} — 수정분만 적용(클라우드 원문이 사내와 다른 SPEC/BODY 만 CREATE OR REPLACE · 같으면 SKIP)', ctx,
              '\n * 결과 = DBMS_OUTPUT(DBeaver Output 창) 의 SKIP(같음·미적용) / APPLY(교체) / ERROR 줄로 확인'
-             '\n * 되돌리기 = 05_BACKUP 을 먼저 실행해 두면 99_ROLLBACK 이 이 객체를 실행 전 원문으로 복원')]
+             '\n * 되돌리기 = 05_BACKUP 을 먼저 실행해 두면 99_ROLLBACK 이 이 객체를 실행 전 원문으로 복원',
+             privs=[CODE_PRIV.get(t, 'CREATE PROCEDURE') for t in types])]
     warns = []
     for t in sorted(types, key=lambda x: code_order((name, x))):
         if t == 'VIEW':
@@ -684,7 +1020,14 @@ def build_20(ctx, D, name, types):
             continue
         pp = (D.get('patch') or {}).get((name, t)) if ctx.get('scope') == 'delta' else None
         if pp and pp['kind'] == 'patch':
-            L += patchgen.plsql_patch(name, t, pp['hunks'], pp['h'], pp['l'], pp['label'], clob_assign)
+            pl = patchgen.plsql_patch(name, t, pp['hunks'], pp['h'], pp['l'], pp['label'], clob_assign)
+            # R324: patchgen 변경 블록 첫머리(BEGIN 바로 뒤)에 실행 계정·권한 확인
+            anchor = '\nBEGIN\n    DBMS_LOB.CREATETEMPORARY(v_raw, TRUE);'
+            if pl and pl[0].count(anchor) == 1:
+                pl[0] = pl[0].replace(anchor, '\nBEGIN\n' + acct_guard([CODE_PRIV.get(t, 'CREATE PROCEDURE')]) + anchor[len('\nBEGIN\n'):])
+            else:
+                warns.append(f'{t} {name} 패치 블록 첫머리를 찾지 못해 실행 계정 확인을 블록 안에 넣지 못함(파일 머리 확인만)')
+            L += pl
             continue
         if pp and pp['kind'] == 'same':
             L += patchgen.plsql_check_same(name, t, pp['h'], pp['l'], pp['label'])
@@ -704,7 +1047,7 @@ def build_20(ctx, D, name, types):
     v_n     NUMBER;
     v_src   CLOB;
 BEGIN
-    SELECT NVL(SUM(ORA_HASH(LINE || '~' || TEXT)), 0), COUNT(*) INTO v_h, v_n
+{acct_guard([CODE_PRIV.get(t, 'CREATE PROCEDURE')])}    SELECT NVL(SUM(ORA_HASH(LINE || '~' || TEXT)), 0), COUNT(*) INTO v_h, v_n
       FROM USER_SOURCE WHERE NAME = '{name}' AND TYPE = '{t}';
     IF v_h = {h} AND v_n = {n} THEN
         DBMS_OUTPUT.PUT_LINE('> SKIP  {t} {name} — 클라우드 원문이 사내와 같음({n}줄) · 적용 안 함');
@@ -779,12 +1122,13 @@ def build_30(ctx, metas):
         if m['mode'] == 'insert':
             for r in rows:
                 sel = row_select(m, r)
-                L.append(f"INSERT INTO {OWNER}.{m['table']} ({', '.join(ins_cols)})\nSELECT {', '.join(ins_vals)}\n  FROM ({sel}) S\n WHERE NOT EXISTS (SELECT 1 FROM {OWNER}.{m['table']} T WHERE {key_pred(m['key'])});")
+                L.append(f"INSERT INTO {OWNER}.{m['table']} ({', '.join(ins_cols)})\nSELECT {', '.join(ins_vals)}\n  FROM ({sel}) S\n WHERE NOT EXISTS (SELECT 1 FROM {OWNER}.{m['table']} T WHERE {key_pred(m['key'])})\n   AND {GUARD_PRED};")
         else:
             for i in range(0, len(rows), 40):
                 chunk = rows[i:i + 40]
                 using = '\n       UNION ALL '.join(row_select(m, r) for r in chunk)
-                L.append(f"MERGE INTO {OWNER}.{m['table']} T\nUSING ({using}) S\n   ON ({key_pred(m['key'])})")
+                # R324: 실행 계정이 SCM_MGR 아니면 USING 0행 → 변경 없음(파일 머리 확인 블록이 사유·조치 출력)
+                L.append(f"MERGE INTO {OWNER}.{m['table']} T\nUSING (SELECT S0.* FROM ({using}) S0 WHERE {GUARD_PRED}) S\n   ON ({key_pred(m['key'])})")
                 if upd_cols:
                     diff = ' OR '.join(f"DECODE(T.{c}, S.{c}, 0, 1) = 1" for c in upd_cols)
                     sets = ', '.join(f"T.{c} = S.{c}" for c in upd_cols)
@@ -821,10 +1165,16 @@ def build_40(ctx, D, inc_names):
         ELSE RAISE; END IF;
     END;
 BEGIN""")
+    L.append(acct_guard().rstrip('\n'))
     n = 0
     for gr in D['grants']:
         if gr['TABLE_NAME'] in inc_names:
             L.append(f"    g('{gr['TABLE_NAME']}', '{gr['GRANTEE']}', '{gr['PRIVS']}');")
+            n += 1
+    # R327: 사내에 없는 앱 계정 EXECUTE = 같은 모듈 기존 객체 대조로 추가(계정 없으면 g 가 WARN)
+    for gr in D.get('grant_added', []):
+        if gr['TABLE_NAME'] in inc_names:
+            L.append(f"    g('{gr['TABLE_NAME']}', '{gr['GRANTEE']}', '{gr['PRIVS']}');   -- 같은 모듈 기존 객체 {gr['BASE']}개 기준 추가(사내 권한 없음)")
             n += 1
     for sy in D['synonyms']:
         if sy['TABLE_NAME'] in inc_names:
@@ -837,7 +1187,7 @@ BEGIN""")
 
 
 def build_00(ctx, D, metas):
-    L = [hdr('00_PRECHECK_CLOUD — 읽기 전용(변경 없음). 결과를 보고 진행', ctx)]
+    L = [hdr('00_PRECHECK_CLOUD — 읽기 전용(변경 없음). 결과를 보고 진행', ctx, stop=False)]
     names = D['names']
     exp = '\n    UNION ALL '.join(f"SELECT {lit(o['OBJECT_NAME'])} N, {lit(o['OBJECT_TYPE'])} T FROM DUAL" for o in D['objects']) or "SELECT 'X' N, 'X' T FROM DUAL WHERE 1 = 0"
     L.append(f"""/* 1) 화면 소유 객체 — 클라우드 현재 상태 (CLOUD_STATUS 빈칸 = 클라우드에 없음 → 이 패키지가 생성) */
@@ -868,13 +1218,46 @@ HAVING NVL(MAX(A.STATUS), '없음') <> 'VALID' OR MIN(A.STATUS) <> 'VALID'
                 colrows.append(f"SELECT '{OWNER}' O, {lit(t)} T, {lit(cc['COLUMN_NAME'])} C FROM DUAL")
     if colrows:
         L.append(f"""/* 3) 참조 테이블·뷰 컬럼 누락 — 0건이어야 정상. 행 = 클라우드 표에 그 컬럼 없음 → PKG 컴파일 ORA-00904 원인.
- *    데이터·PK·배치 영향이 있어 자동 변경 안 함 — 결과를 그대로 전달(예: 2026-10-30 QA SCP_RPT_GLOBAL_PSI_MD_WW.PLAN_TYPE) */
+ *    화면 소유 영구 테이블({OWNER} 의 화면 ID 테이블) 행 = 10_DDL 이 ADD 함. 공용 테이블 행 = 자동 변경 안 함, 결과를 그대로 전달
+ *    (예: 2026-10-30 QA SCP_RPT_GLOBAL_PSI_MD_WW.PLAN_TYPE) */
 SELECT E.O AS OWNER, E.T AS TABLE_NAME, E.C AS MISSING_COLUMN
   FROM ({chr(10).join(('    UNION ALL ' if i else '    ') + r for i, r in enumerate(colrows))}) E
  WHERE EXISTS (SELECT 1 FROM ALL_TABLES X WHERE X.OWNER = E.O AND X.TABLE_NAME = E.T
                UNION ALL SELECT 1 FROM ALL_VIEWS V WHERE V.OWNER = E.O AND V.VIEW_NAME = E.T)
    AND NOT EXISTS (SELECT 1 FROM ALL_TAB_COLUMNS C WHERE C.OWNER = E.O AND C.TABLE_NAME = E.T AND C.COLUMN_NAME = E.C)
  ORDER BY 1, 2, 3;
+""")
+        # R322(2026-12-03): 컬럼 속성(타입·길이·정밀도·NULL) 차이 — 화면 소유 영구 테이블 + 공용 테이블
+        attr = []
+        own_perm = [(t, info) for t, info in D['tables'].items() if not info['temp']]
+        for t, info in own_perm:
+            for cc in info['cols']:
+                attr.append((OWNER, t, cc, '10_DDL 반영'))
+        for d in D['deps']:
+            if d['RT'] == 'TABLE':
+                for cc in d.get('COLATTR', []):
+                    attr.append((d['RO'], d['RN'], cc, '보고만(공용)'))
+        if attr:
+            ar = []
+            for i, (o, t, cc, h) in enumerate(attr):
+                ln = cc['DATA_LENGTH'] if cc['DATA_TYPE'] == 'RAW' else cc['CHAR_LENGTH']
+                ar.append(('    UNION ALL ' if i else '    ') +
+                          f"SELECT {lit(o)} O, {lit(t)} T, {lit(cc['COLUMN_NAME'])} C, {lit(cc['DATA_TYPE'])} DT, {_sqlnum(ln)} L, "
+                          f"{_sqlnum(cc['DATA_PRECISION'])} P, {_sqlnum(cc['DATA_SCALE'])} S, {lit(cc['NULLABLE'])} N, {lit(h)} H FROM DUAL")
+            L.append(f"""/* 3-1) 컬럼 속성 차이(데이터 타입·길이·정밀도·NULL 여부) — HANDLING '10_DDL 반영' = 화면 소유 영구 테이블, 10_DDL 이 맞춤(10 실행 뒤 다시 돌리면 0건)
+ *      HANDLING '보고만(공용)' = 공용 테이블, 0건이어야 정상. 행 = 클라우드 공용 테이블 속성이 사내와 다름 → 결과를 그대로 전달 */
+SELECT E.O AS OWNER, E.T AS TABLE_NAME, E.C AS COLUMN_NAME, E.H AS HANDLING,
+       E.DT AS CORP_TYPE, E.L AS CORP_LEN, E.P AS CORP_PREC, E.S AS CORP_SCALE, E.N AS CORP_NULL,
+       C.DATA_TYPE AS CLOUD_TYPE, CASE WHEN C.DATA_TYPE = 'RAW' THEN C.DATA_LENGTH ELSE C.CHAR_LENGTH END AS CLOUD_LEN,
+       C.DATA_PRECISION AS CLOUD_PREC, C.DATA_SCALE AS CLOUD_SCALE, C.NULLABLE AS CLOUD_NULL
+  FROM ({chr(10).join(ar)}) E
+  JOIN ALL_TAB_COLUMNS C ON C.OWNER = E.O AND C.TABLE_NAME = E.T AND C.COLUMN_NAME = E.C
+ WHERE C.DATA_TYPE <> E.DT
+    OR NVL(CASE WHEN C.DATA_TYPE = 'RAW' THEN C.DATA_LENGTH ELSE C.CHAR_LENGTH END, -1) <> NVL(E.L, -1)
+    OR NVL(C.DATA_PRECISION, -1) <> NVL(E.P, -1)
+    OR NVL(C.DATA_SCALE, -1) <> NVL(E.S, -1)
+    OR C.NULLABLE <> E.N
+ ORDER BY 4, 1, 2, 3;
 """)
         L.append(f"""/* 4) 참조 테이블·뷰 자체가 없음 — 0건이어야 정상 */
 SELECT DISTINCT E.O AS OWNER, E.T AS TABLE_NAME
@@ -908,11 +1291,13 @@ def build_05_99(ctx, D, inc_code, inc_tabs, metas):
     tag = ctx['tag']
     # 05 BACKUP
     B = [hdr(f'05_BACKUP_CLOUD — 적용 전 클라우드 현재 상태 보관(표 이름 ZB_{tag}_*). 이미 있으면 건너뜀(첫 백업 유지)', ctx,
-             '\n * 99_ROLLBACK 이 이 백업으로 PKG 원문·GTT 구조·META 행을 되돌린다. 확인 끝나면 README 의 정리 SQL 로 ZB 표 삭제')]
+             '\n * 99_ROLLBACK 이 이 백업으로 PKG 원문·GTT 구조·META 행을 되돌린다. 확인 끝나면 README 의 정리 SQL 로 ZB 표 삭제',
+             privs=['CREATE TABLE'])]
     B.append("DECLARE\n    v CLOB;\n    PROCEDURE mk(p_tab VARCHAR2, p_sql CLOB) IS n PLS_INTEGER;\n    BEGIN\n"
              "        SELECT COUNT(*) INTO n FROM USER_TABLES WHERE TABLE_NAME = p_tab;\n"
              "        IF n > 0 THEN DBMS_OUTPUT.PUT_LINE('SKIP    ' || p_tab || ' (이미 백업됨 — 첫 백업 유지)'); RETURN; END IF;\n"
              "        EXECUTE IMMEDIATE p_sql;\n        DBMS_OUTPUT.PUT_LINE('BACKUP  ' || p_tab);\n    END;\nBEGIN")
+    B.append(acct_guard(['CREATE TABLE']).rstrip('\n'))
     code_names = sorted({n for n, t in inc_code})
     tabs = list(inc_tabs)
     objs_list = sorted({n for n, t in inc_code} | set(tabs))
@@ -947,14 +1332,17 @@ def build_05_99(ctx, D, inc_code, inc_tabs, metas):
         B.append(f"    mk('{zb(tag, 'M%02d' % i)}', v);  -- {m['table']} ({m['desc']})")
     B.append("    NULL;\nEND;\n/\n")
     # 99 ROLLBACK
+    r_privs = (['CREATE TABLE'] if tabs else []) + [CODE_PRIV.get(t, 'CREATE PROCEDURE') for n_, t in inc_code if t != 'VIEW']
     R = [hdr(f'99_ROLLBACK — 05_BACKUP(ZB_{tag}_*) 기준으로 되돌림: META 행 → GTT 구조 → PKG/코드 원문', ctx,
-             '\n * 05_BACKUP 없이 적용했다면 실행하지 말 것(백업 표 없음 → 중단). 권한·시노님은 되돌리지 않음(무해).')]
+             '\n * 05_BACKUP 없이 적용했다면 실행하지 말 것(백업 표 없음 → 중단). 권한·시노님은 되돌리지 않음(무해).',
+             privs=r_privs)]
     R.append("DECLARE\n    c_dry CONSTANT BOOLEAN := FALSE;   -- 리허설용(TRUE = 실제 변경 없이 점검만, 끝에 ROLLBACK)\n    v CLOB;\n    n PLS_INTEGER;\n"
              "    FUNCTION has(p_tab VARCHAR2) RETURN BOOLEAN IS k PLS_INTEGER;\n    BEGIN SELECT COUNT(*) INTO k FROM USER_TABLES WHERE TABLE_NAME = p_tab; RETURN k > 0; END;\n"
              + SIG_FN.replace('    FUNCTION cur_sig', '    FUNCTION cur_sig') +
              "    PROCEDURE ddl(p_sql CLOB, p_what VARCHAR2) IS\n    BEGIN\n"
              "        IF c_dry THEN DBMS_OUTPUT.PUT_LINE('DRY     ' || p_what || ' (' || DBMS_LOB.GETLENGTH(p_sql) || '자)'); RETURN; END IF;\n"
              "        EXECUTE IMMEDIATE p_sql; DBMS_OUTPUT.PUT_LINE('DONE    ' || p_what);\n    END;\nBEGIN")
+    R.append(acct_guard(r_privs).rstrip('\n'))
     R.append(f"    IF NOT has('{zb(tag, 'OBJ')}') THEN RAISE_APPLICATION_ERROR(-20990, '05_BACKUP 표 {zb(tag, 'OBJ')} 없음 — 되돌릴 기준 없음'); END IF;")
     R.append("    /* 1) META 행 — 패키지 키 범위만 지우고 백업 행을 다시 넣음 */")
     for i, m in enumerate(metas, 1):
@@ -979,6 +1367,13 @@ def build_05_99(ctx, D, inc_code, inc_tabs, metas):
             R.append(f"    ELSE")
             R.append(f"        EXECUTE IMMEDIATE 'SELECT MAX(SIG) FROM {zb(tag, 'TAB')} WHERE TABLE_NAME = ''{t}''' INTO v;")
             R.append(f"        IF NVL(DBMS_LOB.SUBSTR(v, 4000, 1), '~') <> NVL(cur_sig('{t}'), '~') THEN")
+            if not D['tables'][t]['temp']:
+                # R322: 영구 테이블은 10_DDL 이 컬럼을 바꿔도 DROP 하지 않음(데이터 보존) — 차이만 알림
+                R.append(f"            DBMS_OUTPUT.PUT_LINE('MANUAL  {t} 컬럼 속성이 백업과 다름 — 자동 원복 안 함(데이터 보존). 백업 SIG: ' || DBMS_LOB.SUBSTR(v, 3000, 1));")
+                R.append(f"            DBMS_OUTPUT.PUT_LINE('        현재 SIG: ' || cur_sig('{t}'));")
+                R.append(f"        END IF;")
+                R.append(f"    END IF;")
+                continue
             R.append(f"            ddl('DROP TABLE {t} PURGE', 'DROP {t} (구조 원복)');")
             R.append(f"            EXECUTE IMMEDIATE 'SELECT MAX(DDL) FROM {zb(tag, 'TAB')} WHERE TABLE_NAME = ''{t}''' INTO v;")
             R.append(f"            ddl(v, 'CREATE {t} (백업 DDL)');")
@@ -1023,7 +1418,7 @@ def build_05_99(ctx, D, inc_code, inc_tabs, metas):
 
 
 def build_90(ctx, D, inc_code, inc_tabs, metas):
-    L = [hdr('90_VERIFY — 읽기 전용. 각 조회의 기대값 확인', ctx)]
+    L = [hdr('90_VERIFY — 읽기 전용. 각 조회의 기대값 확인', ctx, stop=False)]
     names = sorted({o['OBJECT_NAME'] for o in D['objects'] if o['OBJECT_TYPE'] in CODE_TYPES + ('VIEW',)})
     if names:
         il = ', '.join("'" + n + "'" for n in names)
@@ -1534,6 +1929,8 @@ def main():
             W('05_BACKUP_CLOUD.sql', b05)
         if inc_tabs or inc_seq:
             W(f'10_DDL_{ID}.sql', build_10(ctx, D, inc_tabs, inc_seq))
+            for t_, c_, v_, w_ in perm_col_manual(D, inc_tabs):   # R322: 이관 목록 아래 경고·README 에 표시
+                warns.append(f'컬럼 변경 SQL 못 만듦 {t_}.{c_} 사내 {v_} : {w_}')
         for nm in sorted({n for n, t in inc_code}):
             body, w = build_20(ctx, D, nm, [t for n, t in inc_code if n == nm])
             W(f'20_PKG_{nm}.sql', body)
@@ -1541,10 +1938,22 @@ def main():
         for p in shared_inc:
             f = os.path.basename(p)
             t = open(p, encoding='utf-8', errors='replace').read()
-            W(f'25_SHARED_{f}', f"-- 공용 객체 — 이 화면 몫만, 다른 화면 부분은 건드리지 않음 (원천 Doc/gen/{ID}/{f} · 룰 H14)\n" + t)
+            # R324: 공용 패치 파일 앞에 실행 계정·권한 확인 블록(파일 안 CREATE 종류로 권한 결정)
+            sp = sorted({'CREATE PROCEDURE' if k in ('PACKAGE', 'PROCEDURE', 'FUNCTION') else 'CREATE ' + k
+                         for k in (x.upper() for x in re.findall(r'CREATE\s+(?:OR\s+REPLACE\s+)?(?:FORCE\s+)?(?:EDITIONABLE\s+)?(PACKAGE|PROCEDURE|FUNCTION|VIEW|TYPE|TABLE|SEQUENCE)\b', t, re.I))})
+            W(f'25_SHARED_{f}', f"-- 공용 객체 — 이 화면 몫만, 다른 화면 부분은 건드리지 않음 (원천 Doc/gen/{ID}/{f} · 룰 H14)\n"
+              "SET SERVEROUTPUT ON SIZE UNLIMITED\n/* 실행 계정·권한 확인(R324) — 다르면 STOP 줄 출력 후 멈춤 */\n"
+              + acct_guard(sp, indent='', ok=True) + "/\n" + t)
         if any(m['inc_rows'] for m in D['meta']):
             W(f'30_META_{ID}.sql', build_30(ctx, D['meta']))
         g40, ng = build_40(ctx, D, inc_grant_names)
+        # R327: 권한 0건 객체·대조로 추가한 권한 → 경고와 README 확인 목록
+        for nm in D.get('grant_zero', []):
+            if nm in inc_grant_names:
+                warns.append(f"권한 0건 {nm} : 사내 {D.get('grants_src', '')} 에 EXECUTE 받은 계정 없음, 클라우드 앱 계정 권한 확인")
+        for gr in D.get('grant_added', []):
+            if gr['TABLE_NAME'] in inc_grant_names:
+                warns.append(f"권한 추가 {gr['TABLE_NAME']} EXECUTE → {gr['GRANTEE']} : 같은 모듈 기존 객체 {gr['BASE']}개 기준, 사내에는 없음")
         if ng:
             W(f'40_GRANT_{ID}.sql', g40)
         W('90_VERIFY.sql', build_90(ctx, D, inc_code, inc_tabs, D['meta']))
@@ -1677,7 +2086,7 @@ def build_readme(ctx, D, mode, inc_code, inc_tabs, inc_seq, shared_files, shared
          *(['', '> **직전 이관 이후 바뀐 것이 없다.** 적용할 SQL 이 없으므로 00_PRECHECK·90_VERIFY 로 클라우드 상태만 확인한다. 전부 담으려면 전체 메뉴를 쓴다.'] if ctx.get('nothing') else []),
          '', '## 실행 순서 (클라우드, SCM_MGR, 파일마다 전체 F5)', '']
     desc = {'00': '사전 확인(읽기 전용) — 공용 객체 누락·컬럼 누락이 있으면 멈추고 전달', '05': '현재 상태 백업(ZB_* 표) — 원복 대비',
-            '10': 'GTT 구조 동기화·테이블/SEQUENCE 생성', '20': 'PKG/코드 — 수정본: 바뀐 구간만 패치(클라우드 USER_SOURCE 치환) · 전체: 지문 다른 SPEC·BODY 만 교체 · Output 창에서 SKIP/APPLY 확인', '25': '공용 객체 이 화면 몫 패치', '30': 'META·문구·콤보',
+            '10': 'GTT 구조 동기화·테이블/SEQUENCE 생성·영구 테이블 컬럼 속성 맞춤(Output 의 MANUAL 줄은 그대로 전달)', '20': 'PKG/코드 — 수정본: 바뀐 구간만 패치(클라우드 USER_SOURCE 치환) · 전체: 지문 다른 SPEC·BODY 만 교체 · Output 창에서 SKIP/APPLY 확인', '25': '공용 객체 이 화면 몫 패치', '30': 'META·문구·콤보',
             '40': '권한·시노님', '90': '확인(읽기 전용)', '99': '원복(문제 시에만)'}
     for f in sorted(adb):
         L.append(f"1. `A_DB/{f}` — {desc.get(f[:2], '')}")
@@ -1690,7 +2099,7 @@ def build_readme(ctx, D, mode, inc_code, inc_tabs, inc_seq, shared_files, shared
     for (n, t) in sorted(list(D['code']) + [(v, 'VIEW') for v in D['views']], key=code_order):
         L.append(f"| PKG/코드 | {t} {n} | {'포함' if (n, t) in inc_set else exc} | 화면 전용 | {pkg_how(ctx, D, n, t)} · LAST_DDL {next((o['LAST_DDL'] for o in D['objects'] if o['OBJECT_NAME'] == n and o['OBJECT_TYPE'] == t), '')} |")
     for t, info in D['tables'].items():
-        L.append(f"| {'GTT' if info['temp'] else 'TABLE'} | {t} | {'포함' if t in inc_tabs else exc} | 화면 전용 | {'구조 동기화' if info['temp'] else '없을 때만 생성 · 차이는 PRECHECK'} |")
+        L.append(f"| {'GTT' if info['temp'] else 'TABLE'} | {t} | {'포함' if t in inc_tabs else exc} | 화면 전용 | {'구조 동기화' if info['temp'] else '없으면 생성 · 있으면 컬럼 ADD·MODIFY(타입·길이·NULL)'} |")
     for s in D['seq_ddl']:
         L.append(f"| SEQUENCE | {s} | {'포함' if s in inc_seq else '제외'} | 화면 전용 | 없을 때만 생성 |")
     for m in D['meta']:
@@ -1701,6 +2110,15 @@ def build_readme(ctx, D, mode, inc_code, inc_tabs, inc_seq, shared_files, shared
         L.append(f"| 공용 패치 | {os.path.basename(p)} | 25_SHARED | 공용 — 이 화면 몫 | Doc/gen/{ID} 패치 파일(H14) |")
     if D['excluded']:
         L += ['', '이름에 화면 ID 가 있지만 백업·임시 사본으로 보고 제외: ' + ', '.join(D['excluded'][:30])]
+    # R322(2026-12-03): 컬럼 변경 SQL 을 만들지 못한 컬럼
+    cm = perm_col_manual(D, inc_tabs)
+    if cm:
+        L += ['', '## ⚠ 컬럼 변경 SQL 을 만들지 못한 컬럼', '',
+              '10_DDL 은 이 컬럼을 바꾸지 않고, 클라우드 값이 다르면 Output 에 MANUAL 줄을 낸다. 클라우드 값을 확인해 따로 맞춘다.', '',
+              '| 테이블.컬럼 | 사내 값 | 사유 |', '|---|---|---|']
+        L += [f'| {t}.{c} | {v} | {w} |' for t, c, v, w in cm]
+    if any(not D['tables'][t]['temp'] for t in inc_tabs):
+        L += ['', '10_DDL 실행 중 바꾸지 못한 컬럼(인덱스·제약 사용, 값 변환 실패, NOT NULL 적용 실패)은 Output 에 `MANUAL  테이블.컬럼 사내 값 : 사유` 줄로 나온다. 그 줄을 그대로 전달한다.']
     if shared_nopatch:
         L += ['', '## ⚠ 공용 객체 변경 감지 — 이 화면 몫 패치 파일 없음', '',
               '기준선 이후 사내에서 바뀐 공용 객체다. 이 화면 작업 때문이면 Doc/gen/' + ID + '/<객체>_<멤버>_' + ID + '.sql 로 이 화면 몫만 남기고 다시 만들 것(다른 작업자 변경일 수 있음 — 임의 포함 안 함).', '']

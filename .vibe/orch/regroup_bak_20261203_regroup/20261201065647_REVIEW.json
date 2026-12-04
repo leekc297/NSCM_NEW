@@ -1,0 +1,30 @@
+{
+  "id": "20261201065647_REVIEW",
+  "at": "2026-12-01T06:56:47+09:00",
+  "ms": 1796075807705,
+  "source": "review",
+  "status": "pending",
+  "sig": "게이트 running 공유 sn 재실행",
+  "title": "반영 전 게이트가 실행 중인 정기 점검을 기다린 뒤 같은 파일 상태의 시험을 다시 도는 결함과, 정기 점검이 게이트가 막 통과시킨 시험을 다시 도는 결함",
+  "evidence": "selfcheck/history.jsonl 2137~2140줄: 04:29:35 게이트 S2 ok 지문 669103752a → 04:38:30 정기 S1,S2,S4 포함 382.4초 → 04:44:35 게이트 S1,S2,S4 365.5초 지문 669103752a. 2149~2152줄: 05:47:09 게이트 S2 ok 301c582fd8 → 05:55:54 정기 372.4초 → 06:01:55 게이트 361초 301c582fd8. 두 게이트의 시작(끝 시각 - 소요)은 04:38:29.5, 05:55:54 로 정기 점검이 끝난 시각과 1초 안. 다시 돈 게이트 합 726.5초, 정기 합 754.8초. 원인 (가) orch-selfcheck.js:672 는 s2Reusable() 가 맞으면 run(['S1','S4']) 을 부르는데 595줄 'if (running) return running' 이 정기 점검 결과를 돌려주고 여기에 reused 가 없어 673줄이 S1,S2,S4 를 새로 돎. (나) 1192줄은 fp 와 fpChecked 만 비교하고 게이트 run 은 fpChecked 를 바꾸지 않아, 게이트가 같은 지문으로 통과시킨 시험을 정기 점검이 다시 돎. (다) 같은 595줄 때문에 가벼운 점검이 도는 중 게이트를 부르면 S2 를 재지 않은 결과를 받는 경로가 있음(소스로 확인, 실제 발생 미측정)",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/test/t_gate_reuse.js"
+  ],
+  "before_after": "변경 전: 게이트가 실행 중인 점검의 결과를 그대로 받고 reused 가 없으면 S2 를 다시 돎. 정기 점검은 지문이 fpChecked 와 다르면 S2 를 돎 → 변경 후: gate() 시작 때 running 이 있으면 끝을 기다리고 s2Reusable() 를 다시 봄. 맞으면 S1, S4 만 실행. 기다린 점검이 S1,S2,S4 를 쟀고 stale 이 아니며 fp 가 지금 지문과 같고 S2.extFp 가 지금 extFp() 와 같으면 baseline 게이트는 그 결과를 씀(실패 결과 포함, 종전 01:18 동작 유지). baseline 이 아닌 반영 뒤 게이트는 기다린 뒤 S1,S2,S4 를 새로 실행. tick 의 무거운 점검은 s2Reusable() 가 맞고 selfHeavyHours 가 지나지 않았으면 S2 를 빼고 실행하고 history.jsonl 에 reused ['S2'] 를 남김. S2 실패 저장, 120분 지남, extFp 변경, gateReuse false 는 종전대로 실행",
+  "verify": "1) node tools/VibeManager/test/t_gate_reuse.js <VibeManager 폴더> 에 사례 4건 추가: 무거운 점검 실행 중 baseline 게이트 = 시험 실행 합 1회, 가벼운 점검 실행 중 반영 뒤 게이트 = 시험 1회 실행, 게이트 통과 뒤 같은 지문의 tick = 시험 0회, S2 실패 저장 뒤 tick = 시험 1회. 반영 전 미측정 → 반영 뒤 추가 4건 PASS. 2) 창 로드 뒤 history.jsonl 에서 같은 fp, S2 ok 로 이어진 게이트 → 정기 → 게이트 세 줄 중 S2 를 잰 줄: 반영 전 3줄(04:29~04:44, 05:47~06:01 두 구간) → 반영 뒤 1줄(extFp 변경과 120분 초과 구간 제외)",
+  "rollback": "대상 2개 파일을 반영 전 백업으로 복원. 급하면 harness.json orch.gateReuse false 로 재사용을 끔",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "orch-selfcheck.js 의 재사용 조건 결함. 게이트 쪽 2건, 정기 점검 쪽 2건 실측. 이 원인의 구조 개선을 반영한 이력은 이번에 조사하지 않아 L3 로 올리지 않음",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "kind": "fix",
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-selfcheck.js"
+}

@@ -1,0 +1,34 @@
+DMF0045 | led=false입니다. 값을 설정하는 로직은 확인 필요입니다, 근거: props.csv Designer
+SCP0005 | 셀 값이 바뀔 때 재귀 실행을 막으려고 Changed 처리 함수를 잠시 해제합니다, 근거: events.csv 970/1082, 1135/1164, 셀 계산 규칙(예: LT_SUM
+SCP0007 | tus == "R") → if(strSel_InputStatus == "C")), 근거: InsertButton, "R"일 때의 동작은 확인 필요
+SCP0007 | lse, siMain.SheetName == "BOD"를 모두 만족해야 설정한다, 근거: InsertButton 분기 체인, 시트 잠금 조건의 원천은 확인 필요
+SCP0007 | ivisionWithoutEE(false, "") 결과(dtMyDivision), 근거: InsertButton, 함수명으로 보면 EE 계열을 빼는 것으로 보이나 원천 호출 SP는 확인 필요
+SCP0007 | mmonData.CommonDataList [code=incotermsEdit], 근거: InsertButton
+SCP0007 | SpdMain_Changed는 자기 안에서(1284 해제 / 1315 재등록), 그리고 spdMain_CellDoubleClick 안에서(1073 해제 / 11
+SCP0020 | 그리드 편집 규칙: InsertButton: fps.Name == "spdMain"이고 시트 인덱스가 0 또는 1, siMain
+SCP0028 | ion, LayoutControlItem Division.Text = Division* (Designer), 화면에 필수 표시(*)가 있습니다. 검증 코드가 실제로 있는지는 확인 필요입니다
+SCP0028 | 조회조건 구성 규칙: FindData는 CString.GetCheckedListValue(CODE)를 5회 호출합니다. 각 호출이
+SCP0033 | = "Shipment Semi Dept Day", 사실, 근거: grid_code.csv InsertButton conditions
+SCP0033 | lse, "")(변수 dtMyDivision)임, 사실, 근거: grid_code.csv InsertButton
+SCP0096 | 표시, chkSum 초기값 Checked=false(DefineProperty), Designer Visible=false(346), 근거: props.csv, 확정. 런타임에 Visible
+SCP0100 | 필수값·검증: getFromSite
+SCP0111 | 겨져 있습니다, 근거: props.csv cboPlanType Visible=false (Designer), 코드가 다시 표시하는지는 확인 필요
+SCP0122 | 그리드 시각 표시, 컬럼 헤더 NoteIndicatorColor = Red (Designer.cs)
+SSP0005 | 일괄 입력 중에는 셀 변경 이벤트(SpdMain_Changed)를 해제합니다, 근거: events 725/821
+SSP0019 | 초기 기간, 화면이 로드될 때 SCP.GET_DATE_RANGE_1MONTH로 기간을 정합니다. 호출 SP명이 '1MONTH'이고 SCM_
+SSP0019 | 그룹 기준 조건, SetChangeControl과 SetChangedControl에서 NowGroupID를 사용하고, Filt
+SSP0020 | 저장·해제 확인창, 완료 메시지, 분석 자료에 없음, 확인 필요
+SSP0021 | ompany를 바꾸는 동안 cboPlanDate의 SelectedIndexChanged를 해제했다가 재연결한다. 회사 변경 중 Plan-date 이벤트가 연쇄로 실행되지 않게 막는다, 근거: eve
+SSP0021 | == false일 때만 헤더 체크박스(CheckBoxCellType) 클릭으로 전체 선택/해제를 토글한다, 근거: grid_code.csv
+SSP0021 |  82 전용 너비: Shipment Result의 CHILD_QTY Width = 75 (InitSpread, p_division_id.ToString.Trim == "82"), 근거: grid_c
+SSP0022 | 날짜·기간 규칙: 팝업 SSP0022_ShipmentRequestPopup은 SCP.GET_DATE_RANGE_1MONTH(SCM_SYS_CALENDAR_M)로 기간을 받는다. 반환 범
+SSP0023 | od*, 컨트롤: drpPeriod, 근거: layoutControlItem6 Text. Designer에서 Enabled=false
+SSP0023 | anged 배선이 없습니다(events.csv). 그룹 라디오라서 rdButton1/2의 해제 이벤트로 처리 함수가 실행되는지는 확인 필요입니다.
+SSP0025 | 그리드 셀 클릭 시 Plant Site 콤보를 다시 설정하는 조건: 시트 잠금 해제, 행 Action="I", 클릭 컬럼=SITE_DESCRIPTION, 근거: grid_code.csv 
+SSP0026 | 조회 SP는 spdMain 활성 시트로 정해집니다. ActiveSheetIndex 0이면 SSP0026_GET_SHIPMENT_REQUEST_PACK, 1이면 SSP0026_GET_SHIPMENT_
+SSP0026 | olDate이면 컬럼의 Visible을 chkPastPeriod.Checked로 둡니다. Designer에서는 chkPastPeriod가 Checked=true, Visible=false입니다, 근
+SSP0026 | chkPastPeriod가 해제되어 있고, SUM 헤더 컬럼이 아니며, date > colDate이면 컬럼의 Visible을 chkPa
+SSP0060 | eason*", txtReasonDetail "Reason Detail*"입니다, 근거: Designer 라벨
+SSP0200 | uest의 ERP_SO_NO, CONFIRM_ID를 Width=0으로 둡니다. 그 외에는 각각 100, 120입니다, 근거: InitSpread
+SSP0202 | SCP.GET_DATE_RANGE_1MONTH는 주석 처리되어 현행 규칙이 아닙니다, 근거: commente
+SSP0202 | 택 값은 CString.GetCheckedListValue로 CODE 값을 모아 전달합니다(4회), 근거: 분석 자료 §4-2 FindData_Main, 파라미터별 대응 컨트롤은 확인 필요

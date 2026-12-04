@@ -1,53 +1,67 @@
 {
-  "id": "20261201055141_SELF_2",
-  "at": "2026-12-01T05:51:41+09:00",
-  "ms": 1796071901905,
-  "source": "self",
-  "status": "pending",
-  "sig": "history user line head with time colon",
-  "title": "승인 줄에 시각이 붙은 뒤 이력 집계가 VMO 승인 줄과 규칙 인용을 사용자 지시로 세고 승인한 개선안 번호를 읽지 못하는 결함",
-  "evidence": "orch-history.js:188 부근 RULE_LOG '^사용자[^:]*:\\s*개선안' 과 :234 approveId '사용자[^:\\n]*:' 는 '사용자(2026-12-01 05:47): 개선안 …' 의 시각 ':' 에서 끊겨 맞지 않음. 승인 줄은 orch-improve.js:807 이 날짜와 시각(dDT)으로 씀. 05:49 측정: CHANGELOG.md 의 승인, 되돌리기 줄 409개 중 RULE_LOG 일치 366개, 시각 괄호를 읽는 식은 404개(새로 맞는 38개, 가장 이른 줄 2026-11-30 17:13). worklog 의 'VMO 자가 보완' 절 중 approveId 없는 35개가 모두 ask 를 가짐. 그 ask 예: CL:2026-12-01:26nbpg '29): 개선안 20261201011251_SELF 승인…'. repeatAsks 13건 중 7건은 해당 절이 전부 이 35개 안에 있음(5/5, 5/5, 2/2 5건). '계속 개선항목 찾아서 진행' 9건 중 3건도 같음. approveId 가 비면 applyProposalKind(:140)와 applyRecords 의 id 대조(:162)도 건너뜀",
-  "targets": [
-    "tools/VibeManager/orch-history.js",
-    "tools/VibeManager/test/t_orch_history_kind.js",
-    "tools/VibeManager/test/t_fs_retry.js",
-    "tools/VibeManager/test/t_orch_histauto.js",
-    "tools/VibeManager/test/t_orch_history.js",
-    "tools/VibeManager/test/t_orch_improve.js",
-    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
-    "tools/VibeManager/test/t_orch_selfcheck.js",
-    "tools/VibeManager/test/t_orch_usercheck.js",
-    "tools/VibeManager/test/t_orch_userrule.js",
-    "tools/VibeManager/test/t_s6_group.js"
-  ],
-  "before_after": "변경 전: 사용자 줄 머리를 '사용자[^:]*:' 로 읽어 '(날짜 시각)' 이 있으면 승인 줄로 보지 않음. 변경 후: 줄 머리를 '사용자' 다음 괄호 1개(안에 ':' 허용)를 먼저 읽는 식으로 정하고 RULE_LOG, approveId, 사용자 지시에서 머리를 떼는 replace(:190 부근)가 같은 상수를 씀. 괄호 안에서 줄을 넘지 않음. 사람이 쓴 '사용자(11-19): \"…\"' 줄은 종전대로 ask. 순서 17 안 20261130150444_SELF 와 20261201022120_SELF 가 같은 파일을 고치므로 고치기 직전에 다시 읽음. 시험 추가: 시각 있는 승인 줄, 시각 있는 되돌리기 줄 → ask 0, ruleAsk 있음, approveId 있음. 시각 있는 사람 지시 줄 → ask 그대로. 시각 없는 승인 줄 → 종전과 같음",
-  "verify": "1) t_orch_history_kind.js 추가 시험: 반영 전 미측정 → 반영 뒤 추가 4건 PASS. 2) parseChangelog 로 현재 CHANGELOG.md 를 읽어 'VMO 자가 보완' 절 중 approveId 없는 절 수: 반영 전 35(worklog 05:30 수집분) → 반영 뒤 0. 승인, 되돌리기 줄 일치 수: 반영 전 366 → 반영 뒤 404(CHANGELOG.md 2026-12-01 05:49 시점 409줄 기준, 나머지 5줄은 11-19 사람이 쓴 줄). 3) repeatAsks 에서 R282, R286, R289, R305 규칙 인용만으로 이루어진 7건: 반영 전 7 → 반영 뒤 0",
-  "rollback": "orch-history.js, t_orch_history_kind.js 를 반영 전 사본으로 되돌림",
-  "impact": "fix",
-  "level": "L2",
-  "levelWhy": "정규식 1종(사용자 줄 머리)이 시각의 ':' 에서 끊기는 원인 1건. 글 해석 구조는 20261130115502_SELF 가 12-01 05:47 에 반영했고, 기록 파일(cl_records.jsonl)이 없는 앞 절 38개에 남은 값이라 L3 로 올리지 않음",
-  "incident": "",
-  "screen": "",
-  "history": [],
-  "plain": {
-    "what": "",
-    "risk": "",
-    "undo": ""
-  },
-  "self": true,
-  "check": "S9",
-  "selfKey": "S9|ask|5a5753b074, S9|ask|078f2ce1db, S9|ask|4df82d6e53, S9|ask|d3c3e94758",
-  "kind": "fix",
-  "testsAdded": [
-    "tools/VibeManager/test/t_fs_retry.js",
-    "tools/VibeManager/test/t_orch_histauto.js",
-    "tools/VibeManager/test/t_orch_history.js",
-    "tools/VibeManager/test/t_orch_improve.js",
-    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
-    "tools/VibeManager/test/t_orch_selfcheck.js",
-    "tools/VibeManager/test/t_orch_usercheck.js",
-    "tools/VibeManager/test/t_orch_userrule.js",
-    "tools/VibeManager/test/t_s6_group.js"
-  ],
-  "waitNote": ""
+ "id": "20261201055141_SELF_2",
+ "at": "2026-12-01T05:51:41+09:00",
+ "ms": 1796071901905,
+ "source": "self",
+ "status": "pending",
+ "sig": "history user line head with time colon",
+ "title": "승인 줄에 시각이 붙은 뒤 이력 집계가 VMO 승인 줄과 규칙 인용을 사용자 지시로 세고 승인한 개선안 번호를 읽지 못하는 결함",
+ "evidence": "orch-history.js:188 부근 RULE_LOG '^사용자[^:]*:\\s*개선안' 과 :234 approveId '사용자[^:\\n]*:' 는 '사용자(2026-12-01 05:47): 개선안 …' 의 시각 ':' 에서 끊겨 맞지 않음. 승인 줄은 orch-improve.js:807 이 날짜와 시각(dDT)으로 씀. 05:49 측정: CHANGELOG.md 의 승인, 되돌리기 줄 409개 중 RULE_LOG 일치 366개, 시각 괄호를 읽는 식은 404개(새로 맞는 38개, 가장 이른 줄 2026-11-30 17:13). worklog 의 'VMO 자가 보완' 절 중 approveId 없는 35개가 모두 ask 를 가짐. 그 ask 예: CL:2026-12-01:26nbpg '29): 개선안 20261201011251_SELF 승인…'. repeatAsks 13건 중 7건은 해당 절이 전부 이 35개 안에 있음(5/5, 5/5, 2/2 5건). '계속 개선항목 찾아서 진행' 9건 중 3건도 같음. approveId 가 비면 applyProposalKind(:140)와 applyRecords 의 id 대조(:162)도 건너뜀",
+ "targets": [
+  "tools/VibeManager/orch-history.js",
+  "tools/VibeManager/test/t_orch_history_kind.js",
+  "tools/VibeManager/test/t_fs_retry.js",
+  "tools/VibeManager/test/t_orch_histauto.js",
+  "tools/VibeManager/test/t_orch_history.js",
+  "tools/VibeManager/test/t_orch_improve.js",
+  "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+  "tools/VibeManager/test/t_orch_selfcheck.js",
+  "tools/VibeManager/test/t_orch_usercheck.js",
+  "tools/VibeManager/test/t_orch_userrule.js",
+  "tools/VibeManager/test/t_s6_group.js"
+ ],
+ "before_after": "변경 전: 사용자 줄 머리를 '사용자[^:]*:' 로 읽어 '(날짜 시각)' 이 있으면 승인 줄로 보지 않음. 변경 후: 줄 머리를 '사용자' 다음 괄호 1개(안에 ':' 허용)를 먼저 읽는 식으로 정하고 RULE_LOG, approveId, 사용자 지시에서 머리를 떼는 replace(:190 부근)가 같은 상수를 씀. 괄호 안에서 줄을 넘지 않음. 사람이 쓴 '사용자(11-19): \"…\"' 줄은 종전대로 ask. 순서 17 안 20261130150444_SELF 와 20261201022120_SELF 가 같은 파일을 고치므로 고치기 직전에 다시 읽음. 시험 추가: 시각 있는 승인 줄, 시각 있는 되돌리기 줄 → ask 0, ruleAsk 있음, approveId 있음. 시각 있는 사람 지시 줄 → ask 그대로. 시각 없는 승인 줄 → 종전과 같음",
+ "verify": "1) t_orch_history_kind.js 추가 시험: 반영 전 미측정 → 반영 뒤 추가 4건 PASS. 2) parseChangelog 로 현재 CHANGELOG.md 를 읽어 'VMO 자가 보완' 절 중 approveId 없는 절 수: 반영 전 35(worklog 05:30 수집분) → 반영 뒤 0. 승인, 되돌리기 줄 일치 수: 반영 전 366 → 반영 뒤 404(CHANGELOG.md 2026-12-01 05:49 시점 409줄 기준, 나머지 5줄은 11-19 사람이 쓴 줄). 3) repeatAsks 에서 R282, R286, R289, R305 규칙 인용만으로 이루어진 7건: 반영 전 7 → 반영 뒤 0",
+ "rollback": "orch-history.js, t_orch_history_kind.js 를 반영 전 사본으로 되돌림",
+ "impact": "fix",
+ "level": "L2",
+ "levelWhy": "정규식 1종(사용자 줄 머리)이 시각의 ':' 에서 끊기는 원인 1건. 글 해석 구조는 20261130115502_SELF 가 12-01 05:47 에 반영했고, 기록 파일(cl_records.jsonl)이 없는 앞 절 38개에 남은 값이라 L3 로 올리지 않음",
+ "incident": "",
+ "screen": "",
+ "history": [
+  {
+   "at": "2026-12-03 18:26:24",
+   "by": "사용자",
+   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 묶음 밖"
+  }
+ ],
+ "plain": {
+  "what": "",
+  "risk": "",
+  "undo": ""
+ },
+ "self": true,
+ "check": "S9",
+ "selfKey": "S9|ask|5a5753b074, S9|ask|078f2ce1db, S9|ask|4df82d6e53, S9|ask|d3c3e94758",
+ "kind": "fix",
+ "testsAdded": [
+  "tools/VibeManager/test/t_fs_retry.js",
+  "tools/VibeManager/test/t_orch_histauto.js",
+  "tools/VibeManager/test/t_orch_history.js",
+  "tools/VibeManager/test/t_orch_improve.js",
+  "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+  "tools/VibeManager/test/t_orch_selfcheck.js",
+  "tools/VibeManager/test/t_orch_usercheck.js",
+  "tools/VibeManager/test/t_orch_userrule.js",
+  "tools/VibeManager/test/t_s6_group.js"
+ ],
+ "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+ "park": {
+  "group": "보완",
+  "at": "2026-12-03 18:26:24",
+  "by": "사용자 지시 2026-12-03 재취합",
+  "from": "묶음 밖"
+ },
+ "autoWaitMs": 1801473984264,
+ "autoTried": false
 }

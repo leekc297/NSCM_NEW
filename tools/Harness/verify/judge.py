@@ -94,6 +94,25 @@ def read_csv(p):
         return list(csv.DictReader(f))
 
 
+def e2e_fresh_rows(mid):
+    """20261201163041_SELF: E2E 요약(e2e_paths.summary_path)의 이 화면 행. e2e_suite.json 에 갱신 안 됨으로 적힌 종류(e2e_suite_ingest.not_fresh, T770)의
+    지난 행은 빼서 판정 근거로 쓰지 않음(그 규칙 행은 NOT_RUN 그대로 = 미측정). e2e_suite.json 이 없거나 못 읽으면 종전대로 전부"""
+    import e2e_paths
+    mid = mid.upper()
+    rows = [x for x in read_csv(e2e_paths.summary_path(mid)) if (x.get('menu_id') or '').upper() == mid]
+    try:
+        with open(os.path.join(ROOT, 'Doc', 'verify', mid, 'e2e_suite.json'), encoding='utf-8') as f:
+            suite = json.load(f)
+    except (OSError, ValueError):
+        return rows
+    try:
+        from e2e_suite_ingest import not_fresh
+    except Exception:
+        not_fresh = lambda rec: rec.get('fresh') is False
+    skip = {k for k, v in suite.items() if isinstance(v, dict) and not_fresh(v)} if isinstance(suite, dict) else set()
+    return [x for x in rows if (x.get('kind') or '') not in skip]
+
+
 def strip_user_layers(ev):
     """앞 판의 사용자판정·사용자의견 머리말 겹을 전부 벗긴 실측 본문(R276 · 판을 반복해도 머리말 1겹).
     2026-11-27 T709: mapping_trace 가 '실측[T-…]: [사용자판정] … — 실측: …' 로 감싸 넘기는 겹까지 벗김.
@@ -2223,7 +2242,7 @@ def main():
     # 화면 단위 규칙(RULE_SCREEN)·조회조건(SEARCH) ← E2E smoke/auth 요약(Doc/e2e/results/_summary.csv) 반입 (2026-10-26: 원장 화면 규칙 12행이 smoke 를 돌려도 NOT_RUN 으로 남던 구멍)
     stat.setdefault('SMOKE', 0)
     import e2e_paths  # 2026-11-06: 화면별 요약(Doc/e2e/results/<ID>/_summary.csv) 우선 · 없으면 공용 색인
-    summ = [x for x in read_csv(e2e_paths.summary_path(mid)) if x.get('menu_id', '').upper() == mid]
+    summ = e2e_fresh_rows(mid)  # 20261201163041_SELF: 갱신 안 된 종류(auth 실행 실패 등)의 지난 행은 J2·J1·C1 근거에서 뺌
     ev_screen = {}  # rule → (result, evidence)
     ev_cond = {}    # (rule, norm(label)) → (result, evidence)
     V = {'OK': 'PASS', 'FAIL': 'FAIL', 'WARN': '판정필요', 'NA': 'NA', 'ERROR': 'ERROR'}

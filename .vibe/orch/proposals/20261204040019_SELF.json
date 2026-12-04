@@ -1,0 +1,36 @@
+{
+  "id": "20261204040019_SELF",
+  "at": "2026-12-04T04:00:19+09:00",
+  "ms": 1796324419376,
+  "source": "self",
+  "status": "pending",
+  "sig": "sspn 수정 버튼 frozencnt 칸 범위를 dmfn 예외 n행에 같이 넣음",
+  "title": "SSP0046 수정 버튼 FrozenCnt 칸 범위를 DMF0045 예외 37행에 같이 넣음",
+  "evidence": "입력 key L3|SSP0046 EditButton 근사 칸 범위 3건, refs EditButton:557, 563, 574. 원문 SSP0046_ShipmentRequest.cs EditButton:447, 466 iStartCol = Requestor + 1, 529~555 행마다 FrozenCnt = ShipFrozen 값(ToSite '-' 행은 앞 행 값 이어 씀)을 D_ 칸 수로 바꾼 위치, 557 LockRange(iRow, iStartCol, iRow, iStartCol + FrozenCnt, true), 563/574 iStartCol + FrozenCnt + 1 부터 끝 칸. 예외 37행(DMF0045_ShipmentRequest.cs:510~556, 2026-12-03 17:31)과 같은 계산. 행 순서와 제목 SP 칸 순서가 필요해 평가 재료 없음",
+  "targets": [
+    "tools/Harness/rules/lockfacts_scan_ignore.csv",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "lockfacts_scan_ignore.csv 37행: screen 칸 'DMF0045' → 'DMF0045|SSP0046'. reason 칸 끝 '(DMF0045_ShipmentRequest.cs:510~556) · 행 순서와…' 의 근거 괄호를 '(DMF0045_ShipmentRequest.cs:510~556, SSP0046_ShipmentRequest.cs:466, 529~557 같은 계산)' 로 바꿈. ref, pattern 칸은 그대로. 기록: _checker_defects.md 새 T번호 행, _ENGINE_MASTER.md '- HH:MM 추가:' 한 줄",
+  "verify": "python tools/Harness/verify/lockfacts_scan.py 실행 뒤 out JSON 에서 key 'L3|SSP0046 EditButton 근사 칸 범위' 반영 전 1개(3건) → 반영 뒤 0개. totals L3 3 감소. ignored '끝 칸 = iStartCol + FrozenCnt…' 반영 전 3 → 반영 뒤 6(03:58 시뮬레이션: DMF0045 3건 유지, SSP0046 EditButton 557, 563, 574 새 3건, 다른 화면 일치 0)",
+  "rollback": "lockfacts_scan_ignore.csv 37행 screen 을 'DMF0045' 로, reason 을 변경 전 문구로 되돌림. 기록 2곳의 추가 줄 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "S16",
+  "selfKey": "L3|SSP0046 EditButton 근사 칸 범위",
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-04 04:21:22",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801509682032,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

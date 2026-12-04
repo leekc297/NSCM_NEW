@@ -199,7 +199,7 @@ async function openPopup(nscm: Nscm, c: Call, state: { popup: boolean }): Promis
     let ex: { row: number } | null = null; let divVia = '';
     if (!all.includes(col)) {
       // 2026-11-26 사용자 '팝업 셀도 Division 순회로 보완': 이 Division 그리드에 없는 팝업 셀 = Division 후보를 차례로 골라 그 컬럼·기존 행이 있는 Division 에서 연다
-      const fd = await findRowAcrossDivisions(nscm, async () => { const a = (await probe.allBindings(p)) || []; if (!a.includes(col)) return -1; const e2 = await probe.findRow(p, 'existing'); return e2 ? e2.row : -1; })
+      const fd = await findRowAcrossDivisions(nscm, async () => { const a = (await probe.allBindings(p)) || []; if (!a.includes(col)) return -1; const e2 = await probe.findRow(p, 'existing'); return e2 ? e2.row : -1; }, `${ID}#row:${col}`)  // 2026-12-03 VMO 20261202081936_SELF: 칸별 기록
         .catch(e => ({ row: -1, via: `순회 오류 ${String((e as Error)?.message || e).slice(0, 80)}` }));
       if (fd.row < 0) return { dlg: null, how: 'CELL', why: `컬럼 ${col} 이 그리드에 없음(바인딩 ${all.length}개) · ${fd.via.slice(0, 200)}` };
       ex = { row: fd.row }; divVia = fd.via.slice(0, 120); console.log(`[${TAG}] 팝업 셀 ${col}: ${divVia}`);
@@ -573,6 +573,43 @@ async function checkGridOps(nscm: Nscm, put: ReturnType<typeof makePut>, m: PopM
   else put('GRID_LOCK', ['EG119'], 'NA', 'AS-IS 잠금 호출 facts', `AS-IS 잠금 호출 없음 · 편집 가능 [${edits.editable.join(',')}]`, '');
 }
 
+// 2026-12-03 개선안 20261203190021_SELF: 리사이즈 핸들을 못 찾으면 핸들 자리의 겹친 요소를 읽음.
+// 맨 위가 Wijmo 평가판 안내면 숨기고 다시 조절함. 그 밖의 요소가 핸들을 덮으면 err 에 요소 정보를 남김(호출부가 ERROR 기록).
+type ResizeOut = { r: { x: number; y: number; w: number; h: number } | null; err: string; note: string };
+async function resizeChecked(p: Nscm['page'], dlg: Locator, dx: number, dy: number): Promise<ResizeOut> {
+  const r0 = await resizePopup(p, dlg, dx, dy);
+  if (r0) return { r: r0, err: '', note: '' };
+  const box = await dlg.boundingBox().catch(() => null);
+  if (!box) return { r: null, err: '', note: '' };
+  const pt = { x: box.x + box.width - 4, y: box.y + box.height - 4 };
+  const hit = await p.evaluate((q) => {
+    const cls = (e: Element) => String(e.getAttribute('class') || '');
+    const desc = (e: Element | null) => e ? `${e.tagName.toLowerCase()}${e.id ? '#' + e.id : ''}${cls(e).trim() ? '.' + cls(e).trim().split(/\s+/).slice(0, 3).join('.') : ''}` : '';
+    const els = document.elementsFromPoint(q.x, q.y);
+    const hi = els.findIndex(e => /resize/i.test(cls(e)));
+    if (hi <= 0) return { handle: hi, top: els[0] ? desc(els[0]) : '', parent: els[0] ? desc(els[0].parentElement) : '', wj: false };
+    const top = els[0] as HTMLElement;
+    const stop = (e: HTMLElement) => e === document.body || e.getAttribute('role') === 'dialog' || /MuiDialog|MuiPaper|wj-flexgrid|wj-control/.test(cls(e));
+    let wjEl: HTMLElement | null = null;
+    let cur: HTMLElement | null = top;
+    for (let k = 0; cur && k < 4 && !stop(cur); k++, cur = cur.parentElement) {
+      const a = cur.querySelector('a') as HTMLAnchorElement | null;
+      const t = `${(cur.innerText || '').slice(0, 300)} ${cur.getAttribute('href') || ''} ${a ? a.href : ''}`;
+      if ((cur.innerText || '').length < 300 && /wijmo|grapecity|mescius/i.test(t)) wjEl = cur;
+    }
+    if (wjEl) { wjEl.setAttribute('data-e2e-wjeval-hidden', '1'); wjEl.style.setProperty('display', 'none', 'important'); }
+    return { handle: hi, top: desc(top), parent: desc(top.parentElement), wj: !!wjEl };
+  }, pt).catch(() => null);
+  if (!hit || hit.handle < 0) return { r: null, err: '', note: '' };
+  const who = `맨 위 ${hit.top} · 부모 ${hit.parent} · 핸들 ${hit.handle + 1}번째 아래`;
+  if (hit.handle === 0) return { r: null, err: `[측정 실패] 핸들은 맨 위인데 조절 뒤 팝업 위치를 못 읽음 · ${who}`, note: '' };
+  if (!hit.wj) return { r: null, err: `[측정 실패] 핸들이 다른 요소 아래에 있음 · ${who}`, note: '' };
+  const r1 = await resizePopup(p, dlg, dx, dy);
+  const note = 'Wijmo 평가판 안내(시험 환경 표시)가 핸들을 덮어 숨기고 잼';
+  if (r1) return { r: r1, err: '', note };
+  return { r: null, err: `[측정 실패] ${note}. 숨긴 뒤에도 조절 실패 · ${who}`, note };
+}
+
 // ─── 레이아웃: 뷰포트·드래그·리사이즈·스크롤·상단선 ───
 async function checkLayout(nscm: Nscm, dlg: Locator, put: ReturnType<typeof makePut>, m: PopMeasure) {
   const p = nscm.page; const inV = (r: { x: number; y: number; w: number; h: number }) => r.x >= -1 && r.y >= -1 && r.x + r.w <= m.vw + 1 && r.y + r.h <= m.vh + 1;
@@ -590,22 +627,26 @@ async function checkLayout(nscm: Nscm, dlg: Locator, put: ReturnType<typeof make
   const dr2 = await dragPopup(p, dlg, -4000, -4000);
   put('DRAG_BACK', ['EG322'], !dr2 ? 'ERROR' : inV(dr2) ? 'PASS' : 'FAIL', '반대 방향 드래그 → 뷰포트 안', `rect ${JSON.stringify(dr2)}`, '문서 GAPPI-24');
   const b0 = await dlg.boundingBox().catch(() => null);
-  const wr = await resizePopup(p, dlg, 150, 0);
-  if (!wr || !b0) put('RESIZE_W', ['EG322', 'EG337'], 'NA', '가로만 조절 → 세로 불변', '리사이즈 핸들 없음(draggable 아님)', '');
-  else put('RESIZE_W', ['EG322', 'EG337'], Math.abs(wr.h - b0.height) <= 2 ? 'PASS' : 'FAIL', `가로만 조절 → 세로 불변(${Math.round(b0.height)})`, `조절 후 ${JSON.stringify(wr)}`, '문서 GAPPI-24');
-  const hr = await resizePopup(p, dlg, 4000, 4000);
-  if (!hr) put('RESIZE_MAX', ['EG322', 'EG337'], 'NA', '최대 조절 → 뷰포트 제한', '리사이즈 핸들 없음', '');
+  const wo = await resizeChecked(p, dlg, 150, 0); const wr = wo.r; const wn = wo.note ? ` · ${wo.note}` : '';
+  if (wo.err) put('RESIZE_W', ['EG322', 'EG337'], 'ERROR', '가로만 조절 → 세로 불변', wo.err, '');
+  else if (!wr || !b0) put('RESIZE_W', ['EG322', 'EG337'], 'NA', '가로만 조절 → 세로 불변', '리사이즈 핸들 없음(draggable 아님)', '');
+  else put('RESIZE_W', ['EG322', 'EG337'], Math.abs(wr.h - b0.height) <= 2 ? 'PASS' : 'FAIL', `가로만 조절 → 세로 불변(${Math.round(b0.height)})`, `조절 후 ${JSON.stringify(wr)}${wn}`, '문서 GAPPI-24');
+  const ho = await resizeChecked(p, dlg, 4000, 4000); const hr = ho.r; const hn = ho.note ? ` · ${ho.note}` : '';
+  if (ho.err) put('RESIZE_MAX', ['EG322', 'EG337'], 'ERROR', '최대 조절 → 뷰포트 제한', ho.err, '');
+  else if (!hr) put('RESIZE_MAX', ['EG322', 'EG337'], 'NA', '최대 조절 → 뷰포트 제한', '리사이즈 핸들 없음', '');
   else {
     const m2 = await measure(p, TAG); const cv = m2?.closeIcon ? inV(m2.closeIcon) : false;
-    put('RESIZE_MAX', ['EG322', 'EG337'], inV(hr) && cv ? 'PASS' : 'FAIL', '크게 조절 → 뷰포트 안 · 닫기 보임', `rect ${JSON.stringify(hr)} · 닫기 ${cv}`, '문서 GAPPI-24');
+    put('RESIZE_MAX', ['EG322', 'EG337'], inV(hr) && cv ? 'PASS' : 'FAIL', '크게 조절 → 뷰포트 안 · 닫기 보임', `rect ${JSON.stringify(hr)} · 닫기 ${cv}${hn}`, '문서 GAPPI-24');
   }
-  const sr = await resizePopup(p, dlg, -4000, -4000);
-  if (!sr) put('RESIZE_MIN', ['EG337'], 'NA', '축소 → 조건·버튼 간섭 없음', '리사이즈 핸들 없음', '');
+  const so = await resizeChecked(p, dlg, -4000, -4000); const sr = so.r; const sn = so.note ? ` · ${so.note}` : '';
+  if (so.err) put('RESIZE_MIN', ['EG337'], 'ERROR', '축소 → 조건·버튼 간섭 없음', so.err, '');
+  else if (!sr && hr) put('RESIZE_MIN', ['EG337'], 'ERROR', '축소 → 조건·버튼 간섭 없음', `[측정 실패] 같은 핸들로 크게 조절은 됐는데 축소 때 핸들을 못 찾음 · 크게 조절 뒤 rect ${JSON.stringify(hr)}`, '');
+  else if (!sr) put('RESIZE_MIN', ['EG337'], 'NA', '축소 → 조건·버튼 간섭 없음', '리사이즈 핸들 없음', '');
   else {
     const m3 = await measure(p, TAG);
     const over: string[] = [];
     if (m3) for (const c of m3.conds) for (const b of m3.buttons) { if (c.rect.x < b.rect.x + b.rect.w && b.rect.x < c.rect.x + c.rect.w && c.rect.y < b.rect.y + b.rect.h && b.rect.y < c.rect.y + c.rect.h && !(b.rect.x >= c.rect.x && b.rect.x + b.rect.w <= c.rect.x + c.rect.w)) over.push(`${c.label}×${b.text}`); }
-    put('RESIZE_MIN', ['EG337'], over.length ? 'FAIL' : 'PASS', '축소 → 조건·버튼 겹침 없음', `rect ${JSON.stringify(sr)} · 겹침 [${over.join(', ')}]`, '문서 DM-166');
+    put('RESIZE_MIN', ['EG337'], over.length ? 'FAIL' : 'PASS', '축소 → 조건·버튼 겹침 없음', `rect ${JSON.stringify(sr)} · 겹침 [${over.join(', ')}]${sn}`, '문서 DM-166');
   }
 }
 

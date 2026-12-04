@@ -3,7 +3,7 @@
   "at": "2026-12-03T05:18:30+09:00",
   "ms": 1796242710235,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "dmfn editbutton n lockcolumnn 월 칸 n자리 비교 해석 rn",
   "title": "DMF0020 EditButton:1002 지난 월 칸 잠금(LockColumn2 한 칸 · M_ 8자리 칸) 해석",
   "evidence": "DMF0020_SalesFuturePrice.cs:964~965 이번 주 월요일 yyyyMMdd, :1000 int.Parse(sYYYYMMDD.Substring(0, 6)) > int.Parse(M_ 칸 숫자), :1002 siMain.LockColumn2(iCol, iCol, true). SpreadInfo.cs:6977~6987 LockColumn2(c1, c2, pLock) 는 c1~c2 칸 Locked 지정이라 한 칸이면 LockColumn 과 같은 결과. TO-BE 칸 이름 M_20261001(8자리)이면 6자리 년월 정수 < 8자리 정수라 AS-IS 조건이 항상 거짓, 잠그지 않음. 현재 lock_rules.csv DMF0020 1002 행 cond 끝 원자 RAW. 대기 안 20261201181728_SELF_2 가 같은 두 파일의 T738, T746, T765 줄기를 고치므로 동시에 반영하지 않음 (반영 실패한 20261201155211_SELF 를 고친 안 · 원인 대상 목록의 'condeval.ts(저장소 안 위치 미확인)' 가 경로가 아니라 VMO 준비 확인이 12-03 05:09:29 '대상 파일 없음: condeval.ts' 로 멈춤(Claude 호출 없음). 실제 경로 tools/E2E/lib/condeval.ts 있음. 안 내용 결함 2건: DMF0020_SalesFuturePrice.cs:1002 는 LockColumn2 라 facts_lockrules.py:646~647 week_monday_lock 이 받지 않아 cond 가 RAW(int.Parse(sYYYYMMDD.Substring(0, 6)) > int.Parse(...Replace(\"M_\", \"\"))) 로 남음(Doc/asisfacts/screens/DMF0020/lock_rules.csv line 1002). 자기 시험 facts_lockrules.py:2905 는 LockColumn2 를 RAW 유지로 고정하고 condeval.ts:95~98 은 M_ 8자리를 평가 불가로 던짐(condeval.selftest.js:60 기대 ERR))",
@@ -20,7 +20,69 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T15:04:32+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T15:06:52+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 188/188개 파일 통과(PASS 4460, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 15:03:54), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1504"
+    },
+    {
+      "at": "2026-12-03T15:06:59+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T15:15:00+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4462, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T15:15:00+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-03 15:08:04 반영 전 측정: v1 RAW 원자 11, RAW 규칙 7 / v2 ALL PASS / v3 73/73. 2026-12-03 15:10:08~15:10:32 반영 뒤 측정: v1 RAW 원자 11 → 10, RAW 규칙 7 → 6, 1002 행 cond 끝 MONTH(SELF)<MONTH(WEEKMON) / v2 ALL PASS / v3 73/73(M_ 8자리 행 EDIT). python -m py_compile facts_lockrules.py 통과 · 변경 31개 파일 · 대상 목록 밖 변경 13개: Doc/asisfacts/screens/DMF0020/edit_expect.csv, Doc/asisfacts/screens/DMF0020/lock_rules.csv, Doc/verify/_vq/INDEX.csv, tools/Harness/gate_baseline.tsv, Doc/PERF_점검/UI/SSP0045/UI_구간점검_SSP0045_20261203_1459.sql, _artifacts/_diagnostics/SSP0045_PERF_20261203/20_build_section_check.py",
+      "log": ".vibe\\logs\\2026-12-03T15-06-59_20261203051830SELF_claude_orch.log",
+      "sec": 234,
+      "costUsd": 1.4782769999999996,
+      "files": [
+        "Doc/asisfacts/screens/DMF0020/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+        "Doc/verify/_vq/INDEX.csv",
+        "Doc/vm_multi_project/p0/asset_class.csv",
+        "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv",
+        "Doc/vm_multi_project/p3/nscm_values.json",
+        "Doc/vm_multi_project/p3/placeholders.csv",
+        "tools/E2E/lib/condeval.selftest.js",
+        "tools/E2E/lib/condeval.ts",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/verify/facts_lockrules.py",
+        "tools/Harness/verify/prereq.py",
+        "tools/Harness/verify/session_work_scan.py",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/test/t_perf_job.js",
+        "Doc/PERF_점검/UI/SSP0045/UI_구간점검_SSP0045_20261203_1459.sql",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/20_build_section_check.py",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/21_run/_k7.sql",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/21_run/_r7.sql",
+        "_artifacts/_diagnostics/SWS_20261203080605/out_run.txt",
+        "_artifacts/_diagnostics/SWS_20261203080605/repro.py",
+        "_artifacts/_diagnostics/recursig_20261202165932/t1.txt",
+        "_artifacts/_diagnostics/recursig_20261202165932/t2.txt",
+        "_artifacts/_diagnostics/recursig_20261202165932/v1_after.txt",
+        "_artifacts/_diagnostics/recursig_20261202165932/v1_recur.js",
+        "_artifacts/_diagnostics/self_20261203123302/after.json",
+        "_artifacts/_diagnostics/self_20261203123302/apply.py",
+        "_artifacts/_diagnostics/self_20261203123302/inspect.py",
+        "_artifacts/_diagnostics/self_20261203123302/rt_build.py",
+        "_artifacts/_diagnostics/self_20261203123302/rt_cmp.py",
+        "tools/VibeManager/test/t_harness_ps1_parse.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261201015105_SELF_2",
@@ -28,5 +90,60 @@
   "repairOf": "20261201155211_SELF",
   "repairRoot": "20261201155211_SELF",
   "repairDepth": 1,
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796277851480,
+  "autoFp": "70ee397d5c",
+  "applyStartMs": 1796278019149,
+  "aiEndMs": 1796278253922,
+  "verifyJudge": {
+    "at": "2026-12-03T15:11:00+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4462, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1504",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796278500679,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/lockfacts_scan.py --regen-compare --ids DMF0020 → 반영 전 'RAW 규칙 7 → 7 · RAW 원자 11 → 11' / 반영 뒤 '실패 0 · 행 수 차이 0 · 바뀐 칸 1 {DMF0020: 1} · RAW 규칙 7 → 6 · RAW 원자 11 → 10'. Doc/asisfacts/screens/DMF0020/lock_rules.csv 1002 행(LockColumn2) cond 끝 원자 MONTH(SELF)<MONTH(WEEKMON) 확인"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python tools/Harness/verify/facts_lockrules.py --selftest → 반영 전 ALL PASS / 반영 뒤 ALL PASS. 추가 시험 'T765 이번 주 월요일 yyyyMM > M_ 칸 + LockColumn2 한 칸 = MONTH 원자(DMF0020 EditButton:1002)' PASS, 대조 'T765 대조: LockColumn2 DATE 분기 · 4인자 · 칸 다름 · false · 다른 컨트롤 = RAW 유지' PASS"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "node tools/E2E/lib/condeval.selftest.js → 반영 전 selftest 73/73('M_ 8자리(DMF0020) = 평가 불가' ERR 기대) / 반영 뒤 selftest 73/73, 'PASS T765 MONTH M_ 8자리(DMF0020) = 항상 거짓(VMO 20261203051830_SELF)' EDIT 기대 통과"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/facts_lockrules.py",
+      "tools/E2E/lib/condeval.ts",
+      "tools/E2E/lib/condeval.selftest.js",
+      "Doc/asisfacts/screens/DMF0020/lock_rules.csv"
+    ],
+    "verify_result": "2026-12-03 15:08:04 반영 전 측정: v1 RAW 원자 11, RAW 규칙 7 / v2 ALL PASS / v3 73/73. 2026-12-03 15:10:08~15:10:32 반영 뒤 측정: v1 RAW 원자 11 → 10, RAW 규칙 7 → 6, 1002 행 cond 끝 MONTH(SELF)<MONTH(WEEKMON) / v2 ALL PASS / v3 73/73(M_ 8자리 행 EDIT). python -m py_compile facts_lockrules.py 통과",
+    "note": "첫 반영 때 LockColumn2 정규식을 컨트롤 이름 묶음 밖에 붙여 siSub.LockColumn2 도 MONTH 로 인정됨(자기 시험 대조 1건 FAIL). 묶음 안으로 옮겨 ALL PASS 확인. Doc/asisfacts/screens/DMF0020/lock_rules.csv 는 v1 검증 명령(--regen-compare)이 다시 생성한 결과임. 전체 시험(run_all.js, engine_selfcheck.py 전체)은 지시대로 실행 안 함, VMO 게이트 몫. 걸린 시간: 반영 전 측정 종료 15:08:04 ~ 15:10:32, 2분 28초(시작 시각 미기록). 가장 오래 걸린 단계: LockColumn2 정규식 실패 원인 확인(단계별 시간 미측정)"
+  },
+  "snap": "prop_20261203051830_SELF"
 }

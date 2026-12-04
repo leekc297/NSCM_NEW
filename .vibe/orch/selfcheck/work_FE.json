@@ -1,0 +1,15 @@
+{
+ "at": "2026-12-03 15:01:49",
+ "scope": "DB_ONLY",
+ "totals": {
+  "changed_screens": 0,
+  "measured": 0,
+  "block": 0,
+  "error": 0
+ },
+ "cluster_count": 0,
+ "ignored": {},
+ "clusters": [],
+ "sig": "DB:DB_ONLY",
+ "note": "DB MODE 라 재지 않음(repairScope DB_ONLY). 화면 소스는 UI/DB MODE 에서만 변경 대상"
+}

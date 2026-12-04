@@ -3,7 +3,7 @@
   "at": "2026-12-01T13:01:53+09:00",
   "ms": 1796097713944,
   "source": "self",
-  "status": "applying",
+  "status": "applied",
   "sig": "명령 편집을 세면서 새로 나온 w 묶음 n개 other .vibe/orch other tools/cloudpkg 의 영역 지정",
   "title": "명령 편집을 세면서 새로 나온 W 묶음 2개(OTHER:.vibe/orch, OTHER:tools/CloudPkg)의 영역 지정",
   "evidence": "12-01 13:00 session_work.json: W|OTHER:.vibe/orch 7회(개선안, 사건, 답변 기록 파일을 명령으로 고침, 세션 4), W|OTHER:tools/CloudPkg 2회(cloud_pkg.py, patchgen.py, 세션 1a09d305, 83b3c64c)",
@@ -53,6 +53,32 @@
       "at": "2026-12-03T09:41:51+09:00",
       "by": "VMO",
       "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T09:56:46+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 177/177개 파일 통과(PASS 4242, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T09:56:46+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 09:43:15 KST. session_work_scan.py: 세션 1005개, 사람 세션 32개, W 0개, G 8개(반영 전 W 0, G 8). tools/CloudPkg/patchgen.py 편집 → CLOUDPKG(human). --selftest ALL PASS(반영 전도 ALL PASS) · 변경 11개 파일 · 대상 목록 밖 변경 7개: Doc/_doc_style/orch-usercheck.js.style.csv, _artifacts/_diagnostics/F4_session_open_logs/lines.txt, _artifacts/_diagnostics/ONEOFF_20261203/ctx.txt, _artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/00_out.txt, _artifacts/_diagnostics/SSP_CUTOFF_PERF_20261203/06_erp_gate_variants.py, _artifacts/u46_verify.txt",
+      "log": ".vibe\\logs\\2026-12-03T09-41-52_20261201130153SELF_claude_orch.log",
+      "sec": 110,
+      "costUsd": 0.7121053999999999,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "_artifacts/_diagnostics/F4_session_open_logs/extract.py",
+        "_artifacts/_diagnostics/F4_session_open_logs/lines.txt",
+        "_artifacts/_diagnostics/ONEOFF_20261203/ctx.txt",
+        "_artifacts/_diagnostics/ONEOFF_20261203/extract.py",
+        "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/00_out.txt",
+        "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/00_read_session.py",
+        "_artifacts/_diagnostics/SSP_CUTOFF_PERF_20261203/06_erp_gate_variants.py",
+        "_artifacts/u46_verify.txt",
+        "tools/VibeManager/orch-jarvis.js"
+      ]
     }
   ],
   "self": true,
@@ -67,5 +93,39 @@
   "autoMs": 1796258199442,
   "autoFp": "4bfacfe3ff",
   "applyStartMs": 1796258511767,
-  "interrupted": true
+  "interrupted": true,
+  "verifyJudge": {
+    "at": "2026-12-03T09:43:50+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 177/177개 파일 통과(PASS 4242, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼"
+  },
+  "selfTag": "20261203_self0936",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796259406619,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/session_work_scan.py → '이어받을 작업(W) 0개' (반영 전 0 → 반영 뒤 0), session_work.json 의 OTHER:tools/CloudPkg(uncovered) → CLOUDPKG(human). --selftest → 'ALL PASS' (반영 전 ALL PASS → 반영 뒤 ALL PASS)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/vmo_work_areas.csv"
+    ],
+    "verify_result": "2026-12-03 09:43:15 KST. session_work_scan.py: 세션 1005개, 사람 세션 32개, W 0개, G 8개(반영 전 W 0, G 8). tools/CloudPkg/patchgen.py 편집 → CLOUDPKG(human). --selftest ALL PASS(반영 전도 ALL PASS)",
+    "note": ".vibe/orch/ 는 2026-12-03 진단으로 이미 ORCHSTATE(human) 행이 있어 유지. .vibe/ 전체 ignore 는 ORCHSTATE 를 덮으므로 그 밖 .vibe/ 만 VIBE(ignore) 행으로 ORCHSTATE 뒤에 추가(첫 일치 적용). CLOUDPKG 행 human: 사용자 요청별 클라우드 이관 묶음 작업, ARTIFACT 와 같은 사람 영역으로 정함. 되돌리기 = VIBE, CLOUDPKG 2행 삭제. 전체 시험(run_all.js, engine_selfcheck.py)은 지시대로 미실행."
+  },
+  "snap": "prop_20261201130153_SELF"
 }

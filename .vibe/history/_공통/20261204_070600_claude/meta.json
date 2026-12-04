@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-04T07:06:00+09:00",
+  "end": "2026-12-04T07:10:16+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "VMA 에서 실행 중일 때, VMO 에는 아래와 같이 보입니다.  프롬프트 자리에 - 가 들어가서 어떤 작업을 하고 있는지 보이지 않습니다. 마지막 프롬프트의 첫줄의 앞부분만 잘라서 보여주던지, 마지막 작업중인 프롬프트의 개요를 보여줄 수 있도록 해주세요. ('-' >> 프롬프트 요약)\n\n-\nprompt\nVMA",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-04T07-06-00_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

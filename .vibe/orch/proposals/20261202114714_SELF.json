@@ -3,7 +3,7 @@
   "at": "2026-12-02T11:47:14+09:00",
   "ms": 1796179634540,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "perf_check.py reply 가 vmw 업무 입력 _reply_inputs.json 의 회신 파일 목록을 읽게 함",
   "title": "perf_check.py reply 가 VMW 업무 입력(_reply_inputs.json)의 회신 파일 목록을 읽게 함",
   "evidence": "tools/Analysis/perf_check/perf_check.py 1131줄 reply 는 명령 인자 경로만 받음. job-runner.js 144~149줄 업무 입력은 inputsFile JSON 으로만 전달",
@@ -19,10 +19,122 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T12:50:40+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T12:51:17+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:49:17), 정의 정합 통과 · 백업 태그 20261203_self1250"
+    },
+    {
+      "at": "2026-12-03T12:51:20+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 12:54:07",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-03T12:59:21+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 1개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03 12:59:22",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203125921_SELF"
+    },
+    {
+      "at": "2026-12-03T12:59:22+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 12:52:40 반영 전: --selftest 'ALL PASS'(17건), t_perf_job.js 'ALL PASS'(22건). 12:53:33 반영 뒤: --selftest 'PASS 업무 입력 회신 파일(이름에 _RESULT 없음, 상대 경로) 읽음', 'PASS 업무 입력 빈 목록 = 폴더 *_RESULT* 만 찾음(종전과 같음)', 'PASS 배치 입력은 UI 회신에 쓰지 않음', 'ALL PASS'(20건). t_perf_job.js PASS 22, 'ALL PASS'. quick.json JSON  · 변경 12개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/make_docs.py.style.csv, Doc/_doc_style/_tmp_make_docs_head.py.style.csv",
+      "log": ".vibe\\logs\\2026-12-03T12-51-21_20261202114714SELF_claude_orch.log",
+      "sec": 162,
+      "costUsd": 1.2502187,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "Doc/_doc_style/make_docs.py.style.csv",
+        "tools/Analysis/lookup_migrate/lookup_migrate.py",
+        "tools/Analysis/perf_check/perf_check.py",
+        "tools/Docs/make_docs.py",
+        "tools/Docs/ui_design.py",
+        "tools/Docs/user_manual.py",
+        "tools/E2E/gen-e2e.js",
+        "tools/E2E/lib/condplan.selftest.js",
+        "tools/E2E/lib/smoke-extra.ts",
+        "tools/VibeManager/quick.json",
+        "Doc/_doc_style/_tmp_make_docs_head.py.style.csv"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261201172841_SELF",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261201165947_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796269827558,
+  "autoFp": "f2ac4d0565",
+  "applyStartMs": 1796269880763,
+  "aiEndMs": 1796270044055,
+  "verifyJudge": {
+    "at": "2026-12-03T12:54:07+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261203_self1250",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796270361478,
+  "synced": [
+    "quick.json"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Analysis/perf_check/perf_check.py --selftest = 반영 전 PASS 17, ALL PASS(12:52:40) → 반영 뒤 PASS 20, ALL PASS(12:53:33, 추가 3건: 업무 입력 회신 파일 읽음, 빈 목록이면 폴더 *_RESULT* 찾음, 배치 입력은 UI 회신에 쓰지 않음). node tools/VibeManager/test/t_perf_job.js = 반영 전 PASS 22, ALL PASS → 반영 뒤 PASS 22, ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/Analysis/perf_check/perf_check.py",
+      "tools/VibeManager/quick.json"
+    ],
+    "verify_result": "2026-12-03 12:52:40 반영 전: --selftest 'ALL PASS'(17건), t_perf_job.js 'ALL PASS'(22건). 12:53:33 반영 뒤: --selftest 'PASS 업무 입력 회신 파일(이름에 _RESULT 없음, 상대 경로) 읽음', 'PASS 업무 입력 빈 목록 = 폴더 *_RESULT* 만 찾음(종전과 같음)', 'PASS 배치 입력은 UI 회신에 쓰지 않음', 'ALL PASS'(20건). t_perf_job.js PASS 22, 'ALL PASS'. quick.json JSON 파싱 'quick.json JSON OK'",
+    "note": "perf_check.py: input_replies(kind, unit) 추가. reply() 의 명령 인자가 비면 quick.json perfbatchreply 또는 perfuireply 의 inputsFile 에서 replies 를 읽고 상대 경로는 저장소 기준으로 바꿈. 목록이 비면 종전처럼 출력 폴더 *_RESULT*. 모듈 설명 6줄 갱신, selftest 3건 추가. quick.json: perfbatchreply, perfuireply 에 jobInputs replies(type file, multi, optional, 회신 결과 log, txt, lst, html, htm) 추가. inputsFile 은 Doc/PERF_점검/BATCH/${id}/_reply_inputs.json, Doc/PERF_점검/UI/${id}/_reply_inputs.json 으로 함. 생성 업무의 _inputs.json(targets, days, verify)과 같은 파일을 쓰면 회신 정리 업무가 그 값을 덮어씀. 두 파일 모두 Edit 로 해당 줄만 고침. steps.json 의 PF.batchReply, PF.uiReply 제목에 '*_RESULT* →' 표기가 남았으나 대상 밖이라 고치지 않음.",
+    "followups": [
+      {
+        "title": "steps.json PF.batchReply, PF.uiReply 제목과 quick.json 단계 desc 의 회신 파일 표기를 업무 입력 회신 파일까지 넓힘",
+        "evidence": "tools/VibeManager/steps.json 1425, 1446줄 제목 '*_RESULT* → _회신정리.xlsx', quick.json 회신 정리 단계 desc '*_RESULT* → _회신정리.xlsx'",
+        "targets": [
+          "tools/VibeManager/steps.json",
+          "tools/VibeManager/quick.json"
+        ],
+        "before_after": "'*_RESULT* → _회신정리.xlsx' → '회신 파일(업무 입력, 없으면 *_RESULT*) → _회신정리.xlsx'",
+        "verify": "node tools/VibeManager/test/t_perf_job.js 반영 전 PASS 22 ALL PASS, 기대 반영 뒤 같음(표기만 변경)",
+        "rollback": "두 파일 .bak",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202114714_SELF"
 }

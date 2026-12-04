@@ -33,5 +33,9 @@ setCfg({}); const s3 = im._backupTargets({ id: 'T3', title: 'x', targets: [code,
 chk('기본 상한 100MB = 1MB 파일 사본', s3.kept.includes(big) && s3.kept.includes(code), s3);
 const s4 = im._backupTargets({ id: 'T4', title: '없는 대상', targets: ['tools/VibeManager/none.js'] });
 chk('없는 대상 = absent 그대로(크기 확인이 막지 않음)', s4.absent.includes('tools/VibeManager/none.js') && !s4.skipped.length, s4);
+// 개선안 20261202174940_SELF: 자동 반영 대상이 아닌 안의 반영 지시문이 AI 에게 대상 파일 사본(.bak_<yyyymmdd>_orchprop)을 만들라고 하지 않음 · 생성물, 큰 파일 제외 문구와 사본 제외 목록(skipWhy)을 넣음
+{ const src = fs.readFileSync(path.join(dir, 'orch-improve.js'), 'utf8');
+  chk('지시문에 _orchprop 사본 지시 없음', !/_orchprop 백업을 둔다/.test(src));
+  chk('지시문에 .bak 사본 만들지 않음 · 생성물, backupMaxMB 제외 문구 · skipWhy 목록', /이미 떴으니 \.bak 사본을 만들지 않는다/.test(src) && /orch\.backupMaxMB\(기본 100MB\) 넘는 파일은 사본을 만들지 않는다/.test(src) && /사본 제외: \$\{snap\.skipWhy/.test(src)); }
 try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

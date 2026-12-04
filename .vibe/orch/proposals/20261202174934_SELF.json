@@ -3,7 +3,7 @@
   "at": "2026-12-02T17:49:34+09:00",
   "ms": 1796201374609,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/harness/verify/ene_shard.py|차례단계두줄sn에서언어줄작업자를여유메모리확인없이고정으로띄워동시작업자n개가",
   "title": "사용자 지시 R346 같은 문제: tools/Harness/verify/e2e_shard.py:1166 차례 단계 두 줄(S5)에서 언어 줄 작업자를 여유 메모리 확인 없이 고정으로 띄워 동시 작업자 2개가 됨",
   "evidence": "규칙 R346 \"VM 이 띄운 프로세스는 원장(proc-registry)에 작업 ID와 함께 등록하고, 원장에 없는 고아 프로세스는 정리 대상으로 표시하며, 동시 실행 입장은 여유 메모리와 작업자 1개 메모리 기준으로 정함\" (원래 지시 2026-12-02 14:58 \"이컴퓨터의 메모리는 32g 입니다. 불필요하게 메모리 사용하는 부분을 정리해서 VM 이 더 많은 메모리를 사용하며 작업을 하게 하고 싶습니다. 물론 VM 역시도 불필요한 메모리는 사용하지 않도록 구조를 잡아야 합니다. 먼저 이컴의 상태를 확인해주세요.\") · tools/Harness/verify/e2e_shard.py:1166 procs.append(start_lane('차례(언어)', lane_b, os.path.join(e2e_out, 'results_serial_lang.json'), 'serial_lang', 'session'))",
@@ -18,7 +18,64 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T13:09:50+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T13:12:28+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0)(시험 다시 잼: VM 밖 파일 변경: cl), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1309"
+    },
+    {
+      "at": "2026-12-03T13:12:32+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T13:20:08+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T13:20:08+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js (node tools/VibeManager/test/run_all.js 는 묶음 지시(전체 시험은 다른 안의 )"
+    },
+    {
+      "at": "2026-12-03T13:20:08+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 2026-12-03 13:13:02 반영 전: py_compile COMPILE_OK, --selftest PASS 69 / FAIL 0. 2026-12-03 13:16:14~13:16:38 반영 뒤: py_compile COMPILE_OK, --selftest PASS 72 / FAIL 0, 새 시험 3건 'PASS S5 메모리: 기준 이상만 같이 띄움, 모자람, 미측정, 깨진 값은 뒤에 이어서', 'PASS S5 메모리 기준 이상: 언어 줄을 업무 데이터 줄과 같이 시작(동시 2), 통계 seq_workers 2', 'PASS  · 변경 16개 파일",
+      "log": ".vibe\\logs\\2026-12-03T13-12-33_20261202174934SELF_claude_orch.log",
+      "sec": 268,
+      "costUsd": 1.2558061,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "tools/Docs/make_docs.py",
+        "tools/Harness/rules/map_screen.csv",
+        "tools/Harness/verify/align_check.py",
+        "tools/Harness/verify/all_cols_check.py",
+        "tools/Harness/verify/asis_live_ingest.py",
+        "tools/Harness/verify/asis_live_rows.py",
+        "tools/Harness/verify/b7_check.py",
+        "tools/Harness/verify/bg_style_check.py",
+        "tools/Harness/verify/checker_regress.py",
+        "tools/Harness/verify/combo_live_check.py",
+        "tools/Harness/verify/cond_plan.py",
+        "tools/Harness/verify/diff_verify.py",
+        "tools/Harness/verify/e2e_shard.py",
+        "tools/Harness/verify/e2e_suite.py"
+      ]
+    },
+    {
+      "at": "2026-12-03T13:31:44+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-03T13:18:47+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
   "plain": {
     "what": "VM 이 띄운 프로세스는 원장(proc-registry)에 작업 ID와 함께 등록하고, 원장에 없는 고아 프로세스는 정리 대상으로 표시하며, 동시 실행 입장은 여유 메모리와 작업자 1개 메모리 기준으로 정함 규칙을 tools/Harness/verify/e2e_shard.py 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -28,5 +85,59 @@
   "check": "S13",
   "selfKey": "S13|R346|tools/Harness/verify/e2e_shard.py",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796270957420,
+  "autoFp": "2abeaf9635",
+  "applyStartMs": 1796271152434,
+  "aiEndMs": 1796271420927,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "node tools/VibeManager/test/run_all.js 는 묶음 지시(전체 시험은 다른 안의 편집이 섞여 묶음 마지막에 VMO 게이트가 1회 실행)로 실행 안 함. 웹뷰 파일 아님(대상은 tools/Harness/verify/e2e_shard.py)이라 t_webview_syntax.js 해당 없음. 대신 고친 파일 확인: python -m ",
+      "status": "closed",
+      "at": "2026-12-03T13:17:07+09:00",
+      "closedAt": "2026-12-03T13:31:44+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-03T13:18:47+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-03T13:17:07+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1309",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796271608483,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "node tools/VibeManager/test/run_all.js 는 묶음 지시(전체 시험은 다른 안의 편집이 섞여 묶음 마지막에 VMO 게이트가 1회 실행)로 실행 안 함. 웹뷰 파일 아님(대상은 tools/Harness/verify/e2e_shard.py)이라 t_webview_syntax.js 해당 없음. 대신 고친 파일 확인: python -m py_compile 통과, python -u tools/Harness/verify/e2e_shard.py --selftest PASS 69 FAIL 0 → PASS 72 FAIL 0"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/e2e_shard.py"
+    ],
+    "verify_result": "2026-12-03 13:13:02 반영 전: py_compile COMPILE_OK, --selftest PASS 69 / FAIL 0. 2026-12-03 13:16:14~13:16:38 반영 뒤: py_compile COMPILE_OK, --selftest PASS 72 / FAIL 0, 새 시험 3건 'PASS S5 메모리: 기준 이상만 같이 띄움, 모자람, 미측정, 깨진 값은 뒤에 이어서', 'PASS S5 메모리 기준 이상: 언어 줄을 업무 데이터 줄과 같이 시작(동시 2), 통계 seq_workers 2', 'PASS S5 메모리 모자람: 업무 데이터 줄이 끝난 뒤 언어 줄 시작(동시 1), 통계 seq_workers 1, 로그'. run_all.js 는 묶음 지시로 실행 안 함(blocked).",
+    "note": "변경: lane_mem_ok(load, need), _load_now() 추가. run() 차례 단계에서 lane_b 시작 전 run_verify.load_now() 의 여유 메모리 >= mem_need(= max(verifyLoadMemFreeMinMB, orch.memReserveMB) + e2eWorkerMemMB, 지금 설정 7865MB)이면 lane_a 와 같이 시작(seq_n=2), 모자라거나 미측정이면 lane_a 가 끝난 뒤 시작(seq_n=1) 하고 '[부하 조절] 차례 단계 언어 줄 N개는 업무 데이터 줄이 끝난 뒤 시작' 로그. write_stats 의 seq_workers = seq_n(차례 시험 없으면 0). selftest: 가짜 time 에 strftime, gmtime 추가, 가짜 Popen 이 결과 파일 이름과 시작 시점 동시 수를 기록. 처음 돌린 새 시험 2건 FAIL 원인 = 시험 코드(가짜 time 의 strftime 없음, 두 줄 E2E_SHARD 값 같음)이고 시험 코드만 고침. 임시 출력 파일 .vibe/orch/_e2e_shard_*.txt 3개는 지움. 걸린 시간 13:13:02~13:16:38(3분 36초), 오래 걸린 단계 = 새 시험 FAIL 원인 확인(자체 시험 2회 재실행). followups 없음."
+  },
+  "snap": "prop_20261202174934_SELF"
 }

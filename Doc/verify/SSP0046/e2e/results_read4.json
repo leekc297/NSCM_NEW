@@ -8,7 +8,7 @@
       "_trace",
       "_snap",
       "--grep",
-      "(?:(?:^| )정합검증\\ SSP0046\\ @verify\\ 합계\\ 값\\(A3\\)(?: @\\S+)*$|(?:^| )정합검증\\ SSP0046\\ @verify\\ Sum\\ 체크박스\\(A3\\)(?: @\\S+)*$|(?:^| )정합검증\\ SSP0046\\ @verify\\ 조회조건\\ 겹침\\(H4\\)(?: @\\S+)*$|(?:^| )정합검증\\ SSP0046\\ @verify\\ 레이아웃·조회\\ 묶음\\(H4·N1·G1·L2\\)(?: @\\S+)*$)",
+      "(?:(?:^| )정합검증\\ SSP0046\\ @verify\\ 그리드\\ 컬럼\\ 프로브\\ —\\ 표시\\(A5\\)·기존행/신규행\\ 편집\\(D1\\)·입력\\ 후\\ 재편집·콤보\\ 후보\\(B1·B2\\)·숫자\\(E1\\)·날짜\\(E2\\)·다국어\\(I2\\)(?: @\\S+)*$|(?:^| )정합검증\\ SSP0046\\ @verify\\ 그리드\\ 컬럼\\ 프로브\\ \\[탭\\ Pack\\ Biz\\]\\ —\\ 표시\\(A5\\)·기존행/신규행\\ 편집\\(D1\\)·입력\\ 후\\ 재편집·콤보\\ 후보\\(B1·B2\\)·숫자\\(E1\\)·날짜\\(E2\\)·다국어\\(I2\\)(?: @\\S+)*$|(?:^| )정합검증\\ SSP0046\\ @verify\\ Division\\ 컬럼\\(A5\\)(?: @\\S+)*$)",
       "--workers",
       "1",
       "--reporter=list,json"
@@ -120,15 +120,20 @@
           "column": 6,
           "specs": [
             {
-              "title": "합계 값(A3)",
+              "title": "그리드 컬럼 프로브 — 표시(A5)·기존행/신규행 편집(D1)·입력 후 재편집·콤보 후보(B1·B2)·숫자(E1)·날짜(E2)·다국어(I2)",
               "ok": true,
               "tags": [
                 "verify"
               ],
               "tests": [
                 {
-                  "timeout": 300000,
-                  "annotations": [],
+                  "timeout": 900000,
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
                   "projectName": "chromium",
@@ -137,34 +142,99 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 11562,
+                      "duration": 27713,
                       "errors": [],
-                      "stdout": [],
+                      "stdout": [
+                        {
+                          "text": "[시트] 'Cell Biz' 그리드 없음 → 칸 79행 측정 경로 누락\n"
+                        },
+                        {
+                          "text": "[lap] 기존행 편집(D1) 8s\n"
+                        },
+                        {
+                          "text": "[lap] 신규행 8s\n"
+                        },
+                        {
+                          "text": "[lap] 입력 프로브 행 25s\n"
+                        },
+                        {
+                          "text": "[lap] 연쇄 프로브 행 25s\n"
+                        },
+                        {
+                          "text": "[lap] 콤보 후보+재편집 25s\n"
+                        },
+                        {
+                          "text": "[lap] E1 25s\n"
+                        },
+                        {
+                          "text": "[lap] H13 25s\n"
+                        },
+                        {
+                          "text": "[lap] E2 25s\n"
+                        },
+                        {
+                          "text": "[lap] C3 25s\n"
+                        },
+                        {
+                          "text": "[lap] D5 25s\n"
+                        },
+                        {
+                          "text": "[lap] K5 25s\n"
+                        },
+                        {
+                          "text": "[lap] H2 25s\n"
+                        },
+                        {
+                          "text": "[lap] A2 25s\n"
+                        },
+                        {
+                          "text": "[lap] C2 25s\n"
+                        },
+                        {
+                          "text": "[lap] C6 27s\n"
+                        },
+                        {
+                          "text": "[lap] E5 27s\n"
+                        },
+                        {
+                          "text": "[lap] E7 27s\n"
+                        }
+                      ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T05:44:45.043Z",
-                      "annotations": [],
+                      "startTime": "2026-12-03T12:57:10.565Z",
+                      "annotations": [
+                        {
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                        }
+                      ],
                       "attachments": []
                     }
                   ],
                   "status": "expected"
                 }
               ],
-              "id": "d557cdbda6ec1bc6afb1-e83196a22b9b9c89607c",
+              "id": "d557cdbda6ec1bc6afb1-15e418aae821ace5cce5",
               "file": "_verify.spec.ts",
-              "line": 2511,
-              "column": 7
+              "line": 468,
+              "column": 65
             },
             {
-              "title": "조회조건 겹침(H4)",
+              "title": "그리드 컬럼 프로브 [탭 Pack Biz] — 표시(A5)·기존행/신규행 편집(D1)·입력 후 재편집·콤보 후보(B1·B2)·숫자(E1)·날짜(E2)·다국어(I2)",
               "ok": true,
               "tags": [
                 "verify"
               ],
               "tests": [
                 {
-                  "timeout": 240000,
-                  "annotations": [],
+                  "timeout": 900000,
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
                   "projectName": "chromium",
@@ -173,34 +243,100 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 8597,
+                      "duration": 65775,
                       "errors": [],
-                      "stdout": [],
-                      "stderr": [],
+                      "stdout": [
+                        {
+                          "text": "[lap] 기존행 편집(D1) 11s\n"
+                        },
+                        {
+                          "text": "[lap] 신규행 14s\n"
+                        },
+                        {
+                          "text": "[lap] 입력 프로브 행 31s\n"
+                        },
+                        {
+                          "text": "[lap] 연쇄 프로브 행 31s\n"
+                        },
+                        {
+                          "text": "[lap] 콤보 후보+재편집 33s\n"
+                        },
+                        {
+                          "text": "[lap] E1 44s\n"
+                        },
+                        {
+                          "text": "[lap] H13 44s\n"
+                        },
+                        {
+                          "text": "[lap] E2 44s\n"
+                        },
+                        {
+                          "text": "[lap] C3 44s\n"
+                        },
+                        {
+                          "text": "[lap] D5 44s\n"
+                        },
+                        {
+                          "text": "[lap] K5 44s\n"
+                        },
+                        {
+                          "text": "[lap] H2 44s\n"
+                        },
+                        {
+                          "text": "[lap] A2 45s\n"
+                        },
+                        {
+                          "text": "[lap] C2 45s\n"
+                        },
+                        {
+                          "text": "[lap] C6 45s\n"
+                        },
+                        {
+                          "text": "[lap] E5 45s\n"
+                        },
+                        {
+                          "text": "[lap] E7 52s\n"
+                        }
+                      ],
+                      "stderr": [
+                        {
+                          "text": "[inRow] MEASURE: 편집 가능 행 탐색 시간 예산 초과(6초) — 훑은 범위 안에 편집 가능 행 없음\n"
+                        }
+                      ],
                       "retry": 0,
-                      "startTime": "2026-12-02T05:45:01.052Z",
-                      "annotations": [],
+                      "startTime": "2026-12-03T12:57:41.515Z",
+                      "annotations": [
+                        {
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                        }
+                      ],
                       "attachments": []
                     }
                   ],
                   "status": "expected"
                 }
               ],
-              "id": "d557cdbda6ec1bc6afb1-712bbd6576e6241096c0",
+              "id": "d557cdbda6ec1bc6afb1-82f588fb59777b069ee8",
               "file": "_verify.spec.ts",
-              "line": 2571,
-              "column": 7
+              "line": 468,
+              "column": 65
             },
             {
-              "title": "레이아웃·조회 묶음(H4·N1·G1·L2)",
+              "title": "Division 컬럼(A5)",
               "ok": true,
               "tags": [
                 "verify"
               ],
               "tests": [
                 {
-                  "timeout": 420000,
-                  "annotations": [],
+                  "timeout": 1200000,
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
                   "projectName": "chromium",
@@ -209,58 +345,46 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 29099,
+                      "duration": 124762,
                       "errors": [],
-                      "stdout": [],
+                      "stdout": [
+                        {
+                          "text": "[ensureRows] 조건 Team 1번째 → 0행 · 본문 {\"startYyyymmdd\":\"20261203\",\"endYyyymmdd\":\"20270127\",\"sheetName\":\"CellBiz\",\"divisionId\":\"81\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 조건 End Customer 1번째 → 0행 · 본문 {\"startYyyymmdd\":\"20261203\",\"endYyyymmdd\":\"20270127\",\"sheetName\":\"CellBiz\",\"divisionId\":\"81\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 조건 End Customer 2번째 → 0행 · 본문 {\"startYyyymmdd\":\"20261203\",\"endYyyymmdd\":\"20270127\",\"sheetName\":\"CellBiz\",\"divisionId\":\"81\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 조건 Sales Site 1번째 → 0행 · 본문 {\"startYyyymmdd\":\"20261203\",\"endYyyymmdd\":\"20270127\",\"sheetName\":\"CellBiz\",\"divisionId\":\"81\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 조건 From Site 1번째 → 0행 · 본문 {\"startYyyymmdd\":\"20261203\",\"endYyyymmdd\":\"20270127\",\"sheetName\":\"CellBiz\",\"divisionId\":\"81\"}\n"
+                        },
+                        {
+                          "text": "[ensureRows] 조건 From Site 2번째 → 0행 · 본문 {\"startYyyymmdd\":\"20261203\",\"endYyyymmdd\":\"20270127\",\"sheetName\":\"CellBiz\",\"divisionId\":\"81\"}\n"
+                        }
+                      ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T05:45:13.068Z",
-                      "annotations": [],
+                      "startTime": "2026-12-03T12:58:50.455Z",
+                      "annotations": [
+                        {
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                        }
+                      ],
                       "attachments": []
                     }
                   ],
                   "status": "expected"
                 }
               ],
-              "id": "d557cdbda6ec1bc6afb1-59d01d8d51be50bda1c0",
+              "id": "d557cdbda6ec1bc6afb1-57dfd04b38f3cf9bb7f5",
               "file": "_verify.spec.ts",
-              "line": 2932,
-              "column": 7
-            },
-            {
-              "title": "Sum 체크박스(A3)",
-              "ok": true,
-              "tags": [
-                "verify"
-              ],
-              "tests": [
-                {
-                  "timeout": 420000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 21931,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-02T05:45:46.065Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "d557cdbda6ec1bc6afb1-2007c89c079b23b196b9",
-              "file": "_verify.spec.ts",
-              "line": 3126,
+              "line": 2533,
               "column": 7
             }
           ]
@@ -270,9 +394,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-02T05:44:39.608Z",
-    "duration": 92511.484,
-    "expected": 4,
+    "startTime": "2026-12-03T12:57:09.038Z",
+    "duration": 230834.307,
+    "expected": 3,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

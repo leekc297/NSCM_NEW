@@ -1,0 +1,182 @@
+{
+  "id": "20261203152630_SELF",
+  "at": "2026-12-03T15:26:30+09:00",
+  "ms": 1796279190871,
+  "source": "self",
+  "status": "applied",
+  "sig": "nscm 값 없는 quick n행 분류 base tpl base",
+  "title": "NSCM 값 없는 quick 12행 분류 BASE-TPL → BASE",
+  "evidence": "make_rows_draft.py 15:21:55 quick 변수 0개 행 12. 행 글자는 메뉴 이름, S7.probe·S1.recondash·S2.probe 같은 작업 ID, tools/TobeFacts/tobefacts.json·harness.json·e2e.config.json·env.json·00_ENV.md·10_RULES_KEEP.md·.env.asis·asisfacts.json 경로뿐임. .env.asis 는 tools 아래 VM, 하네스 코드 281개 파일이 고정 이름으로 씀. 플랜 439줄은 기술 낱말 0곳이면 BASE 후보",
+  "targets": [
+    "Doc/vm_multi_project/p0/asset_class.csv",
+    "Doc/vm_multi_project/p3/layers/quick/rows_BASE-TPL.json",
+    "Doc/vm_multi_project/p3/layers/quick/rows_BASE.json",
+    "Doc/vm_multi_project/p3/tpl_draft/rows/make_rows_draft.py"
+  ],
+  "before_after": "Q050, Q051, Q053, Q057, Q074, Q075, Q076, Q077, Q091, Q092, Q093, Q095 class BASE-TPL → BASE, 계층 파일 행 이동, make_rows_draft.py EXPECT quick 25 → 13, 전체 120 → 108",
+  "verify": "python -u Doc/vm_multi_project/p3/tpl_draft/rows/make_rows_draft.py 지금 값 quick 변수 0개 행 12, 120/120. 기대 변수 0개 행 0, 108/108 일치. 계층 합치기 결과 = quick.json 원문 글자 일치(vibe_merge compare)",
+  "rollback": "asset_class.csv, layers/quick/*.json, make_rows_draft.py 이전 판 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 프로젝트 도입(멀티 프로젝트) → 지금 BATCH JOB B20261203_045209 에 더함"
+    },
+    {
+      "at": "2026-12-03T19:56:27+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T19:58:20+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 69개 파일 통과, 시험 195/195개 파일 통과(PASS 4681, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:54:20), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1956"
+    },
+    {
+      "at": "2026-12-03T19:58:25+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 20:00:50",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-03T20:00:50+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03 20:00:58",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261203200053_SELF, 20261203200056_SELF"
+    },
+    {
+      "at": "2026-12-03T20:00:58+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-03 19:58:44 → 19:59:57. make_rows_draft.py 반영 전 quick 변수 0개 행 12, 120/120 PASS → 반영 뒤 '행 수 108 (기대 108)', 'quick 행 13, 변수 있는 행 13, 자리표시 43, 변수 0개 행 0', '합친 결과 = 원문 행 글자 일치 108/108', 'RESULT PASS'. vibe_merge --compare 반영 전후 'files 603 entries 1208 diffCount 0', 'rows entries 5 jsPySame 5 ori · 변경 15개 파일 · 대상 목록 밖 변경 7개: Doc/vm_multi_project/p3/tpl_draft/rows/manifest_rows.json, Doc/vm_multi_project/p3/tpl_draft/rows/quick.json, Doc/vm_multi_project/p3/tpl_draft/rows/user_checks.json, Doc/vm_multi_project/p3/tpl_draft/rows/user_rules.json, tools/VibeManager/CHANGELOG.md, tools/VibeManager/orchestra.js",
+      "log": ".vibe\\logs\\2026-12-03T19-58-26_20261203152630SELF_claude_orch.log",
+      "sec": 138,
+      "costUsd": 1.0985432000000002,
+      "files": [
+        "Doc/e2e/specs/eg_popup.spec.ts",
+        "Doc/vm_multi_project/p0/asset_class.csv",
+        "Doc/vm_multi_project/p1/gate5_ledger.json",
+        "Doc/vm_multi_project/p3/layers/quick/rows_BASE-TPL.json",
+        "Doc/vm_multi_project/p3/layers/quick/rows_BASE.json",
+        "Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/make_rows_draft.py",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/manifest_rows.json",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/quick.json",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/user_checks.json",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/user_rules.json",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/vibe-ctx.js",
+        "_artifacts/_diagnostics/self_20261203151457/before.json"
+      ]
+    },
+    {
+      "at": "2026-12-03T20:11:58+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 69개 파일 통과, 시험 195/195개 파일 통과(PASS 4683, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202221533_SELF",
+  "kind": "fix",
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: Doc/vm_multi_project/p0/asset_class.csv",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796295354051,
+  "autoFp": "53a4d772fa",
+  "applyStartMs": 1796295505304,
+  "aiEndMs": 1796295644583,
+  "verifyJudge": {
+    "at": "2026-12-03T20:00:50+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261203_self1956",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796295650479,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p3/tpl_draft/rows/make_rows_draft.py. 반영 전 19:58:44: quick 행 25, 변수 0개 행 12, 합친 결과 원문 일치 120/120, RESULT PASS. 반영 뒤 19:59:57: 행 수 108(기대 108), quick 행 13, 변수 있는 행 13, 변수 0개 행 0, 합친 결과 원문 일치 108/108, RESULT PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python -u tools/Harness/vibe_merge.py --compare --out <임시 폴더>. 반영 전 19:59:15, 반영 뒤 19:59:57 결과 같음: files 603, entries 1208, diffCount 0, rows entries 5 jsPySame 5 origSame 5, quick.json 100행 분류표에 없음 0. 이 대조는 분류표로 quick.json 을 행 단위로 나눠 다시 합친 결과가 원문 sha256 과 같은지 봄"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p0/asset_class.csv",
+      "Doc/vm_multi_project/p3/layers/quick/rows_BASE-TPL.json",
+      "Doc/vm_multi_project/p3/layers/quick/rows_BASE.json",
+      "Doc/vm_multi_project/p3/tpl_draft/rows/make_rows_draft.py",
+      "Doc/vm_multi_project/p3/tpl_draft/rows/quick.json",
+      "Doc/vm_multi_project/p3/tpl_draft/rows/tobe_rule_registry.json",
+      "Doc/vm_multi_project/p3/tpl_draft/rows/user_rules.json",
+      "Doc/vm_multi_project/p3/tpl_draft/rows/user_checks.json",
+      "Doc/vm_multi_project/p3/tpl_draft/rows/steps.json",
+      "Doc/vm_multi_project/p3/tpl_draft/rows/manifest_rows.json"
+    ],
+    "verify_result": "2026-12-03 19:58:44 → 19:59:57. make_rows_draft.py 반영 전 quick 변수 0개 행 12, 120/120 PASS → 반영 뒤 '행 수 108 (기대 108)', 'quick 행 13, 변수 있는 행 13, 자리표시 43, 변수 0개 행 0', '합친 결과 = 원문 행 글자 일치 108/108', 'RESULT PASS'. vibe_merge --compare 반영 전후 'files 603 entries 1208 diffCount 0', 'rows entries 5 jsPySame 5 origSame 5'. 분류표는 백업 asset_class.csv.bak_20261203_self1956 과 비교해 12줄만 바뀜. make_rows_draft.py 구문 검사(ast.parse) 통과",
+    "note": "옮긴 12행의 키와 Q 번호는 quick 4계층 ord 순 번호로 대조해 12건 일치함. 계층 파일은 쓰기 전에 JSON 왕복(indent 2, CRLF, 끝 줄바꿈)을 확인했고 바이트 일치함. tpl_draft/rows 아래 결과 파일 6개는 v1 검증 명령(make_rows_draft.py 생성 모드)이 다시 만든 파일임. 대상 밖이라 고치지 않은 것 2건은 followups 에 적음. 1) layers/quick/manifest_entry.json counts 가 BASE 30, BASE-TPL 25 그대로임. 2) quick 4계층을 manifest_entry 로 합친 결과는 203632바이트, sha 4d77cc84... 로 manifest_entry 의 기록과 같지만 지금 tools/VibeManager/quick.json(206346바이트, sha 65f51d29...)과 다름. 행 이동은 합친 바이트를 바꾸지 않으므로 반영 전부터 있던 차이로 보지만, 반영 전에는 재지 않았음.",
+    "followups": [
+      {
+        "title": "quick 계층 manifest_entry.json counts 갱신 BASE 30 → 42, BASE-TPL 25 → 13",
+        "evidence": "Doc/vm_multi_project/p3/layers/quick/manifest_entry.json counts BASE 30, BASE-TPL 25. 20261203152630_SELF 반영 뒤 rows_BASE.json 42행, rows_BASE-TPL.json 13행",
+        "targets": [
+          "Doc/vm_multi_project/p3/layers/quick/manifest_entry.json"
+        ],
+        "before_after": "counts.BASE 30 → 42, counts.BASE-TPL 25 → 13",
+        "verify": "python -c 로 rows_*.json 행 수와 manifest_entry counts 비교. 지금 값 BASE 42 대 30, BASE-TPL 13 대 25 불일치. 기대 4계층 모두 일치",
+        "rollback": "manifest_entry.json 이전 판 복원",
+        "impact": "fix"
+      },
+      {
+        "title": "quick 계층 파일이 지금 quick.json 과 다름 → 다시 나누기",
+        "evidence": "2026-12-03 19:59:57 vibe_merge.merge(manifest_entry.json) 결과 203632바이트 sha 4d77cc84...(manifest_entry 기록과 같음). 지금 tools/VibeManager/quick.json 은 206346바이트 sha 65f51d29... 라 다름",
+        "targets": [
+          "Doc/vm_multi_project/p3/layers/quick/rows_BASE.json",
+          "Doc/vm_multi_project/p3/layers/quick/rows_BASE-TPL.json",
+          "Doc/vm_multi_project/p3/layers/quick/rows_PACK.json",
+          "Doc/vm_multi_project/p3/layers/quick/rows_PROJECT.json",
+          "Doc/vm_multi_project/p3/layers/quick/frame.json",
+          "Doc/vm_multi_project/p3/layers/quick/manifest_entry.json"
+        ],
+        "before_after": "계층 파일을 지금 quick.json 에서 asset_class.csv 분류로 다시 나눔. 합친 sha 4d77cc84... → 지금 quick.json sha",
+        "verify": "vibe_merge.merge(manifest_entry) 바이트 = tools/VibeManager/quick.json 바이트. 지금 값 DIFF(203632 대 206346바이트). 기대 MATCH",
+        "rollback": "layers/quick 6개 파일 이전 판 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261203152630_SELF",
+  "earlyClosed": "2026-12-03T20:00:50+09:00"
+}

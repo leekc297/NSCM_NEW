@@ -1,0 +1,29 @@
+{
+  "id": "20261203054127_SELF",
+  "at": "2026-12-03T05:41:27+09:00",
+  "ms": 1796244087349,
+  "source": "self",
+  "status": "pending",
+  "sig": "n_self 검증 기대값 정정",
+  "title": "20261202163132_SELF 검증 기대값 정정",
+  "evidence": "2026-12-03 05:40:59 집계: P1 개선안 133644~133655 16개, changed_files 합 20, p1 폴더 중복 제외 13(p1_paths_diff.js 포함), 폴더 밖 중복 제외 6(_TWO_SCREENS_DECISIONS.md 포함)",
+  "targets": [
+    ".vibe/orch/proposals/20261202163132_SELF.json"
+  ],
+  "before_after": "verify '14개 개선안 changed_files 합 17건 = p1 12 + 밖 5' → '16개 개선안 changed_files 중복 제외 19건 = p1 폴더 13건(결과 12 + 스크립트 p1_paths_diff.js) + 폴더 밖 6건(P1 변경 5 + Doc/verify/_TWO_SCREENS_DECISIONS.md)'",
+  "verify": "같은 python 집계로 개선안 16, p1 중복 제외 13, 폴더 밖 중복 제외 6 확인",
+  "rollback": "verify 문구를 원래 값으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202163132_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796288491888,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

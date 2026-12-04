@@ -103,7 +103,8 @@ def main():
     mode, mode_src = mode_of(mid)
     pdir = page_dir(mid)
     fe_at = newest(pdir) if pdir else 0
-    lib_at = max((mtime(f) for f in glob.glob(os.path.join(E2E, 'lib', '*.ts'))), default=0)
+    # 20261202174946_SELF: 모든 스펙이 import 하는 fixtures/*.ts 도 공용 라이브러리 시각에 넣음(e2e_reuse.global_items 의 eng: 범위와 같은 폴더)
+    lib_at = max((mtime(f) for f in glob.glob(os.path.join(E2E, 'lib', '*.ts')) + glob.glob(os.path.join(E2E, 'fixtures', '*.ts'))), default=0)
     no_save = os.environ.get('VERIFY_NO_SAVE') == '1'
     for kind in [k.strip() for k in a.kinds.split(',') if k.strip()]:
         spec = os.path.join(ROOT, 'Doc', 'e2e', 'specs', f'{mid}.{kind}.spec.ts')
@@ -118,7 +119,8 @@ def main():
             rec.update(ran=False, rc=None, reason='VERIFY_NO_SAVE=1, 실저장 금지 설정이라 실행 안 함'); out[kind] = rec
             print(f'[ERROR] {kind}: VERIFY_NO_SAVE=1, 실행 안 함(미검증)', flush=True); continue
         last = e2e_paths.summary_rows(mid, kind)
-        last_at = max((mtime(f) for f in e2e_paths.run_logs(mid, kind)), default=0)
+        # 20261201163042_SELF: 최신 판정 = 끝까지 돌고 결과 파일도 쓴 로그 시각(run-e2e.cmd 를 직접 돌려 실패한 로그는 세지 않음)
+        last_at = log_measured_at(e2e_paths.run_logs(mid, kind))
         # T770: 지난 실행이 요약을 갱신하지 못했으면 재사용하지 않음(실패한 로그의 시각이 최신으로 보임)
         stale = (not last) or last_at < fe_at or last_at < mtime(spec) or last_at < lib_at or prev.get('fresh') is False or prev.get('rc') not in (None, 0, 1)
         # 2026-12-02 사용자 'smoke, E2E 4종도 PASS 아니면 재실행': 지난 요약·판정 원장에 PASS·NA 아닌 행이 있으면 재사용 안 함
@@ -126,7 +128,7 @@ def main():
         if np_why:
             stale = True; print(f'[INFO] {kind} 다시 실행: {np_why}', flush=True)
         if not stale and not a.force:
-            rec.update(ran=False, rc=prev.get('rc'), reused=True, measured_at=max(prev.get('measured_at') or '', stamp(log_measured_at(e2e_paths.run_logs(mid, kind)))), rows=len(last), passed=sum(1 for r in last if (r.get('status') or '').upper() == 'PASS'),
+            rec.update(ran=False, rc=prev.get('rc'), reused=True, measured_at=max(prev.get('measured_at') or '', stamp(last_at)), rows=len(last), passed=sum(1 for r in last if (r.get('status') or '').upper() == 'PASS'),
                        reason=f"최신 결과 재사용(마지막 실행 {datetime.datetime.fromtimestamp(last_at).strftime('%m-%d %H:%M')} · FE 소스·스펙·공용 라이브러리보다 새로움)")
             out[kind] = rec; print(f'[OK] {kind}: {rec["reason"]} · {rec["rows"]}건', flush=True); continue
         waited = 0; t0 = time.time()
@@ -173,15 +175,20 @@ def selftest():
         with open(os.path.join(sd, '_summary.csv'), 'w', encoding='utf-8-sig') as f:
             f.write(f'menu_id,kind,account,status,duration_ms,soft_fails,errors,annotations\n{mid},crud,,PASS,1,0,,\n')
 
-    def run(prev, rc, writes, force=True, logs=()):
+    def run(prev, rc, writes, force=True, logs=(), spec_at=1000, fixture_at=0):
         calls = []
         with tempfile.TemporaryDirectory() as d:
             g['ROOT'] = d; g['E2E'] = os.path.join(d, 'E2E'); e2e_paths.RES = os.path.join(d, 'res'); e2e_paths.LOGS = os.path.join(d, 'logs'); prereq.page_dir = lambda m: ''
+            if fixture_at:
+                fx = os.path.join(d, 'E2E', 'fixtures'); os.makedirs(fx); fp = os.path.join(fx, 'test.ts')
+                with open(fp, 'w', encoding='utf-8') as f:
+                    f.write('//')
+                os.utime(fp, (fixture_at, fixture_at))
             vd = os.path.join(d, 'Doc', 'verify', mid); os.makedirs(vd); sp = os.path.join(d, 'Doc', 'e2e', 'specs'); os.makedirs(sp); os.makedirs(os.path.join(d, 'logs', mid))
             spec = os.path.join(sp, f'{mid}.crud.spec.ts')
             with open(spec, 'w', encoding='utf-8') as f:
                 f.write('//')
-            os.utime(spec, (1000, 1000)); report(d, 'crud')
+            os.utime(spec, (spec_at, spec_at)); report(d, 'crud')
             for n in ('results.json', '_summary.csv'):
                 os.utime(os.path.join(d, 'res', mid, n), (2000, 2000))
             for n, txt, at in logs:
@@ -217,6 +224,14 @@ def selftest():
         chk('재사용: 실행 안 함, 기록된 측정 시각', n == 0 and r.get('reused') is True and r.get('measured_at') == '2026-11-25 10:00:00', r)
         r, n = run(None, 0, '', False, [log_ok, log_lost, log_bad])
         chk('재사용: 실패한 로그의 시각을 측정 시각으로 쓰지 않음', n == 0 and r.get('measured_at') == at, r)
+        # 20261201163042_SELF: 스펙 뒤에 남은 로그가 직접 실행해 실패한 로그뿐이면 최신으로 보지 않고 다시 실행
+        r, n = run(None, 0, 'crud', False, [log_ok, log_lost, log_bad], spec_at=1764100000)
+        chk('스펙보다 새 로그가 직접 실행 실패 로그뿐이면 재사용하지 않고 다시 실행', n == 1 and r.get('reused') is not True and r.get('fresh') is True, r)
+        # 20261202174946_SELF: fixtures/test.ts 가 마지막 실행보다 새로우면 재사용하지 않음
+        r, n = run({'ran': True, 'rc': 0, 'fresh': True}, 0, 'crud', False, [log_ok], fixture_at=1764100000)
+        chk('fixtures/test.ts 가 마지막 실행보다 새로우면 재사용하지 않고 다시 실행', n == 1 and r.get('reused') is not True and r.get('fresh') is True, r)
+        r, n = run({'ran': True, 'rc': 0, 'fresh': True}, 0, '', False, [log_ok], fixture_at=1000)
+        chk('fixtures/test.ts 가 마지막 실행보다 오래되면 재사용', n == 0 and r.get('reused') is True, r)
         r, n = run({'ran': False, 'rc': 6, 'fresh': False}, 0, 'crud', False, [log_ok, log_bad])
         chk('지난 실행이 갱신 안 됨이면 재사용하지 않고 다시 실행', n == 1 and r.get('fresh') is True, r)
         os.environ['VERIFY_NO_SAVE'] = '1'

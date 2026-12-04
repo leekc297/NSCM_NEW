@@ -3,7 +3,7 @@
   "at": "2026-12-01T19:58:37+09:00",
   "ms": 1796122717679,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "orch state.js snapshot 에 시작 시각 tn 추가",
   "title": "orch-state.js snapshot 에 시작 시각 t0 추가",
   "evidence": "tools/VibeManager/orch-state.js:151-155 가 sec(반올림)만 보냄. 화면은 at - sec 로 계산해 최대 0.5초 오차",
@@ -52,7 +52,45 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T15:55:47+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T15:55:56+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4471, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 15:55:25), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261203_self1555"
+    },
+    {
+      "at": "2026-12-03T15:56:05+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T15:58:11+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4471, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-state.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-03T15:58:11+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 15:56:41 실행. 반영 전: node --check 통과, t_orch_unv.js 'ALL PASS'. 반영 뒤: node --check 통과, t_orch_unv.js 'PASS 측정 전 = 건수 없음 null' 외 4건 PASS, 'ALL PASS'. python tools/Docs/doc_style.py tools/VibeManager/orch-state.js --quiet → 'orch-state.js | 문장 3 | 위반 0 |' (반영 전 0 → 반영 뒤 0) · 변경 2개 파일 · 대상 목록 밖 변경 1개: tools/Harness/gate_baseline.tsv",
+      "log": ".vibe\\logs\\2026-12-03T15-56-06_claude_orch.log",
+      "sec": 45,
+      "costUsd": 0.5413272000000001,
+      "files": [
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/orch-state.js"
+      ]
+    },
+    {
+      "at": "2026-12-03T16:29:48+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-03T16:29:00+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261130173528_SELF",
@@ -93,5 +131,53 @@
     "tools/VibeManager/test/t_run_end.js",
     "tools/VibeManager/test/t_server_service.js"
   ],
-  "waitNote": "앞 차례 대기: 20261201191832_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796280945005,
+  "autoFp": "1fe3b8a2ff",
+  "applyStartMs": 1796280965363,
+  "aiEndMs": 1796281011711,
+  "verifyJudge": {
+    "at": "2026-12-03T15:56:58+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4471, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261203_self1555",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-state.js"
+  ],
+  "appliedMs": 1796281091338,
+  "synced": [
+    "orch-state.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/orch-state.js 오류 없음 · node tools/VibeManager/test/t_orch_unv.js tools/VibeManager 5개 PASS, ALL PASS (반영 전 ALL PASS → 반영 뒤 ALL PASS)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-state.js"
+    ],
+    "verify_result": "2026-12-03 15:56:41 실행. 반영 전: node --check 통과, t_orch_unv.js 'ALL PASS'. 반영 뒤: node --check 통과, t_orch_unv.js 'PASS 측정 전 = 건수 없음 null' 외 4건 PASS, 'ALL PASS'. python tools/Docs/doc_style.py tools/VibeManager/orch-state.js --quiet → 'orch-state.js | 문장 3 | 위반 0 |' (반영 전 0 → 반영 뒤 0)",
+    "note": "snapshot() 208~212행의 chains, chains.step, procs, claudes, jobs 에 t0(시작 시각 ms, 없으면 null)를 넣음. waits 는 before_after 에 없어 넣지 않음. sec 필드는 그대로 둠. targets 의 test/t_*.js 34개는 시험이 새 필드에 걸리지 않아 고치지 않음. 시험 전체 실행(run_all.js)은 VMO 반영 뒤 게이트로 맡김"
+  },
+  "snap": "prop_20261201195837_SELF",
+  "effectiveMs": 1796282940489,
+  "effectiveAt": "2026-12-03T16:29:00+09:00"
 }

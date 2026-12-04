@@ -1,0 +1,27 @@
+{
+ "at": "2026-12-03 20:53:48",
+ "screens": 1,
+ "snapshot": ".vibe/orch/selfcheck/lockfacts_snap/20261203_205348",
+ "fail": [],
+ "changed_cells": 1,
+ "changed_by_screen": {
+  "DMF0049": 1
+ },
+ "transitions": {
+  "COND/COND → COND/COND": 1
+ },
+ "row_diff": [],
+ "examples": [
+  "DMF0049 MDF Reports.<DYNAMIC:LOOP>: RULES:[{\"g\": \"RAW(clbPlanResult.SelectedItem.ToString() == \\\"Plan\\\") && RAW(siMain.GetColumnIndex(\\\" → RULES:[{\"g\": \"RAW(clbPlanResult.SelectedItem.ToString() == \\\"Plan\\\") && RAW(루프 칸 범위 근사)\", \"lock\": \"Y"
+ ],
+ "unknown_before": 4,
+ "raw_rules_before": 10,
+ "raw_atoms_before": 28,
+ "loop_approx_before": 8,
+ "unresolved_before": 0,
+ "unknown_after": 4,
+ "raw_rules_after": 10,
+ "raw_atoms_after": 26,
+ "loop_approx_after": 8,
+ "unresolved_after": 0
+}

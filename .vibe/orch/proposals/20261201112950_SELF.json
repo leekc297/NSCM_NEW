@@ -3,7 +3,7 @@
   "at": "2026-12-01T11:29:50+09:00",
   "ms": 1796092190932,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/analysis/verify_query/verify_query.py|점검sql첫블록n이오류를종류별로묶은건수임오류n건n행원문보낸값은n에서최근",
   "title": "사용자 지시 R321 같은 문제: tools/Analysis/verify_query/verify_query.py:466 점검 SQL 첫 블록 [1] 이 오류를 종류별로 묶은 건수임. 오류 1건 1행(원문, 보낸 값)은 [1-1] 에서 최근 5건만 나옴. 블록 주석과 머리말(870행",
   "evidence": "규칙 R321 \"검증 쿼리 생성기는 사용자가 확인하려는 결과(오류 발생 건과 원인)를 첫 블록에 1건 1행으로 내고 블록마다 결과 행이 뜻하는 내용을 주석으로 적음\" (원래 지시 2026-11-23 15:14 \"무슨 내용을 보여주고 있는 건가요? 클라우드, 운영에서 DMF0082 에서 SQL ERROR 발생분에 대해서 조회하고 원인을 확인하고자 하는 것 입니다.\") · tools/Analysis/verify_query/verify_query.py:466 b.append(chk('1', '화면 로그 오류 종류 (최근 %d일)' % days, \"\"\"",
@@ -18,7 +18,105 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T16:30:33+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T16:34:39+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4472, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1630"
+    },
+    {
+      "at": "2026-12-03T16:34:46+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 16:39:10",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-03T17:07:25+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4483, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03 17:07:29",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261203170725_SELF, 20261203170727_SELF"
+    },
+    {
+      "at": "2026-12-03T17:07:29+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js (node tools/VibeManager/test/run_all.js 는 묶음 지시('전체 시험 실행하지 않)"
+    },
+    {
+      "at": "2026-12-03T17:07:29+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 2026-12-03 16:36:30 반영 전: python -m py_compile 통과, python -u verify_query.py selftest PASS 47 / FAIL 0. 16:38:21 반영 뒤: py_compile 통과, selftest PASS 47 / FAIL 0, _artifacts/_vq_r321_check.py 출력 'CHK order [1, 1-1, 1-2, 1-3, 2, 2-1, 3, 5, 5-1, 6, 7, 8, 9]', 'first CHK = 1 True', '[1] rows 50 True', '[ · 변경 47개 파일 · 대상 목록 밖 변경 30개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/tobefacts/screens/SCP0015/SCP0015_summary.md, Doc/tobefacts/screens/SCP0015/asis_refs.csv, Doc/tobefacts/screens/SCP0015/commented_code.csv, Doc/tobefacts/screens/SCP0015/constants.csv, Doc/tobefacts/screens/SCP0015/controls.csv",
+      "log": ".vibe\\logs\\2026-12-03T16-34-48_20261201112950SELF_claude_orch.log",
+      "sec": 254,
+      "costUsd": 1.6541980000000003,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/e2e/specs/eg_popup.spec.ts",
+        "Doc/tobefacts/_index.csv",
+        "Doc/tobefacts/screens/SCP0015/SCP0015_summary.md",
+        "Doc/tobefacts/screens/SCP0015/asis_refs.csv",
+        "Doc/tobefacts/screens/SCP0015/commented_code.csv",
+        "Doc/tobefacts/screens/SCP0015/constants.csv",
+        "Doc/tobefacts/screens/SCP0015/controls.csv",
+        "Doc/tobefacts/screens/SCP0015/endpoints.csv",
+        "Doc/tobefacts/screens/SCP0015/events.csv",
+        "Doc/tobefacts/screens/SCP0015/files.csv",
+        "Doc/tobefacts/screens/SCP0015/messages.csv",
+        "Doc/tobefacts/screens/SCP0015/procedures_dts.csv",
+        "Doc/verify/SCP0005/eg/popup/popup_results.json",
+        "Doc/verify/SCP0005/eg/popup/popup_rowsets.json",
+        "Doc/verify/SCP0005/eg/popup/popup_source.csv",
+        "Doc/verify/SCP0005/eg/popup/results.json",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "tools/Analysis/verify_query/verify_query.py",
+        "tools/AsisLive/asis_live_scen_cmp.py",
+        "tools/AsisLive/asis_live_scen_matrix.py",
+        "tools/AsisLive/asis_live_scen_run.py",
+        "tools/AsisLive/asis_live_screen.py",
+        "tools/CloudPkg/cloud_pkg.py",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/verify/session_work_scan.py",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json",
+        "Doc/PERF_점검/UI/SSP0045/FP_인덱스_SSP0045_20261203_1627_측정.sql",
+        "Doc/PERF_점검/UI/SSP0045/FP_인덱스_가이드_SSP0045_20261203_1627.md",
+        "Doc/_doc_style/FP_인덱스_가이드_SSP0045_20261203_1627.md.style.csv",
+        "Doc/e2e/_run.dbwin.SCP0005.lock",
+        "Doc/e2e/_run.verify.SCP0005.lock",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/31_run/FP_인덱스_SSP0045_20261203_1627_측정.out",
+        "_artifacts/_diagnostics/SWS_CMDEDIT_20261203/before.json",
+        "_artifacts/_diagnostics/SWS_CMDEDIT_20261203/measure.py",
+        "_artifacts/_diagnostics/VMO_20261201083449/after.txt",
+        "_artifacts/_diagnostics/VMO_20261201083449/before.txt",
+        "_artifacts/_diagnostics/VMO_20261201083449/run_copy.py",
+        "_artifacts/_diagnostics/VMO_20261201103044_SELF/plan_test.py",
+        "_artifacts/_diagnostics/scen_run_only_20261203/out.txt",
+        "_artifacts/_diagnostics/scen_run_only_20261203/plan_check.py",
+        "_artifacts/_vq_r321_check.py",
+        "_artifacts/vq_r321_check.txt",
+        "_artifacts/vq_st_after.txt",
+        "_artifacts/vq_st_before.txt"
+      ]
+    },
+    {
+      "at": "2026-12-03T17:11:11+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-03T17:05:41+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
   "plain": {
     "what": "검증 쿼리 생성기는 사용자가 확인하려는 결과(오류 발생 건과 원인)를 첫 블록에 1건 1행으로 내고 블록마다 결과 행이 뜻하는 내용을 주석으로 적음 규칙을 tools/Analysis/verify_query/verify_query.py 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -28,5 +126,83 @@
   "check": "S13",
   "selfKey": "S13|R321|tools/Analysis/verify_query/verify_query.py",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796283005603,
+  "autoFp": "89d7c646ec",
+  "applyStartMs": 1796283286618,
+  "aiEndMs": 1796283543218,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "node tools/VibeManager/test/run_all.js 는 묶음 지시('전체 시험 실행하지 않음, 마지막 안 뒤 VMO 게이트가 1회 실행')로 실행 안 함. 웹뷰 파일 변경 없음이라 t_webview_syntax.js 대상 아님. 대신 고친 파일 확인 실행: py_compile 통과, verify_query.py selftest PASS 4",
+      "status": "closed",
+      "at": "2026-12-03T16:39:10+09:00",
+      "closedAt": "2026-12-03T17:11:11+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-03T17:05:41+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-03T16:39:10+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4483, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1630",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796285245361,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "node tools/VibeManager/test/run_all.js 는 묶음 지시('전체 시험 실행하지 않음, 마지막 안 뒤 VMO 게이트가 1회 실행')로 실행 안 함. 웹뷰 파일 변경 없음이라 t_webview_syntax.js 대상 아님. 대신 고친 파일 확인 실행: py_compile 통과, verify_query.py selftest PASS 47 FAIL 0(반영 전 47/0), 예시 DMF0082 check_body 생성 결과 첫 CHK='1', [1] ROWNUM<=50 1건 1행 '이상', [1-1] 종류별 '정보', 행 뜻 주석 14블록, lint_f5 [], split_script block 1개"
+      }
+    ],
+    "changed_files": [
+      "tools/Analysis/verify_query/verify_query.py"
+    ],
+    "verify_result": "2026-12-03 16:36:30 반영 전: python -m py_compile 통과, python -u verify_query.py selftest PASS 47 / FAIL 0. 16:38:21 반영 뒤: py_compile 통과, selftest PASS 47 / FAIL 0, _artifacts/_vq_r321_check.py 출력 'CHK order [1, 1-1, 1-2, 1-3, 2, 2-1, 3, 5, 5-1, 6, 7, 8, 9]', 'first CHK = 1 True', '[1] rows 50 True', '[1-1] grouped 정보 True', 'every CHK has row note True and [4] True', 'lint_f5 []', 'split blocks [block]'. 사내 ZIOUI1 실행(run_blocks) 미실행",
+    "note": "check_body 의 [1] 을 화면 오류 1건 1행(시각, 사용자, 시트, 버튼, 오류 원문 SUBSTRB 2000, 보낸 값 SUBSTRB 1800, 최근 50건, 판정 이상)으로 바꾸고 종류별 건수를 [1-1](판정 정보, 중복 집계 방지)로 옮김. chk() 에 row 인자를 더해 블록마다 '-- [코드] 결과 1행 = 뜻. 칸 순서 = ...' 와 0행/실패 때 행 주석을 출력 SQL 에 씀([4] 도 같음). CHECK 파일 머리말에 [1], [1-1] 뜻 1줄 추가, answer() 코드 표를 [1], [1-1] 로 나눔. VQ|코드|구분 형식 유지. [1-1] 판정 '정보' 변경은 권장안 진행(되돌리기 = '정보|' 를 '이상|' 로). 바뀐 SQL 의 사내 DB 실행은 미실행(다음 검증 쿼리 생성 때 make_sqlerror 가 사내 실행).",
+    "followups": [
+      {
+        "title": "ora_guide.csv ORA-01400 안내의 '보낸 값 [1-1] 확인'을 [1] 로 정정",
+        "evidence": "tools/Analysis/verify_query/ora_guide.csv:17 'ORA-01400,필수 컬럼에 빈 값,재실행 오류 줄의 INSERT 컬럼,보낸 값 [1-1] 확인'. 이번 반영으로 보낸 값은 [1] 에 나옴",
+        "targets": [
+          "tools/Analysis/verify_query/ora_guide.csv"
+        ],
+        "before_after": "17행 '보낸 값 [1-1] 확인' → '보낸 값 [1] 확인'",
+        "verify": "grep -n '\\[1-1\\]' tools/Analysis/verify_query/ora_guide.csv. 지금 1건(17행), 기대 0건",
+        "rollback": "17행 문구 원복",
+        "impact": "fix"
+      },
+      {
+        "title": "회신 해석 이상 줄 15건 제한에 [1] 행이 다 차서 [2]~[9] 이상이 회신 글에서 빠짐",
+        "evidence": "tools/Analysis/verify_query/verify_query.py answer() 'a[\"bad\"][:15]'. [1] 이 최대 50행을 이상으로 냄",
+        "targets": [
+          "tools/Analysis/verify_query/verify_query.py"
+        ],
+        "before_after": "이상 줄을 코드별로 나눠 [1] 은 앞 5건 + 건수, 나머지 코드는 전부(또는 코드별 상한) 표시",
+        "verify": "selftest 에 [1] 이상 20줄 + [5] 이상 1줄 회신 케이스 추가, 회신 글에 [5] 줄 포함 확인. 반영 전 미측정",
+        "rollback": "answer() 원복",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261201112950_SELF"
 }

@@ -74,6 +74,34 @@ def selftest():
     return 1 if bad else 0
 
 
+def timeout_rows(mid, vd, summ, fields):
+    """2026-12-03 사용자 지시 '조회 시 5분 이상 소요 = 오류 판정, 조치 대상': Doc/verify/<ID>/query_timeout.json(query_limit.record) → 원장 행
+    TO-BE 초과 = FAIL(조치 대상 · PKG 조회 속도) · AS-IS DEV 초과 = ERROR. diff_summary 에 같은 PROC/SP 의 시간 초과 행(ERR_TOBE · AS-IS 실행 시간 초과)이 있으면 그 행이 판정이라 만들지 않음"""
+    import query_limit
+    have_t = {(s.get('tobe_proc') or '').upper() for s in summ if s.get('verdict') == 'ERR_TOBE' and '초과' in str(s.get('note') or '')}
+    have_a = {(s.get('asis_sp') or '').upper() for s in summ if s.get('verdict') == 'ERR' and '시간 초과' in str(s.get('note') or '')}
+    rows, out = [], []
+    for k, t in sorted(query_limit.load(vd).items()):
+        side, proc = t.get('side'), str(t.get('proc') or '')
+        if (side == 'tobe' and proc.upper() in have_t) or (side == 'asis' and proc.upper() in have_a):
+            continue
+        res = 'FAIL' if side == 'tobe' else 'ERROR'
+        lab = query_limit.label(t.get('limit'))
+        ev = (f"[{lab}] {'TO-BE PROC' if side == 'tobe' else 'AS-IS SP'} {proc} · {t.get('sec')}초에 끊음(상한 {t.get('limit')}초) · 도구 {t.get('tool')} · "
+              f"처음 {t.get('first_at')} · 마지막 {t.get('at')} · {t.get('count')}회 · 인자 {json.dumps(t.get('params'), ensure_ascii=False, default=str)[:300]} · {t.get('err', '')[:200]}"
+              + (' · 조치 대상: PKG 조회 속도' if side == 'tobe' else ' · AS-IS DEV DB 조회 시간(TO-BE 결함 아님)'))
+        r = {f: '' for f in fields}
+        r.update({'row_id': rid(mid, 'TMO', side, k), 'source': 'ASIS_DIFF', 'family': 'A', 'rule_id': 'A1', 'axis': '2', 'area': '차등 검증',
+                  'target': f"{mid} {proc} {lab}", 'condition': f"인자: {json.dumps(t.get('params'), ensure_ascii=False, default=str)[:200]}", 'oracle': 'O1',
+                  'expected': f'조회 1번이 {t.get("limit")}초 안에 끝남', 'asis_ref': f"query_timeout.json ({t.get('tool')})", 'method': 'DB', 'result': 'NOT_RUN', 'note': 'diff_item=TIMEOUT'})
+        if 'evidence_ref' in fields: r['evidence_ref'] = os.path.relpath(os.path.join(vd, 'query_timeout.json'), ROOT)
+        if 'applicable' in fields: r['applicable'] = 'Y'; r['applicable_why'] = '조회 시간 상한 초과 행'
+        rows.append(r)
+        out.append({'row_id': r['row_id'], 'result': res, 'evidence': ev[:1500], 'tobe_ref': 'DB @diff TIMEOUT', 'mctx': {'calls': 1, 'rows': 0, 'req': 0},
+                    'evidence_ref': r.get('evidence_ref', ''), 'precond': {'params': json.dumps(t.get('params'), ensure_ascii=False, default=str)[:300]}})
+    return rows, out
+
+
 def main():
     if '--selftest' in sys.argv: return selftest()
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
@@ -137,6 +165,8 @@ def main():
             out.append({'row_id': r['row_id'], 'result': res, 'evidence': (f"[{item}] " + cr105 + ona + base_ev)[:1500], 'tobe_ref': f"DB @diff {item}",
                         'mctx': {'calls': 1, 'rows': int(s.get('tobe_rows') or 0) if str(s.get('tobe_rows') or '').isdigit() else 0, 'req': 0},
                         'expect_src': f"ASIS:{sp}", 'evidence_ref': s.get('md', ''), 'precond': {'params': (s.get('params_tobe') or '')[:300]}})
+    tr, to = timeout_rows(mid, vd, summ, fields)
+    rows += tr; out += to
     _buf = io.StringIO(newline='')
     w = csv.DictWriter(_buf, fieldnames=fields); w.writeheader(); w.writerows(rows)
     safe_io.write_text(lp, _buf.getvalue(), 'utf-8-sig', log=print)

@@ -3,7 +3,7 @@
   "at": "2026-12-03T08:06:05+09:00",
   "ms": 1796252765809,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "session_work_scan.py 사전 키를 풀지 못한 패치 스크립트 쓰기가 편집 n 풀지 못한 쓰기 n으로 사라지는 결함 rn",
   "title": "session_work_scan.py: 사전 키를 풀지 못한 패치 스크립트 쓰기가 편집 0, 풀지 못한 쓰기 0으로 사라지는 결함(검증을 대상 3건 기준으로 다시 잡음)",
   "evidence": "원안 20261202071654_SELF 근거 그대로임. 세션 1a09d305의 par10.py(11-30T22:19:29Z), parnow.py(12-01T00:22:17Z), cmpatch.py(12-01T14:23:59Z)는 out[os.path.join(R,*f.split('/'))]=s 로 모은 뒤 for p,s in out.items(): open(p,'w') 로 씀. session_work_scan.py bind(:432-435)와 ast.Dict(:501-505)가 키를 풀지 못하면 사전에서 뺌. 그래서 반복(:466-469)이 0번 돌고, 편집과 풀지 못한 쓰기가 둘 다 0이 됨. os.path.join(:556-557)도 *f.split('/') 를 풀지 못함(:540). 12-03 07:52~07:56 1차 반영 실측: 고친 뒤 par10.py 5파일, parnow.py와 cmpatch.py 풀지 못한 쓰기 1, --selftest 89 → 90줄 ALL PASS. 1차는 verify 기대값 '732건 전부 빈 것 0건'을 확인하지 못해 되돌림. 남은 139건은 별도 항목(heldFollowups)으로 등록함. (반영 실패한 20261202071654_SELF 를 고친 안 · 원인 반영은 3건을 해소함: par10.py(11-30T22:19:29Z) 편집 0 → 5파일, parnow.py와 cmpatch.py 풀지 못한 쓰기 0 → 1. --selftest 89줄 ALL PASS → 90줄 ALL PASS. 실패 원인은 안의 verify 기대값임. '732건을 다시 돌려 전부 빈 것 0건'이 대상 밖 꼴까지 묶은 절대값이고, 732건 모집단을 만드는 절차가 안에 적혀 있지 않아 재현하지 못함(repair_20261202071654_SELF.json result.verify_items[0].note, 12-03 07:56). 대체 모집단 1579건에서 142 → 139건으로 줄었고, 남은 139건은 이번 targets 밖 원인이라 이 안으로는 0이 될 수 없음. 'engine_selfcheck.py PASS'도 전체 상태에 걸린 절대값이라 보류됨. 게이트는 실행 전(gate null)이라 시험 깨짐은 없음.)",
@@ -19,7 +19,71 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T15:04:36+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T15:07:00+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 188/188개 파일 통과(PASS 4460, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 15:03:54), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1504"
+    },
+    {
+      "at": "2026-12-03T15:07:05+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T15:15:02+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4462, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T15:15:02+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-03 15:08~15:12. --selftest 89줄 ALL PASS → 90줄 ALL PASS. 세션 1a09d305 재현: par10.py 편집 0 → 5파일(orch-batch.js, orch-improve.js, orch-selfcheck.js, orchestra.js, t_orch_wave.js), parnow.py와 cmpatch.py 풀지 못한 쓰기 0 → 1, dup.py 그대로. --out 오류 없이 생성. python -m py_compile COMPILE_OK, 0x08 0개 · 변경 33개 파일 · 대상 목록 밖 변경 15개: Doc/asisfacts/screens/DMF0020/edit_expect.csv, Doc/asisfacts/screens/DMF0020/lock_rules.csv, Doc/verify/_vq/INDEX.csv, tools/Harness/gate_baseline.tsv, Doc/PERF_점검/UI/SSP0045/UI_구간점검_SSP0045_20261203_1459.sql, _artifacts/_diagnostics/SSP0045_PERF_20261203/20_build_section_check.py",
+      "log": ".vibe\\logs\\2026-12-03T15-07-06_20261203080605SELF_claude_orch.log",
+      "sec": 282,
+      "costUsd": 1.5901302,
+      "files": [
+        "Doc/asisfacts/screens/DMF0020/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_vq/INDEX.csv",
+        "Doc/vm_multi_project/p0/asset_class.csv",
+        "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv",
+        "Doc/vm_multi_project/p3/nscm_values.json",
+        "Doc/vm_multi_project/p3/placeholders.csv",
+        "tools/E2E/lib/condeval.selftest.js",
+        "tools/E2E/lib/condeval.ts",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/verify/facts_lockrules.py",
+        "tools/Harness/verify/prereq.py",
+        "tools/Harness/verify/session_work_scan.py",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/test/t_perf_job.js",
+        "Doc/PERF_점검/UI/SSP0045/UI_구간점검_SSP0045_20261203_1459.sql",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/20_build_section_check.py",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/21_run/_k7.sql",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/21_run/_r7.sql",
+        "_artifacts/_diagnostics/SWS_20261203080605/out.json",
+        "_artifacts/_diagnostics/SWS_20261203080605/out_run.txt",
+        "_artifacts/_diagnostics/SWS_20261203080605/repro.py",
+        "_artifacts/_diagnostics/recursig_20261202165932/t1.txt",
+        "_artifacts/_diagnostics/recursig_20261202165932/t2.txt",
+        "_artifacts/_diagnostics/recursig_20261202165932/v1_after.txt",
+        "_artifacts/_diagnostics/recursig_20261202165932/v1_recur.js",
+        "_artifacts/_diagnostics/self_20261203123302/after.json",
+        "_artifacts/_diagnostics/self_20261203123302/apply.py",
+        "_artifacts/_diagnostics/self_20261203123302/inspect.py",
+        "_artifacts/_diagnostics/self_20261203123302/rt_build.py",
+        "_artifacts/_diagnostics/self_20261203123302/rt_cmp.py",
+        "tools/VibeManager/test/t_harness_ps1_parse.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "S16",
   "selfKey": "S16|W|G|VM|dict_key_silent",
@@ -27,5 +91,58 @@
   "repairOf": "20261202071654_SELF",
   "repairRoot": "20261202071654_SELF",
   "repairDepth": 1,
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796277852034,
+  "autoFp": "70ee397d5c",
+  "applyStartMs": 1796278025848,
+  "aiEndMs": 1796278308334,
+  "verifyJudge": {
+    "at": "2026-12-03T15:11:54+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4462, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1504",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796278502185,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/session_work_scan.py --selftest: 반영 전 89줄 ALL PASS(15:08) → 반영 뒤 90줄 ALL PASS(15:09:47). 추가 시험 'PASS 명령 편집 ⑭ join(R, *f.split) 키 사전 쓰기: R 글자 = 2파일, R=sys.argv[1] = 편집 0, 풀지 못한 쓰기 1, 키 모르는 사전 리터럴도 1'. 기존 ①~⑬ PASS 유지"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python _artifacts/_diagnostics/SWS_20261203080605/repro.py(세션 1a09d305 jsonl 호출 입력 → cmd_edits). 반영 전: par10.py edits=[] unres=0, parnow.py edits=[] unres=0, cmpatch.py edits=[] unres=0, dup.py edits=[job-runner.js, jobs.js, t_job_dup.js]. 반영 뒤: par10.py edits=[orch-batch.js, orch-improve.js, orch-selfcheck.js, orchestra.js, t_orch_wave.js] unres=0, parnow.py unres=1, cmpatch.py unres=1, dup.py 그대로"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python tools/Harness/verify/session_work_scan.py --out _artifacts/_diagnostics/SWS_20261203080605/out.json(15:09:54~15:11:16, 82초): Traceback 없음, 생성됨(sessions_read 1109, unresolved_cmds 182, areas 27). 전체 모집단 전부 빈 건수는 이 안의 기대값이 아니라 보지 않음"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/session_work_scan.py",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-12-03 15:08~15:12. --selftest 89줄 ALL PASS → 90줄 ALL PASS. 세션 1a09d305 재현: par10.py 편집 0 → 5파일(orch-batch.js, orch-improve.js, orch-selfcheck.js, orchestra.js, t_orch_wave.js), parnow.py와 cmpatch.py 풀지 못한 쓰기 0 → 1, dup.py 그대로. --out 오류 없이 생성. python -m py_compile COMPILE_OK, 0x08 0개",
+    "note": "변경: ① CE_UNK(모르는 키 1개)와 ce_keys 추가. bind 첨자 대입과 사전 리터럴이 풀지 못한 키를 CE_UNK로 남김. 반복(items), items(), keys(), sorted, list에서는 None으로 나옴. {**x}는 종전대로 합치지 않고 오류도 없음. get과 첨자 읽기는 글자 키만 봄 ② 글자.split(글자)를 풀고, 호출의 *목록 인자를 펼침. 목록이 아니면 종전대로 1개 ③ REC_V 4 → 5. 편집 직전 다시 읽었을 때 4였음 ④ _ENGINE_MASTER.md 2016행에 기록 1줄 추가, 검사기 결함 번호 없음. _ENGINE_MASTER.md에 있던 다른 안의 미커밋 1줄(12-03 13:28)은 건드리지 않음. 전체 시험(run_all.js, engine_selfcheck.py 전체)은 지시대로 실행하지 않음. 재현 스크립트, 결과 파일은 _artifacts/_diagnostics/SWS_20261203080605/에 둠. 걸린 시간 약 5분(15:08~15:13), 가장 오래 걸린 단계 --out 실행 82초"
+  },
+  "snap": "prop_20261203080605_SELF"
 }

@@ -1,0 +1,31 @@
+{
+  "id": "20261203114856_SELF",
+  "at": "2026-12-03T11:48:56+09:00",
+  "ms": 1796266136917,
+  "source": "self",
+  "status": "pending",
+  "sig": "테이블 이름 n개 nscm 값 확정 회신 받기",
+  "title": "테이블 이름 3개 NSCM 값 확정 회신 받기",
+  "evidence": "Doc/vm_multi_project/p3/questions.csv Q038, Q090, Q393 회신 칸 빈 칸(488건 중 회신 0건, 11:41 확인)",
+  "targets": [
+    "Doc/vm_multi_project/p3/questions.csv",
+    "Doc/vm_multi_project/p3/placeholders.csv",
+    "Doc/vm_multi_project/p3/nscm_values.json"
+  ],
+  "before_after": "회신 0건 → 사용자 회신에서 NSCM 값으로 고른 테이블만 dbTable.<이름> 행과 키 추가",
+  "verify": "python 으로 questions.csv 회신 칸 집계(지금 0건), placeholders.csv 의 DB 객체 이름 변수 수(지금 3개). 기대값 = 3 + 회신에서 NSCM 값으로 고른 테이블 수, 값 빈 변수 0",
+  "rollback": "추가한 행과 키 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202211424_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796288491888,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

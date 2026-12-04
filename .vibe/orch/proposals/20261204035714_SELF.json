@@ -1,0 +1,34 @@
+{
+  "id": "20261204035714_SELF",
+  "at": "2026-12-04T03:57:14+09:00",
+  "ms": 1796324234925,
+  "source": "self",
+  "status": "pending",
+  "sig": "팝업 선택값 반영 검사가 as is 에서 값을 넣지 않는 조회 팝업 넣을 칸 n개 을 측정해 통과할 수 없는 결함",
+  "title": "팝업 선택값 반영 검사가 AS-IS 에서 값을 넣지 않는 조회 팝업(넣을 칸 0개)을 측정해 통과할 수 없는 결함",
+  "evidence": "입력 key S16|C|M4. 원장 SSP0015 4253번째 행 T-1e790a5d, SSP0023 2896번째 행 T-e9267327: 조건 m4 = [{SpdDetail_CellClick, CHANGE_REQ_NO, targets []}, {SpdDetail_CellDoubleClick, ERP_SO_NO, targets []}]. 4화면 원장 집계(2026-12-04 03:5x): 넣을 칸이 전부 0개인 행 SSP0015 18, SSP0021 15, SSP0023 17. AS-IS GSCM/06.UIL/GSCM.SSP.Forms.UIL/Plan/SSP0015_ShipmentPSI.UIL/SSP0015_ShipmentPSI.cs:1343-1347(SSP0300_OrderDetailPopup Form_Load 뒤 ShowDialog만), :8681-8684(SCM0002_ShipmentPlanRequestPopup ShowDialog만) = 팝업 뒤 행에 값을 넣는 문장 없음. tools/Harness/verify/mapping_trace.py:1994-2005 m4_popups 가 SetValue·dr[] 대입이 없으면 targets [] 로 낸다. Doc/e2e/specs/_trace.spec.ts:1881-1882 ok = filled.length>0 || changed.length>0 이라 targets [] 면 항상 false 가 되고, :1888 FAIL 을 judge.py:3358 이 미검증으로 바꾼다.",
+  "targets": [
+    "Doc/e2e/specs/_trace.spec.ts"
+  ],
+  "before_after": "전: c.m4 항목마다 targets 가 비어도 트리거 그리드를 찾고 팝업을 열어 '채워진 칸 0' 으로 FAIL, 판정 단계에서 미검증. 후: W4 M4 테스트(:1834 루프) 앞에서 m.targets.length===0 인 항목을 측정 대상에서 뺀다. 남은 항목이 0개면 put(x.row_id,'NA', 'AS-IS <handler> 팝업(<popup>) 뒤 행에 값을 넣는 문장 없음(넣을 칸 0개, mapping_trace m4) — 선택값 반영 대상 아님')로 적는다. 넣을 칸이 있는 항목이 1개 이상이면 그 항목만 종전대로 측정한다.",
+  "verify": "python tools/Harness/verify/engine_selfcheck.py PASS. tools/E2E 에서 VERIFY_ID=SSP0015 npx playwright test ../../Doc/e2e/specs/_trace.spec.ts --list 로드 정상. 다음 CheckList 실행 뒤 checker_defect_scan.py 로 '트리거 그리드 0행' 팝업 선택값 미검증 행 수 감소 확인: 반영 전 76행(스캔 2026-12-04 01:05:37) → 반영 뒤 기대 26행(SSP0015·SSP0021·SSP0023 넣을 칸 0개 50행이 해당없음으로 빠짐, SSP0060 26행은 남음).",
+  "rollback": "git checkout -- Doc/e2e/specs/_trace.spec.ts (W4 M4 테스트 블록 원복)",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "S16",
+  "selfKey": "S16|C|M4|[검사기 미검증] <C> 트리거 그리드 #행(다른 그리드 첫 행 선택 뒤",
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-04 04:21:22",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801509682032,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

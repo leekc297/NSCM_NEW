@@ -1,0 +1,38 @@
+{
+  "id": "SSP0045",
+  "task": "claude",
+  "scope": "both",
+  "note": "[화면 SSP0045] · Doc/gen/SSP0045/CHECK.md · Doc/gen/SSP0045/DOD.md · AS-IS 액션 대조표: Doc/asisfacts/screens/SSP0045/__asis-actions__.md · Doc/asi",
+  "start": "2026-12-03T15:23:46+09:00",
+  "end": "2026-12-03T15:28:46+09:00",
+  "exit": 0,
+  "sources": [
+    {
+      "name": "db",
+      "dir": "C:\\Projects\\NSCM\\Doc\\gen\\SSP0045",
+      "files": 0
+    },
+    {
+      "name": "docs",
+      "dir": "C:\\Projects\\NSCM\\Doc\\asisfacts\\agent\\SSP0045",
+      "files": 8
+    },
+    {
+      "name": "gap",
+      "dir": "C:\\Projects\\NSCM\\Doc\\gap",
+      "files": 1
+    }
+  ],
+  "source": "prompt",
+  "label": "",
+  "text": "UI_구간점검_SSP0045_20261203_1459.sql 을 닷 실행해야 하나요? 클라우드에서의 속도개선을 위한 작업을 진행해야 합니다. ",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-03T15-23-46_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "afterAt": "2026-12-03T15:28:46+09:00",
+  "changed": []
+}

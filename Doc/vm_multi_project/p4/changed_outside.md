@@ -29,7 +29,7 @@
 - p4 밖 362건 중 183건은 묶음1(검증 도구, 항목 7~9 의 234723_SELF_2, 234724_SELF, 234725_SELF). 02:00:11 게이트 1 실패 처리로 p4/B1/ledger.json 사본으로 되돌림(B1/revert.json 되돌린 파일 183개). 지금 변경 없음
 - 묶음 원장 합 = p4 밖 362건 - 되돌린 183건 = 179건
 - git status 시작 뒤 P4 밖 변경 179건. 묶음 원장 합에만 있는 파일 0건, git status 에만 있는 파일 0건, 묶음 원장 합 중 git status 에 없는 파일 0건
-- p4/B1/ledger.json 212개 중 지금 원장과 다른 파일 18개. 18개 모두 묶음6 최상위 도구(234729_SELF, tools/Harness/*.js 등) changed_files. 묶음1 변경 남은 파일 0
+- p4/B1/ledger.json 212개 중 지금 원장과 다른 파일 18개. 18개는 묶음6 최상위 도구(234729_SELF, tools/Harness/*.js 등) changed_files. 묶음1 변경 남은 파일 0
 
 ### 개선안별 P4 밖 변경
 
@@ -80,7 +80,7 @@
 - user_checks.json, user_rules.json 시작 뒤 수정 0줄
 - orch-jarvis.js 는 ?? 상태. 메모리 기록상 12-02 자비스 모드 작업 파일이고 P4 targets 에 없음
 - t_log_retention.js 를 쓴 작업은 미확인. 대상 개선안 24개 changed_files 에 없음
-- Doc/recon 5개를 쓴 작업은 미확인. 대상 개선안 24개 changed_files 에 없음
+- Doc/recon 5개는 03:24 개선안 20261202234731_SELF_2 확인 중 recon.js --help 실행이 씀. 대상 개선안 24개 changed_files 에 없음
 
 ## 백업(.bak) 2줄
 
@@ -100,3 +100,10 @@
 - 2026-12-03 03:59:07 git status 48,945줄, 시작 뒤 774줄. 결과 p4_outside_after.json
 - P4 변경 179건 = 묶음 원장 합 179건, 차이 0건, 빠진 파일 0
 - 늘어난 2줄: p4/changed_outside.md, p4/git_same.md. 2건 결과 폴더 안. 그 밖 묶음 줄 수 반영 전과 같음
+
+## 다시 판정 재측정
+
+- 2026-12-04 07:44:14 git status 56,649줄, 시작 뒤 7,209줄. 결과 %TEMP%\p4_outside\p4_outside_regate.json(개선안 20261204035313_SELF)
+- 묶음 원장 합 362(도구 집계), git status 에 보이는 P4 변경 86, 원장 밖 P4 변경 0
+- 원장에 있고 git status 에 없는 276건은 백업 커밋 403a1d74e(2026-12-03 09:52:57) 변경 목록에 276건 있음
+- user_checks.json, user_rules.json 은 2026-12-04 04:26:22 수정. P4 개선안 changed_files 밖이고 P4 마무리 뒤 수정

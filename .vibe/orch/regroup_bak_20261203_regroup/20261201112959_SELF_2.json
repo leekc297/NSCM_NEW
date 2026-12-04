@@ -1,0 +1,36 @@
+{
+  "id": "20261201112959_SELF_2",
+  "at": "2026-12-01T11:29:59+09:00",
+  "ms": 1796092199977,
+  "source": "self",
+  "status": "pending",
+  "sig": "userrule|rn|tools/vibemanager/prompt relate.js|화면id새작업표현이어말하기표현을붙여넣은로그sql까지포함한글전체에서찾아반영",
+  "title": "사용자 지시 R328 같은 문제: tools/VibeManager/prompt-relate.js:37 화면 ID, 새 작업 표현, 이어 말하기 표현을 붙여 넣은 로그, SQL 까지 포함한 글 전체에서 찾아 반영과 대기열을 정함",
+  "evidence": "규칙 R328 \"프롬프트 낱말로 자동 표시나 자동 실행을 정하는 기능은 붙여 넣은 결과, 로그, SQL, 자동 덧붙임 문구를 빼고 사람이 쓴 요청 문장만 문장 단위로 판정함\" (원래 지시 2026-11-30 17:48 \"갑자기 건수현황이 나온 이유는 무엇인가요? 버그로 보이는데 수정해주세요.\") · tools/VibeManager/prompt-relate.js:37 const mine = idsOf(t);",
+  "targets": [
+    "tools/VibeManager/prompt-relate.js",
+    "tools/VibeManager/test/t_prompt_relate.js"
+  ],
+  "before_after": "'+', '>' 판정 뒤에 공용 함수로 붙여 넣은 줄을 뺀 글을 만들고 idsOf, NEW_TASK, CONT, words 에 그 글을 씀. 빼고 남은 글이 없으면 대기열. 반영하는 본문은 원문 그대로. t_prompt_relate.js 에 붙여 넣은 로그 사례 추가.",
+  "verify": "node --check tools/VibeManager/prompt-relate.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/prompt-relate.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "프롬프트 낱말로 자동 표시나 자동 실행을 정하는 기능은 붙여 넣은 결과, 로그, SQL, 자동 덧붙임 문구를 빼고 사람이 쓴 요청 문장만 문장 단위로 판정함 규칙을 tools/VibeManager/prompt-relate.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R328|tools/VibeManager/prompt-relate.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_prompt_relate.js"
+  ],
+  "waitNote": "앞 차례 대기: 20261201112959_SELF"
+}

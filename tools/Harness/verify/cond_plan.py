@@ -11,7 +11,10 @@
        → key(나온 행의 키 값으로 좁힘 · 여러 값 선택 칸은 2·3개 묶음).
 상한   호출 30초 · 화면 180초. 못 잰 조건은 rows=null, note='미측정: …' 으로 남긴다.
 안전   접속마다 ALTER SESSION DISABLE COMMIT IN PROCEDURE, 호출마다 rollback. 쓰기·DDL 문장 없음.
-재사용 PKG LAST_DDL_TIME 과 콤보 원천이 같고 24시간 안이면 DB 호출 없이 끝낸다(--force = 다시 잼).
+팝업   AS-IS 팝업 호출 사실(Doc/verify/_parallel/E02/facts/<AS-IS ID>.json)의 팝업 조회 SP(FindData·Search 메서드, 이름에 POPUP)를
+       sp_pair.csv → proc_meta.csv SEARCH 행(이 화면 먼저)으로 TO-BE PROC 에 잇고, 그 시트 이름으로 sheets[팝업 조회 시트].by_cond 에 남긴다(2026-12-03 20261202091931_SELF).
+       화면 칸 라벨 = 팝업 조건 칸(conds) 라벨. 짝이 없으면 skipped 에 사유를 적는다.
+재사용 PKG LAST_DDL_TIME 과 콤보 원천, 팝업 대상이 같고 24시간 안이면 DB 호출 없이 끝낸다(--force = 다시 잼).
 출력   Doc/verify/<ID>/cond_plan.json · cond_plan.md
 """
 import csv, datetime, hashlib, itertools, json, os, re, sys, time
@@ -26,7 +29,7 @@ sys.path.insert(0, HERE); sys.path.insert(0, P('tools', 'DbConn'))
 import dbconn, golden  # noqa: E402
 import sheet_data_cond as sdc  # noqa: E402
 
-VER = 1                # 출력 형식·측정 순서가 바뀌면 올린다(옛 결과 재사용 안 함)
+VER = 2                # 출력 형식·측정 순서가 바뀌면 올린다(옛 결과 재사용 안 함) · 2 = 팝업 조회 시트 추가
 CAP = 1000             # 행을 여기까지만 센다(넘으면 capped)
 KEYROWS = 200          # 키 값을 남기는 행 수
 NARROW_VALUES = 5      # 키 칸마다 좁혀 볼 값 수
@@ -237,6 +240,60 @@ def status_note(cols, row):
     return ''
 
 
+# ── 팝업 조회 PROC (2026-12-03 20261202091931_SELF) ─────────────────────────
+POP_SEARCH_METHOD = re.compile(r'(?i)^(find|search)')
+
+
+def ptail(p):
+    """PROC 이름 비교용 — PKG 뺀 끝 이름, TO-BE P_ 접두 뺌"""
+    s = str(p or '').upper().split('.')[-1]
+    return s[2:] if s.startswith('P_') else s
+
+
+def pop_search_sps(facts):
+    """팝업 사실에서 호출되는 팝업 클래스의 조회 SP [(클래스, 제목, AS-IS SP, 조건 칸)] — 저장 SP, 콤보·제목 원천 SP(GetDivision·GetSpdTitle 등) 제외"""
+    out, seen = [], set()
+    for cls in dict.fromkeys(c.get('cls') for c in (facts or {}).get('calls') or [] if c.get('cls')):
+        k = ((facts or {}).get('classes') or {}).get(cls) or {}
+        for s in k.get('sps') or []:
+            sp = str(s.get('sp') or '')
+            if not sp or s.get('save') or is_write_name(sp): continue
+            if not (POP_SEARCH_METHOD.match(str(s.get('method') or '')) or 'POPUP' in sp.upper()): continue
+            if (cls, sp.upper()) in seen: continue
+            seen.add((cls, sp.upper())); out.append((cls, str(k.get('title') or ''), sp, k.get('conds') or []))
+    return out
+
+
+def pop_proc(sp, mid, pm, pairs):
+    """AS-IS 팝업 SP → (TO-BE PROC, 시트, 시트 원천) · sp_pair.csv 짝 → proc_meta.csv SEARCH 행(이 화면 먼저, 다른 화면은 많이 쓴 시트 이름) · 못 이으면 ('', '', 사유)"""
+    tp = pairs.get(ptail(sp)) or pairs.get(str(sp).upper()) or ''
+    rows = [r for r in pm if r.get('btn') == 'SEARCH' and r.get('proc') and r.get('sheet') and r.get('use_yn') != 'N' and ptail(r['proc']) == ptail(tp or sp)]
+    own = [r for r in rows if str(r.get('menu_id') or '').upper() == mid]
+    if own: return (tp or own[0]['proc']), own[0]['sheet'], f'proc_meta.csv {mid}'
+    if rows:
+        sh, _ = Counter(r['sheet'] for r in rows).most_common(1)[0]
+        return (tp or next(r['proc'] for r in rows if r['sheet'] == sh)), sh, 'proc_meta.csv ' + ','.join(sorted({r['menu_id'] for r in rows if r['sheet'] == sh}))[:80]
+    return '', '', ('sp_pair.csv 짝 ' + tp + ', proc_meta.csv SEARCH 행 없음') if tp else 'sp_pair.csv, proc_meta.csv SEARCH 행에 짝 없음'
+
+
+def popup_targets(facts, mid, pm, pairs, main_procs):
+    """([{proc, sheet, cls, title, asis_sp, sheet_src, labels}], [skipped]) · 메인 조회 PROC 와 같은 PROC 은 메인 시트에서 이미 잼"""
+    tg, sk, seen = [], [], set()
+    for cls, title, sp, conds in pop_search_sps(facts):
+        proc, sheet, src = pop_proc(sp, mid, pm, pairs)
+        if not proc: sk.append({'sheet': title or cls, 'proc': sp, 'why': f'팝업 {cls} AS-IS {sp}: TO-BE 조회 PROC {src}'}); continue
+        if proc.upper() in main_procs or (proc.upper(), sheet) in seen: continue
+        seen.add((proc.upper(), sheet))
+        labels = {str(c.get('name') or ''): str(c.get('label') or '') for c in conds if c.get('name') and c.get('label')}
+        tg.append({'proc': proc, 'sheet': sheet, 'cls': cls, 'title': title, 'asis_sp': sp, 'sheet_src': src, 'labels': labels})
+    return tg, sk
+
+
+def pop_label(arg, labels):
+    """팝업 조건 칸 라벨 — 컨트롤 이름(clbScmSite)과 인자(scmSiteId)를 같은 꼴로 맞춰 찾음"""
+    return next((l for n, l in labels.items() if stem(n) == stem(arg)), '')
+
+
 # ── DB 실행 ─────────────────────────────────────────────────────────────────
 class Runner:
     """TO-BE 조회 PROC 실행 — 접속마다 확정 차단, 호출마다 rollback, 왕복마다 남은 시간 상한"""
@@ -369,7 +426,21 @@ def load_inputs(mid):
             save = {r['sheet'] for r in csv.DictReader(f) if r['menu_id'].upper() == mid and r['btn'] == 'SAVE' and r['proc'] and r.get('use_yn') != 'N'}
     except (OSError, KeyError) as e: print(f'[cond_plan] proc_meta.csv SAVE 행 읽기 실패: {e}')
     sq = rj(os.path.join(vd, 'sqllog_calls.json'), {}) or {}
-    return {'vd': vd, 'meta': sdc.load_meta(mid), 'save': save, 'dyn': (rj(os.path.join(vd, 'dyn_facts.json'), {}) or {}).get('combos') or {},
+    # 팝업 조회 PROC: AS-IS 팝업 호출 사실(E02 facts) · AS-IS ID 가 다른 화면은 asis_live 결과의 ID
+    fd = P('Doc', 'verify', '_parallel', 'E02', 'facts')
+    facts = rj(os.path.join(fd, f'{mid}.json'), None)
+    if facts is None:
+        aid = (rj(os.path.join(vd, 'asis_live', 'latest.json'), {}) or {}).get('asis_id') or ''
+        facts = rj(os.path.join(fd, f'{aid}.json'), None) if aid else None
+    pm, pairs = [], {}
+    try:
+        with open(P('Doc', 'tobefacts', 'db', 'proc_meta.csv'), encoding='utf-8-sig') as f: pm = list(csv.DictReader(f))
+    except OSError as e: print(f'[cond_plan] proc_meta.csv 읽기 실패, 팝업 PROC 짝 못 찾음: {e}')
+    try:
+        with open(P('tools', 'Harness', 'rules', 'sp_pair.csv'), encoding='utf-8-sig') as f:
+            pairs = {r['asis_sp'].upper(): r['tobe_proc'] for r in csv.DictReader(f) if r.get('menu_id', '').upper() == mid and r.get('asis_sp') and r.get('tobe_proc')}
+    except (OSError, KeyError) as e: print(f'[cond_plan] sp_pair.csv 읽기 실패, proc_meta.csv 이름 비교만: {e}')
+    return {'vd': vd, 'facts': facts, 'pm': pm, 'pairs': pairs, 'meta': sdc.load_meta(mid), 'save': save, 'dyn': (rj(os.path.join(vd, 'dyn_facts.json'), {}) or {}).get('combos') or {},
             'rt': rj(os.path.join(vd, 'combo_runtime.json'), {}) or {}, 'asis': asis or {}, 'ctl': label_map(ctl),
             'calls': [c for c in sq.get('calls') or [] if c.get('params_parsed') and c.get('kind') == 'GET'], 'sq_at': sq.get('at')}
 
@@ -383,7 +454,10 @@ def combo_fp(inp):
                     'asis': {k: v.get('rows') or [] for k, v in (inp['asis'].get('vars') or {}).items()}})
 
 
-def plan_sheet(rn, mid, proc, sheet, inp, start, budget):
+def plan_sheet(rn, mid, proc, sheet, inp, start, budget, pop=None):
+    """pop = popup_targets 항목이면 팝업 조회 시트 — 라벨은 팝업 조건 칸, 메인 화면 검색 칸(combo_runtime search, controls.csv)은 안 씀"""
+    if pop is not None:
+        inp = dict(inp, meta=dict(inp['meta'], **{proc.upper(): [sheet]}), rt={'combos': inp['rt'].get('combos') or []}, ctl={})
     sets = base_sets(inp['calls'], inp['meta'], proc, sheet)
     note = ''
     if sets: base = sets[0][1]
@@ -398,7 +472,7 @@ def plan_sheet(rn, mid, proc, sheet, inp, start, budget):
         rec = list(dict.fromkeys(x for _, b in sets for x in [b.get(a)] if x not in (None, '')))
         div0 = str(base.get(dk) or '') if dk else ''
         src, cand, multi = candidates(a, mid, inp['dyn'], inp['rt'], inp['asis'], [str(x) for x in rec], div0, inp['ctl'])
-        info[a] = {'label': label_of(a, [k for k, v in (inp['rt'].get('search') or {}).items() if not (v or {}).get('modal')], inp['ctl']),
+        info[a] = {'label': pop_label(a, pop['labels']) if pop is not None else label_of(a, [k for k, v in (inp['rt'].get('search') or {}).items() if not (v or {}).get('modal')], inp['ctl']),
                    'src': src, 'cand': cand, 'multi': multi or any(',' in str(x) and all(p in dict(cand) for p in str(x).split(',')) for x in rec)}
     tried, seen = [], {}
 
@@ -438,9 +512,10 @@ def plan_sheet(rn, mid, proc, sheet, inp, start, budget):
             ts = [t for t in tried if t['div'] == c and t['rows'] is not None]
             m = max(ts, key=lambda t: (t['rows'], t['ui_ok']), default=None)
             by_div[c] = {'text': tx, 'rows': m['rows'] if m else None, 'id': m['id'] if m else None, 'note': '' if m else '미측정'}
-    pk = picks(tried, sheet in inp['save'])
+    pk = picks(tried, sheet in inp['save'] and pop is None)
     for t in tried: t.pop('_b'); t.pop('_k')
-    return {'proc': proc, 'note': note, 'user': base.get('sesUserId') or '', 'base_calls': sets[0][0] if sets else 0, 'args_without_cand': [a for a in args if not info[a]['cand']],
+    if pop is not None: note = '; '.join(x for x in (f"팝업 {pop['title'] or pop['cls']}({pop['cls']}) AS-IS {pop['asis_sp']} · 시트 {pop['sheet_src']}", note) if x)
+    return {'proc': proc, 'note': note, **({'popup': {k: pop[k] for k in ('cls', 'title', 'asis_sp', 'sheet_src')}} if pop is not None else {}), 'user': base.get('sesUserId') or '', 'base_calls': sets[0][0] if sets else 0, 'args_without_cand': [a for a in args if not info[a]['cand']],
             'by_cond': by_cond, 'by_div': by_div, 'picks': pk, 'measured': sum(t['rows'] is not None for t in tried), 'unmeasured': sum(t['rows'] is None for t in tried), 'tried': tried}
 
 
@@ -507,7 +582,40 @@ def selftest():
           'sheets': {'M': {'proc': 'P', 'user': 'u', 'note': '', 'measured': 1, 'unmeasured': 1, 'args_without_cand': [], 'by_div': {'81': {'text': '81 A', 'rows': None, 'id': None}}, 'picks': {'rows_1': '1'},
                            'by_cond': {'Company': {'src': 's', 'items': [{'code': 'AE|00', 'text': 'A', 'rows': None, 'ms': 0, 'note': '미측정: 시간 상한'}]}}, 'tried': [{'id': '1', 'rows': 1, 'capped': False, 'ui': [{'label': 'Company', 'arg': 'companyId', 'text': 'A'}]}]}}}
     md = make_md(mk)
+    fx = {'calls': [{'cls': 'ItemPop'}, {'cls': 'TitlePop'}, {'cls': 'ItemPop'}, {'cls': 'NoPairPop'}],
+          'classes': {'ItemPop': {'title': 'Model Popup', 'conds': [{'name': 'clbScmSite', 'label': 'Sales Site'}, {'name': 'clbTeam', 'label': ''}],
+                                  'sps': [{'sp': 'SCM0002_GET_ITEM_BY_DIVISION_POPUP', 'method': 'FindData', 'save': False}, {'sp': 'SCM0001_GET_DIVISION', 'method': 'GetDivision', 'save': False},
+                                          {'sp': 'DMF0000_GET_COMMON_SPREAD_TITLE', 'method': 'GetSpdTitle', 'save': False}, {'sp': 'X_SAVE_POPUP', 'method': 'SaveData', 'save': True}]},
+                      'TitlePop': {'title': 'Title', 'conds': [], 'sps': [{'sp': 'DMF0002_GET_TITLESET_POPUP', 'method': 'GetTitleSet', 'save': False}]},
+                      'NoPairPop': {'title': 'No Pair', 'conds': [], 'sps': [{'sp': 'ZZ_FIND_X', 'method': 'FindData', 'save': False}]},
+                      'Unused': {'title': 'U', 'conds': [], 'sps': [{'sp': 'U_GET_POPUP', 'method': 'FindData', 'save': False}]}}}
+    pmx = [{'menu_id': 'SCM0002', 'sheet': 'ModelPopup', 'btn': 'SEARCH', 'proc': 'PKG_SCM0002.P_SCM0002_GET_ITEM_BY_DIVISION_POPUP', 'use_yn': 'Y'},
+           {'menu_id': 'SCP0033', 'sheet': 'popup', 'btn': 'SEARCH', 'proc': 'PKG_SCM0002.P_SCM0002_GET_ITEM_BY_DIVISION_POPUP', 'use_yn': 'Y'},
+           {'menu_id': 'SSP0019', 'sheet': 'popup', 'btn': 'SEARCH', 'proc': 'PKG_SCM0002.P_SCM0002_GET_ITEM_BY_DIVISION_POPUP', 'use_yn': 'Y'},
+           {'menu_id': 'X', 'sheet': 'titleSet', 'btn': 'SEARCH', 'proc': 'DMF0002_GET_TITLESET_POPUP', 'use_yn': 'N'},
+           {'menu_id': 'X', 'sheet': 'titleSet2', 'btn': 'SEARCH', 'proc': 'DMF0002_GET_TITLESET_POPUP', 'use_yn': 'Y'},
+           {'menu_id': 'X', 'sheet': 'titleSet', 'btn': 'SAVE', 'proc': 'PKG_X.P_DMF0002_GET_TITLESET_POPUP', 'use_yn': 'Y'}]
+    ptg, psk = popup_targets(fx, 'X', pmx, {}, set())
+    ptg2, _ = popup_targets(fx, 'X', pmx, {'ZZ_FIND_X': 'PKG_Z.P_ZZ_FIND_X'}, {'DMF0002_GET_TITLESET_POPUP'})
+    pp = ptg[0]['proc']; rn2 = Runner.__new__(Runner); rn2.ran, rn2.order = {}, {}
+    rn2.run = lambda proc, body: {'rows': {'S1': 0, 'S2': 4}.get(body.get('scmSiteId'), 1), 'capped': False, 'ms': 1, 'note': '', 'keyrows': [], 'at': 'a'}  # noqa: E731
+    pin = {'calls': [{'proc': pp, 'by': 'u1', 'fe': {'scmSiteId': 'S1', 'itemId': ''}, 'ses': ses}], 'meta': {'PKG_SSP0005.P_GET': ['Main']}, 'save': {'popup'}, 'asis': {}, 'ctl': {'scmSiteId': 'Main Site'},
+           'dyn': {'{"comboId":"ScmSite"}': [{'c': 'S1', 'v': 'Site 1'}, {'c': 'S2', 'v': 'Site 2'}]}, 'rt': {'search': {'Main Site': {'opts': ['Site 1']}}}}
+    psh = plan_sheet(rn2, 'X', pp, 'popup', pin, time.time(), 100, ptg[0])
+    pbc = psh['by_cond'].get('Sales Site') or {}
     cases = [
+        ('팝업 조회 SP = 호출된 클래스의 Find·Search 메서드, 이름 POPUP · 콤보·제목·저장 SP, 호출 안 된 클래스 제외', [(c, s) for c, _, s, _ in pop_search_sps(fx)],
+         [('ItemPop', 'SCM0002_GET_ITEM_BY_DIVISION_POPUP'), ('TitlePop', 'DMF0002_GET_TITLESET_POPUP'), ('NoPairPop', 'ZZ_FIND_X')]),
+        ('팝업 PROC 짝 = P_ 접두 무시, 다른 화면은 많이 쓴 시트', pop_proc('SCM0002_GET_ITEM_BY_DIVISION_POPUP', 'SSP0003', pmx, {})[:2], ('PKG_SCM0002.P_SCM0002_GET_ITEM_BY_DIVISION_POPUP', 'popup')),
+        ('팝업 PROC 짝 = 이 화면 시트 먼저', pop_proc('SCM0002_GET_ITEM_BY_DIVISION_POPUP', 'SCM0002', pmx, {})[1], 'ModelPopup'),
+        ('팝업 PROC 짝 = 사용 안 함(N)·SEARCH 아닌 행 제외', pop_proc('DMF0002_GET_TITLESET_POPUP', 'X', pmx, {})[:2], ('DMF0002_GET_TITLESET_POPUP', 'titleSet2')),
+        ('팝업 대상과 짝 없음 사유', ([(x['proc'], x['sheet']) for x in ptg], [x['proc'] for x in psk], 'proc_meta.csv' in psk[0]['why']),
+         ([('PKG_SCM0002.P_SCM0002_GET_ITEM_BY_DIVISION_POPUP', 'popup'), ('DMF0002_GET_TITLESET_POPUP', 'titleSet2')], ['ZZ_FIND_X'], True)),
+        ('sp_pair.csv 짝은 proc_meta 행 없어도 쓰지 않음(시트 이름 없음) · 메인 PROC 과 같으면 뺌', [x['proc'] for x in ptg2], ['PKG_SCM0002.P_SCM0002_GET_ITEM_BY_DIVISION_POPUP']),
+        ('팝업 라벨 = 조건 칸 라벨(빈 라벨 칸 제외)', (ptg[0]['labels'], pop_label('scmSiteId', ptg[0]['labels']), pop_label('teamId', ptg[0]['labels'])), ({'clbScmSite': 'Sales Site'}, 'Sales Site', '')),
+        ('팝업 시트 by_cond = 팝업 라벨로 콤보 값별 행 수 · 메인 화면 칸 라벨·화면 글 안 씀 · 저장 시험 조건 없음',
+         (list(psh['by_cond']), [(i['code'], i['text'], i['rows']) for i in pbc.get('items') or []], pbc.get('arg'), psh['picks']['save_test'], psh['popup']['asis_sp'], psh['note'].startswith('팝업 Model Popup(ItemPop)')),
+         (['Sales Site'], [('S1', 'Site 1', 0), ('S2', 'Site 2', 4)], 'scmSiteId', None, 'SCM0002_GET_ITEM_BY_DIVISION_POPUP', True)),
         ('쓰기 이름 거름', [is_write_name(x) for x in ('PKG_A.P_A_SAVE_X', 'P_A_INS', 'PKG.P_UPD_A', 'PKG.P_DEL', 'P_SAVEALL')], [True] * 5),
         ('조회 이름 통과', [is_write_name(x) for x in ('PKG_SSP0005.P_SSP0005_GET_X', 'P_GET_DELIVERY', 'P_GET_INSPECTION', 'PKG_SAVE.P_GET')], [False] * 4),
         ('쓰기 이름 실행 안 함', rn.run('PKG_A.P_SAVE_X', {})['note'], '미측정: 쓰기 이름 PROC 실행 안 함'),
@@ -568,20 +676,25 @@ def main():
         for s in sheets:
             (skipped.append({'sheet': s, 'proc': proc, 'why': '쓰기 이름 PROC, 실행 안 함'}) if is_write_name(proc) else targets.append((proc, s)))
     if not targets: print(f'[cond_plan] {mid}: proc_meta.csv SEARCH PROC 0건'); return 3
+    pops, psk = popup_targets(inp['facts'], mid, inp['pm'], inp['pairs'], set(inp['meta']))
+    skipped += psk
+    print(f"[cond_plan] {mid}: 팝업 조회 PROC {len(pops)}건{' · ' + ', '.join(x['proc'] + '(' + x['sheet'] + ')' for x in pops) if pops else ''} · 짝 없음 {len(psk)}건{'' if inp['facts'] is not None else ' · 팝업 사실 파일 없음'}")
     rn = Runner(t0 + budget - 5, call_sec)  # 5초 = 마무리(파일 쓰기)
     jp = os.path.join(inp['vd'], 'cond_plan.json')
     try:
-        fp = {'ver': VER, 'ddl': rn.ddl_times(p for p, _ in targets), 'combo': combo_fp(inp)}
+        fp = {'ver': VER, 'ddl': rn.ddl_times([p for p, _ in targets] + [x['proc'] for x in pops]), 'combo': combo_fp(inp),
+              'popup': fp_hash([[x['proc'], x['sheet'], x['labels']] for x in pops])}
         ok, why = reusable(sdc.rj(jp), fp)
         if ok and '--force' not in a: print(f'[cond_plan] {mid}: 재사용({why}) · Doc/verify/{mid}/cond_plan.json'); return 0
-        print(f'[cond_plan] {mid}: 측정 시작 {now()} · 시트 {len(targets)} · {"--force" if ok else why}')
+        print(f'[cond_plan] {mid}: 측정 시작 {now()} · 시트 {len(targets)} · 팝업 시트 {len(pops)} · {"--force" if ok else why}')
         out = {'menu_id': mid, 'at': now(), 'sec': 0, 'calls': 0, 'fp': fp, 'limits': {'budget_sec': budget, 'call_sec': call_sec, 'row_cap': CAP}, 'sqllog_at': inp['sq_at'], 'procs_run': {}, 'skipped': skipped, 'sheets': {}}
-        # 바꿔 볼 조건이 없는 시트(달력 등)는 금방 끝나므로 남은 시간을 남은 시트 수로 나눈다
-        for i, (proc, s) in enumerate(targets):
-            st = time.time(); share = max(0, (rn.deadline - st) / (len(targets) - i))
-            print(f'[{proc}] 시트 {s} · 시간 {share:.0f}초')
+        # 바꿔 볼 조건이 없는 시트(달력 등)는 금방 끝나므로 남은 시간을 남은 시트 수로 나눈다 · 팝업 조회 시트는 메인 시트 뒤
+        allt = [(p, s, None) for p, s in targets] + [(x['proc'], x['sheet'], x) for x in pops]
+        for i, (proc, s, pop) in enumerate(allt):
+            st = time.time(); share = max(0, (rn.deadline - st) / (len(allt) - i))
+            print(f"[{proc}] {'팝업 ' if pop else ''}시트 {s} · 시간 {share:.0f}초")
             name = s if s not in out['sheets'] else f'{s} ({proc})'
-            out['sheets'][name] = plan_sheet(rn, mid, proc, s, inp, st, share)
+            out['sheets'][name] = plan_sheet(rn, mid, proc, s, inp, st, share, pop)
     except Exception as e:  # noqa: BLE001
         if 'out' not in locals(): print(f'[cond_plan] {mid}: DB 접속·조회 실패 {dbconn.mask(str(e))[:200]}'); return 3
         raise

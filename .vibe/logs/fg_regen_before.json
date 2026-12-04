@@ -1,0 +1,50 @@
+{
+ "at": "2026-12-03 19:42:12",
+ "screens": 52,
+ "snapshot": ".vibe/orch/selfcheck/lockfacts_snap/20261203_194049",
+ "fail": [
+  "SCP0108 exit 3221225794: ",
+  "SCP0111 exit 3221225794: ",
+  "SCP0122 exit 3221225794: ",
+  "SCP0125 exit 3221225794: ",
+  "SCP0127 exit 3221225794: ",
+  "SCP0131 exit 3221225794: ",
+  "SSP0003 exit 3221225794: ",
+  "SSP0005 exit 3221225794: ",
+  "SSP0014 exit 3221225794: ",
+  "SSP0015 exit 3221225794: ",
+  "SSP0020 exit 3221225794: ",
+  "SSP0021 exit 3221225794: ",
+  "SSP0023 exit 3221225794: ",
+  "SSP0024 exit 3221225794: ",
+  "SSP0025 exit 3221225794: ",
+  "SSP0046 exit 3221225794: ",
+  "SSP0060 exit 3221225794: ",
+  "SSP0200 exit 3221225794: "
+ ],
+ "changed_cells": 3,
+ "changed_by_screen": {
+  "DMF0021": 1,
+  "DMF0042": 2
+ },
+ "transitions": {
+  "COND/COND → COND/COND": 2,
+  "Y/COND → Y/COND": 1
+ },
+ "row_diff": [],
+ "examples": [
+  "DMF0021 Sales Plan.<DYNAMIC:LOOP>: RULES:[{\"g\": \"(SRCH(cboBucketType)==\\\"WEEKLY\\\" || SRCH(cboBucketType)==\\\"MONTHLY\\\") && RAW(i_EditSta → RULES:[{\"g\": \"(SRCH(cboBucketType)==\\\"WEEKLY\\\" || SRCH(cboBucketType)==\\\"MONTHLY\\\") && RAW(i_EditSta",
+  "DMF0042 Biz Plan.MEASURE: RULES:[{\"g\": \"SRCH(cboBucketType)==\\\"MONTHLY\\\" && !(SELF~\\\"^M_\\\")\", \"lock\": \"Y\", \"ref\": \"EditButton: → RULES:[{\"g\": \"SRCH(cboBucketType)==\\\"MONTHLY\\\" && !(SELF~\\\"^M_\\\")\", \"lock\": \"Y\", \"ref\": \"EditButton:",
+  "DMF0042 Biz Plan.<DYNAMIC:LOOP>: RULES:[{\"g\": \"SRCH(cboBucketType)==\\\"MONTHLY\\\" && !(SELF~\\\"^M_\\\")\", \"lock\": \"Y\", \"ref\": \"EditButton: → RULES:[{\"g\": \"SRCH(cboBucketType)==\\\"MONTHLY\\\" && !(SELF~\\\"^M_\\\")\", \"lock\": \"Y\", \"ref\": \"EditButton:"
+ ],
+ "unknown_before": 80,
+ "raw_rules_before": 212,
+ "raw_atoms_before": 868,
+ "loop_approx_before": 51,
+ "unresolved_before": 2,
+ "unknown_after": 80,
+ "raw_rules_after": 212,
+ "raw_atoms_after": 817,
+ "loop_approx_after": 51,
+ "unresolved_after": 2
+}

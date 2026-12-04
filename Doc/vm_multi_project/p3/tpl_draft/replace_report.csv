@@ -27,6 +27,7 @@ Doc/_rules_v2/hooks/search-condition-asis-tobe-catalog.md,screen.SCP0084,SCP0084
 Doc/_rules_v2/hooks/search-condition-asis-tobe-catalog.md,screenPrefix.SCP,SCP,15,1 5 8 9 17 22 29 30 70 123 125 127 141 149
 Doc/_rules_v2/hooks/search-condition-asis-tobe-catalog.md,screenPrefix.SSP,SSP,11,22 29 30 70 125 127 141 142 149
 Doc/_rules_v2/hooks/sp-cursor-name-response-key.md,dbTable.SCM_ADM_PROC_M,SCM_ADM_PROC_M,1,104
+Doc/_rules_v2/hooks/sp-cursor-name-response-key.md,dbTable.SCM_COM_SQL_LOG,SCM_COM_SQL_LOG,1,105
 Doc/_rules_v2/hooks/sp-cursor-name-response-key.md,screen.DMF0008,DMF0008,9,5 14 17 18 27 87 139 140 141
 tools/Harness/prompts/vmo_work_chkspeed.md,asisSrcRoot,GSCM,1,22
 tools/Harness/prompts/vmo_work_chkspeed.md,beRoot,nscm-be,1,22
@@ -99,9 +100,9 @@ tools/Harness/rules/_candidates.md,screenPrefix.SSP,SSP,12,71 73 77 82 92 94 98 
 tools/Harness/rules/app_level_scope.csv,screen.SCP0111,SCP0111,2,2 3
 tools/Harness/rules/edit_meta_rule.csv,feRoot,nscm-fe,2,2 3
 tools/Harness/rules/edit_meta_rule.csv,screen.SCP0104,SCP0104,2,2 3
-tools/Harness/rules/improve_discover_ignore.csv,screen.SCP0005,SCP0005,1,7
+tools/Harness/rules/improve_discover_ignore.csv,screen.SCP0005,SCP0005,0,
 tools/Harness/rules/sp_replaced.csv,screen.SCP0016,SCP0016,2,2
-tools/Harness/rules/vmo_work_areas.csv,asisSrcRoot,GSCM,1,26
+tools/Harness/rules/vmo_work_areas.csv,asisSrcRoot,GSCM,1,28
 tools/Harness/rules/vmo_work_areas.csv,beRoot,nscm-be,1,17
 tools/Harness/rules/vmo_work_areas.csv,feRoot,nscm-fe,1,16
 tools/Harness/rules/vmo_work_areas.csv,screen.SCP0005,SCP0005,1,8

@@ -1,0 +1,126 @@
+{
+  "id": "20261203135609_SELF",
+  "at": "2026-12-03T13:56:09+09:00",
+  "ms": 1796273769317,
+  "source": "self",
+  "status": "applied",
+  "sig": "게이트 n code_same_as_pn 확인 기준 갱신",
+  "title": "게이트 5 code_same_as_p0 확인 기준 갱신",
+  "evidence": "Doc/vm_multi_project/p1/gate5_ledger.json code_same_as_p0 가 tools/Harness/verify/ledger.py p0_sha256 ce9e89aa… 와 비교함. 이번 --out 추가로 ledger.py 해시가 바뀜",
+  "targets": [
+    "Doc/vm_multi_project/p1/gate5_ledger.json"
+  ],
+  "before_after": "P0 코드 해시 비교 → 생성 행 비교만으로 판정(또는 P0 기준 해시를 이번 판으로 갱신)",
+  "verify": "python -u Doc/vm_multi_project/p1/gate5_out_20261203.py → 지금 row_diff_total 0. 이 변경만으로 달라지는 기대값 = code_same_as_p0 의 ledger.py same true 복귀(반영 전 미측정)",
+  "rollback": "gate5_ledger.json 원복",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 프로젝트 도입(멀티 프로젝트) → 지금 BATCH JOB B20261203_045209 에 더함"
+    },
+    {
+      "at": "2026-12-03T19:56:20+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T19:58:06+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 69개 파일 통과, 시험 195/195개 파일 통과(PASS 4681, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:54:20), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1956"
+    },
+    {
+      "at": "2026-12-03T19:58:12+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T20:00:14+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T20:00:14+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 19:58:33 반영 전: row_diff_total 0, ledger.py 지금 해시 0d578620f1e4… 와 P0 기준 해시 ce9e89aaae5a… 가 달라 same false. 2026-12-03 19:59:24 반영 뒤: row_diff_total 0. JSON 파싱 성공. ledger.py p0_sha256 = 지금 해시라 same True. pass True · 변경 15개 파일 · 대상 목록 밖 변경 7개: Doc/vm_multi_project/p3/tpl_draft/rows/manifest_rows.json, Doc/vm_multi_project/p3/tpl_draft/rows/quick.json, Doc/vm_multi_project/p3/tpl_draft/rows/user_checks.json, Doc/vm_multi_project/p3/tpl_draft/rows/user_rules.json, tools/VibeManager/CHANGELOG.md, tools/VibeManager/orchestra.js",
+      "log": ".vibe\\logs\\2026-12-03T19-58-13_20261203135609SELF_claude_orch.log",
+      "sec": 114,
+      "costUsd": 0.6530255,
+      "files": [
+        "Doc/e2e/specs/eg_popup.spec.ts",
+        "Doc/vm_multi_project/p0/asset_class.csv",
+        "Doc/vm_multi_project/p1/gate5_ledger.json",
+        "Doc/vm_multi_project/p3/layers/quick/rows_BASE-TPL.json",
+        "Doc/vm_multi_project/p3/layers/quick/rows_BASE.json",
+        "Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/make_rows_draft.py",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/manifest_rows.json",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/quick.json",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/user_checks.json",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/user_rules.json",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/vibe-ctx.js",
+        "_artifacts/_diagnostics/self_20261203151457/before.json"
+      ]
+    },
+    {
+      "at": "2026-12-03T20:11:57+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 69개 파일 통과, 시험 195/195개 파일 통과(PASS 4683, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202160031_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796295352319,
+  "autoFp": "53a4d772fa",
+  "applyStartMs": 1796295492165,
+  "aiEndMs": 1796295607099,
+  "verifyJudge": {
+    "at": "2026-12-03T20:00:13+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261203_self1956",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796295613963,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p1/gate5_out_20261203.py. 반영 전(19:58:33~19:58:58) row_diff_total 0, 반영 뒤(19:59:24~19:59:49) row_diff_total 0. SCP0005 1357/1357, DMF0042 2685/2685, SSP0014 1068/1068, exit 0, header_same true, live_unchanged true. code_same_as_p0 의 ledger.py same: 반영 전 false(sha256sum 0d578620… ≠ p0 ce9e89aa…) → 반영 뒤 true(json 검사 출력 'ledger.py same True recorded True pass True judge False')"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p1/gate5_ledger.json"
+    ],
+    "verify_result": "2026-12-03 19:58:33 반영 전: row_diff_total 0, ledger.py 지금 해시 0d578620f1e4… 와 P0 기준 해시 ce9e89aaae5a… 가 달라 same false. 2026-12-03 19:59:24 반영 뒤: row_diff_total 0. JSON 파싱 성공. ledger.py p0_sha256 = 지금 해시라 same True. pass True",
+    "note": "method 를 '생성 행 비교만으로 판정'으로 바꾸고 method_changed 에 바꾼 이유와 시각을 적음. code_same_as_p0 에 judge false(참고 기록)를 넣음. ledger.py p0_sha256 은 --out 추가 판 0d578620… 로 갱신하고 이전 값 ce9e89aa…(커밋 6a9a2775f)은 prev_p0_sha256 으로 남김. gate5_out_check 블록에 이번 측정 결과를 적음. facts_lockrules.py 는 다른 개선안 20261201181728_SELF_2 가 고치는 파일이라 12-02 값 그대로 둠(지금 해시 83bf6958…). 임시 출력 파일 2개는 지움. 걸린 시간 19:58:33~19:59:50, 그중 검증 스크립트 2회 실행이 1회 25초"
+  },
+  "snap": "prop_20261203135609_SELF",
+  "earlyClosed": "2026-12-03T20:00:14+09:00"
+}

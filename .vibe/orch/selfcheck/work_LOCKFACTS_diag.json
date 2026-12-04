@@ -137,8 +137,8 @@
    "at": "2026-11-28 14:45:13"
   },
   "S16|A|LOCKFACTS|L2|siMain.GetColumnTag(e.Column) == siMain.GetColumnTag(siMain.G": {
-   "rows": 6,
-   "at": "2026-11-28 14:45:13"
+   "rows": 12,
+   "at": "2026-12-04 04:00:17"
   },
   "S16|A|LOCKFACTS|L2|siMain.GetMaxRowIndex() > N": {
    "rows": 8,
@@ -387,12 +387,40 @@
   "S16|A|LOCKFACTS|L2|fps.ActiveSheet.Columns.Get(fps.ActiveSheet.GetColumnFromTag(": {
    "rows": 2,
    "at": "2026-12-03 04:22:18"
+  },
+  "S16|A|LOCKFACTS|L2|e.Column == siMain.GetColumnIndex(DefColumns.Customer)": {
+   "rows": 6,
+   "at": "2026-12-04 04:00:17"
+  },
+  "S16|A|LOCKFACTS|L2|e.Column == siMain.GetColumnIndex(DefColumns.CustomerN)": {
+   "rows": 6,
+   "at": "2026-12-04 04:00:17"
+  },
+  "S16|A|LOCKFACTS|L2|e.Column == siMain.GetColumnIndex(DefColumns.Team)": {
+   "rows": 6,
+   "at": "2026-12-04 04:00:17"
+  },
+  "S16|A|LOCKFACTS|L2|e.Column == siMain.GetColumnIndex(DefColumns.Measure)": {
+   "rows": 3,
+   "at": "2026-12-04 04:00:17"
+  },
+  "S16|A|LOCKFACTS|L2|e.Column == siMain.GetColumnIndex(DefColumns.ScmSiteIdN)": {
+   "rows": 3,
+   "at": "2026-12-04 04:00:17"
+  },
+  "S16|A|LOCKFACTS|L2|iCol == siMain.GetColumnIndex(DefColumns.ScmSiteIdN)": {
+   "rows": 3,
+   "at": "2026-12-04 04:00:17"
+  },
+  "S16|A|LOCKFACTS|L3|SSP0046 EditButton 근사 칸 범위": {
+   "rows": 3,
+   "at": "2026-12-04 04:00:17"
   }
  },
- "lastMs": 1796239338906,
- "lastAt": "2026-12-03 04:22:18",
+ "lastMs": 1796324417764,
+ "lastAt": "2026-12-04 04:00:17",
  "lastResult": "개선안 3건",
- "summary": "항목 8개 = 원인 8개. 올린 원인 3개: SSP0046 SHIP_FROZEN 0 이상 근거 누락(L1), 수정 모드 전환 뒤 행 상태 칸 숨김 검사(L2), 행 추가 직후 GetMaxRowIndex() > 0(L2).\n남은 원인: L2|siMain.ActiveSheet.Cells[iRow, iCol].Text != \"\" · L3|DMF0044 EditButton 근사 칸 범위 · L3|SSP0023 EditButton 근사 칸 범위 · L2|(i + N) % N == N · L2|_division_type == N\n미확인: SCP0104 Insert_Row_Assign:5421 RAW(_division_type == 0) 는 T755 sheet_value_atom 이 시트별 기대에서 접지만 lock_rules.csv cond 에는 RAW 로 남음. lockfacts_scan.py 가 lock_rules cond 를 세는지 미확인. SCM_MST_SITE.SHIP_FROZEN 음수 0행은 DMF0045 11-30 22:40 측정값을 씀(이번에 재지 않음).",
+ "summary": "항목 8개 = 원인 3개(DMF0003 콤보 변경·붙여넣기 바뀐 칸 검사 6항목 27건, DMF0006 더블클릭 칸 검사 1항목 12건, SSP0046 수정 버튼 FrozenCnt 칸 범위 1항목 3건)\n남은 원인: 없음. 3원인 모두 이벤트 칸(e.Column, iCol)이나 행 값과 제목 SP 칸 순서로 정해져 화면 값으로 평가할 재료가 없어 예외 목록 개선안으로 올림. facts_lockrules.py, condeval.ts 는 고치지 않음. DMF0003 은 19행 끝 \\b 때문에 숫자로 끝나는 칸(ScmSiteId40, Customer40)이 빠졌고 Team, Customer, Measure 는 패턴에 없었음. 반영 전 측정 = 03:58 읽기 전용 시뮬레이션(lockfacts_scan.raw_atoms 와 같은 일치 방식, 전 화면 lock_rules.csv). lockfacts_scan.py 는 출력 파일을 써서 실행하지 않음. 끝나지 않은 개선안 중 원인과 대상이 같은 안 없음(20261203201151_SELF, 20261203201152_SELF, 20261204001506_SELF 는 원인 다름).",
  "left": {
   "S16|A|LOCKFACTS|L2|siMain.ActiveSheet.Cells[iRow, iCol].Text != \"\"": 3,
   "S16|A|LOCKFACTS|L3|DMF0044 EditButton 근사 칸 범위": 2,
@@ -400,11 +428,5 @@
   "S16|A|LOCKFACTS|L2|(i + N) % N == N": 2,
   "S16|A|LOCKFACTS|L2|_division_type == N": 2
  },
- "remaining": [
-  "S16|A|LOCKFACTS|L2|siMain.ActiveSheet.Cells[iRow, iCol].Text != \"\"",
-  "S16|A|LOCKFACTS|L3|DMF0044 EditButton 근사 칸 범위",
-  "S16|A|LOCKFACTS|L3|SSP0023 EditButton 근사 칸 범위",
-  "S16|A|LOCKFACTS|L2|(i + N) % N == N",
-  "S16|A|LOCKFACTS|L2|_division_type == N"
- ]
+ "remaining": []
 }

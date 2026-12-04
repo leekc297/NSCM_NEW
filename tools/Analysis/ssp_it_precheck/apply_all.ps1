@@ -20,6 +20,8 @@ foreach ($v in $vq) {
 }
 "중복 확인 : 쿼리 $($vq.Count)건 · ID 중복 $($dupId.Count)건 · TO-BE SQL 중복 $($dupSql.Count)건"
 if ($dupId.Count -or $dupSql.Count) { throw "중복이 있어 중단. 1행으로 묶은 뒤 다시 실행 : ID 중복 $($dupId.Count)건($($dupId -join ', ')) · TO-BE SQL 중복 $($dupSql.Count)건($($dupSql -join ', '))" }
+# 복사 표시 지움. 5.1 은 $xl.CutCopyMode 에 0 · $false 를 넣으면 XlCutCopyMode 변환 오류라 COM 에 직접 넘김
+function Clear-CutCopy($app) { [void]$app.GetType().InvokeMember('CutCopyMode', [Reflection.BindingFlags]::SetProperty, $null, $app, @([bool]$false)) }
 $xl = New-Object -ComObject Excel.Application
 $xl.Visible = $false; $xl.DisplayAlerts = $false; $xl.ScreenUpdating = $false
 try {
@@ -40,14 +42,14 @@ try {
             $no++
             [void]$ws.Rows.Item($T + 1).Copy($ws.Rows.Item($r))
             $ws.Cells.Item($r, 1).Value2 = $no
-            for ($c = 0; $c -lt 7; $c++) { $t = [string]$row[$c]; if ($t -match '^\d+$') { $t = "'" + $t }; $ws.Cells.Item($r, $c + 2).Value2 = $t }   # 단위 40 은 문자로(테스트케이스 시트와 같게)
+            for ($c = 0; $c -lt 7; $c++) { [string]$txt = [string]$row[$c]; if ($txt -match '^\d+$') { $txt = "'" + $txt }; $ws.Cells.Item($r, $c + 2).Value2 = [string]$txt }   # 단위 40 은 문자로(테스트케이스 시트와 같게). $T(행 번호)와 대소문자만 달라 같은 변수가 되므로 이름을 $txt 로 씀
             $ws.Cells.Item($r, 10).Value2 = '-'
             [void]$ws.Rows.Item($r).AutoFit(); $r++
         }
         if ($si -lt $d.sections.Count) { [void]$ws.Rows.Item($T + 2).Copy($ws.Rows.Item($r)); $r++ }
     }
     [void]$ws.Range("$($T):$($T + 2)").EntireRow.Delete()
-    $xl.CutCopyMode = 0
+    Clear-CutCopy $xl
     "사전점검 : 케이스 $($no)건 · 마지막 행 $($r - 1)"
     # ── 2. 목록별쿼리 시트 = 검증쿼리 복사본(서식 · 폭 그대로) ───────────────────
     $q = $wb.Worksheets.Item('검증쿼리')
@@ -71,8 +73,8 @@ try {
     $lastVq = $r - 1; $r++
     $noteRow = 0; for ($k = 34; $k -le 60; $k++) { if (([string]$q.Cells.Item($k, 1).Value2).StartsWith('※')) { $noteRow = $k; break } }
     if (-not $noteRow) { throw '검증쿼리 시트 안내 줄을 찾지 못함' }
-    foreach ($t in @($Note1, $Note2)) { [void]$q.Rows.Item($noteRow).Copy(); [void]$n.Rows.Item($r).PasteSpecial(-4122); $n.Cells.Item($r, 1).Value2 = [string]$t; $r++ }
-    $xl.CutCopyMode = 0
+    foreach ($txt in @($Note1, $Note2)) { [void]$q.Rows.Item($noteRow).Copy(); [void]$n.Rows.Item($r).PasteSpecial(-4122); $n.Cells.Item($r, 1).Value2 = [string]$txt; $r++ }
+    Clear-CutCopy $xl
     [void]$n.Activate(); $w = $xl.ActiveWindow; $w.FreezePanes = $false; $w.ScrollRow = 1; $w.ScrollColumn = 1; [void]$n.Range('A2').Select(); $w.FreezePanes = $true; [void]$n.Range('A1').Select()
     "$NEWQ : 쿼리 $($vq.Count)건(행 2 ~ $lastVq) · 안내 2줄 · 위치 = $NEW 다음"
     # ── 3. 목록 시트 = 목록별쿼리 복사본에서 SQL 2열 · 안내 줄을 뺀 5열. 목록별쿼리 앞 ───

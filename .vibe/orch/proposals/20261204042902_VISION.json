@@ -1,0 +1,95 @@
+{
+  "id": "20261204042902_VISION",
+  "at": "2026-12-04T04:29:02+09:00",
+  "ms": 1796326142299,
+  "source": "vision",
+  "status": "pending",
+  "sig": "ln|useraxis|cpumetricmismatch",
+  "title": "개념 재정립: VMO CPU 사용량 측정 원천을 Windows 성능 카운터 하나로 모으고 1초 값과 30초 평균을 나눠 표시, 입장 판단은 평균",
+  "evidence": ".vibe/orch/cpu_check.jsonl 112행(12-03 04:25Z~18:54Z): vmoCpu - winTime 중앙값 +5, 범위 -19~+66, winTime 50 미만 15행(예 17:54:48Z 83 대 41), winUtility 100 초과 94행. orch-state.js:169-176 os.cpus 2초 1개, 180-181 측정 구간 2,557~16,343ms 5/7건, 182 비교 카운터 정정, 187 80 이상만 기록. run_verify.py:2533-2538 Get-Counter 1초 3회 평균. orchestra.js:1259 주석은 '작업관리자 = % Processor Utility' 로 남음 · 진단 사다리 묶음 L4|useraxis|cpuMetricMismatch · 문서 .vibe/orch/vision/concept_20261204_L4_useraxis_cpuMetricMismatch.md",
+  "targets": [
+    "tools/VibeManager/orch-state.js",
+    "tools/VibeManager/orchestra.js",
+    "tools/VibeManager/orch-jarvis.js",
+    "tools/VibeManager/job-runner.js",
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/Harness/verify/run_verify.py",
+    "tools/Harness/harness.json",
+    "tools/VibeManager/cpu-sampler.js",
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/user_checks.json"
+  ],
+  "before_after": "지금: 확장 호스트가 2초마다 os.cpus 로 잰 값 1개를 상황판 표시와 VMO 입장 판단에 쓰고, CheckList 입장은 run_verify 가 따로 잰 3초 평균을 씀. → 새: 별도 수집 프로세스가 Windows % Processor Time 1초 값을 파일로 남기고, 상황판은 '지금(1초)' 과 '30초 평균' 을 측정 시각과 같이 보이며, VMO, VMW, CheckList 입장 판단은 같은 파일의 30초 평균을 씀.",
+  "verify": "단계 1 뒤: python 으로 .vibe/orch/cpu_check.jsonl 의 새 1초 값과 typeperf 같은 초 값 차이 집계, 기대 = 1시간 차이 0. 지금 잰 값 = vmoCpu - winTime 중앙값 +5, 범위 -19~+66(112행, 80 이상 행만). 단계 4 뒤: 80 미만 포함 5분 비교 기록에서 차이 15 이상 10분 연속 0건, 기대값은 반영 전 미측정. 구문 = node --check 대상 js, node tools/VibeManager/test/run_all.js, python -m py_compile tools/Harness/verify/run_verify.py",
+  "rollback": "harness.json orch.cpuSource 를 'oscpus' 로 두면 기존 os.cpus 계산과 run_verify 자체 측정을 씀. 단계 4(기존 코드 삭제) 전까지 기존 경로 유지. 단계 4 뒤는 .vibe/orch/snap 사본으로 대상 파일 복원",
+  "impact": "core",
+  "level": "L4",
+  "levelWhy": "같은 목적 축 사용자 지적 7건(U51, U53~U58, 12-03 12:04~14:34)이 비교 기록 추가, 측정 시각 표시, 비교 카운터 정정 3번의 조치 뒤에도 이어짐. 원인이 계산식 1곳이 아니고 CPU 값의 원천 2개, 구간 3종, 측정 주체(확장 호스트 타이머)라 개념 단위로 다시 정함",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    "tools/VibeManager/cpu-sampler.js"
+  ],
+  "plain": {
+    "what": "VMO 상황판 CPU 값을 작업관리자와 같은 Windows 측정값으로 바꾸고 '지금 값' 과 '30초 평균' 을 나눠 보임. 화면을 동시에 몇 개 돌릴지 정할 때는 30초 평균을 씀. VMW, CheckList, VMO 가 같은 값을 봄.",
+    "risk": "측정 프로그램이 멈추면 CPU 가 '미측정' 으로 보이고 동시 실행이 순차로 바뀜. 평균을 쓰므로 갑자기 바빠진 경우 30초 늦게 반영됨.",
+    "undo": "환경설정 CPU 측정 방식을 예전 방식으로 바꾸면 지금처럼 돌아감. 예전 코드는 마지막 단계 전까지 남겨 둠."
+  },
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "orch-state.js",
+        "fn": "sampleCpu"
+      },
+      {
+        "file": "orch-state.js",
+        "fn": "cpuCheck"
+      },
+      {
+        "file": "orch-state.js",
+        "fn": "load"
+      },
+      {
+        "file": "orchestra.js",
+        "fn": "cpuWhen"
+      },
+      {
+        "file": "orchestra.js",
+        "fn": "aLoad"
+      },
+      {
+        "file": "job-runner.js",
+        "fn": "admit"
+      },
+      {
+        "file": "orch-selfcheck.js",
+        "fn": "loadOk"
+      },
+      {
+        "file": "run_verify.py",
+        "fn": "load_now"
+      }
+    ],
+    "events": [
+      {
+        "type": "cpu_check.jsonl",
+        "noRunId": false,
+        "running": false
+      }
+    ],
+    "unparsed": [
+      "사용자 지적 cpuMetricMismatch"
+    ]
+  },
+  "kind": "fix",
+  "park": {
+    "group": "기능 추가",
+    "at": "2026-12-04 04:29:22",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801510162112,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

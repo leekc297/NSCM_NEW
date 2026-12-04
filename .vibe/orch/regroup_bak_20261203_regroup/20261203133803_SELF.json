@@ -1,0 +1,37 @@
+{
+  "id": "20261203133803_SELF",
+  "at": "2026-12-03T13:38:03+09:00",
+  "ms": 1796272683925,
+  "source": "self",
+  "status": "pending",
+  "sig": "vibe ctx.js rulesdir 기본 rules 표기 정리",
+  "title": "vibe-ctx.js rulesDir 기본 'rules' 표기 정리",
+  "evidence": "tools/VibeManager/vibe-ctx.js:9 주석 'rulesDir 기본 'rules' = package.json 기본값 그대로', 180행 val('rulesDir', 'rules', t('Harness/rules'))",
+  "targets": [
+    "tools/VibeManager/vibe-ctx.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_vibe_ctx.js",
+    "tools/VibeManager/test/t_vm_projects.js"
+  ],
+  "before_after": "주석의 기본값 'rules' → 'tools/Harness/rules'. 180행 두 번째 인자의 뜻(project.json 키인지 기본값인지) 확인 뒤 결정",
+  "verify": "반영 전 미측정. 확인 명령 node -e 로 vibe-ctx 경로 계산 rulesDir 출력",
+  "rollback": "vibe-ctx.js 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202120659_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_vibe_ctx.js",
+    "tools/VibeManager/test/t_vm_projects.js"
+  ],
+  "autoWaitMs": 1796288491888,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

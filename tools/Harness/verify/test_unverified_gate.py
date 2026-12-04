@@ -88,5 +88,23 @@ wled([G[0], dict(G[1], result='PASS')])
 rc, o = g(); chk('T824 DB MODE, FE 가이드 있음 → 통과, 미검증 그대로라고 보고', rc == 0 and 'T-9c47fb04' in o and '미검증 그대로' in o, o.strip()[:120])
 rows_, _ = U.wl_read(mid); chk('T824 가이드 행 판정은 ERROR, 상태는 열림 그대로', rows_[0]['state'] == 'open' and rows_[0]['result'] == 'ERROR')
 U.repair_scope = lambda: 'DB_FE'; rc, o = g(); chk('T824 UI/DB MODE → 열린 행으로 셈', rc == 1 and 'T-9c47fb04' in o); U.repair_scope = sv_scope
+# 2026-12-03 개선안 20261202042754_INC_2: 화면선행(선행 FAIL 연결)·사람(결정 등록) 행의 닫는 경로
+for f in ('unverified_worklist.csv', 'unverified_worklist.json', 'row_keys.json', '_unverified_decisions.md'):
+    try: os.remove(os.path.join(vd, f))
+    except OSError: pass
+H = [{'row_id': 'V-dd000001', 'source': 'RULE', 'rule_id': 'H2', 'target': 'W_ 칸', 'result': 'ERROR', 'evidence': '[선행 결함 V-ee000001] 체크박스 기능 보완 뒤 측정'},
+     {'row_id': 'V-ee000001', 'source': 'RULE', 'rule_id': 'C1', 'target': '체크박스 Week', 'result': 'ERROR', 'evidence': '측정 전'},
+     {'row_id': 'V-ff000001', 'source': 'RULE', 'rule_id': 'S1', 'target': '스냅샷', 'result': 'ERROR', 'evidence': '골든 없음'}]
+wled(H); sv_scope = U.repair_scope; U.repair_scope = lambda: 'DB_FE'
+ht = [dict(H[0], **{'class': '선행결함', 'actor': '보완', 'remedy': ''}), dict(H[2], **{'class': '스냅샷', 'actor': '사람', 'remedy': ''})]
+m = U.worklist_sync(mid, ht, H, {'mode': 'full', 'at': 'T10'})
+rc, o = g(); chk('화면선행 행, 선행 행 FAIL 아님 · 사람 행, 결정 없음 → 열린 행 2로 셈', m['open'] == 2 and rc == 1 and 'V-dd000001' in o and 'V-ff000001' in o, o.strip()[:120])
+wled([H[0], dict(H[1], result='FAIL'), H[2]])
+rc, o = g(); chk('화면선행 행, 선행 행 FAIL → 막지 않음, 사람 행은 그대로 셈', rc == 1 and 'V-dd000001' not in o and 'V-ff000001' in o, o.strip()[:120])
+open(os.path.join(vd, '_unverified_decisions.md'), 'w', encoding='utf-8').write(chr(10).join(['| 결정 | 정할 내용 | 행 수 | 행 ID | 권장안 | 근거 경로:줄 |', '|---|---|---|---|---|---|', '| D1 | 스냅샷 골든 승인 | 1 | V-ff000001 | 승인 | cs:1 |']) + chr(10))
+rc, o = g(); chk('사람 행, 결정 목록 등록 → 열린 행 0 → 통과', rc == 0, o.strip()[:120])
+rows_, _ = U.wl_read(mid); chk('두 행 판정은 ERROR, 상태는 열림 그대로', all(w['state'] == 'open' and w['result'] == 'ERROR' for w in rows_ if w['row_id'] in ('V-dd000001', 'V-ff000001')))
+wled([H[0], H[1], H[2]]); rc, o = g(); chk('선행 행이 FAIL 에서 ERROR 로 바뀌면 다시 셈', rc == 1 and 'V-dd000001' in o)
+U.repair_scope = sv_scope
 shutil.rmtree(vd)
 print('ALL PASS' if ok else 'SOME FAIL')

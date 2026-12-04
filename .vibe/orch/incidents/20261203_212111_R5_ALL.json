@@ -1,0 +1,33 @@
+{
+  "id": "20261203_212111_R5_ALL",
+  "at": "2026-12-03T21:21:11+09:00",
+  "ms": 1796300471265,
+  "rule": "R5",
+  "ruleName": "진행 없음",
+  "title": "창 다시 로드로 끊긴 실행 1건(알림)",
+  "screen": "",
+  "sig": "R5|reloadcut|26128",
+  "count": 1,
+  "repeat": null,
+  "detail": "Claude 개선안 반영 NONNEG_COLS 에 SSP0046 SHIP_FROZEN 추가(편집 버튼 563, 574 시작 칸 하한 풀기) · 시작 21:19",
+  "evidence": {
+    "owner": 26128,
+    "runs": [
+      {
+        "what": "claude",
+        "screen": "",
+        "label": "개선안 반영 NONNEG_COLS 에 SSP0046 SHIP_FROZEN 추가(편집 버튼 563, 574 시작 칸 하한 풀기)",
+        "log": ""
+      }
+    ]
+  },
+  "status": "resolved",
+  "notice": true,
+  "actions": [
+    {
+      "at": "2026-12-03T21:21:11+09:00",
+      "by": "VMO",
+      "what": "알림(사건 아님). Claude 조치 없음"
+    }
+  ]
+}

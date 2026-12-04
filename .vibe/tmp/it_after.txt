@@ -1,0 +1,9 @@
+PASS orchestra.js 에 function tsOf 줄 있음 
+PASS orchestra.js 에 function incLast 줄 있음 
+PASS 조치 없는 사건 incLast = 발생 시각(>= 1795139754000) 1795139754000
+PASS ms 만 있는 사건 = ms 
+PASS 조치 시각이 더 늦으면 조치 시각 
+PASS workbench.js postIncidents 줄 있음 
+PASS postIncidents 항목에 'ms:' 있음 
+PASS postIncidents 항목에 'lastMs:' 있음 
+ALL PASS

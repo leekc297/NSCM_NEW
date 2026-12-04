@@ -7,9 +7,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 361,
-  "at": "2026-12-02T05:50:45.983Z",
-  "user": "crjung",
+  "dur": 165,
+  "at": "2026-12-03T13:20:18.135Z",
+  "user": "bindy122678",
   "test": "Excel 다운로드 내용(H7)"
  },
  {
@@ -20,22 +20,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 280,
-  "at": "2026-12-02T05:50:45.996Z",
-  "user": "crjung",
-  "test": "Excel 다운로드 내용(H7)"
- },
- {
-  "menu": "SSP0046",
-  "sheet": "spreadTitle",
-  "btn": "SEARCH",
-  "url": "http://127.0.0.1:5173/api/SSP0046/spreadTitle/SEARCH/call-proc",
-  "postData": "{\"startYyyymmdd\":\"20261202\",\"endYyyymmdd\":\"20270126\",\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\"}",
-  "status": 200,
-  "rows": 84,
-  "dur": 169,
-  "at": "2026-12-02T05:50:49.109Z",
-  "user": "crjung",
+  "dur": 202,
+  "at": "2026-12-03T13:20:18.183Z",
+  "user": "bindy122678",
   "test": "Excel 다운로드 내용(H7)"
  },
  {
@@ -46,9 +33,22 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"81\"}",
   "status": 200,
   "rows": 16,
-  "dur": 546,
-  "at": "2026-12-02T05:50:49.112Z",
-  "user": "crjung",
+  "dur": 101,
+  "at": "2026-12-03T13:20:21.286Z",
+  "user": "bindy122678",
+  "test": "Excel 다운로드 내용(H7)"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "spreadTitle",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/spreadTitle/SEARCH/call-proc",
+  "postData": "{\"startYyyymmdd\":\"20261203\",\"endYyyymmdd\":\"20270127\",\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\"}",
+  "status": 200,
+  "rows": 84,
+  "dur": 114,
+  "at": "2026-12-03T13:20:21.333Z",
+  "user": "bindy122678",
   "test": "Excel 다운로드 내용(H7)"
  },
  {
@@ -56,12 +56,12 @@
   "sheet": "Pack Biz",
   "btn": "SEARCH",
   "url": "http://127.0.0.1:5173/api/SSP0046/Pack%20Biz/SEARCH/call-proc",
-  "postData": "{\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\",\"teamId\":\"ALL\",\"customer\":\"ALL\",\"scmSiteId\":\"ALL\",\"plantSiteId\":\"ALL\",\"projectCode\":\"\",\"itemId\":\"\",\"fromYyyymmdd\":\"20261202\",\"toYyyymmdd\":\"20270126\"}",
+  "postData": "{\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\",\"teamId\":\"ALL\",\"customer\":\"ALL\",\"scmSiteId\":\"ALL\",\"plantSiteId\":\"ALL\",\"projectCode\":\"\",\"itemId\":\"\",\"fromYyyymmdd\":\"20261203\",\"toYyyymmdd\":\"20270127\"}",
   "status": 200,
   "rows": 464,
-  "dur": 4850,
-  "at": "2026-12-02T05:50:53.791Z",
-  "user": "crjung",
+  "dur": 2820,
+  "at": "2026-12-03T13:20:23.997Z",
+  "user": "bindy122678",
   "test": "Excel 다운로드 내용(H7)"
  }
 ]

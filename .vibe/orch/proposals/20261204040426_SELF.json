@@ -1,0 +1,45 @@
+{
+  "id": "20261204040426_SELF",
+  "at": "2026-12-04T04:04:26+09:00",
+  "ms": 1796324666050,
+  "source": "self",
+  "status": "pending",
+  "sig": "검증 도구 자가 시험 추가를 맡는 작업 영역 selftest 신설 탐지기 진단 지시 영역 행 발굴 dn 는 이 영역으로 넘김",
+  "title": "검증 도구 자가 시험 추가를 맡는 작업 영역 SELFTEST 신설(탐지기, 진단 지시, 영역 행), 발굴 D4 는 이 영역으로 넘김",
+  "evidence": "입력 D4|selftest count 64(scanAt 2026-12-04 03:54:34). 12-04 측정: tools/Harness/verify 의 main 있는 도구 190개 중 --selftest 없음 69개. 64개 중 54개는 12-03 11시 파일 시각만 바뀌고 HEAD(403a1d74e, 12-03 09:52) 와 내용 같음. 3일 안 백업 커밋 3개 기준 내용 변경 63개, HEAD 뒤 내용 변경과 새 파일 10개(align_check, asis_live, asis_live_ingest, checker_regress, judge, make_test_report, snap_expect, test_decide_reapply, timing_report, verify_if_stale). 11-27 진단 기록 work_DISCOVER_diag.json:23 'S16|A|DISCOVER|D4|selftest' rows 24 → 지금 64. DISCOVER 진단은 원인 1개에 개선안 1건이라 묶음 1개(64 파일)가 줄지 않음. VERIFY 영역 toolhealth_scan.py T1~T6 은 자가 시험 '실패'(T4)만 보고 '없음'은 보지 않음(toolhealth_scan.py:9-15).",
+  "targets": [
+    "tools/Harness/verify/selftest_scan.py",
+    "tools/Harness/prompts/vmo_work_selftest.md",
+    "tools/Harness/rules/selftest_scan_ignore.csv",
+    "tools/Harness/rules/vmo_work_areas.csv",
+    "tools/Harness/verify/improve_discover.py",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: improve_discover.py:295-301 d4_selftest 가 파일 시각 3일 기준으로 자가 시험 없는 도구 전부를 묶음 1개(D4|selftest)로 올리고, 진단 1회에 개선안 1건이라 64개가 계속 남음. 후: selftest_scan.py 가 tools/Harness/verify/*.py 중 main 있고 3000자 넘고 --selftest 없는 도구를 파일마다 묶음(S1|<파일>)으로 올리고, 우선순위 = HEAD 뒤 내용 변경(git diff --ignore-cr-at-eol HEAD, 새 파일 포함) → 3일 안 커밋 내용 변경 → 나머지. 파일 시각만 바뀐 것은 내용 변경으로 세지 않음. 진단 지시 vmo_work_selftest.md = 1회 3파일, DB 접속, 사내 DB, 저장소 쓰기 없는 고정 표본 시험, '--selftest ALL PASS' 출력, 예외는 selftest_scan_ignore.csv(근거 파일:줄 있는 것만). vmo_work_areas.csv 에 VERIFY 행 앞으로 SELFTEST 행 추가(path_regex ^tools/Harness/verify/selftest_scan\\.py$|^tools/Harness/prompts/vmo_work_selftest\\.md$|^tools/Harness/rules/selftest_scan_ignore\\.csv$, status covered, scan_cmd selftest_scan.py). improve_discover.py DETECTORS 에서 d4_selftest 를 빼고 머리 설명 D4 줄에 'SELFTEST 영역으로 넘김(selftest_scan.py)'을 적음. 자가 시험에 D4 0건 확인 추가.",
+  "verify": "python tools/Harness/verify/selftest_scan.py --selftest → ALL PASS(새 파일, 반영 전 없음). python tools/Harness/verify/selftest_scan.py → 반영 전 미측정(새 도구). 기대 = 묶음 69개(12-04 측정 자가 시험 없는 도구 수), 우선순위 1단계 10개. python tools/Harness/verify/improve_discover.py → D4 묶음 반영 전 1(64파일) → 반영 뒤 0. python tools/Harness/verify/improve_discover.py --selftest → ALL PASS 유지. python tools/Harness/verify/engine_selfcheck.py PASS.",
+  "rollback": "새 파일 3개 삭제, vmo_work_areas.csv SELFTEST 행 삭제, improve_discover.py DETECTORS 에 d4_selftest 다시 넣고 설명 줄 되돌림, _checker_defects.md 새 T행과 _ENGINE_MASTER.md 추가 줄 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    "tools/Harness/verify/selftest_scan.py",
+    "tools/Harness/prompts/vmo_work_selftest.md",
+    "tools/Harness/rules/selftest_scan_ignore.csv"
+  ],
+  "self": true,
+  "check": "S16",
+  "selfKey": "D4|selftest",
+  "kind": "fix",
+  "park": {
+    "group": "기능 추가",
+    "at": "2026-12-04 04:21:22",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801509682032,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

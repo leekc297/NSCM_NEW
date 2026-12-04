@@ -1,0 +1,530 @@
+PASS 표본 없음 = 실패 0 [{"uid":"U14","quote":"VMW 의 좌하단 UI 목록에 명칭이 누락된 부분이 확인됩니다. UI 명칭 누락분현재 메뉴에서 찾아서 명칭 채워주세요.","level":"warn","what":"VMW 화면 명칭 판정 못 함","detail":"메뉴 파일 없음 C:\\Users\\LG\\AppData\\Local\\Temp\\ucheck-ezKI59\\Doc\\tobefacts\\db\\menu.csv","key":"S13|U14|nomenu"},{"uid":"U27","quote":"VM 기록은 수시로 발생 되지만 VMO 의 모니터링은 지속적으로 발생 시킵니다. AI 주간한도 가져오는 기준을 변경하는 것도 하나의 방법 입니다.","level":"warn","what":"AI 주간 한도 갱신 기록 없음","detail":"C:\\Users\\LG\\AppData\\Local\\Temp\\ucheck-ezKI59\\.vibe\\orch\\ai_usage_state.json 없음 · 판정 못 함","key":"S13|U27|aiUsage|nofile"}]
+PASS U1 표시 25분 그대로 + 로그 늘어남 = 실패 
+PASS U1 Claude 단계 = 대상 아님 
+PASS U2 184분 = 경고(표시만), 20분 = 없음 
+PASS U2 체인 구간 밖 run_timing 기록(99분)은 상위 구간에서 뺌 
+PASS U2 1판 기록 없는 체인 = 체인 전체로 판정 · 1판 없음 표시 
+PASS U2 events.jsonl:2001 = 1판 310분 · 체인 전체 310분 따로 표시 CheckList SCP0028 1판 310분(목표 30분) · 체인 전체 310분
+PASS U2 새 구조 1판 40분 = 경고 · 체인 전체 200분 따로 표시 CheckList SCP0028 1판 40분(목표 30분) · 체인 전체 200분
+PASS U2 1판 25분 · 체인 전체 200분 = 판정 없음(보완 회차는 목표 밖) []
+PASS U2 측정 단계(--no-docs)는 1판 아님 = 1판 없음, 전체 200분 판정 
+PASS U2 상위 구간 = 같은 runId 단계 95분, AI 세션 40분 · 다른 runId 150분 제외 2026-12-03 22:00 끝 · CheckList · 목표 구간 = 측정 1회와 문서 1판 · 소요 상위 구간(events.jsonl N1, Doc/verify/SCP0028/run_timing.json 체인 구간 안 1건): 단계 1. CheckList 측정 95분, e2e playwright 46.2분, AI 세션 검증 보완 40분
+PASS U2 구간 기록 없음 = 미측정 
+PASS U3 조치 없는 열린 사건 150분 = 실패 
+PASS U3 자동 반영 대상 개선안 90분 미반영 = 실패(승인 대상 FE 는 제외) 
+PASS U3 상시 분석 48시간 넘게 멈춤 = 실패 
+PASS U3 U5 U7 같은 감지기 = 같은 key 1건 
+PASS U3 자기 sig R12 사건 3시간 = S13|U3|idleInc 항목 0건 
+PASS U3 다른 sig R12 사건 3시간 = 항목 1건 
+PASS U3 R12 사건 뒤 같은 지적 번호(U21) 근거 개선안 = 진행(idleInc 없음) 
+PASS U3 다른 번호(U210)·사건 전 개선안 = 진행 아님(idleInc 1건) 
+PASS U3 사건 id 를 incident 로 가진 개선안 = 진행 
+PASS U3 handler.ref 있음(개선안으로 처리 중) = idleInc 0건 
+PASS U3 handler ref 없음 + progressAt 200분 전(gap 넘음) = idleInc 1건 
+PASS U3 handler ref 없음 + progressAt 30분 전 = idleInc 0건 
+PASS U3 handler 있으면 actions 문구 대신 progressAt 으로 판정 = idleInc 1건 
+PASS U3 자기 사건(20261120_132034_R12_ALL) = handler 있어도 제외 
+PASS U3 반영 진행 중 대기 40건 = stuckProp 없음 · 대기 warn 1건(중앙값 20분) ["자동 반영 대기 40건(반영 줄 진행 중)"]
+PASS U3 시도 기록 2시간 없음 + 대기 = stuckProp fail 
+PASS U3 같은 안이 줄 맨 앞 90분(2주기 40분 넘음) = stuckProp fail ["같은 안이 줄 맨 앞에서 90분(2주기 40분 넘음) · 최근 시도 2026-12-03 22:05 · 최근 간격 중앙값 20분(간격 2개 실측)"]
+PASS U3 세션이 맡은 안(claimedBy, autoWaitMs 지금 뒤) = stuckProp 없음 
+PASS U3 맡음 기한 지난 안 = 다시 대상(fail) 
+PASS U3 멈춘 구간 합 1952초 합계 확인 
+PASS U3 15:22 재현(멈춤 6건 1952초) = propQueue warn 1건, stuckProp 0건, 멈춘 구간 33분 뺌, 중앙값 17분 [["S13|U3|propQueue","warn","최근 시도 2026-12-03 21:30 · 멈춘 구간 33분 뺌 · 최근 간격 중앙값 17분(간격 2개 실측) · 줄 맨 앞 S1 8분째 · 1. S1 15:22 재현 (90분)"]]
+PASS U3 같은 멈춤 기록 2번(창 2개) = 한 번만 뺌(33분) [["S13|U3|propQueue","warn","최근 시도 2026-12-03 21:30 · 멈춘 구간 33분 뺌 · 최근 간격 중앙값 17분(간격 2개 실측) · 줄 맨 앞 S1 8분째 · 1. S1 15:22 재현 (90분)"]]
+PASS U3 같은 입력에서 멈춤 기록 뺌 = stuckProp 1건(종전 판정), 멈춘 구간 문구 없음 [["S13|U3|stuckProp","fail","34분(최근 간격 x 2) 안에 반영 시도 기록 없음 · 최근 시도 2026-12-03 21:30 · 최근 간격 중앙값 17분(간격 2개 실측) · 줄 맨 앞 S1 41분째 · 1. S1 15:22 재현 (90분)"]]
+PASS U3 hold 안(userHold) = 대상 아님 
+PASS U3 문구가 다른 userHold 안 = 대상 아님 
+PASS U3 재진단 stop 안 = 대상 아님 
+PASS U3 문구만 있고 userHold 아닌 안 = 대상(fail) 
+PASS U3 autoApplyAll + userHold 안(반영 줄에 들어감) = 대상(fail) 
+PASS U3 autoApplyAll + 이미 시도한 userHold 안 = 대상 아님 
+PASS U3 autoApplyAll + 세션이 맡은 userHold 안 = 대상 아님 
+PASS U3 autoApplyAll + 준비 확인이 막는 세션 반영 필요 안 = 대상 아님 
+PASS U3 autoApplyAll + 준비 확인이 막는 작업 모드 안 = 대상 아님 
+PASS U3 (가) 등록 순 맨 앞이 BATCH JOB 순서 38번째, 최근 시도 있음 = stuckProp 0건, propQueue warn 1건(줄 맨 앞 Z0) [["S13|U3|propQueue","자동 반영 대기 40건(반영 줄 진행 중)","최근 시도 2026-12-03 22:08 · 최근 간격 중앙값 10분(간격 4개 실측) · 줄 맨 앞 Z0 0분째 · BATCH JOB 단계 run 190분째 · 1. Z0 안 Z0 (150분) / 2. Z1 안 Z1 (150분) / 3. Z2 안 Z2 (150분) / 4. Z3 안 Z3 (150분) / 5. Z4 안 Z4 (150분) / 6. Z5 안 Z"]]
+PASS U3 (나) 순서 맨 앞이 검증 도구 대상 + 체인 실행 중 = stuckProp 0건, 사유에 보류 1건 [["S13|U3|propQueue","자동 반영 대기 1건(지금 줄에 설 수 있는 안 없음)","최근 시도 2026-12-03 19:00 · 최근 간격 중앙값 없음, 주기 60분 기준 · 줄에 설 수 있는 안 없음 · BATCH JOB 단계 run 190분째, 체인 실행 중이라 보류 1건 · 1. T1 안 T1 (150분)"]]
+PASS U3 (나) 보류 안 다음 안이 줄 맨 앞 = stuckProp 0건, 줄 맨 앞 T2, 보류 1건 [["S13|U3|propQueue","자동 반영 대기 2건(반영 줄 진행 중)","최근 시도 2026-12-03 22:08 · 최근 간격 중앙값 10분(간격 2개 실측) · 줄 맨 앞 T2 0분째 · BATCH JOB 단계 run 190분째, 체인 실행 중이라 보류 1건 · 1. T2 안 T2 (150분) / 2. T1 안 T1 (150분)"]]
+PASS U3 (다) 사용자 확인 대기(confirm) = stuckProp 0건, propQueue warn [["S13|U3|propQueue","자동 반영 대기 2건(지금 줄에 설 수 있는 안 없음)","최근 시도 2026-12-03 21:00 · 최근 간격 중앙값 10분(간격 2개 실측) · 줄에 설 수 있는 안 없음 · BATCH JOB 단계 confirm 27분째, 줄에 서지 않은 안 2건 · 1. D1 안 D1 (150분) / 2. D2 안 D2 (150분)"]]
+PASS U3 (다) run 시작 11분, 마지막 시도 70분 전 = stuckProp 0건 [["S13|U3|propQueue","자동 반영 대기 2건(반영 줄 진행 중)","최근 시도 2026-12-03 21:59 · 최근 간격 중앙값 10분(간격 2개 실측) · 줄 맨 앞 D1 0분째 · BATCH JOB 단계 run 11분째 · 1. D1 안 D1 (150분) / 2. D2 안 D2 (150분)"]]
+PASS U3 (라) batchMode false: 대기 1건이 tools/Harness 대상 + 체인 실행 중 = stuckProp 0건, 보류 1건 [["S13|U3|propQueue","자동 반영 대기 1건(지금 줄에 설 수 있는 안 없음)","최근 시도 2026-12-03 20:05 · 최근 간격 중앙값 15분(간격 1개 실측) · 줄에 설 수 있는 안 없음 · 체인 실행 중이라 보류 1건 · 1. H1 안 H1 (150분)"]]
+PASS U3 (라) batchMode false: 체인 없음 = stuckProp fail [["S13|U3|stuckProp","자동 반영 대상인데 반영 안 된 개선안 1건","30분(최근 간격 x 2) 안에 반영 시도 기록 없음 · 최근 시도 2026-12-03 20:05 · 최근 간격 중앙값 15분(간격 1개 실측) · 줄 맨 앞 H1 0분째 · 1. H1 안 H1 (150분)"]]
+PASS U3 (라) run 단계: 대기 1건이 tools/Harness 대상 + 체인 실행 중 = stuckProp 0건, 보류 1건 [["S13|U3|propQueue","자동 반영 대기 1건(지금 줄에 설 수 있는 안 없음)","최근 시도 2026-12-03 20:05 · 최근 간격 중앙값 15분(간격 1개 실측) · 줄에 설 수 있는 안 없음 · BATCH JOB 단계 run 190분째, 체인 실행 중이라 보류 1건 · 1. H1 안 H1 (150분)"]]
+PASS U3 (라) run 단계: 체인 없음 = stuckProp fail [["S13|U3|stuckProp","자동 반영 대상인데 반영 안 된 개선안 1건","30분(최근 간격 x 2) 안에 반영 시도 기록 없음 · 최근 시도 2026-12-03 20:05 · 최근 간격 중앙값 15분(간격 1개 실측) · 줄 맨 앞 H1 0분째 · BATCH JOB 단계 run 190분째 · 1. H1 안 H1 (150분)"]]
+PASS U3 (마) 실제 순서 맨 앞 90분 그대로 = stuckProp fail [["S13|U3|stuckProp","자동 반영 대상인데 반영 안 된 개선안 2건","같은 안이 줄 맨 앞에서 90분(2주기 40분 넘음) · 최근 시도 2026-12-03 22:05 · 최근 간격 중앙값 20분(간격 2개 실측) · 줄 맨 앞 K2 90분째 · BATCH JOB 단계 run 190분째 · 1. K2 안 K2 (150분) / 2. K1 안 K1 (150분)"]]
+PASS U3 (마) 반영 중인 안이 5분 전 시작 = 맨 앞 시간 5분, stuckProp 0건 [["S13|U3|propQueue","자동 반영 대기 2건(반영 줄 진행 중)","최근 시도 2026-12-03 22:05 · 최근 간격 중앙값 20분(간격 2개 실측) · 줄 맨 앞 K2 5분째 · BATCH JOB 단계 run 190분째 · 1. K2 안 K2 (150분) / 2. K1 안 K1 (150분)"]]
+PASS U3 (마) 시도 2시간 없음 = stuckProp fail [["S13|U3|stuckProp","자동 반영 대상인데 반영 안 된 개선안 2건","40분(최근 간격 x 2) 안에 반영 시도 기록 없음 · 최근 시도 2026-12-03 20:10 · 최근 간격 중앙값 20분(간격 2개 실측) · 줄 맨 앞 K2 0분째 · BATCH JOB 단계 run 190분째 · 1. K2 안 K2 (150분) / 2. K1 안 K1 (150분)"]]
+PASS U3 반영 시작 시각(autoMs 3분 전)도 시도로 셈 = stuckProp 0건 [["S13|U3|propQueue","자동 반영 대기 2건(반영 줄 진행 중)","최근 시도 2026-12-03 22:07 · 최근 간격 중앙값 20분(간격 2개 실측) · 줄 맨 앞 K2 0분째 · BATCH JOB 단계 run 190분째 · 1. K2 안 K2 (150분) / 2. K1 안 K1 (150분)"]]
+PASS U3 (바) scope 130분 = stuckProp fail [["S13|U3|stuckProp","자동 반영 대상인데 반영 안 된 개선안 2건","BATCH JOB scope 단계 130분째(기준120분 넘음) · 최근 시도 2026-12-03 22:05 · 최근 간격 중앙값 20분(간격 2개 실측) · 줄에 설 수 있는 안 없음 · BATCH JOB 단계 scope 130분째, 줄에 서지 않은 안 2건 · 1. K1 안 K1 (150분) / 2. K2 안 K2 (150분)"]]
+PASS U3 (바) scope 100분 = warn [["S13|U3|propQueue","자동 반영 대기 2건(지금 줄에 설 수 있는 안 없음)","최근 시도 2026-12-03 22:05 · 최근 간격 중앙값 20분(간격 2개 실측) · 줄에 설 수 있는 안 없음 · BATCH JOB 단계 scope 100분째, 줄에 서지 않은 안 2건 · 1. K1 안 K1 (150분) / 2. K2 안 K2 (150분)"]]
+PASS U3 (바) intake 130분 = fail [["S13|U3|stuckProp","자동 반영 대상인데 반영 안 된 개선안 2건","BATCH JOB intake 단계 130분째(기준120분 넘음) · 최근 시도 2026-12-03 22:05 · 최근 간격 중앙값 20분(간격 2개 실측) · 줄에 설 수 있는 안 없음 · BATCH JOB 단계 intake 130분째, 줄에 서지 않은 안 2건 · 1. K1 안 K1 (150분) / 2. K2 안 K2 (150분)"]]
+PASS U3 (바) plan 130분, 체인 없음 = fail [["S13|U3|stuckProp","자동 반영 대상인데 반영 안 된 개선안 2건","BATCH JOB plan 단계 130분째(기준120분 넘음) · 최근 시도 2026-12-03 22:05 · 최근 간격 중앙값 20분(간격 2개 실측) · 줄에 설 수 있는 안 없음 · BATCH JOB 단계 plan 130분째, 줄에 서지 않은 안 2건 · 1. K1 안 K1 (150분) / 2. K2 안 K2 (150분)"]]
+PASS U3 (바) plan 130분, 체인 실행 중 = warn [["S13|U3|propQueue","자동 반영 대기 2건(지금 줄에 설 수 있는 안 없음)","최근 시도 2026-12-03 22:05 · 최근 간격 중앙값 20분(간격 2개 실측) · 줄에 설 수 있는 안 없음 · BATCH JOB 단계 plan 130분째, 줄에 서지 않은 안 2건 · 1. K1 안 K1 (150분) / 2. K2 안 K2 (150분)"]]
+PASS U3 (바) confirm 130분 = warn [["S13|U3|propQueue","자동 반영 대기 2건(지금 줄에 설 수 있는 안 없음)","최근 시도 2026-12-03 22:05 · 최근 간격 중앙값 20분(간격 2개 실측) · 줄에 설 수 있는 안 없음 · BATCH JOB 단계 confirm 130분째, 줄에 서지 않은 안 2건 · 1. K1 안 K1 (150분) / 2. K2 안 K2 (150분)"]]
+PASS U3 (바) 사용자가 멈춘(paused) scope 130분 = warn [["S13|U3|propQueue","자동 반영 대기 2건(지금 줄에 설 수 있는 안 없음)","최근 시도 2026-12-03 22:05 · 최근 간격 중앙값 20분(간격 2개 실측) · 줄에 설 수 있는 안 없음 · BATCH JOB 단계 scope 130분째, 사용자가 멈춤, 줄에 서지 않은 안 2건 · 1. K1 안 K1 (150분) / 2. K2 안 K2 (150분)"]]
+PASS U3 목록 밖 안만 대기 = warn, 사유에 목록 밖 2건 [["S13|U3|propQueue","자동 반영 대기 2건(지금 줄에 설 수 있는 안 없음)","최근 시도 2026-12-03 22:05 · 최근 간격 중앙값 20분(간격 2개 실측) · 줄에 설 수 있는 안 없음 · BATCH JOB 단계 run 130분째, BATCH JOB 목록 밖 2건 · 1. K1 안 K1 (150분) / 2. K2 안 K2 (150분)"]]
+PASS U3 준비 확인이 막는 안만 대기 = warn, 사유에 준비 확인 1건 [["S13|U3|propQueue","자동 반영 대기 1건(지금 줄에 설 수 있는 안 없음)","최근 시도 2026-12-03 19:00 · 최근 간격 중앙값 없음, 주기 60분 기준 · 줄에 설 수 있는 안 없음 · BATCH JOB 단계 run 190분째, 준비 확인 1건 · 1. M1 안 M1 (150분)"]]
+PASS U3 BATCH JOB 없음, 처음 본 대기 안 = warn [["S13|U3|propQueue","자동 반영 대기 1건(BATCH JOB 시작 전)","최근 시도 2026-12-03 20:10 · 최근 간격 중앙값 20분(간격 2개 실측) · 줄 맨 앞 N1 0분째 · 진행 중인 BATCH JOB 없음, 줄에 서지 않은 안 1건 · 1. N1 안 N1 (150분)"]]
+PASS U3 BATCH JOB 없음 90분째 = stuckProp fail [["S13|U3|stuckProp","자동 반영 대상인데 반영 안 된 개선안 1건","같은 안이 줄 맨 앞에서 90분(2주기 40분 넘음) · 최근 시도 2026-12-03 20:10 · 최근 간격 중앙값 20분(간격 2개 실측) · 줄 맨 앞 N1 90분째 · 진행 중인 BATCH JOB 없음, 줄에 서지 않은 안 1건 · 1. N1 안 N1 (150분)"]]
+PASS U3 (사) 1ms 간격 3건은 중앙값에 들지 않음(간격 3개, 중앙값 20분) [["S13|U3|propQueue","자동 반영 대기 1건(반영 줄 진행 중)","최근 시도 2026-12-03 22:05 · 최근 간격 중앙값 20분(간격 3개 실측) · 줄 맨 앞 S1 0분째 · BATCH JOB 단계 run 190분째 · 1. S1 안 S1 (150분)"]]
+PASS applyQueue 반환 칸, 읽기만 ["ready","held","blocked","outside","phase","paused","phaseMs"]
+PASS U3 ① applyQueue 없음 + run 단계, order 뒤쪽 repairOf 안이 맨 앞 90분 = stuckProp 0건, propQueue warn 1건, 줄 맨 앞 R0 [["S13|U3|propQueue","자동 반영 대기 4건(반영 줄 진행 중)","최근 시도 2026-12-03 22:08 · 최근 간격 중앙값 10분(간격 3개 실측) · 줄 맨 앞 R0 0분째 · 창 다시 로드 전(applyQueue 없음), BATCH JOB 순서로 판정 · 1. R0 안 R0 (150분) / 2. R1 안 R1 (150분) / 3. R2 안 R2 (150분) / 4. RP 안 RP (150분)"]]
+PASS U3 ② applyQueue 없음 + order 첫 안 90분 그대로 = stuckProp fail [["S13|U3|stuckProp","자동 반영 대상인데 반영 안 된 개선안 4건","같은 안이 줄 맨 앞에서 90분(2주기 20분 넘음) · 최근 시도 2026-12-03 22:08 · 최근 간격 중앙값 10분(간격 3개 실측) · 줄 맨 앞 R0 90분째 · 창 다시 로드 전(applyQueue 없음), BATCH JOB 순서로 판정 · 1. R0 안 R0 (150분) / 2. R1 안 R1 (150분) / 3. R2 안 R2 (150분"]]
+PASS U3 ③ applyQueue 없음 + batch.json 없음 = 종전 applyOrder 판정(repairOf 안 맨 앞 90분 fail) [["S13|U3|stuckProp","자동 반영 대상인데 반영 안 된 개선안 4건","같은 안이 줄 맨 앞에서 90분(2주기 20분 넘음) · 최근 시도 2026-12-03 22:08 · 최근 간격 중앙값 10분(간격 3개 실측) · 줄 맨 앞 RP 90분째 · 1. RP 안 RP (150분) / 2. R0 안 R0 (150분) / 3. R1 안 R1 (150분) / 4. R2 안 R2 (150분)"]]
+PASS U3 승인 core 안 45분, 사유 없음 = fail 1건(안 id, 경과 분) {"f":[{"uid":"U3","quote":"VMO 가 자동반영 기록이 00:59 분 이후에 어떤 것도 발생시키지 않았습니다. 이것도 왜 10분 간격으로 모니터링 해서 새로운 문제점을 도출하지 않았는지","level":"fail","what":"승인했는데 반영 시작 안 된 개선안 1건","detail":"기준 30분 · AW1 승인 AW1 (승인 뒤 45분 · pending · 사유 없음)","key":"S13|U3|approvedWait"}],"w":[]}
+PASS U3 승인 뒤 userHold, apply-failed 안 사유 없음 = fail 1건에 2건 {"f":[{"uid":"U3","quote":"VMO 가 자동반영 기록이 00:59 분 이후에 어떤 것도 발생시키지 않았습니다. 이것도 왜 10분 간격으로 모니터링 해서 새로운 문제점을 도출하지 않았는지","level":"fail","what":"승인했는데 반영 시작 안 된 개선안 2건","detail":"기준 30분 · AW2 승인 AW2 (승인 뒤 45분 · pending · 사유 없음) / AW3 승인 AW3 (승인 뒤 45분 · apply-failed · 사유 없음)","key":"S13|U3|approvedWait"}],"w":[]}
+PASS U3 사유 있고 다음 시도 전 = warn {"f":[],"w":[{"uid":"U3","quote":"VMO 가 자동반영 기록이 00:59 분 이후에 어떤 것도 발생시키지 않았습니다. 이것도 왜 10분 간격으로 모니터링 해서 새로운 문제점을 도출하지 않았는지","level":"warn","what":"승인 뒤 사유가 있어 기다리는 개선안 1건","detail":"기준 30분 · AW4 승인 AW4 (승인 뒤 45분 · pending · 사유 에이전트가 다른 조치 중 · 다음 시도 2026-12-03 22:20)","key":"S13|U3|approvedQueue"}]}
+PASS U3 waitNote 만 있음(nextMs 없음) = warn {"f":[],"w":[{"uid":"U3","quote":"VMO 가 자동반영 기록이 00:59 분 이후에 어떤 것도 발생시키지 않았습니다. 이것도 왜 10분 간격으로 모니터링 해서 새로운 문제점을 도출하지 않았는지","level":"warn","what":"승인 뒤 사유가 있어 기다리는 개선안 1건","detail":"기준 30분 · AW5 승인 AW5 (승인 뒤 45분 · pending · 사유 승인됨. Claude Code 세션에서 반영)","key":"S13|U3|approvedQueue"}]}
+PASS U3 다음 시도 시각 지남 = fail {"f":[{"uid":"U3","quote":"VMO 가 자동반영 기록이 00:59 분 이후에 어떤 것도 발생시키지 않았습니다. 이것도 왜 10분 간격으로 모니터링 해서 새로운 문제점을 도출하지 않았는지","level":"fail","what":"승인했는데 반영 시작 안 된 개선안 1건","detail":"기준 30분 · AW6 승인 AW6 (승인 뒤 45분 · pending · 사유 에이전트가 다른 조치 중 · 다음 시도 2026-12-03 22:05 지남)","key":"S13|U3|approvedWait"}],"w":[]}
+PASS U3 승인 뒤 20분, 반영 완료, 반영 중 = 항목 없음 {"f":[],"w":[]}
+PASS U3 fail 과 warn 을 함께 냄 {"f":[{"uid":"U3","quote":"VMO 가 자동반영 기록이 00:59 분 이후에 어떤 것도 발생시키지 않았습니다. 이것도 왜 10분 간격으로 모니터링 해서 새로운 문제점을 도출하지 않았는지","level":"fail","what":"승인했는데 반영 시작 안 된 개선안 1건","detail":"기준 30분 · AWA 승인 AWA (승인 뒤 45분 · pending · 사유 없음)","key":"S13|U3|approvedWait"}],"w":[{"uid":"U3","quote":"VMO 가 자동반영 기록이 00:59 분 이후에 어떤 것도 발생시키지 않았습니다. 이것도 왜 10분 간격으로 모니터링 해서 새로운 문제점을 도출하지 않았는지","level":"warn","what":"승인 뒤 사유가 있어 기다리는 개선안 1건","detail":"기준 30분 · AWB 승인 AWB (승인 뒤 45분 · pending · 사유 x · 다음 시도 2026-12-03 22:20)","key":"S13|U3|approvedQueue"}]}
+PASS U3 orch.approvedStartMin 60 = 45분 항목 없음 {"f":[],"w":[]}
+PASS U3 담당 아님 기록만 있는 열린 사건 180분 = idleInc 실패(종전 기록 1건이면 빠짐) 
+PASS U3 need-user 계약: 원인 VM 코드 사건 = needUserVmo 실패 1건 · 사용자 행동 기록 있는 사건은 빠짐 ["사용자 행동 기록 없이 사용자 확인으로 멈춘 사건 1건(담당 VMO)"]
+PASS U3 need-user 계약: 보인 사건(shownAt)도 담당 VMO = 실패 1건 ["사용자 행동 기록 없이 사용자 확인으로 멈춘 사건 1건(담당 VMO)"]
+PASS U3 need-user 계약: 보인 사건(shownAt) 담당 사용자 = 제외 
+PASS U3 need-user 계약: 보인 사건이 사용자 담당뿐 = 실패 없음 
+PASS U3 need-user 계약: 마지막 기록 5분 전 = 시한 안, 실패 없음 
+PASS U4 R13 40분 미해결 = 실패 
+PASS U4 복구 뒤 재발 = 실패 
+PASS U6 중지 20초 뒤 R1 = 실패, 10분 뒤 R1 = 아님 
+PASS noteUi 받은 최신 활동이 원본보다 3시간 앞 = 기록 
+PASS U8 화면 표시 누락 = 실패 
+PASS noteUi 최신까지 받음 = 기록 없음 
+PASS U9 R14 미해결 = 실패 
+PASS U9 작업 중단인데 화면 실행 중 = 실패 
+PASS U9 체인이 살아 있으면 R14 가 맡음(기록 불일치 아님) 
+PASS U13 실제 기록(11-20 묶음) = fail 0건, 옛 기록 warn 1건(003352, 054831, 060728) [{"uid":"U13","quote":"VM 에서 작업을 진행하다가 reload 작업을 하면 작업하던 모든 task 가 중지됩니다. reload  후 작업을 재개할 수 없나요? 작업을 재개할 수 있으면 VM 업무 작업에 표기하고 작업재개 버턴 활성화 되도","level":"warn","what":"U13 판정 근거 없음(중단 사건 줄 없음)","detail":"중단 작업 3건 J20261120_003352, J20261120_054831, J20261120_060728 · events.jsonl 에 chain.end(aborted), user.stop(vscode.dispose) 줄 없음(재개 기록 기능 이전 기록)","key":"S13|U13|old"}]
+PASS U13 실제 기록에서 14:00:47 재실행 줄 빼면 J20261120_115055 중단 = fail 1건(key 중단 runId) [{"uid":"U13","quote":"VM 에서 작업을 진행하다가 reload 작업을 하면 작업하던 모든 task 가 중지됩니다. reload  후 작업을 재개할 수 없나요? 작업을 재개할 수 있으면 VM 업무 작업에 표기하고 작업재개 버턴 활성화 되도","level":"fail","what":"창 다시 로드 뒤 재실행 없음 SCP0028","detail":"중단 2026-12-03 16:45 SCP0028_1795143055371 뒤 325분째 같은 화면 chain.start, 같은 작업 job.start 없음 · 작업 J20261120_115055 상태 interrupted, 남은 화면 SCP0028 · 단계 재개 기록 없음, 재개하면 단계 처음부터","key":"S13|U13|SCP0028_1795143055371","ms":1796283949494}]
+PASS U13 기준 시각 앞에 시작한 중단 작업 = 옛 기록 warn(4건, 기준 뒤 작업 제외) [{"uid":"U13","quote":"VM 에서 작업을 진행하다가 reload 작업을 하면 작업하던 모든 task 가 중지됩니다. reload  후 작업을 재개할 수 없나요? 작업을 재개할 수 있으면 VM 업무 작업에 표기하고 작업재개 버턴 활성화 되도","level":"warn","what":"U13 판정 근거 없음(중단 사건 줄 없음)","detail":"중단 작업 4건 J20261120_003352, J20261120_013000, J20261120_054831, J20261120_060728 · events.jsonl 에 chain.end(aborted), user.stop(vscode.dispose) 줄 없음(재개 기록 기능 이전 기록)","key":"S13|U13|old"}]
+PASS U13 기준 시각 뒤에 시작한 중단 작업 = fail+작업ID · 마지막 단계 줄, interruptedAt, 화면ID [{"uid":"U13","quote":"VM 에서 작업을 진행하다가 reload 작업을 하면 작업하던 모든 task 가 중지됩니다. reload  후 작업을 재개할 수 없나요? 작업을 재개할 수 있으면 VM 업무 작업에 표기하고 작업재개 버턴 활성화 되도","level":"fail","what":"창 다시 로드 중단 기록 빠짐 J20261127_103949","detail":"시작 2026-12-03 17:45 · 기준 시각 2026-12-03 16:45(events.jsonl 첫 chain.end(aborted), user.stop(vscode.dispose)) 뒤 시작 · 마지막 단계 줄 2026-12-03 18:45 step.start 4 4. 미검증 보완 · interruptedAt 2026-12-03T19:10:57+09:00 · 화면 SCP0005 · 그 뒤 chain.end(aborted), user.stop(vscode.dispose) 줄 없음","key":"S13|U13|nolog|J20261127_103949","ms":1796287549494}]
+PASS U13 중단 기록 빠짐 interruptedAt 25시간 전 = fail 없음, nolog-late warn 1건(작업ID) [{"uid":"U13","quote":"VM 에서 작업을 진행하다가 reload 작업을 하면 작업하던 모든 task 가 중지됩니다. reload  후 작업을 재개할 수 없나요? 작업을 재개할 수 있으면 VM 업무 작업에 표기하고 작업재개 버턴 활성화 되도","level":"warn","what":"U13 중단 기록 빠짐 24시간 지남(보충 기록 불가)","detail":"중단 작업 1건 J20261127_103949 · interruptedAt(없으면 시작 시각)이 24시간 넘게 지남 · events.jsonl 에 chain.end(aborted), user.stop(vscode.dispose), job.cut 줄 없음","key":"S13|U13|nolog-late"},{"uid":"U13","quote":"VM 에서 작업을 진행하다가 reload 작업을 하면 작업하던 모든 task 가 중지됩니다. reload  후 작업을 재개할 수 없나요? 작업을 재개할 수 있으면 VM 업무 작업에 표기하고 작업재개 버턴 활성화 되도","level":"warn","what":"U13 판정 근거 없음(중단 사건 줄 없음)","detail":"중단 작업 4건 J20261120_003352, J20261120_013000, J20261120_054831, J20261120_060728 · events.jsonl 에 chain.end(aborted), user.stop(vscode.dispose) 줄 없음(재개 기록 기능 이전 기록)","key":"S13|U13|old"}]
+PASS U13 중단 기록 빠짐 interruptedAt 2시간 전 = fail 유지(key nolog), nolog-late 없음 [{"uid":"U13","quote":"VM 에서 작업을 진행하다가 reload 작업을 하면 작업하던 모든 task 가 중지됩니다. reload  후 작업을 재개할 수 없나요? 작업을 재개할 수 있으면 VM 업무 작업에 표기하고 작업재개 버턴 활성화 되도","level":"fail","what":"창 다시 로드 중단 기록 빠짐 J20261127_103949","detail":"시작 2026-12-03 17:45 · 기준 시각 2026-12-03 16:45(events.jsonl 첫 chain.end(aborted), user.stop(vscode.dispose)) 뒤 시작 · 마지막 단계 줄 2026-12-03 18:45 step.start 4 4. 미검증 보완 · interruptedAt 2026-12-03T20:10:57+09:00 · 화면 SCP0005 · 그 뒤 chain.end(aborted), user.stop(vscode.dispose) 줄 없음","key":"S13|U13|nolog|J20261127_103949","ms":1796287549494},{"uid":"U13","quote":"VM 에서 작업을 진행하다가 reload 작업을 하면 작업하던 모든 task 가 중지됩니다. reload  후 작업을 재개할 수 없나요? 작업을 재개할 수 있으면 VM 업무 작업에 표기하고 작업재개 버턴 활성화 되도","level":"warn","what":"U13 판정 근거 없음(중단 사건 줄 없음)","detail":"중단 작업 4건 J20261120_003352, J20261120_013000, J20261120_054831, J20261120_060728 · events.jsonl 에 chain.end(aborted), user.stop(vscode.dispose) 줄 없음(재개 기록 기능 이전 기록)","key":"S13|U13|old"}]
+PASS U13 job.cut 있음 = nolog fail 없음 · 40분 재실행 없음 fail 1건(key J20261127_103949:SCP0005@cut) [{"uid":"U13","quote":"VM 에서 작업을 진행하다가 reload 작업을 하면 작업하던 모든 task 가 중지됩니다. reload  후 작업을 재개할 수 없나요? 작업을 재개할 수 있으면 VM 업무 작업에 표기하고 작업재개 버턴 활성화 되도","level":"fail","what":"창 다시 로드 뒤 재실행 없음 SCP0005","detail":"중단 2026-12-03 21:30  job.cut 보충, 마지막 저장 12:41:23 뒤 40분째 같은 화면 chain.start, 같은 작업 job.start 없음 · 작업 J20261127_103949 상태 interrupted, 남은 화면 SCP0005 · 단계 재개 기록 없음, 재개하면 단계 처음부터","key":"S13|U13|J20261127_103949:SCP0005@cut","ms":1796301057248}]
+PASS U13 job.cut 뒤 같은 작업 job.start = fail 없음 
+PASS U13 job.cut 10분(30분 안) = fail 없음 
+PASS U13 중단 사건 줄이 하나도 없음 = 기준 없음, 전부 옛 기록 warn 
+PASS U13 중단 40분째 같은 화면 실행 없음 = fail 1건 · R5 2건이어도 key S13|U13|SSP0014_13 1개 · 단계 처음부터 표시 [{"uid":"U13","quote":"VM 에서 작업을 진행하다가 reload 작업을 하면 작업하던 모든 task 가 중지됩니다. reload  후 작업을 재개할 수 없나요? 작업을 재개할 수 있으면 VM 업무 작업에 표기하고 작업재개 버턴 활성화 되도","level":"fail","what":"창 다시 로드 뒤 재실행 없음 SSP0014","detail":"중단 2026-12-03 21:30 SSP0014_13 CheckList 뒤 40분째 같은 화면 chain.start, 같은 작업 job.start 없음 · 작업 J13 상태 interrupted, 남은 화면 SSP0014 · 단계 재개 기록 없음, 재개하면 단계 처음부터","key":"S13|U13|SSP0014_13","ms":1796301056448}]
+PASS U13 단계 재개 기록 있음 = 여전히 fail(조건 아님), detail 3/7단계 
+PASS U13 중단 10분(30분 안) = 아님 
+PASS U13 중단 뒤 다른 작업의 같은 화면 chain.start = 재실행 인정 
+PASS U13 중단 뒤 같은 작업 job.start = 아님 
+PASS U13 다른 화면 chain.start = 재실행 아님(fail) 
+PASS U13 작업 실행 중 = 재개 단추 조건 아님 
+PASS U13 남은 화면 없음(중지) = 아님 
+PASS U13 job-runner canResume 있으면 그 조건 사용(false = 아님) 
+PASS U13 사용자가 작업을 지움 = 판정 안 함 
+PASS U13 Workbench 체인 재개 기록 없음 = 판정 안 함 
+PASS U13 Workbench 체인 재개 기록 있음 + 40분 재실행 없음 = fail 
+PASS U10 Claude 건너뛰고 끝남 = 경고, 중지된 체인은 제외 
+PASS U10 job.item.end cancel = 없음 · fail = 경고(1단계 S8.checklistRun) · stopped:true = 없음 ["Claude 단계 건너뛰고 끝난 CheckList SSP0005 | 2026-12-03 22:07 · 1단계 S8.checklistRun FAIL 로 Claude 단계 3개 미실행"]
+PASS U11 반영 실패 8시간 재진단 없음 = 실패 
+PASS U11 실패 뒤 재진단 있음 = 아님 
+PASS U11 진단 줄과 repair.at 같은 시각 = U11 아님 
+PASS U11 stop 안 2건 = fail 0 · 사람 판단 대기 warn 1줄(2건) ["반영 실패 사람 판단 대기 2건"]
+PASS U11 userHold 안 = fail 0 · 사람 판단 대기 warn(사유 포함) [{"uid":"U11","quote":"반영 실패 항목은 자동으로 다시 반영하나요?","level":"warn","what":"반영 실패 사람 판단 대기 1건","detail":"R5 보류 안 · 사용자 판단 대기 사람 판단 필요: 페이지 조건 평가 먼저","key":"S13|U11|human"}]
+PASS U14 메뉴 이름 있는데 목록 이름 빔(대상 SSP0014 + 업무 작업 J1 SCP0005) = 실패, 메뉴에 없는 DMF9999·이름 있는 SCP0028 제외 메뉴(Doc\tobefacts\db\menu.csv mnu_desc)에 이름이 있는데 목록 이름이 비었거나 ID 와 같음: SCP0005 'Plan View', SSP0014 'Order Plan'
+PASS U14 목록 이름 모두 채움 = 아님 
+PASS U14 목록 이름이 ID 와 같음 = 실패 
+PASS noteUi scr 보고 기록 
+PASS U14 웹뷰가 이름 없이 그린 SCP0028 = 실패 
+PASS U14 웹뷰 보고 이름 빠짐 0 = 아님 
+PASS U14 메뉴 파일 없음 = 경고(판정 못 함), 실패 아님 
+PASS U15 첫 점검 = 기준만 
+PASS U15 FE 켜짐 + 5173 up + 120초 동안 _server_5173.log 늘어남 + 송출 0줄 = 실패 [{"uid":"U15","quote":"BE LOG, FE  LOG 는 켜고/꺼는 버턴을 추가할게요... BE LOG 의 경우 양이 많아서 상시 볼 필요는 없는 것 같구. 필요할때만 켜서 보도록 할게요. 그리고 FE LOG 는 계속 안보이는데 연결여부 확","level":"fail","what":"FE LOG 탭 송출 0줄(포트 5173 up)","detail":"Doc\\e2e\\logs\\_server_5173.log 121초 동안 3KB 늘어남, 같은 동안 log.out stream fe 0줄, 5173 up(owner external) 2026-12-03 21:40, FE LOG 켜짐 2026-12-03 21:50","key":"S13|U15|5173"}]
+PASS U15 같은 동안 log.out fe 12줄 = 아님 
+PASS U15 60초 안 = 판정 보류 
+PASS U15 FE LOG 꺼짐 = 아님 
+PASS U15 log.out, log.toggle 기록 없음 = 경고(판정 못 함), 실패 아님 
+PASS U15 VM 이 띄운 FE = .vibe/logs/*_NSCM_FE.log 증가분으로 실패 
+PASS U15 5173 down = 아님 
+PASS U16 재개 2건 + 보고 없음 = 경고 2건(판정 못 함), 실패 아님 [{"uid":"U16","quote":"다시 로드 후 작업 재개 시 WORKBENCH 에서는 재개 되는데 VMW 에 재개된 작업이 보이지 않습니다.","level":"warn","what":"VMW 재개 작업 표시 판정 못 함 J20261120_115055","detail":"중단 2026-12-03 21:50 뒤 재개(chain.start SCP0028 2026-12-03 21:55) · 재개 2분 뒤 받은 VMW 작업 목록 보고 없음(.vibe/orch/usercheck/ui.json jobs 없음)","key":"S13|U16|norep|J20261120_115055"},{"uid":"U16","quote":"다시 로드 후 작업 재개 시 WORKBENCH 에서는 재개 되는데 VMW 에 재개된 작업이 보이지 않습니다.","level":"warn","what":"VMW 재개 작업 표시 판정 못 함 J20261120_140047","detail":"중단 2026-12-03 21:58 뒤 재개(job.start 2026-12-03 22:00) · 재개 2분 뒤 받은 VMW 작업 목록 보고 없음(.vibe/orch/usercheck/ui.json jobs 없음)","key":"S13|U16|norep|J20261120_140047"}]
+PASS noteUi job 보고 기록(형식 아닌 id 제외) 
+PASS U16 재개 뒤 보고에 J20261120_115055 없음 = 실패 · 있는 J20261120_140047 = 아님 [{"uid":"U16","quote":"다시 로드 후 작업 재개 시 WORKBENCH 에서는 재개 되는데 VMW 에 재개된 작업이 보이지 않습니다.","level":"fail","what":"VMW 목록에 재개 작업 없음 J20261120_115055","detail":"중단 2026-12-03 21:50 뒤 재개(chain.start SCP0028 2026-12-03 21:55) · 웹뷰 보고 2026-12-03 22:10 VMW 목록 2건에 J20261120_115055 없음(재개 뒤 15분) · 작업 상태 interrupted","key":"S13|U16|J20261120_115055"}]
+PASS U16 보고에 두 작업 모두 있음 = 아님 
+PASS U16 재개 1분 = 보류(2분 안) 
+PASS U16 재개 기록 없음 = 대상 아님(U13 이 맡음) 
+PASS U18 끊긴 기록만 있음 = 아님(상태에 기록) 
+PASS U18 재개 실행 첫 단계 1 < 끊긴 4 = 실패 [{"uid":"U18","quote":"CHECKLIST 가 아닌 UI 생성, UI 보완 작업일 때의 작업재개도 중단된 시점이나 그 바로 이전 시점부터 재개되도록 되어야 합니다. 이것도 같이 고민해주세요.","level":"fail","what":"재개가 앞 단계부터 다시 돎 SCP0011","detail":"SCP0011_1 끊김 2026-12-03 21:40 4/8단계(단계 4/8 x · 시험 50/81) · 재개 실행 SCP0011_2 첫 단계 1 'FE 골격' 2026-12-03 22:05 · UI 생성","key":"S13|U18|step|SCP0011_1"}]
+PASS U18 재개 실행 첫 단계 4 = 아님 
+PASS U18 연결 기록 없음 = 끊긴 뒤 같은 창 chain.start 로 찾아 첫 단계 2 < 4 = 실패 
+PASS U18 지원 표시 단계 재개 뒤 [단계 1/8] (끊길 때 4/8) = 실패 [{"uid":"U18","quote":"CHECKLIST 가 아닌 UI 생성, UI 보완 작업일 때의 작업재개도 중단된 시점이나 그 바로 이전 시점부터 재개되도록 되어야 합니다. 이것도 같이 고민해주세요.","level":"fail","what":"재개 단계를 세부 진행 처음부터 다시 돎 SCP0011","detail":".vibe\\jobs\\J18\\SCP0011.log 2줄 4/8단계 재개(단계 안 재개 지원 표시) · 단계 4/8 → 1/8(3줄)","key":"S13|U18|sub|J18|SCP0011|2"}]
+PASS U18 바로 앞 단계 3/8 · 남은 시험 31건 = 아님 
+PASS U18 시험 전체 81건 다시(끊길 때 50/81) = 실패 
+PASS U18 재개 미지원 표시 단계 = 판정 안 함 
+PASS U19 FAIL 뒤 다음 단계 step.start + claude.start = 실패 [{"uid":"U19","quote":"수행중이던 SCP0028 이 오류발생하면서 종료 했는데, 오류 발생후에 VMW 에도 프로세스가 보이지 않는데, 체인에 의해서 다음 스텝이 계속 돌고 있는 것 같습니다. 오류 시 다음 스텝이 수행되지 않도록 보완이 되","level":"fail","what":"단계 실패 뒤 체인 계속 실행 SCP0028","detail":"R19 2단계 '2. 검사기 보완 준비' FAIL 2026-12-03 20:40 뒤 2건 새로 띄움: step.start 3단계 '3. 검증 보완' 2026-12-03 20:40, claude.start '[3/3] 3. 검증 보완' 2026-12-03 20:40 · ","key":"S13|U19|leak|R19|2"}]
+PASS U19 중지(stopped) 실패 = 아님(R14 가 맡음) 
+PASS U19 같은 단계 번호(보완 회차) · VMO(source orch) 호출 = 아님 
+PASS U19 정의상 실패 뒤 실행 단계(onFail) = 아님 
+PASS U19 다시 실행(새 chain.start) 뒤 기록 = 아님 
+PASS U19 VMW 작업 끝 + 체인 살아 있음 = 실패 
+PASS U19 VMW 실행 중 표시 = 아님 
+PASS U19 실패 사건 90분 조치 없음 = 실패(U7 묶음) 
+PASS U19 사건 조치 있음 = 진단 공백 아님 
+PASS U21 24시간 반영 실패 1건(진단 기록 제외) = 아님 
+PASS U21 24시간 반영 실패 2건 = 실패 [{"uid":"U21","quote":"추가적으로 VMO 작업에 대해서 자가 보완 반영 실패, 개선안 반영 실패 등 반영 실패 메세지가 발생하는데 이것도 원인을 찾아서 보완해주세요. \n\nVMO 가 자기 오판을 스스로 알아내는 판단은 아직 약합니다. 이번에","level":"fail","what":"VMO 반영 실패 24시간 2건","detail":"원인 부류 기타 1, 검증 1 · 개선안 2개 · 마지막 2026-12-03 21:10 B21 '반영 실패 — 검증 실패' · A21 2026-12-03 20:10, B21 2026-12-03 21:10","key":"S13|U21|count|B21|1796299857248","ms":1796299857248}]
+PASS U21 제목 다름 = 같은 원인 반복 아님 
+PASS U21 같은 원인 7일 안 2회 + 마지막 24시간 안 = 실패, 24시간 건수 1 = 건수 실패 아님 [{"uid":"U21","quote":"추가적으로 VMO 작업에 대해서 자가 보완 반영 실패, 개선안 반영 실패 등 반영 실패 메세지가 발생하는데 이것도 원인을 찾아서 보완해주세요. \n\nVMO 가 자기 오판을 스스로 알아내는 판단은 아직 약합니다. 이번에","level":"fail","what":"같은 원인 반영 실패 2회 원인 다","detail":"C21 2026-11-30 22:10, C21 2026-12-03 21:40 · 마지막 '반영 실패. 반영 도중 VMO 가 다시 시작됨'","key":"S13|U21|title|원인 다|2","ms":1796301657248}]
+PASS U21 같은 원인 마지막 실패 24시간 지남 = 아님 
+PASS U21 준비 확인 줄 · 준비 확인에서 막힐 안 = 세지 않음(2건) · 원인 부류(문장 규칙 1, 실행 끊김 1) · 제외 건수 {"uid":"U21","quote":"추가적으로 VMO 작업에 대해서 자가 보완 반영 실패, 개선안 반영 실패 등 반영 실패 메세지가 발생하는데 이것도 원인을 찾아서 보완해주세요. \n\nVMO 가 자기 오판을 스스로 알아내는 판단은 아직 약합니다. 이번에","level":"fail","what":"VMO 반영 실패 24시간 2건","detail":"원인 부류 문장 규칙 1, 실행 끊김 1 · 준비 확인에서 막힐 안의 실패 1건 제외 · 개선안 2개 · 마지막 2026-12-03 21:30 H21 '반영 실패. Claude exit 1 · 대상 파일 1개 복원' · F21 2026-12-03 21:20, H21 2026-12-03 21:30","key":"S13|U21|count|H21|1796301057248","ms":1796301057248}
+PASS U21 대체 안 반영 완료 2건 제외 → 24시간 1건 = 건수 실패 아님 []
+PASS U21 대체 안 미반영 = 그대로 셈(24시간 3건) {"uid":"U21","quote":"추가적으로 VMO 작업에 대해서 자가 보완 반영 실패, 개선안 반영 실패 등 반영 실패 메세지가 발생하는데 이것도 원인을 찾아서 보완해주세요. \n\nVMO 가 자기 오판을 스스로 알아내는 판단은 아직 약합니다. 이번에","level":"fail","what":"VMO 반영 실패 24시간 3건","detail":"원인 부류 검증 2, 실행 끊김 1 · 개선안 3개 · 마지막 2026-12-03 21:30 AF1 '반영 실패. 검증 실패' · S1a 2026-12-03 21:20, S2a 2026-12-03 21:25, AF1 2026-12-03 21:30","key":"S13|U21|count|AF1|1796301057248","ms":1796301057248}
+PASS U21 detail 에 고친 안 반영 완료 제외 건수 {"uid":"U21","quote":"추가적으로 VMO 작업에 대해서 자가 보완 반영 실패, 개선안 반영 실패 등 반영 실패 메세지가 발생하는데 이것도 원인을 찾아서 보완해주세요. \n\nVMO 가 자기 오판을 스스로 알아내는 판단은 아직 약합니다. 이번에","level":"fail","what":"VMO 반영 실패 24시간 3건","detail":"원인 부류 검증 2, 실행 끊김 1 · 고친 안 반영 완료 1건 제외 · 개선안 3개 · 마지막 2026-12-03 21:40 AF2 '반영 실패. 검증 실패' · S2a 2026-12-03 21:25, AF1 2026-12-03 21:30, AF2 2026-12-03 21:40","key":"S13|U21|count|AF2|1796301657248","ms":1796301657248}
+PASS U21 실패 뒤 같은 안 반영 완료 2건 = 건수 실패 아님 []
+PASS U21 반영 완료 1건만 빼고 나머지 2건 = 실패, 제외 1건 표시 {"uid":"U21","quote":"추가적으로 VMO 작업에 대해서 자가 보완 반영 실패, 개선안 반영 실패 등 반영 실패 메세지가 발생하는데 이것도 원인을 찾아서 보완해주세요. \n\nVMO 가 자기 오판을 스스로 알아내는 판단은 아직 약합니다. 이번에","level":"fail","what":"VMO 반영 실패 24시간 2건","detail":"원인 부류 실행 끊김 1, 검증 1 · 고친 안 반영 완료 1건 제외 · 개선안 2개 · 마지막 2026-12-03 21:30 P3 '반영 실패. 검증 실패' · P2 2026-12-03 21:20, P3 2026-12-03 21:30","key":"S13|U21|count|P3|1796301057248","ms":1796301057248}
+PASS U21 182210 재현(대체 안 반영 완료 5건, userHold 1건) = 0건 []
+PASS U21 104631 재현(applied 2건) = 0건 
+PASS U21 userHold 2건 = 0건, U11 사람 판단 대기 경고 2건 [{"uid":"U11","quote":"반영 실패 항목은 자동으로 다시 반영하나요?","level":"warn","what":"반영 실패 사람 판단 대기 2건","detail":"Qa 사람 판단 a · 사용자 판단 대기 / Qb 사람 판단 b · 사용자 판단 대기","key":"S13|U11|human"}]
+PASS U21 미처리 2건 = 24시간 2건 실패, 사람 판단 대기 1건 제외 표시 [{"uid":"U21","quote":"추가적으로 VMO 작업에 대해서 자가 보완 반영 실패, 개선안 반영 실패 등 반영 실패 메세지가 발생하는데 이것도 원인을 찾아서 보완해주세요. \n\nVMO 가 자기 오판을 스스로 알아내는 판단은 아직 약합니다. 이번에","level":"fail","what":"VMO 반영 실패 24시간 2건","detail":"원인 부류 검증 2 · 사람 판단 대기 1건 제외 · 개선안 2개 · 마지막 2026-12-03 14:10 Qb '반영 실패. 검증 실패' · Qa 2026-12-03 14:10, Qb 2026-12-03 14:10","key":"S13|U21|count|Qb|1796274657248","ms":1796274657248}]
+PASS U21 반영 실패 뒤 같은 key 사건(selfKey · 원 사건 sig) = 실패 2건, 다른 sig·원 사건 자신 = 아님 [{"uid":"U21","quote":"추가적으로 VMO 작업에 대해서 자가 보완 반영 실패, 개선안 반영 실패 등 반영 실패 메세지가 발생하는데 이것도 원인을 찾아서 보완해주세요. \n\nVMO 가 자기 오판을 스스로 알아내는 판단은 아직 약합니다. 이번에","level":"fail","what":"반영 실패 뒤 같은 사건 다시 올라옴 R12","detail":"D21 반영 실패 2026-12-03 21:20 뒤 I_D2 2026-12-03 21:50 sig 'R12|S2|t_x.js' · S2 시험 실패","key":"S13|U21|recur|I_D2","ms":1796302257248},{"uid":"U21","quote":"추가적으로 VMO 작업에 대해서 자가 보완 반영 실패, 개선안 반영 실패 등 반영 실패 메세지가 발생하는데 이것도 원인을 찾아서 보완해주세요. \n\nVMO 가 자기 오판을 스스로 알아내는 판단은 아직 약합니다. 이번에","level":"fail","what":"반영 실패 뒤 같은 사건 다시 올라옴 R1 SCP0028","detail":"E21 반영 실패 2026-12-03 21:20 뒤 I_E2 2026-12-03 22:00 sig 'R1|SCP0028|x'","key":"S13|U21|recur|I_E2","ms":1796302857248}]
+PASS U21 반영 실패 전 사건 = 아님 
+PASS U21 반영 실패 → 반영 완료 → 같은 sig 사건 = recur 0건 
+PASS U21 반영 완료 없음 = 종전대로 recur 1건 
+PASS U21 ① 실패 A(60분 전), B(30분 전) = fail, B 기준 key [{"uid":"U21","quote":"추가적으로 VMO 작업에 대해서 자가 보완 반영 실패, 개선안 반영 실패 등 반영 실패 메세지가 발생하는데 이것도 원인을 찾아서 보완해주세요. \n\nVMO 가 자기 오판을 스스로 알아내는 판단은 아직 약합니다. 이번에","level":"fail","what":"VMO 반영 실패 24시간 2건","detail":"원인 부류 검증 2 · 개선안 2개 · 마지막 2026-12-03 21:40 B74 '반영 실패. 검증 실패' · A74 2026-12-03 21:10, B74 2026-12-03 21:40","key":"S13|U21|count|B74|1796301657248","ms":1796301657248}]
+PASS U21 ② B 반영 완료, C(90분 전) 추가 건수 2 = warn, fail 0건 [{"uid":"U21","quote":"추가적으로 VMO 작업에 대해서 자가 보완 반영 실패, 개선안 반영 실패 등 반영 실패 메세지가 발생하는데 이것도 원인을 찾아서 보완해주세요. \n\nVMO 가 자기 오판을 스스로 알아내는 판단은 아직 약합니다. 이번에","level":"warn","what":"VMO 반영 실패 24시간 2건","detail":"이미 올린 실패, 뒤 실패는 처리됨(올린 마지막 실패 2026-12-03 21:40) · 원인 부류 검증 2 · 고친 안 반영 완료 1건 제외 · 개선안 2개 · 마지막 2026-12-03 21:10 A74 '반영 실패. 검증 실패' · C74 2026-12-03 20:40, A74 2026-12-03 21:10","key":"S13|U21|count|A74|1796299857248","ms":1796299857248}]
+PASS U21 ③ 새 실패 D(5분 전) = fail, D 기준 key [{"uid":"U21","quote":"추가적으로 VMO 작업에 대해서 자가 보완 반영 실패, 개선안 반영 실패 등 반영 실패 메세지가 발생하는데 이것도 원인을 찾아서 보완해주세요. \n\nVMO 가 자기 오판을 스스로 알아내는 판단은 아직 약합니다. 이번에","level":"fail","what":"VMO 반영 실패 24시간 3건","detail":"원인 부류 검증 3 · 고친 안 반영 완료 1건 제외 · 개선안 3개 · 마지막 2026-12-03 22:05 D74 '반영 실패. 검증 실패' · C74 2026-12-03 20:40, A74 2026-12-03 21:10, D74 2026-12-03 22:05","key":"S13|U21|count|D74|1796303157248","ms":1796303157248}]
+PASS U21 ④ 같은 상태 다시 점검 = fail 유지(같은 key) [{"uid":"U21","quote":"추가적으로 VMO 작업에 대해서 자가 보완 반영 실패, 개선안 반영 실패 등 반영 실패 메세지가 발생하는데 이것도 원인을 찾아서 보완해주세요. \n\nVMO 가 자기 오판을 스스로 알아내는 판단은 아직 약합니다. 이번에","level":"fail","what":"VMO 반영 실패 24시간 3건","detail":"원인 부류 검증 3 · 고친 안 반영 완료 1건 제외 · 개선안 3개 · 마지막 2026-12-03 22:05 D74 '반영 실패. 검증 실패' · C74 2026-12-03 20:40, A74 2026-12-03 21:10, D74 2026-12-03 22:05","key":"S13|U21|count|D74|1796303157248","ms":1796303157248}]
+PASS U22 따옴표 인용 · 학습 줄 · tool_result = 아님 
+PASS U22 문자열 · text 블록 첫머리 = 실패 2건, 26시간 전 = 아님 [{"uid":"U22","quote":"[object Object],[object Object]","level":"fail","what":"VM 프롬프트 직렬화 실패 '[object Object]' 2026-12-03 22:00","detail":"u22.jsonl 2026-12-03T22:00:57+09:00 type user, 입력 경로 claude-vscode, 내용 앞 '[object Object],[object Object]', 객체 배열(첨부 이미지, 붙여넣기)을 문자열로 바꾸지 못함","key":"S13|U22|u22.json|1796302857248","ms":1796302857248},{"uid":"U22","quote":"[object Object],[object Object]","level":"fail","what":"VM 프롬프트 직렬화 실패 '[object Object]' 2026-12-03 22:05","detail":"u22.jsonl 2026-12-03T22:05:57+09:00 type user, 입력 경로 sdk-cli, 내용 앞 '[object Object]', 객체 배열(첨부 이미지, 붙여넣기)을 문자열로 바꾸지 못함","key":"S13|U22|u22.json|1796303157248","ms":1796303157248}]
+PASS U22 읽은 위치 기억: 1건 → 줄 중간 1건 → 줄 끝 2건 → 덮어쓰기 0건 [1,1,2,0]
+PASS U23 첫 점검 = 멈춤 기준만 · WORKBENCH 보고 없음 = 실패 [{"uid":"U23","quote":"VMW 에서 작업재개 했는데 WORKBENCH 에서 진행상태가 보이지 않습니다. 확인 요청 합니다.","level":"fail","what":"WORKBENCH 재개 진행 표시 보고 없음 SCP0028","detail":"SCP0028_1795169872066(재개 원본 SCP0028_1795154296871) SCP0028 작업 J23 시작 2026-12-03 22:00 · 재개 2분 뒤 받은 WORKBENCH 표시 보고 없음(.vibe/orch/usercheck/ui.json wb 없음 · 웹뷰 noteUi tab 'wb' 송출 필요)","key":"S13|U23|wb|SCP0028_1795169872066","ms":1796302857248}]
+PASS U23 진행 기록 6분 그대로 + 작업 로그 늘어남 = 실패 [{"uid":"U23","quote":"VMW 에서 작업재개 했는데 WORKBENCH 에서 진행상태가 보이지 않습니다. 확인 요청 합니다.","level":"fail","what":"재개 진행 기록 멈춤 SCP0028","detail":"SCP0028_1795169872066(재개 원본 SCP0028_1795154296871) SCP0028 작업 J23 시작 2026-12-03 22:00 · 진행 기록(단계 1/6, '단계 6/8 차등 검증 · 세부 2/7 gen_param_map.py', 갱신 2026-12-03 22:00)이 6분째 같음. 지난 점검 뒤 .vibe/jobs/J23/SCP0028.log 6KB 늘어남","key":"S13|U23|stale|SCP0028_1795169872066","ms":1796303097248},{"uid":"U23","quote":"VMW 에서 작업재개 했는데 WORKBENCH 에서 진행상태가 보이지 않습니다. 확인 요청 합니다.","level":"fail","what":"WORKBENCH 재개 진행 표시 보고 없음 SCP0028","detail":"SCP0028_1795169872066(재개 원본 SCP0028_1795154296871) SCP0028 작업 J23 시작 2026-12-03 22:00 · 재개 2분 뒤 받은 WORKBENCH 표시 보고 없음(.vibe/orch/usercheck/ui.json wb 없음 · 웹뷰 noteUi tab 'wb' 송출 필요)","key":"S13|U23|wb|SCP0028_1795169872066","ms":1796302857248}]
+PASS U23 작업 로그 그대로 = 멈춤 아님 
+PASS U23 진행 기록 갱신(cur, sub.prog, updatedMs 바뀜) = 멈춤 아님 
+PASS noteUi wb 보고 기록(형식 아닌 runId 제외) 
+PASS U23 보고에 재개 runId 없음 = 실패 
+PASS U23 보고에 재개 runId 있음 = 표시 실패 아님 
+PASS U23 재개 1분(2분 안) = 판정 안 함 
+PASS U23 재개 아닌 기록(resumedFrom 없음) = 대상 아님 
+PASS U23 끊긴 기록(interruptedAt) = 대상 아님 
+PASS U24 해소 뒤 재측정 미검증 12 · 처리 대상 4 = 실패(해소 전 30 · 단계 3/3 표시) [{"uid":"U24","quote":"현재 작업중인 checklist에 1차 30개 미검증 을 한번에 처리하지 못한 사유 찾아서 보완해주세요","level":"fail","what":"미검증 해소 뒤 처리 대상 남음 SCP0028","detail":"해소 전 미검증 30(처리 대상 13, 2026-12-03 20:15) → 해소 단계 3/3 2026-12-03 20:15~2026-12-03 20:39(J24) → 재측정 2026-12-03 20:40 미검증 12 · 처리 대상(unverified_triage.json actionable) 4 · 분류 AS-IS시간초과 4, 검사기공백 2, 집계 6 · issues H6 2, F5 1","key":"S13|U24|SCP0028|c_claude","ms":1796298057000}]
+PASS U24 남은 미검증이 처리 대상 아님(actionable 0) = 아님 
+PASS U24 재측정 미검증 0 = 아님 
+PASS U24 해소 단계 전 측정(1차)만 있음 = 판정 안 함 
+PASS U24 분류가 재측정 전 것(triage at < started) = 판정 안 함 
+PASS U24 해소 단계 아닌 Claude 단계 = 판정 안 함 
+PASS U24 체인 시작 24시간 지남 = 판정 안 함 
+PASS U25 부분 재측정 81분 ≥ 1차 66분 · 대상 행 789/1886 = 실패(e2e 0→47.1분 사유 표시) [{"uid":"U25","quote":"부분 재측정이 1차보다 시간이 더 많이 소요된 사유도 보완해주세요","level":"fail","what":"부분 재측정이 1차보다 오래 걸림 SCP0028 81분 ≥ 66분","detail":"1차 b_S8.checklistRun 2026-12-03 18:51~2026-12-03 19:57 66분 · 부분 재측정 d_S8.checklistDelta 2026-12-03 20:25~2026-12-03 21:46 81분(J25) · 대상 행 789/1886(delta_scope.json 2026-12-03 20:25, 규칙 2개, 추가 단계 diff,eg,suite) · 행 수는 줄었는데 소요가 같거나 김 = 범위 축소가 측정 시간에 적용 안 됨 · 더 걸린 구간(run_timing.json 1차 → 재측정): e2e 0→47.1분, diff 10.3→11분, pre 1.5→1.7분, eg 9.1→9.2분 · 재측정 상위 e2e playwright 43.9분 · run_verify 2026-12-03 20:25~2026-12-03 21:46 81분","key":"S13|U25|SCP0028|d_S8.checklistDelta","ms":1796302017000}]
+PASS U25 부분 재측정 20분 < 1차 66분 = 아님 
+PASS U25 delta_scope mode full(전체 재측정) = 판정 안 함 
+PASS U25 delta_scope 시각이 다른 실행 것 = 실패, 행 수 기록 없음 표시 [{"uid":"U25","quote":"부분 재측정이 1차보다 시간이 더 많이 소요된 사유도 보완해주세요","level":"fail","what":"부분 재측정이 1차보다 오래 걸림 SCP0028 81분 ≥ 66분","detail":"1차 b_S8.checklistRun 2026-12-03 18:51~2026-12-03 19:57 66분 · 부분 재측정 d_S8.checklistDelta 2026-12-03 20:25~2026-12-03 21:46 81분(J25) · 대상 행 수 기록 없음(delta_scope.json 시각 불일치, 다음 실행이 덮어씀) · 더 걸린 구간(run_timing.json 1차 → 재측정): e2e 0→47.1분, diff 10.3→11분, pre 1.5→1.7분, eg 9.1→9.2분 · 재측정 상위 e2e playwright 43.9분 · run_verify 2026-12-03 20:25~2026-12-03 21:46 81분","key":"S13|U25|SCP0028|d_S8.checklistDelta","ms":1796302017000}]
+PASS U25 부분 재측정 진행 중(end 없음) = 판정 안 함 
+PASS U25 다른 job 의 부분 재측정 = 판정 안 함 
+PASS U25 체인 시작 24시간 지남 = 판정 안 함 
+PASS U30 측정 2회 사이 해소 단계 없음 + 미검증 80 → 80 = 실패 [{"uid":"U30","quote":"미검증 건수에 대해서 해소를 하지 않고 재검증이 진행되는 현상이 반복되고 있습니다. 원인을 찾아서 보완이 필요합니다.","level":"fail","what":"미검증 해소 없이 재측정 SCP0028 미검증 80 → 80","detail":"J30 측정 1 b_S8.checklistRun 2026-12-03 17:11 미검증 80(unverified_history.csv 2026-12-03 18:11) → 측정 2 d_S8.checklistRun 2026-12-03 18:50 미검증 80(unverified_history.csv 2026-12-03 19:41) · 두 측정 사이 미검증 해소 단계 기록 없음 · 체인 구간 측정 2회","key":"S13|U30|SCP0028|d_S8.checklistRun","ms":1796291457000}]
+PASS U30 2번째 단계 note --docs(문서 1판) = 측정 1회 = 판정 안 함 []
+PASS U30 2번째 단계 args --docs = 판정 안 함 
+PASS U30 2번째 단계 note --no-docs(측정) = 종전대로 실패 [{"uid":"U30","quote":"미검증 건수에 대해서 해소를 하지 않고 재검증이 진행되는 현상이 반복되고 있습니다. 원인을 찾아서 보완이 필요합니다.","level":"fail","what":"미검증 해소 없이 재측정 SCP0028 미검증 80 → 80","detail":"J30 측정 1 b_S8.checklistRun 2026-12-03 17:11 미검증 80(unverified_history.csv 2026-12-03 18:11) → 측정 2 d_S8.checklistRun 2026-12-03 18:50 미검증 80(unverified_history.csv 2026-12-03 19:41) · 두 측정 사이 미검증 해소 단계 기록 없음 · 체인 구간 측정 2회","key":"S13|U30|SCP0028|d_S8.checklistRun","ms":1796291457000}]
+PASS U30 두 측정 사이 해소 단계 있음(처리 행 기록 없음) = 아님 
+PASS U30 해소 단계 처리 행 0건(meta processed 0) = 실패 [{"uid":"U30","quote":"미검증 건수에 대해서 해소를 하지 않고 재검증이 진행되는 현상이 반복되고 있습니다. 원인을 찾아서 보완이 필요합니다.","level":"fail","what":"미검증 해소 없이 재측정 SCP0028 미검증 80 → 80","detail":"J30 측정 1 b_S8.checklistRun 2026-12-03 17:11 미검증 80(unverified_history.csv 2026-12-03 18:11) → 측정 2 d_S8.checklistRun 2026-12-03 18:50 미검증 80(unverified_history.csv 2026-12-03 19:41) · 해소 단계 1건 처리 행 0건(c_claude 2026-12-03 18:12~2026-12-03 18:40) · 체인 구간 측정 2회","key":"S13|U30|SCP0028|d_S8.checklistRun","ms":1796291457000}]
+PASS U30 해소 단계 안 unverified_history 줄 before = after(처리 0) = 실패 
+PASS U30 해소 단계 안 줄 80 → 70 처리 = 아님 
+PASS U30 해소 없어도 미검증 80 → 60 줄어듦 = 아님 
+PASS U30 재측정 건수 = run_verify.result.json summary.미검증 85 우선 · 처리 대상 25 표시 = 실패 [{"uid":"U30","quote":"미검증 건수에 대해서 해소를 하지 않고 재검증이 진행되는 현상이 반복되고 있습니다. 원인을 찾아서 보완이 필요합니다.","level":"fail","what":"미검증 해소 없이 재측정 SCP0028 미검증 80 → 85","detail":"J30 측정 1 b_S8.checklistRun 2026-12-03 17:11 미검증 80(unverified_history.csv 2026-12-03 18:11) → 측정 2 d_S8.checklistRun 2026-12-03 18:50 미검증 85(run_verify.result.json 2026-12-03 18:50) · 두 측정 사이 미검증 해소 단계 기록 없음 · 처리 대상(unverified_triage.json actionable) 25 · 체인 구간 측정 2회","key":"S13|U30|SCP0028|d_S8.checklistRun","ms":1796291457000}]
+PASS U30 다른 job 의 측정 = 측정 1회 = 판정 안 함 
+PASS U30 건수 기록 없음 = 판정 안 함 
+PASS U30 체인 시작 24시간 지남 = 판정 안 함 
+PASS 원장 U30 remeasureWithoutResolve active · DETECTORS 에 있음 
+PASS U27 기록 파일 없음 = 경고(판정 못 함), 실패 아님 
+PASS U27 3분 전 정상 조회 · 주기 10분 = 아님 
+PASS U27 25분 전 정상 조회(기준 20분) = 실패 [{"uid":"U27","quote":"VM 기록은 수시로 발생 되지만 VMO 의 모니터링은 지속적으로 발생 시킵니다. AI 주간한도 가져오는 기준을 변경하는 것도 하나의 방법 입니다.","level":"fail","what":"AI 주간 한도 값 오래됨 25분","detail":"lastTry 2026-12-03 21:45 · lastOk 2026-12-03 21:45 · nextMs 2026-12-03 21:55 · 갱신 주기 10분 · 기준 20분(주기 2배, 최대 20분) 넘음","key":"S13|U27|aiUsage|stale","ms":1796301957648}]
+PASS U27 주기 3분 · 7분 전 정상 조회(기준 6분) = 실패 [{"uid":"U27","quote":"VM 기록은 수시로 발생 되지만 VMO 의 모니터링은 지속적으로 발생 시킵니다. AI 주간한도 가져오는 기준을 변경하는 것도 하나의 방법 입니다.","level":"fail","what":"AI 주간 한도 값 오래됨 7분","detail":"lastTry 2026-12-03 22:03 · lastOk 2026-12-03 22:03 · nextMs 2026-12-03 22:06 · 갱신 주기 3분 · 기준 6분(주기 2배, 최대 20분) 넘음","key":"S13|U27|aiUsage|stale","ms":1796303037648}]
+PASS U27 lastTry > lastOk + err 있음 = 실패(마지막 조회 실패) [{"uid":"U27","quote":"VM 기록은 수시로 발생 되지만 VMO 의 모니터링은 지속적으로 발생 시킵니다. AI 주간한도 가져오는 기준을 변경하는 것도 하나의 방법 입니다.","level":"fail","what":"AI 주간 한도 마지막 조회 실패","detail":"lastTry 2026-12-03 22:08 · lastOk 2026-12-03 21:58 · nextMs 2026-12-03 22:18 · 갱신 주기 10분 · 오류 HTTP 429","key":"S13|U27|aiUsage|err","ms":1796303337248}]
+PASS U27 lastTry > lastOk 이지만 err 빔 · 12분(기준 20분 안) = 아님 
+PASS U27 토큰 만료 + 25분 오래됨 = 경고 1건, 실패 없음 [{"uid":"U27","quote":"VM 기록은 수시로 발생 되지만 VMO 의 모니터링은 지속적으로 발생 시킵니다. AI 주간한도 가져오는 기준을 변경하는 것도 하나의 방법 입니다.","level":"warn","what":"AI 주간 한도 조회 멈춤(로그인 토큰 만료, Claude Code 를 쓰면 갱신)","detail":"lastTry 2026-12-03 22:09 · lastOk 2026-12-03 21:45 · nextMs 2026-12-03 22:19 · 갱신 주기 10분 · 마지막 정상 조회 25분 전 · 오류 로그인 토큰 만료(Claude Code 를 쓰면 갱신)","key":"S13|U27|aiUsage|token","ms":1796303397248}]
+PASS U27 HTTP 429 + 25분 오래됨 = 실패 유지 [{"uid":"U27","quote":"VM 기록은 수시로 발생 되지만 VMO 의 모니터링은 지속적으로 발생 시킵니다. AI 주간한도 가져오는 기준을 변경하는 것도 하나의 방법 입니다.","level":"fail","what":"AI 주간 한도 값 오래됨 25분","detail":"lastTry 2026-12-03 22:09 · lastOk 2026-12-03 21:45 · nextMs 2026-12-03 22:19 · 갱신 주기 10분 · 기준 20분(주기 2배, 최대 20분) 넘음 · 마지막 오류 HTTP 429","key":"S13|U27|aiUsage|stale","ms":1796301957248}]
+PASS U27 기록한 프로세스 없음(VS Code 꺼짐) = 판정 안 함 
+PASS U27 점검 37분 공백 뒤 첫 회차(절전에서 깨어남) = 판정 안 함 
+PASS U27 바로 다음 회차 = 오래됨 실패 
+PASS U27 점검 15분 공백(20분 안) = 그대로 판정 
+PASS 원장 U27 aiUsageStale active · DETECTORS 에 있음 
+PASS U29 기준 계정 jaeuk.shin · 메뉴 273개 = 아님 
+PASS U29 11-24 18:45 재현(WJDF · Guest · 메뉴 5개) = 실패 1건(DMF0082, SCP0005 제외) [{"uid":"U29","quote":"as-is 실측 중 오류 확인해서 보완해줘","level":"fail","what":"AS-IS 실측 로그인 계정 오류 DMF0082","detail":"Doc/asislive/DMF0082/run_20261124_184500/run.json 2026-12-03 21:50:57.000 상태 FAIL · 로그인 계정 WJDF ≠ harness.json asisLiveUser jaeuk.shin · 로그인 창 남은 ID WJDF · AS-IS 사용자 표시 'DEV ENV : Login : Guest' = Guest · 메뉴 5개(기준 50개 이상) · 사유 로그인 계정 WJDF = AS-IS Guest(메뉴 5개, 기준 50개 이상)","key":"S13|U29|DMF0082|run_20261124_184500","ms":1796302257000}]
+PASS U29 기준 계정이지만 메뉴 12개 = 실패(권한 부족) [{"uid":"U29","quote":"as-is 실측 중 오류 확인해서 보완해줘","level":"fail","what":"AS-IS 실측 로그인 계정 오류 DMF0082","detail":"Doc/asislive/DMF0082/run_20261124_185000/run.json 2026-12-03 21:55:57.000 상태 FAIL · 메뉴 12개(기준 50개 이상)","key":"S13|U29|DMF0082|run_20261124_185000","ms":1796302557000}]
+PASS U29 같은 화면 재실측 정상(latest 갱신) = 아님 
+PASS U29 로그인 전 실패(user_id 없음) = 판정 안 함 
+PASS U29 25시간 전 실측 = 판정 안 함 
+PASS U29 harness.json asisLiveUser WJDF 지정 · 실측 jaeuk.shin = 실패(계정 다름) [{"uid":"U29","quote":"as-is 실측 중 오류 확인해서 보완해줘","level":"fail","what":"AS-IS 실측 로그인 계정 오류 SCP0005","detail":"Doc/asislive/SCP0005/run_20261126_022600/run.json 2026-12-03 21:40:57.000 상태 OK · 로그인 계정 jaeuk.shin ≠ harness.json asisLiveUser WJDF · 로그인 창 남은 ID jaeuk.shin","key":"S13|U29|SCP0005|run_20261126_022600","ms":1796301657000}]
+PASS 원장 U29 asisLiveLogin active · DETECTORS 에 있음 
+PASS UI_SOURCES 3종(job, scr, wb) 
+PASS resumedJobShown → 웹뷰 송출 tab job 원장 active true · 송출 파일 jobs.js
+PASS runningJobShown → 웹뷰 송출 tab job 원장 active true · 송출 파일 jobs.js
+PASS screenNameMissing → 웹뷰 송출 tab scr 원장 active true · 송출 파일 jobs.js
+PASS workbenchResumeProgress → 웹뷰 송출 tab wb 원장 active true · 송출 파일 workbench.js
+PASS aiUsageShown → 웹뷰 송출 tab ai 원장 active true · 송출 파일 orchestra.js
+PASS batchRunShown → 웹뷰 송출 tab batch 원장 active true · 송출 파일 orchestra.js
+PASS jobCardTimeShown → 웹뷰 송출 tab card 원장 active true · 송출 파일 jobs.js
+PASS ui.json 을 읽는 active 감지기 = UI_SOURCES 에 송출 tab 있음(uiShown 은 orchestra.js inc, prop) 
+PASS UI_PENDING 은 batchRunShown 1종 이하 {}
+PASS jobs.js 핸들러 orch:uiStat → noteUi 
+PASS workbench.js 핸들러 orch:uiStat → noteUi 
+PASS 생산자 검사 원본 = 빠짐 0 
+PASS 생산자 검사 송출 줄 지운 사본 = 4종 FAIL [{"tab":"job","miss":["resumedJobShown:job","runningJobShown:job"]},{"tab":"scr","miss":["screenNameMissing:scr"]},{"tab":"wb","miss":["workbenchResumeProgress:wb"]},{"tab":"batch","miss":["batchRunShown:batch"]}]
+PASS noteUi wb 창 2개 보고 합침(seen) {"ms":1796303459636,"received":1,"runIds":["SCP0028_1795175178967","SSP0014_1795169000000"],"seen":{"SCP0028_1795175178967":1796303459634,"SSP0014_1795169000000":1796303459636}}
+PASS noteUi wb 3분 지난 runId 뺌 {"ms":1796303459637,"received":0,"runIds":["SSP0014_1795169000000"],"seen":{"SSP0014_1795169000000":1796303459636}}
+PASS U34 보고 없음(창 닫힘) = 판정 안 함 
+PASS U34 시작 1분 뒤 보고(2분 안) = 판정 안 함 
+PASS U34 먼저 돌던 작업이 카드와 줄에 없음 = 실패 [{"uid":"U34","quote":"VMW 에서 UI설계서 작성 중 BATCH JOB 속도개선을 추가 기동했는데 이전에 실행중이던 UI 설계서 작성 중이 보이지 않습니다. 기능 확인 요청 합니다.","level":"fail","what":"VMW 화면에 실행 중 작업 없음 J20261130_112133","detail":"실행 중 2건(마지막 시작 2026-12-03 22:00) · 웹뷰 보고 2026-12-03 22:09 카드 1건, 실행 중 작업 줄 0건에 없음: J20261130_112133 UI 설계서","key":"S13|U34|J20261130_112133","ms":1796302857248}]
+PASS U34 noteUi 형식 아닌 barIds 제외 
+PASS U34 줄에 있음 = 통과 
+PASS U34 카드에 둘 다 있음(줄 보고 없음) = 통과 
+PASS U34 줄 보고 없음 = 경고(판정 못 함) [{"uid":"U34","quote":"VMW 에서 UI설계서 작성 중 BATCH JOB 속도개선을 추가 기동했는데 이전에 실행중이던 UI 설계서 작성 중이 보이지 않습니다. 기능 확인 요청 합니다.","level":"warn","what":"VMW 실행 중 작업 표시 판정 못 함 J20261130_112133","detail":"실행 중 2건(마지막 시작 2026-12-03 22:00) · 웹뷰 보고 2026-12-03 22:09 카드 1건 · 실행 중 작업 줄 보고 없음(.vibe/orch/usercheck/ui.json jobs.barIds) · 카드에 없는 작업 J20261130_112133 UI 설계서","key":"S13|U34|nobar|J20261130_112133","ms":1796302857248}]
+PASS U34 재개(job.start) 1분 뒤 보고 = 판정 안 함 
+PASS U34 실행 중 1건 = 대상 아님 
+PASS U36 기록 정상(AI 단계) = 통과 
+PASS U36 단계 0건 10분(script) = 실패 [{"uid":"U36","quote":"VMW 의 작업진도와 작업소요 시간이 제대로 보이지 않는 경우가 있습니다. (작업 시작 후)\n그리고 VMW 의 상태 변경 시 작업 중인 상태의 목록으로 VSCROLL 이동 시켜 주세요.","level":"fail","what":"VMW 카드 단계 기록 0건 DMF0004","detail":"J20261130_115214 UI 설계서 DMF0004 주체 script 단계 '-' · 2026-12-03 22:00 부터 10분 · 기준 3분(.vibe/jobs/J20261130_115214/job.json)","key":"S13|U36|J20261130_115214|DMF0004|steps","ms":1796302857248}]
+PASS U36 단계 0건 10분(claude) = 실패 [{"uid":"U36","quote":"VMW 의 작업진도와 작업소요 시간이 제대로 보이지 않는 경우가 있습니다. (작업 시작 후)\n그리고 VMW 의 상태 변경 시 작업 중인 상태의 목록으로 VSCROLL 이동 시켜 주세요.","level":"fail","what":"VMW 카드 단계 기록 0건 DMF0004","detail":"J20261130_115214 UI 설계서 DMF0004 주체 claude 단계 '-' · 2026-12-03 22:00 부터 10분 · 기준 3분(.vibe/jobs/J20261130_115214/job.json)","key":"S13|U36|J20261130_115214|DMF0004|steps","ms":1796302857248}]
+PASS U36 단계 0건 2분 = 통과 
+PASS U36 task 작업 단계 0건 = 대상 아님 
+PASS U36 시작 시각 없음 처음 본 때 = 통과 
+PASS U36 시작 시각 없음 4분 = 실패 [{"uid":"U36","quote":"VMW 의 작업진도와 작업소요 시간이 제대로 보이지 않는 경우가 있습니다. (작업 시작 후)\n그리고 VMW 의 상태 변경 시 작업 중인 상태의 목록으로 VSCROLL 이동 시켜 주세요.","level":"fail","what":"VMW 카드 시작 시각 없음 DMF0004","detail":"J20261130_115214 UI 설계서 DMF0004 주체 claude 단계 '-' · 2026-12-03 22:06 부터 4분 · 기준 3분(.vibe/jobs/J20261130_115214/job.json)","key":"S13|U36|J20261130_115214|DMF0004|startedAt","ms":1796303219762}]
+PASS U36 단계(run) start 없음 처음 = 통과 
+PASS U36 단계(run) start 없음 4분 = 실패 [{"uid":"U36","quote":"VMW 의 작업진도와 작업소요 시간이 제대로 보이지 않는 경우가 있습니다. (작업 시작 후)\n그리고 VMW 의 상태 변경 시 작업 중인 상태의 목록으로 VSCROLL 이동 시켜 주세요.","level":"fail","what":"VMW 카드 실행 중 단계 2 시작 시각 없음 DMF0004","detail":"J20261130_115214 UI 설계서 DMF0004 주체 claude 단계 '-' · 2026-12-03 22:06 부터 4분 · 기준 3분(.vibe/jobs/J20261130_115214/job.json)","key":"S13|U36|J20261130_115214|DMF0004|start2","ms":1796303219782}]
+PASS U36 단계(repair) start 없음 처음 = 통과 
+PASS U36 단계(repair) start 없음 4분 = 실패 [{"uid":"U36","quote":"VMW 의 작업진도와 작업소요 시간이 제대로 보이지 않는 경우가 있습니다. (작업 시작 후)\n그리고 VMW 의 상태 변경 시 작업 중인 상태의 목록으로 VSCROLL 이동 시켜 주세요.","level":"fail","what":"VMW 카드 실행 중 단계 2 시작 시각 없음 DMF0004","detail":"J20261130_115214 UI 설계서 DMF0004 주체 claude 단계 '-' · 2026-12-03 22:06 부터 4분 · 기준 3분(.vibe/jobs/J20261130_115214/job.json)","key":"S13|U36|J20261130_115214|DMF0004|start2","ms":1796303219805}]
+PASS U36 대기 화면 = 대상 아님 
+PASS U36 끝난 작업 = 대상 아님 
+PASS U36 AI 차례 대기 표시 = 나머지 항목 안 봄 
+PASS U36 AI 차례 대기 중 점검에 대기 표시 없음 = 실패 [{"uid":"U36","quote":"VMW 의 작업진도와 작업소요 시간이 제대로 보이지 않는 경우가 있습니다. (작업 시작 후)\n그리고 VMW 의 상태 변경 시 작업 중인 상태의 목록으로 VSCROLL 이동 시켜 주세요.","level":"fail","what":"VMW 카드 AI 차례 대기 표시 없음 DMF0004","detail":"J20261130_115214 DMF0004 [2/7] 분석 내용 작성 대기 2026-12-03 21:58 ~ 2026-12-03 22:08(events.jsonl claude.wait) · 2026-12-03 22:04 점검 때 진행 글에 대기 없음","key":"S13|U36|gate|J20261130_115214|DMF0004|1796303337248","ms":1796303337248}]
+PASS U36 AI 차례 대기 표시 있음 = 통과 
+PASS U36 대기 구간 밖 점검, 다른 화면, gate 아닌 대기 = 통과 
+PASS U36 점검 때 AI 단계의 대기 표시 여부를 상태에 남김 
+PASS U36 noteUi card 저장, 형식 아닌 jobId 제외 
+PASS U36 카드 보고 정상 = 통과 
+PASS U36 카드 경과 글 없음 = 실패 [{"uid":"U36","quote":"VMW 의 작업진도와 작업소요 시간이 제대로 보이지 않는 경우가 있습니다. (작업 시작 후)\n그리고 VMW 의 상태 변경 시 작업 중인 상태의 목록으로 VSCROLL 이동 시켜 주세요.","level":"fail","what":"VMW 실행 중 카드 경과 글 없음 DMF0004","detail":"J20261130_115214 UI 설계서 DMF0004 · 화면 보고 2026-12-03 22:10(.vibe/orch/usercheck/ui.json card) · 진도 '14%' 경과 ''","key":"S13|U36|J20261130_115214|DMF0004|cardText","ms":1796303459886}]
+PASS U36 카드 진도, 경과 글 없음 = 실패 1건 [{"uid":"U36","quote":"VMW 의 작업진도와 작업소요 시간이 제대로 보이지 않는 경우가 있습니다. (작업 시작 후)\n그리고 VMW 의 상태 변경 시 작업 중인 상태의 목록으로 VSCROLL 이동 시켜 주세요.","level":"fail","what":"VMW 실행 중 카드 진도, 경과 글 없음 DMF0004","detail":"J20261130_115214 UI 설계서 DMF0004 · 화면 보고 2026-12-03 22:10(.vibe/orch/usercheck/ui.json card) · 진도 ' ' 경과 ''","key":"S13|U36|J20261130_115214|DMF0004|cardText","ms":1796303459893}]
+PASS U36 상태 변경 뒤 카드 범위 밖 = 실패 [{"uid":"U36","quote":"VMW 의 작업진도와 작업소요 시간이 제대로 보이지 않는 경우가 있습니다. (작업 시작 후)\n그리고 VMW 의 상태 변경 시 작업 중인 상태의 목록으로 VSCROLL 이동 시켜 주세요.","level":"fail","what":"VMW 상태 변경 뒤 실행 중 카드 안 보임 DMF0004","detail":"J20261130_115214 UI 설계서 DMF0004 · 화면 보고 2026-12-03 22:10(.vibe/orch/usercheck/ui.json card) · 화면 상태가 바뀐 그리기에서 실행 중 카드가 목록 범위 밖","key":"S13|U36|J20261130_115214|DMF0004|cardView","ms":1796303459901}]
+PASS U36 상태 변경 없는 그리기에서 범위 밖(사용자가 옮김) = 통과 
+PASS U36 상태 변경 뒤 카드 보임 = 통과 
+PASS U36 4분 지난 보고 = 판정 안 함 
+PASS U36 다른 화면 보고 = 판정 안 함 
+PASS U36 보고 없음 = 판정 안 함 
+PASS 원장 U36 jobCardTimeShown active 
+PASS U35 승인 45분, 뒤 기록 없음(approvedWait 없음) = fail, key 와 승인 시각 [{"uid":"U35","quote":"VMO 개선안의 사용자 승인 대상 2건을 승인 했는데, 계속 대기 상태입니다. 확인 해주세요.","level":"fail","what":"승인한 개선안이 45분째 대기 A1","detail":"승인 안 A1 · 상태 pending · 사용자 승인 2026-12-03 21:25 · 기준 30분 · 승인 뒤 반영 시작, 반영 완료, 반려, 대기 사유 기록 없음","key":"S13|U35|A1","ms":1796300757000}]
+PASS U35 approvedWait 만 있고 사유 없음 = fail [{"uid":"U35","quote":"VMO 개선안의 사용자 승인 대상 2건을 승인 했는데, 계속 대기 상태입니다. 확인 해주세요.","level":"fail","what":"승인한 개선안이 45분째 대기 A2","detail":"승인 안 A2 · 상태 pending · 사용자 승인 2026-12-03 21:25 · 기준 30분 · 승인 뒤 반영 시작, 반영 완료, 반려, 대기 사유 기록 없음","key":"S13|U35|A2","ms":1796300757248}]
+PASS U35 approved, apply-failed = fail 2건 [{"uid":"U35","quote":"VMO 개선안의 사용자 승인 대상 2건을 승인 했는데, 계속 대기 상태입니다. 확인 해주세요.","level":"fail","what":"승인한 개선안이 45분째 대기 A3","detail":"승인 안 A3 · 상태 approved · 사용자 승인 2026-12-03 21:25 · 기준 30분 · 승인 뒤 반영 시작, 반영 완료, 반려, 대기 사유 기록 없음","key":"S13|U35|A3","ms":1796300757000},{"uid":"U35","quote":"VMO 개선안의 사용자 승인 대상 2건을 승인 했는데, 계속 대기 상태입니다. 확인 해주세요.","level":"fail","what":"승인한 개선안이 45분째 대기 A4","detail":"승인 안 A4 · 상태 apply-failed · 사용자 승인 2026-12-03 21:25 · 기준 30분 · 승인 뒤 반영 시작, 반영 완료, 반려, 대기 사유 기록 없음","key":"S13|U35|A4","ms":1796300757000}]
+PASS U35 승인 이력 글에 괄호 = fail [{"uid":"U35","quote":"VMO 개선안의 사용자 승인 대상 2건을 승인 했는데, 계속 대기 상태입니다. 확인 해주세요.","level":"fail","what":"승인한 개선안이 45분째 대기 A5","detail":"승인 안 A5 · 상태 pending · 사용자 지시 승인 2026-12-03 21:25 · 기준 30분 · 승인 뒤 반영 시작, 반영 완료, 반려, 대기 사유 기록 없음","key":"S13|U35|A5","ms":1796300757000}]
+PASS U35 승인 20분 = 통과 
+PASS U35 VMO 자동 승인 = 대상 아님 
+PASS U35 승인 기록 없는 안 = 대상 아님 
+PASS U35 반영 중, 반영 완료, 반려, 대체 = 대상 아님 
+PASS U35 승인 뒤 이력 '반영 시작' = 통과 
+PASS U35 승인 뒤 이력 '반영 완료 · 검증 통과' = 통과 
+PASS U35 승인 뒤 이력 '반영 실패. 검증 실패' = 통과 
+PASS U35 승인 뒤 이력 '반려. 사유' = 통과 
+PASS U35 승인 전 반영 시작은 세지 않음 = fail [{"uid":"U35","quote":"VMO 개선안의 사용자 승인 대상 2건을 승인 했는데, 계속 대기 상태입니다. 확인 해주세요.","level":"fail","what":"승인한 개선안이 45분째 대기 A6","detail":"승인 안 A6 · 상태 pending · 사용자 승인 2026-12-03 21:25 · 기준 30분 · 승인 뒤 반영 시작, 반영 완료, 반려, 대기 사유 기록 없음","key":"S13|U35|A6","ms":1796300757000}]
+PASS U35 반영 시작 전에 끊긴 안은 시작 아님 = fail [{"uid":"U35","quote":"VMO 개선안의 사용자 승인 대상 2건을 승인 했는데, 계속 대기 상태입니다. 확인 해주세요.","level":"fail","what":"승인한 개선안이 45분째 대기 A7","detail":"승인 안 A7 · 상태 pending · 사용자 승인 2026-12-03 21:25 · 기준 30분 · 승인 뒤 반영 시작, 반영 완료, 반려, 대기 사유 기록 없음","key":"S13|U35|A7","ms":1796300757000}]
+PASS U35 대기한 승인을 이어받고 40분, 앞 대기 사유는 세지 않음 = fail [{"uid":"U35","quote":"VMO 개선안의 사용자 승인 대상 2건을 승인 했는데, 계속 대기 상태입니다. 확인 해주세요.","level":"fail","what":"승인한 개선안이 40분째 대기 A8","detail":"승인 안 A8 · 상태 approved · 사용자 승인 2026-12-03 21:30 · 기준 30분 · 승인 뒤 반영 시작, 반영 완료, 반려, 대기 사유 기록 없음","key":"S13|U35|A8","ms":1796301057000}]
+PASS U35 승인 뒤 claude.start(orch, 같은 제목) = 통과 
+PASS U35 claude.start 다른 제목 = fail 
+PASS U35 claude.start source 다름 = fail 
+PASS U35 claude.start 승인 전 = fail 
+PASS U35 긴 제목은 140자까지 비교 = 통과 
+PASS U35 selfcheck.autoapply 같은 id = 통과, 다른 id = fail 
+PASS U35 selfcheck.autoapply 가 pending 으로 끝남 = 시작 아님, fail 
+PASS U35 사유: 에이전트가 다른 조치 중 = warn, 사유와 대기 시간 [{"uid":"U35","quote":"VMO 개선안의 사용자 승인 대상 2건을 승인 했는데, 계속 대기 상태입니다. 확인 해주세요.","level":"warn","what":"승인한 개선안 대기 45분(사유 있음) D1","detail":"승인 안 D1 · 상태 pending · 사용자 승인 2026-12-03 21:25 · 기준 30분 · 사유 승인 접수. 에이전트가 다른 조치 중이라 끝나면 자동 반영","key":"S13|U35|D1","ms":1796300757000}]
+PASS U35 사유: 작업 모드 대기(approvedWait.why) = warn, 사유와 대기 시간 [{"uid":"U35","quote":"VMO 개선안의 사용자 승인 대상 2건을 승인 했는데, 계속 대기 상태입니다. 확인 해주세요.","level":"warn","what":"승인한 개선안 대기 45분(사유 있음) D1","detail":"승인 안 D1 · 상태 pending · 사용자 승인 2026-12-03 21:25 · 기준 30분 · 사유 반영 대기(작업 모드): DB MODE","key":"S13|U35|D1","ms":1796300757248}]
+PASS U35 사유: 작업 모드 대기(이력) = warn, 사유와 대기 시간 [{"uid":"U35","quote":"VMO 개선안의 사용자 승인 대상 2건을 승인 했는데, 계속 대기 상태입니다. 확인 해주세요.","level":"warn","what":"승인한 개선안 대기 45분(사유 있음) D1","detail":"승인 안 D1 · 상태 pending · 사용자 승인 2026-12-03 21:25 · 기준 30분 · 사유 반영 대기(작업 모드): DB MODE 라 막음","key":"S13|U35|D1","ms":1796300757000}]
+PASS U35 사유: 창 다시 로드 대기(waitNote) = warn, 사유와 대기 시간 [{"uid":"U35","quote":"VMO 개선안의 사용자 승인 대상 2건을 승인 했는데, 계속 대기 상태입니다. 확인 해주세요.","level":"warn","what":"승인한 개선안 대기 45분(사유 있음) D1","detail":"승인 안 D1 · 상태 pending · 사용자 승인 2026-12-03 21:25 · 기준 30분 · 사유 창 다시 로드 대기","key":"S13|U35|D1","ms":1796300757000}]
+PASS U35 사유: 세션 반영 필요(needsApproval) = warn, 사유와 대기 시간 [{"uid":"U35","quote":"VMO 개선안의 사용자 승인 대상 2건을 승인 했는데, 계속 대기 상태입니다. 확인 해주세요.","level":"warn","what":"승인한 개선안 대기 45분(사유 있음) D1","detail":"승인 안 D1 · 상태 pending · 사용자 승인 2026-12-03 21:25 · 기준 30분 · 사유 세션 반영 필요(사용자 승인): a.js","key":"S13|U35|D1","ms":1796300757000}]
+PASS U35 사유: 사용자 판단 대기 보류 = warn, 사유와 대기 시간 [{"uid":"U35","quote":"VMO 개선안의 사용자 승인 대상 2건을 승인 했는데, 계속 대기 상태입니다. 확인 해주세요.","level":"warn","what":"승인한 개선안 대기 45분(사유 있음) D1","detail":"승인 안 D1 · 상태 pending · 사용자 승인 2026-12-03 21:25 · 기준 30분 · 사유 사용자 판단 대기로 보류(자동 반영 안 함)","key":"S13|U35|D1","ms":1796300757000}]
+PASS U35 승인 전 사유는 세지 않음 = fail [{"uid":"U35","quote":"VMO 개선안의 사용자 승인 대상 2건을 승인 했는데, 계속 대기 상태입니다. 확인 해주세요.","level":"fail","what":"승인한 개선안이 45분째 대기 A9","detail":"승인 안 A9 · 상태 pending · 사용자 승인 2026-12-03 21:25 · 기준 30분 · 승인 뒤 반영 시작, 반영 완료, 반려, 대기 사유 기록 없음","key":"S13|U35|A9","ms":1796300757000}]
+PASS U35 orch.approvedStartMin 60 = 45분 통과 
+PASS U37 진행 중 BATCH JOB 없음 = 판정 안 함 
+PASS U37 처음 본 점검 = 판정 안 함 
+PASS U37 intake 카드 없음 = 실패 [{"uid":"U37","quote":"VMO - 상황판 - 지금 실행 중 에 BATCH JOB 실행 목록이 보이지 않습니다. 작업을 하고 있지 않나요?","level":"fail","what":"VMO 지금 실행 중에 BATCH JOB 없음 B20261130_104034","detail":"BATCH JOB B20261130_104034 단계 intake · 화면 보고 2026-12-03 22:10 카드 없음","key":"S13|U37|card|B20261130_104034","ms":1796303457248}]
+PASS U37 scope 카드 없음 = 실패 [{"uid":"U37","quote":"VMO - 상황판 - 지금 실행 중 에 BATCH JOB 실행 목록이 보이지 않습니다. 작업을 하고 있지 않나요?","level":"fail","what":"VMO 지금 실행 중에 BATCH JOB 없음 B20261130_104034","detail":"BATCH JOB B20261130_104034 단계 scope · 화면 보고 2026-12-03 22:10 카드 없음","key":"S13|U37|card|B20261130_104034","ms":1796303457248}]
+PASS U37 plan 카드 없음 = 실패 [{"uid":"U37","quote":"VMO - 상황판 - 지금 실행 중 에 BATCH JOB 실행 목록이 보이지 않습니다. 작업을 하고 있지 않나요?","level":"fail","what":"VMO 지금 실행 중에 BATCH JOB 없음 B20261130_104034","detail":"BATCH JOB B20261130_104034 단계 plan · 화면 보고 2026-12-03 22:10 카드 없음","key":"S13|U37|card|B20261130_104034","ms":1796303457248}]
+PASS U37 run 카드 없음 = 실패 [{"uid":"U37","quote":"VMO - 상황판 - 지금 실행 중 에 BATCH JOB 실행 목록이 보이지 않습니다. 작업을 하고 있지 않나요?","level":"fail","what":"VMO 지금 실행 중에 BATCH JOB 없음 B20261130_104034","detail":"BATCH JOB B20261130_104034 단계 run · 화면 보고 2026-12-03 22:10 카드 없음","key":"S13|U37|card|B20261130_104034","ms":1796303457248}]
+PASS U37 범위 확정 중(order 없음) = 실패 
+PASS U37 다른 BATCH JOB 카드 = 실패 [{"uid":"U37","quote":"VMO - 상황판 - 지금 실행 중 에 BATCH JOB 실행 목록이 보이지 않습니다. 작업을 하고 있지 않나요?","level":"fail","what":"VMO 지금 실행 중에 BATCH JOB 없음 B20261130_104034","detail":"BATCH JOB B20261130_104034 단계 run · 화면 보고 2026-12-03 22:10 카드 B20261130_000000","key":"S13|U37|card|B20261130_104034","ms":1796303457248}]
+PASS U37 같은 id 카드 = 통과 
+PASS U37 보고 4분 전(3분 넘음) = 판정 안 함 
+PASS U37 보고 없음(창 닫힘) = 판정 안 함 
+PASS U37 멈춤 = 판정 안 함, 처음 본 시각 지움 
+PASS U37 사용자 확인 대기 = 판정 안 함, 처음 본 시각 지움 
+PASS U37 처음 본 지 1분(2분 안) = 판정 안 함 
+PASS U37 완료 수 다름 처음 = 통과 
+PASS U37 카드가 적음 11분 = 경고 [{"uid":"U37","quote":"VMO - 상황판 - 지금 실행 중 에 BATCH JOB 실행 목록이 보이지 않습니다. 작업을 하고 있지 않나요?","level":"warn","what":"VMO BATCH JOB 카드 완료 수 다름 B20261130_104034","detail":"BATCH JOB B20261130_104034 단계 run · 카드 0/2(보고 2026-12-03 22:10) · 상태 파일 1/2 · 11분째(기준 10분)","key":"S13|U37|done|B20261130_104034","ms":1796302797248}]
+PASS U37 9분 = 통과 
+PASS U37 완료 수 같아짐 = 통과, 시각 지움 
+PASS U37 카드가 많고 반영 중 항목 있음(상태 파일 갱신 전) = 통과 
+PASS U37 카드가 많고 반영 중 항목 없음 = 경고 
+PASS U37 endedN 없음 = md 진행 n/N 로 비교, 경고 
+PASS U37 70분 끝난 항목 없음 = 경고 [{"uid":"U37","quote":"VMO - 상황판 - 지금 실행 중 에 BATCH JOB 실행 목록이 보이지 않습니다. 작업을 하고 있지 않나요?","level":"warn","what":"BATCH JOB 진행 없음 70분 B20261130_104034","detail":"BATCH JOB B20261130_104034 단계 run · 완료 1/2 · 마지막 끝 2026-12-03 21:00 · 반영 중 항목 0건, 대기 사유 기록 없음 · 다음 a2","key":"S13|U37|stall|B20261130_104034","ms":1796299257248}]
+PASS U37 50분 = 통과 
+PASS U37 단계 plan = 대상 아님 
+PASS U37 반영 중 항목 {"status":"applying"} = 통과 
+PASS U37 반영 중 항목 {"status":"approved"} = 통과 
+PASS U37 반영 중 항목 {"autoTried":true} = 통과 
+PASS U37 대기 사유 waitNote = 통과 
+PASS U37 대기 사유 approvedWait = 통과 
+PASS U37 대기 사유 claimedBy,autoWaitMs = 통과 
+PASS U37 맡은 세션의 시한 지남 = 경고 
+PASS U37 건너뜀 기록 = 통과 
+PASS U37 건너뜀 뒤 다시 시도함 = 경고 
+PASS U37 목록 항목 반영 기록 10분 전 = 통과 
+PASS U37 목록 밖 반영 기록 = 경고 
+PASS U37 대체된 항목이 반영 중 = 통과 
+PASS U37 batchMode false = 판정 안 함 
+PASS U37 noteUi batch 저장, 형식 아닌 id = 빈 값, 가려진 창 = 기록 안 함 
+PASS 원장 U37 batchRunShown active 
+PASS U41 gate_blocked 줄 + p4/GATE_PASS 없음 + 대기 1건 = 실패 1 [{"uid":"U41","quote":"VMO 의 BATCHJOB 이 대기에만 있고 미수행 상태인데, 어느 시점에 실행이 되나요?","level":"fail","what":"BATCH JOB 요청 1건 선행 파일 없음 Doc/vm_multi_project/p4/GATE_PASS","detail":"gate_blocked.jsonl 2026-12-03 17:10:57 GATE 판정 뒤에도 없음 · 기다리는 요청 BQ20261202_110738xxxx VM 멀티 프로젝트 P5 팩 구분(NSCM) · 만들 요청 없음 · 기록 .vibe/orch/batches/B20261202_110738xxxg1.md · REPORT Doc/vm_multi_project/p4/REPORT.md","key":"S13|U41|Doc/vm_multi_project/p4/GATE_PASS","ms":1796285457000}]
+PASS U41 U46 은 같이 나오지 않음(선행 파일 없는 요청은 시작 조건 아님) 
+PASS U41 GATE 파일 있음 = 0 
+PASS U41 그 파일을 만들 요청이 줄에 있음 = 0 
+PASS U41 진행 중 BATCH JOB 이 그 파일을 만듦 = 0 
+PASS U41 기다리는 요청 없음 = 0 
+PASS U41 막힌 요청 처음 봄 = 0 
+PASS U41 막힌 요청 9분 = 0 
+PASS U41 막힌 요청 11분 = 실패 1 [{"uid":"U41","quote":"VMO 의 BATCHJOB 이 대기에만 있고 미수행 상태인데, 어느 시점에 실행이 되나요?","level":"fail","what":"BATCH JOB 요청 1건 선행 파일 없음 Doc/vm_multi_project/p4/GATE_PASS","detail":"막힌 요청 BQ20261202_110738xxxx 11분(기준 10분) · 기다리는 요청 BQ20261202_110738xxxx VM 멀티 프로젝트 P5 팩 구분(NSCM) · 만들 요청 없음 · 기록 미확인 · REPORT Doc/vm_multi_project/p4/REPORT.md","key":"S13|U41|Doc/vm_multi_project/p4/GATE_PASS","ms":1796302797248}]
+PASS U41 요청이 줄에서 빠지면 처음 본 시각 지움 
+PASS U46 batch.json 없음 + 준비된 요청 11분 = 실패 1(U43, U44, U46 1건) [{"uid":"U46","quote":"VMO 의 BATCH JOB 진행현황 확인해주세요. P1 의 STEP 별 JOB 완료되었는데 다음  STEP 으로 넘어가지 않습니다.","level":"fail","what":"BATCH JOB 다음 요청 시작 안 됨 11분 BQ1","detail":"진행 중 BATCH JOB 없음(batch.json 없음) · 시작 조건이 된 요청 BQ1 P1 요청 · 선행 파일 없음 · 등록 2026-12-03 21:59:57 · 마지막 마무리 기록 없음 · 기준 10분 · 대기 요청 1건","key":"S13|U46|BQ1","ms":1796302797000}]
+PASS U46 준비된 요청 9분 = 0 
+PASS U46 선행 파일이 5분 전에 생김 = 0 
+PASS U46 선행 파일이 12분 전에 생김 = 실패 1 
+PASS U46 마지막 마무리 5분 전 = 0 
+PASS U46 선행 파일 없음 = 0 
+PASS U46 endedN = 목록 길이 + 마무리 없음 11분 = 실패 1 [{"uid":"U46","quote":"VMO 의 BATCH JOB 진행현황 확인해주세요. P1 의 STEP 별 JOB 완료되었는데 다음  STEP 으로 넘어가지 않습니다.","level":"fail","what":"BATCH JOB 항목 다 끝났는데 마무리 안 됨 11분 B20261203_045209","detail":"BATCH JOB B20261203_045209 단계 run, 끝 2/2, 마지막 끝 2026-12-03 21:59, 기준 10분, 기록 .vibe/orch/batches/B20261203_045209.md","key":"S13|U46|B20261203_045209","ms":1796302797248}]
+PASS U46 마무리 없음 9분 = 0 
+PASS U46 남은 항목 있음 = 0 
+PASS U46 멈춤 = 0 
+PASS U41, U46 batchMode false = 판정 안 함 
+PASS U43 batchMode false = 판정 안 함 
+PASS U43 남은 항목 + 마지막 끝 6분 + 시작 기록 없음 = 실패 1(U43, U44 1건) [{"uid":"U43","quote":"VMO의 BATCH JOB 이 다음 스텝으로 진행이 되지 않고 있습니다.\n그리고 VMO 상단에 사용자판단이 글자가 보이지 않도록 작은 BOX 로 보입니다. 원인확인 및 보완해주세요","level":"fail","what":"BATCH JOB 다음 항목 시작 안 됨 6분 B20261203_045209","detail":"BATCH JOB B20261203_045209 단계 run, 끝 1/2, 마지막 끝 또는 시작 2026-12-03 22:04, 기준 5분 · 다음 항목 a2 상태 pending · 대기 사유 선행 파일 Doc/x.md 없음 · 대기 끝 2026-12-03 22:13 · 자가진단 기준 시각 뒤 기록 없음 · 기록 .vibe/orch/batches/B20261203_045209.md","key":"S13|U43|B20261203_045209","ms":1796303097248}]
+PASS U43 마지막 끝 4분 = 0 
+PASS U43 목록 안 반영 중(게이트 검사 포함) = 0 
+PASS U43 반영 시작 3분 전(실패 뒤 재시도 대기) = 0 
+PASS U43 목록 안 반영 기록 2분 전 = 0 
+PASS U43 목록 밖 반영 기록은 시작 아님 + 자가진단 기록을 대기 사유로 = 실패 1 [{"uid":"U43","quote":"VMO의 BATCH JOB 이 다음 스텝으로 진행이 되지 않고 있습니다.\n그리고 VMO 상단에 사용자판단이 글자가 보이지 않도록 작은 BOX 로 보입니다. 원인확인 및 보완해주세요","level":"fail","what":"BATCH JOB 다음 항목 시작 안 됨 30분 B20261203_045209","detail":"BATCH JOB B20261203_045209 단계 run, 끝 1/2, 마지막 끝 또는 시작 2026-12-03 21:40, 기준 5분 · 다음 항목 a2 상태 pending · 대기 사유 선행 파일 Doc/x.md 없음 · 대기 끝 2026-12-03 22:13 · 자가진단 2026-12-03 22:02 개선안 반영 게이트 · 기록 .vibe/orch/batches/B20261203_045209.md","key":"S13|U43|B20261203_045209","ms":1796301657248}]
+PASS U43 멈춤 = 0 
+PASS U43 항목 다 끝남(U46 이 봄) = 0 
+PASS U43 단계 plan = 0 
+PASS U47 같은 id 반영 실패 2회 = 실패 1 [{"uid":"U47","quote":"vmo batch job 의 gate pass 가 반복해서 실패한것 같아요. 원인 찾아서 보완 해주세요","level":"fail","what":"BATCH JOB 항목 반영 2회 실패 a2","detail":"BATCH JOB B20261203_045209 목록 항목 a2 GATE_PASS 판정 · 실패 2026-12-03 21:40 apply-failed, 2026-12-03 21:50 apply-failed(events.jsonl selfcheck.autoapply) · 실패 뒤 반영 성공 없음 · 지금 상태 안 없음","key":"S13|U47|a2","ms":1796302257248}]
+PASS U47 실패 1회 = 0 
+PASS U47 준비 확인 돌려보냄(status pending) 2회 = 0 
+PASS U47 실패 뒤 반영 성공 = 0 
+PASS U47 목록 밖 안 = 0 
+PASS U47 24시간 지난 실패 = 세지 않음 
+PASS U47 지금 반영 완료 = 0 
+PASS U47 진행 중 BATCH JOB 없음 = 0 
+PASS U45 첫 판정 = 기준 시각만 남김(0) 
+PASS U45 1분째(기준 2분 안) = 0 
+PASS U45 동시 3, 반영 중 0, 시작할 수 있는 p1, p2, p3 3분째 = 실패 1(자가진단, 대기 사유 포함, p4 는 앞 차례 p1) [{"uid":"U45","quote":"리로드를 했습니다. 제 생각에 3건이 바로 실행될 것으로 예상했는데, 실행이 되지 않고 있습니다. 사유가 무엇일까요?","level":"fail","what":"BATCH JOB 병렬 0/3건 실행 3분 B20261203_045209","detail":"BATCH JOB B20261203_045209 단계 run, 동시 수 3, 반영 중 0건, 시작할 수 있는 항목 p1, p2, p3 · 3분째(기준 2분) · 자가진단 2026-12-03 22:08~2026-12-03 22:09 개선안 반영 게이트 · 부하 미확인 · 대기 사유 p2 부하 대기 · 대기 요청 0건 · 기록 .vibe/orch/batches/B20261203_045209.md","key":"S13|U45|B20261203_045209","ms":1796303277248}]
+PASS U45 반영 중 1건(p1) + 시작할 수 있는 p2, p3 = 실패 1(병렬 1/3) [{"uid":"U45","quote":"리로드를 했습니다. 제 생각에 3건이 바로 실행될 것으로 예상했는데, 실행이 되지 않고 있습니다. 사유가 무엇일까요?","level":"fail","what":"BATCH JOB 병렬 1/3건 실행 3분 B20261203_045209","detail":"BATCH JOB B20261203_045209 단계 run, 동시 수 3, 반영 중 1건(p1), 시작할 수 있는 항목 p2, p3 · 3분째(기준 2분) · 자가진단 그 사이 기록 없음 · 부하 미확인 · 대기 사유 p2 부하 대기 · 대기 요청 0건 · 기록 .vibe/orch/batches/B20261203_045209.md","key":"S13|U45|B20261203_045209","ms":1796303277248}]
+PASS U45 반영 중 3건 = 0 + 기준 시각 지움 
+PASS U45 대상 파일 겹침(같이 할 수 있는 1건) = 0 
+PASS U45 앞 차례 p1 안 끝남(같이 할 수 있는 1건) = 0 
+PASS U45 반영 중 항목이 단독 항목(공용 파일) = 0 
+PASS U45 멈춤 = 0 
+PASS U45 순차(동시 수 1) = 0 
+PASS 원장 U41, U43, U44, U45, U46, U47 active + 감지기 함수 있음 
+PASS U42 실례(원장 없음 + 먼저 실행, 213초 측정 뒤 실패) = 실패 1 [{"uid":"U42","quote":"VMW 에서 실행시킨 SSP0046 에 대한 CHECKLIST  작업에 대해서 실패했습니다. 원인 확인해주세요.","level":"fail","what":"앞 단계 산출물 없이 시작한 작업 SSP0046 213초 뒤 실패","detail":"J20261202_135855 🔎 CheckList 전체기능 재점검 SSP0046 시작 2026-12-03 21:40 실패 2026-12-03 21:44 · 사유 [ERROR] 원장 없음: Doc\\verify\\SSP0046\\verify_ledger.csv. 🔎 CheckList 먼저 실행 · 선행 확인 없이 쓴 시간 213초(step.sub.end [작업 1/2] CheckList 전체(run_verify) 213초, [작업 2/2] 미검증 분류(unverified_resolve) 0초) · 사건 20261202_140229_R1_SSP0046(events.jsonl)","key":"S13|U42|J20261202_135855|SSP0046","ms":1796301871506}]
+PASS U42 why 에 문구 없음 + 사건 sig 에 있음 = 실패 1 [{"uid":"U42","quote":"VMW 에서 실행시킨 SSP0046 에 대한 CHECKLIST  작업에 대해서 실패했습니다. 원인 확인해주세요.","level":"fail","what":"앞 단계 산출물 없이 시작한 작업 SSP0046 213초 뒤 실패","detail":"J20261202_135855 🔎 CheckList 전체기능 재점검 SSP0046 시작 2026-12-03 21:40 실패 2026-12-03 21:44 · 사유 S8.checklistRun | [ERROR] 원장 없음: <path> 🔎 CheckList 먼저 실행 · 선행 확인 없이 쓴 시간 213초(step.sub.end [작업 1/2] CheckList 전체(run_verify) 213초, [작업 2/2] 미검증 분류(unverified_resolve) 0초) · 사건 20261202_140229_R1_SSP0046(events.jsonl)","key":"S13|U42|J20261202_135855|SSP0046","ms":1796301871506}]
+PASS U42 why, 사건 sig 둘 다 문구 없음 = 0 
+PASS U42 사건이 다른 화면이어도 why 로 판정 = 실패 1 
+PASS U42 작업 성공(status done) = 0 
+PASS U42 작업 취소 = 0 
+PASS U42 24시간 지난 기록 = 0 
+PASS U42 세부 단계 기록 없음 = job.item.end ms_run 214초 [{"uid":"U42","quote":"VMW 에서 실행시킨 SSP0046 에 대한 CHECKLIST  작업에 대해서 실패했습니다. 원인 확인해주세요.","level":"fail","what":"앞 단계 산출물 없이 시작한 작업 SSP0046 214초 뒤 실패","detail":"J20261202_135855 🔎 CheckList 전체기능 재점검 SSP0046 시작 2026-12-03 21:40 실패 2026-12-03 21:44 · 사유 [ERROR] 원장 없음: Doc\\verify\\SSP0046\\verify_ledger.csv. 🔎 CheckList 먼저 실행 · 선행 확인 없이 쓴 시간 214초(job.item.end ms_run) · 사건 20261202_140229_R1_SSP0046(events.jsonl)","key":"S13|U42|J20261202_135855|SSP0046","ms":1796301871506}]
+PASS U42 같은 작업, 화면 2줄 = 1건 
+PASS 원장 U42 prereqMissingRun active + 감지기 함수 있음 
+PASS U39 실례(3초 간격 두 작업, 3화면 차례 대기 뒤 실행) = 실패 1 [{"uid":"U39","quote":"vmw 에서 작업을 실행 후 실행여부가 보이지 않아서 다시 실행을 한 경우에 두번 실행 됩니다. 한번 실행하면 동일 화면의 실행 버턴이 동작하지 않도록 해주세요. 그리고 실행되었다고 토스트 등으로 알려주세요.","level":"fail","what":"VMW 같은 업무, 같은 화면 두 번 실행 3화면 J20261201_065730, J20261201_065734","detail":"업무 '🔎 CheckList 전체기능 재점검' 앞 작업 J20261201_065730 시작 2026-12-03 21:40, 뒤 작업 J20261201_065734 시작 2026-12-03 21:41(3초 뒤) · 겹친 화면 SSP0005(앞 작업 2026-12-03 21:40~2026-12-03 21:42, 뒤 작업 화면 시작 2026-12-03 21:42 차례 대기 뒤), SCP0028(앞 작업 2026-12-03 21:40~2026-12-03 21:44, 뒤 작업 화면 시작 2026-12-03 21:44 차례 대기 뒤), SSP0014(앞 작업 2026-12-03 21:40~2026-12-03 21:55, 뒤 작업 화면 시작 2026-12-03 21:55 차례 대기 뒤) · 기록 events.jsonl job.start, job.item.start, job.item.end","key":"S13|U39|J20261201_065730|J20261201_065734","ms":1796301660248}]
+PASS U39 뒤 작업이 앞 작업 모든 화면 끝난 뒤 시작 = 0 []
+PASS U39 SSP0005 끝(74초) 뒤 시작 = 남은 2화면만 실패 1 [{"uid":"U39","quote":"vmw 에서 작업을 실행 후 실행여부가 보이지 않아서 다시 실행을 한 경우에 두번 실행 됩니다. 한번 실행하면 동일 화면의 실행 버턴이 동작하지 않도록 해주세요. 그리고 실행되었다고 토스트 등으로 알려주세요.","level":"fail","what":"VMW 같은 업무, 같은 화면 두 번 실행 2화면 J20261201_065730, J20261201_065734","detail":"업무 '🔎 CheckList 전체기능 재점검' 앞 작업 J20261201_065730 시작 2026-12-03 21:40, 뒤 작업 J20261201_065734 시작 2026-12-03 21:42(100초 뒤) · 겹친 화면 SCP0028(앞 작업 2026-12-03 21:40~2026-12-03 21:44, 뒤 작업 화면 시작 2026-12-03 21:44 차례 대기 뒤), SSP0014(앞 작업 2026-12-03 21:40~2026-12-03 21:55, 뒤 작업 화면 시작 2026-12-03 21:55 차례 대기 뒤) · 기록 events.jsonl job.start, job.item.start, job.item.end","key":"S13|U39|J20261201_065730|J20261201_065734","ms":1796301757248}]
+PASS U39 다른 업무 = 0 
+PASS U39 같은 작업 재시도(try 2) = 0 []
+PASS U39 앞 작업 끝 기록 없음(실행 중) = 실패 1, 실행 중 표시 [{"uid":"U39","quote":"vmw 에서 작업을 실행 후 실행여부가 보이지 않아서 다시 실행을 한 경우에 두번 실행 됩니다. 한번 실행하면 동일 화면의 실행 버턴이 동작하지 않도록 해주세요. 그리고 실행되었다고 토스트 등으로 알려주세요.","level":"fail","what":"VMW 같은 업무, 같은 화면 두 번 실행 1화면 J20261201_065730, J20261201_065734","detail":"업무 '🔎 CheckList 전체기능 재점검' 앞 작업 J20261201_065730 시작 2026-12-03 21:40, 뒤 작업 J20261201_065734 시작 2026-12-03 21:41(3초 뒤) · 겹친 화면 SSP0014(앞 작업 2026-12-03 21:40~실행 중, 뒤 작업 화면 시작 2026-12-03 21:55) · 기록 events.jsonl job.start, job.item.start, job.item.end","key":"S13|U39|J20261201_065730|J20261201_065734","ms":1796301660248}]
+PASS U39 앞 작업 그 화면 끝 없음 + 중지 기록 500초 = 중지 시각을 끝으로 씀 [{"uid":"U39","quote":"vmw 에서 작업을 실행 후 실행여부가 보이지 않아서 다시 실행을 한 경우에 두번 실행 됩니다. 한번 실행하면 동일 화면의 실행 버턴이 동작하지 않도록 해주세요. 그리고 실행되었다고 토스트 등으로 알려주세요.","level":"fail","what":"VMW 같은 업무, 같은 화면 두 번 실행 1화면 J20261201_065730, J20261201_065734","detail":"업무 '🔎 CheckList 전체기능 재점검' 앞 작업 J20261201_065730 시작 2026-12-03 21:40, 뒤 작업 J20261201_065734 시작 2026-12-03 21:41(3초 뒤) · 겹친 화면 SSP0014(앞 작업 2026-12-03 21:40~2026-12-03 21:49 작업 끝, 뒤 작업 화면 시작 2026-12-03 21:55 차례 대기 뒤) · 기록 events.jsonl job.start, job.item.start, job.item.end","key":"S13|U39|J20261201_065730|J20261201_065734","ms":1796301660248}]
+PASS U39 앞 작업 삭제(500초) 뒤 시작 = 0 []
+PASS U39 24시간 지난 기록 = 0 
+PASS U39 같은 작업 쌍 2줄 = 1건 
+PASS 원장 U39 duplicateJobRun active + 감지기 함수 있음 
+PASS 원장 감지기 이름이 코드에 없음 = 실패 
+PASS reload 표본: logTabShown 실행 중 없음 + 파일에 있음 = U15 경고 S13|U15|reload, 실패 아님 [{"uid":"U15","level":"warn","what":"감지기 U15 파일 반영됨, 창 다시 로드 뒤 실행","detail":"원장 detector logTabShown 정의가 orch-usercheck.js 파일에 있고 실행 중 DETECTORS 에 없음","key":"S13|U15|reload"}]
+PASS 수집: 원장 뒤 사람 입력 3건(sdk-cli·이전·이어받기 요약 제외, 끼운 메시지 포함) ["업무 작업 중지를 눌렀는데 상황판에 ","Fixes 탭 디자인을 바꿔주세요","VMO 가 로그 용량이 커져도 알려주"]
+PASS 수집: 메일 주소 가림 
+PASS 학습 결과: 기존 감지기 1 · 새 감지기 개선안 1 · 지적 아님 1 {"ok":true,"mapped":1,"added":1,"excluded":1,"rules":0,"ruleDup":0}
+PASS 원장: stopLeak 항목에 인용 추가 
+PASS 원장: 새 지적 pending-detector 로 추가 
+PASS 개선안: source self · 대상 orch-usercheck.js · selfKey S13 
+PASS 학습 뒤 새 프롬프트 0건(coveredUntil 이동) 
+PASS pending-detector 는 실행 대상 아님(감지기 없음 실패 안 냄) 
+PASS 안내 블록 뒤 사람 글 = 1건 · 컨설팅으로 시작 · rem true(안내만 있는 줄 제외) [{"at":"2026-12-03T11:10:43+09:00","ms":1796263843000,"text":"컨설팅 단추가 보이지 않습니다","session":"rem.json","edits":[],"rem":true}]
+PASS rem 소급 = 1건 처리 · learn.json remBackfill untilMs 기록 · done · coveredUntil 그대로 {"rb":{"untilMs":1796263843000,"n":1,"rules":0,"ruleDup":0,"done":true,"at":"2026-12-03T22:11:00+09:00"},"lj":{"untilMs":1796263843000,"n":1,"rules":0,"ruleDup":0,"done":true,"at":"2026-12-03T22:11:00+09:00"}}
+PASS 원장 U13: 화면 ID 빈 끊긴 기록(18:46 형태) = 실패 
+PASS 원장 U13: 빈 기록 없으면 실패 없음 
+PASS 원장 U16: 카드를 그린 VMW 보고에 원장 runId 없음 = 실패 
+PASS 원장 U16: 같은 runId 보고 = 통과 
+PASS 원장 U16: 그 작업 카드를 그리지 않은 보고 = 판정 안 함 
+PASS 원장 U23: 같은 화면 WORKBENCH 재개 띠 보고에 원장 runId 없음 = 실패 
+PASS 원장 U23: 같은 runId 보고 = 통과 · 다른 화면 창 보고는 판정 안 함 
+PASS U31 D2, D3, D4 남은 채 체인 시작 = fail 1건(같은 runId 단계, 명령은 1번만) ["계획 항목 3개 남은 채 시험 시작 SCP0005"]
+PASS U31 체인 밖 row_run.py 명령 = fail · plan_state.py = 대상 아님 ["2026-12-03 21:50 명령 row_run · 계획 'D 계획'(tools/Harness/plan_state.json 등록 2026-12-03 21:10) 남은 항목 D2(todo), D3(todo), D4(todo)"]
+PASS U31 항목 끝난 뒤 시작 = 통과 
+PASS U31 시작 뒤에 done 한 항목 = 시작 때 남음 fail 
+PASS U31 계획 등록 전에 시작한 체인의 뒤 단계 = 대상 아님 
+PASS U31 계획 기록 비움(clear) = 판정 안 함 
+PASS U32 창 로드 기록 없음 = 판정 안 함 
+PASS U32 창 로드 40분, 마지막 컨설팅 30시간 전(주기 1일 넘음) = fail 1건 [{"uid":"U32","quote":"리로드 했습니다.\nVMO 의 컨설팅 기능 기동되도록 해주세요.","level":"fail","what":"창 로드 뒤 컨설팅 미기동 40분","detail":"창 로드 2026-12-03 21:30(activations.jsonl) · 마지막 컨설팅 2026-12-02 16:10(개선안 6건 등록) · 주기 1일 · 창 로드 때 이미 주기 넘음 · 창 연 뒤 첫 실행 25분 고정(orch-consult.js init) · 지금까지 새 실행 기록 없음(.vibe/orch/consult/meta.json)","key":"S13|U32|1796301057248","ms":1796301057248}]
+PASS U32 컨설팅 실행 기록 없음(기능 신설) + 창 로드 40분 = fail 
+PASS U32 창 로드 5분(graceMin 10 안) = 통과 
+PASS U32 컨설팅 실행 중 = 통과 
+PASS U32 창 로드 뒤 실행 기록 있음 = 통과 
+PASS U32 창 로드 전 실행, 주기 안 = 통과 
+PASS U32 창 로드 뒤 주기가 30분 전에 참(1시간 타이머 몫 안) = 통과 
+PASS U32 창 로드 뒤 주기가 90분 전에 참(60분 + 10분 넘음) = fail 
+PASS U32 consultEnabled false = 판정 안 함 
+PASS U38 ① 11-30 형태(실패 2회, 사건, 처리 기록 없음) = fail 1건 [{"uid":"U38","quote":"vmw 에서 checklist  작업 오류 발생합니다. 원인 확인 해주세요","level":"fail","what":"엔진 변경 게이트 실패로 CheckList 막힘 SCP0005 2회","detail":"2026-12-03 21:30 SCP0005 S8.checklistRun exit 3 SCP0005_1796301057248 / 2026-12-03 21:38 SCP0005 S8.checklistRun exit 3 SCP0005_1796301537248 · 사건 20261130_214418_R2_SCP0005 need-user · 2026-12-03 21:30 뒤 10분 안에 개선안 반영, engine_selfcheck.py 통과 기록 없음 · [FAIL] 엔진 변경 게이트 실패 — 검증 도구를 고친 뒤 다시 실행","key":"S13|U38|gate|gate|1796301057248","ms":1796301537248}]
+PASS U38 ② 조치 실패 뒤 need-user, shownAt 있음 = fail 1건 [{"uid":"U38","quote":"vmw 에서 checklist  작업 오류 발생합니다. 원인 확인 해주세요","level":"fail","what":"엔진 변경 게이트 사건 VMO 조치 실패 뒤 재진단 없음 SCP0005","detail":"20261130_214418_R2_SCP0005 R2 need-user · 2026-12-03T21:36:57 Claude 조치 실패. exit 1 · 뒤에 재진단 기록 없음 · 화면 표시 2026-12-03T21:37:57","key":"S13|U38|rediag|20261130_214418_R2_SCP0005","ms":1796301417000}]
+PASS U38 ② 뒤에 재진단 기록 = 통과 
+PASS U38 ② need-user 아님 = 통과 
+PASS U38 ② 마지막 VMO 기록이 조치 실패 아님 = 통과 
+PASS U38 ① 실패 1회, 사건 없음 = 통과 
+PASS U38 ① 사건 없이 실패 2회 = fail 
+PASS U38 ① 2회째 뒤 9분(10분 안) = 통과 
+PASS U38 ① 2회째 뒤 5분 engine_selfcheck 통과 = 통과 
+PASS U38 ① 앞서 본 통과 시각은 파일이 덮여도 남음 = 통과 
+PASS U38 ① engine_selfcheck FAIL 기록 = fail 
+PASS U38 ① 14분 뒤 통과 = fail, 첫 처리 14분 표시 [{"uid":"U38","quote":"vmw 에서 checklist  작업 오류 발생합니다. 원인 확인 해주세요","level":"fail","what":"엔진 변경 게이트 실패로 CheckList 막힘 SCP0005 2회","detail":"2026-12-03 21:30 SCP0005 S8.checklistRun exit 3 SCP0005_1796301057248 / 2026-12-03 21:38 SCP0005 S8.checklistRun exit 3 SCP0005_1796301537248 · 2026-12-03 21:38 뒤 10분 안에 개선안 반영, engine_selfcheck.py 통과 기록 없음(첫 처리 2026-12-03 21:52, 14분 뒤) · [FAIL] 엔진 변경 게이트 실패 — 검증 도구를 고친 뒤 다시 실행","key":"S13|U38|gate|gate|1796301057248","ms":1796301537248}]
+PASS U38 ① 두 실패 사이 통과 = 새 묶음 1회라 통과 
+PASS U38 ① 4분 뒤 그 실패를 다루는 개선안 반영 = 통과 
+PASS U38 ① 개선안 반영 전 = fail 
+PASS U38 ① 관계없는 개선안 반영 = fail 
+PASS U38 ① 감지기 추가 개선안은 처리로 세지 않음 = fail 
+PASS U38 ① 사용자 중지 = 통과 
+PASS U38 사용자가 닫은 사건 = ①② 통과 
+PASS U38 incident.update 의 사용자 닫음 = 통과 
+PASS U38 VMO 가 닫은 사건 = fail 
+PASS U38 why 없는 S8.checklistRun exit 3 두 번 = fail 
+PASS U38 exit 1 다른 실패 = 통과 
+PASS U38 24시간 지난 실패 = 통과 
+PASS 원장 단계 5 행 단위 해소 세션 표본 = 원장 갱신안 1건(대상 purpose_ledger.json, 출처 session, 체인 파일이라 reload) 목적 원장 갱신: checklistTime 개념 변경 출처 추가(2026-11-25 19:05 사용자 세션)
+PASS 원장 단계 5 목적 키가 원장 aliases 문구 = 같은 원장 키로 
+PASS 원장 단계 5 체인·플랜 파일 안 고침 · 원장에 없는 목적 키 · 목적 키 없음 · 원장 없음 = 갱신안 없음 
+PASS 원장 단계 5 플랜 파일(plans/*.md), plan_state 도 개념 변경 파일 
+PASS 원장 번호 = 최대값 + 1(3건, 최대 U7 → U8), 빈 원장 = U1 
+PASS 원장 합침: 그 사이 다른 세션이 넣은 U8 남음, 새 항목 번호 겹침 없음, 인용 추가, 다른 키 유지 {"coveredUntil":"k","items":[{"id":"U7","detector":"a","also":["t"]},{"id":"U8","detector":"other"},{"id":"U9","detector":"mine"},{"id":"U10","detector":"mine2"}]}
+PASS 원장 학습: U99 다음 새 항목 = U100, 개선안 selfKey 같은 번호 
+PASS 고친 파일: 변수, 따옴표, 없는 파일 이름은 뺌 ["orch-ladder.js","orch-history.js","tools/AsisFacts/src/Program.cs","tools/Harness/verify/gone.py"]
+PASS 고친 파일: 따옴표 뗀 orch-ladder.js, orch-history.js, tools 아래 .cs 는 남음 ["orch-ladder.js","orch-history.js","tools/AsisFacts/src/Program.cs","tools/Harness/verify/gone.py"]
+PASS 고친 파일: Edit 도구 경로는 있는지 안 봄(종전대로) ["orch-ladder.js","orch-history.js","tools/AsisFacts/src/Program.cs","tools/Harness/verify/gone.py"]
+PASS WB ① 작업 모드, 실행 룰, 화면 안내 뒤 입력 = 1건, 글은 사람 글만 [{"at":"2026-12-03T20:10:58+09:00","ms":1796296258200,"text":"갑자기 건수현황이 나온 이유는 무엇인가요? 버그로 보이는데 수정해주세요.","session":"wb1.json","edits":["tools/VibeManager/status-ask.js"],"wb":"1796296257000|갑자기 건수현황이 나온 이유는 무엇인가요? 버그로 보이는데 수정해주세요."}]
+PASS WB ① 편집 파일은 그 입력 것만(체인 단계 편집은 안 붙음) [["tools/VibeManager/status-ask.js"]]
+PASS WB 같은 입력이 두 세션 기록에 있음 = 1건 
+PASS WB ② runs.log 입력 줄 없는 sdk-cli 글 = 0건 
+PASS WB ③ 끼워 넣은 글(앞 글 없음) = 1건 [{"at":"2026-12-03T20:11:10+09:00","ms":1796296270000,"text":"지금의 경우 CHECKLIST 와 아무 상관없는 작업을 진행하고 있는데 이해가 안됩니다.","session":"wb1.json","edits":[],"wb":"1796296257000|지금의 경우 CHECKLIST 와 아무 상관없는 작업을 진행하고 있는데"}]
+PASS WB ③ 응답 중 끼워 넣은 글(queued_command, origin 없음) = 1건 [{"at":"2026-12-03T20:10:57+09:00","ms":1796296257500,"text":"지금의 경우 CHECKLIST 와 아무 상관없는 작업을 진행하고 있는데 이해가 안됩니다.","session":"wb1.json","edits":[],"wb":"1796296257000|지금의 경우 CHECKLIST 와 아무 상관없는 작업을 진행하고 있는데"}]
+PASS WB isMeta, tool_result = 0건 
+PASS WB ④ 601초 뒤 글 = 0건 
+PASS WB ④ 600초 글 = 1건 
+PASS WB ④ 입력보다 앞선 글 = 0건 
+PASS WB vq-route 가 붙인 글은 뺌, 6자 미만 입력은 뺌 [{"at":"2026-12-03T20:12:27+09:00","ms":1796296347000,"text":"점검 쿼리 제공해주세요 화면 목록 클라우드","session":"wb1.json","edits":[],"wb":"1796296257000|점검 쿼리 제공해주세요 화면 목록"}]
+PASS WB ⑤ claude-vscode 글 = 종전과 같은 2건(wb 없음) [2,2]
+PASS WB ⑥ 짝 없는 입력 1건 = S13 warn 1줄 [{"uid":"WB","level":"warn","what":"VMU 입력 1건 학습이 읽지 못함","detail":"24시간 안 runs.log 입력 1건 중 세션 기록 짝 없음 1건: 2026-12-03 20:10 갑자기 건수현황이 나온 이유는 무엇인가요? 버그로 보이","key":"S13|WB|unread","ms":1796296257000}]
+PASS WB ⑥ 24시간 지난 입력, 짝 시한 600초 안 입력 = 경고 없음 
+PASS WB ⑥ 짝 있음 = 경고 없음 
+PASS WB 소급 = 41건 40건씩 2회, done, VS Code 글 제외 {"rb":{"untilMs":1796296297500,"n":41,"rules":0,"ruleDup":0,"done":true,"at":"2026-12-03T22:11:01+09:00"},"asked":2}
+PASS WB 소급 = 지적 원장 coveredUntil, untilMs 그대로 
+PASS WB 소급 끝난 뒤 = 건너뜀 
+ALL PASS

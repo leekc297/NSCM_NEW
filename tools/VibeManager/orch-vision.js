@@ -167,7 +167,7 @@ function buildPrompt(c) {
   return [
     '.claude/agents/vm-orchestra.md 의 지킬 것을 따른다. 이번 일은 하루 1회 큰 그림 점검이다. 파일을 고치지 않는다(읽기만).',
     'Skill 도구로 vmo-diagnosis-ladder 를 불러 어긋난 목적마다 단계(L3 구조 · L4 개념)를 판정한다. L4 로 판정한 목적은 vmo-concept-review 를 불러 그 순서대로 개념 재정립안을 낸다(impact core, level L4, 제목 "개념 재정립: …").',
-    'Vibe_Manager(VM: UI별 Workbench, VMW: 업무 작업, 공통 기능)와 VMO(감시, 자가 복구, 자가진단, 개선안, 에이전트)가 아래 [목적] 에 맞게 움직이는지 판단한다.',
+    'Vibe_Manager(VM = VMO, VMW, VMU, VMA 네 창. VMO: 감시, 자가 복구, 자가진단, 개선안, 에이전트. VMW: 업무 작업. VMU: UI별 작업. VMA: 화면 ID 없는 BATCH JOB, VM 작업. 공통 기능)가 아래 [목적] 에 맞게 움직이는지 판단한다.',
     '',
     '할 일',
     '1. [목적] 에서 사용자가 요구한 목적을 항목으로 뽑고, 항목마다 지금 상태가 맞음/어긋남/미확인 인지 [실행 상태] 수치와 소스를 근거로 판단한다.',
@@ -177,7 +177,7 @@ function buildPrompt(c) {
     '3. 구조 문제(감시 빈틈, 목적과 다른 동작, 반복되는 사용자 지적, CheckList 판정 결과가 AS-IS 와 달라지는 위험)를 개선 방향으로 올린다.',
     `4. 개선안은 최대 ${c.visionMaxPerRun}건. 근거 수치와 출처가 없으면 올리지 않는다. 이미 올라온 안(아래 목록), 반려된 안과 같은 내용은 올리지 않는다.`,
     '5. CheckList 속도 개선은 CheckList 판정 결과가 같은 대체 방법만 올린다(할 일을 빼는 안 금지).',
-    '6. 반영은 자동 반영 기준(orch-selfcheck.js autoEligible)을 따른다. fix, core 자동(coreAutoApply), 승인 유지 = 실행 hook 스크립트·.claude/settings.json·DB 객체·시험 계정 설정·작업 모드 변경, FE·BE 소스는 작업 모드를 따름(UI/DB MODE 자동 · DB MODE 금지). plain 에 업무 말로 무엇이 바뀌는지, 위험, 되돌리는 법을 적는다.',
+    '6. 반영은 자동 반영 기준(orch-selfcheck.js autoEligible)을 따른다. ' + (() => { try { return require('./orch-selfcheck').approvalNote(); } catch { return ''; } })() + ' plain 에 업무 말로 무엇이 바뀌는지, 위험, 되돌리는 법을 적는다.',
     '8. 기능 개선과 기능 추가(2026-11-26 사용자 지시 "VMO 기능에 한계 없음"): VM 전 과정(파싱 → 분석 → 개발 → 보완 → 시험 → CheckList)과 VMW 업무 작업을 단계마다 따라가며 사람이 손으로 하고 있는 일, 빠진 도구, 끊긴 연결(생성기 없이 수작업 1화면에만 있는 사실 파일 등)을 찾아 기능 추가 안을 낸다. 요청받지 않은 기능도 목적에 필요하면 올린다.',
     '9. UI MODE 전환 준비(차주부터 UI/DB MODE 로 AS-IS → TO-BE 화면 전환 개발): UI 개발 경로(tools/Harness gen.js·check.js 게이트, 화면별 대조표 __asis-mapping__.md, 참조 화면 DMF0004~0006 패턴, 신규 화면 필수 3종 ui-dynamic-property-management·menu-button-dynamic-fetch·ui-category-setup-column-meta, 화면 완료 게이트 screen-completion-gate G1~G11, 작업 모드 전환 set_scope.py, 보완 체인 보완 메뉴)을 점검해 UI 개발이 누락 없이 끝까지 돌도록 부족한 생성기·게이트·VMO 감시·체인 단계를 안으로 올린다. 개발 중 CheckList 가 같은 기준으로 바로 잴 수 있는지도 본다.',
     '10. UI/UX 추천: VM·VMO·VMW 웹뷰(tools/VibeManager 의 workbench.js, orchestra.js, jobs.js, flow-panel.js, menu-view.js, prompt-panel.js, history.js, tabview.js 와 media 폴더)를 읽고, 사용자가 요청한 부분에 한정하지 않고 지금 널리 쓰이는 UI/UX 관행(정보 위계와 요약 먼저, 진행 상태와 남은 시간 표시, 빈 상태·오류 안내와 다음 행동, 키보드 접근성, 일관된 컴포넌트와 간격, 다크 모드, 좁은 폭 대응, 알림 과다 줄이기)에 비춰 개선안을 낸다. 근거는 화면 파일:줄과 어긋난 관행.',
@@ -199,6 +199,8 @@ function buildPrompt(c) {
   ].join('\n');
 }
 
+let hostLag = null; try { hostLag = require('./host-lag'); } catch { hostLag = null; } // 2026-12-03 멈춤 기록(host-lag.js): 이 작업 이름을 멈춘 구간 기록에 남김
+const lag = (n, fn) => (hostLag ? hostLag.wrap(n, fn) : fn());
 /** 큰 그림 점검 1회. manual = 단추. 반환 { ok, added, dups, file } | { skipped } */
 async function run(manual) {
   const c = cfg(); if (!manual && (c.enabled === false || !c.visionEnabled)) return { skipped: '꺼짐' };
@@ -206,7 +208,7 @@ async function run(manual) {
   const agent = mod('orch-agent'); if (!agent || !agent.runClaude) return { skipped: '에이전트 없음' };
   running = (async () => {
     const t0 = Date.now(); say('start', { manual: !!manual });
-    const prompt = buildPrompt(c);
+    const prompt = lag('큰 그림 점검 지시문 만들기', () => buildPrompt(c));
     const r = await agent.withLock('vision', async () => { agent.say('start', { id: 'vision', text: '큰 그림 점검. VM, VMO 가 목적에 맞는지 판단' }); const r0 = await agent.runClaude(prompt, { label: '큰 그림 점검', permissionMode: 'default', allowedTools: READ_TOOLS });
       // 개선안 20261128202935_SELF: 결과 JSON 문법 오류면 같은 세션에 고친 JSON 만 1회 다시 요청함(자리를 쥔 채)
       if (r0 && r0.ok && agent.jsonOrRetry) r0.jr = await agent.jsonOrRetry(r0, { label: '큰 그림 점검', permissionMode: 'default', allowedTools: READ_TOOLS });

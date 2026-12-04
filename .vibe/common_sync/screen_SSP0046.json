@@ -1,14 +1,14 @@
 {
  "ok": true,
  "mode": "dry-run",
- "stamp": "20261202_141456",
+ "stamp": "20261203_212907",
  "areas_sel": "fe",
  "be_login": [],
- "tip": "95ebbf6d955925ab5c43afb828191f8401a6b7dd",
- "tip_info": "95ebbf6d9 2026-12-02 10:15 eunjoo_hwang fix(SSP0021·SSP0060·SSP0015·SSP0023·SSP0022·sales-monitoring): 연말·연초 주차(W53/W01) 컬럼 날짜순 복원",
+ "tip": "8696f088654d16cb4e8edb1d22e942e2e6fcec02",
+ "tip_info": "8696f0886 2026-12-03 17:33 BeomJu fix: lookup 삭제기능 원복",
  "base": "1b0e34c7f1680915a2c056a52c70d1f3415fbe72",
  "ancestor": true,
- "commits": 1,
+ "commits": 32,
  "changed": 0,
  "counts": {
   "동일": 22
@@ -35,5 +35,5 @@
  },
  "overwrite_local": true,
  "local_only": 0,
- "report": "C:\\Projects\\NSCM\\.vibe\\common_sync\\PLAN_20261202_141456.md"
+ "report": "C:\\Projects\\NSCM\\.vibe\\common_sync\\PLAN_20261203_212907.md"
 }

@@ -22,26 +22,38 @@ for _s in (sys.stdout, sys.stderr):
 FRAME = ("UP_FX_", "PR_UI_SQL_LOG", "SCM_SYS_GET_SPREAD_TITLE")
 
 
+def _pop(p):
+    """팝업 기록 → (폼, 행 수). 2026-12-03 VMO 20261201083449_SELF: --msgbtn 기록(asis_live_scen_run.py run_msg_btn)은 폼 이름 문자열만 적는다(행 수 없음)"""
+    return (p.get("form"), p.get("grid_rows")) if isinstance(p, dict) else (str(p), None)
+
+
+SKIPPED = []   # (실행 폴더, 건수, 사유) · main 이 출력
+
+
 def one(mid):
     runs = {}
     for d in sorted(glob.glob(P("Doc", "asislive", mid, "run_*_acts*"))):
         try: j = json.load(open(os.path.join(d, "acts.json"), encoding="utf-8"))
         except Exception: continue
         if not j.get("acts") or j.get("cond") or j.get("cellrun"): continue                     # 조건 값 변경 기록은 버튼 비교표에 넣지 않는다
+        # 2026-12-03 VMO 20261201083449_SELF: --msgcell 기록은 버튼 이름(control) 없이 handler 로 적는다(셀 조작 메시지 확인) → 버튼 비교 대상 아님, 사유를 적고 건너뜀
+        acts = [a for a in j["acts"] if isinstance(a, dict) and a.get("control")]
+        if len(acts) < len(j["acts"]): SKIPPED.append((os.path.basename(d), len(j["acts"]) - len(acts), "버튼 이름(control) 없는 기록(%s)" % ",".join(sorted({str(a.get("kind") or "?") for a in j["acts"] if isinstance(a, dict) and not a.get("control")}))))
+        if not acts: continue
         try: cs = json.load(open(os.path.join(d, "calls.json"), encoding="utf-8")).get("calls") or []
         except Exception: cs = []
         key = (j.get("group") or "", j.get("division") or "(기본)", "수정" if j.get("edit") else "")
-        runs[key] = (os.path.basename(d), j, cs)                       # 같은 조건은 최근 실행이 덮어쓴다
+        runs[key] = (os.path.basename(d), acts, cs)                    # 같은 조건은 최근 실행이 덮어쓴다
     if not runs: return None
-    rows = []; ctrls = sorted({a["control"] for _n, j, _c in runs.values() for a in j["acts"]})
+    rows = []; ctrls = sorted({a["control"] for _n, acts, _c in runs.values() for a in acts})
     for c in ctrls:
         per = []
         for key in sorted(runs):
-            name, j, cs = runs[key]
-            a = next((x for x in j["acts"] if x["control"] == c), None)
+            name, acts, cs = runs[key]
+            a = next((x for x in acts if x["control"] == c), None)
             if a is None: continue
             calls = [(str(x.get("sp")), x.get("rows")) for x in cs if x.get("phase") == ("find" if c == "(조회)" else "action:" + c) and not str(x.get("sp")).startswith(FRAME) and " " not in str(x.get("sp"))]
-            pops = [(p.get("form"), p.get("grid_rows")) for p in a.get("popups") or [] if p.get("form") != "ProgressForm"]
+            pops = [_pop(p) for p in a.get("popups") or [] if _pop(p)[0] != "ProgressForm"]
             dl = [(x.get("text") or "").replace("\n", " ")[:100] for x in a.get("dialogs") or []]
             shape = (bool(a.get("ok")), tuple(sorted(p[0] or "" for p in pops)), tuple(dl), tuple(sorted({s for s, _r in calls})), bool(a.get("asis_timeout")))
             per.append((key, name, a, calls, pops, dl, shape))
@@ -66,7 +78,9 @@ def main():
     ids = [a.upper() for a in sys.argv[1:] if not a.startswith("-")]
     if not ids: ids = sorted({os.path.basename(os.path.dirname(os.path.dirname(f))) for f in glob.glob(P("Doc", "asislive", "*", "run_*_acts*", "acts.json"))})
     for mid in ids:
+        del SKIPPED[:]
         s = one(mid)
+        for rn, n, why in SKIPPED: print("[%s] %s: %d건 건너뜀 · %s" % (mid, rn, n, why))
         if not s: print("[%s] 버튼 실행 기록 없음" % mid); continue
         print("[%s] 조건 %d개(%s) · 버튼 %d · 같음 %d · 조건에 따라 다름 %d · 비교 대상 없음 %d" % (s["id"], s["conditions"], s["conds"], s["buttons"], s["same"], s["varies"], s["single"]))
         if len(ids) <= 5: print("@@LINK 📄 그룹·Division 별 비교|Doc/asislive/%s/scenario_matrix.csv" % mid)

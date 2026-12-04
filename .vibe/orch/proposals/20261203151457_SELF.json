@@ -1,0 +1,123 @@
+{
+  "id": "20261203151457_SELF",
+  "at": "2026-12-03T15:14:57+09:00",
+  "ms": 1796278497497,
+  "source": "self",
+  "status": "applied",
+  "sig": "base tpl 계층 사본이 improve_discover_ignore.csv n n n 변경을 반영하지 못함",
+  "title": "BASE-TPL 계층 사본이 improve_discover_ignore.csv 13:04:54 변경을 반영하지 못함",
+  "evidence": "15:09:51 왕복 재측정에서 tools/Harness/rules/improve_discover_ignore.csv 가 text-BASE-TPL False, whole-PROJECT True. 파일 수정 13:04:54, Doc/vm_multi_project/p3/tpl_draft/manifest_tpl.json 수정 09:00:16. 12:28:55 측정 때는 일치함",
+  "targets": [
+    "Doc/vm_multi_project/p3/tpl_draft/manifest_tpl.json",
+    "Doc/vm_multi_project/p3/tpl_draft 의 improve_discover_ignore.csv 사본"
+  ],
+  "before_after": "improve_discover_ignore.csv 의 BASE-TPL 사본을 현재 원문(1859 bytes)에서 다시 만듦",
+  "verify": "python -u _artifacts/_diagnostics/self_20261203123302/rt_build.py . --out <out>: 지금 diffCount 34 → 이 안의 변경만으로 기대 33",
+  "rollback": "tpl_draft 백업 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 프로젝트 도입(멀티 프로젝트) → 지금 BATCH JOB B20261203_045209 에 더함"
+    },
+    {
+      "at": "2026-12-03T19:56:23+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T19:58:14+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 69개 파일 통과, 시험 195/195개 파일 통과(PASS 4681, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:54:20), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1956"
+    },
+    {
+      "at": "2026-12-03T19:58:18+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T19:59:21+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 19:23:53 에 tpl_draft 사본과 manifest_tpl.json 이 원문 기준으로 다시 만들어져 있었음. 원문은 17:16:50 변경 뒤 3104 bytes 로, 개선안의 1859 bytes 와 다름. manifest_tpl.json 은 VMO 백업 bak_20261203_self1956 과 바이트 일치. 고칠 것 없어 편집 안 함. 걸린 시간). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-03T19:59:21+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T19:59:21+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 19:58:46 rt_build.py 실행: diffCount 30, improve_discover_ignore.csv BASE-TPL True. 반영 전 → 반영 뒤 = 편집 없음(30 → 30). cmp 원문 tools/Harness/rules/improve_discover_ignore.csv(3104 bytes, 17:16:50) ↔ tpl_draft 사본(3104 bytes, 19:23:53) 바이트 일치. manifest_tpl.json 항목 sha256 a8c38ddc…dd66, bytes 3104 원 · 변경 8개 파일 · 대상 목록 밖 변경 6개: Doc/vm_multi_project/p3/tpl_draft/rows/manifest_rows.json, Doc/vm_multi_project/p3/tpl_draft/rows/quick.json, Doc/vm_multi_project/p3/tpl_draft/rows/user_checks.json, Doc/vm_multi_project/p3/tpl_draft/rows/user_rules.json, tools/VibeManager/CHANGELOG.md, _artifacts/_diagnostics/self_20261203151457/before.json",
+      "log": ".vibe\\logs\\2026-12-03T19-58-19_20261203151457SELF_claude_orch.log",
+      "sec": 57,
+      "costUsd": 0.5914467,
+      "files": [
+        "Doc/vm_multi_project/p1/gate5_ledger.json",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/manifest_rows.json",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/quick.json",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/user_checks.json",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/user_rules.json",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/vibe-ctx.js",
+        "_artifacts/_diagnostics/self_20261203151457/before.json"
+      ]
+    },
+    {
+      "at": "2026-12-03T20:11:55+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 69개 파일 통과, 시험 195/195개 파일 통과(PASS 4683, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261203123302_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796295353181,
+  "autoFp": "53a4d772fa",
+  "applyStartMs": 1796295498578,
+  "aiEndMs": 1796295556446,
+  "verifyJudge": {
+    "at": "2026-12-03T19:59:21+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261203_self1956",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796295561737,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u _artifacts/_diagnostics/self_20261203123302/rt_build.py . --out _artifacts/_diagnostics/self_20261203151457/before.json → 'files 603 chosenSame 573 diffCount 30 missingCount 0' (19:58:46). improve_discover_ignore.csv 행 methods {text-BASE-TPL: True, whole-PROJECT: True}로 diff 목록에 없음. BASE-TPL 23파일 same 23 diff 0. 기대 33과 숫자 다름: 개선안 작성 시 34에는 같은 묶음 다른 안의 diff 가 섞여 있었고, 이 안이 겨냥한 1건은 빠졌으므로 pass"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-03 19:58:46 rt_build.py 실행: diffCount 30, improve_discover_ignore.csv BASE-TPL True. 반영 전 → 반영 뒤 = 편집 없음(30 → 30). cmp 원문 tools/Harness/rules/improve_discover_ignore.csv(3104 bytes, 17:16:50) ↔ tpl_draft 사본(3104 bytes, 19:23:53) 바이트 일치. manifest_tpl.json 항목 sha256 a8c38ddc…dd66, bytes 3104 원문 일치",
+    "note": "19:23:53 에 tpl_draft 사본과 manifest_tpl.json 이 원문 기준으로 다시 만들어져 있었음. 원문은 17:16:50 변경 뒤 3104 bytes 로, 개선안의 1859 bytes 와 다름. manifest_tpl.json 은 VMO 백업 bak_20261203_self1956 과 바이트 일치. 고칠 것 없어 편집 안 함. 걸린 시간 19:58:25~19:59 약 1분, 가장 긴 단계 = 검증 명령 1회 0.8초"
+  },
+  "snap": "prop_20261203151457_SELF",
+  "earlyClosed": "2026-12-03T19:59:21+09:00"
+}

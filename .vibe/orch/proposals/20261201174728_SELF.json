@@ -3,7 +3,7 @@
   "at": "2026-12-01T17:47:28+09:00",
   "ms": 1796114848550,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "dedup.apart 를 vt 번호 사유 로 바꾸고 erp n erp n 를 merge 또는 apart 로 정함",
   "title": "dedup.APART 를 {VT 번호: 사유}로 바꾸고 ERP-13, ERP-14 를 MERGE 또는 APART 로 정함",
   "evidence": "tools/Analysis/ssp_batch_vt/dedup.py:14 APART 는 사유 없는 집합. 2026-12-01 17:47:01 gen.dup_check 출력 'PR_SSP_ANL_SHIP_ERP_PO_IN_BATCH 101-120 / ON PR_NO, PO_NO, PO_ITEM_ID / ERP-13, ERP-14 / APART 에 없음'. cases/ERP.py:101 ERP-13 은 문서 2건이면 ORA-00001(종류 2), 103 ERP-14 는 앞 문서 행을 덮어씀(종류 1). dedup.py:40 묶음 키에 kind 가 있어 나뉨",
@@ -18,10 +18,94 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T12:36:20+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T12:36:58+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:33:42), 정의 정합 통과 · 백업 태그 20261203_self1236"
+    },
+    {
+      "at": "2026-12-03T12:37:02+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T12:49:18+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T12:49:18+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-03 12:37:08 반영 전: 목록 378 행, 대조용 27 건 / apart_rows 4 사유 미기재 4 / 목록 중복 1 묶음, APART 1 묶음 / SystemExit 저장하지 않음(ERP-13, ERP-14). 2026-12-03 12:37:35 반영 뒤: python -m py_compile dedup.py COMPILE_OK / 목록 378 행, 대조용 27 건 / apart_rows 6 사유 미기재 0 / 같은 지점 묶음 CUTOFF-20, CUTOFF-21 APART, ERP-13, ERP-14 AP · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-03T12-37-02_20261201174728SELF_claude_orch.log",
+      "sec": 49,
+      "costUsd": 0.6001372,
+      "files": [
+        "tools/Analysis/ssp_batch_vt/dedup.py"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261130205953_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796268964159,
+  "autoFp": "f2ac4d0565",
+  "applyStartMs": 1796269022149,
+  "aiEndMs": 1796269071431,
+  "verifyJudge": {
+    "at": "2026-12-03T12:37:56+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261203_self1236",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796269758556,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -c 로 gen.dup_check(dedup.rows(vt.cases())[0], dedup.APART) 실행. 반영 전 '목록 중복 1 묶음, APART 1 묶음' 뒤 SystemExit(ERP-13, ERP-14) → 반영 뒤 '목록 중복 0 묶음, APART 2 묶음', 멈추지 않음"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "dedup.rows(vt.cases()) 결과 '목록 378 행, 대조용 27 건'. 반영 전과 반영 뒤 같음"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "gen.apart_rows(dedup.APART) 결과 반영 전 4행 중 사유 미기재 4 → 반영 뒤 6행 중 사유 미기재 0"
+      }
+    ],
+    "changed_files": [
+      "tools/Analysis/ssp_batch_vt/dedup.py"
+    ],
+    "verify_result": "2026-12-03 12:37:08 반영 전: 목록 378 행, 대조용 27 건 / apart_rows 4 사유 미기재 4 / 목록 중복 1 묶음, APART 1 묶음 / SystemExit 저장하지 않음(ERP-13, ERP-14). 2026-12-03 12:37:35 반영 뒤: python -m py_compile dedup.py COMPILE_OK / 목록 378 행, 대조용 27 건 / apart_rows 6 사유 미기재 0 / 같은 지점 묶음 CUTOFF-20, CUTOFF-21 APART, ERP-13, ERP-14 APART / 목록 중복 0 묶음, APART 2 묶음 / 멈추지 않음. CR 수 0(백업 dedup.py.bak_20261203_self1236 도 0)",
+    "note": "APART 를 {VT 번호: 사유} dict 로 바꿈. 사유는 cases/CUTOFF.py:236,242, cases/SEND.py:195,197, cases/ERP.py:101,103 의 title, force, defect 근거. ERP-13, ERP-14 는 권장안대로 APART 에 추가. DROP, MERGE 미변경. gen.py 의 사용처(in 판정, sorted, isinstance dict)는 dict 와 호환되어 고치지 않음. 전체 시험은 지시대로 실행하지 않음"
+  },
+  "snap": "prop_20261201174728_SELF"
 }

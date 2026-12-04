@@ -1,0 +1,31 @@
+{
+  "id": "20261204085704_INC",
+  "at": "2026-12-04T08:57:04+09:00",
+  "ms": 1796342224699,
+  "source": "incident",
+  "status": "pending",
+  "sig": "un 감지기가 batch job 때문에 미룬 컨설팅 consult.hold 을 미기동 fail 로 올림",
+  "title": "U32 감지기가 BATCH JOB 때문에 미룬 컨설팅(consult.hold)을 미기동 fail 로 올림",
+  "evidence": "events.jsonl 2026-12-04T08:33:29 consult.hold why 'BATCH JOB B20261202_110738xxxx ... 진행 중' queued 0 · orch-consult.js:147 보류, :198 1시간 타이머 · orch-usercheck.js:965-978 hold 미참조 · 사건 20261204_085148_R12_ALL_2",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js"
+  ],
+  "before_after": "대기 안 20261204044617_SELF 와 같음",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js 에 '창 로드 08:08, consult.hold 08:33, now 08:51 = fail 아님' 표본 추가. 반영 전 미측정",
+  "rollback": "orch-usercheck.js .bak 복원",
+  "impact": "",
+  "level": "L2",
+  "levelWhy": "감지기 오판 1건이고 원인 함수는 consultCadence 하나임. 같은 서명의 과거 사건은 0건(입력 기준). WORKLOG.md 의 U32 해결 사건 8줄이 같은 원인인지는 미확인이라 L3 올림 조건은 판정하지 않고 orch-ladder 에 맡김",
+  "incident": "20261204_085148_R12_ALL_2",
+  "screen": "",
+  "history": [],
+  "kind": "detector",
+  "park": {
+    "group": "기능 추가",
+    "at": "2026-12-04 09:14:59",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801527299078,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

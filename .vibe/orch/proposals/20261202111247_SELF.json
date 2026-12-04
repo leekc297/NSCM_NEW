@@ -3,7 +3,7 @@
   "at": "2026-12-02T11:12:47+09:00",
   "ms": 1796177567572,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/orch agent.js|febe폴더이름이정규식에고정되어다른프로젝트의febe경로는빼지않는곳으로인식",
   "title": "사용자 지시 R334 같은 문제: tools/VibeManager/orch-agent.js:106 FE, BE 폴더 이름이 정규식에 고정되어 다른 프로젝트의 FE, BE 경로는 '빼지 않는 곳'으로 인식하지 않음",
   "evidence": "규칙 R334 \"VM 환경설정, 룰, hook, 하네스, DB 접속은 프로젝트 단위로 두고 새 프로젝트는 공통 기본만 이어받아 그 프로젝트의 AS-IS, TO-BE 구성 기준으로 다시 설정함\" (원래 지시 2026-12-02 10:25 \"VM, VMW, VMO 의 현재의 모든 설정은 NSCM 이라는 PROJECT 의 항목입니다. VM의 기능으로 프로젝트 생성, 프로젝트 선택 기능을 추가하고자 합니다 . 현재의 모든 환경설정 및 로직은 NSCM 선택 시 적용대상입니다. 다음 프로젝트로 PartnerERP_SAMWON 을 \") · tools/VibeManager/orch-agent.js:106 const KEEP_MINE = /^(nscm-fe|nscm-be|\\.claude|tools\\/VibeManager)\\//i;",
@@ -57,7 +57,55 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T15:45:00+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T15:45:08+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4470, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 15:44:41), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261203_self1545"
+    },
+    {
+      "at": "2026-12-03T15:45:13+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T15:50:43+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4471, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-agent.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-03T15:50:43+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 15:49:00 기준. node --check orch-agent.js, t_orch_agent.js = CHECK_OK. run_all.js 반영 전 PASS 4470 FAIL 0 → 반영 뒤 PASS 4471 FAIL 0(추가 시험 1건 통과). python tools/Docs/doc_style.py tools/VibeManager/orch-agent.js --quiet = 'orch-agent.js | 문장 126 | 위반 0'(반영 전 0 → 반영 뒤 0) · 변경 12개 파일 · 대상 목록 밖 변경 10개: Doc/verify/_TWO_SCREENS_DECISIONS.md, tools/Harness/gate_baseline.tsv, _artifacts/_deploy_packages/SSP0045_OPTPARAM_CLOUD_20261203/00_README.md, _artifacts/_deploy_packages/SSP0045_OPTPARAM_CLOUD_20261203/A_DB/00_PRECHECK.sql, _artifacts/_deploy_packages/SSP0045_OPTPARAM_CLOUD_20261203/A_DB/10_PATCH.sql, _artifacts/_deploy_packages/SSP0045_OPTPARAM_CLOUD_20261203/A_DB/90_VERIFY.sql",
+      "log": ".vibe\\logs\\2026-12-03T15-45-14_claude_orch.log",
+      "sec": 242,
+      "costUsd": 1.0483968,
+      "files": [
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/orch-agent.js",
+        "tools/VibeManager/test/t_orch_agent.js",
+        "_artifacts/_deploy_packages/SSP0045_OPTPARAM_CLOUD_20261203/00_README.md",
+        "_artifacts/_deploy_packages/SSP0045_OPTPARAM_CLOUD_20261203/A_DB/00_PRECHECK.sql",
+        "_artifacts/_deploy_packages/SSP0045_OPTPARAM_CLOUD_20261203/A_DB/10_PATCH.sql",
+        "_artifacts/_deploy_packages/SSP0045_OPTPARAM_CLOUD_20261203/A_DB/90_VERIFY.sql",
+        "_artifacts/_deploy_packages/SSP0045_OPTPARAM_CLOUD_20261203/A_DB/95_PERF_CHECK.sql",
+        "_artifacts/_deploy_packages/SSP0045_OPTPARAM_CLOUD_20261203/A_DB/99_ROLLBACK.sql",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/28_build_optparam_pkg.py",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/29b_reapply_tobe2.py"
+      ]
+    },
+    {
+      "at": "2026-12-03T16:29:47+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-03T16:29:00+09:00"
+    }
+  ],
   "plain": {
     "what": "VM 환경설정, 룰, hook, 하네스, DB 접속은 프로젝트 단위로 두고 새 프로젝트는 공통 기본만 이어받아 그 프로젝트의 AS-IS, TO-BE 구성 기준으로 다시 설정함 규칙을 tools/VibeManager/orch-agent.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -108,5 +156,54 @@
     "tools/VibeManager/test/t_run_end.js",
     "tools/VibeManager/test/t_s8_reload_wait.js"
   ],
-  "waitNote": "앞 차례 대기: 20261201231052_INC"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796280297981,
+  "autoFp": "3af8d91e31",
+  "applyStartMs": 1796280313643,
+  "aiEndMs": 1796280556983,
+  "verifyJudge": {
+    "at": "2026-12-03T15:49:23+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4471, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261203_self1545",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-agent.js"
+  ],
+  "appliedMs": 1796280643145,
+  "synced": [
+    "orch-agent.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/orch-agent.js = CHECK_OK(반영 전, 반영 뒤) · node tools/VibeManager/test/run_all.js tools/VibeManager = 반영 전 'ALL OK  파일 189/189  PASS 4470  FAIL 0' → 반영 뒤 'ALL OK  파일 189/189  PASS 4471  FAIL 0  71.4s' · 웹뷰 파일 아님(t_webview_syntax 해당 없음)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-agent.js",
+      "tools/VibeManager/test/t_orch_agent.js"
+    ],
+    "verify_result": "2026-12-03 15:49:00 기준. node --check orch-agent.js, t_orch_agent.js = CHECK_OK. run_all.js 반영 전 PASS 4470 FAIL 0 → 반영 뒤 PASS 4471 FAIL 0(추가 시험 1건 통과). python tools/Docs/doc_style.py tools/VibeManager/orch-agent.js --quiet = 'orch-agent.js | 문장 126 | 위반 0'(반영 전 0 → 반영 뒤 0)",
+    "note": "orch-agent.js:108 고정 정규식 KEEP_MINE 을 keepMineRe(root) 로 바꿈. FE·BE 폴더 = <root>/vibe/project.json paths.fe, paths.be(없으면 nscm-fe, nscm-be), .claude 와 tools/VibeManager 는 공통 고정, 정규식 특수 문자 이스케이프, root 별 캐시. judgeOutside 안에서 o.root 로 만듦. t_orch_agent.js 에 다른 프로젝트(px-web, px.api) 시험 1건 추가. NSCM 은 project.json paths.fe=nscm-fe, be=nscm-be 라 종전 동작과 같음. followups 없음."
+  },
+  "snap": "prop_20261202111247_SELF",
+  "effectiveMs": 1796282940489,
+  "effectiveAt": "2026-12-03T16:29:00+09:00"
 }

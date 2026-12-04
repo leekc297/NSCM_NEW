@@ -1,0 +1,102 @@
+{
+  "id": "20261204080740_SELF",
+  "at": "2026-12-04T08:07:40+09:00",
+  "ms": 1796339260306,
+  "source": "self",
+  "status": "applied",
+  "sig": "팩 계약 정의 파일 작성 계약 n종 함수 이름 입력 출력",
+  "title": "팩 계약 정의 파일 작성(계약 7종 함수 이름, 입력, 출력)",
+  "evidence": "플랜 3.3절 계약 표 101~114줄. Fact Pack 열 정의는 P0 Doc/vm_multi_project/p0/factpack_v1.json에 고정됨. 결정 목록 _TWO_SCREENS_DECISIONS.md 252줄 'CORE 폴더는 P5 또는 P9 에서 만듦'. tools/packs 없음(08:03 ls)",
+  "targets": [
+    "tools/packs/contract_v1.json (신규)"
+  ],
+  "before_after": "전: 계약 이름이 플랜 표에만 있음. 후: asisParser.parse(srcRoot, screen) → Fact Pack(factpack_v1.json 참조), asisDb.connect, listObjects, spSource, execLog, asisLive.open, query, dump(선택), tobeFacts.screens, components, apiCalls, gridColumns, tobeProbe.grid, cond, button, popup, genGate.scaffold, check, dbConvert.convert, rules, devMode.scope, allowedTargets 를 함수 이름, 인자, 반환, 없을 때 처리(미검증)로 적음. 팩 축 7개와 축별 필수 계약을 적음",
+  "verify": "python -I -c \"import json;d=json.load(open('tools/packs/contract_v1.json',encoding='utf-8'));print(len(d['contracts']))\" 반영 전 파일 없음 → 반영 뒤 계약 수 8(요구 원장 제외 7 + devMode 1)",
+  "rollback": "tools/packs/contract_v1.json 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T08:11:36+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T08:15:18+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 77개 파일 통과, 시험 208/209개 파일 통과(PASS 5020, FAIL 5)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 점검 도중 VM 파일이 계속 바뀜(3회), 재측정 필요 · 반영 전부터 어긋난 항목 1건 · 백업 태그 20261204_self0811"
+    },
+    {
+      "at": "2026-12-04T08:15:22+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T08:17:43+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 77개 파일 통과, 시험 209/209개 파일 통과(PASS 5024, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-04T08:17:43+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-04 08:15:34 반영 전 검증 명령 실행 = FileNotFoundError: No such file or directory 'tools/packs/contract_v1.json'. 08:16:13 반영 뒤 같은 명령 출력 8. 보조 확인: 팩 축 7개, 함수 22개(개선안 before_after 목록 22개와 일치) · 변경 3개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/orch-jarvis.js, tools/VibeManager/test/t_jv_blackhole.js",
+      "log": ".vibe\\logs\\2026-12-04T08-15-25_20261204080740SELF_claude_orch.log",
+      "sec": 59,
+      "costUsd": 0.6311404,
+      "files": [
+        "tools/VibeManager/orch-jarvis.js",
+        "tools/VibeManager/test/t_jv_blackhole.js",
+        "tools/packs/contract_v1.json"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxx",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796339494843,
+  "autoFp": "5394de5964",
+  "applyStartMs": 1796339722770,
+  "aiEndMs": 1796339784282,
+  "verifyJudge": {
+    "at": "2026-12-04T08:16:28+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 77개 파일 통과, 시험 209/209개 파일 통과(PASS 5024, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261204_self0811",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796339863684,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -I -c \"import json;d=json.load(open('tools/packs/contract_v1.json',encoding='utf-8'));print(len(d['contracts']))\" 반영 전 FileNotFoundError(08:15:34) → 반영 뒤 8(08:16:13). 계약 = asisParser, asisDb, asisLive, tobeFacts, tobeProbe, genGate, dbConvert, devMode"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/contract_v1.json"
+    ],
+    "verify_result": "2026-12-04 08:15:34 반영 전 검증 명령 실행 = FileNotFoundError: No such file or directory 'tools/packs/contract_v1.json'. 08:16:13 반영 뒤 같은 명령 출력 8. 보조 확인: 팩 축 7개, 함수 22개(개선안 before_after 목록 22개와 일치)",
+    "note": "신규 파일 1개만 만듦. 요구 원장(specLedger)은 구현 없음(플랜 112줄)이라 excluded 에 사유를 적고 계약 수에서 뺌. 함수가 없을 때 처리 = 미검증(missing_rule). Fact Pack 은 Doc/vm_multi_project/p0/factpack_v1.json 을 참조함. 다른 작업 파일 t_jv_blackhole.js 는 건드리지 않음. followups 없음"
+  },
+  "snap": "prop_20261204080740_SELF"
+}

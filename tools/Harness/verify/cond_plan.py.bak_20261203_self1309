@@ -1,0 +1,597 @@
+# -*- coding: utf-8 -*-
+"""조회조건 계획 생성기 — 사전 데이터 분석으로 시험에 쓸 조회조건과 시나리오를 만든다(2026-12-02 개선안 20261202070651_SELF).
+
+  python tools/Harness/verify/cond_plan.py <ID> [--force] [--budget 180] [--call-sec 30]
+  python tools/Harness/verify/cond_plan.py --selftest
+
+대상   proc_meta.csv(menu_id, btn=SEARCH)의 시트별 조회 PROC. 이름에 SAVE·INS·UPD·DEL 낱말이 있으면 실행하지 않는다.
+후보   dyn_facts.json combos → combo_runtime.json(search·combos) → asisfacts combo_values.json → sqllog_calls.json 기록 값.
+       화면 칸 라벨 = tobefacts controls.csv(FormItem label → value=…인자) · combo_runtime.json search.
+순서   base(기록 호출 최다 조건) → rec(다른 기록 조건) → one(조건 1칸씩 변경) → div(기본이 0행이면 행 나온 조건에서 Division 변경)
+       → key(나온 행의 키 값으로 좁힘 · 여러 값 선택 칸은 2·3개 묶음).
+상한   호출 30초 · 화면 180초. 못 잰 조건은 rows=null, note='미측정: …' 으로 남긴다.
+안전   접속마다 ALTER SESSION DISABLE COMMIT IN PROCEDURE, 호출마다 rollback. 쓰기·DDL 문장 없음.
+재사용 PKG LAST_DDL_TIME 과 콤보 원천이 같고 24시간 안이면 DB 호출 없이 끝낸다(--force = 다시 잼).
+출력   Doc/verify/<ID>/cond_plan.json · cond_plan.md
+"""
+import csv, datetime, hashlib, itertools, json, os, re, sys, time
+from collections import Counter
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+P = lambda *a: os.path.join(ROOT, *a)  # noqa: E731
+sys.path.insert(0, HERE); sys.path.insert(0, P('tools', 'DbConn'))
+import dbconn, golden  # noqa: E402
+import sheet_data_cond as sdc  # noqa: E402
+
+VER = 1                # 출력 형식·측정 순서가 바뀌면 올린다(옛 결과 재사용 안 함)
+CAP = 1000             # 행을 여기까지만 센다(넘으면 capped)
+KEYROWS = 200          # 키 값을 남기는 행 수
+NARROW_VALUES = 5      # 키 칸마다 좁혀 볼 값 수
+REC_SETS = 8           # 기록 조건 수
+REUSE_HOURS = 24
+STOP_SAME = 3          # 같은 오류·시간 초과가 이어지면 그 PROC 의 나머지를 미측정으로 남기는 횟수
+WRITE_WORDS = {'SAVE', 'INS', 'INSERT', 'UPD', 'UPDATE', 'DEL', 'DELETE', 'MERGE'}
+NOT_COND = re.compile(r'^(debugmode|userid|sesuserid|seslangcd|language|langcd|timezone|sheetname|programid|menuid|mnuid)$')
+DATE_ARG = re.compile(r'(yyyymmdd|yyyymm|date|period|week|month|day)')
+
+
+# ── 순수 함수 ────────────────────────────────────────────────────────────────
+def now(): return datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+
+
+def is_write_name(proc):
+    """조회 PROC 자리에 있어도 실행하지 않을 이름 — 밑줄로 나눈 낱말 기준(DELIVERY·INSPECTION 은 걸리지 않음)"""
+    ws = str(proc or '').upper().split('.')[-1].split('_')
+    return any(w in WRITE_WORDS or w.startswith('SAVE') for w in ws)
+
+
+def stem(k):
+    """조건 이름 비교용 — 인자·라벨·콤보ID·컨트롤명을 같은 꼴로(divisionId = Div = Division* = MyDivision = clbDivision)"""
+    s = re.sub(r'^(clb|cbo|cmb|chk|txt|lku)(?=[A-Z])', '', str(k).strip())
+    s = re.sub(r'^My(?=[A-Z])', '', s)
+    s = re.sub(r'By[A-Z][A-Za-z]*$', '', s)
+    s = sdc.canon(s)
+    if s in ('div', 'mydivision'): return 'division'
+    s = re.sub(r'(id|code|cd|yn)$', '', s) or s
+    return s.replace('transport', 'trans')
+
+
+def combo_stem(key, mid):
+    """dyn_facts combos 키(JSON 본문) → (조건 이름, 본문)"""
+    try: body = json.loads(key)
+    except ValueError: return '', {}
+    cid = str(body.get('comboId') or '')
+    if cid == 'LookupCommon': return stem(str(body.get('lookupType') or '').strip("'")), body
+    cid = re.sub(r'^SCM\d+_GET_', '', cid)
+    cid = re.sub(r'_(' + re.escape(mid) + r'|SCP|SSP|DM|DMF|FP)$', '', cid)
+    return stem(cid), body
+
+
+def label_map(rows):
+    """controls.csv 행 → {인자: 라벨} — FormItem label 다음 컨트롤의 value=…인자"""
+    out, lab = {}, ''
+    for r in rows:
+        pr = r.get('props') or ''
+        m = re.search(r"label=(?:t\([^,]*,\s*'_?([^']+)'\)|'([^']+)'|\"([^\"]+)\")", pr)
+        if r.get('component') == 'FormItem': lab = next((g for g in m.groups() if g), '') if m else ''
+        v = re.search(r'\bvalue=[\w?.]*?(\w+)\s*(?:\||$|\?\?)', pr)
+        if v and lab and r.get('component') != 'FormItem':
+            out.setdefault(v.group(1), lab); lab = ''
+    return out
+
+
+def label_of(arg, rt_labels, ctl):
+    """인자의 화면 칸 라벨 — 화면 실측(combo_runtime search) 이름 우선, 없으면 controls.csv"""
+    c = next((v for k, v in ctl.items() if sdc.canon(k) == sdc.canon(arg)), '')
+    names = [stem(x) for x in (c, arg) if x]
+    for l in rt_labels:
+        if stem(l.rstrip('* ')) in names: return l.rstrip('* ')
+    return c
+
+
+def opt_codes(opts, rows_by_text):
+    """화면 글 목록 → [(코드, 글)] · 콤보 응답에서 같은 글을 찾지 못한 글은 뺀다"""
+    out = []
+    for o in opts or []:
+        if re.fullmatch(r'(?i)(select\s+)?all|select', o.strip()): continue
+        if o in rows_by_text: out.append((rows_by_text[o], o))
+    return out
+
+
+def candidates(arg, mid, dyn, rt, asis, rec_vals, div, ctl):
+    """인자의 후보 → (원천, [(코드, 글)], 여러 값 선택 여부)"""
+    s = stem(arg); rts = rt.get('search') or {}
+    lab = label_of(arg, [k for k, v in rts.items() if not (v or {}).get('modal')], ctl)
+    ent = next((v for k, v in rts.items() if lab and k.rstrip('* ') == lab and not (v or {}).get('modal')), None)
+    multi = bool((ent or {}).get('multi'))
+    pool = dict(dyn)
+    for c in rt.get('combos') or []: pool.setdefault(c.get('body') or '', c.get('rows') or [])
+    yn = bool(re.search(r'(yn|flag)$', sdc.canon(arg))) or s in ('valid', 'active')
+    hits = []
+    for key, rows in pool.items():
+        cs, body = combo_stem(key, mid)
+        if not rows or not (cs and cs == s or yn and cs == 'yesorno'): continue
+        d = str(body.get('divisionId') or '').strip("'")
+        hits.append((0 if d and d == div else 1 if not d else 2, rows))
+    if hits:
+        shown = {o for o in (ent or {}).get('opts') or []}  # 화면에 뜬 글이 있으면 그 글과 겹치는 콤보를 쓰고, 화면에 없는 값(같은 이름 다른 콤보)은 뺀다
+        n_shown = lambda rows: sum(str(r.get('v')) in shown for r in rows)  # noqa: E731
+        rows = min(hits, key=lambda h: (-n_shown(h[1]), h[0], -len(h[1])))[1]
+        if n_shown(rows): rows = [r for r in rows if str(r.get('v')) in shown]
+        return 'dyn_facts.json combos', [(str(r.get('c')), str(r.get('v'))) for r in rows if r.get('c') not in (None, '', 'ALL')], multi
+    if ent:
+        tx = {str(r.get('v')): str(r.get('c')) for rows in pool.values() for r in rows}
+        oc = opt_codes(ent.get('opts'), tx)
+        if oc: return 'combo_runtime.json search', oc, multi
+    for v in (asis.get('vars') or {}).values():
+        if v.get('rows') and any(t.startswith('SEARCH:') and stem(t.split(':', 1)[1]) == s for t in v.get('targets') or []):
+            g = lambda r, n: next((str(x) for k, x in r.items() if k.upper() == n), '')  # noqa: E731
+            return 'combo_values.json(AS-IS)', [(g(r, 'CODE'), g(r, 'NAME') or g(r, 'CODE')) for r in v['rows'] if g(r, 'CODE') not in ('', 'ALL')], multi
+    if rec_vals: return 'sqllog_calls.json 기록 값', [(v, v) for v in rec_vals], multi
+    return '', [], multi
+
+
+def body_of(c):
+    b = {k: (','.join(map(str, v)) if isinstance(v, list) else v) for k, v in dict(c.get('fe') or {}, **(c.get('ses') or {})).items()}
+    if not b.get('p_user_id'): b['p_user_id'] = b.get('sesUserId') or c.get('by') or ''
+    return b
+
+
+def base_sets(calls, meta, proc, sheet):
+    """기록 호출의 조건을 많이 나온 순서로 [(횟수, 실행 본문)] · 같은 조건은 1개"""
+    cnt, first = Counter(), {}
+    for c in calls:
+        if (c.get('proc') or '').upper() != proc.upper(): continue
+        a = sdc.fe_args(c.get('fe'))
+        if sheet not in sdc.sheets_of(c['proc'], a, meta): continue
+        k = json.dumps(a, sort_keys=True, ensure_ascii=False); cnt[k] += 1; first.setdefault(k, Counter())[json.dumps(body_of(c), sort_keys=True, ensure_ascii=False)] += 1
+    return [(n, json.loads(first[k].most_common(1)[0][0])) for k, n in cnt.most_common()]
+
+
+def cond_args(body):
+    """바꿔 볼 조건 인자 — 세션·표시용·기간 인자 제외"""
+    return [k for k in sdc.fe_args(body) if not k.startswith('ses') and k != 'p_user_id' and not NOT_COND.match(sdc.canon(k)) and not DATE_ARG.search(sdc.canon(k))]
+
+
+def variant(body, arg, val):
+    """조건 1칸 변경 · Division 이면 딸린 인자를 비운다"""
+    if arg == sdc.div_key(body): return sdc.div_variant(body, val)
+    return dict(body, **{arg: val})
+
+
+def interleave(lists):
+    return [x for t in itertools.zip_longest(*lists) for x in t if x is not None]
+
+
+def narrow_sets(body, args, keyrows, multi):
+    """나온 행의 키 값으로 좁힌 조건 [(바뀐 인자 목록, 본문)] — 전부 채운 1행 조건 → 칸 1개 → 여러 값 묶음"""
+    cols = {a: next((c for c in (keyrows[0] if keyrows else {}) if stem(c) == stem(a)), None) for a in args}
+    cols = {a: c for a, c in cols.items() if c}
+    out = []
+    ok = lambda v: v not in (None, '', '-', '/')  # noqa: E731
+    for r in keyrows[:2]:
+        ch = {a: str(r[c]) for a, c in cols.items() if ok(r[c])}
+        if ch: out.append((sorted(ch), dict(body, **ch)))
+    per = []
+    for a, c in cols.items():
+        vals = list(dict.fromkeys(str(r[c]) for r in keyrows if ok(r[c])))
+        seq = [([a], dict(body, **{a: v})) for v in vals[:NARROW_VALUES]]
+        if multi.get(a) and len(vals) > 1:
+            seq = seq[:1] + [([a], dict(body, **{a: ','.join(vals[:n])})) for n in (2, 3) if len(vals) >= n] + seq[1:]
+        per.append(seq)
+    return out + interleave(per)
+
+
+def ui_cond(body, args_all, info):
+    """화면 칸 라벨과 후보 글 [{label, arg, code, text}] + 화면에서 고를 수 있는지"""
+    out, ok = [], True
+    for k, v in sdc.cond_of(body).items():
+        if NOT_COND.match(sdc.canon(k)): continue
+        inf = info.get(k) or {}; cand = dict(inf.get('cand') or [])
+        codes = str(v).split(',')
+        hit = [cand.get(c) for c in codes]
+        if cand and inf.get('multi') and len(codes) > 1 and set(cand) <= set(codes): text = 'SELECT ALL'
+        else: text = ', '.join(h or c for h, c in zip(hit, codes))
+        if cand and any(h is None for h in hit) and text != 'SELECT ALL': ok = False
+        out.append({'label': inf.get('label') or '', 'arg': k, 'code': str(v), 'text': text})
+    return out, ok
+
+
+def picks(tried, savable=True):
+    """행 수별 대표 조건 — 화면에서 고를 수 있는 조건, 값 적게 바꾼 조건, 빠른 조건 순"""
+    ms = [t for t in tried if t['rows'] is not None]
+    order = {'base': 0, 'one': 1, 'div': 2, 'key': 3, 'rec': 4, 'empty': 5}
+    key = lambda t: (not t['ui_ok'], order.get(t['kind'], 9), t['ms'])  # noqa: E731
+    best = lambda f: next(iter(sorted((t for t in ms if f(t['rows'])), key=key)), None)  # noqa: E731
+    out = {'rows_0': best(lambda n: n == 0), 'rows_1': best(lambda n: n == 1), 'rows_2': best(lambda n: n == 2), 'rows_3': best(lambda n: n == 3), 'rows_5plus': best(lambda n: n >= 5)}
+    out['rows_1plus'] = max((t for t in ms if t['rows'] >= 1), key=lambda t: (t['ui_ok'], t['rows']), default=None)
+    sv = [t for t in ms if t['rows'] >= 1 and savable]
+    # 저장 시험 = 3행 이상 가운데 행 수가 가장 적은 조건, 없으면 2행, 1행
+    out['save_test'] = min(sv, key=lambda t: (not t['ui_ok'], 0 if t['rows'] >= 3 else 3 - t['rows'], t['rows'], t['ms']), default=None)
+    return {k: (None if t is None else t['id']) for k, t in out.items()}
+
+
+def fp_hash(x): return hashlib.sha1(json.dumps(x, sort_keys=True, ensure_ascii=False).encode('utf-8')).hexdigest()[:16]
+
+
+def reusable(old, fp, t=None):
+    """(재사용 여부, 사유)"""
+    if not old: return False, '앞 결과 없음'
+    if old.get('fp') != fp:
+        o = old.get('fp') or {}
+        return False, '바뀐 것 ' + ', '.join(k for k in fp if o.get(k) != fp[k])
+    if not any(t_['rows'] is not None for sh in (old.get('sheets') or {}).values() for t_ in sh.get('tried') or []): return False, '앞 결과에 잰 조건 0건'
+    try: age = ((t or datetime.datetime.now()) - datetime.datetime.strptime(old['at'], '%Y-%m-%d %H:%M:%S')).total_seconds() / 3600
+    except (KeyError, ValueError): return False, '앞 결과 시각 없음'
+    return (age <= REUSE_HOURS, f'앞 측정 {old["at"]}, {age:.1f}시간 경과')
+
+
+def status_note(cols, row):
+    """상태 커서(O_RESULT_CURSOR) 1행이 오류를 알리면 그 글"""
+    txt = {str(c).upper(): '' if v is None else str(v) for c, v in zip(cols, row or [])}
+    code = next((v for c, v in txt.items() if re.search(r'(CODE|_CD|RESULT|STATUS|RTN)$', c) and v), '')
+    if code and re.match(r'(?i)^(E|ERR|ERROR|FAIL|F|NG|N|-\d+|\d{4,5})$', code): return '상태 커서 ' + ' '.join(f'{c}={v}' for c, v in txt.items() if v)[:160]
+    return ''
+
+
+# ── DB 실행 ─────────────────────────────────────────────────────────────────
+class Runner:
+    """TO-BE 조회 PROC 실행 — 접속마다 확정 차단, 호출마다 rollback, 왕복마다 남은 시간 상한"""
+
+    def __init__(self, deadline, call_sec):
+        self.deadline, self.call_sec, self.cx, self.sigs, self.ran, self.stop, self.streak, self.procs = deadline, call_sec, None, {}, {}, {}, {}, Counter()
+        self.order = {}
+        try:
+            with open(P('Doc', 'tobefacts', 'db', 'proc_params.csv'), encoding='utf-8-sig') as f:
+                for r in csv.DictReader(f):
+                    if r['col_tp_cd'] == 'IN': self.order.setdefault(r['proc'].upper(), []).append((int(r['sort_ord'] or 0), r['col_nm']))
+        except (OSError, KeyError, ValueError) as e: print(f'[cond_plan] proc_params.csv 읽기 실패, 인자 이름으로만 잇음: {e}')
+
+    def open(self):
+        if self.cx is None:
+            self.cx = dbconn.connect('tobe'); self.cx.call_timeout = 15000
+            with self.cx.cursor() as cur: cur.execute('ALTER SESSION DISABLE COMMIT IN PROCEDURE')
+        return self.cx
+
+    def close(self):
+        if self.cx is not None:
+            for fn in (self.cx.rollback, self.cx.close):
+                try: fn()
+                except Exception: pass  # noqa: BLE001
+        self.cx = None
+
+    def ddl_times(self, procs):
+        names = sorted({p.upper().split('.')[0] if '.' in p else p.upper() for p in procs}); out = {}
+        with self.open().cursor() as cur:
+            for n in names:
+                cur.execute("SELECT OBJECT_TYPE, TO_CHAR(LAST_DDL_TIME, 'YYYY-MM-DD HH24:MI:SS') FROM ALL_OBJECTS WHERE OWNER = 'SCM_MGR' AND OBJECT_NAME = :n AND OBJECT_TYPE IN ('PACKAGE', 'PACKAGE BODY', 'PROCEDURE') ORDER BY 1", n=n)
+                out[n] = {t: d for t, d in cur.fetchall()}
+        return out
+
+    def sig(self, proc):
+        if proc not in self.sigs:
+            pkg, _, name = proc.upper().rpartition('.')
+            with self.open().cursor() as cur:
+                cur.execute("SELECT ARGUMENT_NAME, IN_OUT, DATA_TYPE FROM ALL_ARGUMENTS WHERE OWNER = 'SCM_MGR' AND OBJECT_NAME = :n AND NVL(PACKAGE_NAME, '~') = NVL(:p, '~') AND DATA_LEVEL = 0 AND ARGUMENT_NAME IS NOT NULL ORDER BY POSITION", n=name, p=pkg or None)
+                self.sigs[proc] = cur.fetchall()
+        return self.sigs[proc]
+
+    def values(self, proc, sig, body):
+        """인자 값 — PROC_M 등록 순서(BE 방식)가 IN 인자 수와 같으면 순서로, 아니면 이름으로"""
+        lp = {sdc.canon(k): v for k, v in body.items() if v is not None}
+        ins = [a for a, io, _ in sig if io == 'IN']
+        cols = [c for _, c in sorted(self.order.get(proc.upper(), []))]
+        pair = dict(zip(ins, cols)) if len(cols) == len(ins) else {}
+        return {a: lp.get(sdc.canon(a), lp.get(sdc.canon(pair[a])) if a in pair else None) for a in ins}
+
+    def run(self, proc, body):
+        """{'rows','capped','ms','note','keyrows'} · 못 쟀으면 rows=None"""
+        k = (proc.upper(), sdc.sig_of(body), body.get('sesUserId'))
+        if k in self.ran: return self.ran[k]
+        miss = lambda why: {'rows': None, 'capped': False, 'ms': 0, 'note': '미측정: ' + why, 'keyrows': [], 'at': now()}  # noqa: E731
+        if is_write_name(proc): return miss('쓰기 이름 PROC 실행 안 함')
+        if proc in self.stop: return miss(self.stop[proc])
+        if time.time() >= self.deadline: return miss('시간 상한')
+        t0 = time.time(); end = min(self.deadline, t0 + self.call_sec)
+        try:
+            out = self._call(proc, body, end); self.streak.pop(proc, None)
+        except Exception as e:  # noqa: BLE001
+            msg = dbconn.mask(str(e).splitlines()[0])[:160]; tmo = time.time() >= end - 0.3 or 'DPY-4024' in msg or 'ORA-03136' in msg
+            full = end - t0 >= self.call_sec - 0.1
+            out = miss((f'호출 {self.call_sec}초 상한' if full else '시간 상한') if tmo else '오류 ' + msg)
+            sg = 'timeout' if tmo else msg[:40]; n = self.streak.get(proc, ('', 0)); self.streak[proc] = (sg, n[1] + 1 if n[0] == sg else 1)
+            if self.streak[proc][1] >= STOP_SAME: self.stop[proc] = f'같은 사유 {STOP_SAME}회 이어짐({out["note"][5:90]})'
+            if tmo or re.search(r'DPY-(1001|4011)|ORA-(03113|03114|12170)', msg): self.close()
+        finally:
+            if self.cx is not None:
+                try: self.cx.call_timeout = 15000; self.cx.rollback()
+                except Exception: self.close()  # noqa: BLE001
+        out['ms'] = int((time.time() - t0) * 1000); self.ran[k] = out
+        return out
+
+    def _call(self, proc, body, end):
+        import oracledb
+        cx = self.open(); sig = self.sig(proc)
+        if not sig: raise RuntimeError(f'ALL_ARGUMENTS 에 {proc} 없음')
+        vals = self.values(proc, sig, body); call, outs, missing = [], [], []
+        left = lambda: setattr(cx, 'call_timeout', max(200, int((end - time.time()) * 1000)))  # noqa: E731
+        with cx.cursor() as cur:
+            for a, io, dt in sig:
+                if 'OUT' in io and dt == 'REF CURSOR': v = cur.var(oracledb.DB_TYPE_CURSOR); outs.append((a, v)); call.append(v)
+                elif 'OUT' in io: call.append(cur.var(str))
+                else:
+                    v = vals.get(a)
+                    if v is None: missing.append(a)
+                    elif dt in ('NUMBER', 'PLS_INTEGER', 'BINARY_INTEGER'): v = None if v == '' else float(v) if '.' in str(v) else int(v)
+                    call.append(v)
+            left(); self.procs[proc] += 1
+            cur.callproc(proc, call)
+            main, note, keyrows, cnt = None, '', [], {}
+            for a, v in outs:
+                rc = v.getvalue()
+                if rc is None or rc.description is None: continue
+                cols = [d[0] for d in rc.description]; left()
+                if a.upper().endswith('RESULT_CURSOR'):
+                    note = status_note(cols, rc.fetchone()); continue
+                n, first = 0, main is None
+                while n < CAP and time.time() < end:
+                    left(); rows = rc.fetchmany(min(100, CAP - n))
+                    if not rows: break
+                    if first and len(keyrows) < KEYROWS: keyrows += [dict(zip(cols[:60], [golden.nval(x) for x in r[:60]])) for r in rows]
+                    n += len(rows)
+                else:
+                    if n < CAP: raise TimeoutError('DPY-4024 행 읽기 시간 상한')
+                cnt[a] = n
+                if first: main = n
+            if note: return {'rows': None, 'capped': False, 'note': '미측정: 오류 ' + note, 'keyrows': [], 'at': now()}
+            extra = [f'인자 없음 {", ".join(missing)}'] if missing else []
+            if len(cnt) > 1: extra.append('결과셋 ' + ', '.join(f'{a} {n}' for a, n in cnt.items()))
+            return {'rows': main or 0, 'capped': (main or 0) >= CAP, 'note': '; '.join(extra), 'keyrows': keyrows[:KEYROWS], 'at': now()}
+
+
+# ── 화면 1개 계획 ────────────────────────────────────────────────────────────
+def load_inputs(mid):
+    vd = P('Doc', 'verify', mid); rj = sdc.rj
+    ctl = []
+    try:
+        with open(P('Doc', 'tobefacts', 'screens', mid, 'controls.csv'), encoding='utf-8-sig') as f: ctl = list(csv.DictReader(f))
+    except OSError: pass
+    asis = rj(P('Doc', 'asisfacts', 'screens', mid, 'combo_values.json'), None)
+    if asis is None:  # AS-IS 화면 ID 가 다른 화면(_V2 등)은 asis_live 결과의 ID 를 쓴다
+        aid = (rj(os.path.join(vd, 'asis_live', 'latest.json'), {}) or {}).get('asis_id') or ''
+        asis = rj(P('Doc', 'asisfacts', 'screens', aid, 'combo_values.json'), {}) if aid else {}
+    save = set()  # 저장 PROC 이 등록된 시트만 저장 시험 조건을 남긴다
+    try:
+        with open(P('Doc', 'tobefacts', 'db', 'proc_meta.csv'), encoding='utf-8-sig') as f:
+            save = {r['sheet'] for r in csv.DictReader(f) if r['menu_id'].upper() == mid and r['btn'] == 'SAVE' and r['proc'] and r.get('use_yn') != 'N'}
+    except (OSError, KeyError) as e: print(f'[cond_plan] proc_meta.csv SAVE 행 읽기 실패: {e}')
+    sq = rj(os.path.join(vd, 'sqllog_calls.json'), {}) or {}
+    return {'vd': vd, 'meta': sdc.load_meta(mid), 'save': save, 'dyn': (rj(os.path.join(vd, 'dyn_facts.json'), {}) or {}).get('combos') or {},
+            'rt': rj(os.path.join(vd, 'combo_runtime.json'), {}) or {}, 'asis': asis or {}, 'ctl': label_map(ctl),
+            'calls': [c for c in sq.get('calls') or [] if c.get('params_parsed') and c.get('kind') == 'GET'], 'sq_at': sq.get('at')}
+
+
+def combo_fp(inp):
+    """콤보 원천 — 시각·순서를 뺀 후보 값"""
+    rows = lambda rs: sorted({f"{r.get('c')}|{r.get('v')}" for r in rs or []})  # noqa: E731
+    return fp_hash({'dyn': {k: rows(v) for k, v in inp['dyn'].items()},
+                    'rt': {k: sorted((v or {}).get('opts') or []) for k, v in (inp['rt'].get('search') or {}).items()},
+                    'rtc': {c.get('body') or '': rows(c.get('rows')) for c in inp['rt'].get('combos') or []},
+                    'asis': {k: v.get('rows') or [] for k, v in (inp['asis'].get('vars') or {}).items()}})
+
+
+def plan_sheet(rn, mid, proc, sheet, inp, start, budget):
+    sets = base_sets(inp['calls'], inp['meta'], proc, sheet)
+    note = ''
+    if sets: base = sets[0][1]
+    else:
+        note = '기록 호출 없음, 인자 빈 값으로 잼'
+        user = Counter(c.get('by') for c in inp['calls']).most_common(1)
+        base = {c: '' for _, c in sorted(rn.order.get(proc.upper(), []))}
+        base.update({'sesUserId': user[0][0] if user else '', 'sesLangCd': 'KO', 'p_user_id': user[0][0] if user else ''})
+    args = cond_args(base); dk = sdc.div_key(base)
+    info = {}
+    for a in args:
+        rec = list(dict.fromkeys(x for _, b in sets for x in [b.get(a)] if x not in (None, '')))
+        div0 = str(base.get(dk) or '') if dk else ''
+        src, cand, multi = candidates(a, mid, inp['dyn'], inp['rt'], inp['asis'], [str(x) for x in rec], div0, inp['ctl'])
+        info[a] = {'label': label_of(a, [k for k, v in (inp['rt'].get('search') or {}).items() if not (v or {}).get('modal')], inp['ctl']),
+                   'src': src, 'cand': cand, 'multi': multi or any(',' in str(x) and all(p in dict(cand) for p in str(x).split(',')) for x in rec)}
+    tried, seen = [], {}
+
+    def add(kind, body, changed, until, value=''):
+        sig = sdc.sig_of(body)
+        if sig in seen and kind not in ('one', 'div'): return seen[sig]
+        if time.time() >= until and (proc.upper(), sig, body.get('sesUserId')) not in rn.ran:
+            r = {'rows': None, 'capped': False, 'ms': 0, 'note': '미측정: 시간 상한', 'keyrows': [], 'at': now()}
+        else: r = rn.run(proc, body)
+        ui, ok = ui_cond(body, args, info)
+        t = {'id': f'{len(tried) + 1:03d}', 'kind': kind, 'changed': changed, 'value': value, 'div': str(body.get(dk) or '') if dk else '', 'cond': sdc.cond_of(body), 'ui': ui, 'ui_ok': ok,
+             'rows': r['rows'], 'capped': r['capped'], 'ms': r['ms'], 'note': r['note'], 'at': r['at'], 'user': body.get('sesUserId') or ''}
+        tried.append(t); seen.setdefault(sig, t); t['_b'], t['_k'] = body, r['keyrows']
+        print(f"  {kind:<5} {','.join(changed)}{'=' + value if value else ''} → {t['rows'] if t['rows'] is not None else ''}{'+' if t['capped'] else ''} {t['ms']}ms {t['note'][:90]}")
+        return t
+    mid_dl, end_dl = start + budget * 0.7, start + budget
+    b0 = add('base' if sets else 'empty', base, [], mid_dl)
+    for n, b in sets[1:1 + REC_SETS]: add('rec', b, [], start + budget * 0.35)
+    per = [[(a, c) for c, _ in info[a]['cand']] for a in args]
+    for a, c in interleave(per): add('one', variant(base, a, c), [a], mid_dl, c)
+    best = lambda: max((t for t in tried if (t['rows'] or 0) > 0), key=lambda t: (t['ui_ok'], t['kind'] != 'rec', t['rows']), default=None)  # noqa: E731
+    b = best()
+    if b and not (b0['rows'] or 0) and dk and dk in info:
+        others = sorted({t['id']: t for t in tried if (t['rows'] or 0) > 0 and t['kind'] == 'one' and t['changed'] != [dk]}.values(), key=lambda t: -t['rows'])[:3] or [b]
+        for c, _ in info[dk]['cand']:
+            for t in others: add('div', variant(t['_b'], dk, c), [dk], start + budget * 0.85, c)
+    b = best()
+    if b:
+        for ch, body in narrow_sets(b['_b'], args, b['_k'], {a: info[a]['multi'] for a in args}): add('key', body, ch, end_dl)
+    by_cond = {}
+    for a in args:
+        lst = [{'code': t['value'], 'text': dict(info[a]['cand']).get(t['value'], t['value']), 'rows': t['rows'], 'ms': t['ms'], 'note': t['note'], 'id': t['id']} for t in tried if t['kind'] == 'one' and t['changed'] == [a]]
+        if lst: by_cond[info[a]['label'] or a] = {'arg': a, 'src': info[a]['src'], 'multi': info[a]['multi'], 'items': lst}
+    by_div = {}
+    if dk and dk in info:
+        for c, tx in info[dk]['cand']:
+            ts = [t for t in tried if t['div'] == c and t['rows'] is not None]
+            m = max(ts, key=lambda t: (t['rows'], t['ui_ok']), default=None)
+            by_div[c] = {'text': tx, 'rows': m['rows'] if m else None, 'id': m['id'] if m else None, 'note': '' if m else '미측정'}
+    pk = picks(tried, sheet in inp['save'])
+    for t in tried: t.pop('_b'); t.pop('_k')
+    return {'proc': proc, 'note': note, 'user': base.get('sesUserId') or '', 'base_calls': sets[0][0] if sets else 0, 'args_without_cand': [a for a in args if not info[a]['cand']],
+            'by_cond': by_cond, 'by_div': by_div, 'picks': pk, 'measured': sum(t['rows'] is not None for t in tried), 'unmeasured': sum(t['rows'] is None for t in tried), 'tried': tried}
+
+
+def ui_text(t):
+    return ', '.join(f"{u['label'] or u['arg']}={u['text']}" for u in t['ui']) or '조건 없음'
+
+
+USES = [('rows_0', '조회 결과 없음', '조회 뒤 빈 시트와 안내 문구'), ('rows_1', '1행', '셀 값 대조, 1행 편집'), ('rows_2', '2행', '2행 선택, 복사, 중복 검사'), ('rows_3', '3행', '정렬, 필터, 붙여넣기'),
+        ('rows_5plus', '5행 이상', '스크롤, Excel 내려받기, 여러 행 선택'), ('rows_1plus', '행이 가장 많은 조건', '조회 값 대조, 합계'), ('save_test', '저장 시험용', '저장, 삭제, 되돌리기')]
+
+
+def make_md(o):
+    e = lambda x: str(x).replace('|', '/').replace('\n', ' ')  # noqa: E731
+    n = lambda t: '미측정' if t['rows'] is None else f"{t['rows']}{' 이상' if t['capped'] else ''}"  # noqa: E731
+    md = [f"# {o['menu_id']} 조회조건 계획", '', f"- 측정 {o['at']}, 소요 {o['sec']}초, 실행 {o['calls']}회", f"- PKG 변경 시각 {json.dumps(o['fp']['ddl'], ensure_ascii=False)}", '',
+          '## 시험 시나리오', '', '| 시트 | 목적 | 조회조건 | 기대 행 수 | 쓰는 시험 |', '|---|---|---|---|---|']
+    for s, sh in sorted(o['sheets'].items()):
+        ids = {t['id']: t for t in sh['tried']}; b = sh['tried'][0] if sh['tried'] else None
+        if b: md.append(f"| {e(s)} | 기본 조건 | {e(ui_text(b))} | {n(b)} | 첫 조회 |")
+        for k, goal, use in USES:
+            t = ids.get(sh['picks'].get(k) or '')
+            md.append(f"| {e(s)} | {goal} | {e(ui_text(t)) if t else '찾지 못함'} | {n(t) if t else '-'} | {use} |")
+        for c, d in sh['by_div'].items():
+            t = ids.get(d['id'] or '')
+            md.append(f"| {e(s)} | Division {e(c)} | {e(ui_text(t)) if t else e(d['text'])} | {n(t) if t else '미측정'} | Division 별 조회 |")
+    md += ['', '## 조건별 행 수', '', '| 시트 | 화면 칸 | 값 | 화면 글 | 행 수 | 소요(ms) | 후보 원천 | 비고 |', '|---|---|---|---|---|---|---|---|']
+    for s, sh in sorted(o['sheets'].items()):
+        for lab, bc in sh['by_cond'].items():
+            for i in bc['items']: md.append(f"| {e(s)} | {e(lab)} | {e(i['code'])} | {e(i['text'])} | {'미측정' if i['rows'] is None else i['rows']} | {i['ms']} | {bc['src']} | {e(i['note'])[:90]} |")
+    md += ['', '## 시트별 측정', '', '| 시트 | PROC | 계정 | 잰 조건 | 미측정 | 후보 없는 인자 | 비고 |', '|---|---|---|---|---|---|---|']
+    for s, sh in sorted(o['sheets'].items()):
+        md.append(f"| {e(s)} | {sh['proc']} | {sh['user'] or '-'} | {sh['measured']} | {sh['unmeasured']} | {', '.join(sh['args_without_cand']) or '없음'} | {e(sh['note']) or '-'} |")
+    for x in o['skipped']: md.append(f"| {e(x['sheet'])} | {x['proc']} | - | 0 | - | - | {x['why']} |")
+    return '\n'.join(md) + '\n'
+
+
+def write(p, s):
+    with open(p + '.tmp', 'w', encoding='utf-8', newline='\n') as f: f.write(s)
+    os.replace(p + '.tmp', p)
+
+
+def selftest():
+    """DB 접속 없음"""
+    ses = {'sesUserId': 'u1', 'sesLangCd': 'KO'}
+    c = lambda **fe: {'proc': 'PKG_SSP0005.P_GET', 'by': 'u1', 'fe': fe, 'ses': ses}  # noqa: E731
+    meta = {'PKG_SSP0005.P_GET': ['Main']}
+    calls = [c(companyId='AE00', divisionId='81,40', fromYyyymmdd='20261201', debugMode='F')] * 3 + [c(companyId='GM00', divisionId='81', fromYyyymmdd='20261201', debugMode='F')]
+    bs = base_sets(calls, meta, 'PKG_SSP0005.P_GET', 'Main'); b = bs[0][1]
+    dyn = {'{"comboId":"Company_SSP0005","mnuId":"SSP0005"}': [{'c': 'AE00', 'v': 'Arizona'}, {'c': 'HQ00', 'v': 'LGES'}], '{"comboId":"MyDivision","mnuId":"SSP0005"}': [{'c': '81', 'v': '81 A'}, {'c': '40', 'v': '40 B'}],
+           '{"comboId":"LookupCommon","lookupType":"\'TRANSPORT_MODE_CODE\'"}': [{'c': 'SEA', 'v': 'Sea'}], '{"comboId":"FromSiteByDivision","divisionId":"\'\'"}': [{'c': 'X', 'v': 'X'}], '{"comboId":"FromSiteByDivision","divisionId":"\'81\'"}': [{'c': 'Y', 'v': 'Y'}], '{"comboId":"YesOrNo"}': [{'c': 'Y', 'v': 'Y'}]}
+    rt = {'search': {'Div': {'opts': ['SELECT ALL', '81 A'], 'multi': True}, 'Trans Mode': {'opts': [], 'multi': True}, 'Input Value': {'opts': ['Y'], 'modal': 'Bulk'}}}
+    ctl = label_map([{'component': 'FormItem', 'props': "label=t(LBL.COMPANY, '_Company')"}, {'component': 'CustomDropdown', 'props': 'disabled=disabled | value=sc.companyId'}, {'component': 'FormItem', 'props': "label=t(LBL.DIVISION, '_Div')"}, {'component': 'CustomDropdown', 'props': 'value=sc.divisionId'}])
+    cd = lambda a, div='': candidates(a, 'SSP0005', dyn, rt, {}, [], div, ctl)  # noqa: E731
+    asis = {'vars': {'v': {'targets': ['SEARCH:cboPlant'], 'rows': [{'CODE': 'P1', 'NAME': '공장1'}]}}}
+    info = {'companyId': {'label': 'Company', 'cand': [('AE00', 'Arizona')]}, 'divisionId': {'label': 'Div', 'cand': [('81', '81 A'), ('40', '40 B')], 'multi': True}}
+    T = lambda i, kind, rows, ok=True, ms=1: {'id': i, 'kind': kind, 'rows': rows, 'ui_ok': ok, 'ms': ms}  # noqa: E731
+    pk = picks([T('1', 'base', 0), T('2', 'one', 1), T('3', 'one', 3), T('4', 'key', 2), T('5', 'one', 40), T('6', 'one', None), T('7', 'rec', 1, False)])
+    keyrows = [{'COMPANY_ID': 'HQ00', 'DIVISION_ID': '81'}, {'COMPANY_ID': 'HQ00', 'DIVISION_ID': '40'}, {'COMPANY_ID': 'HQ00', 'DIVISION_ID': '-'}]
+    nw = [x[1] for x in narrow_sets(b, ['companyId', 'divisionId'], keyrows, {'divisionId': True})]
+    fp = {'ver': 1, 'ddl': {'A': 1}, 'combo': 'x'}; t0 = datetime.datetime(2026, 12, 2, 12)
+    old = {'fp': fp, 'at': '2026-12-02 00:00:00', 'sheets': {'M': {'tried': [{'rows': 1}]}}}
+    rn = Runner.__new__(Runner); rn.ran, rn.stop, rn.deadline = {}, {}, 0; rn.order = {'P': [(1, 'fromDt'), (2, 'sesLangCd')]}
+    mk = {'menu_id': 'X', 'at': 'a', 'sec': 1, 'calls': 1, 'fp': {'ddl': {}}, 'skipped': [{'sheet': 'S', 'proc': 'P', 'why': 'w'}],
+          'sheets': {'M': {'proc': 'P', 'user': 'u', 'note': '', 'measured': 1, 'unmeasured': 1, 'args_without_cand': [], 'by_div': {'81': {'text': '81 A', 'rows': None, 'id': None}}, 'picks': {'rows_1': '1'},
+                           'by_cond': {'Company': {'src': 's', 'items': [{'code': 'AE|00', 'text': 'A', 'rows': None, 'ms': 0, 'note': '미측정: 시간 상한'}]}}, 'tried': [{'id': '1', 'rows': 1, 'capped': False, 'ui': [{'label': 'Company', 'arg': 'companyId', 'text': 'A'}]}]}}}
+    md = make_md(mk)
+    cases = [
+        ('쓰기 이름 거름', [is_write_name(x) for x in ('PKG_A.P_A_SAVE_X', 'P_A_INS', 'PKG.P_UPD_A', 'PKG.P_DEL', 'P_SAVEALL')], [True] * 5),
+        ('조회 이름 통과', [is_write_name(x) for x in ('PKG_SSP0005.P_SSP0005_GET_X', 'P_GET_DELIVERY', 'P_GET_INSPECTION', 'PKG_SAVE.P_GET')], [False] * 4),
+        ('쓰기 이름 실행 안 함', rn.run('PKG_A.P_SAVE_X', {})['note'], '미측정: 쓰기 이름 PROC 실행 안 함'),
+        ('상한 지난 호출 미측정', (rn.run('PKG_A.P_GET', {})['rows'], rn.run('PKG_A.P_GET', {})['note']), (None, '미측정: 시간 상한')),
+        ('인자 = PROC_M 순서', rn.values('P', [('P_FROM', 'IN', 'VARCHAR2'), ('P_LANGUAGE', 'IN', 'VARCHAR2'), ('O_RC1', 'OUT', 'REF CURSOR')], {'fromDt': 'D', 'sesLangCd': 'KO'}), {'P_FROM': 'D', 'P_LANGUAGE': 'KO'}),
+        ('기본 조건 = 기록 최다', (bs[0][0], b['companyId'], b['p_user_id']), (3, 'AE00', 'u1')),
+        ('바꿀 인자에서 기간·debug 제외', sorted(cond_args(b)), ['companyId', 'divisionId']),
+        ('라벨 controls.csv', ctl, {'companyId': 'Company', 'divisionId': 'Div'}),
+        ('라벨 화면 실측 우선', label_of('divisionId', ['Division*'], {}), 'Division'),
+        ('후보 Company', cd('companyId'), ('dyn_facts.json combos', [('AE00', 'Arizona'), ('HQ00', 'LGES')], False)),
+        ('후보 Division 여러 값', cd('divisionId')[2], True),
+        ('후보 화면에 없는 값 제외', candidates('divisionId', 'X', {'{"comboId":"SCM0001_GET_DIVISION"}': [{'c': '81', 'v': 'A'}, {'c': 'EE', 'v': 'E'}], '{"comboId":"MyDivision"}': [{'c': '81', 'v': '81 A'}, {'c': 'EE', 'v': 'EE E'}]}, {'search': {'Div': {'opts': ['81 A']}}}, {}, [], '', {})[1], [('81', '81 A')]),
+        ('후보 LookupCommon', cd('transMode')[1], [('SEA', 'Sea')]),
+        ('후보 Division 딸린 콤보', (cd('fromSite')[1], cd('fromSite', '81')[1]), ([('X', 'X')], [('Y', 'Y')])),
+        ('후보 Yn = YesOrNo', cd('validYn')[1], [('Y', 'Y')]),
+        ('후보 AS-IS', candidates('plantId', 'X', {}, {}, asis, [], '', {})[1], [('P1', '공장1')]),
+        ('후보 기록 값', candidates('zoneId', 'X', {}, {}, {}, ['Z'], '', {})[0], 'sqllog_calls.json 기록 값'),
+        ('후보 없음', candidates('itemId', 'X', {}, {}, {}, [], '', {}), ('', [], False)),
+        ('1칸 변경 Division 딸린 인자 비움', variant({'divisionId': '1', 'fromSite': 'B', 'plantId': 'C'}, 'divisionId', '2'), {'divisionId': '2', 'fromSite': 'B', 'plantId': ''}),
+        ('번갈아 순서', interleave([[1, 2, 3], [4]]), [1, 4, 2, 3]),
+        ('좁힌 조건 1행', (nw[0]['companyId'], nw[0]['divisionId']), ('HQ00', '81')),
+        ('좁힌 조건 여러 값 2개', any(x['divisionId'] == '81,40' for x in nw), True),
+        ('빈 표시 값은 좁히지 않음', any(x['divisionId'] == '-' for x in nw), False),
+        ('화면 글 SELECT ALL', ui_cond({'divisionId': '81,40'}, [], info)[0][0]['text'], 'SELECT ALL'),
+        ('화면 후보에 없는 값', ui_cond({'companyId': 'ZZ'}, [], info)[1], False),
+        ('대표 조건', (pk['rows_0'], pk['rows_1'], pk['rows_2'], pk['rows_3'], pk['rows_5plus'], pk['rows_1plus'], pk['save_test']), ('1', '2', '4', '3', '5', '5', '3')),
+        ('저장 PROC 없는 시트 = 저장 시험 조건 없음', picks([T('1', 'base', 9)], False)['save_test'], None),
+        ('대표 조건 없음', set(picks([T('1', 'one', None)]).values()), {None}),
+        ('재사용 24시간 안', reusable(old, fp, t0)[0], True),
+        ('재사용 24시간 지남', reusable(old, fp, t0 + datetime.timedelta(hours=13))[0], False),
+        ('재사용 PKG 바뀜', reusable(old, dict(fp, ddl={'A': 2}), t0), (False, '바뀐 것 ddl')),
+        ('재사용 잰 조건 0건', reusable(dict(old, sheets={'M': {'tried': [{'rows': None}]}}), fp, t0)[0], False),
+        ('상태 커서 오류', status_note(['RESULT_CODE', 'MSG'], ['E', 'ORA-1']), '상태 커서 RESULT_CODE=E MSG=ORA-1'),
+        ('상태 커서 정상', status_note(['RESULT_CODE'], ['0']), ''),
+        ('md 시나리오·미측정 표기', ('| M | 1행 | Company=A | 1 |' in md, '| AE/00 | A | 미측정 |' in md), (True, True)),
+    ]
+    bad = 0
+    for n, got, want in cases:
+        k = got == want; bad += 0 if k else 1
+        print(f"{'OK ' if k else 'NG '} {n}" + ('' if k else f' → {got}(기대 {want})'))
+    print(f'{len(cases) - bad}/{len(cases)}')
+    return 1 if bad else 0
+
+
+def main():
+    for s in (sys.stdout, sys.stderr):
+        try: s.reconfigure(encoding='utf-8')
+        except Exception: pass  # noqa: BLE001
+    if '--selftest' in sys.argv: return selftest()
+    a = sys.argv[1:]
+    if not a or a[0].startswith('-'):
+        print(__doc__); return 2
+    mid = a[0].upper(); opt = lambda k, d: int(a[a.index(k) + 1]) if k in a else d  # noqa: E731
+    budget, call_sec, t0 = opt('--budget', 180), opt('--call-sec', 30), time.time()
+    if not os.path.isdir(P('Doc', 'verify', mid)): print(f'[cond_plan] {mid}: Doc/verify/{mid} 없음'); return 3
+    inp = load_inputs(mid); targets, skipped = [], []
+    for proc, sheets in inp['meta'].items():
+        for s in sheets:
+            (skipped.append({'sheet': s, 'proc': proc, 'why': '쓰기 이름 PROC, 실행 안 함'}) if is_write_name(proc) else targets.append((proc, s)))
+    if not targets: print(f'[cond_plan] {mid}: proc_meta.csv SEARCH PROC 0건'); return 3
+    rn = Runner(t0 + budget - 5, call_sec)  # 5초 = 마무리(파일 쓰기)
+    jp = os.path.join(inp['vd'], 'cond_plan.json')
+    try:
+        fp = {'ver': VER, 'ddl': rn.ddl_times(p for p, _ in targets), 'combo': combo_fp(inp)}
+        ok, why = reusable(sdc.rj(jp), fp)
+        if ok and '--force' not in a: print(f'[cond_plan] {mid}: 재사용({why}) · Doc/verify/{mid}/cond_plan.json'); return 0
+        print(f'[cond_plan] {mid}: 측정 시작 {now()} · 시트 {len(targets)} · {"--force" if ok else why}')
+        out = {'menu_id': mid, 'at': now(), 'sec': 0, 'calls': 0, 'fp': fp, 'limits': {'budget_sec': budget, 'call_sec': call_sec, 'row_cap': CAP}, 'sqllog_at': inp['sq_at'], 'procs_run': {}, 'skipped': skipped, 'sheets': {}}
+        # 바꿔 볼 조건이 없는 시트(달력 등)는 금방 끝나므로 남은 시간을 남은 시트 수로 나눈다
+        for i, (proc, s) in enumerate(targets):
+            st = time.time(); share = max(0, (rn.deadline - st) / (len(targets) - i))
+            print(f'[{proc}] 시트 {s} · 시간 {share:.0f}초')
+            name = s if s not in out['sheets'] else f'{s} ({proc})'
+            out['sheets'][name] = plan_sheet(rn, mid, proc, s, inp, st, share)
+    except Exception as e:  # noqa: BLE001
+        if 'out' not in locals(): print(f'[cond_plan] {mid}: DB 접속·조회 실패 {dbconn.mask(str(e))[:200]}'); return 3
+        raise
+    finally: rn.close()
+    out['sec'] = round(time.time() - t0, 1); out['calls'] = sum(rn.procs.values()); out['procs_run'] = dict(rn.procs)
+    write(jp, json.dumps(out, ensure_ascii=False, indent=1)); write(os.path.join(inp['vd'], 'cond_plan.md'), make_md(out))
+    for s, sh in out['sheets'].items(): print(f"[cond_plan] {s}: 잰 조건 {sh['measured']} · 미측정 {sh['unmeasured']} · 행 1 이상 {sum((t['rows'] or 0) > 0 for t in sh['tried'])} · 대표 {sh['picks']}")
+    print(f"[cond_plan] {mid}: 실행 PROC {out['procs_run']} · 쓰기 이름 PROC 실행 {sum(n for p, n in rn.procs.items() if is_write_name(p))}건 · 소요 {out['sec']}초 → Doc/verify/{mid}/cond_plan.json·.md")
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

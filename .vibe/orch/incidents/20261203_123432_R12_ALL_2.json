@@ -1,0 +1,29 @@
+{
+  "id": "20261203_123432_R12_ALL_2",
+  "at": "2026-12-03T12:34:32+09:00",
+  "ms": 1796268872939,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U42 앞 단계 산출물 없이 시작한 작업 SSP0046 213초 뒤 실패",
+  "screen": "",
+  "sig": "R12|S13|U42|J20261202_135855|SSP0046",
+  "count": 1,
+  "repeat": null,
+  "detail": "J20261202_135855 🔎 CheckList 전체기능 재점검 SSP0046 시작 2026-12-02 13:58 실패 2026-12-02 14:02 · 사유 [ERROR] 원장 없음: Doc\\verify\\SSP0046\\verify_ledger.csv. 🔎 CheckList 먼저 실행 · 선행 확인 없이 쓴 시간 213초(step.sub.end [작업 1/2] CheckList 전체(run_verify) 213초, [작업 2/2] 미검증 분류(unverified_resolve) 0초) · 사건 20261202_140229_R1_SSP0046(events.jsonl)",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U42|J20261202_135855|SSP0046",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-03T15:00:19+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ]
+}

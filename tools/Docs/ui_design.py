@@ -108,6 +108,8 @@ def asis_id_of(sid):
         return sp['asis_id'].upper(), '연결 규칙 ui_design_split.csv'
     for r in rcsv(os.path.join(TOOLS, 'Harness', 'rules', 'map_screen.csv')):
         if (r.get('tobe_id') or '').upper() == sid and r.get('asis_id'):
+            if r['asis_id'].strip() == '신규':  # 2026-12-03 SYS0022: asis_id 칸에 '신규'를 적은 행은 AS-IS 대응 화면 없음
+                return '', 'AS-IS 대응 화면 없음(신규 화면)'
             if r['asis_id'].upper() == sid and not pack(sid):  # 2026-11-30 SYS0001: 신규 화면은 AS-IS ID 를 TO-BE ID 로 적어 둠. AS-IS 로 보면 파서 전체 실행이 돎
                 return '', 'AS-IS 대응 화면 없음(신규 화면)' if r.get('stage') == '신규' or '신규' in ','.join(str(v) for v in r.values()) else 'AS-IS 분석 자료 없음'
             mid = (sp.get('meta_id') or sid).upper(); menus = {m['mnu_id'].upper(): m.get('mnu_desc') or '' for m in db('menu.csv')}; nm = menus.get(mid)

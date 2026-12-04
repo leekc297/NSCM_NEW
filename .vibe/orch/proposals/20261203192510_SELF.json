@@ -1,0 +1,30 @@
+{
+  "id": "20261203192510_SELF",
+  "at": "2026-12-03T19:25:10+09:00",
+  "ms": 1796293510896,
+  "source": "self",
+  "status": "pending",
+  "sig": "rules_hooks.csv hrn method 칸의 ai 읽기 검토 문장 복원 여부",
+  "title": "rules_hooks.csv HR045 method 칸의 AI 읽기 검토 문장 복원 여부",
+  "evidence": "이번 안이 method 칸을 합본 560행과 같은 문장으로 바꾸면서 'AI 읽기 검토 2026-12-03(파일을 읽고 근거 줄 인용, 개선안 20261202124030_SELF). 1차 자동 분류 PROJECT → PROJECT. 판단: NSCM TO-BE 룰 원장(CR 번호)' 문장이 46행에서 지워짐. 합본 560행에도 이 문장이 없음",
+  "targets": [
+    "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv",
+    "Doc/vm_multi_project/p0/asset_class.csv"
+  ],
+  "before_after": "두 파일 HR045 method 칸에 AI 검토 문장 없음 → 유지 근거 문장 뒤에 AI 검토 문장을 붙여 두 파일에 같게 넣음",
+  "verify": "python 으로 두 파일 HR045 method 칸 비교 + 'AI 읽기 검토' 포함 여부. 지금: equal True, 포함 0/2. 기대: equal True, 포함 2/2",
+  "rollback": "두 파일 이전 판 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261203110747_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796352969906,
+  "batchWait": "B20261202_110738xxxx"
+}

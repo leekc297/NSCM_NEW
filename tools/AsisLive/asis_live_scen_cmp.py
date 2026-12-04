@@ -90,6 +90,11 @@ def tobe_popups(mid):
     return out
 
 
+def _d(x, k):
+    """목록 항목에서 값 꺼내기. 2026-12-03 VMO 20261201083449_SELF: --msgbtn 기록(asis_live_scen_run.py run_msg_btn)은 popups 를 폼 이름 문자열로 적는다 → 문자열은 form 값으로 읽음"""
+    return x.get(k) if isinstance(x, dict) else (str(x) if k in ("form", "control", "text") else None)
+
+
 def acts_by_scenario(mid):
     """시나리오 ID → 버튼 실행 관찰 목록(가장 최근 실행 우선)"""
     out = collections.defaultdict(list)
@@ -98,13 +103,14 @@ def acts_by_scenario(mid):
         try: j = json.load(open(os.path.join(d, "acts.json"), encoding="utf-8")); grp = j.get("group") or ""
         except Exception: continue
         for a in j.get("acts") or []:
-            ob = {"run": os.path.basename(d), "group": grp, "edit": bool(j.get("edit")), "division": j.get("division") or "", "cond": a.get("change") if (j.get("cond") or j.get("cellrun")) else "", "cell": bool(j.get("cellrun")), "screens": [x.get("form") for x in a.get("new_screens") or []],
-                  "changed": [x.get("control") for x in a.get("changed_controls") or []], "control": a.get("control"), "ok": bool(a.get("ok")), "error": (a.get("error") or "")[:120],
-                  "popups": [(p.get("form"), p.get("grid_rows")) for p in a.get("popups") or [] if p.get("form") != "ProgressForm"],
-                  "dialogs": [(x.get("text") or "").replace("\n", " ")[:120] for x in a.get("dialogs") or []],
-                  "excel": [os.path.basename(str(x.get("path") or x.get("title") or "")) for x in a.get("excel") or []],
+            if not isinstance(a, dict): continue
+            ob = {"run": os.path.basename(d), "group": grp, "edit": bool(j.get("edit")), "division": j.get("division") or "", "cond": a.get("change") if (j.get("cond") or j.get("cellrun")) else "", "cell": bool(j.get("cellrun")), "screens": [_d(x, "form") for x in a.get("new_screens") or []],
+                  "changed": [_d(x, "control") for x in a.get("changed_controls") or []], "control": a.get("control"), "ok": bool(a.get("ok")), "error": (a.get("error") or "")[:120],
+                  "popups": [(_d(p, "form"), _d(p, "grid_rows")) for p in a.get("popups") or [] if _d(p, "form") != "ProgressForm"],
+                  "dialogs": [(_d(x, "text") or "").replace("\n", " ")[:120] for x in a.get("dialogs") or []],
+                  "excel": [os.path.basename(str((x.get("path") or x.get("title") or "") if isinstance(x, dict) else x)) for x in a.get("excel") or []],
                   "calls": [c for c in a.get("calls") or [] if c], "timeout": a.get("asis_timeout") or [],
-                  "grid": ["%s 행 %s→%s·셀 %d" % (g.get("sheet"), g.get("rows_before"), g.get("rows_after"), len(g.get("cells") or []) + (g.get("more") or 0)) for g in a.get("grid_changes") or [] if "cells" in g]}
+                  "grid": ["%s 행 %s→%s·셀 %d" % (g.get("sheet"), g.get("rows_before"), g.get("rows_after"), len(g.get("cells") or []) + (g.get("more") or 0)) for g in a.get("grid_changes") or [] if isinstance(g, dict) and "cells" in g]}
             for sid in a.get("scenarios") or []: out[sid].append(ob)
     return out
 

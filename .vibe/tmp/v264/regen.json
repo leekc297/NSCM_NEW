@@ -1,0 +1,35 @@
+{
+ "at": "2026-12-04 00:25:20",
+ "screens": 52,
+ "snapshot": ".vibe/orch/selfcheck/lockfacts_snap/20261204_002357",
+ "fail": [],
+ "changed_cells": 36,
+ "changed_by_screen": {
+  "DMF0045": 18,
+  "SSP0046": 18
+ },
+ "transitions": {
+  "COND/N → N/N": 36
+ },
+ "row_diff": [],
+ "examples": [
+  "DMF0045 Cell Biz.TEAM_NAME_KO: 잠금 (EditButton:446) → 잠금 (EditButton:446)",
+  "DMF0045 Pack Biz.MEASURE_COLOR: 잠금 (EditButton:446) → 잠금 (EditButton:446)",
+  "DMF0045 Cell Biz.DIVISION_ID: 잠금 (EditButton:446) → 잠금 (EditButton:446)",
+  "DMF0045 Cell Biz.FROM_SITE: 잠금 (EditButton:446) → 잠금 (EditButton:446)",
+  "DMF0045 Cell Biz.LAST_UPDATED_BY: 잠금 (EditButton:446) → 잠금 (EditButton:446)",
+  "DMF0045 Pack Biz.NICK_NAME: 잠금 (EditButton:446) → 잠금 (EditButton:446)",
+  "DMF0045 Cell Biz.MEASURE_COLOR: 잠금 (EditButton:446) → 잠금 (EditButton:446)",
+  "DMF0045 Pack Biz.END_CUSTOMER: 잠금 (EditButton:446) → 잠금 (EditButton:446)"
+ ],
+ "unknown_before": 46,
+ "raw_rules_before": 206,
+ "raw_atoms_before": 852,
+ "loop_approx_before": 53,
+ "unresolved_before": 0,
+ "unknown_after": 46,
+ "raw_rules_after": 198,
+ "raw_atoms_after": 844,
+ "loop_approx_after": 53,
+ "unresolved_after": 0
+}

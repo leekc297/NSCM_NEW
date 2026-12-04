@@ -3,7 +3,7 @@
   "at": "2026-12-03T05:24:47+09:00",
   "ms": 1796243087995,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "사건 진단 자료 모음 생성기 tools/harness/verify/incident_ctx.py 신규 n조각 생성기 자기 시험 rn",
   "title": "사건 진단 자료 모음 생성기 tools/Harness/verify/incident_ctx.py 신규(1조각: 생성기와 자기 시험만, 연결, 등록은 다음 조각)",
   "evidence": "원안 20261203042649_SELF 는 tools/Gen 폴더가 없어 2026-12-03 05:09:24 준비 확인에서 '대상 파일 없음' 으로 실패함(orch-selfcheck.js:904, orch-proptarget.js:62, :86). tools/Harness/verify/ 는 있음(gen_candidate_scan.py 같은 폴더). 원안 근거: 5묶음 G3|AI Agent(3건, 평균 197초), G3|대기 지연.(4, 138), G3|준비 실패(3, 157), G3|진행 없음.(3, 189), G3|1. CheckList(6, 243)의 자료 찾기 비율 41.0~68.8%. 대조용 사건 파일 .vibe/orch/incidents/20261130_135214_R11_DMF0051.json, 20261201_215920_R4_SCP0028.json, 20261120_003346_R1_SCP0005.json 있음(2026-12-03 확인). (반영 실패한 20261203042649_SELF 를 고친 안 · 원인 새 파일 tools/Gen/incident_ctx.py 의 상위 폴더 tools/Gen 이 저장소에 없음(ls 확인). orch-proptarget.js:62 newFileTarget 은 상위 폴더가 없으면 false, :86 fields 는 상위 폴더 없는 newFiles 를 버림. 그래서 :81 missing 이 이 대상을 반환했고, orch-selfcheck.js:904 preflight 가 2026-12-03 05:09:24 '대상 파일 없음: tools/Gen/incident_ctx.py' 로 반영 실패(Claude 호출 없음, result, gate null). 안에 newFiles 칸 없음. 대상 .claude/agents/vm-orchestra.md 는 허용 대상 폴더(tools/VibeManager, tools/Harness, tools/E2E, tools/Docs) 밖임.)",
@@ -18,7 +18,56 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T13:42:52+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T13:48:31+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 186/186개 파일 통과(PASS 4404, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1343"
+    },
+    {
+      "at": "2026-12-03T13:48:35+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T13:56:10+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4436, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T13:56:10+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-03 13:49~13:52 실행. py_compile 대신 실행으로 구문 확인. 1) --selftest: 반영 전 파일 없음 → 반영 뒤 18/18 PASS ALL PASS. 2) 20261201_215920_R4_SCP0028: 반영 전 incident_ctx 폴더 없음 → 반영 뒤 rc 0, json 1개, 대기 925초, 앞 화면 SSP0014. 3) 없는 id: rc 2. 추가 대조: 20261130_135214_R11_DMF0051 → 제외 True, USE_YN ['N'], AS-IS ['DMF0051'] · 변경 18개 파일 · 대상 목록 밖 변경 5개: tools/VibeManager/orch-selfcheck.js, Doc/_doc_style/incident_ctx.py.style.csv, Doc/vm_multi_project/p4/_b3/after_052345.json, Doc/vm_multi_project/p4/_b3/before_052345.json, tools/VibeManager/test/t_recover_pending_tried.js",
+      "log": ".vibe\\logs\\2026-12-03T13-48-36_20261203052447SELF_claude_orch.log",
+      "sec": 234,
+      "costUsd": 1.5757798000000007,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "tools/AsisLive/asis_live_run.py",
+        "tools/Harness/verify/asis_sem.py",
+        "tools/Harness/verify/gen_candidate_scan.py",
+        "tools/Harness/verify/ledger.py",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_orch_ladder.js",
+        "tools/VibeManager/test/t_perf_job.js",
+        "tools/VibeManager/test/t_project_switch.js",
+        "tools/VibeManager/test/t_vibe_merge.js",
+        "tools/VibeManager/vm-project-switch.js",
+        "Doc/_doc_style/incident_ctx.py.style.csv",
+        "Doc/vm_multi_project/p1/gate5_out_20261203.py",
+        "Doc/vm_multi_project/p4/_b3/after_052345.json",
+        "Doc/vm_multi_project/p4/_b3/before_052345.json",
+        "tools/Harness/verify/incident_ctx.py",
+        "tools/VibeManager/test/t_recover_pending_tried.js"
+      ]
+    }
+  ],
   "newFiles": [
     "tools/Harness/verify/incident_ctx.py"
   ],
@@ -29,5 +78,57 @@
   "repairOf": "20261203042649_SELF",
   "repairRoot": "20261203042649_SELF",
   "repairDepth": 1,
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796272901606,
+  "autoFp": "6a6fbf0a95",
+  "applyStartMs": 1796273315684,
+  "aiEndMs": 1796273550015,
+  "verifyJudge": {
+    "at": "2026-12-03T13:52:35+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4436, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1343",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796273770666,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/incident_ctx.py --selftest: 반영 전 파일 없음(Write 신규 생성) → 반영 뒤 18/18 PASS, ALL PASS(사건 파일 없으면 rc 2, R4 표본 대기 사유 채움, R11 제외 화면 표본 제외 true 포함)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python tools/Harness/verify/incident_ctx.py 20261201_215920_R4_SCP0028: 반영 전 .vibe/orch/incident_ctx/ 없음(ls: No such file) → 반영 뒤 rc 0, 출력 '사건 20261201_215920_R4_SCP0028 R4 SCP0028 · events 26줄 · job J20261201_200901 done · 로그 .vibe/logs/2026-12-01T21-49-05_SCP0028_7...log 걸린 줄 0 · 대기 enginefix 앞 화면 SSP0014 대기 925초', 폴더 안 파일 1개(20261201_215920_R4_SCP0028.json)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python tools/Harness/verify/incident_ctx.py NO_SUCH_INCIDENT_20991231: rc 2, 출력 '사건 파일 없음: .vibe/orch/incidents/NO_SUCH_INCIDENT_20991231.json'"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/incident_ctx.py"
+    ],
+    "verify_result": "2026-12-03 13:49~13:52 실행. py_compile 대신 실행으로 구문 확인. 1) --selftest: 반영 전 파일 없음 → 반영 뒤 18/18 PASS ALL PASS. 2) 20261201_215920_R4_SCP0028: 반영 전 incident_ctx 폴더 없음 → 반영 뒤 rc 0, json 1개, 대기 925초, 앞 화면 SSP0014. 3) 없는 id: rc 2. 추가 대조: 20261130_135214_R11_DMF0051 → 제외 True, USE_YN ['N'], AS-IS ['DMF0051'], 캡처 0(대조용 결과 파일은 지움). python tools/Docs/doc_style.py incident_ctx.py → 위반 0.",
+    "note": "첫 SCP0028 실행에서 단계 로그로 claude.start 의 VMO 조치 로그가 잡혀 step, proc, chain, job 이벤트의 log 만 고르도록 고치고 자기 시험 1건 추가함. Windows 에서 os.kill(pid, 0) 은 Ctrl+C 를 보내므로 PID 생존은 OpenProcess, GetExitCodeProcess 로 확인함. PID 생존은 도구 실행 시각 기준이고 사건 시각 생존은 미확인으로 결과에 적음. 전체 시험(run_all.js, engine_selfcheck.py 전체)은 지시대로 실행하지 않음(VMO 게이트 몫). plan_state.py 기록 안 함(구현 1파일, 측정 단계 없음). 연결, 등록(vmo_generators.csv, orch-agent.js)은 다음 조각이라 손대지 않음. followups 없음."
+  },
+  "snap": "prop_20261203052447_SELF"
 }

@@ -1,0 +1,41 @@
+{
+  "bundle": "B4",
+  "started": "2026-12-04 07:32:17",
+  "order": [
+    1,
+    2,
+    3
+  ],
+  "ledger_changed_files": 5,
+  "changed_files": [
+    "tools/DbConn/dbconn.py",
+    "tools/DbConn/export_tobe_meta.py",
+    "tools/DbConn/gen_golden_cases.py",
+    "tools/DbConn/golden.py",
+    "tools/DbConn/meta_apply.py"
+  ],
+  "gates": [
+    {
+      "gate": 1,
+      "title": "VM 시험 run_all.js",
+      "pass": true,
+      "file": "gate1.json"
+    },
+    {
+      "gate": 2,
+      "title": "engine_selfcheck.py, inventory_check.py",
+      "pass": true,
+      "file": "gate2.json"
+    },
+    {
+      "gate": 3,
+      "title": "paths() 값 전후 비교",
+      "pass": false,
+      "file": "gate3.json"
+    }
+  ],
+  "pass": false,
+  "failed_gate": 3,
+  "ended": "2026-12-04 07:34:27",
+  "check_mode": true
+}

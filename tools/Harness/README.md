@@ -147,7 +147,7 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 ### 도구 등록부
 
 <!-- TOOL-REGISTRY:BEGIN -->
-> 자동 생성 — `python scripts/rules/inventory_check.py --write-registry` (2026-12-02 16:59 · 도구 301개 · 손 실행 44개). 직접 고치지 말고 다시 생성한다.
+> 자동 생성 — `python scripts/rules/inventory_check.py --write-registry` (2026-12-03 23:33 · 도구 305개 · 손 실행 47개). 직접 고치지 말고 다시 생성한다.
 > 진입 열: `체인 <단계>` = `run_verify.py`(CheckList) 가 그 단계에서 실행 · `VM <작업 id>` = `tools/VibeManager/steps.json` 작업 · `다른 도구가 사용` = import·호출만 · `손 실행` = 어떤 진입점에도 연결 없음(명령줄에서 직접).
 
 
@@ -327,7 +327,7 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | `db_ref_check.py` | 체인 post | DB 참조 정합(2026-11-02 엔진 갭 EG142·EG143) |
 | `db_snapshot.py` | 다른 도구가 사용: _verify.spec.ts, crud.ts | 저장 전후 DB 스냅샷(2026-10-31 E05) — 저장 대상 테이블에서 화면 행과 같은 키의 행을 읽는다. 저장 세부 판정(행 수 불변·감사 컬럼·연계 테이블)의 원천 |
 | `dbq.py` | 다른 도구가 사용: _verify.spec.ts | E2E 시나리오용 단건 DB 조회 — 결과를 JSON 으로 출력(2026-11-03 · dbcell 단계 EG129/EG103) |
-| `decide_apply.py` | 다른 도구가 사용: judge.py, make_verify_docs.py, unverified_resolve.py | 사용자 판정 대상 행에 AI 권장안을 먼저 적용 (2026-11-20 사용자 지시) |
+| `decide_apply.py` | 다른 도구가 사용: judge.py, make_verify_docs.py, row_run.py 외 2 | 사용자 판정 대상 행에 AI 권장안을 먼저 적용 (2026-11-20 사용자 지시) |
 | `decisions.py` | 손 실행(진입점 연결 없음) | 결정표 — 기계로 PASS/FAIL 을 못 정한 항목(판정필요·WARN)을 사람이 한 번에 답할 수 있는 표로 만들고, 답을 원장에 '수동' 판정으로 반영한다 (2026-10-26) |
 | `dedup_general.py` | 다른 도구가 사용: ledger.py, orch-dict.js | 결함 유형 행 중복 정리 — AI 판단 (2026-11-20 사용자 지시) |
 | `dedup_pre.py` | 다른 도구가 사용: _trace.spec.ts, _verify.spec.ts, dup_audit.py 외 3 | 측정 전 중복 정리(2026-11-25 사용자 승인 플랜 '검사 대상 중복 제거' D1) — 같은 확인은 대표 1행만 재고 구성원은 대표 측정으로 판정 |
@@ -347,8 +347,8 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | `e2e_paths.py` | 다른 도구가 사용: e2e_suite.py, e2e_suite_ingest.py, judge.py 외 4 | e2e_paths — 화면별 E2E 결과·로그 위치 찾기 (2026-11-06 사용자 지시: 화면 ID 중간 폴더) |
 | `e2e_reuse.py` | 다른 도구가 사용: eg_chain.py, judge.py, run_verify.py | 본 E2E(_verify, _trace, _snap) 시험 단위 재사용 (2026-12-02 사용자 지시) |
 | `e2e_shard.py` | 다른 도구가 사용: _verify.spec.ts, e2e_reuse.py, eg_chain.py 외 7 | 한 화면 E2E 나눠 동시 실행 (2026-11-20 D1 · 사용자 지시) |
-| `e2e_suite.py` | 다른 도구가 사용: check-plan-before-test.ps1, e2e_suite_ingest.py, row_run.py 외 2 | CheckList 안에서 E2E 테스트 4종 실행 (2026-11-18 사용자 지시) |
-| `e2e_suite_ingest.py` | 다른 도구가 사용: e2e_suite.py, row_run.py, run_verify.py | E2E 테스트 결과 중 CheckList 판정에 들어가지 않던 기능 시험 → 원장 ES- 행 (2026-11-18 사용자 지시 |
+| `e2e_suite.py` | 다른 도구가 사용: check-plan-before-test.ps1, e2e_suite_ingest.py, prereq.py 외 3 | CheckList 안에서 E2E 테스트 4종 실행 (2026-11-18 사용자 지시) |
+| `e2e_suite_ingest.py` | 다른 도구가 사용: e2e_suite.py, judge.py, mapping_trace.py 외 2 | E2E 테스트 결과 중 CheckList 판정에 들어가지 않던 기능 시험 → 원장 ES- 행 (2026-11-18 사용자 지시 |
 | `eg_chain.py` | 체인 eg | 엔진 갭 전용 검사기 실행(2026-11-01) — 팝업(eg_popup)·Division·권한(eg_auth). run_verify 가 화면 잠금을 쥔 채로 부른다(--tier all/slow) |
 | `eg_ingest.py` | 체인 post | 엔진 갭 전용 검사기(팝업 eg_popup · Division·권한 eg_auth) 결과 → 원장 행 + e2e_results 반입(2026-11-01) |
 | `engine_audit.py` | 다른 도구가 사용: inventory_check.py | 검사엔진 존재 전수 조사(2026-10-31) — impl=Y 표시를 믿지 않고 규칙마다 코드에서 확인한다 |
@@ -378,9 +378,10 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | `facts_popup_golden.py` | 체인 eg(eg_chain 안) | 팝업 목록 원천 대조 (2026-10-31 E02) — popup_rowsets.json(E2E 실측) ↔ AS-IS 팝업 SP · 문서 확정 원천 SQL |
 | `facts_popup_meta.py` | 체인 facts / 체인 eg(eg_chain 안) | TO-BE 메타 조회(읽기 전용) — 팝업 검사 기대값 원천 (2026-10-31 E02) |
 | `facts_prereq.py` | 체인 facts | 선행 칸(먼저 채워야 하는 칸) AS-IS 사실 — 2026-11-09 T176(SSP0025 신규행 Division 오탐 10건) |
-| `facts_scan.py` | 다른 도구가 사용: formscen_scan.py, lockfacts_scan.py, orch-longrun.js 외 1 | facts_scan.py — AS-IS 사실 추출기 미해결 값 묶음 탐지(2026-11-28 VMO 개선안 20261128093534_SELF) |
+| `facts_scan.py` | 다른 도구가 사용: formscen_scan.py, lockfacts_scan.py, orch-longrun.js 외 2 | facts_scan.py — AS-IS 사실 추출기 미해결 값 묶음 탐지(2026-11-28 VMO 개선안 20261128093534_SELF) |
 | `facts_sortrules.py` | 체인 facts | AS-IS 결과 정렬 사실 추출 — SQL(SP ORDER BY) 인지 그리드/코드 정렬인지 (2026-10-26 사용자 지시: "AS-IS 에서 정렬을 어떻게 수행하는지 확인해서 동일하게 SORT 적용") |
 | `fe_gate.py` | VM S8.feGate | fe_gate.py — EN-04 FE 화면 열기·조회 smoke 게이트 (2026-11-11 · 플랜 '추측 대신 실행' M1) |
+| `fe_gate_scan.py` | 손 실행(진입점 연결 없음) | fe_gate_scan.py — UI/DB MODE 에서 기준선 이후 바뀐 화면의 게이트 막힘을 찾는다(VMO 작업 영역 FE · 개선안 20261201160654_VISION) |
 | `feature_inventory.py` | 손 실행(진입점 연결 없음) | feature_inventory.py — AS-IS 기능 목록(화면 단위 · 기능 단위) (2026-11-11 · 사용자 목적 "TO-BE 룰을 지키면서 AS-IS 기능을 완벽하게 구현") |
 | `form_scen_gen.py` | 체인 facts | form_scen_gen.py — 폼 저장형 시나리오(Doc/verify/<ID>/form_scenarios.json) 생성 (2026-11-26 · VMO 20261126153056_SELF_3 · 규칙 R241) |
 | `formscen_scan.py` | 다른 도구가 사용: orch-selfcheck.js | formscen_scan.py — 폼 저장형 생성 시나리오 결과 묶음(2026-11-27 VMO 20261127132743_SELF |
@@ -398,6 +399,7 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | `i18n_static.py` | 체인 post | 다국어 정적 점검(2026-11-01 엔진 갭 EG451·EG356·EG364) |
 | `impl_engine.py` | 체인 post | 구현 엔진 v2 — 작업 원장(work ledger) 단일화 (2026-10-26) |
 | `improve_discover.py` | 다른 도구가 사용: orch-history.js, session_work_scan.py | improve_discover.py — VMO 보완 대상 발굴(2026-11-27 사용자 지시 '현재 작업을 이어받는 것만이 아니고, 보완 대상을 도출하는 기능을 폭넓게 VMO 기능으로') |
+| `incident_ctx.py` | 손 실행(진입점 연결 없음) | 사건 진단 자료 모음 생성기. |
 | `judge.py` | 체인 post | 검증 항목 원장 판정 — Doc/verify/<ID>/verify_ledger.csv 의 result·evidence·tobe_ref 를 채운다. |
 | `judge_e4f1_selftest.py` | 손 실행(진입점 연결 없음) | judge.py 의 저장 성공 메시지(E4) ← F1(CRUD 실저장) 승계 규칙(T292) 변이 입증 |
 | `judge_lockfile_selftest.py` | 다른 도구가 사용: session_work_scan.py | judge.py lock_rule_file_ok(VMO 20261128162910_SELF · R275 · T688 소비처 일치) 입증 |
@@ -437,6 +439,7 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | `prereq.py` | 체인 pre / VM S3.prep | 정합검증 사전 작업 점검·선수행 — run_verify.py 1단계 앞에서 실행 (2026-10-28) |
 | `proc_errmsg.py` | 다른 도구가 사용: _trace.spec.ts | 저장 오류코드 → TO-BE 서버 문구(프로시저 원문) 조회 (2026-11-25 T646 · SCP0005 MSG00043 3행) |
 | `proof_backlog.py` | 다른 도구가 사용: asis_live_proof_targets.py, backlog_types.py | proof_backlog.py — "AS-IS 기능 100% 구현 증명"까지 남은 일의 전수 목록 (2026-11-11 사용자 지시: "누락하지 말고 … 순차적으로 하나씩 · 해야 할 일을 누락하고 완료되었다고 보고하지 말 것") |
+| `query_limit.py` | 다른 도구가 사용: diff_ingest.py | 조회 시간 상한(2026-12-03 사용자 지시 '조회 시 5분 이상 소요되는 것이 있으면 오류로 판정하고 조치대상으로 설정 · 무한정 기다리면 안 됨') |
 | `regress.py` | 체인 docs | 검사기 회귀 게이트(2026-10-29 사용자: "검사기 오류로 인한 조치 필요 항목 — 재발하지 않도록") — 사용자 판정을 회귀 오라클로 쓴다. |
 | `repair_apply.py` | 다른 도구가 사용: port_review.py | 레시피 자동 적용기(보완실행 단계 · 2026-11-08 사용자 결정 '남은 것 진행' ③) — fixlist.csv × fix_recipes.csv 중 auto_apply=Y 이고 sql_template 이 있는 DB 레시피만 |
 | `repair_close.py` | VM S8.repairSnapshot·S8.repairClose·S8.repairCompare | 보완 증명 루프(EN-01 · 2026-11-11) — 보완한 항목이 실제로 고쳐졌는지를 '고친 규칙만 다시 측정'해서 증명하고, 다른 항목이 나빠지지 않았는지 확인한다. |
@@ -452,7 +455,7 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | `save_diff.py` | 손 실행(진입점 연결 없음) | save_diff.py — EN-02 ③ 저장 SP 실행 대조 (2026-11-11 · 플랜 '추측 대신 실행' M1 · 사용자 승인 2026-11-11 "AS-IS DEV 저장 SP 트랜잭션+ROLLBACK 대조 허용") |
 | `save_diff_targets.py` | 다른 도구가 사용: save_diff.py, sqllog_calls.py | save_diff_targets.py — EN-02 ③ 저장 SP 실행 대조의 대상·제외 목록 (2026-11-11 · 플랜 '추측 대신 실행' M1) |
 | `save_residue.py` | 다른 도구가 사용: cleanup_marker.py, gen_cleanup_spec.py, run_docs_batch.py | 실저장 잔존 변경 실측(2026-10-31) — 저장 대상 테이블에서 E2E 계정이 --since 이후 만들거나 고친 행 수를 DB 에서 센다. 정리가 끝났다는 주장의 증거. |
-| `scan_io.py` | 다른 도구가 사용: asislive_scan.py, checker_defect_scan.py, chkspeed_scan.py 외 7 | scan_io.py — 탐지기 결과·상태 JSON 쓰기(2026-11-30 VMO 20261130112707_SELF) |
+| `scan_io.py` | 다른 도구가 사용: asislive_scan.py, checker_defect_scan.py, chkspeed_scan.py 외 8 | scan_io.py — 탐지기 결과·상태 JSON 쓰기(2026-11-30 VMO 20261130112707_SELF) |
 | `scenario_env.py` | 체인 facts | scenario_env.py <ID> [...] — 화면별 데이터 전제 프로필(W8-5, 2026-11-05) → Doc/verify/<ID>/scenario_env.json |
 | `server_guard.py` | 다른 도구가 사용: nscm.ts, orch-agent.js, orch-state.js 외 4 | CheckList 서버 확인·자동 기동 (2026-11-19 사용자 지시) |
 | `session_work_scan.py` | 다른 도구가 사용: improve_discover.py, orch-batch.js, orch-selfcheck.js 외 2 | session_work_scan.py — 사람이 진행한 Claude 세션(데스크톱·VS Code)의 보완 작업 수집(2026-11-27 사용자 지시 |
@@ -478,12 +481,13 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | `static_gate.py` | 체인 docs | 정적 게이트 요약 — `run_verify.py <ID> --static` 의 마지막 단계(2026-11-08 · 사용자 결정 '순차 진행' (a)) |
 | `syn_check.py` | 체인 static | 화면이 BE 계정(SCMP_APP)으로 접근하는 DB 객체의 시노님·권한 정적 검사 (읽기 전용 — 고치지 않는다) |
 | `syn_fix.py` | 체인 static | 앱 계정(SCMP_APP) 시노님 누락 자동 보완 + 이력 (2026-10-29 사용자 지시: "시노님이 없어서 실행이 안되는 경우에는 시노님 추가하고, 시노님 없어서 오류발생한 이력 남겨주세요") |
+| `test_decide_reapply.py` | 손 실행(진입점 연결 없음) | decide_apply.reapply 시험(2026-12-03 VMO 20261202043219_VISION) |
 | `test_unverified_gate.py` | 손 실행(진입점 연결 없음) | 2026-11-25 미검증 해소 게이트 시험(checklist_run.py settle_state, gate) · 사용: py tools/Harness/verify/test_unverified_gate.py |
 | `timing_report.py` | 손 실행(진입점 연결 없음) | CheckList 소요 시간 집계 (2026-11-06 속도 개선 ① 계측) — 측정값만 읽어 요약한다(추정 없음). |
 | `titleset_check.py` | 체인 post | 사용자 칸·Measure 설정(SCM_MST_TITLESET_USER) 정합(2026-11-02 엔진 갭 EG025·EG399) |
 | `titleset_guard.py` | 다른 도구가 사용: _verify.spec.ts | 컬럼 설정 Save 시험용 개인화 스냅샷·복원 (2026-11-04 · EG021/EG392) |
 | `tobe_rule_registry.py` | 다른 도구가 사용: engine_selfcheck.py, unverified_resolve.py | TO-BE 룰 원장(2026-11-11 · 플랜 §3) — 흩어진 TO-BE 룰을 1룰 1행으로 모으고, 각 룰이 어느 단계에서 무엇으로 강제되는지를 코드 실측으로 붙인다. |
-| `toolhealth_scan.py` | 손 실행(진입점 연결 없음) | toolhealth_scan.py — 탐지기가 없던 도구 영역의 결함 탐지(2026-11-30 사용자 지시 'VMO 로 옮기기' · VMO 작업 영역 VERIFY, HARNESS, TOOLS) |
+| `toolhealth_scan.py` | 손 실행(진입점 연결 없음) | toolhealth_scan.py — 도구 영역 결함 탐지 T1 실행 오류, T2 정적 오류, T3 시간 초과, T4 자체 시험 실패, T5 결과 없이 끝남, T6 옵션 이름 검사 없음 |
 | `trace_all.py` | 손 실행(진입점 연결 없음) | 전 화면 대조표 검증 커버리지 집계 (사용자 지시 2026-10-26 — '전체에 대해서 검증을 제대로 하도록') |
 | `unverified_resolve.py` | VM S8.unverified | CheckList 미검증 자동 해소 1단계: 분류 + 자동 재측정 (2026-11-18 사용자 지시) |
 | `validate_classified.py` | 다른 도구가 사용: defects_sources_merge.py | 분류 CSV(Doc/verify/sources/_classified/*.csv 또는 defects_classified.csv) 형식·일관성 검사 — 보고만(자동 수정 없음) |

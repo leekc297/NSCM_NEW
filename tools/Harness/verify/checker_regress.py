@@ -38,7 +38,24 @@ def snap_row(r, now, by='', src=''):
             'saved_at': now, 'approved_by': by, 'approved_at': now if by else '', 'verdict_src': src}
 
 
+def arg_guard(av, allow=(), takes=()):
+    """2026-12-03 옵션 이름 검사: '--help', '-h' → 사용법 뒤 0, 허용 목록 밖 '-' 인자 → 사용법 뒤 2, 그 밖 None. takes 옵션의 다음 인자는 값으로 건너뜀"""
+    skip = False
+    for x in av:
+        if skip:
+            skip = False; continue
+        if x in ('--help', '-h'):
+            print(__doc__); return 0
+        if x.startswith('-') and x not in allow:
+            print(f'[checker_regress] 모르는 옵션 {x}'); print(__doc__); return 2
+        skip = x in takes
+    return None
+
+
 def main():
+    rc = arg_guard(sys.argv[1:], ('--baseline', '--only', '--approve', '--by', '--strict'), ('--only', '--by'))
+    if rc is not None:
+        return rc
     a = [x for x in sys.argv[1:] if not x.startswith('--')]
     if not a:
         print(__doc__); return 2

@@ -1,0 +1,21 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-03T23:20:42+09:00",
+  "end": "2026-12-03T23:55:32+09:00",
+  "exit": 1,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "조회 시 5분 이상 소요되는 것이 있으면 오류 로 판정하고 조치대상으로 설정해주세요. 조회 시간이 많이 걸리는 것 때문에 무한정 기다리면 안됩니다. ",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-03T23-20-42_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

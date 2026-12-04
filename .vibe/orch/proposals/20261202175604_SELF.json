@@ -3,7 +3,7 @@
   "at": "2026-12-02T17:56:04+09:00",
   "ms": 1796201764750,
   "source": "self",
-  "status": "applying",
+  "status": "applied",
   "sig": "sn|newdet|batchstepstall",
   "title": "사용자 지적 감지기 추가 U46 batchStepStall: VMO BATCH JOB P1 의 STEP 안 JOB 이 모두 끝났는데 다음 STEP 으로 넘어가지 않음",
   "evidence": "사용자 지적(2026-12-02T16:55:38+09:00) \"VMO 의 BATCH JOB 진행현황 확인해주세요. P1 의 STEP 별 JOB 완료되었는데 다음 STEP 으로 넘어가지 않습니다.\"",
@@ -51,6 +51,39 @@
       "at": "2026-12-03T09:41:45+09:00",
       "by": "VMO",
       "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T09:44:15+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: U46 감지기 batchStepStall 이 개선안 20261203043317_SELF 로 이미 반영됨: user_checks.json U46 detector batchStepStall, status active, orch-usercheck.js:1141 함수, U43/U44 batchJobStall 이 같은 판정으로 key S13|U46 1건으로 묶임, ). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-03T09:56:49+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 177/177개 파일 통과(PASS 4242, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T09:56:49+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 09:43 실행. node --check tools/VibeManager/orch-usercheck.js 통과. t_orch_usercheck.js: 반영 전 ALL PASS(470/470) → 반영 뒤 같음(파일 변경 없음). python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet: 'orch-usercheck.js | 문장 281 | 위반 0 | | 제외 1' (반영 전 0 → 0) · 변경 13개 파일 · 대상 목록 밖 변경 8개: Doc/_doc_style/orch-usercheck.js.style.csv, _artifacts/_diagnostics/F4_session_open_logs/lines.txt, _artifacts/_diagnostics/ONEOFF_20261203/ctx.txt, _artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/00_out.txt, _artifacts/_diagnostics/SSP_CUTOFF_PERF_20261203/06_erp_gate_variants.py, tools/VibeManager/orch-jarvis.js",
+      "log": ".vibe\\logs\\2026-12-03T09-41-46_20261202175604SELF_claude_orch.log",
+      "sec": 141,
+      "costUsd": 0.6762121999999999,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "_artifacts/_diagnostics/F4_session_open_logs/extract.py",
+        "_artifacts/_diagnostics/F4_session_open_logs/lines.txt",
+        "_artifacts/_diagnostics/ONEOFF_20261203/ctx.txt",
+        "_artifacts/_diagnostics/ONEOFF_20261203/extract.py",
+        "_artifacts/_diagnostics/ONEOFF_20261203/search.py",
+        "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/00_out.txt",
+        "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/00_read_session.py",
+        "_artifacts/_diagnostics/SSP_CUTOFF_PERF_20261203/06_erp_gate_variants.py",
+        "tools/VibeManager/orch-jarvis.js",
+        "tools/VibeManager/test/t_orch_jarvis.js",
+        "tools/VibeManager/test/t_orch_resume_wave.js"
+      ]
     }
   ],
   "self": true,
@@ -82,5 +115,37 @@
   "autoTries": 1,
   "autoMs": 1796258198703,
   "autoFp": "4bfacfe3ff",
-  "applyStartMs": 1796258505151
+  "applyStartMs": 1796258505151,
+  "verifyJudge": {
+    "at": "2026-12-03T09:44:15+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 177/177개 파일 통과(PASS 4242, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼"
+  },
+  "selfTag": "20261203_self0936",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796259409196,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager 실행. 출력 471줄, PASS 470, FAIL 0, 마지막 줄 ALL PASS. U46 통과/실패 표본 12건 PASS(준비된 요청 11분 = 실패 1, 9분 = 0, 선행 파일 12분 전 = 실패 1, endedN = 목록 길이 + 마무리 없음 11분 = 실패 1, 9분 = 0, 남은 항목 있음 = 0, 멈춤 = 0, batchMode false = 판정 안 함, 원장 U46 active + 감지기 함수 있음)"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-03 09:43 실행. node --check tools/VibeManager/orch-usercheck.js 통과. t_orch_usercheck.js: 반영 전 ALL PASS(470/470) → 반영 뒤 같음(파일 변경 없음). python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet: 'orch-usercheck.js | 문장 281 | 위반 0 | | 제외 1' (반영 전 0 → 0)",
+    "note": "U46 감지기 batchStepStall 이 개선안 20261203043317_SELF 로 이미 반영됨: user_checks.json U46 detector batchStepStall, status active, orch-usercheck.js:1141 함수, U43/U44 batchJobStall 이 같은 판정으로 key S13|U46 1건으로 묶임, t_orch_usercheck.js:842~867 표본. 판정 기준은 batch.json 없음 + 시작 조건이 된 요청이 10분 넘게 시작 안 됨, 또는 phase run 에서 endedN = order 길이인데 마무리가 10분 넘게 안 됨. batch.json 에 STEP 단위 상태 필드가 없어 개선안 문구(STEP 완료 뒤 다음 STEP 시작 기록 없음)를 같은 판정으로 봄. 전체 시험(run_all.js)은 지시대로 실행 안 함."
+  },
+  "snap": "prop_20261202175604_SELF"
 }

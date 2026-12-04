@@ -1,0 +1,29 @@
+{
+  "id": "20261203080606_SELF",
+  "at": "2026-12-03T08:06:06+09:00",
+  "ms": 1796252766665,
+  "source": "self",
+  "status": "pending",
+  "sig": "session_work_scan.py open 쓰기 호출 중 파일 풀지 못한 쓰기가 전부 빈 n건 분석",
+  "title": "session_work_scan.py: open 쓰기 호출 중 파일, 풀지 못한 쓰기가 전부 빈 139건 분석",
+  "evidence": "12-03 07:56 재현: 세션 983개, 11-25T00:00Z 뒤 open 쓰기 꼴이 든 Write/Bash/PowerShell 호출 1579건 중 out.files 0 이고 풀지 못한 쓰기 없음 139건(예: 1a09d305 11-25T07:35:59, 11-30T01:11:55, 11-30T12:25:44 Write). 이번 안 대상 3건 외 꼴은 원인 미분석",
+  "targets": [
+    "tools/Harness/verify/session_work_scan.py"
+  ],
+  "before_after": "전: 139건이 편집 0, 풀지 못한 쓰기 0으로 집계에서 빠짐. 후: 꼴별로 원인을 나눠 경로를 풀거나 풀지 못한 쓰기로 셈",
+  "verify": "같은 재현 스크립트(세션 jsonl 을 읽어 cmd_edits 와 CeOut.files 를 셈)로 전부 빈 건수를 다시 잼. 지금 139건, 기대값은 분석 뒤 정함(반영 전 미측정)",
+  "rollback": "session_work_scan.py 를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202071654_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796288491888,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

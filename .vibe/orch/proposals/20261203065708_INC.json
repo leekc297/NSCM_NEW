@@ -3,13 +3,70 @@
   "at": "2026-12-03T06:57:08+09:00",
   "ms": 1796248628520,
   "source": "incident",
-  "status": "pending",
+  "status": "applied",
   "sig": "다시 읽기 hotreload 때 같은 묶음에서 창 다시 로드로 미룬 모듈을 부르는 모듈은 같이 미룸",
   "title": "다시 읽기(hotReload) 때 같은 묶음에서 창 다시 로드로 미룬 모듈을 부르는 모듈은 같이 미룸",
   "evidence": "orch-selfcheck.js:153-184 hotReload, 158줄 HOT 목록 밖 파일 = reload 로만 넘김, 43-52줄 staleHot 도 기대는 파일 확인 없음. events.jsonl 2026-12-03T03:00:05 selfcheck.hotreload hot=[orch-ladder.js, orch-usercheck.js, orch-worklist.js], reload 목록에 vibe-ctx.js. vm_errors.jsonl 같은 서명 75건(03:00:07~06:55:30). 사건 20261203_041816_R12_ALL_2, 20261203_045209_R12_ALL_2",
   "targets": [
     "tools/VibeManager/orch-selfcheck.js",
-    "tools/VibeManager/test/t_orch_hotreload.js"
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_batch_dep_stall.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_claim_proposal.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_engine_gate.js",
+    "tools/VibeManager/test/t_followups_failed.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_gate_fe_page.js",
+    "tools/VibeManager/test/t_gate_flaky_rerun.js",
+    "tools/VibeManager/test/t_gate_reuse.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_no_human_stop.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_agent.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_batch_yield.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_dict.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_longrun.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_resume_wave.js",
+    "tools/VibeManager/test/t_orch_s10_belog.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_preflight_batch_deps.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_recover_pending_tried.js",
+    "tools/VibeManager/test/t_s10_grow.js",
+    "tools/VibeManager/test/t_s1_ctrl.js",
+    "tools/VibeManager/test/t_s1_undef.js",
+    "tools/VibeManager/test/t_s2_slow.js",
+    "tools/VibeManager/test/t_s4_registry.js",
+    "tools/VibeManager/test/t_s6_group.js",
+    "tools/VibeManager/test/t_s8_reload_wait.js",
+    "tools/VibeManager/test/t_wave_early_close.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
   ],
   "before_after": "전: 새 소스가 require('./vibe-ctx') 로 새 함수를 불러도 vibe-ctx.js 가 HOT 목록 밖이면 부르는 쪽만 새 코드로 바뀜. 후: hotReload 가 다시 읽을 파일의 새 소스에서 require('./<이름>') 를 뽑아, 그 이름이 같은 호출 files 안에 있고 HOT_MODULES, HOT_REINIT 밖이면 다시 읽지 않고 reload 로 넘기고 fail 에 '<파일>: <이름> 창 로드 대기라 미룸' 을 적음. staleHot 은 부르는 파일의 수정 시각이 LOADED_MS 보다 뒤이고 HOT 목록 밖이면 같이 제외함",
   "verify": "t_orch_hotreload.js 에 사례 추가: 임시 폴더에 dep.js(옛 판 exports {}) 와 a.js(HOT 목록, require('./dep').f()) 를 두고 hotReload(['a.js','dep.js']) 실행 → hot 에 a.js 없음, reload 에 a.js, dep.js. dep.js 를 넘기지 않은 호출은 종전처럼 a.js 다시 읽음. 이번 사건 줄(03:00:05 묶음 28개 파일 이름) 입력 때 hot = [] 확인. node --check, test/run_all.js 전체 통과",
@@ -19,9 +76,211 @@
   "levelWhy": "결함 1건(hotReload 가 기대는 파일 확인 없음). 같은 서명 사건 2건은 고친 뒤 재발이 아니고 같은 미해소 원인이 이어진 것(04:18 해결 처리 뒤 04:26 오류 기록). L3 올림 조건(고친 뒤 재발 2건) 해당 없음",
   "incident": "20261203_045209_R12_ALL_2",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 프로젝트 도입(멀티 프로젝트) → 지금 BATCH JOB B20261203_045209 에 더함"
+    },
+    {
+      "at": "2026-12-03T21:48:17+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T21:48:17+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 57개 더함: tools/VibeManager/test/t_apply_stale_code.js, tools/VibeManager/test/t_batch_dep_stall.js, tools/VibeManager/test/t_batch_start_fast.js, tools/VibeManager/test/t_checkerscan.js, tools/VibeManager/test/t_claim_overlap.js, tools/VibeManager/test/t_claim_proposal.js"
+    },
+    {
+      "at": "2026-12-03T21:48:32+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 70개 파일 통과, 시험 198/198개 파일 통과(PASS 4781, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 21:47:56), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261203_self2148"
+    },
+    {
+      "at": "2026-12-03T21:48:38+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 21:53:24",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-03T21:54:42+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 70개 파일 통과, 시험 198/198개 파일 통과(PASS 4787, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 1 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-selfcheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-03 21:54:43",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203215442_SELF"
+    },
+    {
+      "at": "2026-12-03T21:54:43+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건, 게이트 판정 1건. 2026-12-03 21:49:32 반영 전 t_orch_hotreload.js = 'SOME FAIL PASS 36 FAIL 4'(v1 2건, v3, staleHot 제외 사례) → 21:50:08 이후 반영 뒤 'ALL PASS 40'. node --check orch-selfcheck.js, t_orch_hotreload.js = CHECK_OK(21:50:08). t_orch_selfcheck_stale.js = ALL PASS. 문장 규칙 python tools/Docs/doc_style.py: orch-selfcheck. · 변경 15개 파일 · 대상 목록 밖 변경 13개: Doc/verify/SSP0046/_test_timing.jsonl, Doc/verify/SSP0046/calls/_trace_W4c_정밀_판정_판정필요_해소_0.json, Doc/verify/SSP0046/dyn_facts.json, Doc/verify/SSP0046/e2e/load_samples.csv, Doc/verify/SSP0046/e2e/results_read1.json, Doc/verify/SSP0046/e2e/results_read2.json",
+      "log": ".vibe\\logs\\2026-12-03T21-48-40_claude_orch.log",
+      "sec": 279,
+      "costUsd": 1.1204942,
+      "files": [
+        "Doc/verify/SSP0046/_test_timing.jsonl",
+        "Doc/verify/SSP0046/calls/_trace_W4c_정밀_판정_판정필요_해소_0.json",
+        "Doc/verify/SSP0046/dyn_facts.json",
+        "Doc/verify/SSP0046/e2e/load_samples.csv",
+        "Doc/verify/SSP0046/e2e/results_read1.json",
+        "Doc/verify/SSP0046/e2e/results_read2.json",
+        "Doc/verify/SSP0046/e2e/shots/index_trace.json",
+        "Doc/verify/SSP0046/e2e/shots/trace_W4c_정밀_판정_판정필요_해소.png",
+        "Doc/verify/SSP0046/e2e_results.json",
+        "Doc/verify/SSP0046/e2e_test_kind.jsonl",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_orch_hotreload.js",
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "Doc/e2e/_run.acct.36548.json",
+        "Doc/verify/SSP0046/e2e/share_read2.json"
+      ]
+    },
+    {
+      "at": "2026-12-04T00:00:46+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-03T23:59:10+09:00"
+    }
+  ],
   "kind": "fix",
-  "autoWaitMs": 1796259339682,
-  "batchWait": "B20261203_045209",
-  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796302093789,
+  "autoFp": "d0fb5e184e",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_batch_dep_stall.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_claim_proposal.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_engine_gate.js",
+    "tools/VibeManager/test/t_followups_failed.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_gate_fe_page.js",
+    "tools/VibeManager/test/t_gate_flaky_rerun.js",
+    "tools/VibeManager/test/t_gate_reuse.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_no_human_stop.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_agent.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_batch_yield.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_dict.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_longrun.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_resume_wave.js",
+    "tools/VibeManager/test/t_orch_s10_belog.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_preflight_batch_deps.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_recover_pending_tried.js",
+    "tools/VibeManager/test/t_s10_grow.js",
+    "tools/VibeManager/test/t_s1_ctrl.js",
+    "tools/VibeManager/test/t_s1_undef.js",
+    "tools/VibeManager/test/t_s2_slow.js",
+    "tools/VibeManager/test/t_s4_registry.js",
+    "tools/VibeManager/test/t_s6_group.js",
+    "tools/VibeManager/test/t_s8_reload_wait.js",
+    "tools/VibeManager/test/t_wave_early_close.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "applyStartMs": 1796302118515,
+  "aiEndMs": 1796302399283,
+  "verifyJudge": {
+    "at": "2026-12-03T21:53:24+09:00",
+    "verified": true,
+    "text": "실행 통과 3건, 게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 70개 파일 통과, 시험 198/198개 파일 통과(PASS 4787, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 1"
+  },
+  "selfTag": "20261203_self2148",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-selfcheck.js"
+  ],
+  "appliedMs": 1796302481242,
+  "synced": [
+    "orch-selfcheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_hotreload.js tools/VibeManager (2026-12-03 21:50 이후): 'PASS v1 dep.js 같은 묶음 = orch-dict.js 다시 읽지 않고 창 로드 대상, 종전 함수 유지 ({\"hot\":[],\"reload\":[\"orch-dict.js\",\"dep.js\"],\"fail\":[\"orch-dict.js: dep.js 창 로드 대기라 미룸\"]})', 'PASS v1 미룬 사유 기록'. 반영 전 21:49:32 같은 사례 FAIL ({\"hot\":[\"orch-dict.js\"],\"reload\":[\"dep.js\"],\"fail\":[]})"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "같은 실행: 'PASS v2 dep.js 를 넘기지 않은 호출 = 종전처럼 다시 읽음 ({\"hot\":[\"orch-dict.js\"],\"reload\":[],\"fail\":[]})'. 반영 전도 PASS"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "같은 실행: 'PASS v3 12-03 03:00:05 묶음 28개 = hot [], reload 28개'. 반영 전 'FAIL ... hot [\"orch-ladder.js\",\"orch-usercheck.js\",\"orch-worklist.js\"], reload 25개'. 입력은 events.jsonl 16174줄 hot 3개 + reload 25개, 대상 폴더는 저장소 tools/VibeManager"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/test/t_orch_hotreload.js"
+    ],
+    "verify_result": "2026-12-03 21:49:32 반영 전 t_orch_hotreload.js = 'SOME FAIL PASS 36 FAIL 4'(v1 2건, v3, staleHot 제외 사례) → 21:50:08 이후 반영 뒤 'ALL PASS 40'. node --check orch-selfcheck.js, t_orch_hotreload.js = CHECK_OK(21:50:08). t_orch_selfcheck_stale.js = ALL PASS. 문장 규칙 python tools/Docs/doc_style.py: orch-selfcheck.js '문장 400 | 위반 1 | 수식어 1' → '문장 401 | 위반 1 | 수식어 1'(편집 전 기존 1건, 늘지 않음), t_orch_hotreload.js 위반 0 → 0",
+    "note": "hotReload: 다시 읽을 HOT 파일의 새 소스에서 require('./<이름>') 를 뽑아 HOT_MODULES, HOT_REINIT 밖이고 같은 호출 files 안에 있으면 reload 로 넘기고 fail 에 '<파일>: <이름> 창 로드 대기라 미룸' 기록. staleHot: 부르는 HOT 목록 밖 파일의 수정 시각이 since(기본 LOADED_MS) 뒤면 제외. 호출하는 쪽 applySynced, 정기 점검 staleHot 은 reload, fail 을 받는 방식이 같아 고치지 않음. 편집 전 git diff 로 orch-selfcheck.js 에 다른 작업 변경(+80/-17)이 있어 Edit 로 필요한 줄만 고침. 추가 확인 후보(고치지 않음): HOT 모듈이 같은 묶음에서 미뤄진 다른 HOT 모듈을 부르는 경우는 한 단계만 따라가 아직 다시 읽음, 이 경로의 실제 오류 사례는 미확인.",
+    "followups": [
+      {
+        "title": "다시 읽기 미룸 판정을 HOT 모듈 사이로 이어 적용",
+        "evidence": "orch-selfcheck.js hotReload 의 coldDeps 가 HOT 목록 밖 파일만 봄. HOT 모듈 A 가 같은 묶음에서 미뤄진 HOT 모듈 B 를 require 하면 A 는 다시 읽힘",
+        "targets": [
+          "tools/VibeManager/orch-selfcheck.js",
+          "tools/VibeManager/test/t_orch_hotreload.js"
+        ],
+        "before_after": "전: B 가 미뤄져도 A 는 다시 읽음. 후: 미룬 집합이 늘지 않을 때까지 반복해 A 도 미룸",
+        "verify": "t_orch_hotreload.js 에 A(HOT) → B(HOT) → dep.js(HOT 밖) 사례 추가, hotReload([A,B,'dep.js']) 의 hot = [] 확인. 반영 전 미측정",
+        "rollback": "orch-selfcheck.js, t_orch_hotreload.js .bak_ 판 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261203065708_INC",
+  "effectiveMs": 1796309950460,
+  "effectiveAt": "2026-12-03T23:59:10+09:00"
 }

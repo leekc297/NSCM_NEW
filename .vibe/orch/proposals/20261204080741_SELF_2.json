@@ -1,0 +1,146 @@
+{
+  "id": "20261204080741_SELF_2",
+  "at": "2026-12-04T08:07:41+09:00",
+  "ms": 1796339261851,
+  "source": "self",
+  "status": "applied",
+  "sig": "csharp winforms 팩 pack.json 계약 감쌈 asisparser asislive selftest",
+  "title": "csharp-winforms 팩: pack.json, 계약 감쌈(asisParser, asisLive), selftest",
+  "evidence": "AS-IS 파서 = tools/AsisFacts(AsisFacts.csproj, agent.ps1) + tools/AsisFacts/verify/crosscheck.py main(). 실측 = tools/AsisLive/asis_live_run.py. 해당 코드 103파일(Harness 69, AsisFacts 16, AsisLive 6, AsisLocal 3)",
+  "targets": [
+    "tools/packs/asis-lang/csharp-winforms/pack.json (신규)",
+    "tools/packs/asis-lang/csharp-winforms/contract.py (신규)",
+    "tools/packs/asis-lang/csharp-winforms/selftest.py (신규)"
+  ],
+  "before_after": "전: 팩 표시 없음. 후: pack.json(name, axis asisLang, provides [asisParser, asisLive], skills [csharp-expert, winforms-expert], requires [dotnet, python], members = pack_members.csv 해당 행, rules = PACK 행). contract.py 는 기존 진입점을 부르기만 하고 기존 파일은 고치지 않음. selftest = SCP0005 Fact Pack 을 감싼 함수로 임시 폴더에 만들어 직접 실행 결과와 해시 비교. asisLive 는 실행하지 않고 진입점 존재와 인자만 확인",
+  "verify": "python -u tools/packs/asis-lang/csharp-winforms/selftest.py 반영 전 파일 없음 → 반영 뒤 ALL PASS, SCP0005 해시 차이 0",
+  "rollback": "tools/packs/asis-lang/csharp-winforms 폴더 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T09:48:20+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T09:48:33+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 77개 파일 통과, 시험 209/209개 파일 통과(PASS 5030, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 09:48:04), 정의 정합 통과 · 백업 태그 20261204_self0948"
+    },
+    {
+      "at": "2026-12-04T09:48:36+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T09:58:16+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-04T09:58:16+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-04 09:54:36 반영 전: python -u tools/packs/asis-lang/csharp-winforms/selftest.py → No such file or directory(종료코드 2). 2026-12-04 09:57:41 반영 뒤: [PASS] T1 pack.json 필드 · [PASS] T2 CSV 221행(코드 103, 룰 118) · pack members 103, rules 118 · 빠짐 0/0 · 더 있음 0/0 · 없는 파일 0 · [PASS] T3 계약 ['asisParser', 'a · 변경 36개 파일 · 대상 목록 밖 변경 13개: Doc/verify/_llm_usage.csv, Doc/verify/_vq/INDEX.csv, Doc/verify/_vq/runs.jsonl, tools/Harness/gate_baseline.tsv, tools/VibeManager/CHANGELOG.md, tools/VibeManager/workbench.js",
+      "log": ".vibe\\logs\\2026-12-04T09-48-37_20261204080741SELF2_claude_orch.log",
+      "sec": 575,
+      "costUsd": 2.7512950000000003,
+      "files": [
+        "Doc/verify/_llm_usage.csv",
+        "Doc/verify/_vq/INDEX.csv",
+        "Doc/verify/_vq/runs.jsonl",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/workbench.js",
+        "Doc/verify/SSP0045/VQ_REPLY_SSP0045_20261204_095104.xlsx",
+        "Doc/verify/_PROMPT_CATALOG/llm_usage.csv",
+        "Doc/vm_multi_project/p5/hook_drafts/check-work-mode.draft.md",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/41_corp_ix06.py",
+        "tools/VibeManager/task-pick.js",
+        "tools/VibeManager/test/t_task_pick.js",
+        "tools/VibeManager/test/t_wb_ccview.js",
+        "tools/VibeManager/test/t_wb_vma_style.js",
+        "tools/packs/asis-db/mssql/contract.py",
+        "tools/packs/asis-db/mssql/pack.json",
+        "tools/packs/asis-db/mssql/selftest.py",
+        "tools/packs/asis-lang/csharp-winforms/contract.py",
+        "tools/packs/asis-lang/csharp-winforms/pack.json",
+        "tools/packs/asis-lang/csharp-winforms/selftest.py",
+        "tools/packs/dev-mode/db-first/contract.js",
+        "tools/packs/dev-mode/db-first/contract.py",
+        "tools/packs/dev-mode/db-first/pack.json",
+        "tools/packs/dev-mode/db-first/selftest.js",
+        "tools/packs/tobe-be/springboot35-mybatis/contract.js",
+        "tools/packs/tobe-be/springboot35-mybatis/pack.json",
+        "tools/packs/tobe-be/springboot35-mybatis/selftest.js",
+        "tools/packs/tobe-db/oracle19c/contract.py",
+        "tools/packs/tobe-db/oracle19c/pack.json",
+        "tools/packs/tobe-db/oracle19c/selftest.py",
+        "tools/packs/tobe-fe/react18-nscm/contract.js",
+        "tools/packs/tobe-fe/react18-nscm/pack.json",
+        "tools/packs/tobe-fe/react18-nscm/selftest.js",
+        "tools/packs/tobe-grid/wijmo-flexgrid/contract.js",
+        "tools/packs/tobe-grid/wijmo-flexgrid/pack.json",
+        "tools/packs/tobe-grid/wijmo-flexgrid/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-04T10:03:05+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 77개 파일 통과, 시험 210/210개 파일 통과(PASS 5046, FAIL 0), 정의 정합 통과, 점검 도중 VM 파일 변경으로 2회 다시 잼"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796345297380,
+  "autoFp": "658067be54",
+  "applyStartMs": 1796345316890,
+  "aiEndMs": 1796345892622,
+  "verifyJudge": {
+    "at": "2026-12-04T09:58:16+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261204_self0948",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796345896902,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/packs/asis-lang/csharp-winforms/selftest.py · 반영 전 09:54:36 can't open file(종료코드 2) → 반영 뒤 09:57:41 ALL PASS 6/6 23.6초 · T4 SCP0005 감싼 함수 status=ok code=0 12.4초, 직접 실행 code=0 10.9초, 파일 A 26, B 26, 해시 차이 0"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/asis-lang/csharp-winforms/pack.json",
+      "tools/packs/asis-lang/csharp-winforms/contract.py",
+      "tools/packs/asis-lang/csharp-winforms/selftest.py"
+    ],
+    "verify_result": "2026-12-04 09:54:36 반영 전: python -u tools/packs/asis-lang/csharp-winforms/selftest.py → No such file or directory(종료코드 2). 2026-12-04 09:57:41 반영 뒤: [PASS] T1 pack.json 필드 · [PASS] T2 CSV 221행(코드 103, 룰 118) · pack members 103, rules 118 · 빠짐 0/0 · 더 있음 0/0 · 없는 파일 0 · [PASS] T3 계약 ['asisParser', 'asisLive'] 문제 0 · [PASS] T4 SCP0005 파일 A 26, B 26 해시 차이 0 · [PASS] T5 crosscheck main, 인자 --root --out --config · [PASS] T6 asis_live_run.py main, 인자 6개 일치, 시나리오 형식 True · ALL PASS 6/6 PASS 23.6초. py_compile 2파일 통과, pack.json JSON 읽기 통과",
+    "note": "pack.json 은 Doc/vm_multi_project/p5/pack_members.csv 의 팩=csharp-winforms 221행으로 만듦(코드 103행 → members, P0 분류표 118행 → rules). contract.py 는 AsisFacts.dll pack, crosscheck.py, asis_live_run.py 를 부르기만 하고 기존 파일은 수정 없음. asisLive.open 의 user 인자는 기록만 함(asis_live_run.py 는 harness.json asisLiveUser 고정). selftest T4 는 임시 폴더(Doc/asisfacts 최상위 파일 하드링크 23개 + db junction)에서 실행하고 끝에 지움. 원본 Doc/asisfacts 에 쓰지 않음. 정본 screens/SCP0005 대비 26개 중 25개 같음, 다름 1개 = _index.csv(정본 전 화면 행, 임시 폴더 1행)로 판정 제외. plan_state.py 미사용(같은 묶음 3안이 같은 기록 파일을 씀, selftest 는 막히는 명령 아님). run_all.js 전체 시험은 지시대로 미실행(VMO 게이트 몫). followups 없음"
+  },
+  "snap": "prop_20261204080741_SELF_2",
+  "earlyClosed": "2026-12-04T09:58:16+09:00"
+}

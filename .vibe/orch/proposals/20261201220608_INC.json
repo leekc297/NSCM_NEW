@@ -1,41 +1,55 @@
 {
-  "id": "20261201220608_INC",
-  "at": "2026-12-01T22:06:08+09:00",
-  "ms": 1796130368450,
-  "source": "incident",
-  "status": "pending",
-  "sig": "검사기 보완 순서 대기는 잠금 주인 화면이 진행 중이고 잠금이 n분 이내면 대기 지연 사건을 올리지 않음",
-  "title": "검사기 보완 순서 대기는 잠금 주인 화면이 진행 중이고 잠금이 60분 이내면 대기 지연 사건을 올리지 않음",
-  "evidence": "사건 20261201_215920_R4_SCP0028. events.jsonl: 21:49:05 wait.start, 22:03:38 SSP0014 4단계 OK 2719268ms, 22:04:30 SSP0014 5단계 OK 51518ms, 22:04:30 SCP0028 wait.end sec_wait 925. events.jsonl 의 보완 단계(Claude) 종료 18건 중 OK 14건 = 8.7~57.2분, 12건이 10분 초과. 소스 orch-watch.js:20, 450, orch-state.js:51, 154, engine_gate.py:10, 35, 78, 84",
-  "targets": [
-    "tools/VibeManager/orch-watch.js",
-    "tools/VibeManager/test/t_orch_watch.js"
+ "id": "20261201220608_INC",
+ "at": "2026-12-01T22:06:08+09:00",
+ "ms": 1796130368450,
+ "source": "incident",
+ "status": "pending",
+ "sig": "검사기 보완 순서 대기는 잠금 주인 화면이 진행 중이고 잠금이 n분 이내면 대기 지연 사건을 올리지 않음",
+ "title": "검사기 보완 순서 대기는 잠금 주인 화면이 진행 중이고 잠금이 60분 이내면 대기 지연 사건을 올리지 않음",
+ "evidence": "사건 20261201_215920_R4_SCP0028. events.jsonl: 21:49:05 wait.start, 22:03:38 SSP0014 4단계 OK 2719268ms, 22:04:30 SSP0014 5단계 OK 51518ms, 22:04:30 SCP0028 wait.end sec_wait 925. events.jsonl 의 보완 단계(Claude) 종료 18건 중 OK 14건 = 8.7~57.2분, 12건이 10분 초과. 소스 orch-watch.js:20, 450, orch-state.js:51, 154, engine_gate.py:10, 35, 78, 84",
+ "targets": [
+  "tools/VibeManager/orch-watch.js",
+  "tools/VibeManager/test/t_orch_watch.js"
+ ],
+ "before_after": "전: 종류와 상관없이 600초를 넘긴 대기를 사건으로 올림. 후: kind enginefix 만 Doc/verify/_engine_fix.lock 을 읽어 주인 화면이 기다리는 화면과 다르고, 그 화면의 체인이 snapshot.chains 에 있고, 잠금 ts 가 60분 이내이면 사건을 올리지 않고 seenOnce 에도 넣지 않음. 주인은 wait.start 의 blocker 대신 잠금 파일에서 읽음(기다리는 동안 주인이 바뀌어도 맞음). 잠금 파일 없음, 읽기 실패, 주인 체인 없음, 60분 초과는 종전처럼 올리고 evidence 에 주인 화면과 잠금 시각을 적음. 다른 대기 종류와 waitMaxSec 는 그대로 둠. 60분은 engine_gate.py:10 설명의 Claude 단계 상한이며 VM 코드에서 미확인, 측정 최대 57.2분",
+ "verify": "t_orch_watch.js 에 이번 사건 재현(wait.start enginefix SCP0028 blocker SSP0014, 잠금 SSP0014 41분 전, SSP0014 체인 있음) = R4 0건. 주인 체인 없음, 잠금 61분, 잠금 파일 없음, 같은 조건의 kind admit = R4 1건씩. 주인이 SSP0005 로 바뀐 뒤 체인 있음 = 0건. 주인 체인이 끝난 뒤 tick = 1건. node tools/VibeManager/test/t_orch_watch.js 와 test/run_all.js. 20261201204533_INC 가 먼저 반영됐으면 그 450줄 위에 반영",
+ "rollback": "orch-watch.js, t_orch_watch.js 백업본 복원",
+ "impact": "",
+ "level": "L2",
+ "levelWhy": "같은 서명 과거 사건 0건, enginefix 대기 R4 1건. 앞선 R4 2건은 admit 대기로 원인이 달라 L3 올림 조건 미해당",
+ "incident": "20261201_215920_R4_SCP0028",
+ "screen": "SCP0028",
+ "history": [
+  {
+   "at": "2026-12-03 18:26:24",
+   "by": "사용자",
+   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
+  }
+ ],
+ "recurSig": {
+  "rules": [],
+  "funcs": [
+   {
+    "file": "orch-watch.js",
+    "fn": "tick"
+   }
   ],
-  "before_after": "전: 종류와 상관없이 600초를 넘긴 대기를 사건으로 올림. 후: kind enginefix 만 Doc/verify/_engine_fix.lock 을 읽어 주인 화면이 기다리는 화면과 다르고, 그 화면의 체인이 snapshot.chains 에 있고, 잠금 ts 가 60분 이내이면 사건을 올리지 않고 seenOnce 에도 넣지 않음. 주인은 wait.start 의 blocker 대신 잠금 파일에서 읽음(기다리는 동안 주인이 바뀌어도 맞음). 잠금 파일 없음, 읽기 실패, 주인 체인 없음, 60분 초과는 종전처럼 올리고 evidence 에 주인 화면과 잠금 시각을 적음. 다른 대기 종류와 waitMaxSec 는 그대로 둠. 60분은 engine_gate.py:10 설명의 Claude 단계 상한이며 VM 코드에서 미확인, 측정 최대 57.2분",
-  "verify": "t_orch_watch.js 에 이번 사건 재현(wait.start enginefix SCP0028 blocker SSP0014, 잠금 SSP0014 41분 전, SSP0014 체인 있음) = R4 0건. 주인 체인 없음, 잠금 61분, 잠금 파일 없음, 같은 조건의 kind admit = R4 1건씩. 주인이 SSP0005 로 바뀐 뒤 체인 있음 = 0건. 주인 체인이 끝난 뒤 tick = 1건. node tools/VibeManager/test/t_orch_watch.js 와 test/run_all.js. 20261201204533_INC 가 먼저 반영됐으면 그 450줄 위에 반영",
-  "rollback": "orch-watch.js, t_orch_watch.js 백업본 복원",
-  "impact": "",
-  "level": "L2",
-  "levelWhy": "같은 서명 과거 사건 0건, enginefix 대기 R4 1건. 앞선 R4 2건은 admit 대기로 원인이 달라 L3 올림 조건 미해당",
-  "incident": "20261201_215920_R4_SCP0028",
-  "screen": "SCP0028",
-  "history": [],
-  "recurSig": {
-    "rules": [],
-    "funcs": [
-      {
-        "file": "orch-watch.js",
-        "fn": "tick"
-      }
-    ],
-    "events": [
-      {
-        "type": "incident",
-        "noRunId": false,
-        "running": true
-      }
-    ]
-  },
-  "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261202073300_SELF"
+  "events": [
+   {
+    "type": "incident",
+    "noRunId": false,
+    "running": true
+   }
+  ]
+ },
+ "kind": "fix",
+ "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+ "park": {
+  "group": "보완",
+  "at": "2026-12-03 18:26:24",
+  "by": "사용자 지시 2026-12-03 재취합",
+  "from": "지금 묶음"
+ },
+ "autoWaitMs": 1801473984264,
+ "autoTried": false
 }

@@ -1,0 +1,38 @@
+{
+  "id": "SSP0045",
+  "task": "claude",
+  "scope": "both",
+  "note": "[화면 SSP0045] · Doc/gen/SSP0045/CHECK.md · Doc/gen/SSP0045/DOD.md · AS-IS 액션 대조표: Doc/asisfacts/screens/SSP0045/__asis-actions__.md · Doc/asi",
+  "start": "2026-12-03T16:01:29+09:00",
+  "end": "2026-12-03T16:07:33+09:00",
+  "exit": 0,
+  "sources": [
+    {
+      "name": "db",
+      "dir": "C:\\Projects\\NSCM\\Doc\\gen\\SSP0045",
+      "files": 0
+    },
+    {
+      "name": "docs",
+      "dir": "C:\\Projects\\NSCM\\Doc\\asisfacts\\agent\\SSP0045",
+      "files": 8
+    },
+    {
+      "name": "gap",
+      "dir": "C:\\Projects\\NSCM\\Doc\\gap",
+      "files": 1
+    }
+  ],
+  "source": "prompt",
+  "label": "",
+  "text": "위의 항목까지 적용했을 때 클라우드에서 82 DIVISION 조회 시 53초가 소요 됩니다.\n클라우드의 82 DIVISION 을 조회할 때 각각의 파트별 소요시간을 다시 확인하도록 점검 쿼리 생성하고, 보완할 수 있도록 해주세요.",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-03T16-01-29_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "afterAt": "2026-12-03T16:07:33+09:00",
+  "changed": []
+}

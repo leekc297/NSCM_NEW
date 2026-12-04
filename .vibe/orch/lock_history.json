@@ -1,143 +1,23 @@
 {
   "_run.dbwin.SCP0005.lock": [
     {
-      "ms": 1795603783426,
-      "pid": 24996,
-      "started": "2026-11-25 19:21:08",
-      "gapSec": 1715,
-      "args": "SCP0005",
-      "ppid": 29704,
-      "parent": "timeout.exe",
-      "chain": "timeout.exe:29704>timeout.exe:17048"
-    }
-  ],
-  "_run.langacct.bindy122678.lock": [
-    {
-      "ms": 1795603783640,
-      "pid": 24996,
-      "started": "2026-11-25 10:37:22",
-      "gapSec": 741,
-      "args": "e2e-read SCP0005",
-      "ppid": null,
-      "parent": "",
-      "chain": ""
-    }
-  ],
-  "_run.langacct.brightboy.lock": [
-    {
-      "ms": 1795603783670,
-      "pid": 24996,
-      "started": "2026-11-25 10:37:22",
-      "gapSec": 741,
-      "args": "e2e-read SCP0005",
-      "ppid": null,
-      "parent": "",
-      "chain": ""
-    }
-  ],
-  "_run.langacct.candoism.lock": [
-    {
-      "ms": 1795603783703,
-      "pid": 24996,
-      "started": "2026-11-25 10:37:22",
-      "gapSec": 741,
-      "args": "e2e-read SCP0005",
-      "ppid": null,
-      "parent": "",
-      "chain": ""
-    }
-  ],
-  "_run.langacct.cnsytchoi.lock": [
-    {
-      "ms": 1795603783736,
-      "pid": 24996,
-      "started": "2026-11-25 10:37:22",
-      "gapSec": 741,
-      "args": "e2e-read SCP0005",
-      "ppid": null,
-      "parent": "",
-      "chain": ""
-    }
-  ],
-  "_run.langacct.crjung.lock": [
-    {
-      "ms": 1795603783766,
-      "pid": 24996,
-      "started": "2026-11-25 10:37:22",
-      "gapSec": 741,
-      "args": "e2e-read SCP0005",
-      "ppid": null,
-      "parent": "",
-      "chain": ""
-    }
-  ],
-  "_run.langacct.donghoon.lee.lock": [
-    {
-      "ms": 1795603783799,
-      "pid": 24996,
-      "started": "2026-11-25 10:37:22",
-      "gapSec": 741,
-      "args": "e2e-read SCP0005",
-      "ppid": null,
-      "parent": "",
-      "chain": ""
-    }
-  ],
-  "_run.langacct.fran.d.k.lock": [
-    {
-      "ms": 1795603783830,
-      "pid": 24996,
-      "started": "2026-11-25 10:37:22",
-      "gapSec": 741,
-      "args": "e2e-read SCP0005",
-      "ppid": null,
-      "parent": "",
-      "chain": ""
-    }
-  ],
-  "_run.langacct.heeyoung123.lock": [
-    {
-      "ms": 1795603783862,
-      "pid": 24996,
-      "started": "2026-11-25 10:37:22",
-      "gapSec": 741,
-      "args": "e2e-read SCP0005",
-      "ppid": null,
-      "parent": "",
-      "chain": ""
-    }
-  ],
-  "_run.langacct.hoonlee_cns.lock": [
-    {
-      "ms": 1795603783895,
-      "pid": 24996,
-      "started": "2026-11-25 10:37:22",
-      "gapSec": 741,
-      "args": "e2e-read SCP0005",
-      "ppid": null,
-      "parent": "",
-      "chain": ""
+      "ms": 1796291893983,
+      "pid": 32000,
+      "started": "2026-12-03 18:55:37",
+      "gapSec": 157,
+      "args": "SCP0005 EG-0ccbaafd,EG-8f15347c,EG-c84c4ce0,EG-e9ebf3d5,T-fd52bd41",
+      "ppid": 55064,
+      "parent": "bash.exe",
+      "chain": "bash.exe:55064>bash.exe:47216>bash.exe:39920>claude.exe:13812"
     }
   ],
   "_run.verify.SCP0005.lock": [
     {
-      "ms": 1795603783928,
-      "pid": 24996,
-      "started": "2026-11-25 10:37:17",
-      "gapSec": 746,
+      "ms": 1796291894145,
+      "pid": 32000,
+      "started": "2026-12-03 09:55:35",
+      "gapSec": 158,
       "args": "verify SCP0005",
-      "ppid": null,
-      "parent": "",
-      "chain": ""
-    }
-  ],
-  "_run.e2e.SCP0005.lock": [
-    {
-      "ms": 1795684103808,
-      "pid": 39304,
-      "started": "2026-11-26 09:06:29",
-      "gapSec": 114,
-      "args": "auth SCP0005 --mode admin",
       "ppid": null,
       "parent": "",
       "chain": ""

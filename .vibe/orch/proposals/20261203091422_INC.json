@@ -3,14 +3,52 @@
   "at": "2026-12-03T09:14:22+09:00",
   "ms": 1796256862869,
   "source": "incident",
-  "status": "pending",
+  "status": "applied",
   "sig": "gate 판정 소진 뒤 선행 결과 폴더가 보완되면 gate 판정 요청을 다시 올림",
   "title": "GATE 판정 소진 뒤 선행 결과 폴더가 보완되면 GATE 판정 요청을 다시 올림",
   "evidence": "tools/VibeManager/orch-batch.js:89 GATE_TRY_MAX=1, :98~109 gateCheck(st.req.gate 있을 때만), :111~114 orphanOf, :123~135 orphanCheck(사건만 올림). .vibe/orch/gate_blocked.jsonl 1줄(04:15:42 P4 blocked), 2줄(09:10:27 orphan). 이번 BATCH JOB 20·22번이 Doc/vm_multi_project/p4/ 아래를 반영함(개선안 result.changed_files)",
   "targets": [
     "tools/VibeManager/orch-batch.js",
     "tools/VibeManager/test/t_orch_batch.js",
-    "tools/VibeManager/orchestra.js"
+    "tools/VibeManager/orchestra.js",
+    "tools/VibeManager/test/t_batch_dep_stall.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_consult_batch.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_followup_dup.js",
+    "tools/VibeManager/test/t_followups_failed.js",
+    "tools/VibeManager/test/t_orch_batch_aiend.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_batch_proj.js",
+    "tools/VibeManager/test/t_orch_batch_retry.js",
+    "tools/VibeManager/test/t_orch_batch_stuck.js",
+    "tools/VibeManager/test/t_orch_bjrun.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_jarvis.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_preflight_batch_deps.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_wave_early_close.js",
+    "tools/VibeManager/test/t_wave_own_fail.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
   ],
   "before_after": "전: 판정 1회 소진 뒤 사람이 고쳐도 GATE 판정 요청이 다시 생기지 않음, 카드에 '선행 결과 없음, 확인 필요'만 보임 → 후: ① BATCH JOB 마무리 때 막힌 요청의 after 폴더(dirname)에 반영된 항목 changed_files 가 있으면 gate_blocked 줄의 gate 로 'GATE 판정' 요청 1건을 줄 맨 앞에 올림(gateTry 0 부터, 마무리 1회당 1건). ② BATCH JOB 카드의 막힌 요청 줄에 'GATE 다시 판정' 링크 추가(같은 요청 생성). 다시 올린 판정도 실패하면 종전대로 gate_blocked.jsonl 기록, batch_orphan_seen 키는 판정 줄 생성 때 지움",
   "verify": "node tools/VibeManager/test/t_orch_batch.js: 표본 = gate_blocked 줄(P4 blocked) + 대기 요청(after p4/GATE_PASS) + 마무리한 BATCH JOB 항목 changed_files 'Doc/vm_multi_project/p4/p4_bundle.py' → reqs() 맨 앞 gate 'Doc/.../p4/GATE_PASS' 요청 1건. 같은 표본에서 changed_files 가 p4 밖이면 0건. 지금 잰 값: p4/GATE_PASS 를 gate 로 가진 요청 0건(09:13). 이번 BATCH JOB 마무리 뒤 기대값 1건. node tools/VibeManager/test/run_all.js 전체 통과, t_webview_syntax.js 통과",
@@ -20,7 +58,90 @@
   "levelWhy": "결함 1건(판정 재시도 경로 없음). 재현 = 사건 20261203_091028_R4_ALL, gate_blocked.jsonl 04:15:42 blocked 뒤 같은 gate 를 만들 요청 0건. 같은 원인 재발 사례 1건이라 L3 조건(2건 이상) 미충족",
   "incident": "20261203_091028_R4_ALL",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 프로젝트 도입(멀티 프로젝트) → 지금 BATCH JOB B20261203_045209 에 더함"
+    },
+    {
+      "at": "2026-12-03T21:55:01+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T21:55:01+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 38개 더함: tools/VibeManager/test/t_batch_dep_stall.js, tools/VibeManager/test/t_batch_start_fast.js, tools/VibeManager/test/t_claude_usage.js, tools/VibeManager/test/t_consult_batch.js, tools/VibeManager/test/t_engine_block.js, tools/VibeManager/test/t_followup_dup.js"
+    },
+    {
+      "at": "2026-12-03T21:55:16+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 70개 파일 통과, 시험 198/198개 파일 통과(PASS 4787, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 21:54:40), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261203_self2155"
+    },
+    {
+      "at": "2026-12-03T21:55:23+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T22:09:09+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 70개 파일 통과, 시험 198/198개 파일 통과(PASS 4798, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-batch.js, orchestra.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-03T22:09:09+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v4 이번 BATCH JOB 마무리 뒤 기대값 1건. (시간 경과 필요: 이번 BATCH JOB B20261203_045209 가 아직 마무리 전. 마무리 뒤 기대)"
+    },
+    {
+      "at": "2026-12-03T22:09:09+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건, 실행 못 함 1건. 2026-12-03 22:00:24 반영 전: p4/GATE_PASS 를 gate 로 가진 실제 요청 1건(g2, 19:21:23 생성). 22:05:36 반영 뒤: node --check orch-batch.js, orchestra.js 통과. t_orch_batch.js PASS 105 FAIL 0(새 시험 11개 포함). run_all.js 'ALL OK 파일 198/198 PASS 4798 FAIL 0'. t_webview_syntax.js PASS 116. python tools/Docs/doc_style.py orch-b · 변경 32개 파일 · 대상 목록 밖 변경 29개: Doc/_doc_style/orchestra.js.style.csv, Doc/verify/SSP0046/_test_timing.jsonl, Doc/verify/SSP0046/calls/_trace_C1_C4_상위_조회조건_변경_하위_후보_재조회_선택_초기화_그리드_상태_0.json, Doc/verify/SSP0046/calls/_trace_H2_조건부_배경색_AS-IS_행_조건_color_rules__0.json, Doc/verify/SSP0046/calls/_verify_Division_컬럼_A5__0.json, Doc/verify/SSP0046/calls/_verify_그리드_컬럼_프로브_탭_Pack_Biz_표시_A5_기존행_신규행_편집_D1_입력_후_재편집_콤보_후보_B1__0.json",
+      "log": ".vibe\\logs\\2026-12-03T21-55-24_claude_orch.log",
+      "sec": 648,
+      "costUsd": 2.0167376000000004,
+      "files": [
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "Doc/verify/SSP0046/_test_timing.jsonl",
+        "Doc/verify/SSP0046/calls/_trace_C1_C4_상위_조회조건_변경_하위_후보_재조회_선택_초기화_그리드_상태_0.json",
+        "Doc/verify/SSP0046/calls/_trace_H2_조건부_배경색_AS-IS_행_조건_color_rules__0.json",
+        "Doc/verify/SSP0046/calls/_verify_Division_컬럼_A5__0.json",
+        "Doc/verify/SSP0046/calls/_verify_그리드_컬럼_프로브_탭_Pack_Biz_표시_A5_기존행_신규행_편집_D1_입력_후_재편집_콤보_후보_B1__0.json",
+        "Doc/verify/SSP0046/calls/_verify_그리드_컬럼_프로브_표시_A5_기존행_신규행_편집_D1_입력_후_재편집_콤보_후보_B1_B2_숫자_E1_날짜_0.json",
+        "Doc/verify/SSP0046/calls/_verify_선택_조회_복수_단일_전체_왕복_G2_B6__0.json",
+        "Doc/verify/SSP0046/combo_runtime.json",
+        "Doc/verify/SSP0046/dyn_facts.json",
+        "Doc/verify/SSP0046/e2e/_cond_memo.jsonl",
+        "Doc/verify/SSP0046/e2e/load_samples.csv",
+        "Doc/verify/SSP0046/e2e/results_read3.json",
+        "Doc/verify/SSP0046/e2e/results_read4.json",
+        "Doc/verify/SSP0046/e2e/results_read5.json",
+        "Doc/verify/SSP0046/e2e/results_read6.json",
+        "Doc/verify/SSP0046/e2e/shots/index_trace.json",
+        "Doc/verify/SSP0046/e2e/shots/index_verify.json",
+        "Doc/verify/SSP0046/e2e/shots/trace_C1_C4_상위_조회조건_변경_하위_후보_재조회_선택_초기화_그리드_상태.png",
+        "Doc/verify/SSP0046/e2e/shots/verify_그리드_컬럼_프로브_탭_Pack_Biz_표시_A5_기존행_신규행_편집_D1_입력_후_재편집_콤보_후보_B1_.png",
+        "Doc/verify/SSP0046/e2e_results.json",
+        "Doc/verify/SSP0046/e2e_test_kind.jsonl",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_batch.js",
+        "Doc/e2e/_run.acct.26144.json",
+        "Doc/e2e/_run.acct.4216.json",
+        "Doc/e2e/_run.acct.50832.json",
+        "Doc/e2e/_run.acct.52780.json",
+        "Doc/verify/SSP0046/e2e/read3/g2_body_SSP0046.json",
+        "Doc/verify/SSP0046/e2e/share_read6.json",
+        "Doc/verify/SSP0046/e2e/shots/verify_선택_조회_복수_단일_전체_왕복_G2_B6.png"
+      ]
+    },
+    {
+      "at": "2026-12-04T00:00:45+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-03T23:59:10+09:00"
+    }
+  ],
   "recurSig": {
     "rules": [
       "R4"
@@ -38,7 +159,127 @@
     "events": []
   },
   "kind": "fix",
-  "autoWaitMs": 1796259339682,
-  "batchWait": "B20261203_045209",
-  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orchestra.js",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796302497630,
+  "autoFp": "722ea57a5a",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_batch_dep_stall.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_claude_usage.js",
+    "tools/VibeManager/test/t_consult_batch.js",
+    "tools/VibeManager/test/t_engine_block.js",
+    "tools/VibeManager/test/t_followup_dup.js",
+    "tools/VibeManager/test/t_followups_failed.js",
+    "tools/VibeManager/test/t_orch_batch_aiend.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_batch_proj.js",
+    "tools/VibeManager/test/t_orch_batch_retry.js",
+    "tools/VibeManager/test/t_orch_batch_stuck.js",
+    "tools/VibeManager/test/t_orch_bjrun.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_jarvis.js",
+    "tools/VibeManager/test/t_orch_ladder_card.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_preflight_batch_deps.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_wave_early_close.js",
+    "tools/VibeManager/test/t_wave_own_fail.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "applyStartMs": 1796302523000,
+  "aiEndMs": 1796303173555,
+  "postChecks": [
+    {
+      "n": 4,
+      "text": "이번 BATCH JOB 마무리 뒤 기대값 1건.",
+      "why": "시간 경과 필요: 이번 BATCH JOB B20261203_045209 가 아직 마무리 전. 마무리 뒤 기대값은 1건. g2 가 이미 줄에 있어 이번 변경은 중복 요청을 만들지 않으므로 마무리 뒤에도 1건 유지가 기대값임",
+      "status": "open",
+      "at": "2026-12-03T22:06:21+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-03T22:06:21+09:00",
+    "verified": true,
+    "text": "실행 통과 4건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 70개 파일 통과, 시험 198/198개 파일 통과(PASS 4798, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261203_self2155",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-batch.js",
+    "orchestra.js"
+  ],
+  "appliedMs": 1796303348281,
+  "synced": [
+    "orch-batch.js",
+    "orchestra.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_batch.js 종료 코드 0, PASS 105 FAIL 0. 'PASS p4 아래 반영 = 맨 앞 GATE 판정 요청 1건(gate p4, gateTry 0, 다음 번호 g2)': 표본 = gate_blocked 줄(04:15:42 P4 blocked) + 대기 요청(after p4/GATE_PASS) + 반영 항목 changed_files Doc/vm_multi_project/p4/p4_bundle.py. 'PASS 카드 GATE 다시 판정 = 같은 요청 1건 맨 앞', 'PASS 판정 요청을 만들 때 막힌 요청 기록 키 지움' 도 통과"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "같은 시험 'PASS changed_files 가 p4 밖이면 0건'(changed_files tools/a.py), 'PASS 만들 요청이 줄에 있으면 다시 올리지 않음'"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "22:00:24 실제 .vibe/orch/batch_requests.json 측정: p4/GATE_PASS 를 gate 로 가진 요청 1건(BQ20261202_110738xxxg2, gateTry 2, at 19:21:23). 개선안의 09:13 값 0건과 다름. 19:21 에 기존 GATE 다시 판정 기능(rejudgeCheck)이 만든 것이고 이번 변경 전부터 있었음. 시험 표본의 반영 전 값은 0건('PASS 반영 전 p4/GATE_PASS 를 gate 로 가진 요청 0건')"
+      },
+      {
+        "n": 4,
+        "result": "blocked",
+        "note": "시간 경과 필요: 이번 BATCH JOB B20261203_045209 가 아직 마무리 전. 마무리 뒤 기대값은 1건. g2 가 이미 줄에 있어 이번 변경은 중복 요청을 만들지 않으므로 마무리 뒤에도 1건 유지가 기대값임"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/run_all.js tools/VibeManager: 'ALL OK  파일 198/198  PASS 4798  FAIL 0  재실행 0', 'OK t_webview_syntax.js PASS 116', 'OK t_orch_batch.js PASS 105', 73.7s"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-batch.js",
+      "tools/VibeManager/orchestra.js",
+      "tools/VibeManager/test/t_orch_batch.js"
+    ],
+    "verify_result": "2026-12-03 22:00:24 반영 전: p4/GATE_PASS 를 gate 로 가진 실제 요청 1건(g2, 19:21:23 생성). 22:05:36 반영 뒤: node --check orch-batch.js, orchestra.js 통과. t_orch_batch.js PASS 105 FAIL 0(새 시험 11개 포함). run_all.js 'ALL OK 파일 198/198 PASS 4798 FAIL 0'. t_webview_syntax.js PASS 116. python tools/Docs/doc_style.py orch-batch.js orchestra.js --quiet: 'orch-batch.js | 문장 149 | 위반 0', 'orchestra.js | 문장 95 | 위반 0'(반영 전 0 → 반영 뒤 0). 22:05:48 실제 batch_requests.json 의 p4 gate 요청 1건으로 변함 없음",
+    "note": "마무리 때 gateCheck 다음에 regateOnClose 를 부름. 반영된 항목(ended '반영')의 result.changed_files 중 막힌 요청 after 폴더 아래 파일이 있고, 같은 gate 를 만들 요청이 줄에 없을 때만 GATE 판정 요청 1건을 맨 앞에 올림(gateTry 0, gate 마다 마무리 1회당 1건). 요청 번호는 gate_blocked.jsonl 의 req 와 batch_history 의 번호 다음 번호. 판정 요청을 만들 때 batch_orphan_seen.json 의 해당 키를 지워 다시 실패하면 종전대로 기록, 알림, 사건이 생김. 카드 링크는 orchestra.js 의 data-bjg 링크가 act 'regate:<요청 id>' 를 보내고, workbench.js 의 기존 batchCtl 경로가 bt.control 로 넘김. 다른 작업(d352ef74)이 고치는 workbench.js 는 고치지 않음. 실제 줄에는 rejudgeCheck 가 19:21 에 올린 g2 가 이미 있어 이번 변경으로 늘어나는 요청은 없음. 저장소 hook 의 차단 없음. 임시 출력 파일 .vibe/_tob.out, _runall.out, _ds.out 은 지움"
+  },
+  "snap": "prop_20261203091422_INC",
+  "effectiveMs": 1796309950460,
+  "effectiveAt": "2026-12-03T23:59:10+09:00"
 }

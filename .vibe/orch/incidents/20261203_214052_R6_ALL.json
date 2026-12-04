@@ -1,0 +1,36 @@
+{
+  "id": "20261203_214052_R6_ALL",
+  "at": "2026-12-03T21:40:52+09:00",
+  "ms": 1796301652016,
+  "rule": "R6",
+  "ruleName": "서버 이상",
+  "title": "체인 실행 중 서버 꺼짐. 포트 5173",
+  "screen": "",
+  "sig": "R6|down|5173",
+  "count": 2,
+  "repeat": null,
+  "detail": "실행 중 체인 SSP0046 🔎 CheckList 전체기능 재점검",
+  "evidence": {
+    "port": 5173,
+    "chains": [
+      "SSP0046_1796300856111"
+    ]
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-03T21:40:52+09:00",
+      "by": "VMO",
+      "what": "VMW 작업 1건 일시 중지(실행 중 화면은 끝까지)"
+    },
+    {
+      "at": "2026-12-04T02:56:24+09:00",
+      "by": "VMO",
+      "what": "포트 5173 응답 회복 확인. 조치 없음"
+    }
+  ],
+  "file": "C:\\Projects\\NSCM\\.vibe\\orch\\incidents\\20261203_214052_R6_ALL.json",
+  "lastAt": "2026-12-03T21:58:14+09:00",
+  "lastMs": 1796302694217
+}

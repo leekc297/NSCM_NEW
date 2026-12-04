@@ -26,7 +26,7 @@ for (const f of ['orch-events.js', 'workbench.js', 'extension.js']) {
   const { _projLabels } = require(path.join(dir, 'extension.js'));
   chk('묶음6 고정 값 제거(DMF0052 기본값, [SCP, SSP] 목록, nscm-fe 라벨 3곳, UI_TEST(SCP&SSP))', !/'vibeManager\.lastId'\), 'DMF0052'\)/.test(src) && !/for \(const dom of \['SCP', 'SSP'\]\)/.test(src) && !/'골격 생성 \+ nscm-fe/.test(src) && !/'Git Hook \(nscm-fe\/\.husky\)'/.test(src) && !/'typescript\(nscm-fe\)'/.test(src) && !/'UI_TEST\(SCP&SSP\)'/.test(src));
   chk('묶음6 package.json 루트 문구에 C:\\Projects\\NSCM 고정 안내 없음(welcome)', !/프로젝트 루트\(C:\\\\Projects\\\\NSCM\)/.test(pkg));
-  // NSCM: 저장소 vibe/project.json(defaultScreen, domains 없음) → 종전 라벨
+  // NSCM: 저장소 vibe/project.json(defaultScreen DMF0052, domains SCP·SSP) → 종전 라벨과 같음
   const repo = path.resolve(dir, '..', '..'); const pjf = path.join(repo, 'vibe', 'project.json');
   const pjData = fs.existsSync(pjf) ? JSON.parse(fs.readFileSync(pjf, 'utf8').replace(/^\uFEFF/, '')) : {};
   const n = _projLabels({ tobeDir: path.join(repo, (pjData.paths || {}).fe || 'nscm-fe'), project: { file: fs.existsSync(pjf) ? pjf : '', paths: pjData.paths || {} } });

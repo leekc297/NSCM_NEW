@@ -3,7 +3,7 @@
   "at": "2026-12-01T17:47:53+09:00",
   "ms": 1796114873168,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "make_testcases.py 저장 대상 테이블과 조회조건 판정이 as is id 대신 화면id 경로를 씀",
   "title": "make_testcases.py 저장 대상 테이블과 조회조건 판정이 AS-IS ID 대신 화면ID 경로를 씀",
   "evidence": "tools/Docs/make_testcases.py:149 endpoints.csv 와 265 is_main(c, ...) 가 Doc/asisfacts/screens/<self.ID> 를 씀. 이번 반영 뒤 96행대 P 는 aid. 반영 뒤 SYS0016, SYS0019, SYS0020, SYS0021 tgt 0",
@@ -18,10 +18,89 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T17:27:05+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T17:29:12+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4486, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:22:57), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1727"
+    },
+    {
+      "at": "2026-12-03T17:29:17+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T17:37:07+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4490, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T17:37:07+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 17:30:13 python -B -m py_compile tools/Docs/make_testcases.py 결과 compile_ok. 비교 결과 SYS0020 diff, DMF0004 same, SCP0096 same. SYS0020 저장 대상 0 → 8, 조회조건 5 → 5. grep 결과 asisfacts/screens 경로가 남은 곳은 127행 P = ...aid 1곳. 파일 CR 0개(LF 유지) · 변경 6개 파일 · 대상 목록 밖 변경 1개: tools/Analysis/verify_query/_vq_selftest_before.txt",
+      "log": ".vibe\\logs\\2026-12-03T17-29-17_20261201174753SELF_claude_orch.log",
+      "sec": 77,
+      "costUsd": 0.7241999000000002,
+      "files": [
+        "tools/Analysis/verify_query/verify_query.py",
+        "tools/Docs/make_testcases.py",
+        "tools/Harness/verify/ledger_diff.py",
+        "tools/Harness/verify/unverified_resolve.py",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/Analysis/verify_query/_vq_selftest_before.txt"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261130161442_SELF",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261201110038_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796286403879,
+  "autoFp": "9f91585395",
+  "applyStartMs": 1796286557208,
+  "aiEndMs": 1796286634808,
+  "verifyJudge": {
+    "at": "2026-12-03T17:30:46+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4490, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1727",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796287027131,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -B -u .vibe/tmp/mtc_cmp.py 를 반영 전(17:29:59)과 반영 뒤(17:30:13)에 실행해 비교. SYS0020 저장 대상 0 → 8(SCM_ADM_RECIPIENT_LIST 등), 조회조건 5 → 5. DMF0004 저장 대상 9, 조회조건 7, 전후 같음. SCP0096 저장 대상 3, 조회조건 4, 전후 같음. SYS0016 0 → 4, SYS0021 0 → 2. SYS0019 는 0 → 0(AS-IS ID SCM0016 은 조회 SP SCM0016_GET_BATCH_LOG 만 부름)"
+      }
+    ],
+    "changed_files": [
+      "tools/Docs/make_testcases.py"
+    ],
+    "verify_result": "2026-12-03 17:30:13 python -B -m py_compile tools/Docs/make_testcases.py 결과 compile_ok. 비교 결과 SYS0020 diff, DMF0004 same, SCP0096 same. SYS0020 저장 대상 0 → 8, 조회조건 5 → 5. grep 결과 asisfacts/screens 경로가 남은 곳은 127행 P = ...aid 1곳. 파일 CR 0개(LF 유지)",
+    "note": "177행 endpoints.csv 경로와 294행 is_main 경로를 self.pack(= __init__ 의 P, AS-IS ID 기준)으로 바꿈. 128행에 self.pack = P 추가. S2 전체 시험(run_all.js)은 지시대로 실행하지 않았고 묶음 마지막 VMO 게이트가 실행함. 비교 스크립트 .vibe/tmp/mtc_cmp.py, mtc_sum.py, 결과 .vibe/tmp/mtc_before.json, mtc_after.json 은 저장소 작업용 임시 파일임"
+  },
+  "snap": "prop_20261201174753_SELF"
 }

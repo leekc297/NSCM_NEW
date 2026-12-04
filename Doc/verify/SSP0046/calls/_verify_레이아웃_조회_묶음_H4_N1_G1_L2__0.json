@@ -7,9 +7,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 491,
-  "at": "2026-12-02T05:45:19.224Z",
-  "user": "candoism",
+  "dur": 211,
+  "at": "2026-12-03T13:16:17.745Z",
+  "user": "bindy122678",
   "test": "레이아웃·조회 묶음(H4·N1·G1·L2)"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 279,
-  "at": "2026-12-02T05:45:19.295Z",
-  "user": "candoism",
+  "dur": 226,
+  "at": "2026-12-03T13:16:17.759Z",
+  "user": "bindy122678",
   "test": "레이아웃·조회 묶음(H4·N1·G1·L2)"
  },
  {
@@ -33,9 +33,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"81\"}",
   "status": 200,
   "rows": 16,
-  "dur": 115,
-  "at": "2026-12-02T05:45:28.131Z",
-  "user": "candoism",
+  "dur": 86,
+  "at": "2026-12-03T13:16:26.545Z",
+  "user": "bindy122678",
   "test": "레이아웃·조회 묶음(H4·N1·G1·L2)"
  },
  {
@@ -43,12 +43,12 @@
   "sheet": "spreadTitle",
   "btn": "SEARCH",
   "url": "http://127.0.0.1:5173/api/SSP0046/spreadTitle/SEARCH/call-proc",
-  "postData": "{\"startYyyymmdd\":\"20261202\",\"endYyyymmdd\":\"20270126\",\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\"}",
+  "postData": "{\"startYyyymmdd\":\"20261203\",\"endYyyymmdd\":\"20270127\",\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\"}",
   "status": 200,
   "rows": 84,
-  "dur": 1452,
-  "at": "2026-12-02T05:45:28.133Z",
-  "user": "candoism",
+  "dur": 104,
+  "at": "2026-12-03T13:16:26.586Z",
+  "user": "bindy122678",
   "test": "레이아웃·조회 묶음(H4·N1·G1·L2)"
  },
  {
@@ -56,12 +56,12 @@
   "sheet": "Pack Biz",
   "btn": "SEARCH",
   "url": "http://127.0.0.1:5173/api/SSP0046/Pack%20Biz/SEARCH/call-proc",
-  "postData": "{\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\",\"teamId\":\"ALL\",\"customer\":\"ALL\",\"scmSiteId\":\"ALL\",\"plantSiteId\":\"ALL\",\"projectCode\":\"\",\"itemId\":\"\",\"fromYyyymmdd\":\"20261202\",\"toYyyymmdd\":\"20270126\"}",
+  "postData": "{\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\",\"teamId\":\"ALL\",\"customer\":\"ALL\",\"scmSiteId\":\"ALL\",\"plantSiteId\":\"ALL\",\"projectCode\":\"\",\"itemId\":\"\",\"fromYyyymmdd\":\"20261203\",\"toYyyymmdd\":\"20270127\"}",
   "status": 200,
   "rows": 464,
-  "dur": 5090,
-  "at": "2026-12-02T05:45:33.112Z",
-  "user": "candoism",
+  "dur": 2815,
+  "at": "2026-12-03T13:16:29.263Z",
+  "user": "bindy122678",
   "test": "레이아웃·조회 묶음(H4·N1·G1·L2)"
  },
  {
@@ -69,12 +69,12 @@
   "sheet": "spreadTitle",
   "btn": "SEARCH",
   "url": "http://127.0.0.1:5173/api/SSP0046/spreadTitle/SEARCH/call-proc",
-  "postData": "{\"startYyyymmdd\":\"20261202\",\"endYyyymmdd\":\"20270126\",\"sheetName\":\"Pack Biz\",\"divisionId\":\"81_HG\"}",
+  "postData": "{\"startYyyymmdd\":\"20261203\",\"endYyyymmdd\":\"20270127\",\"sheetName\":\"Pack Biz\",\"divisionId\":\"81_HG\"}",
   "status": 200,
   "rows": 68,
-  "dur": 115,
-  "at": "2026-12-02T05:45:40.428Z",
-  "user": "candoism",
+  "dur": 113,
+  "at": "2026-12-03T13:16:36.106Z",
+  "user": "bindy122678",
   "test": "레이아웃·조회 묶음(H4·N1·G1·L2)"
  },
  {
@@ -82,12 +82,12 @@
   "sheet": "Pack Biz",
   "btn": "SEARCH",
   "url": "http://127.0.0.1:5173/api/SSP0046/Pack%20Biz/SEARCH/call-proc",
-  "postData": "{\"sheetName\":\"Pack Biz\",\"divisionId\":\"81_HG\",\"teamId\":\"ALL\",\"customer\":\"ALL\",\"scmSiteId\":\"ALL\",\"plantSiteId\":\"ALL\",\"projectCode\":\"\",\"itemId\":\"\",\"fromYyyymmdd\":\"20261202\",\"toYyyymmdd\":\"20270126\"}",
+  "postData": "{\"sheetName\":\"Pack Biz\",\"divisionId\":\"81_HG\",\"teamId\":\"ALL\",\"customer\":\"ALL\",\"scmSiteId\":\"ALL\",\"plantSiteId\":\"ALL\",\"projectCode\":\"\",\"itemId\":\"\",\"fromYyyymmdd\":\"20261203\",\"toYyyymmdd\":\"20270127\"}",
   "status": 200,
   "rows": 0,
-  "dur": 419,
-  "at": "2026-12-02T05:45:40.698Z",
-  "user": "candoism",
+  "dur": 308,
+  "at": "2026-12-03T13:16:36.309Z",
+  "user": "bindy122678",
   "test": "레이아웃·조회 묶음(H4·N1·G1·L2)"
  }
 ]

@@ -84,6 +84,39 @@ def progress(prev_ids, cur_ids, prev_n, cur_n, ledger_changed):
     return (not res), res, new
 
 
+def growth(prev_total, prev_rows, tri, cur_total, ledger_changed, only_mode, reran):
+    """2026-12-03 R325(사용자 2026-11-25 '41을 처리했는데 103건으로 표기되는 이유'): 앞 회차 미검증 합계보다 늘면 늘어난 행을 유형·담당·사유별로 셈.
+    prev_rows = 직전 unverified_triage.csv 행(행 ID 는 지금 ID 로 바꾼 것). 사유 = 새 규칙(직전에 없던 규칙) · 부분 재측정 · 전체 재측정 · 같은 원장 재분류.
+    늘지 않았거나 앞 회차 기록이 없으면 None"""
+    if prev_total is None or prev_rows is None or cur_total <= prev_total:
+        return None
+    prev_ids = {r['row_id'] for r in prev_rows}
+    prev_rules = {(r.get('rule_id') or '').upper() for r in prev_rows}
+    add = [t for t in tri if t['row_id'] not in prev_ids]
+    def why(t):
+        if (t.get('rule_id') or '').upper() not in prev_rules:
+            return '새 규칙'
+        if reran or (ledger_changed and only_mode):
+            return '부분 재측정'
+        if ledger_changed:
+            return '전체 재측정'
+        return '같은 원장 재분류'
+    for t in add:
+        t['_why'] = why(t)
+    cnt = lambda k: dict(collections.Counter(t[k] for t in add).most_common())
+    return {'prev_total': prev_total, 'total': cur_total, 'delta': cur_total - prev_total, 'rows': len(add),
+            'by_class': cnt('class'), 'by_actor': cnt('actor'), 'by_reason': cnt('_why'),
+            'ids': sorted(t['row_id'] for t in add)[:30]}
+
+
+def growth_line(g):
+    if not g:
+        return ''
+    j = lambda d: ' · '.join(f'{k} {v}' for k, v in d.items()) or '-'
+    return (f'앞 회차 미검증 {g["prev_total"]} → {g["total"]}행(+{g["delta"]}), 직전 분류에 없던 행 {g["rows"]}행. '
+            f'사유 {j(g["by_reason"])} / 유형 {j(g["by_class"])} / 담당 {j(g["by_actor"])}')
+
+
 AI_ENGINE = {'검사기오판': 'AI검토:검사기오판', '추출오류': 'AI검토:추출오류', 'TOBE룰': 'AI검토:룰등록'}
 
 
@@ -388,12 +421,36 @@ def repair_scope():
         return ''
 
 
+RX_PREREQ_LINK = re.compile(r'\[선행 결함(?: 종속)? ([A-Z][A-Z0-9]*-[0-9a-f]{6,})\]')
+
+
+def wl_linked_closed(mid, op):
+    """2026-12-03 개선안 20261202042754_INC_2: '화면선행'·'사람' 행은 분류에서 처리 대상이 아닌데 해소 원장에서는 닫을 방법 없이 열린 행으로 셈.
+       닫는 조건이 있으면 게이트·반복을 막지 않음(판정은 미검증 그대로, 상태는 열림 그대로).
+       화면선행 = 근거(원장 evidence 또는 원장 note)에 '[선행 결함 <행 ID>]' 가 있고 그 행이 지금 원장에서 FAIL
+       사람 = 세션 결정 목록(_unverified_decisions.md)에 그 행 ID 가 권장안과 함께 등록됨. 조건 없으면 셈"""
+    if not any(r['kind'] in ('화면선행', '사람') for r in op):
+        return op
+    led = {r.get('row_id'): r for r in _read(os.path.join(ROOT, 'Doc', 'verify', mid, 'verify_ledger.csv'))}
+    dec = read_decisions(mid) if any(r['kind'] == '사람' for r in op) else {}
+
+    def closable(r):
+        if r['kind'] == '화면선행':
+            txt = ((led.get(r['row_id']) or {}).get('evidence') or '') + ' ' + (r.get('note') or '')
+            return any((led.get(d) or {}).get('result') == 'FAIL' for d in RX_PREREQ_LINK.findall(txt))
+        if r['kind'] == '사람':
+            return r['row_id'] in dec
+        return False
+    return [r for r in op if not closable(r)]
+
+
 def wl_blocking(mid, rows):
     """해소 원장에서 게이트·반복을 막는 열린 행. 집계·AI후보·다음측정은 세지 않음.
        T824(2026-12-02 SSP0005 T-9c47fb04·T-c02b5322): DB MODE 가이드 행은 분류에서 처리 대상이 아닌데 해소 원장에서는 닫을 방법 없이 열린 행으로 세어 게이트가 끝나지 않음
        → DB MODE 이고 그 행 ID 를 적은 FE 가이드(FE_GUIDE*.md)가 있으면 세지 않음(판정은 미검증 그대로). 가이드가 없거나 다른 모드면 셈"""
     import glob
     op = [r for r in rows if r['state'] == 'open' and r['kind'] not in ('집계', 'AI후보', '다음측정')]
+    op = wl_linked_closed(mid, op)
     if repair_scope() != 'DB_ONLY' or not any(r['kind'] == '가이드' for r in op):
         return op
     txt = ''
@@ -571,9 +628,12 @@ def rerun(mid, tri, state):
     return res
 
 
-def group_md(mid, tri, before, after, rr, rnd):
+def group_md(mid, tri, before, after, rr, rnd, grow=None):
     L = [f'# {mid} 미검증 분류 · {now()} · 라운드 {rnd}', '',
-         f'- 원장 미검증(ERROR) {before["total"]} → {after["total"]}행. 처리 대상(엔진·대조표·판단·미분류·자동 남음) {after["actionable"]} · 사람 확인 {after["human"]} · 집계 {after["aggregate"]}',
+         f'- 원장 미검증(ERROR) {before["total"]} → {after["total"]}행. 처리 대상(엔진·대조표·판단·미분류·자동 남음) {after["actionable"]} · 사람 확인 {after["human"]} · 집계 {after["aggregate"]}']
+    if grow:
+        L.append(f'- {growth_line(grow)} · 행 ID {", ".join(grow["ids"][:10])}' + (' 외' if grow['rows'] > 10 else ''))
+    L += [
          '- 집계 행 = 하위 행 판정을 따라감. 하위 행이 풀리면 같이 풀림(따로 고치지 않음).',
          '- 자동 재측정: ' + (('규칙 ' + ','.join(rr['rules']) + ' rc=' + str(rr.get('rc'))) if rr and rr.get('rules') else '없음')
          + (f' · E2E {",".join(rr["e2e_kinds"])} rc={rr.get("e2e_rc")}' if rr and rr.get('e2e_kinds') else ''), '',
@@ -725,12 +785,31 @@ def main():
         wl = worklist_sync(mid, tri, read_ledger(mid)[0], rm)
     except Exception as _e:
         wl = None; print(f'[WARN] 해소 원장 기록 실패: {type(_e).__name__}: {str(_e)[:160]}', flush=True)
+    # 2026-12-03 R325: 덮어쓰기 전에 앞 회차 미검증 합계(unverified_history.csv 마지막 줄 after)와 직전 분류 행을 읽어 늘어난 행의 유형·담당·사유를 셈. 보완 전 원장(prc)이면 표시하지 않음
+    grow = None
+    if not prc:
+        try:
+            with open(os.path.join(vd, 'unverified_history.csv'), encoding='utf-8-sig') as fh:
+                _h = list(csv.DictReader(fh))
+            _pt = int(_h[-1].get('after') or 0) if _h else None
+        except Exception:
+            _pt = None
+        try:
+            _pr = [dict(r, row_id=remap(r['row_id'])) for r in _read(os.path.join(vd, 'unverified_triage.csv'))]
+        except Exception:
+            _pr = None
+        try:
+            grow = growth(_pt, _pr, tri, after['total'], prev_meta.get('ledger_mtime') not in (None, round(lm, 3)), rm.get('mode') == 'only', bool(rr))
+        except Exception as _e:
+            print(f'[WARN] 늘어난 행 집계 생략: {type(_e).__name__}: {str(_e)[:160]}', flush=True)
     print('[세부 3/3] 기록: ' + ('보완 전 원장이라 건수 표시 생략, 건수는 CheckList 재수행 뒤 표시' if prc else f'미검증 {before["total"]} → {after["total"]}행, 처리 대상 {after["actionable"]}(AI 판정 검토가 가린 엔진 보완 대상 {ai_n} 포함), 사람 확인 {after["human"]}, 결정 목록 {after["decide"]}(판단 행 중 AI 검토로 결론 안 남 {dec_n}), 집계 {after["aggregate"]}'), flush=True)
+    if grow:
+        print(f'[INFO] {growth_line(grow)} · 행 ID {", ".join(grow["ids"][:5])}' + (' 외' if grow['rows'] > 5 else ''), flush=True)
     os.makedirs(vd, exist_ok=True)
     with open(os.path.join(vd, 'unverified_triage.csv'), 'w', encoding='utf-8-sig', newline='') as fh:
         w = csv.DictWriter(fh, fieldnames=['row_id', 'source', 'rule_id', 'target', 'class', 'actor', 'remedy', 'evidence', 'prev_fail'], extrasaction='ignore')
         w.writeheader(); w.writerows(tri)
-    md = group_md(mid, tri, before, after, rr, rnd) if not prc else (
+    md = group_md(mid, tri, before, after, rr, rnd, grow) if not prc else (
         f'# {mid} 미검증 분류 · {now()} · 라운드 {rnd}\n\n- {prc["note"]}\n- 원장 {prc["ledger_at"]} 은 보완 전 판이라 건수를 싣지 않음. CheckList 재수행 뒤 다시 만듦\n'
         f'- 행 목록(작업용): unverified_triage.csv · 보완 기록: _unverified_work.md · 결정 목록: _unverified_decisions.md\n')
     open(os.path.join(vd, 'unverified_triage.md'), 'w', encoding='utf-8').write(md)
@@ -758,6 +837,7 @@ def main():
            'actionable': after['actionable'], 'human': after['human'], 'rerun': rr, 'unverified_sheet': sheet,
            'ledger_mtime': lmt, 'prev_actionable': prev_act, 'continue': cont, 'stalled': stalled,
            'resolved_actionable': sorted(resolved_ids), 'new_actionable': sorted(new_ids), 'pending_recheck': prc, 'prev_fix_failed': pf_n, 'deferred_ai': defer_n,
+           'added': grow,
            'note': '미검증 시트(원장 NA 중 직접 실측 없음)는 참고 수치. 처리 대상은 원장 ERROR 행'}
     json.dump(out, open(os.path.join(vd, 'unverified_triage.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     hp = os.path.join(vd, 'unverified_history.csv'); new = not os.path.exists(hp)
@@ -816,6 +896,21 @@ def selftest():
                             ('처리 대상 0 = 중단 아님', progress({'A'}, set(), 1, 0, True)[0], False)]:
         if got != want:
             bad.append(f'{name} → {got}(기대 {want})')
+    # 2026-12-03 R325 늘어난 행의 유형·담당·사유
+    _pr = [{'row_id': 'A', 'rule_id': 'F4'}, {'row_id': 'B', 'rule_id': 'F4'}]
+    _tr = [{'row_id': 'A', 'rule_id': 'F4', 'class': '검사기공백', 'actor': '엔진'},
+           {'row_id': 'C', 'rule_id': 'F4', 'class': '재실행', 'actor': '자동'},
+           {'row_id': 'D', 'rule_id': 'G9', 'class': '검사기공백', 'actor': '엔진'}]
+    g1 = growth(2, _pr, _tr, 3, True, False, False)
+    for name, ok in [('늘면 집계', bool(g1) and g1['rows'] == 2 and g1['delta'] == 1),
+                     ('사유 새 규칙·전체 재측정', bool(g1) and g1['by_reason'] == {'전체 재측정': 1, '새 규칙': 1}),
+                     ('담당별', bool(g1) and g1['by_actor'] == {'자동': 1, '엔진': 1}),
+                     ('부분 재측정', (growth(2, _pr, _tr, 3, True, True, False) or {}).get('by_reason', {}).get('부분 재측정') == 1),
+                     ('늘지 않으면 없음', growth(3, _pr, _tr, 3, True, False, False) is None),
+                     ('앞 회차 기록 없음 = 없음', growth(None, _pr, _tr, 3, True, False, False) is None),
+                     ('표시 문장', '+1' in growth_line(g1))]:
+        if not ok:
+            bad.append(f'growth {name}')
     # 2026-11-20 결정 목록 · AS-IS 시간초과 · 결정 집계 → 담당 결정(SCP0028 1회차 30행 중 12행이 남은 원인 보완)
     import tempfile
     d0 = tempfile.mkdtemp(); g0 = globals(); r0 = g0['ROOT']

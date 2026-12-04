@@ -67,7 +67,8 @@
   "captures/SYS0001.png"
  ],
  "facts": [
-  "Doc/tobefacts/screens/SYS0001/"
+  "Doc/tobefacts/screens/SYS0001/",
+  "Doc/gen/SYS0001/"
  ],
  "buttons": [
   "msgMgmt:DELETE",

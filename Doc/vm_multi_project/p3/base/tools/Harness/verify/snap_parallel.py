@@ -5,7 +5,9 @@
 import csv, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 P = lambda *a: os.path.join(ROOT, *a)
 csv.field_size_limit(10 ** 8)
 KIND_RULES = {'조회조건': ('G4', 'SC1', 'H5', 'SC2'), '버튼': ('K4', 'J2'), '헤더': ('A5', 'H5', 'A9'), '팝업': ('H6', 'G4'), '화면샷': ('H4',)}

@@ -1,0 +1,2 @@
+@"C:/Projects/NSCM/Doc/PERF_점검/UI/SSP0045/UI_구간점검_SSP0045_20261203_1459.sql"
+EXIT

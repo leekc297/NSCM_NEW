@@ -7,9 +7,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 260,
-  "at": "2026-12-02T05:50:10.895Z",
-  "user": "cnsytchoi",
+  "dur": 179,
+  "at": "2026-12-03T13:10:14.511Z",
+  "user": "minyonglee1",
   "test": "W4 M4 팝업 선택값 반영 = AS-IS"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 264,
-  "at": "2026-12-02T05:50:10.898Z",
-  "user": "cnsytchoi",
+  "dur": 190,
+  "at": "2026-12-03T13:10:14.537Z",
+  "user": "minyonglee1",
   "test": "W4 M4 팝업 선택값 반영 = AS-IS"
  },
  {
@@ -33,9 +33,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"81\"}",
   "status": 200,
   "rows": 16,
-  "dur": 107,
-  "at": "2026-12-02T05:50:15.830Z",
-  "user": "cnsytchoi",
+  "dur": 94,
+  "at": "2026-12-03T13:10:19.788Z",
+  "user": "minyonglee1",
   "test": "W4 M4 팝업 선택값 반영 = AS-IS"
  },
  {
@@ -43,12 +43,12 @@
   "sheet": "spreadTitle",
   "btn": "SEARCH",
   "url": "http://127.0.0.1:5173/api/SSP0046/spreadTitle/SEARCH/call-proc",
-  "postData": "{\"startYyyymmdd\":\"20261202\",\"endYyyymmdd\":\"20270126\",\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\"}",
+  "postData": "{\"startYyyymmdd\":\"20261203\",\"endYyyymmdd\":\"20270127\",\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\"}",
   "status": 200,
   "rows": 84,
-  "dur": 113,
-  "at": "2026-12-02T05:50:15.837Z",
-  "user": "cnsytchoi",
+  "dur": 97,
+  "at": "2026-12-03T13:10:19.796Z",
+  "user": "minyonglee1",
   "test": "W4 M4 팝업 선택값 반영 = AS-IS"
  },
  {
@@ -56,12 +56,12 @@
   "sheet": "Pack Biz",
   "btn": "SEARCH",
   "url": "http://127.0.0.1:5173/api/SSP0046/Pack%20Biz/SEARCH/call-proc",
-  "postData": "{\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\",\"teamId\":\"ALL\",\"customer\":\"ALL\",\"scmSiteId\":\"ALL\",\"plantSiteId\":\"ALL\",\"projectCode\":\"\",\"itemId\":\"\",\"fromYyyymmdd\":\"20261202\",\"toYyyymmdd\":\"20270126\"}",
+  "postData": "{\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\",\"teamId\":\"ALL\",\"customer\":\"ALL\",\"scmSiteId\":\"ALL\",\"plantSiteId\":\"ALL\",\"projectCode\":\"\",\"itemId\":\"\",\"fromYyyymmdd\":\"20261203\",\"toYyyymmdd\":\"20270127\"}",
   "status": 200,
   "rows": 464,
-  "dur": 6465,
-  "at": "2026-12-02T05:50:21.854Z",
-  "user": "cnsytchoi",
+  "dur": 2672,
+  "at": "2026-12-03T13:10:22.368Z",
+  "user": "minyonglee1",
   "test": "W4 M4 팝업 선택값 반영 = AS-IS"
  }
 ]

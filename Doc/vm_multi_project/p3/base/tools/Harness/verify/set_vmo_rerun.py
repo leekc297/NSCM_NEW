@@ -18,7 +18,9 @@ import os
 import re
 import sys
 
-PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'harness.json'))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import harness_file as _vc_hfile; PATH = _vc_hfile()  # harness.json = vibe_ctx harness_file()(개선안 20261202234725_SELF)
+except Exception: PATH = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'harness.json'))
 NONE_WORDS = {'NONE', 'OFF', '0', 'FALSE', 'N', 'NO', '수행없음', '수행', '없음'}
 RERUN_WORDS = {'RERUN', 'ON', '1', 'TRUE', 'Y', 'YES', '재수행'}
 RX = re.compile(r'("rerunAfterFix"\s*:\s*)"(none|rerun)"')

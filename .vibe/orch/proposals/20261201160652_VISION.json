@@ -3,13 +3,64 @@
   "at": "2026-12-01T16:06:52+09:00",
   "ms": 1796108812251,
   "source": "vision",
-  "status": "pending",
+  "status": "applied",
   "sig": "incident prediag while apply reserve held",
   "title": "개선안 반영이 자리를 잡은 동안 난 사용자 작업 사건은 읽기 전용 진단을 바로 시작하고, 자리가 나면 그 진단으로 조치",
   "evidence": "orch-agent.js:531 reserve 가 busy=true, :418-419 drain 은 busy 면 바로 끝남, :533 release 뒤에만 drain. orch-improve.js:655-659 approveWave 는 묶음 AI 편집과 게이트가 끝날 때까지 release 하지 않음. 12-01 사건 06:58:45 → 조치 07:16:12, 같은 구간 게이트 385초와 381초(events 11921~11991행). 11-30 사건 13:52:14 → 조치 14:15:10, 게이트 355초와 338초, 반영 끝 기록 14:15:10(events 9985~9990행). 11-30 DMF0051 R11 은 13:52:14 → 14:18:35, DMF0052 R11 은 13:54:16 → 14:20:50(앞 사건 조치 순서를 기다린 시간 포함). 반증 확인: 자리가 비었을 때는 20261130_131830_R1_DMF0043_02 22초, 20261125_032605_R1_SCP0005 0초에 시작. 11-30 DMF0051 은 같은 시각 UI 설계서 작업의 AI 실행도 있었으나 조치가 반영 끝과 같은 시각에 시작됨",
   "targets": [
     "tools/VibeManager/orch-agent.js",
-    "tools/VibeManager/test/t_orch_agent_prediag.js"
+    "tools/VibeManager/test/t_orch_agent_prediag.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_consult_batch.js",
+    "tools/VibeManager/test/t_consult_wait.js",
+    "tools/VibeManager/test/t_followups_failed.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_need_asked.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_agent.js",
+    "tools/VibeManager/test/t_orch_agent_diag.js",
+    "tools/VibeManager/test/t_orch_agent_persist.js",
+    "tools/VibeManager/test/t_orch_agent_q.js",
+    "tools/VibeManager/test/t_orch_agent_real.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_backup_gen.js",
+    "tools/VibeManager/test/t_orch_batch_yield.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_lock_repeat.js",
+    "tools/VibeManager/test/t_orch_longrun.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_postcheck.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_state_deldrop.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_preflight_batch_deps.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_proc_registry.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_prompt_relate.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_s8_reload_wait.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
   ],
   "before_after": "변경 전: reserve 로 자리가 잡힌 동안 사건은 대기열에만 있고 release 뒤 첫 조치가 시작됨. 변경 후: 1) held 가 있고(개선안 반영 중) 대기열 맨 앞 사건이 agentRules 대상이며 화면 또는 실행 번호가 있으면 runClaude 를 읽기 전용 도구(Read, Glob, Grep)와 wave 이름(prediag_<사건>)으로 1건만 실행해 원인, 근거, 고칠 파일을 사건의 prediag 에 저장하고 사건에 '반영 중이라 진단 먼저 시작' 기록을 남김 2) 파일 수정, 프로세스 중지, 다시 실행은 종전처럼 자리를 얻은 뒤에만 함 3) claudeAction 지시문에 prediag 를 넣어 같은 조사를 되풀이하지 않음 4) aiLimit, agentMaxPerHour, agentEnabled, 관찰 모드 기준은 그대로 적용하고, prediag 실행은 시간당 횟수에 1건으로 셈 5) 자리가 먼저 나면 조치는 prediag 끝을 기다렸다가 이어감, prediag 실패나 끊김은 기록만 하고 종전 조치로 진행 6) stop 은 waveRuns 에 든 prediag 도 끊음. 반영 게이트의 foreign 판정에는 영향이 없음(파일을 고치지 않음)",
   "verify": "1) node tools/VibeManager/test/t_orch_agent_prediag.js: 반영 전 파일 없음 → 반영 뒤 PASS. 시험 내용 = 실제 사건 2건(20261201_065845_R1_SSP0005, 20261130_135214_R1_DMF0051) 모양을 넣고 reserve 를 쥔 상태에서 prediag 1건 시작, 쓰기 도구 0개, release 뒤 claudeAction 1회, agentRules 밖(R12) 0건, held 없음 = 종전 순서, prediag 실패 = 종전 조치. 2) node tools/VibeManager/test/t_orch_agent.js: 반영 전 미측정(이번 세션에서 node 실행 권한 막힘) → 반영 뒤 새 실패 0건",
@@ -19,7 +70,85 @@
   "levelWhy": "같은 원인(반영 자리 reserve 가 게이트까지 busy 를 쥠) 2건: 20261201_065845_R1_SSP0005 17분 27초, 20261130_135214_R1_DMF0051 22분 56초",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T14:51:50+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T14:51:50+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 51개 더함: tools/VibeManager/test/t_apply_stale_code.js, tools/VibeManager/test/t_batch_start_fast.js, tools/VibeManager/test/t_claim_overlap.js, tools/VibeManager/test/t_consult_batch.js, tools/VibeManager/test/t_consult_wait.js, tools/VibeManager/test/t_followups_failed.js"
+    },
+    {
+      "at": "2026-12-03T14:51:59+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4443, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 14:50:39), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261203_self1451"
+    },
+    {
+      "at": "2026-12-03T14:52:06+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T14:53:53+09:00",
+      "by": "VMO",
+      "what": "반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 편집만 되돌림 · 대상 파일 52개 · 다시 대기(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-03T14:55:36+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T14:55:50+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4443, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 14:50:39), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261203_self1455"
+    },
+    {
+      "at": "2026-12-03T14:55:59+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T15:03:56+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 188/188개 파일 통과(PASS 4460, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-agent.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-03T15:03:56+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-03 14:56~15:02. node --check orch-agent.js, t_orch_agent_prediag.js 통과. t_orch_agent_prediag.js ALL PASS(19건). t_orch_agent.js 44/0 → 44/0. 전체 시험 node tools/VibeManager/test/run_all.js tools/VibeManager: 'ALL OK 파일 188/188 PASS 4460 FAIL 0 재실행 0' 80.9s. 문장 규칙 python tools/Docs/doc_style.py t · 변경 17개 파일 · 대상 목록 밖 변경 15개: Doc/asisfacts/screens/SSP0005/actions.csv, Doc/asisfacts/screens/SSP0046/actions.csv, Doc/PERF_점검/UI/SSP0045/UI_구간별점검_SSP0045_20261203_1457.sql, Doc/PERF_점검/UI/SSP0045/UI_구간점검_SSP0045_20261203_1459.sql, _artifacts/_diagnostics/SSP0045_PERF_20261203/17_corp_facts.json, _artifacts/_diagnostics/SSP0045_PERF_20261203/17_corp_facts.py",
+      "log": ".vibe\\logs\\2026-12-03T14-56-00_claude_orch.log",
+      "sec": 392,
+      "costUsd": 2.1007191000000005,
+      "files": [
+        "Doc/asisfacts/screens/SSP0005/actions.csv",
+        "Doc/asisfacts/screens/SSP0046/actions.csv",
+        "tools/VibeManager/orch-agent.js",
+        "Doc/PERF_점검/UI/SSP0045/UI_구간별점검_SSP0045_20261203_1457.sql",
+        "Doc/PERF_점검/UI/SSP0045/UI_구간점검_SSP0045_20261203_1459.sql",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/17_corp_facts.json",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/17_corp_facts.py",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/17_lines.py",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/18_lines.py",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/18_run/_r.sql",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/18_run/idx.txt",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/18_run/k.sql",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/19_corp_idx.json",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/19_corp_idx.py",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/20_build_section_check.py",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/21_run/_r.sql",
+        "tools/VibeManager/test/t_orch_agent_prediag.js"
+      ]
+    },
+    {
+      "at": "2026-12-03T16:29:49+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-03T16:29:00+09:00"
+    }
+  ],
   "newFiles": [
     "tools/VibeManager/test/t_orch_agent_prediag.js"
   ],
@@ -29,5 +158,114 @@
     "undo": "orch-agent.js 사본으로 되돌리면 종전처럼 반영이 끝난 뒤 시작함"
   },
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "준비 확인: 다른 작업이 같은 파일을 고치는 중: tools/VibeManager/orch-agent.js(a02a1add)",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796277335091,
+  "autoFp": "89cbcdbaf3",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_batch_start_fast.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_consult_batch.js",
+    "tools/VibeManager/test/t_consult_wait.js",
+    "tools/VibeManager/test/t_followups_failed.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_need_asked.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_agent.js",
+    "tools/VibeManager/test/t_orch_agent_diag.js",
+    "tools/VibeManager/test/t_orch_agent_persist.js",
+    "tools/VibeManager/test/t_orch_agent_q.js",
+    "tools/VibeManager/test/t_orch_agent_real.js",
+    "tools/VibeManager/test/t_orch_ailimit.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_backup_gen.js",
+    "tools/VibeManager/test/t_orch_batch_yield.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_lock_repeat.js",
+    "tools/VibeManager/test/t_orch_longrun.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_postcheck.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_state_deldrop.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_preflight_batch_deps.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_proc_registry.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_prompt_relate.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_s8_reload_wait.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "applyStartMs": 1796277359872,
+  "aiEndMs": 1796277752953,
+  "interrupted": true,
+  "verifyJudge": {
+    "at": "2026-12-03T15:02:42+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 188/188개 파일 통과(PASS 4460, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261203_self1455",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-agent.js"
+  ],
+  "appliedMs": 1796277835381,
+  "synced": [
+    "orch-agent.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_agent_prediag.js tools/VibeManager (2026-12-03 14:59:48): 반영 전 파일 없음 → 반영 뒤 PASS 19건, ALL PASS. 자리를 쥔 상태에서 사전 진단 1건 시작(prediag_<SSP0005 사건>), 도구 Read,Glob,Grep, 권한 모드 default, 자리를 쥔 동안 조치 0건, release 뒤 사건마다 Claude 조치 시작 1회, 진단한 사건만 지시문에 사전 진단 결과(pd/np), R12 사전 진단 0건, held 없음 = 사전 진단 없이 바로 조치, 사전 진단 실패 = '사전 진단 실패 ... 종전 조치로 진행' 기록 뒤 조치 1회"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_agent.js tools/VibeManager: 반영 전(14:56) PASS 44, FAIL 0, ALL PASS → 반영 뒤(15:00:02) PASS 44, FAIL 0, ALL PASS. 새 실패 0건"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-agent.js",
+      "tools/VibeManager/test/t_orch_agent_prediag.js"
+    ],
+    "verify_result": "2026-12-03 14:56~15:02. node --check orch-agent.js, t_orch_agent_prediag.js 통과. t_orch_agent_prediag.js ALL PASS(19건). t_orch_agent.js 44/0 → 44/0. 전체 시험 node tools/VibeManager/test/run_all.js tools/VibeManager: 'ALL OK 파일 188/188 PASS 4460 FAIL 0 재실행 0' 80.9s. 문장 규칙 python tools/Docs/doc_style.py tools/VibeManager/orch-agent.js --quiet: 반영 전 위반 0 → 반영 뒤 'orch-agent.js | 문장 125 | 위반 0 |'",
+    "note": "orch-agent.js 변경: drain 이 바쁠 때 held 면 maybePrediag 호출, 조치 전 prediagRun 끝 대기와 기다리는 사이 풀린 사건 건너뜀, claudeAction 지시문에 prediagNote 추가, reserve 뒤 maybePrediag 예약, prediagTarget, maybePrediag, prediagNote, PREDIAG_TOOLS, PREDIAG_NOTE 신설, exports 에 maybePrediag, prediagNote, prediagRunning 추가. 사전 진단은 자리 1개에 1건. 파일에 먼저 있던 커밋 안 된 yieldInc 변경(다른 작업)은 건드리지 않음. 새 시험의 임시 폴더는 git 저장소가 아니라 'fatal: not a git repository' 줄이 나오지만 판정과 무관함. 새 시험을 반영 전 코드로 돌려 실패를 보는 확인은 하지 않음."
+  },
+  "snap": "prop_20261201160652_VISION",
+  "effectiveMs": 1796282940489,
+  "effectiveAt": "2026-12-03T16:29:00+09:00"
 }

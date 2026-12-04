@@ -1,0 +1,29 @@
+{
+  "id": "20261203201152_SELF",
+  "at": "2026-12-03T20:11:52+09:00",
+  "ms": 1796296312129,
+  "source": "self",
+  "status": "pending",
+  "sig": "lockcolumnn n인자 한 칸 잠금이 해석 대상에서 빠짐",
+  "title": "LockColumn2 4인자 한 칸 잠금이 해석 대상에서 빠짐",
+  "evidence": "SpreadInfo.cs:6998~7020 LockColumn2 4인자는 7014~7017 에서 Columns[c1, c2].Locked = pLock. locks_one_col 은 LockColumn2 3인자 true 만 인정(VMO 20261203051830_SELF 대조 시험 종전 유지)",
+  "targets": [
+    "tools/Harness/verify/facts_lockrules.py"
+  ],
+  "before_after": "변경 전: LockColumn2(c, c, true, x) RAW. 변경 후: 한 칸 잠금으로 해석, 대조 시험 1항목 변경",
+  "verify": "facts_lockrules.py --selftest, lockfacts_scan --regen-compare. 반영 전 미측정",
+  "rollback": ".bak 사본 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201181728_SELF_2",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796352969906,
+  "batchWait": "B20261202_110738xxxx"
+}

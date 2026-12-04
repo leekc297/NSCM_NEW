@@ -1,0 +1,13 @@
+[lockfacts_regen] 52화면 · 실패 0 · 행 수 차이 0 · 바뀐 칸 34 {'SSP0046': 34} · UNKNOWN 80 → 46 · RAW 규칙 206 → 208 · RAW 원자 852 → 854 · 근사 범위 51 → 53 · 칸 미해석 2 → 0 → .vibe\orch\_tmp_2219\regen.json
+   18 COND/UNKNOWN → COND/N
+   12 Y/UNKNOWN → Y/N
+   2 Y/UNKNOWN → Y/COND
+   2 COND/UNKNOWN → COND/COND
+   예 SSP0046 Cell Biz.FROM_SITE: 해석 못 한 잠금: EditButton:563 siMain.LockRange(iRow, iStartCol + FrozenCnt + 1, iRow, siMa · EditButton: → 잠금 (EditButton:464)
+   예 SSP0046 Cell Biz.INCOTERMS: 해석 못 한 잠금: EditButton:563 siMain.LockRange(iRow, iStartCol + FrozenCnt + 1, iRow, siMa · EditButton: → 잠금 (EditButton:464)
+   예 SSP0046 Pack Biz.TEAM_NAME_KO: 해석 못 한 잠금: EditButton:563 siMain.LockRange(iRow, iStartCol + FrozenCnt + 1, iRow, siMa · EditButton: → 잠금 (EditButton:464)
+   예 SSP0046 Cell Biz.MEASURE: 해석 못 한 잠금: EditButton:563 siMain.LockRange(iRow, iStartCol + FrozenCnt + 1, iRow, siMa · EditButton: → 잠금 (EditButton:464)
+   예 SSP0046 Pack Biz.BOD_ID: 해석 못 한 잠금: EditButton:563 siMain.LockRange(iRow, iStartCol + FrozenCnt + 1, iRow, siMa · EditButton: → 잠금 (EditButton:464)
+   예 SSP0046 Cell Biz.TR_MODE: 해석 못 한 잠금: EditButton:563 siMain.LockRange(iRow, iStartCol + FrozenCnt + 1, iRow, siMa · EditButton: → 잠금 (EditButton:464)
+   예 SSP0046 Cell Biz.ITEM_ID: 해석 못 한 잠금: EditButton:563 siMain.LockRange(iRow, iStartCol + FrozenCnt + 1, iRow, siMa · EditButton: → 잠금 (EditButton:464)
+   예 SSP0046 Cell Biz.FCST_TYPE: 해석 못 한 잠금: EditButton:563 siMain.LockRange(iRow, iStartCol + FrozenCnt + 1, iRow, siMa · EditButton: → RULES:[{"g": "", "lock": "Y", "ref": "EditButton:464"}, {"g": "COL(SHIP_FROZEN)!=0 && COL(MEASURE)==

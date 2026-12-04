@@ -4,111 +4,9 @@
   "repo": "C:\\Projects\\NSCM",
   "source": "targets.csv group=검증 도구",
   "rule": "sha256 = 파일 바이트 전체. 사본 = backup/<상대 경로>. exists false = 원장 때 없던 파일(되돌리기 때 삭제)",
-  "count": 212,
-  "exists": 212,
+  "count": 193,
+  "exists": 193,
   "files": [
-    {
-      "file": "tools/Harness/actions-checklist.js",
-      "exists": true,
-      "sha256": "9a83869eee96a7d9a1dfaeb1e95a7f8d89dd87fab0bbe9bd51c0771e6cfc1936",
-      "size": 2424
-    },
-    {
-      "file": "tools/Harness/check-pkg.js",
-      "exists": true,
-      "sha256": "c6c4dbb4e2a7a2e423b393521abdb276c9b575e5bf1cf04966b0cfcbf360e1be",
-      "size": 13763
-    },
-    {
-      "file": "tools/Harness/check.js",
-      "exists": true,
-      "sha256": "50828aae870dbcb8bf4603ced228cc24fcb3acf6588de5f4cfc588216a0eb7c6",
-      "size": 86703
-    },
-    {
-      "file": "tools/Harness/gap.js",
-      "exists": true,
-      "sha256": "7342354b7edd9617ced2824555a5cf64c1423faf25f59a1d2bd674e036a1efae",
-      "size": 26125
-    },
-    {
-      "file": "tools/Harness/gen-pkg.js",
-      "exists": true,
-      "sha256": "d6d8247dd09ed9cf0dd3c2a07472329fb6775c1237ae5715d1419eb9c8553d49",
-      "size": 12520
-    },
-    {
-      "file": "tools/Harness/gen-register-sql.js",
-      "exists": true,
-      "sha256": "ab500812166de66ad108115b130232ff44fb3af6327a9df9bf54d13a4fd5383a",
-      "size": 23372
-    },
-    {
-      "file": "tools/Harness/gen.js",
-      "exists": true,
-      "sha256": "a6b5a334a3a9742db73d144e3fb4bc94b8dc60d6e4ec88fd5f3576acdb9bf9ab",
-      "size": 31388
-    },
-    {
-      "file": "tools/Harness/mine-examples.js",
-      "exists": true,
-      "sha256": "8318e2307f414724f2762e6c26f9f9648328814c24750b8fec0c8f6a3836d632",
-      "size": 4039
-    },
-    {
-      "file": "tools/Harness/new-screen.ps1",
-      "exists": true,
-      "sha256": "736922b7646a9dd76ae63083ab01c19aa19cadc4ee075ff7341990e2df460fb4",
-      "size": 2803
-    },
-    {
-      "file": "tools/Harness/pipeline.js",
-      "exists": true,
-      "sha256": "f8cd7c384880dc534349118489731fd73d966802ae3a8c494643a7586e82e18b",
-      "size": 12241
-    },
-    {
-      "file": "tools/Harness/plan_release.js",
-      "exists": true,
-      "sha256": "864940bfe05b597f39f37cae2aaa3e174e2206cf4a9aff4bca1452df85038e7d",
-      "size": 3957
-    },
-    {
-      "file": "tools/Harness/plan_state.py",
-      "exists": true,
-      "sha256": "95de0444bd65250584500727e2f5a671ad276ec5a60151fe93318f05821980c7",
-      "size": 5928
-    },
-    {
-      "file": "tools/Harness/refs/build_search_cond.py",
-      "exists": true,
-      "sha256": "cf43ce6444f9802a6c94ca333c1a9c8374b537d39bb5e6e7139b2370338545e8",
-      "size": 26043
-    },
-    {
-      "file": "tools/Harness/repair-loop.js",
-      "exists": true,
-      "sha256": "c5854fc8492d1e16251b6012557f1e9b290bf7d825964e2d6bf37c9cd3fa99ee",
-      "size": 29290
-    },
-    {
-      "file": "tools/Harness/snapshot.js",
-      "exists": true,
-      "sha256": "65f43ebe501bae574df84fc1c32e9158262d8ddda7b9b318448c1d358c2a3e2d",
-      "size": 4124
-    },
-    {
-      "file": "tools/Harness/suggest-rules.js",
-      "exists": true,
-      "sha256": "29d314b29b3c4345b2046c33cee84b18ce509184641c6eacc38e231318ca0582",
-      "size": 6949
-    },
-    {
-      "file": "tools/Harness/test/t_gen_check_smoke.js",
-      "exists": true,
-      "sha256": "2eba4759361237c76b3ed1610d1a855a805fdb2dfd976d06581573a8c041c59a",
-      "size": 8818
-    },
     {
       "file": "tools/Harness/verify/_tmp_new_sort.py",
       "exists": true,
@@ -1266,18 +1164,160 @@
       "exists": true,
       "sha256": "68cc81da32a86f06d93e9991083e29ace3a366cef29abc4d0fd808b49e1f5678",
       "size": 5956
+    }
+  ],
+  "excluded": [
+    {
+      "file": "tools/Harness/actions-checklist.js",
+      "exists": true,
+      "sha256": "9a83869eee96a7d9a1dfaeb1e95a7f8d89dd87fab0bbe9bd51c0771e6cfc1936",
+      "size": 2424,
+      "excluded_at": "2026-12-03 19:11:10",
+      "reason": "묶음6 20261202234729_SELF 대상(tools/Harness 최상위). B1 되돌리기 대상 아님. 개선안 20261203074924_SELF"
+    },
+    {
+      "file": "tools/Harness/check-pkg.js",
+      "exists": true,
+      "sha256": "c6c4dbb4e2a7a2e423b393521abdb276c9b575e5bf1cf04966b0cfcbf360e1be",
+      "size": 13763,
+      "excluded_at": "2026-12-03 19:11:10",
+      "reason": "묶음6 20261202234729_SELF 대상(tools/Harness 최상위). B1 되돌리기 대상 아님. 개선안 20261203074924_SELF"
+    },
+    {
+      "file": "tools/Harness/check.js",
+      "exists": true,
+      "sha256": "50828aae870dbcb8bf4603ced228cc24fcb3acf6588de5f4cfc588216a0eb7c6",
+      "size": 86703,
+      "excluded_at": "2026-12-03 19:11:10",
+      "reason": "묶음6 20261202234729_SELF 대상(tools/Harness 최상위). B1 되돌리기 대상 아님. 개선안 20261203074924_SELF"
+    },
+    {
+      "file": "tools/Harness/gap.js",
+      "exists": true,
+      "sha256": "7342354b7edd9617ced2824555a5cf64c1423faf25f59a1d2bd674e036a1efae",
+      "size": 26125,
+      "excluded_at": "2026-12-03 19:11:10",
+      "reason": "묶음6 20261202234729_SELF 대상(tools/Harness 최상위). B1 되돌리기 대상 아님. 개선안 20261203074924_SELF"
+    },
+    {
+      "file": "tools/Harness/gen-pkg.js",
+      "exists": true,
+      "sha256": "d6d8247dd09ed9cf0dd3c2a07472329fb6775c1237ae5715d1419eb9c8553d49",
+      "size": 12520,
+      "excluded_at": "2026-12-03 19:11:10",
+      "reason": "묶음6 20261202234729_SELF 대상(tools/Harness 최상위). B1 되돌리기 대상 아님. 개선안 20261203074924_SELF"
+    },
+    {
+      "file": "tools/Harness/gen-register-sql.js",
+      "exists": true,
+      "sha256": "ab500812166de66ad108115b130232ff44fb3af6327a9df9bf54d13a4fd5383a",
+      "size": 23372,
+      "excluded_at": "2026-12-03 19:11:10",
+      "reason": "묶음6 20261202234729_SELF 대상(tools/Harness 최상위). B1 되돌리기 대상 아님. 개선안 20261203074924_SELF"
+    },
+    {
+      "file": "tools/Harness/gen.js",
+      "exists": true,
+      "sha256": "a6b5a334a3a9742db73d144e3fb4bc94b8dc60d6e4ec88fd5f3576acdb9bf9ab",
+      "size": 31388,
+      "excluded_at": "2026-12-03 19:11:10",
+      "reason": "묶음6 20261202234729_SELF 대상(tools/Harness 최상위). B1 되돌리기 대상 아님. 개선안 20261203074924_SELF"
+    },
+    {
+      "file": "tools/Harness/mine-examples.js",
+      "exists": true,
+      "sha256": "8318e2307f414724f2762e6c26f9f9648328814c24750b8fec0c8f6a3836d632",
+      "size": 4039,
+      "excluded_at": "2026-12-03 19:11:10",
+      "reason": "묶음6 20261202234729_SELF 대상(tools/Harness 최상위). B1 되돌리기 대상 아님. 개선안 20261203074924_SELF"
+    },
+    {
+      "file": "tools/Harness/new-screen.ps1",
+      "exists": true,
+      "sha256": "736922b7646a9dd76ae63083ab01c19aa19cadc4ee075ff7341990e2df460fb4",
+      "size": 2803,
+      "excluded_at": "2026-12-03 19:11:10",
+      "reason": "묶음6 20261202234729_SELF 대상(tools/Harness 최상위). B1 되돌리기 대상 아님. 개선안 20261203074924_SELF"
+    },
+    {
+      "file": "tools/Harness/pipeline.js",
+      "exists": true,
+      "sha256": "f8cd7c384880dc534349118489731fd73d966802ae3a8c494643a7586e82e18b",
+      "size": 12241,
+      "excluded_at": "2026-12-03 19:11:10",
+      "reason": "묶음6 20261202234729_SELF 대상(tools/Harness 최상위). B1 되돌리기 대상 아님. 개선안 20261203074924_SELF"
+    },
+    {
+      "file": "tools/Harness/plan_release.js",
+      "exists": true,
+      "sha256": "864940bfe05b597f39f37cae2aaa3e174e2206cf4a9aff4bca1452df85038e7d",
+      "size": 3957,
+      "excluded_at": "2026-12-03 19:11:10",
+      "reason": "묶음6 20261202234729_SELF 대상(tools/Harness 최상위). B1 되돌리기 대상 아님. 개선안 20261203074924_SELF"
+    },
+    {
+      "file": "tools/Harness/plan_state.py",
+      "exists": true,
+      "sha256": "95de0444bd65250584500727e2f5a671ad276ec5a60151fe93318f05821980c7",
+      "size": 5928,
+      "excluded_at": "2026-12-03 19:11:10",
+      "reason": "묶음6 20261202234729_SELF 대상(tools/Harness 최상위). B1 되돌리기 대상 아님. 개선안 20261203074924_SELF"
+    },
+    {
+      "file": "tools/Harness/refs/build_search_cond.py",
+      "exists": true,
+      "sha256": "cf43ce6444f9802a6c94ca333c1a9c8374b537d39bb5e6e7139b2370338545e8",
+      "size": 26043,
+      "excluded_at": "2026-12-03 19:11:10",
+      "reason": "묶음6 20261202234729_SELF 대상(tools/Harness 최상위). B1 되돌리기 대상 아님. 개선안 20261203074924_SELF"
+    },
+    {
+      "file": "tools/Harness/repair-loop.js",
+      "exists": true,
+      "sha256": "c5854fc8492d1e16251b6012557f1e9b290bf7d825964e2d6bf37c9cd3fa99ee",
+      "size": 29290,
+      "excluded_at": "2026-12-03 19:11:10",
+      "reason": "묶음6 20261202234729_SELF 대상(tools/Harness 최상위). B1 되돌리기 대상 아님. 개선안 20261203074924_SELF"
+    },
+    {
+      "file": "tools/Harness/snapshot.js",
+      "exists": true,
+      "sha256": "65f43ebe501bae574df84fc1c32e9158262d8ddda7b9b318448c1d358c2a3e2d",
+      "size": 4124,
+      "excluded_at": "2026-12-03 19:11:10",
+      "reason": "묶음6 20261202234729_SELF 대상(tools/Harness 최상위). B1 되돌리기 대상 아님. 개선안 20261203074924_SELF"
+    },
+    {
+      "file": "tools/Harness/suggest-rules.js",
+      "exists": true,
+      "sha256": "29d314b29b3c4345b2046c33cee84b18ce509184641c6eacc38e231318ca0582",
+      "size": 6949,
+      "excluded_at": "2026-12-03 19:11:10",
+      "reason": "묶음6 20261202234729_SELF 대상(tools/Harness 최상위). B1 되돌리기 대상 아님. 개선안 20261203074924_SELF"
+    },
+    {
+      "file": "tools/Harness/test/t_gen_check_smoke.js",
+      "exists": true,
+      "sha256": "2eba4759361237c76b3ed1610d1a855a805fdb2dfd976d06581573a8c041c59a",
+      "size": 8818,
+      "excluded_at": "2026-12-03 19:11:10",
+      "reason": "묶음6 20261202234729_SELF 대상(tools/Harness 최상위). B1 되돌리기 대상 아님. 개선안 20261203074924_SELF"
     },
     {
       "file": "tools/Harness/vibe_ctx.py",
       "exists": true,
       "sha256": "322efc9cf894aac25d547d9d50b14b3adc004b4212bc06d923dfc8c7313f25f0",
-      "size": 33522
+      "size": 33522,
+      "excluded_at": "2026-12-03 19:11:10",
+      "reason": "묶음6 20261202234729_SELF 대상(tools/Harness 최상위). B1 되돌리기 대상 아님. 개선안 20261203074924_SELF"
     },
     {
       "file": "tools/Harness/vibe_merge.py",
       "exists": true,
       "sha256": "342db59f3d9a7265aee80ab88b46fb2d2b5d48331940e42e9db6095e12de1d04",
-      "size": 36064
+      "size": 36064,
+      "excluded_at": "2026-12-03 19:11:10",
+      "reason": "묶음6 20261202234729_SELF 대상(tools/Harness 최상위). B1 되돌리기 대상 아님. 개선안 20261203074924_SELF"
     }
   ]
 }

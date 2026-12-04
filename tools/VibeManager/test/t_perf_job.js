@@ -61,6 +61,41 @@ const r4 = cp.spawnSync('python', ['-c', ['import sys, os, io, json, tempfile; s
 const l4 = String(r4.stdout).trim().split(/\r?\n/).filter(x => /^(N|Y) /.test(x));
 chk('verify N = DB 접속 없음, 종료 코드 0, _검증.txt 미실행(사용자 선택 N), 쿼리 파일 2개 머리 주석 미실행 쿼리 1번(두 번 실행해도 1번)', l4[0] === 'N 0 0 0 True 1 1 True', String(r4.stdout || '') + String(r4.stderr || '').slice(-300));
 chk('verify Y, 입력 파일 없음 = DB 접속(종전과 같음)', l4[1] === 'Y 접속 1' && l4[2] === 'Y 접속 2', l4.slice(1).join(' / '));
+// 2026-12-03 개선안 20261201165944_SELF: write_out 일괄 파일(블록 순서, U4-M 제외, SPOOL), call_block 오류 줄, verify 오류 줄 실패 집계. DB 접속은 가짜
+const r5 = cp.spawnSync('python', ['-c', ['import sys, os, io, json, tempfile; sys.path.insert(0, r"' + path.dirname(py) + '"); import perf_check as P',
+  'P.ROOT = tempfile.mkdtemp(); NL = chr(10); CRLF = chr(13) + chr(10)',
+  'S = [("U0-0", "ALTER SESSION SET CURRENT_SCHEMA = FP_MGR", False), ("U1", "SELECT 1 FROM DUAL", False), ("U4-1", "BEGIN NULL; END;", True), ("U4-M1", "SELECT 2 FROM DUAL", False), ("U9", "ROLLBACK", False)]',
+  'parts = [P.block(k, "제목" + k, [], s, pl) for k, s, pl in S]; stmts = [dict(key=k, sql=s, plsql=pl) for k, s, pl in S]',
+  'd = os.path.join(P.ROOT, "Doc", "PERF_점검", "UI", "DMF0045")',
+  'P.write_out(d, "UI_X", "-- 머리" + NL, parts, stmts, dict(kind="ui"))',
+  'b = io.open(os.path.join(d, "UI_X_일괄.sql"), encoding="utf-8", newline="").read(); m = json.load(io.open(os.path.join(d, "_statements.json"), encoding="utf-8"))',
+  'mk = "PROMPT ===== ["; order = [ln[len(mk):].split("]")[0] for ln in b.split(CRLF) if ln.startswith(mk)]',
+  'print("B", ",".join(order), "[U4-M1]" not in b and "SELECT 2 FROM DUAL" not in b, "SPOOL UI_X_RESULT.log APPEND" in b, b.rstrip().endswith("SPOOL OFF"), b.count("WHENEVER SQLERROR EXIT FAILURE ROLLBACK"), ("BEGIN NULL; END;" + CRLF + "/") in b, b.count(CRLF) == b.count(NL), m["batch_file"], len(m["statements"]))',
+  'p = dict(full="PKG_X.P_GET", sample=dict(args=["\'A\'"]), args=[dict(name="P_A", pos=1, io="IN", type="VARCHAR2"), dict(name="O_CUR", pos=2, io="OUT", type="REF CURSOR"), dict(name="O_N", pos=3, io="OUT", type="NUMBER")])',
+  'cb = P.call_block(p, "U4-1")',
+  'print("C", cb.startswith("DECLARE"), cb.rstrip().endswith("END;"), "P_A => \'A\'" in cb, "O_CUR => V_2" in cb, "V_2 ROWS = " in cb, "V_2 열리지 않음" in cb, "[U4-1] 오류 " in cb, "ROLLBACK TO SP_RUN" in cb, cb.index("SAVEPOINT SP_RUN") < cb.index("PKG_X.P_GET("))',
+  'OUT = {"BEGIN 1; END;": ["[U4-1] 오류 ORA-01013: user requested cancel"], "BEGIN 2; END;": ["V_2 열리지 않음 : ORA-01001"], "BEGIN 3; END;": ["V_2 ROWS = 3 , COLS = 2", "TOTAL_SEC = 0.10"]}',
+  'class V:', '    v = None', '    def getvalue(s): return s.v',
+  'class C:', '    q = []',
+  '    def execute(s, sql, **k):', '        if "NOTAB" in sql: raise RuntimeError("ORA-00942: table or view does not exist")', '        s.q = list(OUT.get(sql, []))',
+  '    def fetchone(s): return ("2026-12-03 00:00:00", "FP_MGR")', '    def fetchall(s): return [(1,)]', '    def var(s, t): return V()',
+  '    def callproc(s, name, a):', '        if name == "DBMS_OUTPUT.GET_LINE":', '            a[0].v = s.q.pop(0) if s.q else None; a[1].v = 0 if a[0].v is not None else 1',
+  'class T:', '    def rollback(s): pass', '    def close(s): pass',
+  'P.connect = lambda: (T(), C())',
+  'st = [dict(key="U0-0", sql="ALTER SESSION SET CURRENT_SCHEMA = FP_MGR", plsql=False), dict(key="U1", sql="SELECT 1 FROM DUAL", plsql=False), dict(key="U2", sql="SELECT 1 FROM NOTAB", plsql=False),',
+  '      dict(key="U4-1", sql="BEGIN 1; END;", plsql=True), dict(key="U4-2", sql="BEGIN 2; END;", plsql=True), dict(key="U4-3", sql="BEGIN 3; END;", plsql=True), dict(key="U9", sql="ROLLBACK", plsql=False)]',
+  'json.dump(dict(m, statements=st), io.open(os.path.join(d, "_statements.json"), "w", encoding="utf-8"))',
+  'rc = P.verify("DMF0045", "ui"); v = io.open(os.path.join(d, "UI_X_검증.txt"), encoding="utf-8").read()',
+  'fl = [x for x in v.split(NL) if x.startswith("[FAIL] ")]',
+  'print("V", rc, len(fl), ",".join(x.split()[1] for x in fl), "결과 : FAIL · 실패 3건" in v)'].join('\n')], { encoding: 'utf8', env: Object.assign({}, process.env, { PYTHONIOENCODING: 'utf-8' }) });
+const l5 = String(r5.stdout).trim().split(/\r?\n/).filter(x => /^(B|C|V) /.test(x)); const g5 = k => l5.find(x => x.startsWith(k + ' ')) || '';
+const e5 = String(r5.stdout || '').slice(-300) + String(r5.stderr || '').slice(-300);
+chk('일괄 파일: 블록 순서 = 쿼리 파일 순서, [U4-M*] 뺌, SPOOL <태그>_RESULT.log APPEND ~ SPOOL OFF, 스키마 고정만 오류 때 멈춤, PL/SQL 끝 /, 줄 끝 CRLF, _statements.json batch_file', g5('B') === 'B U0-0,U1,U4-1,U9 True True True 1 True True UI_X_일괄.sql 5', g5('B') || e5);
+chk('call_block: SAVEPOINT 뒤 호출, 커서 행 수, 커서 열리지 않음, 오류 줄 [키] 오류, ROLLBACK TO SP_RUN', g5('C') === 'C True True True True True True True True True', g5('C') || e5);
+chk('verify 실패 집계: 문장 오류 1, [키] 오류 줄 1, 커서 열리지 않음 1 = 실패 3건, 정상 블록 제외, 종료 코드 1', g5('V') === 'V 1 3 [U2],[U4-1],[U4-2] True', g5('V') || e5);
+// 2026-12-03 개선안 20261201172844_SELF: reply 자체 시험(perf_check.py --selftest, DB 접속 없음) 종료 코드 0 + ALL PASS
+const r6 = run(['--selftest']); const o6 = String(r6.stdout || '');
+chk('reply 자체 시험(--selftest): 종료 코드 0, ALL PASS', r6.status === 0 && /^ALL PASS\s*$/m.test(o6), '종료 코드 ' + r6.status + ', 시험 ' + (o6.match(/^PASS /mg) || []).length + '건 통과, 실패 ' + (o6.match(/^FAIL /mg) || []).length + '건' + (r6.status === 0 ? '' : ' ' + (o6.slice(-200) + String(r6.stderr || '').slice(-200)).replace(/\s*\r?\n\s*/g, ' / ').trim()));
 // 업무 만들기(임시 저장소, 단계는 시험용 node)
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'job-')); const vibeDir = path.join(root, '.vibe');
 const W = (rel, s) => { const f = path.join(root, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); return f; };

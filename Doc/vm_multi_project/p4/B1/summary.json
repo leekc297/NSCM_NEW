@@ -1,6 +1,7 @@
 {
   "bundle": "B1",
-  "started": "2026-12-03 01:58:16",
+  "started": "2026-12-04 07:21:48",
+  "ended": "2026-12-04 07:25:55",
   "order": [
     1,
     2,
@@ -8,8 +9,9 @@
     4,
     5
   ],
-  "ledger_changed_files": 183,
+  "ledger_changed_files": 185,
   "changed_files": [
+    "tools/Harness/verify/_tmp_new_sort.py",
     "tools/Harness/verify/a1_live.py",
     "tools/Harness/verify/ai_usage.py",
     "tools/Harness/verify/align_check.py",
@@ -101,6 +103,7 @@
     "tools/Harness/verify/gap267_setprice_run.py",
     "tools/Harness/verify/gen_candidate_scan.py",
     "tools/Harness/verify/gen_cleanup_spec.py",
+    "tools/Harness/verify/gen_expect.py",
     "tools/Harness/verify/gen_param_map.py",
     "tools/Harness/verify/gen_param_map_manual.py",
     "tools/Harness/verify/grid_absent_guard.py",
@@ -198,11 +201,67 @@
     {
       "gate": 1,
       "title": "VM 시험 run_all.js",
-      "pass": false,
+      "pass": true,
       "file": "gate1.json"
+    },
+    {
+      "gate": 2,
+      "title": "engine_selfcheck.py, inventory_check.py",
+      "pass": true,
+      "file": "gate2.json"
+    },
+    {
+      "gate": 3,
+      "title": "paths() 값 전후 비교",
+      "pass": false,
+      "file": "gate3.json"
+    },
+    {
+      "gate": 4,
+      "title": "Fact Pack 재생성 해시",
+      "pass": false,
+      "file": "gate4.json"
+    },
+    {
+      "gate": 5,
+      "title": "원장 재생성 행 비교",
+      "pass": true,
+      "file": "gate5.json"
     }
   ],
-  "pass": false,
-  "failed_gate": 1,
-  "ended": "2026-12-03 02:00:09"
+  "check_mode": true,
+  "merged": "확인 모드(--check)는 첫 실패에서 멈춤. 실패 뒤 남은 게이트를 하나씩 이어 돌려 합침(개선안 20261204031256_SELF). 앞 실행 요약 summary_g123.json",
+  "runs": [
+    {
+      "started": "2026-12-04 07:21:48",
+      "ended": "2026-12-04 07:24:30",
+      "gates": [
+        1,
+        2,
+        3
+      ],
+      "failed_gate": 3
+    },
+    {
+      "started": "2026-12-04 07:24:30",
+      "ended": "2026-12-04 07:25:19",
+      "gates": [
+        4
+      ],
+      "failed_gate": 4
+    },
+    {
+      "started": "2026-12-04 07:25:19",
+      "ended": "2026-12-04 07:25:55",
+      "gates": [
+        5
+      ],
+      "failed_gate": null
+    }
+  ],
+  "failed_gates": [
+    3,
+    4
+  ],
+  "pass": false
 }

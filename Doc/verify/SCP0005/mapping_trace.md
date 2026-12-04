@@ -1,11 +1,11 @@
-# 대조표 ↔ 검증 추적표 v2 — SCP0005 (AS-IS SCP0005) · 2026-11-30T23:11:36
+# 대조표 ↔ 검증 추적표 v2 — SCP0005 (AS-IS SCP0005) · 2026-12-03T18:17:24
 
 > 대조표의 **모든 행이 검증 대상**이다(제외·해당없음 행 = 사유 근거 검사 X-REASON). 행마다 카탈로그(`mapping_checks.csv`)가 정한 검사를 대상 단위 인스턴스로 묶어 판정한다.
 > **NOT_RUN** = 검사기 있음·이 대상 미실행 · **TODO** = 검사기 미구현(검증 엔진 구현 대상) · **BLOCKED** = 대조표 상태 미구현(구현 엔진 대상 — 구현 후 검증) · REVIEW = 판정필요
 
 - 대상: FE 대조표 39행 (nscm-fe\features\shipping\src\pages\distribution-route\__asis-mapping__.md) · AS-IS 액션 675행(진입점 + 전 문장) = **714행** → 검사 인스턴스 **560개**
 - 행 판정: FAIL 379 · 검증완료 223 · 미검증 81 · 해당없음 30 · 미구현 1
-- 인스턴스 결과: PASS 364 · NA 117 · FAIL 55 · ERROR 21 · WARN 3
+- 인스턴스 결과: PASS 361 · NA 117 · FAIL 55 · ERROR 23 · WARN 3 · REVIEW 1
 
 ## 검사별
 
@@ -52,7 +52,7 @@
 | G5 | 팝업 | 있음 | 14 | 0 | 0 | 0 | 0 | 11 | 0 | 0 | 0 | 0 | 팝업 조건 연동(인자) |
 | H6 | 팝업 | 있음 | 3 | 16 | 0 | 0 | 4 | 2 | 0 | 0 | 0 | 0 | 팝업 표준·열림 |
 | M3 | 팝업 | 있음 | 0 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 팝업 내부 기능(조회·CRUD) · 팝업 목록 행수(조회조건 변경 후 포함) |
-| M4 | 팝업 | 있음 | 15 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 팝업 선택값 반영 |
+| M4 | 팝업 | 있음 | 12 | 0 | 0 | 1 | 4 | 0 | 0 | 0 | 0 | 0 | 팝업 선택값 반영 |
 | G3 | 공통 기능 | 있음 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 조회조건 저장·복원 |
 | K4 | 공통 기능 | 있음 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 버튼 구성·조건별 노출 |
 | J2 | 권한 | 있음 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 권한별 버튼·기능 |
@@ -69,7 +69,7 @@
 | Cascade | 93 | 0 | 0 | 0 | 0 | 42 | 0 | 0 | 0 | 0 |
 | 편집·검증 | 55 | 4 | 0 | 0 | 8 | 28 | 0 | 0 | 0 | 0 |
 | CRUD | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 팝업 | 32 | 17 | 0 | 0 | 7 | 13 | 0 | 0 | 0 | 0 |
+| 팝업 | 29 | 17 | 0 | 1 | 9 | 13 | 0 | 0 | 0 | 0 |
 | 공통 기능 | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
 | 권한 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | DB 실행·접근 | 9 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 |
@@ -92,7 +92,7 @@
 - H2|ROW:R18 Insert/Delete — 행 집계 — 대조표 R18 Insert/Delete '`GridAction.addRow` / `removeRow(grid, true)`(신규만)' 의 H2 30요소: PASS:24 · FAIL:6 · FAIL 요소: PRIORITY / Priority — 원장 V-a4b02e55 COL (대조표 1행)
 - H6|ROW:ProgressForm — 행 집계 — 대조표 ProgressForm 'react-query isFetching(별도 팝업 불요)' 의 H6 22요소: FAIL:13 · ERROR:4 · PASS:3 · NA:2 · FAIL 요소: txtFromCountry / From Country — 원장 EG-b395018 (대조표 1행)
 - H2|ROW:COMMON:UC-07 — 행 집계 — 대조표 COMMON:UC-07 '필터 걸린 상태 재조회해도 조회되고 필터도 유지(rebindFilterColumns)' 의 H2 30요소: PASS:24 · FAIL:6 · FAIL 요소: PRIORITY / Priority — 원장 V-a4b02e55 COLUMN / 원장 (대조표 1행)
-- X-ROW|ENTRY:SCP0005_DistributionRoute.CheckValid — 진입점 집계 14검사 — FAIL:5 · ERROR:5 · PASS:3 · WARN:1 (대조표 41행)
+- X-ROW|ENTRY:SCP0005_DistributionRoute.CheckValid — 진입점 집계 14검사 — ERROR:5 · FAIL:5 · PASS:3 · WARN:1 (대조표 41행)
 - H2|COL:FROM_CITY — 원장 V-a15f8422 COLUMN / 원장 V-0810a59e ASIS / 원장 V-17e451a7 ASIS / 원장 V-06e7dec2 ASIS / 실측[T-44723d88]: FROM_CITY: 기존행 편집=true 표시 일치 · 신규행 편집=true 표시 일치 (대조표 5행)
 - H2|COL:TO_CITY — 원장 V-2c0c4c1d COLUMN / 원장 V-c099fa4f ASIS / 원장 V-e63ff383 ASIS / 원장 V-bc631885 ASIS / 원장 V-dc54eed4 ASIS / 실측[T-72999610]: TO_CITY: 기존행 편집=true 표시 일치 · 신규행 편집=t (대조표 6행)
 - H2|LEDGER:V-b4651880 — 원장 V-b4651880 (대조표 1행)
@@ -110,16 +110,16 @@
 - E4|LEDGER:V-4a0b6271 — 원장 V-4a0b6271 / 실측[T-2c4e7c8a]: MSG00265→MSG01273 · AS-IS btnEaxel_Upload('Upload') → btnEaxel_Upload_Click · SCP0005_DistributionRoute.cs:379(ExcelUploadForm2. (대조표 1행)
 - E4|MSG:MSG00265 — 원장 V-4a0b6271 ASIS (대조표 1행)
 - H6|LEDGER:V-718e1a16 — 원장 V-718e1a16 (대조표 1행)
-- X-ROW|ENTRY:SCP0005_DistributionRoute.btnFromSrch_Click — 진입점 집계 15검사 — PASS:9 · FAIL:4 · ERROR:1 · NA:1 (대조표 4행)
+- X-ROW|ENTRY:SCP0005_DistributionRoute.btnFromSrch_Click — 진입점 집계 15검사 — PASS:8 · FAIL:4 · ERROR:2 · NA:1 (대조표 4행)
 - H6|LEDGER:V-7cdbda05 — 원장 V-7cdbda05 (대조표 1행)
 - H6|LEDGER:V-616b4d31 — 원장 V-616b4d31 (대조표 1행)
-- X-ROW|ENTRY:SCP0005_DistributionRoute.btnToSrch_Click — 진입점 집계 15검사 — PASS:9 · FAIL:4 · ERROR:1 · NA:1 (대조표 4행)
+- X-ROW|ENTRY:SCP0005_DistributionRoute.btnToSrch_Click — 진입점 집계 15검사 — PASS:8 · FAIL:4 · ERROR:2 · NA:1 (대조표 4행)
 - H6|LEDGER:V-ac0769f6 — 원장 V-ac0769f6 (대조표 1행)
 - H6|COL:FROM_COUNTRY — 원장 V-cca901cb ASIS / 원장 V-c9dc5aa7 ASIS / 원장 EG-813457a4 팝업 실측 SCM0002_CitybyCountry CELL:FROM_COUNTRY BTN_ORDER / 원장 EG-545b85e8 팝업 실측 SCM0002_CitybyCountry CE (대조표 35행)
 - H6|COL:FROM_CITY — 원장 V-cca901cb ASIS / 원장 V-c9dc5aa7 ASIS / 원장 EG-e97f075b 팝업 실측 SCM0002_CitybyCountry CELL:FROM_CITY BTN_ORDER / 원장 EG-d6e1b619 팝업 실측 SCM0002_CitybyCountry CELL: (대조표 36행)
 - H6|COL:TO_CITY — 원장 EG-7b7aa573 팝업 실측 SCM0002_CitybyCountry CELL:TO_CITY BTN_ORDER / 원장 EG-5f3353a4 팝업 실측 SCM0002_CitybyCountry CELL:TO_CITY NO_COL / 원장 EG-728c8d4c 팝업 실측 SCM000 (대조표 5행)
 - H6|ENTRY:SCP0005_DistributionRoute.spdMain_CellDoubleClick — 원장 V-0e9099ba ASIS / 원장 V-4cfc72f5 ASIS / 원장 V-cca901cb ASIS / 원장 V-c9dc5aa7 ASIS (대조표 3행)
-- X-ROW|ENTRY:SCP0005_DistributionRoute.spdMain_CellDoubleClick — 진입점 집계 44검사 — PASS:19 · NA:12 · ERROR:7 · FAIL:6 (대조표 11행)
+- X-ROW|ENTRY:SCP0005_DistributionRoute.spdMain_CellDoubleClick — 진입점 집계 44검사 — PASS:18 · NA:12 · ERROR:7 · FAIL:6 · NOT_RUN:1 (대조표 11행)
 - H6|LEDGER:V-cca901cb — 원장 V-cca901cb (대조표 1행)
 - H6|LEDGER:V-c9dc5aa7 — 원장 V-c9dc5aa7 (대조표 1행)
 - M3|POPUP:SCP0005_DistributionRoutePopup — 원장 V-a46588cb ASIS / 실측[T-6d14c72c]: ROUTE_ID 더블클릭(r0) → 10초 동안 대화상자 0 · 서버 호출 0 · 편집기 없음 — 팝업 열리지 않음(AS-IS 더블클릭 팝업 SCP0005_DistributionRoutePopup) (대조표 8행)
@@ -127,7 +127,7 @@
 - X-ROW|ENTRY:SCP0005_DistributionRoutePopup.CreateSpread — 진입점 집계 1검사 — FAIL:1 (대조표 9행)
 - X-ROW|ENTRY:SCP0005_DistributionRoutePopup.DefineProperty — 진입점 집계 2검사 — PASS:1 · FAIL:1 (대조표 4행)
 - X-ROW|ENTRY:SCP0005_DistributionRoutePopup.Dispose — 진입점 집계 2검사 — PASS:1 · FAIL:1 (대조표 3행)
-- X-ROW|ENTRY:SCP0005_DistributionRoutePopup.FindButton — 진입점 집계 4검사 — PASS:2 · ERROR:1 · FAIL:1 (대조표 2행)
+- X-ROW|ENTRY:SCP0005_DistributionRoutePopup.FindButton — 진입점 집계 4검사 — PASS:2 · FAIL:1 · ERROR:1 (대조표 2행)
 - X-ROW|ENTRY:SCP0005_DistributionRoutePopup.FindData — 진입점 집계 6검사 — PASS:4 · ERROR:1 · FAIL:1 (대조표 16행)
 - X-ROW|ENTRY:SCP0005_DistributionRoutePopup.Form_Load — 진입점 집계 2검사 — PASS:1 · FAIL:1 (대조표 6행)
 - X-ROW|ENTRY:SCP0005_DistributionRoutePopup.InitSpread — 진입점 집계 30검사 — PASS:28 · FAIL:2 (대조표 13행)

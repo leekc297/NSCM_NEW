@@ -1,0 +1,662 @@
+{
+"batch-log": [
+1,
+1,
+0,
+22
+],
+"bod": [
+43,
+43,
+0,
+203
+],
+"bod-item": [
+0,
+0,
+0,
+34
+],
+"business-plan": [
+0,
+0,
+0,
+83
+],
+"capa": [
+29,
+25,
+0,
+97
+],
+"capa-line-assign": [
+6,
+4,
+1,
+114
+],
+"capa-line-master": [
+11,
+7,
+0,
+96
+],
+"capa-lob-report": [
+0,
+0,
+0,
+75
+],
+"capa-loss-plan": [
+32,
+24,
+0,
+177
+],
+"capa-mobility-it": [
+43,
+43,
+0,
+209
+],
+"capa-speed-plan": [
+40,
+16,
+0,
+334
+],
+"capa-teep-report": [
+65,
+21,
+0,
+223
+],
+"constraint-mgmt": [
+22,
+22,
+0,
+94
+],
+"constraint-of-shipment-qty": [
+0,
+0,
+0,
+41
+],
+"contribute-main": [
+0,
+0,
+0,
+55
+],
+"contribute-view": [
+0,
+0,
+0,
+21
+],
+"cust-fcst-waterfall": [
+29,
+29,
+0,
+111
+],
+"customer-fcst-upload": [
+3,
+0,
+0,
+39
+],
+"delegate": [
+5,
+5,
+0,
+43
+],
+"demand-exception": [
+5,
+5,
+0,
+72
+],
+"demand-group-master": [
+7,
+3,
+0,
+43
+],
+"demand-manager": [
+0,
+0,
+0,
+46
+],
+"demand-plan-waterfall": [
+20,
+20,
+0,
+399
+],
+"distribution-route": [
+4,
+3,
+0,
+39
+],
+"dmf0052": [
+22,
+22,
+0,
+55
+],
+"dynamic-query": [
+4,
+4,
+0,
+25
+],
+"ending-inventory": [
+0,
+0,
+0,
+24
+],
+"erp-edi-master": [
+0,
+0,
+0,
+44
+],
+"etc-sales-reports": [
+14,
+14,
+0,
+154
+],
+"forecast-price": [
+60,
+60,
+0,
+311
+],
+"formation": [
+0,
+0,
+0,
+45
+],
+"global-psi": [
+25,
+25,
+0,
+129
+],
+"global-psi-elec": [
+25,
+20,
+0,
+113
+],
+"global-psi-report": [
+9,
+9,
+0,
+63
+],
+"group-code-management": [
+3,
+3,
+0,
+39
+],
+"group-user": [
+0,
+0,
+0,
+7
+],
+"integration-psi": [
+0,
+0,
+0,
+20
+],
+"inventory-raw": [
+1,
+0,
+1,
+21
+],
+"inventory-trend": [
+0,
+0,
+0,
+37
+],
+"line-master": [
+5,
+5,
+0,
+82
+],
+"long-term-stock": [
+0,
+0,
+0,
+22
+],
+"lookup": [
+0,
+0,
+0,
+20
+],
+"master-validation": [
+7,
+7,
+0,
+22
+],
+"mdm-class-master": [
+3,
+3,
+0,
+36
+],
+"metal-link-price": [
+17,
+17,
+0,
+202
+],
+"mkt-fcst": [
+68,
+68,
+0,
+449
+],
+"mkt-fcst-comparison": [
+24,
+24,
+0,
+121
+],
+"nn-master-mapping": [
+0,
+0,
+0,
+24
+],
+"operation-lt": [
+0,
+0,
+0,
+48
+],
+"opt-capa": [
+26,
+20,
+0,
+273
+],
+"outsourcing-capacity": [
+2,
+2,
+0,
+24
+],
+"plan-activity-mgmt": [
+7,
+4,
+0,
+33
+],
+"plan-control": [
+24,
+21,
+3,
+181
+],
+"plan-group-dashboard": [
+0,
+0,
+0,
+13
+],
+"plan-group-master": [
+0,
+0,
+0,
+28
+],
+"plan-management": [
+4,
+4,
+0,
+60
+],
+"plant-site": [
+3,
+3,
+0,
+60
+],
+"production-plan": [
+0,
+0,
+0,
+37
+],
+"production-plan-fix": [
+14,
+14,
+0,
+60
+],
+"production-plan-line": [
+0,
+0,
+0,
+41
+],
+"production-plan-waterfall": [
+49,
+49,
+0,
+174
+],
+"project-list": [
+5,
+5,
+0,
+102
+],
+"project-master": [
+7,
+7,
+0,
+104
+],
+"project-reg": [
+7,
+7,
+0,
+115
+],
+"project-route": [
+2,
+2,
+0,
+44
+],
+"project-route-electrode": [
+2,
+2,
+0,
+50
+],
+"project-route-warranty": [
+2,
+2,
+0,
+52
+],
+"safety-stock": [
+6,
+6,
+0,
+63
+],
+"sales-future-price": [
+0,
+0,
+0,
+122
+],
+"sales-future-price-01": [
+0,
+0,
+0,
+130
+],
+"sales-monitoring": [
+4,
+0,
+0,
+70
+],
+"sales-plan": [
+111,
+111,
+0,
+686
+],
+"sales-reports": [
+40,
+40,
+0,
+244
+],
+"sales-site-priority": [
+0,
+0,
+0,
+47
+],
+"scheduled-receipt-information": [
+6,
+6,
+0,
+85
+],
+"scp-bom": [
+7,
+7,
+0,
+79
+],
+"scp-bom-elec": [
+7,
+7,
+0,
+64
+],
+"scp-if-blocking": [
+12,
+12,
+0,
+41
+],
+"shipment-allo-report": [
+0,
+0,
+0,
+10
+],
+"shipment-change-history": [
+34,
+34,
+0,
+112
+],
+"shipment-change-request": [
+9,
+4,
+0,
+107
+],
+"shipment-change-request-confirm": [
+7,
+3,
+0,
+58
+],
+"shipment-change-request-confirm-ssp0003": [
+0,
+0,
+0,
+32
+],
+"shipment-change-request-plan": [
+16,
+0,
+0,
+142
+],
+"shipment-lot-size": [
+0,
+0,
+0,
+42
+],
+"shipment-master-electrode": [
+5,
+5,
+0,
+168
+],
+"shipment-model-pic": [
+16,
+16,
+0,
+93
+],
+"shipment-plan": [
+60,
+60,
+0,
+274
+],
+"shipment-plan-auto-ess": [
+42,
+40,
+0,
+183
+],
+"shipment-plan-confirm-detail": [
+3,
+3,
+0,
+37
+],
+"shipment-plan-electrode": [
+87,
+87,
+0,
+226
+],
+"shipment-plan-fg": [
+4,
+4,
+0,
+134
+],
+"shipment-plan-fix": [
+5,
+5,
+0,
+50
+],
+"shipment-plan-mobility-it": [
+0,
+0,
+0,
+23
+],
+"shipment-plan-semi": [
+1,
+1,
+0,
+59
+],
+"shipment-request": [
+30,
+30,
+0,
+115
+],
+"shipment-request-semi": [
+34,
+34,
+0,
+191
+],
+"shipment-request-ssp0046": [
+33,
+33,
+0,
+115
+],
+"shipment-requestor-pic": [
+1,
+1,
+0,
+55
+],
+"shipment-semi-dept-day": [
+11,
+11,
+0,
+116
+],
+"shipment-working-day": [
+28,
+0,
+2,
+118
+],
+"shipment-working-day-osp": [
+25,
+25,
+0,
+91
+],
+"stock-osp": [
+18,
+18,
+0,
+104
+],
+"tact-time": [
+2,
+2,
+0,
+40
+],
+"validation-shipment-result": [
+0,
+0,
+0,
+21
+],
+"warehouse-capacity": [
+7,
+7,
+0,
+31
+],
+"waterfall-shipment-plan-fg": [
+29,
+29,
+0,
+159
+],
+"waterfall-shipment-plan-semi": [
+0,
+0,
+0,
+0
+],
+"workbench": [
+16,
+16,
+0,
+198
+],
+"working-time": [
+37,
+37,
+0,
+123
+]
+}

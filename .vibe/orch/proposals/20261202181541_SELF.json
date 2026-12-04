@@ -3,7 +3,7 @@
   "at": "2026-12-02T18:15:41+09:00",
   "ms": 1796202941656,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/harness/verify/ene_reuse.py|필수조건자동채움행이지난번해당없음na이면화면소스와검사엔진이그대로여도전체재측",
   "title": "사용자 지시 R355 같은 문제: tools/Harness/verify/e2e_reuse.py:309 필수 조건 자동 채움 행이 지난번 해당없음(NA)이면 화면 소스와 검사엔진이 그대로여도 전체 재측정함. 같은 파일 OK_RES = ('PASS', 'NA')(32",
   "evidence": "규칙 R355 \"CheckList 재사용 조건은 해당없음 결과도 PASS 와 같이 화면 소스와 검사엔진이 바뀌지 않았으면 재사용함\" (원래 지시 2026-12-02 17:04 \"NA 도 재사용 유지해주세요\") · tools/Harness/verify/e2e_reuse.py:309 if req and (req.get('result') or '') != 'PASS':",
@@ -18,7 +18,62 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T15:28:19+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T15:29:52+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4462, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 15:27:05), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1528"
+    },
+    {
+      "at": "2026-12-03T15:29:57+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 15:31:38",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-03T15:35:36+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4462, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03 15:35:39",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203153537_SELF"
+    },
+    {
+      "at": "2026-12-03T15:35:39+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js (node tools/VibeManager/test/run_all.js 는 묶음 안 다른 안의 편집이 섞이므로)"
+    },
+    {
+      "at": "2026-12-03T15:35:39+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 2026-12-03 15:31:15 · python -m py_compile tools/Harness/verify/e2e_reuse.py 통과 · python -u tools/Harness/verify/e2e_reuse.py --selftest 반영 전 26건 PASS 'ALL PASS' → 반영 뒤 28건 PASS 'ALL PASS'(추가: 'PASS 필수 조건 자동 채움 행 NA = 재사용', 'PASS 필수 조건 자동 채움 행 FAIL = 전부 재측정') · run_all.js 는 지시로 미실행(blocked) · 변경 4개 파일 · 대상 목록 밖 변경 1개: Doc/verify/_vq/INDEX.csv",
+      "log": ".vibe\\logs\\2026-12-03T15-30-00_20261202181541SELF_claude_orch.log",
+      "sec": 91,
+      "costUsd": 0.7126224,
+      "files": [
+        "Doc/verify/_vq/INDEX.csv",
+        "tools/Harness/verify/e2e_reuse.py",
+        "_artifacts/_diagnostics/vmo_20261203152628/apply.py",
+        "_artifacts/_diagnostics/vmo_20261203152628/inspect.py"
+      ]
+    },
+    {
+      "at": "2026-12-03T15:45:07+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-03T15:34:03+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
   "plain": {
     "what": "CheckList 재사용 조건은 해당없음 결과도 PASS 와 같이 화면 소스와 검사엔진이 바뀌지 않았으면 재사용함 규칙을 tools/Harness/verify/e2e_reuse.py 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -28,5 +83,72 @@
   "check": "S13",
   "selfKey": "S13|R355|tools/Harness/verify/e2e_reuse.py",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261202174945_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796279294079,
+  "autoFp": "e7a85d302e",
+  "applyStartMs": 1796279397997,
+  "aiEndMs": 1796279492192,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "node tools/VibeManager/test/run_all.js 는 묶음 안 다른 안의 편집이 섞이므로 실행하지 않음(지시: 전체 시험은 묶음 마지막 VMO 게이트가 1회 실행). 웹뷰 파일 아님(Python 파일)이라 t_webview_syntax.js 해당 없음. 대신 고친 파일 검사 실행: python -m py_compile tools/Harn",
+      "status": "closed",
+      "at": "2026-12-03T15:31:38+09:00",
+      "closedAt": "2026-12-03T15:45:07+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-03T15:34:03+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-03T15:31:38+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4462, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1528",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796279736624,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "node tools/VibeManager/test/run_all.js 는 묶음 안 다른 안의 편집이 섞이므로 실행하지 않음(지시: 전체 시험은 묶음 마지막 VMO 게이트가 1회 실행). 웹뷰 파일 아님(Python 파일)이라 t_webview_syntax.js 해당 없음. 대신 고친 파일 검사 실행: python -m py_compile tools/Harness/verify/e2e_reuse.py 통과, python -u tools/Harness/verify/e2e_reuse.py --selftest 반영 전 26/26 PASS → 반영 뒤 28/28 PASS 'ALL PASS'"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/e2e_reuse.py"
+    ],
+    "verify_result": "2026-12-03 15:31:15 · python -m py_compile tools/Harness/verify/e2e_reuse.py 통과 · python -u tools/Harness/verify/e2e_reuse.py --selftest 반영 전 26건 PASS 'ALL PASS' → 반영 뒤 28건 PASS 'ALL PASS'(추가: 'PASS 필수 조건 자동 채움 행 NA = 재사용', 'PASS 필수 조건 자동 채움 행 FAIL = 전부 재측정') · run_all.js 는 지시로 미실행(blocked)",
+    "note": "312행 조건 != 'PASS' → not in OK_RES. 사유 문구 '지난 판정 PASS 아님' → 'PASS·NA 아님' 3곳(347, 484, 497행). 자기 시험에 필수 조건 행 NA 재사용, FAIL 전부 재측정 2건 추가. 레드 확인(옛 코드로 NA 사례 실패)은 돌리지 않음. 코드상 옛 조건은 NA 행에서 all_why 를 넣고 reuse 를 비운 채 바로 반환하므로 새 NA 사례는 실패함. tools 검색은 시간 제한으로 끝까지 못 돌았고, 나온 결과에서 이 문구를 쓰는 VM 코드 없음. 같은 문구가 tools/Harness/verify/prereq.py:277 에도 있으나 이번 대상 밖이라 고치지 않음.",
+    "followups": [
+      {
+        "title": "prereq.py 사유 문구도 PASS·NA 기준과 맞는지 확인",
+        "evidence": "tools/Harness/verify/prereq.py:277 return f\"지난 판정 PASS 아님 {len(lb)}행(...)\"",
+        "targets": [
+          "tools/Harness/verify/prereq.py"
+        ],
+        "before_after": "lb 가 OK_RES(PASS, NA) 밖 행만 세면 문구를 'PASS·NA 아님'으로 맞춤. PASS 만 기준이면 R355 와 같은 문제라 조건도 not in ('PASS','NA') 로 바꿈",
+        "verify": "python -u tools/Harness/verify/prereq.py --selftest(있으면). 반영 전 미측정",
+        "rollback": "tools/Harness/verify/prereq.py.bak_<날짜>",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202181541_SELF"
 }

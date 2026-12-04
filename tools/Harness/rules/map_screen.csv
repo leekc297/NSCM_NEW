@@ -1,23 +1,22 @@
 ﻿asis_id,tobe_id,title,stage,module,source
 SCM0008,SYS0011,Auth Request,1ST,Common,xlsx
 SCM0009,SYS0012,Auth Approval,1ST,Common,xlsx
-GSCM_USERINFO,SYS0002,User,1ST,Common,xlsx
+GSCM_USERINFO,SYS0002,User,1ST,Common,manual
 GSCM_GROUPUSERINFO,SYS0014,Group User,1ST,Common,xlsx
 SCM0003,SYS0010,Lookup,1ST,Common,xlsx
 SCM0005,SYS0013,Dynamic Query List,1ST,Common,xlsx
-SCP0014,SCP0014,Plan Problem,1ST,Common,xlsx
-신규,SYS0022,OLAP,신규,Common,xlsx
-GSCM_PROGRAMINFO,SYS0015,Program,1ST,Common,xlsx
+SCP0014,SCP0014,Plan Problem,1ST,Common,manual
+신규,SYS0022,OLAP,신규,Common,manual
+GSCM_PROGRAMINFO,SYS0015,Program,1ST,Common,manual
 GSCM_MENUITEMINFO,SYS0003,Menu,1ST,Common,xlsx
 GSCM_GROUPINFO,SYS0007,Group,1ST,Common,xlsx
 GSCM_GROUPMENUAUTH,SYS0008,Group Menu,1ST,Common,xlsx
-GSCM_BASECODE,SYS0016,Code,1ST,Common,xlsx
-GSCM_MESSAGEINFO,GSCM_MESSAGEINFO,Message,1ST,Common,xlsx
+GSCM_BASECODE,GSCM_BASECODE,Code,1ST,Common,manual
+GSCM_MESSAGEINFO,GSCM_MESSAGEINFO,Message,1ST,Common,manual
 SYS0001,SYS0001,Message,신규,Common,xlsx
-SYS0002,SYS0002,Term,1ST,Common,xlsx
 SCM0004,SYS0004,UI Category Setup,1ST,Common,xlsx
 SCM0006,SYS0017,Mail Setup,1ST,Common,xlsx
-SCM0010,SYS0018,Notice Setup,1ST,Common,xlsx
+SCM0010,SYS0016,Notice Setup,1ST,Common,manual
 SCM0016,SYS0019,Batch Log,1ST,Common,xlsx
 SCM0007,SYS0020,SMS Setup,1ST,Common,xlsx
 SCM0019,SYS0021,SCP IF Blocking,1ST,Common,xlsx
@@ -37,12 +36,12 @@ DMF0014,DMF0014,Customer FCST Upload,1ST,DM,xlsx
 DMF0042,DMF0042,Business Plan,1ST,DM,xlsx
 DMF0044,DMF0044,Sales Reports,1ST,DM,xlsx
 DMF0049,DMF0049,ETC Sales Reports,1ST,DM,xlsx
-DMF0081,DMF0081,MKT FCST (Auto),1ST,DM,xlsx
+DMF0081,DMF0081,MKT FCST (Auto),1ST,DM,manual
 DMF0074,DMF0074,Metal Link Price,1ST,DM,xlsx
 DMF0082,DMF0082,Fcst&Price MGMT,1ST,DM,xlsx
 DMF0035,DMF0035,MKT FCST Waterfall,1ST,DM,xlsx
-DMF0022,DMF0022,Sales Plan Waterfall,1ST,DM,xlsx
-DMF0051,DMF0051,Biz Plan Waterfall,1ST,DM,xlsx
+DMF0022,DMF0022,Sales Plan Waterfall,1ST,DM,manual
+DMF0051,DMF0051,Biz Plan Waterfall,1ST,DM,manual
 DMF0040,DMF0040,MKT FCST Comparison,1ST,DM,xlsx
 DMF0068,DMF0068,Demand Manager,1ST,DM,xlsx
 DMF0053,DMF0053,Customer FCST Waterfall,1ST,DM,xlsx

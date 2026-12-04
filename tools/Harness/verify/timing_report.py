@@ -10,6 +10,8 @@
 사용:
   python tools/Harness/verify/timing_report.py SCP0016            # 가장 최근 실행
   python tools/Harness/verify/timing_report.py SCP0016 --all      # 기록된 실행 전부(실행별)
+  python tools/Harness/verify/timing_report.py SCP0028,SSP0014 --compare "2026-12-01 20:09:04" latest
+                                       # 두 run_at 의 단계, 시험(측정 구간), waitWhy 합 비교(2026-12-03 개선안 20261202073002_SELF)
 주의: wait(고정 대기)·miss(시간초과로 끝난 탐침)는 open·search 안의 것과 겹친다. miss 는 Promise.race 에서 진 쪽도 잡혀
       실제 시간을 쓰지 않은 것이 섞일 수 있다(후보 위치로만 읽는다).
 """
@@ -221,11 +223,125 @@ def llm_part(d, windows):
             print(f"    {g['ms'] / 60000:5.1f}분  {k} {g['n']}건(캐시 {g['cached']}) · 처음 시작 {fmt_ms(g['t0'])} · 마지막 끝 {fmt_ms(g['t1'])}")
 
 
+CMP_STAGES = ('pre', 'facts', 'static', 'e2e', 'eg', 'diff', 'post')
+CMP_MEASURE = 'checklist:측정(전체)'
+CMP_WHY = ('rows', 'noResp', 'empty', 'knownEmpty')
+
+
+def cmp_group(t):
+    """시험 구분: e2e = _verify, _trace, _snap · eg = eg_* · 화면 열기 확인 = 나머지(_open)"""
+    f = t.get('file') or ''
+    return 'e2e' if f in ('_verify.spec.ts', '_trace.spec.ts', '_snap.spec.ts') else 'eg' if f.startswith('eg_') else '화면 열기 확인'
+
+
+def cmp_run(d, ra):
+    """2026-12-03 개선안 20261202073002_SELF: run_at 1회 값(4화면 속도 분석 문서 정의와 같음).
+    측정 구간 = run_at ~ run_at + 측정(전체) 초 · _test_timing.jsonl at(UTC) + 9시간 · 임시 시험(_tmp*) 뺌"""
+    p = os.path.join(d, '_timing.csv')
+    with open(p, encoding='utf-8-sig') as f:
+        rows = [r for r in csv.DictReader(f) if r['run_at'] == ra]
+    if not rows:
+        return None
+    st = collections.Counter()
+    for r in rows:
+        st[r['stage']] += float(r['sec'] or 0)
+    t0 = datetime.datetime.strptime(ra, '%Y-%m-%d %H:%M:%S')
+    t1 = t0 + datetime.timedelta(seconds=st[CMP_MEASURE])
+    tests = []
+    tp = os.path.join(d, '_test_timing.jsonl')
+    if os.path.exists(tp):
+        with open(tp, encoding='utf-8') as f:
+            for ln in f:
+                try:
+                    t = json.loads(ln)
+                    at = datetime.datetime.strptime(str(t['at'])[:19], '%Y-%m-%dT%H:%M:%S') + datetime.timedelta(hours=9)
+                except (ValueError, KeyError, TypeError):
+                    continue
+                if t0 <= at <= t1 and not str(t.get('file') or '').startswith('_tmp'):
+                    tests.append(t)
+    g = collections.OrderedDict()
+    for t in tests:
+        k = (cmp_group(t), '읽기 작업자' if t.get('phase') == 'read' else '순차' if t.get('phase') == 'serial' else str(t.get('phase')))
+        v = g.setdefault(k, collections.Counter())
+        v['시험 수'] += 1
+        v['실패, 시간 초과'] += 1 if t.get('status') in ('failed', 'timedOut') else 0
+        ms = t.get('ms') or {}
+        v['시험 소요 합'] += ms.get('total', 0)   # ms 로 더하고 출력 때 1000 으로 나눔(문서 값과 같은 반올림)
+        v['로그인'] += ms.get('login', 0)
+        v['화면 열기'] += ms.get('open', 0)
+        v['조회 횟수'] += (t.get('n') or {}).get('search', 0)
+        v['조회 소요'] += ms.get('search', 0)
+    w = collections.OrderedDict()
+    for why in CMP_WHY:
+        for cap in (None, True):
+            if why in ('empty', 'knownEmpty') and cap:
+                continue
+            q = [x for t in tests for x in (t.get('waitWhy') or []) if x.get('why') == why and (cap is None or x.get('capHit') == cap)]
+            w[why + ('(상한까지)' if cap else '')] = (len(q), sum(float(x.get('sec') or 0) for x in q))
+    w['대기 기록 빠진 건수'] = (sum(t.get('waitWhyDrop', 0) for t in tests), None)
+    return {'stage': st, 'measure': st[CMP_MEASURE], 'tests': g, 'why': w, 'n': len(tests)}
+
+
+def compare_part(mid, d, ra, rb):
+    """두 run_at 의 단계 소요(_timing.csv) · 시험 소요(측정 구간) · 대기 원인(waitWhy) 합을 나란히 출력. 값 = 기록 합(초)"""
+    if not os.path.exists(os.path.join(d, '_timing.csv')):
+        print('  (_timing.csv 없음)')
+        return 1
+    with open(os.path.join(d, '_timing.csv'), encoding='utf-8-sig') as f:
+        runs = sorted({r['run_at'] for r in csv.DictReader(f)})
+    pick = lambda x: (runs[-1] if x == 'latest' else runs[-2] if x == 'prev' and len(runs) > 1 else x)
+    ra, rb = pick(ra), pick(rb)
+    A, B = cmp_run(d, ra), cmp_run(d, rb)
+    miss = [x for x, v in ((ra, A), (rb, B)) if v is None]
+    if miss:
+        print(f"  (_timing.csv 에 run_at {', '.join(miss)} 기록 없음 · 최근 {', '.join(runs[-4:])})")
+        return 1
+    f1 = lambda x: f"{x:.1f}"
+    dd = lambda a, b: f"{b - a:+.1f}"
+    print(f"■ 비교 {mid} 전 {ra} → 후 {rb} (초)")
+    for x, v in ((ra, A), (rb, B)):
+        if not v['measure']:
+            print(f"  ({x} 측정(전체) 기록 없음 · 측정 구간 시험 0건으로 셈)")
+    print('  [단계 소요, _timing.csv]')
+    for k in CMP_STAGES:
+        print(f"    {k:8s} {f1(A['stage'][k]):>9s} → {f1(B['stage'][k]):>9s} ({dd(A['stage'][k], B['stage'][k])})")
+    sa, sb = sum(A['stage'][k] for k in CMP_STAGES), sum(B['stage'][k] for k in CMP_STAGES)
+    print(f"    단계 합   {f1(sa):>9s} → {f1(sb):>9s} ({dd(sa, sb)})")
+    print(f"    측정(전체) {f1(A['measure']):>8s} → {f1(B['measure']):>9s} ({dd(A['measure'], B['measure'])})")
+    print(f"  [시험 소요, 측정 구간 · 시험 {A['n']}건 → {B['n']}건]")
+    cols = ('시험 수', '실패, 시간 초과', '시험 소요 합', '로그인', '화면 열기', '조회 횟수', '조회 소요')
+    for k in list(A['tests']) + [k for k in B['tests'] if k not in A['tests']]:
+        a, b = A['tests'].get(k, collections.Counter()), B['tests'].get(k, collections.Counter())
+        print(f"    {k[0]} {k[1]}: " + ' · '.join(
+            f"{c} {a[c]:g} → {b[c]:g}" if c in ('시험 수', '실패, 시간 초과', '조회 횟수') else f"{c} {f1(a[c] / 1000)} → {f1(b[c] / 1000)}" for c in cols))
+    print('  [대기 원인 합, 측정 구간 waitWhy · 건수와 초]')
+    for k, (n, s) in A['why'].items():
+        n2, s2 = B['why'][k]
+        print(f"    {k}: {n} → {n2}건" if s is None else f"    {k}: {n}건 {f1(s)} → {n2}건 {f1(s2)} ({dd(s, s2)})")
+    return 0
+
+
 def main():
-    a = [x for x in sys.argv[1:] if not x.startswith('--')]
+    argv = sys.argv[1:]
+    cmp = None
+    if '--compare' in argv:
+        i = argv.index('--compare')
+        cmp = argv[i + 1:i + 3]
+        argv = argv[:i] + argv[i + 3:]
+        if len(cmp) < 2:
+            print('  --compare 전_run_at 후_run_at (latest, prev 사용 가능)')
+            return 2
+    a = [x for x in argv if not x.startswith('--')]
     if not a:
         print(__doc__)
         return 2
+    if cmp:
+        rc = 0
+        for mid in [x.strip().upper() for x in a[0].split(',') if x.strip()]:
+            d = os.path.join(ROOT, 'Doc', 'verify', mid)
+            print(f"== CheckList 시간 비교 {mid} ({os.path.relpath(d, ROOT)})")
+            rc = compare_part(mid, d, cmp[0], cmp[1]) or rc
+        return rc
     mid = a[0].upper(); every = '--all' in sys.argv
     d = os.path.join(ROOT, 'Doc', 'verify', mid)
     print(f"== CheckList 시간 집계 {mid} ({os.path.relpath(d, ROOT)})")

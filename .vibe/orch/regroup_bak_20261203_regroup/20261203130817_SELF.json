@@ -1,0 +1,29 @@
+{
+  "id": "20261203130817_SELF",
+  "at": "2026-12-03T13:08:17+09:00",
+  "ms": 1796270897256,
+  "source": "self",
+  "status": "pending",
+  "sig": "improve_discover_ignore.csv 가린 건수 n 예외 행 n건 추가 정리",
+  "title": "improve_discover_ignore.csv 가린 건수 0 예외 행 6건 추가 정리",
+  "evidence": "2026-12-03 13:04:58 scan(3) ignore_zero 6/11. ENGINE_MASTER '미구현: 데이터전제 행 1단계 재측정' = _ENGINE_MASTER.md:1863(탐지 범위 1865~2014줄 밖). session:f9277565 '로그 테이블에 행이 남았는지는' = 2026-11-30 11:15 문장(최근 3일 기준 2026-11-30 13:03 이전). session:0af975be 3행, session:8a8d6c8b 1행 = session_work.json 같은 세션 문장 8건, 4건 중 일치 0건",
+  "targets": [
+    "tools/Harness/rules/improve_discover_ignore.csv"
+  ],
+  "before_after": "전: 가린 건수 0 행 6건. 후: 기간이 지난 행 6건을 뺌",
+  "verify": "python tools/Harness/verify/improve_discover.py --selftest ALL PASS. 지금 잰 값은 scan(3) ignore_zero 6/11, totals D1 2·D2 2·D4 1·D7 9. 이 안의 변경만으로 기대하는 값은 ignore_zero 0/5, totals 그대로",
+  "rollback": "improve_discover_ignore.csv 를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201135538_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796288491888,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

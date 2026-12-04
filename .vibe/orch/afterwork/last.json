@@ -1,6 +1,6 @@
 {
- "at": "2026-12-02 14:04:00",
- "ms": 1796187840078,
+ "at": "2026-12-03 13:50:42",
+ "ms": 1796273442056,
  "events": [
   {
    "type": "chain.end",
@@ -16,27 +16,23 @@
   }
  ],
  "scan": {
-  "items": 141,
-  "at": "2026-12-02 04:33:44"
+  "items": 137,
+  "at": "2026-12-03 13:46:52"
  },
  "diag": {
-  "skipped": true,
-  "why": "새 항목 없음",
+  "busy": true,
   "added": 0,
   "dups": 0,
   "ledger": {
-   "skipped": true,
-   "why": "새 항목 없음"
+   "busy": true
   },
   "sessionWork": {
    "areas": {
     "LOCKFACTS": {
-     "skipped": true,
-     "why": "진단 간격 전"
+     "busy": true
     },
     "DISCOVER": {
-     "skipped": true,
-     "why": "진단 간격 전"
+     "busy": true
     },
     "FORMSCEN": {
      "skipped": true,
@@ -52,38 +48,32 @@
     },
     "CHKSPEED": {
      "skipped": true,
-     "why": "진단 간격 전"
+     "why": "새 항목 없음"
     },
     "GENCAND": {
      "skipped": true,
-     "why": "진단 간격 전"
+     "why": "새 항목 없음"
     },
     "VERIFY": {
-     "skipped": true,
-     "why": "진단 간격 전"
+     "busy": true
     }
    },
    "added": 0,
    "dups": 0,
    "work": {
-    "skipped": true,
-    "why": "진단 간격 전"
+    "busy": true
    }
   },
   "ok": false,
-  "busy": false
+  "skipped": false
  },
  "consult": {
-  "ok": true,
-  "added": 5,
-  "dups": 0,
-  "file": ".vibe/orch/consult/20261202_141411.md"
+  "skipped": "BATCH JOB B20261203_045209(보완) 진행 중. 다음 주기에 다시 확인",
+  "queued": 0
  },
  "consultMs": 1796187840078,
  "apply": {
-  "id": "20261202133646_SELF",
-  "ok": true,
-  "status": "applied"
+  "skipped": "반영 중"
  },
  "ok": true
 }

@@ -3,7 +3,7 @@
   "at": "2026-12-02T06:57:58+09:00",
   "ms": 1796162278832,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "재진단 기준 구조 개선안 효력 시각 orch ladder update",
   "title": "반복 수정 묶음 재진단 기준을 앞선 구조 개선안의 효력 시각으로 맞춤(L4 판정과 같은 시각)",
   "evidence": "orch-ladder.js:243-244, 206-209. stats.json kindDays.defect(orch-selfcheck.js) 12-01 3, 12-02 2. 20261130114449_SELF effectiveAt 2026-12-01T08:59:55. CHANGELOG.md 785, 857, 1020줄 · 진단 사다리 묶음 L3|edits|orch-selfcheck.js",
@@ -31,7 +31,56 @@
   "levelWhy": "orch-selfcheck.js 묶음이 앞선 진단 1회 뒤 같은 원인으로 다시 열림. 5건 중 1건은 앞선 안 자신의 절, 1건은 효력 전 절. 재진단 기준이 바뀌어 core 로 표시",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T13:23:09+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T13:25:25+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 13:18:46), 정의 정합 통과, 문장 규칙 위반 3, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1323"
+    },
+    {
+      "at": "2026-12-03T13:25:30+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T13:38:21+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 186/186개 파일 통과(PASS 4402, FAIL 0), 정의 정합 통과, 문장 규칙 위반 3 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-ladder.js"
+    },
+    {
+      "at": "2026-12-03T13:38:21+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 13:27:04 반영 전 t_orch_ladder.js PASS 97, FAIL 0, 종료 0 → 2026-12-03 13:28:43 반영 뒤 node --check orch-ladder.js, t_orch_ladder.js 통과(SYNTAX_OK), t_orch_ladder.js PASS 101(추가 4건 포함), FAIL 0, 종료 0. t_orch_ladder_recur_time.js PASS 22, FAIL 0, 종료 0. python tools/Docs/doc_style.py tools/VibeManag · 변경 18개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-jarvis.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-03T13-25-31_20261202065758SELF_claude_orch.log",
+      "sec": 226,
+      "costUsd": 1.5844213,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "Doc/_doc_style/orch-jarvis.js.style.csv",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/vm_multi_project/p1/constants_scope.csv",
+        "tools/VibeManager/chain-runner.js",
+        "tools/VibeManager/orch-afterwork.js",
+        "tools/VibeManager/orch-dict.js",
+        "tools/VibeManager/orch-jarvis.js",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/orch-recursig.js",
+        "tools/VibeManager/package.json",
+        "tools/VibeManager/server-service.js",
+        "tools/VibeManager/test/t_chain_runner.js",
+        "tools/VibeManager/test/t_orch_afterwork.js",
+        "tools/VibeManager/test/t_orch_ladder.js",
+        "tools/VibeManager/test/t_run_end.js",
+        "tools/VibeManager/test/t_afterwork_joblabel.js",
+        "tools/VibeManager/test/t_orch_recursig.js"
+      ]
+    }
+  ],
   "plain": {
     "what": "고친 직후의 기록까지 새 결함으로 세어 같은 파일을 다시 진단하던 것을, 고친 내용이 적용된 다음 날부터의 결함만 세도록 바꿈",
     "risk": "적용되기 전에 난 다른 결함은 재진단 계기가 되지 않음. 7일 건수 표시에는 남음",
@@ -69,5 +118,52 @@
     "tools/VibeManager/test/t_orch_usercheck.js",
     "tools/VibeManager/test/t_orch_worklist.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796271760305,
+  "autoFp": "2abeaf9635",
+  "applyStartMs": 1796271930715,
+  "aiEndMs": 1796272158013,
+  "verifyJudge": {
+    "at": "2026-12-03T13:29:24+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 186/186개 파일 통과(PASS 4402, FAIL 0), 정의 정합 통과, 문장 규칙 위반 3 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼"
+  },
+  "selfTag": "20261203_self1323",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-ladder.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1796272701513,
+  "synced": [
+    "orch-ladder.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_ladder.js tools/VibeManager. 반영 전 시험 추가 직후 실행: 효력 기준 ① FAIL, ② PASS, ③ FAIL, ④ PASS(①은 개선안 예상대로 5건 ≥ 4 라 진단 목록에 들어감). 반영 뒤: 효력 기준 ① PASS(진단 목록에 없음, wait, '새 결함 2건(기준 4)'), ② PASS(12-02, 12-03 합 4건 = 진단 목록에 있음), ③ PASS(창 로드 기록 없음 = wait, '구조 개선안 효력 전'), ④ PASS(미반영 = 진단 시각 기준 5건, 진단 목록에 있음). 기존 '새 결함 ①~⑥' 9줄: 반영 전 PASS, 반영 뒤 PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-ladder.js",
+      "tools/VibeManager/test/t_orch_ladder.js"
+    ],
+    "verify_result": "2026-12-03 13:27:04 반영 전 t_orch_ladder.js PASS 97, FAIL 0, 종료 0 → 2026-12-03 13:28:43 반영 뒤 node --check orch-ladder.js, t_orch_ladder.js 통과(SYNTAX_OK), t_orch_ladder.js PASS 101(추가 4건 포함), FAIL 0, 종료 0. t_orch_ladder_recur_time.js PASS 22, FAIL 0, 종료 0. python tools/Docs/doc_style.py tools/VibeManager/orch-ladder.js --quiet: 반영 전 '문장 141 | 위반 0' → 반영 뒤 '문장 142 | 위반 0'",
+    "note": "창 로드 기록 읽기, 반영 시각, 효력 시각 계산을 모듈 함수(readActs, appliedMsOfP, effMsOfP)로 옮겨 scan 과 update 가 같은 판정을 씀. scan 판정 결과는 바뀌지 않음. 재진단 기준 함수 rediagBaseOf: 진단 개선안(proposals, 없으면 proposal) 중 반영 완료 안의 효력 시각이 진단 시각보다 늦으면 그 시각을 씀. 효력 전 안이 1건이라도 있으면 wait '구조 개선안 효력 전'. 개선안 조회는 imp.get 을 쓰고, get 이 없을 때만 list 를 씀. 저장 자료 형식 변경 없음. 전체 시험 run_all.js 는 지시대로 실행하지 않음. followups 없음."
+  },
+  "snap": "prop_20261202065758_SELF"
 }

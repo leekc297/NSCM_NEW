@@ -2,3 +2,13 @@
 {"t":"zero","key":"SSP0046#combo|Pack Biz|81 Automotive Battery","cand":"req:End Customer:0","user":"brightboy","run":"20261202141453","ms":1796190353893}
 {"t":"zero","key":"SSP0046#combo|Pack Biz|81 Automotive Battery","cand":"req:End Customer:1","user":"brightboy","run":"20261202141453","ms":1796190360229}
 {"t":"zero","key":"SSP0046#combo|Pack Biz|81 Automotive Battery","cand":"req:Sales Site:0","user":"brightboy","run":"20261202141453","ms":1796190375347}
+{"t":"zero","key":"SSP0046#combo|Pack Biz|81 Automotive Battery","cand":"req:Team:0","user":"minyonglee1","run":"20261203212905","ms":1796302753276}
+{"t":"zero","key":"SSP0046#combo|Pack Biz|81 Automotive Battery","cand":"req:End Customer:0","user":"minyonglee1","run":"20261203212905","ms":1796302768481}
+{"t":"zero","key":"SSP0046#combo|Pack Biz|81 Automotive Battery","cand":"req:End Customer:1","user":"minyonglee1","run":"20261203212905","ms":1796302774632}
+{"t":"zero","key":"SSP0046#combo|Pack Biz|81 Automotive Battery","cand":"req:Sales Site:0","user":"minyonglee1","run":"20261203212905","ms":1796302789713}
+{"t":"zero","key":"SSP0046#combo|Pack Biz|81 Automotive Battery","cand":"req:From Site:0","user":"minyonglee1","run":"20261203212905","ms":1796302805088}
+{"t":"zero","key":"SSP0046#combo|Pack Biz|81 Automotive Battery","cand":"req:From Site:1","user":"minyonglee1","run":"20261203212905","ms":1796302811307}
+{"t":"zero","key":"eg-SSP/81/SSP Planner|Pack Biz","cand":"div:81_HM:0","user":"iqromoh","run":"20261203212905","ms":1796305687690}
+{"t":"zero","key":"eg-SSP/81/SSP Planner|Pack Biz","cand":"req:Team:0","user":"iqromoh","run":"20261203212905","ms":1796305714877}
+{"t":"empty","sig":"SSP0046|titleSet|SEARCH|{\"programId\":\"SSP0046\",\"sheetName\":\"PackBiz\",\"columnType\":\"C\",\"divisionId\":\"\"}|0","run":"20261203212905","ms":1796305917308}
+{"t":"empty","sig":"SSP0046|Pack Biz|SEARCH|{\"sheetName\":\"PackBiz\",\"divisionId\":\"81_HM\",\"teamId\":\"ALL\",\"customer\":\"ALL\",\"scmSiteId\":\"ALL\",\"plantSiteId\":\"ALL\",\"projectCode\":\"\",\"itemId\":\"\",\"fromYyyymmdd\":\"20261203\",\"toYyyymmdd\":\"20270127\"}|0\nSSP0046|spreadTitle|SEARCH|{\"startYyyymmdd\":\"20261203\",\"endYyyymmdd\":\"20270127\",\"sheetName\":\"PackBiz\",\"divisionId\":\"81_HM\"}|84\nSSP0046|titleSet|SEARCH|{\"programId\":\"SSP0046\",\"sheetName\":\"PackBiz\",\"columnType\":\"C\",\"divisionId\":\"\"}|0\nSSP0046|titleSet|SEARCH|{\"programId\":\"SSP0046\",\"sheetName\":\"PackBiz\",\"columnType\":\"C\",\"divisionId\":\"81_HM\"}|16","run":"20261203212905","ms":1796305986733}

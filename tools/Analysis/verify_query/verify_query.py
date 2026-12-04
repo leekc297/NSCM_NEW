@@ -456,11 +456,13 @@ def qq(s):
     return "q'~" + s + "~'"
 
 
-def chk(code, title, sql, sql2=None):
+def chk(code, title, sql, sql2=None, row=''):
+    """row = 결과 1행의 뜻과 칸 순서. 출력 SQL 의 블록 앞 주석 '-- 결과 1행 = ...' 으로 씀(R321)"""
     sql = re.sub(r'\n\s+', '\n ', sql.strip())
     if len(sql.encode('utf-8')) > 30000:
         raise InputError('[%s] 쿼리 %d바이트. 나눠야 함' % (code, len(sql.encode('utf-8'))))
-    return "    CHK('%s', '%s',\n        %s%s);" % (code, title, qq(sql), ',\n        ' + qq(re.sub(r'\n\s+', '\n ', sql2.strip())) if sql2 else '')
+    note = ''.join('    -- %s\n' % x for x in (['[%s] 결과 1행 = %s' % (code, row)] if row else []) + ['[%s] 결과 0행이면 OK|0건 1행, 쿼리 실패면 실행 못함|오류 1행' % code])
+    return note + "    CHK('%s', '%s',\n        %s%s);" % (code, title, qq(sql), ',\n        ' + qq(re.sub(r'\n\s+', '\n ', sql2.strip())) if sql2 else '')
 
 
 def chunks(xs, n):
@@ -477,42 +479,51 @@ def union(rows, names):
 def check_body(f, days=30):
     sid = f['id']; b = []
     roots = sorted({o[0] for o in f['roots']})
-    b.append(chk('1', '화면 로그 오류 종류 (최근 %d일)' % days, """
-        SELECT '이상|' || CNT || '건|' || LAST_AT || '|' || SHT || '|' || BTN || '|' || MSG FROM (
+    b.append(chk('1', '화면 오류 1건 1행, 오류 원문과 화면이 보낸 값 (최근 %d일, 최근 50건)' % days, """
+        SELECT '이상|' || TO_CHAR(LOG_ST_DTM,'YYYY-MM-DD HH24:MI:SS') || '|' || CREATED_BY || '|' || SHT_NM || '|' || MNU_BTN_CD || '|' || SUBSTRB(EXCT_MSG_CTN,1,2000) || '|보낸 값 ' || SUBSTRB(SYS_LOG_MSG_CTN,1,1800) FROM (
+        SELECT * FROM {0}.SCM_COM_SYS_LOG WHERE MNU_ID = '{1}' AND TRIM(EXCT_MSG_CTN) IS NOT NULL AND CREATION_DATE >= SYSDATE - {2} ORDER BY LOG_ST_DTM DESC) WHERE ROWNUM <= 50""".format(OWNER, sid, days),
+        row='화면 오류 1건. 칸 순서 = 이상|발생 시각|사용자|시트|버튼|오류 원문(ORA 번호 포함)|보낸 값(화면이 보낸 인자)'))
+    b.append(chk('1-1', '화면 오류 종류별 건수 (최근 %d일)' % days, """
+        SELECT '정보|' || CNT || '건|' || LAST_AT || '|' || SHT || '|' || BTN || '|' || MSG FROM (
         SELECT COUNT(*) CNT, TO_CHAR(MAX(LOG_ST_DTM),'YYYY-MM-DD HH24:MI:SS') LAST_AT, SHT_NM SHT, MNU_BTN_CD BTN
              , SUBSTR(NVL(REGEXP_SUBSTR(EXCT_MSG_CTN,'(ORA|PLS)-[0-9]{{5}}.{{0,150}}'), EXCT_MSG_CTN),1,300) MSG
           FROM {0}.SCM_COM_SYS_LOG
          WHERE MNU_ID = '{1}' AND TRIM(EXCT_MSG_CTN) IS NOT NULL AND CREATION_DATE >= SYSDATE - {2}
          GROUP BY SHT_NM, MNU_BTN_CD, SUBSTR(NVL(REGEXP_SUBSTR(EXCT_MSG_CTN,'(ORA|PLS)-[0-9]{{5}}.{{0,150}}'), EXCT_MSG_CTN),1,300)
-         ORDER BY MAX(LOG_ST_DTM) DESC) WHERE ROWNUM <= 20""".format(OWNER, sid, days)))
-    b.append(chk('1-1', '최근 오류 5건 원문과 화면이 보낸 값', """
-        SELECT '정보|' || TO_CHAR(LOG_ST_DTM,'MM-DD HH24:MI:SS') || '|' || CREATED_BY || '|' || SHT_NM || '|' || MNU_BTN_CD || '|' || SUBSTR(EXCT_MSG_CTN,1,900) || '|보낸 값 ' || SUBSTR(SYS_LOG_MSG_CTN,1,600) FROM (
-        SELECT * FROM {0}.SCM_COM_SYS_LOG WHERE MNU_ID = '{1}' AND TRIM(EXCT_MSG_CTN) IS NOT NULL AND CREATION_DATE >= SYSDATE - {2} ORDER BY LOG_ST_DTM DESC) WHERE ROWNUM <= 5""".format(OWNER, sid, days)))
+         ORDER BY MAX(LOG_ST_DTM) DESC) WHERE ROWNUM <= 20""".format(OWNER, sid, days),
+        row='같은 시트, 버튼, 오류 문구 묶음 1개. 칸 순서 = 정보|건수|마지막 발생 시각|시트|버튼|오류 문구(ORA 번호부터 150자)'))
     b.append(chk('1-2', '프로시저가 남긴 오류 로그 (최근 %d일)' % days, """
         SELECT '이상|' || CNT || '건|' || LAST_AT || '|' || BY_USER || '|' || PROGRAM_NAME || '|' || EM || '|' || BT FROM (
         SELECT COUNT(*) CNT, TO_CHAR(MAX(CREATION_DATE),'YYYY-MM-DD HH24:MI:SS') LAST_AT, MAX(CREATED_BY) BY_USER, PROGRAM_NAME, SUBSTR(SQL_ERR_MSG,1,300) EM, SUBSTR(SQL_BACKTRACE,1,300) BT FROM {0}.SCM_SYS_LOG_BATCH
          WHERE SQL_ERR_MSG IS NOT NULL AND CREATION_DATE >= SYSDATE - {2} AND ({1}) GROUP BY PROGRAM_NAME, SUBSTR(SQL_ERR_MSG,1,300), SUBSTR(SQL_BACKTRACE,1,300) ORDER BY MAX(CREATION_DATE) DESC) WHERE ROWNUM <= 10""".format(
-        OWNER, ' OR '.join("PROGRAM_NAME = '%s' OR PROGRAM_NAME LIKE '%s.%%' ESCAPE '!'" % (r, r.replace('_', '!_')) for r in roots[:20]), days)))
+        OWNER, ' OR '.join("PROGRAM_NAME = '%s' OR PROGRAM_NAME LIKE '%s.%%' ESCAPE '!'" % (r, r.replace('_', '!_')) for r in roots[:20]), days),
+        row='같은 프로시저, 오류 문구, 줄 위치 묶음 1개. 칸 순서 = 이상|건수|마지막 발생 시각|사용자|프로시저|오류 문구|오류 줄 위치(BACKTRACE)'))
     b.append(chk('1-3', 'BE 호출 로그 오류 (최근 200000행 범위)', """
         SELECT '이상|' || TO_CHAR(CREATE_DATE,'MM-DD HH24:MI:SS') || '|' || CREATED_BY || '|' || ELAPSED_MS || 'ms|' || EX || '|' || TX FROM (
         SELECT CREATE_DATE, CREATED_BY, ELAPSED_MS, DBMS_LOB.SUBSTR(EXCEPTION,500,1) EX, DBMS_LOB.SUBSTR(SQL_TEXT,500,1) TX FROM {0}.SCM_COM_SQL_LOG
          WHERE LOG_SEQ > (SELECT MAX(LOG_SEQ) - 200000 FROM {0}.SCM_COM_SQL_LOG) AND EXCEPTION IS NOT NULL AND ({1}) ORDER BY LOG_SEQ DESC) WHERE ROWNUM <= 5""".format(
-        OWNER, ' OR '.join("DBMS_LOB.SUBSTR(SQL_TEXT,200,1) LIKE '%%%s%%'" % r for r in roots[:8]))))
+        OWNER, ' OR '.join("DBMS_LOB.SUBSTR(SQL_TEXT,200,1) LIKE '%%%s%%'" % r for r in roots[:8])),
+        row='BE 호출 오류 1건. 칸 순서 = 이상|발생 시각|사용자|걸린 시간|오류 문구|호출 SQL 앞 500자'))
     objs = [(n, t) for n, t in f['deps']] + [(o[0], o[1]) for o in f['roots']]
     for i, part in enumerate(chunks(objs, 150)):
         b.append(chk('2' if i == 0 else '2.%d' % i, '참조 객체 %d개 중 없음, INVALID' % len(part), """
         SELECT '이상|' || NVL2(O.OBJECT_NAME,'INVALID','없음') || '|' || E.NM || '|' || E.TP FROM (
         {1}) E
         LEFT JOIN ALL_OBJECTS O ON O.OWNER = '{0}' AND O.OBJECT_NAME = E.NM AND (O.OBJECT_TYPE = E.TP OR (E.TP IN ('TABLE','VIEW','SYNONYM','MATERIALIZED VIEW') AND O.OBJECT_TYPE IN ('TABLE','VIEW','SYNONYM')))
-        WHERE O.OBJECT_NAME IS NULL OR O.STATUS <> 'VALID' ORDER BY E.NM""".format(OWNER, union(part, ['NM', 'TP']))))
+        WHERE O.OBJECT_NAME IS NULL OR O.STATUS <> 'VALID' ORDER BY E.NM""".format(OWNER, union(part, ['NM', 'TP'])),
+            row='없거나 INVALID 인 객체 1개. 칸 순서 = 이상|없음 또는 INVALID|객체 이름|객체 유형'))
     code = sorted(set(roots) | {n for n, t in f['deps'] if t in ('VIEW', 'FUNCTION', 'PROCEDURE', 'PACKAGE')})
-    b.append(chk('2-1', '컴파일 오류 문장', "SELECT '이상|' || NAME || '|' || TYPE || '|' || LINE || '행|' || SUBSTR(TEXT,1,300) FROM ALL_ERRORS WHERE OWNER = '%s' AND ATTRIBUTE = 'ERROR' AND NAME IN (%s) AND ROWNUM <= 30" % (OWNER, inl(code[:600]))))
+    b.append(chk('2-1', '컴파일 오류 문장', "SELECT '이상|' || NAME || '|' || TYPE || '|' || LINE || '행|' || SUBSTR(TEXT,1,300) FROM ALL_ERRORS WHERE OWNER = '%s' AND ATTRIBUTE = 'ERROR' AND NAME IN (%s) AND ROWNUM <= 30" % (OWNER, inl(code[:600])),
+                 row='컴파일 오류 문장 1개. 칸 순서 = 이상|객체 이름|객체 유형|오류 줄|오류 문구'))
     for i, part in enumerate(chunks([(a, t, int(l), int(h or 0)) for a, t, l, h in f['src']], 150)):
         b.append(chk('3' if i == 0 else '3.%d' % i, '원문 비교 %d개 (사내와 다르면 확인)' % len(part), """
         SELECT CASE WHEN S.LN IS NULL THEN '이상|없음' ELSE '확인|다름' END || '|' || E.NM || '|' || E.TP || '|사내 ' || E.LN || '줄|여기 ' || S.LN || '줄|' || (SELECT TO_CHAR(MAX(LAST_DDL_TIME),'YYYY-MM-DD HH24:MI:SS') FROM ALL_OBJECTS WHERE OWNER = '{0}' AND OBJECT_NAME = E.NM AND OBJECT_TYPE = E.TP) FROM (
         {1}) E
         LEFT JOIN (SELECT NAME, TYPE, COUNT(*) LN, SUM(ORA_HASH(RTRIM(TEXT, CHR(10)||CHR(13)||' '))) H FROM ALL_SOURCE WHERE OWNER = '{0}' AND NAME IN ({2}) GROUP BY NAME, TYPE) S ON S.NAME = E.NM AND S.TYPE = E.TP
-        WHERE S.LN IS NULL OR S.H <> E.H ORDER BY 1 DESC""".format(OWNER, union(part, ['NM', 'TP', 'LN', 'H']), inl(sorted({p[0] for p in part})))))
+        WHERE S.LN IS NULL OR S.H <> E.H ORDER BY 1 DESC""".format(OWNER, union(part, ['NM', 'TP', 'LN', 'H']), inl(sorted({p[0] for p in part}))),
+            row='사내와 원문이 다르거나 없는 객체 1개. 칸 순서 = 이상 없음 또는 확인 다름|객체 이름|객체 유형|사내 줄 수|여기 줄 수|여기 마지막 DDL 시각'))
+    b.append("    -- [4] 결과 1행 = 없거나 유형이 다른 컬럼 1개. 칸 순서 = 이상 컬럼 없음 또는 확인 컬럼 유형 다름|테이블.컬럼|사내 유형|여기 유형\n"
+             "    -- [4] 결과 0행이면 OK|0건 1행")
     b.append("    N_CHK := N_CHK + 1; W('[4] 테이블, 뷰, 임시 테이블 %d개의 컬럼 (패키지 원문에 나오는 컬럼)');" % len(f['cols']))
     b.append("    N4 := N_OUT;")
     for t, cs in f['cols'].items():
@@ -535,24 +546,28 @@ def check_body(f, days=30):
              , CASE WHEN EXISTS (SELECT 1 FROM ALL_SYNONYMS S WHERE S.OWNER IN (U.USERNAME,'PUBLIC') AND S.SYNONYM_NAME = E.NM AND S.TABLE_OWNER = '{0}') THEN 'Y' ELSE 'N' END SYN_YN
              , (SELECT COUNT(*) FROM ALL_TAB_PRIVS P WHERE P.TABLE_SCHEMA = '{0}' AND P.PRIVILEGE = 'EXECUTE' AND P.GRANTEE = U.USERNAME AND P.TABLE_NAME LIKE 'PKG%' AND P.TABLE_NAME NOT IN ({2})) PEER
           FROM ALL_USERS U CROSS JOIN ({1}) E
-         WHERE U.USERNAME IN ({3})) ORDER BY 1 DESC""".format(OWNER, union([(x,) for x in ex[:60]], ['NM']), inl(ex[:60]), inl(APP_USERS))))
+         WHERE U.USERNAME IN ({3})) ORDER BY 1 DESC""".format(OWNER, union([(x,) for x in ex[:60]], ['NM']), inl(ex[:60]), inl(APP_USERS)),
+        row='앱 계정 1개와 패키지 1개 조합. 칸 순서 = 이상, 확인 또는 정보|앱 계정|패키지|EXECUTE Y/N|시노님 Y/N|이 계정의 다른 패키지 권한 건수'))
     if f['syn']:
         b.append(chk('5-1', '다른 계정 테이블 시노님 %d개' % len(f['syn']), """
         SELECT '이상|' || CASE WHEN S.SYNONYM_NAME IS NULL THEN '시노님 없음' ELSE '대상 없음 또는 권한 없음' END || '|' || E.NM || '|사내 ' || E.TG || '|여기 ' || S.TABLE_OWNER || '.' || S.TABLE_NAME FROM (
         {1}) E LEFT JOIN ALL_SYNONYMS S ON S.OWNER = '{0}' AND S.SYNONYM_NAME = E.NM
-        WHERE S.SYNONYM_NAME IS NULL OR (S.DB_LINK IS NULL AND NOT EXISTS (SELECT 1 FROM ALL_OBJECTS O WHERE O.OWNER = S.TABLE_OWNER AND O.OBJECT_NAME = S.TABLE_NAME))""".format(OWNER, union([(a, o + '.' + t) for a, o, t in f['syn'][:150]], ['NM', 'TG']))))
+        WHERE S.SYNONYM_NAME IS NULL OR (S.DB_LINK IS NULL AND NOT EXISTS (SELECT 1 FROM ALL_OBJECTS O WHERE O.OWNER = S.TABLE_OWNER AND O.OBJECT_NAME = S.TABLE_NAME))""".format(OWNER, union([(a, o + '.' + t) for a, o, t in f['syn'][:150]], ['NM', 'TG'])),
+            row='문제 있는 시노님 1개. 칸 순서 = 이상|시노님 없음 또는 대상 없음|시노님 이름|사내 대상|여기 대상'))
     if f['wired']:
         for i, part in enumerate(chunks([tuple(x or '/' for x in w) for w in f['wired']], 120)):
             b.append(chk('6' if i == 0 else '6.%d' % i, '버튼, API, 프로시저 연결 %d건' % len(part), """
         SELECT '이상|' || CASE WHEN B.MNU_ID IS NULL THEN '버튼 없음' WHEN A.API_ID IS NULL THEN 'API 없음' WHEN NVL(B.USE_YN,'Y') <> 'Y' THEN '버튼 미사용' ELSE '프로시저 다름' END || '|' || E.SHT || '|' || E.BTN || '|사내 ' || E.URL || '|여기 ' || A.API_URL FROM (
         {1}) E LEFT JOIN {0}.SCM_ADM_MNU_BTN_MPG_M B ON B.MNU_ID = '{2}' AND B.SHT_NM = E.SHT AND B.MNU_BTN_CD = E.BTN
         LEFT JOIN {0}.SCM_ADM_API_M A ON A.API_ID = B.API_ID
-        WHERE B.MNU_ID IS NULL OR A.API_ID IS NULL OR NVL(A.API_URL,'/') <> E.URL OR NVL(A.API_TP_CD,'/') <> E.TP""".format(OWNER, union(part, ['SHT', 'BTN', 'URL', 'TP']), sid)))
+        WHERE B.MNU_ID IS NULL OR A.API_ID IS NULL OR NVL(A.API_URL,'/') <> E.URL OR NVL(A.API_TP_CD,'/') <> E.TP""".format(OWNER, union(part, ['SHT', 'BTN', 'URL', 'TP']), sid),
+                row='사내와 연결이 다른 버튼 1개. 칸 순서 = 이상|차이 종류|시트|버튼|사내 프로시저|여기 프로시저'))
     if f['procm']:
         for i, part in enumerate(chunks([(a, int(n)) for a, n in f['procm']], 150)):
             b.append(chk('7' if i == 0 else '7.%d' % i, '프로시저 인자 등록 건수 %d개' % len(part), """
         SELECT CASE WHEN S.CN IS NULL THEN '이상|등록 없음' ELSE '이상|건수 다름' END || '|' || E.NM || '|사내 ' || E.CN || '|여기 ' || NVL(S.CN,0) FROM (
-        {1}) E LEFT JOIN (SELECT PROC_NM, COUNT(*) CN FROM {0}.SCM_ADM_PROC_M GROUP BY PROC_NM) S ON S.PROC_NM = E.NM WHERE S.CN IS NULL OR S.CN <> E.CN""".format(OWNER, union(part, ['NM', 'CN']))))
+        {1}) E LEFT JOIN (SELECT PROC_NM, COUNT(*) CN FROM {0}.SCM_ADM_PROC_M GROUP BY PROC_NM) S ON S.PROC_NM = E.NM WHERE S.CN IS NULL OR S.CN <> E.CN""".format(OWNER, union(part, ['NM', 'CN'])),
+                row='인자 등록 건수가 사내와 다른 프로시저 1개. 칸 순서 = 이상|등록 없음 또는 건수 다름|프로시저|사내 건수|여기 건수'))
     wp = sorted({w[2].upper() for w in f['wired'] if w[2] and w[2].count('.') == 1})
     if wp:
         b.append(chk('7-1', '버튼에 연결된 프로시저의 등록 인자와 패키지 인자 순번, 방향 차이', """
@@ -560,14 +575,17 @@ def check_body(f, days=30):
           FROM (SELECT PROC_NM, ROW_NUMBER() OVER (PARTITION BY PROC_NM ORDER BY SORT_ORD) SORT_ORD, COL_NM, COL_TP_CD FROM {0}.SCM_ADM_PROC_M WHERE PROC_NM IN ({1})) P
           FULL OUTER JOIN (SELECT PACKAGE_NAME||'.'||OBJECT_NAME PROC_NM, POSITION, ARGUMENT_NAME, IN_OUT FROM ALL_ARGUMENTS
                             WHERE OWNER = '{0}' AND PACKAGE_NAME||'.'||OBJECT_NAME IN ({1}) AND DATA_LEVEL = 0 AND OVERLOAD IS NULL) A ON A.PROC_NM = P.PROC_NM AND A.POSITION = P.SORT_ORD
-         WHERE P.PROC_NM IS NULL OR A.PROC_NM IS NULL OR REPLACE(P.COL_TP_CD,'INOUT','IN/OUT') <> A.IN_OUT""".format(OWNER, inl(wp[:150]))))
+         WHERE P.PROC_NM IS NULL OR A.PROC_NM IS NULL OR REPLACE(P.COL_TP_CD,'INOUT','IN/OUT') <> A.IN_OUT""".format(OWNER, inl(wp[:150])),
+            row='순번 또는 방향이 다른 인자 1개. 칸 순서 = 이상|프로시저|순번|등록 인자와 방향|패키지 인자와 방향'))
     if f['sheet']:
         b.append(chk('8', '시트 컬럼, 측정값 건수 (사내와 다르면 확인)', """
         SELECT '확인|' || E.KD || '|' || E.SH || '|사내 ' || E.CN || '|여기 ' || NVL(S.CN,0) FROM (
         {1}) E LEFT JOIN (SELECT 'COL' KD, SHEET_NAME SH, COUNT(*) CN FROM {0}.SCM_MST_SHEET_COLUMNS WHERE PROGRAM_ID = '{2}' GROUP BY SHEET_NAME
-        UNION ALL SELECT 'MEA', SHEET_NAME, COUNT(*) FROM {0}.SCM_MST_SHEET_MEASURE WHERE PROGRAM_ID = '{2}' GROUP BY SHEET_NAME) S ON S.KD = E.KD AND S.SH = E.SH WHERE NVL(S.CN,0) <> E.CN""".format(OWNER, union([(a, s or '/', int(n)) for a, s, n in f['sheet'][:150]], ['KD', 'SH', 'CN']), sid)))
+        UNION ALL SELECT 'MEA', SHEET_NAME, COUNT(*) FROM {0}.SCM_MST_SHEET_MEASURE WHERE PROGRAM_ID = '{2}' GROUP BY SHEET_NAME) S ON S.KD = E.KD AND S.SH = E.SH WHERE NVL(S.CN,0) <> E.CN""".format(OWNER, union([(a, s or '/', int(n)) for a, s, n in f['sheet'][:150]], ['KD', 'SH', 'CN']), sid),
+            row='건수가 사내와 다른 시트 1개. 칸 순서 = 확인|COL 컬럼 또는 MEA 측정값|시트|사내 건수|여기 건수'))
     b.append(chk('9', '메뉴 등록과 버튼 권한', "SELECT CASE WHEN M.CN = 0 THEN '이상' ELSE '정보' END || '|메뉴 ' || M.CN || '건(사내 {2})|그룹 버튼 권한 ' || G.CN || '건(사내 {3})' FROM (SELECT COUNT(*) CN FROM {0}.SCM_ADM_MNU_M WHERE MNU_ID = '{1}') M"
-                 " CROSS JOIN (SELECT COUNT(*) CN FROM {0}.SCM_ADM_USER_GR_MNU_BTN_MPG_M WHERE MNU_ID = '{1}') G".format(OWNER, sid, f['menu'], f['btncd'])))
+                 " CROSS JOIN (SELECT COUNT(*) CN FROM {0}.SCM_ADM_USER_GR_MNU_BTN_MPG_M WHERE MNU_ID = '{1}') G".format(OWNER, sid, f['menu'], f['btncd']),
+                 row='항상 1행. 칸 순서 = 메뉴 0건이면 이상, 아니면 정보|메뉴 건수(사내 건수)|그룹 버튼 권한 건수(사내 건수)'))
     return '\n\n'.join(b)
 
 
@@ -969,6 +987,8 @@ def make_sqlerror(db, sid, text='', days=30):
         r['notes'].append('사내에 없는 연결 프로시저 %s' % ', '.join(f['missing_here']))
     for typ, name, bd, desc in items:
         head = '-- %s %s (%s)\n-- 실행 계정 SCM_MGR, 클라우드에서 전체 F5. 결과 = 같은 이름의 .log 파일(SPOOL)을 회신. SPOOL 을 못 쓰는 도구는 DBMS_OUTPUT 의 VQ 줄 전체를 회신\n-- 원천 사내 ZIOUI1 조회 %s\n' % (sid, 'SQL ERROR 확인 쿼리' if typ == 'CHECK' else '조회 재실행 쿼리', desc, f['at'])
+        if typ == 'CHECK':
+            head += '-- 첫 블록 [1] = 화면 오류 1건 1행(발생 시각, 사용자, 시트, 버튼, 오류 원문, 화면이 보낸 값). [1-1] = 같은 오류 문구 종류별 건수. 블록마다 앞 주석 \'결과 1행 = \' 에 행 뜻과 칸 순서\n'
         if typ == 'REPRO':
             head += '-- 멈췄으면 이 파일을 다시 실행. 같은 접속이면 끝난 R 번호를 건너뜀. 접속이 끊겼으면 첫 블록 V_DONE 에 끝난 R 번호를 적음. 로그는 이어 씀\n'
         p, fresh, h = write_if_changed(os.path.join(d, name), bd, head, 'APPEND' if typ == 'REPRO' else '')
@@ -1097,14 +1117,66 @@ def make_data(db, sid):
 
 # ---------------------------------------------------------------- 회신 해석
 def reply_source(text):
-    """회신 글이 가리키는 파일(다운로드 폴더, 프로젝트). 없으면 붙여 넣은 글 자체"""
-    for m in re.findall(r'[\w가-힣()\-\[\]. ]*?[\w가-힣()\-]+\.(?:txt|log|csv|lst|out|md)', text or '', re.I):
+    """회신 글이 가리키는 파일(다운로드 폴더, 프로젝트) 전부. 글에 적힌 순서로 읽어 이어 붙임.
+    반환 (파일 경로 목록, 본문). 파일이 없으면 ([], 붙여 넣은 글 자체)"""
+    ps = []
+    for m in re.findall(r'[\w가-힣()\-\[\]. ]*?[\w가-힣()\-]+\.(?:txt|log|csv|lst|out|md|html|htm|xlsx)', text or '', re.I):
+        hit = ''
         for nm in (m.strip(), m.strip().split(' ')[-1]):
             for d in (DOWNLOADS, ROOT):
                 p = os.path.join(d, nm)
                 if os.path.isfile(p):
-                    return p, read_text(p)
-    return '', text or ''
+                    hit = p
+                    break
+            if hit:
+                break
+        if hit and os.path.abspath(hit) not in [os.path.abspath(x) for x in ps]:
+            ps.append(hit)
+    if not ps:
+        return [], text or ''
+    return ps, '\n'.join(read_reply(p).rstrip('\n') for p in ps) + '\n'
+
+
+def vq_lines(rows):
+    """표 행(칸 목록)에서 VQ 줄만 뽑음. 칸 안의 VQ| 줄은 그대로, 첫 칸이 VQ 인 행은 칸을 | 로 이음"""
+    out = []
+    for cells in rows:
+        cells = [('' if c is None else str(c)).strip() for c in cells]
+        if cells and cells[0] == 'VQ' and len(cells) > 1:
+            out.append('|'.join(cells))
+            continue
+        for c in cells:
+            out += [l.strip() for l in c.splitlines() if 'VQ|' in l]
+    return out
+
+
+def html_rows(tx):
+    """HTML 을 행 목록으로. 표(tr/td)는 칸 단위, 나머지는 줄 단위"""
+    import html as _h
+    tx = re.sub(r'(?is)<(script|style)\b.*?</\1>', '', tx)
+    rows = []
+    for k, part in enumerate(re.split(r'(?is)(<tr\b.*?</tr>)', tx)):
+        if k % 2:
+            rows.append([_h.unescape(re.sub(r'(?s)<[^>]+>', '', re.sub(r'(?i)<br\s*/?>', '\n', c)))
+                         for c in re.findall(r'(?is)<t[dh]\b[^>]*>(.*?)</t[dh]>', part)])
+        else:
+            part = re.sub(r'(?i)<br\s*/?>|</(p|div|pre|li|h\d)>', '\n', part)
+            rows += [[l] for l in _h.unescape(re.sub(r'(?s)<[^>]+>', '', part)).splitlines()]
+    return rows
+
+
+def read_reply(p):
+    """회신 파일 본문. html, htm, xlsx 는 VQ 줄만 뽑아 글과 같은 해석에 넣음"""
+    ext = os.path.splitext(p)[1].lower()
+    if ext in ('.html', '.htm'):
+        return '\n'.join(vq_lines(html_rows(read_text(p)))) + '\n'
+    if ext == '.xlsx':
+        import openpyxl
+        wb = openpyxl.load_workbook(p, read_only=True, data_only=True)
+        rows = [list(r) for ws in wb.worksheets for r in ws.iter_rows(values_only=True)]
+        wb.close()
+        return '\n'.join(vq_lines(rows)) + '\n'
+    return read_text(p)
 
 
 def row_kind(code, v):
@@ -1344,11 +1416,60 @@ def md_files(r):
     return L
 
 
+# 검증 쿼리 항목 코드별 이상 뜻과 조치(sqlerror 회신 표와 같은 내용)
+CODE_ACT = {'1': ('화면 오류 1건 1행', '오류 번호로 아래 항목 확인'), '1-1': ('같은 오류 문구 반복', '많이 난 종류부터 확인'),
+            '1-2': ('프로시저가 남긴 오류', '그 줄의 원문 확인'), '1-3': ('BE 가 남긴 오류', '그 줄의 원문 확인'),
+            '2': ('객체 없음', '빠진 DDL 이관'), '2-1': ('INVALID, 컴파일 오류', '빠진 DDL 이관, 재컴파일'),
+            '3': ('원문이 사내와 다름', '이관 누락 또는 클라우드만 고친 내용 확인'), '4': ('컬럼 없음, 유형 다름', '컬럼 DDL 이관'),
+            '5': ('실행 권한, 시노님 없음', 'GRANT, 시노님 조치'), '5-1': ('실행 권한, 시노님 없음', 'GRANT, 시노님 조치'),
+            '6': ('버튼 연결 차이', '30_META 이관'), '7': ('인자 등록 차이', '30_META 이관'), '7-1': ('인자 등록 차이', '30_META 이관'),
+            '8': ('시트 컬럼 건수 차이', '메타 이관 확인'), '9': ('메뉴, 권한 건수 차이', '메타 이관 확인')}
+
+
+def reply_cause(a):
+    """회신 해석 맨 앞 원인, 근거 값, 조치 줄. 이상 행이나 오류 번호로 정해지지 않으면 원인 미확인과 다음 확인 항목"""
+    fix = '. 조치 SQL %s' % link(a['fix']) if a.get('fix') else ''
+    if a['codes']:
+        k, n, mean, see, act = a['codes'][0]
+        ev = ', '.join('%s %d건' % (c[0], c[1]) for c in a['codes'][:4])
+        if a['bad']:
+            ev += '. 이상 [%s] %s' % (a['bad'][0][0], ' / '.join(a['bad'][0][1])[:200])
+        return ['- 원인: %s (%s)' % (mean, k), '- 근거 값: %s' % ev, '- 조치: %s%s%s' % (act or '미정', '. 볼 곳 ' + see if see else '', fix)]
+    if a['bad']:
+        c, v = a['bad'][0]
+        m = 'R' if re.match(r'R\d', c) else c
+        mean, act = CODE_ACT.get(m, ('재실행 오류', '해당 SQL 보완') if m == 'R' else ('항목 [%s] 이상' % c, '회신 줄 원문 확인'))
+        ev = '; '.join('[%s] %s' % (x, ' / '.join(y)[:160]) for x, y in a['bad'][:3]) + (' 외 %d건' % (len(a['bad']) - 3) if len(a['bad']) > 3 else '')
+        return ['- 원인: %s ([%s])' % (mean, c), '- 근거 값: %s' % ev, '- 조치: %s%s' % (act, fix)]
+    nxt = []
+    if not a['vq']:
+        nxt.append('파일별 .log(SPOOL) 또는 DBMS_OUTPUT 의 VQ 줄 전체 회신')
+    nxt += ['%s %s 끝까지 실행한 결과 회신' % (x['kind'], x['db']) if x['db'] else '%s 끝까지 실행한 결과 회신' % x['kind'] for x in a['runs'] if not x['end']]
+    for x in a.get('check') or []:
+        if x['missing']:
+            nxt.append('%s %s 없는 항목 %s 회신' % (x['id'], x['kind'], ', '.join(x['missing'][:8])))
+    nxt += ['확인 [%s] %s' % (c, ' / '.join(v)[:160]) for c, v in a['chk'][:3]]
+    nxt += ['실행 못함 [%s] %s' % (c, ' / '.join(v)[:160]) for c, v in a['err'][:3]]
+    if not nxt:
+        nxt.append('회신 항목 이상 0건. 오류가 난 시각의 화면 오류 원문(검증 쿼리 [1])과 보낸 값 확인')
+    ev = 'VQ 줄 %d개, 이상 0건, 확인 %d건, 실행 못함 %d건, 오류 번호 0종' % (a['vq'], len(a['chk']), len(a['err'])) if a['vq'] else 'VQ 줄 0개. 결과 줄 없음'
+    return ['- 원인: 원인 미확인', '- 근거 값: %s' % ev, '- 다음 확인: %s' % '; '.join(nxt)]
+
+
 def answer(sid, kind, why, r, same, other, sec):
     L = ['[검증 쿼리 자동 회신] %s, %s. %.0f초' % (sid or '화면 미지정', kind_title(kind), sec), '']
     if r and r.get('reply'):
         a = r['reply']
-        L += ['## 회신 결과 해석', '읽은 자료 %s. VQ 줄 %d개%s' % (r['src'], a['vq'], '' if not a['vq'] or a['end'] else '. 끝나지 않은 파일 %s' % ', '.join(x['kind'] + (' ' + x['db'] if x['db'] else '') for x in a['runs'] if not x['end']))]
+        sps = r.get('src_paths') or ([r['src_path']] if r.get('src_path') else [])
+
+        def one(sp):
+            try:
+                return link(sp) if not rel(sp).startswith('..') else os.path.basename(sp)
+            except ValueError:
+                return os.path.basename(sp)
+        src = (('파일 %d개 ' % len(sps) if len(sps) > 1 else '') + ', '.join(one(sp) for sp in sps)) if sps else r['src']
+        L += ['## 원인'] + reply_cause(a) + ['']
+        L += ['## 회신 결과 해석', '읽은 자료 %s. VQ 줄 %d개%s' % (src, a['vq'], '' if not a['vq'] or a['end'] else '. 끝나지 않은 파일 %s' % ', '.join(x['kind'] + (' ' + x['db'] if x['db'] else '') for x in a['runs'] if not x['end']))]
         if not a['vq']:
             L.append('- 결과 줄 없음, 판정 못함')
         if a.get('check'):
@@ -1375,7 +1496,7 @@ def answer(sid, kind, why, r, same, other, sec):
         if kind in ('sqlerror', 'nodata') and r['files']:
             L += ['실행: 오류가 난 클라우드에서 SCM_MGR 로 ' + ('RUN 파일 1개를 실행(CHECK, REPRO 를 순서대로 부름). ' if any(x['type'] == 'RUN' for x in r['files']) else 'CHECK 파일 전체 F5. ') + '파일별 .log(SPOOL) 또는 DBMS_OUTPUT 의 VQ 줄 전체를 회신.', '클라우드 오류 원인은 회신 전이라 미확인.', '',
                   '| 코드 | 이상이 나오면 | 조치 |', '|---|---|---|',
-                  '| [1] [1-1] | 화면 오류 번호와 보낸 값 | 오류 번호로 아래 항목 확인 |', '| [1-2] [1-3] | 프로시저, BE 가 남긴 오류와 줄 번호 | 그 줄의 원문 확인 |', '| [2] [2-1] | 객체 없음, INVALID, 컴파일 오류 | 빠진 DDL 이관, 재컴파일 |',
+                  '| [1] | 화면 오류 1건 1행, 오류 원문과 보낸 값 | 오류 번호로 아래 항목 확인 |', '| [1-1] | 같은 오류 문구 종류별 건수 | 많이 난 종류부터 확인 |', '| [1-2] [1-3] | 프로시저, BE 가 남긴 오류와 줄 번호 | 그 줄의 원문 확인 |', '| [2] [2-1] | 객체 없음, INVALID, 컴파일 오류 | 빠진 DDL 이관, 재컴파일 |',
                   '| [3] | 원문이 사내와 다름 | 이관 누락 또는 클라우드만 고친 내용 확인 |', '| [4] | 컬럼 없음, 유형 다름 | 컬럼 DDL 이관 |', '| [5] [5-1] | 실행 권한, 시노님 없음 | GRANT, 시노님 조치 |',
                   '| [6] [7] [7-1] | 버튼 연결, 인자 등록 차이 | 30_META 이관 |', '| [8] [9] | 시트 컬럼, 메뉴, 권한 건수 차이 | 메타 이관 확인 |', '| R1 ~ | 재실행 오류 줄과 원문 | 해당 SQL 보완 |', '']
             hit = [(c, v) for c, v in r['rows'] if v and v[0] in ('이상', '실행 못함')]
@@ -1408,18 +1529,40 @@ def record(**k):
         f.write(json.dumps(dict(at=now(), **k), ensure_ascii=False) + '\n')
 
 
-def handle(sid, kind, why, text, user='', days=30, reply_file=''):
+def save_reply_md(sid, md, out='', xlsx=''):
+    """회신 분석 MD. --out 이 저장소 안이면 그 파일(main 이 같은 글로 씀), 아니면 Doc/verify/<ID>/VQ_REPLY_<ID>_<시각>.md 를 쓰고 링크 줄을 붙인 글을 돌려줌"""
+    p = os.path.abspath(out) if out else ''
+    try:
+        inside = bool(p) and not os.path.relpath(p, ROOT).startswith('..')
+    except ValueError:
+        inside = False
+    if not inside:
+        if xlsx:
+            p = os.path.splitext(xlsx)[0] + '.md'
+        else:
+            d = os.path.join(ROOT, 'Doc', 'verify', sid or '_common'); os.makedirs(d, exist_ok=True)
+            p = os.path.join(d, 'VQ_REPLY_%s_%s.md' % (sid or 'COMMON', now('%Y%m%d_%H%M%S')))
+    md += '\n## 분석 파일\n- %s: 이 회신 해석 글\n' % link(p)
+    if not inside:
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        io.open(p, 'w', encoding='utf-8', newline='\n').write(md)
+    return md
+
+
+def handle(sid, kind, why, text, user='', days=30, reply_file='', out=''):
     t0 = time.time(); r, db, fail = None, None, ''
     rows, isec = build_index()
     same, other = find_prior(rows, sid, kind, text)
     try:
         if kind == 'reply':
-            src, body = (reply_file, read_text(reply_file)) if reply_file else reply_source(text)
+            srcs, body = ([reply_file], read_text(reply_file)) if reply_file else reply_source(text)
+            src = srcs[0] if srcs else ''
             a = analyze_reply(sid, body)
             a['check'] = check_reply(sid, a, src)
             if a['objs'] and any(c[0] == 'PLS-00201' for c in a['codes']) or a['objs'] and any(c == '5' for c, _ in a['bad']):
                 a['fix'] = grant_fix(sid, a['objs'])
-            r = dict(reply=a, src=os.path.basename(src) if src else '붙여 넣은 글', files=[], notes=[], rows=[])
+            r = dict(reply=a, src=', '.join(os.path.basename(x) for x in srcs) if srcs else '붙여 넣은 글', src_path=os.path.abspath(src) if src else '',
+                     src_paths=[os.path.abspath(x) for x in srcs], files=[], notes=[], rows=[])
             other = []
         elif kind == 'resend':
             other = []
@@ -1454,6 +1597,11 @@ def handle(sid, kind, why, text, user='', days=30, reply_file=''):
         except Exception as e:
             r['reply']['xlsx_err'] = '%s: %s' % (type(e).__name__, str(e)[:200]); r['failed'] = True
             md += '\n## Excel\n- 저장 못함. %s\n' % r['reply']['xlsx_err']
+        try:
+            md = save_reply_md(sid, md, out, r['reply'].get('xlsx') or '')
+        except Exception as e:
+            r['failed'] = True
+            md += '\n## 분석 파일\n- 저장 못함. %s: %s\n' % (type(e).__name__, str(e)[:200])
     if db and db.slow:
         md += '\n오래 걸린 단계: %s\n' % ', '.join(db.slow[:4])
     bad = bool(fail) or bool(r and (r.get('failed') or any(f['err'] or f['lint'] for f in r['files'])))
@@ -1543,6 +1691,40 @@ def selftest():
             a = cmp_(hd + '[끝남, 건너뜀] R1\nVQ|R2|OK|A\nVQ|END|재실행 끝\n')
             ck('건너뛴 항목', [(x['missing'], x['skip']) for x in a['check'] if x['kind'] == 'REPRO'] == [(['R1'], ['R1'])])
             ck('보낸 파일 기록 없음', [x['total'] for x in check_reply('SSP0009', analyze_reply('SSP0009', hd.replace('0001', '0009') + 'VQ|R1|OK|A\nVQ|END|재실행 끝\n'))] == [None])
+            i0 = full.index(hd)
+            io.open(os.path.join(td, 'VQSELF_CHECK_SSP0001.log'), 'w', encoding='utf-8').write(full[:i0])
+            io.open(os.path.join(td, 'VQSELF_REPRO_SSP0001.log'), 'w', encoding='utf-8').write(full[i0:])
+            ps2, b2 = reply_source('다운로드 폴더 VQSELF_CHECK_SSP0001.log, VQSELF_REPRO_SSP0001.log 파일에 결과 회신합니다. VQSELF_CHECK_SSP0001.log')
+            a = cmp_(b2)
+            s3 = answer('SSP0001', 'reply', '', dict(reply=a, src='', src_paths=ps2, files=[], notes=[], rows=[]), [], [], 0)
+            ck('회신 파일 2개 전부 읽음, 이름 적음', [os.path.basename(x) for x in ps2] == ['VQSELF_CHECK_SSP0001.log', 'VQSELF_REPRO_SSP0001.log']
+               and [(x['state'], x['missing']) for x in a['check']] == [('끝남', [])] * 2 and '파일 2개' in s3 and 'VQSELF_CHECK_SSP0001.log' in s3 and 'VQSELF_REPRO_SSP0001.log' in s3)
+            ck('회신 파일 없음 = 붙여 넣은 글', reply_source('VQ|END|x 없는파일_VQSELF.log') == ([], 'VQ|END|x 없는파일_VQSELF.log'))
+            import html as _h, openpyxl as _ox
+            fl = [l for l in full.splitlines() if l]; n0 = full[:i0].count('\n')
+            hx = '<html><body><p>결과</p><pre>%s</pre><table><tr><th>A</th></tr>%s</table></body></html>' % (
+                _h.escape('\n'.join(fl[:n0])), ''.join('<tr>%s</tr>' % ''.join('<td>%s</td>' % _h.escape(c) for c in l.split('|')) for l in fl[n0:]))
+            io.open(os.path.join(td, 'VQSELF_SSP0001.html'), 'w', encoding='utf-8').write(hx)
+            wbx = _ox.Workbook(); wsx = wbx.active; wsx.append(['결과'])
+            for l in fl:
+                wsx.append([l])
+            wbx.save(os.path.join(td, 'VQSELF_SSP0001.xlsx'))
+            ok = []
+            for nm in ('VQSELF_SSP0001.html', 'VQSELF_SSP0001.xlsx'):
+                ps4, b4 = reply_source('다운로드 폴더 %s 파일에 결과 회신합니다.' % nm)
+                ok.append([os.path.basename(x) for x in ps4] == [nm] and b4.splitlines() == fl and [(x['state'], x['missing']) for x in cmp_(b4)['check']] == [('끝남', [])] * 2)
+            ck('회신 HTML, Excel 파일에서 VQ 줄 읽음', ok == [True, True])
+            s0 = say(cmp_(full))
+            ck('원인 줄이 해석 앞, 이상 0건은 원인 미확인', s0.index('## 원인') < s0.index('## 회신 결과 해석') and '- 원인: 원인 미확인' in s0 and '- 다음 확인:' in s0)
+            s1 = say(cmp_(full.replace('VQ|5-1|OK|0건', 'VQ|5-1|이상|SCMD_APP|PKG_A|EXECUTE N')))
+            ck('이상 행 원인, 근거, 조치', '- 원인: 실행 권한, 시노님 없음 ([5-1])' in s1 and '- 근거 값: [5-1] SCMD_APP / PKG_A' in s1 and '- 조치: GRANT, 시노님 조치' in s1)
+            s2 = say(cmp_(full + "ORA-00942: table or view does not exist\n"))
+            ck('오류 번호 원인', '- 원인: ' in s2 and '(ORA-00942)' in s2 and 'ORA-00942 1건' in s2)
+            m1 = save_reply_md('SSP0001', 'x\n', '', '')
+            ps = glob.glob(os.path.join(td, 'Doc', 'verify', 'SSP0001', 'VQ_REPLY_SSP0001_*.md'))
+            ck('분석 MD 저장, 링크', len(ps) == 1 and '](Doc/verify/SSP0001/VQ_REPLY_SSP0001_' in m1 and read_text(ps[0]) == m1)
+            m2 = save_reply_md('SSP0001', 'x\n', os.path.join(td, 'o', 'r.md'), '')
+            ck('--out 저장소 안이면 그 파일 링크', '- [r.md](o/r.md)' in m2 and len(glob.glob(os.path.join(td, 'Doc', 'verify', 'SSP0001', '*.md'))) == 1)
             a = cmp_(full.replace('VQ|1|OK|0건', 'VQ|1|이상|=1+1')); p = reply_xlsx('SSP0001', say(a), dict(reply=a))
             import openpyxl
             wb = openpyxl.load_workbook(p); ws = wb['결과 줄']
@@ -1594,7 +1776,7 @@ def main():
         m = SID_RX.search(text.upper())
         if m and not sid:
             sid = m.group(1)
-        md, rc = handle(sid, kind, why, text, opt('user'), days)
+        md, rc = handle(sid, kind, why, text, opt('user'), days, out=opt('out'))
     elif cmd == 'make':
         kind = opt('kind', 'sqlerror')
         if kind not in {r['kind'] for r in load_csv('kinds.csv')} or kind in ('reply',):
@@ -1603,7 +1785,7 @@ def main():
     elif cmd == 'reply':
         if not os.path.isfile(opt('file')):
             print('[입력] 회신 파일 없음: %s' % opt('file')); return 2
-        md, rc = handle(sid, 'reply', '메뉴', text, '', days, opt('file'))
+        md, rc = handle(sid, 'reply', '메뉴', text, '', days, opt('file'), opt('out'))
     else:
         print(__doc__); return 2
     out = opt('out')

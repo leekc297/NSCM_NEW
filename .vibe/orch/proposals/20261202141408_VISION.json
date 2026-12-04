@@ -3,7 +3,7 @@
   "at": "2026-12-02T14:14:08+09:00",
   "ms": 1796188448577,
   "source": "vision",
-  "status": "pending",
+  "status": "applied",
   "sig": "컨설팅 진입 확인이 not found 권한 있음 면 같은 방법으로 다시 확인하지 않음",
   "title": "컨설팅: 진입 확인이 Not Found(권한 있음)면 같은 방법으로 다시 확인하지 않음",
   "evidence": "run_verify.py:288~289 else 갈래가 FE 오류나 BE 정지가 아닌 모든 경우에 고친 것 없이 once() 를 한 번 더 부름. 실행 로그 35줄 65.9초, 46줄 65.1초, 두 번 모두 notFound true(open_check.json 14:02:29). A-13 7항 같은 방법 재시도 금지",
@@ -18,7 +18,129 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T13:51:31+09:00",
+      "by": "claude-code a02a1add",
+      "what": "반영 전 점검 중 13:21:42 창 다시 로드로 끊김(13:20 병렬 묶음). 시도로 세지 않고 다시 대기"
+    },
+    {
+      "at": "2026-12-03T13:57:31+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T14:01:20+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4436, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1357"
+    },
+    {
+      "at": "2026-12-03T14:01:25+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T14:10:42+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T14:10:42+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v2 반영 뒤: 다음 진입 실패 실행의 _timing.csv '진입 확인' 행과 실행 로그에 '1번 더 확인' 줄이 없는지 확인 (다음 실행이 있어야 확인)"
+    },
+    {
+      "at": "2026-12-03T14:10:42+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건, 반영 뒤 확인 1건. 2026-12-03 14:02:14 반영 전: --selftest PASS 50 'selftest OK', engine_selfcheck '[selfcheck] PASS' 신규 0 → 14:04:39 반영 뒤: py_compile 통과, --selftest PASS 53 FAIL 0 'selftest OK', 14:04:47 engine_selfcheck '[selfcheck] full · 142.3초 · ... SELFTEST_PY 0(신규 0) ... [selfcheck] PASS' · 변경 29개 파일 · 대상 목록 밖 변경 16개: Doc/_doc_style/make_docs.py.style.csv, Doc/verify/SSP0005/sheet_data_cond.md, Doc/verify/_engine_selfcheck.json, tools/Harness/gate_baseline.tsv, tools/VibeManager/orch-state.js, tools/VibeManager/orchestra.js",
+      "log": ".vibe\\logs\\2026-12-03T14-01-26_20261202141408VISION_claude_orch.log",
+      "sec": 362,
+      "costUsd": 0.8163535000000001,
+      "files": [
+        "Doc/_doc_style/make_docs.py.style.csv",
+        "Doc/verify/SSP0005/sheet_data_cond.md",
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Docs/make_docs.py",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/rules/map_screen.csv",
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/Harness/verify/make_test_report.py",
+        "tools/Harness/verify/mapping_trace.py",
+        "tools/Harness/verify/prereq.py",
+        "tools/Harness/verify/run_verify.py",
+        "tools/Harness/verify/sheet_data_cond.py",
+        "tools/Harness/verify/timing_report.py",
+        "tools/VibeManager/orch-state.js",
+        "tools/VibeManager/orchestra.js",
+        ".tmp_mt/excl_after.json",
+        ".tmp_mt/excl_after_k4.json",
+        ".tmp_mt/excl_before.json",
+        ".tmp_mt/self_after.txt",
+        ".tmp_mt/self_before.txt",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v1.xlsx.style.csv",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v2.xlsx.style.csv",
+        "Doc/테스트결과서/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v2.xlsx",
+        "Doc/테스트결과서/old/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v1.xlsx",
+        "tools/Harness/prompts/vmo_work_fegate.md",
+        "tools/Harness/rules/fe_gate_scan_ignore.csv",
+        "tools/Harness/verify/fe_gate_scan.py",
+        "tools/VibeManager/test/t_batch_start_fast.js"
+      ]
+    }
+  ],
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796273821050,
+  "autoFp": "e077e84771",
+  "testsChecked": true,
+  "applyStartMs": 1796274085908,
+  "aiEndMs": 1796274449229,
+  "postChecks": [
+    {
+      "n": 2,
+      "text": "반영 뒤: 다음 진입 실패 실행의 _timing.csv '진입 확인' 행과 실행 로그에 '1번 더 확인' 줄이 없는지 확인",
+      "why": "다음 실행이 있어야 확인",
+      "status": "open",
+      "at": "2026-12-03T14:07:35+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-03T14:07:35+09:00",
+    "verified": true,
+    "text": "실행 통과 1건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1357",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796274642169,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/run_verify.py --selftest: 반영 전 PASS 50, selftest OK → 반영 뒤 PASS 53, FAIL 0, selftest OK(추가 3건: 화면 없음+권한 있음 = 확인 1번 진입 실패, 권한 없음 = 2번, Not Found+권한 없음 = 2번). python tools/Harness/verify/engine_selfcheck.py: 반영 전 PASS 신규 0(115.2초) → 반영 뒤 PASS 신규 0(142.3초, PY selftest 98→99개 실행, 증가분은 묶음 안 다른 안 반영 영향 미확인)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/run_verify.py"
+    ],
+    "verify_result": "2026-12-03 14:02:14 반영 전: --selftest PASS 50 'selftest OK', engine_selfcheck '[selfcheck] PASS' 신규 0 → 14:04:39 반영 뒤: py_compile 통과, --selftest PASS 53 FAIL 0 'selftest OK', 14:04:47 engine_selfcheck '[selfcheck] full · 142.3초 · ... SELFTEST_PY 0(신규 0) ... [selfcheck] PASS'",
+    "note": "preflight_open 에 notFound+authorized 갈래 추가: once() 재호출 없이 '[ERROR] [진입 실패] <ID>: 화면 없음(...) · 같은 방법 재확인 안 함 — 화면 진입 실패로 처리 ...' 1줄 후 False. 개선안 문구 '[진입 확인] ...' 대신 '[진입 실패]', '화면 진입 실패로 처리' 를 남긴 이유 = orch-watch 감지와 workbench.js FAIL_RE 가 쓰는 문구(기존 주석 343행). 권한 없음, Home 갈래, FE 변환 오류, BE 응답 없음 갈래는 종전대로. 시험 주입용 인자 _once, _guard 추가(기본값 = 종전 동작). v2(다음 진입 실패 실행의 _timing.csv '진입 확인' 행과 '1번 더 확인' 줄 없음)는 다음 실행이 있어야 확인 가능해 미실행. open_proposals 의 20261202141410_VISION_2, 20261203042419_SELF 는 같은 파일이지만 원인이 달라 dupOf 없음. 고치기 전 코드로 되돌려 새 시험이 실패하는지는 미실행."
+  },
+  "snap": "prop_20261202141408_VISION"
 }

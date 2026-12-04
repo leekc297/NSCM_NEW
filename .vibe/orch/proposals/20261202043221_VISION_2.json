@@ -1,28 +1,42 @@
 {
-  "id": "20261202043221_VISION_2",
-  "at": "2026-12-02T04:32:21+09:00",
-  "ms": 1796153541545,
-  "source": "vision",
-  "status": "pending",
-  "sig": "컨설팅 checklist 카드의 미검증 건수를 해소 원장에서 읽고 보완 뒤 문서가 갱신되지 않은 화면과 소스 받기 실패를 판정 줄에 표시",
-  "title": "컨설팅: CheckList 카드의 미검증 건수를 해소 원장에서 읽고, 보완 뒤 문서가 갱신되지 않은 화면과 소스 받기 실패를 판정 줄에 표시",
-  "evidence": "job.json 3화면 unv null. job-runner.js:487 unvOf 가 찾는 '미검증 N건 · 처리 대상 N건' 이 workbench.js:1395 조건(jo.after) 때문에 나오지 않음. quick.json 반복 묶음은 unverified_worklist.json(open, total, closed, continue)을 읽음. 1397 chain.unv 사건도 같은 조건이라 VMO 카드에도 건수 없음. SSP0005 는 1판(01:01) 뒤 148행이 닫혔으나 문서 갱신 전에 실패해 runVerdict(329~341)는 run_verify.result.json 건수와 ActionItemList v8 을 다음 행동으로 안내하게 됨(이번 실행에는 verdict 가 저장되지 않아 실제 표시는 미확인). 사용자 규칙 feedback_hide_stale_counts_after_unverified_fix: 보완 전 건수 표시 금지",
-  "targets": [
-    "tools/VibeManager/workbench.js",
-    "tools/VibeManager/job-runner.js",
-    "tools/VibeManager/jobs.js",
-    "tools/VibeManager/test/t_job_unv.js",
-    "tools/VibeManager/test/t_job_verdict.js"
-  ],
-  "before_after": "전: 반복 회차 줄에 건수 없음, 카드 미검증 줄 빈칸, 실패 화면도 보완 전 건수와 1판 문서를 안내. 후: 반복 판단 줄에 worklist 의 열린 행, 닫힘, 전체를 붙이고 unvOf 와 chain.unv 가 그 값을 읽음. 봉투 시각 뒤에 해소 원장이 바뀌었고 문서 갱신이 성공하지 않았으면 봉투 건수 대신 '보완 뒤 문서 갱신 전, 해소 원장 열린 행 N(닫힘 M/전체 K)' 를 적고 다음 행동을 실패 단계 확인으로 바꿈. screen_sync.json 이 이번 실행에 error 면 '화면 소스 받기 실패, 로컬 소스로 측정' 을 판정 줄 끝에 붙이고 ok 는 false. 화면 구성: 카드 판정 줄 1줄, 미검증 줄 1줄, 다음 행동 1줄. 색에만 기대지 않고 글자로 상태를 적음",
-  "verify": "반영할 때: node tools/VibeManager/test/t_job_unv.js, node tools/VibeManager/test/t_job_verdict.js(사례 추가: worklist 건수, 봉투 뒤 원장 변경 + 문서 갱신 없음, 문서 갱신 성공, screen_sync error), node tools/VibeManager/test/run_all.js, node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager. 반영 뒤 확인: VS Code 다시 로드 뒤 SSP0005 카드와 FULLRUN.md 첫 부분(실화면)",
-  "rollback": "세 파일의 추가분과 시험 사례를 되돌림",
-  "impact": "fix",
-  "level": "L2",
-  "levelWhy": "",
-  "incident": "",
-  "screen": "",
-  "history": [],
-  "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261202043221_VISION"
+ "id": "20261202043221_VISION_2",
+ "at": "2026-12-02T04:32:21+09:00",
+ "ms": 1796153541545,
+ "source": "vision",
+ "status": "pending",
+ "sig": "컨설팅 checklist 카드의 미검증 건수를 해소 원장에서 읽고 보완 뒤 문서가 갱신되지 않은 화면과 소스 받기 실패를 판정 줄에 표시",
+ "title": "컨설팅: CheckList 카드의 미검증 건수를 해소 원장에서 읽고, 보완 뒤 문서가 갱신되지 않은 화면과 소스 받기 실패를 판정 줄에 표시",
+ "evidence": "job.json 3화면 unv null. job-runner.js:487 unvOf 가 찾는 '미검증 N건 · 처리 대상 N건' 이 workbench.js:1395 조건(jo.after) 때문에 나오지 않음. quick.json 반복 묶음은 unverified_worklist.json(open, total, closed, continue)을 읽음. 1397 chain.unv 사건도 같은 조건이라 VMO 카드에도 건수 없음. SSP0005 는 1판(01:01) 뒤 148행이 닫혔으나 문서 갱신 전에 실패해 runVerdict(329~341)는 run_verify.result.json 건수와 ActionItemList v8 을 다음 행동으로 안내하게 됨(이번 실행에는 verdict 가 저장되지 않아 실제 표시는 미확인). 사용자 규칙 feedback_hide_stale_counts_after_unverified_fix: 보완 전 건수 표시 금지",
+ "targets": [
+  "tools/VibeManager/workbench.js",
+  "tools/VibeManager/job-runner.js",
+  "tools/VibeManager/jobs.js",
+  "tools/VibeManager/test/t_job_unv.js",
+  "tools/VibeManager/test/t_job_verdict.js"
+ ],
+ "before_after": "전: 반복 회차 줄에 건수 없음, 카드 미검증 줄 빈칸, 실패 화면도 보완 전 건수와 1판 문서를 안내. 후: 반복 판단 줄에 worklist 의 열린 행, 닫힘, 전체를 붙이고 unvOf 와 chain.unv 가 그 값을 읽음. 봉투 시각 뒤에 해소 원장이 바뀌었고 문서 갱신이 성공하지 않았으면 봉투 건수 대신 '보완 뒤 문서 갱신 전, 해소 원장 열린 행 N(닫힘 M/전체 K)' 를 적고 다음 행동을 실패 단계 확인으로 바꿈. screen_sync.json 이 이번 실행에 error 면 '화면 소스 받기 실패, 로컬 소스로 측정' 을 판정 줄 끝에 붙이고 ok 는 false. 화면 구성: 카드 판정 줄 1줄, 미검증 줄 1줄, 다음 행동 1줄. 색에만 기대지 않고 글자로 상태를 적음",
+ "verify": "반영할 때: node tools/VibeManager/test/t_job_unv.js, node tools/VibeManager/test/t_job_verdict.js(사례 추가: worklist 건수, 봉투 뒤 원장 변경 + 문서 갱신 없음, 문서 갱신 성공, screen_sync error), node tools/VibeManager/test/run_all.js, node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager. 반영 뒤 확인: VS Code 다시 로드 뒤 SSP0005 카드와 FULLRUN.md 첫 부분(실화면)",
+ "rollback": "세 파일의 추가분과 시험 사례를 되돌림",
+ "impact": "fix",
+ "level": "L2",
+ "levelWhy": "",
+ "incident": "",
+ "screen": "",
+ "history": [
+  {
+   "at": "2026-12-03 18:26:24",
+   "by": "사용자",
+   "what": "BATCH JOB 재취합: 기능 추가 → VM 전환 연결 묶음으로 보류. 종전 위치 지금 묶음"
+  }
+ ],
+ "kind": "fix",
+ "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+ "park": {
+  "group": "VM 전환 연결",
+  "at": "2026-12-03 18:26:24",
+  "by": "사용자 지시 2026-12-03 재취합",
+  "from": "지금 묶음"
+ },
+ "autoWaitMs": 1801473984264,
+ "autoTried": false
 }

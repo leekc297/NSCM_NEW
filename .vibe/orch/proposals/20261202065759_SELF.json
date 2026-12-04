@@ -3,7 +3,7 @@
   "at": "2026-12-02T06:57:59+09:00",
   "ms": 1796162279390,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "재발 서명 빈 조건 미측정 표시 orch ladder recurof",
   "title": "재발 서명에 셀 조건이 없으면 '서명 재발 0건' 대신 '재발 미측정'으로 적고, 서명 양식에 셀 조건 1개 이상을 요구",
   "evidence": "orch-recursig.js:45-57, orch-ladder.js:203-213, 259. 20261130114449_SELF recurSig rules [], events []. proposals 폴더 Grep 44개 중 23개 · 진단 사다리 묶음 L3|edits|orch-selfcheck.js",
@@ -31,7 +31,53 @@
   "levelWhy": "recurSig 있는 안 44개 중 rules, events 가 모두 빈 안 23개. 이 묶음의 '서명 재발 0건(없음)'은 그 중 1건에서 나옴. 같은 원인 사례 2건 이상",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T13:42:13+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T13:47:51+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 186/186개 파일 통과(PASS 4404, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1342"
+    },
+    {
+      "at": "2026-12-03T13:47:56+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T13:56:08+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4436, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-ladder.js"
+    },
+    {
+      "at": "2026-12-03T13:56:08+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. 2026-12-03 13:48~13:50. node --check orch-ladder.js, t_orch_ladder.js 오류 없음. node tools/VibeManager/test/t_orch_ladder.js PASS 101 → 104, FAIL 0 → 0. python tools/Docs/doc_style.py tools/VibeManager/orch-ladder.js --quiet: 'orch-ladder.js | 문장 144 | 위반 0 |'(반영 전 0 → 반영 뒤 0). run_all.js 전체 시험은 지시대로 실 · 변경 15개 파일 · 대상 목록 밖 변경 2개: Doc/vm_multi_project/p4/_b3/after_052345.json, Doc/vm_multi_project/p4/_b3/before_052345.json",
+      "log": ".vibe\\logs\\2026-12-03T13-47-57_20261202065759SELF_claude_orch.log",
+      "sec": 173,
+      "costUsd": 1.1117907999999999,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "tools/AsisLive/asis_live_run.py",
+        "tools/Harness/verify/asis_sem.py",
+        "tools/Harness/verify/gen_candidate_scan.py",
+        "tools/Harness/verify/ledger.py",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/test/t_orch_ladder.js",
+        "tools/VibeManager/test/t_perf_job.js",
+        "tools/VibeManager/test/t_project_switch.js",
+        "tools/VibeManager/test/t_vibe_merge.js",
+        "tools/VibeManager/vm-project-switch.js",
+        "Doc/vm_multi_project/p1/gate5_out_20261203.py",
+        "Doc/vm_multi_project/p1/gate5_pre_20261203.py",
+        "Doc/vm_multi_project/p4/_b3/after_052345.json",
+        "Doc/vm_multi_project/p4/_b3/before_052345.json"
+      ]
+    }
+  ],
   "plain": {
     "what": "다시 났는지 셀 수 없는 개선안을 '다시 안 남'으로 적던 것을 '못 잼'으로 적고, 다음 진단부터 셀 조건을 적게 함",
     "risk": "문구만 바뀌고 사다리 올림 동작은 같음. 앞으로 개선안에 이유 글이 더 붙음",
@@ -70,5 +116,67 @@
     "tools/VibeManager/test/t_orch_usercheck.js",
     "tools/VibeManager/test/t_orch_worklist.js"
   ],
-  "waitNote": "앞 차례 대기: 20261202065758_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796272891963,
+  "autoFp": "6a6fbf0a95",
+  "applyStartMs": 1796273276935,
+  "aiEndMs": 1796273450695,
+  "verifyJudge": {
+    "at": "2026-12-03T13:50:54+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4436, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1342",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-ladder.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1796273768090,
+  "synced": [
+    "orch-ladder.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_ladder.js: 'PASS 서명 funcs 만 = why 재발 미측정 · 서명 재발 0건 없음 · L4 없음' why '... C3S 효력(2026-12-02 10:17) 뒤 재발 미측정(서명에 사건 규칙, 이벤트 조건 없음), L4 올림 보류'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "같은 실행: 'PASS 효력 뒤 안 1개 funcs 같은 파일:함수 = 함수 겹침 1건 · 효력 전 안 제외 · L4 없음' why '... 재발 미측정(...) · 함수 겹침 1건(표시만), L4 올림 보류'. 효력 전 안 T98_SELF 는 세지 않음"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "같은 실행: 'PASS 단계 3: 서명 있음 · 효력 전 R14 만 ... 서명 재발 0건(없음)', 'PASS 단계 3: 효력 뒤 서명 규칙 R14 1건 ... 서명 재발 1건(R14 1)' 결과 같음"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "orch-ladder.js 'R12|' 건수 반영 전 0 → 반영 뒤 1. 시험 'PASS structPrompt 서명 지시에 R12| 포함'. t_orch_ladder.js PASS 101줄 → 104줄, FAIL 0줄"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-ladder.js",
+      "tools/VibeManager/test/t_orch_ladder.js"
+    ],
+    "verify_result": "2026-12-03 13:48~13:50. node --check orch-ladder.js, t_orch_ladder.js 오류 없음. node tools/VibeManager/test/t_orch_ladder.js PASS 101 → 104, FAIL 0 → 0. python tools/Docs/doc_style.py tools/VibeManager/orch-ladder.js --quiet: 'orch-ladder.js | 문장 144 | 위반 0 |'(반영 전 0 → 반영 뒤 0). run_all.js 전체 시험은 지시대로 실행 안 함(VMO 게이트가 1회 실행)",
+    "note": "recurOf 에 그 묶음 runs 의 안 목록(own)을 넘겨 겹침 집계에서 뺌. 겹침 대상 = id 가 _INC, _SELF(_n) 로 끝나고 생성 시각(ms 또는 at)이 효력 뒤인 안. targets 의 나머지 시험 파일 12개는 고칠 필요 없어 그대로 둠. orch-recursig.js 는 20261201231418_INC 대상이라 고치지 않음. 걸린 시간 2분 22초, 가장 오래 걸린 단계 = t_orch_ladder.js 실행 2회"
+  },
+  "snap": "prop_20261202065759_SELF"
 }

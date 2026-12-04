@@ -3,7 +3,7 @@
   "at": "2026-12-02T06:43:23+09:00",
   "ms": 1796161403704,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "dmfn editbutton n insertrow n 의 칸 위치 검사 m_ 현재월 measure n 를 잠금 범위가 있을 때 항상 참으로 해석",
   "title": "DMF0049 EditButton:419, InsertRow:1068 의 칸 위치 검사(M_ 현재월 > MEASURE + 1)를 잠금 범위가 있을 때 항상 참으로 해석",
   "evidence": "입력 key L2|siMain.GetColumnIndex(\"M_\" + nowYYYYMM) > siMain.GetColumnIndex(DefColumns.MEASU(2원자). DMF0049_Sales_ETC_Reports.cs:417 if (GetColumnIndex(\"M_\" + nowYYYYMM) > 0 && GetColumnIndex(\"M_\" + nowYYYYMM) > GetColumnIndex(MEASURE) + 1), 바로 안 :419 siMain.LockRange(iRow, GetColumnIndex(MEASURE) + 1, iRow, GetColumnIndex(\"M_\" + nowYYYYMM) - 1, true). InsertRow:1066, 1068 도 같음. 시작 칸 S = MEASURE + 1, 끝 칸 E = M_현재월 - 1 이면 잠그는 칸 c 는 S <= c <= E 이므로 M_현재월 > MEASURE + 1 이 성립함. 그 칸에서는 검사가 결과를 바꾸지 않음. 앞 절 > 0 은 T674 로 이미 참",
@@ -20,10 +20,137 @@
   "levelWhy": "한 가드 구조의 해석 누락 2원자",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T20:48:57+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T20:49:51+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 69개 파일 통과, 시험 197/197개 파일 통과(PASS 4716, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 20:47:38), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self2049"
+    },
+    {
+      "at": "2026-12-03T20:49:54+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T21:01:47+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 69개 파일 통과, 시험 197/197개 파일 통과(PASS 4734, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T21:01:47+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. 2026-12-03 20:50:54~20:58:07. selftest ALL PASS(156 → 158줄). DMF0049 재생성: 실패 0, 행 수 차이 0, 바뀐 칸 1(COND/COND → COND/COND), RAW 원자 28 → 26. 52화면 재생성: 실패 0, 행 수 차이 0, 바뀐 칸 0. engine_selfcheck PASS(신규 0). lockfacts_scan 묶음 4 → 2(대상 419, 1068 은 2 → 0), L2 95 → 93, 묶음 수 45 → 45. py_compile ok. 로그 .vibe/orc · 변경 37개 파일 · 대상 목록 밖 변경 34개: Doc/asisfacts/screens/DMF0003/lock_rules.csv, Doc/asisfacts/screens/DMF0005/edit_expect.csv, Doc/asisfacts/screens/DMF0005/lock_rules.csv, Doc/asisfacts/screens/DMF0006/lock_rules.csv, Doc/asisfacts/screens/DMF0020/edit_expect.csv, Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+      "log": ".vibe\\logs\\2026-12-03T20-49-57_20261202064323SELF2_claude_orch.log",
+      "sec": 514,
+      "costUsd": 2.1477112000000007,
+      "files": [
+        "Doc/asisfacts/screens/DMF0003/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0005/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0005/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0006/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0020/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0021/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0021/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0042/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0042/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0043/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0043/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/DMF0043/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0044/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0044/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0049/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0049/lock_rules.csv",
+        "Doc/asisfacts/screens/SCP0020/color_rules.csv",
+        "Doc/asisfacts/screens/SSP0015/edit_expect.csv",
+        "Doc/asisfacts/screens/SSP0015/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0020/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0021/edit_expect.csv",
+        "Doc/asisfacts/screens/SSP0021/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0046/color_rules.csv",
+        "Doc/asisfacts/screens/SSP0046/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0060/edit_expect.csv",
+        "Doc/asisfacts/screens/SSP0060/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/SSP0060/lock_rules.csv",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/plan_state.json",
+        "tools/Harness/verify/facts_lockrules.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/workbench.js",
+        "tools/VibeManager/test/t_wb_free.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "S16",
   "selfKey": "lockfacts-range-implied-position-guard",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261202064323_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796298534919,
+  "autoFp": "5eaac57776",
+  "applyStartMs": 1796298594716,
+  "aiEndMs": 1796299110850,
+  "verifyJudge": {
+    "at": "2026-12-03T20:58:35+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 69개 파일 통과, 시험 197/197개 파일 통과(PASS 4734, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼"
+  },
+  "selfTag": "20261203_self2049",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796299307389,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/facts_lockrules.py --selftest → ALL PASS(156 → 158줄). 'PASS SELF_2 DMF0049 EditButton:419 모양(LockRange · LockRange2) = TRUE', 'PASS SELF_2 대조: 끝 칸 GetMaxColumnIndex · 시작 칸 MEASURE · 컨트롤 다름 · 행 다름 · 바깥 if 다른 조건 · || 포함 = RAW 유지'. 분기를 빼면 같은 입력이 RAW(...) 로 돌아감(red-green 확인)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "lockfacts_scan.py --regen-compare --ids DMF0049 → '실패 0 · 행 수 차이 0 · 바뀐 칸 1 {DMF0049: 1} · RAW 원자 28 → 26', transitions 'COND/COND → COND/COND' 1, 바뀐 칸 = MDF Reports.<DYNAMIC:LOOP> 조건 문구. 전체 --regen-compare → '52화면 · 실패 0 · 행 수 차이 0 · 바뀐 칸 0'(DMF0049 는 앞 단계에서 재생성)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python tools/Harness/verify/engine_selfcheck.py → '[selfcheck] full · 55.6초 · ... 전 항목 0(신규 0) · selftest JS 49개·PY 99개' '[selfcheck] PASS'"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "lockfacts_scan.py: 이 묶음(L2|siMain.GetColumnIndex(\"M_\" + nowYYYYMM) > siMain.GetColumnIndex(DefColumns.MEASU) 반영 전 4건 [EditButton:419, :423, InsertRow:1068, :1072] → 반영 뒤 2건 [EditButton:423, InsertRow:1072]. 대상 EditButton:419, InsertRow:1068 은 2 → 0. 개선안의 '2 → 0' 은 묶음 전체가 아니라 이 2건 기준으로 판정함. 남은 :423, :1072 는 before_after 가 접지 않기로 한 else 쪽(끝 칸 GetMaxColumnIndex). L2 합계 95 → 93"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/facts_lockrules.py",
+      "Doc/verify/_checker_defects.md",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-12-03 20:50:54~20:58:07. selftest ALL PASS(156 → 158줄). DMF0049 재생성: 실패 0, 행 수 차이 0, 바뀐 칸 1(COND/COND → COND/COND), RAW 원자 28 → 26. 52화면 재생성: 실패 0, 행 수 차이 0, 바뀐 칸 0. engine_selfcheck PASS(신규 0). lockfacts_scan 묶음 4 → 2(대상 419, 1068 은 2 → 0), L2 95 → 93, 묶음 수 45 → 45. py_compile ok. 로그 .vibe/orch/selfcheck/_t2_49/",
+    "note": "atom() 에 colpos_range_guard 분기 추가(period_atom 앞). 개선안의 v4 반영 전 값 '2' 는 실측 4(else 쪽 :423, :1072 포함)와 다름. 대상 2건 기준으로 pass 판정. else 쪽 2건은 범위 밖이라 남김. 문서 2건은 LF 유지 후 1행씩 추가(T832). 검증 실행기 파일(run.py, look.py, append_docs.py)과 로그는 .vibe/orch/selfcheck/_t2_49/ 에 남김"
+  },
+  "snap": "prop_20261202064323_SELF_2"
 }

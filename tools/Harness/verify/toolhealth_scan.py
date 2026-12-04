@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""toolhealth_scan.py — 탐지기가 없던 도구 영역의 결함 탐지(2026-11-30 사용자 지시 'VMO 로 옮기기' · VMO 작업 영역 VERIFY, HARNESS, TOOLS)
+"""toolhealth_scan.py — 도구 영역 결함 탐지 T1 실행 오류, T2 정적 오류, T3 시간 초과, T4 자체 시험 실패, T5 결과 없이 끝남, T6 옵션 이름 검사 없음
+탐지기가 없던 도구 영역(2026-11-30 사용자 지시 'VMO 로 옮기기' · VMO 작업 영역 VERIFY, HARNESS, TOOLS)
 
 파일을 고치지 않는다. 실행 기록과 코드만 읽고, 순수 자체 시험만 돌린다.
 대상 = 작업 영역 표(vmo_work_areas.csv)에서 VERIFY, HARNESS, TOOLS 로 분류되는 파일. 다른 영역이 맡은 파일은 보지 않는다(중복 0).

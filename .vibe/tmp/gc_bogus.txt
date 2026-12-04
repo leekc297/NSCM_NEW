@@ -1,0 +1,17 @@
+gen_candidate_scan.py — 작업이 끝난 뒤 생성기로 바꿀 후보와 생성기 효과를 찾는다(2026-11-30 사용자 지시 · VMO 작업 영역 GENCAND)
+
+사용자 지시: VM, VMW, VMO 작업을 진행한 뒤 필요하면 VMO 가 판단해 생성기를 추가하고, 한 번 작업한 뒤에는 VM 이 스스로 속도를 개선한다.
+파일을 고치지 않는다. 실행 기록(.vibe/orch/events.jsonl, .vibe/logs)만 읽는다.
+
+묶음 kind
+  G1 요청 작업(VM 프롬프트): 같은 세션의 이어진 실행을 1건으로, 뜻이 같은 요청끼리 묶음
+  G2 업무 단계(VMW, VM 체인)의 AI 단계
+  G3 VMO 자신의 AI 작업(진단, 반영 등)
+  G4 스크립트 단계가 느림(체인 checklist 는 CHKSPEED 영역이 봄)
+  G5 적용한 생성기의 효과 없음 또는 실패(tools/Harness/rules/vmo_generators.csv 의 active 행)
+count = 실행 횟수를 1, 3, 10, 30 으로 내린 값(실행 1회마다 다시 진단하지 않게). 실제 값은 runs, sec_avg, sec_total
+대상 제외 = tools/Harness/rules/gen_candidate_ignore.csv(다른 세션이 맡은 작업, 사람 판단 작업). until(YYYY-MM-DD)이 지난 행은 쓰지 않는다
+
+  python tools/Harness/verify/gen_candidate_scan.py [--out <json>] [--if-changed] [--days 14]
+  python tools/Harness/verify/gen_candidate_scan.py --selftest
+

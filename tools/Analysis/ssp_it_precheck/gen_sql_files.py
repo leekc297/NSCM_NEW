@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """SSP 통합테스트 사전점검 단계 SQL 파일 3종 생성 + 검증(2026-11-25 사용자 지시)
   ① 검증쿼리 Oracle(TO-BE) 한 파일 ② 검증쿼리 MSSQL(AS-IS) 한 파일 ③ 단위별 데이터 산출 실행 명령 Oracle 한 파일
-  ④ 검증쿼리 Oracle 일괄 실행 한 파일(SQL*Plus · 쿼리별 SPOOL 결과 파일 · 오류여도 다음 쿼리 진행)
+  ④ 검증쿼리 Oracle 일괄 실행 한 파일(SQL*Plus · 쿼리별 SPOOL 결과 파일 · 오류여도 다음 쿼리 진행 · 다시 실행하면 끝난 쿼리 건너뜀)
   ⑤ 배치 수행시간 조회 Oracle · MSSQL 각 한 파일(③ 실행 블록 프로그램의 START · END 짝 소요시간 · 2026-12-01 사용자 지시)
   python -u gen_sql_files.py <시험일 YYYYMMDD> <V10 xlsx> <scn JSON> <출력 폴더> [--no-db]
   형태 : DBeaver 에서 그대로 실행(바인드 변수 · DECLARE(MSSQL) · SQL*Plus 명령 · 단독 / 없음). 쿼리마다 위에 주석으로 내용 표기"""
@@ -27,14 +27,32 @@ T = sys.argv[1]; XLSX = sys.argv[2]; SCN = json.load(open(sys.argv[3], encoding=
 T, T1 = D.set_test_date(T)   # 시험일 기준값(계획 시작일 · 기본값 · 주석)은 dbeaver.py 한 곳에서 만듦
 T3 = (datetime.datetime.strptime(T, '%Y%m%d') - datetime.timedelta(days=3)).strftime('%Y%m%d')
 q = openpyxl.load_workbook(XLSX)['검증쿼리']
-v9 = [[q.cell(r, c).value for c in range(1, 7)] for r in range(2, 34) if q.cell(r, 1).value in ('VQ-27', 'VQ-31')]
-rows = D.build(v9, test_date=T)
-# VQ → 쓰는 사전점검 No
-use = {}; no = 0
+# VQ → 쓰는 사전점검 No(No, 테스트케이스 첫 줄, 선행조건 첫 줄) · No → 가리키는 VQ(순서대로)
+use = {}; item_vq = {}; no = 0
 for s in SCN['sections']:
     for r in s['rows']:
         no += 1
-        for v in re.findall(r'VQ-\d+', r[5] + ' ' + r[3]): use.setdefault(v, []).append((no, r[3].split('\n')[0]))
+        vs = list(dict.fromkeys(re.findall(r'VQ-\d+', r[5] + ' ' + r[3])))
+        item_vq[no] = (r[3].split('\n')[0], (r[6] or '').split('\n')[0], vs)
+        for v in vs: use.setdefault(v, []).append((no, r[3].split('\n')[0], (r[6] or '').split('\n')[0]))
+# 2026-12-03 VMO 20261201131047_SELF(R330): 시트 VQ-01 ~ 32 중 사전점검 항목이 가리키는 번호를 빠짐없이 넣음(종전 VQ-27 · VQ-31 만)
+v9 = [[q.cell(r, c).value for c in range(1, 7)] for r in range(2, 34) if q.cell(r, 1).value in use and q.cell(r, 1).value not in {x[0] for x in D.VQ}]
+# 시트 쿼리의 계획 시작일 · 새 바인드 기본값(dbeaver.py 정의에 없는 것만 채움). 81·82 · Packer 산출 결과 = 시험일 - 1, 81·82 · 전극 진행 행 · 40 · 전극 결과 = 시험일
+for k, off in (('VQ-18', 0), ('VQ-19', 0), ('VQ-23', 0), ('VQ-24', 1), ('VQ-25', 1), ('VQ-26', 0)): D.PLAN_OFFSET.setdefault(k, off)
+D.DESC.setdefault('PROGRAM_NAME', '프로그램'); D.BASE_FIXED.setdefault('PROGRAM_NAME', 'PR_SSP_ANL_SHIP_PLAN_40')
+rows = D.build(None, test_date=T)
+
+
+def _lit_mask(sql, back=False):
+    """문자열 안 : (형식 'HH24:MI' 등)을 바인드로 읽지 않게 잠시 바꿈"""
+    return sql.replace('\x01', ':') if back else re.sub(r"'[^'\n]*'", lambda m: m.group(0).replace(':', '\x01'), sql)
+
+
+for i, cat, what, tabs, point, tv in v9:   # AS-IS 대조 쿼리가 있는 번호(VQ-27 · 31)는 MSSQL 도 씀, 없으면 '-'
+    rows.append([i, cat, what + (f' (검증쿼리 시트 {i} 와 같은 쿼리 · AS-IS 대조용)' if i in D.ASIS else f' (검증쿼리 시트 {i} 와 같은 쿼리)'), tabs, point,
+                 _lit_mask(D.oracle(i, _lit_mask(tv)), True), D.mssql(i, D.ASIS[i][0]) if i in D.ASIS else '-'])
+miss_vq = sorted(set(use) - {r[0] for r in rows}, key=lambda v: int(v[3:]))
+if miss_vq: sys.exit(f'[FAIL] 사전점검 항목이 가리키는 쿼리 중 생성 블록에 없는 번호 {miss_vq}')
 BAR = '-- ' + '=' * 110
 
 
@@ -57,28 +75,69 @@ def query_file(side):
     for r in sel:
         u = use.get(r[0], [])
         L += [BAR, f'-- [{r[0]}] {cmt(r[2])}', f'-- 분류 : {cmt(r[1])}', f'-- 대상 : {cmt(r[3])}', f'-- 확인 : {cmt(r[4])}',
-              '-- 사용 : ' + (' / '.join(f'사전점검 No {n}({cmt(t)})' for n, t in u) if u else '테스트케이스 시트'), BAR, r[side] + ';', '']
+              '-- 사용 : ' + (' / '.join(f'사전점검 No {n}({cmt(t)})' for n, t, _ in u) if u else '테스트케이스 시트'),
+              '-- 실행 시점 : ' + (' / '.join(f'No {n} {cmt(p)}' for n, _, p in u if p and p != '-') or '사전점검 선행조건 없음'),
+              '-- 바꿀 값 : ' + prm_note(r[side]), BAR, r[side] + ';', '']
     return '\n'.join(L), sel
 
 
+def prm_note(sql):
+    """맨 위 WITH PRM 줄의 바꿀 조건값 1줄(R330)"""
+    kv = re.findall(r"'([^']*)' AS P_([A-Z0-9_]+)", sql.split('\n')[0])
+    return ('맨 위 WITH PRM 줄의 ' + ', '.join(f'P_{n}({D.DESC.get(n, n)}) = {v}' for v, n in kv)) if kv else '없음(조건값 없는 쿼리)'
+
+
+def item_files(out_dir):
+    """사전점검 항목이 쿼리 2개 이상을 가리키면 VQ별 단독 실행 파일을 씀(R330 · 예 No 14 = VQ-29 / VQ-30 / VQ-31). 반환 (파일 수, 금지 형태 목록)"""
+    by_id = {r[0]: r for r in rows}; n_file = 0; bad = []
+    os.makedirs(out_dir, exist_ok=True)
+    for n, (title, pre, vs) in item_vq.items():
+        if len(vs) < 2: continue
+        for k, v in enumerate(vs, 1):
+            r = by_id[v]
+            for side, tag, name in ((5, 'ORACLE', 'Oracle(TO-BE)'), (6, 'MSSQL', 'MSSQL(AS-IS)')):
+                if r[side] == '-': continue
+                L = [BAR, f'-- 사전점검 No {n} {cmt(title)} · 쿼리 {k}/{len(vs)} [{v}] {cmt(r[2])} · {name}',
+                     f'-- 항목 쿼리 : {" / ".join(vs)}. 쿼리마다 단독 파일(이 파일 = {v})',
+                     f'-- 실행 시점 : {cmt(pre) if pre and pre != "-" else "사전점검 선행조건 없음"}',
+                     f'-- 바꿀 값 : {prm_note(r[side])}',
+                     f'-- 확인 : {cmt(r[4])}', '-- 조회만 수행(변경 문장 없음)' + ('. AS-IS 운영 DB 에서 실행' if side == 6 else ''),
+                     f'-- 생성 {datetime.datetime.now():%Y-%m-%d %H:%M} · tools/Analysis/ssp_it_precheck/gen_sql_files.py', BAR, r[side] + ';', '']
+                txt = '\n'.join(L); fn = f'SSP_사전점검_No{n:02d}_{v}_{tag}_{T}.sql'
+                io.open(os.path.join(out_dir, fn), 'w', encoding='utf-8', newline='\r\n').write(txt); n_file += 1
+                bad += [(fn,) + b for b in file_lint(re.sub(r"'[^'\n]*'", "''", txt), mssql=(side == 6))]
+    return n_file, bad
+
+
 def batch_file(sel):
-    """Oracle 검증쿼리 일괄 실행(SQL*Plus). 쿼리마다 결과 파일 1개, 오류가 나도 다음 쿼리로 진행"""
-    pre = f'SSP_VQ_{T}_'
+    """Oracle 검증쿼리 일괄 실행(SQL*Plus). 쿼리마다 결과 파일 1개, 오류가 나도 다음 쿼리로 진행.
+    2026-12-03 VMO 20261201174743_SELF(R315 '끝난 케이스는 건너뜀'): 다시 실행하면 끝난 쿼리는 건너뜀.
+      쿼리 본문 = 하위 폴더 {pre}SQL 의 VQ-번호.sql. 쿼리가 끝나면 진행 기록 파일({pre}done.sql)에 DEFINE 1줄을 덧붙이고,
+      일괄 실행 파일은 시작할 때 진행 기록을 읽어 끝난 쿼리는 _skip.sql 로 보냄. 반환 (일괄 실행 파일, {하위 폴더 파일 이름: 내용}, 하위 폴더 이름)"""
+    pre = f'SSP_VQ_{T}_'; sub = f'{pre}SQL'; done = f'{pre}done.sql'
+    go = lambda v: 'GO_' + v.replace('-', '_')   # 치환 변수 이름(VQ-01 → GO_VQ_01)
     L = [BAR, f'-- SSP 통합테스트 시나리오(e2e) 사전점검 단계 검증쿼리 일괄 실행 · Oracle(TO-BE) · {len(sel)}개',
          f'-- 시험일(PLAN_DATE) = {T}',
-         '-- 실행 : SQL*Plus 에서 이 파일을 @ 로 실행(NLS_LANG = KOREAN_KOREA.AL32UTF8). DBeaver 는 검증쿼리 파일을 씀',
-         f'-- 결과 : 현재 폴더에 쿼리마다 {pre}VQ-번호.log 1개. 같은 이름은 덮어씀',
-         '-- 쿼리가 오류여도 다음 쿼리로 진행하고 오류 문구는 그 쿼리의 결과 파일에 남음. 조회만 수행(변경 문장 없음)',
+         f'-- 실행 : SQL*Plus 에서 이 파일을 @ 로 실행(NLS_LANG = KOREAN_KOREA.AL32UTF8). 쿼리 본문은 같은 폴더의 {sub} 폴더에 있어 두 개를 같이 둠. DBeaver 는 검증쿼리 파일을 씀',
+         f'-- 결과 : 현재 폴더에 쿼리마다 {pre}VQ-번호.log 1개',
+         f'-- 다시 실행 : 끝난 쿼리는 건너뜀(결과 파일 그대로 둠). 쿼리가 끝날 때마다 현재 폴더의 {done} 에 1줄을 덧붙여 기록함',
+         f'--   중간에 멈춘 쿼리부터 다시 실행됨. 전부 처음부터 실행할 때는 {done} 를 지움. 한 쿼리만 다시 실행할 때는 {done} 에서 그 번호 줄을 지움',
+         '-- 쿼리가 오류여도 다음 쿼리로 진행하고 오류 문구는 그 쿼리의 결과 파일에 남음(오류로 끝난 쿼리도 끝난 쿼리로 기록). 조회만 수행(변경 문장 없음)',
          f'-- 생성 {datetime.datetime.now():%Y-%m-%d %H:%M} · tools/Analysis/ssp_it_precheck/gen_sql_files.py', BAR,
-         'SET DEFINE OFF', 'SET ECHO OFF', 'SET FEEDBACK ON', 'SET TIMING ON', 'SET PAGESIZE 50000', 'SET LINESIZE 32767', 'SET TAB OFF',
+         'SET DEFINE ON', 'SET VERIFY OFF', 'SET ECHO OFF', 'SET FEEDBACK ON', 'SET TIMING ON', 'SET PAGESIZE 50000', 'SET LINESIZE 32767', 'SET TAB OFF',
          'SET TRIMSPOOL ON', 'SET SQLBLANKLINES ON', 'SET MARKUP CSV ON QUOTE ON',
          'WHENEVER SQLERROR CONTINUE', 'WHENEVER OSERROR CONTINUE', 'ALTER SESSION SET CURRENT_SCHEMA = SCM_MGR;', '']
+    L += [f'DEFINE {go(r[0])} = "{r[0]}"' for r in sel]
+    L += [f'SPOOL {done} APPEND', 'SPOOL OFF', f'@{done}', '']   # 진행 기록이 없으면 빈 파일을 만든 뒤 읽음 → 끝난 쿼리 = "_skip VQ-번호"
+    F = {'_skip.sql': '\n'.join(['SET DEFINE ON', 'PROMPT [&1] 끝난 쿼리 건너뜀(결과 파일 그대로 둠)', ''])}
     for k, r in enumerate(sel, 1):
-        L += [f'SPOOL {pre}{r[0]}.log', f'PROMPT [{r[0]}] ({k}/{len(sel)}) {cmt(r[2]).rstrip("- ")}',
-              "SELECT SYS_CONTEXT('USERENV', 'DB_NAME') AS DB_NAME, TO_CHAR(SYSDATE, 'YYYY-MM-DD HH24:MI:SS') AS RUN_DT FROM DUAL;",
-              r[5] + ';', 'SPOOL OFF', '']
-    L += [f'PROMPT [끝] 결과 파일 {len(sel)}개 = {pre}VQ-번호.log', '']
-    return '\n'.join(L)
+        L += ['SET DEFINE ON', f'@@{sub}/&{go(r[0])}', '']
+        F[f'{r[0]}.sql'] = '\n'.join([
+            'SET DEFINE OFF', f'SPOOL {pre}{r[0]}.log', f'PROMPT [{r[0]}] ({k}/{len(sel)}) {cmt(r[2]).rstrip("- ")}',
+            "SELECT SYS_CONTEXT('USERENV', 'DB_NAME') AS DB_NAME, TO_CHAR(SYSDATE, 'YYYY-MM-DD HH24:MI:SS') AS RUN_DT FROM DUAL;",
+            r[5] + ';', 'SPOOL OFF', f'SPOOL {done} APPEND', f'PROMPT DEFINE {go(r[0])} = "_skip {r[0]}"', 'SPOOL OFF', ''])
+    L += [f'PROMPT [끝] 결과 파일 {len(sel)}개 = {pre}VQ-번호.log · 진행 기록 {done}', '']
+    return '\n'.join(L), F, sub
 
 
 def exec_file():
@@ -192,7 +251,7 @@ def runtime_file(PG, ora, co40):
             '-- 실행 : 쿼리 1개. 조회 기간을 바꿀 때는 맨 위 WITH PRM 의 두 값만 고침',
             '-- 소요시간 = 같은 프로그램의 START 와 그 뒤 END(또는 ERROR) 를 짝지은 시간(분 : 초). END, ERROR 가 없으면 상태 = 종료 로그 없음',
             '-- 사업부 : 실행 블록 기준(0 수신 · 5 통합 · 문자 = 공통, 1 = 40, 2 = 81/82, 3 = PACKER, 4 = EE). 사업부 안 첫 프로그램의 START 마다 새 묶음, 사업부는 묶음 첫 행에만 표기',
-            f'-- COMPANY_ID 채운 방식 : 로그에 법인 열이 없음. 40 = 묶음 안 확정 반영({RT_CO40}) 실행 순서로 표기(1번째 {co40[0]}, 2번째 {co40[1]}, 3번째 {co40[2]}, 그 뒤 확인 필요). 실행 블록 [1-1] ~ [1-3] 을 차례로 실행한 경우 기준',
+            f'-- COMPANY_ID 채운 방식 : 로그에 법인 열이 없음. 40 = 묶음 안 확정 반영({RT_CO40}) 실행 순서로 표기(1번째 {co40[0]}, 2번째 {co40[1]}, 3번째 {co40[2]}, 그 뒤 확인 필요). 사업부 첫 프로그램 START 전 행은 확인 필요. 실행 블록 [1-1] ~ [1-3] 을 차례로 실행한 경우 기준',
             '--   EE = END 로그 DESCRIPTION 끝 [ ] 안의 법인 목록. 81/82 · PACKER · 공통 = 법인 인자 없이 실행해 로그에 법인이 없으므로 비움',
             f'-- 생성 {datetime.datetime.now():%Y-%m-%d %H:%M} · tools/Analysis/ssp_it_precheck/gen_sql_files.py']
     if ora:
@@ -201,7 +260,7 @@ def runtime_file(PG, ora, co40):
         pgm = ', PGM AS (\n' + '\n    UNION ALL\n'.join(f"    SELECT {lit(d)} AS DIV, {n} AS DIV_NO, '{p}' AS PROGRAM_NAME, {s} AS STEP_NO FROM DUAL" for d, n, p, s in pg) + '\n)'
         frm, sec = '      FROM SCM_SYS_LOG_BATCH L\n         , PGM P\n         , PRM\n     WHERE L.PROGRAM_NAME = P.PROGRAM_NAME\n       AND', 'ROUND((END_DT - START_DT) * 86400)'
         ordr, co_n = "DECODE(L.LOG_TYPE, 'START', 1, 2)", 'GREATEST({x}, 1)'
-        co40_sel = 'DECODE(CO_NO, ' + ', '.join(f"{i}, '{c}'" for i, c in enumerate(co40, 1)) + ", '확인 필요')"
+        co40_sel = "CASE WHEN BATCH_NO = 0 THEN '확인 필요' ELSE DECODE(CO_NO, " + ', '.join(f"{i}, '{c}'" for i, c in enumerate(co40, 1)) + ", '확인 필요') END"   # 2026-12-03 VMO 20261202110824_SELF: 묶음 첫 프로그램 START 전 행 = 법인 순서 모름
         ee_sel = "REGEXP_SUBSTR(END_DESC, '\\[([^]]*)\\]$', 1, 1, NULL, 1)"
         tm = lambda c: f"TO_CHAR({c}, 'YYYY-MM-DD HH24:MI:SS')"
         dur = "CASE WHEN SEC IS NOT NULL THEN TO_CHAR(TRUNC(SEC / 60), 'FM9900') || ':' || TO_CHAR(MOD(SEC, 60), 'FM00') END"
@@ -213,7 +272,7 @@ def runtime_file(PG, ora, co40):
                + ') V (DIV, DIV_NO, PROGRAM_NAME, STEP_NO)\n)')
         frm, sec = '      FROM dbo.SCM_SYS_LOG_BATCH L WITH (NOLOCK)\n     INNER JOIN PGM P\n        ON P.PROGRAM_NAME = L.PROGRAM_NAME\n     CROSS JOIN PRM\n     WHERE', 'DATEDIFF(SECOND, START_DT, END_DT)'
         ordr, co_n = "CASE L.LOG_TYPE WHEN 'START' THEN 1 ELSE 2 END", 'CASE WHEN {x} = 0 THEN 1 ELSE {x} END'
-        co40_sel = 'CASE CO_NO ' + ' '.join(f"WHEN {i} THEN N'{c}'" for i, c in enumerate(co40, 1)) + " ELSE N'확인 필요' END"
+        co40_sel = "CASE WHEN BATCH_NO = 0 THEN N'확인 필요' ELSE CASE CO_NO " + ' '.join(f"WHEN {i} THEN N'{c}'" for i, c in enumerate(co40, 1)) + " ELSE N'확인 필요' END END"
         ee_sel = "CASE WHEN END_DESC LIKE N'%]' AND CHARINDEX(N'[', END_DESC) > 0\n                                       THEN REPLACE(RIGHT(END_DESC, CHARINDEX(N'[', REVERSE(END_DESC)) - 1), N']', N'') END"
         tm = lambda c: f'CONVERT(VARCHAR(19), {c}, 120)'
         dur = ("CASE WHEN SEC < 6000 THEN RIGHT('0' + CONVERT(VARCHAR(5), SEC / 60), 2) ELSE CONVERT(VARCHAR(5), SEC / 60) END\n"
@@ -260,12 +319,23 @@ names = {'ora': f'SSP_사전점검_검증쿼리_ORACLE_{T}.sql', 'ms': f'SSP_사
 for k, txt in (('ora', ora_txt), ('ms', ms_txt), ('ex', ex_txt)):
     io.open(os.path.join(OUT, names[k]), 'w', encoding='utf-8', newline='\r\n').write(txt)
     stm = [s for s in re.split(r';\n\n', txt) if s.strip()]
-    print(f'{names[k]} : {txt.count(chr(10)) + 1}줄 · 금지 형태 {file_lint(txt, allow_slash=(k == "ex"))[:3] or 0}')
+    bad = file_lint(re.sub(r"'[^'\n]*'", "''", txt), allow_slash=(k == 'ex'))[:3] or 0   # 문자열 안 시각 형식(HH24:MI)은 변수 아님
+    print(f'{names[k]} : {txt.count(chr(10)) + 1}줄 · 금지 형태 {bad}')
+# 사전점검 항목별 단독 파일(항목이 쿼리 2개 이상을 가리킬 때) · 참조 번호 대조
+n_item, bad_item = item_files(os.path.join(OUT, f'SSP_사전점검_항목별_쿼리_{T}'))
+print(f'항목별 단독 파일 {n_item}개 · 항목 참조 VQ {len(use)} · 생성 블록에 없는 VQ {miss_vq or 0} · 금지 형태 {bad_item[:3] or 0}')
 # 일괄 실행 파일 : 쿼리마다 PROMPT · SPOOL 이 1개씩인지, 원문이 DBeaver 파일과 같은지, 한 줄 길이(SQL*Plus 입력 한도 2499) 확인
-bat_txt = batch_file(ora_rows); bat_name = f'SSP_사전점검_검증쿼리_일괄실행_ORACLE_{T}.sql'
+bat_txt, bat_sub, bat_dir = batch_file(ora_rows); bat_name = f'SSP_사전점검_검증쿼리_일괄실행_ORACLE_{T}.sql'
 io.open(os.path.join(OUT, bat_name), 'w', encoding='utf-8', newline='\r\n').write(bat_txt)
-print(f'{bat_name} : 쿼리 {len(ora_rows)} · PROMPT', len(re.findall(r'(?m)^PROMPT \[VQ-', bat_txt)), '· SPOOL', len(re.findall(r'(?m)^SPOOL SSP_VQ_', bat_txt)), '· SPOOL OFF', len(re.findall(r'(?m)^SPOOL OFF$', bat_txt)),
-      '· 원문 불일치', sum(1 for r in ora_rows if r[5] + ';\nSPOOL OFF' not in bat_txt or r[5] + ';' not in ora_txt), '· 2499 초과 줄', sum(1 for x in bat_txt.split('\n') if len(x.encode('utf-8')) > 2499))
+os.makedirs(os.path.join(OUT, bat_dir), exist_ok=True)
+for fn, txt in bat_sub.items(): io.open(os.path.join(OUT, bat_dir, fn), 'w', encoding='utf-8', newline='\r\n').write(txt)
+sub_all = '\n'.join(bat_sub.values())
+print(f'{bat_name} : 쿼리 {len(ora_rows)} · 쿼리 파일 {len(bat_sub) - 1}({bat_dir}) · 호출 줄', len(re.findall(r'(?m)^@@' + bat_dir + r'/&GO_VQ_\d+$', bat_txt)),
+      '· PROMPT', len(re.findall(r'(?m)^PROMPT \[VQ-', sub_all)), '· SPOOL', len(re.findall(r'(?m)^SPOOL SSP_VQ_\d+_VQ-', sub_all)), '· SPOOL OFF', len(re.findall(r'(?m)^SPOOL OFF$', sub_all)),
+      '· 진행 기록 줄', len(re.findall(r'(?m)^PROMPT DEFINE GO_VQ_\d+ = "_skip VQ-\d+"$', sub_all)),
+      '· 원문 불일치', sum(1 for r in ora_rows if r[5] + ';\nSPOOL OFF' not in bat_sub.get(f'{r[0]}.sql', '') or r[5] + ';' not in ora_txt),
+      '· 일괄 파일 & 문자(DEFINE ON 구간, 호출 줄 제외)', sum(1 for x in bat_txt.split('\n') if '&' in x and not x.startswith('@@')),
+      '· 2499 초과 줄', sum(1 for x in (bat_txt + '\n' + sub_all).split('\n') if len(x.encode('utf-8')) > 2499))
 # 블록 안 빈 줄 검사(실행 명령 파일)
 blocks = re.findall(r'(?ms)^(?:DECLARE|BEGIN)\n.*?^END;', ex_txt)
 print('실행 블록', len(blocks), '· 블록 안 빈 줄', sum(1 for b in blocks if '\n\n' in b), '· 쿼리 안 빈 줄', sum(1 for r in ora_rows if '\n\n' in r[5]) + sum(1 for r in ms_rows if '\n\n' in r[6]))

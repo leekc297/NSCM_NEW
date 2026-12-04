@@ -3,7 +3,7 @@
   "at": "2026-12-02T21:14:24+09:00",
   "ms": 1796213664043,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "문서 base tpl 행의 다른 db 객체 이름 분류 확인",
   "title": "문서 BASE-TPL 행의 다른 DB 객체 이름 분류 확인",
   "evidence": "Doc/_rules_v2/hooks/sp-cursor-name-response-key.md 105줄 SCM_COM_SQL_LOG, screen-entry-asis-baseline.md SCM_MST_FOO, tobe_rule_registry.csv DD-093 등 SCM_MST_SITE_ITEM. NSCM 값 원장과 분류표 어느 쪽도 NSCM 값으로 세지 않음",
@@ -19,10 +19,146 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T11:40:14+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T11:40:51+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 182/182개 파일 통과(PASS 4315, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 11:36:20), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261203_self1140"
+    },
+    {
+      "at": "2026-12-03T11:40:57+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 11:42:10",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-03T11:42:10+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 반영 안 됨: before_after 조건 '사용자가 NSCM 값으로 확정한 테이블 이름만 추가'에 맞는 테이블 0건. questions.csv 질문 488건 중 회신 0건. 관련 질문 Q038(SCM_MST_SITE_ITEM, 지금 분류 PACK), Q090(SCM_MST_FOO, BASE-TPL), Q393(SCM_COM_SQL_LOG, PROJECT) 회신 칸 빈 칸. 확정 값이 없어 추가하지 않음. Doc/verify/_TWO_SCREENS_DECISIONS.md 는 같은 묶음 다른 안의 대상이라 읽지 않음 · AI 편집만 되돌림(대상 파일 2개) · 원인 진단으로 넘김(반영 실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-03T11-40-58_20261202211424SELF_claude_orch.log",
+      "sec": 67,
+      "costUsd": 0.6338375,
+      "files": [
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "Doc/vm_multi_project/p3/inherit_format.md",
+        "Doc/vm_multi_project/p3/manifest.json",
+        "tools/VibeManager/orch-selfcheck.js",
+        "Doc/_doc_style/_TWO_SCREENS_DECISIONS.md.style.csv",
+        "Doc/vm_multi_project/p4/B1/gate2.json",
+        "Doc/vm_multi_project/p4/B1/gate2_selfcheck.txt",
+        "Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/a_no_list/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/b_list_last/paths_diff.json",
+        "Doc/vm_multi_project/p4/B1/gate3/c_env/paths_after.json",
+        "Doc/vm_multi_project/p4/B1/gate3/c_env/paths_diff.json"
+      ]
+    },
+    {
+      "at": "2026-12-03T11:48:56+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 자동으로 풀 수 없음. 테이블 이름 3개(SCM_MST_SITE_ITEM, SCM_MST_FOO, SCM_COM_SQL_LOG)를 NSCM 값으로 둘지는 사용자가 Doc/vm_multi_project/p3/questions.csv 의 Q038, Q090, Q393 에 회신해야 정할 수 있습니다. 회신이 오기 전에는 다시 반영해도 바뀌는 파일이 없습니다. 원인 안의 조건이 '사용자가 NSCM 값으로 확정한 테이블 이름만 추가'인데 확정한 회신이 없음. Doc/vm_multi_project/p3/questions.csv 의 '회신' 열(1줄 머리글 마지막 열)이 488건 모두 빈 칸이고, 관련 질문 Q038(SCM_MST_SITE_ITEM, 지금 분류 PACK), Q090(SCM_MST_FOO, BASE-TPL), Q393(SCM_COM_SQL_LOG, PROJECT)도 빈 칸임(QUESTIONS.md 257줄, 2077줄 확인, 2026-12-03 11:48). 반영 결과도 같음. 11:41:43 집계에서 DB 객체 이름 변수 3 → 3, 바뀐 파일 0개(history 11:42:10)였고, 게이트는 돌지 않음(gate null). 소스나 시험 결함이 아니고 환경 문제도 없음. 대상 2개가 Doc/ 아래 문서라 tools/ 코드로 고칠 수 있는 안이 아님"
+    },
+    {
+      "at": "2026-12-03 11:48:57",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203114856_SELF"
+    },
+    {
+      "at": "2026-12-03T12:00:05+09:00",
+      "by": "VMO",
+      "what": "사람 판단 대기였던 안을 사람 판단 없이 권장안 기준으로 다시 진단(사용자 지시 2026-12-03)"
+    },
+    {
+      "at": "2026-12-03T12:07:16+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261203120715_SELF 로 다시 올림(자동 반영). 원인 안의 before_after 조건이 '사용자가 NSCM 값으로 확정한 테이블 이름만 추가'라 Doc/vm_multi_project/p3/questions.csv 회신 열 488건이 빈 칸인 동안 바뀌는 파일 0개(result.verify_result 2026-12-03 11:41:43, history 11:42:10). 원장 확인(12:06): Doc/vm_multi_project/p0/asset_class.csv 121줄 H120 sp-cursor-name-response-key.md = BASE-TPL이고 그 파일 105줄 SCM_COM_SQL_LOG 가 placeholders.csv 에 없음(같은 파일 104줄 SCM_ADM_PROC_M 은 174행 dbTable.SCM_ADM_PROC_M 로 있음). 102줄 H101 screen-entry-asis-baseline.md 29줄 SCM_MST_FOO 는 예시 행의 가짜 이름. 367줄 DD-093 = PROJECT, Q038 H031 = PACK 이라 SCM_MST_SITE_ITEM 은 BASE-TPL 자리표시 대상 아님"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261202204451_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796265584112,
+  "autoFp": "52d3965a18",
+  "applyStartMs": 1796265657579,
+  "verifyJudge": {
+    "at": "2026-12-03T11:42:10+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "result": {
+    "applied": false,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python 으로 placeholders.csv, nscm_values.json 집계(11:41:43). DB 객체 이름 변수 3개(dbTable.SCM_ADM_MSG_M, dbTable.SCM_ADM_PROC_M, dbTable.SHEET_COLUMNS). 값 빈 변수 csv 0, json 0. csv 174행 = json 174키, 한쪽에만 있는 변수 0. 추가한 테이블 0개라 '테이블마다 변수 1개' 조건은 대상 0건. SCM_COM_SQL_LOG, SCM_MST_FOO, SCM_MST_SITE_ITEM 키 없음"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "반영 전 → 반영 뒤 같음(변경 0). 2026-12-03 11:41:43 python 집계: DB 객체 이름 변수 3 → 3, 값 빈 변수 csv 0/json 0 → 0/0, placeholders 174행/values 174키 → 같음. 11:41:48 cmp placeholders.csv, nscm_values.json 과 .bak_20261203_self1140 출력 SAME",
+    "note": "before_after 조건 '사용자가 NSCM 값으로 확정한 테이블 이름만 추가'에 맞는 테이블 0건. questions.csv 질문 488건 중 회신 0건. 관련 질문 Q038(SCM_MST_SITE_ITEM, 지금 분류 PACK), Q090(SCM_MST_FOO, BASE-TPL), Q393(SCM_COM_SQL_LOG, PROJECT) 회신 칸 빈 칸. 확정 값이 없어 추가하지 않음. Doc/verify/_TWO_SCREENS_DECISIONS.md 는 같은 묶음 다른 안의 대상이라 읽지 않음",
+    "followups": [
+      {
+        "title": "테이블 이름 3개 NSCM 값 확정 회신 받기",
+        "evidence": "Doc/vm_multi_project/p3/questions.csv Q038, Q090, Q393 회신 칸 빈 칸(488건 중 회신 0건, 11:41 확인)",
+        "targets": [
+          "Doc/vm_multi_project/p3/questions.csv",
+          "Doc/vm_multi_project/p3/placeholders.csv",
+          "Doc/vm_multi_project/p3/nscm_values.json"
+        ],
+        "before_after": "회신 0건 → 사용자 회신에서 NSCM 값으로 고른 테이블만 dbTable.<이름> 행과 키 추가",
+        "verify": "python 으로 questions.csv 회신 칸 집계(지금 0건), placeholders.csv 의 DB 객체 이름 변수 수(지금 3개). 기대값 = 3 + 회신에서 NSCM 값으로 고른 테이블 수, 값 빈 변수 0",
+        "rollback": "추가한 행과 키 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "restored": true,
+  "noWave": true,
+  "repair": {
+    "at": "2026-12-03T12:07:15+09:00",
+    "decision": "revise",
+    "cause": "안의 before_after 조건이 '사용자가 NSCM 값으로 확정한 테이블 이름만 추가'라 Doc/vm_multi_project/p3/questions.csv 회신 열 488건이 빈 칸인 동안 바뀌는 파일 0개(result.verify_result 2026-12-03 11:41:43, history 11:42:10). 원장 확인(12:06): Doc/vm_multi_project/p0/asset_class.csv 121줄 H120 sp-cursor-name-response-key.md = BASE-TPL이고 그 파일 105줄 SCM_COM_SQL_LOG 가 placeholders.csv 에 없음(같은 파일 104줄 SCM_ADM_PROC_M 은 174행 dbTable.SCM_ADM_PROC_M 로 있음). 102줄 H101 screen-entry-asis-baseline.md 29줄 SCM_MST_FOO 는 예시 행의 가짜 이름. 367줄 DD-093 = PROJECT, Q038 H031 = PACK 이라 SCM_MST_SITE_ITEM 은 BASE-TPL 자리표시 대상 아님",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-03T12-05-56_claude_orch.log",
+    "costUsd": 0.7356834999999999,
+    "sec": 79
+  },
+  "needsUser": false,
+  "plain": {
+    "what": "문서 BASE-TPL 행의 다른 DB 객체 이름 분류 확인",
+    "risk": "테이블 이름 3개(SCM_MST_SITE_ITEM, SCM_MST_FOO, SCM_COM_SQL_LOG)를 NSCM 값으로 둘지는 사용자가 Doc/vm_multi_project/p3/questions.csv 의 Q038, Q090, Q393 에 회신해야 정할 수 있습니다. 회신이 오기 전에는 다시 반영해도 바뀌는 파일이 없습니다.",
+    "undo": "개선안 탭에서 반려하거나 직접 지시"
+  },
+  "repairPrev": {
+    "at": "2026-12-03T11:48:56+09:00",
+    "decision": "stop",
+    "cause": "안의 조건이 '사용자가 NSCM 값으로 확정한 테이블 이름만 추가'인데 확정한 회신이 없음. Doc/vm_multi_project/p3/questions.csv 의 '회신' 열(1줄 머리글 마지막 열)이 488건 모두 빈 칸이고, 관련 질문 Q038(SCM_MST_SITE_ITEM, 지금 분류 PACK), Q090(SCM_MST_FOO, BASE-TPL), Q393(SCM_COM_SQL_LOG, PROJECT)도 빈 칸임(QUESTIONS.md 257줄, 2077줄 확인, 2026-12-03 11:48). 반영 결과도 같음. 11:41:43 집계에서 DB 객체 이름 변수 3 → 3, 바뀐 파일 0개(history 11:42:10)였고, 게이트는 돌지 않음(gate null). 소스나 시험 결함이 아니고 환경 문제도 없음. 대상 2개가 Doc/ 아래 문서라 tools/ 코드로 고칠 수 있는 안이 아님",
+    "reason": "테이블 이름 3개(SCM_MST_SITE_ITEM, SCM_MST_FOO, SCM_COM_SQL_LOG)를 NSCM 값으로 둘지는 사용자가 Doc/vm_multi_project/p3/questions.csv 의 Q038, Q090, Q393 에 회신해야 정할 수 있습니다. 회신이 오기 전에는 다시 반영해도 바뀌는 파일이 없습니다.",
+    "log": ".vibe\\logs\\2026-12-03T11-48-34_claude_orch.log",
+    "costUsd": 0.40495129999999996,
+    "sec": 22
+  },
+  "repairRedo": "2026-12-03T12:00:05+09:00",
+  "supersededBy": "20261203120715_SELF"
 }

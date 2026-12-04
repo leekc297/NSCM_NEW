@@ -164,10 +164,10 @@ class MenuViewProvider {
     this.api = api; this.view = null; this.reg = new Map(); this.seq = 0; this.timer = null; this.unmapped = new Set();
     api.menuTree.onDidChangeTreeData(() => this.changed());
   }
-  changed() { if (!this.view) return; const lang = this.api.paths().language === 'ko' ? 'ko' : 'en'; if ((this.lang && lang !== this.lang) || (this.pid != null && projIdOf(this.api) !== this.pid)) { try { /* 프로젝트가 바뀌면 웹뷰 상태 칸(boot.pid)이 달라 다시 그림 */ this.view.webview.html = this.html(); } catch { } return; } clearTimeout(this.timer); this.timer = setTimeout(() => { try { this.view.webview.postMessage({ type: 'changed' }); } catch { } }, 150); }
+  changed() { if (!this.view) return; const lang = this.api.paths().language === 'ko' ? 'ko' : 'en'; if ((this.lang && lang !== this.lang) || (this.pid != null && projIdOf(this.api) !== this.pid)) { try { /* 프로젝트가 바뀌면 웹뷰 상태 칸(boot.pid)이 달라 다시 그림 */ this.view.webview.html = require('./tiptheme').inject(this.html()); } catch { } return; } clearTimeout(this.timer); this.timer = setTimeout(() => { try { this.view.webview.postMessage({ type: 'changed' }); } catch { } }, 150); }
   resolveWebviewView(view) {
     this.view = view; view.webview.options = { enableScripts: true };
-    view.webview.html = this.html();
+    view.webview.html = require('./tiptheme').inject(this.html());
     view.onDidDispose(() => { if (this.view === view) this.view = null; });
     view.onDidChangeVisibility(() => { if (view.visible) this.changed(); });
     view.webview.onDidReceiveMessage(m => this.onMessage(m));

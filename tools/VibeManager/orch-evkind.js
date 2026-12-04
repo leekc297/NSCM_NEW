@@ -14,7 +14,7 @@ const is = {
 //   '중지 단추'(Workbench), '작업 목록 중지'(VMW), by '사용자' + why 'Workbench 창에서 중지'(job-runner.stopScreen) = button, 그 밖 = other
 const isWinStop = s => !!s && (s.by === 'VS Code 종료' || s.by === 'VM' || s.by === '창 닫기' || s.why === 'vscode.dispose' || s.why === 'panel.dispose');
 const isVmoStop = s => !!s && /^VMO/.test(String(s.by || ''));
-const causeOf = s => isWinStop(s) ? 'window' : isVmoStop(s) ? 'vmo' : (s.by === '중지 단추' || s.by === '작업 목록 중지' || (s.by === '사용자' && /Workbench 창에서 중지/.test(String(s.why || '')))) ? 'button' : 'other';
+const causeOf = s => isWinStop(s) ? 'window' : isVmoStop(s) ? 'vmo' : (s.by === '중지 단추' || s.by === '작업 목록 중지' || (s.by === '사용자' && /(VMU|Workbench) 창에서 중지/.test(String(s.why || '')))) ? 'button' : 'other';
 
 // user.stop 을 runId 로(첫 줄만), 화면별로 모음
 const runStopIndex = evs => { const m = {}; for (const e of evs || []) if (is.userStop(e) && e.runId && !m[e.runId]) m[e.runId] = e; return m; };

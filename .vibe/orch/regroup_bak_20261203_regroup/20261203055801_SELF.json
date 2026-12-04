@@ -1,0 +1,29 @@
+{
+  "id": "20261203055801_SELF",
+  "at": "2026-12-03T05:58:01+09:00",
+  "ms": 1796245081338,
+  "source": "self",
+  "status": "pending",
+  "sig": "gen ene.js n줄 map_screen.csv 경로를 harness_rules 로",
+  "title": "gen-e2e.js 105줄 map_screen.csv 경로를 HARNESS_RULES 로",
+  "evidence": "tools/E2E/gen-e2e.js:105 readCsv(path.join(path.dirname(cfg.genOutDir), '..', 'tools', 'Harness', 'rules', 'map_screen.csv'))",
+  "targets": [
+    "tools/E2E/gen-e2e.js"
+  ],
+  "before_after": "genOutDir/../tools/Harness/rules/map_screen.csv → HARNESS_RULES/map_screen.csv (HARNESS_RULES 선언을 105줄 앞으로 옮겨야 함). NSCM 값 같음",
+  "verify": "node --check gen-e2e.js, gen-e2e.js SCP0104 SSP0020 출력 전후 같음(임시 폴더로 출력)",
+  "rollback": "해당 줄 종전 식으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261203020724_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796288491888,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

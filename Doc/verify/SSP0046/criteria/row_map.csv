@@ -256,33 +256,33 @@ V-34e99fbe,SEARCH,G2,C-41cbc14f6c,대표,COND:TEAM,조회조건 이름,element,
 V-e6119b6c,SEARCH,G7,C-18b510f9d9,대표,COND:TEAM,조회조건 이름,element,
 V-4f28d5c2,SEARCH,H5,C-30f111d8ec,대표,COND:TEAM,조회조건 이름,element,
 V-212c3b1f,COLUMN,D1,C-9f9682877f,대표,COL:DIVISION_ID,시트.컬럼,element,
-V-f3cbd3c8,COLUMN,D1,C-07732ed3b7,대표,COL:DIVISION_ID,시트.컬럼,element,
+V-f3cbd3c8,COLUMN,D1,C-c58581443a,대표,COL:DIVISION_ID,시트.컬럼,element,
 V-3c8fbf89,COLUMN,H2,C-6de19053bc,대표,COL:DIVISION_ID,시트.컬럼,element,
 V-4f57ab07,COLUMN,D1,C-1f0b2f52e8,대표,COL:ITEM_ID,시트.컬럼,element,
 V-6d41ba27,COLUMN,E7,C-a0aefe34d9,대표,COL:ITEM_ID,시트.컬럼,element,
-V-1e5de922,COLUMN,D1,C-59c0a94853,대표,COL:ITEM_ID,시트.컬럼,element,
+V-1e5de922,COLUMN,D1,C-edffcb61de,대표,COL:ITEM_ID,시트.컬럼,element,
 V-b39beb6e,COLUMN,H2,C-e06d75e346,대표,COL:ITEM_ID,시트.컬럼,element,
 V-baab4021,COLUMN,D1,C-72f2087264,대표,COL:NICK_NAME,시트.컬럼,element,
-V-af498ae1,COLUMN,D1,C-edfdb7114a,대표,COL:NICK_NAME,시트.컬럼,element,
+V-af498ae1,COLUMN,D1,C-c9f38b9a1a,대표,COL:NICK_NAME,시트.컬럼,element,
 V-51d9277e,COLUMN,H2,C-c23e8c4b31,대표,COL:NICK_NAME,시트.컬럼,element,
 V-3616bfd4,COLUMN,D1,C-f3946bed02,대표,COL:FROM_SITE,시트.컬럼,element,
-V-07bde30e,COLUMN,D1,C-c04eeffbbd,대표,COL:FROM_SITE,시트.컬럼,element,
+V-07bde30e,COLUMN,D1,C-59329a9d2e,대표,COL:FROM_SITE,시트.컬럼,element,
 V-b0cfda5f,COLUMN,H2,C-0c78078bb9,대표,COL:FROM_SITE,시트.컬럼,element,
 V-07285738,COLUMN,D1,C-239b6e5ae9,대표,COL:TO_SITE,시트.컬럼,element,
-V-8dfc226a,COLUMN,D1,C-0e47548d2a,대표,COL:TO_SITE,시트.컬럼,element,
+V-8dfc226a,COLUMN,D1,C-9f79d7201b,대표,COL:TO_SITE,시트.컬럼,element,
 V-9184b2ba,COLUMN,H2,C-e85638c96d,대표,COL:TO_SITE,시트.컬럼,element,
 V-693019b5,COLUMN,D1,C-279910f147,대표,COL:TEAM_NAME_KO,시트.컬럼,element,
-V-4e52d2ad,COLUMN,D1,C-359074e545,대표,COL:TEAM_NAME_KO,시트.컬럼,element,
+V-4e52d2ad,COLUMN,D1,C-d008cc086d,대표,COL:TEAM_NAME_KO,시트.컬럼,element,
 V-4c41e246,COLUMN,H2,C-baa0d1e496,대표,COL:TEAM_NAME_KO,시트.컬럼,element,
 V-fa29e89f,COLUMN,D1,C-d72fc4b096,대표,COL:END_CUSTOMER,시트.컬럼,element,
-V-f5414c48,COLUMN,D1,C-3b630f9775,대표,COL:END_CUSTOMER,시트.컬럼,element,
+V-f5414c48,COLUMN,D1,C-f39a4dd178,대표,COL:END_CUSTOMER,시트.컬럼,element,
 V-d5556e0b,COLUMN,H2,C-7bc0ccca10,대표,COL:END_CUSTOMER,시트.컬럼,element,
 V-85928244,COLUMN,D1,C-9141e13a3b,대표,COL:PROJECT_CODE,시트.컬럼,element,
 V-fa1a89df,COLUMN,E7,C-db6f51b7cc,대표,COL:PROJECT_CODE,시트.컬럼,element,
-V-00b4bd0c,COLUMN,D1,C-91d6fbcc5a,대표,COL:PROJECT_CODE,시트.컬럼,element,
+V-00b4bd0c,COLUMN,D1,C-cdcb2ca7d9,대표,COL:PROJECT_CODE,시트.컬럼,element,
 V-81205363,COLUMN,H2,C-9115ad87ea,대표,COL:PROJECT_CODE,시트.컬럼,element,
 V-836ee74a,COLUMN,D1,C-5736fdc8aa,대표,COL:INCOTERMS,시트.컬럼,element,
-V-0a08cf5c,COLUMN,D1,C-932a484c8b,대표,COL:INCOTERMS,시트.컬럼,element,
+V-0a08cf5c,COLUMN,D1,C-5d95a7d368,대표,COL:INCOTERMS,시트.컬럼,element,
 V-0358de5b,COLUMN,B1,C-4dfaf6c27d,대표,COL:INCOTERMS,시트.컬럼,element,
 V-ce8dfbc3,COLUMN,B2,C-b79b19c54a,대표,COL:INCOTERMS,시트.컬럼,element,
 V-f0312186,COLUMN,B3,C-d629bd23d8,대표,COL:INCOTERMS,시트.컬럼,element,
@@ -292,7 +292,7 @@ V-5eee23a5,COLUMN,E5,C-f283b2d42e,대표,COL:INCOTERMS,시트.컬럼,element,
 V-830b9026,COLUMN,D5,C-31508fe00c,대표,COL:INCOTERMS,시트.컬럼,element,
 V-e9b2d417,COLUMN,H2,C-dae97a5226,대표,COL:INCOTERMS,시트.컬럼,element,
 V-5443bd1a,COLUMN,D1,C-b97eb454c5,대표,COL:FCST_TYPE,시트.컬럼,element,
-V-ebe99d8c,COLUMN,D1,C-c0b1af7294,대표,COL:FCST_TYPE,시트.컬럼,element,
+V-ebe99d8c,COLUMN,D1,C-32389996a5,대표,COL:FCST_TYPE,시트.컬럼,element,
 V-7fa198ea,COLUMN,B1,C-a730f80a0a,대표,COL:FCST_TYPE,시트.컬럼,element,
 V-6e40b5e3,COLUMN,B2,C-fe4272780b,대표,COL:FCST_TYPE,시트.컬럼,element,
 V-11c44a9f,COLUMN,B3,C-afa296a5e9,대표,COL:FCST_TYPE,시트.컬럼,element,
@@ -303,10 +303,10 @@ V-7fe58671,COLUMN,D5,C-a45e0f5aee,대표,COL:FCST_TYPE,시트.컬럼,element,
 V-3a0dcc2d,COLUMN,H2,C-c352f30a78,대표,COL:FCST_TYPE,시트.컬럼,element,
 V-daca5616,COLUMN,D1,C-6fa401299c,대표,COL:TR_MODE,시트.컬럼,element,
 V-f0211c3c,COLUMN,E7,C-9851855d0c,대표,COL:TR_MODE,시트.컬럼,element,
-V-6433635f,COLUMN,D1,C-31901f9596,대표,COL:TR_MODE,시트.컬럼,element,
+V-6433635f,COLUMN,D1,C-7c6057edf0,대표,COL:TR_MODE,시트.컬럼,element,
 V-abaf13f8,COLUMN,H2,C-9c43d0b8d7,대표,COL:TR_MODE,시트.컬럼,element,
 V-12872928,COLUMN,D1,C-7800d731ac,대표,COL:MEASURE,시트.컬럼,element,
-V-d853ca65,COLUMN,D1,C-580a568199,대표,COL:MEASURE,시트.컬럼,element,
+V-d853ca65,COLUMN,D1,C-ff1b5dd6db,대표,COL:MEASURE,시트.컬럼,element,
 V-6c81b8d1,COLUMN,B1,C-da1502cc8e,대표,COL:MEASURE,시트.컬럼,element,
 V-fc48ac2f,COLUMN,B2,C-c78fb98e26,대표,COL:MEASURE,시트.컬럼,element,
 V-d202837c,COLUMN,B3,C-4223141b64,대표,COL:MEASURE,시트.컬럼,element,
@@ -316,36 +316,36 @@ V-b0b57d45,COLUMN,E5,C-6891ecc728,대표,COL:MEASURE,시트.컬럼,element,
 V-db2137a0,COLUMN,D5,C-2bc2f73e30,대표,COL:MEASURE,시트.컬럼,element,
 V-e0547623,COLUMN,H2,C-aaf1b15591,대표,COL:MEASURE,시트.컬럼,element,
 V-5465a02e,COLUMN,D1,C-ea28663978,대표,COL:LAST_UPDATED_BY,시트.컬럼,element,
-V-2e70251d,COLUMN,D1,C-79a266b600,대표,COL:LAST_UPDATED_BY,시트.컬럼,element,
+V-2e70251d,COLUMN,D1,C-23911e4af8,대표,COL:LAST_UPDATED_BY,시트.컬럼,element,
 V-f98a457d,COLUMN,H2,C-e575ac7c3f,대표,COL:LAST_UPDATED_BY,시트.컬럼,element,
 V-72c2c511,COLUMN,D1,C-5989113383,대표,COL:DIVISION_ID,시트.컬럼,element,
-V-17fb6b2a,COLUMN,D1,C-13893cc92a,대표,COL:DIVISION_ID,시트.컬럼,element,
+V-17fb6b2a,COLUMN,D1,C-7eed6e596b,대표,COL:DIVISION_ID,시트.컬럼,element,
 V-a23428fd,COLUMN,H2,C-f5da6d041b,대표,COL:DIVISION_ID,시트.컬럼,element,
 V-ad49d797,COLUMN,D1,C-f0a3a4e615,대표,COL:ITEM_ID,시트.컬럼,element,
 V-f8d2479e,COLUMN,E7,C-92247af30d,대표,COL:ITEM_ID,시트.컬럼,element,
-V-340b6dc7,COLUMN,D1,C-9ac7226cbd,대표,COL:ITEM_ID,시트.컬럼,element,
+V-340b6dc7,COLUMN,D1,C-cfb7d3b4cc,대표,COL:ITEM_ID,시트.컬럼,element,
 V-9d7c2f88,COLUMN,H2,C-ff684ffd8b,대표,COL:ITEM_ID,시트.컬럼,element,
 V-3d4c18dd,COLUMN,D1,C-23896b867d,대표,COL:NICK_NAME,시트.컬럼,element,
-V-2623a6c1,COLUMN,D1,C-0542c7dbe8,대표,COL:NICK_NAME,시트.컬럼,element,
+V-2623a6c1,COLUMN,D1,C-8422eea3c4,대표,COL:NICK_NAME,시트.컬럼,element,
 V-d2c311a2,COLUMN,H2,C-fdf2bc5e1b,대표,COL:NICK_NAME,시트.컬럼,element,
 V-d2d404e3,COLUMN,D1,C-c0eaa4db12,대표,COL:FROM_SITE,시트.컬럼,element,
-V-4d999599,COLUMN,D1,C-abfbe41d95,대표,COL:FROM_SITE,시트.컬럼,element,
+V-4d999599,COLUMN,D1,C-38d38df91c,대표,COL:FROM_SITE,시트.컬럼,element,
 V-a08bab1c,COLUMN,H2,C-7b310a6549,대표,COL:FROM_SITE,시트.컬럼,element,
 V-305284fc,COLUMN,D1,C-e3fa88b1de,대표,COL:TO_SITE,시트.컬럼,element,
-V-7fe40a10,COLUMN,D1,C-54d3433ba0,대표,COL:TO_SITE,시트.컬럼,element,
+V-7fe40a10,COLUMN,D1,C-a23399a45e,대표,COL:TO_SITE,시트.컬럼,element,
 V-58285c53,COLUMN,H2,C-88d9ce60e2,대표,COL:TO_SITE,시트.컬럼,element,
 V-ebe2ac5e,COLUMN,D1,C-842ccc93ae,대표,COL:TEAM_NAME_KO,시트.컬럼,element,
-V-9bdc8061,COLUMN,D1,C-c5f02a1059,대표,COL:TEAM_NAME_KO,시트.컬럼,element,
+V-9bdc8061,COLUMN,D1,C-606842da30,대표,COL:TEAM_NAME_KO,시트.컬럼,element,
 V-cb8a86a7,COLUMN,H2,C-561c9d0f5a,대표,COL:TEAM_NAME_KO,시트.컬럼,element,
 V-d8ac8d49,COLUMN,D1,C-493a841b82,대표,COL:END_CUSTOMER,시트.컬럼,element,
-V-3d87330e,COLUMN,D1,C-b16793f8c1,대표,COL:END_CUSTOMER,시트.컬럼,element,
+V-3d87330e,COLUMN,D1,C-78e61f1c66,대표,COL:END_CUSTOMER,시트.컬럼,element,
 V-7c9e05ec,COLUMN,H2,C-b6c49eb703,대표,COL:END_CUSTOMER,시트.컬럼,element,
 V-7f34c891,COLUMN,D1,C-5a4f257369,대표,COL:PROJECT_CODE,시트.컬럼,element,
 V-8805d5e6,COLUMN,E7,C-f4828a597b,대표,COL:PROJECT_CODE,시트.컬럼,element,
-V-b0c83f09,COLUMN,D1,C-86c95deb15,대표,COL:PROJECT_CODE,시트.컬럼,element,
+V-b0c83f09,COLUMN,D1,C-7248e20b0b,대표,COL:PROJECT_CODE,시트.컬럼,element,
 V-2d9877d4,COLUMN,H2,C-342ba1ae4e,대표,COL:PROJECT_CODE,시트.컬럼,element,
 V-8430708f,COLUMN,D1,C-cb4da18147,대표,COL:INCOTERMS,시트.컬럼,element,
-V-e367f229,COLUMN,D1,C-29093a96d6,대표,COL:INCOTERMS,시트.컬럼,element,
+V-e367f229,COLUMN,D1,C-681d51cebe,대표,COL:INCOTERMS,시트.컬럼,element,
 V-f4a81434,COLUMN,B1,C-4f41686318,대표,COL:INCOTERMS,시트.컬럼,element,
 V-cc46b695,COLUMN,B2,C-2d51e4354e,대표,COL:INCOTERMS,시트.컬럼,element,
 V-0ee3ef9b,COLUMN,B3,C-7fe984f6f0,대표,COL:INCOTERMS,시트.컬럼,element,
@@ -355,7 +355,7 @@ V-4440d9d1,COLUMN,E5,C-e1bf87c15b,대표,COL:INCOTERMS,시트.컬럼,element,
 V-d995de29,COLUMN,D5,C-a14d827526,대표,COL:INCOTERMS,시트.컬럼,element,
 V-c63c4bd9,COLUMN,H2,C-1e8c3ee959,대표,COL:INCOTERMS,시트.컬럼,element,
 V-f85a4392,COLUMN,D1,C-1134e29f61,대표,COL:FCST_TYPE,시트.컬럼,element,
-V-5cad8a33,COLUMN,D1,C-f83a53110a,대표,COL:FCST_TYPE,시트.컬럼,element,
+V-5cad8a33,COLUMN,D1,C-2b9557731c,대표,COL:FCST_TYPE,시트.컬럼,element,
 V-9bc1e2d2,COLUMN,B1,C-5e11a303fd,대표,COL:FCST_TYPE,시트.컬럼,element,
 V-5956a82d,COLUMN,B2,C-06809e3ce1,대표,COL:FCST_TYPE,시트.컬럼,element,
 V-0d4b5997,COLUMN,B3,C-09d0c99055,대표,COL:FCST_TYPE,시트.컬럼,element,
@@ -366,10 +366,10 @@ V-930692d8,COLUMN,D5,C-951a48db94,대표,COL:FCST_TYPE,시트.컬럼,element,
 V-1a020dc3,COLUMN,H2,C-3f2d6c0db8,대표,COL:FCST_TYPE,시트.컬럼,element,
 V-d42dd2d3,COLUMN,D1,C-85accc8d31,대표,COL:TR_MODE,시트.컬럼,element,
 V-f5690c2e,COLUMN,E7,C-58baa34d68,대표,COL:TR_MODE,시트.컬럼,element,
-V-bd1f5894,COLUMN,D1,C-a281674619,대표,COL:TR_MODE,시트.컬럼,element,
+V-bd1f5894,COLUMN,D1,C-c09aa92d8a,대표,COL:TR_MODE,시트.컬럼,element,
 V-f90103e4,COLUMN,H2,C-86f1535dd7,대표,COL:TR_MODE,시트.컬럼,element,
 V-d164a549,COLUMN,D1,C-d60b908672,대표,COL:MEASURE,시트.컬럼,element,
-V-2851de6d,COLUMN,D1,C-84a6716e46,대표,COL:MEASURE,시트.컬럼,element,
+V-2851de6d,COLUMN,D1,C-9a6a74a4c6,대표,COL:MEASURE,시트.컬럼,element,
 V-c7c0c20f,COLUMN,B1,C-3be2786548,대표,COL:MEASURE,시트.컬럼,element,
 V-d349b331,COLUMN,B2,C-4852317575,대표,COL:MEASURE,시트.컬럼,element,
 V-d67370ba,COLUMN,B3,C-3a88208f65,대표,COL:MEASURE,시트.컬럼,element,
@@ -379,7 +379,7 @@ V-f87ce02c,COLUMN,E5,C-b8f2fa1953,대표,COL:MEASURE,시트.컬럼,element,
 V-be8bed27,COLUMN,D5,C-a74a1ccdab,대표,COL:MEASURE,시트.컬럼,element,
 V-b22fc5de,COLUMN,H2,C-4ff993178a,대표,COL:MEASURE,시트.컬럼,element,
 V-47da4850,COLUMN,D1,C-6b989f059a,대표,COL:LAST_UPDATED_BY,시트.컬럼,element,
-V-978ba6c1,COLUMN,D1,C-d8abb99295,대표,COL:LAST_UPDATED_BY,시트.컬럼,element,
+V-978ba6c1,COLUMN,D1,C-8a7e0d3c26,대표,COL:LAST_UPDATED_BY,시트.컬럼,element,
 V-bd11137a,COLUMN,H2,C-90ee573b8a,대표,COL:LAST_UPDATED_BY,시트.컬럼,element,
 V-9c5bebc7,COLUMN,H1,C-ed83ed2932,대표,COL:LOCK,대상 문장의 컬럼명,element,
 V-6271eef0,COLUMN,H1,C-dbaef7b790,대표,COL:FROM_SITE,대상 문장의 컬럼명,element,
@@ -736,14 +736,14 @@ V-2dec5489,GENERAL,F6,C-f59622bd2d,대표,SCREEN,AI screen,screen,"SSP0046 의 O
 V-e7eeaab5,GENERAL,F1,C-be1a61c6af,대표,SCREEN,AI absent,absent,"SSP0046 에는 하단 Purchase 탭과 EDI Incoterms 컬럼이 없고 Incoterms 는 BOD 팝업으로 채우는 그리드 컬럼이다. · 검색어 EDI_INCOTERMS, EDI Incoterms, Purchase: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
 V-f218dd42,GENERAL,E3,C-7d46a84064,대표,SCREEN,AI screen,screen,Team 팝업 컬럼 편집 제한과 Project Code 필수 오판 여부를 함께 보는 행이라 요소 하나로 정할 수 없다.
 V-5e1cb4ca,GENERAL,F3,C-7b8b0cf73b,대표,SCREEN,AI screen,screen,SSP0046 그리드에서 Team 이 팝업 컬럼인지 소스로 특정되지 않고 Project Code* 필수 Validation 까지 함께 걸려 있어 화면 전체 확인으로 둔다.
-V-2f3fecdd,GENERAL,D1,C-673d46403b,대표,SCREEN,AI screen,screen,Team 붙여넣기와 Project 필수 Validation을 함께 보는 행이라 특정 요소 하나에 묶을 수 없다.
+V-2f3fecdd,GENERAL,D1,C-673d46403b,대표,SCREEN,AI screen,screen,Team 컬럼 붙여넣기와 Project 컬럼 필수 Validation을 함께 보는 확인이라 요소 하나로 좁혀지지 않는다.
 V-2715f1d1,GENERAL,K3,C-33cb1257a9,대표,SCREEN,AI screen,screen,"붙여넣기 코드 동반은 C-718838a227과 겹치지만, 필수 컬럼(Project Code*) 오판 방지와 Team 직접 편집 불가 기대가 더 있어 같은 항목이 아니다."
 V-e4771136,GENERAL,B4,C-39029e58c9,대표,COND:TEAM,AI element,element,Team 조회조건 후보가 선택 Div 의 SSPM DEPT 기준인지 확인하는 행이며 AS-IS 후보 집합 차이만 보는 C-d10c80e32c 와 기대가 다르다.
 V-6f15ec94,GENERAL,C1,C-b11fb3755b,대표,SCREEN,AI screen,screen,조회조건 Team과 그리드 Team·End Customer·Sales Site 콤보를 함께 확인하는 행이라 특정 요소 하나로 좁힐 수 없습니다.
 V-81c73dba,GENERAL,B2,C-cf22d5e787,대표,COND:TEAM,AI element,element,"이 행은 조회조건 Team 후보를 선택한 Division 기준(TeambyDivision)으로 채우는지 확인하는데, 같은 기대를 가진 기준 항목이 없습니다. 기존 C-dd8fd4e6d2는 중복만 봅니다."
 V-a0588c69,GENERAL,B8,C-43a707e90c,대표,COND:TEAM,AI element,element,"조회조건 Team 후보가 선택한 Division의 SSPM DEPT 기준인지 보는 확인이고, B8 기준 항목이 없다."
 V-1740a21b,GENERAL,N1,C-6047ef9832,대표,SCREEN,AI absent,absent,"SSP0046에는 Exchange Rate 팝업과 DM_MST_EXCHANGE_RATE 조회가 없다. · 검색어 EXCHANGE_RATE, Exchange Rate, ExchangeRate: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
-V-444386b0,GENERAL,D2,C-4dc9bbaa2a,대표,SCREEN,AI screen,screen,Monthly Bucket 입력·저장 값·Project Code/Model 팝업을 함께 보는 행이라 특정 요소 하나에 묶을 수 없다.
+V-444386b0,GENERAL,D2,C-4dc9bbaa2a,대표,SCREEN,AI screen,screen,"Monthly Bucket 입력, 저장 값, Project Code·Model 더블클릭 팝업을 함께 보는 확인이다."
 V-262b326f,GENERAL,F6,C-f0aa806a12,대표,SCREEN,AI screen,screen,"이 행은 Monthly 입력 가능 여부(당월 비활성), 저장 값 유지, Current 버전 대소문자, Project Code/Model 팝업 오픈을 한 번에 확인하므로 하나의 기준 항목이나 화면 요소에 맞지 않는다."
 V-cb6596cd,GENERAL,F4,C-3dafac3e88,대표,SCREEN,AI screen,screen,"Monthly Bucket 입력, 저장 값 유지, Project Code/Model 팝업 오픈을 함께 보는 확인이라 화면 전체 항목으로 둡니다."
 V-6b728485,GENERAL,M3,C-a64f462323,대표,SCREEN,AI screen,screen,"이 행은 Monthly Bucket 입력, 저장 값, Current 버전, 셀 더블클릭 팝업을 한꺼번에 확인하므로 SSP0046 화면 전체 확인으로 둔다."
@@ -767,7 +767,7 @@ V-63b42ad4,GENERAL,C2,C-cea4e9bbd4,대표,SCREEN,AI absent,absent,"SSP0046에는
 V-822c33cf,GENERAL,B4,C-37e0a07cb5,대표,SCREEN,AI screen,screen,Team·End Customer·Sales Site 세 조회조건에 한꺼번에 걸린 확인이라 화면 전체 확인으로 둡니다.
 V-b4d6ef58,GENERAL,C1,C-538c85033d,대표,SCREEN,AI screen,screen,Team·End Customer·Sales Site 세 조회조건 후보를 함께 확인하는 행이라 화면 전체 확인으로 둡니다.
 V-8f44552d,GENERAL,D4,C-a394410eb7,대표,SCREEN,AI same,same,Insert 뒤 Sort 상태 유지와 신규 행 편집 가능을 기준 항목 C-468181c5e1 에서 같은 방법으로 확인한다.
-V-e8cb8566,GENERAL,D1,C-843030d01a,대표,BTN:INSERT,AI element,element,"Insert 버튼으로 행을 추가할 때의 위치와 Sort·Filter 유지를 보는 행인데, 같은 기준 항목이 없다."
+V-e8cb8566,GENERAL,D1,C-843030d01a,대표,BTN:INSERT,AI element,element,"Insert 버튼으로 선택행 위에 행을 추가하고 Sort/Filter 상태를 유지하는 확인이며, Insert 위치를 보는 기준 항목은 없다."
 V-2303d6b8,GENERAL,K1,C-e53b06ed50,대표,BTN:INSERT,AI element,element,"Sort/Filter 상태에서 Insert 버튼으로 선택행 위에 행을 추가하는 확인인데, Insert 버튼용 기준 항목이 없습니다."
 V-cf772ea4,GENERAL,D6,C-468181c5e1,구성원,SCREEN,AI 같은 확인,same,Insert 뒤 Sort 상태 유지와 신규 행 편집 가능을 기준 항목 C-468181c5e1 에서 같은 방법으로 확인한다.
 V-98d0aa5f,GENERAL,H2,C-6467b3ff38,대표,SCREEN,AI screen,screen,입력 불가 셀 흰색·편집 가능 셀 노랑의 표준 3색은 그리드 모든 컬럼에 걸린 화면 전체 확인입니다.
@@ -775,7 +775,7 @@ V-b05eb036,GENERAL,M1,C-27bc16781a,대표,SCREEN,AI absent,absent,"SSP0046에는
 V-25e97ca0,GENERAL,G5,C-26dad473ff,구성원,SCREEN,AI 같은 확인,same,Excel 양식 입력 버킷이 메인 Period 와 연동되는지 보는 기준 항목 C-26dad473ff 와 대상·기대가 같다.
 V-5176c58c,GENERAL,M1,C-136c8d724e,대표,SCREEN,AI absent,absent,"SSP0046 AS-IS 소스와 TO-BE 화면 폴더에 Excel Form 버튼이 없어 데이터 없는 양식 다운로드를 확인할 대상이 없다. · 검색어 ExcelForm, Excel Form, btnExcelForm: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
 V-8f4f2428,GENERAL,H2,C-4edc082147,대표,SCREEN,AI screen,screen,"이 화면의 회색(242,242,242) 구간은 SHIP_FROZEN 마감 구간과 신규 행 오늘+10일 잠금 구간이고, 실적 구간 요소로 확정되지 않습니다."
-V-7e923d5b,GENERAL,D2,C-3179030a86,대표,SCREEN,AI screen,screen,편집할 수 없는 과거 구간 셀의 회색 배경을 모든 Bucket 컬럼에서 보는 화면 전체 확인이다.
+V-7e923d5b,GENERAL,D2,C-3179030a86,대표,SCREEN,AI screen,screen,편집 불가 과거 구간 셀의 회색 배경 표시를 수량 버킷 전체에서 보는 확인이다.
 V-0bc9ae09,GENERAL,C2,C-530ece37b8,대표,SCREEN,AI absent,absent,"SSP0046 그리드에는 AS From Site 컬럼이 없습니다(From Site는 FROM_SITE). · 검색어 AS_FROM_SITE, AS From Site: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
 V-f795bad2,GENERAL,F6,C-e5429134f9,구성원,SCREEN,AI 같은 확인,same,"From ( Plant ) 같은 다른 셀을 바꿔도 일별 입력 수량이 유지되는지 보는 행으로, '다른 셀 편집 값 유지' 항목과 같다."
 V-e8615235,GENERAL,B8,C-3449181195,대표,COL:TEAM_NAME_KO,AI element,element,"그리드 Team(TEAM_NAME_KO) 컬럼이 SSPM DEPT_ID 기준 팀을 표시·세팅하는지 보는 확인이고, B8 기준 항목이 없다."
@@ -847,7 +847,7 @@ V-9d049be5,GENERAL,K4,C-9fed17ded1,대표,SCREEN,AI absent,absent,"Cutoff Data�
 V-3846de94,GENERAL,J2,C-dba627b252,대표,SCREEN,AI absent,absent,"SSP0046에는 Cutoff Data 상태에 따라 Delete 버튼을 숨기는 기능이 없고, 신규 행에 오늘+10일 Frozen 잠금만 있다. · 검색어 Cutoff Data, CUTOFF_YN, CUTOFF_STATUS: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
 V-870ca9c5,GENERAL,F6,C-d96be8e465,구성원,SCREEN,AI 같은 확인,same,"입력한 값이 Double 변형 없이 그대로 저장되는지 보는 행으로, SSP0046 화면 항목의 '저장·재조회 후 값 변형·중복(Double)·자동 재설정 없음'과 같다."
 V-7364fe56,GENERAL,F1,C-0a2587bbf9,대표,SCREEN,AI absent,absent,"SSP0046 에는 Biz Plan Cutoff Data 저장 기능이 없다. · 검색어가 화면에 있음: Cutoff 4곳, CUTOFF 4곳"
-V-c526a4e7,GENERAL,D2,C-5fc15d17d0,대표,SCREEN,AI absent,absent,"SSP0046에는 Business Plan·Unit Price(LOC) Measure가 없다. · 검색어 Business Plan, BUSINESS_PLAN, UNIT_PRICE: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
+V-c526a4e7,GENERAL,D2,C-5fc15d17d0,대표,SCREEN,AI absent,absent,"SSP0046에는 Business Plan·Unit Price(LOC) Measure가 없다. · 검색어 Business Plan, BIZ_PLAN, UNIT_PRICE: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
 V-54939bac,GENERAL,G5,C-4604da0314,대표,SCREEN,AI absent,absent,"이 화면에는 Version 조회조건도 Version 팝업도 없다. · 검색어 cboVersion, VersionPopup, lblVersion: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
 V-452b074c,GENERAL,E4,C-f162d66a69,대표,SCREEN,AI absent,absent,"SSP0046 Designer에는 그리드가 spdMain 하나뿐이라 하단 Grid Owner 다건 등록 기능이 없다. · 검색어 spdSub, spdDetail, spdBottom: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
 V-f07d81fa,GENERAL,F1,C-eac95c685a,대표,SCREEN,AI absent,absent,"SSP0046 화면에는 하단 그리드가 없고 Owner 는 Project 팝업이 넣어 주는 PROJECT_OWNER 표시 컬럼뿐이다. · 검색어 spdDetail, spdBottom, OWNER_ID: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
@@ -855,7 +855,7 @@ V-df32cea7,GENERAL,C5,C-962e6f237c,대표,SCREEN,AI absent,absent,"SSP0046 에�
 V-a53f9aef,GENERAL,B6,C-b5355be228,대표,SCREEN,AI screen,screen,"AS-IS의 Item Type은 컨트롤이 없는 라벨이므로, Name 표시 요구는 화면 전체 조회조건 콤보에 걸리는 확인으로 둔다."
 V-88ac17b8,GENERAL,G2,C-2525e1e3ae,대표,SCREEN,AI screen,screen,"조회조건 콤보 후보를 Name 으로 표시하는지 보는 전 화면 공통 확인이고, 이 화면에는 Item Type 조회조건이 없다(lblItemType 은 캡션)."
 V-1b51057b,GENERAL,G7,C-b6e520e1cb,대표,SCREEN,AI screen,screen,"콤보 후보를 Name 으로 표시하는 규칙은 Division, Team, End Customer, Sales Site, Plant Site, Bucket 등 화면의 모든 조회조건 콤보에 걸린다."
-V-44740668,GENERAL,D1,C-500e667dfb,대표,SCREEN,AI screen,screen,Currency·중복 Keyset 메시지·Insert 위치·Delete 버튼을 함께 보는 행이라 특정 요소 하나에 묶을 수 없다.
+V-44740668,GENERAL,D1,C-500e667dfb,대표,SCREEN,AI screen,screen,"Currency 고정, 중복 Keyset 메시지, Insert 위치, Delete 버튼 여러 항목을 함께 보는 확인이다."
 V-102b45a6,GENERAL,E4,C-e32259c753,대표,SCREEN,AI absent,absent,"SSP0046에는 Exchange Rate 그리드와 Keyset 중복 검증이 없다. · 검색어 EXCHANGE_RATE, Exchange Rate, Keyset: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
 V-70714162,GENERAL,D6,C-ba04fdcbda,대표,SCREEN,AI absent,absent,"SSP0046 에는 DMF0042 의 Exchange Rate Currency 그리드와 중복 Keyset 검사가 없다. · 검색어 Exchange Rate, EXCHANGE_RATE, Keyset: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
 V-3505e1a2,GENERAL,K4,C-b49b394a92,대표,SCREEN,AI screen,screen,"Currency 고정, 중복 Keyset 메시지, Insert 위치, Delete 버튼이 한 행에 묶여 있어 요소 하나로 좁혀지지 않는다."
@@ -904,7 +904,7 @@ V-b79cd743,GENERAL,H7,C-ba4ff498c7,구성원,SCREEN,AI 같은 확인,same,"Excel
 V-24d985e1,GENERAL,M1,C-1e7ee1ff49,대표,SCREEN,AI absent,absent,"SSP0046에는 Excel Upload 기능이 없고 TO-BE 공통버튼도 upload: false라서 Key·Period From/To 업로드 검증 대상이 없다. · 검색어 ExcelUpload, Period From, btnExcelUpload: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
 V-df368e3d,GENERAL,F1,C-2b1bc98e4f,대표,SCREEN,AI absent,absent,SSP0046 AS-IS 소스에는 Excel Upload 기능이 없고 Excel 버튼은 내려받기 용도다. · 검색어가 화면에 있음: Upload 1곳
 V-c9dc6e8e,GENERAL,M1,C-0a2b3ce632,대표,SCREEN,AI absent,absent,"SSP0046에는 Excel Form 양식이 없어 Monthly Bucket·M0~M12 공란을 확인할 대상이 없다. · 검색어 ExcelForm, Excel Form, btnExcelForm: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
-V-30b979df,GENERAL,D1,C-abc63dc893,대표,SCREEN,AI absent,absent,"SSP0046에는 DMF0021의 ETC 입력과 Sales AMT(LOC) Measure가 없다. · 검색어 SALES_AMT, Sales AMT: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
+V-30b979df,GENERAL,D1,C-abc63dc893,대표,SCREEN,AI absent,absent,"SSP0046 Measure는 SHIP_REQ·SHIP_PLAN·RTF 계열이며, Sales AMT(LOC) Measure 기반 ETC 입력 기능은 없다. · 검색어 SALES_AMT, Sales AMT(LOC), Sales AMT: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
 V-1e5e50d7,GENERAL,B4,C-b558c773f0,대표,SCREEN,AI absent,absent,"이 화면에는 DMF0021 의 ETC 입력 Team 콤보와 Sales AMT(LOC) 고정 Measure 컬럼이 없습니다. · 검색어 Sales AMT, SALES_AMT: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
 V-28173956,GENERAL,E3,C-8b03e9f546,대표,SCREEN,AI absent,absent,"SSP0046 화면에는 Measure를 Sales AMT(LOC)로 고정하는 ETC 입력 행이 없다. · 검색어 Sales AMT(LOC), SALES_AMT_LOC, SSPM: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
 V-8b044581,GENERAL,D4,C-5dfc7e96a2,대표,SCREEN,AI absent,absent,"SSP0046 에는 DMF0021 의 ETC 입력용 Team 컬럼과 Sales AMT(LOC) Measure 가 없다. · 검색어 Sales AMT, SALES_AMT, SSPM: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
@@ -923,7 +923,7 @@ V-fff81658,GENERAL,H3,C-6457f1da97,구성원,SCREEN,AI 같은 확인,same,"DMF00
 V-c4f05944,GENERAL,A3,C-aff8de5b4c,구성원,SCREEN,AI 같은 확인,same,Sum 행 값이 구성 행의 합과 같은지 확인하는 기준 항목 C-aff8de5b4c와 같다.
 V-18d9c700,GENERAL,K2,C-725440c3ff,구성원,SCREEN,AI 같은 확인,same,Column 설정 팝업 Default 버튼으로 기본 컬럼 구성을 복원한다는 기대가 C-725440c3ff 와 같다.
 V-7f1e2a47,GENERAL,C3,C-6308d17414,대표,COL:END_CUSTOMER,AI element,element,End Customer 셀 변경 시 From ( Plant ) 후보가 다시 설정되는 동작을 확인하는 행이고 같은 기준 항목이 없다.
-V-15a83c07,GENERAL,D1,C-86ade708fe,대표,COL:END_CUSTOMER,AI element,element,"AS-IS spdMain_ComboSelChange(1170행)에서 End Customer를 바꾸면 Sales Site 후보를 다시 만드는데, 이것을 보는 기준 항목이 없다."
+V-15a83c07,GENERAL,D1,C-86ade708fe,대표,SCREEN,AI screen,screen,"End Customer 값과 Sales Site 후보가 서로 연동되는 동작을 보는 확인이며, 두 컬럼에 걸친다."
 V-388880ba,GENERAL,G4,C-b65bc095ab,대표,SCREEN,AI absent,absent,"SSP0046 조회조건에는 Year 조회조건이 없습니다. · 검색어 cboYear, drpYear, YearPicker: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
 V-fec3e674,GENERAL,G6,C-90c874978a,대표,SCREEN,AI absent,absent,"이 화면의 기간 조건은 drpPeriod 일자 범위이고 Year 조회조건은 없다. · 검색어 cboYear, lblYear, YEAR_ID: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
 V-9a8b98e4,GENERAL,A5,C-2b12ea30ad,대표,COL:MEASURE,AI element,element,"SSP0046 의 Measure 는 그리드 Measure* 콤보 후보(MktFcstEditMeasure·SSP0046 시트별 Measure)로 구성되며, Div별 Measure 구성을 확인하는 A5 기준 항목은 없다."
@@ -933,7 +933,7 @@ V-acbb6567,GENERAL,M3,C-1b0207bc13,대표,SCREEN,AI absent,absent,"SSP0046 의 O
 V-d88f7702,GENERAL,B4,C-b3bb906789,대표,SCREEN,AI absent,absent,"이 화면에는 Owner 사용자 선택 팝업이 없습니다. · 검색어 OwnerPopup, btnOwner, SCM_ADM_USER_M: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
 V-279868bd,GENERAL,F3,C-69c60fe9d3,대표,SCREEN,AI same,same,"붙여넣은 값을 변경으로 인식해 1회 저장하는지 보는 확인으로, 기준 항목 '붙여넣기 저장 인식'과 대상·방법·기대가 같다."
 V-0636dd2c,GENERAL,F2,C-8ae7f13a19,구성원,SCREEN,AI 같은 확인,same,"붙여넣은 값을 변경으로 인식해 저장하는지 보는 확인으로, 기준 항목 '붙여넣기 저장 인식'과 대상·방법·기대가 같다."
-V-706adc58,GENERAL,D2,C-3a3dd97613,대표,SCREEN,AI screen,screen,Bucket 수량 셀의 편집 구간과 실적 구분선을 보는 화면 전체 확인이다.
+V-706adc58,GENERAL,D2,C-3a3dd97613,대표,SCREEN,AI screen,screen,"Partial 주차 편집 구간과 실적 구분선은 수량 버킷 구간 전체를 보는 확인이며, 같은 기대의 기준 항목은 없다."
 V-1b2a82d6,GENERAL,H2,C-ee9956f710,대표,SCREEN,AI screen,screen,"Partial 주차 편집 구간과 실적 구분선은 Bucket 전체 동적 컬럼에 걸린 확인이고, C-ef778307fb의 당주 구분선 기대와 다릅니다."
 V-0e25b2f8,GENERAL,A5,C-c5cc2fecc5,대표,COL:MEASURE,AI element,element,"이 화면에 필수 컬럼 Measure*(MEASURE)가 있고, 이 컬럼이 항상 표시되는지만 따로 보는 기준 항목은 없다."
 V-897b8163,GENERAL,J1,C-2c3cd7a467,대표,COL:FCST_TYPE,AI element,element,"AS-IS는 그리드 FCST Type 컬럼 콤보 후보를 Data.Common(FCST_TYPE)으로 채우며, Division별 FCST Type 후보를 확인하는 기준 항목은 없다."
@@ -953,7 +953,7 @@ V-86b675e9,GENERAL,B4,C-6d29a8f53a,대표,SCREEN,AI screen,screen,Biz Type·Plan
 V-12c77e78,GENERAL,G1,C-6824ca3712,대표,COND:PLANT SITE,AI element,element,"Plant Site 조회조건 후보(마스터)와 그리드 From ( Plant ) 컬럼 저장값의 차이를 확인하는 행이며, 같은 기준 항목이 없습니다."
 V-73878576,GENERAL,M3,C-513dc432d8,대표,SCREEN,AI screen,screen,팝업 Filter 입력창은 특정 팝업에 매이지 않으므로 화면 전체 확인으로 둔다.
 V-69922125,GENERAL,K1,C-d97dda2d6c,대표,SCREEN,AI screen,screen,"팝업 그리드 Filter 입력창의 입력과 반영을 보는 팝업 전체 확인이고, 같은 기준 항목이 없습니다."
-V-30a86e77,GENERAL,D2,C-10b7fa3f20,대표,SCREEN,AI absent,absent,"SSP0046에는 MKT_FCST·SCM_FCST·AS_In_Req·VMI_In_Req Measure가 없다. · 검색어 AS_IN_REQ, VMI_IN_REQ, MKT_FCST, GET_ADMIN_GROUP_MEASURE: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
+V-30a86e77,GENERAL,D2,C-10b7fa3f20,대표,SCREEN,AI absent,absent,"SSP0046에는 MKT_FCST·SCM_FCST·Unit Price·AS_In_Req·VMI_In_Req Measure가 없다. · 검색어 AS_In_Req, VMI_In_Req, MKT_FCST: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
 V-8f05f78f,GENERAL,J3,C-56c88aac7e,대표,SCREEN,AI absent,absent,"SSP0046 AS-IS 소스와 TO-BE 화면 폴더에는 MKT_FCST·SCM_FCST·AS_In_Req·VMI_In_Req Measure와 AS From Site 콤보가 없다. · 검색어 AS_In_Req, VMI_In_Req, MKT_FCST, GET_ADMIN_GROUP_MEASURE: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
 V-d08af703,GENERAL,D3,C-59d30c3bab,대표,COL:MEASURE,AI element,element,"이 화면에 해당하는 부분은 입력 가능 Measure 콤보 후보 통제이고, AS From Site 콤보는 SSP0046 에 없으며 Measure 후보를 확인하는 기준 항목도 없다."
 V-637d6b3d,GENERAL,B5,C-8e6359929d,대표,SCREEN,AI absent,absent,"AS_In_Req·VMI_In_Req Measure 와 GET_ADMIN_GROUP_MEASURE 통제는 DMF0082 기능이며 SSP0046 AS-IS 소스와 TO-BE 화면 폴더에서 찾지 못했다. · 검색어 AS_In_Req, VMI_In_Req, GET_ADMIN_GROUP_MEASURE: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
@@ -967,7 +967,7 @@ V-e3be8f83,GENERAL,M3,C-a7002a04fc,대표,SCREEN,AI absent,absent,"SSP0046 AS-IS
 V-452ff4ff,GENERAL,F2,C-0d1365e133,대표,SCREEN,AI absent,absent,"SSP0046 화면 소스에는 Exchange Rate 팝업이 없다. · 검색어 Exchange Rate, EXCHANGE_RATE, ExchangeRate: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
 V-372ca511,GENERAL,M2,C-d097494a99,대표,SCREEN,AI absent,absent,"SSP0046 AS-IS 소스와 TO-BE 화면 폴더에는 Exchange Rate 팝업과 BPS I/F 버튼이 없습니다. · 검색어 ExchangeRate, Exchange Rate, BPS I/F: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
 V-2d3c5eba,GENERAL,M4,C-1196595f6e,대표,SCREEN,AI absent,absent,"SSP0046 AS-IS 소스에는 Exchange Rate 팝업을 여는 코드가 없다. · 검색어 ExchangeRate, Exchange Rate, EXCHANGE_RATE, BPS: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
-V-116f1d8f,GENERAL,D2,C-68539db8a7,대표,SCREEN,AI absent,absent,"SSP0046에서 RTF 행은 조회만 되고 Cutoff 상태에 따라 RTF[R+P]를 편집하는 기능이 없다. · 검색어 GET_ADMIN_GROUP_MEASURE, ADMIN_GROUP_MEASURE: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
+V-116f1d8f,GENERAL,D2,C-68539db8a7,대표,SCREEN,AI absent,absent,"SSP0046의 RTF Measure는 편집 대상이 아니며, Cutoff 상태에 따라 RTF[R+P]를 편집하는 기능은 없다. · 검색어 RTF[R+P], GET_ADMIN_GROUP_MEASURE, 수정불가: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
 V-03e9e9d3,GENERAL,J3,C-9ed8274fc5,대표,SCREEN,AI absent,absent,"SSP0046은 Measure 값 RTF를 행 배경색에만 쓰며, Cutoff 상태로 RTF[R+P] 편집을 막는 기능이 없다. · 검색어 RTF[R+P], GET_ADMIN_GROUP_MEASURE, CUTOFF_STATUS: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
 V-e97c3acd,GENERAL,E4,C-db95b4a773,대표,SCREEN,AI absent,absent,"SSP0046에는 RTF[R+P] Measure와 Cutoff 상태에 따른 편집 조건이 없다. · 검색어가 화면에 있음: RTF 6곳, Cutoff 4곳"
 V-7ae1aa08,GENERAL,E4,C-01c8bf2fc2,대표,SCREEN,AI absent,absent,"SSP0046에는 FCST Type=ETC일 때 필수가 되는 Text 컬럼이나 ETC 테이블 저장 경로가 없다. · 검색어 ETC_TEXT, FCST_TEXT, ETC 테이블: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
@@ -975,7 +975,7 @@ V-eaf37765,GENERAL,F6,C-8da4e8a9e9,대표,SCREEN,AI screen,screen,"SSP0046 에�
 V-4f0b4431,GENERAL,F1,C-186396efce,대표,SCREEN,AI absent,absent,"SSP0046 저장 파라미터(SaveData)에는 Text 컬럼과 ETC 테이블 갱신이 없고 FCST Type 은 콤보 값으로만 저장된다. · 검색어 ETC_TEXT, ETC_REMARK, MKT_FCST_ETC: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
 V-d7b05478,GENERAL,H7,C-7e80987341,대표,SCREEN,AI screen,screen,"Excel Download 의 코드 컬럼 Name 표시와 화면 컬럼 구성 일치를 함께 확인하는 행이고, 기준 항목은 C-d5733b7626 과 C-af665a29de 로 나뉘어 있으므로 화면 전체 확인으로 둔다."
 V-8c4ca8d6,GENERAL,A2,C-7f7230d6a5,대표,BTN:EXCEL,AI element,element,"Excel 버튼 다운로드 결과가 코드 대신 Name으로 나오고 화면 컬럼 구성과 같은지 확인하는 행인데, 컬럼 구성 동일 여부까지 보는 기준 항목은 없다."
-V-07f13876,GENERAL,D1,C-c7d66f02ae,대표,SCREEN,AI screen,screen,신규 행의 Sales Site·Project 팝업·Model 후보·Team 컬럼을 함께 보는 행이라 특정 요소 하나에 묶을 수 없다.
+V-07f13876,GENERAL,D1,C-c7d66f02ae,대표,SCREEN,AI screen,screen,"신규 행의 Sales Site, Project 팝업, Model 후보, Team 컬럼 여러 개를 함께 보는 확인이라 요소 하나로 좁혀지지 않는다."
 V-04cc75dc,GENERAL,C3,C-639670952c,대표,SCREEN,AI screen,screen,Sales Site·Project 팝업·Model 후보·Team 컬럼 여러 요소에 걸친 확인이라 화면 전체로 둔다.
 V-fdebf731,GENERAL,B5,C-81f3db2112,대표,SCREEN,AI screen,screen,신규 행의 Sales Site 입력·Project 팝업·Model 후보·Team 컬럼 여러 요소를 함께 확인하므로 화면 전체 확인으로 둔다.
 V-764f1b29,GENERAL,M3,C-e51f2d34ca,대표,SCREEN,AI screen,screen,신규 행의 Sales Site·Project 팝업·Model 후보·Team 컬럼을 한꺼번에 확인하는 행이라 화면 전체 확인으로 둔다.
@@ -1029,7 +1029,7 @@ V-ff9c8d4c,GENERAL,A5,C-998632c30c,대표,POPUP:SCM0002_SET_TITLESET_POPUP,AI el
 V-0676aa19,GENERAL,K2,C-abb21dbab9,대표,SCREEN,AI absent,absent,"Measure 명칭 MKT FCST[R+P] 는 DMF0035 의 Measure 이며, SSP0046 AS-IS 소스와 TO-BE 폴더에서 R+P 가 나오지 않는다. · 검색어 MKT FCST[R+P], R+P, MKT_FCST_RP: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
 V-b90d72ab,GENERAL,H5,C-cd415ee27e,대표,SCREEN,AI absent,absent,"Measure 명칭 MKT FCST[R+P] 는 DMF0035 메저셋팅 화면의 Measure 이고, SSP0046 Shipment Request 화면의 Measure 컬럼에서는 쓰지 않는다. · 검색어 MKT FCST[R+P], R+P, MKT_FCST_RP: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
 V-2ab74916,GENERAL,H8,C-6fc5d98213,대표,SCREEN,AI absent,absent,"SSP0046 요소 목록에 Request Date 컬럼이 없고, AS-IS 소스와 TO-BE 폴더에서도 REQUEST_DATE 가 검색되지 않는다. · 검색어 REQUEST_DATE, Request Date, RequestDate: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
-V-4a8151b9,GENERAL,D1,C-09011b7203,대표,SCREEN,AI absent,absent,"SSP0046에는 SYS0002의 Dept 입력과 Use Y/N 헤더 기능이 없다. · 검색어 USE_YN, Use Y/N: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
+V-4a8151b9,GENERAL,D1,C-09011b7203,대표,SCREEN,AI absent,absent,"사용자 선택 시 SSO DEPT 자동 세팅과 Use Y/N 헤더는 SYS0002 사용자 관리 기능이며, SSP0046에는 없다. · 검색어 USE_YN, Use Y/N, SSO_DEPT: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
 V-a6727af6,GENERAL,C3,C-0d26e57a0f,대표,SCREEN,AI absent,absent,"SSP0046 에는 사용자 선택 시 SSO DEPT 를 세팅하는 Dept 컬럼과 Use Y/N·Active 헤더가 없다. · 검색어 USE_YN, Use Y/N, ACTIVE_YN: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
 V-c052551a,GENERAL,H3,C-e1837affe1,대표,SCREEN,AI absent,absent,"SSP0046 그리드에는 User 선택 시 SSO DEPT를 자동으로 채우는 동작과 Use Y/N·Active 헤더 병합이 없다. · 검색어 Use Y/N, USE_YN, USE_FLAG: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
 V-727bc2c8,GENERAL,H5,C-45cd4f220c,대표,SCREEN,AI absent,absent,"SYS0002 사용자 관리 화면의 Dept 입력 컬럼과 Use Y/N 병합 헤더가 SSP0046 화면에는 없다. · 검색어 Use Y/N, USE_YN, SSO DEPT: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
@@ -1042,7 +1042,7 @@ V-e6a5f59c,GENERAL,F6,C-b0e843301c,대표,SCREEN,AI absent,absent,"SSP0046 은 �
 V-4c1379f3,GENERAL,B4,C-f8486822cb,대표,SCREEN,AI absent,absent,"System 컬럼 Lookup 콤보는 SYS0010 화면 요소이며 SSP0046 그리드 컬럼 목록에 없다. · 검색어 SYSTEM_LOOKUP, SYS0010: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
 V-cee87b96,GENERAL,K1,C-72629a2925,구성원,SCREEN,AI 같은 확인,same,"필터 후보가 개수 상한 없이 고유값을 전부 보여주는지 보는 확인으로, SSP0046 필터 편집기 항목 기준과 같습니다."
 V-86964dd0,GENERAL,A5,C-adbca3ae54,대표,SCREEN,AI absent,absent,"SSP0046 에 URL-ROUTE_PATH 입력 컬럼이 없다. · 검색어 ROUTE_PATH, Route Path: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
-V-08ec9297,GENERAL,D1,C-9ba69cf86f,대표,SCREEN,AI absent,absent,"SSP0046 AS-IS 소스와 TO-BE 화면 폴더에 URL-ROUTE_PATH 컬럼이 없다. · 검색어 ROUTE_PATH, Route Path: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
+V-08ec9297,GENERAL,D1,C-9ba69cf86f,대표,SCREEN,AI absent,absent,"SSP0046 AS-IS 소스와 TO-BE 화면 폴더에 URL·ROUTE_PATH 컬럼이 없다. · 검색어 ROUTE_PATH, routePath, Route Path: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
 V-03d3bb29,GENERAL,F1,C-ca2cd4072e,대표,SCREEN,AI absent,absent,SSP0046 에는 URL·ROUTE_PATH 컬럼이 없다. · 검색어가 화면에 있음: URL 1곳
 V-cb2a4800,GENERAL,B6,C-7ca6c0bd41,대표,SCREEN,AI absent,absent,"SSP0046 조회조건에 Schema가 없다. · 검색어 Schema, SCHEMA_NAME, cboSchema: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
 V-ca10e5db,GENERAL,G2,C-63e3466e81,대표,SCREEN,AI absent,absent,"SSP0046 조회조건에는 Schema 가 없다. · 검색어 Schema, SCHEMA_NAME, cboSchema: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
@@ -1104,7 +1104,7 @@ V-698e8038,GENERAL,H5,C-cff3e87af2,대표,SCREEN,AI screen,screen,하단 Sum 합
 V-370d807f,GENERAL,G4,C-c92af162b3,대표,COND:SUM,AI element,element,"SSP0046 Sum 체크박스(chkSum)는 AS-IS에서 HiddenItems로 숨겨지고 TO-BE에서도 표시되지 않으므로, 이 요소가 표시되지 않는지 확인하는 행입니다."
 V-fdf75379,GENERAL,A5,C-1cada133ea,대표,SCREEN,AI screen,screen,DMF0035 Version 컬럼과 이 화면 Version Seq(PROJECT_VER_SEQ) 컬럼의 관계가 원천에서 확인되지 않아 화면 전체 행으로 둔다.
 V-315b2921,GENERAL,H3,C-c274a8c7d3,대표,SCREEN,AI screen,screen,"병합 셀에서 콤보 입력이 되는지 확인하는 행인데, 특정 컬럼을 지정하지 않아 화면 전체 확인으로 둔다."
-V-4ab20a10,GENERAL,D1,C-4ee7d83851,구성원,SCREEN,AI 같은 확인,same,기준 항목 'SSP0046 병합 셀 입력'과 기대(병합 유지 상태로 입력 가능)가 같다.
+V-4ab20a10,GENERAL,D1,C-4ee7d83851,구성원,SCREEN,AI 같은 확인,same,병합 셀을 병합 유지 상태로 입력하는 확인은 기준 항목 'SSP0046 병합 셀 입력'과 기대가 같다.
 V-45cc4b60,GENERAL,A1,C-9bde8f971d,대표,SCREEN,AI screen,screen,"SSP0046에는 Measure 값 RTF·RTF_SCP 행이 있지만(SSP0046_ShipmentRequest.cs:512, shipment-request.constants.ts:63) DMF0082의 RTF[R+P] 실적·계획을 한 행으로 합치는 표시는 확인되지 않아 화면 전체 확인으로 둔다."
 V-99ae530a,GENERAL,F7,C-180e8a26bf,대표,SCREEN,AI absent,absent,"SSP0046 저장 SP 는 DM_PLN_SHIPMENT_REQ·DM_PLN_SHIPMENT_REQ_H 에만 쓰고 DM_PLN_MKT_FCST 에는 연동하지 않는다. · 검색어 DM_PLN_MKT_FCST, MKT_FCST, RTF[R+P]: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
 V-7076ee19,GENERAL,F1,C-973ec28279,대표,SCREEN,AI absent,absent,"SSP0046 에서 RTF 는 표시 전용 Measure 이고 DM_PLN_MKT_FCST 로 연동하는 저장이 없다. · 검색어 DM_PLN_MKT_FCST_C, Demand Plan Waterfall, RTF[R+P]: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
@@ -1129,7 +1129,7 @@ V-faa8be9e,GENERAL,H5,C-db30bda67b,대표,SCREEN,AI screen,screen,조회조건 �
 V-429e2eb2,GENERAL,I1,C-d5b4bcfc2f,대표,POPUP:SSP0046_GETBODITEMPRJROUTEPOPUP,AI element,element,SSP0046은 Trans Mode(TR_MODE) 셀에서 BOD Item/Project/Route 팝업(GetBODItemPrjRoutePopup)을 열기 때문에 이 팝업 제목이 등록 문구로 표시되는지 확인합니다.
 V-5d3a79c9,GENERAL,H6,C-2132ddd35e,대표,POPUP:SSP0046_GETBODITEMPRJROUTEPOPUP,AI element,element,Route 검색 팝업 제목 확인은 TR_MODE 셀에서 여는 BOD Route 팝업(BodItemRouteModal) 하나에 해당한다.
 V-6569bef0,GENERAL,H5,C-04900e1b18,대표,POPUP:SSP0046_GETBODITEMPRJROUTEPOPUP,AI element,element,"이 화면에는 BOD Item Route 검색 팝업(SSP0046_GetBODItemPrjRoutePopup)이 있어 팝업 제목 표시와 '_' 폴백을 확인해야 하는데, 이 팝업을 보는 H5 기준 항목이 없다."
-V-1a72e83d,GENERAL,D1,C-3f2f56f88b,구성원,SCREEN,AI 같은 확인,same,기준 항목 'SSP0046 Insert 행 Div 변경 후보'와 기대(Div 변경 가능·하위 후보 재구성)가 같다.
+V-1a72e83d,GENERAL,D1,C-3f2f56f88b,구성원,SCREEN,AI 같은 확인,same,Insert 행의 Div 셀 변경과 하위 후보 재구성 확인은 기준 항목 'SSP0046 Insert 행 Div 변경 후보'와 기대가 같다.
 V-b9c0ecd0,GENERAL,C2,C-2a35993601,대표,COL:DIVISION_ID,AI element,element,"Insert 행 Div 셀(DIVISION_ID)을 바꿀 수 있는지와 바꾼 뒤 하위 Site 후보를 다시 만드는지를 확인하는 행인데, 같은 기준 항목이 없습니다."
 V-da47d51c,GENERAL,B4,C-84bbbc77c2,대표,SCREEN,AI absent,absent,"이 화면 조회조건에는 To Site 콤보가 없고, To Site 는 그리드 텍스트 컬럼으로만 있습니다. · 검색어 clbToSite, cboToSite, lblToSite: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
 V-ae679d06,GENERAL,G2,C-32c50f3c00,대표,SCREEN,AI screen,screen,Team·End Customer·Sales Site·Plant Site 멀티선택 조회조건 전체에 걸린 Select ALL 토글 확인이다.
@@ -1203,10 +1203,10 @@ V-e8399b67,GENERAL,C2,C-f733062ada,대표,COL:MEASURE,AI element,element,신규 
 V-37031a91,GENERAL,C2,C-a16c6d844f,대표,SCREEN,AI screen,screen,그리드 cascade 여러 쌍을 일반화한 행이라 화면 전체 확인으로 둡니다.
 V-5b4c8d6c,GENERAL,C3,C-a56efe5fff,대표,SCREEN,AI screen,screen,Team(TEAM_NAME_KO)·End Customer 두 컬럼의 자동 세팅과 편집 불가를 함께 확인하는 행이다.
 V-88e74838,GENERAL,C5,C-2f0d2d3324,대표,SCREEN,AI absent,absent,"SSP0046 에는 사용자를 더블클릭으로 추가/제거하는 좌/우 그리드가 없다. · 검색어 spdUserLeft, spdUserRight, Mail Setup: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
-V-02196d83,GENERAL,D1,C-f23190d794,대표,SCREEN,AI screen,screen,신규 행의 Team·End Customer 자동 입력과 편집 불가를 함께 보는 행이라 특정 요소 하나에 묶을 수 없다.
-V-3797d31f,GENERAL,D1,C-3c9afcb63d,대표,SCREEN,AI screen,screen,UI Category와 컬럼 편집 가능 여부가 맞는지 모든 컬럼에서 보는 화면 전체 확인이다.
-V-12e60885,GENERAL,D2,C-d38793ceea,대표,SCREEN,AI absent,absent,"SSP0046에는 MKT_FCST·SCM_FCST Measure와 GET_ADMIN_GROUP_MEASURE 편집 권한 룩업이 없다. · 검색어 MKT_FCST, SCM_FCST, GET_ADMIN_GROUP_MEASURE: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
-V-d3aa5ae4,GENERAL,D2,C-bd343fa067,대표,SCREEN,AI absent,absent,"SSP0046에는 MKT_FCST·SCM_FCST·Unit Price(LOC) Measure가 없다. · 검색어 MKT_FCST, SCM_FCST, Unit Price: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
+V-02196d83,GENERAL,D1,C-f23190d794,대표,SCREEN,AI screen,screen,"신규 행의 Team·End Customer 자동 입력과 편집 불가를 함께 보는 확인이며, 두 컬럼에 걸친다."
+V-3797d31f,GENERAL,D1,C-3c9afcb63d,대표,SCREEN,AI screen,screen,UI Category와 INPUT 구분에 따라 컬럼 편집 가능 여부가 맞는지 그리드 전체를 보는 확인이다.
+V-12e60885,GENERAL,D2,C-d38793ceea,대표,SCREEN,AI absent,absent,"SSP0046에는 MKT_FCST·SCM_FCST Measure와 GET_ADMIN_GROUP_MEASURE 편집 권한 판정이 없다. · 검색어 MKT_FCST, SCM_FCST, GET_ADMIN_GROUP_MEASURE: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
+V-d3aa5ae4,GENERAL,D2,C-bd343fa067,대표,SCREEN,AI absent,absent,"SSP0046의 Bucket 유형별 편집 구간은 Ship Req 기준이며, MKT_FCST·SCM_FCST·Unit Price(LOC) Measure는 없다. · 검색어 MKT_FCST, SCM_FCST, Unit Price(LOC): AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
 V-496d37de,GENERAL,D3,C-6a46cbde99,대표,COL:MEASURE,AI element,element,"AS-IS 는 Insert 행의 Measure 콤보를 From Site 선택 시 Data.Type.MktFcstEditMeasure 로 다시 채우는데, 이 Measure 후보를 확인하는 기준 항목이 없다."
 V-05824e01,GENERAL,D4,C-43525e645f,대표,SCREEN,AI absent,absent,"SSP0046 에는 하단 메시지설정 탭이 없고, AS-IS·TO-BE 소스에서도 찾지 못했다. · 검색어 메시지설정, Message Setting, MESSAGE_SET: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
 V-af3582e0,GENERAL,D5,C-874aadaef1,대표,SCREEN,AI absent,absent,"SSP0046 에는 Menu Type·Auth Unit·System 코드성 컬럼이 없다. · 검색어 Menu Type, MENU_TYPE, AUTH_UNIT: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건"
@@ -1350,7 +1350,7 @@ V-f299dd8f,CONFIRMED,C1,C-1c8b6f9703,대표,SCREEN,AI screen,screen,"조회조�
 V-1e56f037,CONFIRMED,G1,C-32b81ab9d3,대표,SCREEN,AI screen,screen,단일·다중·ALL 선택 확인은 Division(단일)과 Team·End Customer·Sales Site·Plant Site(다중) 조회조건 여러 개에 함께 걸리므로 화면 전체 확인입니다.
 V-171fda14,CONFIRMED,G6,C-fe3a01910e,대표,BTN:RESET,AI element,element,"Reset Condition(F10) 버튼 동작을 보는 행이고, 이 동작을 확인하는 기준 항목은 없다."
 V-de7aa538,CONFIRMED,G9,C-6fd4ef53f0,대표,SCREEN,AI screen,screen,팝업 조회조건 텍스트의 콤마 다중값 확인은 Project 팝업(btnProject)과 Model 팝업(btnItemId)에 함께 걸리고 한 요소로 좁혀지지 않으므로 화면 전체 확인으로 둔다.
-V-d830abd6,CONFIRMED,D1,C-240bc8ad75,대표,SCREEN,AI screen,screen,AS-IS EDIT(F2) 모드에서 편집되던 컬럼 전체를 조회 직후 편집할 수 있는지 보는 화면 전체 확인이다.
+V-d830abd6,CONFIRMED,D1,C-240bc8ad75,대표,SCREEN,AI screen,screen,AS-IS EDIT(F2) 모드에서 편집되던 그리드 컬럼 전체가 조회 직후부터 편집 가능한지 보는 화면 전체 확인이다.
 V-c1110ee0,CONFIRMED,F5,C-ae6795d6c2,대표,BTN:DELETE,AI element,element,"Delete(F9) 버튼의 신규행 제거, 기존행 D 표시, Save 시 DB 삭제를 확인하는 행인데, 이 흐름 전체를 보는 기준 항목이 없습니다."
 V-e78d39f2,CONFIRMED,D5,C-3372745315,대표,SCREEN,AI screen,screen,"그리드 전체 셀 에디터 유형을 확인하는 행이고, D5 기준 항목은 Measure·FCST Type·Incoterms 컬럼별로 나뉘어 있다."
 V-c8868512,CONFIRMED,F1,C-34ca82ab31,대표,BTN:SAVE,AI element,element,"Save(F7) 1회로 기존행 수정분과 Insert 신규행을 함께 저장하는 확인이며, 같은 조합을 보는 기준 항목이 없다."

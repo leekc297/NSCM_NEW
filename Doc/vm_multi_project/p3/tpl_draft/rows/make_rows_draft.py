@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """make_rows_draft.py : BASE-TPL 행 단위 자리표시 초안 생성, 합치기 대조 (VM 멀티 프로젝트 P3, 개선안 20261202204500_SELF, 2026-12-02)
 
-대상 = 계층 파일 Doc/vm_multi_project/p3/layers/<이름>/rows_BASE-TPL.json 5개의 행 120개
-  tobe_rule_registry 59, user_rules 25, quick 25, user_checks 6, steps 5
+대상 = 계층 파일 Doc/vm_multi_project/p3/layers/<이름>/rows_BASE-TPL.json 5개의 행 108개
+  tobe_rule_registry 59, user_rules 25, quick 13, user_checks 6, steps 5
+  (2026-12-03 VMO 20261203152630_SELF: NSCM 값 없는 quick 12행 Q050~Q095 BASE-TPL → BASE, quick 25 → 13)
 계층 파일(개선안 20261202204457_SELF_2, 20261202204458_SELF 결과)은 읽기만 함. 원문 행 그대로 둠.
 결과 = 이 폴더의 <이름>.json 5개. 행마다 key, ord, item_id, 자리표시 판(tpl), 쓰는 변수(names), 상태.
 자리표시 규칙 = ../make_tpl_draft.py make_tpl 그대로(긴 값부터, 앞뒤 경계, 화면 ID 규칙, '{{' → '{{lb}}').
@@ -14,7 +15,7 @@ item_id = 분류표 Doc/vm_multi_project/p0/asset_class.csv 의 item_id
 사용
   python -u make_rows_draft.py            초안 생성 + 대조
   python -u make_rows_draft.py --verify   생성하지 않고 대조만
-대조 = 행마다 vibe_merge.render_text(tpl, nscm_values.json) 결과 = 계층 파일 행 text 글자 일치, 행 수 120
+대조 = 행마다 vibe_merge.render_text(tpl, nscm_values.json) 결과 = 계층 파일 행 text 글자 일치, 행 수 108
 """
 import csv
 import glob
@@ -36,7 +37,7 @@ import make_tpl_draft as mtd  # noqa: E402
 PROPOSAL = '20261202204500_SELF'
 STATUS = '사용자 확인 대기'
 LAYERS = ['tobe_rule_registry', 'user_rules', 'quick', 'user_checks', 'steps']
-EXPECT = {'tobe_rule_registry': 59, 'user_rules': 25, 'quick': 25, 'user_checks': 6, 'steps': 5}
+EXPECT = {'tobe_rule_registry': 59, 'user_rules': 25, 'quick': 13, 'user_checks': 6, 'steps': 5}
 MANIFEST = os.path.join(HERE, 'manifest_rows.json')
 
 

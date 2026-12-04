@@ -1,0 +1,16 @@
+﻿원래 이름,팩,처리,P0 PACK 행 수
+csharp-winforms,csharp-winforms,같은 이름,115
+farpoint,csharp-winforms,이름 바꿈,7
+foxquery,csharp-winforms,이름 바꿈,4
+mssql,mssql,같은 이름,42
+oracle,oracle19c,이름 바꿈,101
+oracle19c,oracle19c,같은 이름,4
+react,react18-nscm,이름 바꿈,87
+react-fe,react18-nscm,이름 바꿈,27
+react18-nscm,react18-nscm,같은 이름,29
+spring,springboot35-mybatis,이름 바꿈,22
+spring-be,springboot35-mybatis,이름 바꿈,4
+springboot3,springboot35-mybatis,이름 바꿈,5
+wijmo,wijmo-flexgrid,이름 바꿈,57
+wijmo-flexgrid,wijmo-flexgrid,같은 이름,1
+playwright,,"결정 목록 항목(P5 결정 목록, 20261204080750_SELF_2). 7팩에 없음. 다른 팩 낱말 없이 playwright 만 있는 13행은 pack_members.csv 에 넣지 않음. 보류 파일: tools/E2E/lib/cascade.ts; tools/E2E/lib/multisel.ts; tools/E2E/lib/prereq.ts; tools/Harness/verify/checklist_selftest.py; tools/Harness/verify/coverage.py; tools/Harness/verify/eg_chain.py; tools/Harness/verify/gap267_setprice_run.py; tools/Harness/verify/set_live_view.py; tools/Harness/verify/snap_approve.py; tools/Harness/verify/timing_report.py; tools/VibeManager/user_rules.json",21

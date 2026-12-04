@@ -3571,11 +3571,11 @@
    },
    {
     "c": "HYUNDAI MOTOR COMPANY (NAMYANG)",
-    "v": "HKMC"
+    "v": "HYUNDAI MOTOR COMPANY (NAMYANG)"
    },
    {
     "c": "HYUNDAI MOTOR COMPANY (NAMYANG)",
-    "v": "HYUNDAI MOTOR COMPANY (NAMYANG)"
+    "v": "HKMC"
    },
    {
     "c": "hyundai-ce",
@@ -3774,12 +3774,12 @@
     "v": "Kitakoudensha"
    },
    {
-    "c": "Kokam",
-    "v": "Kokam"
-   },
-   {
     "c": "kokam",
     "v": "kokam"
+   },
+   {
+    "c": "Kokam",
+    "v": "Kokam"
    },
    {
     "c": "kokam NS",
@@ -15026,6 +15026,14 @@
     "v": "A/S(Free)"
    },
    {
+    "c": "WS",
+    "v": "WS(Chargeable)"
+   },
+   {
+    "c": "WSF",
+    "v": "WS(Free)"
+   },
+   {
     "c": "ETC",
     "v": "ETC"
    },
@@ -17124,6 +17132,14 @@
    {
     "c": "ASF",
     "v": "A/S(Free)"
+   },
+   {
+    "c": "WS",
+    "v": "WS(Chargeable)"
+   },
+   {
+    "c": "WSF",
+    "v": "WS(Free)"
    },
    {
     "c": "ETC",
@@ -19986,5 +20002,5 @@
   ]
  },
  "popupFields": {},
- "at": "2026-12-02T06:02:20.486Z"
+ "at": "2026-12-03T13:23:47.164Z"
 }

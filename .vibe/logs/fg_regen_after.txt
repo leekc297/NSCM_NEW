@@ -1,0 +1,12 @@
+[lockfacts_regen] 52화면 · 실패 0 · 행 수 차이 0 · 바뀐 칸 51 {'DMF0021': 1, 'DMF0042': 2, 'DMF0044': 47, 'DMF0049': 1} · UNKNOWN 80 → 80 · RAW 규칙 212 → 212 · RAW 원자 815 → 868 · 근사 범위 51 → 51 · 칸 미해석 2 → 2 → .vibe\logs\fg_regen_after.json
+   40 Y/COND → Y/COND
+   8 N/COND → N/COND
+   3 COND/COND → COND/COND
+   예 DMF0021 Sales Plan.<DYNAMIC:LOOP>: RULES:[{"g": "(SRCH(cboBucketType)==\"WEEKLY\" || SRCH(cboBucketType)==\"MONTHLY\") && RAW(i_EditSta → RULES:[{"g": "(SRCH(cboBucketType)==\"WEEKLY\" || SRCH(cboBucketType)==\"MONTHLY\") && RAW(i_EditSta
+   예 DMF0042 Biz Plan.MEASURE: RULES:[{"g": "SRCH(cboBucketType)==\"MONTHLY\" && !(SELF~\"^M_\")", "lock": "Y", "ref": "EditButton: → RULES:[{"g": "SRCH(cboBucketType)==\"MONTHLY\" && !(SELF~\"^M_\")", "lock": "Y", "ref": "EditButton:
+   예 DMF0042 Biz Plan.<DYNAMIC:LOOP>: RULES:[{"g": "SRCH(cboBucketType)==\"MONTHLY\" && !(SELF~\"^M_\")", "lock": "Y", "ref": "EditButton: → RULES:[{"g": "SRCH(cboBucketType)==\"MONTHLY\" && !(SELF~\"^M_\")", "lock": "Y", "ref": "EditButton:
+   예 DMF0044 MDF Reports.CURRENCY: RULES:[{"g": "COL(EDIT_FLAG)==\"Y\"", "lock": "Y", "ref": "EditButton:327"}, {"g": "!(COL(EDIT_FLAG) → RULES:[{"g": "COL(EDIT_FLAG)==\"Y\"", "lock": "Y", "ref": "EditButton:327"}, {"g": "!(COL(EDIT_FLAG)
+   예 DMF0044 MDF Reports.CUST_GROUP_DTL: RULES:[{"g": "COL(EDIT_FLAG)==\"Y\"", "lock": "Y", "ref": "EditButton:327"}, {"g": "!(COL(EDIT_FLAG) → RULES:[{"g": "COL(EDIT_FLAG)==\"Y\"", "lock": "Y", "ref": "EditButton:327"}, {"g": "!(COL(EDIT_FLAG)
+   예 DMF0044 MDF Reports.COLUMN DESCRIPTION: RULES:[{"g": "COL(EDIT_FLAG)==\"Y\"", "lock": "Y", "ref": "EditButton:327"}, {"g": "!(COL(EDIT_FLAG) → RULES:[{"g": "COL(EDIT_FLAG)==\"Y\"", "lock": "Y", "ref": "EditButton:327"}, {"g": "!(COL(EDIT_FLAG)
+   예 DMF0044 MDF Reports.ITEM_NAME: RULES:[{"g": "COL(EDIT_FLAG)==\"Y\"", "lock": "Y", "ref": "EditButton:327"}, {"g": "!(COL(EDIT_FLAG) → RULES:[{"g": "COL(EDIT_FLAG)==\"Y\"", "lock": "Y", "ref": "EditButton:327"}, {"g": "!(COL(EDIT_FLAG)
+   예 DMF0044 MDF Reports.SCM_SITE_ID: RULES:[{"g": "COL(EDIT_FLAG)==\"Y\"", "lock": "Y", "ref": "EditButton:327"}, {"g": "!(COL(EDIT_FLAG) → RULES:[{"g": "COL(EDIT_FLAG)==\"Y\"", "lock": "Y", "ref": "EditButton:327"}, {"g": "!(COL(EDIT_FLAG)

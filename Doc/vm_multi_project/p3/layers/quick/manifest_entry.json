@@ -14,14 +14,21 @@
   "bom": false,
   "final_newline": false,
   "encoding": "utf-8",
-  "sha256": "4d77cc8460994095738502edd1407cfb17a112182c7881f703eb5b40a1859409",
-  "bytes": 203632,
+  "sha256": "a2039b6288bfec8555d22cda7ee2d8ff5c67d78aaadbc60e3766db194a17d1b3",
+  "bytes": 206702,
   "proposal": "20261202204458_SELF",
   "counts": {
-    "BASE": 30,
-    "BASE-TPL": 25,
+    "BASE": 42,
+    "BASE-TPL": 13,
     "PACK": 17,
-    "PROJECT": 28
+    "PROJECT": 29
   },
-  "unclassified": []
+  "unclassified": [
+    "groups[1].items[4]"
+  ],
+  "resplit": {
+    "proposal": "20261203123303_SELF",
+    "at": "2026-12-03T13:21:32.434Z",
+    "rule": "분류표 순서 대신 기존 계층 파일 label 대응(Workbench → VMU 이름 변경 반영). 대응 없는 행 = PROJECT"
+  }
 }

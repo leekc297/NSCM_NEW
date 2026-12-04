@@ -170,9 +170,9 @@ Received: false
                     - generic [ref=f2e204]:
                       - generic [ref=f2e205]: Period
                       - generic [ref=f2e212]:
-                        - textbox "YYYY.MM.DD" [disabled] [ref=f2e225]: 2026.12.02
+                        - textbox "YYYY.MM.DD" [disabled] [ref=f2e225]: 2026.12.03
                         - generic [ref=f2e226]: ~
-                        - textbox "YYYY.MM.DD" [disabled] [ref=f2e239]: 2027.01.26
+                        - textbox "YYYY.MM.DD" [disabled] [ref=f2e239]: 2027.01.27
                     - generic [ref=f2e241]:
                       - generic [ref=f2e242]: Sales Site
                       - generic [ref=f2e250] [cursor=pointer]:
@@ -264,7 +264,7 @@ Received: false
 # Test source
 
 ```ts
-  1  | // 자동 생성 — tools/E2E/gen-e2e.js (2026-12-02) · 원천: Doc/gen/SSP0046/e2e_plan.json · 손으로 고치지 말고 룰/플랜을 고칠 것
+  1  | // 자동 생성 — tools/E2E/gen-e2e.js (2026-12-03) · 원천: Doc/gen/SSP0046/e2e_plan.json · 손으로 고치지 말고 룰/플랜을 고칠 것
   2  | import { test, expect } from '../../../tools/E2E/fixtures/test';
   3  | import * as fs from 'node:fs';
   4  | const PLAN = JSON.parse(fs.readFileSync(__dirname + '/SSP0046.plan.json', 'utf8'));

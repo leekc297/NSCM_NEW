@@ -1,0 +1,27 @@
+{
+  "id": "20261204075340_INC",
+  "at": "2026-12-04T07:53:40+09:00",
+  "ms": 1796338420407,
+  "source": "incident",
+  "status": "pending",
+  "sig": "승인 대기 반영 차례가 다른 승인 안을 반영하는 중이면 대기 안의 지난 다음 시도 시각을 다시 적지 않는 결함 n_self 와 같음",
+  "title": "승인 대기 반영 차례가 다른 승인 안을 반영하는 중이면 대기 안의 지난 다음 시도 시각을 다시 적지 않는 결함(20261204071809_SELF 와 같음)",
+  "evidence": "orch-improve.js:1052 if (pumping) return '' · 1062 await approve · 853 lockRun runClaude · 사건 20261204_065527/070355/072239_R12_ALL detail '다음 시도 06:53 지남', '07:21 지남' · 20261204035313_SELF history 06:51:48, 07:18:43 '대기한 승인으로 반영 시작'(승인자 = approvedWait.by, 반영 차례 호출) · 로그 2026-12-04T06-46-40_claude_wb1.log 313줄 approvedWait.by 기록",
+  "targets": [
+    "tools/VibeManager/orch-improve.js",
+    "tools/VibeManager/test/t_orch_improve.js"
+  ],
+  "before_after": "20261204071809_SELF 와 같음: 반영 중이면 바로 반환 → refreshWaitingNext() 를 부른 뒤 반환",
+  "verify": "20261204071809_SELF 와 같음. 반영 전 값: 반영 중 구간에서 다음 시도 시각이 지난 채 1분 넘게 남음(07:21 → 07:22:39 사건). 기대값: 반영 중에도 15초 안에 다음 시도 시각을 다시 적어 S13 U3 approvedWait 실패가 반영 중 구간에 나지 않음",
+  "rollback": "orch-improve.js 1052줄을 반영 전 줄로 되돌림",
+  "impact": "",
+  "level": "L2",
+  "levelWhy": "결함 1건(orch-improve.js:1052 반영 중 분기)이 사건 3번(06:55:27, 07:03:55, 07:22:39)으로 나타남. 3번 모두 한 반영 묶음(20261204035313_SELF)의 반영 중 구간이라 고친 뒤 다시 난 것이 아님. L3 조건 해당 없음",
+  "incident": "20261204_072239_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "autoWaitMs": 1796352969906,
+  "batchWait": "B20261202_110738xxxx",
+  "waitNote": "BATCH JOB B20261202_110738xxxx 마무리 뒤 일괄 진행"
+}

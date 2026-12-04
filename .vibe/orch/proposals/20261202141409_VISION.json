@@ -3,7 +3,7 @@
   "at": "2026-12-02T14:14:09+09:00",
   "ms": 1796188449177,
   "source": "vision",
-  "status": "pending",
+  "status": "applied",
   "sig": "컨설팅 not found 진입 실패 때 메뉴 경로와 화면 폴더 대조 결과를 사유와 open_check.json 에 적음",
   "title": "컨설팅: Not Found 진입 실패 때 메뉴 경로와 화면 폴더 대조 결과를 사유와 open_check.json 에 적음",
   "evidence": "run_verify.py:307 사유는 '메뉴 ROUTE_PATH 와 FE 화면 폴더 index.ts, FE 개발 서버 반영 확인' 으로 3가지를 사람에게 넘김. 이번에는 menu.csv:181 ROUTE_PATH demand/shipment-request-ssp0046, index.ts 있음(12-02 09:10)으로 앞 2가지는 맞았고, VMO 사건 처리에 105턴, 368초가 듦(events.jsonl 14735). viewRegistry.tsx:69~73 은 routePath, mnuUrl 끝 세그먼트 순서로 찾음",
@@ -18,7 +18,123 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T14:13:59+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T14:16:03+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 14:08:37), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1414"
+    },
+    {
+      "at": "2026-12-03T14:16:08+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T14:22:53+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T14:22:53+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v2 반영 뒤: SSP0046 open_check.json route 항목과 사유 문구 확인 (사유 문구는 실제 자료로 확인함. open_route('SSP0046') 결과 state 등록 일치, rou)"
+    },
+    {
+      "at": "2026-12-03T14:22:53+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건, 실행 못 함 1건. 2026-12-03 14:19 실행. py_compile 통과. run_verify.py --selftest 반영 전 PASS 52, FAIL 0 → 반영 뒤 PASS 57, FAIL 0, 'selftest OK'. t_orch_openfail.js 반영 전 ALL PASS → 반영 뒤 ALL PASS. engine_selfcheck.py --quick 'PY_COMPILE 0(신규 0) · PY_UNDEF 0(신규 0) · CTRL_CHARS 0 · JS_SYNTAX 0 · SPEC_SIZE 0 · PASS'. SSP0046 실자 · 변경 23개 파일 · 대상 목록 밖 변경 17개: Doc/verify/_engine_selfcheck.json, tools/Harness/gate_baseline.tsv, _artifacts/_diagnostics/MT_MIIISIK_20261203/after.json, _artifacts/_diagnostics/MT_MIIISIK_20261203/before.json, _artifacts/_diagnostics/SSP0045_PERF_20261203/03_measure.py, _artifacts/_diagnostics/SSP0045_PERF_20261203/04_measure_small.py",
+      "log": ".vibe\\logs\\2026-12-03T14-16-09_20261202141409VISION_claude_orch.log",
+      "sec": 214,
+      "costUsd": 1.3596817,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/verify/e2e_suite.py",
+        "tools/Harness/verify/mapping_trace.py",
+        "tools/Harness/verify/run_verify.py",
+        "tools/Harness/verify/sheet_data_cond.py",
+        "_artifacts/_diagnostics/MT_MIIISIK_20261203/after.json",
+        "_artifacts/_diagnostics/MT_MIIISIK_20261203/before.json",
+        "_artifacts/_diagnostics/MT_MIIISIK_20261203/diff.py",
+        "_artifacts/_diagnostics/MT_MIIISIK_20261203/excl_snapshot.py",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/03_measure.py",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/04_measure_small.py",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/05_plan_lines.py",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/06_FP_MGR.IF_FP_RELEASE_PLAN_V.sql",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/06_SCM_MGR.SCM_DNM_PLAN_FROZEN_V.sql",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/06_view_ddl.py",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/out_BASE_40P.tsv",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/out_BASE_81P.tsv",
+        "_artifacts/_diagnostics/VMO_20261202141409/esc_quick.txt",
+        "_artifacts/_diagnostics/VMO_20261202141409/of_after.txt",
+        "_artifacts/_diagnostics/VMO_20261202141409/of_before.txt",
+        "_artifacts/_diagnostics/VMO_20261202141409/rv_after.txt",
+        "_artifacts/_diagnostics/VMO_20261202141409/rv_before.txt"
+      ]
+    }
+  ],
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261202141408_VISION"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796274815565,
+  "autoFp": "ae690441b0",
+  "testsChecked": true,
+  "applyStartMs": 1796274968574,
+  "aiEndMs": 1796275182987,
+  "postChecks": [
+    {
+      "n": 2,
+      "text": "반영 뒤: SSP0046 open_check.json route 항목과 사유 문구 확인",
+      "why": "사유 문구는 실제 자료로 확인함. open_route('SSP0046') 결과 state 등록 일치, routePath demand/shipment-request-ssp0046, pageIndex nscm-fe/features/demand/src/pages/shipment-request-ssp0046/index.ts, indexMtime 12-02 09:1",
+      "status": "open",
+      "at": "2026-12-03T14:19:46+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-03T14:19:46+09:00",
+    "verified": true,
+    "text": "실행 통과 1건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1414",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796275373807,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python run_verify.py --selftest: 반영 전 PASS 52, FAIL 0, 'selftest OK' → 반영 뒤 PASS 57, FAIL 0, 'selftest OK'. 3갈래 문구 시험 5건 추가: 등록 일치, ROUTE_PATH 빈 값일 때 MNU_URL 끝 세그먼트로 찾기, 폴더 없음, ROUTE_PATH 없음(빈 값, 행 없음), route 항목 없는 지난 결과는 종전 문구. node t_orch_openfail.js: 반영 전 ALL PASS(4건) → 반영 뒤 ALL PASS(4건). engine_selfcheck.py 전체는 묶음 지시(다른 안 편집이 섞임)로 실행하지 않고 VMO 게이트가 실행함. 대신 --quick 실행 결과 PY_COMPILE 0, PY_UNDEF 0, CTRL_CHARS 0, JS_SYNTAX 0, SPEC_SIZE 0(신규 0), PASS"
+      },
+      {
+        "n": 2,
+        "result": "blocked",
+        "note": "사유 문구는 실제 자료로 확인함. open_route('SSP0046') 결과 state 등록 일치, routePath demand/shipment-request-ssp0046, pageIndex nscm-fe/features/demand/src/pages/shipment-request-ssp0046/index.ts, indexMtime 12-02 09:10, menuCsvAt 12-02 14:15. 자기 시험 출력 6줄: '화면 없음(Not Found 표시 · 권한은 있음 · ...) · 등록 일치(계정 메뉴 목록 또는 FE 개발 서버 반영 확인, ROUTE_PATH demand/shipment-request-ssp0046, ... index.ts 수정 12-02 09:10, menu.csv 스냅샷 12-02 14:15)'. open_check.json 의 route 항목은 확인하지 못함. 지금 SSP0046 open_check.json 이 ok true(2026-12-02T05:15:18Z)라 route 항목은 다음 진입 실패 때 기록됨. 확인하려면 화면 진입 확인을 다시 실행해야 함"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/run_verify.py"
+    ],
+    "verify_result": "2026-12-03 14:19 실행. py_compile 통과. run_verify.py --selftest 반영 전 PASS 52, FAIL 0 → 반영 뒤 PASS 57, FAIL 0, 'selftest OK'. t_orch_openfail.js 반영 전 ALL PASS → 반영 뒤 ALL PASS. engine_selfcheck.py --quick 'PY_COMPILE 0(신규 0) · PY_UNDEF 0(신규 0) · CTRL_CHARS 0 · JS_SYNTAX 0 · SPEC_SIZE 0 · PASS'. SSP0046 실자료 open_route 결과 state 등록 일치, indexMtime 12-02 09:10, menuCsvAt 12-02 14:15. 출력 파일 _artifacts/_diagnostics/VMO_20261202141409/{rv_before,rv_after,of_before,of_after,esc_quick}.txt",
+    "note": "추가 함수 open_route(mid), route_why(rt). preflight_open 이 진입 실패 결과에 route 항목(routePath, mnuUrl, pageIndex, indexMtime, menuCsvAt, menuRow, state)을 붙이고 open_check.json 에 다시 씀. 자기 시험 가짜 호출(_once)은 파일에 쓰지 않아 실제 Doc/verify/SSP0046/open_check.json 은 바뀌지 않음. open_fail_why 는 route 가 없거나 state 가 비면 종전 문구를 씀. FE 폴더명 예외 2건(viewRegistry.tsx:43~46, ui-category, customer-fcst-master)은 대조하지 않아 MNU_URL 로만 찾는 화면 2개는 '폴더 없음'으로 나올 수 있음. 개선안에 적힌 menu.csv 시각은 12-01 20:10 이지만 실제 파일 수정 시각은 12-02 14:15 임. DB 조회 없음."
+  },
+  "snap": "prop_20261202141409_VISION"
 }

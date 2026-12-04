@@ -14,7 +14,9 @@ const SKIP = ['t_orch_agent_real.js', 't_orch_agent_diag.js']; const TIMEOUT = 3
 const files = fs.readdirSync(path.join(dir, 'test')).filter(f => /^t_.*\.js$/.test(f) && !SKIP.includes(f) && (!only || only.includes(f.replace(/\.js$/, '')))).sort();
 const PAR = (() => {
   const v = parseInt(process.env.VM_TEST_PAR, 10); if (v >= 1) return { n: v, why: `VM_TEST_PAR=${v}` };
-  const free = Math.round(os.freemem() / 1048576); return free < 3072 ? { n: 1, why: `남은 메모리 ${free}MB < 3072MB` } : { n: 4, why: `기본(남은 메모리 ${free}MB)` };
+  // 2026-12-03 사용자 지시 '게이트 시간이 너무 길어요': 남은 메모리 4096MB 이상이면 코어 절반(최대 8). 11:20~11:24 실측 4개 111.1초, 6개 80.8초, 8개 67.0초·60.5초(181/181 통과, 남은 메모리 최저 5617MB)
+  const free = Math.round(os.freemem() / 1048576); const cores = (os.cpus() || []).length || 1; const big = Math.max(4, Math.min(8, Math.floor(cores / 2)));
+  return free < 3072 ? { n: 1, why: `남은 메모리 ${free}MB < 3072MB` } : free < 4096 ? { n: 4, why: `남은 메모리 ${free}MB < 4096MB` } : { n: big, why: `기본(남은 메모리 ${free}MB, 코어 ${cores})` };
 })();
 const HUMAN = !args.includes('--json');
 const out = { dir, at: new Date().toISOString(), files: [], pass: 0, fail: 0, skipped: SKIP, rerun: [], removed: [], par: PAR.n, parWhy: PAR.why, parRerun: [] };
@@ -32,11 +34,14 @@ const mkRec = (f, t0, stdout, stderr, code) => {
   const errTail = code !== 0 ? String(stderr || '').split(/\r?\n/).filter(l => l.trim()).slice(-20).map(l => l.slice(0, 300)) : [];
   return { t0, rec: { file: f, ok: code === 0 && !failLines.length, code, pass, fail: failLines.filter(l => /^FAIL /.test(l)).length, failLines: failLines.slice(0, 5).map(l => l.slice(0, 200)), last: (lines[lines.length - 1] || '').slice(0, 160), ...(errTail.length ? { errTail } : {}), ms: Date.now() - t0 } };
 };
+// 2026-12-03 사용자 지시 '게이트 시간이 너무 길어요': 시험 자식에게 workbench 후속 프로세스 조회 끔(VM_TEST_NO_DESC=1), Claude 결과 뒤 입력 닫기 대기 2500 → 200ms.
+//   시험의 가짜 Claude 는 자식 프로세스를 띄우지 않음. 11:12 실측 PowerShell 조회 70회 69.2초. 종전 동작 = VM_TEST_REAL_WAIT=1
+const TEST_ENV = process.env.VM_TEST_REAL_WAIT === '1' ? process.env : Object.assign({}, process.env, { VM_TEST_NO_DESC: process.env.VM_TEST_NO_DESC || '1', VM_TEST_CLAUDE_IDLE_MS: process.env.VM_TEST_CLAUDE_IDLE_MS || '200' });
 // 비동기 실행(동시 실행용). 시간 제한·출력 상한은 종전 spawnSync 와 같음(제한 넘으면 '오류 ETIMEDOUT')
 const runOne = f => new Promise(resolve => {
   const t0 = Date.now(); let so = '', se = '', killed = null, done = false, ch = null, tm = null, late = null;
   const end = code => { if (done) return; done = true; clearTimeout(tm); clearTimeout(late); resolve(mkRec(f, t0, so, se, code)); };
-  try { ch = cp.spawn(process.execPath, [path.join(dir, 'test', f), dir], { windowsHide: true }); } catch (e) { return end(`오류 ${e.code || e.message}`); }
+  try { ch = cp.spawn(process.execPath, [path.join(dir, 'test', f), dir], { windowsHide: true, env: TEST_ENV }); } catch (e) { return end(`오류 ${e.code || e.message}`); }
   ch.stdout.setEncoding('utf8'); ch.stderr.setEncoding('utf8');
   ch.stdout.on('data', d => { if (so.length < MAXBUF) so += d; }); ch.stderr.on('data', d => { if (se.length < MAXBUF) se += d; });
   tm = setTimeout(() => { killed = 'ETIMEDOUT'; try { ch.kill(); } catch { } late = setTimeout(() => end(`오류 ${killed}`), 5000); }, TIMEOUT);

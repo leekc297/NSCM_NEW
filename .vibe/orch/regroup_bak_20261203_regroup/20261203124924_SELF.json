@@ -1,0 +1,29 @@
+{
+  "id": "20261203124924_SELF",
+  "at": "2026-12-03T12:49:24+09:00",
+  "ms": 1796269764033,
+  "source": "self",
+  "status": "pending",
+  "sig": "usrcombo 유형이 업무 단어로 바뀌지 않음",
+  "title": "UsrCombo 유형이 업무 단어로 바뀌지 않음",
+  "evidence": "SSP0202 cboStatus, cboChangeType 유형 칸과 SCP0111 cboDivision 등 유형 칸 'UsrCombo'. UsrComboBox는 '콤보'로 나옴. CTRL_KO 미확인",
+  "targets": [
+    "tools/Docs/make_docs.py"
+  ],
+  "before_after": "CTRL_KO에 UsrCombo → 콤보 대응 추가",
+  "verify": "probe_make_docs.py 유형 칸 'UsrCombo' 건수. 지금 DMF0045 2, SSP0202 2, SCP0111 3 → 기대 0",
+  "rollback": "tools/Docs/make_docs.py.bak_<날짜>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201154712_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796288491888,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

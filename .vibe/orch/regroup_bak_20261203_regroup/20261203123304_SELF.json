@@ -1,0 +1,30 @@
+{
+  "id": "20261203123304_SELF",
+  "at": "2026-12-03T12:33:04+09:00",
+  "ms": 1796268784969,
+  "source": "self",
+  "status": "pending",
+  "sig": "roundtrip.json gaten_assets.json 재생성",
+  "title": "roundtrip.json, gate6_assets.json 재생성",
+  "evidence": "저장소 roundtrip.json은 2026-12-02 22:30:38 판 files 564. gate6 totals.roundtrip_missing_asset_file 39",
+  "targets": [
+    "Doc/vm_multi_project/p3/roundtrip.json",
+    "Doc/vm_multi_project/p3/gate6_assets.json"
+  ],
+  "before_after": "files 564, missing 39 → files 603, missing 0",
+  "verify": "roundtrip.json files 603, gate6 roundtrip_missing_asset_file 0. 반영 전 미측정",
+  "rollback": "이전 판 파일 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202223649_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796288491888,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

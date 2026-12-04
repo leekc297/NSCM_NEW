@@ -1,0 +1,29 @@
+{
+  "id": "20261203_193526_R12_ALL_3",
+  "at": "2026-12-03T19:35:26+09:00",
+  "ms": 1796294126304,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S3 설치본 차이: package.json 내용 다름",
+  "screen": "",
+  "sig": "R12|S3|package.json",
+  "count": 1,
+  "repeat": null,
+  "detail": "저장소 22228바이트 2026-12-03 19:30 / 설치본 21718바이트 2026-12-03 18:54",
+  "evidence": {
+    "check": "S3",
+    "key": "S3|package.json",
+    "file": "package.json",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-03T20:14:49+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S3 항목에서 사라짐",
+      "grade": "A"
+    }
+  ]
+}

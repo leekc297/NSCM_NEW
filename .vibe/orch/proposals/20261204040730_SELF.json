@@ -1,0 +1,34 @@
+{
+  "id": "20261204040730_SELF",
+  "at": "2026-12-04T04:07:30+09:00",
+  "ms": 1796324850224,
+  "source": "self",
+  "status": "pending",
+  "sig": "checklist 속도 탐지기가 전체 실행 뒤 다른 실행이 다시 쓴 팝업 결과 파일을 그 실행의 결과 누락으로 세지 않게 함",
+  "title": "CheckList 속도 탐지기가 전체 실행 뒤 다른 실행이 다시 쓴 팝업 결과 파일을 그 실행의 결과 누락으로 세지 않게 함",
+  "evidence": "입력 항목 P2|SCP0005|26-11-30 22:07|popup(run_at 2026-11-30 22:07:40, eg_chain 22:58:53 + 261.2초 = 23:03:14 끝). 판정에 쓴 popup_results.json 행의 at 은 2026-12-03T09:56Z(12-03 18:56 KST)로 실행 끝 뒤임. 같은 실행의 call0~call7 폴더 결과는 8개 호출 전부 있음. 코드 chkspeed_scan.py:391-400 은 파일 시각이나 행 at 을 실행 시간대와 비교하지 않음. T번호 없음(탐지기 오탐)",
+  "targets": [
+    "tools/Harness/verify/chkspeed_scan.py"
+  ],
+  "before_after": "전: 지금 상위 popup_results.json 의 호출 번호만 보고 마지막 전체 실행의 결과 누락(P2)으로 셈. 후: 행 at 의 최댓값(UTC → 로컬)이 _timing.csv eg_chain.py 행 시작 + sec + 120초보다 뒤이면 다른 실행이 다시 쓴 파일로 봄. 이때 eg/popup/call<N>/popup_results.json 중 수정 시각이 실행 시간대 안인 폴더의 호출 번호를 합쳐 누락을 다시 셈. 그래도 근거가 없으면 P2 에 넣지 않고 ignored['팝업 결과가 실행 뒤 다른 실행으로 다시 쓰임'] 에 호출 수를 더함. 전체 실행 안에서 생긴 진짜 누락은 종전대로 P2 임.",
+  "verify": "python tools/Harness/verify/chkspeed_scan.py --selftest: 반영 전 55건 ALL PASS(2026-12-04 04:06) → 반영 뒤 기대 57건 이상 ALL PASS. 늘어날 시험 = '실행 뒤 다시 쓴 파일 + call 폴더 전부 있음 = P2 아님' 1건, '실행 뒤 다시 쓴 파일 + call 폴더 없음 = ignored' 1건. 다음 탐지 실행의 SCP0005 P2 popup 묶음 = 반영 전 1건(입력 2026-12-04 01:06:40 scan) → 반영 뒤 기대 0건",
+  "rollback": "chkspeed_scan.py 를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "S16",
+  "selfKey": "P2|SCP0005|26-11-30 22:07|popup",
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-04 04:21:22",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801509682032,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

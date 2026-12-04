@@ -98,6 +98,29 @@ try {
     ok(after.length === 1, `수정 시각이 다시 읽은 시각보다 뒤(미래 시각)면 다시 대상 (${JSON.stringify(after)})`);
     fs.utimesSync(f1, old / 1000, old / 1000); ok(sc.staleHot({ dir: d6, since: Date.now() - 1000 }).length === 0, '다시 읽은 뒤 = 대상 0');
   }
+  // 6) 개선안 20261203065708_INC: 같은 묶음에서 창 로드로 미룬 모듈(HOT 목록 밖)을 부르는 HOT 모듈은 같이 미룸
+  {
+    const d7 = fs.mkdtempSync(path.join(tmp, 'dep_')); const an = sc.HOT_MODULES[3]; const af = path.join(d7, an); const df = path.join(d7, 'dep.js');
+    fs.writeFileSync(df, "'use strict';\nmodule.exports = {};\n", 'utf8'); fs.writeFileSync(af, "'use strict';\nmodule.exports = { v: () => 1 };\n", 'utf8');
+    const ha = require(af); require(df);
+    fs.writeFileSync(af, "'use strict';\nmodule.exports = { v: () => require('./dep').f() };\n", 'utf8'); fs.writeFileSync(df, "'use strict';\nmodule.exports = { f: () => 2 };\n", 'utf8');
+    const r9 = sc.hotReload([an, 'dep.js'], { dir: d7 });
+    ok(!r9.hot.includes(an) && r9.reload.includes(an) && r9.reload.includes('dep.js') && ha.v() === 1, `v1 dep.js 같은 묶음 = ${an} 다시 읽지 않고 창 로드 대상, 종전 함수 유지 (${JSON.stringify(r9)})`);
+    ok(r9.fail.some(x => x === `${an}: dep.js 창 로드 대기라 미룸`), `v1 미룬 사유 기록 (${JSON.stringify(r9.fail)})`);
+    const r10 = sc.hotReload([an], { dir: d7 });
+    ok(r10.hot.includes(an) && !r10.reload.length, `v2 dep.js 를 넘기지 않은 호출 = 종전처럼 다시 읽음 (${JSON.stringify(r10)})`);
+    const batch = ['orch-ladder.js', 'orch-usercheck.js', 'orch-worklist.js', 'chain-runner.js', 'extension.js', 'flow-panel.js', 'job-runner.js', 'jobs.js', 'log-retention.js', 'orch-afterwork.js', 'orch-agent.js', 'orch-batch.js', 'orch-busy.js', 'orch-consult.js', 'orch-history.js', 'orch-improve.js', 'orch-ledger.js', 'orch-longrun.js', 'orch-mem.js', 'orch-selfcheck.js', 'orch-sessionwork.js', 'orch-userrule.js', 'orch-vision.js', 'orch-watch.js', 'server-service.js', 'vibe-ctx.js', 'vq-route.js', 'workbench.js'];
+    const r11 = sc.hotReload(batch, { dir });
+    ok(batch.length === 28 && r11.hot.length === 0 && r11.reload.length === 28, `v3 12-03 03:00:05 묶음 28개 = hot ${JSON.stringify(r11.hot)}, reload ${r11.reload.length}개`);
+    // staleHot: 불러 둔 HOT 모듈이 부르는 HOT 목록 밖 파일의 수정 시각이 since 뒤면 같이 제외
+    const d8 = fs.mkdtempSync(path.join(tmp, 'stdep_')); const sn = sc.HOT_MODULES[4]; const sf = path.join(d8, sn); const sd = path.join(d8, 'dep2.js');
+    fs.writeFileSync(sd, "'use strict';\nmodule.exports = {};\n", 'utf8'); fs.writeFileSync(sf, "'use strict';\nconst d = require('./dep2');\nmodule.exports = { v: () => d };\n", 'utf8'); require(sf);
+    const fut = Date.now() + 5000; fs.utimesSync(sf, fut / 1000, fut / 1000);
+    const oldT = Date.now() - 60000; fs.utimesSync(sd, oldT / 1000, oldT / 1000);
+    ok(sc.staleHot({ dir: d8, since: Date.now() - 1000 }).includes(sn), `staleHot 부르는 파일 안 바뀜 = ${sn} 대상`);
+    fs.utimesSync(sd, fut / 1000, fut / 1000);
+    ok(!sc.staleHot({ dir: d8, since: Date.now() - 1000 }).includes(sn), `staleHot 부르는 dep2.js 가 since 뒤 수정 = ${sn} 제외`);
+  }
   sc.dispose();
 } catch (e) { fail++; console.log(`FAIL 예외 ${e && e.stack ? e.stack.split('\n').slice(0, 3).join(' | ') : e}`); }
 finally { try { fs.rmSync(tmp, { recursive: true, force: true }); } catch { } }

@@ -3,7 +3,7 @@
   python perf_check.py batch  --module <단위>   배치 프로시저 · JOB 실행 로그, 실행 중 단계, SQL 별 소요, 잠금, ASH 쿼리 파일
   python perf_check.py ui     --module <화면ID>  화면 조회 호출 소요(SCM_COM_SQL_LOG), 버튼 소요(SCM_COM_SYS_LOG), 조회 재실행, 문장별 소요, 실행계획, 통계
   python perf_check.py verify --module <단위> --kind batch|ui   만든 쿼리를 ZIOUI1 에서 실행(조회, 재실행 뒤 ROLLBACK)
-  python perf_check.py reply  --module <단위> --kind batch|ui [회신 파일 또는 폴더 ...]   회신 결과(log, txt, lst, html) → <쿼리 파일 이름>_회신정리.xlsx. 파일을 안 적으면 출력 폴더의 *_RESULT* 파일
+  python perf_check.py reply  --module <단위> --kind batch|ui [회신 파일 또는 폴더 ...]   회신 결과(log, txt, lst, html) → <쿼리 파일 이름>_회신정리.xlsx. 파일을 안 적으면 VMW 업무 입력(_reply_inputs.json 의 replies), 그것도 없으면 출력 폴더의 *_RESULT* 파일
   python perf_check.py --selftest   reply 자체 시험(DB 접속 없음)
   원문 기준 = 실행 때 사내 ZIOUI1 에서 새로 읽은 ALL_SOURCE · ALL_ARGUMENTS · ALL_SCHEDULER_JOBS · SCM_COM_SQL_LOG(파일 머리에 조회 시각과 LAST_DDL_TIME)
   일괄 실행 파일 = <쿼리 파일 이름>_일괄.sql (SQL*Plus @파일, SQL Developer F5). 결과 파일(SPOOL) 1개, 블록이 오류여도 다음 블록 진행. 실행 중 감시 [U4-M*] 는 뺌
@@ -416,6 +416,43 @@ def safe_lit(v):
     return v if re.match(r'^-?\d+(\.\d+)?$', v) else 'NULL'
 
 
+# 2026-12-03 VMO 20261201165947_SELF: 12-01 16:48 gen_ui('DMF0045') 가 첫 [OUT] 전 580초 무출력. 12-03 12:38 단계별 실측 = 전체 39.9초 중
+#   로그 표본 조회(SCM_COM_SQL_LOG 최근 50만 행, 인덱스 LOG_SEQ 뿐, SQL_TEXT LOB 앞 200자 비교) 37.1초, 나머지 DB 호출 합 1.3초. 580초 재현 안 됨(원인 미확인)
+#   → 단계마다 진행 줄 출력 · 표본 조회를 최근 행부터 LOG_SEQ_STEP 행씩 나눠 읽고 재실행 후보 표본이 다 모이면 멈춤(고르는 표본 = 종전과 같은 후보별 최신 호출)
+LOG_SEQ_STEP = 50000
+_T0 = [None]
+
+
+def progress(msg):
+    import time
+    if _T0[0] is None:
+        _T0[0] = time.time()
+    print('[진행] %s · %.1f초' % (msg, time.time() - _T0[0]), flush=True)
+
+
+def log_samples(c, sid, pk, log_rows, want):
+    """재실행 후보(want)별 최신 화면 호출 1건. LOG_SEQ 큰 쪽부터 LOG_SEQ_STEP 행씩, 최근 log_rows 행까지. 반환 (표본, MAX(LOG_SEQ))"""
+    c.execute("SELECT MAX(LOG_SEQ) FROM SCM_COM_SQL_LOG"); mx = c.fetchone()[0] or 0
+    sample, hi, low = {}, mx, mx - log_rows
+    if not want:
+        progress('재실행 후보 없음. 로그 표본 조회 생략')
+        return sample, mx
+    while hi > low:
+        lo = max(hi - LOG_SEQ_STEP, low)
+        c.execute("SELECT L.LOG_SEQ, DBMS_LOB.SUBSTR(L.SQL_TEXT, 4000, 1), L.ELAPSED_MS FROM SCM_COM_SQL_LOG L WHERE L.LOG_SEQ > :f AND L.LOG_SEQ <= :t AND L.SQL_ID = 'com.lgcns.nscm.callProc' "
+                  "AND DBMS_LOB.SUBSTR(L.SQL_TEXT, 200, 1) LIKE :k ORDER BY L.LOG_SEQ DESC", f=lo, t=hi, k='%PKG_' + sid + '%')
+        for seq, txt, ms in c.fetchall():
+            m = re.search(r'call\s+((PKG_\w+)\.(\w+))\s*\((.*)\)\s*\}?\s*$', txt or '', re.S | re.I)
+            if m and m.group(2).upper() in pk and m.group(1).upper() not in sample:
+                sample[m.group(1).upper()] = dict(seq=seq, ms=ms, args=split_args(m.group(4)), text=txt)
+        got = len(want & set(sample))
+        progress('로그 표본 LOG_SEQ %d ~ %d 읽음(%d/%d 행) · 후보 표본 %d/%d' % (lo + 1, hi, mx - lo, log_rows, got, len(want)))
+        hi = lo
+        if got == len(want):
+            break
+    return sample, mx
+
+
 def ui_info(c, sid, log_rows):
     c.execute("SELECT object_name, object_type, status, TO_CHAR(last_ddl_time, 'YYYY-MM-DD HH24:MI:SS') FROM all_objects WHERE owner = :o AND object_type IN ('PACKAGE', 'PACKAGE BODY') "
               "AND (object_name = :p OR object_name LIKE :l) ORDER BY object_name, object_type", o=OWNER, p='PKG_' + sid, l='PKG_' + sid + '\\_%')
@@ -424,15 +461,7 @@ def ui_info(c, sid, log_rows):
         pk.setdefault(n, []).append((ty, st, ddl))
     if not pk:
         raise InputError('ZIOUI1 에 PKG_%s 패키지 없음' % sid)
-    # 최근 화면 호출 표본(ZIOUI1 SCM_COM_SQL_LOG 마지막 log_rows 행)
-    c.execute("SELECT MAX(LOG_SEQ) FROM SCM_COM_SQL_LOG"); mx = c.fetchone()[0] or 0
-    c.execute("SELECT L.LOG_SEQ, DBMS_LOB.SUBSTR(L.SQL_TEXT, 4000, 1), L.ELAPSED_MS FROM SCM_COM_SQL_LOG L WHERE L.LOG_SEQ > :f AND L.SQL_ID = 'com.lgcns.nscm.callProc' "
-              "AND DBMS_LOB.SUBSTR(L.SQL_TEXT, 200, 1) LIKE :k ORDER BY L.LOG_SEQ DESC", f=mx - log_rows, k='%PKG_' + sid + '%')
-    sample = {}
-    for seq, txt, ms in c.fetchall():
-        m = re.search(r'call\s+((PKG_\w+)\.(\w+))\s*\((.*)\)\s*\}?\s*$', txt or '', re.S | re.I)
-        if m and m.group(2).upper() in pk and m.group(1).upper() not in sample:
-            sample[m.group(1).upper()] = dict(seq=seq, ms=ms, args=split_args(m.group(4)), text=txt)
+    progress('패키지 %s 확인' % ', '.join(pk))
     # 조회 프로시저 = 표본에 있는 것 + OUT REF CURSOR 가 있고 이름에 GET, SEARCH, SELECT 가 든 것
     c.execute("SELECT package_name, object_name, NVL(overload, '0'), position, argument_name, in_out, data_type FROM all_arguments WHERE owner = :o AND package_name IN (%s) "
               "AND data_level = 0 ORDER BY package_name, object_name, overload, position" % inlist(pk), o=OWNER)
@@ -466,7 +495,12 @@ def ui_info(c, sid, log_rows):
         if re.search(r'\bCOMMIT\b', b, re.I):
             skipped.append((full, '본문에 COMMIT')); continue
         w = [x for x in re.findall(r'\b(?:INSERT\s+INTO|UPDATE|DELETE\s+FROM|MERGE\s+INTO)\s+(?:SCM_MGR\.)?(\w+)', b, re.I) if not x.upper().startswith('GT_')]
-        procs.append(dict(full=full, ov=ov, args=al, sample=sample.get(full), writes=sorted({x.upper() for x in w})))
+        procs.append(dict(full=full, ov=ov, args=al, sample=None, writes=sorted({x.upper() for x in w})))
+    progress('재실행 후보 %d개, 제외 %d개' % (len({p['full'] for p in procs}), len(skipped)))
+    # 최근 화면 호출 표본(ZIOUI1 SCM_COM_SQL_LOG 마지막 log_rows 행). 재실행 후보 표본이 다 모이면 그 앞 행은 읽지 않음
+    sample, mx = log_samples(c, sid, pk, log_rows, {p['full'] for p in procs})
+    for p in procs:
+        p['sample'] = sample.get(p['full'])
     procs.sort(key=lambda p: (p['sample'] is None, -(p['sample'] or {}).get('ms', 0) if p['sample'] else 0, p['full']))
     # 참조 테이블(패키지 본문 의존 관계)
     c.execute("SELECT DISTINCT d.referenced_name, NVL(t.temporary, 'N') FROM all_dependencies d JOIN all_tables t ON t.owner = d.referenced_owner AND t.table_name = d.referenced_name "
@@ -527,11 +561,14 @@ def gen_ui(sid):
     if not re.match(r'^[A-Z]{2,4}\d{4}[A-Z]?$', sid):
         raise InputError('화면 ID 형식 아님: %s' % sid)
     log_rows = 500000
+    progress('%s ZIOUI1 접속' % sid)
     t, c = connect()
     c.execute("SELECT TO_CHAR(SYSDATE, 'YYYY-MM-DD HH24:MI:SS') FROM DUAL"); at = c.fetchone()[0]
     pk, procs, tabs, skipped, mx = ui_info(c, sid, log_rows)
+    progress('참조 테이블 %d개 확인' % len(tabs))
     vers = src_versions(c, [(n, ty) for n, v in pk.items() for ty, _st, _d in v])
     t.close()
+    progress('원문 판 확인. 쿼리 파일 쓰기')
     pkl = inlist(pk)
     like = "DBMS_LOB.SUBSTR(L.SQL_TEXT, 200, 1) LIKE '%%PKG\\_%s%%' ESCAPE '\\'" % sid
     rng = ("PRM AS (SELECT 7 AS P_DAYS, 500000 AS P_LOG_ROWS FROM DUAL)   /* 조회 일수, 최근 로그 행 수 범위. 이 줄의 값만 바꿔 실행 */\n"
@@ -1067,6 +1104,14 @@ def reply_run(dirp, meta, paths):
     return rc
 
 
+def input_replies(kind, unit):
+    """개선안 20261202114714_SELF: VMW 업무 입력(quick.json perfbatchreply, perfuireply 의 inputsFile)의 회신 파일 목록. 상대 경로는 저장소 기준"""
+    v = read_inputs('perfbatchreply' if kind == 'batch' else 'perfuireply', unit).get('replies') or []
+    if isinstance(v, str):
+        v = v.splitlines()
+    return [x if os.path.isabs(x) else os.path.join(ROOT, x) for x in (str(s).strip() for s in v) if x]
+
+
 def reply(unit, kind, paths):
     unit = unit.strip().upper()
     if not re.match(r'^[A-Z0-9_]+$', unit):
@@ -1075,6 +1120,10 @@ def reply(unit, kind, paths):
     f = os.path.join(d, '_statements.json')
     if not os.path.exists(f):
         raise InputError('보낸 쿼리 기록 없음: %s' % os.path.relpath(f, ROOT))
+    if not paths:
+        paths = input_replies(kind, unit)
+        if paths:
+            print('회신 파일 = 업무 입력 %d개' % len(paths))
     return reply_run(d, json.load(io.open(f, encoding='utf-8')), paths)
 
 
@@ -1152,6 +1201,35 @@ def selftest():
         chk('보낸 쿼리 파일이 없는 표지 = [FAIL], 종료 코드 1', rc == 1 and '보낸 쿼리 파일 없음' in o and w is None, o)
         rc, o, w, R = go(log, '아무 글')
         chk('[키] 구간 없는 파일 표시, 종료 코드 1', rc == 1 and '[키] 구간 없음' in o and R['U1'][3] == '회신 없음', o)
+        # 개선안 20261202114714_SELF: 명령 인자 없음 = 업무 입력 replies(이름에 _RESULT 없는 파일, 상대 경로) 사용, 입력 없음 = 폴더 *_RESULT*
+        g = globals(); keep = (g['out_dir'], g['read_inputs'], g['ROOT'])
+        try:
+            inp = {}
+            g['out_dir'] = lambda chain, unit: d; g['read_inputs'] = lambda chain, unit: inp.get(chain, {}); g['ROOT'] = d
+            def go2(text):
+                for x in os.listdir(d):
+                    if '_RESULT' in x or x.endswith(('.xlsx', '.html')) or x.startswith('cloud_'):
+                        os.remove(os.path.join(d, x))
+                io.open(os.path.join(d, 'cloud_reply.txt'), 'w', encoding='utf-8', newline='\r\n').write(text)
+                o = io.StringIO()
+                with contextlib.redirect_stdout(o):
+                    rc = reply('ZZZ0001', 'ui', [])
+                w = load_workbook(xl) if os.path.exists(xl) else None
+                return rc, o.getvalue(), {r[1]: r for r in w['블록별 결과'].iter_rows(min_row=2, values_only=True)} if w else {}
+            inp['perfuireply'] = dict(replies=['cloud_reply.txt'])
+            rc, o, R = go2(full)
+            chk('업무 입력 회신 파일(이름에 _RESULT 없음, 상대 경로) 읽음', rc == 0 and '회신 파일 = 업무 입력 1개' in o and R.get('U1', [0] * 4)[3] == '정상', o)
+            inp['perfuireply'] = dict(replies=[])
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    go2(full); ex = ''
+            except InputError as e:
+                ex = str(e)
+            chk('업무 입력 빈 목록 = 폴더 *_RESULT* 만 찾음(종전과 같음)', '회신 파일 없음' in ex, ex)
+            inp['perfbatchreply'] = dict(replies=['cloud_reply.txt']); inp['perfuireply'] = {}
+            chk('배치 입력은 UI 회신에 쓰지 않음', input_replies('ui', 'ZZZ0001') == [] and input_replies('batch', 'SSP') == [os.path.join(d, 'cloud_reply.txt')])
+        finally:
+            g['out_dir'], g['read_inputs'], g['ROOT'] = keep
     finally:
         shutil.rmtree(d, ignore_errors=True)
     print('ALL PASS' if not n_fail else 'FAIL %d건' % n_fail)

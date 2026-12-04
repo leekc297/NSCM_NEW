@@ -1,0 +1,283 @@
+--- ASIS
++++ TOBE
+@@ -10,2 +10,3 @@
+  * 2026.09.29   ZIONEX       [PJ202650304] MSSQL -> Oracle 전환
++ * 2026.12.03   ZIONEX       속도 개선 : P_SSP0045_GET_SHIPMENT_REQUEST Inspection plan(SCM_DNM_PLAN_FROZEN_V) 별도 INSERT, 특성 공정 목록 변수 전달
+  *
+@@ -199,2 +200,14 @@
+         V_ITEM_TAB                  T_STR_TAB := T_STR_TAB();
++        /* 2026.12.03 속도 : 특성 공정(LOOKUP OPERATION_CHAR) 목록. 10개까지 변수 IN 목록으로 넘겨 SCM_DNM_PLAN_FROZEN_V 안 공정 조건으로 전달 */
++        V_OP_CHAR_CNT               NUMBER := 0;
++        V_OP_CHAR_01                SCM_ADM_LOOKUP_MASTER_DETAIL.SEGMENT1%TYPE;
++        V_OP_CHAR_02                SCM_ADM_LOOKUP_MASTER_DETAIL.SEGMENT1%TYPE;
++        V_OP_CHAR_03                SCM_ADM_LOOKUP_MASTER_DETAIL.SEGMENT1%TYPE;
++        V_OP_CHAR_04                SCM_ADM_LOOKUP_MASTER_DETAIL.SEGMENT1%TYPE;
++        V_OP_CHAR_05                SCM_ADM_LOOKUP_MASTER_DETAIL.SEGMENT1%TYPE;
++        V_OP_CHAR_06                SCM_ADM_LOOKUP_MASTER_DETAIL.SEGMENT1%TYPE;
++        V_OP_CHAR_07                SCM_ADM_LOOKUP_MASTER_DETAIL.SEGMENT1%TYPE;
++        V_OP_CHAR_08                SCM_ADM_LOOKUP_MASTER_DETAIL.SEGMENT1%TYPE;
++        V_OP_CHAR_09                SCM_ADM_LOOKUP_MASTER_DETAIL.SEGMENT1%TYPE;
++        V_OP_CHAR_10                SCM_ADM_LOOKUP_MASTER_DETAIL.SEGMENT1%TYPE;
+     BEGIN
+@@ -1141,50 +1154,3 @@
+                           OR SP.ITEM_ID IN (SELECT COLUMN_VALUE FROM TABLE(V_ITEM_TAB)) )
+-                  UNION ALL
+-                 /*---------------------------------------------
+-                  * 7. Inspection plan : FP 특성계획
+-                  *---------------------------------------------*/
+-                 SELECT FP.DIVISION_ID
+-                      , FP.ITEM_ID
+-                      , FP.SCM_SITE_ID                        AS FROM_SITE
+-                      , '-'                                   AS TO_SITE
+-                      , '-'                                   AS TR_MODE
+-                      , '-'                                   AS INCOTERMS
+-                      , '-'                                   AS BOD_ID      /* BOD 2단계 개발 */
+-                      , 'INSP_PLAN'                           AS MEASURE
+-                      , TO_CHAR(FP.PLAN_DATE, 'YYYYMMDD')     AS YYYYMMDD
+-                      , FP.PLAN_QTY                           AS QTY
+-                      , '-'                                   AS PROJECT_CODE
+-                      , '-'                                   AS FCST_TYPE
+-                      , 7                                     AS SEQ
+-                   FROM SCM_DNM_PLAN_FROZEN_V       FP
+-                      , SCM_MST_SITE                FS
+-                      , GT_SSP0045_FILTER           F
+-                  WHERE FP.DIVISION_ID      = FS.DIVISION_ID
+-                    AND FP.SCM_SITE_ID      = FS.SCM_SITE_ID
+-                    AND FP.DIVISION_ID      = F.DIVISION_ID
+-                    AND FP.ITEM_ID          = F.ITEM_ID
+-                    AND FP.SCM_SITE_ID      = F.FROM_SITE
+-                    AND FS.SITE_TYPE        = 'PLANT'
+-                    AND FS.OPERATION_GROUP  = P_OPERATION_GROUP
+-                    /* 2021.10.21 : W/S AS 수정 , OSP_YN 조건 제거 */
+-                    AND FS.VALID_YN         = 'Y'
+-                    AND FP.DIVISION_ID      = P_DIVISION_ID
+-                    AND FP.PLAN_DATE       >= TO_DATE(V_PLAN_START_YYYYMMDD, 'YYYYMMDD')
+-                    AND FP.PLAN_DATE       <= TO_DATE(P_TO_YYYYMMDD, 'YYYYMMDD')
+-                    AND FP.PLAN_QTY         > 0
+-                    AND FP.PLAN_IN_QTY      > 0
+-                    /* (참고) division_id <> '40' 일때는 'F6000' 데이터만 존재하므로 operation_id 조건에'F5300', 'F5500', 'F5600' 도 포함시켜도 상관없음 */
+-                    AND FP.OPERATION_ID IN (SELECT SEGMENT1
+-                                              FROM SCM_ADM_LOOKUP_MASTER_DETAIL
+-                                             WHERE LOOKUP_TYPE = 'OPERATION_CHAR'
+-                                               AND VALID_YN    = 'Y')
+-                    AND FP.DIVISION_ID     <> '40'            /* C20201016-000147 : 소형(40) 제외,KHJ79 */
+-                    AND ( TRIM(P_SCM_SITE_ID) IS NULL
+-                          OR UPPER(P_SCM_SITE_ID) = 'ALL'
+-                          OR FP.SCM_SITE_ID IN (SELECT UPPER(COLUMN_VALUE) FROM TABLE(STRING_SPLIT(P_SCM_SITE_ID, ','))) )
+-                    AND ( TRIM(P_ITEM_ID) IS NULL
+---                        OR UPPER(P_ITEM_ID) = 'ALL'
+-                          OR UPPER(TRIM(P_ITEM_ID)) = 'ALL'
+---                        OR FP.ITEM_ID IN (SELECT UPPER(COLUMN_VALUE) FROM TABLE(STRING_SPLIT(P_ITEM_ID, ','))) )
+-                          OR FP.ITEM_ID IN (SELECT COLUMN_VALUE FROM TABLE(V_ITEM_TAB)) )
++                 /* 7. Inspection plan(FP 특성계획, 소형(40) 제외) : 2026.12.03 속도 개선으로 이 INSERT 다음 별도 INSERT 로 옮김 */
+                   UNION ALL
+@@ -1275,2 +1241,209 @@
+                 , TOT.BOD_ID;                                  /* BOD 2단계 개발 */
++
++
++        /*---------------------------------------------
++         * 7. Inspection plan : FP 특성계획 (소형(40) 제외)
++         *    2026.12.03 속도 : 915행 INSERT 에서 떼어 냄. 특성 공정 목록을 변수 IN 목록으로 넘기면
++         *    공정 조건이 SCM_DNM_PLAN_FROZEN_V 안 FP_DAILY_PRODUCTIOIN_PLAN_H 까지 전달됨(서브쿼리는 전달 안 됨).
++         *    집계 키(MEASURE = 'INSP_PLAN', SEQ = 7, DIVISION_ID <> '40')가 915행 다른 분기와 겹치지 않아 결과 같음.
++         *    공정이 10개를 넘으면 종전 서브쿼리 문장으로 실행
++         *---------------------------------------------*/
++        SELECT COUNT(*)
++             , MAX(CASE WHEN RN =  1 THEN SEGMENT1 END), MAX(CASE WHEN RN =  2 THEN SEGMENT1 END)
++             , MAX(CASE WHEN RN =  3 THEN SEGMENT1 END), MAX(CASE WHEN RN =  4 THEN SEGMENT1 END)
++             , MAX(CASE WHEN RN =  5 THEN SEGMENT1 END), MAX(CASE WHEN RN =  6 THEN SEGMENT1 END)
++             , MAX(CASE WHEN RN =  7 THEN SEGMENT1 END), MAX(CASE WHEN RN =  8 THEN SEGMENT1 END)
++             , MAX(CASE WHEN RN =  9 THEN SEGMENT1 END), MAX(CASE WHEN RN = 10 THEN SEGMENT1 END)
++          INTO V_OP_CHAR_CNT
++             , V_OP_CHAR_01, V_OP_CHAR_02, V_OP_CHAR_03, V_OP_CHAR_04, V_OP_CHAR_05
++             , V_OP_CHAR_06, V_OP_CHAR_07, V_OP_CHAR_08, V_OP_CHAR_09, V_OP_CHAR_10
++          FROM ( SELECT SEGMENT1
++                      , ROW_NUMBER() OVER (ORDER BY SEGMENT1)  AS RN
++                   FROM SCM_ADM_LOOKUP_MASTER_DETAIL
++                  WHERE LOOKUP_TYPE = 'OPERATION_CHAR'
++                    AND VALID_YN    = 'Y' )  OC;
++
++        IF V_OP_CHAR_CNT <= 10 THEN
++            INSERT INTO GT_SSP0045_SHIP_ROW
++            ( DIVISION_ID, ITEM_ID, NICK_NAME, FROM_SITE, TO_SITE, TR_MODE, INCOTERMS, BOD_ID
++            , LT_DAY, MEASURE, YYYYMMDD, QTY, PROJECT_CODE, FCST_TYPE, SEQ )
++            SELECT TOT.DIVISION_ID
++                 , TOT.ITEM_ID
++                 , MAX(NVL(I.NICK_NAME, ' '))                     AS NICK_NAME
++                 , TOT.FROM_SITE
++                 , TOT.TO_SITE
++                 , TOT.TR_MODE
++                 , TOT.INCOTERMS
++                 , TOT.BOD_ID                                     AS BOD_ID      /* BOD 2단계 개발 */
++                 , TO_CHAR(MAX(NVL(BOD.LT_TOTAL, 0)))             AS LT_DAY
++                 , TOT.MEASURE
++                 , TOT.YYYYMMDD
++                 , SUM(ROUND(TOT.QTY, 0))                         AS QTY
++                 , TOT.PROJECT_CODE
++                 , TOT.FCST_TYPE
++                 , TOT.SEQ
++              FROM (
++                     /*---------------------------------------------
++                      * 7. Inspection plan : FP 특성계획
++                      *---------------------------------------------*/
++                     SELECT FP.DIVISION_ID
++                          , FP.ITEM_ID
++                          , FP.SCM_SITE_ID                        AS FROM_SITE
++                          , '-'                                   AS TO_SITE
++                          , '-'                                   AS TR_MODE
++                          , '-'                                   AS INCOTERMS
++                          , '-'                                   AS BOD_ID      /* BOD 2단계 개발 */
++                          , 'INSP_PLAN'                           AS MEASURE
++                          , TO_CHAR(FP.PLAN_DATE, 'YYYYMMDD')     AS YYYYMMDD
++                          , FP.PLAN_QTY                           AS QTY
++                          , '-'                                   AS PROJECT_CODE
++                          , '-'                                   AS FCST_TYPE
++                          , 7                                     AS SEQ
++                       FROM SCM_DNM_PLAN_FROZEN_V       FP
++                          , SCM_MST_SITE                FS
++                          , GT_SSP0045_FILTER           F
++                      WHERE FP.DIVISION_ID      = FS.DIVISION_ID
++                        AND FP.SCM_SITE_ID      = FS.SCM_SITE_ID
++                        AND FP.DIVISION_ID      = F.DIVISION_ID
++                        AND FP.ITEM_ID          = F.ITEM_ID
++                        AND FP.SCM_SITE_ID      = F.FROM_SITE
++                        AND FS.SITE_TYPE        = 'PLANT'
++                        AND FS.OPERATION_GROUP  = P_OPERATION_GROUP
++                        /* 2021.10.21 : W/S AS 수정 , OSP_YN 조건 제거 */
++                        AND FS.VALID_YN         = 'Y'
++                        AND FP.DIVISION_ID      = P_DIVISION_ID
++                        AND FP.PLAN_DATE       >= TO_DATE(V_PLAN_START_YYYYMMDD, 'YYYYMMDD')
++                        AND FP.PLAN_DATE       <= TO_DATE(P_TO_YYYYMMDD, 'YYYYMMDD')
++                        AND FP.PLAN_QTY         > 0
++                        AND FP.PLAN_IN_QTY      > 0
++                        /* (참고) division_id <> '40' 일때는 'F6000' 데이터만 존재하므로 operation_id 조건에'F5300', 'F5500', 'F5600' 도 포함시켜도 상관없음 */
++                        AND FP.OPERATION_ID IN ( V_OP_CHAR_01, V_OP_CHAR_02, V_OP_CHAR_03, V_OP_CHAR_04, V_OP_CHAR_05
++                                               , V_OP_CHAR_06, V_OP_CHAR_07, V_OP_CHAR_08, V_OP_CHAR_09, V_OP_CHAR_10 )
++                        AND FP.DIVISION_ID     <> '40'            /* C20201016-000147 : 소형(40) 제외,KHJ79 */
++                        AND ( TRIM(P_SCM_SITE_ID) IS NULL
++                              OR UPPER(P_SCM_SITE_ID) = 'ALL'
++                              OR FP.SCM_SITE_ID IN (SELECT UPPER(COLUMN_VALUE) FROM TABLE(STRING_SPLIT(P_SCM_SITE_ID, ','))) )
++                        AND ( TRIM(P_ITEM_ID) IS NULL
++    --                        OR UPPER(P_ITEM_ID) = 'ALL'
++                              OR UPPER(TRIM(P_ITEM_ID)) = 'ALL'
++    --                        OR FP.ITEM_ID IN (SELECT UPPER(COLUMN_VALUE) FROM TABLE(STRING_SPLIT(P_ITEM_ID, ','))) )
++                              OR FP.ITEM_ID IN (SELECT COLUMN_VALUE FROM TABLE(V_ITEM_TAB)) )
++                   )  TOT
++                 , SCP_MST_BOD_N_V         BOD
++                 /* 7. 분기 품목은 GT_SSP0045_FILTER 품목(915행 INSERT 의 NICK_NAME 대상 품목에 포함)이라 같은 NICK_NAME */
++                 , ( SELECT ITEM_ID
++                          , MAX(NICK_NAME)                        AS NICK_NAME
++                       FROM SCM_MST_ITEM_SN
++                      WHERE NICK_NAME IS NOT NULL
++                        AND ITEM_ID IN (SELECT XE.ITEM_ID
++                                          FROM GT_SSP0045_FILTER XE)
++                      GROUP BY ITEM_ID )  I
++             WHERE TOT.DIVISION_ID   = BOD.DIVISION_ID(+)
++               AND TOT.BOD_ID        = BOD.BOD_ID(+)
++               AND TOT.ITEM_ID       = I.ITEM_ID(+)
++             GROUP BY TOT.DIVISION_ID
++                    , TOT.ITEM_ID
++                    , TOT.FROM_SITE
++                    , TOT.TO_SITE
++                    , TOT.TR_MODE
++                    , TOT.INCOTERMS
++                    , TOT.MEASURE
++                    , TOT.YYYYMMDD
++                    , TOT.PROJECT_CODE
++                    , TOT.FCST_TYPE
++                    , TOT.SEQ
++                    , TOT.BOD_ID;
++        ELSE
++            INSERT INTO GT_SSP0045_SHIP_ROW
++            ( DIVISION_ID, ITEM_ID, NICK_NAME, FROM_SITE, TO_SITE, TR_MODE, INCOTERMS, BOD_ID
++            , LT_DAY, MEASURE, YYYYMMDD, QTY, PROJECT_CODE, FCST_TYPE, SEQ )
++            SELECT TOT.DIVISION_ID
++                 , TOT.ITEM_ID
++                 , MAX(NVL(I.NICK_NAME, ' '))                     AS NICK_NAME
++                 , TOT.FROM_SITE
++                 , TOT.TO_SITE
++                 , TOT.TR_MODE
++                 , TOT.INCOTERMS
++                 , TOT.BOD_ID                                     AS BOD_ID      /* BOD 2단계 개발 */
++                 , TO_CHAR(MAX(NVL(BOD.LT_TOTAL, 0)))             AS LT_DAY
++                 , TOT.MEASURE
++                 , TOT.YYYYMMDD
++                 , SUM(ROUND(TOT.QTY, 0))                         AS QTY
++                 , TOT.PROJECT_CODE
++                 , TOT.FCST_TYPE
++                 , TOT.SEQ
++              FROM (
++                     /*---------------------------------------------
++                      * 7. Inspection plan : FP 특성계획
++                      *---------------------------------------------*/
++                     SELECT FP.DIVISION_ID
++                          , FP.ITEM_ID
++                          , FP.SCM_SITE_ID                        AS FROM_SITE
++                          , '-'                                   AS TO_SITE
++                          , '-'                                   AS TR_MODE
++                          , '-'                                   AS INCOTERMS
++                          , '-'                                   AS BOD_ID      /* BOD 2단계 개발 */
++                          , 'INSP_PLAN'                           AS MEASURE
++                          , TO_CHAR(FP.PLAN_DATE, 'YYYYMMDD')     AS YYYYMMDD
++                          , FP.PLAN_QTY                           AS QTY
++                          , '-'                                   AS PROJECT_CODE
++                          , '-'                                   AS FCST_TYPE
++                          , 7                                     AS SEQ
++                       FROM SCM_DNM_PLAN_FROZEN_V       FP
++                          , SCM_MST_SITE                FS
++                          , GT_SSP0045_FILTER           F
++                      WHERE FP.DIVISION_ID      = FS.DIVISION_ID
++                        AND FP.SCM_SITE_ID      = FS.SCM_SITE_ID
++                        AND FP.DIVISION_ID      = F.DIVISION_ID
++                        AND FP.ITEM_ID          = F.ITEM_ID
++                        AND FP.SCM_SITE_ID      = F.FROM_SITE
++                        AND FS.SITE_TYPE        = 'PLANT'
++                        AND FS.OPERATION_GROUP  = P_OPERATION_GROUP
++                        /* 2021.10.21 : W/S AS 수정 , OSP_YN 조건 제거 */
++                        AND FS.VALID_YN         = 'Y'
++                        AND FP.DIVISION_ID      = P_DIVISION_ID
++                        AND FP.PLAN_DATE       >= TO_DATE(V_PLAN_START_YYYYMMDD, 'YYYYMMDD')
++                        AND FP.PLAN_DATE       <= TO_DATE(P_TO_YYYYMMDD, 'YYYYMMDD')
++                        AND FP.PLAN_QTY         > 0
++                        AND FP.PLAN_IN_QTY      > 0
++                        /* (참고) division_id <> '40' 일때는 'F6000' 데이터만 존재하므로 operation_id 조건에'F5300', 'F5500', 'F5600' 도 포함시켜도 상관없음 */
++                        AND FP.OPERATION_ID IN (SELECT SEGMENT1
++                                                  FROM SCM_ADM_LOOKUP_MASTER_DETAIL
++                                                 WHERE LOOKUP_TYPE = 'OPERATION_CHAR'
++                                                   AND VALID_YN    = 'Y')
++                        AND FP.DIVISION_ID     <> '40'            /* C20201016-000147 : 소형(40) 제외,KHJ79 */
++                        AND ( TRIM(P_SCM_SITE_ID) IS NULL
++                              OR UPPER(P_SCM_SITE_ID) = 'ALL'
++                              OR FP.SCM_SITE_ID IN (SELECT UPPER(COLUMN_VALUE) FROM TABLE(STRING_SPLIT(P_SCM_SITE_ID, ','))) )
++                        AND ( TRIM(P_ITEM_ID) IS NULL
++    --                        OR UPPER(P_ITEM_ID) = 'ALL'
++                              OR UPPER(TRIM(P_ITEM_ID)) = 'ALL'
++    --                        OR FP.ITEM_ID IN (SELECT UPPER(COLUMN_VALUE) FROM TABLE(STRING_SPLIT(P_ITEM_ID, ','))) )
++                              OR FP.ITEM_ID IN (SELECT COLUMN_VALUE FROM TABLE(V_ITEM_TAB)) )
++                   )  TOT
++                 , SCP_MST_BOD_N_V         BOD
++                 /* 7. 분기 품목은 GT_SSP0045_FILTER 품목(915행 INSERT 의 NICK_NAME 대상 품목에 포함)이라 같은 NICK_NAME */
++                 , ( SELECT ITEM_ID
++                          , MAX(NICK_NAME)                        AS NICK_NAME
++                       FROM SCM_MST_ITEM_SN
++                      WHERE NICK_NAME IS NOT NULL
++                        AND ITEM_ID IN (SELECT XE.ITEM_ID
++                                          FROM GT_SSP0045_FILTER XE)
++                      GROUP BY ITEM_ID )  I
++             WHERE TOT.DIVISION_ID   = BOD.DIVISION_ID(+)
++               AND TOT.BOD_ID        = BOD.BOD_ID(+)
++               AND TOT.ITEM_ID       = I.ITEM_ID(+)
++             GROUP BY TOT.DIVISION_ID
++                    , TOT.ITEM_ID
++                    , TOT.FROM_SITE
++                    , TOT.TO_SITE
++                    , TOT.TR_MODE
++                    , TOT.INCOTERMS
++                    , TOT.MEASURE
++                    , TOT.YYYYMMDD
++                    , TOT.PROJECT_CODE
++                    , TOT.FCST_TYPE
++                    , TOT.SEQ
++                    , TOT.BOD_ID;
++        END IF;
+ 

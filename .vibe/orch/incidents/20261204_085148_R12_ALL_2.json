@@ -1,0 +1,86 @@
+{
+  "id": "20261204_085148_R12_ALL_2",
+  "at": "2026-12-04T08:51:48+09:00",
+  "ms": 1796341908993,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U32 창 로드 뒤 컨설팅 미기동 43분",
+  "screen": "",
+  "sig": "R12|S13|U32|1796339308056",
+  "count": 1,
+  "repeat": null,
+  "detail": "창 로드 2026-12-04 08:08(activations.jsonl) · 마지막 컨설팅 2026-12-02 14:14(진단 9건, 로드맵 7건, 개선안 5건 등록) · 주기 1일 · 창 로드 때 이미 주기 넘음 · 창 연 뒤 첫 실행 25분 고정(orch-consult.js init) · 지금까지 새 실행 기록 없음(.vibe/orch/consult/meta.json)",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U32|1796339308056",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-04T08:56:05+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-04T08:57:05+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 창 로드 08:08 뒤 25분 대기 끝(08:33:29)에 컨설팅이 BATCH JOB B20261202_110738xxxx 진행 중이라 미뤄짐(events.jsonl consult.hold, queued 0, orch-consult.js:147). U32 감지기 consultCadence(orch-usercheck.js:965-978)는 consult.hold 를 읽지 않아 사유 있는 대기를 미기동 fail 로 올림. · 개선안 등록 20261204085704_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-04T08-56-10_claude_orch.log",
+      "sec": 51,
+      "turns": 12,
+      "costUsd": 0.6947934,
+      "files": []
+    },
+    {
+      "at": "2026-12-04T09:01:27+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "창 로드 08:08 뒤 25분 대기 끝(08:33:29)에 컨설팅이 BATCH JOB B20261202_110738xxxx 진행 중이라 미뤄짐(events.jsonl consult.hold, queued 0, orch-consult.js:147). U32 감지기 consultCadence(orch-usercheck.js:965-978)는 consult.hold 를 읽지 않아 사유 있는 대기를 미기동 fail 로 올림.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "events.jsonl 창 로드 10분 전 이후 consult, batch 이벤트 조회(2026-12-04 08:56:30)",
+        "result": "consult.hold 1건 08:33:29, 다른 consult 이벤트 없음"
+      },
+      {
+        "grade": "A",
+        "what": "open_proposals.md, proposals/20261204044617_SELF.json, 20261204075515_INC.json 대조",
+        "result": "044617_SELF 가 같은 원인과 대상(orch-usercheck.js consultCadence)이고 pending"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 코드 변경 없음(C 등급, 대기 개선안 20261204044617_SELF 와 중복)",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "dupOf": "20261204044617_SELF",
+      "title": "U32 감지기가 BATCH JOB 때문에 미룬 컨설팅(consult.hold)을 미기동 fail 로 올림",
+      "evidence": "events.jsonl 2026-12-04T08:33:29 consult.hold why 'BATCH JOB B20261202_110738xxxx ... 진행 중' queued 0 · orch-consult.js:147 보류, :198 1시간 타이머 · orch-usercheck.js:965-978 hold 미참조 · 사건 20261204_085148_R12_ALL_2",
+      "targets": [
+        "tools/VibeManager/orch-usercheck.js"
+      ],
+      "before_after": "대기 안 20261204044617_SELF 와 같음",
+      "verify": "node tools/VibeManager/test/t_orch_usercheck.js 에 '창 로드 08:08, consult.hold 08:33, now 08:51 = fail 아님' 표본 추가. 반영 전 미측정",
+      "rollback": "orch-usercheck.js .bak 복원",
+      "level": "L2",
+      "levelWhy": "감지기 오판 1건이고 원인 함수는 consultCadence 하나임. 같은 서명의 과거 사건은 0건(입력 기준). WORKLOG.md 의 U32 해결 사건 8줄이 같은 원인인지는 미확인이라 L3 올림 조건은 판정하지 않고 orch-ladder 에 맡김"
+    },
+    "followups": []
+  },
+  "proposal": "20261204085704_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261204085704_INC",
+    "at": "2026-12-04T08:57:05+09:00"
+  },
+  "progressAt": "2026-12-04T08:57:05+09:00"
+}

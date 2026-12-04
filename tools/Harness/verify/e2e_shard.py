@@ -67,6 +67,27 @@ def cfg_mem():
         return 1721, 6144
 
 
+def lane_mem_ok(load, need):
+    """2026-12-03 개선안 20261202174934_SELF(R346): S5 언어 줄을 업무 데이터 줄과 같이 띄울지.
+    load = run_verify.load_now() 값 (CPU %, 여유 메모리 MB). 여유 메모리 >= need 일 때만 같이 띄움. 미측정이면 같이 띄우지 않음.
+    반환 = (같이 띄움 여부, 여유 메모리 MB 또는 None)"""
+    try:
+        _cpu, mem = load
+    except (TypeError, ValueError):
+        return False, None
+    return (mem is not None and mem >= need), mem
+
+
+def _load_now():
+    try:
+        if HERE not in sys.path:
+            sys.path.insert(0, HERE)
+        import run_verify as _rv
+        return _rv.load_now()
+    except Exception:
+        return (None, None)
+
+
 def cfg_load():
     """(CPU 상한 %, 여유 메모리 하한 MB, 작업자 늘린 뒤 대기 초) — e2e.config.json 의 CheckList 입장 기준과 같은 값"""
     e = _json(os.path.join(ROOT, 'tools', 'E2E', 'e2e.config.json')); h = _json(_harness_path())
@@ -1138,7 +1159,7 @@ def run(mid, env, spec_files, tier_args, out_dir, e2e_dir, resume=False):
         rs = [t for t in predict_redo([t for t in read if (t[0], t[1]) in s_all], ran, report_ok(reports)) if t not in redo]
         print(f'[INFO] 세션 공유 시험 {len(s_all)}개 · 통과 못 함 또는 기록 없음 {len(rs)}개 → 차례 실행에서 새 세션으로 다시' + (': ' + ' | '.join(t[2] for t in rs)[:300] if rs else ''), flush=True)
         redo = redo + rs
-    todo = serial + redo
+    todo = serial + redo; seq_n = 0
     if todo:
         rp = os.path.join(e2e_out, 'results_serial.json'); reports.append(rp)
         try:
@@ -1170,10 +1191,24 @@ def run(mid, env, spec_files, tier_args, out_dir, e2e_dir, resume=False):
             p = subprocess.Popen(cmd, cwd=e2e_dir, env=ex, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
             th = threading.Thread(target=_pump, args=(p, tag, counter, lock, logf), daemon=True); th.start()
             return p, th, logf
-        procs.append(start_lane('차례', lane_a, rp, 'serial'))
+        # 2026-12-03 개선안 20261202174934_SELF(R346): 언어 줄은 여유 메모리 >= max(입장 기준, 예약) + 작업자 1개 몫일 때만 같이 띄움. 모자라면 업무 데이터 줄이 끝난 뒤 이어서
+        lane_b_with = False
         if lane_b:
+            lane_b_with, mem_b = lane_mem_ok(_load_now(), mem_need)
+            if lane_b_with:
+                seq_n = 2
+            else:
+                seq_n = 1
+                print(f"[부하 조절] 차례 단계 언어 줄 {len(lane_b)}개는 업무 데이터 줄이 끝난 뒤 시작 · 여유 메모리 {mem_b if mem_b is not None else '미측정'}MB (같이 띄우는 기준 >= {mem_need}MB)", flush=True)
+        else:
+            seq_n = 1
+        procs.append(start_lane('차례', lane_a, rp, 'serial'))
+        if lane_b and lane_b_with:
             procs.append(start_lane('차례(언어)', lane_b, os.path.join(e2e_out, 'results_serial_lang.json'), 'serial_lang', 'session'))
         for p, th, logf in procs:
+            rc_all = max(rc_all, p.wait() or 0); th.join(timeout=30); logf.close()
+        if lane_b and not lane_b_with:
+            p, th, logf = start_lane('차례(언어)', lane_b, os.path.join(e2e_out, 'results_serial_lang.json'), 'serial_lang', 'session')
             rc_all = max(rc_all, p.wait() or 0); th.join(timeout=30); logf.close()
         # S5: 계정 설정 줄에서 다른 쓰기가 끊긴 시험 = 업무 데이터 저장 시험. 업무 데이터 줄이 끝난 뒤 작업자 1개로 다시 돌림(보고서는 뒤 것이 남음)
         rb = lane_blocked(mid, lane_b, t_lane) if lane_b else []
@@ -1186,7 +1221,7 @@ def run(mid, env, spec_files, tier_args, out_dir, e2e_dir, resume=False):
     # 필수 조건 자동 채움 행 확정(finalize_req_notes)은 run_verify 가 E2E 뒤 한 번 한다(2026-11-20: 여기서도 부르면 기록 파일이 지워진 뒤 두 번째 호출이 0건 PASS 로 덮었다)
     print(f"[시간] E2E 나눠 실행 · 읽기 {round((t1 - t0) / 60, 1)}분(작업자 동시 최대 {peak}) · 차례 {round((time.time() - t1) / 60, 1)}분(시험 {len(todo)}) · 합계 {round((time.time() - t0) / 60, 1)}분", flush=True)
     write_stats(out_dir, dict({'set_max': par, 'acct_n': len(accts), 'workers_max': peak, 'workers_cap': maxw, 'workers_avg': worker_avg(wsamp, t1)}, **hold,
-                              read_min=round((t1 - t0) / 60, 1), seq_min=round((time.time() - t1) / 60, 1), seq_workers=(2 if lane_b else 1) if todo else 0, seq_tests=len(todo)))
+                              read_min=round((t1 - t0) / 60, 1), seq_min=round((time.time() - t1) / 60, 1), seq_workers=seq_n if todo else 0, seq_tests=len(todo)))
     return rc_all
 
 
@@ -1221,6 +1256,10 @@ def selftest():
         lb = [('f', 'X lang', 'lang'), ('f', 'X tmz', 'tmz')]
         chk('S5: 계정 설정 줄에서 끊긴 시험 = 다시 돌릴 대상(시각 뒤만)', lane_blocked('ZZ1', lb, '2026-12-02T09:00:00') == [lb[1]] and lane_blocked('ZZ1', lb, '2026-12-02T11:00:00') == [])
         chk('S5: 끊긴 기록 있는 시험은 다음 실행부터 계정 설정 줄에서 뺌', session_only_tests('ZZ1') == {('f', 'lang')})
+        # 2026-12-03 개선안 20261202174934_SELF(R346): 언어 줄 같이 띄우기 = 여유 메모리 기준
+        need = max(3072, 6144) + 1721
+        chk('S5 메모리: 기준 이상만 같이 띄움, 모자람, 미측정, 깨진 값은 뒤에 이어서', lane_mem_ok((30.0, need), need) == (True, need) and lane_mem_ok((30.0, need - 1), need) == (False, need - 1)
+            and lane_mem_ok((None, None), need) == (False, None) and lane_mem_ok(None, need) == (False, None))
     finally:
         globals()['ROOT'] = _r0
         import shutil as _sh; _sh.rmtree(_d, ignore_errors=True)
@@ -1335,7 +1374,7 @@ def selftest():
     try:
         ld = os.path.join(d, 'lock'); os.makedirs(ld)
         tq = [('_verify.spec.ts', f'X 시험(A{i})', f'시험(A{i})') for i in range(1, 5)]
-        ck = {'t': T0}; started = []
+        ck = {'t': T0}; started = []; shards = []; alive = []; mem_now = [9000]
 
         def _mark(sid, at, pid=100, since=T0 - 60):
             with open(os.path.join(ld, f'_run.admitwait.{sid}.lock'), 'w', encoding='utf-8') as f:
@@ -1345,7 +1384,7 @@ def selftest():
             """marks(now) 가 표식을 다시 씀. 반환 = (작업자를 시작한 시각(초) 목록, 로그)"""
             for f in os.listdir(ld):
                 os.remove(os.path.join(ld, f))
-            ck['t'] = T0; started.clear()
+            ck['t'] = T0; started.clear(); shards.clear(); alive.clear()
 
             def _sleep(s):
                 ck['t'] += s; marks(ck['t'])
@@ -1354,18 +1393,25 @@ def selftest():
                 stdout = None; returncode = 0
 
                 def __init__(self, *a, **k):
-                    self.t = ck['t']; started.append(int(ck['t'] - T0))
+                    self.t = ck['t']; started.append(int(ck['t'] - T0)); shards.append((os.path.basename((k.get('env') or {}).get('PLAYWRIGHT_JSON_OUTPUT_NAME') or '').replace('results_', '').replace('.json', ''), len(alive)))
+                    alive.append(self)
+
+                def _done(self):
+                    if self in alive:
+                        alive.remove(self)
 
                 def poll(self):
-                    return 0 if ck['t'] - self.t >= job_sec else None
+                    if ck['t'] - self.t >= job_sec:
+                        self._done(); return 0
+                    return None
 
                 def wait(self, timeout=None):
-                    return 0
-            g.update(time=types.SimpleNamespace(time=lambda: ck['t'], sleep=_sleep), subprocess=types.SimpleNamespace(Popen=_P, PIPE=None, STDOUT=None), ROOT=d, LOCK_DIR=ld,
+                    self._done(); return 0
+            g.update(time=types.SimpleNamespace(time=lambda: ck['t'], sleep=_sleep, strftime=keep['time'].strftime, gmtime=keep['time'].gmtime),subprocess=types.SimpleNamespace(Popen=_P, PIPE=None, STDOUT=None), ROOT=d, LOCK_DIR=ld,
                      _pid_alive=lambda p: p != 999, cfg_par=lambda: par, cfg_load=lambda: (80.0, 3072, 20), list_tests=lambda *a: list(tq),
-                     kinds=lambda m: {(t_[0], t_[2]): 'read' for t_ in tq}, predict_on=lambda: False, durations=lambda m: {}, take_accounts=lambda e, n, tag: ['u1', 'u2', 'u3', 'u4'][:n],
+                     kinds=lambda m: {(t_[0], t_[2]): ('read' if '(A' in t_[2] else 'write') for t_ in tq},predict_on=lambda: False, durations=lambda m: {}, take_accounts=lambda e, n, tag: ['u1', 'u2', 'u3', 'u4'][:n],
                      share_on=lambda e: False, _pump=lambda *a: None, merge_reports=lambda *a: None, rec_report=lambda *a: None, report_ok=lambda p: {})
-            sys.modules['run_verify'] = types.SimpleNamespace(load_now=lambda: (30.0, 9000))
+            sys.modules['run_verify'] = types.SimpleNamespace(load_now=lambda: (30.0, mem_now[0]))
             marks(T0); buf = io.StringIO()
             with contextlib.redirect_stdout(buf):
                 run('SSP0005', {}, ['_verify.spec.ts'], [], os.path.join(d, 'out'), d)
@@ -1388,6 +1434,21 @@ def selftest():
         chk('표식 갱신이 멈추면 90초 뒤 늘림', len(s_) == 4 and 285 <= s_[1] <= 305)
         s_, o = _sim(lambda t_: (_mark('SCP0028', t_), _mark('SSP0014', t_) if t_ >= T0 + 1000 else None), 9000)
         chk('30분은 표식마다 셈: 뒤에 온 표식은 그 표식을 처음 본 때부터 30분', len(s_) == 4 and 2800 <= s_[1] <= 2830)
+        # 2026-12-03 개선안 20261202174934_SELF(R346): 차례 단계 언어 줄 = 여유 메모리 기준을 넘을 때만 업무 데이터 줄과 같이 시작
+        tq.extend([('_verify.spec.ts', 'X 저장', '저장'), ('_verify.spec.ts', 'X 언어', '언어')])
+        vd5 = os.path.join(d, 'Doc', 'verify', 'SSP0005'); os.makedirs(vd5, exist_ok=True)
+        with open(os.path.join(vd5, 'e2e_test_kind.jsonl'), 'w', encoding='utf-8') as f:
+            f.write(json.dumps({'file': '_verify.spec.ts', 'title': '언어', 'phase': 'serial', 'write': True, 'urls': ['/api/user/session/lang-cd']}, ensure_ascii=False) + '\n')
+        sj_ = lambda: json.load(open(os.path.join(d, 'out', STATS_NAME), encoding='utf-8')).get('seq_workers')
+        w_mb_, res_ = cfg_mem(); need_ = max(3072, res_) + w_mb_
+        mem_now[0] = need_; _sim(lambda t_: None, 300)
+        sh_ = dict(shards)
+        chk('S5 메모리 기준 이상: 언어 줄을 업무 데이터 줄과 같이 시작(동시 2), 통계 seq_workers 2', sh_.get('serial') == 0 and sh_.get('serial_lang') == 1 and sj_() == 2)
+        mem_now[0] = need_ - 1; s_, o = _sim(lambda t_: None, 300)
+        sh_ = dict(shards)
+        chk('S5 메모리 모자람: 업무 데이터 줄이 끝난 뒤 언어 줄 시작(동시 1), 통계 seq_workers 1, 로그', sh_.get('serial') == 0 and sh_.get('serial_lang') == 0
+            and [x[0] for x in shards][-2:] == ['serial', 'serial_lang'] and sj_() == 1 and '언어 줄 1개는 업무 데이터 줄이 끝난 뒤 시작' in o)
+        mem_now[0] = 9000; del tq[4:]; os.remove(os.path.join(vd5, 'e2e_test_kind.jsonl'))
         for f in os.listdir(ld):
             os.remove(os.path.join(ld, f))
         ck['t'] = T0; _mark('SCP0028', T0 - 90); _mark('SSP0014', T0 - 91); _mark('SCP0005', 'x')

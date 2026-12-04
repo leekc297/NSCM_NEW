@@ -7,9 +7,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 227,
-  "at": "2026-12-02T05:51:29.272Z",
-  "user": "crjung",
+  "dur": 184,
+  "at": "2026-12-03T13:23:18.600Z",
+  "user": "minyonglee1",
   "test": "주 Bucket 입력 → 일자 배분(F9) — 사업부 기본 요일 1일 전량 · 주 합계 = 입력값 · 원복"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 613,
-  "at": "2026-12-02T05:51:29.296Z",
-  "user": "crjung",
+  "dur": 221,
+  "at": "2026-12-03T13:23:18.641Z",
+  "user": "minyonglee1",
   "test": "주 Bucket 입력 → 일자 배분(F9) — 사업부 기본 요일 1일 전량 · 주 합계 = 입력값 · 원복"
  }
 ]

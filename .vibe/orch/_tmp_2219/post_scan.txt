@@ -1,0 +1,1 @@
+[lockfacts_scan] 52화면 · L2 90 · L3 24 · L5 0 · L6 0 · 묶음 40개 · 예외 796 · L6 제외 603 → .vibe\orch\_tmp_2219\post_scan.json

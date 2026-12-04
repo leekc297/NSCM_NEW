@@ -2,6 +2,7 @@
 //   구조 개선안(L3)이 고친 원인을 서명으로 남긴다. 효력 뒤 그 서명이 다시 걸린 건수로 재발을 본다(L4 올림 교체는 단계 3).
 //   서명 = { rules: 사건 규칙(R14 등), funcs: 대상 함수 { file, fn }, events: 이벤트 조건 { type, noRunId, running } }
 //   events 조건: noRunId = 줄에 runId 없음, running = 그 시각 같은 창(wb) 또는 같은 화면에 끝 기록(chain.end) 없는 chain.start 가 있음
+//   events 조건 { type: 'overtook', kind } = 입장 추월(overtakes). 읽지 못한 조건 글 = unparsed(세지 않음)
 //   funcs 는 저장만 함(결함 절과 대조는 단계 3)
 'use strict';
 
@@ -18,15 +19,19 @@ function norm(x) {
     if (f && typeof f === 'object') { file = String(f.file || ''); fn = String(f.fn || ''); } else { const m = /^\s*([^:\s]+)\s*:\s*([A-Za-z_$][\w$.]*)\s*$/.exec(String(f)); if (m) { file = m[1]; fn = m[2]; } }
     file = file.replace(/\\/g, '/').split('/').pop(); if (!file || !fn) continue; const k = `${file}:${fn}`; if (seenF.has(k)) continue; seenF.add(k); funcs.push({ file, fn });
   }
-  const events = []; const seenE = new Set();
+  // 개선안 20261201231418_INC: 읽지 못한 조건 글은 unparsed 에 남김(세지 않음, 종전에는 흔적 없이 버림). 추월 조건 overtook = { type: 'overtook', kind } (글 'overtook admit' 또는 'overtook kind=admit')
+  const events = []; const seenE = new Set(); const unparsed = [];
   for (const e of (Array.isArray(x.events) ? x.events : [])) {
-    let o = null;
-    if (e && typeof e === 'object') o = { type: String(e.type || ''), noRunId: !!e.noRunId, running: !!e.running };
-    else { const s = String(e).trim(); const t = (/^([a-z][\w.]*)/.exec(s) || [])[1] || ''; o = { type: t, noRunId: /runId\s*없음|noRunId/i.test(s), running: /실행\s*중|running/i.test(s) }; }
-    if (!o.type) continue; const k = `${o.type}|${o.noRunId}|${o.running}`; if (seenE.has(k)) continue; seenE.add(k); events.push(o);
+    let o = null; let raw = '';
+    if (e && typeof e === 'object') { o = { type: String(e.type || ''), noRunId: !!e.noRunId, running: !!e.running }; if (o.type === 'overtook') o.kind = String(e.kind || ''); raw = JSON.stringify(e); }
+    else { const s = String(e).trim(); raw = s; const t = (/^([a-z][\w.]*)/.exec(s) || [])[1] || ''; o = { type: t, noRunId: /runId\s*없음|noRunId/i.test(s), running: /실행\s*중|running/i.test(s) };
+      if (t === 'overtook') { o = { type: t, kind: (/^overtook\s+(?:kind\s*=\s*)?([a-z][\w-]*)/.exec(s) || [])[1] || '' }; } }
+    if (!o.type) { if (raw && unparsed.length < 10 && !unparsed.includes(raw.slice(0, 200))) unparsed.push(raw.slice(0, 200)); continue; }
+    if (o.type === 'overtook') { o = { type: 'overtook', kind: o.kind || '' }; }
+    const k = o.type === 'overtook' ? `overtook|${o.kind}` : `${o.type}|${o.noRunId}|${o.running}`; if (seenE.has(k)) continue; seenE.add(k); events.push(o);
   }
   if (!rules.length && !funcs.length && !events.length) return null;
-  const out = { rules, funcs, events }; if (x.note) out.note = String(x.note).slice(0, 300); return out;
+  const out = { rules, funcs, events }; if (unparsed.length) out.unparsed = unparsed; if (x.note) out.note = String(x.note).slice(0, 300); return out;
 }
 
 /** 그 시각 실행 중 판정용: chain.start, chain.end 를 시각 순으로 보고 (ms, wb, screen) 에 열린 체인이 있는지 */
@@ -41,6 +46,23 @@ function runningAt(events) {
   };
 }
 
+/** 입장 추월: 먼저 대기를 시작한 화면이 아직 대기 중인데 늦게 시작한 다른 화면의 wait.end(gave_up false)가 먼저 나온 줄 목록.
+ *  대기 짝 = (src, pid, kind, screen). 끝 = wait.end 또는 wait.gone. 끝 기록 없는 대기는 max_sec(없으면 14400초)까지만 열린 것으로 봄. kind 빈 값 = 종류 무관(같은 종류끼리만 비교) */
+function overtakes(events, kind) {
+  const evs = (events || []).filter(e => e && (e.type === 'wait.start' || e.type === 'wait.end' || e.type === 'wait.gone') && Number.isFinite(e.ms) && (!kind || e.kind === kind)).sort((a, b) => a.ms - b.ms);
+  const key = e => `${e.src || ''}|${e.pid == null ? '' : e.pid}|${e.kind || ''}|${e.screen || ''}`;
+  const open = new Map(); const out = [];
+  for (const e of evs) {
+    const k = key(e);
+    if (e.type === 'wait.start') { open.set(k, e); continue; }
+    const s = open.get(k); open.delete(k);
+    if (e.type !== 'wait.end' || e.gave_up || !s) continue;
+    const by = [...open.values()].filter(o => o.kind === s.kind && (o.screen || '') !== (s.screen || '') && o.ms < s.ms && e.ms <= o.ms + (Number(o.max_sec) || 14400) * 1000);
+    if (by.length) out.push({ e, start: s, by });
+  }
+  return out;
+}
+
 /** 효력 뒤 재발 건수. o = { incidents: [{ rule, ms|at }], events: [events.jsonl 줄], sinceMs, untilMs } . 반환 { n, rules: { R14: n }, events: n, items } */
 function hits(sig, o) {
   const s = norm(sig); const res = { n: 0, rules: {}, events: 0, items: [] }; if (!s) return res;
@@ -53,8 +75,14 @@ function hits(sig, o) {
       for (const c of s.events) { if (e.type !== c.type) continue; if (c.noRunId && e.runId) continue; if (c.running && !run(t - 1, e.wb, e.screen, e.pid)) continue;
         // runId 없는 줄 앞뒤 2초 안에 같은 화면, 같은 pid 의 runId 있는 같은 종류 줄이 있으면 짝 줄(Workbench 창 중지 단추가 VMW 작업 체인을 runId 로 따로 기록, 2026-11-25 03:19 SCP0005 등 4건)이라 재발 아님
         if (c.noRunId && e.screen && evs.some(x => x.type === e.type && x.runId && x.screen === e.screen && (x.pid == null || e.pid == null || x.pid === e.pid) && Math.abs(msOf(x) - t) <= 2000)) continue; res.events++; res.n++; res.items.push({ kind: 'event', type: e.type, wb: e.wb, screen: e.screen || '', ms: t }); break; } }
+    // 추월 조건: wait.end 1줄당 1건(여러 화면을 앞질러도 1건). 조건 여러 개가 같은 줄을 잡으면 1번만 셈
+    const seenO = new Set();
+    for (const c of s.events.filter(x => x.type === 'overtook')) {
+      for (const ov of overtakes(evs, c.kind)) { const t = ov.e.ms; if (!(t >= since && t <= until) || seenO.has(ov.e)) continue; seenO.add(ov.e);
+        res.events++; res.n++; res.items.push({ kind: 'event', type: 'overtook', waitKind: ov.e.kind || '', screen: ov.e.screen || '', over: ov.by.map(b => b.screen || ''), ms: t }); }
+    }
   }
   return res;
 }
 
-module.exports = { norm, hits, runningAt };
+module.exports = { norm, hits, runningAt, overtakes };

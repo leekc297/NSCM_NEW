@@ -3,7 +3,7 @@
   "at": "2026-12-02T22:36:49+09:00",
   "ms": 1796218609621,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "tools/harness/prompts/examples n개 분류표 누락",
   "title": "tools/Harness/prompts/examples 39개 분류표 누락",
   "evidence": "Doc/vm_multi_project/p3/gate6_assets.json totals.roundtrip_missing_asset_file 39, 모두 tools/Harness/prompts/examples",
@@ -18,10 +18,140 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T12:26:22+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T12:26:38+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:25:20), 정의 정합 통과 · 백업 태그 20261203_self1226"
+    },
+    {
+      "at": "2026-12-03T12:26:42+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 12:30:48",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 3건 보관(지금 3건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-03T12:30:48+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 반영 전 12:28:55 files 564, diffCount 33 → 반영 뒤 12:29:57 files 603, diffCount 33, examples 39/39 일치. 분류표 확인: 1480행, 12열 이상 0, examples 39, (file,item_id) 중복 0, CR 1442→1481, LF 1442→1481. python tools/Harness/vibe_merge.py --compare --out %TEMP%: 'files 603 entries 1208 diffCoun · AI 편집만 되돌림(대상 파일 1개) · 원인 진단으로 넘김(반영 실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-03T12-26-44_20261202223649SELF_claude_orch.log",
+      "sec": 239,
+      "costUsd": 1.3953959999999996,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "Doc/vm_multi_project/p0/asset_class.csv"
+      ]
+    },
+    {
+      "at": "2026-12-03T12:33:03+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261203123302_SELF 로 다시 올림(자동 반영). 원인 검증 기대값 'diffCount 0' 이 틀림. 반영 결과(.vibe/orch/selfcheck/repair_20261202223649_SELF.json result.verify_items[0], 12:28:55 반영 전 → 12:29:57 반영 뒤)에서 files 564 → 603, diffCount 33 → 33 이고 33건은 반영 전후 같은 파일 목록(tools/Harness/verify/*.py 29건 whole-BASE, quick.json, user_checks.json, user_rules.json rows, vmo_work_areas.csv text-BASE-TPL)이다. 계층 사본(Doc/vm_multi_project/p3/manifest.json, tpl_draft, layers)이 원문보다 오래된 것이 원인이라 분류표 변경과 관계없음. 새로 넣은 examples 39행은 whole-PROJECT 39/39 일치, vibe_merge.py --compare diffCount 0. 반영은 맞았고 기대값만 대상 밖 상태에 걸려 있었음. 12:30:48 되돌림 뒤 12:32:42 측정 asset_class.csv prompts/examples 0"
+    },
+    {
+      "at": "2026-12-03 12:33:03",
+      "by": "VMO",
+      "what": "보관한 추가 항목 1건은 고친 안 20261203123302_SELF 에 포함됨(등록 안 함): 분할본 rules_hooks.csv에 examples 39행 없음"
+    },
+    {
+      "at": "2026-12-03 12:33:06",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261203123303_SELF, 20261203123304_SELF"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261202204508_SELF",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261202214435_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796268379491,
+  "autoFp": "f2ac4d0565",
+  "applyStartMs": 1796268402965,
+  "aiEndMs": 1796268644163,
+  "verifyJudge": {
+    "at": "2026-12-03T12:30:48+09:00",
+    "verified": false,
+    "text": "실패 1건",
+    "why": "실행한 항목 실패 1건(v1)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": false,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "fail",
+        "note": "python -u %TEMP%/vmo_rt_20261203/rt_build.py C:/Projects/NSCM --out %TEMP%/vmo_rt_20261203/{before,after}.json. 22:30:38 판 roundtrip.json 규칙과 같음(rows → text-BASE-TPL → whole-BASE → whole-PROJECT). 반영 전 12:28:55 'files 564 chosenSame 531 diffCount 33' → 반영 뒤 12:29:57 'files 603 chosenSame 570 diffCount 33'. files 564→603은 기대와 일치. diffCount 기대 0과 다름. 33건은 반영 전후 같은 파일 목록(diff files same set True)이고 계층 사본(manifest.json whole-BASE, manifest_tpl.json, layers rows)이 디스크 원문보다 오래된 파일임. 신규 examples 39행은 whole-PROJECT로 39/39 일치"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p0/asset_class.csv"
+    ],
+    "verify_result": "반영 전 12:28:55 files 564, diffCount 33 → 반영 뒤 12:29:57 files 603, diffCount 33, examples 39/39 일치. 분류표 확인: 1480행, 12열 이상 0, examples 39, (file,item_id) 중복 0, CR 1442→1481, LF 1442→1481. python tools/Harness/vibe_merge.py --compare --out %TEMP%: 'files 603 entries 1208 diffCount 0', whole 603/603, rows 5/5",
+    "note": "HP010 행 뒤에 HP011~HP049 39행 추가. INDEX.md는 화면 ID가 없어 1차 판정 PACK이었으나 NSCM 매핑표 767행에서 만든 건수 색인이라 PROJECT로 둠. 나머지 38개는 화면 ID, nscm 경로가 있어 PROJECT. 저장소 roundtrip.json은 대상 밖이라 덮어쓰지 않았고, 재측정 결과는 %TEMP%/vmo_rt_20261203/after.json에 둠. 원래 rt_build.py는 남아 있지 않아 같은 규칙으로 다시 만들었음. 걸린 시간 12:26:53~12:31. 가장 오래 걸린 단계는 임시 폴더 스크립트 검색(40초 제한에 걸려 끝까지 찾지 못함)",
+    "followups": [
+      {
+        "title": "왕복 diffCount 33 = 계층 사본이 원문보다 오래됨",
+        "evidence": "%TEMP%/vmo_rt_20261203/before.json diffs 33: tools/Harness/verify/*.py 29(whole-BASE), quick.json, user_checks.json, user_rules.json(rows), tools/Harness/rules/vmo_work_areas.csv(text-BASE-TPL). 22:30:38 이후 원문 sha256이 바뀐 파일 240",
+        "targets": [
+          "Doc/vm_multi_project/p3/base/",
+          "Doc/vm_multi_project/p3/manifest.json",
+          "Doc/vm_multi_project/p3/tpl_draft/",
+          "Doc/vm_multi_project/p3/layers/"
+        ],
+        "before_after": "계층 사본 33건이 원문과 다름 → 사본과 sha256 다시 만들어 diffCount 0",
+        "verify": "rt_build.py 재측정 diffCount 33 → 0 (12:29:57 측정)",
+        "rollback": "백업한 사본으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "roundtrip.json, gate6_assets.json 재생성",
+        "evidence": "저장소 roundtrip.json은 2026-12-02 22:30:38 판 files 564. gate6 totals.roundtrip_missing_asset_file 39",
+        "targets": [
+          "Doc/vm_multi_project/p3/roundtrip.json",
+          "Doc/vm_multi_project/p3/gate6_assets.json"
+        ],
+        "before_after": "files 564, missing 39 → files 603, missing 0",
+        "verify": "roundtrip.json files 603, gate6 roundtrip_missing_asset_file 0. 반영 전 미측정",
+        "rollback": "이전 판 파일 복원",
+        "impact": "fix"
+      },
+      {
+        "title": "분할본 rules_hooks.csv에 examples 39행 없음",
+        "evidence": "asset_class_parts/rules_hooks.csv에 HP001, HP010은 있고 prompts/examples 행은 0건",
+        "targets": [
+          "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv"
+        ],
+        "before_after": "examples 행 0 → HP011~HP049 39행",
+        "verify": "grep -c prompts/examples 0 → 39",
+        "rollback": "추가 행 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "restored": true,
+  "noWave": true,
+  "repair": {
+    "at": "2026-12-03T12:33:02+09:00",
+    "decision": "revise",
+    "cause": "검증 기대값 'diffCount 0' 이 틀림. 반영 결과(.vibe/orch/selfcheck/repair_20261202223649_SELF.json result.verify_items[0], 12:28:55 반영 전 → 12:29:57 반영 뒤)에서 files 564 → 603, diffCount 33 → 33 이고 33건은 반영 전후 같은 파일 목록(tools/Harness/verify/*.py 29건 whole-BASE, quick.json, user_checks.json, user_rules.json rows, vmo_work_areas.csv text-BASE-TPL)이다. 계층 사본(Doc/vm_multi_project/p3/manifest.json, tpl_draft, layers)이 원문보다 오래된 것이 원인이라 분류표 변경과 관계없음. 새로 넣은 examples 39행은 whole-PROJECT 39/39 일치, vibe_merge.py --compare diffCount 0. 반영은 맞았고 기대값만 대상 밖 상태에 걸려 있었음. 12:30:48 되돌림 뒤 12:32:42 측정 asset_class.csv prompts/examples 0",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-03T12-32-00_claude_orch.log",
+    "costUsd": 0.5243161000000001,
+    "sec": 62
+  },
+  "supersededBy": "20261203123302_SELF"
 }

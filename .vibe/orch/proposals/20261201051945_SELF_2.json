@@ -3,7 +3,7 @@
   "at": "2026-12-01T05:19:45+09:00",
   "ms": 1796069985693,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "사유가 풀린 승인 대기 안의 옛 why 갱신",
   "title": "사유가 풀린 승인 대기 안의 옛 why 갱신",
   "evidence": "tools/VibeManager/orch-improve.js:852 는 빠진 안의 사유만 적음. 준비 확인을 통과하고 차례를 기다리는 안에는 옛 사유가 남음",
@@ -53,7 +53,56 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 프로젝트 진행 경로(BATCH JOB, 반영) → 지금 BATCH JOB B20261203_045209 에 더함"
+    },
+    {
+      "at": "2026-12-03T22:49:27+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T22:49:40+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 70개 파일 통과, 시험 198/198개 파일 통과(PASS 4809, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 22:49:10), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261203_self2249"
+    },
+    {
+      "at": "2026-12-03T22:49:46+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T22:52:31+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 70개 파일 통과, 시험 198/198개 파일 통과(PASS 4810, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-improve.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-03T22:52:31+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 22:50:11 반영 전: node --check CHECK_OK, t_apply_stale_code ALL PASS(PASS 19). 22:51:00 반영 뒤: node --check CHECK_OK, t_apply_stale_code ALL PASS(PASS 20) 중 'PASS (5) 고르지 않은 준비된 승인 = why 반영 차례 대기 · tries 2 · 상태 pending {\"q1w\":{\"why\":\"반영 차례 대기\",\"tries\":2}}'. python tools/Docs/doc_style.py tool · 변경 8개 파일 · 대상 목록 밖 변경 6개: Doc/verify/SSP0046/_test_timing.jsonl, Doc/verify/SSP0046/e2e/load_samples.csv, Doc/verify/SSP0046/e2e_test_kind.jsonl, Doc/e2e/_run.acct.11512.json, Doc/verify/SSP0046/calls/eg_auth_Insert_그룹_차단_Sort_유지_선택_행_위_병합_그룹_위_0.json, Doc/verify/SSP0046/eg/auth/e2e.json",
+      "log": ".vibe\\logs\\2026-12-03T22-49-47_claude_orch.log",
+      "sec": 85,
+      "costUsd": 0.8227496999999999,
+      "files": [
+        "Doc/verify/SSP0046/_test_timing.jsonl",
+        "Doc/verify/SSP0046/e2e/load_samples.csv",
+        "Doc/verify/SSP0046/e2e_test_kind.jsonl",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_apply_stale_code.js",
+        "Doc/e2e/_run.acct.11512.json",
+        "Doc/verify/SSP0046/calls/eg_auth_Insert_그룹_차단_Sort_유지_선택_행_위_병합_그룹_위_0.json",
+        "Doc/verify/SSP0046/eg/auth/e2e.json"
+      ]
+    },
+    {
+      "at": "2026-12-04T00:00:50+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-03T23:59:10+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261130154212_SELF",
@@ -94,5 +143,54 @@
     "tools/VibeManager/test/t_preflight_newfile.js",
     "tools/VibeManager/test/t_run_end.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796305764295,
+  "autoFp": "543b9a6c3f",
+  "applyStartMs": 1796305786242,
+  "aiEndMs": 1796305872412,
+  "verifyJudge": {
+    "at": "2026-12-03T22:51:17+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 70개 파일 통과, 시험 198/198개 파일 통과(PASS 4810, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261203_self2249",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-improve.js"
+  ],
+  "appliedMs": 1796305951068,
+  "synced": [
+    "orch-improve.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/orch-improve.js → CHECK_OK(반영 전, 반영 뒤 같음). node tools/VibeManager/test/t_apply_stale_code.js → 반영 전 ALL PASS(PASS 19줄) → 반영 뒤 ALL PASS(PASS 20줄, 새 (5)항 PASS). 새 줄을 끄고 돌리면 (5) FAIL(why 옛 사유 그대로, tries 1), 다시 켜면 PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-improve.js",
+      "tools/VibeManager/test/t_apply_stale_code.js"
+    ],
+    "verify_result": "2026-12-03 22:50:11 반영 전: node --check CHECK_OK, t_apply_stale_code ALL PASS(PASS 19). 22:51:00 반영 뒤: node --check CHECK_OK, t_apply_stale_code ALL PASS(PASS 20) 중 'PASS (5) 고르지 않은 준비된 승인 = why 반영 차례 대기 · tries 2 · 상태 pending {\"q1w\":{\"why\":\"반영 차례 대기\",\"tries\":2}}'. python tools/Docs/doc_style.py tools/VibeManager/orch-improve.js --quiet → 'orch-improve.js | 문장 230 | 위반 0' (반영 전 0 → 반영 뒤 0)",
+    "note": "pumpApprovals 에서 pick 을 정한 뒤 waitL(waitBlock 빈 값인 안) 중 pick 이 아닌 안에 noteSkipped(p, '반영 차례 대기') 를 부름. noteSkipped 가 사유가 같으면 저장하지 않으므로 바뀔 때만 저장함. 시험에 (5)항 추가, 시험 안은 끝에 반려로 정리함. targets 중 나머지 test 파일은 고칠 곳이 없어 손대지 않음. 실행 걸린 시간 약 1분(22:50:11 → 22:51:00)"
+  },
+  "snap": "prop_20261201051945_SELF_2",
+  "effectiveMs": 1796309950460,
+  "effectiveAt": "2026-12-03T23:59:10+09:00"
 }

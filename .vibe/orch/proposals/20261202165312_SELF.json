@@ -3,7 +3,7 @@
   "at": "2026-12-02T16:53:12+09:00",
   "ms": 1796197992753,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "sn|newdet|batchjobstall",
   "title": "사용자 지적 감지기 추가 U43 batchJobStall: VMO BATCH JOB 이 다음 항목으로 넘어가지 않고 상단 사용자판단 상자가 작아 글자가 보이지 않음",
   "evidence": "사용자 지적(2026-12-02T15:21:47+09:00) \"VMO의 BATCH JOB 이 다음 스텝으로 진행이 되지 않고 있습니다. 그리고 VMO 상단에 사용자판단이 글자가 보이지 않도록 작은 BOX 로 보입니다. 원인확인 및 보완해주세요\"",
@@ -36,7 +36,51 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T10:04:09+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T10:34:18+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 177/179개 파일 통과(PASS 4257, FAIL 6)(시험 다시 잼: 앞 S2 도중 변경(VM 파일 변경)), 정의 정합 통과, 문장 규칙 위반 0, 점검 도중 VM 파일이 계속 바뀜(3회), 재측정 필요 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261203_self1004"
+    },
+    {
+      "at": "2026-12-03T10:34:23+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T11:07:55+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 180/180개 파일 통과(PASS 4302, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js"
+    },
+    {
+      "at": "2026-12-03T11:07:55+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 10:39 반영 전: t_orch_usercheck.js PASS 470 ALL PASS, doc_style 'orch-usercheck.js | 문장 281 | 위반 0'. 2026-12-03 10:45 반영 뒤: node --check orch-usercheck.js, t_orch_usercheck.js 오류 없음, t_orch_usercheck.js PASS 480 FAIL 0 ALL PASS, doc_style 'orch-usercheck.js | 문장 290 | 위반 0 | 제외 1'(0 → 0). · 변경 13개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/orch-usercheck.js.style.csv, tools/VibeManager/orch-jarvis.js, .claude/launch.json",
+      "log": ".vibe\\logs\\2026-12-03T10-34-24_20261202165312SELF_claude_orch.log",
+      "sec": 743,
+      "costUsd": 1.3449421999999998,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/e2e/specs/_verify.spec.ts",
+        "Doc/e2e/specs/eg_popup.spec.ts",
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "Doc/vm_multi_project/p0/asset_class.csv",
+        "Doc/vm_multi_project/p0/consumers.csv",
+        "Doc/vm_multi_project/p0/factpack_v1.json",
+        "tools/VibeManager/orch-jarvis.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        ".claude/launch.json",
+        "_artifacts/_tmp/vmo_213330_after.py",
+        "_artifacts/_tmp/vmo_213330_diff.py"
+      ]
+    }
+  ],
   "self": true,
   "check": "S13",
   "selfKey": "S13|U43",
@@ -59,5 +103,51 @@
     "tools/VibeManager/test/t_u33_consult.js",
     "tools/VibeManager/test/t_usercheck_u17_u28.js"
   ],
-  "waitNote": "앞 차례 대기: 20261202175604_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796259845757,
+  "autoFp": "3606f64a56",
+  "applyStartMs": 1796261663018,
+  "verifyJudge": {
+    "at": "2026-12-03T10:46:51+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 180/180개 파일 통과(PASS 4302, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 점검 도중 VM 파일 변경으로 1회 다시 잼"
+  },
+  "selfTag": "20261203_self1004",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1796263675778,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager 반영 전 PASS 470 ALL PASS → 반영 뒤 PASS 480 FAIL 0 ALL PASS. 새 감지기 U43 표본 10건(실패 표본 2건: '남은 항목 + 마지막 끝 6분 + 시작 기록 없음 = 실패 1', '목록 밖 반영 기록은 시작 아님 + 자가진단 기록을 대기 사유로 = 실패 1' / 통과 표본 8건: 4분, 반영 중, 반영 시작 3분 전, 반영 기록 2분 전, 멈춤, 다 끝남, 단계 plan, batchMode false) PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "2026-12-03 10:39 반영 전: t_orch_usercheck.js PASS 470 ALL PASS, doc_style 'orch-usercheck.js | 문장 281 | 위반 0'. 2026-12-03 10:45 반영 뒤: node --check orch-usercheck.js, t_orch_usercheck.js 오류 없음, t_orch_usercheck.js PASS 480 FAIL 0 ALL PASS, doc_style 'orch-usercheck.js | 문장 290 | 위반 0 | 제외 1'(0 → 0).",
+    "note": "12-03 09:08 개선안 20261203043317_SELF 가 U43, U44 를 active 로 바꾸고 batchJobStall 을 batchStepStall(U46) 에 연결했으나, U46 은 batch.json 없음, 항목 다 끝난 뒤 마무리 없음만 판정함. 이번 개선안의 판정(run 단계, 남은 항목 있음, 다음 항목 시작 기록 5분 없음, 대기 사유 기록)이 없어 batchJobStall 을 독립 감지기로 구현함(key S13|U43|<BATCH JOB id>, U43, U44 1건으로 묶음). 시작 기록 = 목록 안 status applying(게이트 검사 동안 유지, orch-improve.js:787~855), applyStartMs, selfcheck.autoapply. user_checks.json U43 은 이미 active 라 고치지 않음. 상단 사용자판단 상자 크기는 개선안 targets 밖이라 고치지 않음(user_checks.json U43 why 에 R2 와 같은 규칙으로 적혀 있음). 전체 시험 run_all.js 는 지시대로 실행 안 함."
+  },
+  "snap": "prop_20261202165312_SELF"
 }

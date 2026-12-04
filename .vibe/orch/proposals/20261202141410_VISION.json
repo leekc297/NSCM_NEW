@@ -3,13 +3,14 @@
   "at": "2026-12-02T14:14:10+09:00",
   "ms": 1796188450378,
   "source": "vision",
-  "status": "pending",
+  "status": "applied",
   "sig": "컨설팅 작업 목록 끝 보고를 화면 결과로 요약 done 실패 n 실패 n/n",
   "title": "컨설팅: 작업 목록 끝 보고를 화면 결과로 요약('done · 실패 1' → '실패 1/1')",
   "evidence": "events.jsonl 14727 job.end status done, counts fail 1. orch-afterwork.js:35 가 '끝(${e.status} · 실패 N)' 으로 영어 상태 코드를 씀. job-runner.js:323 은 결과와 관계없이 running 을 done 으로 바꿈. 컨설팅 요청 주제 문장에도 '끝(done · 실패 1)' 로 들어옴. frontend-design 기준: 사용자가 이해하는 이름, 일관된 용어",
   "targets": [
     "tools/VibeManager/orch-afterwork.js",
-    "tools/VibeManager/test/t_afterwork_joblabel.js"
+    "tools/VibeManager/test/t_afterwork_joblabel.js",
+    "tools/VibeManager/test/t_orch_afterwork.js"
   ],
   "before_after": "전: '작업 목록 🔎 CheckList 전체기능 재점검 끝(done · 실패 1)' → 후: '작업 목록 🔎 CheckList 전체기능 재점검 끝(실패 1/1)', 섞이면 '끝(성공 2, 실패 1 / 3)', 취소는 '끝(취소)'. job.status 값과 job-runner.js 동작은 바꾸지 않음(표시만)",
   "verify": "반영 때: node tools/VibeManager/test/t_afterwork_joblabel.js(전부 실패, 섞임, 전부 성공, 취소 4갈래), node tools/VibeManager/test/run_all.js. 반영 뒤: 다음 작업 목록 끝의 consult.request topic 문장 확인",
@@ -19,10 +20,136 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T13:22:58+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T13:22:58+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 1개 더함: tools/VibeManager/test/t_orch_afterwork.js"
+    },
+    {
+      "at": "2026-12-03T13:24:59+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 13:18:46), 정의 정합 통과, 문장 규칙 위반 3, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1323"
+    },
+    {
+      "at": "2026-12-03T13:25:05+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T13:38:14+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 186/186개 파일 통과(PASS 4402, FAIL 0), 정의 정합 통과, 문장 규칙 위반 3 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-afterwork.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-03T13:38:14+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v2 반영 뒤: 다음 작업 목록 끝의 consult.request topic 문장 확인 (다음 작업 목록이 끝나야 consult.request topic 문장을 볼 수 있음(시간 경과 필요). 같은)"
+    },
+    {
+      "at": "2026-12-03T13:38:14+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건, 실행 못 함 1건. 2026-12-03 13:26:25 반영 전: t_afterwork_joblabel 7건 FAIL(SOME FAIL), t_orch_afterwork ALL PASS, doc_style orch-afterwork.js 위반 0 → 2026-12-03 13:26:50 반영 뒤: node --check orch-afterwork.js SYNTAX_OK, t_afterwork_joblabel ALL PASS(7건), t_orch_afterwork ALL PASS(12건), python tools/Docs/doc_style.py tools · 변경 12개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-jarvis.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-03T13-25-06_20261202141410VISION_claude_orch.log",
+      "sec": 133,
+      "costUsd": 0.7480979,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "Doc/_doc_style/orch-jarvis.js.style.csv",
+        "Doc/vm_multi_project/p1/constants_scope.csv",
+        "tools/VibeManager/orch-afterwork.js",
+        "tools/VibeManager/orch-dict.js",
+        "tools/VibeManager/orch-jarvis.js",
+        "tools/VibeManager/orch-recursig.js",
+        "tools/VibeManager/package.json",
+        "tools/VibeManager/server-service.js",
+        "tools/VibeManager/test/t_orch_afterwork.js",
+        "tools/VibeManager/test/t_orch_ladder.js",
+        "tools/VibeManager/test/t_afterwork_joblabel.js"
+      ]
+    },
+    {
+      "at": "2026-12-03T14:55:26+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-03T14:53:51+09:00"
+    }
+  ],
   "newFiles": [
     "tools/VibeManager/test/t_afterwork_joblabel.js"
   ],
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796271758404,
+  "autoFp": "2abeaf9635",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_afterwork.js"
+  ],
+  "applyStartMs": 1796271905327,
+  "aiEndMs": 1796272038984,
+  "postChecks": [
+    {
+      "n": 2,
+      "text": "반영 뒤: 다음 작업 목록 끝의 consult.request topic 문장 확인",
+      "why": "다음 작업 목록이 끝나야 consult.request topic 문장을 볼 수 있음(시간 경과 필요). 같은 문장은 시험의 topicOf 출력에서 '작업 목록 CheckList 끝(실패 1/1)' 로 확인함",
+      "status": "open",
+      "at": "2026-12-03T13:27:25+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-03T13:27:25+09:00",
+    "verified": true,
+    "text": "실행 통과 1건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 186/186개 파일 통과(PASS 4402, FAIL 0), 정의 정합 통과, 문장 규칙 위반 3 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼"
+  },
+  "selfTag": "20261203_self1323",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-afterwork.js"
+  ],
+  "appliedMs": 1796272694525,
+  "synced": [
+    "orch-afterwork.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_afterwork_joblabel.js: 반영 전 7건 FAIL(SOME FAIL, '끝(done · 실패 1)') → 반영 뒤 7건 PASS(ALL PASS, 전부 실패 '끝(실패 1/1)', 섞임 '끝(성공 2, 실패 1 / 3)', 전부 성공 '끝(성공 3/3)', 취소 '끝(취소)'). node tools/VibeManager/test/t_orch_afterwork.js 반영 뒤 12건 PASS(ALL PASS). run_all.js 는 실행하지 않음: 같은 묶음의 다른 안 편집이 섞여 묶음 마지막에 VMO 게이트가 1회 실행한다는 지시를 따름"
+      },
+      {
+        "n": 2,
+        "result": "blocked",
+        "note": "다음 작업 목록이 끝나야 consult.request topic 문장을 볼 수 있음(시간 경과 필요). 같은 문장은 시험의 topicOf 출력에서 '작업 목록 CheckList 끝(실패 1/1)' 로 확인함"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-afterwork.js",
+      "tools/VibeManager/test/t_afterwork_joblabel.js",
+      "tools/VibeManager/test/t_orch_afterwork.js"
+    ],
+    "verify_result": "2026-12-03 13:26:25 반영 전: t_afterwork_joblabel 7건 FAIL(SOME FAIL), t_orch_afterwork ALL PASS, doc_style orch-afterwork.js 위반 0 → 2026-12-03 13:26:50 반영 뒤: node --check orch-afterwork.js SYNTAX_OK, t_afterwork_joblabel ALL PASS(7건), t_orch_afterwork ALL PASS(12건), python tools/Docs/doc_style.py tools/VibeManager/orch-afterwork.js --quiet 'orch-afterwork.js | 문장 8 | 위반 0 |'(위반 0 → 0)",
+    "note": "jobResult 의 묶음 기준: 성공 = 화면 상태 done, warn(옛 ok 키 포함). 실패 = fail. 사람 확인 필요 = hold. 건너뜀 = skip. 중지 = cancel. 나머지는 미완료. job.status 가 stopped, cancel 이거나 화면 전부가 cancel 이면 '취소'. 화면 0개는 '화면 0'. job.status 와 job-runner.js 는 바꾸지 않음. 전체 시험 run_all.js 는 묶음 지시에 따라 실행하지 않음"
+  },
+  "snap": "prop_20261202141410_VISION",
+  "effectiveMs": 1796277231329,
+  "effectiveAt": "2026-12-03T14:53:51+09:00"
 }

@@ -1,0 +1,23 @@
+{
+  "pack": "mssql",
+  "axis": "asisDb",
+  "label": "AS-IS DB(MSSQL)",
+  "contract_version": "v1",
+  "contract_ref": "tools/packs/contract_v1.json",
+  "provides": ["asisDb"],
+  "requires": ["pyodbc"],
+  "requires_note": "pyodbc 가 없으면 tools/DbConn/dbconn.py connect 가 pymssql 로 접속함",
+  "entry": "contract.py",
+  "selftest": "selftest.py",
+  "nscm_impl": "tools/DbConn/dbconn.py(resolve, describe, connect, mask) + tools/DbConn/dbconn.json 접속 이름 asis",
+  "default_profile": "asis",
+  "write": false,
+  "functions": {
+    "connect": "dbconn.connect(profile, write=False). 접속 종류가 mssql 이 아니면 ValueError",
+    "listObjects": "sys.objects 조회(SELECT). type = SP, TABLE, VIEW, FUNCTION",
+    "spSource": "sys.sql_modules 조회(SELECT). 원문 없으면 null(미검증)",
+    "execLog": "Doc/asislive/<화면ID>/run_*/calls.json(AS-IS 실측 asis_live_run.py 가 DbProfile 로그에서 만든 호출 기록) 읽기. overlap.json 있는 폴더는 뺌. 기록 없으면 null(미검증)"
+  },
+  "written_at": "2026-12-04",
+  "proposal": "20261204080742_SELF"
+}

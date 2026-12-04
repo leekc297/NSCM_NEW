@@ -53,6 +53,8 @@ function list(limit) {
   const out = []; for (const n of names.slice(0, limit || 200)) { const j = readJson(path.join(incDir, n), null); if (j) { j.file = path.join(incDir, n); out.push(j); } }
   return out;
 }
+/** 사건 전체(이름 자르기 없음). 화면에 보낼 행과 감지기 원본이 같은 목록에서 고름(개선안 20261202091416_SELF, orch-viewlist.js) */
+function listAll() { return list(Number.MAX_SAFE_INTEGER); }
 function get(id) { return readJson(path.join(incDir, `${id}.json`), null); }
 function save(inc) { return writeJson(path.join(incDir, `${inc.id}.json`), inc); }
 /** 사건에 조치 기록 추가 · 상태 변경(open | acting | resolved | need-user | closed) */
@@ -424,6 +426,8 @@ function timeoutBurstCheck(snap) {
   }
 }
 /** 화면 FE 페이지 폴더의 ts, tsx 를 FE 개발 서버에 변환 요청해 오류가 나는 첫 파일을 돌려준다. { file, msg } 또는 null(오류 없음 · 서버 꺼짐 · 폴더 모름) */
+// 개선안 20261204105005_SELF: 프로젝트 값(공용 파일 받기 도구, 서버 포트)은 orch-dict.js pack(팩 계약 함수)에서 읽음. 못 읽으면 NSCM 값
+const packVal = (k, d) => { try { const v = require('./orch-dict').pack[k](root); return v === null || v === undefined || v === '' ? d : v; } catch (e) { errlog.note('orch-watch', `pack ${k}`, e); return d; } };
 async function feCompileError(screen) {
   let feUrl = 'http://127.0.0.1:5173'; try { feUrl = JSON.parse(fs.readFileSync(path.join(root, 'tools', 'E2E', 'e2e.config.json'), 'utf8').replace(/^\uFEFF/, '')).feUrl || feUrl; } catch { /* 설정 없음 = 기본 주소 */ }
   const dir = pageDirOf(root, screen); if (!dir) return null;
@@ -487,6 +491,8 @@ async function feCpuCheck(snap, nowMs) {
     raise('R16', { notice: true, screen: '', sig, title: `FE 개발 서버 CPU 높음. 5173 코어 ${m[1] || '90 이상'}%`, detail: '실행 중 체인이 없는데 5분 간격 두 번 코어 90% 이상. 파일 감시 알림 반복 가능(감시 중인 폴더가 지워짐). 환경설정에서 FE 재기동 또는 감시 폴더 확인', evidence: { port: 5173, pid: m[2] ? Number(m[2]) : null, core_pct: m[1] ? Number(m[1]) : null } });
   } catch (ex) { errlog.note('orch-watch', 'feCpuCheck', ex); } finally { fe.busy = false; }
 }
+let hostLag = null; try { hostLag = require('./host-lag'); } catch { hostLag = null; } // 2026-12-03 멈춤 기록(host-lag.js): 이 작업 이름을 멈춘 구간 기록에 남김
+const lag = (n, fn) => (hostLag ? hostLag.wrap(n, fn) : fn());
 function tick() {
   try {
     { const now = Date.now(); const ts = Math.max(5, cfg.tickSec || 30) * 1000; if (lastTickMs && now - lastTickMs > Math.max(120000, ts * 4)) noteSuspend(lastTickMs + ts, now); lastTickMs = now; }
@@ -509,7 +515,7 @@ function tick() {
       const n = openFailCount(path.join(root, pr.log)); if (n < cfg.openFailRepeat) continue;
       seenOnce.add(k13); const scr = pr.screen;
       feCompileError(scr).then(fe => { raise('R13', { screen: scr, sig: `R13|${scr}`, title: `화면 진입 실패 반복. ${scr} ${n >= 999 ? '진입 확인에서 열리지 않음' : n + '회'}${fe ? ' (FE 변환 오류)' : ''}`, detail: fe ? `FE 개발 서버 변환 오류: ${fe.file}
-${fe.msg}` : 'FE 변환 오류 없음. 메뉴 권한, BE 상태, 계정 순으로 확인', evidence: { log: pr.log, pid: pr.pid, count: n, fe: fe || null, fix: fe && /Failed to resolve import/.test(fe.msg) ? `python tools/CommonSync/screen_sync.py ${scr}` : '' } }); }).catch(e => errlog.note('orch-watch', 'R13', e));
+${fe.msg}` : 'FE 변환 오류 없음. 메뉴 권한, BE 상태, 계정 순으로 확인', evidence: { log: pr.log, pid: pr.pid, count: n, fe: fe || null, fix: fe && /Failed to resolve import/.test(fe.msg) ? `python ${packVal('screenSync', 'tools/CommonSync/screen_sync.py')} ${scr}` : '' } }); }).catch(e => errlog.note('orch-watch', 'R13', e));
     }
     try { timeoutBurstCheck(snap); } catch (ex) { errlog.note('orch-watch', 'R17', ex); }
     for (const pr of snap.procs) {
@@ -670,11 +676,11 @@ function init(p, opts) {
   serverSvc = (opts && opts.serverSvc) || null;
   errlog.init(p.vibeDir || path.join(p.root, '.vibe'));
   loadCfg(); state.init(p); state.on(onEvent);
-  timer = setInterval(tick, Math.max(5, cfg.tickSec) * 1000);
+  timer = setInterval(() => lag('VMO 감시 tick', tick), Math.max(5, cfg.tickSec) * 1000);
   if (!(opts && opts.noReloadSweep)) for (const d of [5000, 60000]) { const h = setTimeout(reloadSweep, d); if (h.unref) h.unref(); } // 이전 창이 닫히며 남긴 사건 정리
 }
 function dispose() { if (timer) { clearInterval(timer); timer = null; } started = false; }
 
 function health() { return { started, lastTickMs, initMs, tickSec: Math.max(5, cfg.tickSec) }; }
 
-module.exports = { _fe: fe, _feCpuCheck: feCpuCheck, _noteSuspend: noteSuspend, _awakeSec: awakeSec, _stopWatch: stopWatch, _stoppedRuns: stoppedRuns, runStopped,reloadCause, reloadSweep, RELOAD_KO, STALE_EVENT_MS, markUserStop, userStopped, feCompileError, openFailCount, timeoutBurst, pushCause, pushInfoOf, needUserTop, markShown, init, dispose, on, list, get, update, raise, tick, onEvent, health, TITLE, DEF };
+module.exports = { _fe: fe, _feCpuCheck: feCpuCheck, _noteSuspend: noteSuspend, _awakeSec: awakeSec, _stopWatch: stopWatch, _stoppedRuns: stoppedRuns, runStopped,reloadCause, reloadSweep, RELOAD_KO, STALE_EVENT_MS, markUserStop, userStopped, feCompileError, openFailCount, timeoutBurst, pushCause, pushInfoOf, needUserTop, markShown, init, dispose, on, list, listAll, get, update, raise, tick, onEvent, health, TITLE, DEF };

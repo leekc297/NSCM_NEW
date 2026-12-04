@@ -56,7 +56,24 @@
 | steps.json | 10 | 10 | 없음 |
 | run_all(4.3절 게이트 1) | 138 | 154 | 138 = 11-30 10:32 기록. VMO 반영 전 게이트 12-02 12:50:55 측정 154/154파일, PASS 3564, FAIL 0. P1 게이트 1 기준값을 어느 쪽으로 둘지 확인 필요 |
 
-- 플랜 1.1절 고정 값 표와 nscm_constants.csv 파일 수: tools/VibeManager 는 nscm-fe·be 69, GSCM 16, 절대 경로 16 일치, DB 이름 11 → 12, 화면 ID 104 → 109. tools/Harness 는 nscm-fe·be 44 → 90, GSCM 54 → 112, DB 이름 48 → 122, 화면 ID 223 → 452. 차이 원인 미확인(검색 패턴, 대상 확장자 비교 안 함)
+- 플랜 1.1절 고정 값 표와 nscm_constants.csv 파일 수 대조(2026-12-03 재집계). 칸 값 = 플랜 → csv, 같으면 한 값
+
+| 폴더 | 파일 수 | nscm-fe·be | GSCM | 절대 경로 | DB 이름 | 화면 ID | 계정(csv 만) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| tools/VibeManager | 231 → 148 | 69 | 16 | 16 | 11 → 12 | 104 → 109 | 10 |
+| tools/Harness | 348 → 524 | 44 → 90 | 54 → 112 | 10 → 11 | 48 → 122 | 223 → 452 | 29 |
+| tools/E2E | 128 → 110 | 51 | 7 | 3 | 6 → 7 | 77 → 80 | 9 |
+| tools/AsisFacts | 69 → 18 | 0 | 8 → 7 | 24 → 8 | 2 → 3 | 9 → 14 | 5 |
+| tools/AsisLive | 37 → 19 | 0 | 9 | 0 | 0 → 1 | 16 | 2 |
+| tools/DbConn | 25 → 27 | 1 | 1 | 7 | 11 | 20 → 22 | 3 |
+| tools/Docs | 20 → 15 | 7 | 5 | 0 | 6 | 9 → 12 | 0 |
+| tools/CommonSync | 4 | 4 | 0 | 1 | 0 | 2 | 0 |
+| .claude/hooks | 14 → 11 | 6 | 0 | 5 | 1 | 2 → 4 | 0 |
+| 합계(csv) | 876 | 228 | 157 | 51 | 163 | 711 | 58 |
+
+- 집계 범위: nscm_constants.csv 15,830행, 파일 876개(.bak 0). 확장자 py 450, js 191, md 67, ts 50, csv 47, json 20, ps1 16, html 11, cs 8, cmd 6, sql 4, txt 3, sh 2, tsv 1. 칸별 값 = 폴더, 값 종류(폴더 이름은 세부 FEBE, GSCM)별 서로 다른 파일 수
+- '파일 수' 열의 플랜 값 = 폴더 전체 파일 수, csv 값 = 고정 값이 1곳 이상 든 파일 수. 기준이 달라 차이로 보지 않음
+- 플랜 1.1절 수치의 검색 패턴, 대상 확장자, .bak 포함 여부는 플랜에 기록 없음. nscm_constants.csv 를 만든 검색 패턴도 결과 폴더에 없음. 차이 원인 미확인
 - 플랜 1.3절 'Fact Pack CSV(446화면)' 실측 = 화면 폴더 445 + `_index.csv` 1
 
 ### 3.3 위치와 조건
@@ -83,7 +100,7 @@
 - 게이트 4, 5(화면 3개 Fact Pack, 원장 재생성 전후 비교)는 P0 에서 재생성 안 함. 기준값만 저장
 - .claude/settings.json 에 등록된 실행 hook 수
 - asset_class 부분표 2(tobe_rule_registry 357행) 확인 필요 칸 미기재. BASE-TPL 기준을 쓰면 59행이 더해짐
-- 플랜 1.1절 수치와 nscm_constants.csv 파일 수 차이 원인
+- 플랜 1.1절 수치와 nscm_constants.csv 파일 수 차이 원인. 수치 대조표는 3.2절, 플랜 수치의 검색 기준은 기록 없음
 - PowerBuilder 2025 가 저장할 때 쓰는 판 표시 값(2025 미설치). samwon_erp_export.zip 내용
 - SAMWON 도구의 한글 테이블명, 컨트롤명 잘림 건수. 도구 재실행 결과와 저장소 JSON 일치 여부
 
@@ -103,4 +120,4 @@
 
 - 13:05:28 검사에서 p0 밖 변경 3건으로 GATE_PASS 미작성. 사용자가 통과로 판정함
 - tools/VibeManager/user_checks.json, user_rules.json: 11:37 사용자 지시 기록(U40, R340). P0 산출 아님
-- Doc/_doc_style/samwon_tool_review.md.style.csv: P0 항목 16 문장 규칙 검사 결과 파일. 결과 파일 7종에 영향 없음
+- Doc/vm_multi_project/p0/_doc_style/samwon_tool_review.md.style.csv(12-03 07:55 p0 폴더로 이동): P0 항목 16 문장 규칙 검사 결과 파일. 결과 파일 7종에 영향 없음

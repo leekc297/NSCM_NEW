@@ -116,7 +116,12 @@ def asis_of(mid):
         G['asis_map'] = {}
         for r in rcsv(os.path.join(ROOT, 'tools', 'Harness', 'rules', 'map_screen.csv')):
             G['asis_map'].setdefault((r.get('tobe_id') or '').upper(), (r.get('asis_id') or '').upper())
-    return G['asis_map'].get(mid.upper()) or mid
+    if 'asis_split' not in G:   # 2026-12-03 개선안 20261201125323_SELF: ui_design_split.csv asis_id 를 먼저 봄(run_verify.asis_of 순서)
+        G['asis_split'] = {}
+        for r in rcsv(os.path.join(ROOT, 'tools', 'Harness', 'rules', 'ui_design_split.csv')):
+            if (r.get('asis_id') or '').strip():
+                G['asis_split'].setdefault((r.get('id') or '').strip().upper(), r['asis_id'].strip().upper())
+    return G['asis_split'].get(mid.upper()) or G['asis_map'].get(mid.upper()) or mid
 
 
 class Screen:

@@ -28,7 +28,7 @@ const watchM = () => D.watch || mod('orch-watch'); const stateM = () => D.state 
 function init(o) { if (o.paths) getPaths = o.paths; for (const k of ['watch', 'state', 'improve', 'jobRunner', 'serverSvc', 'events']) if (o[k]) D[k] = o[k]; if (o.reset) D = {}; modeCache = null; modeMt = -1; } // 여러 모듈이 불러도 먼저 준 의존 값은 유지
 const ready = () => !!getPaths;
 function readAll() { const out = []; try { for (const ln of fs.readFileSync(file(), 'utf8').split(/\r?\n/)) { if (!ln.trim()) continue; try { out.push(JSON.parse(ln)); } catch { /* 깨진 줄 건너뜀 */ } } } catch { /* 장부 없음 */ } return out; }
-function writeAll(rows) { const keep = Date.now() - cfg().ledgerKeepDays * 86400000; const txt = rows.filter(r => (r.ms || 0) >= keep).map(r => JSON.stringify(r)).join('\n'); try { fs.mkdirSync(orchDir(), { recursive: true }); require('./fs-retry').writeFileSyncRetry(file(), txt ? txt + '\n' : '', 'utf8'); } catch (e) { errlog.note('orch-ledger', 'writeAll', e); } } // 2026-11-27 개선안 20261127212408_SELF: 쓰기 일시 실패 재시도(fs-retry.js)
+function writeAll(rows) { const keep = Date.now() - cfg().ledgerKeepDays * 86400000; const txt = rows.filter(r => (r.ms || 0) >= keep).map(r => JSON.stringify(r)).join('\n'); try { fs.mkdirSync(orchDir(), { recursive: true }); const fr = require('./fs-retry'); (fr.writeFileAtomic || fr.writeFileSyncRetry)(file(), txt ? txt + '\n' : '', 'utf8'); } catch (e) { errlog.note('orch-ledger', 'writeAll', e); } } // 2026-11-27 개선안 20261127212408_SELF: 쓰기 일시 실패 재시도(fs-retry.js) · 2026-12-04 개선안 20261204012035_SELF: 임시 파일 쓰고 바꾸기
 
 /** 2026-11-20 사용자 지시 'vmo 가 보완 후 작업재개 나 재실행을 하지 않는 것이 기본 · 환경설정에서 재수행여부 · default 수행없음':
  *  harness.json orch.rerunAfterFix = 'none'(기본 · 보완까지만) | 'rerun'(보완 뒤 작업 재개 또는 재실행). VM 환경설정 🔁 VMO 보완 뒤 재수행 이 바꾼다. 부를 때마다 읽는다 */

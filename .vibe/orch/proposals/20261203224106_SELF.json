@@ -1,0 +1,29 @@
+{
+  "id": "20261203224106_SELF",
+  "at": "2026-12-03T22:41:06+09:00",
+  "ms": 1796305266107,
+  "source": "self",
+  "status": "pending",
+  "sig": "tools/harness/verify/ .py n건 원문 줄바꿈 lf crlf 로 바뀜",
+  "title": "tools/Harness/verify/*.py 26건 원문 줄바꿈 LF → CRLF 로 바뀜",
+  "evidence": "manifest.json 기록 eol LF, 22:17 원문 detect_format eol CRLF 26건(whole_dry.json)",
+  "targets": [
+    "tools/Harness/verify/"
+  ],
+  "before_after": "바뀐 원인 미확인. 의도한 변경인지 확인 → 의도하지 않았으면 LF 로 되돌리고 사본 다시 맞춤",
+  "verify": "python detect_format 으로 26건 eol 확인. 지금 CRLF 26건",
+  "rollback": "git checkout 기준 원문",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261203123303_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796352969906,
+  "batchWait": "B20261202_110738xxxx"
+}

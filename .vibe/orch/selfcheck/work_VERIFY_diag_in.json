@@ -1,5 +1,5 @@
 {
- "at": "2026-12-03 04:28:06",
+ "at": "2026-12-04 11:50:06",
  "area": {
   "area": "VERIFY",
   "name": "검증 도구(그 밖)",
@@ -11,128 +11,127 @@
   "note": "2026-11-30 사용자 지시 'VMO 로 옮기기'",
   "since": "2026-11-30 10:40"
  },
- "scanAt": "2026-12-03 04:04:05",
+ "scanAt": "2026-12-04 11:46:37",
  "totals": {
-  "T5": 1,
-  "T6": 98
+  "T6": 85
  },
  "ignored": {
-  "다른 영역이나 저장소 밖 오류": 3,
+  "다른 영역이나 저장소 밖 오류": 1,
   "자체 시험 안 돌림(DB 접속 문구 있음)": 2,
   "설계된 종료 코드 asis_live_auto.py rc=3: 미측정: 건너뜀(--mode off), 대상 아님, 환경 미비(실측 도구의 3, 5 포함)": 1,
-  "설계된 종료 코드 asis_live_rows.py rc=3: 판정 안 함: AS-IS 실구동 기록 없음, AS-IS 조회 시간 초과, 조건 다름, 건수 한쪽 없음": 6
+  "설계된 종료 코드 asis_live_rows.py rc=3: 판정 안 함: AS-IS 실구동 기록 없음, AS-IS 조회 시간 초과, 조건 다름, 건수 한쪽 없음": 4
  },
  "items": [
   {
-   "key": "T6|tools/Harness/verify/all_cols_check.py|argv",
-   "what": "옵션 이름 검사 없음: tools/Harness/verify/all_cols_check.py 모르는 옵션을 막는 분기 없이 쓰기",
+   "key": "T6|tools/Harness/verify/dup_audit.py|argv",
+   "what": "옵션 이름 검사 없음: tools/Harness/verify/dup_audit.py 모르는 옵션을 막는 분기 없이 쓰기",
+   "kind": "T6",
+   "count": 1,
+   "screens": [],
+   "area": "CHKSPEED",
+   "refs": [
+    "tools/Harness/verify/dup_audit.py:164"
+   ],
+   "samples": [
+    "argv tools/Harness/verify/dup_audit.py:164, 쓰기 tools/Harness/verify/dup_audit.py:128"
+   ]
+  },
+  {
+   "key": "T6|tools/Harness/verify/e2e_reuse.py|argv",
+   "what": "옵션 이름 검사 없음: tools/Harness/verify/e2e_reuse.py 모르는 옵션을 막는 분기 없이 쓰기",
    "kind": "T6",
    "count": 1,
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/all_cols_check.py:240"
+    "tools/Harness/verify/e2e_reuse.py:623"
    ],
    "samples": [
-    "argv tools/Harness/verify/all_cols_check.py:240, 쓰기 tools/Harness/verify/all_cols_check.py:181"
+    "argv tools/Harness/verify/e2e_reuse.py:623, 쓰기 tools/Harness/verify/e2e_reuse.py:243"
    ]
   },
   {
-   "key": "T6|tools/Harness/verify/asis_fp.py|argv",
-   "what": "옵션 이름 검사 없음: tools/Harness/verify/asis_fp.py 모르는 옵션을 막는 분기 없이 쓰기",
+   "key": "T6|tools/Harness/verify/e2e_suite_ingest.py|argv",
+   "what": "옵션 이름 검사 없음: tools/Harness/verify/e2e_suite_ingest.py 모르는 옵션을 막는 분기 없이 쓰기",
    "kind": "T6",
    "count": 1,
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/asis_fp.py:117"
+    "tools/Harness/verify/e2e_suite_ingest.py:80"
    ],
    "samples": [
-    "argv tools/Harness/verify/asis_fp.py:117, 쓰기 tools/Harness/verify/asis_fp.py:69"
+    "argv tools/Harness/verify/e2e_suite_ingest.py:80, 쓰기 tools/Harness/verify/e2e_suite_ingest.py:199"
    ]
   },
   {
-   "key": "T6|tools/Harness/verify/asis_live_ingest.py|argv",
-   "what": "옵션 이름 검사 없음: tools/Harness/verify/asis_live_ingest.py 모르는 옵션을 막는 분기 없이 쓰기",
+   "key": "T6|tools/Harness/verify/engine_gate.py|argv",
+   "what": "옵션 이름 검사 없음: tools/Harness/verify/engine_gate.py 모르는 옵션을 막는 분기 없이 쓰기",
    "kind": "T6",
    "count": 1,
    "screens": [],
    "area": "VERIFY",
    "refs": [
-    "tools/Harness/verify/asis_live_ingest.py:72"
+    "tools/Harness/verify/engine_gate.py:370"
    ],
    "samples": [
-    "argv tools/Harness/verify/asis_live_ingest.py:72, 쓰기 tools/Harness/verify/asis_live_ingest.py:33"
+    "argv tools/Harness/verify/engine_gate.py:370, 쓰기 tools/Harness/verify/engine_gate.py:142"
    ]
   },
   {
-   "key": "T6|tools/Harness/verify/asis_live_rows.py|argv",
-   "what": "옵션 이름 검사 없음: tools/Harness/verify/asis_live_rows.py 모르는 옵션을 막는 분기 없이 쓰기",
+   "key": "T6|tools/Harness/verify/facts_append_tables.py|argv",
+   "what": "옵션 이름 검사 없음: tools/Harness/verify/facts_append_tables.py 모르는 옵션을 막는 분기 없이 쓰기",
    "kind": "T6",
    "count": 1,
    "screens": [],
-   "area": "VERIFY",
+   "area": "FACTS",
    "refs": [
-    "tools/Harness/verify/asis_live_rows.py:150"
+    "tools/Harness/verify/facts_append_tables.py:72"
    ],
    "samples": [
-    "argv tools/Harness/verify/asis_live_rows.py:150, 쓰기 tools/Harness/verify/asis_live_rows.py:156"
+    "argv tools/Harness/verify/facts_append_tables.py:72, 쓰기 tools/Harness/verify/facts_append_tables.py:90"
    ]
   },
   {
-   "key": "T6|tools/Harness/verify/b7_check.py|argv",
-   "what": "옵션 이름 검사 없음: tools/Harness/verify/b7_check.py 모르는 옵션을 막는 분기 없이 쓰기",
+   "key": "T6|tools/Harness/verify/facts_auth.py|argv",
+   "what": "옵션 이름 검사 없음: tools/Harness/verify/facts_auth.py 모르는 옵션을 막는 분기 없이 쓰기",
    "kind": "T6",
    "count": 1,
    "screens": [],
-   "area": "VERIFY",
+   "area": "FACTS",
    "refs": [
-    "tools/Harness/verify/b7_check.py:126"
+    "tools/Harness/verify/facts_auth.py:323"
    ],
    "samples": [
-    "argv tools/Harness/verify/b7_check.py:126, 쓰기 tools/Harness/verify/b7_check.py:164"
+    "argv tools/Harness/verify/facts_auth.py:323, 쓰기 tools/Harness/verify/facts_auth.py:333"
    ]
   },
   {
-   "key": "T6|tools/Harness/verify/bg_style_check.py|argv",
-   "what": "옵션 이름 검사 없음: tools/Harness/verify/bg_style_check.py 모르는 옵션을 막는 분기 없이 쓰기",
+   "key": "T6|tools/Harness/verify/facts_auth_combo.py|argv",
+   "what": "옵션 이름 검사 없음: tools/Harness/verify/facts_auth_combo.py 모르는 옵션을 막는 분기 없이 쓰기",
    "kind": "T6",
    "count": 1,
    "screens": [],
-   "area": "VERIFY",
+   "area": "FACTS",
    "refs": [
-    "tools/Harness/verify/bg_style_check.py:85"
+    "tools/Harness/verify/facts_auth_combo.py:37"
    ],
    "samples": [
-    "argv tools/Harness/verify/bg_style_check.py:85, 쓰기 tools/Harness/verify/bg_style_check.py:78"
+    "argv tools/Harness/verify/facts_auth_combo.py:37, 쓰기 tools/Harness/verify/facts_auth_combo.py:71"
    ]
   },
   {
-   "key": "T6|tools/Harness/verify/checker_regress.py|argv",
-   "what": "옵션 이름 검사 없음: tools/Harness/verify/checker_regress.py 모르는 옵션을 막는 분기 없이 쓰기",
+   "key": "T6|tools/Harness/verify/facts_auth_db.py|argv",
+   "what": "옵션 이름 검사 없음: tools/Harness/verify/facts_auth_db.py 모르는 옵션을 막는 분기 없이 쓰기",
    "kind": "T6",
    "count": 1,
    "screens": [],
-   "area": "CHECKER",
+   "area": "FACTS",
    "refs": [
-    "tools/Harness/verify/checker_regress.py:39"
+    "tools/Harness/verify/facts_auth_db.py:165"
    ],
    "samples": [
-    "argv tools/Harness/verify/checker_regress.py:39, 쓰기 tools/Harness/verify/checker_regress.py:28"
-   ]
-  },
-  {
-   "key": "T6|tools/Harness/verify/combo_live_check.py|argv",
-   "what": "옵션 이름 검사 없음: tools/Harness/verify/combo_live_check.py 모르는 옵션을 막는 분기 없이 쓰기",
-   "kind": "T6",
-   "count": 1,
-   "screens": [],
-   "area": "VERIFY",
-   "refs": [
-    "tools/Harness/verify/combo_live_check.py:154"
-   ],
-   "samples": [
-    "argv tools/Harness/verify/combo_live_check.py:154, 쓰기 tools/Harness/verify/combo_live_check.py:146"
+    "argv tools/Harness/verify/facts_auth_db.py:165, 쓰기 tools/Harness/verify/facts_auth_db.py:41"
    ]
   }
  ]

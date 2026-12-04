@@ -1,0 +1,79 @@
+{
+  "id": "20261204_091127_R12_ALL_2",
+  "at": "2026-12-04T09:11:27+09:00",
+  "ms": 1796343087330,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U32 창 로드 뒤 컨설팅 미기동 12분",
+  "screen": "",
+  "sig": "R12|S13|U32|1796342371558",
+  "count": 1,
+  "repeat": null,
+  "detail": "창 로드 2026-12-04 08:59(activations.jsonl) · 마지막 컨설팅 2026-12-02 14:14(진단 9건, 로드맵 7건, 개선안 5건 등록) · 주기 1일 · 창 로드 때 이미 주기 넘음 · 창 연 뒤 첫 실행 25분 고정(orch-consult.js init) · 지금까지 새 실행 기록 없음(.vibe/orch/consult/meta.json)",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U32|1796342371558",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-04T09:13:40+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-04T09:14:42+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: orch-consult.js:204 firstDelayMs 가 meta.json lastMs(12-02 14:14:08)가 있으면 주기를 넘었어도 창 연 뒤 25분을 기다림. 창 로드 08:59:31(activations.jsonl)이라 첫 실행 09:24:31 이고 사건 시각 09:11:27 에는 실행 기록 없음(events.jsonl 08:59~09:11 consult 줄 0건). 같은 원인의 대기 안 20261204075515_INC 가 보류 묶음에 있어 창 로드마다 재발함(07:22, 08:57, 09:11 U32 사건). · 허용 범위 밖 파일 변경 1개: tools/VibeManager/CHANGELOG.md · 개선안 등록 20261204091442_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-04T09-13-44_claude_orch.log",
+      "sec": 54,
+      "turns": 12,
+      "costUsd": 0.8238312000000001,
+      "files": []
+    },
+    {
+      "at": "2026-12-04T09:20:53+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "orch-consult.js:204 firstDelayMs 가 meta.json lastMs(12-02 14:14:08)가 있으면 주기를 넘었어도 창 연 뒤 25분을 기다림. 창 로드 08:59:31(activations.jsonl)이라 첫 실행 09:24:31 이고 사건 시각 09:11:27 에는 실행 기록 없음(events.jsonl 08:59~09:11 consult 줄 0건). 같은 원인의 대기 안 20261204075515_INC 가 보류 묶음에 있어 창 로드마다 재발함(07:22, 08:57, 09:11 U32 사건).",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "orch-consult.js:147, 198~204 와 orch-usercheck.js:951~978, consult/meta.json, activations.jsonl, events.jsonl consult 줄, 개선안 20261204075515_INC 읽기",
+        "result": "원인 firstDelayMs 1곳 확인. 대기 안 075515_INC 와 원인, 대상 일치"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 파일을 고치지 않았음. 확인 근거: date 2026-12-04 09:14:04 기준 events.jsonl 마지막 consult 줄 08:57:06, activations.jsonl 마지막 줄 08:59:31",
+    "status": "proposal",
+    "next_for_user": "대기 개선안 20261204075515_INC 의 보류(보완 묶음)를 풀어 먼저 반영할지 정함. 반영하면 창 로드 뒤 60초에 컨설팅 첫 실행이 시작되고 U32 사건이 멈춤. 두면 창 로드마다 같은 사건이 남.",
+    "proposal": {
+      "dupOf": "20261204075515_INC",
+      "level": "L2",
+      "levelWhy": "원인 1곳(orch-consult.js:204 firstDelayMs). U32 사건 오늘 3건(07:22, 08:57, 09:11)은 반영 전 보류 상태의 반복이며 고친 뒤 재발이 아니라 L3 조건 아님",
+      "title": "창 다시 로드 때 이미 컨설팅 주기를 넘었으면 25분 대신 60초 뒤 첫 실행(20261204075515_INC 와 같음)",
+      "evidence": "orch-consult.js:204 firstDelayMs lastMs 있으면 25*60000 · activations.jsonl 2026-12-04 08:59:31 · meta.json lastAt 2026-12-02 14:14:08 · events.jsonl 08:59~09:11 consult 줄 0건 · 사건 20261204_091127_R12_ALL_2",
+      "targets": [
+        "tools/VibeManager/orch-consult.js",
+        "tools/VibeManager/test/t_orch_consult.js"
+      ],
+      "before_after": "075515_INC 그대로",
+      "verify": "075515_INC 그대로",
+      "rollback": "075515_INC 그대로"
+    },
+    "followups": [],
+    "summary": "새 안 없음. 같은 원인 대기 안 075515_INC 로 묶음. BATCH JOB 진행 중 미룸(orch-consult.js:147)은 대기 안 20261204085704_INC, 20261204044617_SELF 가 다룸. 원인이 같은 대기 안이 있는 사건의 재호출 방지는 대기 안 20261203095819_INC 가 다룸. orch-jarvis.js(d352ef74 작업 중)는 읽거나 고치지 않음."
+  },
+  "proposal": "20261204091442_INC",
+  "shownAt": "2026-12-04T09:14:43+09:00",
+  "shownMs": 1796343283608
+}

@@ -1,0 +1,30 @@
+{
+  "id": "20261204105006_SELF",
+  "at": "2026-12-04T10:50:06+09:00",
+  "ms": 1796349006319,
+  "source": "self",
+  "status": "pending",
+  "sig": "reactn nscm 팩 계약에 tobefe.port 추가",
+  "title": "react18-nscm 팩 계약에 tobeFe.port() 추가",
+  "evidence": "tools/packs/tobe-fe/react18-nscm/contract.js 와 pack.json provides 에 port 가 없음. packVal('tobeFe.port') 가 종전 값 5173 을 씀",
+  "targets": [
+    "tools/packs/tobe-fe/react18-nscm/contract.js",
+    "tools/packs/tobe-fe/react18-nscm/pack.json"
+  ],
+  "before_after": "전: tobeFe.port 계약 없음 → 후: values.port 5173, tobeFe.port() 제공",
+  "verify": "node tools/VibeManager/test/t_orch_dict_pack.js 지금 ALL PASS(5173 은 종전 값) → 반영 뒤 같은 결과, 팩 contract.js 의 tobeFe.port() = 5173",
+  "rollback": "두 파일 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204080748_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796352969906,
+  "batchWait": "B20261202_110738xxxx",
+  "waitNote": "BATCH JOB B20261202_110738xxxx 마무리 뒤 일괄 진행"
+}

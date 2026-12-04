@@ -1,0 +1,77 @@
+{
+ "proposal": {
+  "id": "20261203090803_SELF",
+  "title": "make_tpl_draft.py 기준 파일 개수가 rows/ 하위 폴더와 __pycache__ 까지 세어 RESULT FAIL",
+  "evidence": "make_tpl_draft.py:201-206 os.walk(HERE) 가 하위 폴더 전체를 셈. 216줄 good 조건 len(on_disk) == len(got). 2026-12-03 09:00:15 출력 '기준 파일 32' 대 manifest 23. 차이 9 = rows/{README.md, make_rows_draft.py, manifest_rows.json, quick.json, steps.json, tobe_rule_registry.json, user_checks.json, user_rules.json} 8개 + __pycache__/make_tpl_draft.cpython-311.pyc 1개",
+  "targets": [
+   "Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py"
+  ],
+  "before_after": "on_disk 수집에서 HERE/rows 와 __pycache__ 폴더 제외(os.walk 의 _d 에서 제거) → 기준 파일 32 → 23",
+  "verify": "python -u Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py 실행. 지금 값 '기준 파일 32', 'RESULT FAIL'. 기대값 '기준 파일 23', 'RESULT PASS'",
+  "sig": "make_tpl_draft.py 기준 파일 개수가 rows/ 하위 폴더와 __pycache__ 까지 세어 result fail",
+  "check": "FU",
+  "selfKey": "FU|20261202215905_SELF"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": false,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "python -u Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py 고치기 전 2026-12-03 19:23:33, 고친 뒤 19:23:52 실행. 두 번 모두 '생성 23개', 종료 코드 1"
+   },
+   {
+    "n": 2,
+    "result": "fail",
+    "note": "고치기 전 실측 '기준 파일 36', 'RESULT FAIL'. 개선안의 지금 값 32와 다름. 09:00 이후 rows/ 에 .bak_20261203_self1528 3개, 최상위에 make_tpl_draft.py.bak_20261203_self1921 1개가 생김. 36 = manifest 23 + rows 11 + __pycache__ 1 + 최상위 .bak 1"
+   },
+   {
+    "n": 3,
+    "result": "fail",
+    "note": "고친 뒤 실측 '기준 파일 24', 'RESULT FAIL'. 기대값은 23, PASS. rows/ 와 __pycache__ 는 빠졌고, 남은 1개는 VMO 백업 make_tpl_draft.py.bak_20261203_self1921 임. 개선안 고칠 범위(rows, __pycache__ 제외) 밖이라 고치지 않음"
+   }
+  ],
+  "changed_files": [
+   "Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py"
+  ],
+  "verify_result": "python -u Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py | 고치기 전 2026-12-03 19:23:33 '대상 파일 수 기대 23, manifest 23 + 뺀 파일 0, 기준 파일 36' 'RESULT FAIL' → 고친 뒤 19:23:52 '대상 파일 수 기대 23, manifest 23 + 뺀 파일 0, 기준 파일 24' 'RESULT FAIL'. 두 번 모두 '목록 일치 True', '합친 결과 sha256 = 원문 23/23'. py_compile 통과",
+  "note": "202줄에 os.walk 의 _d 에서 __pycache__ 와 HERE/rows 를 빼는 1줄을 넣음. 기준 파일 36 → 24. 기대값 23 이 안 나온 원인은 최상위 VMO 백업 make_tpl_draft.py.bak_20261203_self1921 이며 개선안 고칠 범위 밖이라 추가 항목으로 적음. 결정 목록 기록은 고칠 대상 밖이라 하지 않음",
+  "followups": [
+   {
+    "title": "make_tpl_draft.py 기준 파일 개수가 VMO 백업(.bak_*) 파일까지 세어 RESULT FAIL",
+    "evidence": "2026-12-03 19:23:52 이 안 반영 뒤 실행 결과 '기준 파일 24' 대 manifest 23. 차이 1 = Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py.bak_20261203_self1921(VMO 반영 전 백업). 204줄 제외 조건은 이름 끝이 make_tpl_draft.py, manifest_tpl.json, replace_report.csv, README.md 인 파일만 뺌",
+    "targets": [
+     "Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py"
+    ],
+    "before_after": "on_disk 수집에서 파일 이름에 '.bak_' 가 들어간 파일 제외 → 기준 파일 24 → 23",
+    "verify": "python -u Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py 실행. 지금 값 '기준 파일 24', 'RESULT FAIL'(19:23:52 실측). 기대값 '기준 파일 23', 'RESULT PASS'",
+    "rollback": "git checkout -- Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "18:26:24 사용자: BATCH JOB 재취합: 프로젝트 도입(멀티 프로젝트) → 지금 BATCH JOB B20261203_045209 에 더함",
+  "19:21:41 VMO 자동(게이트 통과 조건): 승인",
+  "19:23:09 VMO: 반영 전 게이트: 구문 검사 69개 파일 통과, 시험 194/194개 파일 통과(PASS 4629, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:17:59), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1921",
+  "19:23:15 VMO: 반영 시작",
+  "19:24:39 VMO: 반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "19:24:39 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 2건(v2, v3) python -u Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py | 고치기 전 2026-12-03 19:23:33 '대상 파일 수 기대 23, manifest 23 + 뺀 파일 0, 기준 파일 36' 'RESULT FAIL' → 고친 뒤 19:23:52 '대상 파일 수 기대 23, manifest 23 + 뺀 파일 0, 기준 파일 24' 'RESULT FAIL'. 두 번 모두 '목록 일치 True', '합친 결과 sha256 = 원문 2 · AI 편집만 되돌림(대상 파일 1개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261203090803_SELF",
+ "heldFollowups": [
+  {
+   "title": "make_tpl_draft.py 기준 파일 개수가 VMO 백업(.bak_*) 파일까지 세어 RESULT FAIL",
+   "evidence": "2026-12-03 19:23:52 이 안 반영 뒤 실행 결과 '기준 파일 24' 대 manifest 23. 차이 1 = Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py.bak_20261203_self1921(VMO 반영 전 백업). 204줄 제외 조건은 이름 끝이 make_tpl_draft.py, manifest_tpl.json, replace_report.csv, README.md 인 파일만 뺌",
+   "targets": [
+    "Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py"
+   ]
+  }
+ ],
+ "followups": []
+}

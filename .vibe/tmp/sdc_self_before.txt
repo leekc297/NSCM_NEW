@@ -1,0 +1,20 @@
+OK  camelCase 호출 → proc_meta 시트
+OK  camelCase 중복 제거(debugMode 차이 무시)
+OK  camelCase 조건 다르면 실행 서명 다름
+OK  p_ 호출 → p_sheet_name 시트
+OK  시트 못 이은 호출 제외
+OK  묶음 수
+OK  Division 읽기 camelCase
+OK  Division 읽기 p_
+OK  cond 조회 인자 전부 camelCase
+OK  cond 조회 인자 전부 p_
+OK  Division 변형 camelCase(p_division_id 안 생김)
+OK  Division 변형 p_ 딸린 인자 비움
+OK  Division 변형 딸린 인자 비움 camelCase
+OK  Division 인자 없음
+OK  camelCase userId 는 조회 인자
+OK  camelCase userId cond 에 남음
+OK  여러 시트 PROC · 인자 값이 시트 이름
+OK  여러 시트 PROC · 구분 못 함
+OK  AS-IS 인자 짝 camelCase ↔ @p_
+19/19

@@ -1,0 +1,41 @@
+{
+  "id": "SSP0045",
+  "task": "claude",
+  "scope": "both",
+  "note": "[화면 SSP0045] · Doc/gen/SSP0045/CHECK.md · Doc/gen/SSP0045/DOD.md · AS-IS 액션 대조표: Doc/asisfacts/screens/SSP0045/__asis-actions__.md · Doc/asi",
+  "start": "2026-12-04T10:51:10+09:00",
+  "end": null,
+  "exit": null,
+  "sources": [
+    {
+      "name": "fe",
+      "dir": "C:\\Projects\\NSCM\\nscm-fe\\features\\shipping\\src\\pages\\shipment-request-semi",
+      "files": 16
+    },
+    {
+      "name": "db",
+      "dir": "C:\\Projects\\NSCM\\Doc\\gen\\SSP0045",
+      "files": 0
+    },
+    {
+      "name": "docs",
+      "dir": "C:\\Projects\\NSCM\\Doc\\asisfacts\\agent\\SSP0045",
+      "files": 8
+    },
+    {
+      "name": "gap",
+      "dir": "C:\\Projects\\NSCM\\Doc\\gap",
+      "files": 1
+    }
+  ],
+  "source": "prompt",
+  "label": "",
+  "text": "네 속도 만족스럽게 나옵니다. ",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vmu",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-04T10-51-10_claude_wb2.log"
+  ]
+}

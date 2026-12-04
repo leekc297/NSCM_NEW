@@ -3,7 +3,7 @@
   "at": "2026-12-01T16:29:29+09:00",
   "ms": 1796110169080,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "검증 업무 규칙 글에 남은 소스 줄 번호",
   "title": "검증, 업무 규칙 글에 남은 소스 줄 번호",
   "evidence": "SSP0202 '1262줄의 SCP.GET_DATE_RANGE_1MONTH', SSP0026 'FindData / 848', SCP0028 'Designer:472' 가 시트 문장에 남음. clean 은 L 로 시작하는 줄 번호만 뺌",
@@ -18,10 +18,139 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T13:51:31+09:00",
+      "by": "claude-code a02a1add",
+      "what": "반영 전 점검 중 13:21:42 창 다시 로드로 끊김(13:20 병렬 묶음). 시도로 세지 않고 다시 대기"
+    },
+    {
+      "at": "2026-12-03T13:57:04+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T14:00:43+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4436, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1357"
+    },
+    {
+      "at": "2026-12-03T14:00:48+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 14:06:22",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-03T14:10:37+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03 14:10:39",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203141038_SELF"
+    },
+    {
+      "at": "2026-12-03T14:10:39+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 14:05:33 실행. python -m py_compile tools/Docs/make_docs.py → compile_ok. measure.py after.json → 'screens 31 counts {N줄: 0, 파일:N: 2, 함수 / N: 0, L번호: 0} total 2' (반영 전 'total 180'). compare.py → 'removed_line_no_tokens 252 business_number_lost 0 issues 0'. 반영 전 180건 → 반영 뒤 2건, 업무 숫자 손실 0건 → · 변경 28개 파일 · 대상 목록 밖 변경 15개: Doc/_doc_style/make_docs.py.style.csv, Doc/verify/SSP0005/sheet_data_cond.md, Doc/verify/_engine_selfcheck.json, tools/VibeManager/orch-state.js, tools/VibeManager/orchestra.js, .tmp_mt/excl_after.json",
+      "log": ".vibe\\logs\\2026-12-03T14-00-49_20261201162929SELF_claude_orch.log",
+      "sec": 326,
+      "costUsd": 1.7592582,
+      "files": [
+        "Doc/_doc_style/make_docs.py.style.csv",
+        "Doc/verify/SSP0005/sheet_data_cond.md",
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Docs/make_docs.py",
+        "tools/Harness/rules/map_screen.csv",
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/Harness/verify/make_test_report.py",
+        "tools/Harness/verify/mapping_trace.py",
+        "tools/Harness/verify/prereq.py",
+        "tools/Harness/verify/run_verify.py",
+        "tools/Harness/verify/sheet_data_cond.py",
+        "tools/Harness/verify/timing_report.py",
+        "tools/VibeManager/orch-state.js",
+        "tools/VibeManager/orchestra.js",
+        ".tmp_mt/excl_after.json",
+        ".tmp_mt/excl_after_k4.json",
+        ".tmp_mt/excl_before.json",
+        ".tmp_mt/self_after.txt",
+        ".tmp_mt/self_before.txt",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v1.xlsx.style.csv",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v2.xlsx.style.csv",
+        "Doc/테스트결과서/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v2.xlsx",
+        "Doc/테스트결과서/old/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v1.xlsx",
+        "tools/Harness/prompts/vmo_work_fegate.md",
+        "tools/Harness/rules/fe_gate_scan_ignore.csv",
+        "tools/Harness/verify/fe_gate_scan.py",
+        "tools/VibeManager/test/t_batch_start_fast.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261130214206_SELF_2",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261201162928_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796273817721,
+  "autoFp": "e077e84771",
+  "applyStartMs": 1796274048039,
+  "aiEndMs": 1796274375778,
+  "verifyJudge": {
+    "at": "2026-12-03T14:06:22+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1357",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796274637762,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python .vibe/orch/scratch_lineno/measure.py before.json / after.json (31화면, 7.VALIDATION, 3.VALIDATION취합 글을 build_design, build_analysis 로 메모리 생성) + compare.py. 반영 전 N줄 70, 파일:N 62, 함수 / N 48, 합계 180 → 반영 뒤 합계 2(SSP0022 '?_W_: 1917에서' 2시트, 안의 표기 형태 밖). compare: removed_line_no_tokens 252, business_number_lost 0, issues 0(새 숫자 0, 칸 수 변동 0)"
+      }
+    ],
+    "changed_files": [
+      "tools/Docs/make_docs.py"
+    ],
+    "verify_result": "2026-12-03 14:05:33 실행. python -m py_compile tools/Docs/make_docs.py → compile_ok. measure.py after.json → 'screens 31 counts {N줄: 0, 파일:N: 2, 함수 / N: 0, L번호: 0} total 2' (반영 전 'total 180'). compare.py → 'removed_line_no_tokens 252 business_number_lost 0 issues 0'. 반영 전 180건 → 반영 뒤 2건, 업무 숫자 손실 0건 → 0건",
+    "note": "rule_items 반환과 val_text 에 drop_line_no 적용(N줄 목록·범위·'과/와' 연결과 뒤의 '의/에서/에', 식별자:N 붙여 쓴 형태, 식별자/N/N). 쌍점 뒤 띄운 값은 남김. 처음 규칙은 숫자 뒤 '에서'가 붙으면 못 지워 (?!\\d) 로 고친 뒤 1회 재측정. make_docs.py 의 다른 9개 diff 묶음은 이번 작업 전부터 커밋되지 않은 변경임. 측정 자료 .vibe/orch/scratch_lineno/. 전체 시험은 묶음 지시대로 실행 안 함.",
+    "followups": [
+      {
+        "title": "검증, 업무 규칙 글에 식별자 없이 남은 소스 줄 번호",
+        "evidence": "반영 뒤 7.VALIDATION 글: SCP0005 'events.csv 970/1082, 1135/1164', SCP0007 '(1284 해제 / 1315 재등록)', SCP0096 'Visible=false(346)', SSP0005 'events 725/821', SSP0022 '?_W_: 1917에서 표시 → 1922에서', SCP0020 'SetSheetHeaderColumn(449)'",
+        "targets": [
+          "tools/Docs/make_docs.py"
+        ],
+        "before_after": "drop_line_no 에 '파일명 N/M', '(N 해제 / M 재등록)', '함수(N)', 'N에서' 형태 줄 번호 제거 추가. 업무 숫자(폭, Width, 회수)는 남김",
+        "verify": "python .vibe/orch/scratch_lineno/measure.py 로 31화면 두 시트 재측정 + compare.py 업무 숫자 손실 0건. 지금 잰 값: 이번 안의 측정 패턴 기준 2건 남음. 식별자 없는 형태는 반영 전 미측정",
+        "rollback": "tools/Docs/make_docs.py 백업본",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261201162929_SELF"
 }

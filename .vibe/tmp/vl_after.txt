@@ -1,0 +1,51 @@
+PASS orchestra.js 에 tsOf, incLast, prLast 줄 있음 
+PASS orchestra.js incLast, prLast 가 viewMs 를 먼저 씀 
+PASS ① 표본: 175번째 pending 이력이 전체 최신 
+PASS ① pick 첫 행 = 이름 역순 175번째 pending 20260000000665_SELF
+PASS ① 보낸 건수 = 끝나지 않은 1건 + 나머지 100건 101
+PASS ① noteUi gapMs 0 {"gapMs":0}
+PASS ① ui.json miss 기록 없음 
+PASS ⑦ 종전 자르기 100건에 175번째 없음 
+PASS ⑦ 종전 자르기 = noteUi gapMs > 600000 {"gapMs":108540000}
+PASS ⑦ ui.json miss 에 received < total, srcId 기록 {"ms":1796303517008,"tab":"prop","received":100,"total":840,"gapMs":108540000,"shownAt":"2026-12-02T15:57:56+09:00","srcAt":"2026-12-03T22:06:56+09:00","srcId":"20260000000665_SELF"}
+PASS ② 끝난 안의 최신 활동 = 보낸 행에 포함(첫 행) 20260000000119_SELF 100
+PASS ② 종전 자르기에는 없음 
+PASS ② noteUi gapMs 0 {"gapMs":0}
+PASS ③ 11-25 280건 중 107번째 포함 100
+PASS ④ 11-27 422건 중 321번째 포함 100
+PASS ⑤ 표본: pending 152건, 100번째 밖 67건 152 67
+PASS ⑤ 보낸 행의 pending 152건 252
+PASS ⑥ 끝난 안만 300건 → 100건 
+PASS ⑥ 개선안 전 행 웹뷰 prLast = 호스트 lastMsOf 
+PASS ⑥ ms 없는 개선안: lastMsOf = at, 웹뷰 종전 계산과 같음 
+PASS ③ at 만 있는 사건 lastMsOf = at 1796303336000
+PASS ③ 웹뷰 incLast = 호스트 lastMsOf 
+PASS ③ 화면 시각 = 감지기 시각(noteUi gapMs 0) {"gapMs":0}
+PASS ③ lastAt 만 있는 사건도 같은 값 
+PASS ④ 이름 순 200번째 open 사건 포함 151
+PASS ④ 종전 자르기 150건에는 없음 
+PASS ④ acting 사건도 포함 
+PASS ④ need-user 사건도 포함 
+PASS ④ 끝난 상태로 바뀌면 건수 제한 적용(150건) 
+PASS ⑤ 표본: list(400) 에는 그 사건 없음 
+PASS ⑤ 감지기 원본 최신 = 401번째 사건(원본 450건) {"ms":1796303517033,"tab":"inc","received":150,"total":450,"gapMs":497700000,"shownAt":"2026-11-28T03:52:56+09:00","srcAt":"2026-12-03T22:07:56+09:00","srcId":"20260000000049_R5_SCP0005"}
+PASS ⑤ 보낸 행 첫 행 = 그 사건 
+PASS ⑤ noteUi gapMs 0 {"gapMs":0}
+PASS ⑥ 사건 전 행 웹뷰 incLast = 호스트 lastMsOf 
+PASS ⑥ actions 끝 4건 밖 조치가 최신이어도 viewMs 로 일치 
+PASS orch-watch.js, orch-improve.js 에 listAll 정의와 내보내기 
+PASS orch-watch listAll = 405건 전부, list(400) = 400건, list() = 200건 405 400 200
+PASS orch-improve listAll = 120건 전부, list() 와 같은 건수 120
+PASS workbench.js 'orchImprove.list().slice(0, 100)' 0곳 
+PASS workbench.js 'orchWatch.list(150)' 0곳 
+PASS orch-usercheck.js 'w.list(400)' 0곳 
+PASS workbench.js viewMs 2곳 이상, orchestra.js viewMs 2곳 이상 3 4
+PASS postProposals = pick(prop, listAll) + viewMs lastMsOf 
+PASS postIncidents = pick(inc, listAll) + viewMs lastMsOf 
+PASS postProposals autoSkip 읽기 = map 밖 1곳 
+PASS orchestra.js 200건 넘으면 그 밖 N건 1줄 
+PASS noteUi 원본 시각 = orch-viewlist lastMsOf 
+PASS lastMsOf 빈 값 = 0 
+PASS pick n 0 = 끝나지 않은 행만 
+PASS pick 결과 = 마지막 활동 시각 내림차순 
+ALL PASS

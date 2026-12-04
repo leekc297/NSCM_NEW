@@ -26,6 +26,8 @@ chk('① job.end 중지 = 대상 아님 · 완료 = 대상', aw.wants({ type: 'j
 chk('① 다른 사건 = 대상 아님', aw.wants({ type: 'chain.start' }) === false);
 const tp = aw.topicOf([end]);
 chk('② 주제 = 작업 이름·화면·결과·소요', /CheckList/.test(tp) && /SCP0005/.test(tp) && /성공/.test(tp) && /90분/.test(tp) && /개선안/.test(tp), tp);
+const jt = aw.topicOf([{ type: 'job.end', label: 'CheckList', status: 'done', counts: { fail: 1 } }]);
+chk('② 작업 목록 끝 = 화면 결과 요약(영어 상태 코드 없음)', /끝\(실패 1\/1\)/.test(jt) && !/done/.test(jt), jt);
 chk('⑥ 상태 구독 1건', listeners.length === 1);
 (async () => {
   let r = await aw.runOnce([end], false);

@@ -117,6 +117,34 @@ const calls = () => { try { return R('.vibe/calls.txt').trim().split('\n').lengt
   chk('페이지 폴더 없음 = 통과로 보지 않고 미판정 경고, 재판정 진행', seq().join(',') === 'claude,verify' && g5.steps[0].status === 'WARN' && /미판정\(페이지 폴더 없음\)/.test(g5.steps[0].note), `${seq().join(',')} / ${g5.steps[0].note}`);
   const qj = JSON.parse(fs.readFileSync(path.join(dir, 'quick.json'), 'utf8').replace(/^﻿/, '')); const af = qj.groups.flatMap(x => x.items).find(x => x.chainId === 'autofix-full'); const gi = af.steps.findIndex(s => s.gate && s.gate.task === 'S5.finalId');
   chk('quick.json 자동보완 체인: 게이트 있는 보완 단계 바로 뒤 = S8.verify', gi >= 0 && !!af.steps[gi].claudeOf && af.steps[gi + 1].task === 'S8.verify', `${gi}`);
+  // 2026-12-03 R336: AS-IS 없는 프로젝트는 AS-IS 단계와 체인을 '해당없음, AS-IS 없음'으로 건너뜀
+  {
+    const cr = require(path.join(dir, 'chain-runner'));
+    chk('AS-IS 유무: project.json 없음 = 있음(종전)', cr.projectHasAsis(root) === true);
+    const pjf = W('vibe/project.json', JSON.stringify({ id: 'NEW', kind: 'new', paths: { fe: 'fe' } }));
+    chk('AS-IS 유무: asisSrc, asisLang, conversion 없음 = 없음', cr.projectHasAsis(root) === false);
+    W('vibe/project.json', JSON.stringify({ id: 'C', kind: 'conversion', asis: false, paths: { asisSrc: 'GSCM' } }));
+    chk('AS-IS 유무: asis false 가 우선', cr.projectHasAsis(root) === false);
+    W('vibe/project.json', JSON.stringify({ id: 'C', paths: { asisSrc: 'GSCM' } }));
+    chk('AS-IS 유무: asisSrc 있음 = 있음', cr.projectHasAsis(root) === true);
+    W('vibe/project.json', '{ 깨짐');
+    chk('AS-IS 유무: project.json 구문 오류 = 있음(종전)', cr.projectHasAsis(root) === true);
+    W('vibe/project.json', JSON.stringify({ id: 'NEW', asis: false }));
+    const before = calls(); const notes = [];
+    const rA = await new ChainRunner(api, { id: 'TST0020', onNote: t => notes.push(t) }).run({ kind: 'chain', label: '🎥 AS-IS 실측', chainId: 'asislive', steps: [{ task: 'T.bad', title: '런처 실측' }] });
+    chk('AS-IS 없음: asislive 체인 = 해당없음, 실행 안 함', rA.status === 'BLOCKED' && rA.ok === true && rA.na === 'asis' && rA.summary === cr.ASIS_NA && calls() === before && notes.some(n => n.includes(cr.ASIS_NA)), JSON.stringify(rA));
+    const rT = await new ChainRunner(api, { id: 'TST0021' }).run({ kind: 'task', label: 'AS-IS 파싱', task: 'T.bad', requiresAsis: true });
+    chk('AS-IS 없음: requiresAsis 작업 = 해당없음', rT.status === 'BLOCKED' && rT.na === 'asis', JSON.stringify(rT));
+    const notes2 = [];
+    const rS = await new ChainRunner(api, { id: 'TST0022', onNote: t => notes2.push(t) }).run({ kind: 'chain', label: '섞인 체인', chainId: 'tmix', steps: [{ task: 'T.bad', title: 'AS-IS 대조', requiresAsis: true }, { task: 'T.ok', title: 'TO-BE 산출물' }] });
+    chk('AS-IS 없음: requiresAsis 단계만 빼고 나머지 실행', rS.status === 'OK' && (rS.steps || []).length === 1 && fs.existsSync(path.join(root, 'out', 'TST0022.txt')) && notes2.some(n => n.includes('AS-IS 대조')), JSON.stringify({ status: rS.status, n: (rS.steps || []).length, notes2 }));
+    const rO = await new ChainRunner(api, { id: 'TST0023' }).run({ kind: 'chain', label: '전부 AS-IS', chainId: 'tall', steps: [{ task: 'T.bad', title: 'AS-IS 파싱', requiresAsis: true }] });
+    chk('AS-IS 없음: 단계가 전부 AS-IS = 해당없음', rO.status === 'BLOCKED' && rO.na === 'asis' && (rO.skipped || []).length === 1, JSON.stringify(rO));
+    W('vibe/project.json', JSON.stringify({ id: 'C', asis: true }));
+    const rY = await new ChainRunner(api, { id: 'TST0024' }).run({ kind: 'chain', label: '섞인 체인', chainId: 'tmix2', steps: [{ task: 'T.ok', title: 'AS-IS 대조', requiresAsis: true }, { task: 'T.ok', title: 'TO-BE 산출물' }] });
+    chk('AS-IS 있음: requiresAsis 단계도 실행', rY.status === 'OK' && (rY.steps || []).length === 2, JSON.stringify({ status: rY.status, n: (rY.steps || []).length }));
+    try { fs.rmSync(pjf); } catch { }
+  }
   await new Promise(r => setTimeout(r, 700));
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

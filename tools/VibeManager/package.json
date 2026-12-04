@@ -21,7 +21,9 @@
   ],
   "main": "./extension.js",
   "activationEvents": [
-    "onStartupFinished"
+    "onStartupFinished",
+    "onWebviewPanel:vibeManager.vma",
+    "onWebviewPanel:vibeManager.workbench"
   ],
   "extensionKind": [
     "workspace"
@@ -65,7 +67,7 @@
     "commands": [
       {
         "command": "vibeManager.openWorkbench",
-        "title": "Vibe_Manager Workbench 열기",
+        "title": "Vibe_Manager VMU 열기",
         "category": "Vibe_Manager",
         "icon": {
           "light": "media/tb-workbench-light.svg",
@@ -74,9 +76,15 @@
       },
       {
         "command": "vibeManager.openWorkbenchNew",
-        "title": "Workbench — 새 창 (멀티 인스턴스)",
+        "title": "VMU — 새 창 (멀티 인스턴스)",
         "category": "Vibe_Manager",
         "icon": "$(split-horizontal)"
+      },
+      {
+        "command": "vibeManager.openWorkbenchFree",
+        "title": "VMA — 화면 ID 없이 BATCH JOB, VM 작업 (VM Agent)",
+        "category": "Vibe_Manager",
+        "icon": "$(server-process)"
       },
       {
         "command": "vibeManager.selectProject",
@@ -260,11 +268,6 @@
     "menus": {
       "view/title": [
         {
-          "command": "vibeManager.openWorkbench",
-          "when": "view =~ /^vibeManager\\.menu(Tree)?$/",
-          "group": "navigation@0"
-        },
-        {
           "command": "vibeManager.openOrchestra",
           "when": "view =~ /^vibeManager\\.menu(Tree)?$/",
           "group": "navigation@0"
@@ -272,7 +275,42 @@
         {
           "command": "vibeManager.openJobs",
           "when": "view =~ /^vibeManager\\.menu(Tree)?$/",
-          "group": "navigation@0"
+          "group": "navigation@1"
+        },
+        {
+          "command": "vibeManager.openWorkbench",
+          "when": "view =~ /^vibeManager\\.menu(Tree)?$/",
+          "group": "navigation@2"
+        },
+        {
+          "command": "vibeManager.openWorkbenchFree",
+          "when": "view =~ /^vibeManager\\.menu(Tree)?$/",
+          "group": "navigation@3"
+        },
+        {
+          "command": "vibeManager.openFlow",
+          "when": "view =~ /^vibeManager\\.menu(Tree)?$/",
+          "group": "navigation@4"
+        },
+        {
+          "command": "vibeManager.qRestart",
+          "when": "view =~ /^vibeManager\\.menu(Tree)?$/",
+          "group": "navigation@5"
+        },
+        {
+          "command": "vibeManager.qSourceSync",
+          "when": "view =~ /^vibeManager\\.menu(Tree)?$/",
+          "group": "navigation@6"
+        },
+        {
+          "command": "vibeManager.qFullChain",
+          "when": "view =~ /^vibeManager\\.menu(Tree)?$/",
+          "group": "navigation@7"
+        },
+        {
+          "command": "vibeManager.qCheckList",
+          "when": "view =~ /^vibeManager\\.menu(Tree)?$/",
+          "group": "navigation@8"
         },
         {
           "command": "vibeManager.openOutputFolder",
@@ -293,31 +331,6 @@
           "command": "vibeManager.openSettings",
           "when": "view =~ /^vibeManager\\.menu(Tree)?$/",
           "group": "1_more@4"
-        },
-        {
-          "command": "vibeManager.openFlow",
-          "when": "view =~ /^vibeManager\\.menu(Tree)?$/",
-          "group": "navigation@1"
-        },
-        {
-          "command": "vibeManager.qRestart",
-          "when": "view =~ /^vibeManager\\.menu(Tree)?$/",
-          "group": "navigation@2"
-        },
-        {
-          "command": "vibeManager.qSourceSync",
-          "when": "view =~ /^vibeManager\\.menu(Tree)?$/",
-          "group": "navigation@3"
-        },
-        {
-          "command": "vibeManager.qFullChain",
-          "when": "view =~ /^vibeManager\\.menu(Tree)?$/",
-          "group": "navigation@4"
-        },
-        {
-          "command": "vibeManager.qCheckList",
-          "when": "view =~ /^vibeManager\\.menu(Tree)?$/",
-          "group": "navigation@5"
         }
       ],
       "view/item/context": [
@@ -391,7 +404,7 @@
         },
         "vibeManager.rulesDir": {
           "type": "string",
-          "default": "rules",
+          "default": "tools/Harness/rules",
           "description": "To-Be 룰·허용 목록(allowed_gaps.csv) 폴더."
         },
         "vibeManager.gapDir": {
@@ -415,7 +428,7 @@
             "한국어 메뉴·라벨"
           ],
           "default": "en",
-          "description": "Vibe_Manager menu / label language. 사이드바 메뉴는 즉시, Workbench 는 새 창부터 적용."
+          "description": "Vibe_Manager menu / label language. 사이드바 메뉴는 즉시, VMU 는 새 창부터 적용."
         },
         "vibeManager.menuStyle": {
           "type": "string",
@@ -488,7 +501,7 @@
               "label": "haiku (최신 Haiku 별칭)"
             }
           ],
-          "description": "워크벤치 하단 모델 드롭다운 목록. 새 모델이 나오면 여기만 추가하면 됩니다(드롭다운의 '직접 입력…'으로도 즉시 사용 가능). 세션에서 실제로 응답한 모델은 목록에 자동 추가됩니다."
+          "description": "VMU 하단 모델 드롭다운 목록. 새 모델이 나오면 여기만 추가하면 됩니다(드롭다운의 '직접 입력…'으로도 즉시 사용 가능). 세션에서 실제로 응답한 모델은 목록에 자동 추가됩니다."
         },
         "vibeManager.claudeStartupDelayMs": {
           "type": "number",
@@ -508,7 +521,7 @@
         "vibeManager.agentModel": {
           "type": "string",
           "default": "claude-opus-5-5",
-          "description": "3단계 Agent 모델 (agent.ps1 -Model → claude -p --model). Workbench 대화·자동 보완에는 영향 없음(그쪽은 claudeModel/드롭다운). 기본 Opus 5.5 (2026-10-20 변경, 이전 claude-sonnet-4-5)"
+          "description": "3단계 Agent 모델 (agent.ps1 -Model → claude -p --model). VMU 대화·자동 보완에는 영향 없음(그쪽은 claudeModel/드롭다운). 기본 Opus 5.5 (2026-10-20 변경, 이전 claude-sonnet-4-5)"
         },
         "vibeManager.excludeScreenPatterns": {
           "type": "array",
@@ -573,7 +586,19 @@
         "vibeManager.autoOpenWorkbench": {
           "type": "boolean",
           "default": true,
-          "description": "VS Code 시작/활성화 시 Vibe_Manager 워크벤치를 자동으로 엽니다 (1.6+ 기본). 끄려면 false."
+          "description": "VS Code 시작/활성화 시 Vibe_Manager VMU 를 자동으로 엽니다 (1.6+ 기본). 끄려면 false."
+        },
+        "vibeManager.consoleStyle": {
+          "type": "string",
+          "default": "claude",
+          "enum": ["claude", "board"],
+          "enumDescriptions": ["Claude Code 표시 방식(프롬프트 상자, 세로 타임라인, IN/OUT 상자, 아래 진행 줄)", "종전 단계 카드(현재 단계/전체 단계, 도구 수, 최종 보고 상자)"],
+          "description": "VMU, VMA Console 의 AI 진행 현황, 결과 표시 방식. 바꾸면 다음에 여는 창부터 적용."
+        },
+        "vibeManager.freeWorkbenchName": {
+          "type": "string",
+          "default": "VMA",
+          "description": "화면 ID 없이 BATCH JOB, VM 작업을 하는 창(VMA)의 이름(창 제목, 메뉴 문구). 40자까지. 바꾸면 다음에 여는 창부터 적용."
         },
         "vibeManager.defaultPermissionMode": {
           "type": "string",
@@ -584,7 +609,7 @@
             "plan",
             "bypassPermissions"
           ],
-          "description": "Claude Code 기본 모드 (워크벤치·Claude 터미널 공통). 기본 bypassPermissions = 자동승인(도구 사용 확인 없이 진행, .claude/settings.json 차단 hook 은 그대로 동작). acceptEdits=편집만 자동 / default=수동 / plan. 워크벤치 하단에서 세션별 재선택 가능."
+          "description": "Claude Code 기본 모드 (VMU·Claude 터미널 공통). 기본 bypassPermissions = 자동승인(도구 사용 확인 없이 진행, .claude/settings.json 차단 hook 은 그대로 동작). acceptEdits=편집만 자동 / default=수동 / plan. VMU 하단에서 세션별 재선택 가능."
         },
         "vibeManager.orch.autoOpen": {
           "type": "boolean",
@@ -596,6 +621,11 @@
           "default": false,
           "description": "VS Code 를 닫거나 창을 다시 로드할 때 VM 이 띄운 BE·FE 서버를 종료합니다. 기본 false = 서버를 남기고 다시 열면 로그에 다시 붙습니다."
         },
+        "vibeManager.orch.offthread": {
+          "type": "boolean",
+          "default": true,
+          "description": "세션 기록 스캔, 작업 이력 취합, 자가진단 구문 검사를 별도 스레드에서 돌립니다. 끄면 확장 메인 스레드에서 돌고, 도는 동안 VM 창과 Claude Code 창이 멈춥니다. 바꾼 뒤 창 다시 로드."
+        },
         "vibeManager.orch.visionEnabled": {
           "type": "boolean",
           "default": true,
@@ -605,7 +635,7 @@
           "type": "number",
           "default": 24,
           "minimum": 0,
-          "description": "중단된 작업 보관 시간(시간). VMW 작업과 Workbench 체인이 창 다시 로드, VS Code 종료로 중단된 뒤 이 시간이 지나면 작업 목록과 재개 기록을 자동 삭제합니다. 기본 24. 0 = 자동 삭제 안 함."
+          "description": "중단된 작업 보관 시간(시간). VMW 작업과 VMU 체인이 창 다시 로드, VS Code 종료로 중단된 뒤 이 시간이 지나면 작업 목록과 재개 기록을 자동 삭제합니다. 기본 24. 0 = 자동 삭제 안 함."
         },
         "vibeManager.orch.visionEveryDays": {
           "type": "number",

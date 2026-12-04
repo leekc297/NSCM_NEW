@@ -97,6 +97,23 @@ def clean_expr(s):
     s = s.replace('▸', ' → ').replace('string.IsNullOrEmpty', '빈값').replace('String.IsNullOrEmpty', '빈값')
     return re.sub(r'\s+', ' ', s).strip()
 
+# 2026-12-03 개선안 20261201110038_SELF: 시험 문서 문장의 원천 파일 이름(.csv)을 업무 말로 바꿈. 경로째 지움
+CSV_WORD = {
+    'verify_ledger': '정합검증 원장', 'mapping_trace': '대조표 행 설명', 'i18n_lang': '언어 전환 측정 기록', 'check_maturity': '검사 확정 목록',
+    'search_cond': '조회조건 기준표', 'files': '파일 목록', 'actions': '액션 목록', 'controls': '컨트롤 목록', 'grid_effective': '그리드 컬럼 목록',
+    'cell_rules': '셀 입력 규칙', 'lock_rules': '잠금 규칙', 'sort_rules': '조회 정렬 규칙', 'combo_src': '콤보 원천표', 'edit_expect': '편집 기대',
+    'col_alias': '컬럼 별칭표', 'expected_source_rank': '기대원천 순위표', 'sheet_columns': '컬럼 메타', 'proc_meta': 'SP 배선 메타',
+    'btn_auth': '버튼 권한 메타', 'user_group_menu': '메뉴 권한 메타', 'dbmeta_dbo_TB_FX_GroupMenuAuth': 'AS-IS 권한 메타',
+    'n1_migration_gap_keys': '이관 누락 키 목록', 'endpoints': '호출 SP 목록', 'detect_rules': '검사 규칙 목록',
+}
+CSV_RE = re.compile(r'(?<![A-Za-z0-9_])(?:[A-Za-z0-9_.<>*-]+/)*([A-Za-z0-9_<>*-]+?)(\.order)?\.csv\b', re.I)
+def biz_words(s):
+    if not isinstance(s, str) or '.csv' not in s.lower(): return s
+    def rep(m):
+        if m.group(2): return '정렬 골든'
+        return CSV_WORD.get(m.group(1)) or (m.group(1).replace('_', ' ') + ' 목록')
+    return CSV_RE.sub(rep, s)
+
 def cols_in(text, known):
     return [c for c in dict.fromkeys(re.findall(r'[A-Z][A-Z0-9_]{2,}', up(text))) if c in known]
 
@@ -109,6 +126,7 @@ class Screen:
         aid = ui_design.asis_id_of(ID)[0] or ID  # 대응이 없으면 화면ID
         P = os.path.join(ROOT, 'Doc', 'asisfacts', 'screens', aid); D = os.path.join(ROOT, 'Doc', 'tobefacts', 'db'); G = os.path.join(ROOT, 'Doc', 'gen', ID)
         V = os.path.join(ROOT, 'Doc', 'verify', ID)
+        self.pack = P  # AS-IS 자료 폴더(AS-IS ID 기준). endpoints.csv, is_main 도 같은 폴더를 씀
         self.src_used = []
         def rc(path, label):
             rows = read_csv(path)
@@ -157,7 +175,7 @@ class Screen:
     # 저장 대상 테이블 — AS-IS endpoints objects(쓰기) 기준
     def _write_tables(self):
         acc = collections.OrderedDict()
-        for e in read_csv(os.path.join(ROOT, 'Doc', 'asisfacts', 'screens', self.ID, 'endpoints.csv')):
+        for e in read_csv(os.path.join(self.pack, 'endpoints.csv')):
             for tok in re.split(r'[,\s]+', e.get('objects') or ''):
                 if ':' not in tok: continue
                 op, name = tok.split(':', 1); name = name.strip()
@@ -273,7 +291,7 @@ class Screen:
             src = 'TO-BE E2E 계획 fields(e2e_plan.json)'
         if not o:
             pat = re.compile(r'(UsrCheckedList|UsrCombo|UsrTextBox|UsrDate|DateEdit|UsrRadio|UsrCheck|TextEdit|ComboBox)', re.I)
-            cur = [c for c in self.controls if is_main(c, os.path.join(ROOT, 'Doc', 'asisfacts', 'screens', self.ID)) and pat.search(c.get('type') or '') and re.match(r'(clb|cbo|txt|dtp|dte|rdo|chk)', c.get('name') or '', re.I)]
+            cur = [c for c in self.controls if is_main(c, self.pack) and pat.search(c.get('type') or '') and re.match(r'(clb|cbo|txt|dtp|dte|rdo|chk)', c.get('name') or '', re.I)]
             o = [{'ctl': c['name'], 'label': re.sub(r'^(clb|cbo|txt|dtp|dte|rdo|chk)', '', c['name'], flags=re.I), 'tobe': re.sub(r'^(clb|cbo|txt|dtp|dte|rdo|chk)', '', c['name'], flags=re.I), 'seq': i + 1, 'usage': 'USE'} for i, c in enumerate(cur)]
             src = 'AS-IS 조회 컨트롤(controls.csv — 라벨은 컨트롤명 기준, 화면 라벨 확인 필요)'
         self._order, self.search_src = o, (src if o else '원천 없음')
@@ -784,7 +802,7 @@ def write_tc_sheet(wb, title, S, tcs):
         }
         for i, h in enumerate(HEADERS, 1):
             v_ = vals.get(h, '') if h else ''
-            if isinstance(v_, str): v_ = ILLEGAL_CHARACTERS_RE.sub('', v_)  # 2026-11-10 SSP0024: 원장 근거 문구의 제어 문자(Excel 금지) 제거 — 글자 외 의미 변화 없음
+            if isinstance(v_, str): v_ = biz_words(ILLEGAL_CHARACTERS_RE.sub('', v_))  # 2026-11-10 SSP0024: 원장 근거 문구의 제어 문자(Excel 금지) 제거 — 글자 외 의미 변화 없음
             c = ws.cell(r, i, v_); c.font = BASE_F; c.alignment = WRAP; c.border = THIN
             c.fill = GAP_FILL if (t['gap'] and h == '테스트명') else RES_FILL.get(t['auto'], BODY_FILL) if h == '자동검증 결과' else (FLOW_FILL if i in NEW_COLS else BODY_FILL)
     for i, w in enumerate(WIDTHS, 1): ws.column_dimensions[get_column_letter(i)].width = w
@@ -808,7 +826,7 @@ class Plain:
     def row(self, cells, fill=None):
         self.r += 1
         for i, v in enumerate(cells, 1):
-            c = self.ws.cell(self.r, i, v); c.font = BASE_F; c.alignment = WRAP; c.border = THIN
+            c = self.ws.cell(self.r, i, biz_words(v)); c.font = BASE_F; c.alignment = WRAP; c.border = THIN
             if fill: c.fill = fill
     def gap(self): self.r += 1
 
@@ -855,9 +873,9 @@ def build(ID):
     ov.gap(); ov.hdr(['열', '뜻'])
     for k, v in [('흐름 ~ 권한(역할)', '신규 열(보라 헤더) — 사용자 흐름·검사 대상·행 구분(신규행/기존행/조건 행)·Division·권한'),
                  ('팀 양식 열', '기존 TestCases4 34열 그대로 — 결과(P/F)·실행일·수행자는 사람이 기록'),
-                 ('자동검증 결과', '정합검증 원장(Doc/verify/<ID>/verify_ledger.csv) 의 연결 행 판정 — FAIL > 판정필요 > PASS > NA · 미검증 = 연결 원장 없음(사람 확인 필수)'),
+                 ('자동검증 결과', '정합검증 원장의 연결 행 판정 — FAIL > 판정필요 > PASS > NA · 미검증 = 연결 원장 없음(사람 확인 필수)'),
                  ('⚠ 테스트명', 'AS-IS ↔ TO-BE 메타 불일치·TO-BE 메타 부재·대표 사용자 미등록 등 격차 — 확인 우선'),
-                 ('원천', '\n'.join(f'{a}: {b} ({c}행)' for a, b, c in S.src_used))]:
+                 ('원천', '\n'.join(f'{a} ({c}행)' for a, b, c in S.src_used))]:
         ov.row([k, v]); ov.ws.cell(ov.r, 1).font = BOLD_F
     ov.gap(); ov.row(['한계', '• 실데이터 의존 값(콤보 실목록·건수)은 값 대신 비교 기준으로 적었다 — 실제 값은 테스트 시점 실사용자로 확인\n'
                        '• 대표 사용자 미등록 권한·Division 은 ⚠ 표시(후속: 권한별·Division별 대표 사용자 등록)\n'

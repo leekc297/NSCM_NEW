@@ -3,7 +3,7 @@
   "at": "2026-12-03T04:22:19+09:00",
   "ms": 1796239339198,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "nonneg_cols 에 sspn ship_frozen 추가 편집 버튼 n n 시작 칸 하한 풀기",
   "title": "NONNEG_COLS 에 SSP0046 SHIP_FROZEN 추가(편집 버튼 563, 574 시작 칸 하한 풀기)",
   "evidence": "SSP0046_ShipmentRequest.cs EditButton:528~579 는 DMF0045 EditButton:521~561 과 같은 코드. DMF0045 는 VMO 20261130224534_SELF_2(facts_lockrules.py:2050~2056 nonneg_var)로 LOOP~ 풂, SSP0046 lock_rules.csv 6·8행은 UNRESOLVED. 원인 = facts_lockrules.py:47~49 NONNEG_COLS 에 DMF0045 만 있음. SSP0046 은 FoxDataRequest(\"SSP.SSP0046_GET_SHIPMENT_REQUEST\") cs:624. Doc/asisfacts/db/modules/dbo.SSP0046_GET_SHIPMENT_REQUEST.sql:1904 '[DBO].[FN_GET_ANL_SHIP_FROZEN_DAY_CNT](…) AS SHIP_FROZEN'(1903 ISNULL 형은 주석). dbo.FN_GET_ANL_SHIP_FROZEN_DAY_CNT.sql:21~53: SCP = SCM_MST_SITE.SHIP_FROZEN, SSP = LEFT(ATTRIBUTE6,1)='W' 면 (한 자리 정수+1)*7 - 요일(0~6) >= 1, 그 밖 CAST(SHIP_FROZEN AS INT), 반환 isnull(…,0). SCM_MST_SITE.SHIP_FROZEN 음수 0행 = NONNEG_COLS DMF0045 basis(2026-11-30 22:40 2,723행)",
@@ -20,10 +20,232 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T21:18:50+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T21:19:23+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 70개 파일 통과, 시험 198/198개 파일 통과(PASS 4767, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 21:17:38), 정의 정합 통과, 엔진 자기점검 측정 못함(결과 파일 안 바뀜(exit 1) ) · 백업 태그 20261203_self2118"
+    },
+    {
+      "at": "2026-12-03T21:19:26+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T21:20:42+09:00",
+      "by": "VMO",
+      "what": "반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 실행 기록을 못 찾아 사본 복원 · 대상 파일 3개 · 다시 대기(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-03T21:21:41+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T21:23:27+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 70개 파일 통과, 시험 198/198개 파일 통과(PASS 4767, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 21:17:38), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self2121"
+    },
+    {
+      "at": "2026-12-03T21:23:33+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T21:25:52+09:00",
+      "by": "VMO",
+      "what": "반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 편집만 되돌림 · 대상 파일 3개 · 다시 대기(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-03T21:27:03+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T21:30:52+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 70개 파일 통과, 시험 198/198개 파일 통과(PASS 4767, FAIL 0)(시험 다시 잼: VM 밖 파일 변경: tools/Harness/verify/facts_lockrules.py), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self2127"
+    },
+    {
+      "at": "2026-12-03T21:30:59+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T21:37:43+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 대상 3개 파일에 개선안이 이미 들어가 있음: facts_lockrules.py:52~55 NONNEG_COLS SSP0046 항목, :3599 selftest, _ENGINE_MASTER.md:2027 T834, _checker_defects.md:1027. 파일 수정 없음. 검증 출력 임시 파일 2개(.vibe/orch/_tmp_v2_042219.jso). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-03T21:39:55+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 70개 파일 통과, 시험 198/198개 파일 통과(PASS 4779, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T21:39:55+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. 2026-12-03 21:31~21:37 실행. facts_lockrules.py --selftest ALL PASS. lockfacts_scan --regen-compare 52화면 실패 0, 행 수 차이 0, 바뀐 칸 0, UNKNOWN 46 → 46(반영 뒤 상태로 재생성돼 있음). engine_selfcheck PASS(신규 0). lockfacts_scan L1 0, L3 24(SSP0046 EditButton 근사 칸 범위 3건). 반영 전 값은 ENGINE_MASTER.md:2027 기록 인용(UNKNOWN 80, L1 · 변경 90개 파일 · 대상 목록 밖 변경 90개: Doc/asisfacts/screens/DMF0003/lock_rules.csv, Doc/asisfacts/screens/DMF0005/edit_expect.csv, Doc/asisfacts/screens/DMF0005/lock_rules.csv, Doc/asisfacts/screens/DMF0006/lock_rules.csv, Doc/asisfacts/screens/DMF0020/edit_expect.csv, Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+      "log": ".vibe\\logs\\2026-12-03T21-31-02_20261203042219SELF_claude_orch.log",
+      "sec": 396,
+      "costUsd": 0.8460401999999998,
+      "files": [
+        "Doc/asisfacts/screens/DMF0003/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0005/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0005/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0006/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0020/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0021/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0021/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0042/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0042/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0043/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0043/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/DMF0043/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0044/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0044/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0049/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0049/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0082/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0082/lock_rules.csv",
+        "Doc/asisfacts/screens/SCP0020/color_rules.csv",
+        "Doc/asisfacts/screens/SSP0015/edit_expect.csv",
+        "Doc/asisfacts/screens/SSP0015/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0020/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0021/edit_expect.csv",
+        "Doc/asisfacts/screens/SSP0021/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0046/color_rules.csv",
+        "Doc/asisfacts/screens/SSP0046/edit_expect.csv",
+        "Doc/asisfacts/screens/SSP0046/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/SSP0046/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0060/edit_expect.csv",
+        "Doc/asisfacts/screens/SSP0060/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/SSP0060/lock_rules.csv",
+        "Doc/e2e/results/SSP0046/_summary.csv",
+        "Doc/e2e/results/SSP0046/_summary.md",
+        "Doc/e2e/results/SSP0046/_test_timing.jsonl",
+        "Doc/e2e/results/SSP0046/html/data/163071c9ad8e9eaa9814c0890819f9b8acc222bd.png",
+        "Doc/e2e/results/SSP0046/html/data/2981d7dcf1df7ef87d2e0f08e8be1d750101d7ab.md",
+        "Doc/e2e/results/SSP0046/html/data/c828034d69ee65278952d4354932a3a5008dac5b.png",
+        "Doc/e2e/results/SSP0046/html/index.html",
+        "Doc/e2e/results/SSP0046/html/trace/assets/codeMirrorModule-BEB2e8M3.js",
+        "Doc/e2e/results/SSP0046/html/trace/assets/defaultSettingsView-D-g2vrvf.js",
+        "Doc/e2e/results/SSP0046/html/trace/assets/urlMatch-L3liM589.js",
+        "Doc/e2e/results/SSP0046/html/trace/codeMirrorModule.-QdMvsKi.css",
+        "Doc/e2e/results/SSP0046/html/trace/codicon.DCmgc-ay.ttf",
+        "Doc/e2e/results/SSP0046/html/trace/defaultSettingsView.C8BeHuxd.css",
+        "Doc/e2e/results/SSP0046/html/trace/index.B_TqY17P.css",
+        "Doc/e2e/results/SSP0046/html/trace/index.html",
+        "Doc/e2e/results/SSP0046/html/trace/index.oNry3Hjv.js",
+        "Doc/e2e/results/SSP0046/html/trace/manifest.webmanifest",
+        "Doc/e2e/results/SSP0046/html/trace/playwright-logo.svg",
+        "Doc/e2e/results/SSP0046/html/trace/snapshot.B_Jk1wbt.js",
+        "Doc/e2e/results/SSP0046/html/trace/snapshot.html",
+        "Doc/e2e/results/SSP0046/html/trace/sw.bundle.js",
+        "Doc/e2e/results/SSP0046/html/trace/uiMode.CYwC_gH1.js",
+        "Doc/e2e/results/SSP0046/html/trace/uiMode.CyMfwkXJ.css",
+        "Doc/e2e/results/SSP0046/html/trace/uiMode.html",
+        "Doc/e2e/results/SSP0046/html/trace/xtermModule.kHJ-D0s7.css",
+        "Doc/e2e/results/SSP0046/results.json",
+        "Doc/e2e/results/SSP0046/shots/SSP0046_common.png",
+        "Doc/e2e/results/SSP0046/shots/SSP0046_cond.png",
+        "Doc/e2e/results/SSP0046/shots/SSP0046_crud.png",
+        "Doc/e2e/results/SSP0046/shots/SSP0046_open.png",
+        "Doc/e2e/results/SSP0046/shots/SSP0046_searched.png",
+        "Doc/e2e/results/_summary.csv",
+        "Doc/e2e/results/_summary.md",
+        "Doc/e2e/specs/SSP0046.auth.spec.ts",
+        "Doc/e2e/specs/SSP0046.authcrud.spec.ts",
+        "Doc/e2e/specs/SSP0046.crud.spec.ts",
+        "Doc/e2e/specs/SSP0046.smoke.spec.ts",
+        "Doc/tobefacts/db/_export_log.md",
+        "Doc/tobefacts/db/btn_auth.csv",
+        "Doc/verify/SSP0046/_timing_live.json",
+        "Doc/verify/SSP0046/e2e/load_samples.csv",
+        "Doc/verify/SSP0046/prereq.json",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/E2E/accounts.json",
+        "tools/E2E/users.json",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/WORKLOG.md",
+        "Doc/e2e/_run.acct.21856.json",
+        "Doc/e2e/_run.acct.23012.json",
+        "Doc/e2e/_run.acct.24700.json",
+        "Doc/e2e/_run.acct.27704.json",
+        "Doc/e2e/_run.acct.34256.json",
+        "Doc/e2e/_run.acct.40780.json",
+        "Doc/e2e/_run.acct.50196.json",
+        "Doc/e2e/_run.e2e.SSP0046.lock",
+        "Doc/verify/SSP0046/opinion_intake.csv",
+        "Doc/verify/SSP0046/opinion_intake.json"
+      ]
+    }
+  ],
   "self": true,
   "check": "S16",
   "selfKey": "L1|SSP0046 existing_row 해석 못 한 잠금: EditButton:N siMain.LockRange(iRow, iStartCol + ",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261202064324_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796300821254,
+  "autoFp": "b07268dca0",
+  "applyStartMs": 1796301059960,
+  "interrupted": true,
+  "aiEndMs": 1796301458471,
+  "verifyJudge": {
+    "at": "2026-12-03T21:37:43+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 70개 파일 통과, 시험 198/198개 파일 통과(PASS 4779, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self2127",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796301595668,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/facts_lockrules.py --selftest → 'PASS 0 이상 칸 SSP0046 = 실제 SP 원문 :1904 FN_GET_ANL_SHIP_FROZEN_DAY_CNT(…) AS SHIP_FROZEN', 'ALL PASS'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/lockfacts_scan.py --regen-compare → '52화면 · 실패 0 · 행 수 차이 0 · 바뀐 칸 0 {} · UNKNOWN 46 → 46'. 반영 뒤 facts 가 이미 재생성돼 있음: Doc/asisfacts/screens/SSP0046/lock_rules.csv 6행(EditButton 563)과 8행(574) expand = LOOP~. UNKNOWN 46 = ENGINE_MASTER:2027 기록의 반영 뒤 값(80 → 46). 다른 화면 칸 변화 0"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/engine_selfcheck.py → '[selfcheck] full · 131.6초 · 전 항목 0(신규 0) · selftest JS 49개·PY 99개(DB 필요 4개 미실행)', '[selfcheck] PASS'"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/lockfacts_scan.py → '52화면 · L2 90 · L3 24 · L5 0 · L6 0'. totals 에 L1 키 없음(L1 0). L3 묶음 'SSP0046 EditButton 근사 칸 범위' count 3(EditButton:557, 563, 574)"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-03 21:31~21:37 실행. facts_lockrules.py --selftest ALL PASS. lockfacts_scan --regen-compare 52화면 실패 0, 행 수 차이 0, 바뀐 칸 0, UNKNOWN 46 → 46(반영 뒤 상태로 재생성돼 있음). engine_selfcheck PASS(신규 0). lockfacts_scan L1 0, L3 24(SSP0046 EditButton 근사 칸 범위 3건). 반영 전 값은 ENGINE_MASTER.md:2027 기록 인용(UNKNOWN 80, L1 34, L3 22). 이번 세션 실측 아님",
+    "note": "대상 3개 파일에 개선안이 이미 들어가 있음: facts_lockrules.py:52~55 NONNEG_COLS SSP0046 항목, :3599 selftest, _ENGINE_MASTER.md:2027 T834, _checker_defects.md:1027. 파일 수정 없음. 검증 출력 임시 파일 2개(.vibe/orch/_tmp_v2_042219.json, _tmp_v4_042219.json)는 확인 뒤 지움. followups 없음"
+  },
+  "snap": "prop_20261203042219_SELF"
 }

@@ -3,7 +3,7 @@
   "at": "2026-12-02T15:46:32+09:00",
   "ms": 1796193992894,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "open text rule single source",
   "title": "남은 일 문장 판정 규칙을 JS(orch-history.js)와 Python(improve_discover.py) 두 벌로 두지 않고 규칙 파일 1개와 공용 표본으로 맞춤",
   "evidence": "orch-history.js:77 RX_DESC 의 남김 예외 = 남(?:김|음|아|았|습). improve_discover.py:101 RX_DESC = 남(?:[김음아았습깁]|겼(?!던)), :100 주석 'orch-history.js RX_DESC 와 같은 예외'. improve_discover.py:103 RX_STAY, :104~109 RX_DESC2 는 JS 에 없음. JS :77 의 '미확인, 미실행, 미측정' 나열 지움은 Python 에 없음. session_work_scan.py:1587 은 improve_discover.py RX_DESC2 를 가져다 씀. known 의 대기 안 '남은 일 판정: 남은 것은 없습니다로 끝나는 끝난 보고를 남은 일에서 뺌' 도 같은 규칙에 예외 1개를 더하는 안임",
@@ -32,7 +32,66 @@
   "levelWhy": "남은 일, 미확인 문장 판정 오판 수정 절이 11-29~12-01 사이 orch-history.js 4절(11-29 07:20, 11-30 09:10, 11-30 09:18 31차, 11-30 12:19), improve_discover.py, session_work_scan.py 5절(11-30 RX_DESC2, 11-30 D1, 11-30 17:31 D1·D7, 12-01 남은 일 탐지기 동작 설명, 12-01 14:04 F6)으로 9절. 같은 예외를 두 언어에 따로 더하며 두 식이 서로 달라짐",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-04T00:48:51+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T00:50:00+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 74개 파일 통과, 시험 201/201개 파일 통과(PASS 4894, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 00:47:12), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261204_self0048"
+    },
+    {
+      "at": "2026-12-04T00:50:04+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T00:59:57+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 75개 파일 통과, 시험 202/202개 파일 통과(PASS 4921, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-history.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-04T00:59:57+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-04 00:51:45~00:57:22 실행. v1 improve_discover.py --selftest PASS 46 → 47, ALL PASS. v2 t_orch_history.js PASS 71 → 87, ALL PASS. v3 '원인은 미확인으로 남겼다' JS false/PY True → JS true/PY True. node --check orch-history.js 통과. node tools/VibeManager/test/run_all.js tools/VibeManager: 'ALL OK 파일 202/202 · 변경 23개 파일 · 대상 목록 밖 변경 19개: Doc/verify/_engine_selfcheck.json, tools/Harness/gate_baseline.tsv, tools/VibeManager/CHANGELOG.md, tools/VibeManager/extension.js, tools/VibeManager/flow-panel.js, tools/VibeManager/history.js",
+      "log": ".vibe\\logs\\2026-12-04T00-50-06_20261202154632SELF2_claude_orch.log",
+      "sec": 464,
+      "costUsd": 2.4397784000000002,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/verify/improve_discover.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/extension.js",
+        "tools/VibeManager/flow-panel.js",
+        "tools/VibeManager/history.js",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/menu-view.js",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/prompt-panel.js",
+        "tools/VibeManager/test/t_hist_console.js",
+        "tools/VibeManager/test/t_orch_history.js",
+        "tools/VibeManager/workbench.js",
+        "Doc/verify/_vma_check_20261204/4_tab_donemark_1s.png",
+        "Doc/verify/_vma_check_20261204/4_tab_donemark_5s.png",
+        "Doc/verify/_vma_check_20261204/5_tooltip_dark.png",
+        "Doc/verify/_vma_check_20261204/6_sugg_placeholder.png",
+        "tools/Harness/rules/open_text_rules.json",
+        "tools/VibeManager/scripts/vma_donemark_capture.ps1",
+        "tools/VibeManager/test/t_tiptheme.js",
+        "tools/VibeManager/test/t_wb_vma_style.js",
+        "tools/VibeManager/tiptheme.js"
+      ]
+    },
+    {
+      "at": "2026-12-04T01:01:27+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-04T01:00:34+09:00"
+    }
+  ],
   "newFiles": [
     "tools/Harness/rules/open_text_rules.json"
   ],
@@ -76,5 +135,66 @@
     "tools/VibeManager/test/t_orch_userrule.js",
     "tools/VibeManager/test/t_s6_group.js"
   ],
-  "waitNote": "앞 차례 대기: 20261202131535_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796312929917,
+  "autoFp": "473f33900f",
+  "applyStartMs": 1796313004183,
+  "aiEndMs": 1796313470479,
+  "verifyJudge": {
+    "at": "2026-12-04T00:57:54+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 75개 파일 통과, 시험 202/202개 파일 통과(PASS 4921, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261204_self0048",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-history.js"
+  ],
+  "appliedMs": 1796313597662,
+  "synced": [
+    "orch-history.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/improve_discover.py --selftest: 반영 전 PASS 46줄 + ALL PASS(2026-12-04 00:51:45) → 반영 뒤 PASS 47줄 + ALL PASS(00:54:09). 늘어난 줄 'PASS 공용 표본 대조 19건(식 출처 desc=file, desc2=file, stay=file)'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_history.js: 반영 전 PASS 71 + ALL PASS, 공용 표본 대조 0건 → 반영 뒤 PASS 87 + ALL PASS. 늘어난 16 = 'PASS 공용 규칙 파일 읽음 · 식 4개 출처 = 파일' 1건 + CHANGELOG 공용 표본 15건. 종전 JS 식을 넣어 돌리면 '원인은 미확인으로 남겼다', '미확인으로 남깁니다', '- 원인은 미확인으로 남겼음' 3건이 어긋나 잡힘"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "'원인은 미확인으로 남겼다' 판정. 반영 전 JS isUnverifiedSentence false, PY record_open True, changelog_open True → 어긋남. 반영 뒤 JS openLine true, isUnverifiedSentence true, PY True, True → 일치. '미확인으로 남깁니다' 도 반영 전 JS false, PY True → 반영 뒤 양쪽 true"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/open_text_rules.json",
+      "tools/VibeManager/orch-history.js",
+      "tools/Harness/verify/improve_discover.py",
+      "tools/VibeManager/test/t_orch_history.js"
+    ],
+    "verify_result": "2026-12-04 00:51:45~00:57:22 실행. v1 improve_discover.py --selftest PASS 46 → 47, ALL PASS. v2 t_orch_history.js PASS 71 → 87, ALL PASS. v3 '원인은 미확인으로 남겼다' JS false/PY True → JS true/PY True. node --check orch-history.js 통과. node tools/VibeManager/test/run_all.js tools/VibeManager: 'ALL OK 파일 202/202 PASS 4921 FAIL 0 77.3s'. python tools/Harness/verify/engine_selfcheck.py: 'full · 63.4초 · PY_COMPILE 0(신규 0) · ... · SELFTEST_JS 0(신규 0) · SELFTEST_PY 0(신규 0) · RULE_REGISTRY 0(신규 0)'. session_work_scan.py --selftest ALL PASS. python tools/Docs/doc_style.py tools/VibeManager/orch-history.js --quiet: 'orch-history.js | 문장 44 | 위반 0' (반영 전 0 → 반영 뒤 0)",
+    "note": "판정 범위: JS 는 CHANGELOG 를 읽으므로 src CHANGELOG 표본만 판정하고, ENGINE_MASTER 표본 4건은 Python record_open 만 판정함. JSON 의 _doc 에 이 범위를 적음. desc2, stay 는 Python 만 쓰고 JS 는 desc, selftest, cases, rule 을 읽음. 종전 식은 두 파일에 대체 식으로 그대로 둠(개선안 before_after '파일이 없거나 읽기 실패면 지금 식을 그대로 씀'). targets 의 다른 시험 파일 11개는 고칠 곳이 없어 손대지 않았고 run_all 에서 전부 통과함. 결과 출력용 임시 파일은 .vibe 아래에 만들었다가 지움. followups 없음."
+  },
+  "snap": "prop_20261202154632_SELF_2",
+  "effectiveMs": 1796313634578,
+  "effectiveAt": "2026-12-04T01:00:34+09:00"
 }

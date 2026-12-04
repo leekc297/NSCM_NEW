@@ -88,7 +88,8 @@
   "captures/SYS0014.png"
  ],
  "facts": [
-  "Doc/tobefacts/screens/SYS0014/"
+  "Doc/tobefacts/screens/SYS0014/",
+  "Doc/gen/SYS0014/"
  ],
  "buttons": [
   "Division:DELETE",

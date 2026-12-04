@@ -1,0 +1,30 @@
+{
+  "id": "20261203042419_SELF",
+  "at": "2026-12-03T04:24:19+09:00",
+  "ms": 1796239459118,
+  "source": "self",
+  "status": "pending",
+  "sig": "진입 확인 화면 없음일 때 디스크 화면 폴더와 실행 중 vite 화면 목록 대조 빠졌으면 vite 재시작 필요 원인 표시",
+  "title": "진입 확인 화면 없음일 때 디스크 화면 폴더와 실행 중 Vite 화면 목록 대조, 빠졌으면 'Vite 재시작 필요' 원인 표시",
+  "evidence": "세션 f0aafda2 12-02 14:10 '왜 빠졌는지는 미확인입니다.' 같은 세션 tool 394~424: GET http://127.0.0.1:5173/src/mdi/viewRegistry.tsx 응답의 '../../../../features/*/src/pages/*/index.ts' 145개, 디스크 146개, 차이 shipment-request-ssp0046 1개. 412: Vite PID 25652 CreationDate 2026-11-23 11:24:48, 폴더 index.ts 2026-12-02 09:10:28. 14:11:31 server_guard.py --ports 5173 재기동 뒤 146=146. 현재 tools/Harness/verify/run_verify.py:333-334 는 notFound 일 때 같은 서버로 1번 더 확인만 하고 :351-352 문구는 'FE 개발 서버 반영 확인' 안내뿐임. 사건 20261202_140229_R1_SSP0046",
+  "targets": [
+    "tools/Harness/verify/run_verify.py",
+    "tools/Harness/rules/improve_discover_ignore.csv",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "전: preflight_open 첫 확인이 notFound+authorized 이면 open_fail_why 문구만 찍고 같은 Vite 로 재확인, 실패하면 '[ERROR] [진입 실패] … 화면 없음 … FE 개발 서버 반영 확인'. 후: run_verify.py 에 vite_registry_gap(mid) 추가. (1) SCM_ADM_MNU_M 대신 nscm-fe/features/*/src/pages/*/index.ts 디스크 목록, (2) urllib 로 http://127.0.0.1:5173/src/mdi/viewRegistry.tsx(시간 제한 10초) 응답에서 정규식 '\\.\\./\\.\\./\\.\\./\\.\\./features/[^\"?]*index\\.ts' 목록을 구해 디스크에만 있는 폴더를 돌려줌(응답 실패면 None = 판단 안 함). preflight_open 의 else 분기(notFound+authorized)에서 호출해 빠진 폴더가 있으면 '[진입 확인] {mid}: FE 개발 서버 화면 목록에 없음 <폴더 목록> (디스크 N, 서버 M) → Vite 재시작 필요(server_guard.py --ports 5173)' 를 찍고, 최종 실패 줄 open_fail_why 결과 뒤에 같은 사유를 붙임. open_check.json 에 viteMissing 키로 남김. 재시작은 하지 않음. selftest 에 디스크 146 / 응답 145 가짜 입력으로 차이 1건, 응답 실패 시 None 시험 2건 추가. 반영 뒤 improve_discover_ignore.csv 에 '^session:f0aafda2$,왜 빠졌는지는 미확인입니다,\"Vite 재시작 14:11 해소(세션 f0aafda2 12-02 14:11) · 재발 탐지 run_verify.py vite_registry_gap <반영 줄>\",<반영일>,VMO 확인' 1행. _checker_defects.md 새 T번호 행, _ENGINE_MASTER.md '- HH:MM 추가:' 1줄",
+  "verify": "python tools/Harness/verify/run_verify.py --selftest → selftest OK · python tools/Harness/verify/engine_selfcheck.py PASS · python tools/Harness/verify/improve_discover.py 에서 D7|session:f0aafda2 가 예외로 빠짐",
+  "rollback": "run_verify.py 반영 전 사본(.bak_<날짜>_vitegap)으로 되돌리고 improve_discover_ignore.csv 에서 ^session:f0aafda2$ 행 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "S16",
+  "selfKey": "D7|session:f0aafda2",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261202131535_SELF"
+}

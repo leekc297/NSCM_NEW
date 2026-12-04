@@ -3,7 +3,7 @@
   "at": "2026-12-02T03:58:14+09:00",
   "ms": 1796151494201,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "vs code 작업으로 실행한 이력 행의 경과 표시",
   "title": "VS Code 작업으로 실행한 이력 행의 경과 표시",
   "evidence": "extension.js:215 는 history.begin 만 부르고, 이번에 본 proc.start 를 쓰는 곳은 workbench.js:890, server-service.js:260 뿐이라 orch-state 실행 중 목록에 없음. 이 경로의 진행 중 행은 경과가 나오지 않음",
@@ -21,7 +21,45 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T14:44:51+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T14:46:20+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4443, FAIL 0)(시험 다시 잼: VM 밖 파일 변경: tools/Harness/plan_state.json, pkg/SSP0045_PERF_CLOUD_20261203), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261203_self1444"
+    },
+    {
+      "at": "2026-12-03T14:46:26+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T14:50:43+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4443, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 extension.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-03T14:50:43+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 14:46:57~14:49:06. node --check 반영 전 → 반영 뒤 이상 없음 → 이상 없음. python tools/Docs/doc_style.py tools/VibeManager/extension.js --quiet: '문장 257 | 위반 0' → '문장 257 | 위반 0'. node tools/VibeManager/test/run_all.js tools/VibeManager: 'ALL OK 파일 187/187 PASS 4443 FAIL 0 81.3s' → 'ALL OK 파일 187/187 PA · 변경 2개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/extension.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-03T14-46-28_claude_orch.log",
+      "sec": 176,
+      "costUsd": 1.2527789,
+      "files": [
+        "Doc/_doc_style/extension.js.style.csv",
+        "tools/VibeManager/extension.js"
+      ]
+    },
+    {
+      "at": "2026-12-03T14:55:28+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-03T14:53:51+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261130173531_SELF",
@@ -31,5 +69,53 @@
     "tools/VibeManager/test/t_orch_selfcheck.js",
     "tools/VibeManager/test/t_wb_load.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796276689690,
+  "autoFp": "fbe5423bb3",
+  "applyStartMs": 1796276786404,
+  "aiEndMs": 1796276964876,
+  "verifyJudge": {
+    "at": "2026-12-03T14:49:30+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4443, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261203_self1444",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "extension.js"
+  ],
+  "appliedMs": 1796277042943,
+  "synced": [
+    "extension.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/extension.js 반영 전 14:46:57 이상 없음, 반영 뒤 14:47:25 이상 없음. 자기 시험에서 같은 형식의 proc.start, proc.end 를 orch-state 에 넣으니 실행 중 목록이 시작 뒤 1건, 끝 뒤 0건. VS Code 작업 실행 중 History 행 경과 표시는 VMO 가 설치 폴더로 복사하고 창을 다시 로드한 뒤에 볼 수 있어 미확인"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/extension.js"
+    ],
+    "verify_result": "2026-12-03 14:46:57~14:49:06. node --check 반영 전 → 반영 뒤 이상 없음 → 이상 없음. python tools/Docs/doc_style.py tools/VibeManager/extension.js --quiet: '문장 257 | 위반 0' → '문장 257 | 위반 0'. node tools/VibeManager/test/run_all.js tools/VibeManager: 'ALL OK 파일 187/187 PASS 4443 FAIL 0 81.3s' → 'ALL OK 파일 187/187 PASS 4443 FAIL 0 78.5s'. 자기 시험 출력 'start 뒤 실행 중 1건, end 뒤 0건'",
+    "note": "runShell 이 VS Code 작업을 시작할 때 proc.start(procId vt<n>, wb 0, stream task, 화면 ID, cmd)를 남김. 작업 시작 실패 때와 onTaskEnd 에서 proc.end(exit, ms_run)를 남김. 사건 기록은 새 함수 taskEvt 가 맡고, 기록 실패는 orch-errlog 에 남김. targets 의 시험 파일 3개는 run_all 전체 통과라 고치지 않음. 추가 확인 후보: VS Code 작업이 0이 아닌 종료 코드로 끝나면 orch-watch 가 실행 실패 사건을 올림. 워크벤치 실행과 같은 처리이고, 종료 코드가 null 이면 사건이 없음. 걸린 시간 2분 9초, 오래 걸린 단계 = run_all 2회(81.3초, 78.5초)."
+  },
+  "snap": "prop_20261202035814_SELF",
+  "effectiveMs": 1796277231329,
+  "effectiveAt": "2026-12-03T14:53:51+09:00"
 }

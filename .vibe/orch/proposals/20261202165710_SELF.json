@@ -3,7 +3,7 @@
   "at": "2026-12-02T16:57:10+09:00",
   "ms": 1796198230719,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "진입점 행 집계 증거 꼬리 문구를 결과 미검증 와 맞춤",
   "title": "진입점·행 집계 증거 꼬리 문구를 결과(미검증)와 맞춤",
   "evidence": "입력 key 'S16|C|X-ROW|진입점 집계 #검사 — <C>:# (미실행 검사가 남아 판정필요)' 322행/26화면. 원장 DMF0006 verify_ledger.csv 1339행 T-55232420: result=ERROR, evidence='진입점 집계 1검사 — NOT_RUN:1 (미실행 검사가 남아 판정필요)'. 결과 대입 tools/Harness/verify/mapping_trace.py:1557, 1578(NOT_RUN/TODO/NOPATH → ERROR, 2026-10-28·2026-11-26 T660). 문구 대입 mapping_trace.py:1558 ' (미실행 검사가 남아 판정필요)', 1581 ' (미실행 요소가 남아 판정필요)'. 사용자 노출 plain_detail.py:221(꼬리 문구를 설명에 그대로 씀). 소비처 backlog_types.py:31 은 '진입점 집계|행 집계', proof_backlog.py:29 는 '미실행 검사가 남아' 로 매칭해 문구 끝을 바꿔도 분류 유지.",
@@ -19,10 +19,140 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T14:23:16+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T14:24:30+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 14:21:38), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1423"
+    },
+    {
+      "at": "2026-12-03T14:24:35+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T14:29:12+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T14:29:12+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 2건(합격 판정에서 뺌): v2 다음 CheckList 실행 뒤 checker_defect_scan.py 로 '미실행 검사가 남아 판정필요' 탐지 행 수 감소 확인 (다음 실행이 있어야 확인) / v1 python tools/Harness/verify/engine_selfcheck.py PASS, python tools/Harness/verify/mapping_trace.py --selftest ALL PASS,  (실행한 부분: python tools/Harness/verify/mapping_trace.py --selft)"
+    },
+    {
+      "at": "2026-12-03T14:29:12+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건, 반영 뒤 확인 1건. 2026-12-03 14:24:54 반영 전: mapping_trace.py --selftest 117/117 PASS, backlog_types.py --selftest 12/12 PASS. 2026-12-03 14:25:10 반영 뒤: py_compile 2파일 오류 0, mapping_trace.py --selftest 117/117 PASS, backlog_types.py --selftest 12/12 PASS (Y11 예문 '(미실행 검사가 남아 미검증)' PASS). engine_selfcheck.py 전체는 지시로 미실 · 변경 35개 파일 · 대상 목록 밖 변경 32개: Doc/UserManual/SYSTEM/content/SYS0001.json, Doc/UserManual/SYSTEM/content/SYS0002.json, Doc/UserManual/SYSTEM/content/SYS0003.json, Doc/UserManual/SYSTEM/content/SYS0004.json, Doc/UserManual/SYSTEM/content/SYS0007.json, Doc/UserManual/SYSTEM/content/SYS0008.json",
+      "log": ".vibe\\logs\\2026-12-03T14-24-36_20261202165710SELF_claude_orch.log",
+      "sec": 59,
+      "costUsd": 0.6544926000000001,
+      "files": [
+        "Doc/UserManual/SYSTEM/content/SYS0001.json",
+        "Doc/UserManual/SYSTEM/content/SYS0002.json",
+        "Doc/UserManual/SYSTEM/content/SYS0003.json",
+        "Doc/UserManual/SYSTEM/content/SYS0004.json",
+        "Doc/UserManual/SYSTEM/content/SYS0007.json",
+        "Doc/UserManual/SYSTEM/content/SYS0008.json",
+        "Doc/UserManual/SYSTEM/content/SYS0010.json",
+        "Doc/UserManual/SYSTEM/content/SYS0011.json",
+        "Doc/UserManual/SYSTEM/content/SYS0012.json",
+        "Doc/UserManual/SYSTEM/content/SYS0013.json",
+        "Doc/UserManual/SYSTEM/content/SYS0014.json",
+        "Doc/UserManual/SYSTEM/content/SYS0017.json",
+        "Doc/UserManual/SYSTEM/content/SYS0019.json",
+        "Doc/UserManual/SYSTEM/content/SYS0020.json",
+        "Doc/UserManual/SYSTEM/content/SYS0021.json",
+        "Doc/UserManual/SYSTEM/plan.json",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/rules/ui_design_split.csv",
+        "tools/Harness/verify/backlog_types.py",
+        "tools/Harness/verify/mapping_trace.py",
+        "tools/VibeManager/WORKLOG.md",
+        "Doc/UserManual/SYSTEM/captures/SYS0016.png",
+        "Doc/UserManual/SYSTEM/content/SYS0016.json",
+        "Doc/UserManual/_capture_ids.json",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/07_insp_variants.py",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/07_plan_82P_V0.txt",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/07_plan_82P_V1.txt",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/07_plan_82P_V3.txt",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/07_plan_82P_V5.txt",
+        "_artifacts/_th_scan_20261203.json",
+        "_artifacts/_th_scan_20261203.txt",
+        "_artifacts/_th_selftest_20261203.txt",
+        "_artifacts/_tmp_um/plan_SYSTEM_before_pre.json",
+        "_artifacts/_tmp_um/prep_before.txt",
+        "_artifacts/_tmp_um/run_prep.py"
+      ]
+    }
+  ],
   "self": true,
   "check": "S16",
   "selfKey": "S16|C|X-ROW|진입점 집계 #검사 — <C>:# (미실행 검사가 남아 판정필요)",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261202063739_SELF_2"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796275389663,
+  "autoFp": "ae690441b0",
+  "applyStartMs": 1796275475869,
+  "aiEndMs": 1796275535428,
+  "postChecks": [
+    {
+      "n": 2,
+      "text": "다음 CheckList 실행 뒤 checker_defect_scan.py 로 '미실행 검사가 남아 판정필요' 탐지 행 수 감소 확인",
+      "why": "다음 실행이 있어야 확인",
+      "status": "open",
+      "at": "2026-12-03T14:25:40+09:00"
+    },
+    {
+      "n": 1,
+      "text": "python tools/Harness/verify/engine_selfcheck.py PASS, python tools/Harness/verify/mapping_trace.py --selftest ALL PASS, python tools/Harness/verify/backlog_types.py --selftest ALL PASS",
+      "why": "실행한 부분: python tools/Harness/verify/mapping_trace.py --selftest 반영 전 'selftest 117/117' → 반영 뒤 'selftest 117/117'. python tools/Harness/verify/backlog_types.py --selftest 반영 전 'selftest 12/12' → 반영 뒤 ",
+      "status": "open",
+      "at": "2026-12-03T14:25:40+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-03T14:25:40+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1423",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796275752250,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "실행한 부분: python tools/Harness/verify/mapping_trace.py --selftest 반영 전 'selftest 117/117' → 반영 뒤 'selftest 117/117'. python tools/Harness/verify/backlog_types.py --selftest 반영 전 'selftest 12/12' → 반영 뒤 'selftest 12/12'. 반영 뒤 'PASS Y11 ← 진입점 집계 3검사 — ~ (미실행 검사가 남아 미검증)'. py_compile 두 파일 출력 없음. 실행하지 않은 부분: python tools/Harness/verify/engine_selfcheck.py 전체는 지시('전체 시험(run_all.js, engine_selfcheck.py 전체)은 실행하지 않는다')로 실행 안 함. 묶음 마지막에 VMO 게이트가 실행함"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/mapping_trace.py",
+      "tools/Harness/verify/backlog_types.py"
+    ],
+    "verify_result": "2026-12-03 14:24:54 반영 전: mapping_trace.py --selftest 117/117 PASS, backlog_types.py --selftest 12/12 PASS. 2026-12-03 14:25:10 반영 뒤: py_compile 2파일 오류 0, mapping_trace.py --selftest 117/117 PASS, backlog_types.py --selftest 12/12 PASS (Y11 예문 '(미실행 검사가 남아 미검증)' PASS). engine_selfcheck.py 전체는 지시로 미실행(VMO 게이트 몫).",
+    "note": "개선안 줄 번호는 지금 파일과 다름. mapping_trace.py 1558 → 1574줄, 1581 → 1597줄, backlog_types.py 61 → 64줄. 같은 문자열을 찾아 그 3곳만 Edit 로 고침. 결과값(ERROR) 계산 줄은 손대지 않음. git diff 에서 mapping_trace.py 는 +31/-5 로 나오지만 이번 안이 고친 것은 1줄. 나머지는 편집 전부터 커밋 안 된 변경이고 건드리지 않음. v2(다음 CheckList 뒤 checker_defect_scan.py 탐지 행 수 감소)는 다음 실행이 있어야 확인됨. 임시 출력 파일 _artifacts/_vmo_*.txt 5개는 지움."
+  },
+  "snap": "prop_20261202165710_SELF"
 }

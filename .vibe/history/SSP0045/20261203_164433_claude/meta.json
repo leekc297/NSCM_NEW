@@ -1,0 +1,43 @@
+{
+  "id": "SSP0045",
+  "task": "claude",
+  "scope": "both",
+  "note": "[화면 SSP0045] · Doc/gen/SSP0045/CHECK.md · Doc/gen/SSP0045/DOD.md · AS-IS 액션 대조표: Doc/asisfacts/screens/SSP0045/__asis-actions__.md · Doc/asi",
+  "start": "2026-12-03T16:44:33+09:00",
+  "end": "2026-12-03T16:47:13+09:00",
+  "exit": 0,
+  "sources": [
+    {
+      "name": "fe",
+      "dir": "C:\\Projects\\NSCM\\nscm-fe\\features\\shipping\\src\\pages\\shipment-request-semi",
+      "files": 16
+    },
+    {
+      "name": "db",
+      "dir": "C:\\Projects\\NSCM\\Doc\\gen\\SSP0045",
+      "files": 0
+    },
+    {
+      "name": "docs",
+      "dir": "C:\\Projects\\NSCM\\Doc\\asisfacts\\agent\\SSP0045",
+      "files": 8
+    },
+    {
+      "name": "gap",
+      "dir": "C:\\Projects\\NSCM\\Doc\\gap",
+      "files": 1
+    }
+  ],
+  "source": "prompt",
+  "label": "",
+  "text": "인덱스 설정했습니다. 다시 조회속도 점검 쿼리 제공해주세요. FP INDEX 수립 후 조회 속도가 더 안좋아 졌습니다. ",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-03T16-44-33_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "afterAt": "2026-12-03T16:47:13+09:00",
+  "changed": []
+}

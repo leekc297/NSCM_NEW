@@ -3,7 +3,7 @@
   "at": "2026-12-01T11:29:57+09:00",
   "ms": 1796092197748,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/flow panel.js|flow타일workbench상태타일workbenchjsn메뉴트리ext",
   "title": "사용자 지시 R325 같은 문제: tools/VibeManager/flow-panel.js:88 Flow 타일, WORKBENCH 상태 타일(workbench.js:584), 메뉴 트리(extension.js:462, 495)가 미검증 합계만 보임. exte",
   "evidence": "규칙 R325 \"미검증 건수를 보이는 곳은 처리 대상, 담당 결정, 집계 행을 나눠 보이고 앞 회차보다 늘면 늘어난 행의 종류와 사유를 함께 적음\" (원래 지시 2026-11-25 19:43 \"제가 의문이 생기는 지점은 방금 미검증 해소를 해서 미검증 41을 처리했는데, 지금 실행한 미검증 해소에 미검증이 103건으로 표기되는 이유가 무었인지 확인해주세요.?\") · tools/VibeManager/flow-panel.js:88 s.chkTip = `FAIL ${sm.FAIL} · 판정필요 ${sm['판정필요']} · 미검증 ${sm['미검증']} · 미검증 시트",
@@ -22,7 +22,73 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T17:42:52+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T17:44:56+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4491, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:41:19), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1742"
+    },
+    {
+      "at": "2026-12-03T17:45:03+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 17:48:29",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-03T17:54:31+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4515, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 flow-panel.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-03 17:54:32",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203175431_SELF"
+    },
+    {
+      "at": "2026-12-03T17:54:32+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 17:47:54 기준. node --check flow-panel.js: 반영 전 CHECK_OK → 반영 뒤 CHECK_OK. t_webview_syntax.js: 반영 뒤 ALL PASS. python tools/Docs/doc_style.py tools/VibeManager/flow-panel.js --quiet: 반영 전 '문장 26 | 위반 0' → 반영 뒤 '문장 35 | 위반 0'. 실데이터 6화면 triageSplit: SSP0005 fresh(처리대상 0, 결정 11, 집계 9), SCP0096, · 변경 20개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/orch-usercheck.js.style.csv, tools/Harness/gate_baseline.tsv, Doc/_doc_style/SYS0019_BatchLog_TestCases4_v1.0.xlsx.style.csv",
+      "log": ".vibe\\logs\\2026-12-03T17-45-04_20261201112957SELF2_claude_orch.log",
+      "sec": 201,
+      "costUsd": 1.1474688000000002,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "tools/Analysis/verify_query/verify_query.py",
+        "tools/Docs/make_docs.py",
+        "tools/Docs/screen_status.py",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/rules/lockfacts_scan_ignore.csv",
+        "tools/Harness/verify/form_scen_gen.py",
+        "tools/Harness/verify/test_unverified_gate.py",
+        "tools/Harness/verify/unverified_resolve.py",
+        "tools/VibeManager/flow-panel.js",
+        "tools/VibeManager/job-runner.js",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/orch-checkerscan.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_checkerscan.js",
+        "tools/VibeManager/test/t_job_dup.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "Doc/_doc_style/SYS0019_BatchLog_TestCases4_v1.0.xlsx.style.csv"
+      ]
+    },
+    {
+      "at": "2026-12-03T18:31:00+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-03T18:30:06+09:00"
+    }
+  ],
   "plain": {
     "what": "미검증 건수를 보이는 곳은 처리 대상, 담당 결정, 집계 행을 나눠 보이고 앞 회차보다 늘면 늘어난 행의 종류와 사유를 함께 적음 규칙을 tools/VibeManager/flow-panel.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -38,5 +104,67 @@
     "tools/VibeManager/test/t_webview_syntax.js",
     "tools/VibeManager/test/t_webview_theme_sel.js"
   ],
-  "waitNote": "앞 차례 대기: 20261201112955_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796287342824,
+  "autoFp": "92282a0750",
+  "applyStartMs": 1796287503752,
+  "aiEndMs": 1796287705406,
+  "verifyJudge": {
+    "at": "2026-12-03T17:48:29+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4515, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼"
+  },
+  "selfTag": "20261203_self1742",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "flow-panel.js"
+  ],
+  "appliedMs": 1796288071720,
+  "synced": [
+    "flow-panel.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/flow-panel.js 반영 전 CHECK_OK → 반영 뒤 CHECK_OK. node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager 반영 뒤 ALL PASS(flow(ko) 스크립트 구문, 같은 이름 함수 없음 포함). node tools/VibeManager/test/run_all.js 는 묶음 지시(전체 시험은 마지막 안 뒤 VMO 게이트가 1회 실행)로 실행하지 않음, blocked 사유 = 다른 안 편집 섞임. 자기 시험 %TEMP%/t_tri_split.js 5건 PASS(분류 없음 null, 원장 시각 일치 = 나눔, 원장 바뀜 = 분류 미갱신, 분류가 CheckList 시작 전 = 분류 미갱신, ledger_mtime 없음 + 분류 시각 뒤 = 나눔)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/flow-panel.js"
+    ],
+    "verify_result": "2026-12-03 17:47:54 기준. node --check flow-panel.js: 반영 전 CHECK_OK → 반영 뒤 CHECK_OK. t_webview_syntax.js: 반영 뒤 ALL PASS. python tools/Docs/doc_style.py tools/VibeManager/flow-panel.js --quiet: 반영 전 '문장 26 | 위반 0' → 반영 뒤 '문장 35 | 위반 0'. 실데이터 6화면 triageSplit: SSP0005 fresh(처리대상 0, 결정 11, 집계 9), SCP0096, SCP0111, SCP0005, SSP0014, SCP0028 = 분류 미갱신(분류 뒤 원장 바뀜).",
+    "note": "flow-panel.js 에 triageSplit(vd, env) 추가, 내보내기에 포함. unverified_triage.json 의 ledger_mtime 과 지금 verify_ledger.csv 시각 차이 2초 이내이고 분류 시각(at)이 run_verify started 이후일 때만 chkCounts 에 처리대상(actionable), 결정(after.decide + after.human), 집계(after.aggregate), 분류시각을 담음. ledger_mtime 이 없으면 분류 시각만 봄. 맞지 않으면 chkCounts.분류 = '분류 미갱신', 분류사유를 담고 chkTip 에 '(분류 미갱신: 사유)' 표시. 재수행 전(pendingRecheck) 분기는 그대로. targets 의 시험 파일 4개는 stageStatus 를 다루지 않아 고치지 않음. 함수 시험은 %TEMP%/t_tri_split.js(vscode 대체 모듈)로 실행. before_after 의 workbench.js, extension.js 사용 부분은 targets 밖이라 followups 로 적음. 개선안의 줄 번호(workbench.js:584, extension.js:462, 495, 498)는 지금 파일과 다름. 지금 사용처는 workbench.js:611, extension.js:525.",
+    "followups": [
+      {
+        "title": "WORKBENCH 상태 타일, 메뉴 트리가 chkCounts 의 처리대상, 결정, 집계, 분류 미갱신을 표시",
+        "evidence": "tools/VibeManager/workbench.js:611 상태 타일이 c['미검증'] 합계만 표시. tools/VibeManager/extension.js:525 메뉴 트리가 unverified_triage.json 을 시각 확인 없이 바로 표시. flow-panel.js triageSplit 반영 뒤 chkCounts 에 처리대상, 결정, 집계, 분류(분류 미갱신) 키가 있음",
+        "targets": [
+          "tools/VibeManager/workbench.js",
+          "tools/VibeManager/extension.js"
+        ],
+        "before_after": "workbench.js:611 '미검증 N' → '미검증 N(처리 대상 a · 결정 b · 집계 c)', c.분류 가 있으면 '미검증 N(분류 미갱신)'. extension.js:525 → require('./flow-panel').triageSplit(vd, env) 결과 fresh 가 false 면 '분류 미갱신' 표시",
+        "verify": "node --check 두 파일 · node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager. 지금 값: 6화면 중 분류 미갱신 5(SCP0096, SCP0111, SCP0005, SSP0014, SCP0028), 나눔 1(SSP0005). 기대: 타일과 트리가 같은 판정을 보임. 반영 전 화면 표시는 미측정(창 다시 로드 필요)",
+        "rollback": "두 파일 .bak 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261201112957_SELF_2",
+  "effectiveMs": 1796290206390,
+  "effectiveAt": "2026-12-03T18:30:06+09:00"
 }

@@ -1,0 +1,29 @@
+{
+  "id": "20261203_161136_R12_ALL",
+  "at": "2026-12-03T16:11:36+09:00",
+  "ms": 1796281896282,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U43 BATCH JOB 다음 항목 시작 안 됨 11분 B20261203_045209",
+  "screen": "",
+  "sig": "R12|S13|U43|B20261203_045209",
+  "count": 1,
+  "repeat": null,
+  "detail": "BATCH JOB B20261203_045209 단계 run, 끝 183/343, 마지막 끝 또는 시작 2026-12-03 16:00, 기준 5분 · 다음 항목 20261201084318_SELF 상태 pending · 대기 사유 앞 차례 대기: 20261202145103_SELF · 자가진단 2026-12-03 16:02 정기 · 기록 .vibe/orch/batches/B20261203_045209.md",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U43|B20261203_045209",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-03T19:35:26+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ]
+}

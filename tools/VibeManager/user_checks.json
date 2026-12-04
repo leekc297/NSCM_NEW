@@ -1,6 +1,6 @@
 {
  "about": "사용자 지적 원장(2026-11-20 사용자 지시: 상황을 보고 입력한 지적은 VMO 감시가 자가진단하고 보완). 항목 = 지적 원문 + 감지기. orch-usercheck.js 가 자가진단 S13 으로 실행. 새 지적은 학습기가 더함. purpose = 목적 키(진단 사다리 L4 가 같은 목적 키 지적을 묶음, 없으면 감지기 이름이 목적 키)",
- "coveredUntil": "2026-12-02T20:54:11+09:00",
+ "coveredUntil": "2026-12-03T20:49:59+09:00",
  "items": [
   {
    "id": "U1",
@@ -72,7 +72,10 @@
    "params": {
     "withinSec": 120
    },
-   "status": "active"
+   "status": "active",
+   "also": [
+    "2026-12-03 10:01 VMO EVENT 에서 작업중인 종료없이 사라진 실행의 경우 리로드 로 중단된 프로세스는 사용자가 다시 실행할 수 있습니다. 사용자가 중지하고 삭제한 경우에는 종료가 없어서 원천 삭제해서 다시 종료없는 프로세스로 인식되면 안됩니다."
+   ]
   },
   {
    "id": "U7",
@@ -103,7 +106,10 @@
    "params": {},
    "status": "active",
    "also": [
-    "2026-11-20 10:07 VMO 의 모니터링이 방금과 같이 중지를 했는데 중지가 되지 않고 수행되고 있는 이런것을 찾아서 스스로 개선하는 보완을 수행해야 합니다. VMO 모니터링에게 요청하는 것은 어제부터 오늘까지의 제가 VM 을 보완하기 위해서 입력한 프롬프트와 같이 상황을 보고 입력한 내용에 대해서는 모니터링을 통해서 자가진단하고 보완이 이루어 지도록 되어야 합니다. VM 의 "
+    "2026-11-20 10:07 VMO 의 모니터링이 방금과 같이 중지를 했는데 중지가 되지 않고 수행되고 있는 이런것을 찾아서 스스로 개선하는 보완을 수행해야 합니다. VMO 모니터링에게 요청하는 것은 어제부터 오늘까지의 제가 VM 을 보완하기 위해서 입력한 프롬프트와 같이 상황을 보고 입력한 내용에 대해서는 모니터링을 통해서 자가진단하고 보완이 이루어 지도록 되어야 합니다. VM 의 ",
+    "2026-12-03 08:59 VMO 에 첨부와 같이 VMW 와 2개 UI의 CHECKLIST 작업이 보입니다.",
+    "2026-12-03 09:45 VMO 에 다시 VMW 와 2개 UI 에 대한 CHECKLIST 작업이 보입니다. 원인을 찾아서 근본적인 해결을 해주세요.",
+    "2026-12-03 09:45 방금 보였다가 사라졌습니다."
    ]
   },
   {
@@ -454,7 +460,10 @@
    "detector": "batchRunShown",
    "params": {},
    "status": "active",
-   "why": "B20261130_104034 는 단계 run 이었고 16:03:15 1건 반영, 다음 항목은 사본 태그 1615 로 시작해 16:37 반영(CHANGELOG.md:7~13)이라 16:18 에 작업 중이었음. 표시 누락이 원인임. orchestra.js:1139~1146 bjRunCards, CHANGELOG.md:15~17 반영 기록이 있음. uiShown 은 개선안과 사건 목록만, jobListShown 은 VMW 작업만 봐 잡지 못함. 실화면 미확인"
+   "why": "B20261130_104034 는 단계 run 이었고 16:03:15 1건 반영, 다음 항목은 사본 태그 1615 로 시작해 16:37 반영(CHANGELOG.md:7~13)이라 16:18 에 작업 중이었음. 표시 누락이 원인임. orchestra.js:1139~1146 bjRunCards, CHANGELOG.md:15~17 반영 기록이 있음. uiShown 은 개선안과 사건 목록만, jobListShown 은 VMW 작업만 봐 잡지 못함. 실화면 미확인",
+   "also": [
+    "2026-12-03 17:41 BATCH JOB 창의 상단 프로젝트 명칭에 왜 P4 가 보이지 않고 P5 명칭이 보이나요?"
+   ]
   },
   {
    "id": "U38",
@@ -473,7 +482,7 @@
    "symptom": "VMW 에서 실행한 뒤 실행 여부가 보이지 않아 다시 누르면 같은 업무, 같은 화면이 두 번 실행됨",
    "detector": "duplicateJobRun",
    "params": {},
-   "status": "pending-detector",
+   "status": "active",
    "why": "events.jsonl 11899, 11912행에 같은 업무(CheckList 전체기능 재점검, 화면 3개) 작업이 약 3초 간격으로 2개 시작됨. SSP0005 는 11932행에서 끝난 뒤 11933행에서 둘째 작업이 다시 실행함. 기존 감지기 중 중복 실행을 판정하는 것이 없음. 글에는 고친 파일이 없으나 jobs.js:31~34, 118~123, 134~135, 440~441 과 job-runner.js:74, 84~85 에 차단과 알림 코드가 있음. 코드 동작 시험은 미실행. R17 은 잠금 방식과 재실행 결과, R256 은"
   },
   {
@@ -503,7 +512,7 @@
    "symptom": "VMW 에서 SSP0046 'CheckList 전체기능 재점검' 실행이 원장(Doc/verify/SSP0046/verify_ledger.csv) 없이 시작돼 측정 213초 뒤 exit 7 로 실패함(J20261202_135855, 12-02 14:02:29)",
    "detector": "prereqMissingRun",
    "params": {},
-   "status": "pending-detector",
+   "status": "active",
    "why": "events.jsonl 14710~14726행: 측정 212,975ms 뒤 '[ERROR] 원장 없음 ... 🔎 CheckList 먼저 실행' 으로 실패함. VMO 가 R1 사건(20261202_140229_R1_SSP0046)을 열고 14:02:36 원인 확인 세션을 띄웠으나, 실행 전 선행 확인 누락을 판정하는 감지기는 목록에 없음. R101 에 같은 규칙이 있음"
   },
   {
@@ -514,7 +523,16 @@
    "detector": "batchJobStall",
    "params": {},
    "status": "active",
-   "why": "멈춤과 표시 잘림을 같이 지적함. BATCH JOB 진행 멈춤을 판정하는 기존 감지기가 없음. batchRunShown 은 보이는지만 보고 vmoCadence 는 사건, 개선안 공백만 봄. 상자 크기는 R2 와 같은 규칙임"
+   "why": "멈춤과 표시 잘림을 같이 지적함. BATCH JOB 진행 멈춤을 판정하는 기존 감지기가 없음. batchRunShown 은 보이는지만 보고 vmoCadence 는 사건, 개선안 공백만 봄. 상자 크기는 R2 와 같은 규칙임",
+   "also": [
+    "2026-12-03 09:33 리로드 후 BATCH JOB 중 병렬로 실행되던 작업이 병렬로 동시 재시작하지 않고, 한건만 시작되는 것 같습니다. 이전에 병렬로 설정되어 있던 부분에서 리로드 되면 병렬작업 동시시작 할 수 있도록 보완 요청 합니다.",
+    "2026-12-03 10:41 이번 BATCH JOB 은 오래 실행되네요. 실제 수행되고 있는지 확인해주세요.",
+    "2026-12-03 11:22 현재의 작업이 완료되면 VMO BATCH JOB 에서 다음 작업이 진행되고 있지 않는데, 이부분도 확인해서 보완해주세요.",
+    "2026-12-03 11:40 그리고 사람 판단으로 인해서 정지가 되어 버리면 큰 작업을 돌리고 사람이 계속 보고 있어야 하는데, 그건 VMO 의 취지에 맞지 않습니다.",
+    "2026-12-03 12:05 BATCH JOB 이 진행중이지 않은데 다음 작업이 바로 시작을 하지 못하고 있습니다. 이부분은 계속 지적했던 부분인데 원인 확인해서 근본적인 조치 요청 합니다.",
+    "2026-12-03 16:17 VMO BATCH JOB 이 멈춰 있는지 확인해주세요.",
+    "2026-12-03 18:15 VMO 의 BATCH JOB 현재 작업이 20분을 초과하고 있습니다. 무슨 작업을 진행하고 있는지, 잘 진행중인지 확인해주세요"
+   ]
   },
   {
    "id": "U44",
@@ -533,7 +551,7 @@
    "symptom": "리로드 뒤 병렬 3건이 바로 실행될 줄 알았는데 시작되지 않음",
    "detector": "batchParallelUnderrun",
    "params": {},
-   "status": "pending-detector",
+   "status": "active",
    "why": "12번에서 실행 순서를 바꾼 것을 보면 원인은 자가진단 차례임. 병렬 부족을 판정하는 감지기가 없음"
   },
   {
@@ -555,6 +573,146 @@
    "params": {},
    "status": "active",
    "why": "orch-improve.js:457 주석에 같은 판정 개선안이 줄 이동 때문에 2회 되돌려진 원인이 적혀 있음. 반영 실패 반복은 R171 과 같은 원칙이지만 목적 키 2개(checklistTime, reloadResume)와 목적이 다름"
+  },
+  {
+   "id": "U48",
+   "at": "2026-12-03 08:52",
+   "quote": "VMW 가 실행되고 CHECKLIST 작업이 진행중인것 같아요.. 누가 왜 실행한건지 확인해주세요.",
+   "symptom": "사용자가 실행하지 않은 VMW CheckList 작업이 진행 중으로 보이고 누가 왜 띄웠는지 알 수 없음",
+   "detector": "jobOriginMissing",
+   "params": {},
+   "status": "pending-detector",
+   "why": "도구 동작을 지적하고 원인 확인을 요청함. 5, 14번에서 같은 표시가 가짜 실행 중 표시로 확인됨"
+  },
+  {
+   "id": "U49",
+   "at": "2026-12-03 11:00",
+   "quote": "게이트 시간이 너무 길어요. 줄이는 방법 찾아서 보완해주세요",
+   "symptom": "반영 전 게이트 소요가 길어 줄여 달라는 요청",
+   "detector": "gateDurationLong",
+   "params": {},
+   "status": "pending-detector",
+   "why": "오래 걸림 지적이고 workbench.js 를 고침. 게이트 소요를 판정할 기존 감지기와 기록 type 이 없음"
+  },
+  {
+   "id": "U50",
+   "at": "2026-12-03 11:44",
+   "quote": "방금의 3건도 2건은 처리 가능하고 한건만 반려대상이였습니다.",
+   "symptom": "사람 판단 대기 3건 중 2건은 처리할 수 있었는데 3건 모두 사람 판단으로 올림",
+   "detector": "humanWaitOverReject",
+   "params": {},
+   "status": "pending-detector",
+   "why": "VMO 분류 판단이 틀렸다는 지적이고 orch-proptarget.js 를 고침. 기존 감지기 중 분류 오판을 잡는 것이 없음"
+  },
+  {
+   "id": "U51",
+   "at": "2026-12-03 12:04",
+   "quote": "작업관리자에서 보면 CPU 사용량이 50% 미만인데, VMO 에서 CPU 사용량이 90% 이상이거나 100%로 표기되는 경우가 보입니다. 원인 확인해주세요.",
+   "symptom": "작업관리자 CPU 50% 미만인데 VMO 는 90% 이상, 100% 로 표시함",
+   "detector": "cpuMetricMismatch",
+   "params": {},
+   "status": "pending-detector",
+   "why": "VMO 표시 값이 실제와 다르다는 지적임. 기존 감지기 중 부하 표시 값을 검증하는 것이 없음"
+  },
+  {
+   "id": "U52",
+   "at": "2026-12-03 13:49",
+   "quote": "BATCH JOB 진행 중인 항목 중 아래 항목의 시간이 왜 이렇게 많이 소요되는지 확인 해주세요. \n\n<pasted_content id=\"2fb2\">\nBATCH JOB\n보완\nVMO\n125/342 완료\n● AI Agent 34번 AsisLive 도구 폴더 경로를 vibe_ctx.tools_root 로 나눔 · AI 가 고치는 중 · 7분 29초째\n● AI Agent 102번 게이트 5 원장 재생성 경로 확정(ledger.py 단독 재생성 행 수가 지금 원장의 49~59%) · AI 가 고치는 중 · 7분 46초째\n● Script 133번 검증, 업무 규칙 글에 남은 소스 줄 번호 · 반영 전 점검 · 28분 32초째\n● AI Agent 150번 사건 진단 자료 모음 생성기 tools/Gen/incident_",
+   "symptom": "BATCH JOB Script 항목 133, 160, 185, 191번이 반영 전 점검에서 28분 넘게 머묾",
+   "detector": "preGateSlow",
+   "params": {},
+   "status": "pending-detector",
+   "why": "특정 단계 소요가 길다는 지적이고 orch-selfcheck.js 를 고침. 기존 batchStepStall 은 STEP 전환만 봄"
+  },
+  {
+   "id": "U53",
+   "at": "2026-12-03 13:58",
+   "quote": "지금은 작업관리자에서는 CPU 42% 사용중인데, VMO 에서는 90% 이상 사용하는 것으로 확인됩니다. 원인 확인 해주세요.",
+   "symptom": "작업관리자 CPU 42% 인데 VMO 는 90% 이상으로 표시함",
+   "detector": "cpuMetricMismatch",
+   "params": {},
+   "status": "pending-detector",
+   "why": "12번과 같은 현상 재발 지적이고 orch-state.js 를 고침"
+  },
+  {
+   "id": "U54",
+   "at": "2026-12-03 14:03",
+   "quote": "작업관리자의 CPU 사용량과 VMO 의 CPU 사용량이 보는 기준이다른 것 같아요",
+   "symptom": "작업관리자와 VMO 의 CPU 사용량 측정 기준이 다름",
+   "detector": "cpuMetricMismatch",
+   "params": {},
+   "status": "pending-detector",
+   "why": "12번과 같은 현상이고 orchestra.js 를 고침"
+  },
+  {
+   "id": "U55",
+   "at": "2026-12-03 14:05",
+   "quote": "CPU 의 전체 코어 기준 사용량이 맞는지 의문이네요.",
+   "symptom": "VMO CPU 값이 전체 코어 기준이 맞는지 의문",
+   "detector": "cpuMetricMismatch",
+   "params": {},
+   "status": "pending-detector",
+   "why": "12번 현상의 측정 기준을 다시 지적함"
+  },
+  {
+   "id": "U56",
+   "at": "2026-12-03 14:17",
+   "quote": "작업관리자에 실제 보이는 값은 42%였는데 보고 있는 값과 실제 표현하는 값의 차이가 보입니다. 다시 확인해주세요.",
+   "symptom": "작업관리자 42% 와 VMO 표시 값이 아직 다름",
+   "detector": "cpuMetricMismatch",
+   "params": {},
+   "status": "pending-detector",
+   "why": "12번 현상이 조치 뒤 남았다는 지적임"
+  },
+  {
+   "id": "U57",
+   "at": "2026-12-03 14:23",
+   "quote": "지금은 다른 값이 보입니다.",
+   "symptom": "VMO CPU 값이 작업관리자와 다시 다르게 보임",
+   "detector": "cpuMetricMismatch",
+   "params": {},
+   "status": "pending-detector",
+   "why": "12번 현상이 다시 나타났다는 지적임"
+  },
+  {
+   "id": "U58",
+   "at": "2026-12-03 14:34",
+   "quote": "그래도 조금 따로 놀기는 하는 것 같아요.. 방금의 경우 작업관리자는 최대 70% 이상 올라간적이 있는데, VMO 는 83% 이상을 표기하기도 합니다.",
+   "symptom": "작업관리자 최대 70% 인데 VMO 는 83% 이상 표시. 값이 따로 움직임",
+   "detector": "cpuMetricMismatch",
+   "params": {},
+   "status": "pending-detector",
+   "why": "12번 현상이 남았다는 지적이고 orch-state.js 를 고침"
+  },
+  {
+   "id": "U59",
+   "at": "2026-12-03 17:45",
+   "quote": "현재의 P4 PROJECT내 343건 중 212건 완료되었고 나머지는 지금 실행중입니다. 그런데 왜 P4 가 완료되었다고 판단하는 거죠?",
+   "symptom": "P4 요청 343건 중 212건 완료, 131건 실행 중인데 P4 를 완료로 판정함",
+   "detector": "batchPrematureDone",
+   "params": {},
+   "status": "pending-detector",
+   "why": "VMO 완료 판정 오류 지적. 기존 감지기 중 요청 완료 시점과 항목 상태를 대조하는 것이 없음"
+  },
+  {
+   "id": "U60",
+   "at": "2026-12-03 18:18",
+   "quote": "지금은 VM 에 프로젝트 개념을 도입하기 위하여 작업을 진행중인데, 실제 E2E을 왜 실행하나요?  목적과 맞지 않는 작업인것 같은데, 현재의 대기중인 BATCH JOB 까지 전체를 확인해서, 프로젝트 개념을 도입하기 위한 작업이 아닌 작업의 경우 실제 필요한지에 대한 의문이 듭니다. 어던 의견인지 의견주세요.",
+   "symptom": "프로젝트 개념 도입 BATCH JOB 안에서 목적과 맞지 않는 E2E 실행이 진행됨",
+   "detector": "batchOffPurposeItem",
+   "params": {},
+   "status": "pending-detector",
+   "why": "VMO 가 묶은 작업 범위 지적. 기존 감지기는 목적 부합을 보지 않음"
+  },
+  {
+   "id": "U61",
+   "at": "2026-12-03 20:40",
+   "quote": "font color 가 아직도 green 계열이네요. 이부분 theme 에 맞도록 변경해주세요.  기본적으로 black theme 에는 whte 를 사용해주세요. \n그리고 입력한 프롬프트가 scroll 되면 보이지 않습니다. 보이는 console 의 마지막 프롬프트는 항상 고정되어 보이도록 해주세요. \nbash 의 in/out  edit 의 좌/우 에 box 내에 보이는 글자의 폰트는 더 작게 줄여주세요.",
+   "symptom": "36번 반영 뒤에도 글자색이 초록 계열이고 스크롤하면 입력 프롬프트가 사라지며 Bash, Edit 상자 글자가 큼",
+   "detector": "greenTextColor",
+   "params": {},
+   "status": "pending-detector",
+   "why": "앞선 수정이 반영되지 않았다는 지적이라 issue 로 봄. 실행 기록이 아닌 소스 CSS 로만 판정할 수 있어 새 감지기로 적음"
   }
  ]
 }

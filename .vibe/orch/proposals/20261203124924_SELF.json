@@ -1,0 +1,41 @@
+{
+ "id": "20261203124924_SELF",
+ "at": "2026-12-03T12:49:24+09:00",
+ "ms": 1796269764033,
+ "source": "self",
+ "status": "pending",
+ "sig": "usrcombo 유형이 업무 단어로 바뀌지 않음",
+ "title": "UsrCombo 유형이 업무 단어로 바뀌지 않음",
+ "evidence": "SSP0202 cboStatus, cboChangeType 유형 칸과 SCP0111 cboDivision 등 유형 칸 'UsrCombo'. UsrComboBox는 '콤보'로 나옴. CTRL_KO 미확인",
+ "targets": [
+  "tools/Docs/make_docs.py"
+ ],
+ "before_after": "CTRL_KO에 UsrCombo → 콤보 대응 추가",
+ "verify": "probe_make_docs.py 유형 칸 'UsrCombo' 건수. 지금 DMF0045 2, SSP0202 2, SCP0111 3 → 기대 0",
+ "rollback": "tools/Docs/make_docs.py.bak_<날짜>",
+ "impact": "fix",
+ "level": "",
+ "levelWhy": "",
+ "incident": "",
+ "screen": "",
+ "history": [
+  {
+   "at": "2026-12-03 18:26:24",
+   "by": "사용자",
+   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
+  }
+ ],
+ "self": true,
+ "check": "FU",
+ "selfKey": "FU|20261201154712_SELF",
+ "kind": "fix",
+ "autoWaitMs": 1801473984264,
+ "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+ "park": {
+  "group": "보완",
+  "at": "2026-12-03 18:26:24",
+  "by": "사용자 지시 2026-12-03 재취합",
+  "from": "미룬 항목"
+ },
+ "autoTried": false
+}

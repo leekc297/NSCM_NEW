@@ -1,0 +1,128 @@
+{
+  "id": "20261204080747_SELF",
+  "at": "2026-12-04T08:07:47+09:00",
+  "ms": 1796339267099,
+  "source": "self",
+  "status": "applied",
+  "sig": "db first 팩 pack.json 계약 감쌈 devmode selftest",
+  "title": "db-first 팩: pack.json, 계약 감쌈(devMode), selftest",
+  "evidence": "tools/Harness/harness.json repairScope = DB_ONLY(08:04 조회). 해당 코드 90파일(VibeManager 57, Harness 30). 실행 hook .claude/hooks/check-work-mode.ps1(tpl_code_deferred.csv EH019, P5 넘김)",
+  "targets": [
+    "tools/packs/dev-mode/db-first/pack.json (신규)",
+    "tools/packs/dev-mode/db-first/contract.py (신규)",
+    "tools/packs/dev-mode/db-first/contract.js (신규)",
+    "tools/packs/dev-mode/db-first/selftest.js (신규)"
+  ],
+  "before_after": "전: 작업 모드 판정이 VM, Harness 코드에 흩어짐. 후: devMode.scope() = harness.json repairScope, allowedTargets() = DB_ONLY 면 DB 객체와 가이드, DB_FE 면 nscm-fe, nscm-be 추가. members 에 check-work-mode.ps1 은 목록만(고치지 않음). JS, PY 결과가 같아야 함",
+  "verify": "node tools/packs/dev-mode/db-first/selftest.js 반영 전 파일 없음 → 반영 뒤 scope() 'DB_ONLY', JS와 PY 결과 차이 0",
+  "rollback": "tools/packs/dev-mode/db-first 폴더 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T09:51:38+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T09:52:08+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 77개 파일 통과, 시험 209/209개 파일 통과(PASS 5030, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 09:48:04), 정의 정합 통과 · 백업 태그 20261204_self0951"
+    },
+    {
+      "at": "2026-12-04T09:52:13+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T09:53:53+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-04T09:53:53+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-04 09:53:32 node --check contract.js, selftest.js, python -m py_compile contract.py 통과(SYNTAX_OK). node tools/packs/dev-mode/db-first/selftest.js: 'PASS T3 scope() | scope() 'DB_ONLY' · harness.json repairScope 'DB_ONLY'', 'PASS T5 JS, PY 결과 | 비교 4건 · 차이 0건', '결과 6/6 통과'. 반영 전 폴더 없음(09:52:24 · 변경 16개 파일 · 대상 목록 밖 변경 9개: Doc/verify/_llm_usage.csv, tools/VibeManager/CHANGELOG.md, Doc/verify/_PROMPT_CATALOG/llm_usage.csv, tools/packs/tobe-be/springboot35-mybatis/contract.js, tools/packs/tobe-be/springboot35-mybatis/pack.json, tools/packs/tobe-be/springboot35-mybatis/selftest.js",
+      "log": ".vibe\\logs\\2026-12-04T09-52-14_20261204080747SELF_claude_orch.log",
+      "sec": 95,
+      "costUsd": 0.8141174,
+      "files": [
+        "Doc/verify/_llm_usage.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/verify/_PROMPT_CATALOG/llm_usage.csv",
+        "tools/packs/dev-mode/db-first/contract.js",
+        "tools/packs/dev-mode/db-first/contract.py",
+        "tools/packs/dev-mode/db-first/pack.json",
+        "tools/packs/dev-mode/db-first/selftest.js",
+        "tools/packs/tobe-be/springboot35-mybatis/contract.js",
+        "tools/packs/tobe-be/springboot35-mybatis/pack.json",
+        "tools/packs/tobe-be/springboot35-mybatis/selftest.js",
+        "tools/packs/tobe-db/oracle19c/contract.py",
+        "tools/packs/tobe-db/oracle19c/pack.json",
+        "tools/packs/tobe-db/oracle19c/selftest.py",
+        "tools/packs/tobe-grid/wijmo-flexgrid/contract.js",
+        "tools/packs/tobe-grid/wijmo-flexgrid/pack.json",
+        "tools/packs/tobe-grid/wijmo-flexgrid/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-04T10:03:01+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 77개 파일 통과, 시험 210/210개 파일 통과(PASS 5046, FAIL 0), 정의 정합 통과, 점검 도중 VM 파일 변경으로 2회 다시 잼"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796345482822,
+  "autoFp": "658067be54",
+  "applyStartMs": 1796345533175,
+  "aiEndMs": 1796345628727,
+  "verifyJudge": {
+    "at": "2026-12-04T09:53:53+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261204_self0951",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796345633089,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/packs/dev-mode/db-first/selftest.js 실행(2026-12-04 09:53:32). 반영 전 폴더 없음 → 반영 뒤 PASS T1~T6, '결과 6/6 통과', 종료 코드 0. T3 scope() 'DB_ONLY' = harness.json repairScope 'DB_ONLY'. T5 JS, PY 결과 비교 4건 차이 0건"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/dev-mode/db-first/pack.json",
+      "tools/packs/dev-mode/db-first/contract.py",
+      "tools/packs/dev-mode/db-first/contract.js",
+      "tools/packs/dev-mode/db-first/selftest.js"
+    ],
+    "verify_result": "2026-12-04 09:53:32 node --check contract.js, selftest.js, python -m py_compile contract.py 통과(SYNTAX_OK). node tools/packs/dev-mode/db-first/selftest.js: 'PASS T3 scope() | scope() 'DB_ONLY' · harness.json repairScope 'DB_ONLY'', 'PASS T5 JS, PY 결과 | 비교 4건 · 차이 0건', '결과 6/6 통과'. 반영 전 폴더 없음(09:52:24 ls) → 반영 뒤 6/6 통과",
+    "note": "작업 모드 표(DB_ONLY 수정 3개, nscm-fe, nscm-be 가이드만 / DB_FE 수정 5개)는 pack.json scopes 한 곳에 두고 JS, PY 가 같이 읽음. check-work-mode.ps1 은 members 목록만 올리고 고치지 않음. 검사 중 생긴 __pycache__ 삭제. 전체 시험(run_all.js)은 지시대로 실행 안 함, 묶음 끝 VMO 게이트가 실행"
+  },
+  "snap": "prop_20261204080747_SELF",
+  "earlyClosed": "2026-12-04T09:53:53+09:00"
+}

@@ -62,6 +62,15 @@ const sleep = t => new Promise(r => setTimeout(r, t));
     const bpa = bp.find(x => x.purpose === '개선안 반영'); const bpp = bp.find(x => x.purpose === '프롬프트');
     chk('집계: Claude 용도별 3건 → 2행 · n 합 3 · 소요 큰 순 · 실패 1 · 시간 초과 1', bp.length === 2 && bp.reduce((a, x) => a + x.n, 0) === 3 && bp[0].key === 'orch 개선안 반영' && bpa.n === 2 && bpa.sec === 8 && bpa.fail === 1 && bpp.n === 1 && bpp.timedOut === 1, JSON.stringify(bp));
     const db = d2.claude.byPurpose; chk('집계: digest claude.byPurpose n 합 = calls', Array.isArray(db) && db.reduce((a, x) => a + x.n, 0) === d2.claude.calls, JSON.stringify(db)); }
+  // 개선안 20261201065648_REVIEW_2: 자가진단 4줄 → 게이트 S2 포함 n 2 합 660, S2 미포함 n 1 합 2, 정기 S2 포함 n 1 합 372. applyCost = 게이트 S2 포함 합 + 개선안 반영 AI 시간
+  { const G = '개선안 반영 게이트';
+    ev.emit('selfcheck', { why: G, ran: ['S1', 'S2', 'S4'], sec: 300, fail: 0 }); ev.emit('selfcheck', { why: G, ran: ['S1', 'S2', 'S4'], sec: 360, fail: 1 });
+    ev.emit('selfcheck', { why: G, ran: ['S1', 'S4'], sec: 2, fail: 0 }); ev.emit('selfcheck', { why: '정기 점검', ran: ['S1', 'S2', 'S4'], sec: 372, fail: 0 });
+    const ds = im.digest(7); const sc = ds.selfchecks || []; const f = (w, s2) => sc.find(r => r.why === w && r.withS2 === s2) || {};
+    const a = f(G, true), b = f(G, false), c = f('정기 점검', true);
+    chk('집계: 자가진단 게이트 S2 포함 n 2 합 660 중앙값 330 최대 360 fail 1', a.n === 2 && a.sec === 660 && a.medianSec === 330 && a.maxSec === 360 && a.fail === 1, JSON.stringify(sc));
+    chk('집계: 자가진단 게이트 S2 미포함 n 1 합 2, 정기 S2 포함 n 1 합 372', b.n === 1 && b.sec === 2 && c.n === 1 && c.sec === 372, JSON.stringify(sc));
+    const ac = ds.applyCost || {}; chk('집계: applyCost 게이트 660초, 개선안 반영 AI 0회, 건당 null(뒤 시험의 Claude 건수를 바꾸지 않게 AI 사건은 넣지 않음)', ac.gateSec === 660 && ac.n === 0 && ac.aiSec === 0 && ac.perApplySec === null, JSON.stringify(ac)); }
   // 개선안 20261130010108_REVIEW: 끝 기록 없는 호출 1건(TSTK001) + run.cut(what claude)로 끊긴 호출 1건(TSTK002) → unfinished 1, unfinishedRows 1행, cutByReload 1. 주인 PID 가 다른 run.cut 항목은 맞추지 않음
   { ev.emit('claude.start', { ms: t108 + 1000, pid: 999995, wb: 2, screen: 'TSTK002', source: 'chain', label: '끊긴 호출', childPid: 880003 });
     ev.emit('run.cut', { owner: 999995, runs: [{ what: 'claude', owner: 999996, screen: 'TSTK001', t0: t108 }, { what: 'claude', owner: 999995, screen: 'TSTK002', label: '끊긴 호출', t0: t108 + 1000 }] });
@@ -221,6 +230,19 @@ const sleep = t => new Promise(r => setTimeout(r, t));
     chk('바쁠 때 사람 승인 = 승인 접수(approvedWait) · 승인 대기 상태 · 다시 승인해도 기록 1번', q1.queued === true && q2.queued === true && pq.status === 'pending' && pq.approvedWait && pq.approvedWait.by === '사용자' && pq.history.filter(h => /승인 접수/.test(h.what)).length === 1, JSON.stringify(pq.history.slice(-3)));
     chk('바쁠 때 Claude 호출 없음', calls().length === nCalls);
     chk('바쁠 때 대기 승인 반영 안 함', (await im.pumpApprovals()) === '' && im.get(id).status === 'pending');
+    // 개선안 20261201193936_SELF: 같은 사유로 건너뛸 때 nextMs 가 지났으면 nextMs 만 다시 적음(tries, why, 이력 그대로). 지나지 않았으면 저장 안 함
+    // 개선안 20261201095103_SELF: 간격 60초 → 10분(저장 10분에 1회 이하)
+    { im._noteSkipped({ id }, '시험 사유'); const s0 = im.get(id); const w0 = s0.approvedWait; const h0 = s0.history.length;
+      s0.approvedWait.nextMs = Date.now() - 1000; im.save(s0); const t1 = Date.now(); im._noteSkipped({ id }, '시험 사유'); const s1 = im.get(id); const w1 = s1.approvedWait;
+      chk('같은 사유 + nextMs 지남 = nextMs 만 다시 적음(10분 뒤) · tries, why, 승인 시각, 이력 그대로', w1.why === '시험 사유' && w1.tries === w0.tries && w1.ms === w0.ms && w1.nextMs >= t1 + 600000 && w1.nextMs <= Date.now() + 600000 && s1.history.length === h0, JSON.stringify({ w0, w1 }));
+      const n1 = w1.nextMs; im._noteSkipped({ id }, '시험 사유'); const w2 = im.get(id).approvedWait;
+      chk('같은 사유 + nextMs 안 지남 = 그대로(저장 안 함)', w2.nextMs === n1 && w2.tries === w0.tries, JSON.stringify(w2));
+      // 개선안 20261201095103_SELF: 에이전트 바쁨 때도 지난 nextMs 만 10분 뒤로 다시 적음. 안 지났으면 그대로
+      const s3 = im.get(id); s3.approvedWait.nextMs = Date.now() - 1000; im.save(s3); const h3 = s3.history.length; const t3 = Date.now();
+      const r3 = await im.pumpApprovals(); const s4 = im.get(id); const w4 = s4.approvedWait;
+      chk('바쁠 때 nextMs 지남 = nextMs 만 10분 뒤로 · why, tries, 이력 그대로 · 반영 안 함', r3 === '' && s4.status === 'pending' && w4.nextMs >= t3 + 600000 && w4.why === '시험 사유' && w4.tries === w0.tries && s4.history.length === h3, JSON.stringify(w4));
+      const n4 = w4.nextMs; await im.pumpApprovals();
+      chk('바쁠 때 nextMs 안 지남 = 그대로', im.get(id).approvedWait.nextMs === n4); }
     release(); await hold; setMode('apply-ok');
     const pid = await im.pumpApprovals(); const pa = im.get(id);
     chk('에이전트가 비면 대기 승인 자동 반영 · approvedWait 지움', pid === id && pa.status === 'applied' && !pa.approvedWait && R('tools/E2E/e2e.config.json').includes('60') && pa.history.some(h => /대기한 승인으로 반영 시작/.test(h.what)), JSON.stringify(pa.history.slice(-3).map(h => h.what.slice(0, 60))));
@@ -274,11 +296,13 @@ const sleep = t => new Promise(r => setTimeout(r, t));
     let ok3; try { ok3 = im.changelogSelf({ id: 'T_RECFAIL', title: '기록 실패', evidence: 'e', before_after: 'b' }, null, f1, { text: 'OK' }, { copied: [] }, 'trec', false); } finally { fs.appendFileSync = ap; }
     chk('기록 쓰기 실패 = CHANGELOG 절은 종전대로 씀, 기록 줄 수 그대로', ok3 === true && R('tools/VibeManager/CHANGELOG.md').includes('개선안 T_RECFAIL 승인') && rows().length === n0 + 2 && n0 >= 1, `ok3=${ok3} n=${rows().length} n0=${n0}`); }
   // 개선안 20261127005352_SELF: CHANGELOG 쓰기 실패 주입 → 대기 파일 1줄 → 다음 호출 때 두 절 모두 쓰고 대기 파일 0줄
-  { const fr = require('../fs-retry'); const orig = fr.writeFileSyncRetry; const pf = path.join(vibeDir, 'orch', 'changelog_pending.jsonl');
+  { const fr = require('../fs-retry'); const orig = fr.writeFileSyncRetry; const origA = fr.writeFileAtomic; const pf = path.join(vibeDir, 'orch', 'changelog_pending.jsonl');
     const cnt = () => { try { return fs.readFileSync(pf, 'utf8').split(/\r?\n/).filter(Boolean).length; } catch { return 0; } };
     W('tools/VibeManager/CHANGELOG.md', '# CHANGELOG\n');
-    fr.writeFileSyncRetry = () => { const e = new Error('EBUSY 주입'); e.code = 'EBUSY'; throw e; };
-    let ok1; try { ok1 = im.changelogSelf({ id: 'T_FAIL1', title: '실패 절', evidence: 'e', before_after: 'b' }, null, ['tools/VibeManager/orch-x.js'], { text: 'OK' }, { copied: [] }, 't1', false); } finally { fr.writeFileSyncRetry = orig; }
+    const busy = () => { const e = new Error('EBUSY 주입'); e.code = 'EBUSY'; throw e; }; fr.writeFileSyncRetry = busy;
+    fr.writeFileAtomic = busy; // 2026-12-04 개선안 20261204012035_SELF: orch-improve.js 가 writeFileAtomic 을 먼저 부름(안쪽 writeFileSyncRetry 는 바꿔치기가 걸리지 않음)
+    let ok1; try { ok1 = im.changelogSelf({ id: 'T_FAIL1', title: '실패 절', evidence: 'e', before_after: 'b' }, null, ['tools/VibeManager/orch-x.js'], { text: 'OK' }, { copied: [] }, 't1', false); } finally { fr.writeFileSyncRetry = orig;
+      fr.writeFileAtomic = origA; }
     const n1 = cnt(); const ok2 = im.changelogSelf({ id: 'T_OK2', title: '성공 절', evidence: 'e', before_after: 'b' }, null, ['tools/VibeManager/orch-x.js'], { text: 'OK' }, { copied: [] }, 't2', false);
     const n2 = cnt(); const cl = R('tools/VibeManager/CHANGELOG.md');
     chk('CHANGELOG 쓰기 실패 → 대기 파일 1줄 → 다음 호출 뒤 0줄 · 두 절 모두 있음', ok1 === false && n1 === 1 && ok2 === true && n2 === 0 && cl.includes('개선안 T_FAIL1 승인') && cl.includes('개선안 T_OK2 승인') && cl.indexOf('# CHANGELOG') > cl.indexOf('T_FAIL1'), `ok1=${ok1} n1=${n1} ok2=${ok2} n2=${n2}`); }

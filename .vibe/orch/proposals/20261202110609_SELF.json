@@ -1,28 +1,42 @@
 {
-  "id": "20261202110609_SELF",
-  "at": "2026-12-02T11:06:09+09:00",
-  "ms": 1796177169563,
-  "source": "self",
-  "status": "pending",
-  "sig": "검증 쿼리 sql error 사용자 이력 에 실행 여부 입력과 no run 추가",
-  "title": "검증 쿼리(SQL ERROR, 사용자 이력)에 실행 여부 입력과 --no-run 추가",
-  "evidence": "tools/VibeManager/steps.json:1843 VQ.sqlerror, :1864 VQ.user 의 args 에 실행 여부 입력 없음 · tools/Analysis/verify_query/verify_query.py 에 no-run 처리 0건 · 규칙 R332(2026-12-01 13:17 '실행하지 말고 쿼리만 제공해주세요.')",
-  "targets": [
-    "tools/VibeManager/steps.json",
-    "tools/Analysis/verify_query/verify_query.py"
-  ],
-  "before_after": "steps.json VQ.sqlerror, VQ.user inputs 에 run(Y/N, 기본 Y)을 추가하고 N 이면 '--no-run' 을 args 에 넘김. 엔진의 buildArgs 는 빈 값을 버리므로 '${input:runflag}' 형태로 N 일 때만 '--no-run' 을 넣는 방식은 엔진 확인 뒤 정함. verify_query.py make 는 --no-run 이면 사내 ZIOUI1 실행 확인을 건너뛰고 결과 파일에 '미실행' 을 표시함",
-  "verify": "node tools/VibeManager/test/t_vq_route.js · python tools/Analysis/verify_query/verify_query.py --selftest",
-  "rollback": "두 파일 .bak 복원",
-  "impact": "fix",
-  "level": "",
-  "levelWhy": "",
-  "incident": "",
-  "screen": "",
-  "history": [],
-  "self": true,
-  "check": "FU",
-  "selfKey": "FU|20261201140641_SELF_2",
-  "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261201175302_SELF"
+ "id": "20261202110609_SELF",
+ "at": "2026-12-02T11:06:09+09:00",
+ "ms": 1796177169563,
+ "source": "self",
+ "status": "pending",
+ "sig": "검증 쿼리 sql error 사용자 이력 에 실행 여부 입력과 no run 추가",
+ "title": "검증 쿼리(SQL ERROR, 사용자 이력)에 실행 여부 입력과 --no-run 추가",
+ "evidence": "tools/VibeManager/steps.json:1843 VQ.sqlerror, :1864 VQ.user 의 args 에 실행 여부 입력 없음 · tools/Analysis/verify_query/verify_query.py 에 no-run 처리 0건 · 규칙 R332(2026-12-01 13:17 '실행하지 말고 쿼리만 제공해주세요.')",
+ "targets": [
+  "tools/VibeManager/steps.json",
+  "tools/Analysis/verify_query/verify_query.py"
+ ],
+ "before_after": "steps.json VQ.sqlerror, VQ.user inputs 에 run(Y/N, 기본 Y)을 추가하고 N 이면 '--no-run' 을 args 에 넘김. 엔진의 buildArgs 는 빈 값을 버리므로 '${input:runflag}' 형태로 N 일 때만 '--no-run' 을 넣는 방식은 엔진 확인 뒤 정함. verify_query.py make 는 --no-run 이면 사내 ZIOUI1 실행 확인을 건너뛰고 결과 파일에 '미실행' 을 표시함",
+ "verify": "node tools/VibeManager/test/t_vq_route.js · python tools/Analysis/verify_query/verify_query.py --selftest",
+ "rollback": "두 파일 .bak 복원",
+ "impact": "fix",
+ "level": "",
+ "levelWhy": "",
+ "incident": "",
+ "screen": "",
+ "history": [
+  {
+   "at": "2026-12-03 18:26:24",
+   "by": "사용자",
+   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
+  }
+ ],
+ "self": true,
+ "check": "FU",
+ "selfKey": "FU|20261201140641_SELF_2",
+ "kind": "fix",
+ "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+ "park": {
+  "group": "보완",
+  "at": "2026-12-03 18:26:24",
+  "by": "사용자 지시 2026-12-03 재취합",
+  "from": "지금 묶음"
+ },
+ "autoWaitMs": 1801473984264,
+ "autoTried": false
 }

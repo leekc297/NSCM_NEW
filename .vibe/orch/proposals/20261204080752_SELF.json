@@ -1,0 +1,28 @@
+{
+  "id": "20261204080752_SELF",
+  "at": "2026-12-04T08:07:52+09:00",
+  "ms": 1796339272454,
+  "source": "self",
+  "status": "pending",
+  "sig": "결과 폴더 밖 변경 판정과 git 동작 차이 확인",
+  "title": "결과 폴더 밖 변경 판정과 Git 동작 차이 확인",
+  "evidence": "요청 '결과 폴더 밖 변경 판정' 규칙. P4 기록 project.json git 항목 sha256 앞 16자리 d698f1c69556ae7c(p4/git_same.md)",
+  "targets": [
+    "Doc/vm_multi_project/p5/changed_outside.md (신규)",
+    "Doc/vm_multi_project/p5/git_same.md (신규)"
+  ],
+  "before_after": "전: 없음. 후: P5 개선안 changed_files 와 git status 대조. 다른 작업, .vibe/orch, user_checks.json, user_rules.json, 검사 부산물은 따로 적고 판정에서 뺌. git 설정 4파일 값 비교, project.json git 항목 해시 비교, push, fetch, 커밋 0 확인",
+  "verify": "project.json git 항목 해시 반영 전 d698f1c69556ae7c(P4 기록) → 반영 뒤 같음. P5 changed_files 밖 P5 변경 0",
+  "rollback": "결과 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxx",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261204080751_SELF(다시 세운 20261204111245_SELF)"
+}

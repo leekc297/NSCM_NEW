@@ -661,7 +661,8 @@ export async function widenFrom(p: Nscm['page'], months: number): Promise<number
 /** 기본 조회가 0행이면 실제 화면 후보로 대안 조회를 시도한다 — ① Division 후보 순회 ② 기간(period) 시작 2년 앞으로. 행이 생기는 첫 조건에서 멈춘다(2026-10-31 SCP0041 기본 조회 0행 → 전 검사 ERROR).
  *  사전 데이터셋을 쓰지 않는다(화면 콤보 후보·실데이터만). 결과 via 는 증거용 경로 설명 */
 // 2026-12-01 사용자 지시: 행이 나온 조건은 파일(lib/condmemo.ts)에도 남겨 다른 작업자, 다시 뜬 작업자, 다음 실행이 다시 쓴다
-const ENSURE_MEMO = new Map<string, CondMemo>();
+// 2026-12-03 20261202074621_SELF: none 메모에 그때 minRows(min)와, 행은 있었으나 minRows 미달로 버린 앞 메모(keep)를 같이 남긴다(이 실행 안 메모만, 파일에는 안 씀)
+const ENSURE_MEMO = new Map<string, CondMemo & { min?: number; keep?: CondMemo }>();
 const setMemo = (key: string, m: CondMemo) => { ENSURE_MEMO.set(key, m); saveMemo(key, m); };
 const candZero = (nscm: Nscm, b0: number, n: number) => n <= 0 && serverZero(nscm.calls.slice(b0));
 const DIV_LB = /^\s*\*?\s*(Div\.?|Division)\s*\*?\s*$/i;
@@ -850,15 +851,20 @@ export async function ensureRows(nscm: Nscm, maxDiv = 3, key = 'default', minRow
   const mKeys = sheets.map(s => `${key}|${s}`);
   key = `${key}|${curSheet}`;
   const tried: string[] = [];
-  const memo = ENSURE_MEMO.get(key);
+  const memo0 = ENSURE_MEMO.get(key);
+  // 2026-12-03 20261202074621_SELF: none 메모는 남길 때 minRows 이상인 호출만 재시도 생략한다. 더 작은 minRows 호출은 keep(앞 메모)을 재적용하거나 아래 순회를 한다
+  if (memo0?.none && (memo0.min ?? 1) <= minRows) return { rows, via: `기본 조회 ${minRows > 1 ? `${minRows}행 미만` : '0행'} · 대안 전부 ${minRows > 1 ? `${minRows}행 미만` : '0행'}(이전 시도 ${memo0.via} · 재시도 생략)` };
+  const memo: CondMemo | undefined = memo0?.none ? memo0.keep : memo0;
+  let keep: CondMemo | undefined;
   if (memo) {
-    if (memo.none) return { rows, via: `기본 조회 ${minRows > 1 ? `${minRows}행 미만` : '0행'} · 대안 전부 ${minRows > 1 ? `${minRows}행 미만` : '0행'}(이전 시도 ${memo.via} · 재시도 생략)` };
     if (memo.years) await widenAll(memo.years);
     if (memo.div) await nscm.setDivision(memo.div).catch(() => false);
     if (memo.req) { const reqWas = [...nscm.requiredFilled]; await nscm.fillRequired(memo.req.label, memo.req.idx).catch(() => ''); nscm.requiredFilled.splice(0, nscm.requiredFilled.length, ...reqWas); }  // T59 필수 후보 재적용 · 필수 칸 목록은 바꾸지 않는다
     rows = await searchCount();
     if (rows >= minRows) return { rows, via: `${memo.via} (메모 재적용 → ${rows}행)` };
     // 2026-12-02 20261202011202_SELF(R333): 다시 조회해 minRows 미만이면 메모를 버리고 아래 순회를 그대로 한다
+    //   2026-12-03 20261202074621_SELF: 행이 있었으나 minRows 미달이면 버린 메모를 keep 으로 두고 끝의 none 메모에 붙인다(작은 minRows 호출용)
+    if (rows > 0) keep = memo;
     ENSURE_MEMO.delete(key); tried.push(`메모 재적용:${rows}행`);
   }
   // 2026-12-01 사용자 지시: 앞 시험(다른 작업자, 앞 실행)이 찾은 조건을 먼저 쓴다. 다시 조회해 행이 나온 때만 채택하고 아니면 아래 순회를 그대로 한다
@@ -985,7 +991,9 @@ export async function ensureRows(nscm: Nscm, maxDiv = 3, key = 'default', minRow
   const beOk = await bePortOpen().catch(() => true);
   //   대안을 하나도 시도하지 못한 경우(tried 0 · Division 콤보를 못 읽음, 팝업이 열린 상태 등)도 '데이터 없음'이 아니라 측정 실패라 메모하지 않는다
   //   (SCP0028 11-19 05:27Z 'E4·B3·B4·G4' 테스트가 입력 팝업의 From Site 필수 알림 중 '대안 없음'을 메모 → 뒤 '문서 시나리오' 7행이 재시도 생략)
-  if (beOk && tried.length && !(nscm.serverErrors || []).length) ENSURE_MEMO.set(key, { via, none: true });
+  //   2026-12-03 20261202074620_SELF: '메모 재적용', '앞 시험 조건' 은 대안 순회가 아니라 시도 수에서 뺀다(Division 콤보를 못 읽은 채 이 둘만 남으면 메모하지 않음)
+  const altN = tried.filter(t => !/^(메모 재적용|앞 시험 조건):/.test(t)).length;
+  if (beOk && altN && !(nscm.serverErrors || []).length) ENSURE_MEMO.set(key, { via, none: true, min: minRows, ...(keep ? { keep } : {}) });  // 20261202074621_SELF min, keep
   return { rows, via: beOk ? via : `${via} · [BE 응답 없음] BE 포트 닫힘, 메모하지 않음(재실행 대상)` };
   } finally { bud.end(); }  // 20261202070655_SELF_2 계획 밖 순회 시간 누적
 }

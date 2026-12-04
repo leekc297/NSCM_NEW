@@ -8,7 +8,7 @@
       "_trace",
       "_snap",
       "--grep",
-      "(?:(?:^| )@snap\\ 스냅샷\\ 형상\\ 검사\\ @snap\\ 조회조건\\ 패널·버튼\\ 바\\ aria\\ ×Div(?: @\\S+)*$|(?:^| )@snap\\ 스냅샷\\ 형상\\ 검사\\ @snap\\ 그리드\\ 헤더\\ 텍스트\\(모델\\)\\ ×시트(?: @\\S+)*$|(?:^| )@snap\\ 스냅샷\\ 형상\\ 검사\\ @snap\\ 조회조건\\ 팝업\\ 정적\\ aria(?: @\\S+)*$|(?:^| )@snap\\ 스냅샷\\ 형상\\ 검사\\ @snap\\ 화면샷\\ 패널\\+헤더\\ 띠\\ 1920/1366(?: @\\S+)*$)",
+      "(?:(?:^| )검증엔진\\ SSP0046\\ @trace\\ H2\\ 조건부\\ 배경색\\ =\\ AS\\-IS\\ 행\\ 조건\\(color_rules\\)(?: @\\S+)*$|(?:^| )정합검증\\ SSP0046\\ @verify\\ 입력\\ 검증\\ 저장\\(E1\\ 음수·소수·E2\\ 날짜·E5\\ 콤보\\)(?: @\\S+)*$)",
       "--workers",
       "1",
       "--reporter=list,json"
@@ -107,29 +107,33 @@
   },
   "suites": [
     {
-      "title": "_snap.spec.ts",
-      "file": "_snap.spec.ts",
+      "title": "_trace.spec.ts",
+      "file": "_trace.spec.ts",
       "column": 0,
       "line": 0,
       "specs": [],
       "suites": [
         {
-          "title": "@snap 스냅샷 형상 검사",
-          "file": "_snap.spec.ts",
-          "line": 66,
+          "title": "검증엔진 SSP0046 @trace",
+          "file": "_trace.spec.ts",
+          "line": 746,
           "column": 6,
           "specs": [
             {
-              "title": "@snap 조회조건 패널·버튼 바 aria ×Div",
+              "title": "H2 조건부 배경색 = AS-IS 행 조건(color_rules)",
               "ok": true,
               "tags": [
-                "snap",
-                "snap"
+                "trace"
               ],
               "tests": [
                 {
-                  "timeout": 180000,
-                  "annotations": [],
+                  "timeout": 900000,
+                  "annotations": [
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                    }
+                  ],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
                   "projectName": "chromium",
@@ -138,34 +142,55 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 7345,
+                      "duration": 108785,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T05:45:50.188Z",
-                      "annotations": [],
+                      "startTime": "2026-12-03T13:02:38.162Z",
+                      "annotations": [
+                        {
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
+                        }
+                      ],
                       "attachments": []
                     }
                   ],
                   "status": "expected"
                 }
               ],
-              "id": "6de4c50016f8c51fc199-74c995e979b472a2d796",
-              "file": "_snap.spec.ts",
-              "line": 72,
+              "id": "61ae7fb993b6ecef23da-45da46e6a7b0f376be67",
+              "file": "_trace.spec.ts",
+              "line": 3533,
               "column": 7
-            },
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "_verify.spec.ts",
+      "file": "_verify.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "정합검증 SSP0046 @verify",
+          "file": "_verify.spec.ts",
+          "line": 399,
+          "column": 6,
+          "specs": [
             {
-              "title": "@snap 그리드 헤더 텍스트(모델) ×시트",
+              "title": "입력 검증 저장(E1 음수·소수·E2 날짜·E5 콤보)",
               "ok": true,
               "tags": [
-                "snap",
-                "snap"
+                "verify"
               ],
               "tests": [
                 {
-                  "timeout": 180000,
+                  "timeout": 1500000,
                   "annotations": [],
                   "expectedStatus": "passed",
                   "projectId": "chromium",
@@ -175,12 +200,22 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 11068,
+                      "duration": 128026,
                       "errors": [],
-                      "stdout": [],
+                      "stdout": [
+                        {
+                          "text": "[search] 조회 요청 없음 — 알림 '수정 중인 데이터가 있습니다. 조회 하시겠습니까? Cancel Confirm' 뒤 5초 동안 조회 요청이 나가지 않아 응답 대기(120초) 생략\n"
+                        },
+                        {
+                          "text": "[파일 쓰기 재시도] writeFileSync C:\\Projects\\NSCM\\Doc\\verify\\SSP0046\\e2e_results.json — UNKNOWN\n"
+                        },
+                        {
+                          "text": "[세션 공유] 버림(grantPermissions), 시험 2개가 이어 씀\n"
+                        }
+                      ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T05:46:01.779Z",
+                      "startTime": "2026-12-03T13:04:31.012Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -188,83 +223,9 @@
                   "status": "expected"
                 }
               ],
-              "id": "6de4c50016f8c51fc199-399ba7d6116eaaa3a887",
-              "file": "_snap.spec.ts",
-              "line": 108,
-              "column": 7
-            },
-            {
-              "title": "@snap 조회조건 팝업 정적 aria",
-              "ok": true,
-              "tags": [
-                "snap",
-                "snap"
-              ],
-              "tests": [
-                {
-                  "timeout": 180000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 8153,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-02T05:46:15.990Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "6de4c50016f8c51fc199-95b89906c95d0086fb4b",
-              "file": "_snap.spec.ts",
-              "line": 128,
-              "column": 7
-            },
-            {
-              "title": "@snap 화면샷 패널+헤더 띠 1920/1366",
-              "ok": true,
-              "tags": [
-                "snap",
-                "snap"
-              ],
-              "tests": [
-                {
-                  "timeout": 180000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "chromium",
-                  "projectName": "chromium",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "parallelIndex": 0,
-                      "status": "passed",
-                      "duration": 10388,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-02T05:46:27.457Z",
-                      "annotations": [],
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "6de4c50016f8c51fc199-0bf4274e8a15b8e9e175",
-              "file": "_snap.spec.ts",
-              "line": 151,
+              "id": "d557cdbda6ec1bc6afb1-b8db649c2b5035bd290a",
+              "file": "_verify.spec.ts",
+              "line": 2432,
               "column": 7
             }
           ]
@@ -274,9 +235,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-02T05:45:48.501Z",
-    "duration": 53482.068999999996,
-    "expected": 4,
+    "startTime": "2026-12-03T13:02:36.658Z",
+    "duration": 245235.234,
+    "expected": 2,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

@@ -90,7 +90,8 @@
   "captures/SYS0004.png"
  ],
  "facts": [
-  "Doc/tobefacts/screens/SYS0004/"
+  "Doc/tobefacts/screens/SYS0004/",
+  "Doc/gen/SYS0004/"
  ],
  "buttons": [
   "column:DELETE",

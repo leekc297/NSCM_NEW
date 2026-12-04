@@ -1,32 +1,46 @@
 {
-  "id": "20261201065648_REVIEW_3",
-  "at": "2026-12-01T06:56:48+09:00",
-  "ms": 1796075808918,
-  "source": "review",
-  "status": "pending",
-  "sig": "events at 덮어쓰기 chain.unv",
-  "title": "사건 기록의 시각(at)을 데이터가 덮어써 chain.unv 5줄의 at 이 기록 시각과 다른 값, 다른 형식으로 남는 결함",
-  "evidence": "events.jsonl 에서 'YYYY-MM-DD HH:MM:SS' 형식 at 은 chain.unv 5줄뿐(4310, 4323, 4364, 4590, 4728줄). 4364줄 at 2026-11-25 02:47:03, ms 1795542577585. 같은 파일 4455줄의 at 03:24:27(ms 1795544667400)에서 역산하면 02:49:37 로 154초 다름. 원인: orch-events.js emit 이 Object.assign({ at, ms, type, src, pid }, data) 로 data 를 뒤에 합치고, workbench.js:1355 가 at: jo.at(분류 파일의 측정 시각)를 넘김. orch-state.js:46 이 이 at 을 미검증 측정 시각으로 씀",
-  "targets": [
-    "tools/VibeManager/workbench.js",
-    "tools/VibeManager/orch-state.js",
-    "tools/VibeManager/orch-events.js",
-    "tools/VibeManager/test/t_orch_unv.js"
-  ],
-  "before_after": "변경 전: chain.unv at = 분류 파일 시각 → 변경 후: workbench.js 가 unvAt: jo.at 로 넘기고 orch-state.js 는 unv.at = ev.unvAt || ev.at 로 읽음(옛 기록 호환). orch-events.js emit 은 data 의 at, ms 를 뺀 나머지만 합침(src, pid 는 종전대로 data 우선)",
-  "verify": "1) t_orch_unv.js 에 사례 추가: unvAt 을 준 사건의 스냅샷 unv.at = unvAt, unvAt 없는 옛 사건 = at, emit('x', { at: '옛값', ms: 1 }) 결과의 at 은 T 와 +09:00 을 포함하고 ms 는 1 이 아님. 반영 전 미측정 → 반영 뒤 추가 사례 PASS. 2) Grep '^\\{\"at\":\"2026-\\d\\d-\\d\\d [0-9:]+\"' .vibe/orch/events.jsonl: 반영 전 5줄(2026-12-01 측정) → 반영 뒤 새 CheckList 실행의 chain.unv 는 이 형식에 걸리지 않음(옛 5줄은 파일이 바뀔 때까지 남음)",
-  "rollback": "대상 4개 파일을 반영 전 백업으로 복원",
-  "impact": "fix",
-  "level": "L1",
-  "levelWhy": "chain.unv 사건 5줄의 기록 시각 표기 결함. 집계는 ms 로 정렬해 건수에는 영향 없음",
-  "incident": "",
-  "screen": "",
-  "history": [],
-  "plain": {
-    "what": "",
-    "risk": "",
-    "undo": ""
-  },
-  "kind": "fix",
-  "waitNote": ""
+ "id": "20261201065648_REVIEW_3",
+ "at": "2026-12-01T06:56:48+09:00",
+ "ms": 1796075808918,
+ "source": "review",
+ "status": "pending",
+ "sig": "events at 덮어쓰기 chain.unv",
+ "title": "사건 기록의 시각(at)을 데이터가 덮어써 chain.unv 5줄의 at 이 기록 시각과 다른 값, 다른 형식으로 남는 결함",
+ "evidence": "events.jsonl 에서 'YYYY-MM-DD HH:MM:SS' 형식 at 은 chain.unv 5줄뿐(4310, 4323, 4364, 4590, 4728줄). 4364줄 at 2026-11-25 02:47:03, ms 1795542577585. 같은 파일 4455줄의 at 03:24:27(ms 1795544667400)에서 역산하면 02:49:37 로 154초 다름. 원인: orch-events.js emit 이 Object.assign({ at, ms, type, src, pid }, data) 로 data 를 뒤에 합치고, workbench.js:1355 가 at: jo.at(분류 파일의 측정 시각)를 넘김. orch-state.js:46 이 이 at 을 미검증 측정 시각으로 씀",
+ "targets": [
+  "tools/VibeManager/workbench.js",
+  "tools/VibeManager/orch-state.js",
+  "tools/VibeManager/orch-events.js",
+  "tools/VibeManager/test/t_orch_unv.js"
+ ],
+ "before_after": "변경 전: chain.unv at = 분류 파일 시각 → 변경 후: workbench.js 가 unvAt: jo.at 로 넘기고 orch-state.js 는 unv.at = ev.unvAt || ev.at 로 읽음(옛 기록 호환). orch-events.js emit 은 data 의 at, ms 를 뺀 나머지만 합침(src, pid 는 종전대로 data 우선)",
+ "verify": "1) t_orch_unv.js 에 사례 추가: unvAt 을 준 사건의 스냅샷 unv.at = unvAt, unvAt 없는 옛 사건 = at, emit('x', { at: '옛값', ms: 1 }) 결과의 at 은 T 와 +09:00 을 포함하고 ms 는 1 이 아님. 반영 전 미측정 → 반영 뒤 추가 사례 PASS. 2) Grep '^\\{\"at\":\"2026-\\d\\d-\\d\\d [0-9:]+\"' .vibe/orch/events.jsonl: 반영 전 5줄(2026-12-01 측정) → 반영 뒤 새 CheckList 실행의 chain.unv 는 이 형식에 걸리지 않음(옛 5줄은 파일이 바뀔 때까지 남음)",
+ "rollback": "대상 4개 파일을 반영 전 백업으로 복원",
+ "impact": "fix",
+ "level": "L1",
+ "levelWhy": "chain.unv 사건 5줄의 기록 시각 표기 결함. 집계는 ms 로 정렬해 건수에는 영향 없음",
+ "incident": "",
+ "screen": "",
+ "history": [
+  {
+   "at": "2026-12-03 18:26:24",
+   "by": "사용자",
+   "what": "BATCH JOB 재취합: 기능 추가 → VM 전환 연결 묶음으로 보류. 종전 위치 지금 묶음"
+  }
+ ],
+ "plain": {
+  "what": "",
+  "risk": "",
+  "undo": ""
+ },
+ "kind": "fix",
+ "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+ "park": {
+  "group": "VM 전환 연결",
+  "at": "2026-12-03 18:26:24",
+  "by": "사용자 지시 2026-12-03 재취합",
+  "from": "지금 묶음"
+ },
+ "autoWaitMs": 1801473984264,
+ "autoTried": false
 }

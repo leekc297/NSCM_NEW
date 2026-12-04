@@ -1,0 +1,6 @@
+05 (['BACKUP  ZB_R322T_OBJ', 'BACKUP  ZB_R322T_TAB', 'BACKUP  ZB_R322T_IDX'], [])
+10 (['EXISTS  ZT_R322_R (컬럼 속성 비교)', 'MODIFY  ALTER TABLE ZT_R322_R MODIFY (A VARCHAR2(50))', 'RESULT  CREATE=0  REBUILD=0  SKIP=0  ALTER=1  MANUAL=0'], [])
+99 (['MANUAL  ZT_R322_R 컬럼 속성이 백업과 다름 — 자동 원복 안 함(데이터 보존). 백업 SIG: A|VARCHAR2|10|||Y', '        현재 SIG: A|VARCHAR2|50|||Y', 'ROLLBACK 완료'], [])
+DATA_AFTER_99 [('keep',)]
+COLS [('A', 'VARCHAR2', 50, 'Y')]
+LEFT 0

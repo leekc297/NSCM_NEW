@@ -74,6 +74,10 @@ let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x 
   chk("남은 일 5건과 '- 미확인:' 줄 1건 = 6건", uo.length === 6 && uo[5] === '미확인 5건 → 3건 줄의 화면 표시.', JSON.stringify(uo));
   const u1 = unv(['- 확인: node --check. VS Code 실화면 미확인(창 다시 로드 필요).']); chk('확인 줄의 미확인 문장 = 1건', u1.length === 1 && u1[0] === 'VS Code 실화면 미확인(창 다시 로드 필요).', JSON.stringify(u1));
   chk('제외 자리와 미확인이 함께 있는 문장 = 미확인', h.isUnverifiedSentence('미확인 원장 표시는 VS Code 화면 미확인.') && !h.isUnverifiedSentence('미확인 원장 표시') && h.isUnverifiedSentence('실행 시간 증가 미측정.') && h.isUnverifiedSentence('플랜 7절 검증 13·14 미실행'));
+  // 개선안 20261202154632_SELF_2: tools/Harness/rules/open_text_rules.json 공용 표본(improve_discover.py --selftest 와 같은 표본, 같은 기대값). JS 는 CHANGELOG 표본만 판정
+  const orr = h.openRules; const shared = orr.samples.filter(s => s.src === 'CHANGELOG');
+  chk('공용 규칙 파일 읽음 · 식 4개 출처 = 파일', /open_text_rules\.json$/.test(orr.file) && Object.values(orr.src).every(x => x === 'file') && shared.length > 0, JSON.stringify(orr.src));
+  for (const s of shared) chk(`공용 표본 ${s.open ? '남은 일' : '남은 일 아님'}: ${s.text}`, h.openLine(s.text) === !!s.open);
   // 따옴표 인용 제외(2026-11-21 20261121225944_SELF_3): 원문 = CHANGELOG.md 의 workbench.js 고정 문구 정리 3차 절 '- 변경:' 줄, 변경 파일 집계 절 '- 변경:' 줄, U25 절 '- 변경:' 줄
   const q1 = unv([`- 변경: 예: :106 '── 증명 단계: \${pt} (\${effId}) — 보완 결과를 사내 DB 실측으로 확인' → '── 증명 단계: \${pt} (\${effId}). 보완 결과를 사내 DB 실측으로 확인' / :108 '⚠ 증명 단계 \${pt} 종료코드 \${pcp} — 2 = FAIL 있음 · 3 = 미측정 있음.' → '증명 단계 \${pt} 종료코드 \${pcp}. 2 = FAIL 있음, 3 = 미측정 있음.' / :109 '✔ 증명 단계 \${pt} 통과' → '증명 단계 \${pt} 통과'. 파일 tools/VibeManager/workbench.js. 대상 밖 변경 9개(다른 작업).`]);
   chk('변경 줄 따옴표 안 미측정 = 0건', q1.length === 0, JSON.stringify(q1));

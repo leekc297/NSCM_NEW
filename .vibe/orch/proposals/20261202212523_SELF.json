@@ -3,7 +3,7 @@
   "at": "2026-12-02T21:25:23+09:00",
   "ms": 1796214323126,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "항목 n 시험에 vibe merge.js selftest n건 표본 옮기기",
   "title": "항목 5 시험에 vibe-merge.js --selftest 22건 표본 옮기기",
   "evidence": "vibe-merge.js selftest 22건이 항목 5 before_after 표본 8종을 이미 포함. test/t_vibe_merge.js 없음(21:24)",
@@ -18,10 +18,91 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T13:42:36+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T13:48:05+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 186/186개 파일 통과(PASS 4404, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1342"
+    },
+    {
+      "at": "2026-12-03T13:48:17+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T13:56:03+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4436, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T13:56:03+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. node --check tools/VibeManager/test/t_vibe_merge.js 출력 없음(exit 0). node tools/VibeManager/test/t_vibe_merge.js: 반영 전 ALL PASS 34/34(2026-12-03 13:48:56) → 반영 뒤 ALL PASS 56/56(2026-12-03 13:49:25). 추가 줄 예: 'PASS M10 S8 예약어 lb 값 = RESERVED', 'PASS M10 S15 같은 ord = DUP_ORD', 'PASS M10 S22 detectFormat' · 변경 8개 파일 · 대상 목록 밖 변경 2개: Doc/vm_multi_project/p1/gate5_backup/DMF0042/pre_20261203.csv, Doc/vm_multi_project/p4/_b3/before_052345.json",
+      "log": ".vibe\\logs\\2026-12-03T13-48-19_20261202212523SELF_claude_orch.log",
+      "sec": 78,
+      "costUsd": 0.6807065,
+      "files": [
+        "tools/AsisLive/asis_live_run.py",
+        "tools/Harness/verify/asis_sem.py",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/test/t_vibe_merge.js",
+        "tools/VibeManager/vm-project-switch.js",
+        "Doc/vm_multi_project/p1/gate5_backup/DMF0042/pre_20261203.csv",
+        "Doc/vm_multi_project/p1/gate5_pre_20261203.py",
+        "Doc/vm_multi_project/p4/_b3/before_052345.json"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261202204453_SELF",
   "kind": "detector",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796272897161,
+  "autoFp": "6a6fbf0a95",
+  "applyStartMs": 1796273297160,
+  "aiEndMs": 1796273377028,
+  "verifyJudge": {
+    "at": "2026-12-03T13:49:43+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4436, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1342",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796273763034,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_vibe_merge.js 실행. 반영 전 2026-12-03 13:48:56 'ALL PASS 34/34' → 반영 뒤 13:49:25 'ALL PASS 56/56'(M10 S1~S22 22줄 PASS). node --check 오류 없음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/test/t_vibe_merge.js"
+    ],
+    "verify_result": "node --check tools/VibeManager/test/t_vibe_merge.js 출력 없음(exit 0). node tools/VibeManager/test/t_vibe_merge.js: 반영 전 ALL PASS 34/34(2026-12-03 13:48:56) → 반영 뒤 ALL PASS 56/56(2026-12-03 13:49:25). 추가 줄 예: 'PASS M10 S8 예약어 lb 값 = RESERVED', 'PASS M10 S15 같은 ord = DUP_ORD', 'PASS M10 S22 detectFormat'",
+    "note": "t_vibe_merge.js 는 개선안 20261202204454_SELF 가 이미 만든 파일임(M1~M9 34건). selftest 22건 중 RESERVED, DUP_ORD, FRAME_COUNT, LAYER, SEP_MIXED, whole, sha256 대조 등은 없어서 M10 S1~S22 로 22건 전부를 끝에 추가함. vibe-merge.js 는 고치지 않음. stripBomText 는 내보내지 않는 함수라 시험 안에서 BOM 3바이트를 잘라 같은 값을 만듦. 전체 시험 run_all.js 는 지시대로 실행하지 않음(묶음 끝 VMO 게이트 몫)."
+  },
+  "snap": "prop_20261202212523_SELF"
 }

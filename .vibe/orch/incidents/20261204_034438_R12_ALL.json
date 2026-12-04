@@ -1,0 +1,40 @@
+{
+  "id": "20261204_034438_R12_ALL",
+  "at": "2026-12-04T03:44:38+09:00",
+  "ms": 1796323478633,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S5 실행 오류: orch-improve.restore 오류 1회(새 서명)",
+  "screen": "",
+  "sig": "R12|S5|orch-improve.restore | N_SELF REPORT.md AI 편집 N건만 되돌림(반영 전과 같음) / gateN_assets.json 사본으로 복원(AI 실행 기록에 이 파일 편집 없음). 덮기 전 파일 Doc/vm_multi_project/pN/gateN_assets.json.bak_prerestore_N_N / changed_outside.md AI 편집 N건만 되돌림(반영 전",
+  "count": 1,
+  "repeat": null,
+  "detail": "20261204031256_SELF REPORT.md AI 편집 9건만 되돌림(반영 전과 같음) / gate6_assets.json 사본으로 복원(AI 실행 기록에 이 파일 편집 없음). 덮기 전 파일 Doc/vm_multi_project/p4/gate6_assets.json.bak_prerestore_20261204_034326 / changed_outside.md AI 편집 2건만 되돌림(반영 전과 같음) / git_same.md AI 편집 1건만 되돌림(반영 전과 같음) / _TWO_SCREENS_DECISIONS.md AI 편집 1건만 되돌림(반영 전과 같음) ·  · 마지막 2026-12-04T03:43:26+09:00",
+  "evidence": {
+    "check": "S5",
+    "key": "S5|orch-improve.restore | N_SELF REPORT.md AI 편집 N건만 되돌림(반영 전과 같음) / gateN_assets.json 사본으로 복원(AI 실행 기록에 이 파일 편집 없음). 덮기 전 파일 Doc/vm_multi_project/pN/gateN_assets.json.bak_prerestore_N_N / changed_outside.md AI 편집 N건만 되돌림(반영 전",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-04T03:47:30+09:00",
+      "by": "VMO",
+      "what": "에이전트 담당 아님: 규칙 R12 은 agentRules(R1, R2, R3, R4, R5, R10, R11, R13, R14) 밖. 사건은 열린 채 둠"
+    },
+    {
+      "at": "2026-12-04T03:54:37+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S5 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "handler": {
+    "by": "selfdiag",
+    "ref": "",
+    "at": "2026-12-04T03:47:30+09:00"
+  },
+  "progressAt": "2026-12-04T03:47:30+09:00"
+}

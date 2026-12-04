@@ -1,0 +1,43 @@
+// 2026-12-04 사용자 지시 'VMA 에서 지난 프롬프트를 골라 직접 입력하지 않고 작업 선택 · 자주 한 작업은 과정까지 기억'
+//   ① task-pick.js 1~3단계 목록(대분류 → 중분류 → 상세), 상세 정렬(많이 한 것, 최근 것 먼저)
+//   ② 입력 칸 글 = 지난 프롬프트 + 지난 과정(횟수, 중간 시간, 단계). 과정 없으면 중분류 공통 단계, 둘 다 없으면 글만
+//   ③ 목록 파일 없으면 목록 다시 취합만
+//   ④ VMA 창에만 '작업 고르기' 버튼, 누르면 pickTask 보냄. 탭 전환 처리(data-t 있는 버튼만)와 섞이지 않음
+//   ⑤ 확장 쪽 case 'pickTask' = 3단계 QuickPick → prefill, 다시 취합 = 저장소 scripts/prompt_catalog.py 비동기
+//   사용: node test/t_task_pick.js <VibeManager 폴더>
+const path = require('path'); const fs = require('fs'); const os = require('os');
+const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
+let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x || ''); if (!c) ok = false; };
+const tp = require(path.join(dir, 'task-pick'));
+const cat = { at: '2026-12-04T01:57:06', nscm: 3, tree: [
+  { cat1: '화면 검증', n: 3, subs: [
+    { cat2: 'CheckList 실행·재수행', n: 3, medianSec: 329, screens: [['SSP0020', 4], ['SCP0111', 2]], common: [{ step: 'Bash: tools/Harness/verify/run_verify.py', runs: 21 }],
+      details: [
+        { detail: '옛 글', n: 1, last: '2026-10-01T00:00:00Z', text: '옛 글 본문', recipe: null },
+        { detail: '많이 한 글', n: 3, last: '2026-11-01T00:00:00Z', text: '많이 한 글 본문', recipe: { runs: 3, medianSec: 102, steps: [{ step: 'Bash: a.py', runs: 3 }, { step: 'Read: b.md', runs: 2 }] } },
+        { detail: '최근 글', n: 1, last: '2026-12-01T00:00:00Z', text: '최근 글 본문', recipe: null }] },
+    { cat2: '빈 중분류', n: 0, details: [] }] },
+  { cat1: '빈 대분류', n: 0, subs: [] }] };
+const l1 = tp.level1(cat);
+chk('① 1단계 = 다시 취합 + 건수 있는 대분류', l1.length === 2 && l1[0].rebuild && l1[0].label === tp.REBUILD && l1[1].label === '화면 검증' && l1[1].description === '3건' && l1[1].detail === 'CheckList 실행·재수행 3');
+const l2 = tp.level2(l1[1].node);
+chk('① 2단계 = 중분류(건수, 중간 시간, 화면)', l2.length === 1 && l2[0].description === '3건 · 중간 5분' && l2[0].detail === 'SSP0020 4, SCP0111 2');
+const l3 = tp.level3(l2[0].node);
+chk('① 3단계 정렬 = 많이 한 것, 최근 것 먼저', l3.map(x => x.label).join('|') === '많이 한 글|최근 글|옛 글' && l3[0].description === '3회 · 11-01 · 중간 2분', JSON.stringify(l3.map(x => [x.label, x.description])));
+const sub = l2[0].node;
+chk('② 과정 있음 = 글 + 지난 과정', tp.prefillText(sub, l3[0].node) === '많이 한 글 본문\n\n[지난 과정 참고: 지난 3회 · 걸린 시간 중간값 2분 · 자주 쓴 단계: Bash: a.py, Read: b.md]');
+chk('② 과정 없음 = 중분류 공통 단계', tp.prefillText(sub, l3[1].node) === '최근 글 본문\n\n[지난 과정 참고: 자주 쓴 단계: Bash: tools/Harness/verify/run_verify.py]');
+chk('② 단계도 없음 = 글만', tp.prefillText({ common: [] }, { text: ' 글만 ' }) === '글만');
+chk('② 글에 화면ID 없음 = 앞에 화면ID, 단계 SCP# = 그 화면', tp.prefillText({}, { text: '건수 알려주세요', screens: ['SCP0096'], recipe: { runs: 2, steps: [{ step: 'Bash: Doc/UI_CHECKLIST/SCP#_X_CheckList.xlsx' }] } }) === 'SCP0096 건수 알려주세요\n\n[지난 과정 참고: 지난 2회 · 자주 쓴 단계: Bash: Doc/UI_CHECKLIST/SCP0096_X_CheckList.xlsx]');
+chk('② 글에 화면ID 있음 = 그대로', tp.prefillText({}, { text: 'SSP0020 재수행', screens: ['SSP0020'] }) === 'SSP0020 재수행');
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tpick-'));
+chk('③ 목록 파일 없음 = 다시 취합만', tp.load(tmp) === null && tp.level1(null).length === 1 && tp.level1(null)[0].description === '목록 없음');
+fs.mkdirSync(path.dirname(tp.catalogPath(tmp)), { recursive: true }); fs.writeFileSync(tp.catalogPath(tmp), JSON.stringify(cat));
+chk('③ 목록 파일 읽기', (tp.load(tmp) || {}).nscm === 3); fs.rmSync(tmp, { recursive: true, force: true });
+const wb = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8');
+chk('④ VMA 에만 버튼', /\$\{FREE \? `<button class="rtb" id="pickTask"[^`]*\$\{TI\.thist\}<span>작업 고르기<\/span><\/button>` : ''\}/.test(wb));
+chk('④ 탭 전환은 data-t 버튼만, 고르기 = pickTask', wb.includes(".rtabs .rtb[data-t]').forEach(b=>b.onclick=()=>showTab(b.dataset.t));") && wb.includes("if(pk)pk.onclick=()=>vscode.postMessage({type:'pickTask'});"));
+const a = wb.indexOf("case 'pickTask': {"); const body = a < 0 ? '' : wb.slice(a, wb.indexOf("case 'pickId': {", a));
+chk('⑤ 3단계 QuickPick → prefill', /tp\.level1\(cat\)/.test(body) && /tp\.level2\(a\.node\)/.test(body) && /tp\.level3\(b\.node\)/.test(body) && body.includes("wb.post({ type: 'prefill', text: tp.prefillText(b.node, c.node) });"));
+chk('⑤ 다시 취합 = 저장소 스크립트, 비동기', body.includes("path.join(p.root, 'tools', 'VibeManager', 'scripts', 'prompt_catalog.py')") && /cp\.spawn\(/.test(body) && !/spawnSync/.test(body) && fs.existsSync(path.join(dir, 'scripts', 'prompt_catalog.py')));
+console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

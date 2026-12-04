@@ -3,7 +3,7 @@
   "at": "2026-12-01T11:29:58+09:00",
   "ms": 1796092198335,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/docs/screen_status.py|건수현황판이결과n종미검증합계포함을세고처리대상담당결정집계로나누지않음이파일에",
   "title": "사용자 지시 R325 같은 문제: tools/Docs/screen_status.py:226 건수 현황판이 결과 5종(미검증 합계 포함)을 세고 처리 대상, 담당 결정, 집계로 나누지 않음. 이 파일에 actionable, aggregate 검색 0건",
   "evidence": "규칙 R325 \"미검증 건수를 보이는 곳은 처리 대상, 담당 결정, 집계 행을 나눠 보이고 앞 회차보다 늘면 늘어난 행의 종류와 사유를 함께 적음\" (원래 지시 2026-11-25 19:43 \"제가 의문이 생기는 지점은 방금 미검증 해소를 해서 미검증 41을 처리했는데, 지금 실행한 미검증 해소에 미검증이 103건으로 표기되는 이유가 무었인지 확인해주세요.?\") · tools/Docs/screen_status.py:226 for k in RESULTS) +",
@@ -18,7 +18,62 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T17:42:45+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T17:44:45+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4491, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:41:19), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1742"
+    },
+    {
+      "at": "2026-12-03T17:44:50+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 17:46:09",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-03T17:54:20+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4515, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03 17:54:20",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203175420_SELF"
+    },
+    {
+      "at": "2026-12-03T17:54:20+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js (node tools/VibeManager/test/run_all.js = 전체 시험. 지시문 '전체 시험은 )"
+    },
+    {
+      "at": "2026-12-03T17:54:20+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 2026-12-03 17:45:41 python -m py_compile tools/Docs/screen_status.py → COMPILE_OK. collect+render 자기 시험(파일 쓰지 않음): SCP0005 반영 전 줄 없음 → 반영 뒤 '미검증 나눔: 처리 대상 5, 담당 결정 0, 사람 확인 0, 집계 4 (해소 원장 2026-11-30 23:11:43)'. SCP0096 → '처리 대상 0, 담당 결정 -, 사람 확인 0, 집계 0'(after.decide 키 없음). 재수행 전 상태 모사 → 줄 표시 False. · 변경 4개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-usercheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-03T17-44-50_20261201112958SELF_claude_orch.log",
+      "sec": 73,
+      "costUsd": 0.643402,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/Analysis/verify_query/verify_query.py",
+        "tools/Docs/screen_status.py",
+        "tools/VibeManager/orch-checkerscan.js"
+      ]
+    },
+    {
+      "at": "2026-12-03T18:01:10+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-03T17:51:31+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
   "plain": {
     "what": "미검증 건수를 보이는 곳은 처리 대상, 담당 결정, 집계 행을 나눠 보이고 앞 회차보다 늘면 늘어난 행의 종류와 사유를 함께 적음 규칙을 tools/Docs/screen_status.py 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -28,5 +83,72 @@
   "check": "S13",
   "selfKey": "S13|R325|tools/Docs/screen_status.py",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261201112955_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796287341856,
+  "autoFp": "92282a0750",
+  "applyStartMs": 1796287490369,
+  "aiEndMs": 1796287563628,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "node tools/VibeManager/test/run_all.js = 전체 시험. 지시문 '전체 시험은 실행하지 않는다, 묶음 마지막 안 뒤 VMO 게이트가 1회 실행'에 따라 미실행. 대상이 웹뷰 파일이 아니라 t_webview_syntax.js 는 해당 없음. 대신 python -m py_compile 와 collect/render 자기 시험 실행(",
+      "status": "closed",
+      "at": "2026-12-03T17:46:09+09:00",
+      "closedAt": "2026-12-03T18:01:10+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-03T17:51:31+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-03T17:46:09+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4515, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼"
+  },
+  "selfTag": "20261203_self1742",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796288060035,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "node tools/VibeManager/test/run_all.js = 전체 시험. 지시문 '전체 시험은 실행하지 않는다, 묶음 마지막 안 뒤 VMO 게이트가 1회 실행'에 따라 미실행. 대상이 웹뷰 파일이 아니라 t_webview_syntax.js 는 해당 없음. 대신 python -m py_compile 와 collect/render 자기 시험 실행(COMPILE_OK)"
+      }
+    ],
+    "changed_files": [
+      "tools/Docs/screen_status.py"
+    ],
+    "verify_result": "2026-12-03 17:45:41 python -m py_compile tools/Docs/screen_status.py → COMPILE_OK. collect+render 자기 시험(파일 쓰지 않음): SCP0005 반영 전 줄 없음 → 반영 뒤 '미검증 나눔: 처리 대상 5, 담당 결정 0, 사람 확인 0, 집계 4 (해소 원장 2026-11-30 23:11:43)'. SCP0096 → '처리 대상 0, 담당 결정 -, 사람 확인 0, 집계 0'(after.decide 키 없음). 재수행 전 상태 모사 → 줄 표시 False. run_all.js 는 blocked(묶음 게이트가 실행)",
+    "note": "collect 가 unverified_triage.json 을 triage 로 읽음. pending_recheck 가 있으면 triage=None 으로 바꾸고 출처 목록에서 unverified_triage 를 뺌(151행 숨김 조건 유지). render 는 KPI 줄 바로 아래에 처리 대상(actionable), 담당 결정(after.decide), 사람 확인(after.human), 집계(after.aggregate) 1줄을 붙임. 값이 없으면 '-'로 표시함.",
+    "followups": [
+      {
+        "title": "screen_status.py 미검증 나눔 줄에 앞 회차 대비 늘어난 행의 종류와 사유 표시",
+        "evidence": "R325 후반부 '앞 회차보다 늘면 늘어난 행의 종류와 사유를 함께 적음'. unverified_triage.json 에 before.*, prev_actionable, new_actionable(SCP0005 FACT-* 5건)이 있으나 이번 before_after 범위는 4개 값 1줄만임",
+        "targets": [
+          "tools/Docs/screen_status.py"
+        ],
+        "before_after": "처리 대상 > prev_actionable 이면 같은 줄에 '+N(new_actionable 앞 3개 id, by_class 차이)' 표시함",
+        "verify": "python -c collect/render SCP0005. 지금 값 = 늘어난 표시 없음. 기대 = SCP0005 prev_actionable 5, actionable 5 라 표시 없음. 늘어난 화면에서 '+N' 표시. 반영 전 미측정",
+        "rollback": "tools/Docs/screen_status.py.bak_<날짜>",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261201112958_SELF"
 }

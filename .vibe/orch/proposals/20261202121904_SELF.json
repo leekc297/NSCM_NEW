@@ -3,7 +3,7 @@
   "at": "2026-12-02T12:19:04+09:00",
   "ms": 1796181544549,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "플랜 문서 quick n항목 rn rn 표기를 실측값으로 갱신",
   "title": "플랜 문서 quick 98항목, R1~R16 표기를 실측값으로 갱신",
   "evidence": "quick.json groups 5개 items 합 100(12:18 실측), orch-watch.js 421줄 raise('R17')",
@@ -18,10 +18,107 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T12:26:28+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T12:26:46+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:25:20), 정의 정합 통과 · 백업 태그 20261203_self1226"
+    },
+    {
+      "at": "2026-12-03T12:26:50+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 12:27:53",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-03T12:31:52+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03 12:31:53",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203123152_SELF"
+    },
+    {
+      "at": "2026-12-03T12:31:53+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 12:27:11 반영 전: quick 5그룹 100항목, raise R1~R17, 문서 435·471줄 98항목, 435·482줄 R1~R16 → 12:27:25 반영 뒤: 문서 435·471줄 100항목, 435·482줄 R1~R17, 실측 그대로 100항목·R1~R17. git diff 에서 이번 변경 3줄 확인(12:27:31) · 변경 1개 파일 · 대상 목록 밖 변경 1개: Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+      "log": ".vibe\\logs\\2026-12-03T12-26-51_20261202121904SELF_claude_orch.log",
+      "sec": 57,
+      "costUsd": 0.5924580000000002,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261202115702_SELF_2",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261202134327_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796268380202,
+  "autoFp": "f2ac4d0565",
+  "applyStartMs": 1796268410396,
+  "aiEndMs": 1796268468331,
+  "verifyJudge": {
+    "at": "2026-12-03T12:27:53+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261203_self1226",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796268712450,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python 으로 tools/VibeManager/quick.json groups 와 tools/VibeManager/*.js 의 raise('R#') 를 셈. 결과 groups 5, items 100, raise ids 1~17(R17 orch-watch.js). 문서 값 반영 전 435줄 'quick.json 98항목'·'감시 R1~R16', 471줄 '98항목', 482줄 'R1~R16' → 반영 뒤 '100항목'·'R1~R17'. 실측과 일치"
+      }
+    ],
+    "changed_files": [
+      "Doc/VM_MULTI_PROJECT_PLAN_20261202.md"
+    ],
+    "verify_result": "12:27:11 반영 전: quick 5그룹 100항목, raise R1~R17, 문서 435·471줄 98항목, 435·482줄 R1~R16 → 12:27:25 반영 뒤: 문서 435·471줄 100항목, 435·482줄 R1~R17, 실측 그대로 100항목·R1~R17. git diff 에서 이번 변경 3줄 확인(12:27:31)",
+    "note": "개선안 줄 번호 349·386·397 은 문서가 86줄 늘어 지금 435·471·482줄임. 3줄 모두 고침. git diff 120줄 screenId 정규식 변경은 다른 작업의 편집이라 건드리지 않음. 측정용 임시 스크립트 .vibe/tmp_count_quick_r.py 는 지움.",
+    "followups": [
+      {
+        "title": "플랜 문서 40줄 'quick.json 5그룹 98항목' 도 실측 100항목으로 갱신",
+        "evidence": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 40줄 'steps.json 10단계, quick.json 5그룹 98항목'. 12:27 실측 quick.json 5그룹 100항목",
+        "targets": [
+          "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 40줄"
+        ],
+        "before_after": "quick.json 5그룹 98항목 → quick.json 5그룹 100항목",
+        "verify": "python 으로 quick.json groups items 합을 세어 40줄 값과 비교. 지금 잰 값 = 실측 100, 문서 98. 이 변경만으로 문서 100 기대",
+        "rollback": "git checkout 으로 40줄 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202121904_SELF"
 }

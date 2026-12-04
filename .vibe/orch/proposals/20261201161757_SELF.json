@@ -3,7 +3,7 @@
   "at": "2026-12-01T16:17:57+09:00",
   "ms": 1796109477281,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "asis_live_scen_run.py 가 only 를 읽지 않음",
   "title": "asis_live_scen_run.py 가 --only 를 읽지 않음",
   "evidence": "asis_live_screen.py:319~323 이 run, conds, cells 단계에 --only 를 넘기지만 asis_live_scen_run.py 에는 --only 처리 없음(grep)",
@@ -18,10 +18,103 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T17:10:30+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T17:14:01+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4483, FAIL 0)(시험 다시 잼: VM 밖 파일 변경: cl), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1710"
+    },
+    {
+      "at": "2026-12-03T17:14:07+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T17:16:01+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 대상 파일 39~88행(only_ids, only_pick, only_go, only_todo, only_targets), 1721행(print_plan), 1775~1776행(ONLY 설정, --plan)에 개선안 변경이 이미 들어가 있어 고치지 않음. run, conds, cells, 수정 모드 재실행에 같은 기준(목록 밖 분기는 scen_units.c). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-03T17:24:23+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4486, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T17:24:23+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 17:15:09~17:15:30 · python -m py_compile tools/AsisLive/asis_live_scen_run.py → COMPILE_OK · git diff --stat → 1 file changed, 83 insertions(+), 8 deletions(-) (변경이 이미 작업 폴더에 있음, 미커밋) · --plan 출력 SCP0005 4 → 2, SCP0028 5 → 2 · 제외 분기 5건 전부 scen_units.csv '정적 우선' · 정적 아닌 제외 0건 · 변경 17개 파일 · 대상 목록 밖 변경 13개: Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_UI분석서_v1.0.xlsx.style.csv, Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_화면설계서_v1.0.xlsx.style.csv, _artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_GAP_v1.0.xlsx, _artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_TestCases4_v1.0.xlsx, _artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_UI분석서_v1.0.xlsx, _artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_화면설계서_v1.0.xlsx",
+      "log": ".vibe\\logs\\2026-12-03T17-14-08_20261201161757SELF_claude_orch.log",
+      "sec": 106,
+      "costUsd": 0.6669513999999999,
+      "files": [
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_UI분석서_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_화면설계서_v1.0.xlsx.style.csv",
+        "Doc/verify/_common/CLOUD_USER_ERROR_LIST_20261123.sql",
+        "tools/Harness/prompts/vmo_work_facts.md",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "_artifacts/_tmp/count_csv_tc.py",
+        "_artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_GAP_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_TestCases4_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_UI분석서_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_화면설계서_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_before/count.txt",
+        "_artifacts/_tmp/tc_csv_before/log.txt",
+        "_artifacts/_tmp/vmo723/before.json",
+        "_artifacts/_tmp/vmo723/run_before.txt",
+        "_artifacts/_tmp/vmo723/st_before.txt",
+        "_artifacts/_vq_selftest_before.txt",
+        "_artifacts/uc_before.txt"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261201015106_SELF",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261201103046_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796285401536,
+  "autoFp": "82d25645bb",
+  "applyStartMs": 1796285647079,
+  "aiEndMs": 1796285754931,
+  "verifyJudge": {
+    "at": "2026-12-03T17:16:01+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4486, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1710",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796286263708,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/AsisLive/asis_live_scen_run.py SCP0005|SCP0028 [--only=Doc/asislive/<ID>/scen_only_run.txt] --plan 실행. 반영 전(목록 없음) → 반영 뒤(목록 있음): SCP0005 실행 분기 4 → 2, SCP0028 5 → 2. 출력 '[SCP0005] --only 목록 9행 · 실행 분기 2(목록 0 + 정적 판정 목록에 없어 남긴 분기 2) · 정적 판정으로 뺀 분기 2', '[SCP0028] --only 목록 1행 · 실행 분기 2(목록 0 + 정적 판정 목록에 없어 남긴 분기 2) · 정적 판정으로 뺀 분기 3'. 뺀 분기를 scen_units.csv 와 대조: SCP0005-S55ebc4, SCP0005-Sd6fc80, SCP0028-Sae81a6, SCP0028-Sc79aa7, SCP0028-Sea1449 전부 '정적 우선', 정적 아닌 제외 분기 0건"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-03 17:15:09~17:15:30 · python -m py_compile tools/AsisLive/asis_live_scen_run.py → COMPILE_OK · git diff --stat → 1 file changed, 83 insertions(+), 8 deletions(-) (변경이 이미 작업 폴더에 있음, 미커밋) · --plan 출력 SCP0005 4 → 2, SCP0028 5 → 2 · 제외 분기 5건 전부 scen_units.csv '정적 우선' · 정적 아닌 제외 0건",
+    "note": "대상 파일 39~88행(only_ids, only_pick, only_go, only_todo, only_targets), 1721행(print_plan), 1775~1776행(ONLY 설정, --plan)에 개선안 변경이 이미 들어가 있어 고치지 않음. run, conds, cells, 수정 모드 재실행에 같은 기준(목록 밖 분기는 scen_units.csv 정적, 정적 우선만 제외, 판정 없는 분기는 남김)이 적용됨. 대조용 임시 스크립트 _artifacts/_diagnostics/scen_run_only_check_20261203.py 는 실행 뒤 삭제. 전체 시험(run_all.js)은 지시대로 실행하지 않음."
+  },
+  "snap": "prop_20261201161757_SELF"
 }

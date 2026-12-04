@@ -7,7 +7,7 @@ const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fufail-')); const vibeDir = path.join(root, '.vibe'); const inst = path.join(root, 'installed');
 const W = (rel, s) => { const f = path.join(root, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
 const A0 = 'module.exports = { value: 1 };\n';
-W('tools/Harness/harness.json', JSON.stringify({ repairScope: 'DB_FE', orch: { batchMode: false, agentEnabled: false, agentTimeoutMin: 1, selfTestTimeoutSec: 60, selfRepairEnabled: false } }));
+W('tools/Harness/harness.json', JSON.stringify({ repairScope: 'DB_FE', orch: { noHumanStop: false, batchMode: false, agentEnabled: false, agentTimeoutMin: 1, selfTestTimeoutSec: 60, selfRepairEnabled: false } }));
 W('tools/VibeManager/a.js', A0); W('tools/VibeManager/package.json', '{"name":"x"}'); W('tools/VibeManager/quick.json', '{"groups":[]}'); W('tools/VibeManager/steps.json', '{"steps":[]}');
 W('tools/VibeManager/CHANGELOG.md', '## (판 번호 없음, VM 저장소) 종전 절 (2026-11-19 10:00)\n- 내용\n');
 fs.mkdirSync(path.join(root, 'tools', 'VibeManager', 'test'), { recursive: true }); fs.copyFileSync(path.join(dir, 'test', 'run_all.js'), path.join(root, 'tools', 'VibeManager', 'test', 'run_all.js'));

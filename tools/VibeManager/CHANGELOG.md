@@ -1,3 +1,1907 @@
+## (판 번호 없음, VM 저장소 + 설치 폴더) 작업 고르기 TimeLine = 대분류 맨 아래, 전체 목록 시간순, 수행 일자 시간 (2026-12-04 11:30)
+- 사용자 지시: '작업고르기 에 대분류 제일 하단에 TimeLine 을 추가하고, 전체 목록에 대해서 시간순으로 정렬한 목록을 보여주도록 해주세요. 이때 수행했던 일자 시간까지 표기하도록 해주세요.(vma, vmw 공통적용)', 'Timeline 추가할 때 상단과 Timeline 사이에 구분선 하나 추가해주세요.'
+- task-pick.js: 상세마다 at 칸(대표 글 마지막 수행 시각, 한국 시각 YYYY-MM-DD HH:MM, kst()). pick.json 다시 만듦 1707개 중 1707개 at 있음(11:28)
+- workbench.js 작업 고르기 POPUP: 대분류 열 맨 아래 구분선 1개(tpsep) + TimeLine(전체 수). 고르면 전 상세를 at 최근 순 한 열(tlw 620px), 줄마다 일자 시간 + 대분류 › 중분류. 누르면 입력 칸 채움(tpFill). 새 목록이 와도 TimeLine 유지. VMA, VMU 같은 코드(VMU 는 화면 작업만 551개)
+- 시험: t_task_pick.js ⑨ 3건. 전체 215/215 파일 PASS 5127(11:29~11:30). Edge 화면 확인 VMA 1707줄, VMU 551줄 시간순, 콘솔 오류 0
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: auto-improve-on-stop.js 후보에서 다른 작업이 고치는 파일과 겹치는 안을 뺌(규칙 R285) (2026-12-04 11:22)
+- 사용자(2026-12-04 11:22): 개선안 20261130144533_SELF 승인(VM 자가진단 FU FU|20261130104100_SELF). 근거 = 개선안 20261130104100_SELF before_after 의 뒷부분. .claude/hooks/auto-improve-on-stop.js 후보 조건은 status, userHold, approvedWait, claimedBy, batchWait, batchIds 만 보고 orch-busy 목록을 보지 않음
+- 변경: 전: 다른 작업이 고치는 파일의 안도 이어가기 후보로 제시 → 후: orch-busy.collect 와 overlap(excludeId = 안 id)으로 겹치는 안을 후보에서 뺌. 자기 세션(session_id 앞 8자) 편집은 뺌. 파일 .claude/hooks/auto-improve-on-stop.js, tools/VibeManager/test/t_auto_improve_stop.js. 대상 밖 변경 2개(다른 작업).
+- 확인(11:22 실행): 구문 검사 80개 파일 통과, 시험 215/215개 파일 통과(PASS 5124, FAIL 0), 정의 정합 통과. 개선안 확인: 2026-12-04 11:16:59 반영 전: node --check 통과, t_auto_improve_stop.js ALL PASS(13건). 11:18:20 반영 뒤: node --check 통과(CHECK_OK), t_auto_improve_stop.js ALL PASS(17건). 11:20:30 추가 확인: node tools/VibeManager/test/run_all.js tools/VibeManager 'ALL OK 파일 215/215 PASS 5124 FAIL 0', 115.3초
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 .claude/hooks/auto-improve-on-stop.js.bak_20261204_self1116, tools/VibeManager/test/t_auto_improve_stop.js.bak_20261204_self1116(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMU 상단 고정 프롬프트 = Log 탭 오른쪽 (2026-12-04 11:22)
+- 사용자(2026-12-04 11:1x): VMU 의 상단 프롬프트 고정은 Log 오른쪽에 위치.
+- workbench.js: 탭 줄 고정 상자(PINBOX) 위치 = VMA 는 History 바로 옆(종전), VMU 는 Log 탭 오른쪽. 상자는 창마다 1개.
+- 확인(11:20~11:22 실행): run_all 215/215 파일, PASS 5124, FAIL 0, 104.5초. 11:2x Edge VMU 화면 = 상자 앞 탭 Log, Log 오른쪽 끝 333px, 상자 왼쪽 341px, 같은 줄, 오류 0. 설치 2개 cmp 일치.
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: 설치 폴더 .bak_20261204_pinlog 사본.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 자동 승인 = 사용자 금지 목록만 승인, 나머지 전부 자동 (2026-12-04 11:05)
+- 사용자(2026-12-04 11:0x): VMO 에 방금 나온 사용자 확인 정도의 일은 권장안으로 자동 승인. 해서는 안 되는 것만 사용자가 지정, 지금 범위는 전체 자동.
+- orch-selfcheck.js: 금지 목록 orch.autoDenyKeys(기본 asisSource, workMode, dbModeFeBe). 저장소 밖 경로, .claude/settings, 실행 hook 은 금지 목록에 넣을 때만 승인. allowSession(), denyKeys() 추가. 준비 확인의 세션 반영 막기도 같은 기준. approvalNote = 금지 대상만 나열.
+- orch-improve.js: .claude 아래 대상 안 = 반영 세션을 권한 확인 없음(bypassPermissions)으로, 저장소 밖 대상 폴더 = 작업 폴더로 더함(applyPerm). orch-agent.js: opts.addDirs.
+- orch-decide.js: 권장안 있는 사람 결정 질문 = 묻지 않고 바로 권장안(orch.decideAutoMin 기본 0).
+- 데이터: 대기 개선안 4건 보류 해제(사본 %TEMP%/vmacheck/prop_bak).
+- 확인(11:03~11:05 실행): run_all 215/215 파일, PASS 5120, FAIL 0, 95.1초. 11:00 대기 274건 재판정 = 승인 대상 3건(DB MODE 의 FE·BE). 설치 6개 cmp 일치(11:05).
+- 미확인: 권한 확인 없는 반영 세션이 .claude/hooks 파일을 실제로 쓰는지(다음 반영 때 확인), VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: 설치 폴더 .bak_20261204_allauto 사본.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: VMO 점검 S10, S16과 감시 R6, R13의 NSCM 값을 팩 계약 함수로 감쌈(BE 팩 자기 시험의 S10 문구 읽기를 실행 값으로 바꿈) (2026-12-04 11:03)
+- 사용자(2026-12-04 11:03): 개선안 20261204105005_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxx). 근거 = 원안 20261204080748_SELF 반영 결과: t_orch_dict_pack.js 4/4, t_orch_dict, t_orch_s10_belog, t_orch_watch, t_s10_grow 통과. 실패는 게이트 t_packs.js R1 1건뿐임. 원인은 springboot35-mybatis/selftest.js:14-17 이 orch-dict.js 소스에서 'BE 파일 로그 nscm-be/logs' 글자를 찾는 방식이라 함수 호출로 바꾸면 null 이 됨. 원안 targets 의 시험 파일 87개는 반영 기록 note 에 '변경 필요 없음'으로 남아 이번 안에서 뺌. selftest.js 검사 1이 require('tools/VibeManager/orch-dict.js').S_DESC.S10[0](
+- 변경: 전: orch-dict.js S10, orch-selfcheck.js S16, orch-watch.js R6, R13 의 nscm-be/logs, 8080, 5173, screen_sync.py 를 소스에 고정함. BE 팩 selftest 검사 1은 orch-dict.js 소스 글자를 찾음. 후: 값은 팩 계약 tobeBe.logDir(), tobeBe.port(), tobeFe.port()(없으면 기본값 5173), 프로젝트 값에서 읽음. selftest 검사 1은 S_DESC.S10[0] 실행 문구의 'BE 파일 로그 <경로>'를 팩 logDir 과 비교함. NSCM 에서 화면 문구와 값은 글자까지 같음. 파일 tools/VibeManager/orch-dict.js, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/orch-watch.js, tools/packs/tobe-be/springboot35-mybatis/selftest.js, tools/VibeManager/test/t_decide_popup_np.js, tools/VibeManager/test/t_orch_proptarget.js, tools/VibeManager/test/t_orch_dict_pack.js. 대상 밖 변경 1개(다른 작업).
+- 바꾸지 않은 대상 87개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(11:03 실행): 구문 검사 80개 파일 통과, 시험 215/215개 파일 통과(PASS 5120, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 1, 점검 도중 VM 파일이 계속 바뀜(3회), 재측정 필요. 개선안 확인: 2026-12-04 10:55~10:58. node --check 5개 파일 SYNTAX_OK. t_orch_dict_pack.js 없음 → 4/4 ALL PASS. selftest.js 9/9 → 9/9(logDir 줄을 실행 문구에서 읽음). t_packs.js PASS 21 FAIL 0 → PASS 21 FAIL 0(R1 springboot35-mybatis PASS). 관련 시험 t_orch_dict, t_orch_s10_belog, t_s10_grow, t_orch_watch ALL PASS. python tools/Doc
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-dict.js.bak_20261204_self1052, tools/VibeManager/orch-selfcheck.js.bak_20261204_self1052, tools/VibeManager/orch-watch.js.bak_20261204_self1052, tools/packs/tobe-be/springboot35-mybatis/selftest.js.bak_20261204_self1052, tools/VibeManager/test/t_decide_popup_np.js.bak_20261204_self1052, tools/VibeManager/test/t_orch_proptarget.js.bak_20261204_self1052(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 자동 승인 확대 · 투명 결정 팝업(단계별) · 추천 프롬프트 = 다음 지시문 (2026-12-04 10:37)
+- 사용자(2026-12-04 10:2x~10:3x): 추천 프롬프트는 추천받은 지시문, 사람 승인은 투명 팝업으로 바로 선택, 여러 선택은 단계별, 추가와 보완은 전부 자동 승인, 삭제는 VM과 프로젝트 안, 휴지통, TEMP TABLE 까지 자동.
+- orch-selfcheck.js: 실행 hook 스크립트 자동 반영(끄기 orch.hookAutoApply false), 자동 범위 경로에 휴지통($Recycle.Bin), VM 설치 폴더 추가, BE 로그 사본(nscm.N.log.bak_*) 삭제를 작업 모드 검사 앞에서 자동 삭제, 승인 기준 문장 갱신. orch-improve.js, orch-vision.js: 반영 지시문의 승인 대상 문장을 approvalNote() 로 읽음.
+- decide-popup.js 신규: VMO, VMA, VMU 창 위 반투명 유리 팝업(배경 투명도 .28, 흐림 14px), 한 번에 1건, 단계 k/N 과 점, 숫자 키 선택, 한 창에서 고르면 모든 창 닫힘, 같은 일 다시 물으면 앞 팝업 닫음. 열린 VM 창 없으면 VS Code 알림. orch-decide.js 가 key, 자동 결정 안내를 넘김.
+- next-prompt.js 신규, vma-title.js ai() 지시문 교체 가능: 남은 항목, 추가 조치 없을 때 요청과 결론으로 다음 지시문 1문장을 haiku 로 받아 입력 칸 추천 글로 바꿈(끄기 orch.nextPromptAi false). 기본 추천 글도 지시문으로 바꿈.
+- 확인(10:35~10:36 실행): run_all 214/214 파일, PASS 5112, FAIL 0, 85초. 10:27 다음 지시문 실호출 4.8초 1문장. 10:35 Edge VMO 화면 팝업 3단계(1/3 → 2/3 → 3/3, 숫자 키 2 = 반려), 오류 0. 설치 12개 cmp 일치(10:37).
+- 미확인: VS Code 실화면(창 다시 로드 필요). 11-26 이후 개선안 1,220건 재판정 결과 사람 승인 16건 중 실행 hook 5건은 이번부터 자동.
+- 되돌리기: 설치 폴더 .bak_20261204_auto 사본.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 팩 selftest 일괄 실행과 pack.json 형식 검사, VM 시험 연결 (2026-12-04 10:16)
+- 사용자(2026-12-04 10:16): 개선안 20261204080749_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxx). 근거 = 플랜 6절 P5 완료 조건 '팩 selftest'. 3.2절 팩 구성(pack.json 이름, 종류, 제공 기능, 필요한 스킬, 요구 도구)
+- 변경: 전: 팩 selftest 실행 진입점 없음. 후: selftest_all.js 가 7팩 pack.json 필수 키(name, axis, provides, skills, requires, members, selftest)와 contract_v1.json 축별 필수 계약을 검사하고 팩 selftest 7개를 돌려 팩별 결과 JSON 1줄씩 냄. t_packs.js 가 run_all.js 에서 이를 부름. 파일 Doc/verify/_TWO_SCREENS_DECISIONS.md, tools/VibeManager/test/t_packs.js, tools/packs/selftest_all.js. 대상 밖 변경 11개(다른 작업).
+- 확인(10:16 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 1개 파일 통과, 시험 1개 통과(32.1초) · 32.3초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: node --check 2파일 통과. node tools/packs/selftest_all.js(10:13:52): 파일 없음 → ALL PASS 팩 7/7, 69.6s. node tools/VibeManager/test/run_all.js tools/VibeManager --only t_packs(10:14:20): 'OK t_packs.js PASS 21 33.9s', ALL OK 파일 1/1 FAIL 0. 시험 파일 수 213 → 215(t_packs.js +1, t_orch_dict_pack.js 없음)
+- 미확인: 반영 뒤 확인 1건: run_all.js 시험 파일 수 반영 전 대비 +2(t_packs.js, t_orch_dict_pack.js).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMU, VMA 쌍둥이 · BATCH JOB 멈춤 원인 · 판단 선택 창 · 블랙홀 위치 (2026-12-04 10:14)
+- 사용자(2026-12-04 09:5x~10:1x): VMA 에 넣은 기능을 VMU 에도(스피너, 탭 줄 프롬프트, Console 글꼴, 작업 고르기 UI 전용, 권장·추천 글, 완료 ✔, 그 밖 누락 없이), BATCH JOB 며칠째 멈춤 근본 원인, 사람 판단 선택 창, 블랙홀 우측 상단 더 작게, 작업 중 추가 프롬프트 = 변경된 전체 작업 목록.
+- workbench.js: VMU 도 이중관절 스피너, 탭 줄 프롬프트(더블클릭 이동), body.vma 규칙 VMU 복사(selSplit 로 :is() 쉼표 보존, 결론 굵기 400), 작업 고르기(tpView, tpText), 추가 조치 권장 글(addItems), 추천 글(suggRec), 완료 ✔, 응답 중 입력 합침, 다시 로드 복원(vmaKey, meta.id), Console 지우기 = 복원 기록 비움. 합침 지시 = 전체 작업 목록과 상태.
+- task-pick.js: isUi, UI_CAT1, VM_CAT1, 항목 ui, scr. extension.js: VMU 직렬화 복원, 시작 자동 열기 1500ms, orch-decide 연결. package.json: onWebviewPanel:vibeManager.workbench.
+- orch-agent.js: 결과 줄 뒤 orch.agentAfterResultSec(15초) 안에 안 끝나면 taskkill /T, 결과대로 판정. orch-selfcheck.js: 양보 판정 마지막 활동 = 목록 항목 마지막 기록 전부. orch-decide.js 신규: BATCH JOB 사람 승인 대상 = 승인, 반려, 나중에. 사람 결정 질문 = 권장안대로, 나중에, 30분 무응답 = 권장안.
+- orch-jarvis.js: 블랙홀 top/right -104px, 300px, 불투명도 .34, 흐림 .8px, 확대 때 .2, 흡수 반경 0.75배.
+- 확인(10:12~10:13 실행): run_all 212/212 파일, PASS 5073, FAIL 0, 85.3초. 10:11 Edge VMU 화면: 스피너 SVG, 탭 줄 프롬프트, 결론 400, 작업 고르기 UI 1건, 권장·추천 글 3종, Tab·→ 입력, 페이지 오류 0. 설치 17개 cmp 일치(10:14).
+- 미확인: VS Code 실화면(창 다시 로드 필요), VMU 다시 로드 복원 실동작.
+- 되돌리기: 설치 폴더 .bak_20261204_vmu 사본.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 맥락 해석기에 팩 목록 함수 추가(JS, PY 같은 결과) (2026-12-04 10:13)
+- 사용자(2026-12-04 10:13): 개선안 20261204080747_SELF_2 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxx). 근거 = vibe-ctx.js:193 과 vibe_ctx.py:454 는 project.json packs 이름만 돌려줌. packList, pack_list 0건(08:06 grep). 플랜 3.5절 '돌려주는 값: 팩 목록'. vibe_ctx.py 는 P4 뒤 CheckList 도구가 읽음(D5 반영 시점 제한)
+- 변경: 전: 팩 이름만 있음. 후: packList(ctx), pack_list(ctx) 추가. project.json packs 7축마다 tools/packs/<축>/<이름>/pack.json 을 읽어 name, provides, skills, members 수, 없음 표시를 돌려줌. resolve() 기존 반환 키는 그대로(게이트 3). PY --selftest 와 t_vibe_ctx.js 에 시험 추가. 파일 tools/VibeManager/vibe-ctx.js, tools/Harness/vibe_ctx.py, tools/VibeManager/test/t_vibe_ctx.js. 대상 밖 변경 4개(다른 작업).
+- 바꾸지 않은 대상 3개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(10:13 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 7개 파일 통과, 시험 4개 통과(1.3초), 문장 규칙 위반 0 · 2초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-04 10:11~10:13 KST. t_vibe_ctx.js 반영 전 ALL PASS 39 → 반영 뒤 ALL PASS 47. vibe_ctx.py --selftest 반영 전 ALL PASS (37) → 반영 뒤 ALL PASS (46). node --check vibe-ctx.js, t_vibe_ctx.js 통과. doc_style.py 반영 전 'vibe-ctx.js | 문장 6 | 위반 0', 'vibe_ctx.py | 문장 55 | 위반 0' → 반영 뒤 'vibe-ctx.js | 문장 8 | 위반 0', '
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/vibe-ctx.js.bak_20261204_self1006, tools/Harness/vibe_ctx.py.bak_20261204_self1006, tools/VibeManager/test/t_vibe_ctx.js.bak_20261204_self1006(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: csharp-winforms 팩: pack.json, 계약 감쌈(asisParser, asisLive), selftest (2026-12-04 09:58)
+- 사용자(2026-12-04 09:58): 개선안 20261204080741_SELF_2 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxx). 근거 = AS-IS 파서 = tools/AsisFacts(AsisFacts.csproj, agent.ps1) + tools/AsisFacts/verify/crosscheck.py main(). 실측 = tools/AsisLive/asis_live_run.py. 해당 코드 103파일(Harness 69, AsisFacts 16, AsisLive 6, AsisLocal 3)
+- 변경: 전: 팩 표시 없음. 후: pack.json(name, axis asisLang, provides [asisParser, asisLive], skills [csharp-expert, winforms-expert], requires [dotnet, python], members = pack_members.csv 해당 행, rules = PACK 행). contract.py 는 기존 진입점을 부르기만 하고 기존 파일은 고치지 않음. selftest = SCP0005 Fact Pack 을 감싼 함수로 임시 폴더에 만들어 직접 실행 결과와 해시 비교. asisLive 는 실행하지 않고 진입점 존재와 인자만 확인. 파일 tools/packs/asis-lang/csharp-winforms/contract.py, tools/packs/asis-lang/csharp-winforms/selftest.py. 대상 밖 변경 34개(다른 작업).
+- 확인(09:58 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-04 09:54:36 반영 전: python -u tools/packs/asis-lang/csharp-winforms/selftest.py → No such file or directory(종료코드 2). 2026-12-04 09:57:41 반영 뒤: [PASS] T1 pack.json 필드 · [PASS] T2 CSV 221행(코드 103, 룰 118) · pack members 103, rules 118 · 빠짐 0/0 · 더 있음 0/0 · 없는 파일 0 · [PASS] T3 계약 ['asisParser', 'a
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 실행 hook check-work-mode.ps1 의 db-first 팩 계약 경유 초안(적용 안 함) (2026-12-04 09:55)
+- 사용자(2026-12-04 09:55): 개선안 20261204080750_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxx). 근거 = p3/tpl_code_deferred.csv EH019 '실행 hook. 실제 hook 반영은 P5'. p4/hook_drafts/check-work-mode.draft.md 있음(P4 해석기 경유 초안). 실행 hook 변경은 사람 확정
+- 변경: 전: P4 초안은 경로 해석만 다룸. 후: 55줄 nscm-fe·be 값을 devMode.allowedTargets() 로 읽는 변경 전후 줄, 되돌리기, 확인 명령을 적은 초안. 실제 hook 파일 변경 0. 파일 Doc/vm_multi_project/p5/hook_drafts/check-work-mode.draft.md. 대상 밖 변경 3개(다른 작업).
+- 확인(09:55 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: git diff --stat .claude/hooks 0 → 0 (2026-12-04 09:54:18 → 09:54:56). 초안 89줄 생성. .claude/hooks/check-work-mode.ps1 변경 0
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: springboot35-mybatis 팩: pack.json, 계약 감쌈(tobeFacts.endpoints, 생성 규약), selftest (2026-12-04 09:54)
+- 사용자(2026-12-04 09:54): 개선안 20261204080745_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxx). 근거 = 해당 코드 48파일(VibeManager 27, Harness 12, TobeFacts 3, .claude/hooks 2). .claude/rules/01-be.md 가 BE 규약
+- 변경: 전: 팩 표시 없음. 후: provides [tobeBe.endpoints, tobeBe.logDir, tobeBe.port], skills [java-springboot], rules [.claude/rules/01-be.md 등 PACK 행]. 값은 현재 코드의 값(nscm-be/logs, 8080)을 그대로 돌려줌. nscm-be 쓰기 0. 파일 tools/packs/tobe-be/springboot35-mybatis/contract.js, tools/packs/tobe-be/springboot35-mybatis/pack.json, tools/packs/tobe-be/springboot35-mybatis/selftest.js. 대상 밖 변경 16개(다른 작업).
+- 확인(09:54 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-04 09:53:31 node --check contract.js, selftest.js = syntax_ok. node selftest.js = 9/9 통과(logDir nscm-be/logs = orch-dict.js, port 8080 = server-service.js LABEL BE, endpoints 현행 53건 주석 포함 56건, rules 7건 01-be.md 첫 행, provides 3건, skills java-springboot, genGate null 미검증, 쓰기 호출 0). 반영 전 파일 없음 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: wijmo-flexgrid 팩: pack.json, 계약 감쌈(tobeProbe), selftest (2026-12-04 09:54)
+- 사용자(2026-12-04 09:54): 개선안 20261204080744_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxx). 근거 = tools/E2E/lib .bak 뺀 110파일(selftest 49). Wijmo 낱말 코드 25파일(E2E 15, Harness 5, TobeFacts 2, .claude/hooks 2)
+- 변경: 전: 프로브 함수가 E2E lib 파일에 흩어짐. 후: contract.js 가 grid, cond, button, popup 이름에 기존 lib 함수 경로를 대응시킴. lib 파일은 고치지 않음(CheckList 가 읽음). selftest = 대응한 함수가 lib 에 있는지 정적 확인. 브라우저 실행 없음. 파일 tools/packs/tobe-grid/wijmo-flexgrid/contract.js, tools/packs/tobe-grid/wijmo-flexgrid/pack.json, tools/packs/tobe-grid/wijmo-flexgrid/selftest.js. 대상 밖 변경 14개(다른 작업).
+- 확인(09:54 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-04 09:52:27 반영 전: node selftest.js → Error: Cannot find module ...wijmo-flexgrid\selftest.js. 2026-12-04 09:53:37 반영 뒤: node --check contract.js, selftest.js 통과 / node selftest.js → '대응 22건, 있음 22' '계약 어긋남 0' '대응 함수 없음 0' 종료 코드 0. 검출 확인: grid.rows 함수 이름을 zzzNone 으로 바꿔 실행 → '없음 grid.rows → to
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: db-first 팩: pack.json, 계약 감쌈(devMode), selftest (2026-12-04 09:53)
+- 사용자(2026-12-04 09:53): 개선안 20261204080747_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxx). 근거 = tools/Harness/harness.json repairScope = DB_ONLY(08:04 조회). 해당 코드 90파일(VibeManager 57, Harness 30). 실행 hook .claude/hooks/check-work-mode.ps1(tpl_code_deferred.csv EH019, P5 넘김)
+- 변경: 전: 작업 모드 판정이 VM, Harness 코드에 흩어짐. 후: devMode.scope() = harness.json repairScope, allowedTargets() = DB_ONLY 면 DB 객체와 가이드, DB_FE 면 nscm-fe, nscm-be 추가. members 에 check-work-mode.ps1 은 목록만(고치지 않음). JS, PY 결과가 같아야 함. 파일 tools/packs/dev-mode/db-first/contract.js, tools/packs/dev-mode/db-first/contract.py, tools/packs/dev-mode/db-first/pack.json, tools/packs/dev-mode/db-first/selftest.js. 대상 밖 변경 12개(다른 작업).
+- 확인(09:53 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-04 09:53:32 node --check contract.js, selftest.js, python -m py_compile contract.py 통과(SYNTAX_OK). node tools/packs/dev-mode/db-first/selftest.js: 'PASS T3 scope() | scope() 'DB_ONLY' · harness.json repairScope 'DB_ONLY'', 'PASS T5 JS, PY 결과 | 비교 4건 · 차이 0건', '결과 6/6 통과'. 반영 전 폴더 없음(09:52:24
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: oracle19c 팩: pack.json, 계약 감쌈(tobeDb, dbConvert), selftest (2026-12-04 09:53)
+- 사용자(2026-12-04 09:53): 개선안 20261204080746_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxx). 근거 = tools/DbConn/run_sql.py, tools/Harness/rules/norm_rules.csv, tools/Harness/prompts/port_pkg.md. CLAUDE.md 절대 금지 10번 MSSQL 키워드. 해당 코드 75파일(Harness 36, Analysis 29)
+- 변경: 전: 팩 표시 없음. 후: provides [tobeDb, dbConvert], skills [db], requires [oracledb, sqlplus]. dbConvert.rules 는 norm_rules.csv 와 port_pkg.md 경로, dbConvert.check 는 MSSQL 키워드 잔존 검사. selftest 는 표본 문자열 검사만 함. 사내 DB 접속과 쓰기 0. 파일 tools/packs/tobe-db/oracle19c/contract.py, tools/packs/tobe-db/oracle19c/pack.json, tools/packs/tobe-db/oracle19c/selftest.py. 대상 밖 변경 12개(다른 작업).
+- 확인(09:53 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-04 09:52:17 반영 전 selftest.py 파일 없음(Errno 2) → 2026-12-04 09:53:09 반영 뒤 RESULT PASS 11/11, MSSQL 표본 2건(GETDATE, NOLOCK), Oracle 표본 0건. py_compile contract.py, selftest.py 통과, pack.json 파싱 통과(09:53:02)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: react18-nscm 팩: pack.json, 계약 감쌈(tobeFacts, genGate), selftest (2026-12-04 09:52)
+- 사용자(2026-12-04 09:52): 개선안 20261204080743_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxx). 근거 = TO-BE 사실 = tools/TobeFacts/index.js, framework.js, db/export_tobe_meta.sql, verify/crosscheck.py. 생성·게이트 = tools/Harness/gen.js, check.js, templates.js(module.exports :171, :464, :796, :842). 해당 코드 265파일(Harness 177, Analysis 33, E2E 22)
+- 변경: 전: 팩 표시 없음. 후: provides [tobeFacts, genGate], skills [vercel-react-best-practices]. contract.js 는 기존 모듈을 require 해 이름만 붙임. selftest = SCP0005 tobeFacts 를 임시 폴더에 만들어 Doc/tobefacts 현재 파일과 해시 비교, check.js 읽기 전용 1화면. nscm-fe 쓰기 0. 파일 tools/packs/tobe-fe/react18-nscm/contract.js, tools/packs/tobe-fe/react18-nscm/pack.json, tools/packs/tobe-fe/react18-nscm/selftest.js. 대상 밖 변경 8개(다른 작업).
+- 확인(09:52 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-04 09:51:27~09:51:46 node --check contract.js, selftest.js 통과, pack.json JSON 파싱 통과. selftest.js 반영 전 파일 없음 → 반영 뒤 ALL PASS 5/5. nscm-fe, Doc/gen/SCP0005, Doc/tobefacts/screens/SCP0005 쓰기 0(감시 35파일 변경 0)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: mssql 팩: pack.json, 계약 감쌈(asisDb), selftest (2026-12-04 09:51)
+- 사용자(2026-12-04 09:51): 개선안 20261204080742_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxx). 근거 = tools/DbConn/dbconn.py resolve:60, describe:81, connect:88. 해당 코드 85파일(Harness 42, Analysis 19, AsisFacts 6)
+- 변경: 전: 팩 표시 없음. 후: provides [asisDb], requires [pyodbc]. contract.py 의 connect, listObjects, spSource, execLog 는 dbconn.connect(write 기본 False)와 기존 조회 함수로 넘김. selftest 는 접속 이름 해석과 describe 마스킹만 함. 쓰기 0. 파일 tools/packs/asis-db/mssql/contract.py, tools/packs/asis-db/mssql/pack.json, tools/packs/asis-db/mssql/selftest.py. 대상 밖 변경 5개(다른 작업).
+- 확인(09:51 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 2026-12-04 09:49:01: test -e tools/packs/asis-db/mssql/selftest.py → 'selftest 없음' → 반영 뒤 2026-12-04 09:50:43: python -u tools/packs/asis-db/mssql/selftest.py → 'PASS 계약 함수 전부 있음 : 계약 [connect, listObjects, spSource, execLog] 없음 []', 'PASS describe 에 비밀번호 없음 : ST [mssql] tester@10.0.0.1:1433/TE
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: P5 결정 목록 기록 (2026-12-04 09:48)
+- 사용자(2026-12-04 09:48): 개선안 20261204080750_SELF_2 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxx). 근거 = 회신 양식 Doc/verify/_TWO_SCREENS_DECISIONS.md. 같은 파일 252줄 'CORE 폴더는 P5 또는 P9'. P0 pack 값 playwright 17행 이상이 7팩에 없음. 섞인 파일(여러 팩 낱말) 처리 규칙 없음
+- 변경: 전: P5 절 없음. 후: P5 절에 항목, 선택, 근거, 되돌리는 방법. 팩 폴더 tools/packs/<축>/<이름>(P9 에 VibeCore/packs 로 이동), CORE 폴더는 P9 에 만듦, 계약 파일은 tools/packs/contract_v1.json, playwright 는 CORE 시험 도구로 두고 팩에 넣지 않음, 섞인 파일은 낱말 줄 수가 가장 많은 팩을 주 팩으로 두고 나머지는 보조 팩 열, selftest 는 DB 접속과 실행 화면 없이 함. 파일 Doc/verify/_TWO_SCREENS_DECISIONS.md. 대상 밖 변경 1개(다른 작업).
+- 확인(09:48 실행): 구문 검사 77개 파일 통과, 시험 209/209개 파일 통과(PASS 5030, FAIL 0), 정의 정합 통과. 개선안 확인: 2026-12-04 09:45:35 반영 전 grep -c 'P5' = 2 → 09:46:22 반영 뒤 8. P5 절 결정 행 L1~L5 5행. CRLF 348/348줄 유지
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/verify/_TWO_SCREENS_DECISIONS.md.bak_20261204_self0945(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) JARVIS 운석 궤적 불규칙 (2026-12-04 09:46)
+- 사용자(2026-12-04 09:3x): '별똥별의 궤적을 불규칙하도록, 재미를 위해서'
+- 변경: 운석마다 부풂(반지름의 15~45%), 끝 각도(0.5~0.68π), 감김 빠르기(지수 1.1~1.8), 세로 눌림(0.6~0.85), 반지름 출렁임(3~7%, 1~2.5번), 각도 출렁임(0.03~0.08, 1~2.2번)을 따로 뽑음. 출렁임은 sin²(πu) 를 곱해 출발과 흡수 직전에 0(시작 꺾임 없앤 09:30 판 유지)
+- 확인(09:41~09:44, 창 없이 Edge 1400x820, 80ms 간격 위치, 8px 이상 이동 구간끼리 방향 차이): 종전 판 2번 12도, 17도. 이번 판 6번 11~24도, 흡수 5번(1번은 측정 19초 안에 흡수 전), 화면 오류 0. 출렁임 처음 판(6~16%, 2~4번)은 90도 1번이 나와 줄임. 운석 4개 영상 Doc/vm_media/VM_JARVIS_BLACKHOLE_20261204.webm 교체. 시험 209/209개 파일 통과(PASS 5030, FAIL 0)
+- 되돌리기: 설치 폴더 *.bak_20261204_bhwild
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R328 같은 문제: tools/Harness/hooks/harness-gen-context.ps1:12 문장 단위로 보지만 붙여 넣은 줄을 빼지 않음. 붙여 넣은 로그 한 줄에 화면 ID 와 '생성'  (2026-12-04 09:41)
+- 사용자(2026-12-04 09:41): 개선안 20261201113001_SELF_2 승인(VM 자가진단 S13 S13|R328|tools/Harness/hooks/harness-gen-context.ps1). 근거 = 규칙 R328 "프롬프트 낱말로 자동 표시나 자동 실행을 정하는 기능은 붙여 넣은 결과, 로그, SQL, 자동 덧붙임 문구를 빼고 사람이 쓴 요청 문장만 문장 단위로 판정함" (원래 지시 2026-11-30 17:48 "갑자기 건수현황이 나온 이유는 무엇인가요? 버그로 보이는데 수정해주세요.") · tools/Harness/hooks/harness-gen-context.ps1:12 foreach ($s in [regex]::Split($p, '[\r\n]+|(?<=[.!?。])\s+')) {
+- 변경: 반복문 첫머리에서 표 구분자, 주석, SQL, 로그 시각으로 시작하는 줄과 코드 블록 안 줄을 건너뜀. 실행 hook 이라 사용자 승인 대상.. 파일 tools/Harness/hooks/harness-gen-context.ps1. 대상 밖 변경 8개(다른 작업).
+- 확인(09:41 실행): 구문 검사 77개 파일 통과, 시험 209/209개 파일 통과(PASS 5030, FAIL 0), 정의 정합 통과. 개선안 확인: run_all.js 반영 전 ALL OK 파일 209/209 PASS 5030 FAIL 0 79.7s (2026-12-04T00:36:15Z) → 반영 뒤 ALL OK 파일 209/209 PASS 5030 FAIL 0 77.7s (2026-12-04 09:40:02). hook 자기 시험 %TEMP%/vmo_gen_ctx_selftest.ps1 FAIL 0 / 9
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/hooks/harness-gen-context.ps1.bak_20261204_self0935(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 팩 소속 목록 작성(파일 이동 없음, 목록만)과 P0 팩 이름 정규화 (2026-12-04 09:35)
+- 사용자(2026-12-04 09:35): 개선안 20261204080741_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxx). 근거 = 08:05 측정: tools, .claude/hooks 코드 1,221파일 중 팩 낱말 해당 476. csharp-winforms 103, mssql 85, react18-nscm 265, wijmo-flexgrid 25, springboot35-mybatis 48, oracle19c 75, db-first 90. P0 asset_class.csv PACK 300행의 pack 열은 react, react-fe, oracle, wijmo, spring, farpoint, playwright 처럼 7팩 이름과 다름(1,480행 중 빈 값 1,049)
+- 변경: 전: 코드 파일의 팩 소속 표 없음. 후: 파일, 팩, 근거 줄, 낱말, 섞인 파일(Y/N), 맡는 계약 열. 룰 hook 문서 PACK 300행은 7팩 이름으로 바꿔 같은 표에 넣음. 이름 대응 표(react, react-fe → react18-nscm, oracle → oracle19c, wijmo → wijmo-flexgrid, spring, springboot3 → springboot35-mybatis, farpoint → csharp-winforms, playwright → 결정 목록 항목). 파일 없음. 대상 밖 변경 2개(다른 작업).
+- 확인(09:35 실행): 구문 검사 77개 파일 통과, 시험 209/209개 파일 통과(PASS 5029, FAIL 0), 정의 정합 통과, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 반영 전 09:25:17 ls Doc/vm_multi_project/p5 = 빈 폴더(표 없음) → 반영 뒤 09:25:34 make_pack_members.py 실행(scanned 1221, union 476, sec 7.6, unknown_names 0), 09:25:45 CSV 재읽기 v1 103/85/265/25/48/75/90 합 476 PASS, v2 7종 밖 0 PASS. P0 PACK 300행 중 287행 반영(497행), playwright 만 있는 13행 보류
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) JARVIS 운석 흐름 시작의 꺾임 없앰 (2026-12-04 09:30)
+- 사용자(2026-12-04 09:2x): '유형을 시작할 때 각지게 꺾어지는 부분은 없도록, 나머지는 만족'
+- 원인(09:27 측정): 궤도 시작점이 카드 자리보다 아래(세로 0.72 눌림)라 흐름 첫 칸에서 41px 튐(카드 y 92 → 133). 왼쪽 가장자리에서 딱 잘라 줄여 (40,138)에서 90도 꺾임
+- 변경: 카드 자리와 궤도 시작점 차이를 흐름 앞쪽에서 부드럽게 0 으로 줄임. 가장자리 줄임 = 남은 폭 80% 뒤 tanh 로 부드럽게 눌림. 각도가 처음부터 조금씩 돌아 바깥으로만 튀어 나가지 않음
+- 확인(09:27, 창 없이 Edge 1400x820, 80ms 간격 위치): 종전 판 시작 튐 41px, 이웃 구간 방향 차이 최대 90도. 이번 판 시작 (171,93), 방향 차이 최대 18도(정수 좌표 반올림 포함), 흡수 1, 화면 오류 0. 영상 Doc/vm_media/VM_JARVIS_BLACKHOLE_20261204.webm 교체. 시험 209/209개 파일 통과(PASS 5029, FAIL 0)
+- 되돌리기: 설치 폴더 *.bak_20261204_bhsmooth
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) JARVIS 블랙홀 = 3D 뒤쪽, 운석이 오른쪽에서 뒤로 멀어지며 작아짐 (2026-12-04 09:13)
+- 사용자(2026-12-04 09:1x): '블랙홀 위치는 평면에서 보이지만 3D 로는 저 뒤쪽, 별똥별이 곡선을 크게 그리며 왼쪽에서 오른쪽으로 오다가 오른쪽에 어느 정도 오면 계속 가면서 뒤로 가며 작아지는 느낌'
+- 블랙홀: 투명도 0.85 → 0.7, 흐림 0.3 → 0.6px(멀리 있는 느낌)
+- 운석 깊이 크기: 흐름 45% 까지 1, 그 뒤 블랙홀로 갈수록 0.22 까지 줄어듦, 흡수 나선에서 0.04 까지. 머리 반지름, 꼬리 굵기, 밝기가 깊이를 따름. 흡수 나선 세로 0.85 → 0.5(뒤쪽 기울어진 면)
+- 확인(09:11~09:13): 창 없이 Edge 1400x820 측정 = (88,285) 크기 1 → (504,509) 0.91 → (788,562) 0.74 → (1057,468) 0.52 → (1219,316) 0.34 → 흡수 나선 0.16 → 0.09, 흡수 1, 화면 오류 0. 영상 Doc/vm_media/VM_JARVIS_BLACKHOLE_20261204.webm 교체. 시험 209/209개 파일 통과(PASS 5028, FAIL 0)
+- 되돌리기: 설치 폴더 *.bak_20261204_bhdepth
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) JARVIS 블랙홀 운석 큰 호 궤도, 2배 느리게, 은은한 색, 가운데 원 1/3 (2026-12-04 09:11)
+- 사용자(2026-12-04 09:01~): '블랙홀로의 유형을 보고 싶네요', '블랙홀 위치 더 오른쪽 위, 별똥별 2배 느리게, 색 은은하게', '궤적을 더 크게, 천천히 돌아서 가는 느낌', '가운데 서클을 지금의 1/3'
+- 위치: 블랙홀 그림판 top, right -30px → -58px. 가운데 검은 원 지름 92px → 30px(CR = R * 1.9 / 3), 빨려 드는 거리도 같은 비율, 누름 범위 28px
+- 운석: 운석 되기 0.7 → 1.4초, 흐름 6~8 → 12~16초, 흡수 1.5 → 3초. 꼬리 회청색 밝기 0.4, 머리 5px
+- 궤도: 블랙홀이 오른쪽 위 구석이라 화면 안쪽(왼쪽 → 아래)으로 큰 호를 그리며 블랙홀 밑을 돌아 올라감. 처음 반지름의 30% 바깥으로 부풂, 흡수 나선도 같은 방향, 가장자리 안으로 자름(왼쪽 40px, 아래 50px)
+- 미리 보기: 블랙홀 검은 원을 누르면 실행 중 카드마다 운석 1개(카드 없으면 3개), 카드는 그대로
+- 확인(09:08~09:11): 창 없이 Edge 1400x820 궤적 측정 = 카드(175,92) → 왼쪽(40,138) → 아래(702,571) → 블랙홀 밑(1265,245) → 흡수, 걸린 시간 17초 안팎, 흡수 1, 화면 오류 0. 영상 Doc/vm_media/VM_JARVIS_BLACKHOLE_20261204.webm. t_jv_blackhole.js ALL PASS, t_orch_jarvis.js ALL PASS, 시험 209/209개 파일 통과(PASS 5027, FAIL 0)
+- 되돌리기: 설치 폴더 *.bak_20261204_bhorbit
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 팩 계약 정의 파일 작성(계약 7종 함수 이름, 입력, 출력) (2026-12-04 08:17)
+- 사용자(2026-12-04 08:17): 개선안 20261204080740_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxx). 근거 = 플랜 3.3절 계약 표 101~114줄. Fact Pack 열 정의는 P0 Doc/vm_multi_project/p0/factpack_v1.json에 고정됨. 결정 목록 _TWO_SCREENS_DECISIONS.md 252줄 'CORE 폴더는 P5 또는 P9 에서 만듦'. tools/packs 없음(08:03 ls)
+- 변경: 전: 계약 이름이 플랜 표에만 있음. 후: asisParser.parse(srcRoot, screen) → Fact Pack(factpack_v1.json 참조), asisDb.connect, listObjects, spSource, execLog, asisLive.open, query, dump(선택), tobeFacts.screens, components, apiCalls, gridColumns, tobeProbe.grid, cond, button, popup, genGate.scaffold, check, dbConvert.convert, rules, devMode.scope, allowedTargets 를 함수 이름, 인자, 반환, 없을 때 처리(미검증)로 적음. 팩 축 7개와 축별 필수 계약을 적음. 파일 tools/packs/contract_v1.json. 대상 밖 변경 2개(다른 작업).
+- 확인(08:17 실행): 구문 검사 77개 파일 통과, 시험 209/209개 파일 통과(PASS 5024, FAIL 0), 정의 정합 통과. 개선안 확인: 2026-12-04 08:15:34 반영 전 검증 명령 실행 = FileNotFoundError: No such file or directory 'tools/packs/contract_v1.json'. 08:16:13 반영 뒤 같은 명령 출력 8. 보조 확인: 팩 축 7개, 함수 22개(개선안 before_after 목록 22개와 일치)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) JARVIS 블랙홀 = V 핵 틀의 검은 원, 천천히, 객체 왼쪽 (2026-12-04 08:17)
+- 사용자(2026-12-04 08:10~08:1x): '색감 은은하게, 천천히 회전, 운석 천천히', '자비스 객체를 가운데에서 왼쪽으로 조금, 블랙홀 선명할 필요 없음', '블랙홀 느낌 = 가운데 V 핵 정도, 검은 계열, 지금은 너무 화려함'
+- 블랙홀: 주황 원반 입자 420개, 별 46개, 우주 배경, 휘어 보이는 원반 띠를 뺌. 가운데 V 핵과 같은 틀 = 검은 원(지름 92px) + 테 1px + 안으로 줄어드는 고리 2개(3.2초) + 천천히 도는 호 2개(한 바퀴 약 18초) + 회색 먼지 22개. 표시 투명도 0.85, 흐림 0.3px
+- 운석: 운석 되기 0.42 → 0.7초, 흐름 2.6~3.5 → 6~8초, 흡수 0.7 → 1.5초, 꼬리 60점
+- 객체: 오른쪽 칸이 없을 때 핵 자리를 폭의 6%(90px 까지) 왼쪽으로. 1400px 창에서 888 → 828px
+- 확인(08:14~08:17): 창 없이 Edge 화면 운석 1개 → 흡수 1, 같은 카드 다시 그림 = 운석 0, 화면 오류 0. t_jv_blackhole.js ALL PASS, t_orch_jarvis.js ALL PASS, 시험 209/209개 파일 통과(PASS 5024, FAIL 0)
+- 되돌리기: 설치 폴더 orch-jarvis.js.bak_20261204_bhsoft(직전 판)
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: P4 GATE 다시 판정과 GATE 파일 작성(끝나지 않는 감시 없이 실행) (2026-12-04 07:51)
+- 사용자(2026-12-04 07:51): 개선안 20261204035313_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxg2). 근거 = 앞 안 20261204031256_SELF 는 03:13:21~03:39:00 에 묶음 1~6 게이트 1~5, 게이트 6, 결과 폴더 밖 변경, Git 동작 차이를 재고 GATE_PASS 를 만들었고 검증 4항목도 통과함. 그 뒤 03:17:28 에 띄운 진행 감시 'tail -F gates.log' 를 끄지 않아 프로세스가 종료되지 않았고, 03:43:26 에 30분 시간 제한으로 강제 종료되어 반영이 되돌려짐. 03:52 측정: Doc/vm_multi_project/p4/GATE_PASS 없음, REPORT.md '## GATE 다시 판정' 0건, B2/ledger.json 없음(복원 때 지워짐), B3~B6 ledger.json 03:16:52~57 판 있음, B1~B6 summary.json 03:2
+- 변경: 전: GATE_PASS 없음, REPORT.md 에 'GATE 다시 판정' 절 0개, B2/ledger.json 없음, B1~B6 게이트 결과는 03:17~03:34 판이고 반영이 되돌려져 근거로 남지 않음. 후: (1) %TEMP%\p4_regate 의 prep.py 로 B2/ledger.json 을 다시 만들고, 반영 전 사본은 앞 안과 같은 008e3d077 판으로 둠. B3~B6 원장도 같은 스크립트로 다시 만들어 맞춤. (2) run_gates.py, run_rest.py 로 묶음 1~6 'p4_bundle.py gates --check' 를 실행함. 되돌리기 없는 확인 모드임. (3) g6check.py, outcheck.py 로 게이트 6, 결과 폴더 밖 변경, Git 동작 차이를 다시 잼. (4) REPORT.md 에 '## GATE 다시 판정' 절을 넣고 실패 항목을 (가) 단계와 무관한 변경, (나) 검사 부산물, (다) 실제 결함으로 나눔. (5) (다)가 0건이. 파일 Doc/vm_multi_project/p4/REPORT.md, Doc/vm_multi_project/p4/gate6_assets.json, Doc/vm_multi_project/p4/changed_outside.md, Doc/vm_multi_project/p4/git_same.md, Doc/verify/_TWO_SCREENS_DECISIONS.md, Doc/vm_multi_project/p4/GATE_PASS. 대상 밖 변경 276개(다른 작업).
+- 확인(07:51 실행): 구문 검사 77개 파일 통과, 시험 209/209개 파일 통과(PASS 5020, FAIL 0), 정의 정합 통과, 점검 도중 VM 파일 변경으로 2회 다시 잼. 개선안 확인: 반영 전 07:21:13: GATE_PASS 없음, 'GATE 다시 판정' 절 0, B2/ledger.json 06:54:25 판, summary.json 06:59:30~07:11:05, status B1 원장과 다름 185, STOP 없음. 07:21:28~07:21:44 build.py: B2 45, B3 28, B4 5, B5 12, B6 77(excluded 9). 07:21:48~07:41:20 run_rest.py --full B1~B6(p4_bundle.py gates --check): 게이트 1 B1 206/206 
+- 미확인: 반영 뒤 확인 1건: 5) 반영 실행 로그 .vibe/logs/*_claude_orch.log 끝: 앞 실행은 마지막 결과 뒤 keep_alive 41줄에 '--- exit 1 ---' → 반영 뒤 마지막 결과 뒤 keep_alive 0줄에 '--- exit 0 ---'. 실행 중 Monitor 호출 0건.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p4/REPORT.md.bak_20261204_self0718, Doc/vm_multi_project/p4/gate6_assets.json.bak_20261204_self0718, Doc/vm_multi_project/p4/changed_outside.md.bak_20261204_self0718, Doc/vm_multi_project/p4/git_same.md.bak_20261204_self0718, Doc/verify/_TWO_SCREENS_DECISIONS.md.bak_20261204_self0718(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) JARVIS 블랙홀과 별똥별 운석 (2026-12-04 07:50)
+- 사용자(2026-12-04 07:40, 07:4x): 'JARVIS 오른쪽 위에 행성을 만들고 블랙홀처럼, 주위 것이 흡수되는 모습', '지금 실행 중에서 끝난 항목이 작은 운석으로 바뀌어 별똥별처럼 블랙홀로 흘러가 흡수', 'V멍 할 수 있게 이쁘고 자연스럽게'
+- 변경: orch-jarvis.js bhClient 신규. #jvBH(무대 오른쪽 위 300px, 칸 뒤) = 우주 배경, 반짝이는 별(지평선 가까울수록 휨), 사건의 지평선, 빛 고리, 휘어 보이는 뒤쪽 원반, 도는 강착 원반 입자 420개(안쪽 빠름, 한쪽 밝음), 나선으로 빨려 드는 먼지 60개
+- 운석: #jvMet(화면 전체 위층, 누름 통과). 지금 실행 중 카드가 목록에서 빠지면 카드 윤곽이 0.42초 동안 줄며 운석이 되고, 위로 휘었다 빨라지며 블랙홀로 떨어짐(2.6~3.5초, 꼬리 40점). 가까이서 0.7초 나선으로 돌며 흡수, 빛 고리 번쩍임과 퍼지는 고리. 한 번에 6개, 동시 12개까지
+- 움직임 줄이기 설정 = 블랙홀 정지 그림, 운석 없음. 창이 숨으면 그리기 멈춤. 밝은 테마 = 운석 진한 파랑
+- 확인(07:45~07:50): 창 없이 Edge 화면(어두운, 밝은 배경) 카드 2개 중 1개 뺌 → 운석 1개, 흡수 1, 같은 카드 다시 그림 = 운석 0, 자비스 끔 = 멈춤, 화면 오류 0. t_jv_blackhole.js ALL PASS(13), 시험 209/209개 파일 통과(PASS 5020, FAIL 0)
+- 미확인: VS Code 실화면(창 다시 로드 필요), CPU 사용량 미측정
+- 되돌리기: 설치 폴더 orch-jarvis.js.bak_20261204_bh
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 사용자 판단 줄이기: 사건 창 전체 에이전트 자동 진행, 임시 폴더 대상 개선안 자동 반영, JARVIS BATCH JOB 열 너비 (2026-12-04 07:35)
+- 사용자(2026-12-04 07:22~07:32): '저장소 밖 스크립트 권한 부여', 'VMO 사건 창 목록은 사용자 승인 없이 AGENT 자동 진행', 'VMO 가 오케스트라 역할, 사용자 판단 최소화', 'JARVIS 모드 BATCH JOB 목록 열 너비 배분'
+- 사건: orch-agent.js agentAllIncidents(기본 true) = 모든 규칙(R12 포함) 에이전트 담당. 종전 agentRules 9개 밖 R12 는 '에이전트 담당 아님'으로 열린 채 남음(07:28 열린 사건 R12 9건). orch-worklist.js 장부 담당도 에이전트(코드 조치 R6~R9 는 그대로). false = 종전
+- 개선안: orch-selfcheck.js autoEligible 이 임시 폴더(%TEMP%)와 orch.outsideAutoRoots 아래 대상은 승인 없이 자동. 그 밖 저장소 밖 경로, .claude/settings, 실행 hook, 작업 모드, AS-IS 소스, DB MODE 의 FE·BE 는 승인 유지
+- 권한: orch-agent.js Claude 실행에 --add-dir 임시 폴더(와 orch.outsideAutoRoots)
+- JARVIS: orch-jarvis.js 칸 안 표 table-layout fixed, 고정 열 합 412 → 216px, 상태 줄바꿈. 400px 칸 항목 열 40 → 154px(창 없이 Edge 측정)
+- 확인(07:34~07:35): 시험 208/208개 파일 통과(PASS 5007, FAIL 0). 새 시험 t_agent_all_incidents.js(5), t_jv_bj_cols.js(3). 종전 동작 시험 2개(t_orch_agent_prediag, t_orch_worklist)는 agentAllIncidents false 로 고정
+- 미확인: 창 다시 로드 뒤 실제 사건 처리. 시간당 상한 agentMaxPerHour 6 은 그대로
+- 되돌리기: 설치 폴더 .bak_20261204_agentall, .bak_20261204_jvcols. 사건 동작만 되돌리기 = harness.json orch.agentAllIncidents false
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) BATCH JOB 멈춤 보완: 반영 도중 창 다시 로드로 끊겨도 사람 승인 유지, VMA 결론 굵게 뺌 (2026-12-04 07:19)
+- 사용자(2026-12-04 07:14): 'VMA 의 프롬프트 결과 BOLD 와 윤곽 중 하나 빼기', 'VMO BATCH JOB 진행현황 확인, 멈춰 있으면 원인 보완, 같은 사유로 멈추지 않게'
+- 멈춤 원인: 20261204035313_SELF 반영이 07:11:17 창 다시 로드로 끊김. recoverInterrupted 가 다시 대기(pending)로 돌렸지만 반영 시작 때 지운 사람 승인(approvedWait)을 되살리지 않음. needsApproval(저장소 밖 경로) 안이라 승인 대기로 멈추고 B20261202_110738xxxg2 다음 항목 시작 안 됨(S13 U43, 07:14:52 21분)
+- 변경: orch-improve.js approveHeld 반영 시작 때 사람 승인을 applyBy 로 보관. recoverInterrupted 가 applyBy 로 approvedWait 를 되살림(자동 승인은 만들지 않음). workbench.js body.vma 결론(.fin, bfinal) 굵게 400(윤곽 3px, 글자색 유지, VMU 는 700 그대로)
+- 조치: 20261204035313_SELF 에 06:51 승인 되살림(07:17:12) → VMO 07:18:43 '대기한 승인으로 반영 시작'
+- 확인(07:17~07:19): t_orch_apply_recover.js ALL PASS(9), t_wb_vma_style.js ALL PASS(37), 시험 206/206개 파일 통과(PASS 4994, FAIL 0), 화면 확인(Edge 창 없이) VMA 결론 b, strong, .mdh, bfinal b 400, VMU 700
+- 미확인: 07:11:17 창 다시 로드를 누가 했는지. 실행 중 VMO 는 창 다시 로드 전까지 옛 orch-improve.js 사용
+- 되돌리기: workbench.js, orch-improve.js 의 .bak_20261204_finbold(설치 폴더)
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 실행 카드: VMA 실행의 '-' 자리에 프롬프트 요약 (2026-12-04 07:10)
+- 사용자(2026-12-04 07:05): 'VMA 에서 실행 중일 때 VMO 에 프롬프트 자리에 - 가 들어가서 어떤 작업을 하고 있는지 보이지 않음. 마지막 프롬프트 첫 줄 앞부분 또는 개요 표시(- >> 프롬프트 요약)'
+- 원인: 화면 ID 없는 실행(VMA)은 claude.start 사건에 화면 ID, label 이 비어 VMO 카드(orchestra.js)가 화면 자리 '-', 이름 자리 source 'prompt' 를 보임
+- 변경: workbench.js promptBrief(첫 줄 60자, VM 머리말 뒤 사람 글만, [..] 한 줄 건너뜀) → 화면 ID 없는 실행의 claude.start label. 진행 중 추가 글은 claude.label 사건. orch-state.js 가 claude.label 로 카드 label 을 마지막 글로 바꿈. orchestra.js 카드 = 화면 ID 없고 요약 있으면 '-' 자리에 요약(마우스를 올리면 전체), 옆에 prompt
+- 확인(07:08~07:09): t_vma_vmo_label.js ALL PASS(7), 시험 206/206개 파일 통과(PASS 4990, FAIL 0)
+- 미확인: VS Code 실화면(창 다시 로드 필요). 지금 돌고 있는 VMA 실행은 시작 때 요약이 없어 다시 로드 뒤 새 실행부터 보임.
+- 되돌리기: workbench.js, orch-state.js, orchestra.js 의 .bak_20261204_vmalabel(저장소와 설치 폴더).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMA 이중 진자 아이콘 = 상단에서 빼고 Console 진행 줄 ✻ 자리로 (2026-12-04 07:04)
+- 사용자(2026-12-04 06:59, 07:0x): 'VMA 의 이중진자운동 아이콘을 상단에서 제거하고 CONSOLE 제일 하단 Crafting 왼쪽의 움직이는 아이콘 자리에 이중진자운동 움직이는 아이콘', '눈과 같은 아이콘을 이중진자운동 아이콘으로 대체'
+- 변경: workbench.js 상단 #busy 의 이중 진자 그림은 VMA 에서 숨김(body.vma #busy .dpend). Console 진행 줄(ccSpin)의 ✻ 자리에 같은 그림(#dpend)을 옮겨 붙임(18px, VM 아이콘 색). VMU 는 종전(상단 진자, 진행 줄 ✻). test/t_wb_ccview.js 진행 줄 확인을 VMA 진자, VMU ✻ 로 나눔
+- 확인(07:01~07:04): 화면 확인(Edge 창 없이) 상단 그림 숨김, 진행 줄 안 그림 있음, ✻ 0개, 0.3초 사이 막대 끝 좌표 4.64 → -0.87(움직임), 오류 0. 시험 205/205개 파일 통과(PASS 4983, FAIL 0)
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: 설치 폴더 workbench.js.bak_20261204_dpend.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) Claude 로그인 자동 처리, VMA Console 코드 글꼴 얇게 (2026-12-04 06:57)
+- 사용자(2026-12-04 06:4x~06:5x): 'Claude Code 정상 사용되나요?', '사용이 안 될 때는 Claude 로그인 처리', '/login', '/login 하고 팝업에서 google 로그인을 선택해 로그인. 이 과정을 자동으로', 'VMO 가 로그인이 안 되어 오류가 반복해서 발생하는 경우 이 로그인 액션 진행', 'Bash 의 In/out 이나 Edit 내 font bold 해제'
+- 원인(기록): .vibe/logs/2026-12-04T06-45-36_claude_wb1.log 결과 'Failed to authenticate: this login reached its time limit and cannot be renewed'. VMO 실행 05:34:29~06:44:30 실패 4건.
+- 변경: claude-login.js 신규(실패 문구 판별, 터미널 'Claude 로그인' 에서 claude auth login, 3초마다 claude auth status 로 로그인 끝 확인, 10분 제한, 기록 .vibe/orch/claude_login.jsonl). VMA, VMU = 첫 실패에 로그인 창, 확인 뒤 실패한 글 다시 보냄. 입력 칸 /login = AI 에 안 보내고 로그인 창. VMO(orch-agent.js), VMW 업무 실행 = 10분 안 2번째 실패에 로그인 창. 시작 30초 뒤와 6시간마다 만료 24시간 전 알림(extension.js). VMA Console Bash IN/OUT, Edit 코드 글꼴 = Cascadia Mono SemiLight 먼저(굵기 값 400 그대로, 편집기 글꼴 Cascadia Code 가 10px 에서 두껍게 그려짐)
+- 확인(06:56~06:57): t_claude_login.js ALL PASS(11), 시험 205/205개 파일 통과(PASS 4983, FAIL 0), 실제 claude auth status loggedIn true 만료 2026-12-31, 글꼴 화면 비교(Edge 창 없이) Cascadia Code, SemiLight, Consolas 3장
+- 미확인: VS Code 실화면에서 로그인 터미널 열기와 브라우저 창(다음 만료 때 확인), 실화면 글꼴(창 다시 로드 필요).
+- 되돌리기: 설치 폴더 *.bak_20261204_login(workbench.js, orch-agent.js, extension.js). 저장소는 claude-login.js, test/t_claude_login.js 삭제와 위 3파일의 2026-12-04 로그인 주석 블록 제거.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R349 같은 문제: tools/VibeManager/orch-improve.js:715 자동 반영 대상이 아닌 개선안 반영 지시문이 AI 에게 모든 대상 파일 사본을 만들라고 함. 생성물(로그, .ba (2026-12-04 02:54)
+- 사용자(2026-12-04 02:54): 개선안 20261202174940_SELF 승인(VM 자가진단 S13 S13|R349|tools/VibeManager/orch-improve.js). 근거 = 규칙 R349 "VMO 반영 전 백업은 생성물(로그, .bak_, 스냅샷)과 설정 크기(orch.backupMaxMB, 기본 100MB) 넘는 파일의 사본을 만들지 않고, 삭제 안 판정과 상관없이 같은 조건을 씀" (원래 지시 2026-12-02 16:12 "백업 복사본 정리하고 재발 방지도 보완해주세요") · tools/VibeManager/orch-improve.js:715 : `수정 전 파일마다 .bak_<yyyymmdd>_orchprop 백업을 둔다. 반영 뒤 verify 에 적힌 검증을 실행한다. ...`
+- 변경: backupTargets 결과(snap.kept)를 쓰고 AI 사본 지시를 없앰. 남긴다면 문구에 '로그, .bak_, .vibe/orch/snap, backupMaxMB(기본 100MB) 넘는 파일은 사본을 만들지 않는다'와 제외 목록(skipWhy)을 넣음. 파일 tools/VibeManager/orch-improve.js, tools/VibeManager/test/t_orch_backup_gen.js. 대상 밖 변경 4개(다른 작업).
+- 바꾸지 않은 대상 38개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(02:54 실행): 구문 검사 76개 파일 통과, 시험 204/204개 파일 통과(PASS 4972, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-04 02:50:40 반영 전: node --check 통과, run_all 'ALL OK 파일 204/204 PASS 4970 FAIL 0 67.6s', doc_style 'orch-improve.js | 문장 234 | 위반 0'. 2026-12-04 02:52:09~02:53:16 반영 뒤: node --check orch-improve.js, t_orch_backup_gen.js 통과, doc_style 'orch-improve.js | 문장 235 | 위반 0'(0 → 0), t_orch_backup_gen.
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-improve.js.bak_20261204_self0248, tools/VibeManager/test/t_orch_backup_gen.js.bak_20261204_self0248(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMA 작업 고르기: 미리 만든 목록 파일로 바로 열기, 당일 글 바로 반영 (2026-12-04 02:51)
+- 사용자(2026-12-04 02:4x): '작업 고르기 클릭 시 "목록 읽는 중"에 시간이 많이 소요. 당일 이전까지의 목록은 JSON 파일로 생성해 바로 사용, 당일 프롬프트만 추가로 반영 또는 바로 바로 취합/분류'
+- 원인(측정): 목록 만들기 자체는 0.16초(catalog.json 읽기 11ms, 나무 만들기 147ms). 확장 프로세스 멈춤 기록(.vibe/orch/host_block.jsonl) 02:39:35~02:40:55 80.0초, 02:40:56 24.0초, 02:41:21 8.7초. 멈춘 동안 누르기 요청이 처리되지 않아 '목록 읽는 중'이 남음. 멈춤 원인은 이번 범위 밖(자가진단 S1, S2 등이 같은 구간에 돎)
+- 변경: prompt_catalog.py 가 취합 끝에 .vibe/prompt_catalog/pick.json(POPUP 자료)을 만듦(node task-pick.js --build). 웹뷰가 이 파일을 직접 읽어 확장 프로세스가 멈춰도 열림. 한 번 받은 목록은 창이 기억해 다시 열 때 바로 그림. 열 때와 VMA, VMU 실행이 끝날 때 prompt_catalog.py --refresh 를 백그라운드로 1개만 돌림(바뀐 대화 파일만 다시 읽음, 30초 안 재실행 안 함, 새 글 AI 분류 보정은 10분에 1번). 끝나면 새 목록으로 다시 그리고 고른 대분류, 중분류는 유지. 머리에 '오늘 글 반영 중'. catalog.json 은 임시 파일 뒤 바꿔치기로 씀
+- 측정(02:47): --refresh --ai 13.3초(새 글 1건 AI 보정 7.3초 포함), 새 글 없을 때 2.5초, pick.json 만들기 182~198ms, 크기 1,374,417바이트, 작업 1654개
+- 확인(02:48~02:51 실행): t_task_pick.js ALL PASS, 시험 204/204개 파일 통과(PASS 4970, FAIL 0), 화면 확인(Edge 창 없이) 확장 쪽 답 없이 처음 열기 176ms, 다시 열기 70ms(파일 다시 안 읽음), 새 목록 도착 뒤 고른 열 유지, 채움, Esc, 바깥 누름, 다시 취합 정상, 굵은 글씨 0, 오류 0
+- 미확인: VS Code 실화면에서 웹뷰가 pick.json 을 직접 읽는지(창 다시 로드 필요). 못 읽으면 종전처럼 확장 쪽 자료로 열림.
+- 되돌리기: workbench.js.bak_20261204_fast, task-pick.js.bak_20261204_fast, scripts/prompt_catalog.py.bak_20261204_fast, test/t_task_pick.js.bak_20261204_fast(설치 폴더는 앞 2개만 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 작업 모드 대기 경로(holdPreflight)에서 사람 승인 이력 '승인' 줄을 남김 (2026-12-04 02:48)
+- 사용자(2026-12-04 02:48): 개선안 20261202092745_INC 승인(VM 자가진단  ). 근거 = orch-improve.js:528~533 holdPreflight 는 noteWait 만 부르고 log(pr, by, '승인') 없음. 세션 대기 경로 :566 은 남김. 20261201155212_SELF history 에 승인 줄 없이 approvedWait.by '사용자'만 있음
+- 변경: 전: DB MODE 대기 승인은 이력에 승인자, 시각 없음. 후: 사람 승인이고 approvedWait 가 새로 생길 때 log(pr, by, '승인') 1줄. 파일 tools/VibeManager/orch-improve.js. 대상 밖 변경 1개(다른 작업).
+- 바꾸지 않은 대상 56개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(02:48 실행): 구문 검사 76개 파일 통과, 시험 204/204개 파일 통과(PASS 4970, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 점검 도중 VM 파일이 계속 바뀜(3회), 재측정 필요. 개선안 확인: 2026-12-04 02:44:09 node --check tools/VibeManager/orch-improve.js → CHECK_OK. v1 반영 전 {"user승인":0,"auto승인":0} V1 FAIL → 반영 뒤 {"user승인":1,"user승인_재승인후":1,"userBy":["사용자"],"auto승인":0} V1 PASS. python tools/Docs/doc_style.py tools/VibeManager/orch-improve.js --quiet → 'orch-improve.js | 문장 234 | 위반 0 
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-improve.js.bak_20261204_self0241(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMA 작업 고르기: Claude 계정 범위로 모음, 빼는 작업 없음 (2026-12-04 02:38)
+- 사용자(2026-12-04 02:3x): '이 PC 의 클로드코드로만 한정하지 말고 제 클로드계정에서 사용했던 목록을 모아주세요. 단순작업과 반복이 거의 없던 작업도 빼지말고 보이도록'. 02:11 거르기 지시를 되돌림
+- 변경: prompt_catalog.py 가 claude.ai 내보내기(conversations.json, data-*.zip)를 읽음. 찾는 곳 .vibe/prompt_catalog/import/, 다운로드 폴더. 분류 나무 = 모든 출처(NSCM, AsisFacts, SAMWON, 기타, claude.ai). prompt_catalog_ai.py 도 모든 출처 보정. task-pick.js 거르기 없앰(대분류 8개 전부, 1번만 한 작업 포함), 단순작업은 설명에 '단순', NSCM 밖은 출처 이름. POPUP 머리에 모은 범위(Claude Code N건 · claude.ai N건 또는 내보내기 파일 없음)
+- 결과(02:33 취합): Claude Code 대화 파일 1952개, 글 2034건, AI 보정 고침 784건, 고르기 작업 1653개. claude.ai 내보내기 파일 없음
+- 확인(02:37 실행): t_task_pick.js ALL PASS(26), 시험 204/204개 파일 통과(PASS 4964, FAIL 0), 화면 확인(Edge 창 없이) 3열 열림, 채운 글 = 기대 글, 굵은 글씨 0, 오류 0
+- 미확인: VS Code 실화면(창 다시 로드 필요), claude.ai 대화 읽기 실데이터(내보내기 파일 없음).
+- 되돌리기: workbench.js.bak_20261204_acct, task-pick.js.bak_20261204_acct, scripts/prompt_catalog.py.bak_20261204_acct, scripts/prompt_catalog_ai.py.bak_20261204_acct, test/t_task_pick.js.bak_20261204_acct(설치 폴더는 앞 2개만 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 같은 사유로 막힌 승인 안의 다음 시도 시각 갱신(기존 안 20261201193936_SELF 와 같음, 새로 등록하지 않음) (2026-12-04 02:34)
+- 사용자(2026-12-04 02:34): 개선안 20261202092744_INC 승인(VM 자가진단  ). 근거 = orch-improve.js:519, :522, :885 / orch-usercheck.js:186, :188, :190 / 20261201155212_SELF approvedWait.nextMs 1796133773930 < 사건 ms 1796137267877
+- 변경: 20261201193936_SELF 의 before_after 그대로. 이 사건은 근거 사례로 그 안 history 에 1줄 더함. 파일 없음. 대상 밖 변경 2개(다른 작업).
+- 바꾸지 않은 대상 57개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(02:34 실행): 구문 검사 76개 파일 통과, 시험 204/204개 파일 통과(PASS 4959, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-04 02:32:29~02:32:35 반영 전 = 반영 뒤(편집 없음): node --check orch-improve.js CHECK_OK · t_orch_improve.js ALL PASS(같은 사유 nextMs 지남 시 w0.nextMs 1796319151341 → w1.nextMs 1796319752342, tries 3 → 3) · python tools/Docs/doc_style.py tools/VibeManager/orch-improve.js --quiet 'orch-improve.js | 문장 234 |
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 승인 대기 안의 다음 시도 시각이 새로 적히지 않아 U3 approvedWait 가 사유 있는 안도 fail 로 올림 (2026-12-04 02:31)
+- 사용자(2026-12-04 02:31): 개선안 20261201095103_SELF 승인(VM 자가진단 FU FU|20261130154214_SELF). 근거 = orch-improve.js:885 noteSkipped 는 approvedWait.why 가 같으면 저장하지 않음. 888 은 에이전트가 바쁘면 noteSkipped 앞에서 끝남. nextMs 는 기록 시각 + 15초(519행 pumpMs)라 같은 사유로 막힌 안(세션 전용, DB MODE)은 30분 뒤 지남으로 판정됨
+- 변경: noteSkipped 와 에이전트 바쁨 때 사유가 같아도 nextMs 가 지났으면 nextMs 만 새로 적음(저장은 10분에 1회 이하). 이력은 늘리지 않음. 파일 tools/VibeManager/orch-improve.js, tools/VibeManager/test/t_orch_improve.js. 대상 밖 변경 1개(다른 작업).
+- 바꾸지 않은 대상 36개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(02:31 실행): 구문 검사 76개 파일 통과, 시험 204/204개 파일 통과(PASS 4959, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-04 02:29:14 반영 전: node --check CHECK_OK, t_orch_improve.js ALL PASS, doc_style 'orch-improve.js | 문장 234 | 위반 0 |' → 2026-12-04 02:30:00 반영 뒤: node --check CHECK_OK(orch-improve.js, t_orch_improve.js), t_orch_improve.js ALL PASS('PASS 같은 사유 + nextMs 지남 = nextMs 만 다시 적음(10분 뒤)' nextMs 1796319
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-improve.js.bak_20261204_self0227, tools/VibeManager/test/t_orch_improve.js.bak_20261204_self0227(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 같은 사유로 막힌 승인 안의 다음 시도 시각이 갱신되지 않음 (2026-12-04 02:21)
+- 사용자(2026-12-04 02:21): 개선안 20261201193936_SELF 승인(VM 자가진단 FU FU|20261130154212_SELF_2). 근거 = tools/VibeManager/orch-improve.js:885 noteSkipped 는 approvedWait.why 가 같으면 바로 끝나 nextMs 를 다시 적지 않음. orch-improve.js:522 의 nextMs = 기록 시각 + pumpMs(15000). 첫 기록 15초 뒤부터 카드에 '지남'이 남고, orch-usercheck.js:186 apOver 도 같은 값을 읽음
+- 변경: 사유가 같아도 nextMs 가 지났으면 nextMs 만 다시 적음. 저장 횟수를 줄이려 60초 간격으로 저장하고 nextMs 도 같은 간격으로 적음. 이력 추가 없음. 파일 tools/VibeManager/orch-improve.js, tools/VibeManager/test/t_orch_improve.js. 대상 밖 변경 4개(다른 작업).
+- 바꾸지 않은 대상 36개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(02:21 실행): 구문 검사 76개 파일 통과, 시험 204/204개 파일 통과(PASS 4957, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 점검 도중 VM 파일이 계속 바뀜(3회), 재측정 필요. 개선안 확인: 2026-12-04 02:16:13 반영 전: node --check orch-improve.js CHECK_OK · t_orch_improve.js 통과(ALL PASS) · doc_style.py orch-improve.js '문장 234 | 위반 0'. 2026-12-04 02:17:33 반영 뒤: node --check orch-improve.js CHECK_OK, t_orch_improve.js CHECK_T_OK · t_orch_improve.js 통과(ALL PASS), 'PASS 같은 사유 + nextMs 지남 = n
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-improve.js.bak_20261204_self0213, tools/VibeManager/test/t_orch_improve.js.bak_20261204_self0213(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMA 작업 고르기 = 입력 칸 아래 Mode 상자 옆 버튼 + 버튼 위 POPUP 3단계 (2026-12-04 02:22)
+- 사용자(2026-12-04 02:13): '작업 고르기 를 눌러도 아무 반응이 없음'. 확인: 확장 쪽은 메시지를 받아 QuickPick 을 엶(가짜 VS Code 재현에서 1단계 6개). 02:16:19 화면 캡처(Doc/verify/_vma_check_20261204/9_pick.png)에 VS Code 맨 위 가운데 '작업 고르기 3/3' 이 열려 있음. 버튼과 떨어진 곳에 열리고 버튼 모양은 그대로라 누른 쪽에서 반응이 보이지 않았음.
+- 사용자(02:1x): '선택 하단에 POPUP 으로 대분류, 선택된 대분류의 중분류, 중분류에서 상세 목록까지. 상단에서 고르는 것은 어려움', '위치도 상단이 아닌 프롬프트 하단의 MODE 선택 박스 옆'.
+- 변경: QuickPick 제거. 버튼 = 입력 칸 아래 줄 Mode 상자 바로 뒤(탭 줄에서 옮김). 누르면 버튼 위 POPUP(열 3개: 대분류 → 중분류 → 상세, 누르거나 마우스를 올리면 다음 열). 상세를 누르면 입력 칸에 채우고 닫음. Esc, 바깥 누름 = 닫음, 머리 '↻ 다시 취합'. POPUP 왼쪽 끝은 열 3개 폭 기준으로 고정(열이 늘 때 앞 열이 밀리지 않게). 굵게 쓰지 않음. 확장 쪽은 목록 자료(task-pick.js pickData)만 보냄.
+- 시험: test/t_task_pick.js 23건. 전체 204/204개 파일 통과(PASS 4957, FAIL 0, 02:21:03 시작 80.7초). 화면 없는 웹뷰 확인: 버튼과 Mode 상자 같은 줄, POPUP 아래 끝 655 < 버튼 위 662, 열 1 → 2 → 3, 상세 누름 = 입력 칸 글이 채울 글과 같음, 닫힘, Esc, 바깥 누름, 다시 취합 요청, 굵기 400 외 0개, 오류 0.
+- 미확인: VS Code 실화면(창 다시 로드 필요). 되돌리기: workbench.js.bak_20261204_pickfb, task-pick.js.bak_20261204_pickfb(저장소), 설치 폴더 *.bak_20261204_popup.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMA 작업 고르기 목록에서 단순작업, 반복 없던 작업 제외 (2026-12-04 02:11)
+- 사용자(2026-12-04 02:0x): 'VMA 의 작업 중 단순작업이나 반복이 거의 없던 작업은 목록에서 제거'. 목록 원본 catalog.json 은 그대로 두고 task-pick.js 고르기 목록에서만 뺌.
+- 단순작업: 대분류 진행·회신, 미분류 전체 + 글 12자 미만, 붙여 넣은 자료나 파일로 보낸 결과 회신, 실행 룰 머리말. 상세 1741건 중 623건.
+- 반복: 중분류 안에서 화면ID, 숫자를 가린 글이 비슷한 것(글자 2자 묶음 겹침 0.4 이상)을 한 작업으로 묶고 보낸 날 2일 이상만 남김. 같은 날 다시 보낸 글은 재시도라 세지 않음. scripts/prompt_catalog.py 상세에 보낸 날(days) 추가.
+- 결과: 고르기 목록 상세 1740건 → 작업 8개(대분류 5: 화면 검증 2, DB·화면 보완 1, 이관·검증 쿼리 2, VM 도구 1, VMO·BATCH JOB 2). 같은 글 묶음만 셀 때 2회 이상 48건, 비슷한 글 묶음 + 횟수 기준 36개였음.
+- 시험: test/t_task_pick.js 18건으로 바꿈. 전체 204/204개 파일 통과(PASS 4952, FAIL 0, 02:09:56 시작 63초). 되돌리기: task-pick.js.bak_20261204_rep, test/t_task_pick.js.bak_20261204_rep, scripts/prompt_catalog.py.bak_20261204_rep, 설치 폴더 task-pick.js.bak_20261204_rep.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMA 작업 고르기 버튼, 프롬프트 분류 AI 보정, 결론 밖 글자 굵게 보임 제거 (2026-12-04 02:03)
+- 사용자(2026-12-04 01:5x): 'VMA FONT 에 BOLD 가 계속 적용된 것으로 보임. 결론 제외 BOLD 제거'. 측정: 결론 밖 글자 굵기 계산값 400(그림자, 외곽선 없음). 굵게 보인 원인 = 어두운 테마 --vmafg #fff. 글꼴 묶음 'Cascadia Code', 'D2Coding' 이 PC 에 없어 Consolas 로 그려지고, Consolas 400 흰색이 굵게 보임(비교 그림 fonttest.png A, D, E). 변경: 결론 밖 --vmafg #d4d4d4, 결론(.cci.fin, details.bfinal .ft)만 --vmafgc #fff + 종전 700. VMU Console 도 vmuCssOf 로 같은 값.
+- 사용자(2026-12-04 01:4x) '남은 항목 진행' = 작업 고르기 2단계. S1: scripts/prompt_catalog_ai.py 로 1937건 AI 보정(244.6초, 고침 715, 실패 0), prompt_catalog.py 재취합(byAi 715). 표본 40건 분류 35/40(seed 1204, 보정 전 28~34/40). S3: 신규 task-pick.js, VMA 탭 줄 '작업 고르기' 버튼(고정 프롬프트, 동적 탭 뒤). 누르면 QuickPick 대분류 → 중분류 → 상세(많이 한 것, 최근 것 먼저) → 입력 칸에 지난 글 + '[지난 과정 참고: 지난 n회 · 걸린 시간 중간값 · 자주 쓴 단계]'. 글에 화면ID 없으면 앞에 붙임. 맨 위 '↻ 목록 다시 취합' = 저장소 scripts/prompt_catalog.py 비동기 실행. 보내기는 사용자가 함.
+- 시험: test/t_task_pick.js 신규 14건, t_wb_vma_style.js ④ ⑥ 기댓값 변경. 전체 204/204개 파일 통과(PASS 4948, FAIL 0, 02:01:59 시작 63.6초). 화면 없는 웹뷰 측정: 결론 밖 rgb(212,212,212) 400, 결론 rgb(255,255,255) 700, 버튼 누름 = pickTask 1건, prefill 입력 칸 채움.
+- 미확인: VS Code 실화면(창 다시 로드 필요). 되돌리기: workbench.js.bak_20261204_fgsoft(글자색), 설치 폴더 workbench.js.bak_20261204_pick, test/t_wb_vma_style.js.bak_20261204_fgsoft. task-pick.js, test/t_task_pick.js 는 지우면 됨.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 모니터링에서 VMA 작업을 VMA 로 표기, 프롬프트 취합·분류 도구
+- 사용자(2026-12-04 01:21): 'VMA 에서의 작업이 VMO 의 모니터링에 VMU #1 으로 보임. 맞으면 VMA 로 정정'. 원인: orchestra.js win(), aWin() 이 창 번호 0 이외를 모두 'VMU#n' 으로 씀(VMA 도 창 번호 1). 변경: workbench.js 실행 사건(proc.start, claude.start)에 win 'vma', orch-state.js 가 win 을 상황에 넘김, orchestra.js 표기 win 'vma' = VMA(부르는 곳 9곳).
+- 사용자(2026-12-04 01:17, 01:27): 'Claude Code 로 작업한 프롬프트 목록 취합, 분류(대분류 5~7, 중분류 최대 5~7, 상세)'. 신규 scripts/prompt_catalog.py(결과 .vibe/prompt_catalog, Doc/VM_PROMPT_CATALOG_20261204.md, 플랜 Doc/VM_PROMPT_CATALOG_PLAN_20261204.md). 사람 프롬프트 1936건, 대분류 7, 중분류 25, 표본 분류 34/40.
+- 시험: test/t_vma_win_label.js 신규(설치본 옛 코드 = FAIL 4), prompt_catalog.py --selftest 15건 통과. 전체 203/203개 파일 통과(PASS 4934, FAIL 0, 01:39:56). 설치 폴더 반영, 백업 *.bak_20261204_vmawin. 적용 = VS Code 다시 로드 뒤.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 반영 전 사본(backupTargets)도 orch-proptarget.js norm 경로를 씀 (2026-12-04 01:36)
+- 사용자(2026-12-04 01:36): 개선안 20261201080554_SELF 승인(VM 자가진단 FU FU|20261130114449_SELF). 근거 = orch-improve.js backupTargets 가 대상 원문에서 역슬래시와 앞 ./ 만 정리하고 끝 괄호를 떼지 않음. 'x.js (함수 수정)' 처럼 적은 있는 파일은 statSync 가 실패해 사본 없이 absent 로 들어감(소스에서 확인, 실제 사례 수 미측정)
+- 변경: 전: 괄호 표기 대상은 사본 0개, absent 에 괄호 붙은 이름 → 후: norm 경로로 사본을 만들고 absent 에 정리한 이름을 적음. 새 파일은 반영 실패 때 restoreTargets 가 지우게 되므로 시험으로 확인. 파일 tools/VibeManager/orch-improve.js, tools/VibeManager/test/t_orch_selfapply.js. 대상 밖 변경 1개(다른 작업).
+- 바꾸지 않은 대상 35개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(01:36 실행): 구문 검사 75개 파일 통과, 시험 202/202개 파일 통과(PASS 4930, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-04 01:34:52 측정. node --check tools/VibeManager/orch-improve.js 오류 없음. t_orch_selfapply.js PASS 94 → 95, ALL PASS. 'a.js (함수 수정)' 대상 사본 수 0(고친 줄을 원래대로 돌려 잼) → 1. python tools/Docs/doc_style.py tools/VibeManager/orch-improve.js --quiet: '문장 234 | 위반 0' (반영 전 0 → 반영 뒤 0)
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-improve.js.bak_20261204_self0130, tools/VibeManager/test/t_orch_selfapply.js.bak_20261204_self0130(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 측정 추가: 개선안 반영 게이트와 자가진단의 실행 시간, 재사용 횟수를 7일 집계에 넣음 (2026-12-04 01:30)
+- 사용자(2026-12-04 01:30): 개선안 20261201065648_REVIEW_2 승인(VM 자가진단  ). 근거 = 집계 JSON 에는 AI 호출 시간(개선안 반영 329회, 141,535초)만 있고 게이트 시간이 없음. orch-improve.js digest(257~277줄)는 selfcheck 사건을 읽지 않음. events.jsonl 실측: 2026-11-25 00시~12-01 06:49 '개선안 반영 게이트' 554줄. 12-01 00:00~06:49 에서 S2 를 포함한 게이트 27회 합 9,577초(345~366초), S2 를 뺀 게이트 10회(1~2초), S2 포함 정기 점검 5회. 같은 구간 배치 목록은 01:46:34~06:39:10 에 24/147건 진행(B20261130_112040.md)
+- 변경: 변경 전: 집계에 자가진단 실행 시간 없음 → 변경 후: digest 에 selfchecks 배열 추가. why 별로 S2 포함 여부를 나눠 n, 합(초), 중앙값, 최대, fail 건수를 셈. 개선안 반영 건당 값은 (S2 포함 게이트 합 + 개선안 반영 AI 시간 합) / 개선안 반영 호출 수로 계산해 applyCost 에 {aiSec, gateSec, n} 로 남김. 파일 tools/VibeManager/orch-improve.js, tools/VibeManager/test/t_orch_improve.js. 대상 밖 변경 2개(다른 작업).
+- 바꾸지 않은 대상 55개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(01:30 실행): 구문 검사 75개 파일 통과, 시험 202/202개 파일 통과(PASS 4929, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: node --check orch-improve.js, t_orch_improve.js 통과. t_orch_improve.js ALL PASS(01:29:05). digest.json selfchecks 키 0 → 1(01:28:47). python tools/Docs/doc_style.py tools/VibeManager/orch-improve.js --quiet: 위반 0 → 0(문장 232 → 234). t_orch_improve.js 위반 12, HEAD 판 12 와 같음. run_all.js 전체는 VMO 게이트가 실행
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-improve.js.bak_20261204_self0125, tools/VibeManager/test/t_orch_improve.js.bak_20261204_self0125(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: WORKLOG.md, interventions.jsonl, CHANGELOG.md 쓰기를 임시 파일 쓰고 바꾸기(writeFileAtomic)로 바꾸고, CHANGELOG 쓰기 실패 주입 시험도 writeFileAt (2026-12-04 01:25)
+- 사용자(2026-12-04 01:25): 개선안 20261204012035_SELF 승인(VM 자가진단 errors orch-history.writeMd | UNKNOWN: unknown error, open '<path>'). 근거 = vm_errors.jsonl 181줄(orch-history.js writeMd, WORKLOG.md, 재시도 6회 1292ms), 176줄(orch-ledger.js:31 writeAll, interventions.jsonl, 재시도 6회 1299ms), 서명 orch-improve.changelogSelf 8건. 지금 제자리 쓰기 3줄은 orch-history.js:539, orch-ledger.js:31, orch-improve.js:983. 앞 반영(20261202154632_SELF, 12-04 01:16~01:19)은 세 줄을 바꾼 뒤 t_orch_improve.js 'CHANGELOG 쓰기 실패 → 대기 파일 1줄' 시험 1건이 실패해 되돌려졌다. 원인은 t_orch_improve.js:280 
+- 변경: 전: orch-history.js:539, orch-ledger.js:31, orch-improve.js:983 이 require('./fs-retry').writeFileSyncRetry(...) 로 대상 파일을 제자리에서 덮어쓴다. t_orch_improve.js:277~281 은 fr.writeFileSyncRetry 만 저장하고 바꿔치기한 뒤 되돌린다. 후: 세 곳을 (fr.writeFileAtomic || fr.writeFileSyncRetry)(같은 인자) 로 바꾼다. fr 은 그 줄에서 require('./fs-retry') 를 부른 값이다. 실패 기록(errlog.note)과 대기 파일 비우기(orch-improve.js:984), 대기 파일 쓰기(988)는 그대로 둔다. t_orch_improve.js 277~281 은 origA = fr.writeFileAtomic 도 저장하고, 같은 EBUSY 를 던지는 함수를 fr.writeFileAtomic 과 fr.write. 파일 tools/VibeManager/orch-history.js, tools/VibeManager/orch-ledger.js, tools/VibeManager/orch-improve.js, tools/VibeManager/test/t_fs_retry.js, tools/VibeManager/test/t_orch_improve.js.
+- 바꾸지 않은 대상 60개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(01:25 실행): 구문 검사 75개 파일 통과, 시험 202/202개 파일 통과(PASS 4926, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-04 01:22:47 반영 전 측정, 01:23:36~01:23:49 반영 뒤 측정. node --check orch-history.js, orch-ledger.js, orch-improve.js, t_fs_retry.js 통과(SYNTAX_OK). 제자리 쓰기 grep 3 → 0줄. t_fs_retry PASS 25 → 28 ALL PASS. t_orch_improve 대상 행 PASS 유지(ok1=false n1=1 ok2=true n2=0), ALL PASS. doc_style.py --quiet: orch-hi
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-history.js.bak_20261204_self0121, tools/VibeManager/orch-ledger.js.bak_20261204_self0121, tools/VibeManager/orch-improve.js.bak_20261204_self0121, tools/VibeManager/test/t_fs_retry.js.bak_20261204_self0121, tools/VibeManager/test/t_orch_improve.js.bak_20261204_self0121(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 응답 중 상단 'AI Agent 응답 중' 글자 제거
+- 사용자(2026-12-04 01:12): 'AI Agent 응답 중 글자는 제거'. workbench.js busy 처리: 상단 글자에서 빼고 마우스를 올렸을 때 풍선에만 남김. 체인, 백그라운드, 실행 중 작업 글자는 그대로.
+- 시험: t_wb_vma_style.js ⑬ 추가. 전체 202/202개 파일 통과(PASS 4923, FAIL 0, 01:15:32). 설치 폴더 반영, 백업 workbench.js.bak_20261204_busylbl. 적용 = VS Code 다시 로드 뒤.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 이중 진자 움직임 계속, VMA 포커스 있어도 완료 표시
+- 사용자(2026-12-04 01:04): '이중진자 스피너가 처음 떨어지면서 움직인 뒤 제대로 안 움직임. 움직임이 계속되게 시점 변경'. 원인 측정: 단계마다 속도 0.9995배(초당 480단계, 초당 21% 감소). 설치본 120초 모의 seed 977 = 10초마다 끝 추 이동 6, 2, 1, 0, 0, 0(60~120초).
+- 변경(workbench.js dpReset, dpStep, dpKeep, dpTick): 감쇠 삭제, RK4 적분, 시작 자세 = 위쪽 근처(a1 ±0.62~0.9π, a2 ±0.5~1π, 작은 처음 속도), 처음 에너지 E0 를 그림마다 속도 크기로 맞춰 유지. 옛 '거의 멈춤 → 다시 흔듦' 조건 삭제(값이 유한하지 않을 때만 다시 시작).
+- 결과(01:05 모의 5가지 시작): 10초마다 끝 추 이동 317~431, 120초 뒤 에너지 = 처음 값.
+- 사용자(2026-12-04 01:05): 'VMA 에 FOCUS 가 있더라도 결과를 제시할 때 완료 표시'. doneMark 의 활성+포커스 제외 조건 삭제, 다음 프롬프트 시작(claude start) 때 doneClear.
+- 시험: t_wb_vma_style.js ⑪ 움직임 계속(설치본 옛 코드 = FAIL [136,117,176,142,0]), t_wb_donemark.js ③ 갱신, ⑥ 시작 때 지움 추가. 전체 202/202개 파일 통과(PASS 4922, FAIL 0, 01:07:22).
+- 설치 폴더 반영, 백업 workbench.js.bak_20261204_dpend. 적용 = VS Code 다시 로드 뒤.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 남은 일 문장 판정 규칙을 JS(orch-history.js)와 Python(improve_discover.py) 두 벌로 두지 않고 규칙 파일 1개와 공용 표본으로 맞춤 (2026-12-04 00:59)
+- 사용자(2026-12-04 00:59): 개선안 20261202154632_SELF_2 승인(VM 자가진단 S9 S9|file|orch-history.js). 근거 = orch-history.js:77 RX_DESC 의 남김 예외 = 남(?:김|음|아|았|습). improve_discover.py:101 RX_DESC = 남(?:[김음아았습깁]|겼(?!던)), :100 주석 'orch-history.js RX_DESC 와 같은 예외'. improve_discover.py:103 RX_STAY, :104~109 RX_DESC2 는 JS 에 없음. JS :77 의 '미확인, 미실행, 미측정' 나열 지움은 Python 에 없음. session_work_scan.py:1587 은 improve_discover.py RX_DESC2 를 가져다 씀. known 의 대기 안 '남은 일 판정: 남은 것은 없습니다로 끝나는 끝난 보고를 남은 일에서 뺌' 도 같은 규칙에 예외 1개를 더하는
+- 변경: 전: 같은 남은 일 예외식을 orch-history.js:77~83 과 improve_discover.py:99~109 에 따로 적음. 후: 예외식(desc, stay, desc2, selftest, cases, rule)과 표본 문장(문장, 남은 일 여부)을 open_text_rules.json 에 두고, 두 파일이 시작할 때 읽음. 파일이 없거나 읽기 실패면 지금 식을 그대로 씀. t_orch_history.js 와 improve_discover.py --selftest 가 같은 표본 전체를 돌려 판정이 같은지 봄. 표본에는 D1_SAMPLES 와 '원인은 미확인으로 남겼다', '미확인으로 남깁니다' 를 넣음. 파일 tools/VibeManager/orch-history.js, tools/Harness/verify/improve_discover.py, tools/VibeManager/test/t_orch_history.js, tools/Harness/rules/open_text_rules.json. 대상 밖 변경 19개(다른 작업).
+- 바꾸지 않은 대상 11개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(00:59 실행): 구문 검사 75개 파일 통과, 시험 202/202개 파일 통과(PASS 4921, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-04 00:51:45~00:57:22 실행. v1 improve_discover.py --selftest PASS 46 → 47, ALL PASS. v2 t_orch_history.js PASS 71 → 87, ALL PASS. v3 '원인은 미확인으로 남겼다' JS false/PY True → JS true/PY True. node --check orch-history.js 통과. node tools/VibeManager/test/run_all.js tools/VibeManager: 'ALL OK 파일 202/202
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-history.js.bak_20261204_self0048, tools/Harness/verify/improve_discover.py.bak_20261204_self0048, tools/VibeManager/test/t_orch_history.js.bak_20261204_self0048(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 남은 항목 진행 권장 글(Tab, →) · VM 전체 풍선 = 테마 색 (2026-12-04 00:56)
+- 사용자(2026-12-04 00:4x): '남긴 작업이 있으면 프롬프트에 남은 항목 진행 권장 메시지를 먼저 보여 주고 화살표나 탭을 하면 입력'. workbench.js: 끝난 답변(최종 결론 글)의 마지막 '남은 항목' 목록 → 입력 칸 안내 글 '남은 항목 진행해 주세요. 1) … 2) …   [Tab 또는 → 누르면 입력]'(아이콘 색). 빈 입력 칸에서 Tab 또는 → = 그 글 입력. '남은 항목은 없습니다', '남은 항목: 없음' = 안내 없음. 전송하면 지움. VMA, VMU 같이.
+- 사용자(2026-12-04 00:5x): 'VM 전체 TOOLTIP 배경색 = 어두운 테마면 흰색 말고 어두운 테마에 맞는 색'. 새 파일 tiptheme.js: 웹뷰 title 풍선(Windows 기본 흰 풍선) 대신 VS Code 테마 풍선 색(editorHoverWidget)으로 그린 풍선. VM 웹뷰 html 을 넣는 10곳(extension, flow-panel, history, jobs, menu-view 2, prompt-panel 2, workbench 2) 전부 inject. nonce 쓰는 화면은 같은 nonce.
+- 확인: Edge(창 없이) VMA 화면 = 전송 단추 풍선 배경 rgb(32,32,32), 글 rgb(204,204,204), 기본 title 없어짐. 권장 글 표시, Tab 입력, → 입력 확인. 화면 오류 0.
+- 시험: t_tiptheme.js 7개, t_wb_vma_style.js ⑫ 4개 추가. t_hist_console.js 는 화면 스크립트를 찾을 때 풍선 스크립트를 뺌. run_all 202/202 파일, PASS 4921, FAIL 0(00:55). 설치 폴더 8개 파일, 백업 .bak_20261204_tip.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 남은 일 판정: '남은 것은 없습니다'로 끝나는 끝난 보고를 남은 일에서 뺌 (2026-12-04 00:48)
+- 사용자(2026-12-04 00:48): 개선안 20261202131535_SELF 승인(VM 자가진단 S16 D7|session:dbd126e9). 근거 = 입력 key D7|session:dbd126e9 · 세션 dbd126e9 2026-11-30 13:37 jsonl 333줄 원문 '## 남은 항목과 시간 / - 문서 작업에서 남은 것은 없습니다. 이번 턴에 띄운 백그라운드 작업도 없습니다.' · tools/Harness/verify/improve_discover.py:104 RX_DESC2 끝난 보고 제외 대상은 '남은 일(?:이 없음을 확인했|은 0건입니다)'만 있음 · :117-119 record_open 이 RX_DESC2 를 지운 뒤 RX_OPEN(:34 '남은 것')으로 판정 · session_work_scan.py:38 이 같은 record_open 을 씀 · 기록 T번호 = 반영 때 _checker_defects.md 마지막 번호(13:14 기
+- 변경: 변경 전: improve_discover.py:109 RX_DESC2 끝 대안 '|미확인이라고 적은 …확인했습니다')' 뒤에 대안이 없어 '문서 작업에서 남은 것은 없습니다.'가 D7 남은 일로 올라옴. 변경 후: RX_DESC2 끝에 대안 r'|남은 (?:것|일|항목)(?:은|이) 없습니다(?=[.\s]*$)' 를 더함(문장 끝일 때만 지움, '없는지 미확인'·'없음을 확인하지 못했습니다'·'남은 것은 없습니다만 원인은 미확인' 은 그대로 남은 일). 주석 1줄 '# VMO DISCOVER 2026-12-02(T825): 남은 것이 없다고 끝낸 보고(세션 dbd126e9 13:37)'. selftest :422-424 끝난 보고 제외 목록에 '문서 작업에서 남은 것은 없습니다.' 추가, :425-427 유지 목록에 '남은 것은 없습니다만 원인은 미확인입니다.' 추가. _checker_defects.md 새 T행(유형 = 탐지 규칙 결함: 부정 끝맺음 '남은 것은 없습니다' 미제외 . 파일 tools/Harness/verify/improve_discover.py, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md. 대상 밖 변경 3개(다른 작업).
+- 확인(00:48 실행): 구문 검사 74개 파일 통과, 시험 201/201개 파일 통과(PASS 4894, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 2026-12-04 00:43 · improve_discover --selftest ALL PASS → ALL PASS · session_work_scan --selftest ALL PASS → ALL PASS · engine_selfcheck PASS(신규 0) → PASS(신규 0) · D7 16 → 15(빠짐 D7|session:dbd126e9, 생김 0) · record_open('문서 작업에서 남은 것은 없습니다.')=False, record_open('남은 것은 없습니다만 원인은 미확인입니다.')=True, record_
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/improve_discover.py.bak_20261204_self0037, Doc/verify/_checker_defects.md.bak_20261204_self0037, Doc/verify/_ENGINE_MASTER.md.bak_20261204_self0037(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 화면 확인: 탭 줄 고정 프롬프트 펼침이 Console 에 가려지던 결함 (2026-12-04 00:47)
+- 사용자(2026-12-04 00:4x): 화면 확인 진행(탭 줄 고정 프롬프트, 이중 진자, 탭 이름 표시, VMA History).
+- 확인 방법: 설치 폴더 workbench.js 로 만든 VMA 웹뷰를 Edge(창 없이)로 열어 캡처, 화면 오류 0. 이중 진자 = 0.25초 간격 6번 끝 추 위치 모두 다름, 색 rgb(215,122,86), 응답 끝나면 멈춤. 고정 프롬프트 = 탭 줄 History 바로 옆, 1줄(높이 23px), 눌린 그림자, 두 번 누르면 Console 위치 900 → 734, History 탭에서 숨김, Console 로 돌아오면 다시 보임.
+- 결함 1건: 펼친 상자 2번째 줄부터 Console 영역에 가려짐(탭 줄 흐림 효과가 따로 쌓임 순서를 만듦). 펼친 동안 탭 줄을 Console 위로(.rtabs:has(.ccpb.open) z-index 30). 다시 캡처해 2줄 보임 확인.
+- VMA History: .vibe/history 1009건 중 VMA 22건(창 종류 기록 4건, 옛 머리말 18건), 12-04 00:14, 00:42, 00:43 실행이 창 종류 vma 로 기록됨(실행 중 VM 이 새 코드 사용).
+- 시험 run_all 201/201 파일, PASS 4894, FAIL 0(00:47). 설치 폴더 백업 .bak_20261204_pinz.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: D2 가 E2E 시험 시간 초과를 시험별 마지막 결과로 세고, 시간 초과 뒤 화면 닫힘 줄은 JS 오류로 세지 않음 (2026-12-04 00:37)
+- 사용자(2026-12-04 00:37): 개선안 20261202064724_SELF 승인(VM 자가진단 S16 discover-d2-e2e-timeout). 근거 = 입력 key D2|node:Error:page.origWait: Target page, context or b. 로그 .vibe/logs/2026-12-01T20-09-04_SSP0005_2_CheckList…log 3182~3198행: 'Test timeout of 600000ms exceeded.' 뒤 'Error: page.origWait: Target page, context or browser has been closed'(tools/E2E/fixtures/test.ts:56, _verify.spec.ts:4689). fixtures/test.ts:56 은 시간 측정용 감싸기이고 오류를 그대로 다시 던짐. 같은 로그에 'Test timeout of' 시험 결과 줄이 592행부터 3303행까지 여러 
+- 변경: 전: 시간 초과의 결과로 나온 화면 닫힘 줄 1건이 JS 오류로 올라오고, Error 줄이 없는 시간 초과는 잡히지 않음. 후: (1) d2_logs 는 바로 앞 6줄 안에 'Test timeout of N ms exceeded.' 가 있고 문구가 'Target page, context or browser has been closed' 인 줄을 JS 오류로 세지 않음. 시간 초과가 앞에 없는 같은 문구는 종전대로 셈. (2) Doc/verify/<ID>/_test_timing.jsonl(최근 days 일 안에 바뀐 것)에서 full 이 같은 시험의 마지막 줄이 timedOut 이고 at 이 최근 days 일 안이면 D2 묶음 'e2e-timeout:<ID>' 에 시험 제목, 시각, err 를 1건씩 넣음. 뒤에 passed, failed, skipped 줄이 있으면 세지 않음. full 이 없는 옛 줄, _tmp 로 시작하는 spec 파일은 건너뜀. 줄 하나가 깨지면 그 줄만 건너뜀. 파일 tools/Harness/verify/improve_discover.py, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md. 대상 밖 변경 1개(다른 작업).
+- 확인(00:37 실행): 구문 검사 74개 파일 통과, 시험 201/201개 파일 통과(PASS 4894, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 반영 전 → 반영 뒤: D2 node:Error:page.origWait 1묶음 → 0, e2e-timeout:SSP0005 없음 → 2건(A6, D6 Insert), Sort(F3) 없음 유지, 원천 오류 0 → 0. --selftest ALL PASS(12-04 00:33:49), engine_selfcheck PASS 신규 0(00:35:08)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/improve_discover.py.bak_20261204_self0030, Doc/verify/_checker_defects.md.bak_20261204_self0030, Doc/verify/_ENGINE_MASTER.md.bak_20261204_self0030(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 추가된 행에서 GetMaxRowIndex() > 0 을 참으로 접기(Insert() 뒤 또는 Action 'I' 분기 안) (2026-12-04 00:30)
+- 사용자(2026-12-04 00:30): 개선안 20261203042220_SELF 승인(VM 자가진단 S16 L2|siMain.GetMaxRowIndex() > N). 근거 = SpreadInfo.cs:6670~6673 GetMaxRowIndex() = sv.RowCount - 1. DMF0045 InsertRow:988 siMain.Insert() → :1013 'if (siMain.GetMaxRowIndex() > 0)' → 1015~1017 잠금. SSP0046 InsertRow 같은 구조(1030 가드 → 1032~1034). DMF0003_1_MktFcst.cs EditButton:1241 'GetText(iRow, …StringAction) == CAppSetting.StringI && IsEditMode == true' 분기 안 :1246 가드 → :1248, DMF0003_MktFcst.cs :1142 같은 구조. facts_lockrules.py:830~835 T2
+- 변경: 전: RAW(siMain.GetMaxRowIndex() > 0) 8원자. 후: atom() 에 '<ctl>.GetMaxRowIndex() (> 0|>= 1)' 처리 추가. 조건 ① 같은 메서드에서 가드 줄 앞에 같은 컨트롤 '<ctl>.Insert(' 호출(주석 제외)이 있거나 ② 감싸는 가드에 'GetText(<행>, <ctl>.GetColumnIndex(CAppSetting.StringAction)) == CAppSetting.StringI' 가 있을 때만 TRUE. 그 밖(> 1 등, 조건 불일치)은 RAW 유지. 주석에 DMF0045 InsertRow:988·1013, DMF0003_1 EditButton:1241·1246, SpreadInfo.cs:6670 근거. selftest 에 Insert 뒤 TRUE, StringI 분기 TRUE, 둘 다 없음 RAW, '> 1' RAW 4건 추가. 파일 tools/Harness/verify/facts_lockrules.py, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md. 대상 밖 변경 41개(다른 작업).
+- 확인(00:30 실행): 구문 검사 74개 파일 통과, 시험 201/201개 파일 통과(PASS 4894, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-04 00:21 반영 전 측정: selftest ALL PASS 167줄, lockfacts_scan L2 88 · 이 묶음 8, engine_selfcheck PASS. 00:23 반영 뒤 selftest ALL PASS 171줄. 00:25 regen-compare 52화면 실패 0, 행 수 차이 0, 바뀐 칸 36(DMF0045 18, SSP0046 18), RAW 원자 852 → 844. 00:26 lockfacts_scan L2 88 → 80, 이 묶음 8 → 0. 00:27 engine_selfcheck P
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/facts_lockrules.py.bak_20261204_self0015, Doc/verify/_checker_defects.md.bak_20261204_self0015, Doc/verify/_ENGINE_MASTER.md.bak_20261204_self0015(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMA 고정 프롬프트 = 탭 줄 History 옆 1줄 상자 · 응답 중 표시 = 이중 진자 (2026-12-04 00:21)
+- 사용자(2026-12-04 00:1x): '상단 고정 프롬프트를 HISTORY 옆에 1ROW 3D 눌림 박스로 이동'. VMA 창 탭 줄 History 바로 뒤에 #ccPin.tpin(1줄 말줄임, 남은 폭 차지, 눌린 모양 그대로). 누르면 그 자리에서 아래로 펼침(높이 40vh 넘으면 스크롤), 두 번 누르면 그 프롬프트 위치로 이동(상자 높이 보정 없음). Console 탭이 아니면 숨김. VMU 는 종전(Console 위).
+- 사용자(2026-12-04 00:15, 그림 'AI Agent 응답 중'): '스피너를 아이콘 색 이중 진자가 불규칙하게 움직이는 애니메이션으로'. #busy 의 .spinner → svg.dpend(색 --vm). 이중 진자 운동 방정식을 화면 그림마다 8번 나눠 적분, 응답 중에만 돌고 멈추면 끊음, 에너지가 줄면 새 각도로 다시 흔듦. VMA, VMU 같이 적용.
+- 시험: t_wb_vma_style.js ⑩ 4개, ⑪ 4개(10초 계산 끝 추 위치 300곳 넘게 다름) 추가, t_wb_ccview.js 고정 줄 2개 새 위치 기준으로 바꿈. run_all 201/201 파일, PASS 4894, FAIL 0(00:21). 설치 폴더 백업 .bak_20261204_pindp.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 수정 모드 전환(SwitchLock()) 뒤 행 상태 칸 Visible 검사 해석(Columns.Get 형 + 전환 뒤 방향) (2026-12-04 00:15)
+- 사용자(2026-12-04 00:15): 개선안 20261203042219_SELF_2 승인(VM 자가진단 S16 L2|fps.ActiveSheet.Columns.Get(fps.ActiveSheet.GetColumnFromTag(null, CAppSetting.S). 근거 = DMF0045_ShipmentRequest.cs EditButton:444 siMain.SwitchLock() → :453 'Columns.Get(GetColumnFromTag(null, CAppSetting.StringAction).Index).Visible == false', 주석 :452 'F2를 눌러서 Edit 를 종료했을 경우 --> 원래대로 초기화', 블록 끝 return. SSP0046 cs:462 → :471 같은 구조. SpreadInfo.cs:9643~9683 SwitchLock(): 숨김이면 보이게 + 잠금 해제 + IsEditMode=true, 보이면 숨김 + 잠금. 그래서 전환 뒤 숨김 = 수정 모드 끝 = 편집 기대 기준 FALSE. 기존 T684(facts_lockrules.py:
+- 변경: 전: atom() 의 mv_ 정규식이 '[\w.]+\.Columns\[ix\]\.Visible' 만 받아 Columns.Get(…GetColumnFromTag(null, CAppSetting.StringAction).Index) 형은 RAW. 후: ① 'X.Columns.Get(<ix>).Visible ==/!= true/false' 도 받고 <ix> 가 'X.GetColumnFromTag(null, CAppSetting.StringAction).Index' 면 행 상태 칸으로 봄 ② EditButton 안에서 검사 줄 앞에 주석 뺀 '<ctl>.SwitchLock()'(인자 없음) 호출이 있으면 방향을 뒤집음(숨김 == 수정 모드 끝 = FALSE, Visible == true = TRUE). 호출이 없으면 종전 T684 방향. 주석에 DMF0045 EditButton:444·453, SpreadInfo.cs:9655~9683 근거. selftest 에 전환 뒤 Visible ==. 파일 tools/Harness/verify/facts_lockrules.py, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md. 대상 밖 변경 37개(다른 작업).
+- 확인(00:15 실행): 구문 검사 74개 파일 통과, 시험 201/201개 파일 통과(PASS 4886, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-04 반영 전 → 반영 뒤. selftest ALL PASS 162줄 → ALL PASS 167줄. regen-compare 실패 0, 행 수 차이 0, 바뀐 칸 4(DMF0045, SSP0046 Cell Biz, Pack Biz <DYNAMIC:LOOP>), :456, :474 cond RAW → FALSE, RAW 원자 854 → 852. engine_selfcheck PASS → PASS(신규 0). lockfacts_scan 이 묶음 2 → 0, L2 90 → 88. py_compile OK(00:12:22)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/facts_lockrules.py.bak_20261204_self0001, Doc/verify/_checker_defects.md.bak_20261204_self0001, Doc/verify/_ENGINE_MASTER.md.bak_20261204_self0001(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMA 상단 고정 프롬프트 = 투명 + 안으로 들어간 모양 (2026-12-03 23:58)
+- 사용자(2026-12-03 23:5x): 'VMA 상단 고정 프롬프트 표시할 때 BOARD 는 투명하게 만들면서 3d 형태로 들어가는 느낌으로'.
+- workbench.js: body.vma .ccpin>.ccpb 배경 rgba(128,128,128,.05), 뒤 Console 흐림 6px, 안쪽 그림자 2겹, 위 테두리 어둡게, 아래 테두리 밝게. 밝은 테마 값 따로. 종전 바깥 그림자(0 2px 6px) 없음.
+- vmuCssOf 가 .ccpin 규칙을 VMU 로 옮기지 않음(VMU 고정 프롬프트는 종전 모양).
+- 시험: t_wb_vma_style.js ⑨ 3개 추가 통과. run_all 201/201 파일, PASS 4886, FAIL 0(23:58). 설치 폴더 백업 .bak_20261203_pin3d.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMA 가 백그라운드 작업 종료를 기다리지 않음 (2026-12-03 23:52)
+- 사용자(2026-12-03 23:4x): 'SSP0046 CHECKLIST 는 다른 세션의 작업. VMA 에서 그 작업의 종료 여부에 영향을 받으면 안 됨'. 계기 = 23:20 VMA 실행(.vibe/logs/2026-12-03T23-20-42_claude_wb1.log)이 SSP0046 CheckList 감시 cap_watch.py 17740 을 run_in_background(제한 7200000ms)로 띄움. 23:34:45 보고 뒤 Claude CLI 가 keep_alive 만 보내며 끝나지 않아 실행이 '후속 작업 진행 중'으로 남고 다음 프롬프트가 대기열로 감. 23:43 감시를 멈추자 실패 알림을 받은 AI 가 같은 감시를 다시 띄움(PID 11896).
+- 변경 workbench.js askClaudeCore: task_started(is_backgrounded true)를 bgOpen 에 모으고 task_notification 으로 지움. VMA 창은 보고 때 bgOpen 이 남으면 완료로 마감(run done, '백그라운드 작업 N개 계속 실행'), 작업 설명과 PID 를 안내 줄에 적고 사건 claude.bgOnly 를 남김. 입력을 닫지 않아 다음 프롬프트를 같은 프로세스에 바로 넣음(보고 뒤 넣는 글에는 합침 지시를 붙이지 않음). 대기열도 같은 프로세스로 보냄(drainQueue). 마지막 작업 알림 뒤 30초 안에 새 출력이 없으면 입력을 닫음.
+- 변경 workbench.js: keep_alive 줄이 보고 뒤 입력 닫힘 타이머를 취소하던 결함 수정(VMU 창 포함). busy 표시 bg = 'AI 백그라운드 작업 계속(프롬프트 바로 입력 가능)', 중지 단추 유지.
+- 변경 프롬프트 안내(withCtx bgNote)와 rules/10_RULES_KEEP.md H22: 다른 세션 작업을 지켜보는 감시처럼 턴보다 오래 도는 작업은 run_in_background 대신 PowerShell Start-Process 로 분리 실행하고 PID, 로그 경로를 보고함.
+- 시험: test/t_wb_vma_bgonly.js 신설 19건 PASS. test/t_wb_free.js 소스 정규식 1건을 바뀐 식에 맞춤.
+- 미확인: VS Code 실화면(창 다시 로드 필요). VMU 창은 종전대로 후속 작업이 끝날 때까지 '후속 작업 진행 중'.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: BATCH JOB 대기 요청에 시작 못 한 사유(why) 넘기기: orch-batch.js view() reqs 행 + orch-selfcheck.js tick 분기 (2026-12-03 23:42)
+- 사용자(2026-12-03 23:42): 개선안 20261203090805_SELF 승인(VM 자가진단 FU FU|20261202181540_SELF). 근거 = orch-batch.js:243 view() reqs 행 = { id, title, at, after, gate, ready, orphan, producer } 이고 why 칸 없음. orch-selfcheck.js:1027,1162 '자동 반영 꺼짐', :1338,1347 selfAutoApply/applying/agent busy 분기, :1259 L.stop(AI 한도) 사유가 카드로 가지 않음
+- 변경: 전: 대기 줄 사유 = 카드 자료로 정한 'BATCH JOB 꺼짐', 'AI 가 다른 일 중', 그 밖 '사유 미확인'. 후: selfcheck tick 이 BATCH JOB 을 시작하지 못한 분기(AI 주간 한도 멈춤, selfAutoApply 꺼짐, applying, agent busy)에서 사유를 orch-batch 에 기록하고 view() reqs 행에 why 로 실어 orchestra.js bjWhy 가 그대로 표시. 파일 tools/VibeManager/orch-batch.js, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/test/t_orch_batch.js. 대상 밖 변경 3개(다른 작업).
+- 바꾸지 않은 대상 56개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(23:42 실행): 구문 검사 74개 파일 통과, 시험 200/200개 파일 통과(PASS 4864, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 1. 개선안 확인: 2026-12-03 23:39:32 반영 전: node --check 2파일 OK, t_orch_bjrun ALL PASS, doc_style orch-batch.js 위반 0, orch-selfcheck.js 위반 1(수식어 1). 2026-12-03 23:40 반영 뒤: node --check 3파일 SYNTAX_OK, t_orch_bjrun ALL PASS(FAIL 0), t_orch_batch ALL PASS(추가 7건 PASS), doc_style 'orch-batch.js | 문장 149 | 위반 0', 'orch-sel
+- 미확인: VS Code 실화면(창 다시 로드 필요). 반영 뒤 확인 1건: 화면 확인은 반영 전 미측정.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-batch.js.bak_20261203_self2338, tools/VibeManager/orch-selfcheck.js.bak_20261203_self2338, tools/VibeManager/test/t_orch_batch.js.bak_20261203_self2338(설치 폴더는 같은 태그).
+
+## (판 번호 없음, tools/Harness/verify) CheckList 조회 5분 상한: 초과 = 오류, 조치 대상 (2026-12-03 23:34)
+- 사용자(2026-12-03 23:2x): '조회 시 5분 이상 소요되는 것이 있으면 오류로 판정하고 조치대상으로 설정. 무한정 기다리면 안 됨'. 계기 = SSP0046 CheckList sheet_data_cond 가 PKG_SSP0046 1246행 INSERT GT_SSP0046_BOH(sql_id dfgtgna88uqmv)에서 1712초 대기(상한 없음).
+- query_limit.py 신설: 상한 300초(env QUERY_LIMIT_S, 종전 DIFF_QTIMEOUT), 시간 초과 문구 판별(DPI-1067, DPY-4011 socket timed out, ORA-3156, ORA-01013, HYT00), 끊긴 연결 재연결, Doc/verify/<ID>/query_timeout.json 기록.
+- sheet_data_cond.py: 상한 적용. 초과 = '오류 조회 5분 초과' + 기록, 같은 PROC 남은 호출은 '미측정(같은 PROC 앞 조회 5분 초과)'.
+- diff_verify.py: TO-BE 초과를 ERR_TOBE(원장 FAIL)로 판정(종전 oracledb 문구가 ORA-\d{5} 에 안 걸려 ERR 미검증). rollback 예외가 원래 예외를 가리지 않게 함. AS-IS 초과는 종전대로 ERR + 기록.
+- diff_ingest.py: query_timeout.json 을 원장 행(A1, TO-BE = FAIL 조치 대상, AS-IS = ERROR)으로 올림. diff_summary 에 같은 PROC 시간 초과 행이 있으면 만들지 않음.
+- snap_expect.py: 개인화 컬럼 SP 조회 상한 300초.
+- 확인: python-oracledb 실측(call_timeout 2초, DBMS_SESSION.SLEEP 6초) = 4.0초에 DPY-4011 socket timed out + 연결 끊김 → 재연결 확인. query_limit 14개, diff_verify 23/23, sheet_data_cond 23/23, diff_ingest 8/8 통과. sheet_data_cond, diff_verify 실제 화면 실행 시험은 미실행.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMA 탭 이름 종료 표시, VMA History = VMA 목록만 (2026-12-03 23:33)
+- 사용자(2026-12-03 23:2x): 'VMA 작업 완료 시점에 FOCUS 가 다른 곳에 있으면 TABPAGE 명칭에 종료 표시', 'VMA 의 HISTORY 는 VMA 목록만 · HISTORY 안 TASK 탭 명칭 삭제(단일 항목)'.
+- workbench.js: 실행 끝(finish) 때 VMA 탭이 활성 탭이 아니거나 VS Code 창 포커스가 없으면 탭 이름 앞에 '✔ '(doneMark). 그 탭을 활성 + 포커스로 보면 지움(onDidChangeViewState, onDidChangeWindowState). VMU 창은 대상 아님.
+- workbench.js: VMA 창 History 의 Revision/Task 탭 줄 숨김. 이력 기록 3곳(AI 대화, 체인, 작업)에 win = vma 또는 vmu. 목록 갱신 7곳이 VMA 창이면 'vma' 를 넘김.
+- history.js: meta.win 기록. innerHtml(…, win) 이 'vma' 면 win = vma 기록과 win 없는 옛 기록 중 머리말 '[화면 ID 없음 · VMA]' 기록만. 화면 ID 없음 옛 기록 중 머리말 없는 27건은 VMA 목록에서 빠짐(창 종류 기록 없음, 23:3x .vibe/history 집계).
+- 시험: test/t_wb_donemark.js 13개 통과. run_all 200/200 파일, PASS 4857, FAIL 0(23:32). 설치 폴더 백업 .bak_20261203_donehist.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 병렬 반영에서 '반영 안 됨'과 결과 없는 항목만 있는 검증 실패를 진단으로 보낼지 1건씩 다시 할지 하나로 정함 (2026-12-03 23:33)
+- 사용자(2026-12-03 23:33): 개선안 20261203065319_SELF 승인(VM 자가진단 FU FU|20261201181002_SELF). 근거 = orch-improve.js:791 은 r.ok && out 이면 waveOwnFail 호출(20261201180703_SELF). 20261201181002_SELF before_after 는 applied 아님은 waveBack, 검증 실패는 vj.fails 1건 이상일 때만 진단
+- 변경: 전: applied 아님, fails 0건 검증 실패도 apply-failed(진단). 후: 결정한 한 기준으로 waveOwnFail 조건을 맞추고 시험 추가. 파일 tools/VibeManager/orch-improve.js, tools/VibeManager/test/t_orch_wave.js, tools/VibeManager/test/t_wave_own_fail.js. 대상 밖 변경 10개(다른 작업).
+- 바꾸지 않은 대상 47개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(23:33 실행): 구문 검사 74개 파일 통과, 시험 200/200개 파일 통과(PASS 4857, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-03 23:26~23:31. t_orch_wave.js 반영 전 ALL PASS → 반영 뒤 ALL PASS(시험 2건 추가, 옛 조건으로 되돌리면 2건 FAIL). node --check orch-improve.js, t_orch_wave.js, t_wave_own_fail.js 출력 없음. doc_style.py orch-improve.js --quiet: '문장 232 | 위반 0'(반영 전 0 → 반영 뒤 0). run_all.js 1차: 'SOME FAIL 파일 198/199 PASS 4838 FAIL 3'(
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-improve.js.bak_20261203_self2323, tools/VibeManager/test/t_orch_wave.js.bak_20261203_self2323, tools/VibeManager/test/t_wave_own_fail.js.bak_20261203_self2323(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 읽지 못한 조건만 있는 재발 서명도 개선안에 흔적을 남김 (2026-12-03 23:17)
+- 사용자(2026-12-03 23:17): 개선안 20261203133824_SELF 승인(VM 자가진단 FU FU|20261201231418_INC). 근거 = orch-recursig.js norm 은 셀 수 있는 조건이 0개면 null을 냄. orch-improve.js:103 은 null이면 recurSig 를 저장하지 않아, 조건 글이 전부 한글인 서명(20261201204531_INC 와 같은 경우)은 unparsed 도 남지 않음
+- 변경: 전: norm 이 null이면 recurSig 저장 없음. 후: norm null이고 입력 events 가 있으면 pr.recurSigUnparsed 에 원문 글을 저장(셈과 L4 판정에는 쓰지 않음). 파일 tools/VibeManager/orch-improve.js. 대상 밖 변경 5개(다른 작업).
+- 바꾸지 않은 대상 53개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(23:17 실행): 구문 검사 74개 파일 통과, 시험 199/199개 파일 통과(PASS 4839, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-03 23:15:37 반영 전 len 0 → 23:15:50 반영 뒤 len 1. node --check tools/VibeManager/orch-improve.js = CHECK_OK. python tools/Docs/doc_style.py tools/VibeManager/orch-improve.js --quiet = 'orch-improve.js | 문장 232 | 위반 0 |'(반영 전 0 → 반영 뒤 0). node tools/VibeManager/test/t_orch_improve.js = PASS 92, F
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-improve.js.bak_20261203_self2313(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소) Extension Host 멈춤 해소: 세션 기록 스캔, 작업 이력 취합, S1 구문 검사를 worker 스레드로 · 멈춤 기록 host_block.jsonl (2026-12-03 23:15)
+- 사용자(2026-12-03 22:5x): "VMA 에서 입력한 프롬프트가 보이지도 않고 진행이 되지도 않았습니다. 클로드코드창을 열었는데도 반응이 없었습니다", 이어서 "1번 설정 넣고 2~4번은 여기서 즉시 반영해주세요."
+- 원인: VS Code renderer.log 12-03 14시~22시 확장 실행 프로세스 응답 없음 548회, 합계 5,888초. VS Code 가 저장한 CPU 프로파일 4개 중 3개(20:18, 20:45, 21:36)에서 VM 이 96~99%. 공통 함수 orch-usercheck.js pendingPrompts, promptSerialize(세션 기록 1,867개 3.4GB 를 statSync, readSync, JSON.parse). 22:41:10~22:43:28 작업 이력 취합 138.2초와 응답 회복 22:43:28.886 이 맞음. VM 과 Claude Code 확장이 메인 스레드 하나를 같이 써서 VMA 와 Claude Code 창이 같이 멈춤. 22:30:19~22:41:09 구간은 프로파일이 없어 막은 함수 미확인.
+- 1번: VS Code 사용자 설정 extensions.experimental.affinity { "marisoft.vibe-manager": 1 } 추가(VM 을 별도 확장 실행 프로세스로). 창 다시 로드 뒤 적용.
+- 2번: 새 파일 offthread.js(worker 호출), offthread-worker.js(worker 본체), selfcheck-s1.js(S1 본체, orch-selfcheck.js 에서 옮김). orch-usercheck.js = pendingPrompts 를 collectPrompts(스캔)와 finishPrompts(거르기)로 나눔, 확장에서는 worker 스캔 결과(SNAP, 10분)를 거르기만 함, S13 은 checkAsync 로 새 결과를 기다림, 학습은 pendingPromptsAsync. orch-history.js = collect 전체를 worker 에서(collectHere), 진행 event 는 메인 구독자로 넘김. orch-selfcheck.js = s1, s13 async. extension.js = VS Code 가 VM 을 켤 때 offthread.enable, 끌 때 stopAll. 끄기 = 설정 vibeManager.orch.offthread false(package.json 등록).
+- 3번: 세션 기록 스캔 1회를 프롬프트 모음과 직렬화 실패 감지기가 같이 씀(scanAll). 작업 이력 취합의 sessions.json(2.6MB) 중간 저장 = 5개마다 → 5초마다.
+- 4번: 새 파일 host-lag.js. 1초 타이머 지연 2초 이상 = .vibe/orch/host_block.jsonl 1줄 + events host.block. 그 구간에 돈 작업 이름(자가진단 항목별, VMO 감시 tick, VMO 사전 진단 대상 찾기, 큰 그림 점검 지시문 만들기, 작업 이력 취합)과 같은 시각 VS Code exthost-*.cpuprofile 경로를 같이 남김.
+- 고친 파일: tools/VibeManager/offthread.js, offthread-worker.js, selfcheck-s1.js, host-lag.js, orch-usercheck.js, orch-selfcheck.js, orch-history.js, orch-watch.js, orch-agent.js, orch-vision.js, extension.js, package.json, test/t_offthread.js(새 시험 15건).
+- 확인(23:14 실행): 실데이터 읽기 비교 = 같은 스레드, worker, 스냅샷 프롬프트 각 130건 일치. 같은 스레드 스캔 4,819ms 동안 메인 멈춤 / worker 스캔 중 메인 타이머 최대 지연 13ms. 시험 199/199 파일 통과(PASS 4839, FAIL 0, 75.2초). 23:11 1회차는 t_wave_own_fail.js 실패 1개(VMO 가 같은 시각 반영 묶음 코드를 고치던 중, 단독 재실행 2회 통과).
+- 미확인: VS Code 실화면(창 다시 로드 필요). 다시 로드 뒤 멈춤 횟수 변화는 host_block.jsonl 과 renderer.log 로 잼.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 병렬 반영 합격 실패와 승인 보류에서 사람 승인 유지 (2026-12-03 23:01)
+- 사용자(2026-12-03 23:01): 개선안 20261201051946_SELF 승인(VM 자가진단 FU FU|20261130154212_SELF). 근거 = tools/VibeManager/orch-improve.js:649 에서 approvedWait 를 지운 뒤 waveBack 과 approveWave 예외 처리는 status 를 pending 으로만 돌리고 approvedWait 를 다시 적지 않음. approveWave 가 사람 승인으로 불리는지는 미확인
+- 변경: 사람 승인으로 시작한 안이면 waveBack 과 approveWave 예외 처리에서 noteWait 로 승인과 사유를 남김. 파일 tools/VibeManager/orch-improve.js. 대상 밖 변경 6개(다른 작업).
+- 바꾸지 않은 대상 35개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(23:01 실행): 구문 검사 70개 파일 통과, 시험 198/198개 파일 통과(PASS 4824, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-03 22:57:41 반영 전: node --check CHECK_OK, t_orch_wave.js ALL PASS(PASS 38줄). 2026-12-03 22:59:17 반영 뒤: node --check CHECK_OK, t_orch_wave.js ALL PASS(PASS 38줄). python tools/Docs/doc_style.py tools/VibeManager/orch-improve.js --quiet 결과 'orch-improve.js | 문장 232 | 위반 0 |'(반영 전 0 → 반영 뒤 0)
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-improve.js.bak_20261203_self2252(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 상단 고정 프롬프트 = 2줄 말줄임표, 필요할 때만 펼침(펼쳐도 높으면 스크롤), 더블클릭 = 프롬프트 입력 때 Console 위치로 (2026-12-03 23:01)
+- 사용자(2026-12-03 22:59): VMA 상단 고정 프롬프트가 2줄 이상이면 말줄임표, 필요할 때만 확장, 확장 때 높으면 스크롤. 더블클릭 = 프롬프트 입력 때부터의 Console 내역으로 이동
+- 변경(workbench.js, VMA와 VMU 공통): 접힘 = 2줄 + 말줄임표. 누르면 2줄을 넘는 프롬프트만 펼침, 펼침 = 최대 40% 높이 + 세로 스크롤. 더블클릭 = 그 프롬프트 상자 머리를 고정 줄 바로 아래로 옮기고 접음, 자동 따라가기 멈춤(맨 아래로 끌려가지 않게)
+- 확인(23:00~23:01 실행): t_wb_ccview.js 73건 통과(새 5건), 전체 시험 198/198 파일 PASS 4824 FAIL 0, 설치본 workbench.js 원본과 같음
+- 되돌리기: workbench.js.bak_20261203_ccpin(원본, 설치 폴더), test/t_wb_ccview.js.bak_20261203_ccpin
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMU Console 색, 글자 크기, 스크롤을 VMA 와 같게 · 체인 단계 표시 간단히 · 굵은 글씨는 최종 결론만 (2026-12-03 22:58)
+- 사용자(2026-12-03 22:5x): VMU Console 에도 VMA 와 같은 색, 글자 크기, 스크롤 적용. 단계 체인도 더 간단한 형태로. 작업 중 추가: VMA 와 VMU 의 Bold 가 과함, Bold 는 최종 결론쪽에만
+- 색, 글자 크기: VMU 창 body class vmu. VMA 덮어쓰기 규칙(body.vma)에서 VMU Console(#chat)과 입력 칸 규칙을 같은 값으로 만들어 붙임(vmuCssOf). Status 탭 카드, 배경 빛, Log 탭은 VMU 종전대로
+- 스크롤: VMA, VMU 같은 규칙. 사용자가 위로 올리지 않은 동안 Console 내용 변화마다 따라감. 체인 실행 중에는 내용이 붙는 실행 중 단계 카드를, 그 밖에는 맨 아래를 따라감(VMA 도 체인이면 단계 카드). 스크립트가 옮긴 위치는 사용자 스크롤로 보지 않음(chatSelf)
+- 체인 단계: 보드 테두리, 배경, 빛, 큰 단계 숫자 없앰. 머리 한 줄, 진행 막대 2px, 단계 = 세로 줄 목록, 단계 이름 앞 그림 글자와 'AI Agent · ', 'Script · ' 대신 이름 뒤 작은 흐린 글자(AI, 스크립트), 보드 제목 앞 그림 글자 없앰
+- 굵은 글씨: Console 안 굵게 전부 보통. 끝난 실행의 마지막 답변 글(.fin)과 보드 방식 최종 보고(bfinal) 안의 굵게, 제목, 표 머리만 굵게
+- 확인(22:57~22:58 실행): t_wb_vma_style.js 19건, t_webview_syntax.js 118건 통과, 전체 시험 198/198 파일 PASS 4820 FAIL 0, 설치본 workbench.js 원본과 같음
+- 되돌리기: workbench.js.bak_20261203_vmustyle(원본, 설치 폴더), test/t_webview_syntax.js.bak_20261203_vmustyle, test/t_wb_vma_style.js.bak_20261203_vmustyle
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사유가 풀린 승인 대기 안의 옛 why 갱신 (2026-12-03 22:52)
+- 사용자(2026-12-03 22:52): 개선안 20261201051945_SELF_2 승인(VM 자가진단 FU FU|20261130154212_SELF). 근거 = tools/VibeManager/orch-improve.js:852 는 빠진 안의 사유만 적음. 준비 확인을 통과하고 차례를 기다리는 안에는 옛 사유가 남음
+- 변경: waitBlock 이 빈 값이고 이번 차례에 고르지 않은 안의 why 를 '반영 차례 대기'로 바꿈. 바뀔 때만 저장. 파일 tools/VibeManager/orch-improve.js, tools/VibeManager/test/t_apply_stale_code.js. 대상 밖 변경 6개(다른 작업).
+- 바꾸지 않은 대상 34개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(22:52 실행): 구문 검사 70개 파일 통과, 시험 198/198개 파일 통과(PASS 4810, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-03 22:50:11 반영 전: node --check CHECK_OK, t_apply_stale_code ALL PASS(PASS 19). 22:51:00 반영 뒤: node --check CHECK_OK, t_apply_stale_code ALL PASS(PASS 20) 중 'PASS (5) 고르지 않은 준비된 승인 = why 반영 차례 대기 · tries 2 · 상태 pending {"q1w":{"why":"반영 차례 대기","tries":2}}'. python tools/Docs/doc_style.py tool
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-improve.js.bak_20261203_self2249, tools/VibeManager/test/t_apply_stale_code.js.bak_20261203_self2249(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 창 다시 로드 대기로 멈춘 안이 자동 반영 줄에서 빠지고 '반영 실패(되돌림)'로 알려지는 결함 (2026-12-03 22:49)
+- 사용자(2026-12-03 22:49): 개선안 20261201043355_SELF 승인(VM 자가진단 S13 S13|U3|stuckProp). 근거 = 입력 S13|U3|stuckProp, openIncidents 20261201_041515_R12_ALL. 20261130114449_SELF(B20261130_112040 순서 8번)는 12-01 04:00:38 이력 '창 다시 로드 대기(반영 코드 바뀜: orch-improve.js)', status pending, autoTried true, autoTries 1. 원인 1: orch-selfcheck.js:1108 이 autoTried true 를 저장하고, orch-improve.js:635 holdStaleCode 는 held 만 돌려줌. orch-selfcheck.js:1112 는 why 'busy' 만 되돌려 autoTried 가 남음. 1075 의 pend0 과 orch-batch.js:34
+- 변경: 변경 전: 자동 반영이 창 다시 로드 대기 안을 골라 approve 를 부르고 autoTried 를 남김. 알림은 '반영 실패(되돌림)'. '(신규)' 대상도 삭제 대상 이름으로 봄. 변경 후: 1) autoApplyNext 의 준비 확인 반복(1081행)에서 kind code 인 안에 imp.staleApplyCode(p) 가 1건 이상이면 그 안을 preBlocked 에 넣고 waitNote 를 '창 다시 로드 대기'로 남김(바뀔 때만 저장). approve 호출 0회, autoTried 미설정. 다음 안이 선택됨. autoApplyNext 는 자동 반영이므로 pushBack 을 부르지 않아 BATCH JOB 순서를 바꾸지 않음. 창 로드 뒤 staleApplyCode 가 빈 배열이면 waitNote 를 지우고 순서대로 반영함 2) 1번을 지나 approve 안에서 held 로 돌아온 경우(r.held)는 1112행처럼 prev 를 되돌리고 autoTried false 로 둠 3. 파일 tools/VibeManager/orch-selfcheck.js, tools/VibeManager/orch-improve.js, tools/VibeManager/test/t_apply_stale_code.js. 대상 밖 변경 21개(다른 작업).
+- 바꾸지 않은 대상 53개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(22:49 실행): 구문 검사 70개 파일 통과, 시험 198/198개 파일 통과(PASS 4809, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 1. 개선안 확인: 2026-12-03 22:43:39 반영 전 t_apply_stale_code.js PASS 15 ALL PASS → 22:46 반영 뒤 PASS 19 ALL PASS. node --check 3파일 통과(22:46:09). node tools/VibeManager/test/run_all.js tools/VibeManager(22:46:21): 'ALL OK 파일 198/198 PASS 4809 FAIL 0 재실행 0 66.9s'. python tools/Docs/doc_style.py orch-selfcheck.js orch-im
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-selfcheck.js.bak_20261203_self2241, tools/VibeManager/orch-improve.js.bak_20261203_self2241, tools/VibeManager/test/t_apply_stale_code.js.bak_20261203_self2241(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 왕복 diffCount 33 = 계층 사본이 원문보다 오래됨 (2026-12-03 22:41)
+- 사용자(2026-12-03 22:41): 개선안 20261203123303_SELF 승인(VM 자가진단 FU FU|20261202223649_SELF). 근거 = %TEMP%/vmo_rt_20261203/before.json diffs 33: tools/Harness/verify/*.py 29(whole-BASE), quick.json, user_checks.json, user_rules.json(rows), tools/Harness/rules/vmo_work_areas.csv(text-BASE-TPL). 22:30:38 이후 원문 sha256이 바뀐 파일 240
+- 변경: 계층 사본 33건이 원문과 다름 → 사본과 sha256 다시 만들어 diffCount 0. 파일 Doc/vm_multi_project/p3/manifest.json, _artifacts/_diagnostics/self_20261203123303/quick_inspect.py, _artifacts/_diagnostics/self_20261203123303/quick_resplit.js, _artifacts/_diagnostics/self_20261203123303/whole_refresh.py. 대상 밖 변경 115개(다른 작업).
+- 확인(22:41 실행): 구문 검사 70개 파일 통과, 시험 198/198개 파일 통과(PASS 4805, FAIL 0), 정의 정합 통과. 개선안 확인: rt_build.py diffCount 30(22:17:16) → 0(22:22:15), chosenSame 573 → 603/603. node layers/quick/split.js --check: 반영 전 same false, rows 100, src_rows 101 → 반영 뒤 same true, merged_sha256 a2039b62… = src_sha256, rows 101 = src_rows 101. manifest.json 22:15 백업 대비 871 → 871행, 바뀐 키 sha256 29, bytes 29, eol
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p3/manifest.json.bak_20261203_self2215(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: VMO 개선안, 사건 목록을 보낼 때 끝나지 않은 것은 자르지 않고 나머지는 마지막 활동 순으로 자름(화면, 감지기 같은 시각 함수) (2026-12-03 22:15)
+- 사용자(2026-12-03 22:15): 개선안 20261201090516_SELF 승인(VM 자가진단  ). 근거 = workbench.js:3213, 3223, orch-improve.js:37-39, orch-watch.js:50-53, orchestra.js:691, 729, 778, 785, 796, 813, orch-usercheck.js:30, 983-984, .vibe/orch/usercheck/ui.json miss, events.jsonl:4158, 12226, 12230 · 진단 사다리 묶음 L3|usercheck|U8
+- 변경: 전: 개선안 = 파일 이름 역순 100건, 사건 = 이름 역순 150건을 보냄. 후: 1) orch-improve.js 에 lastMsOf(p) = max(ms, at, history[].at), viewList(n=100, rows=list()) 추가. 상태 pending, approved, applying, apply-failed 는 건수 제한 없이 넣고 나머지는 lastMsOf 내림차순 n건을 더해 lastMsOf 내림차순으로 돌려줌. 2) orch-watch.js 에 lastMsOf(i) = max(ms, lastMs, at, lastAt, actions[].at), viewList(n=150, rows=list(400)) 추가. open, acting, need-user 는 제한 없이, 나머지는 lastMsOf 순 n건. list() 는 그대로 둠(다른 호출부 순서 유지). 3) workbench.js postProposals, postIncidents 가 viewList . 파일 tools/VibeManager/workbench.js, tools/VibeManager/orchestra.js, tools/VibeManager/test/t_orch_viewlist.js. 대상 밖 변경 41개(다른 작업).
+- 바꾸지 않은 대상 101개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(22:15 실행): 구문 검사 70개 파일 통과, 시험 198/198개 파일 통과(PASS 4805, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 1. 개선안 확인: 2026-12-03 22:10:42 반영 전: t_orch_viewlist.js PASS 43 'ALL PASS', usercheck 529/0, inc_time 8/0. 22:11:56 반영 뒤: node --check workbench.js, orchestra.js, t_orch_viewlist.js 통과('checks ok'). t_orch_viewlist.js PASS 50 'ALL PASS'. run_all.js 'ALL OK 파일 198/198 PASS 4805 FAIL 0 69.4s'. doc_style.py: orch
+- 미확인: VS Code 실화면(창 다시 로드 필요). 반영 뒤 확인 1건: 실데이터는 읽기만: 창 다시 로드 뒤 ui.json miss 에 tab prop, gapMs > 600000 새 행이 늘지 않음.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/workbench.js.bak_20261203_self2209, tools/VibeManager/orchestra.js.bak_20261203_self2209, tools/VibeManager/test/t_orch_viewlist.js.bak_20261203_self2209(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) JARVIS 처음 보기 = VM 기능 은하와 메뉴 궤도가 같이 보이는 상태 (2026-12-03 22:12)
+- 사용자(2026-12-03 21:3x): jarvis 의 초기 모델은 기능과 메뉴가 같이 보이는 것으로
+- 변경(orch-jarvis.js): 은하 처음 상태 항목만(obj) → 둘 다(both). 잘못된 값일 때 기본도 둘 다. 가운데 V 아이콘 더블클릭 순환 순서는 그대로(둘 다 → 항목 → 메뉴 → 둘 다)
+- 확인(22:11~22:12 실행): t_orch_jarvis.js 처음 상태 검사를 둘 다 기준으로 고침, 전체 시험 198/198 파일 PASS 4805 FAIL 0, 설치본 orch-jarvis.js 원본과 같음
+- 되돌리기: orch-jarvis.js.bak_20261203_jvboth(원본, 설치 폴더), test/t_orch_jarvis.js.bak_20261203_jvboth
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: GATE 판정 소진 뒤 선행 결과 폴더가 보완되면 GATE 판정 요청을 다시 올림 (2026-12-03 22:09)
+- 사용자(2026-12-03 22:09): 개선안 20261203091422_INC 승인(VM 자가진단  ). 근거 = tools/VibeManager/orch-batch.js:89 GATE_TRY_MAX=1, :98~109 gateCheck(st.req.gate 있을 때만), :111~114 orphanOf, :123~135 orphanCheck(사건만 올림). .vibe/orch/gate_blocked.jsonl 1줄(04:15:42 P4 blocked), 2줄(09:10:27 orphan). 이번 BATCH JOB 20·22번이 Doc/vm_multi_project/p4/ 아래를 반영함(개선안 result.changed_files)
+- 변경: 전: 판정 1회 소진 뒤 사람이 고쳐도 GATE 판정 요청이 다시 생기지 않음, 카드에 '선행 결과 없음, 확인 필요'만 보임 → 후: ① BATCH JOB 마무리 때 막힌 요청의 after 폴더(dirname)에 반영된 항목 changed_files 가 있으면 gate_blocked 줄의 gate 로 'GATE 판정' 요청 1건을 줄 맨 앞에 올림(gateTry 0 부터, 마무리 1회당 1건). ② BATCH JOB 카드의 막힌 요청 줄에 'GATE 다시 판정' 링크 추가(같은 요청 생성). 다시 올린 판정도 실패하면 종전대로 gate_blocked.jsonl 기록, batch_orphan_seen 키는 판정 줄 생성 때 지움. 파일 tools/VibeManager/orch-batch.js, tools/VibeManager/test/t_orch_batch.js, tools/VibeManager/orchestra.js. 대상 밖 변경 29개(다른 작업).
+- 바꾸지 않은 대상 38개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(22:09 실행): 구문 검사 70개 파일 통과, 시험 198/198개 파일 통과(PASS 4798, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-03 22:00:24 반영 전: p4/GATE_PASS 를 gate 로 가진 실제 요청 1건(g2, 19:21:23 생성). 22:05:36 반영 뒤: node --check orch-batch.js, orchestra.js 통과. t_orch_batch.js PASS 105 FAIL 0(새 시험 11개 포함). run_all.js 'ALL OK 파일 198/198 PASS 4798 FAIL 0'. t_webview_syntax.js PASS 116. python tools/Docs/doc_style.py orch-b
+- 미확인: VS Code 실화면(창 다시 로드 필요). 반영 뒤 확인 1건: 이번 BATCH JOB 마무리 뒤 기대값 1건..
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-batch.js.bak_20261203_self2155, tools/VibeManager/test/t_orch_batch.js.bak_20261203_self2155, tools/VibeManager/orchestra.js.bak_20261203_self2155(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 다시 읽기(hotReload) 때 같은 묶음에서 창 다시 로드로 미룬 모듈을 부르는 모듈은 같이 미룸 (2026-12-03 21:54)
+- 사용자(2026-12-03 21:54): 개선안 20261203065708_INC 승인(VM 자가진단  ). 근거 = orch-selfcheck.js:153-184 hotReload, 158줄 HOT 목록 밖 파일 = reload 로만 넘김, 43-52줄 staleHot 도 기대는 파일 확인 없음. events.jsonl 2026-12-03T03:00:05 selfcheck.hotreload hot=[orch-ladder.js, orch-usercheck.js, orch-worklist.js], reload 목록에 vibe-ctx.js. vm_errors.jsonl 같은 서명 75건(03:00:07~06:55:30). 사건 20261203_041816_R12_ALL_2, 20261203_045209_R12_ALL_2
+- 변경: 전: 새 소스가 require('./vibe-ctx') 로 새 함수를 불러도 vibe-ctx.js 가 HOT 목록 밖이면 부르는 쪽만 새 코드로 바뀜. 후: hotReload 가 다시 읽을 파일의 새 소스에서 require('./<이름>') 를 뽑아, 그 이름이 같은 호출 files 안에 있고 HOT_MODULES, HOT_REINIT 밖이면 다시 읽지 않고 reload 로 넘기고 fail 에 '<파일>: <이름> 창 로드 대기라 미룸' 을 적음. staleHot 은 부르는 파일의 수정 시각이 LOADED_MS 보다 뒤이고 HOT 목록 밖이면 같이 제외함. 파일 tools/VibeManager/orch-selfcheck.js, tools/VibeManager/test/t_orch_hotreload.js. 대상 밖 변경 13개(다른 작업).
+- 바꾸지 않은 대상 57개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(21:54 실행): 구문 검사 70개 파일 통과, 시험 198/198개 파일 통과(PASS 4787, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 1. 개선안 확인: 2026-12-03 21:49:32 반영 전 t_orch_hotreload.js = 'SOME FAIL PASS 36 FAIL 4'(v1 2건, v3, staleHot 제외 사례) → 21:50:08 이후 반영 뒤 'ALL PASS 40'. node --check orch-selfcheck.js, t_orch_hotreload.js = CHECK_OK(21:50:08). t_orch_selfcheck_stale.js = ALL PASS. 문장 규칙 python tools/Docs/doc_style.py: orch-selfcheck.
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-selfcheck.js.bak_20261203_self2148, tools/VibeManager/test/t_orch_hotreload.js.bak_20261203_self2148(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R318 같은 문제: tools/VibeManager/orch-batch.js:151 10건보다 적게 묶인 사유 중 noPar(단독 대상, noWave, L4, 폴더 대상, 공용 파일, 삭제)와 부하(c (2026-12-03 21:47)
+- 사용자(2026-12-03 21:47): 개선안 20261201081420_SELF 승인(VM 자가진단 S13 S13|R318|tools/VibeManager/orch-batch.js). 근거 = 규칙 R318 "병렬을 고를 수 있는 일괄 작업(VMO BATCH JOB 등)은 동시 작업 수를 10건까지 고를 수 있게 하고, 상한값을 상수 1곳에 두어 화면 선택 단추, 저장값 검사, 실행이 그 값을 같이 쓰며 대상 파일 겹침, 선후 관계, PC 부하 조건은 그대로 적용함" (원래 지시 2026-12-01 07:13 "vmo batch job 의 경우에도 동시작업 10개 까지 할 수 있도록 수정해주세요.") · tools/VibeManager/orch-batch.js:151 for (const r of rows) if (!r.ended) r.noPar = noPar(x.get(r.id));
+- 변경: view 에서 묶음 건수가 par() 보다 작은 행에 사유를 채운다. waveMax 가 있으면 '되돌려져 N건 이하 묶음', 앞 안과 tgt 가 겹치면 '대상 파일 겹침', depsOf 에 남은 안이 있으면 '선후 관계'. group 의 판정 조건은 바꾸지 않고 사유만 낸다. orchestra.js:898 '같이' 칸 title 에 이 사유를 붙이고, t_orch_wave.js 에 waveMax 5 행의 사유 시험을 추가한다. 파일 tools/VibeManager/orch-batch.js, tools/VibeManager/test/t_orch_wave.js. 대상 밖 변경 151개(다른 작업).
+- 바꾸지 않은 대상 2개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(21:47 실행): 구문 검사 70개 파일 통과, 시험 198/198개 파일 통과(PASS 4781, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-03 21:41:34 반영 전: node --check 통과, doc_style 'orch-batch.js | 문장 139 | 위반 0', run_all 'ALL OK 파일 198/198 PASS 4779 FAIL 0 65.7s'. 21:44:08 반영 뒤: node --check 통과(orch-batch.js, t_orch_wave.js), t_orch_wave.js 단독 ALL PASS('PASS 적게 묶인 사유(R318): 대상 파일 겹침, 선후 관계, 사유 없음', 'PASS waveMax 5 행 = 되돌려져 
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-batch.js.bak_20261203_self2140, tools/VibeManager/test/t_orch_wave.js.bak_20261203_self2140(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: NONNEG_COLS 에 SSP0046 SHIP_FROZEN 추가(편집 버튼 563, 574 시작 칸 하한 풀기) (2026-12-03 21:39)
+- 사용자(2026-12-03 21:39): 개선안 20261203042219_SELF 승인(VM 자가진단 S16 L1|SSP0046 existing_row 해석 못 한 잠금: EditButton:N siMain.LockRange(iRow, iStartCol + ). 근거 = SSP0046_ShipmentRequest.cs EditButton:528~579 는 DMF0045 EditButton:521~561 과 같은 코드. DMF0045 는 VMO 20261130224534_SELF_2(facts_lockrules.py:2050~2056 nonneg_var)로 LOOP~ 풂, SSP0046 lock_rules.csv 6·8행은 UNRESOLVED. 원인 = facts_lockrules.py:47~49 NONNEG_COLS 에 DMF0045 만 있음. SSP0046 은 FoxDataRequest("SSP.SSP0046_GET_SHIPMENT_REQUEST") cs:624. Doc/asisfacts/db/modules/dbo.SSP0046_GET_SHIPMENT_REQUEST.sql
+- 변경: 전: NONNEG_COLS = {('DMF0045','SHIP_FROZEN'): …}. 후: 같은 dict 에 ('SSP0046','SHIP_FROZEN'): {'sp': 'dbo.SSP0046_GET_SHIPMENT_REQUEST', 'rx': r'FN_GET_ANL_SHIP_FROZEN_DAY_CNT\]?\(.*\bAS\s+SHIP_FROZEN', 'basis': 'SP :1904 함수 반환, FN_GET_ANL_SHIP_FROZEN_DAY_CNT.sql:21~53 W 구간 >= 1, 그 밖 SCM_MST_SITE.SHIP_FROZEN(DMF0045 basis 음수 0행) 또는 0'} 추가. 주석에 SSP0046 EditButton:563·574 근거. selftest 에 nonneg_cols('SSP0046') == {'SHIP_FROZEN'} 시험 추가. 파일 없음. 대상 밖 변경 90개(다른 작업).
+- 바꾸지 않은 대상 3개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(21:39 실행): 구문 검사 70개 파일 통과, 시험 198/198개 파일 통과(PASS 4779, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 21:31~21:37 실행. facts_lockrules.py --selftest ALL PASS. lockfacts_scan --regen-compare 52화면 실패 0, 행 수 차이 0, 바뀐 칸 0, UNKNOWN 46 → 46(반영 뒤 상태로 재생성돼 있음). engine_selfcheck PASS(신규 0). lockfacts_scan L1 0, L3 24(SSP0046 EditButton 근사 칸 범위 3건). 반영 전 값은 ENGINE_MASTER.md:2027 기록 인용(UNKNOWN 80, L1
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMA Console 에 내용이 붙으면 마지막 줄이 보이도록 맨 아래를 따라감 (2026-12-03 21:33)
+- 사용자(2026-12-03 21:23): VMA 작업 시 CONSOLE 창은 내용이 추가되면 마지막이 보이도록 필요 시 SCROLL 처리
+- 원인: 내용이 붙을 때마다 그 순간 맨 아래와의 거리(80px)를 다시 재서 따라갈지 정했음. 1초 갱신, 늦게 그려지는 글처럼 메시지 처리 밖에서 붙은 내용이 80px 를 넘기면 그다음부터 따라가지 않았음. 단계 카드 고정이 있으면 맨 아래 대신 카드를 따라갔음
+- 변경(workbench.js, VMA 창만): 사용자가 위로 올리지 않은 동안은 Console 안 내용 변화(줄 추가, 글 변경)마다 맨 아래로 옮김. 위로 조금이라도 올리면 멈추고, 맨 아래 80px 안으로 내리면 다시 따라감. 상단 고정 프롬프트 줄 갱신은 제외. 단계 카드 고정은 따르지 않음. VMU 창은 종전대로
+- 확인(21:31~21:33 실행): t_webview_syntax.js 에 12건 추가, 전체 시험 198/198 파일 PASS 4779 FAIL 0, 설치본 workbench.js 원본과 같음
+- 되돌리기: workbench.js.bak_20261203_vmascroll(원본, 설치 폴더)
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: switch(칸 값 변수) case 가드를 COL(칸)=="값" 의 합으로 해석(DMF0082 SetLockRange:9261, 9271, 9276) (2026-12-03 21:18)
+- 사용자(2026-12-03 21:18): 개선안 20261202064324_SELF 승인(VM 자가진단 S16 lockfacts-switch-cell-value). 근거 = 입력 key L2|switch (sMeasure) case "MKT_FCST": case "SCM_FCST": case "VMI_In_Req":(2원자). 같은 원인인 L2|switch (sMeasure) case "LOC": 1원자(lock_rules.csv SetLockRange:9261) 포함. DMF0082_FcstNPrice_Mgmt.cs:9210 string sMeasure = string.Empty, 루프 안 sMeasure = siMain.GetValue(iRow, siMain.GetColumnIndex(DefColumns.Measure)).ToString(), :9257~9279 foreach 안 switch (sMeasure). C# switch 의 case 는 상수 일치이고 case 묶음
+- 변경: 전: RAW(switch (sMeasure) case "MKT_FCST": case "SCM_FCST": case "VMI_In_Req":). 후: (COL(MEASURE)=="MKT_FCST" || COL(MEASURE)=="SCM_FCST" || COL(MEASURE)=="VMI_In_Req"). expr() 에서 'switch (이름) case "값": …' 만(문자열 case 만, default 없음) 대상. 그 변수의 assigns() 에서 빈 값 초기화("", string.Empty)를 뺀 대입식이 1종이고 여러 줄, ref, out 이 아니며 origin 결과가 ToUpper 없는 COL(이름) 전체일 때만 풂. 그 밖(spdMain_Changed 의 switch (e.Type) 포함)은 RAW 유지. 잠금 규칙의 RAW(bLockFlag), RAW(루프 칸 범위 근사), RAW(list_EDIT_Month_M4.Contains(idx)) 는 그대로라 평가 불가 유지. 파일 tools/Harness/verify/facts_lockrules.py, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md. 대상 밖 변경 39개(다른 작업).
+- 확인(21:18 실행): 구문 검사 70개 파일 통과, 시험 198/198개 파일 통과(PASS 4767, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 반영 전 21:10:38: selftest ALL PASS(157), lockfacts_scan L2 93(switch (sMeasure) 3원자), engine_selfcheck PASS. 반영 뒤: 21:11 selftest ALL PASS(160), 21:13:34 regen-compare 52화면 실패 0, 행 수 차이 0, 바뀐 칸 DMF0082 1(UNKNOWN/COND 유지), RAW 원자 855 → 852, color_rules.csv 차이 0. lockfacts_scan L2 93 → 90, sw
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/facts_lockrules.py.bak_20261203_self2102, Doc/verify/_checker_defects.md.bak_20261203_self2102, Doc/verify/_ENGINE_MASTER.md.bak_20261203_self2102(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMA 창 다시 로드 복원: 열려 있던 VMA 창 전부를 이름, 대화 세션, Console 그대로 다시 엶 (2026-12-03 21:18)
+- 사용자(2026-12-03 21:08, 21:15): "오픈되어 있는 VMA 창은 리로드 시 리로드 이전 상태로 오픈 되도록 해주세요." "VMA 창이 멀티로 열려 있다가 리로드 했을 때는 열려있던 모든 창들이 동일하게 열리도록 해주세요"
+- 원인: VMA 창에 직렬화 복원(registerWebviewPanelSerializer)이 없어 다시 로드하면 창이 닫힌 채로 남음(재개 알림의 'VMA 열기' 로 새 창만 열림).
+- 변경: vma-restore.js 신규(창 키별 .vibe/orch/vma/<키>.json 이름·세션, <키>.jsonl Console 기록 = History 녹화와 같은 종류, 1초 모아 쓰기, 8MB 넘으면 뒤 절반, 복원 최근 4000건, 30일 지난 기록 시작 때 정리). workbench.js: VMA 창 종류 vibeManager.vma, 창 키 VMA_KEY 를 웹뷰 상태에 둠, post() 가 Console 기록과 세션·이름 저장, 되살린 창(opts.panel)은 저장한 이름·세션을 이어받고 웹뷰 첫 메시지 뒤 기록을 다시 보냄(끊긴 실행은 끝 줄, 마지막에 복원 안내 줄), Console 지우기 = 기록 지우기(vma:clear), restoreFree. extension.js: 직렬화 복원 등록, 끝낼 때 기록 쓰기. package.json: onWebviewPanel:vibeManager.vma. 여러 VMA 창은 VS Code 가 창마다 복원을 부르고 창마다 키가 달라 각자 복원.
+- 확인(21:16 실행): node --check 3개 통과, t_vma_restore 25건 통과(VMA 창 3개 각자 복원 포함), t_wb_free CUR_ID 검사 갱신, run_all 198/198 파일 PASS 4767 FAIL 0. 설치본 4개 파일 원본과 같음. 미확인: VS Code 실화면. 이번 판 설치 전에 열려 있던 VMA 창(종류 vibeManager.workbench)은 다음 다시 로드 때 복원 대상 아님. 새 판으로 연 VMA 창부터 복원.
+- 되돌리기: workbench.js, extension.js, package.json 의 .bak_20261203_vmarest(저장소, 설치 폴더), test/t_wb_free.js.bak_20261203_vmarest, vma-restore.js 와 test/t_vma_restore.js 삭제.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMU, VMA Console Ctrl+휠 확대/축소 · VMA 추가 프롬프트 = 진행 중인 작업에 합침, 작업 순서 먼저 보이기, 결론 한 번 (2026-12-03 21:07)
+- 사용자(2026-12-03 20:58~21:03): "VMU, VMA 의 console 창에서 Ctrl+스크롤 시 확대/축소 되도록 해주세요." "VMA에서 프롬프트 추가 시 현재 작업에 추가해서 작업을 진행하고 한번에 결론을 낼 수 있도록 보완해주세요. 지금은 프롬프트 마다 결론을 보여주고 있습니다." "프롬프트를 추가로 입력했을 때 ... 작업순서를 먼저 정리한 다음 정리한 작업순서를 간단하게 먼저 정리해서 보여준 뒤에 작업을 계속 진행하도로 해주세요. 프롬프트를 입력받으면 현재 작업을 잠깐 멈추고 제일 먼저 해야할 액션입니다."
+- 원인(결론이 프롬프트마다 나옴): 응답 중 입력은 안건 판단(prompt-relate)에서 다른 안건이면 대기열로 가서 앞 응답이 끝난 뒤 따로 실행됨. 같은 안건으로 넣을 때도 합쳐 결론을 내라는 지시가 없었음.
+- 변경: workbench.js. Console 안 내용 배율 --cz(#chat>* zoom), Ctrl+휠 10%씩 60~200%, 배율 안내 표시, 창 상태 chatZoom 저장(VMU, VMA 공통). VMA 창(free)은 응답 중 입력을 안건 판단 없이 바로 넣고 AI 에 보내는 글 앞에만 지시(FREE_MERGE_PRE: 제일 먼저 남은 작업 순서를 번호 붙은 짧은 목록으로 보인 뒤 이어서 진행, 앞 결론 따로 없음, 끝에 한 보고)를 붙임. Console 에는 입력한 글만. 입력이 닫혀 대기열에 간 VMA 요청은 drainQueue 가 한 요청으로 묶어 보냄(freeMergeText). prun 을 글을 받는 mkRun 으로 바꿈. VMU 는 종전대로.
+- 확인(21:05 실행): node --check 통과, t_wb_ccview 69건, t_wb_free 61건, t_vq_route(prun 경로 검사 갱신) 통과, run_all 197/197 파일 PASS 4742 FAIL 0. 미확인: VS Code 실화면, 실제 AI Agent 가 추가 지시 직후 작업 순서 목록을 먼저 보이는지(창 다시 로드 뒤 확인).
+- 되돌리기: workbench.js.bak_20261203_czoom, test/t_wb_ccview.js.bak_20261203_czoom, test/t_vq_route.js.bak_20261203_vmamerge, 설치 폴더 workbench.js.bak_20261203_czoom. t_wb_free.js 는 이번 추가 블록(7번) 삭제.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: DMF0049 EditButton:419, InsertRow:1068 의 칸 위치 검사(M_ 현재월 > MEASURE + 1)를 잠금 범위가 있을 때 항상 참으로 해석 (2026-12-03 21:01)
+- 사용자(2026-12-03 21:01): 개선안 20261202064323_SELF_2 승인(VM 자가진단 S16 lockfacts-range-implied-position-guard). 근거 = 입력 key L2|siMain.GetColumnIndex("M_" + nowYYYYMM) > siMain.GetColumnIndex(DefColumns.MEASU(2원자). DMF0049_Sales_ETC_Reports.cs:417 if (GetColumnIndex("M_" + nowYYYYMM) > 0 && GetColumnIndex("M_" + nowYYYYMM) > GetColumnIndex(MEASURE) + 1), 바로 안 :419 siMain.LockRange(iRow, GetColumnIndex(MEASURE) + 1, iRow, GetColumnIndex("M_" + nowYYYYMM) - 1, true). InsertRow:1066, 1068 도 같음. 시작 칸 S = MEASURE + 1,
+- 변경: 전: RAW(clbPlanResult … == "Plan") && RAW(M_현재월 > MEASURE + 1) && RAW(루프 칸 범위 근사). 후: 가운데 원자만 빠짐. 나머지 RAW 2개는 그대로라 평가 결과는 평가 불가 유지. atom() 에서 'X.GetColumnIndex(A) > X.GetColumnIndex(B) + 1' 이고 (1) 지금 잠금 문장(self.line)이 X.LockRange(r, X.GetColumnIndex(B) + 1, r, X.GetColumnIndex(A) - 1, …) 또는 LockRange2 이고 (2) own_if(self.lines, self.line) 이 돌려준 바로 바깥 if 조건의 && 절에 그 원자가 있으며 || 가 없을 때만 TRUE. 공백을 빼고 비교. 시작, 끝 칸이나 컨트롤이 다르면 RAW 유지. else of(DMF0049:423, 1072 쪽)는 잠금 문장의 범위가 달라 접지 않음. 파일 tools/Harness/verify/facts_lockrules.py, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md. 대상 밖 변경 34개(다른 작업).
+- 확인(21:01 실행): 구문 검사 69개 파일 통과, 시험 197/197개 파일 통과(PASS 4734, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 2026-12-03 20:50:54~20:58:07. selftest ALL PASS(156 → 158줄). DMF0049 재생성: 실패 0, 행 수 차이 0, 바뀐 칸 1(COND/COND → COND/COND), RAW 원자 28 → 26. 52화면 재생성: 실패 0, 행 수 차이 0, 바뀐 칸 0. engine_selfcheck PASS(신규 0). lockfacts_scan 묶음 4 → 2(대상 419, 1068 은 2 → 0), L2 95 → 93, 묶음 수 45 → 45. py_compile ok. 로그 .vibe/orc
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/facts_lockrules.py.bak_20261203_self2049, Doc/verify/_checker_defects.md.bak_20261203_self2049, Doc/verify/_ENGINE_MASTER.md.bak_20261203_self2049(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMA 창 Log 탭, History Revision 하위 탭 숨김 · Task Log 줄은 Console 안내 줄로 · 다시 보기는 History 안 (2026-12-03 20:57)
+- 사용자(2026-12-03 20:50~20:52): "VMA 에는 LOG 도 필요 없어 보입니다." "history 중 revision 이 필요한지도 같이 확인해주세요." "네..진행해주세요."
+- 근거: Revision = 화면 ID 기준 파일 사본(FE 페이지 폴더, Doc/gen 의 PKG, 분석 문서, GAP)만 비교. .vibe/history 992건 중 화면 ID 없는 실행 62건은 전부 사본 없음이라 VMA 작업은 Revision 0건이고 VMA 창 Revision 에는 다른 화면 작업 350건만 나옴(20:51 측정). FE, BE Log 는 VMA 에서 이미 숨김이고 VMO 창 Logs 탭으로 넘어감.
+- 변경: workbench.js. VMA 창(FREE)만 Log 탭 단추 hidden, History 의 Revision 하위 탭 hidden(Task 만, histPick 이 Task 로 고정). Log 탭 열기 요청은 Console 로. Task Log 줄(공통 메뉴 git 백업 진행, git 작업 대기와 중단 포함)은 Console 안내 줄로도 보임. Task Log 와 Console 안내 줄을 같이 쓰는 4곳(launchApp say, 결과 줄, AI Agent 대기, 포트 사용 중)은 out() 네 번째 인자 nm 로 표시해 두 번 보이지 않게 함. 예전 로그 다시 보기(replay)는 History 탭 안에 열고 '← Task 목록' 단추로 돌아감. VMU 창은 그대로.
+- 확인(20:56 실행): node --check 통과, t_wb_free 52건 통과(신규 12건), run_all 197/197 파일 PASS 4727 FAIL 0. 설치본 workbench.js 원본과 같음(20:57). 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: workbench.js.bak_20261203_vmalog, test/t_wb_free.js.bak_20261203_vmalog, 설치 폴더 workbench.js.bak_20261203_vmalog.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMA 글자색 = 테마 글자색(어두운 테마 흰색), Console 위 프롬프트 고정 줄, 입출력 상자 글자 10px (2026-12-03 20:49)
+- 사용자(2026-12-03 20:40): "font color 가 아직도 green 계열이네요. 이부분 theme 에 맞도록 변경해주세요. 기본적으로 black theme 에는 whte 를 사용해주세요." "입력한 프롬프트가 scroll 되면 보이지 않습니다. 보이는 console 의 마지막 프롬프트는 항상 고정되어 보이도록 해주세요." "bash 의 in/out edit 의 좌/우 에 box 내에 보이는 글자의 폰트는 더 작게 줄여주세요."
+- 원인: 설치본 workbench.js 가 19:54 판이라 20:32 에 고친 VMA 색, 크기가 20:35 다시 로드 뒤에도 들어가지 않음. 프롬프트 고정은 실행 상자 안 sticky 라 그 실행 상자를 벗어나면 사라짐.
+- 변경: workbench.js. VMA 창 글자색 변수 --vmafg = 테마 글자색, vscode-dark, 고대비 어두운 테마 = #fff. Console, 프롬프트, 입출력 상자, 통과 글자에 적용. Bash IN/OUT, Edit 좌우 상자 11px → 10px, IN/OUT 표시 9px. 실행 상자 안 sticky 를 빼고 Console 첫 자식 #ccPin(높이 0 sticky)에 위로 올라간 프롬프트 중 마지막 것을 보임. 누르면 펼침, 두 번 누르면 그 프롬프트로 이동. VMU 창에도 고정 줄 적용.
+- 확인(20:48 실행): node --check 통과, t_wb_vma_style 통과(4건 추가), t_wb_ccview 62건 통과(고정 줄 6건), run_all 197/197 파일 PASS 4716 FAIL 0. 설치본 workbench.js, extension.js 원본과 같음(20:49). 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: workbench.js.bak_20261203_vmafg, test/t_wb_ccview.js.bak_20261203_vmafg, 설치 폴더 workbench.js.bak_20261203_vmafg, extension.js.bak_20261203_vmafg.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: DMF0043 EditButton:198, 204 의 usrHis.Checked == false 를 조회 파라미터 값(his) 비교로 해석 (2026-12-03 20:48)
+- 사용자(2026-12-03 20:48): 개선안 20261202064323_SELF 승인(VM 자가진단 S16 lockfacts-checkbox-search-param). 근거 = 입력 key L2|usrHis.Checked == false(2원자). DMF0043_Contribute_Main.cs:193 if (usrHis.Checked == false) 안에서 196 SwitchLock, 198 LockColumn, 204 LockRange 실행. 같은 파일 :294 request.Parameters["p_his"] = (usrHis.Checked == true) ? "Y" : "N" (p_his 대입 1곳). TO-BE 조회도 his 를 보냄: nscm-fe/features/master/src/pages/contribute-main/types.ts:65 his: 'Y' | 'N', useContributeMainStore.ts:82. 평가기 SRCH 는 조회 요청 본문 키로 찾음
+- 변경: 전: RAW(usrHis.Checked == false). 후: SRCH(his)=="N". facts_lockrules.py atom() 에서 'X.Checked == true|false'(식 == true/false 공통 처리보다 앞) 이고 같은 파일 주석 뗀 줄에 .Parameters["p_<k>"] = (X.Checked == true) ? "<값1>" : "<값2>" 대입이 1종일 때만 SRCH(k)==<해당 값>. 대입이 0종이거나 2종 이상이거나 삼항 모양이 다르면 종전 RAW. 조건을 거짓으로 접거나 부정형을 덧붙이지 않음. 근거: 원문은 usrHis 가 켜져 있으면 SwitchLock 도 실행하지 않아 전체 잠금 상태인데 평가기 기본은 편집 가능임. 값 상수를 N 하나만 두면 his='Y' 조회는 condeval 의 상수 집합 검사(srchLits)로 평가 불가로 남음. DMF0003, DMF0021, DMF0035 의 chkColor.Checked 는 조건에 맞는 . 파일 tools/Harness/verify/facts_lockrules.py, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md. 대상 밖 변경 33개(다른 작업).
+- 확인(20:48 실행): 구문 검사 69개 파일 통과, 시험 197/197개 파일 통과(PASS 4716, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 20:39:48 시작. 반영 전 selftest ALL PASS, lockfacts_scan L2 97, 묶음 46, usrHis 묶음 2. 반영 뒤 20:42 selftest ALL PASS(T831 2건 추가), 20:43 regen-compare 실패 0, 행 수 차이 0, 바뀐 칸 DMF0043 20(11+9), 20:44 lockfacts_scan L2 95, 묶음 45, usrHis 0, 20:45 engine_selfcheck PASS
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/facts_lockrules.py.bak_20261203_self2036, Doc/verify/_checker_defects.md.bak_20261203_self2036, Doc/verify/_ENGINE_MASTER.md.bak_20261203_self2036(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: DMF0082 셀 변경 이벤트(spdMain_Changed) 바뀐 칸 검사 예외 행 추가 (2026-12-03 20:26)
+- 사용자(2026-12-03 20:26): 개선안 20261202131427_SELF 승인(VM 자가진단 S16 L2|sColName == "MEASURE"). 근거 = 입력 key L2|sColName == "MEASURE"(DMF0082 spdMain_Changed:5657). DMF0082_FcstNPrice_Mgmt.cs:5537 spdMain_Changed, :5553 case CellsUpdated, :5555 sColName = siMain.GetColumnTag(e.Column), :5624, :5648 바뀐 칸 CURRENCY·MEASURE 검사, :5657 LockRange2. 기존 8·21행(ComboSelChange e.Column = 사용자가 방금 바꾼 칸)과 같은 종류. 같은 문장 원자 sColName == "CURRENCY" 1건, switch (e.Type) CellsUpdated 1건(2026-12-01 14:29 스캔)도 같은 원인. T827
+- 변경: 변경 전: L2 sColName == "MEASURE" 2건, sColName == "CURRENCY" 1건, switch (e.Type) CellsUpdated 1건 미해석. 변경 후: 행 추가 → DMF0082,spdMain_Changed:\d+,"^(?:sColName == ""(?:CURRENCY|MEASURE)""|switch \(e\.Type\) case FarPoint\.Win\.Spread\.Model\.SheetDataModelEventType\.CellsUpdated:)$","셀 변경 이벤트의 바뀐 칸 검사(sColName = GetColumnTag(e.Column), e.Type = CellsUpdated, DMF0082_FcstNPrice_Mgmt.cs:5537~5657) · 조회 뒤 화면 값으로 평가 재료 없음",<date 실행값>,VMO 원문 확인. T827 행과 ENGINE_MASTER 1줄. 파일 tools/Harness/rules/lockfacts_scan_ignore.csv, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md. 대상 밖 변경 7개(다른 작업).
+- 확인(20:26 실행): 구문 검사 69개 파일 통과, 시험 196/196개 파일 통과(PASS 4695, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 20:21 반영 전 lockfacts_scan: 52화면 · L1 34 · L2 101 · L3 22 · L4 2 · L5 0 · L6 0 · 묶음 49개 · 예외 792 → 2026-12-03 20:23 반영 뒤: 52화면 · L1 34 · L2 97 · L3 22 · L4 2 · L5 0 · L6 0 · 묶음 46개 · 예외 796. lockfacts_scan --selftest ALL PASS(20:23:53)
+- 미확인: 반영 뒤 확인 1건: 3) engine_selfcheck.py PASS.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/rules/lockfacts_scan_ignore.csv.bak_20261203_self2018, Doc/verify/_checker_defects.md.bak_20261203_self2018, Doc/verify/_ENGINE_MASTER.md.bak_20261203_self2018(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: roundtrip.json, gate6_assets.json 재생성(기대값을 대상 변경분으로 다시 잡음) (2026-12-03 20:22)
+- 사용자(2026-12-03 20:22): 개선안 20261203201711_SELF 승인(VM 자가진단 FU FU|20261202223649_SELF). 근거 = Doc/vm_multi_project/p3/roundtrip.json measuredAt 2026-12-02T22:30:38 files 564, gate6_assets.json totals.roundtrip_missing_asset_file 39, compared 280. 12-03 20:01:28 같은 규칙으로 재생성했을 때 files 603, missing_asset_file 2(asset_class.csv 미등록 새 파일 2건). 생성 스크립트 %TEMP%/rt_build_20261203123304/rt_build.py(12-03 20:01, 15600 바이트) 남아 있음. 규칙 Doc/vm_multi_project/p3/inherit_format.md 8절, vibe_merge.merge, 우선순위 
+- 변경: roundtrip.json files 564 → 603, gate6 roundtrip_missing_asset_file 39 → 2. 남는 2건(fe_gate_scan_ignore.csv, vmo_work_fegate.md)은 asset_class.csv 등록 건으로 따로 처리하고 이 안에서 고치지 않음. asset_class.csv, baseline.json, manifest.json, base/, layers/ 는 읽기만 함.. 파일 Doc/vm_multi_project/p3/roundtrip.json, Doc/vm_multi_project/p3/gate6_assets.json. 대상 밖 변경 4개(다른 작업).
+- 확인(20:22 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전(2026-12-03 20:21:19) roundtrip.json files 564, gate6 roundtrip_missing_asset_file 39 → 반영 뒤(20:21:45) files 603, missing_asset_file 2. 실행 출력: roundtrip files 603 chosenSame 573 diff 30 missing 0 stale 30 extra 0 chosenBy rows 5, text-BASE-TPL 23, whole-BASE 61, whole-PROJECT 514. gate6 verdict 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p3/roundtrip.json.bak_20261203_self2019, Doc/vm_multi_project/p3/gate6_assets.json.bak_20261203_self2019(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: BASE-TPL 파일 초안 2개가 원문 변경 뒤 갱신 안 됨 (2026-12-03 20:21)
+- 사용자(2026-12-03 20:21): 개선안 20261203152633_SELF 승인(VM 자가진단 FU FU|20261202221533_SELF). 근거 = 15:22 make_tpl_draft.py --verify 21/23. FAIL 파일은 tools/Harness/rules/improve_discover_ignore.csv(원문 aa694993ddd3, 초안 17357fc589b4)와 tools/Harness/rules/vmo_work_areas.csv(원문 26b8483b4668, 초안 04becace5675)
+- 변경: 초안 sha256 불일치 2개 → make_tpl_draft.py 재생성으로 23/23. 파일 없음. 대상 밖 변경 2개(다른 작업).
+- 바꾸지 않은 대상 3개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(20:21 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-03 20:21:14 make_tpl_draft.py --verify. 반영 전 23/23 RESULT PASS → 반영 뒤 23/23 RESULT PASS(편집 없음). 개선안 근거 15:22 21/23 FAIL 은 19:23:53 재생성(manifest_tpl.json created 2026-12-03 19:23:53, 초안 2개 수정 시각 19:23:53)으로 이미 해소됨
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 기간 비교 조건 해석을 양변 출처 함수 1개와 잠그는 칸 판정 함수 1개로 모음(T738, T746, T765 줄기) (2026-12-03 20:11)
+- 사용자(2026-12-03 20:11): 개선안 20261201181728_SELF_2 승인(VM 자가진단  ). 근거 = facts_lockrules.py:213~222, 610~627, 640~653, 689~709, 805~817. condeval.ts:22~25, 73~99. SpreadInfo.cs:6921~6929, 6977~6987, 7056~7079. DMF0020_SalesFuturePrice.cs:964~1002, DMF0020_GET_SPREAD_TITLE.csv M_ 8자리 28행, W_ 8자리 140행. DMF0042_3_BizPlan.cs:677~682, DMF0042_1_BizPlan.cs:651~656, DMF0042_BizPlan.cs:675~680. SSP0060_ShipmentPlan.cs:2770~2789 · 진단 사다리 묶음 L3|edits|facts_lockrules.py
+- 변경: 변경 전: 비교 모양마다 정규식과 전용 함수. 변경 후: (1) locks_one_col(변수) 1개. lock_sig 로 뽑은 잠금 칸 인자가 모두 그 변수일 때만 참. LockColumn2(3인자), LockRange2(5인자)도 lock_sig 로 판정함. week_monday_lock 의 같은 행 변수 조건과 var_tag_is_locked_col 의 GetColumnTag 갈래 조건은 그대로 지킴. var_tag_is_locked_col 의 Columns[j].Tag 갈래는 지금 푸는 문장의 결과를 바꾸지 않음. (2) period_side(식) 1개가 양변을 (출처, 접두, 자릿수, 자른 범위)로 돌려줌. 출처 = 잠그는 칸 이름(Replace, Substring 포함), 이번 주 월요일, 오늘(DateTime.Now.Year), 조회 요청 날짜, 같은 행 칸 값(CONFIRM_DAY). 대입 2개 이상, ref, out, GetColumnTag(iCol + 1), Get. 파일 tools/Harness/verify/facts_lockrules.py, tools/E2E/lib/condeval.ts, tools/E2E/lib/condeval.selftest.js, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md. 대상 밖 변경 50개(다른 작업).
+- 확인(20:11 실행): 구문 검사 69개 파일 통과, 시험 195/195개 파일 통과(PASS 4683, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: facts_lockrules --selftest ALL PASS → ALL PASS(2026-12-03 19:58 → 20:08:59). condeval.selftest 73/73 → 100/100(20:08:59). py_compile, node --check 통과. lockfacts_scan --regen-compare 20:08:25: 52화면 실패 0, 행 수 차이 0, 바뀐 화면 DMF0020, DMF0042, SSP0060, RAW 원자 868 → 859. 재생성으로 Doc/asisfacts/screens 52화면 loc
+- 미확인: 반영 뒤 확인 1건: 5) engine_selfcheck.py PASS(반영 전 미측정). TO-BE DMF0020 M_ 칸 이름 자릿수를 최신 DB 원문에서 확인한 뒤 반영하고, 확인하지 못하면 1002 는 RAW 로 둠.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/facts_lockrules.py.bak_20261203_self1956, tools/E2E/lib/condeval.ts.bak_20261203_self1956, tools/E2E/lib/condeval.selftest.js.bak_20261203_self1956, Doc/verify/_checker_defects.md.bak_20261203_self1956, Doc/verify/_ENGINE_MASTER.md.bak_20261203_self1956(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: SCP0005 팝업 크게 조절 뒤 리사이즈 핸들을 Wijmo 평가판 안내가 덮을 때 숨기고 다시 재고 그 밖의 요소가 덮으면 ERROR 로 남김 (2026-12-03 20:01)
+- 사용자(2026-12-03 20:01): 개선안 20261203190021_SELF 승인(VM 자가진단 FU FU|20261201015107_SELF_2). 근거 = Doc/verify/SCP0005/verify_ledger.csv EG-0ccbaafd, EG-8f15347c, EG-c84c4ce0, EG-e9ebf3d5 가 실행마다 NA ↔ PASS 로 바뀜. 12-03 16:57 근거 '그 자리 맨 위 div. · 조상 [] · 핸들 1번째 아래에 가려짐'. 18:17 측정(18:00 반영 세션 수정본) 근거 'Wijmo 평가판 안내(시험 환경 표시)가 핸들을 덮어 숨기고 잼'으로 4행 PASS. 그 수정은 18:30 되돌림으로 지금 spec 에 없음(resizeChecked 0건). 18:51 반영 세션 로그 168, 170행에 같은 수정 내용 있음. tools/E2E/lib/popupprobe.ts:348 resizePopup 는 핸들을 못 찾으면 null 만 돌
+- 변경: 변경 전: checkLayout 의 RESIZE_W, RESIZE_MAX, RESIZE_MIN 이 resizePopup 결과가 null 이면 '리사이즈 핸들 없음'으로 NA 기록. 변경 후: resizeChecked(p, dlg, dx, dy) 추가. resizePopup 이 null 이면 팝업 오른쪽 아래 핸들 자리의 elementsFromPoint 를 읽음. 맨 위 요소가 wijmo, grapecity, mescius 문구면 data-e2e-wjeval-hidden 을 달고 숨긴 뒤 다시 조절하고, 근거에 'Wijmo 평가판 안내(시험 환경 표시)가 핸들을 덮어 숨기고 잼'을 붙임. 그 밖의 요소가 핸들을 덮으면 NA 대신 ERROR '[측정 실패] 핸들이 다른 요소 아래에 있음'과 그 요소 태그, 부모 정보를 남김. RESIZE_MIN 은 같은 핸들로 크게 조절이 성공했는데 축소 때 핸들을 못 찾으면 ERROR. 반영 세션 안에서는 row_run, eg_chain 같은 화면 측. 파일 Doc/e2e/specs/eg_popup.spec.ts. 대상 밖 변경 14개(다른 작업).
+- 확인(20:01 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-03 19:59:00 반영 전 측정: resizeChecked 0, data-e2e-wjeval-hidden 0, tsc 출력 0줄. 2026-12-03 20:00:28 반영 뒤 측정: resizeChecked 0 → 4, data-e2e-wjeval-hidden 0 → 1, tsc 출력 0줄, 종료 코드 0(TSC_EXIT0). git diff --stat: 1 file, 51 insertions, 10 deletions
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/e2e/specs/eg_popup.spec.ts.bak_20261203_self1956(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: NSCM 값 없는 quick 12행 분류 BASE-TPL → BASE (2026-12-03 20:00)
+- 사용자(2026-12-03 20:00): 개선안 20261203152630_SELF 승인(VM 자가진단 FU FU|20261202221533_SELF). 근거 = make_rows_draft.py 15:21:55 quick 변수 0개 행 12. 행 글자는 메뉴 이름, S7.probe·S1.recondash·S2.probe 같은 작업 ID, tools/TobeFacts/tobefacts.json·harness.json·e2e.config.json·env.json·00_ENV.md·10_RULES_KEEP.md·.env.asis·asisfacts.json 경로뿐임. .env.asis 는 tools 아래 VM, 하네스 코드 281개 파일이 고정 이름으로 씀. 플랜 439줄은 기술 낱말 0곳이면 BASE 후보
+- 변경: Q050, Q051, Q053, Q057, Q074, Q075, Q076, Q077, Q091, Q092, Q093, Q095 class BASE-TPL → BASE, 계층 파일 행 이동, make_rows_draft.py EXPECT quick 25 → 13, 전체 120 → 108. 파일 Doc/vm_multi_project/p0/asset_class.csv, Doc/vm_multi_project/p3/layers/quick/rows_BASE-TPL.json, Doc/vm_multi_project/p3/layers/quick/rows_BASE.json, Doc/vm_multi_project/p3/tpl_draft/rows/make_rows_draft.py. 대상 밖 변경 11개(다른 작업).
+- 확인(20:00 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-03 19:58:44 → 19:59:57. make_rows_draft.py 반영 전 quick 변수 0개 행 12, 120/120 PASS → 반영 뒤 '행 수 108 (기대 108)', 'quick 행 13, 변수 있는 행 13, 자리표시 43, 변수 0개 행 0', '합친 결과 = 원문 행 글자 일치 108/108', 'RESULT PASS'. vibe_merge --compare 반영 전후 'files 603 entries 1208 diffCount 0', 'rows entries 5 jsPySame 5 ori
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p0/asset_class.csv.bak_20261203_self1956, Doc/vm_multi_project/p3/layers/quick/rows_BASE-TPL.json.bak_20261203_self1956, Doc/vm_multi_project/p3/layers/quick/rows_BASE.json.bak_20261203_self1956, Doc/vm_multi_project/p3/tpl_draft/rows/make_rows_draft.py.bak_20261203_self1956(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 게이트 5 code_same_as_p0 확인 기준 갱신 (2026-12-03 20:00)
+- 사용자(2026-12-03 20:00): 개선안 20261203135609_SELF 승인(VM 자가진단 FU FU|20261202160031_SELF). 근거 = Doc/vm_multi_project/p1/gate5_ledger.json code_same_as_p0 가 tools/Harness/verify/ledger.py p0_sha256 ce9e89aa… 와 비교함. 이번 --out 추가로 ledger.py 해시가 바뀜
+- 변경: P0 코드 해시 비교 → 생성 행 비교만으로 판정(또는 P0 기준 해시를 이번 판으로 갱신). 파일 Doc/vm_multi_project/p1/gate5_ledger.json. 대상 밖 변경 14개(다른 작업).
+- 확인(20:00 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-03 19:58:33 반영 전: row_diff_total 0, ledger.py 지금 해시 0d578620f1e4… 와 P0 기준 해시 ce9e89aaae5a… 가 달라 same false. 2026-12-03 19:59:24 반영 뒤: row_diff_total 0. JSON 파싱 성공. ledger.py p0_sha256 = 지금 해시라 same True. pass True
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p1/gate5_ledger.json.bak_20261203_self1956(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: make_tpl_draft.py 기준 파일 개수가 rows/ 폴더, __pycache__, 반영 백업(.bak_*)까지 세어 RESULT FAIL (2026-12-03 20:00)
+- 사용자(2026-12-03 20:00): 개선안 20261203193349_SELF 승인(VM 자가진단 FU FU|20261202215905_SELF). 근거 = make_tpl_draft.py:201-206 의 os.walk(HERE) 가 하위 폴더 전체와 이름에 .bak_ 가 들어간 파일을 셈. 216줄 good 조건은 len(on_disk) == len(got). 19:23:33 실측 '기준 파일 36' 대 manifest 23. 차이 13 = rows/ 11개 + __pycache__/make_tpl_draft.cpython-311.pyc 1개 + make_tpl_draft.py.bak_20261203_self1921 1개. 1차 반영에서 rows, __pycache__ 만 뺀 결과 '기준 파일 24' 로 남음. VMO 는 반영할 때마다 같은 폴더에 make_tpl_draft.py.bak_<태그> 를 새로 만듦 (반영 실패한 20261203090803_SELF
+- 변경: 201~206줄 on_disk 수집에서 os.walk 의 _d 에서 '__pycache__' 와 'rows' 폴더(HERE 바로 아래)를 제거하고(_d[:] = [...]), 파일 이름에 '.bak_' 가 들어간 파일을 건너뜀. 기준 파일 36 → 23, RESULT FAIL → PASS. 파일 Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py. 대상 밖 변경 12개(다른 작업).
+- 확인(20:00 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: python -u Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py --verify : 반영 전 19:59:33 '기준 파일 39' RESULT FAIL → 반영 뒤 19:59:40 '기준 파일 23' RESULT PASS(목록 일치 True, sha256 23/23). python -m py_compile COMPILE_OK
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py.bak_20261203_self1959(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: vibe-ctx.js rulesDir 기본 'rules' 표기 정리 (2026-12-03 19:59)
+- 사용자(2026-12-03 19:59): 개선안 20261203133803_SELF 승인(VM 자가진단 FU FU|20261202120659_SELF). 근거 = tools/VibeManager/vibe-ctx.js:9 주석 'rulesDir 기본 'rules' = package.json 기본값 그대로', 180행 val('rulesDir', 'rules', t('Harness/rules'))
+- 변경: 주석의 기본값 'rules' → 'tools/Harness/rules'. 180행 두 번째 인자의 뜻(project.json 키인지 기본값인지) 확인 뒤 결정. 파일 tools/VibeManager/vibe-ctx.js. 대상 밖 변경 8개(다른 작업).
+- 바꾸지 않은 대상 3개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(19:59 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 5개 파일 통과, 시험 3개 통과(2.7초), 문장 규칙 위반 0 · 3.8초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-03 19:58:59 반영 전: rulesDir=C:\Projects\NSCM\tools\Harness\rules, doc_style 'vibe-ctx.js | 문장 6 | 위반 0 |'. 2026-12-03 19:59:11 반영 뒤: node --check vibe-ctx.js SYNTAX_OK, rulesDir=C:\Projects\NSCM\tools\Harness\rules(두 경우 같음), doc_style 'vibe-ctx.js | 문장 6 | 위반 0 |'(0 → 0), node tools/VibeManag
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/vibe-ctx.js.bak_20261203_self1956(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: BASE-TPL 계층 사본이 improve_discover_ignore.csv 13:04:54 변경을 반영하지 못함 (2026-12-03 19:59)
+- 사용자(2026-12-03 19:59): 개선안 20261203151457_SELF 승인(VM 자가진단 FU FU|20261203123302_SELF). 근거 = 15:09:51 왕복 재측정에서 tools/Harness/rules/improve_discover_ignore.csv 가 text-BASE-TPL False, whole-PROJECT True. 파일 수정 13:04:54, Doc/vm_multi_project/p3/tpl_draft/manifest_tpl.json 수정 09:00:16. 12:28:55 측정 때는 일치함
+- 변경: improve_discover_ignore.csv 의 BASE-TPL 사본을 현재 원문(1859 bytes)에서 다시 만듦. 파일 없음. 대상 밖 변경 8개(다른 작업).
+- 바꾸지 않은 대상 1개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(19:59 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-03 19:58:46 rt_build.py 실행: diffCount 30, improve_discover_ignore.csv BASE-TPL True. 반영 전 → 반영 뒤 = 편집 없음(30 → 30). cmp 원문 tools/Harness/rules/improve_discover_ignore.csv(3104 bytes, 17:16:50) ↔ tpl_draft 사본(3104 bytes, 19:23:53) 바이트 일치. manifest_tpl.json 항목 sha256 a8c38ddc…dd66, bytes 3104 원
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 플랜 문서 40줄 'quick.json 5그룹 98항목' 도 실측 100항목으로 갱신 (2026-12-03 19:58)
+- 사용자(2026-12-03 19:58): 개선안 20261203123152_SELF 승인(VM 자가진단 FU FU|20261202121904_SELF). 근거 = Doc/VM_MULTI_PROJECT_PLAN_20261202.md 40줄 'steps.json 10단계, quick.json 5그룹 98항목'. 12:27 실측 quick.json 5그룹 100항목
+- 변경: quick.json 5그룹 98항목 → quick.json 5그룹 100항목. 파일 Doc/VM_MULTI_PROJECT_PLAN_20261202.md. 대상 밖 변경 5개(다른 작업).
+- 확인(19:58 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 19:58:00 반영 전 'groups 5 items 100', 'L40 [quick.json 5그룹 98항목]' → 19:58:38 반영 뒤 'items 100', 'L40 [100] match True'
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 잘린 가드는 actions.csv 조각 구조를 두고 잘린 조각만 원문 조건으로 채움(중괄호 없는 if, else if 앞 갈래 부정이 빠지던 처리 제거) (2026-12-03 19:55)
+- 사용자(2026-12-03 19:55): 개선안 20261201181728_SELF 승인(VM 자가진단  ). 근거 = facts_lockrules.py:480~553, 1104~1113, 1619, 1192. Actions.cs:65~68, 179. DMF0042_3_BizPlan.cs:1409~1410, 1469~1470. DMF0044_Sales_Reports.cs:331~363. DMF0005_SaleSite_PjtModelMapping.cs:801~807. 모의: 잘린 조각 235개 중 원문 조건 1개로 정해짐 232, 후보 2개 3(DMF0003_MktFcst spdMain_ComboSelChange:3573, 3588, 3598) · 진단 사다리 묶음 L3|edits|facts_lockrules.py
+- 변경: 변경 전: guard() 가 '…' 를 보면 source_guard 결과로 가드 전체를 바꿈. 변경 후: 함수 1개 full_guard(key, guard, line) 가 actions.csv 조각의 개수, 순서, if 와 else of 구분을 그대로 두고 '…' 로 끝난 조각만 채움. 채우는 값 = 잠금 문장이 든 메서드 안, 그 줄 앞의 if, else if 조건 중 공백을 뗀 앞부분이 같은 것. 서로 다른 조건이 2개 이상이면 그 줄을 감싸는 source_guard 조각 중 앞부분이 같은 것 1개를 쓰고, 그래도 정하지 못하면 그 조각만 RAW(잘린 조건)로 둠. 쓰는 곳: guard(), flow_guards(:1619), same_lock_branches(:1192). actions.csv 에 가드가 없는 줄(member_returns, ctx_bool, bool_var, Insert 본문 판정, list_starts, last_assign_sure)은 source_guar. 파일 tools/Harness/verify/facts_lockrules.py, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md. 대상 밖 변경 59개(다른 작업).
+- 확인(19:55 실행): 구문 검사 69개 파일 통과, 시험 195/195개 파일 통과(PASS 4681, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 2회 다시 잼. 개선안 확인: 2026-12-03 19:40 → 19:49. selftest 133 PASS → 145 PASS, ALL PASS. py_compile OK. regen-compare 52화면 실패 0, 행 수 차이 0, 조건 바뀐 문장 67건 모두 지정 10화면. v2 기대 행 0 → 5, 0 → 3, 0 → 3, DMF0005 806 없음 → 있음, DMF0021 1096 FALSE 시작. engine_selfcheck --selftest 10/10 OK, 전체 실행은 VMO 게이트
+- 미확인: 반영 뒤 확인 1건: 4) engine_selfcheck.py PASS(반영 전 미측정).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/facts_lockrules.py.bak_20261203_self1935, Doc/verify/_checker_defects.md.bak_20261203_self1935, Doc/verify/_ENGINE_MASTER.md.bak_20261203_self1935(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: user_rules, user_checks 계층 분리 판이 지금 원문과 다름 (2026-12-03 19:43)
+- 사용자(2026-12-03 19:43): 개선안 20261203113629_SELF 승인(VM 자가진단 FU FU|20261202205151_SELF). 근거 = node Doc/vm_multi_project/p3/layers/user_rules/split.js --check 11:34 출력 same:false, rows 367, src_rows 386. user_checks 원문 49행 vs 분리 판 46행
+- 변경: 분리 판 367행, 46행 → 원문 386행, 49행 다시 분리(R368~R386, U47~U49 PROJECT 등록) 후 manifest.row_gaps 갱신. 파일 Doc/vm_multi_project/p3/manifest.json. 대상 밖 변경 20개(다른 작업).
+- 확인(19:43 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 19:41:29 user_rules same:false 367/386, user_checks same:false 46/49 → 반영 뒤 19:42:37 user_rules same:true 386/386 sha256 c5cffaad3f4f, user_checks same:true 49/49 sha256 ed594b4c0630. manifest.json JSON 읽기 확인, CR 0
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: asset_class.csv 합본에 rules_hooks.csv 재분류 91행 반영 여부 확인 (2026-12-03 19:41)
+- 사용자(2026-12-03 19:41): 개선안 20261203110756_SELF 승인(VM 자가진단 FU FU|20261202124030_SELF). 근거 = rules_hooks.csv 91행 class 변경(2026-12-03 10:51), asset_class.csv 는 같은 묶음 다른 안이 수정 중이라 미확인
+- 변경: 부분 파일 분류 ↔ 합본 분류 차이 0. 파일 Doc/vm_multi_project/p0/asset_class.csv. 대상 밖 변경 5개(다른 작업).
+- 확인(19:41 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-03 19:40:22 반영 전: 'class diff 27', 다른 칸 차이 evidence 91, method 90, confirm 56, pack 20, asis_dep 4 → 2026-12-03 19:41:04 반영 뒤: 'class diff 0 []', 'missing in merged 0', 'extra in merged 0', 'other col diff {pack: 1, evidence: 1, confirm: 1}'(HR045 1행). diff bak_20261203_self1940 대비 바뀐 줄 90, 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p0/asset_class.csv.bak_20261203_self1940(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: REPORT.md 걸린 시간 표의 항목 16 행 '다시 반영 중' 갱신 (2026-12-03 19:41)
+- 사용자(2026-12-03 19:41): 개선안 20261203113622_SELF 승인(VM 자가진단 FU FU|20261202202726_SELF). 근거 = REPORT.md 108줄(반영 뒤 기준 110줄) '20261202194314_SELF 로 다시 반영 중'. changed_outside.md, git_same.md 는 19:46:32~19:47:56 측정 끝남
+- 변경: '다시 반영 중' → 20261202194314_SELF 반영 끝 시각과 소요(proposals json applyStartMs, appliedMs). 파일 Doc/vm_multi_project/p2/REPORT.md. 대상 밖 변경 2개(다른 작업).
+- 확인(19:41 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-03 19:40:32 반영 전 '반영 중' 2건(45줄, 110줄) → 19:40:44 반영 뒤 1건(45줄). 110줄을 '다시 반영, 6.1분(19:44:35~19:50:42) 끝'으로 고침. 출처 = .vibe/orch/proposals/20261202194314_SELF.json applyStartMs 1796208275567(2026-12-02 19:44:35.567), appliedMs 1796208642926(19:50:42.926), status applied
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p2/REPORT.md.bak_20261203_self1940(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 부분표 rules_hooks.csv HR045 행 method 칸에 합본과 같은 유지 근거 반영 (2026-12-03 19:40)
+- 사용자(2026-12-03 19:40): 개선안 20261203110747_SELF 승인(VM 자가진단 FU FU|20261202213330_SELF). 근거 = asset_class.csv 560행 method 칸만 근거를 덧붙임. 부분표 asset_class_parts/rules_hooks.csv 46행은 같은 묶음의 다른 개선안(문서류 91행 AI 검토)이 고치고 있어 이번에 고치지 않음. 합본을 부분표에서 다시 만들면 이번 근거가 사라짐
+- 변경: HR045 method 칸 근거 없음 → asset_class.csv 560행 method 칸과 같은 문장. 파일 Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv. 대상 밖 변경 1개(다른 작업).
+- 확인(19:40 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: python -c (csv 비교) 2026-12-03 19:39:33 반영 전 'same False' → 19:39:45 반영 뒤 'same True', 'rows 510 HR045 1 1', 'CR 511 LF 511'
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv.bak_20261203_self1935(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: inherit_format.md 7절 tobe_rule_registry.csv 늘어난 1행 출처 미확인 문구 갱신 (2026-12-03 19:39)
+- 사용자(2026-12-03 19:39): 개선안 20261203110743_SELF 승인(VM 자가진단 FU FU|20261202213330_SELF). 근거 = Doc/vm_multi_project/p3/inherit_format.md 106행 '늘어난 1행의 출처는 미확인'. 2026-12-03 10:36 집합 차이 = HR045(part 3 rules_hooks.csv, PROJECT)
+- 변경: '늘어난 1행의 출처는 미확인' → '늘어난 1행 = HR045(부분표 3 파일 단위 행, PROJECT). 원문 rule_id 357행과 별개라 유지'. 파일 없음. 대상 밖 변경 1개(다른 작업).
+- 바꾸지 않은 대상 1개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(19:39 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-03 19:39 grep -c '출처는 미확인' Doc/vm_multi_project/p3/inherit_format.md 출력 0. 반영 전 → 반영 뒤 = 이번 실행 전에 이미 0건(파일 편집 안 함) → 0건. Grep 결과 tobe_rule_registry 줄 53, 97, 108행 3건이고 '미확인' 문구 없음
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: asset_class.csv 합본에 rules_hooks.csv 재분류 91행 반영 여부 확인 (2026-12-03 19:33)
+- 사용자(2026-12-03 19:33): 개선안 20261203110756_SELF 되돌리기 실행.
+- 복원: Doc/vm_multi_project/p0/asset_class.csv. 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: REPORT.md 걸린 시간 표의 항목 16 행 '다시 반영 중' 갱신 (2026-12-03 19:33)
+- 사용자(2026-12-03 19:33): 개선안 20261203113622_SELF 되돌리기 실행.
+- 복원: Doc/vm_multi_project/p2/REPORT.md. 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 부분표 rules_hooks.csv HR045 행 method 칸에 합본과 같은 유지 근거 반영 (2026-12-03 19:33)
+- 사용자(2026-12-03 19:33): 개선안 20261203110747_SELF 되돌리기 실행.
+- 복원: Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv. 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: inherit_format.md 7절 tobe_rule_registry.csv 늘어난 1행 출처 미확인 문구 갱신 (2026-12-03 19:33)
+- 사용자(2026-12-03 19:33): 개선안 20261203110743_SELF 되돌리기 실행.
+- 복원: Doc/vm_multi_project/p3/inherit_format.md. 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: asset_class.csv 합본에 rules_hooks.csv 재분류 91행 반영 여부 확인 (2026-12-03 19:25)
+- 사용자(2026-12-03 19:25): 개선안 20261203110756_SELF 승인(VM 자가진단 FU FU|20261202124030_SELF). 근거 = rules_hooks.csv 91행 class 변경(2026-12-03 10:51), asset_class.csv 는 같은 묶음 다른 안이 수정 중이라 미확인
+- 변경: 부분 파일 분류 ↔ 합본 분류 차이 0. 파일 Doc/vm_multi_project/p0/asset_class.csv. 대상 밖 변경 6개(다른 작업).
+- 확인(19:25 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-03 19:24:48 반영 전: cmp_ac.py 출력 'class diff 27', 칸별 차이 evidence 91, method 90, confirm 56, pack 20, asis_dep 4. 19:25:11 sync_ac.py apply 출력 'rows to change 91', 'written'. 반영 뒤 cmp_ac.py 출력 'class diff 0', 'missing 0', 'extra 0', 9개 칸 차이 0. sync_ac.py 다시 실행 'rows to change 0'. diff_bak.py: 백
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p0/asset_class.csv.bak_20261203_self1924(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: REPORT.md 걸린 시간 표의 항목 16 행 '다시 반영 중' 갱신 (2026-12-03 19:25)
+- 사용자(2026-12-03 19:25): 개선안 20261203113622_SELF 승인(VM 자가진단 FU FU|20261202202726_SELF). 근거 = REPORT.md 108줄(반영 뒤 기준 110줄) '20261202194314_SELF 로 다시 반영 중'. changed_outside.md, git_same.md 는 19:46:32~19:47:56 측정 끝남
+- 변경: '다시 반영 중' → 20261202194314_SELF 반영 끝 시각과 소요(proposals json applyStartMs, appliedMs). 파일 Doc/vm_multi_project/p2/REPORT.md. 대상 밖 변경 5개(다른 작업).
+- 확인(19:25 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: grep -c '반영 중' REPORT.md: 반영 전 2 → 반영 뒤 1(남은 줄 45 거절 조건). 개선안 20261202194314_SELF.json status applied, applyStartMs 1796208275567(2026-12-02 19:44:35), appliedMs 1796208642926(19:50:42), 소요 367.4초 = 6.1분. 줄 끝 LF 110 줄, CR 0(HEAD 도 CR 0). 측정 2026-12-03 19:24:46, 19:24:56
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p2/REPORT.md.bak_20261203_self1924(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 부분표 rules_hooks.csv HR045 행 method 칸에 합본과 같은 유지 근거 반영 (2026-12-03 19:25)
+- 사용자(2026-12-03 19:25): 개선안 20261203110747_SELF 승인(VM 자가진단 FU FU|20261202213330_SELF). 근거 = asset_class.csv 560행 method 칸만 근거를 덧붙임. 부분표 asset_class_parts/rules_hooks.csv 46행은 같은 묶음의 다른 개선안(문서류 91행 AI 검토)이 고치고 있어 이번에 고치지 않음. 합본을 부분표에서 다시 만들면 이번 근거가 사라짐
+- 변경: HR045 method 칸 근거 없음 → asset_class.csv 560행 method 칸과 같은 문장. 파일 Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv. 대상 밖 변경 3개(다른 작업).
+- 확인(19:25 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤: 46행 method 와 560행 method 다름(Read 로 두 행 확인) → equal True(python -u -c csv 비교, 2026-12-03 19:24:48). 줄 끝 CRLF 511, LF 511 로 섞임 없음.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv.bak_20261203_self1924(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: inherit_format.md 7절 tobe_rule_registry.csv 늘어난 1행 출처 미확인 문구 갱신 (2026-12-03 19:23)
+- 사용자(2026-12-03 19:23): 개선안 20261203110743_SELF 승인(VM 자가진단 FU FU|20261202213330_SELF). 근거 = Doc/vm_multi_project/p3/inherit_format.md 106행 '늘어난 1행의 출처는 미확인'. 2026-12-03 10:36 집합 차이 = HR045(part 3 rules_hooks.csv, PROJECT)
+- 변경: '늘어난 1행의 출처는 미확인' → '늘어난 1행 = HR045(부분표 3 파일 단위 행, PROJECT). 원문 rule_id 357행과 별개라 유지'. 파일 없음. 대상 밖 변경 6개(다른 작업).
+- 바꾸지 않은 대상 1개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(19:23 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: grep -c '출처는 미확인' Doc/vm_multi_project/p3/inherit_format.md → 0 (2026-12-03 19:23:39). 반영 전 0건 → 반영 뒤 0건(편집 안 함). 개선안 evidence 의 '106행 1건'은 지금 파일에 없고 108행에 HR045 출처 문구가 들어가 있음. git status = M(커밋되지 않은 수정)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 잠금 해석: SSP0020 :307 isReLoad 조건과 T685 자가 시험 확인 (2026-12-03 19:19)
+- 사용자(2026-12-03 19:19): 개선안 20261201183138_SELF 승인(VM 자가진단 FU FU|20261201015108_SELF). 근거 = 0af975be.jsonl:73213, tools/Harness/verify/facts_lockrules.py:68, 1724, lockfacts_scan_ignore.csv 에 isReLoad 0건(12-01 grep), 부록 182, 183번
+- 변경: lockfacts_scan 결과에서 SSP0020 :307 이 RAW 로 남는지 확인해 해석 또는 예외 등록. --selftest 에 T685 표본이 없으면 추가. 파일 tools/Harness/verify/facts_lockrules.py. 대상 밖 변경 12개(다른 작업).
+- 바꾸지 않은 대상 1개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(19:19 실행): 구문 검사 69개 파일 통과, 시험 194/194개 파일 통과(PASS 4629, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 2026-12-03 19:10~19:13 · py_compile OK · facts_lockrules --selftest 125 PASS → 133 PASS(ALL PASS 전후) · lockfacts_scan SSP0020 :307 RAW(isReLoad == false) 1건 → 0건 · lock_rules.csv FindData_Main:307 cond RAW(isReLoad == false) → TRUE · edit_expect 바뀐 칸 0
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/facts_lockrules.py.bak_20261203_self1907(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 컨설팅: 퇴행 확인과 행 단위 재측정 뒤에 권장안 적용 행을 다시 적용해 스스로 만든 미검증이 문서에 남지 않게 함 (2026-12-03 19:19)
+- 사용자(2026-12-03 19:19): 개선안 20261202043219_VISION 승인(VM 자가진단  ). 근거 = Doc/verify/SSP0014/regress_rows.json 5행이 ai_recommend.csv 의 applied 5행(12-01 22:02:42)과 같음. judge.py:938~945 가 실행마다 되돌리고 '분류 뒤 decide_apply 가 다시 적용한다' 고 적혀 있으나 다시 적용하는 곳은 unverified_resolve.py:713 1곳이며 row_run.py:199 fold, 383 regress 에는 없음. 로그: REC_RESET 2, 판정 ERROR 4 → 6, 문서 v12 ERROR 6, 해소 게이트 열린 행 0
+- 변경: 전: 퇴행 확인의 judge 가 권장안을 되돌리고 끝나 applied 행이 ERROR 로 문서에 적힘. 후: decide_apply.reapply(mid) 가 ai_recommend.csv 의 applied 행 중 지금 ERROR 이고 실측 문구가 ai_recommend_base.json 의 적용 직전 값과 같은 행만 판정필요로 다시 적용함. 값이 달라진 행은 그대로 ERROR 로 두고 퇴행으로 보고함(검사를 약하게 하지 않음). fold 끝에서 한 번, regress 는 그 뒤에 before, after 를 비교함. 파일 tools/Harness/verify/decide_apply.py, tools/Harness/verify/row_run.py, Doc/verify/_checker_defects.md, tools/Harness/verify/test_decide_reapply.py. 대상 밖 변경 8개(다른 작업).
+- 확인(19:19 실행): 구문 검사 69개 파일 통과, 시험 194/194개 파일 통과(PASS 4629, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 반영 전(2026-12-03 19:10:38): test_decide_reapply.py 파일 없음(실행 불가), decide_apply --selftest 13/13 PASS, row_run --selftest 19/19 PASS → 반영 뒤(19:11:44): test_decide_reapply 8/8 TEST OK, decide_apply --selftest 15/15 SELFTEST OK, row_run --selftest 19/19 selftest OK, engine_selfcheck --selftest 10/10, py_
+- 미확인: 반영 뒤 확인 1건: 반영 뒤 확인: 다음 CheckList 의 regress_rows.json 과 ai_recommend.csv 를 대조.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/decide_apply.py.bak_20261203_self1907, tools/Harness/verify/row_run.py.bak_20261203_self1907, Doc/verify/_checker_defects.md.bak_20261203_self1907(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: P0_REPORT.md, _git_status_after.txt 의 style.csv 경로 갱신 (2026-12-03 19:12)
+- 사용자(2026-12-03 19:12): 개선안 20261203080120_SELF 승인(VM 자가진단 FU FU|20261202130604_SELF). 근거 = Doc/vm_multi_project/p0/P0_REPORT.md 106줄, _git_status_after.txt 27줄이 Doc/_doc_style/samwon_tool_review.md.style.csv 를 가리킴. 이번 반영으로 p0/_doc_style/ 로 이동
+- 변경: 옛 경로 Doc/_doc_style/... → Doc/vm_multi_project/p0/_doc_style/... 와 이동 시각 07:55 기록. 파일 Doc/vm_multi_project/p0/P0_REPORT.md, Doc/vm_multi_project/p0/_git_status_after.txt. 대상 밖 변경 3개(다른 작업).
+- 확인(19:12 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: grep 옛 경로 줄 수 3 → 0 (2026-12-03 19:12:29). 이동한 파일 Doc/vm_multi_project/p0/_doc_style/samwon_tool_review.md.style.csv 있음(Glob 확인)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p0/P0_REPORT.md.bak_20261203_self1911, Doc/vm_multi_project/p0/_git_status_after.txt.bak_20261203_self1911(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: B1 원장에 묶음6 tools/Harness 최상위 19파일이 들어 있어 B1 게이트 실패 때 되돌리기가 묶음6 변경을 지움 (2026-12-03 19:11)
+- 사용자(2026-12-03 19:11): 개선안 20261203074924_SELF 승인(VM 자가진단 FU FU|20261203020146_SELF). 근거 = Doc/vm_multi_project/p4/B1/_status_after.txt 07:45:47: 원장 212개 중 다름 202 = verify 183 + tools/Harness/actions-checklist.js, check-pkg.js, check.js, gap.js, gen-pkg.js, gen-register-sql.js, gen.js, mine-examples.js, new-screen.ps1, pipeline.js, plan_release.js, plan_state.py, refs/build_search_cond.py, repair-loop.js, snapshot.js, suggest-rules.js, test/t_gen_check_smoke.js, vibe_ctx.py, vibe_merge.
+- 변경: B1 게이트 실패 → 원장과 다른 202파일 되돌림(묶음6 19파일 포함) → B1 되돌리기는 tools/Harness/verify 183파일로 한정(ledger 에서 묶음6 대상 제외 또는 revert 에 --only 접두어 인자). 파일 Doc/vm_multi_project/p4/p4_bundle.py, Doc/vm_multi_project/p4/B1/ledger.json. 대상 밖 변경 3개(다른 작업).
+- 확인(19:11 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: py_compile 통과. --selftest 19:11:04 'PASS 35/35, FAIL 0', 'ALL PASS'(새 확인 4개: exclude 종료 코드 0, 원장 1개 excluded 1개, 뺀 파일 그대로 남은 원장 파일만 되돌림, 원장에 없는 파일 지정 거절). exclude 19:11:10 'B1 원장에서 19개 뺌, 남은 원장 193개'. status B1 원장과 다름 204 → 185(verify 185, 그 밖 0)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p4/p4_bundle.py.bak_20261203_self1907, Doc/vm_multi_project/p4/B1/ledger.json.bak_20261203_self1907(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: t_wb_load.js 29행 주석 갱신 (2026-12-03 19:04)
+- 사용자(2026-12-03 19:04): 개선안 20261203055545_SELF 승인(VM 자가진단 FU FU|20261203031526_SELF). 근거 = tools/VibeManager/test/t_wb_load.js:29 '저장소 vibe/project.json(defaultScreen, domains 없음)' 인데 이번 반영으로 두 키가 있음
+- 변경: '(defaultScreen, domains 없음) → 종전 라벨' → '(defaultScreen DMF0052, domains SCP·SSP) → 종전 라벨과 같음'. 파일 tools/VibeManager/test/t_wb_load.js.
+- 확인(19:04 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 2개 파일 통과, 시험 1개 통과(0.5초) · 1초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-03 19:04:09 node --check test/t_wb_load.js 통과, node test/t_wb_load.js 반영 전 PASS 10건 FAIL 0건 → 반영 뒤 PASS 10건 FAIL 0건(묶음6 5건, P2 5건), LOAD_OK 3건(orch-events.js, workbench.js, extension.js)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/test/t_wb_load.js.bak_20261203_self1901(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: VMO 개선안, 사건 목록 보기 계약 단일화(보낼 행, 마지막 활동 시각을 호스트 한 함수로 정하고 화면과 감지기가 같은 값을 씀). 대기 중 20261201090516_SELF 를 넓혀 대체함 (2026-12-03 18:38)
+- 사용자(2026-12-03 18:38): 개선안 20261202091416_SELF 승인(VM 자가진단  ). 근거 = workbench.js:3287 orchWatch.list(150), :3297 orchImprove.list().slice(0, 100), orch-improve.js:37-39, orch-watch.js:51-53, orch-usercheck.js:30, 31, 1187, 1188, orchestra.js:736, 737, 785, ui.json miss 50행(위 causes), 20261201090516_SELF before_after 1)~5) · 진단 사다리 묶음 L3|usercheck|U8
+- 변경: 전: 보낼 행 = 파일 이름 역순 100건(개선안), 150건(사건). 화면 시각 = orchestra.js prLast, incLast 가 따로 계산. 감지기 원본 = 사건 이름 역순 400건(orch-usercheck.js:30), 시각 필드 조합이 화면과 다름(inc 에 at, lastAt 없음). 후: 1) orch-viewlist.js 에 lastMsOf(kind, x) 1개(prop = max(ms, at, history[].at), inc = max(ms, lastMs, at, lastAt, actions[].at))와 pick(kind, rows, n) 1개(끝나지 않은 상태 pending, approved, applying, apply-failed, open, acting, need-user 는 전부, 나머지는 lastMsOf 내림차순 n건). 2) orch-improve.js, orch-watch.js 에 listAll() 추가(이름 자르기 없음). 종전 list(. 파일 tools/VibeManager/orch-improve.js, tools/VibeManager/orch-watch.js, tools/VibeManager/workbench.js, tools/VibeManager/orchestra.js, tools/VibeManager/orch-usercheck.js, tools/VibeManager/orch-viewlist.js, tools/VibeManager/test/t_orch_viewlist.js. 대상 밖 변경 6개(다른 작업).
+- 바꾸지 않은 대상 103개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(18:38 실행): 구문 검사 68개 파일 통과, 시험 193/193개 파일 통과(PASS 4590, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-03 18:33:13 반영 전: slice(0, 100) 1곳, list(150) 1곳, w.list(400) 1곳, viewMs 0곳(firstReviewMs 제외), t_orch_viewlist.js 파일 없음(미측정). 2026-12-03 18:35:50 반영 뒤: node test/t_orch_viewlist.js . = PASS 43줄, FAIL 0, 'ALL PASS'. 18:36:22 정적 'slice100 0 list150 0 list400 0 viewMs orchestra 4 workbench 3'(1
+- 미확인: VS Code 실화면(창 다시 로드 필요). 반영 뒤 확인 1건: 실데이터는 읽기만: 창 다시 로드 뒤 ui.json miss 에 received < total 이면서 gapMs > 600000 인 새 행이 늘지 않음.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-improve.js.bak_20261203_self1831, tools/VibeManager/orch-watch.js.bak_20261203_self1831, tools/VibeManager/workbench.js.bak_20261203_self1831, tools/VibeManager/orchestra.js.bak_20261203_self1831, tools/VibeManager/orch-usercheck.js.bak_20261203_self1831(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R319 같은 문제: tools/VibeManager/job-runner.js:316 VMO 다시 실행(requeueScreen)과 원인 해결 뒤 이어서 실행(resumeOrch 377행 begin)이  (2026-12-03 17:54)
+- 사용자(2026-12-03 17:54): 개선안 20261201090238_SELF 승인(VM 자가진단 S13 S13|R319|tools/VibeManager/job-runner.js). 근거 = 규칙 R319 "작업을 시작하는 모든 실행 경로(시작, 이어서 실행, 다시 실행, 작업재개)는 누르는 즉시 시작 단추를 잠그고, 같은 업무로 실행 중이거나 대기 중인 화면은 다시 실행하지 않으며, 시작 또는 중복 차단 결과를 알림 1번으로 보임" (원래 지시 2026-12-01 07:38 "vmw 에서 작업을 실행 후 실행여부가 보이지 않아서 다시 실행을 한 경우에 두번 실행 됩니다. 한번 실행하면 동일 화면의 실행 버턴이 동작하지 않도록 해주세요. 그리고 실행되었다고 토스트 등으로 알려주세요.") · tools/VibeManager/job-runner.js:316 if (s.status === 'fail' || s.status === 'cancel') { s.status = 'wait'; s.healed 
+- 변경: 316행 상태 변경 전에 activeUnits(h.job.itemLabel, h.job.id) 에 그 화면(모듈은 나눈 단위)이 있으면 { none: '같은 업무로 실행 중', job: 실행 중 작업 번호 } 반환, healed 는 올리지 않음. 377행 begin 앞에도 openUnits(j) 가 겹치면 pausedBy 를 바꾸지 않고 note 에 겹친 화면과 작업 번호를 적음. 시작 때 알림 1번. 파일 tools/VibeManager/job-runner.js, tools/VibeManager/test/t_job_dup.js, tools/VibeManager/test/t_orch_usercheck.js. 대상 밖 변경 19개(다른 작업).
+- 바꾸지 않은 대상 23개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(17:54 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4515, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 2026-12-03 17:46:40 반영 전 → 17:49:00 반영 뒤. node --check job-runner.js: exit 0 → exit 0. t_job_dup.js: 'ALL PASS'(12) → 'PASS R319 다시 실행: 다른 작업에서 실행 중 = 안 함, 실행 중 작업 번호 {"none":"같은 업무로 실행 중","job":"J20261203_174816","unit":"TST0005"}' · 'PASS R319 이어서 실행: 겹치면 시작 안 함, pausedBy 유지, note 에 겹친 화면과 작업 번호 0
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/job-runner.js.bak_20261203_self1742, tools/VibeManager/test/t_job_dup.js.bak_20261203_self1742, tools/VibeManager/test/t_orch_usercheck.js.bak_20261203_self1742(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: DMF0020 지난주 칸(W_ + sLastWeek) 잠금 예외 행 추가 (2026-12-03 17:54)
+- 사용자(2026-12-03 17:54): 개선안 20261202131426_SELF 승인(VM 자가진단 S16 L2|sThisWeek != sLastWeek). 근거 = 입력 key L2|sThisWeek != sLastWeek(EditButton:1151, InsertRow:2165). DMF0020_SalesFuturePrice.cs:405 dtWeek = GetWeekData(), :490~505 DM.DMF0020_GET_WEEKDATA(p_yyyymmdd = 오늘) 결과 Tables[0]. :1140~1156, :2154~2170 dtWeek BASIS_START_DATE 첫 행과 다른 첫 값으로 끝 칸 'W_' + sLastWeek 결정. 같은 두 문장의 L3 근사 칸 범위(최근 스캔 2026-12-01 14:29 lockfacts_scan.json DMF0020 EditButton·InsertRow 각 1건)도 같은 원인. T826 예정
+- 변경: 변경 전: L2 sThisWeek != sLastWeek 2건과 L3 DMF0020 EditButton·InsertRow 근사 칸 범위 2건 미해석. 변경 후: 행 추가 → DMF0020,(?:EditButton|InsertRow):\d+,"^sThisWeek != sLastWeek$|^LOOP~ .*GetColumnIndex\(""W_"" \+ sLastWeek\)","끝 칸 W_ = 주차 조회 DM.DMF0020_GET_WEEKDATA 결과 BASIS_START_DATE 에서 첫 행과 다른 첫 값(DMF0020_SalesFuturePrice.cs:405, 490~505, 1140~1156, 2154~2170) · 다른 표 조회라 평가 재료 없음",<date 실행값>,VMO 원문 확인. 같은 행의 drpDateTime, dtMeasureCount 원자는 대상 아님(남음). T826 행과 ENGINE_MASTER 1줄. 파일 tools/Harness/rules/lockfacts_scan_ignore.csv, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md. 대상 밖 변경 19개(다른 작업).
+- 확인(17:54 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4515, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 2026-12-03 17:45:29 반영 전 lockfacts_scan: L2 73, L3 24, L5 0, 예외 775 → 17:47:50 반영 뒤: L2 71, L3 22, L5 0, 예외 779(새 사유 4건). DMF0020 남은 L2 = drpDateTime 1, dtMeasureCount 2, int.Parse(sYYYYMMDD) EditButton:980 1(대상 아님, 변동 없음). 17:48 lockfacts_scan --selftest ALL PASS. engine_selfcheck 전체는 묶음 지시로 미실행(bl
+- 미확인: 반영 뒤 확인 1건: 3) engine_selfcheck.py PASS.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/rules/lockfacts_scan_ignore.csv.bak_20261203_self1742, Doc/verify/_checker_defects.md.bak_20261203_self1742, Doc/verify/_ENGINE_MASTER.md.bak_20261203_self1742(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R325 같은 문제: tools/VibeManager/flow-panel.js:88 Flow 타일, WORKBENCH 상태 타일(workbench.js:584), 메뉴 트리(extension.js:462 (2026-12-03 17:54)
+- 사용자(2026-12-03 17:54): 개선안 20261201112957_SELF_2 승인(VM 자가진단 S13 S13|R325|tools/VibeManager/flow-panel.js). 근거 = 규칙 R325 "미검증 건수를 보이는 곳은 처리 대상, 담당 결정, 집계 행을 나눠 보이고 앞 회차보다 늘면 늘어난 행의 종류와 사유를 함께 적음" (원래 지시 2026-11-25 19:43 "제가 의문이 생기는 지점은 방금 미검증 해소를 해서 미검증 41을 처리했는데, 지금 실행한 미검증 해소에 미검증이 103건으로 표기되는 이유가 무었인지 확인해주세요.?") · tools/VibeManager/flow-panel.js:88 s.chkTip = `FAIL ${sm.FAIL} · 판정필요 ${sm['판정필요']} · 미검증 ${sm['미검증']} · 미검증 시트
+- 변경: flow-panel.js 에서 unverified_triage.json 을 읽어 원장 시각이 맞을 때만 처리 대상, 결정, 집계를 chkCounts 에 담고 workbench.js:584, extension.js:462, 495, 498 이 씀. 시각이 다르면 '분류 미갱신'으로 표시.. 파일 tools/VibeManager/flow-panel.js, tools/VibeManager/test/t_orch_usercheck.js. 대상 밖 변경 18개(다른 작업).
+- 바꾸지 않은 대상 3개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(17:54 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4515, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 2026-12-03 17:47:54 기준. node --check flow-panel.js: 반영 전 CHECK_OK → 반영 뒤 CHECK_OK. t_webview_syntax.js: 반영 뒤 ALL PASS. python tools/Docs/doc_style.py tools/VibeManager/flow-panel.js --quiet: 반영 전 '문장 26 | 위반 0' → 반영 뒤 '문장 35 | 위반 0'. 실데이터 6화면 triageSplit: SSP0005 fresh(처리대상 0, 결정 11, 집계 9), SCP0096,
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/flow-panel.js.bak_20261203_self1742, tools/VibeManager/test/t_orch_usercheck.js.bak_20261203_self1742(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: VMW 실행 중 카드 보고(uiStat card) 송출과 U36 화면 보고 판정 추가 (2026-12-03 17:54)
+- 사용자(2026-12-03 17:54): 개선안 20261202054431_SELF 승인(VM 자가진단 FU FU|20261130171411_SELF). 근거 = jobs.js 의 uiStat 호출은 scr, job 뿐(443, 499, 520행). orch-usercheck.js noteUi 는 tab card 저장까지 반영됨. t_orch_usercheck.js 는 ui.json 을 읽는 active 감지기에 송출 tab 이 있어야 통과
+- 변경: jobs.js paintJob 끝(gridKeep 뒤)에서 실행 중 카드의 jobId, screenId, pctText, elText, runCardVisible 을 uiStat('card') 로 보냄. 상태 변경 여부를 보고에 더함. jobCardTimeShown 이 ui.json card 를 읽어 진도, 경과 글이 비었거나 상태 변경 보고에서 카드가 범위 밖이면 fail, 보고 없으면 판정 안 함. UI_SOURCES 에 jobCardTimeShown: 'card' 추가. 파일 tools/VibeManager/jobs.js, tools/VibeManager/orch-usercheck.js, tools/VibeManager/test/t_orch_usercheck.js, tools/VibeManager/test/t_job_dup.js. 대상 밖 변경 16개(다른 작업).
+- 바꾸지 않은 대상 31개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(17:54 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4515, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 2026-12-03 17:47 실행. node --check jobs.js, orch-usercheck.js, t_orch_usercheck.js → SYNTAX_OK. t_orch_usercheck.js ALL PASS → ALL PASS. t_webview_syntax.js ALL PASS → ALL PASS. python tools/Docs/doc_style.py jobs.js orch-usercheck.js --quiet: 'jobs.js | 문장 73 | 위반 0', 'orch-usercheck.js | 문장 304 → 3
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/jobs.js.bak_20261203_self1742, tools/VibeManager/orch-usercheck.js.bak_20261203_self1742, tools/VibeManager/test/t_orch_usercheck.js.bak_20261203_self1742, tools/VibeManager/test/t_job_dup.js.bak_20261203_self1742(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: make_testcases.build 와 asis_live_doc.add_sheet 가 화면ID 그대로 호출됨 (2026-12-03 17:54)
+- 사용자(2026-12-03 17:54): 개선안 20261201172544_SELF 승인(VM 자가진단 FU FU|20261130161441_SELF). 근거 = make_docs.py 의 asis_live_doc.add_sheet(wb, ID, ...), make_testcases.build(ID). 2026-12-01 17:25 SYS0019 실행 출력 '흐름형 단위테스트 생략 — 원천 없음(컬럼 메타·정합검증 원장 둘 다 없음)', '부록.AS-IS 실행 화면: 없음(AS-IS 실행 기록 없음)'. 두 파일 안의 ID 사용 위치는 미확인
+- 변경: 화면ID 로만 자료를 찾음 → 컬럼 메타는 ui_design_split.csv meta_id, AS-IS 실행 기록은 asis_id_of 값으로 찾음. 산출물 이름은 화면ID 그대로. 파일 tools/Docs/make_docs.py. 대상 밖 변경 18개(다른 작업).
+- 바꾸지 않은 대상 2개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(17:54 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4515, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 2026-12-03 17:46:53 python -m py_compile tools/Docs/make_docs.py → compile_ok. make_docs SYS0019 반영 전 → 반영 뒤: 부록 AS-IS 실행 화면 '없음(AS-IS 실행 기록 없음)' → '캡처 2 · 호출 7(화면 고유 2) · 조회조건 1 · 그리드 시트 3'. 흐름형 단위테스트 '원천 없음' 문구 반영 전 0건 → 반영 뒤 0건(TestCases4 생성)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Docs/make_docs.py.bak_20261203_self1742(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: form_scen_gen.py 권한 검사 시나리오의 메뉴 ID 도 meta_id 로 바꿈 (2026-12-03 17:54)
+- 사용자(2026-12-03 17:54): 개선안 20261201142527_SELF 승인(VM 자가진단 FU FU|20261130161442_SELF_2). 근거 = build() 의 auth_role_key(mid or tobe_of(asis), asis) 와 그 note 는 mid 를 그대로 btn_auth.csv mnu_id 와 비교함. 이번 안의 범위(tobe_menus 조회, tobe_of 반환값) 밖이라 고치지 않음
+- 변경: mid or tobe_of(asis) → meta_of(mid) if mid else tobe_of(asis) (2곳). 파일 tools/Harness/verify/form_scen_gen.py. 대상 밖 변경 16개(다른 작업).
+- 확인(17:54 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4515, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 2026-12-03 실행. 반영 전 python tools/Harness/verify/form_scen_gen.py --selftest = '[selftest] SSP0020 생성 활성 15건 · 보류 0건 · 수작업 24건 대조', '[selftest] PASS' → 반영 뒤 python -m py_compile 통과, --selftest 같은 출력 '[selftest] PASS'. git diff 930행 auth_role_key(meta_of(mid) if mid else tobe_of(asis), asis), 934행 not
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/form_scen_gen.py.bak_20261203_self1742(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 해소 원장 '화면선행', '사람' 행의 닫는 경로 확인 (2026-12-03 17:54)
+- 사용자(2026-12-03 17:54): 개선안 20261202042754_INC_2 승인(VM 자가진단  ). 근거 = 두 유형도 처리 대상에서 빠지나(unverified_resolve.py counts) 게이트는 열린 행으로 셈. 조사한 원장 4개에 열린 행 0건, 실패 사례 없음
+- 변경: 닫는 조건(선행 FAIL 연결, 사람 확인 결정 등록)이 있으면 게이트를 막지 않음. 파일 tools/Harness/verify/unverified_resolve.py, tools/Harness/verify/test_unverified_gate.py. 대상 밖 변경 11개(다른 작업).
+- 확인(17:54 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4515, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 2026-12-03 17:46:00 반영 전 test_unverified_gate.py 22건 PASS · ALL PASS → 17:46:36 반영 뒤 27건 PASS · ALL PASS. python -m py_compile 두 파일 출력 없음(오류 0). python tools/Harness/verify/unverified_resolve.py --selftest 출력 'selftest' 'OK'. run_all.js, engine_selfcheck.py 전체는 묶음 지시로 실행 안 함(VMO 게이트가 실행).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/unverified_resolve.py.bak_20261203_self1742(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 회신 HTML, Excel 파일을 읽지 않음 (2026-12-03 17:54)
+- 사용자(2026-12-03 17:54): 개선안 20261201172624_SELF 승인(VM 자가진단 FU FU|20261130225445_SELF). 근거 = reply_source 파일 확장자 목록이 txt, log, csv, lst, out, md 임. 규칙 R317 은 HTML, 로그 회신을 대상으로 함
+- 변경: html, htm, xlsx 회신에서 VQ 줄을 추출해 같은 해석에 넣음. 파일 tools/Analysis/verify_query/verify_query.py. 대상 밖 변경 12개(다른 작업).
+- 확인(17:54 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4515, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: python -m py_compile 성공(COMPILE_OK). selftest 반영 전 54 PASS, ALL PASS → 반영 뒤 55 PASS, ALL PASS, FAIL 0 (2026-12-03 17:46:24). 반영 중 1차 실행에서 새 시험 FAIL 1(HTML 표 행이 앞의 줄보다 먼저 나옴, 칸 이을 때 끝 | 제거)을 원인 확인 뒤 고침
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Analysis/verify_query/verify_query.py.bak_20261203_self1742(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 진단 기준 낮춤과 진단 지시문에 K7~K9 추가 (2026-12-03 17:54)
+- 사용자(2026-12-03 17:54): 개선안 20261201125314_SELF 승인(VM 자가진단 FU FU|20261201015104_SELF). 근거 = tools/VibeManager/orch-checkerscan.js:93 의 /^S16\|K[1-6]$/ 는 K7~K9 를 행 없음(0)으로 낮추지 않음. diagPrompt(104행)는 K1~K5 만 설명
+- 변경: 전: K1~K6 만 0 으로 낮추고 지시문은 K1~K5 설명. 후: K1~K9 를 낮추고 지시문에 K6~K9 설명 추가. 파일 tools/VibeManager/orch-checkerscan.js, tools/VibeManager/test/t_checkerscan.js. 대상 밖 변경 11개(다른 작업).
+- 바꾸지 않은 대상 3개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(17:54 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4515, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 2026-12-03 17:45:55 반영 전: t_checkerscan.js 22건 PASS, ALL PASS. python tools/Docs/doc_style.py tools/VibeManager/orch-checkerscan.js --quiet → 'orch-checkerscan.js | 문장 22 | 위반 0'. 2026-12-03 17:46:21 반영 뒤: node --check orch-checkerscan.js, t_checkerscan.js 통과(SYNTAX_OK), t_checkerscan.js 24건 PASS, A
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-checkerscan.js.bak_20261203_self1743, tools/VibeManager/test/t_checkerscan.js.bak_20261203_self1743(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R325 같은 문제: tools/Docs/screen_status.py:226 건수 현황판이 결과 5종(미검증 합계 포함)을 세고 처리 대상, 담당 결정, 집계로 나누지 않음. 이 파일에 actionab (2026-12-03 17:54)
+- 사용자(2026-12-03 17:54): 개선안 20261201112958_SELF 승인(VM 자가진단 S13 S13|R325|tools/Docs/screen_status.py). 근거 = 규칙 R325 "미검증 건수를 보이는 곳은 처리 대상, 담당 결정, 집계 행을 나눠 보이고 앞 회차보다 늘면 늘어난 행의 종류와 사유를 함께 적음" (원래 지시 2026-11-25 19:43 "제가 의문이 생기는 지점은 방금 미검증 해소를 해서 미검증 41을 처리했는데, 지금 실행한 미검증 해소에 미검증이 103건으로 표기되는 이유가 무었인지 확인해주세요.?") · tools/Docs/screen_status.py:226 for k in RESULTS) +
+- 변경: Doc/verify/<ID>/unverified_triage.json 의 actionable, after.decide, after.human, after.aggregate 를 미검증 칸 아래 한 줄로 더함. 151행의 재수행 전 숨김 조건을 그대로 지킴.. 파일 tools/Docs/screen_status.py. 대상 밖 변경 3개(다른 작업).
+- 확인(17:54 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4515, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 2026-12-03 17:45:41 python -m py_compile tools/Docs/screen_status.py → COMPILE_OK. collect+render 자기 시험(파일 쓰지 않음): SCP0005 반영 전 줄 없음 → 반영 뒤 '미검증 나눔: 처리 대상 5, 담당 결정 0, 사람 확인 0, 집계 4 (해소 원장 2026-11-30 23:11:43)'. SCP0096 → '처리 대상 0, 담당 결정 -, 사람 확인 0, 집계 0'(after.decide 키 없음). 재수행 전 상태 모사 → 줄 표시 False.
+- 미확인: 반영 뒤 확인 1건: node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Docs/screen_status.py.bak_20261203_self1742(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: VMO 상황판 BATCH JOB 카드 상태 송출(orchestra.js uiStat batch)과 batchRunShown 을 UI_SOURCES 로 이동 (2026-12-03 17:41)
+- 사용자(2026-12-03 17:41): 개선안 20261202060314_SELF 승인(VM 자가진단 FU FU|20261130171412_SELF). 근거 = tools/VibeManager/orch-usercheck.js UI_PENDING = { batchRunShown: 'batch' }, noteUi tab 'batch' 저장만 있음. orchestra.js 의 uiStat 호출은 inc(777행), prop(834행)뿐이고 737행 uiStat 은 목록용이라 카드 값을 보내지 못함. 1217행 aiShownReport 가 60초 재송출 형식임. 20261130171412_SELF 의 targets 에 orchestra.js 가 없어 고치지 않음
+- 변경: 송출 없음 → '지금 실행 중'을 그린 뒤 화면에 있는 카드([data-bjrun])를 읽어 postMessage({type:'orch:uiStat',tab:'batch',id,phase,done,total}) 로 보냄. 값이 바뀌거나 60초가 지나면 다시 보냄. 카드가 없으면 id 빈 값. workbench.js orch:uiStat 줄의 panel.visible 처리를 batch 에도 적용(가려진 창 보고는 noteUi 가 기록하지 않음). UI_PENDING 의 batchRunShown 을 UI_SOURCES 로 옮김. 파일 tools/VibeManager/orchestra.js, tools/VibeManager/workbench.js, tools/VibeManager/orch-usercheck.js, tools/VibeManager/test/t_orch_usercheck.js. 대상 밖 변경 4개(다른 작업).
+- 바꾸지 않은 대상 58개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(17:41 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4491, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-03 17:39:54 기준. node --check orchestra.js, workbench.js, orch-usercheck.js 오류 없음. v1 t_orch_usercheck ALL PASS(batchRunShown → 웹뷰 송출 tab batch 통과). v2 t_webview_syntax ALL PASS(반영 전 ALL PASS). 추가 t_orch_bjrun ALL PASS, t_usercheck_u17_u28 ALL PASS. doc_style --quiet: orchestra.js 위반 0, workb
+- 미확인: VS Code 실화면(창 다시 로드 필요). 반영 뒤 확인 1건: 창 다시 로드 뒤 .vibe/orch/usercheck/ui.json batch.id 가 batch.json id 와 같음.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orchestra.js.bak_20261203_self1737, tools/VibeManager/workbench.js.bak_20261203_self1737, tools/VibeManager/orch-usercheck.js.bak_20261203_self1737, tools/VibeManager/test/t_orch_usercheck.js.bak_20261203_self1737(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: DMF0044 동적 칸 편집 기대 행 추가 여부 (2026-12-03 17:37)
+- 사용자(2026-12-03 17:37): 개선안 20261201083438_SELF 승인(VM 자가진단 FU FU|20261130181533_SELF). 근거 = DMF0044_Sales_Reports.cs:337, 359 잠금이 동적 칸인데 edit_expect.csv 에 <DYNAMIC:LOOP> 행이 없음(전개하면 50 → 51행)
+- 변경: 전: 사업부별 전개로 새로 생긴 동적 칸 행을 쓰지 않음. 후: 동적 칸 행을 씀(DMF0044 50 → 51행). 파일 tools/Harness/verify/facts_lockrules.py. 대상 밖 변경 23개(다른 작업).
+- 확인(17:37 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4490, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 17:34 기준. 반영 전 → 반영 뒤: 행 수 차이 0 → 1(DMF0044 edit_expect.csv 50 → 51), 실패 0 → 0, 바뀐 칸 0 → 0, UNKNOWN 80 → 80, RAW 규칙 213 → 213. python -m py_compile 통과. facts_lockrules.py --selftest 'ALL PASS'. 결과 파일 .vibe/orch/selfcheck/lockfacts_regen_before_083438.json, lockfacts_regen_after_083438.jso
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/facts_lockrules.py.bak_20261203_self1727(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: DMF0045 EditButton 출하 동결 칸 범위(FrozenCnt) 예외 행 추가 (2026-12-03 17:37)
+- 사용자(2026-12-03 17:37): 개선안 20261202131425_SELF 승인(VM 자가진단 S16 L3|DMF0045 EditButton 근사 칸 범위). 근거 = 입력 key L3|DMF0045 EditButton 근사 칸 범위(EditButton:539, 545, 556). DMF0045_ShipmentRequest.cs:512~516 FrozenCnt = 행 ShipFrozen 값, ToSite '-' 행은 앞 행 값 유지. :519~533 D_ 칸 수를 칸 위치로 바꾸는 계산은 ToSite != '-' 행에서만 함. :539, :545, :556 끝 칸 = iStartCol + FrozenCnt. 기존 예외 26행(DMF0045 InsertRow:1042 '칸 순서로 평가할 재료 없음')과 같은 종류. T825 예정
+- 변경: 변경 전: L3 DMF0045 EditButton 3건 미해석. 변경 후: lockfacts_scan_ignore.csv 끝에 행 추가 → DMF0045,EditButton:\d+,^LOOP~ .*iStartCol \+ FrozenCnt\b,"끝 칸 = iStartCol + FrozenCnt. FrozenCnt = 행 ShipFrozen 값을 D_ 칸 수로 바꾼 위치, ToSite '-' 행은 앞 행 값 이어 씀(DMF0045_ShipmentRequest.cs:510~556) · 행 순서와 제목 SP 칸 순서가 필요해 평가 재료 없음",<date 실행값>,VMO 원문 확인. _checker_defects.md 에 T825 행, _ENGINE_MASTER.md 에 '- HH:MM 추가:' 1줄. 파일 tools/Harness/rules/lockfacts_scan_ignore.csv, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md. 대상 밖 변경 20개(다른 작업).
+- 확인(17:37 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4490, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 17:29:41 반영 전 lockfacts_scan: 52화면 · L1 34 · L2 73 · L3 27 · L4 2 · L5 0 · L6 12 · 묶음 52개 · 예외 772 → 17:33:35 반영 뒤: L1 34 · L2 73 · L3 24 · L4 2 · L5 0 · L6 0 · 묶음 49개 · 예외 775. DMF0045 EditButton L3 3 → 0, InsertRow:1042 예외 2 → 2, 새 사유 3건. lockfacts_scan --selftest ALL PASS(17:33). engin
+- 미확인: 반영 뒤 확인 1건: 3) python tools/Harness/verify/engine_selfcheck.py PASS.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/rules/lockfacts_scan_ignore.csv.bak_20261203_self1727, Doc/verify/_checker_defects.md.bak_20261203_self1727, Doc/verify/_ENGINE_MASTER.md.bak_20261203_self1727(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: asis_live_scen_run.py: 사용법에 없는 옵션이면 런처를 띄우지 않고 사용법만 출력 (2026-12-03 17:37)
+- 사용자(2026-12-03 17:37): 개선안 20261202071253_SELF 승인(VM 자가진단 S16 T6|tools/AsisLive/asis_live_scen_run.py|argv). 근거 = 입력 key T6|tools/AsisLive/asis_live_scen_run.py|argv. 1672행이 '-' 로 시작하는 인자를 버리고 검사하지 않음. 'SCP0028 --edti', 'SCP0028 --help' 는 1699~1701행에서 옵션이 전부 False 가 되고, 누를 버튼이 있으면 1723행을 지나 1726행 잠금, 1727행 런처 기동, 1840~1844행 calls.json, acts.json, run.json 쓰기까지 감. --help 만 주면 1687행에서 rc 2 로 끝나고 쓰기 없음. 1690행, 1695행은 다음 인자가 옵션이어도 값으로 씀. 같은 폴더 19개는 _ENGINE_MASTER.md 1999행(12-01 08:34)에 반영됨. 같은 방식 예: asis_live_sce
+- 변경: 전: 모르는 옵션을 무시하고 기본 버튼 실행을 함. 후: main 에서 --group 토큰을 모은 뒤(1671행 다음), 런처와 파일 쓰기 전에 검사함. 허용 = --group --groups-list --division --preset --conds --cells --states --pick --insert --violate --pickbtn --msgbtn --msgcell --edit --no-sheets 와 '--only=' 로 시작하는 것(asis_live_screen.py:318~323 이 붙임, 빼면 실측 묶음의 run, conds, cells 단계가 멈춤). --group 값 '-' 는 1669행에서 현재 그룹을 뜻하므로 허용하고, 그 밖에 '-' 로 시작하는 그룹 토큰은 오류로 봄. --division, --preset 값이 없거나 '--' 로 시작하면 오류로 봄. 오류면 사용법만 출력하고 --help, -h 만 있으면 0, 그 밖은 2(1687행 종전 인자 오류 코. 파일 tools/AsisLive/asis_live_scen_run.py. 대상 밖 변경 22개(다른 작업).
+- 확인(17:37 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4490, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 17:31:11 반영 전 → 17:32~17:33 반영 뒤. py_compile COMPILE_OK. 오류 인자 6건: 반영 전 rc 0, start_session 1회, 파일 3개 → 반영 뒤 rc 0/0/2/2/2/2, start_session 0회, 파일 0개. 정상 인자 7건: 전후 rc, 호출 순서, 파일 이름 SAME 7/7. toolhealth_scan --selftest ALL PASS. t6_check: 반영 전 T6 hit → 반영 뒤 T6 none
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/AsisLive/asis_live_scen_run.py.bak_20261203_self1727(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: asis_of 사본이 ui_design_split.csv 를 보지 않음 (2026-12-03 17:37)
+- 사용자(2026-12-03 17:37): 개선안 20261201125323_SELF 승인(VM 자가진단 FU FU|20261130161443_SELF_2). 근거 = tools/Harness/verify/asis_live.py:131, verify_if_stale.py:46 은 본문에서 map_screen.csv 만 읽음. gen_expect.py:111, form_scen_gen.py:1284, sort_check.py:23, source_snap.py:45 에도 같은 이름의 함수가 있고 본문은 미확인
+- 변경: 각 파일의 map_screen.csv 단독 조회 → run_verify.asis_of 와 같은 순서. split asis_id 가 없는 화면의 반환값은 지금과 같음. 파일 tools/Harness/verify/asis_live.py, tools/Harness/verify/verify_if_stale.py, tools/Harness/verify/gen_expect.py, tools/Harness/verify/form_scen_gen.py, tools/Harness/verify/sort_check.py, tools/Harness/verify/source_snap.py. 대상 밖 변경 17개(다른 작업).
+- 확인(17:37 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4490, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 17:30:42 반영 전: SYS0016 → form_scen_gen SYS0016, 나머지 5개 SCM0010. 2026-12-03 17:31:18 반영 뒤 py_compile COMPILE_OK, 6개 모두 SCM0010, SCP0104/DMF0082/SYS0002/ZZZ9999 값 반영 전과 같음. 17:31:46 순서 시험 fails 0. 17:32:39 selftest 4개 통과(gen_expect ALL PASS, form_scen_gen [selftest] PASS, sort_check 10/10, 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/asis_live.py.bak_20261203_self1727, tools/Harness/verify/verify_if_stale.py.bak_20261203_self1727, tools/Harness/verify/gen_expect.py.bak_20261203_self1727, tools/Harness/verify/form_scen_gen.py.bak_20261203_self1727, tools/Harness/verify/sort_check.py.bak_20261203_self1727, tools/Harness/verify/source_snap.py.bak_20261203_self1727(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: U21 반영 실패 24시간 건수: 나중 실패가 집계에서 빠지면 이미 올린 옛 실패로 사건을 다시 만드는 결함 (2026-12-03 17:37)
+- 사용자(2026-12-03 17:37): 개선안 20261201174148_SELF 승인(VM 자가진단 S13 S13|U21|count|20261130221219_SELF|1796106843000). 근거 = openIncidents 20261201_164138_R12_ALL. 사건 4건 시간순: 20261201_154111_R12_ALL sig R12|S13|U21|count|20261130221219_SELF|1796106843000(15:34:03 실패) → 20261201_161855_R12_ALL sig …|20261201015106_SELF|1796109478000(16:17:58 실패) 생성 때 154111 은 'S13 항목에서 사라짐' 으로 닫힘 → 16:23 015106_SELF 가 사람 판단 대기로 바뀌어 집계에서 빠짐 → 16:41:38 같은 sig 20261130221219_SELF|1796106843000 으로 20261201_164138_R12_ALL 생성. 그 사이 새 반영 실패는 없음
+- 변경: 전: 건수 항목은 남은 마지막 실패의 시각이 전에 올린 실패보다 앞이어도 fail 로 올려 사건을 새로 만듦. 후: applyFailRepeat 가 x.state.u21Last(올린 건수 fail 의 마지막 실패 ms)를 남기고, 건수 조건을 만족해도 last.ms 가 u21Last 보다 앞이면 level 을 warn 으로 내고 detail 에 '이미 올린 실패, 뒤 실패는 처리됨' 을 붙임. last.ms 가 u21Last 이상이면 종전대로 fail 이고 u21Last 를 last.ms 로 갱신함. u21Last 가 없으면 종전대로. 24시간 건수 문구, 원인 부류, 제외 건수, 같은 원인(title) 판정과 같은 사건 다시 올라옴(recur) 판정은 바꾸지 않음. t_orch_usercheck.js 에 시험 추가: ① 실패 A(60분 전), B(30분 전) = fail, B 기준 key ② B 를 applied 로, 다른 실패 C(90분 전)를 더해 건수 2 유지 = warn, . 파일 tools/VibeManager/orch-usercheck.js, tools/VibeManager/test/t_orch_usercheck.js. 대상 밖 변경 21개(다른 작업).
+- 바꾸지 않은 대상 16개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(17:37 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4490, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 17:32 node --check orch-usercheck.js, t_orch_usercheck.js 통과 · t_orch_usercheck.js 반영 전 PASS 517 FAIL 1(②) → 반영 뒤 PASS 518 FAIL 0 exit 0 · python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet: '문장 304 | 위반 0' (반영 전 0 → 반영 뒤 0)
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-usercheck.js.bak_20261203_self1726, tools/VibeManager/test/t_orch_usercheck.js.bak_20261203_self1726(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R327 같은 문제: tools/CloudPkg/cloud_pkg.py:211 권한을 ALL_TAB_PRIVS 로만 읽고, 권한 행 0건인 패키지를 경고하지 않음. build_40(812행)은 있는 행만 (2026-12-03 17:37)
+- 사용자(2026-12-03 17:37): 개선안 20261201112958_SELF_2 승인(VM 자가진단 S13 S13|R327|tools/CloudPkg/cloud_pkg.py). 근거 = 규칙 R327 "클라우드 이관 패키지 생성기는 새 패키지, 프로시저의 앱 계정 EXECUTE 권한을 같은 화면군의 기존 객체 권한과 대조해 40_GRANT 에 넣고, 권한 행이 0건인 객체는 생성 때 경고와 확인 목록에 올림" (원래 지시 2026-11-30 10:46 "다운로드 폴더 내 20260608_01.txt 파일에 결과 회신합니다.") · tools/CloudPkg/cloud_pkg.py:211 FROM ALL_TAB_PRIVS WHERE TABLE_SCHEMA = '{OWNER}' AND TABLE_NAME IN ({inlist(names)})
+- 변경: DBA_TAB_PRIVS(OWNER 조건)를 먼저 읽고 권한이 없으면 ALL_TAB_PRIVS 로 돌림. PACKAGE, PROCEDURE, FUNCTION 마다 EXECUTE 받는 계정을 같은 모듈 기존 패키지와 대조해 빠진 앱 계정(SCMP_APP, SCMD_APP) 권한을 40_GRANT 에 넣음. 권한 0건 객체는 warns, README 확인 목록에 올림. 없는 계정은 -1917 WARN 처리 유지.. 파일 tools/CloudPkg/cloud_pkg.py. 대상 밖 변경 16개(다른 작업).
+- 확인(17:37 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4490, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 17:30:39 반영 전: py_compile 'compile ok', CR 2086. 2026-12-03 17:31:40 반영 뒤: python -u .vibe/tmp/t_cloudpkg_r327.py 출력 'DBA_TAB_PRIVS added [(PKG_SSP0046,SCMP_APP),(SP_SSP0046_X,SCMD_APP),(SP_SSP0046_X,SCMP_APP)] zero [SP_SSP0046_X]', '[WARN] 권한 조회 DBA_TAB_PRIVS 실패, 다음 뷰로: ORA-00942', 'ALL_
+- 미확인: 반영 뒤 확인 1건: node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/CloudPkg/cloud_pkg.py.bak_20261203_self1727(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R325 같은 문제: tools/Harness/verify/unverified_resolve.py:678 담당별로 나누지만 앞 회차 미검증 합계와 비교하지 않음. 건수가 늘어도 늘어난 행의 종류와 사유가 (2026-12-03 17:37)
+- 사용자(2026-12-03 17:37): 개선안 20261201112955_SELF 승인(VM 자가진단 S13 S13|R325|tools/Harness/verify/unverified_resolve.py). 근거 = 규칙 R325 "미검증 건수를 보이는 곳은 처리 대상, 담당 결정, 집계 행을 나눠 보이고 앞 회차보다 늘면 늘어난 행의 종류와 사유를 함께 적음" (원래 지시 2026-11-25 19:43 "제가 의문이 생기는 지점은 방금 미검증 해소를 해서 미검증 41을 처리했는데, 지금 실행한 미검증 해소에 미검증이 103건으로 표기되는 이유가 무었인지 확인해주세요.?") · tools/Harness/verify/unverified_resolve.py:678 f'미검증 {before["total"]} → {after["total"]}행, 처리 대상 {after["actionable"]}(AI 판정 검토가 가린 엔진 보완 대상 {ai_n} 포함)
+- 변경: unverified_history.csv 마지막 줄 after 와 직전 unverified_triage.csv 행 ID 를 덮어쓰기 전에 읽음. 늘었으면 늘어난 행을 유형(class), 담당(actor)별로 세고 사유(전체 재측정, 새 규칙, 부분 재측정)를 678행 출력, group_md, unverified_triage.json(added)에 적음. 보완 전 원장(prc)이면 표시하지 않음.. 파일 tools/Harness/verify/unverified_resolve.py. 대상 밖 변경 15개(다른 작업).
+- 확인(17:37 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4490, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 17:30:19 반영 전 --selftest → 'selftest OK' · 2026-12-03 17:31:27 반영 뒤 py_compile → compile_ok, --selftest → 'selftest OK'(늘면 집계, 사유 새 규칙과 전체 재측정, 담당별, 부분 재측정, 늘지 않으면 없음, 앞 회차 기록 없음, 표시 문장 7건 포함) · run_all.js 는 blocked(묶음 게이트가 실행)
+- 미확인: 반영 뒤 확인 1건: node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/unverified_resolve.py.bak_20261203_self1727(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 회신 파일을 2개 적으면 첫 파일만 읽음 (2026-12-03 17:37)
+- 사용자(2026-12-03 17:37): 개선안 20261201172621_SELF 승인(VM 자가진단 FU FU|20261130225445_SELF). 근거 = verify_query.py reply_source 는 이름이 맞는 첫 파일에서 return 함. CHECK.log, REPRO.log 를 함께 적으면 REPRO 가 '회신 없음'으로 적힘(코드 확인, 실행 미확인)
+- 변경: 글에 적힌 회신 파일을 전부 읽어 이어 붙여 해석함. 읽은 파일 이름을 회신 글에 적음. 파일 tools/Analysis/verify_query/verify_query.py. 대상 밖 변경 15개(다른 작업).
+- 확인(17:37 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4490, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: python -m py_compile 통과. selftest 반영 전 17:30:19 'ALL PASS' → 반영 뒤 17:31:08 'PASS 회신 파일 2개 전부 읽음, 이름 적음', 'PASS 회신 파일 없음 = 붙여 넣은 글', 'ALL PASS' (2026-12-03)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Analysis/verify_query/verify_query.py.bak_20261203_self1726(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: D2~D4 단계별 기준선 분리 (2026-12-03 17:37)
+- 사용자(2026-12-03 17:37): 개선안 20261201083040_SELF 승인(VM 자가진단 FU FU|20261201015107_SELF_2). 근거 = SCP0005 baseline D2_before, D3_before, D4_before 의 verify_ledger.csv SHA1 eb4aa4d9 동일(sha1sum 08:29:02)
+- 변경: 같은 원장을 기준선으로 보관해 단계별 영향을 가를 수 없음 → 보관할 때 앞 기준선과 같은 내용이면 알림. 파일 tools/Harness/verify/ledger_diff.py. 대상 밖 변경 11개(다른 작업).
+- 확인(17:37 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4490, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: python -u tools/Harness/verify/ledger_diff.py --selftest. 반영 전 PASS 4/4 ALL PASS(같은 내용 보관 시험 없음) → 반영 뒤 PASS 5/5 ALL PASS. 시각 2026-12-03 17:30:45
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/ledger_diff.py.bak_20261203_self1727(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: make_testcases.py 저장 대상 테이블과 조회조건 판정이 AS-IS ID 대신 화면ID 경로를 씀 (2026-12-03 17:37)
+- 사용자(2026-12-03 17:37): 개선안 20261201174753_SELF 승인(VM 자가진단 FU FU|20261130161442_SELF). 근거 = tools/Docs/make_testcases.py:149 endpoints.csv 와 265 is_main(c, ...) 가 Doc/asisfacts/screens/<self.ID> 를 씀. 이번 반영 뒤 96행대 P 는 aid. 반영 뒤 SYS0016, SYS0019, SYS0020, SYS0021 tgt 0
+- 변경: os.path.join(ROOT, 'Doc', 'asisfacts', 'screens', self.ID) 2곳 → __init__ 에서 self.pack = P 로 둔 값 사용. 파일 tools/Docs/make_testcases.py. 대상 밖 변경 5개(다른 작업).
+- 확인(17:37 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4490, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 17:30:13 python -B -m py_compile tools/Docs/make_testcases.py 결과 compile_ok. 비교 결과 SYS0020 diff, DMF0004 same, SCP0096 same. SYS0020 저장 대상 0 → 8, 조회조건 5 → 5. grep 결과 asisfacts/screens 경로가 남은 곳은 127행 P = ...aid 1곳. 파일 CR 0개(LF 유지)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Docs/make_testcases.py.bak_20261203_self1727(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R324 같은 문제: tools/CloudPkg/cloud_pkg.py:512 모든 실행 SQL 머리(hdr)가 실행 계정을 주석으로만 적음. 로그인 계정, CURRENT_SCHEMA, 권한 확인이 없고 (2026-12-03 17:24)
+- 사용자(2026-12-03 17:24): 개선안 20261201112954_SELF 승인(VM 자가진단 S13 S13|R324|tools/CloudPkg/cloud_pkg.py). 근거 = 규칙 R324 "클라우드 이관 SQL 생성기는 실행 앞부분에서 로그인 계정, CURRENT_SCHEMA, 필요한 권한을 확인해 대상 스키마와 다르거나 권한이 없으면 사유와 조치 문구를 출력하고 변경 전에 멈춤" (원래 지시 2026-11-25 14:58 "클라우드에서 05 실행시에도 오류 발생, 20 실행 시 아래 오류 발생 합니다. > FOUND 보완 구간 1345~1361줄 DECLARE * 오류 발생 행: 1: ORA-01031: 권한이 불충분합니다 ORA-06512: 97행 https://docs.oracle.com/error-h") · tools/CloudPkg/cloud_pkg.py:512 f" * 실행 계정 = SCM_MGR (전체 F5 · 반복 실행 안전){extra}\n */\nSET DEF
+- 변경: hdr 에 확인 블록을 더함: SYS_CONTEXT 의 SESSION_USER, CURRENT_SCHEMA 가 SCM_MGR 이 아니거나 SESSION_PRIVS 에 그 파일이 쓰는 권한(CREATE TABLE, CREATE PROCEDURE 등)이 없으면 사유와 조치 문구를 출력하고 RAISE_APPLICATION_ERROR. 도구 설정에 따라 다음 문장이 계속 실행되므로 변경 블록 안(10, 20, 30, 40, 99, patchgen 의 DECLARE 블록 첫머리)에도 같은 검사를 넣음. 25_SHARED 에도 붙임. 00, 90 은 출력만. 리허설 rehearse() 통과 확인.. 파일 tools/CloudPkg/cloud_pkg.py, _artifacts/_diagnostics/CLOUDPKG_R324_20261203/selftest.py. 대상 밖 변경 39개(다른 작업).
+- 확인(17:24 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4486, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 반영 전: run_all.js 미측정(전체 시험 금지 지시). 반영 뒤: python -m py_compile tools/CloudPkg/cloud_pkg.py → COMPILE_OK (17:17:49). python -u _artifacts/_diagnostics/CLOUDPKG_R324_20261203/selftest.py (사내 SCM_MGR, 17:20:49) → 'RESULT 10 / 10': SCM_MGR 정상 OK 줄, 없는 권한 'ORA-20981: 권한 없음: CREATE FAKEPRIV — 변경 전에 멈춤', CU
+- 미확인: 반영 뒤 확인 1건: node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/CloudPkg/cloud_pkg.py.bak_20261203_self1710(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 끝난 근거가 있는 남은 일 문장 7건 정리(예외 6행, 진행 기록 1곳) (2026-12-03 17:24)
+- 사용자(2026-12-03 17:24): 개선안 20261202064723_SELF 승인(VM 자가진단 S16 discover-finished-sentences-20261202). 근거 = 입력 key D1|ENGINE_MASTER, D7|session:1a09d305, D7|session:a1e9e1e0, D7|session:cb30e3d5. (1) _ENGINE_MASTER.md:1936 '실제 CheckList 안 동작은 미확인(다음 실행)': SCP0005 e2e/load_samples.csv 11-30 22:07:50 부터 기록, SSP0005 로그(2026-12-01T20-09-04) 3087행 [부하 기록 요약] 표본 497개, 미측정 0개. (2) 1987 '남은 UNKNOWN 54칸 = DMF0045 34': 2005, 2007행 L1 20 → 4 → 0, work_LOCKFACTS.json 12-02 01:50:12 totals 에 L1 없음, DMF0045 edit_expe
+- 변경: 전: 위 문장 7건이 남은 일로 올라옴. 후: improve_discover_ignore.csv 에 6행 추가((2)~(7). source 는 ^ENGINE_MASTER$ 또는 ^session:<id>$, pattern 은 문장 고유 구절, reason 은 위 근거, decided_at 2026-12-02, by VMO 확인). pattern 은 '남은 UNKNOWN 54칸 = DMF0045', 'BATCH JOB 요청 BQ20261130_104034', '실제 화면에서 조건이 재사용되는 것은', 'EG022 의 .Div 선택 실패. ERROR 7건', '클라우드 오류 원인은 미확인입니다', '운영 DB 이름이 SP에 남은 것으로 판정합니다'. (1)은 같은 문구를 쓰는 다른 줄까지 가리므로 예외 행을 두지 않고 1936행의 '실제 CheckList 안 동작은 미확인(다음 실행).' 1곳만 '실제 CheckList 안 동작 확인(11-30 22:07 SCP0005 load_sampl. 파일 tools/Harness/rules/improve_discover_ignore.csv, Doc/verify/_ENGINE_MASTER.md. 대상 밖 변경 38개(다른 작업).
+- 확인(17:24 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4486, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 12-03 17:15 반영 전: selftest ALL PASS, D1|ENGINE_MASTER 14, D7|session:1a09d305 7, D7|session:cb30e3d5 5, D7|session:a1e9e1e0 4(--days 4). 12-03 17:18 반영 뒤: selftest ALL PASS, ENGINE_MASTER 11, 1a09d305 5, cb30e3d5 4, a1e9e1e0 3(--days 4), errors [], 새 6행 ignore_zero 0(--days 4). 반영 전 → 반영 뒤 = 14→11, 
+- 미확인: 반영 뒤 확인 1건: python tools/Harness/verify/engine_selfcheck.py PASS.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/rules/improve_discover_ignore.csv.bak_20261203_self1711, Doc/verify/_ENGINE_MASTER.md.bak_20261203_self1711(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: SCP0096 TestCases4 문서의 «.csv» 38곳 (2026-12-03 17:24)
+- 사용자(2026-12-03 17:24): 개선안 20261201110038_SELF 승인(VM 자가진단 FU FU|20261130220900_SELF). 근거 = make_docs.py SCP0096 반영 뒤 출력: 0.개요 «.csv» 39, 41행(2곳), 테스트 «.csv» 31~637행(36곳)
+- 변경: 시험 문장의 파일 이름(.csv) → 업무 말(컬럼 메타 등). 바꿀 문장은 소스 미확인. 파일 tools/Docs/make_testcases.py, _artifacts/_tmp/count_csv_tc.py, _artifacts/_tmp/sample_tc.py. 대상 밖 변경 47개(다른 작업).
+- 확인(17:24 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4486, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 17:15~17:17. py_compile 통과. make_docs.py SCP0096 임시 생성 후 TestCases4 .csv 셀 40 → 0(0.개요 B39, B41 2셀 + 테스트 시트 38셀). 시트 행 수 반영 전후 같음(0.개요 43, 테스트 640, 권한·Division 매트릭스 9, 권한·Division 차이 목록 16, 자동검증 전용 70, 커버리지 대조 12). 바뀐 문장 예: B39 '정합검증 원장의 연결 행 판정: ...', AQ633 '키 전체 목록 이관 누락 키 목록', W317 '별칭
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Docs/make_testcases.py.bak_20261203_self1710(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R323 같은 문제: tools/Analysis/verify_query/verify_query.py:1078 회신 결과 글에 '원인' 줄과 분석 파일 링크가 없음. VQ 줄과 오류 번호 표를 나열하고,  (2026-12-03 17:24)
+- 사용자(2026-12-03 17:24): 개선안 20261201112952_SELF_2 승인(VM 자가진단 S13 S13|R323|tools/Analysis/verify_query/verify_query.py). 근거 = 규칙 R323 "사용자가 회신한 실행 결과를 분석하는 작업은 원인, 근거 값, 조치를 답변 본문에 적고 분석 파일 링크를 함께 제시함" (원래 지시 2026-11-25 14:11 "클라우드 분석 내용이 안보입니다..") · tools/Analysis/verify_query/verify_query.py:1078 L += ['## 회신 결과 해석', '읽은 자료 %s. VQ 줄 %d개%s'
+- 변경: 회신 해석 앞에 원인, 근거 값, 조치 줄을 둠. 이상 행이나 오류 번호로 정해지지 않으면 '원인 미확인'과 다음 확인 항목을 적음. --out 파일 또는 Doc/verify/<ID> 의 분석 MD 를 link() 로 함께 출력함.. 파일 tools/Analysis/verify_query/verify_query.py. 대상 밖 변경 39개(다른 작업).
+- 확인(17:24 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4486, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 17:15:38 반영 전 selftest: PASS 47줄, 'ALL PASS' → 2026-12-03 17:16:53 반영 뒤 py_compile COMPILE_OK, selftest PASS 52줄, 'ALL PASS'(추가 5건: 원인 줄이 해석 앞, 이상 0건은 원인 미확인 / 이상 행 원인, 근거, 조치 / 오류 번호 원인 / 분석 MD 저장, 링크 / --out 저장소 안이면 그 파일 링크)
+- 미확인: 반영 뒤 확인 1건: node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Analysis/verify_query/verify_query.py.bak_20261203_self1710(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: U3 반영 줄 판정: 실행 중인 orch-selfcheck.js 에 applyQueue 가 없을 때 BATCH JOB 순서를 쓰지 않아 맨 앞이 아닌 안을 859분 정체로 올리는 오판 (2026-12-03 17:24)
+- 사용자(2026-12-03 17:24): 개선안 20261201174146_SELF 승인(VM 자가진단 S13 S13|U3|stuckProp). 근거 = events.jsonl 2026-12-01T09:37:18 selfcheck.hotreload pid 13044 hot orch-usercheck.js, reload orch-selfcheck.js. activations.jsonl 마지막 창 로드는 08:59:55 pid 13044 라 applyQueue(orch-selfcheck.js:1043, 설치본 13:27)는 실행 중 코드에 없음. orch-usercheck.js:161 은 applyQueue 가 없으면 sc.applyOrder(pend) 로 내려가고 163행 line = order 임. applyOrder(orch-selfcheck.js:1030)는 repairOf 안을 맨 앞에 둠. 2026-12-01 17:41 재현: applyOrder 맨 
+- 변경: 전: applyQueue 가 없으면 applyOrder 첫 안을 줄 맨 앞으로 보고 2주기 넘으면 fail. 후: applyQueue 가 없고 applyOrder 만 있을 때 mod('orch-batch') 가 ready(), on() 이고 state() 가 있으면 order = pick(applyOrder(pend)) 로 줄을 정함. 목록 밖 안은 줄 맨 앞과 정체 판정에서 빼고 개선안 수 표시(pend)는 종전대로 둠. 줄이 비면 u3Head 를 지우고 propQueue warn 을 냄. detail 에 '창 다시 로드 전(applyQueue 없음), BATCH JOB 순서로 판정' 을 붙임. applyQueue 가 있을 때, BATCH JOB 상태가 없을 때, orch-batch 가 준비되지 않았을 때의 판정은 종전대로. t_orch_usercheck.js 에 시험 추가: ① applyQueue 없음 + run 단계, order 뒤쪽 repairOf 안을 u3Head 90분으로. 파일 tools/VibeManager/orch-usercheck.js, tools/VibeManager/test/t_orch_usercheck.js. 대상 밖 변경 32개(다른 작업).
+- 바꾸지 않은 대상 16개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(17:24 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4486, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 17:13~17:16. 반영 전 → 반영 뒤: t_orch_usercheck.js PASS 512 FAIL 2 → PASS 514 FAIL 0. ① 반영 뒤 'PASS U3 ① ... propQueue ... 줄 맨 앞 R0 0분째 · 창 다시 로드 전(applyQueue 없음), BATCH JOB 순서로 판정'. ② 'PASS U3 ② ... stuckProp ... 줄 맨 앞에서 90분 ... 줄 맨 앞 R0 90분째'. ③ 'PASS U3 ③ ... 줄 맨 앞 RP 90분째'(종전 판정). node --ch
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-usercheck.js.bak_20261203_self1710, tools/VibeManager/test/t_orch_usercheck.js.bak_20261203_self1710(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: toolhealth_rc.csv 의 asis_live_auto.py 줄 번호 근거 갱신 (2026-12-03 17:24)
+- 사용자(2026-12-03 17:24): 개선안 20261201082544_SELF 승인(VM 자가진단 FU FU|20261130183018_SELF). 근거 = tools/Harness/rules/toolhealth_rc.csv:2 근거가 asis_live_auto.py:121, :123, :130, :133, :136, :151, :157 을 가리키나 이번 추가로 이 반환 위치가 뒤로 밀림. rc 3 의 뜻은 그대로
+- 변경: 전: 옛 줄 번호. 후: 이번 반영 뒤 줄 번호. 파일 없음. 대상 밖 변경 18개(다른 작업).
+- 바꾸지 않은 대상 1개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(17:24 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4486, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 17:15:41 toolhealth_scan.py --selftest: 반영 전 ALL PASS(23건) → 반영 뒤 같음(파일 안 고침). asis_live_auto.py return 3 = 217, 219, 226, 232행(main 안). toolhealth_rc.csv 2행 근거에 줄 번호 없음. bak_20261203_self1711 과 지금 파일 2행 같음
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: asis_live_scen_run.py 가 --only 를 읽지 않음 (2026-12-03 17:24)
+- 사용자(2026-12-03 17:24): 개선안 20261201161757_SELF 승인(VM 자가진단 FU FU|20261201015106_SELF). 근거 = asis_live_screen.py:319~323 이 run, conds, cells 단계에 --only 를 넘기지만 asis_live_scen_run.py 에는 --only 처리 없음(grep)
+- 변경: 전: 전체 분기를 실행. 후: 세 도구와 같은 기준(정적 판정 분기만 제외)으로 실행. 파일 없음. 대상 밖 변경 17개(다른 작업).
+- 바꾸지 않은 대상 1개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(17:24 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4486, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 17:15:09~17:15:30 · python -m py_compile tools/AsisLive/asis_live_scen_run.py → COMPILE_OK · git diff --stat → 1 file changed, 83 insertions(+), 8 deletions(-) (변경이 이미 작업 폴더에 있음, 미커밋) · --plan 출력 SCP0005 4 → 2, SCP0028 5 → 2 · 제외 분기 5건 전부 scen_units.csv '정적 우선' · 정적 아닌 제외 0건
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: asis_live_screen.py 의 단계별 목록 정규식이 도구의 진입 이벤트와 다름 (2026-12-03 17:24)
+- 사용자(2026-12-03 17:24): 개선안 20261201161755_SELF 승인(VM 자가진단 FU FU|20261201015106_SELF). 근거 = asis_live_screen.py:169~176 RUN_KIND. input: 목록에서 빠진 동적 분기 366건(.Changed 269, _Changed 76, .EditChange 14, .CellChanged 3, ActiveSheetChanging 2, ActiveSheetChanged 2), 이 중 323건은 어느 단계 목록에도 없음. 목록에 있으나 도구 대상이 아닌 1980건(SHEET 축 1968, TextChanged 7, SelectionChanged 5). event: ClipboardPasting 2건(SCP0046), TopChange 1건(SCP0104). 2026-12-01 why.py 출력
+- 변경: 전: 목록이 도구 대상과 다르고 동적 분기 0건으로 판단된 단계는 런처를 띄우지 않음. 후: 목록을 도구의 진입 정규식으로 만듦. 파일 없음. 대상 밖 변경 16개(다른 작업).
+- 바꾸지 않은 대상 1개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(17:24 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4486, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 17:15 실행. v_1755_stage.py 출력 screens 145 of 145, mismatch 0, read_fail 0, input 목록 721/도구 대상 832, event 383/522(목록 밖 분기는 정적·정적 우선이라 목록 대상 아님). python -m py_compile tools/AsisLive/asis_live_screen.py 결과 compile_ok. 반영 전 → 반영 뒤 = 같은 값(파일 변경 없음, 이미 반영된 상태에서 1회 측정)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R321 같은 문제: Doc/verify/_common/CLOUD_USER_ERROR_LIST_20261123.sql:4 make_user(verify_query.py:910)가 복사하는 틀의 첫 블록이 (2026-12-03 17:24)
+- 사용자(2026-12-03 17:24): 개선안 20261201112951_SELF 승인(VM 자가진단 S13 S13|R321|Doc/verify/_common/CLOUD_USER_ERROR_LIST_20261123.sql). 근거 = 규칙 R321 "검증 쿼리 생성기는 사용자가 확인하려는 결과(오류 발생 건과 원인)를 첫 블록에 1건 1행으로 내고 블록마다 결과 행이 뜻하는 내용을 주석으로 적음" (원래 지시 2026-11-23 15:14 "무슨 내용을 보여주고 있는 건가요? 클라우드, 운영에서 DMF0082 에서 SQL ERROR 발생분에 대해서 조회하고 원인을 확인하고자 하는 것 입니다.") · Doc/verify/_common/CLOUD_USER_ERROR_LIST_20261123.sql:4 -- [1] 화면별 오류 건수
+- 변경: [2] 오류 요청 상세를 첫 블록으로 옮기고 '오류 요청 1건 = 1행' 주석을 더함. 화면별 건수는 뒤로 보냄. TPL_USER 'regina28' 문자열과 SYSDATE - 30 은 치환 대상이라 그대로 둠.. 파일 Doc/verify/_common/CLOUD_USER_ERROR_LIST_20261123.sql. 대상 밖 변경 13개(다른 작업).
+- 확인(17:24 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4486, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 17:15:08 자기 점검(python 바이트 검사): 블록 머리 순서 [1] 오류 요청 상세 → [2] 화면별 오류 건수 → [3]~[5] 그대로. 치환 대상 'regina28' 6곳, 'SYSDATE - 30' 4곳으로 반영 전과 같음. 문장 끝 ';' 5개. CR 0, LF 105(원래 LF 파일, 줄 끝 유지). git diff --stat 22 insertions, 21 deletions. 17:15 이후 python -u tools/Analysis/verify_query/verify_query.py s
+- 미확인: 반영 뒤 확인 1건: node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/verify/_common/CLOUD_USER_ERROR_LIST_20261123.sql.bak_20261203_self1710(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 작업 영역 FACTS 진단 지시에 TOBE_PACK 설명 추가 (2026-12-03 17:24)
+- 사용자(2026-12-03 17:24): 개선안 20261201082703_SELF 승인(VM 자가진단 FU FU|20261130224535_SELF). 근거 = tools/Harness/prompts/vmo_work_facts.md:5-15 입력 설명에 TOBE_PACK 없음. 12행은 totals 를 endpoint_usage_summary.txt 와 비교한다고 적어 TOBE_PACK(건수 또는 null)은 비교 대상이 아님을 적어야 함
+- 변경: 전: TOBE_PACK 묶음을 받은 진단이 원인 후보와 조치(tools/TobeFacts/run.ps1 교차검증·Pack)를 모름. 후: 입력 종류, 확인 파일, 추출기 실행 금지, totals 비교 제외를 적음. 파일 tools/Harness/prompts/vmo_work_facts.md. 대상 밖 변경 10개(다른 작업).
+- 확인(17:24 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4486, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: grep -c TOBE_PACK tools/Harness/prompts/vmo_work_facts.md: 반영 전 0 → 반영 뒤 3 (11행 입력 설명, 16행 비교 제외, 17행 totals.TOBE_PACK null=미측정). 2026-12-03 17:14:50 → 17:15:10
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/prompts/vmo_work_facts.md.bak_20261203_self1710(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R322 같은 문제: tools/CloudPkg/cloud_pkg.py:633 영구 테이블이 클라우드에 있으면 EXISTS 만 찍고 컬럼 변경 SQL 이 없음. 00_PRECHECK(857행)는 없는 컬 (2026-12-03 17:07)
+- 사용자(2026-12-03 17:07): 개선안 20261201112952_SELF 승인(VM 자가진단 S13 S13|R322|tools/CloudPkg/cloud_pkg.py). 근거 = 규칙 R322 "클라우드 이관 패키지 생성기는 사내에서 바뀐 테이블 컬럼 속성(데이터 타입, 길이, NULL 여부)을 컬럼 변경 SQL 로 패키지에 넣고, 변경 SQL 을 만들지 못한 컬럼은 이관 목록에 표시함" (원래 지시 2026-11-24 15:01 "클라우드 이관 PKG 에 CLOB 로 COLUMN 속성 변경하는 부분이 누락된 것 같은데 확인해주세요.") · tools/CloudPkg/cloud_pkg.py:633 L.append(f" /* {t} : 영구 테이블 — 없을 때만 생성(있으면 컬럼 차이는 00_PRECHECK 보고만) */")
+- 변경: 화면 소유 영구 테이블은 컬럼마다 클라우드 값과 비교해 ADD, MODIFY 를 10_DDL 에 넣음. 길이 늘림, NULL 허용은 실행하고 줄임, 타입 변경(CLOB 전환)은 새 컬럼 복사, 이름 바꿈 문장으로 만듦. 만들지 못한 컬럼은 이관 목록과 README 에 테이블.컬럼, 사내 값, 사유로 적음. 공용 테이블은 00_PRECHECK 에 속성 차이 조회를 더함. 37행 설명과 638행 문구도 맞춤.. 파일 tools/CloudPkg/cloud_pkg.py, _artifacts/_diagnostics/R322_20261203/t_rb.py, _artifacts/_diagnostics/R322_20261203/t_sync.py, _artifacts/_diagnostics/R322_20261203/t_sync_util.py. 대상 밖 변경 69개(다른 작업).
+- 확인(17:07 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4483, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 16:44:52 · 반영 전 run_all 미측정 → 반영 뒤 blocked(전체 시험 금지 지시). py_compile COMPILE_OK. t_cloud_reveal 6/6 통과. 사내 SCM_MGR ZT_R322_T 자기 시험: 'RESULT CREATE=0 REBUILD=0 SKIP=0 ALTER=10 MANUAL=3' RUN_FAIL [] · 00_PRECHECK 3-1 속성 차이 5행 → 10 실행 뒤 2행(MANUAL 컬럼 B, X) · DRY 'ORA-20901: DRY: ZT_R322_T 에 DD
+- 미확인: 반영 뒤 확인 1건: node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/CloudPkg/cloud_pkg.py.bak_20261203_self1630(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 명령 편집 집계에 write_text, write_bytes, appendFileSync, Set-Content, Out-File, WriteAllText 추가 (2026-12-03 17:07)
+- 사용자(2026-12-03 17:07): 개선안 20261201130154_SELF 승인(VM 자가진단 FU FU|20261130183519_SELF_2). 근거 = 개선안 before_after 의 쓰기 대상 목록에 없어 세지 않음. 해당 호출 수는 미측정
+- 변경: 전: open 쓰기, writeFileSync, sed -i, cp, mv, >, >> 만 셈. 후: 위 6종도 같은 경로 풀이로 셈. REC_V 를 1 올림. 파일 tools/Harness/verify/session_work_scan.py, _artifacts/_diagnostics/SWS_CMDEDIT_20261203/compare.py, _artifacts/_diagnostics/SWS_CMDEDIT_20261203/measure.py. 대상 밖 변경 58개(다른 작업).
+- 확인(17:07 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4483, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 16:4x KST. --selftest 반영 전 ALL PASS → 반영 뒤 ALL PASS(새 항목 ⑮~⑳ PASS). 처음부터 읽기 88.14초 → 55.96초. 영역 cmd_edits 합 660 → 669. 기록의 명령 편집 4082 → 4104(공통 세션 27개 기준 +22, -0). unresolved_cmds 167 → 167. 무작위 20건 원문 대조 20/20 일치. 측정 도구와 결과: _artifacts/_diagnostics/SWS_CMDEDIT_20261203/(measure.py, compa
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/session_work_scan.py.bak_20261203_self1630(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R321 같은 문제: tools/Analysis/verify_query/verify_query.py:466 점검 SQL 첫 블록 [1] 이 오류를 종류별로 묶은 건수임. 오류 1건 1행(원문, 보낸 값) (2026-12-03 17:07)
+- 사용자(2026-12-03 17:07): 개선안 20261201112950_SELF 승인(VM 자가진단 S13 S13|R321|tools/Analysis/verify_query/verify_query.py). 근거 = 규칙 R321 "검증 쿼리 생성기는 사용자가 확인하려는 결과(오류 발생 건과 원인)를 첫 블록에 1건 1행으로 내고 블록마다 결과 행이 뜻하는 내용을 주석으로 적음" (원래 지시 2026-11-23 15:14 "무슨 내용을 보여주고 있는 건가요? 클라우드, 운영에서 DMF0082 에서 SQL ERROR 발생분에 대해서 조회하고 원인을 확인하고자 하는 것 입니다.") · tools/Analysis/verify_query/verify_query.py:466 b.append(chk('1', '화면 로그 오류 종류 (최근 %d일)' % days, """
+- 변경: [1-1] 의 1건 1행 조회를 첫 블록으로 옮기고 행 수를 늘림. 종류별 건수는 뒤로 보냄. 코드 번호를 바꾸면 answer() 표(1098~1102행)도 맞춤. chk() 에 행 뜻 인자를 더해 블록마다 '-- 결과 1행 = ...' 주석과 칸 순서를 출력 SQL 에 씀. VQ|코드|구분 형식은 parse_vq 가 읽으므로 유지.. 파일 tools/Analysis/verify_query/verify_query.py, _artifacts/_vq_r321_check.py. 대상 밖 변경 45개(다른 작업).
+- 확인(17:07 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4483, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 16:36:30 반영 전: python -m py_compile 통과, python -u verify_query.py selftest PASS 47 / FAIL 0. 16:38:21 반영 뒤: py_compile 통과, selftest PASS 47 / FAIL 0, _artifacts/_vq_r321_check.py 출력 'CHK order [1, 1-1, 1-2, 1-3, 2, 2-1, 3, 5, 5-1, 6, 7, 8, 9]', 'first CHK = 1 True', '[1] rows 50 True', '[
+- 미확인: 반영 뒤 확인 1건: node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Analysis/verify_query/verify_query.py.bak_20261203_self1630(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지적 감지기 추가 U39 duplicateJobRun: VMW 에서 실행한 뒤 실행 여부가 보이지 않아 다시 누르면 같은 업무, 같은 화면이 두 번 실행됨 (2026-12-03 17:07)
+- 사용자(2026-12-03 17:07): 개선안 20261201084318_SELF 승인(VM 자가진단 S13 S13|U39). 근거 = 사용자 지적(2026-12-01T07:38:27+09:00) "vmw 에서 작업을 실행 후 실행여부가 보이지 않아서 다시 실행을 한 경우에 두번 실행 됩니다. 한번 실행하면 동일 화면의 실행 버턴이 동작하지 않도록 해주세요. 그리고 실행되었다고 토스트 등으로 알려주세요."
+- 변경: DETECTORS 에 duplicateJobRun 없음 → 추가. 판정: job.item.start 의 (label, screen)이 같고 job 이 다른 쌍에서, 뒤 작업의 job.start 시각이 앞 작업의 job.start 뒤이고 앞 작업 그 화면의 job.item.end 보다 앞이면 fail. 뒤 작업이 앞 작업을 기다렸다가 차례로 돈 때도 셈. 앞 작업의 job.item.end 가 없으면 작업 종료, 중지 기록 시각을 끝으로 씀. 같은 job 의 재시도(try 2 이상)는 제외. 기준 사례: J20261201_065730(06:57:31)과 J20261201_065734(06:57:34), SSP0005 는 앞 작업 06:58:45 끝, 뒤 작업 06:59:00 시작 · 읽을 기록: .vibe/orch/events.jsonl 의 job.start(job, label, ms), job.item.start(job, label, screen, try, ms), job.item.e. 파일 tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json, tools/VibeManager/test/t_orch_usercheck.js. 대상 밖 변경 43개(다른 작업).
+- 바꾸지 않은 대상 16개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(17:07 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4483, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 16:37:49 node --check orch-usercheck.js, t_orch_usercheck.js 통과, user_checks.json JSON 읽기 통과. t_orch_usercheck.js ALL PASS(반영 전 ALL PASS → 반영 뒤 ALL PASS). python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet → '문장 302 | 위반 0 | 제외 1'(반영 전 0 → 반영 뒤 0). targets 안 시험 16개
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-usercheck.js.bak_20261203_self1630, tools/VibeManager/user_checks.json.bak_20261203_self1630, tools/VibeManager/test/t_orch_usercheck.js.bak_20261203_self1630(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: asis_live_screen.py 의 input 단계 목록이 scen_input 의 대상 이벤트를 담지 않음 (2026-12-03 17:07)
+- 사용자(2026-12-03 17:07): 개선안 20261201103044_SELF 승인(VM 자가진단 FU FU|20261201015106_SELF). 근거 = tools/AsisLive/asis_live_screen.py:173 정규식이 _Change, EditMode, LeaveCell 등만 보고 Changed, CellChanged, .Change 를 보지 않음. 2026-12-01 10:28:36 측정: 4화면 목록 30행 중 scen_input 대상 2행, scen_input 대상 65개 중 동적 62개가 목록 밖
+- 변경: 전: input 목록을 별도 정규식으로 만듦. 후: scen_input.targets, scen_event.targets 의 분기 ID 를 기준으로 목록을 만들고, 목록 0행이어서 단계를 건너뛰는 화면에 대상 동적 분기가 없는지 확인. 파일 tools/AsisLive/asis_live_screen.py, _artifacts/_diagnostics/VMO_20261201103044_SELF/plan_test.py. 대상 밖 변경 37개(다른 작업).
+- 확인(17:07 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4483, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 16:37:54 python -m py_compile tools/AsisLive/asis_live_screen.py → COMPILE_OK. plan_test.py 출력 '결과 화면 5 · 불일치 0'(반영 전 16:37:00 '결과 화면 5 · 불일치 4'). 잘못된 옵션(--bogus) 종료 코드 0 아님 유지 확인. 전체 시험(run_all.js)은 지시대로 실행하지 않음
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/AsisLive/asis_live_screen.py.bak_20261203_self1630(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: SSP0021 에서 asis_live_scen_matrix.py KeyError 'control', asis_live_scen_cmp.py AttributeError 로 rc 1 (2026-12-03 17:07)
+- 사용자(2026-12-03 17:07): 개선안 20261201083449_SELF 승인(VM 자가진단 FU FU|20261201014324_SELF). 근거 = 임시 사본(실자료 Doc/asislive/SSP0021) 실행 반영 전후 같음. scen_matrix.py:34 a["control"] KeyError. scen_cmp 는 'str' object has no attribute 'get', 줄 번호 미확인. 실제 폴더 실행은 안 함
+- 변경: 전: control 이 없거나 문자열인 acts 항목에서 예외로 끝나 scenario_matrix.csv, scenario_compare.csv 를 쓰지 않음. 후: 원인 acts 파일을 확인하고 그 형식을 읽거나 사유를 적고 건너뜀. 파일 tools/AsisLive/asis_live_scen_matrix.py, tools/AsisLive/asis_live_scen_cmp.py, _artifacts/_diagnostics/VMO_20261201083449/run_copy.py. 대상 밖 변경 36개(다른 작업).
+- 확인(17:07 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4483, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: python -m py_compile 두 파일 compile-ok. run_copy.py before → SSP0021 matrix rc 1 KeyError 'control' @36, cmp rc 1 AttributeError @103, 산출 없음 / run_copy.py after(2026-12-03 16:37:37) → SSP0021 matrix rc 0, cmp rc 0(분기 246, 판정필요 34, 차이(오류 후보) 3, TO-BE 미검증 62, AS-IS 미실행 132, 도달 경로 없음 15), 산출 3개 생성. SCP00
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/AsisLive/asis_live_scen_matrix.py.bak_20261203_self1630, tools/AsisLive/asis_live_scen_cmp.py.bak_20261203_self1630(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: asis_live_scen_run.py 도 --only= 를 읽지 않음 (2026-12-03 17:07)
+- 사용자(2026-12-03 17:07): 개선안 20261201103046_SELF 승인(VM 자가진단 FU FU|20261201015106_SELF). 근거 = tools/AsisLive/asis_live_scen_run.py 에서 '--only' 문자열 검색 0건, 같은 파일에서 sys.argv 를 쓰는 줄은 1664행 1곳. asis_live_screen.py:319~323 이 run, conds, cells 단계에 --only= 를 붙여 호출
+- 변경: 전: run, conds, cells 단계가 전체 버튼과 컨트롤을 실행. 후: scen_input.only_pick 과 같은 규칙으로 실행 대상을 거름. 파일 tools/AsisLive/asis_live_scen_run.py, _artifacts/_diagnostics/scen_run_only_20261203/plan_check.py. 대상 밖 변경 36개(다른 작업).
+- 확인(17:07 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4483, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: python -m py_compile tools/AsisLive/asis_live_scen_run.py → COMPILE_OK. 계획 출력 시험 결과는 _artifacts/_diagnostics/scen_run_only_20261203/out.txt (2026-12-03 16:37:24). 반영 전: --only= 를 읽는 코드 0건이라 목록과 관계없이 전체 대상을 실행함(예: DMF0042 run 분기 37, conds 60, cells 51). 반영 뒤: 목록 적용 후 15, 20, 43. 반영 전 파일에는 --plan 이 없어
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/AsisLive/asis_live_scen_run.py.bak_20261203_self1630(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: Doc/tobefacts/_index.csv(2026-10-16 판)와 인덱스에 없는 SCP0015 화면 폴더 확인 (2026-12-03 17:07)
+- 사용자(2026-12-03 17:07): 개선안 20261201082707_SELF 승인(VM 자가진단 FU FU|20261130224535_SELF). 근거 = Doc/tobefacts/_index.csv 2026-10-16 19:15:34, Doc/tobefacts/screens/SCP0015/SCP0015_summary.md 2026-10-22 12:50, screens/_index.csv 에 SCP0015 행 없음(grep 0건)
+- 변경: 전: 옛 판이 남아 사실 파일로 읽힐 수 있는지 미확인. 후: 읽는 도구를 확인해 지우거나 남길지 정함. 파일 Doc/tobefacts/_index.csv. 대상 밖 변경 35개(다른 작업).
+- 확인(17:07 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4483, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 16:34:45 반영 전: Doc/tobefacts/_index.csv 2026-10-16 19:15, 195행, SCP0015 1행(supply/plan-management). screens/_index.csv 에 SCP0015 0행, 같은 page_key 가 SCP0134. FE plan-management.constants.ts:1 MENU_ID='SCP0134'. tools 아래 최상위 _index.csv 를 읽는 코드 0건(TobeFacts fe.js:123, pack.js:15 는 screens/_in
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/tobefacts/_index.csv.bak_20261203_self1630(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: _ENGINE_MASTER.md 에 build_router.py 옵션 검사 1줄 기록 (2026-12-03 17:07)
+- 사용자(2026-12-03 17:07): 개선안 20261201082656_SELF 승인(VM 자가진단 FU FU|20261201014325_SELF). 근거 = 개선안 20261201014325_SELF verify 의 '_ENGINE_MASTER.md 1줄' 이 targets 에 없어 blocked
+- 변경: 전: 기록 없음. 후: '2026-12-01 build_router.py: --check 밖의 - 인자면 사용법만 출력(--help, -h 는 0, 그 밖 2). toolhealth T6 111 → 110' 1줄 추가. 파일 Doc/verify/_ENGINE_MASTER.md. 대상 밖 변경 4개(다른 작업).
+- 확인(17:07 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4483, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 16:35 grep -c build_router Doc/verify/_ENGINE_MASTER.md 반영 전 0 → 반영 뒤 1. 2017행 '- 2026-12-01 build_router.py: --check 밖의 - 인자면 사용법만 출력(--help, -h 는 0, 그 밖 2). toolhealth T6 111 → 110'. git diff -U0 에서 이번 안의 추가는 2017행 1줄
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/verify/_ENGINE_MASTER.md.bak_20261203_self1630(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: changed_outside.md 83줄 Doc/recon 쓴 작업 정정 + 32줄 수식어 '모두' 삭제 (2026-12-03 16:00)
+- 사용자(2026-12-03 16:00): 개선안 20261203080155_SELF 승인(VM 자가진단 FU FU|20261203040814_SELF). 근거 = 개선안 20261202234731_SELF_2 note '03:24 확인 중 node tools/Recon/recon.js --help 가 본 실행으로 돌아 Doc/recon 5파일이 다시 만들어짐'. doc_style.py 출력 '수식어 · 1건 · …. 18개 모두 묶음6 최…'(2026-12-03 08:01:43). 앞 반영(20261203041313_SELF)은 83줄만 고쳐 32줄 기존 위반으로 검증 실패 (반영 실패한 20261203041313_SELF 를 고친 안 · 원인 안의 검증 기대값이 틀렸음. verify 가 'doc_style.py 위반 0' 으로 파일 전체 절대값을 걸었는데, Doc/vm_multi_project/p4/changed_outside.md 32줄 '18개 모두 묶음6 최상
+- 변경: 83줄 전: '- Doc/recon 5개를 쓴 작업은 미확인. 대상 개선안 24개 changed_files 에 없음' 후: '- Doc/recon 5개는 03:24 개선안 20261202234731_SELF_2 확인 중 recon.js --help 실행이 씀. 대상 개선안 24개 changed_files 에 없음'. 32줄 전: '18개 모두 묶음6 최상위 도구' 후: '18개는 묶음6 최상위 도구'. 두 줄 말고 바꾸지 않음. 파일 Doc/vm_multi_project/p4/changed_outside.md.
+- 확인(16:00 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4471, FAIL 0), 정의 정합 통과. 개선안 확인: 2026-12-03 15:58:53 반영 전: 32줄 '18개 모두 묶음6', 83줄 'Doc/recon 5개를 쓴 작업은 미확인', doc_style '문장 60 | 위반 1 | 수식어 1' → 2026-12-03 15:59:02 반영 뒤: 32줄 '18개는 묶음6', 83줄 '03:24 개선안 20261202234731_SELF_2 확인 중 recon.js --help 실행이 씀', doc_style '문장 60 | 위반 0'. git diff --stat '1 file changed, 2 insertions(+), 2 dele
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p4/changed_outside.md.bak_20261203_self1558(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: orch-state.js snapshot 에 시작 시각 t0 추가 (2026-12-03 15:58)
+- 사용자(2026-12-03 15:58): 개선안 20261201195837_SELF 승인(VM 자가진단 FU FU|20261130173528_SELF). 근거 = tools/VibeManager/orch-state.js:151-155 가 sec(반올림)만 보냄. 화면은 at - sec 로 계산해 최대 0.5초 오차
+- 변경: chains, step, procs, claudes, jobs 에 t0 추가. orchestra.js elAt 은 t0 가 오면 그 값을 씀(반영됨). 파일 tools/VibeManager/orch-state.js. 대상 밖 변경 1개(다른 작업).
+- 바꾸지 않은 대상 34개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(15:58 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4471, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-03 15:56:41 실행. 반영 전: node --check 통과, t_orch_unv.js 'ALL PASS'. 반영 뒤: node --check 통과, t_orch_unv.js 'PASS 측정 전 = 건수 없음 null' 외 4건 PASS, 'ALL PASS'. python tools/Docs/doc_style.py tools/VibeManager/orch-state.js --quiet → 'orch-state.js | 문장 3 | 위반 0 |' (반영 전 0 → 반영 뒤 0)
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-state.js.bak_20261203_self1555(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: orch-state.js 가 job.scope 로 작업 total 을 바꾸고 out 화면은 done 에 더하지 않음 (2026-12-03 15:55)
+- 사용자(2026-12-03 15:55): 개선안 20261201191832_SELF 승인(VM 자가진단 FU FU|20261130154218_SELF_2). 근거 = orch-state.js:61~64 는 job.start, job.item.start, job.item.end, job.end 만 처리함. job-runner.js 가 job.scope(total)와 job.item.end(out) 을 내지만 상황판 total 은 그대로이고 out 화면도 done 에 1 더해짐
+- 변경: job.scope 처리 추가: jobs.get(ev.job).total = ev.total. job.item.end 는 running 을 줄이고 ev.out 이면 done 을 더하지 않음. 파일 tools/VibeManager/orch-state.js.
+- 바꾸지 않은 대상 34개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(15:55 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4471, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-03 15:53:39 반영 전: node --check 통과(CHECK_OK), snapshot jobs {"job":"JT_SCOPE","total":5,"done":1,"running":0} → 2026-12-03 15:53:50 반영 뒤: node --check 통과, {"job":"JT_SCOPE","total":2,"done":0,"running":0}. 문장 규칙 python tools/Docs/doc_style.py tools/VibeManager/orch-state.js --quiet: 'orch-sta
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-state.js.bak_20261203_self1553(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R334 같은 문제: tools/VibeManager/orch-agent.js:106 FE, BE 폴더 이름이 정규식에 고정되어 다른 프로젝트의 FE, BE 경로는 '빼지 않는 곳'으로 인식하지 않음 (2026-12-03 15:50)
+- 사용자(2026-12-03 15:50): 개선안 20261202111247_SELF 승인(VM 자가진단 S13 S13|R334|tools/VibeManager/orch-agent.js). 근거 = 규칙 R334 "VM 환경설정, 룰, hook, 하네스, DB 접속은 프로젝트 단위로 두고 새 프로젝트는 공통 기본만 이어받아 그 프로젝트의 AS-IS, TO-BE 구성 기준으로 다시 설정함" (원래 지시 2026-12-02 10:25 "VM, VMW, VMO 의 현재의 모든 설정은 NSCM 이라는 PROJECT 의 항목입니다. VM의 기능으로 프로젝트 생성, 프로젝트 선택 기능을 추가하고자 합니다 . 현재의 모든 환경설정 및 로직은 NSCM 선택 시 적용대상입니다. 다음 프로젝트로 PartnerERP_SAMWON 을 ") · tools/VibeManager/orch-agent.js:106 const KEEP_MINE = /^(nscm-fe|nscm-be|\.claude|tools\/VibeManager)\
+- 변경: 프로젝트 설정의 FE, BE 폴더 이름으로 정규식을 실행 때 만들고, .claude 와 tools/VibeManager 는 공통 고정으로 남김. 파일 tools/VibeManager/orch-agent.js, tools/VibeManager/test/t_orch_agent.js. 대상 밖 변경 10개(다른 작업).
+- 바꾸지 않은 대상 38개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(15:50 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4471, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-03 15:49:00 기준. node --check orch-agent.js, t_orch_agent.js = CHECK_OK. run_all.js 반영 전 PASS 4470 FAIL 0 → 반영 뒤 PASS 4471 FAIL 0(추가 시험 1건 통과). python tools/Docs/doc_style.py tools/VibeManager/orch-agent.js --quiet = 'orch-agent.js | 문장 126 | 위반 0'(반영 전 0 → 반영 뒤 0)
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-agent.js.bak_20261203_self1545, tools/VibeManager/test/t_orch_agent.js.bak_20261203_self1545(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사건 조치의 범위 밖 변경 판정에서 실행 중 체인과 E2E 가 쓰는 실행 기록 파일을 에이전트 변경으로 세지 않음 (2026-12-03 15:44)
+- 사용자(2026-12-03 15:44): 개선안 20261201231052_INC 승인(VM 자가진단  ). 근거 = orch-agent.js:126-137 judgeOutside, 111 otherChains 가 자기 화면 제외, 378 need-user 로 바꿈, 398 autoGo 는 status proposal 만. 사건 20261201_202530: 범위 밖 15개가 Doc/e2e/_run.acct.<pid>.json. 사건 20261201_215920: Doc/gen/SCP0028/FULLRUN.md, Doc/e2e/_run.acct.10216.json. 두 조치 로그의 도구 호출에서 이 파일 이름 0건. 쓰는 곳 = workbench.js:1289,1310 과 tools/E2E/lib/langacct.ts:73-77. 두 사건 모두 개선안이 있는데 need-user 로 알림이 감
+- 변경: 전: 경로에 다른 화면 ID 가 있을 때만 다른 작업으로 봄. 후: 다음 파일은 조치 구간에 돌던 체인이 1개 이상 있고(자기 화면 체인 포함) writes 와 cmds 에 파일 이름이 없고 cmds 에 run_verify, checklist_run, row_run, e2e_suite, eg_chain, playwright test 의 실행 명령(python, node, npx 로 부름)이 없을 때만 실행 기록으로 빼고 notes 에 적음: Doc/e2e/_run.acct.<숫자>.json, 자기 화면 체인의 Doc/gen/<화면ID>/FULLRUN.md. 이 밖의 파일과 KEEP_MINE 경로, 체인이 없는 구간은 종전대로 사용자 확인. 파일 tools/VibeManager/orch-agent.js, tools/VibeManager/test/t_orch_agent.js, _artifacts/_diagnostics/inc_20261201231052_ev.py, _artifacts/_diagnostics/inc_20261201231052_read.py. 대상 밖 변경 30개(다른 작업).
+- 바꾸지 않은 대상 51개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(15:44 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4470, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-03 15:40~15:42. 반영 전: t_orch_agent.js PASS 44, ALL PASS, SYS0001 표본 남음 19 → 반영 뒤: PASS 52, ALL PASS, SYS0001 표본 남음 18, 12-01 사건 2건 남음 15→0, 2→0. run_all.js 189/189 PASS 4470 FAIL 0 (2026-12-03T06:41:46Z). python tools/Docs/doc_style.py tools/VibeManager/orch-agent.js --quiet: 'orch-agent.js 
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-agent.js.bak_20261203_self1536, tools/VibeManager/test/t_orch_agent.js.bak_20261203_self1536(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: NSCM 값이 든 BASE-TPL 행 6개 이름 사전 등록과 행 초안 재생성 (2026-12-03 15:35)
+- 사용자(2026-12-03 15:35): 개선안 20261203152628_SELF 승인(VM 자가진단 FU FU|20261202204500_SELF). 근거 = 2026-12-03 make_rows_draft.py --verify 결과 114/120 RESULT FAIL. 사전에 없는 자리표시 6건 render 오류(user_rules R184, quick groups[0].items[5], [0].items[7], [1].items[14], [4].items[4], [4].items[25]). 원인은 15:22:33 실패 되돌리기가 placeholders.csv, nscm_values.json 만 되돌리고 tpl_draft/rows 생성 파일 3개는 남긴 것임. 15:21:55 반영 기록에서 이름 10개(docDir.testResult, docDir.screenDesign, docDir.screenAnalysis, docDir.unitTest, feFile.asi
+- 변경: placeholders.csv, nscm_values.json 에 이름 10개 다시 등록(값: Doc/테스트결과서, Doc/화면설계서, Doc/화면분석서, Doc/단위테스트, __asis-mapping__, 클라우드 이관, leekc297, NSCM_NEW, vm-dmf0082), term.META 쓰는 행에 Q078 추가. placeholders.csv CRLF 유지. 그 뒤 make_rows_draft.py(인자 없이) 실행으로 tpl_draft/rows 3개 파일 재생성. 행 글자에 NSCM 값이 없는 quick 12행은 건드리지 않음.. 파일 Doc/vm_multi_project/p3/placeholders.csv, Doc/vm_multi_project/p3/nscm_values.json, Doc/vm_multi_project/p3/tpl_draft/rows/manifest_rows.json, _artifacts/_diagnostics/vmo_20261203152628/apply.py, _artifacts/_diagnostics/vmo_20261203152628/inspect.py. 대상 밖 변경 2개(다른 작업).
+- 바꾸지 않은 대상 2개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(15:35 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4462, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 반영 전 2026-12-03 15:30:27 make_rows_draft.py --verify: 합친 결과 114/120, render 오류 6건, quick 변수 0개 행 12, user_rules 0, RESULT FAIL → 반영 뒤 15:31:49 생성 실행, 15:31:59 --verify: 120/120, render 오류 0건, quick 변수 0개 행 12, user_rules 0, RESULT PASS. placeholders.csv 이름 175 → 184 = nscm_values.json 값 175 → 184, 값
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p3/placeholders.csv.bak_20261203_self1528, Doc/vm_multi_project/p3/nscm_values.json.bak_20261203_self1528, Doc/vm_multi_project/p3/tpl_draft/rows/manifest_rows.json.bak_20261203_self1528(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R355 같은 문제: tools/Harness/verify/e2e_reuse.py:309 필수 조건 자동 채움 행이 지난번 해당없음(NA)이면 화면 소스와 검사엔진이 그대로여도 전체 재측정함. 같은 파일 (2026-12-03 15:35)
+- 사용자(2026-12-03 15:35): 개선안 20261202181541_SELF 승인(VM 자가진단 S13 S13|R355|tools/Harness/verify/e2e_reuse.py). 근거 = 규칙 R355 "CheckList 재사용 조건은 해당없음 결과도 PASS 와 같이 화면 소스와 검사엔진이 바뀌지 않았으면 재사용함" (원래 지시 2026-12-02 17:04 "NA 도 재사용 유지해주세요") · tools/Harness/verify/e2e_reuse.py:309 if req and (req.get('result') or '') != 'PASS':
+- 변경: 조건을 `(req.get('result') or '') not in OK_RES` 로 바꾸고, 모듈 안 자기 시험(selftest)에 '필수 조건 행 NA = 재사용' 사례 1건을 더함. 사유 문구 '지난 판정 PASS 아님'은 'PASS·NA 아님'으로 맞춤. 파일 tools/Harness/verify/e2e_reuse.py. 대상 밖 변경 3개(다른 작업).
+- 확인(15:35 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4462, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 15:31:15 · python -m py_compile tools/Harness/verify/e2e_reuse.py 통과 · python -u tools/Harness/verify/e2e_reuse.py --selftest 반영 전 26건 PASS 'ALL PASS' → 반영 뒤 28건 PASS 'ALL PASS'(추가: 'PASS 필수 조건 자동 채움 행 NA = 재사용', 'PASS 필수 조건 자동 채움 행 FAIL = 전부 재측정') · run_all.js 는 지시로 미실행(blocked)
+- 미확인: 반영 뒤 확인 1건: node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/e2e_reuse.py.bak_20261203_self1528(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R352 같은 문제: tools/Harness/verify/prereq.py:380 smoke 재사용 판정의 검사엔진 지문이 3개 파일뿐임. smoke-extra.ts 가 import 하는 condpla (2026-12-03 15:25)
+- 사용자(2026-12-03 15:25): 개선안 20261202174945_SELF 승인(VM 자가진단 S13 S13|R352|tools/Harness/verify/prereq.py). 근거 = 규칙 R352 "CheckList 의 E2E, SMOKE, 검사엔진 판정은 첫 시험이 아니고 이전 결과가 PASS 이며 화면 소스와 검사엔진이 바뀌지 않았을 때만 재사용하고, 오류, 판정필요 행과 전체기능 재점검은 다시 잼" (원래 지시 2026-12-02 16:36 "E2E, SMOKE 등에서도 소스가 변경되거나 기능이 변경된 경우가 아니면 재사용 가능 하도록 다시 보완 할게요.") · tools/Harness/verify/prereq.py:380 eng = [D('tools', 'E2E', 'lib', 'smoke-extra.ts'), D('tools', 'E2E', 'lib', 'nscm.ts'), D('Doc', 'e2e', 'specs', f'{mid}.smoke.spec.ts')]
+- 변경: eng 를 tools/E2E/lib/*.ts 와 tools/E2E/fixtures/*.ts 전체(또는 e2e_reuse.global_items 의 import 닫힘 지문)로 바꿈. 파일 tools/Harness/verify/prereq.py. 대상 밖 변경 3개(다른 작업).
+- 확인(15:25 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4462, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 실행. python -u tools/Harness/verify/prereq.py --selftest: 반영 전 'ALL PASS'(PASS 20줄) → 반영 뒤 'ALL PASS'(PASS 20줄). python -m py_compile tools/Harness/verify/prereq.py: 출력 없음. smoke 재사용 판정 검사엔진 지문 파일 3개(smoke-extra.ts, nscm.ts, <ID>.smoke.spec.ts) → 64개(tools/E2E/lib/*.ts 61개 + fixtures/*.ts 
+- 미확인: 반영 뒤 확인 1건: node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/prereq.py.bak_20261203_self1517(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: session_work_scan.py: 사전 키를 풀지 못한 패치 스크립트 쓰기가 편집 0, 풀지 못한 쓰기 0으로 사라지는 결함(검증을 대상 3건 기준으로 다시 잡음) (2026-12-03 15:15)
+- 사용자(2026-12-03 15:15): 개선안 20261203080605_SELF 승인(VM 자가진단 S16 S16|W|G|VM|dict_key_silent). 근거 = 원안 20261202071654_SELF 근거 그대로임. 세션 1a09d305의 par10.py(11-30T22:19:29Z), parnow.py(12-01T00:22:17Z), cmpatch.py(12-01T14:23:59Z)는 out[os.path.join(R,*f.split('/'))]=s 로 모은 뒤 for p,s in out.items(): open(p,'w') 로 씀. session_work_scan.py bind(:432-435)와 ast.Dict(:501-505)가 키를 풀지 못하면 사전에서 뺌. 그래서 반복(:466-469)이 0번 돌고, 편집과 풀지 못한 쓰기가 둘 다 0이 됨. os.path.join(:556-557)도 *f.split('/') 를 풀지 못함(:540). 12-03 07:
+- 변경: 전: 키를 풀지 못한 사전 항목을 버려 쓰기가 집계에서 빠짐. 후: ① bind와 ast.Dict가 풀지 못한 키를 '모르는 키' 1개로 사전에 남김. items, keys 반복과 sorted에서 값 None으로 나오고, open(None,'w')는 풀지 못한 쓰기 1건이 됨. get, 첨자 읽기, {**x} 합치기는 모르는 키가 있어도 오류를 내지 않음 ② 글자 값의 split(글자 인자)와 호출의 * 인자 펼치기를 풀어 os.path.join(R,*f.split('/'))를 경로로 만듦. 그 밖의 식은 종전대로 풀지 못함 ③ REC_V 4 → 5. 대기 안 20261201130154_SELF도 같은 파일의 REC_V를 고치므로 편집 직전에 REC_V를 다시 읽고 그 값에서 1 올림 ④ _ENGINE_MASTER.md에 기록 1줄을 남기고 검사기 결함 번호는 붙이지 않음. 파일 tools/Harness/verify/session_work_scan.py, Doc/verify/_ENGINE_MASTER.md, _artifacts/_diagnostics/SWS_20261203080605/repro.py. 대상 밖 변경 30개(다른 작업).
+- 확인(15:15 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4462, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 15:08~15:12. --selftest 89줄 ALL PASS → 90줄 ALL PASS. 세션 1a09d305 재현: par10.py 편집 0 → 5파일(orch-batch.js, orch-improve.js, orch-selfcheck.js, orchestra.js, t_orch_wave.js), parnow.py와 cmpatch.py 풀지 못한 쓰기 0 → 1, dup.py 그대로. --out 오류 없이 생성. python -m py_compile COMPILE_OK, 0x08 0개
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/session_work_scan.py.bak_20261203_self1504, Doc/verify/_ENGINE_MASTER.md.bak_20261203_self1504(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: DMF0020 EditButton:1002 지난 월 칸 잠금(LockColumn2 한 칸 · M_ 8자리 칸) 해석 (2026-12-03 15:15)
+- 사용자(2026-12-03 15:15): 개선안 20261203051830_SELF 승인(VM 자가진단 FU FU|20261201015105_SELF_2). 근거 = DMF0020_SalesFuturePrice.cs:964~965 이번 주 월요일 yyyyMMdd, :1000 int.Parse(sYYYYMMDD.Substring(0, 6)) > int.Parse(M_ 칸 숫자), :1002 siMain.LockColumn2(iCol, iCol, true). SpreadInfo.cs:6977~6987 LockColumn2(c1, c2, pLock) 는 c1~c2 칸 Locked 지정이라 한 칸이면 LockColumn 과 같은 결과. TO-BE 칸 이름 M_20261001(8자리)이면 6자리 년월 정수 < 8자리 정수라 AS-IS 조건이 항상 거짓, 잠그지 않음. 현재 lock_rules.csv DMF0020 1002 행 cond 끝 원자 RAW. 대기 안 2026120118
+- 변경: facts_lockrules.py: week_monday_lock 에 LockColumn2 허용 인자 추가. MONTH 분기(:815~817)에서만 ctl.LockColumn2(c, c, true) 3인자 문장을 인정함. DATE 분기와 4인자 LockColumn2, 시작·끝 칸 다른 LockColumn2 는 종전대로 RAW. :2905 대조 시험에서 MONTH + LockColumn2(iCol, iCol, true) 를 MONTH 원자 기대로 옮기고 4인자, 칸 다름 대조는 RAW 유지로 남김. condeval.ts:95~98: 칸 이름이 M_ 숫자 8자리면 false 반환(AS-IS 6자리 정수 > 8자리 정수는 항상 거짓). 그 밖 자릿수는 종전대로 평가 불가. condeval.selftest.js:60 'M_ 8자리(DMF0020)' 기대 ERR → EDIT. 파일 tools/Harness/verify/facts_lockrules.py, tools/E2E/lib/condeval.ts, tools/E2E/lib/condeval.selftest.js. 대상 밖 변경 28개(다른 작업).
+- 확인(15:15 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4462, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 15:08:04 반영 전 측정: v1 RAW 원자 11, RAW 규칙 7 / v2 ALL PASS / v3 73/73. 2026-12-03 15:10:08~15:10:32 반영 뒤 측정: v1 RAW 원자 11 → 10, RAW 규칙 7 → 6, 1002 행 cond 끝 MONTH(SELF)<MONTH(WEEKMON) / v2 ALL PASS / v3 73/73(M_ 8자리 행 EDIT). python -m py_compile facts_lockrules.py 통과
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/facts_lockrules.py.bak_20261203_self1504, tools/E2E/lib/condeval.ts.bak_20261203_self1504, tools/E2E/lib/condeval.selftest.js.bak_20261203_self1504(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tools/Harness/prompts/examples 39개 분류표(부분표 rules_hooks.csv, 합본 asset_class.csv) 누락 보완 (2026-12-03 15:14)
+- 사용자(2026-12-03 15:14): 개선안 20261203123302_SELF 승인(VM 자가진단 FU FU|20261202204508_SELF). 근거 = Doc/vm_multi_project/p3/gate6_assets.json totals.roundtrip_missing_asset_file 39, 모두 tools/Harness/prompts/examples(ls 39개). 12:32:42 grep -c prompts/examples: asset_class.csv 0, asset_class_parts/rules_hooks.csv 0. 합본은 부분표에 part, part_file 열을 앞에 붙인 형태(HP001 = 합본 567줄, 부분표 53줄 · HP010 = 합본 576줄, 부분표 62줄)라 원본인 부분표에도 같은 행이 있어야 함. 지난 반영(12:26~12:31)이 합본만 고쳐 examples 39/39 일치를 확인했으나 기대값 diffCount 0 이 
+- 변경: 부분표 HP010 행 뒤에 HP011~HP049 39행 추가(file, item_id, title, kind, class, pack, asis_dep, evidence, method, confirm). 합본 HP010 행 뒤에 part 3, part_file rules_hooks.csv 를 붙인 같은 39행 추가. 분류: 화면 ID, nscm 경로가 있는 38개 PROJECT, INDEX.md 는 NSCM 매핑표 767행에서 만든 건수 색인이라 PROJECT. 두 파일의 CRLF 줄 끝 유지. 파일 Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv, Doc/vm_multi_project/p0/asset_class.csv, _artifacts/_diagnostics/self_20261203123302/apply.py, _artifacts/_diagnostics/self_20261203123302/inspect.py, _artifacts/_diagnostics/self_20261203123302/rt_build.py, _artifacts/_diagnostics/self_20261203123302/rt_cmp.py. 대상 밖 변경 25개(다른 작업).
+- 확인(15:14 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4462, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 반영 전 15:07:45: grep prompts/examples 0/0, 줄 수 1442/472 → 반영 뒤 15:08:33: 39/39, 1481/511, 열 수 이상 0, 중복 0, CRLF 유지 · 왕복 재측정: 12:28:55 files 564 diffCount 33 → 15:09:51 files 603 diffCount 34(늘어난 1건 = improve_discover_ignore.csv, 13:04:54 다른 작업 수정분, 계층 사본 낡음), examples 39/39 일치
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv.bak_20261203_self1504, Doc/vm_multi_project/p0/asset_class.csv.bak_20261203_self1504(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: prereq.py 가 띄운 AsisFacts run.ps1 을 도중에 중지하면 Doc/asisfacts 가 섞이는 것을 막음 (2026-12-03 15:14)
+- 사용자(2026-12-03 15:14): 개선안 20261201182200_SELF_2 승인(VM 자가진단 FU FU|20261130210934_SELF). 근거 = 2026-11-30 14:39:29 prereq.py:225 가 run.ps1 을 Doc/asisfacts 에 직접 쓰게 실행, 14:55:02 VMO 중지(events.jsonl 10234행) 뒤 INPUT_MIXED 13. orch-longrun.js 는 임시 폴더 실행 뒤 exit 0 일 때만 교체하지만 prereq.py 경로는 원본 폴더에 직접 씀
+- 변경: 전: prereq.py 가 run.ps1 을 원본 outDir 로 실행, 도중 중지 때 13종 csv 만 새것. 후: 임시 outDir 로 실행하고 exit 0 일 때만 교체, 또는 중지 때 앞서 쓴 csv 를 되돌림. 파일 tools/Harness/verify/prereq.py. 대상 밖 변경 37개(다른 작업).
+- 확인(15:14 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4462, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 15:08:15 반영 전: prereq.py --selftest 17건 PASS, facts_scan.py INPUT_MIXED 0. 15:09:36~15:09:38 반영 뒤: py_compile COMPILE_OK, prereq.py --selftest 20건 PASS 'ALL PASS'(도중 중지 표본 INPUT_MIXED 0, exit 0 교체 INPUT_MIXED 0, 종전 직접 쓰기 표본 INPUT_MIXED 5), facts_scan.py 'INPUT_MIXED 0 · INPUT_STALE 0 · IN
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/prereq.py.bak_20261203_self1504(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 개선안 20261130131200_INC 의 재발 서명이 규칙 R12 전체라 효력 뒤 모든 R12 사건을 재발로 셈 (2026-12-03 15:14)
+- 사용자(2026-12-03 15:14): 개선안 20261202165932_INC 승인(VM 자가진단  ). 근거 = proposals/20261130131200_INC.json recurSig rules ['R12']. orch-recursig.js:9 ruleHit 은 '|' 없는 항목이면 inc.rule 만 비교. orch-ladder.js:203 recurOf 가 이 hits 로 L3 재발을 셈
+- 변경: 전: rules ['R12'] → R12 사건 전부가 재발. 후: rules ['R12|S13|U3|stuckProp'] 로 좁히고, 진단 사다리 프롬프트(orch-ladder.js:259)에 R12 는 sig 앞부분까지 적도록 문구 추가. 파일 .vibe/orch/proposals/20261130131200_INC.json, tools/VibeManager/orch-ladder.js, _artifacts/_diagnostics/recursig_20261202165932/v1_recur.js. 대상 밖 변경 30개(다른 작업).
+- 바꾸지 않은 대상 13개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(15:14 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4462, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 15:07 이후 실행. v1 반영 전 → 반영 뒤: 파일 서명 12-01 09:37 이후 68 → 1, 효력 뒤 50 → 1. node --check tools/VibeManager/orch-ladder.js CHECK_OK. node test/t_orch_ladder.js 종료 코드 0 'ALL PASS'. node test/t_orch_ladder_recur_time.js 종료 코드 0 'ALL PASS'. python tools/Docs/doc_style.py tools/VibeManager/orch-lad
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 .vibe/orch/proposals/20261130131200_INC.json.bak_20261203_self1504, tools/VibeManager/orch-ladder.js.bak_20261203_self1504(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: perf_check.py reply 자체 시험을 t_perf_job.js 에 추가 (2026-12-03 15:14)
+- 사용자(2026-12-03 15:14): 개선안 20261201172844_SELF 승인(VM 자가진단 FU FU|20261130225445_SELF_2). 근거 = tools/VibeManager/test/t_perf_job.js 에 reply 시험 없음. 자체 시험은 perf_check.py --selftest
+- 변경: --selftest 를 실행해 종료 코드 0 과 ALL PASS 를 확인하는 항목 추가. 파일 tools/VibeManager/test/t_perf_job.js. 대상 밖 변경 28개(다른 작업).
+- 확인(15:14 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4462, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 15:07:44 반영 전 node tools/VibeManager/test/t_perf_job.js = PASS 24건, ALL PASS(reply 자체 시험 항목 없음) → 2026-12-03 15:08:30 반영 뒤 = PASS 25건, ALL PASS. 추가 줄: 'PASS reply 자체 시험(--selftest): 종료 코드 0, ALL PASS 종료 코드 0, 시험 20건 통과, 실패 0건'. node --check tools/VibeManager/test/t_perf_job.js 출력 없음(오류 0)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/test/t_perf_job.js.bak_20261203_self1504(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: BASE-TPL 문서 H120 의 SCM_COM_SQL_LOG 자리표시 추가 (2026-12-03 15:14)
+- 사용자(2026-12-03 15:14): 개선안 20261203120715_SELF 승인(VM 자가진단 FU FU|20261202204451_SELF). 근거 = Doc/_rules_v2/hooks/sp-cursor-name-response-key.md 105줄 `SCM_COM_SQL_LOG.PARAMS`. Doc/vm_multi_project/p0/asset_class.csv 121줄 H120 분류 BASE-TPL. placeholders.csv 에 같은 파일 104줄 SCM_ADM_PROC_M 만 dbTable.SCM_ADM_PROC_M(174행)으로 있고 SCM_COM_SQL_LOG 없음. SCM_MST_FOO(H101 29줄)는 예시 이름이라 NSCM 값 아님. SCM_MST_SITE_ITEM 근거 DD-093 은 PROJECT(asset_class.csv 367줄), Q038 H031 은 PACK 이라 자리표시 대상 아님. questions.csv 회신 0건
+- 변경: placeholders.csv 에 행 1개 추가: dbTable.SCM_COM_SQL_LOG,{{dbTable.SCM_COM_SQL_LOG}},DB 객체 이름,TBL,SCM_COM_SQL_LOG,"asset_class.csv H120 근거(DB 이름 1줄, 105줄)",1,1,Doc/_rules_v2/hooks/sp-cursor-name-response-key.md#H120. nscm_values.json values 에 "dbTable.SCM_COM_SQL_LOG": "SCM_COM_SQL_LOG" 키 추가(기존 dbTable 3키 뒤). SCM_MST_FOO, SCM_MST_SITE_ITEM 은 추가하지 않음. 파일 인코딩(placeholders.csv utf-8-sig)과 줄 끝 유지. 파일 Doc/vm_multi_project/p3/placeholders.csv, Doc/vm_multi_project/p3/nscm_values.json. 대상 밖 변경 20개(다른 작업).
+- 확인(15:14 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4462, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: python -u C:/Users/LG/AppData/Local/Temp/v_ph.py 를 반영 전(2026-12-03 15:07:45)과 반영 뒤(2026-12-03 15:08:09)에 실행함. 반영 전 → 반영 뒤: 'rows 174' → 'rows 175', 'db_obj_rows 3' → 'db_obj_rows 4', 'values 174' → 'values 175', 'dbTable.SCM_COM_SQL_LOG csv 0 json 0' → 'csv 1 json 1', 'SCM_MST_FOO csv 0 json 0', 'SC
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p3/placeholders.csv.bak_20261203_self1504, Doc/vm_multi_project/p3/nscm_values.json.bak_20261203_self1504(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: new-screen.ps1 구문 검사를 VM 시험 파일로 추가 (2026-12-03 15:14)
+- 사용자(2026-12-03 15:14): 개선안 20261203091611_SELF 승인(VM 자가진단 FU FU|20261202234729_SELF). 근거 = 20261203024544_SELF 반영 2회(05:54:51, 09:12:34)가 PowerShell 파서 실행 권한 차단으로 applied=false. 게이트 구문 검사 S1 은 VM .js 만 대상(tools/VibeManager/orch-selfcheck.js:719). test/run_all.js 는 VMO 의 node 프로세스가 돌려 AI 세션 권한 확인을 거치지 않음. tools/Harness/new-screen.ps1 은 20261202234729_SELF(묶음6, vibe-ctx 경로 변경)로 바뀌었고 구문 확인 기록 없음 (반영 실패한 20261203024544_SELF 를 고친 안 · 원인 안이 파일 변경 없이 PowerShell 구문 검사 실행만 요구함(.vibe/orch/proposa
+- 변경: new-screen.ps1 구문 검사 미실행 → 시험 파일이 child_process.spawnSync 로 powershell.exe -NoProfile -NonInteractive -Command 에서 [System.Management.Automation.Language.Parser]::ParseFile(<new-screen.ps1 절대경로>,[ref]$null,[ref]$e) 실행 후 $e.Count 를 출력하고, 0 이면 PASS 1건. 시간 제한 30초. powershell.exe 가 없거나 시간 초과면 FAIL(미측정을 통과로 세지 않음). 경로는 __dirname 기준 ../../Harness/new-screen.ps1. 파일 tools/VibeManager/test/t_harness_ps1_parse.js. 대상 밖 변경 17개(다른 작업).
+- 확인(15:14 실행): 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4462, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 15:07~15:08 KST. node --check t_harness_ps1_parse.js 출력 없음(통과). node t_harness_ps1_parse.js → 'PASS new-screen.ps1 구문 오류 0' / 'ALL PASS'. node run_all.js tools/VibeManager --only t_harness_ps1_parse → 'OK t_harness_ps1_parse.js PASS 1 0.6s', 'ALL OK 파일 1/1 PASS 1 FAIL 0'. 시험 파일 수 190 → 19
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 개선안 반영이 자리를 잡은 동안 난 사용자 작업 사건은 읽기 전용 진단을 바로 시작하고, 자리가 나면 그 진단으로 조치 (2026-12-03 15:03)
+- 사용자(2026-12-03 15:03): 개선안 20261201160652_VISION 승인(VM 자가진단  ). 근거 = orch-agent.js:531 reserve 가 busy=true, :418-419 drain 은 busy 면 바로 끝남, :533 release 뒤에만 drain. orch-improve.js:655-659 approveWave 는 묶음 AI 편집과 게이트가 끝날 때까지 release 하지 않음. 12-01 사건 06:58:45 → 조치 07:16:12, 같은 구간 게이트 385초와 381초(events 11921~11991행). 11-30 사건 13:52:14 → 조치 14:15:10, 게이트 355초와 338초, 반영 끝 기록 14:15:10(events 9985~9990행). 11-30 DMF0051 R11 은 13:52:14 → 14:18:35, DMF0052 R11 은 13:54:16 → 14:
+- 변경: 변경 전: reserve 로 자리가 잡힌 동안 사건은 대기열에만 있고 release 뒤 첫 조치가 시작됨. 변경 후: 1) held 가 있고(개선안 반영 중) 대기열 맨 앞 사건이 agentRules 대상이며 화면 또는 실행 번호가 있으면 runClaude 를 읽기 전용 도구(Read, Glob, Grep)와 wave 이름(prediag_<사건>)으로 1건만 실행해 원인, 근거, 고칠 파일을 사건의 prediag 에 저장하고 사건에 '반영 중이라 진단 먼저 시작' 기록을 남김 2) 파일 수정, 프로세스 중지, 다시 실행은 종전처럼 자리를 얻은 뒤에만 함 3) claudeAction 지시문에 prediag 를 넣어 같은 조사를 되풀이하지 않음 4) aiLimit, agentMaxPerHour, agentEnabled, 관찰 모드 기준은 그대로 적용하고, prediag 실행은 시간당 횟수에 1건으로 셈 5) 자리가 먼저 나면 조치는 prediag 끝을 기다렸다가 이어감, prediag . 파일 tools/VibeManager/orch-agent.js, tools/VibeManager/test/t_orch_agent_prediag.js. 대상 밖 변경 15개(다른 작업).
+- 바꾸지 않은 대상 51개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(15:03 실행): 구문 검사 67개 파일 통과, 시험 188/188개 파일 통과(PASS 4460, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-03 14:56~15:02. node --check orch-agent.js, t_orch_agent_prediag.js 통과. t_orch_agent_prediag.js ALL PASS(19건). t_orch_agent.js 44/0 → 44/0. 전체 시험 node tools/VibeManager/test/run_all.js tools/VibeManager: 'ALL OK 파일 188/188 PASS 4460 FAIL 0 재실행 0' 80.9s. 문장 규칙 python tools/Docs/doc_style.py t
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-agent.js.bak_20261203_self1455(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: VS Code 작업으로 실행한 이력 행의 경과 표시 (2026-12-03 14:50)
+- 사용자(2026-12-03 14:50): 개선안 20261202035814_SELF 승인(VM 자가진단 FU FU|20261130173531_SELF). 근거 = extension.js:215 는 history.begin 만 부르고, 이번에 본 proc.start 를 쓰는 곳은 workbench.js:890, server-service.js:260 뿐이라 orch-state 실행 중 목록에 없음. 이 경로의 진행 중 행은 경과가 나오지 않음
+- 변경: 작업 시작, 종료 때 proc.start, proc.end 사건을 남겨 실행 중 목록에 들어가게 함. 파일 tools/VibeManager/extension.js. 대상 밖 변경 1개(다른 작업).
+- 바꾸지 않은 대상 3개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(14:50 실행): 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4443, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-03 14:46:57~14:49:06. node --check 반영 전 → 반영 뒤 이상 없음 → 이상 없음. python tools/Docs/doc_style.py tools/VibeManager/extension.js --quiet: '문장 257 | 위반 0' → '문장 257 | 위반 0'. node tools/VibeManager/test/run_all.js tools/VibeManager: 'ALL OK 파일 187/187 PASS 4443 FAIL 0 81.3s' → 'ALL OK 파일 187/187 PA
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/extension.js.bak_20261203_self1444(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: judge.py 와 mapping_trace.py 의 E2E 요약 읽기에도 갱신 안 된 종류 제외 적용 (2026-12-03 14:41)
+- 사용자(2026-12-03 14:41): 개선안 20261201163041_SELF 승인(VM 자가진단 FU FU|20261130233508_VISION). 근거 = judge.py '화면 단위 규칙 ← E2E smoke/auth 요약' 구간은 e2e_paths.summary_path(mid) 행을 e2e_suite.json 확인 없이 읽어 access, buttons, authcrud, cascade 를 J2, J1, C1 판정에 씀. mapping_trace.py:745 ev_e2e 도 같음
+- 변경: 변경 전: auth 실행이 실패해도 지난 auth 행으로 J2, J1, C1 판정. 변경 후: e2e_suite_ingest.not_fresh 인 종류의 행은 쓰지 않고 미측정으로 남김. 파일 tools/Harness/verify/judge.py, tools/Harness/verify/mapping_trace.py. 대상 밖 변경 26개(다른 작업).
+- 확인(14:41 실행): 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4443, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 2026-12-03 14:35:17 반영 전 → 14:35:51 반영 뒤: v1 표본 auth fresh false 일 때 judge auth 행 1 → 0, mapping_trace J2 1 → 0. fresh true, e2e_suite.json 없음은 1 → 1(종전 유지). python -m py_compile judge.py mapping_trace.py = COMPILE_OK. python mapping_trace.py --selftest = 'selftest 117/117'. judge.py 는 --selftest 없음
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/judge.py.bak_20261203_self1431, tools/Harness/verify/mapping_trace.py.bak_20261203_self1431(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R358 같은 문제: tools/VibeManager/orch-jarvis.js:48 자비스 모드에서 칸마다 있는 닫기 단추(.jvsx, 207줄)는 마우스로만 쓸 수 있음. '사건 닫아'라고 말하거나  (2026-12-03 14:41)
+- 사용자(2026-12-03 14:41): 개선안 20261202181544_SELF 승인(VM 자가진단 S13 S13|R358|tools/VibeManager/orch-jarvis.js). 근거 = 규칙 R358 "마우스로 고르는 자비스 모드 객체는 음성 명령으로도 고를 수 있고, 인식 언어가 없는 PC 에서는 같은 명령을 입력칸으로 받음" (원래 지시 2026-12-02 17:31 "마우스 선택에 더해서 음성모드도 추가해주세요.") · tools/VibeManager/orch-jarvis.js:48 if (/닫|close|그만/.test(t)) return { act: 'close' };
+- 변경: parseCmd 에서 닫기 낱말과 객체 낱말(VOICE_WORDS)이 같이 있으면 { act: 'drop', k } 를 돌려주고, runCmd 에 drop 분기(O.findIndex 로 i → drop(i))를 더함. 객체 낱말이 없을 때만 전체 닫기. test/t_orch_jarvis.js 에 '사건 닫아 = 사건 칸만 닫기' 사례를 더함. 다른 세션 0af975be 가 고치는 파일이라 반영 직전에 다시 읽음. 파일 tools/VibeManager/orch-jarvis.js, tools/VibeManager/test/t_orch_jarvis.js. 대상 밖 변경 22개(다른 작업).
+- 확인(14:41 실행): 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4443, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 반영 전 → 반영 뒤. node --check orch-jarvis.js: CHECK_OK → CHECK_OK. t_orch_jarvis.js: 'PASS 204, ALL PASS' → 'PASS 210, ALL PASS'. 추가 줄 인용: "PASS 명령 '사건 닫아' → drop inc {\"act\":\"drop\",\"k\":\"inc\"}", "PASS ko: 음성 drop = 그 칸만 닫음(zoom 중이면 그 세계만), 전체 닫기와 따로". t_webview_syntax.js: 반영 뒤 'PASS 104, ALL PASS
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-jarvis.js.bak_20261203_self1431, tools/VibeManager/test/t_orch_jarvis.js.bak_20261203_self1431(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 탐지 종류 표기 개선안의 확인 범위를 vmo_work_areas.csv 로 좁힘(README 표기는 docstring 첫 줄에서 생성됨) (2026-12-03 14:41)
+- 사용자(2026-12-03 14:41): 개선안 20261201153402_SELF 승인(VM 자가진단 FU FU|20261130221219_SELF). 근거 = tools/Harness/README.md:150 자동 생성 안내, :483 toolhealth_scan.py 행에 T1~T5 없음. scripts/rules/inventory_check.py:263-278 docline 이 docstring 첫 줄을 150자까지 옮김
+- 변경: README 에도 표기가 필요할 때만 함. 전: docstring 첫 줄에 탐지 종류 표기 없음. 후: 첫 줄 앞 150자 안에 T1~T6 을 넣고 inventory_check.py --write-registry 로 README 다시 생성. 파일 tools/Harness/verify/toolhealth_scan.py, tools/Harness/README.md. 대상 밖 변경 18개(다른 작업).
+- 확인(14:41 실행): 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4443, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 2026-12-03 14:34:45 반영 전 inventory_check.py --write-registry 실행, README:488 T1~T6 없음 → 14:34:59 반영 뒤 같은 명령 실행, README:488 에 T1~T6 6종 표기 일치. py_compile COMPILE_OK. toolhealth_scan.py --selftest 23항목 PASS, 'ALL PASS'. git diff --stat: README 10줄, toolhealth_scan.py 3줄(14:35:07)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/toolhealth_scan.py.bak_20261203_self1431, tools/Harness/README.md.bak_20261203_self1431(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 매뉴얼 SYSTEM: SYS0018 은 제외라 빠지는데 바꿀 ID 가 없어 Notice Setup(SYS0016) 장표가 빠짐 (2026-12-03 14:29)
+- 사용자(2026-12-03 14:29): 개선안 20261201154552_SELF 승인(VM 자가진단 FU FU|20261130154218_SELF). 근거 = tools/Harness/rules/vmw_screen_rules.csv 12행 SYS0018 exclude, 사유 'Notice Setup 은 SYS0016'. Doc/UserManual/SYSTEM/plan.json 352, 424행이 SYS0018 이고 content 에 SYS0018.json 은 있고 SYS0016.json 은 없음. 가짜 캡처 시험에서 SYS0018 이 빠지고 SYS0016 은 만들어지지 않음. 실제 캡처 파일의 목록 표에 SYS0016 이 있는지는 미확인
+- 변경: SYS0018 exclude → SYS0018 alias SYS0016. 바꾸면 job-runner.js, jobs.js, ui_design.py 의 화면 목록에서도 SYS0018 이 SYS0016 으로 바뀌므로 함께 확인. 이미 쓴 content/SYS0018.json 내용을 SYS0016 으로 옮길지 정함. 파일 Doc/verify/_TWO_SCREENS_DECISIONS.md. 대상 밖 변경 39개(다른 작업).
+- 바꾸지 않은 대상 1개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(14:29 실행): 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 14:25:07 반영 전: SYS0016 in order True, SYS0018 in order False. 2026-12-03 14:26:27 확인: SYS0016 in order True, SYS0018 in order False. vmw_screen_rules.csv git diff 없음(편집 안 함). 반영 전 → 반영 뒤 값 같음(편집 없음)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 진입점·행 집계 증거 꼬리 문구를 결과(미검증)와 맞춤 (2026-12-03 14:29)
+- 사용자(2026-12-03 14:29): 개선안 20261202165710_SELF 승인(VM 자가진단 S16 S16|C|X-ROW|진입점 집계 #검사 — <C>:# (미실행 검사가 남아 판정필요)). 근거 = 입력 key 'S16|C|X-ROW|진입점 집계 #검사 — <C>:# (미실행 검사가 남아 판정필요)' 322행/26화면. 원장 DMF0006 verify_ledger.csv 1339행 T-55232420: result=ERROR, evidence='진입점 집계 1검사 — NOT_RUN:1 (미실행 검사가 남아 판정필요)'. 결과 대입 tools/Harness/verify/mapping_trace.py:1557, 1578(NOT_RUN/TODO/NOPATH → ERROR, 2026-10-28·2026-11-26 T660). 문구 대입 mapping_trace.py:1558 ' (미실행 검사가 남아 판정필요)', 1581 ' (미실행 요소가 남아 판정필요)'. 사용자 노출 plain_detail.py:221(
+- 변경: mapping_trace.py:1558 ' (미실행 검사가 남아 판정필요)' → ' (미실행 검사가 남아 미검증)', mapping_trace.py:1581 ' (미실행 요소가 남아 판정필요)' → ' (미실행 요소가 남아 미검증)', backlog_types.py:61 자기 시험 예문 '(미실행 검사가 남아 판정필요)' → '(미실행 검사가 남아 미검증)'. 결과값(ERROR) 계산은 바꾸지 않음.. 파일 tools/Harness/verify/mapping_trace.py, tools/Harness/verify/backlog_types.py. 대상 밖 변경 33개(다른 작업).
+- 확인(14:29 실행): 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 14:24:54 반영 전: mapping_trace.py --selftest 117/117 PASS, backlog_types.py --selftest 12/12 PASS. 2026-12-03 14:25:10 반영 뒤: py_compile 2파일 오류 0, mapping_trace.py --selftest 117/117 PASS, backlog_types.py --selftest 12/12 PASS (Y11 예문 '(미실행 검사가 남아 미검증)' PASS). engine_selfcheck.py 전체는 지시로 미실
+- 미확인: 반영 뒤 확인 2건: 다음 CheckList 실행 뒤 checker_defect_scan.py 로 '미실행 검사가 남아 판정필요' 탐지 행 수 감소 확인 / python tools/Harness/verify/engine_selfcheck.py PASS, python tools/Harness/verify/mapping_trace.py --selftest ALL PASS, python tools/Harness/verify/backlog_type.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/mapping_trace.py.bak_20261203_self1423, tools/Harness/verify/backlog_types.py.bak_20261203_self1423(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 컨설팅: Not Found 진입 실패 때 메뉴 경로와 화면 폴더 대조 결과를 사유와 open_check.json 에 적음 (2026-12-03 14:22)
+- 사용자(2026-12-03 14:22): 개선안 20261202141409_VISION 승인(VM 자가진단  ). 근거 = run_verify.py:307 사유는 '메뉴 ROUTE_PATH 와 FE 화면 폴더 index.ts, FE 개발 서버 반영 확인' 으로 3가지를 사람에게 넘김. 이번에는 menu.csv:181 ROUTE_PATH demand/shipment-request-ssp0046, index.ts 있음(12-02 09:10)으로 앞 2가지는 맞았고, VMO 사건 처리에 105턴, 368초가 듦(events.jsonl 14735). viewRegistry.tsx:69~73 은 routePath, mnuUrl 끝 세그먼트 순서로 찾음
+- 변경: 전: 'Not Found · 메뉴 ROUTE_PATH 와 FE 화면 폴더 index.ts, FE 개발 서버 반영 확인' → 후: Doc/tobefacts/db/menu.csv 의 ROUTE_PATH, MNU_URL 과 nscm-fe/features/<도메인>/src/pages/<폴더>/index.ts 존재를 읽어 'ROUTE_PATH 없음', '폴더 없음', '등록 일치(계정 메뉴 목록 또는 FE 개발 서버 반영 확인, index.ts 수정 12-02 09:10, menu.csv 스냅샷 12-01 20:10)' 중 하나로 적고 open_check.json 에 route 항목(routePath, pageIndex, indexMtime, menuCsvAt)을 더함. DB 조회는 하지 않음. 파일 tools/Harness/verify/run_verify.py. 대상 밖 변경 22개(다른 작업).
+- 확인(14:22 실행): 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 14:19 실행. py_compile 통과. run_verify.py --selftest 반영 전 PASS 52, FAIL 0 → 반영 뒤 PASS 57, FAIL 0, 'selftest OK'. t_orch_openfail.js 반영 전 ALL PASS → 반영 뒤 ALL PASS. engine_selfcheck.py --quick 'PY_COMPILE 0(신규 0) · PY_UNDEF 0(신규 0) · CTRL_CHARS 0 · JS_SYNTAX 0 · SPEC_SIZE 0 · PASS'. SSP0046 실자
+- 미확인: 반영 뒤 확인 1건: 반영 뒤: SSP0046 open_check.json route 항목과 사유 문구 확인.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/run_verify.py.bak_20261203_self1414(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 상태 열이 없는 대조표에서 '미이식' 칸을 상태로 읽지 못해 제외 행이 X-LOC 로 판정됨 (2026-12-03 14:22)
+- 사용자(2026-12-03 14:22): 개선안 20261202063739_SELF_2 승인(VM 자가진단 S16 S16|C|X-LOC|이 표에 구현 위치 열이 없고 행에도 파일 참조 없음 — 구현 위치 기입). 근거 = SCP0020 원장 1872줄 T-0b8653ba 'usrLayoutControl1 / layoutControlGroup1 (orphan dead)'. 대조표 nscm-fe/features/supply/src/pages/tact-time/__asis-mapping__.md:9 머리글 '영역|AS-IS|To-Be|파일'(상태 열 없음), 12줄 칸 '미이식 (design 01 §1 dead)'. tools/Harness/verify/mapping_trace.py:440 의 상태 열 없는 표 대체 정규식은 구현|미구현|제외|해당없음|부분|완료|OK|N/A 만 받고, :540 RX_EXCL_ST 는 '미이식'을 제외 행으로 정의함. 두 목록이 달라 상태가 빈 값이 되고 :559 에서 X-LOC 로 감. tact-
+- 변경: 변경 전: 440줄은 상태 열이 없을 때 첫 칸부터 기존 정규식에 맞는 칸만 상태로 씀. 변경 후: 기존 정규식에 맞는 칸이 하나도 없을 때만, 둘째 칸 이후에서 '^(?:\*\*)?(미이식|이식 ?안 ?함)' 으로 시작하는 칸을 상태로 씀(앞뒤 ** 는 뗌). 기존 정규식에 먼저 맞는 행의 상태는 바뀌지 않음. 해당 행은 X-REASON 으로 감(540, 552). SCP0020 T-0b8653ba 는 근거 글 'dead' 가 RX_REASON(1040)에 맞음. 사유에 근거가 없는 '미이식' 행은 기존 규칙(1411)대로 FAIL 이 됨. 파일 tools/Harness/verify/mapping_trace.py, _artifacts/_diagnostics/MT_MIIISIK_20261203/diff.py, _artifacts/_diagnostics/MT_MIIISIK_20261203/excl_snapshot.py. 대상 밖 변경 14개(다른 작업).
+- 확인(14:22 실행): 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 14:17:21 반영 전 selftest 112/112, 제외 행 1580 → 14:17:57 반영 뒤 selftest 117/117, 제외 행 1614, 바뀐 행 37건 모두 '미이식' 칸(diff.log). py_compile OK
+- 미확인: 반영 뒤 확인 2건: 다음 CheckList 실행 뒤 checker_defect_scan.py 로 해당 탐지 행 수 감소 확인 / python tools/Harness/verify/engine_selfcheck.py PASS..
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/mapping_trace.py.bak_20261203_self1413(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R352 같은 문제: tools/Harness/verify/e2e_suite.py:103 E2E 4종 재사용 판정에 fixtures/test.ts 시각이 빠짐. 모든 스펙이 import 하고 12-02  (2026-12-03 14:22)
+- 사용자(2026-12-03 14:22): 개선안 20261202174946_SELF 승인(VM 자가진단 S13 S13|R352|tools/Harness/verify/e2e_suite.py). 근거 = 규칙 R352 "CheckList 의 E2E, SMOKE, 검사엔진 판정은 첫 시험이 아니고 이전 결과가 PASS 이며 화면 소스와 검사엔진이 바뀌지 않았을 때만 재사용하고, 오류, 판정필요 행과 전체기능 재점검은 다시 잼" (원래 지시 2026-12-02 16:36 "E2E, SMOKE 등에서도 소스가 변경되거나 기능이 변경된 경우가 아니면 재사용 가능 하도록 다시 보완 할게요.") · tools/Harness/verify/e2e_suite.py:103 lib_at = max((mtime(f) for f in glob.glob(os.path.join(E2E, 'lib', '*.ts'))), default=0)
+- 변경: lib/*.ts 와 fixtures/*.ts 를 같이 보고 120줄 stale 조건에 넣음. 가능하면 e2e_reuse.global_items 지문으로 통일. 파일 tools/Harness/verify/e2e_suite.py. 대상 밖 변경 11개(다른 작업).
+- 확인(14:22 실행): 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 14:16:38 반영 전: lib/*.ts 최신 12-03 13:04:48, lib+fixtures 최신 12-03 13:04:48(fixtures/test.ts 가 lib 보다 새롭지 않아 지금 값은 같음), --selftest ALL PASS(12건). 2026-12-03 14:17:13 반영 뒤: py_compile COMPILE_OK, --selftest ALL PASS(14건, 신규 '[PASS] fixtures/test.ts 가 마지막 실행보다 새로우면 재사용하지 않고 다시 실행', '[PASS] fi
+- 미확인: 반영 뒤 확인 1건: node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/e2e_suite.py.bak_20261203_self1413(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: gen_candidate_scan.py 모르는 옵션을 막는 분기 추가 (2026-12-03 14:22)
+- 사용자(2026-12-03 14:22): 개선안 20261201145838_SELF 승인(VM 자가진단 FU FU|20261201015105_SELF). 근거 = main 이 모르는 '-' 인자를 막지 않고 work_GENCAND.json 을 씀. 반영 전 T6 묶음에 나옴
+- 변경: 전: 모르는 옵션을 무시하고 실행. 후: --selftest, --out, --if-changed, --days 밖의 '-' 인자면 사용법을 출력하고 종료 코드 2. 파일 없음. 대상 밖 변경 11개(다른 작업).
+- 바꾸지 않은 대상 1개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(14:22 실행): 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 14:17:02~14:17:23 실행. --selftest ALL PASS(19건 PASS). --bogus 종료 코드 2, 사용법 출력. work_GENCAND.json 해시 9F945D92…3900 → 9F945D92…3900(변경 없음). 반영 전 값과 반영 뒤 값이 같은 상태: 반영 전에 이미 변경이 들어가 있어 1회 측정
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: sheet_data_cond.json 의 div 에 다중 선택 값(쉼표로 이은 코드)이 들어감 (2026-12-03 14:22)
+- 사용자(2026-12-03 14:22): 개선안 20261202073131_SELF 승인(VM 자가진단 FU FU|20261202070650_SELF). 근거 = SSP0005 실행 출력 'Div 81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG'. 소비처 smoke-extra.ts 784행은 nscm.setDivision(code) 에 한 값을 넘김. 쉼표 값을 넘긴 결과는 미확인. SSP0005 는 이번 측정에서 행이 0 이라 divs 에는 들어가지 않음
+- 변경: 전: divs, both 에 쉼표 값이 그대로 들어감. 후: 쉼표 값은 divs, both 에서 빼거나 한 코드씩 나눔(tried 에는 남김). 파일 tools/Harness/verify/sheet_data_cond.py. 대상 밖 변경 2개(다른 작업).
+- 확인(14:22 실행): 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 반영 전 2026-12-03 14:16:31 --selftest 21/21 → 반영 뒤 14:16:52 py_compile COMPILE_OK, --selftest 23/23(NG 0)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/sheet_data_cond.py.bak_20261203_self1414(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: ui_design_split.csv SYS0016 행 note 문구가 capture_id 변경 뒤 어긋남 (2026-12-03 14:22)
+- 사용자(2026-12-03 14:22): 개선안 20261201162816_SELF 승인(VM 자가진단 FU FU|20261130161444_SELF). 근거 = note '캡처는 매뉴얼에 SYS0018 로 저장됨'. 임시 폴더 시험에서 capture_id 는 SYS0016 으로 바뀌고 note 는 그대로임
+- 변경: SYSTEM prep 을 실행한 뒤 note 의 '캡처는 매뉴얼에 SYS0018 로 저장됨' 을 '캡처 목록 표에는 SYS0018 로 적힘' 으로 바꿈. 파일 tools/Harness/rules/ui_design_split.csv. 대상 밖 변경 3개(다른 작업).
+- 확인(14:22 실행): 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 반영 전 2026-12-03 14:15:57: BOM True, LF 6, CR 6, note '...캡처는 매뉴얼에 SYS0018 로 저장됨' → 반영 뒤 14:16:03: BOM True, LF 6, CR 6, note '...캡처 목록 표에는 SYS0018 로 적힘'. 14:16:08 git diff: SYS0016 행 1줄만 변경
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/rules/ui_design_split.csv.bak_20261203_self1413(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 컨설팅: 진입 확인이 Not Found(권한 있음)면 같은 방법으로 다시 확인하지 않음 (2026-12-03 14:10)
+- 사용자(2026-12-03 14:10): 개선안 20261202141408_VISION 승인(VM 자가진단  ). 근거 = run_verify.py:288~289 else 갈래가 FE 오류나 BE 정지가 아닌 모든 경우에 고친 것 없이 once() 를 한 번 더 부름. 실행 로그 35줄 65.9초, 46줄 65.1초, 두 번 모두 notFound true(open_check.json 14:02:29). A-13 7항 같은 방법 재시도 금지
+- 변경: 전: notFound true, authorized true 이면 '1번 더 확인' 후 65초를 더 쓰고 같은 결과로 실패 → 후: notFound true, authorized true 이면 재확인 없이 바로 진입 실패 처리('[진입 확인] SSP0046: 화면 없음(...) · 같은 방법 재확인 안 함' 1줄). 권한 없음, Home 으로 돌아감 갈래는 종전대로 1번 더 확인. 파일 tools/Harness/verify/run_verify.py. 대상 밖 변경 28개(다른 작업).
+- 확인(14:10 실행): 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 14:02:14 반영 전: --selftest PASS 50 'selftest OK', engine_selfcheck '[selfcheck] PASS' 신규 0 → 14:04:39 반영 뒤: py_compile 통과, --selftest PASS 53 FAIL 0 'selftest OK', 14:04:47 engine_selfcheck '[selfcheck] full · 142.3초 · ... SELFTEST_PY 0(신규 0) ... [selfcheck] PASS'
+- 미확인: 반영 뒤 확인 1건: 반영 뒤: 다음 진입 실패 실행의 _timing.csv '진입 확인' 행과 실행 로그에 '1번 더 확인' 줄이 없는지 확인.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/run_verify.py.bak_20261203_self1357(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: UI/DB MODE 화면 게이트 탐지기 추가: 기준선 이후 바뀐 화면의 막힌 항목을 VMO 작업 영역 FE 로 올림 (2026-12-03 14:10)
+- 사용자(2026-12-03 14:10): 개선안 20261201160654_VISION 승인(VM 자가진단  ). 근거 = tools/Harness/rules/vmo_work_areas.csv:16 'FE, human, 작업 모드를 따름' 이고 detector, scan_cmd 빈 값. orch-sessionwork.js:48 areaOn 은 status covered 와 scan_cmd 가 있는 영역만 탐지. 자동 반영은 이미 DB_FE 에서 FE 를 고칠 수 있음(orch-selfcheck.js:903-911). 화면 게이트는 세션 종료 hook(harness-stop-gate.ps1), 체인 단계, 반영 게이트 G-FE(orch-selfcheck.js:687)에서만 돌고 기준선 gate_baseline.tsv(2171개 파일, at 2026-12-01 15:27:46)를 읽는 탐지기는 없음(flow-panel.js 는 화면
+- 변경: 변경 전: FE 영역은 사람 몫이고 탐지기 없음. 변경 후: 1) fe_gate_scan.py = harness.json repairScope 가 DB_FE 일 때만 gate_baseline.tsv 와 내용이 다른 파일이 있는 페이지 폴더를 찾아 node tools/Harness/check.js --page <폴더> --json 을 실행(타입 검사, 린트, --final 안 함 2026-09-02 지시)하고 막힌 항목을 화면, 규칙별 묶음으로 출력. DB MODE 는 'DB MODE 라 재지 않음' 과 묶음 0건, 측정 실패 화면은 ERROR 로 따로 셈 2) 다른 영역 탐지기와 같은 옵션(--if-changed, --out, --selftest, 모르는 옵션이면 사용법만) 3) vmo_work_areas.csv 의 FE 행을 covered 로 바꾸고 scan_cmd, hint 지정. 대조표 누락, 참조 화면 DMF0004~0006 패턴 차이, 신규 화면 필수 3종 확인 절차를 진단. 파일 tools/Harness/rules/vmo_work_areas.csv, tools/Harness/prompts/vmo_work_fegate.md, tools/Harness/rules/fe_gate_scan_ignore.csv, tools/Harness/verify/fe_gate_scan.py. 대상 밖 변경 25개(다른 작업).
+- 확인(14:10 실행): 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 14:05~14:07. v1 --selftest: 파일 없음 → ALL PASS(11개). v2 DB_ONLY --out: 미측정 → 묶음 0개, 'DB MODE' 포함. v3 ^FE,: ',human,' 1건 → ',covered,' + fe_gate_scan.py 1건. 추가 자기 시험: run_check_js 를 실제 화면 DMF0052(nscm-fe/features/report/src/pages/dmf0052)에 직접 호출 → 0.6초, block 2(MS1), Doc/gen 파일 6개 실행 전 해시와 같
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/rules/vmo_work_areas.csv.bak_20261203_self1357(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 확인 목록: map_screen.csv 에서 TO-BE 연결을 정하지 않은 행 (2026-12-03 14:10)
+- 사용자(2026-12-03 14:10): 개선안 20261201142434_SELF_2 승인(VM 자가진단 FU FU|20261130161443_SELF). 근거 = SYS0002 2행(GSCM_USERINFO User, SYS0002 Term), SCP0014 Plan Problem, SYS0022 OLAP, GSCM_MESSAGEINFO, 제외 화면 행(DMF0022, DMF0051, DMF0081, SYS0015). 이번 반영에서 변경하지 않음
+- 변경: 사용자가 행마다 TO-BE 화면을 정한 뒤 그 행만 manual 로 고침. 파일 tools/Harness/rules/map_screen.csv, Doc/verify/_TWO_SCREENS_DECISIONS.md. 대상 밖 변경 26개(다른 작업).
+- 확인(14:10 실행): 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 14:05:36 map_screen.csv tobe_id 중복 SYS0002 2건 → 0건, 정한 행 source xlsx 8행 → manual 8행, gen.js 규칙 TO-BE SYS0002 의 AS-IS SYS0002 → GSCM_USERINFO, CR/LF 48/48 → 47/47(1행 삭제)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/rules/map_screen.csv.bak_20261203_self1357(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 검증, 업무 규칙 글에 남은 소스 줄 번호 (2026-12-03 14:10)
+- 사용자(2026-12-03 14:10): 개선안 20261201162929_SELF 승인(VM 자가진단 FU FU|20261130214206_SELF_2). 근거 = SSP0202 '1262줄의 SCP.GET_DATE_RANGE_1MONTH', SSP0026 'FindData / 848', SCP0028 'Designer:472' 가 시트 문장에 남음. clean 은 L 로 시작하는 줄 번호만 뺌
+- 변경: 줄 번호 표기(N줄, 파일:N, 함수 / N, 함수/N)를 뺌. 업무 숫자는 남김. 파일 tools/Docs/make_docs.py. 대상 밖 변경 27개(다른 작업).
+- 확인(14:10 실행): 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 14:05:33 실행. python -m py_compile tools/Docs/make_docs.py → compile_ok. measure.py after.json → 'screens 31 counts {N줄: 0, 파일:N: 2, 함수 / N: 0, L번호: 0} total 2' (반영 전 'total 180'). compare.py → 'removed_line_no_tokens 252 business_number_lost 0 issues 0'. 반영 전 180건 → 반영 뒤 2건, 업무 숫자 손실 0건 →
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Docs/make_docs.py.bak_20261203_self1357(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: sheet_data_cond.py 기록 인자 앞 12묶음만 실행하고 Company 등 Division 외 조건을 고르게 뽑지 않음 (2026-12-03 14:10)
+- 사용자(2026-12-03 14:10): 개선안 20261202073130_SELF 승인(VM 자가진단 FU FU|20261202070650_SELF). 근거 = SSP0005 Shipment Working Day 기록 인자 78묶음 중 앞 12묶음(--max-sets 기본 12)만 실행, 전부 TO-BE 0행. 남은 66묶음은 미실행. smoke-extra.ts 820행 주석은 AA00 이 0행이고 HQ00 등 8개 Company 에 데이터가 있다고 적음
+- 변경: 전: 로그 순서 앞 12묶음. 후: 인자 값 종류(Company, Division 등)가 겹치지 않는 묶음부터 max_sets 만큼 실행. 파일 tools/Harness/verify/sheet_data_cond.py. 대상 밖 변경 16개(다른 작업).
+- 확인(14:10 실행): 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 반영 전 14:02:23 selftest 19/19, 14:02:28~14:02:41 SSP0005 rec-only 실행, companyId 2종. 반영 뒤 14:03:36 py_compile 통과, selftest 21/21, 14:03:39 SSP0005 rec-only 실행, companyId 8종. 첫 반영 판(14:03:09)은 selftest 20/21(새 Company 우선 NG)이라 동점 처리 보완 뒤 다시 잼
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/sheet_data_cond.py.bak_20261203_self1357(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 테스트결과서 시트 이름 'AS-IS 실측'과 시트 안 제목 'AS-IS 실행 화면' 불일치 (2026-12-03 14:10)
+- 사용자(2026-12-03 14:10): 개선안 20261201162701_SELF 승인(VM 자가진단 FU FU|20261130220859_SELF). 근거 = tools/Harness/verify/make_test_report.py:483 asis_live_doc.add_sheet(wb, mid, 'AS-IS 실측')
+- 변경: 483행 시트 이름 'AS-IS 실측' → 'AS-IS 실행 화면'. 파일 tools/Harness/verify/make_test_report.py. 대상 밖 변경 15개(다른 작업).
+- 확인(14:10 실행): 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 14:03:06. python -m py_compile make_test_report.py 결과 COMPILE_OK. make_test_report.py SCP0096 실행 결과 '테스트결과서 v2: Doc\테스트결과서\SCP0096_ShipmentWorkingDayOsp_테스트결과서_v2.xlsx', 항목 1675(통과 751, 실패 25, 확인 필요 13, 미검증 0)이고 반영 전 v1 과 같음. 시트 이름 'AS-IS 실측' → 'AS-IS 실행 화면'. 1행 제목 'SCP0096 AS-IS 실행 화면: 현
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/make_test_report.py.bak_20261203_self1357(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 대조표 상태 '해당 없음'(띄어쓰기)을 제외 행으로 인식 (2026-12-03 14:10)
+- 사용자(2026-12-03 14:10): 개선안 20261202042754_INC 승인(VM 자가진단  ). 근거 = tools/Harness/verify/mapping_trace.py:540 RX_EXCL_ST 는 '해당없음'만 받음. SSP0005 대조표 79줄 상태 '해당 없음'이 X-LOC 검사로 감(T-9c47fb04 AI 판정 검토 메모와 일치). 다른 화면 영향 건수 미측정
+- 변경: 해당없음 → 해당 ?없음(540, 440, 2507줄 함께 확인). 파일 tools/Harness/verify/mapping_trace.py. 대상 밖 변경 15개(다른 작업).
+- 확인(14:10 실행): 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 14:02:14 반영 전: python -m py_compile 통과, --selftest 'selftest 108/108', 제외 행 'screens 110 excl 1552 k4excl 1388 spaced 5 rows 11092'. 2026-12-03 14:02:56 반영 뒤: compile_ok, 'PASS T261 INC …' 4줄, 'selftest 112/112', 'screens 110 excl 1559 k4excl 1395 spaced 7 rows 11092', 'changed screens 4'
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/mapping_trace.py.bak_20261203_self1357(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 4화면 적용 전후 비교 집계를 timing_report.py 에 추가 (2026-12-03 14:10)
+- 사용자(2026-12-03 14:10): 개선안 20261202073002_SELF 승인(VM 자가진단 FU FU|20261202070657_SELF). 근거 = 이번 집계 스크립트는 C:/Users/LG/AppData/Local/Temp/ckspeed_gen.py 에만 있음
+- 변경: 전: 실행 1회 집계만. 후: 두 run_at 을 받아 단계, 시험, waitWhy 합을 비교 출력. 파일 tools/Harness/verify/timing_report.py. 대상 밖 변경 16개(다른 작업).
+- 확인(14:10 실행): 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 반영 전: --compare 옵션 없음. 두 run_at 비교는 미측정이고, 기존 집계는 실행 1회 결과만 출력. 반영 뒤 2026-12-03 14:03:18: python -m py_compile 통과(COMPILE_OK). --compare 출력이 문서 2절, 3절 측정 구간, 4절 측정 구간 값과 4화면 일치. 없는 run_at 은 '_timing.csv 에 run_at … 기록 없음' 안내. 기존 단일 집계 timing_report.py SCP0028 정상 종료(SINGLE_OK)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/timing_report.py.bak_20261203_self1357(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: prereq.py smoke 실행 뒤 요약 갱신 확인 (2026-12-03 14:10)
+- 사용자(2026-12-03 14:10): 개선안 20261201163043_SELF 승인(VM 자가진단 FU FU|20261130233508_VISION). 근거 = prereq.py:360~362 는 실행 뒤 summary_rows 가 있고 rc 0, 1 이면 DONE. SCP0005 crud 처럼 결과 파일 쓰기가 실패하면 rc 1 이고 요약은 지난 행임
+- 변경: 변경 전: rc 1 + 지난 요약 = DONE. 변경 후: e2e_suite.not_fresh_why 와 같은 기준으로 갱신 안 됨이면 FAIL. 파일 tools/Harness/verify/prereq.py. 대상 밖 변경 12개(다른 작업).
+- 확인(14:10 실행): 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 14:02:04 반영 전 prereq.py --selftest 10건 PASS, rc 1 + 갱신 안 됨 표본 없음 → 2026-12-03 14:02:36 반영 뒤 py_compile 통과(compile-ok), --selftest 17건 PASS 'ALL PASS'. smoke_status 6건과 not_fresh_why 실제 호출 1건 추가
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/prereq.py.bak_20261203_self1357(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사건 진단 자료 모음 생성기 tools/Harness/verify/incident_ctx.py 신규(1조각: 생성기와 자기 시험만, 연결, 등록은 다음 조각) (2026-12-03 13:56)
+- 사용자(2026-12-03 13:56): 개선안 20261203052447_SELF 승인(VM 자가진단 S16 G3|AI Agent). 근거 = 원안 20261203042649_SELF 는 tools/Gen 폴더가 없어 2026-12-03 05:09:24 준비 확인에서 '대상 파일 없음' 으로 실패함(orch-selfcheck.js:904, orch-proptarget.js:62, :86). tools/Harness/verify/ 는 있음(gen_candidate_scan.py 같은 폴더). 원안 근거: 5묶음 G3|AI Agent(3건, 평균 197초), G3|대기 지연.(4, 138), G3|준비 실패(3, 157), G3|진행 없음.(3, 189), G3|1. CheckList(6, 243)의 자료 찾기 비율 41.0~68.8%. 대조용 사건 파일 .vibe/orch/incidents/20261130_135214_R11_DMF0051.json,
+- 변경: 전: 생성기 없음. 사건 진단 때 AI 가 job.json, events.jsonl, 단계 로그, 잠금, 화면 규칙을 직접 찾음. 후: 새 파일 tools/Harness/verify/incident_ctx.py <사건 id> 가 .vibe/orch/incidents/<id>.json 을 읽고 .vibe/orch/incident_ctx/<id>.json 을 씀. 내용 (1) 사건 화면의 events.jsonl 줄(사건 시각 앞 60분 ~ 뒤 10분, 줄 번호 포함) (2) 체인 .vibe/jobs/<J>/job.json 의 status, note, 화면별 상태 (3) 마지막 단계 로그 경로와 끝 200줄 안의 Traceback, exit, rc 줄 (4) R4 면 대기 사유, 앞 화면, 잠금 파일, 주인 PID 생존, 대기 초 (5) R1, R11 이면 vmw_screen_rules.csv 제외 여부, Doc/tobefacts/db/menu.csv USE_YN, map_screen.c. 파일 tools/Harness/verify/incident_ctx.py. 대상 밖 변경 17개(다른 작업).
+- 확인(13:56 실행): 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4436, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 13:49~13:52 실행. py_compile 대신 실행으로 구문 확인. 1) --selftest: 반영 전 파일 없음 → 반영 뒤 18/18 PASS ALL PASS. 2) 20261201_215920_R4_SCP0028: 반영 전 incident_ctx 폴더 없음 → 반영 뒤 rc 0, json 1개, 대기 925초, 앞 화면 SSP0014. 3) 없는 id: rc 2. 추가 대조: 20261130_135214_R11_DMF0051 → 제외 True, USE_YN ['N'], AS-IS ['DMF0051']
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 게이트 5 원장 재생성 경로 확정(ledger.py 단독 재생성 행 수가 지금 원장의 49~59%) (2026-12-03 13:56)
+- 사용자(2026-12-03 13:56): 개선안 20261202160031_SELF 승인(VM 자가진단 FU FU|20261202133651_SELF_2). 근거 = Doc/vm_multi_project/p1/gate5_ledger.json screens.*.rows_only_before/after, stdout_tail(SCP0005 1357행 RULE_SCREEN 223 · GENERAL 551 등)
+- 변경: 게이트 5 = ledger.py 단독 재생성 비교 → 원장을 만드는 전체 단계(CheckList 실행 중 원장 추가 단계 포함) 순서로 재생성 비교, 또는 비교 대상을 ledger.py 생성 행으로 한정. 파일 tools/Harness/verify/ledger.py, Doc/VM_MULTI_PROJECT_PLAN_20261202.md, Doc/vm_multi_project/p1/gate5_out_20261203.py. 대상 밖 변경 14개(다른 작업).
+- 확인(13:56 실행): 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4436, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: python -m py_compile tools/Harness/verify/ledger.py → COMPILE_OK. 3화면 행 차이 0 → 0(편집 전 13:49:49 row_diff_total 0 → 편집 뒤 13:50:51 row_diff_total 0, SCP0005 1357행, DMF0042 2685행, SSP0014 1068행)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/ledger.py.bak_20261203_self1341(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 재발 서명에 셀 조건이 없으면 '서명 재발 0건' 대신 '재발 미측정'으로 적고, 서명 양식에 셀 조건 1개 이상을 요구 (2026-12-03 13:56)
+- 사용자(2026-12-03 13:56): 개선안 20261202065759_SELF 승인(VM 자가진단  ). 근거 = orch-recursig.js:45-57, orch-ladder.js:203-213, 259. 20261130114449_SELF recurSig rules [], events []. proposals 폴더 Grep 44개 중 23개 · 진단 사다리 묶음 L3|edits|orch-selfcheck.js
+- 변경: 전: 서명이 funcs 만 있으면 recurOf 가 n 0을 돌려 why 에 '서명 재발 0건(없음)'. 후: (1) rules 와 events 가 모두 비면 why 에 '재발 미측정(서명에 사건 규칙, 이벤트 조건 없음)'으로 적고, 효력 뒤 올라온 INC, SELF 개선안(자기 runs 의 안 제외) 중 recurSig.funcs 가 같은 파일과 함수인 것이 있으면 '함수 겹침 N건(표시만)'을 붙임. L4 로 올리지 않는 동작은 같음. rules, events 가 있는 서명의 문구와 건수는 바꾸지 않음 (2) structPrompt 서명 지시에 rules 또는 events 를 1개 이상 적고, S 점검 결함이면 rules 에 'R12|<점검 항목 키 앞부분>'(예 R12|S1|undef) 형태를 쓸 수 있으며, 없으면 recurSig.note 에 이유를 적으라고 함. orch-recursig.js 는 20261201231418_INC(대기) 대상이라 고치지 않음. 파일 tools/VibeManager/orch-ladder.js, tools/VibeManager/test/t_orch_ladder.js. 대상 밖 변경 13개(다른 작업).
+- 바꾸지 않은 대상 12개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(13:56 실행): 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4436, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 13:48~13:50. node --check orch-ladder.js, t_orch_ladder.js 오류 없음. node tools/VibeManager/test/t_orch_ladder.js PASS 101 → 104, FAIL 0 → 0. python tools/Docs/doc_style.py tools/VibeManager/orch-ladder.js --quiet: 'orch-ladder.js | 문장 144 | 위반 0 |'(반영 전 0 → 반영 뒤 0). run_all.js 전체 시험은 지시대로 실
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-ladder.js.bak_20261203_self1342, tools/VibeManager/test/t_orch_ladder.js.bak_20261203_self1342(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: t_perf_job.js 에 일괄 파일 시험 추가(블록 순서, U4-M 제외, SPOOL, 오류 줄 실패 집계) (2026-12-03 13:56)
+- 사용자(2026-12-03 13:56): 개선안 20261201165944_SELF 승인(VM 자가진단 FU FU|20261130225442_SELF_2). 근거 = 반영으로 write_out, call_block, verify 동작이 바뀌었으나 test/t_perf_job.js 가 targets 밖이라 고치지 않음
+- 변경: perf_check 를 불러 batch_text, call_block 결과를 확인하는 항목 추가. 파일 tools/VibeManager/test/t_perf_job.js. 대상 밖 변경 14개(다른 작업).
+- 확인(13:56 실행): 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4436, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 13:49:53 반영 전 node tools/VibeManager/test/t_perf_job.js = PASS 22건, ALL PASS → 13:50:24 반영 뒤 같은 명령 = PASS 25건, ALL PASS. 추가 3건: 일괄 파일 블록 순서, U4-M 제외, SPOOL, CRLF / call_block 오류 줄, ROLLBACK TO SP_RUN / verify 실패 3건, 종료 코드 1. 파일 CRLF 132/132, 0x08 0건, git diff +32줄
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/test/t_perf_job.js.bak_20261203_self1342(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: toolhealth_scan.py T6 쓰기 판별이 scan_io.write_json 호출을 쓰기로 셈 (2026-12-03 13:56)
+- 사용자(2026-12-03 13:56): 개선안 20261201142446_SELF 승인(VM 자가진단 FU FU|20261201015105_SELF). 근거 = toolhealth_scan.py write_line 은 open 쓰기 모드, WRITE_ATTR, WRITE_MOD 만 보고 write_json 이름 호출을 세지 않음. 2026-12-01 14:23 측정에서 write_json 적용 뒤 T6 92 → 91, 빠진 키 T6|tools/Harness/verify/gen_candidate_scan.py|argv. write_json 을 쓰는 다른 탐지기 8개(asislive_scan, checker_defect_scan, chkspeed_scan, facts_scan, formscen_scan, improve_discover, lockfacts_scan, session_work_scan)도 t6_check 가 None 이며, 이 8개 중 옵션 검사가 있어 No
+- 변경: 전: write_json 호출을 쓰기로 세지 않아 T6 검출이 사라짐. 후: write_line 이 ast.Name write_json 호출과 scan_io.write_json 속성 호출을 쓰기로 셈, --selftest 에 사례 1건 추가. gen_candidate_scan.py main 은 모르는 옵션이면 도움말을 내고 종료 코드 2. 파일 tools/Harness/verify/gen_candidate_scan.py. 대상 밖 변경 14개(다른 작업).
+- 바꾸지 않은 대상 1개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(13:56 실행): 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4436, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 13:50 기준. toolhealth_scan.py --selftest ALL PASS → ALL PASS. gen_candidate_scan.py --selftest ALL PASS → ALL PASS. 시험 소스 t6_check (3, 3) 2건. 전체 검사 T6 86 → 85(gen_candidate_scan.py|argv 해소, 새 키 0). gen_candidate_scan.py --bogus 종료 코드 2
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/gen_candidate_scan.py.bak_20261203_self1342(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R335 같은 문제: tools/Harness/verify/asis_sem.py:5 AS-IS 의미 분석(facts_combosrc.py 667, facts_defcols.py 52 에서 호출)이 언어  (2026-12-03 13:56)
+- 사용자(2026-12-03 13:56): 개선안 20261202111248_SELF 승인(VM 자가진단 S13 S13|R335|tools/Harness/verify/asis_sem.py). 근거 = 규칙 R335 "AS-IS 파싱, 분석 도구는 언어(PowerBuilder, C#.NET, VB, MiPlatform, X-Platform)와 DB 별 팩으로 나누고 프로젝트 설정의 AS-IS 언어, DB 값으로 골라 씀" (원래 지시 2026-12-02 10:35 "팩범위에 VB, MyPlatform, X-Platform 에 대한 파서와 분석도구까지는 추가해주세요.") · tools/Harness/verify/asis_sem.py:5 tools/AsisFacts 의 Roslyn 의미 모델(AsisFacts resolve)로 다시 푼다.
+- 변경: 진입점에서 프로젝트 설정의 AS-IS 언어 값을 읽어 언어 팩 분석기를 고름. C#.NET 은 지금 Roslyn 경로를 그대로 쓰고, 팩이 없는 언어는 '미지원 언어'로 멈춤. 파일 tools/Harness/verify/asis_sem.py. 대상 밖 변경 14개(다른 작업).
+- 확인(13:56 실행): 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4436, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 반영 전 2026-12-03 13:49:16 asis_sem.py --selftest: PASS 5건, ALL PASS → 반영 뒤 13:49:50 py_compile COMPILE_OK, --selftest: PASS 12건, ALL PASS(추가 7건: '언어: 설정 파일 없음 = csharp-winforms', '언어: csharp-winforms = roslyn', '언어: packs 없음, 빈 값, 구문 오류 = 종전(roslyn)', '언어: powerbuilder = 미지원(None)', '언어: vb6, vb.net,
+- 미확인: 반영 뒤 확인 1건: node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/asis_sem.py.bak_20261203_self1342(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: BATCH JOB confirm 단계도 전환 거절에 넣을지 결정 (2026-12-03 13:56)
+- 사용자(2026-12-03 13:56): 개선안 20261202190400_SELF 승인(VM 자가진단 FU FU|20261202171749_SELF). 근거 = orch-batch.js:208,234 phase 'confirm' 은 계획 확정 대기 단계. 개선안 before_after 의 거절 단계는 intake·scope·plan·run 이라 confirm 은 허용됨
+- 변경: BATCH_BUSY = ['intake','scope','plan','run'] → ['intake','scope','plan','confirm','run'], 시험 C4 에 confirm 추가. 파일 tools/VibeManager/vm-project-switch.js, tools/VibeManager/test/t_project_switch.js. 대상 밖 변경 11개(다른 작업).
+- 확인(13:56 실행): 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4436, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 13:49:51 기준. node test/t_project_switch.js: ALL PASS 25/25 → ALL PASS 26/26. node --check vm-project-switch.js: 출력 없음(오류 0). python ../Docs/doc_style.py vm-project-switch.js --quiet: 'vm-project-switch.js | 문장 17 | 위반 0 |' (반영 전 위반 0 → 반영 뒤 0, 반영 전 값은 요청문 기준)
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/vm-project-switch.js.bak_20261203_self1342, tools/VibeManager/test/t_project_switch.js.bak_20261203_self1342(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: asis_live_run.py 도구 폴더 경로를 vibe_ctx.tools_root 로 나눔(AsisLive 묶음 1/10) (2026-12-03 13:56)
+- 사용자(2026-12-03 13:56): 개선안 20261203052345_SELF 승인(VM 자가진단 FU FU|20261202234727_SELF_2). 근거 = tools/AsisLive/asis_live_run.py:19 HOST_SRC, :20 HOST_BIN, :291 DbConn, :344 DbConn 이 os.path.join(ROOT, "tools", ...) 사용. Doc/vm_multi_project/p4/root_usage.csv 30,31,37,38행 core 분류(종전 줄 17,18,289,342). tools/Harness/vibe_ctx.py:515 tools_root() 있음. NSCM 에서 tools_root() = C:\Projects\NSCM\tools 로 종전 값과 같음(2026-12-03 측정 True) (반영 실패한 20261203022351_SELF 를 고친 안 · 원인 대상 칸이 글롭 'tools/AsisLive/*.py' 라
+- 변경: 19,20,291,344행 os.path.join(ROOT, "tools", A, ...) → os.path.join(vibe_ctx.tools_root(), A, ...). ROOT 정의와 project 기준 경로는 그대로 둠. 파일 tools/AsisLive/asis_live_run.py. 대상 밖 변경 12개(다른 작업).
+- 확인(13:56 실행): 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4436, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 13:48:57 반영 전: grep ROOT,"tools" 4, tools_root() 0, selftest import 오류 0 · ROOT 차이 0(before_052345.json). 2026-12-03 13:49:37 반영 뒤: grep ROOT,"tools" 0, tools_root() 4, selftest compile 34/34 오류 0 · import 오류 0 · ROOT 종전 값과 다름 0 · asis_view --selftest rc=0(after_052345.json). vibe_ctx.too
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/AsisLive/asis_live_run.py.bak_20261203_self1343(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 항목 5 시험에 vibe-merge.js --selftest 22건 표본 옮기기 (2026-12-03 13:56)
+- 사용자(2026-12-03 13:56): 개선안 20261202212523_SELF 승인(VM 자가진단 FU FU|20261202204453_SELF). 근거 = vibe-merge.js selftest 22건이 항목 5 before_after 표본 8종을 이미 포함. test/t_vibe_merge.js 없음(21:24)
+- 변경: 없음 → require('../vibe-merge') 로 같은 표본을 PASS/FAIL 줄 형식으로 실행해 run_all.js 가 집계. 파일 tools/VibeManager/test/t_vibe_merge.js. 대상 밖 변경 7개(다른 작업).
+- 확인(13:56 실행): 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4436, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: node --check tools/VibeManager/test/t_vibe_merge.js 출력 없음(exit 0). node tools/VibeManager/test/t_vibe_merge.js: 반영 전 ALL PASS 34/34(2026-12-03 13:48:56) → 반영 뒤 ALL PASS 56/56(2026-12-03 13:49:25). 추가 줄 예: 'PASS M10 S8 예약어 lb 값 = RESERVED', 'PASS M10 S15 같은 ord = DUP_ORD', 'PASS M10 S22 detectFormat'
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/test/t_vibe_merge.js.bak_20261203_self1342(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자비스 메뉴 = 처음 방식(같은 핵 둘레 기울어진 궤도)으로 되돌림 (2026-12-03 13:44)
+- 사용자(2026-12-03): 둘 다 = 처음 구현한 축이 다른 궤도 방식. 메뉴만 보일 때도 둘 다와 같은 모양.
+- 변경 orch-jarvis.js: 두 번째 은하(#jvCore2, rotY2·rotX2, 피보나치 구, g2 선, nearB) 제거. 메뉴 7개 = 같은 핵 둘레 궤도(기울기 RING_TILT 1.12, 반지름 = 항목 구 × RING_R 1.32), 항목 구와 같은 카메라(rotY, rotX), 구와 반대 방향 ringA(0.0002). 끌기 = 구와 궤도 같이 회전.
+- 크기: 항목만 = 구 S, 궤도는 핵으로 줄며 숨김. 메뉴만, 둘 다 = 궤도 S, 구 S / 1.32(메뉴만은 구만 숨김). 핵 #jvCore 1개 늘 보임. 더블클릭 순환(항목 → 메뉴 → 둘 다) 유지. 힌트 문구 수정.
+- 시험: t_orch_jarvis.js 두 은하 시험 6건을 궤도 시험으로 바꿈(204 PASS). 미리보기 1280x760 메뉴만, 둘 다 화면 확인. 전체 186파일 PASS 4404 FAIL 0(13:42~13:43).
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: orch-jarvis.js.bak_20261203_gring(저장소, 설치 폴더).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R336 같은 문제: tools/VibeManager/chain-runner.js:70 체인 단계를 프로젝트 AS-IS 유무 조건 없이 실행함. steps.json 142 AS-IS 실측 체인(chain (2026-12-03 13:38)
+- 사용자(2026-12-03 13:38): 개선안 20261202111248_SELF_2 승인(VM 자가진단 S13 S13|R336|tools/VibeManager/chain-runner.js). 근거 = 규칙 R336 "프로젝트 설정에서 AS-IS 는 선택 항목으로 두고 AS-IS 없는 프로젝트는 AS-IS 파싱, 실측, 대조 단계를 메뉴, 체인, 게이트에서 빼고 실행함" (원래 지시 2026-12-02 10:52 "추가적으로 신규 프로젝트에 AS-IS 가 필수는 아닙니다. AS-IS 없이 TO-BE 만 생성하는 신규프로젝트도 가능하니 이부분도 플랜에 감안해주세요.") · tools/VibeManager/chain-runner.js:70 const chain = item.kind === 'chain' ? item : { label: item.label, chainId: item.flowId || 'menuFlow', steps: item.flow };
+- 변경: steps.json, quick.json 의 AS-IS 단계와 메뉴에 requiresAsis: true 를 붙임. chain-runner.js 와 메뉴 구성 단계에서 프로젝트 AS-IS 값이 없으면 그 단계를 '해당없음, AS-IS 없음'으로 건너뜀. 파일 tools/VibeManager/chain-runner.js, tools/VibeManager/test/t_chain_runner.js, tools/VibeManager/test/t_run_end.js. 대상 밖 변경 15개(다른 작업).
+- 바꾸지 않은 대상 8개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(13:38 실행): 구문 검사 67개 파일 통과, 시험 186/186개 파일 통과(PASS 4402, FAIL 0), 정의 정합 통과, 문장 규칙 위반 3 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 2026-12-03 13:27:44 반영 전: node --check 통과, t_chain_runner.js 'ALL PASS'(21건), doc_style 'chain-runner.js | 문장 5 | 위반 0 |'. 2026-12-03 13:29~13:29:54 반영 뒤: node --check 통과, t_chain_runner.js 'ALL PASS'(31건, 새 시험 'PASS AS-IS 없음: asislive 체인 = 해당없음, 실행 안 함 {"ok":true,"status":"BLOCKED","na":"asis",...}
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/chain-runner.js.bak_20261203_self1322, tools/VibeManager/test/t_chain_runner.js.bak_20261203_self1322, tools/VibeManager/test/t_run_end.js.bak_20261203_self1322(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 재발 서명이 읽지 못한 이벤트 조건을 버리지 않고 남기고, 입장 추월 조건을 셀 수 있게 함 (2026-12-03 13:38)
+- 사용자(2026-12-03 13:38): 개선안 20261201231418_INC 승인(VM 자가진단  ). 근거 = orch-recursig.js:25 는 영문 소문자로 시작하지 않는 글을 type 빈 값으로 만들고 26줄이 버림. 20261201204531_INC 는 조건 글을 냈으나 events 가 [] 로 저장됨. 20261201072653_INC 는 type wait.start, noRunId false, running false 로 저장되어 hits(45-55줄)가 wait.start 마다 1건으로 셈. 20261201204532_INC 가 바꾸려는 조건은 지금 형식으로 저장되지 않고, 그 안의 대상 run_verify.py 에는 고칠 것이 없음. 지금 서명을 세는 곳은 orch-ladder.js:203 의 L3 구조 개선안 묶음이며 이 세 안의 판정이 바뀐 사례는 미확인
+- 변경: 전: 읽지 못한 조건은 흔적 없이 사라짐, 추월 조건 없음. 후: 1) 읽지 못한 글은 unparsed 배열에 남김(세지 않음) 2) 이벤트 조건에 overtook(kind 지정)을 더함. 이른 wait.start 화면보다 늦은 화면의 wait.end gave_up false 가 먼저 나올 때 1건으로 셈 3) 종전 조건(type, noRunId, running)의 결과는 그대로. 20261201204532_INC 는 이 안 반영 뒤 recurSig 값만 바꾸는 안으로 다시 올림. 파일 tools/VibeManager/orch-recursig.js, tools/VibeManager/test/t_run_end.js, tools/VibeManager/test/t_orch_recursig.js. 대상 밖 변경 15개(다른 작업).
+- 확인(13:38 실행): 구문 검사 67개 파일 통과, 시험 186/186개 파일 통과(PASS 4402, FAIL 0), 정의 정합 통과, 문장 규칙 위반 3 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 2026-12-03 13:27:56 실행. node --check orch-recursig.js, t_orch_recursig.js, t_run_end.js → SYNTAX_OK. node test/t_orch_recursig.js → ALL PASS(17건). node test/t_run_end.js → 반영 전 TEST_OK → 반영 뒤 RUN_END_OK(종료 코드 0, 새 검사 2건 포함). python tools/Docs/doc_style.py tools/VibeManager/orch-recursig.js --quiet →
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-recursig.js.bak_20261203_self1323, tools/VibeManager/test/t_run_end.js.bak_20261203_self1323(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 반복 수정 묶음 재진단 기준을 앞선 구조 개선안의 효력 시각으로 맞춤(L4 판정과 같은 시각) (2026-12-03 13:38)
+- 사용자(2026-12-03 13:38): 개선안 20261202065758_SELF 승인(VM 자가진단  ). 근거 = orch-ladder.js:243-244, 206-209. stats.json kindDays.defect(orch-selfcheck.js) 12-01 3, 12-02 2. 20261130114449_SELF effectiveAt 2026-12-01T08:59:55. CHANGELOG.md 785, 857, 1020줄 · 진단 사다리 묶음 L3|edits|orch-selfcheck.js
+- 변경: 전: update() 가 L3 edits 묶음의 새 결함을 last.ms(앞선 진단 시각) 다음 날부터 셈. 후: 기준 = last.ms 와, 앞선 진단의 개선안(runs 마지막 줄의 proposals, 없으면 proposal) 중 반영 완료된 안의 효력 시각(scan 이 쓰는 effMsOf 와 같은 판정, orch-improve.effectiveMsOf) 중 늦은 쪽. 반영 완료됐으나 효력 전이면 status wait, statusLabel '구조 개선안 효력 전'. 개선안이 반영 완료가 아니면 last.ms 그대로. 24시간 간격, 기준 수 l3FileEditsMin, 첫 진단, 다른 종류 묶음, L4 판정은 바꾸지 않음. 하지 않음: 진단과 효력 사이 결함은 제목의 7일 건수에만 남고 재진단 기준에는 들어가지 않음. 파일 tools/VibeManager/orch-ladder.js, tools/VibeManager/test/t_orch_ladder.js. 대상 밖 변경 16개(다른 작업).
+- 바꾸지 않은 대상 12개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(13:38 실행): 구문 검사 67개 파일 통과, 시험 186/186개 파일 통과(PASS 4402, FAIL 0), 정의 정합 통과, 문장 규칙 위반 3 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 2026-12-03 13:27:04 반영 전 t_orch_ladder.js PASS 97, FAIL 0, 종료 0 → 2026-12-03 13:28:43 반영 뒤 node --check orch-ladder.js, t_orch_ladder.js 통과(SYNTAX_OK), t_orch_ladder.js PASS 101(추가 4건 포함), FAIL 0, 종료 0. t_orch_ladder_recur_time.js PASS 22, FAIL 0, 종료 0. python tools/Docs/doc_style.py tools/VibeManag
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-ladder.js.bak_20261203_self1323, tools/VibeManager/test/t_orch_ladder.js.bak_20261203_self1323(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: toolhealth_scan T6: argv 값 추적(taint)과 bad 를 (함수, 이름)으로 구분 (2026-12-03 13:38)
+- 사용자(2026-12-03 13:38): 개선안 20261201141102_SELF 승인(VM 자가진단 FU FU|20261201014325_SELF_2). 근거 = asis_live_scen_src.py.bak_20261201_self0822 의 taint 에 x, s, out 등 29개 이름이 파일 전체로 공유되어 resolve 의 'if x not in out: out.append(x)' 가 옵션 검사로 잡히고 174줄 if out: return 에서 None. bad 만 (함수, 이름)으로 바꾼 사본도 None. taint 도 (함수, 이름)으로 바꾼 사본은 (220, 132). 93 → 95건, GONE 0, selftest ALL PASS(메모리 사본, 2026-12-01 14:10:36까지 실행)
+- 변경: 전: taint, bad 가 이름만 모음. 후: 마디별 소속 함수 표를 만들어 taint 와 bad 에 (소속 함수, 이름)을 넣고, 같은 함수 또는 모듈 맨 위의 이름만 봄. 함수 호출로 넘긴 인자는 (불린 함수, 매개변수)로 넣음. 다른 판정 조건은 그대로. 새로 나온 파일은 tools/AsisLive/asis_live_scen_run.py (1664, 1681), tools/Harness/verify/combo_oracle.py (857, 1326), 2건 원문 미확인. 파일 Doc/verify/_ENGINE_MASTER.md. 대상 밖 변경 17개(다른 작업).
+- 바꾸지 않은 대상 1개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(13:38 실행): 구문 검사 67개 파일 통과, 시험 186/186개 파일 통과(PASS 4402, FAIL 0), 정의 정합 통과, 문장 규칙 위반 3 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 2026-12-03 13:27:51. toolhealth_scan.py 와 .bak_20261203_self1322 차이 0줄(반영 전 → 반영 뒤 같음, 12-01 반영분 이미 들어 있음). selftest ALL PASS. 표본: 대입과 If 가 한 함수 안 None → (11, 15), 두 함수에 나눔 None → (12, 15), main bad 검사 None → None. T6 113 → 116, GONE 0
+- 미확인: 반영 뒤 확인 1건: engine_selfcheck.py PASS..
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: server-service 다시 init 때 루트와 상태 표시줄 항목 처리 (2026-12-03 13:38)
+- 사용자(2026-12-03 13:38): 개선안 20261202190357_SELF 승인(VM 자가진단 FU FU|20261202171749_SELF). 근거 = server-service.js:362 'if (p && p.root && !root)' 이고 dispose(380~386)는 root 를 비우지 않음. 그래서 전환 뒤 init 이 옛 루트를 유지함. init 365~369 는 매번 상태 표시줄 항목을 새로 만들고, dispose 는 bars 를 정리하지 않음
+- 변경: dispose 에서 root, vibeDir 를 비우고 bars[port].dispose() 뒤 bars 를 비움 → 다시 init 하면 새 루트로 시작하고 상태 표시줄 항목 2개 유지. 파일 tools/VibeManager/server-service.js. 대상 밖 변경 16개(다른 작업).
+- 바꾸지 않은 대상 5개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(13:38 실행): 구문 검사 67개 파일 통과, 시험 186/186개 파일 통과(PASS 4402, FAIL 0), 정의 정합 통과, 문장 규칙 위반 3 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 2026-12-03 13:26:54 node --check server-service.js → CHECK_OK. v1 반영 전 'root=B false | created 4 | alive 4' → 반영 뒤 'root=B true | vibeDir=B/.vibe true | created 4 | alive 2'. doc_style.py server-service.js --quiet 'server-service.js | 문장 40 | 위반 0 |' (반영 전 0 → 반영 뒤 0). 13:28:09까지 대상 시험: t_server_ser
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/server-service.js.bak_20261203_self1323(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 컨설팅: 작업 목록 끝 보고를 화면 결과로 요약('done · 실패 1' → '실패 1/1') (2026-12-03 13:38)
+- 사용자(2026-12-03 13:38): 개선안 20261202141410_VISION 승인(VM 자가진단  ). 근거 = events.jsonl 14727 job.end status done, counts fail 1. orch-afterwork.js:35 가 '끝(${e.status} · 실패 N)' 으로 영어 상태 코드를 씀. job-runner.js:323 은 결과와 관계없이 running 을 done 으로 바꿈. 컨설팅 요청 주제 문장에도 '끝(done · 실패 1)' 로 들어옴. frontend-design 기준: 사용자가 이해하는 이름, 일관된 용어
+- 변경: 전: '작업 목록 🔎 CheckList 전체기능 재점검 끝(done · 실패 1)' → 후: '작업 목록 🔎 CheckList 전체기능 재점검 끝(실패 1/1)', 섞이면 '끝(성공 2, 실패 1 / 3)', 취소는 '끝(취소)'. job.status 값과 job-runner.js 동작은 바꾸지 않음(표시만). 파일 tools/VibeManager/orch-afterwork.js, tools/VibeManager/test/t_orch_afterwork.js, tools/VibeManager/test/t_afterwork_joblabel.js. 대상 밖 변경 9개(다른 작업).
+- 확인(13:38 실행): 구문 검사 67개 파일 통과, 시험 186/186개 파일 통과(PASS 4402, FAIL 0), 정의 정합 통과, 문장 규칙 위반 3 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 2026-12-03 13:26:25 반영 전: t_afterwork_joblabel 7건 FAIL(SOME FAIL), t_orch_afterwork ALL PASS, doc_style orch-afterwork.js 위반 0 → 2026-12-03 13:26:50 반영 뒤: node --check orch-afterwork.js SYNTAX_OK, t_afterwork_joblabel ALL PASS(7건), t_orch_afterwork ALL PASS(12건), python tools/Docs/doc_style.py tools
+- 미확인: VS Code 실화면(창 다시 로드 필요). 반영 뒤 확인 1건: 반영 뒤: 다음 작업 목록 끝의 consult.request topic 문장 확인.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-afterwork.js.bak_20261203_self1323, tools/VibeManager/test/t_orch_afterwork.js.bak_20261203_self1323(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: VM 고정 문구 문장 규칙 위반 정리 4건(orch-jarvis.js) (2026-12-03 13:38)
+- 사용자(2026-12-03 13:38): 개선안 20261202175053_SELF 승인(VM 자가진단 S11 S11|L1). 근거 = S11 점검 2026-12-02T17:50:25+09:00 · 기준선 .vibe/orch/selfcheck/style_base.json · 보고 .vibe/orch/selfcheck/doc_style/<파일>.style.csv · orch-jarvis.js: L129 수식어, L130 수식어, L130 수식어, L326 수식어
+- 변경: 문장 규칙 위반 orch-jarvis.js 4건 → 0건. 보고 csv 의 '고치는 법' 대로 문구만 고침. 줄 머리 상태 표지, 메뉴 이름 인용, 사용자 인용 원문, 코드 식별자는 고치지 않음. 파일 tools/VibeManager/orch-jarvis.js, tools/VibeManager/test/t_orch_jarvis.js. 대상 밖 변경 9개(다른 작업).
+- 확인(13:38 실행): 구문 검사 67개 파일 통과, 시험 186/186개 파일 통과(PASS 4402, FAIL 0), 정의 정합 통과, 문장 규칙 위반 3 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 2026-12-03 13:26:32 측정. doc_style orch-jarvis.js 위반 3 → 0(exit 0). node --check tools/VibeManager/orch-jarvis.js 출력 없음, 통과. node tools/VibeManager/test/t_orch_jarvis.js 'ALL PASS'(INFO 1줄: 백업 뒤 1시간 넘게 지나 일반 모드 동일성 비교 생략)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-jarvis.js.bak_20261203_self1323, tools/VibeManager/test/t_orch_jarvis.js.bak_20261203_self1323(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: .claude/hooks 고정 값 21건 단계 미배정 (2026-12-03 13:38)
+- 사용자(2026-12-03 13:38): 개선안 20261202143157_SELF 승인(VM 자가진단 FU FU|20261202133654_SELF). 근거 = nscm_constants.csv 폴더 .claude/hooks 21행 11파일. 플랜 6절 P4 행 묶음(검증 도구, E2E, AsisLive, DbConn, Docs)에 없음
+- 변경: 단계 없음 → P3 또는 P4 묶음에 .claude/hooks 추가. 파일 Doc/VM_MULTI_PROJECT_PLAN_20261202.md, Doc/vm_multi_project/p1/constants_scope.csv. 대상 밖 변경 8개(다른 작업).
+- 확인(13:38 실행): 구문 검사 67개 파일 통과, 시험 186/186개 파일 통과(PASS 4402, FAIL 0), 정의 정합 통과, 문장 규칙 위반 3 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 2026-12-03 13:26:25 실행. constants_scope.csv 단계 미배정 1 → 0. 근거 확인 p0/nscm_constants.csv 폴더 .claude/hooks 21행 11파일(ps1 8, sh 2, README.md 1) 일치. 플랜 499행 P4 묶음 6개 → 7개, 규모 약 440 → 약 451파일
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/VM_MULTI_PROJECT_PLAN_20261202.md.bak_20261203_self1322(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: rulesDir 기본값 불일치(package.json 'rules' 와 코드 대체 값 'tools/Harness/rules') (2026-12-03 13:38)
+- 사용자(2026-12-03 13:38): 개선안 20261202120659_SELF 승인(VM 자가진단 FU FU|20261202115657_SELF). 근거 = tools/VibeManager/package.json:386~389 vibeManager.rulesDir default 'rules'. extension.js:77 은 c.get('rulesDir') || 'tools/Harness/rules' 인데 기본값 'rules' 가 먼저 쓰여 paths().rulesDir = C:\Projects\NSCM\rules (p0_paths.js 실행값)
+- 변경: rulesDir default 'rules' → 'tools/Harness/rules' 또는 실제 쓰는 폴더 확인 뒤 결정 (rules 폴더가 있는지 미확인). 파일 tools/VibeManager/package.json. 대상 밖 변경 9개(다른 작업).
+- 확인(13:38 실행): 구문 검사 67개 파일 통과, 시험 186/186개 파일 통과(PASS 4402, FAIL 0), 정의 정합 통과, 문장 규칙 위반 3 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 2026-12-03 13:25:56 반영 전 p0_paths.js rulesDir = C:\Projects\NSCM\rules, 폴더 없음 → 2026-12-03 13:26:25 반영 뒤 rulesDir = C:\Projects\NSCM\tools\Harness\rules, 폴더와 allowed_gaps.csv 있음. node -e JSON.parse(package.json) 출력 'package.json JSON OK'. 전체 시험(run_all.js)은 지시대로 실행 안 함(묶음 끝 VMO 게이트)
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/package.json.bak_20261203_self1323(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: orch-dict.js S7 설명에 엔진 점검 막힘 추가 (2026-12-03 13:37)
+- 사용자(2026-12-03 13:37): 개선안 20261201133434_SELF 승인(VM 자가진단 FU FU|20261130215842_VISION_2). 근거 = orch-dict.js:44 S7 설명이 '감시기 tick, 에이전트, 미해결 사건'까지만 적음. S7 에 S7|engine 항목이 생김. orch-dict.js 는 이번 안의 대상 밖
+- 변경: S7 'VMO 자기 상태(감시기 tick, 에이전트, 미해결 사건)' → 'VMO 자기 상태(감시기 tick, 에이전트, 미해결 사건, 엔진 점검 막힘)'. 파일 tools/VibeManager/orch-dict.js. 대상 밖 변경 8개(다른 작업).
+- 바꾸지 않은 대상 3개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(13:37 실행): 구문 검사 67개 파일 통과, 시험 186/186개 파일 통과(PASS 4402, FAIL 0), 정의 정합 통과, 문장 규칙 위반 3 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 2026-12-03 13:26:13 반영 전: t_orch_dict.js 'ALL PASS' → 2026-12-03 13:26:25 반영 뒤: node --check tools/VibeManager/orch-dict.js 통과, t_orch_dict.js 'ALL PASS'. 문장 규칙 python tools/Docs/doc_style.py tools/VibeManager/orch-dict.js --quiet: 반영 전 'orch-dict.js | 문장 178 | 위반 0 |' → 반영 뒤 'orch-dict.js | 문장 178 
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-dict.js.bak_20261203_self1323(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자비스 가운데 V 아이콘 더블클릭 = 은하 순환 (2026-12-03 13:37)
+- 사용자(2026-12-03): 처음 = 항목 은하만, 더블클릭 → 메뉴 은하만 → 둘 다 → 항목 은하만 순환. 둘 다 = 따로 놓지 않고 한 은하에 같이.
+- 변경 orch-jarvis.js: gm(obj, menu, both, 처음 obj, 저장 안 함), setGm, 핵 더블클릭(coreHit, 보이는 핵 자리만). 둘 다 = 같은 핵, 항목 = 안쪽 구(0.7), 메뉴 = 바깥 구(0.95) + 점선 궤도, 메뉴 핵(#jvCore2) 숨김. 끌기 = 항목 구 바깥이면 메뉴 회전. 바뀔 때 자리는 layout 이 gC 를 목표로 옮김, 숨는 은하는 핵으로 줄며 흐려짐(.5초), 핵 맥동. 핵 한 번 누름은 칸을 닫지 않음. 메뉴만일 때 항목을 고르면(음성 등) 둘 다로 바뀜. 아래 힌트 줄에 더블클릭 안내.
+- 시험: t_orch_jarvis.js 5건 추가(204 PASS). 미리보기 1280x760 실제 더블클릭 = 항목 → 메뉴 → 둘 다 → 항목 확인. 전체 186파일 PASS 4404 FAIL 0(13:35~13:37).
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: orch-jarvis.js.bak_20261203_gcycle(저장소, 설치 폴더).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 조건 계획에 팝업 조회 조건 측정 추가 (2026-12-03 13:20)
+- 사용자(2026-12-03 13:20): 개선안 20261202091931_SELF 승인(VM 자가진단 FU FU|20261202070652_SELF_2). 근거 = tools/Harness/verify/cond_plan.py 에 팝업 측정 코드 없음(grep 'pop' 결과 무관 줄만). SSP0005 cond_plan.json sheets = Shipment Working Day, calendar 2개
+- 변경: 전: 메인 조회 PROC 만 재서 popk3run 의 계획 순서가 쓰일 값이 없음. 후: AS-IS 팝업 호출 사실(E02 facts)의 팝업 조회 PROC 도 콤보 값별로 재서 sheets[팝업 조회 시트].by_cond 에 남김. 파일 tools/Harness/verify/cond_plan.py. 대상 밖 변경 15개(다른 작업).
+- 확인(13:20 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 13:13~13:17 실행. cond_plan.py --selftest 35/35 → 43/43 (OK 팝업 조회 SP 고르기, OK 팝업 PROC 짝 P_ 접두 무시, OK 이 화면 시트 먼저, OK 사용 안 함(N) 제외, OK 짝 없음 사유, OK 메인 PROC 제외, OK 팝업 라벨, OK 팝업 시트 by_cond = Sales Site S1 0행, S2 4행, 저장 시험 조건 None). condplan.selftest.js ALL PASS → ALL PASS. 실제 사실 파일 확인(DB 접속 없음): 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/cond_plan.py.bak_20261203_self1309(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R346 같은 문제: tools/Harness/verify/e2e_shard.py:1166 차례 단계 두 줄(S5)에서 언어 줄 작업자를 여유 메모리 확인 없이 고정으로 띄워 동시 작업자 2개가 됨 (2026-12-03 13:20)
+- 사용자(2026-12-03 13:20): 개선안 20261202174934_SELF 승인(VM 자가진단 S13 S13|R346|tools/Harness/verify/e2e_shard.py). 근거 = 규칙 R346 "VM 이 띄운 프로세스는 원장(proc-registry)에 작업 ID와 함께 등록하고, 원장에 없는 고아 프로세스는 정리 대상으로 표시하며, 동시 실행 입장은 여유 메모리와 작업자 1개 메모리 기준으로 정함" (원래 지시 2026-12-02 14:58 "이컴퓨터의 메모리는 32g 입니다. 불필요하게 메모리 사용하는 부분을 정리해서 VM 이 더 많은 메모리를 사용하며 작업을 하게 하고 싶습니다. 물론 VM 역시도 불필요한 메모리는 사용하지 않도록 구조를 잡아야 합니다. 먼저 이컴의 상태를 확인해주세요.") · tools/Harness/verify/e2e_shard.py:1166 procs.append(start_lane('차례(언어)', lane_b, os.path.join(e2e_out, '
+- 변경: lane_b 시작 전 run_verify.load_now() 의 여유 메모리가 max(verifyLoadMemFreeMinMB, orch.memReserveMB) + e2eWorkerMemMB 이상일 때만 같이 시작. 모자라면 lane_a 가 끝난 뒤 이어서 시작하고 stats 의 seq_workers 를 실제 동시 수로 기록. 파일 tools/Harness/verify/e2e_shard.py. 대상 밖 변경 15개(다른 작업).
+- 확인(13:20 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 13:13:02 반영 전: py_compile COMPILE_OK, --selftest PASS 69 / FAIL 0. 2026-12-03 13:16:14~13:16:38 반영 뒤: py_compile COMPILE_OK, --selftest PASS 72 / FAIL 0, 새 시험 3건 'PASS S5 메모리: 기준 이상만 같이 띄움, 모자람, 미측정, 깨진 값은 뒤에 이어서', 'PASS S5 메모리 기준 이상: 언어 줄을 업무 데이터 줄과 같이 시작(동시 2), 통계 seq_workers 2', 'PASS 
+- 미확인: 반영 뒤 확인 1건: node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/e2e_shard.py.bak_20261203_self1309(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: diff_verify --procs 실행 때 호출 목록이 앞 전체 실행과 다르면 call_no 가 중복되고 옛 번호 행이 섞임 (2026-12-03 13:20)
+- 사용자(2026-12-03 13:20): 개선안 20261202073047_SELF 승인(VM 자가진단 FU FU|20261202065118_SELF_2). 근거 = 2026-12-02 07:30 SSP0014 임시 사본 --procs 실행: diff_summary.csv 49행 → 54행. 유지한 28행은 앞 실행 번호, 새 26행은 지금 calls 번호라 #8, #10, #11, #12 등이 두 번 나옴. 앞 실행과 지금 호출 번호가 다른 원인(calls 폴더 변경)은 미확인
+- 변경: 전: --procs 실행에서 유지 행은 옛 call_no 그대로 둠. 후: 유지 행의 (sheet, btn, params_tobe)로 지금 calls 의 번호를 다시 찾아 맞추고, 못 찾은 행은 '호출 목록 바뀜'을 note 에 적음. 판정은 바꾸지 않음. 파일 tools/Harness/verify/diff_verify.py. 대상 밖 변경 15개(다른 작업).
+- 확인(13:20 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 13:15:11~13:15:17 반영 전 실행: diff_summary.csv 49 → 54행, call_no 중복 14건. 2026-12-03 13:15:24~13:15:28 반영 뒤 실행: 54행, 중복 0건, 54행 모두 지금 calls 번호의 (sheet, btn, params_tobe)와 일치. 13:15:45 py_compile COMPILE_OK. --selftest 23/23 PASS. 실제 Doc/verify/SSP0014/diff, Doc/golden/SSP0014 는 git status 변경 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/diff_verify.py.bak_20261203_self1309(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 모르는 '-' 옵션을 거르기만 하지 말고 막기(asis_live_ingest, b7_check, checker_regress, combo_live_check) (2026-12-03 13:20)
+- 사용자(2026-12-03 13:20): 개선안 20261203042842_SELF_2 승인(VM 자가진단 S16 T6|tools/Harness/verify/asis_live_ingest.py|argv). 근거 = T6 입력 키 asis_live_ingest.py, b7_check.py, checker_regress.py(영역 CHECKER), combo_live_check.py. asis_live_ingest.py:72 '-' 인자를 버리기만 함 → 'SCP0104 --bogus' 는 :84 이후 live_calls.csv 등 4종을 씀. b7_check.py:126 같은 방식 → :164 b7_check.json 씀, '--help' 만 넣으면 :127 IndexError. checker_regress.py:39 같은 방식 → '--strct' 는 악화가 있어도 rc 0, '--baselin' 은 대조 모드로 기준 파일과 received 를 씀. combo_live_check.py:157 같은 방식 → :146 c
+- 변경: 전: 옵션 오타가 조용히 무시되고 정상 쓰기로 감. '--help' 는 IndexError(b7_check, combo_live_check) 또는 rc 2(asis_live_ingest, checker_regress). 후: main 시작에서 허용 목록 밖의 '-' 인자를 막음. 허용 목록은 asis_live_ingest = 없음, b7_check = '--asis', '--selftest', checker_regress = '--baseline', '--only', '--approve', '--by', '--strict', combo_live_check = '--user', '--selftest'. 값을 받는 옵션(--asis, --only, --by, --user)의 바로 다음 인자는 값으로 건너뜀. '--help', '-h' 는 __doc__ 출력 뒤 0, 그 밖은 사용법 출력 뒤 2(asis_live_ingest 머리 글 '2 인자 오류', checker_regress 의 종. 파일 tools/Harness/verify/asis_live_ingest.py, tools/Harness/verify/b7_check.py, tools/Harness/verify/checker_regress.py, tools/Harness/verify/combo_live_check.py. 대상 밖 변경 12개(다른 작업).
+- 확인(13:20 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 13:13:58 고치기 전: t6_check 4개 걸림, --bogus 쓰기 진행 → 13:15:04 고친 뒤: t6_check 4개 None, --help/-h rc 0, ZZTEST --bogus rc 2에 새 파일 0, 정상 인자 전후 같음, selftest b7 4/4, combo ok, py_compile 4개 0 → 13:15:22 toolhealth_scan --selftest ALL PASS, T6 네 도구 0건(87건 중). git diff --stat 69줄 추가, 1줄 삭제(4파일)
+- 미확인: 반영 뒤 확인 1건: 4) python tools/Harness/verify/engine_selfcheck.py PASS..
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/asis_live_ingest.py.bak_20261203_self1309, tools/Harness/verify/b7_check.py.bak_20261203_self1309, tools/Harness/verify/checker_regress.py.bak_20261203_self1309, tools/Harness/verify/combo_live_check.py.bak_20261203_self1309(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 화면ID 자리에 옵션이 오면 쓰기 전에 끝내기(all_cols_check, asis_live_rows, bg_style_check) (2026-12-03 13:20)
+- 사용자(2026-12-03 13:20): 개선안 20261203042842_SELF 승인(VM 자가진단 S16 T6|tools/Harness/verify/all_cols_check.py|argv). 근거 = T6 입력 키 all_cols_check.py, asis_live_rows.py, bg_style_check.py. all_cols_check.py:240-241 sys.argv[1].upper() 를 그대로 main 에 넘김 → '-h' 는 화면ID '-H' → :152 connect('tobe', write=True) → :229 DELETE SCM_MST_TITLESET_USER + COMMIT → :231 파일 열기 실패. asis_live_rows.py:150-152 '--help' → mid '--HELP' → :152 os.makedirs(Doc/verify/--HELP/asis_live) → :160 save(3) → :156 live_rows.csv 씀. bg_style_check.py:85
+- 변경: 전: '--help', '-h', '--bogus' 가 화면ID 로 쓰여 DB DELETE+COMMIT(all_cols_check) 하거나 Doc/verify/--HELP 같은 폴더, 파일을 만듦. 후: __main__ 시작에서 허용 목록(all_cols_check, bg_style_check 는 '--selftest', asis_live_rows 는 '--selftest') 밖의 '-' 인자를 거름. '--help', '-h' 는 __doc__ 출력 뒤 0, 그 밖은 사용법 출력 뒤 2(asis_live_rows 머리 글의 '2 인자 오류'와 같음). 화면ID 인자가 없을 때도 쓰기 전에 끝남.. 파일 tools/Harness/verify/all_cols_check.py, tools/Harness/verify/asis_live_rows.py, tools/Harness/verify/bg_style_check.py. 대상 밖 변경 13개(다른 작업).
+- 확인(13:20 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 13:12:17 반영 전 측정 → 13:14:38 반영 뒤 측정. v1 RESULT FAIL bad=9 → RESULT PASS bad=0. v2 py_compile 3개 통과, selftest 11/11, 20/20, ok(전후 같음). v3 toolhealth_scan --selftest ALL PASS, T6 세 파일 묶음 3 → 0. v4 blocked(전체 실행 금지 지시)
+- 미확인: 반영 뒤 확인 1건: 4) python tools/Harness/verify/engine_selfcheck.py PASS..
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/all_cols_check.py.bak_20261203_self1309, tools/Harness/verify/asis_live_rows.py.bak_20261203_self1309, tools/Harness/verify/bg_style_check.py.bak_20261203_self1309(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: align_check.py 에서 목록에 없는 옵션이면 사용법만 출력 (2026-12-03 13:20)
+- 사용자(2026-12-03 13:20): 개선안 20261202132324_SELF 승인(VM 자가진단 S16 T6|tools/Harness/verify/align_check.py|argv). 근거 = T6 입력 key T6|tools/Harness/verify/align_check.py|argv. align_check.py:55 mid = sys.argv[1], :57 '--asis' in sys.argv 만 확인. 'SCP0104 --asiss X' 이면 58행 map_screen.csv 로 aid 를 다시 구하고 124행에서 Doc/verify/SCP0104/align_check.csv 를 덮어씀. '--help', '-h' 단독이면 59~62행에서 AS-IS csv 가 없어 쓰기 전에 끝남. 호출자 = run_verify.py:1621 [py, align_check.py, mid, '--asis', asis]. 다른 VM js, cmd 호출 없음. 같은 폴더의 입력 도구 a1_live.py, _tm
+- 변경: 변경 전: main 55행이 sys.argv[1] 을 화면ID로 쓰고 '--asis' 밖의 '-' 인자를 무시함. 변경 후: main 시작에서 위치 인자 1개(화면ID)와 '--asis <ID>' 만 허용. '--help', '-h' 는 머리 글 사용법 출력 후 rc 0. 그 밖의 '-' 인자, '--asis' 뒤 값 없음, 화면ID 없음은 사용법 출력 후 rc 2. 정상 인자 동작과 출력 파일은 그대로.. 파일 tools/Harness/verify/align_check.py. 대상 밖 변경 15개(다른 작업).
+- 확인(13:20 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 13:13:37 반영 전: T6 (57, 126), --bogus rc 0, 'SCP0104 --asiss X' rc 0 + csv 씀. 2026-12-03 13:13:58 반영 뒤: COMPILE_OK, --help/-h rc 0, --bogus/--asiss/값 없는 --asis/인자 없음/EXTRA rc 2 새 파일 0, 정상 인자 csv sha256 21eeee11946e10fa 일치, T6 None. 13:14 toolhealth_scan --selftest ALL PASS. git diff --stat
+- 미확인: 반영 뒤 확인 1건: engine_selfcheck.py PASS..
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/align_check.py.bak_20261203_self1309(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: e2e_suite.py 재사용 기준 시각에서 실패한 로그 제외 (2026-12-03 13:20)
+- 사용자(2026-12-03 13:20): 개선안 20261201163042_SELF 승인(VM 자가진단 FU FU|20261130233508_VISION). 근거 = e2e_suite.py last_at = run_logs 파일 시각이라 run-e2e.cmd 를 직접 돌려 실패한 로그도 최신으로 셈(prereq.py smoke 는 T762 로 고침). 이번 안은 재사용 기준을 종전대로 두라는 조건이라 측정 시각 표기와 e2e_suite 로 돌린 실패만 처리함
+- 변경: 변경 전: 실패한 로그 시각으로 최신 판정. 변경 후: log_measured_at 값으로 최신 판정. 파일 tools/Harness/verify/e2e_suite.py. 대상 밖 변경 13개(다른 작업).
+- 확인(13:20 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 13:13:18 반영 전 python -u e2e_suite.py --selftest: [PASS] 9건, ALL PASS. 실패 로그 표본 재사용 문구 '마지막 실행 11-30 10:00'은 실패 로그 시각임. 2026-12-03 13:13:43 반영 뒤 python -m py_compile e2e_suite.py: COMPILE_OK. 같은 시각 --selftest: [PASS] 10건, ALL PASS, 재사용 문구 '마지막 실행 11-25 10:00'. 반영 전 → 반영 뒤 = 9/9 PASS → 10/1
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/e2e_suite.py.bak_20261203_self1309(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: md_tables 가 칸 안의 \| 를 칸 구분으로 나눔 (2026-12-03 13:20)
+- 사용자(2026-12-03 13:20): 개선안 20261201162928_SELF 승인(VM 자가진단 FU FU|20261130214206_SELF_2). 근거 = SSP0019 business_analysis.md R2 행이 머리글 4칸인데 6칸으로 나뉨(md_tables 실행 출력). md_tables, md_blocks_simple 이 split('|') 사용
+- 변경: split('|') → 역슬래시가 앞에 없는 | 에서만 나누고 \| 는 | 로 되돌림. 파일 tools/Docs/make_docs.py. 대상 밖 변경 13개(다른 작업).
+- 확인(13:20 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 13:12:43 반영 전 출력 'screens 31 rows 355 mismatch 9'(두 절 2건 + blocks 7건), 자기 시험 '| x \| y | z |' → ['x \\', 'y', 'z'] / 2026-12-03 13:13:44 반영 뒤: python -m py_compile tools/Docs/make_docs.py → COMPILE_OK, 출력 'screens 31 rows 355 mismatch 0', 자기 시험 → ['x | y', 'z'], 0x08 문자 0개, LF 961개(CR 0개,
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Docs/make_docs.py.bak_20261203_self1309(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 확인 필요: GSCM_BASECODE(Code) 의 TO-BE 화면을 정한 뒤 SCM0010 을 SYS0016 으로 연결 (2026-12-03 13:20)
+- 사용자(2026-12-03 13:20): 개선안 20261201142434_SELF 승인(VM 자가진단 FU FU|20261130161443_SELF). 근거 = tools/Harness/rules/map_screen.csv 14행 GSCM_BASECODE,SYS0016,Code 와 20행 SCM0010,SYS0018,Notice Setup. 사내 메뉴 SYS0016 = Notice Setup(Doc/tobefacts/db/menu.csv 205행). 사용자 지시 2026-11-30 15:23
+- 변경: 사용자가 GSCM_BASECODE 의 TO-BE 화면을 정하면 그 값으로 14행을 manual 로 고치고, 같은 작업에서 20행 SCM0010 을 SCM0010,SYS0016,Notice Setup,1ST,Common,manual 로 고침. SYS0016 은 1행이어야 함. 파일 tools/Harness/rules/map_screen.csv, Doc/verify/_TWO_SCREENS_DECISIONS.md. 대상 밖 변경 1개(다른 작업).
+- 확인(13:20 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 13:12 실행. tobe_id SYS0016 행 수 1 → 1, 첫 행 asis_id GSCM_BASECODE → SCM0010. GSCM_BASECODE 행 tobe_id SYS0016,xlsx → GSCM_BASECODE,manual. run_verify.py --selftest 반영 전 'selftest OK'(PASS 49) → 반영 뒤 'selftest OK'(PASS 49, FAIL 0). CRLF CR 48, LF 48 유지
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/rules/map_screen.csv.bak_20261203_self1309(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tools/VibeManager 나머지 고정 값 3,345건의 담당 단계 지정 (2026-12-03 13:19)
+- 사용자(2026-12-03 13:19): 개선안 20261202143156_SELF 승인(VM 자가진단 FU FU|20261202133654_SELF). 근거 = VM_MULTI_PROJECT_PLAN_20261202.md 6절 P2 행 = 'VM js 약 10파일' 선택 기능만. constants_scope.csv 에 P2 대상으로 146파일 3,345건
+- 변경: P2 행에 VM js 고정 값 범위 없음 → P2 또는 P5 행에 VM js 고정 값 처리 범위와 건수 적음. 파일 Doc/VM_MULTI_PROJECT_PLAN_20261202.md. 대상 밖 변경 2개(다른 작업).
+- 확인(13:19 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 13:12:49 실행. 6절(489~553줄)에서 tools/VibeManager 고정 값 담당 단계를 적은 줄: 반영 전 0 → 반영 뒤 1(P2 행). 근거 Doc/vm_multi_project/p1/constants_scope.csv: 'P2 대상(VM js, extension.js·package.json 제외)' 146파일 3,345건, 'extension.js 남김(P2, P4 대상)' 8행, 'package.json 남김(P2, P4 대상)' 2행, '해석기 경유(P1)' 3행
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/VM_MULTI_PROJECT_PLAN_20261202.md.bak_20261203_self1309(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: DMF0003 spdSub1_CellClick 배경색, 팝업 결과 원자 5건 예외 판정 (2026-12-03 13:08)
+- 사용자(2026-12-03 13:08): 개선안 20261201155213_SELF 승인(VM 자가진단 FU FU|20261201015105_SELF_2). 근거 = L2 siSub1.GetBGColor 3건, popup.DialogResult 2건이 같은 문장 6291, 6392 에 남음(DMF0003_1_MktFcst.cs:6231, 6258, 6343, 6362)
+- 변경: 전: L2 2묶음 5원자. 후: 원문 확인 뒤 평가 재료 없음이면 예외 등록. 파일 tools/Harness/rules/lockfacts_scan_ignore.csv. 대상 밖 변경 8개(다른 작업).
+- 확인(13:08 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 13:03:57~13:04:57 반영 전: selftest exit 0 PASS 33 FAIL 0, scan totals L1 34 L2 79 L3 27 L4 2 L5 0 L6 0, clusters 53, DMF0003 spdSub1_CellClick:6291/6392 L2 2묶음 5원자. 13:05:08~13:06:03 반영 뒤: selftest exit 0 PASS 33 FAIL 0, totals L1 34 L2 74 L3 27 L4 2 L5 0 L6 0, clusters 51, 새 예외 행 일치 5건(ign
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/rules/lockfacts_scan_ignore.csv.bak_20261203_self1300(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: improve_discover_ignore.csv 가린 건수 0 예외 행 7건 정리 (2026-12-03 13:08)
+- 사용자(2026-12-03 13:08): 개선안 20261201135538_SELF 승인(VM 자가진단 FU FU|20261201015103_SELF_2). 근거 = 2026-12-01 13:54:59 improve_discover.scan(3) ignore_zero 7/18: unverified_resolve.py:KeyError 'order', session:e0c530f6 hold 안, ENGINE_MASTER '실제 동시 작업자 수', session:4f30164e 3행(이전 판과의 차이, facts_scan.py 20261129062611_SELF, 새 orch-verify.js), session:cb30e3d5 exit 1. 3일 기간과 ENGINE_MASTER 끝 150줄 밖으로 나간 행인지는 미확인
+- 변경: 전: 가린 건수 0 예외 행 7건 남음. 후: 행마다 기간이 지난 것인지 정규식이 문장과 안 맞는 것인지 확인하고 기간이 지난 행만 뺌. 파일 tools/Harness/rules/improve_discover_ignore.csv. 대상 밖 변경 8개(다른 작업).
+- 확인(13:08 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 13:03:42 반영 전: selftest ALL PASS, scan(3) ignore_zero 13/18, totals {D1:2,D2:2,D4:1,D7:9} → 2026-12-03 13:04:58 반영 뒤: selftest ALL PASS(42 PASS), scan(3) ignore_zero 6/11, totals {D1:2,D2:2,D4:1,D7:9}, errors []. 파일 12줄(머리 1 + 11행), CR 0
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/rules/improve_discover_ignore.csv.bak_20261203_self1300(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: key 하나를 다른 minRows 로 부르면 큰 minRows 실패가 작은 minRows 의 메모를 none 으로 바꿈 (2026-12-03 13:08)
+- 사용자(2026-12-03 13:08): 개선안 20261202074621_SELF 승인(VM 자가진단 FU FU|20261202011202_SELF). 근거 = 가짜 화면 시험 11(key K3, minRows 1 → 3 → 1): 반영 전 rows=1, 반영 뒤 rows=0 '재시도 생략'. Doc/e2e/specs 에서 minRows 를 넘기는 한 줄 호출 7건은 key 에 #min2, #min3, #min5 를 붙이고 _verify.spec.ts 에만 있음. 나머지 호출 형태는 전수 확인 안 함
+- 변경: none 메모에 minRows 를 남기고 더 작은 minRows 호출은 재시도 생략을 하지 않음. 종전 메모를 버릴 때 minRows 미달 원인이면 작은 minRows 용으로 유지. 파일 tools/E2E/lib/smoke-extra.ts. 대상 밖 변경 8개(다른 작업).
+- 확인(13:08 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 13:04:07 반영 전 → 13:04:53 반영 뒤. 가짜 화면 시험 11 rows=0 '재시도 생략' → rows=1 '메모 재적용 → 1행'. 1~10번, 12~13번 출력은 반영 전과 같음. 추가 시험 14~17(K5, 최소 3행 실패 메모): 반영 전 15·16·17 전부 재시도 생략 → 반영 뒤 15(3행)·16(5행)은 재시도 생략 유지, 17(1행)은 rows=1 searches=1 div=A. node tools/E2E/lib/condplan.selftest.js ALL PASS. 13:05 ts
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/E2E/lib/smoke-extra.ts.bak_20261203_self1300(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 수행시간 조회에서 첫 잔량 정리 START 전에 돈 40 프로그램이 HQ00 묶음으로 표기됨 (2026-12-03 13:08)
+- 사용자(2026-12-03 13:08): 개선안 20261202110824_SELF 승인(VM 자가진단 FU FU|20261201131048_SELF_2). 근거 = ZIOUI1 2026-11-30 [L2] 조회 결과 : PR_SSP_ANL_INVENTORY_RAW 18:49:27(NJ00 JOB 단계)이 사업부 40, COMPANY_ID HQ00 으로 나옴. runtime_file 의 BATCH_NO 가 0 인 행에 GREATEST(CO_CNT, 1) 로 1번째 법인이 붙음
+- 변경: BATCH_NO = 0(사업부 첫 프로그램 START 전) 행의 COMPANY_ID → '확인 필요' 로 표기. 파일 tools/Analysis/ssp_it_precheck/gen_sql_files.py. 대상 밖 변경 8개(다른 작업).
+- 확인(13:08 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 반영 전 → 반영 뒤. v1 gen_sql_files.py 20261130 --no-db: rc 0 → rc 0, 출력 줄 같음(ORACLE 수행시간 142줄, 금지 형태 0). v2 ZIOUI1 2026-11-30 수행시간 조회: 18:49:27 PR_SSP_ANL_INVENTORY_RAW COMPANY_ID HQ00 → 확인 필요, 전체 423행 → 423행. 측정 2026-12-03 13:04:14 ~ 13:04:48
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Analysis/ssp_it_precheck/gen_sql_files.py.bak_20261203_self1300(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 고친 결함 목록에 X-LOC 코드 식별자 확인(2026-11-17)이 없어 11-17 전 원장 387행이 탐지마다 다시 올라옴 (2026-12-03 13:08)
+- 사용자(2026-12-03 13:08): 개선안 20261202063739_SELF 승인(VM 자가진단 S16 S16|C|X-LOC|이 표에 구현 위치 열이 없고 행에도 파일 참조 없음 — 구현 위치 기입). 근거 = 입력 S16|C|X-LOC|…(294행), S16|C|X-LOC|…|판정필요(99행). 고친 곳 tools/Harness/verify/mapping_trace.py:139~186, 1415~1420. 고친 기록 Doc/verify/_ENGINE_MASTER.md:1452(2026-11-17 20:34), 1455(loc_by_identifier). mapping_trace.py.bak_20261117_uvprev(15:37)에는 loc_by_identifier 가 없음. 원장 시각: 판정필요 9화면 11-02~11-04, 미검증 SCP0016 11-14 11:10(judge.py 11-14 11:09, _timing.csv:671), SSP0200 11-15 08:53(_timing.csv:252) 등 11
+- 변경: 변경 전: 11-17 전 판정 원장의 X-LOC 행이 미검증, 판정필요 묶음으로 매 탐지마다 올라옴. 변경 후: 1행 추가. defect=XLOC1117, pattern=^이 표에 구현 위치 열이 없고, fixed_at=2026-11-17 20:34, basis=judge, result=ERROR;판정필요, where=mapping_trace.py loc_by_identifier(X-LOC 코드 식별자 확인), screen·target 빈 칸. 판정 시각이 11-17 20:34 전인 화면만 '재측정 대기'로 셈. 그 뒤 판정한 화면의 같은 문구 행은 그대로 탐지됨. 파일 tools/Harness/rules/checker_scan_fixed.csv. 대상 밖 변경 6개(다른 작업).
+- 확인(13:08 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 12:5x~13:04 실행. selftest: ALL PASS → ALL PASS. 스캔 요약 줄: 반영 전 '미검증 묶음 15개'(X-LOC 2개 포함, 재측정 대기에 XLOC1117 없음) → 반영 뒤 '미검증 묶음 15개'(X-LOC 0개) '· XLOC1117 389행/20화면'. fixed_bad [] → []. 묶음 행 393(294+99) → 0, 대기 389행, 차이 4행은 DMF0042, SSP0005 행으로 추정하나 미확인(근거 6행과 다름). --min-rows 1 --top 200 으로 다시
+- 미확인: 반영 뒤 확인 2건: 다음 CheckList 실행 뒤 checker_defect_scan.py 로 해당 탐지 행 수 감소 확인. / python tools/Harness/verify/engine_selfcheck.py PASS..
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/rules/checker_scan_fixed.csv.bak_20261203_self1300(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: user_manual.py 초안 facts 에 ui_design_split.csv asis_id 폴더가 없음 (2026-12-03 13:08)
+- 사용자(2026-12-03 13:08): 개선안 20261201172535_SELF 승인(VM 자가진단 FU FU|20261130161440_SELF). 근거 = ui_design_split.csv SYS0016 행 asis_id SCM0010, Doc/asisfacts/screens/SCM0010 있음. 반영 뒤 SYS0016 facts = Doc/tobefacts/screens/SYS0016/, Doc/gen/SYS0016/ 2개
+- 변경: asis_id 가 있으면 Doc/asisfacts/screens/<asis_id>/ 를 facts 에 넣음. 파일 tools/Docs/user_manual.py. 대상 밖 변경 4개(다른 작업).
+- 확인(13:08 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 13:03:30 반영 전 임시 prep SYSTEM: SYS0016 facts 2개(SCM0010 없음) → 13:03:47 반영 뒤: facts 3개, 'Doc/asisfacts/screens/SCM0010/' 있음. python -m py_compile tools/Docs/user_manual.py = COMPILE_OK. doc_style.py user_manual.py = 문장 109 위반 0. git status Doc/UserManual, ui_design_split.csv = 변경 0건(실제 폴더 안
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Docs/user_manual.py.bak_20261203_self1300(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: make_docs.py 2.전체흐름 block_flow 의 액션 명세 열 위치 고정 (2026-12-03 13:08)
+- 사용자(2026-12-03 13:08): 개선안 20261201154715_SELF 승인(VM 자가진단 FU FU|20261130214206_SELF). 근거 = tools/Docs/make_docs.py:333 이 row[2], row[3] 고정. 번호 열이 앞에 있는 표는 SP 이름을 호출 SP 열이 아닌 처리 열에서 찾음
+- 변경: action_specs(S) 의 do, sp 로 바꿈. 파일 tools/Docs/make_docs.py. 대상 밖 변경 4개(다른 작업).
+- 확인(13:08 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 13:03:10 반영 전 probe: DMF0045 87행, SCP0111 51행, DMF0045 B 표 하는 일 칸 10건이 상태 문구('일치', '공통 데이터 일치'). 13:03:30 반영 뒤 python -m py_compile tools/Docs/make_docs.py → COMPILE_OK. probe → DMF0045 87행 중 10행 바뀜, 10건 모두 액션 명세 처리 문구. SCP0111 51행 중 0행 바뀜. 반영 전 → 반영 뒤: DMF0045 하는 일 칸 상태 문구 10건 → 액션 명세 처리
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Docs/make_docs.py.bak_20261203_self1300(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: projectRoot 설정과 VM 프로젝트 선택의 우선 순서를 플랜 3.5절에 적기 (2026-12-03 13:08)
+- 사용자(2026-12-03 13:08): 개선안 20261202135027_SELF 승인(VM 자가진단 FU FU|20261202133644_SELF_2). 근거 = 플랜 3.5절 132~135줄에 projectRoot 설정이 없음. vibe-ctx.js pickRoot 는 선택 목록 → projectRoot → 위로 찾기 순서
+- 변경: 순서 4단계 → projectRoot 를 넣은 5단계로 적음. 파일 Doc/VM_MULTI_PROJECT_PLAN_20261202.md. 대상 밖 변경 2개(다른 작업).
+- 확인(13:08 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: node tools/VibeManager/test/t_vibe_ctx.js: 반영 전 ALL PASS 39 → 반영 뒤 ALL PASS 39 (2026-12-03 13:03:15). C5 'projectRoot 설정이 위로 올라가기보다 앞' PASS, C7 '목록 선택 안 씀' 4건 PASS
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/VM_MULTI_PROJECT_PLAN_20261202.md.bak_20261203_self1300(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: README 도구 등록부의 cond_plan.py 진입점 표기를 run_verify 연결로 고침 (2026-12-03 13:08)
+- 사용자(2026-12-03 13:08): 개선안 20261202084455_SELF 승인(VM 자가진단 FU FU|20261202070651_SELF_2). 근거 = tools/Harness/README.md:323 '손 실행(진입점 연결 없음)'. 이번 반영으로 run_verify.py:1535 가 실행함
+- 변경: 전: 손 실행(진입점 연결 없음). 후: run_verify facts 단계(E2E 앞)에서 실행, 부분 재측정과 정적 게이트는 있는 cond_plan.json 사용. 파일 tools/Harness/README.md. 대상 밖 변경 1개(다른 작업).
+- 확인(13:08 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 13:02:47 grep 확인. 반영 전 323행 '| `cond_plan.py` | 체인 facts | 조회조건 계획 생성기 ...' (run_verify 표기 없음, '진입점 연결 없음' 이미 없음) → 반영 뒤 323행 '| `cond_plan.py` | 체인 facts(run_verify facts 단계, E2E 앞에서 실행 · 부분 재측정과 정적 게이트는 있는 cond_plan.json 사용) | ...'. 근거 tools/Harness/verify/run_verify.py:1608-1614 (E2E 앞
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/README.md.bak_20261203_self1300(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 화면 대응표 asis_id '신규' 를 AS-IS ID 로 돌려줌 (2026-12-03 13:08)
+- 사용자(2026-12-03 13:08): 개선안 20261201172546_SELF 승인(VM 자가진단 FU FU|20261130161441_SELF). 근거 = ui_design.py asis_id_of 101행은 asis_id 가 화면ID 와 같을 때만 신규로 봄. 2026-12-01 17:24:45 출력 '[확인 목록] SYS0022 ... AS-IS 신규 연결 확인 필요'
+- 변경: asis_id '신규' 를 ID 로 반환 → 빈 값과 'AS-IS 대응 화면 없음(신규 화면)' 반환. 파일 없음. 대상 밖 변경 1개(다른 작업).
+- 바꾸지 않은 대상 1개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(13:08 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-03 13:02:29 실행. asis_id_of('SYS0022'): 반영 전 미측정(시작 때 이미 반영됨, 증거상 2026-12-01 17:24:45 'SYS0022 ... AS-IS 신규 연결 확인 필요') → 반영 뒤 ('', 'AS-IS 대응 화면 없음(신규 화면)'). ui_design.py selftest: ALL PASS
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: Oracle 검증쿼리 일괄 실행 파일에 끝난 쿼리 건너뛰기 추가 여부 확인 (2026-12-03 12:59)
+- 사용자(2026-12-03 12:59): 개선안 20261201174743_SELF 승인(VM 자가진단 FU FU|20261130225443_SELF). 근거 = R315 규칙 문구 '끝난 케이스는 건너뜀'. 현재 일괄 실행 파일은 다시 실행하면 결과 파일을 덮어씀
+- 변경: 다시 실행하면 쿼리 27개를 처음부터 실행 → 결과 파일이 끝난 쿼리는 건너뜀. 파일 tools/Analysis/ssp_it_precheck/gen_sql_files.py. 대상 밖 변경 12개(다른 작업).
+- 확인(12:59 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과. 개선안 확인: 반영 전 → 반영 뒤. 2026-12-03 12:53 python -u gen_sql_files.py 20261201 V10.xlsx scn.json <tmp> --no-db: '일괄실행 쿼리 38 · PROMPT 38 · SPOOL 38 · 원문 불일치 0', 건너뛰기 0줄, 머리 주석 '같은 이름은 덮어씀' → 12:55 같은 명령: '쿼리 38 · 쿼리 파일 38(SSP_VQ_20261201_SQL) · 호출 줄 38 · PROMPT 38 · SPOOL 38 · SPOOL OFF 76 · 진행 기록 줄 38 · 원문 불일치 0
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Analysis/ssp_it_precheck/gen_sql_files.py.bak_20261203_self1250(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: perf_check.py reply 가 VMW 업무 입력(_reply_inputs.json)의 회신 파일 목록을 읽게 함 (2026-12-03 12:59)
+- 사용자(2026-12-03 12:59): 개선안 20261202114714_SELF 승인(VM 자가진단 FU FU|20261201172841_SELF). 근거 = tools/Analysis/perf_check/perf_check.py 1131줄 reply 는 명령 인자 경로만 받음. job-runner.js 144~149줄 업무 입력은 inputsFile JSON 으로만 전달
+- 변경: 회신 파일 = 출력 폴더 *_RESULT* 만 → quick.json perfbatchreply, perfuireply 에 jobInputs replies(type file, multi, optional) + inputsFile 추가, reply 가 그 파일의 경로 목록을 읽음. 파일 tools/Analysis/perf_check/perf_check.py, tools/VibeManager/quick.json. 대상 밖 변경 10개(다른 작업).
+- 확인(12:59 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과. 개선안 확인: 2026-12-03 12:52:40 반영 전: --selftest 'ALL PASS'(17건), t_perf_job.js 'ALL PASS'(22건). 12:53:33 반영 뒤: --selftest 'PASS 업무 입력 회신 파일(이름에 _RESULT 없음, 상대 경로) 읽음', 'PASS 업무 입력 빈 목록 = 폴더 *_RESULT* 만 찾음(종전과 같음)', 'PASS 배치 입력은 UI 회신에 쓰지 않음', 'ALL PASS'(20건). t_perf_job.js PASS 22, 'ALL PASS'. quick.json JSON 
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Analysis/perf_check/perf_check.py.bak_20261203_self1250, tools/VibeManager/quick.json.bak_20261203_self1250(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 메모 재적용만 하고 순회를 하나도 못 한 때 none 메모가 남음 (2026-12-03 12:59)
+- 사용자(2026-12-03 12:59): 개선안 20261202074620_SELF 승인(VM 자가진단 FU FU|20261202011202_SELF). 근거 = tools/E2E/lib/smoke-extra.ts ensureRows 끝의 'if (beOk && tried.length && ...) ENSURE_MEMO.set(key, { via, none: true })'. tried 에 '메모 재적용:N행' 이 들어가 Division 콤보를 못 읽은 때도 tried.length 가 1 이 됨(소스로 확인, 재현 시험 안 함). 바로 위 주석의 '대안을 하나도 시도하지 못한 경우 메모하지 않는다' 와 다름. '앞 시험 조건:N행' 도 같음
+- 변경: none 메모 조건을 tried.length 대신 '메모 재적용', '앞 시험 조건' 을 뺀 시도 수로 바꿈. 파일 tools/E2E/lib/smoke-extra.ts. 대상 밖 변경 11개(다른 작업).
+- 확인(12:59 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과. 개선안 확인: 2026-12-03 12:52~12:53 가짜 화면 시험 반영 전 SOME FAIL 2 → 반영 뒤 ALL PASS (PASS 앞 시험 조건 0행 뒤 다음 호출이 재시도 생략 아님 / PASS 메모 재적용 0행 뒤 다음 호출이 재시도 생략 아님). tsc --noEmit -p tools/E2E/tsconfig.json 에서 smoke-extra 오류 0줄. run_all.js 전체 시험은 지시대로 실행하지 않음
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/E2E/lib/smoke-extra.ts.bak_20261203_self1251(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: make_docs.py 이벤트 연동 설명이 '이벤트 → 처리 함수' 표기를 잇지 못함 (2026-12-03 12:59)
+- 사용자(2026-12-03 12:59): 개선안 20261201154713_SELF 승인(VM 자가진단 FU FU|20261130214206_SELF). 근거 = acts 는 처리 함수 문구가 같을 때만 찾음. SCP0020, SCP0028 은 연결 이벤트가 'SelectedIndexChanged → ClbDivision_SelectedIndexChanged' 로 적혀 문구 일치 0건, 함수 이름 일치 7건, 6건(2026-12-01 측정)
+- 변경: 화살표 뒤 처리 함수 이름을 action_specs 의 ids 와 비교해 처리 내용을 채움. 파일 tools/Docs/make_docs.py. 대상 밖 변경 11개(다른 작업).
+- 확인(12:59 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과. 개선안 확인: python -m py_compile tools/Docs/make_docs.py → COMPILE_OK. 조회조건 동작 칸 처리 내용 채움 SCP0020 0/3 → 2/3, SCP0028 0/7 → 1/7 (반영 전 = git HEAD 사본 실행값, 작업본 반영 전 값도 같은 로직 재현 스크립트로 0/3, 0/7 확인 12:52:31). doc_style.py: 반영 전 '위반 27 | 기호 25 추상어 2' → 반영 뒤 '위반 27 | 기호 25 추상어 2'. 측정 시각 2026-12-03 12:53:27
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Docs/make_docs.py.bak_20261203_self1250(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: Playwright results.json 쓰기 UNKNOWN 재시도 확인 (2026-12-03 12:59)
+- 사용자(2026-12-03 12:59): 개선안 20261201163043_SELF_2 승인(VM 자가진단 FU FU|20261130233508_VISION). 근거 = Doc/e2e/logs/SCP0005/run_20261130_221025_crud.log 끝 'Error: UNKNOWN: unknown error, open ...results.json'. playwright.config.ts 는 writeFileSync, appendFileSync, renameSync, copyFileSync 만 감쌈. results.json 을 쓰는 함수는 미확인
+- 변경: 변경 전: results.json 쓰기 1회 실패로 측정 결과를 잃음. 변경 후: results.json 을 쓰는 함수를 확인해 같은 재시도를 적용. 파일 없음. 대상 밖 변경 11개(다른 작업).
+- 바꾸지 않은 대상 1개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(12:59 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과. 개선안 확인: 2026-12-03 12:53:16 표본 시험. 쓰기 함수 확인: Playwright 1.64.1 lib/runner/index.js:4414 outputReport 가 fs.promises.writeFile 로 results.json 을 씀. 반영 전 → 반영 뒤: 변경이 이미 들어가 있어 같은 값임(calls=3, written=true → calls=3, written=true)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: LOOKUP 이관 쿼리 파일에 회신 저장 방법 표기 (2026-12-03 12:59)
+- 사용자(2026-12-03 12:59): 개선안 20261201175303_SELF 승인(VM 자가진단 FU FU|20261130225446_SELF). 근거 = lookup_migrate.py gen 의 [O4] 문구 '맞지 않으면 ROLLBACK 실행 후 결과 회신'에 저장 형식과 회신 폴더 안내 없음
+- 변경: 2/4, 3/4 파일 머리글에 결과 저장 형식(열 이름 포함, 파일 이름에 M1, M3, O1, O2, O3)과 회신 폴더를 1줄씩 적음. 파일 tools/Analysis/lookup_migrate/lookup_migrate.py. 대상 밖 변경 11개(다른 작업).
+- 확인(12:59 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과. 개선안 확인: 2026-12-03 12:52~12:53 실행. gen 임시 폴더: 반영 전 회신 안내 0줄 → 반영 뒤 2/4, 3/4 각 2줄. t_lk_job.js ALL PASS(13/13). lookup_migrate.py selftest 22/22. py_compile 통과. RE_NAME 이 안내 파일 이름 5개에서 ['M1','M3','O1','O2','O3'] 반환
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Analysis/lookup_migrate/lookup_migrate.py.bak_20261203_self1250(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: gen-e2e 단독 콤보 순회가 60초 상한 멈춤을 '후보 전부 0행'으로 적음 (2026-12-03 12:59)
+- 사용자(2026-12-03 12:59): 개선안 20261202093226_SELF 승인(VM 자가진단 FU FU|20261202070655_SELF_2). 근거 = tools/E2E/gen-e2e.js:474 이 sweepCondCombos(nscm, 1) 를 tried 없이 불러 null 이면 '후보 전부 0행' 으로 적음. 상한으로 멈춰도 같은 문구
+- 변경: 전: null → '후보 전부 0행'. 후: tried 배열을 넘기고 SWEEP_CAP_TAG 가 있으면 그 문구와 남은 후보 미측정으로 적음. 파일 tools/E2E/gen-e2e.js, tools/E2E/lib/condplan.selftest.js. 대상 밖 변경 8개(다른 작업).
+- 확인(12:59 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과. 개선안 확인: 2026-12-03 12:52 반영 전: node tools/E2E/lib/condplan.selftest.js → 'FAIL gen-e2e: 단독 콤보 순회에 tried 를 넘기고…' 'SOME FAIL 1' → 반영 뒤: node --check tools/E2E/gen-e2e.js 오류 없음, node tools/E2E/lib/condplan.selftest.js → 'PASS gen-e2e: 단독 콤보 순회에 tried 를 넘기고…' 'ALL PASS'
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/E2E/gen-e2e.js.bak_20261203_self1250(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: user_manual.py 목록 표 없는 캡처 파일에서 사내 메뉴 ID 가 장표 ID 로 들어감 (2026-12-03 12:59)
+- 사용자(2026-12-03 12:59): 개선안 20261201172533_SELF 승인(VM 자가진단 FU FU|20261130161440_SELF). 근거 = cmd_prep 의 else 분기(목록 표 없음)는 sc['id'](SCM0016)를 code 로 쓰고 sc['id'] in seen 도 사내 메뉴 ID 로 비교함. 코드 읽기로 확인, 실행 재현은 미측정
+- 변경: else 분기에서 meta_ids() 를 거꾸로 찾아 SCM0016 → SYS0019 로 바꿔 seen 비교와 entries 에 넣음. 파일 tools/Docs/user_manual.py. 대상 밖 변경 8개(다른 작업).
+- 확인(12:59 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과. 개선안 확인: 2026-12-03 12:52:39 반영 전: ORDER ['SCM0016'] / RESULT FAIL → 2026-12-03 12:52:48 반영 뒤: py_compile COMPILE_OK, ORDER ['SYS0019'], 'SCM0016 in order: False | SYS0019 count: 1', RESULT PASS
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Docs/user_manual.py.bak_20261203_self1250(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 플랜 1.4절 대상 개수와 폴더 파일 수 차이 (2026-12-03 12:59)
+- 사용자(2026-12-03 12:59): 개선안 20261202124032_SELF 승인(VM 자가진단 FU FU|20261202115701_SELF). 근거 = 실행 hook 14개 ↔ .claude/hooks 비 .bak 파일 19개, VM 규칙 6개 ↔ tools/VibeManager/rules 파일 7개(env.json 포함), prompts 하위 폴더 examples 미포함
+- 변경: 개수 표기 → 실측 파일 수와 세는 기준 표기. 파일 Doc/VM_MULTI_PROJECT_PLAN_20261202.md. 대상 밖 변경 3개(다른 작업).
+- 확인(12:59 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과. 개선안 확인: 2026-12-03 12:52:08 반영 전 측정: hooks 19, rules 7, prompts 10, examples 39, settings.json 등록 명령 15 → 12:52:25 반영 뒤 같은 값 재측정, 문서 표기 일치. git diff --stat 결과 이 파일 9줄 추가, 6줄 삭제
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/VM_MULTI_PROJECT_PLAN_20261202.md.bak_20261203_self1250(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: map_screen.csv asis_id 가 '신규'인 화면(SYS0022)을 asis_id_of 가 AS-IS ID 로 돌려줌 (2026-12-03 12:59)
+- 사용자(2026-12-03 12:59): 개선안 20261201154537_SELF 승인(VM 자가진단 FU FU|20261130161445_SELF). 근거 = 반영 뒤 asis_id_of 실행 출력: [확인 목록] SYS0022 ... AS-IS 신규 연결 확인 필요. map_screen.csv 행 '신규,SYS0022,OLAP,신규,Common,xlsx'. 101행의 신규 처리는 asis_id 가 sid 와 같을 때만 동작함
+- 변경: asis_id 값이 '신규'이면 ('', 'AS-IS 대응 화면 없음(신규 화면)') 을 돌려줌. 파일 tools/Docs/ui_design.py. 대상 밖 변경 3개(다른 작업).
+- 확인(12:59 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과. 개선안 확인: 2026-12-03 12:51:51 반영 전 asis_id_of('SYS0022') = ('신규', '화면 대응표 map_screen.csv'), 확인 목록 줄 'AS-IS 신규 연결 확인 필요' 출력. 12:52:08 반영 뒤 py_compile 통과, asis_id_of('SYS0022') = ('', 'AS-IS 대응 화면 없음(신규 화면)'). SYS0001 반영 뒤 값 = ('', 'AS-IS 대응 화면 없음(신규 화면)'), 반영 전 값 미측정. selftest 출력 마지막 줄 ALL PASS
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Docs/ui_design.py.bak_20261203_self1250(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: apply_all.ps1 사전점검 구역의 행 번호 변수 $T 와 글자 변수 $t 가 같은 변수라 덮어써지고, 28줄(현재 44줄) Value2 대입이 실패함 (2026-12-03 12:49)
+- 사용자(2026-12-03 12:49): 개선안 20261201165111_SELF 승인(VM 자가진단 FU FU|20261130205952_SELF_2). 근거 = PowerShell 변수는 대소문자를 구분하지 않음. $T = 301(현재 33줄)을 for 문의 $t = [string]$row[$c](현재 44줄)가 덮어씀. 반영 전 원본 실행에서 pwsh 7 'Unable to cast object of type System.String to type System.Int32', 5.1 'Specified cast is not valid'. 대입 오류의 원인은 미확인. 5.1 에서는 $xl.CutCopyMode = 0 도 XlCutCopyMode 변환 오류. pwsh 7 에서는 Range PasteSpecial 오류 1회(3회 실행 중 1회, 원인 미확인)
+- 변경: 글자 변수 이름을 $txt 로 바꾸고 Value2 대입 형을 문자로 맞춤. CutCopyMode 를 [bool] 로 대입. 파일 tools/Analysis/ssp_it_precheck/apply_all.ps1. 대상 밖 변경 17개(다른 작업).
+- 확인(12:49 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과. 개선안 확인: 2026-12-03 12:40~12:47, powershell 5.1 -File apply_pre.ps1(임시 사본). 반영 전: rc 1 'Specified cast is not valid.' at 43줄 → 1차 수정($txt, CutCopyMode=[bool]$false) 뒤: rc 1 'Cannot convert value "False" to type XlCutCopyMode' at 50줄 → 최종(InvokeMember SetProperty): rc 0 '사전점검 : 케이스 41건 · 마지막 행 47' '저장 완료'. 참고
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Analysis/ssp_it_precheck/apply_all.ps1.bak_20261203_self1236(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tools/DbConn 5개 도구: 사용법에 없는 옵션이면 DB 접속과 쓰기 전에 사용법만 출력 (2026-12-03 12:49)
+- 사용자(2026-12-03 12:49): 개선안 20261202071254_SELF 승인(VM 자가진단 S16 T6|tools/DbConn/run_sql.py|argv). 근거 = 입력 key T6|tools/DbConn/export_tobe_meta.py|argv, T6|tools/DbConn/gen_golden_cases.py|argv, T6|tools/DbConn/probe.py|argv, T6|tools/DbConn/run_sql.py|argv. run_sql.py:57 이 '--' 인자를 버려 'x.sql --help', 'x.sql --comit', 'x.sql --define=V_X=1' 이 65행 쓰기 접속과 74행 실행까지 감. CREATE 문은 97행 ROLLBACK 으로 되돌아가지 않음(meta_apply.py:8 'DDL 은 ROLLBACK 불가'). '--help' 만 주면 58행에서 끝남. export_tobe_meta.py: '--help' 가 51행 이름이
+- 변경: 전: 모르는 '-' 인자가 무시되거나 이름으로 쓰여 DB 접속, SQL 실행, 파일 쓰기까지 감. 후: 접속과 쓰기보다 앞에서 검사해 사용법만 출력하고 끝냄(--help, -h 만이면 0). 허용 = run_sql.py: --commit, --define <값>(여러 번, 값 없으면 오류). export_tobe_meta.py, gen_golden_cases.py, probe.py: 옵션 없음('-' 로 시작하면 오류, 이름과 화면ID 인자, 빈 인자는 종전대로). meta_apply.py: --commit, --check, --force-pkg. 인자 오류 코드 = 앞 4개는 2, meta_apply.py 는 1(2 가 FRESH 중단이라 종전 인자 오류 코드 sys.exit(__doc__) 의 1 을 따름). run_sql.py 의 파일 인자 없음은 종전 1 그대로. 접속 정보, 계정, SQL 나누기, 커밋과 롤백 동작은 고치지 않음. 호출하는 쪽 인자(tools 검색): pre. 파일 tools/DbConn/run_sql.py, tools/DbConn/export_tobe_meta.py, tools/DbConn/gen_golden_cases.py, tools/DbConn/probe.py, tools/DbConn/meta_apply.py. 대상 밖 변경 22개(다른 작업).
+- 확인(12:49 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과. 개선안 확인: 2026-12-03 12:39~12:42. py_compile 5개 COMPILE_OK. 사본 측정 35건(%TEMP%/t6chk/before.json → after.json): run_sql 'x.sql --bogus' rc0 connect1 execute2 → rc2 connect0 execute0. 'x.sql --help' rc0 connect1 → rc0 connect0. export '--help' rc1 connect1 _export_log 변경 → rc0 connect0 변경 0. gen_golden 'DMF0003 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/DbConn/run_sql.py.bak_20261203_self1236, tools/DbConn/export_tobe_meta.py.bak_20261203_self1236, tools/DbConn/gen_golden_cases.py.bak_20261203_self1236, tools/DbConn/probe.py.bak_20261203_self1236, tools/DbConn/meta_apply.py.bak_20261203_self1236(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R330 같은 문제: tools/Analysis/ssp_it_precheck/gen_sql_files.py:18 기존 VQ 중 27, 31만 읽어, scn_rows.py 시나리오가 가리키는 VQ-01,  (2026-12-03 12:49)
+- 사용자(2026-12-03 12:49): 개선안 20261201131047_SELF 승인(VM 자가진단 S13 S13|R330|tools/Analysis/ssp_it_precheck/gen_sql_files.py). 근거 = 규칙 R330 "점검 항목이 쿼리 번호(VQ-29, 30, 31 등)로 가리키는 쿼리는 그 항목용 쿼리 파일에 빠짐없이 넣고, 쿼리마다 단독으로 실행할 수 있게 나누어 머리 주석에 항목 번호, 실행 시점, 바꿀 조건값 1줄을 적음" (원래 지시 2026-12-01 10:34 "통합테스트 사전점검 의 14. 통합테스트 전 원본 데이터 저장에 대한 쿼리를 다시 제공해주세요. 29, 30, 31 로 되어 잇는데, 별도 쿼리로 제공해주세요.") · tools/Analysis/ssp_it_precheck/gen_sql_files.py:18 v9 = [[q.cell(r, c).value for c in range(1, 7)] for r in range(2, 34) if q.cell(r, 1).value in ('VQ-
+- 변경: 18줄: SCN 행의 VQ 참조 집합(25줄 use)을 먼저 만들고, 시트의 VQ-01~32 중 참조된 번호를 전부 v9에 넣음. dbeaver.py 154줄은 ASIS에 없는 번호면 '-'로 두고(현재 KeyError), 새 바인드 이름의 기본값과 DESC를 채움. 147줄 앞에서 참조 번호와 생성 블록 번호를 대조해 빠지면 중단. 25줄 use에 r[6](선행 조건)을 담아 47~48줄 머리에 실행 시점을 적음. 항목이 쿼리 2개 이상을 가리키면(No 14 등) VQ별 단독 파일도 씀. 기존 블록의 PRM 줄과 끝 구분자는 유지. 파일 tools/Analysis/ssp_it_precheck/gen_sql_files.py. 대상 밖 변경 21개(다른 작업).
+- 확인(12:49 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과. 개선안 확인: 반영 전 2026-12-03 12:38:21 python -u gen_sql_files.py 20261201 V10.xlsx scn.json(scn_rows.py 20261201 로 생성) <tmp> --no-db: 'ORACLE 863줄 · 금지 형태 0', 'MSSQL 431줄', '일괄실행 쿼리 27 · PROMPT 27 · SPOOL 27 · 원문 불일치 0', 수행시간 조회 142줄/118줄 빠진 프로그램 0 → 반영 뒤 12:40:15 같은 명령: 'ORACLE 1237줄 · 금지 형태 0', 'MSSQL 457줄 · 금
+- 미확인: 반영 뒤 확인 1건: node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Analysis/ssp_it_precheck/gen_sql_files.py.bak_20261203_self1236(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: gen_ui('DMF0045') 580초 무출력 원인 확인 (2026-12-03 12:49)
+- 사용자(2026-12-03 12:49): 개선안 20261201165947_SELF 승인(VM 자가진단 FU FU|20261130225442_SELF_2). 근거 = 2026-12-01 16:48~16:58 임시 폴더에서 gen_ui 호출부터 실행했으나 첫 [OUT] 줄 전에 580초 경과. 원인 미확인, 접속 자체는 0.5초
+- 변경: 원인 확인 뒤 결정(로그 표본 조회 SCM_COM_SQL_LOG 50만 행 범위 등 생성 전 조회의 소요를 잰 뒤). 파일 tools/Analysis/perf_check/perf_check.py. 대상 밖 변경 21개(다른 작업).
+- 확인(12:49 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과. 개선안 확인: 반영 전 → 반영 뒤: 첫 [OUT] 전 출력 0줄 → [진행] 10줄 · 첫 실행 39.9초(처음 읽기, 표본 조회 37.1초) / 데운 뒤 종전 1.6초 → 반영 뒤 2.4초(데운 상태) · 표본 조회 범위 500000행 → 250000행(DMF0045 후보 2/2 모인 곳에서 멈춤) · 산출 파일 다른 줄 0(476줄, 479줄) · python -m py_compile 통과, perf_check.py --selftest ALL PASS, node t_perf_job.js ALL PASS (2026-12-03 12:38~12:
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Analysis/perf_check/perf_check.py.bak_20261203_self1236(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: make_docs.py 조회조건 표의 컨트롤 명세 열 위치가 머리글과 어긋남 (2026-12-03 12:49)
+- 사용자(2026-12-03 12:49): 개선안 20261201154712_SELF 승인(VM 자가진단 FU FU|20261130214206_SELF). 근거 = build_design 조회조건은 r[0], r[1], r[2], r[3], r[4], r[5], r[6] 고정. DMF0045 컨트롤 명세는 #, 컨트롤명, 타입 순서라 항목 칸에 UsrCombo, 유형 칸에 cboDivision, 동작 칸에 '확인 필요 시 연동'이 들어감(2026-12-01 출력). SSP0202 도 같음. 버튼, 그리드 행도 걸러지지 않음
+- 변경: 조회조건 행을 컨트롤 명세 머리글(컨트롤명, 타입, 라벨, 초기값, 필수, 연결 이벤트, To-Be 컴포넌트)로 열을 찾아 만듦. Src.label_of 의 r[0], r[2] 도 같음. 파일 tools/Docs/make_docs.py. 대상 밖 변경 18개(다른 작업).
+- 확인(12:49 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과. 개선안 확인: 2026-12-03 12:39 KST. python -m py_compile tools/Docs/make_docs.py → COMPILE_OK. 시트 비교(반영 전 → 반영 뒤): DMF0045 4.조회조건·버튼 43행 → 37행이고 항목 칸이 타입명에서 라벨로 바뀜, 바뀐 시트 4.조회조건·버튼, 6.EVENT. SSP0202 항목 칸이 타입명에서 라벨로 바뀜, 바뀐 시트 3.LAYOUT, 4.조회조건·버튼, 6.EVENT. 3.LAYOUT과 6.EVENT 변경은 label_of가 # 열 표에서 라벨을 찾게 된 결과임. SCP01
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Docs/make_docs.py.bak_20261203_self1236(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: lookup_migrate.py gen 을 _inputs.json 없이 실행하면 IF_STOCK_CHECK 상세가 제외되지 않음 (2026-12-03 12:49)
+- 사용자(2026-12-03 12:49): 개선안 20261201174708_SELF 승인(VM 자가진단 FU FU|20261130205952_SELF). 근거 = quick.json 2162~2166행의 exclude 기본값 IF_STOCK_CHECK. lookup_migrate.py load_spec 106~108행은 _inputs.json 이 없으면 exclude 를 빈 목록으로 둠. lookup_merge_gen.py 84~86행 주석: 포함하면 123묶음 중 14묶음이 2행. gen 을 _inputs.json 없이 돌려 보지는 않음
+- 변경: _inputs.json 에 exclude 항목이 없으면 빈 목록 → quick.json lookupmig exclude 의 default 값을 씀. exclude 를 빈 값으로 저장한 입력은 빈 목록 유지. 파일 tools/Analysis/lookup_migrate/lookup_migrate.py. 대상 밖 변경 9개(다른 작업).
+- 확인(12:49 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과. 개선안 확인: 2026-12-03 12:38:04 반영 전: 2/4 파일 IF_STOCK_CHECK 제외 0건, 4/4 파일 0건, exclude 키 없는 입력 -> [], exclude 빈 값 입력 -> [] → 2026-12-03 12:38:21 반영 뒤: 2/4 파일 3건, 4/4 파일 6건, exclude 키 없는 입력 -> ['IF_STOCK_CHECK'], exclude 빈 값 입력 -> []. python -m py_compile 출력 COMPILE_OK. lookup_migrate.py selftest 출력 'selftest 22/
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Analysis/lookup_migrate/lookup_migrate.py.bak_20261203_self1236(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 운영자 매뉴얼 plan 에 scopeDiff 기록 (2026-12-03 12:49)
+- 사용자(2026-12-03 12:49): 개선안 20261201164725_SELF 승인(VM 자가진단 FU FU|20261130154220_SELF_2). 근거 = tools/Docs/ops_manual.py:162, 182 가 um.menu_tree(active=True) 를 부르고 규칙과 다른 화면 4건이 출력만 되며 plan 에 남지 않음(2026-12-01 사내 DB 조회)
+- 변경: cmd_prep 의 um.wj(os.path.join(d, PLAN), plan) 앞에 plan['scopeDiff'] = list(um.SCOPE_DIFF) 추가. 파일 tools/Docs/ops_manual.py. 대상 밖 변경 3개(다른 작업).
+- 확인(12:49 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과. 개선안 확인: python -m py_compile tools/Docs/ops_manual.py: 반영 전 COMPILE_OK(12:37:52) → 반영 뒤 COMPILE_OK(12:38:07), 2026-12-03
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Docs/ops_manual.py.bak_20261203_self1236(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: dedup.APART 를 {VT 번호: 사유}로 바꾸고 ERP-13, ERP-14 를 MERGE 또는 APART 로 정함 (2026-12-03 12:49)
+- 사용자(2026-12-03 12:49): 개선안 20261201174728_SELF 승인(VM 자가진단 FU FU|20261130205953_SELF). 근거 = tools/Analysis/ssp_batch_vt/dedup.py:14 APART 는 사유 없는 집합. 2026-12-01 17:47:01 gen.dup_check 출력 'PR_SSP_ANL_SHIP_ERP_PO_IN_BATCH 101-120 / ON PR_NO, PO_NO, PO_ITEM_ID / ERP-13, ERP-14 / APART 에 없음'. cases/ERP.py:101 ERP-13 은 문서 2건이면 ORA-00001(종류 2), 103 ERP-14 는 앞 문서 행을 덮어씀(종류 1). dedup.py:40 묶음 키에 kind 가 있어 나뉨
+- 변경: APART 집합 → {'CUTOFF-20': 사유, 'CUTOFF-21': 사유, 'SEND-05': 사유, 'SEND-07': 사유}. 사유는 cases 의 title, force 를 근거로 적음. ERP-13, ERP-14 는 같은 MERGE 조건에서 결과와 종류가 다르므로 권장안은 APART 에 두 번호와 사유를 추가. 지킬 것: DROP, MERGE, x['id'] in APART 판정. 파일 tools/Analysis/ssp_batch_vt/dedup.py.
+- 확인(12:49 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과. 개선안 확인: 2026-12-03 12:37:08 반영 전: 목록 378 행, 대조용 27 건 / apart_rows 4 사유 미기재 4 / 목록 중복 1 묶음, APART 1 묶음 / SystemExit 저장하지 않음(ERP-13, ERP-14). 2026-12-03 12:37:35 반영 뒤: python -m py_compile dedup.py COMPILE_OK / 목록 378 행, 대조용 27 건 / apart_rows 6 사유 미기재 0 / 같은 지점 묶음 CUTOFF-20, CUTOFF-21 APART, ERP-13, ERP-14 AP
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Analysis/ssp_batch_vt/dedup.py.bak_20261203_self1236(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 플랜 4.2절에 스펙 4종 대상 명시 (2026-12-03 12:49)
+- 사용자(2026-12-03 12:49): 개선안 20261202122843_SELF 승인(VM 자가진단 FU FU|20261202115702_SELF). 근거 = Doc/VM_MULTI_PROJECT_PLAN_20261202.md:350 '스펙 4종' 대상 미기재, tools/E2E/gen-e2e.js:5 에 smoke, crud, auth, authcrud 산출 목록 있음
+- 변경: '스펙 4종' → 'E2E 스펙 4종(smoke, crud, auth, authcrud, gen-e2e.js 생성 틀)'. 파일 Doc/VM_MULTI_PROJECT_PLAN_20261202.md. 대상 밖 변경 1개(다른 작업).
+- 확인(12:49 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과. 개선안 확인: 반영 전 0건 → 반영 뒤 1건. grep -c 출력 '1', 2026-12-03 12:37:33. 435줄 = '..., E2E lib, E2E 스펙 4종(smoke, crud, auth, authcrud, gen-e2e.js 생성 틀), steps.json 10단계, ...'
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 플랜 문서 quick 98항목, R1~R16 표기를 실측값으로 갱신 (2026-12-03 12:31)
+- 사용자(2026-12-03 12:31): 개선안 20261202121904_SELF 승인(VM 자가진단 FU FU|20261202115702_SELF_2). 근거 = quick.json groups 5개 items 합 100(12:18 실측), orch-watch.js 421줄 raise('R17')
+- 변경: quick.json 98항목 → 100항목, 감시 R1~R16 → R1~R17. 파일 Doc/VM_MULTI_PROJECT_PLAN_20261202.md.
+- 확인(12:31 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과. 개선안 확인: 12:27:11 반영 전: quick 5그룹 100항목, raise R1~R17, 문서 435·471줄 98항목, 435·482줄 R1~R16 → 12:27:25 반영 뒤: 문서 435·471줄 100항목, 435·482줄 R1~R17, 실측 그대로 100항목·R1~R17. git diff 에서 이번 변경 3줄 확인(12:27:31)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: manifest.json 에 tobe_rule_registry.csv rows 항목 등록 (2026-12-03 12:25)
+- 사용자(2026-12-03 12:25): 개선안 20261202214435_SELF 승인(VM 자가진단 FU FU|20261202204457_SELF_2). 근거 = Doc/vm_multi_project/p3/layers/tobe_rule_registry/manifest_entry.json 생성, Doc/vm_multi_project/p3/manifest.json 에는 whole 항목만 있음
+- 변경: tobe_rule_registry.csv 항목 없음 → manifest_entry.json 내용(mode rows, frame, layers, key rule_id, eol CRLF, bom true, final_newline true, sha256, bytes 193080) 1항목 추가. 파일 Doc/vm_multi_project/p3/manifest.json. 대상 밖 변경 1개(다른 작업).
+- 확인(12:25 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과. 개선안 확인: 2026-12-03 12:23:41 반영 전: manifest files 61건, tobe_rule_registry.csv 항목 0건 → 2026-12-03 12:23:55 반영 뒤: files 62건, tobe_rule_registry.csv mergeAll match True, 193080바이트, sha256 88f5de2a9c03, 원문 바이트 일치. 전체 62건 match true, match false 0건. manifest.json JSON 읽기 성공(json ok)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p3/manifest.json.bak_20261203_self1222(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: inherit_format.md 7절 PROJECT 240행 1행 차이 출처 기재 (2026-12-03 12:25)
+- 사용자(2026-12-03 12:25): 개선안 20261202214436_SELF 승인(VM 자가진단 FU FU|20261202204457_SELF_2). 근거 = asset_class.csv 560줄 part 3 HR045 = 파일 단위 분류 행, 원문 rule_id 에 없음
+- 변경: '늘어난 1행의 출처는 미확인' → 'part 3 HR045 파일 단위 행. 행 분류는 part 2 357행(PROJECT 239)만 씀'. 파일 Doc/vm_multi_project/p3/inherit_format.md.
+- 확인(12:25 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과. 개선안 확인: Grep 문구 확인(2026-12-03): 반영 전 '늘어난 1행의 출처는 미확인' 1건 → 반영 뒤 '늘어난 1행은 part 3 HR045 파일 단위 행(p0/asset_class.csv 560줄). 행 분류는 part 2 357행(PROJECT 239)만 씀' 1건, 옛 문구 0건
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p3/inherit_format.md.bak_20261203_self1222(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지적 감지기 추가 U42 prereqMissingRun: VMW 에서 SSP0046 'CheckList 전체기능 재점검' 실행이 원장(Doc/verify/SSP0046/verify_ledger.csv) (2026-12-03 12:22)
+- 사용자(2026-12-03 12:22): 개선안 20261202145103_SELF 승인(VM 자가진단 S13 S13|U42). 근거 = 사용자 지적(2026-12-02T14:04:15+09:00) "VMW 에서 실행시킨 SSP0046 에 대한 CHECKLIST 작업에 대해서 실패했습니다. 원인 확인해주세요."
+- 변경: DETECTORS 에 prereqMissingRun 없음 → 추가. 판정: job.item.end status=fail 이고 why 또는 incident sig 에 '원장 없음', '먼저 실행' 같은 앞 단계 산출물 부재 문구가 있으면, 시작 전 선행 확인 없이 실행한 것으로 판정함. step.sub.end ms_run 이 선행 확인 없이 쓴 시간임 · 읽을 기록: .vibe/orch/events.jsonl 의 job.item.end(why, ms_run), incident(sig), step.sub.end(ms_run). user_checks.json U42 status pending-detector → active. 파일 tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json, tools/VibeManager/test/t_orch_usercheck.js. 대상 밖 변경 3개(다른 작업).
+- 바꾸지 않은 대상 16개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(12:22 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-03 12:19:08 반영 전: t_orch_usercheck.js 'ALL PASS'(PASS 490), doc_style 'orch-usercheck.js | 문장 296 | 위반 0'. 2026-12-03 12:20:19 반영 뒤: node --check orch-usercheck.js SYNTAX_OK, node --check test/t_orch_usercheck.js TSYNTAX_OK, user_checks.json JSON_OK, t_orch_usercheck.js 'ALL PASS'(PASS 500, 
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-usercheck.js.bak_20261203_self1218, tools/VibeManager/user_checks.json.bak_20261203_self1218, tools/VibeManager/test/t_orch_usercheck.js.bak_20261203_self1218(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 행 묶음 파일, 틀 파일 모양을 형식 문서에 적기 (2026-12-03 12:22)
+- 사용자(2026-12-03 12:22): 개선안 20261202212524_SELF 승인(VM 자가진단 FU FU|20261202204453_SELF). 근거 = inherit_format.md 2.2절은 행 묶음 칸(key, ord, text)만 있고 파일 형식과 틀 저장 모양이 없음. vibe-merge.js 가 JSON 배열 또는 {rows}, 틀 {parts} 또는 {head,sep,tail} 로 정함
+- 변경: 형식 미정 → 2.2절에 두 모양 1줄씩 추가. 파일 Doc/vm_multi_project/p3/inherit_format.md.
+- 확인(12:22 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: doc_style.py 반영 전 'inherit_format.md | 문장 76 | 위반 0 |' → 반영 뒤 'inherit_format.md | 문장 78 | 위반 0 |', 2026-12-03 12:18:44
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p3/inherit_format.md.bak_20261203_self1218(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지적 감지기 추가 U45 batchParallelUnderrun: 리로드 뒤 병렬 3건이 바로 실행될 줄 알았는데 시작되지 않음 (2026-12-03 12:17)
+- 사용자(2026-12-03 12:17): 개선안 20261202165313_SELF 승인(VM 자가진단 S13 S13|U45). 근거 = 사용자 지적(2026-12-02T15:55:56+09:00) "리로드를 했습니다. 제 생각에 3건이 바로 실행될 것으로 예상했는데, 실행이 되지 않고 있습니다. 사유가 무엇일까요?"
+- 변경: DETECTORS 에 batchParallelUnderrun 없음 → 추가. 판정: batch 병렬 동시 수가 N 인데 시작할 수 있는 항목(대상 파일 겹침, 선후 관계 없음)이 있고 실행 중 항목 수가 N 보다 적은 상태가 정한 시간(2분) 이어지면 사건. 막은 원인(자가진단 차례, 부하)을 같이 남김 · 읽을 기록: .vibe/orch/batch.json(parallel, 항목 상태), batch_requests.json, events.jsonl(자가진단 시작 type). user_checks.json U45 status pending-detector → active. 파일 tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json, tools/VibeManager/test/t_orch_usercheck.js. 대상 밖 변경 6개(다른 작업).
+- 바꾸지 않은 대상 16개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(12:17 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4343, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 점검 도중 VM 파일 변경으로 2회 다시 잼. 개선안 확인: 2026-12-03 12:12:15. t_orch_usercheck.js ALL PASS(PASS 480 → 490). node --check orch-usercheck.js, t_orch_usercheck.js 통과. user_checks.json 읽기 통과. t_u33_consult.js ALL PASS, t_usercheck_u17_u28.js ALL PASS. doc_style orch-usercheck.js 위반 0 → 0('문장 296 | 위반 0')
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-usercheck.js.bak_20261203_self1208, tools/VibeManager/user_checks.json.bak_20261203_self1208, tools/VibeManager/test/t_orch_usercheck.js.bak_20261203_self1208(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 결정 목록 기존 절 문장 규칙 위반 44건 정리 (2026-12-03 12:17)
+- 사용자(2026-12-03 12:17): 개선안 20261202223057_SELF 승인(VM 자가진단 FU FU|20261202204504_SELF_2). 근거 = doc_style.py Doc/verify/_TWO_SCREENS_DECISIONS.md 22:30:30 위반 44(수식어 7, 번역투 2, 기호 35). 예: '양쪽 화면 모두', '세션·언어뿐인 경우', '결정 필요 → 11-16'
+- 변경: 위반 44 → 0. 가운뎃점은 쉼표로, '모두'와 '경우'는 지우거나 다른 말로, 문장을 잇는 화살표는 문장 분리. 원문 인용은 그대로 둠. 파일 Doc/verify/_TWO_SCREENS_DECISIONS.md. 대상 밖 변경 3개(다른 작업).
+- 확인(12:17 실행): 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4343, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 점검 도중 VM 파일 변경으로 2회 다시 잼. 개선안 확인: python -u tools/Docs/doc_style.py Doc/verify/_TWO_SCREENS_DECISIONS.md: 반영 전 위반 44(수식어 7, 번역투 2, 기호 35) → 반영 뒤 위반 0(2026-12-03 12:10:49 확인)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/verify/_TWO_SCREENS_DECISIONS.md.bak_20261203_self1208(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 분류표 행 수와 원문 행 수 차이 대조 (2026-12-03 11:36)
+- 사용자(2026-12-03 11:36): 개선안 20261202205151_SELF 승인(VM 자가진단 FU FU|20261202204452_SELF). 근거 = user_rules.json items 367 vs asset_class 340행, user_checks.json items 46 vs 40행, tobe_rule_registry.csv PROJECT 240행 vs 부분표 2 239행(2026-12-02 20:48 측정)
+- 변경: 빠진 행 키 미확인 → 빠진 행 키 목록과 PROJECT 계층 원문 등록 대상 확정. 파일 Doc/vm_multi_project/p3/manifest.json. 대상 밖 변경 8개(다른 작업).
+- 바꾸지 않은 대상 1개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(11:36 실행): 구문 검사 67개 파일 통과, 시험 182/182개 파일 통과(PASS 4315, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-03 11:34:54 실행. 반영 전 manifest 에 빠진 행 키 목록 없음 → 반영 뒤 row_gaps 3건 기록, 차이 27, 6, 1 일치. manifest CR 0, files 61 유지. 지금 원문 기준 대조(diff205151.py) = 46,9,1(11:33:27, 계층 분리 뒤 원문 행 증가분)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p3/manifest.json.bak_20261203_self1128(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: P0_REPORT 에 nscm_constants 폴더별 수치 차이 기록 (2026-12-03 11:36)
+- 사용자(2026-12-03 11:36): 개선안 20261202120755_SELF 승인(VM 자가진단 FU FU|20261202115704_SELF_2). 근거 = 2026-12-02 12:07:22 대조: Harness DB 이름 48→122, 화면 ID 223→452, AsisFacts 절대 경로 24→8 등(verify_items 1번). 플랜 1.1절 '파일 수' 열 기준 미기록
+- 변경: 차이 기록 없음 → 플랜 1.1절 대비 nscm_constants.csv 집계 표, 집계 범위, 플랜 수치 기준 미기록 사실. 파일 Doc/vm_multi_project/p0/P0_REPORT.md. 대상 밖 변경 8개(다른 작업).
+- 확인(11:36 실행): 구문 검사 67개 파일 통과, 시험 182/182개 파일 통과(PASS 4315, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-03 11:34:17 실행. 반영 전 → 반영 뒤 = 대조표 칸 0 → 70칸 일치, 불일치 0. 재집계(p0_const_count.py): 15,830행, 파일 876, VibeManager 148파일(화면 ID 109, DB 12, FEBE 69, GSCM 16, 절대 경로 16, 계정 10), Harness 524파일(화면 ID 452, DB 122, FEBE 90, GSCM 112, 절대 경로 11, 계정 29), AsisFacts 18파일(절대 경로 8, GSCM 7, DB 3, 화면 ID 14, 계정 5)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p0/P0_REPORT.md.bak_20261203_self1128(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 게이트 3 세 경우 비교 스크립트를 저장소에 두기 (2026-12-03 11:36)
+- 사용자(2026-12-03 11:36): 개선안 20261202191636_SELF 승인(VM 자가진단 FU FU|20261202171757_SELF). 근거 = p2/paths_diff.json 을 만든 p2_paths3.js 가 %TEMP% 에만 있어 재실행 수단이 저장소에 없음
+- 변경: 없음 → %TEMP%/vmo_p2_paths3/p2_paths3.js 사본, 사용 node Doc/vm_multi_project/p2/p2_paths3.js <REPO> <OUT>. 파일 Doc/vm_multi_project/p2/p2_paths3.js. 대상 밖 변경 7개(다른 작업).
+- 확인(11:36 실행): 구문 검사 67개 파일 통과, 시험 182/182개 파일 통과(PASS 4315, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 반영 전 2026-12-03 11:33:17: node %TEMP%/vmo_p2_paths3/p2_paths3.js C:/Projects/NSCM %TEMP%/vmo_p2_verify_before.json 실행, 세 경우 같음 33 차이 0, 차이 합계 0(저장소에는 재실행 수단 없음). 반영 뒤 2026-12-03 11:34:01: node --check 통과, node Doc/vm_multi_project/p2/p2_paths3.js C:/Projects/NSCM %TEMP%/vmo_p2_verify_after.json 실행, 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지적 감지기 추가 U41 batchGateBlocked: VMO BATCH JOB 요청 13건(P1~P13)이 대기에만 있고 실행되지 않음. 앞 요청(B20261202_103955) 마무리 때 GATE (2026-12-03 11:36)
+- 사용자(2026-12-03 11:36): 개선안 20261202132921_SELF 승인(VM 자가진단 S13 S13|U41). 근거 = 사용자 지적(2026-12-02T13:17:54+09:00) "VMO 의 BATCHJOB 이 대기에만 있고 미수행 상태인데, 어느 시점에 실행이 되나요?"
+- 변경: DETECTORS 에 batchGateBlocked 없음 → 추가. 판정: batch_requests.json 에 after 파일이 없는 대기 요청이 있고, 그 파일을 gate 로 가진 앞 요청이 마무리된 뒤 10분 넘게 해당 파일이 생기지 않으면 사건으로 올림. gate_blocked.jsonl 기록이 있으면 사유 포함 · 읽을 기록: .vibe/orch/batch_requests.json(요청 gate, after, 상태), .vibe/orch/batch_history.jsonl(마무리 시각), .vibe/orch/gate_blocked.jsonl, after 경로 파일 존재 여부. user_checks.json U41 status pending-detector → active. 파일 없음. 대상 밖 변경 8개(다른 작업).
+- 바꾸지 않은 대상 19개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(11:36 실행): 구문 검사 67개 파일 통과, 시험 182/182개 파일 통과(PASS 4315, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-03 11:33:35 실행. node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager → ALL PASS(exit 0). 반영 전과 반영 뒤가 같음(변경 0건). node --check tools/VibeManager/orch-usercheck.js → 출력 없음, exit 0. python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet → 'orch-usercheck.js | 문장 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: REPORT.md 미측정 목록의 항목 16 '반영 중' 줄과 판정 절 갱신 (2026-12-03 11:36)
+- 사용자(2026-12-03 11:36): 개선안 20261202202726_SELF 승인(VM 자가진단 FU FU|20261202171801_SELF). 근거 = REPORT.md 12줄, 92줄은 changed_outside.md, git_same.md 값을 '반영 중'으로 적음. 두 파일은 19:47~19:48 판정 절 작성 끝
+- 변경: 12줄, 92줄 '반영 중' → changed_outside.md 판정 절(P2 실패 사유 0)과 git_same.md(push 0, fetch 0) 값 인용, GATE_PASS 20:26:53 작성 1줄 추가. 파일 Doc/vm_multi_project/p2/REPORT.md. 대상 밖 변경 5개(다른 작업).
+- 확인(11:36 실행): 구문 검사 67개 파일 통과, 시험 182/182개 파일 통과(PASS 4315, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: python -c 절별 count('반영 중'): 반영 전(2026-12-03 11:33:13) 판정 1, 미측정 목록 1 → 반영 뒤(11:33:28) 판정 0, 미측정 목록 0. 파일 전체 2건 남음(43줄 거절 조건 'VMO 반영 중 안' 원래 문구, 108줄 걸린 시간 표 = 대상 밖). 줄바꿈 LF 110, CR 0(백업 CR 0과 같음)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p2/REPORT.md.bak_20261203_self1128(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: screenId 식 결정을 결정 목록에 기록 (2026-12-03 11:36)
+- 사용자(2026-12-03 11:36): 개선안 20261202134327_SELF 승인(VM 자가진단 FU FU|20261202133644_SELF). 근거 = Doc/asisfacts/screens 폴더 445개 중 플랜 예시 식 일치 385개, 불일치 60개(13:42:26 실측)
+- 변경: 결정 항목 없음, 플랜 3.4절 120줄 예시 식 → 결정 항목 추가(항목 screenId 식, 선택 접두어 목록과 GSCM_ 이름을 넣은 식, 근거 445/445 일치, 되돌리기 vibe/project.json screenId 를 예시 식으로), 플랜 120줄 예시 식도 같은 값으로. 파일 Doc/verify/_TWO_SCREENS_DECISIONS.md, Doc/VM_MULTI_PROJECT_PLAN_20261202.md. 대상 밖 변경 4개(다른 작업).
+- 확인(11:36 실행): 구문 검사 67개 파일 통과, 시험 182/182개 파일 통과(PASS 4315, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 11:32:46 반영 전: same:false, 플랜 식 일치 385/445(불일치 60 = DM 21, GSCM_ 9, GSD 7, NSD 7, NMM 5, FM 3, MM 3, FDM 2, DEMO 1, NLE 1, NPP 1), 결정 항목 없음 → 11:33:22 반영 뒤: same:true, dirs 445 plan match 445, G1 items 1, 20261202134327_SELF 1. 줄 끝: 결정 목록 CRLF 292/292, 플랜 LF 633(CR 0) 유지
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/verify/_TWO_SCREENS_DECISIONS.md.bak_20261203_self1128, Doc/VM_MULTI_PROJECT_PLAN_20261202.md.bak_20261203_self1128(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: rules_hooks.csv 문서류 91행 AI 읽기 검토(플랜 4.2절) (2026-12-03 11:07)
+- 사용자(2026-12-03 11:07): 개선안 20261202124030_SELF 승인(VM 자가진단 FU FU|20261202115701_SELF). 근거 = 50_DOC_STYLE.md, 10_RULES_KEEP.md 같은 원칙 문서가 grep 1차 분류로 PROJECT 가 됨(플랜 4.1절 예시는 BASE)
+- 변경: 1차 자동 분류 → 인용 줄을 단 문서별 분류. 파일 Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv. 대상 밖 변경 16개(다른 작업).
+- 확인(11:07 실행): 구문 검사 67개 파일 통과, 시험 180/180개 파일 통과(PASS 4302, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 2026-12-03 10:51:40 반영 전 check.py: confirm_Y 68행 중 근거 줄 인용 0행(FAIL) → 10:51:41 반영 뒤 check.py: confirm_Y 28행 전부 인용 있음, 인용 131개 원문 줄 대조 일치 131 불일치 0, 1차 자동 분류 잔여 0/91(PASS). rt.py: CRLF 472, BOM 유지, csv 재기록 동일. git diff --stat: 91 insertions, 91 deletions(1 file)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv.bak_20261203_self1004(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지적 감지기 추가 U43 batchJobStall: VMO BATCH JOB 이 다음 항목으로 넘어가지 않고 상단 사용자판단 상자가 작아 글자가 보이지 않음 (2026-12-03 11:07)
+- 사용자(2026-12-03 11:07): 개선안 20261202165312_SELF 승인(VM 자가진단 S13 S13|U43). 근거 = 사용자 지적(2026-12-02T15:21:47+09:00) "VMO의 BATCH JOB 이 다음 스텝으로 진행이 되지 않고 있습니다. 그리고 VMO 상단에 사용자판단이 글자가 보이지 않도록 작은 BOX 로 보입니다. 원인확인 및 보완해주세요"
+- 변경: DETECTORS 에 batchJobStall 없음 → 추가. 판정: batch.json 상태가 run 이고 남은 항목이 있는데 현재 항목이 끝난 뒤 정한 시간(5분) 동안 다음 항목 시작 기록이 없으면 사건. 대기 사유(선행 파일, 부하, 자가진단 차례)를 같이 남김 · 읽을 기록: .vibe/orch/batch.json(현재 항목, 상태), .vibe/orch/batch_history.jsonl(항목 시작, 종료 시각), .vibe/orch/events.jsonl(batch 관련 type, 자가진단 시작 type). user_checks.json U43 status pending-detector → active. 파일 tools/VibeManager/orch-usercheck.js, tools/VibeManager/test/t_orch_usercheck.js. 대상 밖 변경 11개(다른 작업).
+- 바꾸지 않은 대상 17개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(11:07 실행): 구문 검사 67개 파일 통과, 시험 180/180개 파일 통과(PASS 4302, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 2026-12-03 10:39 반영 전: t_orch_usercheck.js PASS 470 ALL PASS, doc_style 'orch-usercheck.js | 문장 281 | 위반 0'. 2026-12-03 10:45 반영 뒤: node --check orch-usercheck.js, t_orch_usercheck.js 오류 없음, t_orch_usercheck.js PASS 480 FAIL 0 ALL PASS, doc_style 'orch-usercheck.js | 문장 290 | 위반 0 | 제외 1'(0 → 0).
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-usercheck.js.bak_20261203_self1004, tools/VibeManager/test/t_orch_usercheck.js.bak_20261203_self1004(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 이어서 실행 때 오류 블록 다시 실행 여부 결정 (2026-12-03 11:07)
+- 사용자(2026-12-03 11:07): 개선안 20261202105219_SELF 승인(VM 자가진단 FU FU|20261201165946_SELF). 근거 = perf_check.py done_keys 가 끝 표지까지 저장된 오류 블록도 끝난 블록으로 봄(권장안으로 진행). 사용자 취소(ORA-01013)로 끝난 블록도 건너뛰게 됨
+- 변경: 결정 목록에 항목 추가(선택: 오류 블록 건너뜀 / ORA-01013 만 다시 실행). 되돌리기 = done_keys 조건에서 '오류' 제외. 파일 Doc/verify/_TWO_SCREENS_DECISIONS.md. 대상 밖 변경 14개(다른 작업).
+- 바꾸지 않은 대상 1개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(11:07 실행): 구문 검사 67개 파일 통과, 시험 180/180개 파일 통과(PASS 4302, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: python tools/Analysis/perf_check/perf_check.py --selftest · 반영 전(12-03 10:3x) 'PASS 온전한 회신(오류 블록도 끝 표지 있음): 이어서 실행 파일 없음' 포함 17건 'ALL PASS' → 반영 뒤(12-03 10:44) 같은 17건 'ALL PASS'
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/verify/_TWO_SCREENS_DECISIONS.md.bak_20261203_self1004(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: consumers 가 읽는 화면 CSV 중 Fact Pack 계약(factpack_v1.json)에 없는 이름 (2026-12-03 11:07)
+- 사용자(2026-12-03 11:07): 개선안 20261202121716_SELF 승인(VM 자가진단 FU FU|20261202115659_SELF). 근거 = tools/Docs/make_docs.py:209-210 이 Doc/asisfacts/screens/<ID>/expressions.csv, popups.csv, validations.csv 를 읽음. factpack_v1.json kinds 68종(화면 445개 스캔)에 세 이름 없음
+- 변경: 계약에 없는 이름 미기록 → consumers 코드가 참조하는 .csv 이름 전체를 뽑아 계약 68종과 대조한 '계약 밖 이름' 목록 추가. 파일 Doc/vm_multi_project/p0/factpack_v1.json, Doc/vm_multi_project/p0/consumers.csv. 대상 밖 변경 13개(다른 작업).
+- 확인(11:07 실행): 구문 검사 67개 파일 통과, 시험 180/180개 파일 통과(PASS 4302, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 2026-12-03 10:40 반영 전: 참조 91, 계약 61, 계약 밖 45, factpack 기록 없음, consumers 열 없음 → 10:42 반영 뒤: factpack outside_count 45, ref_names_total 91, contract_names 61, kinds 68 그대로, consumers.csv 2019행 중 108행에 값. 백업(.bak_20261203_self1004)과 비교: 기존 열 다른 행 0, JSON 새 키 제외 원본과 같음(True), BOM과 CRLF 2020줄 그대로
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p0/factpack_v1.json.bak_20261203_self1004, Doc/vm_multi_project/p0/consumers.csv.bak_20261203_self1004(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: findRowAcrossDivisions 호출부 3곳에 key(화면 ID + '#row:' + 찾는 칸)를 넘김 (2026-12-03 11:07)
+- 사용자(2026-12-03 11:07): 개선안 20261202081936_SELF 승인(VM 자가진단 FU FU|20261202011202_SELF_2). 근거 = 20261202011202_SELF_2 before_after 의 '호출부 4곳에 key 를 넘김' 이 targets(smoke-extra.ts) 밖. 호출부 = Doc/e2e/specs/_verify.spec.ts:1229, 2121, Doc/e2e/specs/eg_popup.spec.ts:202. 네 번째인 _verify.spec.ts:2550 의 sweepCondCombos 는 key 를 스스로 만들어 고칠 것 없음
+- 변경: findRowAcrossDivisions(nscm, pick) → findRowAcrossDivisions(nscm, pick, `${ID}#row:${col}`), 2121 은 `${ID}#row:${c0.b}`. 지금은 key 가 없어 칸이 달라도 화면과 시트가 같으면 같은 기록을 씀. 파일 Doc/e2e/specs/_verify.spec.ts, Doc/e2e/specs/eg_popup.spec.ts. 대상 밖 변경 13개(다른 작업).
+- 확인(11:07 실행): 구문 검사 67개 파일 통과, 시험 180/180개 파일 통과(PASS 4302, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 구문 검사 = tools/E2E/node_modules/typescript createSourceFile parseDiagnostics(형 검사 아님) 두 파일: 반영 전(2026-12-03 10:36) _verify.spec.ts 구문 오류 0건, eg_popup.spec.ts 0건 → 반영 뒤(10:42:56) _verify.spec.ts 구문 오류 0건, eg_popup.spec.ts 구문 오류 0건. '#row:' 검색: 반영 전 grep -c = _verify 0, eg_popup 0 → 반영 뒤 Grep 'findRowA
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/e2e/specs/_verify.spec.ts.bak_20261203_self1004, Doc/e2e/specs/eg_popup.spec.ts.bak_20261203_self1004(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tobe_rule_registry.csv 분류표 358행과 원문 357행 차이 1행 찾기 (2026-12-03 11:07)
+- 사용자(2026-12-03 11:07): 개선안 20261202213330_SELF 승인(VM 자가진단 FU FU|20261202204455_SELF). 근거 = python vibe_merge.py --compare: 원문 357행 모두 분류표 키와 맞음(분류표에 없음 0). 분류표 asset_class.csv 는 358행. inherit_format.md 7절에 늘어난 1행 출처 미확인으로 적힘
+- 변경: 분류표에만 있는 1행 미확인 → 그 행의 item_id 와 처리(삭제 또는 근거 기록) 확정. 파일 Doc/vm_multi_project/p0/asset_class.csv, _artifacts/_tmp/vmo_213330_after.py, _artifacts/_tmp/vmo_213330_diff.py. 대상 밖 변경 5개(다른 작업).
+- 확인(11:07 실행): 구문 검사 67개 파일 통과, 시험 180/180개 파일 통과(PASS 4302, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 반영 전(2026-12-03 10:36:26) vmo_213330_diff.py: 원문 tobe_rule_registry.csv 357행(rule_id 중복 0), 분류표 해당 행 358(중복 0), 분류표 - 원문 = 1 ['HR045'](part 3 rules_hooks.csv, class PROJECT), 원문 - 분류표 = 0 → 반영 뒤(10:39:30) vmo_213330_after.py: data rows 1441, bad col rows 0, dup (part,file,item_id) 0, registry rows 3
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p0/asset_class.csv.bak_20261203_self1004(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자비스 상세 보기 방식 BOARD / ZOOM (2026-12-03 11:06)
+- 사용자(2026-12-03): 오른쪽 상세 칸 방식은 유지. 프레지처럼 객체를 누르면 ZOOM IN 으로 들어가고, 안에서 다시 ZOOM IN, ZOOM OUT 으로 한 단계씩 나옴. 상단 부하 띠 옆 라디오로 고름. 이름 BOARD, ZOOM. 애니메이션, 세련된 BOARD 디자인, 화면 일부만 차지(뒤 JARVIS 보임).
+- 변경 orch-jarvis.js: 라디오 #jvView(BOARD 기본, ZOOM, 저장 jvView) = 부하 띠 바로 오른쪽. ZOOM = zOpen(객체 세계, mkSlot 재사용) → 테두리 영역 누름 zIn(최대 7단계, 단추·입력·링크 누름 제외) → ZOOM OUT, Esc, Backspace, 마우스 뒤로 단추 = zOut, 이동 막대 #jvZb 단계 누름 = zTo. 내용이 다시 그려지면 zHeal(같은 id 로 다시 찾음, 없으면 한 단계 나옴).
+- 애니메이션: 세계·영역 = FLIP(객체 자리에서 커짐), 뒤 은하 1.45배 확대·흐림(불투명도 .42), 누른 자리 퍼지는 고리, 나오면 보던 영역 테두리 잠깐 켬. 움직임 줄이기 설정이면 끔.
+- 디자인: 세계 = 둥근 유리 판(좌우 여백 9vw), 상황판 묶음 = 카드 격자, 확대 대상 = 마우스 올리면 3px 떠오름 + 돋보기 표시, 이동 막대 = 둥근 막대 + 단계 점. 왼쪽 칸(지금 실행 중, BATCH JOB) 불투명도 .35 로 남김.
+- 시험: t_orch_jarvis.js ZOOM 11건 추가(CSS 괄호 짝 검사 포함, 미리보기 중 괄호 1개 누락으로 뒤 규칙이 안 먹던 것 고침). 전체 180파일 PASS 4294 FAIL 6(11:04, t_reap_orphans, t_job_par 동시 실행 4개 부하) → 두 파일 단독 재실행 ALL PASS(11:06).
+- 미확인: VS Code 실화면(창 다시 로드 필요), 실데이터에서 단계별 확대 영역, 다시 로드 뒤 ZOOM 선택 유지.
+- 되돌리기: orch-jarvis.js.bak_20261203_prezi(저장소, 설치 폴더).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) BATCH JOB 진행 중 컨설팅 대기, 컨설팅 결과 할 일 = BATCH JOB 요청 (2026-12-03 10:04)
+- 사용자(2026-12-03): BATCH JOB 이 도는 동안 컨설팅 안 함. 컨설팅 결과로 할 일이 나오면 BATCH JOB 으로 연결해 진행.
+- 변경 orch-consult.js: run 시작 전에 batch.json(진행 중인 BATCH JOB)을 봄. 직접 요청 = consult/queue.json 대기열(같은 주제 1건), 1분마다 drainQueue 가 BATCH JOB 이 끝났으면 1건 시작. 정기 실행 = 건너뜀(다음 1시간 주기에 다시 봄). 기록 consult.hold { why, queued }.
+- 변경 orch-consult.js: 이번에 등록한 개선안이 1건 이상이면 orch-batch request 로 'BATCH JOB 요청 컨설팅 결과 작업: <주제>' 를 만듦(ids = 등록한 안, origin consult). meta.batchReq, 결과 글, 보고서 'BATCH JOB 연결' 절에 요청 id. 끄기 harness orch.consultToBatch false.
+- 변경 orch-batch.js: 요청 ids 저장. ids 가 있는 요청은 범위 확정 AI 호출 없이 그 안으로 바로 플랜. 이미 끝난 안, 없는 안, 대기 아닌 안은 scopeNote 에 사유와 함께 뺌.
+- 변경 orchestra.js: Overall Review 카드 컨설팅 줄에 '컨설팅 대기 n건 · BATCH JOB 진행 중, 끝나면 자동 시작', 'BATCH JOB 연결 요청 BQ…'. workbench.js 컨설팅 끝 알림에 BATCH JOB 요청 id.
+- 시험: t_consult_batch.js 17건(임시 폴더, Claude 호출 없음). 전체 178파일 PASS 4259 FAIL 0(10:04).
+- 미확인: VS Code 실화면(창 다시 로드 필요), 실제 컨설팅 결과가 BATCH JOB 으로 진행되는 것(다음 컨설팅 때 batch_requests.json, batches/B…md 로 확인).
+- 되돌리기: orch-consult.js, orch-batch.js, workbench.js, orchestra.js 각 .bak_20261203_cs(저장소, 설치 폴더).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 조사: 로그와 파일로 확인할 수 있는 미확인 13문장 (2026-12-03 09:56)
+- 사용자(2026-12-03 09:56): 개선안 20261201183137_SELF_2 승인(VM 자가진단 FU FU|20261201015108_SELF). 근거 = _REPORT_session_open_20261201.md 부록 29, 96, 140, 154, 162, 163, 174, 192, 211, 246, 253, 254, 262번
+- 변경: 차등 검증 인자 미연결 건수, SCP0104_CHECK_CAPA_LINE_SOP_BY_ASSIGN SP 호출 계층, '[Harness] 화면' 문구, R13 자가 복구 사건 기록, check-vm-doc-style.py 호출 기록, build_vsix.py 묶음 목록, SCP0005 11-30 실행의 AS-IS 실측 재사용과 6·7단계 소요를 읽어 적음. 파일 Doc/verify/_REPORT_session_open_logs_20261201.md, _artifacts/_diagnostics/F4_session_open_logs/extract.py, _artifacts/_diagnostics/F4_session_open_logs/jobs.py, _artifacts/_diagnostics/F4_session_open_logs/scan.py, _artifacts/_diagnostics/F4_session_open_logs/scan2.py. 대상 밖 변경 57개(다른 작업).
+- 확인(09:56 실행): 구문 검사 67개 파일 통과, 시험 177/177개 파일 통과(PASS 4242, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 반영 전: Glob Doc/verify/_REPORT_session_open_logs_20261201.md 0건(파일 없음, 표 행 0) → 반영 뒤: python 표 파싱 'rows 13 nums [29..262] / empty_evidence 0 colcounts [6]' (2026-12-03 09:49:42). 확인 근거: SCP0005.log:1147 [재사용], a02a1add.jsonl:747 hook_success check-vm-doc-style.py exitCode 0, SAVE_ELTR.sql:1706 주석 처리된
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 조사: 한 번 난 사건 11문장의 로그 유무 확인 (2026-12-03 09:56)
+- 사용자(2026-12-03 09:56): 개선안 20261201183138_SELF_2 승인(VM 자가진단 FU FU|20261201015108_SELF). 근거 = _REPORT_session_open_20261201.md 부록 98, 110, 121, 131, 143, 146, 189, 197, 209, 239, 241번
+- 변경: 그때 로그가 남아 있으면 원인을 적고, 없으면 자료 없음으로 닫음. 239번은 SCP0028 시험 행 조회 1회. 파일 Doc/verify/_REPORT_session_open_oneoff_20261201.md, _artifacts/_diagnostics/ONEOFF_20261203/extract.py, _artifacts/_diagnostics/ONEOFF_20261203/q239.py, _artifacts/_diagnostics/ONEOFF_20261203/run1.py, _artifacts/_diagnostics/ONEOFF_20261203/run2.py, _artifacts/_diagnostics/ONEOFF_20261203/search.py, _artifacts/_diagnostics/ONEOFF_20261203/t209.py, _artifacts/_diagnostics/ONEOFF_20261203/v1.py. 대상 밖 변경 53개(다른 작업).
+- 확인(09:56 실행): 구문 검사 67개 파일 통과, 시험 177/177개 파일 통과(PASS 4242, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 반영 전: Doc/verify/_REPORT_session_open_oneoff_20261201.md 없음(Glob 09:42, 표 행 0) → 반영 뒤 2026-12-03 09:49 v1.py '표 행 수 11 · 근거 칸 빈 행 0'. 문장 규칙 tools/Docs/doc_style.py: 처음 위반 1(화살표 기호) → 고친 뒤 '문장 28 | 위반 0'. 239번 ZIOUI1 SCM_MGR 조회 2026-12-03 09:47: SCP_MST_SHIPMENT_LOT_SIZE, _H 11-20 18:00~20:00 수정·생성 행
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 측정: Segment Advisor 가 돌지 않는 때의 sqllog_calls 소요 비교 (2026-12-03 09:56)
+- 사용자(2026-12-03 09:56): 개선안 20261201183136_SELF 승인(VM 자가진단 FU FU|20261201015108_SELF). 근거 = _REPORT_session_vs_detector_20261130.md 15행. 20261201015108_SELF 에서 미측정
+- 변경: 유지 보수 창(KST 평일 15:00~19:00) 밖에서 같은 구간을 2회 재고 창 안 값과 나란히 적음. 조회만 실행. 파일 Doc/verify/_REPORT_sqllog_calls_advisor_20261201.md, _artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/00_read_session.py, _artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/01_cold_read_outside.py. 대상 밖 변경 45개(다른 작업).
+- 확인(09:56 실행): 구문 검사 67개 파일 통과, 시험 177/177개 파일 통과(PASS 4242, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 반영 전: 보고서 파일 없음(ls: No such file, 09:42:36). 반영 뒤: 창 밖 측정 01_cold_read_outside.py 4회 09:44:33~09:45:49(DB 시각, CURRENT_OPEN_WINDOW None, ORA$AT 0건). 같은 구간 경과 9.4→22.9초, 13.9→12.6초, 6.7→5.0초, 26.1→18.2초. 보고서 표 4행에 창 안과 창 밖 측정 시각과 경과가 있음(Grep 09:46). doc_style.py 위반 0(09:46:32)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 조사: 2026-11-26 19:27~20:53 VMO 사건 기록 멈춤과 반영 게이트 4021초 원인 (2026-12-03 09:56)
+- 사용자(2026-12-03 09:56): 개선안 20261201183135_SELF 승인(VM 자가진단 FU FU|20261201015108_SELF). 근거 = d1e7f3cd.jsonl:25034, _REPORT_session_vs_detector_20261130.md 42행, _REPORT_session_open_20261201.md 부록 244번
+- 변경: .vibe/orch/events.jsonl, .vibe/orch/vm_errors.jsonl, 자가진단 S2 info.slow 기록에서 그 구간을 읽어 원인 또는 자료 없음으로 적음. 파일 Doc/verify/_REPORT_vmo_stall_20261126.md. 대상 밖 변경 32개(다른 작업).
+- 확인(09:56 실행): 구문 검사 67개 파일 통과, 시험 177/177개 파일 통과(PASS 4242, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 반영 전 09:42:51 ls Doc/verify/_REPORT_vmo_stall_20261126.md → No such file(구간 줄 수, 원인 줄 0) → 반영 뒤 09:45:14 grep 으로 구간 줄 수 표(events 13줄, vm_errors 1줄, history 3줄, S2 info.slow 0건)와 '원인: 자료 없음' 1줄 확인. doc_style.py 위반 0
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 팝업이 열린 채 search() 가 불리면 필수 칸을 채우지 못해 화면 조회 없이 돌아옴 (2026-12-03 09:56)
+- 사용자(2026-12-03 09:56): 개선안 20261202074627_SELF 승인(VM 자가진단 FU FU|20261202070654_SELF). 근거 = SCP0028 results.json, row_run_results.json 의 '[required 팝업] From Site: 후보 없음(목록 0개)'. tools/E2E/lib/nscm.ts:620-626, Doc/e2e/specs/_verify.spec.ts:3050-3052. 3050줄 T816 변경 뒤 SCP0028 재측정 없음
+- 변경: 전: 조회 전 버튼 시험이 연 팝업이 남은 채 search() 를 부름. 후: search() 앞에서 남은 팝업을 닫았는지 확인하고, 남았으면 문구를 기록하고 닫음. 판정 기준은 바꾸지 않음. 파일 Doc/e2e/specs/_verify.spec.ts. 대상 밖 변경 28개(다른 작업).
+- 확인(09:56 실행): 구문 검사 67개 파일 통과, 시험 177/177개 파일 통과(PASS 4242, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 반영할 때 실행할 검증 항목 없음. 추가로 TypeScript 컴파일 검사(node tools/E2E/node_modules/typescript/bin/tsc --noEmit -p tools/E2E/tsconfig.json) 실행: 편집 전 종료 코드 0, 오류 0건 → 편집 뒤 종료 코드 0, 오류 0건(2026-12-03 09:44:37). v1(SCP0028 버튼 시험 다음 실행의 waitWhy 에서 noResp, blockedDialog 건수)은 다음 실행이 있어야 확인 가능, 반영 전 값 미측정
+- 미확인: 반영 뒤 확인 1건: SCP0028 버튼 시험 다음 실행의 waitWhy 에서 noResp, blockedDialog 건수 확인.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/e2e/specs/_verify.spec.ts.bak_20261203_self0936(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지적 감지기 추가 U46 batchStepStall: VMO BATCH JOB P1 의 STEP 안 JOB 이 모두 끝났는데 다음 STEP 으로 넘어가지 않음 (2026-12-03 09:56)
+- 사용자(2026-12-03 09:56): 개선안 20261202175604_SELF 승인(VM 자가진단 S13 S13|U46). 근거 = 사용자 지적(2026-12-02T16:55:38+09:00) "VMO 의 BATCH JOB 진행현황 확인해주세요. P1 의 STEP 별 JOB 완료되었는데 다음 STEP 으로 넘어가지 않습니다."
+- 변경: DETECTORS 에 batchStepStall 없음 → 추가. 판정: 현재 STEP 항목이 모두 완료(done)인데 다음 STEP 첫 항목 시작 기록이 감시 주기 2회 넘게 없고, batch.json phase 가 run 으로 남아 있음 · 읽을 기록: .vibe/orch/batch.json(phase, STEP별 항목 상태), .vibe/orch/batch_history.jsonl(항목 시작, 종료 시각), .vibe/orch/events.jsonl. user_checks.json U46 status pending-detector → active. 파일 없음. 대상 밖 변경 13개(다른 작업).
+- 바꾸지 않은 대상 19개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(09:56 실행): 구문 검사 67개 파일 통과, 시험 177/177개 파일 통과(PASS 4242, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 2026-12-03 09:43 실행. node --check tools/VibeManager/orch-usercheck.js 통과. t_orch_usercheck.js: 반영 전 ALL PASS(470/470) → 반영 뒤 같음(파일 변경 없음). python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet: 'orch-usercheck.js | 문장 281 | 위반 0 | | 제외 1' (반영 전 0 → 0)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 명령 편집을 세면서 새로 나온 W 묶음 2개(OTHER:.vibe/orch, OTHER:tools/CloudPkg)의 영역 지정 (2026-12-03 09:56)
+- 사용자(2026-12-03 09:56): 개선안 20261201130153_SELF 승인(VM 자가진단 FU FU|20261130183519_SELF_2). 근거 = 12-01 13:00 session_work.json: W|OTHER:.vibe/orch 7회(개선안, 사건, 답변 기록 파일을 명령으로 고침, 세션 4), W|OTHER:tools/CloudPkg 2회(cloud_pkg.py, patchgen.py, 세션 1a09d305, 83b3c64c)
+- 변경: 전: 두 경로가 영역 목록에 없어 이어받을 작업으로 오름. 후: .vibe/ = ignore(기록), tools/CloudPkg/ = 영역 행 1개(담당 여부는 진단에서 정함). 파일 tools/Harness/rules/vmo_work_areas.csv. 대상 밖 변경 10개(다른 작업).
+- 확인(09:56 실행): 구문 검사 67개 파일 통과, 시험 177/177개 파일 통과(PASS 4242, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 2026-12-03 09:43:15 KST. session_work_scan.py: 세션 1005개, 사람 세션 32개, W 0개, G 8개(반영 전 W 0, G 8). tools/CloudPkg/patchgen.py 편집 → CLOUDPKG(human). --selftest ALL PASS(반영 전도 ALL PASS)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/rules/vmo_work_areas.csv.bak_20261203_self0936(설치 폴더는 같은 태그).
+
 ## (판 번호 없음, VM 저장소 + 설치 폴더) 리로드 뒤 병렬 안 같이 다시 시작, 병렬인데 1건 시작 사유 기록 (2026-12-03 09:47)
 - 사용자(2026-12-03): 리로드 뒤 BATCH JOB 에서 병렬로 돌던 작업이 1건만 다시 시작됨. 병렬 설정이면 같이 다시 시작.
 - 실례(events.jsonl): 09:18:48~58 3건 병렬 시작(20261202233533_SELF, 20261201130153_SELF, 20261202074627_SELF) → 09:20:54 창 종료 → 09:21 recoverStale 이 3건 다시 대기 → 09:25:13 20261202233533_SELF 1건만 시작, 나머지 2건은 09:36 승인. 대상 파일 겹침 없음, 순서 조건 끝남. 09:25 에 묶음을 만들지 않은 사유는 기록이 없어 미확인(부하 판정 또는 묶음 조건).

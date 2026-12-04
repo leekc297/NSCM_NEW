@@ -1,0 +1,23 @@
+{
+ "at": "2026-12-03 17:34:52",
+ "screens": 52,
+ "snapshot": ".vibe/orch/selfcheck/lockfacts_snap/20261203_173252",
+ "fail": [],
+ "changed_cells": 0,
+ "changed_by_screen": {},
+ "transitions": {},
+ "row_diff": [
+  "DMF0044 edit_expect.csv 50 → 51"
+ ],
+ "examples": [],
+ "unknown_before": 80,
+ "raw_rules_before": 213,
+ "raw_atoms_before": 816,
+ "loop_approx_before": 51,
+ "unresolved_before": 2,
+ "unknown_after": 80,
+ "raw_rules_after": 213,
+ "raw_atoms_after": 816,
+ "loop_approx_after": 51,
+ "unresolved_after": 2
+}

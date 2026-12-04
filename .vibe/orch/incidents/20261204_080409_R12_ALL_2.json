@@ -1,0 +1,107 @@
+{
+  "id": "20261204_080409_R12_ALL_2",
+  "at": "2026-12-04T08:04:09+09:00",
+  "ms": 1796339049232,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U21 같은 원인 반영 실패 2회 저장소 밖 분석 스크립트 정리",
+  "screen": "",
+  "sig": "R12|S13|U21|title|저장소 밖 분석 스크립트 정리|2",
+  "count": 1,
+  "repeat": null,
+  "detail": "20261202163134_SELF 2026-12-03 11:59, 20261202163134_SELF 2026-12-04 08:00 · 마지막 '반영 실패. 반영 안 됨: 사용자 상시 지시(2026-12-03, 사람 승인을 기다리지 않음)에 따라 바로 삭제를 시도했으나 세션 권한이 저장소'",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U21|title|저장소 밖 분석 스크립트 정리|2",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-04T08:52:08+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-04T08:53:39+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 승인 게이트(tools/VibeManager/orch-selfcheck.js:948)는 임시 폴더 밖의 저장소 밖 경로를 사용자 승인 대상으로 둡니다. 그런데 승인된 안을 반영하는 실행(orch-improve.js:853 → orch-agent.js:303~306 runClaude)은 작업 폴더를 저장소, 임시 폴더, outsideAutoRoots(harness.json 값 없음)만 씁니다. 그래서 사용자가 승인한 C:/Users/LG/p1_scratch, C:/Users/LG/p1_gs_end.txt 삭제는 몇 번을 승인해도 'r · 개선안 등록 20261204085337_INC(자동 반영 순서 대기) · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261204085338_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-04T08-52-13_claude_orch.log",
+      "sec": 81,
+      "turns": 16,
+      "costUsd": 0.838281,
+      "files": []
+    },
+    {
+      "at": "2026-12-04T10:03:59+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "승인 게이트(tools/VibeManager/orch-selfcheck.js:948)는 임시 폴더 밖의 저장소 밖 경로를 사용자 승인 대상으로 둡니다. 그런데 승인된 안을 반영하는 실행(orch-improve.js:853 → orch-agent.js:303~306 runClaude)은 작업 폴더를 저장소, 임시 폴더, outsideAutoRoots(harness.json 값 없음)만 씁니다. 그래서 사용자가 승인한 C:/Users/LG/p1_scratch, C:/Users/LG/p1_gs_end.txt 삭제는 몇 번을 승인해도 'rm in /c/Users/LG/p1_scratch needs approval. The path is outside the working directories'(.vibe/logs/2026-12-04T08-00-22_claude_orch.log:52)로 막힙니다. .claude/settings*.json 에 rm 규칙 0건이라 settings 차단이 원인이 아님을 확인했습니다.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "개선안 20261202163134_SELF 반영 기록 2건, 반영 로그 08:00 실행 인자와 거부 줄, settings rm 규칙, harness.json outsideAutoRoots, 대상 경로 존재 확인",
+        "result": "2026-12-04 08:52:45 기준 p1_scratch(classify.py, extra.py, touched.py, verify.py), p1_gs_end.txt 5개 남음. outsideAutoRoots 값 없음. settings rm 규칙 0건"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 수정 전이라 반영 전 값만 잼: 2026-12-04 08:52:45 ls 결과 대상 5개 있음",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "승인된 저장소 밖 대상 경로를 반영 실행 작업 폴더로 더함",
+      "level": "L3",
+      "levelWhy": "같은 원인(반영 세션 작업 폴더 밖)의 반영 실패 2건: 20261202163134_SELF 2026-12-03 11:59:46, 2026-12-04 08:00:52. 2회 모두 사용자 승인 뒤 같은 권한 거부",
+      "evidence": "orch-selfcheck.js:948 저장소 밖 경로 = 승인 대상 / orch-agent.js:306 --add-dir = tmpdir + outsideAutoRoots 만 / orch-improve.js:853 runClaude 에 대상 경로 전달 없음 / .vibe/logs/2026-12-04T08-00-22_claude_orch.log:52 permission_denied 'outside the working directories'",
+      "targets": [
+        "tools/VibeManager/orch-agent.js",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_orch_outside_adddir.js"
+      ],
+      "before_after": "전: 승인된 저장소 밖 대상도 반영 세션 작업 폴더 밖이라 Bash rm, Write 가 거부되고 applied false. 후: orch-improve.js:853 이 history 에 사용자 '승인'이 있는 안의 저장소 밖 targets(임시 폴더, outsideAutoRoots 아래 제외)마다 상위 폴더를 opts.addDirs 로 넘김. orch-agent.js:306 이 opts.addDirs 도 --add-dir 로 더함. 승인 없는 안은 종전대로 넘기지 않음",
+      "verify": "1) node tools/VibeManager/test/t_orch_outside_adddir.js: 승인 기록 있는 안의 targets C:/Users/LG/p1_scratch → addDirs 에 C:/Users/LG 포함, 승인 없는 안 → 빈 목록, %TEMP% 아래 → 빈 목록. 2) node tools/VibeManager/test/run_all.js 실패 0. 3) 20261202163134_SELF 재반영 뒤 ls /c/Users/LG/p1_scratch /c/Users/LG/p1_gs_end.txt: 반영 전 2026-12-04 08:52:45 5개, 기대 0개. 4) 반영 로그 1행에 --add-dir C:/Users/LG 있음",
+      "rollback": "두 파일을 백업 태그로 되돌리고 시험 파일 삭제. 되돌리면 저장소 밖 승인 안은 종전처럼 반영 실패",
+      "impact": "fix",
+      "recurSig": {
+        "rules": [
+          "R12"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-agent.js:runClaude",
+          "tools/VibeManager/orch-improve.js:apply"
+        ],
+        "events": [
+          "개선안 반영 실패 note 'outside the working directories'"
+        ]
+      }
+    },
+    "followups": [
+      {
+        "title": "08:00 반영 실행에 --add-dir 이 빠진 경위 확인",
+        "evidence": ".vibe/logs/2026-12-04T08-00-22_claude_orch.log:1 인자에 --add-dir 없음. 저장소본 orch-agent.js(수정 2026-12-04 07:29:56)와 설치본 marisoft.vibe-manager-2.0.1/orch-agent.js:306 에는 있음",
+        "targets": [
+          "tools/VibeManager/orch-agent.js"
+        ],
+        "before_after": "미확인: 실행 중인 VM 이 설치본을 다시 불러오지 않았는지 확인. 맞으면 설치 뒤 다시 불러오기 안내 또는 실행 중 모듈 판 비교 표시",
+        "verify": "다음 반영 로그 1행에 --add-dir <임시 폴더> 있는지 확인. 반영 전 미측정",
+        "rollback": "해당 없음(확인 항목)",
+        "impact": "fix"
+      }
+    ]
+  },
+  "proposal": "20261204085337_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261204085337_INC",
+    "at": "2026-12-04T08:53:39+09:00"
+  },
+  "progressAt": "2026-12-04T08:53:39+09:00"
+}

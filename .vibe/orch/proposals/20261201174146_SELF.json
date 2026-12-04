@@ -3,7 +3,7 @@
   "at": "2026-12-01T17:41:46+09:00",
   "ms": 1796114506796,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "un applyqueue missing batch pick order",
   "title": "U3 반영 줄 판정: 실행 중인 orch-selfcheck.js 에 applyQueue 가 없을 때 BATCH JOB 순서를 쓰지 않아 맨 앞이 아닌 안을 859분 정체로 올리는 오판",
   "evidence": "events.jsonl 2026-12-01T09:37:18 selfcheck.hotreload pid 13044 hot orch-usercheck.js, reload orch-selfcheck.js. activations.jsonl 마지막 창 로드는 08:59:55 pid 13044 라 applyQueue(orch-selfcheck.js:1043, 설치본 13:27)는 실행 중 코드에 없음. orch-usercheck.js:161 은 applyQueue 가 없으면 sc.applyOrder(pend) 로 내려가고 163행 line = order 임. applyOrder(orch-selfcheck.js:1030)는 repairOf 안을 맨 앞에 둠. 2026-12-01 17:41 재현: applyOrder 맨 앞 20261201021045_SELF(repairOf 20261130182556_SELF), BATCH JOB 순서(batch.json order, 단계 run)의 첫 대기 안 20261130161442_SELF. 021045_SELF 는 order 150개 중 0부터 세어 146번째임. S13 detail 에 'BATCH JOB 단계' 문구가 없어 q 가 null 인 경로와 맞음. 반증 확인: 줄이 멈췄다면 반영 기록이 없어야 하나 events.jsonl 에 17:08:42 5건, 17:37:14 5건 applied 가 있음. state.json u3Head since 1796062744857",
@@ -35,7 +35,72 @@
   "levelWhy": "확인된 오판 1건(S13|U3|stuckProp). 감지기만 다시 읽히고 의존 모듈이 옛 코드인 다른 사례는 미확인이라 L3 올림 조건(2건) 아님",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T17:10:13+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T17:13:34+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4483, FAIL 0)(시험 다시 잼: VM 밖 파일 변경: cl), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1710"
+    },
+    {
+      "at": "2026-12-03T17:13:40+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T17:24:27+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4486, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js"
+    },
+    {
+      "at": "2026-12-03T17:24:27+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-03 17:13~17:16. 반영 전 → 반영 뒤: t_orch_usercheck.js PASS 512 FAIL 2 → PASS 514 FAIL 0. ① 반영 뒤 'PASS U3 ① ... propQueue ... 줄 맨 앞 R0 0분째 · 창 다시 로드 전(applyQueue 없음), BATCH JOB 순서로 판정'. ② 'PASS U3 ② ... stuckProp ... 줄 맨 앞에서 90분 ... 줄 맨 앞 R0 90분째'. ③ 'PASS U3 ③ ... 줄 맨 앞 RP 90분째'(종전 판정). node --ch · 변경 34개 파일 · 대상 목록 밖 변경 23개: Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_TestCases4_v1.0.xlsx.style.csv, Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_UI분석서_v1.0.xlsx.style.csv, Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_화면설계서_v1.0.xlsx.style.csv, Doc/_doc_style/orch-usercheck.js.style.csv, _artifacts/_tmp/tc_csv_after/SCP0096_ShipmentWorkingDayOSP_GAP_v1.0.xlsx, _artifacts/_tmp/tc_csv_after/SCP0096_ShipmentWorkingDayOSP_TestCases4_v1.0.xlsx",
+      "log": ".vibe\\logs\\2026-12-03T17-13-42_20261201174146SELF_claude_orch.log",
+      "sec": 206,
+      "costUsd": 1.2249470999999998,
+      "files": [
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_TestCases4_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_UI분석서_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_화면설계서_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_common/CLOUD_USER_ERROR_LIST_20261123.sql",
+        "tools/Analysis/verify_query/verify_query.py",
+        "tools/CloudPkg/cloud_pkg.py",
+        "tools/Docs/make_testcases.py",
+        "tools/Harness/prompts/vmo_work_facts.md",
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "_artifacts/_tmp/count_csv_tc.py",
+        "_artifacts/_tmp/sample_tc.py",
+        "_artifacts/_tmp/tc_csv_after/SCP0096_ShipmentWorkingDayOSP_GAP_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_after/SCP0096_ShipmentWorkingDayOSP_TestCases4_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_after/SCP0096_ShipmentWorkingDayOSP_UI분석서_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_after/SCP0096_ShipmentWorkingDayOSP_화면설계서_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_after/count.txt",
+        "_artifacts/_tmp/tc_csv_after/log.txt",
+        "_artifacts/_tmp/tc_csv_after/sample.txt",
+        "_artifacts/_tmp/tc_csv_after2/log.txt",
+        "_artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_GAP_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_TestCases4_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_UI분석서_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_화면설계서_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_before/count.txt",
+        "_artifacts/_tmp/tc_csv_before/log.txt",
+        "_artifacts/_tmp/vmo723/before.json",
+        "_artifacts/_tmp/vmo723/before4.json",
+        "_artifacts/_tmp/vmo723/run_before.txt",
+        "_artifacts/_tmp/vmo723/run_before4.txt",
+        "_artifacts/_tmp/vmo723/st_before.txt"
+      ]
+    }
+  ],
   "plain": {
     "what": "",
     "risk": "",
@@ -63,5 +128,57 @@
     "tools/VibeManager/test/t_u33_consult.js",
     "tools/VibeManager/test/t_usercheck_u17_u28.js"
   ],
-  "waitNote": "앞 차례 대기: 20261201084318_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796285397533,
+  "autoFp": "82d25645bb",
+  "applyStartMs": 1796285620516,
+  "aiEndMs": 1796285828426,
+  "verifyJudge": {
+    "at": "2026-12-03T17:17:15+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4486, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1710",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1796286267408,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager: 반영 전 PASS 512, FAIL 2(추가 시험 ①②), 종료 1 → 반영 뒤 PASS 514, FAIL 0, 종료 0. ① ② ③ PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "시험을 먼저 넣고 고치기 전 1회 실행(2026-12-03 17:13): 'FAIL U3 ① ... stuckProp ... 같은 안이 줄 맨 앞에서 90분(2주기 20분 넘음) ... 줄 맨 앞 RP 90분째'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "2026-12-03 17:13~17:16. 반영 전 → 반영 뒤: t_orch_usercheck.js PASS 512 FAIL 2 → PASS 514 FAIL 0. ① 반영 뒤 'PASS U3 ① ... propQueue ... 줄 맨 앞 R0 0분째 · 창 다시 로드 전(applyQueue 없음), BATCH JOB 순서로 판정'. ② 'PASS U3 ② ... stuckProp ... 줄 맨 앞에서 90분 ... 줄 맨 앞 R0 90분째'. ③ 'PASS U3 ③ ... 줄 맨 앞 RP 90분째'(종전 판정). node --check 2개 파일 통과. python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet: 'orch-usercheck.js | 문장 303 | 위반 0 | | 제외 1'(반영 전 0 → 반영 뒤 0).",
+    "note": "줄이 비면 u3Head 삭제와 propQueue warn 은 종전 코드(head 없음 경로)가 처리해 추가 수정 없음. targets 의 다른 test 파일 16개는 고칠 필요가 없어 고치지 않음. run_all.js 전체 시험은 묶음 지시대로 돌리지 않음(VMO 게이트가 실행)."
+  },
+  "snap": "prop_20261201174146_SELF"
 }

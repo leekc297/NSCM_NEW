@@ -60,7 +60,7 @@ const AREAS = [
   ['문서 생성', /설계서|분석서|TestResultList|문서 생성|xlsx/i],
   ['룰·hook', /hook|룰셋|rules[\\/]|CLAUDE\.md|문장 규칙/i],
   ['체인·메뉴', /quick\.json|steps\.json|체인|메뉴|사이드바|menu-view/i],
-  ['Workbench', /workbench|Console|Task Log|탭|프롬프트|History|FLOW|flow-panel/i],
+  ['VMU', /workbench|VMU|Console|Task Log|탭|프롬프트|History|FLOW|flow-panel/i],
 ];
 function areaOf(title, body) {
   for (const src of [title, body]) { if (!src) continue; for (const [name, re] of AREAS) if (re.test(src)) return name; }
@@ -74,12 +74,26 @@ const screensOf = s => [...new Set(String(s || '').match(SCREEN_RE) || [])].slic
 //   한 문장에 낱말이 여러 번 나오면 제외 자리가 아닌 것이 1개라도 있을 때 미확인 문장이다.
 // 2026-11-30 S-Z 31차: 세 낱말을 쉼표로 이어 적은 이름 나열('미실행, 미측정, 미확인')도 지움
 // 2026-11-29 개선안 20261129070312_SELF(R279): 설명 속 건수 변화('미확인 4건으로', '미확인 6건 → 3건', '미확인 788 → 774'), '미확인으로 ', '미확인 문구', '미확인 줄' 은 낱말 판정 앞에서 지움(improve_discover.py RX_DESC 에 남김 예외를 더한 식). '미확인 3건 남음', '미확인으로 남김' 은 그대로 셈
-const RX_DESC = /(?:미확인|미실행|미측정)(?:\s*,\s*(?:미확인|미실행|미측정)){2,}|미확인\s*\d+\s*건?\s*(?:으로(?!\s*남(?:김|음|아|았|습))|→)|미확인으로\s+(?!남(?:김|음|아|았|습))|미확인\s*(?:문구|줄)/g;
+// 2026-12-04 개선안 20261202154632_SELF_2: desc, selftest, cases, rule 식은 tools/Harness/rules/open_text_rules.json 한 곳(improve_discover.py 도 같은 파일을 읽음). 아래 식은 파일이 없거나 읽기, 컴파일 실패 때 쓰는 종전 식
+//   읽는 때 = 모듈 로드(이 파일 기준 ../Harness/rules) · init(프로젝트 루트 기준, 파일이 있을 때만 바꿈)
+let RX_DESC = /(?:미확인|미실행|미측정)(?:\s*,\s*(?:미확인|미실행|미측정)){2,}|미확인\s*\d+\s*건?\s*(?:으로(?!\s*남(?:김|음|아|았|습))|→)|미확인으로\s+(?!남(?:김|음|아|았|습))|미확인\s*(?:문구|줄)/g;
 // 2026-11-30 개선안 20261130112707_SELF_2: 남은 일이 아닌 자리만 지움. 같은 조각에 다른 미확인 낱말이 있으면 그대로 셈
 //   RX_SELFTEST = engine_selfcheck.py 결과 수치 '(selftest JS 40, PY 84 실행, DB 필요 3개 미실행)' / RX_CASES = 통과한 시험 사례 이름 '사례 5건(…, 변경 감지 미실행 = 대상만 복사, …) ALL PASS' / RX_RULE = 더한 규칙의 판정 값 '규칙(… = 미확인 실측 대기, …)을 더함'
-const RX_SELFTEST = /(selftest JS \d+, PY \d+ 실행), DB 필요 \d+개 미실행(?=\))/g;
-const RX_CASES = /사례 \d+건\((?:[^()]|\([^()]*\))*\)(?=\s*(?:ALL )?PASS)/g;
-const RX_RULE = /규칙\((?:[^()]|\([^()]*\))*\)(?=을 (?:더함|추가))/g;
+let RX_SELFTEST = /(selftest JS \d+, PY \d+ 실행), DB 필요 \d+개 미실행(?=\))/g;
+let RX_CASES = /사례 \d+건\((?:[^()]|\([^()]*\))*\)(?=\s*(?:ALL )?PASS)/g;
+let RX_RULE = /규칙\((?:[^()]|\([^()]*\))*\)(?=을 (?:더함|추가))/g;
+const openRules = { file: '', src: { desc: 'code', selftest: 'code', cases: 'code', rule: 'code' }, samples: [] };
+function loadOpenRules(f) { // 파일이 없거나 읽기 실패 = false(종전 식 유지). 키별로 컴파일 실패면 그 키만 종전 식
+  let v; try { v = JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return false; }
+  if (!v || typeof v !== 'object') return false;
+  const mk = k => { if (typeof v[k] !== 'string' || !v[k]) return null; try { return new RegExp(v[k], 'g'); } catch { return null; } };
+  const d = mk('desc'), s = mk('selftest'), c = mk('cases'), r = mk('rule');
+  if (d) RX_DESC = d; if (s) RX_SELFTEST = s; if (c) RX_CASES = c; if (r) RX_RULE = r;
+  openRules.file = f; openRules.src = { desc: d ? 'file' : 'code', selftest: s ? 'file' : 'code', cases: c ? 'file' : 'code', rule: r ? 'file' : 'code' };
+  openRules.samples = Array.isArray(v.samples) ? v.samples.filter(x => x && typeof x.text === 'string') : [];
+  return true;
+}
+loadOpenRules(path.join(__dirname, '..', 'Harness', 'rules', 'open_text_rules.json'));
 const RX_AFTER_EMPTY = /^반영 뒤 확인 \d+건\s*:\s*(?:미실행|미측정|미확인)[\s.]*$/; // 확인할 내용이 없는 묶음
 function isUnverifiedSentence(seg) {
   if (RX_AFTER_EMPTY.test(String(seg || '').trim())) return false;
@@ -100,6 +114,8 @@ function splitUnv(s) {
   for (const m of t.matchAll(/(?<=[.。])\s+|\s+·\s+/g)) if (!inside[m.index]) { out.push(t.slice(from, m.index)); from = m.index + m[0].length; }
   out.push(t.slice(from)); return out;
 }
+// 개선안 20261202154632_SELF_2: CHANGELOG 설명 줄 1개의 남은 일 여부(parseChangelog 의 인용 지움, 나누기, 문장 판별과 같은 순서). 공용 표본 대조에 씀
+const openLine = line => splitUnv(String(line || '').replace(/^\s*- /, '').replace(/'[^']*'|"[^"]*"|‘[^’]*’|“[^”]*”/g, ' ')).some(isUnverifiedSentence);
 // 2026-11-30 S-Z 31차: 반영 뒤 게이트(run_all, test/ 의 t_*.js 포함)가 실패 0 으로 통과한 절에서 run_all.js, t_webview_syntax.js 실행만 남았다고 적은 조각은 세지 않음. 다른 할 일이 섞이면 그대로 셈
 const RX_GATE_OK = /시험 (\d+)\/\1개 파일 통과\(PASS \d+, FAIL 0\)/;
 const onlyRunAll = seg => /run_all\.js|t_webview_syntax\.js/.test(seg) && !/[A-Za-z0-9가-힣]/.test(String(seg)
@@ -296,7 +312,7 @@ async function collectSessions(st) {
   const cacheF = path.join(histDir(), 'sessions.json'); const cache = readJson(cacheF, {}); const files = [];
   for (const d of sessionDirs()) for (const e of lsDir(d)) if (e.isFile() && e.name.endsWith('.jsonl')) files.push(path.join(d, e.name));
   let n = 0; st.sessionFiles = files.length; st.sessionBytesRead = 0; st.sessionBytesTotal = 0;
-  const seen = new Set();
+  const seen = new Set(); let lastSave = Date.now();
   for (const f of files) {
     n++; seen.add(f); let s; try { s = fs.statSync(f); } catch { continue; }
     st.sessionBytesTotal += s.size;
@@ -305,7 +321,7 @@ async function collectSessions(st) {
       prog = { step: '세션 기록', n, total: files.length, file: path.basename(f) }; say('progress', prog);
       const before = c.pos; c.pos = await readGrowth(f, c.pos, line => sessionLine(c.rec, line)); st.sessionBytesRead += c.pos - before;
       c.size = s.size; c.mtimeMs = s.mtimeMs;
-      if (n % 5 === 0) writeJson(cacheF, cache);
+      if (Date.now() - lastSave >= 5000) { writeJson(cacheF, cache); lastSave = Date.now(); } // 2026-12-03: 5개마다 쓰던 것(2.6MB, 12-03 22:41 변경 파일 398개면 79회) → 5초마다. 중간 저장 목적(끊겨도 읽은 위치 유지)은 같음
     }
   }
   for (const k of Object.keys(cache)) if (!seen.has(k)) delete cache[k];
@@ -347,7 +363,7 @@ function collectClaudeLogs() {
       const head = hb.toString('utf8'); const pi = head.indexOf('--- prompt ---'); const oi = head.indexOf('--- output ---');
       const prompt = pi >= 0 ? head.slice(pi + 14, oi > pi ? oi : undefined).trim() : ''; const exit = (/--- exit (-?\d+) ---/.exec(tb.toString('utf8')) || [])[1];
       const m = /^(\d{4}-\d\d-\d\d)T(\d\d)-(\d\d)-(\d\d)_claude_(\w+)\.log$/.exec(e.name) || []; const who = m[5] || '';
-      out.push({ id: `CLG:${e.name}`, kind: 'claude', date: m[1] || localDT(st.mtimeMs).date, time: m[2] ? `${m[2]}:${m[3]}` : localDT(st.mtimeMs).time, area: who === 'orch' ? 'VMO' : areaOf(prompt.slice(0, 300), ''), title: (who === 'orch' ? 'VMO 에이전트 호출' : `Workbench Claude 호출(${who})`), who, ask: prompt ? [redact(prompt.replace(/\s+/g, ' ').slice(0, 500))] : [], screens: screensOf(prompt.slice(0, 2000)), exit: exit == null ? null : Number(exit), bytes: st.size, files: [], sources: [{ src: '.vibe/logs', id: e.name }] });
+      out.push({ id: `CLG:${e.name}`, kind: 'claude', date: m[1] || localDT(st.mtimeMs).date, time: m[2] ? `${m[2]}:${m[3]}` : localDT(st.mtimeMs).time, area: who === 'orch' ? 'VMO' : areaOf(prompt.slice(0, 300), ''), title: (who === 'orch' ? 'VMO 에이전트 호출' : `VMU Claude 호출(${who})`), who, ask: prompt ? [redact(prompt.replace(/\s+/g, ' ').slice(0, 500))] : [], screens: screensOf(prompt.slice(0, 2000)), exit: exit == null ? null : Number(exit), bytes: st.size, files: [], sources: [{ src: '.vibe/logs', id: e.name }] });
     } catch (ex) { errlog.note('orch-history', 'claudeLog', ex); }
   }
   return out;
@@ -449,7 +465,7 @@ function buildStats(entries, baks, mems, st) {
   const unverified = changes.reduce((n, c) => n + c.unverified.length, 0);
   return Object.assign(st, { at: nowLocal(), ms: Date.now(), total: entries.length, byKind: cnt(entries, 'kind'), byArea: cnt(entries.filter(e => e.kind === 'change' || (e.kind === 'session' && e.vm)), 'area'), byDate, byFile, repeatFiles: repeatFiles.slice(0, 40), repeatAsks: repeatAsks.slice(0, 40),
     changes: changes.length, sessions: sessions.length, vmSessions: sessions.filter(s => s.vm).length, vmEdits: sessions.reduce((n, s) => n + (s.vmEditCount || 0), 0), unverified, baks: baks.length, bakRepo: baks.filter(b => b.where === 'repo').length, bakInstalled: baks.filter(b => b.where === 'installed').length,
-    memories: mems.length, vmMemories: mems.filter(m => /VM|Vibe|VMO|vibe|오케스트라|Workbench/i.test(`${m.name} ${m.description}`)).length, runsLog: runsLogByDay(),
+    memories: mems.length, vmMemories: mems.filter(m => /VM|Vibe|VMO|vibe|오케스트라|VMU|Workbench/i.test(`${m.name} ${m.description}`)).length, runsLog: runsLogByDay(),
     firstDate: entries.reduce((m, e) => (e.date && e.date < m ? e.date : m), '9999-99-99'), lastDate: entries.reduce((m, e) => (e.date > m ? e.date : m), '') });
 }
 
@@ -485,7 +501,24 @@ function renderMd(entries, st) {
 }
 
 // ── 수집 실행 ──
+// 2026-12-03 사용자 지시(Extension Host 멈춤 해소): 확장(offthread 켜짐)에서는 수집 전체를 worker 에서 돌림. 12-03 22:41:10~22:43:28 수집 138.2초 동안 VS Code 응답 없음 반복,
+//   끝난 시각 22:43:28 과 응답 회복 22:43:28.886 이 맞음. 세션 기록 1,867개 statSync, sessions.json(2.6MB) 5개마다 쓰기, 줄 JSON.parse 가 메인 스레드에서 돌았음.
+//   진행 표시는 worker 의 say 를 받아 같은 구독자에게 넘김. 시험(node)은 종전처럼 같은 스레드(collectHere)
 async function collect() {
+  let ot = null; try { ot = require('./offthread'); } catch { ot = null; }
+  if (!ot || !ot.enabled() || (opts.sessionDirs && opts.workerInTest !== true) || opts.inWorker) return collectHere(); // workerInTest = test/t_offthread.js
+  if (busy) return { busy: true };
+  busy = true; const pv = ot.plain(P()); let lagId = 0; try { lagId = require('./host-lag').begin('작업 이력 취합(worker 결과 받기)'); } catch { lagId = 0; }
+  try {
+    const st = await ot.call('history', { module: 'orch-history.js', fn: 'collectHere', args: [], events: true, init: { paths: pv, opts: Object.assign({ timer: false, inWorker: true, writeMd: opts.writeMd, refMs: opts.refMs }, opts.sessionDirs ? { sessionDirs: opts.sessionDirs } : {}) } }, {
+      timeoutMs: 1800000,
+      onEvent: m => { if (!m || m.type !== 'history') return; if (m.kind === 'progress') prog = { step: m.step, n: m.n, total: m.total, file: m.file }; if (m.kind === 'done') cacheEntries = null; for (const fn of listeners) { try { fn(m); } catch (e) { errlog.note('orch-history', 'listener', e); } } },
+    });
+    cacheEntries = null; return st;
+  } catch (e) { errlog.note('orch-history', 'collect worker', e); say('error', { text: e.message }); return { error: e.message }; }
+  finally { busy = false; prog = null; if (lagId) { try { require('./host-lag').end(lagId); } catch { /* 기록 모듈 없음 */ } } }
+}
+async function collectHere() {
   if (busy) return { busy: true };
   busy = true; const t0 = Date.now(); const st = { sources: {} }; if (opts.refMs) st.refMs = opts.refMs; // refMs = 최근 7일 집계 기준 시각(시험용)
   try {
@@ -503,7 +536,7 @@ async function collect() {
     buildStats(entries, baks, mems, st); st.sec = Math.round((Date.now() - t0) / 100) / 10;
     const f = path.join(histDir(), 'worklog.jsonl'); require('./fs-retry').writeFileSyncRetry(f + '.t', entries.map(e => JSON.stringify(e)).join('\n') + '\n', 'utf8'); replaceFile(f + '.t', f);
     writeJson(path.join(histDir(), 'stats.json'), st);
-    if (opts.writeMd !== false && fs.existsSync(vmDir())) { try { require('./fs-retry').writeFileSyncRetry(path.join(vmDir(), 'WORKLOG.md'), renderMd(entries, st), 'utf8'); /* 2026-11-26 WORKLOG.md 쓰기 UNKNOWN 6건/24시간 → 재시도 */ st.md = 'tools/VibeManager/WORKLOG.md'; } catch (e) { errlog.note('orch-history', 'writeMd', e); } }
+    if (opts.writeMd !== false && fs.existsSync(vmDir())) { try { const fr = require('./fs-retry'); (fr.writeFileAtomic || fr.writeFileSyncRetry)(path.join(vmDir(), 'WORKLOG.md'), renderMd(entries, st), 'utf8'); /* 2026-11-26 WORKLOG.md 쓰기 UNKNOWN 6건/24시간 → 재시도 · 2026-12-04 개선안 20261204012035_SELF: 임시 파일 쓰고 바꾸기 */ st.md = 'tools/VibeManager/WORKLOG.md'; } catch (e) { errlog.note('orch-history', 'writeMd', e); } }
     cacheEntries = entries; cacheMs = Date.now();
     if (orchEv) { try { orchEv.init(P().vibeDir); orchEv.emit('history.collect', { total: entries.length, sec: st.sec, bytesRead: st.sessionBytesRead, sources: st.sources }); } catch { } }
     say('done', { stats: st }); return st;
@@ -589,6 +622,6 @@ async function summarize(week, force) {
 
 function on(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 /** o = { paths: () => p, sessionDirs?: [폴더], writeMd?: false } */
-function init(o) { getPaths = o.paths; opts = o || {}; cacheEntries = null; if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } if (opts.timer !== false) { autoTimer = setInterval(autoTick, 60000); if (autoTimer.unref) autoTimer.unref(); } return true; }
+function init(o) { getPaths = o.paths; opts = o || {}; cacheEntries = null; try { const f = path.join(P().root, 'tools', 'Harness', 'rules', 'open_text_rules.json'); if (fs.existsSync(f)) loadOpenRules(f); } catch { }if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } if (opts.timer !== false) { autoTimer = setInterval(autoTick, 60000); if (autoTimer.unref) autoTimer.unref(); } return true; }
 
-module.exports = { _buildStats: buildStats, autoCfg, setAuto, autoTick, init, collect, list, get, stats, status, weeks, summary, summarize, on, parseChangelog, applyProposalKind, fixKindOfProposal, applyRecords, readRecords, isUnverifiedSentence, fixKindOf, FIX_KINDS, redact, areaOf, weekOf, renderMd, KIND_KO };
+module.exports = { _buildStats: buildStats, autoCfg, setAuto, autoTick, init, collect, collectHere, list, get, stats, status, weeks, summary, summarize, on, parseChangelog, applyProposalKind, fixKindOfProposal, applyRecords, readRecords, isUnverifiedSentence, openLine, openRules, loadOpenRules, fixKindOf, FIX_KINDS, redact, areaOf, weekOf, renderMd, KIND_KO };

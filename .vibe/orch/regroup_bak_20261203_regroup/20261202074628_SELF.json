@@ -1,0 +1,27 @@
+{
+  "id": "20261202074628_SELF",
+  "at": "2026-12-02T07:46:28+09:00",
+  "ms": 1796165188653,
+  "source": "self",
+  "status": "pending",
+  "sig": "eg_popup.spec.ts n줄 인자 수 오류",
+  "title": "eg_popup.spec.ts 643줄 인자 수 오류",
+  "evidence": "tsc --noEmit -p tools/E2E 07:45 출력 'Doc/e2e/specs/eg_popup.spec.ts(643,132): error TS2554: Expected 5 arguments, but got 4.'",
+  "targets": [
+    "Doc/e2e/specs/eg_popup.spec.ts"
+  ],
+  "before_after": "전: 인자 4개로 호출. 후: 호출하는 함수의 현재 선언에 맞춤",
+  "verify": "tsc --noEmit -p tools/E2E 오류 0건",
+  "rollback": "eg_popup.spec.ts 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202070654_SELF",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261201083041_SELF"
+}

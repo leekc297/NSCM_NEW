@@ -1,0 +1,22 @@
+{
+  "id": "20261204_114637_R12_ALL",
+  "at": "2026-12-04T11:46:37+09:00",
+  "ms": 1796352397969,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U32 창 로드 뒤 컨설팅 미기동 14분",
+  "screen": "",
+  "sig": "R12|S13|U32|1796351540981",
+  "count": 1,
+  "repeat": null,
+  "detail": "창 로드 2026-12-04 11:32(activations.jsonl) · 마지막 컨설팅 2026-12-02 14:14(진단 9건, 로드맵 7건, 개선안 5건 등록) · 주기 1일 · 창 로드 때 이미 주기 넘음 · 창 연 뒤 첫 실행 25분 고정(orch-consult.js init) · 지금까지 새 실행 기록 없음(.vibe/orch/consult/meta.json)",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U32|1796351540981",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "open",
+  "notice": false,
+  "actions": []
+}

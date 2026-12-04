@@ -30,7 +30,7 @@ const fake = (code, md, delay = 5) => (cmd, args) => { const c = new EventEmitte
   const rd = f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8').replace(/^﻿/, ''));
   const tasks = rd('steps.json').steps.flatMap(g => g.tasks || []); const items = rd('quick.json').groups.flatMap(g => g.items || []);
   for (const t of ['VQ.sqlerror', 'VQ.user', 'VQ.reply', 'VQ.find']) chk(`메뉴와 단계 ${t}`, tasks.some(x => x.id === t && /verify_query\.py$/.test(x.script)) && items.some(x => x.task === t));
-  const wbjs = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8'); chk('프롬프트 경로 연결', /require\('\.\/vq-route'\)\.prepare\(wb, p, id, ptxt\)/.test(wbjs));
+  const wbjs = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8'); chk('프롬프트 경로 연결', /require\('\.\/vq-route'\)\.prepare\(wb, p, id, t\)/.test(wbjs) && /const prun = mkRun\(ptxt\);/.test(wbjs));
   // 생성기 자체 시험. 설치 폴더에는 tools/Analysis 가 없어 저장소에서만
   const py = path.resolve(dir, '..', 'Analysis', 'verify_query', 'verify_query.py');
   if (fs.existsSync(py)) { const s = cp.spawnSync('python', [py, 'selftest'], { encoding: 'utf8', env: Object.assign({}, process.env, { PYTHONIOENCODING: 'utf-8', PYTHONDONTWRITEBYTECODE: '1' }) }); chk('verify_query.py selftest', s.status === 0, String(s.stdout).split(/\r?\n/).filter(x => /^FAIL/.test(x)).join(' / ') || String(s.stderr).slice(0, 200)); }

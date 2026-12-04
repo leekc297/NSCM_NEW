@@ -1,0 +1,28 @@
+{
+  "id": "20261202113812_SELF",
+  "at": "2026-12-02T11:38:12+09:00",
+  "ms": 1796179092096,
+  "source": "self",
+  "status": "pending",
+  "sig": "검증 쿼리 단계 vq.sqlerror vq.user 에 실행 여부 입력을 두고 n 이면 no run 넘기기",
+  "title": "검증 쿼리 단계 VQ.sqlerror, VQ.user 에 실행 여부 입력을 두고 N 이면 '--no-run' 넘기기",
+  "evidence": "개선안 before_after 에 있지만 승인 대상(quick.json) 밖임. 사용자 지시 R332(2026-12-01 13:17 '실행하지 말고 쿼리만 제공해주세요.')",
+  "targets": [
+    "tools/VibeManager/steps.json",
+    "VQ.sqlerror 와 VQ.user 가 부르는 스크립트(--no-run 지원 여부 미확인)"
+  ],
+  "before_after": "steps.json VQ.sqlerror, VQ.user 의 inputs 에 실행 여부(Y/N, 기본 Y) 추가. N 이면 args 에 '--no-run' 을 넘김. 스크립트가 '--no-run' 을 받지 못하면 같이 고치고, 실행하지 않은 쿼리는 결과 파일에 '미실행' 으로 표시함",
+  "verify": "node tools/VibeManager/test/t_vq_route.js tools/VibeManager · node tools/VibeManager/test/run_all.js tools/VibeManager",
+  "rollback": "steps.json 과 스크립트를 .bak 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201140641_SELF_2",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261202110609_SELF"
+}

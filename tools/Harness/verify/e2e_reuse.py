@@ -309,7 +309,7 @@ def decide(mid, tests, tier='all', env=None, cur=None, base=None):
         out['all_why'] = '지난 판정 원장 없음(verify_ledger.judged.csv)'; return out
     lres = {r['row_id']: (r.get('result') or '') for r in ledger}
     req = next((r for r in ledger if r.get('source') == 'RULE_SCREEN' and re.search('필수 조건 자동 채움', r.get('target') or '')), None)
-    if req and (req.get('result') or '') != 'PASS':
+    if req and (req.get('result') or '') not in OK_RES:
         out['all_why'] = f"필수 조건 자동 채움 행 {req['row_id']} 지난 판정 {req.get('result') or '빈 값'}(시험 전체 기록 합산 판정)"; return out
     try:
         e2e_rows = json.load(open(os.path.join(vd(mid), 'e2e_results.json'), encoding='utf-8'))
@@ -344,7 +344,7 @@ def decide(mid, tests, tier='all', env=None, cur=None, base=None):
         if any((r.get('result') or '') not in OK_RES for r in rs):
             no(t, '지난 결과 PASS 아님(FAIL, 오류, 판정필요)'); continue
         if any(lres.get(r.get('row_id'), '') not in OK_RES for r in rs if r.get('row_id') in lres):
-            no(t, '지난 판정 PASS 아님(판정 원장)'); continue
+            no(t, '지난 판정 PASS·NA 아님(판정 원장)'); continue
         if title in owners or any(o.startswith('\x00') and title.startswith(o[1:]) for o in owners):
             no(t, '결과 행 없는 미해결 행의 규칙을 맡음'); continue
         reuse.append(t)
@@ -481,7 +481,7 @@ def eg_decide(mid, cur, calls, env=None, base=None):
         if any((r.get('result') or '') not in OK_RES for r in rs):
             no(c, '지난 결과 PASS 아님'); continue
         if any(f"{r.get('screen') or mid} 팝업 {r.get('cls')} {r.get('trig')} {r.get('check')}" in lbad for r in rs):
-            no(c, '지난 판정 PASS 아님(판정 원장)'); continue
+            no(c, '지난 판정 PASS·NA 아님(판정 원장)'); continue
         keep.add(c)
     try:
         arow = json.load(open(os.path.join(ad, 'e2e.json'), encoding='utf-8'))
@@ -494,7 +494,7 @@ def eg_decide(mid, cur, calls, env=None, base=None):
     elif any((r.get('result') or '') not in OK_RES for r in arow):
         aw = '권한 지난 결과 PASS 아님'
     elif lbad_auth:
-        aw = f'권한 지난 판정 PASS 아님 {len(lbad_auth)}행'
+        aw = f'권한 지난 판정 PASS·NA 아님 {len(lbad_auth)}행'
     else:
         aw = ''
     out.update(pop_redo=redo, pop_keep=keep, auth_redo=bool(aw), why=why, auth_why=aw)
@@ -559,6 +559,19 @@ def selftest():
         g['bad_owner_titles'] = lambda mid, l, e: (set(), 2, 2)
         r7 = decide('ZZ1', T, env={}, cur=cur, base=base)
         chk('맡는 시험 없는 미해결 행(집계 행) = 수만 기록, 재사용 막지 않음', r7['orphan'] == 2 and sorted(t[2] for t in r7['reuse']) == ['A', 'D', '문서 x'])
+        lp = os.path.join(d, 'verify_ledger.judged.csv'); lsave = open(lp, encoding='utf-8').read()
+        for qres in ('NA', 'FAIL'):
+            with open(lp, 'w', encoding='utf-8', newline='') as f:
+                w = csv.DictWriter(f, ['row_id', 'source', 'target', 'result', 'method', 'rule_id']); w.writeheader()
+                for r in ('r1', 'r2', 'r3', 'r4'):
+                    w.writerow({'row_id': r, 'result': 'PASS', 'method': 'E2E'})
+                w.writerow({'row_id': 'q1', 'source': 'RULE_SCREEN', 'target': 'ZZ1 필수 조건 자동 채움', 'result': qres})
+            rq = decide('ZZ1', T, env={}, cur=cur, base=base)
+            if qres == 'NA':
+                chk('필수 조건 자동 채움 행 NA = 재사용', sorted(t[2] for t in rq['reuse']) == ['A', 'D', '문서 x'] and '필수 조건' not in (rq.get('all_why') or ''))
+            else:
+                chk('필수 조건 자동 채움 행 FAIL = 전부 재측정', not rq['reuse'] and '필수 조건 자동 채움' in rq['all_why'])
+        open(lp, 'w', encoding='utf-8', newline='').write(lsave)
         g['bad_owner_titles'] = lambda mid, l, e: (set(), 0, 0)
         r6 = decide('ZZ1', T, env={}, cur=cur, base=base)
         cp = prepare('ZZ1', r6, d)

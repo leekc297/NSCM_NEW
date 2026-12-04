@@ -3,7 +3,7 @@
   "at": "2026-12-02T14:31:56+09:00",
   "ms": 1796189516489,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "tools/vibemanager 나머지 고정 값 n n건의 담당 단계 지정",
   "title": "tools/VibeManager 나머지 고정 값 3,345건의 담당 단계 지정",
   "evidence": "VM_MULTI_PROJECT_PLAN_20261202.md 6절 P2 행 = 'VM js 약 10파일' 선택 기능만. constants_scope.csv 에 P2 대상으로 146파일 3,345건",
@@ -18,10 +18,86 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T13:09:19+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T13:11:40+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0)(시험 다시 잼: VM 밖 파일 변경: cl), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1309"
+    },
+    {
+      "at": "2026-12-03T13:11:44+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T13:19:58+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T13:19:58+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 13:12:49 실행. 6절(489~553줄)에서 tools/VibeManager 고정 값 담당 단계를 적은 줄: 반영 전 0 → 반영 뒤 1(P2 행). 근거 Doc/vm_multi_project/p1/constants_scope.csv: 'P2 대상(VM js, extension.js·package.json 제외)' 146파일 3,345건, 'extension.js 남김(P2, P4 대상)' 8행, 'package.json 남김(P2, P4 대상)' 2행, '해석기 경유(P1)' 3행 · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-03T13-11-46_20261202143156SELF_claude_orch.log",
+      "sec": 73,
+      "costUsd": 0.5632237999999999,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "tools/Harness/rules/map_screen.csv"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261202133654_SELF",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261202135027_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796270952534,
+  "autoFp": "2abeaf9635",
+  "applyStartMs": 1796271104450,
+  "aiEndMs": 1796271179151,
+  "verifyJudge": {
+    "at": "2026-12-03T13:13:04+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1309",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796271598943,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "awk 'NR>=489 && NR<=553 && /tools\\/VibeManager 고정 값/' Doc/VM_MULTI_PROJECT_PLAN_20261202.md | wc -l → 반영 전 0(6절 안 tools/VibeManager 문자열 0줄) → 반영 뒤 1(P2 선택 기능 행)"
+      }
+    ],
+    "changed_files": [
+      "Doc/VM_MULTI_PROJECT_PLAN_20261202.md"
+    ],
+    "verify_result": "2026-12-03 13:12:49 실행. 6절(489~553줄)에서 tools/VibeManager 고정 값 담당 단계를 적은 줄: 반영 전 0 → 반영 뒤 1(P2 행). 근거 Doc/vm_multi_project/p1/constants_scope.csv: 'P2 대상(VM js, extension.js·package.json 제외)' 146파일 3,345건, 'extension.js 남김(P2, P4 대상)' 8행, 'package.json 남김(P2, P4 대상)' 2행, '해석기 경유(P1)' 3행",
+    "note": "P2 행의 내용, 대상 규모, 완료 조건 칸에 고정 값 범위(경로, 폴더 이름, 화면 ID 규칙)와 건수를 적음. 완료 조건에 'tools/VibeManager 고정 값 남은 건수 0(해석기 경유 3곳 제외)' 추가. 다른 반영 중 안 9건의 대상 파일은 읽지 않음. 전체 시험은 실행하지 않음(묶음 끝에 VMO 게이트가 실행)."
+  },
+  "snap": "prop_20261202143156_SELF"
 }

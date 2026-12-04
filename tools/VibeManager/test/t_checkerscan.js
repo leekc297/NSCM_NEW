@@ -73,6 +73,10 @@ sc.dispose && sc.dispose();
   r = await cs.diagLedger({ agent, imp, cfg: {} }); m = rd();
   const din = JSON.parse(fs.readFileSync(path.join(sd, 'checker_diag_in.json'), 'utf8')).items;
   chk('⑥ 현재 5 = 새 항목으로 진단, 판정필요 묶음도 따로 진단', r.ok && runs === 1 && din.map(x => x.key).sort().join() === [kNeed, 'S16|K2'].sort().join() && din.find(x => x.key === kNeed).result === '판정필요' && m.seen['S16|K2'].rows === 5 && m.seen[kNeed].rows === 100 && m.seen[kErr].rows === 290, JSON.stringify(din.map(x => x.key)));
+  // 개선안 20261201125314_SELF: K7~K9 도 행 없음 → 0, 지시문에 K6~K9 설명
+  { const sn = { 'S16|K7': { rows: 4 }, 'S16|K8': { rows: 2 }, 'S16|K9': { rows: 3 }, 'S16|K10': { rows: 5 } }; const lw = cs.lowerSeen({ detectors: [det('K9', 0)], clusters: [] }, sn);
+    chk('⑦ K7~K9 행 없음 → 0, 탐지기 아닌 K10 유지', sn['S16|K7'].rows === 0 && sn['S16|K8'].rows === 0 && sn['S16|K9'].rows === 0 && sn['S16|K10'].rows === 5 && lw.sort().join() === 'S16|K7,S16|K8,S16|K9', JSON.stringify(sn)); }
+  chk('⑦ 지시문에 K6~K9 설명', ['K6 표시 칸', 'K7 증거에 터미널 색 코드', 'K8 해소 원장 닫힘', 'K9 상세 시트 진입'].every(s => dp.includes(s)));
   chk('⑥ 스캔 결과 없음, 탐지기 목록 없음 = 낮추지 않음', cs.lowerSeen(null, { 'S16|K1': { rows: 3 } }).length === 0 && cs.lowerSeen({}, { 'S16|K1': { rows: 3 } }).length === 0);
   fs.rmSync(root, { recursive: true, force: true });
 })().catch(e => chk('⑥ 예외', false, e.stack)).then(() => { console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1); });

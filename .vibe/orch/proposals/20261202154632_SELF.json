@@ -3,7 +3,7 @@
   "at": "2026-12-02T15:46:32+09:00",
   "ms": 1796193992178,
   "source": "self",
-  "status": "pending",
+  "status": "superseded",
   "sig": "atomic write remaining n",
   "title": "제자리 덮어쓰기로 남은 WORKLOG.md, interventions.jsonl, CHANGELOG.md 쓰기를 임시 파일 쓰고 바꾸기(writeFileAtomic)로 바꿈",
   "evidence": "vm_errors.jsonl 181줄(orch-history.js:506 writeFileSyncRetry, WORKLOG.md, retry 6회 1292ms), 176줄(orch-ledger.js:31 writeAll, interventions.jsonl, retry 6회 1299ms). 서명 orch-improve.changelogSelf 8건(orch-improve.js:859 CHANGELOG.md 제자리 쓰기). fs-retry.js:23 writeFileAtomic 은 CHANGELOG 절 20261130235424_SELF(12-01 03:59)에서 writeJson 5개 모듈에만 적용됨. 대조 orch-watch.js:47, orch-ladder.js:22, orch-agent.js:37 은 writeFileAtomic 사용, 12-01 03:59 뒤 해당 서명 재발 0건",
@@ -62,7 +62,87 @@
   "levelWhy": "같은 원인(대상 파일을 제자리에서 덮어쓰는 중 다른 프로세스가 잡음 → UNKNOWN open)이 12-01 03:59 writeJson 5개 모듈 통일 뒤에도 남은 쓰기 경로 2곳에서 재발. orch-ledger.writeAll 12-01 20:42, orch-history.writeMd 12-02 08:08. 두 건 모두 retry tries 6, ms 1299, 1292로 재시도 끝 실패",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-04T01:00:09+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T01:00:39+09:00",
+      "by": "VMO",
+      "what": "반영 시작 전에 VMO 가 다시 시작됨(창 다시 로드). 다시 대기"
+    },
+    {
+      "at": "2026-12-04T01:01:32+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T01:01:43+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 75개 파일 통과, 시험 202/202개 파일 통과(PASS 4921, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 00:59:00), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261204_self0101"
+    },
+    {
+      "at": "2026-12-04T01:01:50+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T01:04:54+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_orch_improve.js 10.2초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-04T01:04:57+09:00",
+      "by": "VMO",
+      "what": "게이트 도중 다른 작업이 바꾼 파일 1개: tools/Harness/gate_baseline.tsv"
+    },
+    {
+      "at": "2026-12-04T01:04:58+09:00",
+      "by": "VMO",
+      "what": "게이트 판정 보류. 반영 중에 AI 가 고치지 않은 파일이 바뀜(다른 작업): tools/Harness/gate_baseline.tsv · 새로 어긋난 항목 1건은 개선안 실패로 세지 않음 · 대상 파일 45개 되돌림(orch-history.js AI 편집 1건만 되돌림(반영 전과 같음) / orch-ledger.js AI 편집 1건만 되돌림(반영 전과 같음) / orch-improve.js AI 편집 1건만 되돌림(반영 전과 같음) / t_fs_retry.js AI 편집 1건만 되돌림(반영 전과 같음)) · 10분 뒤 다시 시도"
+    },
+    {
+      "at": "2026-12-04T01:15:05+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T01:16:29+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 75개 파일 통과, 시험 202/202개 파일 통과(PASS 4923, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261204_self0115"
+    },
+    {
+      "at": "2026-12-04T01:16:33+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T01:19:08+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_orch_improve.js 9.8초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-04T01:19:11+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_orch_improve.js 실패: exit 1 · PASS 91 · FAIL 1 · FAIL CHANGELOG 쓰기 실패 → 대기 파일 1줄 → 다음 호출 뒤 0줄 · 두 절 모두 있음 ok1=true n1=0 ok2=true n2=0 / SOME FAIL · 구문 검사 75개 파일 통과, 시험 201/202개 파일 통과(PASS 4925, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 1개 파일 9.8초(다시 실패 1) · 대상 파일 45개 복원(orch-history.js AI 편집 1건만 되돌림(반영 전과 같음) / orch-ledger.js AI 편집 1건만 되돌림(반영 전과 같음) / orch-improve.js AI 편집 1건만 되돌림(반영 전과 같음) / t_fs_retry.js AI 편집 1건만 되돌림(반영 전과 같음))",
+      "log": ".vibe\\logs\\2026-12-04T01-16-35_claude_orch.log",
+      "sec": 68,
+      "costUsd": 0.7036748,
+      "files": [
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-ledger.js",
+        "tools/VibeManager/test/t_fs_retry.js"
+      ]
+    },
+    {
+      "at": "2026-12-04T01:20:36+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261204012035_SELF 로 다시 올림(자동 반영). 원인 tools/VibeManager/test/t_orch_improve.js:280 시험이 CHANGELOG.md 쓰기 실패를 fr.writeFileSyncRetry 하나만 바꿔치기해서 만든다. 반영 뒤 orch-improve.js:983 은 (fr.writeFileAtomic || fr.writeFileSyncRetry) 를 부른다. writeFileAtomic 안에서 부르는 writeFileSyncRetry 는 내보낸 이름을 거치지 않고 fs-retry.js 안의 함수를 직접 부른다(fs-retry.js:29). 그래서 주입한 실패가 일어나지 않았고 쓰기가 성공했다. 결과는 ok1=true, n1=0 이다(게이트 newBad, 2026-12-04 01:19:11). 시험 파일은 개선안 targets 에 들어 있었지만 반영 세션이 '이번 변경과 관계없음'으로 판단하고 고치지 않았다(result.note). 01:04:58 1차 시도도 같은 시험이 실패했다. 환경 탓이 아니고 안의 대상 범위 문제다."
+    }
+  ],
   "plain": {
     "what": "",
     "risk": "",
@@ -139,5 +219,63 @@
     "tools/VibeManager/test/t_run_end.js",
     "tools/VibeManager/test/t_s6_group.js"
   ],
-  "waitNote": "앞 차례 대기: 20261202154632_SELF_2"
+  "waitNote": "다른 작업과 겹쳐 10분 뒤 다시(tools/Harness/gate_baseline.tsv)",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 3,
+  "autoMs": 1796314503394,
+  "autoFp": "d02b6a9366",
+  "applyStartMs": 1796314593188,
+  "aiEndMs": 1796314663500,
+  "verifyJudge": {
+    "at": "2026-12-04T01:17:46+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "autoWaitMs": 1796314498167,
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -n \"writeFileSyncRetry(path.join(vmDir(), 'WORKLOG.md')\\|writeFileSyncRetry(file(), txt\\|writeFileSyncRetry(f, top\" 세 파일: 반영 전 3줄(orch-history.js:539, orch-ledger.js:31, orch-improve.js:983) → 반영 뒤 grep -c 세 파일 모두 0"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_fs_retry.js: 반영 전 PASS 25줄 ALL PASS → 반영 뒤 PASS 28줄 ALL PASS. 늘어난 3건 'orch-history.js WORKLOG.md 쓰기 = 임시 파일 쓰고 바꾸기 쓰기 줄 1', 'orch-ledger.js interventions.jsonl 쓰기 = 임시 파일 쓰고 바꾸기 쓰기 줄 1', 'orch-improve.js CHANGELOG.md 쓰기 = 임시 파일 쓰고 바꾸기 쓰기 줄 1'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-history.js",
+      "tools/VibeManager/orch-ledger.js",
+      "tools/VibeManager/orch-improve.js",
+      "tools/VibeManager/test/t_fs_retry.js"
+    ],
+    "verify_result": "2026-12-04 01:16:51 반영 전: grep 3줄, t_fs_retry PASS 25 ALL PASS. 2026-12-04 01:17:23 반영 뒤: grep -c 세 파일 0, node --check 4파일 SYNTAX_OK, t_fs_retry PASS 28 ALL PASS, doc_style --quiet 'orch-history.js | 문장 44 | 위반 0', 'orch-ledger.js | 문장 63 | 위반 0 | 제외 1', 'orch-improve.js | 문장 232 | 위반 0'(반영 전 0, 0, 0 → 반영 뒤 0, 0, 0)",
+    "note": "세 곳을 (fr.writeFileAtomic || fr.writeFileSyncRetry)(…) 로 바꿈. 개선안의 줄 번호 506, 859 는 지금 파일 기준 539, 983 임. 실패 기록(errlog.note)과 CHANGELOG 대기 파일 처리(orch-improve.js:984)는 그대로 둠. targets 의 다른 test/t_*.js 44개는 이번 변경과 관계없어 고치지 않음. S2 전체 시험은 VMO 반영 뒤 게이트가 돌리므로 실행하지 않음. .bak 은 만들지 않았고 CHANGELOG.md, 설치 폴더는 건드리지 않음"
+  },
+  "restored": true,
+  "gate": {
+    "ok": false,
+    "text": "구문 검사 75개 파일 통과, 시험 201/202개 파일 통과(PASS 4925, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 1개 파일 9.8초(다시 실패 1)",
+    "newBad": [
+      "S2 t_orch_improve.js 실패: exit 1 · PASS 91 · FAIL 1 · FAIL CHANGELOG 쓰기 실패 → 대기 파일 1줄 → 다음 호출 뒤 0줄 · 두 절 모두 있음 ok1=true n1=0 ok2=true n2=0 / SOME FAIL"
+    ]
+  },
+  "repair": {
+    "at": "2026-12-04T01:20:35+09:00",
+    "decision": "revise",
+    "cause": "tools/VibeManager/test/t_orch_improve.js:280 시험이 CHANGELOG.md 쓰기 실패를 fr.writeFileSyncRetry 하나만 바꿔치기해서 만든다. 반영 뒤 orch-improve.js:983 은 (fr.writeFileAtomic || fr.writeFileSyncRetry) 를 부른다. writeFileAtomic 안에서 부르는 writeFileSyncRetry 는 내보낸 이름을 거치지 않고 fs-retry.js 안의 함수를 직접 부른다(fs-retry.js:29). 그래서 주입한 실패가 일어나지 않았고 쓰기가 성공했다. 결과는 ok1=true, n1=0 이다(게이트 newBad, 2026-12-04 01:19:11). 시험 파일은 개선안 targets 에 들어 있었지만 반영 세션이 '이번 변경과 관계없음'으로 판단하고 고치지 않았다(result.note). 01:04:58 1차 시도도 같은 시험이 실패했다. 환경 탓이 아니고 안의 대상 범위 문제다.",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-04T01-19-22_claude_orch.log",
+    "costUsd": 0.7695543999999999,
+    "sec": 73
+  },
+  "supersededBy": "20261204012035_SELF"
 }

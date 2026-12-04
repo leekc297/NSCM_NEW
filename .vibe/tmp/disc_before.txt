@@ -1,0 +1,8 @@
+[discover] 최근 3일 · D1 2묶음 · D2 1묶음 · D4 1묶음 · D7 12묶음 · 예외 11 · 원천 오류 0 → .vibe/tmp/disc_before.json
+  ! 경고 예외 행 가린 건수 0: ^ENGINE_MASTER$ / 미구현: 데이터전제 행 1단계 재측정 (row_run.py:266·273 과 unverified_resolve.py:351·439 로 해소)
+  ! 경고 예외 행 가린 건수 0: ^session:0af975be$ / 반복 실행.{0,12}예약이 남아 있는지는 미확인 (세션 d1e7f3cd 11-30 10:49 멈춤, B20261130_104034.md:26)
+  ! 경고 예외 행 가린 건수 0: ^session:0af975be$ / 세션에 남은 일을 VMO 로 옮길까요 (세션 0af975be 11-30 10:41 옮김, _ENGINE_MASTER.md:1991)
+  ! 경고 예외 행 가린 건수 0: ^session:0af975be$ / 세션에 남은 일 21건 (세션 0af975be 11-30 10:41 VMO 로 옮김, _ENGINE_MASTER.md:1991)
+  ! 경고 예외 행 가린 건수 0: ^session:8a8d6c8b$ / 20261130092536_SELF로 닫아 겹침 여부 (세션 8a8d6c8b 11-30 09:57 확인, _ENGINE_MASTER.md:1985)
+  ! 경고 예외 행 가린 건수 0: ^session:f9277565$ / 로그 테이블에 행이 남았는지는 (SCM_SYS_LOG_BATCH 4행 남음, 11-30 18:17:31 조회, _ENGINE_MASTER.m)
+  ! 경고 예외 행 가린 건수 0: ^session:a1e9e1e0$ / 클라우드 오류 원인은 미확인입니다 (같은 세션 11-30 10:49 답변, Doc/verify/SSP0046/CLOUD_FIX_GRANT_PKG)

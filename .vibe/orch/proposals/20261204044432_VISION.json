@@ -1,0 +1,37 @@
+{
+  "id": "20261204044432_VISION",
+  "at": "2026-12-04T04:44:32+09:00",
+  "ms": 1796327072246,
+  "source": "vision",
+  "status": "pending",
+  "sig": "autoeligible|outside temp|nohuman n",
+  "title": "자동 반영 판정(autoEligible)이 12-03 지시와 달리 저장소 밖 작업 파일(%TEMP%, 사용자 폴더 작업 파일) 대상 안을 막음",
+  "evidence": "orch-selfcheck.js:940 은 절대 경로 대상이면 autoApplyAll 분기(945행) 전에 ok false 를 돌려줌. 같은 파일 :1012 NO_HUMAN_RULE 은 '저장소 밖 파일(%TEMP% 등)도 권장안으로 진행'이라고 적음. memory feedback_vmo_no_human_wait_20261203 은 '11-26 예외 목록보다 이 지시가 우선'. orch-batch.js:66 이 그 안을 '승인 대상(자동 반영 제외)'으로 표시. 12-04 proposals 폴더 조회 결과 pending 231, apply-failed 2 중 저장소 밖 대상 2건. 원인이 일부만 같은 안 20261204035043_VISION(반영 실패 감시 나눔)이 있어 dupOf 는 쓰지 않음",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/test/t_impact_rule.js"
+  ],
+  "before_after": "autoEligible 940행: 절대 경로면 전부 '저장소 밖 경로'로 거절 → autoApplyAll true 이면 %TEMP% 아래 경로와 사용자 홈 바로 아래 작업 파일(이름이 개선안 근거에 적힌 것)은 자동 반영 대상. 그 밖의 절대 경로, .claude/settings.json, 실행 hook, 작업 모드, GSCM/ 은 종전대로 제외. approvalNote 967행 목록 문구도 같은 기준으로 맞춤",
+  "verify": "proposals 폴더에서 저장소 밖 대상 안을 세는 python 조회. 반영 전 2건(20261202163134_SELF, 20261204035313_SELF) 모두 자동 반영 제외 → 반영 뒤 기대 2건 autoEligible ok true. .claude/settings.json 대상 표본과 C:/Windows 대상 표본은 ok false 유지. node tools/VibeManager/test/t_impact_rule.js 반영 전 미측정 → 반영 뒤 저장소 밖 표본 시험 2건 늘어남",
+  "rollback": "반영 백업으로 orch-selfcheck.js, t_impact_rule.js 복원",
+  "impact": "core",
+  "level": "L3",
+  "levelWhy": "같은 원인(orch-selfcheck.js:940 저장소 밖 경로 거절)으로 막힌 안 2건: apply-failed 20261202163134_SELF, BATCH JOB 항목 20261204035313_SELF",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "VMO 가 임시 폴더나 사용자 폴더에 남긴 작업 파일을 지우거나 쓰는 개선안을 사람 승인 없이 처리합니다. 지금 멈춘 2건(분석 스크립트 정리, P4 GATE 다시 판정)이 진행됩니다.",
+    "risk": "사용자 폴더의 파일을 VMO 가 지울 수 있습니다. 대상은 개선안 근거에 이름이 적힌 파일로 한정하고 반영 전 사본을 남깁니다.",
+    "undo": "개선안 탭에서 되돌리기. 지운 파일은 반영 전 사본에서 복원합니다."
+  },
+  "kind": "fix",
+  "park": {
+    "group": "기능 추가",
+    "at": "2026-12-04 04:44:37",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801511077407,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

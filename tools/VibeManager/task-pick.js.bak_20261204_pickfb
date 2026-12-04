@@ -1,0 +1,130 @@
+// VMA 작업 고르기(2026-12-04 사용자 지시 '지난 Claude Code 프롬프트 목록을 취합해서 직접 입력하지 않아도 작업을 선택.
+//   자주 했던 작업은 답을 얻기까지의 과정을 기억해서 바로 답을 낼 수 있도록')
+//   목록 = .vibe/prompt_catalog/catalog.json (scripts/prompt_catalog.py 가 만듦 · 대분류 → 중분류 → 상세)
+//   고른 작업 = 지난 프롬프트 글 + 지난 과정(실행 횟수, 걸린 시간 중간값, 자주 쓴 단계)을 입력 칸에 채움. 보내기는 사용자가 함
+//   2026-12-04 사용자 지시 'VMA 의 작업 중 단순작업이나 반복이 거의 없던 작업은 목록에서 제거'
+//     단순작업 = 대분류 진행·회신, 미분류 전체 + 글이 짧은 것(12자 미만), 붙여 넣은 자료나 파일로 보낸 결과 회신, 실행 룰 머리말
+//     반복 = 중분류 안에서 화면ID, 숫자를 가린 글이 비슷한 것(글자 2자 묶음 겹침 0.4 이상)을 한 작업으로 묶고 보낸 날 2일 이상만 남김
+//            (같은 날 다시 보낸 글 = 안 된 일 재시도라 반복으로 세지 않음. 날짜 = catalog.json 상세 days)
+//     목록 원본(catalog.json)은 그대로 두고 고르기 목록에서만 뺌
+//   vscode 를 쓰지 않는 순수 함수만 둠(시험 test/t_task_pick.js). QuickPick 은 workbench.js case 'pickTask'
+const fs = require('fs');
+const path = require('path');
+
+const REBUILD = '↻ 목록 다시 취합';
+const SIMPLE_CAT1 = new Set(['진행·회신', '미분류']);
+const MIN_DAYS = 2;
+const SIM = 0.4;
+const MIN_LEN = 12;
+
+function catalogPath(root) { return path.join(root, '.vibe', 'prompt_catalog', 'catalog.json'); }
+
+function load(root) {
+  try { const c = JSON.parse(fs.readFileSync(catalogPath(root), 'utf8')); return c && Array.isArray(c.tree) ? c : null; } catch { return null; }
+}
+
+function day(s) { const m = /^\d{4}-(\d{2})-(\d{2})/.exec(String(s || '')); return m ? `${m[1]}-${m[2]}` : ''; }
+
+function secText(s) { if (!(s > 0)) return ''; return s < 60 ? `${Math.round(s)}초` : `${Math.round(s / 60)}분`; }
+
+function oneLine(s, n) { const t = String(s || '').replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n - 1) + '…' : t; }
+
+// 비교용 글: 붙여 넣은 자료 뒤는 버리고 화면ID, 숫자를 가림
+function normText(s) {
+  return String(s || '').replace(/<pasted_content[\s\S]*$/i, '').replace(/\b[A-Z]{2,4}\d{3,4}[A-Z]?\b/g, '#ID').replace(/\d+/g, '0').replace(/\s+/g, ' ').trim().slice(0, 160);
+}
+
+// 단순작업(상세 1건 단위): 짧은 글, 붙여 넣은 결과 자료 회신, 실행 룰 머리말
+function isSimple(d) {
+  const raw = String((d && d.text) || ''); const k = normText(raw);
+  if (/<pasted_content/i.test(raw)) return true;
+  if (/={5,}|-{6,}|>>Query Run/.test(raw)) return true;
+  if (k.length < MIN_LEN) return true;
+  if (/^(답변, 진행 보고|\[작업 모드)/.test(k)) return true;
+  if (/^(R0 )?(실행 )?결과/.test(k) || /파일\s*입니다\.?$/.test(k) || /결과\s*(를\s*)?(회신|첨부|보냅|보내)|회신\s*(합|드립)니다/.test(k)) return true;
+  return false;
+}
+
+function bigrams(s) { const o = new Set(); for (let i = 0; i < s.length - 1; i++) o.add(s.slice(i, i + 2)); return o; }
+function jac(a, b) { let n = 0; for (const x of a) if (b.has(x)) n++; return n / (a.size + b.size - n || 1); }
+
+// 중분류 안 상세를 비슷한 글끼리 묶은 작업 목록(보낸 날 MIN_DAYS 일 이상). 대표 = 묶음에서 가장 최근 글
+function groupsOf(sub) {
+  const xs = ((sub && sub.details) || []).filter(d => !isSimple(d)).map(d => { const k = normText(d.text); return { d, b: bigrams(k) }; });
+  const gs = [];
+  for (const x of xs) {
+    let best = null, bv = 0;
+    for (const g of gs) { const v = jac(x.b, g[0].b); if (v > bv) { bv = v; best = g; } }
+    if (best && bv >= SIM) best.push(x); else gs.push([x]);
+  }
+  const out = [];
+  for (const g of gs) {
+    const ds = g.map(x => x.d); const n = ds.reduce((a, d) => a + (d.n || 1), 0);
+    const days = new Set(); for (const d of ds) for (const x of d.days || []) days.add(x);
+    if (days.size < MIN_DAYS) continue;
+    const rep = ds.slice().sort((a, b) => String(b.last || '').localeCompare(String(a.last || '')))[0];
+    const rec = ds.filter(d => d.recipe).sort((a, b) => (b.recipe.runs || 0) - (a.recipe.runs || 0))[0];
+    const screens = []; for (const d of ds) for (const s of d.screens || []) if (!screens.includes(s)) screens.push(s);
+    out.push({ detail: rep.detail || rep.text, text: rep.text, last: rep.last, n, days: days.size, kinds: ds.length, screens: rep.screens || [], allScreens: screens, recipe: (rec && rec.recipe) || null });
+  }
+  return out.sort((a, b) => b.days - a.days || b.n - a.n || String(b.last || '').localeCompare(String(a.last || '')));
+}
+
+// 고르기 목록에 남는 대분류, 중분류(작업이 1개 이상)
+function pickTree(cat) {
+  const out = [];
+  for (const t of (cat && cat.tree) || []) {
+    if (SIMPLE_CAT1.has(t.cat1)) continue;
+    const subs = (t.subs || []).map(s => Object.assign({}, s, { groups: groupsOf(s) })).filter(s => s.groups.length);
+    if (subs.length) out.push({ cat1: t.cat1, subs, n: subs.reduce((a, s) => a + s.groups.length, 0) });
+  }
+  return out;
+}
+
+// 1단계 = 대분류. 맨 위에 목록 다시 취합
+function level1(cat) {
+  const out = [{ label: REBUILD, description: cat && cat.at ? `취합 ${String(cat.at).slice(0, 16).replace('T', ' ')}` : '목록 없음', rebuild: true }];
+  for (const t of pickTree(cat)) {
+    out.push({ label: t.cat1, description: `작업 ${t.n}개`, detail: t.subs.map(s => `${s.cat2} ${s.groups.length}`).join(', '), node: t });
+  }
+  return out;
+}
+
+// 2단계 = 중분류
+function level2(node) {
+  return ((node && node.subs) || []).filter(s => s.groups && s.groups.length).map(s => ({
+    label: s.cat2,
+    description: [`작업 ${s.groups.length}개`, s.medianSec ? `중간 ${secText(s.medianSec)}` : ''].filter(Boolean).join(' · '),
+    detail: (s.screens || []).slice(0, 5).map(x => `${x[0]} ${x[1]}`).join(', '),
+    node: s,
+  }));
+}
+
+// 3단계 = 반복한 작업(비슷한 글 묶음). 많이 한 것, 최근 것 먼저
+function level3(sub) {
+  return ((sub && sub.groups) || []).map(g => ({
+    label: oneLine(g.detail || g.text, 90),
+    description: [`${g.n}회 · ${g.days}일`, day(g.last), g.allScreens.length > 1 ? `화면 ${g.allScreens.length}개` : '', g.recipe && g.recipe.medianSec ? `중간 ${secText(g.recipe.medianSec)}` : ''].filter(Boolean).join(' · '),
+    detail: oneLine(g.text, 160),
+    node: g,
+  }));
+}
+
+// 입력 칸에 채울 글 = 지난 프롬프트 + 지난 과정. 과정 단계는 작업 것이 없으면 중분류 공통 단계
+//   글에 화면ID 가 없고 대표 글 화면이 있으면 앞에 화면ID(VMU 창에서 화면을 고른 채 보낸 글). 화면 1개면 단계의 'SCP#' 자리도 그 화면ID
+function prefillText(sub, d) {
+  const scr = ((d && d.screens) || []).filter(Boolean);
+  let text = String((d && d.text) || '').trim();
+  if (scr.length && !scr.some(s => text.includes(s))) text = `${scr.join(', ')} ${text}`;
+  const r = d && d.recipe;
+  const one = scr.length === 1 ? /^([A-Z]+)\d+/.exec(scr[0]) : null;
+  const steps = ((r && r.steps && r.steps.length ? r.steps : (sub && sub.common)) || []).slice(0, 5).map(s => s.step).filter(Boolean)
+    .map(s => one ? s.split(one[1] + '#').join(scr[0]) : s);
+  const bits = [];
+  if (r && r.runs) bits.push(`지난 ${r.runs}회`);
+  if (r && r.medianSec) bits.push(`걸린 시간 중간값 ${secText(r.medianSec)}`);
+  if (steps.length) bits.push(`자주 쓴 단계: ${steps.join(', ')}`);
+  return bits.length ? `${text}\n\n[지난 과정 참고: ${bits.join(' · ')}]` : text;
+}
+
+module.exports = { REBUILD, SIMPLE_CAT1, MIN_DAYS, SIM, MIN_LEN, catalogPath, load, level1, level2, level3, prefillText, pickTree, groupsOf, isSimple, normText, _t: { day, secText, oneLine } };

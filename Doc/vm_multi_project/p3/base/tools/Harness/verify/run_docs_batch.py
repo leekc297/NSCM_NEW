@@ -7,7 +7,10 @@
 """
 import argparse, collections, csv, datetime, json, os, subprocess, sys, threading
 from concurrent.futures import ThreadPoolExecutor
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+HERE = os.path.dirname(os.path.abspath(__file__))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 OUT = os.path.join(ROOT, 'Doc', 'verify', '_batch_docs.csv'); LOGD = os.path.join(ROOT, 'Doc', 'verify', '_batch_logs')
 lock = threading.Lock()
 

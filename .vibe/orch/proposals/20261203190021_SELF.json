@@ -1,0 +1,133 @@
+{
+  "id": "20261203190021_SELF",
+  "at": "2026-12-03T19:00:21+09:00",
+  "ms": 1796292021738,
+  "source": "self",
+  "status": "applied",
+  "sig": "scpn 팝업 리사이즈 핸들 wijmo 평가판 덮음 숨김 그 밖 error rn",
+  "title": "SCP0005 팝업 크게 조절 뒤 리사이즈 핸들을 Wijmo 평가판 안내가 덮을 때 숨기고 다시 재고 그 밖의 요소가 덮으면 ERROR 로 남김",
+  "evidence": "Doc/verify/SCP0005/verify_ledger.csv EG-0ccbaafd, EG-8f15347c, EG-c84c4ce0, EG-e9ebf3d5 가 실행마다 NA ↔ PASS 로 바뀜. 12-03 16:57 근거 '그 자리 맨 위 div. · 조상 [] · 핸들 1번째 아래에 가려짐'. 18:17 측정(18:00 반영 세션 수정본) 근거 'Wijmo 평가판 안내(시험 환경 표시)가 핸들을 덮어 숨기고 잼'으로 4행 PASS. 그 수정은 18:30 되돌림으로 지금 spec 에 없음(resizeChecked 0건). 18:51 반영 세션 로그 168, 170행에 같은 수정 내용 있음. tools/E2E/lib/popupprobe.ts:348 resizePopup 는 핸들을 못 찾으면 null 만 돌려줌. (반영 실패한 20261201083041_SELF 를 고친 안 · 원인 반영 세션 3회 모두 SCP0005 행 재측정을 기다리다 끝남. 16:34 시도(.vibe/logs/2026-12-03T16-34-27_20261201083041SELF_claude_orch.log 마지막 줄 exit 1)와 18:51 시도(.vibe/logs/2026-12-03T18-51-14_claude_orch.log 206행에서 row_run.py 를 뒤에서 실행, 222~225행 '재측정 진행 중입니다'로 응답 종료, 231행 exit 1)는 재측정이 도는 중 Claude 가 끝남. 18:00 시도(.vibe/logs/2026-12-03T18-00-32_claude_orch.log)는 재측정 1회 980초 동안 기다리다 18:30 창 다시 로드로 되돌려짐. 원래 안의 확인 방법 '그 행의 행 단위 재측정'이 반영 세션 안에서 16분 넘는 화면 측정을 요구함. 18:17 원장 PASS 4행(verify_ledger.csv 2028, 2062, 2096, 2138행)은 18:30에 되돌린 수정으로 잰 값이며, 지금 Doc/e2e/specs/eg_popup.spec.ts 에 resizeChecked 0건, '평가판' 0건이라 다음 측정에서 NA로 돌아갈 )",
+  "targets": [
+    "Doc/e2e/specs/eg_popup.spec.ts"
+  ],
+  "before_after": "변경 전: checkLayout 의 RESIZE_W, RESIZE_MAX, RESIZE_MIN 이 resizePopup 결과가 null 이면 '리사이즈 핸들 없음'으로 NA 기록. 변경 후: resizeChecked(p, dlg, dx, dy) 추가. resizePopup 이 null 이면 팝업 오른쪽 아래 핸들 자리의 elementsFromPoint 를 읽음. 맨 위 요소가 wijmo, grapecity, mescius 문구면 data-e2e-wjeval-hidden 을 달고 숨긴 뒤 다시 조절하고, 근거에 'Wijmo 평가판 안내(시험 환경 표시)가 핸들을 덮어 숨기고 잼'을 붙임. 그 밖의 요소가 핸들을 덮으면 NA 대신 ERROR '[측정 실패] 핸들이 다른 요소 아래에 있음'과 그 요소 태그, 부모 정보를 남김. RESIZE_MIN 은 같은 핸들로 크게 조절이 성공했는데 축소 때 핸들을 못 찾으면 ERROR. 반영 세션 안에서는 row_run, eg_chain 같은 화면 측정을 돌리지 않음(컴파일 검사만). 행 재측정은 다음 CheckList 측정이 함.",
+  "verify": "1) grep -c resizeChecked Doc/e2e/specs/eg_popup.spec.ts : 반영 전 0 → 반영 뒤 기대 4(정의 1, 호출 3). 2) grep -c data-e2e-wjeval-hidden Doc/e2e/specs/eg_popup.spec.ts : 반영 전 0 → 반영 뒤 기대 1. 3) cd tools/E2E && node node_modules/typescript/bin/tsc --noEmit -p tsconfig.json 출력 중 eg_popup.spec.ts 오류 줄 : 반영 전 미측정 → 반영 뒤 기대 0. 행 4개 판정은 반영 세션에서 재지 않고 다음 SCP0005 측정에서 근거 문구로 확인(반영 전 미측정).",
+  "rollback": "백업 Doc/e2e/specs/eg_popup.spec.ts.bak_20261203_self1849 로 되돌림(18:51 반영 전과 같은 내용)",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03T19:56:30+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T19:58:27+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 69개 파일 통과, 시험 195/195개 파일 통과(PASS 4681, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:54:20), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1956"
+    },
+    {
+      "at": "2026-12-03T19:58:32+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T20:01:06+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T20:01:06+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-03 19:59:00 반영 전 측정: resizeChecked 0, data-e2e-wjeval-hidden 0, tsc 출력 0줄. 2026-12-03 20:00:28 반영 뒤 측정: resizeChecked 0 → 4, data-e2e-wjeval-hidden 0 → 1, tsc 출력 0줄, 종료 코드 0(TSC_EXIT0). git diff --stat: 1 file, 51 insertions, 10 deletions · 변경 15개 파일 · 대상 목록 밖 변경 7개: Doc/vm_multi_project/p3/tpl_draft/rows/manifest_rows.json, Doc/vm_multi_project/p3/tpl_draft/rows/quick.json, Doc/vm_multi_project/p3/tpl_draft/rows/user_checks.json, Doc/vm_multi_project/p3/tpl_draft/rows/user_rules.json, tools/VibeManager/CHANGELOG.md, tools/VibeManager/orchestra.js",
+      "log": ".vibe\\logs\\2026-12-03T19-58-33_20261203190021SELF_claude_orch.log",
+      "sec": 148,
+      "costUsd": 0.9239800999999999,
+      "files": [
+        "Doc/e2e/specs/eg_popup.spec.ts",
+        "Doc/vm_multi_project/p0/asset_class.csv",
+        "Doc/vm_multi_project/p1/gate5_ledger.json",
+        "Doc/vm_multi_project/p3/layers/quick/rows_BASE-TPL.json",
+        "Doc/vm_multi_project/p3/layers/quick/rows_BASE.json",
+        "Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/make_rows_draft.py",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/manifest_rows.json",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/quick.json",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/user_checks.json",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/user_rules.json",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/vibe-ctx.js",
+        "_artifacts/_diagnostics/self_20261203151457/before.json"
+      ]
+    },
+    {
+      "at": "2026-12-03T20:11:59+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 69개 파일 통과, 시험 195/195개 파일 통과(PASS 4683, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201015107_SELF_2",
+  "kind": "fix",
+  "repairOf": "20261201083041_SELF",
+  "repairRoot": "20261201083041_SELF",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796295354920,
+  "autoFp": "53a4d772fa",
+  "applyStartMs": 1796295512174,
+  "aiEndMs": 1796295662105,
+  "verifyJudge": {
+    "at": "2026-12-03T20:01:06+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261203_self1956",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796295666258,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -c resizeChecked Doc/e2e/specs/eg_popup.spec.ts: 반영 전 0 → 반영 뒤 4(정의 1, 호출 3)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "grep -c data-e2e-wjeval-hidden Doc/e2e/specs/eg_popup.spec.ts: 반영 전 0 → 반영 뒤 1"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "node tools/E2E/node_modules/typescript/bin/tsc --noEmit -p tools/E2E/tsconfig.json: 반영 전 출력 0줄 → 반영 뒤 출력 0줄, TSC_EXIT0. --listFilesOnly 에 eg_popup.spec.ts 1건 포함 확인"
+      }
+    ],
+    "changed_files": [
+      "Doc/e2e/specs/eg_popup.spec.ts"
+    ],
+    "verify_result": "2026-12-03 19:59:00 반영 전 측정: resizeChecked 0, data-e2e-wjeval-hidden 0, tsc 출력 0줄. 2026-12-03 20:00:28 반영 뒤 측정: resizeChecked 0 → 4, data-e2e-wjeval-hidden 0 → 1, tsc 출력 0줄, 종료 코드 0(TSC_EXIT0). git diff --stat: 1 file, 51 insertions, 10 deletions",
+    "note": "checkLayout 앞에 resizeChecked(p, dlg, dx, dy)를 추가함. resizePopup 결과가 null 이면 핸들 자리의 elementsFromPoint 를 읽음. 맨 위 요소 또는 조상 3단계 안에 wijmo, grapecity, mescius 문구가 있으면 data-e2e-wjeval-hidden 을 달고 숨긴 뒤 다시 조절하고, 근거에 'Wijmo 평가판 안내(시험 환경 표시)가 핸들을 덮어 숨기고 잼'을 붙임. 그 밖의 요소가 핸들을 덮으면 ERROR '[측정 실패] 핸들이 다른 요소 아래에 있음'과 맨 위 요소, 부모 요소 정보를 남김. RESIZE_MIN 은 크게 조절이 성공했는데 축소 때 핸들을 못 찾으면 ERROR. 핸들이 겹친 요소 목록에 없으면 종전대로 해당없음. 반영 세션 안에서 화면 측정(row_run, eg_chain)과 전체 시험은 돌리지 않음. SCP0005 4행(EG-0ccbaafd, EG-8f15347c, EG-c84c4ce0, EG-e9ebf3d5) 판정은 다음 SCP0005 측정에서 근거 문구로 확인함(반영 전 미측정). followups 없음."
+  },
+  "snap": "prop_20261203190021_SELF",
+  "earlyClosed": "2026-12-03T20:01:06+09:00"
+}

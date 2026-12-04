@@ -1,0 +1,27 @@
+{
+ "at": "2026-12-03 21:13:31",
+ "screens": 52,
+ "snapshot": ".vibe/orch/selfcheck/lockfacts_snap/20261203_211203",
+ "fail": [],
+ "changed_cells": 1,
+ "changed_by_screen": {
+  "DMF0082": 1
+ },
+ "transitions": {
+  "UNKNOWN/COND → UNKNOWN/COND": 1
+ },
+ "row_diff": [],
+ "examples": [
+  "DMF0082 FcstNPrice.<DYNAMIC:LOOP>: RULES:[{\"g\": \"RAW(switch (sMeasure) case \\\"LOC\\\":) && RAW(루프 칸 범위 근사) && (RAW(bLockFlag))\", \"lock\":  → RULES:[{\"g\": \"COL(MEASURE)==\\\"LOC\\\" && RAW(루프 칸 범위 근사) && (RAW(bLockFlag))\", \"lock\": \"Y\", \"ref\": \"Se"
+ ],
+ "unknown_before": 80,
+ "raw_rules_before": 206,
+ "raw_atoms_before": 855,
+ "loop_approx_before": 51,
+ "unresolved_before": 2,
+ "unknown_after": 80,
+ "raw_rules_after": 206,
+ "raw_atoms_after": 852,
+ "loop_approx_after": 51,
+ "unresolved_after": 2
+}

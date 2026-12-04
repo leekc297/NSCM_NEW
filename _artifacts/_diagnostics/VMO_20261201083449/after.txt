@@ -1,0 +1,11 @@
+root = C:\Users\LG\AppData\Local\Temp\vmo_83449_after
+asis_live_scen_matrix SSP0021 = rc 0 {"id": "SSP0021", "conditions": 1, "buttons": 1, "same": 0, "varies": 0, "single": 1, "conds": "ADMIN·(기본)"}
+asis_live_scen_matrix SCP0028 = rc 0 {"id": "SCP0028", "conditions": 5, "buttons": 2, "same": 1, "varies": 1, "single": 0, "conds": "ADMIN·(기본) | ADMIN·40 | ADMIN·82 | SCM PI Admin·(기본) | SCP Planner·(기본)"}
+asis_live_scen_cmp SSP0021 = rc 0 {"id": "SSP0021", "scenarios": 246, "양쪽 확인": 0, "TO-BE 룰 차이": 0, "판정필요": 34, "차이(오류 후보)": 3, "TO-BE 미검증": 62, "AS-IS 미실행": 132, "연결 없음": 0, "도달 경로 없음": 15, "linked": true, "diff": true, "acts_runs": 40}
+asis_live_scen_cmp SCP0028 = rc 0 {"id": "SCP0028", "scenarios": 25, "양쪽 확인": 0, "TO-BE 룰 차이": 0, "판정필요": 6, "차이(오류 후보)": 0, "TO-BE 미검증": 5, "AS-IS 미실행": 13, "연결 없음": 0, "도달 경로 없음": 1, "linked": true, "diff": true, "acts_runs": 58}
+file SSP0021/scenario_matrix.csv = 0a4fc4b15dd44e6f76da48b72d1fca04
+file SSP0021/scenario_compare.csv = e710cc3ca812804d3f5427a5c2a5adc0
+file SSP0021/scenario_compare_summary.json = 2405806f2cc4bd2b767655dce8c31c57
+file SCP0028/scenario_matrix.csv = 38170810eb09c378b3c0a3de58fe47b8
+file SCP0028/scenario_compare.csv = 93fae932f3ac7d24cc6a3bbe1c21357f
+file SCP0028/scenario_compare_summary.json = ed0121df8f2a476ac11174098faaf9fb

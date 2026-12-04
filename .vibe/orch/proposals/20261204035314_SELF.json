@@ -1,0 +1,29 @@
+{
+  "id": "20261204035314_SELF",
+  "at": "2026-12-04T03:53:14+09:00",
+  "ms": 1796323994711,
+  "source": "self",
+  "status": "pending",
+  "sig": "pn 기준값 baseline.json paths rulesdir 를 지금 값으로 갱신",
+  "title": "P0 기준값 baseline.json paths rulesDir 를 지금 값으로 갱신",
+  "evidence": "Doc/vm_multi_project/p0/baseline.json paths.values.rulesDir = C:\\Projects\\NSCM\\rules(12-02 12:34). C:\\Projects\\NSCM\\rules 폴더 없음. 개선안 20261202120659_SELF(12-03 13:38)가 tools/VibeManager/package.json vibeManager.rulesDir 기본값을 'tools/Harness/rules' 로 바꿈. 12-04 03:19~03:33 묶음 1~6 게이트 3 이 이 1키로 실패(B1~B6/gate3.json diff_total 3, diff_vs_p0_calc 0)",
+  "targets": [
+    "Doc/vm_multi_project/p0/baseline.json"
+  ],
+  "before_after": "전: paths.values.rulesDir = C:\\Projects\\NSCM\\rules. 후: C:\\Projects\\NSCM\\tools\\Harness\\rules, 변경 근거로 개선안 20261202120659_SELF 를 기록",
+  "verify": "python -u Doc/vm_multi_project/p4/p4_bundle.py gates B1 --gates 3 --check: 지금 실패 diff_total 3(03:19:40) → 반영 뒤 통과 diff_total 0",
+  "rollback": "baseline.json 반영 전 .bak 사본으로 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204031256_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796352969906,
+  "batchWait": "B20261202_110738xxxx"
+}

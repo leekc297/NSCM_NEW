@@ -1,0 +1,31 @@
+{
+  "id": "20261204085338_INC",
+  "at": "2026-12-04T08:53:38+09:00",
+  "ms": 1796342018821,
+  "source": "incident",
+  "status": "pending",
+  "sig": "n n 반영 실행에 add dir 이 빠진 경위 확인",
+  "title": "08:00 반영 실행에 --add-dir 이 빠진 경위 확인",
+  "evidence": ".vibe/logs/2026-12-04T08-00-22_claude_orch.log:1 인자에 --add-dir 없음. 저장소본 orch-agent.js(수정 2026-12-04 07:29:56)와 설치본 marisoft.vibe-manager-2.0.1/orch-agent.js:306 에는 있음",
+  "targets": [
+    "tools/VibeManager/orch-agent.js"
+  ],
+  "before_after": "미확인: 실행 중인 VM 이 설치본을 다시 불러오지 않았는지 확인. 맞으면 설치 뒤 다시 불러오기 안내 또는 실행 중 모듈 판 비교 표시",
+  "verify": "다음 반영 로그 1행에 --add-dir <임시 폴더> 있는지 확인. 반영 전 미측정",
+  "rollback": "해당 없음(확인 항목)",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261204_080409_R12_ALL_2",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-04 09:14:59",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801527299078,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

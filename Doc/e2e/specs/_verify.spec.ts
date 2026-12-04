@@ -1226,7 +1226,7 @@ test.describe(`정합검증 ${ID} @verify`, () => {
         if (all.includes(col)) { put(x.row_id, 'ERROR', `${col} 셀 위치 확인 불가(컬럼은 있음 — 도구 확인 필요)${divNote}`); continue; }
         /* 2026-11-26 사용자 '팝업 셀 33행도 Division 순회로 보완'(DMF0005 USER_ID_82·PRJ_OWNR_ID 등): 이 Division 그리드에 없는 팝업 셀 = Division 후보를 차례로 골라 그 컬럼과 기존 행이 있는 Division 에서 잰다.
            어느 Division 에도 없으면 해당없음(순회 기록을 근거로) · Division 칸이 없거나 선택 실패가 섞이면 미검증 */
-        const fd = await findRowAcrossDivisions(nscm, async () => { const a = (await probe.allBindings(p)) || []; if (!a.includes(col)) return -1; const e2 = await probe.findRow(p, 'existing'); return e2 ? e2.row : -1; })
+        const fd = await findRowAcrossDivisions(nscm, async () => { const a = (await probe.allBindings(p)) || []; if (!a.includes(col)) return -1; const e2 = await probe.findRow(p, 'existing'); return e2 ? e2.row : -1; }, `${ID}#row:${col}`)  // 2026-12-03 VMO 20261202081936_SELF: 칸별 기록
           .catch(e => ({ row: -1, via: `순회 오류 ${String((e as Error)?.message || e).slice(0, 80)}` }));
         if (fd.row < 0) { const bad = /선택 실패|Division 칸 없음|순회 오류|시도 없음/.test(fd.via); put(x.row_id, bad ? 'ERROR' : 'NA', `${bad ? '[측정 경로 없음] ' : ''}팝업 셀 ${col} 이 그리드에 없음 · ${fd.via}`); continue; }
         exRow = fd.row; divNote = ` · ${fd.via.slice(0, 160)}`;
@@ -2118,7 +2118,7 @@ test.describe(`정합검증 ${ID} @verify`, () => {
           /* 2026-11-19 미검증 해소(SCP0096 V-e663a76c): 행 수가 많은 Division 하나만 보고 끝나 Div 82(원값 5 행 2개)를 못 봤다 → Division 후보 전부를 같은 규칙(경계값·빈칸 아님)으로 순회 */
           let divVia = '';
           if (rw < 0) { const pickB = async (): Promise<number> => { const sk: number[] = []; let r0 = await editableValueRow(nscm, c0.b, [], allEd); for (let k = 0; k < 12 && r0 >= 0; k++) { const cur = String((await probe.displayText(p, r0, c0.b)) ?? '').replace(/,/g, '').trim(); if (cur !== c0.max && cur !== '') return r0; sk.push(r0); r0 = await editableValueRow(nscm, c0.b, sk, allEd); } return -1; };
-            const fd = await findRowAcrossDivisions(nscm, pickB).catch(e => ({ row: -1, via: `순회 오류 ${String(e).slice(0, 80)}` })); rw = fd.row; divVia = fd.via; console.log(`[경계값 저장] ${fd.via}`); }
+            const fd = await findRowAcrossDivisions(nscm, pickB, `${ID}#row:${c0.b}`).catch(e => ({ row: -1, via: `순회 오류 ${String(e).slice(0, 80)}` })); rw = fd.row; divVia = fd.via; console.log(`[경계값 저장] ${fd.via}`); }
           if (rw < 0) { for (const y of mr) put(y.row_id, 'ERROR', `[측정 경로 없음] ${c0.b} 원값이 경계값(${c0.max})·빈칸이 아닌 편집 행 없음(빈칸 = DB 행 없음, 저장하면 행이 새로 생김) · ${divVia}`, 'E2E @verify 저장 세부'); }
           else { const tm = await cellRoundTrip(nscm, rw, c0.b, c0.max); const jm = judgeMaxValue({ called: tm.called, err: /저장 오류/.test(tm.note) ? tm.note : '', ok: tm.ok, got: tm.got, val: c0.max, msg: tm.note }); for (const y of mr) put(y.row_id, jm.result, `${c0.b} r${rw} 원값 '${tm.orig}' · ${jm.evidence} · 원복 ${tm.restored ? 'OK' : 'NG'}${tm.stop ? ' · ⚠ 수동 원복 확인 필요' : ''}`, 'E2E @verify 저장 세부'); if (tm.stop) return; } }
       } }

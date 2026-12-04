@@ -6,7 +6,8 @@
 //     3) 작업 폴더(없으면 현재 폴더)에서 위로 올라가며 vibe/project.json 찾기
 //     4) 없으면 NSCM 종전 계산(extension.js 57~66줄 findRoot)
 //   프로젝트 목록 ~/.vibe-manager/projects.json 은 VIBE_PROJECT 의 id 를 루트로 바꿀 때만 읽음. 목록의 selected 는 해석에 쓰지 않음(개선안 20261202171744_SELF)
-//   layout legacy-in-repo 면 경로 계산식 = extension.js 72~84줄(VS Code 설정값이 project.json 보다 앞, rulesDir 기본 'rules' = package.json 기본값 그대로)
+//   layout legacy-in-repo 면 경로 계산식 = extension.js 72~84줄(VS Code 설정값이 project.json 보다 앞, rulesDir 기본 'tools/Harness/rules' = package.json 기본값과 같음)
+//   resolve() 의 val(키, project.json paths 키, 기본값): rulesDir 줄의 'rules' 는 project.json paths 키 이름
 //   project.json 구문 오류 = 종전 계산 + warnings 1줄
 'use strict';
 const fs = require('fs');
@@ -245,6 +246,47 @@ function assetLists(ctx, opt) {
   return { layers, items };
 }
 
+// ── 팩 목록(개선안 20261204080747_SELF_2, 플랜 3.5절 '돌려주는 값: 팩 목록') ──
+//   project.json packs 의 축마다 <도구 폴더>/packs/<축 이름 kebab>/<팩 이름>/pack.json 을 읽음. 도구 폴더 = legacy-in-repo 면 <root>/tools, 그 밖 = paths.tools
+//   Python tools/Harness/vibe_ctx.py pack_list 와 같은 키·값(오류 문구 고정)
+const axisDir = a => String(a).replace(/[A-Z]/g, m => '-' + m.toLowerCase());
+function packsDirOf(ctx) {
+  const root = (ctx && ctx.root) || ''; const pj = (ctx && ctx.project) || {};
+  if (isLegacy(pj)) return path.join(root, 'tools', 'packs');
+  const t = pjPathsOf(pj).tools || 'tools';
+  return path.join(path.isAbsolute(t) ? t : path.join(root, t), 'packs');
+}
+const strList = v => (Array.isArray(v) ? v.filter(x => typeof x === 'string') : []);
+/**
+ * @param ctx resolve() 결과(root, project.packs, project.layout, project.paths)
+ * @param opt { packsDir } 팩 폴더를 바꿀 때만
+ * @returns [{ axis, dir, name, file, missing, error, label, provides, skills: { required, recommended }, members }]
+ *   missing = pack.json 없음, error = '' | '구문 오류' | '형식 오류'(객체 아님)
+ */
+function packList(ctx, opt) {
+  opt = opt || {};
+  const base = opt.packsDir || packsDirOf(ctx);
+  const packs = ctx && ctx.project && isObj(ctx.project.packs) ? ctx.project.packs : {};
+  const out = [];
+  for (const axis of Object.keys(packs)) {
+    const v = packs[axis]; const want = typeof v === 'string' ? v : (isObj(v) && typeof v.name === 'string' ? v.name : '');
+    const dir = axisDir(axis); const file = path.join(base, dir, want, 'pack.json');
+    const rec = { axis, dir, name: want, file, missing: false, error: '', label: '', provides: [], skills: { required: [], recommended: [] }, members: 0 };
+    let st = null; try { st = want ? fs.statSync(file) : null; } catch { st = null; }
+    if (!st || !st.isFile()) { rec.missing = true; out.push(rec); continue; }
+    let d; try { d = readJson(file); } catch { rec.error = '구문 오류'; out.push(rec); continue; }
+    if (!isObj(d)) { rec.error = '형식 오류'; out.push(rec); continue; }
+    rec.name = (typeof d.name === 'string' && d.name) || (typeof d.pack === 'string' && d.pack) || want;
+    rec.label = typeof d.label === 'string' ? d.label : '';
+    rec.provides = strList(d.provides);
+    if (Array.isArray(d.skills)) rec.skills = { required: strList(d.skills), recommended: [] };
+    else if (isObj(d.skills)) rec.skills = { required: strList(d.skills.required), recommended: strList(d.skills.recommended) };
+    rec.members = Array.isArray(d.members) ? d.members.length : 0;
+    out.push(rec);
+  }
+  return out;
+}
+
 // ── 경량 진입 함수(VS Code 설정 안 읽음, 한 프로세스 안 기억, 개선안 20261202234719_SELF_2) ──
 //   Python tools/Harness/vibe_ctx.py project_root, tools_root, harness_file, load_harness, screen_id_rule 과 같은 식
 //   순서 = VIBE_PROJECT → cwd 에서 위로 찾기 → 이 파일 폴더에서 위로 찾기 → 저장소 루트(이 파일 기준 ../..)
@@ -321,4 +363,4 @@ function screenIdRule(env, cwd, registryHome) {
 }
 
 module.exports = { resolve, pickRoot, assetLists, loadProject, findUp, legacyRoot, normDrive, docPathsLocal, registryFile, PROJECT_FILE, LEGACY_LAYOUT, ASSET_DIRS,
-  projectRoot, toolsRoot, harnessFile, harnessFileOf, loadHarness, screenIdRule, liteReset };
+  projectRoot, toolsRoot, harnessFile, harnessFileOf, loadHarness, screenIdRule, liteReset, packList, packsDirOf };

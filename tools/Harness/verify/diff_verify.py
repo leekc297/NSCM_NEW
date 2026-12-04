@@ -22,7 +22,7 @@ try:
 except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 P = lambda *a: os.path.join(ROOT, *a)
 sys.path.insert(0, HERE); sys.path.insert(0, P('tools', 'DbConn'))
-import dbconn, golden  # golden: run_asis/run_tobe/compare/KEYPROF/COLPROF/ORDERPROF (2026-11-06 main() 리팩터로 import 안전)
+import dbconn, golden, query_limit  # golden: run_asis/run_tobe/compare/KEYPROF/COLPROF/ORDERPROF (2026-11-06 main() 리팩터로 import 안전)
 # ALL/'' 판독은 param_map.csv(gen_param_map.all_semantics) 값을 쓰고, 0행이면 'ALL'→'' · ''→'ALL' 순으로 재시도한다(a1_live.py:233 과 같은 방식)
 RULES = P('tools', 'Harness', 'rules')
 SUM_COLS = ['call_no', 'sheet', 'btn', 'asis_sp', 'tobe_proc', 'set', 'key_source', 'keys', 'asis_rows', 'tobe_rows', 'common', 'asis_only', 'tobe_only', 'cols_only_a', 'cols_only_t',
@@ -138,6 +138,40 @@ def cite_row(row, src):
     """같은 실행에서 AS-IS SP, AS-IS 인자, TO-BE PROC, TO-BE 본문이 같은 앞 호출(PASS, DIFF)의 판정을 옮겨 적음"""
     row.update({c: src[c] for c in CITE_COLS if c in src})
     row['note'] = f"같은 실행 #{src.get('call_no')} 판정 인용(AS-IS SP, 인자, TO-BE 본문 같음) · {src.get('note', '')} · 원본 {src.get('md', '')}"
+
+
+def call_key(sheet, btn, params_tobe):
+    return (str(sheet or ''), str(btn or '').upper(), str(params_tobe or ''))
+
+
+def renumber_kept(keep_rows, cur_no, new_nos):
+    """2026-12-03 VMO 20261202073047_SELF: --procs 유지 행의 call_no 를 지금 calls 번호로 맞춤((sheet, btn, params_tobe) 같은 호출 · 같은 키 여럿이면 번호 순서대로).
+    못 찾은 행 = note 에 '호출 목록 바뀜' · 옛 번호가 지금 호출 번호와 겹치면 지금 최대 번호 뒤로 옮김. 판정은 바꾸지 않음. 반환 (번호 바뀐 행 수, 못 찾은 행 수)"""
+    pool = {k: sorted(v) for k, v in cur_no.items()}
+    taken = set(new_nos)
+    moved = 0; lost = []
+    for r in sorted(keep_rows, key=lambda r: int(r.get('call_no') or 0)):
+        old = int(r.get('call_no') or 0)
+        q = pool.get(call_key(r.get('sheet'), r.get('btn'), r.get('params_tobe')))
+        while q and q[0] in taken:
+            q.pop(0)
+        if q:
+            n = q.pop(0); taken.add(n)
+            if n != old:
+                r['call_no'] = n; moved += 1
+        else:
+            lost.append(r)
+    cur_all = {n for v in cur_no.values() for n in v}
+    nxt = max(cur_all | taken | {int(r.get('call_no') or 0) for r in lost} | {0}) + 1
+    for r in lost:
+        old = int(r.get('call_no') or 0)
+        tag = f"호출 목록 바뀜(앞 실행 #{old} 호출이 지금 calls 에 없음)"
+        if old in cur_all or old in taken:
+            r['call_no'] = nxt; taken.add(nxt); nxt += 1; moved += 1
+        else:
+            taken.add(old)
+        r['note'] = tag + (' · ' + r['note'] if r.get('note') else '')
+    return moved, len(lost)
 
 
 def rd(p):
@@ -422,6 +456,16 @@ def selftest():
     row = {'call_no': 9, 'sheet': 'popup'}; cite_row(row, src)
     chk('같은 실행 앞 판정 인용', (row['call_no'], row['sheet'], row['verdict'], row['diff_cells'], row['common']) == (9, 'popup', 'DIFF', 2, 10) and '#3 판정 인용' in row['note'] and 'md' not in row)
     chk('인용 키 = TO-BE 본문이 다르면 다름', args_key('S', 'P', a, {'x': 1}) != args_key('S', 'P', a, {'x': 2}) and args_key('S', 'P', a, {'x': 1, 'y': 2}) == args_key('S', 'P', a, {'y': 2, 'x': 1}))
+    kr_ = [{'call_no': 8, 'sheet': 'main', 'btn': 'SEARCH', 'params_tobe': 'A', 'verdict': 'PASS', 'note': 'n'},
+           {'call_no': 10, 'sheet': 'main', 'btn': 'SEARCH', 'params_tobe': 'A', 'verdict': 'DIFF', 'note': ''},
+           {'call_no': 12, 'sheet': 'main', 'btn': 'SEARCH', 'params_tobe': 'B', 'verdict': 'PASS', 'note': ''},
+           {'call_no': 3, 'sheet': 'main', 'btn': 'SEARCH', 'params_tobe': 'GONE', 'verdict': 'PASS', 'note': 'x'}]
+    cn_ = {call_key('main', 'SEARCH', 'A'): [5, 9], call_key('main', 'SEARCH', 'B'): [11], call_key('main', 'CHK', 'Z'): [3, 8, 10, 12]}
+    mv_, lo_ = renumber_kept(kr_, cn_, {3, 8, 10, 12})
+    nos_ = [r['call_no'] for r in kr_] + [3, 8, 10, 12]
+    chk('유지 행 번호 = 지금 calls 번호(같은 키는 순서대로)', [r['call_no'] for r in kr_[:3]] == [5, 9, 11] and [r['verdict'] for r in kr_] == ['PASS', 'DIFF', 'PASS', 'PASS'])
+    chk('못 찾은 행 = 호출 목록 바뀜 · 겹치면 뒤로', lo_ == 1 and kr_[3]['note'].startswith('호출 목록 바뀜') and kr_[3]['call_no'] == 13 and mv_ == 4)
+    chk('유지 행 번호 중복 0', len(nos_) == len(set(nos_)))
     print(f'selftest {total - len(bad)}/{total}')
     return 1 if bad else 0
 
@@ -484,13 +528,11 @@ def main():
         ct = dbconn.connect('tobe', cfg)
         # 2026-11-20 VMO R5(SCP0028 #47 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP p_to_site='' AS-IS 832초+ 무응답): 호출 1건 상한 = DB 5분 기준(11-12 사용자 지시)
         #   초과 시 예외 → 아래 except 가 ERR(미검증)로 남기고 다음 호출로 진행. 상한은 env DIFF_QTIMEOUT(초)로 바꾼다
-        _qt = int(os.environ.get('DIFF_QTIMEOUT') or 300)
-        try: ca.timeout = _qt  # pyodbc 문장 상한(초)
-        except Exception: pass
-        try: ct.call_timeout = _qt * 1000  # oracledb 왕복 상한(ms)
-        except Exception: pass
+        #   2026-12-03: 상한은 query_limit.LIMIT_S(env QUERY_LIMIT_S · 종전 DIFF_QTIMEOUT) 한 곳에서 정함
+        _qt = query_limit.apply(ct=ct, ca=ca)  # pyodbc 문장 상한(초) · oracledb 왕복 상한(ms)
     sqllog = load_sqllog(mid)
-    tmo_p = os.path.join(vd, 'asis_timeout.json'); done = {}
+    cur_no = {}  # (sheet, btn, params_tobe) → 지금 calls 의 호출 번호 목록(--procs 유지 행 번호 맞춤)
+    tmo_p =os.path.join(vd, 'asis_timeout.json'); done = {}
     hdr = f"- 실행 {now} · AS-IS {dbconn.describe('asis', cfg)} (readOnly) · TO-BE {dbconn.describe('tobe', cfg)} (매 호출 rollback) · 호출 원천 {src_kind}"
     try:
         for n, c in enumerate(calls, 1):
@@ -505,6 +547,7 @@ def main():
                 for k in list(body):
                     if replay.get('period_from') and re.search(r'(from|start)(yyyymmdd|date|ymd)?$', nkey(k)): body[k] = replay['period_from']
                     if replay.get('period_to') and re.search(r'(to|end)(yyyymmdd|date|ymd)?$', nkey(k)): body[k] = replay['period_to']
+            cur_no.setdefault(call_key(c['sheet'], c['btn'], json.dumps(body, ensure_ascii=False)[:800]), []).append(n)
             # 시트→proc: PROC_M 에 있는 시트만. 'main' 폴백은 시트가 비었을 때만(공용 팝업 시트 projectByDivision/materialByDivision 호출을 메인 GET 으로 오매핑 → 0행↔0행 ROWS_ONLY 9행 · 2026-11-06 SCP0016 실측)
             proc = proc_of.get((c['sheet'], c['btn'].upper())) or (proc_of.get(('main', c['btn'].upper())) if c['sheet'] in ('', 'main') else '') or ''
             if not proc and c['sheet'] not in {s for s, _ in proc_of}:
@@ -555,11 +598,17 @@ def main():
                                     a_sets, aps, retry = a2, alt, f"0행 → {label} 재실행"
                                     break
                         row['retry'] = retry
+                        _t0 = time.time()
                         try:
                             t_sets, missing = timed(tm, 'tobe_sec', lambda: golden.run_tobe(ct, proc, bind_like_be(ct, proc, body, md)))
                             if missing: md.append(f"- TO-BE 인자 중 값 없음(NULL 전달): {', '.join(missing)}")
+                        except Exception as _te:
+                            # 2026-12-03 사용자 지시 '조회 5분 이상 = 오류 · 조치 대상': oracledb 상한 초과 문구(DPI-1067 … ORA-3156)는 ORA-\d{5} 에 안 걸려 ERR(미검증)로 빠졌다
+                            if query_limit.is_timeout(_te): tm['tobe_tmo'] = round(time.time() - _t0, 1)
+                            raise
                         finally:
-                            ct.rollback()
+                            try: ct.rollback()
+                            except Exception: pass  # 상한 초과 뒤 끊긴 연결 · 원래 예외를 가리지 않음
                         keys, ksrc = key_candidates(mid, sp, proc, a_sets, t_sets, cleanup)
                         rs_map = None
                         if (pair.get('rs_map') or 'ordinal') != 'ordinal':
@@ -622,8 +671,15 @@ def main():
                         # 2026-11-20 T524(SCP0028 AD-21ed1ed9 외 3행 · 호출 #47 SCM0002_GET_SHIPMENT_LOT_SIZE_POPUP 'I' · From Site 30개): AS-IS DEV MSSQL 이 상한 안에 결과를 못 냄(HYT00).
                         #   21:59 실측 From Site 'HQ07-A' 1개도 150초 초과(MI00-P 14.6초 2145행) — 후보 1175품목 × To Site 129 행마다 스칼라 함수 3개. 다시 돌려도 같은 결과라 '재실행' 이 아니다.
                         #   → 시간 초과를 표시해 분류표가 결정 목록(AS-IS 실행 시간 초과)으로 보낸다. 같은 SP 다른 인자 판정 건수를 붙인다(대체 근거 · 판정은 ERROR 유지)
+                        if tm.get('tobe_tmo') is not None:
+                            # 2026-12-03 사용자 지시 '조회 5분 이상 = 오류 판정, 조치 대상': TO-BE 조회 상한 초과 = ERR_TOBE(원장 FAIL) + query_timeout.json · 끊긴 연결은 새로 연결
+                            tb = True
+                            query_limit.record(vd, 'tobe', proc, body, tm['tobe_tmo'], 'diff_verify', em, _qt)
+                            em = f"[{query_limit.label(_qt)} {tm['tobe_tmo']}초] TO-BE PROC 가 이 인자로 상한 안에 결과를 내지 못함 · 조치 대상(PKG 조회 속도) · " + em
+                            ct = query_limit.reopen(ct, lambda: dbconn.connect('tobe', cfg), _qt)
                         if not tb and re.search(TMO_RE, em):
                             rec = ex.rec if isinstance(ex, AsisTimeoutReuse) else None
+                            if not rec: query_limit.record(vd, 'asis', sp, aps, _qt, 'diff_verify', em, _qt)
                             lim = rec.get('limit') if rec else _qt
                             same = [x for x in summary if (x.get('tobe_proc') or '').upper() == proc.upper() and x.get('verdict') in ('PASS', 'DIFF', 'ROWS_ONLY')]
                             em = f"[AS-IS 실행 시간 초과 {lim}초] AS-IS DEV DB 가 이 인자로 상한 안에 결과를 내지 못함(같은 SP 다른 인자 판정 {len(same)}건: " + ', '.join(f"#{x.get('call_no')} {x.get('verdict')}" for x in same[:6]) + ') · ' + em + (f" · 앞 실행 시간 초과 재사용({rec.get('at')})" if rec else '')
@@ -641,6 +697,9 @@ def main():
             except Exception:
                 pass
     if only:
+        moved, lost = renumber_kept(keep_rows, cur_no, {int(r.get('call_no') or 0) for r in summary})
+        if moved or lost:
+            print(f"[diff_verify] {mid}: 유지 행 번호 지금 호출 목록 기준으로 맞춤 {moved}행 · 호출 목록에 없는 행 {lost}행(note '호출 목록 바뀜')", flush=True)
         summary = sorted(keep_rows + summary, key=lambda r: int(r.get('call_no') or 0))
     sp_ = os.path.join(od, 'diff_summary.csv')
     with open(sp_, 'w', encoding='utf-8-sig', newline='') as f:

@@ -102,7 +102,11 @@ const run = async () => {
       /const bud = sweepBudget\(nscm, loadPlan\(\)\);/.test(se) && /if \(bud\.over\(\)\) \{ tried\.push\(`\$\{SWEEP_CAP_TAG\} \$\{label\} \$\{idx \+ 1\}번째부터 순회 안 함`\); return null; \}/.test(se) && /\.\.\.before\);[^\n]*\n\s*bud\.end\(\);/.test(se));
     const er = se.slice(se.indexOf('export async function ensureRows'), se.indexOf('/** 화면 안 탭(시트) 클릭'));
     const ia = er.indexOf('const hit = await tryPlan('), ib = er.indexOf('const bud = sweepBudget(nscm, plan);');
-    chk('smoke-extra: ensureRows 상한은 조건 계획 적용 뒤, 순회 단계 앞마다 확인(7곳), 대안 없음 메모 안 남김, finally end', ia > 0 && ib > ia && (er.match(/if \(bud\.over\(\)\) return (capOut\(\)|null);/g) || []).length === 7 && /\} finally \{ bud\.end\(\); \}/.test(er) && !/capOut[^\n]*none: true/.test(er)); }
+    chk('smoke-extra: ensureRows 상한은 조건 계획 적용 뒤, 순회 단계 앞마다 확인(7곳), 대안 없음 메모 안 남김, finally end', ia > 0 && ib > ia && (er.match(/if \(bud\.over\(\)\) return (capOut\(\)|null);/g) || []).length === 7 && /\} finally \{ bud\.end\(\); \}/.test(er) && !/capOut[^\n]*none: true/.test(er));
+    // 2026-12-03 20261202093226_SELF: gen-e2e 단독 콤보 순회가 60초 상한 멈춤을 '후보 전부 0행'으로 적지 않음
+    const ge = fs.readFileSync(path.join(__dirname, '..', 'gen-e2e.js'), 'utf8');
+    chk('gen-e2e: 단독 콤보 순회에 tried 를 넘기고 상한 표시가 있으면 그 문구와 남은 후보 미측정으로 적음',
+      /import \{ SWEEP_CAP_TAG \} from '\$\{path\.relative\(specs, path\.join\(__dirname, 'lib', 'condplan'\)\)/.test(ge) && /const tr: string\[\] = \[\]; const sw = await sweepCondCombos\(nscm, 1, tr\)/.test(ge) && /const cap = tr\.find\(t => t\.startsWith\(SWEEP_CAP_TAG\)\);/.test(ge) && /: cap \? cap \+ ' · 남은 후보 미측정' : '후보 전부 0행'/.test(ge) && !/sweepCondCombos\(nscm, 1\)\./.test(ge)); }
   // 실제 계획 파일(읽기만): SSP0005 가 있으면 후보가 나오는지
   const real = path.join(ROOT, 'Doc', 'verify', 'SSP0005', 'cond_plan.json');
   if (fs.existsSync(real)) { process.env.COND_PLAN_FILE = real; c = load(); const rp = c.loadPlan(); const rs = c.planSheet(rp, ['Shipment Working Day']); const rc = c.planCands(rs, 2); const rz = c.planZero(rp, rs, rs && rs.user || '', Date.parse(String(rp.at).replace(' ', 'T')) + 60_000);

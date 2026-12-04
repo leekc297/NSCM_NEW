@@ -1,0 +1,367 @@
+{
+ "changed": 29,
+ "files": [
+  {
+   "file": "tools/Harness/verify/asis_live_doc.py",
+   "old_sha256": "c82c2eeca5d372a43cfacba39f1ec0b37ea403ebd77cd7514478415f4759ed99",
+   "new_sha256": "93ad5ab58864014796e9ea502ba96b3ea11a0258d2b313ecf0c235680dcffb98",
+   "old_bytes": 9358,
+   "new_bytes": 9739,
+   "fmt_changed": {
+    "eol": [
+     "LF",
+     "CRLF"
+    ]
+   }
+  },
+  {
+   "file": "tools/Harness/verify/backlog_types.py",
+   "old_sha256": "7d7a286fc300faf917a23183ede77643ad6b0c4fd3b387da0ae4a112dc551a01",
+   "new_sha256": "358b951c327d0a8dbf13de3fd85acf2f3cc19a83d5fb1055fe70867ac3ca5c64",
+   "old_bytes": 11608,
+   "new_bytes": 11961,
+   "fmt_changed": {
+    "eol": [
+     "LF",
+     "CRLF"
+    ]
+   }
+  },
+  {
+   "file": "tools/Harness/verify/checker_regress.py",
+   "old_sha256": "44b0ca0c9b124ea81f1ce174c21a35ff6945a7d093c8574ec3ce4befcb4a2212",
+   "new_sha256": "8525948b69bb91e3d8d2e1042f1eae02e2e24b26abee91581a54f26cf7e56394",
+   "old_bytes": 8166,
+   "new_bytes": 9243,
+   "fmt_changed": {
+    "eol": [
+     "LF",
+     "CRLF"
+    ]
+   }
+  },
+  {
+   "file": "tools/Harness/verify/chkspeed_scan.py",
+   "old_sha256": "e6922f62d1b0ec4af1c99da7e8fa80aaf10d0afa27bd749d3eb7ad047497ccd6",
+   "new_sha256": "75f57ab434f39165d46846902f170f474377c7ca638260c5f95dfc995afa480a",
+   "old_bytes": 51862,
+   "new_bytes": 52828,
+   "fmt_changed": {
+    "eol": [
+     "LF",
+     "CRLF"
+    ]
+   }
+  },
+  {
+   "file": "tools/Harness/verify/dbq.py",
+   "old_sha256": "31b934d070d058b0f497b6309f6ba32bc1a4a6ae6adee6d74d72b754f409b9a5",
+   "new_sha256": "a968bd4cac3e9d598ade5bf219e04a552cc4c3a71b5ea516cc2755c24fc392df",
+   "old_bytes": 1653,
+   "new_bytes": 1868,
+   "fmt_changed": {
+    "eol": [
+     "LF",
+     "CRLF"
+    ]
+   }
+  },
+  {
+   "file": "tools/Harness/verify/display_sort_check.py",
+   "old_sha256": "dc80ec1673efe7b15ed502d86f713245db3e4a3ecb533fa3a7c451e2570c5fcc",
+   "new_sha256": "cd53f6b134f0731cf8f515181316a6f5bbeec1cdb51ffd45166630e10f6d2fa6",
+   "old_bytes": 4411,
+   "new_bytes": 4714,
+   "fmt_changed": {
+    "eol": [
+     "LF",
+     "CRLF"
+    ]
+   }
+  },
+  {
+   "file": "tools/Harness/verify/doc_proof.py",
+   "old_sha256": "b18fc6bc22f2bb54a124e70a16c521174514770fcb77184fb27cb99a341f0c56",
+   "new_sha256": "718954f6b75b049e15e48baae880162cc4056ca63cb2f976bffe0b087ad96dda",
+   "old_bytes": 13662,
+   "new_bytes": 13884,
+   "fmt_changed": {}
+  },
+  {
+   "file": "tools/Harness/verify/engine_audit.py",
+   "old_sha256": "5fb1f6dea0e8bacc981bc94c6cc4de887d69c8aee7ecd2f1e446c4e94ee50350",
+   "new_sha256": "85f1a3997d153952e7f553bd3ab8c01b7dad9b30a7041880642c599bd47fc415",
+   "old_bytes": 4513,
+   "new_bytes": 4811,
+   "fmt_changed": {
+    "eol": [
+     "LF",
+     "CRLF"
+    ]
+   }
+  },
+  {
+   "file": "tools/Harness/verify/engine_gap_cluster.py",
+   "old_sha256": "83735d99dbc55bbf1785545b9cc72ff4bfa56dc982b995d286ce689c12abf0ce",
+   "new_sha256": "d881d09e01032222686f517051d35b50199540fe457f1daba2a60f33fdfd6b97",
+   "old_bytes": 3472,
+   "new_bytes": 3747,
+   "fmt_changed": {
+    "eol": [
+     "LF",
+     "CRLF"
+    ]
+   }
+  },
+  {
+   "file": "tools/Harness/verify/engine_gap_merge.py",
+   "old_sha256": "7287c0f916cd49106366262598373e3bc9d82f8f3fc701daa8aad4aa28ea8ebf",
+   "new_sha256": "002b7cfa2ed6382bf39673b31ffaebc0b176126e2e89c71543e260b38b31ccc1",
+   "old_bytes": 3164,
+   "new_bytes": 3437,
+   "fmt_changed": {
+    "eol": [
+     "LF",
+     "CRLF"
+    ]
+   }
+  },
+  {
+   "file": "tools/Harness/verify/improve_discover.py",
+   "old_sha256": "30376e0e41b7793287721d8572913027f4691103530465a0d1df3c6c2106c7b8",
+   "new_sha256": "0161932861bfebe019b7947fb3026574f23e8a80c45f6181015238764b2e4ad5",
+   "old_bytes": 37889,
+   "new_bytes": 38644,
+   "fmt_changed": {
+    "eol": [
+     "LF",
+     "CRLF"
+    ]
+   }
+  },
+  {
+   "file": "tools/Harness/verify/ledger_diff.py",
+   "old_sha256": "5a1b565933dcc0f22812096a51bf52abb2fbd07867f38db67829fdb5e8d76242",
+   "new_sha256": "cd648b6680437d400867591bd124540942f294c58091d1d63bfcb10c9e893a53",
+   "old_bytes": 6723,
+   "new_bytes": 9295,
+   "fmt_changed": {
+    "eol": [
+     "LF",
+     "CRLF"
+    ]
+   }
+  },
+  {
+   "file": "tools/Harness/verify/llm_call.py",
+   "old_sha256": "af6823ca28835eb186cc3ae97d3d2a0530806a7976455500075d203f41483169",
+   "new_sha256": "d44ddf8235f4e0d2dcdd3c8e0c5daf3fc75853ba9e76fd40684cf4a9ef19e904",
+   "old_bytes": 18516,
+   "new_bytes": 19456,
+   "fmt_changed": {
+    "eol": [
+     "LF",
+     "CRLF"
+    ]
+   }
+  },
+  {
+   "file": "tools/Harness/verify/port_review.py",
+   "old_sha256": "5c43887aabcfb64fff1e34c6ab7c33c468ab69290e2c57cab4dd2616de5e41e8",
+   "new_sha256": "87ce85c9fd783432df9f58561956ae54a93111d92a59eca609f700c215aab226",
+   "old_bytes": 13958,
+   "new_bytes": 14395,
+   "fmt_changed": {
+    "eol": [
+     "LF",
+     "CRLF"
+    ]
+   }
+  },
+  {
+   "file": "tools/Harness/verify/proof_backlog.py",
+   "old_sha256": "2cbe6a29b7e9b653bfc7274226fe42610ee023a9c404ec794f27fa8387a447eb",
+   "new_sha256": "99514f7b0cbe1b7ac5bf3073da5c24c6f4fa2844e22a986e8707a663b28b054f",
+   "old_bytes": 18660,
+   "new_bytes": 19118,
+   "fmt_changed": {
+    "eol": [
+     "LF",
+     "CRLF"
+    ]
+   }
+  },
+  {
+   "file": "tools/Harness/verify/repair_close.py",
+   "old_sha256": "749d9d55ca0e9313f24184e4bf8f97c9166dcb3da117f4af98888b056fc1a644",
+   "new_sha256": "16b46bf70e833a6fa7971a17013544564fd7aea0b5b23999ae1ffe85fe572cec",
+   "old_bytes": 14229,
+   "new_bytes": 14451,
+   "fmt_changed": {}
+  },
+  {
+   "file": "tools/Harness/verify/repair_plan.py",
+   "old_sha256": "13e053f6fc379dc626cac51086c9174b15878e2e1eda2f1fabd6173a6548a99b",
+   "new_sha256": "ecdc27f64db5be101e469db7a6b9bd7a602b75075e607b97ba3258c579b227e0",
+   "old_bytes": 4450,
+   "new_bytes": 4735,
+   "fmt_changed": {
+    "eol": [
+     "LF",
+     "CRLF"
+    ]
+   }
+  },
+  {
+   "file": "tools/Harness/verify/row_probe.py",
+   "old_sha256": "bc2ed09fa2e64d44a63d1d742f72bec51f52622a04701765199e9ba64691a2cf",
+   "new_sha256": "fd2dc17addb3b93045f40b236590774dd2d153a1a5527520cff6beb76b5220f8",
+   "old_bytes": 5379,
+   "new_bytes": 5704,
+   "fmt_changed": {
+    "eol": [
+     "LF",
+     "CRLF"
+    ]
+   }
+  },
+  {
+   "file": "tools/Harness/verify/run_docs_batch.py",
+   "old_sha256": "3795431554e0f050cd7fbbeb3126ba0e1db06d733bd1ed9a981e27e96194b059",
+   "new_sha256": "67431a8e30ff94bb16be0e6c9693caa0e282712af4c6dbe4d8b75947fef62b55",
+   "old_bytes": 3937,
+   "new_bytes": 4159,
+   "fmt_changed": {}
+  },
+  {
+   "file": "tools/Harness/verify/set_auto_improve_scope.py",
+   "old_sha256": "cd02ee0d9a9cbac380cc475810e1f4121e6de013714ccd31a6ecc2bc49de5680",
+   "new_sha256": "4a70165dff6e7e210b0a8c25f51ed666bb59899204e6a9ce9b48d24d3fa86bed",
+   "old_bytes": 6019,
+   "new_bytes": 6410,
+   "fmt_changed": {
+    "eol": [
+     "LF",
+     "CRLF"
+    ]
+   }
+  },
+  {
+   "file": "tools/Harness/verify/set_harness_flag.py",
+   "old_sha256": "eb36c95ec6b513101bcd9e1d123c3719508bd59784f006c1485e172e2dc5ad4f",
+   "new_sha256": "1c046a9bf9940049da60b9cc49516a1b5ea025318e59f95f312681dbd8ce8d0d",
+   "old_bytes": 7365,
+   "new_bytes": 7804,
+   "fmt_changed": {
+    "eol": [
+     "LF",
+     "CRLF"
+    ]
+   }
+  },
+  {
+   "file": "tools/Harness/verify/set_llm_review.py",
+   "old_sha256": "3b2f563f3af8edc159b2c32f966408ea57563216df24d448424a3f85198f2e67",
+   "new_sha256": "2c418f246d7e5c2118248efa120c0335ab3579a1f9ba5fd881fed3d382f56dee",
+   "old_bytes": 5102,
+   "new_bytes": 5479,
+   "fmt_changed": {
+    "eol": [
+     "LF",
+     "CRLF"
+    ]
+   }
+  },
+  {
+   "file": "tools/Harness/verify/set_scope.py",
+   "old_sha256": "c5db033fc724f46077ccf93501b67d167376d97f8e81bfe068eaa7a760e31d78",
+   "new_sha256": "c7affd7976d3ccc0f661a19284732dc113ddf2201c9ff3e8a9c6e8414f057e1d",
+   "old_bytes": 10629,
+   "new_bytes": 11315,
+   "fmt_changed": {
+    "eol": [
+     "LF",
+     "CRLF"
+    ]
+   }
+  },
+  {
+   "file": "tools/Harness/verify/set_vmo_rerun.py",
+   "old_sha256": "373fa2c19867e24791b3e7c2da300a4cbaec21de6c2ae40eea32f9d0f7789dcb",
+   "new_sha256": "297ed0a48258597957f54c2d0052f1d76f543270d5cd13a29d6573169bbc247b",
+   "old_bytes": 5751,
+   "new_bytes": 6141,
+   "fmt_changed": {
+    "eol": [
+     "LF",
+     "CRLF"
+    ]
+   }
+  },
+  {
+   "file": "tools/Harness/verify/snap_parallel.py",
+   "old_sha256": "9955091218ec4dac62fb0a3110c60c3248463b2e130cacabafe7509526183914",
+   "new_sha256": "31cbd297c610f9c4fc79702b2be57cd942bc85eec5319c8cda6318bab2241658",
+   "old_bytes": 3175,
+   "new_bytes": 3448,
+   "fmt_changed": {
+    "eol": [
+     "LF",
+     "CRLF"
+    ]
+   }
+  },
+  {
+   "file": "tools/Harness/verify/sp_dml_check.py",
+   "old_sha256": "8d7323a033732c515f3d82d9631fa8383662e0aeb1eaa59decb56f002625dd50",
+   "new_sha256": "a0d4689aef9cafc8c84515b15085d6558c35088355348595291e7f948b96cdad",
+   "old_bytes": 8083,
+   "new_bytes": 8434,
+   "fmt_changed": {
+    "eol": [
+     "LF",
+     "CRLF"
+    ]
+   }
+  },
+  {
+   "file": "tools/Harness/verify/static_gate.py",
+   "old_sha256": "3b8fda82a264148abbc9eb641e5f58fbe845ebfc89ba32f77b8040567459c183",
+   "new_sha256": "b3a2e96985f7b408e3cbbc0f9fb9f0ffb22cef210126bacf416ea85db10639b5",
+   "old_bytes": 5707,
+   "new_bytes": 5986,
+   "fmt_changed": {
+    "eol": [
+     "LF",
+     "CRLF"
+    ]
+   }
+  },
+  {
+   "file": "tools/Harness/verify/toolhealth_scan.py",
+   "old_sha256": "8a86c626ec78f096f6eb5eb8a9f39e771cea5bf5193edcbcbaaa502743f0b41f",
+   "new_sha256": "1341a3ae764a0afc54aa014c34515d1e5122c5f5037fd4ec77c2cc478bf9e38e",
+   "old_bytes": 36074,
+   "new_bytes": 36987,
+   "fmt_changed": {
+    "eol": [
+     "LF",
+     "CRLF"
+    ]
+   }
+  },
+  {
+   "file": "tools/Harness/verify/weaken_check.py",
+   "old_sha256": "68cc81da32a86f06d93e9991083e29ace3a366cef29abc4d0fd808b49e1f5678",
+   "new_sha256": "92030eb54d05a8c8fb6e7cacfe878130f70db0e3a42a0ff0ca9223775a061045",
+   "old_bytes": 5956,
+   "new_bytes": 6271,
+   "fmt_changed": {
+    "eol": [
+     "LF",
+     "CRLF"
+    ]
+   }
+  }
+ ]
+}

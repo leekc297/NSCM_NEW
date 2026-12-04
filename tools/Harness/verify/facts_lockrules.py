@@ -48,7 +48,11 @@ SKIP_COVER_LINES = 80
 #   '칸 + 변수 + 1' 이므로 변수가 -1 이어도 시작은 같은 칸이고 -2 이하부터 고정 칸에 닿음
 NONNEG_COLS = {('DMF0045', 'SHIP_FROZEN'): {
     'sp': 'dbo.DMF0045_GET_SHIPMENT_REQUEST', 'rx': r'ISNULL\(\s*FZ\.SHIP_FROZEN\s*,\s*0\s*\)\s*AS\s+SHIP_FROZEN',
-    'basis': '2026-11-30 22:40 AS-IS 개발 DB SCM_MST_SITE VALID_YN=Y 2,723행(int) 음수 0행, CHECK 제약 없음'}}
+    'basis': '2026-11-30 22:40 AS-IS 개발 DB SCM_MST_SITE VALID_YN=Y 2,723행(int) 음수 0행, CHECK 제약 없음'},
+    # 2026-12-03 VMO 20261203042219_SELF: SSP0046_ShipmentRequest.cs EditButton:563·574 = DMF0045 EditButton 과 같은 코드(iStartCol + SHIP_FROZEN + 1)
+    ('SSP0046', 'SHIP_FROZEN'): {
+    'sp': 'dbo.SSP0046_GET_SHIPMENT_REQUEST', 'rx': r'FN_GET_ANL_SHIP_FROZEN_DAY_CNT\]?\(.*\bAS\s+SHIP_FROZEN',
+    'basis': 'SP :1904 함수 반환, FN_GET_ANL_SHIP_FROZEN_DAY_CNT.sql:21~53 W 구간 >= 1, 그 밖 SCM_MST_SITE.SHIP_FROZEN(DMF0045 basis 음수 0행) 또는 0'}}
 
 
 def nonneg_cols(sid, root=None):
@@ -71,6 +75,45 @@ def nonneg_cols(sid, root=None):
 # (ds.Tables[n].Rows[ds.Tables[n].Rows.Count - 1]["COL"].ToString() != "" · 3번째 묶음이 잡히면 같은 가드 안 바인딩 경로만 TRUE)
 RX_DATA_EXISTS = re.compile(r'RAW\(\s*(\w+)\.Tables\[(\d+)\](?:\.Rows\.Count\s*>\s*0|\s*!=\s*null|(\.Rows\[\s*\1\.Tables\[\2\]\.Rows\.Count\s*-\s*1\s*\]\[\s*"\w+"\s*\]\.ToString\(\)\s*!=\s*(?:""|[Ss]tring\.Empty)))\s*\)')
 _FW_CONST = None
+
+
+# 2026-12-03 VMO 20261201183138_SELF(SSP0020 FindData_Main:307 'if (dsBinding.Tables[1].Rows.Count > 0 && isReLoad == false)'):
+#   메서드 bool 매개변수(기본값 상수)를 그 기본값과 비교한 원자. 인자 없이 부르는 호출이 원문에 있고(조회 경로 · SSP0020 cs:116·750·894 FindData_Main())
+#   잠금이 같은 가드 안 바인딩 뒤에 있으면(바인딩된 행은 이 가드가 참일 때만 생김) 기본값으로 평가해 참이면 TRUE 로 접는다. 거짓이면 그대로 둔다(다른 경로 인자 미확인)
+_RX_PARAM_ATOM = re.compile(r'RAW\(\s*(!?)\s*(\w+)\s*(?:(==|!=)\s*(true|false)\s*)?\)')
+
+
+def method_bool_defaults(src_text, method):
+    """원문에서 메서드 선언의 bool 매개변수 기본값 {이름: True/False} · 인자 없는 호출 수. 선언이 없거나 2개 이상이면 ({}, 0)"""
+    decl = [m_ for m_ in re.finditer(r'(?:^|\n)[ \t]*(?:(?:private|public|protected|internal|static|async|override|virtual)\s+)*[\w<>\[\],.]+\s+' + re.escape(method) + r'\s*\(([^)]*)\)\s*(?=\{|\n)', src_text)]
+    if len(decl) != 1:
+        return {}, 0
+    ps = {}
+    for p_ in decl[0].group(1).split(','):
+        mp = re.fullmatch(r'\s*bool\s+(\w+)\s*=\s*(true|false)\s*', p_)
+        if mp:
+            ps[mp.group(1)] = mp.group(2) == 'true'
+    calls = len(re.findall(r'(?<![\w.])' + re.escape(method) + r'\s*\(\s*\)', src_text))
+    return ps, calls
+
+
+def param_default_fold(cond, defaults, calls):
+    """RAW(p == false) · RAW(!p) · RAW(p) · RAW(p != true) 원자 중 p 가 기본값 매개변수이고 인자 없는 호출이 있으면 기본값으로 평가 · 참인 원자만 TRUE"""
+    if not cond or 'RAW(' not in cond or not defaults or calls < 1:
+        return cond
+
+    def f(mm):
+        neg, p, op, lit = mm.group(1), mm.group(2), mm.group(3), mm.group(4)
+        if p not in defaults or (neg and op):
+            return mm.group(0)
+        v = defaults[p]
+        if op:
+            v = (v == (lit == 'true')) if op == '==' else (v != (lit == 'true'))
+        elif neg:
+            v = not v
+        return 'TRUE' if v else mm.group(0)
+    new = _RX_PARAM_ATOM.sub(f, cond)
+    return cond if new == cond else spec_sheet(new, None)
 
 
 def fw_consts():
@@ -224,6 +267,17 @@ def lock_sig(api, argc):
     return None
 
 
+def title_digits(titles):
+    """VMO 20261201181728_SELF_2: 제목 SP 저장 결과 행 묶음(메인 시트) → {접두: 숫자 자릿수 집합}. 칸 이름이 '접두_숫자' 인 것만(M_20261001 → M_: {8} · DMF0020_GET_SPREAD_TITLE.csv M_ 28행, W_ 140행)"""
+    out = {}
+    for rows in titles or []:
+        for r in rows:
+            m = re.fullmatch(r'([A-Za-z]+_)(\d+)', (r.get('COLUMN_NAME') or '').strip())
+            if m:
+                out.setdefault(m.group(1).upper(), set()).add(len(m.group(2)))
+    return out
+
+
 def read_csv(p):
     if not os.path.exists(p):
         return []
@@ -241,6 +295,8 @@ class Resolver:
         self.unresolved = []
         self.control = ''  # 지금 해석 중인 잠금의 스프레드 컨트롤(siMain·siExcept) — 시트/컨트롤 상태 가드를 접는 기준
         self.line = 0      # 지금 해석 중인 문장 줄(불리언 플래그 변수는 그 앞의 대입만)
+        # VMO 20261201181728_SELF_2: 기간 칸 접두 → 숫자 자릿수 집합(제목 SP 저장 결과 Doc/asisfacts/db/grid · main 이 채움). 1종인 접두만 NUM 원자에 씀
+        self.title_digits = {}
         # T542(2026-11-25 SCP0005 FACT-c0e149fc): `string action = siMain.GetText(i, 0);`(cs:1285) 의 0번 칸 = 행 상태 칸(CRUD_TYPE).
         #   근거 = 시트 머리를 메타로 만드는 SetSheetHeaderColumn(si, n)·CreateSheetHeaderColumn 이 InitSheet(ColumnCount=0) 바로 뒤 AddActionTextBox 로
         #   StringAction 칸을 첫 칸으로 넣는다(SpreadInfo.cs:1350~1351 · 1852~1855 · 3765). 이 호출이 없는 화면은 0번 칸을 풀지 않는다
@@ -444,6 +500,48 @@ class Resolver:
         lo, hi = self.spans.get(key, (0, 0))
         return [(i, self.lines[i - 1]) for i in range(max(lo, 1), min(hi, len(self.lines)) + 1)]
 
+    def switched_before_check(self, key, cond):
+        """VMO 20261203042219_SELF_2: 메서드 안에서 검사식 cond 가 있는 줄(지금 문장 줄 이하 중 마지막, 줄 정보 없으면 첫 줄) 앞에
+        주석 뺀 '<ctl>.SwitchLock()'(인자 없음) 호출이 있는가(DMF0045 EditButton:444 → :453)"""
+        sq_ = re.sub(r'\s+', '', cond)
+        ml_ = [(i, t.split('//')[0]) for i, t in self.method_lines(key)]
+        hits_ = [i for i, t in ml_ if sq_ in re.sub(r'\s+', '', t)]
+        if not hits_:
+            return False
+        upto_ = [i for i in hits_ if not self.line or i <= self.line]
+        ck_ = (upto_[-1] if self.line else upto_[0]) if upto_ else hits_[0]
+        return any(re.search(r'\b[\w.]+\.SwitchLock\(\s*\)', t) for i, t in ml_ if i < ck_)
+
+    def added_row_check(self, key, cond, ctl):
+        """VMO 20261203042220_SELF: 검사식 cond('<ctl>.GetMaxRowIndex() > 0')가 추가된 행을 다루는 자리에 있는가.
+        GetMaxRowIndex() = sv.RowCount - 1(SpreadInfo.cs:6670~6673). 검사는 조회 행이 있을 때만 재므로(T264 ①) 조회 행 1개 이상 + 추가 행 1개 = RowCount >= 2 라 참.
+        ① 메서드 안 검사 줄 앞에 주석 뺀 '<ctl>.Insert(' 호출이 있음(DMF0045 InsertRow:988 → :1013 · SSP0046 InsertRow:1005 → :1029)
+        ② 검사 줄을 감싸는 if, else if 조건에 'GetText(<행>, <ctl>.GetColumnIndex(CAppSetting.StringAction)) == CAppSetting.StringI' 가 && 절로 있음
+           (DMF0003_1_MktFcst.cs EditButton:1242 → :1245 · DMF0003_MktFcst.cs :1136 → :1139). || 가 섞이거나 '!' 로 부정한 조건, else 쪽은 아님"""
+        sq_ = re.sub(r'\s+', '', cond)
+        ml_ = [(i, t.split('//')[0]) for i, t in self.method_lines(key)]
+        hits_ = [i for i, t in ml_ if sq_ in re.sub(r'\s+', '', t)]
+        if not hits_:
+            return False
+        upto_ = [i for i in hits_ if not self.line or i <= self.line]
+        ck_ = (upto_[-1] if self.line else upto_[0]) if upto_ else hits_[0]
+        rxi_ = re.compile(r'(?<![\w.])' + re.escape(ctl) + r'\.Insert\(')
+        if any(rxi_.search(t) for i, t in ml_ if i < ck_):
+            return True
+        rxs_ = re.compile(r'(?:[\w.]+\.)?GetText\(\s*\w+\s*,\s*' + re.escape(ctl)
+                          + r'\.GetColumnIndex\(\s*CAppSetting\.StringAction\s*\)\s*\)\s*==\s*CAppSetting\.StringI')
+
+        def bare_(p):
+            p = p.strip()
+            while p.startswith('(') and p.endswith(')') and self._balanced(p[1:-1]):
+                p = p[1:-1].strip()
+            return p
+        for g_ in self.source_guard(key, ck_).split('▸'):
+            mg_ = re.fullmatch(r'\s*(?:if|else if)\s*\((.*)\)\s*', g_, re.S)
+            if mg_ and '||' not in mg_.group(1) and any(rxs_.fullmatch(bare_(p)) for p in self._split(mg_.group(1), '&&')):
+                return True
+        return False
+
     def skip_cover(self, key, v, ln_, ex_):
         """2026-11-27 T686(DMF0003 EditButton:1334 'iStartCol = iResultCol2' · 바로 앞 :1308 'LockRange(iRow, iStartCol, iRow, iResultCol2, true)'):
         시작 변수 v 를 w 로 옮기는 대입(ln_ 줄) 앞, 같은 블록 SKIP_COVER_LINES 줄 안에서 옮기기 전 구간 [v, w] 를 이미 잠갔는가(true).
@@ -639,20 +737,303 @@ class Resolver:
                 out.append((i, m.group(1).strip() if m.group(2) else None))
         return out
 
-    def week_monday_lock(self, key, v, ctl, c):
-        """T746: 변수 v 가 당일 주 월요일(yyyyMMdd)이고 잠금 문장이 ctl.LockColumn(c, c, …) 인가(DMF0003_MktFcst.cs:953~954 · 969).
-        v·월요일 변수 대입이 메서드에 1개씩이고 순서가 월요일 → v → 잠금일 때만.
-        VMO 20261201013017_SELF: ctl.LockRange(r, c, r, c, true|false) 한 칸 잠금도 인정(SpreadInfo.cs:7056~7065 = 그 칸 Locked · DMF0003_MktFcst.cs:2960·2989). LockColumn2·LockRange2·범위 LockRange 는 종전대로 아님"""
+    def switch_case(self, key, name, vals):
+        """VMO 20261202064324_SELF(DMF0082_FcstNPrice_Mgmt.cs:9211 string sMeasure = string.Empty · :9218 sMeasure = siMain.GetValue(iRow, …GetColumnIndex(DefColumns.Measure)).ToString() · :9258 switch (sMeasure)):
+        가드 조각 'switch (name) case "v1": case "v2":' → COL(X)=="v1" || COL(X)=="v2"(case 는 상수 일치 · 묶인 case 는 OR).
+        name 의 메서드 안 대입에서 빈 값 초기화("" · string.Empty)를 뺀 대입식이 1종이고 여러 줄 · ref · out 이 아니며, origin 결과가 ToUpper 없는 COL(이름) 전체일 때만. 그 밖은 ''"""
+        real = [e for _, e in self.assigns(key, name) if e is None or e.strip() not in ('""', 'string.Empty', 'String.Empty')]
+        if not real or any(e is None for e in real) or len(set(real)) != 1:
+            return ''
+        kind, L, up = self.origin(key, real[0])
+        if kind != 'COL' or up or not re.fullmatch(r'COL\(\w+\)', L) or L == 'COL(SELF)':
+            return ''
+        return ' || '.join(f'{L}=="{v}"' for v in vals)
+
+    def lock_stmt(self):
+        """VMO 20261201181728_SELF_2: 지금 잠금 문장(self.line) → (컨트롤, 함수, 인자 목록) 또는 None. 인자는 짝 맞는 괄호 안 최상위 쉼표로 나눔"""
         st = self.lines[self.line - 1].split('//')[0] if 0 < self.line <= len(self.lines) else ''
-        c_ = re.escape(c)
-        if not re.search(r'(?<![\w.])' + re.escape(ctl) + r'\.(?:LockColumn\(\s*' + c_ + r'\s*,\s*' + c_ + r'\s*,'
-                         r'|LockRange\(\s*(\w+)\s*,\s*' + c_ + r'\s*,\s*\1\s*,\s*' + c_ + r'\s*,\s*(?:true|false)\s*\))', st):
+        m = re.search(r'(?<![\w.])(\w+)\.(Lock(?:Column|Range)\d?)\(', st)
+        if not m:
+            return None
+        d, cur, args = 1, '', []
+        for ch in st[m.end():]:
+            if ch == '(':
+                d += 1
+            elif ch == ')':
+                d -= 1
+                if d == 0:
+                    args.append(cur.strip())
+                    return (m.group(1), m.group(2), [x for x in args if x != ''] if args == [''] else args)
+            if ch == ',' and d == 1:
+                args.append(cur.strip()); cur = ''
+            else:
+                cur += ch
+        return None
+
+    def colpos_range_guard(self, a):
+        """VMO 20261202064323_SELF_2: 원자 a 가 'X.GetColumnIndex(A) > X.GetColumnIndex(B) + 1' 이고 지금 잠금 문장이 같은 X 의
+        LockRange/LockRange2(r, X.GetColumnIndex(B) + 1, r, X.GetColumnIndex(A) - 1, …) 이며 own_if 가 돌려준 바로 바깥 if 조건(|| 없음)의 && 절에 a 가 있으면 True.
+        비교는 공백을 뺀 글자로 함(DMF0049_Sales_ETC_Reports.cs:417~419 · 1066~1068)"""
+        ns = lambda s: re.sub(r'\s+', '', s or '')
+        m = re.fullmatch(r'(\w+)\.GetColumnIndex\(([^()]+)\)>\1\.GetColumnIndex\(([^()]+)\)\+1', ns(a))
+        if not m or not self.line:
             return False
+        ls = self.lock_stmt()
+        if not ls or ls[0] != m.group(1) or ls[1] not in ('LockRange', 'LockRange2') or len(ls[2]) < 5:
+            return False
+        r1, c1, r2, c2 = (ns(x) for x in ls[2][:4])
+        x_, A_, B_ = m.groups()
+        if r1 != r2 or c1 != f'{x_}.GetColumnIndex({B_})+1' or c2 != f'{x_}.GetColumnIndex({A_})-1':
+            return False
+        cond, _k = own_if(self.lines, self.line)
+        if not cond or '||' in cond:
+            return False
+        parts, d, cur = [], 0, ''
+        s = cond
+        i = 0
+        while i < len(s):
+            ch = s[i]
+            d += (ch == '(') - (ch == ')')
+            if d == 0 and s.startswith('&&', i):
+                parts.append(cur); cur = ''; i += 2; continue
+            cur += ch; i += 1
+        parts.append(cur)
+        def strip_par(t):
+            t = t.strip()
+            while t.startswith('(') and t.endswith(')') and self._balanced(t[1:-1]):
+                t = t[1:-1].strip()
+            return ns(t)
+        return ns(a) in [strip_par(p) for p in parts]
+
+    def locks_one_col(self, c, ctl=None):
+        """VMO 20261201181728_SELF_2: 지금 잠금 문장이 칸 c 한 칸만 잠그는가(lock_sig 의 칸 인자가 모두 c · ctl 을 주면 컨트롤도 같아야 함).
+        근거 SpreadInfo.cs:6921~6940 LockColumn(c1, c2, pLock) = Columns[c1, c2] · 6977~6987 LockColumn2(c1, c2, pLock) = Columns[c1, c2].Locked ·
+        7056~7065 LockRange · 7072~7079 LockRange2(r1, c1, r2, c2, pLock) = Cells[r1, c1, r2, c2].Locked.
+        LockRange·LockRange2 = 5인자, 행 인자 두 개가 같은 변수, 잠금 여부가 true·false 글자일 때만(행 변수가 다르면 아님).
+        LockColumn = 3·4인자(종전 T746 정규식과 같음). LockColumn2 = 3인자이고 잠금 여부 true 일 때만(VMO 20261203051830_SELF 종전 유지 · 4인자 6998~7020 은 아님).
+        LockRange 6인자 이상 · LockRange3 은 아님"""
+        ls = self.lock_stmt()
+        if not ls:
+            return False
+        ctl_, api, args = ls
+        if ctl and ctl_ != ctl:
+            return False
+        if len(args) not in {'LockColumn': (3, 4), 'LockColumn2': (3,), 'LockRange': (5,), 'LockRange2': (5,)}.get(api, ()):
+            return False
+        sig = lock_sig(api, len(args))
+        if not sig or any(args[i] != c for i in sig[0]):
+            return False
+        if api == 'LockColumn2':
+            return args[sig[1]] == 'true'
+        if api.startswith('LockRange'):
+            return bool(re.fullmatch(r'\w+', args[0])) and args[0] == args[2] and args[sig[1]] in ('true', 'false')
+        return True
+
+    def weekmon_var(self, key, v):
+        """T746: 변수 v 가 당일 주 월요일(yyyyMMdd)인가. v·월요일 변수 대입이 메서드에 1개씩이고 순서가 월요일 → v → 잠금일 때만(DMF0003_MktFcst.cs:953~954)"""
         vs = self.assigns(key, v)
         mv = re.fullmatch(r'(\w+)\.ToString\(\s*"yyyyMMdd"\s*\)', vs[0][1] or '') if len(vs) == 1 and vs[0][0] < self.line else None
         ds = self.assigns(key, mv.group(1)) if mv else []
         return len(ds) == 1 and ds[0][0] < vs[0][0] and bool(re.fullmatch(
             r'DateTime\.Today\.AddDays\(\s*Convert\.ToInt32\(\s*DayOfWeek\.Monday\s*\)\s*-\s*Convert\.ToInt32\(\s*DateTime\.Today\.DayOfWeek\s*\)\s*\)', ds[0][1] or ''))
+
+    def week_monday_lock(self, key, v, ctl, c):
+        """T746: 변수 v 가 당일 주 월요일(yyyyMMdd)이고 잠금 문장이 ctl 의 칸 c 한 칸 잠금인가(DMF0003_MktFcst.cs:953~954 · 969).
+        VMO 20261201013017_SELF: 한 칸 LockRange(DMF0003_MktFcst.cs:2960·2989). VMO 20261203051830_SELF: LockColumn2(c, c, true)(DMF0020_SalesFuturePrice.cs:1002).
+        VMO 20261201181728_SELF_2: 칸 판정을 locks_one_col 1개로 모음. LockColumn2 3인자 · LockRange2 5인자 한 칸도 DATE·MONTH 두 분기에서 같게 인정(SpreadInfo.cs:6977~6987, 7072~7079)"""
+        return self.locks_one_col(c, ctl) and self.weekmon_var(key, v)
+
+    def one_assign(self, key, name):
+        """VMO 20261201181728_SELF_2: 잠금 문장 앞의 대입 (줄, 식) 1개. 메서드 안 대입이 1개, 또는 '형 name = string.Empty(또는 "")' 선언 뒤 같은 블록 안 대입 1개(SSP0060 EditButton:2760·2771 sConfirmDay)일 때만.
+        ref·out 전달, 여러 줄 식, 잠금 뒤 대입, 그 밖 2개 이상은 None"""
+        al = self.assigns(key, name)
+        if not al or any(ex is None for _, ex in al) or any(i >= self.line for i, _ in al):
+            return None
+        if len(al) == 1:
+            return al[0]
+        if len(al) != 2 or not re.fullmatch(r'string\.Empty|""', al[0][1]):
+            return None
+        ml = dict(self.method_lines(key))
+        if not re.match(r'^\s*(?:string|var)\s+' + re.escape(name) + r'\s*=', ml.get(al[0][0], '')):
+            return None
+        d = 0
+        for i in range(al[0][0] + 1, al[1][0] + 1):
+            t = (ml.get(i) or '').split('//')[0]
+            d += t.count('{') - t.count('}')
+            if d < 0:  # 선언 블록을 벗어난 뒤의 대입
+                return None
+        return al[1]
+
+    def search_param(self, key, w):
+        """T738: 변수 w 가 조회조건 값(GetCheckedListValue)이면 조회 파라미터 이름(p_ 뗌), 아니면 ''.
+        조회 파라미터 = 같은 파일에서 그 컨트롤 값을 GetCheckedListValue 로 담은 p_ 변수를 같은 이름으로 Parameters["p_x"] 에 싣는 이름(1종일 때만)"""
+        lc_ = self.local_ctrl(key, w)
+        if not lc_ or lc_[1] != 'CHECKED':
+            return ''
+        rx_v = re.compile(r'(?<![\w.])(p_\w+)\s*=(?!=)\s*CString\.GetCheckedListValue\(\s*\w+\s*,\s*' + re.escape(lc_[0]) + r'\.ControlValues\b')
+        code = [ln.split('//')[0] for ln in self.lines]
+        pv = {m.group(1) for s in code for m in rx_v.finditer(s)}
+        names = {m.group(1) for s in code for m in re.finditer(r'\.Parameters\[\s*"(p_\w+)"\s*\]\s*=(?!=)\s*(\w+)\s*;', s) if m.group(1) == m.group(2) and m.group(1) in pv}
+        return names.pop()[2:] if len(names) == 1 else ''
+
+    def checked_param(self, ctl):
+        """T831: 체크박스 ctl 의 값을 실은 조회 파라미터 → (키(p_ 뗌), 켜짐 값, 꺼짐 값) 또는 None.
+        같은 파일 주석 뗀 줄에서 ctl.Checked 를 쓰는 Parameters["p_x"] 대입이 1종이고 모양이
+        Parameters["p_x"] = (ctl.Checked == true) ? "값1" : "값2"; 일 때만(DMF0043_Contribute_Main.cs:294)"""
+        rx_any = re.compile(r'\.Parameters\[\s*"p_\w+"\s*\]\s*=(?!=)[^;]*(?:(?<![\w.])|(?<=this\.))' + re.escape(ctl) + r'\.Checked\b')
+        rx_ok = re.compile(r'\.Parameters\[\s*"p_(\w+)"\s*\]\s*=(?!=)\s*\(\s*(?:this\.)?' + re.escape(ctl)
+                           + r'\.Checked\s*==\s*true\s*\)\s*\?\s*"([^"]*)"\s*:\s*"([^"]*)"\s*;')
+        code = [ln.split('//')[0] for ln in self.lines]
+        hits = [s for s in code if rx_any.search(s)]
+        found = set()
+        for s in hits:
+            m = rx_ok.search(s)
+            if not m:
+                return None  # 삼항 모양이 다른 대입이 있음
+            found.add(m.groups())
+        return found.pop() if len(found) == 1 else None
+
+    def guard_prefix(self, key, base):
+        """잠금 문장 가드에서 base(칸 이름 식)의 접두 검사 'base.IndexOf("P_") == 0' 이 && 로만 묶인 if 조각에 있으면 P_, 아니면 ''(else of · || · ! 조각은 근거 아님)"""
+        g = self.guard_of_line.get((key[0], key[1], self.line), '') or self.source_guard(key, self.line)
+        rx = re.compile(r'(?<![\w.])' + re.escape(base) + r'\.IndexOf\(\s*"([A-Za-z0-9]+_)"\s*\)\s*==\s*0')
+        found = set()
+        for seg in (g or '').split('▸'):
+            seg = seg.strip()
+            if not seg.startswith('if') or '||' in seg or '!' in re.sub(r'!=', '', seg):
+                continue
+            found |= set(rx.findall(seg))
+        return found.pop() if len(found) == 1 else ''
+
+    def period_side(self, key, e, depth=0, at=0):
+        """VMO 20261201181728_SELF_2: 기간 비교 한 변의 출처 → (출처, 접두, 자릿수, 자른 범위) 또는 None.
+        출처 SELF = 잠그는 칸 이름(GetColumnTag(c) · 잠금 칸 Tag 를 담은 변수 · Replace("P_", "") · Substring 포함) · WEEKMON = 이번 주 월요일 yyyyMMdd ·
+        YEAR = 오늘의 해(DateTime.Now.Year) · SRCH(키) = 조회 요청 날짜 · COL(X) = 같은 행 칸 값.
+        자릿수 = 날짜 함수(GetDateFromYYYYMMDD) 8 · 자른 범위 길이 · 접두 칸의 제목 SP 자릿수(1종일 때만) · WEEKMON 8 · YEAR 4. 모르면 None.
+        대입 2개 이상 · ref · out · GetColumnTag(c + 1) · GetColumnTag(e.Column) · 목록 원소 · 조회 결과 값은 None(종전 RAW)"""
+        e = e.strip()
+        while e.startswith('(') and e.endswith(')') and self._balanced(e[1:-1]):
+            e = e[1:-1].strip()
+        if depth > 4 or not e:
+            return None
+        m = re.fullmatch(r'CString\.GetDateFromYYYYMMDD\((.+)\)', e)
+        if m and self._balanced(m.group(1)):
+            s = self.period_side(key, m.group(1), depth + 1, at)
+            if not s or (s[2] is not None and s[2] != 8):
+                return None
+            return (s[0], s[1], 8, s[3])
+        m = re.fullmatch(r'(?:int\.Parse|Int32\.Parse|Convert\.ToInt32)\((.+)\)', e)
+        if m and self._balanced(m.group(1)):
+            return self.period_side(key, m.group(1), depth + 1, at)
+        m = re.fullmatch(r'(.+)\.ToString\(\)', e)
+        if m and self._balanced(m.group(1)) and not re.search(r'GetValue\(', m.group(1)):
+            return self.period_side(key, m.group(1), depth + 1, at)
+        if re.fullmatch(r'DateTime\.(?:Now|Today)\.Year', e):
+            return ('YEAR', '', 4, None)
+        # 자르기·접두 떼기 1개
+        base, op = e, None
+        m = re.fullmatch(r'(.+?)\.Replace\(\s*"([A-Za-z0-9]+_)"\s*,\s*""\s*\)', e)
+        if m:
+            base, op = m.group(1), ('REP', m.group(2))
+        else:
+            m = re.fullmatch(r'(.+?)\.Substring\(\s*(\d+)\s*,\s*(\d+)\s*\)', e)
+            if m:
+                base, op = m.group(1), ('CUT', int(m.group(2)), int(m.group(2)) + int(m.group(3)))
+            else:
+                m = re.fullmatch(r'(\w+)\.Substring\(\s*(\d+)\s*,\s*(\w+)\.Length\s*-\s*(\d+)\s*\)', e)
+                if m and m.group(1) == m.group(3) and m.group(2) == m.group(4):
+                    base, op = m.group(1), ('CUT', int(m.group(2)), None)
+                elif m:
+                    return None
+        if op and not self._balanced(base):
+            return None
+        # 잠그는 칸 이름
+        mt = re.fullmatch(r'(?:(\w+)\.)?GetColumnTag\(\s*(\w+)\s*\)', base)
+        is_self = bool(mt and self.locks_one_col(mt.group(2), mt.group(1)))
+        if not is_self and re.fullmatch(r'\w+', base) and self.var_tag_is_locked_col(key, base):
+            # 칸 이름을 자른 대입(at) 뒤 잠금 전에 칸 이름 변수를 다시 대입하면 아님(T738 date_search_param 과 같음)
+            is_self = not (at and any(at < i_ < self.line for i_, _ in self.assigns(key, base)))
+            # 칸 이름 변수의 칸 번호(Columns[j].Tag · GetColumnTag(j))도 한 칸 잠금(locks_one_col)일 때만. var_tag_is_locked_col 자체는 종전대로 둠
+            lt_ = [ex_ for i_, ex_ in self.var_defs(key, base) if i_ < self.line]
+            mj_ = re.search(r'(?:Columns\[\s*(\w+)\s*\]\.Tag|GetColumnTag\(\s*(\w+)\s*\))', lt_[-1] if lt_ else '')
+            is_self = is_self and bool(mj_) and self.locks_one_col(mj_.group(1) or mj_.group(2))
+        if is_self:
+            pfx = op[1] if op and op[0] == 'REP' else self.guard_prefix(key, base)
+            cut = (op[1], op[2]) if op and op[0] == 'CUT' else None
+            if op and op[0] == 'REP' and pfx != (self.guard_prefix(key, base) or pfx):
+                return None  # 가드 접두와 떼는 접두가 다름
+            if cut and pfx and cut == (len(pfx), None):
+                cut = None
+            if cut and cut[1] is None and not pfx:
+                return (('SELF', '', None, cut))  # 길이를 모르는 자르기 = 날짜 함수가 8자리를 정할 때만 씀
+            if cut and cut[1] is not None:
+                return ('SELF', pfx, cut[1] - cut[0], cut)
+            if not pfx:
+                return None
+            ds_ = self.title_digits.get(pfx) or set()
+            return ('SELF', pfx, next(iter(ds_)) if len(ds_) == 1 else None, None)
+        if op and op[0] == 'REP':
+            return None
+        # 이번 주 월요일 · 조회 요청 날짜 · 같은 행 칸 값 · 1개 대입 변수
+        if re.fullmatch(r'\w+', base):
+            if self.weekmon_var(key, base):
+                s = ('WEEKMON', '', 8, None)
+            elif self.search_param(key, base):
+                s = (f'SRCH({self.search_param(key, base)})', '', None, None)
+            else:
+                oa_ = self.one_assign(key, base)
+                if oa_ is None or op:
+                    s = None
+                    if oa_ is not None and op:
+                        s0 = self.period_side(key, oa_[1], depth + 1, oa_[0])
+                        s = s0 if s0 and s0[0] != 'SELF' else None
+                else:
+                    return self.period_side(key, oa_[1], depth + 1, oa_[0])
+        else:
+            k_, L_, up_ = self.origin(key, base)
+            s = (L_, '', None, None) if k_ == 'COL' and not up_ and re.fullmatch(r'COL\(\w+\)', L_) and not op else None
+        if not s:
+            return None
+        if op and op[0] == 'CUT':
+            if op[2] is None or s[3]:
+                return None
+            if s[2] is not None and op[2] > s[2]:
+                return None
+            return (s[0], '', op[2] - op[1], (op[1], op[2]))
+        return s
+
+    def period_atom(self, key, a):
+        """VMO 20261201181728_SELF_2: 기간 비교 원자 'L op R'(<, <=, >, >=) 에서 한 변이 SELF 이고 다른 변이 출처를 알면 'NUM(SELF…)op NUM(출처…)', 아니면 None.
+        정수 비교(int.Parse · Convert.ToInt32)와 날짜 비교(GetDateFromYYYYMMDD, yyyyMMdd 8자리)를 같게 숫자 크기로 평가함(condeval.ts NUM)"""
+        d, q, i = 0, False, 0
+        pos = None
+        while i < len(a):
+            ch = a[i]
+            if ch == '"':
+                q = not q
+            elif not q:
+                if ch == '(':
+                    d += 1
+                elif ch == ')':
+                    d -= 1
+                elif d == 0 and ch in '<>' and a[i + 1:i + 2] != ch:
+                    if pos is not None:
+                        return None
+                    pos = (i, a[i:i + 2] if a[i + 1:i + 2] == '=' else ch)
+                    i += len(pos[1]); continue
+            i += 1
+        if pos is None:
+            return None
+        L = self.period_side(key, a[:pos[0]]); R = self.period_side(key, a[pos[0] + len(pos[1]):])
+        if not L or not R or (L[0] == 'SELF') == (R[0] == 'SELF'):
+            return None
+        op = pos[1]
+        if R[0] == 'SELF':
+            L, R, op = R, L, {'<': '>', '>': '<', '<=': '>=', '>=': '<='}[op]
+        if L[2] is None or R[2] is None:
+            return None
+        f = lambda s: s[0] + (f'[{s[3][0]}:{"" if s[3][1] is None else s[3][1]}]' if s[3] else '')
+        return f'NUM({f(L)}:{L[1]}:{L[2]}){op}NUM({f(R)}:{R[2]})'
 
     def local_ctrl(self, key, name):
         """T754(개선안 20261130091446_SELF): 메서드 안 대입이 1개이고 잠금 문장보다 앞이며 조회조건 컨트롤 값이면 (컨트롤, 형태), 아니면 None.
@@ -701,14 +1082,7 @@ class Resolver:
         ts = [d for d in assigns(mv.group(1)) if d[0] < self.line]
         if not ts or ts[-1][0] >= vs[-1][0]:  # 칸 이름을 날짜로 자른 뒤 다시 대입함
             return ''
-        lc_ = self.local_ctrl(key, w)
-        if not lc_ or lc_[1] != 'CHECKED':
-            return ''
-        rx_v = re.compile(r'(?<![\w.])(p_\w+)\s*=(?!=)\s*CString\.GetCheckedListValue\(\s*\w+\s*,\s*' + re.escape(lc_[0]) + r'\.ControlValues\b')
-        code = [ln.split('//')[0] for ln in self.lines]
-        pv = {m.group(1) for s in code for m in rx_v.finditer(s)}
-        names = {m.group(1) for s in code for m in re.finditer(r'\.Parameters\[\s*"(p_\w+)"\s*\]\s*=(?!=)\s*(\w+)\s*;', s) if m.group(1) == m.group(2) and m.group(1) in pv}
-        return names.pop()[2:] if len(names) == 1 else ''
+        return self.search_param(key, w)  # VMO 20261201181728_SELF_2: 조회 파라미터 찾기를 period_side 와 같이 씀
 
     def table_family(self, key, tbl):
         for _, ex in self.var_defs(key, tbl):
@@ -766,14 +1140,28 @@ class Resolver:
         #   (SpreadInfo.cs:9830~9831 SwitchLock 과 같은 모델 · DMF0082 EditButton:1570 'sv.Columns[xCol1].Visible == false' · xCol1 = sv.Columns[CAppSetting.StringAction].Index :1568)
         #   잠금 기대는 편집 모드에 들어간 뒤 상태라 이 분기는 TRUE, else(편집 모드 해제)는 FALSE
         mv_ = re.fullmatch(r'[\w.]+\.Columns\[\s*([\w.]+)\s*\]\.Visible\s*(==|!=)\s*(true|false)', a)
-        if mv_ and key and key[1] == 'EditButton':
-            ix_ = mv_.group(1)
-            is_act = ix_ == 'CAppSetting.StringAction'
-            if not is_act and re.fullmatch(r'\w+', ix_):
-                ds_ = self.var_defs(key, ix_)
-                is_act = len(ds_) == 1 and bool(re.fullmatch(r'[\w.]+\.Columns\[\s*CAppSetting\.StringAction\s*\]\.Index', ds_[0][1].strip()))
+        # VMO 20261203042219_SELF_2: 'X.Columns.Get(<ix>).Visible' 형도 받는다. <ix> = 'X.GetColumnFromTag(null, CAppSetting.StringAction).Index' 이면 행 상태 칸
+        #   (DMF0045 EditButton:453 'fps.ActiveSheet.Columns.Get(fps.ActiveSheet.GetColumnFromTag(null, CAppSetting.StringAction).Index).Visible == false' · SSP0046 :471)
+        mg_ = None if mv_ else re.fullmatch(r'[\w.]+\.Columns\.Get\(\s*(.+?)\s*\)\.Visible\s*(==|!=)\s*(true|false)', a)
+        if (mv_ or mg_) and key and key[1] == 'EditButton':
+            m_ = mv_ or mg_
+            ix_ = m_.group(1)
+            if mg_:
+                is_act = bool(re.fullmatch(r'[\w.]+\.GetColumnFromTag\(\s*null\s*,\s*CAppSetting\.StringAction\s*\)\.Index', ix_))
+            else:
+                is_act = ix_ == 'CAppSetting.StringAction'
+                if not is_act and re.fullmatch(r'\w+', ix_):
+                    ds_ = self.var_defs(key, ix_)
+                    is_act = len(ds_) == 1 and bool(re.fullmatch(r'[\w.]+\.Columns\[\s*CAppSetting\.StringAction\s*\]\.Index', ds_[0][1].strip()))
             if is_act:
-                return 'TRUE' if (mv_.group(2) == '==') == (mv_.group(3) == 'false') else 'FALSE'
+                hid_ = (m_.group(2) == '==') == (m_.group(3) == 'false')  # 검사가 참인 분기 = 칸이 숨겨진 상태
+                # VMO 20261203042219_SELF_2: 검사 줄 앞에 '<ctl>.SwitchLock()' 호출(주석 뺀 줄)이 있으면 전환 뒤 상태를 보는 검사다.
+                #   SwitchLock 은 숨김이면 보이게 + 잠금 해제 + IsEditMode=true, 보이면 숨김 + 잠금(SpreadInfo.cs:9655~9683).
+                #   그래서 전환 뒤 숨김 = 수정 모드 끝 = FALSE, 보임 = TRUE(DMF0045 EditButton:444 SwitchLock → :453 검사 · 주석 :452 'F2를 눌러서 Edit 를 종료했을 경우').
+                #   전환 호출이 없으면 종전 T684 방향(전환 전 검사 · DMF0082 EditButton:1570 · :1567 은 주석이라 뺌)
+                if self.switched_before_check(key, a):
+                    hid_ = not hid_
+                return 'TRUE' if hid_ else 'FALSE'
         # 동적 컬럼 루프 필터(태그 접두) — 컬럼 전개(<DYNAMIC:…>)가 이미 대상을 정했으므로 조건으로는 항상 참(2026-10-31 SCP0096 SetLockSumColumn)
         mtag = re.fullmatch(r'(?:\w+\.)?GetColumnTag\(\s*\w+\s*\)\.IndexOf\(\s*"(\w+_?)"\s*\)\s*==\s*0', a)
         if mtag:
@@ -817,6 +1205,16 @@ class Resolver:
         mmo_ = re.fullmatch(r'int\.Parse\(\s*(\w+)\.Substring\(\s*0\s*,\s*6\s*\)\s*\)\s*>\s*int\.Parse\(\s*(\w+)\.GetColumnTag\(\s*(\w+)\s*\)\.Replace\(\s*"M_"\s*,\s*""\s*\)\s*\)', a)
         if mmo_ and self.week_monday_lock(key, *mmo_.groups()):
             return 'MONTH(SELF)<MONTH(WEEKMON)'
+        # VMO 20261202064323_SELF_2(DMF0049 EditButton:417~419 · InsertRow:1066~1068): 'X.GetColumnIndex(A) > X.GetColumnIndex(B) + 1' 가 바로 바깥 if 의 && 절이고
+        #   지금 잠금 문장이 X.LockRange(r, X.GetColumnIndex(B) + 1, r, X.GetColumnIndex(A) - 1, …)(LockRange2 포함)이면 잠그는 칸 c 가 B+1 <= c <= A-1 이라 A > B+1 성립 → TRUE.
+        #   시작·끝 칸 · 컨트롤 · 행 변수가 다르거나 바깥 if 에 || 가 있거나 그 절이 없으면 종전대로(else 쪽 :423 · :1072 끝 칸 GetMaxColumnIndex 는 RAW 유지)
+        if self.colpos_range_guard(a):
+            return 'TRUE'
+        # VMO 20261201181728_SELF_2: 그 밖 기간 비교 = 양변 출처(period_side) → NUM 원자(DMF0020 EditButton:980 W_ · DMF0042 iThisYear > iValue · SSP0060 EditButton:2778 CONFIRM_DAY)
+        if re.search(r'[<>]', a) and not re.search(r'&&|\|\|', a):
+            pa_ = self.period_atom(key, a)
+            if pa_:
+                return pa_
         # T724(VMO LOCKFACTS DMF0021_SalesPlan.cs:971·1043·1067): 칸 값 ToUpper() 비교 = 대소문자 무시 일치 · condeval 정규식 플래그 없음(condeval.ts:72~76)이라 글자 묶음으로 씀
         #   비교 값에 소문자가 있으면 ToUpper 결과와 같을 수 없음('==' FALSE · '!=' TRUE). 좌변이 칸 값(COL)이 아니면 종전 처리
         mup_ = re.fullmatch(r'(.+?)\.ToUpper\(\)\s*(==|!=)\s*"([A-Za-z0-9_ ]*)"', a)
@@ -829,8 +1227,13 @@ class Resolver:
                 rx_ = '^' + ''.join(f'[{c}{c.lower()}]' if c.isalpha() else c for c in lit_) + '$'
                 at_ = f'{L_}~"{rx_}"'
                 return at_ if eq_ else f'!({at_})'
+        # VMO 20261203042220_SELF: 추가된 행 자리의 '<ctl>.GetMaxRowIndex() > 0'(>= 1) = 참. 근거 SpreadInfo.cs:6670 GetMaxRowIndex() = RowCount - 1 ·
+        #   DMF0045 InsertRow:988 Insert() → :1013 검사 · DMF0003_1_MktFcst EditButton:1241 'I' 분기 → :1246 검사. 조건(added_row_check)이 안 맞거나 '> 1' 등은 RAW 유지
+        mgx_ = re.fullmatch(r'((?:this\.)?\w+)\.GetMaxRowIndex\(\)\s*(?:>\s*0|>=\s*1)', a)
+        if mgx_ and self.added_row_check(key, a, mgx_.group(1)):
+            return 'TRUE'
         # 2026-11-12 T264 ① 행 수 조건 — 검사는 조회 행이 있을 때만 잰다
-        mr_ = re.fullmatch(r'(?:\w+(?:\(\d+\)|\[\d+\])?\.)+(?:Rows\.Count|RowCount)\s*(>|>=|==|!=|<=)\s*(\d+)', a)
+        mr_ =re.fullmatch(r'(?:\w+(?:\(\d+\)|\[\d+\])?\.)+(?:Rows\.Count|RowCount)\s*(>|>=|==|!=|<=)\s*(\d+)', a)
         if mr_ and re.search(r'ActiveSheet|Sheet\(\d+\)|Sheets\[', a):
             op_, n_ = mr_.group(1), int(mr_.group(2))
             if n_ == 0:
@@ -951,6 +1354,13 @@ class Resolver:
         if ms_ and suf:
             same = ms_.group(2).lower() == suf
             return 'TRUE' if same == (ms_.group(1) == '==') else 'FALSE'
+        # 2026-12-03 T831(VMO 20261202064323_SELF · DMF0043_Contribute_Main.cs:193 if (usrHis.Checked == false), :294 p_his 대입):
+        #   체크박스 값 비교 = 그 값을 실은 조회 파라미터 값 비교. 대입이 1종일 때만 SRCH(키)=="값", 아니면 아래 종전 처리(RAW)
+        mck_ = re.fullmatch(r'(?:this\.)?(\w+)\.Checked\s*==\s*(true|false)', a)
+        if mck_:
+            cp_ = self.checked_param(mck_.group(1))
+            if cp_:
+                return f'SRCH({cp_[0]})=="{cp_[1] if mck_.group(2) == "true" else cp_[2]}"'
         # `식 == true/false` → 식 / !(식)
         mb_ = re.fullmatch(r'(.+?)\s*(==|!=)\s*(true|false)', a)
         if mb_ and not re.search(r'\.IsEditMode$|IsLock\(', mb_.group(1)):
@@ -1078,6 +1488,12 @@ class Resolver:
             return 'TRUE' if inner == 'FALSE' else 'FALSE' if inner == 'TRUE' else f'!({inner})'
         if re.match(r'^(for|foreach|while)\b', t):
             return 'TRUE'
+        # VMO 20261202064324_SELF: switch (칸 값 변수) 문자열 case 묶음 = COL(칸)=="값" 의 OR(default · 상수 아닌 case 는 RAW 유지)
+        msw_ = re.fullmatch(r'switch\s*\(\s*(\w+)\s*\)\s*((?:case\s+"[^"\\]*"\s*:\s*)+)', t)
+        if msw_:
+            sw_ = self.switch_case(key, msw_.group(1), re.findall(r'case\s+"([^"\\]*)"', msw_.group(2)))
+            if sw_:
+                return sw_
         parts = self._split(t, '||')
         if len(parts) > 1:
             # T725(VMO LOCKFACTS DMF0006_CustomerModelMapping.cs:1067·1046): 같은 값 X != "" || X != null = 항상 참
@@ -1103,12 +1519,50 @@ class Resolver:
             return f'!({inner})'
         return self.atom(key, t, self_col)
 
+    def _if_conds(self, key, line):
+        """메서드 안 줄 line 앞의 if, else if 조건 원문 목록(줄 순서 · 같은 조건 1번). 메서드 범위가 없으면 줄 앞 400줄"""
+        lo, _ = self.spans.get(key, (0, 0))
+        if not lo or lo > line:
+            lo = max(1, line - 400)
+        ck = (lo, line)
+        cache = self.__dict__.setdefault('_ifc_cache', {})
+        if ck not in cache:
+            out = []
+            for i in range(lo, min(line, len(self.lines) + 1)):
+                if re.match(r'^\s*(?:\}\s*)?(?:else\s+)?if\s*\(', self.lines[i - 1]):
+                    kw, ct = self._cond_text(i)
+                    if ct and ct not in out:
+                        out.append(ct)
+            cache[ck] = out
+        return cache[ck]
+
+    def full_guard(self, key, guard_path, line):
+        """VMO 20261201181728_SELF: actions.csv 가드에서 '…' 로 잘린 조각만 원문 조건으로 채운다. 조각의 개수, 순서, if 와 else of 구분은 그대로 둔다.
+        종전 source_guard 로 가드 전체를 바꾸면 중괄호 없는 if(DMF0042_3 InsertRow:1409~1410)와 else if 앞 갈래 부정(DMF0044 EditButton:331~363 ·
+        DMF0005 EditButton:801~807)이 빠졌다. 채우는 값 = 메서드 안 그 줄 앞 if, else if 조건 중 공백을 뗀 앞부분이 같은 것 1개.
+        2개 이상이면 그 줄을 감싸는 source_guard 조각 중 앞부분이 같은 것 1개. 그래도 못 정하면 그 조각은 잘린 채 둔다(RAW 원자)"""
+        if '…' not in (guard_path or '') or not line:
+            return guard_path
+        nsp = lambda s_: re.sub(r'\s+', '', s_)
+        sg_conds = None
+        out = []
+        for s in guard_path.split('▸'):
+            m = re.fullmatch(r'\s*(if|else of)\s*\((.*)…\s*\)\s*', s, re.S)
+            pre = nsp(m.group(2)) if m else ''
+            if not pre:
+                out.append(s.strip()); continue
+            hit = list(dict.fromkeys(c for c in self._if_conds(key, line) if nsp(c).startswith(pre)))
+            if len(hit) != 1:
+                if sg_conds is None:
+                    sg_conds = [mm.group(1) for mm in (re.fullmatch(r'(?:if|else if|else of)\s*\((.*)\)', g_.strip(), re.S) for g_ in self.source_guard(key, line).split('▸')) if mm]
+                hit = list(dict.fromkeys(c for c in sg_conds if nsp(c).startswith(pre) and '…' not in c))
+            out.append(f'{m.group(1)} ({hit[0]})' if len(hit) == 1 else s.strip())
+        return ' ▸ '.join(out)
+
     def guard(self, key, guard_path, self_col='', line=0):
-        if '…' in (guard_path or '') and line:  # 추출기가 긴 조건을 잘랐다 → 원문에서 감싸는 블록 조건을 다시 읽는다(SCP0111 isEdit 의 그룹 3종 OR)
-            sg = self.source_guard(key, line)
-            if sg and '…' not in sg:
-                guard_path = sg
-        parts = [self.expr(key, g, self_col) for g in (guard_path or '').split('▸')]
+        if '…' in (guard_path or '') and line:  # 추출기가 긴 조건을 잘랐다 → 잘린 조각만 원문 조건으로 채운다(VMO 20261201181728_SELF · 종전 source_guard 전체 교체)
+            guard_path = self.full_guard(key, guard_path, line)
+        parts =[self.expr(key, g, self_col) for g in (guard_path or '').split('▸')]
         parts = [p for p in parts if p and p != 'TRUE']
         if any(p == 'FALSE' for p in parts):
             return 'FALSE'
@@ -1190,8 +1644,8 @@ def same_lock_branches(locks, R, cls):
 
     def segs(l):
         g = l.get('guard') or ''
-        if '…' in g:
-            g = R.source_guard((cls, l['method']), int(l['line'] or 0))
+        if '…' in g:  # VMO 20261201181728_SELF: 잘린 조각만 채움(종전 source_guard 전체 교체)
+            g = R.full_guard((cls, l['method']), g, int(l['line'] or 0))
         return [] if '…' in g else [s.strip() for s in g.split('▸')]
     for m in dict.fromkeys(l['method'] for l in locks):
         ls = sorted((l for l in locks if l['method'] == m), key=lambda l: int(l['line'] or 0))
@@ -1545,6 +1999,7 @@ def main():
         k = (x['class'], x['method']); ln = int(x['line'] or 0)
         lo, hi = spans.get(k, (ln, ln)); spans[k] = (min(lo, ln), max(hi, ln))
     R = Resolver(src_lines, spans, acts)
+    R.title_digits = title_digits(_titles)  # VMO 20261201181728_SELF_2
     # 2026-11-18 SCP0111 D3(cs:622~642): 'V = Data.Common(Data.Type.LookupCommon, false, "TYPE"); for (…) { b = V.Rows[i]["NAME"]…; if (a == b) flag = true }' 존재 검사가
     #   RAW(V != null) && RAW(V.Rows.Count > 0) && RAW(a == b) 로 남아 평가 불가였다 → INLOOKUP(<a 의 정규형>,"TYPE","NAME") 원자(condeval · lookups.json 값 목록)
     lookup_types = set()
@@ -1617,8 +2072,8 @@ def main():
             if not mfl or not (lp < fl < ln0) or enclosing_loop(fl) != lp:
                 continue
             gf, gx = f.get('guard') or '', x.get('guard') or ''
-            if '…' in gf or '…' in gx:
-                gf, gx = R.source_guard(key, fl), R.source_guard(key, ln0)
+            if '…' in gf or '…' in gx:  # VMO 20261201181728_SELF: 두 가드 모두 actions.csv 조각 구조를 두고 잘린 조각만 채움
+                gf, gx = R.full_guard(key, gf, fl), R.full_guard(key, gx, ln0)
             sf = [g_.strip() for g_ in gf.split('▸') if g_.strip()]
             sc = [g_.strip() for g_ in gx.split('▸') if g_.strip()]
             k = 0
@@ -2137,6 +2592,21 @@ def main():
             return cond
         return spec_sheet(new, None)
 
+    # 2026-12-03 VMO 20261201183138_SELF: 기본값 매개변수 원자(SSP0020 FindData_Main:307 isReLoad == false) · 같은 가드 안 같은 컨트롤 바인딩 뒤 잠금만
+    _src_text = '\n'.join(src_lines)
+    _pd_cache = {}
+
+    def param_fix(x, ctl, cond):
+        if not cond or 'RAW(' not in cond or x.get('file') != main_file:
+            return cond
+        ln_ = int(x['line'] or 0); lg = (x.get('guard') or '').strip()
+        if not lg or not any(b['kind'] == 'GRID_BIND' and b['method'] == x['method'] and b['class'] == x['class'] and (b['target'] or '').split('.')[0] == ctl
+                             and int(b['line'] or 0) < ln_ and (b.get('guard') or '').strip() == lg for b in acts):
+            return cond
+        if x['method'] not in _pd_cache:
+            _pd_cache[x['method']] = method_bool_defaults(_src_text, x['method'])
+        return param_default_fold(cond, *_pd_cache[x['method']])
+
     locks = []
     lock_src = {}
     for x in sorted((x for x in acts if x['kind'] == 'GRID_LOCK' and x['class'] == main_cls), key=lambda x: int(x['line'] or 0)):
@@ -2198,6 +2668,7 @@ def main():
         cond = R.guard(key, x['guard'], self_col, line=int(x['line'] or 0))
         cond = lookup_fix(key, cond, int(x['line'] or 0))
         cond = data_exists_fix(x, ctl, cond)
+        cond = param_fix(x, ctl, cond)
         # T763: 사업부마다 칸 순서가 다른 화면 = 사업부 순서마다 다시 전개해 합집합(DMF0049 InsertRow:988 = 81 순서에서만 FCST_TYPE 이 MEASURE 앞)
         if _dorders and how in ('RANGE', 'LOOP', 'LOOP~'):
             parts, hows, keep_ = [], [how], order
@@ -2477,9 +2948,8 @@ def main():
         w = csv.DictWriter(f, fieldnames=['column', 'asis_visible', 'new_row', 'existing_row', 'new_row_cond', 'existing_cond', 'ambiguous', 'ref', 'control', 'sheet'])
         w.writeheader()
         for ctl, ex in [('', exp)] + sorted(exp_ctl.items()):
-            # T763: 사업부별 전개로 새로 생긴 동적 칸 행은 쓰지 않음(행 수 유지 · DMF0044 EditButton:337, 359). 동적 칸 잠금은 lock_rules.csv columns 에 남음
-            dyn_old = {c for l in locks if not ctl or l.get('control') == ctl for c in _div_base.get((l['method'], l['line'], l['raw']), l['columns'].split(';'))} if _div_base else None
-            for c in order + [k for k in ex if k not in order and not (dyn_old is not None and k.startswith('<') and k not in dyn_old)]:
+            # T763 → 2026-12-03 VMO 20261201083438_SELF: 사업부별 전개로 새로 생긴 동적 칸 행도 쓴다(DMF0044 EditButton:337, 359 잠금 = 동적 칸 · 50 → 51행). 종전 dyn_old 조건은 그 행을 뺐음
+            for c in order + [k for k in ex if k not in order]:
                 r = {k: v for k, v in ex[c].items() if k in ('column', 'new_row', 'existing_row', 'new_row_cond', 'existing_cond', 'ref')}
                 r['asis_visible'] = visible.get(c, '')
                 r['control'] = ctl
@@ -2743,6 +3213,58 @@ def selftest():
     chk('T678 중괄호 없는 if 의 else = 그 if 조건', g11.endswith('if (a == "1") ▸ else of (b == "2")') if '▸' in g11 else g11.endswith('else of (b == "2")'))
     g22 = R_.source_guard(('C', 'M'), 22)
     chk('T678 여러 줄 조건 if 의 else = 조건 전체', 'else of ((c == "3") && d == "4")' in g22 and 'RAW(?)' not in g22)
+    # VMO 20261201181728_SELF: full_guard = actions.csv 조각 구조를 두고 잘린 조각만 원문 조건으로 채움
+    chk('full_guard T678 표본: 중괄호 없는 if 의 else 잘린 조각 = 그 if 조건',
+        R_.full_guard(('C', 'M'), 'for (iCol < 9) ▸ if (a == "1") ▸ else of (b == …)', 11) == 'for (iCol < 9) ▸ if (a == "1") ▸ else of (b == "2")')
+    chk('full_guard T678 표본: 여러 줄 조건 else 잘린 조각 = 조건 전체',
+        R_.full_guard(('C', 'M'), 'for (iCol < 9) ▸ else of ((c == "3") && d…)', 22) == 'for (iCol < 9) ▸ else of ((c == "3") && d == "4")')
+    s42 = ['void InsertRow()', '{', '    if ((sMeasure == "BizPlanPrice_Cur") || (sMeasure == "SalesAmt_USD"))', '    {', '        X();', '    }', '    else', '    {',
+           '        for (int iCol = 0; iCol <= n; iCol++)', '        {', '            if (cboBucketType.ControlValues == BucketType.Monthly)', '            {',
+           '                if (siMain.GetColumnTag(iCol).IndexOf("M_") != 0)', '                    siMain.LockRange(iRowNo, iCol, iRowNo, iCol, true);', '            }',
+           '            else if (cboBucketType.ControlValues == BucketType.Yearly)', '            {', '                if (siMain.GetColumnTag(iCol).IndexOf("Y_") != 0)',
+           '                    siMain.LockRange(iRowNo, iCol, iRowNo, iCol, true);', '            }', '            if (iCol >= 1)', '            {',
+           '                if (iThisYear > iValue)', '                    siMain.LockRange(iRowNo, iCol, iRowNo, iCol, true);', '            }', '        }', '    }', '}']
+    R42 = Resolver(s42, {('C', 'InsertRow'): (1, len(s42))}, []); k42 = ('C', 'InsertRow')
+    EL42, FL42 = 'else of ((sMeasure == "BizPlanPrice_Cur") || (sMeas…)', 'else of ((sMeasure == "BizPlanPrice_Cur") || (sMeasure == "SalesAmt_USD"))'
+    p14 = EL42 + ' ▸ for (iCol <= n) ▸ if (cboBucketType.ControlValues == BucketType.Monthly) ▸ if (siMain.GetColumnTag(iCol).IndexOf("M_") != 0)'
+    p19 = EL42 + ' ▸ for (iCol <= n) ▸ else of (cboBucketType.ControlValues == BucketType.Monthly) ▸ if (cboBucketType.ControlValues == BucketType.Yearly) ▸ if (siMain.GetColumnTag(iCol).IndexOf("Y_") != 0)'
+    p24 = EL42 + ' ▸ for (iCol <= n) ▸ if (iCol >= 1) ▸ if (iThisYear > iValue)'
+    chk('full_guard DMF0042_3 InsertRow:1410 표본: 잘린 else of 만 채움 · 중괄호 없는 if 조각 유지 → !(SELF~"^M_")',
+        R42.full_guard(k42, p14, 14) == p14.replace(EL42, FL42) and R42.guard(k42, p14, line=14).endswith('!(SELF~"^M_")'))
+    chk('full_guard DMF0042_3 InsertRow:1446 표본: else if 앞 갈래 부정 · 중괄호 없는 if 유지 → !(SELF~"^Y_")',
+        R42.full_guard(k42, p19, 19) == p19.replace(EL42, FL42) and R42.guard(k42, p19, line=19).endswith('!(SELF~"^Y_")'))
+    chk('full_guard DMF0042_3 InsertRow:1470 표본: 기간 비교 조각 유지 → RAW(iThisYear > iValue)', R42.guard(k42, p24, line=24).endswith('RAW(iThisYear > iValue)'))
+    chk('full_guard 대조(종전 결함 재현): source_guard 는 중괄호 없는 if, else if 앞 갈래 부정을 잃음',
+        'IndexOf("M_")' not in R42.source_guard(k42, 14) and 'iThisYear' not in R42.source_guard(k42, 24) and 'else of (cboBucketType.ControlValues == BucketType.Monthly)' not in R42.source_guard(k42, 19))
+    s44 = ['void EditButton()', '{', '    if (siMain.GetValue(iRow, siMain.GetColumnIndex(DefColumns.MEASURE)).ToString() == "LOC")', '    {', '        A();', '    }',
+           '    else if (siMain.GetValue(iRow, siMain.GetColumnIndex(DefColumns.MEASURE)).ToString().IndexOf("RTF") >= 0',
+           '        || siMain.GetValue(iRow, siMain.GetColumnIndex(DefColumns.MEASURE)).ToString() == "Business_Plan")', '    {', '        B();', '    }', '    else', '    {',
+           '        if (sDivision == "40" && siMain.GetValue(iRow, siMain.GetColumnIndex(DefColumns.EDIT_FLAG3)).ToString() == "Y")', '        {',
+           '            siMain.LockRange(iRow, 0, iRow, siMain.GetMaxColumnIndex(), true);', '        }', '        else',
+           '            siMain.LockRange(iRow, 0, iRow, 1, true);', '    }', '}']
+    R44 = Resolver(s44, {('C', 'EditButton'): (1, len(s44))}, []); k44 = ('C', 'EditButton')
+    LOC44 = 'else of (siMain.GetValue(iRow, siMain.GetColumnIndex(DefColumns.MEASURE)).ToString() == "LOC")'
+    RTF44 = 'siMain.GetValue(iRow, siMain.GetColumnIndex(DefColumns.MEASURE)).ToString().IndexOf("RTF") >= 0 || siMain.GetValue(iRow, siMain.GetColumnIndex(DefColumns.MEASURE)).ToString() == "Business_Plan"'
+    p16 = LOC44 + ' ▸ else of (siMain.GetValue(iRow, siMain.GetColumnIndex(DefColumns.MEASURE)).ToString().IndexOf("RTF") >= 0 || siMain.GetValue(iRow,…) ▸ if (sDivision == "40" && siMain.GetValue(iRow, siMain.GetCol…)'
+    g16 = R44.full_guard(k44, p16, 16)
+    chk('full_guard DMF0044 EditButton:358·359 표본: 앞 갈래 부정(LOC) 유지 · 잘린 RTF 조각 = 여러 줄 조건 전체',
+        g16.split(' ▸ ')[:2] == [LOC44, f'else of ({RTF44})'] and len(g16.split(' ▸ ')) == 3 and '…' not in g16)
+    chk('full_guard DMF0044 EditButton:358 표본: 정규형에 !(COL(MEASURE)=="LOC")', '!(COL(MEASURE)=="LOC")' in R44.guard(k44, p16, line=16) and 'LOC' not in R44.source_guard(k44, 16))
+    p19b = LOC44 + ' ▸ else of (siMain.GetValue(iRow, siMain.GetColumnIndex(DefColumns.MEASURE)).ToString().IndexOf("RTF") >= 0 || siMain.GetValue(iRow,…) ▸ else of (sDivision == "40" && siMain.GetValue(iRow, siMain.GetCol…)'
+    chk('full_guard DMF0005 EditButton:806 표본: 중괄호 없는 else 의 잘린 조각 = 짝 if 조건(else of 유지)',
+        R44.full_guard(k44, p19b, 19).endswith('else of (sDivision == "40" && siMain.GetValue(iRow, siMain.GetColumnIndex(DefColumns.EDIT_FLAG3)).ToString() == "Y")')
+        and R44.guard(k44, p19b, line=19).endswith('!(RAW(sDivision == "40") && COL(EDIT_FLAG3)=="Y")'))
+    s21 = ['void EditButton()', '{', '    if (a == 1 && bAuth == true)', '    {', '        siMain.LockRange(i, j, i, k, true);', '    }', '}']
+    R21 = Resolver(s21, {('C', 'EditButton'): (1, len(s21))}, [])
+    chk('full_guard DMF0021 EditButton:1096 표본: 끝 조각 else of (IsEditMode) 와 조각 수 유지',
+        R21.full_guard(('C', 'EditButton'), 'if (a == 1 && bA…) ▸ else of (IsEditMode)', 5) == 'if (a == 1 && bAuth == true) ▸ else of (IsEditMode)')
+    s03 = ['void M()', '{', '    if (x == 1 && y == 2)', '    {', '        A();', '    }', '    if (x == 1 && y == 3)', '    {', '        siMain.LockColumn(0, 0, true);', '    }',
+           '    siMain.LockColumn(1, 1, true);', '}']
+    R03 = Resolver(s03, {('C', 'M'): (1, len(s03))}, [])
+    chk('full_guard 후보 2개(DMF0003 spdMain_ComboSelChange:3573 유형) = 그 줄을 감싸는 조건 쪽', R03.full_guard(('C', 'M'), 'if (x == 1 && y…)', 9) == 'if (x == 1 && y == 3)')
+    chk('full_guard 대조: 후보 2개이고 감싸는 조건 없음 · 앞부분 같은 조건 없음 = 잘린 채 둠 · 잘리지 않은 가드 = 그대로',
+        R03.full_guard(('C', 'M'), 'if (x == 1 && y…)', 11) == 'if (x == 1 && y…)' and R03.full_guard(('C', 'M'), 'if (zz == 1…)', 9) == 'if (zz == 1…)'
+        and R03.full_guard(('C', 'M'), 'if (x == 1 && y == 3)', 9) == 'if (x == 1 && y == 3)')
     # T679: IndexOf 접두·포함 검사
     chk('T679 태그 IndexOf != 0 = 접두 아님', R_.atom(('C', 'M'), 'siMain.GetColumnTag(iCol).IndexOf("M_") != 0') == '!(SELF~"^M_")')
     chk('T679 태그 IndexOf != -1 = 포함', R_.atom(('C', 'M'), 'siMain.GetColumnTag(iCol).IndexOf("W_") != -1') == 'SELF~"W_"')
@@ -2755,10 +3277,40 @@ def selftest():
         R724.atom(('C', 'M'), v724 + ' == "RTF_SYS_RP"') == x724 and R724.atom(('C', 'M'), v724 + ' != "RTF_SYS_RP"') == f'!({x724})')
     chk('T724 비교 값에 소문자 = 거짓 · != 는 참', R724.atom(('C', 'M'), v724 + ' == "Rtf"') == 'FALSE' and R724.atom(('C', 'M'), v724 + ' != "Rtf"') == 'TRUE')
     chk('T724 대조: 칸 값이 아닌 좌변 = RAW 유지', R724.atom(('C', 'M'), 'popItem.ItemClassName.ToUpper() == "X"').startswith('RAW('))
+    # T831(VMO 20261202064323_SELF · DMF0043_Contribute_Main.cs:193, 294): 체크박스 값 비교 = 조회 파라미터 값 비교
+    def a831(extra, cond='usrHis.Checked == false'):
+        s_ = ['void M()', '{', '    if (' + cond + ')', '    {', '        siMain.LockColumn(0, 1, true);', '    }'] + extra + ['}']
+        return Resolver(s_, {('C', 'M'): (1, len(s_))}, []).atom(('C', 'M'), cond)
+    P831 = '    request.Parameters["p_his"] = (usrHis.Checked == true) ? "Y" : "N";'
+    chk('T831 대입 1종: == false = SRCH(his)=="N" · == true = SRCH(his)=="Y"',
+        a831([P831]) == 'SRCH(his)=="N"' and a831([P831], 'usrHis.Checked == true') == 'SRCH(his)=="Y"' and a831([P831, P831]) == 'SRCH(his)=="N"')
+    chk('T831 대조: 대입 없음 · 2종 · 주석 줄 · 다른 컨트롤 · 삼항 모양 다름 = RAW 유지', all(x.startswith('RAW(') for x in (
+        a831([]), a831([P831, P831.replace('p_his', 'p_his2')]), a831(['    //' + P831.strip()]),
+        a831([P831.replace('usrHis', 'usrOther')]), a831([P831, '    request.Parameters["p_x"] = usrHis.Checked ? "1" : "0";']),
+        a831([P831.replace('(usrHis.Checked == true)', '(usrHis.Checked == false)')]))))
     # T725: 같은 값 X != "" || X != null(DMF0006_CustomerModelMapping.cs:1067)
     chk('T725 같은 값 != "" || != null = 참', R_.expr(('C', 'M'), 'popItem.ItemID != "" || popItem.ItemID != null') == 'TRUE')
     chk('T725 대조: 다른 값 = RAW 유지', 'RAW(' in R_.expr(('C', 'M'), 'a.X != "" || b.X != null'))
     chk('T725 대조: && = RAW 유지', 'RAW(' in R_.expr(('C', 'M'), 'a.X != "" && a.X != null'))
+    # VMO 20261202064324_SELF: switch (칸 값 변수) case(DMF0082_FcstNPrice_Mgmt.cs:9211, 9218, 9258)
+    GV_ = 'siMain.GetValue(iRow, siMain.GetColumnIndex(DefColumns.MEASURE)).ToString()'
+    def sw_(g, asg=None, extra=()):
+        asg = ['        sM = ' + GV_ + ';'] if asg is None else asg
+        s_ = ['void M()', '{', '    string sM = string.Empty;', '    for (iRow = 0; iRow <= iEnd; iRow++)', '    {'] + asg + list(extra) + ['        switch (sM)', '        {', '        }', '    }', '}']
+        return Resolver(s_, {('C', 'M'): (1, len(s_))}, []).expr(('C', 'M'), g)
+    chk('SWITCH case 1개 = COL(MEASURE)=="LOC"', sw_('switch (sM) case "LOC":') == 'COL(MEASURE)=="LOC"')
+    chk('SWITCH case 3개 = OR · 가드 조각은 괄호', sw_('switch (sM) case "A": case "B": case "C":') == 'COL(MEASURE)=="A" || COL(MEASURE)=="B" || COL(MEASURE)=="C"'
+        and Resolver(['void M()', '{', '    string sM = string.Empty;', '    sM = ' + GV_ + ';', '}'], {('C', 'M'): (1, 5)}, []).guard(('C', 'M'), 'for (iRow <= iEnd) ▸ switch (sM) case "A": case "B":') == '(COL(MEASURE)=="A" || COL(MEASURE)=="B")')
+    r_sw = [sw_('switch (e.Type) case FarPoint.Win.Spread.Model.SheetDataModelEventType.CellsUpdated:'),
+            sw_('switch (sM) case "A":', extra=['        sM = "X";']),
+            sw_('switch (sM) case "A":', extra=['        Set(ref sM);']),
+            sw_('switch (sM) case "A":', extra=['        Get(out sM);']),
+            sw_('switch (sM) default:'),
+            sw_('switch (sM) case "A": default:'),
+            sw_('switch (sM) case "A":', asg=['        sM = ' + GV_ + '.ToUpper();']),
+            sw_('switch (sM) case "A":', asg=['        sM = cboX.ControlValues;']),
+            sw_('switch (sM) case "A":', asg=[])]
+    chk('SWITCH 대조: e.Type · 대입 2종 · ref · out · default · ToUpper · 칸 값 아님 · 대입 없음 = RAW 유지', all(x_.startswith('RAW(') for x_ in r_sw) or print(r_sw))
     # T714: 같은 그리드 시트 이름 자기 비교
     chk('T714 같은 그리드 SheetName == ActiveSheet.SheetName = 참', R_.atom(('C', 'M'), 'siMain.SheetName == siMain.ActiveSheet.SheetName') == 'TRUE')
     chk('T714 같은 그리드 SheetName != ActiveSheet.SheetName = 거짓', R_.atom(('C', 'M'), 'siMain.SheetName != siMain.ActiveSheet.SheetName') == 'FALSE')
@@ -2782,6 +3334,24 @@ def selftest():
         not RX_DATA_EXISTS.fullmatch('RAW(ds.Tables[0].Rows[ds.Tables[1].Rows.Count - 1]["MEASURE"].ToString() != "")')
         and not RX_DATA_EXISTS.fullmatch('RAW(ds.Tables[0].Rows[0]["MEASURE"].ToString() != "")')
         and not RX_DATA_EXISTS.fullmatch('RAW(ds.Tables[0].Rows[ds.Tables[0].Rows.Count - 1]["MEASURE"].ToString() == "")'))
+    # T685 표본(VMO 20261201183138_SELF): 조회 결과 존재 가드 원자 · TRUE 로 접은 뒤 남는 원자(SSP0020 FindData_Main:297·307)
+    m685 = [RX_DATA_EXISTS.fullmatch(s_) for s_ in ('RAW(dsBinding.Tables[1].Rows.Count > 0)', 'RAW(ds.Tables[0] != null)')]
+    chk('T685 Rows.Count > 0 · != null = 매치(데이터셋 이름, 표 번호)', all(m685) and [(m_.group(1), m_.group(2)) for m_ in m685] == [('dsBinding', '1'), ('ds', '0')])
+    chk('T685 대조: Rows.Count > 1 · == null = 매치 안 됨', not RX_DATA_EXISTS.fullmatch('RAW(ds.Tables[0].Rows.Count > 1)') and not RX_DATA_EXISTS.fullmatch('RAW(ds.Tables[0] == null)'))
+    chk('T685 접기: TRUE && 남은 원자 = 남은 원자 · 전부 TRUE = 빈 값(항상)', spec_sheet('TRUE && RAW(isReLoad == false)', None) == 'RAW(isReLoad == false)' and spec_sheet('TRUE && TRUE', None) == '')
+    # VMO 20261201183138_SELF: 기본값 매개변수 원자(SSP0020 FindData_Main(bool isReLoad = false) · cs:116 FindData_Main() · cs:354 FindData_Main(true))
+    s_pd = 'void Init()\n{\n    FindData_Main();\n}\nprivate async void FindData_Main(bool isReLoad = false)\n{\n    if (x) { }\n}\nvoid Save()\n{\n    FindData_Main(true);\n}'
+    d_pd = method_bool_defaults(s_pd, 'FindData_Main')
+    chk('기본값 매개변수: 선언 기본값 · 인자 없는 호출 1건(인자 있는 호출은 안 셈)', d_pd == ({'isReLoad': False}, 1))
+    chk('기본값 매개변수: == false · != true · !p = TRUE 로 접힘',
+        [param_default_fold(c_, *d_pd) for c_ in ('RAW(isReLoad == false)', 'RAW(isReLoad != true)', 'RAW(!isReLoad)')] == ['', '', ''])
+    chk('기본값 매개변수: 다른 원자와 && = 다른 원자만 남음', param_default_fold('RAW(a == b) && RAW(isReLoad == false)', *d_pd) == 'RAW(a == b)')
+    chk('기본값 매개변수 대조: 기본값과 다른 비교(== true · p) = RAW 유지(FALSE 로 접지 않음)',
+        [param_default_fold(c_, *d_pd) for c_ in ('RAW(isReLoad == true)', 'RAW(isReLoad)')] == ['RAW(isReLoad == true)', 'RAW(isReLoad)'])
+    chk('기본값 매개변수 대조: 인자 없는 호출 없음 · 매개변수 아닌 변수 = RAW 유지',
+        param_default_fold('RAW(isReLoad == false)', {'isReLoad': False}, 0) == 'RAW(isReLoad == false)'
+        and param_default_fold('RAW(bFlag == false)', *d_pd) == 'RAW(bFlag == false)'
+        and method_bool_defaults(s_pd.replace('FindData_Main();', 'FindData_Main(false);'), 'FindData_Main')[1] == 0)
     chk('T679 else of (!X) = X', R_.expr(('C', 'M'), 'else of (siMain.GetColumnTag(iCol).IndexOf("M_") != 0)') == 'SELF~"^M_"')
     # T693·T694(VMO 20261127130640_SELF · 20261127130639_SELF_2)
     s93 = ['void EditButton()', '{', '  for (int j = 0; j < 9; j++)', '  {', '    sColName = siMain.ActiveSheet.Columns[j].Tag.ToString();', '    siMain.LockRange(i, j, i, j, false);', '    siSub1.LockColumn(0, 12, true);', '  }', '}']
@@ -2904,12 +3474,71 @@ def selftest():
     MC = 'int.Parse(s.Substring(0, 6)) > int.Parse(siMain.GetColumnTag(iCol).Replace("M_", ""))'
     chk('T765 이번 주 월요일 yyyyMM > M_ 칸 = MONTH 원자(LockColumn · 한 칸 LockRange)', a746(cond=MC) == a746(cond=MC, lock=LR1) == 'MONTH(SELF)<MONTH(WEEKMON)')
     chk('T765 한 칸 LockRange(true · false) = DATE 원자', a746(lock=LR1) == a746(lock=LR1.replace('true', 'false')) == 'DATE(SELF)<DATE(WEEKMON)')
-    chk('T765 대조: LockRange 행 다름 · 끝 칸 다름 · 시작 칸 다름 · LockRange2 · LockColumn2 · 인자 6개 · 다른 컨트롤 = RAW 유지', all(a746(cond=c_, lock=k_).startswith('RAW(') for c_ in (None, MC) for k_ in (
-        'siMain.LockRange(iRow, iCol, iRow2, iCol, true);', 'siMain.LockRange(iRow, iCol, iRow, k, true);', 'siMain.LockRange(iRow, k, iRow, iCol, true);', 'siMain.LockRange2(iRow, iCol, iRow, iCol, true);',
-        'siMain.LockColumn2(iCol, iCol, true);', 'siMain.LockRange(iRow, iCol, iRow, iCol, true, x);', 'siSub.LockRange(iRow, iCol, iRow, iCol, true);')))
+    chk('T765 대조: LockRange 행 다름 · 끝 칸 다름 · 시작 칸 다름 · LockRange2 행 다름 · 인자 6개 · 다른 컨트롤 = RAW 유지', all(a746(cond=c_, lock=k_).startswith('RAW(') for c_ in (None, MC) for k_ in (
+        'siMain.LockRange(iRow, iCol, iRow2, iCol, true);', 'siMain.LockRange(iRow, iCol, iRow, k, true);', 'siMain.LockRange(iRow, k, iRow, iCol, true);', 'siMain.LockRange2(iRow, iCol, iRow2, iCol, true);',
+        'siMain.LockRange(iRow, iCol, iRow, iCol, true, x);', 'siSub.LockRange(iRow, iCol, iRow, iCol, true);')))
+    # VMO 20261201181728_SELF_2: 칸 판정 locks_one_col 1개. LockRange2(r, c, r, c, pLock) 5인자 = Cells[r1, c1, r2, c2].Locked(SpreadInfo.cs:7072~7079) → 한 칸 LockRange 와 같게 해석
+    LR2 = 'siMain.LockRange2(iRow, iCol, iRow, iCol, true);'
+    chk('T765 한 칸 LockRange2(행 변수 같음) = DATE · MONTH 원자(SpreadInfo.cs:7072~7079)', a746(lock=LR2) == 'DATE(SELF)<DATE(WEEKMON)' and a746(cond=MC, lock=LR2) == 'MONTH(SELF)<MONTH(WEEKMON)')
+    # VMO 20261203051830_SELF: DMF0020_SalesFuturePrice.cs:1002 LockColumn2(iCol, iCol, true) 한 칸 = MONTH 원자
+    # VMO 20261201181728_SELF_2: LockColumn2(c, c, true) 3인자 = Columns[c1, c2].Locked(SpreadInfo.cs:6977~6987) → DATE 분기도 같게 해석
+    LC2 = 'siMain.LockColumn2(iCol, iCol, true);'
+    chk('T765 이번 주 월요일 yyyyMM > M_ 칸 + LockColumn2 한 칸 = MONTH 원자(DMF0020 EditButton:1002)', a746(cond=MC, lock=LC2) == 'MONTH(SELF)<MONTH(WEEKMON)')
+    chk('T765 LockColumn2 한 칸 DATE 분기 = DATE 원자(SpreadInfo.cs:6977~6987)', a746(lock=LC2) == 'DATE(SELF)<DATE(WEEKMON)')
+    chk('T765 대조: LockColumn2 4인자 · 칸 다름 · false · 다른 컨트롤 = RAW 유지', all(a746(cond=MC, lock=k_).startswith('RAW(') for k_ in (
+        'siMain.LockColumn2(iCol, iCol, true, x);', 'siMain.LockColumn2(iCol, k, true);', 'siMain.LockColumn2(k, iCol, true);', 'siMain.LockColumn2(iCol, iCol, false);', 'siSub.LockColumn2(iCol, iCol, true);')))
     chk('T765 대조: Substring(0, 4) · iCol + 1 · == · >= · 접두 D_ · W_ = RAW 유지', all(a746(cond=c_).startswith('RAW(') for c_ in (
         MC.replace('(0, 6)', '(0, 4)'), MC.replace('GetColumnTag(iCol)', 'GetColumnTag(iCol + 1)'), MC.replace(' > ', ' == '), MC.replace(' > ', ' >= '), MC.replace('"M_"', '"D_"'), MC.replace('"M_"', '"W_"'))))
+    # VMO 20261202064323_SELF_2: 칸 위치 검사 'M_ 현재월 > MEASURE + 1' 이 바로 바깥 if 의 && 절이고 잠금 범위가 MEASURE+1 ~ M_현재월-1(DMF0049_Sales_ETC_Reports.cs:417~419 · 1066~1068) = TRUE
+    A49 = 'siMain.GetColumnIndex("M_" + nowYYYYMM) > siMain.GetColumnIndex(DefColumns.MEASURE) + 1'
+    IF49 = 'if (siMain.GetColumnIndex("M_" + nowYYYYMM) > 0 && ' + A49 + ')'
+    LK49 = 'siMain.LockRange(iRow, siMain.GetColumnIndex(DefColumns.MEASURE) + 1, iRow, siMain.GetColumnIndex("M_" + nowYYYYMM) - 1, true);'
+
+    def a49(cond=IF49, lock=LK49, atom_=A49):
+        s_ = ['void EditButton()', '{', '  ' + cond, '  {', '    ' + lock, '  }', '}']
+        R_9 = Resolver(s_, {('C', 'EditButton'): (1, len(s_))}, [])
+        R_9.line = 5
+        return R_9.atom(('C', 'EditButton'), atom_)
+    chk('SELF_2 DMF0049 EditButton:419 모양(LockRange · LockRange2) = TRUE', a49() == 'TRUE' and a49(lock=LK49.replace('LockRange(', 'LockRange2(')) == 'TRUE')
+    r49_ = [a49(lock=LK49.replace('siMain.GetColumnIndex("M_" + nowYYYYMM) - 1', 'siMain.GetMaxColumnIndex()')),
+            a49(lock=LK49.replace('siMain.GetColumnIndex(DefColumns.MEASURE) + 1', 'siMain.GetColumnIndex(DefColumns.MEASURE)')),
+            a49(lock=LK49.replace('siMain.', 'siSub.')),
+            a49(lock=LK49.replace(', iRow, siMain.GetColumnIndex("M_"', ', iRow2, siMain.GetColumnIndex("M_"')),
+            a49(cond='if (siMain.GetColumnIndex("M_" + nowYYYYMM) > 0)'),
+            a49(cond='if (siMain.GetColumnIndex("M_" + nowYYYYMM) > 0 || ' + A49 + ')'),
+            a49(cond='if (bFlag && ' + A49 + ' || x > 1)')]
+    chk('SELF_2 대조: 끝 칸 GetMaxColumnIndex · 시작 칸 MEASURE · 컨트롤 다름 · 행 다름 · 바깥 if 다른 조건 · || 포함 = RAW 유지', all(x_.startswith('RAW(') for x_ in r49_) or print(r49_))
     chk('T765 대조: 대입 2개 · ref 전달 = RAW 유지(월 칸 · 한 칸 LockRange)', all(a746(x=x_, cond=c_, lock=LR1).startswith('RAW(') for c_ in (None, MC) for x_ in ('s = "20260101";', 'dt = DateTime.Today;', 'Set(ref s);')))
+    # VMO 20261201181728_SELF_2: 양변 출처 period_side → NUM 원자
+    def n746(cond, body=(), lock='siMain.LockColumn2(iCol, iCol, true);', td=None, guard='if (siMain.GetColumnTag(iCol).IndexOf("W_") == 0)'):
+        s_ = ['void EditButton()', '{', f'  DateTime dt = {MON};', '  string s = dt.ToString("yyyyMMdd");'] + [f'  {b}' for b in body] + [f'  {lock}', '}']
+        R_n = Resolver(s_, {('C', 'EditButton'): (1, len(s_))}, [{'class': 'C', 'method': 'EditButton', 'line': str(len(s_) - 1), 'guard': guard}])
+        R_n.line = len(s_) - 1
+        R_n.title_digits = {'W_': {8}, 'M_': {8}} if td is None else td
+        return R_n.atom(('C', 'EditButton'), cond)
+    W8 = 'int.Parse(s) > int.Parse(siMain.GetColumnTag(iCol).Replace("W_", ""))'
+    chk('NUM 이번 주 월요일 > W_ 칸(제목 SP W_ 8자리 1종) = NUM 원자(DMF0020 EditButton:978~980)', n746(W8) == 'NUM(SELF:W_:8)<NUM(WEEKMON:8)')
+    chk('NUM 대조: W_ 자릿수 2종 · 제목 SP 없음 · 가드 접두 다름 · GetColumnTag(iCol + 1) · 칸 다름 · 월요일 변수 대입 2개 = RAW 유지', all(x_.startswith('RAW(') for x_ in (
+        n746(W8, td={'W_': {6, 8}}), n746(W8, td={}), n746(W8, guard='if (siMain.GetColumnTag(iCol).IndexOf("M_") == 0)'), n746(W8.replace('(iCol)', '(iCol + 1)')),
+        n746(W8, lock='siMain.LockColumn2(iCol, k, true);'), n746(W8, body=('s = "20260101";',)))))
+    Y4 = ('Int32 iValue = Convert.ToInt32(siMain.GetColumnTag(iCol).Substring(2, 4));', 'Int32 iThisYear = DateTime.Now.Year;')
+    LRY = 'siMain.LockRange(iRow, iCol, iRow, iCol, true);'
+    chk('NUM 오늘의 해 > 칸 이름[2:6] = NUM 원자(DMF0042_BizPlan.cs:675~680)', n746('iThisYear > iValue', Y4, LRY, guard='') == 'NUM(SELF[2:6]::4)<NUM(YEAR:4)')
+    chk('NUM 대조: 해 변수 대입 2개 · ref · GetColumnTag(e.Column) · 범위 LockRange · 목록 원소 = RAW 유지', all(x_.startswith('RAW(') for x_ in (
+        n746('iThisYear > iValue', Y4 + ('iThisYear = 2020;',), LRY, guard=''), n746('iThisYear > iValue', Y4 + ('F(ref iValue);',), LRY, guard=''),
+        n746('iThisYear > iValue', (Y4[0].replace('(iCol)', '(e.Column)'), Y4[1]), LRY, guard=''), n746('iThisYear > iValue', Y4, 'siMain.LockRange(0, iCol, 9, iCol, true);', guard=''),
+        n746('iThisYear > iValue', (Y4[0], 'Int32 iThisYear = lst[0];'), LRY, guard=''))))
+    # SSP0060 EditButton:2758~2789: string.Empty 선언 뒤 같은 블록 대입 1개 · 같은 행 칸 값(CONFIRM_DAY)
+    S60 = ['string sColName = string.Empty;', 'string sYmd = string.Empty;', 'string sConfirmDay = string.Empty;', 'for (int j = 0; j < 9; j++)', '{',
+           'sColName = siMain.ActiveSheet.Columns[j].Tag.ToString();', 'sYmd = sColName.Substring(2, sColName.Length - 2);',
+           'sConfirmDay = siMain.GetValue(i, siMain.GetColumnIndex(DefColumns.CONFIRM_DAY)).ToString();']
+    C60 = 'CString.GetDateFromYYYYMMDD(sYmd) <= CString.GetDateFromYYYYMMDD(sConfirmDay)'
+    G60 = 'for (j < 9) ▸ if (sColName.IndexOf("D_") == 0)'
+    chk('NUM 잠그는 칸 날짜 <= 같은 행 칸 값(CONFIRM_DAY) = NUM 원자(SSP0060 EditButton:2778)', n746(C60, S60, 'siMain.LockRange(i, j, i, j, false);', td={}, guard=G60) == 'NUM(SELF:D_:8)<=NUM(COL(CONFIRM_DAY):8)')
+    chk('NUM 대조: 선언 블록 밖 대입 · 대입 3개 · 행 다름 LockRange2 = RAW 유지', all(x_.startswith('RAW(') for x_ in (
+        n746(C60, ['string sConfirmDay = string.Empty;', '}', '{'] + S60[3:], 'siMain.LockRange(i, j, i, j, false);', td={}, guard=G60),
+        n746(C60, S60 + ['sConfirmDay = "20260101";'], 'siMain.LockRange(i, j, i, j, false);', td={}, guard=G60),
+        n746(C60, S60, 'siMain.LockRange2(i, j, i2, j, false);', td={}, guard=G60))))
 
     def b746(d2=None, mid=None, src=None, cut=False):
         s_ = ['void M()', '{', '  if (A == 1)', '  {', '    if (F(x))', '    {', '      si.LockRange(i, j, i, j, false);', '    }', '    else', '    {', '      si.LockRange(i, j, i, j, false);', '    }', '  }', '}']
@@ -2970,6 +3599,38 @@ def selftest():
     chk('T684 EditButton Action 칸 숨김 = 편집 모드 진입', R3.atom(('C', 'EditButton'), 'sv.Columns[xCol1].Visible == false') == 'TRUE')
     chk('T684 else = 편집 모드 해제', R3.expr(('C', 'EditButton'), 'else of (sv.Columns[xCol1].Visible == false)') == 'FALSE')
     chk('T684 EditButton 밖은 종전(RAW)', 'RAW(' in R3.atom(('C', 'Other'), 'sv.Columns[xCol1].Visible == false'))
+    # VMO 20261203042219_SELF_2: Columns.Get(GetColumnFromTag(…StringAction).Index) 형 + 전환(SwitchLock) 뒤 검사 = 방향 뒤집힘(DMF0045 EditButton:444 → :453)
+    g_ = 'fps.ActiveSheet.Columns.Get(fps.ActiveSheet.GetColumnFromTag(null, CAppSetting.StringAction).Index).Visible'
+    src4 = ['        protected override void EditButton()', '        {', '            siMain.SwitchLock();',
+            '            if (' + g_ + ' == false)', '            {', '            }', '            if (' + g_ + ' == true)', '            {', '            }', '        }']
+    R4 = Resolver(src4, {('C', 'EditButton'): (1, 10), ('C', 'Other'): (1, 10)}, [])
+    chk('SELF_2 전환 뒤 Visible == false = 수정 모드 끝(FALSE)', R4.atom(('C', 'EditButton'), g_ + ' == false') == 'FALSE')
+    chk('SELF_2 전환 뒤 Visible == true = 수정 모드(TRUE)', R4.atom(('C', 'EditButton'), g_ + ' == true') == 'TRUE')
+    chk('SELF_2 전환 뒤 else of (Visible == false) = TRUE', R4.expr(('C', 'EditButton'), 'else of (' + g_ + ' == false)') == 'TRUE')
+    src5 = ['        protected override void EditButton()', '        {', '            //siMain.SwitchLock(); 대신',
+            '            if (' + g_ + ' == false)', '            {', '            }', '            siMain.SwitchLock();', '        }']
+    R5 = Resolver(src5, {('C', 'EditButton'): (1, 8)}, [])
+    chk('SELF_2 전환 없는(주석·검사 뒤) Columns.Get 형 = T684 방향(TRUE)', R5.atom(('C', 'EditButton'), g_ + ' == false') == 'TRUE')
+    chk('SELF_2 EditButton 밖 Columns.Get 형 = RAW', 'RAW(' in R4.atom(('C', 'Other'), g_ + ' == false'))
+    # VMO 20261203042220_SELF: 추가된 행 자리의 GetMaxRowIndex() > 0 = 참(DMF0045 InsertRow:988 → :1013 · DMF0003_1 EditButton:1241 → :1246)
+    gm_ = 'siMain.GetMaxRowIndex() > 0'
+    sgi = ['void InsertRow()', '{', '    // siMain.Insert(); 주석', '    FarPoint.Win.Spread.Cell insCell = siMain.Insert();', '    int iRow = siMain.ActiveRowIndex;',
+           '    if (' + gm_ + ')', '    {', '        siMain.LockRange(iRow, 1, iRow, 1, true);', '    }', '}']
+    Rgi = Resolver(sgi, {('C', 'InsertRow'): (1, len(sgi))}, []); Rgi.line = 8
+    chk('SELF GetMaxRowIndex Insert() 뒤 = TRUE', Rgi.atom(('C', 'InsertRow'), gm_) == 'TRUE')
+    sgs = ['void EditButton()', '{', '    if (siMain.GetValue(iRow, 1).ToString() != CAppSetting.StringY)', '    {',
+           '        if (string.IsNullOrEmpty(siMain.GetText(iRow, siMain.GetColumnIndex(CAppSetting.StringAction))))', '            x();',
+           '        else if (siMain.GetText(iRow, siMain.GetColumnIndex(CAppSetting.StringAction)) == CAppSetting.StringI && IsEditMode == true)', '        {',
+           '            #region 칼럼', '            if (' + gm_ + ')', '            {', '                siMain.LockRange(iRow, 1, iRow, 1, true);', '            }', '        }', '    }', '}']
+    Rgs = Resolver(sgs, {('C', 'EditButton'): (1, len(sgs))}, []); Rgs.line = 12
+    chk('SELF GetMaxRowIndex StringI 분기 안 = TRUE', Rgs.atom(('C', 'EditButton'), gm_) == 'TRUE')
+    sgn = ['void EditButton()', '{', '    // siMain.Insert();', '    if (siMain.GetText(iRow, siMain.GetColumnIndex(CAppSetting.StringAction)) == CAppSetting.StringU)', '    {',
+           '        if (' + gm_ + ')', '        {', '            siMain.LockRange(iRow, 1, iRow, 1, true);', '        }', '    }', '}']
+    Rgn = Resolver(sgn, {('C', 'EditButton'): (1, len(sgn))}, []); Rgn.line = 8
+    chk('SELF GetMaxRowIndex Insert()·StringI 둘 다 없음 = RAW', 'RAW(' in Rgn.atom(('C', 'EditButton'), gm_))
+    sg1 = [t.replace('> 0', '> 1') for t in sgi]
+    Rg1 = Resolver(sg1, {('C', 'InsertRow'): (1, len(sg1))}, []); Rg1.line = 8
+    chk("SELF GetMaxRowIndex '> 1' = RAW", 'RAW(' in Rg1.atom(('C', 'InsertRow'), 'siMain.GetMaxRowIndex() > 1'))
     # VMO 20261128084239_SELF: Division 값 앞 두 자리 비교(DMF0049 cs:983 필드 · DMF0021 cs:1041 괄호 감싼 컨트롤)
     sdv = ['private string gsDivision_id = "";', 'void Q()', '{', '  gsDivision_id = clbDivision.SelectedValue.ToString();', '}', 'void InsertRow()', '{', '}']
     Rdv = Resolver(sdv, {('C', 'InsertRow'): (6, 8)}, [])
@@ -3028,6 +3689,7 @@ def selftest():
     chk('0 이상 칸 = SP 원문에 ISNULL(FZ.SHIP_FROZEN,0) 이 있을 때만(주석 · 다른 화면 · 파일 없음 = 채택 안 함)', nc("SET @m = ',ISNULL(FZ.SHIP_FROZEN,0) AS SHIP_FROZEN '") == {'SHIP_FROZEN'}
         and not nc('-- ,ISNULL(FZ.SHIP_FROZEN,0) AS SHIP_FROZEN') and not nc(',FZ.SHIP_FROZEN AS SHIP_FROZEN') and not nc('ISNULL(FZ.SHIP_FROZEN,0) AS SHIP_FROZEN', 'DMF0049')
         and not nonneg_cols('DMF0045', os.path.join(_t5, 'none')))
+    chk('0 이상 칸 SSP0046 = 실제 SP 원문 :1904 FN_GET_ANL_SHIP_FROZEN_DAY_CNT(…) AS SHIP_FROZEN', nonneg_cols('SSP0046') == {'SHIP_FROZEN'})
     print('ALL PASS' if ok else 'SOME FAIL'); return 0 if ok else 1
 
 

@@ -3,7 +3,7 @@
   "at": "2026-11-30T14:45:33+09:00",
   "ms": 1796017533768,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "auto improve on stop.js 후보에서 다른 작업이 고치는 파일과 겹치는 안을 뺌 규칙 rn",
   "title": "auto-improve-on-stop.js 후보에서 다른 작업이 고치는 파일과 겹치는 안을 뺌(규칙 R285)",
   "evidence": "개선안 20261130104100_SELF before_after 의 뒷부분. .claude/hooks/auto-improve-on-stop.js 후보 조건은 status, userHold, approvedWait, claimedBy, batchWait, batchIds 만 보고 orch-busy 목록을 보지 않음",
@@ -24,14 +24,96 @@
       "at": "2026-11-30T15:15:03+09:00",
       "by": "VMO",
       "what": "세션 반영 필요(사용자 승인): .claude/hooks/auto-improve-on-stop.js 는 Claude 반영 세션(acceptEdits)이 고칠 수 없어 반영하지 않음. 코드 대상과 나눠 다시 올리고 이 파일 변경은 Claude Code 세션에서 반영"
+    },
+    {
+      "at": "2026-12-04T07:24:30+09:00",
+      "by": "사용자",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T11:01:07+09:00",
+      "by": "VMO",
+      "what": "보류 해제: 2026-12-04 사용자 지시 '해서는 안 되는 것만 사용자가 지정, 그 밖은 전부 자동'. 새 기준 자동 반영 대상(.claude 아래 = 권한 확인 없는 반영 세션, BE 로그 사본 = VMO 직접 삭제)"
+    },
+    {
+      "at": "2026-12-04T11:16:21+09:00",
+      "by": "사용자",
+      "what": "대기한 승인으로 반영 시작"
+    },
+    {
+      "at": "2026-12-04T11:16:32+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 80개 파일 통과, 시험 215/215개 파일 통과(PASS 5120, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 11:12:14), 정의 정합 통과 · 백업 태그 20261204_self1116"
+    },
+    {
+      "at": "2026-12-04T11:16:37+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T11:22:48+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 80개 파일 통과, 시험 215/215개 파일 통과(PASS 5124, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-04T11:22:48+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-04 11:16:59 반영 전: node --check 통과, t_auto_improve_stop.js ALL PASS(13건). 11:18:20 반영 뒤: node --check 통과(CHECK_OK), t_auto_improve_stop.js ALL PASS(17건). 11:20:30 추가 확인: node tools/VibeManager/test/run_all.js tools/VibeManager 'ALL OK 파일 215/215 PASS 5124 FAIL 0', 115.3초 · 변경 4개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/workbench.js, tools/VibeManager/test/t_wb_vma_style.js",
+      "log": ".vibe\\logs\\2026-12-04T11-16-38_claude_orch.log",
+      "sec": 244,
+      "costUsd": 0.8523143999999999,
+      "files": [
+        ".claude/hooks/auto-improve-on-stop.js",
+        "tools/VibeManager/test/t_auto_improve_stop.js",
+        "tools/VibeManager/workbench.js",
+        "tools/VibeManager/test/t_wb_vma_style.js"
+      ]
     }
   ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261130104100_SELF",
   "kind": "fix",
-  "lastBlock": "세션 반영 필요(사용자 승인): .claude/hooks/auto-improve-on-stop.js 는 Claude 반영 세션(acceptEdits)이 고칠 수 없어 반영하지 않음. 코드 대상과 나눠 다시 올리고 이 파일 변경은 Claude Code 세션에서 반영",
-  "userHold": true,
-  "needsApproval": "세션 반영 필요(사용자 승인): .claude/hooks/auto-improve-on-stop.js 는 Claude 반영 세션(acceptEdits)이 고칠 수 없어 반영하지 않음. 코드 대상과 나눠 다시 올리고 이 파일 변경은 Claude Code 세션에서 반영",
-  "waitNote": "세션 반영 필요(사용자 승인)"
+  "waitNote": "자동 반영 순서 대기(2026-12-04 사용자 지시 전체 자동)",
+  "applyBy": {
+    "by": "사용자",
+    "ms": 1796336670674
+  },
+  "applyStartMs": 1796350597416,
+  "aiEndMs": 1796350842623,
+  "verifyJudge": {
+    "at": "2026-12-04T11:20:49+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 80개 파일 통과, 시험 215/215개 파일 통과(PASS 5124, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261204_self1116",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796350968725,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check .claude/hooks/auto-improve-on-stop.js 출력 CHECK_OK, 종료 코드 0. node tools/VibeManager/test/t_auto_improve_stop.js 출력 ALL PASS. 반영 전 13건 PASS → 반영 뒤 17건 PASS, 새로 넣은 4건 포함. 반영 전 hook(git HEAD 본)에 새 시험을 돌리면 'VMO 반영 중 안과 대상이 겹침 = 후보 아님', '다른 세션이 최근 고친 파일과 겹침 = 후보 아님' 2건 FAIL"
+      }
+    ],
+    "changed_files": [
+      ".claude/hooks/auto-improve-on-stop.js",
+      "tools/VibeManager/test/t_auto_improve_stop.js"
+    ],
+    "verify_result": "2026-12-04 11:16:59 반영 전: node --check 통과, t_auto_improve_stop.js ALL PASS(13건). 11:18:20 반영 뒤: node --check 통과(CHECK_OK), t_auto_improve_stop.js ALL PASS(17건). 11:20:30 추가 확인: node tools/VibeManager/test/run_all.js tools/VibeManager 'ALL OK 파일 215/215 PASS 5124 FAIL 0', 115.3초",
+    "note": "후보를 모은 뒤 tools/VibeManager/orch-busy.js 의 collect 로 세션 편집 목록을 받음. collect 에는 proposals: [] 를 넘기고 excludeSession 은 자기 session_id 앞 8자임. 안마다 propBusy(excludeId = 그 안 id) 결과와 세션 목록을 합쳐 overlap 이 1건 이상이면 후보에서 뺌. 모듈이나 목록을 읽지 못하면 종전대로 후보로 둠. 시험용 세션 기록 위치는 환경 변수 AUTO_IMPROVE_HOME 으로 받음. 종료를 막을 때 안내 글에 겹쳐서 뺀 안 건수를 적음. 백업은 만들지 않음. CHANGELOG 와 설치 폴더는 건드리지 않음. 다른 작업이 고치는 파일 목록의 이 hook 은 이번 안 자신이 대상이라 해당 없음."
+  },
+  "snap": "prop_20261130144533_SELF"
 }

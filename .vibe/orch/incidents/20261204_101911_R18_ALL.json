@@ -1,0 +1,36 @@
+{
+  "id": "20261204_101911_R18_ALL",
+  "at": "2026-12-04T10:19:11+09:00",
+  "ms": 1796347151262,
+  "rule": "R18",
+  "ruleName": "PC 메모리 부족",
+  "title": "부모가 끝난 프로세스 10건(VM 원장에 없음, 자동 종료 안 함)",
+  "screen": "",
+  "sig": "R18|orphan",
+  "count": 1,
+  "repeat": null,
+  "detail": "cmd.exe 22580(4MB, 11-24 18:45~) cmd /c .\\asis_iis.cmd\npwsh.exe 51308(45MB, 12-01 23:14~) \"C:\\Program Files\\PowerShell\\7\\pwsh.exe\" -NoProfile -NonInteractive -ExecutionPolicy Bypas\ntail.exe 41096(6MB, 12-03 01:58~) \"C:\\Program Files\\Git\\usr\\bin\\tail.exe\" -n +1 -F Doc/vm_multi_project/p4/b1_verify/gates_r\ntail.exe 32932(6MB, 12-03 09:25~) \"C:\\Program Files\\Git\\usr\\bin\\tail.exe\" -n +1 -f C:/Users/LG/AppData/Local/Temp/claude/477\ntail.exe 26364(6MB, 12-03 09:25~) \"C:\\Program Files\\Git\\usr\\bin\\tail.exe\" -n +4 -f C:/Users/LG/AppData/Local/Temp/claude/477\ntail.exe 20936(6MB, 12-03 09:33~) \"C:\\Program Files\\Git\\usr\\bin\\tail.exe\" -n +1 -f c:/Projects/NSCM/_artifacts/_diagnostics/\ntail.exe 11968(6MB, 12-03 09:43~) \"C:\\Program Files\\Git\\usr\\bin\\tail.exe\" -n +1 -f c:/Projects/NSCM/_artifacts/_diagnostics/\ntail.exe 18656(5MB, 12-03 18:04~) \"C:\\Program Files\\Git\\usr\\bin\\tail.exe\" -n +1 -f .vibe/tmp/rowrun_83041.txt\ntail.exe 41316(5MB, 12-03 18:11~) \"C:\\Program Files\\Git\\usr\\bin\\tail.exe\" -n +1 -f .vibe/tmp/rowrun2_83041.txt\ntail.exe 47900(5MB, 12-03 18:55~) \"C:\\Program Files\\Git\\usr\\bin\\tail.exe\" -n +1 -f C:/Projects/NSCM/_artifacts/_rowrun_egpop",
+  "evidence": {
+    "pids": [
+      22580,
+      51308,
+      41096,
+      32932,
+      26364,
+      20936,
+      11968,
+      18656,
+      41316,
+      47900
+    ]
+  },
+  "status": "resolved",
+  "notice": true,
+  "actions": [
+    {
+      "at": "2026-12-04T10:19:11+09:00",
+      "by": "VMO",
+      "what": "알림(사건 아님). Claude 조치 없음"
+    }
+  ]
+}

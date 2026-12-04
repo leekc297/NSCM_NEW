@@ -1,0 +1,58 @@
+{
+  "id": "20261204035043_VISION",
+  "at": "2026-12-04T03:50:43+09:00",
+  "ms": 1796323843075,
+  "source": "vision",
+  "status": "pending",
+  "sig": "ln struct usercheck un apply fail cause class not applicable split",
+  "title": "개념 재정립: U21 반영 실패 감시를 원인 부류 단위로 나누고, 반영할 수 없는 안을 반영 실패에서 뺌",
+  "evidence": "orch-usercheck.js:586 isFail 정규식 ^반영 실패, :600~608 원인 무관 24시간 2건 fail, :588 causeOf 는 detail 글에만 씀 · orch-ladder.js:129 usercheck 재발, :212~234 서명 건수 L4 올림 · 20261202201841_SELF 효력 2026-12-03T07:24:58 뒤 반영 실패 10건 부류: 반영 안 됨 4(20261203020147_SELF, 20261203024544_SELF, 20261202163134_SELF, 20261201182200_SELF), 기타 3(안내 글 20261203080155_SELF, 20261203123302_SELF, 20261203193349_SELF), 실행 끊김 2(20261201083041_SELF, 20261204031256_SELF), 게이트 시험 1(20261202154632_SELF, CHANGELOG 쓰기 실패) · 효력 전 3일 14건: 검증 6, 반영 안 됨 5, 게이트 시험 3 · 사건 20261204_034438_R12_ALL_2 open · 진단 사다리 묶음 L4|struct|usercheck|U21 · 문서 .vibe/orch/vision/concept_20261204_L4_struct_usercheck_U21.md · 진단 사다리 묶음 L4|struct|usercheck|U21 · 문서 .vibe/orch/vision/concept_20261204_L4_struct_usercheck_U21.md",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/orch-improve.js",
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/orch-ladder.js",
+    "tools/VibeManager/user_checks.json",
+    "tools/Harness/harness.json",
+    ".claude/skills/vmo-diagnosis-ladder/SKILL.md",
+    "tools/VibeManager/test/t_orch_usercheck_u21_cause.js"
+  ],
+  "before_after": "전: 원인과 관계없이 history '반영 실패'로 시작하는 글(안내 글, 반영할 수 없는 안 포함)이 24시간 2건이면 U21 이 걸리고, 원인 1부류를 고친 L3 안 뒤 다른 부류 2건만 생겨도 재발과 L4 로 올라감. 후: U21 은 원인 부류(게이트 시험, 문장 규칙, 검증, 실행 끊김, 대상 어긋남, 기타)마다 따로 판정하고, 안내 글과 반영할 수 없는 안(사람 작업, 권한 막힘, 변경 없음, 실행 작업)은 반영 실패에서 빼 BATCH JOB 실행 단계, 확인 완료, 재진단으로 보내며, 사다리 재발은 L3 안이 고친 부류 key 만 셈.",
+  "verify": "지금 잰 값: 2026-12-03 07:24 효력 뒤 반영 실패 10건(반영 안 됨 4, 기타 3, 실행 끊김 2, 게이트 시험 1), 그중 줄 번호 원인 0건. ladder.json L4|struct|usercheck|U21 있음. 시험 node tools/VibeManager/test/t_orch_usercheck_u21_cause.js 사례: ① 효력 뒤 10건 사본 입력 → fail 은 S13|U21|실행 끊김 1건(2건), 안내 글 3건 kind note, 반영 안 됨 4건 제외 ② 같은 사본으로 orch-ladder scan → L4|struct|usercheck|U21 미생성 ③ 게이트 시험 부류 2건 사본 → S13|U21|게이트 시험 fail ④ 20261204031256_SELF, 20261202163134_SELF 사본 preflight → 반영 시작 0건. node tools/VibeManager/test/run_all.js 전체 PASS(반영 전 PASS 수 미측정). 반영 전 새 시험 결과 미측정",
+  "rollback": "harness.json orch.u21ByCause false 로 종전 합계 판정. 코드 변경분은 .vibe/orch/snap 스냅샷 복원, 새 시험 파일 삭제",
+  "impact": "core",
+  "level": "L4",
+  "levelWhy": "U21 은 L3 구조 개선 3회(20261126163554_SELF, 20261201180703_SELF, 20261202201841_SELF)와 L4 1회(20261126182719_VISION) 뒤에도 다시 걸림. 효력 뒤 10건 중 L3 대상 원인 0건이라 구현 결함이 아니고 감지 개념(원인 무관 합계) 문제임",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    "tools/VibeManager/test/t_orch_usercheck_u21_cause.js"
+  ],
+  "plain": {
+    "what": "VMO 반영 실패 경고가 원인마다 따로 뜹니다. 사람이 해야 하는 일, 권한 때문에 막힌 일, 측정 작업은 반영 실패로 세지 않고 맞는 곳(BATCH JOB 실행, 재진단, 반려 기록)으로 보냅니다. 한 원인을 고친 뒤 다른 원인이 생겨도 '고친 뒤 다시 걸림'으로 보지 않습니다.",
+    "risk": "원인 분류가 틀리면 같은 원인 실패가 둘로 나뉘어 경고가 늦어집니다. '기타'가 7일 3건이면 합계로도 경고합니다.",
+    "undo": "harness.json orch.u21ByCause 를 false 로 바꾸면 종전대로 합계로 판정합니다. 코드는 VMO 스냅샷으로 되돌립니다."
+  },
+  "recurSig": {
+    "rules": [
+      "R12"
+    ],
+    "funcs": [
+      {
+        "file": "orch-usercheck.js",
+        "fn": "applyFailRepeat"
+      },
+      {
+        "file": "orch-ladder.js",
+        "fn": "scan"
+      }
+    ],
+    "events": [],
+    "note": "재발 = 효력 뒤 같은 부류 key S13|U21|<부류> 사건이 L3 안 효력 뒤 2건 이상. R12 단독 건수로 세지 않음(대기 안 20261204025953_VISION 과 같은 기준)"
+  },
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796352969906,
+  "batchWait": "B20261202_110738xxxx"
+}

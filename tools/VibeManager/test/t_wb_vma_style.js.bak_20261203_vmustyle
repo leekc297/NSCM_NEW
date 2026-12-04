@@ -1,0 +1,38 @@
+// 2026-12-03 사용자 지시 'VMA FONT COLOR 초록색 계열 사용 안 함, FONT SIZE 클로드코드처럼 더 줄임'
+//   ① VMA 창만 body class vma, VMU 창은 종전 그대로
+//   ② VMA 덮어쓰기 = 초록 변수(--ok, --gok, --a3)와 초록을 직접 쓰는 곳 전부를 다른 색으로
+//   ③ VMA 덮어쓰기 안에 초록 값 없음 · 글자 크기 12px 미만
+//   사용: node test/t_wb_vma_style.js <VibeManager 폴더>
+const Module = require('module'); const path = require('path');
+const vs = new Proxy({}, { get: (t, k) => {
+  if (k === 'window') return new Proxy({}, { get: () => () => Promise.resolve(undefined) });
+  if (k === 'commands') return { executeCommand: () => Promise.resolve(), registerCommand: () => ({ dispose() { } }) };
+  if (k === 'workspace') return { getConfiguration: () => ({ get: () => undefined }), workspaceFolders: [] };
+  if (k === 'Uri') return { file: f => ({ fsPath: f }), parse: s => s };
+  return function () { };
+} });
+const orig = Module._load; Module._load = function (r, ...a) { return r === 'vscode' ? vs : orig.call(this, r, ...a); };
+const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
+let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x || ''); if (!c) ok = false; };
+const wbm = require(path.join(dir, 'workbench'));
+const P = { modelList: [], claudeModel: '', root: 'C:\\x', vibeDir: 'C:\\x\\.vibe', extDir: dir, language: 'ko' }; const S = { model: '', permissionMode: 'bypassPermissions' };
+const hv = wbm._html({ claudeSession: '', free: true }, P, S); const hu = wbm._html({ claudeSession: '' }, P, S);
+chk('① VMA 창 = body class vma', /<body class="vma">/.test(hv));
+chk('① VMU 창 = body class 없음(종전)', /<\/style><\/head><body>/.test(hu) && !/<body class="vma">/.test(hu));
+const css = hv.slice(0, hv.indexOf('</style>'));
+const vmaRules = css.split('}').filter(r => /body\.vma/.test(r)).join('}');
+const GREEN = /(#3fb950|#74c991|#56d364|#89d185|#73c991|#2ea043|63,185,80|charts-green|iconPassed|ansiGreen)/i;
+chk('③ VMA 덮어쓰기 안 초록 값 0', !GREEN.test(vmaRules), (vmaRules.match(GREEN) || [''])[0]);
+for (const v of ['--ok:', '--gok:', '--a3:']) chk(`② 변수 ${v} 덮어씀`, vmaRules.includes(v));
+// 초록 값을 직접 쓰는 규칙(변수 정의 제외)마다 VMA 덮어쓰기가 있는가
+const greenSel = css.split('}').map(r => r.split('{')).filter(x => x.length === 2 && GREEN.test(x[1]) && !/body\.vma/.test(x[0]) && !/^\s*(:root|body)\s*$/.test(x[0].replace(/\/\*[\s\S]*?\*\//g, '').trim()) && !/--ok:/.test(x[1])).map(x => x[0].replace(/\/\*[\s\S]*?\*\//g, '').trim().split(',').pop().trim());
+const miss = greenSel.filter(s => !vmaRules.includes(s.replace(/^\S*\}/, '')));
+chk('② 초록을 직접 쓰는 규칙 전부 VMA 덮어쓰기 있음', greenSel.length > 0 && miss.length === 0, `대상 ${greenSel.length} · 빠짐 ${JSON.stringify(miss)}`);
+const sizes = (vmaRules.match(/font-size:([\d.]+)px/g) || []).map(s => Number(s.replace(/[^\d.]/g, '')));
+chk('③ VMA 글자 크기 = 12px 미만', sizes.length > 0 && sizes.every(n => n < 12), JSON.stringify(sizes));
+// 2026-12-03 사용자 지시 'font color 테마에 맞게, black theme 은 white' · 'bash in/out, edit 좌/우 box 글자 더 작게'
+chk('④ 어두운 테마 글자색 = 흰색', /body\.vma\.vscode-dark,body\.vma\.vscode-high-contrast:not\(\.vscode-high-contrast-light\)\{--vmafg:#fff\}/.test(css) && /body\.vma\{--vmafg:var\(--vscode-foreground\)\}/.test(css));
+chk('④ Console, 상자, 통과 글자 = 테마 글자색', /body\.vma #chat,[^{]*body\.vma \.ccv[^{]*\{color:var\(--vmafg\)\}/.test(css) && /body\.vma \.ok,[^{]*body\.vma \.ccr\.sh \.ocok\{color:var\(--vmafg\)\}/.test(css));
+const boxRule = css.lastIndexOf('body.vma .ccio,body.vma .ccpre,body.vma .ccdiff{font-size:10px');
+chk('⑤ Bash IN/OUT, Edit 좌우 상자 글자 = 10px(앞 11px 규칙보다 뒤)', boxRule > css.indexOf('body.vma .ccio,body.vma .ccpre,body.vma .ccdiff,body.vma .ccsub'));
+console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

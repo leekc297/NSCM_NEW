@@ -1,0 +1,30 @@
+{
+  "_doc": "남은 일 문장 판정 예외식과 공용 표본(VMO 20261202154632_SELF_2). 읽는 곳 = tools/VibeManager/orch-history.js(desc, selftest, cases, rule), tools/Harness/verify/improve_discover.py(desc, stay, desc2). 식은 JS RegExp 와 Python re 양쪽에서 같은 뜻으로 쓰는 문법만 씀. 파일이 없거나 읽기 실패, 식 컴파일 실패면 두 파일은 코드 안 종전 식을 씀. samples = (src, text, open). src CHANGELOG 표본은 JS(orch-history.js 줄 판정)와 Python(changelog_open)이 같은 판정을 내야 하고, ENGINE_MASTER 표본은 Python(record_open)만 판정함. 시험 = node tools/VibeManager/test/t_orch_history.js, python tools/Harness/verify/improve_discover.py --selftest",
+  "desc": "(?:미확인|미실행|미측정)(?:\\s*,\\s*(?:미확인|미실행|미측정)){2,}|미확인\\s*\\d+\\s*건?\\s*(?:으로(?!\\s*남(?:[김음아았습깁]|겼(?!던)))|→)|미확인으로(?!\\s*남(?:[김음아았습깁]|겼(?!던)))\\s|미확인\\s*(?:문구|줄)",
+  "stay": "['\"‘“]?(?:원인 )?미확인['\"’”]?으로 (?:남아|남았|남깁|남겼|적었|적혀)(?!던)",
+  "desc2": "미확인 문장|미확인뿐인 조각|남은 일로 [세셌]|끝난 남은 일|남은 일(?:이 없음을 확인했|은 0건입니다)|^[\\s*`>-]*\\[T\\d\\d[^\\]]*?적용:[^\\]]*(?:\\]|$)|남은 일을 (?:(?!못 )[^.,|]){0,40}?(?:옮겼|확정하게 했)|남은 일 나누기|남은 일이 [\\d,]+건에서 [\\d,]+건|남은 일 [\\d,]+\\s*건?\\s*→\\s*[\\d,]+\\s*건|남은 일[*`]* \\(BATCH JOB 요청|미확인 목록 묶기|남은 것: 인자 없이 실행하면 종전대로 [가-힣]+함|남은 (?:것|일)을 적고 마무리(?:합니다|함)(?=[.\\s]*$)|미확인이라고 적은 (?:(?!미확인|못 | 중 |일부|않)[^.|]|\\.(?=\\w)){1,60}?확인했습니다|남은 (?:것|일|항목)(?:은|이) 없습니다(?=[.\\s]*$)",
+  "selftest": "(selftest JS \\d+, PY \\d+ 실행), DB 필요 \\d+개 미실행(?=\\))",
+  "cases": "사례 \\d+건\\((?:[^()]|\\([^()]*\\))*\\)(?=\\s*(?:ALL )?PASS)",
+  "rule": "규칙\\((?:[^()]|\\([^()]*\\))*\\)(?=을 (?:더함|추가))",
+  "samples": [
+    { "src": "ENGINE_MASTER", "open": true, "text": "- 원인은 미확인입니다." },
+    { "src": "ENGINE_MASTER", "open": true, "text": "- 원장 반영은 다음 CheckList 실행 뒤 확인" },
+    { "src": "ENGINE_MASTER", "open": false, "text": "- 인용, 건수 변화, 탐지기 설명 속 낱말을 남은 일로 세지 않음." },
+    { "src": "ENGINE_MASTER", "open": false, "text": "- 두 줄은 반영 전 상태와 계획인데, 그 안의 '미확인', '미측정'을 남은 일로 셌습니다." },
+    { "src": "CHANGELOG", "open": true, "text": "- 원인: 강제 종료 경위는 미확인." },
+    { "src": "CHANGELOG", "open": true, "text": "- 확인: 미확인 3건 남음" },
+    { "src": "CHANGELOG", "open": false, "text": "- 변경: 적을 것이 없으면 '- 미확인:' 줄을 뺌" },
+    { "src": "CHANGELOG", "open": false, "text": "- 근거: 묶음 1개가 미확인 4건으로 나뉨" },
+    { "src": "CHANGELOG", "open": true, "text": "원인은 미확인으로 남겼다" },
+    { "src": "CHANGELOG", "open": true, "text": "미확인으로 남깁니다" },
+    { "src": "CHANGELOG", "open": true, "text": "- 원인: 강제 종료 경위는 미확인으로 남김." },
+    { "src": "CHANGELOG", "open": true, "text": "- 확인: 실화면은 미확인으로 남음" },
+    { "src": "CHANGELOG", "open": true, "text": "- 원인은 미확인으로 남아 있음" },
+    { "src": "CHANGELOG", "open": true, "text": "- 확인: 미확인 3건으로 남음" },
+    { "src": "CHANGELOG", "open": true, "text": "- 원인은 미확인으로 남겼음" },
+    { "src": "CHANGELOG", "open": false, "text": "- 변경 파일: x.js(미확인 줄)" },
+    { "src": "CHANGELOG", "open": false, "text": "- 변경: 빈 칸을 미확인으로 적음" },
+    { "src": "CHANGELOG", "open": false, "text": "- 원인: 같은 경로로 설명됨(미확인으로 남겼던 항목)." },
+    { "src": "CHANGELOG", "open": false, "text": "- 변경: 번호를 뗀 글이 미실행, 미측정, 미확인 뿐인 조각은 항목에서 뺌." }
+  ]
+}

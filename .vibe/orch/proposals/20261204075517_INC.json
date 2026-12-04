@@ -1,0 +1,31 @@
+{
+  "id": "20261204075517_INC",
+  "at": "2026-12-04T07:55:17+09:00",
+  "ms": 1796338517017,
+  "source": "incident",
+  "status": "pending",
+  "sig": "un 감지기 안내 문구 창 연 뒤 첫 실행 n분 고정 을 실제 대기 값으로 바꿈",
+  "title": "U32 감지기 안내 문구 '창 연 뒤 첫 실행 25분 고정' 을 실제 대기 값으로 바꿈",
+  "evidence": "tools/VibeManager/orch-usercheck.js:954 주석, 978 detail 문구가 25분 고정을 적음. 이번 안 반영 뒤에는 주기를 넘으면 60초라 문구가 틀려짐",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js"
+  ],
+  "before_after": "detail '창 연 뒤 첫 실행 25분 고정(orch-consult.js init)' → orch-consult firstDelayMs() 값을 분으로 적음",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js : 반영 전 미측정, 기대 FAIL 0. 같은 파일을 고치는 20261204044617_SELF 와 함께 반영",
+  "rollback": "반영 전 사본(.bak_)으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261204_072240_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "detector",
+  "park": {
+    "group": "기능 추가",
+    "at": "2026-12-04 08:00:55",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801522855072,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

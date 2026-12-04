@@ -1,0 +1,17 @@
+{
+  "name": "wijmo-flexgrid",
+  "axis": "tobeGrid",
+  "label": "TO-BE 그리드 Wijmo FlexGrid",
+  "contract_version": "v1",
+  "contract_file": "tools/packs/contract_v1.json",
+  "provides": ["tobeProbe"],
+  "entry": {
+    "contract": "contract.js",
+    "selftest": "selftest.js"
+  },
+  "impl_root": "tools/E2E/lib",
+  "impl_note": "lib 파일은 고치지 않음(CheckList 가 읽음). contract.js 는 계약 함수 이름에 lib 함수 경로만 대응시킴",
+  "selftest_note": "대응한 함수가 lib 파일에 있는지 정적 확인. 브라우저 실행 없음",
+  "written_at": "2026-12-04",
+  "proposal": "20261204080744_SELF"
+}

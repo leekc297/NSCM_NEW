@@ -1,0 +1,1403 @@
+{
+  "name": "csharp-winforms",
+  "label": "AS-IS 언어·UI C#.NET WinForms",
+  "axis": "asisLang",
+  "contract_version": "v1",
+  "contract_file": "tools/packs/contract_v1.json",
+  "provides": [
+    "asisParser",
+    "asisLive"
+  ],
+  "optional": [
+    "asisLive"
+  ],
+  "skills": [
+    "csharp-expert",
+    "winforms-expert"
+  ],
+  "requires": [
+    "dotnet",
+    "python"
+  ],
+  "entry": "contract.py",
+  "selftest": "selftest.py",
+  "impl": {
+    "asisParser": {
+      "parse": "tools/AsisFacts/_bin/AsisFacts.dll pack --config tools/AsisFacts/asisfacts.json [--out 폴더] <화면ID> (pack.ps1 과 같은 명령)",
+      "scan": "tools/AsisFacts/run.ps1 (빌드, 함정 시험, 전체 스캔, 교차검증)",
+      "agent": "tools/AsisFacts/agent.ps1 <화면ID> (분석서 5종)",
+      "crosscheck": "tools/AsisFacts/verify/crosscheck.py main() --root --out [--config]"
+    },
+    "asisLive": {
+      "open": "tools/AsisLive/asis_live_run.py <화면ID> [--find-timeout] [--rows] [--no-find] [--keep] [--scenario]",
+      "query": "asis_live_run.py --scenario <조건 JSON> 결과 Doc/asislive/<화면ID>/latest.json",
+      "dump": "Doc/asislive/<화면ID>/latest.json 의 run 폴더 controls.json, grids.json"
+    }
+  },
+  "source": {
+    "file": "Doc/vm_multi_project/p5/pack_members.csv",
+    "filter": "팩 = csharp-winforms",
+    "rows": 221,
+    "members_rule": "원천 = 코드",
+    "rules_rule": "원천 = P0 분류표 행(PACK)"
+  },
+  "counts": {
+    "members": 103,
+    "members_by_folder": {
+      "Analysis": 1,
+      "AsisFacts": 16,
+      "AsisLive": 6,
+      "AsisLocal": 3,
+      "Docs": 3,
+      "E2E": 1,
+      "Harness": 69,
+      "VibeManager": 4
+    },
+    "rules": 118
+  },
+  "members": [
+    {
+      "file": "tools/Analysis/ssp_flow.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/AsisFacts/datasets.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/AsisFacts/links.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/AsisFacts/run.ps1",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/AsisFacts/src/Actions.cs",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/AsisFacts/src/Agent.cs",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/AsisFacts/src/Common.cs",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/AsisFacts/src/CsExtractor.cs",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/AsisFacts/src/CsModel.cs",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/AsisFacts/src/DbGrid.cs",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/AsisFacts/src/FoxQuery.cs",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/AsisFacts/src/Link.cs",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/AsisFacts/src/Pack.cs",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/AsisFacts/src/Program.cs",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/AsisFacts/src/Semantic.cs",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/AsisFacts/verify/crosscheck.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/AsisFacts/verify/traptest.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/AsisLive/asis_live_proof_answers.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/AsisLive/asis_live_run.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/AsisLive/asis_live_save_draft.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/AsisLive/asis_live_scen_run.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/AsisLive/asis_live_sheet_nav.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/AsisLive/host/AsisLiveHost.cs",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/AsisLocal/asis_env_check.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/AsisLocal/audit_foxquery.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/AsisLocal/gen_foxquery_supplement.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Docs/ops_struct.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Docs/ui_design_lookup.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Docs/vm_intro.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/E2E/gen-e2e.js",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/_orig/_tmp_new_sort.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/_orig/asis_layout.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/_orig/asis_live_ingest.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/_orig/combo_oracle.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/_orig/facts_cellrules.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/_orig/facts_combosrc.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/_orig/facts_gridcols.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/_orig/facts_lockrules.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/_orig/facts_popup.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/_orig/facts_sortrules.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/_orig/feature_inventory.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/_orig/gen_expect.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/_orig/llm_facts.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/_orig/llm_review.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/_orig/lookup_check.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/_orig/mapping_trace.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/_orig/new_screen_precheck.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/_orig/opinion_intake.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/_orig/popup_args_check.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/_tmp_new_sort.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/asis_layout.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/asis_live_ingest.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/combo_oracle.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/criteria_build.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/facts_cellrules.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/facts_combosrc.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/facts_gridcols.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/facts_lockrules.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/facts_popup.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/facts_sortrules.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/feature_inventory.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/gen_expect.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/llm_facts.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/llm_review.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/lookup_check.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/mapping_trace.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/new_screen_precheck.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/opinion_intake.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/_verify_next/popup_args_check.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/gen.js",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/lib/searchcond.js",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/templates.js",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/verify/_tmp_new_sort.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/verify/asis_layout.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/verify/asis_live_ingest.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/verify/asis_sem.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/verify/combo_oracle.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/verify/criteria_build.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/verify/facts_cellrules.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/verify/facts_combosrc.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/verify/facts_defcols.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/verify/facts_gridcols.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/verify/facts_lockrules.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/verify/facts_popup.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/verify/facts_scan.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/verify/facts_sortrules.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/verify/feature_inventory.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/verify/form_scen_gen.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/verify/gen_expect.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/verify/gen_param_map.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/verify/judge.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/verify/llm_facts.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/verify/llm_review.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/verify/lockfacts_scan.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/verify/lookup_check.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/verify/mapping_trace.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/verify/new_screen_precheck.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/verify/opinion_intake.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/Harness/verify/popup_args_check.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/VibeManager/orch-consult.js",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/VibeManager/orch-longrun.js",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/VibeManager/test/t_orch_consult_roles.js",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    },
+    {
+      "file": "tools/VibeManager/test/t_orch_longrun.js",
+      "mixed": "Y",
+      "origName": "csharp-winforms"
+    }
+  ],
+  "rules": [
+    {
+      "id": "H001",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/asis-button-mapping.md",
+      "mixed": "Y",
+      "origName": "csharp-winforms|react"
+    },
+    {
+      "id": "H002",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/asis-coverage-check.md",
+      "mixed": "Y",
+      "origName": "csharp-winforms|react|oracle|wijmo|spring"
+    },
+    {
+      "id": "H004",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/asis-grid-cell-event-full-extraction.md",
+      "mixed": "Y",
+      "origName": "csharp-winforms|react"
+    },
+    {
+      "id": "H005",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/asis-msg-inventory.md",
+      "mixed": "Y",
+      "origName": "oracle|mssql|csharp-winforms"
+    },
+    {
+      "id": "H007",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/auth-by-userid-not-groupid.md",
+      "mixed": "Y",
+      "origName": "react|csharp-winforms"
+    },
+    {
+      "id": "H010",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/cascade-combo-filter.md",
+      "mixed": "Y",
+      "origName": "react|wijmo|oracle|csharp-winforms"
+    },
+    {
+      "id": "H011",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/cascade-pattern-check.md",
+      "mixed": "Y",
+      "origName": "csharp-winforms|wijmo|react"
+    },
+    {
+      "id": "H020",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/comment-live-code-discrimination.md",
+      "mixed": "Y",
+      "origName": "csharp-winforms|oracle|mssql"
+    },
+    {
+      "id": "H025",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/datagrid-shared-component-mandatory.md",
+      "mixed": "Y",
+      "origName": "wijmo|react|csharp-winforms"
+    },
+    {
+      "id": "H036",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/feature-button-meta-completeness.md",
+      "mixed": "Y",
+      "origName": "csharp-winforms|react"
+    },
+    {
+      "id": "H037",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/figma-layout-parity-mandatory.md",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "H043",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/grid-cell-interaction-patterns-mandatory.md",
+      "mixed": "Y",
+      "origName": "react|wijmo|csharp-winforms"
+    },
+    {
+      "id": "H046",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/grid-insert-and-modal-derived-parity.md",
+      "mixed": "Y",
+      "origName": "csharp-winforms|wijmo|react"
+    },
+    {
+      "id": "H047",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/grid-insert-position-and-filter-contract.md",
+      "mixed": "Y",
+      "origName": "react|wijmo|csharp-winforms"
+    },
+    {
+      "id": "H048",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/grid-interaction-patterns.md",
+      "mixed": "Y",
+      "origName": "react|wijmo|csharp-winforms"
+    },
+    {
+      "id": "H060",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/msg-id-asis-tobe-conversion.md",
+      "mixed": "Y",
+      "origName": "csharp-winforms|react"
+    },
+    {
+      "id": "H073",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/oracle-sp-perf-anti-patterns.md",
+      "mixed": "Y",
+      "origName": "oracle|mssql|csharp-winforms"
+    },
+    {
+      "id": "H077",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/pivot-header-drilldown.md",
+      "mixed": "Y",
+      "origName": "wijmo|react|farpoint"
+    },
+    {
+      "id": "H079",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/popup-asis-analysis.md",
+      "mixed": "Y",
+      "origName": "csharp-winforms|react"
+    },
+    {
+      "id": "H083",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/pre-submit.md",
+      "mixed": "Y",
+      "origName": "spring|oracle|mssql|wijmo|csharp-winforms"
+    },
+    {
+      "id": "H094",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/screen-additional-skills-mandatory.md",
+      "mixed": "Y",
+      "origName": "react|wijmo|csharp-winforms"
+    },
+    {
+      "id": "H095",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/screen-analysis-workbook-standard.md",
+      "mixed": "Y",
+      "origName": "csharp-winforms|oracle"
+    },
+    {
+      "id": "H096",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/screen-asis-pre-analysis-mandatory.md",
+      "mixed": "Y",
+      "origName": "csharp-winforms|react"
+    },
+    {
+      "id": "H097",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/screen-combo-validation-message-mandatory.md",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "H099",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/screen-conventions-mandatory.md",
+      "mixed": "Y",
+      "origName": "react|wijmo|csharp-winforms"
+    },
+    {
+      "id": "H100",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/screen-create-checklist.md",
+      "mixed": "Y",
+      "origName": "csharp-winforms|spring|oracle|mssql"
+    },
+    {
+      "id": "H102",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/screen-grid-edit-merge-and-meta-mandatory.md",
+      "mixed": "Y",
+      "origName": "react|wijmo|csharp-winforms"
+    },
+    {
+      "id": "H103",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/screen-meta-and-permissions-mandatory.md",
+      "mixed": "Y",
+      "origName": "react|csharp-winforms"
+    },
+    {
+      "id": "H104",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/screen-modal-cascade-filter-analysis.md",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "H105",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/screen-runtime-pitfalls-mandatory.md",
+      "mixed": "Y",
+      "origName": "wijmo|react|csharp-winforms"
+    },
+    {
+      "id": "H107",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/sdm-domain-development-standard.md",
+      "mixed": "Y",
+      "origName": "csharp-winforms|oracle"
+    },
+    {
+      "id": "H113",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/search-condition-datasource-asis-parity.md",
+      "mixed": "Y",
+      "origName": "oracle|csharp-winforms|mssql|foxquery|react|spring"
+    },
+    {
+      "id": "H118",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/sheet-name-asis-preserve-mandatory.md",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "H139",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/ui-category-setup-column-meta.md",
+      "mixed": "Y",
+      "origName": "wijmo|react|farpoint|spring"
+    },
+    {
+      "id": "H145",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/ui-mandatory-12-behaviors.md",
+      "mixed": "Y",
+      "origName": "wijmo|csharp-winforms|react"
+    },
+    {
+      "id": "H146",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/ui-meta-consumption-and-crud-path-coverage.md",
+      "mixed": "Y",
+      "origName": "csharp-winforms|oracle"
+    },
+    {
+      "id": "H147",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/ui-meta-dictionary-mandatory.md",
+      "mixed": "Y",
+      "origName": "csharp-winforms|oracle|mssql|react"
+    },
+    {
+      "id": "H149",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/ui-selfcheck-runtime-mandatory.md",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "H151",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/ui-work-entry-playbook.md",
+      "mixed": "Y",
+      "origName": "wijmo|csharp-winforms|oracle|react"
+    },
+    {
+      "id": "H153",
+      "kind": "룰 hook 문서",
+      "file": "Doc/_rules_v2/hooks/verification-evidence-and-scale.md",
+      "mixed": "Y",
+      "origName": "csharp-winforms|react"
+    },
+    {
+      "id": "CR-086",
+      "kind": "TO-BE 룰(TOBE_DEV, scope ALL, 출처 confirmed_requirements.csv)",
+      "file": "tools/Harness/rules/tobe_rule_registry.csv",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "CR-089",
+      "kind": "TO-BE 룰(TOBE_DEV, scope ALL, 출처 confirmed_requirements.csv)",
+      "file": "tools/Harness/rules/tobe_rule_registry.csv",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "AG-001",
+      "kind": "TO-BE 룰(TOBE_DIFF, scope ALL, 출처 allowed_gaps.csv)",
+      "file": "tools/Harness/rules/tobe_rule_registry.csv",
+      "mixed": "Y",
+      "origName": "csharp-winforms;react18-nscm"
+    },
+    {
+      "id": "AG-002",
+      "kind": "TO-BE 룰(TOBE_DIFF, scope ALL, 출처 allowed_gaps.csv)",
+      "file": "tools/Harness/rules/tobe_rule_registry.csv",
+      "mixed": "Y",
+      "origName": "csharp-winforms;react18-nscm"
+    },
+    {
+      "id": "AG-003",
+      "kind": "TO-BE 룰(TOBE_DIFF, scope ALL, 출처 allowed_gaps.csv)",
+      "file": "tools/Harness/rules/tobe_rule_registry.csv",
+      "mixed": "Y",
+      "origName": "csharp-winforms;react18-nscm"
+    },
+    {
+      "id": "AG-004",
+      "kind": "TO-BE 룰(TOBE_DIFF, scope ALL, 출처 allowed_gaps.csv)",
+      "file": "tools/Harness/rules/tobe_rule_registry.csv",
+      "mixed": "Y",
+      "origName": "csharp-winforms;react18-nscm"
+    },
+    {
+      "id": "AG-005",
+      "kind": "TO-BE 룰(TOBE_DIFF, scope ALL, 출처 allowed_gaps.csv)",
+      "file": "tools/Harness/rules/tobe_rule_registry.csv",
+      "mixed": "Y",
+      "origName": "csharp-winforms;react18-nscm"
+    },
+    {
+      "id": "AG-006",
+      "kind": "TO-BE 룰(TOBE_DIFF, scope ALL, 출처 allowed_gaps.csv)",
+      "file": "tools/Harness/rules/tobe_rule_registry.csv",
+      "mixed": "Y",
+      "origName": "csharp-winforms;react18-nscm"
+    },
+    {
+      "id": "AG-007",
+      "kind": "TO-BE 룰(TOBE_DIFF, scope ALL, 출처 allowed_gaps.csv)",
+      "file": "tools/Harness/rules/tobe_rule_registry.csv",
+      "mixed": "Y",
+      "origName": "csharp-winforms;react18-nscm"
+    },
+    {
+      "id": "AG-008",
+      "kind": "TO-BE 룰(TOBE_DIFF, scope ALL, 출처 allowed_gaps.csv)",
+      "file": "tools/Harness/rules/tobe_rule_registry.csv",
+      "mixed": "Y",
+      "origName": "csharp-winforms;react18-nscm"
+    },
+    {
+      "id": "AG-009",
+      "kind": "TO-BE 룰(TOBE_DIFF, scope ALL, 출처 allowed_gaps.csv)",
+      "file": "tools/Harness/rules/tobe_rule_registry.csv",
+      "mixed": "Y",
+      "origName": "csharp-winforms;react18-nscm"
+    },
+    {
+      "id": "AG-010",
+      "kind": "TO-BE 룰(TOBE_DIFF, scope ALL, 출처 allowed_gaps.csv)",
+      "file": "tools/Harness/rules/tobe_rule_registry.csv",
+      "mixed": "Y",
+      "origName": "csharp-winforms;react18-nscm"
+    },
+    {
+      "id": "AG-011",
+      "kind": "TO-BE 룰(TOBE_DIFF, scope ALL, 출처 allowed_gaps.csv)",
+      "file": "tools/Harness/rules/tobe_rule_registry.csv",
+      "mixed": "Y",
+      "origName": "csharp-winforms;react18-nscm"
+    },
+    {
+      "id": "AG-012",
+      "kind": "TO-BE 룰(TOBE_DIFF, scope ALL, 출처 allowed_gaps.csv)",
+      "file": "tools/Harness/rules/tobe_rule_registry.csv",
+      "mixed": "Y",
+      "origName": "csharp-winforms;react18-nscm"
+    },
+    {
+      "id": "AG-013",
+      "kind": "TO-BE 룰(TOBE_DIFF, scope ALL, 출처 allowed_gaps.csv)",
+      "file": "tools/Harness/rules/tobe_rule_registry.csv",
+      "mixed": "Y",
+      "origName": "csharp-winforms;react18-nscm"
+    },
+    {
+      "id": "AG-014",
+      "kind": "TO-BE 룰(TOBE_DIFF, scope ALL, 출처 allowed_gaps.csv)",
+      "file": "tools/Harness/rules/tobe_rule_registry.csv",
+      "mixed": "Y",
+      "origName": "csharp-winforms;react18-nscm"
+    },
+    {
+      "id": "AG-015",
+      "kind": "TO-BE 룰(TOBE_DIFF, scope ALL, 출처 allowed_gaps.csv)",
+      "file": "tools/Harness/rules/tobe_rule_registry.csv",
+      "mixed": "Y",
+      "origName": "csharp-winforms;react18-nscm"
+    },
+    {
+      "id": "AG-016",
+      "kind": "TO-BE 룰(TOBE_DIFF, scope ALL, 출처 allowed_gaps.csv)",
+      "file": "tools/Harness/rules/tobe_rule_registry.csv",
+      "mixed": "Y",
+      "origName": "csharp-winforms;react18-nscm"
+    },
+    {
+      "id": "AG-017",
+      "kind": "TO-BE 룰(TOBE_DIFF, scope ALL, 출처 allowed_gaps.csv)",
+      "file": "tools/Harness/rules/tobe_rule_registry.csv",
+      "mixed": "Y",
+      "origName": "csharp-winforms;react18-nscm"
+    },
+    {
+      "id": "AG-018",
+      "kind": "TO-BE 룰(TOBE_DIFF, scope ALL, 출처 allowed_gaps.csv)",
+      "file": "tools/Harness/rules/tobe_rule_registry.csv",
+      "mixed": "Y",
+      "origName": "csharp-winforms;react18-nscm"
+    },
+    {
+      "id": "AG-019",
+      "kind": "TO-BE 룰(TOBE_DIFF, scope ALL, 출처 allowed_gaps.csv)",
+      "file": "tools/Harness/rules/tobe_rule_registry.csv",
+      "mixed": "Y",
+      "origName": "csharp-winforms;react18-nscm"
+    },
+    {
+      "id": "AG-020",
+      "kind": "TO-BE 룰(TOBE_DIFF, scope ALL, 출처 allowed_gaps.csv)",
+      "file": "tools/Harness/rules/tobe_rule_registry.csv",
+      "mixed": "Y",
+      "origName": "csharp-winforms;react18-nscm"
+    },
+    {
+      "id": "AG-021",
+      "kind": "TO-BE 룰(TOBE_DIFF, scope ALL, 출처 allowed_gaps.csv)",
+      "file": "tools/Harness/rules/tobe_rule_registry.csv",
+      "mixed": "Y",
+      "origName": "csharp-winforms;react18-nscm"
+    },
+    {
+      "id": "HR005",
+      "kind": "하네스 규칙 CSV",
+      "file": "tools/Harness/rules/allowed_gaps.csv",
+      "mixed": "Y",
+      "origName": "csharp-winforms|farpoint|react-fe|wijmo"
+    },
+    {
+      "id": "HR028",
+      "kind": "하네스 규칙 CSV",
+      "file": "tools/Harness/rules/map_button.csv",
+      "mixed": "Y",
+      "origName": "csharp-winforms|react-fe"
+    },
+    {
+      "id": "HR029",
+      "kind": "하네스 규칙 CSV",
+      "file": "tools/Harness/rules/map_control.csv",
+      "mixed": "Y",
+      "origName": "csharp-winforms|farpoint|react-fe|wijmo"
+    },
+    {
+      "id": "HR032",
+      "kind": "하네스 규칙 CSV",
+      "file": "tools/Harness/rules/map_event.csv",
+      "mixed": "Y",
+      "origName": "csharp-winforms|react-fe|wijmo"
+    },
+    {
+      "id": "HP003",
+      "kind": "하네스 프롬프트 문서",
+      "file": "tools/Harness/prompts/vmo_work_asislive.md",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "HP006",
+      "kind": "하네스 프롬프트 문서",
+      "file": "tools/Harness/prompts/vmo_work_facts.md",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "HP007",
+      "kind": "하네스 프롬프트 문서",
+      "file": "tools/Harness/prompts/vmo_work_formscen.md",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "HP009",
+      "kind": "하네스 프롬프트 문서",
+      "file": "tools/Harness/prompts/vmo_work_lockfacts.md",
+      "mixed": "N",
+      "origName": "csharp-winforms|farpoint"
+    },
+    {
+      "id": "UR-R26",
+      "kind": "user_rules 항목(omission)",
+      "file": "tools/VibeManager/user_rules.json",
+      "mixed": "Y",
+      "origName": "csharp-winforms|oracle|react-fe"
+    },
+    {
+      "id": "UR-R37",
+      "kind": "user_rules 항목(omission)",
+      "file": "tools/VibeManager/user_rules.json",
+      "mixed": "Y",
+      "origName": "csharp-winforms|mssql|oracle|react-fe"
+    },
+    {
+      "id": "UR-R211",
+      "kind": "user_rules 항목(omission)",
+      "file": "tools/VibeManager/user_rules.json",
+      "mixed": "Y",
+      "origName": "csharp-winforms|react-fe"
+    },
+    {
+      "id": "UR-R228",
+      "kind": "user_rules 항목(omission)",
+      "file": "tools/VibeManager/user_rules.json",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "UR-R258",
+      "kind": "user_rules 항목(omission)",
+      "file": "tools/VibeManager/user_rules.json",
+      "mixed": "Y",
+      "origName": "csharp-winforms|react-fe|spring-be"
+    },
+    {
+      "id": "UR-R268",
+      "kind": "user_rules 항목(omission)",
+      "file": "tools/VibeManager/user_rules.json",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "UR-R287",
+      "kind": "user_rules 항목(output)",
+      "file": "tools/VibeManager/user_rules.json",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "UR-R335",
+      "kind": "user_rules 항목(omission)",
+      "file": "tools/VibeManager/user_rules.json",
+      "mixed": "Y",
+      "origName": "csharp-winforms|mssql"
+    },
+    {
+      "id": "V001",
+      "kind": "검증 도구 Python",
+      "file": "tools/Harness/verify/_tmp_new_sort.py",
+      "mixed": "N",
+      "origName": "farpoint|csharp-winforms"
+    },
+    {
+      "id": "V010",
+      "kind": "검증 도구 Python",
+      "file": "tools/Harness/verify/asis_layout.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "V011",
+      "kind": "검증 도구 Python",
+      "file": "tools/Harness/verify/asis_live.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "V014",
+      "kind": "검증 도구 Python",
+      "file": "tools/Harness/verify/asis_live_ingest.py",
+      "mixed": "N",
+      "origName": "foxquery"
+    },
+    {
+      "id": "V016",
+      "kind": "검증 도구 Python",
+      "file": "tools/Harness/verify/asis_sem.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "V018",
+      "kind": "검증 도구 Python",
+      "file": "tools/Harness/verify/asis_variant.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "V039",
+      "kind": "검증 도구 Python",
+      "file": "tools/Harness/verify/decide_apply.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "V042",
+      "kind": "검증 도구 Python",
+      "file": "tools/Harness/verify/dedup_pre.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "V055",
+      "kind": "검증 도구 Python",
+      "file": "tools/Harness/verify/dup_audit.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "V080",
+      "kind": "검증 도구 Python",
+      "file": "tools/Harness/verify/facts_defcols.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "V084",
+      "kind": "검증 도구 Python",
+      "file": "tools/Harness/verify/facts_popup.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "V089",
+      "kind": "검증 도구 Python",
+      "file": "tools/Harness/verify/facts_scan.py",
+      "mixed": "N",
+      "origName": "foxquery|csharp-winforms"
+    },
+    {
+      "id": "V090",
+      "kind": "검증 도구 Python",
+      "file": "tools/Harness/verify/facts_sortrules.py",
+      "mixed": "N",
+      "origName": "farpoint|csharp-winforms"
+    },
+    {
+      "id": "V092",
+      "kind": "검증 도구 Python",
+      "file": "tools/Harness/verify/feature_inventory.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "V101",
+      "kind": "검증 도구 Python",
+      "file": "tools/Harness/verify/gen_param_map.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "V104",
+      "kind": "검증 도구 Python",
+      "file": "tools/Harness/verify/guess_scan.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "V111",
+      "kind": "검증 도구 Python",
+      "file": "tools/Harness/verify/judge_lockfile_selftest.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "V119",
+      "kind": "검증 도구 Python",
+      "file": "tools/Harness/verify/llm_facts.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "V120",
+      "kind": "검증 도구 Python",
+      "file": "tools/Harness/verify/llm_review.py",
+      "mixed": "Y",
+      "origName": "oracle|foxquery|csharp-winforms|react-fe|spring-be"
+    },
+    {
+      "id": "V121",
+      "kind": "검증 도구 Python",
+      "file": "tools/Harness/verify/lockfacts_scan.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "V133",
+      "kind": "검증 도구 Python",
+      "file": "tools/Harness/verify/opinion_intake.py",
+      "mixed": "Y",
+      "origName": "oracle|csharp-winforms|react-fe|spring-be"
+    },
+    {
+      "id": "V141",
+      "kind": "검증 도구 Python",
+      "file": "tools/Harness/verify/popup_args_check.py",
+      "mixed": "Y",
+      "origName": "csharp-winforms|react-fe"
+    },
+    {
+      "id": "V174",
+      "kind": "검증 도구 Python",
+      "file": "tools/Harness/verify/sheet_nav_gen.py",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "L006",
+      "kind": "E2E lib TypeScript",
+      "file": "tools/E2E/lib/btnpopup.ts",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "L019",
+      "kind": "E2E lib TypeScript",
+      "file": "tools/E2E/lib/condeval.ts",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "L031",
+      "kind": "E2E lib JavaScript",
+      "file": "tools/E2E/lib/excelcheck.selftest.js",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "L044",
+      "kind": "E2E lib JavaScript",
+      "file": "tools/E2E/lib/insertpre.selftest.js",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "L056",
+      "kind": "E2E lib JavaScript",
+      "file": "tools/E2E/lib/m1upload.selftest.js",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "L057",
+      "kind": "E2E lib TypeScript",
+      "file": "tools/E2E/lib/m1upload.ts",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "L058",
+      "kind": "E2E lib JavaScript",
+      "file": "tools/E2E/lib/mergecheck.selftest.js",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "L072",
+      "kind": "E2E lib TypeScript",
+      "file": "tools/E2E/lib/periodasis.ts",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "L083",
+      "kind": "E2E lib JavaScript",
+      "file": "tools/E2E/lib/rowlink.u5.selftest.js",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "L088",
+      "kind": "E2E lib JavaScript",
+      "file": "tools/E2E/lib/saveerr.selftest.js",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "Q001",
+      "kind": "quick 항목(UI 분석·생성·보완 (ID 필요))",
+      "file": "tools/VibeManager/quick.json",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "Q002",
+      "kind": "quick 항목(UI 분석·생성·보완 (ID 필요))",
+      "file": "tools/VibeManager/quick.json",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "Q066",
+      "kind": "quick 항목(Server(Start/Finish))",
+      "file": "tools/VibeManager/quick.json",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "Q067",
+      "kind": "quick 항목(Server(Start/Finish))",
+      "file": "tools/VibeManager/quick.json",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "Q068",
+      "kind": "quick 항목(Server(Start/Finish))",
+      "file": "tools/VibeManager/quick.json",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    },
+    {
+      "id": "Q089",
+      "kind": "quick 항목(환경설정)",
+      "file": "tools/VibeManager/quick.json",
+      "mixed": "N",
+      "origName": "csharp-winforms"
+    }
+  ]
+}

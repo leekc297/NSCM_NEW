@@ -1,165 +1,78 @@
 {
- "at": "2026-12-02 16:56:37",
- "scanAt": "2026-12-02 15:22:23",
+ "at": "2026-12-04 03:56:20",
+ "scanAt": "2026-12-04 01:05:37",
  "items": [
   {
-   "key": "S16|C|X-ROW|진입점 집계 #검사 — <C>:# (미실행 검사가 남아 판정필요)",
-   "what": "미검증 묶음 X-ROW ERROR 322행/26화면",
-   "rule_id": "X-ROW",
+   "key": "S16|C|M4|[검사기 미검증] <C> 트리거 그리드 #행(다른 그리드 첫 행 선택 뒤",
+   "what": "미검증 묶음 M4 ERROR 76행/4화면",
+   "rule_id": "M4",
    "result": "ERROR",
-   "sig": "진입점 집계 #검사 — <C>:# (미실행 검사가 남아 판정필요)",
-   "rows": 322,
+   "sig": "[검사기 미검증] <C> 트리거 그리드 #행(다른 그리드 첫 행 선택 뒤에도 #행 <C>) — 팝업에서 가져온 값이 행에 하나도 반영되지 않음",
+   "rows": 76,
    "screens": [
-    "DMF0006",
-    "DMF0014",
-    "DMF0035",
-    "DMF0040",
-    "DMF0045",
-    "DMF0048",
-    "DMF0053",
-    "DMF0068",
-    "DMF0072",
-    "DMF0074",
-    "SCP0007",
-    "SCP0016",
-    "SCP0020",
-    "SCP0041",
-    "SCP0084",
-    "SCP0100",
-    "SCP0108",
-    "SSP0003",
     "SSP0015",
     "SSP0021",
     "SSP0023",
-    "SSP0024",
-    "SSP0025",
-    "SSP0046",
-    "SSP0060",
-    "SSP0200"
+    "SSP0060"
    ],
    "samples": [
     {
-     "menu_id": "DMF0006",
-     "row_id": "T-55232420",
-     "target": "DMF0006_CustomerModelMapping.Form_Load",
-     "evidence": "진입점 집계 1검사 — NOT_RUN:1 (미실행 검사가 남아 판정필요)"
+     "menu_id": "SSP0015",
+     "row_id": "T-1e790a5d",
+     "target": "DIVISION_ID / Div",
+     "evidence": "[검사기 미검증] ERP_SO_NO 트리거 그리드 0행(다른 그리드 첫 행 선택 뒤에도 0행 T305) — 팝업에서 가져온 값이 행에 하나도 반영되지 않음"
     },
     {
-     "menu_id": "DMF0014",
-     "row_id": "T-1559bb7b",
-     "target": "DMF0014_CustFcstUpload.CreateSpread",
-     "evidence": "진입점 집계 4검사 — NOT_RUN:4 (미실행 검사가 남아 판정필요)"
+     "menu_id": "SSP0021",
+     "row_id": "T-82350dfd",
+     "target": "PROJECT_CODE / Prj Code",
+     "evidence": "[검사기 미검증] ERP_SO_NO 트리거 그리드 0행(다른 그리드 첫 행 선택 뒤에도 0행 T305) — 팝업에서 가져온 값이 행에 하나도 반영되지 않음"
     },
     {
-     "menu_id": "DMF0035",
-     "row_id": "T-5784740c",
-     "target": "DMF0035_MktFcstWaterfall.CreateSpread",
-     "evidence": "진입점 집계 4검사 — NOT_RUN:4 (미실행 검사가 남아 판정필요)"
+     "menu_id": "SSP0023",
+     "row_id": "T-e9267327",
+     "target": "btnMeasure",
+     "evidence": "[검사기 미검증] ERP_SO_NO 트리거 그리드 0행(다른 그리드 첫 행 선택 뒤에도 0행 T305) — 팝업에서 가져온 값이 행에 하나도 반영되지 않음"
     }
    ]
   },
   {
-   "key": "S16|C|X-ROW|진입점 집계 #검사 — <C>:# · <C>:#",
-   "what": "미검증 묶음 X-ROW ERROR 113행/25화면",
-   "rule_id": "X-ROW",
+   "key": "S16|C|H5|<C> 현재 그리드에 없음 — 표시 여부는 A# → 기계 판정 불가 — ",
+   "what": "미검증 묶음 H5 ERROR 75행/10화면",
+   "rule_id": "H5",
    "result": "ERROR",
-   "sig": "진입점 집계 #검사 — <C>:# · <C>:#",
-   "rows": 113,
+   "sig": "<C> 현재 그리드에 없음 — 표시 여부는 A# → 기계 판정 불가 — 수동 검수 대상(작업 원장 W#)",
+   "rows": 75,
    "screens": [
     "DMF0005",
-    "DMF0006",
     "DMF0042",
-    "DMF0045",
-    "DMF0048",
-    "DMF0072",
-    "SCP0005",
     "SCP0007",
     "SCP0020",
-    "SCP0033",
-    "SCP0037",
-    "SCP0100",
     "SCP0108",
-    "SCP0122",
-    "SCP0127",
-    "SCP0131",
     "SSP0003",
     "SSP0015",
     "SSP0021",
-    "SSP0023",
-    "SSP0024",
-    "SSP0025",
-    "SSP0046",
     "SSP0060",
     "SSP0200"
    ],
    "samples": [
     {
      "menu_id": "DMF0005",
-     "row_id": "T-25df7678",
-     "target": "DMF0005_SaleSite_PjtModelMapping.InitControls",
-     "evidence": "진입점 집계 17검사 — PASS:11 · ERROR:6"
-    },
-    {
-     "menu_id": "DMF0006",
-     "row_id": "T-ac9f5b96",
-     "target": "DMF0006_CustomerModelMapping.clbDivision_SelectedIndexChanged",
-     "evidence": "진입점 집계 13검사 — NOT_RUN:10 · ERROR:3"
+     "row_id": "T-6c5f2439",
+     "target": "KWH / KWh/Cell",
+     "evidence": "KWH 현재 그리드에 없음 — 표시 여부는 A5 → 기계 판정 불가 — 수동 검수 대상(작업 원장 W7)"
     },
     {
      "menu_id": "DMF0042",
-     "row_id": "T-7caa02ca",
-     "target": "DMF0042_1_RTF.Dispose",
-     "evidence": "진입점 집계 2검사 — PASS:1 · ERROR:1"
-    }
-   ]
-  },
-  {
-   "key": "S16|C|X-ROW|진입점 집계 #검사 — <C>:#",
-   "what": "미검증 묶음 X-ROW ERROR 106행/20화면",
-   "rule_id": "X-ROW",
-   "result": "ERROR",
-   "sig": "진입점 집계 #검사 — <C>:#",
-   "rows": 106,
-   "screens": [
-    "DMF0005",
-    "DMF0042",
-    "SCP0007",
-    "SCP0020",
-    "SCP0033",
-    "SCP0041",
-    "SCP0084",
-    "SCP0108",
-    "SCP0122",
-    "SCP0127",
-    "SCP0131",
-    "SSP0003",
-    "SSP0015",
-    "SSP0021",
-    "SSP0023",
-    "SSP0024",
-    "SSP0025",
-    "SSP0046",
-    "SSP0060",
-    "SSP0200"
-   ],
-   "samples": [
-    {
-     "menu_id": "DMF0005",
-     "row_id": "T-1b67519f",
-     "target": "DMF0005_SaleSite_PjtModelMapping.shtSubDataModel_Changed",
-     "evidence": "진입점 집계 7검사 — ERROR:7"
-    },
-    {
-     "menu_id": "DMF0042",
-     "row_id": "T-f4cc02b3",
-     "target": "DMF0042_1_RTF.CreateSpread",
-     "evidence": "진입점 집계 1검사 — ERROR:1"
+     "row_id": "T-f95fa19f",
+     "target": "COLUMN_NAME",
+     "evidence": "COLUMN_NAME 현재 그리드에 없음 — 표시 여부는 A5 → 기계 판정 불가 — 수동 검수 대상(작업 원장 W7)"
     },
     {
      "menu_id": "SCP0007",
-     "row_id": "T-8f578a07",
-     "target": "SCP0007_BOD.SpdMain_TopChange",
-     "evidence": "진입점 집계 1검사 — ERROR:1"
+     "row_id": "T-3f9bdd6a",
+     "target": "VALID_YN / Valid",
+     "evidence": "VALID_YN 현재 그리드에 없음 — 표시 여부는 A5 → 기계 판정 불가 — 수동 검수 대상(작업 원장 W7)"
     }
    ]
   }

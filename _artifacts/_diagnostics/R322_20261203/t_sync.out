@@ -1,0 +1,48 @@
+BEFORE [('A', 'VARCHAR2', 10, None, None, 'Y'), ('B', 'NUMBER', 0, 5, 0, 'Y'), ('C', 'VARCHAR2', 100, None, None, 'N'), ('X', 'NUMBER', 0, None, None, 'Y'), ('W', 'VARCHAR2', 30, None, None, 'Y')]
+MANUAL_LIST [('ZT_R322_T', 'L', 'LONG', '데이터 타입 LONG — 변경 문장 미지원')]
+DRY_OUT ['EXISTS  ZT_R322_T (컬럼 속성 비교)'] DRY_FAIL ['ORA-20901: DRY: ZT_R322_T 에 DDL 필요 — ALTER TABLE ZT_R322_T ADD (D DATE)']
+AFTER_DRY [('A', 'VARCHAR2', 10, None, None, 'Y'), ('B', 'NUMBER', 0, 5, 0, 'Y'), ('C', 'VARCHAR2', 100, None, None, 'N'), ('X', 'NUMBER', 0, None, None, 'Y'), ('W', 'VARCHAR2', 30, None, None, 'Y')]
+PRE00 ["SELECT 1행 [('ZT_R322_T', 'TABLE', 'VALID', '2026-12-03 16:43')]", "SELECT 3행 [('SCM_MGR', 'ZT_R322_T', 'D'), ('SCM_MGR', 'ZT_R322_T', 'E'), ('SCM_MGR', 'ZT_R322_T', 'L')]", "SELECT 5행 [('SCM_MGR', 'ZT_R322_T', 'A', '10_DDL 반영', 'VARCHAR2', 50, None, None, 'N', 'VARCHAR2', 10, None, None, 'Y'), ('SCM_MGR', 'ZT_R322_T', 'B', '10_DDL 반영', 'NUMBER', 0, 3, 0, 'Y', 'NUMBER', 0, 5, 0, 'Y'), ('SCM_MGR', 'ZT_R322_T', 'C', '10_DDL 반영', 'CLOB', 0, None, None, 'Y', 'VARCHAR2', 100, None, None, 'N'), ('SCM_MGR', 'ZT_R322_T', 'W', '10_DDL 반영', 'VARCHAR2', 10, None, None, 'Y', 'VARCHAR2', 30, None, None, 'Y'), ('SCM_MGR', 'ZT_R322_T', 'X', '10_DDL 반영', 'VARCHAR2', 20, None, None, 'Y', 'NUMBER', 0, None, None, 'Y')]", 'SELECT 0행 []'] []
+RUN_OUT
+  EXISTS  ZT_R322_T (컬럼 속성 비교)
+  ADD     ALTER TABLE ZT_R322_T ADD (D DATE)
+  MODIFY  ALTER TABLE ZT_R322_T MODIFY (A VARCHAR2(50))
+  NULL    ALTER TABLE ZT_R322_T MODIFY (A NOT NULL)
+    MODIFY 불가 ZT_R322_T.B (ORA-01440: column to be modified must be empty to decrease precision or scale) -> 새 컬럼 복사
+  COPY    ALTER TABLE ZT_R322_T ADD (B$NEW NUMBER(3,0))
+  MANUAL  ZT_R322_T.B 사내 NUMBER(3,0) : 값 변환 실패 ORA-01438: value 12345 greater than specified precision (3, 0) for column  — 원 컬럼 유지
+  COPY    ALTER TABLE ZT_R322_T ADD (C$NEW CLOB)
+    COPY  ZT_R322_T.C -> C$NEW 4행
+  DROP    ALTER TABLE ZT_R322_T DROP COLUMN C
+  RENAME  ALTER TABLE ZT_R322_T RENAME COLUMN C$NEW TO C
+  MANUAL  ZT_R322_T.X 사내 VARCHAR2(20) : 인덱스·제약이 쓰는 컬럼 — 복사 변경 안 함
+  MODIFY  ALTER TABLE ZT_R322_T MODIFY (W VARCHAR2(10))
+  ADD     ALTER TABLE ZT_R322_T ADD (E NUMBER DEFAULT 0)
+  NULL    ALTER TABLE ZT_R322_T MODIFY (E NOT NULL)
+  MANUAL  ZT_R322_T.L 사내 LONG : 데이터 타입 LONG — 변경 문장 미지원
+  RESULT  CREATE=0  REBUILD=0  SKIP=0  ALTER=10  MANUAL=3
+RUN_FAIL []
+AFTER [('A', 'VARCHAR2', 50, None, None, 'N'), ('B', 'NUMBER', 0, 5, 0, 'Y'), ('X', 'NUMBER', 0, None, None, 'Y'), ('W', 'VARCHAR2', 10, None, None, 'Y'), ('D', 'DATE', 0, None, None, 'Y'), ('C', 'CLOB', 0, None, None, 'Y'), ('E', 'NUMBER', 0, None, None, 'N')]
+DATA [('a1', 10, 'long text 1', 1, 'w1', 0), ('a2', 20, 'long text 2', 2, 'w2', 0), ('a3', 30, 'long text 3', 3, 'w3', 0), ('big', 12345, 'z', 9, 'w9', 0)]
+RERUN_RESULT ['MANUAL  ZT_R322_T.B 사내 NUMBER(3,0) : 값 변환 실패 ORA-01438: value 12345 greater than specified precision (3, 0) for column  — 원 컬럼 유지', 'MANUAL  ZT_R322_T.X 사내 VARCHAR2(20) : 인덱스·제약이 쓰는 컬럼 — 복사 변경 안 함', 'MANUAL  ZT_R322_T.L 사내 LONG : 데이터 타입 LONG — 변경 문장 미지원', 'RESULT  CREATE=0  REBUILD=0  SKIP=0  ALTER=1  MANUAL=3'] []
+POST00 ["SELECT 1행 [('ZT_R322_T', 'TABLE', 'VALID', '2026-12-03 16:43')]", "SELECT 1행 [('SCM_MGR', 'ZT_R322_T', 'L')]", "SELECT 2행 [('SCM_MGR', 'ZT_R322_T', 'B', '10_DDL 반영', 'NUMBER', 0, 3, 0, 'Y', 'NUMBER', 0, 5, 0, 'Y'), ('SCM_MGR', 'ZT_R322_T', 'X', '10_DDL 반영', 'VARCHAR2', 20, None, None, 'Y', 'NUMBER', 0, None, None, 'Y')]", 'SELECT 0행 []'] []
+ORDER_OUT
+  EXISTS  ZT_R322_T (컬럼 속성 비교)
+  ADD     ALTER TABLE ZT_R322_T ADD (D DATE)
+  COPY    ALTER TABLE ZT_R322_T ADD (C$NEW CLOB)
+    COPY  ZT_R322_T.C -> C$NEW 1행
+  DROP    ALTER TABLE ZT_R322_T DROP COLUMN C
+  RENAME  ALTER TABLE ZT_R322_T RENAME COLUMN C$NEW TO C
+  NULL    ALTER TABLE ZT_R322_T MODIFY (C NOT NULL)
+  ORDER   ALTER TABLE ZT_R322_T MODIFY (D INVISIBLE)
+  ORDER   ALTER TABLE ZT_R322_T MODIFY (D VISIBLE)
+  ORDER   ALTER TABLE ZT_R322_T MODIFY (A INVISIBLE)
+  ORDER   ALTER TABLE ZT_R322_T MODIFY (A VISIBLE)
+  ORDER   ALTER TABLE ZT_R322_T MODIFY (C INVISIBLE)
+  ORDER   ALTER TABLE ZT_R322_T MODIFY (C VISIBLE)
+  RESULT  CREATE=0  REBUILD=0  SKIP=0  ALTER=11  MANUAL=0
+ORDER_FAIL []
+ORDER_AFTER [('D', 'DATE', 0, None, None, 'Y'), ('A', 'VARCHAR2', 10, None, None, 'Y'), ('C', 'CLOB', 0, None, None, 'N')]
+ORDER_DATA [(None, 'a', 'ctext')]
+ORDER_RERUN ['RESULT  CREATE=0  REBUILD=0  SKIP=0  ALTER=0  MANUAL=0'] []
+DROPPED True

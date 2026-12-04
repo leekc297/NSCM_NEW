@@ -3,7 +3,7 @@
   "at": "2026-12-02T07:46:21+09:00",
   "ms": 1796165181831,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "key 하나를 다른 minrows 로 부르면 큰 minrows 실패가 작은 minrows 의 메모를 none 으로 바꿈",
   "title": "key 하나를 다른 minRows 로 부르면 큰 minRows 실패가 작은 minRows 의 메모를 none 으로 바꿈",
   "evidence": "가짜 화면 시험 11(key K3, minRows 1 → 3 → 1): 반영 전 rows=1, 반영 뒤 rows=0 '재시도 생략'. Doc/e2e/specs 에서 minRows 를 넘기는 한 줄 호출 7건은 key 에 #min2, #min3, #min5 를 붙이고 _verify.spec.ts 에만 있음. 나머지 호출 형태는 전수 확인 안 함",
@@ -18,10 +18,92 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T13:00:17+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T13:02:15+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:59:13), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1300"
+    },
+    {
+      "at": "2026-12-03T13:02:19+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T13:08:16+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T13:08:16+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 13:04:07 반영 전 → 13:04:53 반영 뒤. 가짜 화면 시험 11 rows=0 '재시도 생략' → rows=1 '메모 재적용 → 1행'. 1~10번, 12~13번 출력은 반영 전과 같음. 추가 시험 14~17(K5, 최소 3행 실패 메모): 반영 전 15·16·17 전부 재시도 생략 → 반영 뒤 15(3행)·16(5행)은 재시도 생략 유지, 17(1행)은 rows=1 searches=1 div=A. node tools/E2E/lib/condplan.selftest.js ALL PASS. 13:05 ts · 변경 9개 파일",
+      "log": ".vibe\\logs\\2026-12-03T13-02-20_20261202074621SELF_claude_orch.log",
+      "sec": 197,
+      "costUsd": 1.3872329999999995,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "tools/Analysis/ssp_it_precheck/gen_sql_files.py",
+        "tools/Docs/make_docs.py",
+        "tools/Docs/user_manual.py",
+        "tools/E2E/lib/smoke-extra.ts",
+        "tools/Harness/README.md",
+        "tools/Harness/rules/checker_scan_fixed.csv",
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/Harness/rules/lockfacts_scan_ignore.csv"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261202011202_SELF",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261202074620_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796270395681,
+  "autoFp": "2abeaf9635",
+  "applyStartMs": 1796270539653,
+  "aiEndMs": 1796270737508,
+  "verifyJudge": {
+    "at": "2026-12-03T13:05:40+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1300",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796270896212,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node C:/Users/LG/AppData/Local/Temp/er_selftest/t11.js (2026-12-02 t.js 사본, ./condplan 도 원본으로 묶음, VERIFY_ID 없음 = 메모 파일과 계획 파일 읽기·쓰기 없음). 13:04:07 반영 전 '11 same key min1 again A=1 rows=0 searches=0 … 재시도 생략' → 13:04:53 반영 뒤 '11 same key min1 again A=1 rows=1 searches=1 div=A via=Division 'A' 대안 조회(Div A:1행) (메모 재적용 → 1행)'"
+      }
+    ],
+    "changed_files": [
+      "tools/E2E/lib/smoke-extra.ts"
+    ],
+    "verify_result": "2026-12-03 13:04:07 반영 전 → 13:04:53 반영 뒤. 가짜 화면 시험 11 rows=0 '재시도 생략' → rows=1 '메모 재적용 → 1행'. 1~10번, 12~13번 출력은 반영 전과 같음. 추가 시험 14~17(K5, 최소 3행 실패 메모): 반영 전 15·16·17 전부 재시도 생략 → 반영 뒤 15(3행)·16(5행)은 재시도 생략 유지, 17(1행)은 rows=1 searches=1 div=A. node tools/E2E/lib/condplan.selftest.js ALL PASS. 13:05 tsc --noEmit -p tools/E2E/tsconfig.json 오류 0줄(TSC_OK). smoke-extra.ts CR 1204 = LF 1204, 0x08 0건",
+    "note": "변경 위치는 ensureRows 와 실행 중 메모 저장소(ENSURE_MEMO) 선언. 재시도 생략 메모에 min(그때 minRows)과 keep(행이 1건 이상 나왔지만 minRows 미달로 버린 앞 메모)을 남김. 메모를 다시 읽을 때 min ≤ minRows 면 재시도 생략, 더 작으면 keep 을 다시 적용하고 keep 이 없으면 순회함. 화면별 메모 파일(condmemo.ts saveMemo)과 CondMemo 타입은 바꾸지 않음. 2026-12-02 t.js 는 그 뒤 소스에 condplan 가져오기가 추가되어 'loadPlan is not a function' 으로 실패함. 그래서 %TEMP%/er_selftest/t11.js 사본을 만들어 씀(저장소 밖 임시 파일). run_all.js 전체 시험은 묶음 지시대로 실행하지 않음"
+  },
+  "snap": "prop_20261202074621_SELF"
 }

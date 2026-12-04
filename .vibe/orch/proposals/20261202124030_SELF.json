@@ -3,7 +3,7 @@
   "at": "2026-12-02T12:40:30+09:00",
   "ms": 1796182830318,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "rules_hooks.csv 문서류 n행 ai 읽기 검토 플랜 n절",
   "title": "rules_hooks.csv 문서류 91행 AI 읽기 검토(플랜 4.2절)",
   "evidence": "50_DOC_STYLE.md, 10_RULES_KEEP.md 같은 원칙 문서가 grep 1차 분류로 PROJECT 가 됨(플랜 4.1절 예시는 BASE)",
@@ -18,10 +18,122 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T10:04:22+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T10:34:43+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 177/179개 파일 통과(PASS 4257, FAIL 6)(시험 다시 잼: 앞 S2 도중 변경(VM 파일 변경)), 정의 정합 통과, 문장 규칙 위반 0, 점검 도중 VM 파일이 계속 바뀜(3회), 재측정 필요 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261203_self1004"
+    },
+    {
+      "at": "2026-12-03T10:34:48+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 10:52:47",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-03T11:07:56+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 180/180개 파일 통과(PASS 4302, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03 11:07:57",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203110756_SELF"
+    },
+    {
+      "at": "2026-12-03T11:07:57+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 10:51:40 반영 전 check.py: confirm_Y 68행 중 근거 줄 인용 0행(FAIL) → 10:51:41 반영 뒤 check.py: confirm_Y 28행 전부 인용 있음, 인용 131개 원문 줄 대조 일치 131 불일치 0, 1차 자동 분류 잔여 0/91(PASS). rt.py: CRLF 472, BOM 유지, csv 재기록 동일. git diff --stat: 91 insertions, 91 deletions(1 file) · 변경 17개 파일 · 대상 목록 밖 변경 6개: Doc/_doc_style/orch-usercheck.js.style.csv, tools/VibeManager/orch-batch.js, tools/VibeManager/orch-improve.js, tools/VibeManager/orch-jarvis.js, tools/VibeManager/orchestra.js, tools/VibeManager/test/t_orch_jarvis.js",
+      "log": ".vibe\\logs\\2026-12-03T10-34-49_20261202124030SELF_claude_orch.log",
+      "sec": 1075,
+      "costUsd": 2.2151355,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/e2e/specs/_verify.spec.ts",
+        "Doc/e2e/specs/eg_popup.spec.ts",
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "Doc/vm_multi_project/p0/asset_class.csv",
+        "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv",
+        "Doc/vm_multi_project/p0/consumers.csv",
+        "Doc/vm_multi_project/p0/factpack_v1.json",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-jarvis.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_jarvis.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "_artifacts/_tmp/vmo_213330_after.py",
+        "_artifacts/_tmp/vmo_213330_diff.py"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261202115701_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796259847810,
+  "autoFp": "3606f64a56",
+  "applyStartMs": 1796261688180,
+  "verifyJudge": {
+    "at": "2026-12-03T10:52:47+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 180/180개 파일 통과(PASS 4302, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 점검 도중 VM 파일 변경으로 1회 다시 잼"
+  },
+  "selfTag": "20261203_self1004",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796263676344,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -I %TEMP%/rh_probe/check.py C:/Projects/NSCM : 반영 전 doc_rows 91, auto_left 91, confirm_Y 68, confirm_Y_without_quote 68, FAIL → 반영 뒤 auto_left 0, reviewed 91, confirm_Y 28, confirm_Y_without_quote 0, quotes_ok 131, quotes_bad 0, PASS"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv"
+    ],
+    "verify_result": "2026-12-03 10:51:40 반영 전 check.py: confirm_Y 68행 중 근거 줄 인용 0행(FAIL) → 10:51:41 반영 뒤 check.py: confirm_Y 28행 전부 인용 있음, 인용 131개 원문 줄 대조 일치 131 불일치 0, 1차 자동 분류 잔여 0/91(PASS). rt.py: CRLF 472, BOM 유지, csv 재기록 동일. git diff --stat: 91 insertions, 91 deletions(1 file)",
+    "note": "1차 자동 분류 91행(하네스 규칙 51, 프롬프트 10, 실행 hook 19, .claude/rules 4, VM 규칙 7)을 파일별로 읽고 class, pack, asis_dep, evidence(근거 줄 경로:줄 「원문」 + 1차 grep 값 보존), method(1차 분류 → 새 분류, 판단), confirm 을 다시 씀. 분류 PROJECT 50→52, BASE-TPL 11→13, PACK 17→17, BASE 13→9. 50_DOC_STYLE.md PROJECT→BASE, 10_RULES_KEEP.md PROJECT→BASE-TPL(A절 BASE와 D·H절 PACK 혼합, 확인 대상). confirm=Y 는 BASE-TPL 과 애매한 행만 남김(플랜 4.2절). 다른 380행 변경 없음. 전체 시험은 지시대로 실행 안 함(VMO 게이트 몫). 추가 확인 후보: 합본 asset_class.csv 에 이번 분류가 반영되는지 미확인(같은 묶음 다른 안의 대상이라 읽지 않음).",
+    "followups": [
+      {
+        "title": "asset_class.csv 합본에 rules_hooks.csv 재분류 91행 반영 여부 확인",
+        "evidence": "rules_hooks.csv 91행 class 변경(2026-12-03 10:51), asset_class.csv 는 같은 묶음 다른 안이 수정 중이라 미확인",
+        "targets": [
+          "Doc/vm_multi_project/p0/asset_class.csv"
+        ],
+        "before_after": "부분 파일 분류 ↔ 합본 분류 차이 0",
+        "verify": "rules_hooks.csv 의 item_id별 class 와 asset_class.csv 같은 행 class 대조. 반영 전 미측정",
+        "rollback": "이전 판 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202124030_SELF"
 }

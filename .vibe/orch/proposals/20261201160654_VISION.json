@@ -3,7 +3,7 @@
   "at": "2026-12-01T16:06:54+09:00",
   "ms": 1796108814320,
   "source": "vision",
-  "status": "pending",
+  "status": "applied",
   "sig": "fe screen gate scan work area",
   "title": "UI/DB MODE 화면 게이트 탐지기 추가: 기준선 이후 바뀐 화면의 막힌 항목을 VMO 작업 영역 FE 로 올림",
   "evidence": "tools/Harness/rules/vmo_work_areas.csv:16 'FE, human, 작업 모드를 따름' 이고 detector, scan_cmd 빈 값. orch-sessionwork.js:48 areaOn 은 status covered 와 scan_cmd 가 있는 영역만 탐지. 자동 반영은 이미 DB_FE 에서 FE 를 고칠 수 있음(orch-selfcheck.js:903-911). 화면 게이트는 세션 종료 hook(harness-stop-gate.ps1), 체인 단계, 반영 게이트 G-FE(orch-selfcheck.js:687)에서만 돌고 기준선 gate_baseline.tsv(2171개 파일, at 2026-12-01 15:27:46)를 읽는 탐지기는 없음(flow-panel.js 는 화면 표시용). 세션 밖에서 고친 화면(VS Code 직접 편집, 사용자 Download & Merge)의 막힌 항목은 그 화면 체인을 돌릴 때까지 VMO 가 모름",
@@ -21,7 +21,72 @@
   "levelWhy": "UI/DB MODE 에서 개발한 화면을 VMO 가 스스로 찾아보는 탐지기 없음(작업 영역 FE 가 human). 같은 사례 반복 기록은 없음",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T13:51:31+09:00",
+      "by": "claude-code a02a1add",
+      "what": "반영 전 점검 중 13:21:42 창 다시 로드로 끊김(13:20 병렬 묶음). 시도로 세지 않고 다시 대기"
+    },
+    {
+      "at": "2026-12-03T13:57:16+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T14:00:56+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4436, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1357"
+    },
+    {
+      "at": "2026-12-03T14:01:00+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T14:10:41+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T14:10:41+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-03 14:05~14:07. v1 --selftest: 파일 없음 → ALL PASS(11개). v2 DB_ONLY --out: 미측정 → 묶음 0개, 'DB MODE' 포함. v3 ^FE,: ',human,' 1건 → ',covered,' + fe_gate_scan.py 1건. 추가 자기 시험: run_check_js 를 실제 화면 DMF0052(nscm-fe/features/report/src/pages/dmf0052)에 직접 호출 → 0.6초, block 2(MS1), Doc/gen 파일 6개 실행 전 해시와 같 · 변경 29개 파일 · 대상 목록 밖 변경 16개: Doc/_doc_style/make_docs.py.style.csv, Doc/verify/SSP0005/sheet_data_cond.md, Doc/verify/_engine_selfcheck.json, tools/Harness/gate_baseline.tsv, tools/VibeManager/orch-state.js, tools/VibeManager/orchestra.js",
+      "log": ".vibe\\logs\\2026-12-03T14-01-01_20261201160654VISION_claude_orch.log",
+      "sec": 371,
+      "costUsd": 2.0934492,
+      "files": [
+        "Doc/_doc_style/make_docs.py.style.csv",
+        "Doc/verify/SSP0005/sheet_data_cond.md",
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Docs/make_docs.py",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/rules/map_screen.csv",
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/Harness/verify/make_test_report.py",
+        "tools/Harness/verify/mapping_trace.py",
+        "tools/Harness/verify/prereq.py",
+        "tools/Harness/verify/run_verify.py",
+        "tools/Harness/verify/sheet_data_cond.py",
+        "tools/Harness/verify/timing_report.py",
+        "tools/VibeManager/orch-state.js",
+        "tools/VibeManager/orchestra.js",
+        ".tmp_mt/excl_after.json",
+        ".tmp_mt/excl_after_k4.json",
+        ".tmp_mt/excl_before.json",
+        ".tmp_mt/self_after.txt",
+        ".tmp_mt/self_before.txt",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v1.xlsx.style.csv",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v2.xlsx.style.csv",
+        "Doc/테스트결과서/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v2.xlsx",
+        "Doc/테스트결과서/old/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v1.xlsx",
+        "tools/Harness/prompts/vmo_work_fegate.md",
+        "tools/Harness/rules/fe_gate_scan_ignore.csv",
+        "tools/Harness/verify/fe_gate_scan.py",
+        "tools/VibeManager/test/t_batch_start_fast.js"
+      ]
+    }
+  ],
   "newFiles": [
     "tools/Harness/verify/fe_gate_scan.py",
     "tools/Harness/rules/fe_gate_scan_ignore.csv",
@@ -33,5 +98,61 @@
     "undo": "작업 영역 표의 FE 행을 종전 값으로 되돌리면 탐지가 멈춤"
   },
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261201130153_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796273818802,
+  "autoFp": "e077e84771",
+  "testsChecked": true,
+  "applyStartMs": 1796274060705,
+  "aiEndMs": 1796274432890,
+  "verifyJudge": {
+    "at": "2026-12-03T14:07:17+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1357",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796274641668,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/fe_gate_scan.py --selftest → PASS 11줄, ALL PASS (바뀐 화면 1개 막힘 1건, 바뀌지 않은 화면 제외, 측정 실패 ERROR, DB MODE 0건, 예외 행 적용, until 지난 행 미적용, --if-changed 건너뜀, 기준선 없음 오류, CHECK.md 되돌림, MENU_ID 찾기, 모르는 옵션 종료 코드 2). 반영 전 파일 없음"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "harness.json repairScope DB_ONLY 상태에서 python tools/Harness/verify/fe_gate_scan.py --out %TEMP%/fe_gate_scan_v2.json → 출력 'DB MODE 라 재지 않음(repairScope DB_ONLY)… · 묶음 0개', JSON cluster_count 0, clusters [], note 에 'DB MODE'. 반영 전 미측정"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "Grep '^FE,' vmo_work_areas.csv: 반영 전 16행 'FE,TO-BE 화면(FE),^nscm-fe/,human,,,,…' → 반영 뒤 16행 ',covered,' 와 scan_cmd tools/Harness/verify/fe_gate_scan.py 1건. csv.DictReader 파싱 FE 1행 status covered, hint tools/Harness/prompts/vmo_work_fegate.md. CRLF 30/LF 30 유지"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/fe_gate_scan.py",
+      "tools/Harness/rules/fe_gate_scan_ignore.csv",
+      "tools/Harness/prompts/vmo_work_fegate.md",
+      "tools/Harness/rules/vmo_work_areas.csv"
+    ],
+    "verify_result": "2026-12-03 14:05~14:07. v1 --selftest: 파일 없음 → ALL PASS(11개). v2 DB_ONLY --out: 미측정 → 묶음 0개, 'DB MODE' 포함. v3 ^FE,: ',human,' 1건 → ',covered,' + fe_gate_scan.py 1건. 추가 자기 시험: run_check_js 를 실제 화면 DMF0052(nscm-fe/features/report/src/pages/dmf0052)에 직접 호출 → 0.6초, block 2(MS1), Doc/gen 파일 6개 실행 전 해시와 같음(되돌림 확인).",
+    "note": "UI/DB MODE 실제 git status 로 전체 화면을 재는 경로는 작업 모드 변경이 필요해 미측정(selftest 는 git status 와 check.js 를 주입한 표본으로 확인). check.js 가 Doc/gen/<ID>/CHECK.md, CHECK.result.json, DOD.md 를 쓰므로 실행 전 읽어 두고 실행 뒤 되돌림(체인이 같은 시각에 같은 화면 게이트를 쓰면 경합 가능, 미측정). path_regex 는 ^nscm-fe/ 유지(fe_gate_scan.py 는 VERIFY 영역 행이 먼저 맞음). 전체 시험(run_all.js, engine_selfcheck.py)은 지시대로 실행 안 함. 임시 파일 %TEMP%/fe_gate_real1.py, fe_gate_scan_v2.json 은 저장소 밖 삭제가 권한 확인에 걸려 남아 있음. 소요 14:01~14:07 약 6분, 오래 걸린 단계 = 기존 탐지기 형식, check.js 출력 파일 확인."
+  },
+  "snap": "prop_20261201160654_VISION"
 }

@@ -1,0 +1,12 @@
+15:[계정 확인] PKG_SSP0045 PACKAGE BODY 보임
+31:===== [Q1] IX06 상태, 뷰 힌트, 세션 설정 (IX06 VISIBLE 인지, 뷰 힌트가 IX01 인지 IX06 인지)
+54:[Q1] 뷰 길이 27623 · FP_DAILY_PRODUCTIOIN_PLAN_H 나오는 곳 4
+55:[Q1] 1번째 앞 150자 : Period : * Description : SCP 제공용 확정 Plan * * Source System : FP SDB * Destination System : SCP SDB * Source Table : FP_DAILY_PRODUCTIOIN_PLAN_H, S
+56:[Q1] 2번째 앞 150자 : 시스템 개선 : JV에 수립된 FP 계획, 실적을 MI 법인 계획으로 전환하여 정보 형성 ,ELECTRODE_TYPE ,PLAN_DATE ,PLAN_QTY ,PLAN_IN_QTY ,EQUIPMENT_ID FROM FP_DAILY_PRODUCTIOIN_PLAN_H DP
+57:[Q1] 3번째 앞 150자 : S 혼용 생산 시스템 개선 : JV에 수립된 FP 계획, 실적을 MI 법인 계획으로 전환하여 정보 형성 / 2026.10.07 AJS SELECT /*+ LEADING(FLO SLV DPP) NO_MERGE(SLV) USE_NL(DPP) INDEX(DPP IX01_FP_DAILY_PRODUCTIOIN_PLAN_H) *
+58:[Q1] 4번째 앞 150자 :  D.ITEM_ID AND DPP.LINE_ID = D.LINE_ID ),1)) AS PLAN_QTY ,DPP.PLAN_QTY AS PLAN_IN_QTY ,'-' AS EQUIPMENT_ID FROM FP_DAILY_PRODUCTIOIN_PLAN_H DP
+74:===== END [Q1]
+195:[P3] 82/P 1회차 · 프로시저 6.04초 · 결과 읽기 0.09초 · 합 6.13초 · 행 297 · CODE 0 SUCCESS
+207:[P3] 82/P 2회차 · 프로시저 6.50초 · 결과 읽기 0.11초 · 합 6.61초 · 행 297 · CODE 0 SUCCESS
+221:[P3] 82/A 1회차 · 프로시저 5.88초 · 결과 읽기 0.03초 · 합 5.91초 · 행 123 · CODE 0 SUCCESS
+233:[P3] 82/A 2회차 · 프로시저 5.77초 · 결과 읽기 0.04초 · 합 5.81초 · 행 123 · CODE 0 SUCCESS

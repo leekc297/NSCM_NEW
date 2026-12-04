@@ -1,0 +1,139 @@
+{
+  "id": "20261203133803_SELF",
+  "at": "2026-12-03T13:38:03+09:00",
+  "ms": 1796272683925,
+  "source": "self",
+  "status": "applied",
+  "sig": "vibe ctx.js rulesdir 기본 rules 표기 정리",
+  "title": "vibe-ctx.js rulesDir 기본 'rules' 표기 정리",
+  "evidence": "tools/VibeManager/vibe-ctx.js:9 주석 'rulesDir 기본 'rules' = package.json 기본값 그대로', 180행 val('rulesDir', 'rules', t('Harness/rules'))",
+  "targets": [
+    "tools/VibeManager/vibe-ctx.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_vibe_ctx.js",
+    "tools/VibeManager/test/t_vm_projects.js"
+  ],
+  "before_after": "주석의 기본값 'rules' → 'tools/Harness/rules'. 180행 두 번째 인자의 뜻(project.json 키인지 기본값인지) 확인 뒤 결정",
+  "verify": "반영 전 미측정. 확인 명령 node -e 로 vibe-ctx 경로 계산 rulesDir 출력",
+  "rollback": "vibe-ctx.js 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 프로젝트 도입(멀티 프로젝트) → 지금 BATCH JOB B20261203_045209 에 더함"
+    },
+    {
+      "at": "2026-12-03T19:56:16+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T19:58:00+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 69개 파일 통과, 시험 195/195개 파일 통과(PASS 4681, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:54:20), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1956"
+    },
+    {
+      "at": "2026-12-03T19:58:04+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T19:59:44+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 5개 파일 통과, 시험 3개 통과(2.7초), 문장 규칙 위반 0 · 3.8초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vibe-ctx.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-03T19:59:44+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 19:58:59 반영 전: rulesDir=C:\\Projects\\NSCM\\tools\\Harness\\rules, doc_style 'vibe-ctx.js | 문장 6 | 위반 0 |'. 2026-12-03 19:59:11 반영 뒤: node --check vibe-ctx.js SYNTAX_OK, rulesDir=C:\\Projects\\NSCM\\tools\\Harness\\rules(두 경우 같음), doc_style 'vibe-ctx.js | 문장 6 | 위반 0 |'(0 → 0), node tools/VibeManag · 변경 9개 파일 · 대상 목록 밖 변경 7개: Doc/vm_multi_project/p3/tpl_draft/rows/manifest_rows.json, Doc/vm_multi_project/p3/tpl_draft/rows/quick.json, Doc/vm_multi_project/p3/tpl_draft/rows/user_checks.json, Doc/vm_multi_project/p3/tpl_draft/rows/user_rules.json, tools/VibeManager/CHANGELOG.md, tools/VibeManager/orchestra.js",
+      "log": ".vibe\\logs\\2026-12-03T19-58-05_20261203133803SELF_claude_orch.log",
+      "sec": 89,
+      "costUsd": 0.7366076,
+      "files": [
+        "Doc/vm_multi_project/p1/gate5_ledger.json",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/manifest_rows.json",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/quick.json",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/user_checks.json",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/user_rules.json",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/vibe-ctx.js",
+        "_artifacts/_diagnostics/self_20261203151457/before.json"
+      ]
+    },
+    {
+      "at": "2026-12-03T20:11:55+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 69개 파일 통과, 시험 195/195개 파일 통과(PASS 4683, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    },
+    {
+      "at": "2026-12-03T20:13:54+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-03T20:13:07+09:00"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202120659_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_vibe_ctx.js",
+    "tools/VibeManager/test/t_vm_projects.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796295351472,
+  "autoFp": "53a4d772fa",
+  "applyStartMs": 1796295484639,
+  "aiEndMs": 1796295574703,
+  "verifyJudge": {
+    "at": "2026-12-03T19:59:39+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 5개 파일 통과, 시험 3개 통과(2.7초), 문장 규칙 위반 0 · 3.8초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261203_self1956",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vibe-ctx.js"
+  ],
+  "appliedMs": 1796295583876,
+  "synced": [
+    "vibe-ctx.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node .vibe/tmp_rulesdir_check.js (vibe-ctx resolve, package.json 기본값 cfg 와 cfg 없음 두 경우). 반영 전 19:58:59 'legacy pkgdefault rulesDir=C:\\Projects\\NSCM\\tools\\Harness\\rules layout=legacy-in-repo', 'legacy nocfg rulesDir=C:\\Projects\\NSCM\\tools\\Harness\\rules' → 반영 뒤 19:59:11 같은 두 줄. 주석만 바꿔 값 변화 없음이 기대값과 같음. 임시 스크립트 삭제함"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vibe-ctx.js"
+    ],
+    "verify_result": "2026-12-03 19:58:59 반영 전: rulesDir=C:\\Projects\\NSCM\\tools\\Harness\\rules, doc_style 'vibe-ctx.js | 문장 6 | 위반 0 |'. 2026-12-03 19:59:11 반영 뒤: node --check vibe-ctx.js SYNTAX_OK, rulesDir=C:\\Projects\\NSCM\\tools\\Harness\\rules(두 경우 같음), doc_style 'vibe-ctx.js | 문장 6 | 위반 0 |'(0 → 0), node tools/VibeManager/test/t_vibe_ctx.js 'ALL PASS  39'. git diff --stat: 1 file, 2 insertions, 1 deletion. run_all.js 전체 시험은 지시대로 실행 안 함(묶음 끝 VMO 게이트)",
+    "note": "9행 주석 \"rulesDir 기본 'rules' = package.json 기본값 그대로\" → \"rulesDir 기본 'tools/Harness/rules' = package.json 기본값과 같음\". package.json 403~405행 기본값이 이미 'tools/Harness/rules'(개선안 20261202120659_SELF 에서 변경). 180행 val('rulesDir', 'rules', t('Harness/rules')) 의 두 번째 인자는 165행 val=(key, pjKey, def) 정의상 project.json paths 키 이름이므로 코드 유지하고 이 뜻을 10행 주석 1줄로 추가. 시험 파일 3개(t_project_roundtrip.js 93행 키 목록, t_vibe_ctx.js 66행 이미 'tools/Harness/rules', t_vm_projects.js 해당 줄 없음)는 고칠 곳 없어 미변경. 걸린 시간 19:58:43~19:59:20 약 40초, 가장 오래 걸린 단계 t_vibe_ctx.js 실행 약 4초"
+  },
+  "snap": "prop_20261203133803_SELF",
+  "earlyClosed": "2026-12-03T19:59:44+09:00",
+  "effectiveMs": 1796296387271,
+  "effectiveAt": "2026-12-03T20:13:07+09:00"
+}

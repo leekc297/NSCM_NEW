@@ -1,0 +1,58 @@
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'nscm-fe/src/x.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/Harness/verify/sort_check.py', LF will be replaced by CRLF the next time Git touches it
+PASS 결과 JSON 추출 
+PASS R9 잠금 삭제 · 해결 · Claude 호출 0 죽은 잠금 삭제: Doc/e2e/_run.verify.TST0001.lock (PID 999999 없음 재확인)
+(node:37096) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+PASS Claude 조치 → 해결 resolved Claude 조치 시작(원인 확인) | Claude 조치 완료 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 수정 2개 파일
+PASS 수정 파일 감지(변경 1 · 신규 1) ["tools/Harness/verify/sort_check.py","tools/Harness/verify/new_helper.py(신규)"]
+PASS 파일을 고쳤으면 알림 
+PASS 되돌리기 {"ok":true,"done":["tools/Harness/verify/sort_check.py","tools/Harness/verify/new_helper.py(삭제)"],"fail":[]}
+PASS 범위 밖 변경 → 사용자 확인 필요 Claude 조치 중단, 사용자 확인 필요 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 수정 2개 파일 · 허용 범위 밖 파일 변경 1개: nscm-fe/src/x.ts · 사용자 행동 기록 없음, 열린 일 장부 담당 VMO
+PASS 개선안 등록 20261203154133_INC
+PASS 자동 반영 기준 밖 개선안 = 승인 대기 · 사용자 확인 필요 Claude 조치 중단, 개선안 올림 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 개선안 등록 20261203154133_INC(승인 대기)
+PASS 자동 반영 기준 통과 개선안 = 자동 반영 순서 대기 · 조치 중 acting {"by":"autoapply","ref":"20261203154133_INC_2","at":"2026-12-03T15:41:33+09:00"} Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 개선안 등록 20261203154133_INC_2(자동 반영 순서 대기)
+PASS proposal 1건 + fix followup 1건 = 개선안 2건, 사건 proposal 은 첫 번째 Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: c · 개선안 등록 20261203154134_INC(자동 반영 순서 대기) · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203154134_INC_2
+PASS core followup = 등록 0건, 조치 기록에 제목 Claude 조치 완료 · 원인 engine: c · 승인 필요 추가 항목 1건(등록 안 함): 승인 안
+PASS 근거 없는 followup = 등록 0건 Claude 조치 완료 · 원인 engine: c · 등록하지 않은 추가 항목 1건: 근거 없는 안(근거 없음)
+PASS 같은 제목 2번 = 1건, 사건은 해결 그대로 Claude 조치 완료 · 원인 engine: c · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203154135_INC
+PASS followups 없음 = 개선안 1건, 추가 항목 문구 없음 Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: c · 개선안 등록 20261203154135_INC_2(자동 반영 순서 대기)
+PASS DMF0022 형태(fix) = 1건 등록 Claude 조치 중단, 개선안 올림 · 원인 engine: c · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203154136_INC
+PASS DMF0043_02 형태(core) = 기록만 Claude 조치 중단, 개선안 올림 · 원인 engine: c · 승인 필요 추가 항목 1건(등록 안 함): 조치 중 다른 화면 체인이 바꾼 산출물을 에이전트의 범위 밖 변경으로 세는 문제
+PASS (마) 조치가 도는 중 되살리기 = 조치 중 그대로, 되살림 기록 0건, 담당 없음 [{"running":true,"status":"acting"},null] Claude 조치 중단, 사용자 확인 필요 · 원인 engine: c · 허용 범위 밖 파일 변경 2개: Doc/UIDesign/DMF0082/content/analysis.json, Doc/gen/DMF0082/FULLRUN.md · 개선안 등록 20261203154136_INC_2(자동 반영 순서 대기)
+PASS (마) 겹치는 체인 없음 = 사용자 확인 필요 Claude 조치 중단, 사용자 확인 필요 · 원인 engine: c · 허용 범위 밖 파일 변경 2개: Doc/UIDesign/DMF0082/content/analysis.json, Doc/gen/DMF0082/FULLRUN.md · 같은 개선안이 이미 있음 20261203154136_INC_2(pending, 자동 반영 순서 대기)
+PASS (가) 다른 체인 DMF0082 파일 2개 = 개선안 상태 유지, 기록에 화면, 체인, 파일 Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: c · 다른 작업(DMF0082 uidesign)이 바꾼 파일 2개: Doc/UIDesign/DMF0082/content/analysis.json, Doc/gen/DMF0082/FULLRUN.md · 같은 개선안이 이미 있음 20261203154136_INC_2(pending, 자동 반영 순서 대기)
+PASS (나) 같은 파일을 Edit 로 씀 = 사용자 확인 필요(그 파일만) Claude 조치 중단, 사용자 확인 필요 · 원인 engine: c · 다른 작업(DMF0082 uidesign)이 바꾼 파일 1개: Doc/gen/DMF0082/FULLRUN.md · 허용 범위 밖 파일 변경 1개: Doc/UIDesign/DMF0082/content/analysis.json · 같은 개선안이 이미 있음 20261203154136_INC_2(pending, 자동 반영 순서 대기)
+PASS (다) 명령 글에 파일 이름이 있음 = 사용자 확인 필요 Claude 조치 중단, 사용자 확인 필요 · 원인 engine: c · 허용 범위 밖 파일 변경 1개: Doc/UIDesign/DMF0082/content/analysis.json · 같은 개선안이 이미 있음 20261203154136_INC_2(pending, 자동 반영 순서 대기)
+PASS (다) PowerShell 명령 글도 봄 Claude 조치 중단, 사용자 확인 필요 · 원인 engine: c · 허용 범위 밖 파일 변경 1개: Doc/UIDesign/DMF0082/content/analysis.json · 같은 개선안이 이미 있음 20261203154136_INC_2(pending, 자동 반영 순서 대기)
+PASS (라) nscm-fe, nscm-be, .claude, tools/VibeManager 는 화면 ID 가 있어도 사용자 확인 필요 Claude 조치 중단, 사용자 확인 필요 · 원인 engine: c · 허용 범위 밖 파일 변경 4개: .claude/DMF0082.md, nscm-be/DMF0082.java, nscm-fe/features/dmf0082/DMF0082.ts, tools/VibeManager/DMF0082.js · 같은 개선안이 이미 있음 20261203154136_INC_2(pending, 자동 반영 순서 대기)
+PASS 사건 화면과 같은 체인의 파일 = 사용자 확인 필요 Claude 조치 중단, 사용자 확인 필요 · 원인 engine: c · 허용 범위 밖 파일 변경 1개: Doc/UIDesign/DMF0082/content/analysis.json · 같은 개선안이 이미 있음 20261203154136_INC_2(pending, 자동 반영 순서 대기)
+PASS (바) followups 1건 = 개선안 1건 등록, 해결 유지 Claude 조치 완료 · 원인 engine: c · 다른 작업(DMF0082 uidesign)이 바꾼 파일 1개: Doc/UIDesign/DMF0082/content/analysis.json · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203154139_INC
+PASS 체인이 조치 전에 끝남 = 사용자 확인 필요 Claude 조치 중단, 사용자 확인 필요 · 원인 engine: c · 허용 범위 밖 파일 변경 1개: Doc/UIDesign/DMF0082/content/analysis.json · 같은 개선안이 이미 있음 20261203154136_INC_2(pending, 자동 반영 순서 대기)
+PASS 끝 기록 없는 체인 = 기록한 프로세스가 없으면 세지 않음 
+PASS DMF0043 체인 = DMF0043_02, DMF00431 경로와 맞지 않음 
+PASS 11-30 표본 20261130_123722_R1_DMF0022 에이전트 결과 need-user · 파일 1 · 다른 작업 1(DMF0014 1) · 실행 기록 0 · 남음 0, 바뀌지 않음
+PASS 11-30 표본 20261130_123722_R11_DMF0022 에이전트 결과 proposal · 파일 2 · 다른 작업 2(DMF0014 2) · 실행 기록 0 · 남음 0, 바뀌지 않음
+PASS 11-30 표본 20261130_131830_R1_DMF0043_02 에이전트 결과 proposal · 파일 48 · 다른 작업 44(DMF0035 3, DMF0044 41) · 실행 기록 0 · 남음 4, 사용자 확인 필요로 바뀜: Doc/UIDesign/DMF0044/plan.json, Doc/db/probe_20261130_132034.md, Doc/gen/DMF0035/FULLRUN.md, Doc/gen/DMF0044/FULLRUN.md
+PASS 11-30 표본 20261130_131831_R11_DMF0043_02 에이전트 결과 proposal · 파일 27 · 다른 작업 25(DMF0048 25) · 실행 기록 0 · 남음 2, 사용자 확인 필요로 바뀜: Doc/db/probe_20261130_132236.md, Doc/gen/DMF0048/FULLRUN.md
+PASS 11-30 표본 20261130_135214_R1_DMF0051 에이전트 결과 resolved · 파일 2 · 다른 작업 2(DMF0053 1, DMF0068 1) · 실행 기록 0 · 남음 0, 바뀌지 않음
+PASS 11-30 표본 20261130_135214_R11_DMF0051 에이전트 결과 proposal · 파일 4 · 다른 작업 2(DMF0053 1, DMF0068 1) · 실행 기록 0 · 남음 2, 사용자 확인 필요로 바뀜: Doc/gen/DMF0053/FULLRUN.md, Doc/gen/DMF0068/FULLRUN.md
+PASS 11-30 표본 20261130_140930_R12_ALL 에이전트 결과 proposal · 파일 2 · 다른 작업 2(DMF0082 2) · 실행 기록 0 · 남음 0, 바뀌지 않음
+PASS 11-30 표본 20261130_144921_R5_SYS0001 에이전트 결과 resolved · 파일 20 · 다른 작업 1(DMF0082 1) · 실행 기록 1 · 남음 18, 사용자 확인 필요로 바뀜: Doc/UIDesign/SYS0001/content/_fp.json, Doc/UIDesign/SYS0001/plan.json, Doc/UIDesign/SYS0001/facts/asis_diff.csv, Doc/UIDesign/SYS0001/facts/asis_items.csv
+PASS 12-01 사건 20261201_202530 파일 15개 = 실행 기록 15, 남음 0 []
+PASS 12-01 사건 20261201_215920 파일 5개 = 다른 작업 3, 실행 기록 2, 남음 0 {"mine":[],"others":[{"screen":"SSP0014","chain":"checklist","files":["Doc/gen/SSP0014/FULLRUN.md","Doc/e2e/_run.dbwin.SSP0014.lock","Doc/e2e/_run.verify.SSP0014.lock"]}],"runlog":["Doc/gen/SCP0028/FULLRUN.md","Doc/e2e/_run.acct.10216.json"]}
+PASS 체인 없음 = 사용자 확인 그대로 {"mine":["Doc/gen/SCP0028/FULLRUN.md","Doc/e2e/_run.acct.10216.json"],"others":[],"runlog":[]}
+PASS 명령 글에 파일 이름 있음 = 사용자 확인 그대로 {"mine":["Doc/gen/SCP0028/FULLRUN.md","Doc/e2e/_run.acct.10216.json"],"others":[],"runlog":[]}
+PASS 명령에 row_run.py 실행 있음 = 사용자 확인 그대로 {"mine":["Doc/gen/SCP0028/FULLRUN.md","Doc/e2e/_run.acct.10216.json"],"others":[],"runlog":[]}
+PASS 수정 도구로 쓴 FULLRUN.md = 사용자 확인 그대로 {"mine":["Doc/gen/SCP0028/FULLRUN.md"],"others":[],"runlog":["Doc/e2e/_run.acct.10216.json"]}
+PASS 자기 화면 analysis.json, KEEP 경로 = 사용자 확인 그대로 · 다른 화면 FULLRUN.md = 다른 작업 {"mine":["Doc/UIDesign/SCP0028/content/analysis.json","tools/VibeManager/_run.acct.1.json"],"others":[{"screen":"SSP0005","chain":"checklist","files":["Doc/gen/SSP0005/FULLRUN.md"]}],"runlog":[]}
+PASS 자기 화면 체인이 돌 때만 자기 FULLRUN.md 를 뺌 [{"mine":[],"others":[],"runlog":["Doc/gen/SCP0028/FULLRUN.md"]},{"mine":["Doc/gen/SCP0028/FULLRUN.md"],"others":[],"runlog":[]}]
+PASS 같은 서명 2회 조치 뒤 3번째 = 사용자 확인 필요 21→22→22 같은 서명으로 2회 조치한 뒤 다시 발생. 자동 조치 중단, 사용자 확인 필요
+PASS 결과 JSON 뒤 exit 1 = 결과대로 해결 · 종료 상태 기록 resolved Claude 조치 완료 · 원인 engine: sort_check.py:1 정렬 키 비교 결함 · 결과 JSON 뒤 비정상 종료(exit 1 · result 줄 없음)
+PASS 결과 줄 없이 exit 1 → claude.end exit 1 · hasResult false · lastType · stoppedBy 빈 값 {"exit":1,"hasResult":false,"lastType":"tool_progress:Bash","stoppedBy":""}
+PASS R7 분류 = 결과 줄 없이 끊김(마지막 tool_progress:Bash) Claude 비정상 종료 (exit 1). 결과 줄 없이 끊김(마지막 tool_progress:Bash)
+PASS stoppedBy 있으면 R7 없음 
+PASS R7 분류 안내 · Claude 호출 없음 
+PASS 상태 조회 {"on":true,"mode":"acceptEdits","askQueued":0,"busy":false,"current":"","queued":0,"enabled":true,"perHour":24,"maxPerHour":60}
+ALL PASS

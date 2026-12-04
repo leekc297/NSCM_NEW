@@ -1,0 +1,41 @@
+[
+ {
+  "menu": "SSP0046",
+  "sheet": "titleSet",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/titleSet/SEARCH/call-proc",
+  "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
+  "status": 200,
+  "rows": 0,
+  "dur": 153,
+  "at": "2026-12-03T13:38:42.195Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup TEXT SSP0046 #1 SSP0046_ItembyDivisionPopupEx COND:btnItemId"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "titleSet",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/titleSet/SEARCH/call-proc",
+  "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
+  "status": 200,
+  "rows": 0,
+  "dur": 181,
+  "at": "2026-12-03T13:38:42.234Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup TEXT SSP0046 #1 SSP0046_ItembyDivisionPopupEx COND:btnItemId"
+ },
+ {
+  "menu": "COM0013",
+  "sheet": "materialByDivision",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/COM0013/materialByDivision/SEARCH/call-proc",
+  "postData": "{\"divisionId\":\"81\",\"operationGroup\":\"\",\"itemId\":\"ELFP-000\",\"scpModuleType\":\"SSP0046\"}",
+  "status": 200,
+  "rows": 4,
+  "dur": 472,
+  "at": "2026-12-03T13:38:48.558Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup TEXT SSP0046 #1 SSP0046_ItembyDivisionPopupEx COND:btnItemId"
+ }
+]

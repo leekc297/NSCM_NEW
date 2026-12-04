@@ -3,7 +3,7 @@
   "at": "2026-12-03T05:23:45+09:00",
   "ms": 1796243025553,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "asislive 도구 폴더 경로를 vibe_ctx.tools_root 로 나눔 n/n asis_live_run.py rn",
   "title": "asis_live_run.py 도구 폴더 경로를 vibe_ctx.tools_root 로 나눔(AsisLive 묶음 1/10)",
   "evidence": "tools/AsisLive/asis_live_run.py:19 HOST_SRC, :20 HOST_BIN, :291 DbConn, :344 DbConn 이 os.path.join(ROOT, \"tools\", ...) 사용. Doc/vm_multi_project/p4/root_usage.csv 30,31,37,38행 core 분류(종전 줄 17,18,289,342). tools/Harness/vibe_ctx.py:515 tools_root() 있음. NSCM 에서 tools_root() = C:\\Projects\\NSCM\\tools 로 종전 값과 같음(2026-12-03 측정 True) (반영 실패한 20261203022351_SELF 를 고친 안 · 원인 대상 칸이 글롭 'tools/AsisLive/*.py' 라 준비 확인에서 파일 없음 판정. tools/VibeManager/orch-proptarget.js:78 missing() 이 대상 문자열을 fs.existsSync 로 그대로 확인하고 글롭을 풀지 않음, tools/VibeManager/orch-selfcheck.js:904 가 '대상 파일 없음: tools/AsisLive/*.py' 반환. 기록 2026-12-03 05:09:01 '반영 실패(준비 확인)… Claude 호출 없음'. 근거 줄 번호도 앞선 개선안 20261202234727_SELF_2 로 2줄씩 밀림(asis_live_run.py 17,18,289,342 → 19,20,291,344))",
@@ -18,12 +18,98 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T13:43:01+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T13:48:37+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 186/186개 파일 통과(PASS 4404, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1343"
+    },
+    {
+      "at": "2026-12-03T13:48:44+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T13:56:04+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4436, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T13:56:04+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 13:48:57 반영 전: grep ROOT,\"tools\" 4, tools_root() 0, selftest import 오류 0 · ROOT 차이 0(before_052345.json). 2026-12-03 13:49:37 반영 뒤: grep ROOT,\"tools\" 0, tools_root() 4, selftest compile 34/34 오류 0 · import 오류 0 · ROOT 종전 값과 다름 0 · asis_view --selftest rc=0(after_052345.json). vibe_ctx.too · 변경 13개 파일 · 대상 목록 밖 변경 2개: Doc/vm_multi_project/p4/_b3/after_052345.json, Doc/vm_multi_project/p4/_b3/before_052345.json",
+      "log": ".vibe\\logs\\2026-12-03T13-48-45_20261203052345SELF_claude_orch.log",
+      "sec": 73,
+      "costUsd": 0.6126061,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "tools/AsisLive/asis_live_run.py",
+        "tools/Harness/verify/asis_sem.py",
+        "tools/Harness/verify/gen_candidate_scan.py",
+        "tools/Harness/verify/ledger.py",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/test/t_orch_ladder.js",
+        "tools/VibeManager/test/t_project_switch.js",
+        "tools/VibeManager/test/t_vibe_merge.js",
+        "tools/VibeManager/vm-project-switch.js",
+        "Doc/vm_multi_project/p1/gate5_pre_20261203.py",
+        "Doc/vm_multi_project/p4/_b3/after_052345.json",
+        "Doc/vm_multi_project/p4/_b3/before_052345.json"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261202234727_SELF_2",
   "kind": "fix",
   "repairOf": "20261203022351_SELF",
   "repairRoot": "20261203022351_SELF",
-  "repairDepth": 1
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796272903468,
+  "autoFp": "6a6fbf0a95",
+  "applyStartMs": 1796273324624,
+  "aiEndMs": 1796273398570,
+  "verifyJudge": {
+    "at": "2026-12-03T13:50:06+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4436, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1343",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796273763979,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -c 'os.path.join(ROOT, \"tools\"' 4 → 0, grep -c 'tools_root()' 0 → 4, python -u Doc/vm_multi_project/p4/_b3/selftest.py 반영 전·뒤 모두 'compile 34/34 오류 0 | import 오류 0 | ROOT 있는 모듈 28, 종전 값과 다름 0 | asis_view --selftest rc=0 SELFTEST OK'"
+      }
+    ],
+    "changed_files": [
+      "tools/AsisLive/asis_live_run.py"
+    ],
+    "verify_result": "2026-12-03 13:48:57 반영 전: grep ROOT,\"tools\" 4, tools_root() 0, selftest import 오류 0 · ROOT 차이 0(before_052345.json). 2026-12-03 13:49:37 반영 뒤: grep ROOT,\"tools\" 0, tools_root() 4, selftest compile 34/34 오류 0 · import 오류 0 · ROOT 종전 값과 다름 0 · asis_view --selftest rc=0(after_052345.json). vibe_ctx.tools_root()=C:\\Projects\\NSCM\\tools, 종전 os.path.join(ROOT,'tools') 와 같음 True. git diff --stat: 1 file, 4 insertions, 4 deletions",
+    "note": "19,20,291,344행만 Edit 로 교체함. vibe_ctx 는 13~14행에서 이미 import 하므로 import 추가 없음. ROOT 정의와 project 기준 경로(GSCM, Doc/asislive)는 그대로 둠. 전체 시험(run_all.js)은 지시대로 실행하지 않음. 자기 시험 결과 파일 Doc/vm_multi_project/p4/_b3/before_052345.json, after_052345.json 생성함."
+  },
+  "snap": "prop_20261203052345_SELF"
 }

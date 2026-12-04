@@ -1,32 +1,46 @@
 {
-  "id": "20261202174942_SELF",
-  "at": "2026-12-02T17:49:42+09:00",
-  "ms": 1796201382182,
-  "source": "self",
-  "status": "pending",
-  "sig": "userrule|rn|.claude/agents/vm orchestra.md|사건조치b등급지시가크기상한과생성물제외없이사본을만들게함",
-  "title": "사용자 지시 R349 같은 문제: .claude/agents/vm-orchestra.md:39 사건 조치 B 등급 지시가 크기 상한과 생성물 제외 없이 사본을 만들게 함",
-  "evidence": "규칙 R349 \"VMO 반영 전 백업은 생성물(로그, .bak_, 스냅샷)과 설정 크기(orch.backupMaxMB, 기본 100MB) 넘는 파일의 사본을 만들지 않고, 삭제 안 판정과 상관없이 같은 조건을 씀\" (원래 지시 2026-12-02 16:12 \"백업 복사본 정리하고 재발 방지도 보완해주세요\") · .claude/agents/vm-orchestra.md:39 | B | `tools/Harness`, `tools/E2E`, `tools/Docs` 안 파일 수정 | 바로 수정. 수정 전 `.bak_<yyyymmdd>_orch` 백업. 수정 뒤 해당 도구 자체 시험 실행 |",
-  "targets": [
-    ".claude/agents/vm-orchestra.md"
-  ],
-  "before_after": "같은 줄에 '생성물(로그, .bak_, 스냅샷)과 orch.backupMaxMB 넘는 파일은 사본을 만들지 않음'을 더함. .claude/ 아래라 사용자 승인 대상",
-  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
-  "rollback": ".claude/agents/vm-orchestra.md.bak_<날짜>_self<시각>",
-  "impact": "fix",
-  "level": "",
-  "levelWhy": "",
-  "incident": "",
-  "screen": "",
-  "history": [],
-  "plain": {
-    "what": "VMO 반영 전 백업은 생성물(로그, .bak_, 스냅샷)과 설정 크기(orch.backupMaxMB, 기본 100MB) 넘는 파일의 사본을 만들지 않고, 삭제 안 판정과 상관없이 같은 조건을 씀 규칙을 .claude/agents/vm-orchestra.md 에도 적용",
-    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
-    "undo": "VMO Fixes 탭 되돌리기"
-  },
-  "self": true,
-  "check": "S13",
-  "selfKey": "S13|R349|.claude/agents/vm-orchestra.md",
-  "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261202174940_SELF"
+ "id": "20261202174942_SELF",
+ "at": "2026-12-02T17:49:42+09:00",
+ "ms": 1796201382182,
+ "source": "self",
+ "status": "pending",
+ "sig": "userrule|rn|.claude/agents/vm orchestra.md|사건조치b등급지시가크기상한과생성물제외없이사본을만들게함",
+ "title": "사용자 지시 R349 같은 문제: .claude/agents/vm-orchestra.md:39 사건 조치 B 등급 지시가 크기 상한과 생성물 제외 없이 사본을 만들게 함",
+ "evidence": "규칙 R349 \"VMO 반영 전 백업은 생성물(로그, .bak_, 스냅샷)과 설정 크기(orch.backupMaxMB, 기본 100MB) 넘는 파일의 사본을 만들지 않고, 삭제 안 판정과 상관없이 같은 조건을 씀\" (원래 지시 2026-12-02 16:12 \"백업 복사본 정리하고 재발 방지도 보완해주세요\") · .claude/agents/vm-orchestra.md:39 | B | `tools/Harness`, `tools/E2E`, `tools/Docs` 안 파일 수정 | 바로 수정. 수정 전 `.bak_<yyyymmdd>_orch` 백업. 수정 뒤 해당 도구 자체 시험 실행 |",
+ "targets": [
+  ".claude/agents/vm-orchestra.md"
+ ],
+ "before_after": "같은 줄에 '생성물(로그, .bak_, 스냅샷)과 orch.backupMaxMB 넘는 파일은 사본을 만들지 않음'을 더함. .claude/ 아래라 사용자 승인 대상",
+ "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+ "rollback": ".claude/agents/vm-orchestra.md.bak_<날짜>_self<시각>",
+ "impact": "fix",
+ "level": "",
+ "levelWhy": "",
+ "incident": "",
+ "screen": "",
+ "history": [
+  {
+   "at": "2026-12-03 18:26:24",
+   "by": "사용자",
+   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
+  }
+ ],
+ "plain": {
+  "what": "VMO 반영 전 백업은 생성물(로그, .bak_, 스냅샷)과 설정 크기(orch.backupMaxMB, 기본 100MB) 넘는 파일의 사본을 만들지 않고, 삭제 안 판정과 상관없이 같은 조건을 씀 규칙을 .claude/agents/vm-orchestra.md 에도 적용",
+  "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+  "undo": "VMO Fixes 탭 되돌리기"
+ },
+ "self": true,
+ "check": "S13",
+ "selfKey": "S13|R349|.claude/agents/vm-orchestra.md",
+ "kind": "fix",
+ "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+ "park": {
+  "group": "보완",
+  "at": "2026-12-03 18:26:24",
+  "by": "사용자 지시 2026-12-03 재취합",
+  "from": "지금 묶음"
+ },
+ "autoWaitMs": 1801473984264,
+ "autoTried": false
 }

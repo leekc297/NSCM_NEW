@@ -3,7 +3,7 @@
   "at": "2026-12-01T16:30:43+09:00",
   "ms": 1796110243083,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "prereq.py smoke 실행 뒤 요약 갱신 확인",
   "title": "prereq.py smoke 실행 뒤 요약 갱신 확인",
   "evidence": "prereq.py:360~362 는 실행 뒤 summary_rows 가 있고 rc 0, 1 이면 DONE. SCP0005 crud 처럼 결과 파일 쓰기가 실패하면 rc 1 이고 요약은 지난 행임",
@@ -18,10 +18,101 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T13:51:31+09:00",
+      "by": "claude-code a02a1add",
+      "what": "반영 전 점검 중 13:21:42 창 다시 로드로 끊김(13:20 병렬 묶음). 시도로 세지 않고 다시 대기"
+    },
+    {
+      "at": "2026-12-03T13:57:27+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T14:01:15+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4436, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1357"
+    },
+    {
+      "at": "2026-12-03T14:01:19+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T14:10:22+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T14:10:22+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 14:02:04 반영 전 prereq.py --selftest 10건 PASS, rc 1 + 갱신 안 됨 표본 없음 → 2026-12-03 14:02:36 반영 뒤 py_compile 통과(compile-ok), --selftest 17건 PASS 'ALL PASS'. smoke_status 6건과 not_fresh_why 실제 호출 1건 추가 · 변경 13개 파일 · 대상 목록 밖 변경 8개: Doc/verify/SSP0005/sheet_data_cond.json, Doc/verify/SSP0005/sheet_data_cond.md, tools/VibeManager/orch-state.js, .tmp_mt/excl_before.json, .tmp_mt/self_after.txt, .tmp_mt/self_before.txt",
+      "log": ".vibe\\logs\\2026-12-03T14-01-20_20261201163043SELF_claude_orch.log",
+      "sec": 96,
+      "costUsd": 0.8470161,
+      "files": [
+        "Doc/verify/SSP0005/sheet_data_cond.json",
+        "Doc/verify/SSP0005/sheet_data_cond.md",
+        "tools/Harness/verify/make_test_report.py",
+        "tools/Harness/verify/mapping_trace.py",
+        "tools/Harness/verify/prereq.py",
+        "tools/Harness/verify/sheet_data_cond.py",
+        "tools/Harness/verify/timing_report.py",
+        "tools/VibeManager/orch-state.js",
+        ".tmp_mt/excl_before.json",
+        ".tmp_mt/self_after.txt",
+        ".tmp_mt/self_before.txt",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v1.xlsx.style.csv",
+        "Doc/테스트결과서/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v1.xlsx"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261130233508_VISION",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261201163042_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796273820501,
+  "autoFp": "e077e84771",
+  "applyStartMs": 1796274079611,
+  "aiEndMs": 1796274176325,
+  "verifyJudge": {
+    "at": "2026-12-03T14:03:03+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1357",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796274622559,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/prereq.py --selftest 실행. 반영 전 10건 PASS(14:02:04), 반영 뒤 17건 PASS. 추가 표본 'rc 1 + 갱신 안 됨 = FAIL: FAIL (기대 FAIL)', 'rc 1 + 실행 전 시각의 results.json(지난 결과) = FAIL: FAIL · results.json 이 이번 실행에서 갱신되지 않음 (기대 FAIL)', 끝 줄 'ALL PASS'"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/prereq.py"
+    ],
+    "verify_result": "2026-12-03 14:02:04 반영 전 prereq.py --selftest 10건 PASS, rc 1 + 갱신 안 됨 표본 없음 → 2026-12-03 14:02:36 반영 뒤 py_compile 통과(compile-ok), --selftest 17건 PASS 'ALL PASS'. smoke_status 6건과 not_fresh_why 실제 호출 1건 추가",
+    "note": "smoke 실행 뒤 rc 0, 1 이어도 e2e_suite.not_fresh_why(mid, 'smoke', t0) 가 사유를 내면 FAIL, 종료 코드 6. t0 = 잠금 재시도마다 실행 직전 시각. 판정은 smoke_status(rc, last, nf) 로 분리. 전체 시험(run_all.js, engine_selfcheck.py)은 지시대로 실행 안 함(묶음 끝 VMO 게이트). followups 없음"
+  },
+  "snap": "prop_20261201163043_SELF"
 }

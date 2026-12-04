@@ -1,0 +1,29 @@
+{
+  "id": "20261203100141_INC",
+  "at": "2026-12-03T10:01:41+09:00",
+  "ms": 1796259701350,
+  "source": "incident",
+  "status": "pending",
+  "sig": "pid 가 다른 프로그램에 다시 배정돼 지워진 실행을 창 다시 로드로 끊긴 실행 알림으로 묶음",
+  "title": "PID 가 다른 프로그램에 다시 배정돼 지워진 실행을 '창 다시 로드로 끊긴 실행' 알림으로 묶음",
+  "evidence": "events.jsonl:261(SCP0028 chain.start 11-20 00:33:52, 주인 23528 마지막 기록 00:47:34), events.jsonl:17057·17058(R5 gone 09:44:57), orch-state.js:88-93·105(ownerGone), orch-watch.js:537(pidAlive 만 확인), orch-watch.js:581(reloadCause alive 만 확인), tasklist 10:00:12 PID 23528 = RuntimeBroker.exe, 10:01:02 PID 12548 = copilotapp.exe",
+  "targets": [
+    "tools/VibeManager/orch-state.js",
+    "tools/VibeManager/orch-watch.js",
+    "tools/VibeManager/test/t_orch_state_pidreuse.js",
+    "tools/VibeManager/test/t_orch_reloadmark.js"
+  ],
+  "before_after": "변경 전: sweep 이 PID 재사용으로 지운 항목도 gone 에 그대로 들어가고, orch-watch.js:537 은 !pidAlive(owner) 일 때만 cut 으로 묶어 재사용 PID 는 R5 gone 사건이 됨. reloadCause:581 도 alive(owner) 면 판정 안 함. 변경 후: orch-state.js sweep 이 ownerGone 결과가 '재사용'(pidAlive 참, 시작 시각이 t0 보다 뒤)이면 gone 항목에 ownerReused:true 를 넣고 ownerReused(pid, t0) 함수를 내보냄. orch-watch.js:537 조건 = owner 가 있고 이 VM 이 아니며 (ownerReused 또는 !pidAlive). R5 gone 사건 evidence 에 owner, t0 를 넣고 reloadCause 는 alive(owner) 여도 ctx.reused(owner, t0) 가 참이면 cut 으로 봄",
+  "verify": "1) node tools/VibeManager/test/t_orch_state_pidreuse.js: 재사용 주인 체인의 gone 항목에 ownerReused true 확인 추가. 2) t_orch_reloadmark.js: 주인 PID 는 살아 있고 시작 시각이 t0 뒤인 R5 gone = 'cut' 표본 추가(지금 = '' 반환, 기대 = 'cut'). 3) node tools/VibeManager/test/run_all.js 전체 통과. 반영 전 값: 09:44:57 한 tick 에 R5 gone 사건 3건(events.jsonl:17056-17058) 중 체인 2건이 이 경로. 기대값: 같은 상황이면 체인 2건이 run.cut 기록과 알림 1건으로 묶이고 R5 gone 체인 사건 0건. 실사건 재현은 반영 전 미측정",
+  "rollback": "orch-state.js, orch-watch.js 를 반영 전 사본으로 되돌리고 추가한 시험 표본을 지움",
+  "impact": "",
+  "level": "L2",
+  "levelWhy": "오늘 추가된 PID 재사용 정리에서 분류 경로 1곳(orch-watch.js:537, 581)이 남은 결함 1건. 같은 서명의 과거 사건 0건, 고친 뒤 재발 없음이라 L3 조건 해당 없음",
+  "incident": "20261203_094457_R5_SCP0028",
+  "screen": "SCP0028",
+  "history": [],
+  "kind": "fix",
+  "autoWaitMs": 1796288491888,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

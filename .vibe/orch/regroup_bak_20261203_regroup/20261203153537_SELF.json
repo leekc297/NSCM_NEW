@@ -1,0 +1,29 @@
+{
+  "id": "20261203153537_SELF",
+  "at": "2026-12-03T15:35:37+09:00",
+  "ms": 1796279737388,
+  "source": "self",
+  "status": "pending",
+  "sig": "prereq.py 사유 문구도 pass na 기준과 맞는지 확인",
+  "title": "prereq.py 사유 문구도 PASS·NA 기준과 맞는지 확인",
+  "evidence": "tools/Harness/verify/prereq.py:277 return f\"지난 판정 PASS 아님 {len(lb)}행(...)\"",
+  "targets": [
+    "tools/Harness/verify/prereq.py"
+  ],
+  "before_after": "lb 가 OK_RES(PASS, NA) 밖 행만 세면 문구를 'PASS·NA 아님'으로 맞춤. PASS 만 기준이면 R355 와 같은 문제라 조건도 not in ('PASS','NA') 로 바꿈",
+  "verify": "python -u tools/Harness/verify/prereq.py --selftest(있으면). 반영 전 미측정",
+  "rollback": "tools/Harness/verify/prereq.py.bak_<날짜>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202181541_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796288491888,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

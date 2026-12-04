@@ -12,6 +12,14 @@ import sys, os, time, datetime, platform
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dbconn
 
+# 2026-12-03 VMO 20261202071254_SELF: 옵션 없음. '-' 로 시작하는 인자는 종전에 접속 이름으로 쓰여 probe_*.md 를 만들었음
+#   → 접속, 쓰기 전에 사용법만 출력하고 2 로 끝냄. --help, -h = 사용법 0
+_bad = [x for x in sys.argv[1:] if x.startswith('-') and x not in ('--help', '-h')]
+if _bad:
+    print(f"사용법에 없는 옵션: {' '.join(_bad)} (옵션 없음, 인자 = 접속 이름)\n{__doc__}", file=sys.stderr); sys.exit(2)
+if '--help' in sys.argv[1:] or '-h' in sys.argv[1:]:
+    print(__doc__); sys.exit(0)
+
 cfg = dbconn.load_cfg()
 names = sys.argv[1:] or list(cfg['connections'])
 rows, fail = [], 0

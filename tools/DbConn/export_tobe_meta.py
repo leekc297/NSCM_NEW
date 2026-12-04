@@ -12,6 +12,14 @@ import sys, os, json, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import dbconn
 
+# 2026-12-03 VMO 20261202071254_SELF: 옵션 없음. '-' 로 시작하는 인자는 종전에 이름으로 쓰여 접속과 _export_log.md 추가까지 갔음
+#   → 접속, 쓰기 전에 사용법만 출력하고 2 로 끝냄. --help, -h = 사용법 0
+_bad = [x for x in sys.argv[1:] if x.startswith('-') and x not in ('--help', '-h')]
+if _bad:
+    print(f"사용법에 없는 옵션: {' '.join(_bad)} (옵션 없음, 인자 = 내릴 이름)\n{__doc__}", file=sys.stderr); sys.exit(2)
+if '--help' in sys.argv[1:] or '-h' in sys.argv[1:]:
+    print(__doc__); sys.exit(0)
+
 # 2026-12-03 VMO 20261202234728_SELF: harness.json, 프로젝트 루트 = vibe_ctx(dbconn 이 import). import 실패 = 종전 계산
 try:
     HARNESS_JSON = dbconn._vc.harness_file()

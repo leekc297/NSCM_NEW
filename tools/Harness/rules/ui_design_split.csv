@@ -3,4 +3,4 @@ DMF0043,master/contribute-main,DMF0043_Contribute_View,^(salesList|salesListTitl
 SYS0019,,,,SCM0016,,,Batch Log: 매뉴얼 화면 ID 와 사내 메뉴 ID 가 다름,2026-11-30
 SYS0020,,,,SCM0007,,,SMS Setup: 매뉴얼 화면 ID 와 사내 메뉴 ID 가 다름,2026-11-30
 SYS0021,,,,SCM0019,,,SCP IF Blocking: 매뉴얼 화면 ID 와 사내 메뉴 ID 가 다름,2026-11-30
-SYS0016,,,,,SCM0010,SYS0018,Notice Setup: 메뉴와 소스 = SYS0016. AS-IS = SCM0010. 캡처는 매뉴얼에 SYS0018 로 저장됨,2026-11-30
+SYS0016,,,,,SCM0010,SYS0016,Notice Setup: 메뉴와 소스 = SYS0016. AS-IS = SCM0010. 캡처 목록 표에는 SYS0018 로 적힘,2026-11-30

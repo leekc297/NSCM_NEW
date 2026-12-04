@@ -13,7 +13,7 @@
 'use strict';
 const path = require('path');
 
-const BATCH_BUSY = ['intake', 'scope', 'plan', 'run'];
+const BATCH_BUSY = ['intake', 'scope', 'plan', 'confirm', 'run'];
 const SEL_KEY = 'vibeManager.projectId'; // 창(작업 영역)별 선택 저장 키
 const LISTEN_MODS = ['orch-events', 'orch-state', 'orch-watch', 'orch-errlog', 'orch-agent', 'job-runner'];
 

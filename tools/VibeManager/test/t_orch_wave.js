@@ -62,6 +62,11 @@ const modes = m => fs.writeFileSync(path.join(vibeDir, 'modes.json'), JSON.strin
     const tag = 'pqrs'[k].repeat(6); for (const f of ['a', 'c']) W(`tools/VibeManager/${f}.js`, A0); modes({ a: { items: VF[k] }, c: 'good' }); const av = addV('a', tag), cv = addV('c', tag); await im.approveWave([av, cv], 'VMO 자동'); const q = im.get(av);
     chk(`표본 ${k + 1} 검증 항목 실패, selfRepairEnabled true = 반영 실패 진단으로(apply-failed, 1건씩 표시, 결과 저장), 묶음의 다른 안은 반영`, q.status === 'apply-failed' && q.noWave === true && !!q.result && Array.isArray(q.result.verify_items) && q.result.verify_items.length === VF[k].length && q.history.some(h => /원인 진단으로 넘김/.test(h.what)) && im.get(cv).status === 'applied' && R('tools/VibeManager/a.js') === A0 && /value: 2/.test(R('tools/VibeManager/c.js')), [q.status, q.noWave, !!q.result, im.get(cv).status, q.history.slice(-1)]);
   }
+  // 개선안 20261203065319_SELF: 진단은 반영했고 실행한 항목 실패 1건 이상일 때만. 반영 안 됨, 결과 없는 항목만 = selfRepairEnabled true 여도 대기, 1건씩
+  for (const [k, md, nm] of [['uuuuuu', 'no', '반영 안 됨(applied false)'], ['vvvvvv', { items: [{ n: 1, result: 'pass', note: '1 확인' }] }, '결과 없는 항목만(v2~v6), 실패 0건']]) {
+    for (const f of ['a', 'c']) W(`tools/VibeManager/${f}.js`, A0); modes({ a: md, c: 'good' }); const av = addV('a', k), cv = addV('c', k); await im.approveWave([av, cv], 'VMO 자동'); const q = im.get(av);
+    chk(`${nm}, selfRepairEnabled true = 진단 아님, 대기, 1건씩, 묶음의 다른 안은 반영`, q.status === 'pending' && q.noWave === true && !q.result && !q.history.some(h => /원인 진단으로 넘김/.test(h.what)) && im.get(cv).status === 'applied' && R('tools/VibeManager/a.js') === A0, [q.status, q.noWave, !!q.result, im.get(cv).status, q.history.slice(-1)]);
+  }
   setRepair(false); for (const f of ['a', 'c']) W(`tools/VibeManager/${f}.js`, A0); modes({ a: { items: VF[1] }, c: 'good' }); { const av = addV('a', 'tttttt'), cv = addV('c', 'tttttt'); await im.approveWave([av, cv], 'VMO 자동'); const q = im.get(av);
     chk('검증 항목 실패, selfRepairEnabled false = 종전대로 대기, 1건씩', q.status === 'pending' && q.noWave === true && !q.result && im.get(cv).status === 'applied', [q.status, q.noWave, !!q.result, im.get(cv).status]); }
   // 묶는 기준
@@ -69,6 +74,7 @@ const modes = m => fs.writeFileSync(path.join(vibeDir, 'modes.json'), JSON.strin
   const ids = (m, e) => bt.group(S, L, m, e || (() => false)).map(x => x.id).join();
   chk('겹치는 대상(대소문자 무시) 제외, 기록 문서는 겹침 아님', ids(3) === '1,3,4', ids(3)); chk('선후 관계가 있으면 제외, 앞 항목이 끝나면 포함', !/7/.test(ids(6)) && /7/.test(ids(6, id => id === '3')), [ids(6), ids(6, id => id === '3')]);
   chk('되돌려진 안, 반영 경로 파일은 단독', /1건씩/.test(bt.noPar(L[4])) && /공용/.test(bt.noPar(L[5]))); chk('플랜에 선후 관계가 없으면 순차', bt.group({ order: S.order }, L, 3, () => false).length === 1);
+  { const all = new Set(L.map(p => p.id)); chk('적게 묶인 사유(R318): 대상 파일 겹침, 선후 관계, 사유 없음', bt.lessWhy(S, L[1], [L[1]], [L[0]], all) === '대상 파일 겹침' && bt.lessWhy(S, L[6], [L[6]], [L[0]], all) === '선후 관계' && bt.lessWhy(S, L[0], [L[0]], [], all) === '', [bt.lessWhy(S, L[1], [L[1]], [L[0]], all), bt.lessWhy(S, L[6], [L[6]], [L[0]], all)]); }
   chk('전체 차례 = 빠짐 없이 한 번씩', bt.waves(S, L, 3, () => false).flat().sort().join() === '1,2,3,4,5,6,7');
   chk('진행 방식 저장: 기본 순차, 2~10만', bt.par() === 1 && bt.setPar(2) === 2 && bt.par() === 2 && bt.setPar(10) === 10 && bt.par() === 10 && bt.setPar(11) === 1);
   const M = Array.from({ length: 12 }, (_, i) => mk(`m${i}`, [`tools/m${i}.js`])); const MS = { order: M.map(x => x.id), deps: {} }; const no = () => false;
@@ -94,6 +100,10 @@ const modes = m => fs.writeFileSync(path.join(vibeDir, 'modes.json'), JSON.strin
   modes({ a: 'bad' }); J = seed(['a']); await apply(); chk('1건 실패 = 종전 처리(반영 실패)', stt(J[0]) === 'apply-failed' && !im.get(J[0]).noWave && R('tools/VibeManager/a.js') === A0, [stt(J[0]), im.get(J[0]).history.slice(-1)]);
   // 쉬는 중에 선택 = 다음 차례를 바로 시작, 단독 항목 반영 중이면 사유를 알림
   modes({ a: 'good', b: 'good' }); J = seed(['a', 'b']); bt.setPar(10); msg = await sc.parNow(); chk('쉬는 중 선택 = 바로 시작', /바로 시작/.test(msg) && await wait(() => J.every(i => stt(i) === 'applied')), [msg, J.map(stt)]); await wait(() => !sc.status().applying);
-  modes({ a: 'good', b: 'good' }); J = seed(['a', 'b']); { const q = im.get(J[0]); q.noWave = true; im.save(q); } bt.setPar(1); run = apply(); await wait(() => stt(J[0]) === 'applying'); bt.setPar(10); msg = await sc.parNow(); chk('단독 항목 반영 중 = 저장하고 사유를 알림', /단독 항목/.test(msg) && stt(J[1]) === 'pending', msg); await run; st0.load = load0;
+  modes({ a: 'good', b: 'good' }); J = seed(['a', 'b']); { const q = im.get(J[0]); q.noWave = true; im.save(q); } bt.setPar(1); run = apply(); await wait(() => stt(J[0]) === 'applying'); bt.setPar(10); msg = await sc.parNow(); chk('단독 항목 반영 중 = 저장하고 사유를 알림', /단독 항목/.test(msg) && stt(J[1]) === 'pending', msg); await run;
+  // 적게 묶인 사유 카드 표시(R318): waveMax 5 인 7건, 10건 선택 = 5건과 2건, 행마다 '되돌려져 5건 이하 묶음'
+  await wait(() => !sc.status().applying); J = seed(['a', 'b', 'c', 'd', 'e', 'f', 'g']); for (const i of J) { const q = im.get(i); q.waveMax = 5; im.save(q); } bt.setPar(10); { const vr = bt.view(sc.batchX()).prog ? bt.view(sc.batchX()).st.rows : [];
+    chk('waveMax 5 행 = 되돌려져 5건 이하 묶음 사유', vr.length === 7 && vr.every(r => r.lessWhy === '되돌려져 5건 이하 묶음'), vr.map(r => [r.wave, r.lessWhy])); }
+  st0.load = load0;
   fs.rmSync(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })();

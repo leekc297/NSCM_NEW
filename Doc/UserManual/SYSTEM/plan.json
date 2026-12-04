@@ -260,6 +260,23 @@
      ]
     },
     {
+     "id": "SYS0016",
+     "name": "Notice Setup",
+     "menuPath": "SYSTEM> System> Notice Setup",
+     "captures": [
+      "captures/SYS0016.png"
+     ],
+     "captureFrom": "목록 표 Page 40",
+     "captureFile": 1,
+     "captureSlide": 40,
+     "inMenu": true,
+     "buttons": [
+      "main:INSERT",
+      "main:SAVE",
+      "main:SEARCH"
+     ]
+    },
+    {
      "id": "SYS0017",
      "name": "Mail Setup",
      "menuPath": "SYSTEM> System> Mail Setup",
@@ -285,6 +302,71 @@
       "selReceiver:SEARCH",
       "sqlText:SAVE",
       "sqlText:SEARCH"
+     ]
+    },
+    {
+     "id": "SYS0019",
+     "name": "Batch Log",
+     "menuPath": "SYSTEM> System> Batch Log",
+     "captures": [
+      "captures/SYS0019.png"
+     ],
+     "captureFrom": "목록 표 Page 41",
+     "captureFile": 1,
+     "captureSlide": 41,
+     "inMenu": true,
+     "buttons": [
+      "batchLog:SEARCH",
+      "batchLogHist:SEARCH",
+      "stepInfo:SEARCH"
+     ]
+    },
+    {
+     "id": "SYS0020",
+     "name": "SMS Setup",
+     "menuPath": "SYSTEM> System> SMS Setup",
+     "captures": [
+      "captures/SYS0020.png"
+     ],
+     "captureFrom": "목록 표 Page 42",
+     "captureFile": 1,
+     "captureSlide": 42,
+     "inMenu": true,
+     "buttons": [
+      "allReceiver:DELETE",
+      "allReceiver:INSERT",
+      "allReceiver:SAVE",
+      "allReceiver:SEARCH",
+      "main:DELETE",
+      "main:INSERT",
+      "main:SAVE",
+      "main:SEARCH",
+      "message:DELETE",
+      "message:INSERT",
+      "message:SAVE",
+      "message:SEARCH",
+      "selReceiver:DELETE",
+      "selReceiver:SAVE",
+      "selReceiver:SEARCH"
+     ]
+    },
+    {
+     "id": "SYS0021",
+     "name": "SCP IF Blocking",
+     "menuPath": "SYSTEM> System> SCP IF Blocking",
+     "captures": [
+      "captures/SYS0021.png"
+     ],
+     "captureFrom": "목록 표 Page 43",
+     "captureFile": 1,
+     "captureSlide": 43,
+     "inMenu": true,
+     "buttons": [
+      "main:DELETE",
+      "main:EDIT",
+      "main:INSERT",
+      "main:SAVE",
+      "main:SEARCH"
      ]
     },
     {
@@ -343,71 +425,13 @@
      ]
     }
    ]
-  },
-  {
-   "top": "SYSTEM",
-   "group": "메뉴 미등록",
-   "screens": [
-    {
-     "id": "SYS0018",
-     "name": "Notice Setup",
-     "menuPath": "SYSTEM> 메뉴 미등록> Notice Setup",
-     "captures": [
-      "captures/SYS0018.png"
-     ],
-     "captureFrom": "목록 표 Page 40",
-     "captureFile": 1,
-     "captureSlide": 40,
-     "inMenu": false,
-     "buttons": []
-    },
-    {
-     "id": "SYS0019",
-     "name": "Batch Log",
-     "menuPath": "SYSTEM> 메뉴 미등록> Batch Log",
-     "captures": [
-      "captures/SYS0019.png"
-     ],
-     "captureFrom": "목록 표 Page 41",
-     "captureFile": 1,
-     "captureSlide": 41,
-     "inMenu": false,
-     "buttons": []
-    },
-    {
-     "id": "SYS0020",
-     "name": "SMS Setup",
-     "menuPath": "SYSTEM> 메뉴 미등록> SMS Setup",
-     "captures": [
-      "captures/SYS0020.png"
-     ],
-     "captureFrom": "목록 표 Page 42",
-     "captureFile": 1,
-     "captureSlide": 42,
-     "inMenu": false,
-     "buttons": []
-    },
-    {
-     "id": "SYS0021",
-     "name": "SCP IF Blocking",
-     "menuPath": "SYSTEM> 메뉴 미등록> SCP IF Blocking",
-     "captures": [
-      "captures/SYS0021.png"
-     ],
-     "captureFrom": "목록 표 Page 43",
-     "captureFile": 1,
-     "captureSlide": 43,
-     "inMenu": false,
-     "buttons": []
-    }
-   ]
   }
  ],
  "captureFile": [
   "c:\\Users\\LG\\Downloads\\LGES-Next 화면 정의서 20260930 v1.0.pptx"
  ],
  "sample": "c:\\Users\\LG\\Downloads\\SCM_IM_사용자매뉴얼_DM_v1.0.pptx",
- "at": "2026-11-24 13:02",
+ "at": "2026-12-03 14:26",
  "order": [
   "SYS0011",
   "SYS0012",
@@ -421,7 +445,7 @@
   "SYS0001",
   "SYS0004",
   "SYS0017",
-  "SYS0018",
+  "SYS0016",
   "SYS0019",
   "SYS0020",
   "SYS0021",
@@ -430,32 +454,33 @@
   "SYS0009"
  ],
  "orderRule": "화면 장표 = 최신 UI 캡처 파일 화면 목록 순서, 계층도 = 사내 메뉴(SCM_ADM_MNU_M) 묶음과 SORT_ORD",
- "notInCapture": [
+ "notInCapture": [],
+ "notInMenu": [],
+ "scopeDiff": [
   {
-   "id": "SYS0016",
-   "name": "Notice Setup",
-   "group": "System"
+   "id": "DMF0003",
+   "rule": "keep",
+   "useYn": "N"
   },
   {
-   "id": "SCM0016",
-   "name": "Batch Log",
-   "group": "System"
+   "id": "DMF0020",
+   "rule": "keep",
+   "useYn": "N"
   },
   {
-   "id": "SCM0007",
-   "name": "SMS Setup",
-   "group": "System"
+   "id": "DMF0022",
+   "rule": "exclude",
+   "useYn": "Y"
   },
   {
-   "id": "SCM0019",
-   "name": "SCP IF Blocking",
-   "group": "System"
+   "id": "DMF0003_01",
+   "rule": "exclude",
+   "useYn": "Y"
+  },
+  {
+   "id": "DMF0020_01",
+   "rule": "exclude",
+   "useYn": "Y"
   }
- ],
- "notInMenu": [
-  "SYS0018",
-  "SYS0019",
-  "SYS0020",
-  "SYS0021"
  ]
 }

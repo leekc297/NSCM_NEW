@@ -3,7 +3,7 @@
   "at": "2026-12-01T08:26:56+09:00",
   "ms": 1796081216556,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "_engine_master.md 에 build_router.py 옵션 검사 n줄 기록",
   "title": "_ENGINE_MASTER.md 에 build_router.py 옵션 검사 1줄 기록",
   "evidence": "개선안 20261201014325_SELF verify 의 '_ENGINE_MASTER.md 1줄' 이 targets 에 없어 blocked",
@@ -18,10 +18,88 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T16:30:28+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T16:34:33+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4472, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1630"
+    },
+    {
+      "at": "2026-12-03T16:34:38+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T17:07:04+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4483, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T17:07:04+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 16:35 grep -c build_router Doc/verify/_ENGINE_MASTER.md 반영 전 0 → 반영 뒤 1. 2017행 '- 2026-12-01 build_router.py: --check 밖의 - 인자면 사용법만 출력(--help, -h 는 0, 그 밖 2). toolhealth T6 111 → 110'. git diff -U0 에서 이번 안의 추가는 2017행 1줄 · 변경 5개 파일 · 대상 목록 밖 변경 3개: Doc/PERF_점검/UI/SSP0045/FP_인덱스_SSP0045_20261203_1627_측정.sql, Doc/PERF_점검/UI/SSP0045/FP_인덱스_가이드_SSP0045_20261203_1627.md, _artifacts/_diagnostics/SSP0045_PERF_20261203/31_run/FP_인덱스_SSP0045_20261203_1627_측정.out",
+      "log": ".vibe\\logs\\2026-12-03T16-34-39_20261201082656SELF_claude_orch.log",
+      "sec": 72,
+      "costUsd": 0.5529054,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/PERF_점검/UI/SSP0045/FP_인덱스_SSP0045_20261203_1627_측정.sql",
+        "Doc/PERF_점검/UI/SSP0045/FP_인덱스_가이드_SSP0045_20261203_1627.md",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/31_run/FP_인덱스_SSP0045_20261203_1627_측정.out",
+        "_artifacts/_diagnostics/u39_ev.py"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261201014325_SELF",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261202071654_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796283005145,
+  "autoFp": "89d7c646ec",
+  "applyStartMs": 1796283278353,
+  "aiEndMs": 1796283350656,
+  "verifyJudge": {
+    "at": "2026-12-03T16:35:59+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4483, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1630",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796285224884,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -c build_router Doc/verify/_ENGINE_MASTER.md: 반영 전 0 → 반영 뒤 1(2017행)"
+      }
+    ],
+    "changed_files": [
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-12-03 16:35 grep -c build_router Doc/verify/_ENGINE_MASTER.md 반영 전 0 → 반영 뒤 1. 2017행 '- 2026-12-01 build_router.py: --check 밖의 - 인자면 사용법만 출력(--help, -h 는 0, 그 밖 2). toolhealth T6 111 → 110'. git diff -U0 에서 이번 안의 추가는 2017행 1줄",
+    "note": "끝 행 뒤에 Edit 로 1줄만 추가함. diff 의 2015, 2016행(12-03 13:28, 15:12)은 이전 VMO 반영분이라 손대지 않음. 되돌리기는 2017행 삭제"
+  },
+  "snap": "prop_20261201082656_SELF"
 }

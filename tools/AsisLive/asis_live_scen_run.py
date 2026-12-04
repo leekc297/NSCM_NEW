@@ -7,7 +7,9 @@
   python tools/AsisLive/asis_live_scen_run.py <ID> --preset "cboType=i2;chkGap=cT;clbBucket=k0"      (조회 조건 값을 정해 놓고 조회·버튼 분기를 다시 실행 — 항목마다 화면을 새로 연다 · iN = 콤보 N번째 항목, cT/cF = 체크 켬/끔, kN = 체크 목록 N번째만 체크 · 값은 asis_live_scen_values.py 가 도출)
   python tools/AsisLive/asis_live_scen_run.py <ID> --conds     (조건 컨트롤의 값 변경 이벤트로 타는 분기: 콤보·체크 상자·체크 목록 값을 바꿔 호출·메시지·다른 컨트롤 변화를 기록 · 저장 없음)
   python tools/AsisLive/asis_live_scen_run.py <ID> --cells     (그리드 셀 클릭·더블클릭 분기: 조회 뒤 첫 행에서 분기 조건식에 나온 열을 실제 마우스 클릭으로 누름 · 팝업·새 화면·호출 기록 · 저장 없음)
-  python tools/AsisLive/asis_live_scen_run.py --groups-list                           (이 계정의 그룹 목록·현재 그룹 읽기)
+  python tools/AsisLive/asis_live_scen_run.py <ID> [--conds|--cells|--edit] --only=<목록 파일>      (목록 파일 = 한 줄에 시나리오 ID 1개 · 목록 분기와, 목록 밖이지만 정적 판정이 없는 분기만 실행 · 2026-12-03)
+  python tools/AsisLive/asis_live_scen_run.py <ID> [--conds|--cells|--edit] [--only=…] --plan     (런처를 띄우지 않고 실행 대상 버튼·컨트롤 수와 실행 분기 수만 출력)
+  python tools/AsisLive/asis_live_scen_run.py --groups-list                          (이 계정의 그룹 목록·현재 그룹 읽기)
 대상  scenarios_cov.csv 에서 아직 실행 안 된 분기 중, 진입점이 **화면 안 버튼 Click** 이고 그 버튼에서 저장 계열 분기로 이어지지 않는 것.
         · 저장·삭제·업로드로 이어지는 버튼은 이 단계에서 누르지 않는다(저장 시나리오는 대상 행 기록·복원과 함께 따로 실행).
         · Excel·인쇄·파일 대화상자를 여는 버튼은 누르지 않는다(이름 규칙) — 건너뛴 버튼은 목록으로 남긴다.
@@ -32,6 +34,61 @@ P = lambda *a: os.path.join(R.ROOT, *a)
 def rd(p):
     if not os.path.exists(p): return []
     with open(p, encoding="utf-8-sig", newline="") as f: return list(csv.DictReader(f))
+
+
+ONLY = None   # 2026-12-03 --only=<목록 파일> 시나리오 ID 집합 · None = 전체 분기(asis_live_screen.py 가 run, conds, cells 단계에 붙여 호출)
+_PICK = {}
+
+
+def only_ids(av):
+    """--only=<목록 파일>(한 줄에 시나리오 ID 1개) → ID 집합. 인자가 없거나, 파일이 없거나 비면 None(전체 분기 실행)이고 그 사실을 출력한다 (scen_input.only_ids 와 같은 규칙)"""
+    rel = next((x.split("=", 1)[1] for x in av if x.startswith("--only=")), None)
+    if rel is None: return None
+    p = rel if os.path.isabs(rel) else P(*re.split(r"[\\/]", rel))
+    if not os.path.isfile(p): print("[--only] 목록 파일 없음(%s) — 전체 분기 실행" % rel, flush=True); return None
+    with open(p, encoding="utf-8-sig") as f: ids = {x.strip() for x in f if x.strip()}
+    if not ids: print("[--only] 목록 파일이 비어 있음(%s) — 전체 분기 실행" % rel, flush=True); return None
+    return ids
+
+
+def only_pick(mid, all_ids, only):
+    """--only 목록과 이 도구의 대상 분기를 맞댄다 → 실행할 시나리오 ID 집합. only 가 None 이면 전부 (scen_input.only_pick 과 같은 규칙).
+       목록 밖 분기는 scen_units.csv 에서 '정적'·'정적 우선'으로 확인된 것만 뺀다. 확인되지 않은 분기는 실행에서 빠지지 않게 남기고 건수를 출력한다."""
+    al = set(all_ids)
+    if only is None: return al
+    um = {r.get("scenario_id"): r.get("unit") for r in rd(P("Doc", "asislive", mid, "scen_units.csv"))}
+    mine = {x for x in only if x.startswith(mid + "-")}; hit = al & mine
+    stat = {x for x in al - mine if um.get(x) in ("정적", "정적 우선")}; keep = al - mine - stat
+    print("[%s] --only 목록 %d행 · 실행 분기 %d(목록 %d + 정적 판정 목록에 없어 남긴 분기 %d) · 정적 판정으로 뺀 분기 %d · 이 도구의 진입 경로가 아닌 목록 행 %d"
+          % (mid, len(mine), len(hit | keep), len(hit), len(keep), len(stat), len(mine - al)), flush=True)
+    return hit | keep
+
+
+def only_go(mid, all_ids):
+    """ONLY 가 있으면 실행할 시나리오 ID 집합(같은 대상은 한 번만 계산·출력), 없으면 None"""
+    if ONLY is None: return None
+    k = (mid, frozenset(all_ids))
+    if k not in _PICK: _PICK[k] = only_pick(mid, all_ids, ONLY)
+    return _PICK[k]
+
+
+def only_todo(mid, todo):
+    """버튼 목록 [{"control", "scenarios"}] 중 실행 분기가 1건이라도 있는 버튼만 남긴다(scenarios 도 실행 분기로 줄임)"""
+    go = only_go(mid, {x for t in todo for x in t["scenarios"]})
+    if go is None: return todo
+    return [dict(t, scenarios=[x for x in t["scenarios"] if x in go]) for t in todo if set(t["scenarios"]) & go]
+
+
+def only_targets(mid, tg):
+    """{이름: [시나리오 ID]} 또는 {이름: {"ids": [...], ...}} 중 실행 분기가 있는 항목만 남긴다(ids 도 실행 분기로 줄임)"""
+    ids = lambda v: v["ids"] if isinstance(v, dict) else v
+    go = only_go(mid, {x for v in tg.values() for x in ids(v)})
+    if go is None: return tg
+    out = {}
+    for k, v in tg.items():
+        hit = [x for x in ids(v) if x in go]
+        if hit: out[k] = dict(v, ids=hit) if isinstance(v, dict) else hit
+    return out
 
 
 def click_target(entry):
@@ -149,7 +206,7 @@ def ctl_state(host):
 def run_conds(host, mid, group):
     """조건 값 변경 분기 실행 — 콤보는 다음 항목으로 바꿨다가 되돌리고, 체크 상자는 뒤집었다가 되돌리고, 체크 목록은 한 항목만 체크한다(되돌리지 않음 — 화면을 닫으므로).
     바꿀 때마다 서버 호출·메시지·다른 컨트롤의 변화(항목 수·값·활성)를 기록한다. 저장 버튼은 누르지 않는다."""
-    tg = cond_targets(mid)
+    tg = only_targets(mid, cond_targets(mid))
     out = {"id": mid, "group": group, "cond": True, "acts": [], "skipped": [], "at": time.strftime("%Y-%m-%d %H:%M:%S")}
     if not tg: out["note"] = "값 변경 이벤트 분기가 없는 화면"; return out, []
     sweep(host, out, None)
@@ -232,7 +289,7 @@ def cells_need_edit(mid):
 def run_cells(host, mid, group, max_cols=12, edit=False):
     """셀 클릭·더블클릭 분기 실행 — 조회 뒤 첫 행에서, 분기 조건식에 이름이 나온 열(없으면 앞쪽 보이는 열)을 실제 마우스 클릭으로 누른다.
     뜨는 팝업·메시지·서버 호출·새로 열린 화면(드릴다운)·그리드 변화를 기록하고 닫는다. 수정 모드는 켜지 않는다(저장 없음)."""
-    tg = cell_targets(mid)
+    tg = only_targets(mid, cell_targets(mid))
     out = {"id": mid, "group": group, "cellrun": True, "cell_edit": edit, "acts": [], "skipped": [], "at": time.strftime("%Y-%m-%d %H:%M:%S")}
     if not tg: out["note"] = "셀 클릭·더블클릭 분기가 없는 화면"; return out, []
     sweep(host, out, None)
@@ -1565,7 +1622,8 @@ def run_screen(host, mid, group, edit=False, only=None, division="", group_run=F
         todo = [{"control": c, "scenarios": ids_of(mid, c)} for c in only]
     if (division or group_run) and only is None:             # Division·그룹을 바꿔 실행: 이미 실행된 버튼도 그 조건으로 다시 누른다
         todo = [{"control": c, "scenarios": ids_of(mid, c)} for c in sorted({t["control"] for t in todo} | set(pressed_before(mid)))]
-    out = {"id": mid, "group": group, "edit": edit, "division": division, "sheet": SHEET_TARGET.get(mid, ""), "acts": [], "skipped": skipped, "at": R.ts(R.now()) if hasattr(R, "ts") else ""}
+    todo = only_todo(mid, todo)                              # --only= 목록이 있으면 실행 분기가 있는 버튼만
+    out ={"id": mid, "group": group, "edit": edit, "division": division, "sheet": SHEET_TARGET.get(mid, ""), "acts": [], "skipped": skipped, "at": R.ts(R.now()) if hasattr(R, "ts") else ""}
     if not todo and not division and not group_run: out["note"] = "누를 버튼 없음"; return out, []
     sweep(host, out, None)                                   # 앞 화면이 남긴 창이 있으면 먼저 닫는다
     if out.get("restart"): out["error"] = "시작 전 남은 창을 닫지 못함"; return out, []
@@ -1660,6 +1718,38 @@ def run_screen(host, mid, group, edit=False, only=None, division="", group_run=F
     return out, calls
 
 
+def print_plan(ids, conds, cells, edit):
+    """--plan: 런처를 띄우지 않고 이 단계가 실행할 대상만 출력(--only 목록 행 수 ↔ 실행 분기 수 대조용 · 2026-12-03)"""
+    for m in ids:
+        if conds:
+            tg = only_targets(m, cond_targets(m)); n = {x for v in tg.values() for x in v}; what = "조건 컨트롤 %d" % len(tg)
+        elif cells:
+            tg = only_targets(m, cell_targets(m)); n = {x for v in tg.values() for x in v["ids"]}; what = "셀 동작 %d" % len(tg)
+        else:
+            base = [{"control": c, "scenarios": ids_of(m, c)} for c in need_edit(m)] if edit else plan(m)[0]
+            tg = only_todo(m, base); n = {x for t in tg for x in t["scenarios"]}; what = "버튼 %d" % len(tg)
+        print("[%s] 계획 · %s · 실행 분기 %d" % (m, what, len(n)), flush=True)
+    return 0
+
+
+KNOWN_OPTS = {"--group", "--groups-list", "--division", "--preset", "--conds", "--cells", "--states", "--pick", "--insert", "--violate",
+              "--pickbtn", "--msgbtn", "--msgcell", "--edit", "--no-sheets", "--plan"}   # --only=<목록 파일> 은 앞부분으로 따로 허용(asis_live_screen.py 가 붙임)
+HELP_OPTS = {"--help", "-h"}
+
+
+def arg_values(av, gtok):
+    """(옵션 값 자리, 값 오류) 2026-12-03. --division, --preset 값이 없거나 '--' 로 시작하면 오류 · 값 자리 = 그 두 옵션 값과 --group 값 '-'(현재 그룹)"""
+    errs, vals = [], set()
+    for k in ("--division", "--preset"):
+        if k in av:
+            j = av.index(k) + 1
+            if j >= len(av) or av[j].startswith("--"): errs.append(k + "(값 없음)")
+            else: vals.add(j)
+    gi = av.index("--group") + 1 if "--group" in av else -1
+    if gi > 0: vals |= {j for j in range(gi, gi + len(gtok)) if av[j] == "-"}
+    return vals, errs
+
+
 def main():
     av = sys.argv[1:]; gtok = []
     if "--group" in av:                                      # 그룹 이름에 공백이 있다("SCP Planner") — VM 은 입력값을 공백으로 쪼개 넘기므로 다음 옵션 전까지를 이어 붙인다
@@ -1670,6 +1760,12 @@ def main():
     rest = list(av)
     for g in gtok: rest.remove(g)
     ids = [a.upper() for a in rest if not a.startswith("-")]
+    vals, errs = arg_values(av, gtok)                        # 2026-12-03 사용법에 없는 옵션이면 런처·파일 쓰기 전에 사용법만 출력
+    bad = [a for i, a in enumerate(av) if i not in vals and a.startswith("-") and a not in KNOWN_OPTS and not a.startswith("--only=")]
+    bad += errs
+    if bad:
+        if any(b not in HELP_OPTS for b in bad): print("[ERROR] 사용법에 없는 인자: %s" % ", ".join(bad))
+        print(__doc__); return 0 if all(b in HELP_OPTS for b in bad) else 2
     if "--groups-list" in av:                                # 이 계정이 가진 그룹(권한) 목록과 현재 그룹만 읽는다 — 화면은 열지 않는다
         if not R.acquire_lock("groups"): print("[ERROR] 다른 AS-IS 실측이 끝나지 않음"); return 3
         host, info, why = R.start_session(P("Doc", "asislive", "_cmd_groups_" + time.strftime("%H%M%S")))
@@ -1699,16 +1795,19 @@ def main():
     conds = "--conds" in av; cells = "--cells" in av; states = "--states" in av; picks = "--pick" in av; inserts = "--insert" in av; violates = "--violate" in av
     pickbtns = "--pickbtn" in av; picks = picks and not pickbtns; msgbtns = "--msgbtn" in av; msgcells = "--msgcell" in av
     edit = "--edit" in av
+    global ONLY
+    ONLY = only_ids(av)                                      # 2026-12-03 --only=<목록 파일> · run, conds, cells, 수정 모드 재실행에 적용
+    if "--plan" in av: return print_plan(ids, conds, cells, edit)
     if pickbtns and not any(popup_buttons(m) for m in ids):
         for m in ids: print("[%s] 팝업을 띄운 버튼 기록 없음 — 런처를 띄우지 않음" % m)
         return 0
-    if edit and not any(need_edit(m) for m in ids):
+    if edit and not any(only_todo(m, [{"control": c, "scenarios": ids_of(m, c)} for c in need_edit(m)]) for m in ids):
         for m in ids: print("[%s] 수정 모드에서 다시 누를 버튼 없음(직전 실행에 수정 모드 메시지 없음) — 런처를 띄우지 않음" % m)
         return 0
-    if conds and not any(cond_targets(m) for m in ids):
+    if conds and not any(only_targets(m, cond_targets(m)) for m in ids):
         for m in ids: print("[%s] 값 변경 이벤트 분기 없음 — 런처를 띄우지 않음" % m)
         return 0
-    if cells and not any(cell_targets(m) for m in ids):
+    if cells and not any(only_targets(m, cell_targets(m)) for m in ids):
         for m in ids: print("[%s] 셀 클릭·더블클릭 분기 없음 — 런처를 띄우지 않음" % m)
         return 0
     if picks and not any(dbl_plan(m) for m in ids):
@@ -1720,7 +1819,7 @@ def main():
     if msgbtns and not any(msg_buttons(m) for m in ids):
         for m in ids: print("[%s] 미관찰 버튼 경로 메시지 없음 — 런처를 띄우지 않음" % m)
         return 0
-    if not conds and not cells and not states and not picks and not pickbtns and not msgbtns and not msgcells and not inserts and not violates and not edit and divs == [""] and presets == [None] and not group and not any(plan(m)[0] for m in ids):
+    if not conds and not cells and not states and not picks and not pickbtns and not msgbtns and not msgcells and not inserts and not violates and not edit and divs == [""] and presets == [None] and not group and not any(only_todo(m, plan(m)[0]) for m in ids):
         for m in ids: print("[%s] 누를 버튼 없음 · 건너뛴 버튼 %d — 런처를 띄우지 않음" % (m, len(plan(m)[1])))
         return 0
     if not R.acquire_lock("scenrun"): print("[ERROR] 다른 AS-IS 실측이 끝나지 않음"); return 3

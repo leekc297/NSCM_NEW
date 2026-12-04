@@ -1,0 +1,56 @@
+{
+  "id": "20261202015656_SELF_2",
+  "at": "2026-12-02T01:56:56+09:00",
+  "ms": 1796144216805,
+  "source": "self",
+  "status": "pending",
+  "sig": "orch ledger atomic write verdict skip on fail",
+  "title": "개입 장부(orch-ledger.js) 저장을 임시 파일 쓰고 바꾸기로 하고, 저장 실패한 판정은 기록과 오판 처리를 다음 차례로 미룸",
+  "evidence": "errors 서명 orch-ledger.writeAll(1건, 재시도 6번 1292ms 뒤 실패, interventions.jsonl). 소스 orch-ledger.js:31 writeAll, :111 setMode, :132 재개 기록이 writeFileSyncRetry 로 대상 파일을 직접 덮어씀. CHANGELOG.md:922(2026-12-01 03:59)는 orch-agent, orch-watch, orch-ladder, orch-improve, orch-vision 만 writeFileAtomic 으로 바꿈. 영향 실측: events.jsonl 에 I20261201_200523_18 의 vmo.verdict 가 20:42:28 과 20:43:27 두 번 남고, interventions.jsonl 567행 판정 시각은 20:43:27. :115~121 verdict 는 writeAll 실패와 관계없이 이벤트와 사건 조치를 남기고 행을 돌려줌. :174 tick 은 그 값으로 onFalse 를 부르므로 오판 판정 저장이 실패하면 다음 tick 에 onFalse 가 다시 실행됨(코드 확인, 그 사례 실측은 없음). grep -cE writeFileAtomic tools/VibeManager/orch-ledger.js = 0",
+  "targets": [
+    "tools/VibeManager/orch-ledger.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_worklist.js"
+  ],
+  "before_after": "변경 전: 장부, 관찰 모드, 재개 기록을 제자리에서 덮어쓰고, 저장이 실패해도 판정 이벤트와 사건 조치를 남김. 변경 후: (1) 세 곳이 fs-retry.js writeFileAtomic 을 부름(옛 fs-retry 면 writeFileSyncRetry). (2) writeAll 이 성공 여부(true, false)를 돌려주고 verdict 는 false 면 이벤트와 사건 조치를 남기지 않고 null 을 돌려줌. tick 은 null 이면 onFalse 를 부르지 않고 res.checked 도 올리지 않으며 다음 tick 에 다시 판정함. 판정 기준, 보존 일수, note 의 덧붙이기는 바꾸지 않음. 시험: 저장이 계속 실패하는 상태에서 오판 판정 1건을 tick 2회 돌리면 vmo.verdict 0, onFalse 0, 저장이 되면 각각 1. t_fs_retry.js 는 orch-ledger.js 의 writeAll 정의 줄에 writeFileAtomic 이 있는지 확인",
+  "verify": "grep -cE writeFileAtomic tools/VibeManager/orch-ledger.js : 반영 전 0(2026-12-02 01:55 실측) → 반영 뒤 기대 1 이상. node tools/VibeManager/test/t_orch_ledger.js tools/VibeManager : 반영 전 미측정(명령 승인 대기로 막힘) → 반영 뒤 새 시험 2건 이상 PASS. node tools/VibeManager/test/t_fs_retry.js tools/VibeManager : 반영 전 미측정(같은 사유) → 반영 뒤 orch-ledger.js 항목 PASS",
+  "rollback": "tools/VibeManager/orch-ledger.js.bak_<날짜>_self<시각>(시험 파일도 같은 태그)",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "실행 오류 1건(2026-12-01 20:42:28). 같은 오류의 보완 20261130235424_SELF 가 5개 모듈만 바꾸고 orch-ledger.js 를 뺌",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "self": true,
+  "check": "ERR",
+  "selfKey": "orch-ledger.writeAll | UNKNOWN: unknown error, open '<path>'",
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "orch-ledger.js",
+        "fn": "writeAll"
+      },
+      {
+        "file": "orch-ledger.js",
+        "fn": "verdict"
+      }
+    ],
+    "events": []
+  },
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_worklist.js"
+  ],
+  "waitNote": "앞 차례 대기: 20261202154632_SELF"
+}

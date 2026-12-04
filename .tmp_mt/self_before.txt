@@ -1,0 +1,109 @@
+PASS T261 LEDGER 메시지 ID = 그 문장만
+PASS T261 LEDGER ID 앞부분만 같은 다른 ID 제외
+PASS T261 LEDGER 이름이 메시지 ID 가 아니면 0
+PASS T261 COND = 그 컨트롤을 참조하는 문장만
+PASS T261 COND 참조 없음 = 0
+PASS T261 ROW = 원문 줄이 같은 문장만
+PASS T261 ROW 원문 위치 없음 = 0
+PASS T261 MSG·COL 은 그대로
+PASS T261 T271 콤보 원천 있는 컬럼 = 대상
+PASS T261 T271 셀 유형 COMBO = 대상
+PASS T261 T271 셀 유형 DATE·원천 없음 = 대상 아님
+PASS T261 T271 셀 유형 사실 없음 = 판정 안 함
+PASS T261 T271 조회조건 기간 컨트롤 = 대상 아님
+PASS T261 T271 조회조건 콤보 원천 있음 = 대상
+PASS T261 T271 조회조건 cbo 접두·원천 없음 = 판정 안 함
+PASS T261 T271 버튼 등 다른 대상 = 판정 안 함
+PASS T261 T273 이 화면 짝 우선
+PASS T261 T273 다른 화면 짝이 갈리면 빈 값
+PASS T261 T273 다른 화면 짝이 하나로 모이면 그 값
+PASS T261 T273 짝이 비어 있으면 빈 값
+PASS T261 T273 스키마 접두 무시
+PASS T261 T276 누락 목록의 라벨 = FAIL
+PASS T261 T276 누락 목록에 없는 조건 = 판정 안 함
+PASS T261 T276 제외 목록의 조건 = 판정 안 함
+PASS T261 T276 필수 표시 * 는 떼고 비교
+PASS T261 T276 요약 PASS = PASS
+PASS T261 T276 누락 문구 없는 FAIL = 판정 안 함
+PASS T261 T276 부분 문자열은 일치로 보지 않음
+PASS T261 T286 CR-071 검사 대상 아님 문구 찾음
+PASS T261 T286 결과가 NA 가 아니면 찾지 않음(변이)
+PASS T261 T286 CR-071 없는 해당없음은 찾지 않음
+PASS T261 T286 증거 없음
+PASS T261 T289 주 시트 행이 보조 시트 행을 이김(종전 = 마지막 행)
+PASS T261 T289 같은 시트에서 값이 갈리면 AMBIG
+PASS T261 T289 주 시트 행이 없는 컬럼은 있는 행 사용
+PASS T261 T289 빈 파일
+PASS T261 T291 실측 순서 일치면 문장 대조 FAIL 은 판정에서 빠짐
+PASS T261 T291 문구는 남는다
+PASS T261 T291 실측 DIFF 가 있으면 그대로(변이)
+PASS T261 T291 실측 없으면 그대로
+PASS T261 T291 공통 1행 실측은 근거로 쓰지 않음
+PASS T261 T289b D1 은 새 선택
+PASS T261 T289b 다른 검사는 종전 값(조건 해시 보존)
+PASS T261 T289b 없는 컬럼은 빈 값
+PASS T261 T294 전역 alert 호출 = 검출
+PASS T261 T294 window.confirm = 검출
+PASS T261 T294 줄 주석 안의 낱말 = 검출 아님
+PASS T261 T294 블록 주석 안의 낱말 = 검출 아님
+PASS T261 T294 구조분해한 도우미 호출 = 검출 아님
+PASS T261 T294 선언한 도우미 호출 = 검출 아님
+PASS T261 T294 인자로 받은 도우미 호출 = 검출 아님
+PASS T261 T294 alert 만 지역이면 전역 confirm 은 검출(변이)
+PASS T261 T294 URL 의 // 는 주석이 아님
+PASS T261 T295 대소문자 섞인 컬럼 이름을 끝까지
+PASS T261 T295 대문자 컬럼은 종전과 같음
+PASS T261 T295 라벨 없는 대상
+PASS T261 T295 점이 더 이어지는 대상은 컬럼으로 읽지 않음
+PASS T261 T295 한 글자로 자르지 않는다(변이)
+PASS T261 T296 Insert 가 행을 못 만든 crud = 미검증
+PASS T261 T296 예외로 끝난 crud = 미검증
+PASS T261 T296 저장했는데 재조회에 없는 crud = FAIL(변이)
+PASS T261 T296 시간 초과뿐인 auth = 미검증
+PASS T261 T296 다른 단언 오류가 섞인 authcrud = FAIL(변이)
+PASS T261 T296 오류 문구 없는 FAIL = FAIL
+PASS T261 T296 PASS 는 그대로
+PASS T261 T307 트리거 = 팝업 문장 guard 의 컬럼(ERP_SO_NO)
+PASS T261 T307 다른 분기의 첫 컬럼(SHIPMENT_DATE)을 트리거로 쓰지 않는다(변이)
+PASS T261 T307 팝업 guard 에 컬럼 조건이 없으면 내지 않는다(FIGURE 아님)
+PASS T261 T307 대상 칸은 핸들러 전체의 SetValue 컬럼
+PASS T261 T307 중첩 guard 는 가장 안쪽 컬럼
+PASS T261 T307 다른 클래스의 팝업은 제외
+PASS T261 T309 else 조각을 건너뛰고 MATERIAL_ID
+PASS T261 T309 FlagI 조건이면 newRow
+PASS T261 T309 action == "I" 조건이면 newRow
+PASS T261 T309 신규 행 조건이 없으면 newRow 없음(변이)
+PASS T261 T309 else 조각에만 컬럼이 있으면 내지 않는다
+PASS T261 T297 TO-BE 만 0행 = TOBE(FAIL 유지)
+PASS T261 T297 AS-IS 만 0행 = ASIS(판정필요)
+PASS T261 T297 둘 다 0행 = 해당 없음
+PASS T261 T297 행 수 미상(-1) = 해당 없음
+PASS T261 T297 둘 다 행 있음 = 해당 없음
+PASS T261 T401 서술본 행 = 이름·줄 같은 본표 행
+PASS T261 T401 줄 번호 다르면 짝 아님
+PASS T261 T401 서술본 아닌 표 = 짝 찾지 않음
+PASS T261 T470 AS-IS 줄 인용 + 사문 주장 = 근거
+PASS T261 T470 다른 행 참조(E03 사문) = 상속
+PASS T261 T470 여백 + dsn 인용 = 근거
+PASS T261 T470 TO-BE 칸 동일 = 앞 행 상속
+PASS T261 T470 주장 없는 미이식 = 근거 없음
+PASS T261 T470 AS-IS 줄 인용 없는 주장 = 근거 없음
+PASS T261 T470 근거 없는 행 참조 = 상속 안 함
+PASS T261 T480 체크 목록 조건, 이벤트, 팝업 인자, 참조 0 = 연결 없음
+PASS T261 T480 진행창(ProgressForm)만 여는 메서드의 참조는 팝업 연결 아님
+PASS T261 T480 팝업 인자로 넘어가는 조건(지역 변수 경유) = 연결
+PASS T261 T480 팝업 선택값을 받는 조건 = 연결
+PASS T261 T480 popup_args.csv 에 있는 조건 = 연결
+PASS T261 T480 컨트롤 선언 없음 = 판단 재료 없음
+PASS T261 T480 팝업 클래스에만 선언된 버튼 = 종전 동작
+PASS T261 T480 팝업 열고 재조회만 하는 버튼 M4 = 연결 없음
+PASS T261 T480 팝업 여는 버튼 G5, H6 = 연결
+PASS T261 T480 팝업 뒤 컨트롤에 값 대입하는 버튼 M4 = 연결
+PASS T261 T480 팝업 안 여는 버튼 = 연결 없음
+PASS T261 T480 셀 팝업 트리거 컬럼 = 연결
+PASS T261 T480 셀 팝업 뒤 값 대입 컬럼 M4 = 연결
+PASS T261 T480 저장 인자로만 쓰는 컬럼 = 연결 없음
+PASS T261 T480 컬럼 조건 없이 셀 팝업이 열리면 = 판단 재료 없음
+PASS T261 T480 AS-IS 문장 없음 = 판단 재료 없음
+PASS T261 T480 NA 근거에 파일:줄 인용
+selftest 108/108

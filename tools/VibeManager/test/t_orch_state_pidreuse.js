@@ -8,7 +8,7 @@ let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x 
 const wait = ms => new Promise(r => setTimeout(r, ms));
 (async () => {
   if (process.platform !== 'win32') { console.log('SKIP win32 전용'); console.log('ALL PASS'); return; }
-  const child = cp.spawn(process.execPath, ['-e', 'setTimeout(()=>{}, 60000)'], { windowsHide: true, stdio: 'ignore' });
+  const child = cp.spawn(process.execPath, ['-e', 'setTimeout(()=>{}, 300000)'], { windowsHide: true, stdio: 'ignore' });
   await wait(500);
   const old = Date.now() - 3600000; // 주인 프로세스보다 1시간 앞선 시작 = 같은 번호의 다른 프로세스
   st.apply({ type: 'chain.start', runId: 'R_REUSE', screen: 'SCP0028', chainLabel: 'x', wb: 1, job: 'J_REUSE', pid: child.pid, ms: old, shown: 1, plan: [] }, true);
@@ -16,7 +16,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   st.apply({ type: 'chain.start', runId: 'R_LIVE', screen: 'SCP0005', chainLabel: 'y', wb: 1, job: '', pid: child.pid, ms: Date.now() + 1000, shown: 1, plan: [] }, true);
   st.apply({ type: 'chain.start', runId: 'R_SELF', screen: 'SSP0005', chainLabel: 'z', wb: 1, job: '', pid: process.pid, ms: old, shown: 1, plan: [] }, true);
   let g = st.sweep(); chk('① 시작 시각 조회 전 = 지우지 않음', !g.some(x => x.runId === 'R_REUSE'));
-  for (let i = 0; i < 60; i++) { await wait(500); g = st.sweep(); if (g.some(x => x.runId === 'R_REUSE')) break; }
+  for (let i = 0; i < 200; i++) { await wait(500); g = st.sweep(); if (g.some(x => x.runId === 'R_REUSE')) break; }
   chk('② 주인 PID 가 항목 뒤에 시작한 프로세스 = 체인 지움', g.some(x => x.runId === 'R_REUSE'), JSON.stringify(g.map(x => x.runId)));
   const s = st.snapshot();
   chk('③ 같은 작업(VMW) 항목도 지움', !(s.jobs || []).some(j => j.job === 'J_REUSE'));

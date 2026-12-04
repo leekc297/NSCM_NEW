@@ -1,0 +1,180 @@
+{
+  "id": "20261202133648_SELF_2",
+  "made": "2026-12-04 07:40:26",
+  "command": "node Doc/vm_multi_project/p1/p1_paths_diff.js --no-claude-version",
+  "cwd": "C:\\Projects\\NSCM",
+  "workspaceFolders": [
+    "C:\\Projects\\NSCM"
+  ],
+  "key_count": 33,
+  "values": {
+    "root": "C:\\Projects\\NSCM",
+    "toolsDir": "C:\\Projects\\NSCM\\tools\\AsisFacts",
+    "harnessDir": "C:\\Projects\\NSCM\\tools\\Harness",
+    "outDir": "C:\\Projects\\NSCM\\Doc\\asisfacts",
+    "tobeDir": "C:\\Projects\\NSCM\\nscm-fe",
+    "tobeOutDir": "C:\\Projects\\NSCM\\Doc\\tobefacts",
+    "rulesDir": "C:\\Projects\\NSCM\\tools\\Harness\\rules",
+    "gapDir": "C:\\Projects\\NSCM\\Doc\\gap",
+    "genDir": "C:\\Projects\\NSCM\\Doc\\gen",
+    "vibeDir": "C:\\Projects\\NSCM\\.vibe",
+    "extDir": "C:\\Projects\\NSCM\\tools\\VibeManager",
+    "promptsDir": "C:\\Projects\\NSCM\\tools\\Harness\\prompts",
+    "dbconnDir": "C:\\Projects\\NSCM\\tools\\DbConn",
+    "reconDir": "C:\\Projects\\NSCM\\tools\\Recon",
+    "e2eDir": "C:\\Projects\\NSCM\\tools\\E2E",
+    "dbOutDir": "C:\\Projects\\NSCM\\Doc\\db",
+    "reconOutDir": "C:\\Projects\\NSCM\\Doc\\recon",
+    "e2eOutDir": "C:\\Projects\\NSCM\\Doc\\e2e",
+    "goldenDir": "C:\\Projects\\NSCM\\Doc\\golden",
+    "checklistDir": "C:\\Projects\\NSCM\\Doc\\UI_CHECKLIST",
+    "python": "python",
+    "powershell": "powershell",
+    "node": "node",
+    "claude": "claude",
+    "claudeModel": "",
+    "modelList": [
+      {
+        "id": "claude-opus-5-5",
+        "label": "Opus 5.5"
+      },
+      {
+        "id": "claude-fable-5-1",
+        "label": "Fable 5.1"
+      },
+      {
+        "id": "claude-sonnet-5-5",
+        "label": "Sonnet 5.5"
+      },
+      {
+        "id": "claude-haiku-5-5",
+        "label": "Haiku 5.5"
+      },
+      {
+        "id": "opus",
+        "label": "opus (최신 Opus 별칭)"
+      },
+      {
+        "id": "sonnet",
+        "label": "sonnet (최신 Sonnet 별칭)"
+      },
+      {
+        "id": "haiku",
+        "label": "haiku (최신 Haiku 별칭)"
+      }
+    ],
+    "permissionMode": "bypassPermissions",
+    "language": "ko",
+    "claudeDelay": 6000,
+    "agentDriver": "claude-cli",
+    "agentModel": "claude-opus-5-5",
+    "excludeScreens": [
+      "^DM0\\d+"
+    ],
+    "envFiles": [
+      ".env.asis",
+      "tools/AsisFacts/asisfacts.json",
+      "tools/TobeFacts/tobefacts.json",
+      "tools/Harness/harness.json",
+      ".claude/settings.json",
+      "tools/DbConn/dbconn.json"
+    ]
+  },
+  "project": {
+    "id": "NSCM",
+    "name": "LGES NSCM",
+    "kind": "conversion",
+    "layout": "legacy-in-repo",
+    "packs": {
+      "asisLang": "csharp-winforms",
+      "asisDb": "mssql",
+      "tobeFe": "react18-nscm",
+      "tobeGrid": "wijmo-flexgrid",
+      "tobeBe": "springboot35-mybatis",
+      "tobeDb": "oracle19c",
+      "devMode": "db-first"
+    },
+    "paths": {
+      "asisSrc": "GSCM",
+      "fe": "nscm-fe",
+      "be": "nscm-be",
+      "doc": "Doc",
+      "tools": "tools"
+    },
+    "screenId": "^(?:(?:DEMO|DMF|DM|FDM|FM|FPC|FP|GSD|MM|NLE|NMM|NPP|NSD|SCM|SCP|SSP)\\d+|GSCM_[A-Z]+)$",
+    "screenIdRe": "^(?:(?:DEMO|DMF|DM|FDM|FM|FPC|FP|GSD|MM|NLE|NMM|NPP|NSD|SCM|SCP|SSP)\\d+|GSCM_[A-Z]+)$",
+    "git": {
+      "backup": {
+        "repo": ".",
+        "remote": "origin",
+        "url": "https://github.com/leekc297/NSCM_NEW.git",
+        "branch": "main",
+        "credUser": "leekc297",
+        "source": "tools/VibeManager/quick.json ⬆️ Source Backup"
+      },
+      "download": {
+        "repo": "nscm-fe",
+        "remote": "common",
+        "url": "https://github.com/eunjoo-hwang/nscm-fe.git",
+        "branch": "main",
+        "credUser": "gyucheollee297",
+        "pushUrl": "no_push",
+        "readOnly": true,
+        "areas": {
+          "fe": "nscm-fe",
+          "be": "nscm-be/src"
+        },
+        "source": "tools/VibeManager/quick.json ⬇️🔀 Source Download & Merge, Source Download & Merge(BE) · tools/CommonSync/common_sync.py"
+      },
+      "uploadUi": {
+        "repo": "nscm-fe",
+        "remote": "common",
+        "url": "https://github.com/eunjoo-hwang/nscm-fe.git",
+        "baseBranch": "main",
+        "branchPattern": "feat/<id>-<yyyymmdd>",
+        "credUser": "gyucheollee297",
+        "source": "tools/VibeManager/quick.json 📤 Source Upload(UI) · workbench.js git-upload-ui"
+      }
+    },
+    "inherit": {
+      "rules": "all",
+      "hooks": "all"
+    },
+    "skills": {
+      "required": [],
+      "recommended": []
+    },
+    "source": "walkup",
+    "file": "C:\\Projects\\NSCM\\vibe\\project.json",
+    "warnings": []
+  },
+  "sources": {
+    "extDir": "repo tools/VibeManager",
+    "root": "walkup",
+    "projectRoot": "package.json default",
+    "harnessDir": "package.json default",
+    "toolsDir": "package.json default",
+    "outDir": "package.json default",
+    "tobeDir": "package.json default",
+    "tobeOutDir": "package.json default",
+    "rulesDir": "package.json default",
+    "gapDir": "package.json default",
+    "genDir": "package.json default",
+    "dbconnDir": "package.json default",
+    "reconDir": "package.json default",
+    "e2eDir": "package.json default",
+    "pythonCommand": "package.json default",
+    "powershell": "package.json default",
+    "nodeCommand": "package.json default",
+    "claudeCommand": "package.json default",
+    "claudeModel": "package.json default",
+    "modelList": "package.json default",
+    "defaultPermissionMode": "package.json default",
+    "language": "user:C:\\Users\\LG\\AppData\\Roaming\\Code\\User\\settings.json",
+    "claudeStartupDelayMs": "package.json default",
+    "agentDriver": "package.json default",
+    "agentModel": "package.json default",
+    "excludeScreenPatterns": "package.json default",
+    "envFiles": "package.json default"
+  }
+}

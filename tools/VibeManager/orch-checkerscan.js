@@ -1,6 +1,6 @@
 // 2026-11-26 사용자 지시('VMO 에서 지금 하고 있는 보완 작업을 자가검진해서 보완 진행 · 사용자 승인이 아닌 자동 승인 대상' ·
 //   'VM 목적(파싱 → 분석 → 개발 → 보완 → 시험 → CheckList)을 완벽하게 진행하기 위해 필요한 모든 것을 스스로 찾아서 보완'):
-//   VMO 자가진단 S16 검사기 판정 결함. 전 화면 원장의 판정 근거를 tools/Harness/verify/checker_defect_scan.py 로 모아(탐지기 K1~K5 · 미검증 상위 묶음)
+//   VMO 자가진단 S16 검사기 판정 결함. 전 화면 원장의 판정 근거를 tools/Harness/verify/checker_defect_scan.py 로 모아(탐지기 K1~K9 · 미검증 상위 묶음)
 //   새로 생기거나 늘어난 항목이 있으면 검사기 전용 Claude 진단(읽기 전용)을 돌려 개선안(자가진단 SELF)으로 올린다. 대상이 tools/·Doc/ 라 자동 반영 경로(autoEligible)를 탄다.
 //   사용자 결정 예외 = tools/Harness/rules/checker_scan_ignore.csv(스캔이 빼고 셈). 진단 간격 = harness.json orch.checkerDiagGapHours(기본 6시간) · 끄기 = orch.checkerScanEnabled false
 'use strict';
@@ -84,13 +84,13 @@ function newItems(items, seen) {
 }
 
 /** 개선안 20261201014606_SELF_2: 이번 스캔 행 수가 지난 진단보다 줄었으면 기준(seen.rows)을 낮춤. 낮춘 키 목록을 돌려줌.
- *  탐지기 K1~K6 = 행이 없으면 0. 묶음 = 이번 스캔에 있을 때만(상위 15개 밖으로 빠진 묶음은 그대로). 스캔 결과가 없거나 탐지기 목록이 없으면 하지 않음 */
+ *  탐지기 K1~K9 = 행이 없으면 0. 묶음 = 이번 스캔에 있을 때만(상위 15개 밖으로 빠진 묶음은 그대로). 스캔 결과가 없거나 탐지기 목록이 없으면 하지 않음 */
 function lowerSeen(j, seen) {
   if (!j || !Array.isArray(j.detectors) || !seen) return [];
   const now = {}; for (const it of itemsFrom(j)) now[it.key] = Math.max(now[it.key] || 0, it.rows || 0);
   const low = [];
   for (const [k, v] of Object.entries(seen)) {
-    const n = now[k] !== undefined ? now[k] : (/^S16\|K[1-6]$/.test(k) ? 0 : null);
+    const n = now[k] !== undefined ? now[k] : (/^S16\|K[1-9]$/.test(k) ? 0 : null); // 개선안 20261201125314_SELF: K7~K9 도 행 없음 = 0
     if (n === null || !v || n >= (v.rows || 0)) continue;
     v.rows = n; v.lowAt = nowLocal(); low.push(k);
   }
@@ -101,7 +101,7 @@ function diagPrompt(rel) {
   return [
     '.claude/agents/vm-orchestra.md 의 지킬 것을 따른다. 이번 일은 VMO 자가진단 S16 검사기 판정 결함 진단이다. 파일을 고치지 않는다(읽기만).',
     'VMO 목적(2026-11-26 사용자 지시): VM 의 파싱 → 분석 → 개발 → 보완 → 시험 → CheckList 가 제대로 돌도록 필요한 것을 스스로 찾아 보완하고, 없는 기능은 추가한다.',
-    `입력 파일 ${rel} 을 읽는다. items = 전 화면 원장(Doc/verify/<ID>/verify_ledger.csv) 판정 근거에서 tools/Harness/verify/checker_defect_scan.py 가 찾은 검사기 결함 후보(K1 한 글자 칸 이름, K2 같은 문구 반복, K3 재지 못한 행의 해당없음, K4 결과와 증거 어긋남, K5 칸 값 없음) 와 미검증 상위 묶음이다.`,
+    `입력 파일 ${rel} 을 읽는다. items = 전 화면 원장(Doc/verify/<ID>/verify_ledger.csv) 판정 근거에서 tools/Harness/verify/checker_defect_scan.py 가 찾은 검사기 결함 후보(K1 한 글자 칸 이름, K2 같은 문구 반복, K3 재지 못한 행의 해당없음, K4 결과와 증거 어긋남, K5 칸 값 없음, K6 표시 칸인데 현재 그리드에 없음 해당없음, K7 증거에 터미널 색 코드 글자, K8 해소 원장 닫힘과 검증 원장 판정 불일치, K9 상세 시트 진입 사실(sheet_nav.json) 없음) 와 미검증 상위 묶음이다.`,
     '할 일: 항목마다 예시 원장 행을 열고, 그 증거 문장을 만든 소스(Doc/e2e/specs/*.spec.ts, tools/E2E/lib/*.ts, tools/Harness/verify/*.py 의 put/result 대입)를 Grep 으로 찾아 원인을 확인한다. 검사기 결함이면 고치는 개선안을 올린다(최대 3건). 원장이 지난 측정분이라 이미 고쳐진 결함이면(소스에 수정이 있음) 올리지 않고 summary 에 적는다.',
     '규칙',
     '- 재지 못한 행은 미검증(ERROR)이다(2026-11-11 결정). 해당없음(NA)은 원문·메타 근거가 있을 때만. 예외: tools/Harness/rules/checker_scan_ignore.csv 의 사용자 결정(결함 유형 행 직접 일치 없음 = 해당없음 유지)은 바꾸지 않는다.',

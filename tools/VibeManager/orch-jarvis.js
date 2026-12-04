@@ -41,14 +41,15 @@ const VOICE_WORDS = {
   agent: ['에이전트', 'agent'], dict: ['사전', 'dictionary'], log: ['로그', 'log'],
 };
 
-// 음성·입력 명령 해석(웹뷰와 시험이 같이 씀). 반환 = { act: 'pick'|'close'|'normal'|'load'|'brief'|'none', k }
+// 음성·입력 명령 해석(웹뷰와 시험이 같이 씀). 반환 = { act: 'pick'|'drop'|'close'|'normal'|'load'|'brief'|'none', k }
+//   2026-12-03 R358: 닫기 낱말 + 객체 낱말 = 그 칸만 닫음(drop, 칸마다 닫기 단추와 같음). 객체 낱말이 없을 때만 전체 닫기
 function parseCmd(text) {
   const t = String(text || '').toLowerCase().replace(/[\s.,!?·]/g, '');
   if (!t) return { act: 'none' };
-  if (/닫|close|그만/.test(t)) return { act: 'close' };
-  if (/일반모드|일반화면|노멀|normal/.test(t)) return { act: 'normal' };
   let best = null;
   for (const k of Object.keys(VOICE_WORDS)) for (const w of VOICE_WORDS[k]) { const i = t.indexOf(w); if (i >= 0 && (!best || w.length > best.len)) best = { k, len: w.length }; }
+  if (/닫|close|그만/.test(t)) return best ? { act: 'drop', k: best.k } : { act: 'close' };
+  if (/일반모드|일반화면|노멀|normal/.test(t)) return { act: 'normal' };
   if (best) return { act: 'pick', k: best.k };
   if (/부하|cpu|메모리|memory|load/.test(t)) return { act: 'load' };
   if (/요약|브리핑|상태|briefing|status|summary/.test(t)) return { act: 'brief' };
@@ -83,7 +84,7 @@ body.vmo-off .jv-core{filter:grayscale(1);opacity:.55}
 .jv-n[data-l=ok] .jv-d{background:var(--ok,#3fb950)}.jv-n[data-l=acc] .jv-d{background:var(--acc,#3794ff)}
 .jv-n[data-l=warn] .jv-d{background:var(--warn,#d29922)}.jv-n[data-l=bad] .jv-d{background:var(--bad,#f85149)}
 .jv-n[data-l=bad]{border-color:color-mix(in srgb,var(--bad,#f85149) 60%,transparent)}
-/* 2026-12-03 사용자 지시: VM 기능 메뉴(VMO 제외 7개) = 두 번째 회전 객체 그룹(기울어진 궤도). 첫 누름 = 고름, 3초 안에 다시 누름 = 실행 */
+/* 2026-12-03 사용자 지시: VM 기능 메뉴(VMO 제외 8개, 18:58 VMA 추가) = 두 번째 회전 객체 그룹(기울어진 궤도). 첫 누름 = 고름, 3초 안에 다시 누름 = 실행 */
 #jvOrbit{fill:none;stroke:color-mix(in srgb,var(--acc2,#a371f7) 45%,transparent);stroke-width:1;stroke-dasharray:3 5}
 .jv-m{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;padding:5px 10px 5px 7px;border-radius:9px;white-space:nowrap;cursor:pointer;font:inherit;font-size:11.5px;color:var(--vscode-foreground);
   border:1px solid color-mix(in srgb,var(--acc2,#a371f7) 45%,transparent);background:linear-gradient(155deg,color-mix(in srgb,var(--acc2,#a371f7) 16%,transparent),var(--gx0,rgba(128,128,128,.05)) 60%);
@@ -91,11 +92,14 @@ body.vmo-off .jv-core{filter:grayscale(1);opacity:.55}
 .jv-m svg{flex:none;color:var(--acc2,#a371f7)}
 .jv-m:hover{border-color:var(--acc2,#a371f7)}
 .jv-m:focus-visible{outline:2px solid var(--vscode-focusBorder,var(--acc2,#a371f7));outline-offset:2px}
-/* 2026-12-03 사용자 지시: VM 기능 = 왼쪽 은하 옆 두 번째 은하(자기 핵, 자기 회전). 고르기 쉽게 마우스를 올린 단추는 맨 앞·또렷하게, 그 은하 회전 멈춤 */
-.jv-core2{width:64px;height:64px;margin:-32px 0 0 -32px;--acc:var(--acc2,#a371f7)}
-.jv-core2 svg{width:32px;height:32px}
-.jv-core2 span{position:absolute;top:100%;margin-top:30px;font-size:10.5px;font-weight:600;letter-spacing:.5px;white-space:nowrap;color:var(--acc2,#a371f7)}
-#jvLines line.g2{stroke:color-mix(in srgb,var(--acc2,#a371f7) 55%,transparent)}
+/* 2026-12-03 사용자 지시: VM 기능 궤도 단추는 마우스를 올리면 맨 앞·또렷하게, 궤도 회전 멈춤 */
+/* 2026-12-03 사용자 지시: 가운데 V 아이콘 더블클릭 = 은하 순환(항목 → 메뉴 → 둘 다 → 항목). 숨는 은하는 핵으로 줄어들며 흐려짐 */
+body.jv .jv-core{pointer-events:auto;cursor:pointer;transition:opacity .5s,visibility .5s}
+#jvSky,#jvRing,#jvOrbitS{transition:opacity .5s,visibility .5s}#jvLines line{transition:stroke-opacity .5s}
+body.jv.jvgm-obj #jvRing,body.jv.jvgm-obj #jvOrbitS,body.jv.jvgm-menu #jvSky{opacity:0;visibility:hidden;pointer-events:none}
+body.jv.jvgm-menu #jvLines line{stroke-opacity:0}
+.jv-core.jvgf{animation:jvGf .6s ease-out}@keyframes jvGf{0%{transform:scale(1)}35%{transform:scale(1.2)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.jv-core.jvgf{animation:none}}
 .jv-n:hover,.jv-m:hover,.jv-m.arm{opacity:1!important;z-index:400!important}
 .jv-m{font-size:12px;padding:6px 11px 6px 8px}
 .jv-m .jv-mh{display:none;font-size:10px;color:var(--warn,#d29922)}
@@ -115,6 +119,8 @@ body.jv.jvopen #jvHd{display:flex;position:fixed;right:12px;width:var(--jvW);top
 body.jv .top button.jvBtn{background:color-mix(in srgb,var(--acc,#3794ff) 18%,transparent);border-color:color-mix(in srgb,var(--acc,#3794ff) 45%,transparent)}
 /* 2026-12-02 사용자 지시: 자비스 모드에서 지금 실행 중 = 왼쪽 위, BATCH JOB = 왼쪽 아래(세로 줄임) 상시 투명 칸 */
 .jvdock{display:none}
+/* 2026-12-03 사용자 지시: BOARD 보기에서 오른쪽 칸이 1개라도 열리면(jvopen) 왼쪽 고정 칸 2개를 숨김. 오른쪽 칸을 다 닫으면 다시 보임(dockScale 이 보이는 칸 기준으로 은하 자리를 다시 잡음) */
+body.jv.jvopen:not(.jvzoom) .jvdock{display:none!important}
 body.jv .jvdock:has(>section):not(.off){display:block;position:fixed;left:12px;z-index:55;width:min(440px,36vw);box-sizing:border-box;overflow:auto;border-radius:12px;
   border:1px solid var(--gxb,rgba(128,128,128,.35));background:var(--jvBg,var(--vscode-editor-background,#808080));-webkit-backdrop-filter:blur(var(--jvBlur,2px));backdrop-filter:blur(var(--jvBlur,2px))}
 body.jv #jvDockRun{top:var(--jvTop);max-height:38vh;transform-origin:0 0}
@@ -142,6 +148,22 @@ body.jv .jvdock{border-color:color-mix(in srgb,var(--vscode-editor-foreground,#8
 /* 2026-12-03 사용자 지시: 자동 스크롤로 BATCH JOB 이름이 위로 밀려 안 보임 → 이름 줄(.bj-top)을 칸 위에 고정 */
 body.jv #jvDockBj .bj-top{position:sticky;top:0;z-index:1;margin:0 -10px 6px;padding:4px 26px 4px 10px;background:color-mix(in srgb,var(--vscode-editor-background,#808080) 85%,transparent)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 body.jv #jvDockBj .bj-top .bj-pct{color:var(--acc,#3794ff)}
+/* 2026-12-04 사용자 지시 'JARVIS 모드 BATCH JOB 목록 열 너비 배분': 좁은 칸(약 420px)에서 고정 너비 5열 합 412px 이 항목 열을 한 글자 폭으로 눌렀음. 좁은 열은 줄이고 상태는 줄바꿈, 남는 폭은 항목 열 */
+body.jv #jvDockBj .bj-t{table-layout:fixed}
+body.jv #jvDockBj .bj-t th:nth-child(1){width:18px}
+body.jv #jvDockBj .bj-t th:nth-child(3){width:34px}
+body.jv #jvDockBj .bj-t th:nth-child(4){width:78px}
+body.jv #jvDockBj .bj-t th:nth-child(5){width:40px}
+body.jv #jvDockBj .bj-t th:nth-child(6){width:46px}
+body.jv #jvDockBj .bj-t th,body.jv #jvDockBj .bj-t td{padding:3px 3px}
+body.jv #jvDockBj .bj-t td:nth-child(4),body.jv #jvDockBj .bj-t th{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+body.jv #jvDockBj .bj-t td:nth-child(2){overflow-wrap:anywhere}
+/* 2026-12-04 사용자 지시 'JARVIS 오른쪽 위 블랙홀, 끝난 실행 = 운석 → 별똥별처럼 흘러 블랙홀에 흡수'(V멍). 블랙홀 = 무대 안 오른쪽 위(칸 뒤), 운석 = 화면 전체 위층(누름 통과) */
+#jvBH,#jvMet{display:none;pointer-events:none}
+body.jv #jvBH{display:block;position:absolute;top:-104px;right:-104px;width:300px;height:300px;z-index:0;opacity:.34;filter:blur(.8px);pointer-events:auto}
+body.jv #jvBH.hot{cursor:pointer} /* 2026-12-04 08:1x 사용자 지시 '선명할 필요 없음, 은은하게' */
+body.jv.jvzoom #jvBH{opacity:.2}
+body.jv #jvMet{display:block;position:fixed;inset:0;width:100vw;height:100vh;z-index:90}
 #jvMic{display:none}body.jv #jvMic{display:inline-flex}#jvMic.on{color:var(--bad,#f85149);box-shadow:0 0 0 1px var(--bad,#f85149)}#jvMic.on svg{animation:jvMicP 1.1s ease-in-out infinite}
 @keyframes jvMicP{50%{opacity:.35}}
 #jvVoice{display:none}body.jv #jvVoice.on{display:flex;position:fixed;left:50%;transform:translateX(-50%);bottom:46px;z-index:65;align-items:center;gap:8px;max-width:min(560px,calc(100vw - 24px));padding:6px 8px 6px 12px;border-radius:12px;border:1px solid var(--gxb,rgba(128,128,128,.35));background:color-mix(in srgb,var(--vscode-editor-background,#808080) 70%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
@@ -173,6 +195,62 @@ body.jv .top #jvBand .sp{flex:0 0 4px}
 /* 2026-12-02 사용자 지시: 부하 항목은 상단 오른쪽(Normal 단추 왼쪽)에 붙임. 넘치면 앞쪽부터 가로 스크롤 */
 body.jv .top #jvBand>.jvb:first-child{margin-left:auto}
 body.jv .top>.sp{display:none}
+/* 2026-12-03 사용자 지시: 상세 보기 방식 라디오(오른쪽 칸 / ZOOM). ZOOM = 고른 객체 안으로 확대해 들어가고, 안의 영역을 누르면 한 단계 더 확대, ZOOM OUT 으로 한 단계씩 나옴 */
+#jvView{display:none}
+body.jv .top #jvView{display:inline-flex;flex:none;align-items:center;gap:2px;padding:2px;border-radius:999px;border:1px solid var(--gxb,rgba(128,128,128,.35));font-size:11px;margin:0 4px}
+#jvView label{display:inline-flex;align-items:center;gap:3px;padding:1px 8px 1px 6px;border-radius:999px;cursor:pointer;white-space:nowrap;color:var(--mut,var(--vscode-descriptionForeground))}
+#jvView input{margin:0;accent-color:var(--acc,#3794ff)}
+#jvView label:has(input:checked){color:inherit;background:color-mix(in srgb,var(--acc,#3794ff) 18%,transparent)}
+#jvZb{display:none}
+/* 2026-12-03 사용자 지시: ZOOM 안 상세 BOARD 디자인. 이동 막대 = 둥근 유리 막대 + 단계 점, 세계 = 유리 판 + 카드 격자, 확대 대상 = 떠오르는 카드 */
+body.jv.jvzoom #jvZb{display:flex;position:fixed;left:var(--jvZx);right:var(--jvZx);top:var(--jvTop);height:34px;box-sizing:border-box;align-items:center;gap:4px;padding:0 10px 0 4px;z-index:62;font-size:12px;border-radius:999px;
+  border:1px solid color-mix(in srgb,var(--acc,#3794ff) 30%,var(--gxb,rgba(128,128,128,.35)));background:linear-gradient(90deg,color-mix(in srgb,var(--acc,#3794ff) 10%,transparent),transparent),var(--jvBg,var(--vscode-editor-background,#808080));-webkit-backdrop-filter:blur(calc(var(--jvBlur,2px) + 6px));backdrop-filter:blur(calc(var(--jvBlur,2px) + 6px));box-shadow:0 10px 30px -18px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.07)}
+#jvZb #jvZo{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 12px 0 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--acc,#3794ff) 50%,transparent);background:color-mix(in srgb,var(--acc,#3794ff) 18%,transparent);color:inherit;font:inherit;font-weight:600;letter-spacing:.4px;cursor:pointer;transition:background .2s,box-shadow .2s}
+#jvZb #jvZo:hover{background:color-mix(in srgb,var(--acc,#3794ff) 30%,transparent);box-shadow:0 0 14px color-mix(in srgb,var(--acc,#3794ff) 45%,transparent)}
+#jvZb #jvZo svg{transition:transform .2s}#jvZb #jvZo:hover svg{transform:translateX(-2px)}
+#jvZb .zc{border:none;background:none;color:var(--acc,#3794ff);cursor:pointer;height:24px;padding:0 10px;border-radius:999px;font:inherit;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:background .2s}
+#jvZb .zc:hover{background:color-mix(in srgb,var(--acc,#3794ff) 14%,transparent)}
+#jvZb .zc:last-of-type{color:inherit;font-weight:600;cursor:default;background:color-mix(in srgb,var(--acc,#3794ff) 20%,transparent)}
+#jvZb .zs{color:var(--mut,var(--vscode-descriptionForeground));opacity:.6}#jvZb .sp{flex:1}#jvZb .zl{color:var(--mut,var(--vscode-descriptionForeground));font-size:11px;white-space:nowrap}
+#jvZb .zd{display:inline-flex;gap:4px;margin-right:10px}#jvZb .zd i{width:7px;height:7px;border-radius:50%;background:var(--g2,rgba(128,128,128,.3));transition:background .3s,box-shadow .3s}
+#jvZb .zd i.on{background:var(--acc,#3794ff);box-shadow:0 0 8px color-mix(in srgb,var(--acc,#3794ff) 70%,transparent)}
+/* 2026-12-03 사용자 지시: ZOOM IN·OUT 애니메이션. 은하 = 누른 객체 쪽으로 확대되며 흐려짐, 세계 = 객체 자리에서 커지며 나타남, 누른 자리 = 퍼지는 고리 */
+body.jv #jvStage{transition:transform .55s cubic-bezier(.22,.8,.2,1),opacity .5s,filter .55s}
+/* 2026-12-03 사용자 지시: 뒤 JARVIS 은하는 남김(1.45배 확대, 흐리게) · 세계는 화면 가운데 일부만 차지 */
+body.jv.jvzoom{--jvZx:clamp(12px,9vw,170px);--jvZb:clamp(36px,7vh,80px)}
+body.jv.jvzoom #jvStage{transform:scale(1.45);opacity:.42;filter:blur(2.5px) saturate(1.2);pointer-events:none}
+.jvzr{position:fixed;z-index:80;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;pointer-events:none;border:2px solid var(--acc,#3794ff);box-shadow:0 0 18px color-mix(in srgb,var(--acc,#3794ff) 60%,transparent);animation:jvZr .6s cubic-bezier(.2,.7,.3,1) forwards}
+.jvzr.out{animation-name:jvZrO}
+@keyframes jvZr{0%{transform:scale(.4);opacity:1}100%{transform:scale(9);opacity:0}}
+@keyframes jvZrO{0%{transform:scale(9);opacity:0}40%{opacity:.8}100%{transform:scale(.4);opacity:0}}
+.jvzw.jvzin{animation:jvZg .6s ease-out}
+@keyframes jvZg{0%{box-shadow:0 0 0 1px var(--acc,#3794ff),0 0 40px color-mix(in srgb,var(--acc,#3794ff) 55%,transparent)}100%{box-shadow:0 14px 36px -18px rgba(0,0,0,.55)}}
+#jvZb .zc.new{animation:jvZc .45s ease-out}
+@keyframes jvZc{0%{opacity:0;transform:translateX(-8px)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){body.jv #jvStage{transition:none}.jvzr,.jvzw.jvzin,#jvZb .zc.new{animation:none}}
+body.jv.jvzoom .jvsh,body.jv.jvzoom #jvHd{visibility:hidden}
+body.jv .jvdock{transition:opacity .45s,filter .45s}body.jv.jvzoom .jvdock{opacity:.35;filter:blur(1.5px);pointer-events:none}
+body.jv.jvzoom .jv-hint{opacity:0}
+body.jv.jvzoom::before{content:"";position:fixed;inset:0;z-index:59;pointer-events:none;background:radial-gradient(ellipse at 50% 30%,color-mix(in srgb,var(--acc,#3794ff) 14%,transparent),transparent 62%),radial-gradient(ellipse at 85% 90%,color-mix(in srgb,var(--acc,#3794ff) 8%,transparent),transparent 50%);animation:jvZv .6s ease-out}
+@keyframes jvZv{from{opacity:0}to{opacity:1}}
+body.jv.jvzoom .pane.jvzw,body.jv.jvzoom .jvbs.jvzw{left:var(--jvZx);right:var(--jvZx);width:auto;top:calc(var(--jvTop) + 42px)!important;bottom:var(--jvZb);height:auto!important;z-index:61;padding:16px 18px 20px;border-radius:18px;
+  border:1px solid color-mix(in srgb,var(--acc,#3794ff) 28%,var(--gxb,rgba(128,128,128,.35)));background:linear-gradient(160deg,color-mix(in srgb,var(--acc,#3794ff) 9%,transparent),transparent 45%),var(--jvBg,var(--vscode-editor-background,#808080));
+  -webkit-backdrop-filter:blur(calc(var(--jvBlur,2px) + 8px));backdrop-filter:blur(calc(var(--jvBlur,2px) + 8px));box-shadow:0 30px 70px -30px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.06);scrollbar-width:thin}
+body.jv.jvzoom .jvbs.jvzw:not(.jvzp){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));align-content:start;gap:16px}
+body.jv.jvzoom .jvbs.jvzw.jvzp{display:block}
+.jvzw>.wrap,.jvzw>.dash{max-width:1500px;margin:0 auto}
+.jvzw .jvzt{position:relative;cursor:zoom-in;border-radius:14px;transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,background .22s;box-shadow:0 0 0 1px color-mix(in srgb,var(--acc,#3794ff) 12%,transparent)}
+.jvzw .jvzt:hover{transform:translateY(-3px);background-color:color-mix(in srgb,var(--acc,#3794ff) 5%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--acc,#3794ff) 55%,transparent),0 16px 34px -18px color-mix(in srgb,var(--acc,#3794ff) 65%,transparent)}
+.jvzw .jvzt::after{content:"";position:absolute;top:8px;right:8px;width:18px;height:18px;border-radius:50%;pointer-events:none;opacity:0;transform:scale(.6);transition:opacity .2s,transform .2s;
+  background:color-mix(in srgb,var(--acc,#3794ff) 22%,transparent) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%233794ff%27 stroke-width=%272.2%27 stroke-linecap=%27round%27%3E%3Ccircle cx=%2711%27 cy=%2711%27 r=%276%27/%3E%3Cpath d=%27M11 8.5v5M8.5 11h5M20 20l-4.6-4.6%27/%3E%3C/svg%3E") center/12px no-repeat}
+.jvzw .jvzt:hover::after{opacity:1;transform:none}
+.jvzw .jvzp>:not(.jvzp):not(.jvzf),.jvzw.jvzp>:not(.jvzp):not(.jvzf){display:none!important}
+.jvzw .jvzp{max-height:none!important;overflow:visible!important}
+.jvzw .jvzf{max-height:none!important;cursor:auto;border-radius:16px;padding:14px 16px;font-size:1.04em;background:color-mix(in srgb,var(--vscode-editor-background,#808080) 40%,transparent);
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--acc,#3794ff) 40%,transparent),0 22px 50px -26px rgba(0,0,0,.6)}.jvzw .jvzf>*{max-height:none!important}
+.jvzw .jvzf h2,.jvzw .jvzf>h3{font-size:15px;letter-spacing:.2px}
+.jvzw .jvzback{box-shadow:0 0 0 2px var(--acc,#3794ff),0 0 26px color-mix(in srgb,var(--acc,#3794ff) 55%,transparent)!important;transition:box-shadow 1.2s}
+@media (prefers-reduced-motion:reduce){.jvzw .jvzt,.jvzw .jvzt:hover{transition:none;transform:none}body.jv.jvzoom::before{animation:none}}
 @media (max-width:760px){body.jv.jvopen{--jvW:calc(100vw - 24px)!important}.jvb i{display:none}}
 @media (prefers-reduced-motion:reduce){.jv-core::before,.jv-core::after,#jvMic.on svg{animation:none}}
 `;
@@ -183,11 +261,14 @@ function button(T) {
 }
 
 function markup(T) {
-  return `<div id="jvStage" aria-label="${T('자비스 모드 객체', 'Jarvis objects')}"><svg id="jvLines" aria-hidden="true"></svg><svg id="jvOrbitS" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"><path id="jvOrbit"/></svg><div class="jv-core" id="jvCore" aria-hidden="true">${VM_ICON}</div><div class="jv-core jv-core2" id="jvCore2" aria-hidden="true">${VM_ICON}<span>VM actions</span></div><div id="jvSky" role="group"></div><div id="jvRing" role="group" aria-label="${T('VM 기능', 'VM actions')}"></div><div class="jv-hint">${T('끌면 그 은하만 회전, 휠로 거리 조절, 마우스를 올리면 회전 멈춤 · 왼쪽 은하 = 누르면 오른쪽에 칸 추가(여러 개), 다시 누르면 빼기, Esc 로 칸 닫기 · 오른쪽 은하 = VM 기능(누른 뒤 다시 누르면 실행)', 'Drag rotates that galaxy, wheel to zoom, hover stops rotation · left galaxy = click to add a panel, click again to remove, Esc closes all · right galaxy = VM actions (click twice to run)')}</div></div>
-<div id="jvHd" role="heading" aria-level="2"><b id="jvHdT"></b><span class="sp"></span><label title="${T('상세 창 배경 불투명도. 낮을수록 뒤 객체가 보임', 'Panel background opacity')}">${T('불투명도', 'Opacity')}<input type="range" id="jvA" min="0" max="100" step="5" aria-label="${T('상세 창 불투명도', 'Panel opacity')}"><span id="jvAv"></span></label><button class="ib" id="jvX" title="${T('모두 닫기(Esc)', 'Close all (Esc)')}" aria-label="${T('모두 닫기', 'Close all')}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  return `<div id="jvStage" aria-label="${T('자비스 모드 객체', 'Jarvis objects')}"><canvas id="jvBH" aria-hidden="true"></canvas><svg id="jvLines" aria-hidden="true"></svg><svg id="jvOrbitS" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"><path id="jvOrbit"/></svg><div class="jv-core" id="jvCore" aria-hidden="true" title="${T('더블클릭: 은하 바꾸기(항목 → 메뉴 → 둘 다)', 'Double-click: switch galaxy (items → menu → both)')}">${VM_ICON}</div><div id="jvSky" role="group"></div><div id="jvRing" role="group" aria-label="${T('VM 기능', 'VM actions')}"></div><div class="jv-hint">${T('가운데 아이콘 더블클릭 = 은하 바꾸기(항목 → 메뉴 → 둘 다) · 끌면 회전, 휠로 거리 조절, 마우스를 올리면 회전 멈춤 · 항목 = 누르면 오른쪽에 칸 추가(여러 개), 다시 누르면 빼기, Esc 로 칸 닫기 · 궤도 = VM 기능(누른 뒤 다시 누르면 실행)', 'Double-click the center icon to switch galaxies (items → menu → both) · Drag to rotate, wheel to zoom, hover stops rotation · items = click to add a panel, click again to remove, Esc closes all · orbit = VM actions (click twice to run)')}</div></div>
+<div id="jvHd" role="heading" aria-level="2"><b id="jvHdT"></b><span class="sp"></span><label title="${T('상세 창 배경 불투명도. 낮을수록 뒤 객체가 보임', 'Panel background opacity')}">${T('불투명도', 'Opacity')}<input type="range" id="jvA" min="0" max="100" step="5" aria-label="${T('상세 창 불투명도', 'Panel opacity')}"><span id="jvAv"></span></label><button class="ib" id="jvX" title="${T('전체 닫기(Esc)', 'Close all (Esc)')}" aria-label="${T('전체 닫기', 'Close all')}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="jvdock" id="jvDockRun" aria-label="${T('지금 실행 중', 'Running now')}"><button class="ib jvdx" data-k="run" title="${T('왼쪽 칸 닫기(가운데 객체에서 다시 열 수 있음)', 'Hide (open again from the sphere)')}" aria-label="${T('지금 실행 중 칸 닫기', 'Hide Running now')}"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="jvdock" id="jvDockBj" aria-label="BATCH JOB"><button class="ib jvdx" data-k="bj" title="${T('왼쪽 칸 닫기(가운데 객체에서 다시 열 수 있음)', 'Hide (open again from the sphere)')}" aria-label="${T('BATCH JOB 칸 닫기', 'Hide BATCH JOB')}"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div id="jvBand" role="status" aria-label="${T('부하', 'Load')}"></div>
-<div id="jvVoice" role="status" aria-live="polite"><span id="jvVoiceT"></span><input id="jvCmd" placeholder="${T('명령 입력 후 Enter', 'Type a command, Enter')}" aria-label="${T('명령 입력', 'Command')}"><button class="ib" id="jvVoiceX" title="${T('닫기', 'Close')}" aria-label="${T('닫기', 'Close')}"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`;
+<div id="jvView" role="radiogroup" aria-label="${T('상세 보기 방식', 'Detail view')}" title="${T('객체를 눌렀을 때 상세 보기 방식', 'How a picked object opens')}"><label title="${T('오른쪽에 칸을 더해 봄(여러 개)', 'Add a panel on the right')}"><input type="radio" name="jvView" value="side" checked>BOARD</label><label title="${T('그 객체 안으로 확대해 들어감. 안의 영역을 누르면 한 단계 더, Esc 또는 ZOOM OUT 으로 한 단계씩 나옴', 'Zoom into the object; click an area to zoom further, Esc or ZOOM OUT to step back')}"><input type="radio" name="jvView" value="zoom">ZOOM</label></div>
+<div id="jvZb" role="navigation" aria-label="${T('확대 단계', 'Zoom levels')}"></div>
+<div id="jvVoice" role="status" aria-live="polite"><span id="jvVoiceT"></span><input id="jvCmd" placeholder="${T('명령 입력 후 Enter', 'Type a command, Enter')}" aria-label="${T('명령 입력', 'Command')}"><button class="ib" id="jvVoiceX" title="${T('닫기', 'Close')}" aria-label="${T('닫기', 'Close')}"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<canvas id="jvMet" aria-hidden="true"></canvas>`;
 }
 
 // 웹뷰 안에서 도는 코드. orchestra.js 스크립트의 $, KO, vscode, show, cur, st00, aiWk, esc 를 씀
@@ -205,22 +286,25 @@ function client() {
   const nodes = Array.prototype.slice.call(sky.querySelectorAll('.jv-n'));
   lines.innerHTML = O.map(function () { return '<line/>'; }).join('');
   const lns = Array.prototype.slice.call(lines.querySelectorAll('line'));
-  // 2026-12-03 사용자 지시: VM 기능 메뉴 중 VMO(현재 창)를 뺀 7개 = 두 번째 회전 객체 그룹. 원천 = 상단 #vmiMenu 단추(같은 명령, 같은 아이콘, 같은 이름)
+  // 2026-12-03 사용자 지시: VM 기능 메뉴 중 VMO(현재 창)를 뺀 8개(18:58 VMA 추가) = 두 번째 회전 객체 그룹. 원천 = 상단 #vmiMenu 단추(같은 명령, 같은 아이콘, 같은 이름)
   //   돌고 있는 단추를 잘못 누르지 않게 첫 누름 = 고름(3초), 고른 단추를 다시 누름 = 메뉴와 같은 명령 실행. 마우스를 올리면 궤도 회전 멈춤
-  // 2026-12-03 사용자 지시 변경: 같은 핵 둘레 궤도 → 왼쪽 은하 옆 두 번째 은하(자기 핵 #jvCore2, 자기 구 배치, 자기 회전 rotY2·rotX2).
-  //   끌기는 누른 자리에 가까운 은하만 돌림. 휠 거리는 두 은하 같이. 점선 #jvOrbit = 두 번째 은하 적도 원반
-  const ring = $('jvRing'), orbit = $('jvOrbit'), core2 = $('jvCore2'), G2_TILT = 0.38;
-  let rotY2 = -0.4, rotX2 = -0.25, skyHold = false, cA = { x: 0, y: 0, r: 1 }, cB = { x: 0, y: 0, r: 1 };
-  const M = Array.prototype.slice.call(document.querySelectorAll('#vmiMenu .vmit')).filter(function (b) { return b.dataset.c && b.dataset.c !== 'vibeManager.openOrchestra'; })
+  // 2026-12-03 사용자 지시 변경(13:41): 두 번째 은하 → 처음 방식으로 되돌림. 같은 핵(#jvCore) 둘레 기울어진 궤도(기울기 RING_TILT, 반지름 = 항목 구 × RING_R)를
+  //   항목 구와 같은 카메라(rotY, rotX)로 투영하고 구와 반대 방향(ringA)으로 돎. 끌기 회전과 휠 거리는 구와 같이 받음. 메뉴만 보일 때도 같은 모양(구만 숨김)
+  const ring = $('jvRing'), orbit = $('jvOrbit'), RING_TILT = 1.12, RING_R = 1.32, RING_GROW = 1.3;
+  let skyHold = false, cA = { x: 0, y: 0, r: 1 };
+  const M = Array.prototype.slice.call(document.querySelectorAll('#vmiMenu .vmit')).filter(function (b) { return !!b.dataset.c; }) // 2026-12-03 20:0x 사용자 지시 'JARVIS 메뉴 순서도 VMO 메뉴와 같게' = VMO 포함 9개, VMO, VMW, VMU, VMA, 나머지
     .map(function (b) { const sv = b.querySelector('svg'), sp = b.querySelector('span'); return { c: b.dataset.c, svg: sv ? sv.outerHTML : '', t: b.dataset.en || (sp ? sp.textContent : b.dataset.c) }; });
   const MN = M.length; let ringA = 0, ringHold = false, armed = -1, armT = 0;
   ring.innerHTML = M.map(function (m, j) { return '<button class="jv-m" data-j="' + j + '" aria-pressed="false" title="' + esc(m.t) + (KO ? ' · 누른 뒤 3초 안에 다시 누르면 실행' : ' · click, then click again within 3s to run') + '">' + m.svg + '<b>' + esc(m.t) + '</b><span class="jv-mh">' + (KO ? '다시 누르면 실행' : 'click again to run') + '</span></button>'; }).join('');
   const mNodes = Array.prototype.slice.call(ring.querySelectorAll('.jv-m'));
   function ringPaint() { mNodes.forEach(function (n, j) { n.classList.toggle('arm', j === armed); n.setAttribute('aria-pressed', j === armed ? 'true' : 'false'); }); }
-  // 두 번째 은하 배치 = 피보나치 구(MN 개). 핵과 잇는 선은 #jvLines 에 class g2 로 덧붙임
-  const P2 = M.map(function (m, j) { const y = 1 - (j + 0.5) * 2 / MN; const r = Math.sqrt(1 - y * y); const th = j * 2.399963229728653; return { x: Math.cos(th) * r, y: y * 0.8, z: Math.sin(th) * r }; });
-  lines.insertAdjacentHTML('beforeend', M.map(function () { return '<line class="g2"/>'; }).join(''));
-  const lns2 = Array.prototype.slice.call(lines.querySelectorAll('line.g2'));
+  function ringPt(a) { const x = Math.cos(a), z0 = Math.sin(a); return { x: x, y: -z0 * Math.sin(RING_TILT), z: z0 * Math.cos(RING_TILT) }; }
+  // 2026-12-03 사용자 지시: 가운데 V 아이콘 더블클릭 = 은하 순환. 항목 은하(obj) → 메뉴 은하(menu) → 둘 다(both) → 항목.
+  //   2026-12-03 21:3x 사용자 지시 'jarvis 의 초기 모델은 기능과 메뉴가 같이 보이는 것으로': 처음 = 둘 다(both). 순환은 둘 다 → 항목 → 메뉴 → 둘 다
+  //   자리 바뀜은 layout 이 gC(지금 크기)를 목표 크기로 부드럽게 옮김. 숨는 쪽(항목 구 또는 궤도)은 흐려지고, 항목만일 때 궤도는 핵으로 줄어듦(CSS)
+  const GM = ['obj', 'menu', 'both']; let gm = 'both', gC = null, gT = 0, gMove = false;
+  function setGm(v) { gm = GM.indexOf(v) >= 0 ? v : 'both'; GM.forEach(function (k) { document.body.classList.toggle('jvgm-' + k, gm === k); }); if (gm === 'obj' && armed >= 0) { armed = -1; ringPaint(); } gT = performance.now(); wake(); }
+  setGm('both');
 
   // pan = 거리 1 기준 자리 → 화면 자리 이동값. null = 가운데 기준(창 크기, 칸 열림이 바뀌어도 가운데로 따라감)
   let pan = null, dockRes = 0, galLeft = 0;
@@ -234,18 +318,20 @@ function client() {
   function layout() {
     const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
     const open = document.body.classList.contains('jvopen') && window.innerWidth > 760;
-    // 2026-12-03 두 은하: 쓸 수 있는 폭(Wa)의 왼쪽 = 상황 객체 은하, 그 오른쪽 = VM 기능 은하(반지름 0.7배)
+    // 2026-12-03 사용자 지시: 왼쪽 고정 칸(지금 실행 중, BATCH JOB) 자리(dockRes)는 비우고 그 오른쪽 가운데에 놓음
+    //   휠 확대·축소 = 마우스 자리 기준. 여기서는 거리 1 기준 자리를 정하고, 화면 자리 = pan + 기준 자리 × dist(zoomAt 이 pan 을 정함)
     const Wa = Math.max(240, open ? w - panelW() - 24 : w);
-    // 옆으로 놓기: 왼쪽 글자 여백 110 + 첫 은하 지름 + 간격(R 1.25배 + R2 1.35배) + 두 번째 은하 반지름 + 오른쪽 글자 여백 150 = 260 + 3.9R 이 폭 안에 들게 R 을 정하고 남는 폭은 양쪽에 나눔
-    //   폭 700 미만이면 위아래로 놓음(첫 은하 위, 두 번째 은하 아래)
-    //   2026-12-03 사용자 지시: 왼쪽 고정 칸(지금 실행 중, BATCH JOB) 자리(dockRes)는 비우고 그 오른쪽에 놓음
-    //   2026-12-03 사용자 지시: 휠 확대·축소 = 마우스 자리 기준. 여기서는 거리 1 기준 자리를 정하고, 화면 자리 = pan + 기준 자리 × dist(zoomAt 이 pan 을 정함)
     const L0 = Math.min(dockRes, Math.max(0, Wa - 480)), Wb = Wa - L0;
-    let R, R2, cx, cx2, cy = h / 2, cyB = cy;
-    if (Wb >= 700) { R = Math.min((Wb - 260) / 3.9, h * 0.38); R2 = R * 0.7; const pad = Math.max(0, (Wb - 260 - 3.9 * R) / 2); cx = L0 + 110 + R + pad; cx2 = cx + R * 1.25 + R2 * 1.35; }
-    else { R = Math.min(Wb * 0.34, h * 0.24); R2 = R * 0.7; cx = cx2 = L0 + Wb / 2; cy = h * 0.06 + R * 1.15; cyB = Math.min(h - R2 * 1.3 - 40, cy + R * 1.3 + R2 * 1.5); }
-    { const pz = panXY(w, h); cx = pz.x + cx * dist; cx2 = pz.x + cx2 * dist; cy = pz.y + cy * dist; cyB = pz.y + cyB * dist; R *= dist; R2 *= dist; }
-    cA = { x: cx, y: cy, r: R }; cB = { x: cx2, y: cyB, r: R2 }; const gl = Math.min(cx - R * 1.35, cx2 - R2 * 1.45) - 60; if (Math.abs(gl - galLeft) > 4) { galLeft = gl; try { dockLater(); } catch (x) { } }
+    // S = 가장 바깥 반지름(좌우 글자 여백 260). 항목만 = 구 S, 궤도는 핵으로 줄어듦. 메뉴만·둘 다 = 같은 모양(궤도 S, 구 S / RING_R)
+    const S = Math.max(70, Math.min((Wb - 260) / 2.2, h * 0.4, Wb * 0.36));
+    // 2026-12-03 사용자 지시 '메뉴 항목 서클을 더 크게 해서 겹쳐 보이는 것을 줄임': 메뉴 궤도 반지름 = S × RING_GROW(1.3). 화면 밖으로 나가지 않게 좌우(글자 여백 100씩)와 위아래(40씩) 안으로 자름. 항목 구 크기는 그대로
+    // 2026-12-04 사용자 지시 '자비스 객체를 가운데에서 왼쪽으로 조금'(오른쪽 위 블랙홀과 겹침 줄임): 오른쪽 칸이 없을 때 폭의 6%, 90px 까지 왼쪽
+    let cx = L0 + Wb / 2 - (open ? 0 : Math.min(90, Wb * 0.06)), cy = h / 2, R = gm === 'obj' ? S : S / RING_R, R2 = gm === 'obj' ? S * 0.3 : Math.max(S, Math.min(S * RING_GROW, (Wb - 200) / 2, h / 2 - 40));
+    { const now = performance.now(), tg = { cx: cx, cy: cy, R: R, R2: R2 }; const a = !gC || reduce ? 1 : Math.min(1, Math.max(0, now - (gT || now)) / 140); gT = now; if (!gC) gC = Object.assign({}, tg); gMove = false;
+      Object.keys(tg).forEach(function (k) { gC[k] += (tg[k] - gC[k]) * a; if (Math.abs(tg[k] - gC[k]) > 0.5) gMove = true; else gC[k] = tg[k]; });
+      cx = gC.cx; cy = gC.cy; R = gC.R; R2 = gC.R2; }
+    { const pz = panXY(w, h); cx = pz.x + cx * dist; cy = pz.y + cy * dist; R *= dist; R2 *= dist; }
+    cA = { x: cx, y: cy, r: R }; const gl = cx - Math.max(R * 1.35, gm === 'obj' ? 0 : R2 * 1.2) - 60; if (Math.abs(gl - galLeft) > 4) { galLeft = gl; try { dockLater(); } catch (x) { } }
     const sy = Math.sin(rotY), cyy = Math.cos(rotY), sx = Math.sin(rotX), cxx = Math.cos(rotX);
     core.style.left = cx + 'px'; core.style.top = cy + 'px';
     for (let i = 0; i < N; i++) {
@@ -256,16 +342,13 @@ function client() {
       n.style.opacity = (on1 ? 1 : 0.32 + 0.68 * k).toFixed(2); n.style.zIndex = String(Math.round(110 + z2 * 100));
       const l = lns[i]; l.setAttribute('x1', cx.toFixed(1)); l.setAttribute('y1', cy.toFixed(1)); l.setAttribute('x2', X.toFixed(1)); l.setAttribute('y2', Y.toFixed(1)); l.style.opacity = (0.08 + 0.5 * k * k).toFixed(2);
     }
-    // 두 번째 은하(VM 기능): 자기 핵(cx2), 자기 회전(rotY2 + ringA, rotX2)
-    core2.style.left = cx2 + 'px'; core2.style.top = cyB + 'px';
-    const sy2 = Math.sin(rotY2 + ringA), cy2 = Math.cos(rotY2 + ringA), sx2 = Math.sin(rotX2), cx2c = Math.cos(rotX2);
-    const pj = function (p, r) { const x1 = p.x * cy2 - p.z * sy2; const z1 = p.x * sy2 + p.z * cy2; const y2 = p.y * cx2c - z1 * sx2; const z2 = p.y * sx2 + z1 * cx2c; const f = 1 / (1 - z2 * 0.22); return { X: cx2 + x1 * r * f, Y: cyB + y2 * r * f, z: z2 }; };
-    let d = ''; for (let a = 0; a <= 48; a++) { const t0 = a / 48 * Math.PI * 2; const q = pj({ x: Math.cos(t0), y: Math.sin(t0) * Math.sin(G2_TILT), z: Math.sin(t0) * Math.cos(G2_TILT) }, R2 * 1.28); d += (a ? 'L' : 'M') + q.X.toFixed(1) + ' ' + q.Y.toFixed(1); } orbit.setAttribute('d', d);
+    // VM 기능 궤도: 항목 구와 같은 카메라(rotY, rotX)로 투영, 궤도 위 같은 간격, 구와 반대 방향(ringA)
+    const pj = function (p) { const x1 = p.x * cyy - p.z * sy; const z1 = p.x * sy + p.z * cyy; const y2 = p.y * cxx - z1 * sx; const z2 = p.y * sx + z1 * cxx; const f = 1 / (1 - z2 * 0.22); return { X: cx + x1 * R2 * f, Y: cy + y2 * R2 * f, z: z2 }; };
+    let d = ''; for (let a = 0; a <= 48; a++) { const q = pj(ringPt(a / 48 * Math.PI * 2)); d += (a ? 'L' : 'M') + q.X.toFixed(1) + ' ' + q.Y.toFixed(1); } orbit.setAttribute('d', d);
     for (let j = 0; j < MN; j++) {
-      const q = pj(P2[j], R2); const k = (q.z + 1) / 2; const n = mNodes[j]; const s = (0.8 + 0.3 * k) * (j === armed ? 1.12 : 1);
+      const q = pj(ringPt(ringA + j * Math.PI * 2 / MN)); const k = (q.z + 1) / 2; const n = mNodes[j]; const s = (0.7 + 0.36 * k) * (j === armed ? 1.12 : 1);
       n.style.transform = 'translate3d(' + q.X.toFixed(1) + 'px,' + q.Y.toFixed(1) + 'px,0) translate(-50%,-50%) scale(' + s.toFixed(3) + ')';
-      n.style.opacity = (j === armed ? 1 : 0.45 + 0.55 * k).toFixed(2); n.style.zIndex = String(Math.round(110 + q.z * 100));
-      const l = lns2[j]; l.setAttribute('x1', cx2.toFixed(1)); l.setAttribute('y1', cyB.toFixed(1)); l.setAttribute('x2', q.X.toFixed(1)); l.setAttribute('y2', q.Y.toFixed(1)); l.style.opacity = (0.08 + 0.5 * k * k).toFixed(2);
+      n.style.opacity = (j === armed ? 1 : 0.3 + 0.7 * k).toFixed(2); n.style.zIndex = String(Math.round(110 + q.z * 100));
     }
   }
   function angDiff(a, b) { let d = (b - a) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; return d; }
@@ -276,15 +359,15 @@ function client() {
       const dy = angDiff(rotY, tgY), dx = tgX - rotX; const a = reduce ? 1 : Math.min(1, dt / 160);
       rotY += dy * a; rotX += dx * a; if (Math.abs(dy) < 0.002 && Math.abs(dx) < 0.002) { rotY = tgY; rotX = tgX; tgY = tgX = null; } else more = true;
     } else if (!drag && !sels.length && !reduce) { if (t > idleAt && !skyHold) rotY += dt * 0.00012; more = true; } // 2026-12-02 수정: 선택 해제 뒤 대기(idleAt) 중에도 루프를 이어야 회전이 다시 시작됨
-    if (MN && !ringHold && armed < 0 && !drag && !sels.length && !reduce && t > idleAt) { ringA -= dt * 0.00016; more = true; } // 두 번째 은하 = 첫 은하와 반대 방향
-    layout(); if (more || drag) loop();
+    if (MN && !ringHold && armed < 0 && !drag && !sels.length && !reduce && t > idleAt) { ringA -= dt * 0.0002; more = true; } // 궤도 = 구와 반대 방향
+    layout(); if (more || drag || gMove) loop();
   }
   function loop() { if (!raf && on) raf = requestAnimationFrame(tick); }
   function wake() { lastT = 0; loop(); }
 
   // 고른 객체를 앞쪽 가운데로 돌림
   // 앞쪽에 오되 가운데 VM 아이콘을 가리지 않게 아이콘 아래(화면 y 0.42)에 둠
-  function face(i) { const p = P[i]; tgY = Math.atan2(p.x, p.z); const z1 = Math.sqrt(p.x * p.x + p.z * p.z); tgX = Math.atan2(p.y, z1) - Math.asin(0.42); wake(); }
+  function face(i) { if (gm === 'menu') setGm('both'); const p = P[i]; tgY = Math.atan2(p.x, p.z); const z1 = Math.sqrt(p.x * p.x + p.z * p.z); tgX = Math.atan2(p.y, z1) - Math.asin(0.42); wake(); }
   function setW() { document.body.style.setProperty('--jvW', panelW() + 'px'); const top = document.querySelector('.top'); document.body.style.setProperty('--jvTop', ((top ? top.getBoundingClientRect().bottom : 40) + 8) + 'px'); }
 
   // 2026-12-02 사용자 지시: 오른쪽 상세를 위아래로 나눠 여러 객체를 함께 봄.
@@ -346,7 +429,125 @@ function client() {
   }
   // 상세 안 단추가 다른 탭으로 보내면(예: 오늘 흐름 줄 → 사건) 그 객체 칸을 더함
   const show0 = show;
-  show = function (t) { show0(t); if (!on || syncing || !sels.length) return; const c = cur; const j = O.findIndex(function (o) { return o.tab === c; }); if (j >= 0 && !isSel(j)) pick(j); };
+  show = function (t) { show0(t); if (!on || syncing) return; const c = cur; const j = O.findIndex(function (o) { return o.tab === c; });
+    if (zI >= 0) { if (j >= 0 && j !== zI) zOpen(j); return; } // ZOOM 중이면 그 객체 세계로 바꿈
+    if (!sels.length) return; if (j >= 0 && !isSel(j)) pick(j); };
+
+  // 2026-12-03 사용자 지시: 상세 보기 방식 ZOOM(프레지 방식). 객체를 누르면 그 객체 세계로 확대해 들어감(단계 1).
+  //   세계 안에서 테두리가 보이는 영역을 누르면 그 영역만 남기고 한 단계 더 확대(최대 7단계). ZOOM OUT, Esc, Backspace, 마우스 뒤로 단추 = 한 단계 나옴.
+  //   내용 이동은 오른쪽 칸과 같은 mkSlot/rmSlot(탭 화면 또는 상황판 영역 상자). 기존 오른쪽 칸 방식은 그대로
+  let view = 'side', zI = -1, zPath = [], zFrom = null, zPend = null, zKn = 0; const zb = $('jvZb');
+  const ZSKIP = /^(SCRIPT|STYLE|TEMPLATE|BUTTON|INPUT|SELECT|TEXTAREA|LABEL|A|BR|HR|svg|SVG)$/, ZLEAF = /^(TABLE|PRE|CANVAS|svg|SVG|SELECT|TEXTAREA)$/;
+  function zKids(c) { // c 안의 확대 대상. 보이는 자식이 하나뿐이면 그 안으로 내려가 찾음(4단까지)
+    for (let d = 0; d < 4 && c; d++) {
+      if (ZLEAF.test(c.tagName)) return [];
+      const k = Array.prototype.filter.call(c.children, function (e) { return !ZSKIP.test(e.tagName) && !e.hidden && e.offsetHeight >= 36 && e.offsetWidth >= 80; });
+      if (k.length !== 1) return k.length >= 2 ? k : [];
+      c = k[0];
+    }
+    return [];
+  }
+  function zMark() {
+    Array.prototype.forEach.call(document.querySelectorAll('.jvzt'), function (e) { e.classList.remove('jvzt'); }); zKn = 0;
+    if (zI < 0 || zPath.length >= 7) return; const k = zKids(zPath[zPath.length - 1]); zKn = k.length; k.forEach(function (e) { e.classList.add('jvzt'); });
+  }
+  function zName(e) {
+    const h = e.matches('h1,h2,h3,h4,summary,legend') ? e : e.querySelector('h1,h2,h3,h4,summary,legend'); let t = '';
+    if (h) { t = Array.prototype.filter.call(h.childNodes, function (n) { return n.nodeType === 3; }).map(function (n) { return n.textContent; }).join(' '); if (!t.trim()) t = h.textContent; }
+    if (!String(t).trim()) t = e.getAttribute('aria-label') || e.title || e.textContent || '';
+    t = String(t).replace(/\s+/g, ' ').trim(); return t.length > 34 ? t.slice(0, 33) + '…' : (t || '…');
+  }
+  function zBar(grow) {
+    if (zI < 0) { zb.innerHTML = ''; return; }
+    const cr = [KO ? '전체' : 'All', O[zI].en].concat(zPath.slice(1).map(zName));
+    zb.innerHTML = '<button id="jvZo" title="' + (KO ? '한 단계 나옴(Esc)' : 'Step back (Esc)') + '"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>ZOOM OUT</button>'
+      + cr.map(function (t, k) { return (k ? '<span class="zs">›</span>' : '') + '<button class="zc' + (grow && k === cr.length - 1 ? ' new' : '') + '" data-z="' + k + '">' + esc(t) + '</button>'; }).join('')
+      + '<span class="sp"></span><span class="zd" aria-hidden="true">' + [1, 2, 3, 4, 5, 6, 7].slice(0, Math.max(zPath.length + (zKn ? 1 : 0), 2)).map(function (k) { return '<i' + (k <= zPath.length ? ' class="on"' : '') + '></i>'; }).join('') + '</span><span class="zl">' + (KO ? '단계 ' + zPath.length + ' · ' + (zKn ? '테두리가 보이는 영역을 누르면 더 확대' : '더 확대할 영역 없음') : 'Level ' + zPath.length + ' · ' + (zKn ? 'click an outlined area to zoom in' : 'no deeper level')) + '</span>';
+  }
+  function zApply() { // 경로 표시: 확대한 영역(.jvzf)과 그 조상(.jvzp)만 보이고 나머지 형제는 숨김
+    const w = zPath[0]; if (!w) return;
+    Array.prototype.forEach.call(w.querySelectorAll('.jvzp,.jvzf'), function (x) { x.classList.remove('jvzp', 'jvzf'); }); w.classList.remove('jvzp');
+    if (zPath.length < 2) return; const f = zPath[zPath.length - 1]; f.classList.add('jvzf');
+    for (let p = f.parentElement; p; p = p.parentElement) { p.classList.add('jvzp'); if (p === w) break; }
+  }
+  // FLIP: r0(이전 자리)에서 지금 자리로 크기와 위치를 옮기며 보임
+  function zFlip(el, r0, op, ms) {
+    if (reduce || !r0 || !r0.width) return; const r1 = el.getBoundingClientRect(); if (!r1.width) return;
+    const s = Math.max(0.04, r0.width / r1.width); ms = ms || 520;
+    el.style.transition = 'none';
+    // 크기가 거의 같으면(이미 넓은 영역) 움직임이 안 보이므로 가운데 기준 0.9배(들어감) 또는 1.06배(나옴)에서 시작
+    if (Math.abs(s - 1) < 0.08 && Math.abs(r0.top - r1.top) < 40) { el.style.transformOrigin = '50% 30%'; el.style.transform = 'scale(' + (op != null ? 0.9 : 1.06) + ')'; }
+    else { el.style.transformOrigin = '0 0'; el.style.transform = 'translate(' + (r0.left - r1.left).toFixed(1) + 'px,' + (r0.top - r1.top).toFixed(1) + 'px) scale(' + s.toFixed(4) + ')'; }
+    if (op != null) el.style.opacity = String(op);
+    void el.offsetWidth;
+    el.style.transition = 'transform ' + ms + 'ms cubic-bezier(.22,.8,.2,1), opacity ' + Math.round(ms * 0.8) + 'ms ease-out'; el.style.transform = ''; el.style.opacity = '';
+    clearTimeout(el._zt); el._zt = setTimeout(function () { el.style.transition = el.style.transformOrigin = ''; }, ms + 40);
+  }
+  function zRing(x, y, out) { if (reduce || x == null) return; const r = document.createElement('div'); r.className = 'jvzr' + (out ? ' out' : ''); r.style.left = x + 'px'; r.style.top = y + 'px'; document.body.appendChild(r); setTimeout(function () { if (r.parentNode) r.parentNode.removeChild(r); }, 700); }
+  function zCtr(r) { return r ? [r.left + r.width / 2, r.top + r.height / 2] : [null, null]; }
+  function zOpen(i) {
+    if (i < 0 || i >= N) return;
+    if (zPend) { clearTimeout(zPend.t); zPend.fin(); zPend = null; }
+    if (sels.length) { sels.slice().forEach(rmSlot); sels = []; paintSel(); }
+    const from = nodes[i].getBoundingClientRect(); const was = zI >= 0;
+    if (was) zShut(true);
+    if (!was) { const sr = stage.getBoundingClientRect(); stage.style.transformOrigin = (from.left + from.width / 2 - sr.left).toFixed(0) + 'px ' + (from.top + from.height / 2 - sr.top).toFixed(0) + 'px'; zFrom = from; }
+    zI = i; mkSlot(i); const s = slots[i]; if (!s || !s.body) { rmSlot(i); zI = -1; return; }
+    syncing = true; try { show(O[i].tab || 'board'); } finally { syncing = false; }
+    const w = s.body; w.classList.add('jvzw'); w.style.top = w.style.height = ''; zPath = [w];
+    document.body.classList.add('jvzoom'); setW(); w.scrollTop = 0;
+    const c = zCtr(from); zRing(c[0], c[1], false);
+    w.classList.remove('jvzin'); void w.offsetWidth; w.classList.add('jvzin');
+    zFlip(w, was ? null : from, 0.1, 620); zMark(); zBar(true); refresh(true);
+  }
+  function zIn(e, ev) {
+    if (zI < 0 || !e) return; const w = zPath[0]; const r0 = e.getBoundingClientRect();
+    zRing(ev ? ev.clientX : null, ev ? ev.clientY : null, false);
+    zPath.push(e); zApply(); w.scrollTop = 0; zFlip(e, r0, 0.5, 480); zMark(); zBar(true);
+  }
+  function zOut() {
+    if (zI < 0) return;
+    if (zPath.length <= 1) { zShut(false); return; }
+    const w = zPath[0], e = zPath.pop(); const r0 = e.getBoundingClientRect(); zApply(); zMark(); zBar(false);
+    try { e.scrollIntoView({ block: 'nearest' }); } catch (x) { }
+    zFlip(e, r0, null, 460); const c = zCtr(e.getBoundingClientRect()); zRing(c[0], c[1], true);
+    e.classList.add('jvzback'); setTimeout(function () { e.classList.remove('jvzback'); }, 900); if (w) w.focus && w.focus();
+  }
+  function zTo(lv) { if (zI < 0 || lv >= zPath.length) return; if (lv <= 0) { zShut(false); return; } zPath.length = lv + 1; zOut(); }
+  function zShut(now) {
+    if (zI < 0) return; const i = zI, s = slots[i], w = s && s.body;
+    zPath = w ? [w] : []; zApply(); zPath = []; zI = -1; zMark(); zBar();
+    document.body.classList.remove('jvzoom');
+    const fin = function () { if (w) { w.classList.remove('jvzw', 'jvzin'); w.style.transform = w.style.opacity = w.style.transition = w.style.transformOrigin = ''; } if (slots[i] === s) rmSlot(i); };
+    if (now || reduce || !w || !zFrom) { fin(); return; }
+    const r1 = w.getBoundingClientRect(); const sc = Math.max(0.04, zFrom.width / (r1.width || 1));
+    w.style.transformOrigin = '0 0'; w.style.transition = 'transform .46s cubic-bezier(.5,0,.75,0), opacity .42s ease-in';
+    w.style.transform = 'translate(' + (zFrom.left - r1.left).toFixed(1) + 'px,' + (zFrom.top - r1.top).toFixed(1) + 'px) scale(' + sc.toFixed(4) + ')'; w.style.opacity = '0';
+    const c = zCtr(zFrom); setTimeout(function () { zRing(c[0], c[1], true); }, 260);
+    zPend = { fin: fin, t: setTimeout(function () { zPend = null; fin(); const n = nodes[i]; if (n) n.focus(); }, 480) };
+    idleAt = performance.now() + 1500; wake();
+  }
+  function zHeal() { // 내용이 다시 그려져 확대한 영역이 사라지면 같은 id 로 다시 찾고, 없으면 그 단계에서 나옴
+    if (zI < 0) return; const w = zPath[0]; let cut = -1;
+    for (let k = 1; k < zPath.length; k++) { if (w.contains(zPath[k])) continue; const id = zPath[k].id; const n = id ? document.getElementById(id) : null; if (n && w.contains(n)) zPath[k] = n; else { cut = k; break; } }
+    if (cut > 0) { zPath.length = cut; zApply(); zBar(false); }
+    if (cut > 0 || !w.querySelector('.jvzt') || zPath.length > 1) { zApply(); zMark(); }
+  }
+  function openObj(i) { if (view === 'zoom') { if (zI === i) zShut(false); else zOpen(i); } else if (isSel(i)) drop(i); else pick(i); }
+  function setView(v, save) {
+    view = v === 'zoom' ? 'zoom' : 'side'; Array.prototype.forEach.call(document.querySelectorAll('#jvView input'), function (r) { r.checked = r.value === view; });
+    if (view === 'zoom') close(); else zShut(true);
+    if (save) { try { vscode.setState(Object.assign({}, st00(), { jvView: view })); } catch (e) { } }
+  }
+  $('jvView').addEventListener('change', function (e) { if (e.target && e.target.name === 'jvView') setView(e.target.value, true); });
+  zb.addEventListener('click', function (e) { const b = e.target.closest && e.target.closest('button'); if (!b) return; if (b.id === 'jvZo') zOut(); else zTo(Number(b.dataset.z)); });
+  document.addEventListener('click', function (e) {
+    if (zI < 0 || !e.target || !e.target.closest) return; const w = zPath[0]; const t = e.target.closest('.jvzt'); if (!w || !t || !w.contains(t)) return;
+    for (let x = e.target; x && x !== t; x = x.parentElement) { if (/^(BUTTON|A|INPUT|SELECT|TEXTAREA|LABEL|SUMMARY|OPTION)$/.test(x.tagName) || x.isContentEditable || x.getAttribute('role') === 'button' || x.onclick || getComputedStyle(x).cursor === 'pointer') return; }
+    if (window.getSelection && String(window.getSelection())) return; // 글자를 고르는 중이면 확대 안 함
+    e.preventDefault(); zIn(t, e);
+  });
+  document.addEventListener('mouseup', function (e) { if (zI >= 0 && e.button === 3) { e.preventDefault(); zOut(); } });
 
   // 건수와 상태 색
   function num(s) { const m = String(s || '').replace(/,/g, '').match(/\d+/); return m ? Number(m[0]) : 0; }
@@ -365,7 +566,7 @@ function client() {
     const n = num(tx); return { t: n ? String(n) : '', l: n ? o.lvl : '' };
   }
   function refresh(force) {
-    if (!on) return; const t = Date.now(); if (!force && t - refT < 1200) return; refT = t;
+    if (!on) return; const t = Date.now(); if (!force && t - refT < 1200) return; refT = t; if (zI >= 0 && !force) zHeal();
     O.forEach(function (o, i) { const s = stat(o); const n = nodes[i]; const c = n.querySelector('.jv-c'); if (c.textContent !== s.t) c.textContent = s.t; if (n.dataset.l !== s.l) n.dataset.l = s.l;
       n.title = (KO ? o.ko : o.en) + (s.t ? ' · ' + s.t : '');
       const sl = slots[i]; if (sl) { const sc = sl.hd.querySelector('.jv-c'); if (sc.textContent !== s.t) sc.textContent = s.t; sl.hd.dataset.l = s.l; } });
@@ -389,7 +590,7 @@ function client() {
   };
 
   // 조작
-  sky.addEventListener('click', function (e) { const b = e.target.closest && e.target.closest('.jv-n'); if (!b) return; e.stopPropagation(); const i = Number(b.dataset.i); if (isSel(i)) drop(i); else pick(i); });
+  sky.addEventListener('click', function (e) { const b = e.target.closest && e.target.closest('.jv-n'); if (!b) return; e.stopPropagation(); const i = Number(b.dataset.i); openObj(i); });
   ring.addEventListener('click', function (e) {
     const b = e.target.closest && e.target.closest('.jv-m'); if (!b) return; e.stopPropagation(); const j = Number(b.dataset.j); clearTimeout(armT);
     if (armed === j) { armed = -1; ringPaint(); vscode.postMessage({ type: 'cmd', command: M[j].c }); wake(); return; } // 상단 메뉴(#vmiMenu)와 같은 메시지
@@ -400,24 +601,26 @@ function client() {
   // 2026-12-03 첫 은하도 단추에 마우스를 올리면 회전 멈춤(고르기 쉽게)
   sky.addEventListener('pointerover', function (e) { if (e.target.closest && e.target.closest('.jv-n')) skyHold = true; });
   sky.addEventListener('pointerout', function (e) { if (!e.relatedTarget || !(e.relatedTarget.closest && e.relatedTarget.closest('.jv-n'))) { skyHold = false; wake(); } });
-  // 끌기 = 누른 자리에서 두 핵까지 거리(반지름으로 나눔)가 가까운 은하만 돌림
-  function nearB(x, y) { const r = stage.getBoundingClientRect(); const px = x - r.left, py = y - r.top; return Math.hypot(px - cB.x, py - cB.y) / cB.r < Math.hypot(px - cA.x, py - cA.y) / cA.r; }
+  // 끌기 = 항목 구와 궤도를 같이 돌림(같은 카메라)
+  function coreHit(x, y) { const r = stage.getBoundingClientRect(); const px = x - r.left, py = y - r.top; return Math.hypot(px - cA.x, py - cA.y) <= 50; }
+  stage.addEventListener('dblclick', function (e) { if (!coreHit(e.clientX, e.clientY)) return; e.preventDefault(); setGm(GM[(GM.indexOf(gm) + 1) % GM.length]);
+    core.classList.remove('jvgf'); void core.offsetWidth; core.classList.add('jvgf'); setTimeout(function () { core.classList.remove('jvgf'); }, 650); });
   stage.addEventListener('pointerdown', function (e) {
     if (e.button !== 0 || (e.target.closest && e.target.closest('.jv-n, .jv-m'))) return;
-    const g2 = nearB(e.clientX, e.clientY);
-    drag = { x: e.clientX, y: e.clientY, g2: g2, y0: g2 ? rotY2 : rotY, x0: g2 ? rotX2 : rotX, moved: false }; if (!g2) tgY = tgX = null; stage.classList.add('drag'); try { stage.setPointerCapture(e.pointerId); } catch (x) { } wake();
+    drag = { x: e.clientX, y: e.clientY, core: coreHit(e.clientX, e.clientY), y0: rotY, x0: rotX, moved: false }; tgY = tgX = null; stage.classList.add('drag'); try { stage.setPointerCapture(e.pointerId); } catch (x) { } wake();
   });
   stage.addEventListener('pointermove', function (e) { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
     const ny = drag.y0 + dx * 0.006, nx = Math.max(-1.2, Math.min(1.2, drag.x0 + dy * 0.006));
-    if (drag.g2) { rotY2 = ny; rotX2 = nx; } else { rotY = ny; rotX = nx; } });
-  stage.addEventListener('pointerup', function () { if (!drag) return; const mv = drag.moved; drag = null; stage.classList.remove('drag'); idleAt = performance.now() + 2500; if (!mv) close(); wake(); });
+    rotY = ny; rotX = nx; });
+  stage.addEventListener('pointerup', function () { if (!drag) return; const mv = drag.moved, onCore = drag.core; drag = null; stage.classList.remove('drag'); idleAt = performance.now() + 2500; if (!mv && !onCore) close(); wake(); }); // 핵 누름 = 칸 닫지 않음(더블클릭 순환용)
   stage.addEventListener('pointercancel', function () { drag = null; stage.classList.remove('drag'); });
   stage.addEventListener('wheel', function (e) { e.preventDefault(); zoomAt(Math.max(0.6, Math.min(1.5, dist * (e.deltaY > 0 ? 0.93 : 1.07))), e.clientX, e.clientY); dockScale(); wake();
     clearTimeout(distT); distT = setTimeout(function () { try { vscode.setState(Object.assign({}, st00(), { jvZ: Number(dist.toFixed(3)) })); } catch (x) { } }, 400); }, { passive: false });
   $('jvX').onclick = function () { close(); };
   document.addEventListener('keydown', function (e) {
     if (!on) return; const tg = e.target && e.target.tagName; if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT' || (e.target && e.target.isContentEditable)) return;
-    if (e.key === 'Escape' && document.body.classList.contains('jvopen')) { e.preventDefault(); close(); }
+    if (zI >= 0 && (e.key === 'Escape' || e.key === 'Backspace')) { e.preventDefault(); zOut(); }
+    else if (e.key === 'Escape' && document.body.classList.contains('jvopen')) { e.preventDefault(); close(); }
     else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && e.target && e.target.classList && e.target.classList.contains('jv-n')) { e.preventDefault(); const i = Number(e.target.dataset.i); const n = nodes[(i + (e.key === 'ArrowRight' ? 1 : N - 1)) % N]; n.focus(); face(Number(n.dataset.i)); }
   });
   window.addEventListener('resize', function () { if (!on) return; setW(); place(); dockScale(); wake(); });
@@ -445,8 +648,9 @@ function client() {
   function loadText() { const t = String(band.innerText || '').replace(/\s+/g, ' ').trim(); return t || (KO ? '부하 값 없음' : 'No load data'); }
   function runCmd(text, spoken) {
     const c = jvParse(text); let reply = '';
-    if (c.act === 'pick') { const i = O.findIndex(function (o) { return o.k === c.k; }); if (i >= 0) { pick(i); const s = stat(O[i]); reply = nameOf(O[i]) + (s.t ? ', ' + s.t : ''); } }
-    else if (c.act === 'close') { close(); reply = KO ? '모두 닫음' : 'Closed'; }
+    if (c.act === 'pick') { const i = O.findIndex(function (o) { return o.k === c.k; }); if (i >= 0) { if (view === 'zoom') zOpen(i); else pick(i); const s = stat(O[i]); reply = nameOf(O[i]) + (s.t ? ', ' + s.t : ''); } }
+    else if (c.act === 'drop') { const i = O.findIndex(function (o) { return o.k === c.k; }); if (i >= 0) { if (zI === i) zShut(false); else drop(i); reply = nameOf(O[i]) + (KO ? ' 닫음' : ' closed'); } }
+    else if (c.act === 'close') { if (zI >= 0) zShut(false); else close(); reply = KO ? '전체 닫음' : 'Closed'; }
     else if (c.act === 'normal') { setMode(false, true); reply = KO ? '일반 모드' : 'Normal view'; }
     else if (c.act === 'load') reply = loadText();
     else if (c.act === 'brief') reply = brief();
@@ -540,7 +744,7 @@ function client() {
   function undockAll() { if (dockRO) dockRO.disconnect(); docked.splice(0).forEach(function (m) { if (m.mark.parentNode) { m.mark.parentNode.insertBefore(m.el, m.mark); m.mark.parentNode.removeChild(m.mark); } }); }
 
   const bandMark = document.createComment('jv:band'); band.parentNode.insertBefore(bandMark, band);
-  function bandTop(v) { const h1 = document.querySelector('.top h1'); if (v && h1) h1.parentNode.insertBefore(band, h1.nextSibling); else if (!v && bandMark.parentNode) bandMark.parentNode.insertBefore(band, bandMark); }
+  function bandTop(v) { const h1 = document.querySelector('.top h1'); if (v && h1) h1.parentNode.insertBefore(band, h1.nextSibling); else if (!v && bandMark.parentNode) bandMark.parentNode.insertBefore(band, bandMark); const vw = $('jvView'); if (vw && band.parentNode) band.parentNode.insertBefore(vw, band.nextSibling); } // 2026-12-03 보기 방식 라디오 = 부하 띠 바로 옆
 
   // 모드 전환
   function setMode(v, save) {
@@ -548,7 +752,8 @@ function client() {
     b.setAttribute('aria-pressed', on ? 'true' : 'false'); $('jvBtnL').textContent = on ? 'Normal' : 'Jarvis'; // 2026-12-02 사용자 지시: 단추 글자는 언어와 관계없이 영문
     b.title = on ? (KO ? '일반 모드로 보기(전체 화면)' : 'Switch to normal view') : (KO ? '자비스 모드로 보기. 객체를 골라야 상세가 보이고 부하는 아래 띠에 계속 보임' : 'Switch to Jarvis view');
     bandTop(on);
-    if (!on) { vbox.classList.remove('on'); const had = sels.length; sels.slice().forEach(rmSlot); sels = []; undockAll(); document.body.classList.remove('jvopen'); nodes.forEach(function (x) { x.classList.remove('sel'); }); if (had) show(cur); }
+    if (window.jvBH) { if (on) window.jvBH.start(); else window.jvBH.stop(); } // 2026-12-04 블랙홀, 운석
+    if (!on) { zShut(true); vbox.classList.remove('on'); const had = sels.length; sels.slice().forEach(rmSlot); sels = []; undockAll(); document.body.classList.remove('jvopen'); nodes.forEach(function (x) { x.classList.remove('sel'); }); if (had) show(cur); }
     else { setW(); dockAll(); dockScale(); bjAutoStart(); refresh(true); wake(); }
     if (save) { try { vscode.setState(Object.assign({}, st00(), { uiMode: on ? 'jv' : '' })); } catch (e) { } }
   }
@@ -559,11 +764,195 @@ function client() {
   if (s0 && s0.jvZ >= 0.6 && s0.jvZ <= 1.5) dist = s0.jvZ;
   if (s0 && Array.isArray(s0.jvDockOff)) dockOff = s0.jvDockOff.filter(function (k) { return k === 'run' || k === 'bj'; });
   dockPaint();
+  if (s0 && s0.jvView === 'zoom') setView('zoom', false);
   setMode(!!(s0 && s0.uiMode === 'jv'), false);
 }
 
-function script() {
-  return 'const JV_OBJS = ' + JSON.stringify(OBJS) + ';\nconst JV_ALPHA = ' + ALPHA_DEF + ';\nconst VOICE_WORDS = ' + JSON.stringify(VOICE_WORDS) + ';\nconst jvParse = ' + parseCmd.toString() + ';\n(' + client.toString() + ')();\n';
+// 2026-12-04 사용자 지시 'JARVIS 모드 오른쪽 위 블랙홀(행성을 블랙홀처럼), 주위 것이 흡수되는 모습 · 지금 실행 중에서 끝난 항목 = 작은 운석으로 바뀌어 사라지고
+//   별똥별처럼 흘러 블랙홀 근처에서 흡수됨 · V멍 할 수 있게 이쁘고 자연스럽게'
+//   블랙홀 = #jvBH(무대 안 오른쪽 위, 칸 뒤): 사건의 지평선, 빛 고리, 휘어 보이는 뒤쪽 원반, 도는 강착 원반(안쪽 빠름, 한쪽 밝음), 나선으로 빨려 드는 먼지
+//   운석 = #jvMet(화면 전체 위층, 누름 통과): 지금 실행 중 카드(#bRun .a-card)가 목록에서 빠지면 그 자리에서 카드 윤곽이 줄며 운석이 되고,
+//   꼬리를 끌며 블랙홀로 떨어지다 가까이 가면 나선으로 돌며 흡수(빛 고리 번쩍임). 움직임 줄이기 설정이면 블랙홀만 정지 그림, 운석 없음
+function bhClient() {
+  const bh = $('jvBH'), mc = $('jvMet'); if (!bh || !mc || !bh.getContext) return;
+  const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const bx = bh.getContext('2d'), mx = mc.getContext('2d'); const TAU = Math.PI * 2;
+  const R = 24, TILT = 0.28, W = 300, H = 300; // 사건의 지평선 반지름, 원반 눈높이(세로 압축), 그림 크기(CSS px)
+  let light = false, raf = 0, run = false, last = 0, flare = 0, dpr = 0, MW = 0, MH = 0, snapAt = 0, absorbed = 0, prev = new Map();
+  // 2026-12-04 08:2x 사용자 지시 '블랙홀 느낌 = 가운데 V 핵 정도, 검은 계열. 지금은 너무 화려함': 핵(.jv-core)과 같은 틀(원 + 테 + 고리)을 검은 색으로.
+  //   원반, 별, 우주 배경은 뺌. 회전 = 테 위 옅은 호 2개가 천천히 돎. 흡수 = 고리가 바깥에서 안으로 줄며 사라짐(핵의 퍼지는 고리와 반대), 회색 먼지가 나선으로 빨려 듦
+  // 2026-12-04 사용자 지시 '오른쪽 위에 바짝, 조금 더 작게, 그냥 보면 거의 안 보이고 자세히 보면 보이는 정도': 0.75 배(반지름 15 → 10.7px), 위치 = 무대 모서리에서 46px, 투명도 0.34
+  const CR = R * 1.9 / 3 * 0.75; // 검은 핵 반지름(2026-12-04 '가운데 서클을 지금의 1/3' 15px → 같은 날 0.75 배)
+  const dust = [], mets = [], rings = [];
+  function newDust(any) { return { r: any ? CR * (1.1 + Math.random() * 1.6) : CR * (2.5 + Math.random() * 0.4), a: Math.random() * TAU, al: any ? 1 : 0 }; }
+  for (let i = 0; i < 22; i++) dust.push(newDust(true));
+  function fit() {
+    const d = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+    if (d !== dpr) { dpr = d; bh.width = W * d; bh.height = H * d; }
+    const w = window.innerWidth, h = window.innerHeight; if (w * d !== MW || h * d !== MH) { MW = w * d; MH = h * d; mc.width = MW; mc.height = MH; }
+  }
+  let spin = 0;
+  function drawHole(t) {
+    const cx = W / 2, cy = H / 2; const rim = light ? '60,64,76' : '150,158,176';
+    bx.setTransform(dpr, 0, 0, dpr, 0, 0); bx.clearRect(0, 0, W, H);
+    // 바깥 그늘(핵의 36px 빛 대신 검은 그늘)
+    let g = bx.createRadialGradient(cx, cy, CR * 0.9, cx, cy, CR * 1.9); g.addColorStop(0, 'rgba(0,0,0,' + (light ? 0.22 : 0.4) + ')'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    bx.fillStyle = g; bx.beginPath(); bx.arc(cx, cy, CR * 1.9, 0, TAU); bx.fill();
+    // 안으로 줄어드는 고리(빨려 드는 느낌). 3.2초 주기, 둘이 엇갈림
+    for (let k = 0; k < 2; k++) { const u = ((t / 3200) + k * 0.5) % 1; const r = CR * (1.62 - 0.55 * u); const al = Math.sin(u * Math.PI) * 0.32;
+      bx.strokeStyle = 'rgba(' + rim + ',' + al.toFixed(3) + ')'; bx.lineWidth = 1; bx.beginPath(); bx.arc(cx, cy, r, 0, TAU); bx.stroke(); }
+    // 흡수 때 퍼진 고리
+    for (const rg of rings) { bx.strokeStyle = 'rgba(' + rim + ',' + (rg.al * 0.5).toFixed(3) + ')'; bx.lineWidth = 1; bx.beginPath(); bx.arc(cx, cy, rg.r, 0, TAU); bx.stroke(); }
+    // 회색 먼지(사건의 지평선 쪽으로 나선)
+    for (const d of dust) { const near = Math.max(0, 1 - (d.r - CR) / (CR * 1.6)); const al = d.al * (0.12 + 0.3 * near);
+      bx.fillStyle = 'rgba(' + rim + ',' + al.toFixed(3) + ')'; bx.beginPath(); bx.arc(cx + Math.cos(d.a) * d.r, cy + Math.sin(d.a) * d.r, 0.9, 0, TAU); bx.fill(); }
+    // 검은 핵(사건의 지평선): 핵과 같은 위 40% 중심 둥근 그러데이션
+    g = bx.createRadialGradient(cx, cy - CR * 0.2, 0, cx, cy, CR * 1.06);
+    g.addColorStop(0, 'rgba(0,0,0,0.96)'); g.addColorStop(0.64, 'rgba(8,9,14,0.9)'); g.addColorStop(0.94, 'rgba(26,28,38,0.55)'); g.addColorStop(1, 'rgba(26,28,38,0)');
+    bx.fillStyle = g; bx.beginPath(); bx.arc(cx, cy, CR * 1.06, 0, TAU); bx.fill();
+    // 빛 고리 대신 옅은 테 1px(흡수하면 잠깐 밝아짐)
+    bx.strokeStyle = 'rgba(' + rim + ',' + (0.42 + flare * 0.4).toFixed(3) + ')'; bx.lineWidth = 1; bx.beginPath(); bx.arc(cx, cy, CR, 0, TAU); bx.stroke();
+    // 천천히 도는 호 2개(회전)
+    bx.lineCap = 'round'; bx.lineWidth = 1.4;
+    for (let k = 0; k < 2; k++) { const a0 = spin + k * Math.PI; bx.strokeStyle = 'rgba(' + rim + ',0.32)'; bx.beginPath(); bx.arc(cx, cy, CR * 1.16, a0, a0 + Math.PI * 0.42); bx.stroke(); }
+  }
+  function step(dt) {
+    spin += dt * 0.00035; // 한 바퀴 약 18초
+    for (let i = 0; i < dust.length; i++) {
+      const d = dust[i]; d.a += dt * 0.0009 * Math.pow(CR / d.r, 1.5); d.r -= dt * 0.004; d.al = Math.min(1, d.al + dt * 0.0008);
+      if (d.r < CR * 1.02) { dust[i] = newDust(false); flare = Math.min(1, flare + 0.03); }
+    }
+    for (let i = rings.length - 1; i >= 0; i--) { const rg = rings[i]; rg.r += dt * 0.03; rg.al -= dt * 0.0009; if (rg.al <= 0) rings.splice(i, 1); }
+    flare = Math.max(0, flare - dt * 0.0012);
+  }
+  // 블랙홀 중심(화면 좌표). 무대가 숨으면 오른쪽 위 모서리
+  function hole() { const r = bh.getBoundingClientRect(); return r.width ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : { x: window.innerWidth - 60, y: 60 }; }
+  // 지금 실행 중 카드 위치 기록: 키 = 첫 줄(화면, 이름, 창). 경과 시간은 키에 넣지 않음
+  function cards() {
+    const m = new Map(); const box = $('bRun'); if (!box || !document.body.classList.contains('jv')) return m;
+    box.querySelectorAll('.a-card').forEach(function (c) {
+      const l1 = c.querySelector('.a-l1'); if (!l1) return; const b = l1.querySelector('b'), sp = l1.querySelector('span');
+      let k = (b ? b.textContent : '') + '|' + (sp ? sp.textContent : '') + '|' + Array.prototype.map.call(l1.querySelectorAll('.chip'), function (x) { return x.textContent; }).join(',');
+      let n = 0; while (m.has(k + '#' + n)) n++; const r = c.getBoundingClientRect();
+      m.set(k + '#' + n, { x: r.left, y: r.top, w: r.width, h: r.height });
+    });
+    return m;
+  }
+  function spawn(r) {
+    if (reduce || !r || !(r.w > 0) || mets.length >= 12) return false;
+    const vw = window.innerWidth, vh = window.innerHeight; if (r.x > vw || r.y > vh || r.x + r.w < 0 || r.y + r.h < 0) return false;
+    mets.push({ r: r, t: 0, ph: 0, x: r.x + r.w / 2, y: r.y + r.h / 2, tr: [], dur: 12000 + Math.random() * 4000, lift: 70 + Math.random() * 90, sp: [], rnd: wild() });
+    bhWake(); return true;
+  }
+  function onCards() {
+    const now = cards(); let n = 0;
+    prev.forEach(function (r, k) { if (!now.has(k) && n < 6 && spawn(r)) n++; });
+    prev = now; snapAt = performance.now();
+  }
+  const mo = window.MutationObserver ? new MutationObserver(function () { if (run) onCards(); }) : null;
+  function watch() { const box = $('bRun'); if (mo && box) { mo.disconnect(); mo.observe(box, { childList: true }); } }
+  function ease(u) { return u * u * (1.6 - 0.6 * u); } // 처음 느리고 끝으로 갈수록 빨라짐(끌려 떨어짐)
+  // 가장자리 줄임: 남은 폭의 80% 까지는 그대로, 그 뒤는 부드럽게 눌러 남은 폭을 넘지 않음(딱 잘라 꺾이는 곳 없음)
+  function soft(x, L) { if (L <= 0) return 0; const k = L * 0.8; return x <= k ? x : k + (L - k) * Math.tanh((x - k) / (L - k)); }
+  // 블랙홀 둘레 큰 호 궤도의 u(0~1) 위치. 블랙홀이 오른쪽 위 구석이라 방향마다 남은 폭 안에 둠(아래 50px 은 안내 줄 자리)
+  function orbit(m, u, T) {
+    const e = ease(u), s = u * u * (3 - 2 * u);
+    const q = m.rnd || { bg: 0.3, pw: 1.4, sq: 0.72, wa: 0, wf: 0, wp: 0, ta: 0, tf: 0, tp: 0 }, env = Math.pow(Math.sin(Math.PI * u), 2); // 제곱 = 출발, 흡수 직전에 출렁임의 기울기도 0
+    const rEnd = CR * 3, rr = (m.r0 * (1 - e) + rEnd * e + m.r0 * q.bg * Math.sin(Math.PI * Math.min(1, u * 1.15))) * (1 + q.wa * env * Math.sin(TAU * q.wf * u + q.wp));
+    const ang = m.a0 - m.sw * (0.25 * u + 0.75 * Math.pow(s, q.pw)) + q.ta * env * Math.sin(TAU * q.tf * u + q.tp); // 처음부터 옆으로도 돌기 시작(바깥으로만 튀어 나가지 않음), 끝으로 갈수록 빨리 감김
+    const vw = window.innerWidth, vh = window.innerHeight; let dx = Math.cos(ang) * rr, dy = Math.sin(ang) * rr * q.sq;
+    dx = dx > 0 ? soft(dx, vw - T.x - 16) : -soft(-dx, T.x - 40); dy = dy > 0 ? soft(dy, vh - T.y - 50) : -soft(-dy, T.y - 16);
+    return [T.x + dx, T.y + dy];
+  }
+  // 2026-12-04 사용자 지시 '별똥별 궤적을 불규칙하게(재미)': 운석마다 부풂, 끝 각도, 감김 빠르기, 세로 눌림, 출렁임(1~2.5번)을 다르게 뽑음.
+  //   출렁임은 sin²(πu) 를 곱해 출발과 흡수 직전에는 0 이라 시작 이음, 흡수 나선과 이어짐이 그대로(꺾임 없음)
+  function wild() { const r = Math.random; return { bg: 0.15 + r() * 0.3, ae: Math.PI * (0.5 + r() * 0.18), pw: 1.1 + r() * 0.7, sq: 0.6 + r() * 0.25, wa: 0.03 + r() * 0.04, wf: 1 + r() * 1.5, wp: r() * TAU, ta: 0.03 + r() * 0.05, tf: 1 + r() * 1.2, tp: r() * TAU }; }
+  function stepMet(m, dt, T) {
+    m.t += dt;
+    if (m.ph === 0) { if (m.t >= 1400) { m.ph = 1; m.t = 0; m.sx = m.x; m.sy = m.y; m.r0 = Math.max(R * 4, Math.hypot(m.y - T.y, m.x - T.x)); m.a0 = Math.atan2(m.y - T.y, m.x - T.x); if (m.a0 < 0) m.a0 += TAU; m.sw = Math.max(Math.PI * 0.3, m.a0 - (m.rnd ? m.rnd.ae : Math.PI * 0.58)); } return; } // 카드 윤곽이 줄며 운석이 됨
+    if (m.ph === 1) {
+      // 2026-12-04 사용자 지시 '궤적을 더 크게, 천천히 돌아서 가는 느낌': 블랙홀 둘레 큰 호 궤도. 블랙홀이 오른쪽 위 구석이라
+      //   화면 안쪽(왼쪽 → 아래)으로만 돎. 처음에는 바깥으로 부풀었다가(크게 돎) 블랙홀 밑을 돌아 올라가며 반지름이 줄고 빨라짐
+      const u = Math.min(1, m.t / m.dur), s = u * u * (3 - 2 * u); const P = orbit(m, u, T);
+      // 2026-12-04 사용자 지시 '흐르기 시작할 때 각지게 꺾이는 곳 없게': 카드 자리와 궤도 시작점의 차이(세로 0.72 눌림, 가장자리 줄임)를
+      //   흐름 앞쪽에서 부드럽게 0 으로 줄여 시작점이 튀지 않음
+      if (m.ox === undefined) { const P0 = orbit(m, 0, T); m.ox = m.sx - P0[0]; m.oy = m.sy - P0[1]; }
+      const vw = window.innerWidth, vh = window.innerHeight, fo = 1 - s;
+      m.x = Math.max(8, Math.min(vw - 8, P[0] + m.ox * fo)); m.y = Math.max(8, Math.min(vh - 50, P[1] + m.oy * fo));
+      // 2026-12-04 사용자 지시 '블랙홀은 3D 로 저 뒤쪽, 운석이 오른쪽에 어느 정도 오면 계속 가면서 뒤로 가며 작아지는 느낌': 깊이 크기 m.k.
+      //   흐름의 45% 까지는 앞(1), 그 뒤 블랙홀로 갈수록 뒤로 멀어져 0.22 까지 작아짐
+      const dz = Math.max(0, Math.min(1, (u - 0.45) / 0.55)); m.k = 1 - 0.78 * dz * dz * (3 - 2 * dz);
+      if ((u > 0.6 && Math.hypot(T.x - m.x, T.y - m.y) < CR * 3.4) || u >= 1) { m.ph = 2; m.t = 0; m.ang = Math.atan2(m.y - T.y, m.x - T.x); m.rad = Math.max(CR * 1.2, Math.hypot(m.y - T.y, m.x - T.x)); m.k0 = m.k; }
+    } else {
+      const u = Math.min(1, m.t / 3000); m.ang -= dt * (0.0015 + u * 0.0045); const rr = m.rad * (1 - u) + CR * 0.2 * u;
+      m.x = T.x + Math.cos(m.ang) * rr; m.y = T.y + Math.sin(m.ang) * rr * 0.5; m.k = m.k0 * (1 - u) + 0.04 * u; // 뒤쪽 기울어진 면에서 돌며 더 작아져 사라짐
+      if (u >= 1) { m.done = true; absorbed++; flare = 1; rings.push({ r: CR, al: 1 }); }
+    }
+    m.tr.push({ x: m.x, y: m.y, k: m.k === undefined ? 1 : m.k }); if (m.tr.length > 110) m.tr.shift();
+    if (Math.random() < 0.08) m.sp.push({ x: m.x, y: m.y, vx: (Math.random() - 0.5) * 0.04, vy: (Math.random() - 0.5) * 0.04, al: 0.8 });
+  }
+  function drawMets() {
+    mx.setTransform(dpr, 0, 0, dpr, 0, 0); mx.clearRect(0, 0, MW / dpr, MH / dpr); if (!mets.length) return;
+    mx.globalCompositeOperation = light ? 'source-over' : 'lighter'; mx.lineCap = 'round';
+    for (const m of mets) {
+      if (m.ph === 0) { // 카드 윤곽이 가운데로 줄며 빛나는 점이 됨
+        const u = Math.min(1, m.t / 1400), k = 1 - u * u, w = Math.max(4, m.r.w * k), h = Math.max(4, m.r.h * k);
+        mx.strokeStyle = 'rgba(160,172,196,' + (0.4 * (1 - u) + 0.1).toFixed(3) + ')'; mx.lineWidth = 1;
+        mx.beginPath(); if (mx.roundRect) mx.roundRect(m.x - w / 2, m.y - h / 2, w, h, Math.min(8, h / 2)); else mx.rect(m.x - w / 2, m.y - h / 2, w, h); mx.stroke();
+        const g = mx.createRadialGradient(m.x, m.y, 0, m.x, m.y, 3 + u * 5); g.addColorStop(0, 'rgba(225,230,240,' + (u * 0.6).toFixed(3) + ')'); g.addColorStop(1, 'rgba(150,165,190,0)');
+        mx.fillStyle = g; mx.beginPath(); mx.arc(m.x, m.y, 3 + u * 5, 0, TAU); mx.fill();
+        continue;
+      }
+      const kk = m.k === undefined ? 1 : m.k, hr = Math.max(1.2, 5 * kk); // 깊이: 뒤로 갈수록 머리, 꼬리가 작고 옅어짐
+      const fade = (m.ph === 2 ? Math.max(0, 1 - m.t / 3000) : 1) * (0.45 + 0.55 * kk);
+      mx.globalCompositeOperation = 'source-over'; // 꼬리 이음매가 겹쳐 밝은 점이 되지 않게
+      for (let i = 1; i < m.tr.length; i++) { // 꼬리: 머리 쪽일수록 굵고 밝음
+        const q = i / m.tr.length, a = m.tr[i - 1], b = m.tr[i];
+        mx.strokeStyle = light ? 'rgba(' + Math.round(80 + 30 * q) + ',' + Math.round(92 + 30 * q) + ',' + Math.round(120 + 30 * q) + ',' + (q * q * 0.45 * fade).toFixed(3) + ')' : 'rgba(' + Math.round(150 + 50 * q) + ',' + Math.round(160 + 50 * q) + ',' + Math.round(185 + 45 * q) + ',' + (q * q * 0.4 * fade).toFixed(3) + ')'; // 2026-12-04 은은하게(옅은 회청색, 밝기 절반)
+        mx.lineWidth = (0.3 + q * 2.2) * b.k; mx.beginPath(); mx.moveTo(a.x, a.y); mx.lineTo(b.x, b.y); mx.stroke();
+      }
+      mx.globalCompositeOperation = light ? 'source-over' : 'lighter';
+      const g = mx.createRadialGradient(m.x, m.y, 0, m.x, m.y, hr); g.addColorStop(0, (light ? 'rgba(90,100,125,' : 'rgba(228,232,242,') + (0.6 * fade).toFixed(3) + ')'); g.addColorStop(0.4, (light ? 'rgba(110,120,145,' : 'rgba(175,185,205,') + (0.28 * fade).toFixed(3) + ')'); g.addColorStop(1, 'rgba(150,165,190,0)');
+      mx.fillStyle = g; mx.beginPath(); mx.arc(m.x, m.y, hr, 0, TAU); mx.fill();
+      for (const s of m.sp) { mx.fillStyle = (light ? 'rgba(100,110,135,' : 'rgba(190,198,215,') + (s.al * 0.4 * fade).toFixed(3) + ')'; mx.beginPath(); mx.arc(s.x, s.y, 0.8 * kk, 0, TAU); mx.fill(); }
+    }
+    mx.globalCompositeOperation = 'source-over';
+  }
+  function bhTick(t) {
+    raf = 0; if (!run) return;
+    const dt = last ? Math.min(50, t - last) : 16; last = t; fit();
+    if (t - snapAt > 300) { prev = cards(); snapAt = t; } // 카드 위치는 스크롤, 배율로 바뀜
+    step(dt); drawHole(t);
+    const T = hole();
+    for (const m of mets) { stepMet(m, dt, T); for (let i = m.sp.length - 1; i >= 0; i--) { const s = m.sp[i]; s.x += s.vx * dt; s.y += s.vy * dt; s.al -= dt * 0.002; if (s.al <= 0) m.sp.splice(i, 1); } }
+    for (let i = mets.length - 1; i >= 0; i--) if (mets[i].done) mets.splice(i, 1);
+    drawMets();
+    if (document.visibilityState !== 'hidden') raf = requestAnimationFrame(bhTick);
+  }
+  function bhWake() { if (run && !raf && !reduce) { last = 0; raf = requestAnimationFrame(bhTick); } }
+  function start() {
+    run = true; light = /vscode-light|vscode-high-contrast-light/.test(document.body.className); fit(); watch(); prev = cards(); snapAt = performance.now();
+    if (reduce) { drawHole(0); return; } bhWake();
+  }
+  function stop() { run = false; if (raf) cancelAnimationFrame(raf); raf = 0; mets.length = 0; if (mo) mo.disconnect(); try { mx.setTransform(1, 0, 0, 1, 0, 0); mx.clearRect(0, 0, mc.width, mc.height); } catch (e) { } }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState !== 'hidden') bhWake(); });
+  window.addEventListener('resize', function () { if (run) fit(); });
+  // 2026-12-04 사용자 지시 '블랙홀로의 유형을 보고 싶음': 검은 원을 누르면 미리 보기 운석(지금 실행 중 카드마다 1개, 카드가 없으면 그 칸 자리에서 3개). 카드는 그대로 둠
+  function inCore(e) { const r = bh.getBoundingClientRect(); return r.width && Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)) <= Math.max(28, CR * 1.25); }
+  function demo() {
+    const m = cards(); let n = 0; m.forEach(function (r) { if (n < 6 && spawn(r)) n++; });
+    if (!n) { const box = $('jvDockRun'); const b = box && box.getBoundingClientRect(); const base = b && b.width ? b : { left: 20, top: 60, width: 320, height: 60 };
+      for (let i = 0; i < 3; i++) spawn({ x: base.left + 20 + i * 60, y: base.top + 10 + i * 6, w: 120, h: 36 }); n = 3; }
+    return n;
+  }
+  bh.title = (typeof KO !== 'undefined' && !KO) ? 'Click: preview meteors' : '누르면 운석 미리 보기';
+  bh.addEventListener('pointermove', function (e) { bh.classList.toggle('hot', !!inCore(e)); });
+  bh.addEventListener('pointerdown', function (e) { if (inCore(e)) { e.stopPropagation(); e.preventDefault(); demo(); } });
+  window.jvBH = { start: start, stop: stop, demo: demo, spawn: function (r) { return spawn(r); }, state: function () { return { run: run, raf: !!raf, mets: mets.length, absorbed: absorbed, dust: dust.length, flare: flare, prev: prev.size, pos: mets.map(function (m) { return [Math.round(m.x), Math.round(m.y), m.ph, Math.round((m.k === undefined ? 1 : m.k) * 100) / 100]; }) }; } };
 }
 
-module.exports = { OBJS, VOICE_WORDS, ALPHA_DEF, parseCmd, css, button, markup, script, client };
+function script() {
+  return 'const JV_OBJS = ' + JSON.stringify(OBJS) + ';\nconst JV_ALPHA = ' + ALPHA_DEF + ';\nconst VOICE_WORDS = ' + JSON.stringify(VOICE_WORDS) + ';\nconst jvParse = ' + parseCmd.toString() + ';\n(' + bhClient.toString() + ')();\n(' + client.toString() + ')();\n';
+}
+
+module.exports = { OBJS, VOICE_WORDS, ALPHA_DEF, parseCmd, css, button, markup, script, client, bhClient };

@@ -3,7 +3,8 @@
   "title": "3화면 원장 재생성 행 비교(사본 뒤 재생성)",
   "started": "2026-12-02 16:10:35",
   "cmd": "python -u tools/Harness/verify/ledger.py <ID> --asis <ID> (run_verify.py:1366, 1557 과 같은 인자)",
-  "method": "ledger.py 와 import 모듈 2개의 P0 기준 커밋 6a9a2775f 판과 지금 판 sha256 비교(code_same_as_p0). 같으면 전 재생성, 후 재생성을 같은 입력(Doc/asisfacts, Doc/tobefacts, Doc/gen)으로 연속 실행해 행 다중집합 비교. 비교 기준 원장은 CheckList 전체 단계가 덧붙인 행이 든 verify_ledger.csv 가 아니라 ledger.py 단독 출력",
+  "method": "판정 = 생성 행 비교만(12-03 변경, 개선안 20261203135609_SELF). Doc/vm_multi_project/p1/gate5_out_20261203.py 가 ledger.py --out 임시 경로로 2회 생성한 행 다중집합 비교(row_diff_total 0 = 통과)와 지금 원장 해시 전후 같음(live_unchanged) 확인. 코드 해시(code_same_as_p0)는 참고 기록이고 판정에 쓰지 않음. 12-02 판정은 ledger.py 와 import 모듈 2개의 P0 기준 커밋 6a9a2775f 판과 지금 판 sha256 비교 뒤 전 재생성, 후 재생성 행 비교였음",
+  "method_changed": "2026-12-03 20:00 · 이유 = ledger.py --out 추가(12-03)로 ledger.py 해시가 ce9e89aa… → 0d578620… 로 바뀌어 code_same_as_p0 가 false 가 됨. 생성 행은 3화면 1357, 2685, 1068행으로 12-02 와 같음",
   "screens": {
     "SCP0005": {
       "original": {
@@ -124,11 +125,15 @@
     }
   },
   "code_same_as_p0": {
+    "judge": false,
+    "note": "참고 기록. 판정은 행 비교(gate5_out_check). ledger.py 기준 해시는 12-03 --out 추가 판으로 갱신함. facts_lockrules.py 는 다른 개선안(20261201181728_SELF_2)이 고치는 중이라 12-02 값 그대로 둠",
     "tools/Harness/verify/ledger.py": {
-      "p0_sha256": "ce9e89aaae5a2ec72d69bb62888305dd9b1287f866088ebf6aafdaba95bbc5cb",
-      "now_sha256": "ce9e89aaae5a2ec72d69bb62888305dd9b1287f866088ebf6aafdaba95bbc5cb",
+      "p0_sha256": "0d578620f1e488cb82ffa5e821afa1d5216826e424da4f17919262af8f69eba0",
+      "now_sha256": "0d578620f1e488cb82ffa5e821afa1d5216826e424da4f17919262af8f69eba0",
       "same": true,
-      "same_ignoring_crlf": true
+      "p0_basis": "2026-12-03 19:58:59 sha256sum, --out 추가 판(커밋 403a1d74e 뒤 작업 트리)",
+      "prev_p0_sha256": "ce9e89aaae5a2ec72d69bb62888305dd9b1287f866088ebf6aafdaba95bbc5cb",
+      "prev_p0_basis": "P0 기준 커밋 6a9a2775f"
     },
     "tools/Harness/verify/asis_variant.py": {
       "p0_sha256": "89b1de23648bf36e07cb4b97bc4f98e1800d7dcb244a2ccdfa2e13498e3fd81e",
@@ -145,6 +150,17 @@
     }
   },
   "ended": "2026-12-02 16:10:55",
+  "gate5_out_check": {
+    "cmd": "python -u Doc/vm_multi_project/p1/gate5_out_20261203.py",
+    "started": "2026-12-03 19:58:33",
+    "ended": "2026-12-03 19:58:58",
+    "rows": {"SCP0005": [1357, 1357], "DMF0042": [2685, 2685], "SSP0014": [1068, 1068]},
+    "exit_all_0": true,
+    "header_same_all": true,
+    "live_unchanged_all": true,
+    "row_diff_total": 0,
+    "pass": true
+  },
   "row_diff_total": 0,
   "restore_ok": true,
   "pass": true,

@@ -1,0 +1,53 @@
+run DMF0005 exit 0 
+run DMF0021 exit 0 
+run DMF0042 exit 0 
+run DMF0044 exit 0 
+DMF0044 rows 22 -> 22 changed 5
+  EditButton 346 DMF0044_Sales_Reports
+    B: !(COL(EDIT_FLAG)=="Y") && (COL(MEASURE)~"RTF" || COL(MEASURE)=="Business_Plan") && COL(DIVISION_ID)=="40"
+    A: !(COL(EDIT_FLAG)=="Y") && !(COL(MEASURE)=="LOC") && (COL(MEASURE)~"RTF" || COL(MEASURE)=="Business_Plan") && COL(DIVISION_ID)=="40"
+  EditButton 350 DMF0044_Sales_Reports
+    B: !(COL(EDIT_FLAG)=="Y") && (COL(MEASURE)~"RTF" || COL(MEASURE)=="Business_Plan") && !(COL(DIVISION_ID)=="40")
+    A: !(COL(EDIT_FLAG)=="Y") && !(COL(MEASURE)=="LOC") && (COL(MEASURE)~"RTF" || COL(MEASURE)=="Business_Plan") && !(COL(DIVISION_ID)=="40")
+  EditButton 358 DMF0044_Sales_Reports
+    B: !(COL(EDIT_FLAG)=="Y") && (!(COL(MEASURE)~"RTF" || COL(MEASURE)=="Business_Plan")) && COL(DIVISION_ID)=="40"
+    A: !(COL(EDIT_FLAG)=="Y") && !(COL(MEASURE)=="LOC") && (!(COL(MEASURE)~"RTF" || COL(MEASURE)=="Business_Plan")) && COL(DIVISION_ID)=="40"
+  EditButton 359 DMF0044_Sales_Reports
+    B: !(COL(EDIT_FLAG)=="Y") && (!(COL(MEASURE)~"RTF" || COL(MEASURE)=="Business_Plan")) && COL(DIVISION_ID)=="40" && RAW(루프 칸 범위 근사)
+    A: !(COL(EDIT_FLAG)=="Y") && !(COL(MEASURE)=="LOC") && (!(COL(MEASURE)~"RTF" || COL(MEASURE)=="Business_Plan")) && COL(DIVISION_ID)=="40" && RAW(루프 칸 범위 근사)
+  EditButton 363 DMF0044_Sales_Reports
+    B: !(COL(EDIT_FLAG)=="Y") && (!(COL(MEASURE)~"RTF" || COL(MEASURE)=="Business_Plan")) && !(COL(DIVISION_ID)=="40")
+    A: !(COL(EDIT_FLAG)=="Y") && !(COL(MEASURE)=="LOC") && (!(COL(MEASURE)~"RTF" || COL(MEASURE)=="Business_Plan")) && !(COL(DIVISION_ID)=="40")
+DMF0005 rows 190 -> 190 changed 1
+  EditButton 806 DMF0005_SaleSite_PjtModelMapping
+    B: !(COL(EDIT_FLAG)=="Y") && COL(CRUD_TYPE)==""
+    A: !(COL(EDIT_FLAG)=="Y") && COL(CRUD_TYPE)=="" && !(COL(DIVISION_ID)=="40" && COL(EDIT_FLAG3)=="Y")
+DMF0042 rows 216 -> 216 changed 30
+  InsertRow 1410 DMF0042_3_BizPlan
+    B: (!(RAW(sMeasure == "BizPlanPrice_Cur") || RAW(sMeasure == "SalesAmt_CUR") || RAW(sMeasure == "SalesAmt_KRW") || RAW(sMeasure == "SalesAmt_USD"))) && SRCH(cboBucketType)=="MONTHLY"
+    A: (!(RAW(sMeasure == "BizPlanPrice_Cur") || RAW(sMeasure == "SalesAmt_CUR") || RAW(sMeasure == "SalesAmt_KRW") || RAW(sMeasure == "SalesAmt_USD"))) && SRCH(cboBucketType)=="MONTHLY" && !(SELF~"^M_")
+  InsertRow 1446 DMF0042_3_BizPlan
+    B: (!(RAW(sMeasure == "BizPlanPrice_Cur") || RAW(sMeasure == "SalesAmt_CUR") || RAW(sMeasure == "SalesAmt_KRW") || RAW(sMeasure == "SalesAmt_USD"))) && SRCH(cboBucketType)=="YEARLY"
+    A: (!(RAW(sMeasure == "BizPlanPrice_Cur") || RAW(sMeasure == "SalesAmt_CUR") || RAW(sMeasure == "SalesAmt_KRW") || RAW(sMeasure == "SalesAmt_USD"))) && !(SRCH(cboBucketType)=="MONTHLY") && !(SRCH(cboBucketType)=="QUARTERLY") && SRCH(cboBucketType)=="YEARLY" && !(SELF~"^Y_")
+  InsertRow 1470 DMF0042_3_BizPlan
+    B: (!(RAW(sMeasure == "BizPlanPrice_Cur") || RAW(sMeasure == "SalesAmt_CUR") || RAW(sMeasure == "SalesAmt_KRW") || RAW(sMeasure == "SalesAmt_USD"))) && RAW(iCol >= siMain.GetColumnIndex(DefColumns.MEASURE) + 1)
+    A: (!(RAW(sMeasure == "BizPlanPrice_Cur") || RAW(sMeasure == "SalesAmt_CUR") || RAW(sMeasure == "SalesAmt_KRW") || RAW(sMeasure == "SalesAmt_USD"))) && RAW(iCol >= siMain.GetColumnIndex(DefColumns.MEASURE) + 1) && RAW(iThisYear > iValue)
+  InsertRow 1346 DMF0042_1_BizPlan
+    B: (!(RAW(sMeasure == "KRW") || RAW(sMeasure == "USD") || RAW(sMeasure == "SalesAmt_KRW") || RAW(sMeasure == "SalesAmt_USD") || RAW(sMeasure == "SalesAmt_LOC") || RAW(sMeasure == "CAR_QTY"))) && SRCH(cboBucketType)=="MONTHLY"
+    A: (!(RAW(sMeasure == "KRW") || RAW(sMeasure == "USD") || RAW(sMeasure == "SalesAmt_KRW") || RAW(sMeasure == "SalesAmt_USD") || RAW(sMeasure == "SalesAmt_LOC") || RAW(sMeasure == "CAR_QTY"))) && SRCH(cboBucketType)=="MONTHLY" && !(SELF~"^M_")
+  InsertRow 1406 DMF0042_1_BizPlan
+    B: (!(RAW(sMeasure == "KRW") || RAW(sMeasure == "USD") || RAW(sMeasure == "SalesAmt_KRW") || RAW(sMeasure == "SalesAmt_USD") || RAW(sMeasure == "SalesAmt_LOC") || RAW(sMeasure == "CAR_QTY"))) && RAW(iCol >= siMain.GetColumnIndex(DefColumns.MEASURE) + 1)
+    A: (!(RAW(sMeasure == "KRW") || RAW(sMeasure == "USD") || RAW(sMeasure == "SalesAmt_KRW") || RAW(sMeasure == "SalesAmt_USD") || RAW(sMeasure == "SalesAmt_LOC") || RAW(sMeasure == "CAR_QTY"))) && RAW(iCol >= siMain.GetColumnIndex(DefColumns.MEASURE) + 1) && RAW(iThisYear > iValue)
+  InsertRow 1346 DMF0042_BizPlan
+    B: TRUE
+    A: TRUE
+  InsertRow 1409 DMF0042_BizPlan
+    B: (!(RAW(sMeasure == "KRW") || RAW(sMeasure == "USD") || RAW(sMeasure == "SalesAmt_KRW") || RAW(sMeasure == "SalesAmt_USD") || RAW(sMeasure == "SalesAmt_LOC") || RAW(sMeasure == "CAR_QTY"))) && SRCH(cboBucketType)=="MONTHLY"
+    A: (!(RAW(sMeasure == "KRW") || RAW(sMeasure == "USD") || RAW(sMeasure == "SalesAmt_KRW") || RAW(sMeasure == "SalesAmt_USD") || RAW(sMeasure == "SalesAmt_LOC") || RAW(sMeasure == "CAR_QTY"))) && SRCH(cboBucketType)=="MONTHLY" && !(SELF~"^M_")
+  InsertRow 1469 DMF0042_BizPlan
+    B: (!(RAW(sMeasure == "KRW") || RAW(sMeasure == "USD") || RAW(sMeasure == "SalesAmt_KRW") || RAW(sMeasure == "SalesAmt_USD") || RAW(sMeasure == "SalesAmt_LOC") || RAW(sMeasure == "CAR_QTY"))) && RAW(iCol >= siMain.GetColumnIndex(DefColumns.MEASURE) + 1)
+    A: (!(RAW(sMeasure == "KRW") || RAW(sMeasure == "USD") || RAW(sMeasure == "SalesAmt_KRW") || RAW(sMeasure == "SalesAmt_USD") || RAW(sMeasure == "SalesAmt_LOC") || RAW(sMeasure == "CAR_QTY"))) && RAW(iCol >= siMain.GetColumnIndex(DefColumns.MEASURE) + 1) && RAW(iThisYear > iValue)
+DMF0021 rows 109 -> 109 changed 10
+  EditButton 1096 DMF0021_SalesPlan
+    B: (SRCH(cboBucketType)=="WEEKLY" || SRCH(cboBucketType)=="MONTHLY") && RAW(i_EditStartCol > 0) && COL(SALES_PLAN_ADJUST_YN)=="N_Y" && ((COL(MEASURE)=="SalesAmt_LOC" && RAW(bEDIT_AUTH_SalesAmt_LOC) && COL(FCST_TYPE)=="ETC") || COL(MEASURE)=="Catch_Up" || (COL(MEASURE)~"^[Rr][Tt][Ff]_[Ss][Yy][Ss]_[Rr][Pp]$" && RAW(bEDIT_AUTH_RTF_SYS_RP))) && (RAW(sValue.IndexOf("W_") == 0) || RAW(sValue.IndexOf("M_") == 0)) && (((COL(DIVISION_ID)=="40" || DIV[0:2]=="81") && ((COL(MEASURE)=="SalesAmt_LOC" && RAW(bEDIT_AUTH_SalesAmt_LOC)) || (COL(MEASURE)~"^[Rr][Tt][Ff]_[Ss][Yy][Ss]_[Rr][Pp]$" && RAW(bEDIT_AUTH_RTF_SYS_RP)))) || ((COL(DIVISION_ID)!="40" || DIV[0:2]=="81") && COL(MEASURE)=="SalesAmt_LOC" && RAW(bEDIT_AUTH_SalesAmt_LOC))) && ((SRCH(cboBucketType)=="WEEKLY" && RAW(sValue.IndexOf("W_") == 0)) || (SRCH(cboBucketType)=="MONTHLY" && RAW(sValue.IndexOf("M_") == 0))) && RAW(루프 칸 범위 근사)
+    A: FALSE && RAW(루프 칸 범위 근사)

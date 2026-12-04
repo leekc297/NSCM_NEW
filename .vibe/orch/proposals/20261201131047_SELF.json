@@ -3,7 +3,7 @@
   "at": "2026-12-01T13:10:47+09:00",
   "ms": 1796098247693,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/analysis/ssp_it_precheck/gen_sql_files.py|기존vq중n만읽어scnrowspy시나리오가가리키는vqn",
   "title": "사용자 지시 R330 같은 문제: tools/Analysis/ssp_it_precheck/gen_sql_files.py:18 기존 VQ 중 27, 31만 읽어, scn_rows.py 시나리오가 가리키는 VQ-01, 17, 18, 19, 22, 23, 24, 25, 26, 29, 30(1",
   "evidence": "규칙 R330 \"점검 항목이 쿼리 번호(VQ-29, 30, 31 등)로 가리키는 쿼리는 그 항목용 쿼리 파일에 빠짐없이 넣고, 쿼리마다 단독으로 실행할 수 있게 나누어 머리 주석에 항목 번호, 실행 시점, 바꿀 조건값 1줄을 적음\" (원래 지시 2026-12-01 10:34 \"통합테스트 사전점검 의 14. 통합테스트 전 원본 데이터 저장에 대한 쿼리를 다시 제공해주세요. 29, 30, 31 로 되어 잇는데, 별도 쿼리로 제공해주세요.\") · tools/Analysis/ssp_it_precheck/gen_sql_files.py:18 v9 = [[q.cell(r, c).value for c in range(1, 7)] for r in range(2, 34) if q.cell(r, 1).value in ('VQ-27', 'VQ-31')]",
@@ -18,7 +18,80 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T12:36:26+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T12:37:08+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:33:42), 정의 정합 통과 · 백업 태그 20261203_self1236"
+    },
+    {
+      "at": "2026-12-03T12:37:12+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 12:41:18",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-03T12:49:26+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03 12:49:27",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261203124926_SELF, 20261203124927_SELF"
+    },
+    {
+      "at": "2026-12-03T12:49:27+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js (node tools/VibeManager/test/run_all.js 미실행. 묶음 지시 '전체 시험은 실행)"
+    },
+    {
+      "at": "2026-12-03T12:49:27+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 반영 전 2026-12-03 12:38:21 python -u gen_sql_files.py 20261201 V10.xlsx scn.json(scn_rows.py 20261201 로 생성) <tmp> --no-db: 'ORACLE 863줄 · 금지 형태 0', 'MSSQL 431줄', '일괄실행 쿼리 27 · PROMPT 27 · SPOOL 27 · 원문 불일치 0', 수행시간 조회 142줄/118줄 빠진 프로그램 0 → 반영 뒤 12:40:15 같은 명령: 'ORACLE 1237줄 · 금지 형태 0', 'MSSQL 457줄 · 금 · 변경 22개 파일 · 대상 목록 밖 변경 13개: Doc/PERF_점검/UI/DMF0045/_statements.json, Doc/_doc_style/make_docs.py.style.csv, Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1238.sql, Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1238_일괄.sql, Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1240.sql, Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1240_일괄.sql",
+      "log": ".vibe\\logs\\2026-12-03T12-37-12_20261201131047SELF_claude_orch.log",
+      "sec": 240,
+      "costUsd": 1.9750154999999996,
+      "files": [
+        "Doc/PERF_점검/UI/DMF0045/_statements.json",
+        "Doc/_doc_style/make_docs.py.style.csv",
+        "tools/Analysis/lookup_migrate/lookup_migrate.py",
+        "tools/Analysis/perf_check/perf_check.py",
+        "tools/Analysis/ssp_batch_vt/dedup.py",
+        "tools/Analysis/ssp_it_precheck/apply_all.ps1",
+        "tools/Analysis/ssp_it_precheck/gen_sql_files.py",
+        "tools/Docs/make_docs.py",
+        "tools/Docs/ops_manual.py",
+        "Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1238.sql",
+        "Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1238_일괄.sql",
+        "Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1240.sql",
+        "Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1240_일괄.sql",
+        "tools/Analysis/ssp_it_precheck/_tmp_verify_20261203/apply_pre.ps1",
+        "tools/Analysis/ssp_it_precheck/_tmp_verify_20261203/make.py",
+        "tools/Analysis/ssp_it_precheck/_tmp_verify_20261203/prep.ps1",
+        "tools/Analysis/ssp_it_precheck/_tmp_verify_20261203/scn.json",
+        "tools/Analysis/ssp_it_precheck/_tmp_verify_20261203/vq.json",
+        "tools/Analysis/ssp_it_precheck/_tmp_verify_20261203/wb_a5.xlsx",
+        "tools/Analysis/ssp_it_precheck/_tmp_verify_20261203/wb_b5.xlsx",
+        "tools/Analysis/ssp_it_precheck/_tmp_verify_20261203/wb_b7.xlsx",
+        "tools/Analysis/ssp_it_precheck/_tmp_verify_20261203/wb_x.xlsx"
+      ]
+    },
+    {
+      "at": "2026-12-03T12:57:28+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-03T12:49:17+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
   "plain": {
     "what": "점검 항목이 쿼리 번호(VQ-29, 30, 31 등)로 가리키는 쿼리는 그 항목용 쿼리 파일에 빠짐없이 넣고, 쿼리마다 단독으로 실행할 수 있게 나누어 머리 주석에 항목 번호, 실행 시점, 바꿀 조건값 1줄을 적음 규칙을 tools/Analysis/ssp_it_precheck/gen_sql_files.py 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -28,5 +101,84 @@
   "check": "S13",
   "selfKey": "S13|R330|tools/Analysis/ssp_it_precheck/gen_sql_files.py",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796268965278,
+  "autoFp": "f2ac4d0565",
+  "applyStartMs": 1796269032176,
+  "aiEndMs": 1796269272827,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "node tools/VibeManager/test/run_all.js 미실행. 묶음 지시 '전체 시험은 실행하지 않는다, 마지막 안 뒤 VMO 게이트가 1회 실행'에 따름. t_webview_syntax.js 는 웹뷰 파일이 아니라 해당 없음(대상 = .py). 대신 고친 파일 자기 시험 실행: python -m py_compile gen_sql_files",
+      "status": "closed",
+      "at": "2026-12-03T12:41:18+09:00",
+      "closedAt": "2026-12-03T12:57:28+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-03T12:49:17+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-03T12:41:18+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261203_self1236",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796269766310,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "node tools/VibeManager/test/run_all.js 미실행. 묶음 지시 '전체 시험은 실행하지 않는다, 마지막 안 뒤 VMO 게이트가 1회 실행'에 따름. t_webview_syntax.js 는 웹뷰 파일이 아니라 해당 없음(대상 = .py). 대신 고친 파일 자기 시험 실행: python -m py_compile gen_sql_files.py → compile_ok, 생성 시험 --no-db rc 0(아래 verify_result)"
+      }
+    ],
+    "changed_files": [
+      "tools/Analysis/ssp_it_precheck/gen_sql_files.py"
+    ],
+    "verify_result": "반영 전 2026-12-03 12:38:21 python -u gen_sql_files.py 20261201 V10.xlsx scn.json(scn_rows.py 20261201 로 생성) <tmp> --no-db: 'ORACLE 863줄 · 금지 형태 0', 'MSSQL 431줄', '일괄실행 쿼리 27 · PROMPT 27 · SPOOL 27 · 원문 불일치 0', 수행시간 조회 142줄/118줄 빠진 프로그램 0 → 반영 뒤 12:40:15 같은 명령: 'ORACLE 1237줄 · 금지 형태 0', 'MSSQL 457줄 · 금지 형태 0', '실행명령 338줄 · 금지 형태 0'(전과 같음), '항목별 단독 파일 88개 · 항목 참조 VQ 38 · 생성 블록에 없는 VQ 0 · 금지 형태 0', '일괄실행 쿼리 38 · PROMPT 38 · SPOOL 38 · SPOOL OFF 38 · 원문 불일치 0 · 2499 초과 줄 0', '실행 블록 20 · 블록 안 빈 줄 0', 수행시간 조회 142줄/118줄 빠진 프로그램 0(전과 같음). 출력 확인: No14_VQ-29 단독 파일 머리 '실행 시점 : No 1 ~ No 13 완료, 산출 실행 전', '바꿀 값 : 맨 위 WITH PRM 줄의 P_FROM_YYYYMMDD(출하일 시작) = 20261201'. VQ-22 'YYYY-MM-DD HH24:MI' 문자열 보존(바인드로 바뀌지 않음). py_compile compile_ok. run_all.js 미실행(묶음 지시).",
+    "note": "변경: v9 를 사전점검 항목이 가리키는 시트 VQ 전부로 바꿈(종전 VQ-27·31 → VQ-01,17,18,19,22,23,24,25,26,27,29,30,31). AS-IS 쿼리가 없는 번호는 MSSQL '-'(종전 dbeaver.build 154줄 KeyError 경로를 쓰지 않고 gen_sql_files.py 안에서 행 생성, VQ-27·31 행 문구·SQL 은 종전과 같음). 계획 시작일 기본값 VQ-18/19/23/26 = 시험일, VQ-24/25 = 시험일-1, PROGRAM_NAME 기본 PR_SSP_ANL_SHIP_PLAN_40 과 설명을 dbeaver 모듈 사전에 setdefault 로 채움. 문자열 안 콜론(HH24:MI)은 바인드로 읽지 않게 가렸다 되돌림. 쿼리 파일 금지 형태 검사는 문자열 안 내용을 제외(수행시간 조회 검사와 같은 방식). use 에 선행조건(r[6])을 담아 쿼리 머리에 '실행 시점', '바꿀 값' 줄 추가. 쿼리 2개 이상을 가리키는 항목은 <출력>/SSP_사전점검_항목별_쿼리_<시험일>/ 에 VQ별 단독 파일(Oracle, AS-IS 쿼리 있으면 MSSQL) 작성. 참조 번호가 생성 블록에 없으면 sys.exit 로 중단. 기존 블록의 PRM 줄과 끝 구분자 유지. dbeaver.py 는 targets 밖이라 고치지 않음. --no-db 생략 시 DB 검증(ZIOUI1 실행·AS-IS 문법)은 이번에 실행하지 않음(사내 DB 접속 필요, 반영 뒤 확인 대상). 임시 출력 폴더(.vibe/orch/tmp_131047)는 시험 뒤 삭제.",
+    "followups": [
+      {
+        "title": "dbeaver.build 가 ASIS 에 없는 v9 번호에서 KeyError, 시트 쿼리 계획 시작일·PROGRAM_NAME 기본값 정의 없음",
+        "evidence": "tools/Analysis/ssp_it_precheck/dbeaver.py:154 mssql(i, ASIS[i][0]) 무조건 호출, :15 PLAN_OFFSET 에 VQ-18,19,23~26 없음, :13 DESC·:16 BASE_FIXED 에 PROGRAM_NAME 없음. 이번에는 gen_sql_files.py 가 setdefault 와 자체 행 생성으로 우회함",
+        "targets": [
+          "tools/Analysis/ssp_it_precheck/dbeaver.py",
+          "tools/Analysis/ssp_it_precheck/gen_sql_files.py"
+        ],
+        "before_after": "dbeaver.py 154줄: i in ASIS 일 때만 mssql, 아니면 '-'. PLAN_OFFSET 에 VQ-18:0, 19:0, 23:0, 24:1, 25:1, 26:0 추가. DESC·BASE_FIXED 에 PROGRAM_NAME 추가. 문자열 안 콜론을 바인드로 읽지 않게 oracle() rx 앞에서 가림. 그 뒤 gen_sql_files.py 의 우회 코드(setdefault, _lit_mask, 자체 v9 행 생성)를 D.build(v9) 로 되돌림",
+        "verify": "python -u gen_sql_files.py 20261201 V10.xlsx scn.json <out> --no-db. 지금 값 = 'ORACLE 1237줄', '일괄실행 쿼리 38', '생성 블록에 없는 VQ 0'. 기대값 = 같은 출력(생성 시각 줄 제외 파일 내용 같음). python dbeaver_test.py 반영 전 미측정",
+        "rollback": "dbeaver.py.bak_<날짜>_self<시각>",
+        "impact": "fix"
+      },
+      {
+        "title": "사전점검 No 2 선행조건 첫 줄이 실측 기록이라 '실행 시점' 주석에 실측 문구가 들어감",
+        "evidence": "tools/Analysis/ssp_it_precheck/scn_rows.py:44 선행조건 = '2026-11-23 14:10 ZIOUI1 실측 : 일 계획 ID 최신 ...' (실행 조건 줄 없음). 생성 결과 VQ-18 머리 '-- 실행 시점 : No 2 2026-11-23 14:10 ZIOUI1 실측 ...'",
+        "targets": [
+          "tools/Analysis/ssp_it_precheck/scn_rows.py"
+        ],
+        "before_after": "No 2 선행조건 첫 줄에 실행 조건(예: 'No 1 완료')을 넣고 실측 기록은 둘째 줄로",
+        "verify": "gen_sql_files.py --no-db 뒤 검증쿼리 Oracle 파일 [VQ-18] 머리 '실행 시점' 줄. 지금 값 = 실측 문구. 기대값 = 실행 조건 문구",
+        "rollback": "scn_rows.py.bak_<날짜>_self<시각>",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261201131047_SELF"
 }

@@ -1,0 +1,29 @@
+{
+  "id": "20261204095115_SELF",
+  "at": "2026-12-04T09:51:15+09:00",
+  "ms": 1796345475995,
+  "source": "self",
+  "status": "pending",
+  "sig": "mssql 팩 조회문 인자 자리 표기 pymssql 대응",
+  "title": "mssql 팩 조회문 인자 자리 표기 pymssql 대응",
+  "evidence": "tools/DbConn/dbconn.py:111-114 pyodbc 가 없으면 pymssql 로 접속함. contract.py listObjects, spSource 는 '?' 인자 자리를 씀(pymssql 은 %s)",
+  "targets": [
+    "tools/packs/asis-db/mssql/contract.py"
+  ],
+  "before_after": "전: '?' 고정. 후: 연결 모듈이 pymssql 이면 %s 로 바꿔 보냄",
+  "verify": "pyodbc 를 빼고 pymssql 로 접속한 상태에서 listObjects(conn,'SP','UP_%') 1건 이상 반환 확인. 반영 전 미측정",
+  "rollback": "contract.py _select 변경 줄 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204080742_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796352969906,
+  "batchWait": "B20261202_110738xxxx",
+  "waitNote": "BATCH JOB B20261202_110738xxxx 마무리 뒤 일괄 진행"
+}

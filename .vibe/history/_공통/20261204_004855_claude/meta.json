@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-04T00:48:55+09:00",
+  "end": "2026-12-04T00:56:59+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "남긴 작업이 있는 경우에는 프롬프트에 남긴항목에 대한 진행을 할 수 있도록 권장메세지를 먼저 보여주고 화살표나 텝을 하면 프롬프트 입력되도록 해주세요.\n남은 항목인 VS Code 실제 탭에서 '✔ ' 표시 확인 도 진행해주세요",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-04T00-48-55_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

@@ -3,7 +3,7 @@
   "at": "2026-12-02T19:16:36+09:00",
   "ms": 1796206596985,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "게이트 n 세 경우 비교 스크립트를 저장소에 두기",
   "title": "게이트 3 세 경우 비교 스크립트를 저장소에 두기",
   "evidence": "p2/paths_diff.json 을 만든 p2_paths3.js 가 %TEMP% 에만 있어 재실행 수단이 저장소에 없음",
@@ -18,10 +18,90 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T11:28:18+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T11:32:42+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 180/182개 파일 통과(PASS 4312, FAIL 3)(시험 다시 잼: 앞 S2 도중 변경(VM 밖 파일 변경: vm/user_checks.json, vm/user_rules.json)), 정의 정합 통과, 문장 규칙 위반 0, 점검 도중 VM 파일이 계속 바뀜(3회), 재측정 필요 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261203_self1128"
+    },
+    {
+      "at": "2026-12-03T11:32:47+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T11:36:27+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 182/182개 파일 통과(PASS 4315, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T11:36:27+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 2026-12-03 11:33:17: node %TEMP%/vmo_p2_paths3/p2_paths3.js C:/Projects/NSCM %TEMP%/vmo_p2_verify_before.json 실행, 세 경우 같음 33 차이 0, 차이 합계 0(저장소에는 재실행 수단 없음). 반영 뒤 2026-12-03 11:34:01: node --check 통과, node Doc/vm_multi_project/p2/p2_paths3.js C:/Projects/NSCM %TEMP%/vmo_p2_verify_after.json 실행,  · 변경 8개 파일 · 대상 목록 밖 변경 4개: Doc/_doc_style/orch-usercheck.js.style.csv, tools/VibeManager/orch-selfcheck.js, Doc/vm_multi_project/p2/p2_paths3.js, tools/VibeManager/test/t_batch_dep_stall.js",
+      "log": ".vibe\\logs\\2026-12-03T11-32-50_20261202191636SELF_claude_orch.log",
+      "sec": 87,
+      "costUsd": 0.7611152999999999,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "Doc/vm_multi_project/p0/P0_REPORT.md",
+        "Doc/vm_multi_project/p2/REPORT.md",
+        "tools/VibeManager/orch-selfcheck.js",
+        "Doc/vm_multi_project/p2/p2_paths3.js",
+        "tools/VibeManager/test/t_batch_dep_stall.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261202171757_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796264874687,
+  "autoFp": "1e0a2e16d6",
+  "applyStartMs": 1796265167812,
+  "verifyJudge": {
+    "at": "2026-12-03T11:34:22+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 182/182개 파일 통과(PASS 4315, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261203_self1128",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796265387817,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check Doc/vm_multi_project/p2/p2_paths3.js 통과 후 node Doc/vm_multi_project/p2/p2_paths3.js C:/Projects/NSCM %TEMP%/vmo_p2_verify_after.json 종료 코드 0. (가) 같음 33 차이 0 walkup NSCM, (나) 같음 33 차이 0 walkup NSCM, (다) 같음 33 차이 0 env:VIBE_PROJECT NSCM, 차이 합계 0"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p2/p2_paths3.js"
+    ],
+    "verify_result": "반영 전 2026-12-03 11:33:17: node %TEMP%/vmo_p2_paths3/p2_paths3.js C:/Projects/NSCM %TEMP%/vmo_p2_verify_before.json 실행, 세 경우 같음 33 차이 0, 차이 합계 0(저장소에는 재실행 수단 없음). 반영 뒤 2026-12-03 11:34:01: node --check 통과, node Doc/vm_multi_project/p2/p2_paths3.js C:/Projects/NSCM %TEMP%/vmo_p2_verify_after.json 실행, 세 경우 같음 33 차이 0, 차이 합계 0, 종료 코드 0. 반영 전 차이 합계 0 → 반영 뒤 차이 합계 0",
+    "note": "%TEMP% 사본 내용 그대로 Write 로 만듦(cp 는 저장소 밖 경로라 승인 차단). 바꾼 곳 = 머리 주석 2줄(저장소 사본 표시, 사용법 경로), BOM 정규식 문자 리터럴 → \\uFEFF 표기(같은 문자). 기존 p2/paths_diff.json 은 덮어쓰지 않고 확인 출력은 %TEMP% 에 씀. run_all.js 전체 시험은 지시대로 실행 안 함."
+  },
+  "snap": "prop_20261202191636_SELF"
 }

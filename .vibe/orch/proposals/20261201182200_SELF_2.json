@@ -3,7 +3,7 @@
   "at": "2026-12-01T18:22:00+09:00",
   "ms": 1796116920907,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "prereq.py 가 띄운 asisfacts run.psn 을 도중에 중지하면 doc/asisfacts 가 섞이는 것을 막음",
   "title": "prereq.py 가 띄운 AsisFacts run.ps1 을 도중에 중지하면 Doc/asisfacts 가 섞이는 것을 막음",
   "evidence": "2026-11-30 14:39:29 prereq.py:225 가 run.ps1 을 Doc/asisfacts 에 직접 쓰게 실행, 14:55:02 VMO 중지(events.jsonl 10234행) 뒤 INPUT_MIXED 13. orch-longrun.js 는 임시 폴더 실행 뒤 exit 0 일 때만 교체하지만 prereq.py 경로는 원본 폴더에 직접 씀",
@@ -18,10 +18,121 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T15:04:15+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T15:06:27+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 188/188개 파일 통과(PASS 4460, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 15:03:54), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1504"
+    },
+    {
+      "at": "2026-12-03T15:06:32+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T15:14:55+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4462, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T15:14:55+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 15:08:15 반영 전: prereq.py --selftest 17건 PASS, facts_scan.py INPUT_MIXED 0. 15:09:36~15:09:38 반영 뒤: py_compile COMPILE_OK, prereq.py --selftest 20건 PASS 'ALL PASS'(도중 중지 표본 INPUT_MIXED 0, exit 0 교체 INPUT_MIXED 0, 종전 직접 쓰기 표본 INPUT_MIXED 5), facts_scan.py 'INPUT_MIXED 0 · INPUT_STALE 0 · IN · 변경 38개 파일 · 대상 목록 밖 변경 19개: Doc/asisfacts/screens/DMF0020/edit_expect.csv, Doc/asisfacts/screens/DMF0020/lock_rules.csv, Doc/verify/_vq/INDEX.csv, tools/Harness/gate_baseline.tsv, Doc/PERF_점검/UI/SSP0045/UI_구간점검_SSP0045_20261203_1459.sql, _artifacts/_diagnostics/SSP0045_PERF_20261203/20_build_section_check.py",
+      "log": ".vibe\\logs\\2026-12-03T15-06-35_20261201182200SELF2_claude_orch.log",
+      "sec": 212,
+      "costUsd": 1.2181516,
+      "files": [
+        "Doc/asisfacts/screens/DMF0020/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+        "Doc/verify/_vq/INDEX.csv",
+        "Doc/vm_multi_project/p0/asset_class.csv",
+        "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv",
+        "Doc/vm_multi_project/p3/nscm_values.json",
+        "Doc/vm_multi_project/p3/placeholders.csv",
+        "tools/E2E/lib/condeval.selftest.js",
+        "tools/E2E/lib/condeval.ts",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/verify/facts_lockrules.py",
+        "tools/Harness/verify/prereq.py",
+        "tools/Harness/verify/session_work_scan.py",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/test/t_perf_job.js",
+        "Doc/PERF_점검/UI/SSP0045/UI_구간점검_SSP0045_20261203_1459.sql",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/20_build_section_check.py",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/21_run/_k7.sql",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/21_run/_r7.sql",
+        "_artifacts/_diagnostics/SWS_20261203080605/out_run.txt",
+        "_artifacts/_diagnostics/SWS_20261203080605/repro.py",
+        "_artifacts/_diagnostics/recursig_20261202165932/t1.txt",
+        "_artifacts/_diagnostics/recursig_20261202165932/t2.txt",
+        "_artifacts/_diagnostics/recursig_20261202165932/v1_after.txt",
+        "_artifacts/_diagnostics/recursig_20261202165932/v1_recur.js",
+        "_artifacts/_diagnostics/self_20261203123302/after.json",
+        "_artifacts/_diagnostics/self_20261203123302/apply.py",
+        "_artifacts/_diagnostics/self_20261203123302/inspect.py",
+        "_artifacts/_diagnostics/self_20261203123302/rt_build.py",
+        "_artifacts/_diagnostics/self_20261203123302/rt_cmp.py",
+        "_artifacts/_diagnostics/vmo_1830/dbg.py",
+        "_artifacts/_diagnostics/vmo_1830/v1_after.txt",
+        "_artifacts/_diagnostics/vmo_1830/v1_before.txt",
+        "_artifacts/_diagnostics/vmo_1830/v2_after.txt",
+        "_artifacts/_diagnostics/vmo_1830/v2_before.txt",
+        "_artifacts/_diagnostics/vmo_1830/v3_after.txt",
+        "_artifacts/_diagnostics/vmo_1830/v3_before.txt",
+        "tools/VibeManager/test/t_harness_ps1_parse.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261130210934_SELF",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261201182200_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796277849735,
+  "autoFp": "70ee397d5c",
+  "applyStartMs": 1796277992545,
+  "aiEndMs": 1796278207221,
+  "verifyJudge": {
+    "at": "2026-12-03T15:10:13+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4462, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1504",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796278495452,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/prereq.py --selftest: 반영 전 17건 PASS(중지 표본 없음) → 반영 뒤 20건 PASS, ALL PASS. 새 표본 '[PASS] 도중 중지 = 원본 그대로 · INPUT_MIXED 0(기대 0) · rc -1 · 임시 outDir True', '[PASS] exit 0 = 교체 · INPUT_MIXED 0(기대 0) · 임시 폴더 결과 15개 파일 교체', '[PASS] 표본 확인: 종전 방식(원본 직접 쓰기 중지) = INPUT_MIXED 5(기대 5)'. 실제 facts_scan.py --out <임시>: 반영 전 INPUT_MIXED 0 · INPUT_STALE 0 → 반영 뒤 INPUT_MIXED 0 · INPUT_STALE 0 · INPUT_ORDER 0"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/prereq.py"
+    ],
+    "verify_result": "2026-12-03 15:08:15 반영 전: prereq.py --selftest 17건 PASS, facts_scan.py INPUT_MIXED 0. 15:09:36~15:09:38 반영 뒤: py_compile COMPILE_OK, prereq.py --selftest 20건 PASS 'ALL PASS'(도중 중지 표본 INPUT_MIXED 0, exit 0 교체 INPUT_MIXED 0, 종전 직접 쓰기 표본 INPUT_MIXED 5), facts_scan.py 'INPUT_MIXED 0 · INPUT_STALE 0 · INPUT_ORDER 0', 남은 임시 폴더 prereq_asisfacts_* 0개",
+    "note": "prereq.py 파서 전체 실행 호출을 run_asisfacts_isolated(_skip) 로 바꿈. 임시 폴더(%TEMP%/prereq_asisfacts_*)에 AsisFacts 를 복사하고(-SkipBuild 때 _bin 포함) asisfacts.json outDir 을 임시 out 으로 바꾼 뒤 Doc/asisfacts/db 를 연결(mklink /J)함. exit 0 이고 endpoint_usage.csv·screens 가 있을 때만 교체함. endpoint_usage.csv 를 마지막에 옮기고, 실패하면 옮긴 파일을 되돌린 뒤 임시 폴더를 남김. 실행 중 원본 endpoint_usage.csv 시각이 바뀌면 교체하지 않음. 실제 run.ps1 전체 실행(30분 넘음)과 db 연결 생성·삭제 부분은 실행하지 않음. 전체 시험(run_all.js, engine_selfcheck.py)은 지시대로 실행하지 않음. 걸린 시간 15:07~15:10 약 3분, 가장 오래 걸린 단계 facts_scan.py 2회."
+  },
+  "snap": "prop_20261201182200_SELF_2"
 }

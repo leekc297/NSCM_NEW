@@ -1,0 +1,29 @@
+{
+  "id": "20261204091010_INC",
+  "at": "2026-12-04T09:10:10+09:00",
+  "ms": 1796343010106,
+  "source": "incident",
+  "status": "pending",
+  "sig": "sn 재발 판정 사건 조치에서 나온 추가 항목 안은 원래 사건의 재발로 세지 않음",
+  "title": "S8 재발 판정: 사건 조치에서 나온 추가 항목 안은 원래 사건의 재발로 세지 않음",
+  "evidence": "orch-batch.js:616 imp.add(..., { incident: inc }) · orch-selfcheck.js:391 p.incident 가 있으면 같은 rule, sig 사건을 재발로 셈 · 사건 20261202_000107_R12_ALL proposal 20261202092744_INC, agent.followups[0].title = 20261202092745_INC.title · 재발로 센 20261204_072239_R12_ALL agent.cause orch-improve.js:1052 · selfcheck 항목 S8|20261202092745_INC",
+  "targets": [
+    "tools/VibeManager/orch-batch.js",
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js"
+  ],
+  "before_after": "전: 사건 조치 추가 항목도 incident 만 적혀 S8 이 원래 사건의 같은 서명 사건을 재발로 셈. 후: (1) orch-batch.js:616 사건 조치 추가 항목에 incidentRole 'followup' 을 더 적음(incident 는 그대로). (2) s8 은 incidentRole 'followup' 이거나, 옛 안처럼 표시가 없어도 원래 사건 proposal(handler.ref)과 id 가 다르고 원래 사건 agent.followups 제목에 안 제목이 있으면 재발로 세지 않음. recurSig 가 있는 안은 recurSig 로만 셈(20261204090329_SELF 와 같은 규칙, 그 안이 먼저 반영되면 그 분기 재사용)",
+  "verify": "t_orch_selfcheck.js 재현 시험: 원래 사건 20261202_000107_R12_ALL(proposal 20261202092744_INC, followups 2건), 안 20261202092745_INC(applied, incident 표시만), 재발 사건 20261204_072239_R12_ALL 을 넣으면 S8|20261202092745_INC 반영 전 1건 → 반영 뒤 0건. 20261202092746_INC 를 applied 로 바꿔도 0건 유지. 원래 원인 안 20261202092744_INC 의 재발 판정은 바뀌지 않음. t_orch_batch.js: 사건 조치 takeFollowups 로 등록한 안에 incidentRole 'followup' 이 있음. 지금 잰 값: S8 항목 S8|20261202092745_INC 1건(사건 20261204_073109_R12_ALL)",
+  "rollback": "반영 백업 태그로 orch-batch.js, orch-selfcheck.js, 시험 2개 복원",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "판정 결함 1건(추가 항목 안이 원래 사건 번호를 물려받음)이 S8 항목 1건으로 나타남. 같은 원인의 재발 2건 이상은 이번 조사 범위에서 미확인이라 L3 로 올리지 않음. 원래 사건 서명만 비교하는 L3 묶음은 20261204090329_SELF 가 다룸",
+  "incident": "20261204_073109_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "autoWaitMs": 1796352969906,
+  "batchWait": "B20261202_110738xxxx",
+  "waitNote": "BATCH JOB B20261202_110738xxxx 마무리 뒤 일괄 진행"
+}

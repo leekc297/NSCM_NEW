@@ -9,7 +9,9 @@
 ## 판정
 
 - 게이트 1~6 결과 파일 판정 통과, 게이트 7 사용자 확인 대기
-- GATE_PASS 는 항목 18 에서 판정함. 이 문서 작성 시각 항목 16(결과 폴더 밖 변경 판정, Git 동작 차이) 반영 중이라 changed_outside.md, git_same.md 값은 인용하지 않음
+- 항목 16 결과 폴더 밖 변경: P2 산출 21건, 그 밖 448줄(미확인 4 포함)은 P2 실패 사유 0(changed_outside.md 판정 절, 19:46:32 기준)
+- 항목 16 Git 동작 차이: 원격 url, pushurl 변경 0, push 0, fetch 0, project.json git 항목 sha256 전후 같음(git_same.md, 19:47:56)
+- GATE_PASS 2026-12-02 20:26:53 작성, 게이트 1~6과 왕복 시험 통과, 게이트 7 사용자 확인 대기(항목 18, 개선안 20261202171801_SELF)
 
 | 게이트 | 기준 | 값 | 측정 시각 | 출처 파일 | 판정 |
 |---|---|---|---|---|---|
@@ -89,7 +91,7 @@
 - 실제 창 전환: BATCH JOB 이 도는 동안 전환이 막혀 실행 중 VM 에서 프로젝트를 바꿔 보지 않음. 시험은 가짜 모듈로 잰 t_project_switch.js, t_project_roundtrip.js 만 있음
 - 창 다시 로드 뒤 표시: 상태 표시줄 프로젝트 항목, VM, VMW, VMO 머리 줄 프로젝트 이름
 - 게이트 7 CheckList 판정 건수 전후 대조
-- 항목 16 결과(changed_outside.md, git_same.md) 값, 이 문서 작성 시각 반영 중
+- 항목 16 결과는 측정 끝남. 판정 절에 changed_outside.md(P2 실패 사유 0), git_same.md(push 0, fetch 0) 값 인용
 
 ## 걸린 시간
 
@@ -105,4 +107,4 @@
 | 4 Workbench, VMO 창 반영 | 7.9분(18:42:36~18:50:32) | 개선안 20261202171747_SELF applyStartMs, appliedMs |
 | 15 게이트 4~6 | 7.3분(19:30:00~19:37:18) | 개선안 20261202171758_SELF |
 | 1 프로젝트 목록 모듈 | 6.3분(18:24:08~18:30:26) | 개선안 20261202171743_SELF |
-| 16 결과 폴더 밖 변경 판정 | 19:37:34 1차 반영이 superseded 로 끝나고 19:43:14 검증 기대값을 고친 안 20261202194314_SELF 로 다시 반영 중 | p2/changed_outside.md.bak_failed_20261202171759_SELF |
+| 16 결과 폴더 밖 변경 판정 | 19:37:34 1차 반영이 superseded 로 끝나고 19:43:14 검증 기대값을 고친 안 20261202194314_SELF 로 다시 반영, 6.1분(19:44:35~19:50:42) 끝 | p2/changed_outside.md.bak_failed_20261202171759_SELF, 개선안 20261202194314_SELF applyStartMs, appliedMs |

@@ -1,0 +1,41 @@
+{
+ "id": "20261203170731_SELF",
+ "at": "2026-12-03T17:07:31+09:00",
+ "ms": 1796285251213,
+ "source": "self",
+ "status": "pending",
+ "sig": "파워셸 null out file null 을 풀지 못한 쓰기로 셈",
+ "title": "파워셸 > $null, Out-File $null 을 풀지 못한 쓰기로 셈",
+ "evidence": "2026-12-03 16:41 python -c 로 cmd_edits('PowerShell', {'command': 'python x.py > $null'}) = ([], True), 'Get-Content a | Out-File $null' = ([], True). ce_shell 의 target() 이 $null 을 이름이 null 인 변수로 읽고 값을 못 풀어 out.unres 를 켬. /dev/null, nul 은 값 비교로 빠지지만 $null 변수 꼴은 빠지지 않음",
+ "targets": [
+  "tools/Harness/verify/session_work_scan.py"
+ ],
+ "before_after": "전: 파워셸 > $null, Out-File $null, Set-Content $null 이 호출마다 풀지 못한 쓰기 1. 후: target() 에서 ps 이고 낱말이 변수 null 하나뿐이면 건너뜀. REC_V 1 올림",
+ "verify": "python tools/Harness/verify/session_work_scan.py --selftest ALL PASS($null 항목 추가) · measure.py 의 unresolved_cmds 지금 167, 이 변경만으로 줄어드는 건수는 반영 전 미측정",
+ "rollback": "session_work_scan.py 를 반영 전 사본으로 되돌림",
+ "impact": "fix",
+ "level": "",
+ "levelWhy": "",
+ "incident": "",
+ "screen": "",
+ "history": [
+  {
+   "at": "2026-12-03 18:26:24",
+   "by": "사용자",
+   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
+  }
+ ],
+ "self": true,
+ "check": "FU",
+ "selfKey": "FU|20261201130154_SELF",
+ "kind": "fix",
+ "autoWaitMs": 1801473984264,
+ "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+ "park": {
+  "group": "보완",
+  "at": "2026-12-03 18:26:24",
+  "by": "사용자 지시 2026-12-03 재취합",
+  "from": "미룬 항목"
+ },
+ "autoTried": false
+}

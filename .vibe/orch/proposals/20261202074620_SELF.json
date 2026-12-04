@@ -3,7 +3,7 @@
   "at": "2026-12-02T07:46:20+09:00",
   "ms": 1796165180946,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "메모 재적용만 하고 순회를 하나도 못 한 때 none 메모가 남음",
   "title": "메모 재적용만 하고 순회를 하나도 못 한 때 none 메모가 남음",
   "evidence": "tools/E2E/lib/smoke-extra.ts ensureRows 끝의 'if (beOk && tried.length && ...) ENSURE_MEMO.set(key, { via, none: true })'. tried 에 '메모 재적용:N행' 이 들어가 Division 콤보를 못 읽은 때도 tried.length 가 1 이 됨(소스로 확인, 재현 시험 안 함). 바로 위 주석의 '대안을 하나도 시도하지 못한 경우 메모하지 않는다' 와 다름. '앞 시험 조건:N행' 도 같음",
@@ -18,10 +18,95 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T12:50:59+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T12:51:51+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:49:17), 정의 정합 통과 · 백업 태그 20261203_self1251"
+    },
+    {
+      "at": "2026-12-03T12:51:55+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T12:59:20+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T12:59:20+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 12:52~12:53 가짜 화면 시험 반영 전 SOME FAIL 2 → 반영 뒤 ALL PASS (PASS 앞 시험 조건 0행 뒤 다음 호출이 재시도 생략 아님 / PASS 메모 재적용 0행 뒤 다음 호출이 재시도 생략 아님). tsc --noEmit -p tools/E2E/tsconfig.json 에서 smoke-extra 오류 0줄. run_all.js 전체 시험은 지시대로 실행하지 않음 · 변경 12개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/make_docs.py.style.csv, Doc/_doc_style/_tmp_make_docs_head.py.style.csv",
+      "log": ".vibe\\logs\\2026-12-03T12-51-56_20261202074620SELF_claude_orch.log",
+      "sec": 124,
+      "costUsd": 1.0375336000000002,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "Doc/_doc_style/make_docs.py.style.csv",
+        "tools/Analysis/lookup_migrate/lookup_migrate.py",
+        "tools/Analysis/perf_check/perf_check.py",
+        "tools/Docs/make_docs.py",
+        "tools/Docs/ui_design.py",
+        "tools/Docs/user_manual.py",
+        "tools/E2E/gen-e2e.js",
+        "tools/E2E/lib/condplan.selftest.js",
+        "tools/E2E/lib/smoke-extra.ts",
+        "tools/VibeManager/quick.json",
+        "Doc/_doc_style/_tmp_make_docs_head.py.style.csv"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261202011202_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796269830367,
+  "autoFp": "f2ac4d0565",
+  "applyStartMs": 1796269915510,
+  "aiEndMs": 1796270040703,
+  "verifyJudge": {
+    "at": "2026-12-03T12:54:03+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261203_self1251",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796270360719,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node %TEMP%/vmo_0746/ensurememo_t.js C:/Projects/NSCM (smoke-extra.ts 를 transpileModule 로 읽고 nscm, probe 는 가짜. 가짜 화면은 Division 콤보와 조회조건 목록을 못 읽음). 경우1: 앞 시험 메모 Div 81 다시 조회 0행 → 다음 호출. 경우2: 앞 시험 조건으로 1행 찾아 메모 생성 → 메모 재적용 0행 → 다음 호출. 반영 전: 두 경우 다음 호출 via '…재시도 생략' FAIL 2건(SOME FAIL 2). 반영 뒤: 경우1 via '기본 조회 0행 · 대안 앞 시험 조건:0행 전부 0행', 경우2 via '기본 조회 0행 · 대안 없음 전부 0행', ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/E2E/lib/smoke-extra.ts"
+    ],
+    "verify_result": "2026-12-03 12:52~12:53 가짜 화면 시험 반영 전 SOME FAIL 2 → 반영 뒤 ALL PASS (PASS 앞 시험 조건 0행 뒤 다음 호출이 재시도 생략 아님 / PASS 메모 재적용 0행 뒤 다음 호출이 재시도 생략 아님). tsc --noEmit -p tools/E2E/tsconfig.json 에서 smoke-extra 오류 0줄. run_all.js 전체 시험은 지시대로 실행하지 않음",
+    "note": "988행 none 메모 조건을 tried.length → altN(tried 중 '메모 재적용:', '앞 시험 조건:' 으로 시작하는 항목을 뺀 수)으로 바꿈. 주석 1줄 추가. 시험 스크립트는 저장소 밖 %TEMP%/vmo_0746 에 남음(삭제는 권한 승인이 필요해 하지 못함). 추가 확인 후보: '(앞 시험)' 0행 건너뛰기 항목(Div X:0행(앞 시험))도 시도 수에 들어감. 범위 밖이라 고치지 않음"
+  },
+  "snap": "prop_20261202074620_SELF"
 }

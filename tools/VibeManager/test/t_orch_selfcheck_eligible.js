@@ -30,5 +30,17 @@ const e6 = sc.autoEligible({ self: true, title: '로그 쓰기 수정', targets:
 chk('생성물 대상인데 삭제 안 아님 = 승인', e6.ok === false && /삭제 안이 아님/.test(e6.why), JSON.stringify(e6));
 const e7 = sc.autoEligible({ self: true, title: '로그 삭제 판정 수정', targets: ['nscm-fe/a.ts'] });
 chk('범위 밖 대상 = 승인(자동 범위 밖)', e7.ok === false && /자동 범위 밖/.test(e7.why), JSON.stringify(e7));
+// 2026-12-04 사용자 지시 'VMO 오케스트라, 사용자 판단 최소화': 임시 폴더(%TEMP%) 아래 = 자동, 그 밖 저장소 밖 경로 = 승인 유지. 실례 20261204035313_SELF
+{ const tmp = os.tmpdir().split(path.sep).join('/');
+  const t1 = sc.autoEligible({ self: true, title: 'P4 다시 판정', targets: ['Doc/vm_multi_project/p4/REPORT.md', tmp + '/p4_regate'] });
+  chk('임시 폴더 대상 + 저장소 문서 = 자동(code)', t1.ok === true, JSON.stringify(t1));
+  const t2 = sc.autoEligible({ self: true, title: '임시 스크립트', targets: ['%TEMP%/p4_regate/prep.py', 'tools/VibeManager/a.js'] });
+  chk('%TEMP% 표기 대상 = 자동', t2.ok === true, JSON.stringify(t2));
+  const t3 = sc.autoEligible({ self: true, title: '밖 경로', targets: ['D:/other/x.py'] });
+  chk('임시 폴더 밖 저장소 밖 경로 = 승인 유지', t3.ok === false && /저장소 밖 경로/.test(t3.why), JSON.stringify(t3));
+  const t4 = sc.autoEligible({ self: true, title: '상위 경로', targets: [tmp + '/../x.py'] });
+  chk('임시 폴더에서 .. 로 나가는 경로 = 승인 유지', t4.ok === false, JSON.stringify(t4));
+  const ag = fs.readFileSync(path.join(dir, 'orch-agent.js'), 'utf8');
+  chk('Claude 실행에 임시 폴더 --add-dir', ag.includes("args.push('--add-dir', s)") && ag.includes("[require('os').tmpdir()].concat(Array.isArray(cfg.outsideAutoRoots)")); }
 try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

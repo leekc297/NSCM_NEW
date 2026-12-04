@@ -1,0 +1,28 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+,L2,기호,_docs — 화면 ID,줄표 삭제 — 문장을 나누거나 쉼표로,make_docs — 화면 ID 하나로 사람이 보는 Excel 문서 4종을 팀 양식(hook #105 · TestCases4)으로 생성한다.    python make_docs.py <ID> [<ID> ...] [--out-design Doc/화면설계서] [--out-analysis Doc/화면분석서] [--out-test Doc/단위테스트]    산출 (기존 파일은 덮어쓰지 않고 버전 +1):     Doc/화면설계서/{ID}_{Name}_화면설계서_v{N}.0.xlsx   첫 시트 개정이력 + 8시트 (개요·전체흐름·LAYOUT,문장
+,L9,기호,AP분석서 — 2026-,줄표 삭제 — 문장을 나누거나 쉼표로,make_docs — 화면 ID 하나로 사람이 보는 Excel 문서 4종을 팀 양식(hook #105 · TestCases4)으로 생성한다.    python make_docs.py <ID> [<ID> ...] [--out-design Doc/화면설계서] [--out-analysis Doc/화면분석서] [--out-test Doc/단위테스트]    산출 (기존 파일은 덮어쓰지 않고 버전 +1):     Doc/화면설계서/{ID}_{Name}_화면설계서_v{N}.0.xlsx   첫 시트 개정이력 + 8시트 (개요·전체흐름·LAYOUT,문장
+,L10,기호,es.py — 팀 34열,줄표 삭제 — 문장을 나누거나 쉼표로,make_docs — 화면 ID 하나로 사람이 보는 Excel 문서 4종을 팀 양식(hook #105 · TestCases4)으로 생성한다.    python make_docs.py <ID> [<ID> ...] [--out-design Doc/화면설계서] [--out-analysis Doc/화면분석서] [--out-test Doc/단위테스트]    산출 (기존 파일은 덮어쓰지 않고 버전 +1):     Doc/화면설계서/{ID}_{Name}_화면설계서_v{N}.0.xlsx   첫 시트 개정이력 + 8시트 (개요·전체흐름·LAYOUT,문장
+,L11,기호,_.md) — 2026-,줄표 삭제 — 문장을 나누거나 쉼표로,make_docs — 화면 ID 하나로 사람이 보는 Excel 문서 4종을 팀 양식(hook #105 · TestCases4)으로 생성한다.    python make_docs.py <ID> [<ID> ...] [--out-design Doc/화면설계서] [--out-analysis Doc/화면분석서] [--out-test Doc/단위테스트]    산출 (기존 파일은 덮어쓰지 않고 버전 +1):     Doc/화면설계서/{ID}_{Name}_화면설계서_v{N}.0.xlsx   첫 시트 개정이력 + 8시트 (개요·전체흐름·LAYOUT,문장
+,L15,기호,규칙 §1-E · 맑은 고딕 10 · 자연어 · 소,가운뎃점 나열 → 쉼표,make_docs — 화면 ID 하나로 사람이 보는 Excel 문서 4종을 팀 양식(hook #105 · TestCases4)으로 생성한다.    python make_docs.py <ID> [<ID> ...] [--out-design Doc/화면설계서] [--out-analysis Doc/화면분석서] [--out-test Doc/단위테스트]    산출 (기존 파일은 덮어쓰지 않고 버전 +1):     Doc/화면설계서/{ID}_{Name}_화면설계서_v{N}.0.xlsx   첫 시트 개정이력 + 8시트 (개요·전체흐름·LAYOUT,문장
+,L15,기호,0 · 자연어 · 소스 라인번호 금지 · 도구 내부 용,가운뎃점 나열 → 쉼표,make_docs — 화면 ID 하나로 사람이 보는 Excel 문서 4종을 팀 양식(hook #105 · TestCases4)으로 생성한다.    python make_docs.py <ID> [<ID> ...] [--out-design Doc/화면설계서] [--out-analysis Doc/화면분석서] [--out-test Doc/단위테스트]    산출 (기존 파일은 덮어쓰지 않고 버전 +1):     Doc/화면설계서/{ID}_{Name}_화면설계서_v{N}.0.xlsx   첫 시트 개정이력 + 8시트 (개요·전체흐름·LAYOUT,문장
+,L8,추상어,ucket·가시성·SP_LO,추상어 → 대상과 값으로,make_docs — 화면 ID 하나로 사람이 보는 Excel 문서 4종을 팀 양식(hook #105 · TestCases4)으로 생성한다.    python make_docs.py <ID> [<ID> ...] [--out-design Doc/화면설계서] [--out-analysis Doc/화면분석서] [--out-test Doc/단위테스트]    산출 (기존 파일은 덮어쓰지 않고 버전 +1):     Doc/화면설계서/{ID}_{Name}_화면설계서_v{N}.0.xlsx   첫 시트 개정이력 + 8시트 (개요·전체흐름·LAYOUT,문장
+,L39,기호,xl 없음 — pip i,줄표 삭제 — 문장을 나누거나 쉼표로,openpyxl 없음 — pip install openpyxl 후 재실행,문장
+,L67,기호,시트 빌더 — title,줄표 삭제 — 문장을 나누거나 쉼표로,시트 빌더 — title / sec(섹션 바) / hdr / row(머지 규칙) / kv / text,문장
+,L298,기호,생성 전 — 분석 자료,줄표 삭제 — 문장을 나누거나 쉼표로,(문서 생성 전 — 분석 자료만 반영),문장
+,L327,기호,부르는 SP · 주요 테이블 · 저장 대상,가운뎃점 나열 → 쉼표,"업무 흐름에서 쓰이는 단계와, 화면이 부르는 SP · 주요 테이블 · 저장 대상",문장
+,L363,기호,자료 없음 — 문서 생성,줄표 삭제 — 문장을 나누거나 쉼표로,업무 흐름 자료 없음 — 문서 생성(S3.agent) 후 다시 만들면 채워짐.,문장
+,L635,기호,— 컬럼 구성,줄표 삭제 — 문장을 나누거나 쉼표로, — 컬럼 구성: {'관리 설정 + 코드' if '코드' in rule else '관리 설정' if 'META' in rule else rule},문장
+,L658,기호,배선 없음 — 등록 SQ,줄표 삭제 — 문장을 나누거나 쉼표로,운영 배선 없음 — 등록 SQL 적용 전,문장
+,L686,기호,축 없음 — Divis,줄표 삭제 — 문장을 나누거나 쉼표로,Division 축 없음 — Division 에 따른 차이가 없음.,문장
+,L697,기호,메타 없음 — 등록 전이,줄표 삭제 — 문장을 나누거나 쉼표로,운영 버튼 권한 메타 없음 — 등록 전이거나 전 그룹 공통,문장
+,L709,추상어,8.가시성_LAYER,추상어 → 대상과 값으로,8.가시성_LAYER종속,문장
+,L714,기호,{k} — 하위 요소,줄표 삭제 — 문장을 나누거나 쉼표로,{k} — 하위 요소를 담는 컨테이너,문장
+,L718,기호,9. SP · 공통 데이터 · 콤보,가운뎃점 나열 → 쉼표,9. SP · 공통 데이터 · 콤보,문장
+,L734,기호,대상 없음 — 현행 단일,줄표 삭제 — 문장을 나누거나 쉼표로,비교 대상 없음 — 현행 단일,문장
+,L742,기호,지 못했음 — 확인 후,줄표 삭제 — 문장을 나누거나 쉼표로,TO-BE 화면에서 아직 찾지 못했음 — 확인 후 반영이 필요함.,문장
+,L812,기호,ows)] — 표는 md,줄표 삭제 — 문장을 나누거나 쉼표로,"MD → [('h', level, text) | ('p', text) | ('t', rows)] — 표는 md_tables 규칙, 그 외 줄은 문단",문장
+,L838,기호,행이 없음 — S1.re,줄표 삭제 — 문장을 나누거나 쉼표로,Doc/recon 에 이 화면 행이 없음 — S1.recon(개발대상 대조표 재확인) 을 먼저 실행하세요,문장
+,L916,기호,MD 없음 — 분석 자료,줄표 삭제 — 문장을 나누거나 쉼표로,"[{ID}] 문서 생성(S3.agent) 산출 MD 없음 — 분석 자료(Fact Pack)·운영 메타·GAP 만으로 작성합니다 (설계서·분석서 일부 시트는 ""자료 없음"" 표기)",문장
+,L932,기호,_.md) — 대조표 생,줄표 삭제 — 문장을 나누거나 쉼표로,[{ID}] 대조 자료 없음(Doc/recon 행·__asis-mapping__.md) — 대조표 생략,문장
+,L937,기호,스트 생략 — {tsm.,줄표 삭제 — 문장을 나누거나 쉼표로,"[{ID}] 흐름형 단위테스트 생략 — {tsm.get(""reason"")} · 구 양식(unit_test.md) 시도",문장
+,L939,기호,자료 없음 — 단위테스트,줄표 삭제 — 문장을 나누거나 쉼표로,[{ID}] 단위테스트 자료 없음 — 단위테스트(TestCases4) 생략,문장

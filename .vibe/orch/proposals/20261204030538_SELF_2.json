@@ -1,0 +1,100 @@
+{
+  "id": "20261204030538_SELF_2",
+  "at": "2026-12-04T03:05:38+09:00",
+  "ms": 1796321138925,
+  "source": "self",
+  "status": "pending",
+  "sig": "rn|sn|un|rerunwait",
+  "title": "U13 실패 조건을 '재개 불가 또는 재개 시도 실패'로 바꾸고, 재개 가능한데 30분 넘게 재실행 없는 중단은 경고 1줄(재개 대기)로 묶음",
+  "evidence": "orch-usercheck.js:283-286, :325-329 · user_checks.json U13 quote · jobs.js:517 bResume 조건 · job.json J20261203_212735(interrupted, SSP0046 wait) · activations.jsonl:200 23:59:10 · 사건 20261204_010600_R12_ALL_3 · 묶음 runs[0].summary(11-20) · 진단 사다리 묶음 L3|usercheck|U13",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "before_after": "전: 중단(chain.end aborted, user.stop vscode.dispose, job.cut) 뒤 30분 동안 같은 화면 chain.start, 같은 작업 job.start 가 없으면 중단마다 fail(key S13|U13|<runId>). 후: fail = ① 중단 작업 job.json 이 있는데 canResume 거짓이고 남은 화면이 있음(재개 단추가 꺼진 상태), ② 중단 뒤 재개 시도(job.start 또는 progress.drop why resume)가 있었는데 같은 runId, 같은 작업이 다시 chain.end aborted 나 step FAIL 로 끝남. 재개 가능한데 30분 넘게 재실행 없는 중단은 warn 1건(key S13|U13|waiting, 작업 목록과 경과 분). ⑤ 기록 빠짐, ⑥ 화면 ID 빈 원장 판정은 그대로",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager · 반영 전 U13 언급 34줄, 실데이터 판정 반영 전 미측정 → 반영 뒤 기대: 시험 3건 추가(① events.jsonl:19400~19406 줄 + job.json 사본, now=01:06, 재실행 없음 = fail 0건 · warn S13|U13|waiting 1건, ② 같은 입력에서 job.json screens 를 비워 canResume 거짓 = fail 1건, ③ job.start 뒤 같은 runId chain.end aborted 재발 = fail 1건). 기존 '중단 40분째 같은 화면 실행 없음 = fail' 시험은 warn 기대로 바뀜(1건)",
+  "rollback": "VMO 개선안 탭 되돌리기 또는 orch-usercheck.js, t_orch_usercheck.js 의 .bak_<태그> 사본 복원",
+  "impact": "core",
+  "level": "L3",
+  "levelWhy": "U13 오판이 11-20(다른 작업으로 재실행, 재개 기능 이전 중단 5건)과 12-04 01:06(재개 가능, 사용자 미재개) 2회 이상 같은 재실행 조건(orch-usercheck.js:325-329)에서 남. 감지기 판정 기준 변경이라 core",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "VS Code 창을 다시 열었는데 사용자가 일부러 재개하지 않은 작업까지 '재개 누락' 실패로 올리던 것을, 재개 단추가 꺼졌거나 재개했는데 다시 끊긴 경우만 실패로 올리게 바꿈. 재개를 기다리는 작업은 경고 1줄로 보여 줌",
+    "risk": "재개 단추가 켜져 있다고 기록만 보고 판정하므로, 웹뷰에 단추가 실제로 안 그려진 결함은 U16, U17(재개 작업 표시 점검)에만 의존함. 단추 표시 여부는 이번에 미확인",
+    "undo": "개선안 탭 되돌리기 단추"
+  },
+  "self": true,
+  "check": "",
+  "selfKey": "",
+  "recurSig": {
+    "rules": [
+      "R12|S13|U13"
+    ],
+    "funcs": [
+      {
+        "file": "orch-usercheck.js",
+        "fn": "reloadResumeMissing"
+      }
+    ],
+    "events": [
+      {
+        "type": "incident",
+        "noRunId": false,
+        "running": false
+      }
+    ]
+  },
+  "kind": "detector",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "park": {
+    "group": "기능 추가",
+    "at": "2026-12-04 03:10:12",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801505412479,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

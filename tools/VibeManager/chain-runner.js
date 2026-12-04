@@ -6,6 +6,7 @@
 //   const r = new ChainRunner(api, { id: 'SCP0111', jobId, autoAnswer: false, onLog, onStep, onNote });
 //   const res = await r.run(item);   // item = quick.json 항목(kind chain | task | claude+flow)
 //   res = { ok, status('OK'|'WARN'|'HOLD'|'FAIL'|'CANCEL'|'BLOCKED'|'UNSUPPORTED'), sec, summary, actorNote, md, fail, steps, code }
+//   AS-IS 없는 프로젝트의 AS-IS 항목 = { ok: true, status: 'BLOCKED', na: 'asis', summary: '해당없음, AS-IS 없음' }(업무 작업 표시 = 건너뜀)
 'use strict';
 const path = require('path');
 
@@ -23,6 +24,27 @@ const pools = new Map();
 function gateFor(o) {
   if (o.noGate) return null; const n = Math.floor(Number(o.maxClaude) || 0); if (n < 1) return claudeGate;
   const k = String(o.gateKey || ''); let g = pools.get(k); if (!g) { g = makeGate(() => pools.get(k).max); pools.set(k, g); } g.max = n; return g;
+}
+
+// 2026-12-03 개선안 20261202111248_SELF_2(규칙 R336): AS-IS 없는 프로젝트는 AS-IS 파싱, 실측, 대조 단계를 건너뜀.
+//   프로젝트 AS-IS 유무 = vibe/project.json 의 asis(true/false)가 있으면 그 값. 없으면 paths.asisSrc, packs.asisLang, kind 'conversion' 중 하나가 있을 때 있음.
+//   project.json 이 없거나 읽지 못하면 종전처럼 있음으로 봄. 항목, 단계 표시 = requiresAsis: true. 표시 전 체인은 chainId 로 판별(ASIS_CHAINS).
+const ASIS_CHAINS = new Set(['asislive']);
+const ASIS_NA = '해당없음, AS-IS 없음';
+function projectHasAsis(root) {
+  let pj = null; try { pj = require('./vibe-ctx').loadProject(root); } catch { return true; }
+  if (!pj || pj.error) return true;
+  const d = pj.data || pj;
+  if (typeof d.asis === 'boolean') return d.asis;
+  if (d.asis && typeof d.asis === 'object' && typeof d.asis.enabled === 'boolean') return d.asis.enabled;
+  return !!((d.paths && d.paths.asisSrc) || (d.packs && d.packs.asisLang) || d.kind === 'conversion');
+}
+function needsAsis(x) { return !!x && (x.requiresAsis === true || ASIS_CHAINS.has(String(x.chainId || x.flowId || ''))); }
+/** AS-IS 없는 프로젝트에서 뺄 단계를 나눔. 반환 { steps, dropped: [단계 제목] } */
+function dropAsisSteps(steps) {
+  const keep = []; const dropped = [];
+  for (const s of steps || []) { if (s && s.requiresAsis === true) dropped.push(String(s.title || s.task || s.claude || '').slice(0, 60)); else keep.push(s); }
+  return { steps: keep, dropped };
 }
 
 class ChainRunner {
@@ -57,6 +79,8 @@ class ChainRunner {
     const workbench = require('./workbench'); const p = this.api.paths(); const wb = this.wb; const t0 = Date.now();
     if (!this.id) return { ok: false, status: 'BLOCKED', summary: '화면 ID 없음', sec: 0 };
     if (!ChainRunner.supports(item)) return { ok: false, status: 'UNSUPPORTED', summary: `창 없이 실행할 수 없는 종류: ${item && item.kind}`, sec: 0 };
+    const hasAsis = projectHasAsis(p && p.root);
+    if (!hasAsis && needsAsis(item)) { if (this.opts.onNote) this.opts.onNote(`${item.label || item.chainId || ''}: ${ASIS_NA}`); return { ok: true, status: 'BLOCKED', na: 'asis', sec: 0, summary: ASIS_NA }; }
     this.running = true; this.stopped = false;
     try {
       if (item.kind === 'task') {
@@ -67,7 +91,15 @@ class ChainRunner {
         const ok = code === 0 || okCodes.includes(code); const fw = ok ? null : wb.takeFail(code);
         return { ok, status: ok ? (code === 0 ? 'OK' : 'WARN') : (this.stopped ? 'CANCEL' : 'FAIL'), code, sec, summary: ok ? `완료 (exit ${code})` : `실패 (exit ${code})${fw ? ` — ${String(fw.why).split('\n')[0]}` : ''}`, fail: ok ? null : { no: 1, name: item.label, status: 'FAIL', why: fw ? fw.why : '' }, log: fw ? fw.log : '' };
       }
-      const chain = item.kind === 'chain' ? item : { label: item.label, chainId: item.flowId || 'menuFlow', steps: item.flow };
+      let chain = item.kind === 'chain' ? item : { label: item.label, chainId: item.flowId || 'menuFlow', steps: item.flow };
+      if (!hasAsis) {
+        const dr = dropAsisSteps(chain.steps);
+        if (dr.dropped.length) {
+          if (this.opts.onNote) this.opts.onNote(`${ASIS_NA}: ${dr.dropped.join(', ')} 단계 건너뜀`);
+          if (!dr.steps.length) return { ok: true, status: 'BLOCKED', na: 'asis', sec: 0, summary: ASIS_NA, skipped: dr.dropped };
+          chain = Object.assign({}, chain, { steps: dr.steps });
+        }
+      }
       wb.lastRun = null; wb.lastBlock = '';
       await wb.runChain(p, chain, this.id, workbench.effectiveHarness(undefined, null, item, this.id), opts && opts.resume ? { resume: opts.resume } : undefined); // 2026-11-20 작업 재개
       const lr = wb.lastRun; const sec = Math.round((Date.now() - t0) / 1000);
@@ -84,4 +116,4 @@ class ChainRunner {
   dispose() { if (this.running) this.stop({ by: '실행기 정리', why: 'runner.dispose' }); this.wb.sink = null; }
 }
 
-module.exports = { ChainRunner, claudeGate, makeGate, gateFor };
+module.exports = { ChainRunner, claudeGate, makeGate, gateFor, projectHasAsis, needsAsis, dropAsisSteps, ASIS_NA };

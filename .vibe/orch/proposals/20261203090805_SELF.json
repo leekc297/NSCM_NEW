@@ -3,7 +3,7 @@
   "at": "2026-12-03T09:08:05+09:00",
   "ms": 1796256485298,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "batch job 대기 요청에 시작 못 한 사유 why 넘기기 orch batch.js view reqs 행 orch selfcheck.js tick 분기",
   "title": "BATCH JOB 대기 요청에 시작 못 한 사유(why) 넘기기: orch-batch.js view() reqs 행 + orch-selfcheck.js tick 분기",
   "evidence": "orch-batch.js:243 view() reqs 행 = { id, title, at, after, gate, ready, orphan, producer } 이고 why 칸 없음. orch-selfcheck.js:1027,1162 '자동 반영 꺼짐', :1338,1347 selfAutoApply/applying/agent busy 분기, :1259 L.stop(AI 한도) 사유가 카드로 가지 않음",
@@ -76,7 +76,59 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 프로젝트 진행 경로(BATCH JOB, 반영) → 지금 BATCH JOB B20261203_045209 에 더함"
+    },
+    {
+      "at": "2026-12-03T23:38:18+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T23:38:38+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 74개 파일 통과, 시험 200/200개 파일 통과(PASS 4857, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 23:37:45), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261203_self2338"
+    },
+    {
+      "at": "2026-12-03T23:38:43+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T23:42:08+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 74개 파일 통과, 시험 200/200개 파일 통과(PASS 4864, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 1 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-batch.js, orch-selfcheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-03T23:42:08+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v3 화면 확인은 반영 전 미측정 (VMO 상황판 화면 확인은 창 다시 로드가 필요해 지금 실행할 수 없음)"
+    },
+    {
+      "at": "2026-12-03T23:42:08+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 실행 못 함 1건. 2026-12-03 23:39:32 반영 전: node --check 2파일 OK, t_orch_bjrun ALL PASS, doc_style orch-batch.js 위반 0, orch-selfcheck.js 위반 1(수식어 1). 2026-12-03 23:40 반영 뒤: node --check 3파일 SYNTAX_OK, t_orch_bjrun ALL PASS(FAIL 0), t_orch_batch ALL PASS(추가 7건 PASS), doc_style 'orch-batch.js | 문장 149 | 위반 0', 'orch-sel · 변경 6개 파일 · 대상 목록 밖 변경 3개: Doc/verify/SSP0046/e2e/load_samples.csv, tools/Harness/gate_baseline.tsv, Doc/_doc_style/orch-selfcheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-03T23-38-45_claude_orch.log",
+      "sec": 132,
+      "costUsd": 1.4064251000000003,
+      "files": [
+        "Doc/verify/SSP0046/e2e/load_samples.csv",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_orch_batch.js",
+        "Doc/_doc_style/orch-selfcheck.js.style.csv"
+      ]
+    },
+    {
+      "at": "2026-12-04T00:00:46+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-03T23:59:10+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261202181540_SELF",
@@ -140,7 +192,76 @@
     "tools/VibeManager/test/t_s8_reload_wait.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "autoWaitMs": 1796259339682,
-  "batchWait": "B20261203_045209",
-  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/orch-selfcheck.js",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796308694707,
+  "autoFp": "5b9d22a36b",
+  "applyStartMs": 1796308723692,
+  "aiEndMs": 1796308857897,
+  "postChecks": [
+    {
+      "n": 3,
+      "text": "화면 확인은 반영 전 미측정",
+      "why": "VMO 상황판 화면 확인은 창 다시 로드가 필요해 지금 실행할 수 없음",
+      "status": "open",
+      "at": "2026-12-03T23:41:01+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-03T23:41:01+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 74개 파일 통과, 시험 200/200개 파일 통과(PASS 4864, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 1"
+  },
+  "selfTag": "20261203_self2338",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-batch.js",
+    "orch-selfcheck.js"
+  ],
+  "appliedMs": 1796308928179,
+  "synced": [
+    "orch-batch.js",
+    "orch-selfcheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check orch-batch.js orch-selfcheck.js test/t_orch_batch.js = SYNTAX_OK. node test/t_orch_bjrun.js 반영 전 ALL PASS → 반영 뒤 ALL PASS(FAIL 0). t_orch_batch.js 에 view() reqs[0].why 시험 7건 추가: '사유 없음 = why 빈 값', 'view() reqs[0].why = AI 주간 한도 멈춤', '10분 지난 사유 = 빈 값', '빈 사유 = 지움', 'tick 첫 줄에서 사유 지움', 'selfcheck 분기 사유 4종 기록', 'tick 이 불린 뒤 why 빈 값' 7건 PASS, 파일 전체 ALL PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전: reqs 행에 why 없음. 반영 뒤: B.setWaitWhy('AI 주간 한도 멈춤') 다음 view().reqs[0].why = 'AI 주간 한도 멈춤'(t_orch_batch PASS). orchestra.js bjWhy 는 r.why 를 먼저 써서 '(시작 대기: AI 주간 한도 멈춤)' 표시(t_orch_bjrun R354 '호출 쪽 사유 우선' PASS)"
+      },
+      {
+        "n": 3,
+        "result": "blocked",
+        "note": "VMO 상황판 화면 확인은 창 다시 로드가 필요해 지금 실행할 수 없음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-batch.js",
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/test/t_orch_batch.js"
+    ],
+    "verify_result": "2026-12-03 23:39:32 반영 전: node --check 2파일 OK, t_orch_bjrun ALL PASS, doc_style orch-batch.js 위반 0, orch-selfcheck.js 위반 1(수식어 1). 2026-12-03 23:40 반영 뒤: node --check 3파일 SYNTAX_OK, t_orch_bjrun ALL PASS(FAIL 0), t_orch_batch ALL PASS(추가 7건 PASS), doc_style 'orch-batch.js | 문장 149 | 위반 0', 'orch-selfcheck.js | 문장 403 | 위반 1 | 수식어 1'(반영 전과 같음, 1012행 기존 '최대한'). S2 run_all.js 는 VMO 게이트가 돌려 이번에 실행 안 함",
+    "note": "orch-batch.js: waitWhy 상태, setWaitWhy(t, ms) export 추가, view() reqs 행 why 추가(10분 지난 값은 빈 값), tick() 시작 때 waitWhy 지움. orch-selfcheck.js: bjWait(t) 함수 추가, tick 분기에서 사유 기록(자가진단 꺼짐, 자가진단 점검 중, 반영 중, AI 주간 한도 멈춤, 자동 반영 꺼짐, AI 가 다른 일 중). 개선안 근거의 행 번호(1027, 1162, 1259, 1338)는 현재 파일과 달라 tick() 안 같은 분기(1402, 1407, 1425행 부근)에 반영. 시험은 targets 에 없는 t_orch_bjrun.js 대신 targets 에 있는 t_orch_batch.js 에 추가"
+  },
+  "snap": "prop_20261203090805_SELF",
+  "effectiveMs": 1796309950460,
+  "effectiveAt": "2026-12-03T23:59:10+09:00"
 }

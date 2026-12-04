@@ -170,6 +170,13 @@ def find_sec(secs, *keys):
     for k, v in secs.items():
         if any(key in k for key in keys): return v
     return []
+_MD_CELL_SEP = re.compile(r'(?<!\\)\|')
+def md_row_cells(line):
+    """표 1행 → 칸 목록. 역슬래시가 앞에 없는 | 에서만 나누고 칸 안의 \\| 는 | 로 되돌림(2026-12-03, SSP0019 S5 행 6칸 분리)"""
+    s = line.strip()
+    if s.startswith('|'): s = s[1:]
+    if s.endswith('|') and not s.endswith('\\|'): s = s[:-1]
+    return [c.replace('\\|', '|') for c in _MD_CELL_SEP.split(s)]
 def md_tables(lines):
     """본문 줄 → [table rows(list of list)] 여러 개"""
     tables, i = [], 0
@@ -177,7 +184,7 @@ def md_tables(lines):
         if re.match(r'^\s*\|.*\|\s*$', lines[i]) and i + 1 < len(lines) and re.match(r'^\s*\|[\s:|-]+\|\s*$', lines[i + 1]):
             rows = []
             while i < len(lines) and re.match(r'^\s*\|.*\|\s*$', lines[i]):
-                if not re.match(r'^\s*\|[\s:|-]+\|\s*$', lines[i]): rows.append([clean(c) for c in lines[i].strip().strip('|').split('|')])
+                if not re.match(r'^\s*\|[\s:|-]+\|\s*$', lines[i]): rows.append([clean(c) for c in md_row_cells(lines[i])])
                 i += 1
             tables.append(rows); continue
         i += 1
@@ -211,6 +218,7 @@ class Src:
         import ui_design  # 화면ID, 사내 메뉴 ID, AS-IS ID 대응은 ui_design_split.csv 1곳(R309). 산출물 이름은 화면ID 그대로
         mid = ((ui_design.split_rule(ID) or {}).get('meta_id') or ID).upper()
         aid = ui_design.asis_id_of(ID)[0] or ID  # 대응이 없으면 빈 값 대신 화면ID(빈 값이면 상위 폴더를 읽음)
+        self.asis_id = aid  # AS-IS 실행 기록(Doc/asislive/<AS-IS ID>)도 이 값으로 찾음. 산출물 이름은 화면ID
         self.agent = os.path.join(ROOT, 'Doc', 'asisfacts', 'agent', aid); self.pack = os.path.join(ROOT, 'Doc', 'asisfacts', 'screens', aid)
         self.gen = os.path.join(ROOT, 'Doc', 'gen', ID); self.db = os.path.join(ROOT, 'Doc', 'tobefacts', 'db')
         self.md = {k: read_text(os.path.join(self.agent, k + '.md')) for k in ['analysis', 'screen_design', 'tobe_design', 'business_analysis', 'oracle_migration', 'unit_test', 'web_components', 'source_links']}
@@ -257,10 +265,20 @@ class Src:
     def safe_name(self):
         n = re.sub(r'[\\/:*?"<>|]+', '', self.name).replace(' ', '').replace('(', '').replace(')', '').replace('.', '')
         return n[:40] or self.ID
-    def label_of(self, ctrl):
+    def ctrl_specs(self):
+        """컨트롤 명세 표 → 행별 (원래 행, {name, type, label, init, req, ev, tobe} 열 번호). 열 위치는 머리글로 찾음(# 열이 앞에 있는 표가 있음, DMF0045·SSP0202)"""
+        out = []
         for t in md_tables(find_sec(self.sec['screen_design'], '컨트롤 명세')):
-            for r in t[1:]:
-                if r and r[0] == ctrl and len(r) > 2: return r[2]
+            if not t: continue
+            h = t[0]; nm = col_at(h, ('컨트롤명',), ('컨트롤',))
+            if nm is None: ix = {'name': 0, 'type': 1, 'label': 2, 'init': 3, 'req': 4, 'ev': 5, 'tobe': 6}  # 머리글을 못 찾은 표는 종전 열 위치
+            else: ix = {'name': nm, 'type': col_at(h, ('타입',), ('타입', '유형')), 'label': col_at(h, part=('라벨',)), 'init': col_at(h, part=('초기값',)), 'req': col_at(h, part=('필수',)), 'ev': col_at(h, part=('이벤트',)), 'tobe': col_at(h, part=('To-Be', '컴포넌트'))}
+            for r in t[1:]: out.append((r, ix))
+        return out
+    def label_of(self, ctrl):
+        for r, ix in self.ctrl_specs():
+            i, j = ix['name'], ix['label']
+            if r and i is not None and j is not None and i < len(r) and r[i] == ctrl and j < len(r): return r[j]
         return ''
     def endpoints_unique(self):
         seen, out = set(), []
@@ -364,10 +382,11 @@ def block_flow(sb, S):
     sb.gap(); sb.sec('B. 화면이 부르는 SP'); sb.hdr(['구분', 'SP / 데이터', '하는 일', 'TO-BE 배선', '참조 테이블'])
     pm_by = {}
     for r in S.proc_meta: pm_by.setdefault((r.get('proc') or '').upper(), r)
+    specs = action_specs(S)  # 2026-12-03 VMO 20261201154715_SELF: 처리, 호출 SP 열을 머리글로 찾음(번호 열이 앞에 있는 표)
     for e in S.endpoints_unique():
         cand = e.get('candidate') or ''; sp = re.sub(r'^SP\s+', '', e.get('sp_or_sql') or '')
         tobe = next((f"{r.get('sheet')}/{r.get('btn')} → {r.get('pkg')+'.' if r.get('pkg') else ''}{r.get('proc')}" for k, r in pm_by.items() if k and (k in cand.upper() or (sp and sp.upper() in k))), '')
-        use = next((row[2] for t in md_tables(find_sec(S.sec['screen_design'], '액션 명세')) for row in t[1:] if len(row) > 3 and cand.split('.')[-1] in row[3]), '')
+        use = next((d['do'] for d in specs if d['sp'] and cand.split('.')[-1] in d['sp']), '')
         objs = ', '.join(sorted({tok.split(':', 1)[1] for tok in re.split(r'[,\s]+', e.get('objects') or '') if ':' in tok and not tok.split(':', 1)[1].startswith('#')}))
         sb.row([BIZ_KO.get(e.get('kind'), e.get('kind')), cand, use or EP_STATUS_KO.get(e.get('status'), e.get('status') or ''), tobe, objs])
     if not S.endpoints: sb.note('호출 SP 자료 없음')
@@ -537,8 +556,17 @@ def rule_items(secs, *keys):
                 for r in t[1:]:
                     xs.append(', '.join(x for x in (rule_cell(hdr[i] if i < len(hdr) else '', v) for i, v in enumerate(r) if i not in skip) if x))
             out += [f'{head}: {x}' if head else x for x in xs if x]
-    return out
-def val_text(v): return clean(v.get('condition') or v.get('detail') or v.get('text') or '')
+    return [drop_line_no(x) for x in out]
+# 2026-12-03 VMO 20261201162929_SELF: 검증, 업무 규칙 글에 남은 소스 줄 번호(N줄, 파일:N, 함수 / N, 함수/N)를 뺌. 업무 숫자(폭 70, 100, 120 등)는 남김
+_LN_JUL = re.compile(r'\s*(?:\d{2,}(?:\s*[~,·\-–]\s*\d+)*\s*줄\s*(?:과|와|및|,|·)\s*)*\d{2,}(?:\s*[~,·\-–]\s*\d+)*\s*줄(?:의|에서|에)?')
+_LN_COLON = re.compile(r'([A-Za-z_][\w.]*):\d{2,}(?:\s*[~\-–]\s*\d+)*(?!\d)')  # 'Bucket: 10' 처럼 쌍점 뒤 띄운 값은 남김
+_LN_SLASH = re.compile(r'([A-Za-z_]\w{2,})\s*/\s*\d{2,}(?:\s*/\s*\d+)*(?!\d)')
+def drop_line_no(t):
+    t = _LN_JUL.sub('', t); t = _LN_COLON.sub(r'\1', t); t = _LN_SLASH.sub(r'\1', t)
+    t = re.sub(r'\(\s*[-+]?=?\s*\)', '', t); t = re.sub(r'\(\s*[,;]\s*', '(', t); t = re.sub(r'[,\s]*\)', ')', t)
+    t = re.sub(r'\s+([,.])', r'\1', t); t = re.sub(r'\s{2,}', ' ', t)
+    return t.strip(' ,;')
+def val_text(v): return drop_line_no(clean(v.get('condition') or v.get('detail') or v.get('text') or ''))
 MAP_KINDS = [('검증, 메시지', r'validation|검증|메시지'), ('계산, 잠금 규칙', r'expression|수식|계산|잠금'), ('팝업', r'popup|팝업|모달|modal'), ('이벤트', r'event|이벤트|핸들러|트리거'), ('버튼, 단축키', r'button|버튼|hotkey|단축키'),
              ('조회조건', r'조회\s*조건|조회조건|search'), ('그리드', r'grid|그리드|컬럼|시트|sheet'), ('SP, API', r'\bapi\b|\bsp\b|pkg|procedure|lookup|토큰|배선'), ('레이아웃', r'레이아웃|layout|컨트롤'), ('점검 축', r'체크|필수|crud|self-check|요청'), ('이력, 남은 일', r'이력|미완|후속|미이관|정정|확인하지')]
 def map_kind(t): return next((k for k, p in MAP_KINDS if re.search(p, t, re.I)), '기타')
@@ -603,16 +631,19 @@ def build_design(S):
     if pops: sb.gap(); sb.sec('팝업'); [sb.text(p) for p in pops]
     # 4.조회조건·버튼
     sb = SB(wb.create_sheet('4.조회조건·버튼'), [20, 16, 30, 44, 30]); sb.title('4. 조회조건 · 버튼'); sb.sec('조회조건'); sb.hdr(['항목', '유형', '값 출처', '동작 · 연동', '비고'])
-    tbls = md_tables(find_sec(S.sec['screen_design'], '컨트롤 명세')); n = 0
+    n = 0
     specs = action_specs(S); acts = {a['fn']: a for a in specs if a['fn']}  # 열 위치는 머리글로 찾음(번호, 화면 열이 앞에 있는 표)
-    for t in tbls:
-        for r in t[1:]:
-            if len(r) < 3: continue
-            kind = ctrl_kind(r[1])
-            if kind in ('버튼', '그리드', '그리드 시트', '조회조건 영역', '배치 영역', '배치 그룹', '배치 항목', '영역', '그룹 영역', '라벨', '분할 영역', '탭'): continue
-            ev = r[5] if len(r) > 5 and r[5] not in ('-', '') else ''
-            act = acts.get(ev); do = (act['do'] + (' → ' + act['sp'] if act['sp'] not in ('-', '') else '')) if act else (f'{ev_ko(ev.split("_")[-1])} 시 연동' if ev else '')
-            sb.row([r[2] or r[0], kind, (r[6] if len(r) > 6 else ''), do, ('필수' if len(r) > 4 and r[4] == '필수' else '') + (f' · 초기값 {r[3]}' if len(r) > 3 and r[3] not in ('-', '') else '')]); n += 1
+    for r, ix in S.ctrl_specs():  # 컨트롤 명세 열 위치도 머리글로 찾음(# 열이 앞에 있는 DMF0045·SSP0202 표)
+        if len(r) < 3: continue
+        g = lambda k: (r[ix[k]] if ix[k] is not None and ix[k] < len(r) else '')
+        kind = ctrl_kind(g('type'))
+        if kind in ('버튼', '그리드', '그리드 시트', '조회조건 영역', '배치 영역', '배치 그룹', '배치 항목', '영역', '그룹 영역', '라벨', '분할 영역', '탭'): continue
+        ev = g('ev') if g('ev') not in ('-', '') else ''
+        act = acts.get(ev)
+        if act is None and re.search(r'→|->', ev):  # 'SelectedIndexChanged → ClbDivision_SelectedIndexChanged' 표기: 화살표 뒤 처리 함수 이름을 액션 명세 ids 와 비교(2026-12-03 VMO 20261201154713_SELF)
+            fid = set(idents(re.split(r'\s*(?:→|->)\s*', ev)[-1])); act = next((a for a in specs if fid & a['ids']), None)
+        do = (act['do'] + (' → ' + act['sp'] if act['sp'] not in ('-', '') else '')) if act else (f'{ev_ko(ev.split("_")[-1])} 시 연동' if ev else '')
+        sb.row([g('label') or g('name'), kind, g('tobe'), do, ('필수' if g('req') == '필수' else '') + (f' · 초기값 {g("init")}' if g('init') not in ('-', '') else '')]); n += 1
     if not n:
         for c in S.controls:
             if is_main(c, S.pack) and ctrl_kind(c.get('type')) in ('기간 선택', '날짜 선택', '다중 선택 목록', '콤보', '체크박스', '입력칸', '선택 버튼'):
@@ -816,7 +847,7 @@ def md_blocks_simple(text):
         if re.match(r'^\s*\|.*\|\s*$', l) and i + 1 < len(lines) and re.match(r'^\s*\|[\s:|-]+\|\s*$', lines[i + 1]):
             rows = []
             while i < len(lines) and re.match(r'^\s*\|.*\|\s*$', lines[i]):
-                if not re.match(r'^\s*\|[\s:|-]+\|\s*$', lines[i]): rows.append([clean(c) for c in lines[i].strip().strip('|').split('|')])
+                if not re.match(r'^\s*\|[\s:|-]+\|\s*$', lines[i]): rows.append([clean(c) for c in md_row_cells(lines[i])])
                 i += 1
             out.append(('t', rows)); continue
         m = re.match(r'^(#{1,6})\s+(.*)$', l)
@@ -919,7 +950,7 @@ for ID in IDS:
     def with_live(wb, kind):
         try:
             import asis_live_doc  # tools/Harness/verify (sys.path 는 위 asis_variant import 때 추가됨)
-            info = asis_live_doc.add_sheet(wb, ID, '부록.AS-IS 실행 화면')
+            info = asis_live_doc.add_sheet(wb, S.asis_id, '부록.AS-IS 실행 화면')
             print(f"[{ID}] {kind} 부록.AS-IS 실행 화면: " + (f"캡처 {info['shots']} · 호출 {info['calls']}(화면 고유 {info['own_calls']}) · 조회조건 {info['conditions']} · 그리드 시트 {info['sheets']}" if info else '없음(AS-IS 실행 기록 없음)'))
         except Exception as ex:
             print(f'[{ID}] [WARN] {kind} AS-IS 실행 화면 부록 생성 실패(문서의 나머지는 정상): {str(ex)[:160]}')

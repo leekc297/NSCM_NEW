@@ -1,29 +1,29 @@
 {
  "id": "20261202234733_SELF",
  "title": "P4 게이트 6 룰·hook·프롬프트 목록 이름·해시",
- "made": "2026-12-03 03:48:58",
+ "made": "2026-12-04 07:44:07",
  "method": "P3 gate6_assets.json 과 같은 비교(vibe-ctx.js assetLists 대 p0/baseline.json assets). 해시 차이 파일마다 P1 때 이미 차이(p1_known), P3 때 이미 차이(p3_known), P4 변경 파일(p4_change), P4 시작 뒤 수정(after_p4_start), 해석기 원인(resolver_cause) 표시. 합친 결과는 P3 게이트 6 입력(vibe_merge.py, vibe-merge.js, nscm_values.json, manifest 2개, layers 폴더)이 P4 에서 바뀌었는지 sha256, 수정 시각으로 확인",
- "p3_result": "Doc/vm_multi_project/p3/gate6_assets.json(2026-12-02 22:36:23, 비교 280건, 이름 차이 0, 해시 차이 1)",
+ "p3_result": "Doc/vm_multi_project/p3/gate6_assets.json(2026-12-03 20:21:39, 비교 280건, 이름 차이 2, 해시 차이 9)",
  "baseline": {
   "file": "Doc/vm_multi_project/p0/baseline.json",
   "made": "2026-12-02 12:34"
  },
  "resolver": {
   "file": "tools/VibeManager/vibe-ctx.js",
-  "sha256": "e3db4cc4a8b6be9f0940be64adf18f4fd721e2791db0f115a0000b29a1b76f6b",
-  "modified": "2026-12-03 02:52:14",
+  "sha256": "0ed85a1012d02d055b78f0282f353fe7890f80f9514d0fba88608fac398ccc79",
+  "modified": "2026-12-03 19:59:04",
   "root": "C:\\Projects\\NSCM",
   "layers": [
    "NSCM"
   ],
-  "call_ms": 58,
+  "call_ms": 1168,
   "call": "assetLists(resolve({cfg:{},workspaceFolders:[root],env:{}}), {includeBak:true,hash:true,recursive:true})"
  },
  "p4_start": "2026-12-02 23:41:06",
  "p4_change_set": {
   "count": 468,
   "from_targets_csv": 465,
-  "from_B1_ledger": 212,
+  "from_B1_ledger": 193,
   "hook_drafts_not_applied": [
    ".claude/hooks/auto-improve-on-stop.js",
    ".claude/hooks/check-work-mode.ps1",
@@ -35,26 +35,26 @@
  "totals": {
   "compared": 280,
   "name_only_baseline": 0,
-  "name_only_resolver": 0,
-  "hash_diff": 1,
+  "name_only_resolver": 3,
+  "hash_diff": 9,
   "resolver_vs_disk_mismatch": 0,
-  "bak_name_diff": 0,
+  "bak_name_diff": 21,
   "bak_hash_diff": 0,
   "hash_diff_p1_known": 1,
-  "hash_diff_p3_known": 1,
+  "hash_diff_p3_known": 9,
   "hash_diff_p4_change": 0,
-  "hash_diff_after_p4_start": 0,
+  "hash_diff_after_p4_start": 8,
   "hash_diff_resolver_cause": 0,
-  "changed_after_p4_start": 0,
+  "changed_after_p4_start": 8,
   "p4_target_in_assets": 2
  },
  "merge_inputs": {
   "files": {
    "tools/Harness/vibe_merge.py": {
-    "sha256": "bee0e23e4e0541345222977fb88f1e01db1192679a8bc6d13c64745a57c453e3",
-    "modified": "2026-12-03 02:44:34",
-    "p3_sha256": "342db59f3d9a7265aee80ab88b46fb2d2b5d48331940e42e9db6095e12de1d04",
-    "same_as_p3": false,
+    "sha256": "8af4bcec37bb7d4771fcdf7369ad4d9c2cec1b53b72df1196d16e8f806e932f4",
+    "modified": "2026-12-03 11:59:30",
+    "p3_sha256": "8af4bcec37bb7d4771fcdf7369ad4d9c2cec1b53b72df1196d16e8f806e932f4",
+    "same_as_p3": true,
     "after_p4_start": true,
     "p4_change": true
    },
@@ -67,48 +67,61 @@
     "p4_change": false
    },
    "Doc/vm_multi_project/p3/nscm_values.json": {
-    "sha256": "f4cc50b6eef575a956ae877d4e7c2ad65de36bbaada3d83fcdb18a2bb76043f8",
-    "modified": "2026-12-02 21:13:35",
+    "sha256": "2f2e347947e5797d8c707dca830b1d71b35490974254242303045178860876c2",
+    "modified": "2026-12-03 15:31:44",
     "p3_sha256": null,
     "same_as_p3": null,
-    "after_p4_start": false,
+    "after_p4_start": true,
     "p4_change": false
    },
    "Doc/vm_multi_project/p3/manifest.json": {
-    "sha256": "31c8dc69efa672de1b7c24a464478cd0bd0cd2b21f9b2315c0bfe665bcc16202",
-    "modified": "2026-12-02 21:39:40",
+    "sha256": "c4177f086cc4002c6c8b76bcbd0c5ab9a35b8415a9cd6ed74c5305bb926ab9d3",
+    "modified": "2026-12-03 22:21:32",
     "p3_sha256": null,
     "same_as_p3": null,
-    "after_p4_start": false,
+    "after_p4_start": true,
     "p4_change": false
    },
    "Doc/vm_multi_project/p3/tpl_draft/manifest_tpl.json": {
-    "sha256": "02cb14619636e8ae0b851c1188cd4b7d04f33e6f6e19c0f3b4c114f3c79a2415",
-    "modified": "2026-12-02 21:58:16",
+    "sha256": "b359084e35c317e3d978da84caef5c096f2d0c66698d244a65be2a3c4c963ad8",
+    "modified": "2026-12-03 19:23:53",
     "p3_sha256": null,
     "same_as_p3": null,
-    "after_p4_start": false,
+    "after_p4_start": true,
     "p4_change": false
    }
   },
-  "layers_changed_after_p4_start": [],
-  "changed_count": 1,
-  "vibe_merge_py_check": {
-   "p3_copy": "Doc/vm_multi_project/p4/B1/backup/tools/Harness/vibe_merge.py(sha256 342db59f = P3 게이트 6 tool_sha256)",
-   "diff": "848줄 1곳. --compare 의 --repo 기본값만 vibe_ctx.project_root() 로 바뀜(개선안 20261202234729_SELF). merge, merge_all, split_rows, render_text 함수 변경 없음",
-   "selftest": "python tools/Harness/vibe_merge.py --selftest 결과 ALL PASS 25/25, 2026-12-03 03:49",
-   "merged_result": "합치는 함수, 값 파일, manifest 2개, layers 폴더가 P3 때와 같고 자산 279개 sha256 이 전환 전과 같아 P3 합친 결과 280건 = 디스크 원문 판정 유지. 합친 결과 재생성은 하지 않음"
-  }
+  "layers_changed_after_p4_start": [
+   "Doc/vm_multi_project/p3/layers/quick/frame.json",
+   "Doc/vm_multi_project/p3/layers/quick/manifest_entry.json",
+   "Doc/vm_multi_project/p3/layers/quick/rows_BASE-TPL.json",
+   "Doc/vm_multi_project/p3/layers/quick/rows_BASE.json",
+   "Doc/vm_multi_project/p3/layers/quick/rows_PACK.json",
+   "Doc/vm_multi_project/p3/layers/quick/rows_PROJECT.json",
+   "Doc/vm_multi_project/p3/layers/user_checks/frame.json",
+   "Doc/vm_multi_project/p3/layers/user_checks/manifest_entry.json",
+   "Doc/vm_multi_project/p3/layers/user_checks/rows_BASE-TPL.json",
+   "Doc/vm_multi_project/p3/layers/user_checks/rows_BASE.json",
+   "Doc/vm_multi_project/p3/layers/user_checks/rows_PACK.json",
+   "Doc/vm_multi_project/p3/layers/user_checks/rows_PROJECT.json",
+   "Doc/vm_multi_project/p3/layers/user_rules/frame.json",
+   "Doc/vm_multi_project/p3/layers/user_rules/manifest_entry.json",
+   "Doc/vm_multi_project/p3/layers/user_rules/rows_BASE-TPL.json",
+   "Doc/vm_multi_project/p3/layers/user_rules/rows_BASE.json",
+   "Doc/vm_multi_project/p3/layers/user_rules/rows_PACK.json",
+   "Doc/vm_multi_project/p3/layers/user_rules/rows_PROJECT.json"
+  ],
+  "changed_count": 22
  },
  "verdict": {
-  "name_diff": 0,
-  "hash_diff": 1,
-  "hash_diff_by_p4": 0,
+  "name_diff": 3,
+  "hash_diff": 9,
+  "hash_diff_by_p4": 8,
   "hash_diff_p1_known": 1,
-  "hash_diff_p3_known": 1,
+  "hash_diff_p3_known": 9,
   "resolver_vs_disk_mismatch": 0,
-  "merge_inputs_changed": 1,
-  "pass": true,
+  "merge_inputs_changed": 22,
+  "pass": false,
   "pass_rule": "이름 차이 0, P4 원인 해시 차이 0(P4 변경 파일, P4 시작 23:41:06 뒤 수정, 해석기 원인), 해석기 sha256 과 디스크 sha256 불일치 0"
  },
  "items": {
@@ -120,15 +133,35 @@
     "resolver_count": 157,
     "name_only_baseline": [],
     "name_only_resolver": [],
-    "hash_diff_count": 0,
-    "hash_diff": [],
+    "hash_diff_count": 1,
+    "hash_diff": [
+     {
+      "name": "request-ledger-and-subclause-mapping.md",
+      "baseline_sha256": "bc9957686c386c3544b1d8ce85659a128aa3fa758539738e7a8813922ced4827",
+      "resolver_sha256": "9f4d76d82a9d976f91b37d01e1d6801b23a2b00c4f1bb16d293bc5352e630191",
+      "disk_sha256": "9f4d76d82a9d976f91b37d01e1d6801b23a2b00c4f1bb16d293bc5352e630191",
+      "modified": "2026-12-03 09:00:15",
+      "p1_known": false,
+      "p3_known": true,
+      "p4_change": false,
+      "after_p4_start": true,
+      "resolver_cause": false
+     }
+    ],
     "resolver_vs_disk_mismatch": 0,
-    "changed_after_p4_start": []
+    "changed_after_p4_start": [
+     {
+      "name": "request-ledger-and-subclause-mapping.md",
+      "modified": "2026-12-03 09:00:15"
+     }
+    ]
    },
    "bak_ref": {
     "baseline": 3,
-    "resolver": 3,
-    "name_diff": [],
+    "resolver": 4,
+    "name_diff": [
+     "request-ledger-and-subclause-mapping.md.bak_20261203_self0859"
+    ],
     "hash_diff": []
    }
   },
@@ -137,11 +170,62 @@
    "dir": "tools/Harness/rules",
    "main": {
     "baseline_count": 51,
-    "resolver_count": 51,
+    "resolver_count": 53,
     "name_only_baseline": [],
-    "name_only_resolver": [],
-    "hash_diff_count": 1,
+    "name_only_resolver": [
+     "fe_gate_scan_ignore.csv",
+     "open_text_rules.json"
+    ],
+    "hash_diff_count": 7,
     "hash_diff": [
+     {
+      "name": "checker_scan_fixed.csv",
+      "baseline_sha256": "4c802d4e969d7ed526103c233762e5099b9788e90bb8d0528c83b4f401480ffd",
+      "resolver_sha256": "1b093f9a1cefe69a20fcb1f3b76d0deb06dad59e3ff7402bad2467074adb6a56",
+      "disk_sha256": "1b093f9a1cefe69a20fcb1f3b76d0deb06dad59e3ff7402bad2467074adb6a56",
+      "modified": "2026-12-03 13:03:47",
+      "p1_known": false,
+      "p3_known": true,
+      "p4_change": false,
+      "after_p4_start": true,
+      "resolver_cause": false
+     },
+     {
+      "name": "improve_discover_ignore.csv",
+      "baseline_sha256": "17357fc589b44e6415d6efa172372223c646fb118cde1c521c5fedd5ef9f7a4a",
+      "resolver_sha256": "a8c38ddc7b92a7284763a286ef51145cbcb14d9f9c697a4e72d509114c5cdd66",
+      "disk_sha256": "a8c38ddc7b92a7284763a286ef51145cbcb14d9f9c697a4e72d509114c5cdd66",
+      "modified": "2026-12-03 17:16:50",
+      "p1_known": false,
+      "p3_known": true,
+      "p4_change": false,
+      "after_p4_start": true,
+      "resolver_cause": false
+     },
+     {
+      "name": "lockfacts_scan_ignore.csv",
+      "baseline_sha256": "5fff295a0069622d227d8d09f637ee992a4954871795e003661fa7cc7c977bdf",
+      "resolver_sha256": "b9df71dd3a25a207ddc2816db388774c402576fa5f0b82621869f042b0accb61",
+      "disk_sha256": "b9df71dd3a25a207ddc2816db388774c402576fa5f0b82621869f042b0accb61",
+      "modified": "2026-12-03 20:22:41",
+      "p1_known": false,
+      "p3_known": true,
+      "p4_change": false,
+      "after_p4_start": true,
+      "resolver_cause": false
+     },
+     {
+      "name": "map_screen.csv",
+      "baseline_sha256": "0de48ebf1db5939a812bd6e246b8ac15d6ed954a60f3011358292ce95012b6f1",
+      "resolver_sha256": "c26b234bf2109ffbb28c41ce7665e7d487d58b81cf38bc4b5e4463e99db6ca54",
+      "disk_sha256": "c26b234bf2109ffbb28c41ce7665e7d487d58b81cf38bc4b5e4463e99db6ca54",
+      "modified": "2026-12-03 14:05:14",
+      "p1_known": false,
+      "p3_known": true,
+      "p4_change": false,
+      "after_p4_start": true,
+      "resolver_cause": false
+     },
      {
       "name": "tobe_catalog.csv",
       "baseline_sha256": "71be296fdc52f6961a4d09dd3d19d90262abc0e4a9fa587d36233c1110bad336",
@@ -153,15 +237,84 @@
       "p4_change": false,
       "after_p4_start": false,
       "resolver_cause": false
+     },
+     {
+      "name": "ui_design_split.csv",
+      "baseline_sha256": "0d1251c09374803c2e334655b850e82009006f00a1f7d4bdf98e5141f1c790a6",
+      "resolver_sha256": "e0535db8810e3151bdbc30b5cdf2240be29052d5a7d154e60258cc6813606fdc",
+      "disk_sha256": "e0535db8810e3151bdbc30b5cdf2240be29052d5a7d154e60258cc6813606fdc",
+      "modified": "2026-12-03 14:25:10",
+      "p1_known": false,
+      "p3_known": true,
+      "p4_change": false,
+      "after_p4_start": true,
+      "resolver_cause": false
+     },
+     {
+      "name": "vmo_work_areas.csv",
+      "baseline_sha256": "017cff36d8e8630c6f3379c502bfcd487b6d90da9c319371a0e49cec84389885",
+      "resolver_sha256": "26b8483b4668f958579c2cbf45ca1d9152705cd19042d0b833a04928b8f4acc0",
+      "disk_sha256": "26b8483b4668f958579c2cbf45ca1d9152705cd19042d0b833a04928b8f4acc0",
+      "modified": "2026-12-03 14:06:03",
+      "p1_known": false,
+      "p3_known": true,
+      "p4_change": false,
+      "after_p4_start": true,
+      "resolver_cause": false
      }
     ],
     "resolver_vs_disk_mismatch": 0,
-    "changed_after_p4_start": []
+    "changed_after_p4_start": [
+     {
+      "name": "checker_scan_fixed.csv",
+      "modified": "2026-12-03 13:03:47"
+     },
+     {
+      "name": "improve_discover_ignore.csv",
+      "modified": "2026-12-03 17:16:50"
+     },
+     {
+      "name": "lockfacts_scan_ignore.csv",
+      "modified": "2026-12-03 20:22:41"
+     },
+     {
+      "name": "map_screen.csv",
+      "modified": "2026-12-03 14:05:14"
+     },
+     {
+      "name": "ui_design_split.csv",
+      "modified": "2026-12-03 14:25:10"
+     },
+     {
+      "name": "vmo_work_areas.csv",
+      "modified": "2026-12-03 14:06:03"
+     }
+    ]
    },
    "bak_ref": {
     "baseline": 93,
-    "resolver": 93,
-    "name_diff": [],
+    "resolver": 112,
+    "name_diff": [
+     "checker_scan_fixed.csv.bak_20261203_self1300",
+     "improve_discover_ignore.csv.bak_20261203_self1300",
+     "improve_discover_ignore.csv.bak_20261203_self1711",
+     "lockfacts_scan_ignore.csv.bak_20261203_self1300",
+     "lockfacts_scan_ignore.csv.bak_20261203_self1727",
+     "lockfacts_scan_ignore.csv.bak_20261203_self1742",
+     "lockfacts_scan_ignore.csv.bak_20261203_self1901",
+     "lockfacts_scan_ignore.csv.bak_20261203_self1907",
+     "lockfacts_scan_ignore.csv.bak_20261203_self2018",
+     "map_screen.csv.bak_20261203_self1309",
+     "map_screen.csv.bak_20261203_self1357",
+     "toolhealth_rc.csv.bak_20261203_self1711",
+     "ui_design_split.csv.bak_20261203_self1413",
+     "vmo_work_areas.csv.bak_20261203_self0750",
+     "vmo_work_areas.csv.bak_20261203_self0916",
+     "vmo_work_areas.csv.bak_20261203_self0936",
+     "vmo_work_areas.csv.bak_20261203_self1357",
+     "vmo_work_areas.csv.bak_prerestore_20261203_092121",
+     "vmw_screen_rules.csv.bak_20261203_self1423"
+    ],
     "hash_diff": []
    }
   },
@@ -170,18 +323,40 @@
    "dir": "tools/Harness/prompts",
    "main": {
     "baseline_count": 49,
-    "resolver_count": 49,
+    "resolver_count": 50,
     "name_only_baseline": [],
-    "name_only_resolver": [],
-    "hash_diff_count": 0,
-    "hash_diff": [],
+    "name_only_resolver": [
+     "vmo_work_fegate.md"
+    ],
+    "hash_diff_count": 1,
+    "hash_diff": [
+     {
+      "name": "vmo_work_facts.md",
+      "baseline_sha256": "9424c9ca8d4b5376f98c5579426fb23058ac1b570affdd7ecac5813c66cc8596",
+      "resolver_sha256": "68043532bef3b57b299347398dcab2873c3c566e91f087bef4f46bebeceafc45",
+      "disk_sha256": "68043532bef3b57b299347398dcab2873c3c566e91f087bef4f46bebeceafc45",
+      "modified": "2026-12-03 17:15:04",
+      "p1_known": false,
+      "p3_known": true,
+      "p4_change": false,
+      "after_p4_start": true,
+      "resolver_cause": false
+     }
+    ],
     "resolver_vs_disk_mismatch": 0,
-    "changed_after_p4_start": []
+    "changed_after_p4_start": [
+     {
+      "name": "vmo_work_facts.md",
+      "modified": "2026-12-03 17:15:04"
+     }
+    ]
    },
    "bak_ref": {
     "baseline": 19,
-    "resolver": 19,
-    "name_diff": [],
+    "resolver": 20,
+    "name_diff": [
+     "vmo_work_facts.md.bak_20261203_self1710"
+    ],
     "hash_diff": []
    }
   },
@@ -226,11 +401,5 @@
    }
   }
  },
- "seconds": 0.2,
- "notes": [
-  "해시 차이 1건 tools/Harness/rules/tobe_catalog.csv(2026-12-02 14:16:02 수정, sha256 앞 12자리 a74c7b3dc59b = P1, P2, P3 GATE_PASS 값). P1 게이트 6 부터 단계 밖 변경으로 판정에서 뺀 차이. P4 변경 파일 아님, P4 시작 23:41:06 뒤 수정 아님, 해석기 원인 아님",
-  "자산 안 P4 대상 2건(.claude/hooks/auto-improve-on-stop.js, check-work-mode.ps1)은 hook_drafts 초안만 있고 적용 안 함. 두 파일 sha256 = 전환 전 값",
-  "P4 변경 파일 집합 468개 = targets.csv 대상 465 + B1 원장 212(겹침 제외) + 실행 hook 초안 대상 3",
-  "Doc/vm_multi_project/p4/timing.json(항목 27, 같은 묶음 반영 중)은 읽지 않음"
- ]
+ "seconds": 1.3
 }

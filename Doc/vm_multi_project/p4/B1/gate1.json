@@ -2,18 +2,20 @@
   "gate": 1,
   "title": "VM 시험 run_all.js",
   "bundle": "B1",
-  "started": "2026-12-03 01:58:16",
-  "ended": "2026-12-03 02:00:09",
+  "started": "2026-12-04 07:21:48",
+  "ended": "2026-12-04 07:23:02",
   "cmd": "node tools/VibeManager/test/run_all.js tools/VibeManager",
   "rc": 0,
-  "sec": 112.3,
-  "files_ok": 0,
-  "files_total": 0,
-  "pass_count": null,
-  "fail_count": null,
+  "sec": 74.2,
+  "files_ok": 206,
+  "files_total": 206,
+  "pass_count": 4994,
+  "fail_count": 0,
   "failed_files": [],
-  "skipped": null,
+  "skipped": [
+    "t_orch_agent_real.js",
+    "t_orch_agent_diag.js"
+  ],
   "log": "gate1_run_all.txt",
-  "pass": false,
-  "why": "마지막 JSON 줄 없음"
+  "pass": true
 }

@@ -6531,5 +6531,559 @@
    ],
    "variant_only_columns": []
   }
- ]
+ ],
+ "consumer_refs_outside_contract": {
+  "generated_at": "2026-12-03 10:42:14",
+  "method": "consumers.csv 의 'CSV 종류' 열 이름과 '원문' 열에서 정규식 [A-Za-z0-9_\\-\\*<>{}]+\\.csv 로 뽑은 이름을 kinds 와 대조. dbmeta_* 는 계약 dbmeta_ 종류 묶음으로 봄",
+  "class_note": "자리표시 = 경로 패턴(*, <ID>, {}) 조각 · 시험 자료 = tools/VibeManager/test 안에서만 참조 · 파일 이름 = 그 밖",
+  "ref_names_total": 91,
+  "contract_names": 61,
+  "outside_count": 45,
+  "outside_names": [
+   "*.csv",
+   "30_HOOK_DISPOSITION.csv",
+   "<ID>_gap.csv",
+   "SCM_MST_SHEET_COLUMNS.csv",
+   "SP>.csv",
+   "TB_FX_GroupMenuAuth.csv",
+   "TB_FX_MenuItemInfo.csv",
+   "TB_FX_MessageInfo.csv",
+   "_gate.csv",
+   "_matrix.csv",
+   "_summary.csv",
+   "a.csv",
+   "asis_items.csv",
+   "auth.csv",
+   "b.csv",
+   "c.csv",
+   "controls}.csv",
+   "db_columns.csv",
+   "db_module_refs.csv",
+   "db_params.csv",
+   "db_resultsets.csv",
+   "edit_expect_manual.csv",
+   "expressions.csv",
+   "facts_scan_ignore.csv",
+   "fixlist.csv",
+   "grid.csv",
+   "grid_runs.csv",
+   "lbl_codes.csv",
+   "live_vs_static.csv",
+   "measures.csv",
+   "meta.csv",
+   "pages.csv",
+   "param_map.csv",
+   "popup_args.csv",
+   "popups.csv",
+   "proc_meta.csv",
+   "proc_params.csv",
+   "search_cond.csv",
+   "sheet_columns.csv",
+   "sp_pair.csv",
+   "spreadinfo_defaults.csv",
+   "tobe_items.csv",
+   "validations.csv",
+   "verify_ledger.csv",
+   "wiring.csv"
+  ],
+  "items": [
+   {
+    "name": "*.csv",
+    "class": "자리표시",
+    "exists_in_asisfacts": false,
+    "ref_count": 4,
+    "refs": [
+     "tools/Docs/make_docs.py:13",
+     "tools/Docs/md2xlsx.py:5",
+     "tools/Docs/ui_design_lookup.py:8",
+     "tools/Harness/e2e-judge.js:69"
+    ]
+   },
+   {
+    "name": "30_HOOK_DISPOSITION.csv",
+    "class": "파일 이름",
+    "exists_in_asisfacts": false,
+    "ref_count": 1,
+    "refs": [
+     "tools/VibeManager/user_rules.json:4211"
+    ]
+   },
+   {
+    "name": "<ID>_gap.csv",
+    "class": "자리표시",
+    "exists_in_asisfacts": false,
+    "ref_count": 2,
+    "refs": [
+     "tools/Docs/make_docs.py:13",
+     "tools/Docs/md2xlsx.py:5"
+    ]
+   },
+   {
+    "name": "SCM_MST_SHEET_COLUMNS.csv",
+    "class": "파일 이름",
+    "exists_in_asisfacts": false,
+    "ref_count": 1,
+    "refs": [
+     "tools/Harness/gen-register-sql.js:5"
+    ]
+   },
+   {
+    "name": "SP>.csv",
+    "class": "자리표시",
+    "exists_in_asisfacts": false,
+    "ref_count": 1,
+    "refs": [
+     "tools/Harness/verify/facts_lockrules.py:1408"
+    ]
+   },
+   {
+    "name": "TB_FX_GroupMenuAuth.csv",
+    "class": "파일 이름",
+    "exists_in_asisfacts": false,
+    "ref_count": 1,
+    "refs": [
+     "tools/Harness/gen-register-sql.js:6"
+    ]
+   },
+   {
+    "name": "TB_FX_MenuItemInfo.csv",
+    "class": "파일 이름",
+    "exists_in_asisfacts": false,
+    "ref_count": 2,
+    "refs": [
+     "tools/Harness/gen-register-sql.js:6",
+     "tools/Harness/refs/build_search_cond.py:126"
+    ]
+   },
+   {
+    "name": "TB_FX_MessageInfo.csv",
+    "class": "파일 이름",
+    "exists_in_asisfacts": false,
+    "ref_count": 2,
+    "refs": [
+     "tools/Harness/verify/form_scen_gen.py:6",
+     "tools/Harness/verify/form_scen_gen.py:65"
+    ]
+   },
+   {
+    "name": "_gate.csv",
+    "class": "파일 이름",
+    "exists_in_asisfacts": true,
+    "ref_count": 4,
+    "refs": [
+     "tools/Harness/_verify_next/_orig/quick.json:1556",
+     "tools/Harness/_verify_next/quick.json:1556",
+     "tools/VibeManager/extension.js:756",
+     "tools/VibeManager/quick.json:2617"
+    ]
+   },
+   {
+    "name": "_matrix.csv",
+    "class": "파일 이름",
+    "exists_in_asisfacts": false,
+    "ref_count": 1,
+    "refs": [
+     "tools/E2E/gen-e2e.js:541"
+    ]
+   },
+   {
+    "name": "_summary.csv",
+    "class": "파일 이름",
+    "exists_in_asisfacts": false,
+    "ref_count": 1,
+    "refs": [
+     "tools/VibeManager/extension.js:756"
+    ]
+   },
+   {
+    "name": "a.csv",
+    "class": "시험 자료",
+    "exists_in_asisfacts": false,
+    "ref_count": 1,
+    "refs": [
+     "tools/VibeManager/test/t_orch_longrun.js:35"
+    ]
+   },
+   {
+    "name": "asis_items.csv",
+    "class": "파일 이름",
+    "exists_in_asisfacts": false,
+    "ref_count": 2,
+    "refs": [
+     "tools/Docs/ui_design_lookup.py:211",
+     "tools/Docs/ui_design_lookup.py:664"
+    ]
+   },
+   {
+    "name": "auth.csv",
+    "class": "파일 이름",
+    "exists_in_asisfacts": false,
+    "ref_count": 1,
+    "refs": [
+     "tools/Docs/ui_design.py:530"
+    ]
+   },
+   {
+    "name": "b.csv",
+    "class": "시험 자료",
+    "exists_in_asisfacts": false,
+    "ref_count": 4,
+    "refs": [
+     "tools/VibeManager/test/t_orch_longrun.js:100",
+     "tools/VibeManager/test/t_orch_longrun.js:112",
+     "tools/VibeManager/test/t_orch_longrun.js:35",
+     "tools/VibeManager/test/t_orch_longrun.js:99"
+    ]
+   },
+   {
+    "name": "c.csv",
+    "class": "시험 자료",
+    "exists_in_asisfacts": false,
+    "ref_count": 2,
+    "refs": [
+     "tools/VibeManager/test/t_orch_longrun.js:100",
+     "tools/VibeManager/test/t_orch_longrun.js:35"
+    ]
+   },
+   {
+    "name": "controls}.csv",
+    "class": "자리표시",
+    "exists_in_asisfacts": false,
+    "ref_count": 3,
+    "refs": [
+     "tools/Harness/_verify_next/_orig/facts_popup.py:9",
+     "tools/Harness/_verify_next/facts_popup.py:9",
+     "tools/Harness/verify/facts_popup.py:9"
+    ]
+   },
+   {
+    "name": "db_columns.csv",
+    "class": "파일 이름",
+    "exists_in_asisfacts": true,
+    "ref_count": 6,
+    "refs": [
+     "tools/Harness/_verify_next/_orig/save_diff.py:88",
+     "tools/Harness/_verify_next/_orig/save_diff.py:90",
+     "tools/Harness/_verify_next/save_diff.py:88",
+     "tools/Harness/_verify_next/save_diff.py:90",
+     "tools/Harness/verify/save_diff.py:88",
+     "tools/Harness/verify/save_diff.py:90"
+    ]
+   },
+   {
+    "name": "db_module_refs.csv",
+    "class": "파일 이름",
+    "exists_in_asisfacts": true,
+    "ref_count": 2,
+    "refs": [
+     "tools/Docs/ui_design_lookup.py:321",
+     "tools/Docs/ui_design_lookup.py:636"
+    ]
+   },
+   {
+    "name": "db_params.csv",
+    "class": "파일 이름",
+    "exists_in_asisfacts": true,
+    "ref_count": 19,
+    "refs": [
+     "tools/Harness/_verify_next/_orig/asis_live_rows.py:93",
+     "tools/Harness/_verify_next/_orig/gen_param_map.py:12",
+     "tools/Harness/_verify_next/_orig/gen_param_map.py:260",
+     "tools/Harness/_verify_next/_orig/gen_param_map_manual.py:30",
+     "tools/Harness/_verify_next/_orig/gen_param_map_manual.py:9",
+     "tools/Harness/_verify_next/_orig/judge.py:2571",
+     "tools/Harness/_verify_next/asis_live_rows.py:93",
+     "tools/Harness/_verify_next/gen_param_map.py:12",
+     "tools/Harness/_verify_next/gen_param_map.py:260",
+     "tools/Harness/_verify_next/gen_param_map_manual.py:30",
+     "tools/Harness/_verify_next/gen_param_map_manual.py:9",
+     "tools/Harness/_verify_next/judge.py:2573",
+     "tools/Harness/gen-pkg.js:5",
+     "tools/Harness/verify/asis_live_rows.py:190",
+     "tools/Harness/verify/gen_param_map.py:12",
+     "tools/Harness/verify/gen_param_map.py:396",
+     "tools/Harness/verify/gen_param_map_manual.py:30",
+     "tools/Harness/verify/gen_param_map_manual.py:9",
+     "tools/Harness/verify/judge.py:3075"
+    ]
+   },
+   {
+    "name": "db_resultsets.csv",
+    "class": "파일 이름",
+    "exists_in_asisfacts": true,
+    "ref_count": 6,
+    "refs": [
+     "tools/Harness/_verify_next/_orig/diff_verify.py:10",
+     "tools/Harness/_verify_next/_orig/diff_verify.py:217",
+     "tools/Harness/_verify_next/diff_verify.py:10",
+     "tools/Harness/_verify_next/diff_verify.py:217",
+     "tools/Harness/verify/diff_verify.py:11",
+     "tools/Harness/verify/diff_verify.py:328"
+    ]
+   },
+   {
+    "name": "edit_expect_manual.csv",
+    "class": "파일 이름",
+    "exists_in_asisfacts": false,
+    "ref_count": 3,
+    "refs": [
+     "tools/Harness/_verify_next/_orig/ledger.py:453",
+     "tools/Harness/_verify_next/ledger.py:453",
+     "tools/Harness/verify/facts_lockrules.py:2841"
+    ]
+   },
+   {
+    "name": "expressions.csv",
+    "class": "파일 이름",
+    "exists_in_asisfacts": false,
+    "ref_count": 2,
+    "refs": [
+     "tools/Docs/make_docs.py:209",
+     "tools/Docs/md2xlsx.py:29"
+    ]
+   },
+   {
+    "name": "facts_scan_ignore.csv",
+    "class": "시험 자료",
+    "exists_in_asisfacts": false,
+    "ref_count": 2,
+    "refs": [
+     "tools/VibeManager/test/t_orch_history_kind.js:24",
+     "tools/VibeManager/test/t_orch_history_kind.js:27"
+    ]
+   },
+   {
+    "name": "fixlist.csv",
+    "class": "파일 이름",
+    "exists_in_asisfacts": false,
+    "ref_count": 3,
+    "refs": [
+     "tools/Harness/_verify_next/_orig/quick.json:1239",
+     "tools/Harness/_verify_next/quick.json:1239",
+     "tools/VibeManager/quick.json:2308"
+    ]
+   },
+   {
+    "name": "grid.csv",
+    "class": "파일 이름",
+    "exists_in_asisfacts": false,
+    "ref_count": 3,
+    "refs": [
+     "tools/Docs/ui_design.py:530",
+     "tools/Docs/ui_design_lookup.py:211",
+     "tools/Docs/ui_design_lookup.py:643"
+    ]
+   },
+   {
+    "name": "grid_runs.csv",
+    "class": "파일 이름",
+    "exists_in_asisfacts": true,
+    "ref_count": 1,
+    "refs": [
+     "tools/VibeManager/extension.js:756"
+    ]
+   },
+   {
+    "name": "lbl_codes.csv",
+    "class": "파일 이름",
+    "exists_in_asisfacts": false,
+    "ref_count": 1,
+    "refs": [
+     "tools/Harness/gen.js:67"
+    ]
+   },
+   {
+    "name": "live_vs_static.csv",
+    "class": "파일 이름",
+    "exists_in_asisfacts": false,
+    "ref_count": 3,
+    "refs": [
+     "tools/Harness/_verify_next/_orig/asis_live_ingest.py:7",
+     "tools/Harness/_verify_next/asis_live_ingest.py:7",
+     "tools/Harness/verify/asis_live_ingest.py:7"
+    ]
+   },
+   {
+    "name": "measures.csv",
+    "class": "파일 이름",
+    "exists_in_asisfacts": false,
+    "ref_count": 1,
+    "refs": [
+     "tools/Docs/ui_design.py:530"
+    ]
+   },
+   {
+    "name": "meta.csv",
+    "class": "시험 자료",
+    "exists_in_asisfacts": false,
+    "ref_count": 3,
+    "refs": [
+     "tools/VibeManager/test/t_orch_longrun.js:132",
+     "tools/VibeManager/test/t_orch_longrun.js:15",
+     "tools/VibeManager/test/t_orch_longrun.js:87"
+    ]
+   },
+   {
+    "name": "pages.csv",
+    "class": "시험 자료",
+    "exists_in_asisfacts": false,
+    "ref_count": 1,
+    "refs": [
+     "tools/VibeManager/test/t_gate_why.js:43"
+    ]
+   },
+   {
+    "name": "param_map.csv",
+    "class": "파일 이름",
+    "exists_in_asisfacts": false,
+    "ref_count": 3,
+    "refs": [
+     "tools/Harness/_verify_next/_orig/gen_param_map_manual.py:9",
+     "tools/Harness/_verify_next/gen_param_map_manual.py:9",
+     "tools/Harness/verify/gen_param_map_manual.py:9"
+    ]
+   },
+   {
+    "name": "popup_args.csv",
+    "class": "파일 이름",
+    "exists_in_asisfacts": false,
+    "ref_count": 1,
+    "refs": [
+     "tools/Harness/verify/mapping_trace.py:1772"
+    ]
+   },
+   {
+    "name": "popups.csv",
+    "class": "파일 이름",
+    "exists_in_asisfacts": false,
+    "ref_count": 1,
+    "refs": [
+     "tools/Docs/make_docs.py:210"
+    ]
+   },
+   {
+    "name": "proc_meta.csv",
+    "class": "파일 이름",
+    "exists_in_asisfacts": false,
+    "ref_count": 3,
+    "refs": [
+     "tools/Harness/_verify_next/_orig/diff_verify.py:10",
+     "tools/Harness/_verify_next/diff_verify.py:10",
+     "tools/Harness/verify/diff_verify.py:11"
+    ]
+   },
+   {
+    "name": "proc_params.csv",
+    "class": "파일 이름",
+    "exists_in_asisfacts": false,
+    "ref_count": 6,
+    "refs": [
+     "tools/Harness/_verify_next/_orig/gen_param_map.py:12",
+     "tools/Harness/_verify_next/_orig/gen_param_map_manual.py:9",
+     "tools/Harness/_verify_next/gen_param_map.py:12",
+     "tools/Harness/_verify_next/gen_param_map_manual.py:9",
+     "tools/Harness/verify/gen_param_map.py:12",
+     "tools/Harness/verify/gen_param_map_manual.py:9"
+    ]
+   },
+   {
+    "name": "search_cond.csv",
+    "class": "파일 이름",
+    "exists_in_asisfacts": false,
+    "ref_count": 3,
+    "refs": [
+     "tools/Harness/_verify_next/_orig/applicability.py:9",
+     "tools/Harness/_verify_next/applicability.py:9",
+     "tools/Harness/verify/applicability.py:9"
+    ]
+   },
+   {
+    "name": "sheet_columns.csv",
+    "class": "파일 이름",
+    "exists_in_asisfacts": false,
+    "ref_count": 2,
+    "refs": [
+     "tools/Harness/_verify_next/criteria_build.py:14",
+     "tools/Harness/verify/criteria_build.py:14"
+    ]
+   },
+   {
+    "name": "sp_pair.csv",
+    "class": "파일 이름",
+    "exists_in_asisfacts": false,
+    "ref_count": 3,
+    "refs": [
+     "tools/Harness/_verify_next/_orig/save_diff_targets.py:7",
+     "tools/Harness/_verify_next/save_diff_targets.py:7",
+     "tools/Harness/verify/save_diff_targets.py:7"
+    ]
+   },
+   {
+    "name": "spreadinfo_defaults.csv",
+    "class": "파일 이름",
+    "exists_in_asisfacts": true,
+    "ref_count": 15,
+    "refs": [
+     "tools/Harness/_verify_next/_orig/facts_cellrules.py:27",
+     "tools/Harness/_verify_next/_orig/facts_cellrules.py:28",
+     "tools/Harness/_verify_next/_orig/facts_dyncols.py:32",
+     "tools/Harness/_verify_next/_orig/facts_dyncols.py:9",
+     "tools/Harness/_verify_next/_orig/facts_gridcols.py:127",
+     "tools/Harness/_verify_next/facts_cellrules.py:27",
+     "tools/Harness/_verify_next/facts_cellrules.py:28",
+     "tools/Harness/_verify_next/facts_dyncols.py:32",
+     "tools/Harness/_verify_next/facts_dyncols.py:9",
+     "tools/Harness/_verify_next/facts_gridcols.py:127",
+     "tools/Harness/verify/facts_cellrules.py:28",
+     "tools/Harness/verify/facts_cellrules.py:29",
+     "tools/Harness/verify/facts_dyncols.py:32",
+     "tools/Harness/verify/facts_dyncols.py:9",
+     "tools/Harness/verify/facts_gridcols.py:127"
+    ]
+   },
+   {
+    "name": "tobe_items.csv",
+    "class": "파일 이름",
+    "exists_in_asisfacts": false,
+    "ref_count": 3,
+    "refs": [
+     "tools/Docs/ui_design_lookup.py:211",
+     "tools/Docs/ui_design_lookup.py:643",
+     "tools/Docs/ui_design_lookup.py:664"
+    ]
+   },
+   {
+    "name": "validations.csv",
+    "class": "파일 이름",
+    "exists_in_asisfacts": false,
+    "ref_count": 2,
+    "refs": [
+     "tools/Docs/make_docs.py:208",
+     "tools/Docs/md2xlsx.py:29"
+    ]
+   },
+   {
+    "name": "verify_ledger.csv",
+    "class": "파일 이름",
+    "exists_in_asisfacts": false,
+    "ref_count": 2,
+    "refs": [
+     "tools/Harness/verify/improve_discover.py:12",
+     "tools/Harness/verify/improve_discover.py:241"
+    ]
+   },
+   {
+    "name": "wiring.csv",
+    "class": "파일 이름",
+    "exists_in_asisfacts": false,
+    "ref_count": 4,
+    "refs": [
+     "tools/Docs/ui_design.py:530",
+     "tools/Docs/ui_design_lookup.py:211",
+     "tools/Docs/ui_design_lookup.py:345",
+     "tools/Docs/ui_design_lookup.py:530"
+    ]
+   }
+  ]
+ }
 }

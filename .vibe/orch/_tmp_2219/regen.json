@@ -1,0 +1,37 @@
+{
+ "at": "2026-12-03 21:24:50",
+ "screens": 52,
+ "snapshot": ".vibe/orch/selfcheck/lockfacts_snap/20261203_212312",
+ "fail": [],
+ "changed_cells": 34,
+ "changed_by_screen": {
+  "SSP0046": 34
+ },
+ "transitions": {
+  "COND/UNKNOWN → COND/N": 18,
+  "Y/UNKNOWN → Y/N": 12,
+  "Y/UNKNOWN → Y/COND": 2,
+  "COND/UNKNOWN → COND/COND": 2
+ },
+ "row_diff": [],
+ "examples": [
+  "SSP0046 Cell Biz.FROM_SITE: 해석 못 한 잠금: EditButton:563 siMain.LockRange(iRow, iStartCol + FrozenCnt + 1, iRow, siMa · EditButton: → 잠금 (EditButton:464)",
+  "SSP0046 Cell Biz.INCOTERMS: 해석 못 한 잠금: EditButton:563 siMain.LockRange(iRow, iStartCol + FrozenCnt + 1, iRow, siMa · EditButton: → 잠금 (EditButton:464)",
+  "SSP0046 Pack Biz.TEAM_NAME_KO: 해석 못 한 잠금: EditButton:563 siMain.LockRange(iRow, iStartCol + FrozenCnt + 1, iRow, siMa · EditButton: → 잠금 (EditButton:464)",
+  "SSP0046 Cell Biz.MEASURE: 해석 못 한 잠금: EditButton:563 siMain.LockRange(iRow, iStartCol + FrozenCnt + 1, iRow, siMa · EditButton: → 잠금 (EditButton:464)",
+  "SSP0046 Pack Biz.BOD_ID: 해석 못 한 잠금: EditButton:563 siMain.LockRange(iRow, iStartCol + FrozenCnt + 1, iRow, siMa · EditButton: → 잠금 (EditButton:464)",
+  "SSP0046 Cell Biz.TR_MODE: 해석 못 한 잠금: EditButton:563 siMain.LockRange(iRow, iStartCol + FrozenCnt + 1, iRow, siMa · EditButton: → 잠금 (EditButton:464)",
+  "SSP0046 Cell Biz.ITEM_ID: 해석 못 한 잠금: EditButton:563 siMain.LockRange(iRow, iStartCol + FrozenCnt + 1, iRow, siMa · EditButton: → 잠금 (EditButton:464)",
+  "SSP0046 Cell Biz.FCST_TYPE: 해석 못 한 잠금: EditButton:563 siMain.LockRange(iRow, iStartCol + FrozenCnt + 1, iRow, siMa · EditButton: → RULES:[{\"g\": \"\", \"lock\": \"Y\", \"ref\": \"EditButton:464\"}, {\"g\": \"COL(SHIP_FROZEN)!=0 && COL(MEASURE)=="
+ ],
+ "unknown_before": 80,
+ "raw_rules_before": 206,
+ "raw_atoms_before": 852,
+ "loop_approx_before": 51,
+ "unresolved_before": 2,
+ "unknown_after": 46,
+ "raw_rules_after": 208,
+ "raw_atoms_after": 854,
+ "loop_approx_after": 53,
+ "unresolved_after": 0
+}

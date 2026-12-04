@@ -1,0 +1,102 @@
+{
+ "proposal": {
+  "id": "20261204031256_SELF",
+  "title": "P4 GATE 다시 판정과 GATE 파일 작성(미실행 게이트 실행 포함)",
+  "evidence": "Doc/vm_multi_project/p4/GATE_PASS 없음(2026-12-04 03:11 ls). B1/STOP 없음, STOP.bak_20261203_self0814 만 있음. B1/gate1.json 11:39:37 pass true files 182/182 PASS 4315 FAIL 0, gate2.json 11:42:05 pass true, gate3.json 11:42:06 diff_total 0, gate4.json 11:43:09 생성 파일 다름 0, gate5.json 12:04:41 row_diff_total 0(--check 모드, 개선안 20261203120049_SELF history 12:05:29). 03:11:36 'p4_bundle.py status B1' = 원장 193개, 원장과 다름 185개, STOP 없음, 뺀 파일 19개. git diff HEAD 기준 B1 원장 파일 41개가 게이트 측정(12:04) 뒤 바뀜(diff_verify.py 12-03 23:26, facts_lockrules.py 12-04 00:23, improve_discover.py 12-04 00:53 등). 묶음 2~6 원장 없음(p4 아래 B1, B2 폴더만 있고 B2 는 lib_rows.csv 1개). REPORT.md 4절 (다) 3건 중 묶음1 미반영, STOP 은 해소(개선안 20261203020146_SELF 07:45 183파일 재반영, 20261203020145_SELF 게이트 1 읽기 수정), 묶음 2~6 게이트 1~5 미실행은 남음. 게이트 6(03:48:58), 결과 폴더 밖 변경, Git 동작 차이(03:59:07) 측정은 그 뒤 보완 12건 전의 값임. 같은 대상의 끝나지 않은 사건 20261204025620_INC(결과 확인용, 원인 다름)",
+  "targets": [
+   "Doc/vm_multi_project/p4/GATE_PASS (신규)",
+   "Doc/vm_multi_project/p4/REPORT.md",
+   "Doc/vm_multi_project/p4/B2/ledger.json (신규)",
+   "Doc/vm_multi_project/p4/B3 (신규)",
+   "Doc/vm_multi_project/p4/B4 (신규)",
+   "Doc/vm_multi_project/p4/B5 (신규)",
+   "Doc/vm_multi_project/p4/B6 (신규)",
+   "Doc/vm_multi_project/p4/gate6_assets.json",
+   "Doc/vm_multi_project/p4/changed_outside.md",
+   "Doc/vm_multi_project/p4/git_same.md",
+   "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+  ],
+  "before_after": "전: REPORT.md 에 'GATE 다시 판정' 절 0개, GATE_PASS 없음, 묶음 2~6 게이트 1~5 미측정. 후: (1) 묶음1 게이트 1~5 를 지금 파일 상태로 'p4_bundle.py gates B1 --check' 로 다시 잼. 원장 사본이 01:21 판이라 실패 때 되돌리면 뒤에 바뀐 41파일의 다른 작업 변경이 지워지므로 되돌리기 없는 확인 모드만 씀. (2) 묶음 2~6(E2E 45, AsisLive 28, DbConn 5, Docs 12, 그 밖 83 + B1 에서 뺀 19) 원장을 changed_outside.md 묶음 목록으로 만들고, 반영 전 사본은 P4 시작 전 백업 커밋 008e3d077 판으로 둠. 묶음 순서대로 gates --check 실행. (3) 게이트 6, 결과 폴더 밖 변경, Git 동작 차이를 다시 잼. (4) REPORT.md 완료 조건을 한 줄씩 값, 시각, 출처 파일로 다시 적고, 실패 항목을 (가) 단계와 무관한 변경 (나) 검사 부산물 (다) 실제 결함으로 나눔. (5) (가), (나)만 남으면 GATE_PASS 를 만듦(첫 줄 시각, 다음 줄부터 근거). (다)가 남으면 고칠 수 있는 것은 고치고 다시 판정함. 못 고치면 GATE_PASS 를 만들지 않고 human 에 항목, 근거, 권장안을 적음. (6) 앞 판정 사람 결정 2번(묶음 2~6 그대로 두고 게이트로 판정), 3번(Doc/recon 5개를 검사 부산물로 분류)은 권장안으로 진행하고 결정 목록에 항목, 선택, 근거, 되돌리는 방법을 적음. 측정하지 않은 값은 미측정으로 적음",
+  "verify": "1) ls Doc/vm_multi_project/p4/GATE_PASS: 반영 전 없음(03:11) → 반영 뒤 (다) 0건이면 있음, 첫 줄 시각 형식 확인. (다)가 남으면 없음이고 결과 JSON human 에 항목이 있어야 함. 2) grep -c '^## GATE 다시 판정' Doc/vm_multi_project/p4/REPORT.md: 반영 전 0 → 반영 뒤 1. 3) ls -d Doc/vm_multi_project/p4/B[2-6]/summary.json: 반영 전 0개 → 반영 뒤 5개. 4) python -u Doc/vm_multi_project/p4/p4_bundle.py status B1: 반영 전 원장과 다름 185, STOP 없음 → 반영 뒤 STOP 없음(확인 모드라 되돌림 0, 다름 185 유지)",
+  "sig": "pn gate 다시 판정과 gate 파일 작성 미실행 게이트 실행 포함",
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxg2"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "ls Doc/vm_multi_project/p4/GATE_PASS: 반영 전 없음(03:11) → 반영 뒤 있음(03:37:58). 첫 줄 '2026-12-04 03:37 P4 GATE_PASS 다시 판정 통과(묶음 1~6 게이트 1~5, 게이트 6, 결과 폴더 밖 변경, Git 동작 차이), 게이트 7 사용자 확인 대기'. (다) 0건"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "note": "grep -c '^## GATE 다시 판정' REPORT.md: 0 → 1 (03:38:22)"
+   },
+   {
+    "n": 3,
+    "result": "pass",
+    "note": "ls -d Doc/vm_multi_project/p4/B[2-6]/summary.json: 0개(No such file) → 5개 B2~B6 (03:37:58)"
+   },
+   {
+    "n": 4,
+    "result": "pass",
+    "note": "p4_bundle.py status B1: 03:16:48 '원장 193개, 원장과 다름 185개, STOP 없음, 뺀 파일 19개' → 03:37:58 같은 값. ls B*/STOP 없음"
+   }
+  ],
+  "changed_files": [
+   "Doc/vm_multi_project/p4/GATE_PASS",
+   "Doc/vm_multi_project/p4/REPORT.md",
+   "Doc/vm_multi_project/p4/changed_outside.md",
+   "Doc/vm_multi_project/p4/git_same.md",
+   "Doc/vm_multi_project/p4/gate6_assets.json",
+   "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+   "Doc/vm_multi_project/p4/B1/gate1.json, gate1_run_all.txt, gate2.json, gate2_selfcheck.txt, gate3.json, gate3/, gate4.json, gate5.json, summary.json, summary_g123.json (앞 결과 사본 *.bak_20261204_regate)",
+   "Doc/vm_multi_project/p4/B2/ledger.json, backup/, gate1~5.json, gate1_run_all.txt, gate2_selfcheck.txt, gate3/, gate5_backup/, summary.json, summary_g123.json",
+   "Doc/vm_multi_project/p4/B3 (B2 와 같은 구성)",
+   "Doc/vm_multi_project/p4/B4 (B2 와 같은 구성)",
+   "Doc/vm_multi_project/p4/B5 (B2 와 같은 구성)",
+   "Doc/vm_multi_project/p4/B6 (B2 와 같은 구성, ledger excluded 6개)"
+  ],
+  "verify_result": "2026-12-04 03:16:48 반영 전: GATE_PASS 없음, 'GATE 다시 판정' 절 0, B2~B6 summary.json 0개, status B1 원장과 다름 185 STOP 없음. 03:17:06~03:34:39 p4_bundle.py gates B1~B6 --check(게이트 3 실패 뒤 4, 5 를 하나씩 이어 실행): 게이트 1 6묶음 204/204 PASS 4972 FAIL 0, 게이트 2 6묶음 종료 코드 0/0, 게이트 3 6묶음 rulesDir 1키 차이(종전 계산식 대비 차이 0), 게이트 4 6묶음 생성 파일 다름 0, 지금 폴더 DMF0042 2개 다름, 게이트 5 6묶음 통과(바꿔 끼우기 185/45/28/5/12/80, 충돌 0, 행 차이 0). 03:35:09 p4_gate6.py 비교 280, 이름 차이 3, 해시 차이 9, P4 변경 원인 0, 해석기 원인 0, 불일치 0, 도구 판정 pass false. 03:35:46 p4_outside.py regate: git 설정 값 차이 0, project.json git d698f1c69556ae7c 같음, 묶음 원장 밖 P4 변경 0, git status 에 없는 277건은 백업 커밋 403a1d74e 에 277건 있음. 03:37:58 반영 뒤: GATE_PASS 있음, 절 1, summary.json 5개, status B1 다름 185 STOP 없음. 03:38:22 doc_style REPORT.md 위반 0, changed_outside.md 위반 0, git_same.md 위반 0, GATE_PASS 위반 0",
+  "note": "확인 모드라 묶음 파일 되돌림 0. 묶음 2~6 반영 전 사본 = git 008e3d077 판(cat-file --filters). 묶음6 에서 workbench.js(다른 작업 d352ef74 가 고치는 중)와 008e3d077 판에 없던 5개를 바꿔 끼우기에서 뺌(결정 K3). 게이트 3, 4, 6 실패는 모두 P4 밖 원인이라 (가)로 분류: 게이트 3 = 개선안 20261202120659_SELF 의 package.json rulesDir 기본값 변경, 게이트 4 = 잠금 규칙 개선안 20261203042219_SELF_2, 20261203042220_SELF 뒤 DMF0042 2개 재생성, 게이트 6 = P4 changed_files 밖 12건. 게이트 6 이름 차이 2건은 열린 개선안 20261203201715_SELF 대상과 같아 새 안을 올리지 않음. 앞 판정 사람 결정 2번, 3번과 Doc/recon 5개는 사용자 상시 지시(2026-12-03, 사람 판단, 승인을 기다리지 않고 권장안 처리)에 따라 권장안으로 진행하고 결정 목록 K1, K2 에 적음. 실행 스크립트는 %TEMP%\\p4_regate(저장소 밖). 게이트 7 은 사용자 확인 대기. 남은 항목: 게이트 7(사용자 CheckList 실행 필요). 걸린 시간 03:13:36~03:38:22, 24분 46초. 가장 긴 단계는 묶음 1~6 게이트(17분 33초)",
+  "followups": [
+   {
+    "title": "P0 기준값 baseline.json paths rulesDir 를 지금 값으로 갱신",
+    "evidence": "Doc/vm_multi_project/p0/baseline.json paths.values.rulesDir = C:\\Projects\\NSCM\\rules(12-02 12:34). C:\\Projects\\NSCM\\rules 폴더 없음. 개선안 20261202120659_SELF(12-03 13:38)가 tools/VibeManager/package.json vibeManager.rulesDir 기본값을 'tools/Harness/rules' 로 바꿈. 12-04 03:19~03:33 묶음 1~6 게이트 3 이 이 1키로 실패(B1~B6/gate3.json diff_total 3, diff_vs_p0_calc 0)",
+    "targets": [
+     "Doc/vm_multi_project/p0/baseline.json"
+    ],
+    "before_after": "전: paths.values.rulesDir = C:\\Projects\\NSCM\\rules. 후: C:\\Projects\\NSCM\\tools\\Harness\\rules, 변경 근거로 개선안 20261202120659_SELF 를 기록",
+    "verify": "python -u Doc/vm_multi_project/p4/p4_bundle.py gates B1 --gates 3 --check: 지금 실패 diff_total 3(03:19:40) → 반영 뒤 통과 diff_total 0",
+    "rollback": "baseline.json 반영 전 .bak 사본으로 복원",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "03:13:10 VMO 자동(게이트 통과 조건): 승인",
+  "03:13:17 VMO: 반영 전 게이트: 구문 검사 76개 파일 통과, 시험 204/204개 파일 통과(PASS 4972, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 02:58:26), 정의 정합 통과 · 백업 태그 20261204_self0313",
+  "03:13:21 VMO: 반영 시작",
+  "03:43:26 VMO: 반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "03:43:26 VMO: 반영 실패. Claude exit 1 (시간 초과) · 대상 파일 7개 복원(REPORT.md AI 편집 9건만 되돌림(반영 전과 같음) / gate6_assets.json 사본으로 복원(AI 실행 기록에 이 파일 편집 없음). 덮기 전 파일 Doc/vm_multi_project/p4/gate6_assets.json.bak_prerestore_20261204_034326 / changed_outside.md AI 편집 2건만 되돌림(반영 전과 같음) / git_same.md AI 편집 1건만 되돌림(반영 전과 같음) / _TWO_SCREENS_DECISIONS.md AI 편집 1건만 되돌림(반영 전과 같음)) · 복원 실패 4개 · 대상 밖 변경 Doc/_doc_style/REPORT.md.style.csv, Doc/_doc_style/changed_outside.md.style.csv, Doc/verify/_engine_selfcheck.json, Doc/vm_multi_project/p4/B1/gate1.json, Doc/vm_multi_project/p4/B1/gate1_run_all.txt, Doc/vm_multi_project/p4/B1/summary.json 는 AI 가 고치지 않아 그대로 남음"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261204031256_SELF",
+ "heldFollowups": [
+  {
+   "title": "P0 기준값 baseline.json paths rulesDir 를 지금 값으로 갱신",
+   "evidence": "Doc/vm_multi_project/p0/baseline.json paths.values.rulesDir = C:\\Projects\\NSCM\\rules(12-02 12:34). C:\\Projects\\NSCM\\rules 폴더 없음. 개선안 20261202120659_SELF(12-03 13:38)가 tools/VibeManager/package.json vibeManager.rulesDir 기본값을 'tools/Harness/rules' 로 바꿈. 12-04 03:19~03:33 묶음 1~6 게이트 3 이 이 1키로 실패(B1~B6/gate3.json diff_total 3, diff_vs_p0_calc 0)",
+   "targets": [
+    "Doc/vm_multi_project/p0/baseline.json"
+   ]
+  }
+ ],
+ "followups": []
+}

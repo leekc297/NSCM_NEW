@@ -1,35 +1,49 @@
 {
-  "id": "20261202191228_SELF",
-  "at": "2026-12-02T19:12:28+09:00",
-  "ms": 1796206348266,
-  "source": "self",
-  "status": "pending",
-  "sig": "창 사용 중 projectroot 설정 변경이 활성화 때 넣은 vibe_project 에 가려짐",
-  "title": "창 사용 중 projectRoot 설정 변경이 활성화 때 넣은 VIBE_PROJECT 에 가려짐",
-  "evidence": "vibe-ctx.js:125 VIBE_PROJECT 가 projectRoot 설정(131)보다 먼저 적용. extension.js pickStartProject 가 감지한 루트를 VIBE_PROJECT 에 넣음. onDidChangeConfiguration 은 pathsMemo 만 비움",
-  "targets": [
-    "tools/VibeManager/extension.js",
-    "tools/VibeManager/test/t_chain_abort.js",
-    "tools/VibeManager/test/t_orch_selfcheck.js",
-    "tools/VibeManager/test/t_wb_load.js"
-  ],
-  "before_after": "onDidChangeConfiguration 에서 vibeManager.projectRoot 가 바뀌고 창 선택(vibeManager.projectId)이 없으면 VIBE_PROJECT 를 지우고 pickStartProject 다시 실행 → afterProjectChange",
-  "verify": "node --check extension.js, t_wb_load.js PASS",
-  "rollback": "extension.js .bak 복원",
-  "impact": "fix",
-  "level": "",
-  "levelWhy": "",
-  "incident": "",
-  "screen": "",
-  "history": [],
-  "self": true,
-  "check": "FU",
-  "selfKey": "FU|20261202171751_SELF",
-  "kind": "fix",
-  "testsAdded": [
-    "tools/VibeManager/test/t_chain_abort.js",
-    "tools/VibeManager/test/t_orch_selfcheck.js",
-    "tools/VibeManager/test/t_wb_load.js"
-  ],
-  "waitNote": "앞 차례 대기: 20261202190358_SELF"
+ "id": "20261202191228_SELF",
+ "at": "2026-12-02T19:12:28+09:00",
+ "ms": 1796206348266,
+ "source": "self",
+ "status": "pending",
+ "sig": "창 사용 중 projectroot 설정 변경이 활성화 때 넣은 vibe_project 에 가려짐",
+ "title": "창 사용 중 projectRoot 설정 변경이 활성화 때 넣은 VIBE_PROJECT 에 가려짐",
+ "evidence": "vibe-ctx.js:125 VIBE_PROJECT 가 projectRoot 설정(131)보다 먼저 적용. extension.js pickStartProject 가 감지한 루트를 VIBE_PROJECT 에 넣음. onDidChangeConfiguration 은 pathsMemo 만 비움",
+ "targets": [
+  "tools/VibeManager/extension.js",
+  "tools/VibeManager/test/t_chain_abort.js",
+  "tools/VibeManager/test/t_orch_selfcheck.js",
+  "tools/VibeManager/test/t_wb_load.js"
+ ],
+ "before_after": "onDidChangeConfiguration 에서 vibeManager.projectRoot 가 바뀌고 창 선택(vibeManager.projectId)이 없으면 VIBE_PROJECT 를 지우고 pickStartProject 다시 실행 → afterProjectChange",
+ "verify": "node --check extension.js, t_wb_load.js PASS",
+ "rollback": "extension.js .bak 복원",
+ "impact": "fix",
+ "level": "",
+ "levelWhy": "",
+ "incident": "",
+ "screen": "",
+ "history": [
+  {
+   "at": "2026-12-03 18:26:24",
+   "by": "사용자",
+   "what": "BATCH JOB 재취합: 프로젝트 도입(멀티 프로젝트) → VM 전환 연결 묶음으로 보류. 종전 위치 지금 묶음"
+  }
+ ],
+ "self": true,
+ "check": "FU",
+ "selfKey": "FU|20261202171751_SELF",
+ "kind": "fix",
+ "testsAdded": [
+  "tools/VibeManager/test/t_chain_abort.js",
+  "tools/VibeManager/test/t_orch_selfcheck.js",
+  "tools/VibeManager/test/t_wb_load.js"
+ ],
+ "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+ "park": {
+  "group": "VM 전환 연결",
+  "at": "2026-12-03 18:26:24",
+  "by": "사용자 지시 2026-12-03 재취합",
+  "from": "지금 묶음"
+ },
+ "autoWaitMs": 1801473984264,
+ "autoTried": false
 }

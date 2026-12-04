@@ -10,7 +10,7 @@
   출력 = 결과 분포 전후, 바뀐 행(전 → 후), 한쪽에만 있는 행. 결과 파일 Doc/verify/<ID>/ledger_diff.json
   종료코드 0 = 차이 0건 / 1 = 차이 있음 / 2 = 입력 오류
 """
-import argparse, collections, csv, datetime, json, os, shutil, sys, tempfile
+import argparse, collections, csv, datetime, hashlib, json, os, shutil, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 try:
@@ -29,6 +29,33 @@ def diff(a, b):
     """(바뀐 행 [(row_id, rule, 전, 후)], 전에만 [row_id], 후에만 [row_id])"""
     ch = [(k, a[k].get('rule_id', ''), a[k].get('result', ''), b[k].get('result', '')) for k in sorted(a) if k in b and a[k].get('result', '') != b[k].get('result', '')]
     return ch, sorted(k for k in a if k not in b), sorted(k for k in b if k not in a)
+
+
+def sha1_of(p):
+    h = hashlib.sha1()
+    with open(p, 'rb') as f:
+        for blk in iter(lambda: f.read(1 << 20), b''):
+            h.update(blk)
+    return h.hexdigest()
+
+
+def same_baselines(base_root, name, sha):
+    """같은 내용 기준선 이름 목록. 2026-12-03 개선안 20261201083040_SELF: D2~D4 기준선 원장 SHA1 동일(eb4aa4d9)로 단계별 영향을 가를 수 없던 문제."""
+    out = []
+    if not os.path.isdir(base_root):
+        return out
+    for nm in sorted(os.listdir(base_root)):
+        lp = os.path.join(base_root, nm, 'verify_ledger.csv')
+        if nm == name or not os.path.isfile(lp):
+            continue
+        s = ''
+        try:
+            s = json.load(open(os.path.join(base_root, nm, 'baseline.json'), encoding='utf-8')).get('sha1', '')
+        except (OSError, ValueError):
+            pass
+        if (s or sha1_of(lp)) == sha:
+            out.append(nm)
+    return out
 
 
 def report(a, b, label_a, label_b):
@@ -71,9 +98,34 @@ def selftest():
         chk('판정 바뀐 행 1 · 전에만 1 · 후에만 1', ch == [('V-2', 'A3', 'ERROR', 'PASS')] and oa == ['V-3'] and ob == ['V-9'])
         r = report(a, c, 'a', 'c'); chk('보고 same = False · 분포 기록', r['same'] is False and r['dist_before'] == {'PASS': 1, 'ERROR': 1, 'FAIL': 1})
         chk('같은 원장 same = True', report(a, b, 'a', 'b')['same'] is True)
+        vd = os.path.join(d, 'vd'); os.makedirs(vd)
+        shutil.copy2(os.path.join(d, 'a.csv'), os.path.join(vd, 'verify_ledger.csv'))
+        save_baseline(vd, 'T', 'D2_before')
+        save_baseline(vd, 'T', 'D3_before')
+        j3 = json.load(open(os.path.join(vd, 'baseline', 'D3_before', 'baseline.json'), encoding='utf-8'))
+        shutil.copy2(os.path.join(d, 'c.csv'), os.path.join(vd, 'verify_ledger.csv'))
+        save_baseline(vd, 'T', 'D4_before')
+        j4 = json.load(open(os.path.join(vd, 'baseline', 'D4_before', 'baseline.json'), encoding='utf-8'))
+        chk('같은 내용 보관 = 앞 기준선 알림 · 다른 내용 = 알림 없음', j3['same_as'] == ['D2_before'] and j4['same_as'] == [] and len(j3['sha1']) == 40)
     finally:
         shutil.rmtree(d, ignore_errors=True)
     print('ALL PASS' if ok else 'SOME FAIL'); return 0 if ok else 1
+
+
+def save_baseline(vd, mid, name):
+    cur = os.path.join(vd, 'verify_ledger.csv'); base_root = os.path.join(vd, 'baseline')
+    sha = sha1_of(cur); same = same_baselines(base_root, name, sha)
+    bd = os.path.join(base_root, name); os.makedirs(bd, exist_ok=True); n = 0
+    for fn in KEEP:
+        if os.path.exists(os.path.join(vd, fn)):
+            shutil.copy2(os.path.join(vd, fn), os.path.join(bd, fn)); n += 1
+    rows = read(cur); dist = collections.Counter(r.get('result', '') for r in rows.values())
+    with open(os.path.join(bd, 'baseline.json'), 'w', encoding='utf-8') as f:
+        json.dump({'at': datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'), 'rows': len(rows), 'dist': dict(dist), 'files': n, 'sha1': sha, 'same_as': same}, f, ensure_ascii=False, indent=1)
+    print(f"[OK] 기준선 보관 Doc/verify/{mid}/baseline/{name} · 파일 {n}개 · 원장 {len(rows)}행 · SHA1 {sha[:8]} · " + ' · '.join(f'{k} {v}' for k, v in sorted(dist.items())))
+    if same:
+        print(f"[WARN] 앞 기준선 {', '.join(same)} 과 원장 내용 같음(SHA1 {sha[:8]}). 원장이 다시 만들어지지 않았으면 단계별 영향을 가를 수 없음. 해당 단계 CheckList 실행 뒤 다시 보관")
+    return 0
 
 
 def main():
@@ -94,14 +146,7 @@ def main():
     if not os.path.exists(cur):
         print(f'[ERROR] 원장 없음: Doc/verify/{mid}/verify_ledger.csv'); return 2
     if a.save:
-        bd = os.path.join(vd, 'baseline', a.save); os.makedirs(bd, exist_ok=True); n = 0
-        for fn in KEEP:
-            if os.path.exists(os.path.join(vd, fn)):
-                shutil.copy2(os.path.join(vd, fn), os.path.join(bd, fn)); n += 1
-        rows = read(cur); dist = collections.Counter(r.get('result', '') for r in rows.values())
-        json.dump({'at': datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'), 'rows': len(rows), 'dist': dict(dist), 'files': n}, open(os.path.join(bd, 'baseline.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-        print(f"[OK] 기준선 보관 Doc/verify/{mid}/baseline/{a.save} · 파일 {n}개 · 원장 {len(rows)}행 · " + ' · '.join(f'{k} {v}' for k, v in sorted(dist.items())))
-        return 0
+        return save_baseline(vd, mid, a.save)
     bp = os.path.join(vd, 'baseline', a.base, 'verify_ledger.csv')
     if not os.path.exists(bp):
         print(f'[ERROR] 기준선 없음: Doc/verify/{mid}/baseline/{a.base}/verify_ledger.csv'); return 2

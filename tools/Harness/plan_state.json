@@ -1,26 +1,6 @@
 {
- "plan": "20261201160653_VISION",
- "at": "2026-12-03 06:21:24",
- "items": [
-  {
-   "name": "orch-batch holdFollowups/releaseHeld",
-   "status": "done",
-   "at": "2026-12-03 06:22:54"
-  },
-  {
-   "name": "orch-improve 성공 뒤 등록, 실패 보관, reject 등록",
-   "status": "done",
-   "at": "2026-12-03 06:22:54"
-  },
-  {
-   "name": "orch-selfcheck 진단 입력 heldFollowups, covered, revise/retry/stop",
-   "status": "done",
-   "at": "2026-12-03 06:22:54"
-  },
-  {
-   "name": "test t_followups_failed.js",
-   "status": "done",
-   "at": "2026-12-03 06:24:18"
-  }
- ]
+ "plan": "",
+ "items": [],
+ "cleared": "2026-12-04 02:51:49",
+ "last": "작업 고르기 빠르게 열기"
 }

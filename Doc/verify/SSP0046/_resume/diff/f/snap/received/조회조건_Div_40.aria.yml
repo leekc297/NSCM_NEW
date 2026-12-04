@@ -1,0 +1,34 @@
+- img
+- text: Div
+- combobox: 81 Automotive Battery
+- button "Open"
+- text: Team
+- combobox "ALL"
+- button "Open"
+- text: End Customer
+- combobox "ALL"
+- button "Open"
+- img
+- text: Period
+- textbox "YYYY.MM.DD" [disabled]: 2026.12.03
+- text: ~
+- textbox "YYYY.MM.DD" [disabled]: 2027.01.27
+- text: Sales Site
+- combobox "ALL"
+- button "Open"
+- text: PJT
+- textbox
+- button
+- text: Model/Nickname
+- textbox
+- button
+- text: From Site
+- combobox "ALL"
+- button "Open"
+- button "Search(F5)"
+- button
+- separator
+- text: Bucket
+- combobox: Daily
+- button "Open"
+# visual-order: Div > Team > End Customer > Period > Sales Site > Model/Nickname > Bucket

@@ -1,0 +1,28 @@
+{
+  "id": "20261203082747_INC",
+  "at": "2026-12-03T08:27:47+09:00",
+  "ms": 1796254067909,
+  "source": "incident",
+  "status": "pending",
+  "sig": "감시 상태가 기록 파일을 처음부터 다시 읽을 때 옛 실행을 넣지 않게 하고 하위 pid 가 없는 실행은 진행 없음으로 올리지 않음",
+  "title": "감시 상태가 기록 파일을 처음부터 다시 읽을 때 옛 실행을 넣지 않게 하고, 하위 PID 가 없는 실행은 진행 없음으로 올리지 않음",
+  "evidence": "events.jsonl:4774 proc.start(2026-11-25, 주인 12548, 하위 40240, proc.end 없음) · :16812 VM 38156 첫 기록 08:03:44 · :16857 R5 08:16:31 · :16858 run.cut 11-19~11-29 시작 19건 · :16860 R5 gone 08:17:01 · orch-state.js:96 크기 줄면 tailPos=0 뒤 거르기 없이 apply · :170,177 시작 재생만 24시간 거르기 · :77 하위 PID 소멸 10초 유예 · orch-watch.js:515-524 진행 없음 검사에 하위 PID 생존 확인 없음 · tasklist 08:24 PID 40240 없음, 12548 = copilotapp.exe",
+  "targets": [
+    "tools/VibeManager/orch-state.js",
+    "tools/VibeManager/orch-watch.js",
+    "tools/VibeManager/test/t_orch_state_old.js"
+  ],
+  "before_after": "변경 전: 1) tailTick 이 파일 크기 감소를 보면 0바이트부터 다시 읽어 모든 줄을 apply 함(:96,106). 2) snapshot.procs 에 하위 PID 소멸 유예 중 항목이 그대로 나가고 진행 없음 검사가 사건을 올림. 변경 후: 1) 다시 읽기일 때 이 VM 이 마지막으로 apply 한 사건 ms 보다 이른 줄과 REPLAY_MS(24시간)보다 이른 줄은 건너뜀. 2) snapshot.procs 에 dead(deadAt 있음 또는 하위 PID 없음) 표시를 넣고, orch-watch 진행 없음 검사는 dead 항목을 건너뜀. 정리는 종전대로 sweep 의 gone 경로가 맡음",
+  "verify": "node tools/VibeManager/test/t_orch_state_old.js 에 시험 2건 추가. (a) 임시 .vibe 에 2026-11-25 ms 의 proc.start 1줄을 넣고 tailPos 를 파일보다 크게 둔 뒤 tailTick 실행 → procs 0건(지금 코드 1건, 반영 전 미측정). (b) 주인=process.pid, 하위 PID=없는 번호인 proc 을 넣고 orch-watch tick 1회 → R5 진행 없음 사건 0건. 그 뒤 node tools/VibeManager/test/run_all.js 통과. 반영 뒤 VM 다시 로드 후 24시간 동안 t0 가 initMs 보다 24시간 넘게 이른 R5 사건 0건을 events.jsonl 로 확인",
+  "rollback": "orch-state.js, orch-watch.js 를 .bak_20261203_orch 로 되돌리고 시험 추가분 삭제",
+  "impact": "",
+  "level": "L2",
+  "levelWhy": "같은 원인 사건 2건(20261203_081631_R5_SCP0005, 20261203_081701_R5_SCP0005)이 같은 항목 1개에서 나옴. 같은 서명 재발 이력 0건이라 L3 조건(재발 2건 이상)에 들지 않음",
+  "incident": "20261203_081631_R5_SCP0005",
+  "screen": "SCP0005",
+  "history": [],
+  "kind": "fix",
+  "autoWaitMs": 1796288491888,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

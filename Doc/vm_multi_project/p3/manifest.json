@@ -3,6 +3,56 @@
   "created": "2026-12-02 21:39:40",
   "proposal": "20261202204457_SELF",
   "path_base": "repo root",
+  "row_gaps": {
+    "proposal": "20261202205151_SELF",
+    "measured": "2026-12-03 11:33",
+    "class_file": "Doc/vm_multi_project/p0/asset_class.csv",
+    "rule": "원문 행 키 중 분류표 item_id 에 없는 키 = PROJECT 계층 원문 등록 대상. 분류표에만 있는 키 = 원문 행 아님(등록 대상 없음)",
+    "targets": [
+      {
+        "file": "tools/VibeManager/user_rules.json",
+        "entry": "Doc/vm_multi_project/p3/layers/user_rules/manifest_entry.json",
+        "source_sha256": "c5cffaad3f4f55041a0a1c46f16bfb2308f837d599ed1a83d99fe59dff11cf7b",
+        "key": "items[].id",
+        "class_prefix": "UR-",
+        "source_rows": 386,
+        "class_rows": 340,
+        "gap_rows": 46,
+        "project_register": ["R341", "R342", "R343", "R344", "R345", "R346", "R347", "R348", "R349", "R350", "R351", "R352", "R353", "R354", "R355", "R356", "R357", "R358", "R359", "R360", "R361", "R362", "R363", "R364", "R365", "R366", "R367", "R368", "R369", "R370", "R371", "R372", "R373", "R374", "R375", "R376", "R377", "R378", "R379", "R380", "R381", "R382", "R383", "R384", "R385", "R386"],
+        "class_only": [],
+        "live_2026-12-03_1133": "원문 386행(sha256 c5cffaad3f4f), 분류표에 없는 키 46건 R341~R386. 층 분리 뒤 학습기가 R368~R386 19건 더함. 다음 층 분리 때 같은 규칙으로 PROJECT 등록",
+        "resplit_2026-12-03_1942": "개선안 20261203113629_SELF. 원문 386행 다시 분리, R368~R386 19건 PROJECT 등록(PROJECT 31 → 50행). split.js --check same:true"
+      },
+      {
+        "file": "tools/VibeManager/user_checks.json",
+        "entry": "Doc/vm_multi_project/p3/layers/user_checks/manifest_entry.json",
+        "source_sha256": "ed594b4c06305695c9909691e1e1d8b0bd8389a509a4faef24afd0a00a724e0d",
+        "key": "items[].id",
+        "class_prefix": "UC-",
+        "source_rows": 49,
+        "class_rows": 40,
+        "gap_rows": 9,
+        "project_register": ["U41", "U42", "U43", "U44", "U45", "U46", "U47", "U48", "U49"],
+        "class_only": [],
+        "live_2026-12-03_1133": "원문 49행(sha256 e6857881191d), 분류표에 없는 키 9건 U41~U49. 층 분리 뒤 U47~U49 3건 더해짐. 다음 층 분리 때 같은 규칙으로 PROJECT 등록",
+        "resplit_2026-12-03_1942": "개선안 20261203113629_SELF. 원문 49행(sha256 ed594b4c0630) 다시 분리, U47~U49 3건 PROJECT 등록(PROJECT 6 → 9행). split.js --check same:true"
+      },
+      {
+        "file": "tools/Harness/rules/tobe_rule_registry.csv",
+        "entry": "Doc/vm_multi_project/p3/layers/tobe_rule_registry/manifest_entry.json",
+        "source_sha256": "88f5de2a9c036b12ab162cb9d6c0cc9c824986fa02faf50ba23b6ef53b7960bb",
+        "key": "rule_id",
+        "class_prefix": "",
+        "source_rows": 357,
+        "class_rows": 358,
+        "gap_rows": 1,
+        "project_register": [],
+        "class_only": ["HR045"],
+        "class_only_note": "HR045 = 분류표 부분표 3(rules_hooks.csv) 560행의 파일 단위 행(class PROJECT, 열 이름 줄 근거). 원문 rule_id 아님. 부분표 2 239행 + HR045 = PROJECT 240행",
+        "live_2026-12-03_1133": "원문 sha256 88f5de2a9c03 그대로. 차이 1건 그대로"
+      }
+    ]
+  },
   "files": [
     {
       "file": "Doc/_rules_v2/hooks/destructive-git-ops.md",
@@ -205,12 +255,12 @@
       "layer": "BASE",
       "path": "Doc/vm_multi_project/p3/base/tools/Harness/verify/asis_live_doc.py",
       "kind": "코드",
-      "eol": "LF",
+      "eol": "CRLF",
       "bom": false,
       "final_newline": true,
       "encoding": "utf-8",
-      "sha256": "c82c2eeca5d372a43cfacba39f1ec0b37ea403ebd77cd7514478415f4759ed99",
-      "bytes": 9358
+      "sha256": "93ad5ab58864014796e9ea502ba96b3ea11a0258d2b313ecf0c235680dcffb98",
+      "bytes": 9739
     },
     {
       "file": "tools/Harness/verify/backlog_types.py",
@@ -218,12 +268,12 @@
       "layer": "BASE",
       "path": "Doc/vm_multi_project/p3/base/tools/Harness/verify/backlog_types.py",
       "kind": "코드",
-      "eol": "LF",
+      "eol": "CRLF",
       "bom": false,
       "final_newline": true,
       "encoding": "utf-8",
-      "sha256": "7d7a286fc300faf917a23183ede77643ad6b0c4fd3b387da0ae4a112dc551a01",
-      "bytes": 11608
+      "sha256": "358b951c327d0a8dbf13de3fd85acf2f3cc19a83d5fb1055fe70867ac3ca5c64",
+      "bytes": 11961
     },
     {
       "file": "tools/Harness/verify/checker_regress.py",
@@ -231,12 +281,12 @@
       "layer": "BASE",
       "path": "Doc/vm_multi_project/p3/base/tools/Harness/verify/checker_regress.py",
       "kind": "코드",
-      "eol": "LF",
+      "eol": "CRLF",
       "bom": false,
       "final_newline": true,
       "encoding": "utf-8",
-      "sha256": "44b0ca0c9b124ea81f1ce174c21a35ff6945a7d093c8574ec3ce4befcb4a2212",
-      "bytes": 8166
+      "sha256": "8525948b69bb91e3d8d2e1042f1eae02e2e24b26abee91581a54f26cf7e56394",
+      "bytes": 9243
     },
     {
       "file": "tools/Harness/verify/chkspeed_scan.py",
@@ -244,12 +294,12 @@
       "layer": "BASE",
       "path": "Doc/vm_multi_project/p3/base/tools/Harness/verify/chkspeed_scan.py",
       "kind": "코드",
-      "eol": "LF",
+      "eol": "CRLF",
       "bom": false,
       "final_newline": true,
       "encoding": "utf-8",
-      "sha256": "e6922f62d1b0ec4af1c99da7e8fa80aaf10d0afa27bd749d3eb7ad047497ccd6",
-      "bytes": 51862
+      "sha256": "75f57ab434f39165d46846902f170f474377c7ca638260c5f95dfc995afa480a",
+      "bytes": 52828
     },
     {
       "file": "tools/Harness/verify/dbq.py",
@@ -257,12 +307,12 @@
       "layer": "BASE",
       "path": "Doc/vm_multi_project/p3/base/tools/Harness/verify/dbq.py",
       "kind": "코드",
-      "eol": "LF",
+      "eol": "CRLF",
       "bom": false,
       "final_newline": true,
       "encoding": "utf-8",
-      "sha256": "31b934d070d058b0f497b6309f6ba32bc1a4a6ae6adee6d74d72b754f409b9a5",
-      "bytes": 1653
+      "sha256": "a968bd4cac3e9d598ade5bf219e04a552cc4c3a71b5ea516cc2755c24fc392df",
+      "bytes": 1868
     },
     {
       "file": "tools/Harness/verify/display_sort_check.py",
@@ -270,12 +320,12 @@
       "layer": "BASE",
       "path": "Doc/vm_multi_project/p3/base/tools/Harness/verify/display_sort_check.py",
       "kind": "코드",
-      "eol": "LF",
+      "eol": "CRLF",
       "bom": false,
       "final_newline": true,
       "encoding": "utf-8",
-      "sha256": "dc80ec1673efe7b15ed502d86f713245db3e4a3ecb533fa3a7c451e2570c5fcc",
-      "bytes": 4411
+      "sha256": "cd53f6b134f0731cf8f515181316a6f5bbeec1cdb51ffd45166630e10f6d2fa6",
+      "bytes": 4714
     },
     {
       "file": "tools/Harness/verify/doc_patterns.py",
@@ -300,8 +350,8 @@
       "bom": false,
       "final_newline": true,
       "encoding": "utf-8",
-      "sha256": "b18fc6bc22f2bb54a124e70a16c521174514770fcb77184fb27cb99a341f0c56",
-      "bytes": 13662
+      "sha256": "718954f6b75b049e15e48baae880162cc4056ca63cb2f976bffe0b087ad96dda",
+      "bytes": 13884
     },
     {
       "file": "tools/Harness/verify/engine_audit.py",
@@ -309,12 +359,12 @@
       "layer": "BASE",
       "path": "Doc/vm_multi_project/p3/base/tools/Harness/verify/engine_audit.py",
       "kind": "코드",
-      "eol": "LF",
+      "eol": "CRLF",
       "bom": false,
       "final_newline": true,
       "encoding": "utf-8",
-      "sha256": "5fb1f6dea0e8bacc981bc94c6cc4de887d69c8aee7ecd2f1e446c4e94ee50350",
-      "bytes": 4513
+      "sha256": "85f1a3997d153952e7f553bd3ab8c01b7dad9b30a7041880642c599bd47fc415",
+      "bytes": 4811
     },
     {
       "file": "tools/Harness/verify/engine_gap_cluster.py",
@@ -322,12 +372,12 @@
       "layer": "BASE",
       "path": "Doc/vm_multi_project/p3/base/tools/Harness/verify/engine_gap_cluster.py",
       "kind": "코드",
-      "eol": "LF",
+      "eol": "CRLF",
       "bom": false,
       "final_newline": true,
       "encoding": "utf-8",
-      "sha256": "83735d99dbc55bbf1785545b9cc72ff4bfa56dc982b995d286ce689c12abf0ce",
-      "bytes": 3472
+      "sha256": "d881d09e01032222686f517051d35b50199540fe457f1daba2a60f33fdfd6b97",
+      "bytes": 3747
     },
     {
       "file": "tools/Harness/verify/engine_gap_merge.py",
@@ -335,12 +385,12 @@
       "layer": "BASE",
       "path": "Doc/vm_multi_project/p3/base/tools/Harness/verify/engine_gap_merge.py",
       "kind": "코드",
-      "eol": "LF",
+      "eol": "CRLF",
       "bom": false,
       "final_newline": true,
       "encoding": "utf-8",
-      "sha256": "7287c0f916cd49106366262598373e3bc9d82f8f3fc701daa8aad4aa28ea8ebf",
-      "bytes": 3164
+      "sha256": "002b7cfa2ed6382bf39673b31ffaebc0b176126e2e89c71543e260b38b31ccc1",
+      "bytes": 3437
     },
     {
       "file": "tools/Harness/verify/envelope.py",
@@ -387,12 +437,12 @@
       "layer": "BASE",
       "path": "Doc/vm_multi_project/p3/base/tools/Harness/verify/improve_discover.py",
       "kind": "코드",
-      "eol": "LF",
+      "eol": "CRLF",
       "bom": false,
       "final_newline": true,
       "encoding": "utf-8",
-      "sha256": "30376e0e41b7793287721d8572913027f4691103530465a0d1df3c6c2106c7b8",
-      "bytes": 37889
+      "sha256": "0161932861bfebe019b7947fb3026574f23e8a80c45f6181015238764b2e4ad5",
+      "bytes": 38644
     },
     {
       "file": "tools/Harness/verify/judge_popup_selftest.py",
@@ -413,12 +463,12 @@
       "layer": "BASE",
       "path": "Doc/vm_multi_project/p3/base/tools/Harness/verify/ledger_diff.py",
       "kind": "코드",
-      "eol": "LF",
+      "eol": "CRLF",
       "bom": false,
       "final_newline": true,
       "encoding": "utf-8",
-      "sha256": "5a1b565933dcc0f22812096a51bf52abb2fbd07867f38db67829fdb5e8d76242",
-      "bytes": 6723
+      "sha256": "cd648b6680437d400867591bd124540942f294c58091d1d63bfcb10c9e893a53",
+      "bytes": 9295
     },
     {
       "file": "tools/Harness/verify/llm_call.py",
@@ -426,12 +476,12 @@
       "layer": "BASE",
       "path": "Doc/vm_multi_project/p3/base/tools/Harness/verify/llm_call.py",
       "kind": "코드",
-      "eol": "LF",
+      "eol": "CRLF",
       "bom": false,
       "final_newline": true,
       "encoding": "utf-8",
-      "sha256": "af6823ca28835eb186cc3ae97d3d2a0530806a7976455500075d203f41483169",
-      "bytes": 18516
+      "sha256": "d44ddf8235f4e0d2dcdd3c8e0c5daf3fc75853ba9e76fd40684cf4a9ef19e904",
+      "bytes": 19456
     },
     {
       "file": "tools/Harness/verify/pattern_coverage.py",
@@ -452,12 +502,12 @@
       "layer": "BASE",
       "path": "Doc/vm_multi_project/p3/base/tools/Harness/verify/port_review.py",
       "kind": "코드",
-      "eol": "LF",
+      "eol": "CRLF",
       "bom": false,
       "final_newline": true,
       "encoding": "utf-8",
-      "sha256": "5c43887aabcfb64fff1e34c6ab7c33c468ab69290e2c57cab4dd2616de5e41e8",
-      "bytes": 13958
+      "sha256": "87ce85c9fd783432df9f58561956ae54a93111d92a59eca609f700c215aab226",
+      "bytes": 14395
     },
     {
       "file": "tools/Harness/verify/proof_backlog.py",
@@ -465,12 +515,12 @@
       "layer": "BASE",
       "path": "Doc/vm_multi_project/p3/base/tools/Harness/verify/proof_backlog.py",
       "kind": "코드",
-      "eol": "LF",
+      "eol": "CRLF",
       "bom": false,
       "final_newline": true,
       "encoding": "utf-8",
-      "sha256": "2cbe6a29b7e9b653bfc7274226fe42610ee023a9c404ec794f27fa8387a447eb",
-      "bytes": 18660
+      "sha256": "99514f7b0cbe1b7ac5bf3073da5c24c6f4fa2844e22a986e8707a663b28b054f",
+      "bytes": 19118
     },
     {
       "file": "tools/Harness/verify/repair_close.py",
@@ -482,8 +532,8 @@
       "bom": false,
       "final_newline": true,
       "encoding": "utf-8",
-      "sha256": "749d9d55ca0e9313f24184e4bf8f97c9166dcb3da117f4af98888b056fc1a644",
-      "bytes": 14229
+      "sha256": "16b46bf70e833a6fa7971a17013544564fd7aea0b5b23999ae1ffe85fe572cec",
+      "bytes": 14451
     },
     {
       "file": "tools/Harness/verify/repair_plan.py",
@@ -491,12 +541,12 @@
       "layer": "BASE",
       "path": "Doc/vm_multi_project/p3/base/tools/Harness/verify/repair_plan.py",
       "kind": "코드",
-      "eol": "LF",
+      "eol": "CRLF",
       "bom": false,
       "final_newline": true,
       "encoding": "utf-8",
-      "sha256": "13e053f6fc379dc626cac51086c9174b15878e2e1eda2f1fabd6173a6548a99b",
-      "bytes": 4450
+      "sha256": "ecdc27f64db5be101e469db7a6b9bd7a602b75075e607b97ba3258c579b227e0",
+      "bytes": 4735
     },
     {
       "file": "tools/Harness/verify/row_probe.py",
@@ -504,12 +554,12 @@
       "layer": "BASE",
       "path": "Doc/vm_multi_project/p3/base/tools/Harness/verify/row_probe.py",
       "kind": "코드",
-      "eol": "LF",
+      "eol": "CRLF",
       "bom": false,
       "final_newline": true,
       "encoding": "utf-8",
-      "sha256": "bc2ed09fa2e64d44a63d1d742f72bec51f52622a04701765199e9ba64691a2cf",
-      "bytes": 5379
+      "sha256": "fd2dc17addb3b93045f40b236590774dd2d153a1a5527520cff6beb76b5220f8",
+      "bytes": 5704
     },
     {
       "file": "tools/Harness/verify/run_docs_batch.py",
@@ -521,8 +571,8 @@
       "bom": false,
       "final_newline": true,
       "encoding": "utf-8",
-      "sha256": "3795431554e0f050cd7fbbeb3126ba0e1db06d733bd1ed9a981e27e96194b059",
-      "bytes": 3937
+      "sha256": "67431a8e30ff94bb16be0e6c9693caa0e282712af4c6dbe4d8b75947fef62b55",
+      "bytes": 4159
     },
     {
       "file": "tools/Harness/verify/scan_io.py",
@@ -543,12 +593,12 @@
       "layer": "BASE",
       "path": "Doc/vm_multi_project/p3/base/tools/Harness/verify/set_auto_improve_scope.py",
       "kind": "코드",
-      "eol": "LF",
+      "eol": "CRLF",
       "bom": false,
       "final_newline": true,
       "encoding": "utf-8",
-      "sha256": "cd02ee0d9a9cbac380cc475810e1f4121e6de013714ccd31a6ecc2bc49de5680",
-      "bytes": 6019
+      "sha256": "4a70165dff6e7e210b0a8c25f51ed666bb59899204e6a9ce9b48d24d3fa86bed",
+      "bytes": 6410
     },
     {
       "file": "tools/Harness/verify/set_harness_flag.py",
@@ -556,12 +606,12 @@
       "layer": "BASE",
       "path": "Doc/vm_multi_project/p3/base/tools/Harness/verify/set_harness_flag.py",
       "kind": "코드",
-      "eol": "LF",
+      "eol": "CRLF",
       "bom": false,
       "final_newline": true,
       "encoding": "utf-8",
-      "sha256": "eb36c95ec6b513101bcd9e1d123c3719508bd59784f006c1485e172e2dc5ad4f",
-      "bytes": 7365
+      "sha256": "1c046a9bf9940049da60b9cc49516a1b5ea025318e59f95f312681dbd8ce8d0d",
+      "bytes": 7804
     },
     {
       "file": "tools/Harness/verify/set_llm_review.py",
@@ -569,12 +619,12 @@
       "layer": "BASE",
       "path": "Doc/vm_multi_project/p3/base/tools/Harness/verify/set_llm_review.py",
       "kind": "코드",
-      "eol": "LF",
+      "eol": "CRLF",
       "bom": false,
       "final_newline": true,
       "encoding": "utf-8",
-      "sha256": "3b2f563f3af8edc159b2c32f966408ea57563216df24d448424a3f85198f2e67",
-      "bytes": 5102
+      "sha256": "2c418f246d7e5c2118248efa120c0335ab3579a1f9ba5fd881fed3d382f56dee",
+      "bytes": 5479
     },
     {
       "file": "tools/Harness/verify/set_scope.py",
@@ -582,12 +632,12 @@
       "layer": "BASE",
       "path": "Doc/vm_multi_project/p3/base/tools/Harness/verify/set_scope.py",
       "kind": "코드",
-      "eol": "LF",
+      "eol": "CRLF",
       "bom": false,
       "final_newline": true,
       "encoding": "utf-8",
-      "sha256": "c5db033fc724f46077ccf93501b67d167376d97f8e81bfe068eaa7a760e31d78",
-      "bytes": 10629
+      "sha256": "c7affd7976d3ccc0f661a19284732dc113ddf2201c9ff3e8a9c6e8414f057e1d",
+      "bytes": 11315
     },
     {
       "file": "tools/Harness/verify/set_vmo_rerun.py",
@@ -595,12 +645,12 @@
       "layer": "BASE",
       "path": "Doc/vm_multi_project/p3/base/tools/Harness/verify/set_vmo_rerun.py",
       "kind": "코드",
-      "eol": "LF",
+      "eol": "CRLF",
       "bom": false,
       "final_newline": true,
       "encoding": "utf-8",
-      "sha256": "373fa2c19867e24791b3e7c2da300a4cbaec21de6c2ae40eea32f9d0f7789dcb",
-      "bytes": 5751
+      "sha256": "297ed0a48258597957f54c2d0052f1d76f543270d5cd13a29d6573169bbc247b",
+      "bytes": 6141
     },
     {
       "file": "tools/Harness/verify/snap_parallel.py",
@@ -608,12 +658,12 @@
       "layer": "BASE",
       "path": "Doc/vm_multi_project/p3/base/tools/Harness/verify/snap_parallel.py",
       "kind": "코드",
-      "eol": "LF",
+      "eol": "CRLF",
       "bom": false,
       "final_newline": true,
       "encoding": "utf-8",
-      "sha256": "9955091218ec4dac62fb0a3110c60c3248463b2e130cacabafe7509526183914",
-      "bytes": 3175
+      "sha256": "31cbd297c610f9c4fc79702b2be57cd942bc85eec5319c8cda6318bab2241658",
+      "bytes": 3448
     },
     {
       "file": "tools/Harness/verify/sp_dml_check.py",
@@ -621,12 +671,12 @@
       "layer": "BASE",
       "path": "Doc/vm_multi_project/p3/base/tools/Harness/verify/sp_dml_check.py",
       "kind": "코드",
-      "eol": "LF",
+      "eol": "CRLF",
       "bom": false,
       "final_newline": true,
       "encoding": "utf-8",
-      "sha256": "8d7323a033732c515f3d82d9631fa8383662e0aeb1eaa59decb56f002625dd50",
-      "bytes": 8083
+      "sha256": "a0d4689aef9cafc8c84515b15085d6558c35088355348595291e7f948b96cdad",
+      "bytes": 8434
     },
     {
       "file": "tools/Harness/verify/static_gate.py",
@@ -634,12 +684,12 @@
       "layer": "BASE",
       "path": "Doc/vm_multi_project/p3/base/tools/Harness/verify/static_gate.py",
       "kind": "코드",
-      "eol": "LF",
+      "eol": "CRLF",
       "bom": false,
       "final_newline": true,
       "encoding": "utf-8",
-      "sha256": "3b8fda82a264148abbc9eb641e5f58fbe845ebfc89ba32f77b8040567459c183",
-      "bytes": 5707
+      "sha256": "b3a2e96985f7b408e3cbbc0f9fb9f0ffb22cef210126bacf416ea85db10639b5",
+      "bytes": 5986
     },
     {
       "file": "tools/Harness/verify/toolhealth_scan.py",
@@ -647,12 +697,12 @@
       "layer": "BASE",
       "path": "Doc/vm_multi_project/p3/base/tools/Harness/verify/toolhealth_scan.py",
       "kind": "코드",
-      "eol": "LF",
+      "eol": "CRLF",
       "bom": false,
       "final_newline": true,
       "encoding": "utf-8",
-      "sha256": "8a86c626ec78f096f6eb5eb8a9f39e771cea5bf5193edcbcbaaa502743f0b41f",
-      "bytes": 36074
+      "sha256": "1341a3ae764a0afc54aa014c34515d1e5122c5f5037fd4ec77c2cc478bf9e38e",
+      "bytes": 36987
     },
     {
       "file": "tools/Harness/verify/weaken_check.py",
@@ -660,12 +710,12 @@
       "layer": "BASE",
       "path": "Doc/vm_multi_project/p3/base/tools/Harness/verify/weaken_check.py",
       "kind": "코드",
-      "eol": "LF",
+      "eol": "CRLF",
       "bom": false,
       "final_newline": true,
       "encoding": "utf-8",
-      "sha256": "68cc81da32a86f06d93e9991083e29ace3a366cef29abc4d0fd808b49e1f5678",
-      "bytes": 5956
+      "sha256": "92030eb54d05a8c8fb6e7cacfe878130f70db0e3a42a0ff0ca9223775a061045",
+      "bytes": 6271
     },
     {
       "file": "tools/E2E/lib/cellclear.ts",
@@ -796,6 +846,26 @@
       "encoding": "utf-8",
       "sha256": "32d807bf9694a7f1cecb350398abf6f240c4f2fab6f64cef5202f7f0a4aabecc",
       "bytes": 1172
+    },
+    {
+      "file": "tools/Harness/rules/tobe_rule_registry.csv",
+      "mode": "rows",
+      "frame_layer": "PROJECT",
+      "frame": "Doc/vm_multi_project/p3/layers/tobe_rule_registry/frame.json",
+      "layers": {
+        "BASE": "Doc/vm_multi_project/p3/layers/tobe_rule_registry/rows_BASE.json",
+        "BASE-TPL": "Doc/vm_multi_project/p3/layers/tobe_rule_registry/rows_BASE-TPL.json",
+        "PACK": "Doc/vm_multi_project/p3/layers/tobe_rule_registry/rows_PACK.json",
+        "PROJECT": "Doc/vm_multi_project/p3/layers/tobe_rule_registry/rows_PROJECT.json"
+      },
+      "key": "rule_id",
+      "kind": "문서",
+      "eol": "CRLF",
+      "bom": true,
+      "final_newline": true,
+      "encoding": "utf-8",
+      "sha256": "88f5de2a9c036b12ab162cb9d6c0cc9c824986fa02faf50ba23b6ef53b7960bb",
+      "bytes": 193080
     }
   ]
 }

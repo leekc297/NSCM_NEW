@@ -1,0 +1,29 @@
+{
+  "id": "20261203201151_SELF",
+  "at": "2026-12-03T20:11:51+09:00",
+  "ms": 1796296311126,
+  "source": "self",
+  "status": "pending",
+  "sig": "locks_one_col 이 lockcolumn n인자를 칸 c 잠금으로 인정함",
+  "title": "locks_one_col 이 LockColumn 4인자를 칸 c 잠금으로 인정함",
+  "evidence": "SpreadInfo.cs:6952~6968 LockColumn(c1, c2, pLock, isAlternatingRow) 는 sv.Columns[0, 0] 만 Locked. facts_lockrules.py locks_one_col 은 종전 T746 정규식과 같게 LockColumn 3·4인자를 인정",
+  "targets": [
+    "tools/Harness/verify/facts_lockrules.py"
+  ],
+  "before_after": "변경 전: LockColumn(c, c, x, y) 를 칸 c 잠금으로 봄. 변경 후: LockColumn 은 3인자만 인정",
+  "verify": "facts_lockrules.py --selftest ALL PASS 유지, lockfacts_scan --regen-compare 행 수 차이 0. 반영 전 미측정(4인자 사용 화면 수 미확인)",
+  "rollback": ".bak 사본 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201181728_SELF_2",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796352969906,
+  "batchWait": "B20261202_110738xxxx"
+}

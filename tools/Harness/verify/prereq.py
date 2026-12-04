@@ -79,6 +79,110 @@ def ps(script, *args):
     return ['powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', script, *args]
 
 
+# 2026-12-03 VMO 20261201182200_SELF_2: 파서 전체 실행(AsisFacts run.ps1)을 임시 폴더에서 돌리고 exit 0 일 때만 Doc/asisfacts 로 교체.
+#   종전 = 원본 outDir 에 직접 씀 → 11-30 14:39 실행을 14:55 에 중지하자 13종 csv 만 새것(INPUT_MIXED 13). orch-longrun.js 와 같은 방식
+ASIS_TOOL_SKIP = re.compile(r'^(?:bin|obj|__pycache__|.*-log\.txt|.*\.bak_.*)$', re.I)
+
+
+def _is_link(p):
+    try:
+        return os.path.islink(p) or bool(getattr(os.path, 'isjunction', lambda _: False)(p)) or (os.lstat(p).st_file_attributes & 0x400) != 0
+    except (OSError, AttributeError):
+        return False
+
+
+def _drop_work(work):
+    """임시 폴더 삭제. out/db 는 원본 db 를 가리키는 연결이라 먼저 끊고, 못 끊으면 지우지 않는다"""
+    link = os.path.join(work, 'out', 'db')
+    if os.path.lexists(link):
+        if not _is_link(link):
+            return False
+        try:
+            os.rmdir(link)
+        except OSError:
+            try: os.unlink(link)
+            except OSError: return False
+    import shutil
+    shutil.rmtree(work, ignore_errors=True)
+    return True
+
+
+def _walk_out(out):
+    rels = []
+    for dp, dns, fns in os.walk(out):
+        dns[:] = [n for n in dns if not (dp == out and n == 'db') and not _is_link(os.path.join(dp, n))]
+        rels += [os.path.relpath(os.path.join(dp, n), out) for n in fns]
+    # endpoint_usage.csv 를 마지막에 옮긴다(INPUT_MIXED 기준 파일 · 교체 도중 끊겨도 13종 csv 가 기준보다 새것이 되지 않게)
+    return sorted(rels, key=lambda r: (r == 'endpoint_usage.csv', r))
+
+
+def _move(a, b):
+    import shutil
+    os.makedirs(os.path.dirname(b), exist_ok=True)
+    try:
+        os.replace(a, b)
+    except OSError:
+        shutil.copy2(a, b); os.remove(a)
+
+
+def swap_facts(out, base, prev):
+    """out 결과를 base 로 교체(있던 파일은 prev 로). 하나라도 실패하면 옮긴 것을 되돌린다. 반환 (ok, 건수 또는 사유)"""
+    done = []
+    try:
+        for r in _walk_out(out):
+            b = os.path.join(base, r); had = os.path.exists(b)
+            if had:
+                _move(b, os.path.join(prev, r))
+            done.append((r, had)); _move(os.path.join(out, r), b)
+        return True, len(done)
+    except OSError as e:
+        for r, had in reversed(done):
+            b = os.path.join(base, r)
+            try:
+                if os.path.exists(b): _move(b, os.path.join(out, r))
+                if had: _move(os.path.join(prev, r), b)
+            except OSError:
+                pass
+        return False, f'교체 실패 {e} · 되돌림 {len(done)}개'
+
+
+def run_asisfacts_isolated(skip, runner=None, tool=None, base=None, timeout=5400):
+    """run.ps1 을 임시 outDir 로 실행 → exit 0 이고 endpoint_usage.csv·screens 가 있으면 base 로 교체. 그 밖(실패·시간 초과·중지)은 base 를 건드리지 않음.
+       runner(tool_dir, out_dir) → (rc, 사유) 는 자체 시험용. 반환 (rc, 사유)"""
+    import shutil, tempfile
+    tool = tool or D('tools', 'AsisFacts'); base = base or D('Doc', 'asisfacts')
+    ep0 = mtime(os.path.join(base, 'endpoint_usage.csv'))
+    work = tempfile.mkdtemp(prefix='prereq_asisfacts_'); keep = False
+    try:
+        wt, out = os.path.join(work, 'AsisFacts'), os.path.join(work, 'out')
+        keep_bin = '-SkipBuild' in skip
+        shutil.copytree(tool, wt, ignore=lambda d, ns: [n for n in ns if ASIS_TOOL_SKIP.match(n) or (n.lower().startswith('_bin') and not (keep_bin and n == '_bin'))])
+        os.makedirs(out, exist_ok=True)
+        cf = os.path.join(wt, 'asisfacts.json')
+        if os.path.exists(cf):
+            with open(cf, encoding='utf-8-sig') as h:
+                j = json.load(h)
+            j['outDir'] = out
+            with open(cf, 'w', encoding='utf-8') as h:
+                json.dump(j, h, ensure_ascii=False, indent=2)
+        db = os.path.join(base, 'db')
+        if os.path.isdir(db) and runner is None:  # 화면별 정리(pack)가 읽기만 함
+            subprocess.run(['cmd', '/c', 'mklink', '/J', os.path.join(out, 'db'), db], capture_output=True, timeout=60)
+        rc, ev = runner(wt, out) if runner else run(ps(os.path.join(wt, 'run.ps1'), *skip), cwd=wt, timeout=timeout)
+        if rc != 0 or not (os.path.exists(os.path.join(out, 'endpoint_usage.csv')) and os.path.isdir(os.path.join(out, 'screens'))):
+            return (rc if rc != 0 else 1), f'임시 폴더 실행 결과 버림(원본 Doc/asisfacts 그대로) · {ev}'
+        if mtime(os.path.join(base, 'endpoint_usage.csv')) != ep0:
+            return 0, f'도는 동안 다른 재추출이 원본을 바꿔 교체하지 않음 · {ev}'
+        ok, n = swap_facts(out, base, os.path.join(work, 'prev'))
+        if not ok:
+            keep = True  # 되돌리지 못한 파일이 prev 에 남을 수 있어 임시 폴더를 지우지 않음
+            return 1, f'{n} · 교체 전 파일 {work} · {ev}'
+        return 0, f'임시 폴더 결과 {n}개 파일 교체 · {ev}'
+    finally:
+        if not keep:
+            _drop_work(work)
+
+
 def page_dir(mid):
     """TO-BE 화면 폴더 — ① TO-BE 인덱스(Doc/tobefacts/screens/_index.csv 의 feature·page_dir) ② 없으면 MENU_ID 리터럴을 가진 pages/<폴더>
     (②만 쓰면 다른 화면이 그 ID 를 참조하는 폴더를 고를 수 있다 — 2026-10-28 DMF0005)"""
@@ -186,6 +290,16 @@ def smoke_ran_at(logs):
     return out
 
 
+def smoke_status(rc, last, nf):
+    """smoke 실행 뒤 (상태, 사유). nf = e2e_suite.not_fresh_why 결과('' = 이번 실행이 요약까지 갱신)
+       2026-12-03 20261201163043_SELF: 종전 = rc 0·1 이고 요약 행이 있으면 DONE → 결과 파일 쓰기 실패(rc 1)여도 지난 요약 행으로 DONE"""
+    if rc in (0, 1) and last and not nf:
+        return 'DONE', ''
+    if rc in (0, 1) and last:
+        return 'FAIL', f'smoke 결과가 갱신되지 않음({nf}) · 요약은 지난 실행 행'
+    return 'FAIL', {4: '다른 E2E 실행 중(잠금)', 5: 'FE/BE 미기동'}.get(rc, '')
+
+
 def selftest():
     """python prereq.py --selftest : 임시 폴더 표본(DB, 브라우저, 화면 파일을 쓰지 않음)"""
     import tempfile
@@ -212,6 +326,75 @@ def selftest():
                                    ('판정 원장 NA = 재사용', [{'status': 'PASS'}], 'crud', False)]:
         got = bool(not_pass_why('ZZT0001', kind, rows, L)); ok = ok and got == want
         print(f"[{'PASS' if got == want else 'FAIL'}] {name}: {got} (기대 {want})")
+    # 2026-12-03 20261201163043_SELF: smoke 실행 뒤 요약 갱신 확인(smoke_status + e2e_suite.not_fresh_why)
+    R = [{'status': 'PASS'}]
+    for name, rc, rows, nf, want in [('rc 0 + 갱신됨 = DONE', 0, R, '', 'DONE'), ('rc 1 + 갱신됨 = DONE', 1, R, '', 'DONE'),
+                                     ('rc 1 + 갱신 안 됨 = FAIL', 1, R, 'results.json 이 이번 실행에서 갱신되지 않음', 'FAIL'),
+                                     ('rc 0 + 갱신 안 됨 = FAIL', 0, R, '요약(_summary.csv)이 이번 실행에서 갱신되지 않음', 'FAIL'),
+                                     ('rc 1 + 요약 행 없음 = FAIL', 1, [], '', 'FAIL'), ('rc 5 = FAIL', 5, R, '', 'FAIL')]:
+        got = smoke_status(rc, rows, nf)[0]; ok = ok and got == want
+        print(f"[{'PASS' if got == want else 'FAIL'}] {name}: {got} (기대 {want})")
+    import tempfile
+    from e2e_suite import not_fresh_why
+    with tempfile.TemporaryDirectory() as d:
+        rp = os.path.join(d, 'results.json')
+        with open(rp, 'w', encoding='utf-8') as h:
+            json.dump({'suites': [{'file': 'ZZT0001.smoke.spec.ts'}]}, h)
+        os.utime(rp, (1000, 1000))
+        keep = os.environ.get('E2E_RESULTS'); os.environ['E2E_RESULTS'] = d
+        try:
+            nf = not_fresh_why('ZZT0001', 'smoke', 2000)
+        finally:
+            if keep is None: os.environ.pop('E2E_RESULTS', None)
+            else: os.environ['E2E_RESULTS'] = keep
+        st = smoke_status(1, R, nf)[0]; good = bool(nf) and st == 'FAIL'; ok = ok and good
+        print(f"[{'PASS' if good else 'FAIL'}] rc 1 + 실행 전 시각의 results.json(지난 결과) = FAIL: {st} · {nf} (기대 FAIL)")
+    # 2026-12-03 VMO 20261201182200_SELF_2: 파서 전체 실행 도중 중지 = Doc/asisfacts 그대로(INPUT_MIXED 0) · exit 0 만 교체
+    from facts_scan import MIX_CSV, input_state
+    with tempfile.TemporaryDirectory() as d:
+        base, tool, src = (os.path.join(d, n) for n in ('facts', 'tool', 'src'))
+        for p in (base, tool, src):
+            os.makedirs(p)
+
+        def put(p, txt, at=None):
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            with open(p, 'w', encoding='utf-8') as h:
+                h.write(txt)
+            if at is not None: os.utime(p, (at, at))
+
+        def reset():
+            for n in MIX_CSV: put(os.path.join(base, n), 'old', 1000)
+            put(os.path.join(base, 'endpoint_usage.csv'), 'old', 1001)
+        put(os.path.join(tool, 'asisfacts.json'), json.dumps({'outDir': base}), 500); put(os.path.join(tool, 'run.ps1'), 'exit 0', 500)
+        put(os.path.join(src, 'asisfacts.json'), '{}', 500)
+        seen = {}
+
+        def stop_mid(wt, out):  # 13종 중 5개만 쓰고 중지(11-30 14:55 VMO 중지와 같은 모양)
+            seen['outDir'] = json.load(open(os.path.join(wt, 'asisfacts.json'), encoding='utf-8')).get('outDir')
+            for n in MIX_CSV[:5]: put(os.path.join(out, n), 'new')
+            return -1, '시간 초과 5400s'
+
+        def full(wt, out):
+            t = time.time()
+            for n in MIX_CSV: put(os.path.join(out, n), 'new', t - 10)
+            put(os.path.join(out, 'screens', 'ZZT0001', 'controls.csv'), 'new', t - 5); put(os.path.join(out, 'endpoint_usage.csv'), 'new', t)
+            return 0, 'rc=0'
+
+        def direct_mid(wt, out):  # 종전 방식 = 원본에 직접 쓰다 중지
+            for n in MIX_CSV[:5]: put(os.path.join(base, n), 'new')
+            return -1, '중지'
+        reset(); rc, why = run_asisfacts_isolated([], runner=stop_mid, tool=tool, base=base)
+        mix = input_state(base, src)['INPUT_MIXED']; same = all(open(os.path.join(base, n), encoding='utf-8').read() == 'old' for n in MIX_CSV)
+        good = rc != 0 and mix == 0 and same and seen.get('outDir') != base
+        ok = ok and good
+        print(f"[{'PASS' if good else 'FAIL'}] 도중 중지 = 원본 그대로 · INPUT_MIXED {mix}(기대 0) · rc {rc} · 임시 outDir {seen.get('outDir') != base}")
+        reset(); rc, why = run_asisfacts_isolated([], runner=full, tool=tool, base=base)
+        mix = input_state(base, src)['INPUT_MIXED']; new = all(open(os.path.join(base, n), encoding='utf-8').read() == 'new' for n in MIX_CSV + ('endpoint_usage.csv',))
+        good = rc == 0 and mix == 0 and new and os.path.exists(os.path.join(base, 'screens', 'ZZT0001', 'controls.csv'))
+        ok = ok and good
+        print(f"[{'PASS' if good else 'FAIL'}] exit 0 = 교체 · INPUT_MIXED {mix}(기대 0) · {why[:40]}")
+        reset(); direct_mid(tool, base); mix = input_state(base, src)['INPUT_MIXED']; good = mix == 5; ok = ok and good
+        print(f"[{'PASS' if good else 'FAIL'}] 표본 확인: 종전 방식(원본 직접 쓰기 중지) = INPUT_MIXED {mix}(기대 5)")
     print('ALL PASS' if ok else 'FAIL')
     return 0 if ok else 1
 
@@ -257,7 +440,7 @@ def main():
             #   다시 pack 하고 CheckList 를 계속한다(멈추지 않고 먼저 수행). 공용 결과라 잠금으로 한 번만 · 다른 실행이 돌리는 중이면 끝난 뒤 pack 만
             print(f"[INFO] AS-IS 파싱 결과에 {asis} 없음({', '.join(lack2)}) → 파서 전체 실행 후 다시 생성", flush=True)
             _skip = ['-SkipBuild'] if os.path.exists(D('tools', 'AsisFacts', '_bin', 'AsisFacts.dll')) else []
-            pr = producer_lock('asisfacts_parse', lambda: run(ps(D('tools', 'AsisFacts', 'run.ps1'), *_skip), cwd=D('tools', 'AsisFacts'), timeout=5400), timeout_s=5400)
+            pr = producer_lock('asisfacts_parse', lambda: run_asisfacts_isolated(_skip, timeout=5400), timeout_s=5400)
             prc, pev = (pr[0], pr[1]) if isinstance(pr, tuple) else (pr, '')
             rc, ev2 = run(ps(D('tools', 'AsisFacts', 'pack.ps1'), asis), timeout=900)
             ev = f"파서 전체 실행 rc={prc}{' · ' + pev[-160:] if pev else ''} · 다시 pack rc={rc} · {ev2}"
@@ -379,7 +562,8 @@ def main():
     smoke_at = smoke_ran_at(e2e_paths.run_logs(mid, 'smoke'))  # T762
     # 2026-11-06 T65(SCP0084 K-SA): 기준이 FE 소스뿐이라 smoke 엔진 보완(T57 smoke-extra.ts 11-05 10:49) 전 결과(11-05 06:24)를 그대로 재사용 → 고친 결함이 다시 ERROR.
     #   smoke 엔진 파일·이 화면 smoke 스펙이 결과보다 새로우면 다시 실행한다.
-    eng = [D('tools', 'E2E', 'lib', 'smoke-extra.ts'), D('tools', 'E2E', 'lib', 'nscm.ts'), D('Doc', 'e2e', 'specs', f'{mid}.smoke.spec.ts')]
+    # 2026-12-03 20261202174945_SELF(R352): smoke-extra.ts 가 import 하는 condplan.ts·condmemo.ts 등 lib/*.ts 와 fixtures/*.ts 전체를 지문에 넣음(e2e_reuse.global_items 의 eng: 범위와 같은 폴더)
+    eng = sorted(glob.glob(D('tools', 'E2E', 'lib', '*.ts')) + glob.glob(D('tools', 'E2E', 'fixtures', '*.ts'))) + [D('Doc', 'e2e', 'specs', f'{mid}.smoke.spec.ts')]
     eng_at = max((mtime(f) for f in eng if os.path.exists(f)), default=0)
     # 2026-12-02 사용자: 소스·기능이 바뀐 경우가 아니면 전체기능 재점검도 smoke 결과 재사용(같은 날 넣은 VERIFY_FULL 강제 재실행 폐지). 지난 결과가 PASS·NA 가 아니면 다시 실행
     np_why = not_pass_why(mid, 'smoke', last) if last else ''
@@ -390,6 +574,7 @@ def main():
         #   잠금(rc 4)은 같은 화면 E2E 또는 공용(여러 화면·전체) E2E 가 도는 중일 때만 — 그때는 풀릴 때까지 30초 간격 재시도(최대 120분) 후 진행
         sw = 0
         while True:
+            t0 = time.time()  # 2026-12-03 20261201163043_SELF: 이번 실행이 요약을 갱신했는지 보는 기준 시각
             rc, ev = run(['cmd', '/c', D('tools', 'E2E', 'run-e2e.cmd'), 'smoke', mid], cwd=D('tools', 'E2E'), timeout=7200)
             if rc != 4 or sw >= 7200:
                 break
@@ -398,8 +583,12 @@ def main():
         if sw and rc != 4: print(f'[INFO] smoke 잠금 획득 — {sw // 60}분 대기 후 실행', flush=True)
         last = e2e_paths.summary_rows(mid, 'smoke')
         # rc 1 = smoke 안에 FAIL 이 있음(실행은 됨) · 4 = 다른 E2E 실행 중 · 5 = 서버 미기동
-        st = 'DONE' if last and rc in (0, 1) else 'FAIL'
-        why = {4: '다른 E2E 실행 중(잠금)', 5: 'FE/BE 미기동'}.get(rc, '')
+        # 2026-12-03 20261201163043_SELF: rc 0·1 이어도 결과 파일 쓰기 실패(SCP0005 crud)처럼 요약이 지난 행이면 FAIL. 기준 = e2e_suite.not_fresh_why
+        nf = ''
+        if rc in (0, 1):
+            from e2e_suite import not_fresh_why
+            nf = not_fresh_why(mid, 'smoke', t0)
+        st, why = smoke_status(rc, last, nf)
         put('smoke', 'smoke 결과(Doc/e2e/results/<ID>/_summary.csv · 없으면 공용)', st, 'tools/E2E/run-e2e.cmd smoke <ID>',
             (f"smoke {len(last)}건 실행{' (FAIL 포함 — 결과는 판정 근거로 반입)' if rc == 1 else ''} · {ev}") if st == 'DONE' else f'{why or "실행 실패"} — smoke 근거 규칙(G3·K4·SC1·K1·K2·I2)을 측정할 수 없어 검증을 중단한다 · {ev}')
         if st == 'FAIL':

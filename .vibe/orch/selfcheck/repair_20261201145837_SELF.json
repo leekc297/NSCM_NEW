@@ -1,0 +1,42 @@
+{
+ "proposal": {
+  "id": "20261201145837_SELF",
+  "title": "toolhealth_scan.py T6 가 scan_io.write_json 호출을 쓰기로 세도록 함",
+  "evidence": "t6_check(gen_candidate_scan.py): 반영 전 (324, 314), write_json 으로 바꾼 글은 None. toolhealth 묶음 93 → 92. write_json 을 쓰는 다른 탐지기는 8개(asislive_scan, checker_defect_scan, chkspeed_scan, facts_scan, formscen_scan, improve_discover, lockfacts_scan, session_work_scan), 이 파일들의 T6 판정 변화는 미측정",
+  "targets": [
+   "tools/Harness/verify/toolhealth_scan.py"
+  ],
+  "before_after": "전: write_line 이 write_json 호출을 세지 않음. 후: 이름이 write_json 인 호출(ast.Name, ast.Attribute)을 쓰기로 셈, 자체 시험에 표본 추가",
+  "verify": "toolhealth_scan.py --selftest, 실행 결과에 T6|tools/Harness/verify/gen_candidate_scan.py|argv 가 있음",
+  "sig": "toolhealth_scan.py tn 가 scan_io.write_json 호출을 쓰기로 세도록 함",
+  "check": "FU",
+  "selfKey": "FU|20261201015105_SELF"
+ },
+ "result": {
+  "applied": false,
+  "already_applied": true,
+  "verified": false,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "fail",
+    "note": "python tools/Harness/verify/toolhealth_scan.py --selftest: 종료 코드 0, ALL PASS(write_json 표본 줄 PASS). 실제 검사 toolhealth_scan.py --out _artifacts/_th_scan_20261203.json: 묶음 87개, T6 86, 결과에 T6|tools/Harness/verify/gen_candidate_scan.py|argv 없음. 원인: gen_candidate_scan.py:310 에 모르는 '-' 옵션을 막는 줄이 있어 T6 대상이 아님(기대값이 그 줄이 생기기 전 기준). 대조: 310행만 비우면 t6_check = (329, 321), 321행 = write_json 이라 write_json 을 쓰기로 셈"
+   }
+  ],
+  "changed_files": [],
+  "verify_result": "2026-12-03 14:25:15 py_compile COMPILE_OK, --selftest 종료 코드 0 'ALL PASS' 23줄 PASS. 14:25:24~14:25:31 실제 검사 '[toolhealth_scan] 묶음 87개 · T5 1 · T6 86 · 예외 10', gen_candidate_scan.py 항목 없음. 반영 전 → 반영 뒤 값 비교: 변경이 이미 들어가 있어 반영 전 값 미측정(같은 파일 상태). 근거 문서의 93 → 92 와 비교 불가",
+  "note": "toolhealth_scan.py:169 에 write_json(이름 호출, 속성 호출) 쓰기 판정과 자체 시험 표본(496-498행)이 이미 있어 고치지 않음. 검증 항목의 기대값(gen_candidate_scan.py T6 나옴)은 gen_candidate_scan.py:310 옵션 검사 줄이 생기기 전 기준이라 지금 결과와 다름. 310행을 비운 대조 시험으로 write_json 판정이 동작함을 확인. 줄이 들어간 시점은 미확인(git 이력 조회가 권한 확인에 막힘). 증빙 _artifacts/_th_selftest_20261203.txt, _artifacts/_th_scan_20261203.txt, _artifacts/_th_scan_20261203.json"
+ },
+ "gate": null,
+ "history": [
+  "14:23:20 VMO 자동(게이트 통과 조건): 승인",
+  "14:24:37 VMO: 반영 전 게이트: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 14:21:38), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1423",
+  "14:24:42 VMO: 반영 시작",
+  "14:26:14 VMO: 병렬 반영에서 합격하지 못함: 반영 안 됨: toolhealth_scan.py:169 에 write_json(이름 호출, 속성 호출) 쓰기 판정과 자체 시험 표본(496-498행)이 이미 있어 고치지 않음. 검증 항목의 기대값(gen_candidate_scan.py T6 나옴)은 gen_candidate_scan.py:310 옵션 검사 줄이 생기기 전 기준이라 지금 결과와 다름. 310행을 비운 대조 시험으로 write_json 판정이 동작함을 확인. 줄이 들어간 시점은 미확인(git 이력 조회가 권한 확인에 막힘). 증빙 _artifacts/_th_selfte · AI 편집만 되돌림(대상 파일 1개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261201145837_SELF",
+ "heldFollowups": [],
+ "followups": []
+}

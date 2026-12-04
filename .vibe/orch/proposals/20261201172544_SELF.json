@@ -3,7 +3,7 @@
   "at": "2026-12-01T17:25:44+09:00",
   "ms": 1796113544914,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "make_testcases.build 와 asis_live_doc.add_sheet 가 화면id 그대로 호출됨",
   "title": "make_testcases.build 와 asis_live_doc.add_sheet 가 화면ID 그대로 호출됨",
   "evidence": "make_docs.py 의 asis_live_doc.add_sheet(wb, ID, ...), make_testcases.build(ID). 2026-12-01 17:25 SYS0019 실행 출력 '흐름형 단위테스트 생략 — 원천 없음(컬럼 메타·정합검증 원장 둘 다 없음)', '부록.AS-IS 실행 화면: 없음(AS-IS 실행 기록 없음)'. 두 파일 안의 ID 사용 위치는 미확인",
@@ -20,10 +20,125 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T17:42:34+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T17:44:29+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4491, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:41:19), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1742"
+    },
+    {
+      "at": "2026-12-03T17:44:33+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 17:47:40",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-03T17:54:29+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4515, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03 17:54:30",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203175429_SELF"
+    },
+    {
+      "at": "2026-12-03T17:54:30+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 17:46:53 python -m py_compile tools/Docs/make_docs.py → compile_ok. make_docs SYS0019 반영 전 → 반영 뒤: 부록 AS-IS 실행 화면 '없음(AS-IS 실행 기록 없음)' → '캡처 2 · 호출 7(화면 고유 2) · 조회조건 1 · 그리드 시트 3'. 흐름형 단위테스트 '원천 없음' 문구 반영 전 0건 → 반영 뒤 0건(TestCases4 생성) · 변경 19개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/orch-usercheck.js.style.csv, tools/Harness/gate_baseline.tsv, Doc/_doc_style/SYS0019_BatchLog_TestCases4_v1.0.xlsx.style.csv",
+      "log": ".vibe\\logs\\2026-12-03T17-44-34_20261201172544SELF_claude_orch.log",
+      "sec": 181,
+      "costUsd": 1.0674957,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "tools/Analysis/verify_query/verify_query.py",
+        "tools/Docs/make_docs.py",
+        "tools/Docs/screen_status.py",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/rules/lockfacts_scan_ignore.csv",
+        "tools/Harness/verify/form_scen_gen.py",
+        "tools/Harness/verify/test_unverified_gate.py",
+        "tools/Harness/verify/unverified_resolve.py",
+        "tools/VibeManager/flow-panel.js",
+        "tools/VibeManager/job-runner.js",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/orch-checkerscan.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_checkerscan.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "Doc/_doc_style/SYS0019_BatchLog_TestCases4_v1.0.xlsx.style.csv"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261130161441_SELF",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261201174753_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796287340375,
+  "autoFp": "92282a0750",
+  "applyStartMs": 1796287473806,
+  "aiEndMs": 1796287654925,
+  "verifyJudge": {
+    "at": "2026-12-03T17:47:40+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4515, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼"
+  },
+  "selfTag": "20261203_self1742",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796288069382,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Docs/make_docs.py SYS0019 --out-design/--out-analysis/--out-test .vibe/tmp_mkdocs/<before|after> 실행. 반영 전(17:46:30) '부록.AS-IS 실행 화면: 없음(AS-IS 실행 기록 없음)' 2건, '원천 없음' 0건 → 반영 뒤(17:46:53) '캡처 2 · 호출 7(화면 고유 2) · 조회조건 1 · 그리드 시트 3' 2건, '원천 없음' 0건. 산출물 4개 이름 SYS0019_BatchLog_* 유지. %TEMP% 는 작업 폴더 밖이라 쓰기가 차단돼 repo 안 임시 폴더를 쓰고 실행 뒤 삭제함"
+      }
+    ],
+    "changed_files": [
+      "tools/Docs/make_docs.py"
+    ],
+    "verify_result": "2026-12-03 17:46:53 python -m py_compile tools/Docs/make_docs.py → compile_ok. make_docs SYS0019 반영 전 → 반영 뒤: 부록 AS-IS 실행 화면 '없음(AS-IS 실행 기록 없음)' → '캡처 2 · 호출 7(화면 고유 2) · 조회조건 1 · 그리드 시트 3'. 흐름형 단위테스트 '원천 없음' 문구 반영 전 0건 → 반영 뒤 0건(TestCases4 생성)",
+    "note": "make_testcases.py:125-126, make_docs.py:219-220 의 meta_id 와 asis_id_of 사용은 반영 전 HEAD 에 이미 있었음. 남은 결함은 make_docs.py 의 asis_live_doc.add_sheet(wb, ID) 였음. Doc/asislive 는 AS-IS ID 폴더(SCM0016)만 있고 SYS0019 는 없음. Src 에 self.asis_id(asis_id_of 값, 대응이 없으면 화면ID)를 두고 부록 호출에 넘김. asis_live_doc.py 는 받은 ID 로 폴더를 찾기만 해서 고치지 않음. engine_selfcheck, run_all 은 묶음 끝 VMO 게이트가 실행하므로 실행 안 함.",
+    "followups": [
+      {
+        "title": "make_test_report.py 부록 호출 ID 확인",
+        "evidence": "tools/Harness/verify/make_test_report.py:485 asis_live_doc.add_sheet(wb, mid, 'AS-IS 실행 화면'). mid 가 화면ID 인지 AS-IS ID 인지 미확인",
+        "targets": [
+          "tools/Harness/verify/make_test_report.py"
+        ],
+        "before_after": "화면ID 와 AS-IS ID 가 다른 화면(SYS0019 → SCM0016)에서 mid 가 화면ID 면 asis_id_of 값으로 찾음",
+        "verify": "SYS0019 시험 보고서 생성 뒤 'AS-IS 실행 화면' 시트 유무 확인. 반영 전 미측정",
+        "rollback": "고친 파일의 .bak",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261201172544_SELF"
 }

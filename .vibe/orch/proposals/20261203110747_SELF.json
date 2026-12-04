@@ -1,0 +1,163 @@
+{
+  "id": "20261203110747_SELF",
+  "at": "2026-12-03T11:07:47+09:00",
+  "ms": 1796263667809,
+  "source": "self",
+  "status": "applied",
+  "sig": "부분표 rules_hooks.csv hrn 행 method 칸에 합본과 같은 유지 근거 반영",
+  "title": "부분표 rules_hooks.csv HR045 행 method 칸에 합본과 같은 유지 근거 반영",
+  "evidence": "asset_class.csv 560행 method 칸만 근거를 덧붙임. 부분표 asset_class_parts/rules_hooks.csv 46행은 같은 묶음의 다른 개선안(문서류 91행 AI 검토)이 고치고 있어 이번에 고치지 않음. 합본을 부분표에서 다시 만들면 이번 근거가 사라짐",
+  "targets": [
+    "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv"
+  ],
+  "before_after": "HR045 method 칸 근거 없음 → asset_class.csv 560행 method 칸과 같은 문장",
+  "verify": "python 으로 rules_hooks.csv HR045 method 칸과 asset_class.csv HR045 method 칸 비교: 지금 다름 → 반영 뒤 같음",
+  "rollback": "rules_hooks.csv 이전 판 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 프로젝트 도입(멀티 프로젝트) → 지금 BATCH JOB B20261203_045209 에 더함"
+    },
+    {
+      "at": "2026-12-03T19:24:00+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T19:24:13+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 69개 파일 통과, 시험 194/194개 파일 통과(PASS 4629, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:17:59), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1924"
+    },
+    {
+      "at": "2026-12-03T19:24:16+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 19:25:09",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-03T19:25:09+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03 19:25:12",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203192510_SELF"
+    },
+    {
+      "at": "2026-12-03T19:25:12+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤: 46행 method 와 560행 method 다름(Read 로 두 행 확인) → equal True(python -u -c csv 비교, 2026-12-03 19:24:48). 줄 끝 CRLF 511, LF 511 로 섞임 없음. · 변경 4개 파일 · 대상 목록 밖 변경 2개: tools/Harness/gate_baseline.tsv, .tmp_probe/v2.py",
+      "log": ".vibe\\logs\\2026-12-03T19-24-17_20261203110747SELF_claude_orch.log",
+      "sec": 47,
+      "costUsd": 0.533809,
+      "files": [
+        "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv",
+        "Doc/vm_multi_project/p2/REPORT.md",
+        "tools/Harness/gate_baseline.tsv",
+        ".tmp_probe/v2.py"
+      ]
+    },
+    {
+      "at": "2026-12-03T19:33:09+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_wb_ccview.js 실패: exit 1 · PASS 21 · FAIL 3 · FAIL 프롬프트 상자(.ccu) = 문맥 머리 뗀 본문, 원문은 title [화면 ID 없음 · VMA] : VMA 이름을 바꿔주세요 / FAIL 답변 글 = 타임라인 항목(마크다운)  / FAIL consoleStyle board = 종전 단계 카드, 타임라인 없음, 생각 줄 표시 안 함  / SOME FAIL · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 3건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-03T19:35:46+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T19:39:21+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 69개 파일 통과, 시험 195/195개 파일 통과(PASS 4653, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 백업 태그 20261203_self1935"
+    },
+    {
+      "at": "2026-12-03T19:39:25+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T19:40:12+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T19:40:12+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. python -c (csv 비교) 2026-12-03 19:39:33 반영 전 'same False' → 19:39:45 반영 뒤 'same True', 'rows 510 HR045 1 1', 'CR 511 LF 511' · 변경 2개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-03T19-39-26_20261203110747SELF_claude_orch.log",
+      "sec": 43,
+      "costUsd": 0.4809782,
+      "files": [
+        "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv",
+        "tools/VibeManager/CHANGELOG.md"
+      ]
+    },
+    {
+      "at": "2026-12-03T19:55:18+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 69개 파일 통과, 시험 195/195개 파일 통과(PASS 4681, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 2회 다시 잼"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202213330_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796294135027,
+  "autoFp": "3fbb9571f5",
+  "applyStartMs": 1796294365382,
+  "aiEndMs": 1796294409512,
+  "verifyJudge": {
+    "at": "2026-12-03T19:40:12+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261203_self1935",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python csv.DictReader 로 asset_class_parts/rules_hooks.csv 와 asset_class.csv 의 HR045 method 칸 비교. 반영 전 same False(19:39:33) → 반영 뒤 same True(19:39:45). 부분표 510행, HR045 1건, CR 511/LF 511 유지"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv"
+    ],
+    "verify_result": "python -c (csv 비교) 2026-12-03 19:39:33 반영 전 'same False' → 19:39:45 반영 뒤 'same True', 'rows 510 HR045 1 1', 'CR 511 LF 511'",
+    "note": "46행 method 칸만 Edit 로 고침. 원래 있던 'AI 읽기 검토 2026-12-03(개선안 20261202124030_SELF)' 문장은 합본 문장으로 바뀜(검증 조건이 합본과 같은 문장). evidence 칸 근거 줄 인용은 유지. git diff 130줄 추가/91줄 삭제는 커밋 전부터 있던 다른 안(문서류 91행 AI 검토) 변경이 섞인 값임. 전체 시험은 지시대로 실행 안 함. CSV 대상이라 구문 검사 대상 .js 없음"
+  },
+  "snap": "prop_20261203110747_SELF",
+  "earlyClosed": "2026-12-03T19:40:12+09:00",
+  "waveMax": 3,
+  "appliedMs": 1796294412865
+}

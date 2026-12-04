@@ -79,7 +79,8 @@
   "captures/SYS0012.png"
  ],
  "facts": [
-  "Doc/tobefacts/screens/SYS0012/"
+  "Doc/tobefacts/screens/SYS0012/",
+  "Doc/gen/SYS0012/"
  ],
  "buttons": [
   "main:APPROVE",

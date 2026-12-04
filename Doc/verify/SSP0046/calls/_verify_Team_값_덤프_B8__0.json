@@ -7,9 +7,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 622,
-  "at": "2026-12-02T05:48:27.560Z",
-  "user": "candoism",
+  "dur": 163,
+  "at": "2026-12-03T13:22:23.955Z",
+  "user": "minyonglee1",
   "test": "Team 값 덤프(B8)"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 221,
-  "at": "2026-12-02T05:48:27.567Z",
-  "user": "candoism",
+  "dur": 199,
+  "at": "2026-12-03T13:22:24.000Z",
+  "user": "minyonglee1",
   "test": "Team 값 덤프(B8)"
  },
  {
@@ -33,9 +33,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"81\"}",
   "status": 200,
   "rows": 16,
-  "dur": 104,
-  "at": "2026-12-02T05:48:30.601Z",
-  "user": "candoism",
+  "dur": 109,
+  "at": "2026-12-03T13:22:27.057Z",
+  "user": "minyonglee1",
   "test": "Team 값 덤프(B8)"
  },
  {
@@ -43,12 +43,12 @@
   "sheet": "spreadTitle",
   "btn": "SEARCH",
   "url": "http://127.0.0.1:5173/api/SSP0046/spreadTitle/SEARCH/call-proc",
-  "postData": "{\"startYyyymmdd\":\"20261202\",\"endYyyymmdd\":\"20270126\",\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\"}",
+  "postData": "{\"startYyyymmdd\":\"20261203\",\"endYyyymmdd\":\"20270127\",\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\"}",
   "status": 200,
   "rows": 84,
-  "dur": 106,
-  "at": "2026-12-02T05:48:30.605Z",
-  "user": "candoism",
+  "dur": 108,
+  "at": "2026-12-03T13:22:27.060Z",
+  "user": "minyonglee1",
   "test": "Team 값 덤프(B8)"
  },
  {
@@ -56,12 +56,12 @@
   "sheet": "Pack Biz",
   "btn": "SEARCH",
   "url": "http://127.0.0.1:5173/api/SSP0046/Pack%20Biz/SEARCH/call-proc",
-  "postData": "{\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\",\"teamId\":\"ALL\",\"customer\":\"ALL\",\"scmSiteId\":\"ALL\",\"plantSiteId\":\"ALL\",\"projectCode\":\"\",\"itemId\":\"\",\"fromYyyymmdd\":\"20261202\",\"toYyyymmdd\":\"20270126\"}",
+  "postData": "{\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\",\"teamId\":\"ALL\",\"customer\":\"ALL\",\"scmSiteId\":\"ALL\",\"plantSiteId\":\"ALL\",\"projectCode\":\"\",\"itemId\":\"\",\"fromYyyymmdd\":\"20261203\",\"toYyyymmdd\":\"20270127\"}",
   "status": 200,
   "rows": 464,
-  "dur": 4227,
-  "at": "2026-12-02T05:48:34.459Z",
-  "user": "candoism",
+  "dur": 2503,
+  "at": "2026-12-03T13:22:29.471Z",
+  "user": "minyonglee1",
   "test": "Team 값 덤프(B8)"
  }
 ]

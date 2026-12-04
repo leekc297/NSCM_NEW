@@ -3,7 +3,7 @@
   "at": "2026-12-02T07:30:47+09:00",
   "ms": 1796164247495,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "diff_verify procs 실행 때 호출 목록이 앞 전체 실행과 다르면 call_no 가 중복되고 옛 번호 행이 섞임",
   "title": "diff_verify --procs 실행 때 호출 목록이 앞 전체 실행과 다르면 call_no 가 중복되고 옛 번호 행이 섞임",
   "evidence": "2026-12-02 07:30 SSP0014 임시 사본 --procs 실행: diff_summary.csv 49행 → 54행. 유지한 28행은 앞 실행 번호, 새 26행은 지금 calls 번호라 #8, #10, #11, #12 등이 두 번 나옴. 앞 실행과 지금 호출 번호가 다른 원인(calls 폴더 변경)은 미확인",
@@ -18,10 +18,100 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T13:09:47+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T13:12:23+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0)(시험 다시 잼: VM 밖 파일 변경: cl), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1309"
+    },
+    {
+      "at": "2026-12-03T13:12:26+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T13:20:07+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T13:20:07+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 13:15:11~13:15:17 반영 전 실행: diff_summary.csv 49 → 54행, call_no 중복 14건. 2026-12-03 13:15:24~13:15:28 반영 뒤 실행: 54행, 중복 0건, 54행 모두 지금 calls 번호의 (sheet, btn, params_tobe)와 일치. 13:15:45 py_compile COMPILE_OK. --selftest 23/23 PASS. 실제 Doc/verify/SSP0014/diff, Doc/golden/SSP0014 는 git status 변경  · 변경 16개 파일",
+      "log": ".vibe\\logs\\2026-12-03T13-12-27_20261202073047SELF_claude_orch.log",
+      "sec": 219,
+      "costUsd": 1.6412332,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "tools/Docs/make_docs.py",
+        "tools/Harness/rules/map_screen.csv",
+        "tools/Harness/verify/align_check.py",
+        "tools/Harness/verify/all_cols_check.py",
+        "tools/Harness/verify/asis_live_ingest.py",
+        "tools/Harness/verify/asis_live_rows.py",
+        "tools/Harness/verify/b7_check.py",
+        "tools/Harness/verify/bg_style_check.py",
+        "tools/Harness/verify/checker_regress.py",
+        "tools/Harness/verify/combo_live_check.py",
+        "tools/Harness/verify/cond_plan.py",
+        "tools/Harness/verify/diff_verify.py",
+        "tools/Harness/verify/e2e_shard.py",
+        "tools/Harness/verify/e2e_suite.py"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261202065118_SELF_2",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796270956791,
+  "autoFp": "2abeaf9635",
+  "applyStartMs": 1796271146997,
+  "aiEndMs": 1796271366991,
+  "verifyJudge": {
+    "at": "2026-12-03T13:16:11+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1309",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796271607748,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "py_compile tools/Harness/verify/diff_verify.py 결과 COMPILE_OK. --selftest 결과 'selftest 23/23'(추가 3건: 유지 행 번호 = 지금 calls 번호, 못 찾은 행 = 호출 목록 바뀜 · 겹치면 뒤로, 유지 행 번호 중복 0). SSP0014 임시 사본(%TEMP%/dv_ssp14_20261203, calls 앞에 팝업 호출 1건 추가)에서 --procs=P_SSP0014_GET_USER_ID_CHECK 실행. 반영 전(HEAD 판) 'RESULT rc=0 rows=54 dup_call_no=14 [7, 9, 11, 12, 13, 24, 26, 37, 50, 52, 53, 54, 55, 56]'. 반영 뒤 '유지 행 번호 지금 호출 목록 기준으로 맞춤 28행 · 호출 목록에 없는 행 0행', 'RESULT rc=0 rows=54 dup_call_no=0 [] lost_note=0'. 'call_no->calls match 54 mismatch 0'. 판정 건수 전후 같음(DIFF 7, PASS 42, ROWS_ONLY 5)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/diff_verify.py"
+    ],
+    "verify_result": "2026-12-03 13:15:11~13:15:17 반영 전 실행: diff_summary.csv 49 → 54행, call_no 중복 14건. 2026-12-03 13:15:24~13:15:28 반영 뒤 실행: 54행, 중복 0건, 54행 모두 지금 calls 번호의 (sheet, btn, params_tobe)와 일치. 13:15:45 py_compile COMPILE_OK. --selftest 23/23 PASS. 실제 Doc/verify/SSP0014/diff, Doc/golden/SSP0014 는 git status 변경 0건",
+    "note": "추가 함수: call_key, renumber_kept. main 에서 모든 호출의 (sheet, btn, params_tobe[:800]) → 번호를 cur_no 에 모음(--procs 대상 밖 호출, SKIP-POPUP 포함). --procs 일 때만 유지 행 번호를 다시 맞춤. 판정, md 경로는 바꾸지 않음. 임시 사본 폴더 %TEMP%/dv_ssp14_20261203 은 삭제 명령에 승인이 필요해 남김. 저장소 안 임시 파일 6개는 지움. 전체 시험(run_all.js, engine_selfcheck.py)은 지시대로 실행하지 않음. 추가 확인 후보: SSP0014 호출 목록이 12-01 20:50 실행 때와 다른 원인 미확인(그때 USER_ID_CHECK 21행, 지금 calls 로 26행)",
+    "followups": []
+  },
+  "snap": "prop_20261202073047_SELF"
 }

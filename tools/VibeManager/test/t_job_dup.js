@@ -48,6 +48,21 @@ const reload = () => { for (const k of Object.keys(require.cache)) if (/job-runn
   el.go.disabled = false; el.selTxt.textContent = ''; t.paintGo(['X1', 'X2']); chk('섞어 고름 = 누를 수 있고 제외 표시', el.go.disabled === false && /제외: X1$/.test(el.selTxt.textContent), el.selTxt.textContent);
   el.go.disabled = false; t.pend(1); t.paintGo(['X2']); chk('누른 뒤 응답 전 = 막힘', el.go.disabled === true && el.go.textContent === '시작하는 중');
   chk('누른 뒤 두 번째 누름 무시', /onclick=\(\)=>\{ if\(goPend\) return;/.test(src));
+  // 2026-12-03 R319(개선안 20261201090238_SELF): VMO 다시 실행, 원인 해결 뒤 이어서 실행도 같은 업무로 실행 중인 화면은 다시 실행 안 함
+  W('fail.txt', 'TST0005'); const j3 = mk(['TST0005']); jr.start(j3.id); await waitEnd(j3.id); chk('R319 준비: 실패로 끝난 화면', st(jr.get(j3.id)) === 'TST0005:fail', st(jr.get(j3.id)));
+  fs.rmSync(path.join(root, 'fail.txt')); W('slow.txt', 'TST0006 TST0005');
+  const j5 = mk(['TST0006', 'TST0005'], { dedupe: false }); jr.start(j5.id); jr.pauseAll('시험', 'INC1'); const p5 = await waitEnd(j5.id);
+  chk('R319 준비: VMO 일시 중지 작업(TST0005 대기)', p5.status === 'paused' && p5.pausedBy === 'orch' && st(p5) === 'TST0006:done TST0005:wait', `${p5.status} ${st(p5)}`);
+  const j4 = mk(['TST0005']); jr.start(j4.id);
+  const rq = jr.requeueScreen('TST0005', '시험', 5); const s3 = jr.get(j3.id).screens[0];
+  chk('R319 다시 실행: 다른 작업에서 실행 중 = 안 함, 실행 중 작업 번호', rq.none === '같은 업무로 실행 중' && rq.job === j4.id && rq.unit === 'TST0005', JSON.stringify(rq));
+  chk('R319 다시 실행 막힘: 화면 상태, 재수행 횟수 그대로', s3.status === 'fail' && !s3.healed, `${s3.status} ${s3.healed}`);
+  const n1 = jr.resumeOrch('INC1'); const g5 = jr.get(j5.id);
+  chk('R319 이어서 실행: 겹치면 시작 안 함, pausedBy 유지, note 에 겹친 화면과 작업 번호', n1 === 0 && g5.status === 'paused' && g5.pausedBy === 'orch' && g5.note.includes(`TST0005(작업 ${j4.id})`), `${n1} ${g5.status} ${g5.note}`);
+  const evs = () => R('.vibe/orch/events.jsonl').split(/\r?\n/).filter(x => /"job\.item\.dup"/.test(x)); const e1 = evs().length; jr.resumeOrch('INC1');
+  chk('R319 알림 1번: 같은 겹침으로 다시 불러도 사건 추가 없음', e1 === 2 && evs().length === 2, `${e1} → ${evs().length}`);
+  await waitEnd(j4.id); const n2 = jr.resumeOrch('INC1'); const d5 = await waitEnd(j5.id);
+  chk('R319 겹친 작업이 끝난 뒤 이어서 실행 = 완료', n2 === 1 && d5.status === 'done' && st(d5) === 'TST0006:done TST0005:done', `${n2} ${d5.status} ${st(d5)}`);
   try { fs.rmSync(root, { recursive: true, force: true, maxRetries: 5 }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })();

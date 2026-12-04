@@ -1,0 +1,48 @@
+PASS 분류 클라우드, 개발에서 조회 시 SQL ERROR 발생합니 = sqlerror (sqlerror)
+PASS 분류 다운로드 폴더 내 20260608_01.txt 파일에  = reply (reply)
+PASS 분류 클라우드에서 조회 시 시간이 많이 걸립니다. 클라우드에 = perf (perf)
+PASS 분류 이전에 생성했던 클라우드 확인 검증 쿼리 다시 제공해주 = resend (resend)
+PASS 분류 클라우드 운영에서 DMF0082 에 한정하지 않고, 사 = user (user)
+PASS 분류 클라우드 QA 에서는 조회 됩니다. 클라우드 LIVE  = nodata (nodata)
+PASS 분류 조회 시 2행 3행이 동일 데이터가 조회되는데 클라우드 = data (data)
+PASS 분류 클라우드에서 20 실행 시 아래 오류 발생 = deploy (deploy)
+PASS 분류 동일 아이디로 로그인 및 화면 오픈 이력이나 NSCM  = user (user)
+PASS 분류 20 실행 시 클라우드 DEV 에서는 정상 종료됩니다. = deploy (deploy)
+PASS 분류 CHECKLIST 건수현황 보여주세요. = None (None)
+PASS 분류 클라우드 이관 목록을 다시 제시해주세요 = None (None)
+PASS 분류 조회조건의 SUM CHECK 시 UNIT PRICE 를 = None (None)
+PASS 사용자 ID 앞
+PASS 사용자 ID 뒤
+PASS 사용자 ID 없음
+PASS 회신 이상 1건
+PASS 회신 PLS-00201
+PASS 회신 조치 객체
+PASS 회신 객체명만 채택
+PASS F5 바인드 검출
+PASS F5 := 통과
+PASS 재실행 대상 = 조회만
+PASS 재실행 블록 = 머리 1 + 호출 2 + 끝 1
+PASS 재실행 F5
+PASS 재실행 건너뜀
+PASS 옛 머리 파일 다시 쓰지 않음
+PASS SPOOL 머리, 끝
+PASS SPOOL 은 사내 실행에서 무시
+PASS 같은 판은 다시 씀
+PASS 일괄 실행 파일에 SPOOL 없음
+PASS 이어 쓴 로그: 끝난 앞 실행 버림
+PASS 이어 쓴 로그: 멈춘 실행 이어 붙임
+PASS 다른 DB 결과는 함께 남김
+PASS CHECK 만 끝 줄 없음
+PASS REPRO 만 끝 줄 없음
+PASS 머리 줄 없는 REPRO 줄을 CHECK 에 넣지 않음
+PASS 회신 전부 받음
+PASS 없는 항목, 끝나지 않은 파일
+PASS REPRO 회신 없음
+PASS 결과 줄 없음, 판정 못함
+PASS 건너뛴 항목
+PASS 보낸 파일 기록 없음
+PASS Excel 시트, 줄 수, 수식 아님
+PASS kinds.csv 열 5개
+PASS ora_guide.csv 열 4개
+PASS 사용자 틀 파일
+ALL PASS

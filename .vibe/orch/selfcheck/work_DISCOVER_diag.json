@@ -21,8 +21,8 @@
    "at": "2026-11-27 13:08:48"
   },
   "S16|A|DISCOVER|D4|selftest": {
-   "rows": 24,
-   "at": "2026-11-27 13:08:48"
+   "rows": 64,
+   "at": "2026-12-04 04:04:25"
   },
   "S16|A|DISCOVER|D5|lock_rules": {
    "rows": 17,
@@ -131,12 +131,40 @@
   "S16|A|DISCOVER|D7|session:f0aafda2": {
    "rows": 1,
    "at": "2026-12-03 04:24:18"
+  },
+  "S16|A|DISCOVER|D2|e2e-timeout:SSP0005": {
+   "rows": 2,
+   "at": "2026-12-04 04:04:25"
+  },
+  "S16|A|DISCOVER|D7|session:d352ef74": {
+   "rows": 6,
+   "at": "2026-12-04 04:04:25"
+  },
+  "S16|A|DISCOVER|D7|session:4f313de0": {
+   "rows": 6,
+   "at": "2026-12-04 04:04:25"
+  },
+  "S16|A|DISCOVER|D7|session:299f0809": {
+   "rows": 5,
+   "at": "2026-12-04 04:04:25"
+  },
+  "S16|A|DISCOVER|D7|session:487ff169": {
+   "rows": 5,
+   "at": "2026-12-04 04:04:25"
+  },
+  "S16|A|DISCOVER|D7|session:a02a1add": {
+   "rows": 4,
+   "at": "2026-12-04 04:04:25"
+  },
+  "S16|A|DISCOVER|D7|session:d08eba8d": {
+   "rows": 3,
+   "at": "2026-12-04 04:04:25"
   }
  },
- "lastMs": 1796239458926,
- "lastAt": "2026-12-03 04:24:18",
- "lastResult": "개선안 1건",
- "summary": "항목 1개 = 원인 1개. D7|session:f0aafda2 = SSP0046 CheckList 진입 실패(12-02 14:00, open_check.json authorized=true, notFound=true). 실행 중 Vite(PID 25652, 11-23 11:24:48 시작)가 12-02 09:10:28 생성 폴더 demand/src/pages/shipment-request-ssp0046 를 화면 목록에서 빠뜨림(디스크 146, Vite 145). 14:11 Vite 재시작으로 해소함. 빠진 이유는 미확인. 진입 확인이 디스크와 Vite 목록을 대조하지 않아 같은 실패가 원인 표시 없이 반복될 수 있음. (다) 사람 확인: 같은 세션 빈 노란 BOX 수정(orchestra.js:318) 뒤 VMO 창 다시 로드 실화면 확인. 추가 확인 후보: 진입 확인에서 Vite 자동 재시작(재시작 시점에 BATCH JOB 10/12 가 실행 중이었고, 다른 화면 측정이 끊겼는지 세션에서 미확인. 재시작 전 다른 측정 실행 여부 확인 방법 확정이 먼저임).",
+ "lastMs": 1796324665811,
+ "lastAt": "2026-12-04 04:04:25",
+ "lastResult": "개선안 2건",
+ "summary": "항목 7개 = 원인 6개. (가) 자가 시험 없는 검증 도구 64건(D4|selftest) = 자가 시험 영역 신설안 1건. (나) 세션 d352ef74 02:29 '남은 것은 작업 8개' = 작업 고르기 목록 건수 설명(세션 기록 5627행)이라 예외 행 1건. (다) 사람 확인 대상: ① D2 SSP0005 A6 조회 결과 행 순서, D6 Insert 위치 시간 초과(_test_timing.jsonl:884·885, 12-01 21:12·21:16 실행) = probe.ts:66 0행 대기 7회 × 25초 상한(rows 사유)이고 12-02 S3 수정(pagereg.ts:34 대상 시트 응답만 봄) 전 실행. 수정 뒤 A6, D6 재실행 기록 없음 → SSP0005 CheckList 또는 해당 2행 재측정 뒤 확인. ② VS Code 창 다시 로드 뒤 실화면 확인이 세션 4개에서 반복(d352ef74 01:07·02:04·02:52 작업 고르기 pick.json, 4f313de0 23:17, 299f0809 21:07, a02a1add 18:06·18:49·18:54). ③ d352ef74 02:38 claude.ai 내보내기 zip 없음 → 사용자가 내",
  "left": {},
  "remaining": []
 }

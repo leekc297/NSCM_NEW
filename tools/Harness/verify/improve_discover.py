@@ -6,7 +6,8 @@ VMO 작업 영역 DISCOVER(tools/Harness/rules/vmo_work_areas.csv)로 등록돼 
 
 발굴 원천(묶음 key = D#|원천)
   D1 기록 문서의 남은 일       Doc/verify/_ENGINE_MASTER.md 최근 줄 · tools/VibeManager/CHANGELOG.md 최근 절의 '미확인·남은·다음 CheckList' 문장
-  D2 실행 로그 오류            .vibe/logs/*.log·*.txt (최근 days 일) 의 Python Traceback · node Error 를 (스크립트, 오류 종류)로 묶음
+  D2 실행 로그 오류            .vibe/logs/*.log·*.txt (최근 days 일) 의 Python Traceback · node Error 를 (스크립트, 오류 종류)로 묶음(바로 앞 6줄 안 'Test timeout of N ms exceeded.' 뒤 화면 닫힘 줄은 시간 초과의 결과라 안 셈)
+                               · Doc/verify/<ID>/_test_timing.jsonl (최근 days 일) 에서 시험(full)별 마지막 줄이 timedOut 인 시험 = 묶음 e2e-timeout:<ID>(뒤에 passed·failed·skipped 가 있으면 안 셈, _tmp spec 제외)
   D3 코드의 미완 표시          tools/Harness/verify/*.py · tools/E2E/lib/*.ts · tools/VibeManager/*.js 의 TODO·FIXME·미구현·임시 처리 표시
   D4 자가 시험 없는 도구       tools/Harness/verify/*.py 중 main 이 있는데 --selftest 가 없는 파일(최근 days 일 안에 바뀐 것)
   D5 AS-IS 사실 결손           Doc/asisfacts/screens/<ID> 중 원장(Doc/verify/<ID>/verify_ledger.csv)이 있는데 잠금 사실(lock_rules.csv)이 없는 화면 · files.csv parse_errors > 0
@@ -40,6 +41,9 @@ RX_TB = re.compile(r'Traceback \(most recent call last\):')
 RX_TB_FILE = re.compile(r'File "([^"]+\.py)", line (\d+)')
 RX_TB_ERR = re.compile(r'^(\w+(?:Error|Exception))\b[:\s]?(.*)$', re.M)
 RX_NODE_ERR = re.compile(r'^\s*(?:Uncaught )?(TypeError|ReferenceError|SyntaxError|RangeError|Error): (.{0,120})$', re.M)
+# VMO 20261202064724_SELF: Playwright 시간 초과 뒤 나오는 화면 닫힘 줄(fixtures/test.ts:56 이 그대로 다시 던짐)은 JS 오류가 아님
+RX_PW_TIMEOUT = re.compile(r'Test timeout of \d+\s*ms exceeded\.')
+PW_CLOSED = 'Target page, context or browser has been closed'
 csv.field_size_limit(10 ** 9)
 
 
@@ -100,15 +104,45 @@ class Acc:
 # 2026-11-29: '- 미확인' 으로 시작하지 않는 줄의 설명 속 '미확인'(따옴표 인용, 건수 변화, 문구·줄 이름)은 남은 일이 아님. CHANGELOG 전체 설명 줄 134개로 대조해 빠지는 줄 원문을 확인함
 RX_QUOTE = re.compile(r"'[^']*'|\"[^\"]*\"|‘[^’]*’|“[^”]*”")
 # VMO 20261129104538_SELF: '으로' 뒤에 '남김·남음·남아·남았·남습·남깁·남겼'이 오면 남은 일(tools/VibeManager/orch-history.js RX_DESC 와 같은 예외)
-RX_DESC = re.compile(r'미확인\s*\d+\s*건?\s*(?:으로(?!\s*남(?:[김음아았습깁]|겼(?!던)))|→)|미확인으로(?!\s*남(?:[김음아았습깁]|겼(?!던)))\s|미확인\s*(?:문구|줄)')
+# VMO 20261202154632_SELF_2: 예외식 desc, stay, desc2 와 공용 표본은 tools/Harness/rules/open_text_rules.json 한 곳(orch-history.js 도 같은 파일을 읽음). 아래 식은 파일이 없거나 읽기, 컴파일 실패 때 쓰는 종전 식
+OPEN_RULES_FILE = os.path.join(ROOT, 'tools', 'Harness', 'rules', 'open_text_rules.json')
+
+
+def _open_rules(p=OPEN_RULES_FILE):
+    try:
+        with open(p, encoding='utf-8-sig') as f:
+            v = json.load(f)
+        return v if isinstance(v, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+OPEN_RULES = _open_rules()
+OPEN_RULES_SRC = {}  # 키별 출처(file | code)
+
+
+def _rx(key, fallback):
+    p = OPEN_RULES.get(key)
+    if isinstance(p, str) and p:
+        try:
+            r = re.compile(p); OPEN_RULES_SRC[key] = 'file'; return r
+        except re.error:
+            pass
+    OPEN_RULES_SRC[key] = 'code'
+    return re.compile(fallback)
+
+
+RX_DESC = _rx('desc', r'미확인\s*\d+\s*건?\s*(?:으로(?!\s*남(?:[김음아았습깁]|겼(?!던)))|→)|미확인으로(?!\s*남(?:[김음아았습깁]|겼(?!던)))\s|미확인\s*(?:문구|줄)')
 # session_work_scan.py 도 같은 식을 가져다 씀
-RX_STAY = re.compile(r'[\'"‘“]?(?:원인 )?미확인[\'"’”]?으로 (?:남아|남았|남깁|남겼|적었|적혀)(?!던)')  # '미확인으로 남아/적었' = 남은 일(인용을 지우기 전에 봄)
-RX_DESC2 = re.compile(r'미확인 문장|미확인뿐인 조각|남은 일로 [세셌]|끝난 남은 일|남은 일(?:이 없음을 확인했|은 0건입니다)'  # 탐지기 설명, 끝난 확인 보고 속 낱말
+RX_STAY = _rx('stay', r'[\'"‘“]?(?:원인 )?미확인[\'"’”]?으로 (?:남아|남았|남깁|남겼|적었|적혀)(?!던)')  # '미확인으로 남아/적었' = 남은 일(인용을 지우기 전에 봄)
+RX_DESC2 = _rx('desc2', r'미확인 문장|미확인뿐인 조각|남은 일로 [세셌]|끝난 남은 일|남은 일(?:이 없음을 확인했|은 0건입니다)'  # 탐지기 설명, 끝난 확인 보고 속 낱말
                       # VMO 20261130112706_SELF: 답변 첫 줄, 옮김·확정 보고, 검사 이름, 건수 변화, 절 제목, 일감 이름, 다음 행동이 없는 동작 설명. 이 글만 지우고 나머지 글로 판정함
                       r'|^[\s*`>-]*\[T\d\d[^\]]*?적용:[^\]]*(?:\]|$)|남은 일을 (?:(?!못 )[^.,|]){0,40}?(?:옮겼|확정하게 했)|남은 일 나누기'
                       r'|남은 일이 [\d,]+건에서 [\d,]+건|남은 일 [\d,]+\s*건?\s*→\s*[\d,]+\s*건|남은 일[*`]* \(BATCH JOB 요청|미확인 목록 묶기|남은 것: 인자 없이 실행하면 종전대로 [가-힣]+함'
                       # VMO 20261130181917_SELF(T761): 동작 설명으로 문장이 끝남, 앞에 적은 미확인을 확인했다는 보고(일부, N건 중, 못, 않음이 끼면 남은 일)
-                      r'|남은 (?:것|일)을 적고 마무리(?:합니다|함)(?=[.\s]*$)|미확인이라고 적은 (?:(?!미확인|못 | 중 |일부|않)[^.|]|\.(?=\w)){1,60}?확인했습니다')
+                      r'|남은 (?:것|일)을 적고 마무리(?:합니다|함)(?=[.\s]*$)|미확인이라고 적은 (?:(?!미확인|못 | 중 |일부|않)[^.|]|\.(?=\w)){1,60}?확인했습니다'
+                      # VMO DISCOVER 2026-12-02(T838): 남은 것이 없다고 끝낸 보고(세션 dbd126e9 13:37)
+                      r'|남은 (?:것|일|항목)(?:은|이) 없습니다(?=[.\s]*$)')
 
 
 def changelog_open(l):
@@ -204,8 +238,43 @@ def d2_logs(acc, days):
         for m in RX_NODE_ERR.finditer(t):
             if 'claude_orch' in p or 'Traceback' in m.group(0):
                 continue
+            if PW_CLOSED in m.group(2) and after_timeout(t, m.start(1)):  # m.start() 는 ^\s* 가 앞 빈 줄까지 먹어 앞당겨짐
+                continue
             sig = f'node:{m.group(1)}:{re.sub(r"[0-9]+", "N", m.group(2))[:40]}'
             acc.add('D2', sig, f'실행 로그 JS 오류 {m.group(1)}', relp(p), m.group(0).strip()[:200])
+
+
+def after_timeout(t, pos, n=6):
+    """pos 줄 바로 앞 n줄 안에 Playwright 시간 초과 줄이 있는가"""
+    s = t.rfind('\n', 0, pos) + 1
+    return bool(RX_PW_TIMEOUT.search('\n'.join(t[:s].splitlines()[-n:])))
+
+
+def timing_timeouts(lines, cut):
+    """_test_timing.jsonl 줄 → 시험(full)별 마지막 줄이 timedOut 이고 at >= cut(UTC ISO) 인 [(줄 번호, 줄 dict)]. full 없는 옛 줄, _tmp spec, 깨진 줄은 건너뜀"""
+    last = {}
+    for i, l in enumerate(lines, 1):
+        try:
+            j = json.loads(l)
+        except ValueError:
+            continue
+        if not isinstance(j, dict) or not j.get('full') or str(j.get('file') or '').startswith('_tmp'):
+            continue
+        last[j['full']] = (i, j)
+    return [(i, j) for i, j in last.values() if j.get('status') == 'timedOut' and str(j.get('at') or '') >= cut]
+
+
+def d2_timeouts(acc, days):
+    """D2 E2E 시험 시간 초과(시험별 마지막 결과) = 묶음 e2e-timeout:<ID>"""
+    cut = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=days)).strftime('%Y-%m-%dT%H:%M:%S')
+    for p in sorted(glob.glob(os.path.join(ROOT, 'Doc', 'verify', '*', '_test_timing.jsonl'))):
+        if not recent(p, days):
+            continue
+        sid = os.path.basename(os.path.dirname(p))
+        with open(p, encoding='utf-8-sig', errors='replace') as f:
+            ls = f.read().splitlines()
+        for i, j in timing_timeouts(ls, cut):
+            acc.add('D2', f'e2e-timeout:{sid}', f'E2E 시험 시간 초과(시험별 마지막 결과) {sid}', f'{relp(p)}:{i}', f"{j.get('title')} · {j.get('at')} · {str(j.get('err') or '')[:120]}")
 
 
 def d3_todo(acc, days):
@@ -306,13 +375,14 @@ def d8_tno(acc, days):
         acc.add('D8', 'tno', '결함 번호(T) 중복', f'{relp(DEFECTS)}:{v[-1][0]}', f'{k} {len(v)}행: ' + ' / '.join(f'{n}행 {d}' for n, d in v))
 
 
-DETECTORS = (d1_records, d2_logs, d3_todo, d4_selftest, d5_facts, d6_ignores, d7_sessions, d8_tno)
+DETECTORS = (d1_records, d2_logs, d2_timeouts, d3_todo, d4_selftest, d5_facts, d6_ignores, d7_sessions, d8_tno)
 
 
 def fingerprint(days):
     h = hashlib.sha1()
     srcs = [os.path.join(ROOT, 'Doc', 'verify', '_ENGINE_MASTER.md'), os.path.join(ROOT, 'tools', 'VibeManager', 'CHANGELOG.md'), SW, IGN, DEFECTS] + [u[2] for u in USER_IDS]
     srcs += [p for p in glob.glob(os.path.join(ROOT, '.vibe', 'logs', '*')) if recent(p, days)]
+    srcs += [p for p in glob.glob(os.path.join(ROOT, 'Doc', 'verify', '*', '_test_timing.jsonl')) if recent(p, days)]
     for d, g in (('tools/Harness/verify', '*.py'), ('tools/E2E/lib', '*.ts'), ('tools/VibeManager', '*.js'), ('tools/Harness/rules', '*ignore*.csv')):
         srcs += glob.glob(os.path.join(ROOT, d, g))
     srcs += glob.glob(os.path.join(ROOT, 'Doc', 'verify', '*', 'verify_ledger.csv'))
@@ -343,13 +413,14 @@ DESC3_OFF = ('[T00 적용: 남은 영역 탐지기, 세션에 남은 일 BATCH J
              '세션 8개(이 세션, S-A, S-B)의 남은 일을 한 목록으로 확정하게 했습니다.', 'S6 남은 일 나누기 오판 1건을 새로 찾아 고쳤고, done 처리했습니다.',
              '게이트를 통과한 절의 run_all 실행 조각과 낱말 나열은 세지 않음 | 남은 일 831 → 809건(09:11:43) |', '| 210411 | S-Z | 자가진단 S6 미확인 목록 묶기 |',
              '임시 출력에서 세션 4f30164e의 남은 일이 6건에서 5건이 됐고, `engine_selfcheck`는 PASS 신규 0입니다.', '남은 것: 인자 없이 실행하면 종전대로 저장함.',
-             '항목이 12시간 동안 하나도 안 끝나면 남은 것을 적고 마무리합니다.', '앞에서 미확인이라고 적은 `session_work_scan.py` 동시 편집은 확인했습니다.')
+             '항목이 12시간 동안 하나도 안 끝나면 남은 것을 적고 마무리합니다.', '앞에서 미확인이라고 적은 `session_work_scan.py` 동시 편집은 확인했습니다.',
+             '문서 작업에서 남은 것은 없습니다.')
 DESC3_ON = ('남은 일은 4건이고 원인은 미확인입니다.', '원인은 미확인입니다.', '[T00 적용: 남은 일 등록] 원인은 미확인입니다.', '남은 일을 VMO 로 옮겼는지는 미확인입니다.',
             '남은 일을 VMO 로 못 옮겼습니다.', '남은 일을 VMO 로 옮길까요?', '남은 일이 6건에서 5건이 됐고 5건의 원인은 미확인입니다.', '남은 일 4건',
             '| 210411 | S-Z | 자가진단 S6 | 미확인 |', '남은 것: 인자 없이 실행하면 저장되는 동작 고치기',
             '남은 것을 적고 마무리하는 동작은 미확인입니다.', '남은 것을 적고 마무리합니다, 실제 회차는 미확인입니다.', '앞에서 미확인이라고 적은 3건 중 2건을 확인했습니다.',
             '앞에서 미확인이라고 적은 A 는 확인했습니다, B 는 미확인입니다.', '앞에서 미확인이라고 적은 A 는 확인하지 못했습니다.', '앞에서 미확인이라고 적은 일부를 확인했습니다.',
-            '미확인이라고 적은 것이 남았는지 미확인입니다.')
+            '미확인이라고 적은 것이 남았는지 미확인입니다.', '남은 것은 없습니다만 원인은 미확인입니다.')
 
 
 # VMO 20261201015103_SELF_2(F6): D1 표본 (원천, 남은 일이면 True, 줄). 잡히면 안 되는 쪽 = 설명 줄 오탐 문구
@@ -389,6 +460,23 @@ def d1_sample_errors(samples, ign):
     return out + [f"{s} {'잡힘' if w else '안 잡힘'} 표본 없음" for s in ('ENGINE_MASTER', 'CHANGELOG') for w in (True, False) if (s, w) not in have]
 
 
+def shared_sample_errors(rules=None):
+    """open_text_rules.json 공용 표본 판정 대조. CHANGELOG 표본 = changelog_open, ENGINE_MASTER 표본 = record_open. D1_SAMPLES 가 공용 표본에 빠지면 어긋남"""
+    rules = OPEN_RULES if rules is None else rules
+    sm = [s for s in (rules.get('samples') or []) if isinstance(s, dict) and s.get('text')]
+    if not sm:
+        return ['공용 표본 없음(open_text_rules.json 못 읽음)'], 0
+    out = []
+    for i, s in enumerate(sm):
+        t = s['text']
+        got = changelog_open(t) if s.get('src') == 'CHANGELOG' else record_open(t)
+        if got != bool(s.get('open')):
+            out.append(f"공용 표본 {i}({s.get('src')}) 기대 {bool(s.get('open'))} 판정 {got}: {t[:60]}")
+    have = {(s.get('src'), bool(s.get('open')), s['text']) for s in sm}
+    out += [f'D1 표본이 공용 표본에 없음: {l[:60]}' for s_, w_, l in D1_SAMPLES if (s_, w_, l) not in have]
+    return out, len(sm)
+
+
 def selftest():
     ok = True
 
@@ -406,6 +494,9 @@ def selftest():
     for i, (s_, w_, l_) in enumerate(D1_SAMPLES):
         fl = [x for x in d1_sample_errors(D1_SAMPLES[:i] + ((s_, not w_, l_),) + D1_SAMPLES[i + 1:], ri) if not x.endswith(' 표본 없음')]
         chk(f'F6 D1 표본 {i}({s_}) 뒤집으면 어긋남 1건', len(fl) == 1 and fl[0].startswith(f'D1 표본 {i} '))
+    # VMO 20261202154632_SELF_2: 공용 표본(orch-history.js 시험과 같은 표본, 같은 기대값)
+    sse, ssn = shared_sample_errors()
+    chk(f"공용 표본 대조 {ssn}건(식 출처 {', '.join(f'{k}={v}' for k, v in sorted(OPEN_RULES_SRC.items()))})" + (' ' + ' / '.join(sse) if sse else ''), sse == [] and set(OPEN_RULES_SRC.values()) == {'file'})
     chk('F6 예외 행이 잡혀야 할 표본을 가림 · 표본 빠짐 = 어긋남', d1_sample_errors(D1_SAMPLES, [(re.compile('^CHANGELOG$'), re.compile('경위는'), '넓은 예외')]) == ['D1 표본 4 예외 행이 가림(넓은 예외): - 원인: 강제 종료 경위는 미확인.']
         and d1_sample_errors([s for s in D1_SAMPLES if s[:2] != ('CHANGELOG', False)], []) == ['CHANGELOG 안 잡힘 표본 없음'])
     seg = 'Traceback (most recent call last):\n  File "C:\\\\x\\\\judge.py", line 12, in f\nKeyError: \'A\'\n'
@@ -479,6 +570,43 @@ def selftest():
         chk('기록 파일 없음·못 읽음 유지', one('PX') == (raw, '') and one('PB') == (raw, ''))
         nx = changelog_items(['## 절1', '- 사용자(2026-11-30): 개선안 P0 승인(VM)', '## 절2', f'- {raw}'], pd)
         chk('앞 절의 개선안이 다음 절에 이어지지 않음', [x[3] for x in nx] == [''])
+    # VMO 20261202064724_SELF: D2 시간 초과 뒤 화면 닫힘 줄 · _test_timing.jsonl 시험별 마지막 결과(임시 ROOT 로 실제 탐지기를 돌림)
+    global ROOT
+    keep_root = ROOT
+    with tempfile.TemporaryDirectory() as rt:
+        try:
+            ROOT = rt
+            os.makedirs(os.path.join(rt, '.vibe', 'logs'))
+            closed = '    Error: page.origWait: Target page, context or browser has been closed\n'
+            with open(os.path.join(rt, '.vibe', 'logs', 'a.log'), 'w', encoding='utf-8') as f:
+                f.write('  1) x\n\n    Test timeout of 600000ms exceeded.\n\n' + closed)
+            a2 = Acc([]); d2_logs(a2, 3)
+            chk('D2 시간 초과 뒤 화면 닫힘 줄은 안 잡힘', a2.cl == {})
+            with open(os.path.join(rt, '.vibe', 'logs', 'b.log'), 'w', encoding='utf-8') as f:
+                f.write('  1) x\n' + '\n' * 7 + '    Test timeout of 600000ms exceeded.\n' + '\n' * 6 + closed + 'z\n' + closed)
+            a2 = Acc([]); d2_logs(a2, 3)
+            chk('D2 시간 초과 없는(7줄 밖) 같은 문구는 잡힘', [c['count'] for c in a2.cl.values()] == [2])
+            vd = os.path.join(rt, 'Doc', 'verify', 'X1'); os.makedirs(vd)
+            u = datetime.datetime.now(datetime.timezone.utc)
+            iso = lambda d: (u - datetime.timedelta(days=d)).strftime('%Y-%m-%dT%H:%M:%S.000Z')
+
+            def tl(full, st, d, file='_verify.spec.ts'):
+                return json.dumps({'file': file, 'title': full, 'full': full, 'status': st, 'at': iso(d), 'err': 'Test timeout of 1ms exceeded.' if st == 'timedOut' else ''}, ensure_ascii=False)
+            rows = [tl('A', 'passed', 1), tl('A', 'timedOut', 0.5),            # 마지막 timedOut → 1건
+                    tl('B', 'timedOut', 1), tl('B', 'passed', 0.5),            # 뒤에 passed → 0건
+                    tl('C', 'timedOut', 10),                                   # 기간 밖 → 0건
+                    '{깨진 줄', json.dumps({'status': 'timedOut', 'at': iso(0.1)}),  # 깨진 줄 · full 없는 옛 줄
+                    tl('D', 'timedOut', 0.2, '_tmp_x.spec.ts'),                # _tmp spec → 0건
+                    tl('E', 'timedOut', 0.3)]                                  # 깨진 줄 뒤에도 셈 → 1건
+            with open(os.path.join(vd, '_test_timing.jsonl'), 'w', encoding='utf-8') as f:
+                f.write('\n'.join(rows) + '\n')
+            a2 = Acc([]); d2_timeouts(a2, 3); c2 = a2.cl.get('D2|e2e-timeout:X1') or {}
+            got = sorted(s['text'].split(' · ')[0] for s in c2.get('samples', []))
+            chk('D2 마지막 timedOut = 1건 · 뒤 passed·기간 밖·_tmp·full 없음 = 0건 · 깨진 줄 뒤에도 셈', list(a2.cl) == ['D2|e2e-timeout:X1'] and c2['count'] == 2 and got == ['A', 'E'])
+            fp1 = fingerprint(3); os.remove(os.path.join(vd, '_test_timing.jsonl'))
+            chk('fingerprint 원천에 _test_timing.jsonl', fp1 != fingerprint(3))
+        finally:
+            ROOT = keep_root
     r = scan(3)
     chk('실제 스캔 실행(원천 오류 0)', not r['errors'])
     global IGN, DETECTORS

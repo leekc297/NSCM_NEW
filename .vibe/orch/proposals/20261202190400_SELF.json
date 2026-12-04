@@ -3,7 +3,7 @@
   "at": "2026-12-02T19:04:00+09:00",
   "ms": 1796205840162,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "batch job confirm 단계도 전환 거절에 넣을지 결정",
   "title": "BATCH JOB confirm 단계도 전환 거절에 넣을지 결정",
   "evidence": "orch-batch.js:208,234 phase 'confirm' 은 계획 확정 대기 단계. 개선안 before_after 의 거절 단계는 intake·scope·plan·run 이라 confirm 은 허용됨",
@@ -19,10 +19,108 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T13:42:44+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T13:48:21+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 186/186개 파일 통과(PASS 4404, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1342"
+    },
+    {
+      "at": "2026-12-03T13:48:29+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T13:56:05+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4436, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-project-switch.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-03T13:56:05+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 13:49:51 기준. node test/t_project_switch.js: ALL PASS 25/25 → ALL PASS 26/26. node --check vm-project-switch.js: 출력 없음(오류 0). python ../Docs/doc_style.py vm-project-switch.js --quiet: 'vm-project-switch.js | 문장 17 | 위반 0 |' (반영 전 위반 0 → 반영 뒤 0, 반영 전 값은 요청문 기준) · 변경 13개 파일 · 대상 목록 밖 변경 2개: Doc/vm_multi_project/p4/_b3/after_052345.json, Doc/vm_multi_project/p4/_b3/before_052345.json",
+      "log": ".vibe\\logs\\2026-12-03T13-48-30_20261202190400SELF_claude_orch.log",
+      "sec": 104,
+      "costUsd": 0.6295493,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "tools/AsisLive/asis_live_run.py",
+        "tools/Harness/verify/asis_sem.py",
+        "tools/Harness/verify/gen_candidate_scan.py",
+        "tools/Harness/verify/ledger.py",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/test/t_orch_ladder.js",
+        "tools/VibeManager/test/t_project_switch.js",
+        "tools/VibeManager/test/t_vibe_merge.js",
+        "tools/VibeManager/vm-project-switch.js",
+        "Doc/vm_multi_project/p1/gate5_pre_20261203.py",
+        "Doc/vm_multi_project/p4/_b3/after_052345.json",
+        "Doc/vm_multi_project/p4/_b3/before_052345.json"
+      ]
+    },
+    {
+      "at": "2026-12-03T14:55:22+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-03T14:53:51+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261202171749_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796272899517,
+  "autoFp": "6a6fbf0a95",
+  "applyStartMs": 1796273309792,
+  "aiEndMs": 1796273414607,
+  "verifyJudge": {
+    "at": "2026-12-03T13:50:21+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4436, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1342",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-project-switch.js"
+  ],
+  "appliedMs": 1796273765125,
+  "synced": [
+    "vm-project-switch.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node test/t_project_switch.js 실행(작업 폴더 tools/VibeManager). 반영 전 'ALL PASS 25/25', 반영 뒤 'ALL PASS 26/26'. 늘어난 1건 = 'PASS C4 BATCH JOB confirm 거절 사유=[\"BATCH JOB B1 confirm 단계\"] 감시 호출 0회'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-project-switch.js",
+      "tools/VibeManager/test/t_project_switch.js"
+    ],
+    "verify_result": "2026-12-03 13:49:51 기준. node test/t_project_switch.js: ALL PASS 25/25 → ALL PASS 26/26. node --check vm-project-switch.js: 출력 없음(오류 0). python ../Docs/doc_style.py vm-project-switch.js --quiet: 'vm-project-switch.js | 문장 17 | 위반 0 |' (반영 전 위반 0 → 반영 뒤 0, 반영 전 값은 요청문 기준)",
+    "note": "BATCH_BUSY 에 'confirm' 추가(vm-project-switch.js:16). 시험 주석 8행과 C4 반복 89행에 confirm 추가. 전체 시험 run_all.js 는 묶음 지시대로 실행 안 함. 대상 밖 추가 항목 없음(followups 없음)."
+  },
+  "snap": "prop_20261202190400_SELF",
+  "effectiveMs": 1796277231329,
+  "effectiveAt": "2026-12-03T14:53:51+09:00"
 }

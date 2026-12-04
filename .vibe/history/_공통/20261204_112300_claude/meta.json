@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-04T11:23:00+09:00",
+  "end": "2026-12-04T11:31:20+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "작업고르기 에  대분류 제일 하단에 TimeLine 을 추가하고, 전체 목록에 대해서 시간순으로 정렬한 목록을 보여주도록 해주세요. 이때 수행했던 일자 시간까지 표기하도록 해주세요.(vma, vmw 공통적용)",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-04T11-23-00_claude_wb2.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

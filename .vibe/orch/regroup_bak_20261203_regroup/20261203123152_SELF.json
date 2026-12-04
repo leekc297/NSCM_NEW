@@ -1,0 +1,29 @@
+{
+  "id": "20261203123152_SELF",
+  "at": "2026-12-03T12:31:52+09:00",
+  "ms": 1796268712778,
+  "source": "self",
+  "status": "pending",
+  "sig": "플랜 문서 n줄 quick.json n그룹 n항목 도 실측 n항목으로 갱신",
+  "title": "플랜 문서 40줄 'quick.json 5그룹 98항목' 도 실측 100항목으로 갱신",
+  "evidence": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 40줄 'steps.json 10단계, quick.json 5그룹 98항목'. 12:27 실측 quick.json 5그룹 100항목",
+  "targets": [
+    "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 40줄"
+  ],
+  "before_after": "quick.json 5그룹 98항목 → quick.json 5그룹 100항목",
+  "verify": "python 으로 quick.json groups items 합을 세어 40줄 값과 비교. 지금 잰 값 = 실측 100, 문서 98. 이 변경만으로 문서 100 기대",
+  "rollback": "git checkout 으로 40줄 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202121904_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796288491888,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

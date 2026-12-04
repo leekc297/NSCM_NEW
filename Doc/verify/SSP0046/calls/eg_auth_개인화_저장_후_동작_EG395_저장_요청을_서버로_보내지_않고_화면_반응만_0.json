@@ -1,0 +1,67 @@
+[
+ {
+  "menu": "SSP0046",
+  "sheet": "titleSet",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/titleSet/SEARCH/call-proc",
+  "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
+  "status": 200,
+  "rows": 0,
+  "dur": 166,
+  "at": "2026-12-03T13:53:54.051Z",
+  "user": "minyonglee1",
+  "test": "개인화 저장 후 동작(EG395) — 저장 요청을 서버로 보내지 않고 화면 반응만"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "titleSet",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/titleSet/SEARCH/call-proc",
+  "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
+  "status": 200,
+  "rows": 0,
+  "dur": 191,
+  "at": "2026-12-03T13:53:54.061Z",
+  "user": "minyonglee1",
+  "test": "개인화 저장 후 동작(EG395) — 저장 요청을 서버로 보내지 않고 화면 반응만"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "titleSet",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/titleSet/SEARCH/call-proc",
+  "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"81\"}",
+  "status": 200,
+  "rows": 16,
+  "dur": 137,
+  "at": "2026-12-03T13:53:58.031Z",
+  "user": "minyonglee1",
+  "test": "개인화 저장 후 동작(EG395) — 저장 요청을 서버로 보내지 않고 화면 반응만"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "spreadTitle",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/spreadTitle/SEARCH/call-proc",
+  "postData": "{\"startYyyymmdd\":\"20261203\",\"endYyyymmdd\":\"20270127\",\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\"}",
+  "status": 200,
+  "rows": 84,
+  "dur": 134,
+  "at": "2026-12-03T13:53:58.040Z",
+  "user": "minyonglee1",
+  "test": "개인화 저장 후 동작(EG395) — 저장 요청을 서버로 보내지 않고 화면 반응만"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "Pack Biz",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/Pack%20Biz/SEARCH/call-proc",
+  "postData": "{\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\",\"teamId\":\"ALL\",\"customer\":\"ALL\",\"scmSiteId\":\"ALL\",\"plantSiteId\":\"ALL\",\"projectCode\":\"\",\"itemId\":\"\",\"fromYyyymmdd\":\"20261203\",\"toYyyymmdd\":\"20270127\"}",
+  "status": 200,
+  "rows": 464,
+  "dur": 2702,
+  "at": "2026-12-03T13:54:00.638Z",
+  "user": "minyonglee1",
+  "test": "개인화 저장 후 동작(EG395) — 저장 요청을 서버로 보내지 않고 화면 반응만"
+ }
+]

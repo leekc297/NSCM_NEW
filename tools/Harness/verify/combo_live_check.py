@@ -152,7 +152,24 @@ def main(mid, res_dir=None, user=None):
     return 0
 
 
+def arg_guard(av, allow=(), takes=()):
+    """2026-12-03 옵션 이름 검사: '--help', '-h' → 사용법 뒤 0, 허용 목록 밖 '-' 인자 → 사용법 뒤 2, 그 밖 None. takes 옵션의 다음 인자는 값으로 건너뜀"""
+    skip = False
+    for x in av:
+        if skip:
+            skip = False; continue
+        if x in ('--help', '-h'):
+            print(__doc__); return 0
+        if x.startswith('-') and x not in allow:
+            print(f'[combo_live] 모르는 옵션 {x}'); print(__doc__); return 2
+        skip = x in takes
+    return None
+
+
 if __name__ == '__main__':
+    _rc = arg_guard(sys.argv[1:], ('--user', '--selftest'), ('--user',))
+    if _rc is not None:
+        sys.exit(_rc)
     if len(sys.argv) > 1 and sys.argv[1] == '--selftest':
         selftest(); sys.exit(0)
     if len(sys.argv) < 2: sys.exit(__doc__)

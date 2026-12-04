@@ -3,7 +3,7 @@
   "at": "2026-12-02T14:51:03+09:00",
   "ms": 1796190663138,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "sn|newdet|prereqmissingrun",
   "title": "사용자 지적 감지기 추가 U42 prereqMissingRun: VMW 에서 SSP0046 'CheckList 전체기능 재점검' 실행이 원장(Doc/verify/SSP0046/verify_ledger.csv)",
   "evidence": "사용자 지적(2026-12-02T14:04:15+09:00) \"VMW 에서 실행시킨 SSP0046 에 대한 CHECKLIST 작업에 대해서 실패했습니다. 원인 확인해주세요.\"",
@@ -36,7 +36,44 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T12:17:56+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T12:18:08+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4343, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:17:11), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261203_self1218"
+    },
+    {
+      "at": "2026-12-03T12:18:13+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T12:22:05+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js"
+    },
+    {
+      "at": "2026-12-03T12:22:05+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 12:19:08 반영 전: t_orch_usercheck.js 'ALL PASS'(PASS 490), doc_style 'orch-usercheck.js | 문장 296 | 위반 0'. 2026-12-03 12:20:19 반영 뒤: node --check orch-usercheck.js SYNTAX_OK, node --check test/t_orch_usercheck.js TSYNTAX_OK, user_checks.json JSON_OK, t_orch_usercheck.js 'ALL PASS'(PASS 500,  · 변경 6개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/orch-usercheck.js.style.csv, tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-03T12-18-15_20261202145103SELF_claude_orch.log",
+      "sec": 157,
+      "costUsd": 1.3468434999999999,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/vm_multi_project/p3/inherit_format.md",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/user_checks.json"
+      ]
+    }
+  ],
   "self": true,
   "check": "S13",
   "selfKey": "S13|U42",
@@ -59,5 +96,53 @@
     "tools/VibeManager/test/t_u33_consult.js",
     "tools/VibeManager/test/t_usercheck_u17_u28.js"
   ],
-  "waitNote": "앞 차례 대기: 20261202165313_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796267874041,
+  "autoFp": "aa7ebc091b",
+  "applyStartMs": 1796267893318,
+  "aiEndMs": 1796268052557,
+  "verifyJudge": {
+    "at": "2026-12-03T12:20:57+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261203_self1218",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1796268125666,
+  "synced": [
+    "orch-usercheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager 실행. 반영 전 PASS 490 ALL PASS → 반영 뒤 PASS 500, FAIL 0, ALL PASS. 새 U42 표본 10개 통과(실패 판정: SSP0046 실례 재현 1건, 사건 sig 만 있는 경우 1건, 세부 단계 기록 없음 214초 1건 / 통과 판정: 문구 없음, 성공, 취소, 24시간 지남 = 0 / 같은 작업 2줄 = 1건 / 원장 U42 active + 함수 있음)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/user_checks.json",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "2026-12-03 12:19:08 반영 전: t_orch_usercheck.js 'ALL PASS'(PASS 490), doc_style 'orch-usercheck.js | 문장 296 | 위반 0'. 2026-12-03 12:20:19 반영 뒤: node --check orch-usercheck.js SYNTAX_OK, node --check test/t_orch_usercheck.js TSYNTAX_OK, user_checks.json JSON_OK, t_orch_usercheck.js 'ALL PASS'(PASS 500, FAIL 0), python tools/Docs/doc_style.py tools/VibeManager/orch-usercheck.js --quiet 'orch-usercheck.js | 문장 298 | 위반 0 | | 제외 1'(0 → 0). 반영 전 → 반영 뒤: PASS 490 → 500, 문장 규칙 위반 0 → 0",
+    "note": "DETECTORS 에 prereqMissingRun 추가(orch-usercheck.js:1231, 문구 정규식 PREREQ_RE = 원장 없음|먼저 실행|사전 작업 미충족|선행 (파일|산출물) 없음). 읽는 기록: events.jsonl job.item.start, job.item.end(status fail, why, ms_run), incident(screen, sig, 작업 시작 ~ 끝 + 1분), step.sub.end(ms_run 합). key S13|U42|<작업>|<화면>. user_checks.json U42 pending-detector → active. 대상 목록의 나머지 test 파일 16개는 이번 변경과 관계없어 고치지 않음. 전체 시험(run_all.js)은 지시대로 실행 안 함(VMO 게이트가 실행). 백업, 설치 폴더, CHANGELOG.md 손대지 않음. 실제 events.jsonl 로는 12-02 14:02 SSP0046 실패가 24시간 안이라 1건 잡힘(실데이터 실행은 미측정, 추가 확인 후보)."
+  },
+  "snap": "prop_20261202145103_SELF"
 }

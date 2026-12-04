@@ -1,0 +1,122 @@
+{
+  "id": "20261203123152_SELF",
+  "at": "2026-12-03T12:31:52+09:00",
+  "ms": 1796268712778,
+  "source": "self",
+  "status": "applied",
+  "sig": "플랜 문서 n줄 quick.json n그룹 n항목 도 실측 n항목으로 갱신",
+  "title": "플랜 문서 40줄 'quick.json 5그룹 98항목' 도 실측 100항목으로 갱신",
+  "evidence": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 40줄 'steps.json 10단계, quick.json 5그룹 98항목'. 12:27 실측 quick.json 5그룹 100항목",
+  "targets": [
+    "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 40줄"
+  ],
+  "before_after": "quick.json 5그룹 98항목 → quick.json 5그룹 100항목",
+  "verify": "python 으로 quick.json groups items 합을 세어 40줄 값과 비교. 지금 잰 값 = 실측 100, 문서 98. 이 변경만으로 문서 100 기대",
+  "rollback": "git checkout 으로 40줄 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 프로젝트 도입(멀티 프로젝트) → 지금 BATCH JOB B20261203_045209 에 더함"
+    },
+    {
+      "at": "2026-12-03T19:56:07+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T19:57:47+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 69개 파일 통과, 시험 195/195개 파일 통과(PASS 4681, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:54:20), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1956"
+    },
+    {
+      "at": "2026-12-03T19:57:51+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T19:58:53+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T19:58:53+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 19:58:00 반영 전 'groups 5 items 100', 'L40 [quick.json 5그룹 98항목]' → 19:58:38 반영 뒤 'items 100', 'L40 [100] match True' · 변경 6개 파일 · 대상 목록 밖 변경 6개: Doc/VM_MULTI_PROJECT_PLAN_20261202.md, Doc/vm_multi_project/p3/tpl_draft/rows/manifest_rows.json, Doc/vm_multi_project/p3/tpl_draft/rows/quick.json, Doc/vm_multi_project/p3/tpl_draft/rows/user_checks.json, Doc/vm_multi_project/p3/tpl_draft/rows/user_rules.json, _artifacts/_diagnostics/self_20261203151457/before.json",
+      "log": ".vibe\\logs\\2026-12-03T19-57-52_20261203123152SELF_claude_orch.log",
+      "sec": 55,
+      "costUsd": 0.41184170000000003,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/manifest_rows.json",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/quick.json",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/user_checks.json",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/user_rules.json",
+        "_artifacts/_diagnostics/self_20261203151457/before.json"
+      ]
+    },
+    {
+      "at": "2026-12-03T20:11:53+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 69개 파일 통과, 시험 195/195개 파일 통과(PASS 4683, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202121904_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796295349751,
+  "autoFp": "53a4d772fa",
+  "applyStartMs": 1796295471623,
+  "aiEndMs": 1796295527914,
+  "verifyJudge": {
+    "at": "2026-12-03T19:58:53+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261203_self1956",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796295533138,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python 으로 tools/VibeManager/quick.json groups items 합을 세어 40줄 값과 비교함. 반영 전 19:58:00 실측 100, 문서 98 → 반영 뒤 19:58:38 실측 100, 문서 100, match True"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 실측 100, 문서 98 → 반영 뒤 문서 100. 기대값 100과 일치함"
+      }
+    ],
+    "changed_files": [
+      "Doc/VM_MULTI_PROJECT_PLAN_20261202.md"
+    ],
+    "verify_result": "19:58:00 반영 전 'groups 5 items 100', 'L40 [quick.json 5그룹 98항목]' → 19:58:38 반영 뒤 'items 100', 'L40 [100] match True'",
+    "note": "40줄 'quick.json 5그룹 98항목' → 'quick.json 5그룹 100항목' 1곳만 Edit 로 고침. git diff 에 나오는 이 파일의 다른 변경(14줄 추가, 11줄 삭제)은 이번 작업 전부터 있던 미커밋 변경이라 건드리지 않음. 전체 시험은 실행하지 않음. 문서 파일이라 구문 검사 대상 없음."
+  },
+  "snap": "prop_20261203123152_SELF",
+  "earlyClosed": "2026-12-03T19:58:53+09:00"
+}

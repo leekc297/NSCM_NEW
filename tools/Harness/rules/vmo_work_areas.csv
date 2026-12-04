@@ -13,7 +13,7 @@ VERIFY,검증 도구(그 밖),^tools/Harness/verify/|^tools/Harness/prompts/vmo_
 RULES,하네스 규칙·프롬프트·설정,^tools/Harness/(rules|prompts)/|^tools/Harness/harness\.json$,human,,,,"사용자 설정(harness.json)과 사용자 확정 원장(confirmed_requirements, design_decisions 등). 세션 8a8d6c8b harness.json 설정 키 추가, 0af975be 11-27 11:03 요청(네, 만들어 주세요). 맡은 영역의 부속 파일은 그 영역 행으로 옮김(VMO 진단 2026-11-29)"
 HOOKS,실행 hook·Claude 설정,^\.claude/(hooks|settings)|^tools/Harness/hooks/,human,,,,실행 hook·settings 는 VMO 자동 수정 금지(사용자 승인)
 DB,DB 객체(SQL·PKG),\.(sql|pks|pkb|pls)$,human,,,,DB 객체는 T18 승인 절차
-FE,TO-BE 화면(FE),^nscm-fe/,human,,,,작업 모드(harness.json repairScope)를 따름
+FE,TO-BE 화면(FE),^nscm-fe/,covered,UI/DB MODE 기준선 이후 바뀐 화면 게이트 막힘(fe_gate_scan.py),tools/Harness/verify/fe_gate_scan.py,tools/Harness/prompts/vmo_work_fegate.md,"작업 모드(harness.json repairScope)를 따름. DB MODE 는 재지 않음(묶음 0건), 화면 소스 수정은 UI/DB MODE 에서만. VMO 개선안 20261201160654_VISION",2026-12-03 14:05
 BE,TO-BE 서버(BE),^nscm-be/,human,,,,작업 모드(harness.json repairScope)를 따름
 ARTIFACT,DB 적용·이관 산출물,^_artifacts/,human,,,,사내 DB 적용·클라우드 이관 묶음(DB 객체 승인 절차)
 ANALYSIS,분석 도구,^tools/Analysis/,human,,,,사용자 요청별 업무 산출물(세션 a18c192b 'SSP 통합테스트 시나리오에 Cutoff 전 사전 점검 사항… 제시해주세요' · 25875bb6 'SSP_FLOW.html… 보기가 쉽지 않습니다') · 생성 쿼리 반복 결함은 S13 사용자 규칙 R221·R225·R226 이 맡음(VMO 진단 2026-11-27)

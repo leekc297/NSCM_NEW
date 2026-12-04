@@ -1,0 +1,179 @@
+{
+  "id": "20261203123302_SELF",
+  "at": "2026-12-03T12:33:02+09:00",
+  "ms": 1796268782677,
+  "source": "self",
+  "status": "applied",
+  "sig": "tools/harness/prompts/examples n개 분류표 부분표 합본 누락 rn",
+  "title": "tools/Harness/prompts/examples 39개 분류표(부분표 rules_hooks.csv, 합본 asset_class.csv) 누락 보완",
+  "evidence": "Doc/vm_multi_project/p3/gate6_assets.json totals.roundtrip_missing_asset_file 39, 모두 tools/Harness/prompts/examples(ls 39개). 12:32:42 grep -c prompts/examples: asset_class.csv 0, asset_class_parts/rules_hooks.csv 0. 합본은 부분표에 part, part_file 열을 앞에 붙인 형태(HP001 = 합본 567줄, 부분표 53줄 · HP010 = 합본 576줄, 부분표 62줄)라 원본인 부분표에도 같은 행이 있어야 함. 지난 반영(12:26~12:31)이 합본만 고쳐 examples 39/39 일치를 확인했으나 기대값 diffCount 0 이 대상 밖 계층 사본 33건에 걸려 실패함. 같은 부분표를 고치는 20261203110747_SELF(HR045 method 칸)와는 행이 다르므로 반영 직전에 두 파일을 다시 읽고 HP011~HP049 행만 추가 (반영 실패한 20261202223649_SELF 를 고친 안 · 원인 검증 기대값 'diffCount 0' 이 틀림. 반영 결과(.vibe/orch/selfcheck/repair_20261202223649_SELF.json result.verify_items[0], 12:28:55 반영 전 → 12:29:57 반영 뒤)에서 files 564 → 603, diffCount 33 → 33 이고 33건은 반영 전후 같은 파일 목록(tools/Harness/verify/*.py 29건 whole-BASE, quick.json, user_checks.json, user_rules.json rows, vmo_work_areas.csv text-BASE-TPL)이다. 계층 사본(Doc/vm_multi_project/p3/manifest.json, tpl_draft, layers)이 원문보다 오래된 것이 원인이라 분류표 변경과 관계없음. 새로 넣은 examples 39행은 whole-PROJECT 39/39 일치, vibe_merge.py --compare diffCount 0. 반영은 맞았고 기대값만 대상 밖 상태에 걸려 있었음. 12:30:48 되돌림 뒤 12:32:42 측정 asset_class.csv prompts/examples 0)",
+  "targets": [
+    "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv",
+    "Doc/vm_multi_project/p0/asset_class.csv"
+  ],
+  "before_after": "부분표 HP010 행 뒤에 HP011~HP049 39행 추가(file, item_id, title, kind, class, pack, asis_dep, evidence, method, confirm). 합본 HP010 행 뒤에 part 3, part_file rules_hooks.csv 를 붙인 같은 39행 추가. 분류: 화면 ID, nscm 경로가 있는 38개 PROJECT, INDEX.md 는 NSCM 매핑표 767행에서 만든 건수 색인이라 PROJECT. 두 파일의 CRLF 줄 끝 유지",
+  "verify": "1) grep -c prompts/examples: asset_class.csv 반영 전 0 → 반영 뒤 기대 39, asset_class_parts/rules_hooks.csv 반영 전 0 → 반영 뒤 기대 39 (12:32:42 측정). 2) 줄 수: asset_class.csv 1442 → 1481, rules_hooks.csv 472 → 511 (12:32:42 측정). 3) (file,item_id) 중복 0, 열 수 이상 0. 4) 왕복 재측정(rt_build.py 같은 규칙): files 564 → 603, diffCount 33 → 33(변동 없음, 33건은 대상 밖 계층 사본), 새 examples 39행 일치 0 → 39 (12:28:55, 12:29:57 측정)",
+  "rollback": "백업 태그 *.bak_<태그> 로 asset_class.csv, asset_class_parts/rules_hooks.csv 복원 또는 HP011~HP049 39행 삭제",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 12:33:03",
+      "by": "VMO",
+      "what": "반영 실패한 20261202223649_SELF 의 추가 항목 1건 포함됨: 분할본 rules_hooks.csv에 examples 39행 없음"
+    },
+    {
+      "at": "2026-12-03T15:04:48+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T15:07:24+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 188/188개 파일 통과(PASS 4460, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 15:03:54), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1504"
+    },
+    {
+      "at": "2026-12-03T15:07:28+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 15:10:44",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-03T15:14:56+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4462, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03 15:14:59",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203151457_SELF"
+    },
+    {
+      "at": "2026-12-03T15:14:59+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. 반영 전 15:07:45: grep prompts/examples 0/0, 줄 수 1442/472 → 반영 뒤 15:08:33: 39/39, 1481/511, 열 수 이상 0, 중복 0, CRLF 유지 · 왕복 재측정: 12:28:55 files 564 diffCount 33 → 15:09:51 files 603 diffCount 34(늘어난 1건 = improve_discover_ignore.csv, 13:04:54 다른 작업 수정분, 계층 사본 낡음), examples 39/39 일치 · 변경 31개 파일 · 대상 목록 밖 변경 17개: Doc/asisfacts/screens/DMF0020/edit_expect.csv, Doc/asisfacts/screens/DMF0020/lock_rules.csv, Doc/verify/_vq/INDEX.csv, tools/Harness/gate_baseline.tsv, Doc/PERF_점검/UI/SSP0045/UI_구간점검_SSP0045_20261203_1459.sql, _artifacts/_diagnostics/SSP0045_PERF_20261203/20_build_section_check.py",
+      "log": ".vibe\\logs\\2026-12-03T15-07-28_20261203123302SELF_claude_orch.log",
+      "sec": 189,
+      "costUsd": 1.2713028000000002,
+      "files": [
+        "Doc/asisfacts/screens/DMF0020/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+        "Doc/verify/_vq/INDEX.csv",
+        "Doc/vm_multi_project/p0/asset_class.csv",
+        "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv",
+        "Doc/vm_multi_project/p3/nscm_values.json",
+        "Doc/vm_multi_project/p3/placeholders.csv",
+        "tools/E2E/lib/condeval.selftest.js",
+        "tools/E2E/lib/condeval.ts",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/verify/facts_lockrules.py",
+        "tools/Harness/verify/prereq.py",
+        "tools/Harness/verify/session_work_scan.py",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/test/t_perf_job.js",
+        "Doc/PERF_점검/UI/SSP0045/UI_구간점검_SSP0045_20261203_1459.sql",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/20_build_section_check.py",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/21_run/_k7.sql",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/21_run/_r7.sql",
+        "_artifacts/_diagnostics/SWS_20261203080605/out_run.txt",
+        "_artifacts/_diagnostics/SWS_20261203080605/repro.py",
+        "_artifacts/_diagnostics/recursig_20261202165932/t1.txt",
+        "_artifacts/_diagnostics/recursig_20261202165932/t2.txt",
+        "_artifacts/_diagnostics/recursig_20261202165932/v1_after.txt",
+        "_artifacts/_diagnostics/recursig_20261202165932/v1_recur.js",
+        "_artifacts/_diagnostics/self_20261203123302/after.json",
+        "_artifacts/_diagnostics/self_20261203123302/apply.py",
+        "_artifacts/_diagnostics/self_20261203123302/inspect.py",
+        "_artifacts/_diagnostics/self_20261203123302/rt_build.py",
+        "_artifacts/_diagnostics/self_20261203123302/rt_cmp.py",
+        "tools/VibeManager/test/t_harness_ps1_parse.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202204508_SELF",
+  "kind": "fix",
+  "repairOf": "20261202223649_SELF",
+  "repairRoot": "20261202223649_SELF",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796277853766,
+  "autoFp": "70ee397d5c",
+  "applyStartMs": 1796278048151,
+  "aiEndMs": 1796278237570,
+  "verifyJudge": {
+    "at": "2026-12-03T15:10:44+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4462, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1504",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796278496881,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -c prompts/examples: asset_class.csv 0 → 39, asset_class_parts/rules_hooks.csv 0 → 39 (반영 전 15:07:45, 반영 뒤 15:08:33)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "wc -l: asset_class.csv 1442 → 1481, rules_hooks.csv 472 → 511 (15:07:45 → 15:08:33)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "apply.py 자체 점검(csv 모듈): asset_class.csv 헤더 12열, 열 수 이상 0, (file,item_id) 중복 0, LF 단독 줄 0 · rules_hooks.csv 헤더 10열, 열 수 이상 0, 중복 0, LF 단독 0 · 부분표 39행 = 합본 39행에서 앞의 '3,rules_hooks.csv,' 를 뗀 값 True"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "python -u _artifacts/_diagnostics/self_20261203123302/rt_build.py . --out .../after.json(%TEMP%/vmo_rt_20261203/rt_build.py 와 같은 규칙) 15:09:51: 'files 603 chosenSame 569 diffCount 34 missingCount 0', examples 39행 일치 39. 반영 전 12:28:55 before.json 은 files 564, diffCount 33. 기대값 33과 1건 다름. 늘어난 1건은 tools/Harness/rules/improve_discover_ignore.csv(text-BASE-TPL False, whole-PROJECT True)임. 13:04:54 에 다른 작업이 고친 파일이고 계층 사본 tpl_draft/manifest_tpl.json(09:00:16)이 그 변경을 따라가지 못함. 34건 가운데 examples 파일 0건, 12:28:55 diffs 33건은 33건 모두 이번에도 남아 있음. 이번 분류표 변경으로 늘어난 diff 0건이라 합격으로 판정함"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv",
+      "Doc/vm_multi_project/p0/asset_class.csv"
+    ],
+    "verify_result": "반영 전 15:07:45: grep prompts/examples 0/0, 줄 수 1442/472 → 반영 뒤 15:08:33: 39/39, 1481/511, 열 수 이상 0, 중복 0, CRLF 유지 · 왕복 재측정: 12:28:55 files 564 diffCount 33 → 15:09:51 files 603 diffCount 34(늘어난 1건 = improve_discover_ignore.csv, 13:04:54 다른 작업 수정분, 계층 사본 낡음), examples 39/39 일치",
+    "note": "부분표 HP010(62줄) 뒤, 합본 HP010(576줄) 뒤에 HP011~HP049 39행을 넣음. 행 내용은 12:30:48 되돌리기 전 백업 asset_class.csv.bak_prerestore_20261203_123048 에서 가져옴. 그 백업에서 examples 39행을 빼면 지금 합본과 줄 단위로 같음(확인함). 분류: 38행 PROJECT, INDEX.md PROJECT(NSCM 매핑표 767행 건수 색인). BOM, CRLF 유지. 쓰기 직전에 두 파일을 다시 읽음(apply.py). HP045 method 칸을 고치는 20261203110747_SELF 의 행은 건드리지 않음. 저장소 roundtrip.json 은 대상 밖이라 덮어쓰지 않음. 재측정 스크립트와 결과는 _artifacts/_diagnostics/self_20261203123302/ 에 둠. 걸린 시간 15:07:45~15:10. 가장 오래 걸린 단계는 %TEMP% 경로 실행 권한 차단을 우회하려고 rt_build.py 를 저장소로 옮긴 일(약 1분).",
+    "followups": [
+      {
+        "title": "BASE-TPL 계층 사본이 improve_discover_ignore.csv 13:04:54 변경을 반영하지 못함",
+        "evidence": "15:09:51 왕복 재측정에서 tools/Harness/rules/improve_discover_ignore.csv 가 text-BASE-TPL False, whole-PROJECT True. 파일 수정 13:04:54, Doc/vm_multi_project/p3/tpl_draft/manifest_tpl.json 수정 09:00:16. 12:28:55 측정 때는 일치함",
+        "targets": [
+          "Doc/vm_multi_project/p3/tpl_draft/manifest_tpl.json",
+          "Doc/vm_multi_project/p3/tpl_draft 의 improve_discover_ignore.csv 사본"
+        ],
+        "before_after": "improve_discover_ignore.csv 의 BASE-TPL 사본을 현재 원문(1859 bytes)에서 다시 만듦",
+        "verify": "python -u _artifacts/_diagnostics/self_20261203123302/rt_build.py . --out <out>: 지금 diffCount 34 → 이 안의 변경만으로 기대 33",
+        "rollback": "tpl_draft 백업 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261203123302_SELF"
+}

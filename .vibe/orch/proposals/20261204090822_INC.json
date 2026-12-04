@@ -1,0 +1,32 @@
+{
+  "id": "20261204090822_INC",
+  "at": "2026-12-04T09:08:22+09:00",
+  "ms": 1796342902804,
+  "source": "incident",
+  "status": "pending",
+  "sig": "batch job 양보 기준 시각에 다시 시도로 돌아온 항목 의 마지막 기록 시각을 넣음",
+  "title": "BATCH JOB 양보 기준 시각에 '다시 시도로 돌아온 항목'의 마지막 기록 시각을 넣음",
+  "evidence": "orch-selfcheck.js:1155 pending 항목 제외 · 1168 30분 기준 · proposals/20261204080741_SELF.json history 08:48:14 반영 실패, 08:49:54 다시 시도 · batch.json lastEndMs 08:17:48 · events.jsonl 08:50:02~09:05:33 claude.start 6건(R12 U21 2건, U32, S8, 사다리 L3 2건)",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/test/t_orch_batch_yield.js"
+  ],
+  "before_after": "전: lastEndOf 가 pending 항목의 history 를 보지 않아, 30분 넘게 반영하다 실패한 뒤 다시 시도 대기로 돌아온 항목이 있으면 양보가 바로 꺼짐. 후: 목록 안 pending 항목 중 반영 실패 또는 반영 실패 진단 기록이 있는 항목은 마지막 history 시각(그리고 repair.at)을 기준 시각 후보에 넣음. 다시 시도 뒤 30분 동안 BATCH JOB 이 AI 자리를 먼저 받음",
+  "verify": "t_orch_batch_yield.js 에 재현 사례 추가: lastEndMs = now-32분, 항목 status pending, retryN 1, history 끝 = now-1분 '반영 실패 진단: 환경 문제로 판단해 다시 시도', repair.decision retry → 반영 전 batchYield('inc_R12') = ''(지금 동작, 미측정), 반영 뒤 'BATCH JOB 반영 대기 1건 먼저' 기대. 기존 기준선 ALL PASS(09:07:43) 유지 확인",
+  "rollback": "orch-selfcheck.js lastEndOf 줄과 시험 추가 줄을 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "lastEndOf 계산 누락 결함 1건. 같은 서명 과거 사건 0건. 2026-12-03 기록(1148~1150줄)은 반영 중 항목 누락이라 다른 경로임",
+  "incident": "20261204_090126_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-04 09:14:59",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801527299078,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

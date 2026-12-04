@@ -1,0 +1,29 @@
+{
+  "id": "20261204_010600_R12_ALL",
+  "at": "2026-12-04T01:06:00+09:00",
+  "ms": 1796313960463,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S5 실행 오류: orch-selfcheck.S1 오류 1회(새 서명)",
+  "screen": "",
+  "sig": "R12|S5|orch-selfcheck.S1 | worker 멈춤",
+  "count": 1,
+  "repeat": null,
+  "detail": "worker 멈춤 · at failAll (c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1\\offthread.js:22:91) < at stop (c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1\\offthread.js:56:90) · 마지막 2026-12-04T01:00:20+09:00",
+  "evidence": {
+    "check": "S5",
+    "key": "S5|orch-selfcheck.S1 | worker 멈춤",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-04T01:13:03+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S5 항목에서 사라짐",
+      "grade": "A"
+    }
+  ]
+}

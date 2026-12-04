@@ -3,7 +3,7 @@
   "at": "2026-12-03T04:22:20+09:00",
   "ms": 1796239340445,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "추가된 행에서 getmaxrowindex n 을 참으로 접기 insert 뒤 또는 action i 분기 안",
   "title": "추가된 행에서 GetMaxRowIndex() > 0 을 참으로 접기(Insert() 뒤 또는 Action 'I' 분기 안)",
   "evidence": "SpreadInfo.cs:6670~6673 GetMaxRowIndex() = sv.RowCount - 1. DMF0045 InsertRow:988 siMain.Insert() → :1013 'if (siMain.GetMaxRowIndex() > 0)' → 1015~1017 잠금. SSP0046 InsertRow 같은 구조(1030 가드 → 1032~1034). DMF0003_1_MktFcst.cs EditButton:1241 'GetText(iRow, …StringAction) == CAppSetting.StringI && IsEditMode == true' 분기 안 :1246 가드 → :1248, DMF0003_MktFcst.cs :1142 같은 구조. facts_lockrules.py:830~835 T264 ① '검사는 조회 행이 있을 때만 잰다'(RowCount > 0 = TRUE). 조회 행 1개 이상 + 추가 행 1개 = RowCount >= 2 = GetMaxRowIndex() > 0 참",
@@ -20,10 +20,144 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-04T00:15:33+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T00:19:37+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 74개 파일 통과, 시험 201/201개 파일 통과(PASS 4890, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 백업 태그 20261204_self0015"
+    },
+    {
+      "at": "2026-12-04T00:19:42+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T00:30:28+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 74개 파일 통과, 시험 201/201개 파일 통과(PASS 4894, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-04T00:30:28+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. 2026-12-04 00:21 반영 전 측정: selftest ALL PASS 167줄, lockfacts_scan L2 88 · 이 묶음 8, engine_selfcheck PASS. 00:23 반영 뒤 selftest ALL PASS 171줄. 00:25 regen-compare 52화면 실패 0, 행 수 차이 0, 바뀐 칸 36(DMF0045 18, SSP0046 18), RAW 원자 852 → 844. 00:26 lockfacts_scan L2 88 → 80, 이 묶음 8 → 0. 00:27 engine_selfcheck P · 변경 44개 파일 · 대상 목록 밖 변경 41개: Doc/asisfacts/screens/DMF0003/lock_rules.csv, Doc/asisfacts/screens/DMF0005/edit_expect.csv, Doc/asisfacts/screens/DMF0005/lock_rules.csv, Doc/asisfacts/screens/DMF0006/lock_rules.csv, Doc/asisfacts/screens/DMF0020/edit_expect.csv, Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+      "log": ".vibe\\logs\\2026-12-04T00-19-47_20261203042220SELF_claude_orch.log",
+      "sec": 522,
+      "costUsd": 2.5434140000000003,
+      "files": [
+        "Doc/asisfacts/screens/DMF0003/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0005/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0005/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0006/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0020/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0021/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0021/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0042/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0042/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0043/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0043/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/DMF0043/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0044/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0044/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0045/color_rules.csv",
+        "Doc/asisfacts/screens/DMF0045/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0045/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/DMF0045/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0049/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0049/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0082/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0082/lock_rules.csv",
+        "Doc/asisfacts/screens/SCP0020/color_rules.csv",
+        "Doc/asisfacts/screens/SSP0015/edit_expect.csv",
+        "Doc/asisfacts/screens/SSP0015/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0020/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0021/edit_expect.csv",
+        "Doc/asisfacts/screens/SSP0021/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0046/color_rules.csv",
+        "Doc/asisfacts/screens/SSP0046/edit_expect.csv",
+        "Doc/asisfacts/screens/SSP0046/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/SSP0046/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0060/edit_expect.csv",
+        "Doc/asisfacts/screens/SSP0060/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/SSP0060/lock_rules.csv",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/verify/facts_lockrules.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/workbench.js",
+        "tools/VibeManager/test/t_wb_vma_style.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "S16",
   "selfKey": "L2|siMain.GetMaxRowIndex() > N",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261203042219_SELF_2"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796310932334,
+  "autoFp": "cde327b8de",
+  "applyStartMs": 1796311182978,
+  "aiEndMs": 1796311709139,
+  "verifyJudge": {
+    "at": "2026-12-04T00:28:32+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 74개 파일 통과, 시험 201/201개 파일 통과(PASS 4894, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261204_self0015",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796311827982,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/facts_lockrules.py --selftest: 반영 전 ALL PASS(167줄) → 반영 뒤 ALL PASS(171줄), 신규 4건 PASS(Insert() 뒤 TRUE, StringI 분기 안 TRUE, 둘 다 없음 RAW, '> 1' RAW)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python tools/Harness/verify/lockfacts_scan.py --regen-compare: 52화면 · 실패 0 · 행 수 차이 0 · 바뀐 칸 36 {DMF0045: 18, SSP0046: 18} · COND/N → N/N 36 · RAW 규칙 206 → 198 · RAW 원자 852 → 844 · UNKNOWN 46 → 46. 바뀐 칸 = Cell Biz, Pack Biz 의 DIVISION_ID, NICK_NAME, FROM_SITE, TO_SITE, TEAM_NAME_KO, END_CUSTOMER, MEASURE, MEASURE_COLOR, LAST_UPDATED_BY 신규 행 잠금(InsertRow:1015~1017, 1032~1034). DMF0003 EditButton:1248, 1142 cond RAW 제거, SOLDTO_CUSTOMER 신규 행은 InsertRow:2013, 2705 로 이미 잠금이라 칸 변화 0. 다른 화면 칸 변화 0"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python tools/Harness/verify/engine_selfcheck.py: 반영 전 PASS(53.6초, 신규 0) → 반영 뒤 PASS(47.0초, 전 항목 신규 0, selftest JS 49개, PY 100개)"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "python tools/Harness/verify/lockfacts_scan.py: 묶음 'L2|siMain.GetMaxRowIndex() > N' 반영 전 8건(DMF0003 2, DMF0045 3, SSP0046 3) → 반영 뒤 0건(묶음 39 → 38, L2 88 → 80)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/facts_lockrules.py",
+      "Doc/verify/_checker_defects.md",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-12-04 00:21 반영 전 측정: selftest ALL PASS 167줄, lockfacts_scan L2 88 · 이 묶음 8, engine_selfcheck PASS. 00:23 반영 뒤 selftest ALL PASS 171줄. 00:25 regen-compare 52화면 실패 0, 행 수 차이 0, 바뀐 칸 36(DMF0045 18, SSP0046 18), RAW 원자 852 → 844. 00:26 lockfacts_scan L2 88 → 80, 이 묶음 8 → 0. 00:27 engine_selfcheck PASS(신규 0)",
+    "note": "atom() 에 '<ctl>.GetMaxRowIndex() (> 0|>= 1)' 분기와 added_row_check 추가. 조건 = 같은 메서드 검사 줄 앞 주석 뺀 '<ctl>.Insert(' 호출, 또는 감싸는 if/else if 의 && 절(|| 없음)에 'GetText(<행>, <ctl>.GetColumnIndex(CAppSetting.StringAction)) == CAppSetting.StringI'. 원문 가드 줄 = DMF0045 :1012, SSP0046 :1029, DMF0003_1 :1245, DMF0003 :1139(개선안 :1013, :1246 은 원문 줄 번호와 1 차이, 문서에는 원문 줄 번호로 적음). DMF0003_MktFcst.cs:1973 조회 뒤 검사는 조건 밖이라 RAW 유지. 문서 2건은 마지막 행 뒤에 T836 1행씩 추가. regen-compare 가 사실 파일을 다시 써서 Doc/asisfacts/screens/DMF0003, DMF0045, SSP0046 lock_rules·edit_expect 도 갱신됨(스냅샷 .vibe/orch/selfcheck/lockfacts_snap/20261204_002357). 측정 출력 .vibe/tmp/v264/. 걸린 시간 00:21~00:28 약 7분, 가장 오래 걸린 단계 regen-compare(00:23~00:25)"
+  },
+  "snap": "prop_20261203042220_SELF"
 }

@@ -3,7 +3,7 @@
   "at": "2026-12-01T16:59:44+09:00",
   "ms": 1796111984301,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "t_perf_job.js 에 일괄 파일 시험 추가 블록 순서 un m 제외 spool 오류 줄 실패 집계",
   "title": "t_perf_job.js 에 일괄 파일 시험 추가(블록 순서, U4-M 제외, SPOOL, 오류 줄 실패 집계)",
   "evidence": "반영으로 write_out, call_block, verify 동작이 바뀌었으나 test/t_perf_job.js 가 targets 밖이라 고치지 않음",
@@ -18,10 +18,98 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T13:42:28+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T13:47:58+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 186/186개 파일 통과(PASS 4404, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1342"
+    },
+    {
+      "at": "2026-12-03T13:48:04+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T13:56:07+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4436, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T13:56:07+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 13:49:53 반영 전 node tools/VibeManager/test/t_perf_job.js = PASS 22건, ALL PASS → 13:50:24 반영 뒤 같은 명령 = PASS 25건, ALL PASS. 추가 3건: 일괄 파일 블록 순서, U4-M 제외, SPOOL, CRLF / call_block 오류 줄, ROLLBACK TO SP_RUN / verify 실패 3건, 종료 코드 1. 파일 CRLF 132/132, 0x08 0건, git diff +32줄 · 변경 15개 파일 · 대상 목록 밖 변경 2개: Doc/vm_multi_project/p4/_b3/after_052345.json, Doc/vm_multi_project/p4/_b3/before_052345.json",
+      "log": ".vibe\\logs\\2026-12-03T13-48-05_20261201165944SELF_claude_orch.log",
+      "sec": 160,
+      "costUsd": 1.039412,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "tools/AsisLive/asis_live_run.py",
+        "tools/Harness/verify/asis_sem.py",
+        "tools/Harness/verify/gen_candidate_scan.py",
+        "tools/Harness/verify/ledger.py",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/test/t_orch_ladder.js",
+        "tools/VibeManager/test/t_perf_job.js",
+        "tools/VibeManager/test/t_project_switch.js",
+        "tools/VibeManager/test/t_vibe_merge.js",
+        "tools/VibeManager/vm-project-switch.js",
+        "Doc/vm_multi_project/p1/gate5_out_20261203.py",
+        "Doc/vm_multi_project/p1/gate5_pre_20261203.py",
+        "Doc/vm_multi_project/p4/_b3/after_052345.json",
+        "Doc/vm_multi_project/p4/_b3/before_052345.json"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261130225442_SELF_2",
   "kind": "detector",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796272893673,
+  "autoFp": "6a6fbf0a95",
+  "applyStartMs": 1796273284332,
+  "aiEndMs": 1796273445786,
+  "verifyJudge": {
+    "at": "2026-12-03T13:50:50+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4436, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1342",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796273767314,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_perf_job.js 실행. 반영 전 13:49:53 PASS 22건, ALL PASS. 반영 뒤 13:50:24 PASS 25건, ALL PASS(추가 3건: 일괄 파일 'B U0-0,U1,U4-1,U9 True True True 1 True True UI_X_일괄.sql 5', call_block 'C True True True True True True True True True', verify 실패 집계 'V 1 3 [U2],[U4-1],[U4-2] True'). node --check 통과"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/test/t_perf_job.js"
+    ],
+    "verify_result": "2026-12-03 13:49:53 반영 전 node tools/VibeManager/test/t_perf_job.js = PASS 22건, ALL PASS → 13:50:24 반영 뒤 같은 명령 = PASS 25건, ALL PASS. 추가 3건: 일괄 파일 블록 순서, U4-M 제외, SPOOL, CRLF / call_block 오류 줄, ROLLBACK TO SP_RUN / verify 실패 3건, 종료 코드 1. 파일 CRLF 132/132, 0x08 0건, git diff +32줄",
+    "note": "perf_check.py 는 고치지 않고 시험에서 불러 씀. DB 접속은 가짜(P.connect 교체). run_all.js 전체 시험은 지시대로 실행 안 함(VMO 게이트 몫)."
+  },
+  "snap": "prop_20261201165944_SELF"
 }

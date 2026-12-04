@@ -1,0 +1,32 @@
+{
+  "id": "20261203170706_SELF",
+  "at": "2026-12-03T17:07:06+09:00",
+  "ms": 1796285226979,
+  "source": "self",
+  "status": "pending",
+  "sig": "인덱스에 없는 to be 화면 사실 폴더 n개 dmdn dmfn_n dmfn_n dmfn_n 확인",
+  "title": "인덱스에 없는 TO-BE 화면 사실 폴더 4개(DMD0001, DMF0005_01, DMF0021_01, DMF0035_01) 확인",
+  "evidence": "2026-12-03 16:38 Doc/tobefacts/screens 폴더 206개, screens/_index.csv screen_dir 202개. 인덱스에 없는 폴더 4개: DMD0001, DMF0005_01, DMF0021_01, DMF0035_01",
+  "targets": [
+    "Doc/tobefacts/screens/DMD0001",
+    "Doc/tobefacts/screens/DMF0005_01",
+    "Doc/tobefacts/screens/DMF0021_01",
+    "Doc/tobefacts/screens/DMF0035_01"
+  ],
+  "before_after": "전: 인덱스에 없는 폴더 4개를 화면ID로 바로 읽는 도구가 옛 사실로 읽음. 후: 폴더마다 FE MENU_ID 와 날짜를 보고 지우거나 남김",
+  "verify": "screens 폴더 중 screens/_index.csv screen_dir 에 없는 폴더 수. 지금 4. 기대 0(남기는 폴더는 사유 기록)",
+  "rollback": "git checkout HEAD -- <폴더>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201082707_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796288491888,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

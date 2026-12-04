@@ -92,7 +92,8 @@
   "captures/SYS0017.png"
  ],
  "facts": [
-  "Doc/tobefacts/screens/SYS0017/"
+  "Doc/tobefacts/screens/SYS0017/",
+  "Doc/gen/SYS0017/"
  ],
  "buttons": [
   "allReceiver:SEARCH",

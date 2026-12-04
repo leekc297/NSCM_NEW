@@ -1,0 +1,110 @@
+{
+  "id": "20261204080750_SELF",
+  "at": "2026-12-04T08:07:50+09:00",
+  "ms": 1796339270249,
+  "source": "self",
+  "status": "applied",
+  "sig": "실행 hook check work mode.psn 의 db first 팩 계약 경유 초안 적용 안 함",
+  "title": "실행 hook check-work-mode.ps1 의 db-first 팩 계약 경유 초안(적용 안 함)",
+  "evidence": "p3/tpl_code_deferred.csv EH019 '실행 hook. 실제 hook 반영은 P5'. p4/hook_drafts/check-work-mode.draft.md 있음(P4 해석기 경유 초안). 실행 hook 변경은 사람 확정",
+  "targets": [
+    "Doc/vm_multi_project/p5/hook_drafts/check-work-mode.draft.md (신규)"
+  ],
+  "before_after": "전: P4 초안은 경로 해석만 다룸. 후: 55줄 nscm-fe·be 값을 devMode.allowedTargets() 로 읽는 변경 전후 줄, 되돌리기, 확인 명령을 적은 초안. 실제 hook 파일 변경 0",
+  "verify": "git diff --stat .claude/hooks 반영 전 0 → 반영 뒤 0",
+  "rollback": "초안 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T09:53:57+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T09:54:00+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 77개 파일 통과, 시험 209/209개 파일 통과(PASS 5030, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 09:48:04), 정의 정합 통과 · 백업 태그 20261204_self0954"
+    },
+    {
+      "at": "2026-12-04T09:54:04+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T09:55:11+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-04T09:55:11+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. git diff --stat .claude/hooks 0 → 0 (2026-12-04 09:54:18 → 09:54:56). 초안 89줄 생성. .claude/hooks/check-work-mode.ps1 변경 0 · 변경 4개 파일 · 대상 목록 밖 변경 3개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/workbench.js, tools/VibeManager/task-pick.js",
+      "log": ".vibe\\logs\\2026-12-04T09-54-05_20261204080750SELF_claude_orch.log",
+      "sec": 62,
+      "costUsd": 0.5708802,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/workbench.js",
+        "Doc/vm_multi_project/p5/hook_drafts/check-work-mode.draft.md",
+        "tools/VibeManager/task-pick.js"
+      ]
+    },
+    {
+      "at": "2026-12-04T10:03:04+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 77개 파일 통과, 시험 210/210개 파일 통과(PASS 5046, FAIL 0), 정의 정합 통과, 점검 도중 VM 파일 변경으로 2회 다시 잼"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796345635875,
+  "autoFp": "658067be54",
+  "applyStartMs": 1796345644277,
+  "aiEndMs": 1796345707692,
+  "verifyJudge": {
+    "at": "2026-12-04T09:55:11+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261204_self0954",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796345711587,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "git diff --stat .claude/hooks | wc -l 반영 전 0(2026-12-04 09:54:18) → 반영 뒤 0(09:54:56). git status --short .claude/hooks 0줄"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p5/hook_drafts/check-work-mode.draft.md"
+    ],
+    "verify_result": "git diff --stat .claude/hooks 0 → 0 (2026-12-04 09:54:18 → 09:54:56). 초안 89줄 생성. .claude/hooks/check-work-mode.ps1 변경 0",
+    "note": "30, 47, 55줄의 nscm-fe·be 하드코딩을 db-first 팩 devMode.allowedTargets() 값으로 읽는 변경 전후, 대체 경로(종전 2건), 되돌리기, 확인 명령 5개를 적음. db-first contract.js 는 같은 묶음 반영 중이라 읽지 않음. 반환 형식 {blockedDirs} 미확인으로 적고 적용 전 확인 항목으로 둠. node 호출 비용 미측정. 실행 hook 적용은 사용자 승인 대상"
+  },
+  "snap": "prop_20261204080750_SELF",
+  "earlyClosed": "2026-12-04T09:55:11+09:00"
+}

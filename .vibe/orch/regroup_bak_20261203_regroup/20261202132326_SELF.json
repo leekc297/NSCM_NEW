@@ -1,0 +1,27 @@
+{
+  "id": "20261202132326_SELF",
+  "at": "2026-12-02T13:23:26+09:00",
+  "ms": 1796185406250,
+  "source": "self",
+  "status": "pending",
+  "sig": "make_testcases.py 에서 목록에 없는 옵션이면 사용법만 출력",
+  "title": "make_testcases.py 에서 목록에 없는 옵션이면 사용법만 출력",
+  "evidence": "T6 입력 key T6|tools/Docs/make_testcases.py|argv. make_testcases.py:987 '--out' 만 해석, :988 '--' 로 시작하는 인자만 버림. '--outt D SCP0104' 이면 'D' 를 화면ID로 받아 807행 원천 없음으로 생략하고, SCP0104 는 지정 폴더 대신 기본 Doc/단위테스트 에 977행 wb.save 로 저장한 뒤 981행 doc_archive.archive_previous 가 이전 판을 old/ 로 옮김. '-h' 는 '-H' 로 받아 807행에서 생략(쓰기 없음). 호출자 = make_docs.py 는 build() 를 import 해서 씀(CLI 인자 없음), VM js, cmd 호출 없음. 사람이 맡은 영역(DOCS_TOOL) 파일이라 이 파일만 대상.",
+  "targets": [
+    "tools/Docs/make_testcases.py"
+  ],
+  "before_after": "변경 전: 986~988행이 '--out' 밖의 '--' 인자는 버리고 오타 옵션 뒤 값은 화면ID로 받아, 잘못 쓴 출력 폴더를 무시하고 기본 폴더에 저장한 뒤 이전 판을 옮김. 변경 후: 986행 직후 '--out <폴더>' 와 화면ID 위치 인자만 허용. '--help', '-h' 는 __doc__ 출력 후 rc 0. 그 밖의 '-' 인자, '--out' 뒤 값 없음은 사용법 출력 후 rc 2. 정상 인자와 build() import 경로는 그대로.",
+  "verify": "임시 폴더 사본(ROOT 를 임시 폴더로, Doc/단위테스트 사본에 이전 판 1개 둠)에 '--help'(rc 0), '-h'(rc 0), '--bogus SCP0104'(rc 2), '--outt D SCP0104'(rc 2), 'SCP0104 --out <임시>'(정상) 실행. 비정상 4건은 새 파일 0, old/ 이동 0. 정상 인자는 변경 전 사본과 같은 파일명과 TC 수. make_docs.py 의 import 경로 영향 없음 확인. py_compile 통과. toolhealth_scan.py --selftest ALL PASS 와 이 묶음 없어짐. engine_selfcheck.py PASS.",
+  "rollback": "tools/Docs/make_testcases.py.bak_<태그> 로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "S16",
+  "selfKey": "T6|tools/Docs/make_testcases.py|argv",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261202071254_SELF_2"
+}

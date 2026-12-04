@@ -482,7 +482,7 @@ def main():
     live_info = None
     try:
         import asis_live_doc
-        live_info = asis_live_doc.add_sheet(wb, mid, 'AS-IS 실측')
+        live_info = asis_live_doc.add_sheet(wb, mid, 'AS-IS 실행 화면')
     except Exception as ex_l:
         print(f'[WARN] AS-IS 실측 시트 생성 실패(문서의 나머지는 정상): {str(ex_l)[:160]}')
 

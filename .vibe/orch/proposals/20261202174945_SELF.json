@@ -3,7 +3,7 @@
   "at": "2026-12-02T17:49:45+09:00",
   "ms": 1796201385499,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/harness/verify/prereq.py|smoke재사용판정의검사엔진지문이n개파일뿐임smokeextrats가imp",
   "title": "사용자 지시 R352 같은 문제: tools/Harness/verify/prereq.py:380 smoke 재사용 판정의 검사엔진 지문이 3개 파일뿐임. smoke-extra.ts 가 import 하는 condplan.ts, condmemo.ts, multi",
   "evidence": "규칙 R352 \"CheckList 의 E2E, SMOKE, 검사엔진 판정은 첫 시험이 아니고 이전 결과가 PASS 이며 화면 소스와 검사엔진이 바뀌지 않았을 때만 재사용하고, 오류, 판정필요 행과 전체기능 재점검은 다시 잼\" (원래 지시 2026-12-02 16:36 \"E2E, SMOKE 등에서도 소스가 변경되거나 기능이 변경된 경우가 아니면 재사용 가능 하도록 다시 보완 할게요.\") · tools/Harness/verify/prereq.py:380 eng = [D('tools', 'E2E', 'lib', 'smoke-extra.ts'), D('tools', 'E2E', 'lib', 'nscm.ts'), D('Doc', 'e2e', 'specs', f'{mid}.smoke.spec.ts')]",
@@ -18,7 +18,52 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T15:17:23+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T15:18:53+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4462, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 15:13:07), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1517"
+    },
+    {
+      "at": "2026-12-03T15:18:59+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T15:25:27+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4462, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T15:25:27+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js (node tools/VibeManager/test/run_all.js 는 전체 시험이라 묶음 지시('전체 시)"
+    },
+    {
+      "at": "2026-12-03T15:25:27+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 2026-12-03 실행. python -u tools/Harness/verify/prereq.py --selftest: 반영 전 'ALL PASS'(PASS 20줄) → 반영 뒤 'ALL PASS'(PASS 20줄). python -m py_compile tools/Harness/verify/prereq.py: 출력 없음. smoke 재사용 판정 검사엔진 지문 파일 3개(smoke-extra.ts, nscm.ts, <ID>.smoke.spec.ts) → 64개(tools/E2E/lib/*.ts 61개 + fixtures/*.ts  · 변경 4개 파일 · 대상 목록 밖 변경 3개: Doc/vm_multi_project/p3/tpl_draft/rows/manifest_rows.json, _artifacts/_diagnostics/p3_zero_rows_20261203/rows.txt, _artifacts/_diagnostics/p3_zero_rows_20261203/show_rows.py",
+      "log": ".vibe\\logs\\2026-12-03T15-19-00_20261202174945SELF_claude_orch.log",
+      "sec": 63,
+      "costUsd": 0.6201641,
+      "files": [
+        "Doc/vm_multi_project/p3/tpl_draft/rows/manifest_rows.json",
+        "tools/Harness/verify/prereq.py",
+        "_artifacts/_diagnostics/p3_zero_rows_20261203/rows.txt",
+        "_artifacts/_diagnostics/p3_zero_rows_20261203/show_rows.py"
+      ]
+    },
+    {
+      "at": "2026-12-03T15:35:07+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-03T15:23:51+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
   "plain": {
     "what": "CheckList 의 E2E, SMOKE, 검사엔진 판정은 첫 시험이 아니고 이전 결과가 PASS 이며 화면 소스와 검사엔진이 바뀌지 않았을 때만 재사용하고, 오류, 판정필요 행과 전체기능 재점검은 다시 잼 규칙을 tools/Harness/verify/prereq.py 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -28,5 +73,59 @@
   "check": "S13",
   "selfKey": "S13|R352|tools/Harness/verify/prereq.py",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261202174946_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796278632795,
+  "autoFp": "e7a85d302e",
+  "applyStartMs": 1796278739066,
+  "aiEndMs": 1796278802746,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "node tools/VibeManager/test/run_all.js 는 전체 시험이라 묶음 지시('전체 시험은 실행하지 않는다, 마지막 안 뒤 VMO 게이트가 1회 실행')에 따라 실행 안 함. 고친 파일 prereq.py 는 웹뷰 파일이 아니라 t_webview_syntax.js 대상 아님. 대신 고친 파일의 시험 실행: python prereq.py ",
+      "status": "closed",
+      "at": "2026-12-03T15:20:08+09:00",
+      "closedAt": "2026-12-03T15:35:07+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-03T15:23:51+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-03T15:20:08+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4462, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1517",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796279127050,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "node tools/VibeManager/test/run_all.js 는 전체 시험이라 묶음 지시('전체 시험은 실행하지 않는다, 마지막 안 뒤 VMO 게이트가 1회 실행')에 따라 실행 안 함. 고친 파일 prereq.py 는 웹뷰 파일이 아니라 t_webview_syntax.js 대상 아님. 대신 고친 파일의 시험 실행: python prereq.py --selftest 반영 전 ALL PASS(20건) → 반영 뒤 ALL PASS(20건), python -m py_compile prereq.py 출력 없음(오류 0)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/prereq.py"
+    ],
+    "verify_result": "2026-12-03 실행. python -u tools/Harness/verify/prereq.py --selftest: 반영 전 'ALL PASS'(PASS 20줄) → 반영 뒤 'ALL PASS'(PASS 20줄). python -m py_compile tools/Harness/verify/prereq.py: 출력 없음. smoke 재사용 판정 검사엔진 지문 파일 3개(smoke-extra.ts, nscm.ts, <ID>.smoke.spec.ts) → 64개(tools/E2E/lib/*.ts 61개 + fixtures/*.ts 1개(test.ts) + <ID>.smoke.spec.ts, Glob 집계). run_all.js 는 묶음 지시에 따라 미실행(blocked).",
+    "note": "prereq.py:565 eng 를 sorted(glob(tools/E2E/lib/*.ts) + glob(tools/E2E/fixtures/*.ts)) + [Doc/e2e/specs/<ID>.smoke.spec.ts] 로 바꿈. 범위는 e2e_reuse.global_items 의 eng: 폴더 lib, fixtures 와 같음. 고치기 직전 565행을 다시 읽고 이번 안 줄만 Edit 로 고침. 백업은 VMO 가 만든 것을 씀. 같은 묶음 placeholders.csv, nscm_values.json 은 읽지도 고치지도 않음. followups 0건."
+  },
+  "snap": "prop_20261202174945_SELF"
 }

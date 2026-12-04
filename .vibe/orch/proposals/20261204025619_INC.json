@@ -1,0 +1,45 @@
+{
+  "id": "20261204025619_INC",
+  "at": "2026-12-04T02:56:19+09:00",
+  "ms": 1796320579444,
+  "source": "incident",
+  "status": "pending",
+  "sig": "batch job 막힌 요청 사건을 선행 파일 단위로 n건만 올리고 만들 요청이 생기면 사건 닫기",
+  "title": "BATCH JOB 막힌 요청 사건을 선행 파일 단위로 1건만 올리고, 만들 요청이 생기면 사건 닫기",
+  "evidence": "orch-batch.js:225 key = `${r.id}|${r.after}`, :229 sig = `R4|BATCH|orphan|${r.id}`. batch_orphan_seen.json 키 2개(BQ20261202_110738xxxx, BQ20261203_REGROUP_PV)의 after 가 Doc/vm_multi_project/p4/GATE_PASS 로 같음. 사건 20261203_091028_R4_ALL 이 열린 채 20261203_183105_R4_ALL 이 새로 생김. 19:21:23 생산 요청 BQ20261202_110738xxxg2 가 생겼는데 두 사건 모두 status open(막힘이 풀려도 닫는 코드 없음)",
+  "targets": [
+    "tools/VibeManager/orch-batch.js",
+    "tools/VibeManager/test/t_orch_batch.js"
+  ],
+  "before_after": "전: 막힌 요청마다 기록 1줄, 알림, R4 사건 1건. 서명에 요청 id 가 들어가 선행 파일 1개에 사건 N건. 만들 요청이 생겨도 사건 열림 유지. 후: 기록 키와 서명을 선행 파일 경로(R4|BATCH|orphan|<after>)로 하고, 같은 선행 파일에 걸린 요청 제목을 detail 에 모아 사건 1건만 올림. 다음 점검 때 orphanOf 가 false 가 된 선행 파일(파일 생김 또는 만들 요청 생김)은 열린 사건에 '만들 요청 <id> 생김' 기록을 남기고 resolved 로 닫고, batch_orphan_seen 키를 지움",
+  "verify": "node tools/VibeManager/test/t_orch_batch.js 에 재현 시험 추가: 같은 after 를 가진 대기 요청 2건 → raise 1회, sig R4|BATCH|orphan|Doc/vm_multi_project/p4/GATE_PASS. 뒤에 gate 가 같은 요청을 줄에 넣고 점검 → 사건 resolved, seen 키 삭제. 지금 값(반영 전): 같은 after 2건에 사건 2건(20261203_091028_R4_ALL, 20261203_183105_R4_ALL). 이 변경만으로 기대값 = 사건 1건, 생산 요청 생김 뒤 열린 막힘 사건 0건. node tools/VibeManager/test/run_all.js 통과",
+  "rollback": "orch-batch.js 와 t_orch_batch.js 를 반영 전 .bak 으로 되돌림. batch_orphan_seen.json 옛 키는 그대로 읽히므로 별도 정리 없음",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "같은 선행 파일(p4/GATE_PASS) 막힘이 요청마다 따로 사건이 됨(09:10 P5 요청, 18:31 VM 전환 연결 요청, 2건). 원인은 orphanCheck 키 1곳이고 이 서명의 재발 기록은 없어 L3 조건(고친 뒤 재발 2건) 미해당",
+  "incident": "20261203_183105_R4_ALL",
+  "screen": "",
+  "history": [],
+  "recurSig": {
+    "rules": [
+      "R4"
+    ],
+    "funcs": [
+      {
+        "file": "orch-batch.js",
+        "fn": "orphanCheck"
+      }
+    ],
+    "events": [
+      {
+        "type": "incident",
+        "noRunId": false,
+        "running": false
+      }
+    ]
+  },
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796352969906,
+  "batchWait": "B20261202_110738xxxx"
+}

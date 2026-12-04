@@ -1,0 +1,27 @@
+{
+  "id": "20261202083153_SELF",
+  "at": "2026-12-02T08:31:53+09:00",
+  "ms": 1796167913317,
+  "source": "self",
+  "status": "pending",
+  "sig": "잠금 슬롯 시험 데이터 구간 대기 초도 경과 시간으로 기록",
+  "title": "잠금, 슬롯, 시험 데이터 구간 대기 초도 경과 시간으로 기록",
+  "evidence": "run_verify.py 의 dbwin(반영 전 872행), lock(반영 전 1656행), slot(반영 전 1683행) 대기가 time.sleep(30); waited += 30 으로 세어 sec_wait 를 적음. 실제 차이 초는 미측정",
+  "targets": [
+    "tools/Harness/verify/run_verify.py"
+  ],
+  "before_after": "전: waited += 30. 후: 첫 대기 시각부터의 경과 초. 최대 대기 값은 그대로",
+  "verify": "run_verify.py --selftest 에 루프 처리 시간이 지연되는 시험을 넣어 sec_wait 가 wait.start 부터 wait.end 까지의 초와 같은지 확인",
+  "rollback": "run_verify.py 백업본 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201204534_INC",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261202081840_SELF"
+}

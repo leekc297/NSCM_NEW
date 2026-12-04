@@ -18,7 +18,7 @@ E2E(tools/E2E/lib/smoke-extra.ts clickSheetTab·ensureRows)와 AS-IS 런처 시�
 AS-IS 는 param_hint.csv 의 tobe_proc → asis_sp·@인자 짝으로 같은 값을 넣어 실행한다(.env.asis 접속 · GET 만 · 쓰기 없음).
 TO-BE 는 GET 만 실행하고 호출마다 rollback 한다. 행 수 = 결과 커서 행(O_RESULT_CURSOR 상태 커서 제외).
 """
-import csv, datetime, json, os, re, sys
+import csv, datetime, json, os, re, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 try:
@@ -26,7 +26,7 @@ try:
 except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 P = lambda *a: os.path.join(ROOT, *a)
 sys.path.insert(0, HERE); sys.path.insert(0, P('tools', 'DbConn'))
-import dbconn, golden  # noqa: E402
+import dbconn, golden, query_limit  # noqa: E402
 
 DIV_DEP = re.compile(r'^(site|plant|factory|line|item|subline|team)')  # canon() 이름 기준
 
@@ -97,6 +97,22 @@ def cond_of(body):
     return {k: v for k, v in fe_args(body).items() if not k.startswith('ses') and k != 'p_user_id' and v not in (None, '')}
 
 
+def spread_pick(bodies, n):
+    """실행할 기록 인자 묶음 n개 — 아직 안 고른 인자 값(Company, Division 등 조회 인자 이름·값 짝)이 가장 많이 새로 들어오는 묶음부터.
+    새 값 개수가 같으면 값 종류가 적은 인자(Company 등)의 새 값을 먼저, 그다음 로그 순서.
+    로그 앞 n개만 돌리면 같은 Company 묶음만 실행되던 결함(SSP0005 78묶음 중 앞 12묶음 companyId 2종)"""
+    rest = list(bodies); seen, out = set(), []
+    every = [{(canon(k), json.dumps(v, ensure_ascii=False)) for k, v in cond_of(b).items()} for b in rest]
+    kinds = {}
+    for p in set().union(*every) if every else (): kinds[p[0]] = kinds.get(p[0], 0) + 1
+    while rest and len(out) < n:
+        pairs = every
+        i = max(range(len(rest)), key=lambda j: (len(pairs[j] - seen), sum(1 / kinds[k] for k, _ in pairs[j] - seen), -j))
+        every = every[:i] + every[i + 1:]
+        seen |= pairs[i]; out.append(rest.pop(i))
+    return out
+
+
 def sig_of(body):
     return json.dumps({canon(k): v for k, v in body.items() if not k.startswith('ses') and golden.nkey(k) != 'debugmode' and v is not None}, sort_keys=True, ensure_ascii=False)
 
@@ -131,6 +147,8 @@ def tobe_rows(cx, proc, body):
         n = sum(len(s[2]) for s in sets if not re.search(r'RESULT_CURSOR$', str(s[0])))
         return n, ('인자 없음 ' + ','.join(missing)) if missing else ''
     except Exception as e:  # noqa: BLE001
+        # 2026-12-03 사용자 지시 '조회 5분 이상 = 오류 · 조치 대상': 상한 초과는 '오류 조회 5분 초과'(main 이 query_timeout.json 에 기록)
+        if query_limit.is_timeout(e): return None, f'오류 {query_limit.label()}({str(e)[:120]})'
         return None, f'오류 {str(e)[:160]}'
     finally:
         try: cx.rollback()
@@ -142,7 +160,18 @@ def asis_rows(ax, sp, params):
         sets = golden.run_asis(ax, sp, params)
         return max((len(r) for _, r in sets), default=0), ''
     except Exception as e:  # noqa: BLE001
+        if query_limit.is_timeout(e): return None, f'오류 AS-IS {query_limit.label()}({str(e)[:120]})'
         return None, f'오류 {str(e)[:160]}'
+
+
+def div_order(tried):
+    """E2E·런처가 먼저 시도할 Division 순서 = TO-BE 행 > 0 인 Division(행 많은 순) → AS-IS 행 > 0 인 Division.
+    다중 선택 값(쉼표로 이은 코드, 예 '81,40,82')은 한 Division 의 행 수가 아니고 소비처 setDivision 은 코드 1개를 받으므로
+    divs·both 에서 뺀다(tried 에는 남음)."""
+    one = [r for r in tried if r['div'] and ',' not in r['div']]
+    tdivs = sorted({r['div'] for r in one if (r['tobe_rows'] or 0) > 0}, key=lambda d: -max(r['tobe_rows'] or 0 for r in one if r['div'] == d))
+    adivs = sorted({r['div'] for r in one if (r['asis_rows'] or 0) > 0}, key=lambda d: -max(r['asis_rows'] or 0 for r in one if r['div'] == d))
+    return tdivs + [d for d in adivs if d not in tdivs], [d for d in tdivs if d in adivs]
 
 
 def selftest():
@@ -179,7 +208,14 @@ def selftest():
         ('camelCase userId cond 에 남음', [cond_of(b).get('userId') for b in uid.get(('PKG_SSP0005.P_GET', 'Shipment Working Day'), {}).values()], [None, 'kim']),
         ('여러 시트 PROC · 인자 값이 시트 이름', sheets_of('pkg_x.p_two', {'area': 'ELTR'}, meta), ['ELTR']),
         ('여러 시트 PROC · 구분 못 함', sheets_of('PKG_X.P_TWO', {'area': ''}, meta), ['ASSEMBLY', 'ELTR']),
+        ('기록 묶음 고르기 · 새 Company 먼저', [b['companyId'] for b in spread_pick([{'companyId': 'AE00', 'divisionId': d} for d in ('40', '81', '82')] + [{'companyId': 'HQ00', 'divisionId': '40'}], 2)], ['AE00', 'HQ00']),
+        ('기록 묶음 고르기 · 개수 상한 · 같은 점수 로그 순서', [b['divisionId'] for b in spread_pick([{'divisionId': d} for d in ('40', '81', '82')], 2)], ['40', '81']),
         ('AS-IS 인자 짝 camelCase ↔ @p_', asis_params_of(body, ['@p_division_id', '@P_COMPANY_ID', '@p_user_id', '@p_none']), {'p_division_id': '81', 'P_COMPANY_ID': 'HQ00', 'p_user_id': 'u1', 'p_none': ''}),
+        ('Division 순서 · 다중 선택 쉼표 값은 divs·both 에서 뺌',
+         div_order([{'div': '81,40,82,81_UC', 'tobe_rows': 50, 'asis_rows': 50}, {'div': '40', 'tobe_rows': 3, 'asis_rows': 2},
+                    {'div': '81', 'tobe_rows': 7, 'asis_rows': 0}, {'div': '82', 'tobe_rows': 0, 'asis_rows': 4}, {'div': '', 'tobe_rows': 9, 'asis_rows': 9}]),
+         (['81', '40', '82'], ['40'])),
+        ('Division 순서 · 쉼표 값만 있으면 비움', div_order([{'div': '81,40', 'tobe_rows': 5, 'asis_rows': 5}]), ([], [])),
     ]
     bad = 0
     for n, got, want in cases:
@@ -218,6 +254,11 @@ def main(argv):
     if use_asis:
         try: ax = dbconn.connect('asis')
         except Exception as e: print(f'[sheet_data_cond] AS-IS 접속 실패 — AS-IS 열 미측정: {str(e)[:120]}')  # noqa: BLE001
+    # 2026-12-03 사용자 지시 '조회 시 5분 이상 소요 = 오류 판정, 조치 대상 · 무한정 기다리면 안 됨'(SSP0046 PKG 1246행 INSERT 1434초 대기):
+    #   호출 1번 상한 300초(query_limit) · 초과 = query_timeout.json 조치 대상 · 같은 PROC 의 남은 호출은 다시 기다리지 않고 '미측정(같은 PROC 앞 조회 5분 초과)'
+    lim = query_limit.apply(ct=cx, ca=ax)
+    slow = {}  # (쪽, PROC) → 처음 넘은 호출의 조건
+    cxs = [cx]  # 상한 초과 뒤 새 연결로 바꿀 수 있게 목록에 둠
     out = {'menu_id': mid, 'at': now(), 'source': 'sqllog_calls.json GET 호출 재실행(TO-BE 사내 Oracle · AS-IS MSSQL .env.asis)', 'div_opts': div_opts, 'sheets': {}}
     for (proc, sheet), sets in sorted(groups.items()):
         asis_sp, asis_params = hint.get(proc.upper(), ('', []))
@@ -228,9 +269,23 @@ def main(argv):
             if sig in seen: return None
             seen.add(sig)
             if (proc, sig) not in ran:
-                t, tn = tobe_rows(cx, proc, body)
+                if ('tobe', proc) in slow:
+                    t, tn = None, f'미측정(같은 PROC 앞 {query_limit.label(lim)} · {slow[("tobe", proc)]})'
+                else:
+                    t0 = time.time(); t, tn = tobe_rows(cxs[0], proc, body)
+                    if tn.startswith('오류 조회'):
+                        slow[('tobe', proc)] = f"Div {body.get(div_key(body) or '') or '-'}"
+                        query_limit.record(vd, 'tobe', proc, cond_of(body), time.time() - t0, 'sheet_data_cond', tn, lim)
+                        cxs[0] = query_limit.reopen(cxs[0], lambda: dbconn.connect('tobe'), lim)
                 a, an = (None, '미측정(접속 없음)') if ax is None or not asis_sp else (None, '')
-                if ax is not None and asis_sp: a, an = asis_rows(ax, asis_sp, asis_params_of(body, asis_params))
+                if ax is not None and asis_sp:
+                    if ('asis', asis_sp) in slow:
+                        a, an = None, f'미측정(같은 SP 앞 AS-IS {query_limit.label(lim)} · {slow[("asis", asis_sp)]})'
+                    else:
+                        ap = asis_params_of(body, asis_params); t0 = time.time(); a, an = asis_rows(ax, asis_sp, ap)
+                        if an.startswith('오류 AS-IS 조회'):
+                            slow[('asis', asis_sp)] = f"Div {body.get(div_key(body) or '') or '-'}"
+                            query_limit.record(vd, 'asis', asis_sp, ap, time.time() - t0, 'sheet_data_cond', an, lim)
                 ran[(proc, sig)] = (t, tn, a, an)
             t, tn, a, an = ran[(proc, sig)]
             row = {'kind': kind, 'div': str(body.get(div_key(body) or '') or ''), 'tobe_rows': t, 'asis_rows': a,
@@ -238,7 +293,7 @@ def main(argv):
                    'note': '; '.join(x for x in (tn, an) if x), 'at': now()}
             tried.append(row); print(f'  {sheet:<22} {kind:<4} Div {row["div"]:<7} TO-BE {t} · AS-IS {a} {row["note"][:80]}'); return row
         print(f'[{proc}] 시트 {sheet} 기록 인자 {len(sets)}묶음 · AS-IS {asis_sp or "짝 없음"}')
-        for body in list(sets.values())[:max_sets]: run('rec', body)
+        for body in spread_pick(sets.values(), max_sets): run('rec', body)
         if '--rec-only' not in argv:  # 기록에 없는 Division 도 센다(행 나오는 Division 전부를 표로 남김)
             base = next(iter(sets.values()))
             for d in div_opts:
@@ -253,11 +308,7 @@ def main(argv):
             if b and (not sh.get(tag) or b[f'{tag}_rows'] > sh[tag]['rows']):
                 sh[tag] = {'div': b['div'], 'rows': b[f'{tag}_rows'], 'kind': b['kind'], 'cond': b['cond'], 'proc': proc}
     for sh in out['sheets'].values():
-        # E2E·런처가 먼저 시도할 Division 순서 = TO-BE 행 > 0 인 Division(행 많은 순) → AS-IS 행 > 0 인 Division
-        tdivs = sorted({r['div'] for r in sh['tried'] if r['div'] and (r['tobe_rows'] or 0) > 0}, key=lambda d: -max(r['tobe_rows'] or 0 for r in sh['tried'] if r['div'] == d))
-        adivs = sorted({r['div'] for r in sh['tried'] if r['div'] and (r['asis_rows'] or 0) > 0}, key=lambda d: -max(r['asis_rows'] or 0 for r in sh['tried'] if r['div'] == d))
-        sh['divs'] = tdivs + [d for d in adivs if d not in tdivs]
-        sh['both'] = [d for d in tdivs if d in adivs]
+        sh['divs'], sh['both'] = div_order(sh['tried'])
     with open(os.path.join(vd, 'sheet_data_cond.json'), 'w', encoding='utf-8') as f: json.dump(out, f, ensure_ascii=False, indent=1)
     md = [f'# {mid} 시트별 데이터 조건', '', f'- 측정 {out["at"]} · {out["source"]}', f'- Division 후보(combo_runtime.json) {", ".join(div_opts) or "없음"}', '',
           '| 시트 | 양쪽 행 있는 Div | TO-BE 행 있는 Div | TO-BE 최대 | AS-IS 최대 |', '|---|---|---|---|---|']

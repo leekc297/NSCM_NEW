@@ -1204,7 +1204,7 @@
    "category": "omission",
    "scope": "VM, VMW, VMO 웹뷰와 생성기",
    "check": "고친 문자열이나 class 를 VM 소스 전체에서 grep 해 바뀌지 않은 곳을 찾음",
-   "fixedIn": "Claude Code 2026-11-24T14:24 tools/Docs/user_manual.py, tools/Docs/ops_manual.py",
+   "fixedIn": "Claude Code 2026-11-24T14:24 tools/Docs/user_manual.py, tools/Docs/ops_manual.py / Claude Code 2026-12-03T19:32 tools/VibeManager/workbench.js",
    "status": "active",
    "also": [
     "2026-11-18T13:04:08+09:00 지금도 그렇게 되어 있는것 같긴 하네요. .. 그리고 .분석,문서 아래의 EXCEL 폴더 는 메뉴 삭제해주세요. 테스트결과서는 TestResultList 로 명칭 변경해주세요.",
@@ -1213,7 +1213,8 @@
     "2026-11-20T01:01:37+09:00 VMO 에 기능 TABPAGE 는 삭제해주세요.",
     "2026-11-20T10:45:03+09:00 VMO Incidents 창 아래의 사건 이라고 표기된 명칭을 Incidents 로 변경해주세요.",
     "2026-11-20T11:03:23+09:00 VMO Tabpage Incidents 를 Events 로 변경하고 Tabpage내 명칭을 Incidents 에서 Events(Incidents) 로 변경해주세요. History 는 A일지타임라인으로 적용해주세요.",
-    "2026-11-24T14:24:42+09:00 지금 까지의 수정사항은 vmw 의 운영자메뉴얼 생성시 적용되어야하니 vmw 에도 같이 적용해주세요."
+    "2026-11-24T14:24:42+09:00 지금 까지의 수정사항은 vmw 의 운영자메뉴얼 생성시 적용되어야하니 vmw 에도 같이 적용해주세요.",
+    "2026-12-03T19:32:21+09:00 캡쳐한 부분만 적용해달라는 요청이 아닙니다. 클로드코드의 CONSOLE 창에 보이는 모든 양식을 그대로 적용되도록 기능 구현요청 하는 것 입니다."
    ]
   },
   {
@@ -1736,11 +1737,13 @@
    "category": "text",
    "scope": "orchestra.js, workbench.js, extension.js, package.json 표시 이름, 알림 문구",
    "check": "tools/VibeManager 에서 '오케스트라', 'VM Orch', 'Orchestra' 표시 문자열을 grep 함",
-   "fixedIn": "",
+   "fixedIn": "Claude Code 2026-12-03T18:53 tools/VibeManager/workbench.js, tools/VibeManager/package.json / Claude Code 2026-12-03T19:27 tools/VibeManager/workbench.js, workbench.js",
    "status": "active",
    "also": [
     "2026-11-19T18:35:42+09:00 아니면 VM Orch 로 변경할게요.",
-    "2026-11-19T18:41:07+09:00 VM 오케스트라의 명칭을 VMO 로 변경할게요..."
+    "2026-11-19T18:41:07+09:00 VM 오케스트라의 명칭을 VMO 로 변경할게요...",
+    "2026-12-03T18:53:56+09:00 이름은 VMA 로 바꿔주세요",
+    "2026-12-03T19:27:57+09:00 VM WORKBENCH 의 명명을 VMU 로 할게요. UI 종속 작업이라는 의미로 VMU 로 변경하겠습니다. VMO 와 WORKBENCH 로 명명되어 있는 모든 곳을 VMU 로 변경해주세요."
    ]
   },
   {
@@ -1751,8 +1754,14 @@
    "category": "flow",
    "scope": "orch-watch.js 대기 감시, orch-improve.js 집계, job-runner.js 다시 로드 처리",
    "check": "orch-watch.js 에서 wait.start 를 열린 대기로 넣는 곳이 job 기록과 PID 생존을 대조하는지 확인함",
-   "fixedIn": "",
-   "status": "active"
+   "fixedIn": "Claude Code 2026-12-03T08:59 tools/VibeManager/orch-state.js, orch-state.js / Claude Code 2026-12-03T09:45 orch-state.js",
+   "status": "active",
+   "also": [
+    "2026-12-03T08:52:56+09:00 VMW 가 실행되고 CHECKLIST 작업이 진행중인것 같아요.. 누가 왜 실행한건지 확인해주세요.",
+    "2026-12-03T08:59:51+09:00 VMO 에 첨부와 같이 VMW 와 2개 UI의 CHECKLIST 작업이 보입니다.",
+    "2026-12-03T09:45:06+09:00 VMO 에 다시 VMW 와 2개 UI 에 대한 CHECKLIST 작업이 보입니다. 원인을 찾아서 근본적인 해결을 해주세요.",
+    "2026-12-03T09:45:36+09:00 방금 보였다가 사라졌습니다."
+   ]
   },
   {
    "id": "R135",
@@ -2041,12 +2050,13 @@
    "category": "flow",
    "scope": "jobs.js, workbench.js, job-runner.js, chain-runner.js",
    "check": "확장 활성화 경로에서 끊긴 작업을 읽어 재개 상태로 표시하는 코드와 재개 단추 grep",
-   "fixedIn": "",
+   "fixedIn": "Claude Code 2026-12-03T20:19 tools/VibeManager/workbench.js, tools/VibeManager/extension.js",
    "status": "active",
    "also": [
     "2026-11-20T14:16:44+09:00 다시 로드 후 작업 재개 시 WORKBENCH 에서는 재개 되는데 VMW 에 재개된 작업이 보이지 않습니다.",
     "2026-11-20T14:30:31+09:00 VMW 에 J20261120_115055 목록은 보이지 않습니다.",
-    "2026-11-23T21:32:41+09:00 바로 지우려고 하는데 workbench 에도 보이지 않습니다."
+    "2026-11-23T21:32:41+09:00 바로 지우려고 하는데 workbench 에도 보이지 않습니다.",
+    "2026-12-03T20:19:13+09:00 VMA 의 작업 도 리로드 시 중단된 작업이 있으면 작업재개 할 수 있도록 해주세요. 지금도 구현이 되어 있나요?"
    ]
   },
   {
@@ -2338,7 +2348,8 @@
    "status": "active",
    "also": [
     "2026-11-20T22:52:39+09:00 Workbench 도 같은 글래스모피즘으로 적용해주세요",
-    "2026-11-20T23:09:42+09:00 FLOW 탭도 같은 글래스모피즘으로 적용해주세요"
+    "2026-11-20T23:09:42+09:00 FLOW 탭도 같은 글래스모피즘으로 적용해주세요",
+    "2026-12-03T10:38:43+09:00 ZOOM IN 으로 들어가서 보이는 상세 BOARD 의 경우에도 세련된 디자인으로 디자인에 신경 써주세요."
    ]
   },
   {
@@ -3739,7 +3750,10 @@
    "scope": "tools/VibeManager/orch-batch.js, orchestra.js, workbench.js. 같은 종류: VMW 여러 화면 작업, 미검증 해소, 자가 보완 목록",
    "check": "목록을 도는 실행 경로가 전체 건수, 완료 건수, 현재 항목을 웹뷰 메시지로 보내는지 orch-batch.js, job-runner.js, chain-runner.js 에서 확인",
    "fixedIn": "Claude Code 2026-11-30T10:05 orch-batch.js, workbench.js, tools/VibeManager/orchestra.js",
-   "status": "active"
+   "status": "active",
+   "also": [
+    "2026-12-03T18:15:35+09:00 VMO 의 BATCH JOB 현재 작업이 20분을 초과하고 있습니다. 무슨 작업을 진행하고 있는지, 잘 진행중인지 확인해주세요"
+   ]
   },
   {
    "id": "R294",
@@ -3888,7 +3902,8 @@
    "status": "active",
    "also": [
     "2026-11-30T13:55:46+09:00 네 DMF0052 도 제거 해주세요.",
-    "2026-11-30T13:56:23+09:00 SYS0015 도 제거해주세요."
+    "2026-11-30T13:56:23+09:00 SYS0015 도 제거해주세요.",
+    "2026-12-03T16:07:31+09:00 VMW UI 목록에 SSP0045 가 없네요. 추가해주세요"
    ]
   },
   {
@@ -3955,7 +3970,10 @@
    "scope": "orchestra.js 지금 실행 중(aRun, bjRunCards), jobs.js 실행 중 작업 줄, workbench.js 상단 실행 표시, menu-view.js 상태 표시",
    "check": "실행 중 목록을 그리는 함수의 자료 원천을 나열해 BATCH JOB 상태, VMW 작업, 체인, 자가진단, 반영 게이트 중 빠진 것을 찾음. AI 호출 여부만으로 실행 중을 정하는 식을 찾음",
    "fixedIn": "",
-   "status": "active"
+   "status": "active",
+   "also": [
+    "2026-12-03T10:41:17+09:00 이번 BATCH JOB 은 오래 실행되네요. 실제 수행되고 있는지 확인해주세요."
+   ]
   },
   {
    "id": "R313",
@@ -4426,8 +4444,13 @@
    "category": "flow",
    "scope": "tools/VibeManager/orch-batch.js, orch-agent.js, orch-selfcheck.js, 차례 실행을 쓰는 job-runner.js, chain-runner.js",
    "check": "orch-batch.js, orch-agent.js 에서 항목 완료 처리 뒤 다음 항목 시작이 감시 주기 타이머(setInterval, setTimeout)를 기다리는 곳을 찾음. batch_history.jsonl 에서 앞 항목 종료 시각과 다음 항목 시작 시각 사이가 감시 주기보다 긴 행을 셈",
-   "fixedIn": "Claude Code 2026-12-02T16:55 orch-batch.js, tools/VibeManager/orch-selfcheck.js, orch-selfcheck.js, tools/VibeManager/orch-agent.js, orch-agent.js, tools/VibeManager/CHANGELOG.md",
-   "status": "active"
+   "fixedIn": "Claude Code 2026-12-02T16:55 orch-batch.js, tools/VibeManager/orch-selfcheck.js, orch-selfcheck.js, tools/VibeManager/orch-agent.js, orch-agent.js, tools/VibeManager/CHANGELOG.md / Claude Code 2026-12-03T11:22 tools/VibeManager/orch-selfcheck.js / Claude Code 2026-12-03T12:05 tools/VibeManager/orch-selfcheck.js, tools/VibeManager/orch-agent.js, tools/VibeManager/orch-batch.js, tools/VibeManager/orch-state.js / Claude Code 2026-12-03T16:17 tools/VibeManager/orch-selfcheck.js, orch-selfcheck.js",
+   "status": "active",
+   "also": [
+    "2026-12-03T11:22:59+09:00 현재의 작업이 완료되면 VMO BATCH JOB 에서 다음 작업이 진행되고 있지 않는데, 이부분도 확인해서 보완해주세요.",
+    "2026-12-03T12:05:57+09:00 BATCH JOB 이 진행중이지 않은데 다음 작업이 바로 시작을 하지 못하고 있습니다. 이부분은 계속 지적했던 부분인데 원인 확인해서 근본적인 조치 요청 합니다.",
+    "2026-12-03T16:17:56+09:00 VMO BATCH JOB 이 멈춰 있는지 확인해주세요."
+   ]
   },
   {
    "id": "R354",
@@ -4470,8 +4493,11 @@
    "category": "ui-space",
    "scope": "tools/VibeManager/orchestra.js, orch-jarvis.js, 보기 모드를 둘 수 있는 workbench.js, jobs.js",
    "check": "보기 모드 전환 단추가 양쪽 모드에 모두 있는지, 각 모드 DOM 에 부하 현황 요소가 있는지 확인함",
-   "fixedIn": "Claude Code 2026-12-02T17:20 Doc/VMO_JARVIS_MODE_PLAN_20261202.md",
-   "status": "active"
+   "fixedIn": "Claude Code 2026-12-02T17:20 Doc/VMO_JARVIS_MODE_PLAN_20261202.md / Claude Code 2026-12-03T10:17 tools/VibeManager/orch-jarvis.js",
+   "status": "active",
+   "also": [
+    "2026-12-03T10:17:04+09:00 그리고 선택했을 때 오른쪽에 상세 VIEW 가 보이는 방식도 좋은데, 다른방식도 하나 제안해볼께요. 프레지와 같이 선택했을 때, ZOOM IN 으로 들어가서 상세한 내역이 보이는 것도 하나의 방식으로 보고 싶습니다. 기존의 방식은 유지하고 ZOOM IN 으로 들어가서 상세한 그세계를 보고, 그안에서 다시 더 상세한 내역을 보고 싶을 때는 다시 ZOOM IN"
+   ]
   },
   {
    "id": "R358",
@@ -4506,8 +4532,11 @@
    "category": "text",
    "scope": "tools/VibeManager/orch-jarvis.js, orchestra.js, orch-dict.js, 언어 사전을 거치는 모드 단추 문구",
    "check": "모드 전환 단추 문구가 언어 사전(한글 설정)에서 '자비스', '일반'으로 바뀌는 곳을 찾음",
-   "fixedIn": "Claude Code 2026-12-02T17:44 tools/VibeManager/orch-jarvis.js, orch-jarvis.js, tools/VibeManager/CHANGELOG.md",
-   "status": "active"
+   "fixedIn": "Claude Code 2026-12-02T17:44 tools/VibeManager/orch-jarvis.js, orch-jarvis.js, tools/VibeManager/CHANGELOG.md / Claude Code 2026-12-03T10:49 tools/VibeManager/orch-jarvis.js",
+   "status": "active",
+   "also": [
+    "2026-12-03T10:49:47+09:00 상단의 RADIO BUTTON 명칭은 BOARD, ZOOM 으로 명명하도록 해주세요"
+   ]
   },
   {
    "id": "R361",
@@ -4642,6 +4671,431 @@
    "scope": "tools/VibeManager/orch-batch.js, orch-improve.js, orch-agent.js, orch-watch.js 의 BATCH JOB 항목 상태 전이, harness.json orch.rerunAfterFix, rerunMax",
    "check": "orch-batch.js 에서 항목 상태를 실패로 바꾸는 경로를 찾고, 그 뒤 사건 기록, 진단 요청, 재시도 호출이 있는지와 재시도 횟수 상한 검사가 있는지 대조",
    "fixedIn": "",
+   "status": "active"
+  },
+  {
+   "id": "R373",
+   "at": "2026-12-03 06:56",
+   "quote": "batch job 에서 현재 진행중인 batch job의 이름이 보이지 않습니다. Batch job 내 상세작업명은 보이는데,  Batch Job 이름이 보이지 않네요. 보완해주세요.",
+   "rule": "진행 중 BATCH JOB 을 보이는 모든 곳은 지금 하는 항목명과 함께 그 BATCH JOB 요청 이름을 보임",
+   "category": "flow",
+   "scope": "tools/VibeManager/orchestra.js, orch-jarvis.js, orch-batch.js, workbench.js(VMW 카드), jobs.js",
+   "check": "BATCH JOB 카드, 패널 렌더 함수에서 항목명(title, step)을 그리는 곳에 요청 이름(batch name, title) 출력이 같이 있는지 grep",
+   "fixedIn": "Claude Code 2026-12-03T06:56 tools/VibeManager/orchestra.js, tools/VibeManager/orch-jarvis.js",
+   "status": "active",
+   "also": [
+    "2026-12-03T17:41:07+09:00 BATCH JOB 창의 상단 프로젝트 명칭에 왜 P4 가 보이지 않고 P5 명칭이 보이나요?"
+   ]
+  },
+  {
+   "id": "R374",
+   "at": "2026-12-03 06:59",
+   "quote": "그리고 batch Job 의 이름 보여줄 때 옆에 Batch Job 전체 목록을 기준으로 진행율도 보이도록 해주세요. 전체 진행율을 볼때 지금은 하단의 대기 목록에 있는 Batch Job 을 확인해야 하는데, 상단의 Batch job 명을확인할 때 옆에 전체 진행율이 있으면 더 보기 편할 것 같아요",
+   "rule": "BATCH JOB 이름 옆에 전체 BATCH JOB 요청 목록 기준 진행률(끝난 요청/전체 요청)을 보이고 요청 안 진행률은 하단 카드에만 둠",
+   "category": "flow",
+   "scope": "tools/VibeManager/orchestra.js, orch-jarvis.js, orch-batch.js",
+   "check": "BATCH JOB 이름을 그리는 곳에서 요청 목록 전체 건수(n/N) 계산과 출력이 있는지 확인",
+   "fixedIn": "Claude Code 2026-12-03T06:59 tools/VibeManager/orchestra.js, tools/VibeManager/orch-jarvis.js / Claude Code 2026-12-03T07:27 orch-batch.js, tools/VibeManager/orchestra.js, tools/VibeManager/orch-jarvis.js, tools/VibeManager/orch-batch.js",
+   "status": "active",
+   "also": [
+    "2026-12-03T07:27:43+09:00 제가 원하는 Batch Job 이름은 \"VM 멀티 프로젝트 P5 팩 구분(NSCM)\" 와 같이 프로젝트 명을 보여달라는 것입니다. 그리고 전체 프로젝트 목록의 진척율을 보여달라는 것 입니다. 프로젝트내 진행율은 하단에서 충분히 보입니다."
+   ]
+  },
+  {
+   "id": "R375",
+   "at": "2026-12-03 09:15",
+   "quote": "VMO JAVIS 에 메뉴 목록 중 VMO 을 제외한 메뉴목록을 또다른 하나의 객체로 만들어서 신규 회전객체의 GROUP 을 생성해주세요.",
+   "rule": "자비스 모드는 기능 묶음(VMO, VM 메뉴)마다 서로 떨어진 별도 회전 객체 그룹으로 배치해 고를 대상이 겹치지 않게 함",
+   "category": "ui-space",
+   "scope": "tools/VibeManager/orch-jarvis.js, orchestra.js 자비스 모드 객체 생성부",
+   "check": "orch-jarvis.js 객체 그룹 생성에서 묶음마다 중심 좌표가 따로 있는지, 한 그룹 안 다층 배치로 합쳐졌는지 확인",
+   "fixedIn": "Claude Code 2026-12-03T09:15 orch-jarvis.js, tools/VibeManager/orch-jarvis.js / Claude Code 2026-12-03T09:26 tools/VibeManager/orch-jarvis.js, orch-jarvis.js, tools/VibeManager/.claude/launch.json",
+   "status": "active",
+   "also": [
+    "2026-12-03T09:26:02+09:00 저는 VMO 에 JARVIS 에 V 객체를 현재의 객체 옆에 하나 더 생성해서 마치 2개의 은하가 있는 것처럼 구성하기를 원했는데, 지금은 하나의 객체에 다차원의 구성으로 했네요. 현재의 구성은 보기는 좋은데 선택하기가 쉽지 않네요. 선택하기 쉽도록 할 방법을 찾던지 아니면 2개의 은하로 구성되도록 해주세요."
+   ]
+  },
+  {
+   "id": "R376",
+   "at": "2026-12-03 09:33",
+   "quote": "리로드 후 BATCH JOB 중 병렬로 실행되던 작업이 병렬로 동시 재시작하지 않고, 한건만 시작되는 것 같습니다. 이전에 병렬로 설정되어 있던 부분에서 리로드 되면 병렬작업 동시시작 할 수 있도록 보완 요청 합니다.",
+   "rule": "창 다시 로드 뒤 재개는 로드 전 실행 설정(순차, 병렬, 동시 건수)을 그대로 복원해 실행 중이던 항목을 같은 동시 건수로 다시 시작함",
+   "category": "flow",
+   "scope": "tools/VibeManager/orch-batch.js 재개 경로, workbench.js, job-runner.js, chain-runner.js 재개 경로",
+   "check": "재개 함수가 .vibe/orch/batch.json 의 병렬 설정, 동시 건수를 읽고 실행 중 항목 전체를 다시 띄우는지 확인",
+   "fixedIn": "",
+   "status": "active"
+  },
+  {
+   "id": "R377",
+   "at": "2026-12-03 09:35",
+   "quote": "JARVIS 의 객체는 영문으로 보여주세요.",
+   "rule": "자비스 모드 객체, 보기 모드 이름은 언어 설정과 관계없이 영문으로 표시함",
+   "category": "text",
+   "scope": "tools/VibeManager/orch-jarvis.js, orchestra.js 객체 이름 표",
+   "check": "orch-jarvis.js 객체 라벨이 언어 설정 함수(t(), lang) 를 거쳐 한글로 바뀌는지 확인",
+   "fixedIn": "Claude Code 2026-12-03T09:35 orch-jarvis.js, tools/VibeManager/orch-jarvis.js, tools/VibeManager/orchestra.js, orchestra.js",
+   "status": "active"
+  },
+  {
+   "id": "R378",
+   "at": "2026-12-03 09:39",
+   "quote": "SCROLL 을 통한 확대/축소를 할 때, 마우스가 있는 포인트를 중심으로 확대/축소 되도록 해주세요.",
+   "rule": "웹뷰의 휠 확대, 축소는 마우스 포인터 위치를 중심으로 함",
+   "category": "input",
+   "scope": "tools/VibeManager/orch-jarvis.js, orch-selfcheck.js(점검 추가), 휠 확대를 쓰는 다른 웹뷰(flow-panel.js 등)",
+   "check": "wheel 처리기에서 확대 뒤 이동량을 clientX, clientY 기준으로 보정하는지 grep",
+   "fixedIn": "Claude Code 2026-12-03T09:39 tools/VibeManager/orch-selfcheck.js",
+   "status": "active"
+  },
+  {
+   "id": "R379",
+   "at": "2026-12-03 09:41",
+   "quote": "SCROLL 을 통한 확대/축소를 할 때, 마우스가 있는 포인트를 중심으로 확대/축소 되도록 해주세요. 다른건 문제가 안되는데, 지금 실행 중과 BATCH JOB 은 UI 의 이동에 맞도록 화면상 왼쪽에 자동 위치 하도록 하는 것도 작업이 되어야 겠네요.",
+   "rule": "고정 표시 패널은 화면 이동, 확대 뒤에도 정한 화면 자리(왼쪽)를 유지함",
+   "category": "ui-space",
+   "scope": "tools/VibeManager/orch-jarvis.js 고정 패널 배치",
+   "check": "확대, 이동 뒤 고정 패널 좌표를 다시 계산하는 처리가 있는지 확인",
+   "fixedIn": "Claude Code 2026-12-03T09:41 tools/VibeManager/orch-jarvis.js, orch-jarvis.js",
+   "status": "active"
+  },
+  {
+   "id": "R380",
+   "at": "2026-12-03 09:57",
+   "quote": "BATCH JOB 이 수행중일때는 컨설팅은 진행되지 않도록 해주세요. 컨설팅을 진행했을 때는 컨설팅의 결과를 필요 시 BATCH JOB으로 연결하도록 하는 프로세스를 생성해주세요. 컨설팅을 했고, 컨설팅의 결과로 작업해야할 것이 나오면 BATCH JOB 으로 연결해서 작업이 진행될 수 있도록 하고자 하는 목적입니다.",
+   "rule": "BATCH JOB 진행 중에는 컨설팅을 시작하지 않고, 컨설팅 결과에서 나온 작업 항목은 BATCH JOB 요청으로 등록함",
+   "category": "flow",
+   "scope": "tools/VibeManager/orch-consult.js, orch-batch.js, orchestra.js, workbench.js",
+   "check": "orch-consult.js 시작 조건에 BATCH JOB 실행 중 확인이 있는지, 결과 처리에 BATCH JOB 등록 경로가 있는지 확인",
+   "fixedIn": "Claude Code 2026-12-03T09:57 tools/VibeManager/orch-consult.js, tools/VibeManager/orch-batch.js, tools/VibeManager/orchestra.js, tools/VibeManager/workbench.js",
+   "status": "active"
+  },
+  {
+   "id": "R381",
+   "at": "2026-12-03 10:01",
+   "quote": "VMO EVENT 에서 작업중인 종료없이 사라진 실행의 경우 리로드 로 중단된 프로세스는 사용자가 다시 실행할 수 있습니다. 사용자가 중지하고 삭제한 경우에는 종료가 없어서 원천 삭제해서 다시 종료없는 프로세스로 인식되면 안됩니다.",
+   "rule": "사용자가 중지, 삭제한 작업은 종료 기록을 남기고 실행 원장에서 지워 '종료 없이 사라진 실행' 으로 다시 잡지 않고, 창 다시 로드로 끊긴 실행만 재실행 대상으로 둠",
+   "category": "flow",
+   "scope": "tools/VibeManager/orch-state.js, orch-improve.js(고침), workbench.js 삭제 경로, jobs.js",
+   "check": "삭제 처리 함수가 종료 기록을 쓰는지, 사라진 실행 판정이 삭제 기록을 제외하는지 확인",
+   "fixedIn": "Claude Code 2026-12-03T10:01 orch-state.js, orch-improve.js",
+   "status": "active"
+  },
+  {
+   "id": "R382",
+   "at": "2026-12-03 10:05",
+   "quote": "현재의 작업이 종료되면 VMO 의 노란색 박스에 종료없이 사라진 실행에 대한 사용자선택 3건도 종료처리 되도록 해주세요.",
+   "rule": "사람확인 상자 항목은 대상 작업이 끝나면 같은 시점에 종료 처리하고 상자와 알림 목록에서 뺌",
+   "category": "flow",
+   "scope": "tools/VibeManager/orch-state.js(고침), orchestra.js 사람확인 상자",
+   "check": "사람확인 항목 목록 계산에서 대상 작업 종료 상태를 확인하는지 확인",
+   "fixedIn": "Claude Code 2026-12-03T10:05 orch-state.js",
+   "status": "active"
+  },
+  {
+   "id": "R383",
+   "at": "2026-12-03 10:26",
+   "quote": "ZOOM IN, ZOOM OUT 시 ANIMATION 효과를 넣어 사용자의 시각적인 만족감을 충족하면 더 좋겠습니다.",
+   "rule": "화면 확대, 축소 전환(ZOOM IN, ZOOM OUT)에는 전환 애니메이션을 둠",
+   "category": "ui-look",
+   "scope": "tools/VibeManager/orch-jarvis.js(고침), flow-panel.js 등 확대 전환이 있는 웹뷰",
+   "check": "확대 전환 함수가 transition 이나 requestAnimationFrame 보간을 쓰는지 확인",
+   "fixedIn": "Claude Code 2026-12-03T10:26 tools/VibeManager/orch-jarvis.js",
+   "status": "active"
+  },
+  {
+   "id": "R384",
+   "at": "2026-12-03 10:40",
+   "quote": "지금과 같이 JARVIS 전체가 보이지 않고 ZOOMIN BOARD 만 보이는건 너무 삭막하네요. 전체공간을 다 사용하지 않고 전체 공간 중 일부만 ZOOM IN 으로 커진 느낌이면 더 좋을 것 같아요.",
+   "rule": "상세 보기로 들어가도 배경 객체가 보이게 화면 일부 영역만 확대해 보임",
+   "category": "ui-space",
+   "scope": "tools/VibeManager/orch-jarvis.js(고침)",
+   "check": "ZOOM 상세 BOARD 크기가 화면 전체(100vw, 100vh)로 고정됐는지 확인",
+   "fixedIn": "Claude Code 2026-12-03T10:40 orch-jarvis.js",
+   "status": "active"
+  },
+  {
+   "id": "R385",
+   "at": "2026-12-03 10:43",
+   "quote": "그리고 실제 작업 종료된 프로세스는 시간 계속 사용하지 않고 종료 시간 시간의 소요시간만 표기하도록 해주세요.",
+   "rule": "끝난 작업 카드, 목록은 경과 시간 갱신을 멈추고 종료 시각과 소요 시간만 보임",
+   "category": "ui-look",
+   "scope": "tools/VibeManager/orchestra.js, orch-jarvis.js, workbench.js, jobs.js 경과 시간 타이머",
+   "check": "1초 갱신 타이머가 종료 상태 항목을 제외하고 종료 시각 기준으로 소요를 계산하는지 확인",
+   "fixedIn": "",
+   "status": "active"
+  },
+  {
+   "id": "R386",
+   "at": "2026-12-03 11:00",
+   "quote": "게이트 시간이 너무 길어요. 줄이는 방법 찾아서 보완해주세요",
+   "rule": "반영 전 게이트는 검사별 소요를 기록하고 검사 항목을 빼지 않은 채 바뀐 파일과 관계있는 검사 우선, 서로 독립인 검사 병렬로 소요를 줄임",
+   "category": "speed",
+   "scope": "tools/VibeManager/workbench.js(고침), orch-improve.js 게이트, tools/VibeManager/test/run_all.js",
+   "check": "게이트 실행 함수가 검사를 순차 루프로 도는지, 검사별 소요 기록이 있는지 확인",
+   "fixedIn": "Claude Code 2026-12-03T11:00 tools/VibeManager/workbench.js / Claude Code 2026-12-03T13:49 tools/VibeManager/orch-selfcheck.js",
+   "status": "active",
+   "also": [
+    "2026-12-03T13:49:45+09:00 BATCH JOB 진행 중인 항목 중 아래 항목의 시간이 왜 이렇게 많이 소요되는지 확인 해주세요. <pasted_content id=\"2fb2\"> BATCH JOB 보완 VMO 125/342 완료 ● AI Agent 34번 AsisLive 도구 폴더 경로를 vibe_ctx.tools_root 로 나눔 · AI 가 고치는 중 · 7분 29초째 ● AI Ag"
+   ]
+  },
+  {
+   "id": "R387",
+   "at": "2026-12-03 11:28",
+   "quote": "순서를 정해서 작업을 진행하는데, 문제가 있어서 다시 고침이 진행되고 스킵되어 다음으로 넘어가면 처음부터 순서에 상관 없었다는 것으로 이해가 되는데, 이런 것이면 병렬도 다 처리해도 되지 않나요? 이부분이 궁금합니다. 답을 제시해주세요.",
+   "rule": "BATCH JOB 순서는 선후 관계, 대상 파일 겹침이 있는 항목에만 두고 나머지 항목은 순서에 묶지 않고 병렬로 진행함",
+   "category": "flow",
+   "scope": "tools/VibeManager/orch-batch.js, orch-selfcheck.js, 묶음 순서를 정하는 다른 실행기(chain-runner.js, job-runner.js)",
+   "check": "batch.json 항목에서 선행 항목(after, gate) 없고 대상 파일이 겹치지 않는데 순차 대기인 항목을 찾음",
+   "fixedIn": "Claude Code 2026-12-03T11:28 tools/VibeManager/orch-batch.js, orch-batch.js, tools/VibeManager/orch-selfcheck.js, orch-selfcheck.js",
+   "status": "active"
+  },
+  {
+   "id": "R388",
+   "at": "2026-12-03 11:38",
+   "quote": "1, 2번 실행하고 3번은 반려해주세요\n그리고 BATCH JOB  수행 시 사람판단  없이 그대로 권장안으로 해서 진행되도록 해주세요. 사람이 계속 쳐다보고 있지 않습니다.",
+   "rule": "BATCH JOB 과 VMO 작업은 사람 판단, 승인을 기다리지 않고 권장안으로 처리해 진행하며 반려는 할 일 없는 안에만 씀",
+   "category": "flow",
+   "scope": "tools/VibeManager/orch-batch.js, orch-improve.js, orch-selfcheck.js, orch-proptarget.js, 사람확인 상자를 만드는 orchestra.js",
+   "check": "proposals/*.json, batch.json 에서 상태가 사람 판단 대기, 승인 대기인 항목 중 대상이 승인 예외(저장소 밖, .claude/settings, 실행 hook, 작업 모드, DB MODE FE·BE, AS-IS 소스)가 아닌 항목을 찾음",
+   "fixedIn": "Claude Code 2026-12-03T11:40 tools/VibeManager/orch-selfcheck.js, orch-selfcheck.js, tools/VibeManager/orch-improve.js / Claude Code 2026-12-03T11:44 orch-proptarget.js, tools/VibeManager/orch-proptarget.js, orch-selfcheck.js, tools/VibeManager/orch-improve.js, orch-improve.js",
+   "status": "active",
+   "also": [
+    "2026-12-03T11:40:19+09:00 그리고 사람 판단으로 인해서 정지가 되어 버리면 큰 작업을 돌리고 사람이 계속 보고 있어야 하는데, 그건 VMO 의 취지에 맞지 않습니다.",
+    "2026-12-03T11:43:44+09:00 사람 승인이 필요한 부분은 권장안으로 처리해주세요. 무조건 반려하고 차후 보여주는 것 보다는 처리 가능한 부분은 최대한 권장안으로 처리될 수 있도록 해주세요",
+    "2026-12-03T11:44:06+09:00 방금의 3건도 2건은 처리 가능하고 한건만 반려대상이였습니다."
+   ]
+  },
+  {
+   "id": "R389",
+   "at": "2026-12-03 12:02",
+   "quote": "BATCH JOB 에서 오류나 개선등으로 다시 작업을 시작한 경우 시작 시간을 새롭게 시작한 시간으로 적용해주세요. 그리고 걸린시간을 새롭게 시작한 시간부터 종료시간까지를 적용해주세요.",
+   "rule": "다시 시작한 작업 항목은 시작 시각을 다시 시작한 시각으로 보이고 걸린 시간을 그 시각부터 종료 시각까지로 셈",
+   "category": "flow",
+   "scope": "tools/VibeManager/orch-batch.js, orchestra.js 카드, jobs.js, workbench.js 등 재시도, 재개, 다시 실행이 있는 작업 카드",
+   "check": "재시도(retry, rerun, resume) 경로에서 startedAt 을 새 값으로 갱신하지 않고 첫 시작 값을 그대로 쓰는 곳을 찾음",
+   "fixedIn": "Claude Code 2026-12-03T12:02 Doc/vm_multi_project/p4/p4_bundle.py",
+   "status": "active"
+  },
+  {
+   "id": "R390",
+   "at": "2026-12-03 12:04",
+   "quote": "작업관리자에서 보면 CPU 사용량이 50% 미만인데, VMO 에서 CPU 사용량이 90% 이상이거나 100%로 표기되는 경우가 보입니다. 원인 확인해주세요.",
+   "rule": "VM 이 보이는 PC 부하 CPU 값은 작업관리자와 같은 기준(전체 코어 합산 사용률)으로 재서 보이고 부하 입장 판정에도 같은 값을 씀",
+   "category": "flow",
+   "scope": "tools/VibeManager/orch-state.js, orchestra.js, orch-jarvis.js 부하 표시, R12 부하 입장 판정 코드",
+   "check": "CPU 계산 코드에서 os.cpus() 구간 차이, 프로세스 합산, 코어당 값을 전체 코어 수로 나누지 않는 곳을 찾음",
+   "fixedIn": "Claude Code 2026-12-03T13:58 tools/VibeManager/orch-state.js, orch-state.js / Claude Code 2026-12-03T14:03 orchestra.js / Claude Code 2026-12-03T14:34 tools/VibeManager/orch-state.js, orch-state.js",
+   "status": "active",
+   "also": [
+    "2026-12-03T13:58:44+09:00 지금은 작업관리자에서는 CPU 42% 사용중인데, VMO 에서는 90% 이상 사용하는 것으로 확인됩니다. 원인 확인 해주세요.",
+    "2026-12-03T14:03:09+09:00 작업관리자의 CPU 사용량과 VMO 의 CPU 사용량이 보는 기준이다른 것 같아요",
+    "2026-12-03T14:05:26+09:00 CPU 의 전체 코어 기준 사용량이 맞는지 의문이네요.",
+    "2026-12-03T14:17:14+09:00 작업관리자에 실제 보이는 값은 42%였는데 보고 있는 값과 실제 표현하는 값의 차이가 보입니다. 다시 확인해주세요.",
+    "2026-12-03T14:23:30+09:00 지금은 다른 값이 보입니다.",
+    "2026-12-03T14:34:24+09:00 그래도 조금 따로 놀기는 하는 것 같아요.. 방금의 경우 작업관리자는 최대 70% 이상 올라간적이 있는데, VMO 는 83% 이상을 표기하기도 합니다."
+   ]
+  },
+  {
+   "id": "R391",
+   "at": "2026-12-03 13:28",
+   "quote": "두개의 은하도 나쁘지는 않은데 다른 의견도 있습니다. \n은하 가운데 V 아이콘 부분을 더블클릭하면 VMO 의 항목은하 와 메뉴 은하가 교차 되도록 해주세요. 순서는 처음에는 현재의 메인 은하 인 항목이 그대로 나오고, 더블클릭하면 메뉴 항목이 나오도록 여기서 다시 더블클릭하면 두개의 은하가 같이 나오도록 해주세요. 그리고 여기서 다시 더블클릭하면 항목은하만 다시 나오는 것으로 순환하고자 합니다.",
+   "rule": "자비스 모드 가운데 VM 아이콘 더블클릭은 항목 은하 → 메뉴 은하 → 둘 다 → 항목 은하 순으로 보기를 돌려 바꿈",
+   "category": "ui-space",
+   "scope": "tools/VibeManager/orch-jarvis.js",
+   "check": "orch-jarvis.js 에서 가운데 아이콘 dblclick 처리기와 보기 상태 순환 값을 찾음",
+   "fixedIn": "Claude Code 2026-12-03T13:28 orch-jarvis.js",
+   "status": "active"
+  },
+  {
+   "id": "R392",
+   "at": "2026-12-03 13:33",
+   "quote": "동시에 두개의 은하를 보여줄때 두개를 분리해서 보여주는 것이 아니라 하나에 두개를 같이 보여주는 방식으로 해주세요",
+   "rule": "자비스 모드에서 두 은하를 같이 보일 때 축을 달리해 한 은하 안에 겹쳐 보이고, 한 은하만 보일 때도 같은 양식으로 보임",
+   "category": "ui-space",
+   "scope": "tools/VibeManager/orch-jarvis.js",
+   "check": "orch-jarvis.js 의 은하 그룹 배치(위치 간격, 회전 축) 값과 보기 모드별 스타일 분기를 찾음",
+   "fixedIn": "Claude Code 2026-12-03T13:33 tools/VibeManager/orch-jarvis.js, orch-jarvis.js / Claude Code 2026-12-03T13:39 orch-jarvis.js",
+   "status": "active",
+   "also": [
+    "2026-12-03T13:39:53+09:00 처음 방식으로 해주세요. 메뉴 객체만 보일 때도 전체가 같이 보일 때와 동일한 스타일로 보이도록 해주세요."
+   ]
+  },
+  {
+   "id": "R393",
+   "at": "2026-12-03 17:36",
+   "quote": "BATCH JOB 의 동시 실행 건에 대해서 먼저 종료된 것은 전체가 종료되기 전에 게이트대기 하지 않고 종료처리할수는 없나요?",
+   "rule": "병렬로 돌던 BATCH JOB 항목은 먼저 끝난 항목부터 묶음 전체 종료를 기다리지 않고 게이트 판정 뒤 종료 처리하고 빈 자리에 다음 항목을 시작함",
+   "category": "flow",
+   "scope": "tools/VibeManager/orch-batch.js, orchestra.js, orch-improve.js, 병렬 실행을 쓰는 job-runner.js, chain-runner.js",
+   "check": "orch-batch.js 에서 항목 종료 처리가 묶음 마지막 항목 종료(waveFinal) 조건 안에만 있는지 검색, batch.json 에서 status done 이 아닌 gateWait 상태로 묶음 종료 전까지 남은 항목 수 확인",
+   "fixedIn": "Claude Code 2026-12-03T17:48 tools/VibeManager/orch-batch.js, tools/VibeManager/orchestra.js, tools/VibeManager/orch-improve.js",
+   "status": "active",
+   "also": [
+    "2026-12-03T17:48:00+09:00 그리고 상단에서 제시한 속도 개선을 위한 방안과 종료된 상세 목록의 경우 게이트 대기없이 종료하고 다음 작업이 진행가능하면 진행될 수 있도록 해주세요."
+   ]
+  },
+  {
+   "id": "R394",
+   "at": "2026-12-03 17:45",
+   "quote": "현재의 P4 PROJECT내 343건 중 212건 완료되었고 나머지는 지금 실행중입니다. 그런데 왜 P4 가 완료되었다고 판단하는 거죠?",
+   "rule": "BATCH JOB 요청은 안의 항목이 모두 끝난 때만 완료로 판정하고 실행 중, 대기 항목이 있으면 완료로 표시하지 않음",
+   "category": "flow",
+   "scope": "tools/VibeManager/orch-batch.js 완료 판정, orchestra.js, orch-jarvis.js 진행률 표시",
+   "check": "orch-batch.js 에서 요청 완료 판정이 STEP 수나 묶음 수만 세는지, 항목 status 전수 확인을 하는지 검색",
+   "fixedIn": "",
+   "status": "active"
+  },
+  {
+   "id": "R395",
+   "at": "2026-12-03 18:09",
+   "quote": "VMO BOARD 모드일 때는 하나를 선택해서 오른쪽에 BOARD가 열리면 왼쪽의 2개 표시부분을 안보이게 해주세요. BOARD 가 다 사라지면 다시 보이도록 해주세요.",
+   "rule": "상세 패널이 열리면 같은 화면의 고정 표시 패널을 숨기고 상세 패널이 모두 닫히면 고정 표시 패널을 다시 보임",
+   "category": "ui-space",
+   "scope": "tools/VibeManager/orch-jarvis.js(고친 파일, 다른 작업 d352ef74 가 고치는 중), orchestra.js, workbench.js 의 상세, 고정 패널",
+   "check": "상세 패널 open, close 처리기에서 고정 패널 display 를 바꾸는 코드가 있는지 검색, 열린 상세 패널 수가 0 일 때 복원하는지 확인",
+   "fixedIn": "Claude Code 2026-12-03T18:09 tools/VibeManager/orch-jarvis.js",
+   "status": "active"
+  },
+  {
+   "id": "R396",
+   "at": "2026-12-03 18:11",
+   "quote": "JARVIS 모드에서 메뉴 항목에 대한 서클을 더 크게 해서 겹쳐보이는 것을 좀 줄이도록 해주세요.",
+   "rule": "자비스 모드 객체 원의 반지름은 객체 수와 크기에 맞춰 키워 객체끼리 겹치지 않게 함",
+   "category": "ui-space",
+   "scope": "tools/VibeManager/orch-jarvis.js(고친 파일, 다른 작업 d352ef74 가 고치는 중)의 항목 은하, 메뉴 은하 배치",
+   "check": "orch-jarvis.js 에서 은하별 반지름이 고정 상수인지, 객체 수로 계산하는지 검색. 이웃 객체 간 거리 < 객체 지름인 쌍 수 확인",
+   "fixedIn": "Claude Code 2026-12-03T18:11 tools/VibeManager/orch-jarvis.js",
+   "status": "active"
+  },
+  {
+   "id": "R397",
+   "at": "2026-12-03 18:18",
+   "quote": "지금은 VM 에 프로젝트 개념을 도입하기 위하여 작업을 진행중인데, 실제 E2E을 왜 실행하나요?  목적과 맞지 않는 작업인것 같은데, 현재의 대기중인 BATCH JOB 까지 전체를 확인해서, 프로젝트 개념을 도입하기 위한 작업이 아닌 작업의 경우 실제 필요한지에 대한 의문이 듭니다. 어던 의견인지 의견주세요.",
+   "rule": "BATCH JOB 은 요청 목적과 맞는 항목만 지금 묶음에 두고 목적 밖 항목(보완, 기능 추가)은 따로 묶어 뒤로 보냄",
+   "category": "flow",
+   "scope": "tools/VibeManager/orch-batch.js 요청 취합, orch-consult.js 컨설팅 결과 등록",
+   "check": "요청 등록 때 항목에 분류 값이 있는지, 분류가 요청 목적과 다른 항목을 같은 요청에 넣는 경로 검색",
+   "fixedIn": "",
+   "status": "active",
+   "also": [
+    "2026-12-03T18:21:04+09:00 현재의 작업을 기준으로 잔여 BATCH JOB 까지 전체를 분류해서 프로젝트 분류 및 기능 추가 및 보완에 대해서 BATCH JOB 을 재취합해주세요. 작업이 끝난 뒤 보완 관련 해서는 프로젝트 추가 후 보완 프로젝트로 재취합 해서 진행될 수 있도록 해주세요."
+   ]
+  },
+  {
+   "id": "R398",
+   "at": "2026-12-03 18:21",
+   "quote": "대기중인 프로젝트까지 전체를 재취합 대상에 포함시켜 주세요.",
+   "rule": "BATCH JOB 을 재취합하거나 다시 나눌 때는 실행 중 요청과 대기 요청 전체를 대상에 넣음",
+   "category": "omission",
+   "scope": "tools/VibeManager/orch-batch.js(고친 파일) 재취합, 요청 정리, 화면 제외 처리",
+   "check": "재취합 함수에서 요청을 status 로 거르는 조건(running 만 등) 검색, 재취합 전후 요청 항목 합계 비교",
+   "fixedIn": "Claude Code 2026-12-03T18:21 tools/VibeManager/orch-batch.js",
+   "status": "active"
+  },
+  {
+   "id": "R399",
+   "at": "2026-12-03 18:37",
+   "quote": "WORKBENCH 는 UI 종속형 작업을 기본으로 합니다. BATCH JOB 이나 개선 관련해서는 클로드코드 창을 열어서 작업을 진행하고 있는데 WORKBENCH - UI 비종속형 을 만들어서 BATCH JOB 이나 그외 클로드코드를 통해서 작업하는 것을 진행하고자 합니다. 신규 기능으로 WORKBENCH-UI비종속형을 추가해주세요. UI 비종속형 이라는 이름말고 다른 이름도 제안해주세요.",
+   "rule": "화면과 묶이지 않는 AI 작업(BATCH JOB, VM 보완)은 화면 ID 없는 작업 창(VMA)에서 실행하고 화면별 작업 창(VMU)과 섞지 않음",
+   "category": "flow",
+   "scope": "tools/VibeManager/workbench.js, extension.js, package.json(고친 파일), orchestra.js 작업 열기 경로",
+   "check": "화면 ID 없이 workbench 를 여는 경로가 화면별 상태(Status, CheckList)를 같이 그리는지 검색",
+   "fixedIn": "Claude Code 2026-12-03T18:37 tools/VibeManager/workbench.js, tools/VibeManager/extension.js, tools/VibeManager/package.json",
+   "status": "active"
+  },
+  {
+   "id": "R400",
+   "at": "2026-12-03 19:00",
+   "quote": "VMO 메뉴와 JARVIS 에도 VMA 추가해주세요.",
+   "rule": "새 VM 창이나 기능을 추가하면 VMO 메뉴, JARVIS, 사이드바, VM 아이콘 메뉴 등 메뉴를 보이는 모든 곳에 같이 등록함",
+   "category": "omission",
+   "scope": "tools/VibeManager/orchestra.js, orch-jarvis.js(고친 파일), menu-view.js, package.json 사이드바, extension.js 명령 등록",
+   "check": "package.json commands 목록과 orchestra.js, orch-jarvis.js, menu-view.js 메뉴 정의의 명령 id 를 대조해 빠진 명령 수 확인",
+   "fixedIn": "Claude Code 2026-12-03T19:00 tools/VibeManager/orchestra.js, orch-jarvis.js",
+   "status": "active"
+  },
+  {
+   "id": "R401",
+   "at": "2026-12-03 19:10",
+   "quote": "VMA 의 명칭은 최초 프롬프트 입력 시 프롬프트의 내용을 간단히 표현할 수 있는 명칭으로 VMA - \"간단명칭\" 으로 명명하고 사용자가 명칭을 수정하고 싶으면 클릭해서 수정할 수 있도록 해주세요. 이기능은 클로드코드 입력창도 구현되어 있으니 참고해서 기능 생성해주세요",
+   "rule": "화면 ID 없는 작업 창 이름은 첫 프롬프트를 줄인 이름(VMA - 간단명칭)으로 붙이고 클릭해 고칠 수 있게 함",
+   "category": "input",
+   "scope": "tools/VibeManager/vma-title.js(고친 파일), workbench.js 탭 제목, orchestra.js 작업 목록 표시",
+   "check": "VMA 창 제목 설정 코드가 고정 문자열인지, 첫 프롬프트로 이름을 정하고 편집 처리기가 있는지 검색",
+   "fixedIn": "Claude Code 2026-12-03T19:10 tools/VibeManager/vma-title.js",
+   "status": "active"
+  },
+  {
+   "id": "R402",
+   "at": "2026-12-03 19:11",
+   "quote": "그리고 프롬프트 입력 시 CONSOLE 창에 표현되는 진행현황 과 결과에 대해서도 클로드코드의 표현방식을 그대로 따르고 싶은데 가능 할까요?",
+   "rule": "VM 작업 창 CONSOLE 은 Claude Code 화면 양식(진행 표시, 도구 호출, 결과, 답변)을 그대로 따름",
+   "category": "ui-look",
+   "scope": "tools/VibeManager/workbench.js(VMA, VMU CONSOLE), orchestra.js 대화 영역",
+   "check": "CONSOLE 렌더 함수가 Claude Code 스트림 이벤트 종류(tool_use, tool_result, text)별 양식을 갖는지 검색",
+   "fixedIn": "Claude Code 2026-12-03T19:11 tools/VibeManager/workbench.js / Claude Code 2026-12-03T19:25 tools/VibeManager/workbench.js / Claude Code 2026-12-03T19:37 tools/VibeManager/workbench.js, workbench.js",
+   "status": "active",
+   "also": [
+    "2026-12-03T19:11:55+09:00 첨부와 같이 클로드코드의 작업내역이 보이고 있습니다.",
+    "2026-12-03T19:25:33+09:00 VMA 창부터 Claude Code 방식으로 진행해주세요 VMA 창 이후 VM WORKBENCH 도 CLAUDE CODE 방식으로 변경하는 작업 진행해주세요.",
+    "2026-12-03T19:37:18+09:00 클로드코드의 답변양식 까지도 같이 반영되는 것일까요?"
+   ]
+  },
+  {
+   "id": "R403",
+   "at": "2026-12-03 19:44",
+   "quote": "VMA 에는 STATUS 의 필요성을 확인해주세요.  필요하면 유지하고 필요없으면 삭제해주세요.",
+   "rule": "작업 창마다 그 창 작업에 쓰지 않는 탭(STATUS, LOG)은 두지 않음",
+   "category": "ui-space",
+   "scope": "tools/VibeManager/workbench.js, extension.js, orch-dict.js(고친 파일), VMA, VMU, VMW, VMO 탭 정의",
+   "check": "창 모드별 탭 목록에서 화면 ID 가 필요한 탭이 화면 ID 없는 모드에 그려지는지 검색",
+   "fixedIn": "Claude Code 2026-12-03T19:44 workbench.js, tools/VibeManager/workbench.js, extension.js, orch-dict.js",
+   "status": "active",
+   "also": [
+    "2026-12-03T20:49:59+09:00 VMA 에는 LOG 도 필요 없어 보입니다. log 을 어떤때에 사용할까요?"
+   ]
+  },
+  {
+   "id": "R404",
+   "at": "2026-12-03 19:58",
+   "quote": "다른 메뉴는 VMA 이후에 그대로 배치해주세요",
+   "rule": "VM 창 목록은 VMO 메뉴, JARVIS, 사이드바, VM 아이콘 메뉴, 탭 이름 등 보이는 모든 곳에서 VMO, VMW, VMU, VMA 순서와 이름을 같게 쓰고 나머지 메뉴는 그 뒤에 둠",
+   "category": "ui-space",
+   "scope": "tools/VibeManager/orchestra.js(고친 파일), orch-jarvis.js, menu-view.js, package.json",
+   "check": "각 메뉴 정의 배열에서 VMO, VMW, VMU, VMA 항목 순서를 읽어 대조",
+   "fixedIn": "Claude Code 2026-12-03T19:58 orchestra.js / Claude Code 2026-12-03T20:04 orch-dict.js / Claude Code 2026-12-03T20:07 orch-consult.js, orch-vision.js",
+   "status": "active",
+   "also": [
+    "2026-12-03T19:58:43+09:00 VMO 의 메뉴 순서를 VMO, VMW, VMU, VMA 순서로 배치해주세요",
+    "2026-12-03T20:01:48+09:00 JARVIS 메뉴 순서도 같은 순서로 맞춰주세요",
+    "2026-12-03T20:04:07+09:00 사이드바 메뉴 순서도 같은 순서로 맞춰주세요 그리고 앞으로 VM 으로 명명하면 VMO, VMW, VMU, VMA 전체 입니다.",
+    "2026-12-03T20:07:38+09:00 VM 아이콘 메뉴 순서도 같은 순서로 맞춰주세요 나머지도 전체 맞춰주세요. VMU 의 TABPAGE명칭도 VM-SSP0005 에서 VMU-SSP0005 로 변경되어야 합니다."
+   ]
+  },
+  {
+   "id": "R405",
+   "at": "2026-12-03 20:25",
+   "quote": "VMA 의 FONT COLOR 가 맘에 들지 않네요. 초록색 계열은 보기 좋지 않네요.  FONT SIZE 도 클로드코드처럼 좀 더 줄이고 FONT COLOR 도 초록색 사용하지 마세요.",
+   "rule": "VM 웹뷰 글자색은 VS Code 테마 전경색을 쓰고 초록 계열 고정색을 쓰지 않으며 CONSOLE 글자 크기는 Claude Code 와 같게 씀",
+   "category": "ui-look",
+   "scope": "tools/VibeManager/workbench.js(고친 파일), orchestra.js, jobs.js, flow-panel.js, history.js CSS",
+   "check": "CSS color 값 중 초록 계열 고정 색상 코드 검색, var(--vscode-foreground) 사용 여부 확인",
+   "fixedIn": "Claude Code 2026-12-03T20:25 tools/VibeManager/workbench.js / Claude Code 2026-12-03T20:40 tools/VibeManager/workbench.js",
+   "status": "active",
+   "also": [
+    "2026-12-03T20:40:32+09:00 font color 가 아직도 green 계열이네요. 이부분 theme 에 맞도록 변경해주세요. 기본적으로 black theme 에는 whte 를 사용해주세요. 그리고 입력한 프롬프트가 scroll 되면 보이지 않습니다. 보이는 console 의 마지막 프롬프트는 항상 고정되어 보이도록 해주세요. bash 의 in/out edit 의 좌/우 에 box 내에"
+   ]
+  },
+  {
+   "id": "R406",
+   "at": "2026-12-03 20:30",
+   "quote": "BASH 의 IN/OUT 의 COLOR 처리 와 EDIT 의 경우 좌우 로 분활하고 COLOR 처리 하는 부분에 대한 적용. \n그리고 해당 CONSOLE MESSAGE 의 바로 위에 입력한 프롬프트가 상단에 고정되어 나오도록 하는것도 기능 추가해주세요.",
+   "rule": "CONSOLE 은 Bash 입출력과 Edit 변경 전후를 Claude Code 처럼 색과 좌우 상자로 나눠 보이고 마지막 입력 프롬프트를 출력 위에 고정함",
+   "category": "ui-look",
+   "scope": "tools/VibeManager/workbench.js(고친 파일) VMA, VMU CONSOLE, orchestra.js 대화 영역",
+   "check": "tool_use 종류 Bash, Edit 별 렌더 분기와 프롬프트 영역 position sticky 여부 검색. tools/VibeManager/_tmp_cc_patch.py 임시 파일 잔존 확인",
+   "fixedIn": "Claude Code 2026-12-03T20:30 tools/VibeManager/_tmp_cc_patch.py, tools/VibeManager/workbench.js",
    "status": "active"
   }
  ],

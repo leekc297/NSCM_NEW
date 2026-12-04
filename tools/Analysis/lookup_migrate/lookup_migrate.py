@@ -50,6 +50,14 @@ def item_def():
     raise InputError('quick.json 에 chainId %s 업무 없음' % CHAIN_ID)
 
 
+def input_default(name):
+    """quick.json lookupmig jobInputs 의 default 값. 없으면 ''"""
+    for x in item_def().get('jobInputs', []):
+        if x.get('name') == name:
+            return x.get('default') or ''
+    return ''
+
+
 def unit_dir(unit):
     rel = item_def().get('inputsFile') or ''
     if '${id}' not in rel:
@@ -120,7 +128,8 @@ def load_spec(unit):
     f = os.path.join(unit_dir(unit), '_inputs.json')
     inp = json.load(io.open(f, encoding='utf-8-sig')) if os.path.exists(f) else {}
     types = split_list(inp.get('types'))
-    excl = split_list(inp.get('exclude'))
+    # 2026-12-03 VMO 20261201174708_SELF: 입력에 exclude 키가 없으면 quick.json lookupmig jobInputs exclude 의 default 를 씀. 빈 값으로 저장한 입력은 빈 목록 유지
+    excl = split_list(inp['exclude'] if 'exclude' in inp else input_default('exclude'))
     for t in types + excl:
         if not re.match(r'^[A-Za-z0-9_.\-]+$', t):
             raise InputError('LOOKUP_TYPE 값에 쓸 수 없는 글자: %s' % t)
@@ -278,6 +287,14 @@ def head(sp, n, title, lines):
     return '\n'.join(a)
 
 
+def reply_lines(sp, keys):
+    """2026-12-03 VMO 20261201175303_SELF: 회신 저장 형식(열 이름, 파일 이름 키)과 회신 폴더 1줄씩. reply 가 읽는 COLS, RE_NAME, '회신' 폴더와 같음"""
+    fmt = ', '.join('[%s] %s(%s)' % (k, '%s_%s.csv' % (sp['unit'], k), ' '.join(COLS[k])) for k in keys)
+    rel = os.path.relpath(os.path.join(sp['dir'], '회신'), ROOT).replace(os.sep, '/')
+    return ['회신 저장 : 결과마다 파일 1개, 파일 이름에 키 포함, 열 이름 줄 포함(%s). 형식 = html, csv, tsv, txt, xlsx 중 하나' % fmt,
+            '회신 폴더 : %s (결과 비교 = python lookup_migrate.py reply --module %s)' % (rel, sp['unit'])]
+
+
 def gen(unit):
     sp = load_spec(unit)
     S = statements(sp)
@@ -305,13 +322,15 @@ def gen(unit):
         '       VALID_YN 대문자. 상세 VALID_YN 빈 값 → \'/\'. 일시 = 초 단위. 작은따옴표 두 번, & ? : 줄바꿈 탭 → CHR()',
         'MERGE 동작 : 키가 있으면 키 외 전 열 UPDATE, 없으면 INSERT. Oracle 에만 있는 행은 지우지 않음',
         '조건 값 : MSSQL 은 대소문자를 가리지 않고 Oracle 은 가림. 1/3/4 파일(Oracle)도 같은 조건을 쓰므로 값은 데이터와 같은 대소문자로 씀',
-        'IF_STOCK_CHECK 를 상세 제외에 두는 이유 : SEGMENT5(일자)가 키라서 MERGE 하면 일자 다른 행이 하나 더 생김(2026-11-25 SSP 로컬 시험 123묶음 중 14묶음)'])
+        'IF_STOCK_CHECK 를 상세 제외에 두는 이유 : SEGMENT5(일자)가 키라서 MERGE 하면 일자 다른 행이 하나 더 생김(2026-11-25 SSP 로컬 시험 123묶음 중 14묶음)']
+        + reply_lines(sp, ['M1', 'M3']))
       + block('M1', '건수 확인(MSSQL) : [M2] 결과 행 수 = MASTER_CNT + DETAIL_CNT', [], S['M1']) + '\n'
       + block('M3', '유형별 상세 건수(MSSQL) : Oracle 실행 뒤 3/4 파일 [O2] 결과와 비교', [], S['M3']) + '\n'
       + block('M2', 'Oracle MERGE INTO 문장 생성(조회 문장. MSSQL 데이터는 바뀌지 않음)', [], S['M2']))
     w(3, '확인_ORACLE', head(sp, 3, 'Oracle(클라우드 QA) 확인 쿼리 · 조회 문장', [
         '순서 : [O1] 실행 전 건수 기록 → 2/4 파일 [M2] 결과(MERGE 문장) 실행 → [O1] · [O2] · [O3] 다시 실행 → 맞으면 COMMIT',
-        'DBeaver 자동 커밋이 켜져 있으면 MERGE 문장마다 바로 반영됨. 확인 뒤 반영하려면 수동 커밋으로 바꾸고 실행'])
+        'DBeaver 자동 커밋이 켜져 있으면 MERGE 문장마다 바로 반영됨. 확인 뒤 반영하려면 수동 커밋으로 바꾸고 실행']
+        + reply_lines(sp, ['O1', 'O2', 'O3']))
       + block('O1', '대상 건수', ['확인 : MERGE 뒤 MASTER_CNT ≥ 2/4 파일 [M1] MASTER_CNT, DETAIL_CNT ≥ [M1] DETAIL_CNT. Oracle 에만 있는 행은 지우지 않으므로 같거나 많음'], S['O1']) + '\n'
       + block('O2', '유형별 상세 건수', ['확인 : 2/4 파일 [M3] 와 유형별 비교. MSSQL 에 있는 유형은 DETAIL_CNT 가 같거나 많음'], S['O2']) + '\n'
       + block('O3', '상세 VALID_YN 값', ['확인 : Y, N, / 만 나옴(소문자 y 없음)'], S['O3']) + '\n'

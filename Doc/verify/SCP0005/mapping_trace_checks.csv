@@ -32,7 +32,7 @@ txtFromCountry/txtFromCity + btnFromSrch,FE 대조표,G5,G5|COND:txtFromCity,PAS
 txtFromCountry/txtFromCity + btnFromSrch,FE 대조표,G5,G5|BTN:btnFromSrch,PASS
 txtFromCountry/txtFromCity + btnFromSrch,FE 대조표,M4,M4|COND:txtFromCountry,PASS
 txtFromCountry/txtFromCity + btnFromSrch,FE 대조표,M4,M4|COND:txtFromCity,PASS
-txtFromCountry/txtFromCity + btnFromSrch,FE 대조표,M4,M4|BTN:btnFromSrch,PASS
+txtFromCountry/txtFromCity + btnFromSrch,FE 대조표,M4,M4|BTN:btnFromSrch,ERROR
 txtFromCountry/txtFromCity + btnFromSrch,FE 대조표,A1,A1|ROW:txtFromCountry/txtFromCity + btnFromSrch,PASS
 txtFromCountry/txtFromCity + btnFromSrch,FE 대조표,J2,J2|SCREEN,PASS
 txtToCountry/txtToCity + btnToSrch,FE 대조표,X-LOC,X-LOC|ROW:txtToCountry/txtToCity + btnToSrch,PASS
@@ -52,7 +52,7 @@ txtToCountry/txtToCity + btnToSrch,FE 대조표,G5,G5|COND:txtToCity,PASS
 txtToCountry/txtToCity + btnToSrch,FE 대조표,G5,G5|BTN:btnToSrch,PASS
 txtToCountry/txtToCity + btnToSrch,FE 대조표,M4,M4|COND:txtToCountry,PASS
 txtToCountry/txtToCity + btnToSrch,FE 대조표,M4,M4|COND:txtToCity,PASS
-txtToCountry/txtToCity + btnToSrch,FE 대조표,M4,M4|BTN:btnToSrch,PASS
+txtToCountry/txtToCity + btnToSrch,FE 대조표,M4,M4|BTN:btnToSrch,ERROR
 txtToCountry/txtToCity + btnToSrch,FE 대조표,A1,A1|ROW:txtToCountry/txtToCity + btnToSrch,PASS
 txtToCountry/txtToCity + btnToSrch,FE 대조표,J2,J2|SCREEN,PASS
 dead 콤보(Division/Site/BodType/dtFromCountry/dtToCountry/dtYe,FE 대조표,X-REASON,X-REASON|ROW:dead 콤보(Division/Site/BodType/dtFromCountry/dtToCountry/dtYe,PASS
@@ -2182,7 +2182,7 @@ ACT:SCP0005_DistributionRoute.btnFromSrch_Click,AS-IS 액션,G5,G5|COND:txtFromC
 ACT:SCP0005_DistributionRoute.btnFromSrch_Click,AS-IS 액션,G5,G5|BTN:btnFromSrch,PASS
 ACT:SCP0005_DistributionRoute.btnFromSrch_Click,AS-IS 액션,M4,M4|COND:txtFromCountry,PASS
 ACT:SCP0005_DistributionRoute.btnFromSrch_Click,AS-IS 액션,M4,M4|COND:txtFromCity,PASS
-ACT:SCP0005_DistributionRoute.btnFromSrch_Click,AS-IS 액션,M4,M4|BTN:btnFromSrch,PASS
+ACT:SCP0005_DistributionRoute.btnFromSrch_Click,AS-IS 액션,M4,M4|BTN:btnFromSrch,ERROR
 ACT:SCP0005_DistributionRoute.btnFromSrch_Click,AS-IS 액션,K4,K4|SCREEN,ERROR
 ACT:SCP0005_DistributionRoute.btnFromSrch_Click,AS-IS 액션,J2,J2|SCREEN,PASS
 ACT:SCP0005_DistributionRoute.btnFromSrch_Click:340:1,AS-IS 액션,H6,H6|COND:txtFromCountry,FAIL
@@ -2236,7 +2236,7 @@ ACT:SCP0005_DistributionRoute.btnToSrch_Click,AS-IS 액션,G5,G5|COND:txtToCity,
 ACT:SCP0005_DistributionRoute.btnToSrch_Click,AS-IS 액션,G5,G5|BTN:btnToSrch,PASS
 ACT:SCP0005_DistributionRoute.btnToSrch_Click,AS-IS 액션,M4,M4|COND:txtToCountry,PASS
 ACT:SCP0005_DistributionRoute.btnToSrch_Click,AS-IS 액션,M4,M4|COND:txtToCity,PASS
-ACT:SCP0005_DistributionRoute.btnToSrch_Click,AS-IS 액션,M4,M4|BTN:btnToSrch,PASS
+ACT:SCP0005_DistributionRoute.btnToSrch_Click,AS-IS 액션,M4,M4|BTN:btnToSrch,ERROR
 ACT:SCP0005_DistributionRoute.btnToSrch_Click,AS-IS 액션,K4,K4|SCREEN,ERROR
 ACT:SCP0005_DistributionRoute.btnToSrch_Click,AS-IS 액션,J2,J2|SCREEN,PASS
 ACT:SCP0005_DistributionRoute.btnToSrch_Click:358:1,AS-IS 액션,H6,H6|COND:txtToCountry,FAIL
@@ -2734,11 +2734,11 @@ ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick,AS-IS 액션,G5,G5|POPUP:S
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick,AS-IS 액션,M4,M4|COL:ROUTE_ID,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick,AS-IS 액션,M4,M4|COL:FROM_CITY_NAME,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick,AS-IS 액션,M4,M4|COL:FROM_COUNTRY,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick,AS-IS 액션,M4,M4|COL:FROM_CITY,PASS
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick,AS-IS 액션,M4,M4|COL:FROM_CITY,ERROR
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick,AS-IS 액션,M4,M4|COL:TO_CITY_NAME,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick,AS-IS 액션,M4,M4|COL:TO_COUNTRY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick,AS-IS 액션,M4,M4|COL:TO_CITY,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick,AS-IS 액션,M4,M4|POPUP:SCP0005_DistributionRoutePopup,ERROR
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick,AS-IS 액션,M4,M4|POPUP:SCP0005_DistributionRoutePopup,REVIEW
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1090:1,AS-IS 액션,H6,H6|ENTRY:SCP0005_DistributionRoute.spdMain_CellDoubleClick,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1090:1,AS-IS 액션,G5,G5|ENTRY:SCP0005_DistributionRoute.spdMain_CellDoubleClick,NA
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1090:1,AS-IS 액션,M4,M4|ENTRY:SCP0005_DistributionRoute.spdMain_CellDoubleClick,ERROR
@@ -2756,7 +2756,7 @@ ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1095:4,AS-IS 액션,H6,H6|
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1095:4,AS-IS 액션,G5,G5|COL:ROUTE_ID,NA
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1095:4,AS-IS 액션,G5,G5|POPUP:SCP0005_DistributionRoutePopup,NA
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1095:4,AS-IS 액션,M4,M4|COL:ROUTE_ID,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1095:4,AS-IS 액션,M4,M4|POPUP:SCP0005_DistributionRoutePopup,ERROR
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1095:4,AS-IS 액션,M4,M4|POPUP:SCP0005_DistributionRoutePopup,REVIEW
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1097:5,AS-IS 액션,H6,H6|COL:ROUTE_ID,ERROR
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1097:5,AS-IS 액션,G5,G5|COL:ROUTE_ID,NA
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1097:5,AS-IS 액션,M4,M4|COL:ROUTE_ID,PASS
@@ -2787,43 +2787,43 @@ ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1107:10,AS-IS 액션,G5,G5
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1107:10,AS-IS 액션,M4,M4|ENTRY:SCP0005_DistributionRoute.spdMain_CellDoubleClick,ERROR
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1112:11,AS-IS 액션,H6,H6|COL:FROM_CITY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1112:11,AS-IS 액션,G5,G5|COL:FROM_CITY,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1112:11,AS-IS 액션,M4,M4|COL:FROM_CITY,PASS
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1112:11,AS-IS 액션,M4,M4|COL:FROM_CITY,ERROR
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1118:12,AS-IS 액션,H6,H6|COL:FROM_COUNTRY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1118:12,AS-IS 액션,H6,H6|COL:FROM_CITY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1118:12,AS-IS 액션,G5,G5|COL:FROM_COUNTRY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1118:12,AS-IS 액션,G5,G5|COL:FROM_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1118:12,AS-IS 액션,M4,M4|COL:FROM_COUNTRY,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1118:12,AS-IS 액션,M4,M4|COL:FROM_CITY,PASS
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1118:12,AS-IS 액션,M4,M4|COL:FROM_CITY,ERROR
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1119:13,AS-IS 액션,H6,H6|COL:FROM_COUNTRY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1119:13,AS-IS 액션,H6,H6|COL:FROM_CITY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1119:13,AS-IS 액션,G5,G5|COL:FROM_COUNTRY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1119:13,AS-IS 액션,G5,G5|COL:FROM_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1119:13,AS-IS 액션,M4,M4|COL:FROM_COUNTRY,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1119:13,AS-IS 액션,M4,M4|COL:FROM_CITY,PASS
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1119:13,AS-IS 액션,M4,M4|COL:FROM_CITY,ERROR
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1120:14,AS-IS 액션,H6,H6|COL:FROM_COUNTRY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1120:14,AS-IS 액션,H6,H6|COL:FROM_CITY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1120:14,AS-IS 액션,G5,G5|COL:FROM_COUNTRY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1120:14,AS-IS 액션,G5,G5|COL:FROM_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1120:14,AS-IS 액션,M4,M4|COL:FROM_COUNTRY,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1120:14,AS-IS 액션,M4,M4|COL:FROM_CITY,PASS
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1120:14,AS-IS 액션,M4,M4|COL:FROM_CITY,ERROR
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1121:15,AS-IS 액션,H6,H6|COL:FROM_COUNTRY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1121:15,AS-IS 액션,H6,H6|COL:FROM_CITY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1121:15,AS-IS 액션,G5,G5|COL:FROM_COUNTRY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1121:15,AS-IS 액션,G5,G5|COL:FROM_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1121:15,AS-IS 액션,M4,M4|COL:FROM_COUNTRY,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1121:15,AS-IS 액션,M4,M4|COL:FROM_CITY,PASS
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1121:15,AS-IS 액션,M4,M4|COL:FROM_CITY,ERROR
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1123:16,AS-IS 액션,H6,H6|COL:FROM_COUNTRY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1123:16,AS-IS 액션,H6,H6|COL:FROM_CITY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1123:16,AS-IS 액션,G5,G5|COL:FROM_COUNTRY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1123:16,AS-IS 액션,G5,G5|COL:FROM_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1123:16,AS-IS 액션,M4,M4|COL:FROM_COUNTRY,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1123:16,AS-IS 액션,M4,M4|COL:FROM_CITY,PASS
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1123:16,AS-IS 액션,M4,M4|COL:FROM_CITY,ERROR
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1124:17,AS-IS 액션,H6,H6|COL:FROM_COUNTRY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1124:17,AS-IS 액션,H6,H6|COL:FROM_CITY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1124:17,AS-IS 액션,G5,G5|COL:FROM_COUNTRY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1124:17,AS-IS 액션,G5,G5|COL:FROM_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1124:17,AS-IS 액션,M4,M4|COL:FROM_COUNTRY,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1124:17,AS-IS 액션,M4,M4|COL:FROM_CITY,PASS
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1124:17,AS-IS 액션,M4,M4|COL:FROM_CITY,ERROR
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1125:18,AS-IS 액션,H6,H6|COL:FROM_CITY_NAME,NA
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1125:18,AS-IS 액션,H6,H6|COL:FROM_COUNTRY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1125:18,AS-IS 액션,H6,H6|COL:FROM_CITY,FAIL
@@ -2832,13 +2832,13 @@ ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1125:18,AS-IS 액션,G5,G5
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1125:18,AS-IS 액션,G5,G5|COL:FROM_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1125:18,AS-IS 액션,M4,M4|COL:FROM_CITY_NAME,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1125:18,AS-IS 액션,M4,M4|COL:FROM_COUNTRY,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1125:18,AS-IS 액션,M4,M4|COL:FROM_CITY,PASS
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1125:18,AS-IS 액션,M4,M4|COL:FROM_CITY,ERROR
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1126:19,AS-IS 액션,H6,H6|COL:FROM_COUNTRY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1126:19,AS-IS 액션,H6,H6|COL:FROM_CITY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1126:19,AS-IS 액션,G5,G5|COL:FROM_COUNTRY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1126:19,AS-IS 액션,G5,G5|COL:FROM_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1126:19,AS-IS 액션,M4,M4|COL:FROM_COUNTRY,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1126:19,AS-IS 액션,M4,M4|COL:FROM_CITY,PASS
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1126:19,AS-IS 액션,M4,M4|COL:FROM_CITY,ERROR
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1127:20,AS-IS 액션,H6,H6|COL:FROM_COUNTRY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1127:20,AS-IS 액션,H6,H6|COL:FROM_CITY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1127:20,AS-IS 액션,H6,H6|COL:TO_CITY,FAIL
@@ -2846,14 +2846,14 @@ ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1127:20,AS-IS 액션,G5,G5
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1127:20,AS-IS 액션,G5,G5|COL:FROM_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1127:20,AS-IS 액션,G5,G5|COL:TO_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1127:20,AS-IS 액션,M4,M4|COL:FROM_COUNTRY,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1127:20,AS-IS 액션,M4,M4|COL:FROM_CITY,PASS
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1127:20,AS-IS 액션,M4,M4|COL:FROM_CITY,ERROR
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1127:20,AS-IS 액션,M4,M4|COL:TO_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1129:21,AS-IS 액션,H6,H6|COL:FROM_COUNTRY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1129:21,AS-IS 액션,H6,H6|COL:FROM_CITY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1129:21,AS-IS 액션,G5,G5|COL:FROM_COUNTRY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1129:21,AS-IS 액션,G5,G5|COL:FROM_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1129:21,AS-IS 액션,M4,M4|COL:FROM_COUNTRY,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1129:21,AS-IS 액션,M4,M4|COL:FROM_CITY,PASS
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1129:21,AS-IS 액션,M4,M4|COL:FROM_CITY,ERROR
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1129:21,AS-IS 액션,M4,M4|COL:TO_COUNTRY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1130:22,AS-IS 액션,H6,H6|COL:FROM_COUNTRY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1130:22,AS-IS 액션,H6,H6|COL:FROM_CITY,FAIL
@@ -2862,7 +2862,7 @@ ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1130:22,AS-IS 액션,G5,G5
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1130:22,AS-IS 액션,G5,G5|COL:FROM_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1130:22,AS-IS 액션,G5,G5|COL:TO_CITY_NAME,NA
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1130:22,AS-IS 액션,M4,M4|COL:FROM_COUNTRY,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1130:22,AS-IS 액션,M4,M4|COL:FROM_CITY,PASS
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1130:22,AS-IS 액션,M4,M4|COL:FROM_CITY,ERROR
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1130:22,AS-IS 액션,M4,M4|COL:TO_CITY_NAME,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1131:23,AS-IS 액션,H6,H6|COL:FROM_COUNTRY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1131:23,AS-IS 액션,H6,H6|COL:FROM_CITY,FAIL
@@ -2871,27 +2871,27 @@ ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1131:23,AS-IS 액션,G5,G5
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1131:23,AS-IS 액션,G5,G5|COL:FROM_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1131:23,AS-IS 액션,G5,G5|COL:TO_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1131:23,AS-IS 액션,M4,M4|COL:FROM_COUNTRY,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1131:23,AS-IS 액션,M4,M4|COL:FROM_CITY,PASS
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1131:23,AS-IS 액션,M4,M4|COL:FROM_CITY,ERROR
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1131:23,AS-IS 액션,M4,M4|COL:TO_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1134:24,AS-IS 액션,H6,H6|COL:FROM_COUNTRY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1134:24,AS-IS 액션,H6,H6|COL:FROM_CITY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1134:24,AS-IS 액션,G5,G5|COL:FROM_COUNTRY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1134:24,AS-IS 액션,G5,G5|COL:FROM_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1134:24,AS-IS 액션,M4,M4|COL:FROM_COUNTRY,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1134:24,AS-IS 액션,M4,M4|COL:FROM_CITY,PASS
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1134:24,AS-IS 액션,M4,M4|COL:FROM_CITY,ERROR
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1135:25,AS-IS 액션,H6,H6|COL:FROM_COUNTRY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1135:25,AS-IS 액션,H6,H6|COL:FROM_CITY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1135:25,AS-IS 액션,G5,G5|COL:FROM_COUNTRY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1135:25,AS-IS 액션,G5,G5|COL:FROM_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1135:25,AS-IS 액션,M4,M4|COL:FROM_COUNTRY,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1135:25,AS-IS 액션,M4,M4|COL:FROM_CITY,PASS
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1135:25,AS-IS 액션,M4,M4|COL:FROM_CITY,ERROR
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1135:25,AS-IS 액션,G03-WIRE,G03-WIRE|SCREEN,NA
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1137:26,AS-IS 액션,H6,H6|COL:FROM_COUNTRY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1137:26,AS-IS 액션,H6,H6|COL:FROM_CITY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1137:26,AS-IS 액션,G5,G5|COL:FROM_COUNTRY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1137:26,AS-IS 액션,G5,G5|COL:FROM_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1137:26,AS-IS 액션,M4,M4|COL:FROM_COUNTRY,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1137:26,AS-IS 액션,M4,M4|COL:FROM_CITY,PASS
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1137:26,AS-IS 액션,M4,M4|COL:FROM_CITY,ERROR
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1138:27,AS-IS 액션,G5,G5|LEDGER:V-e20e9410,NA
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1138:27,AS-IS 액션,H6,H6|LEDGER:V-cca901cb,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1138:27,AS-IS 액션,H6,H6|COL:FROM_COUNTRY,FAIL
@@ -2899,13 +2899,13 @@ ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1138:27,AS-IS 액션,H6,H6
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1138:27,AS-IS 액션,G5,G5|COL:FROM_COUNTRY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1138:27,AS-IS 액션,G5,G5|COL:FROM_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1138:27,AS-IS 액션,M4,M4|COL:FROM_COUNTRY,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1138:27,AS-IS 액션,M4,M4|COL:FROM_CITY,PASS
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1138:27,AS-IS 액션,M4,M4|COL:FROM_CITY,ERROR
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1139:28,AS-IS 액션,H6,H6|COL:FROM_COUNTRY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1139:28,AS-IS 액션,H6,H6|COL:FROM_CITY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1139:28,AS-IS 액션,G5,G5|COL:FROM_COUNTRY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1139:28,AS-IS 액션,G5,G5|COL:FROM_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1139:28,AS-IS 액션,M4,M4|COL:FROM_COUNTRY,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1139:28,AS-IS 액션,M4,M4|COL:FROM_CITY,PASS
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1139:28,AS-IS 액션,M4,M4|COL:FROM_CITY,ERROR
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1139:28,AS-IS 액션,X-ROW,X-ROW|ENTRY:SCP0005_DistributionRoute.spdMain_CellDoubleClick,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1139:28,AS-IS 액션,A5,A5|COL:FROM_COUNTRY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1139:28,AS-IS 액션,A5,A5|COL:FROM_CITY,PASS
@@ -2916,31 +2916,31 @@ ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1140:29,AS-IS 액션,H6,H6
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1140:29,AS-IS 액션,G5,G5|COL:FROM_COUNTRY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1140:29,AS-IS 액션,G5,G5|COL:FROM_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1140:29,AS-IS 액션,M4,M4|COL:FROM_COUNTRY,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1140:29,AS-IS 액션,M4,M4|COL:FROM_CITY,PASS
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1140:29,AS-IS 액션,M4,M4|COL:FROM_CITY,ERROR
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1142:30,AS-IS 액션,H6,H6|COL:FROM_COUNTRY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1142:30,AS-IS 액션,H6,H6|COL:FROM_CITY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1142:30,AS-IS 액션,G5,G5|COL:FROM_COUNTRY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1142:30,AS-IS 액션,G5,G5|COL:FROM_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1142:30,AS-IS 액션,M4,M4|COL:FROM_COUNTRY,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1142:30,AS-IS 액션,M4,M4|COL:FROM_CITY,PASS
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1142:30,AS-IS 액션,M4,M4|COL:FROM_CITY,ERROR
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1143:31,AS-IS 액션,H6,H6|COL:FROM_COUNTRY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1143:31,AS-IS 액션,H6,H6|COL:FROM_CITY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1143:31,AS-IS 액션,G5,G5|COL:FROM_COUNTRY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1143:31,AS-IS 액션,G5,G5|COL:FROM_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1143:31,AS-IS 액션,M4,M4|COL:FROM_COUNTRY,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1143:31,AS-IS 액션,M4,M4|COL:FROM_CITY,PASS
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1143:31,AS-IS 액션,M4,M4|COL:FROM_CITY,ERROR
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1144:32,AS-IS 액션,H6,H6|COL:FROM_COUNTRY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1144:32,AS-IS 액션,H6,H6|COL:FROM_CITY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1144:32,AS-IS 액션,G5,G5|COL:FROM_COUNTRY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1144:32,AS-IS 액션,G5,G5|COL:FROM_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1144:32,AS-IS 액션,M4,M4|COL:FROM_COUNTRY,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1144:32,AS-IS 액션,M4,M4|COL:FROM_CITY,PASS
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1144:32,AS-IS 액션,M4,M4|COL:FROM_CITY,ERROR
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1145:33,AS-IS 액션,H6,H6|COL:FROM_COUNTRY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1145:33,AS-IS 액션,H6,H6|COL:FROM_CITY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1145:33,AS-IS 액션,G5,G5|COL:FROM_COUNTRY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1145:33,AS-IS 액션,G5,G5|COL:FROM_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1145:33,AS-IS 액션,M4,M4|COL:FROM_COUNTRY,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1145:33,AS-IS 액션,M4,M4|COL:FROM_CITY,PASS
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1145:33,AS-IS 액션,M4,M4|COL:FROM_CITY,ERROR
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1147:34,AS-IS 액션,H6,H6|COL:FROM_CITY_NAME,NA
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1147:34,AS-IS 액션,H6,H6|COL:FROM_COUNTRY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1147:34,AS-IS 액션,H6,H6|COL:FROM_CITY,FAIL
@@ -2949,19 +2949,19 @@ ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1147:34,AS-IS 액션,G5,G5
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1147:34,AS-IS 액션,G5,G5|COL:FROM_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1147:34,AS-IS 액션,M4,M4|COL:FROM_CITY_NAME,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1147:34,AS-IS 액션,M4,M4|COL:FROM_COUNTRY,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1147:34,AS-IS 액션,M4,M4|COL:FROM_CITY,PASS
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1147:34,AS-IS 액션,M4,M4|COL:FROM_CITY,ERROR
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1150:35,AS-IS 액션,H6,H6|COL:FROM_COUNTRY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1150:35,AS-IS 액션,H6,H6|COL:FROM_CITY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1150:35,AS-IS 액션,G5,G5|COL:FROM_COUNTRY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1150:35,AS-IS 액션,G5,G5|COL:FROM_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1150:35,AS-IS 액션,M4,M4|COL:FROM_COUNTRY,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1150:35,AS-IS 액션,M4,M4|COL:FROM_CITY,PASS
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1150:35,AS-IS 액션,M4,M4|COL:FROM_CITY,ERROR
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1152:36,AS-IS 액션,H6,H6|COL:FROM_COUNTRY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1152:36,AS-IS 액션,H6,H6|COL:FROM_CITY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1152:36,AS-IS 액션,G5,G5|COL:FROM_COUNTRY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1152:36,AS-IS 액션,G5,G5|COL:FROM_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1152:36,AS-IS 액션,M4,M4|COL:FROM_COUNTRY,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1152:36,AS-IS 액션,M4,M4|COL:FROM_CITY,PASS
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1152:36,AS-IS 액션,M4,M4|COL:FROM_CITY,ERROR
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1152:36,AS-IS 액션,C3,C3|COL:FROM_COUNTRY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1152:36,AS-IS 액션,C3,C3|COL:FROM_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1152:36,AS-IS 액션,X-ROW,X-ROW|ENTRY:SCP0005_DistributionRoute.spdMain_CellDoubleClick,FAIL
@@ -2970,7 +2970,7 @@ ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1153:37,AS-IS 액션,H6,H6
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1153:37,AS-IS 액션,G5,G5|COL:FROM_COUNTRY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1153:37,AS-IS 액션,G5,G5|COL:FROM_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1153:37,AS-IS 액션,M4,M4|COL:FROM_COUNTRY,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1153:37,AS-IS 액션,M4,M4|COL:FROM_CITY,PASS
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1153:37,AS-IS 액션,M4,M4|COL:FROM_CITY,ERROR
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1153:37,AS-IS 액션,C3,C3|COL:FROM_COUNTRY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1153:37,AS-IS 액션,C3,C3|COL:FROM_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1153:37,AS-IS 액션,X-ROW,X-ROW|ENTRY:SCP0005_DistributionRoute.spdMain_CellDoubleClick,FAIL
@@ -2982,7 +2982,7 @@ ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1154:38,AS-IS 액션,G5,G5
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1154:38,AS-IS 액션,G5,G5|COL:FROM_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1154:38,AS-IS 액션,M4,M4|COL:FROM_CITY_NAME,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1154:38,AS-IS 액션,M4,M4|COL:FROM_COUNTRY,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1154:38,AS-IS 액션,M4,M4|COL:FROM_CITY,PASS
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1154:38,AS-IS 액션,M4,M4|COL:FROM_CITY,ERROR
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1154:38,AS-IS 액션,C3,C3|COL:FROM_CITY_NAME,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1154:38,AS-IS 액션,C3,C3|COL:FROM_COUNTRY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1154:38,AS-IS 액션,C3,C3|COL:FROM_CITY,PASS
@@ -2994,14 +2994,14 @@ ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1156:39,AS-IS 액션,G5,G5
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1156:39,AS-IS 액션,G5,G5|COL:FROM_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1156:39,AS-IS 액션,G5,G5|COL:TO_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1156:39,AS-IS 액션,M4,M4|COL:FROM_COUNTRY,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1156:39,AS-IS 액션,M4,M4|COL:FROM_CITY,PASS
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1156:39,AS-IS 액션,M4,M4|COL:FROM_CITY,ERROR
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1156:39,AS-IS 액션,M4,M4|COL:TO_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1158:40,AS-IS 액션,H6,H6|COL:FROM_COUNTRY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1158:40,AS-IS 액션,H6,H6|COL:FROM_CITY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1158:40,AS-IS 액션,G5,G5|COL:FROM_COUNTRY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1158:40,AS-IS 액션,G5,G5|COL:FROM_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1158:40,AS-IS 액션,M4,M4|COL:FROM_COUNTRY,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1158:40,AS-IS 액션,M4,M4|COL:FROM_CITY,PASS
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1158:40,AS-IS 액션,M4,M4|COL:FROM_CITY,ERROR
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1158:40,AS-IS 액션,M4,M4|COL:TO_COUNTRY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1158:40,AS-IS 액션,C3,C3|COL:FROM_COUNTRY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1158:40,AS-IS 액션,C3,C3|COL:FROM_CITY,PASS
@@ -3014,7 +3014,7 @@ ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1159:41,AS-IS 액션,G5,G5
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1159:41,AS-IS 액션,G5,G5|COL:FROM_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1159:41,AS-IS 액션,G5,G5|COL:TO_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1159:41,AS-IS 액션,M4,M4|COL:FROM_COUNTRY,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1159:41,AS-IS 액션,M4,M4|COL:FROM_CITY,PASS
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1159:41,AS-IS 액션,M4,M4|COL:FROM_CITY,ERROR
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1159:41,AS-IS 액션,M4,M4|COL:TO_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1159:41,AS-IS 액션,C3,C3|COL:FROM_COUNTRY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1159:41,AS-IS 액션,C3,C3|COL:FROM_CITY,PASS
@@ -3027,7 +3027,7 @@ ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1160:42,AS-IS 액션,G5,G5
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1160:42,AS-IS 액션,G5,G5|COL:FROM_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1160:42,AS-IS 액션,G5,G5|COL:TO_CITY_NAME,NA
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1160:42,AS-IS 액션,M4,M4|COL:FROM_COUNTRY,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1160:42,AS-IS 액션,M4,M4|COL:FROM_CITY,PASS
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1160:42,AS-IS 액션,M4,M4|COL:FROM_CITY,ERROR
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1160:42,AS-IS 액션,M4,M4|COL:TO_CITY_NAME,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1160:42,AS-IS 액션,C3,C3|COL:FROM_COUNTRY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1160:42,AS-IS 액션,C3,C3|COL:FROM_CITY,PASS
@@ -3038,20 +3038,20 @@ ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1164:43,AS-IS 액션,H6,H6
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1164:43,AS-IS 액션,G5,G5|COL:FROM_COUNTRY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1164:43,AS-IS 액션,G5,G5|COL:FROM_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1164:43,AS-IS 액션,M4,M4|COL:FROM_COUNTRY,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1164:43,AS-IS 액션,M4,M4|COL:FROM_CITY,PASS
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1164:43,AS-IS 액션,M4,M4|COL:FROM_CITY,ERROR
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1164:43,AS-IS 액션,G03-WIRE,G03-WIRE|SCREEN,NA
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1165:44,AS-IS 액션,H6,H6|COL:FROM_COUNTRY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1165:44,AS-IS 액션,H6,H6|COL:FROM_CITY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1165:44,AS-IS 액션,G5,G5|COL:FROM_COUNTRY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1165:44,AS-IS 액션,G5,G5|COL:FROM_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1165:44,AS-IS 액션,M4,M4|COL:FROM_COUNTRY,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1165:44,AS-IS 액션,M4,M4|COL:FROM_CITY,PASS
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1165:44,AS-IS 액션,M4,M4|COL:FROM_CITY,ERROR
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1166:45,AS-IS 액션,H6,H6|COL:FROM_COUNTRY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1166:45,AS-IS 액션,H6,H6|COL:FROM_CITY,FAIL
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1166:45,AS-IS 액션,G5,G5|COL:FROM_COUNTRY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1166:45,AS-IS 액션,G5,G5|COL:FROM_CITY,PASS
 ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1166:45,AS-IS 액션,M4,M4|COL:FROM_COUNTRY,PASS
-ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1166:45,AS-IS 액션,M4,M4|COL:FROM_CITY,PASS
+ACT:SCP0005_DistributionRoute.spdMain_CellDoubleClick:1166:45,AS-IS 액션,M4,M4|COL:FROM_CITY,ERROR
 ACT:SCP0005_DistributionRoutePopup..ctor,AS-IS 액션,G03-WIRE,G03-WIRE|SCREEN,NA
 ACT:SCP0005_DistributionRoutePopup..ctor,AS-IS 액션,M3,M3|POPUP:SCP0005_DistributionRoutePopup,FAIL
 ACT:SCP0005_DistributionRoutePopup..ctor:95:1,AS-IS 액션,G03-WIRE,G03-WIRE|SCREEN,NA

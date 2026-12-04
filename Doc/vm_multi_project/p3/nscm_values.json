@@ -11,6 +11,7 @@
   "dbTable.SCM_ADM_MSG_M": "SCM_ADM_MSG_M",
   "dbTable.SCM_ADM_PROC_M": "SCM_ADM_PROC_M",
   "dbTable.SHEET_COLUMNS": "SHEET_COLUMNS",
+  "dbTable.SCM_COM_SQL_LOG": "SCM_COM_SQL_LOG",
   "feRoot": "nscm-fe",
   "repoRoot.win": "C:\\Projects\\NSCM",
   "screen.DMF0003": "DMF0003",
@@ -175,6 +176,15 @@
   "term.measureKo": "메저",
   "term.monthFormat": "YYYY.MM",
   "term.popupBtnOrder": "OK → CLOSE",
-  "term.search_cond": "search_cond"
+  "term.search_cond": "search_cond",
+  "docDir.testResult": "Doc/테스트결과서",
+  "docDir.screenDesign": "Doc/화면설계서",
+  "docDir.screenAnalysis": "Doc/화면분석서",
+  "docDir.unitTest": "Doc/단위테스트",
+  "feFile.asisMapping": "__asis-mapping__",
+  "repo.NSCM_NEW": "NSCM_NEW",
+  "session.vm_dmf0082": "vm-dmf0082",
+  "account.leekc297": "leekc297",
+  "term.cloudMigration": "클라우드 이관"
  }
 }

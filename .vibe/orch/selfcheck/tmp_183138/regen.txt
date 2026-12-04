@@ -1,0 +1,1 @@
+[lockfacts_regen] 1화면 · 실패 0 · 행 수 차이 0 · 바뀐 칸 0 {} · UNKNOWN 0 → 0 · RAW 규칙 1 → 0 · RAW 원자 1 → 0 · 근사 범위 0 → 0 · 칸 미해석 0 → 0 → .vibe\orch\selfcheck\tmp_183138\regen.json

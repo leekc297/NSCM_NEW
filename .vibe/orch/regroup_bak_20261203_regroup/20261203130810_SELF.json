@@ -1,0 +1,29 @@
+{
+  "id": "20261203130810_SELF",
+  "at": "2026-12-03T13:08:10+09:00",
+  "ms": 1796270890873,
+  "source": "self",
+  "status": "pending",
+  "sig": "readme 도구 등록부 표 생성기가 cond_plan.py 행을 다시 쓰는지 확인",
+  "title": "README 도구 등록부 표 생성기가 cond_plan.py 행을 다시 쓰는지 확인",
+  "evidence": "tools/Harness/README.md:323 표가 '체인 facts', '다른 도구가 사용: ...' 같은 자동 형식으로 적혀 있음. 생성기 존재 미확인",
+  "targets": [
+    "tools/Harness/README.md 등록부 생성 스크립트(미확인)"
+  ],
+  "before_after": "전: 생성기가 run_verify 연결 표기 없이 행을 다시 쓸 수 있음(미확인). 후: 생성기가 run_verify facts 단계 연결을 표기함",
+  "verify": "생성기 실행 뒤 grep -n 'cond_plan.py' tools/Harness/README.md 에 run_verify 표기 유지. 반영 전 미측정",
+  "rollback": "생성 스크립트 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202084455_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796288491888,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

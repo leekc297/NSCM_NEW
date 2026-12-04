@@ -1,0 +1,162 @@
+{
+  "id": "20261203110743_SELF",
+  "at": "2026-12-03T11:07:43+09:00",
+  "ms": 1796263663779,
+  "source": "self",
+  "status": "applied",
+  "sig": "inherit_format.md n절 tobe_rule_registry.csv 늘어난 n행 출처 미확인 문구 갱신",
+  "title": "inherit_format.md 7절 tobe_rule_registry.csv 늘어난 1행 출처 미확인 문구 갱신",
+  "evidence": "Doc/vm_multi_project/p3/inherit_format.md 106행 '늘어난 1행의 출처는 미확인'. 2026-12-03 10:36 집합 차이 = HR045(part 3 rules_hooks.csv, PROJECT)",
+  "targets": [
+    "Doc/vm_multi_project/p3/inherit_format.md"
+  ],
+  "before_after": "'늘어난 1행의 출처는 미확인' → '늘어난 1행 = HR045(부분표 3 파일 단위 행, PROJECT). 원문 rule_id 357행과 별개라 유지'",
+  "verify": "grep -n '출처는 미확인' Doc/vm_multi_project/p3/inherit_format.md: 지금 106행 1건 → 반영 뒤 tobe_rule_registry 줄 0건",
+  "rollback": "inherit_format.md 이전 판 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 프로젝트 도입(멀티 프로젝트) → 지금 BATCH JOB B20261203_045209 에 더함"
+    },
+    {
+      "at": "2026-12-03T19:21:47+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T19:23:17+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 69개 파일 통과, 시험 194/194개 파일 통과(PASS 4629, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:17:59), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1921"
+    },
+    {
+      "at": "2026-12-03T19:23:23+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T19:23:52+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 대상 파일에 개선안 변경이 이미 들어가 있어 고치지 않음. 문구는 before_after 와 다르지만('늘어난 1행은 part 3 HR045 파일 단위 행 ... 행 분류는 part 2 357행만 씀') 출처 HR045 와 357행 기준 유지 내용이 들어가 있음. 누가 언제 넣었는지는 미확인. 걸린 시간: 1분 미만, 오래 걸린 단계 없음). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-03T19:23:53+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T19:23:53+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. grep -c '출처는 미확인' Doc/vm_multi_project/p3/inherit_format.md → 0 (2026-12-03 19:23:39). 반영 전 0건 → 반영 뒤 0건(편집 안 함). 개선안 evidence 의 '106행 1건'은 지금 파일에 없고 108행에 HR045 출처 문구가 들어가 있음. git status = M(커밋되지 않은 수정) · 변경 6개 파일 · 대상 목록 밖 변경 5개: Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/sp-cursor-name-response-key.md, Doc/vm_multi_project/p3/tpl_draft/manifest_tpl.json, Doc/vm_multi_project/p3/tpl_draft/replace_report.csv, Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/improve_discover_ignore.csv, Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/vmo_work_areas.csv",
+      "log": ".vibe\\logs\\2026-12-03T19-23-24_20261203110743SELF_claude_orch.log",
+      "sec": 24,
+      "costUsd": 0.42841260000000003,
+      "files": [
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/sp-cursor-name-response-key.md",
+        "Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py",
+        "Doc/vm_multi_project/p3/tpl_draft/manifest_tpl.json",
+        "Doc/vm_multi_project/p3/tpl_draft/replace_report.csv",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/improve_discover_ignore.csv",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/vmo_work_areas.csv"
+      ]
+    },
+    {
+      "at": "2026-12-03T19:33:08+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_wb_ccview.js 실패: exit 1 · PASS 21 · FAIL 3 · FAIL 프롬프트 상자(.ccu) = 문맥 머리 뗀 본문, 원문은 title [화면 ID 없음 · VMA] : VMA 이름을 바꿔주세요 / FAIL 답변 글 = 타임라인 항목(마크다운)  / FAIL consoleStyle board = 종전 단계 카드, 타임라인 없음, 생각 줄 표시 안 함  / SOME FAIL · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 3건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-03T19:35:42+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T19:39:15+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 69개 파일 통과, 시험 195/195개 파일 통과(PASS 4653, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 백업 태그 20261203_self1935"
+    },
+    {
+      "at": "2026-12-03T19:39:19+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T19:39:53+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 개선안 내용이 108행에 이미 들어가 있어 편집하지 않음. 문구는 before_after 와 다르지만 출처 HR045(부분표 3 파일 단위 행)와 행 분류에 357행만 쓴다는 유지 근거를 같이 담음. git diff --stat 은 실행 승인이 나지 않아 언제 바뀐 내용인지 미확인). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-03T19:39:53+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T19:39:53+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 19:39 grep -c '출처는 미확인' Doc/vm_multi_project/p3/inherit_format.md 출력 0. 반영 전 → 반영 뒤 = 이번 실행 전에 이미 0건(파일 편집 안 함) → 0건. Grep 결과 tobe_rule_registry 줄 53, 97, 108행 3건이고 '미확인' 문구 없음 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-03T19-39-20_20261203110743SELF_claude_orch.log",
+      "sec": 29,
+      "costUsd": 0.4701612,
+      "files": [
+        "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv"
+      ]
+    },
+    {
+      "at": "2026-12-03T19:55:17+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 69개 파일 통과, 시험 195/195개 파일 통과(PASS 4681, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 2회 다시 잼"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202213330_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796294134124,
+  "autoFp": "3fbb9571f5",
+  "applyStartMs": 1796294359683,
+  "aiEndMs": 1796294389403,
+  "verifyJudge": {
+    "at": "2026-12-03T19:39:53+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261203_self1935",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -c '출처는 미확인' Doc/vm_multi_project/p3/inherit_format.md 출력 0. 반영 전 기준값 106행 1건은 이번 실행 전에 이미 0건이라 재지 못함. tobe_rule_registry 줄은 108행이며 '늘어난 1행은 part 3 HR045 파일 단위 행(p0/asset_class.csv 560줄). 행 분류는 part 2 357행(PROJECT 239)만 씀'으로 적혀 있음"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-03 19:39 grep -c '출처는 미확인' Doc/vm_multi_project/p3/inherit_format.md 출력 0. 반영 전 → 반영 뒤 = 이번 실행 전에 이미 0건(파일 편집 안 함) → 0건. Grep 결과 tobe_rule_registry 줄 53, 97, 108행 3건이고 '미확인' 문구 없음",
+    "note": "개선안 내용이 108행에 이미 들어가 있어 편집하지 않음. 문구는 before_after 와 다르지만 출처 HR045(부분표 3 파일 단위 행)와 행 분류에 357행만 쓴다는 유지 근거를 같이 담음. git diff --stat 은 실행 승인이 나지 않아 언제 바뀐 내용인지 미확인"
+  },
+  "snap": "prop_20261203110743_SELF",
+  "earlyClosed": "2026-12-03T19:39:53+09:00",
+  "waveMax": 3,
+  "appliedMs": 1796294393327
+}

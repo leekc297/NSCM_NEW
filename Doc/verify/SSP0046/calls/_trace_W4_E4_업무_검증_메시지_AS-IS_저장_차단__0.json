@@ -7,9 +7,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 186,
-  "at": "2026-12-02T05:59:41.178Z",
-  "user": "minyonglee1",
+  "dur": 168,
+  "at": "2026-12-03T13:18:13.540Z",
+  "user": "bindy122678",
   "test": "W4 E4 업무 검증 메시지 = AS-IS(저장 차단)"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 186,
-  "at": "2026-12-02T05:59:41.181Z",
-  "user": "minyonglee1",
+  "dur": 173,
+  "at": "2026-12-03T13:18:13.544Z",
+  "user": "bindy122678",
   "test": "W4 E4 업무 검증 메시지 = AS-IS(저장 차단)"
  },
  {
@@ -33,9 +33,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"81\"}",
   "status": 200,
   "rows": 16,
-  "dur": 162,
-  "at": "2026-12-02T05:59:46.347Z",
-  "user": "minyonglee1",
+  "dur": 103,
+  "at": "2026-12-03T13:18:18.865Z",
+  "user": "bindy122678",
   "test": "W4 E4 업무 검증 메시지 = AS-IS(저장 차단)"
  },
  {
@@ -43,12 +43,12 @@
   "sheet": "spreadTitle",
   "btn": "SEARCH",
   "url": "http://127.0.0.1:5173/api/SSP0046/spreadTitle/SEARCH/call-proc",
-  "postData": "{\"startYyyymmdd\":\"20261202\",\"endYyyymmdd\":\"20270126\",\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\"}",
+  "postData": "{\"startYyyymmdd\":\"20261203\",\"endYyyymmdd\":\"20270127\",\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\"}",
   "status": 200,
   "rows": 84,
-  "dur": 252,
-  "at": "2026-12-02T05:59:46.356Z",
-  "user": "minyonglee1",
+  "dur": 103,
+  "at": "2026-12-03T13:18:18.867Z",
+  "user": "bindy122678",
   "test": "W4 E4 업무 검증 메시지 = AS-IS(저장 차단)"
  },
  {
@@ -56,12 +56,12 @@
   "sheet": "Pack Biz",
   "btn": "SEARCH",
   "url": "http://127.0.0.1:5173/api/SSP0046/Pack%20Biz/SEARCH/call-proc",
-  "postData": "{\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\",\"teamId\":\"ALL\",\"customer\":\"ALL\",\"scmSiteId\":\"ALL\",\"plantSiteId\":\"ALL\",\"projectCode\":\"\",\"itemId\":\"\",\"fromYyyymmdd\":\"20261202\",\"toYyyymmdd\":\"20270126\"}",
+  "postData": "{\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\",\"teamId\":\"ALL\",\"customer\":\"ALL\",\"scmSiteId\":\"ALL\",\"plantSiteId\":\"ALL\",\"projectCode\":\"\",\"itemId\":\"\",\"fromYyyymmdd\":\"20261203\",\"toYyyymmdd\":\"20270127\"}",
   "status": 200,
   "rows": 464,
-  "dur": 5674,
-  "at": "2026-12-02T05:59:51.925Z",
-  "user": "minyonglee1",
+  "dur": 2482,
+  "at": "2026-12-03T13:18:21.251Z",
+  "user": "bindy122678",
   "test": "W4 E4 업무 검증 메시지 = AS-IS(저장 차단)"
  }
 ]

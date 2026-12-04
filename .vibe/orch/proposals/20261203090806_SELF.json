@@ -1,31 +1,43 @@
 {
-  "id": "20261203090806_SELF",
-  "at": "2026-12-03T09:08:06+09:00",
-  "ms": 1796256486374,
-  "source": "self",
-  "status": "pending",
-  "sig": "종전 합집합 경로 생성자 n개 이상 대입 n건 이상 private 아닌 필드 에서 매개변수가 남은 값을 instunknown 으로 바꾸기",
-  "title": "종전 합집합 경로(생성자 2개 이상, 대입 2건 이상, private 아닌 필드)에서 매개변수가 남은 값을 InstUnknown 으로 바꾸기",
-  "evidence": "43df20fa 원문 2616줄 '남은 문제(고치지 않음)', tools/AsisFacts/README.md:55 '조건에 안 맞는 필드는 종전 합집합', Semantic.cs:536 은 T730 대상 필드만 Val.HasParam 분기",
-  "targets": [
-    "tools/AsisFacts/src/Semantic.cs",
-    "tools/AsisFacts/tests/trap/06.UIL/I/TrapInst.cs",
-    "tools/AsisFacts/verify/traptest.py"
-  ],
-  "before_after": "전: 조건 밖 필드는 모든 생성 지점 값 합집합에 생성 지점 메서드 매개변수가 그대로 남아 다른 메서드 매개변수로 이어짐. 후: 합집합 값에 매개변수가 있으면 InstUnknown 으로 둠",
-  "verify": "traptest.py RESULT PASS(TwoCtor 함정에 매개변수 인자 사례 추가). 재추출 전후 endpoint_usage.csv 를 (file, line, kind, status, key) 로 대조해 바뀐 행 수 확인. 지금 값: 자리표시자 어긋남 0행(2026-12-03 09:02), 리터럴 오해석 행 수는 반영 전 미측정",
-  "rollback": "Semantic.cs, TrapInst.cs, traptest.py 를 VMO 백업으로 되돌림",
-  "impact": "fix",
-  "level": "",
-  "levelWhy": "",
-  "incident": "",
-  "screen": "",
-  "history": [],
-  "self": true,
-  "check": "FU",
-  "selfKey": "FU|20261201183139_SELF",
-  "kind": "fix",
-  "autoWaitMs": 1796259339682,
-  "batchWait": "B20261203_045209",
-  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+ "id": "20261203090806_SELF",
+ "at": "2026-12-03T09:08:06+09:00",
+ "ms": 1796256486374,
+ "source": "self",
+ "status": "pending",
+ "sig": "종전 합집합 경로 생성자 n개 이상 대입 n건 이상 private 아닌 필드 에서 매개변수가 남은 값을 instunknown 으로 바꾸기",
+ "title": "종전 합집합 경로(생성자 2개 이상, 대입 2건 이상, private 아닌 필드)에서 매개변수가 남은 값을 InstUnknown 으로 바꾸기",
+ "evidence": "43df20fa 원문 2616줄 '남은 문제(고치지 않음)', tools/AsisFacts/README.md:55 '조건에 안 맞는 필드는 종전 합집합', Semantic.cs:536 은 T730 대상 필드만 Val.HasParam 분기",
+ "targets": [
+  "tools/AsisFacts/src/Semantic.cs",
+  "tools/AsisFacts/tests/trap/06.UIL/I/TrapInst.cs",
+  "tools/AsisFacts/verify/traptest.py"
+ ],
+ "before_after": "전: 조건 밖 필드는 모든 생성 지점 값 합집합에 생성 지점 메서드 매개변수가 그대로 남아 다른 메서드 매개변수로 이어짐. 후: 합집합 값에 매개변수가 있으면 InstUnknown 으로 둠",
+ "verify": "traptest.py RESULT PASS(TwoCtor 함정에 매개변수 인자 사례 추가). 재추출 전후 endpoint_usage.csv 를 (file, line, kind, status, key) 로 대조해 바뀐 행 수 확인. 지금 값: 자리표시자 어긋남 0행(2026-12-03 09:02), 리터럴 오해석 행 수는 반영 전 미측정",
+ "rollback": "Semantic.cs, TrapInst.cs, traptest.py 를 VMO 백업으로 되돌림",
+ "impact": "fix",
+ "level": "",
+ "levelWhy": "",
+ "incident": "",
+ "screen": "",
+ "history": [
+  {
+   "at": "2026-12-03 18:26:24",
+   "by": "사용자",
+   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
+  }
+ ],
+ "self": true,
+ "check": "FU",
+ "selfKey": "FU|20261201183139_SELF",
+ "kind": "fix",
+ "autoWaitMs": 1801473984264,
+ "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+ "park": {
+  "group": "보완",
+  "at": "2026-12-03 18:26:24",
+  "by": "사용자 지시 2026-12-03 재취합",
+  "from": "미룬 항목"
+ },
+ "autoTried": false
 }

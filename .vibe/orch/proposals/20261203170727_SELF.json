@@ -1,0 +1,41 @@
+{
+ "id": "20261203170727_SELF",
+ "at": "2026-12-03T17:07:27+09:00",
+ "ms": 1796285247944,
+ "source": "self",
+ "status": "pending",
+ "sig": "회신 해석 이상 줄 n건 제한에 n 행이 다 차서 n n 이상이 회신 글에서 빠짐",
+ "title": "회신 해석 이상 줄 15건 제한에 [1] 행이 다 차서 [2]~[9] 이상이 회신 글에서 빠짐",
+ "evidence": "tools/Analysis/verify_query/verify_query.py answer() 'a[\"bad\"][:15]'. [1] 이 최대 50행을 이상으로 냄",
+ "targets": [
+  "tools/Analysis/verify_query/verify_query.py"
+ ],
+ "before_after": "이상 줄을 코드별로 나눠 [1] 은 앞 5건 + 건수, 나머지 코드는 전부(또는 코드별 상한) 표시",
+ "verify": "selftest 에 [1] 이상 20줄 + [5] 이상 1줄 회신 케이스 추가, 회신 글에 [5] 줄 포함 확인. 반영 전 미측정",
+ "rollback": "answer() 원복",
+ "impact": "fix",
+ "level": "",
+ "levelWhy": "",
+ "incident": "",
+ "screen": "",
+ "history": [
+  {
+   "at": "2026-12-03 18:26:24",
+   "by": "사용자",
+   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
+  }
+ ],
+ "self": true,
+ "check": "FU",
+ "selfKey": "FU|20261201112950_SELF",
+ "kind": "fix",
+ "autoWaitMs": 1801473984264,
+ "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+ "park": {
+  "group": "보완",
+  "at": "2026-12-03 18:26:24",
+  "by": "사용자 지시 2026-12-03 재취합",
+  "from": "미룬 항목"
+ },
+ "autoTried": false
+}

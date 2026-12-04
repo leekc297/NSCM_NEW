@@ -1,0 +1,32 @@
+{
+  "id": "20261203152630_SELF",
+  "at": "2026-12-03T15:26:30+09:00",
+  "ms": 1796279190871,
+  "source": "self",
+  "status": "pending",
+  "sig": "nscm 값 없는 quick n행 분류 base tpl base",
+  "title": "NSCM 값 없는 quick 12행 분류 BASE-TPL → BASE",
+  "evidence": "make_rows_draft.py 15:21:55 quick 변수 0개 행 12. 행 글자는 메뉴 이름, S7.probe·S1.recondash·S2.probe 같은 작업 ID, tools/TobeFacts/tobefacts.json·harness.json·e2e.config.json·env.json·00_ENV.md·10_RULES_KEEP.md·.env.asis·asisfacts.json 경로뿐임. .env.asis 는 tools 아래 VM, 하네스 코드 281개 파일이 고정 이름으로 씀. 플랜 439줄은 기술 낱말 0곳이면 BASE 후보",
+  "targets": [
+    "Doc/vm_multi_project/p0/asset_class.csv",
+    "Doc/vm_multi_project/p3/layers/quick/rows_BASE-TPL.json",
+    "Doc/vm_multi_project/p3/layers/quick/rows_BASE.json",
+    "Doc/vm_multi_project/p3/tpl_draft/rows/make_rows_draft.py"
+  ],
+  "before_after": "Q050, Q051, Q053, Q057, Q074, Q075, Q076, Q077, Q091, Q092, Q093, Q095 class BASE-TPL → BASE, 계층 파일 행 이동, make_rows_draft.py EXPECT quick 25 → 13, 전체 120 → 108",
+  "verify": "python -u Doc/vm_multi_project/p3/tpl_draft/rows/make_rows_draft.py 지금 값 quick 변수 0개 행 12, 120/120. 기대 변수 0개 행 0, 108/108 일치. 계층 합치기 결과 = quick.json 원문 글자 일치(vibe_merge compare)",
+  "rollback": "asset_class.csv, layers/quick/*.json, make_rows_draft.py 이전 판 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202221533_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796288491888,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

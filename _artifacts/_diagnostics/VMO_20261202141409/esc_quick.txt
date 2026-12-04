@@ -1,0 +1,2 @@
+[selfcheck] quick · 8.4초 · PY_COMPILE 0(신규 0) · PY_UNDEF 0(신규 0) · CTRL_CHARS 0(신규 0) · JS_SYNTAX 0(신규 0) · SPEC_SIZE 0(신규 0)
+[selfcheck] PASS → Doc/verify/_engine_selfcheck.json

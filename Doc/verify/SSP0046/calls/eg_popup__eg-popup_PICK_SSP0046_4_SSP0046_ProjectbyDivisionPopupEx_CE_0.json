@@ -1,0 +1,93 @@
+[
+ {
+  "menu": "SSP0046",
+  "sheet": "titleSet",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/titleSet/SEARCH/call-proc",
+  "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
+  "status": 200,
+  "rows": 0,
+  "dur": 190,
+  "at": "2026-12-03T13:41:04.049Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup PICK SSP0046 #4 SSP0046_ProjectbyDivisionPopupEx CELL:PROJECT_CODE"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "titleSet",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/titleSet/SEARCH/call-proc",
+  "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
+  "status": 200,
+  "rows": 0,
+  "dur": 206,
+  "at": "2026-12-03T13:41:04.077Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup PICK SSP0046 #4 SSP0046_ProjectbyDivisionPopupEx CELL:PROJECT_CODE"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "titleSet",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/titleSet/SEARCH/call-proc",
+  "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"81\"}",
+  "status": 200,
+  "rows": 16,
+  "dur": 86,
+  "at": "2026-12-03T13:41:08.232Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup PICK SSP0046 #4 SSP0046_ProjectbyDivisionPopupEx CELL:PROJECT_CODE"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "spreadTitle",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/spreadTitle/SEARCH/call-proc",
+  "postData": "{\"startYyyymmdd\":\"20261203\",\"endYyyymmdd\":\"20270127\",\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\"}",
+  "status": 200,
+  "rows": 84,
+  "dur": 107,
+  "at": "2026-12-03T13:41:08.272Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup PICK SSP0046 #4 SSP0046_ProjectbyDivisionPopupEx CELL:PROJECT_CODE"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "Pack Biz",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/Pack%20Biz/SEARCH/call-proc",
+  "postData": "{\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\",\"teamId\":\"ALL\",\"customer\":\"ALL\",\"scmSiteId\":\"ALL\",\"plantSiteId\":\"ALL\",\"projectCode\":\"\",\"itemId\":\"\",\"fromYyyymmdd\":\"20261203\",\"toYyyymmdd\":\"20270127\"}",
+  "status": 200,
+  "rows": 464,
+  "dur": 2666,
+  "at": "2026-12-03T13:41:10.808Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup PICK SSP0046 #4 SSP0046_ProjectbyDivisionPopupEx CELL:PROJECT_CODE"
+ },
+ {
+  "menu": "COM0005",
+  "sheet": "projectByDivision",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/COM0005/projectByDivision/SEARCH/call-proc",
+  "postData": "{}",
+  "status": 200,
+  "rows": 0,
+  "dur": 127,
+  "at": "2026-12-03T13:41:18.497Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup PICK SSP0046 #4 SSP0046_ProjectbyDivisionPopupEx CELL:PROJECT_CODE"
+ },
+ {
+  "menu": "COM0005",
+  "sheet": "projectByDivision",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/COM0005/projectByDivision/SEARCH/call-proc",
+  "postData": "{\"divisionId\":\"81\",\"deptId\":\"ALL\",\"endCustomer\":\"ALL\",\"salesSite\":\"ALL\",\"projectCode\":\"\",\"etc\":\"N\"}",
+  "status": 200,
+  "rows": 901,
+  "dur": 227,
+  "at": "2026-12-03T13:41:18.641Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup PICK SSP0046 #4 SSP0046_ProjectbyDivisionPopupEx CELL:PROJECT_CODE"
+ }
+]

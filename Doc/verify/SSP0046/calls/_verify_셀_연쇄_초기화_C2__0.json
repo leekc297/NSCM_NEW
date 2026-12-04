@@ -7,9 +7,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 192,
-  "at": "2026-12-02T05:47:35.603Z",
-  "user": "brightboy",
+  "dur": 168,
+  "at": "2026-12-03T13:18:50.615Z",
+  "user": "bindy122678",
   "test": "셀 연쇄 초기화(C2)"
  },
  {
@@ -20,9 +20,22 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 223,
-  "at": "2026-12-02T05:47:35.643Z",
-  "user": "brightboy",
+  "dur": 185,
+  "at": "2026-12-03T13:18:50.624Z",
+  "user": "bindy122678",
+  "test": "셀 연쇄 초기화(C2)"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "spreadTitle",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/spreadTitle/SEARCH/call-proc",
+  "postData": "{\"startYyyymmdd\":\"20261203\",\"endYyyymmdd\":\"20270127\",\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\"}",
+  "status": 200,
+  "rows": 84,
+  "dur": 117,
+  "at": "2026-12-03T13:18:53.785Z",
+  "user": "bindy122678",
   "test": "셀 연쇄 초기화(C2)"
  },
  {
@@ -33,22 +46,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"81\"}",
   "status": 200,
   "rows": 16,
-  "dur": 106,
-  "at": "2026-12-02T05:47:38.879Z",
-  "user": "brightboy",
-  "test": "셀 연쇄 초기화(C2)"
- },
- {
-  "menu": "SSP0046",
-  "sheet": "spreadTitle",
-  "btn": "SEARCH",
-  "url": "http://127.0.0.1:5173/api/SSP0046/spreadTitle/SEARCH/call-proc",
-  "postData": "{\"startYyyymmdd\":\"20261202\",\"endYyyymmdd\":\"20270126\",\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\"}",
-  "status": 200,
-  "rows": 84,
-  "dur": 113,
-  "at": "2026-12-02T05:47:38.882Z",
-  "user": "brightboy",
+  "dur": 129,
+  "at": "2026-12-03T13:18:53.807Z",
+  "user": "bindy122678",
   "test": "셀 연쇄 초기화(C2)"
  },
  {
@@ -56,12 +56,12 @@
   "sheet": "Pack Biz",
   "btn": "SEARCH",
   "url": "http://127.0.0.1:5173/api/SSP0046/Pack%20Biz/SEARCH/call-proc",
-  "postData": "{\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\",\"teamId\":\"ALL\",\"customer\":\"ALL\",\"scmSiteId\":\"ALL\",\"plantSiteId\":\"ALL\",\"projectCode\":\"\",\"itemId\":\"\",\"fromYyyymmdd\":\"20261202\",\"toYyyymmdd\":\"20270126\"}",
+  "postData": "{\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\",\"teamId\":\"ALL\",\"customer\":\"ALL\",\"scmSiteId\":\"ALL\",\"plantSiteId\":\"ALL\",\"projectCode\":\"\",\"itemId\":\"\",\"fromYyyymmdd\":\"20261203\",\"toYyyymmdd\":\"20270127\"}",
   "status": 200,
   "rows": 464,
-  "dur": 3326,
-  "at": "2026-12-02T05:47:42.030Z",
-  "user": "brightboy",
+  "dur": 2611,
+  "at": "2026-12-03T13:18:56.291Z",
+  "user": "bindy122678",
   "test": "셀 연쇄 초기화(C2)"
  }
 ]

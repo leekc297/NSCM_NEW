@@ -1,0 +1,29 @@
+{
+  "id": "20261203170727_SELF",
+  "at": "2026-12-03T17:07:27+09:00",
+  "ms": 1796285247944,
+  "source": "self",
+  "status": "pending",
+  "sig": "회신 해석 이상 줄 n건 제한에 n 행이 다 차서 n n 이상이 회신 글에서 빠짐",
+  "title": "회신 해석 이상 줄 15건 제한에 [1] 행이 다 차서 [2]~[9] 이상이 회신 글에서 빠짐",
+  "evidence": "tools/Analysis/verify_query/verify_query.py answer() 'a[\"bad\"][:15]'. [1] 이 최대 50행을 이상으로 냄",
+  "targets": [
+    "tools/Analysis/verify_query/verify_query.py"
+  ],
+  "before_after": "이상 줄을 코드별로 나눠 [1] 은 앞 5건 + 건수, 나머지 코드는 전부(또는 코드별 상한) 표시",
+  "verify": "selftest 에 [1] 이상 20줄 + [5] 이상 1줄 회신 케이스 추가, 회신 글에 [5] 줄 포함 확인. 반영 전 미측정",
+  "rollback": "answer() 원복",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201112950_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796288491888,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

@@ -89,7 +89,8 @@
   "captures/SYS0008.png"
  ],
  "facts": [
-  "Doc/tobefacts/screens/SYS0008/"
+  "Doc/tobefacts/screens/SYS0008/",
+  "Doc/gen/SYS0008/"
  ],
  "buttons": [
   "button:SAVE",

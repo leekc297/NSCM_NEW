@@ -1,0 +1,29 @@
+{
+  "id": "20261204080753_SELF",
+  "at": "2026-12-04T08:07:53+09:00",
+  "ms": 1796339273235,
+  "source": "self",
+  "status": "pending",
+  "sig": "report.md 작성 문장 검사 gate_pass 판정",
+  "title": "REPORT.md 작성, 문장 검사, GATE_PASS 판정",
+  "evidence": "요청 마무리 조건. 게이트 7 은 '사용자 확인 대기'로 적고 판정에서 뺌. 문장 검사는 tools/Docs/doc_style.py --out Doc/vm_multi_project/p5/_doc_style",
+  "targets": [
+    "Doc/vm_multi_project/p5/REPORT.md (신규)",
+    "Doc/vm_multi_project/p5/_doc_style (신규)",
+    "Doc/vm_multi_project/p5/GATE_PASS (신규, 통과 때만)"
+  ],
+  "before_after": "전: 없음. 후: 완료 조건, 게이트 1~6 값, 시각, 출처, 팩 selftest 결과, 게이트 7 사용자 확인 대기. 전부 통과면 GATE_PASS 1줄(통과 시각). 실패나 미측정이 있으면 GATE_PASS 를 만들지 않고 실패 항목을 human 에 적음",
+  "verify": "python -u tools/Docs/doc_style.py Doc/vm_multi_project/p5/REPORT.md --out Doc/vm_multi_project/p5/_doc_style 반영 전 파일 없음 → 반영 뒤 위반 건수 기록. Doc/_doc_style 새 파일 0",
+  "rollback": "REPORT.md, _doc_style, GATE_PASS 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxx",
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261204080751_SELF(다시 세운 20261204111245_SELF)"
+}

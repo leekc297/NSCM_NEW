@@ -3,7 +3,7 @@
   "at": "2026-12-01T19:39:36+09:00",
   "ms": 1796121576547,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "같은 사유로 막힌 승인 안의 다음 시도 시각이 갱신되지 않음",
   "title": "같은 사유로 막힌 승인 안의 다음 시도 시각이 갱신되지 않음",
   "evidence": "tools/VibeManager/orch-improve.js:885 noteSkipped 는 approvedWait.why 가 같으면 바로 끝나 nextMs 를 다시 적지 않음. orch-improve.js:522 의 nextMs = 기록 시각 + pumpMs(15000). 첫 기록 15초 뒤부터 카드에 '지남'이 남고, orch-usercheck.js:186 apOver 도 같은 값을 읽음",
@@ -55,7 +55,104 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-04T01:36:48+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T01:40:36+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 75개 파일 통과, 시험 203/203개 파일 통과(PASS 4934, FAIL 0)(시험 다시 잼: 앞 S2 도중 변경(VM 밖 파일 변경: tools/Harness/plan_state.json)), 정의 정합 통과, 문장 규칙 위반 0, 점검 도중 VM 파일 변경으로 2회 다시 잼 · 백업 태그 20261204_self0136"
+    },
+    {
+      "at": "2026-12-04T01:40:40+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T01:43:39+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_apply_stale_code.js 4초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-04T01:43:42+09:00",
+      "by": "VMO",
+      "what": "게이트 판정 보류. 반영 중에 AI 가 고치지 않은 파일이 바뀜(다른 작업): tools/Harness/gate_baseline.tsv · 새로 어긋난 항목 1건은 개선안 실패로 세지 않음 · 대상 파일 38개 되돌림(orch-improve.js AI 편집 2건만 되돌림(반영 전과 같음) / t_orch_improve.js AI 편집 1건만 되돌림(반영 전과 같음)) · 10분 뒤 다시 시도"
+    },
+    {
+      "at": "2026-12-04T01:54:16+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T01:55:39+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 75개 파일 통과, 시험 203/203개 파일 통과(PASS 4934, FAIL 0)(시험 다시 잼: VM 밖 파일 변경: tools/Harness/plan_state.json), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261204_self0154"
+    },
+    {
+      "at": "2026-12-04T01:55:44+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T02:01:14+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_wb_ccview.js, t_wb_vma_style.js 4초 · 다시 실패 2건"
+    },
+    {
+      "at": "2026-12-04T02:01:17+09:00",
+      "by": "VMO",
+      "what": "게이트 도중 다른 작업이 바꾼 파일 3개: tools/Harness/plan_state.json, tools/VibeManager/task-pick.js, tools/VibeManager/test/t_task_pick.js · 게이트 다시 잼 2회(VM 파일 변경 / VM 파일 변경)"
+    },
+    {
+      "at": "2026-12-04T02:01:17+09:00",
+      "by": "VMO",
+      "what": "게이트 판정 보류. 반영 중에 AI 가 고치지 않은 파일이 바뀜(다른 작업): tools/VibeManager/workbench.js, tools/VibeManager/test/t_wb_vma_style.js, tools/Harness/plan_state.json, tools/VibeManager/task-pick.js, tools/VibeManager/test/t_task_pick.js · 새로 어긋난 항목 2건은 개선안 실패로 세지 않음 · 대상 파일 38개 되돌림(orch-improve.js AI 편집 2건만 되돌림(반영 전과 같음) / t_orch_improve.js AI 편집 1건만 되돌림(반영 전과 같음)) · 10분 뒤 다시 시도"
+    },
+    {
+      "at": "2026-12-04T02:13:11+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T02:15:41+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 76개 파일 통과, 시험 204/204개 파일 통과(PASS 4952, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261204_self0213"
+    },
+    {
+      "at": "2026-12-04T02:15:45+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T02:21:44+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 76개 파일 통과, 시험 204/204개 파일 통과(PASS 4957, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 점검 도중 VM 파일이 계속 바뀜(3회), 재측정 필요 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-improve.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-04T02:21:44+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-04 02:16:13 반영 전: node --check orch-improve.js CHECK_OK · t_orch_improve.js 통과(ALL PASS) · doc_style.py orch-improve.js '문장 234 | 위반 0'. 2026-12-04 02:17:33 반영 뒤: node --check orch-improve.js CHECK_OK, t_orch_improve.js CHECK_T_OK · t_orch_improve.js 통과(ALL PASS), 'PASS 같은 사유 + nextMs 지남 = n · 변경 6개 파일 · 대상 목록 밖 변경 4개: tools/Harness/plan_state.json, tools/VibeManager/workbench.js, Doc/verify/_vma_check_20261204/9_pick.png, tools/VibeManager/task-pick.js",
+      "log": ".vibe\\logs\\2026-12-04T02-15-46_claude_orch.log",
+      "sec": 138,
+      "costUsd": 1.2651348000000002,
+      "files": [
+        "tools/Harness/plan_state.json",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_orch_improve.js",
+        "tools/VibeManager/workbench.js",
+        "Doc/verify/_vma_check_20261204/9_pick.png",
+        "tools/VibeManager/task-pick.js"
+      ]
+    },
+    {
+      "at": "2026-12-04T02:26:59+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-04T02:25:20+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261130154212_SELF_2",
@@ -98,5 +195,55 @@
     "tools/VibeManager/test/t_preflight_newfile.js",
     "tools/VibeManager/test/t_run_end.js"
   ],
-  "waitNote": "앞 차례 대기: 20261201080554_SELF"
+  "waitNote": "다른 작업과 겹쳐 10분 뒤 다시(tools/VibeManager/workbench.js, tools/VibeManager/test/t_wb_vma_style.js, tools/Harness/plan_state.json)",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 3,
+  "autoMs": 1796317989450,
+  "autoFp": "ff2c0a447a",
+  "applyStartMs": 1796318145547,
+  "aiEndMs": 1796318284455,
+  "verifyJudge": {
+    "at": "2026-12-04T02:18:07+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "autoWaitMs": 1796317877909,
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 76개 파일 통과, 시험 204/204개 파일 통과(PASS 4957, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 점검 도중 VM 파일이 계속 바뀜(3회), 재측정 필요"
+  },
+  "selfTag": "20261204_self0213",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-improve.js"
+  ],
+  "appliedMs": 1796318504259,
+  "synced": [
+    "orch-improve.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/orch-improve.js: 반영 전 CHECK_OK(02:16:13) → 반영 뒤 CHECK_OK(02:17:33). node tools/VibeManager/test/t_orch_improve.js tools/VibeManager: 반영 전 ALL PASS(PASS 130줄) → 반영 뒤 ALL PASS(PASS 132줄, 새 시험 2건 통과)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-improve.js",
+      "tools/VibeManager/test/t_orch_improve.js"
+    ],
+    "verify_result": "2026-12-04 02:16:13 반영 전: node --check orch-improve.js CHECK_OK · t_orch_improve.js 통과(ALL PASS) · doc_style.py orch-improve.js '문장 234 | 위반 0'. 2026-12-04 02:17:33 반영 뒤: node --check orch-improve.js CHECK_OK, t_orch_improve.js CHECK_T_OK · t_orch_improve.js 통과(ALL PASS), 'PASS 같은 사유 + nextMs 지남 = nextMs 만 다시 적음(60초 뒤) · tries, why, 승인 시각, 이력 그대로 {w0.nextMs 1796318255688 → w1.nextMs 1796318316690, tries 3 → 3}', 'PASS 같은 사유 + nextMs 안 지남 = 그대로(저장 안 함)' · doc_style.py orch-improve.js '문장 234 | 위반 0'(0 → 0)",
+    "note": "noteSkipped 수정: 사유가 같고 nextMs 가 지났으면 nextMs = 지금 + max(pumpMs, 60000) 만 적고 저장함(tries, why, ms, history 그대로). nextMs 가 남았으면 저장 안 함. 시험용 내보내기 _noteSkipped 1개 추가. t_apply_stale_code.js 의 '같은 사유 저장 안 함' 시험은 pumpMs 3600000 이라 nextMs 가 지나지 않아 이번 변경과 부딪히지 않는다고 판단함. 이 시험은 실행하지 않았고 test/run_all.js 묶음은 VMO 게이트가 돌림. 수정 전 코드로 되돌려 새 시험이 실패하는지 보는 단계는 실행하지 않음. git diff --stat 의 orch-improve.js 130줄에는 다른 작업의 커밋 안 된 변경이 섞여 있고 이번 변경은 약 12줄임. 걸린 시간 02:16:13~02:17:47(1분 34초), 가장 오래 걸린 단계 = t_orch_improve.js 실행 2회."
+  },
+  "snap": "prop_20261201193936_SELF",
+  "effectiveMs": 1796318720964,
+  "effectiveAt": "2026-12-04T02:25:20+09:00"
 }

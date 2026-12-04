@@ -3,7 +3,7 @@
   "at": "2026-12-02T11:12:48+09:00",
   "ms": 1796177568201,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/harness/verify/asis_sem.py|asis의미분석factscombosrcpynfactsdefcolspy",
   "title": "사용자 지시 R335 같은 문제: tools/Harness/verify/asis_sem.py:5 AS-IS 의미 분석(facts_combosrc.py 667, facts_defcols.py 52 에서 호출)이 언어 팩 선택 없이 C# Roslyn 만 전제함.",
   "evidence": "규칙 R335 \"AS-IS 파싱, 분석 도구는 언어(PowerBuilder, C#.NET, VB, MiPlatform, X-Platform)와 DB 별 팩으로 나누고 프로젝트 설정의 AS-IS 언어, DB 값으로 골라 씀\" (원래 지시 2026-12-02 10:35 \"팩범위에 VB, MyPlatform, X-Platform 에 대한 파서와 분석도구까지는 추가해주세요.\") · tools/Harness/verify/asis_sem.py:5 tools/AsisFacts 의 Roslyn 의미 모델(AsisFacts resolve)로 다시 푼다.",
@@ -18,7 +18,63 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T13:42:07+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T13:47:43+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 186/186개 파일 통과(PASS 4404, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1342"
+    },
+    {
+      "at": "2026-12-03T13:47:50+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T13:56:05+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4436, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T13:56:05+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js (node tools/VibeManager/test/run_all.js 는 실행하지 않음. 지시: 묶음의 다른)"
+    },
+    {
+      "at": "2026-12-03T13:56:05+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 반영 전 2026-12-03 13:49:16 asis_sem.py --selftest: PASS 5건, ALL PASS → 반영 뒤 13:49:50 py_compile COMPILE_OK, --selftest: PASS 12건, ALL PASS(추가 7건: '언어: 설정 파일 없음 = csharp-winforms', '언어: csharp-winforms = roslyn', '언어: packs 없음, 빈 값, 구문 오류 = 종전(roslyn)', '언어: powerbuilder = 미지원(None)', '언어: vb6, vb.net, · 변경 15개 파일 · 대상 목록 밖 변경 2개: Doc/vm_multi_project/p4/_b3/after_052345.json, Doc/vm_multi_project/p4/_b3/before_052345.json",
+      "log": ".vibe\\logs\\2026-12-03T13-47-50_20261202111248SELF_claude_orch.log",
+      "sec": 150,
+      "costUsd": 0.8595617000000001,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "tools/AsisLive/asis_live_run.py",
+        "tools/Harness/verify/asis_sem.py",
+        "tools/Harness/verify/gen_candidate_scan.py",
+        "tools/Harness/verify/ledger.py",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/test/t_orch_ladder.js",
+        "tools/VibeManager/test/t_perf_job.js",
+        "tools/VibeManager/test/t_project_switch.js",
+        "tools/VibeManager/test/t_vibe_merge.js",
+        "tools/VibeManager/vm-project-switch.js",
+        "Doc/vm_multi_project/p1/gate5_out_20261203.py",
+        "Doc/vm_multi_project/p1/gate5_pre_20261203.py",
+        "Doc/vm_multi_project/p4/_b3/after_052345.json",
+        "Doc/vm_multi_project/p4/_b3/before_052345.json"
+      ]
+    },
+    {
+      "at": "2026-12-03T14:03:22+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-03T13:54:13+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
   "plain": {
     "what": "AS-IS 파싱, 분석 도구는 언어(PowerBuilder, C#.NET, VB, MiPlatform, X-Platform)와 DB 별 팩으로 나누고 프로젝트 설정의 AS-IS 언어, DB 값으로 골라 씀 규칙을 tools/Harness/verify/asis_sem.py 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -28,5 +84,59 @@
   "check": "S13",
   "selfKey": "S13|R335|tools/Harness/verify/asis_sem.py",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261202111248_SELF_2"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796272890274,
+  "autoFp": "6a6fbf0a95",
+  "applyStartMs": 1796273270073,
+  "aiEndMs": 1796273421137,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "node tools/VibeManager/test/run_all.js 는 실행하지 않음. 지시: 묶음의 다른 안 8건 편집이 섞여 전체 시험은 묶음 마지막에 VMO 게이트가 1회 실행. 웹뷰 파일 아님(t_webview_syntax.js 대상 아님). 대신 고친 파일 확인 실행: python -m py_compile tools/Harness/verify/a",
+      "status": "closed",
+      "at": "2026-12-03T13:50:29+09:00",
+      "closedAt": "2026-12-03T14:03:22+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-03T13:54:13+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-03T13:50:29+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4436, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1342",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796273765941,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "node tools/VibeManager/test/run_all.js 는 실행하지 않음. 지시: 묶음의 다른 안 8건 편집이 섞여 전체 시험은 묶음 마지막에 VMO 게이트가 1회 실행. 웹뷰 파일 아님(t_webview_syntax.js 대상 아님). 대신 고친 파일 확인 실행: python -m py_compile tools/Harness/verify/asis_sem.py = COMPILE_OK, python -u tools/Harness/verify/asis_sem.py --selftest = ALL PASS 12건"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/asis_sem.py"
+    ],
+    "verify_result": "반영 전 2026-12-03 13:49:16 asis_sem.py --selftest: PASS 5건, ALL PASS → 반영 뒤 13:49:50 py_compile COMPILE_OK, --selftest: PASS 12건, ALL PASS(추가 7건: '언어: 설정 파일 없음 = csharp-winforms', '언어: csharp-winforms = roslyn', '언어: packs 없음, 빈 값, 구문 오류 = 종전(roslyn)', '언어: powerbuilder = 미지원(None)', '언어: vb6, vb.net, miplatform, xplatform = 미지원', '미지원 언어로 멈춤: 빈 결과, 오류 문구 {}미지원 언어: powerbuilder', '이 프로젝트 언어 = csharp-winforms'). run_all.js 미실행(blocked, 묶음 게이트 몫)",
+    "note": "_query 진입점에서 vibe/project.json packs.asisLang 으로 분석기 선택(ANALYZERS = {'csharp-winforms': 'roslyn'}). 값 없음, 설정 파일 없음, 구문 오류 = csharp-winforms(종전 동작). 분석기 없는 언어 = Roslyn 미호출, 빈 결과, LAST['error']='미지원 언어: <값>', 표준 오류 1회. 호출자(facts_combosrc.py, facts_defcols.py)는 ASIS_SEM_OFF 와 같은 빈 결과 경로라 종전 정규식 결과 사용. 이 프로젝트 packs.asisLang = csharp-winforms 이라 지금 동작 변화 없음. 추가 확인 후보: VB.NET 은 플랜 P10 근거대로 Roslyn 재사용 시 ANALYZERS 에 줄 추가(이번 범위 밖)."
+  },
+  "snap": "prop_20261202111248_SELF"
 }

@@ -7,9 +7,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 225,
-  "at": "2026-12-02T05:46:20.732Z",
-  "user": "cnsytchoi",
+  "dur": 164,
+  "at": "2026-12-03T13:17:51.639Z",
+  "user": "minyonglee1",
   "test": "A10 조회 전 그리드 · K4 버튼 구성 · X-REOPEN 닫기·재오픈"
  },
  {
@@ -20,9 +20,22 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 247,
-  "at": "2026-12-02T05:46:20.782Z",
-  "user": "cnsytchoi",
+  "dur": 177,
+  "at": "2026-12-03T13:17:51.643Z",
+  "user": "minyonglee1",
+  "test": "A10 조회 전 그리드 · K4 버튼 구성 · X-REOPEN 닫기·재오픈"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "spreadTitle",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/spreadTitle/SEARCH/call-proc",
+  "postData": "{\"startYyyymmdd\":\"20261203\",\"endYyyymmdd\":\"20270127\",\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\"}",
+  "status": 200,
+  "rows": 84,
+  "dur": 100,
+  "at": "2026-12-03T13:17:57.023Z",
+  "user": "minyonglee1",
   "test": "A10 조회 전 그리드 · K4 버튼 구성 · X-REOPEN 닫기·재오픈"
  },
  {
@@ -33,22 +46,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"81\"}",
   "status": 200,
   "rows": 16,
-  "dur": 126,
-  "at": "2026-12-02T05:46:25.840Z",
-  "user": "cnsytchoi",
-  "test": "A10 조회 전 그리드 · K4 버튼 구성 · X-REOPEN 닫기·재오픈"
- },
- {
-  "menu": "SSP0046",
-  "sheet": "spreadTitle",
-  "btn": "SEARCH",
-  "url": "http://127.0.0.1:5173/api/SSP0046/spreadTitle/SEARCH/call-proc",
-  "postData": "{\"startYyyymmdd\":\"20261202\",\"endYyyymmdd\":\"20270126\",\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\"}",
-  "status": 200,
-  "rows": 84,
-  "dur": 128,
-  "at": "2026-12-02T05:46:25.847Z",
-  "user": "cnsytchoi",
+  "dur": 106,
+  "at": "2026-12-03T13:17:57.027Z",
+  "user": "minyonglee1",
   "test": "A10 조회 전 그리드 · K4 버튼 구성 · X-REOPEN 닫기·재오픈"
  },
  {
@@ -56,12 +56,12 @@
   "sheet": "Pack Biz",
   "btn": "SEARCH",
   "url": "http://127.0.0.1:5173/api/SSP0046/Pack%20Biz/SEARCH/call-proc",
-  "postData": "{\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\",\"teamId\":\"ALL\",\"customer\":\"ALL\",\"scmSiteId\":\"ALL\",\"plantSiteId\":\"ALL\",\"projectCode\":\"\",\"itemId\":\"\",\"fromYyyymmdd\":\"20261202\",\"toYyyymmdd\":\"20270126\"}",
+  "postData": "{\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\",\"teamId\":\"ALL\",\"customer\":\"ALL\",\"scmSiteId\":\"ALL\",\"plantSiteId\":\"ALL\",\"projectCode\":\"\",\"itemId\":\"\",\"fromYyyymmdd\":\"20261203\",\"toYyyymmdd\":\"20270127\"}",
   "status": 200,
   "rows": 464,
-  "dur": 4071,
-  "at": "2026-12-02T05:46:29.782Z",
-  "user": "cnsytchoi",
+  "dur": 2658,
+  "at": "2026-12-03T13:17:59.580Z",
+  "user": "minyonglee1",
   "test": "A10 조회 전 그리드 · K4 버튼 구성 · X-REOPEN 닫기·재오픈"
  },
  {
@@ -72,9 +72,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 172,
-  "at": "2026-12-02T05:46:33.093Z",
-  "user": "cnsytchoi",
+  "dur": 165,
+  "at": "2026-12-03T13:18:02.254Z",
+  "user": "minyonglee1",
   "test": "A10 조회 전 그리드 · K4 버튼 구성 · X-REOPEN 닫기·재오픈"
  },
  {
@@ -85,9 +85,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 204,
-  "at": "2026-12-02T05:46:33.145Z",
-  "user": "cnsytchoi",
+  "dur": 177,
+  "at": "2026-12-03T13:18:02.257Z",
+  "user": "minyonglee1",
   "test": "A10 조회 전 그리드 · K4 버튼 구성 · X-REOPEN 닫기·재오픈"
  }
 ]

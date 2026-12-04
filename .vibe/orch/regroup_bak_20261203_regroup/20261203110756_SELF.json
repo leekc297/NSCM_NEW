@@ -1,0 +1,29 @@
+{
+  "id": "20261203110756_SELF",
+  "at": "2026-12-03T11:07:56+09:00",
+  "ms": 1796263676556,
+  "source": "self",
+  "status": "pending",
+  "sig": "asset_class.csv 합본에 rules_hooks.csv 재분류 n행 반영 여부 확인",
+  "title": "asset_class.csv 합본에 rules_hooks.csv 재분류 91행 반영 여부 확인",
+  "evidence": "rules_hooks.csv 91행 class 변경(2026-12-03 10:51), asset_class.csv 는 같은 묶음 다른 안이 수정 중이라 미확인",
+  "targets": [
+    "Doc/vm_multi_project/p0/asset_class.csv"
+  ],
+  "before_after": "부분 파일 분류 ↔ 합본 분류 차이 0",
+  "verify": "rules_hooks.csv 의 item_id별 class 와 asset_class.csv 같은 행 class 대조. 반영 전 미측정",
+  "rollback": "이전 판 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202124030_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796288491888,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

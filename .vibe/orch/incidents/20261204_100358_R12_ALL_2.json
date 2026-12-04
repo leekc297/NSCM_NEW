@@ -1,0 +1,22 @@
+{
+  "id": "20261204_100358_R12_ALL_2",
+  "at": "2026-12-04T10:03:58+09:00",
+  "ms": 1796346238852,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U21 같은 원인 반영 실패 3회 저장소 밖 분석 스크립트 정리",
+  "screen": "",
+  "sig": "R12|S13|U21|title|저장소 밖 분석 스크립트 정리|3",
+  "count": 1,
+  "repeat": null,
+  "detail": "20261202163134_SELF 2026-12-03 11:59, 20261202163134_SELF 2026-12-04 08:00, 20261202163134_SELF 2026-12-04 09:44 · 마지막 '반영 실패. 반영 안 됨: rm -r 실행이 권한 설정에 막힘. 메시지: \"rm in '/c/Users/LG/p1_scratch' needs a'",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U21|title|저장소 밖 분석 스크립트 정리|3",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "open",
+  "notice": false,
+  "actions": []
+}

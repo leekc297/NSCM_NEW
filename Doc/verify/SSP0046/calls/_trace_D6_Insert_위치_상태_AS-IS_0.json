@@ -7,9 +7,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 160,
-  "at": "2026-12-02T05:47:18.686Z",
-  "user": "bindy122678",
+  "dur": 184,
+  "at": "2026-12-03T13:18:47.194Z",
+  "user": "minyonglee1",
   "test": "D6 Insert 위치·상태 = AS-IS"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 191,
-  "at": "2026-12-02T05:47:18.730Z",
-  "user": "bindy122678",
+  "dur": 200,
+  "at": "2026-12-03T13:18:47.200Z",
+  "user": "minyonglee1",
   "test": "D6 Insert 위치·상태 = AS-IS"
  },
  {
@@ -34,8 +34,8 @@
   "status": 200,
   "rows": 16,
   "dur": 94,
-  "at": "2026-12-02T05:47:23.737Z",
-  "user": "bindy122678",
+  "at": "2026-12-03T13:18:52.468Z",
+  "user": "minyonglee1",
   "test": "D6 Insert 위치·상태 = AS-IS"
  },
  {
@@ -43,12 +43,12 @@
   "sheet": "spreadTitle",
   "btn": "SEARCH",
   "url": "http://127.0.0.1:5173/api/SSP0046/spreadTitle/SEARCH/call-proc",
-  "postData": "{\"startYyyymmdd\":\"20261202\",\"endYyyymmdd\":\"20270126\",\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\"}",
+  "postData": "{\"startYyyymmdd\":\"20261203\",\"endYyyymmdd\":\"20270127\",\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\"}",
   "status": 200,
   "rows": 84,
-  "dur": 104,
-  "at": "2026-12-02T05:47:23.748Z",
-  "user": "bindy122678",
+  "dur": 105,
+  "at": "2026-12-03T13:18:52.478Z",
+  "user": "minyonglee1",
   "test": "D6 Insert 위치·상태 = AS-IS"
  },
  {
@@ -56,12 +56,12 @@
   "sheet": "Pack Biz",
   "btn": "SEARCH",
   "url": "http://127.0.0.1:5173/api/SSP0046/Pack%20Biz/SEARCH/call-proc",
-  "postData": "{\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\",\"teamId\":\"ALL\",\"customer\":\"ALL\",\"scmSiteId\":\"ALL\",\"plantSiteId\":\"ALL\",\"projectCode\":\"\",\"itemId\":\"\",\"fromYyyymmdd\":\"20261202\",\"toYyyymmdd\":\"20270126\"}",
+  "postData": "{\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\",\"teamId\":\"ALL\",\"customer\":\"ALL\",\"scmSiteId\":\"ALL\",\"plantSiteId\":\"ALL\",\"projectCode\":\"\",\"itemId\":\"\",\"fromYyyymmdd\":\"20261203\",\"toYyyymmdd\":\"20270127\"}",
   "status": 200,
   "rows": 464,
-  "dur": 6888,
-  "at": "2026-12-02T05:47:30.524Z",
-  "user": "bindy122678",
+  "dur": 2640,
+  "at": "2026-12-03T13:18:55.010Z",
+  "user": "minyonglee1",
   "test": "D6 Insert 위치·상태 = AS-IS"
  }
 ]

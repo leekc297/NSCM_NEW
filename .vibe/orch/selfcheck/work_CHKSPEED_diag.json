@@ -83,12 +83,16 @@
   "S16|A|CHKSPEED|P8|SCP0028|26-12-01 20:09|cond": {
    "rows": 392,
    "at": "2026-12-02 10:07:13"
+  },
+  "S16|A|CHKSPEED|P2|SCP0005|26-11-30 22:07|popup": {
+   "rows": 7,
+   "at": "2026-12-04 04:07:29"
   }
  },
- "lastMs": 1796173633045,
- "lastAt": "2026-12-02 10:07:13",
- "lastResult": "개선안 0건",
- "summary": "항목 3개 = 원인 3개. 3개 원인 모두 반영됨, 개선안 0건. 원인 1: 0행 응답을 못 알아보고 상한까지 대기(SSP0005 647회 23523초, DMF0042 126회 3643초, SCP0028 4회 271초, waitWhy why=rows rows=0) 반영됨(CHANGELOG 139행 20261202070653_SELF 12-02 07:40, pagereg.ts:31). 원인 2: 조회조건 후보를 계획 없이 순회(SSP0005 조회 712회, 앞 중앙값 111회) 반영됨(CHANGELOG 9, 15, 21, 40, 74행: cond_plan.py 07:59, run_verify.py:1530 08:53, condplan.ts 09:11, 09:26, 계획 밖 순회 60초 09:39). SCP0028, DMF0042 는 cond_plan.json 없음. 다음 CheckList 사실 보강 단계에서 만듦. 원인 3: 대화상자가 떠 있는데 조회 응답 대기(SCP0028 E4·B3·B4·G4 120초 2회 241초) 반영됨(CHANGELOG 92행 20261202070654_SELF, pagereg.ts:72). 검증: chkspeed_scan.py --",
+ "lastMs": 1796324849334,
+ "lastAt": "2026-12-04 04:07:29",
+ "lastResult": "개선안 2건",
+ "summary": "항목 1개 = 원인 2개. P2|SCP0005|26-11-30 22:07|popup 은 시간 제한 잘림이 아님. 11-30 22:07 실행의 eg/popup/call0~call7 결과 8개 호출 전부 있고 시험 통과(call1~3, 5~7 각 89,417행, call4 7행, 폴더 시각 23:00~23:03 = eg_chain 22:58:53 + 261.2초 안). 원인 A: 12-03 18:55:35 세션 fea02da7 의 row_run.py SCP0005(→ eg_chain.py --calls 0,2,3,5)가 call 0 시험 2/10 뒤 18:56:27 에 끊김. eg_chain.py:481 fresh 로 상위 결과를 먼저 지우고 다른 호출 결과는 메모리(keep, :474-479)에만 두어 :489-494 합치기 전에 끊기면 call 1~7 결과가 사라짐. 원인 B: chkspeed_scan.py:390-400 이 지금 상위 popup_results.json 을 마지막 전체 실행 결과로 보고 판정함(파일 at 2026-12-03T09:56Z, 실행 끝 11-30 23:03). 반영됨 기록 없음(_ENGINE_MASTER.md, CHANGELOG.m",
  "left": {},
  "remaining": []
 }

@@ -1,0 +1,44 @@
+{
+ "id": "20261203170710_SELF",
+ "at": "2026-12-03T17:07:10+09:00",
+ "ms": 1796285230051,
+ "source": "self",
+ "status": "pending",
+ "sig": "화면id로 tobefacts/screens/ id 를 바로 읽는 도구 n개가 화면 인덱스로 거르지 않음",
+ "title": "화면ID로 tobefacts/screens/<ID> 를 바로 읽는 도구 4개가 화면 인덱스로 거르지 않음",
+ "evidence": "cond_plan.py:417, meta_live_check.py:120, user_manual.py:616, ui_design.py:170 이 Doc/tobefacts/screens/<ID> 를 screens/_index.csv 확인 없이 읽음. 메뉴ID가 바뀐 뒤 남은 폴더를 현재 사실로 읽음(이번 SCP0015 사례)",
+ "targets": [
+  "tools/Harness/verify/cond_plan.py",
+  "tools/Harness/verify/meta_live_check.py",
+  "tools/Docs/user_manual.py",
+  "tools/Docs/ui_design.py"
+ ],
+ "before_after": "전: 인덱스에 없는 폴더도 읽음. 후: screens/_index.csv screen_dir 에 없는 폴더는 읽지 않고 '인덱스에 없음' 경고",
+ "verify": "각 도구 --selftest 와 인덱스에 없는 임시 폴더 1개 시험. 반영 전 미측정",
+ "rollback": "백업 복원",
+ "impact": "fix",
+ "level": "",
+ "levelWhy": "",
+ "incident": "",
+ "screen": "",
+ "history": [
+  {
+   "at": "2026-12-03 18:26:24",
+   "by": "사용자",
+   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
+  }
+ ],
+ "self": true,
+ "check": "FU",
+ "selfKey": "FU|20261201082707_SELF",
+ "kind": "fix",
+ "autoWaitMs": 1801473984264,
+ "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+ "park": {
+  "group": "보완",
+  "at": "2026-12-03 18:26:24",
+  "by": "사용자 지시 2026-12-03 재취합",
+  "from": "미룬 항목"
+ },
+ "autoTried": false
+}

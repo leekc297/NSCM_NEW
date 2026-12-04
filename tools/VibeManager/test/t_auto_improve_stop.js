@@ -40,5 +40,18 @@ setH({ autoImproveOnStop: false }); r = run(trImprove, 'i3'); chk('orch.autoImpr
   r = run(trImprove, 's2'); chk('그 사건을 가리키는 개선안이 있음 = 후보 아님(종료 허용)', !r.j, r.raw.slice(0, 200));
   fs.unlinkSync(path.join(pd, '20261127000002_SELF.json')); fs.writeFileSync(path.join(idd, `${inc}.json`), JSON.stringify({ id: inc, status: 'resolved' }));
   r = run(trImprove, 's3'); chk('사건이 해결됨 = 후보 아님', !r.j, r.raw.slice(0, 200)); }
+// 2026-12-04 개선안 20261130144533_SELF(R285): 다른 작업이 고치는 파일과 대상이 겹치는 안은 후보 아님. 자기 세션 편집은 겹침 아님
+{ setH({}); fs.renameSync(path.join(root, 'moved.json'), path.join(pd, '20261126000001_SELF.json'));
+  for (const f of fs.readdirSync(path.join(root, '.vibe', 'orch', 'selfcheck'))) fs.unlinkSync(path.join(root, '.vibe', 'orch', 'selfcheck', f)); // 자가진단 후보 0건으로
+  fs.mkdirSync(path.join(root, 'tools', 'VibeManager'), { recursive: true }); fs.writeFileSync(path.join(root, 'tools', 'VibeManager', 'a.js'), '');
+  r = run(trImprove, 'o0'); chk('겹치는 작업 없음 = 후보(종료 막음)', r.j && r.j.decision === 'block' && /20261126000001_SELF/.test(r.j.reason), r.raw.slice(0, 200));
+  const ap = path.join(pd, '20261204000003_SELF.json'); fs.writeFileSync(ap, JSON.stringify({ id: '20261204000003_SELF', status: 'applying', targets: ['tools/VibeManager/a.js'], ms: now }));
+  r = run(trImprove, 'o1'); chk('VMO 반영 중 안과 대상이 겹침 = 후보 아님', !r.j, r.raw.slice(0, 200)); fs.unlinkSync(ap);
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'aistoph-')); const key = root.replace(/\\/g, '/').replace(/[^A-Za-z0-9]/g, '-').toLowerCase(); const sdir = path.join(home, '.claude', 'projects', key); fs.mkdirSync(sdir, { recursive: true });
+  const edit = sid => JSON.stringify({ type: 'assistant', entrypoint: 'claude-desktop', sessionId: sid, timestamp: new Date().toISOString(), message: { content: [{ type: 'tool_use', name: 'Edit', input: { file_path: path.join(root, 'tools', 'VibeManager', 'a.js') } }] } });
+  fs.writeFileSync(path.join(sdir, 'other.jsonl'), JSON.stringify({ type: 'user', message: { content: 'a.js 수정' } }) + '\n' + edit('othr0001-x'));
+  r = run(trImprove, 'mine0001-y', { AUTO_IMPROVE_HOME: home }); chk('다른 세션이 최근 고친 파일과 겹침 = 후보 아님', !r.j, r.raw.slice(0, 200));
+  r = run(trImprove, 'othr0001-x', { AUTO_IMPROVE_HOME: home }); chk('자기 세션 편집만 겹침 = 후보(종료 막음)', r.j && r.j.decision === 'block' && /20261126000001_SELF/.test(r.j.reason), r.raw.slice(0, 200));
+  try { fs.rmSync(home, { recursive: true, force: true }); } catch { } }
 try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

@@ -3,7 +3,7 @@
   "at": "2026-12-01T14:24:46+09:00",
   "ms": 1796102686977,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "toolhealth_scan.py tn 쓰기 판별이 scan_io.write_json 호출을 쓰기로 셈",
   "title": "toolhealth_scan.py T6 쓰기 판별이 scan_io.write_json 호출을 쓰기로 셈",
   "evidence": "toolhealth_scan.py write_line 은 open 쓰기 모드, WRITE_ATTR, WRITE_MOD 만 보고 write_json 이름 호출을 세지 않음. 2026-12-01 14:23 측정에서 write_json 적용 뒤 T6 92 → 91, 빠진 키 T6|tools/Harness/verify/gen_candidate_scan.py|argv. write_json 을 쓰는 다른 탐지기 8개(asislive_scan, checker_defect_scan, chkspeed_scan, facts_scan, formscen_scan, improve_discover, lockfacts_scan, session_work_scan)도 t6_check 가 None 이며, 이 8개 중 옵션 검사가 있어 None 인지 여부는 미확인",
@@ -19,10 +19,98 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T13:42:00+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T13:47:37+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 186/186개 파일 통과(PASS 4404, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1342"
+    },
+    {
+      "at": "2026-12-03T13:47:42+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T13:56:06+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4436, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T13:56:06+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 13:50 기준. toolhealth_scan.py --selftest ALL PASS → ALL PASS. gen_candidate_scan.py --selftest ALL PASS → ALL PASS. 시험 소스 t6_check (3, 3) 2건. 전체 검사 T6 86 → 85(gen_candidate_scan.py|argv 해소, 새 키 0). gen_candidate_scan.py --bogus 종료 코드 2 · 변경 15개 파일 · 대상 목록 밖 변경 2개: Doc/vm_multi_project/p4/_b3/after_052345.json, Doc/vm_multi_project/p4/_b3/before_052345.json",
+      "log": ".vibe\\logs\\2026-12-03T13-47-43_20261201142446SELF_claude_orch.log",
+      "sec": 170,
+      "costUsd": 0.9546804000000001,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "tools/AsisLive/asis_live_run.py",
+        "tools/Harness/verify/asis_sem.py",
+        "tools/Harness/verify/gen_candidate_scan.py",
+        "tools/Harness/verify/ledger.py",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/test/t_orch_ladder.js",
+        "tools/VibeManager/test/t_perf_job.js",
+        "tools/VibeManager/test/t_project_switch.js",
+        "tools/VibeManager/test/t_vibe_merge.js",
+        "tools/VibeManager/vm-project-switch.js",
+        "Doc/vm_multi_project/p1/gate5_out_20261203.py",
+        "Doc/vm_multi_project/p1/gate5_pre_20261203.py",
+        "Doc/vm_multi_project/p4/_b3/after_052345.json",
+        "Doc/vm_multi_project/p4/_b3/before_052345.json"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261201015105_SELF",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261201141102_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796272888541,
+  "autoFp": "6a6fbf0a95",
+  "applyStartMs": 1796273262647,
+  "aiEndMs": 1796273432925,
+  "verifyJudge": {
+    "at": "2026-12-03T13:50:39+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4436, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1342",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796273766638,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/toolhealth_scan.py --selftest: 반영 전 ALL PASS(24행 중 'PASS T6 write_json 이름 호출, scan_io.write_json 속성 호출 = 나옴, 옵션 검사가 있는 write_json = 안 나옴' 포함) → 반영 뒤 ALL PASS. python tools/Harness/verify/gen_candidate_scan.py --selftest: 반영 전 ALL PASS → 반영 뒤 ALL PASS. t6_check 시험 소스 write_json(sys.argv[1], {}) = (3, 3), scan_io.write_json(sys.argv[1], {}) = (3, 3)으로 None 아님. gen_candidate_scan.py 의 t6_check: (326, 318) → None. 전체 검사(toolhealth_scan.py --out .vibe/tmp/th_before.json / th_after.json): T6 86 → 85, 빠진 키 T6|tools/Harness/verify/gen_candidate_scan.py|argv, 새 키 0건. gen_candidate_scan.py --bogus = 도움말 출력, 종료 코드 2"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/gen_candidate_scan.py"
+    ],
+    "verify_result": "2026-12-03 13:50 기준. toolhealth_scan.py --selftest ALL PASS → ALL PASS. gen_candidate_scan.py --selftest ALL PASS → ALL PASS. 시험 소스 t6_check (3, 3) 2건. 전체 검사 T6 86 → 85(gen_candidate_scan.py|argv 해소, 새 키 0). gen_candidate_scan.py --bogus 종료 코드 2",
+    "note": "toolhealth_scan.py 는 write_line 169행에 ast.Name write_json, ast.Attribute write_json 판별과 --selftest 사례(496~498행)가 이미 있어 고치지 않음. gen_candidate_scan.py main 에 허용 옵션 목록(--selftest, --out, --days, --if-changed) 검사 3줄 추가. 모르는 옵션이면 __doc__ 출력 후 2, -h/--help 만이면 0. 근거의 탐지기 8개(asislive_scan, checker_defect_scan, chkspeed_scan, facts_scan, formscen_scan, improve_discover, lockfacts_scan, session_work_scan)는 반영 전후 T6 목록에 없음. 이 중 옵션 검사가 있어 빠진 것은 미확인이며 대상 밖이라 고치지 않음. 전체 시험(run_all.js, engine_selfcheck.py 전체)은 지시대로 실행하지 않음(묶음 끝 VMO 게이트가 실행). 측정 파일 .vibe/tmp/th_before.json, th_after.json, t6_before.txt, t6_after.txt, t6_diff.txt, 측정 스크립트 .vibe/tmp/t6_measure_20261203.py. 걸린 시간 미측정, 오래 걸린 단계 = 전체 검사 2회"
+  },
+  "snap": "prop_20261201142446_SELF"
 }

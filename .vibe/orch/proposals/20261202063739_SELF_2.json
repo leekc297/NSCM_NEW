@@ -3,7 +3,7 @@
   "at": "2026-12-02T06:37:39+09:00",
   "ms": 1796161059786,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "상태 열이 없는 대조표에서 미이식 칸을 상태로 읽지 못해 제외 행이 x loc 로 판정됨",
   "title": "상태 열이 없는 대조표에서 '미이식' 칸을 상태로 읽지 못해 제외 행이 X-LOC 로 판정됨",
   "evidence": "SCP0020 원장 1872줄 T-0b8653ba 'usrLayoutControl1 / layoutControlGroup1 (orphan dead)'. 대조표 nscm-fe/features/supply/src/pages/tact-time/__asis-mapping__.md:9 머리글 '영역|AS-IS|To-Be|파일'(상태 열 없음), 12줄 칸 '미이식 (design 01 §1 dead)'. tools/Harness/verify/mapping_trace.py:440 의 상태 열 없는 표 대체 정규식은 구현|미구현|제외|해당없음|부분|완료|OK|N/A 만 받고, :540 RX_EXCL_ST 는 '미이식'을 제외 행으로 정의함. 두 목록이 달라 상태가 빈 값이 되고 :559 에서 X-LOC 로 감. tact-time 소스(ts, tsx, scss)에 usrLayoutControl1, layoutControlGroup1 이 0건이라 11-17 식별자 확인으로도 풀리지 않음. 상태 열이 없는 다른 표의 '미이식' 칸(capa-teep-report:215, 218, 220, production-plan-waterfall:173 등)은 머리글을 확인하지 않아 영향 건수 미측정. 개선안 20261202042754_INC('해당 없음' 띄어쓰기)와 같은 파일이며 내용은 겹치지 않음.",
@@ -18,10 +18,131 @@
   "levelWhy": "오판 1건(SCP0020 T-0b8653ba)",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T14:13:48+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T14:15:47+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 14:08:37), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1413"
+    },
+    {
+      "at": "2026-12-03T14:15:55+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T14:22:53+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T14:22:53+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 2건(합격 판정에서 뺌): v4 다음 CheckList 실행 뒤 checker_defect_scan.py 로 해당 탐지 행 수 감소 확인 (다음 실행이 있어야 확인) / v2 python tools/Harness/verify/engine_selfcheck.py PASS. (engine_selfcheck.py 는 전체 시험임. 묶음 지시('전체 시험 실행하지 않음, 묶음 마지막 안)"
+    },
+    {
+      "at": "2026-12-03T14:22:53+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 실행 못 함 1건, 반영 뒤 확인 1건. 2026-12-03 14:17:21 반영 전 selftest 112/112, 제외 행 1580 → 14:17:57 반영 뒤 selftest 117/117, 제외 행 1614, 바뀐 행 37건 모두 '미이식' 칸(diff.log). py_compile OK · 변경 17개 파일 · 대상 목록 밖 변경 12개: _artifacts/_diagnostics/MT_MIIISIK_20261203/after.json, _artifacts/_diagnostics/MT_MIIISIK_20261203/before.json, _artifacts/_diagnostics/MT_MIIISIK_20261203/diff.py, _artifacts/_diagnostics/MT_MIIISIK_20261203/excl_snapshot.py, _artifacts/_diagnostics/SSP0045_PERF_20261203/03_measure.py, _artifacts/_diagnostics/SSP0045_PERF_20261203/04_measure_small.py",
+      "log": ".vibe\\logs\\2026-12-03T14-15-56_20261202063739SELF2_claude_orch.log",
+      "sec": 164,
+      "costUsd": 1.1158019000000001,
+      "files": [
+        "tools/Harness/rules/ui_design_split.csv",
+        "tools/Harness/verify/e2e_suite.py",
+        "tools/Harness/verify/mapping_trace.py",
+        "tools/Harness/verify/run_verify.py",
+        "tools/Harness/verify/sheet_data_cond.py",
+        "_artifacts/_diagnostics/MT_MIIISIK_20261203/after.json",
+        "_artifacts/_diagnostics/MT_MIIISIK_20261203/before.json",
+        "_artifacts/_diagnostics/MT_MIIISIK_20261203/diff.py",
+        "_artifacts/_diagnostics/MT_MIIISIK_20261203/excl_snapshot.py",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/03_measure.py",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/04_measure_small.py",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/PKG_SSP0045.BODY.ASIS.sql",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/PKG_SSP0045.SPEC.ASIS.sql",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/out_BASE_40P.tsv",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/out_BASE_81P.tsv",
+        "_artifacts/_diagnostics/VMO_20261202141409/of_before.txt",
+        "_artifacts/_diagnostics/VMO_20261202141409/rv_before.txt"
+      ]
+    }
+  ],
   "self": true,
   "check": "S16",
   "selfKey": "S16|C|X-LOC|이 표에 구현 위치 열이 없고 행에도 파일 참조 없음 — 구현 위치 기입",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261202042754_INC"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796274812519,
+  "autoFp": "ae690441b0",
+  "applyStartMs": 1796274955527,
+  "aiEndMs": 1796275120121,
+  "postChecks": [
+    {
+      "n": 4,
+      "text": "다음 CheckList 실행 뒤 checker_defect_scan.py 로 해당 탐지 행 수 감소 확인",
+      "why": "다음 실행이 있어야 확인",
+      "status": "open",
+      "at": "2026-12-03T14:18:44+09:00"
+    },
+    {
+      "n": 2,
+      "text": "python tools/Harness/verify/engine_selfcheck.py PASS.",
+      "why": "engine_selfcheck.py 는 전체 시험임. 묶음 지시('전체 시험 실행하지 않음, 묶음 마지막 안 뒤 VMO 게이트가 1회 실행')로 미실행",
+      "status": "open",
+      "at": "2026-12-03T14:18:44+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-03T14:18:44+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 실행 못 함 1건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1413",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796275373175,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/mapping_trace.py --selftest: 반영 전 'selftest 112/112' → 반영 뒤 'selftest 117/117'. 추가 사례 5건 PASS(상태 열 없는 표 '미이식 (design 01 §1 dead)' = 제외 행, ** 뗌, 같은 표 '구현' 칸 행 = 종전 상태, 첫 칸 미이식 = 대상 아님, 상태 열 있는 표 = 종전). py_compile COMPILE_OK"
+      },
+      {
+        "n": 2,
+        "result": "blocked",
+        "note": "engine_selfcheck.py 는 전체 시험임. 묶음 지시('전체 시험 실행하지 않음, 묶음 마지막 안 뒤 VMO 게이트가 1회 실행')로 미실행"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "_artifacts/_diagnostics/MT_MIIISIK_20261203/excl_snapshot.py 전후 + diff.py: 대조표 140개 12406행, is_excl 1580 → 1614, 바뀐 행 37건 전부 빈 상태 → '미이식'으로 시작하는 칸, 종전 상태가 있던 행 변경 0, excl true→false 0. SCP0020 tact-time __asis-mapping__.md:12 excl False → True"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/mapping_trace.py"
+    ],
+    "verify_result": "2026-12-03 14:17:21 반영 전 selftest 112/112, 제외 행 1580 → 14:17:57 반영 뒤 selftest 117/117, 제외 행 1614, 바뀐 행 37건 모두 '미이식' 칸(diff.log). py_compile OK",
+    "note": "440줄 인라인 식을 row_status(cells, st_i) 함수로 뺌(RX_ST_FALLBACK 은 종전 정규식과 같음, RX_ST_NOPORT = '^(?:\\*\\*)?(미이식|이식 ?안 ?함)', 둘째 칸 이후만 봄, ** 제거). 근거 없는 '미이식' 행(metal-link-price:105, capa-loss-plan:202, shipment-plan-auto-ess:225와 227 등)은 개선안 설명대로 X-REASON 에서 FAIL 판정 대상이 됨. 반영 뒤 화면별 판정 결과는 미측정. 진단 스크립트는 _artifacts/_diagnostics/MT_MIIISIK_20261203/ 에 둠. git diff 의 다른 줄(543 '해당 ?없음')은 20261202042754_INC 반영분이며 건드리지 않음"
+  },
+  "snap": "prop_20261202063739_SELF_2"
 }

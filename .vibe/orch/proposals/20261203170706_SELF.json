@@ -1,0 +1,44 @@
+{
+ "id": "20261203170706_SELF",
+ "at": "2026-12-03T17:07:06+09:00",
+ "ms": 1796285226979,
+ "source": "self",
+ "status": "pending",
+ "sig": "인덱스에 없는 to be 화면 사실 폴더 n개 dmdn dmfn_n dmfn_n dmfn_n 확인",
+ "title": "인덱스에 없는 TO-BE 화면 사실 폴더 4개(DMD0001, DMF0005_01, DMF0021_01, DMF0035_01) 확인",
+ "evidence": "2026-12-03 16:38 Doc/tobefacts/screens 폴더 206개, screens/_index.csv screen_dir 202개. 인덱스에 없는 폴더 4개: DMD0001, DMF0005_01, DMF0021_01, DMF0035_01",
+ "targets": [
+  "Doc/tobefacts/screens/DMD0001",
+  "Doc/tobefacts/screens/DMF0005_01",
+  "Doc/tobefacts/screens/DMF0021_01",
+  "Doc/tobefacts/screens/DMF0035_01"
+ ],
+ "before_after": "전: 인덱스에 없는 폴더 4개를 화면ID로 바로 읽는 도구가 옛 사실로 읽음. 후: 폴더마다 FE MENU_ID 와 날짜를 보고 지우거나 남김",
+ "verify": "screens 폴더 중 screens/_index.csv screen_dir 에 없는 폴더 수. 지금 4. 기대 0(남기는 폴더는 사유 기록)",
+ "rollback": "git checkout HEAD -- <폴더>",
+ "impact": "fix",
+ "level": "",
+ "levelWhy": "",
+ "incident": "",
+ "screen": "",
+ "history": [
+  {
+   "at": "2026-12-03 18:26:24",
+   "by": "사용자",
+   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
+  }
+ ],
+ "self": true,
+ "check": "FU",
+ "selfKey": "FU|20261201082707_SELF",
+ "kind": "fix",
+ "autoWaitMs": 1801473984264,
+ "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+ "park": {
+  "group": "보완",
+  "at": "2026-12-03 18:26:24",
+  "by": "사용자 지시 2026-12-03 재취합",
+  "from": "미룬 항목"
+ },
+ "autoTried": false
+}

@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-04T00:12:24+09:00",
+  "end": "2026-12-04T00:14:02+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "클로드코드의 경우에는 세션이 길어지는 경우에 자동으로 압축을 하거나 초기화 필요등의 행위가 있습니다. VMA 의 경우에는 어떤 경우에 이러한 액션을 해야 하는 경우가 있을 까요?",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-04T00-12-24_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

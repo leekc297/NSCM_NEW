@@ -41,6 +41,13 @@ const mkProp = (id, rel, before) => {
   const sc = require(path.join(dir, 'orch-selfcheck')); sc.init({ paths: () => p, vmDir: dir, timer: false, incidents: false, autoSync: false, inventory: false, docStyle: false });
   sc.recoverStale(); const p3 = im.get('P3');
   chk('자가진단 recoverStale = 다시 대기(apply-failed 아님)', p3.status === 'pending' && R(rel3) === 'c = 1;\n', p3.status);
+  chk('사람 승인 없이 시작한 반영 = 끊겨도 approvedWait 안 만듦', !p1.approvedWait && !p3.approvedWait);
+  // ④ 2026-12-04 사람 승인으로 시작한 반영이 창 다시 로드로 끊김 = 승인 유지(approvedWait 되살림). 실례 20261204035313_SELF 07:11:17
+  const rel4 = 'tools/VibeManager/d.js'; const pr4 = mkProp('P4', rel4, 'd = 1;\n'); pr4.applyBy = { by: '사용자(VMA)', ms: 123 }; fs.writeFileSync(path.join(vibeDir, 'orch', 'proposals', 'P4.json'), JSON.stringify(pr4)); fs.writeFileSync(path.join(root, rel4), 'd = 2;\n');
+  const r4 = im.recoverInterrupted('P4'); const p4 = im.get('P4');
+  chk('④ 사람 승인 반영 끊김 = approvedWait 되살림(by, 승인 시각 유지)', p4.status === 'pending' && p4.approvedWait && p4.approvedWait.by === '사용자(VMA)' && p4.approvedWait.ms === 123 && /사람 승인 유지/.test(r4.note), JSON.stringify(p4.approvedWait));
+  const src = fs.readFileSync(path.join(dir, 'orch-improve.js'), 'utf8');
+  chk('④ 반영 시작 = 사람 승인을 applyBy 로 보관', src.includes('if (waited) pr.applyBy = { by: waited.by, ms: waited.ms }; else if (by && !isAutoBy(by)) pr.applyBy = { by, ms: Date.now() }; else delete pr.applyBy;'));
   try { sc.dispose(); } catch { } try { agent.dispose(); } catch { } try { watch.dispose(); } catch { } try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.log('FAIL 예외', e.stack); process.exit(1); });

@@ -75,10 +75,30 @@
  ],
  "id": "SYS0020",
  "uiName": "SMS Setup",
- "menuPath": "SYSTEM> 메뉴 미등록> SMS Setup",
+ "menuPath": "SYSTEM> System> SMS Setup",
  "captures": [
   "captures/SYS0020.png"
  ],
- "facts": [],
- "buttons": []
+ "facts": [
+  "Doc/tobefacts/screens/SCM0007/",
+  "Doc/asisfacts/screens/SCM0007/",
+  "Doc/gen/SYS0020/"
+ ],
+ "buttons": [
+  "allReceiver:DELETE",
+  "allReceiver:INSERT",
+  "allReceiver:SAVE",
+  "allReceiver:SEARCH",
+  "main:DELETE",
+  "main:INSERT",
+  "main:SAVE",
+  "main:SEARCH",
+  "message:DELETE",
+  "message:INSERT",
+  "message:SAVE",
+  "message:SEARCH",
+  "selReceiver:DELETE",
+  "selReceiver:SAVE",
+  "selReceiver:SEARCH"
+ ]
 }

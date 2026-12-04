@@ -1,0 +1,32 @@
+{
+  "id": "20261204100526_INC",
+  "at": "2026-12-04T10:05:26+09:00",
+  "ms": 1796346326131,
+  "source": "incident",
+  "status": "pending",
+  "sig": "준비 확인이 반영 세션 작업 폴더 밖 대상을 claude 호출 전에 거름",
+  "title": "준비 확인이 반영 세션 작업 폴더 밖 대상을 Claude 호출 전에 거름",
+  "evidence": "orch-selfcheck.js:913 preflight 에 sessionOnly, modeBlocked 조건만 있고 저장소 밖 경로 조건 없음. 20261202163134_SELF 가 승인 3회마다 Claude 를 불러 27초, 26초, 27초 쓰고 같은 사유로 실패함",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_preflight.js"
+  ],
+  "before_after": "전: 저장소 밖 대상(outsideOk 거짓)도 준비 확인을 통과해 Claude 반영이 시작됨. 후: 대상이 저장소, 임시 폴더, outsideAutoRoots 밖이고 이번 실행에 그 폴더를 넘기지 않으면(20261204085337_INC 미반영이거나 사용자 승인 없음) kind 'session' 으로 '반영 대기(저장소 밖 경로)'를 두고 Claude 를 부르지 않음",
+  "verify": "node tools/VibeManager/test/run_all.js tools/VibeManager. 지금 잰 값 = 09:40 ALL OK 209/209 PASS 5030 FAIL 0(20261201113001_SELF_2 기록). 기대값 = 새 시험 표본(targets C:/Users/LG/x, 승인 없음)에서 preflight ok false, kind session. 반영 전 미측정",
+  "rollback": "orch-selfcheck.js 반영 전 사본으로 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261204_080409_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-04 10:05:31",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801530331088,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

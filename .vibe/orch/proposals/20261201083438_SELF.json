@@ -3,7 +3,7 @@
   "at": "2026-12-01T08:34:38+09:00",
   "ms": 1796081678742,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "dmfn 동적 칸 편집 기대 행 추가 여부",
   "title": "DMF0044 동적 칸 편집 기대 행 추가 여부",
   "evidence": "DMF0044_Sales_Reports.cs:337, 359 잠금이 동적 칸인데 edit_expect.csv 에 <DYNAMIC:LOOP> 행이 없음(전개하면 50 → 51행)",
@@ -18,10 +18,107 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T17:27:17+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T17:29:30+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4486, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:22:57), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1727"
+    },
+    {
+      "at": "2026-12-03T17:29:35+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T17:37:13+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4490, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T17:37:13+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 17:34 기준. 반영 전 → 반영 뒤: 행 수 차이 0 → 1(DMF0044 edit_expect.csv 50 → 51), 실패 0 → 0, 바뀐 칸 0 → 0, UNKNOWN 80 → 80, RAW 규칙 213 → 213. python -m py_compile 통과. facts_lockrules.py --selftest 'ALL PASS'. 결과 파일 .vibe/orch/selfcheck/lockfacts_regen_before_083438.json, lockfacts_regen_after_083438.jso · 변경 24개 파일 · 대상 목록 밖 변경 6개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/asisfacts/screens/DMF0020/edit_expect.csv, Doc/asisfacts/screens/DMF0020/lock_rules.csv, Doc/asisfacts/screens/DMF0044/edit_expect.csv, Doc/asisfacts/screens/SSP0046/color_rules.csv, Doc/asisfacts/screens/SSP0046/lock_rules.csv",
+      "log": ".vibe\\logs\\2026-12-03T17-29-35_20261201083438SELF_claude_orch.log",
+      "sec": 330,
+      "costUsd": 0.6349690999999998,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/asisfacts/screens/DMF0020/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0044/edit_expect.csv",
+        "Doc/asisfacts/screens/SSP0046/color_rules.csv",
+        "Doc/asisfacts/screens/SSP0046/lock_rules.csv",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "tools/Analysis/verify_query/verify_query.py",
+        "tools/AsisLive/asis_live_scen_run.py",
+        "tools/CloudPkg/cloud_pkg.py",
+        "tools/Docs/make_testcases.py",
+        "tools/Harness/rules/lockfacts_scan_ignore.csv",
+        "tools/Harness/verify/asis_live.py",
+        "tools/Harness/verify/facts_lockrules.py",
+        "tools/Harness/verify/form_scen_gen.py",
+        "tools/Harness/verify/gen_expect.py",
+        "tools/Harness/verify/ledger_diff.py",
+        "tools/Harness/verify/sort_check.py",
+        "tools/Harness/verify/source_snap.py",
+        "tools/Harness/verify/unverified_resolve.py",
+        "tools/Harness/verify/verify_if_stale.py",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261130181533_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796286405229,
+  "autoFp": "9f91585395",
+  "applyStartMs": 1796286575174,
+  "aiEndMs": 1796286906299,
+  "verifyJudge": {
+    "at": "2026-12-03T17:35:10+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4490, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1727",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796287033017,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/lockfacts_scan.py --regen-compare 실행. 반영 전: '52화면 · 실패 0 · 행 수 차이 0 · 바뀐 칸 0'. 반영 뒤: '52화면 · 실패 0 · 행 수 차이 1 · 바뀐 칸 0 · ! DMF0044 edit_expect.csv 50 → 51' (도구가 행 수 차이가 있으면 exit 1을 냄. 기대한 차이임)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/facts_lockrules.py"
+    ],
+    "verify_result": "2026-12-03 17:34 기준. 반영 전 → 반영 뒤: 행 수 차이 0 → 1(DMF0044 edit_expect.csv 50 → 51), 실패 0 → 0, 바뀐 칸 0 → 0, UNKNOWN 80 → 80, RAW 규칙 213 → 213. python -m py_compile 통과. facts_lockrules.py --selftest 'ALL PASS'. 결과 파일 .vibe/orch/selfcheck/lockfacts_regen_before_083438.json, lockfacts_regen_after_083438.json",
+    "note": "facts_lockrules.py 2482-2483행 dyn_old 계산과 동적 칸 제외 조건을 지우고 주석에 반영 id를 적음. 되돌리기 = dyn_old 조건 복원. 전체 시험(run_all.js, engine_selfcheck.py 전체)은 지시대로 실행하지 않음. VMO 게이트가 실행함"
+  },
+  "snap": "prop_20261201083438_SELF"
 }

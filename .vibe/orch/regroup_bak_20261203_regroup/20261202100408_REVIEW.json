@@ -1,0 +1,33 @@
+{
+  "id": "20261202100408_REVIEW",
+  "at": "2026-12-02T10:04:08+09:00",
+  "ms": 1796173448665,
+  "source": "review",
+  "status": "pending",
+  "sig": "wb claude end fields",
+  "title": "측정 추가: 체인, 프롬프트 Claude 끝 기록에 결과 줄 여부, 마지막 줄 종류, 턴 수, 시간 초과를 남김",
+  "evidence": "events.jsonl 7일 claude.end 847건 중 source orch 740건은 hasResult, lastType, turns, timedOut 이 있고 chain 81건, prompt 26건(합 107건)은 4개 필드가 없음. 집계 byPurpose 'chain 체인 단계' 60309.3초, 'prompt 프롬프트' 9510.6초(Claude 전체 278581.7초의 25%)를 턴 수, 결과 줄 유무로 나눌 수 없음. 예: '[2/7] 분석 내용 작성' 37건 ms_run 중앙 695초인데 turns 없음. orch-watch.js:349 R7 분류는 hasResult === false 일 때 '결과 줄 없이 끊김' 으로 나누는데 체인 기록은 필드가 없어 '응답 중 종료' 또는 '미분류' 로만 감. orch-improve.js:274 noResult 도 체인 호출을 세지 못함. 원인: workbench.js:1206 claude.end 가 exit, ms_run, anyOutput, resultError, session, stderrTail, log, runId, stoppedBy 만 씀(orch-agent.js:327 은 hasResult, lastType, turns, timedOut 포함)",
+  "targets": [
+    "tools/VibeManager/workbench.js",
+    "tools/VibeManager/test/t_wb_claude_end.js"
+  ],
+  "before_after": "workbench.js claude.end 필드 9개 → orch-agent.js 와 같은 hasResult(결과 줄 받음), lastType(마지막 stream 줄 종류 80자), turns(결과 줄 num_turns, 없으면 0), timedOut(시간 초과로 끊음) 4개 추가. 비용은 지금처럼 claude.result 로 셈",
+  "verify": "node tools/VibeManager/test/t_wb_claude_end.js(신규): workbench.js 의 evt(p, 'claude.end' 줄에 hasResult, lastType, turns, timedOut 4개가 있는지 검사. 반영 전 0/4 → 반영 뒤 4/4. 반영 뒤 첫 체인 실행 다음 events.jsonl 의 source chain claude.end 중 hasResult 필드가 있는 건수 반영 전 0/81 → 반영 뒤 새 기록 전부",
+  "rollback": "workbench.js 를 반영 전 사본(.bak_<시각>)으로 되돌리고 t_wb_claude_end.js 삭제",
+  "impact": "fix",
+  "level": "L1",
+  "levelWhy": "기록 필드 누락. 동작 변경 없음",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    "tools/VibeManager/test/t_wb_claude_end.js"
+  ],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261202043220_VISION"
+}

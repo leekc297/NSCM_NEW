@@ -51,7 +51,7 @@ async function handleStop(inc, deps) {
     const killed = []; for (const pid of pids) if (await (deps.kill || killTree)(pid)) killed.push(pid);
     let how = '';
     if (ev.job) { try { const jr = deps.jobRunner || require('./job-runner'); const r = jr.stopScreen(inc.screen, 'VMO 자가 복구', `R14 ${inc.id}`); how = `VMW 작업 ${ev.job} 화면 중지 ${r && r.none ? '대상 없음' : '요청'}`; } catch (e) { how = `VMW 작업 중지 실패 ${e.message}`; } }
-    else if (typeof wb === 'number') { try { const ok = (deps.stopInst || require('./workbench').stopInst)(wb, 'VMO 자가 복구'); how = ok ? `VM#${wb} 창 중지 요청` : `VM#${wb} 창 없음`; } catch (e) { how = `창 중지 실패 ${e.message}`; } }
+    else if (typeof wb === 'number') { try { const ok = (deps.stopInst || require('./workbench').stopInst)(wb, 'VMO 자가 복구'); how = ok ? `VMU#${wb} 창 중지 요청` : `VMU#${wb} 창 없음`; } catch (e) { how = `창 중지 실패 ${e.message}`; } }
     const count0 = inc.count || 1;
     await new Promise(r => setTimeout(r, deps.recheckMs != null ? deps.recheckMs : 30000));
     const after = watch.get(inc.id) || inc; const alive = state.snapshot().chains.some(c => c.runId === ev.runId);

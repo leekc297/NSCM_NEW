@@ -3,7 +3,7 @@
   "at": "2026-12-01T11:29:52+09:00",
   "ms": 1796092192713,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/analysis/verify_query/verify_query.py|회신결과글에원인줄과분석파일링크가없음vq줄과오류번호표를나열하고조치링크는pl",
   "title": "사용자 지시 R323 같은 문제: tools/Analysis/verify_query/verify_query.py:1078 회신 결과 글에 '원인' 줄과 분석 파일 링크가 없음. VQ 줄과 오류 번호 표를 나열하고, 조치 링크는 PLS-00201 일 때만 나옴. 읽은 자료는 파일 이름",
   "evidence": "규칙 R323 \"사용자가 회신한 실행 결과를 분석하는 작업은 원인, 근거 값, 조치를 답변 본문에 적고 분석 파일 링크를 함께 제시함\" (원래 지시 2026-11-25 14:11 \"클라우드 분석 내용이 안보입니다..\") · tools/Analysis/verify_query/verify_query.py:1078 L += ['## 회신 결과 해석', '읽은 자료 %s. VQ 줄 %d개%s'",
@@ -18,7 +18,88 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T17:10:25+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T17:13:53+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4483, FAIL 0)(시험 다시 잼: VM 밖 파일 변경: cl), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1710"
+    },
+    {
+      "at": "2026-12-03T17:13:58+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T17:24:29+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4486, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T17:24:29+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js (node tools/VibeManager/test/run_all.js 는 전체 시험이라 묶음 지시('전체 시)"
+    },
+    {
+      "at": "2026-12-03T17:24:29+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 2026-12-03 17:15:38 반영 전 selftest: PASS 47줄, 'ALL PASS' → 2026-12-03 17:16:53 반영 뒤 py_compile COMPILE_OK, selftest PASS 52줄, 'ALL PASS'(추가 5건: 원인 줄이 해석 앞, 이상 0건은 원인 미확인 / 이상 행 원인, 근거, 조치 / 오류 번호 원인 / 분석 MD 저장, 링크 / --out 저장소 안이면 그 파일 링크) · 변경 40개 파일 · 대상 목록 밖 변경 29개: Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_TestCases4_v1.0.xlsx.style.csv, Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_UI분석서_v1.0.xlsx.style.csv, Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_화면설계서_v1.0.xlsx.style.csv, Doc/_doc_style/orch-usercheck.js.style.csv, _artifacts/_tmp/tc_csv_after/SCP0096_ShipmentWorkingDayOSP_GAP_v1.0.xlsx, _artifacts/_tmp/tc_csv_after/SCP0096_ShipmentWorkingDayOSP_TestCases4_v1.0.xlsx",
+      "log": ".vibe\\logs\\2026-12-03T17-13-59_20261201112952SELF2_claude_orch.log",
+      "sec": 199,
+      "costUsd": 1.1190623,
+      "files": [
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_TestCases4_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_UI분석서_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_화면설계서_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_common/CLOUD_USER_ERROR_LIST_20261123.sql",
+        "tools/Analysis/verify_query/verify_query.py",
+        "tools/CloudPkg/cloud_pkg.py",
+        "tools/Docs/make_testcases.py",
+        "tools/Harness/prompts/vmo_work_facts.md",
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "_artifacts/_tmp/count_csv_tc.py",
+        "_artifacts/_tmp/sample_tc.py",
+        "_artifacts/_tmp/tc_csv_after/SCP0096_ShipmentWorkingDayOSP_GAP_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_after/SCP0096_ShipmentWorkingDayOSP_TestCases4_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_after/SCP0096_ShipmentWorkingDayOSP_UI분석서_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_after/SCP0096_ShipmentWorkingDayOSP_화면설계서_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_after/count.txt",
+        "_artifacts/_tmp/tc_csv_after/log.txt",
+        "_artifacts/_tmp/tc_csv_after/sample.txt",
+        "_artifacts/_tmp/tc_csv_after2/SCP0096_ShipmentWorkingDayOSP_GAP_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_after2/SCP0096_ShipmentWorkingDayOSP_TestCases4_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_after2/SCP0096_ShipmentWorkingDayOSP_UI분석서_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_after2/SCP0096_ShipmentWorkingDayOSP_화면설계서_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_after2/count.txt",
+        "_artifacts/_tmp/tc_csv_after2/log.txt",
+        "_artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_GAP_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_TestCases4_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_UI분석서_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_화면설계서_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_before/count.txt",
+        "_artifacts/_tmp/tc_csv_before/log.txt",
+        "_artifacts/_tmp/vmo723/before.json",
+        "_artifacts/_tmp/vmo723/before4.json",
+        "_artifacts/_tmp/vmo723/run_before.txt",
+        "_artifacts/_tmp/vmo723/run_before4.txt",
+        "_artifacts/_tmp/vmo723/st_after.txt",
+        "_artifacts/_tmp/vmo723/st_before.txt"
+      ]
+    },
+    {
+      "at": "2026-12-03T17:31:10+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-03T17:22:57+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
   "plain": {
     "what": "사용자가 회신한 실행 결과를 분석하는 작업은 원인, 근거 값, 조치를 답변 본문에 적고 분석 파일 링크를 함께 제시함 규칙을 tools/Analysis/verify_query/verify_query.py 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -28,5 +109,59 @@
   "check": "S13",
   "selfKey": "S13|R323|tools/Analysis/verify_query/verify_query.py",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261201112950_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796285400201,
+  "autoFp": "82d25645bb",
+  "applyStartMs": 1796285638261,
+  "aiEndMs": 1796285838613,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "node tools/VibeManager/test/run_all.js 는 전체 시험이라 묶음 지시('전체 시험은 실행하지 않는다, 마지막 안 뒤 VMO 게이트가 1회 실행')로 실행 안 함. 웹뷰 파일 아님(t_webview_syntax.js 해당 없음). 대신 고친 파일 구문 검사 python -m py_compile = COMPILE_OK, python",
+      "status": "closed",
+      "at": "2026-12-03T17:17:25+09:00",
+      "closedAt": "2026-12-03T17:31:10+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-03T17:22:57+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-03T17:17:25+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4486, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1710",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796286268981,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "node tools/VibeManager/test/run_all.js 는 전체 시험이라 묶음 지시('전체 시험은 실행하지 않는다, 마지막 안 뒤 VMO 게이트가 1회 실행')로 실행 안 함. 웹뷰 파일 아님(t_webview_syntax.js 해당 없음). 대신 고친 파일 구문 검사 python -m py_compile = COMPILE_OK, python -u verify_query.py selftest = PASS 47 → 52, 'ALL PASS'"
+      }
+    ],
+    "changed_files": [
+      "tools/Analysis/verify_query/verify_query.py"
+    ],
+    "verify_result": "2026-12-03 17:15:38 반영 전 selftest: PASS 47줄, 'ALL PASS' → 2026-12-03 17:16:53 반영 뒤 py_compile COMPILE_OK, selftest PASS 52줄, 'ALL PASS'(추가 5건: 원인 줄이 해석 앞, 이상 0건은 원인 미확인 / 이상 행 원인, 근거, 조치 / 오류 번호 원인 / 분석 MD 저장, 링크 / --out 저장소 안이면 그 파일 링크)",
+    "note": "answer() 회신 해석 앞에 '## 원인'(원인, 근거 값, 조치 또는 원인 미확인과 다음 확인) 추가, CODE_ACT 코드별 뜻·조치 표, save_reply_md() 가 --out(저장소 안) 또는 Doc/verify/<ID>/VQ_REPLY_<ID>_<시각>.md 를 link() 로 '## 분석 파일' 절에 출력, main 의 ask, reply 가 out 전달, 읽은 자료는 저장소 안이면 링크. 실제 회신 파일로 reply 실행은 Doc/verify 와 runs.jsonl 에 쓰기 때문에 하지 않고 selftest 로 확인. git diff --stat 은 이 파일 +128 -26 로 이번 변경보다 큼. 커밋 전 변경이 섞여 있으나 범위는 미확인."
+  },
+  "snap": "prop_20261201112952_SELF_2"
 }

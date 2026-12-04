@@ -382,6 +382,9 @@ function dispose(killServers) {
   for (const k of Object.keys(guardTail)) { try { guardTail[k](); } catch { } delete guardTail[k]; }
   for (const s of servers.values()) { try { s.stopTail && s.stopTail(); } catch { } if (killServers && s.pid) killTree(s.pid); }
   if (killServers) { servers.clear(); saveReg(); }
+  // 다시 init 할 때 새 루트로 시작하고 상태 표시줄 항목이 쌓이지 않게 비움(2026-12-03 개선안 20261202190357_SELF)
+  for (const k of Object.keys(bars)) { try { bars[k].dispose(); } catch { } delete bars[k]; }
+  root = ''; vibeDir = '';
   started = false;
 }
 

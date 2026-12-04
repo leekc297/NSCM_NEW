@@ -1,0 +1,112 @@
+-- SOURCE-FRESH: SCM_MGR.PKG_SSP0045 PACKAGE BODY LAST_DDL=2026-12-03 15:46:06 FETCHED=2026-12-03 15:46 DB=ZIOUI1
+-- PKG_SSP0045 조회 문장 실행 계획 설정 고정(PACKAGE BODY 1개). P_SSP0045_GET_SHIPMENT_REQUEST 안 조회 문장에
+--   /*+ OPT_PARAM('optimizer_adaptive_plans' 'true') OPT_PARAM('optimizer_dynamic_sampling' 2) */
+-- 를 넣음. 바꿀 곳을 먼저 전부 확인하고, 하나라도 맞지 않으면 아무것도 바꾸지 않고 멈춤. 이미 적용했으면 건너뜀
+-- 원문의 CR(CHR(13))은 빼고 비교, 치환함
+SET DEFINE OFF
+SET SQLBLANKLINES ON
+SET SERVEROUTPUT ON SIZE UNLIMITED
+SET LINESIZE 220
+SET PAGESIZE 500
+WHENEVER SQLERROR EXIT FAILURE
+ALTER SESSION SET CURRENT_SCHEMA = SCM_MGR;
+
+DECLARE
+  N NUMBER;
+BEGIN
+  SELECT COUNT(*) INTO N FROM ALL_TABLES WHERE OWNER = 'SCM_MGR' AND TABLE_NAME = 'ZB_SSP0045_OPTP_20261203';
+  IF N = 0 THEN
+    EXECUTE IMMEDIATE 'CREATE TABLE SCM_MGR.ZB_SSP0045_OPTP_20261203 (OBJ_NAME VARCHAR2(128) PRIMARY KEY, LAST_DDL DATE, SAVED_AT DATE, SRC CLOB)';
+  END IF;
+END;
+/
+
+DECLARE
+  SRC   CLOB;
+  ORG   CLOB;
+  BODY  CLOB;
+  STATE VARCHAR2(10) := 'NEW';
+  BAD   NUMBER := 0;
+  E     NUMBER := 0;
+  P1    NUMBER;
+  P2    NUMBER;
+  MARK  CONSTANT VARCHAR2(400) := q'~ * 2026.12.03   ZIONEX       속도 개선 : P_SSP0045_GET_SHIPMENT_REQUEST 조회 문장~';
+  HPREV CONSTANT VARCHAR2(400) := q'~ * 2026.12.03   ZIONEX       속도 개선 : P_SSP0045_GET_SHIPMENT_REQUEST Inspection plan(SCM_DNM_PLAN_FROZEN_V) 별도 INSERT, 특성 공정 목록 변수 전달~';
+  HADD  CONSTANT VARCHAR2(400) := q'~ * 2026.12.03   ZIONEX       속도 개선 : P_SSP0045_GET_SHIPMENT_REQUEST 조회 문장 25곳에 실행 계획 설정 고정(optimizer_adaptive_plans TRUE, optimizer_dynamic_sampling 2)~';
+
+  PROCEDURE W(P VARCHAR2) IS BEGIN DBMS_OUTPUT.PUT_LINE(P); END;
+
+  PROCEDURE R(P_NAME VARCHAR2, P_PAT VARCHAR2, P_REP VARCHAR2, P_CORP NUMBER, P_MIN NUMBER) IS
+    K NUMBER;
+  BEGIN
+    IF STATE <> 'NEW' THEN RETURN; END IF;
+    K := REGEXP_COUNT(BODY, P_PAT);
+    IF K < P_MIN OR (P_MIN = 1 AND P_CORP = 1 AND K <> 1) THEN
+      BAD := BAD + 1; W('[중지] ' || P_NAME || ' ' || K || '건, 사내 ' || P_CORP || '건');
+    ELSE
+      BODY := REGEXP_REPLACE(BODY, P_PAT, P_REP);
+      W('[확인] ' || P_NAME || ' ' || K || '곳 (사내 ' || P_CORP || '곳)');
+    END IF;
+  END;
+BEGIN
+  DBMS_LOB.CREATETEMPORARY(ORG, TRUE);
+  FOR X IN (SELECT TEXT FROM ALL_SOURCE WHERE OWNER = 'SCM_MGR' AND TYPE = 'PACKAGE BODY' AND NAME = 'PKG_SSP0045' ORDER BY LINE) LOOP
+    DBMS_LOB.WRITEAPPEND(ORG, LENGTH(X.TEXT), X.TEXT);
+  END LOOP;
+  IF DBMS_LOB.GETLENGTH(ORG) = 0 THEN
+    RAISE_APPLICATION_ERROR(-20997, 'PKG_SSP0045 PACKAGE BODY 원문 없음');
+  END IF;
+  SRC := REPLACE(ORG, CHR(13));
+  IF DBMS_LOB.INSTR(SRC, MARK) > 0 THEN
+    STATE := 'DONE'; W('[건너뜀] PKG_SSP0045 이미 적용됨');
+  ELSE
+    P1 := DBMS_LOB.INSTR(SRC, 'PROCEDURE P_SSP0045_GET_SHIPMENT_REQUEST');
+    P2 := DBMS_LOB.INSTR(SRC, 'END P_SSP0045_GET_SHIPMENT_REQUEST;');
+    IF NVL(P1, 0) = 0 OR NVL(P2, 0) <= P1 THEN
+      RAISE_APPLICATION_ERROR(-20996, 'P_SSP0045_GET_SHIPMENT_REQUEST 구간 없음. 바꾼 객체 0개');
+    END IF;
+    IF DBMS_LOB.INSTR(SRC, HPREV || CHR(10)) = 0 OR DBMS_LOB.INSTR(SRC, HPREV || CHR(10), 1, 2) > 0 THEN
+      BAD := BAD + 1; W('[중지] 앞 패키지 이력 줄이 1건이 아님(SSP0045_PERF_CLOUD_20261203 미적용)');
+    END IF;
+    BODY := SUBSTR(SRC, P1, P2 - P1);
+  END IF;
+
+  R(q'~INSERT GT~', q'~INSERT INTO GT_SSP0045_~', q'~INSERT /*+ OPT_PARAM('optimizer_adaptive_plans' 'true') OPT_PARAM('optimizer_dynamic_sampling' 2) */ INTO GT_SSP0045_~', 19, 1);
+  R(q'~품목 목록~', q'~SELECT DISTINCT IA\.ITEM_ID~', q'~SELECT /*+ OPT_PARAM('optimizer_adaptive_plans' 'true') OPT_PARAM('optimizer_dynamic_sampling' 2) */ DISTINCT IA.ITEM_ID~', 1, 1);
+  R(q'~계획 버전~', q'~SELECT (PLAN_START_YYYYMMDD\s+, PLAN_TYPE\s+, PLAN_SEQ\s+INTO)~', q'~SELECT /*+ OPT_PARAM('optimizer_adaptive_plans' 'true') OPT_PARAM('optimizer_dynamic_sampling' 2) */ \1~', 1, 1);
+  R(q'~대상 품목 건수~', q'~SELECT COUNT\(\*\) INTO V_FILTER_CNT~', q'~SELECT /*+ OPT_PARAM('optimizer_adaptive_plans' 'true') OPT_PARAM('optimizer_dynamic_sampling' 2) */ COUNT(*) INTO V_FILTER_CNT~', 1, 1);
+  R(q'~특성 공정~', q'~SELECT COUNT\(\*\)(\s+, MAX\(CASE WHEN RN =  1)~', q'~SELECT /*+ OPT_PARAM('optimizer_adaptive_plans' 'true') OPT_PARAM('optimizer_dynamic_sampling' 2) */ COUNT(*)\1~', 1, 1);
+  R(q'~LT DAY~', q'~UPDATE GT_SSP0045_SHIP_ROW~', q'~UPDATE /*+ OPT_PARAM('optimizer_adaptive_plans' 'true') OPT_PARAM('optimizer_dynamic_sampling' 2) */ GT_SSP0045_SHIP_ROW~', 1, 1);
+  R(q'~결과 조회~', q'~'SELECT P\.DIVISION_ID'~', q'~'SELECT /*+ OPT_PARAM(''optimizer_adaptive_plans'' ''true'') OPT_PARAM(''optimizer_dynamic_sampling'' 2) */ P.DIVISION_ID'~', 1, 1);
+
+  IF BAD > 0 THEN
+    RAISE_APPLICATION_ERROR(-20999, '원문이 기준과 달라 멈춤. 바꾼 객체 0개. 위 [중지] 줄을 회신');
+  END IF;
+
+  IF STATE = 'NEW' THEN
+    SRC := SUBSTR(SRC, 1, P1 - 1) || BODY || SUBSTR(SRC, P2);
+    SRC := REPLACE(SRC, HPREV || CHR(10), HPREV || CHR(10) || HADD || CHR(10));
+    DELETE FROM SCM_MGR.ZB_SSP0045_OPTP_20261203 WHERE OBJ_NAME = 'PKG_SSP0045';
+    INSERT INTO SCM_MGR.ZB_SSP0045_OPTP_20261203 (OBJ_NAME, LAST_DDL, SAVED_AT, SRC)
+    SELECT 'PKG_SSP0045', (SELECT LAST_DDL_TIME FROM ALL_OBJECTS WHERE OWNER = 'SCM_MGR' AND OBJECT_TYPE = 'PACKAGE BODY' AND OBJECT_NAME = 'PKG_SSP0045'), SYSDATE, ORG
+      FROM DUAL;
+    COMMIT;
+    BEGIN
+      EXECUTE IMMEDIATE TO_CLOB('CREATE OR REPLACE ') || SRC;
+      W('[적용] PKG_SSP0045 PACKAGE BODY');
+    EXCEPTION
+      WHEN OTHERS THEN
+        IF SQLCODE <> -24344 THEN RAISE; END IF;
+        EXECUTE IMMEDIATE TO_CLOB('CREATE OR REPLACE ') || ORG;
+        E := E + 1;
+        W('[컴파일 오류, 원문 복원] PKG_SSP0045');
+    END;
+  END IF;
+
+  IF E > 0 THEN
+    RAISE_APPLICATION_ERROR(-20998, '컴파일 오류 ' || E || '건, 원문으로 되돌림. 위 줄을 회신');
+  END IF;
+  SELECT COUNT(*) INTO E FROM ALL_ERRORS WHERE OWNER = 'SCM_MGR' AND NAME = 'PKG_SSP0045';
+  W('컴파일 오류 ' || E || '건');
+END;
+/

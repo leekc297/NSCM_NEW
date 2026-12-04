@@ -1,0 +1,30 @@
+{
+  "id": "20261203125921_SELF",
+  "at": "2026-12-03T12:59:21+09:00",
+  "ms": 1796270361768,
+  "source": "self",
+  "status": "pending",
+  "sig": "steps.json pf.batchreply pf.uireply 제목과 quick.json 단계 desc 의 회신 파일 표기를 업무 입력 회신 파일까지 넓힘",
+  "title": "steps.json PF.batchReply, PF.uiReply 제목과 quick.json 단계 desc 의 회신 파일 표기를 업무 입력 회신 파일까지 넓힘",
+  "evidence": "tools/VibeManager/steps.json 1425, 1446줄 제목 '*_RESULT* → _회신정리.xlsx', quick.json 회신 정리 단계 desc '*_RESULT* → _회신정리.xlsx'",
+  "targets": [
+    "tools/VibeManager/steps.json",
+    "tools/VibeManager/quick.json"
+  ],
+  "before_after": "'*_RESULT* → _회신정리.xlsx' → '회신 파일(업무 입력, 없으면 *_RESULT*) → _회신정리.xlsx'",
+  "verify": "node tools/VibeManager/test/t_perf_job.js 반영 전 PASS 22 ALL PASS, 기대 반영 뒤 같음(표기만 변경)",
+  "rollback": "두 파일 .bak",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202114714_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796288491888,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

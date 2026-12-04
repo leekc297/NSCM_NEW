@@ -1,0 +1,198 @@
+{
+  "gate": 5,
+  "title": "원장 재생성 행 비교",
+  "bundle": "B3",
+  "started": "2026-12-04 07:31:44",
+  "ended": "2026-12-04 07:32:17",
+  "cmd": "python -u tools/Harness/verify/ledger.py <ID> --asis <ID> (run_verify.py 와 같은 인자)",
+  "method": "원본 사본 → 묶음 이전 코드로 바꿔 끼워 재생성(기준) → 묶음 코드로 되돌려 재생성 2회 → 행 다중집합 비교(기준 대 1회, 1회 대 2회) → 원장 사본으로 복원 → sha256 대조. 저장된 원장 대 재생성은 참고(stored_vs_base)",
+  "screens": {
+    "SCP0005": {
+      "original": {
+        "sha256": "5170def08ef33cfa018dc7539c668c5ba8616bfce1b47ab57b728a8002356305"
+      },
+      "original_equals_p0_baseline": false,
+      "base_run": {
+        "exit": 0,
+        "sec": 1.1,
+        "tail": [
+          "  RULE_SCREEN 223 · SP 10 · SEARCH 20 · COLUMN 284 · MSG 11 · ASIS 98 · DEFECT 50 · GENERAL 551 · CONFIRMED 110"
+        ],
+        "code": "묶음 이전(ledger backup)"
+      },
+      "run1": {
+        "exit": 0,
+        "sec": 1.1,
+        "tail": [
+          "  RULE_SCREEN 223 · SP 10 · SEARCH 20 · COLUMN 284 · MSG 11 · ASIS 98 · DEFECT 50 · GENERAL 551 · CONFIRMED 110"
+        ]
+      },
+      "run2": {
+        "exit": 0,
+        "sec": 1.1,
+        "tail": [
+          "  RULE_SCREEN 223 · SP 10 · SEARCH 20 · COLUMN 284 · MSG 11 · ASIS 98 · DEFECT 50 · GENERAL 551 · CONFIRMED 110"
+        ]
+      },
+      "base_vs_run1": {
+        "header_same": true,
+        "row_order_same": true,
+        "rows_a": 1357,
+        "rows_b": 1357,
+        "rows_only_a": 0,
+        "rows_only_b": 0,
+        "row_diff": 0
+      },
+      "run1_vs_run2": {
+        "header_same": true,
+        "row_order_same": true,
+        "rows_a": 1357,
+        "rows_b": 1357,
+        "rows_only_a": 0,
+        "rows_only_b": 0,
+        "row_diff": 0
+      },
+      "stored_vs_base": {
+        "header_same": true,
+        "row_order_same": false,
+        "rows_a": 2280,
+        "rows_b": 1357,
+        "rows_only_a": 2280,
+        "rows_only_b": 1357,
+        "row_diff": 3637
+      },
+      "final_sha256": "5170def08ef33cfa018dc7539c668c5ba8616bfce1b47ab57b728a8002356305",
+      "final_equals_original": true,
+      "pass": true
+    },
+    "DMF0042": {
+      "original": {
+        "sha256": "7beed1dd6fc87eca13a4a96e4158871e7d5f07ea06608b081fc62c010252f1de"
+      },
+      "original_equals_p0_baseline": true,
+      "base_run": {
+        "exit": 0,
+        "sec": 7.2,
+        "tail": [
+          "  RULE_SCREEN 224 · SP 57 · SEARCH 119 · COLUMN 354 · MSG 113 · ASIS 1063 · DEFECT 114 · GENERAL 534 · CONFIRMED 107"
+        ],
+        "code": "묶음 이전(ledger backup)"
+      },
+      "run1": {
+        "exit": 0,
+        "sec": 7.3,
+        "tail": [
+          "  RULE_SCREEN 224 · SP 57 · SEARCH 119 · COLUMN 354 · MSG 113 · ASIS 1063 · DEFECT 114 · GENERAL 534 · CONFIRMED 107"
+        ]
+      },
+      "run2": {
+        "exit": 0,
+        "sec": 7.0,
+        "tail": [
+          "  RULE_SCREEN 224 · SP 57 · SEARCH 119 · COLUMN 354 · MSG 113 · ASIS 1063 · DEFECT 114 · GENERAL 534 · CONFIRMED 107"
+        ]
+      },
+      "base_vs_run1": {
+        "header_same": true,
+        "row_order_same": true,
+        "rows_a": 2685,
+        "rows_b": 2685,
+        "rows_only_a": 0,
+        "rows_only_b": 0,
+        "row_diff": 0
+      },
+      "run1_vs_run2": {
+        "header_same": true,
+        "row_order_same": true,
+        "rows_a": 2685,
+        "rows_b": 2685,
+        "rows_only_a": 0,
+        "rows_only_b": 0,
+        "row_diff": 0
+      },
+      "stored_vs_base": {
+        "header_same": true,
+        "row_order_same": false,
+        "rows_a": 5198,
+        "rows_b": 2685,
+        "rows_only_a": 5198,
+        "rows_only_b": 2685,
+        "row_diff": 7883
+      },
+      "final_sha256": "7beed1dd6fc87eca13a4a96e4158871e7d5f07ea06608b081fc62c010252f1de",
+      "final_equals_original": true,
+      "pass": true
+    },
+    "SSP0014": {
+      "original": {
+        "sha256": "3b67e02108a73cda6faa155da407352c0bd232c2c974422687e4036ff362f5d5"
+      },
+      "original_equals_p0_baseline": true,
+      "base_run": {
+        "exit": 0,
+        "sec": 2.2,
+        "tail": [
+          "  RULE_SCREEN 133 · SP 4 · SEARCH 59 · COLUMN 98 · MSG 4 · ASIS 60 · DEFECT 48 · GENERAL 552 · CONFIRMED 110"
+        ],
+        "code": "묶음 이전(ledger backup)"
+      },
+      "run1": {
+        "exit": 0,
+        "sec": 2.1,
+        "tail": [
+          "  RULE_SCREEN 133 · SP 4 · SEARCH 59 · COLUMN 98 · MSG 4 · ASIS 60 · DEFECT 48 · GENERAL 552 · CONFIRMED 110"
+        ]
+      },
+      "run2": {
+        "exit": 0,
+        "sec": 2.2,
+        "tail": [
+          "  RULE_SCREEN 133 · SP 4 · SEARCH 59 · COLUMN 98 · MSG 4 · ASIS 60 · DEFECT 48 · GENERAL 552 · CONFIRMED 110"
+        ]
+      },
+      "base_vs_run1": {
+        "header_same": true,
+        "row_order_same": true,
+        "rows_a": 1068,
+        "rows_b": 1068,
+        "rows_only_a": 0,
+        "rows_only_b": 0,
+        "row_diff": 0
+      },
+      "run1_vs_run2": {
+        "header_same": true,
+        "row_order_same": true,
+        "rows_a": 1068,
+        "rows_b": 1068,
+        "rows_only_a": 0,
+        "rows_only_b": 0,
+        "row_diff": 0
+      },
+      "stored_vs_base": {
+        "header_same": true,
+        "row_order_same": false,
+        "rows_a": 2168,
+        "rows_b": 1068,
+        "rows_only_a": 2168,
+        "rows_only_b": 1068,
+        "row_diff": 3236
+      },
+      "final_sha256": "3b67e02108a73cda6faa155da407352c0bd232c2c974422687e4036ff362f5d5",
+      "final_equals_original": true,
+      "pass": true
+    }
+  },
+  "swap": {
+    "files": 28,
+    "started": "2026-12-04 07:31:45",
+    "restored": 28,
+    "conflict": [],
+    "left": [],
+    "ended": "2026-12-04 07:31:55",
+    "ok": true
+  },
+  "row_diff_total": 0,
+  "restore_ok": true,
+  "finished": "2026-12-04 07:32:17",
+  "pass": true
+}

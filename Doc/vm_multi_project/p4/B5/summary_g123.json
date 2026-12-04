@@ -1,0 +1,48 @@
+{
+  "bundle": "B5",
+  "started": "2026-12-04 07:35:28",
+  "order": [
+    1,
+    2,
+    3
+  ],
+  "ledger_changed_files": 12,
+  "changed_files": [
+    "tools/Docs/doc_style.py",
+    "tools/Docs/make_docs.py",
+    "tools/Docs/make_testcases.py",
+    "tools/Docs/md2xlsx.py",
+    "tools/Docs/ops_manual.py",
+    "tools/Docs/ops_struct.py",
+    "tools/Docs/ops_tobe.py",
+    "tools/Docs/screen_status.py",
+    "tools/Docs/ui_design.py",
+    "tools/Docs/ui_design_lookup.py",
+    "tools/Docs/user_manual.py",
+    "tools/Docs/vm_intro.py"
+  ],
+  "gates": [
+    {
+      "gate": 1,
+      "title": "VM 시험 run_all.js",
+      "pass": true,
+      "file": "gate1.json"
+    },
+    {
+      "gate": 2,
+      "title": "engine_selfcheck.py, inventory_check.py",
+      "pass": true,
+      "file": "gate2.json"
+    },
+    {
+      "gate": 3,
+      "title": "paths() 값 전후 비교",
+      "pass": false,
+      "file": "gate3.json"
+    }
+  ],
+  "pass": false,
+  "failed_gate": 3,
+  "ended": "2026-12-04 07:37:27",
+  "check_mode": true
+}

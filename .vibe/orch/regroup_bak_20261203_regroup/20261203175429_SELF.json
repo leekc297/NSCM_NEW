@@ -1,0 +1,29 @@
+{
+  "id": "20261203175429_SELF",
+  "at": "2026-12-03T17:54:29+09:00",
+  "ms": 1796288069631,
+  "source": "self",
+  "status": "pending",
+  "sig": "make_test_report.py 부록 호출 id 확인",
+  "title": "make_test_report.py 부록 호출 ID 확인",
+  "evidence": "tools/Harness/verify/make_test_report.py:485 asis_live_doc.add_sheet(wb, mid, 'AS-IS 실행 화면'). mid 가 화면ID 인지 AS-IS ID 인지 미확인",
+  "targets": [
+    "tools/Harness/verify/make_test_report.py"
+  ],
+  "before_after": "화면ID 와 AS-IS ID 가 다른 화면(SYS0019 → SCM0016)에서 mid 가 화면ID 면 asis_id_of 값으로 찾음",
+  "verify": "SYS0019 시험 보고서 생성 뒤 'AS-IS 실행 화면' 시트 유무 확인. 반영 전 미측정",
+  "rollback": "고친 파일의 .bak",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201172544_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796289276963,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

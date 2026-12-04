@@ -3,7 +3,7 @@
   "at": "2026-12-02T12:40:32+09:00",
   "ms": 1796182832631,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "플랜 n절 대상 개수와 폴더 파일 수 차이",
   "title": "플랜 1.4절 대상 개수와 폴더 파일 수 차이",
   "evidence": "실행 hook 14개 ↔ .claude/hooks 비 .bak 파일 19개, VM 규칙 6개 ↔ tools/VibeManager/rules 파일 7개(env.json 포함), prompts 하위 폴더 examples 미포함",
@@ -18,10 +18,87 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T12:50:32+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T12:51:06+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:49:17), 정의 정합 통과 · 백업 태그 20261203_self1250"
+    },
+    {
+      "at": "2026-12-03T12:51:09+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T12:59:14+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T12:59:14+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 12:52:08 반영 전 측정: hooks 19, rules 7, prompts 10, examples 39, settings.json 등록 명령 15 → 12:52:25 반영 뒤 같은 값 재측정, 문서 표기 일치. git diff --stat 결과 이 파일 9줄 추가, 6줄 삭제 · 변경 4개 파일",
+      "log": ".vibe\\logs\\2026-12-03T12-51-11_20261202124032SELF_claude_orch.log",
+      "sec": 90,
+      "costUsd": 0.6992982999999999,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "tools/Analysis/lookup_migrate/lookup_migrate.py",
+        "tools/Docs/ui_design.py",
+        "tools/E2E/lib/condplan.selftest.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261202115701_SELF",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261202122843_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796269826736,
+  "autoFp": "f2ac4d0565",
+  "applyStartMs": 1796269869138,
+  "aiEndMs": 1796269961246,
+  "verifyJudge": {
+    "at": "2026-12-03T12:52:46+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261203_self1250",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796270354654,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -I -c 로 폴더별 .bak 뺀 파일 수와 settings.json 등록 명령 수를 셈. 반영 전 12:52:08, 반영 뒤 12:52:25 모두 hooks_nonbak 19, rules_nonbak 7, prompts_top 10, examples 39, cmds 15, 시점 4개(PreToolUse, PostToolUse, UserPromptSubmit, Stop), settings.local.json 에 auto-improve 등록 있음. 반영 뒤 문서의 '실행 hook 14개', 'VM 규칙 6개' 0건, '등록 명령 15개', '.bak 뺀 파일 19개', 'examples 39개', 'VM 규칙 파일 7개' 각 1건"
+      }
+    ],
+    "changed_files": [
+      "Doc/VM_MULTI_PROJECT_PLAN_20261202.md"
+    ],
+    "verify_result": "2026-12-03 12:52:08 반영 전 측정: hooks 19, rules 7, prompts 10, examples 39, settings.json 등록 명령 15 → 12:52:25 반영 뒤 같은 값 재측정, 문서 표기 일치. git diff --stat 결과 이 파일 9줄 추가, 6줄 삭제",
+    "note": "1.4절: 프롬프트 10개 + examples 39개 따로 셈, 실행 hook = 등록 명령 15개(근거의 14개도 실측과 달랐음, .claude/hooks 12 + tools/Harness/hooks 3) + settings.local.json 1개 따로 셈, .claude/hooks .bak 뺀 19개 구성 표기. 4.2절 대상 줄의 실행 hook 14개 → 15개, VM 규칙 6개 → 파일 7개(env.json 포함)로 맞춤. 고친 줄은 1.4절 2줄과 4.2절 1줄이고 git diff --stat 의 나머지 차이는 이번 변경과 맞춰 보지 않음. 전체 시험은 지시대로 실행하지 않음"
+  },
+  "snap": "prop_20261202124032_SELF"
 }

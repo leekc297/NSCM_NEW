@@ -48,8 +48,16 @@ def checklist_dir():
 
 
 def asis_of(mid):
-    """AS-IS 화면 ID(run_verify.asis_of 와 같은 map_screen.csv) · 없으면 같은 ID"""
+    """AS-IS 화면 ID(run_verify.asis_of 와 같은 순서: ui_design_split.csv asis_id → map_screen.csv) · 없으면 같은 ID
+    2026-12-03 개선안 20261201125323_SELF: split asis_id 를 먼저 봄"""
     import csv
+    try:
+        with open(os.path.join(ROOT, 'tools', 'Harness', 'rules', 'ui_design_split.csv'), encoding='utf-8-sig', newline='') as f:
+            for r in csv.DictReader(f):
+                if (r.get('id') or '').strip().upper() == mid and (r.get('asis_id') or '').strip():
+                    return r['asis_id'].strip().upper()
+    except OSError:
+        pass
     try:
         with open(os.path.join(ROOT, 'tools', 'Harness', 'rules', 'map_screen.csv'), encoding='utf-8-sig', newline='') as f:
             for r in csv.DictReader(f):

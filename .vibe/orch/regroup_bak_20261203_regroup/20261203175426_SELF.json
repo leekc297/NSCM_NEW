@@ -1,0 +1,29 @@
+{
+  "id": "20261203175426_SELF",
+  "at": "2026-12-03T17:54:26+09:00",
+  "ms": 1796288066439,
+  "source": "self",
+  "status": "pending",
+  "sig": "게이트 통과 때 화면선행 사람 행도 미검증 그대로 로 알림",
+  "title": "게이트 통과 때 화면선행, 사람 행도 '미검증 그대로' 로 알림",
+  "evidence": "tools/Harness/verify/checklist_run.py:220-224 gate() 는 통과할 때 가이드 행(kind '가이드')만 INFO 줄로 알림. 이번 반영으로 막지 않게 된 화면선행, 사람 행은 통과 줄에 나오지 않음(시험 출력 '열린 행 0 · 닫힘·결정 0')",
+  "targets": [
+    "tools/Harness/verify/checklist_run.py"
+  ],
+  "before_after": "gd 계산을 kind in ('가이드','화면선행','사람') 이고 state open 인 행으로 넓히고 INFO 문구를 유형별로 적음",
+  "verify": "python -u tools/Harness/verify/test_unverified_gate.py · 지금 '사람 행, 결정 목록 등록 → 열린 행 0 → 통과' 출력에 INFO 줄 없음, 기대 = V-dd000001, V-ff000001 이 INFO 줄에 나옴",
+  "rollback": "gd 계산 원복",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202042754_INC_2",
+  "kind": "fix",
+  "autoWaitMs": 1796289276963,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

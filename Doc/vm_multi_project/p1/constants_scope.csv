@@ -20,4 +20,4 @@
 단계 건수,,파일 15개,,,,,,P4 대상(tools/Docs),nscm_constants.csv 폴더 열 기준,117
 단계 건수,,파일 110개,,,,,,P4 대상(tools/E2E),nscm_constants.csv 폴더 열 기준,1083
 단계 건수,,파일 524개,,,,,,P4 대상(tools/Harness),nscm_constants.csv 폴더 열 기준,8981
-단계 건수,,파일 11개,,,,,,단계 미배정(플랜 6절 P4 행에 .claude/hooks 없음),nscm_constants.csv 폴더 열 기준,21
+단계 건수,,파일 11개,,,,,,P4 대상(.claude/hooks),nscm_constants.csv 폴더 열 기준,21

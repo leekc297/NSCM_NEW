@@ -14,14 +14,14 @@
   "bom": false,
   "final_newline": false,
   "encoding": "utf-8",
-  "sha256": "22ccb700650da093bcfd6bb42b9b21d5d6197ecfe3ec7da8cce977a85ecf6610",
-  "bytes": 392212,
+  "sha256": "c5cffaad3f4f55041a0a1c46f16bfb2308f837d599ed1a83d99fe59dff11cf7b",
+  "bytes": 410420,
   "proposal": "20261202204458_SELF",
   "counts": {
     "BASE": 287,
     "BASE-TPL": 25,
     "PACK": 24,
-    "PROJECT": 31
+    "PROJECT": 50
   },
   "unclassified": [
     "R341",
@@ -50,6 +50,25 @@
     "R364",
     "R365",
     "R366",
-    "R367"
+    "R367",
+    "R368",
+    "R369",
+    "R370",
+    "R371",
+    "R372",
+    "R373",
+    "R374",
+    "R375",
+    "R376",
+    "R377",
+    "R378",
+    "R379",
+    "R380",
+    "R381",
+    "R382",
+    "R383",
+    "R384",
+    "R385",
+    "R386"
   ]
 }

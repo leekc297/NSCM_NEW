@@ -1,0 +1,28 @@
+[
+ {
+  "menu": "SSP0046",
+  "sheet": "titleSet",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/titleSet/SEARCH/call-proc",
+  "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
+  "status": 200,
+  "rows": 0,
+  "dur": 163,
+  "at": "2026-12-03T13:36:55.624Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup MAIN SSP0046 #0 SSP0046_TitleSetForm_Popup BTN:btnColumn"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "titleSet",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/titleSet/SEARCH/call-proc",
+  "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
+  "status": 200,
+  "rows": 0,
+  "dur": 188,
+  "at": "2026-12-03T13:36:55.662Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup MAIN SSP0046 #0 SSP0046_TitleSetForm_Popup BTN:btnColumn"
+ }
+]

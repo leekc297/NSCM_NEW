@@ -1,0 +1,29 @@
+{
+  "id": "20261203125916_SELF",
+  "at": "2026-12-03T12:59:16+09:00",
+  "ms": 1796270356057,
+  "source": "self",
+  "status": "pending",
+  "sig": "gen ene 단독 콤보 순회 예외도 후보 전부 n행 으로 적음",
+  "title": "gen-e2e 단독 콤보 순회 예외도 '후보 전부 0행'으로 적음",
+  "evidence": "tools/E2E/gen-e2e.js 478줄 sweepCondCombos(...).catch(() => null) 이 예외를 null 로 바꾸고 상한 표시가 없으면 '후보 전부 0행'으로 적음",
+  "targets": [
+    "tools/E2E/gen-e2e.js"
+  ],
+  "before_after": "전: 예외 → '후보 전부 0행'. 후: 예외 문구를 받아 '순회 오류: <메시지> · 남은 후보 미측정'으로 적음",
+  "verify": "node tools/E2E/lib/condplan.selftest.js 에 catch 문구 검사 추가 후 통과. 반영 전 미측정",
+  "rollback": "gen-e2e.js 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202093226_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796288491888,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

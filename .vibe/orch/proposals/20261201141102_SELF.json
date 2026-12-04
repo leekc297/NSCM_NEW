@@ -3,7 +3,7 @@
   "at": "2026-12-01T14:11:02+09:00",
   "ms": 1796101862947,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "toolhealth_scan tn argv 값 추적 taint 과 bad 를 함수 이름 으로 구분",
   "title": "toolhealth_scan T6: argv 값 추적(taint)과 bad 를 (함수, 이름)으로 구분",
   "evidence": "asis_live_scen_src.py.bak_20261201_self0822 의 taint 에 x, s, out 등 29개 이름이 파일 전체로 공유되어 resolve 의 'if x not in out: out.append(x)' 가 옵션 검사로 잡히고 174줄 if out: return 에서 None. bad 만 (함수, 이름)으로 바꾼 사본도 None. taint 도 (함수, 이름)으로 바꾼 사본은 (220, 132). 93 → 95건, GONE 0, selftest ALL PASS(메모리 사본, 2026-12-01 14:10:36까지 실행)",
@@ -18,10 +18,140 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T13:22:49+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T13:24:42+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 13:18:46), 정의 정합 통과, 문장 규칙 위반 3, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1322"
+    },
+    {
+      "at": "2026-12-03T13:24:48+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T13:28:51+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: toolhealth_scan.py 는 고치지 않음. 새로 나온 T6 3건(asis_live_scen_run.py, combo_oracle.py, gen_candidate_scan.py)은 도구 쪽 옵션 검사 누락이고 다음 toolhealth_scan 실행 때 T6 묶음으로 올라옴. 이번 대상 밖이라 고치지 않음). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-03T13:38:19+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 186/186개 파일 통과(PASS 4402, FAIL 0), 정의 정합 통과, 문장 규칙 위반 3 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T13:38:19+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v4 engine_selfcheck.py PASS. (묶음 지시 '전체 시험(engine_selfcheck.py 전체)은 실행하지 않는다'. 묶음 마지막에 VMO)"
+    },
+    {
+      "at": "2026-12-03T13:38:19+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건, 실행 못 함 1건. 2026-12-03 13:27:51. toolhealth_scan.py 와 .bak_20261203_self1322 차이 0줄(반영 전 → 반영 뒤 같음, 12-01 반영분 이미 들어 있음). selftest ALL PASS. 표본: 대입과 If 가 한 함수 안 None → (11, 15), 두 함수에 나눔 None → (12, 15), main bad 검사 None → None. T6 113 → 116, GONE 0 · 변경 18개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/orch-jarvis.js.style.csv, Doc/verify/_ENGINE_MASTER.md",
+      "log": ".vibe\\logs\\2026-12-03T13-24-50_20261201141102SELF_claude_orch.log",
+      "sec": 234,
+      "costUsd": 1.1815206,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "Doc/_doc_style/orch-jarvis.js.style.csv",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/vm_multi_project/p1/constants_scope.csv",
+        "tools/VibeManager/chain-runner.js",
+        "tools/VibeManager/orch-afterwork.js",
+        "tools/VibeManager/orch-dict.js",
+        "tools/VibeManager/orch-jarvis.js",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/orch-recursig.js",
+        "tools/VibeManager/package.json",
+        "tools/VibeManager/server-service.js",
+        "tools/VibeManager/test/t_chain_runner.js",
+        "tools/VibeManager/test/t_orch_afterwork.js",
+        "tools/VibeManager/test/t_orch_ladder.js",
+        "tools/VibeManager/test/t_run_end.js",
+        "tools/VibeManager/test/t_afterwork_joblabel.js",
+        "tools/VibeManager/test/t_orch_recursig.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261201014325_SELF_2",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796271756921,
+  "autoFp": "2abeaf9635",
+  "applyStartMs": 1796271888975,
+  "aiEndMs": 1796272124630,
+  "postChecks": [
+    {
+      "n": 4,
+      "text": "engine_selfcheck.py PASS.",
+      "why": "묶음 지시 '전체 시험(engine_selfcheck.py 전체)은 실행하지 않는다'. 묶음 마지막에 VMO 게이트가 1회 실행",
+      "status": "open",
+      "at": "2026-12-03T13:28:51+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-03T13:28:51+09:00",
+    "verified": true,
+    "text": "실행 통과 4건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 186/186개 파일 통과(PASS 4402, FAIL 0), 정의 정합 통과, 문장 규칙 위반 3 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼"
+  },
+  "selfTag": "20261203_self1322",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796272699114,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python %TEMP%/v_t6_20261203.py: one_func cur=(11, 15) old=None, two_func cur=(12, 15) old=None, main_bad cur=None old=None, one_func_argv(argv 를 넘긴 함수 안 검사) cur=None"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python tools/Harness/verify/toolhealth_scan.py --selftest: PASS 23줄, ALL PASS"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "T6_DIRS 전후 비교 .bak_20261201_self1407 113 → 지금 116, GONE []. NEW asis_live_scen_run.py (1664, 1681), combo_oracle.py (859, 1328), gen_candidate_scan.py (326, 318). 원문 확인: 3건 모두 모르는 '-' 옵션을 막는 분기 없이 파일 쓰기. gen_candidate_scan.py 는 개선안 목록에 없던 1건"
+      },
+      {
+        "n": 4,
+        "result": "blocked",
+        "note": "묶음 지시 '전체 시험(engine_selfcheck.py 전체)은 실행하지 않는다'. 묶음 마지막에 VMO 게이트가 1회 실행"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "Doc/verify/_ENGINE_MASTER.md 끝에 '- 12-03 13:28 추가: VMO 20261201141102_SELF ...' 1줄 추가"
+      }
+    ],
+    "changed_files": [
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-12-03 13:27:51. toolhealth_scan.py 와 .bak_20261203_self1322 차이 0줄(반영 전 → 반영 뒤 같음, 12-01 반영분 이미 들어 있음). selftest ALL PASS. 표본: 대입과 If 가 한 함수 안 None → (11, 15), 두 함수에 나눔 None → (12, 15), main bad 검사 None → None. T6 113 → 116, GONE 0",
+    "note": "toolhealth_scan.py 는 고치지 않음. 새로 나온 T6 3건(asis_live_scen_run.py, combo_oracle.py, gen_candidate_scan.py)은 도구 쪽 옵션 검사 누락이고 다음 toolhealth_scan 실행 때 T6 묶음으로 올라옴. 이번 대상 밖이라 고치지 않음"
+  },
+  "snap": "prop_20261201141102_SELF"
 }

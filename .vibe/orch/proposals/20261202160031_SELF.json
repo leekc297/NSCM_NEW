@@ -3,7 +3,7 @@
   "at": "2026-12-02T16:00:31+09:00",
   "ms": 1796194831732,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "게이트 n 원장 재생성 경로 확정 ledger.py 단독 재생성 행 수가 지금 원장의 n n",
   "title": "게이트 5 원장 재생성 경로 확정(ledger.py 단독 재생성 행 수가 지금 원장의 49~59%)",
   "evidence": "Doc/vm_multi_project/p1/gate5_ledger.json screens.*.rows_only_before/after, stdout_tail(SCP0005 1357행 RULE_SCREEN 223 · GENERAL 551 등)",
@@ -19,10 +19,125 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T13:41:51+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T13:47:27+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 186/186개 파일 통과(PASS 4404, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1341"
+    },
+    {
+      "at": "2026-12-03T13:47:32+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 13:51:27",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-03T13:56:09+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4436, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03 13:56:10",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203135609_SELF"
+    },
+    {
+      "at": "2026-12-03T13:56:10+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. python -m py_compile tools/Harness/verify/ledger.py → COMPILE_OK. 3화면 행 차이 0 → 0(편집 전 13:49:49 row_diff_total 0 → 편집 뒤 13:50:51 row_diff_total 0, SCP0005 1357행, DMF0042 2685행, SSP0014 1068행) · 변경 17개 파일 · 대상 목록 밖 변경 6개: Doc/VM_MULTI_PROJECT_PLAN_20261202.md, tools/VibeManager/orch-selfcheck.js, Doc/vm_multi_project/p1/gate5_out_20261203.py, Doc/vm_multi_project/p4/_b3/after_052345.json, Doc/vm_multi_project/p4/_b3/before_052345.json, tools/VibeManager/test/t_recover_pending_tried.js",
+      "log": ".vibe\\logs\\2026-12-03T13-47-35_20261202160031SELF_claude_orch.log",
+      "sec": 227,
+      "costUsd": 0.8242623,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "tools/AsisLive/asis_live_run.py",
+        "tools/Harness/verify/asis_sem.py",
+        "tools/Harness/verify/gen_candidate_scan.py",
+        "tools/Harness/verify/ledger.py",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_orch_ladder.js",
+        "tools/VibeManager/test/t_perf_job.js",
+        "tools/VibeManager/test/t_project_switch.js",
+        "tools/VibeManager/test/t_vibe_merge.js",
+        "tools/VibeManager/vm-project-switch.js",
+        "Doc/vm_multi_project/p1/gate5_out_20261203.py",
+        "Doc/vm_multi_project/p4/_b3/after_052345.json",
+        "Doc/vm_multi_project/p4/_b3/before_052345.json",
+        "tools/Harness/verify/incident_ctx.py",
+        "tools/VibeManager/test/t_recover_pending_tried.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261202133651_SELF_2",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261202143157_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796272886938,
+  "autoFp": "6a6fbf0a95",
+  "applyStartMs": 1796273252817,
+  "aiEndMs": 1796273483107,
+  "verifyJudge": {
+    "at": "2026-12-03T13:51:27+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4436, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1341",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796273769061,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "편집 전: 사본 백업 뒤 ledger.py <ID> --asis <ID> 2회, 행 다중집합 비교, 사본 복원(2026-12-03 13:49:11~13:49:49) → SCP0005 1357/1357, DMF0042 2685/2685, SSP0014 1068/1068, row_diff_total 0, 복원 해시 일치. 편집 뒤: python -u Doc/vm_multi_project/p1/gate5_out_20261203.py(ledger.py --out 임시 경로 2회, 13:50:25~13:50:51) → exit 0 x6, 행 수 동일, row_diff_total 0, 지금 원장 해시 변화 없음(live_unchanged true x3)"
+      }
+    ],
+    "changed_files": [
+      "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+      "tools/Harness/verify/ledger.py",
+      "Doc/vm_multi_project/p1/gate5_out_20261203.py"
+    ],
+    "verify_result": "python -m py_compile tools/Harness/verify/ledger.py → COMPILE_OK. 3화면 행 차이 0 → 0(편집 전 13:49:49 row_diff_total 0 → 편집 뒤 13:50:51 row_diff_total 0, SCP0005 1357행, DMF0042 2685행, SSP0014 1068행)",
+    "note": "개선안 2안 중 '비교 대상을 ledger.py 생성 행으로 한정'을 고름. ledger.py 에 --out 인자 추가(인자 없으면 기존 동작 그대로, 지금 원장은 수동 판정 이월 입력으로 읽기만 함). 플랜 4.3절 5에 실행 명령, 비교 방식, 12-02 15:59 실패 근거(행 차이 14,764, 원장의 49~59%)를 적음. 플랜 파일의 다른 diff 구간 8곳은 이 작업 전부터 있던 미커밋 변경이라 건드리지 않음(파일 줄바꿈 LF 유지, CR 0). 전체 시험(run_all.js, engine_selfcheck.py)은 지시대로 실행하지 않음. 소요 13:48~13:51 약 3분, 오래 걸린 단계 = 편집 전 측정 38초, 편집 뒤 측정 26초.",
+    "followups": [
+      {
+        "title": "게이트 5 code_same_as_p0 확인 기준 갱신",
+        "evidence": "Doc/vm_multi_project/p1/gate5_ledger.json code_same_as_p0 가 tools/Harness/verify/ledger.py p0_sha256 ce9e89aa… 와 비교함. 이번 --out 추가로 ledger.py 해시가 바뀜",
+        "targets": [
+          "Doc/vm_multi_project/p1/gate5_ledger.json"
+        ],
+        "before_after": "P0 코드 해시 비교 → 생성 행 비교만으로 판정(또는 P0 기준 해시를 이번 판으로 갱신)",
+        "verify": "python -u Doc/vm_multi_project/p1/gate5_out_20261203.py → 지금 row_diff_total 0. 이 변경만으로 달라지는 기대값 = code_same_as_p0 의 ledger.py same true 복귀(반영 전 미측정)",
+        "rollback": "gate5_ledger.json 원복",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202160031_SELF"
 }

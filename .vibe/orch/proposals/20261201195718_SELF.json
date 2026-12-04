@@ -1,28 +1,42 @@
 {
-  "id": "20261201195718_SELF",
-  "at": "2026-12-01T19:57:18+09:00",
-  "ms": 1796122638170,
-  "source": "self",
-  "status": "pending",
-  "sig": "문서 생성 excel 에 vmw 작성자 작성일 적용",
-  "title": "문서 생성 Excel 에 VMW 작성자, 작성일 적용",
-  "evidence": "tools/Docs/make_docs.py:42, 278, 306, 729, 823 과 tools/Docs/make_testcases.py:32, 825 가 TODAY 로 적음. make_docs.py:306 의 작성자 칸은 빈 글. 두 파일에 doc_inputs 읽는 코드 0건(Grep)",
-  "targets": [
-    "tools/Docs/make_docs.py",
-    "tools/Docs/make_testcases.py"
-  ],
-  "before_after": "화면마다 Doc/gen/<ID>/_doc_inputs.json 의 author, date 를 읽어 개정이력 새 판 행의 작성일, 작성자와 작성 표시에 적음. 여러 화면을 한 번에 실행해도 화면별 값을 씀. 파일이 없는 단독 실행은 종전처럼 TODAY, 작성자 빈칸. 앞 판 행은 그대로 이어 적음",
-  "verify": "python -m py_compile tools/Docs/make_docs.py tools/Docs/make_testcases.py 와 입력 파일 있음, 없음 2가지로 생성한 Excel 의 개정이력, 작성 표시 값 확인(임시 출력 폴더)",
-  "rollback": "두 파일을 반영 전 백업으로 되돌림",
-  "impact": "fix",
-  "level": "",
-  "levelWhy": "",
-  "incident": "",
-  "screen": "",
-  "history": [],
-  "self": true,
-  "check": "FU",
-  "selfKey": "FU|20261130113844_SELF",
-  "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261201172544_SELF"
+ "id": "20261201195718_SELF",
+ "at": "2026-12-01T19:57:18+09:00",
+ "ms": 1796122638170,
+ "source": "self",
+ "status": "pending",
+ "sig": "문서 생성 excel 에 vmw 작성자 작성일 적용",
+ "title": "문서 생성 Excel 에 VMW 작성자, 작성일 적용",
+ "evidence": "tools/Docs/make_docs.py:42, 278, 306, 729, 823 과 tools/Docs/make_testcases.py:32, 825 가 TODAY 로 적음. make_docs.py:306 의 작성자 칸은 빈 글. 두 파일에 doc_inputs 읽는 코드 0건(Grep)",
+ "targets": [
+  "tools/Docs/make_docs.py",
+  "tools/Docs/make_testcases.py"
+ ],
+ "before_after": "화면마다 Doc/gen/<ID>/_doc_inputs.json 의 author, date 를 읽어 개정이력 새 판 행의 작성일, 작성자와 작성 표시에 적음. 여러 화면을 한 번에 실행해도 화면별 값을 씀. 파일이 없는 단독 실행은 종전처럼 TODAY, 작성자 빈칸. 앞 판 행은 그대로 이어 적음",
+ "verify": "python -m py_compile tools/Docs/make_docs.py tools/Docs/make_testcases.py 와 입력 파일 있음, 없음 2가지로 생성한 Excel 의 개정이력, 작성 표시 값 확인(임시 출력 폴더)",
+ "rollback": "두 파일을 반영 전 백업으로 되돌림",
+ "impact": "fix",
+ "level": "",
+ "levelWhy": "",
+ "incident": "",
+ "screen": "",
+ "history": [
+  {
+   "at": "2026-12-03 18:26:24",
+   "by": "사용자",
+   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
+  }
+ ],
+ "self": true,
+ "check": "FU",
+ "selfKey": "FU|20261130113844_SELF",
+ "kind": "fix",
+ "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+ "park": {
+  "group": "보완",
+  "at": "2026-12-03 18:26:24",
+  "by": "사용자 지시 2026-12-03 재취합",
+  "from": "지금 묶음"
+ },
+ "autoWaitMs": 1801473984264,
+ "autoTried": false
 }

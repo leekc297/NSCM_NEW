@@ -1,0 +1,87 @@
+{
+  "id": "20261204_072239_R12_ALL",
+  "at": "2026-12-04T07:22:39+09:00",
+  "ms": 1796336559831,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U3 승인했는데 반영 시작 안 된 개선안 2건",
+  "screen": "",
+  "sig": "R12|S13|U3|approvedWait",
+  "count": 1,
+  "repeat": null,
+  "detail": "기준 30분 · 20261201155212_SELF DMF0020 TO-BE 지난 월 칸 잠금 조건의 AS-IS 차이 확인 (승인 뒤 3380분 · pending · 사유 반영 대기(작업 모드): DB MODE 라 FE·BE 파일은 실행 hook 이 막음. UI/DB MODE 전환 뒤 반영하거나 사람이 직접 처리( · 다음 시도 2026-12-04 07:21 지남) / 20261202092746_INC 20261201155212_SELF(DMF0020 지난 월 칸 잠금 차이 확인)를 FE 반 (승인 뒤 2677분 · pending · 사유 반영 대기(작업 모드): DB MODE 라 FE·BE 파일은 실행 hook 이 막음. UI/DB MODE 전환 뒤 반영하거나 사람이 직접 처리( · 다음 시도 2026-12-04 07:21 지남)",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U3|approvedWait",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-04T07:51:11+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-04T07:52:10+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-04T07:53:41+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 승인 대기 반영 차례(tools/VibeManager/orch-improve.js:1052 pumpApprovals)가 반영 중(pumping 참)일 때 refreshWaitingNext 를 부르지 않고 '' 를 돌려줌. 반영 중 상태는 approve(1062줄) 안 Claude 반영(853줄 lockRun runClaude)이 끝날 때까지 이어짐. 그동안 DB MODE 로 기다리는 승인 안 2건(20261201155212_SELF, 20261202092746_INC)의 다음 시도 시각(06:53, 07:21)이 지나 감시가 실패로 · 개선안 등록 20261204075340_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-04T07-51-15_claude_orch.log",
+      "sec": 142,
+      "turns": 31,
+      "costUsd": 1.4510978,
+      "files": []
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "승인 대기 반영 차례(tools/VibeManager/orch-improve.js:1052 pumpApprovals)가 반영 중(pumping 참)일 때 refreshWaitingNext 를 부르지 않고 '' 를 돌려줌. 반영 중 상태는 approve(1062줄) 안 Claude 반영(853줄 lockRun runClaude)이 끝날 때까지 이어짐. 그동안 DB MODE 로 기다리는 승인 안 2건(20261201155212_SELF, 20261202092746_INC)의 다음 시도 시각(06:53, 07:21)이 지나 감시가 실패로 올림. 06:51:48, 07:18:43 의 20261204035313_SELF 반영 시작은 반영 차례가 부름(승인자 '사용자(VMA 지시: vmo 에서 다음 Batch job 이 진행되도록)'가 approvedWait.by 와 같음, 로그 2026-12-04T06-46-40_claude_wb1.log 313줄)",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "개선안 2건 approvedWait, 사건 3건 detail, events.jsonl 06:30~07:35 의 claude.start/end, proposal, 개선안 history 대조",
+        "result": "다음 시도 시각이 지난 3번(06:55:27, 07:03:55, 07:22:39) 모두 반영 차례가 20261204035313_SELF 를 반영하는 구간(06:51:48~07:11:17, 07:18:43~)에 있음. 07:52:01 기준 두 안의 다음 시도 08:01:18, 파일 수정 07:51:21 로 반영 중이 아닐 때는 갱신됨"
+      },
+      {
+        "grade": "A",
+        "what": "open_proposals.md 중복 확인",
+        "result": "20261204071809_SELF(pending, 대상 orch-improve.js 1052줄 같은 분기)와 원인, 대상이 같음. 그 안 근거의 '06:43~07:11 pumping 참 여부 미확인'은 이번 대조로 확인됨"
+      }
+    ],
+    "changed_files": [],
+    "verify": "실행하지 않음. 고친 파일이 없음. 2026-12-04 07:52:01 에 개선안 파일을 읽어 두 안의 다음 시도 시각 08:01:18 확인. 효과 확인은 20261204071809_SELF 반영 때 그 안의 verify(t_orch_improve.js 에 반영 중 두 번째 pumpApprovals 가 다른 대기 안의 지난 nextMs 를 다시 적는 사례)로 함",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "dupOf": "20261204071809_SELF",
+      "level": "L2",
+      "levelWhy": "결함 1건(orch-improve.js:1052 반영 중 분기)이 사건 3번(06:55:27, 07:03:55, 07:22:39)으로 나타남. 3번 모두 한 반영 묶음(20261204035313_SELF)의 반영 중 구간이라 고친 뒤 다시 난 것이 아님. L3 조건 해당 없음",
+      "title": "승인 대기 반영 차례가 다른 승인 안을 반영하는 중이면 대기 안의 지난 다음 시도 시각을 다시 적지 않는 결함(20261204071809_SELF 와 같음)",
+      "evidence": "orch-improve.js:1052 if (pumping) return '' · 1062 await approve · 853 lockRun runClaude · 사건 20261204_065527/070355/072239_R12_ALL detail '다음 시도 06:53 지남', '07:21 지남' · 20261204035313_SELF history 06:51:48, 07:18:43 '대기한 승인으로 반영 시작'(승인자 = approvedWait.by, 반영 차례 호출) · 로그 2026-12-04T06-46-40_claude_wb1.log 313줄 approvedWait.by 기록",
+      "targets": [
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_orch_improve.js"
+      ],
+      "before_after": "20261204071809_SELF 와 같음: 반영 중이면 바로 반환 → refreshWaitingNext() 를 부른 뒤 반환",
+      "verify": "20261204071809_SELF 와 같음. 반영 전 값: 반영 중 구간에서 다음 시도 시각이 지난 채 1분 넘게 남음(07:21 → 07:22:39 사건). 기대값: 반영 중에도 15초 안에 다음 시도 시각을 다시 적어 S13 U3 approvedWait 실패가 반영 중 구간에 나지 않음",
+      "rollback": "orch-improve.js 1052줄을 반영 전 줄로 되돌림"
+    },
+    "followups": []
+  },
+  "proposal": "20261204075340_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261204075340_INC",
+    "at": "2026-12-04T07:53:41+09:00"
+  },
+  "progressAt": "2026-12-04T07:53:41+09:00"
+}

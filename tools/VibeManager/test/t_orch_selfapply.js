@@ -10,7 +10,7 @@ const root = fs.mkdtempSync(path.join(os.tmpdir(), 'selfapply-')); const vibeDir
 const W = (rel, s) => { const f = path.join(root, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
 const R = rel => fs.readFileSync(path.join(root, rel), 'utf8'); const NL = String.fromCharCode(10);
 const A0 = "module.exports = { value: 1 };\n";
-W('tools/Harness/harness.json', JSON.stringify({ repairScope: 'DB_FE', orch: { batchMode: false, agentEnabled: false, agentTimeoutMin: 1, selfTestTimeoutSec: 60, selfRepairEnabled: false } })); // ①~⑦ = 진단 고리 없이 종전 재시도 경로 · ⑧ 에서 켬
+W('tools/Harness/harness.json', JSON.stringify({ repairScope: 'DB_FE', orch: { noHumanStop: false, batchMode: false, agentEnabled: false, agentTimeoutMin: 1, selfTestTimeoutSec: 60, selfRepairEnabled: false } })); // ①~⑦ = 진단 고리 없이 종전 재시도 경로 · ⑧ 에서 켬
 W('tools/VibeManager/a.js', A0); W('tools/VibeManager/package.json', '{"name":"x"}'); W('tools/VibeManager/quick.json', '{"groups":[]}'); W('tools/VibeManager/steps.json', '{"steps":[]}');
 W('tools/VibeManager/CHANGELOG.md', '## (판 번호 없음, VM 저장소) 종전 절 (2026-11-19 10:00)\n- 내용\n');
 fs.mkdirSync(path.join(root, 'tools', 'VibeManager', 'test'), { recursive: true }); fs.copyFileSync(path.join(dir, 'test', 'run_all.js'), path.join(root, 'tools', 'VibeManager', 'test', 'run_all.js'));
@@ -97,7 +97,7 @@ const baks = (d, re) => fs.readdirSync(d).filter(f => re.test(f));
   fs.utimesSync(newLog, days(9), days(9)); { const x = im.get(c1.id); x.autoWaitMs = 0; im.save(x); } au = await sc.autoApplyNext(false); p1 = im.get(c1.id);
   chk('7일이 지나면 남은 로그도 삭제 · 반영 완료', !fs.existsSync(newLog) && p1.status === 'applied' && p1.history.some(h => /반영 완료, 생성물 삭제/.test(h.what)), JSON.stringify(p1.history.map(h => h.what)));
   // ⑥ 하루 상한: Claude 로 반영을 시도한 건만 센다(삭제는 제외) · 건너뛴 사유는 상태에 남는다 · 0 = 상한 없음
-  const gatedN = im.list().filter(x => x.gated).length; const cfgW = n => W('tools/Harness/harness.json', JSON.stringify({ repairScope: 'DB_FE', orch: { batchMode: false, agentEnabled: false, agentTimeoutMin: 1, selfTestTimeoutSec: 60, selfAutoApplyMaxPerDay: n } }));
+  const gatedN = im.list().filter(x => x.gated).length; const cfgW = n => W('tools/Harness/harness.json', JSON.stringify({ repairScope: 'DB_FE', orch: { noHumanStop: false, batchMode: false, agentEnabled: false, agentTimeoutMin: 1, selfTestTimeoutSec: 60, selfAutoApplyMaxPerDay: n } }));
   cfgW(gatedN); const c4 = im.add({ title: 'a.js 값 3 으로', evidence: 'S5', targets: ['tools/VibeManager/a.js'], sig: 'a-3' }, 'self');
   n0 = callsN(); au = await sc.autoApplyNext(false); const sk = sc.status().autoSkip;
   chk('상한 = 시도 건수 = 건너뜀 · Claude 호출 없음 · 사유와 대기 건수 · 삭제 건 세지 않음', gatedN >= 2 && au.skipped && new RegExp(`하루 상한 ${gatedN}건 도달`).test(au.skipped) && au.waiting === 1 && !!au.nextAt && callsN() === n0 && sk && sk.skipped === au.skipped && im.get(c4.id).status === 'pending' && im.list().filter(x => x.gated).length === gatedN, JSON.stringify([gatedN, au, sk && sk.skipped]));
@@ -113,7 +113,7 @@ const baks = (d, re) => fs.readdirSync(d).filter(f => re.test(f));
     fs.writeFileSync(af, 'module.exports = { value: 2 };' + NL); }
   // ⑧ 반영 실패 자동 해결(2026-11-20): 실패한 안 → 원인 진단(Claude 읽기 전용) → revise = 고친 안을 새로 올려 자동 반영 · retry = 같은 안 다시 · stop = 사람 확인
   { const rp = t => fs.writeFileSync(path.join(vibeDir, 'repair.txt'), t);
-    W('tools/Harness/harness.json', JSON.stringify({ repairScope: 'DB_FE', orch: { batchMode: false, agentEnabled: false, agentTimeoutMin: 1, selfTestTimeoutSec: 60, selfAutoApplyMaxPerDay: 0, selfRepairEnabled: true } }));
+    W('tools/Harness/harness.json', JSON.stringify({ repairScope: 'DB_FE', orch: { noHumanStop: false, batchMode: false, agentEnabled: false, agentTimeoutMin: 1, selfTestTimeoutSec: 60, selfAutoApplyMaxPerDay: 0, selfRepairEnabled: true } }));
     for (const x of im.list()) if (x.status === 'apply-failed') { x.reason = '시험 정리'; im.save(x); } // 앞 시험의 실패 안은 대상에서 뺀다
     const f1 = im.add({ title: 'a.js 값 음수 3', evidence: 'S5', targets: ['tools/VibeManager/a.js'], sig: 'a-neg-x' }, 'self');
     setMode('bad'); let au = await sc.autoApplyNext(false); chk('준비: 반영 실패', au.id === f1.id && im.get(f1.id).status === 'apply-failed');
@@ -304,6 +304,15 @@ const baks = (d, re) => fs.readdirSync(d).filter(f => re.test(f));
     const d2 = im.add({ title: 'x.js 파일 삭제', evidence: 'S5', targets: ['tools/VibeManager/x.js'], sig: 'del-code' }, 'self');
     setMode('good'); await im.approve(d2.id, '사용자'); const x2 = im.get(d2.id); const sf2 = snapFiles(d2.id);
     chk('코드 파일 삭제 안: 사본 1개 남김 · 사본 안 만듦 기록 없음', sf2.length === 1 && /x\.js$/.test(sf2[0]) && !x2.history.some(h => /사본 안 만듦/.test(h.what)), JSON.stringify([sf2.length, x2.status]));
+    // 개선안 20261201080554_SELF: 끝 괄호 표기 대상 = norm 경로로 사본 1개 · 새 파일은 absent 에 정리한 이름
+    W('tools/VibeManager/a.js', 'module.exports = 1;\n');
+    const d3 = im.add({ title: 'a.js 함수 고침', evidence: 'S5', targets: ['tools/VibeManager/a.js (함수 수정)', 'tools/VibeManager/n_new.js (신규)'], sig: 'paren-target' }, 'self');
+    setMode('good'); await im.approve(d3.id, '사용자'); const sf3 = snapFiles(d3.id);
+    const b3 = (() => { try { return JSON.parse(fs.readFileSync(path.join(vibeDir, 'orch', 'snap', `prop_${d3.id}`, 'before.json'), 'utf8')); } catch { return {}; } })();
+    // 반영 과정이 같은 이름 시험(test/t_a.js)을 대상에 더하므로 a.js 사본 수만 셈
+    const ka = sf3.filter(f => /[\\/]VibeManager[\\/]a\.js$/.test(f));
+    chk('괄호 표기 대상: snap/prop_<id>/files 의 a.js 사본 1개 · kept 에 a.js · absent = n_new.js · 괄호 붙은 이름 없음', ka.length === 1 && (b3.kept || []).includes('tools/VibeManager/a.js') && JSON.stringify(b3.absent) === JSON.stringify(['tools/VibeManager/n_new.js']) && ![...(b3.kept || []), ...(b3.absent || [])].some(x => /\(/.test(x)), JSON.stringify([ka.length, b3.kept, b3.absent, im.get(d3.id).status]));
+    for (const id of [d3.id]) { const q = im.get(id); if (q.status !== 'applied') { q.reason = '시험 정리'; q.status = 'rejected'; im.save(q); } }
     for (const id of [d1.id, d2.id]) { const q = im.get(id); if (q.status !== 'applied') { q.reason = '시험 정리'; q.status = 'rejected'; im.save(q); } } }
   sc.dispose(); im.dispose(); agent.dispose(); watch.dispose(); st.dispose(); await new Promise(x => setTimeout(x, 150)); try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

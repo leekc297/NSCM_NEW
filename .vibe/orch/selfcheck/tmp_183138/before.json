@@ -1,0 +1,36 @@
+{
+ "at": "2026-12-03 19:04:14",
+ "screens": 1,
+ "fingerprint": "c4cda624ad97ead408d31294a6806a2d89380e7e",
+ "totals": {
+  "L5": 0,
+  "L6": 0,
+  "L2": 1
+ },
+ "clusters": [
+  {
+   "key": "L2|isReLoad == false",
+   "kind": "L2",
+   "what": "isReLoad == false",
+   "count": 1,
+   "screens": [
+    "SSP0020"
+   ],
+   "refs": [
+    "SSP0020 FindData_Main:307"
+   ],
+   "samples": [
+    {
+     "screen": "SSP0020",
+     "ref": "FindData_Main:307",
+     "file": "GSCM/06.UIL/GSCM.SSP.Plan.UIL/SSP0020_Delegate.cs",
+     "text": "siMain.LockColumn(siMain.GetColumnIndex(DefColumns.DIVISION_ID), siMain.GetMaxColumnIndex(), true)"
+    }
+   ]
+  }
+ ],
+ "cluster_count": 1,
+ "ignored": {},
+ "l6_unmeasured": [],
+ "tool": "tools/Harness/verify/lockfacts_scan.py"
+}

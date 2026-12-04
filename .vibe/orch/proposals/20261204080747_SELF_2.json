@@ -1,0 +1,136 @@
+{
+  "id": "20261204080747_SELF_2",
+  "at": "2026-12-04T08:07:47+09:00",
+  "ms": 1796339267955,
+  "source": "self",
+  "status": "applied",
+  "sig": "맥락 해석기에 팩 목록 함수 추가 js py 같은 결과",
+  "title": "맥락 해석기에 팩 목록 함수 추가(JS, PY 같은 결과)",
+  "evidence": "vibe-ctx.js:193 과 vibe_ctx.py:454 는 project.json packs 이름만 돌려줌. packList, pack_list 0건(08:06 grep). 플랜 3.5절 '돌려주는 값: 팩 목록'. vibe_ctx.py 는 P4 뒤 CheckList 도구가 읽음(D5 반영 시점 제한)",
+  "targets": [
+    "tools/VibeManager/vibe-ctx.js",
+    "tools/Harness/vibe_ctx.py",
+    "tools/VibeManager/test/t_vibe_ctx.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_vm_projects.js"
+  ],
+  "before_after": "전: 팩 이름만 있음. 후: packList(ctx), pack_list(ctx) 추가. project.json packs 7축마다 tools/packs/<축>/<이름>/pack.json 을 읽어 name, provides, skills, members 수, 없음 표시를 돌려줌. resolve() 기존 반환 키는 그대로(게이트 3). PY --selftest 와 t_vibe_ctx.js 에 시험 추가",
+  "verify": "node tools/VibeManager/test/t_vibe_ctx.js 반영 전 PASS 수 미측정 → 반영 뒤 packList 시험 늘어남, 7축 없음 표시 0. python -u tools/Harness/vibe_ctx.py --selftest 결과와 JS 결과 차이 0",
+  "rollback": "두 파일 *.bak_<태그> 로 되돌림",
+  "impact": "core",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T10:06:11+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T10:10:37+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 78개 파일 통과, 시험 209/211개 파일 통과(PASS 5051, FAIL 4)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0, 점검 도중 VM 파일이 계속 바뀜(3회), 재측정 필요 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261204_self1006"
+    },
+    {
+      "at": "2026-12-04T10:10:42+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T10:13:56+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 7개 파일 통과, 시험 4개 통과(1.3초), 문장 규칙 위반 0 · 2초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vibe-ctx.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-04T10:13:56+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-04 10:11~10:13 KST. t_vibe_ctx.js 반영 전 ALL PASS 39 → 반영 뒤 ALL PASS 47. vibe_ctx.py --selftest 반영 전 ALL PASS (37) → 반영 뒤 ALL PASS (46). node --check vibe-ctx.js, t_vibe_ctx.js 통과. doc_style.py 반영 전 'vibe-ctx.js | 문장 6 | 위반 0', 'vibe_ctx.py | 문장 55 | 위반 0' → 반영 뒤 'vibe-ctx.js | 문장 8 | 위반 0', ' · 변경 7개 파일 · 대상 목록 밖 변경 4개: tools/VibeManager/test/t_wb_donemark.js, tools/VibeManager/test/t_wb_free.js, tools/VibeManager/test/t_wb_vmu_twin.js, tools/packs/selftest_all.js",
+      "log": ".vibe\\logs\\2026-12-04T10-10-43_20261204080747SELF2_claude_orch.log",
+      "sec": 182,
+      "costUsd": 1.6539805999999995,
+      "files": [
+        "tools/Harness/vibe_ctx.py",
+        "tools/VibeManager/test/t_vibe_ctx.js",
+        "tools/VibeManager/vibe-ctx.js",
+        "tools/VibeManager/test/t_wb_donemark.js",
+        "tools/VibeManager/test/t_wb_free.js",
+        "tools/VibeManager/test/t_wb_vmu_twin.js",
+        "tools/packs/selftest_all.js"
+      ]
+    },
+    {
+      "at": "2026-12-04T10:17:42+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 78개 파일 통과, 시험 213/213개 파일 통과(PASS 5094, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    },
+    {
+      "at": "2026-12-04T10:52:36+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-04T10:51:48+09:00"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxx",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_vm_projects.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796346369165,
+  "autoFp": "1e8f40811b",
+  "applyStartMs": 1796346642373,
+  "aiEndMs": 1796346825321,
+  "verifyJudge": {
+    "at": "2026-12-04T10:13:51+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 7개 파일 통과, 시험 4개 통과(1.3초), 문장 규칙 위반 0 · 2초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261204_self1006",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vibe-ctx.js"
+  ],
+  "appliedMs": 1796346836289,
+  "synced": [
+    "vibe-ctx.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_vibe_ctx.js: 반영 전 ALL PASS 39 → 반영 뒤 ALL PASS 47(K1 packList 시험 8건 추가). 'PASS K1 NSCM 팩 7축(기대 7), 없음·오류 0'. 'PASS K1 JS·Python 팩 목록 2사례(7+5축) 차이 0'. python -u tools/Harness/vibe_ctx.py --selftest: 반영 전 ALL PASS (37) → 반영 뒤 ALL PASS (46)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vibe-ctx.js",
+      "tools/Harness/vibe_ctx.py",
+      "tools/VibeManager/test/t_vibe_ctx.js"
+    ],
+    "verify_result": "2026-12-04 10:11~10:13 KST. t_vibe_ctx.js 반영 전 ALL PASS 39 → 반영 뒤 ALL PASS 47. vibe_ctx.py --selftest 반영 전 ALL PASS (37) → 반영 뒤 ALL PASS (46). node --check vibe-ctx.js, t_vibe_ctx.js 통과. doc_style.py 반영 전 'vibe-ctx.js | 문장 6 | 위반 0', 'vibe_ctx.py | 문장 55 | 위반 0' → 반영 뒤 'vibe-ctx.js | 문장 8 | 위반 0', 'vibe_ctx.py | 문장 69 | 위반 0'. 대상 시험 t_project_roundtrip.js 'ALL PASS 19/19', t_vm_projects.js 'ALL PASS  39', t_orch_hotreload.js 'ALL PASS 40'(이 3개는 반영 전 미측정, 반영 전 측정 스크립트 실행이 권한 승인 대기로 막힘). 전체 시험 run_all.js 는 지시대로 실행 안 함",
+    "note": "packList(ctx, opt)와 pack_list(ctx, packs_dir)의 반환 키 = axis, dir(축 kebab 폴더), name(pack.json name → pack → project.json 값), file, missing(없음 표시), error('' | '구문 오류' | '형식 오류'), label, provides, skills{required, recommended}, members(개수). 도구 폴더 = legacy-in-repo 면 <root>/tools, 그 밖 = paths.tools. resolve() 반환 키 변경 없음(C1 33키 PASS). t_orch_hotreload.js, t_project_roundtrip.js, t_vm_projects.js 는 고칠 곳이 없어 실행만 함. 동시 반영 중인 tools/packs/selftest_all.js, test/t_packs.js 는 읽거나 고치지 않음. followups 없음"
+  },
+  "snap": "prop_20261204080747_SELF_2",
+  "earlyClosed": "2026-12-04T10:13:56+09:00",
+  "effectiveMs": 1796349108521,
+  "effectiveAt": "2026-12-04T10:51:48+09:00"
+}

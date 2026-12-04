@@ -14,17 +14,19 @@
     결과 파일은 p1 폴더 대신 p4/<묶음>/gate3/<경우> 로 돌려 씀. 경우마다 종료 코드 0(비환경 키 차이 0)
   4 Doc/asisfacts 상위 파일 + db 폴더를 임시 폴더로 복사 → AsisFacts.exe pack SCP0005 DMF0042 SSP0014 --out 임시
     → baseline.json screens sha256 비교. 생성 파일 다름 0, 기준에 없는 생성 0, 현재 화면 폴더 다름 0
-  5 Doc/verify/<ID>/verify_ledger.csv 사본 → ledger.py <ID> --asis <ID> 2회 → 행 다중집합 비교(원본 대 1회, 1회 대 2회)
-    → 사본으로 복원 → sha256 원본과 같음
+  5 Doc/verify/<ID>/verify_ledger.csv 사본 → 묶음 파일을 원장 사본(묶음 이전)으로 바꿔 끼워 ledger.py 재생성(기준)
+    → 묶음 반영본으로 되돌려 ledger.py 2회 → 행 다중집합 비교(기준 대 1회, 1회 대 2회) → 사본으로 복원 → sha256 원본과 같음
+    (2026-12-03 개선안 20261203120049_SELF. 종전 '저장된 원장 대 1회' 는 묶음과 무관하게 실패해 참고 칸 stored_vs_base 로만 남김)
 
 결과 p4/<묶음>/ledger.json, gate1.json~gate5.json, gate1_run_all.txt, gate2_selfcheck.txt, summary.json, STOP
 STOP 이 p4 아래 어느 묶음에든 있으면 ledger, gates 는 거절함(다음 묶음 진행 안 함). 해제는 사람이 STOP 파일을 지움
 
 사용
   python -u p4_bundle.py ledger <묶음> (--group <targets.csv group> | --files a b ... | --list <목록 파일>) [--force]
-  python -u p4_bundle.py gates <묶음> [--gates 1,2,3,4,5]
+  python -u p4_bundle.py gates <묶음> [--gates 1,2,3,4,5] [--check]   --check = 실패해도 되돌리기, STOP 안 함
   python -u p4_bundle.py revert <묶음> [--reason 문구]
   python -u p4_bundle.py status <묶음>
+  python -u p4_bundle.py exclude <묶음> (--files a b ... | --list <목록 파일>) [--reason 문구]   다른 묶음 대상 파일을 원장에서 뺌(되돌리기 대상 아님)
   python -u p4_bundle.py --selftest
 되돌리기(이 도구 자체): p4/<묶음> 결과 폴더 삭제
 """
@@ -149,6 +151,27 @@ def cmd_ledger(ctx, bundle, files, force=False, source=''):
          'count': len(items), 'exists': sum(1 for i in items if i['exists']), 'files': items}
     wjson(lp, d)
     print(f'[ledger {d["made"]}] {bundle} 파일 {len(items)}개(있음 {d["exists"]}) → {lp}')
+    return 0
+
+
+def cmd_exclude(ctx, bundle, files, reason):
+    """원장에서 다른 묶음이 맡은 파일을 뺌(개선안 20261203074924_SELF, 2026-12-03).
+    빠진 항목은 excluded 로 옮겨 기록만 남김. ledger_diff, revert, 게이트 5 바꿔 끼우기는 files 만 보므로 빠진 파일을 건드리지 않음"""
+    lp = os.path.join(ctx.bdir(bundle), 'ledger.json')
+    d = rjson(lp)
+    want = set(norm_rel(ctx.repo, f) for f in files)
+    keep = [i for i in d['files'] if i['file'] not in want]
+    out = [dict(i, excluded_at=now(), reason=reason) for i in d['files'] if i['file'] in want]
+    miss = sorted(want - set(i['file'] for i in out))
+    if not out:
+        print('거절: 원장에 없는 파일만 지정', miss)
+        return 3
+    d['files'] = keep
+    d['excluded'] = (d.get('excluded') or []) + out
+    d['count'] = len(keep)
+    d['exists'] = sum(1 for i in keep if i['exists'])
+    wjson(lp, d)
+    print(f'[exclude {now()}] {bundle} 원장에서 {len(out)}개 뺌, 남은 원장 {len(keep)}개' + (f', 원장에 없음 {miss}' if miss else ''))
     return 0
 
 
@@ -406,7 +429,139 @@ def cmp_rows(a, b):
             'rows_only_a': oa, 'rows_only_b': ob, 'row_diff': oa + ob}
 
 
+def _swap_code(ctx, bd, to_pre, saved=None):
+    """묶음 대상 파일 바꿔 끼우기(개선안 20261203120049_SELF).
+    to_pre True  = 지금 파일(묶음 반영본)을 bd/gate5_backup/_bundle_now 에 사본으로 두고 원장 사본(묶음 이전)을 저장소에 씀. 반환 = 바꾼 목록
+    to_pre False = saved 목록대로 묶음 반영본을 되돌려 씀. 그 사이 다른 작업이 파일을 바꿨으면(원장 sha256 과 다름) 덮어쓰지 않고 conflict 에 남김"""
+    keep = os.path.join(bd, 'gate5_backup', '_bundle_now')
+    if to_pre:
+        _, changed = ledger_diff(ctx, os.path.basename(bd))
+        if os.path.isdir(keep):
+            shutil.rmtree(keep)
+        out = []
+        for c in changed:
+            dst = os.path.join(ctx.repo, c['file'])
+            if c['now'] is not None:
+                k = os.path.join(keep, c['file'])
+                os.makedirs(os.path.dirname(k), exist_ok=True)
+                shutil.copy2(dst, k)
+                if sha(k) != c['now']:
+                    raise RuntimeError('묶음 반영본 사본 sha256 다름: ' + c['file'])
+            out.append(c)
+        for c in out:
+            dst = os.path.join(ctx.repo, c['file'])
+            if c['ledger'] is None:
+                if os.path.isfile(dst):
+                    os.remove(dst)
+            else:
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                shutil.copy2(os.path.join(bd, 'backup', c['file']), dst)
+        return out
+    res = {'restored': 0, 'conflict': [], 'left': []}
+    for c in saved or []:
+        dst = os.path.join(ctx.repo, c['file'])
+        if sha(dst) != c['ledger']:
+            res['conflict'].append(c['file'])
+            continue
+        if c['now'] is None:
+            if os.path.isfile(dst):
+                os.remove(dst)
+        else:
+            shutil.copy2(os.path.join(keep, c['file']), dst)
+        res['restored'] += 1
+        if sha(dst) != c['now']:
+            res['left'].append(c['file'])
+    if not res['conflict'] and not res['left'] and os.path.isdir(keep):
+        shutil.rmtree(keep)
+    return res
+
+
+def _regen(ctx, sid, cur, bk, dst):
+    """원장 재생성 1회 → dst 로 사본, 원장 파일은 원본 사본(bk)으로 복원. 반환 (종료 코드, 마지막 줄, 초)"""
+    rc, o, t = run([sys.executable, '-u', 'tools/Harness/verify/ledger.py', sid, '--asis', sid], ctx.repo, 900)
+    if rc == 0 and os.path.isfile(cur):
+        shutil.copy2(cur, dst)
+    shutil.copy2(bk, cur)
+    return rc, o.strip().splitlines()[-1:], t
+
+
 def gate5(ctx, bd, screens=SCREENS):
+    # 2026-12-03 개선안 20261203120049_SELF: 종전 = 저장된 원장 대 재생성 비교. 저장된 원장이 지금 재생성 방식과 달라
+    #   묶음과 무관하게 실패(B1 11:43 SCP0005 저장된 원장 2288행 대 재생성 1357행, 묶음 이전 코드 재생성도 1357행) → 묶음 파일 203개 자동 되돌림 사고.
+    #   지금 = 묶음 이전 코드 재생성(기준) 대 묶음 코드 재생성 비교 + 묶음 코드 재생성 2회 비교. 저장된 원장 일치 여부는 참고로만 남김
+    try:
+        base = rjson(os.path.join(ctx.repo, 'Doc', 'vm_multi_project', 'p0', 'baseline.json'))['screens']['items']
+    except Exception:
+        base = {}
+    r = {'cmd': 'python -u tools/Harness/verify/ledger.py <ID> --asis <ID> (run_verify.py 와 같은 인자)',
+         'method': '원본 사본 → 묶음 이전 코드로 바꿔 끼워 재생성(기준) → 묶음 코드로 되돌려 재생성 2회 → 행 다중집합 비교'
+                   '(기준 대 1회, 1회 대 2회) → 원장 사본으로 복원 → sha256 대조. 저장된 원장 대 재생성은 참고(stored_vs_base)',
+         'started': now(), 'screens': {}}
+    ok = True
+    live = [sid for sid in screens if os.path.isfile(os.path.join(ctx.repo, 'Doc', 'verify', sid, 'verify_ledger.csv'))]
+    for sid in screens:
+        if sid not in live:
+            r['screens'][sid] = {'original': {'sha256': None}, 'why': '원장 파일 없음', 'pass': False}
+            ok = False
+    paths = {}
+    for sid in live:
+        cur = os.path.join(ctx.repo, 'Doc', 'verify', sid, 'verify_ledger.csv')
+        d = os.path.join(bd, 'gate5_backup', sid)
+        os.makedirs(d, exist_ok=True)
+        bk = os.path.join(d, 'verify_ledger.csv')
+        shutil.copy2(cur, bk)
+        paths[sid] = (cur, bk, os.path.join(d, 'base.csv'), os.path.join(d, 'run1.csv'))
+        r['screens'][sid] = {'original': {'sha256': sha(cur)}}
+        r['screens'][sid]['original_equals_p0_baseline'] = sha(cur) == (base.get(sid, {}).get('ledger') or {}).get('sha256')
+    swapped = None
+    try:
+        swapped = _swap_code(ctx, bd, True)
+        r['swap'] = {'files': len(swapped), 'started': now()}
+        for sid in live:
+            cur, bk, bp, _ = paths[sid]
+            rc0, tail0, t0 = _regen(ctx, sid, cur, bk, bp)
+            r['screens'][sid]['base_run'] = {'exit': rc0, 'sec': t0, 'tail': tail0, 'code': '묶음 이전(ledger backup)'}
+    finally:
+        if swapped is not None:
+            rs = _swap_code(ctx, bd, False, swapped)
+            r['swap'].update({'restored': rs['restored'], 'conflict': rs['conflict'], 'left': rs['left'], 'ended': now()})
+            r['swap']['ok'] = not rs['conflict'] and not rs['left']
+    if not (r.get('swap') or {}).get('ok'):
+        ok = False
+    for sid in live:
+        cur, bk, bp, rp = paths[sid]
+        s = r['screens'][sid]
+        try:
+            rc1, tail1, t1 = _regen(ctx, sid, cur, bk, rp)
+            rc2, o2, t2 = run([sys.executable, '-u', 'tools/Harness/verify/ledger.py', sid, '--asis', sid], ctx.repo, 900)
+            s['run1'] = {'exit': rc1, 'sec': t1, 'tail': tail1}
+            s['run2'] = {'exit': rc2, 'sec': t2, 'tail': o2.strip().splitlines()[-1:]}
+            if s['base_run']['exit'] == 0 and rc1 == 0 and rc2 == 0 and os.path.isfile(bp) and os.path.isfile(rp):
+                s['base_vs_run1'] = cmp_rows(bp, rp)
+                s['run1_vs_run2'] = cmp_rows(rp, cur)
+                s['stored_vs_base'] = cmp_rows(bk, bp)
+        finally:
+            shutil.copy2(bk, cur)
+            s['final_sha256'] = sha(cur)
+            s['final_equals_original'] = s['final_sha256'] == s['original']['sha256']
+            for p in (bp, rp):
+                if os.path.isfile(p):
+                    os.remove(p)
+        good = (s.get('run1', {}).get('exit') == 0 and s.get('run2', {}).get('exit') == 0 and 'base_vs_run1' in s
+                and s['base_vs_run1']['row_diff'] == 0 and s['base_vs_run1']['header_same']
+                and s['run1_vs_run2']['row_diff'] == 0 and s['final_equals_original'])
+        s['pass'] = good
+        ok = ok and good
+    r['row_diff_total'] = sum((v.get('base_vs_run1') or {}).get('row_diff', 0) + (v.get('run1_vs_run2') or {}).get('row_diff', 0)
+                              for v in r['screens'].values())
+    r['restore_ok'] = all(v.get('final_equals_original') for v in r['screens'].values()) and bool((r.get('swap') or {}).get('ok'))
+    r['finished'] = now()
+    r['pass'] = ok
+    return r
+
+
+def gate5_old(ctx, bd, screens=SCREENS):
+    """종전 게이트 5(저장된 원장 대 재생성). 기록 대조용으로만 남김, GATES 에 없음"""
     base = rjson(os.path.join(ctx.repo, 'Doc', 'vm_multi_project', 'p0', 'baseline.json'))['screens']['items']
     r = {'cmd': 'python -u tools/Harness/verify/ledger.py <ID> --asis <ID> (run_verify.py 와 같은 인자)',
          'method': 'P3 방식. 원본 사본 → 재생성 2회 → 행 다중집합 비교(원본 대 1회, 1회 대 2회) → 사본으로 복원 → sha256 대조',
@@ -459,7 +614,8 @@ GATES = {1: ('VM 시험 run_all.js', gate1), 2: ('engine_selfcheck.py, inventory
          3: ('paths() 값 전후 비교', gate3), 4: ('Fact Pack 재생성 해시', gate4), 5: ('원장 재생성 행 비교', gate5)}
 
 
-def cmd_gates(ctx, bundle, order=(1, 2, 3, 4, 5), gates=None):
+def cmd_gates(ctx, bundle, order=(1, 2, 3, 4, 5), gates=None, check=False):
+    # check True(--check) = 확인 모드. 실패해도 묶음 파일을 되돌리지 않고 STOP 도 쓰지 않음(개선안 20261203120049_SELF)
     gates = gates or GATES
     st = [s for s in ctx.stops()]
     if st:
@@ -486,7 +642,11 @@ def cmd_gates(ctx, bundle, order=(1, 2, 3, 4, 5), gates=None):
         if not res['pass']:
             summ['failed_gate'] = n
             summ['ended'] = now()
+            summ['check_mode'] = bool(check)
             wjson(os.path.join(bd, 'summary.json'), summ)
+            if check:
+                print(f'[check] 게이트 {n} 실패. 확인 모드라 되돌리기, STOP 안 함')
+                return 1
             cmd_revert(ctx, bundle, reason=f'게이트 {n} {title} 실패(gate{n}.json)', stop=True)
             return 1
     summ['pass'] = True
@@ -499,7 +659,8 @@ def cmd_gates(ctx, bundle, order=(1, 2, 3, 4, 5), gates=None):
 def cmd_status(ctx, bundle):
     bd = ctx.bdir(bundle)
     d, changed = ledger_diff(ctx, bundle)
-    print(f'{bundle} 원장 {d["count"]}개({d["made"]}), 원장과 다름 {len(changed)}개, STOP {"있음" if os.path.isfile(os.path.join(bd, "STOP")) else "없음"}')
+    print(f'{bundle} 원장 {d["count"]}개({d["made"]}), 원장과 다름 {len(changed)}개, STOP {"있음" if os.path.isfile(os.path.join(bd, "STOP")) else "없음"}'
+          + (f', 원장에서 뺀 파일 {len(d["excluded"])}개(되돌리기 대상 아님)' if d.get('excluded') else ''))
     for c in changed:
         print('  다름', c['file'])
     return 0
@@ -597,6 +758,19 @@ def selftest():
             f.write('y = 2\n')
         cmd_revert(ctx, 'B2', reason='시험', stop=False)
         ck('원장 밖 파일 그대로', os.path.isfile(other) and sha(os.path.join(repo, real[2])) == before[real[2]])
+        # 원장에서 뺀 파일(다른 묶음 대상)은 되돌리기가 건드리지 않음(개선안 20261203074924_SELF)
+        ck('B3 원장', cmd_ledger(ctx, 'B3', [real[3], real[4]]) == 0)
+        for r in (real[3], real[4]):
+            with open(os.path.join(repo, r), 'ab') as f:
+                f.write(b'\n# other bundle\n')
+        kept4 = sha(os.path.join(repo, real[4]))
+        ck('exclude 종료 코드 0', cmd_exclude(ctx, 'B3', [real[4]], '시험') == 0)
+        l3 = rjson(os.path.join(out_root, 'B3', 'ledger.json'))
+        ck('exclude 뒤 원장 1개, excluded 1개', l3['count'] == 1 and len(l3['excluded']) == 1 and l3['excluded'][0]['file'] == real[4])
+        cmd_revert(ctx, 'B3', reason='시험', stop=False)
+        ck('뺀 파일 그대로, 남은 원장 파일만 되돌림', sha(os.path.join(repo, real[4])) == kept4
+           and sha(os.path.join(repo, real[3])) == before[real[3]])
+        ck('원장에 없는 파일만 지정 = 거절', cmd_exclude(ctx, 'B3', ['tools/X/none.py'], '시험') == 3)
         ck('행 비교 다중집합', _rows_test(tmp))
         # run_all.js 실제 출력 틀(사람용 요약 줄 + 'RESULT ' 접두어 JSON 줄)
         ra = ('OK   t_a.js  PASS 2  0.1s\n'
@@ -604,6 +778,7 @@ def selftest():
               'RESULT {"dir":"x","files":[{"file":"t_a.js","ok":true,"pass":2,"fail":0}],"pass":2,"fail":0,"ok":true}\n')
         j = gate1_judge(0, ra, 0.1)
         ck('게이트 1 RESULT 접두어 줄 읽음 pass true', j['pass'] is True and j['files_total'] == 1 and 'why' not in j)
+        _gate5_test(tmp, ck)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     bad = [n for n, ok in res if not ok]
@@ -618,6 +793,55 @@ def _raises(fn):
     except SystemExit:
         return True
     return False
+
+
+G5_FAKE = r"""import os, sys
+R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+rows = open(os.path.join(R, 'tools', 'Harness', 'verify', 'rows.txt'), encoding='utf-8').read().split()
+with open(os.path.join(R, 'Doc', 'verify', sys.argv[1], 'verify_ledger.csv'), 'w', encoding='utf-8', newline='') as f:
+    f.write('h1\n' + ''.join(x + '\n' for x in rows))
+print('rows', len(rows))
+"""
+
+
+def _gate5_test(tmp, ck):
+    """게이트 5: 저장된 원장이 재생성 방식과 달라도 묶음 전후 재생성이 같으면 통과, 묶음이 행을 바꾸면 실패. 코드 파일은 묶음 반영본으로 돌아옴"""
+    repo = os.path.join(tmp, 'g5repo')
+    vd = os.path.join(repo, 'tools', 'Harness', 'verify')
+    os.makedirs(vd)
+    os.makedirs(os.path.join(repo, 'Doc', 'verify', 'T1'))
+    with open(os.path.join(vd, 'ledger.py'), 'w', encoding='utf-8', newline='\n') as f:
+        f.write(G5_FAKE)
+    rows = os.path.join(vd, 'rows.txt')
+    with open(rows, 'w', encoding='utf-8') as f:
+        f.write('a b c')
+    stored = os.path.join(repo, 'Doc', 'verify', 'T1', 'verify_ledger.csv')
+    with open(stored, 'w', encoding='utf-8', newline='') as f:
+        f.write('h1\nold1\nold2\nold3\nold4\n')  # 저장된 원장 = 지금 재생성과 다른 방식
+    st0 = sha(stored)
+    ctx = Ctx(repo, os.path.join(tmp, 'g5p4'))
+    cmd_ledger(ctx, 'G', ['tools/Harness/verify/rows.txt', 'tools/Harness/verify/new.txt'])
+    bd = ctx.bdir('G')
+    with open(rows, 'w', encoding='utf-8') as f:
+        f.write('c a b')  # 묶음 반영: 순서만 바꿈(행 같음)
+    with open(os.path.join(vd, 'new.txt'), 'w') as f:
+        f.write('n')
+    now_sha = sha(rows)
+    r = gate5(ctx, bd, ['T1'])
+    s = r['screens']['T1']
+    ck('게이트 5 저장된 원장과 재생성 방식 달라도 묶음 전후 같으면 통과', r['pass'] and s['stored_vs_base']['row_diff'] > 0
+       and s['base_vs_run1']['row_diff'] == 0)
+    ck('게이트 5 기준 재생성 = 묶음 이전 코드, 끝나면 묶음 반영본 그대로(새 파일 포함)', r['swap']['files'] == 2 and r['swap']['ok']
+       and sha(rows) == now_sha and os.path.isfile(os.path.join(vd, 'new.txt')))
+    ck('게이트 5 원장 파일 원본으로 복원', sha(stored) == st0 and r['restore_ok'])
+    with open(rows, 'w', encoding='utf-8') as f:
+        f.write('a b d')  # 묶음 반영이 행을 바꿈
+    r2 = gate5(ctx, bd, ['T1'])
+    ck('게이트 5 묶음이 행을 바꾸면 실패', not r2['pass'] and r2['screens']['T1']['base_vs_run1']['row_diff'] == 2)
+    # 확인 모드: 실패해도 되돌리기, STOP 없음
+    rc = cmd_gates(ctx, 'G', order=(5,), gates={5: ('g5', lambda c, b: gate5(c, b, ['T1']))}, check=True)
+    ck('--check 실패 = 되돌리기 안 함, STOP 없음', rc == 1 and open(rows, encoding='utf-8').read() == 'a b d'
+       and not os.path.exists(os.path.join(bd, 'STOP')))
 
 
 def _rows_test(tmp):
@@ -663,11 +887,25 @@ def main(argv):
         if any(n not in GATES for n in order):
             print('게이트 번호는 1~5')
             return 2
-        return cmd_gates(ctx, bundle, order)
+        return cmd_gates(ctx, bundle, order, check='--check' in rest)
     if cmd == 'revert':
         return cmd_revert(ctx, bundle, opt('--reason') or '수동 되돌리기', True)
     if cmd == 'status':
         return cmd_status(ctx, bundle)
+    if cmd == 'exclude':
+        files = []
+        if '--files' in rest:
+            i = rest.index('--files') + 1
+            while i < len(rest) and not rest[i].startswith('--'):
+                files.append(rest[i])
+                i += 1
+        if opt('--list'):
+            with open(opt('--list'), 'r', encoding='utf-8-sig') as f:
+                files += [x.strip() for x in f if x.strip() and not x.startswith('#')]
+        if not files:
+            print('거절: 뺄 파일 0개(--files 또는 --list)')
+            return 2
+        return cmd_exclude(ctx, bundle, files, opt('--reason') or '다른 묶음 대상')
     print(__doc__)
     return 2
 

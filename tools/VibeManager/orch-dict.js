@@ -8,6 +8,35 @@ let errlog = { note() { return null; } }; try { errlog = require('./orch-errlog'
 const readText = f => { try { return fs.readFileSync(f, 'utf8').replace(/^﻿/, ''); } catch { return ''; } };
 const readJson = (f, d) => { try { return JSON.parse(readText(f)); } catch { return d; } };
 const mod = n => { try { return require(`./${n}`); } catch (e) { errlog.note('orch-dict', `require ${n}`, e); return null; } };
+// 팩 계약 값(개선안 20261204105005_SELF, 2026-12-04). S10, S16, R6, R13 이 쓰는 프로젝트 값을 팩 계약 함수에서 읽음.
+//   팩 폴더 = <root>/tools/packs 먼저, 설치 폴더 기준 ../packs 다음. 팩 이름 = project.json packs(없으면 NSCM 팩 이름).
+//   팩이 없거나 함수가 null 이면 NSCM 값(nscm-be/logs, 8080, 5173, tools/CommonSync/screen_sync.py, tools/Harness/verify/checker_defect_scan.py)
+const PACK_DEF = { tobeBe: 'springboot35-mybatis', tobeFe: 'react18-nscm' };
+const NSCM_VAL = { beLogDir: 'nscm-be/logs', bePort: 8080, fePort: 5173, screenSync: 'tools/CommonSync/screen_sync.py', checkerScan: 'tools/Harness/verify/checker_defect_scan.py' };
+const REPO_ROOT = path.resolve(__dirname, '..', '..');
+const packCache = new Map();
+function packOf(axis, root) {
+  const r = root || REPO_ROOT; const key = `${r}|${axis}`; if (packCache.has(key)) return packCache.get(key);
+  const pj = readJson(path.join(r, 'project.json'), null); const pv = pj && pj.packs && pj.packs[axis];
+  const name = (typeof pv === 'string' && pv) || (pv && typeof pv.name === 'string' && pv.name) || PACK_DEF[axis];
+  const dir = String(axis).replace(/[A-Z]/g, m => '-' + m.toLowerCase());
+  let c = null;
+  for (const base of [path.join(r, 'tools', 'packs'), path.join(__dirname, '..', 'packs')]) {
+    const f = path.join(base, dir, name, 'contract.js'); if (!fs.existsSync(f)) continue;
+    try { c = require(f); break; } catch (e) { errlog.note('orch-dict', `pack ${axis}`, e); }
+  }
+  packCache.set(key, c); return c;
+}
+const callPack = (axis, fn, root) => { try { const c = packOf(axis, root); const g = c && c[axis] && c[axis][fn]; const v = typeof g === 'function' ? g() : null; return v === undefined ? null : v; } catch (e) { errlog.note('orch-dict', `pack ${axis}.${fn}`, e); return null; } };
+const pack = {
+  beLogDir: root => callPack('tobeBe', 'logDir', root) || NSCM_VAL.beLogDir,
+  bePort: root => callPack('tobeBe', 'port', root) || NSCM_VAL.bePort,
+  fePort: root => callPack('tobeFe', 'port', root) || NSCM_VAL.fePort,
+  screenSync: root => { const pj = readJson(path.join(root || REPO_ROOT, 'project.json'), null); const t = pj && pj.tools && pj.tools.screenSync; return (typeof t === 'string' && t) || NSCM_VAL.screenSync; },
+  checkerScan: root => { const pj = readJson(path.join(root || REPO_ROOT, 'project.json'), null); const t = pj && pj.tools && pj.tools.checkerScan; return (typeof t === 'string' && t) || NSCM_VAL.checkerScan; },
+  _reset() { packCache.clear(); },
+  NSCM_VAL,
+};
 function csvRows(text) { // 따옴표 안 쉼표·줄바꿈 처리
   const rows = []; let row = [], cur = '', q = false;
   for (let i = 0; i < text.length; i++) { const ch = text[i];
@@ -38,12 +67,12 @@ const R_DESC = {
 };
 const S_DESC = {
   S15: ['진단 사다리. 올림 조건이 참인데 아직 진단이 안 돈 묶음, 개념 재정립(L4) 승인 대기를 알림', '가벼운 점검(10분)'],
-  S16: ['검사기 판정 결함. 전 화면 원장의 판정 근거에서 검사기 결함 후보(한 글자 칸 이름, 같은 문구 반복, 재지 못한 행의 해당없음, 결과와 증거 어긋남, 칸 값 없음)와 미검증 상위 묶음을 찾고, 새로 생기거나 늘면 검사기 진단으로 개선안을 올림(tools/Harness/verify/checker_defect_scan.py, orch-checkerscan.js)', '가벼운 점검(10분) · 진단 6시간 간격'],
+  S16: [`검사기 판정 결함. 전 화면 원장의 판정 근거에서 검사기 결함 후보(한 글자 칸 이름, 같은 문구 반복, 재지 못한 행의 해당없음, 결과와 증거 어긋남, 칸 값 없음)와 미검증 상위 묶음을 찾고, 새로 생기거나 늘면 검사기 진단으로 개선안을 올림(${pack.checkerScan()}, orch-checkerscan.js)`, '가벼운 점검(10분) · 진단 6시간 간격'],
   S14: ['VMO 개입 정확도. 개입 장부(.vibe/orch/interventions.jsonl)의 사후 검증 결과를 규칙별로 셈. 오판이 나온 규칙은 관찰 모드(사건만 올리고 개입 안 함)', '가벼운 점검(10분)'],
   S1: ['VM JS 구문, package.json·quick.json·steps.json JSON 형식', '무거운 점검'], S2: ['VM 시험 test/run_all.js 실행 결과', '무거운 점검'], S3: ['저장소와 설치 폴더 파일 내용 차이', '가벼운 점검'],
   S4: ['정의 파일 정합(quick.json, steps.json, package.json 명령, require 대상)', '무거운 점검'], S5: ['VM 실행 오류 기록(.vibe/orch/vm_errors.jsonl) 반복', '가벼운 점검'], S6: ['CHANGELOG 미확인 항목 원장 추적', '가벼운 점검'],
-  S7: ['VMO 자기 상태(감시기 tick, 에이전트, 미해결 사건)', '가벼운 점검'], S8: ['반영한 개선안의 재발', '가벼운 점검'], S9: ['반복 수정 지점(작업 이력에서 여러 번 고친 파일, 되풀이된 지시)', '가벼운 점검'],
-  S10: ['용량(.vibe 로그, BE 파일 로그 nscm-be/logs, 백업, 스냅샷, 디스크 남은 용량)', '하루 1회'], S11: ['고정 문구 문장 규칙(doc_style.py)', '무거운 점검'], S12: ['설정 정합(harness.json orch 절, 환경설정 키 사용)', '무거운 점검'],
+  S7: ['VMO 자기 상태(감시기 tick, 에이전트, 미해결 사건, 엔진 점검 막힘)', '가벼운 점검'], S8: ['반영한 개선안의 재발', '가벼운 점검'], S9: ['반복 수정 지점(작업 이력에서 여러 번 고친 파일, 되풀이된 지시)', '가벼운 점검'],
+  S10: [`용량(.vibe 로그, BE 파일 로그 ${pack.beLogDir()}, 백업, 스냅샷, 디스크 남은 용량)`, '하루 1회'], S11: ['고정 문구 문장 규칙(doc_style.py)', '무거운 점검'], S12: ['설정 정합(harness.json orch 절, 환경설정 키 사용)', '무거운 점검'],
   S13: ['사용자 지적 점검. user_checks.json 원장의 감지기 실행(U1~)', '가벼운 점검(10분)'],
 };
 const STATIC = [
@@ -72,7 +101,7 @@ const STATIC = [
   { id: 'G', title: '에이전트 조치 등급', src: '.claude/agents/vm-orchestra.md · orch-agent.js', items: [
     ['A', '진단, 단독 재실행. 자동'], ['B', 'tools/Harness, tools/E2E, tools/Docs 수정. 자동 + 보고(수정 전 스냅샷, 되돌리기 가능)'], ['C', 'FE, BE, DB 객체, VM, 룰 수정. 개선안만(승인 뒤 반영)'], ['D', '금지(운영 DB, 파괴적 Git 등)']] },
   { id: 'NM', title: '창 이름', src: '2026-11-20 사용자 지정', items: [
-    ['VM', 'Vibe_Manager. 화면(UI)별 작업 창 Workbench 와 메뉴'], ['VMW', 'VM Work. 업무 1개(문서 생성, CheckList 등)를 화면 여러 개에 실행하는 창(jobs.js, job-runner.js)'], ['VMO', 'VM 오케스트라. 감시, 자가 복구, 자가진단, 개선안, 에이전트, 공통 기능 창(orchestra.js, orch-*.js)'], ['자비스 모드', 'VMO 보기 방식. 상단 자비스 단추로 전환, 객체 15개를 3D 로 배치하고 고른 객체만 상세 창으로 보임. 부하는 하단 띠. 상세 창 불투명도 조절(기본 35%). 마이크 단추 = 음성 명령(Windows 음성 인식 언어 필요, 없으면 입력칸). 일반 단추로 복귀(orch-jarvis.js, orch-voice.js)']] },
+    ['VM', 'Vibe_Manager 전체 = VMO, VMW, VMU, VMA(2026-12-03 사용자 지시. VM 이라고 하면 네 창 전체)'], ['VMO', 'VM 오케스트라. 감시, 자가 복구, 자가진단, 개선안, 에이전트, 공통 기능 창(orchestra.js, orch-*.js)'], ['VMW', 'VM Work. 업무 1개(문서 생성, CheckList 등)를 화면 여러 개에 실행하는 창(jobs.js, job-runner.js)'], ['VMU', 'VM UI 작업 창. 화면 ID 1개를 두고 AI Agent, 체인을 돌리는 창(workbench.js). 창 제목 VMU#번호, VMU-화면ID. 예전 이름 Workbench'], ['VMA', 'VM Agent. 화면 ID 없이 BATCH JOB, VM, VMO, 도구 작업을 하는 창(workbench.js free). 창 제목 VMA - 간단명칭'], ['자비스 모드', 'VMO 보기 방식. 상단 자비스 단추로 전환, 객체 15개를 3D 로 배치하고 고른 객체만 상세 창으로 보임. 부하는 하단 띠. 상세 창 불투명도 조절(기본 35%). 마이크 단추 = 음성 명령(Windows 음성 인식 언어 필요, 없으면 입력칸). 일반 단추로 복귀(orch-jarvis.js, orch-voice.js)']] },
   { id: 'ST', title: '상태값과 ID 접미사', src: 'orch-watch.js · orch-improve.js · job-runner.js', items: [
     ['open', '사건 열림(조치 대기)'], ['acting', '사건 조치 중'], ['need-user', '사람 확인 필요'], ['resolved', '해결'], ['closed', '닫음'],
     ['pending', '개선안 승인 대기(자동 대상이면 자동 반영 대기)'], ['applying', '반영 중'], ['applied', '반영 완료'], ['apply-failed', '반영 실패(대상 파일 복원)'], ['rejected', '반려'], ['superseded', '고친 안으로 대체'],
@@ -98,4 +127,4 @@ function build(paths) {
   for (const g of STATIC) out.push({ id: g.id, title: g.title, src: g.src, items: g.items.map(([code, desc]) => ({ code, name: '', desc, extra: '' })) });
   return out;
 }
-module.exports = { build, R_DESC, S_DESC, STATIC };
+module.exports = { build, R_DESC, S_DESC, STATIC, pack };

@@ -1,0 +1,29 @@
+{
+  "id": "20261203135609_SELF",
+  "at": "2026-12-03T13:56:09+09:00",
+  "ms": 1796273769317,
+  "source": "self",
+  "status": "pending",
+  "sig": "게이트 n code_same_as_pn 확인 기준 갱신",
+  "title": "게이트 5 code_same_as_p0 확인 기준 갱신",
+  "evidence": "Doc/vm_multi_project/p1/gate5_ledger.json code_same_as_p0 가 tools/Harness/verify/ledger.py p0_sha256 ce9e89aa… 와 비교함. 이번 --out 추가로 ledger.py 해시가 바뀜",
+  "targets": [
+    "Doc/vm_multi_project/p1/gate5_ledger.json"
+  ],
+  "before_after": "P0 코드 해시 비교 → 생성 행 비교만으로 판정(또는 P0 기준 해시를 이번 판으로 갱신)",
+  "verify": "python -u Doc/vm_multi_project/p1/gate5_out_20261203.py → 지금 row_diff_total 0. 이 변경만으로 달라지는 기대값 = code_same_as_p0 의 ledger.py same true 복귀(반영 전 미측정)",
+  "rollback": "gate5_ledger.json 원복",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202160031_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796288491888,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "20261203151457_SELF",
+  "at": "2026-12-03T15:14:57+09:00",
+  "ms": 1796278497497,
+  "source": "self",
+  "status": "pending",
+  "sig": "base tpl 계층 사본이 improve_discover_ignore.csv n n n 변경을 반영하지 못함",
+  "title": "BASE-TPL 계층 사본이 improve_discover_ignore.csv 13:04:54 변경을 반영하지 못함",
+  "evidence": "15:09:51 왕복 재측정에서 tools/Harness/rules/improve_discover_ignore.csv 가 text-BASE-TPL False, whole-PROJECT True. 파일 수정 13:04:54, Doc/vm_multi_project/p3/tpl_draft/manifest_tpl.json 수정 09:00:16. 12:28:55 측정 때는 일치함",
+  "targets": [
+    "Doc/vm_multi_project/p3/tpl_draft/manifest_tpl.json",
+    "Doc/vm_multi_project/p3/tpl_draft 의 improve_discover_ignore.csv 사본"
+  ],
+  "before_after": "improve_discover_ignore.csv 의 BASE-TPL 사본을 현재 원문(1859 bytes)에서 다시 만듦",
+  "verify": "python -u _artifacts/_diagnostics/self_20261203123302/rt_build.py . --out <out>: 지금 diffCount 34 → 이 안의 변경만으로 기대 33",
+  "rollback": "tpl_draft 백업 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261203123302_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796288491888,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

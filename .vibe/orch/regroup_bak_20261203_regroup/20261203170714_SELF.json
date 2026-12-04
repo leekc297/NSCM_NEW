@@ -1,0 +1,29 @@
+{
+  "id": "20261203170714_SELF",
+  "at": "2026-12-03T17:07:14+09:00",
+  "ms": 1796285234069,
+  "source": "self",
+  "status": "pending",
+  "sig": "버튼 단계 목록 scen_only_run.txt 행이 asis_live_scen_run 의 버튼 대상과 대부분 겹치지 않음",
+  "title": "버튼 단계 목록(scen_only_run.txt) 행이 asis_live_scen_run 의 버튼 대상과 대부분 겹치지 않음",
+  "evidence": "계획 출력 시험 2026-12-03 16:37:24: '이 도구의 진입 경로가 아닌 목록 행' SCP0005 9/9, SCP0028 1/1, SSP0014 6/6, SSP0005 8/8, DMF0042 23/32. 목록 밖이지만 정적 판정이 없어 남긴 분기도 SSP0005 7, DMF0042 6",
+  "targets": [
+    "tools/AsisLive/asis_live_screen.py"
+  ],
+  "before_after": "전: classify 의 run 묶음 규칙이 plan()(진입점 = 버튼 Click 이고 아직 실행 안 된 분기)과 다른 분기를 담음. 후: run 묶음을 plan() 대상과 같은 진입점 규칙으로 만듦(원인 확인 뒤)",
+  "verify": "python -u _artifacts/_diagnostics/scen_run_only_20261203/plan_check.py. 지금 값: '진입 경로 아닌 목록 행' SCP0005 9, DMF0042 23. 기대값: 0에 가까워짐. 원인 미확인이라 기대값 확정 전",
+  "rollback": "asis_live_screen.py 를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201103046_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796288491888,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

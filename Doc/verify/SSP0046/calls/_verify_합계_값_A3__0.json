@@ -7,9 +7,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 226,
-  "at": "2026-12-02T05:44:51.705Z",
-  "user": "candoism",
+  "dur": 154,
+  "at": "2026-12-03T13:15:51.140Z",
+  "user": "bindy122678",
   "test": "합계 값(A3)"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 868,
-  "at": "2026-12-02T05:44:51.743Z",
-  "user": "candoism",
+  "dur": 179,
+  "at": "2026-12-03T13:15:51.176Z",
+  "user": "bindy122678",
   "test": "합계 값(A3)"
  },
  {
@@ -33,9 +33,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"81\"}",
   "status": 200,
   "rows": 16,
-  "dur": 372,
-  "at": "2026-12-02T05:44:54.854Z",
-  "user": "candoism",
+  "dur": 99,
+  "at": "2026-12-03T13:15:54.441Z",
+  "user": "bindy122678",
   "test": "합계 값(A3)"
  },
  {
@@ -43,12 +43,12 @@
   "sheet": "spreadTitle",
   "btn": "SEARCH",
   "url": "http://127.0.0.1:5173/api/SSP0046/spreadTitle/SEARCH/call-proc",
-  "postData": "{\"startYyyymmdd\":\"20261202\",\"endYyyymmdd\":\"20270126\",\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\"}",
+  "postData": "{\"startYyyymmdd\":\"20261203\",\"endYyyymmdd\":\"20270127\",\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\"}",
   "status": 200,
   "rows": 84,
-  "dur": 118,
-  "at": "2026-12-02T05:44:54.855Z",
-  "user": "candoism",
+  "dur": 117,
+  "at": "2026-12-03T13:15:54.492Z",
+  "user": "bindy122678",
   "test": "합계 값(A3)"
  },
  {
@@ -56,12 +56,12 @@
   "sheet": "Pack Biz",
   "btn": "SEARCH",
   "url": "http://127.0.0.1:5173/api/SSP0046/Pack%20Biz/SEARCH/call-proc",
-  "postData": "{\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\",\"teamId\":\"ALL\",\"customer\":\"ALL\",\"scmSiteId\":\"ALL\",\"plantSiteId\":\"ALL\",\"projectCode\":\"\",\"itemId\":\"\",\"fromYyyymmdd\":\"20261202\",\"toYyyymmdd\":\"20270126\"}",
+  "postData": "{\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\",\"teamId\":\"ALL\",\"customer\":\"ALL\",\"scmSiteId\":\"ALL\",\"plantSiteId\":\"ALL\",\"projectCode\":\"\",\"itemId\":\"\",\"fromYyyymmdd\":\"20261203\",\"toYyyymmdd\":\"20270127\"}",
   "status": 200,
   "rows": 464,
-  "dur": 4633,
-  "at": "2026-12-02T05:44:59.359Z",
-  "user": "candoism",
+  "dur": 2621,
+  "at": "2026-12-03T13:15:56.963Z",
+  "user": "bindy122678",
   "test": "합계 값(A3)"
  }
 ]

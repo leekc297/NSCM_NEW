@@ -3,7 +3,7 @@
   "at": "2026-12-02T06:03:14+09:00",
   "ms": 1796158994572,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "vmo 상황판 batch job 카드 상태 송출 orchestra.js uistat batch 과 batchrunshown 을 ui_sources 로 이동",
   "title": "VMO 상황판 BATCH JOB 카드 상태 송출(orchestra.js uiStat batch)과 batchRunShown 을 UI_SOURCES 로 이동",
   "evidence": "tools/VibeManager/orch-usercheck.js UI_PENDING = { batchRunShown: 'batch' }, noteUi tab 'batch' 저장만 있음. orchestra.js 의 uiStat 호출은 inc(777행), prop(834행)뿐이고 737행 uiStat 은 목록용이라 카드 값을 보내지 못함. 1217행 aiShownReport 가 60초 재송출 형식임. 20261130171412_SELF 의 targets 에 orchestra.js 가 없어 고치지 않음",
@@ -79,7 +79,56 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T17:37:29+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T17:37:43+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4490, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:36:13), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261203_self1737"
+    },
+    {
+      "at": "2026-12-03T17:37:48+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T17:41:23+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4491, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 3개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-usercheck.js · 창 다시 로드 뒤 적용 orchestra.js, workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-03T17:41:23+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v3 창 다시 로드 뒤 .vibe/orch/usercheck/ui.json batch.id 가 batch.json id 와 같음 (창 다시 로드 뒤 확인)"
+    },
+    {
+      "at": "2026-12-03T17:41:23+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 반영 뒤 확인 1건. 2026-12-03 17:39:54 기준. node --check orchestra.js, workbench.js, orch-usercheck.js 오류 없음. v1 t_orch_usercheck ALL PASS(batchRunShown → 웹뷰 송출 tab batch 통과). v2 t_webview_syntax ALL PASS(반영 전 ALL PASS). 추가 t_orch_bjrun ALL PASS, t_usercheck_u17_u28 ALL PASS. doc_style --quiet: orchestra.js 위반 0, workb · 변경 8개 파일 · 대상 목록 밖 변경 4개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/orchestra.js.style.csv, Doc/_doc_style/workbench.js.style.csv, tools/Harness/gate_baseline.tsv",
+      "log": ".vibe\\logs\\2026-12-03T17-37-48_claude_orch.log",
+      "sec": 146,
+      "costUsd": 1.3824302999999998,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-03T18:30:59+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-03T18:30:06+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261130171412_SELF",
@@ -144,5 +193,75 @@
     "tools/VibeManager/test/t_webview_syntax.js",
     "tools/VibeManager/test/t_webview_theme_sel.js"
   ],
-  "waitNote": "앞 차례 대기: 20261201174148_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796287048043,
+  "autoFp": "37fc5ce775",
+  "applyStartMs": 1796287068138,
+  "aiEndMs": 1796287214510,
+  "postChecks": [
+    {
+      "n": 3,
+      "text": "창 다시 로드 뒤 .vibe/orch/usercheck/ui.json batch.id 가 batch.json id 와 같음",
+      "why": "창 다시 로드 뒤 확인",
+      "status": "open",
+      "at": "2026-12-03T17:40:18+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-03T17:40:18+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4491, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261203_self1737",
+  "needsReload": true,
+  "hotLoaded": [
+    "orch-usercheck.js"
+  ],
+  "reloadFiles": [
+    "orchestra.js",
+    "workbench.js"
+  ],
+  "appliedMs": 1796287281972,
+  "synced": [
+    "orch-usercheck.js",
+    "orchestra.js",
+    "workbench.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager: 반영 전 ALL PASS(batch 송출 검사 줄 없음) → 반영 뒤 ALL PASS, 'PASS batchRunShown → 웹뷰 송출 tab batch 원장 active true · 송출 파일 orchestra.js', 'PASS UI_PENDING 은 batchRunShown 1종 이하 {}', 'PASS 생산자 검사 송출 줄 지운 사본 = 4종 FAIL'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_webview_syntax.js tools/VibeManager: 반영 전 ALL PASS → 반영 뒤 ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orchestra.js",
+      "tools/VibeManager/workbench.js",
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/test/t_orch_usercheck.js"
+    ],
+    "verify_result": "2026-12-03 17:39:54 기준. node --check orchestra.js, workbench.js, orch-usercheck.js 오류 없음. v1 t_orch_usercheck ALL PASS(batchRunShown → 웹뷰 송출 tab batch 통과). v2 t_webview_syntax ALL PASS(반영 전 ALL PASS). 추가 t_orch_bjrun ALL PASS, t_usercheck_u17_u28 ALL PASS. doc_style --quiet: orchestra.js 위반 0, workbench.js 위반 0, orch-usercheck.js 위반 0(반영 전 0, 0, 0)",
+    "note": "orchestra.js: BATCH JOB 카드에 data-bjrun(id), data-bjph, data-bjdone, data-bjtot 추가, bjShownReport 가 aRun 끝에서 카드를 읽어 postMessage({type:'orch:uiStat',tab:'batch',id,phase,done,total}) 송출(같은 값 60초 1번, 카드 없음 = id 빈 값). workbench.js orch:uiStat 줄의 panel.visible 처리를 batch 에도 적용. orch-usercheck.js batchRunShown 을 UI_PENDING 에서 UI_SOURCES 로 이동(noteUi batch 저장은 이미 있음). v3(창 다시 로드 뒤 ui.json batch.id = batch.json id)는 반영 뒤 확인 항목이라 실행 안 함. 전체 시험 run_all 은 VMO 게이트가 돌림."
+  },
+  "snap": "prop_20261202060314_SELF",
+  "effectiveMs": 1796290206390,
+  "effectiveAt": "2026-12-03T18:30:06+09:00"
 }

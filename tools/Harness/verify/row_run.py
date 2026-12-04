@@ -295,6 +295,13 @@ def fold(mid, asis):
             break
         s0 = s
     run([PY, os.path.join(HERE, 'mapping_trace.py'), mid, '--asis', asis], env=env)
+    # 2026-12-03 VMO 20261202043219_VISION(SSP0014 regress_rows.json 5행 = ai_recommend.csv applied 5행): judge 가 매번 되돌린 권장안 적용 행을
+    #   실측 근거가 적용 직전 값과 같을 때만 다시 적용. 달라진 행은 ERROR 그대로(regress 가 fold 뒤 before·after 비교로 퇴행 보고)
+    try:
+        import decide_apply as _da
+        _da.reapply(mid)
+    except Exception as e:
+        print(f'[WARN] 권장안 다시 적용 실패({type(e).__name__}: {str(e)[:120]})', flush=True)
     return 0
 
 

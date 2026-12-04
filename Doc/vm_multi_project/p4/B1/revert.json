@@ -1,10 +1,82 @@
 {
   "bundle": "B1",
-  "at": "2026-12-03 02:00:11",
-  "reason": "게이트 1 VM 시험 run_all.js 실패(gate1.json)",
+  "at": "2026-12-03 11:43:33",
+  "reason": "게이트 5 원장 재생성 행 비교 실패(gate5.json)",
   "ledger_files": 212,
-  "changed_before_revert": 183,
+  "changed_before_revert": 203,
   "actions": [
+    {
+      "file": "tools/Harness/actions-checklist.js",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/check-pkg.js",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/check.js",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/gap.js",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/gen-pkg.js",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/gen-register-sql.js",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/gen.js",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/mine-examples.js",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/new-screen.ps1",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/pipeline.js",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/plan_release.js",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/plan_state.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/refs/build_search_cond.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/repair-loop.js",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/snapshot.js",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/suggest-rules.js",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/test/t_gen_check_smoke.js",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/verify/_tmp_new_sort.py",
+      "action": "restore"
+    },
     {
       "file": "tools/Harness/verify/a1_live.py",
       "action": "restore"
@@ -735,6 +807,14 @@
     },
     {
       "file": "tools/Harness/verify/weaken_check.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/vibe_ctx.py",
+      "action": "restore"
+    },
+    {
+      "file": "tools/Harness/vibe_merge.py",
       "action": "restore"
     }
   ],

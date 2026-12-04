@@ -1,0 +1,86 @@
+{
+  "bundle": "B5",
+  "made": "2026-12-04 07:21:36",
+  "repo": "C:\\Projects\\NSCM",
+  "source": "changed_files 20261202234728_SELF_2. 반영 전 사본 = git 008e3d077 판(cat-file --filters)",
+  "rule": "sha256 = 파일 바이트 전체. 사본 = backup/<상대 경로>. exists false = 원장 때 없던 파일(되돌리기 때 삭제)",
+  "title": "묶음5 Docs",
+  "pre_rev": "008e3d077",
+  "count": 12,
+  "exists": 12,
+  "files": [
+    {
+      "file": "tools/Docs/doc_style.py",
+      "exists": true,
+      "sha256": "ae458be3b22961ffe0851ea6e8d27e9b161a465ba2f6196f405766141b051bd5",
+      "size": 33870
+    },
+    {
+      "file": "tools/Docs/make_docs.py",
+      "exists": true,
+      "sha256": "50fa361f77d8aa43c9435bcb827b54072041968ad2089d817f943b8ec44561d8",
+      "size": 78039
+    },
+    {
+      "file": "tools/Docs/make_testcases.py",
+      "exists": true,
+      "sha256": "c51a63ac8755c00680041ecb8bce2bb1adc877ae9cc6211d3f480e5bebd1fa1c",
+      "size": 87436
+    },
+    {
+      "file": "tools/Docs/md2xlsx.py",
+      "exists": true,
+      "sha256": "f4b19ea3086c528c4bcaa47d88ceabdad7b3aa0a0bbc453c76c3cad00b1d0f92",
+      "size": 8350
+    },
+    {
+      "file": "tools/Docs/ops_manual.py",
+      "exists": true,
+      "sha256": "18dff53a3923646ffdb5e6777690deeee86169c2644213908e351bd86f99aedf",
+      "size": 51191
+    },
+    {
+      "file": "tools/Docs/ops_struct.py",
+      "exists": true,
+      "sha256": "88bedcef2ff8e9e4030f0b61a4f1faf178b686e47062cbfb4f563a8ae36537f0",
+      "size": 33621
+    },
+    {
+      "file": "tools/Docs/ops_tobe.py",
+      "exists": true,
+      "sha256": "bac1fb303fe0e8cf0e2dc6edfbcafb1795bb12c0bf566b1be08e76aaa9a79af3",
+      "size": 16041
+    },
+    {
+      "file": "tools/Docs/screen_status.py",
+      "exists": true,
+      "sha256": "09814278ba001b29b51933b314f52f4039025eef5c52e01b320b21dbc137547d",
+      "size": 13269
+    },
+    {
+      "file": "tools/Docs/ui_design.py",
+      "exists": true,
+      "sha256": "de9ac55923f5ba4cb7194123f93bd4a1192f77423caefc172e155a77b8280bad",
+      "size": 79417
+    },
+    {
+      "file": "tools/Docs/ui_design_lookup.py",
+      "exists": true,
+      "sha256": "6d80f726bb9b06823acee5397aa3f7b38232853b37849588cf6dc10e62993f09",
+      "size": 42511
+    },
+    {
+      "file": "tools/Docs/user_manual.py",
+      "exists": true,
+      "sha256": "5de060339db2654a999e59256c0491bde505651c1481ca14741c5965fabd37fd",
+      "size": 63682
+    },
+    {
+      "file": "tools/Docs/vm_intro.py",
+      "exists": true,
+      "sha256": "09705bdacbfd8743cf3293d47419fc0758cae697472a0d53fac182927ed1371a",
+      "size": 53935
+    }
+  ],
+  "excluded": []
+}

@@ -42,6 +42,12 @@ def norm(lines):
 
 def main():
     a = sys.argv[1:]
+    # 2026-12-03 VMO 20261202071254_SELF: 첫 인자만 보던 탓에 'DMF0052 --commit --chek' 가 비교만 하는 분기를 지나 커밋까지 갔음
+    #   → 허용(--commit, --check, --force-pkg) 밖 '-' 인자면 접속 전에 사용법만 출력하고 종전 인자 오류 코드 1(2 = FRESH 중단). --help, -h = 사용법 0
+    bad = [x for x in a if x.startswith('-') and x not in ('--commit', '--check', '--force-pkg', '--help', '-h')]
+    if bad:
+        print(f"사용법에 없는 옵션: {' '.join(bad)} (허용 = --commit, --check, --force-pkg)", file=sys.stderr); sys.exit(__doc__)
+    if '--help' in a or '-h' in a: print(__doc__); sys.exit(0)
     if not a or a[0].startswith('--'): sys.exit(__doc__)
     ID = a[0].upper(); commit = '--commit' in a; check = '--check' in a; force = '--force-pkg' in a  # --check: 비교만(읽기 전용)
     gen = os.path.join(ROOT, 'Doc', 'gen', ID); pkg = os.path.join(gen, f'{ID}_PKG.sql'); reg = os.path.join(gen, f'{ID}_registration.sql')

@@ -98,7 +98,8 @@
   "captures/SYS0013.png"
  ],
  "facts": [
-  "Doc/tobefacts/screens/SYS0013/"
+  "Doc/tobefacts/screens/SYS0013/",
+  "Doc/gen/SYS0013/"
  ],
  "buttons": [
   "columns:DELETE",

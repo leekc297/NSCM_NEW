@@ -1,0 +1,29 @@
+{
+  "id": "20261203141032_SELF",
+  "at": "2026-12-03T14:10:32+09:00",
+  "ms": 1796274632712,
+  "source": "self",
+  "status": "pending",
+  "sig": "harness readme 가 테스트결과서 시트 이름을 as is 실측 으로 적음",
+  "title": "Harness README 가 테스트결과서 시트 이름을 'AS-IS 실측'으로 적음",
+  "evidence": "tools/Harness/README.md:144 테스트결과서 'AS-IS 실측'",
+  "targets": [
+    "tools/Harness/README.md"
+  ],
+  "before_after": "144행 테스트결과서 'AS-IS 실측' → 'AS-IS 실행 화면'",
+  "verify": "README.md 144행 문구 확인. 지금 값 'AS-IS 실측'. 기대값 'AS-IS 실행 화면'",
+  "rollback": "144행 문구 원복",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201162701_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796288491888,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

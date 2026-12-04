@@ -3,7 +3,7 @@
   "at": "2026-12-01T17:53:03+09:00",
   "ms": 1796115183755,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "lookup 이관 쿼리 파일에 회신 저장 방법 표기",
   "title": "LOOKUP 이관 쿼리 파일에 회신 저장 방법 표기",
   "evidence": "lookup_migrate.py gen 의 [O4] 문구 '맞지 않으면 ROLLBACK 실행 후 결과 회신'에 저장 형식과 회신 폴더 안내 없음",
@@ -18,10 +18,95 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T12:50:36+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T12:51:12+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:49:17), 정의 정합 통과 · 백업 태그 20261203_self1250"
+    },
+    {
+      "at": "2026-12-03T12:51:16+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T12:59:17+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T12:59:17+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 12:52~12:53 실행. gen 임시 폴더: 반영 전 회신 안내 0줄 → 반영 뒤 2/4, 3/4 각 2줄. t_lk_job.js ALL PASS(13/13). lookup_migrate.py selftest 22/22. py_compile 통과. RE_NAME 이 안내 파일 이름 5개에서 ['M1','M3','O1','O2','O3'] 반환 · 변경 12개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/make_docs.py.style.csv, Doc/_doc_style/_tmp_make_docs_head.py.style.csv",
+      "log": ".vibe\\logs\\2026-12-03T12-51-16_20261201175303SELF_claude_orch.log",
+      "sec": 131,
+      "costUsd": 0.9251427,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "Doc/_doc_style/make_docs.py.style.csv",
+        "tools/Analysis/lookup_migrate/lookup_migrate.py",
+        "tools/Analysis/perf_check/perf_check.py",
+        "tools/Docs/make_docs.py",
+        "tools/Docs/ui_design.py",
+        "tools/Docs/user_manual.py",
+        "tools/E2E/gen-e2e.js",
+        "tools/E2E/lib/condplan.selftest.js",
+        "tools/E2E/lib/smoke-extra.ts",
+        "tools/VibeManager/quick.json",
+        "Doc/_doc_style/_tmp_make_docs_head.py.style.csv"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261130225446_SELF",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261201174708_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796269827148,
+  "autoFp": "f2ac4d0565",
+  "applyStartMs": 1796269876195,
+  "aiEndMs": 1796270008083,
+  "verifyJudge": {
+    "at": "2026-12-03T12:53:33+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261203_self1250",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796270357753,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -X utf8 -u %TEMP%/lk_head_check.py(unit_dir 를 임시 폴더로 바꿔 gen SSP 실행): 반영 전 2/4, 3/4 머리글 회신 줄 0 → 반영 뒤 2/4 파일 16~17행, 3/4 파일 9~10행에 '회신 저장'(파일 이름 SSP_M1.csv 등, 열 이름), '회신 폴더'(<출력>/회신, reply 명령) 1줄씩. node tools/VibeManager/test/t_lk_job.js = 13 PASS, ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/Analysis/lookup_migrate/lookup_migrate.py"
+    ],
+    "verify_result": "2026-12-03 12:52~12:53 실행. gen 임시 폴더: 반영 전 회신 안내 0줄 → 반영 뒤 2/4, 3/4 각 2줄. t_lk_job.js ALL PASS(13/13). lookup_migrate.py selftest 22/22. py_compile 통과. RE_NAME 이 안내 파일 이름 5개에서 ['M1','M3','O1','O2','O3'] 반환",
+    "note": "reply_lines(sp, keys) 신설. 열 이름 = COLS, 폴더 = sp['dir']/회신(reply 기본 위치와 같음), 파일 이름 = <묶음>_<키>.csv. 2/4 = M1, M3, 3/4 = O1, O2, O3. 전체 시험 run_all.js 는 지시대로 미실행(VMO 게이트 몫). 시험용 임시 폴더 %TEMP%/lkgen_* 2개와 %TEMP%/lk_head_check.py 남음"
+  },
+  "snap": "prop_20261201175303_SELF"
 }

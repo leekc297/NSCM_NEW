@@ -1,0 +1,10 @@
+[lockfacts_regen] 52화면 · 실패 0 · 행 수 차이 0 · 바뀐 칸 36 {'DMF0045': 18, 'SSP0046': 18} · UNKNOWN 46 → 46 · RAW 규칙 206 → 198 · RAW 원자 852 → 844 · 근사 범위 53 → 53 · 칸 미해석 0 → 0 → .vibe\tmp\v264\regen.json
+   36 COND/N → N/N
+   예 DMF0045 Cell Biz.TEAM_NAME_KO: 잠금 (EditButton:446) → 잠금 (EditButton:446)
+   예 DMF0045 Pack Biz.MEASURE_COLOR: 잠금 (EditButton:446) → 잠금 (EditButton:446)
+   예 DMF0045 Cell Biz.DIVISION_ID: 잠금 (EditButton:446) → 잠금 (EditButton:446)
+   예 DMF0045 Cell Biz.FROM_SITE: 잠금 (EditButton:446) → 잠금 (EditButton:446)
+   예 DMF0045 Cell Biz.LAST_UPDATED_BY: 잠금 (EditButton:446) → 잠금 (EditButton:446)
+   예 DMF0045 Pack Biz.NICK_NAME: 잠금 (EditButton:446) → 잠금 (EditButton:446)
+   예 DMF0045 Cell Biz.MEASURE_COLOR: 잠금 (EditButton:446) → 잠금 (EditButton:446)
+   예 DMF0045 Pack Biz.END_CUSTOMER: 잠금 (EditButton:446) → 잠금 (EditButton:446)

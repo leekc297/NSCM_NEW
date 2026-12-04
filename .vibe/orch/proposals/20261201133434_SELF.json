@@ -3,7 +3,7 @@
   "at": "2026-12-01T13:34:34+09:00",
   "ms": 1796099674265,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "orch dict.js sn 설명에 엔진 점검 막힘 추가",
   "title": "orch-dict.js S7 설명에 엔진 점검 막힘 추가",
   "evidence": "orch-dict.js:44 S7 설명이 '감시기 tick, 에이전트, 미해결 사건'까지만 적음. S7 에 S7|engine 항목이 생김. orch-dict.js 는 이번 안의 대상 밖",
@@ -21,7 +21,47 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T13:23:02+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T13:25:06+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 13:18:46), 정의 정합 통과, 문장 규칙 위반 3, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1323"
+    },
+    {
+      "at": "2026-12-03T13:25:16+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T13:37:56+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 186/186개 파일 통과(PASS 4402, FAIL 0), 정의 정합 통과, 문장 규칙 위반 3 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-dict.js"
+    },
+    {
+      "at": "2026-12-03T13:37:56+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 13:26:13 반영 전: t_orch_dict.js 'ALL PASS' → 2026-12-03 13:26:25 반영 뒤: node --check tools/VibeManager/orch-dict.js 통과, t_orch_dict.js 'ALL PASS'. 문장 규칙 python tools/Docs/doc_style.py tools/VibeManager/orch-dict.js --quiet: 반영 전 'orch-dict.js | 문장 178 | 위반 0 |' → 반영 뒤 'orch-dict.js | 문장 178  · 변경 9개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-jarvis.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-03T13-25-17_20261201133434SELF_claude_orch.log",
+      "sec": 78,
+      "costUsd": 0.6102431,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "Doc/_doc_style/orch-jarvis.js.style.csv",
+        "Doc/vm_multi_project/p1/constants_scope.csv",
+        "tools/VibeManager/orch-afterwork.js",
+        "tools/VibeManager/orch-dict.js",
+        "tools/VibeManager/orch-jarvis.js",
+        "tools/VibeManager/package.json",
+        "tools/VibeManager/server-service.js",
+        "tools/VibeManager/test/t_afterwork_joblabel.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261130215842_VISION_2",
@@ -30,5 +70,51 @@
     "tools/VibeManager/test/t_orch_selfapply.js",
     "tools/VibeManager/test/t_orch_watch_fecpu.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796271759078,
+  "autoFp": "2abeaf9635",
+  "applyStartMs": 1796271916733,
+  "aiEndMs": 1796271995949,
+  "verifyJudge": {
+    "at": "2026-12-03T13:26:42+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 186/186개 파일 통과(PASS 4402, FAIL 0), 정의 정합 통과, 문장 규칙 위반 3 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼"
+  },
+  "selfTag": "20261203_self1323",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-dict.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1796272676726,
+  "synced": [
+    "orch-dict.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_dict.js tools/VibeManager 실행. 반영 전 ALL PASS(PASS 7줄, UR 386/386), 반영 뒤 ALL PASS(PASS 7줄, UR 386/386)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-dict.js"
+    ],
+    "verify_result": "2026-12-03 13:26:13 반영 전: t_orch_dict.js 'ALL PASS' → 2026-12-03 13:26:25 반영 뒤: node --check tools/VibeManager/orch-dict.js 통과, t_orch_dict.js 'ALL PASS'. 문장 규칙 python tools/Docs/doc_style.py tools/VibeManager/orch-dict.js --quiet: 반영 전 'orch-dict.js | 문장 178 | 위반 0 |' → 반영 뒤 'orch-dict.js | 문장 178 | 위반 0 |'",
+    "note": "orch-dict.js:45 S7 설명에 '엔진 점검 막힘' 추가. 대상 시험 파일 3개(t_orch_dict.js, t_orch_selfapply.js, t_orch_watch_fecpu.js)는 S7 문구를 검사하지 않아 고치지 않음. run_all.js 전체 시험은 지시대로 실행하지 않음(묶음 마지막 VMO 게이트가 실행)."
+  },
+  "snap": "prop_20261201133434_SELF"
 }

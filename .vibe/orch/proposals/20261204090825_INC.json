@@ -1,0 +1,31 @@
+{
+  "id": "20261204090825_INC",
+  "at": "2026-12-04T09:08:25+09:00",
+  "ms": 1796342905753,
+  "source": "incident",
+  "status": "pending",
+  "sig": "반영 실행이 결과를 낸 뒤 남은 백그라운드 명령 때문에 n분 제한까지 끝나지 않음",
+  "title": "반영 실행이 결과를 낸 뒤 남은 백그라운드 명령 때문에 30분 제한까지 끝나지 않음",
+  "evidence": ".vibe/logs/2026-12-04T08-18-09_20261204080741SELF_claude_orch.log 159행 08:22:24 결과 success, 160~211행 keep_alive 뿐, 08:48 강제 종료 · proposals/20261204080741_SELF.json repair.cause 의 orch-agent.js:335 결과 수신 뒤 입력만 닫음",
+  "targets": [
+    "tools/VibeManager/orch-agent.js"
+  ],
+  "before_after": "전: 결과 수신 뒤에도 프로세스가 남아 있으면 제한 시간까지 기다리고, 끊긴 것으로 보고 반영 실패와 파일 되돌림. 후: 결과 success 수신 뒤 정해진 시간 안에 끝나지 않으면 프로세스 트리를 종료하고 결과 기준으로 판정",
+  "verify": "해당 로그를 넣은 재현 시험. 반영 전 미측정",
+  "rollback": "orch-agent.js 변경 줄 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261204_090126_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-04 09:14:59",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801527299078,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

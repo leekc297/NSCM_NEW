@@ -19,5 +19,6 @@
 │      MERGE SCP_MST_SHIPMENT_WORKING_DAY_OSP / MERGE SCP_MST_SHIPMENT_WORKING_DAY_DEFAULT
 │      EXEC PR_SCM_SYS_LOG_BATCH → INSERT SCM_SYS_LOG_BATCH
 └─ FindData_Main 재조회 (위 [조회] 흐름 반복)",문장
+3.VALIDATION취합,E16,수식어,두 조건에 모두 해당할 때,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"표시, 태그가 D_·W_ 로 시작하면 Visible=true(350), M_·W_ 로 시작하면 Visible=chkSum.Checked(355), 근거: grid_code.csv 350·355, W_ 가 두 조건에 모두 해당할 때의 최종값은 확인 필요",문장
 4.MATRIX_Division,A5,수식어,ision 모두 메타 6컬,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"시트 Shipment Working Day OSP 1개입니다. 14개 division 모두 메타 6컬럼(Division, Plant Site ID, Plant Site, Measure, Working Time Default, Last Input Date)이 같습니다.",문장
 4.MATRIX_Division,A6,틀,vision이 아니라 Perio,'A가 아니라 B' 틀 → B 만 쓰기,날짜 컬럼은 division이 아니라 Period와 SCP0009 결과에 따라 바뀝니다.,문장

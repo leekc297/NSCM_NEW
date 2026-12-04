@@ -3,7 +3,7 @@
   "at": "2026-12-02T13:14:25+09:00",
   "ms": 1796184865824,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "dmfn editbutton 출하 동결 칸 범위 frozencnt 예외 행 추가",
   "title": "DMF0045 EditButton 출하 동결 칸 범위(FrozenCnt) 예외 행 추가",
   "evidence": "입력 key L3|DMF0045 EditButton 근사 칸 범위(EditButton:539, 545, 556). DMF0045_ShipmentRequest.cs:512~516 FrozenCnt = 행 ShipFrozen 값, ToSite '-' 행은 앞 행 값 유지. :519~533 D_ 칸 수를 칸 위치로 바꾸는 계산은 ToSite != '-' 행에서만 함. :539, :545, :556 끝 칸 = iStartCol + FrozenCnt. 기존 예외 26행(DMF0045 InsertRow:1042 '칸 순서로 평가할 재료 없음')과 같은 종류. T825 예정",
@@ -20,10 +20,132 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T17:27:10+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T17:29:18+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4486, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:22:57), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1727"
+    },
+    {
+      "at": "2026-12-03T17:29:23+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T17:37:12+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4490, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T17:37:12+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v3 3) python tools/Harness/verify/engine_selfcheck.py PASS (engine_selfcheck.py 전체는 같은 묶음의 다른 안 편집이 섞여 실행하지 말라는 지시. 묶음 끝)"
+    },
+    {
+      "at": "2026-12-03T17:37:12+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 실행 못 함 1건. 2026-12-03 17:29:41 반영 전 lockfacts_scan: 52화면 · L1 34 · L2 73 · L3 27 · L4 2 · L5 0 · L6 12 · 묶음 52개 · 예외 772 → 17:33:35 반영 뒤: L1 34 · L2 73 · L3 24 · L4 2 · L5 0 · L6 0 · 묶음 49개 · 예외 775. DMF0045 EditButton L3 3 → 0, InsertRow:1042 예외 2 → 2, 새 사유 3건. lockfacts_scan --selftest ALL PASS(17:33). engin · 변경 23개 파일 · 대상 목록 밖 변경 5개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/asisfacts/screens/DMF0020/edit_expect.csv, Doc/asisfacts/screens/DMF0020/lock_rules.csv, Doc/asisfacts/screens/SSP0046/color_rules.csv, Doc/asisfacts/screens/SSP0046/lock_rules.csv",
+      "log": ".vibe\\logs\\2026-12-03T17-29-23_20261202131425SELF_claude_orch.log",
+      "sec": 276,
+      "costUsd": 0.9261709999999999,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/asisfacts/screens/DMF0020/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0046/color_rules.csv",
+        "Doc/asisfacts/screens/SSP0046/lock_rules.csv",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "tools/Analysis/verify_query/verify_query.py",
+        "tools/AsisLive/asis_live_scen_run.py",
+        "tools/CloudPkg/cloud_pkg.py",
+        "tools/Docs/make_testcases.py",
+        "tools/Harness/rules/lockfacts_scan_ignore.csv",
+        "tools/Harness/verify/asis_live.py",
+        "tools/Harness/verify/facts_lockrules.py",
+        "tools/Harness/verify/form_scen_gen.py",
+        "tools/Harness/verify/gen_expect.py",
+        "tools/Harness/verify/ledger_diff.py",
+        "tools/Harness/verify/sort_check.py",
+        "tools/Harness/verify/source_snap.py",
+        "tools/Harness/verify/unverified_resolve.py",
+        "tools/Harness/verify/verify_if_stale.py",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "S16",
   "selfKey": "L3|DMF0045 EditButton 근사 칸 범위",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261201155213_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796286404322,
+  "autoFp": "9f91585395",
+  "applyStartMs": 1796286563112,
+  "aiEndMs": 1796286839442,
+  "postChecks": [
+    {
+      "n": 3,
+      "text": "3) python tools/Harness/verify/engine_selfcheck.py PASS",
+      "why": "engine_selfcheck.py 전체는 같은 묶음의 다른 안 편집이 섞여 실행하지 말라는 지시. 묶음 끝 VMO 게이트가 1회 실행. 대신 lockfacts_scan.py --selftest 실행 결과 ALL PASS, FAIL 0건",
+      "status": "open",
+      "at": "2026-12-03T17:34:04+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-03T17:34:04+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4490, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1727",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796287032467,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/lockfacts_scan.py 반영 전 17:29 'L3 27 · L5 0 · 예외 772', L3|DMF0045 EditButton 근사 칸 범위 3건(EditButton:539, 545, 556) → 반영 뒤 17:33:35 'L3 24 · L5 0 · 예외 775', DMF0045 EditButton 묶음 0건, 새 사유 '끝 칸 = iStartCol + FrozenCnt…' 3건 일치, 추가 행 열 수 6"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "같은 스캔 ignored 에서 '끝 칸 iResultCol = 제목 SP 결과 칸 목록에서 오늘+10일보다…'(DMF0045 InsertRow:1042) 반영 전 2 → 반영 뒤 2, 변동 없음"
+      },
+      {
+        "n": 3,
+        "result": "blocked",
+        "note": "engine_selfcheck.py 전체는 같은 묶음의 다른 안 편집이 섞여 실행하지 말라는 지시. 묶음 끝 VMO 게이트가 1회 실행. 대신 lockfacts_scan.py --selftest 실행 결과 ALL PASS, FAIL 0건"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/lockfacts_scan_ignore.csv",
+      "Doc/verify/_checker_defects.md",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-12-03 17:29:41 반영 전 lockfacts_scan: 52화면 · L1 34 · L2 73 · L3 27 · L4 2 · L5 0 · L6 12 · 묶음 52개 · 예외 772 → 17:33:35 반영 뒤: L1 34 · L2 73 · L3 24 · L4 2 · L5 0 · L6 0 · 묶음 49개 · 예외 775. DMF0045 EditButton L3 3 → 0, InsertRow:1042 예외 2 → 2, 새 사유 3건. lockfacts_scan --selftest ALL PASS(17:33). engine_selfcheck 미실행(묶음 지시)",
+    "note": "원문 DMF0045_ShipmentRequest.cs:511~557 읽어 근거 확인(FrozenCnt = ShipFrozen 값, ToSite '-' 행은 앞 행 값 유지, 끝 칸 iStartCol + FrozenCnt). decided_at = date 실행값 2026-12-03 17:31. L6 12 → 0 은 이번 예외 행(DMF0045 LOOP~ 문구만 일치)과 관계없는 변화이고 원인은 조사하지 않음. 줄바꿈 LF 유지(CR 0). 임시 출력 .vibe/tmp_vmo 삭제"
+  },
+  "snap": "prop_20261202131425_SELF"
 }

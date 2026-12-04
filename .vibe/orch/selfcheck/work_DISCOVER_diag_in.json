@@ -1,5 +1,5 @@
 {
- "at": "2026-12-03 04:24:05",
+ "at": "2026-12-04 11:50:06",
  "area": {
   "area": "DISCOVER",
   "name": "보완 대상 발굴",
@@ -11,36 +11,43 @@
   "note": "2026-11-27 사용자 지시 '보완 대상을 도출하는 기능을 폭넓게'",
   "since": "2026-11-27 11:25"
  },
- "scanAt": "2026-12-03 04:18:14",
+ "scanAt": "2026-12-04 11:46:27",
  "totals": {
   "D1": 2,
-  "D2": 2,
+  "D2": 1,
   "D4": 1,
-  "D7": 13
+  "D7": 12
  },
  "ignored": {
   "lockfacts_scan_ignore.csv:18 예외 등록으로 해소(11-28 21:52)": 1,
   "_ENGINE_MASTER.md:1938 · run.ps1:31 · endpoint_usage.csv def": 1,
   "_ENGINE_MASTER.md:1938 · run.ps1:31 · work_FACTS.json 12:44 ": 2,
   "_ENGINE_MASTER.md:1938 INPUT_MIXED 0 · INPUT_STALE 0(07:13)": 1,
+  "_ENGINE_MASTER.md:2005·2007 L1 20 → 4 → 0, work_LOCKFACTS.js": 1,
+  "B20261130_104034.md:4 진행 39/39, 80행 마무리 12-01 01:25:43(사람 결정": 1,
   "mapping_trace.py:2591 보고서 제목 문자열(미완 코드 아님)": 1,
-  "SCM_SYS_LOG_BATCH 4행 남음, 11-30 18:17:31 조회, _ENGINE_MASTER.m": 1,
-  "세션 8a8d6c8b 11-30 09:57 확인, _ENGINE_MASTER.md:1985": 1
+  "SSP0005 e2e/row_run_results.json:271 '(앞 시험이 찾은 조건 → 3행)'": 1,
+  "T792(_checker_defects.md:985, 실화면 3건 선택 일치), _ENGINE_MASTER.": 1,
+  "세션 기록 1356행 판정 문장의 '남은 것' 낱말, 클라우드 SP 원문 미확인은 16:08 문장이 따로 셈": 1
  },
  "items": [
   {
-   "key": "D7|session:f0aafda2",
-   "what": "사람 세션 미확인·남은 일 f0aafda2 VMO 상단 빈 노란 BOX",
+   "key": "D7|session:a9515d79",
+   "what": "사람 세션 미확인·남은 일 a9515d79 VMO 배치 GATE PASS 실패 세션",
    "kind": "D7",
-   "count": 1,
+   "count": 2,
    "screens": [],
    "refs": [
-    "세션 f0aafda2 2026-12-02 14:10"
+    "세션 a9515d79 2026-12-03 20:25"
    ],
    "samples": [
     {
-     "ref": "세션 f0aafda2 2026-12-02 14:10",
-     "text": "왜 빠졌는지는 미확인입니다."
+     "ref": "세션 a9515d79 2026-12-03 20:25",
+     "text": "실제 VS Code 창을 다시 로드해서 띠가 뜨는지는 아직 확인하지 않았습니다."
+    },
+    {
+     "ref": "세션 a9515d79 2026-12-03 20:25",
+     "text": "실제 VS Code 창 다시 로드 확인: VM 새 판을 설치하고 다시 로드해야 해서 못 했습니다."
     }
    ]
   }

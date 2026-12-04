@@ -1,29 +1,43 @@
 {
-  "id": "20261202043221_VISION",
-  "at": "2026-12-02T04:32:21+09:00",
-  "ms": 1796153541069,
-  "source": "vision",
-  "status": "pending",
-  "sig": "컨설팅 fullrun.md 작업 보고 카드의 실패 단계 번호를 화면에 보이는 번호로 통일",
-  "title": "컨설팅: FULLRUN.md, 작업 보고, 카드의 실패 단계 번호를 화면에 보이는 번호로 통일",
-  "evidence": "Doc/gen/SSP0005/FULLRUN.md 제목 '15단계에서 중단', 표 11행, 단계 이름 '7.', 로그 '[11/11]'. workbench.js:1340, 1344 는 fail.no, 1341 은 pos(i), 1644 는 pos(fail.no - 1). orch-afterwork.js:37 은 chain.end failNo(15)를 그대로 보여 이번 요청 문장이 '실패(단계 15)' 가 됨. failNo 는 orch-watch.js:297 stepFailKey 등이 기록 번호로 쓰므로 값은 바꾸지 않음",
-  "targets": [
-    "tools/VibeManager/workbench.js",
-    "tools/VibeManager/orch-afterwork.js",
-    "tools/VibeManager/test/t_fail_step_no.js"
-  ],
-  "before_after": "전: 제목과 안내 '15단계', 보고 '실패(단계 15)'. 후: FULLRUN.md 제목과 안내는 pos(fail.no - 1) 과 단계 이름을 써 '11번째 단계에서 중단 (7. 미검증 해소 게이트)', chain.end 에 failPos, failName 을 추가로 남기고 orch-afterwork.js:37 은 '실패(7. 미검증 해소 게이트)' 로 보임. 기존 failNo 필드와 R1, R11 판정은 그대로",
-  "verify": "반영할 때: node tools/VibeManager/test/t_fail_step_no.js(건너뛴 조건부 단계와 2회차가 있는 체인에서 제목, 안내, 보고 문구 확인), node tools/VibeManager/test/run_all.js(t_orch_watch.js, t_orch_userstop.js 포함). 반영 뒤 확인: 다음 실패 체인의 FULLRUN.md",
-  "rollback": "문구 3곳과 chain.end 추가 필드를 되돌림",
-  "impact": "fix",
-  "level": "L1",
-  "levelWhy": "",
-  "incident": "",
-  "screen": "",
-  "history": [],
-  "newFiles": [
-    "tools/VibeManager/test/t_fail_step_no.js"
-  ],
-  "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261201113000_SELF_2"
+ "id": "20261202043221_VISION",
+ "at": "2026-12-02T04:32:21+09:00",
+ "ms": 1796153541069,
+ "source": "vision",
+ "status": "pending",
+ "sig": "컨설팅 fullrun.md 작업 보고 카드의 실패 단계 번호를 화면에 보이는 번호로 통일",
+ "title": "컨설팅: FULLRUN.md, 작업 보고, 카드의 실패 단계 번호를 화면에 보이는 번호로 통일",
+ "evidence": "Doc/gen/SSP0005/FULLRUN.md 제목 '15단계에서 중단', 표 11행, 단계 이름 '7.', 로그 '[11/11]'. workbench.js:1340, 1344 는 fail.no, 1341 은 pos(i), 1644 는 pos(fail.no - 1). orch-afterwork.js:37 은 chain.end failNo(15)를 그대로 보여 이번 요청 문장이 '실패(단계 15)' 가 됨. failNo 는 orch-watch.js:297 stepFailKey 등이 기록 번호로 쓰므로 값은 바꾸지 않음",
+ "targets": [
+  "tools/VibeManager/workbench.js",
+  "tools/VibeManager/orch-afterwork.js",
+  "tools/VibeManager/test/t_fail_step_no.js"
+ ],
+ "before_after": "전: 제목과 안내 '15단계', 보고 '실패(단계 15)'. 후: FULLRUN.md 제목과 안내는 pos(fail.no - 1) 과 단계 이름을 써 '11번째 단계에서 중단 (7. 미검증 해소 게이트)', chain.end 에 failPos, failName 을 추가로 남기고 orch-afterwork.js:37 은 '실패(7. 미검증 해소 게이트)' 로 보임. 기존 failNo 필드와 R1, R11 판정은 그대로",
+ "verify": "반영할 때: node tools/VibeManager/test/t_fail_step_no.js(건너뛴 조건부 단계와 2회차가 있는 체인에서 제목, 안내, 보고 문구 확인), node tools/VibeManager/test/run_all.js(t_orch_watch.js, t_orch_userstop.js 포함). 반영 뒤 확인: 다음 실패 체인의 FULLRUN.md",
+ "rollback": "문구 3곳과 chain.end 추가 필드를 되돌림",
+ "impact": "fix",
+ "level": "L1",
+ "levelWhy": "",
+ "incident": "",
+ "screen": "",
+ "history": [
+  {
+   "at": "2026-12-03 18:26:24",
+   "by": "사용자",
+   "what": "BATCH JOB 재취합: 기능 추가 → VM 전환 연결 묶음으로 보류. 종전 위치 지금 묶음"
+  }
+ ],
+ "newFiles": [
+  "tools/VibeManager/test/t_fail_step_no.js"
+ ],
+ "kind": "fix",
+ "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+ "park": {
+  "group": "VM 전환 연결",
+  "at": "2026-12-03 18:26:24",
+  "by": "사용자 지시 2026-12-03 재취합",
+  "from": "지금 묶음"
+ },
+ "autoWaitMs": 1801473984264,
+ "autoTried": false
 }

@@ -35,6 +35,8 @@
 - 틀 = 행 구간을 뺀 나머지 글자(CSV 머리 줄, JSON 바깥 괄호, about 문구, 행 사이 구분자). 틀은 manifest 의 frame_layer 계층에 둠. P3 기본값 PROJECT
 - 행 사이 구분자(JSON 의 `,` 와 줄바꿈, 들여쓰기)는 틀에 둠. 배열 하나 안 구분자가 2가지 이상이면 그 파일은 rows 를 쓰지 않고 whole 로 둠
 - 행 묶음 파일 = 계층마다 1개. 행마다 key, ord, text 3칸
+- 행 묶음 파일 모양 = JSON 배열 `[{key, ord, text}]` 또는 `{"rows": [{key, ord, text}]}`. 다른 모양은 합치기 오류로 멈춤(vibe-merge.js collectRows)
+- 틀 저장 모양 = `{"parts": [앞, 사이1, ..., 뒤]}`(행 n개면 parts n+1개) 또는 구분자 1가지일 때 `{"head", "sep", "tail"}` 3칸. 다른 모양은 합치기 오류로 멈춤
 
 ### 2.3 자리표시(text)
 - 기준 파일 = 원문의 NSCM 값 자리를 `{{이름}}` 으로 바꾼 파일. 값 파일 = 이름과 NSCM 값 목록(위치는 사람 결정 대기, 권장안 `Doc/vm_multi_project/p3/nscm_values.json`)
@@ -103,7 +105,7 @@
 
 - 코드 파일 3개를 whole 로 둔 근거: 사람 결정 '코드 파일 자리표시 시점' 권장안(코드 BASE-TPL 은 P4·P5). 다른 안을 고르면 이 3개는 rows 로 바꿈
 - 행 수 차이: user_rules.json 원문 items 367개, 분류표 340행(차이 27). user_checks.json 원문 items 46개, 분류표 40행(차이 6). 분류표에 없는 원문 행은 PROJECT 계층에 원문으로 둠. 빠진 행 키 대조는 미확인
-- tobe_rule_registry.csv 분류표 358행, 부분표 2 집계 357행. PROJECT 240행으로 부분표 2 의 239행보다 1행 많음. 늘어난 1행의 출처는 미확인
+- tobe_rule_registry.csv 분류표 358행, 부분표 2 집계 357행. PROJECT 240행으로 부분표 2 의 239행보다 1행 많음. 늘어난 1행은 part 3 HR045 파일 단위 행(p0/asset_class.csv 560줄). 행 분류는 part 2 357행(PROJECT 239)만 씀
 
 ## 8. 합치기 검사
 - 파일마다 합친 결과 바이트 = 원문 바이트(sha256 비교). 1개라도 다르면 실패

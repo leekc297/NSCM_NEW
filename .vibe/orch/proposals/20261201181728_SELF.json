@@ -3,7 +3,7 @@
   "at": "2026-12-01T18:17:28+09:00",
   "ms": 1796116648052,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "ln|edits|facts_lockrules.py|guard segment authority",
   "title": "잘린 가드는 actions.csv 조각 구조를 두고 잘린 조각만 원문 조건으로 채움(중괄호 없는 if, else if 앞 갈래 부정이 빠지던 처리 제거)",
   "evidence": "facts_lockrules.py:480~553, 1104~1113, 1619, 1192. Actions.cs:65~68, 179. DMF0042_3_BizPlan.cs:1409~1410, 1469~1470. DMF0044_Sales_Reports.cs:331~363. DMF0005_SaleSite_PjtModelMapping.cs:801~807. 모의: 잘린 조각 235개 중 원문 조건 1개로 정해짐 232, 후보 2개 3(DMF0003_MktFcst spdMain_ComboSelChange:3573, 3588, 3598) · 진단 사다리 묶음 L3|edits|facts_lockrules.py",
@@ -20,7 +20,187 @@
   "levelWhy": "같은 함수(source_guard)의 결함 T678 뒤에도 64문장 조건이 달라짐. 2026-12-01 메모리 모의 실측",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T19:21:34+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T19:23:00+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 69개 파일 통과, 시험 194/194개 파일 통과(PASS 4629, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:17:59), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1921"
+    },
+    {
+      "at": "2026-12-03T19:23:05+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T19:31:03+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/verify/facts_lockrules.py, tools/harness/verify/facts_lockrules.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-03T19:33:07+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_wb_ccview.js 2.7초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-03T19:33:07+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 1건(어느 안 때문인지 가리지 않음): S2 t_wb_ccview.js 실패: exit 1 · PASS 21 · FAIL 3 · FAIL 프롬프트 상자(.ccu) = 문맥 머리 뗀 본문, 원문은 title [화면 ID 없음 · VMA] : VMA 이름을 바꿔주세요 / FAIL 답변 글 = 타임라인 항목(마크다운)  / FAIL consoleStyle board = 종전 단계 카드, 타임라인 없음, 생각 줄 표시 안 함  / SOME FAIL · AI 편집만 되돌림(대상 파일 3개) · 3건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-03T19-23-08_20261201181728SELF_claude_orch.log",
+      "sec": 472,
+      "costUsd": 3.5021300000000006,
+      "files": [
+        "Doc/asisfacts/screens/DMF0003/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0005/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0005/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0006/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0020/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0021/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0021/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0042/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0042/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0044/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0044/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0049/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0049/lock_rules.csv",
+        "Doc/asisfacts/screens/SCP0020/color_rules.csv",
+        "Doc/asisfacts/screens/SSP0015/edit_expect.csv",
+        "Doc/asisfacts/screens/SSP0015/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0020/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0021/edit_expect.csv",
+        "Doc/asisfacts/screens/SSP0021/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0046/color_rules.csv",
+        "Doc/asisfacts/screens/SSP0046/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0060/edit_expect.csv",
+        "Doc/asisfacts/screens/SSP0060/lock_rules.csv",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "Doc/vm_multi_project/p0/asset_class.csv",
+        "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv",
+        "Doc/vm_multi_project/p2/REPORT.md",
+        "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/sp-cursor-name-response-key.md",
+        "Doc/vm_multi_project/p3/tpl_draft/manifest_tpl.json",
+        "Doc/vm_multi_project/p3/tpl_draft/replace_report.csv",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/improve_discover_ignore.csv",
+        "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/vmo_work_areas.csv",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/verify/facts_lockrules.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/package.json",
+        "tools/VibeManager/workbench.js",
+        "tools/VibeManager/test/t_wb_ccview.js",
+        "tools/VibeManager/test/t_wb_free.js"
+      ]
+    },
+    {
+      "at": "2026-12-03T19:35:36+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T19:39:06+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 69개 파일 통과, 시험 195/195개 파일 통과(PASS 4653, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 백업 태그 20261203_self1935"
+    },
+    {
+      "at": "2026-12-03T19:39:11+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T19:50:20+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/verify/facts_lockrules.py, tools/harness/verify/facts_lockrules.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-03T19:55:16+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 69개 파일 통과, 시험 195/195개 파일 통과(PASS 4681, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 2회 다시 잼 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T19:55:16+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v4 4) engine_selfcheck.py PASS(반영 전 미측정) (engine_selfcheck.py 전체는 이번 묶음 지시(전체 시험은 묶음 마지막에 VMO 게이트가 1회 )"
+    },
+    {
+      "at": "2026-12-03T19:55:16+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건, 실행 못 함 1건. 2026-12-03 19:40 → 19:49. selftest 133 PASS → 145 PASS, ALL PASS. py_compile OK. regen-compare 52화면 실패 0, 행 수 차이 0, 조건 바뀐 문장 67건 모두 지정 10화면. v2 기대 행 0 → 5, 0 → 3, 0 → 3, DMF0005 806 없음 → 있음, DMF0021 1096 FALSE 시작. engine_selfcheck --selftest 10/10 OK, 전체 실행은 VMO 게이트 · 변경 62개 파일 · 대상 목록 밖 변경 55개: Doc/asisfacts/screens/DMF0003/lock_rules.csv, Doc/asisfacts/screens/DMF0005/edit_expect.csv, Doc/asisfacts/screens/DMF0005/lock_rules.csv, Doc/asisfacts/screens/DMF0006/lock_rules.csv, Doc/asisfacts/screens/DMF0020/edit_expect.csv, Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+      "log": ".vibe\\logs\\2026-12-03T19-39-13_20261201181728SELF_claude_orch.log",
+      "sec": 663,
+      "costUsd": 3.7444119000000002,
+      "files": [
+        "Doc/asisfacts/screens/DMF0003/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0005/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0005/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0006/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0020/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0021/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0021/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0042/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0042/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0044/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0044/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0049/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0049/lock_rules.csv",
+        "Doc/asisfacts/screens/SCP0020/color_rules.csv",
+        "Doc/asisfacts/screens/SSP0015/edit_expect.csv",
+        "Doc/asisfacts/screens/SSP0015/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0020/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0021/edit_expect.csv",
+        "Doc/asisfacts/screens/SSP0021/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0046/color_rules.csv",
+        "Doc/asisfacts/screens/SSP0046/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0060/edit_expect.csv",
+        "Doc/asisfacts/screens/SSP0060/lock_rules.csv",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "Doc/vm_multi_project/p0/asset_class.csv",
+        "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv",
+        "Doc/vm_multi_project/p2/REPORT.md",
+        "Doc/vm_multi_project/p3/layers/user_checks/frame.json",
+        "Doc/vm_multi_project/p3/layers/user_checks/manifest_entry.json",
+        "Doc/vm_multi_project/p3/layers/user_checks/rows_BASE-TPL.json",
+        "Doc/vm_multi_project/p3/layers/user_checks/rows_BASE.json",
+        "Doc/vm_multi_project/p3/layers/user_checks/rows_PROJECT.json",
+        "Doc/vm_multi_project/p3/layers/user_rules/frame.json",
+        "Doc/vm_multi_project/p3/layers/user_rules/manifest_entry.json",
+        "Doc/vm_multi_project/p3/layers/user_rules/rows_BASE-TPL.json",
+        "Doc/vm_multi_project/p3/layers/user_rules/rows_BASE.json",
+        "Doc/vm_multi_project/p3/layers/user_rules/rows_PROJECT.json",
+        "Doc/vm_multi_project/p3/manifest.json",
+        "tools/Harness/verify/facts_lockrules.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/extension.js",
+        "tools/VibeManager/flow-panel.js",
+        "tools/VibeManager/history.js",
+        "tools/VibeManager/job-runner.js",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/orch-agent.js",
+        "tools/VibeManager/orch-consult.js",
+        "tools/VibeManager/orch-dict.js",
+        "tools/VibeManager/orch-evkind.js",
+        "tools/VibeManager/orch-heal.js",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/orch-vision.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/package.json",
+        "tools/VibeManager/prompt-panel.js",
+        "tools/VibeManager/quick.json",
+        "tools/VibeManager/workbench.js",
+        "tools/VibeManager/test/t_wb_ccview.js",
+        "tools/VibeManager/test/t_wb_free.js"
+      ]
+    }
+  ],
   "plain": {
     "what": "조건이 긴 잠금 규칙에서 빠져 있던 조건이 들어가 잠금 여부 판정이 원문과 같아짐. DMF0044 의 LOC 행처럼 다른 행의 잠금이 걸리던 곳이 바로잡힘",
     "risk": "10화면의 잠금 확인 결과가 달라지고 평가 불가로 드러나는 조건이 늘어남",
@@ -48,5 +228,74 @@
     "events": []
   },
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261202043219_VISION"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796294133159,
+  "autoFp": "3fbb9571f5",
+  "applyStartMs": 1796294351581,
+  "aiEndMs": 1796295016822,
+  "verifyJudge": {
+    "at": "2026-12-03T19:50:20+09:00",
+    "verified": true,
+    "text": "실행 통과 3건, 실행 못 함 1건",
+    "why": ""
+  },
+  "waveMax": 3,
+  "postChecks": [
+    {
+      "n": 4,
+      "text": "4) engine_selfcheck.py PASS(반영 전 미측정)",
+      "why": "engine_selfcheck.py 전체는 이번 묶음 지시(전체 시험은 묶음 마지막에 VMO 게이트가 1회 실행)로 실행하지 않음. 도구 자체 시험 python tools/Harness/verify/engine_selfcheck.py --selftest 는 10/10 OK(19:49)",
+      "status": "open",
+      "at": "2026-12-03T19:50:20+09:00"
+    }
+  ],
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 69개 파일 통과, 시험 195/195개 파일 통과(PASS 4681, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 2회 다시 잼"
+  },
+  "selfTag": "20261203_self1935",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796295316452,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/facts_lockrules.py --selftest: 반영 전 133 PASS, ALL PASS(19:40) → 반영 뒤 145 PASS, ALL PASS. full_guard 시험 12건 늘어남. 종전 동작으로 되돌리면 10건 FAIL"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "facts_lockrules.py 로 DMF0044, DMF0005, DMF0042, DMF0021 재생성 뒤 반영 전 사본과 비교. DMF0044 346, 350, 358, 359, 363 의 !(COL(MEASURE)==\"LOC\") 0 → 5행. DMF0042 1410, 1346(DMF0042_1_BizPlan), 1409 의 !(SELF~\"^M_\") 0 → 3행. 1470, 1406, 1469 의 RAW(iThisYear > iValue) 0 → 3행. DMF0005 806 은 없음 → !(COL(DIVISION_ID)==\"40\" && COL(EDIT_FLAG3)==\"Y\"). DMF0021 1096 = 'FALSE && RAW(루프 칸 범위 근사)'"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python tools/Harness/verify/lockfacts_scan.py --regen-compare(19:47:22~19:48:45): 52화면, 실패 0, 행 수 차이 0. 조건 바뀐 문장 67건(DMF0003 9, DMF0005 1, DMF0006 3, DMF0021 10, DMF0042 30, DMF0044 5, DMF0049 2, SSP0015 3, SSP0021 2, SSP0060 2). 그 밖 화면 0. RAW 원자 815 → 868. 기준은 백업 .bak_20261203_self1935 코드로 다시 생성(19:42:29~19:43:57, 실패 0)"
+      },
+      {
+        "n": 4,
+        "result": "blocked",
+        "note": "engine_selfcheck.py 전체는 이번 묶음 지시(전체 시험은 묶음 마지막에 VMO 게이트가 1회 실행)로 실행하지 않음. 도구 자체 시험 python tools/Harness/verify/engine_selfcheck.py --selftest 는 10/10 OK(19:49)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/facts_lockrules.py",
+      "Doc/verify/_checker_defects.md",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-12-03 19:40 → 19:49. selftest 133 PASS → 145 PASS, ALL PASS. py_compile OK. regen-compare 52화면 실패 0, 행 수 차이 0, 조건 바뀐 문장 67건 모두 지정 10화면. v2 기대 행 0 → 5, 0 → 3, 0 → 3, DMF0005 806 없음 → 있음, DMF0021 1096 FALSE 시작. engine_selfcheck --selftest 10/10 OK, 전체 실행은 VMO 게이트",
+    "note": "반영 전 재생성 비교를 백그라운드로 돌리던 중 코드를 고쳐 기준이 섞임. 그 실행은 중지했고 이 섞인 실행에서 18화면이 비정상 종료 코드 3221225794 로 실패함. VMO 백업 .bak_20261203_self1935(이번 변경 외 차이 0줄)로 기준을 다시 생성한 뒤(실패 0) 반영 뒤 비교함. 52화면 lock_rules.csv, edit_expect.csv 는 반영 뒤 코드로 재생성된 상태임. 측정 보조 파일 .vibe/logs/fg_* 남김. followups 없음"
+  },
+  "snap": "prop_20261201181728_SELF"
 }

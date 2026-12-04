@@ -1,30 +1,44 @@
 {
-  "id": "20261202100407_REVIEW_2",
-  "at": "2026-12-02T10:04:07+09:00",
-  "ms": 1796173447976,
-  "source": "review",
-  "status": "pending",
-  "sig": "rn down resolve on up",
-  "title": "5173 이 몇 초 만에 다시 떠도 서버 꺼짐 사건이 VMO 차례가 올 때까지(620~1396초) 열려 VMW 작업이 멈춰 있음: 켜짐 감지 때 그 자리에서 사건을 닫음",
-  "evidence": "events.jsonl server.state 5173 꺼짐 → 켜짐 시간과 사건 해결 시각: 11-25 22:13:12 켜짐 2.1초, 해결 875초(20261125_221312_R6_ALL) · 11-27 11:16:30 켜짐 34.4초, 해결 1079초(20261127_111630_R6_ALL) · 12-01 21:01:28 켜짐 1.6초, 해결 620초(20261201_210128_R6_ALL) · 12-02 00:13:12 켜짐 1.8초, 해결 1396초(20261202_001312_R6_ALL). 4건 조치 기록 모두 '포트 5173 응답 회복 확인. 조치 없음'. job-runner.js:444 사건이 올라오면 pauseAll, :445 사건이 resolved 될 때만 resumeOrch. orch-agent.js:176~177 은 VMO 대기열 차례가 와야 pollOnce 로 켜짐을 확인함. orch-watch.js:353 은 꺼짐만 보고 켜짐 이벤트는 쓰지 않음. 집계 incidents topRepeats R6|down|5173 n 4",
-  "targets": [
-    "tools/VibeManager/orch-watch.js",
-    "tools/VibeManager/test/t_orch_watch.js"
-  ],
-  "before_after": "server.state up(prev down) 무시 → poll 이 같은 포트 켜짐을 보면 열린 R6|down|<포트> 사건(status open)을 resolved 로 바꾸고 '포트 5173 응답 회복(꺼짐 N초)' 기록, job-runner 가 그 사건으로 멈춘 작업을 바로 다시 진행. status acting(VMO 가 재기동 중)인 사건은 건드리지 않음. R6|listen 사건은 대상 아님",
-  "verify": "node tools/VibeManager/test/t_orch_watch.js 에 시험 1건 추가: 체인 실행 중 5173 down 이벤트 → 2초 뒤 up 이벤트 → 사건 resolved, 기록에 '꺼짐 2초'. 반영 전 같은 표본은 사건 open 유지(해결 0건) → 반영 뒤 해결 1건. events.jsonl 재생 기준 해결까지 걸린 시간 반영 전 620, 875, 1079, 1396초 → 반영 뒤 켜짐 시각(1.6~34.4초)",
-  "rollback": "orch-watch.js, t_orch_watch.js 를 반영 전 사본(.bak_<시각>)으로 되돌림",
-  "impact": "fix",
-  "level": "L2",
-  "levelWhy": "사건 해결을 조치 대기열 차례에만 맡기는 결함. 같은 서명 4건이 같은 경로",
-  "incident": "",
-  "screen": "",
-  "history": [],
-  "plain": {
-    "what": "",
-    "risk": "",
-    "undo": ""
-  },
-  "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261201220608_INC"
+ "id": "20261202100407_REVIEW_2",
+ "at": "2026-12-02T10:04:07+09:00",
+ "ms": 1796173447976,
+ "source": "review",
+ "status": "pending",
+ "sig": "rn down resolve on up",
+ "title": "5173 이 몇 초 만에 다시 떠도 서버 꺼짐 사건이 VMO 차례가 올 때까지(620~1396초) 열려 VMW 작업이 멈춰 있음: 켜짐 감지 때 그 자리에서 사건을 닫음",
+ "evidence": "events.jsonl server.state 5173 꺼짐 → 켜짐 시간과 사건 해결 시각: 11-25 22:13:12 켜짐 2.1초, 해결 875초(20261125_221312_R6_ALL) · 11-27 11:16:30 켜짐 34.4초, 해결 1079초(20261127_111630_R6_ALL) · 12-01 21:01:28 켜짐 1.6초, 해결 620초(20261201_210128_R6_ALL) · 12-02 00:13:12 켜짐 1.8초, 해결 1396초(20261202_001312_R6_ALL). 4건 조치 기록 모두 '포트 5173 응답 회복 확인. 조치 없음'. job-runner.js:444 사건이 올라오면 pauseAll, :445 사건이 resolved 될 때만 resumeOrch. orch-agent.js:176~177 은 VMO 대기열 차례가 와야 pollOnce 로 켜짐을 확인함. orch-watch.js:353 은 꺼짐만 보고 켜짐 이벤트는 쓰지 않음. 집계 incidents topRepeats R6|down|5173 n 4",
+ "targets": [
+  "tools/VibeManager/orch-watch.js",
+  "tools/VibeManager/test/t_orch_watch.js"
+ ],
+ "before_after": "server.state up(prev down) 무시 → poll 이 같은 포트 켜짐을 보면 열린 R6|down|<포트> 사건(status open)을 resolved 로 바꾸고 '포트 5173 응답 회복(꺼짐 N초)' 기록, job-runner 가 그 사건으로 멈춘 작업을 바로 다시 진행. status acting(VMO 가 재기동 중)인 사건은 건드리지 않음. R6|listen 사건은 대상 아님",
+ "verify": "node tools/VibeManager/test/t_orch_watch.js 에 시험 1건 추가: 체인 실행 중 5173 down 이벤트 → 2초 뒤 up 이벤트 → 사건 resolved, 기록에 '꺼짐 2초'. 반영 전 같은 표본은 사건 open 유지(해결 0건) → 반영 뒤 해결 1건. events.jsonl 재생 기준 해결까지 걸린 시간 반영 전 620, 875, 1079, 1396초 → 반영 뒤 켜짐 시각(1.6~34.4초)",
+ "rollback": "orch-watch.js, t_orch_watch.js 를 반영 전 사본(.bak_<시각>)으로 되돌림",
+ "impact": "fix",
+ "level": "L2",
+ "levelWhy": "사건 해결을 조치 대기열 차례에만 맡기는 결함. 같은 서명 4건이 같은 경로",
+ "incident": "",
+ "screen": "",
+ "history": [
+  {
+   "at": "2026-12-03 18:26:24",
+   "by": "사용자",
+   "what": "BATCH JOB 재취합: 기능 추가 → 기능 추가 묶음으로 보류. 종전 위치 지금 묶음"
+  }
+ ],
+ "plain": {
+  "what": "",
+  "risk": "",
+  "undo": ""
+ },
+ "kind": "fix",
+ "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+ "park": {
+  "group": "기능 추가",
+  "at": "2026-12-03 18:26:24",
+  "by": "사용자 지시 2026-12-03 재취합",
+  "from": "지금 묶음"
+ },
+ "autoWaitMs": 1801473984264,
+ "autoTried": false
 }

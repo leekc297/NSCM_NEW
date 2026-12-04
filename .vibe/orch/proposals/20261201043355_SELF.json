@@ -3,7 +3,7 @@
   "at": "2026-12-01T04:33:55+09:00",
   "ms": 1796067235097,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "창 다시 로드 대기 held autotried 잔류 실패 오알림",
   "title": "창 다시 로드 대기로 멈춘 안이 자동 반영 줄에서 빠지고 '반영 실패(되돌림)'로 알려지는 결함",
   "evidence": "입력 S13|U3|stuckProp, openIncidents 20261201_041515_R12_ALL. 20261130114449_SELF(B20261130_112040 순서 8번)는 12-01 04:00:38 이력 '창 다시 로드 대기(반영 코드 바뀜: orch-improve.js)', status pending, autoTried true, autoTries 1. 원인 1: orch-selfcheck.js:1108 이 autoTried true 를 저장하고, orch-improve.js:635 holdStaleCode 는 held 만 돌려줌. orch-selfcheck.js:1112 는 why 'busy' 만 되돌려 autoTried 가 남음. 1075 의 pend0 과 orch-batch.js:34 waiting 은 autoTried 안을 뺌. 되돌리는 곳은 orch-worklist.js:238(60분 시한, 최대 3번)뿐이고, 창을 다시 로드하기 전이면 같은 자리로 돌아옴. orch-batch.js:126 stepOf 는 이 안을 '반영 전 점검' 중으로 표시함. 원인 2: orch-selfcheck.js:1118 은 r.ok 가 아니면 '반영 실패(되돌림)' 종류 apply-failed 로 알림(events.jsonl 04:00:39 notify.shown, 실제로는 Claude 호출과 되돌림 없음). 원인 3: 이 안은 삭제 안이 아님. orch-improve.js:537 이 '(신규)'를 떼고 제목의 새 파일 이름 orch-proptarget.js 와 '삭제' 낱말만으로 삭제 안으로 봄. 같은 제목 조건에 걸리는 안은 저장된 806건 중 6건(제목 대조)",
@@ -73,7 +73,72 @@
   "levelWhy": "실제 멈춤 1건(20261130114449_SELF). pending 이면서 autoTried 인 안은 12-01 04:30 조회에서 이 1건",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 프로젝트 진행 경로(BATCH JOB, 반영) → 지금 BATCH JOB B20261203_045209 에 더함"
+    },
+    {
+      "at": "2026-12-03T22:41:28+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T22:42:52+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 70개 파일 통과, 시험 198/198개 파일 통과(PASS 4805, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 22:29:49), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261203_self2241"
+    },
+    {
+      "at": "2026-12-03T22:42:58+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T22:49:13+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 70개 파일 통과, 시험 198/198개 파일 통과(PASS 4809, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 1 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-improve.js, orch-selfcheck.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-03T22:49:13+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-03 22:43:39 반영 전 t_apply_stale_code.js PASS 15 ALL PASS → 22:46 반영 뒤 PASS 19 ALL PASS. node --check 3파일 통과(22:46:09). node tools/VibeManager/test/run_all.js tools/VibeManager(22:46:21): 'ALL OK 파일 198/198 PASS 4809 FAIL 0 재실행 0 66.9s'. python tools/Docs/doc_style.py orch-selfcheck.js orch-im · 변경 24개 파일 · 대상 목록 밖 변경 21개: Doc/verify/SSP0046/_test_timing.jsonl, Doc/verify/SSP0046/e2e/load_samples.csv, Doc/verify/SSP0046/e2e_test_kind.jsonl, tools/Harness/gate_baseline.tsv, tools/VibeManager/WORKLOG.md, Doc/_doc_style/orch-selfcheck.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-03T22-43-01_claude_orch.log",
+      "sec": 295,
+      "costUsd": 1.6521778000000005,
+      "files": [
+        "Doc/verify/SSP0046/_test_timing.jsonl",
+        "Doc/verify/SSP0046/e2e/load_samples.csv",
+        "Doc/verify/SSP0046/e2e_test_kind.jsonl",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_apply_stale_code.js",
+        "Doc/_doc_style/orch-selfcheck.js.style.csv",
+        "Doc/e2e/_run.acct.11512.json",
+        "Doc/e2e/_run.acct.54944.json",
+        "Doc/verify/SSP0046/calls/eg_auth_Div_순회_조건_활성_노출_버튼_헤더_재구성_조회_파라미터_401_기본값_0.json",
+        "Doc/verify/SSP0046/calls/eg_popup__eg-popup_CELL_SSP0046_5_SSP0046_ItembyDivisionPopupEx_CELL__0.json",
+        "Doc/verify/SSP0046/calls/eg_popup__eg-popup_CELL_SSP0046_6_SSP0046_GetBODItemPrjRoutePopup_CEL_0.json",
+        "Doc/verify/SSP0046/calls/eg_popup__eg-popup_MAIN_SSP0046_6_SSP0046_GetBODItemPrjRoutePopup_CEL_0.json",
+        "Doc/verify/SSP0046/calls/eg_popup__eg-popup_PICK_SSP0046_5_SSP0046_ItembyDivisionPopupEx_CELL__0.json",
+        "Doc/verify/SSP0046/calls/eg_popup__eg-popup_PICK_SSP0046_6_SSP0046_GetBODItemPrjRoutePopup_CEL_0.json",
+        "Doc/verify/SSP0046/eg/auth/e2e.json",
+        "Doc/verify/SSP0046/eg/auth/eg_combos.json",
+        "Doc/verify/SSP0046/eg/popup/popup_results.json",
+        "Doc/verify/SSP0046/eg/popup/popup_rowsets.json",
+        "Doc/verify/SSP0046/eg/popup/popup_source.csv",
+        "Doc/verify/SSP0046/eg/popup/results.json",
+        "Doc/verify/_parallel/E03/facts/SSP0046.json"
+      ]
+    },
+    {
+      "at": "2026-12-04T00:00:51+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-03T23:59:10+09:00"
+    }
+  ],
   "plain": {
     "what": "",
     "risk": "",
@@ -138,7 +203,67 @@
     "tools/VibeManager/test/t_s6_group.js",
     "tools/VibeManager/test/t_s8_reload_wait.js"
   ],
-  "waitNote": "BATCH JOB B20261202_110738xxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796237722463,
-  "batchWait": "B20261202_110738xxx"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796305286250,
+  "autoFp": "d0a105eefa",
+  "applyStartMs": 1796305378051,
+  "aiEndMs": 1796305676960,
+  "verifyJudge": {
+    "at": "2026-12-03T22:48:00+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 70개 파일 통과, 시험 198/198개 파일 통과(PASS 4809, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 1"
+  },
+  "selfTag": "20261203_self2241",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-improve.js",
+    "orch-selfcheck.js"
+  ],
+  "appliedMs": 1796305753827,
+  "synced": [
+    "orch-improve.js",
+    "orch-selfcheck.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "t_apply_stale_code.js 에 (가)(나)(다)(라) 4건 추가. (가) 20261130114449_SELF 제목 + (신규) 대상: pt.isDelete=true(종전 판정, 반영 전 값), im.isDeleteProposal=false(반영 뒤). 출력 'PASS (가) ... {\"old\":true,\"now\":false}'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "(나) autoApplyNext(true) 1회: 삭제 안 autoTried 없음, waitNote '창 다시 로드 대기', status pending, 고른 안 = 뒤의 다른 안(20261203224613_REVIEW_2, applied). (다) 알림 1건 종류 applied, apply-failed 0건. (라) 창 로드 기록 추가 뒤 autoApplyNext 가 삭제 안(20261203224613_REVIEW)을 고름, waitNote 지움. 4건 PASS"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_apply_stale_code.js: 반영 전 22:43:39 PASS 15건 ALL PASS → 반영 뒤 22:46 PASS 19건(15+4) ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-selfcheck.js",
+      "tools/VibeManager/orch-improve.js",
+      "tools/VibeManager/test/t_apply_stale_code.js"
+    ],
+    "verify_result": "2026-12-03 22:43:39 반영 전 t_apply_stale_code.js PASS 15 ALL PASS → 22:46 반영 뒤 PASS 19 ALL PASS. node --check 3파일 통과(22:46:09). node tools/VibeManager/test/run_all.js tools/VibeManager(22:46:21): 'ALL OK 파일 198/198 PASS 4809 FAIL 0 재실행 0 66.9s'. python tools/Docs/doc_style.py orch-selfcheck.js orch-improve.js --quiet: 반영 전 'orch-selfcheck.js 위반 1 | 수식어 1', 'orch-improve.js 위반 0' → 반영 뒤 같음(selfcheck 1, 기존 1026행 '최대한', improve 0)",
+    "note": "orch-selfcheck.js: RELOAD_NOTE 상수, autoApplyNext 준비 확인 반복에 staleApplyCode 확인(preBlocked, waitNote 바뀔 때만 저장, 창 로드 뒤 지움, pushBack 안 부름), approve 가 held 로 오면 prev 복원과 autoTried false, pending 으로 돌아온 안은 '자가 보완 반영 보류(다시 대기)' 종류 selfcheck 로 알림, 병렬 경로 그대로. orch-improve.js: isDeleteProposal 이 '(신규)', '(새 파일)' 끝 표기 대상을 빼고 pt.isDelete 를 부름(orch-proptarget.js 는 targets 밖이라 손대지 않음, deletes 칸과 noCopy 판정 그대로). 추가 시험이 반영 전 코드에서 실패하는지는 실행하지 않음. 20261130114449_SELF 는 지금 status applied 라 autoTried 정리 대상 아님. 임시 출력 파일(.vibe/tmp_*)은 지움."
+  },
+  "snap": "prop_20261201043355_SELF",
+  "effectiveMs": 1796309950460,
+  "effectiveAt": "2026-12-03T23:59:10+09:00"
 }

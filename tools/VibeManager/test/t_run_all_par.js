@@ -51,8 +51,8 @@ const vmC = mkVm(B); const c = run(vmC, 1);
 const fC = n => c.j && c.j.files.find(x => x.file === n);
 chk('(라) VM_TEST_PAR=1 = parRerun 0건, par 1', !!c.j && c.j.par === 1 && c.j.parRerun.length === 0, JSON.stringify(c.j && c.j.parRerun));
 chk('(라) 순차에서 소스 변경 없는 실패 = 종전대로 실패', !!fC('t_flaky.js') && fC('t_flaky.js').ok === false && c.r.status === 1);
-// 기본값: VM_TEST_PAR 없으면 남은 메모리로 4 또는 1, 사유 기록
-const d = run(vmA, null);
-chk('VM_TEST_PAR 없음 = 남은 메모리 기준 4 또는 1, parWhy 기록', !!d.j && ((d.j.par === 4 && /기본/.test(d.j.parWhy)) || (d.j.par === 1 && /3072MB/.test(d.j.parWhy))), d.j && `${d.j.par} ${d.j.parWhy}`);
+// 기본값: VM_TEST_PAR 없으면 남은 메모리로 정함(4096MB 이상 = 코어 절반, 4~8 · 3072~4096MB = 4 · 3072MB 미만 = 1), 사유 기록(2026-12-03 변경)
+const d = run(vmA, null); const big = Math.max(4, Math.min(8, Math.floor(require('os').cpus().length / 2)));
+chk('VM_TEST_PAR 없음 = 남은 메모리, 코어 기준, parWhy 기록', !!d.j && ((d.j.par === big && /기본\(남은 메모리 \d+MB, 코어 \d+\)/.test(d.j.parWhy)) || (d.j.par === 4 && /< 4096MB/.test(d.j.parWhy)) || (d.j.par === 1 && /3072MB/.test(d.j.parWhy))), d.j && `${d.j.par} ${d.j.parWhy}`);
 for (const t of tmps) { try { fs.rmSync(t, { recursive: true, force: true }); } catch { } }
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

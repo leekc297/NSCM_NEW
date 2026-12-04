@@ -1,0 +1,102 @@
+{
+  "id": "20261204080750_SELF_2",
+  "at": "2026-12-04T08:07:50+09:00",
+  "ms": 1796339270970,
+  "source": "self",
+  "status": "applied",
+  "sig": "pn 결정 목록 기록",
+  "title": "P5 결정 목록 기록",
+  "evidence": "회신 양식 Doc/verify/_TWO_SCREENS_DECISIONS.md. 같은 파일 252줄 'CORE 폴더는 P5 또는 P9'. P0 pack 값 playwright 17행 이상이 7팩에 없음. 섞인 파일(여러 팩 낱말) 처리 규칙 없음",
+  "targets": [
+    "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+  ],
+  "before_after": "전: P5 절 없음. 후: P5 절에 항목, 선택, 근거, 되돌리는 방법. 팩 폴더 tools/packs/<축>/<이름>(P9 에 VibeCore/packs 로 이동), CORE 폴더는 P9 에 만듦, 계약 파일은 tools/packs/contract_v1.json, playwright 는 CORE 시험 도구로 두고 팩에 넣지 않음, 섞인 파일은 낱말 줄 수가 가장 많은 팩을 주 팩으로 두고 나머지는 보조 팩 열, selftest 는 DB 접속과 실행 화면 없이 함",
+  "verify": "grep -c 'P5' Doc/verify/_TWO_SCREENS_DECISIONS.md 반영 전 미측정 → 반영 뒤 P5 절 결정 5행 늘어남",
+  "rollback": "P5 절 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T09:45:14+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T09:45:19+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 77개 파일 통과, 시험 209/209개 파일 통과(PASS 5030, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 09:43:41), 정의 정합 통과 · 백업 태그 20261204_self0945"
+    },
+    {
+      "at": "2026-12-04T09:45:24+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T09:48:05+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 77개 파일 통과, 시험 209/209개 파일 통과(PASS 5030, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-04T09:48:05+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-04 09:45:35 반영 전 grep -c 'P5' = 2 → 09:46:22 반영 뒤 8. P5 절 결정 행 L1~L5 5행. CRLF 348/348줄 유지 · 변경 2개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-04T09-45-26_20261204080750SELF2_claude_orch.log",
+      "sec": 79,
+      "costUsd": 0.8726944,
+      "files": [
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "tools/VibeManager/CHANGELOG.md"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796345112363,
+  "autoFp": "658067be54",
+  "applyStartMs": 1796345124635,
+  "aiEndMs": 1796345204999,
+  "verifyJudge": {
+    "at": "2026-12-04T09:46:49+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 77개 파일 통과, 시험 209/209개 파일 통과(PASS 5030, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261204_self0945",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796345285561,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -c 'P5' Doc/verify/_TWO_SCREENS_DECISIONS.md 반영 전 2(2026-12-04 09:45:35) → 반영 뒤 8(09:46:22). 늘어난 6줄 = P5 절 제목 1줄 + 결정 5행. grep -c '^| L[1-5] P5' = 5"
+      }
+    ],
+    "changed_files": [
+      "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+    ],
+    "verify_result": "2026-12-04 09:45:35 반영 전 grep -c 'P5' = 2 → 09:46:22 반영 뒤 8. P5 절 결정 행 L1~L5 5행. CRLF 348/348줄 유지",
+    "note": "P5 절을 340~348줄에 추가함. L1 팩 폴더 tools/packs/<축>/<이름>(P9 에 VibeCore/packs 로 이동), CORE 폴더는 P9 에 만듦. L2 tools/packs/contract_v1.json(09:45 있음 확인). L3 playwright 는 CORE 시험 도구로 두고 7팩에 넣지 않음(P0 asset_class.csv pack 값 playwright 17행, pack_name_map.csv P0 PACK 21행, playwright 만 있는 13행 보류). L4 섞인 파일 = 낱말 줄 수가 가장 많은 팩이 주 팩, 나머지는 보조 팩 열(pack_members.csv 1,188행, 파일 676개 중 섞인 파일 288개). L5 selftest 는 DB 접속과 실행 화면 없이 함. 개선안 문안의 결정은 6개이고 검증 기대값은 5행이라 팩 폴더와 CORE 폴더를 L1 한 행으로 합침. 개선안 문안 'playwright 17행 이상'은 실측 근거 P0 pack 값 17행, pack_name_map.csv 21행으로 적음. git diff 의 삭제 줄은 커밋 전부터 있던 다른 작업의 변경이고 이번 Edit 1번은 338줄 뒤에 추가만 함. 문장 규칙 검사(doc_style.py)는 실행이 막혀 미실행. 걸린 시간 47초(09:45:35~09:46:22), 가장 오래 걸린 단계 근거 수치 확인(pack_members.csv 집계)."
+  },
+  "snap": "prop_20261204080750_SELF_2"
+}

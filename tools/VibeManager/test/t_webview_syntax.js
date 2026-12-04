@@ -127,7 +127,7 @@ try {
   const jl = scripts(html).join('\n').split(/\r?\n/); const cnt = (t, c) => t.split(c).length - 1;
   const fn = n => { const i = jl.findIndex(x => x.startsWith('function ' + n + '(')); if (i < 0) return ''; if (cnt(jl[i], '{') === cnt(jl[i], '}')) return jl[i]; const k = jl.findIndex((x, j) => j > i && x.startsWith('}')); return jl.slice(i, k + 1).join('\n'); };
   const h = t => (jl.find(x => x.trim().startsWith(`else if(m.type==='${t}')`)) || '').trim().replace(/^else /, '');
-  const src = ['chatStick', 'chatScroll', 'chatRel', 'chatHeld', 'chatReveal', 'chatUnpin', 'flowStep', 'flowStepEl', 'applyTodos'].map(fn).join('\n') + `\nlet chatPin=null,chatWasStick=true;\nfunction msg(m){${h('fb')}${h('todos')}${h('run')}}`;
+  const src = 'const FREE=false;\n' + ['chatNear', 'chatStick', 'chatScroll', 'chatRel', 'chatHeld', 'chatReveal', 'chatUnpin', 'flowStep', 'flowStepEl', 'applyTodos'].map(fn).join('\n') + `\nlet chatPin=null,chatWasStick=true,chatSelf=-1;\nfunction msg(m){${h('fb')}${h('todos')}${h('run')}}`;
   // 높이 300 목록에 높이 40 카드 20개(내용 800). 카드 위치는 scrollTop 으로 정해짐
   const mkW = () => { let top = 0; const N = 20; const c = { clientHeight: 300, clientTop: 0, scrollHeight: N * 40, getBoundingClientRect: () => ({ top: 0 }), get scrollTop() { return top; }, set scrollTop(v) { top = Math.max(0, Math.min(v, this.scrollHeight - this.clientHeight)); } };
     const node = () => ({ kids: {}, textContent: '', querySelector(q) { return this.kids[q] || (this.kids[q] = node()); } });
@@ -140,18 +140,53 @@ try {
   { const t = mkW(); t.c.scrollTop = 999; t.st(2, 'RUN'); g('맨 아래에서 3번째 카드 실행 = 그 카드가 보임', t.vis(2) && t.c.scrollTop === 80, t.c.scrollTop);
     t.st(2, 'RUN'); t.st(2, 'OK', { sec: 1 }); g('같은 상태, 완료 알림은 위치 유지', t.c.scrollTop === 80, t.c.scrollTop);
     t.st(15, 'RUN'); g('다음 카드도 따라감', t.vis(15), t.c.scrollTop);
-    t.c.scrollTop = 0; t.st(19, 'RUN'); g('위로 올려 본 상태 = 옮기지 않음', t.c.scrollTop === 0, t.c.scrollTop);
-    t.c.scrollTop = 999; t.st(1, 'REPAIR', { round: 1, rounds: 2 }); g('보완(REPAIR) 카드가 보이고 펼쳐짐', t.vis(1) && t.F.steps[1].el.open, t.c.scrollTop);
+    t.c.scrollTop = 0; t.w.was(false); t.st(19, 'RUN'); g('위로 올려 본 상태 = 옮기지 않음', t.c.scrollTop === 0, t.c.scrollTop);
+    t.c.scrollTop = 999; t.w.was(true); t.st(1, 'REPAIR', { round: 1, rounds: 2 }); g('보완(REPAIR) 카드가 보이고 펼쳐짐', t.vis(1) && t.F.steps[1].el.open, t.c.scrollTop);
     t.w.msg({ type: 'fb', state: 'end' }); g('체인 끝 = 맨 아래', t.c.scrollTop === t.bottom() && !t.w.pin(), t.c.scrollTop); }
   { const t = mkW(); t.c.scrollTop = 999; const it = k => t.R.steps.map((_, i) => ({ content: 't' + i, status: i < k ? 'completed' : i === k ? 'in_progress' : 'pending' }));
     t.w.msg({ type: 'todos', items: it(1) }); g('할 일 실행 = 그 항목이 보임', t.vis(1), t.c.scrollTop); t.w.msg({ type: 'todos', items: it(14) }); g('할 일 다음 항목도 따라감', t.vis(14), t.c.scrollTop);
-    t.c.scrollTop = 0; t.w.msg({ type: 'todos', items: it(18) }); g('할 일: 위로 올려 본 상태 = 옮기지 않음', t.c.scrollTop === 0, t.c.scrollTop); }
+    t.c.scrollTop = 0; t.w.was(false); t.w.msg({ type: 'todos', items: it(18) }); g('할 일: 위로 올려 본 상태 = 옮기지 않음', t.c.scrollTop === 0, t.c.scrollTop); }
   { const t = mkW(); t.c.scrollTop = 999; t.w.msg({ type: 'todos', items: [{ content: 't3', status: 'in_progress' }] }); t.w.msg({ type: 'run', state: 'done' }); g('AI 실행 끝(체인 없음) = 맨 아래', t.c.scrollTop === t.bottom(), t.c.scrollTop); }
   { const t = mkW(); t.c.scrollTop = 999; const out = t.F.steps[4].el; t.R.steps[9].el.parentElement = { closest: () => out }; t.w.msg({ type: 'todos', items: [{ content: 't9', status: 'in_progress' }] }); g('접힌 카드 안 할 일 = 접힌 카드가 보임', t.w.pin().el === out && t.vis(4), t.c.scrollTop); }
   { const t = mkW(); t.c.scrollTop = 999; t.F.steps[3].el.h = 500; t.st(3, 'RUN'); g('목록보다 긴 카드 = 머리부터 보임', t.c.scrollTop === 120, t.c.scrollTop); }
   { const t = mkW(); t.c.scrollTop = 999; t.F.steps[3].el.h = 0; t.st(3, 'RUN'); g('보이지 않는 카드 = 종전대로 맨 아래', t.c.scrollTop === t.bottom() && !t.w.pin(), t.c.scrollTop); }
   { const t = mkW(); t.c.scrollTop = 999; t.c.clientHeight = t.c.scrollHeight = 0; t.c.scrollTop = 0; t.st(5, 'RUN'); g('탭이 가려지면 대상만 기억', t.w.pin().el === t.F.steps[5].el && t.w.pin().top === null); t.w.was(false); t.st(6, 'RUN'); g('가려지기 전 위로 올려 봤으면 기억하지 않음', t.w.pin().el === t.F.steps[5].el); }
 } catch (e) { chk('workbench R311 검사', false, e.message); }
+// 2026-12-03 사용자 지시 'VMA Console 은 내용이 추가되면 마지막이 보이도록': 위로 올려 보지 않은 동안 내용이 붙으면 맨 아래로. 생성한 HTML 의 함수를 모의 요소로 실행해 봄
+try {
+  const html = require(path.join(dir, 'workbench'))._html({ claudeSession: '' }, { modelList: [], claudeModel: '', root: 'C:\\x', vibeDir: 'C:\\x\\.vibe', extDir: dir, language: 'ko' }, { model: '', permissionMode: 'bypassPermissions' });
+  const jl = scripts(html).join('\n').split(/\r?\n/); const cnt = (t, c) => t.split(c).length - 1;
+  const fn = n => { const i = jl.findIndex(x => x.startsWith('function ' + n + '(')); if (i < 0) return ''; if (cnt(jl[i], '{') === cnt(jl[i], '}')) return jl[i]; const k = jl.findIndex((x, j) => j > i && x.startsWith('}')); return jl.slice(i, k + 1).join('\n'); };
+  const sw = (() => { const i = jl.findIndex(x => x.startsWith('function stickWatch(')); const k = jl.findIndex((x, j) => j > i && x.startsWith('if(document.readyState')); return i < 0 || k < 0 ? '' : jl.slice(i, k).join('\n'); })();
+  const g = (n, c, x) => chk('workbench VMA 자동 스크롤: ' + n, c, x);
+  g('stickWatch 함수 찾음', !!sw && /MutationObserver/.test(sw));
+  const mk = free => {
+    let top = 0; const L = {}; let mo = null; const raf = [];
+    const c = { clientHeight: 300, clientTop: 0, scrollHeight: 1000, getBoundingClientRect: () => ({ top: 0 }), addEventListener: (t, f) => { L[t] = f; },
+      get scrollTop() { return top; }, set scrollTop(v) { const o = top; top = Math.max(0, Math.min(v, this.scrollHeight - this.clientHeight)); if (top !== o && L.scroll) L.scroll(); } };
+    const pin = { nodeType: 1, closest: q => (q === '#ccPin' ? {} : null) }, body = { nodeType: 1, closest: () => null };
+    const src = `const FREE=${free};let chatPin=null,chatWasStick=true,chatSelf=-1,rplOn=false;` + ['chatNear', 'chatStick', 'chatScroll', 'chatRel', 'chatHeld', 'chatReveal'].map(fn).join('\n') + '\n' + sw;
+    const w = new Function('$', 'MutationObserver', 'ResizeObserver', 'requestAnimationFrame', src + ';stickWatch();return {stick:()=>chatStick(),was:()=>chatWasStick,setPin:p=>{chatPin=p;},scroll:s=>chatScroll(s)};')(
+      id => (id === 'chat' ? c : null), function (cb) { this.observe = () => { mo = cb; }; mo = cb; }, function () { this.observe = () => {}; }, f => { raf.push(f); return raf.length; });
+    const flush = () => { while (raf.length) raf.shift()(); };
+    const grow = (h, tgt) => { c.scrollHeight += h; if (mo) mo([{ target: tgt || body }]); flush(); };
+    return { c, w, grow, pin, bottom: () => c.scrollHeight - c.clientHeight, hasMo: () => !!mo, userScroll: v => { c.scrollTop = v; } };
+  };
+  { const t = mk(true); g('VMA 창은 내용 변화 감시를 붙임', t.hasMo());
+    t.grow(500); g('맨 아래 따라가는 중 500px 붙음 = 맨 아래로', t.c.scrollTop === t.bottom(), t.c.scrollTop);
+    t.grow(40); g('이어서 40px 붙음 = 맨 아래로', t.c.scrollTop === t.bottom(), t.c.scrollTop);
+    t.userScroll(t.c.scrollTop - 30); g('위로 30px 만 올려도 따라가기 멈춤', t.w.was() === false && t.w.stick() === false);
+    const keep = t.c.scrollTop; t.grow(200); g('올려 보는 중 내용 붙음 = 위치 그대로', t.c.scrollTop === keep, t.c.scrollTop);
+    t.userScroll(t.bottom()); g('맨 아래로 내리면 다시 따라감', t.w.was() === true);
+    t.grow(100); g('다시 따라간 뒤 붙음 = 맨 아래로', t.c.scrollTop === t.bottom(), t.c.scrollTop);
+    const b = t.c.scrollTop; t.c.scrollHeight += 50; t.grow(0, t.pin); g('상단 고정 프롬프트 줄 갱신만 = 옮기지 않음', t.c.scrollTop === b, t.c.scrollTop);
+    t.w.setPin({ el: { isConnected: true, parentElement: { closest: () => null }, getBoundingClientRect: () => ({ top: 0, bottom: 40, height: 40 }) }, top: null, rel: 0 });
+    const pb = t.c.scrollTop; t.c.scrollHeight += 300; t.w.scroll(true); g('체인 실행 중 단계 카드 고정 = 그 카드를 따라감(맨 아래로 가지 않음)', t.c.scrollTop === pb, t.c.scrollTop); }
+  { const t = mk(false); g('VMU 창도 내용 변화 감시를 붙임(12-03 VMU 도 같은 스크롤)', t.hasMo());
+    t.grow(500); g('VMU: 맨 아래 따라가는 중 500px 붙음 = 맨 아래로', t.c.scrollTop === t.bottom(), t.c.scrollTop);
+    t.userScroll(t.c.scrollTop - 30); g('VMU: 위로 30px 만 올려도 따라가기 멈춤', t.w.stick() === false);
+    const k = t.c.scrollTop; t.grow(200); g('VMU: 올려 보는 중 내용 붙음 = 위치 그대로', t.c.scrollTop === k, t.c.scrollTop); }
+} catch (e) { chk('workbench VMA 자동 스크롤 검사', false, e.message); }
 // 개선안 20261130173530_SELF(R311): 1초 갱신이 실행 중 단계 카드의 경과를 쓰고, 막대 진도는 HOLD, SKIP, NOT_RUN 도 끝난 단계로 셈
 try {
   const html = require(path.join(dir, 'workbench'))._html({ claudeSession: '' }, { modelList: [], claudeModel: '', root: 'C:\\x', vibeDir: 'C:\\x\\.vibe', extDir: dir, language: 'ko' }, { model: '', permissionMode: 'bypassPermissions' });

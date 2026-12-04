@@ -1,0 +1,249 @@
+===== quick groups[0].items[5] Q006 | 📋 TestResultList
+{
+          "label": "📋 TestResultList",
+          "desc": "CheckList 결과 → 그룹별 테스트 내역·결과 Excel · 캡처 포함",
+          "batch": true,
+          "label_en": "📋 TestResultList",
+          "desc_en": "CheckList result → grouped test details · results Excel with captures",
+          "kind": "chain",
+          "chainId": "testreport",
+          "needsId": true,
+          "outputs": [
+            "Doc/테스트결과서/${id}_*_테스트결과서_v*.xlsx"
+          ],
+          "sub": "분석·문서",
+          "sub_en": "Analysis & Docs",
+          "sub_icon": "🔭",
+          "hint": "CheckList 작업 뒤 사용자가 읽는 TestResultList(2026-10-30 · 지금은 별도 기능, 차후 CheckList 에 포함 예정). 1) CheckList 가 없거나 FE 소스·PKG·메타가 바뀌어 오래됐으면 E2E 포함 CheckList 전체를 먼저 실행(최신이면 건너뜀) 2) 그 결과를 Doc/테스트결과서/<ID>_<화면명>_테스트결과서_v<n>.xlsx 로 — 요약(그룹별 통과·실패·확인 필요·미검증·해당 없음) · 테스트결과(영역 → 검사 규칙 → 항목, Excel 개요로 접기 · 테스트 내역·기대·실제 상세·설명·겪는 일) · 실패 상세(캡처 포함) · 실행 테스트 · 화면 캡처 · 용어 설명. 항목·결과 분포는 같은 실행의 CheckList 와 1:1.",
+          "steps": [
+            {
+              "task": "S1.live",
+              "title": "AS-IS 실측",
+              "desc": "런처 구동 → 화면 열기·조회·캡처·호출 수집 — 실측이 없을 때만",
+              "optional": true,
+              "ifMissing": [
+                "${root}/Doc/asislive/${id}/latest.json"
+              ]
+            },
+            {
+              "task": "S8.verifyIfStale",
+              "title": "CheckList 최신 확인",
+              "desc": "최신이면 건너뜀 · 없거나 오래됐으면 E2E 포함 전체 실행"
+            },
+            {
+              "use": "unverifiedLoop"
+            },
+            {
+              "task": "S8.report",
+              "title": "TestResultList Excel",
+              "desc": "Doc/테스트결과서"
+            }
+          ]
+        }
+===== quick groups[0].items[7] Q008 | 📝 문서 생성
+{
+          "label": "📝 문서 생성",
+          "desc": "분석서·설계서·테스트 → MD + Excel",
+          "batch": true,
+          "label_en": "📝 Documents",
+          "desc_en": "analysis · design · test → MD + Excel",
+          "kind": "chain",
+          "chainId": "docs",
+          "needsId": true,
+          "jobInputs": [
+            {
+              "name": "author",
+              "label": "작성자",
+              "label_en": "Author"
+            },
+            {
+              "name": "date",
+              "label": "작성일",
+              "label_en": "Date",
+              "type": "date"
+            }
+          ],
+          "inputsFile": "Doc/gen/${id}/_doc_inputs.json",
+          "outputs": [
+            "Doc/화면설계서/${id}_*_화면설계서_v*.xlsx",
+            "Doc/화면분석서/${id}_*_UI분석서_v*.xlsx",
+            "Doc/단위테스트/${id}_*_TestCases4_v*.xlsx"
+          ],
+          "sub": "분석·문서",
+          "sub_en": "Analysis & Docs",
+          "sub_icon": "🔭",
+          "hint": "화면 ID 하나로 문서를 끝까지 — 생성 절차는 거치지 않는다(이 PC·다른 PC 에서 이미 만든 UI 도 그대로 문서화). AS-IS 파싱(없을 때만) → 문서 사전 준비(TO-BE 파싱·TO-BE 메타를 소스보다 오래됐으면 다시) → 분석서·설계서·테스트 MD(Agent) → 대조표(없을 때만) → Excel(화면설계서·UI분석서·TestCases4·대조표, Doc/화면설계서 · Doc/화면분석서 · Doc/단위테스트, 버전 +1)",
+          "steps": [
+            {
+              "task": "S1.packone",
+              "title": "AS-IS 파싱",
+              "desc": "Fact Pack — 없을 때만",
+              "ifMissing": [
+                "${root}/Doc/asisfacts/screens/${id}/${id}_summary.md"
+              ],
+              "verify": {
+                "type": "fileExists",
+                "file": "${root}/Doc/asisfacts/screens/${id}/${id}_summary.md"
+              }
+            },
+            {
+              "task": "S1.live",
+              "title": "AS-IS 실측",
+              "desc": "런처 구동 → 화면 열기·조회·캡처·호출 수집 — 실측이 없을 때만",
+              "optional": true,
+              "ifMissing": [
+                "${root}/Doc/asislive/${id}/latest.json"
+              ]
+            },
+            {
+              "task": "S3.prep",
+              "title": "문서 사전 준비",
+              "desc": "생성 절차 없이 · UI 가 이미 있으면 그대로 문서화 · TO-BE 파싱·메타 최신화"
+            },
+            {
+              "task": "S3.agent",
+              "title": "문서 생성",
+              "desc": "분석서·설계서·테스트 MD, Agent"
+            },
+            {
+              "task": "S1.recon",
+              "title": "대조표 갱신",
+              "desc": "이 화면 행이 없을 때만",
+              "ifMissing": [
+                {
+                  "file": "${root}/Doc/recon/대사표_화면.csv",
+                  "has": "${id}"
+                }
+              ],
+              "optional": true
+            },
+            {
+              "task": "S3.xlsx",
+              "title": "문서 Excel",
+              "desc": "설계서·분석서·테스트·대조표"
+            }
+          ]
+        }
+===== quick groups[1].items[9] Q050 | 👤 계정 확인
+{
+          "label": "👤 계정 확인",
+          "kind": "task",
+          "task": "S7.probe",
+          "label_en": "👤 Check Accounts"
+        }
+===== quick groups[1].items[10] Q051 | 📋 대조표
+{
+          "label": "📋 대조표",
+          "kind": "task",
+          "task": "S1.recondash",
+          "label_en": "📋 Reconciliation Table"
+        }
+===== quick groups[1].items[12] Q053 | 📜 이관 룰셋
+{
+          "label": "📜 이관 룰셋",
+          "kind": "open",
+          "path": "${root}\\tools\\VibeManager\\rules\\10_RULES_KEEP.md",
+          "label_en": "📜 Migration Rule Set"
+        }
+===== quick groups[1].items[14] Q055 | 🧾 대조표 검증 커버리지 (전 화면)
+{
+          "label": "🧾 대조표 검증 커버리지 (전 화면)",
+          "kind": "open",
+          "path": "${root}\\Doc\\verify\\_trace_all.md",
+          "hint": "v2 — 대조표 전 행(FE __asis-mapping__ + AS-IS 액션 진입점·전 문장)이 검증 대상. 검증완료·FAIL·미구현·미검증(NOT_RUN 미실행 · NOPATH 실행 경로 없음 · TODO 검사기 미구현) · 검사별 TODO/NOPATH = 검증 엔진 구현 우선순위 · FE 대조표 없음 · 시노님/권한. 화면별 = Doc/verify/<ID>/mapping_trace.md · work_ledger.md(작업 원장 — PASS 외 전부 할 일 W1~W9). 갱신: python tools/Harness/verify/trace_all.py (🔎 UI CheckList은 화면 단위 자동 — @trace 포함)",
+          "label_en": "🧾 Reconciliation Verification Coverage (all screens)"
+        }
+===== quick groups[1].items[16] Q057 | 📂 산출물 폴더 (Doc/asisfacts)
+{
+          "label": "📂 산출물 폴더 (Doc/asisfacts)",
+          "kind": "command",
+          "command": "vibeManager.openOutputFolder",
+          "label_en": "📂 Output Folder (Doc/asisfacts)"
+        }
+===== quick groups[4].items[0] Q074 | 🔌 DB 접속 (.env.asis)
+{
+          "label": "🔌 DB 접속 (.env.asis)",
+          "kind": "open",
+          "path": "${root}\\.env.asis",
+          "label_en": "🔌 DB Connection (.env.asis)"
+        }
+===== quick groups[4].items[1] Q075 | 🗄️ AS-IS (asisfacts.json)
+{
+          "label": "🗄️ AS-IS (asisfacts.json)",
+          "kind": "open",
+          "path": "${root}\\tools\\AsisFacts\\asisfacts.json",
+          "label_en": "🗄️ AS-IS (asisfacts.json)"
+        }
+===== quick groups[4].items[2] Q076 | 🏗️ TO-BE (tobefacts.json)
+{
+          "label": "🏗️ TO-BE (tobefacts.json)",
+          "kind": "open",
+          "path": "${root}\\tools\\TobeFacts\\tobefacts.json",
+          "label_en": "🏗️ TO-BE (tobefacts.json)"
+        }
+===== quick groups[4].items[3] Q077 | 🔩 하네스 (harness.json)
+{
+          "label": "🔩 하네스 (harness.json)",
+          "kind": "open",
+          "path": "${root}\\tools\\Harness\\harness.json",
+          "label_en": "🔩 Harness (harness.json)"
+        }
+===== quick groups[4].items[4] Q078 | 🧭 작업 모드 (DB MODE / UI/DB MODE)
+{
+          "label": "🧭 작업 모드 (DB MODE / UI/DB MODE)",
+          "kind": "work-mode",
+          "label_en": "🧭 Work Mode (DB MODE / UI/DB MODE)",
+          "hint": "UI/DB MODE = FE·BE·DB 제약 없이 개발·수정 · Git Download & Merge 때 로컬 소스 보호 / DB MODE = DB·META 만 개발·수정, FE·BE 는 가이드만 · Git Download & Merge 때 로컬 소스 보호 안 함. 클라우드 이관 범위·자동 보완도 이 값을 따른다. CheckList 는 모드와 무관하게 전체 수행"
+        }
+===== quick groups[4].items[17] Q091 | 🎭 E2E (e2e.config.json)
+{
+          "label": "🎭 E2E (e2e.config.json)",
+          "kind": "open",
+          "path": "${root}\\tools\\E2E\\e2e.config.json",
+          "label_en": "🎭 E2E (e2e.config.json)"
+        }
+===== quick groups[4].items[18] Q092 | 🧾 환경 요약 (env.json)
+{
+          "label": "🧾 환경 요약 (env.json)",
+          "kind": "open",
+          "path": "${root}\\tools\\VibeManager\\rules\\env.json",
+          "label_en": "🧾 Environment Summary (env.json)"
+        }
+===== quick groups[4].items[19] Q093 | 🩺 DB 접속 확인 (probe)
+{
+          "label": "🩺 DB 접속 확인 (probe)",
+          "kind": "task",
+          "task": "S2.probe",
+          "label_en": "🩺 Check DB Connection (probe)"
+        }
+===== quick groups[4].items[21] Q095 | 🔧 환경 노트
+{
+          "label": "🔧 환경 노트",
+          "kind": "open",
+          "path": "${root}\\tools\\VibeManager\\rules\\00_ENV.md",
+          "label_en": "🔧 Environment Notes"
+        }
+===== quick groups[4].items[25] Q099 | ⬆️ Source Backup
+{
+          "label": "⬆️ Source Backup",
+          "kind": "git-upload",
+          "credUser": "leekc297",
+          "cwd": "${root}",
+          "remote": "origin",
+          "branch": "main",
+          "hint": "저장소 백업. 계정 leekc297, 저장소 NSCM_NEW. git status 로 바뀐 경로 확인 → 최상위 폴더 묶음별 add(Doc, _artifacts, tools 는 한 단계 아래로 나눔) → commit \"BACKUP_YYYYMMDD_HH24MISS\"(확인 없이 자동) → push origin main",
+          "label_en": "⬆️ Source Backup",
+          "autoMessage": "BACKUP_${ts}"
+        }
+===== user_rules R184 UR-R184 | AI 작업은 최종 보고 전에 자기가 띄운 프로세스, DB 실행이 끝났는지 확인하고 남은 실행이 있으면 완료로 보고하지 않고 그 실행을 보고에 적음
+{
+   "id": "R184",
+   "at": "2026-11-23 09:30",
+   "quote": "vm-dmf0082 에서 최종보고 후 계산 프로세스가 종료되지 않고 수행되고 있는데 무슨작업 중인지 확인 해주세요.",
+   "rule": "AI 작업은 최종 보고 전에 자기가 띄운 프로세스, DB 실행이 끝났는지 확인하고 남은 실행이 있으면 완료로 보고하지 않고 그 실행을 보고에 적음",
+   "category": "flow",
+   "scope": "run-rule.js 문구, job-runner.js 종료 처리, VMO 감시(orch-watch.js)",
+   "check": "종료 기록 뒤 같은 세션 PID 의 자식 프로세스, 사용자 DB 세션이 남은 사례를 찾음",
+   "fixedIn": "",
+   "status": "active"
+  }

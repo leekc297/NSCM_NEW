@@ -3,7 +3,7 @@
   "at": "2026-12-02T06:47:24+09:00",
   "ms": 1796161644258,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "dn 가 ene 시험 시간 초과를 시험별 마지막 결과로 세고 시간 초과 뒤 화면 닫힘 줄은 js 오류로 세지 않음",
   "title": "D2 가 E2E 시험 시간 초과를 시험별 마지막 결과로 세고, 시간 초과 뒤 화면 닫힘 줄은 JS 오류로 세지 않음",
   "evidence": "입력 key D2|node:Error:page.origWait: Target page, context or b. 로그 .vibe/logs/2026-12-01T20-09-04_SSP0005_2_CheckList…log 3182~3198행: 'Test timeout of 600000ms exceeded.' 뒤 'Error: page.origWait: Target page, context or browser has been closed'(tools/E2E/fixtures/test.ts:56, _verify.spec.ts:4689). fixtures/test.ts:56 은 시간 측정용 감싸기이고 오류를 그대로 다시 던짐.\n같은 로그에 'Test timeout of' 시험 결과 줄이 592행부터 3303행까지 여러 건인데 improve_discover.py RX_NODE_ERR 은 Error: 줄이 붙은 1건만 잡음. 1)번 시험(3162~3164행)은 Error 줄이 없어 잡히지 않음.\n시험 기록 Doc/verify/SSP0005/_test_timing.jsonl: 'Sort(F3)·Filter(F4)…' 는 918행 timedOut 뒤 966, 996행 passed(12-01T16:52Z, 17:15Z). 'A6 조회 결과 행 순서 = AS-IS ORDER BY' 는 884행, 'D6 Insert 위치·상태 = AS-IS' 는 885행이 마지막이고 timedOut 인데 어느 묶음에도 없음. 원인 수정 기록 = T791(_checker_defects.md:984).\ntoolhealth_scan.py T3 는 TimeoutExpired, '시간 제한 N초 초과' 문구만 봄(10행). chkspeed_scan.py:210 은 시간 계산에만 timedOut 을 씀.",
@@ -20,10 +20,99 @@
   "levelWhy": "탐지기가 시간 초과의 결과 줄을 원인으로 셈. 같은 로그에서 확인한 1건 기준이고 재발 조건 확인 안 함",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-04T00:30:47+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T00:31:44+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 74개 파일 통과, 시험 201/201개 파일 통과(PASS 4894, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 00:29:38), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261204_self0030"
+    },
+    {
+      "at": "2026-12-04T00:31:47+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T00:37:24+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 74개 파일 통과, 시험 201/201개 파일 통과(PASS 4894, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-04T00:37:24+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 반영 전 → 반영 뒤: D2 node:Error:page.origWait 1묶음 → 0, e2e-timeout:SSP0005 없음 → 2건(A6, D6 Insert), Sort(F3) 없음 유지, 원천 오류 0 → 0. --selftest ALL PASS(12-04 00:33:49), engine_selfcheck PASS 신규 0(00:35:08) · 변경 4개 파일 · 대상 목록 밖 변경 1개: Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-12-04T00-31-50_20261202064724SELF_claude_orch.log",
+      "sec": 217,
+      "costUsd": 1.295741,
+      "files": [
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/verify/improve_discover.py"
+      ]
+    }
+  ],
   "self": true,
   "check": "S16",
   "selfKey": "discover-d2-e2e-timeout",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261203042220_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796311846381,
+  "autoFp": "58b37c7c7a",
+  "applyStartMs": 1796311907876,
+  "aiEndMs": 1796312127853,
+  "verifyJudge": {
+    "at": "2026-12-04T00:35:30+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 74개 파일 통과, 시험 201/201개 파일 통과(PASS 4894, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261204_self0030",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796312244913,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/improve_discover.py --selftest (12-04 00:33:49): PASS 46줄, ALL PASS. 추가 4건 PASS: 'D2 시간 초과 뒤 화면 닫힘 줄은 안 잡힘', 'D2 시간 초과 없는(7줄 밖) 같은 문구는 잡힘', 'D2 마지막 timedOut = 1건 · 뒤 passed·기간 밖·_tmp·full 없음 = 0건 · 깨진 줄 뒤에도 셈', 'fingerprint 원천에 _test_timing.jsonl'. 1차 실행에서 2번째 항목 FAIL(RX_NODE_ERR ^\\s* 가 앞 빈 줄을 먹어 m.start() 가 앞당겨짐) → m.start(1) 기준으로 고친 뒤 PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "improve_discover.py --out .vibe/tmp/disc_after.json (00:33): '[discover] 최근 3일 · D1 2묶음 · D2 1묶음 · D4 1묶음 · D7 12묶음 · 예외 11 · 원천 오류 0'. D2 묶음 = D2|e2e-timeout:SSP0005 2건(_test_timing.jsonl:884 A6 조회 결과 행 순서 = AS-IS ORDER BY, :885 D6 Insert 위치·상태 = AS-IS). page.origWait 묶음 없음, Sort(F3) 없음, errors []. 반영 전(00:32) D2 = node:Error:page.origWait 1건"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/engine_selfcheck.py (00:35): '[selfcheck] full · 48.9초 · PY_COMPILE 0(신규 0) … SELFTEST_PY 0(신규 0) … selftest JS 49개·PY 100개 실행(DB 필요 4개 미실행)', '[selfcheck] PASS'. CheckList, 시험 재실행 안 함"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/improve_discover.py",
+      "Doc/verify/_checker_defects.md",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "반영 전 → 반영 뒤: D2 node:Error:page.origWait 1묶음 → 0, e2e-timeout:SSP0005 없음 → 2건(A6, D6 Insert), Sort(F3) 없음 유지, 원천 오류 0 → 0. --selftest ALL PASS(12-04 00:33:49), engine_selfcheck PASS 신규 0(00:35:08)",
+    "note": "결함 번호 T837(직전 마지막 T836, 중복 0 확인). _ENGINE_MASTER.md 줄은 기존 줄 형식에 맞춰 '- 12-04 00:34 추가:' 로 씀. 두 문서는 LF 그대로 끝에 추가함(CRLF 0). 임시 결과 .vibe/tmp/disc_before.json, disc_after.json, disc_selftest.txt, engine_selfcheck.txt 남김. followups 없음"
+  },
+  "snap": "prop_20261202064724_SELF"
 }

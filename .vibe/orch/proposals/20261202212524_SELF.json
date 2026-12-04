@@ -3,7 +3,7 @@
   "at": "2026-12-02T21:25:24+09:00",
   "ms": 1796214324481,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "행 묶음 파일 틀 파일 모양을 형식 문서에 적기",
   "title": "행 묶음 파일, 틀 파일 모양을 형식 문서에 적기",
   "evidence": "inherit_format.md 2.2절은 행 묶음 칸(key, ord, text)만 있고 파일 형식과 틀 저장 모양이 없음. vibe-merge.js 가 JSON 배열 또는 {rows}, 틀 {parts} 또는 {head,sep,tail} 로 정함",
@@ -18,10 +18,119 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T11:40:02+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T11:40:37+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 182/182개 파일 통과(PASS 4315, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 11:36:20), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261203_self1140"
+    },
+    {
+      "at": "2026-12-03T11:40:42+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T11:48:22+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_followups_failed.js, t_orch_improve.js, t_orch_selfapply.js, t_wave_own_fail.js 94.1초 · 다시 실패 4건"
+    },
+    {
+      "at": "2026-12-03T11:48:22+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 게이트에서 새로 어긋난 항목 4건(어느 안 때문인지 가리지 않음): S2 t_followups_failed.js 실패: exit 1 · PASS 13 · FAIL 1 · FAIL 사례3 진단 stop = 보관분 2건 전부 등록, 보관 비움 [{\"id\":\"20261203114558_SELF_3\",\"decision\":\"reject\",\"next\":\"\"},[\"README 표기 정리(153402_SELF 모양) 사례다\",\"gen_candidate_scan.py 모르는 옵션 처리(145838_SELF 모양) 사례다\"]] / SOME FAIL  · AI 편집만 되돌림(대상 파일 1개) · 2건 이하 묶음으로 다시(실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-03T11-40-43_20261202212524SELF_claude_orch.log",
+      "sec": 41,
+      "costUsd": 0.5534758000000001,
+      "files": [
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "Doc/vm_multi_project/p3/inherit_format.md",
+        "tools/VibeManager/orch-selfcheck.js",
+        "Doc/_doc_style/_TWO_SCREENS_DECISIONS.md.style.csv"
+      ]
+    },
+    {
+      "at": "2026-12-03T12:18:02+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T12:18:16+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4343, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:17:11), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261203_self1218"
+    },
+    {
+      "at": "2026-12-03T12:18:20+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T12:22:04+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T12:22:04+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. doc_style.py 반영 전 'inherit_format.md | 문장 76 | 위반 0 |' → 반영 뒤 'inherit_format.md | 문장 78 | 위반 0 |', 2026-12-03 12:18:44 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-03T12-18-21_20261202212524SELF_claude_orch.log",
+      "sec": 31,
+      "costUsd": 0.48542389999999996,
+      "files": [
+        "Doc/vm_multi_project/p3/inherit_format.md"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261202204453_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796267874727,
+  "autoFp": "aa7ebc091b",
+  "applyStartMs": 1796267900947,
+  "verifyJudge": {
+    "at": "2026-12-03T12:18:56+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "waveMax": 2,
+  "aiEndMs": 1796267932487,
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261203_self1218",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796268124089,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Docs/doc_style.py Doc/vm_multi_project/p3/inherit_format.md → 반영 전 '문장 76 | 위반 0', 반영 뒤 '문장 78 | 위반 0'"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p3/inherit_format.md"
+    ],
+    "verify_result": "doc_style.py 반영 전 'inherit_format.md | 문장 76 | 위반 0 |' → 반영 뒤 'inherit_format.md | 문장 78 | 위반 0 |', 2026-12-03 12:18:44",
+    "note": "2.2절 37줄 뒤에 2줄 추가함. 행 묶음 파일 모양 = JSON 배열 또는 {rows}(vibe-merge.js 151줄), 틀 저장 모양 = {parts} 또는 {head, sep, tail}(vibe-merge.js 165~176줄). 전체 시험은 지시대로 실행하지 않음"
+  },
+  "snap": "prop_20261202212524_SELF"
 }

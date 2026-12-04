@@ -1,29 +1,43 @@
 {
-  "id": "20261201175302_SELF",
-  "at": "2026-12-01T17:53:02+09:00",
-  "ms": 1796115182147,
-  "source": "self",
-  "status": "pending",
-  "sig": "lookup 이관 회신 비교를 vmw 단계와 시험에 연결",
-  "title": "LOOKUP 이관 회신 비교를 VMW 단계와 시험에 연결",
-  "evidence": "steps.json 에 LK.gen, LK.verify 만 있음(1293행, 1312행). t_lk_job.js 는 단계를 LK.gen,LK.verify 로 고정 확인하고 reply selftest 를 부르지 않음",
-  "targets": [
-    "tools/VibeManager/steps.json",
-    "tools/VibeManager/quick.json",
-    "tools/VibeManager/test/t_lk_job.js"
-  ],
-  "before_after": "LK.reply 단계(lookup_migrate.py reply --module) 추가, 회신이 온 뒤 따로 실행하는 업무로 연결. t_lk_job.js 에 lookup_migrate.py selftest 실행 확인 추가",
-  "verify": "node tools/VibeManager/test/t_lk_job.js",
-  "rollback": "세 파일의 .bak 복원",
-  "impact": "fix",
-  "level": "",
-  "levelWhy": "",
-  "incident": "",
-  "screen": "",
-  "history": [],
-  "self": true,
-  "check": "FU",
-  "selfKey": "FU|20261130225446_SELF",
-  "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261201160653_VISION_2"
+ "id": "20261201175302_SELF",
+ "at": "2026-12-01T17:53:02+09:00",
+ "ms": 1796115182147,
+ "source": "self",
+ "status": "pending",
+ "sig": "lookup 이관 회신 비교를 vmw 단계와 시험에 연결",
+ "title": "LOOKUP 이관 회신 비교를 VMW 단계와 시험에 연결",
+ "evidence": "steps.json 에 LK.gen, LK.verify 만 있음(1293행, 1312행). t_lk_job.js 는 단계를 LK.gen,LK.verify 로 고정 확인하고 reply selftest 를 부르지 않음",
+ "targets": [
+  "tools/VibeManager/steps.json",
+  "tools/VibeManager/quick.json",
+  "tools/VibeManager/test/t_lk_job.js"
+ ],
+ "before_after": "LK.reply 단계(lookup_migrate.py reply --module) 추가, 회신이 온 뒤 따로 실행하는 업무로 연결. t_lk_job.js 에 lookup_migrate.py selftest 실행 확인 추가",
+ "verify": "node tools/VibeManager/test/t_lk_job.js",
+ "rollback": "세 파일의 .bak 복원",
+ "impact": "fix",
+ "level": "",
+ "levelWhy": "",
+ "incident": "",
+ "screen": "",
+ "history": [
+  {
+   "at": "2026-12-03 18:26:24",
+   "by": "사용자",
+   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
+  }
+ ],
+ "self": true,
+ "check": "FU",
+ "selfKey": "FU|20261130225446_SELF",
+ "kind": "fix",
+ "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+ "park": {
+  "group": "보완",
+  "at": "2026-12-03 18:26:24",
+  "by": "사용자 지시 2026-12-03 재취합",
+  "from": "지금 묶음"
+ },
+ "autoWaitMs": 1801473984264,
+ "autoTried": false
 }

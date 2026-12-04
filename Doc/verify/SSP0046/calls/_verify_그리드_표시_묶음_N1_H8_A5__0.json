@@ -7,9 +7,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 626,
-  "at": "2026-12-02T05:51:13.063Z",
-  "user": "candoism",
+  "dur": 181,
+  "at": "2026-12-03T13:20:07.391Z",
+  "user": "bindy122678",
   "test": "그리드 표시 묶음(N1·H8·A5)"
  },
  {
@@ -20,22 +20,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 221,
-  "at": "2026-12-02T05:51:13.068Z",
-  "user": "candoism",
-  "test": "그리드 표시 묶음(N1·H8·A5)"
- },
- {
-  "menu": "SSP0046",
-  "sheet": "spreadTitle",
-  "btn": "SEARCH",
-  "url": "http://127.0.0.1:5173/api/SSP0046/spreadTitle/SEARCH/call-proc",
-  "postData": "{\"startYyyymmdd\":\"20261202\",\"endYyyymmdd\":\"20270126\",\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\"}",
-  "status": 200,
-  "rows": 84,
-  "dur": 126,
-  "at": "2026-12-02T05:51:16.117Z",
-  "user": "candoism",
+  "dur": 191,
+  "at": "2026-12-03T13:20:07.394Z",
+  "user": "bindy122678",
   "test": "그리드 표시 묶음(N1·H8·A5)"
  },
  {
@@ -46,9 +33,22 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"81\"}",
   "status": 200,
   "rows": 16,
-  "dur": 127,
-  "at": "2026-12-02T05:51:16.118Z",
-  "user": "candoism",
+  "dur": 101,
+  "at": "2026-12-03T13:20:10.432Z",
+  "user": "bindy122678",
+  "test": "그리드 표시 묶음(N1·H8·A5)"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "spreadTitle",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/spreadTitle/SEARCH/call-proc",
+  "postData": "{\"startYyyymmdd\":\"20261203\",\"endYyyymmdd\":\"20270127\",\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\"}",
+  "status": 200,
+  "rows": 84,
+  "dur": 118,
+  "at": "2026-12-03T13:20:10.444Z",
+  "user": "bindy122678",
   "test": "그리드 표시 묶음(N1·H8·A5)"
  },
  {
@@ -56,12 +56,12 @@
   "sheet": "Pack Biz",
   "btn": "SEARCH",
   "url": "http://127.0.0.1:5173/api/SSP0046/Pack%20Biz/SEARCH/call-proc",
-  "postData": "{\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\",\"teamId\":\"ALL\",\"customer\":\"ALL\",\"scmSiteId\":\"ALL\",\"plantSiteId\":\"ALL\",\"projectCode\":\"\",\"itemId\":\"\",\"fromYyyymmdd\":\"20261202\",\"toYyyymmdd\":\"20270126\"}",
+  "postData": "{\"sheetName\":\"Pack Biz\",\"divisionId\":\"81\",\"teamId\":\"ALL\",\"customer\":\"ALL\",\"scmSiteId\":\"ALL\",\"plantSiteId\":\"ALL\",\"projectCode\":\"\",\"itemId\":\"\",\"fromYyyymmdd\":\"20261203\",\"toYyyymmdd\":\"20270127\"}",
   "status": 200,
   "rows": 464,
-  "dur": 6698,
-  "at": "2026-12-02T05:51:22.694Z",
-  "user": "candoism",
+  "dur": 2780,
+  "at": "2026-12-03T13:20:13.115Z",
+  "user": "bindy122678",
   "test": "그리드 표시 묶음(N1·H8·A5)"
  }
 ]

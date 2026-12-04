@@ -3,7 +3,7 @@
   "at": "2026-12-02T17:49:40+09:00",
   "ms": 1796201380966,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/orch improve.js|자동반영대상이아닌개선안반영지시문이ai에게모든대상파일사본을만들라고함생성물로",
   "title": "사용자 지시 R349 같은 문제: tools/VibeManager/orch-improve.js:715 자동 반영 대상이 아닌 개선안 반영 지시문이 AI 에게 모든 대상 파일 사본을 만들라고 함. 생성물(로그, .bak_, 스냅샷)과 orch.backupMaxMB ",
   "evidence": "규칙 R349 \"VMO 반영 전 백업은 생성물(로그, .bak_, 스냅샷)과 설정 크기(orch.backupMaxMB, 기본 100MB) 넘는 파일의 사본을 만들지 않고, 삭제 안 판정과 상관없이 같은 조건을 씀\" (원래 지시 2026-12-02 16:12 \"백업 복사본 정리하고 재발 방지도 보완해주세요\") · tools/VibeManager/orch-improve.js:715 : `수정 전 파일마다 .bak_<yyyymmdd>_orchprop 백업을 둔다. 반영 뒤 verify 에 적힌 검증을 실행한다. ...`",
@@ -57,7 +57,49 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-04T02:48:31+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T02:49:59+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 76개 파일 통과, 시험 204/204개 파일 통과(PASS 4970, FAIL 0)(시험 다시 잼: 앞 S2 도중 변경(VM 파일 변경)), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261204_self0248"
+    },
+    {
+      "at": "2026-12-04T02:50:05+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T02:54:52+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 76개 파일 통과, 시험 204/204개 파일 통과(PASS 4972, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-improve.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-04T02:54:52+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-04 02:50:40 반영 전: node --check 통과, run_all 'ALL OK 파일 204/204 PASS 4970 FAIL 0 67.6s', doc_style 'orch-improve.js | 문장 234 | 위반 0'. 2026-12-04 02:52:09~02:53:16 반영 뒤: node --check orch-improve.js, t_orch_backup_gen.js 통과, doc_style 'orch-improve.js | 문장 235 | 위반 0'(0 → 0), t_orch_backup_gen. · 변경 6개 파일 · 대상 목록 밖 변경 4개: Doc/_doc_style/CHANGELOG.md.style.csv, tools/Harness/gate_baseline.tsv, tools/Harness/plan_state.json, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-04T02-50-06_claude_orch.log",
+      "sec": 212,
+      "costUsd": 0.9100133999999999,
+      "files": [
+        "Doc/_doc_style/CHANGELOG.md.style.csv",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/plan_state.json",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_orch_backup_gen.js"
+      ]
+    },
+    {
+      "at": "2026-12-04T07:12:07+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-04T07:11:13+09:00"
+    }
+  ],
   "plain": {
     "what": "VMO 반영 전 백업은 생성물(로그, .bak_, 스냅샷)과 설정 크기(orch.backupMaxMB, 기본 100MB) 넘는 파일의 사본을 만들지 않고, 삭제 안 판정과 상관없이 같은 조건을 씀 규칙을 tools/VibeManager/orch-improve.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -108,5 +150,54 @@
     "tools/VibeManager/test/t_preflight_newfile.js",
     "tools/VibeManager/test/t_run_end.js"
   ],
-  "waitNote": "앞 차례 대기: 20261202092745_INC"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796320110323,
+  "autoFp": "bd53b4e2b2",
+  "applyStartMs": 1796320205281,
+  "aiEndMs": 1796320419210,
+  "verifyJudge": {
+    "at": "2026-12-04T02:53:42+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 76개 파일 통과, 시험 204/204개 파일 통과(PASS 4972, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261204_self0248",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-improve.js"
+  ],
+  "appliedMs": 1796320491502,
+  "synced": [
+    "orch-improve.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/orch-improve.js = CHECK_OK(반영 전 02:50:40 통과 → 반영 뒤 02:52:09 통과) · node tools/VibeManager/test/run_all.js tools/VibeManager = 반영 전 'ALL OK 파일 204/204 PASS 4970 FAIL 0' → 반영 뒤 'ALL OK 파일 204/204 PASS 4972 FAIL 0' · 웹뷰 파일 아님(t_webview_syntax.js 는 run_all 안에서 PASS 118)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-improve.js",
+      "tools/VibeManager/test/t_orch_backup_gen.js"
+    ],
+    "verify_result": "2026-12-04 02:50:40 반영 전: node --check 통과, run_all 'ALL OK 파일 204/204 PASS 4970 FAIL 0 67.6s', doc_style 'orch-improve.js | 문장 234 | 위반 0'. 2026-12-04 02:52:09~02:53:16 반영 뒤: node --check orch-improve.js, t_orch_backup_gen.js 통과, doc_style 'orch-improve.js | 문장 235 | 위반 0'(0 → 0), t_orch_backup_gen.js 'ALL PASS' 11건(새 2건: '지시문에 _orchprop 사본 지시 없음', '지시문에 .bak 사본 만들지 않음 · 생성물, backupMaxMB 제외 문구 · skipWhy 목록'), run_all 'ALL OK 파일 204/204 PASS 4972 FAIL 0 65.5s'",
+    "note": "orch-improve.js:826 자동 반영 대상 아닌 안의 지시문에서 '.bak_<yyyymmdd>_orchprop 백업을 둔다' 삭제. 대신 'VMO 가 <snap.dir> 에 사본을 이미 떴으니 .bak 사본을 만들지 않음, 로그, .bak_, .vibe/orch/snap, orch.backupMaxMB(기본 100MB) 넘는 파일은 사본 안 만듦' 문구와 사본 제외 목록(snap.skipWhy 앞 10개, 넘으면 '외 N개')을 넣음. targets 의 나머지 시험 파일 38개는 지시문 문구를 확인하는 곳이 없어 고치지 않음. 추가 확인 후보 1건(대상 밖이라 안 고침): tools/VibeManager/user_rules.json:4388 scope 설명에 옛 지시문 이름 '.bak_<yyyymmdd>_orchprop 지시문'이 남아 있음. 걸린 시간 02:50~02:53, 오래 걸린 단계 = run_all 2회(67.6초, 65.5초)."
+  },
+  "snap": "prop_20261202174940_SELF",
+  "effectiveMs": 1796335873373,
+  "effectiveAt": "2026-12-04T07:11:13+09:00"
 }

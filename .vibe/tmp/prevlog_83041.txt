@@ -1,0 +1,77 @@
+1044444
+## 원인 ),Bash(tasklist *) --model claude-opus-5-5
+--- prompt ---
+.claude/agents/vm-orchestra.md 의 지킬 것을 따른다. 이번 일은 사용자가 승인한 개선안 반영이다.
+Skill 도구로 verification-before-completion 을 불러 따른다. applied, verified 를 true 로 내기 전에 검증 명령을 돌리고 출력 줄을 verify_result 에 인용한다. 원인이 다시 의심되면 systematic-debugging 을 따른다.
+승인 범위 = 아래 개선안의 targets 와 before_after. 이 범위 안에서는 C 등급 대상(FE·BE·DB 객체·tools/VibeManager·룰)도 수정한다. 범위 밖은 고치지 않는다. D 등급(금지)은 그대로 금지다.
+VM 코드 자동 반영 대상 개선안이다. 저장소 파일(targets)만 고친다. 백업(.bak)은 VMO 가 이미 만들었으니 만들지 않는다. 설치 폴더(~/.vscode/extensions)와 tools/VibeManager/CHANGELOG.md 는 건드리지 않는다(반영 뒤 VMO 가 복사하고 기록한다). 다른 작업이
+
+## 원인 , "verified": true, "verify_items": [{ "n": 1, "result": "pass|fail|blocked", "note": "" }], "changed_files": [""], "verify_result": "실행한 명령, 출력 요약, 시각", "note": "" }
+```
+
+[개선안]
+{
+  "id": "20261201083041_SELF",
+  "title": "EG H4 4행과 T-fd52bd41 판정 바뀜 원인 조사",
+  "evidence": "EG-0ccbaafd, EG-8f15347c NA → PASS, EG-c84c4ce0, EG-e9ebf3d5 PASS → NA, T-fd52bd41 ERROR → PASS(ledger_diff.json 08:29:07). 20261129154320_VISION(D4)이 eg_popup.spec.ts 를 고침",
+  "targets": [
+    "Doc/e2e/specs/eg_popup.spec.ts"
+  ],
+  "before_after": "원인 미확인 → 원인 확인 뒤 수정",
+  "verify": "그 행의 행 단위 재측정",
+  "rollback": "파일 되돌리기"
+}
+
+## 원인 G-0ccbaafd, EG-8f15347c NA → PASS, EG-c84c4ce0, EG-e9ebf3d5 PASS → NA, T-fd52bd41 ERROR → PASS(ledger_diff.json 08:29:07). 20261129154320_VISION(D4)이 eg_popup.spec.ts 를 고침",
+  "targets": [
+    "Doc/e2e/specs/eg_popup.spec.ts"
+  ],
+  "before_after": "원인 미확인 → 원인 확인 뒤 수정",
+  "verify": "그 행의 행 단위 재측정",
+  "rollback": "파일 되돌리기"
+}
+[같은 묶음에서 동시에 반영 중인 안 9건. 이 파일은 읽지도 고치지도 않음]
+- 사용자 지적 감지기 추가 U39 duplicateJobRun: VMW 에서 실행한 뒤 실행 여부가 보이지 않아 다시 누르면 같은 업무, 같은 화면이 두 번 실행됨: tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json, tools/VibeManager/test/t_orch_usercheck.js, tools/VibeManager/
+
+## 원인 d, EG-8f15347c NA → PASS, EG-c84c4ce0, EG-e9ebf3d5 PASS → NA, T-fd52bd41 ERROR → PASS(ledger_diff.json 08:29:07). 20261129154320_VISION(D4)이 eg_popup.spec.ts 를 고침",
+  "targets": [
+    "Doc/e2e/specs/eg_popup.spec.ts"
+  ],
+  "before_after": "원인 미확인 → 원인 확인 뒤 수정",
+  "verify": "그 행의 행 단위 재측정",
+  "rollback": "파일 되돌리기"
+}
+[같은 묶음에서 동시에 반영 중인 안 9건. 이 파일은 읽지도 고치지도 않음]
+- 사용자 지적 감지기 추가 U39 duplicateJobRun: VMW 에서 실행한 뒤 실행 여부가 보이지 않아 다시 누르면 같은 업무, 같은 화면이 두 번 실행됨: tools/VibeManager/orch-usercheck.js, tools/VibeManager/user_checks.json, tools/VibeManager/test/t_orch_usercheck.js, tools/VibeManager/test/t_fs
+
+## 원인 claude-opus-5-5","id":"msg_011CheQW9PU1ZecCKyRac6du","type":"message","role":"assistant","content":[{"type":"text","text":"[T 적용: VMO 개선안 반영 20261201083041_SELF / Read: .claude/agents/vm-orchestra.md, 대상 spec, ledger_diff]\n\n요청 항목: (1) 판정이 바뀐 행 5건의 원인 확인 (2) eg_popup.spec.ts 수정 (3) 해당 행 단위 재측정 (4) 결과 JSON."}],"container":null,"stop_reason":null,"stop_sequence":null,"stop_details":null,"usage":{"input_tokens":2,"cache_creation_input_tokens":37669,"cache_read_input_tokens":19367,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":37669},"output_tokens":7,"service_tier":"
+
+## 가려 a = a.parentElement) if (a.className) anc.push(nm(a));\n      const hi = st.findIndex(e => /resize/i.test(String((e as HTMLElement).className || '')));\n      return `맨 위 ${nm(top)} · 조상 [${anc.join(' < ')}] · 핸들 ${hi < 0 ? '그 자리에 없음' : `${hi}번째 아래에 가려짐`}`;\n    }, [bx.x + bx.width - 4, bx.y + bx.height - 4]).catch(() => '(읽기 실패)') : '(팝업 위치 없음)';\n    put('RESIZE_MIN', ['EG337'], 'ERROR', '축소 → 조건·버튼 겹침 없음', `[측정 실패] 크게 조절은 같은 핸들로 성공(rect ${JSON.stringify(hr)}) · 축소 때 오른쪽 아래 핸들 못 찾음 ${srTry}회 · 그 자리 ${at}`, '');"},"caller":{"type":"direct"}}],"container":null,"stop_reason":null,"stop_sequence
+
+## 가려 a = a.parentElement) if (a.className) anc.push(nm(a));\n      const hi = st.findIndex(e => /resize/i.test(String((e as HTMLElement).className || '')));\n      return `맨 위 ${nm(top)} · 조상 [${anc.join(' < ')}] · 핸들 ${hi < 0 ? '그 자리에 없음' : `${hi}번째 아래에 가려짐`}`;\n    }, [bx.x + bx.width - 4, bx.y + bx.height - 4]).catch(() => '(읽기 실패)') : '(팝업 위치 없음)';\n    put('RESIZE_MIN', ['EG337'], 'ERROR', '축소 → 조건·버튼 겹침 없음', `[측정 실패] 크게 조절은 같은 핸들로 성공(rect ${JSON.stringify(hr)}) · 축소 때 오른쪽 아래 핸들 못 찾음 ${srTry}회 · 그 자리 ${at}`, '');"}}}
+{"type":"user","message":{"role":"user","content":[{"tool_use_id":"toolu_0137
+
+## 가려 a = a.parentElement) if (a.className) anc.push(nm(a));\n      const hi = st.findIndex(e => /resize/i.test(String((e as HTMLElement).className || '')));\n      return `맨 위 ${nm(top)} · 조상 [${anc.join(' < ')}] · 핸들 ${hi < 0 ? '그 자리에 없음' : `${hi}번째 아래에 가려짐`}`;\n    }, [bx.x + bx.width - 4, bx.y + bx.height - 4]).catch(() => '(읽기 실패)') : '(팝업 위치 없음)';\n    put('RESIZE_MIN', ['EG337'], 'ERROR', '축소 → 조건·버튼 겹침 없음', `[측정 실패] 크게 조절은 같은 핸들로 성공(rect ${JSON.stringify(hr)}) · 축소 때 오른쪽 아래 핸들 못 찾음 ${srTry}회 · 그 자리 ${at}`, '');","originalFile":"// E02 팝업 검사(@eg-popup · 2026-10-31) — AS-IS 팝업 호출(Doc/verify/_p
+
+## 가려 a.parentElement) if (a.className) anc.push(nm(a));","+      const hi = st.findIndex(e => /resize/i.test(String((e as HTMLElement).className || '')));","+      return `맨 위 ${nm(top)} · 조상 [${anc.join(' < ')}] · 핸들 ${hi < 0 ? '그 자리에 없음' : `${hi}번째 아래에 가려짐`}`;","+    }, [bx.x + bx.width - 4, bx.y + bx.height - 4]).catch(() => '(읽기 실패)') : '(팝업 위치 없음)';","+    put('RESIZE_MIN', ['EG337'], 'ERROR', '축소 → 조건·버튼 겹침 없음', `[측정 실패] 크게 조절은 같은 핸들로 성공(rect ${JSON.stringify(hr)}) · 축소 때 오른쪽 아래 핸들 못 찾음 ${srTry}회 · 그 자리 ${at}`, '');","   }","   else if (!sr) put('RESIZE_MIN', ['EG337'], 'NA', '축소 → 조건·버튼 겹침 없
+
+## 가려 se_id":"toolu_01AxFWqQwjQu9CoQ71F1FejY","type":"tool_result","content":"EG-0ccbaafd ERROR 기대 축소 → 조건·버튼 겹침 없음 · 실제 [측정 실패] 크게 조절은 같은 핸들로 성공(rect {\"x\":32,\"y\":32,\"w\":1856,\"h\":1016}) · 축소 때 오른쪽 아래 핸들 못 찾음 3회 · 그 자리 맨 위 div. · 조상 [] · 핸들 1번째 아래에 가려짐 · 근거 \r\nEG-8f15347c ERROR 기대 축소 → 조건·버튼 겹침 없음 · 실제 [측정 실패] 크게 조절은 같은 핸들로 성공(rect {\"x\":32,\"y\":32,\"w\":1856,\"h\":1016}) · 축소 때 오른쪽 아래 핸들 못 찾음 3회 · 그 자리 맨 위 div. · 조상 [] · 핸들 1번째 아래에 가려짐 · 근거","is_error":false}]},"parent_tool_use_id":null,"session_id":"fb627635-5cba-4cdc-b2e3-d94939763788","uuid":"a6e3c106-075f-41f6-8caf-c3afb2a98a78","time
+
+## elementsFromPoint y]) => {\n      const nm = (e: Element) => { const h = e as HTMLElement; const wp = h.getAttribute('wj-part'); return `${h.tagName.toLowerCase()}.${String(h.className || '').slice(0, 60)}${wp ? `[wj-part=${wp}]` : ''}`; };\n      const st = document.elementsFromPoint(x as number, y as number); if (!st.length) return '(요소 없음)';\n      const top = st[0]; const anc: string[] = []; for (let a = top.parentElement; a && anc.length < 3; a = a.parentElement) if (a.className) anc.push(nm(a));\n      const hi = st.findIndex(e => /resize/i.test(String((e as HTMLElement).className || '')));\n      return 
+
+## elementsFromPoint y]) => {\n      const nm = (e: Element) => { const h = e as HTMLElement; const wp = h.getAttribute('wj-part'); return `${h.tagName.toLowerCase()}.${String(h.className || '').slice(0, 60)}${wp ? `[wj-part=${wp}]` : ''}`; };\n      const st = document.elementsFromPoint(x as number, y as number); if (!st.length) return '(요소 없음)';\n      const top = st[0]; const anc: string[] = []; for (let a = top.parentElement; a && anc.length < 3; a = a.parentElement) if (a.className) anc.push(nm(a));\n      const hi = st.findIndex(e => /resize/i.test(String((e as HTMLElement).className || '')));\n      return 
+
+## elementsFromPoint y]) => {\n      const nm = (e: Element) => { const h = e as HTMLElement; const wp = h.getAttribute('wj-part'); return `${h.tagName.toLowerCase()}.${String(h.className || '').slice(0, 60)}${wp ? `[wj-part=${wp}]` : ''}`; };\n      const st = document.elementsFromPoint(x as number, y as number); if (!st.length) return '(요소 없음)';\n      const top = st[0]; const anc: string[] = []; for (let a = top.parentElement; a && anc.length < 3; a = a.parentElement) if (a.className) anc.push(nm(a));\n      const hi = st.findIndex(e => /resize/i.test(String((e as HTMLElement).className || '')));\n      return 
+
+## elementsFromPoint => {","+      const nm = (e: Element) => { const h = e as HTMLElement; const wp = h.getAttribute('wj-part'); return `${h.tagName.toLowerCase()}.${String(h.className || '').slice(0, 60)}${wp ? `[wj-part=${wp}]` : ''}`; };","+      const st = document.elementsFromPoint(x as number, y as number); if (!st.length) return '(요소 없음)';","+      const top = st[0]; const anc: string[] = []; for (let a = top.parentElement; a && anc.length < 3; a = a.parentElement) if (a.className) anc.push(nm(a));","+      const hi = st.findIndex(e => /resize/i.test(String((e as HTMLElement).className || '')));","+      r
+
+## 맨 위 put('RESIZE_MIN', ['EG337'], 'ERROR', '축소 → 조건·버튼 겹침 없음', `[측정 실패] 크게 조절은 같은 핸들로 성공(rect ${JSON.stringify(hr)}) · 축소 때 오른쪽 아래 핸들 못 찾음 ${srTry}회 · 그 자리 요소 '${at}'`, '');","new_string":"    // 12-03 행 단위 재측정(EG-0ccbaafd·EG-8f15347c·EG-e9ebf3d5)에서 그 자리 맨 위 요소 = 클래스 없는 div. 핸들(CustomDialog.module.scss .resizeHandler)이 그 아래에 있는지, 맨 위 요소의 조상 클래스를 같이 적는다\n    const at = bx ? await p.evaluate(([x, y]) => {\n      const nm = (e: Element) => { const h = e as HTMLElement; const wp = h.getAttribute('wj-part'); return `${h.tagName.toLowerCase()}.${String(h.className || '').slice(0, 60)}${wp ? `[wj-part=${w
+
+## 맨 위 핸들로 성공(rect ${JSON.stringify(hr)}) · 축소 때 오른쪽 아래 핸들 못 찾음 ${srTry}회 · 그 자리 요소 '${at}'`, '');","new_string":"    // 12-03 행 단위 재측정(EG-0ccbaafd·EG-8f15347c·EG-e9ebf3d5)에서 그 자리 맨 위 요소 = 클래스 없는 div. 핸들(CustomDialog.module.scss .resizeHandler)이 그 아래에 있는지, 맨 위 요소의 조상 클래스를 같이 적는다\n    const at = bx ? await p.evaluate(([x, y]) => {\n      const nm = (e: Element) => { const h = e as HTMLElement; const wp = h.getAttribute('wj-part'); return `${h.tagName.toLowerCase()}.${String(h.className || '').slice(0, 60)}${wp ? `[wj-part=${wp}]` : ''}`; };\n      const st = document.elementsFromPoint(x as number, y a
+
+## 맨 위 0]; const anc: string[] = []; for (let a = top.parentElement; a && anc.length < 3; a = a.parentElement) if (a.className) anc.push(nm(a));\n      const hi = st.findIndex(e => /resize/i.test(String((e as HTMLElement).className || '')));\n      return `맨 위 ${nm(top)} · 조상 [${anc.join(' < ')}] · 핸들 ${hi < 0 ? '그 자리에 없음' : `${hi}번째 아래에 가려짐`}`;\n    }, [bx.x + bx.width - 4, bx.y + bx.height - 4]).catch(() => '(읽기 실패)') : '(팝업 위치 없음)';\n    put('RESIZE_MIN', ['EG337'], 'ERROR', '축소 → 조건·버튼 겹침 없음', `[측정 실패] 크게 조절은 같은 핸들로 성공(rect ${JSON.stringify(hr)}) · 축소 때 오른쪽 아래 핸들 못 찾음 ${srTry}회 · 그 자리 ${at}`, '')
+
+## 맨 위 put('RESIZE_MIN', ['EG337'], 'ERROR', '축소 → 조건·버튼 겹침 없음', `[측정 실패] 크게 조절은 같은 핸들로 성공(rect ${JSON.stringify(hr)}) · 축소 때 오른쪽 아래 핸들 못 찾음 ${srTry}회 · 그 자리 요소 '${at}'`, '');","new_string":"    // 12-03 행 단위 재측정(EG-0ccbaafd·EG-8f15347c·EG-e9ebf3d5)에서 그 자리 맨 위 요소 = 클래스 없는 div. 핸들(CustomDialog.module.scss .resizeHandler)이 그 아래에 있는지, 맨 위 요소의 조상 클래스를 같이 적는다\n    const at = bx ? await p.evaluate(([x, y]) => {\n      const nm = (e: Element) => { const h = e as HTMLElement; const wp = h.getAttribute('wj-part'); return `${h.tagName.toLowerCase()}.${String(h.className || '').slice(0, 60)}${wp ? `[wj-part=${w
+
+## 맨 위 핸들로 성공(rect ${JSON.stringify(hr)}) · 축소 때 오른쪽 아래 핸들 못 찾음 ${srTry}회 · 그 자리 요소 '${at}'`, '');","new_string":"    // 12-03 행 단위 재측정(EG-0ccbaafd·EG-8f15347c·EG-e9ebf3d5)에서 그 자리 맨 위 요소 = 클래스 없는 div. 핸들(CustomDialog.module.scss .resizeHandler)이 그 아래에 있는지, 맨 위 요소의 조상 클래스를 같이 적는다\n    const at = bx ? await p.evaluate(([x, y]) => {\n      const nm = (e: Element) => { const h = e as HTMLElement; const wp = h.getAttribute('wj-part'); return `${h.tagName.toLowerCase()}.${String(h.className || '').slice(0, 60)}${wp ? `[wj-part=${wp}]` : ''}`; };\n      const st = document.elementsFromPoint(x as number, y a
+

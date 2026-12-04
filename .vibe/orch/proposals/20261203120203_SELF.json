@@ -1,0 +1,44 @@
+{
+ "id": "20261203120203_SELF",
+ "at": "2026-12-03T12:02:03+09:00",
+ "ms": 1796266923119,
+ "source": "self",
+ "status": "pending",
+ "sig": "n_inc 재발 서명에서 규칙 rn 과 wait.start 를 빼고 추월 조건은 선행 안 반영 때 채움 rn",
+ "title": "20261201072653_INC 재발 서명에서 규칙 R4 와 wait.start 조건을 빼고 추월 조건은 선행 안 반영 때 채움",
+ "evidence": "orch-ladder.js:203,206 이 applied 안의 recurSig 로 재발을 셈. 20261201072653_INC 는 2026-12-02 08:27:19 applied, recurSig = rules [R4], events [{type wait.start}]. orch-watch.js:504 의 R4 는 입장 대기 sig R4|<kind>|<화면>이고 orch-batch.js:152 의 R4|BATCH|orphan 도 같은 규칙이라 rules R4 는 입장 순서와 무관한 사건을 셈. 12:00 실측: 적용 뒤 R4 1건(2026-12-03 09:10:28 R4|BATCH|orphan|BQ20261202_110738xxxx) 재발로 잡힘. 순서를 지켜 기다린 화면도 R4|admit 과 wait.start 를 남겨(이전 안 evidence, events.jsonl 13207, 13208, 13219행) 이 둘로는 추월을 셀 수 없음. 추월 조건(overtook)은 20261201231418_INC(orch-recursig.js, pending)가 넣고, 그 안 before_after 에 이 서명 값을 그 뒤 다시 올린다고 적혀 있음. 이전 안은 targets 가 run_verify.py 라 두 번 '고칠 줄 없음'으로 실패함. .vibe 아래 파일은 이전 applied 안(20261124000718_VISION 의 .vibe/orch/vision/plans.json)에서 targets 로 쓴 적 있음 (반영 실패한 20261201204532_INC 를 고친 안 · 원인 안 대상이 틀림. targets 는 tools/Harness/verify/run_verify.py 인데 before_after 가 '코드 변경 없음'이고, 고칠 값은 .vibe/orch/proposals/20261201072653_INC.json 의 recurSig 임. 2026-12-02 07:46:38, 08:10:33 두 번 같은 사유로 반영 안 됨(repair 입력 history, result.note). 검증 기대값도 틀림. 08:10:13 측정에서 rules=[] 로 두면 n=0(기대 1건)이고, orch-recursig.js:25-26 이 영문 소문자로 시작하지 않는 조건 글을 버리며 추월 조건(overtook)은 선행 20261201231418_INC(지금 pending)가 넣을 기능이라 tools/VibeManager js 에 없음. 처음 진단(08:13:54) 뒤 상황이 바뀜. 20261201072653_INC 가 2026-12-02 08:27:19 에 applied 되어 orch-ladder.js:203,206 이 그 recurSig 로 재발을 셈. 12:00 실측(python 으로 incidents/*.json, events.jsonl )",
+ "targets": [
+  ".vibe/orch/proposals/20261201072653_INC.json"
+ ],
+ "before_after": "전: recurSig = { rules: [\"R4\"], funcs: [run_verify.py:admit_by_load, run_verify.py:running_e2e], events: [{type: \"wait.start\", noRunId: false, running: false}] }. 후: recurSig = { rules: [], funcs: 그대로, events: [], note: \"입장 추월 조건은 20261201231418_INC(overtook) 반영 뒤 채움. R4, wait.start 는 순서를 지켜 기다린 화면도 남겨 재발로 세지 않음\" }. 이 파일의 다른 키(status, history, targets 등)는 바꾸지 않음. 코드 변경 없음",
+ "verify": "확인 명령: node -e 로 tools/VibeManager/orch-recursig.js 의 hits(recurSig, { incidents: .vibe/orch/incidents/*.json, events: .vibe/orch/events.jsonl, sinceMs: 2026-12-02T08:27:19+09:00 }) 실행. 반영 전 2026-12-03 12:00 python 집계(hits 의 규칙 일치와 같은 방식): R4 사건 1건(R4|BATCH|orphan, 09:10:28), wait.start 0건, n=1. 반영 뒤 기대 n=0, rules {}, events 0. norm 결과는 funcs 2개만 남아 null 아님. node hits 직접 실행값은 반영 전 미측정(이 진단 세션에서 node 실행 승인 안 됨)",
+ "rollback": "git show HEAD:.vibe/orch/proposals/20261201072653_INC.json 의 recurSig 값으로 그 키만 되돌림",
+ "impact": "",
+ "level": "",
+ "levelWhy": "",
+ "incident": "",
+ "screen": "",
+ "history": [
+  {
+   "at": "2026-12-03 18:26:24",
+   "by": "사용자",
+   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
+  }
+ ],
+ "self": true,
+ "check": "",
+ "selfKey": "",
+ "kind": "fix",
+ "repairOf": "20261201204532_INC",
+ "repairRoot": "20261201204532_INC",
+ "repairDepth": 1,
+ "autoWaitMs": 1801473984264,
+ "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+ "park": {
+  "group": "보완",
+  "at": "2026-12-03 18:26:24",
+  "by": "사용자 지시 2026-12-03 재취합",
+  "from": "미룬 항목"
+ },
+ "autoTried": false
+}

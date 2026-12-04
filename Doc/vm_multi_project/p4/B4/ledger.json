@@ -1,0 +1,44 @@
+{
+  "bundle": "B4",
+  "made": "2026-12-04 07:21:34",
+  "repo": "C:\\Projects\\NSCM",
+  "source": "changed_files 20261202234728_SELF. 반영 전 사본 = git 008e3d077 판(cat-file --filters)",
+  "rule": "sha256 = 파일 바이트 전체. 사본 = backup/<상대 경로>. exists false = 원장 때 없던 파일(되돌리기 때 삭제)",
+  "title": "묶음4 DbConn",
+  "pre_rev": "008e3d077",
+  "count": 5,
+  "exists": 5,
+  "files": [
+    {
+      "file": "tools/DbConn/dbconn.py",
+      "exists": true,
+      "sha256": "6ad8f4da33f205f32315e84f08408fd5e039ae86cbf25e64dcf4aba379f81f0c",
+      "size": 6164
+    },
+    {
+      "file": "tools/DbConn/export_tobe_meta.py",
+      "exists": true,
+      "sha256": "1e38c8e4959502ddf536273a7ab286a17cce45bc815c37c6b68f7c976417aa83",
+      "size": 4929
+    },
+    {
+      "file": "tools/DbConn/gen_golden_cases.py",
+      "exists": true,
+      "sha256": "23c0de52b44c2e9a4bba5b714ac130140b3ea9c341f5135a7f5de530a056a4a6",
+      "size": 7149
+    },
+    {
+      "file": "tools/DbConn/golden.py",
+      "exists": true,
+      "sha256": "74b34dd41b5a441f5ad612206ea9be04b3cfba5d8a30836b07e7302f4880ed23",
+      "size": 60261
+    },
+    {
+      "file": "tools/DbConn/meta_apply.py",
+      "exists": true,
+      "sha256": "5f00fdc7ddd28b276a575135a18f1213e0b4db934a0708a93798857b0d86d2d3",
+      "size": 7745
+    }
+  ],
+  "excluded": []
+}

@@ -1,0 +1,5 @@
+PASS 진입 실패 6회 · 7회 = 사건 2건 · 4회 = 사건 없음 [["R13","ZZP0001","화면 진입 실패 반복. ZZP0001 6회 (FE 변환 오류)"],["R13","YYP0002","화면 진입 실패 반복. YYP0002 7회"]]
+PASS FE 변환 오류 화면: 원인 파일과 문구, 조치 명령을 사건에 담음 ["화면 진입 실패 반복. ZZP0001 6회 (FE 변환 오류)","FE 개발 서버 변환 오류: nscm-fe/features/shipping/src/pages/zz/components/ZzForm.tsx\n[plugin:vite:import-analysis] Failed to resolve import \"@shared/paste\" from \"ZzForm.tsx\". Does the file exist?","python tools/CommonSync/screen_sync.py ZZP0001"]
+PASS FE 변환 오류 없는 화면: 다음 확인 순서 안내 · 조치 명령 없음 ["화면 진입 실패 반복. YYP0002 7회","FE 변환 오류 없음. 메뉴 권한, BE 상태, 계정 순으로 확인"]
+PASS 같은 실행은 다시 올리지 않음 
+ALL PASS

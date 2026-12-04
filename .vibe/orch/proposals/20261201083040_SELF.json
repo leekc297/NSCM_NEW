@@ -3,7 +3,7 @@
   "at": "2026-12-01T08:30:40+09:00",
   "ms": 1796081440684,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "dn dn 단계별 기준선 분리",
   "title": "D2~D4 단계별 기준선 분리",
   "evidence": "SCP0005 baseline D2_before, D3_before, D4_before 의 verify_ledger.csv SHA1 eb4aa4d9 동일(sha1sum 08:29:02)",
@@ -18,10 +18,95 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T17:27:21+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T17:29:37+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4486, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:22:57), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1727"
+    },
+    {
+      "at": "2026-12-03T17:29:43+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T17:37:07+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4490, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T17:37:07+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. python -u tools/Harness/verify/ledger_diff.py --selftest. 반영 전 PASS 4/4 ALL PASS(같은 내용 보관 시험 없음) → 반영 뒤 PASS 5/5 ALL PASS. 시각 2026-12-03 17:30:45 · 변경 12개 파일 · 대상 목록 밖 변경 3개: Doc/asisfacts/screens/DMF0020/edit_expect.csv, Doc/asisfacts/screens/DMF0020/lock_rules.csv, tools/Analysis/verify_query/_vq_selftest_before.txt",
+      "log": ".vibe\\logs\\2026-12-03T17-29-45_20261201083040SELF_claude_orch.log",
+      "sec": 70,
+      "costUsd": 0.6849255,
+      "files": [
+        "Doc/asisfacts/screens/DMF0020/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+        "tools/Analysis/verify_query/verify_query.py",
+        "tools/CloudPkg/cloud_pkg.py",
+        "tools/Docs/make_testcases.py",
+        "tools/Harness/verify/asis_live.py",
+        "tools/Harness/verify/gen_expect.py",
+        "tools/Harness/verify/ledger_diff.py",
+        "tools/Harness/verify/unverified_resolve.py",
+        "tools/Harness/verify/verify_if_stale.py",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/Analysis/verify_query/_vq_selftest_before.txt"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261201015107_SELF_2",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796286405680,
+  "autoFp": "9f91585395",
+  "applyStartMs": 1796286583681,
+  "aiEndMs": 1796286655245,
+  "verifyJudge": {
+    "at": "2026-12-03T17:31:01+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4490, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1727",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796287027732,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/ledger_diff.py --selftest 실행. 반영 전 PASS 4건, 같은 내용 보관 시험 없음 → 반영 뒤 PASS 5건 'PASS 같은 내용 보관 = 앞 기준선 알림 · 다른 내용 = 알림 없음', ALL PASS. D3_before 보관 때 '[WARN] 앞 기준선 D2_before 과 원장 내용 같음(SHA1 fe06ddcf)' 출력"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/ledger_diff.py"
+    ],
+    "verify_result": "python -u tools/Harness/verify/ledger_diff.py --selftest. 반영 전 PASS 4/4 ALL PASS(같은 내용 보관 시험 없음) → 반영 뒤 PASS 5/5 ALL PASS. 시각 2026-12-03 17:30:45",
+    "note": "--save 처리를 save_baseline() 함수로 분리함. 보관 전 지금 원장 SHA1과 Doc/verify/<ID>/baseline/* 의 다른 기준선(baseline.json sha1, 없으면 verify_ledger.csv 직접 계산)을 비교해 같으면 [WARN] 출력. baseline.json 에 sha1, same_as 추가. 종료코드는 0 유지. 전체 시험(run_all.js, engine_selfcheck.py)은 지시에 따라 실행하지 않음. 묶음 끝에 VMO 게이트가 실행함."
+  },
+  "snap": "prop_20261201083040_SELF"
 }

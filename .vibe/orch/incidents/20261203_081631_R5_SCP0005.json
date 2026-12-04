@@ -18,7 +18,7 @@
     "trace_quiet_sec": null,
     "waits": []
   },
-  "status": "acting",
+  "status": "resolved",
   "notice": false,
   "actions": [
     {
@@ -36,6 +36,11 @@
       "turns": 35,
       "costUsd": 1.4882172000000005,
       "files": []
+    },
+    {
+      "at": "2026-12-03T10:19:56+09:00",
+      "by": "사용자 지시(Claude Code)",
+      "what": "사용자가 삭제한 작업의 실행이라 종료 처리. J20261125_005600 SCP0005 미검증 해소 프로세스(PID 40240, 11-25 시작). 11-26 18:20 job.delete. 원인 = 끝 기록 없는 시작 기록을 다시 읽음(orch-state 이어 읽기), 12-03 수정으로 재발 막음"
     }
   ],
   "agent": {
@@ -97,5 +102,7 @@
     "ref": "20261203082747_INC",
     "at": "2026-12-03T08:27:49+09:00"
   },
-  "progressAt": "2026-12-03T08:27:49+09:00"
+  "progressAt": "2026-12-03T08:27:49+09:00",
+  "prevStatus": "acting",
+  "deleted": true
 }

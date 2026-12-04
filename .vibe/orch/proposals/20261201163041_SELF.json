@@ -3,7 +3,7 @@
   "at": "2026-12-01T16:30:41+09:00",
   "ms": 1796110241637,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "judge.py 와 mapping_trace.py 의 ene 요약 읽기에도 갱신 안 된 종류 제외 적용",
   "title": "judge.py 와 mapping_trace.py 의 E2E 요약 읽기에도 갱신 안 된 종류 제외 적용",
   "evidence": "judge.py '화면 단위 규칙 ← E2E smoke/auth 요약' 구간은 e2e_paths.summary_path(mid) 행을 e2e_suite.json 확인 없이 읽어 access, buttons, authcrud, cascade 를 J2, J1, C1 판정에 씀. mapping_trace.py:745 ev_e2e 도 같음",
@@ -19,10 +19,135 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T14:31:25+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T14:33:56+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0)(시험 다시 잼: VM 밖 파일 변경: tools/Harness/plan_state.json), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1431"
+    },
+    {
+      "at": "2026-12-03T14:34:00+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 14:36:31",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-03T14:41:54+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4443, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03 14:41:55",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203144154_SELF"
+    },
+    {
+      "at": "2026-12-03T14:41:55+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 14:35:17 반영 전 → 14:35:51 반영 뒤: v1 표본 auth fresh false 일 때 judge auth 행 1 → 0, mapping_trace J2 1 → 0. fresh true, e2e_suite.json 없음은 1 → 1(종전 유지). python -m py_compile judge.py mapping_trace.py = COMPILE_OK. python mapping_trace.py --selftest = 'selftest 117/117'. judge.py 는 --selftest 없음 · 변경 28개 파일 · 대상 목록 밖 변경 22개: tools/Harness/plan_state.json, _artifacts/_deploy_packages/SSP0045_PERF_CLOUD_20261203/A_DB/00_PRECHECK.sql, _artifacts/_deploy_packages/SSP0045_PERF_CLOUD_20261203/A_DB/10_PATCH.sql, _artifacts/_deploy_packages/SSP0045_PERF_CLOUD_20261203/A_DB/90_VERIFY.sql, _artifacts/_deploy_packages/SSP0045_PERF_CLOUD_20261203/A_DB/95_PERF_CHECK.sql, _artifacts/_deploy_packages/SSP0045_PERF_CLOUD_20261203/A_DB/99_ROLLBACK.sql",
+      "log": ".vibe\\logs\\2026-12-03T14-34-04_20261201163041SELF_claude_orch.log",
+      "sec": 143,
+      "costUsd": 1.3124045,
+      "files": [
+        "tools/Harness/README.md",
+        "tools/Harness/plan_state.json",
+        "tools/Harness/verify/judge.py",
+        "tools/Harness/verify/mapping_trace.py",
+        "tools/Harness/verify/toolhealth_scan.py",
+        "tools/VibeManager/orch-jarvis.js",
+        "tools/VibeManager/test/t_orch_jarvis.js",
+        "_artifacts/_deploy_packages/SSP0045_PERF_CLOUD_20261203/A_DB/00_PRECHECK.sql",
+        "_artifacts/_deploy_packages/SSP0045_PERF_CLOUD_20261203/A_DB/10_PATCH.sql",
+        "_artifacts/_deploy_packages/SSP0045_PERF_CLOUD_20261203/A_DB/90_VERIFY.sql",
+        "_artifacts/_deploy_packages/SSP0045_PERF_CLOUD_20261203/A_DB/95_PERF_CHECK.sql",
+        "_artifacts/_deploy_packages/SSP0045_PERF_CLOUD_20261203/A_DB/99_ROLLBACK.sql",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/11_apply_tuning.py",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/12_build_cloud_pkg.py",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/13_sqlplus_test.py",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/14_plan_L1267.txt",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/out_AFTER1_40A.tsv",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/out_AFTER1_40P.tsv",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/out_AFTER1_81A.tsv",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/out_AFTER1_81P.tsv",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/out_AFTER1_82A.tsv",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/out_AFTER1_82P.tsv",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/out_AFTER2_40A.tsv",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/out_AFTER2_40P.tsv",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/out_AFTER2_81A.tsv",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/out_AFTER2_81P.tsv",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/out_AFTER2_82A.tsv",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/out_AFTER2_82P.tsv"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261130233508_VISION",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261202165710_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796275882848,
+  "autoFp": "ae690441b0",
+  "applyStartMs": 1796276040882,
+  "aiEndMs": 1796276187616,
+  "verifyJudge": {
+    "at": "2026-12-03T14:36:31+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4443, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼"
+  },
+  "selfTag": "20261203_self1431",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796276514173,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u %TEMP%/vmo_163041/t_fresh.py (임시 폴더 표본 ZZT0001, 요약 = auth 1행 + smoke 1행). 반영 전 14:35:17: [FAIL] auth fresh false + 지난 요약: judge auth 행 1 · mapping_trace J2 1 (기대 0) / fresh true 1·1 PASS / e2e_suite.json 없음 1·1 PASS. 반영 뒤 14:35:51: [PASS] fresh false 0·0 / [PASS] fresh true 1·1(종전) / [PASS] json 없음 1·1(종전) / smoke 행 유지 / ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/judge.py",
+      "tools/Harness/verify/mapping_trace.py"
+    ],
+    "verify_result": "2026-12-03 14:35:17 반영 전 → 14:35:51 반영 뒤: v1 표본 auth fresh false 일 때 judge auth 행 1 → 0, mapping_trace J2 1 → 0. fresh true, e2e_suite.json 없음은 1 → 1(종전 유지). python -m py_compile judge.py mapping_trace.py = COMPILE_OK. python mapping_trace.py --selftest = 'selftest 117/117'. judge.py 는 --selftest 없음(v1 표본으로 확인)",
+    "note": "judge.py: e2e_fresh_rows(mid) 추가, '화면 단위 규칙 ← E2E smoke/auth 요약' 구간의 summ 을 이 함수로 바꿈. mapping_trace.py: e2e_stale_kinds() 추가, ev_e2e 가 해당 종류 행을 건너뜀. 기준 = e2e_suite_ingest.not_fresh(import 실패 시 fresh is False). 빠진 J2, J1, C1 행은 NOT_RUN(미측정)으로 남음. 전체 시험(run_all.js, engine_selfcheck.py 전체)은 지시대로 실행 안 함(묶음 끝 VMO 게이트). git diff --stat 에서 mapping_trace.py 는 +47/-7 줄로, 이번 편집(ev_e2e 주변 약 16줄)보다 많음. 나머지는 반영 전부터 커밋되지 않은 변경으로 판단했고 출처는 미확인. 추가 확인 후보: judge.py 573행 조회조건 순서 판정과 2484행 J2 권한 없음 처리도 같은 요약을 직접 읽음(범위 밖이라 고치지 않음).",
+    "followups": [
+      {
+        "title": "judge.py 573행, 2484행의 E2E 요약 읽기에도 갱신 안 된 종류 제외 적용 검토",
+        "evidence": "judge.py 573행 read_csv(e2e_paths.summary_path(mid)) 를 조회조건 순서 판정에, 2484행 summ_rows_cache 를 J2 권한 없음 판정에 씀. e2e_suite.json 확인 없음",
+        "targets": [
+          "tools/Harness/verify/judge.py"
+        ],
+        "before_after": "변경 전: 갱신 안 된 auth 지난 행이 J2 권한 없음 처리 근거로 쓰임. 변경 후: e2e_fresh_rows(mid) 로 읽음",
+        "verify": "임시 폴더 표본(auth fresh false 일 때 summ_rows_cache 에 auth 행 0). 반영 전 미측정",
+        "rollback": "대상 파일을 반영 전 스냅샷으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261201163041_SELF"
 }

@@ -3,7 +3,7 @@
   "at": "2026-12-01T17:26:24+09:00",
   "ms": 1796113584121,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "회신 html excel 파일을 읽지 않음",
   "title": "회신 HTML, Excel 파일을 읽지 않음",
   "evidence": "reply_source 파일 확장자 목록이 txt, log, csv, lst, out, md 임. 규칙 R317 은 HTML, 로그 회신을 대상으로 함",
@@ -18,10 +18,96 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T17:42:30+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T17:44:22+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4491, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:41:19), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1742"
+    },
+    {
+      "at": "2026-12-03T17:44:25+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T17:54:25+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4515, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T17:54:25+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. python -m py_compile 성공(COMPILE_OK). selftest 반영 전 54 PASS, ALL PASS → 반영 뒤 55 PASS, ALL PASS, FAIL 0 (2026-12-03 17:46:24). 반영 중 1차 실행에서 새 시험 FAIL 1(HTML 표 행이 앞의 줄보다 먼저 나옴, 칸 이을 때 끝 | 제거)을 원인 확인 뒤 고침 · 변경 13개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/orch-usercheck.js.style.csv, tools/Harness/gate_baseline.tsv, Doc/_doc_style/SYS0019_BatchLog_TestCases4_v1.0.xlsx.style.csv",
+      "log": ".vibe\\logs\\2026-12-03T17-44-29_20261201172624SELF_claude_orch.log",
+      "sec": 140,
+      "costUsd": 0.8800943999999999,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "tools/Analysis/verify_query/verify_query.py",
+        "tools/Docs/make_docs.py",
+        "tools/Docs/screen_status.py",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/verify/form_scen_gen.py",
+        "tools/Harness/verify/test_unverified_gate.py",
+        "tools/Harness/verify/unverified_resolve.py",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/orch-checkerscan.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_checkerscan.js",
+        "Doc/_doc_style/SYS0019_BatchLog_TestCases4_v1.0.xlsx.style.csv"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261130225445_SELF",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261201172621_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796287339894,
+  "autoFp": "92282a0750",
+  "applyStartMs": 1796287465921,
+  "aiEndMs": 1796287609224,
+  "verifyJudge": {
+    "at": "2026-12-03T17:46:57+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4515, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼"
+  },
+  "selfTag": "20261203_self1742",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796288065399,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Analysis/verify_query/verify_query.py selftest. 반영 전 ALL PASS(PASS 54줄) → 반영 뒤 ALL PASS(PASS 55줄, 새 줄 'PASS 회신 HTML, Excel 파일에서 VQ 줄 읽음'), 2026-12-03 17:46:24"
+      }
+    ],
+    "changed_files": [
+      "tools/Analysis/verify_query/verify_query.py"
+    ],
+    "verify_result": "python -m py_compile 성공(COMPILE_OK). selftest 반영 전 54 PASS, ALL PASS → 반영 뒤 55 PASS, ALL PASS, FAIL 0 (2026-12-03 17:46:24). 반영 중 1차 실행에서 새 시험 FAIL 1(HTML 표 행이 앞의 줄보다 먼저 나옴, 칸 이을 때 끝 | 제거)을 원인 확인 뒤 고침",
+    "note": "reply_source 확장자에 html, htm, xlsx 추가. read_reply 가 html, htm 은 표 칸과 줄을 문서 순서로 읽고 xlsx 는 openpyxl 로 모든 시트를 읽어 VQ 줄만 뽑음. 첫 칸이 VQ 인 행은 칸을 | 로 이음. 나머지 확장자는 종전 read_text 그대로. 이 파일에는 이번 안 전에 커밋하지 않은 다른 변경(git diff 213 추가, 31 삭제)이 이미 있었고 그 부분은 건드리지 않음. 전체 시험(run_all.js)은 묶음 지시대로 실행하지 않음"
+  },
+  "snap": "prop_20261201172624_SELF"
 }

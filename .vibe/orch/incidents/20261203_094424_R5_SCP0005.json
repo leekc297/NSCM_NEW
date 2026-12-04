@@ -18,7 +18,91 @@
     "trace_quiet_sec": null,
     "waits": []
   },
-  "status": "open",
+  "status": "resolved",
   "notice": false,
-  "actions": []
+  "actions": [
+    {
+      "at": "2026-12-03T09:57:08+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-03T09:58:20+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: VM 52572 첫 기록 09:21:58(events.jsonl:17014) 뒤 22분이 지난 09:44:24 에 11-25 시작 실행(하위 PID 40240, proc.end 없음)이 감시 상태로 들어와 진행 없음 사건이 됨. 같은 시각 run.cut(events.jsonl:17053)에 11월 시작 실행이 들어 있어 08:16 사건과 같은 경로(orch-state.js:96 처음부터 다시 읽기, 거르기 없음)임. 09:57:32 tasklist 에 PID 40240 없음, 12548 은 copilotapp.exe 가 재사용 중. · 같은 개선안이 이미 있음 20261203082747_INC(pending, 자동 반영 순서 대기) · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203095819_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-03T09-57-17_claude_orch.log",
+      "sec": 55,
+      "turns": 10,
+      "costUsd": 0.623419,
+      "files": []
+    },
+    {
+      "at": "2026-12-03T10:19:56+09:00",
+      "by": "사용자 지시(Claude Code)",
+      "what": "사용자가 삭제한 작업의 실행이라 종료 처리. J20261125_005600 SCP0005 미검증 해소 프로세스(PID 40240, 11-25 시작). 11-26 18:20 job.delete. 원인 = 끝 기록 없는 시작 기록을 다시 읽음(orch-state 이어 읽기), 12-03 수정으로 재발 막음"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "VM 52572 첫 기록 09:21:58(events.jsonl:17014) 뒤 22분이 지난 09:44:24 에 11-25 시작 실행(하위 PID 40240, proc.end 없음)이 감시 상태로 들어와 진행 없음 사건이 됨. 같은 시각 run.cut(events.jsonl:17053)에 11월 시작 실행이 들어 있어 08:16 사건과 같은 경로(orch-state.js:96 처음부터 다시 읽기, 거르기 없음)임. 09:57:32 tasklist 에 PID 40240 없음, 12548 은 copilotapp.exe 가 재사용 중. 파일 크기가 작게 읽힌 원인은 미확인.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "tasklist 로 PID 40240, 12548 확인(09:57:32)",
+        "result": "40240 없음, 12548 = copilotapp.exe"
+      },
+      {
+        "grade": "A",
+        "what": "events.jsonl 에서 VM 52572 첫 기록과 09:44 run.cut 확인",
+        "result": "17014 09:21:58 첫 기록, 17053 run.cut 에 11월 시작 실행 포함"
+      },
+      {
+        "grade": "A",
+        "what": "open_proposals.md:325, proposals/20261203082747_INC.json 대조",
+        "result": "원인과 대상이 같은 안 pending, BATCH JOB B20261203_045209 마무리 대기"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 원인 안 20261203082747_INC 반영 전이고, 대상 tools/VibeManager 는 C 등급이라 고치지 않음",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "dupOf": "20261203082747_INC",
+      "title": "감시 상태가 기록 파일을 처음부터 다시 읽을 때 옛 실행을 넣지 않게 하고, 하위 PID 가 없는 실행은 진행 없음으로 올리지 않음",
+      "evidence": "재발 사건 20261203_094424_R5_SCP0005 · events.jsonl:17014 VM 52572 첫 기록 09:21:58 · :17052 R5 09:44:24 · :17053 run.cut 11월 시작 실행 포함 · :17056 gone 09:44:57 · tasklist 09:57:32 PID 40240 없음",
+      "targets": [
+        "tools/VibeManager/orch-state.js",
+        "tools/VibeManager/orch-watch.js",
+        "tools/VibeManager/test/t_orch_state_old.js"
+      ],
+      "before_after": "20261203082747_INC 와 같음",
+      "verify": "20261203082747_INC 와 같음. 반영 뒤 VM 다시 로드 후 24시간 동안 SCP0005 R5 진행 없음 사건 0건(지금 2건: 08:16, 09:44)",
+      "rollback": "20261203082747_INC 와 같음",
+      "level": "L2",
+      "levelWhy": "같은 서명 사건 2건(08:16, 09:44)이지만 원인 안 반영 전 재발이라 L3 조건(고친 뒤 재발 2건 이상)에 들지 않음"
+    },
+    "followups": [
+      {
+        "title": "원인이 같은 대기 개선안이 있는 사건은 Claude 조치를 다시 부르지 않고 그 안에 묶음",
+        "evidence": "같은 서명 R5|미검증 해소 확인 사건이 08:16, 09:44 두 번 Claude 조치를 부름. 두 번 모두 결론은 20261203082747_INC(pending, batchWait B20261203_045209)",
+        "targets": [
+          "tools/VibeManager/orch-agent.js"
+        ],
+        "before_after": "변경 전: VM 다시 로드마다 같은 서명 사건에 Claude 조치 시작. 변경 후: 같은 서명 과거 사건의 개선안이 pending 이면 사건 actions 에 '대기 개선안 <id> 에 묶음'만 남기고 Claude 를 부르지 않음",
+        "verify": "반영 전 미측정. 같은 서명 사건 1줄을 넣는 재현 시험에서 Claude 호출 0회 기대(지금 1회)",
+        "rollback": "orch-agent.js 를 .bak_<날짜>_orch 로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "proposal": "20261203082747_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261203082747_INC",
+    "at": "2026-12-03T09:58:20+09:00"
+  },
+  "progressAt": "2026-12-03T09:58:20+09:00",
+  "prevStatus": "acting",
+  "deleted": true
 }

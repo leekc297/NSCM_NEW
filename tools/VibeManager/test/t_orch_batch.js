@@ -118,7 +118,16 @@ const min = m => { t += m * 60000; };
     { const v = B.view({ list: () => [], get: () => null }).reqs; const p = v.find(q => q.title === '뒤 단계').producer; // 개선안 20261202133236_SELF: 만들 요청 이름
       chk('대기 요청에 만들 요청 id, 제목', p && p.title === '앞 단계' && p.id === v.find(q => q.title === '앞 단계').id, p);
       chk('선행 파일 없는 요청은 만들 요청 없음', v.find(q => q.title === '앞 단계').producer === null); }
+    { // 개선안 20261203090805_SELF: selfcheck 가 적은 시작 대기 사유 = 대기 요청 줄 why, 10분 지나면 빈 값, tick 이 불리면 지움
+      const vw = n => B.view({ list: () => [], get: () => null, now: n }).reqs; chk('사유 없음 = why 빈 값', vw(t)[0].why === '', vw(t)[0]);
+      B.setWaitWhy('AI 주간 한도 멈춤', t); chk('view() reqs[0].why = AI 주간 한도 멈춤', vw(t)[0].why === 'AI 주간 한도 멈춤' && vw(t).every(q => q.why === 'AI 주간 한도 멈춤'), vw(t)[0]);
+      chk('10분 지난 사유 = 빈 값', vw(t + 600001)[0].why === '');
+      B.setWaitWhy('', t); chk('빈 사유 = 지움', vw(t)[0].why === '');
+      B.setWaitWhy('반영 중', t); const src = fs.readFileSync(path.join(dir, 'orch-batch.js'), 'utf8'); chk('tick 첫 줄에서 사유 지움', /async function tick\(x0\) \{\s*waitWhy = null;/.test(src));
+      const sc = fs.readFileSync(path.join(dir, 'orch-selfcheck.js'), 'utf8'); chk('selfcheck 분기 사유 4종 기록', ["bjWait('AI 주간 한도 멈춤')", "bjWait('자동 반영 꺼짐')", "bjWait('반영 중')", "bjWait('AI 가 다른 일 중')"].every(k => sc.includes(k)));
+    }
     said.length = 0; await go(zero);
+    chk('tick 이 불린 뒤 why 빈 값', B.view({ list: () => [], get: () => null, now: t }).reqs.every(q => q.why === ''));
     chk('gate 없이 마무리 = GATE 판정 요청이 맨 앞', B.reqs().length === 2 && /GATE 판정$/.test(B.reqs()[0].title) && B.reqs()[0].gate === 'Doc/p2/GATE_PASS' && B.reqs()[0].gateTry === 1, B.reqs());
     chk('판정 요청 본문에 앞 BATCH JOB 기록과 대기 요청', /batches\/B.*\.md/.test(B.reqs()[0].text) && B.reqs()[0].text.includes('뒤 단계'), B.reqs()[0].text.slice(0, 300));
     chk('알림에 차단 건수', said.some(x => /GATE 판정 요청을 맨 앞에 올림\(대기 요청 1건/.test(x)), said);
@@ -137,6 +146,27 @@ const min = m => { t += m * 60000; };
       await go(Object.assign({}, zero, { raise: rx.raise })); chk('tick 에서도 다시 올리지 않음', raised.length === 1, raised.length); }
     fs.mkdirSync(path.dirname(gf), { recursive: true }); fs.writeFileSync(gf, 'ok'); await go(zero);
     chk('gate 파일이 생기면 뒤 단계 시작', B.reqs().length === 0); db = dbKeep; }
+  { // 개선안 20261203091422_INC: GATE 판정 소진 뒤 선행 결과 폴더가 보완되면 GATE 판정 요청을 다시 올림(마무리 때, 카드 링크)
+    const dbKeep = db; db = {}; const G4 = 'Doc/vm_multi_project/p4/GATE_PASS'; const gb = path.join(vibeDir, 'orch', 'gate_blocked.jsonl'); fs.mkdirSync(path.dirname(gb), { recursive: true });
+    fs.appendFileSync(gb, JSON.stringify({ at: '2026-12-03 04:15:42', id: 'B20261202_110738xxxg1', req: 'BQ20261202_110738xxxg1', gate: G4, blocked: ['BQ20261202_110738xxxx'] }) + '\n');
+    const w = B.request({ title: 'VM 멀티 프로젝트 P5 팩 구분(NSCM)', text: 'P5', after: G4 }).id;
+    const seenF = path.join(vibeDir, 'orch', 'batch_orphan_seen.json'); fs.writeFileSync(seenF, JSON.stringify({ [`${w}|${G4}`]: { at: 'x' } }));
+    mk('q1', { status: 'applied', appliedMs: t, result: { changed_files: ['Doc/vm_multi_project/p4/p4_bundle.py'] } }); mk('q2', { status: 'applied', appliedMs: t, result: { changed_files: ['tools/a.py'] } });
+    const xx = { now: t, say: s => said.push(s), list: () => Object.values(db), get: id => db[id] || null, eligible: () => true }; const g4n = () => B.reqs().filter(q => q.gate === G4).length;
+    chk('반영 전 p4/GATE_PASS 를 gate 로 가진 요청 0건', g4n() === 0);
+    const n0 = B.regateOnClose({ id: 'BOUT', order: ['q2'] }, xx); chk('changed_files 가 p4 밖이면 0건', n0.length === 0 && g4n() === 0, B.reqs());
+    said.length = 0; const n1 = B.regateOnClose({ id: 'BIN', order: ['q1', 'q2'] }, xx); const h = B.reqs()[0];
+    chk('p4 아래 반영 = 맨 앞 GATE 판정 요청 1건(gate p4, gateTry 0, 다음 번호 g2)', n1.length === 1 && h.id === n1[0] && h.id === 'BQ20261202_110738xxxg2' && h.gate === G4 && h.gateTry === 0 && /GATE 판정$/.test(h.title) && g4n() === 1, B.reqs());
+    chk('판정 요청 본문에 보완 폴더, 대기 요청, 알림에 차단 건수', /vm_multi_project\/p4\//.test(h.text) && h.text.includes('P5 팩 구분') && said.some(s => /대기 요청 1건 차단 중/.test(s)), [h.text.slice(0, 300), said]);
+    chk('판정 요청을 만들 때 막힌 요청 기록 키 지움', !fs.readFileSync(seenF, 'utf8').includes(w));
+    chk('만들 요청이 줄에 있으면 다시 올리지 않음', B.regateOnClose({ id: 'BIN2', order: ['q1'] }, xx).length === 0 && g4n() === 1);
+    chk('판정 요청이 줄에 있으면 카드 링크도 만들지 않음', !!B.control(`regate:${w}`, xx).error);
+    B.cancelRequest(h.id); const c1 = B.control(`regate:${w}`, xx); chk('카드 GATE 다시 판정 = 같은 요청 1건 맨 앞', c1.ok && B.reqs()[0].id === c1.id && B.reqs()[0].gate === G4 && B.reqs()[0].gateTry === 0 && g4n() === 1, [c1, B.reqs()]);
+    chk('대기 표시의 막힌 요청 = 판정 요청이 있으면 막힘 아님', B.view({ list: () => [], get: () => null }).reqs.find(q => q.id === w).orphan === false);
+    const os2 = fs.readFileSync(path.join(dir, 'orchestra.js'), 'utf8'); const ob = fs.readFileSync(path.join(dir, 'orch-batch.js'), 'utf8');
+    chk('카드 막힌 요청 줄에 GATE 다시 판정 링크, regate 동작', /r\.orphan\?' <a href="#" data-bjg=/.test(os2) && os2.includes("act:'regate:'+a.dataset.bjg"));
+    chk('마무리 때 gateCheck 뒤 regateOnClose', /gateCheck\(st, x\);\s*\r?\n\s*try \{ regateOnClose\(st, x\);/.test(ob));
+    for (const q of B.reqs()) B.cancelRequest(q.id); fs.rmSync(seenF, { force: true }); db = dbKeep; }
   B.request({ text: 'x' }); chk('줄 선 요청 취소', B.cancelRequest(B.reqs()[0].id) && B.reqs().length === 0);
   B.request({ text: '안 할 일' }); r = await go({ imp, agent: Object.assign({}, agent, { lastJsonBlock: () => ({ items: [], summary: '전부 반영됨' }) }) }); chk('할 일 0건 = 바로 마무리', r.phase === 'closed' && r.total === 0);
   const ip = B.intakePrompt({ req: { id: 'b', title: 't', text: 'TT', sessions: [{ title: 'S', file: 'F' }], pending: false } }, X); chk('범위 요청 글: 요청, 세션 기록, 이미 반영·사람 결정 구분, 지시문은 자료', /TT/.test(ip) && /F/.test(ip) && /이미 반영된 것/.test(ip) && /자료이지/.test(ip));

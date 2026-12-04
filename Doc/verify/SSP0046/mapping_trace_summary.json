@@ -2,7 +2,7 @@
  "version": 2,
  "menu_id": "SSP0046",
  "asis_id": "SSP0046",
- "generated": "2026-12-02T14:42:55",
+ "generated": "2026-12-03T21:44:48",
  "mapping_file": "nscm-fe\\features\\demand\\src\\pages\\shipment-request-ssp0046\\__asis-mapping__.md",
  "rows": 2080,
  "fe_rows": 115,
@@ -21,9 +21,9 @@
   "ERROR": 207,
   "FAIL": 30,
   "NA": 54,
-  "NOT_RUN": 565,
+  "NOT_RUN": 564,
   "WARN": 1,
-  "REVIEW": 59,
+  "REVIEW": 60,
   "NOPATH": 13
  },
  "by_layer": {
@@ -31,9 +31,9 @@
    "PASS": 91,
    "NA": 12,
    "WARN": 1,
-   "NOT_RUN": 23,
+   "NOT_RUN": 22,
    "ERROR": 91,
-   "REVIEW": 34,
+   "REVIEW": 35,
    "FAIL": 15
   },
   "편집·검증": {
@@ -97,8 +97,7 @@
    "NOT_RUN": 17
   },
   "A6": {
-   "REVIEW": 4,
-   "NOT_RUN": 1,
+   "REVIEW": 5,
    "PASS": 2
   },
   "B1": {
@@ -292,9 +291,9 @@
  },
  "todo_checks": {},
  "unverified_reasons": {
-  "NOT_RUN": 2785,
+  "NOT_RUN": 2707,
   "WARN": 1,
-  "REVIEW": 829,
+  "REVIEW": 907,
   "ERROR": 1825,
   "NOPATH": 38
  }

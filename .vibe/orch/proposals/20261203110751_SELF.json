@@ -1,0 +1,41 @@
+{
+ "id": "20261203110751_SELF",
+ "at": "2026-12-03T11:07:51+09:00",
+ "ms": 1796263671394,
+ "source": "self",
+ "status": "pending",
+ "sig": "make_docs.py 가 화면 fact pack 에 없는 csv n종을 읽음",
+ "title": "make_docs.py 가 화면 Fact Pack 에 없는 CSV 3종을 읽음",
+ "evidence": "tools/Docs/make_docs.py:208-210 이 Doc/asisfacts/screens/<ID>/expressions.csv, popups.csv, validations.csv 를 읽음. Doc/asisfacts 아래 같은 이름 파일 0건(10:40 os.walk 확인)",
+ "targets": [
+  "tools/Docs/make_docs.py"
+ ],
+ "before_after": "없는 파일을 읽어 늘 빈 목록 → 계약 종류(예: cell_rules.csv, combo_src.csv)로 바꾸거나 해당 절 제거 여부 결정",
+ "verify": "python -I -c 로 Doc/asisfacts 아래 세 이름 파일 수 확인. 지금 0. 이 안의 변경만으로는 값이 바뀌지 않으며 반영 전 미측정",
+ "rollback": "make_docs.py 해당 줄 원복",
+ "impact": "fix",
+ "level": "",
+ "levelWhy": "",
+ "incident": "",
+ "screen": "",
+ "history": [
+  {
+   "at": "2026-12-03 18:26:24",
+   "by": "사용자",
+   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
+  }
+ ],
+ "self": true,
+ "check": "FU",
+ "selfKey": "FU|20261202121716_SELF",
+ "kind": "fix",
+ "autoWaitMs": 1801473984264,
+ "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+ "park": {
+  "group": "보완",
+  "at": "2026-12-03 18:26:24",
+  "by": "사용자 지시 2026-12-03 재취합",
+  "from": "미룬 항목"
+ },
+ "autoTried": false
+}

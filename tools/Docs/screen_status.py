@@ -159,6 +159,8 @@ def collect(sid):
         'asis_actions': read_asis_actions(sid, sources),
         'counts': read_json(os.path.join(vdir, 'checklist_counts.json'), sources),
         'ledger': read_json(os.path.join(vdir, 'work_ledger_summary.json'), sources),
+        # 2026-12-03 VMO 20261201112958_SELF(R325): 미검증을 처리 대상, 담당 결정, 사람 확인, 집계로 나눠 보이려고 해소 원장 요약을 읽음
+        'triage': read_json(os.path.join(vdir, 'unverified_triage.json'), sources),
     }
     # 2026-11-19 사용자: 미검증 해소 보완 뒤 CheckList 재수행 전이면 보완 전 CheckList 건수를 보여 주지 않는다(재수행 뒤 건수만)
     try:
@@ -168,8 +170,8 @@ def collect(sid):
     except Exception:
         data['pending_recheck'] = None
     if data['pending_recheck']:
-        data['checklist'] = None; data['counts'] = None; data['ledger'] = None
-        sources[:] = [s for s in sources if not re.search(r'CheckList|checklist_counts|work_ledger_summary', s['file'])]
+        data['checklist'] = None; data['counts'] = None; data['ledger'] = None; data['triage'] = None
+        sources[:] = [s for s in sources if not re.search(r'CheckList|checklist_counts|work_ledger_summary|unverified_triage', s['file'])]
     reg = os.path.join(ROOT, 'Doc', 'gen', sid, 'register.json')
     data['name'] = json.load(open(reg, encoding='utf-8')).get('screenName', '') if os.path.exists(reg) else ''
     data['sources'] = sources
@@ -230,6 +232,16 @@ def render(d):
         t = cl['totals']
         out.append('<div class="kpi"><div><i>전체</i><em>' + fmt(cl['total']) + '</em></div>' +
                    ''.join(f'<div class="{k}"><i>{k}</i><em>{fmt(t[k])}</em></div>' for k in RESULTS) + '</div>')
+        tr = d.get('triage')
+        if isinstance(tr, dict):   # R325: 미검증 칸 아래 처리 대상, 담당 결정, 사람 확인, 집계 1줄
+            af = tr.get('after') if isinstance(tr.get('after'), dict) else {}
+
+            def _n(v):
+                return fmt(v) if isinstance(v, int) else '-'
+            act = tr.get('actionable')
+            out.append(f'<div class="line">미검증 나눔: 처리 대상 <b class="{"warn" if isinstance(act, int) and act else ""}">{_n(act)}</b>, '
+                       f'담당 결정 <b>{_n(af.get("decide"))}</b>, 사람 확인 <b>{_n(af.get("human"))}</b>, '
+                       f'집계 <b>{_n(af.get("aggregate"))}</b> (해소 원장 {e(tr.get("at", ""))})</div>')
         out.append('<table><tr><th>축</th><th>전체</th>' + ''.join(f'<th>{k}</th>' for k in RESULTS) + '<th></th></tr>')
         for a in cl['axes']:
             segs = ''.join(f'<span class="c-{k}" style="width:{a[k] / a["total"] * 100:.1f}%" title="{k} {a[k]}"></span>'

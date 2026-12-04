@@ -1,0 +1,100 @@
+{
+ "proposal": {
+  "id": "20261202221533_SELF",
+  "title": "이름 사전에 없는 BASE-TPL 행 18개",
+  "evidence": "make_rows_draft.py 출력 '변수 0개 행' quick 17, user_rules 1. 분류표 asset_class.csv 분류는 BASE-TPL. placeholders.csv '쓰는 행' 에 해당 item_id 없음",
+  "targets": [
+   "Doc/vm_multi_project/p3/placeholders.csv",
+   "Doc/vm_multi_project/p3/nscm_values.json"
+  ],
+  "before_after": "quick Q006, Q008, Q050, Q051, Q053, Q055, Q057, Q074~Q078, Q091~Q093, Q095, Q099, user_rules UR-R184 자리표시 0개 → 행 글자 안 NSCM 값을 이름 사전에 등록하거나 분류를 BASE 로 고침",
+  "verify": "python -u Doc/vm_multi_project/p3/tpl_draft/rows/make_rows_draft.py 재생성 뒤 변수 0개 행 0, 120/120 일치",
+  "sig": "이름 사전에 없는 base tpl 행 n개",
+  "check": "FU",
+  "selfKey": "FU|20261202204500_SELF"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": false,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "fail",
+    "note": "python -u Doc/vm_multi_project/p3/tpl_draft/rows/make_rows_draft.py 실행. 반영 전(15:19:13): quick 변수 0개 행 17, user_rules 1, 합친 결과 120/120, RESULT PASS. 반영 뒤(15:21:55): quick 변수 0개 행 12, user_rules 0, 나머지 0, 합친 결과 120/120, RESULT PASS. 기대인 '변수 0개 행 0' 은 미달(12행 남음). 남은 12행(Q050, Q051, Q053, Q057, Q074, Q075, Q076, Q077, Q091, Q092, Q093, Q095)은 행 글자에 NSCM 값이 없음(메뉴 이름, 작업 ID, VM 공통 설정 파일 경로). 분류 BASE 변경은 asset_class.csv 가 targets 밖이고, make_rows_draft.py:182 가 BASE-TPL 분류만 통과시켜서 진행하지 않음"
+   }
+  ],
+  "changed_files": [
+   "Doc/vm_multi_project/p3/placeholders.csv",
+   "Doc/vm_multi_project/p3/nscm_values.json",
+   "Doc/vm_multi_project/p3/tpl_draft/rows/quick.json",
+   "Doc/vm_multi_project/p3/tpl_draft/rows/user_rules.json",
+   "Doc/vm_multi_project/p3/tpl_draft/rows/manifest_rows.json"
+  ],
+  "verify_result": "2026-12-03 15:19:13 반영 전 make_rows_draft.py: quick 변수 0개 행 17, user_rules 1, 120/120 일치 → 2026-12-03 15:21:55 반영 뒤: quick 12, user_rules 0, 자리표시 quick 28 → 43, user_rules 50 → 51, 합친 결과 원문 행 글자 일치 120/120, RESULT PASS. 사전 검사: placeholders.csv 이름 184개 = nscm_values.json 값 184개, 값 불일치 0, CSV CRLF 185/185 유지. 참고로 make_tpl_draft.py --verify 는 21/23 FAIL. 실패 2개 파일 improve_discover_ignore.csv, vmo_work_areas.csv 는 합친 결과 해시가 manifest 와 같고 원문만 바뀜. 이번 변경과 무관함",
+  "note": "등록한 이름 10개: docDir.testResult=Doc/테스트결과서(Q006), docDir.screenDesign=Doc/화면설계서, docDir.screenAnalysis=Doc/화면분석서, docDir.unitTest=Doc/단위테스트(Q008), feFile.asisMapping=__asis-mapping__(Q055), term.cloudMigration=클라우드 이관(Q078), account.leekc297=leekc297, repo.NSCM_NEW=NSCM_NEW(Q099), session.vm_dmf0082=vm-dmf0082(UR-R184). 기존 term.META 쓰는 행에 Q078 추가. 플랜 Doc/VM_MULTI_PROJECT_PLAN_20261202.md 439줄은 '기술 낱말이 0곳이면 BASE 후보' 로 적음. NSCM 값이 없는 12행은 낱말을 꾸며 넣지 않고 분류 변경을 후속 항목으로 올림. tpl_draft/rows 3개 파일은 verify 명령의 생성 단계가 다시 씀. 임시 진단 파일: _artifacts/_diagnostics/p3_zero_rows_20261203/show_rows.py, rows.txt",
+  "followups": [
+   {
+    "title": "NSCM 값 없는 quick 12행 분류 BASE-TPL → BASE",
+    "evidence": "make_rows_draft.py 15:21:55 quick 변수 0개 행 12. 행 글자는 메뉴 이름, S7.probe·S1.recondash·S2.probe 같은 작업 ID, tools/TobeFacts/tobefacts.json·harness.json·e2e.config.json·env.json·00_ENV.md·10_RULES_KEEP.md·.env.asis·asisfacts.json 경로뿐임. .env.asis 는 tools 아래 VM, 하네스 코드 281개 파일이 고정 이름으로 씀. 플랜 439줄은 기술 낱말 0곳이면 BASE 후보",
+    "targets": [
+     "Doc/vm_multi_project/p0/asset_class.csv",
+     "Doc/vm_multi_project/p3/layers/quick/rows_BASE-TPL.json",
+     "Doc/vm_multi_project/p3/layers/quick/rows_BASE.json",
+     "Doc/vm_multi_project/p3/tpl_draft/rows/make_rows_draft.py"
+    ],
+    "before_after": "Q050, Q051, Q053, Q057, Q074, Q075, Q076, Q077, Q091, Q092, Q093, Q095 class BASE-TPL → BASE, 계층 파일 행 이동, make_rows_draft.py EXPECT quick 25 → 13, 전체 120 → 108",
+    "verify": "python -u Doc/vm_multi_project/p3/tpl_draft/rows/make_rows_draft.py 지금 값 quick 변수 0개 행 12, 120/120. 기대 변수 0개 행 0, 108/108 일치. 계층 합치기 결과 = quick.json 원문 글자 일치(vibe_merge compare)",
+    "rollback": "asset_class.csv, layers/quick/*.json, make_rows_draft.py 이전 판 복원",
+    "impact": "fix"
+   },
+   {
+    "title": "BASE-TPL 파일 초안 2개가 원문 변경 뒤 갱신 안 됨",
+    "evidence": "15:22 make_tpl_draft.py --verify 21/23. FAIL 파일은 tools/Harness/rules/improve_discover_ignore.csv(원문 aa694993ddd3, 초안 17357fc589b4)와 tools/Harness/rules/vmo_work_areas.csv(원문 26b8483b4668, 초안 04becace5675)",
+    "targets": [
+     "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/improve_discover_ignore.csv",
+     "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/vmo_work_areas.csv",
+     "Doc/vm_multi_project/p3/tpl_draft/manifest_tpl.json"
+    ],
+    "before_after": "초안 sha256 불일치 2개 → make_tpl_draft.py 재생성으로 23/23",
+    "verify": "python -u Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py --verify 지금 값 21/23 RESULT FAIL. 기대 23/23 RESULT PASS",
+    "rollback": "tpl_draft 폴더 이전 판 복원",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "15:17:16 VMO 자동(게이트 통과 조건): 승인",
+  "15:18:42 VMO: 반영 전 게이트: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4462, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 15:13:07), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1517",
+  "15:18:48 VMO: 반영 시작",
+  "15:22:33 VMO: 반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "15:22:33 VMO: 대상 밖 새 파일 1개 치움(이름 끝 .bak_failed_20261202221533_SELF): _artifacts/_diagnostics/p3_zero_rows_20261203/show_rows.py",
+  "15:22:33 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 2026-12-03 15:19:13 반영 전 make_rows_draft.py: quick 변수 0개 행 17, user_rules 1, 120/120 일치 → 2026-12-03 15:21:55 반영 뒤: quick 12, user_rules 0, 자리표시 quick 28 → 43, user_rules 50 → 51, 합친 결과 원문 행 글자 일치 120/120, RESULT PASS. 사전 검사: placeholders.csv 이름 184개 = nscm_values.json 값 184개 · AI 편집만 되돌림(대상 파일 2개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261202221533_SELF",
+ "heldFollowups": [
+  {
+   "title": "NSCM 값 없는 quick 12행 분류 BASE-TPL → BASE",
+   "evidence": "make_rows_draft.py 15:21:55 quick 변수 0개 행 12. 행 글자는 메뉴 이름, S7.probe·S1.recondash·S2.probe 같은 작업 ID, tools/TobeFacts/tobefacts.json·harness.json·e2e.config.json·env.json·00_ENV.md·10_RULES_KEEP.md·.env.asis·asisfacts.json 경로뿐임. .env.asis 는 tools 아래 VM, 하네스 코드 281개 파일이 고정 이름으로 씀. 플랜 439줄은 기술 낱말 0곳이면 BASE 후보",
+   "targets": [
+    "Doc/vm_multi_project/p0/asset_class.csv",
+    "Doc/vm_multi_project/p3/layers/quick/rows_BASE-TPL.json",
+    "Doc/vm_multi_project/p3/layers/quick/rows_BASE.json",
+    "Doc/vm_multi_project/p3/tpl_draft/rows/make_rows_draft.py"
+   ]
+  },
+  {
+   "title": "BASE-TPL 파일 초안 2개가 원문 변경 뒤 갱신 안 됨",
+   "evidence": "15:22 make_tpl_draft.py --verify 21/23. FAIL 파일은 tools/Harness/rules/improve_discover_ignore.csv(원문 aa694993ddd3, 초안 17357fc589b4)와 tools/Harness/rules/vmo_work_areas.csv(원문 26b8483b4668, 초안 04becace5675)",
+   "targets": [
+    "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/improve_discover_ignore.csv",
+    "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/vmo_work_areas.csv",
+    "Doc/vm_multi_project/p3/tpl_draft/manifest_tpl.json"
+   ]
+  }
+ ],
+ "followups": []
+}

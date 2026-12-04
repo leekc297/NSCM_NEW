@@ -3,7 +3,7 @@
   "at": "2026-12-01T16:59:47+09:00",
   "ms": 1796111987478,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "gen_ui dmfn n초 무출력 원인 확인",
   "title": "gen_ui('DMF0045') 580초 무출력 원인 확인",
   "evidence": "2026-12-01 16:48~16:58 임시 폴더에서 gen_ui 호출부터 실행했으나 첫 [OUT] 줄 전에 580초 경과. 원인 미확인, 접속 자체는 0.5초",
@@ -18,10 +18,105 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T12:36:16+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T12:36:53+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:33:42), 정의 정합 통과 · 백업 태그 20261203_self1236"
+    },
+    {
+      "at": "2026-12-03T12:36:57+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T12:49:25+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T12:49:25+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤: 첫 [OUT] 전 출력 0줄 → [진행] 10줄 · 첫 실행 39.9초(처음 읽기, 표본 조회 37.1초) / 데운 뒤 종전 1.6초 → 반영 뒤 2.4초(데운 상태) · 표본 조회 범위 500000행 → 250000행(DMF0045 후보 2/2 모인 곳에서 멈춤) · 산출 파일 다른 줄 0(476줄, 479줄) · python -m py_compile 통과, perf_check.py --selftest ALL PASS, node t_perf_job.js ALL PASS (2026-12-03 12:38~12: · 변경 22개 파일 · 대상 목록 밖 변경 12개: Doc/PERF_점검/UI/DMF0045/_statements.json, Doc/_doc_style/make_docs.py.style.csv, Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1238.sql, Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1238_일괄.sql, Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1240.sql, Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1240_일괄.sql",
+      "log": ".vibe\\logs\\2026-12-03T12-36-58_20261201165947SELF_claude_orch.log",
+      "sec": 250,
+      "costUsd": 1.9030586999999999,
+      "files": [
+        "Doc/PERF_점검/UI/DMF0045/_statements.json",
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "Doc/_doc_style/make_docs.py.style.csv",
+        "tools/Analysis/lookup_migrate/lookup_migrate.py",
+        "tools/Analysis/perf_check/perf_check.py",
+        "tools/Analysis/ssp_batch_vt/dedup.py",
+        "tools/Analysis/ssp_it_precheck/apply_all.ps1",
+        "tools/Analysis/ssp_it_precheck/gen_sql_files.py",
+        "tools/Docs/make_docs.py",
+        "tools/Docs/ops_manual.py",
+        "Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1238.sql",
+        "Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1238_일괄.sql",
+        "Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1240.sql",
+        "Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1240_일괄.sql",
+        "tools/Analysis/ssp_it_precheck/_tmp_verify_20261203/apply_pre.ps1",
+        "tools/Analysis/ssp_it_precheck/_tmp_verify_20261203/make.py",
+        "tools/Analysis/ssp_it_precheck/_tmp_verify_20261203/prep.ps1",
+        "tools/Analysis/ssp_it_precheck/_tmp_verify_20261203/scn.json",
+        "tools/Analysis/ssp_it_precheck/_tmp_verify_20261203/vq.json",
+        "tools/Analysis/ssp_it_precheck/_tmp_verify_20261203/wb_a5.xlsx",
+        "tools/Analysis/ssp_it_precheck/_tmp_verify_20261203/wb_b5.xlsx",
+        "tools/Analysis/ssp_it_precheck/_tmp_verify_20261203/wb_b7.xlsx"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261130225442_SELF_2",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261202105219_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796268963630,
+  "autoFp": "f2ac4d0565",
+  "applyStartMs": 1796269017272,
+  "aiEndMs": 1796269268064,
+  "verifyJudge": {
+    "at": "2026-12-03T12:41:12+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261203_self1236",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796269765563,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "반영 전: 측정 래퍼(같은 gen_ui 호출) 12:38:01 → TOTAL 39.9s, 로그 표본 조회 execute 16.47s + fetchall 20.58s(21행), 나머지 DB 호출 합 1.3s, 580초 재현 안 됨. 같은 캐시 조건 종전 코드 12:40:17 → OLD TOTAL 1.6s. 반영 뒤: python -u perf_check.py ui --module DMF0045 12:39:59 → real 0m2.387s, [진행] 줄 10줄(접속 0.0초 → 로그 표본 250000/500000 행에서 후보 표본 2/2 1.7초 → 파일 쓰기 2.3초), [OUT] 2줄, 재실행 프로시저 2개, 참조 테이블 23, 임시 테이블 13. 종전과 새 코드 산출 파일 비교(12:40:38): 본 파일 476/476줄, 일괄 파일 479/479줄, 조회 시각 줄을 빼고 다른 줄 0"
+      }
+    ],
+    "changed_files": [
+      "tools/Analysis/perf_check/perf_check.py"
+    ],
+    "verify_result": "반영 전 → 반영 뒤: 첫 [OUT] 전 출력 0줄 → [진행] 10줄 · 첫 실행 39.9초(처음 읽기, 표본 조회 37.1초) / 데운 뒤 종전 1.6초 → 반영 뒤 2.4초(데운 상태) · 표본 조회 범위 500000행 → 250000행(DMF0045 후보 2/2 모인 곳에서 멈춤) · 산출 파일 다른 줄 0(476줄, 479줄) · python -m py_compile 통과, perf_check.py --selftest ALL PASS, node t_perf_job.js ALL PASS (2026-12-03 12:38~12:40)",
+    "note": "원인: 12-03 12:38 단계별 실측 결과 SCM_COM_SQL_LOG(5,832,250행, 1,574,286블록, 인덱스 PK LOG_SEQ 하나, SQL_TEXT CLOB) 최근 50만 행 표본 조회가 처음 읽기 37.1초, 데운 뒤 종전 코드 전체 1.6초. 12-01 16:48 580초는 재현 안 됨(원인 미확인). 12-01 16:48 은 사내 ZIOUI1 유지 보수 창(KST 15:00~19:00) 안이나 관련 여부 미확인. EXPLAIN PLAN 은 DBMS_XPLAN.DISPLAY 가 'cannot fetch plan' 으로 실패해 실행계획 미확인. 변경: 단계마다 [진행] 줄 출력(flush), 표본 조회를 LOG_SEQ_STEP 50000행씩 최신 행부터 나눠 읽고 재실행 후보 표본이 다 모이면 멈춤, 후보 0개면 표본 조회 생략. 후보별 표본은 종전과 같은 최신 호출. 처음 읽기 조건의 단축 폭은 미측정. 측정용 래퍼 스크립트는 %TEMP%(vmo_perfui_*.py)에만 두고 저장소에는 쓰지 않음. 검증 실행이 Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1238*.sql, _1240*.sql 을 만듦. 작업 시간 12:37:05~12:41, 가장 오래 걸린 단계 = 반영 전 측정 41초."
+  },
+  "snap": "prop_20261201165947_SELF"
 }

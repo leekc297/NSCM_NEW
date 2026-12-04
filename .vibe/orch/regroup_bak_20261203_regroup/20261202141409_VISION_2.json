@@ -1,0 +1,25 @@
+{
+  "id": "20261202141409_VISION_2",
+  "at": "2026-12-02T14:14:09+09:00",
+  "ms": 1796188449754,
+  "source": "vision",
+  "status": "pending",
+  "sig": "컨설팅 checklist 체인이 측정 전에 멈추면 판정 줄과 다음 할 일에 진입 실패 사유와 결과 파일 링크를 씀",
+  "title": "컨설팅: CheckList 체인이 측정 전에 멈추면 판정 줄과 다음 할 일에 진입 실패 사유와 결과 파일 링크를 씀",
+  "evidence": "FULLRUN.md 3줄 '이번 실행 판정 결과 없음', 5줄 '다음: 실행 기록에서 단계 결과 확인', 14줄 '다음 할 일: 1단계 ... Task Log 에서 확인'. workbench.js:339~340 runVerdict 는 run_verify.result.json 건수만 보고 open_check.json 을 읽지 않음. 1345~1347 은 vdt 가 있어도 다음 할 일 줄을 따로 써 다음 행동이 2줄임. frontend-design 기준: 오류는 무엇이 잘못됐고 어떻게 고치는지, 한 행동은 한 이름",
+  "targets": [
+    "tools/VibeManager/workbench.js",
+    "tools/VibeManager/test/t_job_verdict.js"
+  ],
+  "before_after": "전: FULLRUN 위쪽 '이번 실행 판정 결과 없음 / 다음: 실행 기록에서 단계 결과 확인', 아래쪽 'Task Log 에서 확인' 2줄 → 후: open_check.json 의 at 이 이번 체인 시작 뒤이고 ok false 면 판정 줄 '화면 진입 실패: <open_fail_why 와 같은 사유>', 다음 '[진입 확인 결과 열기](Doc/verify/<ID>/open_check.json)'. vdt 가 다음 행동을 채우면 아래쪽 다음 할 일 줄은 쓰지 않음. 화면 구성: 제목(상태와 멈춘 단계) / 판정 줄 1개 / 다음 행동 링크 1개 / 단계 표 순서",
+  "verify": "반영 때: node tools/VibeManager/test/t_job_verdict.js(진입 실패 봉투, 지난 open_check 무시, 다음 줄 1개 시험 추가), node tools/VibeManager/test/run_all.js. 반영 뒤: VS Code 창 다시 로드 뒤 진입 실패 체인 1회의 FULLRUN.md 와 VMW 카드 판정 줄 확인",
+  "rollback": "workbench.js, t_job_verdict.js 를 반영 직전 .bak 판으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "waitNote": "앞 차례 대기: 20261202140851_INC"
+}

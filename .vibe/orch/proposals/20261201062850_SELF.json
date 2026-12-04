@@ -1,28 +1,42 @@
 {
-  "id": "20261201062850_SELF",
-  "at": "2026-12-01T06:28:50+09:00",
-  "ms": 1796074130863,
-  "source": "self",
-  "status": "pending",
-  "sig": "진단 결과 json 이 없어도 입력 묶음이 전부 seen 처리되어 다시 진단되지 않음",
-  "title": "진단 결과 JSON 이 없어도 입력 묶음이 전부 seen 처리되어 다시 진단되지 않음",
-  "evidence": "tools/VibeManager/orch-sessionwork.js diagRun: out 이 null 이면 remaining 이 빈 집합이 되어 fresh 전부가 meta.seen 에 기록됨. lastResult 만 '결과 JSON 없음(exit …)'. 소스 확인, 실행 재현 안 함",
-  "targets": [
-    "tools/VibeManager/orch-sessionwork.js",
-    "tools/VibeManager/test/t_orch_sessionwork.js"
-  ],
-  "before_after": "전: 결과 JSON 이 없어도 fresh 전부 seen. 후: 결과 JSON 이 없으면 fresh 전부를 remaining 과 같은 방식(LEFT_MAX 상한)으로 남김",
-  "verify": "node --check tools/VibeManager/orch-sessionwork.js, t_orch_sessionwork.js 에 lastJsonBlock 이 null 일 때 다음 입력에 다시 오르고 상한 뒤 멈추는 시험 추가 뒤 ALL PASS",
-  "rollback": "두 파일 백업본 복원",
-  "impact": "fix",
-  "level": "",
-  "levelWhy": "",
-  "incident": "",
-  "screen": "",
-  "history": [],
-  "self": true,
-  "check": "FU",
-  "selfKey": "FU|20261130205030_SELF",
-  "kind": "fix",
-  "waitNote": ""
+ "id": "20261201062850_SELF",
+ "at": "2026-12-01T06:28:50+09:00",
+ "ms": 1796074130863,
+ "source": "self",
+ "status": "pending",
+ "sig": "진단 결과 json 이 없어도 입력 묶음이 전부 seen 처리되어 다시 진단되지 않음",
+ "title": "진단 결과 JSON 이 없어도 입력 묶음이 전부 seen 처리되어 다시 진단되지 않음",
+ "evidence": "tools/VibeManager/orch-sessionwork.js diagRun: out 이 null 이면 remaining 이 빈 집합이 되어 fresh 전부가 meta.seen 에 기록됨. lastResult 만 '결과 JSON 없음(exit …)'. 소스 확인, 실행 재현 안 함",
+ "targets": [
+  "tools/VibeManager/orch-sessionwork.js",
+  "tools/VibeManager/test/t_orch_sessionwork.js"
+ ],
+ "before_after": "전: 결과 JSON 이 없어도 fresh 전부 seen. 후: 결과 JSON 이 없으면 fresh 전부를 remaining 과 같은 방식(LEFT_MAX 상한)으로 남김",
+ "verify": "node --check tools/VibeManager/orch-sessionwork.js, t_orch_sessionwork.js 에 lastJsonBlock 이 null 일 때 다음 입력에 다시 오르고 상한 뒤 멈추는 시험 추가 뒤 ALL PASS",
+ "rollback": "두 파일 백업본 복원",
+ "impact": "fix",
+ "level": "",
+ "levelWhy": "",
+ "incident": "",
+ "screen": "",
+ "history": [
+  {
+   "at": "2026-12-03 18:26:24",
+   "by": "사용자",
+   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 묶음 밖"
+  }
+ ],
+ "self": true,
+ "check": "FU",
+ "selfKey": "FU|20261130205030_SELF",
+ "kind": "fix",
+ "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+ "park": {
+  "group": "보완",
+  "at": "2026-12-03 18:26:24",
+  "by": "사용자 지시 2026-12-03 재취합",
+  "from": "묶음 밖"
+ },
+ "autoWaitMs": 1801473984264,
+ "autoTried": false
 }

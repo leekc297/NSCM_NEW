@@ -38,6 +38,13 @@ for (const m of ['orch-improve.js', 'orch-history.js', 'orch-watch.js', 'orch-la
   const direct = defs.filter(l => /\bfs\.writeFileSync\(/.test(l));
   chk(`${m} 가 재시도 쓰기를 씀`, /require\('\.\/fs-retry'\)(?:\.writeFileSyncRetry|\.writeFileAtomic|; \(fr\.writeFileAtomic \|\| fr\.writeFileSyncRetry\)\()/.test(src) && direct.length === 0, `쓰기 함수 정의 ${defs.length}줄${direct.length ? ' · fs.writeFileSync 바로 씀 ' + direct.length + '줄' : ''}`);
 }
+// 2026-12-04 개선안 20261204012035_SELF: WORKLOG.md, interventions.jsonl, CHANGELOG.md 쓰기 = 임시 파일 쓰고 바꾸기(writeFileAtomic)
+for (const [m, key, old] of [['orch-history.js', 'WORKLOG.md', "writeFileSyncRetry(path.join(vmDir(), 'WORKLOG.md')"], ['orch-ledger.js', 'interventions.jsonl', 'writeFileSyncRetry(file(), txt'], ['orch-improve.js', 'CHANGELOG.md', 'writeFileSyncRetry(f, top']]) {
+  const lines = fs.readFileSync(path.join(dir, m), 'utf8').split(/\r?\n/);
+  const atomic = lines.filter(l => /require\('\.\/fs-retry'\); \(fr\.writeFileAtomic \|\| fr\.writeFileSyncRetry\)\(/.test(l) && l.includes('fr.writeFileSyncRetry)' + old.slice('writeFileSyncRetry'.length))).length;
+  const inplace = lines.filter(l => l.includes(old)).length;
+  chk(`${m} ${key} 쓰기 = writeFileAtomic(제자리 쓰기 0줄)`, atomic === 1 && inplace === 0, `writeFileAtomic ${atomic}줄 · 제자리 쓰기 ${inplace}줄`);
+}
 { // 2026-11-27 개선안 20261127212408_SELF: orch-*.js 'const writeJson =' 정의 본문이 대상 파일을 fs.writeFileSync 로 바로 쓰면 FAIL(임시 '.t' 파일 쓰기 뒤 바꾸기는 허용)
   const bad = []; let seen = 0;
   for (const m of fs.readdirSync(dir).filter(x => /^orch-.*\.js$/.test(x)).sort()) {

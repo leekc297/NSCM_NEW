@@ -8,8 +8,13 @@
   - WRAPS_FOX_REQUEST: 요청 객체 전달 지점(전파 경로 via 로 묶음)
   - BIZ_NOT_FOUND: FoxBizRequest 대상 BLL 메서드 없음(key 로 묶음)
   - COMBO_UNRESOLVED: screens/<ID>/combo_src.csv unresolved 칸(사유 문구로 묶음)
+  - TOBE_PACK: TO-BE 화면 사실(Doc/tobefacts/screens) Pack 멈춤. 사유 4종 = _index.csv 없음 또는 0행, dts_sheets 열 없음(추출 뒤 Pack 미완료), 화면 <ID>_summary.md 없음, summary.md 가 _index.csv 보다 10분 넘게 오래됨. 묶음은 건수와 상관없이 맨 앞에 옴(facts_scan.py 22-24행)
+    - 확인 파일 = Doc/tobefacts/screens/_index.csv(열, 행 수, 수정 시각), 그 화면 <ID>_summary.md 수정 시각, Doc/tobefacts/crosscheck_report.csv(교차검증 불일치), tools/TobeFacts/run.ps1(1/3 추출 → 2/3 교차검증 → 3/3 화면별 Pack)
+    - 원인 후보 = run.ps1 이 2/3 교차검증 또는 3/3 Pack 에서 끝남(T669, T670), Pack 이 일부 화면만 씀. samples 의 file 은 GSCM/ 원문이 아니고 Doc/tobefacts 경로임
+    - run.ps1 과 추출기는 실행하지 않는다(재추출은 prereq.py P5 가 화면마다 돌림). 원인과 확인한 시각, 열 값을 summary 와 개선안 evidence 에 적고, 조치는 run.ps1 또는 tools/TobeFacts/src 보완 개선안으로 올린다
   - samples 에 화면, 메서드:줄, 원문 파일(GSCM/…), 후보식 또는 사유
-- totals = 예외 적용 전 원시 건수(commented=0). endpoint_usage_summary.txt 의 같은 상태 값과 맞아야 함(INPUT_* 제외)
+- totals = 예외 적용 전 원시 건수(commented=0). endpoint_usage_summary.txt 의 같은 상태 값과 맞아야 함(INPUT_*, TOBE_PACK 제외)
+  - totals.TOBE_PACK: 멈춘 화면 사실 건수. null 은 미측정(_index.csv 가 30분 안에 바뀌어 추출 중으로 봄). endpoint_usage_summary.txt 와 비교하지 않는다
   - totals.INPUT_MIXED: 추출 결과 13종 csv(facts_scan.py MIX_CSV) 중 endpoint_usage.csv 보다 새 파일 수. 1 이상이면 재추출이 끊겼거나 도는 중임
   - totals.INPUT_STALE: 추출기 소스(tools/AsisFacts/src/*.cs, asisfacts.json) 중 endpoint_usage.csv 보다 새 파일 수. 1 이상이면 items 는 고치기 전 소스의 추출 결과임
   - totals.INPUT_ORDER: files.csv, calls.csv, members.csv 에서 파일 경로 순이 깨진 파일 수와 seq 가 줄어드는 행 수의 합(csv 별 값은 work_FACTS.json input_order). 0 이 정상, null 은 미측정. 0 이 아니면 추출기 병렬 쓰기(tools/AsisFacts/src/Program.cs ForOrdered, 결과 쓰기 순서)부터 본다. 추출기는 실행하지 않는다

@@ -3,7 +3,7 @@
   "at": "2026-12-02T06:43:24+09:00",
   "ms": 1796161404195,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "switch 칸 값 변수 case 가드를 col 칸 값 의 합으로 해석 dmfn setlockrange n n n",
   "title": "switch(칸 값 변수) case 가드를 COL(칸)==\"값\" 의 합으로 해석(DMF0082 SetLockRange:9261, 9271, 9276)",
   "evidence": "입력 key L2|switch (sMeasure) case \"MKT_FCST\": case \"SCM_FCST\": case \"VMI_In_Req\":(2원자). 같은 원인인 L2|switch (sMeasure) case \"LOC\": 1원자(lock_rules.csv SetLockRange:9261) 포함. DMF0082_FcstNPrice_Mgmt.cs:9210 string sMeasure = string.Empty, 루프 안 sMeasure = siMain.GetValue(iRow, siMain.GetColumnIndex(DefColumns.Measure)).ToString(), :9257~9279 foreach 안 switch (sMeasure). C# switch 의 case 는 상수 일치이고 case 묶음은 OR 임. Resolver.lhs, origin 은 이 변수를 COL(MEASURE) 로 이미 풀지만 expr 에 switch 절 처리가 없어 RAW 로 남음",
@@ -20,10 +20,142 @@
   "levelWhy": "한 가드 구조의 해석 누락 3원자(입력 2원자와 같은 원인인 case LOC 1원자)",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T21:02:09+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T21:07:31+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 69개 파일 통과, 시험 197/197개 파일 통과(PASS 4742, FAIL 0)(시험 다시 잼: 앞 S2 도중 변경(VM 밖 파일 변경: tools/Harness/plan_state.json)), 정의 정합 통과, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일이 계속 바뀜(3회), 재측정 필요 · 백업 태그 20261203_self2102"
+    },
+    {
+      "at": "2026-12-03T21:07:35+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T21:18:30+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 70개 파일 통과, 시험 198/198개 파일 통과(PASS 4767, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T21:18:30+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. 2026-12-03 반영 전 21:10:38: selftest ALL PASS(157), lockfacts_scan L2 93(switch (sMeasure) 3원자), engine_selfcheck PASS. 반영 뒤: 21:11 selftest ALL PASS(160), 21:13:34 regen-compare 52화면 실패 0, 행 수 차이 0, 바뀐 칸 DMF0082 1(UNKNOWN/COND 유지), RAW 원자 855 → 852, color_rules.csv 차이 0. lockfacts_scan L2 93 → 90, sw · 변경 42개 파일 · 대상 목록 밖 변경 39개: Doc/asisfacts/screens/DMF0003/lock_rules.csv, Doc/asisfacts/screens/DMF0005/edit_expect.csv, Doc/asisfacts/screens/DMF0005/lock_rules.csv, Doc/asisfacts/screens/DMF0006/lock_rules.csv, Doc/asisfacts/screens/DMF0020/edit_expect.csv, Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+      "log": ".vibe\\logs\\2026-12-03T21-07-38_20261202064324SELF_claude_orch.log",
+      "sec": 518,
+      "costUsd": 2.1110322999999993,
+      "files": [
+        "Doc/asisfacts/screens/DMF0003/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0005/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0005/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0006/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0020/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0021/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0021/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0042/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0042/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0043/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0043/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/DMF0043/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0044/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0044/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0049/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0049/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0082/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0082/lock_rules.csv",
+        "Doc/asisfacts/screens/SCP0020/color_rules.csv",
+        "Doc/asisfacts/screens/SSP0015/edit_expect.csv",
+        "Doc/asisfacts/screens/SSP0015/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0020/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0021/edit_expect.csv",
+        "Doc/asisfacts/screens/SSP0021/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0046/color_rules.csv",
+        "Doc/asisfacts/screens/SSP0046/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0060/edit_expect.csv",
+        "Doc/asisfacts/screens/SSP0060/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/SSP0060/lock_rules.csv",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/plan_state.json",
+        "tools/Harness/verify/facts_lockrules.py",
+        "tools/VibeManager/extension.js",
+        "tools/VibeManager/package.json",
+        "tools/VibeManager/workbench.js",
+        "tools/VibeManager/test/t_vma_restore.js",
+        "tools/VibeManager/test/t_wb_free.js",
+        "tools/VibeManager/vma-restore.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "S16",
   "selfKey": "lockfacts-switch-cell-value",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261202064323_SELF_2"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796299327102,
+  "autoFp": "daa648d1a8",
+  "applyStartMs": 1796299655950,
+  "aiEndMs": 1796300176547,
+  "verifyJudge": {
+    "at": "2026-12-03T21:16:21+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 70개 파일 통과, 시험 198/198개 파일 통과(PASS 4767, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self2102",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796300310280,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/facts_lockrules.py --selftest: 'PASS SWITCH case 1개 = COL(MEASURE)==\"LOC\"', 'PASS SWITCH case 3개 = OR · 가드 조각은 괄호', 'PASS SWITCH 대조: e.Type · 대입 2종 · ref · out · default · ToUpper · 칸 값 아님 · 대입 없음 = RAW 유지', 'ALL PASS'. PASS 157 → 160"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python tools/Harness/verify/lockfacts_scan.py --regen-compare: '[lockfacts_regen] 52화면 · 실패 0 · 행 수 차이 0 · 바뀐 칸 1 {'DMF0082': 1} · UNKNOWN 80 → 80 · RAW 규칙 206 → 206 · RAW 원자 855 → 852', '1 UNKNOWN/COND → UNKNOWN/COND'(DMF0082 FcstNPrice.<DYNAMIC:LOOP> 조건 문구만). color_rules.csv md5 전후 비교: 'files 52 -> 52 changed 0'"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python tools/Harness/verify/engine_selfcheck.py: '[selfcheck] full · 65.7초 · PY_COMPILE 0(신규 0) … SELFTEST_PY 0(신규 0)', '[selfcheck] PASS'. 반영 전도 PASS(72.1초)"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "python tools/Harness/verify/lockfacts_scan.py: 반영 전 L2 93, 'switch (sMeasure)' 묶음 2개(MKT_FCST 묶음 2원자 + LOC 1원자). 반영 뒤 L2 90, 묶음 45 → 43, scan_after.json 'switch (sMeasure)' 0건"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/facts_lockrules.py",
+      "Doc/verify/_checker_defects.md",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-12-03 반영 전 21:10:38: selftest ALL PASS(157), lockfacts_scan L2 93(switch (sMeasure) 3원자), engine_selfcheck PASS. 반영 뒤: 21:11 selftest ALL PASS(160), 21:13:34 regen-compare 52화면 실패 0, 행 수 차이 0, 바뀐 칸 DMF0082 1(UNKNOWN/COND 유지), RAW 원자 855 → 852, color_rules.csv 차이 0. lockfacts_scan L2 93 → 90, switch (sMeasure) 3 → 0. 21:15:42 engine_selfcheck PASS(신규 0). DMF0082 lock_rules.csv :9261 COL(MEASURE)==\"LOC\", :9271, :9276 (COL(MEASURE)==\"MKT_FCST\" || COL(MEASURE)==\"SCM_FCST\" || COL(MEASURE)==\"VMI_In_Req\")",
+    "note": "expr() 에 switch 문자열 case 분기, Resolver.switch_case 추가. 빈 값 초기화(\"\", string.Empty)를 뺀 대입식 1종, ref, out, 여러 줄 아님, origin 이 ToUpper 없는 COL(이름)일 때만 풂. switch (e.Type), default, 대입 2종은 RAW 유지. RAW(bLockFlag), RAW(루프 칸 범위 근사), RAW(list_EDIT_Month_M4.Contains(idx)) 가 남아 DMF0082 편집 기대는 평가 불가(UNKNOWN/COND) 유지. regen-compare 가 52화면 lock_rules.csv, edit_expect*.csv 를 다시 썼고 바뀐 칸은 DMF0082 1개. 결함 번호 T833. 측정 파일 .vibe/orch/_tmp_064324/"
+  },
+  "snap": "prop_20261202064324_SELF"
 }

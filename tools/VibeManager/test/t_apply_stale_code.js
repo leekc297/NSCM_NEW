@@ -33,7 +33,8 @@ const ev = require(path.join(dir, 'orch-events')); const watch = require(path.jo
 const agent = require(path.join(dir, 'orch-agent')); const im = require(path.join(dir, 'orch-improve')); const sc = require(path.join(dir, 'orch-selfcheck'));
 ev.init(vibeDir); watch.init(p, {}); agent.init({ paths: () => p, serverSvc: null, loadQuick: () => [] }); im.init({ notify: () => { }, pumpMs: 3600000 });
 const reloads = [];
-sc.init({ paths: () => p, timer: false, autoSync: false, inventory: false, docStyle: false, incidents: false, busy: () => false, notifyReload: (t, files) => reloads.push({ t, files }) });
+const notes = []; // 개선안 20261201043355_SELF: 자동 반영 알림(문구, 종류, id)
+sc.init({ paths: () => p, timer: false, autoSync: false, inventory: false, docStyle: false, incidents: false, busy: () => false, notifyReload: (t, files) => reloads.push({ t, files }), notify: (t, k, id) => notes.push({ t, k, id }) });
 let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x || ''); if (!c) ok = false; };
 const actF = path.join(vibeDir, 'orch', 'activations.jsonl');
 const addLoad = ms => { fs.mkdirSync(path.dirname(actF), { recursive: true }); fs.appendFileSync(actF, JSON.stringify({ ms, pid: process.pid, extDir: inst, at: new Date(ms).toISOString() }) + NL); };
@@ -86,8 +87,35 @@ const t0 = Date.now() - 3600000; const logRel = 'nscm-be/logs/a.log.bak_20261123
     // (2) 창 로드 뒤 = 진행
     addLoad(Date.now() + 1000);
     chk('(2) 창 로드 뒤 staleApplyCode = []', im.staleApplyCode(delPr).length === 0);
+    // 개선안 20261201051945_SELF_2: 준비 확인을 통과했지만 이번 차례에 고르지 않은 안 = 옛 사유를 '반영 차례 대기'로 바꿈
+    const q1 = im.add({ title: 'a.js 안내 문구 고침', evidence: 'x', targets: ['tools/VibeManager/a.js'], before_after: 'b', sig: 'stale-queue' }, 'review');
+    { const o = im.get(q1.id); o.ms = Date.now() + 100000; o.approvedWait = { by: '사용자', ms: Date.now() + 100000, why: '창 다시 로드 대기(반영 코드 바뀜: 옛 사유)', tries: 1 }; im.save(o); }
     const c2 = calls(); const pid2 = await im.pumpApprovals(); const x3 = im.get(d1.id);
+    const q1w = im.get(q1.id).approvedWait;
+    chk('(5) 고르지 않은 준비된 승인 = why 반영 차례 대기 · tries 2 · 상태 pending', pid2 === d1.id && !!q1w && q1w.why === '반영 차례 대기' && q1w.tries === 2 && im.get(q1.id).status === 'pending', JSON.stringify({ pid2, q1w }));
+    im.reject(q1.id, '시험 정리');
     chk('(2) 창 로드 뒤 다음 차례(승인 대기열)에 반영 시작 · Claude 1회 · 생성물 사본 0개 · 대기 표시 지움', pid2 === d1.id && calls() === c2 + 1 && x3.history.some(h => h.what === '반영 시작') && walk(path.join(snapDir(d1.id), 'files')).length === 0 && !/^창 다시 로드 대기/.test(x3.lastBlock || '') && !x3.reloadAsked && hl(x3) === 1, JSON.stringify({ pid2, calls: calls() - c2, st: x3.status, lb: x3.lastBlock }));
+
+    // 개선안 20261201043355_SELF
+    // (가) '(신규)' 표기 대상은 제목 삭제 판정에서 뺌. 20261130114449_SELF 제목과 대상(앞 5건)
+    const pt = require(path.join(dir, 'orch-proptarget'));
+    const newPr = { title: '개선안에 새 파일과 삭제 대상을 칸으로 저장하고 대상 경로 정리와 새 파일, 삭제 판정을 orch-proptarget.js 한 곳에서 함', targets: ['tools/VibeManager/orch-proptarget.js (신규)', 'tools/VibeManager/test/t_orch_proptarget.js (신규)', 'tools/VibeManager/orch-improve.js', 'tools/VibeManager/orch-selfcheck.js', 'tools/VibeManager/orch-batch.js'] };
+    chk('(가) 20261130114449_SELF 제목 + (신규) 대상 = isDeleteProposal 거짓(종전 글자 판정 pt.isDelete 는 참) · 삭제 칸이 있으면 참', pt.isDelete(newPr) === true && im.isDeleteProposal(newPr) === false && im.isDeleteProposal(Object.assign({}, newPr, { deletes: ['tools/VibeManager/orch-batch.js'] })) === true, JSON.stringify({ old: pt.isDelete(newPr), now: im.isDeleteProposal(newPr) }));
+    // (나) 삭제 안 + 반영 코드 바뀜 + 뒤에 다른 대기 안 = autoApplyNext 1회가 삭제 안을 건너뛰고 다른 안을 고름
+    setMtime('orch-improve.js', Date.now() + 60000);
+    const dl = im.add({ title: 'a.js 파일 삭제', evidence: 'x', targets: ['tools/VibeManager/a.js'], before_after: 'b', sig: 'stale-auto-del' }, 'review');
+    const ot = im.add({ title: 'a.js 주석 고침', evidence: 'x', targets: ['tools/VibeManager/a.js'], before_after: 'b', sig: 'stale-auto-fix' }, 'review');
+    { const o = im.get(ot.id); o.ms = (im.get(dl.id).ms || Date.now()) + 1000; im.save(o); }
+    const eD = sc.autoEligible(im.get(dl.id)); const nf0 = notes.length; const c3 = calls();
+    const ra = await sc.autoApplyNext(true); const xd = im.get(dl.id);
+    chk('(나) 삭제 안 = autoTried 없음 · waitNote 창 다시 로드 대기 · 다른 안이 선택됨', eD.kind === 'code' && im.staleApplyCode(xd).length > 0 && !xd.autoTried && xd.waitNote === '창 다시 로드 대기' && xd.status === 'pending' && ra.id === ot.id && !xd.history.some(h => h.what === '반영 시작'), JSON.stringify({ eD, ra, at: xd.autoTried, wn: xd.waitNote, st: xd.status, calls: calls() - c3 }));
+    // (다) 같은 조건에서 반영 실패(되돌림) 알림 0건
+    const nf = notes.slice(nf0);
+    chk('(다) 알림 종류 apply-failed 0건', nf.filter(n => n.k === 'apply-failed').length === 0 && !nf.some(n => n.id === dl.id), JSON.stringify(nf));
+    // (라) 창 로드 기록 추가 뒤 autoApplyNext 가 그 안을 고름
+    addLoad(Date.now() + 120000);
+    const rb = await sc.autoApplyNext(true); const xd2 = im.get(dl.id);
+    chk('(라) 창 로드 뒤 autoApplyNext 가 삭제 안을 고름 · 창 다시 로드 대기 표시 지움', im.staleApplyCode(xd2).length === 0 && rb.id === dl.id && xd2.waitNote !== '창 다시 로드 대기', JSON.stringify({ rb, wn: xd2.waitNote, st: xd2.status }));
   } catch (e) { chk('예외 없음', false, e && e.stack); }
   try { im.dispose(); } catch { } try { sc.dispose(); } catch { } try { watch.dispose(); } catch { }
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }

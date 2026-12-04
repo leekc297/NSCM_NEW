@@ -1,0 +1,182 @@
+{
+  "bundle": "B3",
+  "made": "2026-12-04 07:21:34",
+  "repo": "C:\\Projects\\NSCM",
+  "source": "changed_files 20261202234727_SELF_2. 반영 전 사본 = git 008e3d077 판(cat-file --filters)",
+  "rule": "sha256 = 파일 바이트 전체. 사본 = backup/<상대 경로>. exists false = 원장 때 없던 파일(되돌리기 때 삭제)",
+  "title": "묶음3 AsisLive",
+  "pre_rev": "008e3d077",
+  "count": 28,
+  "exists": 28,
+  "files": [
+    {
+      "file": "tools/AsisLive/asis_live_cell_facts.py",
+      "exists": true,
+      "sha256": "fc8f7f2b2b3b8f805cd746d29986283e86d87abdaf7209603785c20cd327cda1",
+      "size": 9136
+    },
+    {
+      "file": "tools/AsisLive/asis_live_cond.py",
+      "exists": true,
+      "sha256": "8fbc655b798c1b51989bb74076b7154cec9b05164394a632bec0b7bdd457c548",
+      "size": 13024
+    },
+    {
+      "file": "tools/AsisLive/asis_live_datafind.py",
+      "exists": true,
+      "sha256": "2d92021514f43c9aeb79df2a9a63dcf952b7d009be1b14eb2f6278fddfd5a0ba",
+      "size": 25526
+    },
+    {
+      "file": "tools/AsisLive/asis_live_excel.py",
+      "exists": true,
+      "sha256": "2d6e8779d61f6a3a175d17f80676585936c0e08aec2c87ea643571888de50823",
+      "size": 5138
+    },
+    {
+      "file": "tools/AsisLive/asis_live_msg_cover.py",
+      "exists": true,
+      "sha256": "1d2bf8a6e5904bc42b03a469cb0c12243677801873d91c6282e5405566eacc03",
+      "size": 11981
+    },
+    {
+      "file": "tools/AsisLive/asis_live_overlap.py",
+      "exists": true,
+      "sha256": "2a465c347bd745189962d027ee5e741fabe0aee18acb060bcda4022ebdc18368",
+      "size": 5299
+    },
+    {
+      "file": "tools/AsisLive/asis_live_proof_answers.py",
+      "exists": true,
+      "sha256": "fc2a94eadf1418f3f1808a2a3ab94d903a81d8e33260a46ad129100ef83a3553",
+      "size": 28685
+    },
+    {
+      "file": "tools/AsisLive/asis_live_proof_join.py",
+      "exists": true,
+      "sha256": "727907e993ccebd0b2d83e3347c64aa40637629130c0ce85461df42a62586a8e",
+      "size": 4827
+    },
+    {
+      "file": "tools/AsisLive/asis_live_proof_targets.py",
+      "exists": true,
+      "sha256": "cbdcc1477df67a7ec2620a2b697f6014960379b0a6151543c70853d987130112",
+      "size": 9145
+    },
+    {
+      "file": "tools/AsisLive/asis_live_rule_map.py",
+      "exists": true,
+      "sha256": "20fbdfb40d83af3e35ea9cbcbf0624fcc26fa4bbc88bc4bdc3458b7fcaf2f8d5",
+      "size": 7812
+    },
+    {
+      "file": "tools/AsisLive/asis_live_run.py",
+      "exists": true,
+      "sha256": "f9fd9f24d23e197d0a26f3c299520fedafb49481fd2ca407b58c8ba2ced2cbda",
+      "size": 40338
+    },
+    {
+      "file": "tools/AsisLive/asis_live_save.py",
+      "exists": true,
+      "sha256": "9ccf8ea4372191b5f787eeda36a0be7e6d817f8d572b6ff5e44086597d266e71",
+      "size": 45541
+    },
+    {
+      "file": "tools/AsisLive/asis_live_save_cmp.py",
+      "exists": true,
+      "sha256": "b5660b04fafbb8bd55d1dfbbbedb90ff91270e4f4e5598380f337bcbb19fc47e",
+      "size": 5921
+    },
+    {
+      "file": "tools/AsisLive/asis_live_save_draft.py",
+      "exists": true,
+      "sha256": "77ab052a2474baa1a56692b682f5cb654967314b61b3a4281706a0feffc6cc06",
+      "size": 18784
+    },
+    {
+      "file": "tools/AsisLive/asis_live_scen.py",
+      "exists": true,
+      "sha256": "7d998f9ea63e4648a57d50eb7f1b017131b30c305e3f395d559ed4689f0d5d28",
+      "size": 8103
+    },
+    {
+      "file": "tools/AsisLive/asis_live_scen_cmp.py",
+      "exists": true,
+      "sha256": "aa3f11c2c610d848eecce1e579e38b670f439de9de2d7ef4abbd2b964c3956ab",
+      "size": 20837
+    },
+    {
+      "file": "tools/AsisLive/asis_live_scen_cov.py",
+      "exists": true,
+      "sha256": "33c3dd42859e6a20ac9d84233057f9c48b631d3c359884f55f33e22a7974b684",
+      "size": 6645
+    },
+    {
+      "file": "tools/AsisLive/asis_live_scen_event.py",
+      "exists": true,
+      "sha256": "0cc8c85c4678815774ab3b0a4ac72050e9f7cffd3c617ab7cff75b553f7db47e",
+      "size": 15658
+    },
+    {
+      "file": "tools/AsisLive/asis_live_scen_input.py",
+      "exists": true,
+      "sha256": "106d47585c81adc77bc89626485c7ccdd45cccfdd1659091b7cb6684f87607ce",
+      "size": 17219
+    },
+    {
+      "file": "tools/AsisLive/asis_live_scen_loop.py",
+      "exists": true,
+      "sha256": "98838155ed7944519c1898872355d5c1a43238b4157702e9730441c0faebe67c",
+      "size": 4760
+    },
+    {
+      "file": "tools/AsisLive/asis_live_scen_matrix.py",
+      "exists": true,
+      "sha256": "e1fcba9bec7db97c566ed4605e7d6bb78f1535a0ca4ae45bc23a7900fe3193e1",
+      "size": 5951
+    },
+    {
+      "file": "tools/AsisLive/asis_live_scen_spec.py",
+      "exists": true,
+      "sha256": "772da3c3bf89e9baebe291f7d095d73d8173edfcfeda317c2739a7035618b77e",
+      "size": 19418
+    },
+    {
+      "file": "tools/AsisLive/asis_live_scen_src.py",
+      "exists": true,
+      "sha256": "290ffdddc33c759f2127f655405f35febe15d4fbc899e45a0a11877fe2b93e2a",
+      "size": 19320
+    },
+    {
+      "file": "tools/AsisLive/asis_live_scen_unreached.py",
+      "exists": true,
+      "sha256": "ee356955b70a7d4c8474aed636d070dfb7c6a2cc0022b48a3b86bd2ad1fe81c9",
+      "size": 8434
+    },
+    {
+      "file": "tools/AsisLive/asis_live_scen_values.py",
+      "exists": true,
+      "sha256": "730e6def4a56f1d08e850159f46e29a62e76578001d4463e518417fba0e877e2",
+      "size": 17897
+    },
+    {
+      "file": "tools/AsisLive/asis_live_screen.py",
+      "exists": true,
+      "sha256": "ed5ad056a82f1b89c9b10a25f36b46eb64443a218b3c588fefce50388423ed29",
+      "size": 28161
+    },
+    {
+      "file": "tools/AsisLive/asis_live_sheet_nav.py",
+      "exists": true,
+      "sha256": "bf11847b8441bc39a4b8877e28075418fa686adba1de1a625b3fa3cbe5c72519",
+      "size": 12612
+    },
+    {
+      "file": "tools/AsisLive/asis_view.py",
+      "exists": true,
+      "sha256": "a211dfc9a629783dc00e60e748dde2477c66f936e262b8343c0260b1651689c0",
+      "size": 24183
+    }
+  ],
+  "excluded": []
+}

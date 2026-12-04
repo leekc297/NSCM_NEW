@@ -135,6 +135,56 @@ def reset_rows(rows, base):
     return n
 
 
+def _norm(s):
+    return ' '.join((s or '').split())
+
+
+def reapply_rows(ledger, recs, base):
+    """2026-12-03 VMO 20261202043219_VISION: judge 가 되돌린 권장안 적용 행을 다시 적용. 순수 함수(파일 안 씀)
+       대상 = ai_recommend.csv status applied 행 중 원장 지금 ERROR · 권장안 표식 없음 · 적용 직전 값(base)이 있고 실측 근거가 그 값과 같은 행
+       실측 근거가 달라진 행 = ERROR 그대로(퇴행으로 보고) · base 없는 행 · 이미 판정이 바뀐 행(PASS 등) = 적용 안 함
+       반환 (다시 적용 수, {'reapplied': [...], 'changed': [...], 'nobase': [...], 'skipped': [...]})"""
+    by = {r['row_id']: r for r in ledger}; out = {'reapplied': [], 'changed': [], 'nobase': [], 'skipped': []}; items = []
+    for x in recs:
+        if (x.get('status') or '') != 'applied':
+            continue
+        rid = x.get('row_id') or ''; r = by.get(rid)
+        if r is None or (r.get('result') or '') != 'ERROR' or (r.get('tobe_ref') or '') == REF:
+            out['skipped'].append(rid); continue
+        b = base.get(rid)
+        if not b:
+            out['nobase'].append(rid); continue
+        if _norm(r.get('evidence')) != _norm(b.get('evidence')):
+            out['changed'].append(rid); continue
+        items.append(dict(x, status='applied')); out['reapplied'].append(rid)
+    n, _ = apply_ledger(ledger, items)
+    return n, out
+
+
+def reapply(mid, say=print, vd=None):
+    """row_run.fold 끝에서 부른다(퇴행 확인 regress 도 fold 를 거침). 원장을 다시 쓰는 것은 다시 적용한 행이 있을 때만. 반환 = reapply_rows 의 out"""
+    vd = vd or os.path.join(ROOT, 'Doc', 'verify', mid); lp = os.path.join(vd, 'verify_ledger.csv')
+    recs = read_csv(os.path.join(vd, 'ai_recommend.csv'))
+    if not recs or not os.path.exists(lp):
+        return {'reapplied': [], 'changed': [], 'nobase': [], 'skipped': []}
+    try:
+        base = json.load(open(os.path.join(vd, 'ai_recommend_base.json'), encoding='utf-8'))
+    except (OSError, ValueError):
+        base = {}
+    with open(lp, encoding='utf-8-sig', newline='') as fh:
+        rd = csv.DictReader(fh); fields = rd.fieldnames; ledger = list(rd)
+    n, out = reapply_rows(ledger, recs, base)
+    if n:
+        def _w():
+            with open(lp, 'w', encoding='utf-8-sig', newline='') as fh:
+                w = csv.DictWriter(fh, fieldnames=fields, extrasaction='ignore'); w.writeheader(); w.writerows(ledger)
+        write_retry(lp, _w)
+    if any(out.values()):
+        say(f"[권장안 다시 적용] {mid}: 다시 적용 {len(out['reapplied'])} · 실측 근거가 달라져 ERROR 유지 {len(out['changed'])}"
+            + (f"({', '.join(out['changed'][:8])})" if out['changed'] else '') + f" · 적용 직전 값 없음 {len(out['nobase'])} · 판정이 바뀌어 대상 아님 {len(out['skipped'])}", flush=True)
+    return out
+
+
 def apply_in_triage(mid, tri, say=print):
     """unverified_resolve.py 가 분류 직후 부른다: 메모리의 분류 목록(tri)에 권장안을 적용하고 원장·기록 파일을 쓴다.
        적용한 행은 tri 에서 빼고(더는 미검증 아님), 검사기 보완으로 되돌릴 행은 담당을 '엔진'으로 바꾼다. 반환 = {'applied', 'engine', 'kept', 'user'}"""
@@ -256,6 +306,12 @@ def selftest():
     chk('되돌리기: 기계 판정 복원', k == 2 and r1['result'] == 'ERROR' and r1['evidence'] == '실측 1' and r1['tobe_ref'] == '' and '원판정' not in r1['note'])
     led[5].update({'result': '판정필요', 'tobe_ref': REF, 'evidence': TAG + ' 권장 판정필요 — x — 실측: 실측 6', 'note': '원판정:ERROR(AI 권장안)'})
     reset_rows(led, {}); chk('기준 파일이 없어도 되돌림', led[5]['result'] == 'ERROR' and led[5]['evidence'] == '실측 6')
+    # 2026-12-03 VMO 20261202043219_VISION 되돌린 권장안 다시 적용
+    k2, o2 = reapply_rows(led, items, base)
+    chk('다시 적용: 실측 근거 같음 = 판정필요로 다시', k2 == 2 and r1['result'] == '판정필요' and r1['tobe_ref'] == REF and r1['evidence'].endswith('— 실측: 실측 1') and set(o2['reapplied']) == {'R1', 'R6'})
+    reset_rows(led, base); r1['evidence'] = '실측 1 바뀜'
+    k3, o3 = reapply_rows(led, items, base)
+    chk('다시 적용: 실측 근거 다름 = ERROR 유지', r1['result'] == 'ERROR' and 'R1' in o3['changed'] and 'R1' not in o3['reapplied'])
     print('SELFTEST ' + ('OK' if ok else 'FAIL')); return 0 if ok else 1
 
 

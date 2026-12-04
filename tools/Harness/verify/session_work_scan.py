@@ -112,7 +112,7 @@ def user_text(c):
     return '' if not t or RX_SKIP_ASK.match(t) else t
 
 
-REC_V = 4  # 상태 판 번호. 2 = tool_result 의 'OK done' 도 읽음(VMO 20261130092536_SELF) · 3 = 'OK claim', 'OK release' 도 읽음(VMO 20261130224534_SELF) · 4 = 명령 편집, 워크벤치 세션(VMO 20261130183519_SELF_2). 판이 다른 옛 상태는 처음부터 다시 읽음
+REC_V = 6  # 상태 판 번호. 2 = tool_result 의 'OK done' 도 읽음(VMO 20261130092536_SELF) · 3 = 'OK claim', 'OK release' 도 읽음(VMO 20261130224534_SELF) · 4 = 명령 편집, 워크벤치 세션(VMO 20261130183519_SELF_2) · 5 = 사전의 풀지 못한 키, split, * 인자 펼치기(VMO 20261203080605_SELF) · 6 = write_text, write_bytes, appendFileSync, Set-Content, Out-File, WriteAllText(VMO 20261201130154_SELF). 판이 다른 옛 상태는 처음부터 다시 읽음
 
 
 def new_rec(sid):
@@ -354,12 +354,31 @@ VMO_HEAD = 'vm-orchestra.md 의 지킬 것을 따른다'
 
 
 # ── 명령과 패치 스크립트의 쓰기 대상(VMO 20261130183519_SELF_2)
-# 쓰기 대상 = open(…, 'w' 계열), writeFileSync, sed -i, cp 와 mv 의 끝 인자, > 와 >>. 경로는 글자 그대로의 대입, 함수 인자, 목록 반복, 줄의 cwd, 명령 안 cd 로만 푼다.
+# 쓰기 대상 = open(…, 'w' 계열), Path.write_text, write_bytes, writeFileSync, appendFileSync, sed -i, cp 와 mv 의 끝 인자, > 와 >>, Set-Content, Out-File, [IO.File]::WriteAllText(VMO 20261201130154_SELF). 경로는 글자 그대로의 대입, 함수 인자, 목록 반복, 줄의 cwd, 명령 안 cd 로만 푼다.
 # 저장소에 있는 파일일 때만 세고, 풀지 못한 쓰기는 호출마다 1건(unresolved_cmds). heredoc 본문은 파이썬, node 로 넘기거나 저장소 밖 .py .js .sh .ps1 로 쓸 때만 코드로 보고 나머지는 글로 본다
 RX_CE_SKIP = re.compile(r'\.bak(?:_|$)|/__pycache__/|\.tmp$', re.I)
 RX_CE_SCRIPT = re.compile(r'\.(py|js|cjs|mjs|sh|ps1)$', re.I)
-RX_CE_HINT = re.compile(r'>|\bsed\b|\bcp\b|\bmv\b|\bopen\(|writeFileSync|\bcopy-item\b|\bmove-item\b', re.I)
+RX_CE_HINT = re.compile(r'>|\bsed\b|\bcp\b|\bmv\b|\bopen\(|writeFileSync|appendFileSync|write_text|write_bytes|\bset-content\b|\bout-file\b|writealltext|\bcopy-item\b|\bmove-item\b', re.I)
+RX_CE_JSW = r'\b(?:writeFileSync|appendFileSync)\s*\('  # JS 쓰기 호출
+CE_PS_PATH = ('-path', '-literalpath', '-filepath', '-lp', '-pspath')  # Set-Content, Out-File 경로 인자 이름
+CE_PS_SW = ('-nonewline', '-force', '-append', '-noclobber', '-whatif', '-confirm', '-passthru', '-asbytestream')  # 값 없는 스위치
 CE_STEPS, CE_DEPTH = 20000, 6  # 파이썬 풀이 단계, 함수 깊이 상한
+
+
+class _CeUnk:
+    """사전의 풀지 못한 키 1개(VMO 20261203080605_SELF). 반복, keys, sorted 에서는 None 으로 나옴"""
+    __slots__ = ()
+
+    def __repr__(self):
+        return '<모르는 키>'
+
+
+CE_UNK = _CeUnk()
+
+
+def ce_keys(d):
+    """사전 키 목록. 모르는 키는 None 으로 바꿔 끝에 둠"""
+    return [k for k in d if k is not CE_UNK] + ([None] if CE_UNK in d else [])
 
 
 def ce_abs(p, cwd):
@@ -433,13 +452,13 @@ class CePy:
                 self.bind(x, y, env)
         elif isinstance(t, ast.Subscript):
             d, k = self.ev(t.value, env, 0), self.ev(t.slice, env, 0)
-            if isinstance(d, dict) and isinstance(k, str):
-                d[k] = v
+            if isinstance(d, dict):
+                d[k if isinstance(k, str) else CE_UNK] = v  # 풀지 못한 키도 모르는 키 1개로 남김(쓰기 반복에서 빠지지 않게)
         elif isinstance(t, ast.Starred):
             self.bind(t.value, None, env)
 
     def items(self, v):
-        return list(v) if isinstance(v, (list, dict)) else [None]
+        return ce_keys(v) if isinstance(v, dict) else list(v) if isinstance(v, list) else [None]
 
     def body(self, stmts, env, dp):
         for s in stmts:
@@ -504,6 +523,8 @@ class CePy:
                 kv, vv = (self.ev(k, env, dp) if k is not None else None), self.ev(v, env, dp)
                 if isinstance(kv, str):
                     d[kv] = vv
+                elif k is not None:  # 풀지 못한 키 = 모르는 키 1개. {**x} 는 종전대로 합치지 않음
+                    d[CE_UNK] = vv
             return d
         if isinstance(e, ast.JoinedStr):
             ps = [self.ev(x.value if isinstance(x, ast.FormattedValue) else x, env, dp) for x in e.values]
@@ -539,7 +560,13 @@ class CePy:
         nm = f.id if isinstance(f, ast.Name) else f.attr if isinstance(f, ast.Attribute) else ''
         own = f.value.id if isinstance(f, ast.Attribute) and isinstance(f.value, ast.Name) else ''
         base = self.ev(f.value, env, dp) if isinstance(f, ast.Attribute) else None
-        args = [self.ev(a.value if isinstance(a, ast.Starred) else a, env, dp) for a in e.args]
+        args = []
+        for a in e.args:  # *목록 인자는 펼침. 목록이 아니면 종전대로 1개
+            v = self.ev(a.value if isinstance(a, ast.Starred) else a, env, dp)
+            if isinstance(a, ast.Starred) and isinstance(v, list):
+                args.extend(v)
+            else:
+                args.append(v)
         kw = {k.arg: self.ev(k.value, env, dp) for k in e.keywords if k.arg}
         if isinstance(f, ast.Name) and nm in self.fn:
             return self.user(self.fn[nm], args, kw, dp)
@@ -550,6 +577,10 @@ class CePy:
                 if isinstance(tgt, str) or not (e.args and '.bak' in ast.unparse(e.args[0])):
                     self.out.add(tgt, self.cwd)
             return None
+        if nm in ('write_text', 'write_bytes') and isinstance(f, ast.Attribute):  # Path(…).write_text(…) = base 가 경로 글
+            if isinstance(base, str) or '.bak' not in ast.unparse(f.value):
+                self.out.add(base, self.cwd)
+            return None
         if own in ('os', 'shutil') and nm in ('replace', 'rename', 'move') and len(args) > 1:  # 임시 파일에 쓰고 이름을 바꾸는 꼴
             a = ce_abs(args[0], self.cwd) if isinstance(args[0], str) else None
             if a in self.out.files:
@@ -558,9 +589,14 @@ class CePy:
         if nm == 'join' and isinstance(f, ast.Attribute) and isinstance(f.value, ast.Attribute) and f.value.attr == 'path':
             return os.path.join(*args).replace('\\', '/') if args and all(isinstance(a, str) for a in args) else None
         if nm in ('abspath', 'normpath', 'realpath', 'expanduser', 'Path', 'str', 'sorted', 'list', 'tuple', 'set', 'reversed') and len(args) == 1:
-            return (sorted(args[0]) if isinstance(args[0], dict) else args[0])
+            if isinstance(args[0], dict):
+                ks = ce_keys(args[0])
+                return sorted(k for k in ks if k is not None) + [None] * (len(ks) - len([k for k in ks if k is not None]))
+            return args[0]
         if isinstance(base, dict) and nm in ('items', 'keys', 'values'):
-            return [[k, v] for k, v in base.items()] if nm == 'items' else list(base) if nm == 'keys' else list(base.values())
+            return [[None if k is CE_UNK else k, v] for k, v in base.items()] if nm == 'items' else ce_keys(base) if nm == 'keys' else list(base.values())
+        if isinstance(base, str) and nm == 'split' and len(args) == 1 and isinstance(args[0], str) and args[0] and not kw:  # 글자 값.split(글자)
+            return base.split(args[0])
         if isinstance(base, list) and nm == 'append' and len(args) == 1:
             base.append(args[0])
         return None
@@ -629,8 +665,8 @@ def ce_js_split(s, sep):
 
 
 def ce_js(text, cwd, out):
-    """JS 글의 writeFileSync 대상"""
-    if 'writeFileSync' not in text:
+    """JS 글의 writeFileSync, appendFileSync 대상"""
+    if 'writeFileSync' not in text and 'appendFileSync' not in text:
         return
     mask = ce_js_mask(text)
 
@@ -657,7 +693,7 @@ def ce_js(text, cwd, out):
             return ev(re.split(r'[;\n]', ce_js_split(text[d[-1].end():d[-1].end() + 600].lstrip(), ',')[0])[0], d[-1].start(), dp + 1) if d else None
         return None
 
-    for m in re.finditer(r'\bwriteFileSync\s*\(', mask):
+    for m in re.finditer(RX_CE_JSW, mask):
         x = ce_js_split(text[m.end():m.end() + 2000], ',')[0].strip()
         v = ev(x, m.start())
         if v is not None:
@@ -987,14 +1023,58 @@ def ce_shell(text, cwd, out, ps, dp=0):
             a = [x for x in ar if not raw(x).startswith('-')]
             if len(a) > 1:
                 copy_to(a[:-1], a[-1])
+        elif nm in ('set-content', 'out-file'):  # 경로 = -Path 류 이름 인자, 없으면 첫 위치 인자
+            k, pos = 0, None
+            while k < len(ar):
+                t = raw(ar[k]).lower()
+                if t in CE_PS_PATH:
+                    if k + 1 < len(ar):
+                        target(ar[k + 1])
+                    else:
+                        out.unres = True
+                    return None
+                if t.startswith('-') and len(t) > 1:
+                    if ':' in t and t.split(':')[0] in CE_PS_PATH:  # -Path:x 꼴은 풀지 않음
+                        out.unres = True
+                        return None
+                    k += 1 if ':' in t or t in CE_PS_SW else 2
+                    continue
+                if pos is None:
+                    pos = ar[k]
+                k += 1
+            if pos is not None:
+                target(pos)
+            else:
+                out.unres = True
         elif len(words) == 1 and '\n' in raw(words[0]):  # 파워셸 여러 줄 글 | python -
             return raw(words[0])
         return None
 
-    words, redirs, heres, want = [], [], [], ''
+    words, redirs, heres, want, wat = [], [], [], '', False
+
+    def first_arg(w):
+        """[IO.File]::WriteAllText(첫 인자, …) 의 첫 인자 = 첫 쉼표 앞 조각"""
+        o = []
+        for k, t in w:
+            if k == 'lit' and ',' in t:
+                h = t.split(',', 1)[0]
+                return o + ([(k, h)] if h else [])
+            o.append((k, t))
+        return o
 
     def fire(op):
-        nonlocal words, redirs, heres, carry, want
+        nonlocal words, redirs, heres, carry, want, wat
+        if wat:  # WriteAllText( 다음 글 = 인자. 괄호가 겹치면 풀지 않음
+            wat = False
+            a = first_arg(words[0]) if words else []
+            if a:
+                target(a)
+            else:
+                out.unres = True
+            words, redirs, heres, want = [], [], [], ''
+            return
+        if ps and op == '(' and words and raw(words[-1]).lower().endswith('::writealltext'):
+            wat = True
         if words or redirs:
             r = simple(words, redirs, heres, carry)
             carry = r if op == '|' else None
@@ -1725,6 +1805,32 @@ def selftest():
         rs_ = dict(new_rec('s'), entry='sdk-cli')
         feed(rs_, use('Bash', {'command': f"sed -i 's/a/b/' {jb}"}))
         chk('명령 편집 ⑬ 자동 호출(sdk-cli) 명령은 풀지 않음', rs_['edlog'] == [] and rs_['unres'] == [])
+        # VMO 20261203080605_SELF: os.path.join(R, *f.split('/')) 키로 모아 items() 로 쓰기. 풀지 못한 키는 모르는 키 1개로 남아 풀지 못한 쓰기 1
+        pk = "import os, sys\nE = {{'jobs.js': 1, 'test/t_jobs_focus.js': 2}}\nout = {{}}\nfor f, L in E.items():\n    p = os.path.join(R, *f.split('/')); out[p] = 'x'\nfor p, s in sorted(out.items()):\n    open(p, 'w').write(s)\n"
+        chk('명령 편집 ⑭ join(R, *f.split) 키 사전 쓰기: R 글자 = 2파일, R=sys.argv[1] = 편집 0, 풀지 못한 쓰기 1, 키 모르는 사전 리터럴도 1',
+            wr(f"R = r'{V[:-1]}'\n" + pk.format()) == (['jobs.js', 'test/t_jobs_focus.js'], 0) and wr("import sys\nR = sys.argv[1]\n" + pk.format()) == ([], 1)
+            and wr("import sys\nd = {sys.argv[1]: 'x', 'k': 'y'}\nfor p in sorted(d):\n    open(p, 'w').write(d.get('k'))\nprint(d['k'], {**d})\n") == ([], 1))
+        # VMO 20261201130154_SELF: 쓰기 6종도 같은 경로 풀이로 셈. 6종마다 1항목(풀린 경로 = 1회, 읽기만 = 0회, 풀지 못한 경로 = 풀지 못한 쓰기 1)
+        ps_ = lambda t: got('PowerShell', {'command': t})
+        chk('명령 편집 ⑮ Path.write_text: 변수 경로 = 1회, read_text = 0회, 모르는 경로 = 풀지 못한 쓰기 1',
+            wr(f"from pathlib import Path\np = Path('{V}jobs.js')\ns = p.read_text(encoding='utf-8')\np.write_text(s.replace('a', 'b'), encoding='utf-8')\n") == (['jobs.js'], 0)
+            and sh(f"cd tools/VibeManager && python -c \"from pathlib import Path; print(Path('jobs.js').read_text())\"") == ([], 0)
+            and wr("import sys\nfrom pathlib import Path\nPath(sys.argv[1]).write_text('x')\n") == ([], 1))
+        chk('명령 편집 ⑯ write_bytes: Path / 이음 경로 = 1회, .bak 경로 = 0회',
+            wr(f"from pathlib import Path\nB = Path('{V}')\n(B / 'history.js').write_bytes(b'')\nPath('{V}jobs.js.bak_x').write_bytes(b'')\n") == (['history.js'], 0))
+        chk('명령 편집 ⑰ node appendFileSync: 대입 경로 = 1회, writeFileSync 와 함께 = 2파일',
+            wr(f"const fs=require('fs');const p='{V}CHANGELOG.md';fs.appendFileSync(p, 'x\\n')", 'a.js') == (['CHANGELOG.md'], 0)
+            and sh(f"node -e \"const fs=require('fs');fs.appendFileSync('{V}jobs.js','x');fs.writeFileSync('{V}history.js','y')\"") == (['history.js', 'jobs.js'], 0))
+        chk('명령 편집 ⑱ Set-Content: -Path, 위치 인자, -Value 앞, 변수 = 1회씩 · Get-Content 만 = 0회 · 모르는 변수 = 풀지 못한 쓰기 1',
+            [ps_(t) for t in ('Set-Content -Path tools\\VibeManager\\jobs.js -Value $s -Encoding UTF8 -NoNewline', 'Set-Content tools/VibeManager/jobs.js "x"',
+                               "Set-Content -Value 'x' -Encoding utf8 tools\\VibeManager\\jobs.js", '$f = "tools\\VibeManager\\jobs.js"; (Get-Content $f) -replace "a","b" | Set-Content $f',
+                               'Get-Content tools\\VibeManager\\jobs.js', 'Set-Content $env:OUTX "x"')] == [(['jobs.js'], 0)] * 4 + [([], 0), ([], 1)])
+        chk('명령 편집 ⑲ Out-File: -FilePath, 위치 인자, -Append 스위치 = 1회씩 · 임시 폴더 = 0회',
+            [ps_(t) for t in ('"x" | Out-File -FilePath tools\\VibeManager\\history.js -Encoding utf8', '"x" | Out-File -Append tools\\VibeManager\\history.js',
+                               '"x" | Out-File "$env:TEMP\\h.txt"')] == [(['history.js'], 0)] * 2 + [([], 0)])
+        chk('명령 편집 ⑳ [IO.File]::WriteAllText: 글자 경로, 변수 경로 = 1회 · 괄호 겹친 인자 = 풀지 못한 쓰기 1 · ReadAllText = 0회',
+            [ps_(t) for t in ("[System.IO.File]::WriteAllText('tools\\VibeManager\\jobs.js', $s, [Text.Encoding]::UTF8)", '$p = "tools/VibeManager/jobs.js"; $t = [IO.File]::ReadAllText($p); [IO.File]::WriteAllText($p, $t)',
+                               "[IO.File]::WriteAllText((Join-Path $pwd 'x.js'), 'y')", "$t = [IO.File]::ReadAllText('tools\\VibeManager\\jobs.js')")] == [(['jobs.js'], 0)] * 2 + [([], 1), ([], 0)])
         # 워크벤치 사람 입력(runs.log)과 짝이 맞는 sdk-cli 세션
         _kw = (RUNS_LOG, _WB)
         RUNS_LOG, _WB = os.path.join(pdir, 'runs.log'), None

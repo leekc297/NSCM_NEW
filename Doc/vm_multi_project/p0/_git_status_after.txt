@@ -24,7 +24,7 @@
 ## p0 밖 3
 +  M tools/VibeManager/user_checks.json  | 이 BATCH JOB 산출 아님. git diff 11줄 추가, 끝 행 U40(12-02 11:37 사용자 지적). VMO 사용자 지적 기록
 +  M tools/VibeManager/user_rules.json  | 이 BATCH JOB 산출 아님. git diff 30줄 추가, 끝 행 R340(12-02 11:37 사용자 지시). VMO 사용자 지시 규칙화 기록
-+ ?? Doc/_doc_style/samwon_tool_review.md.style.csv  | 이 BATCH JOB 산출. 항목 16(20261202115704_SELF) 문장 규칙 검사 결과 파일, 12:29:57 생성
++ ?? Doc/vm_multi_project/p0/_doc_style/samwon_tool_review.md.style.csv  | 이 BATCH JOB 산출. 항목 16(20261202115704_SELF) 문장 규칙 검사 결과 파일, 12:29:57 생성, 12-03 07:55 p0 폴더로 이동
 
 ## 끝 git status 전체
  M .vibe/orch/activations.jsonl
@@ -351,7 +351,7 @@
 ?? .vibe/tmp/p8_selftest.out
 ?? .vibe/tmp/ra_after_065648.txt
 ?? .vibe/tmp/ra_before_065648.txt
-?? Doc/_doc_style/samwon_tool_review.md.style.csv
+?? Doc/vm_multi_project/p0/_doc_style/samwon_tool_review.md.style.csv  (12-03 07:55 p0 폴더로 이동)
 ?? Doc/asislive/_cmd_event_000459/
 ?? Doc/asislive/_cmd_event_001520/
 ?? Doc/asislive/_cmd_event_004754/

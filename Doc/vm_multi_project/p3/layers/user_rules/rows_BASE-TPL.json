@@ -65,7 +65,7 @@
     {
       "key": "R134",
       "ord": 1340,
-      "text": "{\n   \"id\": \"R134\",\n   \"at\": \"2026-11-19 18:46\",\n   \"quote\": \"DMF0042 관련해서 작업을 시킨적이 없는데 왜 이 작업이 기동되었는지 문의하는 거에요\",\n   \"rule\": \"VMO 는 사용자가 실행하지 않았거나 앞 실행이 남긴 프로세스의 대기, 잠금을 진행 중 작업으로 보고하지 않고 출처(작업 ID, PID)를 확인해 고아면 정리 대상으로 표시함\",\n   \"category\": \"flow\",\n   \"scope\": \"orch-watch.js 대기 감시, orch-improve.js 집계, job-runner.js 다시 로드 처리\",\n   \"check\": \"orch-watch.js 에서 wait.start 를 열린 대기로 넣는 곳이 job 기록과 PID 생존을 대조하는지 확인함\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\"\n  }"
+      "text": "{\n   \"id\": \"R134\",\n   \"at\": \"2026-11-19 18:46\",\n   \"quote\": \"DMF0042 관련해서 작업을 시킨적이 없는데 왜 이 작업이 기동되었는지 문의하는 거에요\",\n   \"rule\": \"VMO 는 사용자가 실행하지 않았거나 앞 실행이 남긴 프로세스의 대기, 잠금을 진행 중 작업으로 보고하지 않고 출처(작업 ID, PID)를 확인해 고아면 정리 대상으로 표시함\",\n   \"category\": \"flow\",\n   \"scope\": \"orch-watch.js 대기 감시, orch-improve.js 집계, job-runner.js 다시 로드 처리\",\n   \"check\": \"orch-watch.js 에서 wait.start 를 열린 대기로 넣는 곳이 job 기록과 PID 생존을 대조하는지 확인함\",\n   \"fixedIn\": \"Claude Code 2026-12-03T08:59 tools/VibeManager/orch-state.js, orch-state.js / Claude Code 2026-12-03T09:45 orch-state.js\",\n   \"status\": \"active\",\n   \"also\": [\n    \"2026-12-03T08:52:56+09:00 VMW 가 실행되고 CHECKLIST 작업이 진행중인것 같아요.. 누가 왜 실행한건지 확인해주세요.\",\n    \"2026-12-03T08:59:51+09:00 VMO 에 첨부와 같이 VMW 와 2개 UI의 CHECKLIST 작업이 보입니다.\",\n    \"2026-12-03T09:45:06+09:00 VMO 에 다시 VMW 와 2개 UI 에 대한 CHECKLIST 작업이 보입니다. 원인을 찾아서 근본적인 해결을 해주세요.\",\n    \"2026-12-03T09:45:36+09:00 방금 보였다가 사라졌습니다.\"\n   ]\n  }"
     },
     {
       "key": "R169",

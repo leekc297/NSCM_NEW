@@ -1,0 +1,53 @@
+{
+ "compile_err": [],
+ "root": {
+  "asis_live_batch": null,
+  "asis_live_cell_facts": "C:\\Projects\\NSCM",
+  "asis_live_cond": "C:\\Projects\\NSCM",
+  "asis_live_datafind": "C:\\Projects\\NSCM",
+  "asis_live_excel": "C:\\Projects\\NSCM",
+  "asis_live_fill": null,
+  "asis_live_msg_cover": "C:\\Projects\\NSCM",
+  "asis_live_overlap": "C:\\Projects\\NSCM",
+  "asis_live_proof_answers": "C:\\Projects\\NSCM",
+  "asis_live_proof_join": "C:\\Projects\\NSCM",
+  "asis_live_proof_targets": "C:\\Projects\\NSCM",
+  "asis_live_rule_map": "C:\\Projects\\NSCM",
+  "asis_live_run": "C:\\Projects\\NSCM",
+  "asis_live_save": "C:\\Projects\\NSCM",
+  "asis_live_save_cmp": "C:\\Projects\\NSCM",
+  "asis_live_save_draft": "C:\\Projects\\NSCM",
+  "asis_live_scen": "C:\\Projects\\NSCM",
+  "asis_live_scen_cmp": "C:\\Projects\\NSCM",
+  "asis_live_scen_cov": "C:\\Projects\\NSCM",
+  "asis_live_scen_event": "C:\\Projects\\NSCM",
+  "asis_live_scen_input": "C:\\Projects\\NSCM",
+  "asis_live_scen_loop": "C:\\Projects\\NSCM",
+  "asis_live_scen_matrix": "C:\\Projects\\NSCM",
+  "asis_live_scen_run": null,
+  "asis_live_scen_spec": "C:\\Projects\\NSCM",
+  "asis_live_scen_src": "C:\\Projects\\NSCM",
+  "asis_live_scen_unreached": "C:\\Projects\\NSCM",
+  "asis_live_scen_values": "C:\\Projects\\NSCM",
+  "asis_live_screen": "C:\\Projects\\NSCM",
+  "asis_live_sheet_nav": "C:\\Projects\\NSCM",
+  "asis_view": "C:\\Projects\\NSCM",
+  "backfill_calls": null,
+  "probe": null
+ },
+ "root_diff": [],
+ "import_err": {},
+ "compile_total": 34,
+ "values": {
+  "live_user": "jaeuk.shin",
+  "view_mode": "capture",
+  "keep_runs": 5
+ },
+ "view_selftest_rc": 0,
+ "view_selftest_tail": [
+  "  [OK] 화면 밖 좌표 > 0",
+  "  [OK] 프로세스 살아 있음",
+  "SELFTEST OK"
+ ],
+ "old_root": "C:\\Projects\\NSCM"
+}

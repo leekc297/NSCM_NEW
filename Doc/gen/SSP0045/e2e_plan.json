@@ -1,0 +1,603 @@
+{
+  "menuId": "SSP0045",
+  "page": "ShipmentRequestSemi",
+  "feature": "shipping",
+  "routePath": "shipping/shipment-request-semi",
+  "asisName": "ShipmentRequest",
+  "fields": [
+    {
+      "key": "divisionId",
+      "label": "Div",
+      "lbl": "LBL00001",
+      "kind": "single",
+      "component": "DivisionField",
+      "comboId": "MyDivision",
+      "popup": false,
+      "asis": "cboDivision"
+    },
+    {
+      "key": "bizType",
+      "label": "Operation group",
+      "lbl": "LBL00027",
+      "kind": "single",
+      "component": "BizTypeField",
+      "comboId": "BizTypeByDivision",
+      "popup": false,
+      "asis": "cboBizType"
+    },
+    {
+      "key": "fromSiteIds",
+      "label": "From Site",
+      "lbl": "LBL00022",
+      "kind": "multi",
+      "component": "CustomDropdown",
+      "comboId": "",
+      "popup": false,
+      "asis": "clbFromSite"
+    },
+    {
+      "key": "itemId",
+      "label": "Model/Nickname",
+      "lbl": "LBL00618",
+      "kind": "single",
+      "component": "InputField",
+      "comboId": "",
+      "popup": false,
+      "asis": "txtItem_Id"
+    },
+    {
+      "key": "bucketType",
+      "label": "Bucket",
+      "lbl": "LBL00710",
+      "kind": "single",
+      "component": "BucketField",
+      "comboId": "BucketType",
+      "popup": false,
+      "asis": "cboBucketType"
+    },
+    {
+      "key": "period",
+      "label": "Period",
+      "lbl": "LBL00013",
+      "kind": "period",
+      "component": "PeriodField",
+      "comboId": "",
+      "popup": false,
+      "asis": "drpPeriod"
+    },
+    {
+      "key": "sumYn",
+      "label": "Sum",
+      "lbl": "LBL00687",
+      "kind": "check",
+      "component": "Checkbox",
+      "comboId": "",
+      "popup": false,
+      "asis": "chkSum"
+    }
+  ],
+  "buttons": [
+    {
+      "key": "button1",
+      "label": "Button1",
+      "lbl": "",
+      "kind": "n/a",
+      "tobe": "",
+      "asis": "usrButton1"
+    },
+    {
+      "key": "itemId",
+      "label": "Item Id",
+      "lbl": "LBL01142",
+      "kind": "n/a",
+      "tobe": "",
+      "asis": "btnItem_Id"
+    }
+  ],
+  "sheets": [
+    {
+      "name": "Shipment Request",
+      "key": "SHIPMENT_REQUEST",
+      "popup": false,
+      "rule": "META+코드연결",
+      "columns": [
+        "BOD_FROM_YYYYMMDD",
+        "BOD_ID",
+        "BOD_TO_YYYYMMDD",
+        "DIVISION_ID",
+        "FCST_TYPE",
+        "FROM_SITE",
+        "FROZEN_YYYYMMDD",
+        "INCOTERMS",
+        "ITEM_ID",
+        "LAST_UPDATED_BY",
+        "LT_DAY",
+        "MEASURE",
+        "MEASURE_COLOR",
+        "MEASURE_LABEL",
+        "NICK_NAME",
+        "PROJECT_CODE",
+        "TO_SITE",
+        "TR_MODE"
+      ],
+      "labels": [
+        "BOD_FROM_YYYYMMDD",
+        "BOD_ID",
+        "BOD_TO_YYYYMMDD",
+        "Division*",
+        "FCST Type",
+        "From Site*",
+        "FROZEN_YYYYMMDD",
+        "Incoterms*",
+        "Model*",
+        "Requestor",
+        "L/T(Day)",
+        "Measure*",
+        "MEASURE_COLOR",
+        "Measure",
+        "Nick Name",
+        "Project Code",
+        "To Site*",
+        "Trans Mode*"
+      ],
+      "divisionCols": [
+        "40",
+        "81",
+        "82",
+        "81_HD",
+        "81_HG",
+        "81_HM",
+        "81_ST",
+        "81_UC",
+        "EE",
+        "EE_HD",
+        "EE_HG",
+        "EE_HM",
+        "EE_ST",
+        "EE_UC"
+      ]
+    }
+  ],
+  "procs": [
+    {
+      "sp": "",
+      "sheet": "Shipment Request",
+      "btn": "ACTION",
+      "status": "BIZ_MATCH",
+      "candidate": "PKG_SSP0045.P_",
+      "entries": []
+    },
+    {
+      "sp": "DM0003_GET_BUCKET_TYPE_CODE",
+      "sheet": "Shipment Request",
+      "btn": "SEARCH",
+      "status": "MATCH",
+      "candidate": "PKG_SSP0045.P_DM0003_GET_BUCKET_TYPE_CODE",
+      "entries": [
+        "event:this.Load"
+      ]
+    },
+    {
+      "sp": "SSP0045_GET_SHIPMENT_REQUEST",
+      "sheet": "Shipment Request",
+      "btn": "SEARCH",
+      "status": "MATCH",
+      "candidate": "PKG_SSP0045.P_SSP0045_GET_SHIPMENT_REQUEST",
+      "entries": [
+        "button:FindButton",
+        "button:SaveButton"
+      ]
+    },
+    {
+      "sp": "SCM0001_GET_SCP_DAY_PERIOD",
+      "sheet": "Shipment Request",
+      "btn": "SEARCH",
+      "status": "MATCH",
+      "candidate": "PKG_SSP0045.P_SCM0001_GET_SCP_DAY_PERIOD",
+      "entries": [
+        "event:this.Load"
+      ]
+    },
+    {
+      "sp": "SSP0045_SAVE_SHIPMENT_REQUEST",
+      "sheet": "Shipment Request",
+      "btn": "SAVE",
+      "status": "MATCH",
+      "candidate": "PKG_SSP0045.P_SSP0045_SAVE_SHIPMENT_REQUEST",
+      "entries": [
+        "button:SaveButton"
+      ]
+    },
+    {
+      "sp": "SCP0009_GET_SHEET_CALENDAR_3SPAN",
+      "sheet": "calendar",
+      "btn": "SEARCH",
+      "status": "MATCH",
+      "candidate": "PKG_SSP0045.P_SCP0009_GET_SHEET_CALENDAR_3SPAN",
+      "entries": [
+        "event:this.Load",
+        "button:FindButton",
+        "button:SaveButton"
+      ]
+    }
+  ],
+  "hasSave": true,
+  "hasSpreadTitle": true,
+  "handlers": [
+    {
+      "name": "handleSum",
+      "target": "this.chkSum",
+      "event": "CheckedChanged",
+      "slot": "handler",
+      "calls": []
+    },
+    {
+      "name": "handleForm",
+      "target": "this",
+      "event": "Load",
+      "slot": "lifecycle",
+      "calls": [
+        "biz:CommonData.CommonDataList [code=PlantSiteByDivision]",
+        "SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN",
+        "SCP.SCM0001_GET_SCP_DAY_PERIOD",
+        "DM.DM0003_GET_BUCKET_TYPE_CODE",
+        "biz:CommonData.CommonDataList [code=PlantByDivisionOperation]"
+      ]
+    },
+    {
+      "name": "handleCboDivision",
+      "target": "this.cboDivision",
+      "event": "SelectedIndexChanged",
+      "slot": "handler",
+      "calls": [
+        "biz:CommonData.CommonDataList [code=PlantByDivisionOperation]"
+      ]
+    },
+    {
+      "name": "handleItemId",
+      "target": "this.btnItem_Id",
+      "event": "Click",
+      "slot": "handler",
+      "calls": []
+    },
+    {
+      "name": "handleBucketType",
+      "target": "this.cboBucketType",
+      "event": "SelectedIndexChanged",
+      "slot": "handler",
+      "calls": []
+    },
+    {
+      "name": "handleCboBizType",
+      "target": "this.cboBizType",
+      "event": "SelectedIndexChanged",
+      "slot": "handler",
+      "calls": [
+        "biz:CommonData.CommonDataList [code=PlantByDivisionOperation]"
+      ]
+    },
+    {
+      "name": "handleSpdMainTopChange",
+      "target": "this.spdMain",
+      "event": "TopChange",
+      "slot": "grid-event",
+      "calls": []
+    },
+    {
+      "name": "handleSpdMain",
+      "target": "this.spdMain",
+      "event": "CellDoubleClick",
+      "slot": "grid-event",
+      "calls": []
+    },
+    {
+      "name": "handleSpdMainCell",
+      "target": "this.spdMain",
+      "event": "CellClick",
+      "slot": "grid-event",
+      "calls": []
+    },
+    {
+      "name": "handleSpdMainComboSelChange",
+      "target": "this.spdMain",
+      "event": "ComboSelChange",
+      "slot": "grid-event",
+      "calls": []
+    },
+    {
+      "name": "handleSpdMainComboSelChange",
+      "target": "spdMain",
+      "event": "ComboSelChange",
+      "slot": "grid-event",
+      "calls": []
+    }
+  ],
+  "tcs": [
+    {
+      "id": "TC-ID",
+      "kind": "구분",
+      "pre": "사전조건",
+      "step": "절차",
+      "input": "입력값",
+      "expect": "기대결과",
+      "basis": "근거"
+    },
+    {
+      "id": "TC-SSP0045-001",
+      "kind": "초기화",
+      "pre": "화면 권한이 있는 사용자로 로그인",
+      "step": "화면을 연다",
+      "input": "-",
+      "expect": "`cboBizType`·`cboDivision` 관련 공통코드 조회가 1회 실행되고 오류가 없다",
+      "basis": "`Form_Load`, `biz:CommonData.CommonDataList` [code=PlantByDivisionOperation]"
+    },
+    {
+      "id": "TC-SSP0045-002",
+      "kind": "초기화",
+      "pre": "위와 같음",
+      "step": "화면을 열고 `cboBucketType` 목록을 펼친다",
+      "input": "-",
+      "expect": "버킷 코드 목록이 표시되고 DAILY/WEEKLY/MONTHLY 값이 있다",
+      "basis": "`Form_Load`, `DM.DM0003_GET_BUCKET_TYPE_CODE`, SP `DM0003_GET_BUCKET_TYPE_CODE`"
+    },
+    {
+      "id": "TC-SSP0045-003",
+      "kind": "초기화",
+      "pre": "위와 같음",
+      "step": "화면을 열고 `drpPeriod`를 클릭·입력해 본다",
+      "input": "-",
+      "expect": "`drpPeriod`가 비활성(Enabled=false)이라 편집할 수 없다. 기간 값은 SP 결과와 같다(대입 방식 확인 필요)",
+      "basis": "`Form_Load`, `SCP.SCM0001_GET_SCP_DAY_PERIOD`, SP `SCM0001_GET_SCP_DAY_PERIOD`"
+    },
+    {
+      "id": "TC-SSP0045-004",
+      "kind": "초기화",
+      "pre": "위와 같음",
+      "step": "화면을 열고 `spdMain` 시트 탭과 헤더를 확인한다",
+      "input": "-",
+      "expect": "시트 `Shipment Request` 1개가 생성되고 헤더가 3행이다. 달력 컬럼이 SP 결과 행 수만큼 생성된다",
+      "basis": "`Form_Load`, `biz:CommonData.CommonDataList` [code=PlantSiteByDivision], `SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN`, SP `SCP0009_GET_SHEET_CALENDAR_3SPAN`, 시트 `Shipment Request`"
+    },
+    {
+      "id": "TC-SSP0045-005",
+      "kind": "이벤트",
+      "pre": "화면 로드 완료",
+      "step": "`cboDivision`의 값을 다른 Division으로 바꾼다",
+      "input": "Division 변경(예: 40 → 81)",
+      "expect": "공통코드가 다시 조회되고 연동 컨트롤 목록이 Division 기준으로 갱신된다(대상 컨트롤 확인 필요)",
+      "basis": "`CboDivision_SelectedIndexChanged`, `biz:CommonData.CommonDataList` [code=PlantByDivisionOperation]"
+    },
+    {
+      "id": "TC-SSP0045-006",
+      "kind": "이벤트",
+      "pre": "화면 로드 완료",
+      "step": "`cboBizType`의 값을 바꾼다",
+      "input": "Operation Group 변경",
+      "expect": "공통코드가 다시 조회되고 연동 목록이 갱신된다(대상 확인 필요)",
+      "basis": "`CboBizType_SelectedIndexChanged`, `biz:CommonData.CommonDataList` [code=PlantByDivisionOperation]"
+    },
+    {
+      "id": "TC-SSP0045-007",
+      "kind": "이벤트",
+      "pre": "화면 로드 완료",
+      "step": "`btnItem_Id`를 클릭하고 팝업에서 Model을 선택해 확인한다",
+      "input": "Model 1건 선택",
+      "expect": "선택한 Model 값이 `txtItem_Id`에 들어간다(1198줄)",
+      "basis": "`BtnItem_Id_Click`"
+    },
+    {
+      "id": "TC-SSP0045-008",
+      "kind": "이벤트",
+      "pre": "조회 완료(시트 존재), `chkSum` 해제",
+      "step": "`cboBucketType`을 DAILY로 바꾼다",
+      "input": "DAILY",
+      "expect": "Tag `D_` 컬럼이 표시되고 `M_` 컬럼은 숨겨진다. `W_` 컬럼 최종 표시는 AS-IS 실행 대조(확인 필요)",
+      "basis": "`cboBucketType_SelectedIndexChanged`, 시트 `Shipment Request`"
+    },
+    {
+      "id": "TC-SSP0045-009",
+      "kind": "이벤트",
+      "pre": "조회 완료, `chkSum` 해제",
+      "step": "`cboBucketType`을 WEEKLY로 바꾼다",
+      "input": "WEEKLY",
+      "expect": "`D_` 숨김, `W_` 표시, `M_` 숨김",
+      "basis": "`cboBucketType_SelectedIndexChanged`, 시트 `Shipment Request`"
+    },
+    {
+      "id": "TC-SSP0045-010",
+      "kind": "이벤트",
+      "pre": "조회 완료",
+      "step": "`cboBucketType`을 MONTHLY로 바꾼다",
+      "input": "MONTHLY",
+      "expect": "`D_`·`W_` 숨김, 그 외 컬럼 표시",
+      "basis": "`cboBucketType_SelectedIndexChanged`, 시트 `Shipment Request`"
+    },
+    {
+      "id": "TC-SSP0045-011",
+      "kind": "이벤트",
+      "pre": "조회 완료, `cboBucketType` = WEEKLY",
+      "step": "`chkSum`을 체크한 뒤 다시 해제한다",
+      "input": "체크 → 해제",
+      "expect": "체크하면 `M_` 컬럼이 표시되고, 해제하면 숨겨진다",
+      "basis": "`chkSum_CheckedChanged`, 시트 `Shipment Request`"
+    },
+    {
+      "id": "TC-SSP0045-012",
+      "kind": "이벤트",
+      "pre": "조회 완료, `cboBucketType` = DAILY",
+      "step": "`chkSum`을 체크한 뒤 해제한다",
+      "input": "체크 → 해제",
+      "expect": "`M_` 컬럼이 체크 상태를 따라 표시/숨김된다. `W_`는 AS-IS 실행 대조(확인 필요)",
+      "basis": "`chkSum_CheckedChanged`, 시트 `Shipment Request`"
+    },
+    {
+      "id": "TC-SSP0045-013",
+      "kind": "조회",
+      "pre": "데이터가 있는 조건",
+      "step": "`cboBizType`, `cboDivision` 선택 후 `clbFromSite` 체크, `txtItem_Id` 입력, 조회(FindButton) 클릭",
+      "input": "유효 조건",
+      "expect": "시트를 다시 초기화한 뒤 결과 행이 바인딩된다. 메타 표시 12컬럼과 달력 컬럼에 값이 나온다",
+      "basis": "`SSP.SSP0045_GET_SHIPMENT_REQUEST`, SP `SSP0045_GET_SHIPMENT_REQUEST`, `biz:CommonData.CommonDataList` [code=PlantSiteByDivision], `SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN`, 시트 `Shipment Request`"
+    },
+    {
+      "id": "TC-SSP0045-014",
+      "kind": "조회",
+      "pre": "해당 데이터가 없는 조건",
+      "step": "존재하지 않는 Model을 `txtItem_Id`에 넣고 조회(FindButton) 클릭",
+      "input": "없는 Model 값",
+      "expect": "0행이 표시되고 헤더(메타·달력)는 유지되며 오류가 없다. 안내 메시지 여부는 AS-IS 대조(확인 필요)",
+      "basis": "`SSP.SSP0045_GET_SHIPMENT_REQUEST`, 시트 `Shipment Request`"
+    },
+    {
+      "id": "TC-SSP0045-015",
+      "kind": "조회",
+      "pre": "SP 오류를 유도할 수 있는 환경(예: DB 객체 권한 제거)",
+      "step": "조회(FindButton) 클릭",
+      "input": "-",
+      "expect": "오류 메시지가 표시되고 시트가 깨지지 않는다(메시지 원문 확인 필요)",
+      "basis": "`SSP.SSP0045_GET_SHIPMENT_REQUEST`, SP `SSP0045_GET_SHIPMENT_REQUEST`"
+    },
+    {
+      "id": "TC-SSP0045-016",
+      "kind": "그리드",
+      "pre": "조회 완료",
+      "step": "시트 `Shipment Request`의 메타 컬럼 표시와 숨김을 확인한다",
+      "input": "-",
+      "expect": "표시 12: Division*, FCST Type, From Site*, Incoterms*, Model*, Requestor, L/T(Day), Measure, Nick Name, Project Code, To Site*, Trans Mode*. 숨김 6: BOD_FROM_YYYYMMDD, BOD_ID, BOD_TO_YYYYMMDD, FROZEN_YYYYMMDD, MEASURE, MEASURE_COLOR",
+      "basis": "시트 `Shipment Request`, SCM_MST_SHEET_COLUMNS"
+    },
+    {
+      "id": "TC-SSP0045-017",
+      "kind": "그리드",
+      "pre": "조회 완료",
+      "step": "달력 컬럼의 헤더, 색상, 숨김 컬럼을 확인한다",
+      "input": "-",
+      "expect": "헤더 0행 대분류, 1행 소분류, 그룹 시작 열에 SUM 헤더. SAT 글자 Blue, SUN 글자 Red. `B_` 포함 컬럼은 숨김(폭 0). 그 외 숫자 컬럼 폭 70",
+      "basis": "`SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN`, 시트 `Shipment Request`"
+    },
+    {
+      "id": "TC-SSP0045-018",
+      "kind": "저장",
+      "pre": "조회 완료, 수정 가능한 행 존재",
+      "step": "시트 `spdMain`의 수량 셀을 수정하고 저장(SaveButton) 클릭",
+      "input": "수량 변경 1건",
+      "expect": "저장이 성공하고 자동 재조회 후 변경 값이 반영된다. DM_PLN_SHIPMENT_REQ와 이력 DM_PLN_SHIPMENT_REQ_H에 행이 생성된다(DB 확인)",
+      "basis": "`SSP.SSP0045_SAVE_SHIPMENT_REQUEST`, SP `SSP0045_SAVE_SHIPMENT_REQUEST`, `SSP.SSP0045_GET_SHIPMENT_REQUEST`"
+    },
+    {
+      "id": "TC-SSP0045-019",
+      "kind": "저장",
+      "pre": "조회 완료",
+      "step": "키 컬럼(Division, From Site, Model, Incoterms, Trans Mode, Project Code, FCST Type 등)이 같은 행을 두 개 만든 뒤 저장(SaveButton)",
+      "input": "중복 키 2행",
+      "expect": "저장 전 키 비교 결과가 AS-IS와 같다(판정과 메시지 확인 필요)",
+      "basis": "`SSP.SSP0045_SAVE_SHIPMENT_REQUEST` (checkValidN0)"
+    },
+    {
+      "id": "TC-SSP0045-020",
+      "kind": "저장",
+      "pre": "SP 오류를 유도할 수 있는 환경",
+      "step": "저장(SaveButton) 클릭",
+      "input": "수정 1건",
+      "expect": "오류 메시지가 표시되고 데이터가 부분 반영되지 않는다(롤백 확인)",
+      "basis": "`SSP.SSP0045_SAVE_SHIPMENT_REQUEST`, SP `SSP0045_SAVE_SHIPMENT_REQUEST`"
+    },
+    {
+      "id": "TC-SSP0045-021",
+      "kind": "저장",
+      "pre": "조회 완료, 변경 없음",
+      "step": "수정 없이 저장(SaveButton) 클릭",
+      "input": "-",
+      "expect": "저장 대상 없음 처리가 AS-IS와 같다(메시지 확인 필요)",
+      "basis": "`SSP.SSP0045_SAVE_SHIPMENT_REQUEST`"
+    },
+    {
+      "id": "TC-SSP0045-022",
+      "kind": "그리드",
+      "pre": "조회 완료",
+      "step": "`spdMain`의 셀을 클릭한다",
+      "input": "임의 셀",
+      "expect": "`clbFromSite` 등의 체크 값을 읽어 셀 처리가 이루어진다. 클릭 후에도 콤보 선택 이벤트가 정상 동작한다(해제·재등록). 상세는 AS-IS 대조(확인 필요)",
+      "basis": "`SpdMain_CellClick`"
+    },
+    {
+      "id": "TC-SSP0045-023",
+      "kind": "그리드",
+      "pre": "조회 완료, 콤보 셀 존재",
+      "step": "`spdMain` 콤보 셀에서 값을 선택한다",
+      "input": "콤보 값 변경",
+      "expect": "AS-IS 실행 결과와 같은 연동 동작(확인 필요)",
+      "basis": "`SpdMain_ComboSelChange`"
+    },
+    {
+      "id": "TC-SSP0045-024",
+      "kind": "그리드",
+      "pre": "조회 완료",
+      "step": "`spdMain` 셀을 더블클릭한다",
+      "input": "임의 셀",
+      "expect": "AS-IS 실행 결과와 같은 동작(확인 필요)",
+      "basis": "`SpdMain_CellDoubleClick`"
+    },
+    {
+      "id": "TC-SSP0045-025",
+      "kind": "그리드",
+      "pre": "조회 결과가 화면 높이를 넘는 상태",
+      "step": "`spdMain`을 세로로 스크롤한다",
+      "input": "스크롤",
+      "expect": "AS-IS 실행 결과와 같은 동작(확인 필요)",
+      "basis": "`SpdMain_TopChange`"
+    },
+    {
+      "id": "TC-SSP0045-026",
+      "kind": "그리드",
+      "pre": "조회 완료, 시트 잠금 아님",
+      "step": "행 추가 후 ITEM_ID(Model*) 셀을 확인한다",
+      "input": "`cboDivision`, `cboBizType` 선택 상태",
+      "expect": "ITEM_ID 셀이 Division·Operation Group 조건의 콤보 목록이 된다(진입 버튼과 원천 확인 필요)",
+      "basis": "시트 `Shipment Request` (InsertRow/InsertRow2)"
+    },
+    {
+      "id": "TC-SSP0045-027",
+      "kind": "권한",
+      "pre": "조회만 허용된 그룹 사용자(권한 값 확인 필요)",
+      "step": "화면을 열고 조회(FindButton)와 저장(SaveButton)을 시도한다",
+      "input": "-",
+      "expect": "조회는 되고 저장 버튼 동작은 TB_FX_GroupMenuAuth 권한값과 같다(확인 필요)",
+      "basis": "`SSP.SSP0045_GET_SHIPMENT_REQUEST`, `SSP.SSP0045_SAVE_SHIPMENT_REQUEST`"
+    },
+    {
+      "id": "TC-SSP0045-028",
+      "kind": "division",
+      "pre": "Division 40 사용자",
+      "step": "`cboDivision` = 40으로 조회",
+      "input": "Division 40",
+      "expect": "메타 표시 컬럼 12개가 위 TC-016과 같다. 결과 데이터는 AS-IS SP 결과와 일치한다(40 전용 SP 처리 확인 필요)",
+      "basis": "`SSP.SSP0045_GET_SHIPMENT_REQUEST`, SP `SSP0045_GET_SHIPMENT_REQUEST`, 시트 `Shipment Request`"
+    },
+    {
+      "id": "TC-SSP0045-029",
+      "kind": "division",
+      "pre": "Division 81(또는 82·EE 계열) 사용자",
+      "step": "`cboDivision` = 81로 조회",
+      "input": "Division 81",
+      "expect": "메타 표시 컬럼 12개가 Division 40과 같다. 결과 데이터는 AS-IS SP 결과와 일치한다",
+      "basis": "`SSP.SSP0045_GET_SHIPMENT_REQUEST`, 시트 `Shipment Request`"
+    }
+  ],
+  "divisionCols": [
+    "40",
+    "81",
+    "82",
+    "81_HD",
+    "81_HG",
+    "81_HM",
+    "81_ST",
+    "81_UC",
+    "EE",
+    "EE_HD",
+    "EE_HG",
+    "EE_HM",
+    "EE_ST",
+    "EE_UC"
+  ]
+}

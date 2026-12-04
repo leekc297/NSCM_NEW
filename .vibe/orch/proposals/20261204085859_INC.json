@@ -1,0 +1,31 @@
+{
+  "id": "20261204085859_INC",
+  "at": "2026-12-04T08:58:59+09:00",
+  "ms": 1796342339138,
+  "source": "incident",
+  "status": "pending",
+  "sig": "개선안 n_inc 가 n_self 와 같은 안인데 dupof 없이 따로 pending",
+  "title": "개선안 20261204075340_INC 가 20261204071809_SELF 와 같은 안인데 dupOf 없이 따로 pending",
+  "evidence": "20261204075340_INC title '(20261204071809_SELF 와 같음)', before_after '20261204071809_SELF 와 같음', dupOf null, status pending(08:57 읽음)",
+  "targets": [
+    ".vibe/orch/proposals/20261204075340_INC.json"
+  ],
+  "before_after": "pending 두 건 → 20261204075340_INC 에 dupOf 20261204071809_SELF 적고 반영 대상에서 뺌",
+  "verify": "open_proposals.md 에 orch-improve.js 반영 중 분기 안이 1건만 남는지 확인. 지금 2건(241, 242줄)",
+  "rollback": "dupOf 필드 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261204_070354_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-04 09:14:59",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801527299078,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

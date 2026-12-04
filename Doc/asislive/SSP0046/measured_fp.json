@@ -1,0 +1,35 @@
+{
+ "basic": {
+  "fp": "9d47f3a53977828f",
+  "parts": {
+   "T|A": "639b37a121e9dbec",
+   "T|B": "eea254a2aaaed959",
+   "T|C": "9230305eeb2e650f",
+   "T|D": "08d5d1f8dd22e318",
+   "T|E": "7feae5779ee5ab64",
+   "T|F": "11a57f4d8dfc8c6c",
+   "T|G": "206f8c3b449033a9",
+   "T|H": "5426398ac22edd68",
+   "T|K": "03fc226b584ca8e1",
+   "T|M": "f33625e49a7c93b9",
+   "T|X": "e9de76aa8833c4e4",
+   "V|A": "f217961b8602204a",
+   "V|B": "c4b391e12afb2923",
+   "V|C": "8664495cce7d5fe8",
+   "V|D": "7ae1cd68ab234644",
+   "V|E": "6047be4bc2e7c5d9",
+   "V|F": "2db2f443aa3dc150",
+   "V|G": "23c0d9aa49aa87b6",
+   "V|H": "6b98bcd9701c1588",
+   "V|I": "be9d20653907729a",
+   "V|J": "03a6cb8acf47bfe1",
+   "V|K": "bbc59cbf33cfdc3d",
+   "V|L": "ef65ec00b6f3a876",
+   "V|M": "ab17cd2b1ccd97d0",
+   "V|N": "8b8296b7cb911a72",
+   "V|S": "e1434be17dff60c2"
+  },
+  "at": "2026-12-03 21:47:19",
+  "ref": "asis_live_run"
+ }
+}

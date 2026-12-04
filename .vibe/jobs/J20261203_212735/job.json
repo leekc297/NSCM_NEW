@@ -1,0 +1,73 @@
+{
+  "id": "J20261203_212735",
+  "itemLabel": "🔎 CheckList 전체기능 재점검",
+  "kind": "chain",
+  "status": "interrupted",
+  "mode": "par",
+  "maxPar": 5,
+  "onFail": "continue",
+  "autoAnswer": false,
+  "model": "claude-opus-5-5",
+  "unit": "screen",
+  "inputs": {},
+  "createdAt": "2026-12-03T21:27:35+09:00",
+  "startedAt": "2026-12-03T21:27:35+09:00",
+  "endedAt": "2026-12-03T23:58:52+09:00",
+  "note": "VS Code 종료로 중단됨",
+  "screens": [
+    {
+      "id": "SSP0046",
+      "status": "wait",
+      "step": "",
+      "actor": "",
+      "sec": 9076,
+      "summary": "중단됨(창 다시 로드). 작업 재개 대상",
+      "why": "",
+      "md": "Doc\\gen\\SSP0046\\FULLRUN.md",
+      "startedAt": "2026-12-03T21:27:36+09:00",
+      "endedAt": "2026-12-03T23:58:52+09:00",
+      "tries": 1,
+      "prog": "",
+      "unv": null,
+      "verdict": {
+        "text": "이번 실행 판정 결과 없음",
+        "next": "실행 기록에서 단계 결과 확인",
+        "file": "",
+        "docs": [],
+        "counts": null,
+        "e2e": [],
+        "ok": false
+      },
+      "flow": {
+        "at": "2026-12-03T21:27:36+09:00",
+        "steps": [
+          {
+            "no": 1,
+            "name": "1. CheckList 측정",
+            "actor": "script",
+            "st": "fail",
+            "start": "2026-12-03T21:27:36+09:00",
+            "end": "2026-12-03T23:58:52+09:00",
+            "sec": 9076,
+            "prog": "",
+            "code": 1
+          },
+          {
+            "no": 2,
+            "name": "2. 문서 1판",
+            "actor": "script",
+            "st": "notrun",
+            "end": "2026-12-03T23:58:52+09:00",
+            "prog": ""
+          }
+        ]
+      },
+      "actorNote": "실행 주체: Script 1단계 · AI Agent 0회 · AI Agent 단계 건너뜀 1 · AI 검토 켬, 이번 실행 2회 호출 · 331행 · 2.49 USD(상한 없음)",
+      "log": ".vibe\\jobs\\J20261203_212735\\SSP0046.log",
+      "outputs": []
+    }
+  ],
+  "pausedBy": "orch",
+  "pausedInc": "20261203_214052_R6_ALL",
+  "interruptedAt": "2026-12-03T23:58:51+09:00"
+}

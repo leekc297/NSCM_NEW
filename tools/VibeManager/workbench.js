@@ -47,7 +47,7 @@ function chainSig(steps) { const t = (steps || []).map(st => [st.task || '', st.
 const progRefused = new Set();
 function progWrite(p, rec) {
   if (!rec || !rec.runId) return false;
-  if (!String(rec.screen || '').trim()) { if (!progRefused.has(rec.runId)) { progRefused.add(rec.runId); evt(p, 'progress.refuse', { runId: rec.runId, screen: '', job: rec.job || '', why: '화면 ID 없음' }); } return false; }
+  if (!String(rec.screen || '').trim() && !rec.free) { if (!progRefused.has(rec.runId)) /* 2026-12-03 VMA 창 기록(free)은 화면 ID 없이 씀 */ { progRefused.add(rec.runId); evt(p, 'progress.refuse', { runId: rec.runId, screen: '', job: rec.job || '', why: '화면 ID 없음' }); } return false; }
   rec.state = rec.interruptedAt ? 'cut' : 'running';
   try { fs.mkdirSync(progDir(p), { recursive: true }); require('./fs-retry').writeFileSyncRetry(path.join(progDir(p), `${rec.runId}.json`), JSON.stringify(rec), 'utf8'); return true; } catch { return false; /* 기록 실패 = 재개 불가일 뿐 */ }
 }
@@ -145,7 +145,8 @@ function resumable(p, filter) {
     if (!r || !r.runId) continue; const age = Date.now() - (r.updatedMs || 0);
     const cut = !!r.interruptedAt || (r.ownerPid && r.ownerPid !== process.pid && !pidAlive(r.ownerPid)); if (!cut) continue;
     if (age > progTtlMs()) { if (n === `${r.runId}.json`) progDel(p, r.runId, 'ttl'); else try { fs.unlinkSync(path.join(progDir(p), n)); } catch { /* 이미 지움 */ } continue; } // 2026-11-20 중단 뒤 설정 시간이 지난 재개 기록 = 자동 삭제(종전 = 목록에서만 뺌)
-    if (!String(r.screen || '').trim()) continue; // 재개 원장: 화면 ID 빈 옛 기록은 세 창 모두 보이지 않음(설정 시간 뒤 위 ttl 로 지움)
+    if (!String(r.screen || '').trim() && !r.free) continue; // 재개 원장: 화면 ID 빈 옛 기록은 세 창 모두 보이지 않음(설정 시간 뒤 위 ttl 로 지움). 2026-12-03 VMA 창 기록(free)은 화면 ID 없이 둠
+    if (filter && filter.free && !r.free) continue; // 2026-12-03 사용자 지시 'VMA 도 다시 로드 뒤 작업 재개': VMA 창 = VMA 기록만
     if (filter && filter.screen && r.screen !== String(filter.screen).toUpperCase()) continue;
     if (filter && filter.job != null && (r.job || '') !== filter.job) continue;
     if (filter && filter.noJob && r.job) continue;
@@ -157,6 +158,7 @@ function resumable(p, filter) {
 function ledgerView(p, who, key) {
   if (who === 'vmw') return resumable(p, { job: String(key || '') }).filter(r => !!r.job);
   if (who === 'wb') return key ? resumable(p, { screen: key }) : [];
+  if (who === 'vma') return resumable(p, { free: true }); // 2026-12-03 VMA 창(화면 ID 없음)의 끊긴 AI 대화
   return resumable(p);
 }
 // 개선안 20261122000646_SELF: 실행 끝 기록 단일화. 중지 길(중지 단추, stopInst, 창 닫기, abortRunningChains, job-runner stop·stopScreen·requeueScreen·dispose)은 endRun 만 부른다.
@@ -282,6 +284,81 @@ function isCommonItem(p, item) {
 }
 
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+// 2026-12-03 사용자 지시 'WORKBENCH-UI비종속형': 화면 ID 없이 BATCH JOB, VM·VMO 개선, 도구 작업을 Claude Code 로 하는 Workbench 창(wb.free).
+//   화면 ID 단추 대신 'BATCH JOB 요청' 단추, Status 탭 = BATCH JOB 현황, 지시 앞 문맥 = 화면 문맥 대신 VM 작업 문맥. 화면 ID 가 필요한 메뉴는 일반 Workbench 창으로 넘김.
+//   이름 = VS Code 설정 vibeManager.freeWorkbenchName(기본 아래 값)
+const FREE_NAME_DEF = 'VMA'; // 2026-12-03 사용자 지시: 이름 VMA(VM Agent). 처음 이름 WORKBENCH-UI비종속형
+// 2026-12-04 사용자 '작업 고르기 클릭 시 목록 읽는 중에 시간이 많이 소요. 당일 이전 목록은 JSON 으로 미리, 당일 프롬프트는 바로 바로 취합/분류'
+//   pickRefresh = prompt_catalog.py --refresh(바뀐 대화 파일만 다시 읽고 끝에 pick.json) 를 백그라운드로 1개만 돌림. 끝나면 VMA 창에 새 목록을 보냄
+//   부르는 곳 = 작업 고르기 열 때, VMA, VMU 실행이 끝날 때. 30초 안에 끝난 취합이 있으면 다시 돌리지 않음. AI 분류 보정(--ai)은 10분에 1번
+const pickRun = { on: false, endMs: 0, aiMs: 0, rebuild: false };
+function pickPost(j, extra) { for (const w of panels) if (w && w.panel) try { // 2026-12-04 VMU 창도 받음(웹뷰가 UI 작업만 거름)
+   w.panel.webview.postMessage(Object.assign({}, j, extra || {})); } catch { /* 창 닫힘 */ } }
+function pickRefresh(p, opt) {
+  opt = opt || {}; const tp = require('./task-pick');
+  if (pickRun.on) { pickRun.rebuild = pickRun.rebuild || !!opt.rebuild; return; } // 도는 중 = 그 결과를 함께 받음(전체 다시 취합 요청만 끝난 뒤 이어서)
+  if (!opt.rebuild && Date.now() - pickRun.endMs < 30000) { const j = tp.readPick(p.root); if (j) pickPost(j, { busy: false }); return; }
+  const ai = !opt.rebuild && Date.now() - pickRun.aiMs > 600000;
+  const sp = path.join(p.root, 'tools', 'VibeManager', 'scripts', 'prompt_catalog.py'); // 스크립트는 설치 폴더에 복사하지 않으므로 저장소 위치
+  const args = opt.rebuild ? [sp, '--root', p.root] : [sp, '--refresh', '--root', p.root].concat(ai ? ['--ai'] : []);
+  pickRun.on = true; pickRun.rebuild = false; if (ai) pickRun.aiMs = Date.now();
+  let e2 = ''; let ch;
+  const done = code => {
+    pickRun.on = false; pickRun.endMs = Date.now();
+    let j = tp.readPick(p.root); if (!j) try { j = tp.build(p.root); } catch { j = null; }
+    const err = code !== 0 ? `목록 취합 실패(종료코드 ${code}). ${String(e2 || '').slice(-200)}` : '';
+    pickPost(j || { type: 'pickData', at: '', src: '', tree: [] }, { busy: false, err: err || (j ? j.err : '목록이 없습니다. 다시 취합을 누르세요') || '' });
+    if (pickRun.rebuild) { pickRun.rebuild = false; pickRefresh(p, { rebuild: true }); }
+  };
+  try { ch = cp.spawn(p.python || 'python', args, { cwd: p.root, windowsHide: true, env: Object.assign({}, process.env, { PYTHONIOENCODING: 'utf-8' }) }); } catch (ex) { e2 = ex.message; done(-1); return; }
+  ch.stdout.on('data', () => { }); ch.stderr.on('data', d => { e2 = (e2 + d).slice(-400); }); ch.on('error', ex => { e2 = ex.message; }); ch.on('close', code => done(code == null ? -1 : code));
+}
+// 2026-12-04 사용자 'Claude 로그인이 안 될 때 로그인 처리, /login 과정을 자동으로': af = 실패한 실행({ prompt, harness, hmeta, text }), null = /login 입력
+//   VMA, VMU(사람이 보는 창) = 바로 로그인 창(터미널 claude auth login → 브라우저), 로그인 확인 뒤 실패한 글을 다시 보냄
+//   VMW 업무 실행(창 없는 실행기) = VMO 와 같이 10분 안 2번 실패 때 시작(claude-login.noteFail)
+function authLogin(wb, p, af) {
+  const cl = require('./claude-login'); const src = af === null ? '/login' : wb.headless ? 'VMW' : wb.free ? 'VMA' : `VMU#${wb.inst}`;
+  const post = t => { try { wb.post({ type: 'chat', role: 'meta', text: t }); } catch { /* 창 닫힘 */ } };
+  if (af && wb.headless) return cl.noteFail({ root: p.root, source: src, post }, af.text);
+  const onDone = ok => {
+    if (!ok || !af || !af.prompt || wb.claudeProc) return;
+    post('로그인 확인. 실패한 글을 다시 보냅니다');
+    try { wb.askClaude(p, af.prompt, af.harness, Object.assign({}, af.hmeta || {}, { source: (af.hmeta && af.hmeta.source) || 'relogin' })); } catch (ex) { require('./orch-errlog').note('workbench', 'reloginResend', ex); }
+  };
+  return cl.start({ root: p.root, source: src, reason: af ? af.text : '사용자 /login', post, onDone });
+}
+// 2026-12-04 사용자 'VMA 에서 실행 중일 때 VMO 에 프롬프트 자리에 - 가 들어가서 어떤 작업인지 안 보임 → 마지막 프롬프트 첫 줄 앞부분(프롬프트 요약)'
+//   claude.start 사건 label(화면 ID 없는 실행만), 진행 중 추가 글은 claude.label 사건 → VMO 카드(orchestra.js)가 '-' 자리에 표시
+function promptBrief(t, n = 60) {
+  let s = String(t || ''); const k = s.lastIndexOf(' — 참고 후: '); if (k >= 0) s = s.slice(k + ' — 참고 후: '.length); // VM 머리말이 붙은 글은 사람 글만
+  const line = s.split(/\r?\n/).map(x => x.trim()).find(x => x && !/^\[[^\]]*\]$/.test(x)) || '';
+  const one = line.replace(/\s+/g, ' '); return one.length > n ? one.slice(0, n) + '…' : one;
+}
+function freeName() { try { const v = vscode.workspace.getConfiguration('vibeManager').get('freeWorkbenchName'); return typeof v === 'string' && v.trim() ? v.trim().slice(0, 40) : FREE_NAME_DEF; } catch { return FREE_NAME_DEF; } }
+// 2026-12-03 사용자 지시: VMA 이름 = 첫 프롬프트를 간단히 표현한 'VMA - 간단명칭'. 사용자가 이름을 눌러 고치면 그 값이 우선(by 'user')
+//   by: 'quick' = 입력 글 앞부분(바로), 'ai' = Claude(haiku) 1회 호출 결과(vma-title.js), 'user' = 사용자가 고친 값
+function freeLabel(w) { return w && w.freeTitle ? `${freeName()} - ${w.freeTitle}` : freeName(); }
+function freeTitleSet(wb, name, by) {
+  const n = require('./vma-title').clean(name); if (!n) return false; if (by !== 'user' && wb.freeTitleBy === 'user') return false;
+  wb.freeTitle = n; wb.freeTitleBy = by; retitle(); wb.post({ type: 'freeTitle', name: n, full: freeLabel(wb), by }); return true;
+}
+// 2026-12-03 사용자 'VMA 에서 프롬프트 추가 시 현재 작업에 추가해서 진행하고 한번에 결론': 추가 지시 머리, 대기열 묶음 글
+// 2026-12-03 사용자 '프롬프트를 추가 입력하면 현재 작업을 잠깐 멈추고 제일 먼저 작업 순서를 정리해 간단히 보여준 뒤 계속 진행': 받은 즉시 첫 행동 = 작업 순서 목록
+// 2026-12-04 사용자 지시 '작업 중에 계속 프롬프트를 입력하면 변경된 전체 작업 목록을 보여 주고 계속 진행(VMA, VMU 공통)': 남은 일만 적던 목록을 전체 목록(끝남, 진행 중, 남음, 이번 새 요청 표시)으로 바꿈
+const FREE_ORDER_FIRST = '이 요청을 받으면 하던 도구 실행을 잠깐 멈추고 제일 먼저 변경된 전체 작업 목록(이 대화에서 받은 요청 전부 + 이 요청)을 번호 붙은 짧은 목록(항목당 한 줄)으로 먼저 보여 준다. 항목마다 앞에 상태(끝남, 진행 중, 남음, 새 요청)를 붙인다. 목록을 보여 준 뒤 남은 항목을 그 순서대로 이어서 진행한다. 이 요청을 받은 직후 첫 응답의 글은 화면에 남지 않으므로(2026-12-04 실측 5건) 첫 응답은 글 없이 date +%T 도구 1번만 부르고, 그 결과를 받은 다음 응답 첫머리에 목록을 쓴다.';
+// 2026-12-04 사용자 '작업 중 프롬프트를 추가로 입력했을 때 작업순서를 정리해서 보여주는 부분이 안보이네요': 추가 요청 직후 첫 응답의 글이 Claude 출력(stream)과 대화 기록에 없음(11:37~11:51 추가 요청 5건 모두).
+//   그다음 응답의 글은 남음. 그래서 1) AI 는 첫 응답에 도구 1번만 부르고 다음 응답에 목록을 씀 2) VM 이 받은 요청 목록 카드를 직접 보임(freeAskList, AI 출력과 상관없이 보임)
+function freeAskList(asks) { const a = (asks || []).map(x => String(x || '').replace(/\s+/g, ' ').trim()).filter(Boolean); if (a.length < 2) return ''; return `📋 이번 작업 요청 목록 ${a.length}건(상태는 AI Agent 가 이어서 정리)\n` + a.map((x, i) => `${i + 1}. ${i === a.length - 1 ? '새 요청: ' : ''}${x.length > 90 ? x.slice(0, 90) + '…' : x}`).join('\n'); }
+const FREE_MERGE_PRE = '[추가 요청: 진행 중인 작업에 합침] ' + FREE_ORDER_FIRST + ' 앞 요청의 결론을 따로 보고하지 않는다. 모든 요청을 끝낸 뒤 요청 항목마다 결과를 한 보고에 모아 쓴다.\n\n';
+function freeMergeText(texts) { return `[여러 요청을 한 작업으로] 아래 ${texts.length}건을 한 작업으로 진행한다. 제일 먼저 전체 작업 순서를 번호 붙은 짧은 목록(항목당 한 줄)으로 보여 준 뒤 그 순서대로 진행한다. 요청마다 결론을 따로 내지 않고, ${texts.length}건을 끝낸 뒤 요청 항목마다 결과를 한 보고에 모아 쓴다.\n\n` + texts.map((t, i) => `${i + 1}) ${String(t).trim()}`).join('\n\n'); }
+function freeTitleClear(wb) { wb.freeTitle = ''; wb.freeTitleBy = ''; wb._titleGen = (wb._titleGen || 0) + 1; retitle(); wb.post({ type: 'freeTitle', name: '', full: freeLabel(wb), by: '' }); }
+/** 첫 프롬프트(이름 없는 VMA 창)에서만: 입력 글 앞부분으로 바로 붙이고, Claude 결과가 오면 사용자가 고치지 않았을 때만 바꿈 */
+function freeTitleStart(wb, p, text, aiFn) {
+  if (!wb || !wb.free || wb.freeTitle) return false; const vt = require('./vma-title'); const gen = wb._titleGen = (wb._titleGen || 0) + 1;
+  freeTitleSet(wb, vt.quick(text), 'quick');
+  Promise.resolve((aiFn || vt.ai)(p, text)).then(n => { if (n && gen === wb._titleGen && wb.freeTitleBy !== 'user') freeTitleSet(wb, n, 'ai'); }, ex => require('./orch-errlog').note('workbench', 'vmaTitle', ex));
+  return true;
+}
 // 개선안 20261124012049_SELF_4(R83): quick.json 지시문의 ${checklistDir} = harness.json 산출물 폴더(docPaths). vars 에 없고 root 가 있을 때 채움
 const substQ = (s, vars) => String(s == null ? '' : s).replace(/\$\{(\w+)\}/g, (m, k) => (vars[k] != null ? String(vars[k]) : (k === 'checklistDir' && vars.root ? checklistRel(vars.root) : m)));
 
@@ -424,7 +501,7 @@ function verifyStep(p, v, id) {
     return { ok: true, why: '검증 규칙 없음' };
   } catch (e) { return { ok: false, why: `검증 예외: ${e.message}` }; }
 }
-const tabview = require('./tabview'); // 1.9.0: Workbench 내부 탭 뷰어
+const tabview = require('./tabview'); // 1.9.0: VMU 내부 탭 뷰어
 // E2E 단계 의존 — 키 단계는 값 단계가 OK 일 때만 실행, 아니면 SKIP(사용자 지시 2026-10-22: CRUD 실패 시 권한별 CRUD 제외)
 const E2E_DEPENDS = { authcrud: 'crud' };
 // 체인 단계 st.ifMissing — 항목 중 하나라도 없으면 실행, 모두 있으면 SKIP. 항목 = 경로 문자열(존재) 또는 { file, minLines(최소 줄 수), has(포함 문자열) }
@@ -489,6 +566,65 @@ function readGate(p, id, since) {
   } catch (e) { return { state: 'error', why: `CHECK.result.json 읽기 실패(${e.code || e.message})`, items: [] }; }
 }
 const summ = inp => { try { const s = JSON.stringify(inp); return s.length > 160 ? s.slice(0, 160) + '…' : s; } catch { return ''; } };
+// 2026-12-03 사용자 지시 'Console 진행 현황, 결과 = Claude Code 표시 방식': 도구 입력에서 Claude Code 가 보이는 값만 뽑아 웹뷰로(크기 제한)
+//   Bash, PowerShell = 설명 + 명령(IN) · Write = 파일, 줄 수, 앞 12줄 · Edit = 파일, 지운 줄, 넣은 줄 · Read = 파일, 범위 · Grep, Glob = 패턴, 경로 · Agent = 설명 + 지시 · 그 밖 = 입력 JSON
+function ccTool(name, inp, root) {
+  const i = inp || {}; const n = String(name || '');
+  const cut = (s, k) => { s = String(s == null ? '' : s); return s.length > k ? `${s.slice(0, k)}\n… (+${s.length - k})` : s; };
+  const rel = f => { const s = String(f || ''); if (!s) return ''; try { const r = path.relative(root || '', s); return r && !r.startsWith('..') && !path.isAbsolute(r) ? r.split(path.sep).join('/') : s.replace(/\\/g, '/'); } catch { return s; } };
+  const o = { name: n }; const fileOf = f => { o.file = String(f || ''); o.rel = rel(f); };
+  try {
+    if (/^(Bash|PowerShell)$/.test(n)) { o.desc = String(i.description || ''); o.in = cut(i.command, 3000); if (i.run_in_background) o.bg = true; }
+    else if (n === 'Write') { fileOf(i.file_path); const c = String(i.content || ''); const L = c.split('\n'); o.lines = L.length; o.preview = cut(L.slice(0, 12).join('\n'), 1500); }
+    else if (n === 'Edit') { fileOf(i.file_path); o.old = cut(i.old_string, 1200); o.new = cut(i.new_string, 1200); if (i.replace_all) o.all = true; }
+    else if (n === 'MultiEdit') { fileOf(i.file_path); const e = Array.isArray(i.edits) ? i.edits : []; o.n = e.length; if (e[0]) { o.old = cut(e[0].old_string, 800); o.new = cut(e[0].new_string, 800); } }
+    else if (n === 'NotebookEdit') { fileOf(i.notebook_path); o.desc = String(i.edit_mode || ''); }
+    else if (n === 'Read') { fileOf(i.file_path); if (i.offset || i.limit) o.range = `${i.offset || 1}${i.limit ? `~${Number(i.offset || 1) + Number(i.limit) - 1}` : '~'}`; if (i.pages) o.range = `p.${i.pages}`; }
+    else if (n === 'Grep') { o.desc = String(i.pattern || ''); o.path = rel(i.path || ''); if (i.glob) o.path = `${o.path ? o.path + ' ' : ''}${i.glob}`; }
+    else if (n === 'Glob') { o.desc = String(i.pattern || ''); o.path = rel(i.path || ''); }
+    else if (n === 'Agent' || n === 'Task') { o.desc = String(i.description || ''); o.in = cut(i.prompt, 1500); }
+    else if (n === 'WebFetch') { o.desc = String(i.url || ''); }
+    else if (n === 'WebSearch') { o.desc = String(i.query || ''); }
+    else { const s = JSON.stringify(i); o.in = cut(s === '{}' ? '' : s, 1500); }
+  } catch { o.in = ''; }
+  return o;
+}
+/** 2026-12-03 Claude Code 방식 결과 값: stream-json 의 tool_use_result(구조화 결과)에서 Claude Code 가 보이는 값만.
+ *  필드 이름은 .vibe/logs 실행 로그 40개(2026-12-03 19:5x 집계)에서 확인: Bash = stdout, stderr, interrupted, backgroundTaskId, returnCodeInterpretation, timedOutAfterMs, persistedOutputPath
+ *  Edit/Write = structuredPatch[{oldStart, oldLines, newStart, newLines, lines}], type(create/update) · Read = file{numLines, startLine, totalLines} · Grep/Glob = numFiles, filenames, numLines, mode
+ *  Agent(totalToolUseCount, totalDurationMs, totalTokens), WebFetch(code, codeText, bytes, url) 필드는 로그에 표본 없음(미확인, 있으면 표시) */
+function ccRes(t) {
+  if (!t || typeof t !== 'object') return null;
+  const o = {}; const num = v => (typeof v === 'number' && isFinite(v) ? v : undefined);
+  try {
+    if ('stdout' in t || 'stderr' in t) {
+      if (t.interrupted) o.intr = true; if (t.backgroundTaskId) o.bg = String(t.backgroundTaskId);
+      if (t.returnCodeInterpretation) o.code = String(t.returnCodeInterpretation).slice(0, 200);
+      if (num(t.timedOutAfterMs)) o.tmo = t.timedOutAfterMs; if (t.persistedOutputPath) o.saved = String(t.persistedOutputPath);
+      if (t.stderr) o.stderr = String(t.stderr).slice(0, 1500);
+    }
+    if (Array.isArray(t.structuredPatch)) {
+      let add = 0, del = 0, left = 160; const hunks = [];
+      for (const h of t.structuredPatch) {
+        const L = Array.isArray(h.lines) ? h.lines.map(String) : [];
+        for (const x of L) { if (x[0] === '+') add++; else if (x[0] === '-') del++; }
+        if (left > 0) { hunks.push({ os: num(h.oldStart) || 0, ns: num(h.newStart) || 0, lines: L.slice(0, left).map(x => x.slice(0, 400)) }); left -= L.length; }
+      }
+      o.add = add; o.del = del; o.hunks = hunks; if (left < 0) o.more = -left;
+      if (t.type) o.kind = String(t.type);
+      if (t.type === 'create' && typeof t.content === 'string') o.add = t.content.split('\n').length;
+    }
+    if (t.file && typeof t.file === 'object') { o.lines = num(t.file.numLines); o.start = num(t.file.startLine); o.total = num(t.file.totalLines); }
+    if (num(t.numFiles) !== undefined) { o.files = t.numFiles; if (Array.isArray(t.filenames)) o.names = t.filenames.slice(0, 50).map(String); if (t.truncated) o.trunc = true; }
+    if (num(t.numLines) !== undefined && t.mode) { o.nlines = t.numLines; o.mode = String(t.mode); }
+    if (num(t.totalToolUseCount) !== undefined) { o.uses = t.totalToolUseCount; o.ms = num(t.totalDurationMs); o.tok = num(t.totalTokens); }
+    if (num(t.code) !== undefined && (t.url || t.bytes !== undefined)) { o.http = t.code; o.httpText = String(t.codeText || ''); o.bytes = num(t.bytes); o.url = String(t.url || ''); }
+    if (Array.isArray(t.results) && t.query) o.hits = t.results.length;
+  } catch { /* 형식이 다르면 표시 값 없음 */ }
+  return Object.keys(o).length ? o : null;
+}
+/** 2026-12-03 Console 표시 방식: 'claude'(기본, Claude Code 방식) 또는 'board'(종전 단계 카드). VS Code 설정 vibeManager.consoleStyle */
+function consoleStyle() { try { const v = vscode.workspace.getConfiguration('vibeManager').get('consoleStyle'); return v === 'board' ? 'board' : 'claude'; } catch { return 'claude'; } }
 // 1.8.4: 도구 호출 한 줄 요약(사람이 읽는 형태) — Step 카드의 접힌 요약·도구 행 제목에 사용
 // 1.8.7: 로컬 파일·폴더를 OS 기본 프로그램으로 열기 — vscode.env.openExternal(Uri.file) 은 Windows 에서 한글 경로(Doc\화면설계서 등)를
 //   file: URI 로 넘기며 깨져 "지정된 파일을 찾을 수 없습니다 (0x2)" 가 난다 → Windows 는 cmd start 로, 그 외는 openExternal
@@ -675,8 +811,11 @@ function procSummary(ds) {
   return `${kinds}${mains ? ` · ${mains}` : ''}`;
 }
 const procDetail = ds => ds.map(x => `· ${x.name}(${x.pid}) ${String(x.cmd || '').slice(0, 160)}`).join('\n');
+// 2026-12-03 사용자 지시 '게이트 시간이 너무 길어요': 시험 실행기(test/run_all.js)가 VM_TEST_NO_DESC=1 을 주면 후속 프로세스 조회를 건너뜀.
+//   시험의 가짜 Claude 는 자식 프로세스를 띄우지 않음. 11:12 전체 시험 실측 = 이 조회 70회 69.2초, 그중 58.3초가 가장 오래 걸리는 시험 3개(t_chain_runner, t_job_par, t_resume_inner)
 function liveDescendants(pid) {
   if (!pid) return [];
+  if (process.env.VM_TEST_NO_DESC === '1') return [];
   try {
     if (process.platform === 'win32') {
       const ps = `$all=Get-CimInstance Win32_Process | Select-Object ProcessId,ParentProcessId,Name,CommandLine; $q=@(${pid}); $seen=@{}; $out=@(); while($q.Count){ $p=$q[0]; $q=@($q | Select-Object -Skip 1); foreach($c in ($all | Where-Object { $_.ParentProcessId -eq $p })){ if(-not $seen.ContainsKey($c.ProcessId)){ $seen[$c.ProcessId]=1; $q+=$c.ProcessId; $out+=$c } } }; $out | ForEach-Object { '{0}|{1}|{2}' -f $_.ProcessId,$_.Name,((([string]$_.CommandLine) -replace '\\s+',' ') -replace '^(.{0,160}).*','$1') }`;
@@ -764,12 +903,12 @@ function mirrorLastJobLog(p, scr) {
 // 업무 작업이 남긴 이력(.vibe/history)을 열려 있는 Workbench 창의 Revision History, Task History 에 바로 반영(3초에 1번)
 let mirrorHistAt = 0, mirrorHistTimer = null;
 function mirrorHistory(p) {
-  const run = () => { mirrorHistTimer = null; mirrorHistAt = Date.now(); try { if (!panels.size) return; const rev = history.innerHtml(p, 'date', '', 'all', 'rev'); const task = history.innerHtml(p, 'date', '', 'all', 'task'); for (const w of panels) { mirrorSend(w, { type: 'history', view: 'rev', html: rev }); mirrorSend(w, { type: 'history', view: 'task', html: task }); } } catch (ex) { require('./orch-errlog').note('workbench', 'mirrorHistory', ex); } };
+  const run = () => { mirrorHistTimer = null; mirrorHistAt = Date.now(); try { if (!panels.size) return; const rev = history.innerHtml(p, 'date', '', 'all', 'rev'); const task = history.innerHtml(p, 'date', '', 'all', 'task'); let rv = null, tv = null; for (const w of panels) { if (w.free && !rv) { rv = history.innerHtml(p, 'date', '', 'all', 'rev', 'vma'); tv = history.innerHtml(p, 'date', '', 'all', 'task', 'vma'); } mirrorSend(w, { type: 'history', view: 'rev', html: w.free ? rv : rev }); mirrorSend(w, { type: 'history', view: 'task', html: w.free ? tv : task }); } } catch (ex) { require('./orch-errlog').note('workbench', 'mirrorHistory', ex); } };
   if (mirrorHistTimer) return; const wait = Math.max(0, 3000 - (Date.now() - mirrorHistAt)); mirrorHistTimer = setTimeout(run, wait); if (mirrorHistTimer.unref) mirrorHistTimer.unref();
 }
 /** 이 창의 화면 ID 로 업무 작업이 실행 중이면 그 화면만 중지한다(Workbench 중지 버튼). 반환 = 중지 요청 여부 */
 function mirrorStop(w) {
-  try { const scr = mirrorIdOf(w); if (!scr) return false; const r = require('./job-runner').stopScreen(scr, '사용자', 'Workbench 창에서 중지'); return !!(r && r.job); } catch (ex) { require('./orch-errlog').note('workbench', 'mirrorStop', ex); return false; }
+  try { const scr = mirrorIdOf(w); if (!scr) return false; const r = require('./job-runner').stopScreen(scr, '사용자', 'VMU 창에서 중지'); return !!(r && r.job); } catch (ex) { require('./orch-errlog').note('workbench', 'mirrorStop', ex); return false; }
 }
 
 // 2026-11-24 사용자: 클라우드 이관 패키지를 제공할 때 VS Code 탐색기에서 그 위치로 이동.
@@ -812,7 +951,7 @@ class WB {
     this.procs = new Map();  // id → {child, label}
     this.attached = [];       // {path, name, isImage}
   }
-  stateKey() { return skey(this.api, this.inst === 1 ? 'vibe.wb.state' : `vibe.wb.state.${this.inst}`); }
+  stateKey() { if (this.free) return skey(this.api, 'vibe.wbfree.state'); return skey(this.api, this.inst === 1 ? 'vibe.wb.state' : `vibe.wb.state.${this.inst}`); } // 2026-12-03 공통 작업 창 = 모델, 권한 모드만 저장(화면 ID 없음)
   getState() {
     // 1.6: ctx/harness 체크박스는 UI 에서 제거되었지만 workspaceState 하위호환을 위해 그대로 둔다(없어도 로직 영향 없음).
     //   신규 필드: permissionMode (default = 설정 defaultPermissionMode), model ('' = 전역 설정 사용).
@@ -823,14 +962,16 @@ class WB {
     // 1.9.28+: 창별 ID 독립 — 이 창이 저장한 ID 가 있으면 그것, 없으면 1번 창만 마지막 ID 를 복원하고 추가 창(VM#2…)은 빈 ID 로 시작(다른 창의 ID 를 자기 ID 로 오인하던 결함 2026-10-28)
     const def = { id: ('id' in saved) ? String(saved.id || '') : (this.inst === 1 ? this.api.ctx.workspaceState.get(skey(this.api, 'vibeManager.lastId'), '') : ''), ctx: true, harness: false, permissionMode: this.api.paths().permissionMode, model: '', permVer: 2 };
     if (saved.permVer !== 2) delete saved.permissionMode;
-    return Object.assign(def, saved, { permVer: 2 });
+    return Object.assign(def, saved, { permVer: 2 }, this.free ? { id: '' } : {});
   }
   setState(s) {
+    if (this.free) s = Object.assign({}, s, { id: '' }); // 2026-12-03 공통 작업 창은 화면 ID 를 저장하지 않음
     if (this.headless) { this._hstate = Object.assign({}, s); this.titleId = String((s || {}).id || '').trim().toUpperCase(); return; } // P7: 창 없는 실행기는 상태를 메모리에만 둔다
-    this.api.ctx.workspaceState.update(this.stateKey(), s); this.titleId = String((s || {}).id || '').trim().toUpperCase(); retitle(); mirrorAttach(this); // 화면 ID 를 지정하면 그 화면의 업무 작업 내용을 Console 에 보인다
+    this.api.ctx.workspaceState.update(this.stateKey(), s); this.titleId = String((s || {}).id || '').trim().toUpperCase(); if (this.vmaKey) vmaSaveMeta(this, { id: this.free ? '' : String((s || {}).id || '') }); retitle(); mirrorAttach(this); // 화면 ID 를 지정하면 그 화면의 업무 작업 내용을 Console 에 보인다
   }
   // 2026-11-19 VMO P7: 출력 대상 = 창(webview) 또는 sink(창 없는 실행기 — 업무 작업창·파일). 둘 다 있으면 둘 다 받는다
   post(m) { if (m && m.type === 'fb' && (m.state === 'sub' || m.state === 'step' || m.state === 'end')) this._subMark(m); if (this.panel) try { this.panel.webview.postMessage(m); } catch { } if (this.sink) try { this.sink(m); } catch { } if (this.headless && this.jobId) try { mirrorPost(this, m); } catch { }
+    if (this.vmaKey && m) { if (REC_TYPES.has(m.type) && !(m.type === 'out' && (m.stream === 'be' || m.stream === 'fe'))) require('./vma-restore').rec(this.api.paths(), this.vmaKey, m); else if (m.type === 'session' || m.type === 'freeTitle') vmaSaveMeta(this, m.type === 'session' ? { session: m.id || '' } : null); } // 2026-12-03 VMA 다시 로드 복원 기록
     if (this._rec && this._rec.size && m && REC_TYPES.has(m.type) && !(m.type === 'out' && (m.stream === 'be' || m.stream === 'fe'))) for (const d of [...this._rec]) if (!history.recAdd(d, m)) this._rec.delete(d); } // 2026-11-24 Console 녹화(History 다시 보기)
   /** 2026-11-26 R234(개선안 20261126083525_SELF_2): 하위 단계(수선 회차, 시험 기준 보정, 전체 재검증, 다시 실행, 스크립트의 '[작업 k/K]' 줄) 시작과 소요를 사건 step.sub 로 남긴다.
    *  새 하위 단계가 오거나 단계가 끝나면 직전 하위 단계를 step.sub.end(ms_run)로 닫는다. 체인 밖 실행(_lv 없음)은 남기지 않는다 */
@@ -844,7 +985,7 @@ class WB {
     } catch (e) { require('./orch-errlog').note('workbench', '_subMark', e); }
   }
   recBegin(dir) { if (!dir) return; (this._rec = this._rec || new Set()).add(dir); history.recStart(dir); }
-  out(stream, text, cls) { this.post({ type: 'out', stream, text: String(text), cls: cls || '' }); }
+  out(stream, text, cls, nm) { this.post(Object.assign({ type: 'out', stream, text: String(text), cls: cls || '' }, nm ? { nm: 1 } : {})); } // nm = 같은 내용을 Console 안내 줄로 따로 보냄(VMA Console 에 Task Log 줄을 다시 보이지 않음)
   updateBusy() {
     // 1.9.32: 기동 완료(ready)된 상주 서버(BE/FE)는 '실행 중 작업'이 아니므로 스피너 대상에서 제외
     const busy = [...this.procs.values()].filter(x => !x.ready);
@@ -853,11 +994,20 @@ class WB {
     //   → 중지 단추를 보이고(웹뷰 pbox.busy) 누르면 mirrorStop 이 그 VMW 화면을 멈춘다. 창 자신의 실행이 없어도 같다
     let job = false; const jl = []; let chain = chainBusy(this); // R312: AI 호출과 프로세스가 없는 구간에도 진행 중 체인을 보인다
     if (!this.headless && !this.orch) { const scr = mirrorIdOf(this); const jid = scr ? jobRunning(scr) : ''; if (jid) { job = true; chain = chain || jobChain(jid, scr); const b = jobMirror.get(scr); const rb = b && b.runner && b.runner.procs ? [...b.runner.procs.values()].filter(x => !x.ready).map(x => x.label) : []; jl.push(`VMW ${jid} 작업 실행 중`, ...rb); } }
-    this.post({ type: 'busy', procs: busy.length, claude: !!this.claudeProc, labels: labels.concat(jl), job, chain });
+    this.post({ type: 'busy', procs: busy.length, claude: !!this.claudeProc && !this.claudeBgOnly, bg: !!this.claudeProc && !!this.claudeBgOnly, labels: labels.concat(jl), job, chain });
   }
 
   // 2026-11-18: 답변·도구 출력에 '@@HTML 라벨|경로' 줄이 있으면 그 HTML 을 Console 탭 안에 그대로 그린다(건수 현황판 tools/Docs/screen_status.py 등)
   //   프로젝트 폴더 안 .html 만, 3MB 이하만. 같은 파일은 한 턴에 한 번만 그린다
+  /** 2026-12-03 Claude Code 방식: system 하위 유형 → 웹뷰 role 'cc'. init 은 위에서 처리. 생각 토큰은 1초에 1번만 */
+  ccSys(j) {
+    const st = j.subtype;
+    if (st === 'compact_boundary') { const m = j.compact_metadata || {}; this.post({ type: 'chat', role: 'cc', k: 'compact', trigger: String(m.trigger || ''), pre: Number(m.pre_tokens) || 0, post: Number(m.post_tokens) || 0, ms: Number(m.duration_ms) || 0 }); }
+    else if (st === 'status') this.post({ type: 'chat', role: 'cc', k: 'status', status: j.status == null ? '' : String(j.status) });
+    else if (st === 'thinking_tokens') { const now = Date.now(); if (!this._ttokMs || now - this._ttokMs >= 1000) { this._ttokMs = now; this.post({ type: 'chat', role: 'cc', k: 'ttok', n: Number(j.estimated_tokens) || 0 }); } }
+    else if (st === 'task_started' || st === 'task_notification' || st === 'task_updated') this.post({ type: 'chat', role: 'cc', k: 'task', ev: st, id: String(j.tool_use_id || ''), task: String(j.task_id || ''), desc: String(j.description || j.summary || '').slice(0, 300), bg: j.is_backgrounded === true, status: String(j.status || ''), ms: Number(j.duration_ms) || 0 });
+    else if (/^hook/.test(st)) this.post({ type: 'chat', role: 'cc', k: 'hook', ev: st, name: String(j.hook_name || j.hook_event || j.name || ''), code: j.exit_code == null ? null : Number(j.exit_code), out: String(j.stdout || j.output || '').slice(0, 1500), err: String(j.stderr || '').slice(0, 1500) });
+  }
   postHtmlMarks(p, txt) {
     const re = /^\s*@@HTML\s+([^|\r\n]+)\|([^\r\n]+?)\s*$/gm; let m;
     this._htmlSeen = this._htmlSeen || new Set();
@@ -895,7 +1045,7 @@ class WB {
     this.out(stream, `▶ ${label || cmd} \n  $ ${cmd} ${args.join(' ')}\n`, 'cmd');
     const child = cp.spawn(cmd, args, Object.assign({ cwd: p.root, shell: process.platform === 'win32', env: Object.assign({}, process.env, opts && opts.env || {}) }, opts && opts.spawn || {}));
     this.procs.set(id, { child, label });
-    const evT0 = Date.now(); const evBase = { wb: this.inst, screen: this.titleId || '', runId: runIdOf(this), label: label || cmd, stream, procId: id, childPid: child.pid || null, log: path.relative(p.root, logF) };
+    const evT0 = Date.now(); const evBase = { wb: this.inst, win: this.free ? 'vma' : '', screen: this.titleId || '', runId: runIdOf(this), label: label || cmd, stream, procId: id, childPid: child.pid || null, log: path.relative(p.root, logF) };
     evt(p, 'proc.start', Object.assign({ cmd: `${cmd} ${args.join(' ')}`.slice(0, 400) }, evBase));
     { const lv = this._lv; if (lv && lv.prog && child.pid && liveChains.get(lv.prog.runId) === lv) { lv.prog.pids = (lv.prog.pids || []).concat({ pid: child.pid, ms: evT0 }).slice(-6); lv.prog.updatedMs = Date.now(); progWrite(lv.p, lv.prog); } } // 2026-11-20 재개 때 끊긴 실행의 남은 프로세스 정리용(reapOrphans)
     this.post({ type: 'proc', id, label, state: 'start' }); this.updateBusy();
@@ -954,7 +1104,7 @@ class WB {
   //   path = 실행 파일 · waitPort/waitSec = 그 포트가 열릴 때까지 대기(안 열리면 실행 안 함) · proc = 이미 실행 중이면 또 띄우지 않음
   //   requireConfig = 실행 파일 옆 설정(ClientConfig.xml)의 접속 주소가 기대값일 때만 실행 — 재빌드로 원본 서버 주소로 되돌아간 채 띄우는 사고 방지
   async launchApp(p, it, name) {
-    const say = (t, cls) => { this.out('task', t + '\n', cls || ''); this.post({ type: 'chat', role: 'meta', text: t }); };
+    const say = (t, cls) => { this.out('task', t + '\n', cls || '', 1); this.post({ type: 'chat', role: 'meta', text: t }); };
     const exe = substQ(it.path, { root: p.root });
     if (!exe || !fs.existsSync(exe)) { say(`✖ ${name} 실행 파일 없음: ${exe}`, 'bad'); return false; }
     if (it.proc) {
@@ -988,7 +1138,7 @@ class WB {
   startServerStream(p, it, cwd, name) {
     const r = serverSvc.start(p, it, cwd, name, (t, c) => this.out('task', t, c));
     this.out('task', `▶ ${name} 기동 요청. 출력은 VMO 창 ${serverSvc.streamOf(it.port, name) === 'be' ? 'BE Log' : serverSvc.streamOf(it.port, name) === 'fe' ? 'FE Log' : '서버 Log'}\n`, 'cmd');
-    r.then(x => { if (!x) return; this.out('task', `${x.ok ? '✅' : '✖'} ${name} ${x.msg} (${x.sec}s)\n`, x.ok ? 'ok' : 'bad'); this.post({ type: 'chat', role: 'meta', text: `${x.ok ? '✅' : '✖'} ${name} ${x.msg} (${x.sec}s)` }); }, () => { });
+    r.then(x => { if (!x) return; this.out('task', `${x.ok ? '✅' : '✖'} ${name} ${x.msg} (${x.sec}s)\n`, x.ok ? 'ok' : 'bad', 1); this.post({ type: 'chat', role: 'meta', text: `${x.ok ? '✅' : '✖'} ${name} ${x.msg} (${x.sec}s)` }); }, () => { });
     return r;
   }
 
@@ -1044,7 +1194,7 @@ class WB {
     if (this.claudeProc) {
       const t0 = Date.now(); let told = false; const w0 = chainWait(this, 'AI Agent 가 다른 요청에 응답 중'); // R312
       while (this.claudeProc && Date.now() - t0 < maxMs) {
-        if (!told) { told = true; this.out('task', `⏳ ${label}: AI Agent 가 다른 요청(사용자 채팅 등)에 응답 중. 끝나면 이어서 진행합니다\n`, 'warn'); this.post({ type: 'chat', role: 'meta', text: `⏳ ${label} 대기. AI Agent 가 다른 응답 중` }); }
+        if (!told) { told = true; this.out('task', `⏳ ${label}: AI Agent 가 다른 요청(사용자 채팅 등)에 응답 중. 끝나면 이어서 진행합니다\n`, 'warn', 1); this.post({ type: 'chat', role: 'meta', text: `⏳ ${label} 대기. AI Agent 가 다른 응답 중` }); }
         await new Promise(r => setTimeout(r, 2000));
       }
       chainWait(this, w0); this._waitMs = (this._waitMs || 0) + (Date.now() - t0);
@@ -1071,16 +1221,18 @@ class WB {
   /** 2026-11-20: 체인 밖 AI 호출(메뉴 · 채팅)도 창 다시 로드 뒤 이어받을 수 있게 1단계 재개 기록(kind claude · single)을 남긴다. 체인 안 호출(source chain)은 체인 기록이 맡음 */
   askClaude(p, prompt, harness, hmeta = {}) {
     const scr = screenIdOf(this); // 재개 원장: 화면 ID 없는 창의 AI 대화는 원장에 쓰지 않음(2026-11-23 18:46 screen '' 기록)
-    const track = !this.headless && !this.orch && hmeta.source !== 'chain' && !this.claudeProc && !!scr;
+    // 2026-12-03 사용자 지시 'VMA 의 작업도 리로드 시 중단된 작업 재개': VMA 창(free)은 화면 ID 없이 free 표시로 원장에 씀
+    const fr = !!this.free && !scr;
+    const track = !this.headless && !this.orch && hmeta.source !== 'chain' && !this.claudeProc && (!!scr || fr);
     if (!track) return this.askClaudeCore(p, prompt, harness, hmeta);
-    const t0 = Date.now(); const label = hmeta.label || `AI 대화 · ${String(hmeta.text || prompt).replace(/\s+/g, ' ').slice(0, 40)}`;
-    const prog = { runId: `${scr || `WB${this.inst}`}_${t0}_ai`, screen: scr, chainId: 'claude', label, kind: 'claude', single: true, wb: this.inst, job: '', t0, startedAt: history.nowLocal ? history.nowLocal(new Date(t0)) : '', steps: 1, sig: 'claude', res: [], shown: [0], cur: 0, curActor: 'claude', curTask: '', curName: label, harness: harness !== false, ownerPid: process.pid, updatedMs: t0, prompt: String(prompt).slice(0, 60000), source: hmeta.source || '', menu: hmeta.menu || '', sub: { session: this.claudeSession || '' } };
+    const t0 = Date.now(); const label = hmeta.label || `${fr ? `${freeName()} 대화` : 'AI 대화'} · ${String(hmeta.text || prompt).replace(/\s+/g, ' ').slice(0, 40)}`;
+    const prog = { runId: `${scr || `${fr ? 'VMA' : 'WB'}${this.inst}`}_${t0}_ai`, screen: scr, free: fr, chainId: 'claude', label, kind: 'claude', single: true, wb: this.inst, job: '', t0, startedAt: history.nowLocal ? history.nowLocal(new Date(t0)) : '', steps: 1, sig: 'claude', res: [], shown: [0], cur: 0, curActor: 'claude', curTask: '', curName: label, harness: harness !== false, ownerPid: process.pid, updatedMs: t0, prompt: String(prompt).slice(0, 60000), source: hmeta.source || '', menu: hmeta.menu || '', sub: { session: this.claudeSession || '' } };
     progWrite(p, prog); const lv = { p, evCh: { wb: this.inst, screen: scr, job: '' }, t0, prog, single: true, wb: this }; liveChains.set(prog.runId, lv);
     const prevOn = this._onSession; this._onSession = sid => { prog.sub.session = sid; prog.updatedMs = Date.now(); progWrite(p, prog); if (prevOn) try { prevOn(sid); } catch { } };
     return this.askClaudeCore(p, prompt, harness, Object.assign({}, hmeta, { runId: prog.runId })).finally(() => { this._onSession = prevOn; liveChains.delete(prog.runId); if (!lv.aborted) progDel(p, prog.runId, 'normalEnd'); });
   }
   askClaudeCore(p, prompt, harness, hmeta = {}) {
-    if (this.claudeProc) { vscode.window.showWarningMessage(`워크벤치 #${this.inst}: AI Agent 가 아직 응답 중입니다. 중지 후 다시 보내세요.`); return Promise.resolve(null); }
+    if (this.claudeProc) { vscode.window.showWarningMessage(`VMU#${this.inst}: AI Agent 가 아직 응답 중입니다. 중지 후 다시 보내세요.`); return Promise.resolve(null); }
     return new Promise(resolveDone => { let resultError = false; this._htmlSeen = new Set(); const aiLinks = []; // 2026-11-26 R193(개선안 20261124232610_SELF): AI 가 돌린 도구 출력의 '@@LINK 라벨|경로' 줄
     // 첨부 파일 → Claude Code 에 @path 토큰으로 전달
     const atPrefix = this.attached.length ? this.attached.map(f => `@${f.path.replace(/\\/g, '/')}`).join(' ') + '\n' : '';
@@ -1095,10 +1247,10 @@ class WB {
     // 1.7.5: p.claude = 자동 선택된 최신 CLI 전체 경로 — shell 실행이므로 공백 경로 인용
     // 1.8.0: Claude 프롬프트(🛠️/🧯/💬 보완 포함)도 작업 전·후 스냅샷 — 화면ID 가 있을 때 FE 페이지 + DB 객체(both)
     // 1.9.36: 화면 ID 가 없어도 실행 기록(scope none) — 메뉴 이름·프롬프트 원문·출처를 함께 남긴다
-    let hdir = null; try { const sid = (s.id || '').toUpperCase(); hdir = history.begin(Object.assign({}, p, { pageDirOf: this.api.pageDirOf }), sid, 'claude', (hmeta.label || prompt).replace(/\s+/g, ' ').slice(0, 140), sid ? 'both' : 'none', { source: hmeta.source || 'prompt', label: hmeta.label || '', text: hmeta.text || prompt, job: this.jobId || '' }); this.recBegin(hdir); } catch { }
+    let hdir = null; try { const sid = (s.id || '').toUpperCase(); hdir = history.begin(Object.assign({}, p, { pageDirOf: this.api.pageDirOf }), sid, 'claude', (hmeta.label || prompt).replace(/\s+/g, ' ').slice(0, 140), sid ? 'both' : 'none', { source: hmeta.source || 'prompt', label: hmeta.label || '', text: hmeta.text || prompt, job: this.jobId || '', win: this.free ? 'vma' : 'vmu' }); this.recBegin(hdir); } catch { }
     const child = cp.spawn(/\s/.test(p.claude) ? `"${p.claude}"` : p.claude, claudeArgs(p, this.claudeSession, overrides), { cwd: p.root, shell: process.platform === 'win32', env });
-    this.claudeProc = child; this.post({ type: 'claude', state: 'start' }); this.updateBusy();
-    const evC0 = Date.now(); const evCB = { wb: this.inst, screen: (s.id || '').toUpperCase(), source: hmeta.source || 'prompt', label: String(hmeta.label || '').slice(0, 140), childPid: child.pid || null, harness: !!harness };
+    this.claudeProc = child; this.post({ type: 'claude', state: 'start' }); this.updateBusy(); doneClear(this);
+    const evC0 = Date.now(); const evCB = { wb: this.inst, win: this.free ? 'vma' : '', screen: (s.id || '').toUpperCase(), source: hmeta.source || 'prompt', label: String(hmeta.label || (!s.id ? promptBrief(hmeta.text || prompt) : '')).slice(0, 140), childPid: child.pid || null, harness: !!harness };
     const evRun = hmeta.runId || (hmeta.source === 'chain' ? runIdOf(this) : ''); // 시작 때 정함(창 종료 때는 끝 기록 전에 liveChains 가 비워짐)
     evt(p, 'claude.start', Object.assign({ model: overrides.model || p.claudeModel || '', permissionMode: overrides.permissionMode || '', resume: !!this.claudeSession, promptHead: String(prompt || '').replace(/\s+/g, ' ').slice(0, 200) }, evCB));
     let buf = ''; let any = false;
@@ -1106,7 +1258,7 @@ class WB {
     //   '보고 완료 · 후속 작업 진행 중'(run pending). 10초마다 다시 보고 전부 끝났을 때 '완료'. 조회 실패면 완료로 바꾸지 않고 '확인 불가' 를 적는다
     let doneMsg = null, finished = false, pendTimer = null, pendSince = 0;
     const descText = procDetail;
-    const finish = (ok, text) => { if (finished) return; finished = true; if (pendTimer) { clearInterval(pendTimer); pendTimer = null; } this.post({ type: 'run', state: 'done', ok, text }); };
+    const finish = (ok, text) => { if (finished) return; finished = true; if (pendTimer) { clearInterval(pendTimer); pendTimer = null; } this.post({ type: 'run', state: 'done', ok, text }); doneMark(this); };
     const settle = () => {
       if (finished || !doneMsg) return;
       const ds = liveDescendants(child.pid);
@@ -1127,17 +1279,20 @@ class WB {
     //   입력(stdin)을 stream-json 으로 열어 두고, 실행 중에 보낸 프롬프트는 같은 프로세스에 사용자 메시지 1줄로 쓴다. Claude Code 가 진행 중인 응답의
     //   다음 도구 경계에서 추가 지시로 반영한다(11-18 18:5x 2.1.318 실측: 도구 실행 중 보낸 지시가 같은 응답 결과 1건에 반영).
     //   결과(result) 뒤 IDLE_MS 동안 새 출력·새 입력이 없으면 입력을 닫아 종전처럼 프로세스가 끝나게 한다.
-    const IDLE_MS = 2500; let idleTimer = null; let inputOpen = true; let afterResult = false;
+    const BG_END_IDLE_MS = Number(process.env.VM_TEST_CLAUDE_BGEND_MS) > 0 ? Number(process.env.VM_TEST_CLAUDE_BGEND_MS) : 30000; const bgOpen = new Map(); this.claudeBgOnly = false; // 2026-12-03 백그라운드 작업 task_id → 설명
+    const IDLE_MS = Number(process.env.VM_TEST_CLAUDE_IDLE_MS) > 0 ? Number(process.env.VM_TEST_CLAUDE_IDLE_MS) : 2500; let idleTimer = null; let inputOpen = true; let afterResult = false; // 2026-12-03 IDLE_MS 는 시험 실행기(test/run_all.js)만 짧게
     // 2026-11-18 사용자 '숫자 답은 DASHBOARD 로 — 표현되지 않음': 같은 프로세스에 이어 넣은 질문(claudeInject)은 close 때 검사하던 첫 질문(prompt)과 달라 현황판 조건을 못 탔다
     //   → 턴마다 그 턴의 질문(turnPrompt)으로 결과(result) 때 검사 · 한 턴 1회(turnStatusDone)
     let turnPrompt = prompt; let turnStatusDone = false;
     const closeInput = () => { if (!inputOpen) return; inputOpen = false; if (idleTimer) { clearTimeout(idleTimer); idleTimer = null; } try { child.stdin.end(); } catch { } };
     const writeUser = text => { this._inputMs = Date.now(); try { child.stdin.write(JSON.stringify({ type: 'user', message: { role: 'user', content: [{ type: 'text', text }] } }) + '\n'); return true; } catch { return false; } };
-    this.claudeInject = text => {
+    this.claudeInject = (text, o = {}) => { // o.pre = AI 에 보내는 글 앞에만 붙는 지시(Console 에는 입력한 글만)
       if (!inputOpen || child.exitCode != null || child.killed) return false;
       if (idleTimer) { clearTimeout(idleTimer); idleTimer = null; }
       const ap = this.attached.length ? this.attached.map(f => `@${f.path.replace(/\\/g, '/')}`).join(' ') + '\n' : '';
-      if (!writeUser(ap + text)) return false;
+      if (!writeUser(ap + (afterResult ? '' : (o.pre || '')) + text)) return false; // 2026-12-03 보고 뒤(백그라운드 작업만 남음)에 넣는 글 = 새 요청이라 합침 지시를 붙이지 않음
+      if (!s.id) { const lb = promptBrief(text); if (lb) try { evt(p, 'claude.label', Object.assign({}, evCB, { label: lb })); } catch { /* 기록 실패는 무시 */ } } // 2026-12-04 VMO 카드 = 마지막 프롬프트 요약
+      if (this.claudeBgOnly) { this.claudeBgOnly = false; this.updateBusy(); }
       this.curAsk = `${afterResult ? '' : (this.curAsk || '') + '\n'}${text}`.slice(-4000);
       turnPrompt = afterResult ? text : `${turnPrompt}
 ${text}`; turnStatusDone = false; if (afterResult) this._htmlSeen = new Set();
@@ -1146,34 +1301,46 @@ ${text}`; turnStatusDone = false; if (afterResult) this._htmlSeen = new Set();
       if (afterResult) { // 결과를 낸 뒤라면 새 응답 = 새 상황판
         afterResult = false; doneMsg = null; finished = false; pendSince = 0; if (pendTimer) { clearInterval(pendTimer); pendTimer = null; }
         this.post({ type: 'chat', role: 'user', text: ap + text });
-      } else this.post({ type: 'chat', role: 'meta', text: `➕ 추가 지시. 진행 중인 응답에 이어서 반영합니다(중지 없음): ${text.replace(/\s+/g, ' ').slice(0, 160)}` });
+      } else this.post({ type: 'chat', role: 'meta', inject: String(text).slice(0, 4000), text: `➕ 추가 지시. 진행 중인 응답에 이어서 반영합니다(중지 없음): ${text.replace(/\s+/g, ' ').slice(0, 160)}` }); // 2026-12-03 inject = Claude Code 방식에서 타임라인 안 사용자 상자
       return true;
     };
     const handle = line => {
       let j; try { j = JSON.parse(line); } catch { this.out('claude', line + '\n'); return; }
-      if (j.type === 'result') { afterResult = true; if (idleTimer) clearTimeout(idleTimer); idleTimer = setTimeout(closeInput, IDLE_MS); }
-      else if (!(j.type === 'system' && j.subtype === 'thinking_tokens') && idleTimer) { clearTimeout(idleTimer); idleTimer = null; afterResult = false; }
+      // 2026-12-03 사용자 'SSP0046 CHECKLIST 는 다른 세션의 작업. VMA 가 그 작업 종료 여부에 영향을 받으면 안 됨': 23:20 VMA 실행이 띄운 cap_watch.py(run_in_background, 제한 7200초)가
+      //   23:34:45 보고 뒤에도 남아 실행이 '후속 작업 진행 중'으로 묶이고 다음 프롬프트가 대기열로 감. VMA 창은 보고 시점에 백그라운드 작업(is_backgrounded)만 남으면
+      //   완료로 마감하고 입력을 열어 둔다(다음 프롬프트 = 같은 프로세스에 바로 넣음). 마지막 백그라운드 작업이 끝나면 30초 뒤 입력을 닫는다(그 사이 새 출력이 오면 취소)
+      if (j.type === 'system' && j.subtype === 'task_started' && j.is_backgrounded === true && j.task_id) bgOpen.set(String(j.task_id), String(j.description || '').slice(0, 160));
+      const bgEnd = j.type === 'system' && j.subtype === 'task_notification' && !!j.task_id && bgOpen.delete(String(j.task_id)) && !bgOpen.size && afterResult && inputOpen;
+      if (bgEnd) { if (idleTimer) clearTimeout(idleTimer); idleTimer = setTimeout(closeInput, BG_END_IDLE_MS); }
+      else if (j.type === 'result') { afterResult = true; if (idleTimer) clearTimeout(idleTimer); idleTimer = this.free && bgOpen.size ? null : setTimeout(closeInput, IDLE_MS); }
+      else if (!(j.type === 'system' && j.subtype === 'thinking_tokens') && j.type !== 'keep_alive' && idleTimer) { clearTimeout(idleTimer); idleTimer = null; afterResult = false; } // keep_alive = 백그라운드 작업 대기 중 CLI 가 보내는 줄(새 출력 아님)
+      if (finished && this.claudeBgOnly && j.type === 'assistant') { finished = false; doneMsg = null; pendSince = 0; this.claudeBgOnly = false; this.updateBusy(); } // 백그라운드 작업 알림으로 AI 가 새 턴을 시작함
       if (j.type === 'system' && j.session_id) {
         this.claudeSession = j.session_id;
         this.post({ type: 'session', id: this.claudeSession }); if (this._onSession) try { this._onSession(j.session_id); } catch { } // 2026-11-20 재개 기록
         // 1.7: Claude Code system init 에 model 필드가 있으면 UI 모델 라벨에 즉시 반영 (최신 모델이 자동 노출됨)
         if (j.model) this.post({ type: 'model', name: String(j.model) });
       }
+      else if (j.type === 'system' && j.subtype) this.ccSys(j); // 2026-12-03 Claude Code 방식: 대화 압축, 생각 토큰, 백그라운드 작업, hook
+      else if (j.type === 'tool_progress' && j.parent_tool_use_id) { if (!j.heartbeat || !(Number(j.elapsed_time_seconds) % 10)) this.post({ type: 'chat', role: 'cc', k: 'prog', id: String(j.parent_tool_use_id), sec: Number(j.elapsed_time_seconds) || 0 }); }
       else if (j.type === 'assistant' && j.message && Array.isArray(j.message.content)) {
+        const par = j.parent_tool_use_id ? String(j.parent_tool_use_id) : ''; // 하위 에이전트(Agent) 안 메시지
         if (j.message.model) this.post({ type: 'model', name: String(j.message.model) });
         for (const c of j.message.content) {
-          if (c.type === 'text' && c.text) { any = true; this.post({ type: 'chat', role: 'assistant', text: c.text }); if (c.text.includes('@@HTML')) this.postHtmlMarks(p, c.text); }
+          if (c.type === 'text' && c.text) { any = true; this.post({ type: 'chat', role: 'assistant', text: c.text, parent: par }); if (c.text.includes('@@HTML')) this.postHtmlMarks(p, c.text); }
           else if (c.type === 'tool_use') {
             // 1.8.4: 할 일 목록(TodoWrite) = Step 총수/현재 Step 의 원천 → 상황판 헤더로. 그 외 도구는 이름·요약을 분리해 Step 카드 안에 묶는다
             if (c.name === 'TodoWrite' && c.input && Array.isArray(c.input.todos)) this.post({ type: 'todos', items: c.input.todos.map(x => ({ content: String(x.content || ''), status: String(x.status || ''), active: String(x.activeForm || '') })) });
-            else this.post({ type: 'chat', role: 'tool', name: c.name, text: `${c.name} ${summ(c.input)}`, brief: toolBrief(c.name, c.input, p.language === 'ko') });
+            else this.post({ type: 'chat', role: 'tool', name: c.name, id: c.id || '', parent: par, cc: ccTool(c.name, c.input, p.root), text: `${c.name} ${summ(c.input)}`, brief: toolBrief(c.name, c.input, p.language === 'ko') }); // 2026-12-03 id, cc = Claude Code 방식 표시
           }
+          else if (c.type === 'thinking' && !par) this.post({ type: 'chat', role: 'thinking', text: String(c.thinking || '').slice(0, 6000) }); // 2026-12-03 'Thought for Ns'
         }
       }
       else if (j.type === 'user' && j.message && Array.isArray(j.message.content)) {
+        const par = j.parent_tool_use_id ? String(j.parent_tool_use_id) : '';
         for (const c of j.message.content) if (c.type === 'tool_result') {
           const t = typeof c.content === 'string' ? c.content : Array.isArray(c.content) ? c.content.map(x => x.text || '').join('\n') : '';
-          if (t) this.post({ type: 'chat', role: 'result', text: t.length > 1200 ? t.slice(0, 1200) + ` … (+${t.length - 1200})` : t });
+          if (t || c.is_error) this.post({ type: 'chat', role: 'result', id: c.tool_use_id || '', parent: par, x: ccRes(j.tool_use_result), err: c.is_error === true, n: t.split('\n').length, text: t.length > 3000 ? t.slice(0, 3000) + ` … (+${t.length - 3000})` : t }); // 2026-12-03 id(도구와 짝), err(빨간 점), n(줄 수), 3000자
           if (t && t.includes('@@HTML')) this.postHtmlMarks(p, t);
           if (t && t.includes('@@LINK')) for (const ln of t.split(/\r?\n/)) { const mm = /^@@LINK\s+([^|]+)\|(.+)$/.exec(ln.trim()); if (mm && aiLinks.length < 50) aiLinks.push({ label: mm[1].trim(), file: path.resolve(p.root, mm[2].trim()) }); } // spawnStream noteLink 와 같은 정규식
         }
@@ -1182,11 +1349,21 @@ ${text}`; turnStatusDone = false; if (afterResult) this._htmlSeen = new Set();
         if (j.session_id) this.claudeSession = j.session_id; if (j.is_error) resultError = true; else this._resultOkMs = Date.now(); /* 2026-11-23 답을 받은 시각(창 종료 때 재개 기록을 남길지 판단) */
         evt(p, 'claude.result', Object.assign({ session: j.session_id || '', isError: !!j.is_error, turns: j.num_turns || 0, ms_api: j.duration_ms || 0, costUsd: j.total_cost_usd != null ? Number(j.total_cost_usd) : null, resultHead: j.is_error ? String(j.result || '').slice(0, 300) : '' }, evCB));
         if (j.is_error && j.result && !any) this.post({ type: 'chat', role: 'assistant', text: String(j.result) });
+        if (j.is_error) this.post({ type: 'chat', role: 'cc', k: 'err', sub: String(j.subtype || ''), text: String(j.result || (Array.isArray(j.errors) ? j.errors.join('\n') : '') || '').slice(0, 1500) }); // 2026-12-03 Claude Code 방식 오류 띠
+        if (j.is_error && require('./claude-login').isAuthFail(j.result)) this._authFail = { prompt, harness, hmeta, text: String(j.result || '').slice(0, 300) }; // 2026-12-04 로그인 만료 = 실행 끝(close) 뒤 로그인 창 열기
+        if (Array.isArray(j.permission_denials) && j.permission_denials.length) this.post({ type: 'chat', role: 'cc', k: 'deny', items: j.permission_denials.slice(0, 20).map(d => ({ name: String(d.tool_name || ''), id: String(d.tool_use_id || ''), in: String((d.tool_input && (d.tool_input.command || d.tool_input.file_path)) || '').slice(0, 300) })) });
         // 1.8.4: 최종 결과 = 상황판 마감(run done) — 헤더 상태·진행바 100%·최종 보고 펼침
         // 1.9.30: 자식 프로세스가 살아 있으면 마감하지 않고 '보고 완료 · 후속 작업 진행 중' (settle 이 끝을 확인한 뒤 마감)
         if (!turnStatusDone) { turnStatusDone = true; this.autoStatusHtml(p, (s.id || '').toUpperCase(), turnPrompt); }
         doneMsg = { ok: !j.is_error, text: `${j.is_error ? '✖ 오류' : '✓ 완료'} · ${j.num_turns || ''}턴 · ${Math.round((j.duration_ms || 0) / 1000)}s` };  // 2026-11-20 사용자 지시: 답변 끝 문구에 비용(USD) 표시 안 함 · 비용은 claude.result 사건(costUsd)에만 기록
-        settle();
+        if (this.free && bgOpen.size) { // 2026-12-03 VMA: 백그라운드 작업만 남음 = 완료 마감, 남은 작업과 PID 표시, 입력 열어 둠
+          const ds = liveDescendants(child.pid) || []; const names = [...bgOpen.values()].map(x => x || '(설명 없음)');
+          this.claudeBgOnly = true;
+          finish(doneMsg.ok, `${doneMsg.text} · 백그라운드 작업 ${bgOpen.size}개 계속 실행(완료 판정에 넣지 않음)`);
+          this.post({ type: 'chat', role: 'meta', text: `보고 완료. AI 가 띄운 백그라운드 작업 ${bgOpen.size}개(${names.join(', ').slice(0, 200)})는 이 창 작업과 따로 계속 돕니다. 다음 프롬프트는 기다리지 않고 바로 넣습니다. ⏹ 중지를 누르면 이 작업도 함께 끝납니다${ds.length ? ` (${procSummary(ds)})` : ''}`, detail: ds.length ? procDetail(ds) : '' });
+          evt(p, 'claude.bgOnly', Object.assign({ tasks: [...bgOpen.entries()].map(([id, d]) => ({ id, desc: d })), pids: ds.map(x => x.pid) }, evCB));
+          this.updateBusy(); setTimeout(() => this.drainQueue(), 500);
+        } else settle();
       }
     };
     const onData = d => { buf += d.toString('utf8'); const lines = buf.split(/\r?\n/); buf = lines.pop(); for (const ln of lines) if (ln.trim()) handle(ln); };
@@ -1207,10 +1384,12 @@ ${text}`; turnStatusDone = false; if (afterResult) this._htmlSeen = new Set();
     child.on('close', code => {
       if (buf.trim()) handle(buf);
       inputOpen = false; if (idleTimer) { clearTimeout(idleTimer); idleTimer = null; } this.claudeInject = null;
-      this.claudeProc = null;
+      this.claudeProc = null; this.claudeBgOnly = false;
       // 1.9.30: 보고 뒤 후속 작업이 돌던 중 종료 코드≠0 = 중지(taskkill /T) — 후속 작업도 함께 죽었음을 적는다. 정상 종료면 고아가 남아 있을 수 있으므로 settle 이 끝을 확인
       if (doneMsg && !finished) { if (code !== 0 && pendSince) finish(false, `⏹ 중지. 보고 뒤 돌고 있던 후속 작업 ${Math.round((Date.now() - pendSince) / 1000)}s 만에 함께 종료됨(그 작업의 결과는 소실·재실행 필요)`); else settle(); }
-      this.post({ type: 'claude', state: 'end', code }); this.updateBusy();
+      this.post({ type: 'claude', state: 'end', code, by: child.vmStopBy || '' }); this.updateBusy();
+      if (!this.orch && !this.headless) try { pickRefresh(p); } catch (ex) { require('./orch-errlog').note('workbench', 'pickRefresh', ex); } // 2026-12-04 작업 고르기: 방금 보낸 글을 목록에 바로 반영(백그라운드)
+      if (this._authFail) { const af = this._authFail; this._authFail = null; try { authLogin(this, p, af); } catch (ex) { require('./orch-errlog').note('workbench', 'authLogin', ex); } } // 2026-12-04 사용자 'Claude 로그인이 안 될 때 로그인 처리'
       if (code === 0 && aiLinks.length) { const lk = aiLinks.slice(); revealCloudReadme(p, lk, this.quiet).then(ok => { if (ok) { const rd = cloudReadmeOf(p, lk); this.post({ type: 'chat', role: 'meta', text: `클라우드 이관 패키지: ${rd ? path.relative(p.root, rd.file).split(path.sep).join('/') : ''} · 탐색기 이동`, detail: lk.map(x => `${x.label}: ${path.relative(p.root, x.file).split(path.sep).join('/')}`).join('\n') }); } }, () => { }); } // R193: README 는 열지 않음(R196)
       if (logWs) try { logWs.end(`\n--- exit ${code} ---\n`); } catch { }
       evt(p, 'claude.end', Object.assign({ exit: code, ms_run: Date.now() - evC0, anyOutput: any, resultError, session: this.claudeSession || '', stderrTail: errTail.slice(-6).join(' | ').slice(0, 800), log: logF ? path.relative(p.root, logF) : '', runId: evRun, stoppedBy: child.vmStopBy || '' }, evCB));
@@ -1221,7 +1400,7 @@ ${text}`; turnStatusDone = false; if (afterResult) this._htmlSeen = new Set();
         this.post({ type: 'chat', role: 'meta', text: `✖ claude 종료 코드 ${code}: ${hint}\nstderr: ${why}${logF ? `\n로그: ${path.relative(p.root, logF)}` : ''}` });
       }
       if (!turnStatusDone) { turnStatusDone = true; this.autoStatusHtml(p, (s.id || '').toUpperCase(), turnPrompt); } // 2026-11-18: 건수 현황 질문 = 답변에 현황판 표시 줄이 없어도 VM 이 현황판을 그린다(턴 결과 때 이미 했으면 생략)
-      if (hdir) { try { history.finish(Object.assign({}, p, { pageDirOf: this.api.pageDirOf }), hdir, code, 'end'); const hm = JSON.parse(fs.readFileSync(path.join(hdir, 'meta.json'), 'utf8')); const n = (hm.changed || []).length; if (hm.scope !== 'none') this.post({ type: 'chat', role: 'meta', text: `🕒 수정 이력 저장. 변경 ${n}개 파일 (이력 탭에서 수정전 ↔ 수정후 비교)` }); } catch { } this.post({ type: 'history', html: history.innerHtml(p, 'screen', '') }); }
+      if (hdir) { try { history.finish(Object.assign({}, p, { pageDirOf: this.api.pageDirOf }), hdir, code, 'end'); const hm = JSON.parse(fs.readFileSync(path.join(hdir, 'meta.json'), 'utf8')); const n = (hm.changed || []).length; if (hm.scope !== 'none') this.post({ type: 'chat', role: 'meta', text: `🕒 수정 이력 저장. 변경 ${n}개 파일 (이력 탭에서 수정전 ↔ 수정후 비교)` }); } catch { } this.post({ type: 'history', html: history.innerHtml(p, 'screen', '', 'all', 'rev', this.free ? 'vma' : '') }); }
       // 2026-11-19 VMO P4: 세션 이어받기 실패(출력 없이 종료 + stderr 에 세션 없음)를 호출자에게 알린다 — 체인은 새 세션으로 1회 다시 보낸다
       const resumeFail = code !== 0 && !any && /No conversation found|session.*not found/i.test(errTail.join(' | '));
       resolveDone({ code, ok: code === 0 && !resultError, error: resultError, resumeFail });
@@ -1288,12 +1467,22 @@ ${text}`; turnStatusDone = false; if (afterResult) this._htmlSeen = new Set();
   /** 체인에서 지금 단계 뒤에 AI 단계가 남았는가 */
   chainAiLeft() { const c = this.chainCtx; return !!(c && Array.isArray(c.steps) && c.steps.slice(c.i + 1).some(st => st && (st.claude || st.claudeOf))); }
   enqueuePrompt(text, run, o = {}) {
-    this.pq = this.pq || []; this.pqSeq = (this.pqSeq || 0) + 1; const qit = { qid: this.pqSeq, text, run }; if (o.front) this.pq.unshift(qit); else this.pq.push(qit);
+    this.pq = this.pq || []; this.pqSeq = (this.pqSeq || 0) + 1; const qit = { qid: this.pqSeq, text, run, mk: o.mk || null }; if (o.front) this.pq.unshift(qit); else this.pq.push(qit);
     this.post({ type: 'chat', role: 'meta', text: `⏳ 대기열에 넣음(${o.front ? '맨 앞' : `${this.pq.length}번째`}${o.why ? `, ${o.why}` : ''}). ${(this.chainN || 0) > 0 ? '일괄 작업' : '진행 중인 응답'}이 끝나면 자동으로 보냅니다: ${text.replace(/\s+/g, ' ').slice(0, 80)}` });
     this.postQueue();
   }
   drainQueue() {
+    if (this.pq && this.pq.length && this.claudeProc && this.claudeBgOnly && this.claudeInject && !(this.chainN > 0)) { // 2026-12-03 VMA 보고 뒤 백그라운드 작업만 남음 = 대기열을 같은 프로세스에 바로 넣음
+      const all = this.pq.splice(0); this.postQueue(); const txt = all.length > 1 ? freeMergeText(all.map(x => x.text)) : all[0].text;
+      if (this.claudeInject(txt)) { this.post({ type: 'chat', role: 'meta', text: `▶ 대기열 ${all.length}건 전송. 백그라운드 작업은 기다리지 않음` }); return; }
+      this.pq.unshift(...all); this.postQueue(); return;
+    }
     if (!this.pq || !this.pq.length || this.claudeProc || (this.chainN || 0) > 0) return;
+    if (this.free && this.pq.length > 1 && this.pq.every(x => x.mk)) { // 2026-12-03 사용자: VMA 추가 프롬프트 = 한 작업, 결론 한 번
+      const all = this.pq.splice(0); this.postQueue(); const txt = freeMergeText(all.map(x => x.text));
+      this.post({ type: 'chat', role: 'meta', text: `▶ 대기열 ${all.length}건을 한 요청으로 묶어 전송. 결론은 한 번에 보고` });
+      try { all[0].mk(txt)(); } catch (e) { this.out('task', `대기열 전송 실패: ${e.message}\n`, 'bad'); } return;
+    }
     const it = this.pq.shift(); this.postQueue();
     this.post({ type: 'chat', role: 'meta', text: `▶ 대기열 전송(남은 ${this.pq.length}건)` });
     try { it.run(); } catch (e) { this.out('task', `대기열 전송 실패: ${e.message}\n`, 'bad'); }
@@ -1310,7 +1499,7 @@ ${text}`; turnStatusDone = false; if (afterResult) this._htmlSeen = new Set();
     this.post({ type: 'chat', role: 'meta', text: '⏭ 지금 넣을 수 없음. AI Agent 가 보고를 끝내 입력이 닫혔습니다. 멈추지 않고 대기열 맨 앞에 두었다가 프로세스가 끝나면 바로 보냅니다(즉시 보내려면 ⏹ 중지 후 전송).' });
   }
   // 2026-11-20 작업 재개: 이 창 화면 ID 의 끊긴 체인 기록을 Console 위 띠로 보낸다(업무 작업 VMW 화면 포함)
-  postResume() { try { if (this.headless || this.orch) return; const p = this.api.paths(); const id = mirrorIdOf(this) || screenIdOf(this); const items = ledgerView(p, 'wb', id); /* 2026-11-20: 다시 로드 뒤 연 창은 titleId 없음 → 저장된 화면 ID */ this.post({ type: 'resumeInfo', screen: id || '', items: items.slice(0, 5).map(r => ({ runId: r.runId, label: r.label, screen: r.screen, from: r.resumeFrom, of: r.steps, what: resumePlan(p, this.api, r).text, restart: resumePlan(p, this.api, r).restart, at: dfmt.fmtDT(r.interruptedAt || ''), job: r.job || '' })) }); } catch { /* 띠 없음 */ } }
+  postResume() { try { if (this.headless || this.orch) return; const p = this.api.paths(); const id = this.free ? '' : (mirrorIdOf(this) || screenIdOf(this)); const items = this.free ? ledgerView(p, 'vma') : ledgerView(p, 'wb', id); /* 2026-11-20: 다시 로드 뒤 연 창은 titleId 없음 → 저장된 화면 ID · 2026-12-03 VMA 창 = VMA 기록 */ this.post({ type: 'resumeInfo', screen: id || '', items: items.slice(0, 5).map(r => ({ runId: r.runId, label: r.label, screen: r.screen || (r.free ? freeName() : ''), from: r.resumeFrom, of: r.steps, what: resumePlan(p, this.api, r).text, restart: resumePlan(p, this.api, r).restart, at: dfmt.fmtDT(r.interruptedAt || ''), job: r.job || '' })) }); } catch { /* 띠 없음 */ } }
   async runChain(p, item, id, harness, opts) {
     this.chainN = (this.chainN || 0) + 1; this.postQueue();
     try { return await this._runChain(p, item, id, harness, opts); }
@@ -1327,7 +1516,7 @@ ${text}`; turnStatusDone = false; if (afterResult) this._htmlSeen = new Set();
     { const meas = steps.some(st => { const t = st.task && this.api.findTask(st.task); return !!(t && MEASURE_RE.test(`${t.script || ''} ${(t.args || []).join(' ')}`)); }); const pend = meas ? planPending(p.root) : []; // R230: 계획 구현 항목이 남았으면 측정 체인을 시작하지 않음
       if (pend.length) { this.lastBlock = `계획 구현 항목 ${pend.length}건 남음(${pend.slice(0, 6).join(', ')}${pend.length > 6 ? ' 외' : ''}). 구현을 끝내고 plan_state.py done 으로 표시한 뒤 측정`; this.out('task', `⛔ ${item.label} · ${id}: ${this.lastBlock}\n`, 'bad'); evt(p, 'chain.block', { screen: id, chain: item.chainId || '', why: 'plan', pending: pend.length, job: this.jobId || '' }); return; } }
     const t0 = Date.now(); const res = []; let stopped = false; const fresh0 = resume && resume.t0 ? resume.t0 : t0; const resumeIdx = resume ? Math.max(0, (resume.resumeFrom || 1) - 1) : 0; // 재개 = 원래 체인 시작 시각 기준으로 '이번 실행 결과' 판정
-    let chHist = null; try { chHist = history.begin(Object.assign({}, p, { pageDirOf: this.api.pageDirOf }), id, `chain_${item.chainId || 'run'}`, item.label, 'none', { source: 'menu', label: item.label, text: steps.map((st, k) => `${k + 1}. ${st.title || st.task || st.claudeOf || ''}`).join('\n'), job: this.jobId || '' }); } catch { } this._chainHist = chHist; this.recBegin(chHist); // 2026-11-24 체인 단계 Console 로그를 체인 이력에도 연결 + Console 녹화
+    let chHist = null; try { chHist = history.begin(Object.assign({}, p, { pageDirOf: this.api.pageDirOf }), id, `chain_${item.chainId || 'run'}`, item.label, 'none', { source: 'menu', label: item.label, text: steps.map((st, k) => `${k + 1}. ${st.title || st.task || st.claudeOf || ''}`).join('\n'), job: this.jobId || '', win: this.free ? 'vma' : 'vmu' }); } catch { } this._chainHist = chHist; this.recBegin(chHist); // 2026-11-24 체인 단계 Console 로그를 체인 이력에도 연결 + Console 녹화
     const genDir = path.join(p.genDir, id); try { fs.mkdirSync(genDir, { recursive: true }); } catch { }
     const mdPath = path.join(genDir, 'FULLRUN.md');
     const nameOf = st => st.title || (st.task ? `${st.task} ${(this.api.findTask(st.task) || {}).title || ''}`.trim() : (st.claudeOf || 'AI Agent'));
@@ -1890,7 +2079,7 @@ ${text}`; turnStatusDone = false; if (afterResult) this._htmlSeen = new Set();
       if (!ok) { api.record(task.id, `(선행 실패, BE/FE 미기동) ${path.basename(script)} ${args.join(' ')}`); api.afterTask(task.id, 5); return 5; }
     }
     const histId = (vars.inputs.id || (vars.inputs.ids || '').split(/\s+/)[0] || '').toUpperCase(); let hdir = null;
-    try { hdir = history.begin(Object.assign({}, p, { pageDirOf: api.pageDirOf }), histId, task.id, `${path.basename(script)} ${args.join(' ')}`, null, { source: xopts && xopts.inFlow ? 'chain' : 'menu', label: task.title || task.id, job: this.jobId || '' }); this.recBegin(hdir); } catch { }
+    try { hdir = history.begin(Object.assign({}, p, { pageDirOf: api.pageDirOf }), histId, task.id, `${path.basename(script)} ${args.join(' ')}`, null, { source: xopts && xopts.inFlow ? 'chain' : 'menu', label: task.title || task.id, job: this.jobId || '', win: this.free ? 'vma' : 'vmu' }); this.recBegin(hdir); } catch { }
     api.record(task.id, `${path.basename(script)} ${args.join(' ')}`);
     let cmd, a;
     if (task.kind === 'node') { cmd = p.node; a = [script, ...args]; }
@@ -1906,12 +2095,12 @@ ${text}`; turnStatusDone = false; if (afterResult) this._htmlSeen = new Set();
     if (tail) tail.stop();
     if (hdir) try { history.finish(Object.assign({}, p, { pageDirOf: api.pageDirOf }), hdir, code); } catch { }
     api.afterTask(task.id, code);
-    if (this.headless) { if (this.jobId) mirrorHistory(p); return code; } // P7: 창 없는 실행기는 화면 갱신(Status·FLOW HTML)을 하지 않는다. 업무 작업의 이력은 열린 Workbench 창에 반영
+    if (this.headless) { if (this.jobId) mirrorHistory(p); return code; } // P7: 창 없는 실행기는 화면 갱신(Status·FLOW HTML)을 하지 않는다. 업무 작업의 이력은 열린 VMU 창에 반영
     this.post({ type: 'status', html: statusHtml(p, histId || id || '') });
     // 작업 종료 후 FLOW/history 탭도 자동 갱신
     this.post({ type: 'flow', html: flow.innerHtml(p, '') });
-    this.post({ type: 'history', view: 'rev', html: history.innerHtml(p, 'date', '', 'all', 'rev') });
-    this.post({ type: 'history', view: 'task', html: history.innerHtml(p, 'date', '', 'all', 'task') });
+    this.post({ type: 'history', view: 'rev', html: history.innerHtml(p, 'date', '', 'all', 'rev', this.free ? 'vma' : '') });
+    this.post({ type: 'history', view: 'task', html: history.innerHtml(p, 'date', '', 'all', 'task', this.free ? 'vma' : '') });
     return code;
   }
 }
@@ -1924,7 +2113,7 @@ function openConsoleReplay(api, it) {
   const panel = vscode.window.createWebviewPanel('vibeManager.consoleReplay', `🕒 Console 다시 보기 · ${(it.label || it.task || '').slice(0, 30)}`, vscode.ViewColumn.Active, { enableScripts: true, retainContextWhenHidden: true });
   let page = html({ claudeSession: '' }, p, { steps: api.loadSteps() });
   page = page.replace('</head>', '<style>#pbox{display:none!important}</style></head>');
-  panel.webview.html = page;
+  panel.webview.html = require('./tiptheme').inject(page);
   let started = false;
   const run = async () => {
     if (started) return; started = true;
@@ -1939,7 +2128,35 @@ function openConsoleReplay(api, it) {
   setTimeout(run, 2500); // 웹뷰가 먼저 메시지를 보내지 않아도 2.5초 뒤 재생
   return panel;
 }
+// 2026-12-03 사용자 지시 'VMU Console 에도 VMA 와 같은 색, 글자 크기': VMA 덮어쓰기 규칙(body.vma ...)을 VMU 창(body.vmu)의 Console(#chat)과 입력 칸에 같은 값으로 붙임
+//   규칙을 두 벌로 적지 않고 VMA 규칙에서 만들어 값이 늘 같음. Status 탭 카드(.kpi), 배경 빛(.vmo-aur), Log 탭(#log, .logbody)은 Console 밖이라 VMU 는 종전대로
+// 2026-12-04 사용자 지시 'CONSOLE 창의 FONT 사이즈, BOLD, 윤곽 등 스타일을 VMU 에도': 선택자를 괄호 밖 쉼표에서만 나눔.
+//   종전 split(',') 는 :is(b,strong,th,.mdh) 안에서 잘라 VMA 결론 굵기 400 규칙이 VMU 에서 깨진 선택자가 되어 버려짐(VMU 결론 700 그대로였음)
+function selSplit(s) { const out = []; let d = 0, b = 0; for (let k = 0; k < s.length; k++) { const c = s[k]; if (c === '(') d++; else if (c === ')') d--; else if (c === ',' && d === 0) { out.push(s.slice(b, k)); b = k + 1; } } out.push(s.slice(b)); return out; }
+function vmuCssOf(css) {
+  const out = [];
+  for (const rule of String(css).replace(/\/\*[\s\S]*?\*\//g, '').split('}')) {
+    const i = rule.indexOf('{'); if (i < 0) continue; const sels = selSplit(rule.slice(0, i)).map(x => x.trim()).filter(x => /^body\.vma(?![\w-])/.test(x));
+    if (!sels.length) continue; const m = [];
+    for (const x of sels) {
+      const rest = x.slice('body.vma'.length);
+      if (/\.kpi|\.vmo-aur|#log|\.logbody|\.ccpin/.test(rest)) continue; // .ccpin = VMA 고정 프롬프트 모양(투명 + 눌린 모양, 12-03 VMA 지시)만 VMA 전용
+      if (!rest) m.push('body.vmu #chat'); // 변수, 글자 크기 = Console 안만
+      else if (/^[.:]/.test(rest)) { const sp = rest.indexOf(' '); m.push(sp < 0 ? `body.vmu${rest} #chat` : rest.slice(sp + 1).startsWith('#chat') ? `body.vmu${rest}` : `body.vmu${rest.slice(0, sp)} #chat ${rest.slice(sp + 1)}`); } // 테마 class(.vscode-dark)
+      else if (/^ #chat/.test(rest)) m.push('body.vmu' + rest);
+      else if (/^ \.pbox/.test(rest)) m.push('body.vmu' + rest); // 입력 칸
+      else m.push('body.vmu #chat' + rest);
+    }
+    if (m.length) out.push(m.join(',') + '{' + rule.slice(i + 1) + '}');
+  }
+  return out.join('\n');
+}
 function html(wb, p, state) {
+  const h = htmlCore(wb, p, state); const a = h.indexOf('<style>'), b = h.indexOf('</style></head>');
+  if (a < 0 || b < 0) return h;
+  return h.slice(0, b) + '\n/* VMU Console = VMA 와 같은 색, 글자 크기(vmuCssOf) */\n' + vmuCssOf(h.slice(a, b)) + '\n' + h.slice(b);
+}
+function htmlCore(wb, p, state) {
   // 1.7.4: 워크벤치 좌측 메뉴 영역 제거(사용자 지시 "메뉴 Layer 없어도 됨") — 전체 메뉴는 사이드바(vibeManager.menu) 하나로.
   //        sidebar 항목 실행은 vibeManager.runQuick → workbench.quick() → onMsg('quick') 경로 그대로.
   // 1.7.2: 모델 드롭다운 — 목록 = 설정 vibeManager.modelList (+ 전역 claudeModel · 세션 선택값이 목록에 없으면 추가)
@@ -1961,6 +2178,13 @@ function html(wb, p, state) {
   const TI = { chat: pic('<path d="M12 3l1.8 5.7 5.7 1.8-5.7 1.8L12 18l-1.8-5.7-5.7-1.8 5.7-1.8z"/>'), logs: pic('<rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M7 9.5l3 2.5-3 2.5M12.5 14.5H17"/>'), log: pic('<path d="M8.5 7h11M8.5 12h11M8.5 17h11M4.5 7h.3M4.5 12h.3M4.5 17h.3"/>'), status: pic('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>'), hist: pic('<circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/>'), thist: pic('<rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5v-1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M8.5 10.5h7M8.5 14.5h7"/>'), flow: pic('<path d="M4 20h16M7 20v-7M12 20V6M17 20V10"/>'), diff: pic('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/>'), dir: pic('<path d="M3 7a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>'), file: pic('<path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3v4h4M9 12h6M9 16h6"/>') };
   const noEm = s => String(s).replace(/^(?:(?:\p{Extended_Pictographic}|[✎✴★])[\uFE0F\u200D]*\s*)+/u, '');
   const curMode = state.permissionMode || 'bypassPermissions';
+  const FREE = !!(wb && wb.free); const FN = freeName(); // 2026-12-03 공통 작업 창(화면 ID 없음)
+  // 2026-12-04 사용자 지시 'VMU 의 상단 프롬프트 고정은 Log 오른쪽': VMA = History 바로 옆(종전), VMU = Log 탭 오른쪽
+  const PINBOX = '<span class="ccpin tpin" id="ccPin" hidden title="누르면 펼침, 두 번 누르면 그 프롬프트 위치로 이동"><span class="ccpb"></span></span>';
+  // 2026-12-04 사용자 '작업 고르기 클릭 시 목록 읽는 중에 시간이 많이 소요': 웹뷰가 미리 만든 pick.json 을 직접 읽음(확장 프로세스가 멈춰 있어도 열림)
+  let pickUrl = ''; try { // 2026-12-04 VMU 도 작업 고르기(UI 작업만)
+    pickUrl = String(wb.panel.webview.asWebviewUri(vscode.Uri.file(require('./task-pick').pickPath(p.root)))); } catch { /* 창 없음(시험) = 확장 쪽 자료만 */ }
+  const CCV = consoleStyle() === 'claude'; // 2026-12-03 Console = Claude Code 표시 방식(설정 vibeManager.consoleStyle)
   return `<!doctype html><html><head><meta charset="utf-8"><style>
 :root{--b:var(--vscode-editorWidget-border,#444);--vm:#D77A56;--ok:var(--vscode-testing-iconPassed,#3fb950);--warn:var(--vscode-editorWarning-foreground,#d29922);--bad:var(--vscode-errorForeground,#f85149)}
 body.vscode-light,body.vscode-high-contrast-light{--vm:#C55F3D}
@@ -1983,10 +2207,48 @@ body{font:12px var(--vscode-font-family);color:var(--vscode-foreground);margin:0
 .rtabs .rtb .ti{display:contents}
 .rtabs .rtb:hover{opacity:1}
 .rtabs .rtb.on{opacity:1;border-bottom-color:var(--vm);font-weight:700}
+.pchip.tpon{background:var(--vscode-list-hoverBackground);border-color:var(--vscode-focusBorder,rgba(127,127,127,.5))}
+/* 2026-12-04 VMA 작업 고르기 하단 POPUP(대분류 → 중분류 → 상세). 굵게 쓰지 않음 */
+.tpick{position:fixed;z-index:60;background:var(--vscode-editorWidget-background,#252526);color:var(--vscode-foreground);border:1px solid var(--vscode-widget-border,rgba(127,127,127,.35));border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:12px;font-weight:400;max-width:calc(100vw - 16px);overflow:hidden}
+.tpick *{font-weight:400}
+.tpick .tph{display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid var(--vscode-widget-border,rgba(127,127,127,.25))}
+.tpick .tpm{opacity:.6;font-size:11px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tpick .tpr{background:transparent;border:1px solid var(--vscode-widget-border,rgba(127,127,127,.35));color:inherit;border-radius:5px;padding:1px 8px;cursor:pointer;font-size:11px}
+.tpick .tpr:hover{background:var(--vscode-list-hoverBackground)}
+.tpick .tpc{display:flex;max-height:min(55vh,420px)}
+.tpick .tpcol{width:170px;flex:none;overflow:auto;padding:4px 0;border-right:1px solid var(--vscode-widget-border,rgba(127,127,127,.2))}
+.tpick .tpcol:last-child{border-right:0}
+.tpick .tpcol.wide{width:440px;flex:1 1 440px;min-width:240px}
+.tpick .tpi{display:flex;align-items:center;gap:8px;padding:5px 10px;cursor:pointer}
+.tpick .tpi:hover{background:var(--vscode-list-hoverBackground)}
+.tpick .tpi.sel{background:var(--vscode-list-activeSelectionBackground,rgba(0,120,212,.35));color:var(--vscode-list-activeSelectionForeground,inherit)}
+.tpick .tpl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tpick .tpn,.tpick .tpa{opacity:.6;font-size:11px}
+.tpick .tpd{flex-direction:column;align-items:stretch;gap:1px}
+.tpick .tpx{opacity:.6;font-size:10.5px}
+.tpick .tpe{padding:8px 10px;opacity:.75}
+#chat.rpl{visibility:hidden}
+.tpick .tps{display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid var(--vscode-widget-border,rgba(127,127,127,.25))}
+.tpick .tps input{flex:1;min-width:0;background:var(--vscode-input-background);color:var(--vscode-input-foreground,inherit);border:1px solid var(--vscode-input-border,rgba(127,127,127,.35));border-radius:5px;padding:3px 8px;font-size:12px;outline:none}
+.tpick .tps input:focus{border-color:var(--vscode-focusBorder,rgba(0,120,212,.8))}
+.tpick .tpsc{opacity:.6;font-size:11px;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis}
+.tpick .tpsep{height:1px;margin:4px 8px;background:var(--vscode-widget-border,rgba(127,127,127,.35))}
+.tpick .tpat{opacity:.7;font-size:11px;margin-right:8px;font-variant-numeric:tabular-nums}
+.tpick .tpcol.tlw{width:620px;flex:1 1 620px}
 .rtabs .rtb .nb{display:inline-block;margin-left:5px;padding:0 4px;border-radius:7px;font-size:9px;font-weight:700;line-height:14px;vertical-align:top;background:var(--vscode-activityBarBadge-background,#d33);color:var(--vscode-activityBarBadge-foreground,#fff)}
 #busy{display:none;align-items:center;gap:6px;margin-left:auto;padding-right:4px;font-size:11px;opacity:.9}
 #busy.on{display:inline-flex}
 #busy .label{opacity:.75;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 2026-12-04 사용자 지시 '응답 중 상단 스피너 대신 아이콘 색 이중 진자가 불규칙하게 움직이는 애니메이션': #busy 의 .spinner → svg.dpend(dpTick 이 실제 이중 진자 식으로 움직임) */
+#busy .dpend{width:16px;height:16px;flex:none;overflow:visible;color:var(--vm)}
+#busy .dpend line{stroke:currentColor;stroke-width:1.4;stroke-linecap:round}
+#busy .dpend circle{fill:currentColor}
+#busy .dpend .dpv{opacity:.55}
+/* 2026-12-04 사용자 지시 'VMA 의 이중진자 아이콘을 상단에서 제거하고 Console 맨 아래 Crafting 왼쪽 움직이는 아이콘 자리에': VMA 는 같은 svg(#dpend)를 진행 줄(.ccsp)의 ✻ 자리로 옮김(ccSpin) */
+/* 2026-12-04 사용자 지시 'VMA 에 적용한 동작 스피너(이중 진자)를 VMU 에도': VMU 도 상단에서 숨기고 진행 줄로 옮김 */
+#busy .dpend{display:none}
+.ccsp .dpend{display:inline-block;width:18px;height:18px;overflow:visible;vertical-align:-5px;margin:0 2px 0 -2px;color:var(--vm)}
+.ccsp .dpend line{stroke:currentColor;stroke-width:1.4;stroke-linecap:round}.ccsp .dpend circle{fill:currentColor}.ccsp .dpend .dpv{opacity:.55}
 .spinner{width:12px;height:12px;border:2px solid var(--vscode-foreground);border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite;display:inline-block;vertical-align:middle;opacity:.7}
 @keyframes spin{to{transform:rotate(360deg)}}
 .pulse{display:inline-block;opacity:.6;animation:pulse 1.4s ease-in-out infinite}
@@ -2368,15 +2630,162 @@ input[type=text],select.dd{border-radius:7px}
 #chat::-webkit-scrollbar-thumb,#status::-webkit-scrollbar-thumb,.logbody::-webkit-scrollbar-thumb,.dtc::-webkit-scrollbar-thumb,.hist-l::-webkit-scrollbar-thumb,.hist-r::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--fg) 14%,transparent);border-radius:8px}
 .dtc > #flow{background:transparent;box-shadow:none;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none} /* FLOW 탭 = 안쪽 머리·표가 유리 면(flow-panel.js FLOW_CSS) · 바깥 틀은 겹치지 않게 */
 @media (prefers-reduced-transparency:reduce){.vmo-aur{display:none}.rtabs,#chat,#status,#flow,#hist,#thist,.logbody,.dtab,.hist-l,.hist-r,.board,.pbox,.pmenu{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--vscode-editor-background)}}
-</style></head><body>
+.pchip[hidden],.pm[hidden],.rtb[hidden],.ltb[hidden]{display:none!important} /* 2026-12-03 공통 작업 창: 화면 ID 단추, BATCH JOB 요청 단추 중 하나만 */
+/* 2026-12-03 Console = Claude Code 표시 방식: 프롬프트 상자, 세로 타임라인(점 + 줄), IN/OUT 상자, 아래 진행 줄 */
+.run.cc .board{display:none!important}
+.run.cc{margin:10px 0 16px}
+.ccu{border:1px solid var(--vscode-input-border,rgba(128,128,128,.35));border-radius:6px;padding:6px 10px;background:var(--vscode-input-background,rgba(128,128,128,.06));white-space:pre-wrap;word-break:break-word;max-height:7.6em;overflow:hidden;cursor:pointer;line-height:1.45}
+.ccu.open{max-height:none}
+.cct .ccu{margin:4px 0 8px 18px}
+.cct{margin:8px 0 0 2px}
+.cci{position:relative;padding:2px 0 8px 20px;line-height:1.5}
+.cci::before{content:'';position:absolute;left:3px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--vscode-descriptionForeground,#888);opacity:.8}
+.cci::after{content:'';position:absolute;left:6px;top:calc(.55em + 11px);bottom:-2px;width:1px;background:rgba(128,128,128,.28)}
+.cct>.cci:last-child::after{display:none}
+.cci.tx::before{background:var(--vscode-foreground);opacity:.55}
+.cci.ok::before{background:#74c991;opacity:1}
+.cci.bad::before{background:#c74e39;opacity:1}
+.cci.stop::before,.cci.warn::before{background:#e1c08d;opacity:1}
+.cci.run::before{background:var(--vscode-descriptionForeground,#888);animation:ccblink 1s ease-in-out infinite}
+@keyframes ccblink{50%{opacity:.2}}
+.cci.th,.cci.mt{color:var(--vscode-descriptionForeground)}
+.cci.th summary{cursor:pointer;list-style:none}.cci.th summary::-webkit-details-marker{display:none}
+.cci .ccmd>:first-child{margin-top:0}.cci .ccmd>:last-child{margin-bottom:0}
+.cch{word-break:break-word}.cch b{font-weight:600;margin-right:6px}
+.cch .ccs{color:var(--vscode-descriptionForeground)}
+.cch .ccf{font-family:var(--vscode-editor-font-family);font-size:.92em;margin-right:6px}
+.ccm{color:var(--vscode-descriptionForeground);font-size:11px;margin-top:1px}
+.ccio{border:1px solid rgba(128,128,128,.3);border-radius:5px;margin-top:5px;overflow:hidden;font-family:var(--vscode-editor-font-family);font-size:12px}
+.ccr{display:grid;grid-template-columns:38px minmax(0,1fr)}
+.ccr+.ccr{border-top:1px solid rgba(128,128,128,.22)}
+.ccr.out{background:rgba(128,128,128,.07)}
+.ccl{color:var(--vscode-descriptionForeground);font-size:10px;padding:5px 0 0 8px;letter-spacing:.04em}
+.ccv{padding:4px 8px;white-space:pre-wrap;word-break:break-all}
+.ccv.clip{max-height:60px;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 50px,transparent 60px);mask-image:linear-gradient(to bottom,#000 50px,transparent 60px)}
+.ccv.clip.eclip{max-height:10em;-webkit-mask-image:linear-gradient(to bottom,#000 calc(10em - 10px),transparent 10em);mask-image:linear-gradient(to bottom,#000 calc(10em - 10px),transparent 10em)}
+.ccvw{min-width:0;max-height:40vh;overflow:auto}
+.ccr{position:relative}.ccr .ccx{grid-column:2;justify-self:start;margin:0 0 4px 8px;background:none;border:none;color:var(--vscode-textLink-foreground);cursor:pointer;font-size:11px;padding:0}
+.cccp{position:absolute;top:3px;right:4px;opacity:0;background:var(--vscode-editor-background);border:1px solid rgba(128,128,128,.35);border-radius:4px;color:var(--vscode-foreground);cursor:pointer;font-size:11px;padding:0 5px;transition:opacity .15s}
+.ccr:hover .cccp,.cccode:hover .cccp{opacity:1}
+.ccdiff.num>div{padding:0 8px 0 0}.ccln{display:inline-block;min-width:3.2em;padding:0 6px;text-align:right;color:var(--vscode-editorLineNumber-foreground,#858585);user-select:none}.ccctx{opacity:.8}.cchs{color:var(--vscode-descriptionForeground);padding-left:8px}
+.ccm.ccwarn{color:#e1c08d}.ccm.ccstat{font-family:var(--vscode-editor-font-family)}
+.ccsub{margin:4px 0 0;padding-left:10px;border-left:1px solid rgba(128,128,128,.28);font-size:12px}.ccsr{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--vscode-descriptionForeground)}.ccsr b{font-weight:600;color:var(--vscode-foreground)}.ccsr.old{display:none}.ccsr.run b::after{content:' …'}.ccsr.bad b{color:#c74e39}.ccsn{color:var(--vscode-descriptionForeground);font-size:11px}.ccsn:empty{display:none}
+.cci.grp summary,.cchk summary,.cci.cmp summary{cursor:pointer;list-style:none}.cci.grp summary::-webkit-details-marker,.cchk summary::-webkit-details-marker,.cci.cmp summary::-webkit-details-marker{display:none}.cci.grp summary{color:var(--vscode-descriptionForeground)}.cci.grp summary:hover,.cchk summary:hover{color:var(--vscode-foreground)}.ccgb{margin-top:4px}.ccgb>.cci::after{display:none}
+.cccmp{font-style:italic}.cchk{border:1px solid rgba(128,128,128,.3);border-radius:4px;padding:6px 10px;background:var(--vscode-input-background,rgba(128,128,128,.06));color:var(--vscode-foreground)}
+.cceb{border:1px solid #c74e39;border-radius:5px;padding:6px 10px;background:rgba(199,78,57,.12);color:var(--vscode-errorForeground,#f85149);white-space:pre-wrap;word-break:break-word}.cci.eb::before{background:#c74e39;opacity:1}
+.ccintr{font-style:italic;color:var(--vscode-descriptionForeground)}
+.ccch{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px}.ccchip{border:1px solid rgba(128,128,128,.35);border-radius:4px;padding:0 6px;font-size:11px;text-decoration:none}.ccu.slash .ccslash{font-family:var(--vscode-editor-font-family);color:#d97757;font-weight:600}
+.ccmd .mdh{font-weight:600;margin:10px 0 4px}.ccmd .mdh1{font-size:1.3em}.ccmd .mdh2{font-size:1.15em}.ccmd .mdh3{font-size:1.05em}
+.ccmd code.mdc{font-family:var(--vscode-editor-font-family);font-size:.9em;padding:1px 4px;border-radius:4px;background:var(--vscode-textCodeBlock-background,rgba(128,128,128,.15))}
+.cccode{position:relative;border:1px solid rgba(128,128,128,.3);border-radius:6px;margin:6px 0;overflow:hidden}.cccodeh{display:flex;justify-content:space-between;align-items:center;padding:2px 8px;font-size:11px;color:var(--vscode-descriptionForeground);background:rgba(128,128,128,.08)}.cccodeh .cccp{position:static}.cccode pre.mdpre{margin:0;border:none;border-radius:0}
+.ccmd table.mdt{border-collapse:collapse}.ccmd .mdt th,.ccmd .mdt td{border:1px solid rgba(128,128,128,.35);padding:3px 8px}.ccmd .mdt th{background:rgba(128,128,128,.1);font-weight:600}.ccmd .mdq{border-left:3px solid rgba(128,128,128,.4);margin:4px 0;padding-left:10px;color:var(--vscode-descriptionForeground)}
+.ccr.bad .ccv{color:var(--vscode-errorForeground,#f85149)}
+.ccpre,.ccdiff{border:1px solid rgba(128,128,128,.3);border-radius:5px;margin-top:5px;padding:4px 8px;font-family:var(--vscode-editor-font-family);font-size:12px;white-space:pre-wrap;word-break:break-all;max-height:220px;overflow:auto}
+.ccdiff{padding:2px 0}.ccdiff>div{padding:0 8px}
+.ccdel{background:rgba(248,81,73,.14)}.ccadd{background:rgba(63,185,80,.14)}
+/* 2026-12-03 Edit 좌우 분할 · Bash IN/OUT 색 · 프롬프트 상단 고정(그 실행의 Console 줄이 보이는 동안 위에 붙음) */
+.ccsplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:2px 0}.ccsplit>div{padding:0 8px 0 0;min-width:0}.ccsplit>.ccR{border-left:1px solid rgba(128,128,128,.3)}.ccsplit>.ccgap{grid-column:1/-1;padding-left:8px}.ccsplit>.ccemp{background:rgba(128,128,128,.05)}
+@media (max-width:520px){.ccsplit{grid-template-columns:minmax(0,1fr)}.ccsplit>.ccemp{display:none}.ccsplit>.ccR{border-left:0}}
+.ccr.sh .shc{color:#d97757;font-weight:600}.ccr.sh .shf{color:var(--vscode-charts-blue,#3794ff)}.ccr.sh .shs{color:#ce9178}.ccr.sh .shv{color:#c586c0}.ccr.sh .sho{color:var(--vscode-descriptionForeground);font-weight:600}.ccr.sh .shm{color:var(--vscode-descriptionForeground);font-style:italic}
+.ccr.sh .ocerr{color:var(--vscode-errorForeground,#f85149)}.ccr.sh .ocwarn{color:#e1c08d}.ccr.sh .ocok{color:var(--ok)}
+/* 2026-12-03 사용자 지시 '스크롤하면 프롬프트가 안 보임. 보이는 Console 의 마지막 프롬프트는 항상 고정': 실행 상자 안 sticky 대신 Console 위 고정 줄(#ccPin, 높이 0 이라 내용이 밀리지 않음) */
+.ccpin{position:sticky;top:0;height:0;z-index:5;overflow:visible}.ccpin[hidden]{display:none}
+.ccpin>.ccpb{border:1px solid var(--vscode-input-border,rgba(128,128,128,.35));border-radius:6px;padding:4px 10px;background:linear-gradient(var(--vscode-input-background,rgba(128,128,128,.06)),var(--vscode-input-background,rgba(128,128,128,.06))),var(--vscode-editor-background);box-shadow:0 2px 6px rgba(0,0,0,.25);white-space:pre-wrap;word-break:break-word;max-height:4.4em;overflow:hidden;cursor:pointer;line-height:1.45}
+.ccpin>.ccpb.open{max-height:40vh;overflow:auto}
+/* 2026-12-03 사용자 지시 '상단 고정 프롬프트가 2줄 넘으면 말줄임표, 필요할 때만 펼침, 펼쳐도 높으면 스크롤': 접힘 = 2줄 + 말줄임표, 펼침 = 최대 40% 높이 + 세로 스크롤 */
+.ccpin>.ccpb:not(.open){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;max-height:none;overflow:hidden;text-overflow:ellipsis}
+.ccpin>.ccpb.open{display:block;max-height:40vh;overflow-y:auto;overscroll-behavior:contain}
+/* 2026-12-03 사용자 지시 'VMA 상단 고정 프롬프트 BOARD = 투명 + 3D 로 들어간 느낌': 배경 투명(뒤 Console 은 흐림으로 가려 글자 읽힘) · 안쪽 그림자로 눌린 모양 · 위 테두리 어둡게, 아래 테두리 밝게 */
+body.vma .ccpin>.ccpb,body.vmu .ccpin>.ccpb{background:rgba(128,128,128,.05);-webkit-backdrop-filter:blur(6px) saturate(120%);backdrop-filter:blur(6px) saturate(120%);border:1px solid rgba(128,128,128,.18);border-top-color:rgba(0,0,0,.38);border-bottom-color:rgba(255,255,255,.16);box-shadow:inset 0 3px 6px rgba(0,0,0,.42),inset 0 1px 2px rgba(0,0,0,.30),inset 0 -1px 0 rgba(255,255,255,.07),0 1px 0 rgba(255,255,255,.05)}
+/* 2026-12-04 사용자 지시 '상단 고정 프롬프트를 HISTORY 옆 1ROW 3D 눌림 박스로': 탭 줄 안 1줄 상자(말줄임) · 남은 폭 차지 · 누르면 그 자리에서 아래로 펼침(불투명 배경, 높이 40vh 넘으면 스크롤) */
+.rtabs .ccpin.tpin{position:relative;top:auto;height:auto;z-index:6;flex:1 1 140px;min-width:80px;margin:0 6px;align-self:center;overflow:visible}
+.rtabs .ccpin.tpin[hidden]{display:none}
+.rtabs .ccpin.tpin>.ccpb{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:none;-webkit-line-clamp:unset;line-clamp:unset;padding:2px 9px;font-size:11px;line-height:17px;border-radius:7px;cursor:pointer}
+.rtabs:has(.ccpin.tpin>.ccpb.open){position:relative;z-index:30} /* 2026-12-04 화면 확인: 펼친 상자 2번째 줄부터 Console 영역에 가려짐(탭 줄 흐림 효과가 따로 쌓임 순서를 만듦) → 펼친 동안 탭 줄을 Console 위로 */
+.rtabs .ccpin.tpin>.ccpb.open{position:absolute;left:0;right:0;top:0;white-space:pre-wrap;word-break:break-word;max-height:40vh;overflow-y:auto;overscroll-behavior:contain;z-index:20;background:var(--vscode-editor-background)}
+body.vma.vscode-light .ccpin>.ccpb,body.vmu.vscode-light .ccpin>.ccpb{border-top-color:rgba(0,0,0,.22);border-bottom-color:rgba(255,255,255,.9);box-shadow:inset 0 3px 6px rgba(0,0,0,.16),inset 0 1px 2px rgba(0,0,0,.12),inset 0 -1px 0 rgba(255,255,255,.7),0 1px 0 rgba(255,255,255,.6)}
+/* 2026-12-03 사용자 지시 'VMU, VMA console 창에서 Ctrl+스크롤 시 확대/축소': Console 안 내용만 배율(--cz, 60~200%). 상자 크기는 그대로 */
+#chat>*{zoom:var(--cz,1)}
+.cztip{position:fixed;top:56px;left:50%;transform:translateX(-50%);z-index:50;padding:2px 10px;border-radius:10px;font-size:11px;background:var(--vscode-editorWidget-background,#252526);color:var(--vscode-foreground);border:1px solid rgba(128,128,128,.35);box-shadow:0 2px 8px rgba(0,0,0,.3);pointer-events:none}.cztip[hidden]{display:none}
+.ccmore{color:var(--vscode-descriptionForeground);font-size:11px;margin-top:2px}
+.cctd{margin-top:3px}.cctdi.done{text-decoration:line-through;opacity:.6}.cctdi.now{font-weight:600}
+.ccsp{margin:2px 0 0 0;color:var(--vscode-descriptionForeground);font-size:12px}
+.ccsp .ccst{display:inline-block;color:#d97757;animation:ccspin 2.4s linear infinite}
+@keyframes ccspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.cci.run::before,.ccsp .ccst{animation:none}}
+.fname{background:none;border:1px solid transparent;border-radius:4px;color:var(--vscode-foreground);font:inherit;font-weight:600;padding:1px 4px;cursor:text;max-width:60vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fname:hover{border-color:var(--vscode-input-border,rgba(128,128,128,.4))}.fname[hidden]{display:none}
+.fname-in{font:inherit;font-weight:600;padding:1px 4px;border-radius:4px;border:1px solid var(--vscode-focusBorder);background:var(--vscode-input-background);color:var(--vscode-input-foreground);width:min(360px,60vw)} /* 2026-12-03 VMA 이름 = 눌러서 수정(Claude Code 대화 제목처럼) */
+/* 2026-12-03 사용자 지시 'VMA FONT COLOR 초록색 계열 사용 안 함, FONT SIZE 클로드코드처럼 더 줄임': VMA 창(body.vma)만. VMU, VMO 는 그대로
+   초록 → 파랑 회색(성공 표시), 추가 줄 배경 → 파랑. 글자 = 본문 11.5px(VS Code 글꼴), 코드, 입출력 상자 11px */
+body.vma{--ok:color-mix(in srgb,var(--vscode-charts-blue,#3794ff) 55%,#8b93a7);--gok:var(--ok);--a3:color-mix(in srgb,var(--vscode-charts-blue,#3794ff) 45%,#8b93a7);font-size:11.5px}
+body.vma .m.assistant{border-left-color:color-mix(in srgb,var(--ok) 40%,transparent)}
+body.vma .board.done,body.vma .board .bk-st.done{--acc:110,140,190}
+body.vma .step.done .sno{background:rgba(110,140,190,calc(.18*var(--kf,1)));color:var(--ok);box-shadow:inset 0 0 0 1px rgba(110,140,190,calc(.55*var(--kl,1)))}
+body.vma .stext,body.vma details.bfinal .ft{border-left-color:rgba(110,140,190,.4)}
+body.vma .kpi.ok{border-left-color:rgba(110,140,190,.4)}
+body.vma .cltgt .clb i{background:var(--ok)}
+body.vma .cci.ok::before{background:var(--ok)}
+body.vma .flow-root{--fok:var(--ok)}body.vma .vmo-aur i:nth-child(3){background:var(--a3)}
+body.vma .ccadd,body.vma table.difft tr.dadd td.cd{background:rgba(55,148,255,.14)}
+body.vma #log,body.vma #chat,body.vma .logbody{font-size:11.5px}
+body.vma .cct,body.vma .ccu{font-family:var(--vscode-font-family);font-size:11.5px}
+body.vma .ccio,body.vma .ccpre,body.vma .ccdiff,body.vma .ccsub,body.vma .ccsp,body.vma .ccmd code.mdc{font-size:11px}
+body.vma .ccm,body.vma .ccmore,body.vma .ccchip,body.vma .cccodeh{font-size:10.5px}
+body.vma .ccmd .mdh1{font-size:1.15em}body.vma .ccmd .mdh2{font-size:1.07em}body.vma .ccmd .mdh3{font-size:1em}
+body.vma .pbox textarea{font-size:11.5px}
+.pbox textarea.sugg::placeholder{color:var(--vm);opacity:.75} /* 2026-12-04 남은 항목 진행 권장 글 = 아이콘 색 */
+body.vscode-dark .pbox textarea.sugg::placeholder,body.vscode-high-contrast:not(.vscode-high-contrast-light) .pbox textarea.sugg::placeholder{color:#bdbdbd;opacity:.6} /* 2026-12-04 사용자 지시 '추천 프롬프트 색상은 BLOCK THEME 일 때 옅은 회색' = 어두운(검정 바탕) 테마에서 옅은 회색 */
+/* 2026-12-03 사용자 지시 'font color 아직 green 계열. theme 에 맞게, black theme 은 white': 글자색 = 테마 글자색, 어두운 테마와 고대비 어두운 테마 = 흰색. 통과, 성공 글자도 같은 색
+   'bash in/out, edit 좌/우 box 안 글자 더 작게': 11px → 10px */
+body.vma{--vmafg:var(--vscode-foreground)}
+body.vma.vscode-dark,body.vma.vscode-high-contrast:not(.vscode-high-contrast-light){--vmafg:#d4d4d4;--vmafgc:#fff}
+body.vma #chat .cci.fin,body.vma #chat details.bfinal .ft{--vmafg:var(--vmafgc,var(--vscode-foreground))}
+body.vma #chat,body.vma .cct,body.vma .ccu,body.vma .ccpb,body.vma .ccv,body.vma .ccmd,body.vma .cch,body.vma .ccsr b,body.vma .cchk,body.vma .ccdiff,body.vma .ccpre{color:var(--vmafg)}
+body.vma .ok,body.vma .okk,body.vma .hit .st.ok,body.vma .ccr.sh .ocok{color:var(--vmafg)}
+body.vma .ccio,body.vma .ccpre,body.vma .ccdiff{font-size:10px;line-height:1.4}
+/* 2026-12-04 사용자 'Bash 의 In/out 이나 Edit 내 font bold 해제': 굵기 값은 400(#chat * 고정). 편집기 글꼴 Cascadia Code 가 10px 에서 획이 두꺼워 굵게 보임
+   → 같은 글꼴의 얇은 판(SemiLight, 설치돼 있을 때만)을 먼저 씀. 없으면 종전 편집기 글꼴 */
+body.vma .ccio,body.vma .ccpre,body.vma .ccdiff{font-family:'Cascadia Mono SemiLight','Cascadia Code SemiLight',var(--vscode-editor-font-family),Consolas,monospace}
+body.vma .ccl{font-size:9px}
+/* 2026-12-03 사용자 지시 '체인 단계를 더 간단한 형태로'(VMA, VMU 공통, Console 안): 카드 테두리, 배경, 빛, 큰 숫자를 빼고 한 줄 머리 + 세로 줄 목록 */
+#chat .fboard{border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;overflow:visible;margin-top:4px}
+#chat .fboard>.bhead{background:none;border-bottom:0;padding:2px 0 4px;gap:8px;align-items:center}
+#chat .fboard .bstep{min-width:0;font-family:inherit;align-items:baseline}
+#chat .fboard .bstep .bcur,#chat .fboard .bstep .bsl,#chat .fboard .bstep .btot{font-size:1em;text-shadow:none;margin:0;opacity:.75;color:inherit}
+#chat .fboard .bstep .bsll{font-size:.9em;opacity:.55;margin-left:3px}
+#chat .fboard .btitle{font-size:1em;min-height:0}
+#chat .fboard .bbar{height:2px;margin:3px 0 2px;border-radius:0}
+#chat .fboard .bbar i{box-shadow:none;animation:none;border-radius:0;background:rgb(var(--acc))}
+#chat .fboard .bnow{font-size:.9em;opacity:.6;min-height:0}
+#chat .fboard .bkpis{gap:8px}
+#chat .fboard .bk{min-width:0;display:flex;align-items:baseline;gap:3px}
+#chat .fboard .bk b{display:inline;font-size:.9em}
+#chat .fboard .bk span{font-size:.85em}
+#chat .fboard .bk .bk-st{padding:0;border:0;background:none;font-size:.9em}
+#chat .fboard>.bsteps{padding:0 0 0 2px;gap:0}
+#chat .fboard details.step{border:0;border-radius:0;background:none}
+#chat .fboard details.step:hover{background:rgba(128,128,128,.07)}
+#chat .fboard details.step>summary{padding:2px 4px;gap:6px;font-size:1em}
+#chat .fboard details.step>summary::before{font-size:.8em;width:6px}
+#chat .fboard .step .sno{width:auto;height:auto;min-width:12px;border-radius:0;background:none!important;box-shadow:none!important;font-size:.9em;opacity:.7}
+#chat .fboard .step .skind{font-size:.85em;opacity:.5;flex:none}
+#chat .fboard .sbody{padding:2px 4px 6px 12px;margin-left:10px;border-top:0;border-left:1px solid rgba(128,128,128,.28)}
+#chat .fboard>.bfoot{padding:2px 0 4px}
+#chat .fboard>.bfoot .m.meta.sum{padding:2px 0 2px 8px;border-radius:0;background:none;border:0;border-left:2px solid rgba(var(--acc),.5)}
+/* 2026-12-03 사용자 지시 'VMA 와 VMU 의 Bold 가 과함, Bold 는 최종 결론쪽에만'(Console 안): 굵게 = 끝난 실행의 마지막 답변(.fin)과 보드 방식 최종 보고(bfinal)의 굵게, 제목, 표 머리만 */
+#chat,#chat *{font-weight:400!important}
+#chat .cci.fin :is(b,strong,th,.mdh),#chat details.bfinal .ft :is(b,strong,th,.mdh){font-weight:700!important}
+/* 2026-12-04 사용자 지시 'VMA 프롬프트 결과 BOLD 와 윤곽 중 하나 빼기, 너무 진함': VMA 결론 굵게 뺌(윤곽, 밝은 글자색은 유지) */
+body.vma #chat .cci.fin :is(b,strong,th,.mdh),body.vma #chat details.bfinal .ft :is(b,strong,th,.mdh){font-weight:400!important}
+</style></head><body class="${wb && wb.free ? 'vma' : 'vmu'}">
 <div class="vmo-aur" aria-hidden="true"><i></i><i></i><i></i></div>
 <div id="top">
-  ${projHeadHtml(p)}
+  ${projHeadHtml(p)}${FREE ? `<div id="freeHead" class="projhead" style="flex:none;font-size:11px;padding:0 8px 2px;display:flex;align-items:center;gap:6px"><button id="freeName" class="fname" data-t="" title="눌러서 이름 바꾸기. Enter 저장, Esc 취소. 비우고 저장하면 다음 프롬프트로 다시 붙임">${esc(FN)}</button><span style="opacity:.75">화면 ID 없이 VM, VMO, BATCH JOB, 도구 작업</span></div>` : ''}
   <!-- 1.8.0: '작업 출력' → Log. Log 탭 = BE Log | FE Log 두 창(서버 기동 스트림) · Task Log 탭 = 그 외 작업(gap.js·pipeline 등) 출력. 각 창에 ⤓ 최신 버튼 -->
-  <div class="rtabs"><button class="rtb on" data-t="chat">${TI.chat}<span>Console</span></button><button class="rtb" data-t="status">${TI.status}<span>Status</span></button><button class="rtb" data-t="history">${TI.hist}<span>History</span></button><span id="dtabs"></span><button class="rtb" data-t="logs">${TI.logs}<span>Log</span></button><span id="busy"><span class="spinner"></span><span class="label"></span></span></div>
+  <div class="rtabs"><button class="rtb on" data-t="chat">${TI.chat}<span>Console</span></button><button class="rtb" data-t="status"${FREE ? ' hidden' : ''}>${TI.status}<span>Status</span></button><button class="rtb" data-t="history">${TI.hist}<span>History</span></button>${FREE ? PINBOX : ''}<span id="dtabs"></span><button class="rtb" data-t="logs"${FREE ? ' hidden' : ''}>${TI.logs}<span>Log</span></button>${FREE ? '' : PINBOX}<span id="busy"><svg class="dpend" id="dpend" viewBox="-13 -13 26 26" aria-hidden="true"><circle class="dpv" r="1.3"/><line id="dpL1"/><line id="dpL2"/><circle id="dpB1" r="2"/><circle id="dpB2" r="2.6"/></svg><span class="label"></span></span></div>
   <div id="resumeBar" class="rsbar" hidden></div>
   <div id="chat">
-    <div class="hint">${t(p, 'chat_hint')}</div>
+    <div class="hint">${FREE ? (p.language === 'ko' ? '화면 ID 없이 VM, VMO, BATCH JOB, 도구 작업을 AI Agent 로 진행합니다. 입력 글을 VMO BATCH JOB 대기 줄에 넣으려면 아래 BATCH JOB 요청 단추. 화면 ID 가 필요한 메뉴는 VMU 창에서 실행됩니다.' : 'Work on VM, VMO, BATCH JOB and tools without a screen ID. Use the BATCH JOB request button to queue the typed text as a VMO BATCH JOB. Menu items that need a screen ID run in a VMU window.') : t(p, 'chat_hint')}</div>
     <div id="thinking" class="thinking"><span class="pulse">✻</span><span>Thinking…</span></div>
   </div>
   <!-- 2026-11-18 사용자: Log 탭 안 Task · FE · BE 를 하위 탭으로(세로 3칸·분할 막대 폐지) · ⤓ 최신 · 🧹 지우기 = 선택된 하위 탭에 공통 적용 -->
@@ -2387,11 +2796,11 @@ input[type=text],select.dd{border-radius:7px}
     <div id="felog" class="logbody lpane" style="display:none"></div>
     <div id="belog" class="logbody lpane" style="display:none"></div>
   </div>
-  <div id="status" style="display:none">${statusHtml(p, state.id)}</div>
+  <div id="status" style="display:none">${FREE ? '' : statusHtml(p, state.id)}</div>
   <div id="flow" style="display:none"><div class="hint">${t(p, 'flow_hint')}</div></div>
   <!-- 2026-11-18 사용자: Revision · Task History 를 History 탭 하나로 — 안에 Revision · Task 하위 탭 -->
   <div id="history" style="display:none">
-    <div class="ltabs htabs"><span class="ltl" role="tablist"><button class="ltb on" role="tab" data-hp="hist">${TI.hist}<span>Revision</span></button><button class="ltb" role="tab" data-hp="thist">${TI.thist}<span>Task</span></button></span><button class="sec latest" id="histOwn" aria-pressed="true" hidden></button><button class="sec latest on" data-hmode="date" title="${p.language === 'ko' ? '선택한 하위 탭 목록을 일자별로 묶기' : 'Group the selected list by date'}">📅 ${p.language === 'ko' ? '일자별' : 'By date'}</button><button class="sec latest" data-hmode="screen" title="${p.language === 'ko' ? '선택한 하위 탭 목록을 화면별로 묶기' : 'Group the selected list by screen'}">🗂 ${p.language === 'ko' ? '화면별' : 'By screen'}</button><button class="sec latest" id="histRf" title="${p.language === 'ko' ? '선택한 하위 탭 목록 새로 읽기' : 'Reload the selected list'}">🔁 ${p.language === 'ko' ? '새로고침' : 'Refresh'}</button></div>
+    <div class="ltabs htabs"><span class="ltl" role="tablist"${FREE ? ' style="display:none"' : ''}><button class="ltb on" role="tab" data-hp="hist"${FREE ? ' hidden' : ''}>${TI.hist}<span>Revision</span></button><button class="ltb" role="tab" data-hp="thist">${TI.thist}<span>Task</span></button></span><button class="sec latest" id="histOwn" aria-pressed="true" hidden></button><button class="sec latest on" data-hmode="date" title="${p.language === 'ko' ? '선택한 하위 탭 목록을 일자별로 묶기' : 'Group the selected list by date'}">📅 ${p.language === 'ko' ? '일자별' : 'By date'}</button><button class="sec latest" data-hmode="screen" title="${p.language === 'ko' ? '선택한 하위 탭 목록을 화면별로 묶기' : 'Group the selected list by screen'}">🗂 ${p.language === 'ko' ? '화면별' : 'By screen'}</button><button class="sec latest" id="histRf" title="${p.language === 'ko' ? '선택한 하위 탭 목록 새로 읽기' : 'Reload the selected list'}">🔁 ${p.language === 'ko' ? '새로고침' : 'Refresh'}</button></div>
     <div id="hist" class="hpane"><div class="hint">${t(p, 'hist_hint')}</div></div>
     <div id="thist" class="hpane" style="display:none"><div class="hint">Task 탭 선택 시 자동 로드됩니다…</div></div>
   </div>
@@ -2408,14 +2817,17 @@ input[type=text],select.dd{border-radius:7px}
           <button class="pm" id="clear" role="menuitem" title="작업 출력·AI Agent 대화 지우기">${PI.trash}<span>${esc(noEm(t(p, 'clear')))}</span></button>
           <button class="pm" id="newS" role="menuitem" title="AI Agent 세션 리셋: 다음 전송부터 새 대화 (화면ID 유지)">${PI.refresh}<span>${esc(noEm(t(p, 'newsess')))}</span></button>
           <button class="pm" id="editQ" role="menuitem" title="quick.json 편집: 메뉴 그룹, 항목 바꾸기">${PI.pencil}<span>quick.json</span></button>
-          <button class="pm" id="newWin" role="menuitem" title="${esc(noEm(t(p, 'newwin')))}: 워크벤치를 하나 더 엶. 창마다 AI Agent 세션과 화면ID 가 따로라 여러 작업을 함께 할 수 있음">${PI.newwin}<span>${esc(noEm(t(p, 'newwin')))}</span></button>
+          <button class="pm" id="newWin" role="menuitem" title="${esc(noEm(t(p, 'newwin')))}: VMU 를 하나 더 엶. 창마다 AI Agent 세션과 화면ID 가 따로라 여러 작업을 함께 할 수 있음">${PI.newwin}<span>${esc(noEm(t(p, 'newwin')))}</span></button>
+          <button class="pm" id="newFree" role="menuitem"${FREE ? ' hidden' : ''} title="${esc(FN)}: 화면 ID 없이 BATCH JOB, VM·VMO 개선, 도구 작업을 하는 창을 엶">${PI.newwin}<span>${esc(FN)}</span></button>
           <button class="pm" id="remote" role="menuitem" title="${esc(noEm(t(p, 'remote')))}: 현재 AI Agent 세션 ID 를 모바일 Claude Code 로 이어받기 위한 세션 ID / --resume 명령 복사">${PI.phone}<span>${esc(noEm(t(p, 'remote')))}</span></button>
           <div class="pmi"><span id="sess" class="hint">${wb.claudeSession ? t(p, 'sess') + esc(wb.claudeSession.slice(0, 8)) : t(p, 'nosess')}</span></div>
         </div></span>
-      <button class="pchip idbtn" id="idBtn" title="화면 ID 확정: 유지/다른 ID 입력/AS-IS DB 목록에서 선택. 묵시적 재사용 금지(1.6 룰).">${PI.pin}<span id="idTxt">${esc(state.id || t(p, 'noid'))}</span></button>
+      <button class="pchip idbtn" id="idBtn"${FREE ? ' hidden' : ''} title="화면 ID 확정: 유지/다른 ID 입력/AS-IS DB 목록에서 선택. 묵시적 재사용 금지(1.6 룰).">${PI.pin}<span id="idTxt">${esc(state.id || t(p, 'noid'))}</span></button>
+      <button class="pchip idbtn" id="toBatch"${FREE ? '' : ' hidden'} title="입력 글을 VMO BATCH JOB 요청으로 등록(확인 창 뒤). 진행 중인 BATCH JOB 이 있으면 그 뒤 차례. 현황은 Status 탭">${PI.newwin}<span>BATCH JOB 요청</span></button>
       <span class="pchip pmodel"><select class="dd" id="model" title="Claude 모델 (--model). 다음 전송부터 적용(세션 유지). 목록은 VS Code 설정 vibeManager.modelList, 없는 모델은 '직접 입력…'">${modelOpts}</select>
         <span id="modelInfo" class="modelbox" title="현재 세션에서 응답한 모델 (Claude Code stream 의 model 필드)"><span class="mlbl">${t(p, 'inuse')}</span><span id="modelName" title="${esc(state.model || p.claudeModel || '')}">${esc(mShort(state.model || p.claudeModel || ''))}</span></span></span>
       <span class="pchip pwmode" title="작업 모드: DB Mode = DB, META 만 수정하고 FE, BE 는 가이드만. UI&amp;DB Mode = 제약 없음 (고르면 바로 바뀜, tools/Harness/harness.json repairScope)">${PI.compass}<select class="dd" id="wmode"><option value="DB_ONLY"${workMode(p).db ? ' selected' : ''}>DB Mode</option><option value="DB_FE"${workMode(p).db ? '' : ' selected'}>UI&amp;DB Mode</option></select></span>
+      <button class="pchip idbtn" id="pickTask" title="${FREE ? '지난 프롬프트에서 작업 고르기(대분류 → 중분류 → 상세). 고르면 입력 칸에 채움' : '지난 프롬프트에서 화면 작업 고르기(대분류 → 중분류 → 상세). 고르면 입력 칸에 채우고 지난 글의 화면 ID 를 지금 화면 ID 로 바꿈'}">${TI.thist}<span>작업 고르기</span></button>
       <span class="psp"></span>
       </div><div class="pr">
       <span class="pmode" title="AI Agent 모드 (/mode): 자동(acceptEdits), 수동(default), PLAN, 전부허용(bypassPermissions)">${PI.bolt}<select class="dd" id="mode" aria-label="mode">
@@ -2434,7 +2846,7 @@ input[type=text],select.dd{border-radius:7px}
 const PQ_L=${JSON.stringify(p.language === 'en' ? { head: 'Queued — sent in order when the current run ends', now: 'Send now', nowTip: 'Add this prompt to the running response now (no stop)', del: 'Remove', chain: 'Batch run in progress — queued prompts are sent after it ends' } : { head: '대기 중. 현재 작업이 끝나면 순서대로 자동 전송', now: '지금 보내기', nowTip: '진행 중인 응답을 멈추지 않고 이 프롬프트를 추가 지시로 바로 넣습니다', del: '삭제', chain: '일괄 작업 중. 끝난 뒤 대기열을 보냅니다' })};
 const vscode=acquireVsCodeApi();${require('./orch-errlog').webviewSnippet('vscode')}const $=i=>document.getElementById(i);
 const UI_SEND=${JSON.stringify(t(p, 'send'))},UI_SENDING=${JSON.stringify(t(p, 'sending'))},UI_SESS=${JSON.stringify(t(p, 'sess'))},UI_NOSESS=${JSON.stringify(t(p, 'nosess'))},UI_NOID=${JSON.stringify(t(p, 'noid'))},UI_AFTERSEND=${JSON.stringify(t(p, 'after_send'))},UI_BD=${JSON.stringify(t(p, 'bd'))},UI_TB=${JSON.stringify(t(p, 'tb'))};
-const UI_KO=${JSON.stringify(p.language === 'ko')};let CUR_ID=${JSON.stringify(String(state.id || ''))};
+const UI_KO=${JSON.stringify(p.language === 'ko')};const FREE=${JSON.stringify(FREE)};const VMA_KEY=${JSON.stringify(String((wb && wb.vmaKey) || ''))};if(VMA_KEY){try{vscode.setState(Object.assign({},vscode.getState()||{},{vmaKey:VMA_KEY}));}catch(_){}}const CCV=${JSON.stringify(CCV)};let CUR_ID=${JSON.stringify(FREE ? '' : String(state.id || ''))};
 // 1.7.2: 모델 드롭다운 복원 — st() 에 model 포함 ('' = 기본).
 let CUR_MODEL=$('model').value==='__custom__'?'':$('model').value;
 const st=()=>({id:CUR_ID,permissionMode:$('mode').value,model:CUR_MODEL});
@@ -2450,10 +2862,34 @@ function addModelOpt(id,label){const sel=$('model');if(!id||[...sel.options].som
 $('model').addEventListener('change',()=>{const v=$('model').value;if(v==='__custom__'){$('model').value=CUR_MODEL;vscode.postMessage({type:'pickModel',cur:CUR_MODEL});return;}CUR_MODEL=v;save();syncModelInfo();});
 syncModelInfo();
 // 1.9.15: 자동 이벤트는 보고 있는 탭을 바꾸지 않고 그 탭 헤더에 'N' 표시(사용자 지시 2026-10-22). 탭을 열면 표시 제거
+// 2026-12-04 사용자 지시 '이중진자 효과 아이콘이 불규칙하게 움직이는 애니메이션으로 스피너 대체': 이중 진자 운동 방정식을 화면 그림마다 적분(혼돈 운동이라 같은 모양이 되풀이되지 않음).
+//   응답 중(#busy.on)에만 돌고 끝나면 멈춤.
+//   2026-12-04 사용자 지시 '처음 떨어진 뒤 제대로 안 움직임 · 움직임이 계속되게 시작 자세 변경': 감쇠(0.9995/단계, 초당 속도 21% 감소) 삭제, RK4 적분,
+//   시작 = 위쪽 근처(a1 ±0.62~0.9π, a2 ±0.5~1π)에서 처음 에너지 E0 를 정하고 매 그림마다 속도 크기를 맞춰 E0 유지(아래로 가라앉지 않음)
+const DP={a1:2.2,a2:-1.3,w1:0,w2:0,raf:0,t:0,E0:0};
+const DPSVG=$('dpend'); // VMA, VMU(2026-12-04) 는 이 그림을 Console 진행 줄로 옮김(ccSpin). 진행 줄이 지워져도 다음 줄에 다시 붙임
+function dpAcc(a1,a2,w1,w2){const g=9.8,d=a1-a2,den=3-Math.cos(2*d);
+  return[(-g*3*Math.sin(a1)-g*Math.sin(a1-2*a2)-2*Math.sin(d)*(w2*w2+w1*w1*Math.cos(d)))/den,(2*Math.sin(d)*(w1*w1*2+g*2*Math.cos(a1)+w2*w2*Math.cos(d)))/den];}
+function dpE(){const{a1,a2,w1,w2}=DP;return w1*w1+0.5*w2*w2+w1*w2*Math.cos(a1-a2)-9.8*(2*Math.cos(a1)+Math.cos(a2));}
+function dpReset(){const sg=()=>Math.random()<.5?-1:1;DP.a1=Math.PI*(0.62+Math.random()*0.28)*sg();DP.a2=Math.PI*(0.5+Math.random()*0.5)*sg();DP.w1=(Math.random()-.5)*2;DP.w2=(Math.random()-.5)*2;DP.E0=dpE();}
+function dpStep(h){const{a1,a2,w1,w2}=DP;const k1=dpAcc(a1,a2,w1,w2);
+  const k2=dpAcc(a1+w1*h/2,a2+w2*h/2,w1+k1[0]*h/2,w2+k1[1]*h/2),v2=[w1+k1[0]*h/2,w2+k1[1]*h/2];
+  const k3=dpAcc(a1+v2[0]*h/2,a2+v2[1]*h/2,w1+k2[0]*h/2,w2+k2[1]*h/2),v3=[w1+k2[0]*h/2,w2+k2[1]*h/2];
+  const k4=dpAcc(a1+v3[0]*h,a2+v3[1]*h,w1+k3[0]*h,w2+k3[1]*h),v4=[w1+k3[0]*h,w2+k3[1]*h];
+  DP.a1+=h/6*(w1+2*v2[0]+2*v3[0]+v4[0]);DP.a2+=h/6*(w2+2*v2[1]+2*v3[1]+v4[1]);DP.w1+=h/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]);DP.w2+=h/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1]);}
+function dpKeep(){const T=DP.w1*DP.w1+0.5*DP.w2*DP.w2+DP.w1*DP.w2*Math.cos(DP.a1-DP.a2),V=dpE()-T,want=DP.E0-V;
+  if(want>1e-3&&T>1e-6){const r=Math.sqrt(want/T);DP.w1*=r;DP.w2*=r;}if(![DP.a1,DP.a2,DP.w1,DP.w2].every(Number.isFinite))dpReset();}
+function dpDraw(){const L=5.2,x1=L*Math.sin(DP.a1),y1=L*Math.cos(DP.a1),x2=x1+L*Math.sin(DP.a2),y2=y1+L*Math.cos(DP.a2);const s=(id,o)=>{const e=$(id);if(e)for(const k in o)e.setAttribute(k,o[k].toFixed(2));};
+  s('dpL1',{x1:0,y1:0,x2:x1,y2:y1});s('dpL2',{x1:x1,y1:y1,x2:x2,y2:y2});s('dpB1',{cx:x1,cy:y1});s('dpB2',{cx:x2,cy:y2});}
+function dpTick(ts){if(!DP.raf)return;const dt=Math.min(0.05,DP.t?(ts-DP.t)/1000:0.016);DP.t=ts;for(let i=0;i<8;i++)dpStep(dt/8*1.6);
+  dpKeep();dpDraw();DP.raf=requestAnimationFrame(dpTick);}
+function dpRun(on){if(on&&!DP.raf){dpReset();DP.t=0;dpDraw();DP.raf=requestAnimationFrame(dpTick);}else if(!on&&DP.raf){cancelAnimationFrame(DP.raf);DP.raf=0;}}
 function curTab(){const b=document.querySelector('.rtabs .rtb.on');return b?b.dataset.t:'';}
 function markNew(t){if(t==='log')t='logs';if(t==='hist'||t==='thist')t='history';if(!t||curTab()===t)return;const b=document.querySelector('.rtabs .rtb[data-t="'+t+'"]');if(!b||b.querySelector('.nb'))return;const n=document.createElement('span');n.className='nb';n.textContent='N';b.appendChild(n);}
 function showTab(t){
   if(t==='log')t='logs'; // 2026-11-17: Task Log 탭은 Log 탭 안으로 통합 — 기존 'log' 호출은 Log 탭으로
+  if(FREE&&t==='logs')t='chat'; // 2026-12-03 사용자: VMA 창은 Log 탭 없음. Task Log 줄은 Console 안내 줄로 보임
+  setTimeout(()=>{try{ccPinSch();}catch(_){}},0); // 2026-12-04(VMU 도 같음): 탭 줄 고정 프롬프트 = Console 탭으로 돌아오면 다시 보임, 다른 탭이면 숨김
   if(t==='hist'||t==='thist'){histPick(t);t='history';} // 2026-11-18: Revision·Task History → History 탭 하위 탭
   const nb=document.querySelector('.rtabs .rtb[data-t="'+t+'"] .nb');if(nb)nb.remove();
   // 2026-11-27 U26: 파일 탭 단추로 화면을 바꾸면 그 탭이 Ctrl+A 대상(단추 pointerdown 이 .dtab 밖이라 SEL_T 가 비던 것 · 편집 모드 안 누르고 Ctrl+A = Console 부터 프롬프트까지 선택). 다른 탭 = 대상 없음
@@ -2466,11 +2902,80 @@ function showTab(t){
   if(t==='history'){if(!HSEL)histRf(HM);HSEL=false;}
   else if(t==='status') vscode.postMessage(Object.assign({type:'status'},st()));
 }
-document.querySelectorAll('.rtabs .rtb').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
+document.querySelectorAll('.rtabs .rtb[data-t]').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
+// 2026-12-04 VMA 작업 고르기 → 같은 날 사용자 지시 '선택 하단 POPUP 으로 대분류, 선택된 대분류의 중분류, 중분류에서 상세 목록까지'
+//   버튼 아래 POPUP(열 3개: 대분류 → 중분류 → 상세). 대분류, 중분류는 누르거나 마우스를 올리면 다음 열. 상세를 누르면 입력 칸에 채우고 닫음(보내기는 사용자)
+//   목록 자료 = 확장 쪽 pickTask → pickData(task-pick.js). 바깥 누름, Esc = 닫음
+// 2026-12-04 사용자 '목록 읽는 중에 시간이 많이 소요 → 사전에 JSON 파일로, 당일 프롬프트도 바로 바로': 열 때 순서
+//   1) 이 창에서 받은 적 있는 목록(tpCache)을 바로 그림 2) 없으면 pick.json(TPURL)을 웹뷰가 직접 읽음 3) 확장 쪽에 당일 글 추가 취합을 요청, 끝나면 새 목록으로 다시 그림(고른 대분류, 중분류 유지)
+const TPURL=${JSON.stringify(pickUrl)};
+let tpEl=null,tpData=null,tpI=-1,tpJ=-1,tpCache=null;
+// 2026-12-04 사용자 지시 '작업 고르기 중 UI 전용에 대해서 VMU 에서 사용': VMU 는 화면 작업(item.ui)만 보임. ui 값이 없는 옛 pick.json 은 대분류로 가림
+const TP_UI1=['화면 검증','DB·화면 보완','이관·검증 쿼리'];
+function tpUi(t,x){return x.ui!=null?!!x.ui:TP_UI1.indexOf(t.cat1)>=0;}
+function tpView(d){if(FREE||!d||!d.tree)return d;const T=[];d.tree.forEach(function(t){const S=[];(t.subs||[]).forEach(function(s){const I=(s.items||[]).filter(function(x){return tpUi(t,x);});if(I.length)S.push(Object.assign({},s,{items:I,n:I.length}));});if(S.length)T.push(Object.assign({},t,{subs:S,n:S.reduce(function(a,s){return a+s.n;},0)}));});return Object.assign({},d,{tree:T});}
+// VMU 에서 고른 글의 화면 ID(지난 글 화면 1개)를 지금 화면 ID 로 바꿈. 화면이 여러 개인 글, 지금 화면 ID 가 없을 때는 그대로
+function tpText(v){let t=v.text||'';if(FREE||!CUR_ID||!v.scr||v.scr.length!==1||v.scr[0]===CUR_ID)return t;return t.split(v.scr[0]).join(CUR_ID);}
+function tpSet(d){d=tpView(d);const T0=tpData&&tpData.tree||[];const c1=tpI>=0&&T0[tpI]?T0[tpI].cat1:'';const s0=c1&&T0[tpI].subs[tpJ];const c2=s0?s0.cat2:'';
+  const tl=tpI===-2;tpData=d;const T=d.tree||[];tpI=tl?-2:c1?T.findIndex(function(t){return t.cat1===c1;}):-1;if(tpI===-1&&T.length===1)tpI=0;tpJ=tpI>=0&&c2?T[tpI].subs.findIndex(function(s){return s.cat2===c2;}):-1;tpRender();}
+// 2026-12-04 사용자 지시 '작업 고르기 대분류 맨 아래 TimeLine(위 대분류와 구분선 1개), 전체 목록을 시간순, 수행 일자 시간 표기': 전 대분류 상세를 at(한국 시각) 최근 순. at 없는 옛 pick.json 글은 맨 뒤
+let tpTLd=null,tpTLc=null;
+// 2026-12-04 사용자 지시 '작업 고르기 팝업 제일 상단에 현재 범위 하위의 모든 범위 내에서 검색(VMA, VMU 공통)': 범위 = 고른 대분류(고른 중분류가 있으면 그 중분류) 아래 상세 전부, 고른 것 없음, TimeLine = 전체
+//   찾는 글 = 표시 글, 전체 글, 설명, 대분류, 중분류, 일자. 낱말 여러 개 = 모두 포함. 결과 = 시각 최근 순 한 열(최대 TPMAX 줄)
+let tpQ='',tpSR=[];const TPMAX=300;
+function tpScope(){const T=(tpData&&tpData.tree)||[];const t=tpI>=0?T[tpI]:null;const s=t&&tpJ>=0?t.subs[tpJ]:null;return {name:t?t.cat1+(s?' › '+s.cat2:''):'전체',list:tpTL().filter(function(x){return (!t||x.cat1===t.cat1)&&(!s||x.cat2===s.cat2);})};}
+function tpMatch(x,ws){const h=[x.label,x.full,x.desc,x.cat1,x.cat2,x.at].join(' ').toLowerCase();return ws.every(function(w){return h.indexOf(w)>=0;});}
+function tpBody(h,scope,n){const b=tpEl&&tpEl.querySelector('.tpbody');if(b)b.innerHTML=h;const sc=$('tpsc');if(sc)sc.textContent='범위: '+(scope!=null?scope:tpScope().name)+(n!=null?' · '+n+'건':'');tpPos();}
+function tpTL(){if(tpTLd===tpData&&tpTLc)return tpTLc;const L=[];((tpData&&tpData.tree)||[]).forEach(function(t){(t.subs||[]).forEach(function(s){(s.items||[]).forEach(function(x){L.push(Object.assign({cat1:t.cat1,cat2:s.cat2},x));});});});L.sort(function(a,b){return String(b.at||'').localeCompare(String(a.at||''));});tpTLd=tpData;tpTLc=L;return L;}
+function tpEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function tpClose(){if(tpEl){tpEl.remove();tpEl=null;}const b=$('pickTask');if(b)b.classList.remove('tpon');}
+// 2026-12-04 사용자 지시 '위치도 상단이 아닌 프롬프트 하단의 MODE 선택 박스 옆': 버튼이 입력 칸 아래 줄이라 POPUP 은 버튼 위로 엶
+//   왼쪽 끝 = 버튼 왼쪽(열 3개가 다 열린 폭 TPW 가 창을 넘으면 그만큼 당김). 열이 늘어도 앞 열이 움직이지 않음(마우스 아래 열이 밀리지 않게)
+const TPW=790;
+function tpPos(){const b=$('pickTask');if(!tpEl||!b)return;const r=b.getBoundingClientRect();const w=Math.min(TPW,window.innerWidth-16);tpEl.style.top='';tpEl.style.bottom=Math.round(window.innerHeight-r.top+6)+'px';tpEl.style.left=Math.max(8,Math.round(Math.min(r.left,window.innerWidth-8-w)))+'px';tpEl.style.maxWidth=w+'px';}
+function tpHead(msg){return '<div class="tph"><span class="tpt">작업 고르기</span><span class="tpm">'+tpEsc(msg)+'</span><button class="tpr" data-a="re" title="지난 프롬프트 목록 다시 취합">↻ 다시 취합</button></div>';}
+function tpRender(){
+  if(!tpEl||!tpData)return;const T=tpData.tree||[];
+  let h=tpHead([tpData.at?'취합 '+tpData.at:'',tpData.src||'',tpData.busy?'오늘 글 반영 중':''].filter(Boolean).join(' · '));
+  if(tpData.err)h+='<div class="tpe">'+tpEsc(tpData.err)+'</div>';
+  h+='<div class="tpc"><div class="tpcol">'+T.map(function(t,i){return '<div class="tpi'+(i===tpI?' sel':'')+'" data-i="'+i+'"><span class="tpl">'+tpEsc(t.cat1)+'</span><span class="tpn">'+t.n+'</span><span class="tpa">›</span></div>';}).join('')+(T.length?'<div class="tpsep"></div><div class="tpi tptl'+(tpI===-2?' sel':'')+'" data-i="-2"><span class="tpl">TimeLine</span><span class="tpn">'+tpTL().length+'</span><span class="tpa">›</span></div>':'')+(T.length||tpData.err?'':'<div class="tpe">고를 작업 없음</div>')+'</div>';
+  if(tpQ.trim()){const sc=tpScope();const ws=tpQ.trim().toLowerCase().split(/ +/);tpSR=sc.list.filter(function(x){return tpMatch(x,ws);});h+='<div class="tpcol wide tlw">'+(tpSR.length?tpSR.slice(0,TPMAX).map(function(x,k){return '<div class="tpi tpd" data-s="'+k+'" title="'+tpEsc(x.full)+'"><span class="tpl"><span class="tpat">'+tpEsc(x.at||'시각 없음')+'</span>'+tpEsc(x.label)+'</span><span class="tpx">'+tpEsc(x.cat1+' › '+x.cat2+(x.desc?' · '+x.desc:''))+'</span></div>';}).join('')+(tpSR.length>TPMAX?'<div class="tpe">'+tpSR.length+'건 중 '+TPMAX+'건 표시. 낱말을 더 넣어 좁히세요</div>':''):'<div class="tpe">찾은 작업 없음</div>')+'</div></div>';tpBody(h,sc.name,tpSR.length);return;}
+  if(tpI===-2){const L=tpTL();h+='<div class="tpcol wide tlw">'+L.map(function(x,k){return '<div class="tpi tpd" data-t="'+k+'" title="'+tpEsc(x.full)+'"><span class="tpl"><span class="tpat">'+tpEsc(x.at||'시각 없음')+'</span>'+tpEsc(x.label)+'</span><span class="tpx">'+tpEsc(x.cat1+' › '+x.cat2+(x.desc?' · '+x.desc:''))+'</span></div>';}).join('')+'</div></div>';tpBody(h);return;}
+  const S=tpI>=0&&T[tpI]?T[tpI].subs:null;
+  if(S)h+='<div class="tpcol">'+S.map(function(s,j){return '<div class="tpi'+(j===tpJ?' sel':'')+'" data-j="'+j+'"><span class="tpl">'+tpEsc(s.cat2)+'</span><span class="tpn">'+s.n+'</span><span class="tpa">›</span></div>';}).join('')+'</div>';
+  const I=S&&tpJ>=0&&S[tpJ]?S[tpJ].items:null;
+  if(I)h+='<div class="tpcol wide">'+I.map(function(x,k){return '<div class="tpi tpd" data-k="'+k+'" title="'+tpEsc(x.full)+'"><span class="tpl">'+tpEsc(x.label)+'</span><span class="tpx">'+tpEsc(x.desc)+'</span></div>';}).join('')+'</div>';
+  h+='</div>';tpBody(h);
+}
+function tpFill(v){if(!v)return;const ta=$('t');ta.value=tpText(v);taFit(ta);showTab('chat');tpClose();ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);ta.scrollTop=ta.scrollHeight;}
+function tpPick(e,hover){
+  const x=e.target.closest('[data-i],[data-j],[data-k],[data-t],[data-s],[data-a]');if(!x||!tpEl)return;
+  if(x.dataset.t!=null){if(!hover)tpFill(tpTL()[+x.dataset.t]);return;}
+  if(x.dataset.s!=null){if(!hover)tpFill(tpSR[+x.dataset.s]);return;}
+  if(x.dataset.a==='re'){if(hover)return;tpEl.querySelector('.tpm').textContent='목록 다시 취합 중';vscode.postMessage({type:'pickTask',rebuild:true});return;}
+  if(x.dataset.i!=null){const i=+x.dataset.i;if(tpQ.trim()){if(hover)return;if(i!==tpI||tpJ>=0){tpI=i;tpJ=-1;tpRender();}return;}if(i!==tpI){tpI=i;tpJ=-1;tpRender();}return;} /* 검색 중 = 대분류는 눌러야 범위 바꿈(마우스가 지나가도 결과가 바뀌지 않게) */
+  if(x.dataset.j!=null){const j=+x.dataset.j;if(j!==tpJ){tpJ=j;tpRender();}return;}
+  if(x.dataset.k!=null&&!hover){const it=(((tpData.tree[tpI]||{}).subs||[])[tpJ]||{}).items;const v=it&&it[+x.dataset.k];if(!v)return;const ta=$('t');ta.value=tpText(v);taFit(ta);showTab('chat');tpClose();ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);ta.scrollTop=ta.scrollHeight;}
+}
+function tpOpen(){
+  if(tpEl){tpClose();return;}
+  const b=$('pickTask');if(b)b.classList.add('tpon');
+  tpData=null;tpI=-1;tpJ=-1;tpEl=document.createElement('div');tpEl.className='tpick';tpEl.id='tpick';
+  tpQ='';tpSR=[];tpEl.innerHTML='<div class="tps"><input id="tpq" type="text" placeholder="작업 찾기(지금 고른 범위 아래 전체, 낱말 여러 개 = 모두 포함)" autocomplete="off" spellcheck="false"><span class="tpsc" id="tpsc">범위: 전체</span></div><div class="tpbody">'+tpHead('목록 읽는 중')+'</div>';document.body.appendChild(tpEl);tpPos();
+  {const q=$('tpq');q.addEventListener('input',function(){tpQ=q.value;tpRender();});setTimeout(function(){q.focus();},0);}
+  tpEl.addEventListener('click',function(e){tpPick(e,false);});tpEl.addEventListener('mouseover',function(e){tpPick(e,true);});
+  if(tpCache)tpSet(Object.assign({},tpCache,{busy:true}));
+  else if(TPURL)fetch(TPURL+'?t='+Date.now()).then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.tree&&!tpCache){tpCache=j;if(tpEl&&!tpData)tpSet(Object.assign({},j,{busy:true}));}}).catch(function(){});
+  vscode.postMessage({type:'pickTask'});
+}
+{const pk=$('pickTask');if(pk)pk.onclick=tpOpen;}
+document.addEventListener('mousedown',function(e){if(tpEl&&!tpEl.contains(e.target)&&!e.target.closest('#pickTask'))tpClose();});
+document.addEventListener('keydown',function(e){if(e.key!=='Escape'||!tpEl)return;const q=$('tpq');if(q&&q.value){q.value='';tpQ='';tpRender();q.focus();return;}tpClose();});
+window.addEventListener('resize',tpPos);
 // 2026-11-18: History 하위 탭(Revision · Task) — 선택은 웹뷰 상태(histTab)에 저장 · 고르면 그 목록을 새로 읽음
 var HSEL=false;
 function histCur(){const b=document.querySelector('#history .ltb.on');return b?b.dataset.hp:'hist';}
-function histPick(id){if(id!=='thist')id='hist';document.querySelectorAll('#history .ltb').forEach(x=>{const on=x.dataset.hp===id;x.classList.toggle('on',on);x.setAttribute('aria-selected',on?'true':'false');});
+function histPick(id){if(id!=='thist')id='hist';if(FREE){id='thist';['rplog','rpHead'].forEach(k=>{const e=$(k);if(e)e.style.display='none';});} /* 2026-12-03 사용자: VMA 창 History = Task 만(Revision 숨김). 다시 보기를 닫고 목록으로 */document.querySelectorAll('#history .ltb').forEach(x=>{const on=x.dataset.hp===id;x.classList.toggle('on',on);x.setAttribute('aria-selected',on?'true':'false');});
   ['hist','thist'].forEach(k=>{const e=$(k);if(e)e.style.display=k===id?'':'none';});try{vscode.setState(Object.assign({},vscode.getState()||{},{histTab:id}));}catch(_){}}
 document.querySelectorAll('#history .ltb').forEach(b=>b.onclick=()=>{histPick(b.dataset.hp);histRf(HM);});
 try{histPick(((vscode.getState()||{}).histTab)||'hist');}catch(_){histPick('hist');}
@@ -2495,6 +3000,13 @@ function logShow(id){if(!$(id))id='log';document.querySelectorAll('#logs .ltabs 
 function logMark(id){if(logCur()===id&&curTab()==='logs')return;const b=document.querySelector('#logs .ltabs .ltb[data-lp="'+id+'"]');if(!b||b.querySelector('.nb'))return;const n=document.createElement('span');n.className='nb';n.textContent='N';b.appendChild(n);}
 document.querySelectorAll('#logs .ltabs .ltb').forEach(b=>b.onclick=()=>{if(b.dataset.lp==='felog'||b.dataset.lp==='belog'){vscode.postMessage({type:'openOrch',tab:b.dataset.lp});return;}logShow(b.dataset.lp);}); /* 2026-11-19: FE/BE Log 는 VMO 창에서 본다(버튼 = 그 창으로 이동 · 옆 상태 표시는 전 창 공통) */
 try{logShow(((vscode.getState()||{}).logTab)||'log');}catch(_){logShow('log');}
+// 2026-12-03 사용자 'VMA 에는 LOG 필요 없음, History Revision 도': VMA 창은 Console 다시 보기(예전 로그)를 History 탭 안에서 열고 '← Task 목록' 으로 돌아감
+function rpInHist(title){const h=$('history'),rp=$('rplog');if(!h||!rp)return;let hd=$('rpHead');
+  if(!hd){hd=el('div','ltabs rphead');hd.id='rpHead';const b=el('button','sec latest',UI_KO?'← Task 목록':'← Task list');b.onclick=()=>{histPick('thist');};hd.appendChild(b);hd.appendChild(el('span','rpt',''));}
+  if(hd.parentElement!==h)h.appendChild(hd);if(rp.parentElement!==h)h.appendChild(rp);
+  hd.querySelector('.rpt').textContent=' 🕒 '+(title||'');['hist','thist'].forEach(k=>{const e=$(k);if(e)e.style.display='none';});hd.style.display='';rp.style.display='';showTab('history');rp.scrollTop=rp.scrollHeight;}
+// VMA 창 Task Log 줄 = Console 안내 줄(nm = 같은 내용이 Console 로 따로 오는 줄은 빼고)
+function taskToChat(m){if(!FREE||m.stream!=='task'||m.nm)return;const tx=String(m.text).replace(/\\s+$/,'');if(!tx.trim())return;const stick=chatStick();addMeta(tx.replace(/^\\n+/,''));chatScroll(stick);}
 
 
 // 1.9.29(2026-10-29 사용자): 프롬프트 ↑/↓ 이력 — 캐럿이 첫 줄일 때 ↑ = 이전 명령, 마지막 줄일 때 ↓ = 다음 명령(마지막 다음은 작성 중이던 초안 복원). 창을 다시 열어도 유지(webview state, 최근 200건)
@@ -2518,7 +3030,29 @@ function phKey(e){
     if(PH.idx>=PH.list.length){PH.idx=-1;phShow(PH.draft);PH.draft='';} else phShow(PH.list[PH.idx]);
   }
 }
-function send(){const text=$('t').value;if(!text.trim())return;phPush(text);vscode.postMessage(Object.assign({type:'prompt',text},st()));$('t').value='';taFit($('t'));showTab('chat');}
+// 2026-12-04 사용자 지시 '남긴 작업이 있으면 프롬프트에 남은 항목 진행 권장 메시지를 먼저 보여 주고, 화살표나 탭을 누르면 프롬프트에 입력': 끝난 답변의 '남은 항목' 목록 → 입력 칸 안내 글(placeholder) · 빈 칸에서 Tab 또는 → = 그 글을 입력
+let SUGG='';let PH0=null;let SUGG_SEQ=0,SUGG_REC=false; /* 2026-12-04 사용자 지시 '추천 프롬프트 = 추천받은 프롬프트를 제안'(VMA, VMU 공통): 기본 추천 글을 먼저 띄우고 next-prompt.js 가 만든 다음 지시문으로 바꿈 */
+// 2026-12-04 사용자 지시 '남은 항목이나 추가 조치사항이 나오면 프롬프트에 연하게, 화살표나 TAB 이면 입력 · VMU 도 같은 기능': 머리 글(hd)이 같은 목록을 읽는 공용 함수
+//   hd = 머리 글 식(줄 맨 앞), none = '없음' 문장 식. 마지막 머리 글 기준. 한 줄 형('남은 항목: …')과 아래 '- ' 목록 둘 다
+function secItems(lines,hd,none){let k=-1;for(let i=lines.length-1;i>=0;i--){if(none.test(lines[i]))return [];if(hd.test(lines[i])){k=i;break;}}if(k<0)return []; /* 마지막 '남은 항목은 없습니다' 문장 = 없음 */
+  const rest=lines[k].replace(hd,'').replace(/^\\s*[:：]?\\s*/,'').trim();if(rest)return /^(없음|없습니다|0건)/.test(rest)?[]:[rest.replace(/[.。]$/,'')];
+  const out=[];for(let i=k+1;i<lines.length;i++){const m=/^- (.+)$/.exec(lines[i]);if(!m)break;out.push(m[1].trim());}return out;}
+function remainItems(lines){return secItems(lines,/^남은 (항목|일|작업)(?![은이가]? *(없|0건))/,/남은 (항목|일|작업)(은|이)? *(없|0건)/);}
+function addItems(lines){return secItems(lines,/^추가 (조치|확인)( ?사항| 후보| 필요)?(?![은는이가]? *(없|0건))/,/추가 (조치|확인)( ?사항| 후보)?(은|는|이|가)? *(없|0건)/);}
+// 2026-12-04 사용자 지시 '남은 항목이나 추가 조치사항이 없을 때도 VMA, VMU 둘 다 추천 프롬프트를 제안': 답변의 '미확인' 문장 1개 → 그 확인을 권함.
+//   없으면 VMU(화면 ID 있음) = 그 화면 확인 + 다음 작업 추천, VMA = 결과 점검 + 다음 작업 추천
+function suggRec(lines){const un=lines.find(l=>/미확인/.test(l)&&!/미확인(은|이|인 것은)? *(없|0건)/.test(l));if(un)return '미확인 항목 확인해 주세요. '+un.replace(/^- /,'').replace(/^미확인\\s*[:：]\\s*/,'').slice(0,160);
+  if(!FREE&&CUR_ID)return CUR_ID+' 화면을 열어 이번 변경이 반영됐는지 조회, 저장으로 확인해 주세요';return '이번 변경 결과를 다시 점검하고 남은 문제가 있으면 이어서 고쳐 주세요';}
+function remainLines(node){if(!node)return [];return [...node.querySelectorAll('p,li,h1,h2,h3,h4,h5')].filter(e=>e.tagName!=='LI'||!e.parentElement.closest('li')).map(e=>(e.tagName==='LI'?'- ':'')+(e.tagName==='LI'?[...e.childNodes].filter(n=>!(n.nodeType===1&&/^(UL|OL)$/.test(n.tagName))).map(n=>n.textContent).join(''):e.textContent).replace(/\\s+/g,' ').trim());}
+function suggSet(items,head,tag){const ta=$('t');if(!ta)return;if(PH0===null)PH0=ta.placeholder;SUGG_REC=false;
+  SUGG=items.length?((head==null?'남은 항목 진행해 주세요. ':head)+(items.length>1?items.map((x,i)=>(i+1)+') '+x).join(' '):items[0])):'';
+  ta.placeholder=SUGG?((tag||'')+SUGG+'   [Tab 또는 → 누르면 입력]'):PH0;ta.classList.toggle('sugg',!!SUGG);}
+function suggTake(e){const ta=$('t');if(!SUGG||ta.value||e.isComposing||e.shiftKey||e.altKey||e.ctrlKey)return false;if(e.key!=='Tab'&&e.key!=='ArrowRight')return false;
+  e.preventDefault();const v=SUGG;suggSet([]);phShow(v);return true;}
+function suggFromRun(r){try{const f=r&&r.cct&&r.cct.querySelector('.cci.tx.fin');const L=remainLines(f);let it=remainItems(L);if(it.length){suggSet(it);return;}
+  it=addItems(L);if(it.length){suggSet(it,'추가 조치 진행해 주세요. ');return;}if(L.length){suggSet([suggRec(L)],'','추천: ');SUGG_REC=true;const us=[...document.querySelectorAll('#chat .ccu')];vscode.postMessage({type:'sugg:ask',seq:++SUGG_SEQ,ask:us.length?us[us.length-1].textContent.slice(0,1500):'',result:L.join('\\n').slice(-3500),id:FREE?'':(CUR_ID||'')});}else suggSet([]);}catch(_){}}
+function suggAi(m){const ta=$('t');if(!ta||m.seq!==SUGG_SEQ||!SUGG_REC||ta.value||!m.text)return false;suggSet([m.text],'','추천: ');SUGG_REC=true;return true;}
+function send(){const text=$('t').value;if(!text.trim())return;if(SUGG)suggSet([]);phPush(text);vscode.postMessage(Object.assign({type:'prompt',text},st()));$('t').value='';taFit($('t'));showTab('chat');}
 $('send').onclick=send;
 function chainText(c){return c.label+(c.total?' '+c.done+'/'+c.total:'')+(c.step?' '+c.step:'')+(c.wait?' ('+c.wait+')':'');}
 function renderPQ(items,chain){const h=$('pq');const top=h.scrollTop;h.textContent='';if(!items||!items.length)return;const hd=document.createElement('div');hd.className='pqh';hd.textContent=(chain?PQ_L.chain:PQ_L.head)+' ('+items.length+')';h.appendChild(hd);
@@ -2528,7 +3062,7 @@ function renderPQ(items,chain){const h=$('pq');const top=h.scrollTop;h.textConte
     r.appendChild(n);r.appendChild(t);r.appendChild(b);r.appendChild(x);h.appendChild(r);});h.scrollTop=top;}
 vscode.postMessage({type:'pq:get'});
 // 1.9.30: Claude 와 같이 Enter = 전송 · Shift+Enter = 줄바꿈 · 한글 IME 조합 중 Enter(isComposing·229)는 조합 확정만
-$('t').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.altKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();send();return;}phKey(e);});
+$('t').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.altKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();send();return;}if(suggTake(e))return;phKey(e);});
 $('t').addEventListener('input',()=>taFit($('t')));addEventListener('resize',()=>taFit($('t')));taFit($('t'));
 $('t').addEventListener('paste',e=>{
   const items=(e.clipboardData||{}).items||[];
@@ -2547,11 +3081,18 @@ $('wmode').addEventListener('change',()=>{const s=$('wmode');s.disabled=true;vsc
 $('remote').onclick=()=>vscode.postMessage({type:'remote'});
 $('editQ').onclick=()=>vscode.postMessage({type:'editQuick'});
 $('newWin').onclick=()=>vscode.postMessage({type:'newWindow'});
+$('newFree').onclick=()=>vscode.postMessage({type:'newFree'});
+$('toBatch').onclick=()=>vscode.postMessage({type:'free:batch',text:$('t').value}); /* 2026-12-03 공통 작업 창: 입력 글 = BATCH JOB 요청 */
+/* 2026-12-03 사용자 지시: VMA 이름 = 첫 프롬프트로 'VMA - 간단명칭'. 이름을 누르면 입력칸, Enter·칸 밖 누름 = 저장, Esc = 취소 */
+function freeEdit(){const b=$('freeName');if(!b||$('freeIn'))return;const cur=b.dataset.t||'';const i=document.createElement('input');i.id='freeIn';i.className='fname-in';i.value=cur;i.maxLength=24;i.placeholder=UI_KO?'간단명칭(비우면 다음 프롬프트로 다시 붙임)':'Short name (empty = name from next prompt)';b.hidden=true;b.after(i);i.focus();i.select();let done=false;
+  const end=ok=>{if(done)return;done=true;const v=i.value.trim();if(ok&&v!==cur)vscode.postMessage({type:'free:rename',name:v});i.remove();b.hidden=false;};
+  i.onkeydown=e=>{if(e.isComposing)return;if(e.key==='Enter'){e.preventDefault();end(true);}else if(e.key==='Escape'){e.preventDefault();end(false);}};i.onblur=()=>end(true);}
+if(FREE&&$('freeName'))$('freeName').onclick=freeEdit;
 // 1.8.0: ⤓ 최신 = 해당 로그창 맨 아래로 · 🧹 = 그 창만 지우기
 function scrollLatest(id){const b=$(id);if(b)b.scrollTop=b.scrollHeight;}
 $('logLatest').onclick=()=>scrollLatest(logCur());
 $('logClear').onclick=()=>{const b=$(logCur());if(b)b.innerHTML='';};
-$('clear').onclick=()=>{if(RUN&&RUN.timer)clearInterval(RUN.timer);RUN=null;if(FLOW&&FLOW.timer)clearInterval(FLOW.timer);FLOW=null;$('log').innerHTML='';$('belog').innerHTML='';$('felog').innerHTML='';$('chat').innerHTML='<div class="hint">새 대화 (대화 지움). 전송하면 AI Agent 응답이 여기 표시됩니다.</div><div id="thinking" class="thinking"><span class="pulse">✻</span><span>Thinking…</span></div>';};
+$('clear').onclick=()=>{if(VMA_KEY)vscode.postMessage({type:'vma:clear'}); /* 2026-12-04 VMU 도 같음(쌍둥이) */ /* 2026-12-03 VMA = 다시 로드 복원 기록도 비움 */if(RUN&&RUN.timer)clearInterval(RUN.timer);RUN=null;if(FLOW&&FLOW.timer)clearInterval(FLOW.timer);FLOW=null;$('log').innerHTML='';$('belog').innerHTML='';$('felog').innerHTML='';$('chat').innerHTML='<div class="hint">새 대화 (대화 지움). 전송하면 AI Agent 응답이 여기 표시됩니다.</div><div id="thinking" class="thinking"><span class="pulse">✻</span><span>Thinking…</span></div>';};
 $('stop').onclick=()=>vscode.postMessage({type:'stop'});
 
 // ── 1.8.4 Claude 상황판: 프롬프트 1회 = run 1개 → 헤더(현재 Step/전체 Step·진행바·경과) + Step 카드(접힘) + 최종 보고 ──
@@ -2562,8 +3103,15 @@ function tkind(n){for(const k in TK)if(TK[k].includes(n))return k;return 'other'
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
 function fmtSec(s){s=Math.max(0,Math.round(s));return s<60?s+'s':Math.floor(s/60)+'m '+(s%60)+'s';}
 function firstLine(t){return (String(t||'').split('\\n').find(x=>x.trim())||'').replace(/^[#>*\\-\\s]+/,'').replace(/\\*\\*/g,'').trim();}
-function chatStick(){const c=$('chat');return chatHeld()||c.scrollHeight-c.scrollTop-c.clientHeight<80;}
-function chatScroll(stick){if(!stick)return;if(chatPin&&chatReveal(chatPin.el,true))return;chatPin=null;$('chat').scrollTop=$('chat').scrollHeight;}
+// 2026-12-03 사용자 지시 'VMA Console 은 내용이 추가되면 마지막이 보이도록', 22:5x 'VMU Console 에도 같은 스크롤': 사용자가 위로 올려 보지 않은 동안(chatWasStick) 따라감(VMA, VMU 공통)
+//   붙는 경로마다 거리를 다시 재지 않음(1초 갱신, 늦게 그려지는 글이 80px 를 넘으면 따라가기가 끊겼음). 체인 실행 중에는 내용이 붙는 실행 중 단계 카드(chatPin)를, 그 밖에는 맨 아래를 따라감
+// 2026-12-04 사용자 지시 '리로드 후 vma 선택하면 scroll 이 한참 되네요. 바로 맨 마지막으로': 다시 로드 복원(vma:replay) 중에는 Console 을 가리고 따라가기 스크롤을 멈춤. 끝나면 맨 아래로 한 번 옮기고 보임. 끝 알림이 안 오면 20초 뒤 보임
+let rplOn=false,rplT=0;
+function rplSet(on){const c=$('chat');if(!c)return;clearTimeout(rplT);rplOn=on;c.classList.toggle('rpl',on);if(on){rplT=setTimeout(function(){rplSet(false);},20000);return;}
+  chatPin=null;chatWasStick=true;c.scrollTop=c.scrollHeight;chatSelf=c.scrollTop;requestAnimationFrame(function(){if(chatWasStick){c.scrollTop=c.scrollHeight;chatSelf=c.scrollTop;}});}
+function chatNear(){const c=$('chat');return c.scrollHeight-c.scrollTop-c.clientHeight<80;}
+function chatStick(){return chatWasStick;}
+function chatScroll(stick){if(!stick)return;if(chatPin&&chatReveal(chatPin.el,true))return;chatPin=null;const c=$('chat');c.scrollTop=c.scrollHeight;chatSelf=c.scrollTop;}
 // 개선안 20261130173530_SELF_2(R311): 실행 중으로 바뀐 카드를 보이게 옮기고 그 위치를 기억(chatPin). 사용자가 스크롤하지 않은 동안은 stick 으로 보고, 맨 아래 대신 그 카드를 따라감
 //   접힌 카드 안이면 접힌 카드를 보임. 탭이 가려져 높이가 0 이면 대상만 기억하고 다시 보일 때 옮김(stickWatch)
 let chatPin=null;
@@ -2577,16 +3125,50 @@ function chatReveal(e,follow){
   const top=c.getBoundingClientRect().top+c.clientTop,bot=top+c.clientHeight;
   if(r.height>c.clientHeight){if(!follow)c.scrollTop+=r.top-top;else if(r.bottom>bot)c.scrollTop+=r.bottom-bot;}
   else if(r.top<top)c.scrollTop+=r.top-top;else if(r.bottom>bot)c.scrollTop+=r.bottom-bot;
-  chatPin={el:e,top:c.scrollTop,rel:chatRel(e)};return true;
+  chatPin={el:e,top:c.scrollTop,rel:chatRel(e)};chatSelf=c.scrollTop;return true;
 }
 // AI 실행이 끝나면 체인의 실행 중 단계 카드로, 체인이 없으면 맨 아래 따라가기로 되돌림
 function chatUnpin(){if(chatPin)chatPin=FLOW&&!FLOW.done&&FLOW.active?{el:FLOW.active.el,top:chatPin.top,rel:chatPin.rel}:null;}
 // 1.9.43(2026-11-06 사용자): 패널을 가로로 줄이면 내용이 세로로 길어져 맨 아래 항목(새 세션 줄 등)이 가려짐 — 바닥에 붙어 있던 상태면 크기가 바뀐 뒤 다시 맨 아래로(채팅·로그 상자 공통)
-let chatWasStick=true;
-function stickWatch(){const c=$('chat');if(!c||c._stickWatch)return;c._stickWatch=1;c.addEventListener('scroll',()=>{if(chatPin&&!chatHeld())chatPin=null;chatWasStick=chatStick();});
-  const ro=new ResizeObserver(es=>{for(const e of es){const el=e.target;if(el===c){if(chatWasStick)requestAnimationFrame(()=>chatScroll(true));}else if(el._ws!==false)requestAnimationFrame(()=>{el.scrollTop=el.scrollHeight;});}});
+let chatWasStick=true,chatSelf=-1; /* chatSelf = 스크립트가 옮긴 위치(위로 옮겨도 사용자 스크롤로 보지 않음) */
+function stickWatch(){const c=$('chat');if(!c||c._stickWatch)return;c._stickWatch=1;let lastTop=c.scrollTop;c.addEventListener('scroll',()=>{if(chatPin&&!chatHeld())chatPin=null;
+    const up=c.scrollTop<lastTop-1&&Math.abs(c.scrollTop-chatSelf)>1&&c.scrollHeight-c.scrollTop-c.clientHeight>2;lastTop=c.scrollTop; /* 사용자가 위로 올린 스크롤 = 따라가기 멈춤(부드러운 스크롤 첫 칸이 80px 안이어도) */
+    chatWasStick=!up&&(chatHeld()||chatNear());});
+  {let q=0;const pinOnly=ms=>ms.every(x=>{const e=x.target.nodeType===1?x.target:x.target.parentElement;return !!(e&&e.closest&&e.closest('#ccPin'));}); /* 상단 고정 프롬프트 줄 갱신은 제외 */
+    new MutationObserver(ms=>{if(q||rplOn||!chatWasStick||pinOnly(ms))return;q=requestAnimationFrame(()=>{q=0;if(chatWasStick)chatScroll(true);});}).observe(c,{childList:true,subtree:true,characterData:true});}
+  const ro=new ResizeObserver(es=>{for(const e of es){const el=e.target;if(el===c){if(chatWasStick&&!rplOn)requestAnimationFrame(()=>chatScroll(true));}else if(el._ws!==false)requestAnimationFrame(()=>{el.scrollTop=el.scrollHeight;});}});
   ro.observe(c);for(const id of ['log','belog','felog']){const b=$(id);if(!b)continue;b._ws=true;b.addEventListener('scroll',()=>{b._ws=b.scrollHeight-b.scrollTop-b.clientHeight<40;});ro.observe(b);}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',stickWatch);else stickWatch();
+// 2026-12-03 사용자 지시 '보이는 Console 의 마지막 프롬프트는 항상 고정': Console 위 끝보다 위로 올라간 프롬프트 상자 중 마지막 것을 #ccPin 에 보임
+//   대화 지우기(#chat 내용 교체) 뒤에도 다음 갱신 때 다시 붙임. 누르면 펼침, 두 번 누르면 그 프롬프트 위치로 이동
+// 2026-12-04 사용자 지시 '상단 고정 프롬프트를 HISTORY 옆에 1ROW 3D 눌림 박스로 이동': VMA 창은 탭 줄(History 옆) 의 #ccPin.tpin 을 씀(Console 위로 옮기지 않음). 넘치는 글은 말줄임, 누르면 아래로 펼침
+function ccPinBind(p){if(p._b)return;p._b=1;const b=p.firstChild;
+  b.addEventListener('click',()=>{if(b.classList.contains('open')||b.scrollHeight>b.clientHeight+1||b.scrollWidth>b.clientWidth+1)b.classList.toggle('open');});b.addEventListener('dblclick',e=>{e.preventDefault();ccPinJump(p);});}
+function ccPinEl(){const c=$('chat');let p=$('ccPin');if(p&&p.classList.contains('tpin')){ccPinBind(p);return p;}if(p&&p.parentElement===c)return p;
+  if(!p){p=el('div','ccpin');p.id='ccPin';p.hidden=true;const b=el('div','ccpb');p.appendChild(b);ccPinBind(p);}
+  c.insertBefore(p,c.firstChild);return p;}
+// 2026-12-03 사용자 지시 '상단 고정 프롬프트 더블클릭 = 프롬프트 입력 때부터의 Console 내역으로 이동': 그 프롬프트 상자 머리가 고정 줄 바로 아래 오게 옮기고, 자동 따라가기는 멈춤(맨 아래로 끌려가지 않게)
+function ccPinJump(p){const t=p&&p._t;const c=$('chat');if(!t||!t.isConnected||!c)return false;const b=p.firstChild;b.classList.remove('open');
+  const ph=p.classList.contains('tpin')?0:(b.getBoundingClientRect().height||0);chatPin=null;chatWasStick=false;
+  c.scrollTop+=t.getBoundingClientRect().top-(c.getBoundingClientRect().top+c.clientTop)-ph-6;return true;}
+function ccPinUpd(){const c=$('chat');if(!c||!CCV)return;const p=ccPinEl();if(!c.clientHeight){if(p.classList.contains('tpin'))p.hidden=true;return;} /* 탭 줄 고정 프롬프트 = Console 탭일 때만 */
+  const top=c.getBoundingClientRect().top+c.clientTop+2;let t=null;
+  for(const u of c.querySelectorAll('.run.cc>.ccu')){const r=u.getBoundingClientRect();if(r.height&&r.top<top)t=u;}
+  if(!t){p.hidden=true;p._t=null;return;}
+  if(p._t!==t){p._t=t;const b=p.firstChild;b.textContent=t.textContent;b.title=t.title||t.getAttribute('data-vmtip')||'';b.classList.remove('open');}
+  p.hidden=false;}
+let ccPinRaf=0;function ccPinSch(){if(ccPinRaf)return;ccPinRaf=requestAnimationFrame(()=>{ccPinRaf=0;ccPinUpd();});}
+function ccPinWatch(){const c=$('chat');if(!c||c._ccPin)return;c._ccPin=1;c.addEventListener('scroll',ccPinSch,{passive:true});try{new ResizeObserver(ccPinSch).observe(c);}catch(e){/* ResizeObserver 없음 = 스크롤 때만 갱신 */}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ccPinWatch);else ccPinWatch();
+// 2026-12-03 사용자 지시 'VMU, VMA 의 console 창에서 Ctrl+스크롤 시 확대/축소': 휠 위 = 10% 확대, 아래 = 10% 축소(60~200%). 배율은 창 상태(chatZoom)에 저장해 다시 열어도 유지
+let CZ=1;try{CZ=Number((vscode.getState()||{}).chatZoom)||1;}catch(_){}
+function czSet(z,show){CZ=Math.min(2,Math.max(0.6,Math.round(z*10)/10));const c=$('chat');if(c)c.style.setProperty('--cz',String(CZ));
+  try{vscode.setState(Object.assign({},vscode.getState()||{},{chatZoom:CZ}));}catch(_){}
+  if(show){let t=$('czTip');if(!t){t=el('div','cztip');t.id='czTip';document.body.appendChild(t);}t.textContent=Math.round(CZ*100)+'%';t.hidden=false;clearTimeout(czSet._h);czSet._h=setTimeout(()=>{t.hidden=true;},900);}
+  ccPinSch();}
+function czWatch(){const c=$('chat');if(!c||c._cz)return;c._cz=1;c.style.setProperty('--cz',String(CZ));
+  c.addEventListener('wheel',e=>{if(!e.ctrlKey||!e.deltaY)return;e.preventDefault();const stick=chatStick();czSet(CZ+(e.deltaY<0?0.1:-0.1),true);chatScroll(stick);},{passive:false});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',czWatch);else czWatch();
 // 1.9.30: LITE 질의(산출물 없는 질문·확인) = Step 상황판 숨김 → 질문 + 결과만.
 //   시작 시 프롬프트로 예측(attach-context 훅과 같은 기준, 화면 컨텍스트 접두 제외) → 응답 첫 줄 [LITE] 면 LITE 확정,
 //   [T# …] 표기·할 일 목록(TodoWrite) 이 오면 작업(FULL) 으로 확정해 상황판을 다시 보임.
@@ -2604,15 +3186,16 @@ function newRun(promptText,ms){
   // 1.9.30: 질문 줄 = '💬 [화면 ID] : 질문 첫 줄'(컨텍스트 경로 접두 숨김 · 한 줄) · 여러 줄/긴 질문만 펼쳐서 전문 · 원문 전체(접두 포함)는 마우스 올리면
   {const q=bareQ(promptText).replace(/^\\s+|\\s+$/g,'');const sm=/^\\[화면 ([^\\]]+)\\]/.exec(String(promptText));const tag=(sm&&q!==String(promptText))?'[화면 '+sm[1]+'] : ':'';
    const lines=q.split('\\n').filter(x=>x.trim());const f1=(lines[0]||q).trim();const more=lines.length>1||f1.length>140;
-   const u=el(more?'details':'div','m user runq');const us=el(more?'summary':'div','rq1','💬 '+tag+f1);us.title=String(promptText);u.appendChild(us);if(more)u.appendChild(el('div','mb',q));r.el.appendChild(u);}
+   if(CCV){r.el.appendChild(ccUserBox(q,String(promptText)));}else{ /* Claude Code 방식 = 입력한 글 그대로(화면 ID 는 창 제목에 있음) */
+   const u=el(more?'details':'div','m user runq');const us=el(more?'summary':'div','rq1','💬 '+tag+f1);us.title=String(promptText);u.appendChild(us);if(more)u.appendChild(el('div','mb',q));r.el.appendChild(u);}}
   const b=el('div','board running');
   b.innerHTML='<div class="bhead"><div class="bstep"><span class="bcur">0</span><span class="bsl">/</span><span class="btot">?</span><span class="bsll"></span></div><div class="bmid"><div class="btitle"></div><div class="bbar"><i></i></div><div class="bnow"></div></div><div class="bkpis"><div class="bk"><b class="bk-tools">0</b><span></span></div><div class="bk"><b class="bk-edits">0</b><span></span></div><div class="bk"><b class="bk-time">0s</b><span></span></div><div class="bk"><b class="bk-st running"></b></div></div></div><div class="blite">⏳ '+UI_BD.running+'</div><div class="bsteps"></div><div class="bfoot"></div>';
   b.querySelector('.bsll').textContent=UI_BD.step;
   const kl=b.querySelectorAll('.bk span');kl[0].textContent=UI_BD.tools;kl[1].textContent=UI_BD.edits;kl[2].textContent=UI_BD.elapsed;
-  r.board=b;r.el.appendChild(b);setLite(r,predictLite(promptText),false);
+  r.board=b;r.el.appendChild(b);setLite(r,predictLite(promptText),false);if(CCV)ccNew(r); /* 2026-12-03 Claude Code 방식: 단계 카드(board)는 숨기고 타임라인 */
   runContainer().appendChild(r.el);const th=$('thinking');if(th)$('chat').appendChild(th);
   RUN=r;setStatus(UI_BD.running,'running');updateHead();
-  r.timer=setInterval(()=>{if(RUN!==r||r.done){clearInterval(r.timer);return;}const sec=fmtSec((Date.now()-r.t0)/1000);r.board.querySelector('.bk-time').textContent=sec;r.board.querySelector('.blite').textContent='⏳ '+(r.pending?UI_BD.pending:UI_BD.running)+' · '+sec;},1000);
+  r.timer=setInterval(()=>{if(RUN!==r||r.done){clearInterval(r.timer);return;}const sec=fmtSec((Date.now()-r.t0)/1000);r.board.querySelector('.bk-time').textContent=sec;r.board.querySelector('.blite').textContent='⏳ '+(r.pending?UI_BD.pending:UI_BD.running)+' · '+sec;if(r.cc)ccSpin(r);},1000);
   if(!FLOW||FLOW.done)chatPin=null;chatScroll(true);return r;
 }
 function setStatus(txt,cls){if(!RUN)return;const s=RUN.board.querySelector('.bk-st');s.textContent=txt;s.className='bk-st '+cls;RUN.board.className='board '+cls;}
@@ -2643,6 +3226,7 @@ document.addEventListener('click',e=>{const a=e.target&&e.target.closest?e.targe
 function addText(txt){
   const r=RUN;if(!r)return;const f=firstLine(txt);r.lastText=txt;
   const lm=liteMark(txt);if(lm!==null)setLite(r,lm,true);
+  if(r.cc){ccText(r,txt);return;}
   let st=r.cur>=0?r.steps[r.cur]:null;
   const marker=/^\\[?\\s*\\d+\\s*[\\].:)]\\s*\\S/.test(f)||/^(step|단계)\\s*\\d+/i.test(f);
   if(!r.todos&&(!st||st.tools.length>0||marker)){st=newStep(f.slice(0,90),null,false);}
@@ -2654,7 +3238,7 @@ function addText(txt){
   updateHead();
 }
 function addTool(m){
-  const r=RUN;if(!r)return;const st=curStep();
+  const r=RUN;if(!r)return;if(r.cc){ccTool(r,m);return;}const st=curStep();
   const k=tkind(m.name||'');r.tools++;if(k==='edit')r.edits++;st.kinds[k]=(st.kinds[k]||0)+1;
   const brief=m.brief||m.text||'';
   const d=el('details','m tool k-'+k);d.appendChild(el('summary',null,(TKI[k]||'🔧')+' '+brief));d.appendChild(el('div','mb',m.text));
@@ -2663,8 +3247,8 @@ function addTool(m){
   r.board.querySelector('.bnow').textContent='↻ '+brief;
   renderChips(st);updateHead();
 }
-function addResult(txt){
-  const r=RUN;if(!r)return;const st=r.cur>=0?r.steps[r.cur]:null;const last=st&&st.tools[st.tools.length-1];
+function addResult(txt,m){
+  const r=RUN;if(!r)return;if(r.cc){ccResult(r,Object.assign({},m||{},{text:txt}));return;}const st=r.cur>=0?r.steps[r.cur]:null;const last=st&&st.tools[st.tools.length-1];
   if(!last){const d=el('details','m result');d.appendChild(el('summary',null,'↳ '+firstLine(txt).slice(0,160)));d.appendChild(el('div','mb',txt));(st?st.body:lateHost()).appendChild(d);return;}
   let mr=last.querySelector('.mr');if(!mr){mr=el('div','mr');last.appendChild(mr);}
   mr.textContent=txt;
@@ -2683,7 +3267,7 @@ function updateHead(){
   const cs=r.steps[r.cur];const bt=b.querySelector('.btitle');bt.textContent=cs?((cs.idx+1)+'. '+(cs.title||UI_BD.prep)):'';bt.title=bt.textContent;
 }
 function applyTodos(items){
-  const r=RUN;if(!r)return null;let go=null;setLite(r,false,true);
+  const r=RUN;if(!r)return null;let go=null;setLite(r,false,true);if(r.cc){ccTodos(r,items);return null;}
   if(!r.todos){
     // 첫 할 일 목록 도착: 그 전까지의 동적 step 은 '0 준비' 하나로 합침
     if(r.steps.length){const keep=r.steps[0];for(let i=1;i<r.steps.length;i++){const x=r.steps[i];while(x.body.firstChild)keep.body.appendChild(x.body.firstChild);keep.tools=keep.tools.concat(x.tools);for(const k in x.kinds)keep.kinds[k]=(keep.kinds[k]||0)+x.kinds[k];x.el.remove();}
@@ -2702,7 +3286,7 @@ function applyTodos(items){
   updateHead();return go;
 }
 function endRun(text,ok,ms){
-  const r=RUN;if(!r||r.done)return;r.done=true;r.ok=ok;if(r.timer)clearInterval(r.timer);
+  const r=RUN;if(!r||r.done)return;r.done=true;r.ok=ok;if(r.timer)clearInterval(r.timer);if(r.cc){ccEnd(r,text,ok);return;}
   r.board.querySelector('.bk-time').textContent=fmtSec(((ms||Date.now())-r.t0)/1000);
   r.steps.forEach(x=>{if(x.status==='run')setStepStatus(x,ok?'done':(ok===false?'bad':'wait'));x.sum.querySelector('.slast').textContent='';});
   setStatus(ok?UI_BD.done:(ok===false?UI_BD.error:UI_BD.stopped),ok?'done':'bad');
@@ -2713,8 +3297,124 @@ function endRun(text,ok,ms){
 }
 function showFinal(r){if(!r.lastText||r.finalShown)return;r.finalShown=true;const fd=el('details','bfinal');fd.open=true;fd.appendChild(el('summary',null,'📄 '+UI_BD.final));fd.appendChild(mdEl('ft',r.lastText));r.board.insertBefore(fd,r.board.querySelector('.bfoot'));}
 // 1.9.30: 보고 완료 · 후속 작업 진행 중 — 최종 보고는 바로 펼치되 상태·경과 시계는 '진행 중' 으로 유지(끝나면 run done 이 마감)
+/* 2026-12-03 사용자 지시: Console 진행 현황, 결과 = Claude Code 표시 방식(VMA 먼저, 이어서 Workbench).
+   프롬프트 상자 → 세로 타임라인(점 + 줄): 답변 글, 도구(이름 굵게 + 설명이나 파일, IN/OUT 상자, Write 줄 수와 앞부분, Edit 지운 줄/넣은 줄), Thought for Ns, 할 일 목록 → 아래 진행 줄(✻ 동사… (경과)).
+   점 색: 실행 중 = 깜빡임, 끝 = 초록, 오류(is_error) = 빨강. 설정 vibeManager.consoleStyle 'board' = 종전 단계 카드 */
+const CC_VERB=['Thinking','Working','Spinning','Pondering','Crafting','Brewing','Computing','Musing'];
+/* 2026-12-03 2차(사용자 지시 '클로드코드 CONSOLE 창에 보이는 모든 양식'): Claude Code 확장 webview(index.css 클래스 1078개) 목록 기준으로 넣은 양식
+   긴 출력 자르기(60px, 오류 10em) + Show more/Show less · IN 복사 단추 · Read 'Read N lines' · Grep/Glob 'Found N files/lines' · Edit 줄 번호 diff + Added/removed 줄 수
+   Bash 중단, 백그라운드, 시간 초과, 결과 해석 · 하위 에이전트(Agent) 안 도구 줄 + 'N tool uses' · WebFetch 'Received' · 연속 읽기/검색 묶음 접기(3개 이상)
+   대화 압축(Compacted) · 생각 토큰(진행 줄 ↓ tokens) · 백그라운드 작업 줄 · hook 줄 · 권한 거부 줄 · 오류 띠 · 'Interrupted by user' · 첨부 파일 칩 · 슬래시 명령
+   답변 글: 코드 블록 언어 이름 + 복사 단추, 기울임(*x*, _x_), 취소선(~~x~~), 제목, 표, 인라인 코드 */
+const CC_SRCH=/^(Read|Grep|Glob|LS)$/;const CC_BT3=String.fromCharCode(96).repeat(3);
+function ccItem(r,cls){if(!/\\bsrch\\b/.test(cls||''))ccGroup(r);const d=el('div','cci '+(cls||''));r.cct.appendChild(d);r.lastMs=Date.now();return d;}
+function ccGroup(r){const kids=[...r.cct.children];let i=kids.length;while(i>0&&kids[i-1].classList.contains('srch')&&!kids[i-1].classList.contains('run'))i--;const run=kids.slice(i);if(run.length<3)return;
+  let nr=0,ns=0;run.forEach(x=>{if(x.dataset.n==='Read')nr++;else ns++;});const parts=[];if(ns)parts.push('searched for '+ns+' pattern'+(ns>1?'s':''));if(nr)parts.push('read '+nr+' file'+(nr>1?'s':''));let t=parts.join(', ');t=t.charAt(0).toUpperCase()+t.slice(1);
+  const g=el('div','cci grp '+(run.some(x=>x.classList.contains('bad'))?'bad':'ok'));const dt=el('details');dt.appendChild(el('summary',null,t));const box=el('div','ccgb');run.forEach(x=>box.appendChild(x));dt.appendChild(box);g.appendChild(dt);r.cct.appendChild(g);}
+function ccFile(rel,full){const a=el('a','mdl ccf',rel||full||'');a.href='#';a.setAttribute('data-href',full||rel||'');a.title=full||rel||'';return a;}
+function ccCopyBtn(get){const b=el('button','cccp','⧉');b.type='button';b.title='Copy';b.onclick=e=>{e.stopPropagation();const t=get();const okf=()=>{b.textContent='✓';setTimeout(()=>{b.textContent='⧉';},1200);};try{navigator.clipboard.writeText(t).then(okf,()=>{vscode.postMessage({type:'copyText',text:t});okf();});}catch(_){vscode.postMessage({type:'copyText',text:t});okf();}};return b;}
+function ccClip(v,err){const t=v.textContent||'';const n=t.split('\\n').length;if(n<=(err?8:3)&&t.length<=(err?800:240))return;v.classList.add('clip');if(err)v.classList.add('eclip');
+  const b=el('button','ccx','Show more');b.type='button';b.onclick=e=>{e.stopPropagation();const c=v.classList.toggle('clip');b.textContent=c?'Show more':'Show less';};v.parentNode.appendChild(b);}
+function ccRow(box,k,v,cls){const w=el('div','ccr'+(cls?' '+cls:''));w.appendChild(el('span','ccl',k));const c=el('div','ccvw');const x=el('div','ccv',String(v));c.appendChild(x);w.appendChild(c);if(k==='IN')w.appendChild(ccCopyBtn(()=>String(v)));box.appendChild(w);ccClip(x,/\\bbad\\b/.test(cls||''));return w;}
+function ccNew(r){r.cc=true;r.el.classList.add('cc');r.cct=el('div','cct');r.el.appendChild(r.cct);r.sp=el('div','ccsp');r.verb=CC_VERB[Math.floor(Math.random()*CC_VERB.length)];r.el.appendChild(r.sp);r.lastMs=Date.now();r.byId={};r.bgT={};r.ttok=0;r.status='';ccSpin(r);}
+function ccTok(n){return n>=1000?(Math.round(n/100)/10)+'k':String(n);}
+function ccSpin(r){if(!r||!r.sp)return;const sec=fmtSec((Date.now()-r.t0)/1000);r.sp.textContent='';r.sp.appendChild(DPSVG?DPSVG:el('span','ccst','✻')); /* 2026-12-04 VMU 도 같은 그림 */
+  const verb=r.status==='compacting'?'Compacting conversation…':(r.pending?(UI_KO?'보고 완료, 후속 작업 진행 중':'Reported, follow-up running'):r.verb+'…');
+  r.sp.appendChild(document.createTextNode(' '+verb+' ('+sec+(r.ttok?' · ↓ '+ccTok(r.ttok)+' tokens':'')+(r.tools?(UI_KO?' · 도구 ':' · tools ')+r.tools:'')+')'));}
+function ccUserBox(text,full){const d=el('div','ccu');let t=String(text);const L=t.split('\\n');
+  if(/^(@\\S+\\s*)+$/.test(L[0]||'')&&L.length>1){const ch=el('div','ccch');(L[0].match(/@\\S+/g)||[]).forEach(a=>{const f=a.slice(1);const c=ccFile(f.split('/').pop(),f);c.classList.add('ccchip');ch.appendChild(c);});d.appendChild(ch);t=L.slice(1).join('\\n');}
+  const sm=/^\\/([\\w:-]+)(\\s[\\s\\S]*)?$/.exec(t);if(sm){d.classList.add('slash');d.appendChild(el('b','ccslash','/'+sm[1]));if(sm[2])d.appendChild(document.createTextNode(sm[2]));}else d.appendChild(document.createTextNode(t));
+  d.title=full||text;d.onclick=e=>{if(e.target.closest&&e.target.closest('a'))return;if(!getSelection().toString())d.classList.toggle('open');};return d;}
+function ccEmph(root){const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const ns=[];while(tw.nextNode()){const n=tw.currentNode;if(n.parentNode&&n.parentNode.closest&&n.parentNode.closest('code,pre,a'))continue;if(/[*_~]/.test(n.nodeValue))ns.push(n);}
+  ns.forEach(n=>{const RX=/(?<![\\w*])\\*(?![\\s*])([^*\\n]*?[^\\s*])\\*(?![\\w*])|(?<![\\w_])_(?![\\s_])([^_\\n]*?[^\\s_])_(?![\\w_])|~~([^~\\n]+)~~/g;const s=n.nodeValue;let m,last=0,hit=false;const f=document.createDocumentFragment();
+    while((m=RX.exec(s))){hit=true;f.appendChild(document.createTextNode(s.slice(last,m.index)));const e=document.createElement(m[3]!=null?'s':'i');e.textContent=m[1]||m[2]||m[3];f.appendChild(e);last=RX.lastIndex;}
+    if(!hit)return;f.appendChild(document.createTextNode(s.slice(last)));n.parentNode.replaceChild(f,n);});}
+function ccMd(txt){const d=mdEl('ccmd',txt);const langs=[];let inF=false;String(txt).replace(/\\r/g,'').split('\\n').forEach(l=>{const t=l.trim();if(t.startsWith(CC_BT3)){if(!inF)langs.push(t.slice(3).trim());inF=!inF;}});
+  [...d.querySelectorAll('pre.mdpre')].forEach((pre,i)=>{const w=el('div','cccode');pre.parentNode.insertBefore(w,pre);const h=el('div','cccodeh');h.appendChild(el('span','cclang',langs[i]||''));h.appendChild(ccCopyBtn(()=>pre.textContent));w.appendChild(h);w.appendChild(pre);});
+  ccEmph(d);return d;}
+function ccText(r,txt){const d=ccItem(r,'tx');d.appendChild(ccMd(txt));}
+function ccPre(t,lines){const d=el('div','ccpre');d.textContent=t;if(lines>12)d.appendChild(el('div','ccmore','… +'+(lines-12)+' lines'));return d;}
+/* 2026-12-03 사용자 지시 'EDIT 좌우 분할, 색 처리': 왼쪽 = 고치기 전(지운 줄), 오른쪽 = 고친 뒤(넣은 줄), 같은 줄은 양쪽. 좁은 창(520px 미만)은 한 줄씩 */
+function ccSplit(rows,more){const d=el('div','ccdiff ccsplit');rows.forEach(rw=>{if(rw.gap){d.appendChild(el('div','cchs ccgap','⋯'));return;}[rw.l,rw.r].forEach((c,i)=>{const cell=el('div',(c?c.cls:'ccemp')+(i?' ccR':' ccL'));if(c){if(c.ln!=null)cell.appendChild(el('span','ccln',String(c.ln)));cell.appendChild(document.createTextNode(c.p+c.t));}d.appendChild(cell);});});
+  if(more)d.appendChild(el('div','ccmore ccgap','… +'+more+' lines'));return d;}
+function ccDiff(o,n){const L=(o==null||o==='')?[]:String(o).split('\\n').slice(0,40);const R=(n==null||n==='')?[]:String(n).split('\\n').slice(0,40);const rows=[];
+  for(let i=0;i<Math.max(L.length,R.length);i++)rows.push({l:i<L.length?{cls:'ccdel',p:'- ',t:L[i]}:null,r:i<R.length?{cls:'ccadd',p:'+ ',t:R[i]}:null});return ccSplit(rows,0);}
+function ccHunks(x){const rows=[];(x.hunks||[]).forEach((h,hi)=>{if(hi)rows.push({gap:true});let o=h.os||0,nn=h.ns||0;let D=[],A=[];
+  const flush=()=>{for(let i=0;i<Math.max(D.length,A.length);i++)rows.push({l:D[i]||null,r:A[i]||null});D=[];A=[];};
+  (h.lines||[]).forEach(l=>{const c=l.charAt(0);const t=l.slice(1);if(c==='-')D.push({cls:'ccdel',ln:o++,p:'- ',t});else if(c==='+')A.push({cls:'ccadd',ln:nn++,p:'+ ',t});else{flush();rows.push({l:{cls:'ccctx',ln:o++,p:'  ',t},r:{cls:'ccctx',ln:nn++,p:'  ',t}});}});flush();});
+  const d=ccSplit(rows,x.more);d.classList.add('num');return d;}
+/* 2026-12-03 사용자 지시 'BASH IN/OUT 색 처리': IN = 명령, 옵션, 문자열, 변수, 연결 기호, 주석 색 · OUT = 오류, 경고, 통과 줄 색 */
+const CC_SH=/(^|\\s)(#[^\\n]*)|('(?:[^'\\\\]|\\\\.)*'|"(?:[^"\\\\]|\\\\.)*")|(\\$\\{?[A-Za-z_][A-Za-z0-9_]*\\}?|\\$env:[A-Za-z_][A-Za-z0-9_]*|\\$\\()|(\\|\\||&&|[|;]|\\n|[0-9]?>>?|<)|(--?[A-Za-z][\\w-]*)|([^\\s|;&<>'"#$]+)/g;
+function ccShHi(v){const s=v.textContent||'';if(!s||s.length>20000)return;const f=document.createDocumentFragment();let last=0,cmd=true,m;CC_SH.lastIndex=0;
+  const put=(t,c)=>{if(!t)return;if(c){const e=el('span',c);e.textContent=t;f.appendChild(e);}else f.appendChild(document.createTextNode(t));};
+  while((m=CC_SH.exec(s))){if(m[0]===''){CC_SH.lastIndex++;continue;}put(s.slice(last,m.index));
+    if(m[2]!=null){put(m[1]);put(m[2],'shm');}else if(m[3])put(m[3],'shs');else if(m[4])put(m[4],'shv');else if(m[5]){put(m[5],'sho');cmd=true;}else if(m[6])put(m[6],'shf');else if(m[7]){put(m[7],cmd?'shc':'');cmd=false;}
+    last=CC_SH.lastIndex;}
+  put(s.slice(last));v.textContent='';v.appendChild(f);}
+function ccOutHi(v){const s=v.textContent||'';if(!s||s.length>200000)return;const L=s.split('\\n');if(L.length>3000)return;const f=document.createDocumentFragment();
+  L.forEach((ln,i)=>{if(i)f.appendChild(document.createTextNode('\\n'));const c=/(\\b(error|errors|fail|failed|failure|fatal|exception|traceback|denied|not found)\\b|ORA-\\d+|✖|❌)/i.test(ln)?'ocerr':/(\\bwarn(ing)?\\b|⚠)/i.test(ln)?'ocwarn':/(\\b(pass|passed|ok|success|succeeded|done)\\b|✓|✔|✅)/i.test(ln)?'ocok':'';
+    if(c){const e=el('span',c);e.textContent=ln;f.appendChild(e);}else f.appendChild(document.createTextNode(ln));});v.textContent='';v.appendChild(f);}
+function ccStats(x){const p=[];if(x.add)p.push('Added '+x.add+' line'+(x.add>1?'s':''));if(x.del)p.push((p.length?'removed ':'Removed ')+x.del+' line'+(x.del>1?'s':''));return p.join(', ');}
+function ccSub(r,m){const pd=r.byId[m.parent];const c=m.cc||{name:m.name||''};let s=pd._subBox;if(!s){s=el('div','ccsub');pd.insertBefore(s,pd._io||null);pd._subBox=s;pd._subN=0;pd._subMore=el('div','ccsn');s.appendChild(pd._subMore);}
+  pd._subN++;const row=el('div','ccsr run');row.appendChild(el('b',null,c.name||m.name||'Tool'));row.appendChild(document.createTextNode(' '+(c.desc||c.rel||firstLine(c.in||m.brief||'')).slice(0,160)));s.appendChild(row);row._sub=true;if(m.id)r.byId[m.id]=row;
+  const rows=[...s.querySelectorAll('.ccsr')];rows.forEach((x,i)=>x.classList.toggle('old',i<rows.length-5));const hid=Math.max(0,rows.length-5);pd._subMore.textContent=hid?'+'+hid+' more tool use'+(hid>1?'s':''):'';ccSpin(r);}
+function ccTool(r,m){
+  if(m.parent){if(r.byId[m.parent])ccSub(r,m);return;}
+  const c=m.cc||{name:m.name||''};const nm=c.name||m.name||'';r.tools++;if(tkind(nm)==='edit')r.edits++;
+  const d=ccItem(r,'tl run'+(CC_SRCH.test(nm)?' srch':'')+(/^(Agent|Task)$/.test(nm)?' ag':''));d.dataset.n=nm;const h=el('div','cch');h.appendChild(el('b',null,nm||'Tool'));
+  if(c.rel||c.file){h.appendChild(ccFile(c.rel,c.file));}
+  if(c.desc)h.appendChild(el('span','ccs',c.desc));else if(!c.rel&&!c.file&&!c.in)h.appendChild(el('span','ccs',m.brief||firstLine(m.text)));
+  d.appendChild(h);
+  const meta=[];if(c.lines)meta.push(c.lines+' lines');if(c.range)meta.push(c.range);if(c.n)meta.push(c.n+' edits');if(c.all)meta.push('replace all');if(c.bg)meta.push('background');if(c.path)meta.push(c.path);
+  if(meta.length)d.appendChild(el('div','ccm',meta.join(' · ')));
+  if(c.preview!=null&&c.preview!=='')d.appendChild(ccPre(c.preview,c.lines||0));
+  if(c.old!=null||c.new!=null)d.appendChild(ccDiff(c.old,c.new));
+  if(c.in){const b=el('div','ccio');d.appendChild(b);d._io=b;const w=ccRow(b,'IN',c.in);if(/^(Bash|PowerShell|BashOutput)$/.test(nm)){w.classList.add('sh');ccShHi(w.querySelector('.ccv'));}}
+  if(m.id)r.byId[m.id]=d;r.lastTool=d;ccSpin(r);
+}
+function ccNote(d,t,cls){if(t)d.insertBefore(el('div','ccm'+(cls?' '+cls:''),t),d._io||null);}
+function ccResult(r,m){
+  const txt=String(m.text||'');const bad=m.err===true;const x=m.x||{};const d=(m.id&&r.byId[m.id])||(!m.id&&!m.parent?r.lastTool:null);
+  if(d&&d._sub){d.classList.remove('run');d.classList.add(bad?'bad':'ok');return;}
+  if(m.parent)return;
+  if(!d){const y=ccItem(r,'tl '+(bad?'bad':'ok'));const b=el('div','ccio');y.appendChild(b);ccRow(b,'OUT',txt,bad?'bad':'');return;}
+  d.classList.remove('run');d.classList.add(bad?'bad':'ok');const nm=d.dataset.n||'';const pg=d.querySelector('.ccprog');if(pg)pg.remove();
+  if(!bad&&/^(Edit|MultiEdit|Write|NotebookEdit)$/.test(nm)){
+    if(x.hunks&&x.hunks.length){const od=d.querySelector('.ccdiff');const nd=ccHunks(x);if(od)od.replaceWith(nd);else d.appendChild(nd);}
+    if(x.kind!=='create')ccNote(d,ccStats(x),'ccstat');return;}
+  if(!bad&&nm==='Read'){ccNote(d,'Read '+(x.lines!=null?x.lines:(m.n||txt.split('\\n').length))+' lines'+(x.total&&x.total!==x.lines?' (of '+x.total+')':''));return;}
+  if(!bad&&(nm==='Grep'||nm==='Glob')){const k=x.mode==='content'?(x.nlines!=null?x.nlines:m.n)+' line':x.mode==='count'?(x.nlines!=null?x.nlines:m.n)+' match':(x.files!=null?x.files:m.n)+' file';const nn=parseInt(k,10);ccNote(d,'Found '+k+(nn===1?'':(k.endsWith('match')?'es':'s'))+(x.trunc?' (truncated)':''));}
+  if(/^(Agent|Task)$/.test(nm)&&x.uses!=null)ccNote(d,'Done ('+x.uses+' tool use'+(x.uses===1?'':'s')+(x.tok?' · '+ccTok(x.tok)+' tokens':'')+(x.ms?' · '+fmtSec(x.ms/1000):'')+')');
+  if(nm==='WebFetch'&&x.http!=null)ccNote(d,'Received '+(x.bytes!=null?(x.bytes>=1024?(Math.round(x.bytes/102.4)/10)+'KB':x.bytes+'B'):'')+' ('+x.http+(x.httpText?' '+x.httpText:'')+')');
+  if(nm==='WebSearch'&&x.hits!=null)ccNote(d,x.hits+' results');
+  if(x.intr)ccNote(d,'Interrupted','ccwarn');if(x.bg)ccNote(d,'Running in background (ID: '+x.bg+')');if(x.tmo)ccNote(d,'Timed out after '+fmtSec(x.tmo/1000),'ccwarn');if(x.code)ccNote(d,x.code);
+  if(x.saved){const s=el('div','ccm');s.appendChild(document.createTextNode('Output saved: '));s.appendChild(ccFile(x.saved.split(/[\\\\/]/).pop(),x.saved));d.insertBefore(s,d._io||null);}
+  if(!txt)return;let b=d._io;if(!b){b=el('div','ccio');d.appendChild(b);d._io=b;}const ow=ccRow(b,'OUT',txt,'out'+(bad?' bad':''));if(!bad&&/^(Bash|PowerShell|BashOutput)$/.test(nm)){ow.classList.add('sh');ccOutHi(ow.querySelector('.ccv'));}
+}
+function ccThink(r,m){const sec=Math.max(1,Math.round((Date.now()-(r.lastMs||r.t0))/1000));const t=String(m.text||'').trim();const lab='Thought for '+sec+'s';
+  const d=ccItem(r,'th');if(t){const dt=el('details');dt.appendChild(el('summary',null,lab));dt.appendChild(ccMd(t));d.appendChild(dt);}else d.appendChild(el('span',null,lab));d.title=UI_KO?'직전 출력부터 이 생각 블록이 올 때까지':'Time since the previous output';}
+function ccTodos(r,items){const d=ccItem(r,'tl ok td');const h=el('div','cch');h.appendChild(el('b',null,'Update Todos'));d.appendChild(h);const L=el('div','cctd');
+  (items||[]).forEach(td=>{const s=td.status==='completed'?'☒':'☐';const x=el('div','cctdi'+(td.status==='completed'?' done':td.status==='in_progress'?' now':''),s+' '+(td.status==='in_progress'&&td.active?td.active:td.content));L.appendChild(x);});d.appendChild(L);}
+function ccMeta(r,text){const d=ccItem(r,'mt');d.appendChild(el('div','ccm',text));}
+function ccMetaDetail(r,text,detail){const d=ccItem(r,'mt');const dt=el('details','ccm');dt.appendChild(el('summary',null,text));dt.appendChild(el('div','mb',detail));d.appendChild(dt);}
+function ccInject(r,text){ccGroup(r);r.cct.appendChild(ccUserBox(text));r.lastMs=Date.now();}
+function ccEvent(r,m){const k=m.k;
+  if(k==='compact'){r.status='';const d=ccItem(r,'mt cmp');const dt=el('details');dt.appendChild(el('summary','cccmp','✻ Conversation compacted'));dt.appendChild(el('div','ccm',(m.trigger||'')+(m.pre?' · '+m.pre.toLocaleString()+' → '+(m.post||0).toLocaleString()+' tokens':'')+(m.ms?' · '+fmtSec(m.ms/1000):'')));d.appendChild(dt);ccSpin(r);}
+  else if(k==='status'){r.status=m.status||'';ccSpin(r);}
+  else if(k==='ttok'){r.ttok=m.n||0;ccSpin(r);}
+  else if(k==='prog'){const d=r.byId[m.id];if(d&&d.classList.contains('run')&&!d._sub){let g=d.querySelector('.ccprog');if(!g){g=el('div','ccm ccprog');d.insertBefore(g,d._io||null);}g.textContent='Running… '+fmtSec(m.sec||0);}}
+  else if(k==='task'){if(m.ev==='task_started'&&m.bg){const d=ccItem(r,'tl run bgt');const h=el('div','cch');h.appendChild(el('b',null,'Background task'));h.appendChild(el('span','ccs',m.desc||m.task));d.appendChild(h);r.bgT[m.task]=d;}
+    else if(m.ev==='task_notification'&&r.bgT[m.task]){const d=r.bgT[m.task];d.classList.remove('run');d.classList.add(m.status==='completed'?'ok':m.status==='failed'?'bad':'stop');ccNote(d,m.status+(m.ms?' · '+fmtSec(m.ms/1000):''));}}
+  else if(k==='hook'){const d=ccItem(r,'mt hk');const box=el('details','cchk');const sm=el('summary',null,'Hook '+(m.name||m.ev)+(m.code!=null?' · exit '+m.code:''));box.appendChild(sm);if(m.out)box.appendChild(el('div','ccv',m.out));if(m.err)box.appendChild(el('div','ccv bad',m.err));d.appendChild(box);if(m.code)d.classList.add('warn');}
+  else if(k==='deny'){(m.items||[]).forEach(it=>{const d=ccItem(r,'tl bad dn');const h=el('div','cch');h.appendChild(el('b',null,it.name||'Tool'));h.appendChild(el('span','ccs','Permission denied'));d.appendChild(h);if(it.in){const b=el('div','ccio');d.appendChild(b);d._io=b;ccRow(b,'IN',it.in);}});}
+  else if(k==='err'){const d=ccItem(r,'eb');d.appendChild(el('div','cceb',(m.sub&&m.sub!=='success'?m.sub+': ':'')+(m.text||'Error')));}
+}
+// 2026-12-03 사용자 지시 'Bold 는 최종 결론쪽에만': 실행이 끝나거나 보고를 마친 때 마지막 답변 글(.cci.tx)에 fin 을 붙임. 굵게는 fin 안의 굵게, 제목, 표 머리만(CSS)
+function ccFin(r){const a=[...r.cct.querySelectorAll('.cci.tx')];const t=a.pop();if(!t)return;a.forEach(x=>x.classList.remove('fin'));t.classList.add('fin');}
+function ccEnd(r,text,ok){ccGroup(r);ccFin(r);suggFromRun(r);if(r.sp){r.sp.remove();r.sp=null;}r.cct.querySelectorAll('.cci.run,.ccsr.run').forEach(x=>{x.classList.remove('run');x.classList.add(ok===false&&!r.intr?'bad':'stop');});
+  if(r.intr){const d=ccItem(r,'mt intr');d.appendChild(el('div','ccintr','Interrupted by user'));}if(text)ccMeta(r,text);}
 function pendRun(text){
-  const r=RUN;if(!r||r.done)return;r.pending=true;
+  const r=RUN;if(!r||r.done)return;if(r.cc){r.pending=true;ccFin(r);ccSpin(r);if(text)ccMeta(r,text);return;}r.pending=true;
   r.steps.forEach(x=>{if(x.status==='run'){setStepStatus(x,'done');x.sum.querySelector('.slast').textContent='';}});
   setStatus(UI_BD.pending,'running');r.board.querySelector('.bnow').textContent='';
   showFinal(r);if(text)addMeta(text);
@@ -2759,9 +3459,9 @@ function addHtmlView(m){
   if(RUN){const ft=RUN.board.querySelector('.bfoot');RUN.board.insertBefore(box,ft);}else lateHost().appendChild(box);
   chatScroll(stick);
 }
-function addMeta(text){const d=el('div','m meta',text);if(RUN&&(!RUN.done||!(FLOW&&!FLOW.done)))RUN.board.querySelector('.bfoot').appendChild(d);else lateHost().appendChild(d);   /* 체인 밖은 종전대로 */}
+function addMeta(text){if(RUN&&RUN.cc&&(!RUN.done||!(FLOW&&!FLOW.done))){ccMeta(RUN,text);return;}const d=el('div','m meta',text);if(RUN&&(!RUN.done||!(FLOW&&!FLOW.done)))RUN.board.querySelector('.bfoot').appendChild(d);else lateHost().appendChild(d);   /* 체인 밖은 종전대로 */}
 // 2026-11-19 사용자: 긴 안내(후속 작업 프로세스 목록 등) = 요약 한 줄만 보이고 클릭하면 상세
-function addMetaDetail(text,detail){const d=el('details','m meta mdet');const sm=el('summary',null,text);d.appendChild(sm);d.appendChild(el('div','mb',detail));if(RUN&&(!RUN.done||!(FLOW&&!FLOW.done)))RUN.board.querySelector('.bfoot').appendChild(d);else lateHost().appendChild(d);   /* 체인 밖은 종전대로 */}
+function addMetaDetail(text,detail){if(RUN&&RUN.cc&&(!RUN.done||!(FLOW&&!FLOW.done))){ccMetaDetail(RUN,text,detail);return;}const d=el('details','m meta mdet');const sm=el('summary',null,text);d.appendChild(sm);d.appendChild(el('div','mb',detail));if(RUN&&(!RUN.done||!(FLOW&&!FLOW.done)))RUN.board.querySelector('.bfoot').appendChild(d);else lateHost().appendChild(d);   /* 체인 밖은 종전대로 */}
 
 // ── 1.8.9 Flow 보드: 체인/단일 작업 = 전체 Step 수·현재 Step·진행바·경과 + Step 카드(대기/진행/완료/실패/경고). Claude 단계의 상황판(run)은 그 Step 카드 안에 ──
 let FLOW=null;
@@ -2775,7 +3475,7 @@ function flowStart(m){
   b.innerHTML='<div class="bhead"><div class="bstep"><span class="bcur">0</span><span class="bsl">/</span><span class="btot">0</span><span class="bsll"></span></div><div class="bmid"><div class="btitle"></div><div class="bbar"><i></i></div><div class="bnow"></div></div><div class="bkpis"><div class="bk"><b class="bk-done">0</b><span></span></div><div class="bk"><b class="bk-time">0s</b><span></span></div><div class="bk"><b class="bk-st running"></b></div></div></div><div class="bsteps"></div><div class="bfoot"></div>';
   b.querySelector('.bsll').textContent=UI_BD.step;b.querySelector('.btot').textContent=f.total;
   const kl=b.querySelectorAll('.bk span');kl[0].textContent=UI_BD.done;kl[1].textContent=UI_BD.elapsed;
-  b.querySelector('.btitle').textContent='🧭 '+shortT(f.title)+(f.screen?' · '+f.screen:'');b.querySelector('.btitle').title=f.title;
+  b.querySelector('.btitle').textContent=shortT(f.title)+(f.screen?' · '+f.screen:'');b.querySelector('.btitle').title=f.title;
   b.querySelector('.bk-st').textContent=UI_BD.running;
   f.board=b;f.el.appendChild(b);
   if(/CheckList/i.test(f.title)){const ct=el('div','cltgt');const bm=b.querySelector('.bmid');if(bm){bm.appendChild(ct);f.cl=ct;}} // 2026-11-27 CheckList 1판 목표 대비 경과(paintCl)
@@ -2791,8 +3491,9 @@ function flowStart(m){
 //   s.no = 체인 정의 순번(메시지 키) · 화면 번호 = 보드 안 위치(flowRenum)
 function flowCard(f,s){
   const d=el('details','step wait');const sm=el('summary');
-  sm.innerHTML='<span class="sno"></span><span class="sttl"></span><span class="sdur"></span><span class="slast"></span>';
-  sm.querySelector('.sttl').textContent=(s.kind==='claude'?'✴️ AI Agent · ':'⚙ Script · ')+shortT(s.name); /* 2026-11-19 P6: 단계마다 실행 주체 표시(AI Agent 가 도는 단계와 스크립트만 도는 단계 구분) */sm.title=s.name+(s.optional?' ('+UI_BD.optional+')':'');
+  sm.innerHTML='<span class="sno"></span><span class="sttl"></span><span class="skind"></span><span class="sdur"></span><span class="slast"></span>';
+  /* 2026-12-03 사용자 지시 '체인 단계를 더 간단한 형태로': 이름 앞 그림 글자와 'AI Agent · ', 'Script · ' 를 빼고 실행 주체는 이름 뒤 작은 흐린 글자(AI, 스크립트) */
+  sm.querySelector('.sttl').textContent=shortT(s.name);sm.querySelector('.skind').textContent=s.kind==='claude'?'AI':'스크립트'; /* 2026-11-19 P6: 단계마다 실행 주체 표시(AI Agent 가 도는 단계와 스크립트만 도는 단계 구분) */sm.title=s.name+(s.optional?' ('+UI_BD.optional+')':'');
   d.appendChild(sm);const body=el('div','sbody');const tail=el('pre','ftail');body.appendChild(tail);d.appendChild(body);
   const st={no:s.no,el:d,sum:sm,body:body,tail:tail,status:'WAIT',lines:[],kind:s.kind,name:String(s.name||'')};
   const k=f.steps.findIndex(x=>x.no>s.no);
@@ -3100,17 +3801,21 @@ bindStatus();
 
 const procs={};
 window.addEventListener('message',e=>{const m=e.data;
- if(m.type==='out'){if(m.stream==='task')flowOut(m.text);const box=$(m.stream==='be'?'belog':m.stream==='fe'?'felog':'log');logMark(box.id);const stick=box.scrollHeight-box.scrollTop-box.clientHeight<40;const d=document.createElement('span');if(m.cls)d.className=m.cls;d.textContent=m.text;box.appendChild(d);while(box.childNodes.length>4000)box.removeChild(box.firstChild);if(stick)box.scrollTop=box.scrollHeight;markNew(m.stream==='be'||m.stream==='fe'?'logs':'log');}
- else if(m.type==='replay'){const box=$('rplog');if(box){box.textContent='';const fr=document.createDocumentFragment();(m.lines||[]).forEach(x=>{const d=document.createElement('span');if(x.cls)d.className=x.cls;d.textContent=x.text;fr.appendChild(d);});box.appendChild(fr);}const tb=$('rplogtab');if(tb){tb.style.display='';tb.hidden=false;}const st=$('rplogst');if(st)st.textContent=m.title||'';showTab('logs');logShow('rplog');}
+ if(m.type==='out'){if(m.stream==='task')flowOut(m.text);taskToChat(m);const box=$(m.stream==='be'?'belog':m.stream==='fe'?'felog':'log');logMark(box.id);const stick=box.scrollHeight-box.scrollTop-box.clientHeight<40;const d=document.createElement('span');if(m.cls)d.className=m.cls;d.textContent=m.text;box.appendChild(d);while(box.childNodes.length>4000)box.removeChild(box.firstChild);if(stick)box.scrollTop=box.scrollHeight;markNew(m.stream==='be'||m.stream==='fe'?'logs':'log');}
+ else if(m.type==='vma:replay'){rplSet(!!m.on);}
+ else if(m.type==='replay'){const box=$('rplog');if(box){box.textContent='';const fr=document.createDocumentFragment();(m.lines||[]).forEach(x=>{const d=document.createElement('span');if(x.cls)d.className=x.cls;d.textContent=x.text;fr.appendChild(d);});box.appendChild(fr);}const tb=$('rplogtab');if(tb){tb.style.display='';tb.hidden=false;}const st=$('rplogst');if(st)st.textContent=m.title||'';if(FREE){rpInHist(m.title);}else{showTab('logs');logShow('rplog');}}
  else if(m.type==='server'){const st=$(m.name&&/BE/i.test(m.name)?'belogst':'felogst');if(st)st.textContent=m.state==='stopped'?'⏹ 종료됨':(m.ok?'✅ 기동 완료 ':'✖ 실패 ')+(m.sec!=null?m.sec+'s':'');}
  else if(m.type==='html'){addHtmlView(m);}
  else if(m.type==='project'){const h=$('projHead');if(h)h.textContent='프로젝트: '+(m.name||m.id||'');Object.keys(TABS).forEach(closeTab);if('screenId' in m){CUR_ID=String(m.screenId||'').toUpperCase();$('idTxt').textContent=(CUR_ID||UI_NOID);histOwnApply();vscode.postMessage(Object.assign({type:'status'},st()));}}
  else if(m.type==='chat'){
    const stick=chatStick();
    if(m.role==='user'){newRun(String(m.text),m.ms);}
-   else if(m.role==='assistant'){if(RUN&&!RUN.done)addText(String(m.text));else{lateHost().appendChild(mdEl('m assistant',String(m.text)));}}
+   else if(m.role==='assistant'){if(m.parent&&RUN&&RUN.cc){} /* 하위 에이전트 글은 Agent 결과(OUT)로 보임 */else if(RUN&&!RUN.done)addText(String(m.text));else{lateHost().appendChild(mdEl('m assistant',String(m.text)));}}
    else if(m.role==='tool'){if(RUN&&!RUN.done)addTool(m);else{const d=document.createElement('details');d.className='m tool';const sm=document.createElement('summary');sm.textContent='🔧 '+(m.brief||firstLine(m.text));d.appendChild(sm);const b=document.createElement('div');b.className='mb';b.textContent=m.text;d.appendChild(b);lateHost().appendChild(d);}}
-   else if(m.role==='result'){if(RUN&&!RUN.done)addResult(String(m.text));else{const d=document.createElement('details');d.className='m result';const sm=document.createElement('summary');sm.textContent='↳ '+firstLine(m.text).slice(0,160);d.appendChild(sm);const b=document.createElement('div');b.className='mb';b.textContent=m.text;d.appendChild(b);lateHost().appendChild(d);}}
+   else if(m.role==='result'){if(RUN&&!RUN.done)addResult(String(m.text),m);else{const d=document.createElement('details');d.className='m result';const sm=document.createElement('summary');sm.textContent='↳ '+firstLine(m.text).slice(0,160);d.appendChild(sm);const b=document.createElement('div');b.className='mb';b.textContent=m.text;d.appendChild(b);lateHost().appendChild(d);}}
+   else if(m.role==='thinking'){if(RUN&&!RUN.done&&RUN.cc)ccThink(RUN,m);}
+   else if(m.role==='cc'){if(RUN&&!RUN.done&&RUN.cc)ccEvent(RUN,m);} /* 2026-12-03 Claude Code 방식 전용 사건(종전 방식은 표시 안 함) */ /* 2026-12-03 Thought for Ns(종전 방식은 표시 안 함) */
+   else if(m.inject&&RUN&&!RUN.done&&RUN.cc){ccInject(RUN,String(m.inject));}
    else if(m.detail){addMetaDetail(String(m.text),String(m.detail));}
    else {addMeta(String(m.text));}
    chatScroll(stick||m.role==='user');
@@ -3125,6 +3830,7 @@ window.addEventListener('message',e=>{const m=e.data;
      showTab('t:flow');
    } else openTabUI(m);
  }
+ else if(m.type==='pickData'){const ok=m.tree&&m.tree.length;if(ok)tpCache=Object.assign({},m,{busy:false});if(tpEl)tpSet(ok||!tpCache?m:Object.assign({},tpCache,{err:m.err,busy:m.busy}));}
  else if(m.type==='prefill'){const ta=$('t');ta.value=m.text||'';taFit(ta);showTab('chat');ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);ta.scrollTop=ta.scrollHeight;}
  else if(m.type==='status'){kfDraw($('status'),m.html,bindStatus);}
  else if(m.type==='flow'){kfDraw($('flow'),m.html,bindFlow);}
@@ -3136,15 +3842,20 @@ window.addEventListener('message',e=>{const m=e.data;
  else if(m.type==='setModel'){if(m.id){addModelOpt(m.id,mShort(m.id));$('model').value=m.id;CUR_MODEL=m.id;save();syncModelInfo();}}
  else if(m.type==='proc'){if(m.state==='start')procs[m.id]=m.label;else delete procs[m.id];}
  else if(m.type==='busy'){
-   const on=m.procs>0||m.claude||!!m.job||!!m.chain;
-   const b=$('busy');b.classList.toggle('on',on);$('pbox').classList.toggle('busy',on);
+   const on=m.procs>0||m.claude||!!m.bg||!!m.job||!!m.chain;
+   const b=$('busy');b.classList.toggle('on',on);$('pbox').classList.toggle('busy',on);if(typeof dpRun==='function')dpRun(on);
    const lbl=b.querySelector('.label');
-   if(on){const parts=[];if(m.chain)parts.push(chainText(m.chain));if(m.claude)parts.push('AI Agent 응답 중');if(m.procs>0||m.job)parts.push((m.labels||[]).join(', ')||(m.procs+'개 실행'));lbl.textContent=parts.join(' · ');b.title=lbl.textContent;}
-   const th=$('thinking');if(th)th.classList.toggle('on',!!m.claude);
+   /* 2026-12-04 사용자 지시 'AI Agent 응답 중 글자 제거': 이중 진자 그림만 보임. 글자는 마우스를 올렸을 때 풍선에만 */
+   if(on){const parts=[];if(m.chain)parts.push(chainText(m.chain));if(m.bg)parts.push('AI 백그라운드 작업 계속(프롬프트 바로 입력 가능)');if(m.procs>0||m.job)parts.push((m.labels||[]).join(', ')||(m.procs+'개 실행'));lbl.textContent=parts.join(' · ');b.title=(m.claude?['AI Agent 응답 중']:[]).concat(parts).join(' · ');}
+   const th=$('thinking');if(th)th.classList.toggle('on',!!m.claude&&!(RUN&&RUN.cc&&!RUN.done)); /* 2026-12-03 Claude Code 방식 = 실행 아래 진행 줄이 대신함 */
  }
  else if(m.type==='pq'){renderPQ(m.items||[],!!m.chain);}
- else if(m.type==='claude'){$('pbox').classList.toggle('resp',m.state==='start');if(m.state==='end'&&RUN&&!RUN.done)endRun(null,m.code===0?true:(m.code==null?null:false),m.ms);}
+ else if(m.type==='claude'){$('pbox').classList.toggle('resp',m.state==='start');if(m.state==='end'&&RUN&&!RUN.done&&m.by)RUN.intr=true;if(m.state==='end'&&RUN&&!RUN.done)endRun(null,m.code===0?true:(m.code==null?null:false),m.ms);}
  else if(m.type==='resumeInfo'){var rb=document.getElementById('resumeBar');var it=(m.items||[]);if(m.screen)vscode.postMessage({type:'orch:uiStat',tab:'wbResume',screen:m.screen,received:it.length,runIds:it.map(function(v){return v.runId;})});if(!it.length){rb.hidden=true;rb.innerHTML='';}else{var x=it[0];var esc2=function(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};rb.hidden=false;rb.innerHTML='<span class="rs-t">↻ <b>'+esc2(x.label)+'</b> · '+esc2(x.screen)+' <span class="rs-m">'+esc2(x.at)+' 창 다시 로드로 끊김 · '+esc2(x.what||(x.from+'/'+x.of+' 단계부터'))+(x.job?' · VMW '+esc2(x.job):'')+(it.length>1?' · 외 '+(it.length-1)+'건':'')+'</span></span><button class="rs-go" data-rr="'+esc2(x.runId)+'" title="'+(x.restart?'끊긴 단계를 처음부터 다시 실행(이 단계는 단계 안 재개 미지원 · 앞 단계는 이전 결과 사용)':'끊긴 지점부터 이어서 실행(앞 단계는 이전 결과 사용)')+'">'+(x.restart?'작업 재시작':'작업 재개')+'</button><button data-rd="'+esc2(x.runId)+'" title="이 중단 기록을 지움. 다시 재개할 수 없음">삭제</button>';rb.querySelector('[data-rr]').onclick=function(){vscode.postMessage({type:'resumeRun',runId:x.runId});rb.hidden=true;};rb.querySelector('[data-rd]').onclick=function(){vscode.postMessage({type:'resumeDrop',runId:x.runId});};}}
+ else if(m.type==='freeBatchSent'){$('t').value='';taFit($('t'));const d=el('div','m meta');const a=el('a','fvmo',UI_KO?'VMO 상황판 BATCH JOB 열기':'Open VMO BATCH JOB board');a.href='#';a.onclick=e=>{e.preventDefault();vscode.postMessage({type:'free:vmo'});};d.appendChild(a);lateHost().appendChild(d);} /* 2026-12-03 VMA Status 삭제 → 요청 뒤 VMO 링크 */
+ else if(m.type==='sugg:rec'){suggAi(m);}
+ else if(m.type==='freeTitle'){const b=$('freeName');if(b){b.textContent=m.full||'';b.dataset.t=m.name||'';b.title=(m.by==='user'?'사용자가 정한 이름':m.by==='ai'?'첫 프롬프트로 붙인 이름':m.by==='quick'?'첫 프롬프트 앞부분(이름 만드는 중)':'')+(m.by?'. ':'')+'눌러서 이름 바꾸기. Enter 저장, Esc 취소';}}
+ else if(m.type==='setId'&&FREE){}
  else if(m.type==='setId'){CUR_ID=(m.id||'').toUpperCase();$('idTxt').textContent=(CUR_ID||UI_NOID);histOwnApply();vscode.postMessage(Object.assign({type:'state'},st()));vscode.postMessage(Object.assign({type:'status'},st()));}
  else if(m.type==='attached'){renderAttached(m.files||[]);}
 });
@@ -3201,7 +3912,7 @@ async function confirmScreenIdOrPick(wb, curId, actionLabel) {
     require('./id-input').bindQuickPick(qp); // 2026-11-23 한글 입력 상태에서도 영문 대문자 ID
     let done = false;
     const finish = v => { if (done) return; done = true; resolve(v); qp.hide(); };
-    qp.title = `워크벤치 #${wb.inst} · "${actionLabel}" 실행 전 화면 ID 확정`;
+    qp.title = `VMU#${wb.inst} · "${actionLabel}" 실행 전 화면 ID 확정`;
     qp.placeholder = (curId ? `현재 저장된 ID: ${curId} · ` : '화면 ID 가 설정되지 않았습니다 · ') + '여기에 화면 ID 를 바로 입력하고 Enter(예: SCP0084) 또는 아래에서 선택';
     qp.matchOnDescription = true;
     qp.ignoreFocusOut = true;
@@ -3241,6 +3952,25 @@ async function confirmScreenIdOrPick(wb, curId, actionLabel) {
 }
 
 // ── open: 패널 생성/활성화 ──
+// 2026-12-03 사용자 지시 '오픈되어 있는 VMA 창은 리로드 시 리로드 이전 상태로 오픈'
+//   창 키와 이름, 세션 저장 · 되살린 창이면 웹뷰가 첫 메시지를 보낸 뒤(준비됨) 저장한 Console 기록을 다시 보내고 이름, 세션을 맞춤
+function vmaSaveMeta(wb, patch) { if (!wb || !wb.vmaKey) return; try { require('./vma-restore').saveMeta(wb.api.paths(), wb.vmaKey, Object.assign({ session: wb.claudeSession || '', title: wb.freeTitle || '', by: wb.freeTitleBy || '', id: wb.free || typeof wb.getState !== 'function' ? '' : String((wb.getState() || {}).id || '') }, patch || {})); } catch (e) { require('./orch-errlog').note('workbench', 'vmaSaveMeta', e); } }
+function vmaAttach(wb, panel) {
+  vmaSaveMeta(wb); if (!wb._vmaRestore) return;
+  const sub = panel.webview.onDidReceiveMessage(() => { try { sub.dispose(); } catch { } vmaReplay(wb, panel); });
+}
+async function vmaReplay(wb, panel) {
+  const vr = require('./vma-restore'); const p = wb.api.paths(); const list = vr.replayList(p, wb.vmaKey, vr.loadMeta(p, wb.vmaKey));
+  // 2026-12-04 사용자 지시 '리로드 후 vma 선택하면 scroll 이 한참 되네요. 바로 맨 마지막으로': 복원 앞뒤를 알려 웹뷰가 복원 중 Console 을 가리고 끝에 한 번 맨 아래로 옮김
+  try {
+    panel.webview.postMessage({ type: 'vma:replay', on: true, n: list.length });
+    for (let i = 0; i < list.length; i += 200) { for (const m of list.slice(i, i + 200)) panel.webview.postMessage(m); await new Promise(r => setTimeout(r, 20)); }
+    panel.webview.postMessage({ type: 'vma:replay', on: false });
+    if (wb.freeTitle) panel.webview.postMessage({ type: 'freeTitle', name: wb.freeTitle, full: freeLabel(wb), by: wb.freeTitleBy || '' });
+    panel.webview.postMessage({ type: 'session', id: wb.claudeSession || '' });
+  } catch { /* 창 닫힘 */ }
+  wb._vmaRestore = false;
+}
 function open(api, opts) {
   opts = opts || {};
   const fresh = !!opts.fresh;
@@ -3250,17 +3980,27 @@ function open(api, opts) {
   if (orch && orchWB && orchWB.panel) {
     try { orchWB.panel.reveal(undefined, !!opts.background); if (opts.tab) orchWB.post({ type: 'orchTab', tab: opts.tab }); return orchWB; } catch { orchWB = null; }
   }
-  if (!orch && !fresh && lastWB && lastWB.panel && panels.has(lastWB)) {
-    try { lastWB.panel.reveal(); return lastWB; } catch { }
+  // 2026-12-03 opts.free = 공통 작업 창(WORKBENCH-UI비종속형). 새 창이 아니면 같은 종류의 열린 창(현재 창 먼저)을 앞으로. 일반 Workbench 명령이 공통 작업 창을 앞으로 가져오지 않게 종류를 나눔
+  const free = !orch && !!opts.free;
+  if (!orch && !fresh) {
+    const pick = [lastWB, ...panels].find(w => w && w.panel && panels.has(w) && !!w.free === free);
+    if (pick) { try { pick.panel.reveal(); lastWB = pick; return pick; } catch { } }
   }
   const wb = new WB(api);
   if (orch) { instSeq--; wb.inst = 0; wb.orch = true; }
+  if (free) wb.free = true;
+  // 2026-12-03 사용자 지시 '오픈되어 있는 VMA 창은 리로드 시 리로드 이전 상태로 오픈': 창 키(vmaKey) · 되살린 창(opts.panel)이면 저장한 이름, 대화 세션을 이어받음
+  // 2026-12-04 사용자 지시 'VMU 와 VMA 는 쌍둥이. VMA 는 BATCH JOB, 일반 작업, VMU 는 UI 종속 작업이라는 차이만 두고 인터페이스, UI/UX 는 공통': 다시 로드 복원을 VMU 창에도 같게(VMU 는 화면 ID 도 저장, 복원)
+  if (!orch) { const vr = require('./vma-restore'); wb.vmaKey = vr.okKey(opts.vmaKey) ? opts.vmaKey : vr.newKey(); wb._vmaRestore = !!opts.panel;
+    const mt = opts.panel ? vr.loadMeta(api.paths(), wb.vmaKey) : null; if (mt) { wb.claudeSession = mt.session || null; if (free && mt.title) { wb.freeTitle = String(mt.title); wb.freeTitleBy = String(mt.by || ''); } if (!free && mt.id) wb._restoreId = String(mt.id); } }
   // 1.9.28+: 탭 명칭 = 열린 창 순서의 연속 번호 VM#1·VM#2…(생성 누적 번호 inst 는 상태 키용 — 닫은 창 번호가 비어 #3·#5 로 건너뛰던 결함 2026-10-28)
   // 1.9.31: 화면 ID 지정 후 = VM-<ID> · 같은 ID 창 2개 이상 = VM-<ID>#k — retitle() 이 열기·닫기·ID 변경 때 전 창 재계산
   const renumber = retitle;
-  wb.num = panels.size + 1; const title = orch ? 'VMO' : `VM#${wb.num}`;
-  const column = orch ? { viewColumn: vscode.ViewColumn.Active, preserveFocus: !!opts.background } : (fresh && panels.size > 0) ? vscode.ViewColumn.Beside : vscode.ViewColumn.Active;
-  const panel = vscode.window.createWebviewPanel(orch ? 'vibeManager.orchestra' : 'vibeManager.workbench', title, column, { enableScripts: true, retainContextWhenHidden: true });
+  wb.num = panels.size + 1; const title = orch ? 'VMO' : free ? freeName() : `VMU#${wb.num}`;
+  const column = orch ? { viewColumn: vscode.ViewColumn.Active, preserveFocus: !!opts.background } : ((fresh || free) && panels.size > 0) ? vscode.ViewColumn.Beside : vscode.ViewColumn.Active;
+  // 2026-12-03 VMA 창 = 따로 된 종류(vibeManager.vma) · 다시 로드 때 VS Code 가 되살린 창(opts.panel)을 그대로 씀(extension.js 직렬화 복원)
+  const panel = opts.panel || vscode.window.createWebviewPanel(orch ? 'vibeManager.orchestra' : free ? 'vibeManager.vma' : 'vibeManager.workbench', title, column, { enableScripts: true, retainContextWhenHidden: true });
+  if (opts.panel) try { panel.webview.options = { enableScripts: true }; } catch { }
   const iconColor = vscode.Uri.file(path.join(api.ctx.extensionPath, 'media', 'vibe-color.svg'));
   const iconMono = vscode.Uri.file(path.join(api.ctx.extensionPath, 'media', 'vibe.svg'));
   try { panel.iconPath = { light: iconMono, dark: iconColor }; } catch { }
@@ -3279,10 +4019,12 @@ function open(api, opts) {
   wb.syncServers = () => { try { const sts = serverSvc.stateList(); for (const st of sts) if (st.port === 8080 || st.port === 5173) wb.post(srvMsg(st)); if (orch) wb.post({ type: 'serverState', states: sts }); } catch { } };
   panel.onDidDispose(() => { try { unsub(); } catch { } if (orch) { if (orchWB === wb) orchWB = null; endRun(runIdOf(wb), { wb, by: '창 닫기', why: 'panel.dispose' }); return; } panels.delete(wb); endRun(runIdOf(wb), { wb, by: '창 닫기', why: 'panel.dispose' }); if (lastWB === wb) lastWB = [...panels][0] || null; renumber(); });
   // 1.9.28+: 여러 Workbench 창을 열면 명령(사이드바·빠른 실행·열기)이 '마지막에 만든 창' 으로 가던 결함 — 사용자가 보고 있는(활성) 창을 lastWB 로 따라간다(2026-10-28)
-  panel.onDidChangeViewState(e => { try { if (e.webviewPanel.active && panels.has(wb)) lastWB = wb; } catch { } });
+  panel.onDidChangeViewState(e => { try { if (e.webviewPanel.active && panels.has(wb)) lastWB = wb; if (e.webviewPanel.active && vscode.window.state.focused) doneClear(wb); } catch { } }); doneFocusWatch();
 
+  if (wb._restoreId) { wb._mirrorFile = new Set([wb._restoreId.toUpperCase()]); wb.setState(Object.assign(wb.getState(), { id: wb._restoreId })); } // 되살린 VMU 창 = 저장한 화면 ID. 마지막 VMW 기록은 복원 Console 에 이미 있어 다시 붙이지 않음
   const s = wb.getState();
-  panel.webview.html = orch ? orchHtml(api, opts) : html(wb, api.paths(), Object.assign({ steps: api.loadSteps() }, s));
+  panel.webview.html = require('./tiptheme').inject(require('./decide-popup').inject(orch ? orchHtml(api, opts) : html(wb, api.paths(), Object.assign({ steps: api.loadSteps() }, s)))); // 2026-12-04 사용자 지시 '사람 승인 필요 시 투명 팝업으로 바로 선택': VMO, VMA, VMU 창에 투명 팝업
+  if (!orch) vmaAttach(wb, panel);
   setTimeout(() => wb.syncServers(), 800);
   if (!orch) setTimeout(() => mirrorAttach(wb), 1500); if (!orch) setTimeout(() => wb.postResume(), 2500); // 2026-11-20 작업 재개 띠 // 저장된 화면 ID 로 열린 창 = 그 화면의 업무 작업 내용을 바로 보인다
   if (orch) { // 상황판: 3초마다 현재 상태(실행 중 체인·대기·잠금·부하)를 보낸다. 창이 보일 때만
@@ -3296,7 +4038,7 @@ function open(api, opts) {
     setTimeout(postBoard, 1000);
     // 사건 탭: 감시기(orch-watch.js)가 사건을 만들거나 바꿀 때마다 목록을 다시 보낸다
     const orchWatch = require('./orch-watch');
-    wb.postIncidents = fresh => { try { wb.post({ type: 'incidents', fresh: !!fresh, items: orchWatch.list(150).map(x => ({ notice: !!x.notice, id: x.id, at: x.at, lastAt: x.lastAt || '', ms: x.ms || 0, lastMs: x.lastMs || 0, rule: x.rule, ruleName: x.ruleName, title: x.title, screen: x.screen, count: x.count, status: x.status, detail: x.detail, snap: x.snap || '', reverted: !!x.reverted, actions: (x.actions || []).slice(-4) })), needTop: (() => { try { return orchWatch.needUserTop ? orchWatch.needUserTop(5) : []; } catch { return []; } })() /* 2026-11-26 개선안 20261126164446_VISION: 요약 맨 위 사람 확인 줄 */ }); } catch { } };
+    wb.postIncidents = fresh => { try { wb.post({ type: 'incidents', fresh: !!fresh, items: require('./orch-viewlist').pick('inc', orchWatch.listAll(), 150).map(x => ({ viewMs: require('./orch-viewlist').lastMsOf('inc', x) /* 개선안 20261202091416_SELF: 끝나지 않은 사건 전부 + 나머지 최근 활동 150건, 화면 시각 = viewMs */, notice: !!x.notice, id: x.id, at: x.at, lastAt: x.lastAt || '', ms: x.ms || 0, lastMs: x.lastMs || 0, rule: x.rule, ruleName: x.ruleName, title: x.title, screen: x.screen, count: x.count, status: x.status, detail: x.detail, snap: x.snap || '', reverted: !!x.reverted, actions: (x.actions || []).slice(-4) })), needTop: (() => { try { return orchWatch.needUserTop ? orchWatch.needUserTop(5) : []; } catch { return []; } })() /* 2026-11-26 개선안 20261126164446_VISION: 요약 맨 위 사람 확인 줄 */ }); } catch { } };
     const unW = orchWatch.on((inc, isNew) => { wb.postIncidents(isNew && !inc.notice); if (isNew && inc.notice) wb.post({ type: 'chat', role: 'meta', text: `${inc.title}: ${String(inc.detail || '').split(String.fromCharCode(10)).slice(0, 4).join(', ')}` }); }); // 알림 사건 = 상황판 알림 칸에 1줄
     panel.onDidDispose(() => { try { unW(); } catch { } });
     // 에이전트 탭(P4): 조치 진행 출력과 상태
@@ -3306,7 +4048,7 @@ function open(api, opts) {
     panel.onDidDispose(() => { try { unA(); } catch { } clearInterval(at); });
     // 개선안 탭(P5): 승인 대기·반영 결과 목록
     const orchImprove = require('./orch-improve'); let propSeen = -1;
-    wb.postProposals = () => { try { const scq = require('./orch-selfcheck'); const items = orchImprove.list().slice(0, 100).map(x => { let e = { ok: false }; try { e = scq.autoEligible(x); } catch { } const sk = (() => { try { return scq.status().autoSkip; } catch { return null; } })(); return Object.assign({}, x, { autoTarget: !!e.ok && /^(pending|apply-failed|approved|applying|superseded)$/.test(x.status) && !x.reason && !x.needsUser, needsApproval: e.ok ? '' : (x.needsApproval || e.why || ''), waitNote: x.waitNote || (e.ok && e.kind === 'code' && x.status === 'pending' && sk ? `자동 반영 대기: ${sk.skipped}${sk.nextAt ? `, 다시 가능 ${dfmt.fmtDT(sk.nextAt)}` : ''}` : '') }); }); const pend = items.filter(x => x.status === 'pending' && !x.autoTarget && !x.auto).length; wb.post({ type: 'proposals', items, meta: orchImprove.meta(), fresh: propSeen >= 0 && pend > propSeen }); propSeen = pend; } catch { } };
+    wb.postProposals = () => { try { const scq = require('./orch-selfcheck'); const vl = require('./orch-viewlist'); const sk = (() => { try { return scq.status().autoSkip; } catch { return null; } })(); /* 개선안 20261201090516_SELF: 자동 반영 대기 사유는 안마다 읽지 않고 1번만 */ const items = vl.pick('prop', orchImprove.listAll(), 100).map(x => { let e = { ok: false }; try { e = scq.autoEligible(x); } catch { } return Object.assign({}, x, { viewMs: vl.lastMsOf('prop', x) /* 개선안 20261202091416_SELF: 화면 시각 = 감지기 시각 */, autoTarget: !!e.ok && /^(pending|apply-failed|approved|applying|superseded)$/.test(x.status) && !x.reason && !x.needsUser, needsApproval: e.ok ? '' : (x.needsApproval || e.why || ''), waitNote: x.waitNote || (e.ok && e.kind === 'code' && x.status === 'pending' && sk ? `자동 반영 대기: ${sk.skipped}${sk.nextAt ? `, 다시 가능 ${dfmt.fmtDT(sk.nextAt)}` : ''}` : '') }); }); const pend = items.filter(x => x.status === 'pending' && !x.autoTarget && !x.auto).length; wb.post({ type: 'proposals', items, meta: orchImprove.meta(), fresh: propSeen >= 0 && pend > propSeen }); propSeen = pend; } catch { } };
     const unP = orchImprove.on(() => wb.postProposals());
     // 2026-11-20 큰 그림 점검(Overall Review · orch-vision.js): Overview 패널에 마지막 점검, 다음 점검, 적용 여부
     wb.postVision = () => { try { wb.post({ type: 'vision', meta: Object.assign({}, require('./orch-vision').meta(), { history: visionHistory(wb.api.paths()) }) }); } catch (ex) { require('./orch-errlog').note('workbench', 'postVision', ex); } }; // 2026-11-27 09:50 'p is not defined'(창 다시 로드 뒤 첫 호출): 이 위치에 p 없음 → wb.api.paths()
@@ -3333,7 +4075,9 @@ function open(api, opts) {
     const linkNote = '답변에서 파일은 [파일명](프로젝트 루트 기준 경로) 링크로 적고 경로를 백틱으로 감싸지 않는다(tools/VibeManager/rules/10_RULES_KEEP.md A-11)';
     const queryNote = '검증 쿼리·진단 SQL 요청은 10_RULES_KEEP.md A-12 순서를 따른다(Doc/tobefacts 자료와 사내 DB 메타 먼저, nscm-fe·nscm-be 루트 전체 grep 금지, DB 조회 스크립트는 python -u 와 cx.call_timeout = 60000 으로 실행하고 쿼리별 초 출력, SCM_COM_SQL_LOG 는 log_seq 범위로 먼저 좁힘, 클라우드는 접속 경로 없음)';
     // 2026-11-23 사용자: DMF0082 최종보고 뒤 AS-IS 조회 백그라운드가 남아 '후속 작업 진행 중' 9분 → 보고 전 정리(10_RULES_KEEP H22)
-    const bgNote = '최종보고 전에 이번 턴에 띄운 백그라운드 작업을 확인해 보고에 쓰지 않는 것은 멈추고, 멈추지 못하면 보고 첫 줄에 PID·명령을 적는다(10_RULES_KEEP.md H22)';
+    const bgNote = '최종보고 전에 이번 턴에 띄운 백그라운드 작업을 확인해 보고에 쓰지 않는 것은 멈추고, 멈추지 못하면 보고 첫 줄에 PID·명령을 적는다. 다른 세션 작업을 지켜보는 감시처럼 이번 턴보다 오래 도는 작업은 run_in_background 로 띄우지 않고 PowerShell Start-Process 로 분리 실행한 뒤 PID 와 로그 경로를 보고한다(10_RULES_KEEP.md H22)';
+    // 2026-12-03 공통 작업 창: 화면 문맥 대신 VM 작업 문맥(대상 범위, 룰, 문장 규칙)
+    if (wb.free) return `[화면 ID 없음 · ${freeName()}] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md · 문장 규칙(답변과 문서 문장 전부): tools/VibeManager/rules/50_DOC_STYLE.md · ${linkNote} · ${bgNote} — 참고 후: ${text}`;
     if (!id) return `${linkNote} · ${bgNote} — 참고 후: ${text}`;
     const bits = [`[화면 ${id}]`];
     for (const f of ['GEN_NOTES.md', 'CHECK.md', 'DOD.md', 'PIPELINE.md']) if (fs.existsSync(path.join(p.genDir, id, f))) bits.push(`Doc/gen/${id}/${f}`);
@@ -3381,8 +4125,21 @@ function open(api, opts) {
           if (a === '삭제') { progDel(p, rec.runId, 'userDrop'); wb.out('task', `🗑 중단 기록 삭제: ${rec.label} · ${rec.screen}\n`, 'warn'); } wb.postResume();
           break;
         }
+        case 'pickTask': { // 2026-12-04 VMA 작업 고르기 → 같은 날 사용자 지시 '버튼 하단 POPUP 으로 대분류 → 중분류 → 상세(상단 고르기는 어려움)'
+          //   POPUP 은 웹뷰가 그림(tpOpen). 여기는 목록 자료(task-pick.js pickData)만 보냄. m.rebuild = 목록 다시 취합 뒤 보냄
+          // 2026-12-04 사용자 '목록 읽는 중에 시간이 많이 소요': 미리 만든 pick.json 을 바로 보내고(없으면 catalog.json 에서 만듦), 당일 글 추가 취합은 백그라운드(pickRefresh)
+          //   m.rebuild = 전체 다시 취합(Doc 목록 문서 포함)
+          const tp = require('./task-pick');
+          if (!m.rebuild) {
+            let j = tp.readPick(p.root); if (!j) try { j = tp.build(p.root); } catch { j = null; }
+            try { wb.panel.webview.postMessage(j ? Object.assign({}, j, { busy: true }) : { type: 'pickData', at: '', err: '', src: '', tree: [], busy: true }); } catch { /* 창 닫힘 */ }
+          }
+          pickRefresh(p, { rebuild: !!m.rebuild });
+          break;
+        }
         case 'pickId': {
-          const cur = id || api.ctx.workspaceState.get(skey(api, 'vibeManager.lastId'), '');
+          if (wb.free) { wb.post({ type: 'chat', role: 'meta', text: `${freeName()} 창은 화면 ID 를 쓰지 않습니다. 화면 작업은 VMU 창에서 합니다` }); break; }
+          const cur = id ||api.ctx.workspaceState.get(skey(api, 'vibeManager.lastId'), '');
           const picked = await confirmScreenIdOrPick(wb, cur, '화면 ID 확정');
           if (picked === null) break;
           const prev = wb.getState(); wb.setState(Object.assign({}, prev, { id: picked }));
@@ -3416,13 +4173,13 @@ function open(api, opts) {
           else vscode.window.showWarningMessage(`quick.json 없음: ${f}`);
           break;
         }
-        case 'status': wb.post({ type: 'status', html: statusHtml(p, id) }); break;
+        case 'status': if (!wb.free) wb.post({ type: 'status', html: statusHtml(p, id) }); break; // 2026-12-03 19:5x 사용자 지시 'VMA Status 필요성 확인': VMO 상황판 BATCH JOB 카드(진행, 대기와 취소, 지난 BATCH JOB)와 같은 원장이라 VMA 는 Status 없음
         case 'flow:refresh': wb.post({ type: 'flow', html: flow.innerHtml(p, m.filter || '') }); break;
-        case 'history:refresh': wb.post({ type: 'history', view: m.view || 'rev', html: history.innerHtml(p, m.mode || 'date', m.sel || '', m.src || 'all', m.view || 'rev') }); break;
+        case 'history:refresh': wb.post({ type: 'history', view: m.view || 'rev', html: history.innerHtml(p, m.mode || 'date', m.sel || '', m.src || 'all', m.view || 'rev', wb.free ? 'vma' : '') }); break;
         case 'history:select': {
           const items = history.list(p); const meta = items.find(x => x.dir === m.dir);
           if (meta && !meta.afterMode) { try { history.finish(Object.assign({}, p, { pageDirOf: api.pageDirOf }), meta.dir, meta.exit, 'view'); } catch { } }
-          wb.post({ type: 'history', view: m.view || 'rev', html: history.innerHtml(p, m.mode || 'date', m.dir, m.src || 'all', m.view || 'rev') });
+          wb.post({ type: 'history', view: m.view || 'rev', html: history.innerHtml(p, m.mode || 'date', m.dir, m.src || 'all', m.view || 'rev', wb.free ? 'vma' : '') });
           break;
         }
         case 'history:diff': {
@@ -3465,7 +4222,7 @@ function open(api, opts) {
         }
         case 'history:delete': {
           const ok = await vscode.window.showWarningMessage(`이력 삭제: ${path.basename(m.dir)}`, { modal: true }, '삭제');
-          if (ok === '삭제') { try { fs.rmSync(m.dir, { recursive: true, force: true }); } catch { } wb.post({ type: 'history', view: m.view || 'rev', html: history.innerHtml(p, m.mode || 'date', '', m.src || 'all', m.view || 'rev') }); }
+          if (ok === '삭제') { try { fs.rmSync(m.dir, { recursive: true, force: true }); } catch { } wb.post({ type: 'history', view: m.view || 'rev', html: history.innerHtml(p, m.mode || 'date', '', m.src || 'all', m.view || 'rev', wb.free ? 'vma' : '') }); }
           break;
         }
         case 'flow:task': {
@@ -3476,7 +4233,7 @@ function open(api, opts) {
         case 'flow:pipeline': await wb.flowEnd(p, m.id); break; // ★ 끝까지 — 기존 화면 🚒 / 새 화면 🚀
         case 'flow:open': wb.openTab(p, path.join(p.genDir, m.id)); break; // 1.9.0: 폴더 탭
         case 'cmd': vscode.commands.executeCommand(m.command); break;
-        case 'show': wb.openTab(p, m.file); break; // 1.9.0: UI Status 칩 → Workbench 탭
+        case 'show': wb.openTab(p, m.file); break; // 1.9.0: UI Status 칩 → VMU 탭
         case 'tab:open': wb.openTab(p, m.file, { line: m.line || 0 }); break;
         case 'tab:closed': htmlTabs.delete(String(m.key || '').replace(/^html:/, '')); break;
         case 'tab:refresh': { const key = String(m.key || '').replace(/^html:/, ''); const h = htmlTabs.get(key); if (h) openHtmlTab(key, h.title, h.sub, h.render, h.onAction); break; } // 1.9.3 HTML 탭 다시 그리기
@@ -3499,6 +4256,7 @@ function open(api, opts) {
           else { wb.out('task', `✖ 작업 모드 변경 실패(exit ${sc}). 현재 ${now.name}\n`, 'bad'); vscode.window.showErrorMessage(`Vibe_Manager 작업 모드 변경 실패. 현재 ${now.name}`); }
           api.record('quick', `🧭 작업 모드(드롭다운) ${cur.name}→${now.name}`); break;
         }
+        case 'copyText': { await vscode.env.clipboard.writeText(String(m.text || '')); vscode.window.setStatusBarMessage('복사됨', 2000); break; } // 2026-12-03 Claude Code 방식 복사 단추(웹뷰 clipboard 가 막힌 때)
         case 'mdlink': { // 2026-11-19: 답변 Markdown 링크 — URL 은 브라우저, 파일은 프로젝트 기준 경로(#L줄 · #L줄-줄)로 연다
           const href = String(m.href || '').trim(); if (!href) break;
           if (/^https?:\/\//i.test(href)) { vscode.env.openExternal(vscode.Uri.parse(href)); break; }
@@ -3507,16 +4265,25 @@ function open(api, opts) {
           wb.openTab(p, fp, { line: mm[2] ? Number(mm[2]) : 0 }); break;
         }
         case 'prompt': {
+          // 2026-12-04 사용자 '/login': AI 에 보내지 않고(claude -p 안에서는 /login 이 동작하지 않음) VM 이 로그인 창을 엶(claude-login.js)
+          if (/^\/login\s*$/i.test(String(m.text || '').trim())) { wb.post({ type: 'chat', role: 'user', text: '/login' }); authLogin(wb, p, null); break; }
           // 1.6: ctx/harness 체크박스 제거 — ID 가 있으면 자동 컨텍스트, 자동 하네스는 effectiveHarness 가 판정.
           const busyNow = !!wb.claudeProc || (wb.chainN || 0) > 0; wb.chainNotes = wb.chainNotes || [];
           const jd = require('./prompt-relate').judge(m.text, busyNow ? wb.relateCtx(id) : {});
-          const ptxt = /^[+>]/.test(String(m.text || '').trim()) && jd.text ? jd.text : m.text; const prun = async () => { const h = effectiveHarness(false, null, null, id); api.record('prompt', ptxt.slice(0, 120)); let vq = null; // 2026-11-30 사용자: 검증 쿼리 요청은 생성기로 먼저 회신(vq-route.js)
-            if (require('./vq-route').looks(ptxt)) { wb.chainN = (wb.chainN || 0) + 1; try { vq = await require('./vq-route').prepare(wb, p, id, ptxt); } catch (ex) { require('./orch-errlog').note('workbench', 'vqPrepare', ex); } finally { wb.chainN--; } }
+          const ptxt = /^[+>]/.test(String(m.text || '').trim()) && jd.text ? jd.text : m.text; const mkRun = t => async () => { const h = effectiveHarness(false, null, null, id); api.record('prompt', t.slice(0, 120)); let vq = null; // 2026-11-30 사용자: 검증 쿼리 요청은 생성기로 먼저 회신(vq-route.js)
+            if (require('./vq-route').looks(t)) { wb.chainN = (wb.chainN || 0) + 1; try { vq = await require('./vq-route').prepare(wb, p, id, t); } catch (ex) { require('./orch-errlog').note('workbench', 'vqPrepare', ex); } finally { wb.chainN--; } }
             if (vq && vq.stopped) { wb.postQueue(); setTimeout(() => wb.drainQueue(), 500); return null; }
-            return wb.askClaude(p, withCtx(p, id, ptxt, true) + (vq ? vq.note : ''), h, { source: 'prompt', text: ptxt }); };
+            return wb.askClaude(p, withCtx(p, id, t, true) + (vq ? vq.note : ''), h, { source: 'prompt', text: t }); };
+          const prun = mkRun(ptxt);
           // 2026-11-18: Claude 가 응답 중이면 중지 없이 그 응답에 추가 지시로 넣는다(claudeInject). 입력이 이미 닫혔거나 작업(task) 단계만 도는 중이면 종전처럼 대기열
           // 2026-11-23 사용자: 실행 중 입력 = 기본 대기열. 현재 작업과 같은 안건(prompt-relate.judge)이면 응답 중이라도 그 작업에 바로 반영
-          if (!busyNow) prun();
+          if (wb.free) freeTitleStart(wb, p, ptxt); // 2026-12-03 VMA 첫 프롬프트 = 창 이름
+          if (!busyNow) { wb._turnAsks = [ptxt]; prun(); } // 2026-12-04 이번 작업 요청 목록 시작(freeAskList)
+          // 2026-12-03 사용자 'VMA 에서 프롬프트 추가 시 현재 작업에 추가해서 진행하고 한번에 결론': VMA 창은 안건 판단 없이 진행 중인 응답에 합침 지시와 함께 넣음.
+          //   입력이 닫혀 넣지 못하면 대기열에 두고, 끝난 뒤 대기열 여러 건을 한 요청으로 묶어 보냄(drainQueue)
+          // 2026-12-04 사용자 지시 'VMU 와 VMA 는 쌍둥이. VMA 는 BATCH JOB, 일반 작업, VMU 는 UI 종속 작업이라는 차이만 두고 인터페이스, UI/UX 는 공통': 진행 중인 응답에 합침 지시와 함께 넣기는 VMU 도 같음(안건 판단 없음)
+          else if (wb.claudeProc && wb.claudeInject && wb.claudeInject(ptxt, { pre: FREE_MERGE_PRE })) { api.record('prompt:inject', ptxt.slice(0, 120)); wb.post({ type: 'chat', role: 'meta', text: '➕ 진행 중인 작업에 추가. AI Agent 가 남은 작업 순서를 먼저 정리해 보여 준 뒤 이어서 진행하고, 결론은 끝에 한 번에 보고합니다' }); (wb._turnAsks = wb._turnAsks || []).push(ptxt); const al = freeAskList(wb._turnAsks); if (al) wb.post({ type: 'chat', role: 'meta', text: al }); }
+          else if (wb.free) wb.enqueuePrompt(ptxt, prun, { mk: mkRun, why: '응답 입력이 닫혀 있음. 끝난 뒤 대기열 요청을 한 번에 묶어 보냄' });
           else if (!jd.related) wb.enqueuePrompt(ptxt, prun, { why: `다른 안건으로 판단: ${jd.why}. 바로 넣으려면 대기열의 지금 보내기` });
           else if (wb.claudeProc && wb.claudeInject && wb.claudeInject(ptxt)) { api.record('prompt:inject', ptxt.slice(0, 120)); wb.post({ type: 'chat', role: 'meta', text: `같은 안건으로 판단(${jd.why}). 진행 중인 응답에 바로 반영` }); }
           else if ((wb.chainN || 0) > 0 && wb.chainAiLeft()) { wb.chainNotes.push({ text: ptxt, run: prun }); api.record('prompt:chainNote', ptxt.slice(0, 120)); wb.post({ type: 'chat', role: 'meta', text: `➕ 같은 안건으로 판단(${jd.why}). 일괄 작업의 다음 AI 단계 지시에 넣어 반영합니다: ${ptxt.replace(/\s+/g, ' ').slice(0, 80)}` }); }
@@ -3524,12 +4291,17 @@ function open(api, opts) {
           break;
         }
         case 'pq:now': wb.sendQueuedNow(m.qid); break;
+        case 'decide:answer': require('./decide-popup').answer(m); break; // 2026-12-04 사용자 지시 '사람 승인 필요 시 투명 팝업으로 바로 선택'
+        case 'sugg:ask': { const seq = m.seq; require('./next-prompt').make(p, m.ask, m.result, { id: m.id }).then(t => { if (t) wb.post({ type: 'sugg:rec', seq, text: t }); }, ex => require('./orch-errlog').note('workbench', 'nextPrompt', ex)); break; } // 2026-12-04 사용자 지시 '추천 프롬프트 = 추천받은 프롬프트를 제안'(VMA, VMU 공통)
         case 'pq:del': wb.removeQueued(m.qid); break;
         case 'pq:get': wb.postQueue(); break;
-        case 'newSession': wb.claudeSession = null; wb.post({ type: 'session', id: '' }); wb.post({ type: 'chat', role: 'meta', text: '새 세션. 다음 전송부터 새 대화' }); break;
+        case 'vma:clear': if (wb.vmaKey) try { require('./vma-restore').clear(p, wb.vmaKey); } catch (e) { require('./orch-errlog').note('workbench', 'vmaClear', e); } break; // 2026-12-03 VMA Console 지우기 = 다시 로드 복원 기록도 비움
+        case 'newSession': wb.claudeSession = null; wb.post({ type: 'session', id: '' }); wb.post({ type: 'chat', role: 'meta', text: '새 세션. 다음 전송부터 새 대화' }); if (wb.free && wb.freeTitleBy !== 'user') freeTitleClear(wb); break; // 2026-12-03 VMA: 새 대화 = 다음 프롬프트로 이름 다시 붙임(사용자가 정한 이름은 유지)
+        case 'free:rename': { if (!wb.free) break; const n = String(m.name || '').trim(); if (!n) freeTitleClear(wb); else freeTitleSet(wb, n, 'user'); break; } // 2026-12-03 VMA 이름 수정(빈 값 = 다음 프롬프트로 다시 붙임)
         case 'newScreen': {
           // 1.6: 하단에서는 'pickId' 가 호출된다. 이 핸들러는 외부(명령/트리뷰)에서 들어올 때 호환용.
-          const cur = id || api.ctx.workspaceState.get(skey(api, 'vibeManager.lastId'), '');
+          if (wb.free) { wb.post({ type: 'chat', role: 'meta', text: `${freeName()} 창은 화면 ID 를 쓰지 않습니다` }); break; }
+          const cur = id ||api.ctx.workspaceState.get(skey(api, 'vibeManager.lastId'), '');
           const picked = await confirmScreenIdOrPick(wb, cur, '화면 ID 확정');
           if (picked === null) break;
           const prev = wb.getState(); wb.setState(Object.assign({}, prev, { id: picked }));
@@ -3541,8 +4313,23 @@ function open(api, opts) {
           break;
         }
         case 'newWindow': {
-          const nwb = open(api, { fresh: true });
-          wb.out('task', `➕ 워크벤치 #${nwb.inst} 열림. 독립 AI Agent 세션과 화면ID 로 작업\n`, 'ok');
+          const nwb = open(api, { fresh: true, free: !!wb.free }); // 2026-12-03 공통 작업 창의 새 창 = 공통 작업 창
+          wb.out('task', wb.free ? `➕ ${freeName()} 창 하나 더 열림. 독립 AI Agent 세션\n` : `➕ VMU#${nwb.inst} 열림. 독립 AI Agent 세션과 화면ID 로 작업\n`, 'ok');
+          break;
+        }
+        case 'newFree': { open(api, { free: true }); break; } // 2026-12-03 VMU 명령 메뉴 → 공통 작업 창(열려 있으면 앞으로)
+        case 'free:vmo': { vscode.commands.executeCommand('vibeManager.openOrchestra', 'board'); break; }
+        case 'free:batch': { // 2026-12-03 공통 작업 창: 입력 글을 VMO BATCH JOB 요청으로(orch-batch.request, VMO BATCH JOB 카드의 요청과 같은 줄)
+          const text = String(m.text || '').trim(); if (!text) { wb.post({ type: 'chat', role: 'meta', text: 'BATCH JOB 요청 글이 비어 있습니다. 입력창에 할 일을 적은 뒤 누르세요' }); break; }
+          const bt = require('./orch-batch'); if (!bt.ready()) bt.init({ paths: () => api.paths() });
+          if (!bt.on()) { wb.post({ type: 'chat', role: 'meta', text: 'harness.json orch.batchMode 가 꺼져 있어 BATCH JOB 요청을 받지 않습니다' }); break; }
+          const a = await vscode.window.showInformationMessage(`입력 글을 VMO BATCH JOB 요청으로 등록합니다. 진행 중인 BATCH JOB 이 있으면 그 뒤 차례입니다.\n\n${text.slice(0, 300)}`, { modal: true }, '등록', '등록(플랜 뒤 사람 확인)');
+          if (!a) break;
+          const r = bt.request({ text, confirm: a !== '등록' });
+          if (r.error) { wb.post({ type: 'chat', role: 'meta', text: `BATCH JOB 요청 실패: ${r.error}` }); break; }
+          api.record('free:batch', text.slice(0, 120));
+          wb.post({ type: 'chat', role: 'meta', text: `BATCH JOB 요청 ${r.id} 등록${r.queued ? '. 진행 중인 BATCH JOB 마무리 뒤 시작' : ''}. 현황 = VMO 상황판 BATCH JOB 카드` }); wb.post({ type: 'freeBatchSent', id: r.id });
+          try { require('./orch-selfcheck').autoApplyNext(false).then(() => { }, ex => require('./orch-errlog').note('workbench', 'freeBatch', ex)); } catch (ex) { require('./orch-errlog').note('workbench', 'freeBatch', ex); }
           break;
         }
         case 'stop': endRun(runIdOf(wb), { wb, by: '중지 단추', why: 'button' }); wb.out('task', mirrorStop(wb) ? '⏹️ 중지 요청(VMW 의 이 화면)\n' : '⏹️ 중지 요청\n', 'warn'); break;
@@ -3626,7 +4413,7 @@ function open(api, opts) {
           vscode.window.showInputBox({ title: 'VMO 컨설팅 주제', prompt: '컨설팅할 주제를 적습니다. 비우면 VM 전체를 진단합니다(예: VMO 화면 UI 디자인 안 3개)', ignoreFocusOut: true }).then(topic => {
             if (topic === undefined) return; // 취소
             const pr = orchAck(wb, `컨설팅${topic ? ` · 주제 ${topic}` : ' · VM 전체 진단'}`, () => cs.run(true, topic)); setTimeout(() => { if (wb.postVision) wb.postVision(); }, 300); vscode.window.showInformationMessage(`Vibe_Manager VMO 컨설팅 시작${topic ? ` · 주제 ${topic}` : ' · VM 전체 진단'}. 에이전트가 다른 일 중이면 자리가 날 때까지 기다립니다. 진행은 상황판 Overall Review 카드 컨설팅 줄에서 봅니다`);
-            pr.then(r => { if (wb.postVision) wb.postVision(); const msg = `Vibe_Manager VMO 컨설팅 검토: ${r && r.skipped ? r.skipped : r && r.ok ? `개선안 ${r.added || 0}건 등록, 중복 ${r.dups || 0}건, 보고 ${r.file}` : (r && r.why) || '실패'}`;
+            pr.then(r => { if (wb.postVision) wb.postVision(); const msg = `Vibe_Manager VMO 컨설팅 검토: ${r && r.skipped ? r.skipped : r && r.ok ? `개선안 ${r.added || 0}건 등록, 중복 ${r.dups || 0}건, 보고 ${r.file}${r.batchReq ? `, BATCH JOB 요청 ${r.batchReq}로 진행` : ''}` : (r && r.why) || '실패'}`; // 2026-12-03 컨설팅 결과 할 일 = BATCH JOB 요청
               if (r && r.ok && r.file) vscode.window.showInformationMessage(msg, '보고서 열기').then(b => { if (b) openConsultReport(path.join(p.root, r.file)); }); else vscode.window.showInformationMessage(msg); },
               () => { if (wb.postVision) wb.postVision(); }); // 예외는 orchAck 가 errlog 와 에이전트 탭 줄로 남김
           });
@@ -3655,7 +4442,7 @@ function open(api, opts) {
           wb.post({ type: 'logOn', on: wb.logOn });
           if (m.on) setTimeout(() => { try { const b = serverSvc.snapshot(k); wb.post({ type: 'outBulk', stream: k, items: b.slice(-2000), reset: true }); } catch { } }, 1500); /* 켠 뒤 최근 부분을 읽을 시간 */
           break; }
-        case 'orch:uiStat': if (m.tab === 'ai') m.visible = panel.visible; /* 개선안 20261130212731_SELF: 가려진 창의 옛 값 보고 구분 */ require('./orch-usercheck').noteUi(m); break; // 2026-11-20 사용자 지적 U8: VMO 화면이 받은 목록의 최신 활동 시각 보고 → 원본과 어긋나면 S13 실패
+        case 'orch:uiStat': if (m.tab === 'ai' || m.tab === 'batch') m.visible = panel.visible; /* 개선안 20261130212731_SELF: 가려진 창의 옛 값 보고 구분. 20261202060314_SELF: batch 도 같음 */ require('./orch-usercheck').noteUi(m); break; // 2026-11-20 사용자 지적 U8: VMO 화면이 받은 목록의 최신 활동 시각 보고 → 원본과 어긋나면 S13 실패
         // 2026-11-19 자가진단 · 이력 탭
         case 'orch:timeline': wb.tlMin = Math.max(10, Math.min(1440, Number(m.min) || 60)); try { const os_ = require('./orch-state'); const d = os_.snapshot(); wb.post({ type: 'board', data: Object.assign(d, { timeline: os_.timeline(wb.tlMin) }) }); } catch (ex) { require('./orch-errlog').note('workbench', 'orch:timeline', ex); } break; // 2026-11-27: orchState 는 if (orch) 블록 안 선언이라 여기서 정의 안 된 이름(S1 정의 안 된 이름 검사로 발견)
         case 'orch:selfRun': orchAck(wb, '자가진단 지금 점검', () => require('./orch-selfcheck').run('all', '지금 점검 버튼'), { noWait: true }).then(() => wb.postSelf && wb.postSelf(), () => { }); if (wb.postSelf) wb.postSelf(); break;
@@ -3684,11 +4471,11 @@ function open(api, opts) {
           wb.post({ type: 'agentStatus', status: ag.status() });
           break;
         }
-        case 'orch:resumeDrop': { // 2026-11-23 사용자: 화면 ID 가 없는 재개 대기(Workbench 띠에 안 보임)도 VMO 에서 지움. 확인 뒤
+        case 'orch:resumeDrop': { // 2026-11-23 사용자: 화면 ID 가 없는 재개 대기(VMU 띠에 안 보임)도 VMO 에서 지움. 확인 뒤
           const rec = ledgerView(p, 'vmo').find(r => r.runId === m.runId); if (!rec) { vscode.window.showWarningMessage('Vibe_Manager: 재개 기록이 없거나 이미 지워졌습니다'); break; }
           const a = await vscode.window.showWarningMessage(`중단된 실행 '${rec.label}'${rec.screen ? ` · ${rec.screen}` : ''} 기록을 삭제합니다. 삭제하면 재개할 수 없습니다.`, { modal: true }, '삭제');
           if (a === '삭제') progDel(p, rec.runId, 'userDrop'); break; }
-        case 'orch:jobStop': { // 2026-11-26 R232(개선안 20261125211759_SELF_3): VMO 실행 카드 ⏹ = VMW 화면(stopScreen) 또는 작업(stop). Workbench mirrorStop 과 같은 경로
+        case 'orch:jobStop': { // 2026-11-26 R232(개선안 20261125211759_SELF_3): VMO 실행 카드 ⏹ = VMW 화면(stopScreen) 또는 작업(stop). VMU mirrorStop 과 같은 경로
           const jr = require('./job-runner'); if (m.screen) { const r = jr.stopScreen(String(m.screen).toUpperCase(), '사용자', 'VMO 창에서 중지'); if (!r || !r.job) vscode.window.showWarningMessage(`Vibe_Manager: ${m.screen} 를 돌리는 VMW 작업이 없습니다`); } else if (m.job && /^J\d{8}_\d{6}/.test(String(m.job))) jr.stop(String(m.job)); break; }
         case 'orch:openWb': { openForScreen(api, m.screen, Number(m.wb)); break; } // 2026-11-20 상황판 ↗ = 같은 화면 창이면 그 창 Console, 없으면 새 창
         case 'orch:incOpen': { const x = require('./orch-watch').get(m.id); if (x) api.openPath(path.join(p.vibeDir, 'orch', 'incidents', `${m.id}.json`)); break; }
@@ -3708,6 +4495,12 @@ function open(api, opts) {
             const o = open(api, { orchestra: true, tab: /^(terminal|multi|server-stop|app)$/.test(item.kind) ? '' : 'task' });
             wb.out('task', `↪ 기능 "${item.label}", VMO 창에서 실행\n`, 'cmd');
             if (o && o.panel && o.panel._onQuick) await o.panel._onQuick({ type: 'quick', item, id: '' });
+            break;
+          }
+          // 2026-12-03 공통 작업 창에서 화면 ID 가 필요한 메뉴 = 일반 Workbench 창(열린 창 먼저, 없으면 새 창)에서 실행
+          if (wb.free && item && item.needsId) {
+            const nw = open(api, {}); wb.out('task', `↪ "${item.label}" 은 화면 ID 가 필요해 VMU 창에서 실행\n`, 'cmd');
+            if (nw && nw.panel && nw.panel._onQuick) await nw.panel._onQuick({ type: 'quick', item, id: String((nw.getState() || {}).id || '').toUpperCase() });
             break;
           }
           // 1.6: needsId 아이템은 묵시 재사용 금지 — 매번 QuickPick 로 명시 확인(유지/변경/목록선택/취소).
@@ -3822,7 +4615,7 @@ function open(api, opts) {
               if (!fs.existsSync(cwd)) { wb.out('task', `폴더 없음: ${cwd}\n`, 'bad'); continue; }
               if (serverSvc.isRunning(name)) { wb.out('task', `${name} 이미 실행 중\n`, 'warn'); continue; }
               // 1.7.9: 포트 선점검 — 이미 LISTEN 이면 점유 프로세스 이름을 보여주고 기동하지 않는다(종료는 사용자 판단 · F5FltSrv 등 VPN 프로세스 보호)
-              if (it.port) { const occ = portOwner(it.port); if (occ) { wb.out('task', `⏸ ${name} 기동 생략. 포트 ${it.port} 이미 사용 중: ${occ}\n   재기동하려면 그 프로세스를 먼저 종료하세요(VPN 관련 프로세스면 종료 금지).\n`, 'warn'); wb.post({ type: 'chat', role: 'meta', text: `⏸ ${name}: 포트 ${it.port} 이미 사용 중 (${occ}), 기동 생략` }); continue; } }
+              if (it.port) { const occ = portOwner(it.port); if (occ) { wb.out('task', `⏸ ${name} 기동 생략. 포트 ${it.port} 이미 사용 중: ${occ}\n   재기동하려면 그 프로세스를 먼저 종료하세요(VPN 관련 프로세스면 종료 금지).\n`, 'warn', 1); wb.post({ type: 'chat', role: 'meta', text: `⏸ ${name}: 포트 ${it.port} 이미 사용 중 (${occ}), 기동 생략` }); continue; } }
               wb.startServerStream(p, it, cwd, name);
             }
           }
@@ -4122,12 +4915,12 @@ function open(api, opts) {
             wb.spawnStream(p, 'cmd', ['/c', cmdline], { spawn: { cwd } }, 'task', item.label);
           }
           else if (item.kind === 'browser') vscode.env.openExternal(vscode.Uri.parse(item.url));
-          else if (item.kind === 'open') wb.openTab(p, substQ(item.path, { root: p.root, id: effId })); // 1.9.0: Workbench 탭(없으면 안내)
+          else if (item.kind === 'open') wb.openTab(p, substQ(item.path, { root: p.root, id: effId })); // 1.9.0: VMU 탭(없으면 안내)
           api.record('quick', `${item.label} ${effId}`);
           break;
         }
       }
-    } catch (e) { vscode.window.showErrorMessage(`워크벤치: ${e.message}`); wb.out('task', `오류: ${e.message}\n`, 'bad'); }
+    } catch (e) { vscode.window.showErrorMessage(`VMU: ${e.message}`); wb.out('task', `오류: ${e.message}\n`, 'bad'); }
   };
 
   panel._onQuick = onMsg; panel._wb = wb;
@@ -4163,14 +4956,28 @@ function openHtmlTab(key, title, sub, render, onAction) {
 }
 function refreshHtmlTab(key) { const h = htmlTabs.get(key); if (!h || !lastWB) return false; return openHtmlTab(key, h.title, h.sub, h.render, h.onAction); }
 // 1.9.31(2026-10-30 사용자): 탭 명칭 — 화면 ID 미지정 = VM#n(열린 창 순서) · 지정 = VM-<ID> · 같은 ID 창 2개 이상 = VM-<ID>#k(그 ID 창끼리 열린 순서)
+// 2026-12-03 사용자 지시 'VMA 작업 완료 시점에 FOCUS 가 다른 곳에 있으면 탭 명칭에 종료 표시': 실행 끝(finish) 때 VMA 창이 활성 탭이 아니거나 VS Code 창에 포커스가 없으면 탭 이름 앞에 DONE_MARK.
+//   그 탭을 다시 보면(활성 + 창 포커스) 지움
+// 2026-12-04 사용자 지시 'VMA 에 FOCUS 가 있더라도 결과를 제시할 때 완료 표시': 포커스와 상관없이 실행 끝마다 표시. 다음 프롬프트 시작 때 지움(다른 탭·창에서 돌아와 다시 볼 때 지우는 것은 그대로)
+const DONE_MARK = '✔ ';
+// 2026-12-04 사용자 지시 'VMU 와 VMA 는 쌍둥이. VMA 는 BATCH JOB, 일반 작업, VMU 는 UI 종속 작업이라는 차이만 두고 인터페이스, UI/UX 는 공통': 완료 표시(✔)도 VMU 창에 같은 규칙
+function doneMark(wb) { try { if (!wb || !wb.panel || !panels.has(wb)) return false; wb.doneMark = true; retitle(); return true; } catch { return false; } }
+function doneClear(wb) { if (!wb || !wb.doneMark) return false; wb.doneMark = false; retitle(); return true; }
+let doneFocusSub = null;
+function doneFocusWatch() { if (doneFocusSub) return; try { doneFocusSub = vscode.window.onDidChangeWindowState(st => { if (!st.focused) return; for (const w of panels) { try { if (w.doneMark && w.panel && w.panel.active) doneClear(w); } catch { } } }); } catch { } }
 function retitle() {
-  const ws = [...panels].sort((a, b) => a.inst - b.inst);
+  // 2026-12-03 공통 작업 창 = 설정 이름, 2개 이상이면 이름#k. 일반 창 번호(VM#n)에서 뺌
+  const fr = [...panels].filter(w => w.free).sort((a, b) => a.inst - b.inst); const fnm = freeName();
+  // 2026-12-03 이름 = 'VMA - 간단명칭'(freeLabel). 같은 이름 창이 2개 이상이면 #k
+  const cntF = {}; for (const w of fr) { const l = freeLabel(w); cntF[l] = (cntF[l] || 0) + 1; } const seenF = {}; void fnm;
+  fr.forEach((w, i) => { w.num = i + 1; const l = freeLabel(w); const t = (w.doneMark ? DONE_MARK : '') + (cntF[l] > 1 ? `${l}#${(seenF[l] = (seenF[l] || 0) + 1)}` : l); try { if (w.panel && w.panel.title !== t) w.panel.title = t; } catch { } });
+  const ws = [...panels].filter(w => !w.free).sort((a, b) => a.inst - b.inst);
   const idOf = w => (w.titleId != null ? w.titleId : String((w.getState() || {}).id || '').trim().toUpperCase());
   const cnt = {}; for (const w of ws) { const k = idOf(w); if (k) cnt[k] = (cnt[k] || 0) + 1; }
   const seen = {}; let n = 0;
   for (const w of ws) {
     const k = idOf(w); w.num = ++n;
-    const t = !k ? `VM#${w.num}` : (cnt[k] > 1 ? `VM-${k}#${(seen[k] = (seen[k] || 0) + 1)}` : `VM-${k}`);
+    const t = (w.doneMark ? DONE_MARK : '') + (!k ? `VMU#${w.num}` : (cnt[k] > 1 ? `VMU-${k}#${(seen[k] = (seen[k] || 0) + 1)}` : `VMU-${k}`)); // 2026-12-03 사용자 지시 'VM WORKBENCH 명명 = VMU(UI 종속 작업)' · 2026-12-04 완료 표시 공통
     try { if (w.panel && w.panel.title !== t) w.panel.title = t; } catch { }
   }
 }
@@ -4235,6 +5042,13 @@ function openForScreen(api, screen, inst) {
   return { wb: nw, reused: false };
 }
 module.exports.openForScreen = openForScreen;
+module.exports.openFree = (api, o) => open(api, Object.assign({}, o || {}, { free: true }));
+module.exports._vma = { vmaAttach, vmaReplay, vmaSaveMeta }; // 시험용(test/t_vma_restore.js)
+// 2026-12-04 사용자 지시 '사람 승인 필요 시 투명 팝업으로 바로 선택': 열린 VMO, VMA, VMU 창 전부에 팝업. 창이 없으면 null(호출 쪽이 VS Code 알림으로 물음)
+module.exports.decideAsk = (text, buttons, o) => require('./decide-popup').ask([...panels, orchWB].filter(w => w && w.panel), text, buttons, o);
+module.exports.restoreVmu = (api, panel, state) => open(api, { fresh: true, panel, vmaKey: state && state.vmaKey }); // 2026-12-04 사용자 지시 'VMU 와 VMA 는 쌍둥이. VMA 는 BATCH JOB, 일반 작업, VMU 는 UI 종속 작업이라는 차이만 두고 인터페이스, UI/UX 는 공통': 다시 로드 때 VS Code 가 되살린 VMU 창(extension.js 직렬화 복원)
+module.exports.restoreFree = (api, panel, state) => open(api, { free: true, fresh: true, panel, vmaKey: state && state.vmaKey }); // 2026-12-03 다시 로드 때 VS Code 가 되살린 VMA 창(extension.js 직렬화 복원) // 2026-12-03 공통 작업 창(WORKBENCH-UI비종속형)
+module.exports._free = { freeName, FREE_NAME_DEF, freeLabel, freeTitleSet, freeTitleClear, freeTitleStart, freeMergeText, FREE_MERGE_PRE, freeAskList }; // 시험용(test/t_wb_free.js)
 module.exports.busyChains = busyChains; module.exports.projectChanged = projectChanged; module.exports._projHead = { projOf, projOfPaths, projHeadHtml, orchHtml, PROJ_HEAD_JS, skey }; // 개선안 20261202171747_SELF(전환 모듈, 시험 t_wb_project_head.js)
 module.exports.abortRunningChains = abortRunningChains;
 module.exports.endRun = endRun; module.exports.runIdOf = runIdOf; // 개선안 20261122000646_SELF: 실행 끝 기록 단일화(chain-runner.stop 이 부름)
@@ -4245,4 +5059,8 @@ module.exports._stopMarkOf = stopMarkOf; // 시험용(test/t_wb_stopmark.js · �
 module.exports._visionHistory = visionHistory; module.exports._VISION_FILE_RE = VISION_FILE_RE; module.exports._prePushCheck = prePushCheck; module.exports._backupCommitArgs = backupCommitArgs; // 시험용(test/t_backup_push.js)
 module.exports.runVerdict = runVerdict; module.exports.mdLink = mdLink; // 개선안 20261130233510_VISION_2(job-runner SUMMARY.md, test/t_job_verdict.js)
 module.exports._orchAck = orchAck; // 시험용(test/t_wb_resultdone.js · 개선안 20261126192236_SELF)
+module.exports._promptBrief = promptBrief; // 시험용(test/t_vma_vmo_label.js · 2026-12-04 VMO 카드 프롬프트 요약)
+module.exports._WB = WB; // 시험용(test/t_wb_vma_resume.js · 2026-12-03 VMA 재개)
+module.exports._ccRes = ccRes; // 시험용(test/t_wb_ccview.js)
 module.exports._html = html; // 시험용(test/t_webview_syntax.js 웹뷰 스크립트 구문 검사) · 동작 변경 없음
+module.exports._done = { doneMark, doneClear, retitle, DONE_MARK, panels }; // 시험용(test/t_wb_donemark.js · 2026-12-03 VMA 종료 표시)

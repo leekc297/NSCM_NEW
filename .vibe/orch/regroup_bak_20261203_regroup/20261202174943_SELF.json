@@ -1,0 +1,40 @@
+{
+  "id": "20261202174943_SELF",
+  "at": "2026-12-02T17:49:43+09:00",
+  "ms": 1796201383295,
+  "source": "self",
+  "status": "pending",
+  "sig": "userrule|rn|tools/vibemanager/extension.js|runslognb와같은파일n줄orchactivationsjs",
+  "title": "사용자 지시 R350 같은 문제: tools/VibeManager/extension.js:161 runs.log(212,732B)와 같은 파일 758줄 orch/activations.jsonl(44,419B)이 날짜 없는 한 파일에 계속 쌓이고 보관 정리 대",
+  "evidence": "규칙 R350 \"VM 이 쓰거나 받는 로그 파일은 날짜별로 나눠 쓰고 보관 일수(orch.logKeepDays, 기본 7)가 지난 파일은 자동으로 지움\" (원래 지시 2026-12-02 16:29 \"남은 로그도 날짜별로 나누고 오래된 건 지우도록 진행해주세요\") · tools/VibeManager/extension.js:161 fs.appendFileSync(path.join(p.vibeDir, 'runs.log'), `${history.nowLocal()}\\t${id}\\t...`",
+  "targets": [
+    "tools/VibeManager/extension.js",
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_wb_load.js"
+  ],
+  "before_after": "파일 이름에 날짜를 붙여 씀(runs_<yyyymmdd>.log, activations_<yyyymmdd>.jsonl). 읽는 곳은 최근 N일 파일을 이어 읽게 바꾸고 log-retention 대상에 더함",
+  "verify": "node --check tools/VibeManager/extension.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/extension.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "VM 이 쓰거나 받는 로그 파일은 날짜별로 나눠 쓰고 보관 일수(orch.logKeepDays, 기본 7)가 지난 파일은 자동으로 지움 규칙을 tools/VibeManager/extension.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R350|tools/VibeManager/extension.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_wb_load.js"
+  ],
+  "waitNote": "앞 차례 대기: 20261202172707_SELF"
+}

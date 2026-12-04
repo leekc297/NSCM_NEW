@@ -1,0 +1,30 @@
+{
+  "id": "20261203113629_SELF",
+  "at": "2026-12-03T11:36:29+09:00",
+  "ms": 1796265389666,
+  "source": "self",
+  "status": "pending",
+  "sig": "user_rules user_checks 계층 분리 판이 지금 원문과 다름",
+  "title": "user_rules, user_checks 계층 분리 판이 지금 원문과 다름",
+  "evidence": "node Doc/vm_multi_project/p3/layers/user_rules/split.js --check 11:34 출력 same:false, rows 367, src_rows 386. user_checks 원문 49행 vs 분리 판 46행",
+  "targets": [
+    "Doc/vm_multi_project/p3/layers/user_rules",
+    "Doc/vm_multi_project/p3/layers/user_checks"
+  ],
+  "before_after": "분리 판 367행, 46행 → 원문 386행, 49행 다시 분리(R368~R386, U47~U49 PROJECT 등록) 후 manifest.row_gaps 갱신",
+  "verify": "split.js --check same:true. 지금 잰 값 same:false(user_rules). 이 안의 변경만으로 달라지는 값 없음",
+  "rollback": "계층 파일을 백업본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202205151_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796288491888,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

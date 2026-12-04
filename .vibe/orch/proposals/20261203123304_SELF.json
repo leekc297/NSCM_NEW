@@ -1,0 +1,181 @@
+{
+  "id": "20261203123304_SELF",
+  "at": "2026-12-03T12:33:04+09:00",
+  "ms": 1796268784969,
+  "source": "self",
+  "status": "superseded",
+  "sig": "roundtrip.json gaten_assets.json 재생성",
+  "title": "roundtrip.json, gate6_assets.json 재생성",
+  "evidence": "저장소 roundtrip.json은 2026-12-02 22:30:38 판 files 564. gate6 totals.roundtrip_missing_asset_file 39",
+  "targets": [
+    "Doc/vm_multi_project/p3/roundtrip.json",
+    "Doc/vm_multi_project/p3/gate6_assets.json"
+  ],
+  "before_after": "files 564, missing 39 → files 603, missing 0",
+  "verify": "roundtrip.json files 603, gate6 roundtrip_missing_asset_file 0. 반영 전 미측정",
+  "rollback": "이전 판 파일 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 프로젝트 도입(멀티 프로젝트) → 지금 BATCH JOB B20261203_045209 에 더함"
+    },
+    {
+      "at": "2026-12-03T19:56:12+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T19:57:53+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 69개 파일 통과, 시험 195/195개 파일 통과(PASS 4681, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:54:20), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1956"
+    },
+    {
+      "at": "2026-12-03T19:57:58+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 20:01:59",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 3건 보관(지금 3건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-03T20:01:59+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 반영 전(roundtrip.json 2026-12-02T22:30:38 판): files 564, gate6 roundtrip_missing_asset_file 39. 반영 뒤(2026-12-03 20:01:28): roundtrip files 603 rows 603, chosenSame 573, diff 30, stale 30, missing 0, extra 0, chosenBy rows 5 / text-BASE-TPL 23 / whole-BASE 61 / whole-PROJECT 514 · AI 편집만 되돌림(대상 파일 2개) · 원인 진단으로 넘김(반영 실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-03T19-57-59_20261203123304SELF_claude_orch.log",
+      "sec": 236,
+      "costUsd": 1.6376535999999997,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "Doc/e2e/specs/eg_popup.spec.ts",
+        "Doc/vm_multi_project/p0/asset_class.csv",
+        "Doc/vm_multi_project/p1/gate5_ledger.json",
+        "Doc/vm_multi_project/p3/gate6_assets.json",
+        "Doc/vm_multi_project/p3/layers/quick/rows_BASE-TPL.json",
+        "Doc/vm_multi_project/p3/layers/quick/rows_BASE.json",
+        "Doc/vm_multi_project/p3/roundtrip.json",
+        "Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/make_rows_draft.py",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/manifest_rows.json",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/quick.json",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/user_checks.json",
+        "Doc/vm_multi_project/p3/tpl_draft/rows/user_rules.json",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/vibe-ctx.js",
+        "_artifacts/_diagnostics/self_20261203151457/before.json"
+      ]
+    },
+    {
+      "at": "2026-12-03T20:14:58+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단 결과 없음(exit 1). 다음 진단 주기에 다시 봄"
+    },
+    {
+      "at": "2026-12-03T20:17:15+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261203201711_SELF 로 다시 올림(자동 반영). 원인 검증 기대값이 대상 밖 파일 상태에 걸려 있었음. 반영 결과(12-03 20:01:28) roundtrip.json files 564 → 603 으로 기대 일치, gate6 totals.roundtrip_missing_asset_file 39 → 2 로 기대 0 불일치. 남은 2건 tools/Harness/rules/fe_gate_scan_ignore.csv, tools/Harness/prompts/vmo_work_fegate.md 는 12-03 14:05 생성 파일이고 대상 밖 Doc/vm_multi_project/p0/asset_class.csv(1481줄)에 없음(grep 0건 확인). 반영 뒤 AI 편집은 되돌려져 지금 roundtrip.json measuredAt 2026-12-02T22:30:38 files 564, gate6 missing 39 그대로임. 20:14:58 진단 exit 1 은 진단 호출 실패이고 안 내용과 무관함."
+    },
+    {
+      "at": "2026-12-03 20:17:21",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 3건 등록(BATCH JOB 마무리 뒤 일괄): 20261203201715_SELF, 20261203201717_SELF, 20261203201719_SELF"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202223649_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796295350611,
+  "autoFp": "53a4d772fa",
+  "applyStartMs": 1796295478039,
+  "aiEndMs": 1796295715644,
+  "verifyJudge": {
+    "at": "2026-12-03T20:01:59+09:00",
+    "verified": false,
+    "text": "실패 1건",
+    "why": "실행한 항목 실패 1건(v1)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": false,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "fail",
+        "note": "python -u %TEMP%/rt_build_20261203123304/rt_build.py C:/Projects/NSCM 실행(2026-12-03 20:01:28). roundtrip.json files 564 → 603(기대 603 일치). gate6 totals.roundtrip_missing_asset_file 39 → 2(기대 0 불일치). 남은 2건 = tools/Harness/rules/fe_gate_scan_ignore.csv, tools/Harness/prompts/vmo_work_fegate.md 가 기준선(12-02 12:34) 뒤 새로 생겼고 p0/asset_class.csv 에 없음"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p3/roundtrip.json",
+      "Doc/vm_multi_project/p3/gate6_assets.json"
+    ],
+    "verify_result": "반영 전(roundtrip.json 2026-12-02T22:30:38 판): files 564, gate6 roundtrip_missing_asset_file 39. 반영 뒤(2026-12-03 20:01:28): roundtrip files 603 rows 603, chosenSame 573, diff 30, stale 30, missing 0, extra 0, chosenBy rows 5 / text-BASE-TPL 23 / whole-BASE 61 / whole-PROJECT 514. gate6 compared 280, merged_compared 282, roundtrip_rows_in_assets 280, roundtrip_missing_asset_file 2, name_only_resolver 2, hash_diff 9(P1 때부터 차이 1, P3 시작 뒤 수정 8, 해석기 원인 0), merged_vs_disk_diff 0, merged_method_diff 0, verdict.pass false",
+    "note": "생성 스크립트가 저장소에 없음(종전 판 command = 임시 폴더 rt_build.py). %TEMP%/rt_build_20261203123304/rt_build.py 로 같은 규칙(inherit_format.md 8절, vibe_merge.merge, 우선순위 rows → text-BASE-TPL → whole-BASE → whole-PROJECT)으로 다시 만듦. gate6 는 vibe-ctx.js assetLists 대 baseline.json assets, 자산 파일마다 합친 결과를 디스크 원문·기준선·roundtrip 행과 대조. 판 정보는 regenerated 칸에 적음(종전 totals 포함). 게이트 6 판정이 불합격으로 바뀐 원인 = 이름 차이 2(새 파일), P3 시작 뒤 수정 8건, 왕복 다름(whole-BASE 사본 29건 + quick.json rows 1건). 모두 대상 밖이라 followups 에 적음. 같은 묶음 반영 중 파일(asset_class.csv, layers/quick, tpl_draft)은 읽기만 함.",
+    "followups": [
+      {
+        "title": "새 자산 파일 2개 p0/asset_class.csv 등록 뒤 roundtrip, gate6 재생성",
+        "evidence": "gate6 name_only_resolver 2, roundtrip_missing_asset_file 2: tools/Harness/rules/fe_gate_scan_ignore.csv, tools/Harness/prompts/vmo_work_fegate.md",
+        "targets": [
+          "Doc/vm_multi_project/p0/asset_class.csv",
+          "Doc/vm_multi_project/p0/baseline.json"
+        ],
+        "before_after": "roundtrip_missing_asset_file 2 → 0, name_only_resolver 2 → 0(기준선 갱신 포함)",
+        "verify": "python -u rt_build.py C:/Projects/NSCM --dry. 지금 잰 값 missing 2, 이 안만으로 기대 0",
+        "rollback": "asset_class.csv, baseline.json 이전 판 복원",
+        "impact": "fix"
+      },
+      {
+        "title": "whole-BASE 사본 29건, quick.json 계층 행을 현재 원문으로 다시 만듦",
+        "evidence": "roundtrip diff 30, staleManifest 30: tools/Harness/verify/*.py 29건(manifest.json sha256 ≠ 원문), tools/VibeManager/quick.json rows(manifest_entry sha256 ≠ 원문)",
+        "targets": [
+          "Doc/vm_multi_project/p3/manifest.json",
+          "Doc/vm_multi_project/p3/base/tools/Harness/verify/",
+          "Doc/vm_multi_project/p3/layers/quick/"
+        ],
+        "before_after": "roundtrip diffCount 30 → 0, staleManifestCount 30 → 0",
+        "verify": "python -u rt_build.py C:/Projects/NSCM --dry. 지금 잰 값 diff 30 stale 30, 기대 0. quick 은 같은 묶음 quick 12행 분류 안 반영 뒤 측정",
+        "rollback": "manifest.json, base/, layers/quick 이전 판 복원",
+        "impact": "fix"
+      },
+      {
+        "title": "게이트 6 기준선 갱신 또는 P3 시작 뒤 수정 8건 판정 정리",
+        "evidence": "hash_diff_after_p3_start 8: request-ledger-and-subclause-mapping.md, checker_scan_fixed.csv, improve_discover_ignore.csv, lockfacts_scan_ignore.csv, map_screen.csv, ui_design_split.csv, vmo_work_areas.csv, vmo_work_facts.md(12-02 22:30 이후 수정)",
+        "targets": [
+          "Doc/vm_multi_project/p0/baseline.json"
+        ],
+        "before_after": "verdict.hash_diff_by_p3 8 → 0",
+        "verify": "반영 전 미측정(기준선 갱신 방법 결정 필요)",
+        "rollback": "baseline.json 이전 판 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "restored": true,
+  "noWave": true,
+  "repair": {
+    "at": "2026-12-03T20:17:10+09:00",
+    "decision": "revise",
+    "cause": "검증 기대값이 대상 밖 파일 상태에 걸려 있었음. 반영 결과(12-03 20:01:28) roundtrip.json files 564 → 603 으로 기대 일치, gate6 totals.roundtrip_missing_asset_file 39 → 2 로 기대 0 불일치. 남은 2건 tools/Harness/rules/fe_gate_scan_ignore.csv, tools/Harness/prompts/vmo_work_fegate.md 는 12-03 14:05 생성 파일이고 대상 밖 Doc/vm_multi_project/p0/asset_class.csv(1481줄)에 없음(grep 0건 확인). 반영 뒤 AI 편집은 되돌려져 지금 roundtrip.json measuredAt 2026-12-02T22:30:38 files 564, gate6 missing 39 그대로임. 20:14:58 진단 exit 1 은 진단 호출 실패이고 안 내용과 무관함.",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-03T20-16-10_claude_orch.log",
+    "costUsd": 0.22922960000000003,
+    "sec": 59
+  },
+  "repairErr": 1,
+  "supersededBy": "20261203201711_SELF"
+}

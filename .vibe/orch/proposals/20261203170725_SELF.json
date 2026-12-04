@@ -1,0 +1,41 @@
+{
+ "id": "20261203170725_SELF",
+ "at": "2026-12-03T17:07:25+09:00",
+ "ms": 1796285245910,
+ "source": "self",
+ "status": "pending",
+ "sig": "ora_guide.csv ora n 안내의 보낸 값 n n 확인 을 n 로 정정",
+ "title": "ora_guide.csv ORA-01400 안내의 '보낸 값 [1-1] 확인'을 [1] 로 정정",
+ "evidence": "tools/Analysis/verify_query/ora_guide.csv:17 'ORA-01400,필수 컬럼에 빈 값,재실행 오류 줄의 INSERT 컬럼,보낸 값 [1-1] 확인'. 이번 반영으로 보낸 값은 [1] 에 나옴",
+ "targets": [
+  "tools/Analysis/verify_query/ora_guide.csv"
+ ],
+ "before_after": "17행 '보낸 값 [1-1] 확인' → '보낸 값 [1] 확인'",
+ "verify": "grep -n '\\[1-1\\]' tools/Analysis/verify_query/ora_guide.csv. 지금 1건(17행), 기대 0건",
+ "rollback": "17행 문구 원복",
+ "impact": "fix",
+ "level": "",
+ "levelWhy": "",
+ "incident": "",
+ "screen": "",
+ "history": [
+  {
+   "at": "2026-12-03 18:26:24",
+   "by": "사용자",
+   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
+  }
+ ],
+ "self": true,
+ "check": "FU",
+ "selfKey": "FU|20261201112950_SELF",
+ "kind": "fix",
+ "autoWaitMs": 1801473984264,
+ "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+ "park": {
+  "group": "보완",
+  "at": "2026-12-03 18:26:24",
+  "by": "사용자 지시 2026-12-03 재취합",
+  "from": "미룬 항목"
+ },
+ "autoTried": false
+}

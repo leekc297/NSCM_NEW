@@ -927,11 +927,11 @@ def build(asis, vars_=None, mid=None):
             if RX_AUTH.search(cond):
                 # 2026-11-26 5차: 메뉴 조회 권한은 있고 SAVE 권한은 없는 그룹(btn_auth.csv)의 시험 계정(users.json 명부)으로 로그인해 단추를 누름.
                 #   TO-BE 룰 CR-070(확정: 버튼 코드 권한이 있을 때만 노출) → 단추가 숨거나 비활성이면 그 룰로 통과, 보이면 AS-IS 권한 문구를 기대
-                rk_ = auth_role_key(mid or tobe_of(asis), asis)
+                rk_ = auth_role_key(meta_of(mid) if mid else tobe_of(asis), asis)
                 steps, needs, lab, blk, post = prior_steps(ga)
                 if rk_ and not blk and not search_meth:
                     emit({**base, 'kind': 'dynamic', 'steps': [{'op': 'asAccount', 'key': rk_[0]}] + steps + [{'op': 'authGate', 'name': blabel}] + post + confirm,
-                          'note': f"권한 검사({cond[:60]}) · 계정 {rk_[0]}(그룹 {rk_[1]} = {(mid or tobe_of(asis))} 버튼 권한 {'·'.join(rk_[2])}, SAVE 없음 · btn_auth.csv) · 단추 숨김·비활성이면 CR-070 통과, 보이면 AS-IS 문구"}, needs)
+                          'note': f"권한 검사({cond[:60]}) · 계정 {rk_[0]}(그룹 {rk_[1]} = {(meta_of(mid) if mid else tobe_of(asis))} 버튼 권한 {'·'.join(rk_[2])}, SAVE 없음 · btn_auth.csv) · 단추 숨김·비활성이면 CR-070 통과, 보이면 AS-IS 문구"}, needs)
                 else:
                     delegated.append({**base, 'to': 'authprobe', 'why': f'권한 검사({cond[:80]}) — ' + ('앞선 검사 통과 입력을 정할 수 없음' if blk else 'SAVE 권한 없는 그룹의 시험 계정(btn_auth.csv × users.json)이 없어') + ' 계정 그룹별 권한 측정에 맡김'})
                 add_pass(None, '', {}, a, m, code, [], ga, 'none'); continue
@@ -1292,6 +1292,10 @@ def compare(gen, manual):
 
 
 def asis_of(mid):
+    # 2026-12-03 개선안 20261201125323_SELF: ui_design_split.csv asis_id 를 먼저 봄(run_verify.asis_of 순서) · 없으면 종전(run_mode.json → 같은 ID)
+    for r in rd(os.path.join(ROOT, 'tools', 'Harness', 'rules', 'ui_design_split.csv')):
+        if (r.get('id') or '').strip().upper() == (mid or '').upper() and (r.get('asis_id') or '').strip():
+            return r['asis_id'].strip().upper()
     p = os.path.join(ROOT, 'Doc', 'verify', mid, 'run_mode.json')
     try:
         a = json.load(open(p, encoding='utf-8')).get('asis')

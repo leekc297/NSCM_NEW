@@ -3,7 +3,7 @@
   "at": "2026-12-01T16:27:01+09:00",
   "ms": 1796110021880,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "테스트결과서 시트 이름 as is 실측 과 시트 안 제목 as is 실행 화면 불일치",
   "title": "테스트결과서 시트 이름 'AS-IS 실측'과 시트 안 제목 'AS-IS 실행 화면' 불일치",
   "evidence": "tools/Harness/verify/make_test_report.py:483 asis_live_doc.add_sheet(wb, mid, 'AS-IS 실측')",
@@ -18,10 +18,138 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T13:51:31+09:00",
+      "by": "claude-code a02a1add",
+      "what": "반영 전 점검 중 13:21:42 창 다시 로드로 끊김(13:20 병렬 묶음). 시도로 세지 않고 다시 대기"
+    },
+    {
+      "at": "2026-12-03T13:57:20+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T14:01:02+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4436, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1357"
+    },
+    {
+      "at": "2026-12-03T14:01:06+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 14:03:59",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-03T14:10:29+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03 14:10:34",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261203141030_SELF, 20261203141032_SELF"
+    },
+    {
+      "at": "2026-12-03T14:10:34+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 14:03:06. python -m py_compile make_test_report.py 결과 COMPILE_OK. make_test_report.py SCP0096 실행 결과 '테스트결과서 v2: Doc\\테스트결과서\\SCP0096_ShipmentWorkingDayOsp_테스트결과서_v2.xlsx', 항목 1675(통과 751, 실패 25, 확인 필요 13, 미검증 0)이고 반영 전 v1 과 같음. 시트 이름 'AS-IS 실측' → 'AS-IS 실행 화면'. 1행 제목 'SCP0096 AS-IS 실행 화면: 현 · 변경 16개 파일 · 대상 목록 밖 변경 11개: Doc/verify/SSP0005/sheet_data_cond.md, tools/VibeManager/orch-state.js, .tmp_mt/excl_after.json, .tmp_mt/excl_after_k4.json, .tmp_mt/excl_before.json, .tmp_mt/self_after.txt",
+      "log": ".vibe\\logs\\2026-12-03T14-01-07_20261201162701SELF_claude_orch.log",
+      "sec": 166,
+      "costUsd": 0.6484280999999998,
+      "files": [
+        "Doc/verify/SSP0005/sheet_data_cond.md",
+        "tools/Harness/verify/make_test_report.py",
+        "tools/Harness/verify/mapping_trace.py",
+        "tools/Harness/verify/prereq.py",
+        "tools/Harness/verify/sheet_data_cond.py",
+        "tools/Harness/verify/timing_report.py",
+        "tools/VibeManager/orch-state.js",
+        ".tmp_mt/excl_after.json",
+        ".tmp_mt/excl_after_k4.json",
+        ".tmp_mt/excl_before.json",
+        ".tmp_mt/self_after.txt",
+        ".tmp_mt/self_before.txt",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v1.xlsx.style.csv",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v2.xlsx.style.csv",
+        "Doc/테스트결과서/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v2.xlsx",
+        "Doc/테스트결과서/old/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v1.xlsx"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261130220859_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796273819349,
+  "autoFp": "e077e84771",
+  "applyStartMs": 1796274066699,
+  "aiEndMs": 1796274233856,
+  "verifyJudge": {
+    "at": "2026-12-03T14:03:59+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1357",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796274629382,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/make_test_report.py SCP0096 실행 후 openpyxl 로 시트 확인. 반영 전 v1 시트 이름 'AS-IS 실측', 1행 제목 'SCP0096 AS-IS 실행 화면: 현행 프로그램 실행 결과'로 불일치. 반영 뒤 v2 시트 이름 'AS-IS 실행 화면', 1행 제목 같음. 시트 7개, 순서 변화 없음"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/make_test_report.py"
+    ],
+    "verify_result": "2026-12-03 14:03:06. python -m py_compile make_test_report.py 결과 COMPILE_OK. make_test_report.py SCP0096 실행 결과 '테스트결과서 v2: Doc\\테스트결과서\\SCP0096_ShipmentWorkingDayOsp_테스트결과서_v2.xlsx', 항목 1675(통과 751, 실패 25, 확인 필요 13, 미검증 0)이고 반영 전 v1 과 같음. 시트 이름 'AS-IS 실측' → 'AS-IS 실행 화면'. 1행 제목 'SCP0096 AS-IS 실행 화면: 현행 프로그램 실행 결과'와 일치",
+    "note": "개선안 근거의 483행은 현재 파일에서 485행이라 485행을 고침. 검증 실행으로 Doc/테스트결과서 에 SCP0096 v2 가 생기고 v1 은 old 로 이동함. 임시 확인 스크립트는 지움.",
+    "followups": [
+      {
+        "title": "make_test_report.py 콘솔 출력 문구 'AS-IS 실측 시트'가 바뀐 시트 이름과 다름",
+        "evidence": "tools/Harness/verify/make_test_report.py:529 print('  AS-IS 실측 시트: ' ...)",
+        "targets": [
+          "tools/Harness/verify/make_test_report.py"
+        ],
+        "before_after": "529행 'AS-IS 실측 시트' → 'AS-IS 실행 화면 시트'",
+        "verify": "make_test_report.py SCP0096 출력 줄 확인. 지금 값 '  AS-IS 실측 시트: 캡처 2 ...'. 기대값 '  AS-IS 실행 화면 시트: 캡처 2 ...'",
+        "rollback": "529행 문구 원복",
+        "impact": "fix"
+      },
+      {
+        "title": "Harness README 가 테스트결과서 시트 이름을 'AS-IS 실측'으로 적음",
+        "evidence": "tools/Harness/README.md:144 테스트결과서 'AS-IS 실측'",
+        "targets": [
+          "tools/Harness/README.md"
+        ],
+        "before_after": "144행 테스트결과서 'AS-IS 실측' → 'AS-IS 실행 화면'",
+        "verify": "README.md 144행 문구 확인. 지금 값 'AS-IS 실측'. 기대값 'AS-IS 실행 화면'",
+        "rollback": "144행 문구 원복",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261201162701_SELF"
 }

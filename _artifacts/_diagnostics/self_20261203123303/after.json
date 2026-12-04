@@ -1,0 +1,6169 @@
+{
+ "measuredAt": "2026-12-03T22:22:15+09:00",
+ "files": 603,
+ "layerArtifacts": {
+  "rows": 5,
+  "text-BASE-TPL": 23,
+  "whole-BASE": 62
+ },
+ "chosenByMethod": {
+  "rows": 5,
+  "text-BASE-TPL": 23,
+  "whole-BASE": 61,
+  "whole-PROJECT": 514
+ },
+ "byMethod": {
+  "rows": {
+   "files": 5,
+   "same": 5,
+   "diff": 0,
+   "error": 0
+  },
+  "text-BASE-TPL": {
+   "files": 23,
+   "same": 23,
+   "diff": 0,
+   "error": 0
+  },
+  "whole-BASE": {
+   "files": 62,
+   "same": 62,
+   "diff": 0,
+   "error": 0
+  },
+  "whole-PROJECT": {
+   "files": 603,
+   "same": 603,
+   "diff": 0,
+   "error": 0
+  }
+ },
+ "chosenSame": 603,
+ "diffCount": 0,
+ "missingCount": 0,
+ "diffs": [],
+ "missing": [],
+ "seconds": 0.5,
+ "rows": [
+  {
+   "file": ".claude/hooks/README.md",
+   "orig_sha256": "3b09388d4871507e8bb49c4a806c5ea8924279131da292024c12bf9b55322172",
+   "orig_bytes": 7672,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": ".claude/hooks/attach-context.ps1",
+   "orig_sha256": "6b6dda5cc059cb0d6c9272b14ca41279bf694ea423669f641f0fd3c19f37ce4b",
+   "orig_bytes": 7960,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": ".claude/hooks/attach-context.sh",
+   "orig_sha256": "801ea46f09a543b90627d68cbd7b4d3ee82251865cca0e8cd8b4acd3f867dbc4",
+   "orig_bytes": 3318,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": ".claude/hooks/auto-improve-on-stop.js",
+   "orig_sha256": "ed29619b726c57ef7da21dd741029931291d91f8f0794edc293d4cea196382fa",
+   "orig_bytes": 8495,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": ".claude/hooks/block-dev-commands.ps1",
+   "orig_sha256": "1341137952b71e9255d2a244f15eace0ae39c02decd9104b86e1c25afd405a19",
+   "orig_bytes": 3408,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": ".claude/hooks/block-dev-commands.sh",
+   "orig_sha256": "73cfb641c5c8b326a1258034a6680c89b9e48274d159835802f678cde0b529d1",
+   "orig_bytes": 2599,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": ".claude/hooks/check-db-fresh-source.ps1",
+   "orig_sha256": "1e67c670e18ad6a6608ebf4d72e3089e92ca8c8c795faab64ec45e65a0e4af5b",
+   "orig_bytes": 3517,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": ".claude/hooks/check-dbeaver-sql.ps1",
+   "orig_sha256": "e8c74db4867b4698935a080493de8332760ff819373c07ec89bba840f0e0f712",
+   "orig_bytes": 1644,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": ".claude/hooks/check-dbeaver-sql.sh",
+   "orig_sha256": "8ac79f078702b83a5cb650c93345b66bae9b3a6d9da4e189c4f252589b760c18",
+   "orig_bytes": 1365,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": ".claude/hooks/check-fe-import.ps1",
+   "orig_sha256": "304672b10552d405428f622a11d8d94dbbb20535481c03610d1bcb46a5d055d1",
+   "orig_bytes": 3456,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": ".claude/hooks/check-fe-import.sh",
+   "orig_sha256": "9e613b9129e28572b0997a1936374f8d20957fd2d95982bdb519cdf3b05d800a",
+   "orig_bytes": 2844,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": ".claude/hooks/check-meta-sql.ps1",
+   "orig_sha256": "eaf3be1e3408ed2f25f715c6f21fead4cd2cfcbe4c3afd6581f823a4086bd4be",
+   "orig_bytes": 8458,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": ".claude/hooks/check-notnull-insert.ps1",
+   "orig_sha256": "80fbe68bf33a9b099f8b76ec926a31d41429cf66f2886c6b6ad64de2034419e2",
+   "orig_bytes": 2854,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": ".claude/hooks/check-notnull-insert.sh",
+   "orig_sha256": "6804982a05305eddd0cf407d4471814468b9d897adce9d19f360e6c101b7c416",
+   "orig_bytes": 2517,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": ".claude/hooks/check-plan-before-test.ps1",
+   "orig_sha256": "f6614e79ad152cf2da6a573999839f0d535e9482e3d4e2c53a1ae13a0a652537",
+   "orig_bytes": 3314,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": ".claude/hooks/check-rules-read.ps1",
+   "orig_sha256": "458c6fc5a5a8fff33b74f2eb42bd489a8bc7690ec4a82d720c83e2e1749f97c2",
+   "orig_bytes": 3846,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": ".claude/hooks/check-ui-gates.ps1",
+   "orig_sha256": "013a6f21b8fd8f4f5af4be3500bccc35597632ffc39afb9f72a8bd3b91a9ed6c",
+   "orig_bytes": 11829,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": ".claude/hooks/check-vm-doc-style.py",
+   "orig_sha256": "554833ab2749583ee7be86f4b6412cf95ecec90b897e3c251611828b9e72bf83",
+   "orig_bytes": 4153,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": ".claude/hooks/check-work-mode.ps1",
+   "orig_sha256": "16420c40fef9a9110587a2a1d72f87b8413c1415e25b549564cff6a13163a117",
+   "orig_bytes": 3162,
+   "chosen": "text-BASE-TPL",
+   "chosen_same": true,
+   "methods": {
+    "text-BASE-TPL": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": ".claude/rules/00-fe-screen.md",
+   "orig_sha256": "26abd9fe3ba1da2a77104923e9c9c133b360f47f8dcb2ad230dc54c29c801241",
+   "orig_bytes": 4844,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": ".claude/rules/01-be.md",
+   "orig_sha256": "1dfcf1138313ba7b68aaf5b8b53267b971d0644cec65e793553612384c1cbd29",
+   "orig_bytes": 1786,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": ".claude/rules/02-db-sql.md",
+   "orig_sha256": "5afb519b951e45e6b4fe1afee0a8a6a8694e2a8d379b543f48ec1ac6360427e7",
+   "orig_bytes": 3535,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": ".claude/rules/03-analysis-docs.md",
+   "orig_sha256": "7ace876118bf36068929938e266bfc4f1cb7f6677b1b22ca6ce67f76e66ef581",
+   "orig_bytes": 6406,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/asis-button-mapping.md",
+   "orig_sha256": "114344966e5446d82597cf0346c835ef29f12d5fbb7875f673d89c5c73890b2f",
+   "orig_bytes": 8182,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/asis-coverage-check.md",
+   "orig_sha256": "58b39b6cd7f12be4c1c3eff17104790c534ed31882008e4e800477bed2262417",
+   "orig_bytes": 24176,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/asis-db-live-connection-mandatory.md",
+   "orig_sha256": "04120101b80e9413d9374841f7b53aba43fa14ed3cca2631e87b561db05c224e",
+   "orig_bytes": 6087,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/asis-grid-cell-event-full-extraction.md",
+   "orig_sha256": "107b7ffd4aef46f75dcf0b79fac37eb38d3bc7d1d7770277f3323264503754f9",
+   "orig_bytes": 10311,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/asis-msg-inventory.md",
+   "orig_sha256": "89603d0ce8e8a8aa1298b54fa498bf0bfc146a04deb99ef21d34bb0290503d44",
+   "orig_bytes": 4530,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/atomic-design-components.md",
+   "orig_sha256": "f2771c7bf1dfa9ca6e5c989c0e4ba7f88f13eea14a95039070ff60079628ad45",
+   "orig_bytes": 5427,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/auth-by-userid-not-groupid.md",
+   "orig_sha256": "0c2af480316ee517fb9bc791983374d316ea920749cb035b10875bf3799f3875",
+   "orig_bytes": 8176,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/be-api-contract-ui.md",
+   "orig_sha256": "5e5cc238bacf94d83b2ea78130cfce0516d713c2c4ddb34b89144524fbabd1f4",
+   "orig_bytes": 6697,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/be-infrastructure-reuse.md",
+   "orig_sha256": "f065a37d9e8d15a95e937029dbbca9fc1dd48091583220d6bd26857d456164ab",
+   "orig_bytes": 8567,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/cascade-combo-filter.md",
+   "orig_sha256": "9d543a8371529cd1162ec8275990a69f777add9bcddc16f96a85b8e7eaedc0e6",
+   "orig_bytes": 20487,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/cascade-pattern-check.md",
+   "orig_sha256": "bc9d5a3e59a8977b49b69f96bc9388101cf864cdfa8bae32fe48d35e29b7144d",
+   "orig_bytes": 5486,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/claude-md-changelog-policy.md",
+   "orig_sha256": "7d0a1b8c8affbe6215c21a8aa591089a604b0d58c4dd17358adf42f6e4c7574c",
+   "orig_bytes": 6838,
+   "chosen": "text-BASE-TPL",
+   "chosen_same": true,
+   "methods": {
+    "text-BASE-TPL": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/cloud-deploy-silent-failure-gates.md",
+   "orig_sha256": "7aec6ca76e67b427e92dc300833b0c217a7d327f624b099922401440763dbc2c",
+   "orig_bytes": 8519,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/cloud-ui-db-object-fetch.md",
+   "orig_sha256": "2ea739f5dd59bc4b51517dc55a14ad498e2afd5a16f7ad95af2d61215ec2ac49",
+   "orig_bytes": 4297,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/code-naming-convention-mandatory.md",
+   "orig_sha256": "a82401d84e27acc3cf1ae03f11e2bee68a9381811ff92e129c399adc808857d0",
+   "orig_bytes": 6337,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/column-align-code-standard.md",
+   "orig_sha256": "029deb6ef017dd09554dccda8b58e160395328da369c7eefdd5ff37639f8459c",
+   "orig_bytes": 2033,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/column-division-id-visibility.md",
+   "orig_sha256": "04d351ec21be4afa034cae289399e3d91aea56e77a467be3512eff543c89a369",
+   "orig_bytes": 9840,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/column-lookup-meta-standard.md",
+   "orig_sha256": "0219be5ebe86afffa9fca54a16f4e8a530a42f711b0ef07ad9ef3dfa6229e624",
+   "orig_bytes": 13916,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/column-meta-rework-checklist.md",
+   "orig_sha256": "82c3994f46db9c3bd08c5426c794446c801aabcc62f3495fc63dbd55aca04765",
+   "orig_bytes": 7864,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/comment-live-code-discrimination.md",
+   "orig_sha256": "7fd581943251a316371e0556299e4d8c5829299e145b4738a2a4125659ddde62",
+   "orig_bytes": 5598,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/common-button-grid-routing.md",
+   "orig_sha256": "de76d86125afb963e7f01283e5133e7a053205b6a03e9f31d4f6c75624dc0e1b",
+   "orig_bytes": 4105,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/components-folder-pattern.md",
+   "orig_sha256": "d71815d54d648c4231de4be33646c9ef95c3aee172b6110efaaf1072ffc28c6b",
+   "orig_bytes": 16810,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/corp-meta-integrity-and-wiring.md",
+   "orig_sha256": "34e5e0782b48da5f88863c27dfbd75869c4f12541a489dd29cb84548b92e9ef6",
+   "orig_bytes": 20785,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/custom-context-menu-standard.md",
+   "orig_sha256": "a679ad1ae713c99c95c6e5a0f3327fde18ce8089f203d14041764f9d7c1727e0",
+   "orig_bytes": 3182,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/datagrid-shared-component-mandatory.md",
+   "orig_sha256": "a3f32931a869c9849d238adaf3f939a892bf22c4cf12d2823fc516e3f0414c9e",
+   "orig_bytes": 17454,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/db-corporate-apply.md",
+   "orig_sha256": "1c9661bc42e974b6ac34dadc9882b058afabcfce9d9e56f166a79f2a13e4a757",
+   "orig_bytes": 7374,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/db-error-asis-cross-check.md",
+   "orig_sha256": "59c391a870176eaacb98762e114d3074723672a5d976a4042440146fe7889b07",
+   "orig_bytes": 4855,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/db-schema-divergence-check.md",
+   "orig_sha256": "8875eaf2308ba1c0ef5e095144b3e589eefdc6f55e01f8d07d238df575f8f14e",
+   "orig_bytes": 4553,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/db-source-refresh-before-work.md",
+   "orig_sha256": "a0c967fcd8598aca4b587c5ae41de44a964902b34ce71ec63fe76eea0945acf3",
+   "orig_bytes": 7870,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/deploy-package-completeness.md",
+   "orig_sha256": "cc2996bb2a9944ac2b020a8e264691b0040d0a8d58b469252679f6d1c15fd42d",
+   "orig_bytes": 28544,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/dept-id-derivation-standard.md",
+   "orig_sha256": "42e31e17439be9b9b12b177696b3cc036b27c1f5d3e5164553cb9b3d780cf38e",
+   "orig_bytes": 12885,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/destructive-git-ops.md",
+   "orig_sha256": "abc013c4302ebc82d3811292248673f79298a9cadb25e7e2d1a93f2cde3ebe1c",
+   "orig_bytes": 5381,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/excel-form-upload-standard.md",
+   "orig_sha256": "784eb21a8168f231bf6fb6f0bc9bfd58ed40fbd4eb26ed49b9ea85ebf02efa66",
+   "orig_bytes": 12783,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/excel-upload-nls-safe-parsing.md",
+   "orig_sha256": "18fdaa22b196d56d2a16484961e2dd9efd0be8bdc767131402236a160a6bd72c",
+   "orig_bytes": 6454,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/fe-cloud-type-lint-readiness.md",
+   "orig_sha256": "aa7e0d6f2768849068873cbda50a4bb87aff2634f7b5ac0e62e0257e860b4561",
+   "orig_bytes": 10585,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/feature-button-meta-completeness.md",
+   "orig_sha256": "b3fe91e63b6a5135ab57093125b2ff30aefa859baa0952561886054af0a42f79",
+   "orig_bytes": 8046,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/figma-layout-parity-mandatory.md",
+   "orig_sha256": "9d0fd7e194ba58006349c0f132c10ebb28a741bc83070ec9ff18c8ee0d0615bd",
+   "orig_bytes": 6050,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/file-write-fallback.md",
+   "orig_sha256": "fdae32132032bad4a0a6b04c2162912ad317ab56602016189894eed89499054c",
+   "orig_bytes": 6386,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/form-common-styles-mandatory.md",
+   "orig_sha256": "64ad835a0ab2445ee17262bfd6398b3ee81dcea0428ba51ea419b48b4d927b39",
+   "orig_bytes": 3997,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/framework-foundation-entry.md",
+   "orig_sha256": "5e9f65218b5337602743f99f53db812fa905d364545a1b0290c082201f5b7cb8",
+   "orig_bytes": 7714,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/get-zero-dup-invisible-diagnosis.md",
+   "orig_sha256": "61a29ee45ccb34d6b1db00e0d34deb0cbc179352c7b29ade19a056b8ace1afc2",
+   "orig_bytes": 8754,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/grid-cell-backcolor-standard.md",
+   "orig_sha256": "3002f87d2805661a4d546efae0fa2057a5dce105ebf42af44be437d7cdace495",
+   "orig_bytes": 5637,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/grid-cell-interaction-patterns-mandatory.md",
+   "orig_sha256": "1a508d61778d59855396dee54bd3d2f6430ec462d2efae870ba7f6938a530e4f",
+   "orig_bytes": 16889,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/grid-column-meta.md",
+   "orig_sha256": "f8d34fa87dbee774779974c864615a15357e0eec5e2ad18431da6879174c043e",
+   "orig_bytes": 4475,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/grid-column-setting-popup-pattern.md",
+   "orig_sha256": "c7ef8e078943624ffd63e58b12d07c76c2f43e62006b12b58fe6c1b20fa71832",
+   "orig_bytes": 14326,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/grid-insert-and-modal-derived-parity.md",
+   "orig_sha256": "64f26faa0853a2f6d1bc47a7fac347bb732a715dedceedfa0a3612fb0daed508",
+   "orig_bytes": 11621,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/grid-insert-position-and-filter-contract.md",
+   "orig_sha256": "5262ad0fa37ca15dad1bf7240e294011d932c6ec2cfe39fff46935d9020ecef3",
+   "orig_bytes": 19657,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/grid-interaction-patterns.md",
+   "orig_sha256": "522971a60875ab4170e80bee50adda7dbf4384280695035013283e8b360aad2c",
+   "orig_bytes": 8994,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/grid-multi-tier-header-height.md",
+   "orig_sha256": "2b5982cd2a47e62b01e64d295b916724380f00621bf4ca244890c395e09d6299",
+   "orig_bytes": 11323,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/i18n-ko-en-alignment.md",
+   "orig_sha256": "6b8df51cc0ea692735c8970bca71cc9a197329a754102563299bfe4e142526f2",
+   "orig_bytes": 5451,
+   "chosen": "text-BASE-TPL",
+   "chosen_same": true,
+   "methods": {
+    "text-BASE-TPL": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/issue-feed-rules.md",
+   "orig_sha256": "ddfb5055e630254f92505541326b3b908eda2b4df6f7b9de77c00540978f85b6",
+   "orig_bytes": 4943,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/issue-log-daily-workflow.md",
+   "orig_sha256": "33f6b65243569100a81315d4d0e3e043a82c8c04d8a0942e9499c82597c11169",
+   "orig_bytes": 3911,
+   "chosen": "text-BASE-TPL",
+   "chosen_same": true,
+   "methods": {
+    "text-BASE-TPL": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/local-server-startup-standard.md",
+   "orig_sha256": "a1a2b664eff13d7efe9676e312adbc8865469bfb9a89907e4390a9debb6dc917",
+   "orig_bytes": 4182,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/localstorage-persist-pattern.md",
+   "orig_sha256": "3c4a4fe1d2ed10b3a8f03d42b3bcf9d162d38de891e0a0b063a912172fe38066",
+   "orig_bytes": 3705,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/mdi-tab-isolation-mandatory.md",
+   "orig_sha256": "50f7885a26eb49f5294debafcf1d970cf89a5eaf3c0c38d943d2be0618ed2f5e",
+   "orig_bytes": 6672,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/menu-button-dynamic-fetch.md",
+   "orig_sha256": "f4243935d3254edae9de1e132a47fadc105b34de35ccfa5365bb9f95154cd63a",
+   "orig_bytes": 10985,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/menu-not-displayed-debug.md",
+   "orig_sha256": "a70d6d5bf631a9dd3b0fe50520600e567123c6821822bda9a51db27d32e40190",
+   "orig_bytes": 9720,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/messaging-api-and-search-fields-mandatory.md",
+   "orig_sha256": "67cb5a4700c9b427a1e5ed27f6ae0b9160484f0688834b417665ceec836d366a",
+   "orig_bytes": 18737,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/modal-callback-cascade-check.md",
+   "orig_sha256": "14b71510b0eabe80fbdaf20103fad09e0a4cdc2d8ce8e53eeae43fbe7050bb46",
+   "orig_bytes": 4312,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/msg-id-asis-tobe-conversion.md",
+   "orig_sha256": "be7f899b10b3cfbedc8c839e82717e53553d29335f9902dfc9584b1a13dfc2b1",
+   "orig_bytes": 10840,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/msg-table-cloud-sync-and-insert-only.md",
+   "orig_sha256": "b9ac36bd8360b1eb0be44a1fa7855dde1635244e88a347b2650f6c347e234d60",
+   "orig_bytes": 9288,
+   "chosen": "text-BASE-TPL",
+   "chosen_same": true,
+   "methods": {
+    "text-BASE-TPL": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/mssql-ci-collation-parity.md",
+   "orig_sha256": "2fe7683b1dbe032aece2d6519d450a8e55cbca2f859160699dd6c7ca4ef4984f",
+   "orig_bytes": 3021,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/mutation-onsuccess-defaults.md",
+   "orig_sha256": "5622eff81236e31c0948f3dedd298bcd72f5a7258f4820c1cfcda9fd579a84ad",
+   "orig_bytes": 4684,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/oracle-bulk-clob-buffer.md",
+   "orig_sha256": "9f2dfb9c8e828eabccd798a2f35e0c7b081afa37ecb59256d9ea14ef65e0e2c9",
+   "orig_bytes": 5126,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/oracle-cmbo-varname-quote.md",
+   "orig_sha256": "46fcaf595b60a5c8712aa17fb44f3c7b82c13b764a68314ac5280404559666ca",
+   "orig_bytes": 6306,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/oracle-db-workflow.md",
+   "orig_sha256": "9e61cea3366fd23eb182f486728c64f77c768fd43e4c832a1efe65b531195cc5",
+   "orig_bytes": 12218,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/oracle-load-dedup-and-exception-propagation.md",
+   "orig_sha256": "a7a3b8bc61b7ee93c2473de32bf48ced88e5e00143fe00d344ca3a00e01033d2",
+   "orig_bytes": 5303,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/oracle-nls-implicit-conversion.md",
+   "orig_sha256": "3d21143169621a5ed9ae8e6355bec1f5209431956ec039daeb8ecebaa541e24d",
+   "orig_bytes": 9003,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/oracle-null-sentinel-and-notnull-default.md",
+   "orig_sha256": "2e013ed2c6c39020d6814ec3012eeb1ca6628a60579ac4b7d6890fda70c852d0",
+   "orig_bytes": 11309,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/oracle-nvl-null-antipattern.md",
+   "orig_sha256": "76628f4f4a1c05a042d45bf5d3b7afee3e24914fc823ccc6a2c7aa4e5225388e",
+   "orig_bytes": 5880,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/oracle-perf-fix-priority-order.md",
+   "orig_sha256": "e61273215b864393483322d51ff1336f08cf48a21f9be12d2ecaad61e9e14bf3",
+   "orig_bytes": 45743,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/oracle-save-payload-integrity.md",
+   "orig_sha256": "4ac7c81bf32ce825ff06f0e91ef491f39ac6736a8be567d49082c0ecf8c6925d",
+   "orig_bytes": 10400,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/oracle-sp-perf-anti-patterns.md",
+   "orig_sha256": "ab0dbfadfdd7a76e2f09e3d4399ebb8a36cac2dfc6691ea125dd67bbe0d985c5",
+   "orig_bytes": 39028,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/oracle-sp-perf-correlated-setbased-and-live-redeploy.md",
+   "orig_sha256": "e2cee7b36b7378525d52d544851cf9ca0567839cada1b763bb26a4aef32d4a09",
+   "orig_bytes": 8368,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/pinpoint-request-scope-first.md",
+   "orig_sha256": "d89428d9806a498cb6833b4903e00b6bd5c37cf692ca664c846dd85c3df97fbb",
+   "orig_bytes": 4232,
+   "chosen": "text-BASE-TPL",
+   "chosen_same": true,
+   "methods": {
+    "text-BASE-TPL": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/pivot-dynamic-column-nvl.md",
+   "orig_sha256": "91d1331f00bc8ce70fcdc983de02c3f3f7c15af6f5619b01997276228b91b8ec",
+   "orig_bytes": 6312,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/pivot-header-drilldown.md",
+   "orig_sha256": "889eb6120c4eda33a178e8cf4d7a26538371047ebca8009160615e54a8600cee",
+   "orig_bytes": 5616,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/plan-complete-before-test.md",
+   "orig_sha256": "f9d3f96d41535ab3c184bf150313773ae51574a48a6e73cba1dfba2e688e6037",
+   "orig_bytes": 1855,
+   "chosen": "text-BASE-TPL",
+   "chosen_same": true,
+   "methods": {
+    "text-BASE-TPL": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/popup-asis-analysis.md",
+   "orig_sha256": "8de7f53377f919b7081578f85c761f81b346f3874fb5833131673de3fcb0e443",
+   "orig_bytes": 4368,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/popup-dialog-layout.md",
+   "orig_sha256": "ff1121ed6831809cab10d7414bf964f86260f1defde3d4a557237af76415485f",
+   "orig_bytes": 6198,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/popup-modal-and-routing-mandatory.md",
+   "orig_sha256": "b30f9c1524c0a98d77f8b7c1b50413fe9a57cd9bb5d6fe7b3127925c6ab843e3",
+   "orig_bytes": 18151,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/post-write.md",
+   "orig_sha256": "d480232e4dba2a2b574600305e2fa31268000ae960e86577a66d2606f87509d0",
+   "orig_bytes": 8412,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/pre-submit.md",
+   "orig_sha256": "a5bfb2a27bf04c30fdc3bd06fab92106514856505e6743d654a9dd58ccb17b89",
+   "orig_bytes": 5321,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/pre-write.md",
+   "orig_sha256": "ca0eb78621cd276aeb137cb75929af9bced9066c6a4dcf372cc403e8f0082b02",
+   "orig_bytes": 4587,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/proc-meta-signature-match.md",
+   "orig_sha256": "f2ae19ca9e50aec6e86060ecef7d16e4a06cab5c8e387a069ed7cdd02bce2006",
+   "orig_bytes": 11658,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/procedure-dts-ssot-mandatory.md",
+   "orig_sha256": "fb2c74ee7282d002e57af0c10c9b9dfa323c678162b68391ca530014af3944fd",
+   "orig_bytes": 5152,
+   "chosen": "text-BASE-TPL",
+   "chosen_same": true,
+   "methods": {
+    "text-BASE-TPL": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/react-query-foundation-reexport.md",
+   "orig_sha256": "525b17e308b2860b0f3abaa3601d2062979d2ceec92b7b61c5005c666d685892",
+   "orig_bytes": 3349,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/regression-zero-mandatory.md",
+   "orig_sha256": "4ca7a5af9289f195fea6404aade95b2224b0a14e63296f53e649990390569e35",
+   "orig_bytes": 20094,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/relative-import-order.md",
+   "orig_sha256": "3eecda79c4ddee0fb1e9f543621455766822117dffaa7b61fd4197577ebf3818",
+   "orig_bytes": 4673,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/remediation-closure-symptom-reproduction.md",
+   "orig_sha256": "7e2009d27a63098e4e7838653be5a81e880aa2842d4838f80b1b5549a0df635c",
+   "orig_bytes": 5287,
+   "chosen": "text-BASE-TPL",
+   "chosen_same": true,
+   "methods": {
+    "text-BASE-TPL": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/request-ledger-and-subclause-mapping.md",
+   "orig_sha256": "9f4d76d82a9d976f91b37d01e1d6801b23a2b00c4f1bb16d293bc5352e630191",
+   "orig_bytes": 7717,
+   "chosen": "text-BASE-TPL",
+   "chosen_same": true,
+   "methods": {
+    "text-BASE-TPL": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/runtime-error-prevention.md",
+   "orig_sha256": "964923dff2e84afad3d7adb699f5bb7d301053b94c33f5b9b385c8d22bad22f5",
+   "orig_bytes": 4120,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/scmd-app-grant-mandatory.md",
+   "orig_sha256": "94de0d6837094407420154ecfcce175790d6aa5b4161e2c221a6732580b9ecbc",
+   "orig_bytes": 8662,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/screen-additional-skills-mandatory.md",
+   "orig_sha256": "dd6867c07fa0d2317ead55bd5d1495f53b078a8f4d3fd79cdb814b9a22729454",
+   "orig_bytes": 15572,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/screen-analysis-workbook-standard.md",
+   "orig_sha256": "7b6bfa954f58f38a906d79d25f9ecb6e69cba074d60b9ea0169aa94a1781465d",
+   "orig_bytes": 30010,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/screen-asis-pre-analysis-mandatory.md",
+   "orig_sha256": "04c53f78d9cdb9fbf9bd650e47e89bdc364ffe264b212734bae23eef1683734b",
+   "orig_bytes": 6922,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/screen-combo-validation-message-mandatory.md",
+   "orig_sha256": "a6442d13027e3c7c9a423be4175cd09d9664649faf8d09a1fa37480524c411ee",
+   "orig_bytes": 13785,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/screen-completion-gate.md",
+   "orig_sha256": "835c6d3d1f6363e200582297791dc1ff0cd92be9322c9dd461e6b82fef355b09",
+   "orig_bytes": 23090,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/screen-conventions-mandatory.md",
+   "orig_sha256": "b83415af1cc853b2aa6df0f2672897944e8626960b20c4be96c4a46917ee7cee",
+   "orig_bytes": 23384,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/screen-create-checklist.md",
+   "orig_sha256": "a2c818492e3228abfe5f9416d2d9958a1f284d73f176ed12caab4aaf45920157",
+   "orig_bytes": 5781,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/screen-entry-asis-baseline.md",
+   "orig_sha256": "0a6aa39324a0b566b16b357066ffe3339e117eb58f59a0570d8cb93a0f80ef55",
+   "orig_bytes": 3659,
+   "chosen": "text-BASE-TPL",
+   "chosen_same": true,
+   "methods": {
+    "text-BASE-TPL": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/screen-grid-edit-merge-and-meta-mandatory.md",
+   "orig_sha256": "eaea2f625e6d1a0cb7b6d264a0d88ce9266b79a3c23fbceb47b28ba92d23926a",
+   "orig_bytes": 16740,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/screen-meta-and-permissions-mandatory.md",
+   "orig_sha256": "124c87c52bd4de96014ecfad90a64b0b729e191f3dfa51a9278a2bb6cb5c7de7",
+   "orig_bytes": 16608,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/screen-modal-cascade-filter-analysis.md",
+   "orig_sha256": "66e7ba36653ebec3d27ef51550897ce435243ab8b3f4b859278cec287fe3fdd2",
+   "orig_bytes": 4896,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/screen-runtime-pitfalls-mandatory.md",
+   "orig_sha256": "fe575d49c0e2ccc64dcfd5983c0a7ec37f67d760b8b3c24a9561802d524cefe8",
+   "orig_bytes": 38156,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/screen-shell-composition-mandatory.md",
+   "orig_sha256": "752f7ea2ccc5c366708e49fb86bdcca00d4e8ad598d4d5997250a20f30bca545",
+   "orig_bytes": 30574,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/sdm-domain-development-standard.md",
+   "orig_sha256": "0b1fdf7dbfdab51251d4a4bddbce5cf7c38b02a5bbd7f798aeadd928efd1b0b7",
+   "orig_bytes": 5533,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/search-area-bulk-input-button-popup.md",
+   "orig_sha256": "cf677ed7657f6dcbe67027fc36f11fbdc2449054eaf8bfa2d98245e78cd790df",
+   "orig_bytes": 12186,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/search-area-button-position-and-toggle.md",
+   "orig_sha256": "170ba132f9ad031c82da10565c6fa1d0a8dfbd374bd6caae9935aee62f3e28e9",
+   "orig_bytes": 5327,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/search-area-extra-conditions.md",
+   "orig_sha256": "45cbf6034250cd44598d7d8295015acb0e81432e50610b8756fdcf375f18efbd",
+   "orig_bytes": 7654,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/search-button-when-no-searcharea.md",
+   "orig_sha256": "a0939ff021d42c02360392b03dae553fb3663bd4155c38ec14e2c3193e36b9db",
+   "orig_bytes": 6134,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/search-condition-asis-tobe-catalog.md",
+   "orig_sha256": "3624270fd4fd9ce070e324e7bcf8fb09cbfcfdf281b8c5c29b7e775dcec7090a",
+   "orig_bytes": 14215,
+   "chosen": "text-BASE-TPL",
+   "chosen_same": true,
+   "methods": {
+    "text-BASE-TPL": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/search-condition-datasource-asis-parity.md",
+   "orig_sha256": "5a4be4047ce09237d6b76e6a0ffb101f7db43325094645381931f0d47b4a3da3",
+   "orig_bytes": 20495,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/search-condition-height-uniformity.md",
+   "orig_sha256": "8291ba81d2d235b61ef6eac6262f87e6e5d4f6e77b8a1ff286509cd652b7ee99",
+   "orig_bytes": 8502,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/search-condition-labelless-toggle-input-column.md",
+   "orig_sha256": "b6fa169a0f3231e452eaf1a9264ccbe94df60fd77d736600dd6930c8d7a6ae9e",
+   "orig_bytes": 13350,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/sheet-columns-binding-match.md",
+   "orig_sha256": "6ddb944dfd24c6e553a69682bd4c894f902e0a32c224773961af6db148a1fca2",
+   "orig_bytes": 5187,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/sheet-columns-meta-completeness.md",
+   "orig_sha256": "e06e3f31002001ee3a75a5cadab4c2be1e9f11cca7f73ce0b3fb53d641c5ba1c",
+   "orig_bytes": 10497,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/sheet-name-asis-preserve-mandatory.md",
+   "orig_sha256": "4feb2c81182684f0cbc0d7742fd38e8cc1cc8c46893da96324189ae328afefce",
+   "orig_bytes": 4709,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/sp-body-minimal-change.md",
+   "orig_sha256": "23327b08cd3a3893392b877d3ab26d4c78799ec52330edea586e6811f6157f9b",
+   "orig_bytes": 6034,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/sp-cursor-name-response-key.md",
+   "orig_sha256": "2c31df79db9f8eb09b1a9105eaa92ef048f5f6919284b201a236933eb6d76593",
+   "orig_bytes": 5360,
+   "chosen": "text-BASE-TPL",
+   "chosen_same": true,
+   "methods": {
+    "text-BASE-TPL": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/sp-deploy-verify-target-object.md",
+   "orig_sha256": "40ec3029faae2f0be4a6bccebd026b7a0cddc5879754918c01927a6aed2235f7",
+   "orig_bytes": 4315,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/sp-dual-cursor-pattern.md",
+   "orig_sha256": "92120a233aa3ee8d8665eb044a3aa1e0f0a1c39fc94a81371a88dfe1635ca228",
+   "orig_bytes": 6883,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/sp-exception-handler-debug-friendly.md",
+   "orig_sha256": "4d9aa5f8066cc34ad8a44d9ccee4fc3a54d0df9c583047d17a3a9e948d812c6a",
+   "orig_bytes": 7196,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/sp-hang-runaway-loop-diagnosis.md",
+   "orig_sha256": "6b210438a2129aaf29e4244f64f670e4a07f041ef16c7da68a97d9ad9a8a4d1c",
+   "orig_bytes": 5559,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/sp-inline-function-gtt-mandatory.md",
+   "orig_sha256": "bd3a866559e12ccb28bac74d3761a5c1d33b8af042246150f403da1e8bf9a127",
+   "orig_bytes": 5002,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/sp-json-table-array-pattern.md",
+   "orig_sha256": "288d49b38a0c8feabcfd54630c4731d9f4c7fb90a035a7d600f8a365a1ca45b8",
+   "orig_bytes": 8436,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/sp-multiselect-filter-and-conversion-pitfalls.md",
+   "orig_sha256": "98b58de9f27fe8d54d26d46bec47d9348401c46cabcd777f6549c6c98b1d1643",
+   "orig_bytes": 5579,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/sp-no-fake-data-extraction.md",
+   "orig_sha256": "bfe68859d59e311000e16e8daf9a54d88f1ddf50a7169a4bad0c1e83598360d9",
+   "orig_bytes": 10389,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/sp-parallel-dml-txn-guard.md",
+   "orig_sha256": "1fb856078cf2553bfb25fbfa7f31c3a0e0b651499133e6ab6b098ec65d512e6d",
+   "orig_bytes": 2852,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/sp-patch-file-deploy.md",
+   "orig_sha256": "b7087d19ebb6fd5f983a9d36aea46ed68336e0ae2cace5d65a45db40c194bdbe",
+   "orig_bytes": 8557,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/sp-side-effect-test-gate.md",
+   "orig_sha256": "04485f5199e7436291dbb7dc4bc0b2c1af6665248a1bf7c492c5cacd6b550ba0",
+   "orig_bytes": 3183,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/sp-substr-zero-index-audit.md",
+   "orig_sha256": "94102c0dfe6aa6a8b16ec240e56a05116412b61534f9aac87ca2db1d3fb88d90",
+   "orig_bytes": 3107,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/sp-utl-call-stack-safety.md",
+   "orig_sha256": "ec0f1d97baeb9681e7fc4ed44916cc3ca1771a7ca43ba4c6d5ad9775ae8e0c04",
+   "orig_bytes": 4768,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/subtitle-button-actions-mandatory.md",
+   "orig_sha256": "27098f680eef807451d4d78f098ef3ee2b21a952211a68bb5a33ed79416ff8b8",
+   "orig_bytes": 18850,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/tab-driven-lazy-fetch.md",
+   "orig_sha256": "ec2e144c93e97e425e0ea0645bfcc0de5a7bd2fb2edcc2443c344a04b293265c",
+   "orig_bytes": 6908,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/titleset-cache-immunization.md",
+   "orig_sha256": "a9beb325b88a28424e748c8d6bfced6a641414a25e61de04c654ffb941ba9242",
+   "orig_bytes": 4590,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/type-check-error-patterns.md",
+   "orig_sha256": "7a9210ce059d56fe169e71d8f4ca0be083568b2c40f6ab98b4ed7f28332de42d",
+   "orig_bytes": 16070,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/ui-category-division-direct-compare.md",
+   "orig_sha256": "87e3bfe0b9a20787e900803bb0efa79b96559cf0d9d0480fd2b2ce708337f27c",
+   "orig_bytes": 3418,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/ui-category-setup-column-meta.md",
+   "orig_sha256": "e5e0ace3ec2cb15c019f2e0c4fcaa50a48fafc64331d19e5f25231f65548143a",
+   "orig_bytes": 29566,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/ui-category-setup-no-arbitrary-data.md",
+   "orig_sha256": "15d03ceb9b9b3ab0ffbcb22435d2ce57b42c5be5246d73ce1af02f5445dfd6ab",
+   "orig_bytes": 7411,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/ui-common-testitem-mapping-axis.md",
+   "orig_sha256": "aab128af03fde93afcbaa342f73ec414d6e6e8d7621553cc0bf09d22e4c23efa",
+   "orig_bytes": 9296,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/ui-dynamic-property-management.md",
+   "orig_sha256": "423e1cc8016805aa14aaff89522d0f02348af9afa511e4059ebd2e7e5d12a1ff",
+   "orig_bytes": 20264,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/ui-grid-corner-no-header.md",
+   "orig_sha256": "9d4db07479f6b4310052571c1d9a1e4edab0a7336f7d38f155d72a83dd20f1f0",
+   "orig_bytes": 3806,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/ui-layout-shell-modal-feedback-standard.md",
+   "orig_sha256": "c97d8bec1e40fe82110a0358392371fe7b3af7824c392fb68f38d4c8690599ae",
+   "orig_bytes": 10776,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/ui-mandatory-12-behaviors.md",
+   "orig_sha256": "cd1e01f4ab70ef3c8c7d7b23e5871b1cabfe726c08ebc20c9c19cb02fdb8a1ed",
+   "orig_bytes": 13897,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/ui-meta-consumption-and-crud-path-coverage.md",
+   "orig_sha256": "f89dae085420cfc55ac19fa13e60133225f02403ed904e66442ca40789a5f15d",
+   "orig_bytes": 12494,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/ui-meta-dictionary-mandatory.md",
+   "orig_sha256": "75d6be7439088117140aaf0f3b8a8e877f13f7aa2badad12c4f8e9e250e1ea3a",
+   "orig_bytes": 26562,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/ui-save-idempotent-readback.md",
+   "orig_sha256": "62c6b2f867b0caa5bcce76b9420e003afb00f6a6b310a1527b043cc9380a9d6a",
+   "orig_bytes": 6319,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/ui-selfcheck-runtime-mandatory.md",
+   "orig_sha256": "76d06db41ac2fde69e81625b5fefe169d12ee41be8a2beb100df559b688c2d85",
+   "orig_bytes": 15410,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/ui-title-icon-buttons-standard.md",
+   "orig_sha256": "7552cfd4ac658b870271272a84815753026168460ee91c374a701d3cfdb6754f",
+   "orig_bytes": 5825,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/ui-work-entry-playbook.md",
+   "orig_sha256": "e58c055ffd9c731116d874ca6b592429d1e41498d7e34ce853140d988a3cc94f",
+   "orig_bytes": 9066,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/verification-completion-honesty.md",
+   "orig_sha256": "91ffd11c9043a04acf438c8d98369f795a849525488c7e79a8586d183705833c",
+   "orig_bytes": 13935,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/verification-evidence-and-scale.md",
+   "orig_sha256": "65880f59ed6a49320009534e954c644b7a5eed8cc19ab0fd9415da5655569e5d",
+   "orig_bytes": 10605,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/wijmo-flexgrid-entry.md",
+   "orig_sha256": "e815b050b27d6334996da0f57f625c709161c8302ef4906d60bcf87a51105d82",
+   "orig_bytes": 7433,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/wijmo-insert-cell-dropdown.md",
+   "orig_sha256": "ba96c66a8168fdfa15dd65402d79f41ec74c88fb7eb3a2a5cdd78f3fa84cd525",
+   "orig_bytes": 10323,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/wijmo-merge-row-data-only.md",
+   "orig_sha256": "2c1a34de1c0ccb6a2591597296da61ca7fc7c3af058cdfec21c8805a552f9df0",
+   "orig_bytes": 10912,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "Doc/_rules_v2/hooks/wijmo-merge-sticky-content.md",
+   "orig_sha256": "8a9be412045509249cf40e73ace0e3f79f4dd70ccc2dc03c19fc8fd72a5b2492",
+   "orig_bytes": 10206,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/gen-e2e.js",
+   "orig_sha256": "0145ee1d35d4527d3ab03f9b65fe19afa2919ef866acfbb20cc23614318c274a",
+   "orig_bytes": 72600,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/asisdelete.selftest.js",
+   "orig_sha256": "45d6f4e52214c2caac7721613ccf5394cd5f62de5b2a99f777cce17a0d93bf02",
+   "orig_bytes": 5138,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/authprobe.ts",
+   "orig_sha256": "8c496a98b43d689f43b790f1988090dc41ea33669efa7fb03d4f4e1f9a25b8cb",
+   "orig_bytes": 21745,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/btnmodal.selftest.js",
+   "orig_sha256": "46ea9f50c5ea37fa2a7ecb6bba6323dbc9154518839f1f3278d105fb2929c3c1",
+   "orig_bytes": 3125,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/btnmodal.ts",
+   "orig_sha256": "47806dcc14efe5a5d8399b590e105e77b4620265242f4f0794e1e55c9d20c3b9",
+   "orig_bytes": 9956,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/btnpopup.selftest.js",
+   "orig_sha256": "bed1453b526bc59ad47829984514e635869e2b9cfbf53a9967c8df8bb3daae26",
+   "orig_bytes": 7757,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/btnpopup.ts",
+   "orig_sha256": "b5b3eca08740ba1a04ace71024c180e639b9b8feda0f2f06faaf7d523e8a1f0c",
+   "orig_bytes": 14116,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/cascade.ts",
+   "orig_sha256": "0d9a2a134aea7290f6ee8bcd9cfda5af0b7d6fe2279322a4d77408ee09ff9117",
+   "orig_bytes": 3879,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/cellclear.selftest.js",
+   "orig_sha256": "b05d5b61bf4ef8b3988f9c632a0b877cc9b4c466512dee5be74c698be62cc6c3",
+   "orig_bytes": 2935,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/cellclear.ts",
+   "orig_sha256": "1f830ca747ff06d6520145279ae14db538106165641d0829c8cd32c514667c94",
+   "orig_bytes": 3153,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/celledit.selftest.js",
+   "orig_sha256": "149a3c9bfb0a87c496963e23e8a8840d5fc132605033d8253406368e00dcddd2",
+   "orig_bytes": 2504,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/celledit.ts",
+   "orig_sha256": "e50a28be52cd4bc930a164dda6c28a5c58dd4c38571d5920e572dd2274007f7d",
+   "orig_bytes": 3704,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/cellfill.selftest.js",
+   "orig_sha256": "1d869bc49cca4cdc1b8aad2328f4fa3839ed4e08ef4e234c667b574393d39803",
+   "orig_bytes": 2020,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/cellfill.ts",
+   "orig_sha256": "1fb9ecab34c67652bdeba0f02984839f27e32a72df0604d531213746438815ad",
+   "orig_bytes": 1976,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/colsetting.selftest.js",
+   "orig_sha256": "75f0fb7c5b79cd56b9cbebfc409d73b85f0cfdd2ef0e8bbe0225795e5217e90d",
+   "orig_bytes": 3265,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/colsetting.ts",
+   "orig_sha256": "f15b3cc5ce59de0f38e7232b993f616892d9627f14d4df73b2ad66c5821deca6",
+   "orig_bytes": 5620,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/condcol.selftest.js",
+   "orig_sha256": "1b926f2090fe38683a8ea3d4974901c0107096c0876f3c77bc1f7fc9f3abf40e",
+   "orig_bytes": 2382,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/condcol.ts",
+   "orig_sha256": "4bf039a57b2aead1722a1bc6e77f28ff9b5eae32f53572c32e98f825671662dd",
+   "orig_bytes": 5603,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/condeval.selftest.js",
+   "orig_sha256": "97357caf9317c20e0cc4fe857a75459fa4cc46611e4a5110546ab5cba3c5d5ed",
+   "orig_bytes": 12909,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/condeval.ts",
+   "orig_sha256": "ece403e73b05b080aa25afabfc0580918a054d4ec2c61834c3c4741aaef3ac33",
+   "orig_bytes": 20908,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/condmemo.selftest.js",
+   "orig_sha256": "0e973e4d930d3010ed437368eedbf6e39d9122567ae9e72a652d4d1c5125aa24",
+   "orig_bytes": 6223,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/condmemo.ts",
+   "orig_sha256": "5c2047795f8b671b2691e3d5b058079b48f96fa48cbd41ecda2b631f5faedbf4",
+   "orig_bytes": 5549,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/condplan.selftest.js",
+   "orig_sha256": "1eadcaccf0cb26af2d5253441f83253d169f87a86e252bec69c5b3715d043a45",
+   "orig_bytes": 16548,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/condplan.ts",
+   "orig_sha256": "5d2b5189aadd2fac6b134b67f8f58baa573575e765d1a17acee419cc8636be43",
+   "orig_bytes": 15999,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/crud.ts",
+   "orig_sha256": "70694a4e9d611f2afe887761afa7fdecbf0bee6ff2e74b2a57d87ebb7bc6142d",
+   "orig_bytes": 66756,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/disp2.selftest.js",
+   "orig_sha256": "779a6d0ca0c64c79886f15a0b5155958a427c62eb8f5cfbfdc32fb6f8661686b",
+   "orig_bytes": 6102,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/disp2.ts",
+   "orig_sha256": "c5195fcb5360662484b9e2acc4d78aa64e56d5a94a2f8a0c855bbdc28bf98bfc",
+   "orig_bytes": 9996,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/docui.selftest.js",
+   "orig_sha256": "5f4b5550702691f890a44ec87c7fa60a537717fe23d39d6c2b9c2f65730cb719",
+   "orig_bytes": 2256,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/docui.ts",
+   "orig_sha256": "85f738c72889c9d8dfb440ec056b48c7e00c12cf219b38c2efddc342ef8d1cab",
+   "orig_bytes": 1460,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/dynperiod.selftest.js",
+   "orig_sha256": "d6b89e4bfcc8d9bd63c3e5b2b9baac68e8aacae53a6bbe94e7d4a2e6a757729d",
+   "orig_bytes": 3010,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/dynperiod.ts",
+   "orig_sha256": "52ec516bcbe4f3302358219a777c84aa386c1adb681fb39117cd8e891b310861",
+   "orig_bytes": 4288,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/excelcheck.selftest.js",
+   "orig_sha256": "e2b6003f48d110d08897f6406301c9f6d2f82fc1f26e62acd81d5699d5dd4fb0",
+   "orig_bytes": 6663,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/excelcheck.ts",
+   "orig_sha256": "8f80731006ca38fe85cc9d5442450c1e193c3c5da10a7a7ab44f0c876b03e34a",
+   "orig_bytes": 11682,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/exceldl.selftest.js",
+   "orig_sha256": "aa93308cc106f6fb3e49741719896c8f8211881bc44844a2827f431dc2eb0ab5",
+   "orig_bytes": 2186,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/exceldl.ts",
+   "orig_sha256": "f52005e2188baba4e3455e404bdd345f7b673000d32b43e4eaf3cd57f940ab5b",
+   "orig_bytes": 2550,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/extrabtn.selftest.js",
+   "orig_sha256": "40cafac6bf2f84756525c0293268649588c5bf9b867a2e7c12485c23aee78d08",
+   "orig_bytes": 2004,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/extrabtn.ts",
+   "orig_sha256": "ae98218710306a86f240511491fe033bc343ef1b3ea50c290d2a120b521dd9fb",
+   "orig_bytes": 1634,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/filterkeep.selftest.js",
+   "orig_sha256": "668644332817564e90d23ab71282a0c6da6fecb373bc90d009b70ea5b4bc9f1a",
+   "orig_bytes": 1974,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/filterkeep.ts",
+   "orig_sha256": "5bf67b1825014d3d5e1de55a15eb643c701cfa2bff825d8972e5a4d062846e8e",
+   "orig_bytes": 2033,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/formscen.ts",
+   "orig_sha256": "93e61fbad71704165fa14520df07b8c3597f6ed77d5918e9c93e19daa70108ea",
+   "orig_bytes": 46088,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/griddisp.selftest.js",
+   "orig_sha256": "58b05dfe7b0a4f7f5b85d39aeeb9c70b8402a12d67cedaadd73443bee76edf6f",
+   "orig_bytes": 8998,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/griddisp.ts",
+   "orig_sha256": "95e874a56406f1c15af8ceb646b4de3869e174cab26bf0cde495f4a00c345413",
+   "orig_bytes": 18279,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/inputcheck.selftest.js",
+   "orig_sha256": "ceb39a34b63c83015351eea7c8cd9fbb56a68d973947c5d468935da28a3d10c4",
+   "orig_bytes": 3488,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/inputcheck.ts",
+   "orig_sha256": "26d5260afc5077412602643e50d700d7be8a561e494b7c471e40ff258aaef895",
+   "orig_bytes": 5265,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/insertpre.selftest.js",
+   "orig_sha256": "d43eb59e5efb874967568a0223947454d98e039221dbf84a0d66fad79532a3e4",
+   "orig_bytes": 4027,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/insertpre.ts",
+   "orig_sha256": "5c6fb18200812e367595ca08470be95c6244b76023d276bf9518b0f133d2c3f9",
+   "orig_bytes": 19049,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/insertrowconds.selftest.js",
+   "orig_sha256": "ea257e8b6275ab3b99dad3b1a15099e97ab8c896f897e4fee19d21c0cd50e202",
+   "orig_bytes": 4546,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/labelalias.ts",
+   "orig_sha256": "941d5d8bb145fbcfba312e016ba573b77ede02f07356ffb8bcfcb4ea1d591f4e",
+   "orig_bytes": 4642,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/labeltrans.ts",
+   "orig_sha256": "a30f406545b3a88a858442761c81b9eb8f2d248cc2d7912f3e0c4fa1710857c1",
+   "orig_bytes": 2689,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/langacct.ts",
+   "orig_sha256": "b0da62d3e86c649a2367f97fab1e684e08cc18b857a64a7b0d14b47db64b5324",
+   "orig_bytes": 10560,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/langlock.selftest.js",
+   "orig_sha256": "570da0363c353bb1440e734e28a3da544d35645e1e4ca8823b6396d8c80a4e55",
+   "orig_bytes": 3583,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/langlock.ts",
+   "orig_sha256": "81965f6a6b12a8c34d989d5a174964d0adeaf786ab45f7a0b3e47573f1126bf3",
+   "orig_bytes": 8224,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/layout2.selftest.js",
+   "orig_sha256": "2d622720f1f2e9e73d6b801ac066b701801ff09b6032d8fe251411118fbeec1b",
+   "orig_bytes": 4470,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/layout2.ts",
+   "orig_sha256": "c7ce3cc55e9bbd64d206ceb1346680caccbc558f298301dc7501fed90ffab85c",
+   "orig_bytes": 8469,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/lookupguard.selftest.js",
+   "orig_sha256": "bf7a2dc1d81b57bea3587f2a4ee15af177865efd73f0f1983fff38e774727205",
+   "orig_bytes": 3815,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/lookupguard.ts",
+   "orig_sha256": "d6523b085911759be5aaf04bdab744e7048f865d1903c1b757778911586ccda7",
+   "orig_bytes": 6077,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/m1upload.selftest.js",
+   "orig_sha256": "e63171ec39a27f40464238719f3ca488e3030cae963ddc32d5308f9e98acdcff",
+   "orig_bytes": 7646,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/m1upload.ts",
+   "orig_sha256": "1bbed3e5e63edfef7a97c8d559785e300b50b9830b9e11ed4e0d02de8873c625",
+   "orig_bytes": 19087,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/mergecheck.selftest.js",
+   "orig_sha256": "7b4670ee1e0c710db4e407353fc468578ef1b6cce65327d316ff7bab6d02e159",
+   "orig_bytes": 4677,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/mergecheck.ts",
+   "orig_sha256": "47f8563f4005de1cf0de39d53d12c03c793154c87a77e82a9b9ceab917ed1b79",
+   "orig_bytes": 8084,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/multisel.selftest.js",
+   "orig_sha256": "d4929ee73cb6aa321a6f69d51f73b340b5f094ffbf320b8ff72d17aa74f67441",
+   "orig_bytes": 2549,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/multisel.ts",
+   "orig_sha256": "84aac1cf8af36a27959639ed255afc5c73ebb84cec36512ecfdf3ee1d4243bac",
+   "orig_bytes": 5373,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/mutate.ts",
+   "orig_sha256": "9e2648e31357496d3bb05b393ba06d176ef66b7bf44da78cc32a4b20bb6d377c",
+   "orig_bytes": 12457,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/newrow.selftest.js",
+   "orig_sha256": "cbb26a32c215a7c5ed879e52f9373b4162981a5e13dd57d97f7a93cd3f77ed0d",
+   "orig_bytes": 3325,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/newrow.ts",
+   "orig_sha256": "c60dc28e479b8698c274e493a84c092df7e8dc1a8c01f21d881d70f1131bb5ba",
+   "orig_bytes": 10627,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/nscm.required.selftest.js",
+   "orig_sha256": "2ffc076b222e5478b6c91e0c07010c056153bc3d0b91d9b07c7c8387fb3f6cf0",
+   "orig_bytes": 2297,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/nscm.ts",
+   "orig_sha256": "fcd4b6d2b7375d7d28c7b5eaf753aebd691ea67a4aec32978f5335487c5f4e7f",
+   "orig_bytes": 114353,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/numguard.selftest.js",
+   "orig_sha256": "03f646179de7680b6947db2d0c8a8026876900f34dc3939bee78db561b8a0ded",
+   "orig_bytes": 4795,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/numguard.ts",
+   "orig_sha256": "f5f5f72eb52c57d05fe54bd8ac1602a0697a8f9641e8b6bd6574dce6c24030b1",
+   "orig_bytes": 8084,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/pagereg.selftest.js",
+   "orig_sha256": "789ef81c0e0394ef0a3030f3b97b0ccda72bc89ef91b28a16516e1b2d32bf1f3",
+   "orig_bytes": 12111,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/pagereg.ts",
+   "orig_sha256": "5b1ea5134fcef5c9c26de5085cb4a467449970867ce58f4c76e89932a0048868",
+   "orig_bytes": 9535,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/periodasis.selftest.js",
+   "orig_sha256": "75a12e76a140876be8312fcbf110a945cbfc32d5e76e7e67b6d54d7392b4d58b",
+   "orig_bytes": 2279,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/periodasis.ts",
+   "orig_sha256": "cba818b7a767d2217426743e5b92a863760d54fc120a808cf0df61e7de764f13",
+   "orig_bytes": 2733,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/popk3.selftest.js",
+   "orig_sha256": "8b30c1095df06934641c415fca5b4472c134b889576796d36c486407e3e44bba",
+   "orig_bytes": 8769,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/popk3.ts",
+   "orig_sha256": "c126acbd570b80b5656fae1dc528f53cd1e4ad16b4847182252f7a2de932c761",
+   "orig_bytes": 9019,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/popk3run.ts",
+   "orig_sha256": "595414f5a964af74377ae76ea1f29eefdc30e5be3f5b553ee3c904a9d7f6e6df",
+   "orig_bytes": 32531,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/popupprobe.ts",
+   "orig_sha256": "2f9d8a95def0cd6c108ebde335660a001a3501af304e5e7ec15954548c05a58f",
+   "orig_bytes": 51826,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/precond.ts",
+   "orig_sha256": "61f32357449e5593b8bdb70e51b8ee6bc2ce6b945567362bb4c14cc2c9140921",
+   "orig_bytes": 3195,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/prereq.ts",
+   "orig_sha256": "34da1e41cee8e5db0b8459bac933f5dd7bc7f9f3174105c99be3c2fd4dfbcece",
+   "orig_bytes": 3750,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/probe.ts",
+   "orig_sha256": "dfb74b6f336553f8832ef3cb54f816b15b521b4eb84d00dd82f92c7b0356af21",
+   "orig_bytes": 56707,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/rowlink.selftest.js",
+   "orig_sha256": "0b437cfee0abd352955989ffe0e6cbe238d3d7a9cba8cea8b656bcf7cc716ee3",
+   "orig_bytes": 2397,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/rowlink.ts",
+   "orig_sha256": "250576a09cee70514b4a9d7e59c7c71fbe7f30cfcfe2c6faca69789710b3635e",
+   "orig_bytes": 10589,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/rowlink.u4.selftest.js",
+   "orig_sha256": "89e84f160a3b05af45299555f98ea364ff58c70ec05cdf1a0ebc5802522ae8f6",
+   "orig_bytes": 4361,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/rowlink.u5.selftest.js",
+   "orig_sha256": "35393613d2452c1cbf8ef9d3d1838beaf326b84982d8c5f381dbcc2ef00eecba",
+   "orig_bytes": 6349,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/rowstate.selftest.js",
+   "orig_sha256": "0f17c914538b379001203168d51924e169e89903e6dc7782442e3b453d01db4e",
+   "orig_bytes": 5255,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/rowstate.ts",
+   "orig_sha256": "494a1c068a6aef65286f6f938b93ca5f9d9290873abc8a785669118b237a501c",
+   "orig_bytes": 13527,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/savecheck.selftest.js",
+   "orig_sha256": "ade3adf41b33626042308059aaec2cb346fef9b3b7de4d743030e7500d9438bf",
+   "orig_bytes": 5424,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/savecheck.ts",
+   "orig_sha256": "f77c3ff28d0b570a960cfabfca5b3f66461c03f475776a6e8194264c1b2c817f",
+   "orig_bytes": 12287,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/saveerr.selftest.js",
+   "orig_sha256": "13f734664e98db1caf5dd73d36a1f6c08f75d1baffb50f006a5e84f2e6efc094",
+   "orig_bytes": 12108,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/saveerr.ts",
+   "orig_sha256": "97cfe1d1a9923e76a93aa792a262f2f9deb37deb6646fcd33f8522c0cb647f95",
+   "orig_bytes": 21391,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/savehist.selftest.js",
+   "orig_sha256": "79c6a2538af90aebc178d431118f3de897f655d204fd38968634500235441ff8",
+   "orig_bytes": 3554,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/savepath.selftest.js",
+   "orig_sha256": "ae4a0f6c5e84d811bc9236570240e8904987d52ac5fe603b3687482f86f09c30",
+   "orig_bytes": 3643,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/savepath.ts",
+   "orig_sha256": "48642284a9cce947f1230465204b8c6ede29e9c399e98c3ca2cf775038accb74",
+   "orig_bytes": 4058,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/saveprobe.ts",
+   "orig_sha256": "298744685d8d2162c6b418a82e3a4f365fe6123151f1f266e2d78b654b16b7ff",
+   "orig_bytes": 47990,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/scenario.selftest.js",
+   "orig_sha256": "1394612e9a4ede783b9894e13f559544a00bd76c0304e10618e4e02f5ff5cd32",
+   "orig_bytes": 7751,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/scenario.ts",
+   "orig_sha256": "15fcb02c77ec9b62f9465d66468422b5a6b9f344a8016f32c0bdc929a49fd024",
+   "orig_bytes": 27124,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/share5xx.selftest.js",
+   "orig_sha256": "572a1887bd455a3ac3172cbf317cc522ab5aec3b3abe951dabda5dcd6cf011bd",
+   "orig_bytes": 3635,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/share5xx.ts",
+   "orig_sha256": "2292f92f19fed03160932e7470fab6bcf64567058c6a648e6318b3d21d4005f4",
+   "orig_bytes": 1892,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/sheetid.ts",
+   "orig_sha256": "f3b313f7af78a0da2a38dff55a00b6e796ea8cbe736aea229ab92583f5438eae",
+   "orig_bytes": 5027,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/shellcheck.selftest.js",
+   "orig_sha256": "bd1292df21310a757a2c65234fb467bba16b5293bfb9517be9bc227e86cf943b",
+   "orig_bytes": 4371,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/shellcheck.ts",
+   "orig_sha256": "fdb5fbd046c2357348e5c3b8d3f1f3d1422365239997f1b9d3b2c6f47cd82c25",
+   "orig_bytes": 8326,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/smoke-extra.ts",
+   "orig_sha256": "a6466eaf306043c0675f396a450a60c33fbbd2736aa39bdffe7810eb4c83c83c",
+   "orig_bytes": 138661,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/snap.selftest.js",
+   "orig_sha256": "536a3de34db7d2108bb1511b177173880a4e62d7fff2a93be5a31e4491a06710",
+   "orig_bytes": 3094,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/snap.ts",
+   "orig_sha256": "c759b222eaf2041117e3d5e60f26fc0f15c050c89fadf11210248f28caf044d5",
+   "orig_bytes": 15039,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/sumcheck.selftest.js",
+   "orig_sha256": "056c38f0c44331194d12726710222aead69c3373d6756620b9a3beb7cf193712",
+   "orig_bytes": 1764,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/sumcheck.ts",
+   "orig_sha256": "32d807bf9694a7f1cecb350398abf6f240c4f2fab6f64cef5202f7f0a4aabecc",
+   "orig_bytes": 1172,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/viewcheck.selftest.js",
+   "orig_sha256": "cba27263a9d5a1a6eef589de579d220827a1a77379dc639e469c1a3d7cc46b20",
+   "orig_bytes": 3227,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/viewcheck.ts",
+   "orig_sha256": "b5912f049ee2024b1e6cac868da2b8525421e83a528e3245e2e6033c7695eee9",
+   "orig_bytes": 5008,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/E2E/lib/writeguard.ts",
+   "orig_sha256": "1de95103661cd13f3bb88dd9c1234b1388a53a4f9b3473c5f4f4283ab2ca59e5",
+   "orig_bytes": 6264,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/INDEX.md",
+   "orig_sha256": "0566f2f8b37995cb70f32cf0664dc89dd1cde57cfbda464cc9884eb6cef1e462",
+   "orig_bytes": 2523,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/control-FpSpread.md",
+   "orig_sha256": "dcd490137d76f235db059090b76a8223ccd8eda8f6955a395fcda08efc381e9f",
+   "orig_bytes": 3691,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/control-LayoutControlGroup.md",
+   "orig_sha256": "309f3279611bbab74f462ea21e330ce3ccba207978f7bfa3d8aa765fc5cfceff",
+   "orig_bytes": 4324,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/control-LayoutControlItem.md",
+   "orig_sha256": "15f5f18fa5c0e3917f7e82c273c96a5dbe725d9028a14c33e680d473b5e9b4de",
+   "orig_bytes": 3921,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/control-RadioGroup.md",
+   "orig_sha256": "c8248187e1a4ce55852176e4b26d2ed3c213c473d6f7804600c4895c9e0c54d9",
+   "orig_bytes": 3695,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/control-SheetView.md",
+   "orig_sha256": "6009eeaf3c9356b43224efe682751f8b97e598bc6b9d65add714e83580ee67ed",
+   "orig_bytes": 5502,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/control-SimpleButton.md",
+   "orig_sha256": "94774269f4cc1d81a1ff76aa47095cbd0f944194cc2616b911abe2d5f7123445",
+   "orig_bytes": 1704,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/control-SplitContainer.md",
+   "orig_sha256": "fea8fb3c292ce7f57fdd57ef0876df2aff430d1e0a669c1c79dab42466ad0911",
+   "orig_bytes": 2151,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/control-TextBox.md",
+   "orig_sha256": "e818dd17f3358873fa8da0ace93422872a907bde849aabb65fe1a8c86fd4b4e2",
+   "orig_bytes": 4203,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/control-TextEdit.md",
+   "orig_sha256": "4d4c74e427ef6a0ca9ef3e3d1b4e73909f25a3df241793737d0c1becc28a97dc",
+   "orig_bytes": 1329,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/control-UsrButton.md",
+   "orig_sha256": "eb22333f543788dd7f5d9ceb16ec3fc802d5419a3d95e46202fe1123e0f73f55",
+   "orig_bytes": 3867,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/control-UsrCheckBox.md",
+   "orig_sha256": "639ca5f2c56e109a6432ee8493f6236553dc8bea2e5191fb6771dfb24462e6fd",
+   "orig_bytes": 4348,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/control-UsrCheckedList.md",
+   "orig_sha256": "61412065fed64d21f64528af12cce3d819716a5e6f2b52943b2f66ca7db3ad59",
+   "orig_bytes": 4131,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/control-UsrCheckedList2.md",
+   "orig_sha256": "48d94c929b473ae69138857c90586002797913f51e6454a05233c7b912aa4c52",
+   "orig_bytes": 2924,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/control-UsrCombo.md",
+   "orig_sha256": "ff84f20e47f6491b00cd43344099b957d36a7728b4c854ae80c122177f7c0e18",
+   "orig_bytes": 4158,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/control-UsrConditionPanel.md",
+   "orig_sha256": "d5d68e8c41ede263eb2e84b7a8d5f9b13921de0f6e215c1b730ad6a722841459",
+   "orig_bytes": 5086,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/control-UsrDateRangePicker.md",
+   "orig_sha256": "06422f74bfab026a6a29d34c0ea5648e13cd26f6425f2b0148f08a58d7ffe8c4",
+   "orig_bytes": 4272,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/control-UsrDateRangePicker3.md",
+   "orig_sha256": "02502776c9eb31e0847e633624d2b80d577d5d11421c1416a3149521e217ec6d",
+   "orig_bytes": 3901,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/control-UsrLayoutControl.md",
+   "orig_sha256": "d8bc653d93fb6be2a4467afcf70dd3514d66bd432b30ae005736ee4178e2e48b",
+   "orig_bytes": 5970,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/control-UsrMultiLineEditor.md",
+   "orig_sha256": "e24493ee9b8588c8073db8d8d907c653dc9cf6e6a6094d43dcc70aea3ced1c52",
+   "orig_bytes": 3733,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/control-UsrRadio.md",
+   "orig_sha256": "1d062c3bc45590bacd720b91d3e598869ce6e95a9001eb1919de3cc2ab90e606",
+   "orig_bytes": 1332,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/event-ActiveSheetChanged.md",
+   "orig_sha256": "39a1631c0bb4a3c7c6b1419b5c39a87f995770f254c2177c55764d7b11d809f3",
+   "orig_bytes": 1856,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/event-CellChanged.md",
+   "orig_sha256": "813427ac24932ae250f70bd8c3bf36f3f89896e98f35e21e0b98068ab512d6be",
+   "orig_bytes": 2497,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/event-CellClick.md",
+   "orig_sha256": "cffaff64f7aa79d1184fbfcc868916a5781c181122de32480f3db77326d1b86f",
+   "orig_bytes": 4249,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/event-CellDoubleClick.md",
+   "orig_sha256": "72adc88521d908a2a92c0b964c29e7b28cedab306e0b29a34a0dd00d33d26700",
+   "orig_bytes": 4638,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/event-Change.md",
+   "orig_sha256": "f2a434bfd068abc7e0535651ae431eaaec53c1572823d0f1501327988c387e4d",
+   "orig_bytes": 1277,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/event-Changed.md",
+   "orig_sha256": "4ecd31fcee3744ab3812080b8958a543cde3d12182ecd928310df139d2c90011",
+   "orig_bytes": 4869,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/event-CheckedChanged.md",
+   "orig_sha256": "d22bfab4fab3332f3bb77f281b506d1e6c24aa29f733c6428d410e6e09d0a7a8",
+   "orig_bytes": 4557,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/event-Click.md",
+   "orig_sha256": "ccb776be42f7269d2d865f9cd65eb7337067dafa85f83894fb7396a789965853",
+   "orig_bytes": 3867,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/event-ClipboardPasted.md",
+   "orig_sha256": "7a3f89ba8275cc43f37ca82c43b067ff7725d2616c59d52a0af4b32c69480fca",
+   "orig_bytes": 5213,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/event-ComboSelChange.md",
+   "orig_sha256": "c767841d8d24d49a8bfac143b3149bdae2971dab0169aab208401d1cb02e11e5",
+   "orig_bytes": 5208,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/event-EditChange.md",
+   "orig_sha256": "74fd55c1281bf9c35a86a80f63123e69f3767bb9fcdaddcad4d7042d829df40d",
+   "orig_bytes": 3928,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/event-KeyDown.md",
+   "orig_sha256": "8eddb13e688b6847acd6056e852c60bba3119d79f6119e6517831b4a22701994",
+   "orig_bytes": 1844,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/event-KeyPress.md",
+   "orig_sha256": "3fc90145f42937c8a1888092c06e35f45ca0172e455c8c127df7cdd52a8e9b71",
+   "orig_bytes": 3373,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/event-KeyUp.md",
+   "orig_sha256": "5603a65665cf69a05a87eefc2e066ac4ba91c252a272d371534ccf3d8e6af079",
+   "orig_bytes": 1500,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/event-SelectedIndexChanged.md",
+   "orig_sha256": "f3113b0afb3530c50a03c60ccd27c562f3af5c3646e0f64be3149e7e5c4c58d9",
+   "orig_bytes": 4002,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/event-SheetTabClick.md",
+   "orig_sha256": "269b33c97769b980f1ab48a29ad5fa38a39feb81113550e44b3d822b66d9bb66",
+   "orig_bytes": 3125,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/event-TopChange.md",
+   "orig_sha256": "cb4699f3ceed264f7fff7983b2a9b5147809a66d29d5fa3808a3f696310d9f33",
+   "orig_bytes": 3093,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/examples/event-ValueChanged.md",
+   "orig_sha256": "9e11bc73f3eebd86c0665b39f07b2be949c20acabf8051b6788524529f717c52",
+   "orig_bytes": 1795,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/new_screen.md",
+   "orig_sha256": "6b0f18318d8d0ffd5d99aa94c71b4e48e9c50681704bd232f43292a9d8f84e8f",
+   "orig_bytes": 13566,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/port_pkg.md",
+   "orig_sha256": "30c92796b710b7bdc4532fe3610cec1c4f29acbff0f5b96454f0d8a4990ad3bf",
+   "orig_bytes": 7818,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/vmo_work_asislive.md",
+   "orig_sha256": "d31a3a34c5e19c6a0eba2389e828ba54fa851ff1917da666b105cb9c7da83266",
+   "orig_bytes": 4407,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/vmo_work_chkspeed.md",
+   "orig_sha256": "953a925d4ae9fced849622e5fbbef59f00b091f46d0813fc8ff4a3ee91e7a1c4",
+   "orig_bytes": 3320,
+   "chosen": "text-BASE-TPL",
+   "chosen_same": true,
+   "methods": {
+    "text-BASE-TPL": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/vmo_work_discover.md",
+   "orig_sha256": "6dec8a9c4b44415150bef96c95c767247782d34612c63be27359bf760c247446",
+   "orig_bytes": 4424,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/vmo_work_facts.md",
+   "orig_sha256": "68043532bef3b57b299347398dcab2873c3c566e91f087bef4f46bebeceafc45",
+   "orig_bytes": 6279,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/vmo_work_formscen.md",
+   "orig_sha256": "377ea0de168fa4efe5da59b79bb2777ca4135fa01933d4cb1b1fdb6851407680",
+   "orig_bytes": 3697,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/vmo_work_gencand.md",
+   "orig_sha256": "2a7c67108785bdee6312b313d4c21839240ecd1a69cd063f80088814c9a13234",
+   "orig_bytes": 4370,
+   "chosen": "text-BASE-TPL",
+   "chosen_same": true,
+   "methods": {
+    "text-BASE-TPL": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/vmo_work_lockfacts.md",
+   "orig_sha256": "634716d80b51567745c9780c6bd8713d882fc542c66873208d0975fcf5cb5057",
+   "orig_bytes": 6358,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/prompts/vmo_work_toolhealth.md",
+   "orig_sha256": "830ea5d25851a2ba3ac95667d34d1f59321435926055358873d2b5096159fca1",
+   "orig_bytes": 3826,
+   "chosen": "text-BASE-TPL",
+   "chosen_same": true,
+   "methods": {
+    "text-BASE-TPL": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/_candidates.csv",
+   "orig_sha256": "87914059b510e0afdd823c9467bb7fa5173fbfe27e0a4a11416942346290d136",
+   "orig_bytes": 10099,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/_candidates.md",
+   "orig_sha256": "c5a9dfb4b69167c2c8d30584c448e06dddaa8571e900e55286edeefed31eaade",
+   "orig_bytes": 5887,
+   "chosen": "text-BASE-TPL",
+   "chosen_same": true,
+   "methods": {
+    "text-BASE-TPL": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/_snapshot.json",
+   "orig_sha256": "b791309a7d1f8e8ef63588e5534e911ec505d83ec9350e120590e9065da29909",
+   "orig_bytes": 352377,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/ai_points.csv",
+   "orig_sha256": "c55a27c685a13de54294786a70d39d0a5959791e9e3d9d9672fca1a8cc57f720",
+   "orig_bytes": 4481,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/allowed_gaps.csv",
+   "orig_sha256": "96ad0bdf8c28f3b621c76d0017333c9a0c9fb58a1a36316e489d7ce0f6219f6b",
+   "orig_bytes": 3068,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/allowed_gaps.mined.csv",
+   "orig_sha256": "01d741890dd1e90f845e392831b4a5050047d990e1a70369e21bbba6283bd5a7",
+   "orig_bytes": 20955,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/app_level_scope.csv",
+   "orig_sha256": "842a71214852994135b66fa1eaa02d8e52807eac09a1c696c332cf02c4b04760",
+   "orig_bytes": 312,
+   "chosen": "text-BASE-TPL",
+   "chosen_same": true,
+   "methods": {
+    "text-BASE-TPL": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/check_maturity.csv",
+   "orig_sha256": "588521b851df44cb83db9ac3f76a3cd346f5f578ac3cb34760e9a38c43ca4dd9",
+   "orig_bytes": 3387,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/checker_scan_fixed.csv",
+   "orig_sha256": "1b093f9a1cefe69a20fcb1f3b76d0deb06dad59e3ff7402bad2467074adb6a56",
+   "orig_bytes": 4611,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/checker_scan_ignore.csv",
+   "orig_sha256": "8a2276a75374a3c440f5c71eea440bd29ecbe9cac99e354a2aa06eeae7b4b1b5",
+   "orig_bytes": 664,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/col_alias.csv",
+   "orig_sha256": "9b2d079bf82643300fd0dd58c309fe83c0cc67d3a50fc2e3fe819677c3673b91",
+   "orig_bytes": 355,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/common_contract.csv",
+   "orig_sha256": "bd82864b2cccb861be1462918864d6345af1f4bec59603cd34843c5ec500f09b",
+   "orig_bytes": 3404,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/confirmed_requirements.csv",
+   "orig_sha256": "909ad7c3ab79f5bef76779b1fef64f7c2510222e2ed5f98e02e4ec21ab399b16",
+   "orig_bytes": 50349,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/design_decisions.csv",
+   "orig_sha256": "1f4345b02b3344bc265df7ad68278b9793856fd4737b820cf3cf83a19fb7af0a",
+   "orig_bytes": 190197,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/diff_rule_map.csv",
+   "orig_sha256": "d6af9cca49d92043272ad30be17a18f2868adf4ff6f33f4e1c405d3eda60ad0b",
+   "orig_bytes": 2406,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/edit_meta_rule.csv",
+   "orig_sha256": "e60035ca1caae96cdcc872578805e50c99c8f1ac69177b1fcba90006a8d761ea",
+   "orig_bytes": 426,
+   "chosen": "text-BASE-TPL",
+   "chosen_same": true,
+   "methods": {
+    "text-BASE-TPL": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/expected_source_rank.csv",
+   "orig_sha256": "22b51e8e23c0c4ce8a902b0926ef14e24b5ddd1164848706e4550a3062d05570",
+   "orig_bytes": 811,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/facts_scan_ignore.csv",
+   "orig_sha256": "d1010730fcf15294cf960a0f2e8c06620579350f63e7fc1d25a8087a90f061a9",
+   "orig_bytes": 4355,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/fix_recipes.csv",
+   "orig_sha256": "5904e51506ab245ed6899a7e20ff9a152ffc8174c62e9b736f3c88b1e6274913",
+   "orig_bytes": 7949,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/forbidden.csv",
+   "orig_sha256": "493943f75d5caab3d5e2be878f2b8aac95abe8b6ffdfb239227eac148a858caf",
+   "orig_bytes": 1731,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/form_scen_scope.csv",
+   "orig_sha256": "e6ea553b91c64222b9d72fbb652e58f0db136f5f182fe8a23927efa819c4e7a9",
+   "orig_bytes": 5959,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/gen_candidate_ignore.csv",
+   "orig_sha256": "5d3c809934e95c6efd2aaeb1ae3db9b8d8504adff597d70c3d007199b23415b9",
+   "orig_bytes": 365,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/improve_discover_ignore.csv",
+   "orig_sha256": "a8c38ddc7b92a7284763a286ef51145cbcb14d9f9c697a4e72d509114c5cdd66",
+   "orig_bytes": 3104,
+   "chosen": "text-BASE-TPL",
+   "chosen_same": true,
+   "methods": {
+    "text-BASE-TPL": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/key_map.csv",
+   "orig_sha256": "105a59ae6f21697feb685b33080270af80de9bb8a230684db690e013eff3b2a6",
+   "orig_bytes": 283,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/label_alias.csv",
+   "orig_sha256": "3ec4d286cd3903451c21219641f7efa95618601a7f74a36599b9c265e0a27a13",
+   "orig_bytes": 666,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/lbl_codes.csv",
+   "orig_sha256": "dc33fa286dad52be863db9947026261fb8efa779f96284900c3ca65d8129609e",
+   "orig_bytes": 17025,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/lockfacts_scan_ignore.csv",
+   "orig_sha256": "b9df71dd3a25a207ddc2816db388774c402576fa5f0b82621869f042b0accb61",
+   "orig_bytes": 14487,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/map_button.csv",
+   "orig_sha256": "e153bc6818f2627a00e141afaa550840e962611e521e8b8add394de053fb6bef",
+   "orig_bytes": 1268,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/map_control.csv",
+   "orig_sha256": "a077e1bc9b168b0de4d5275090d3c36a1fae56995b82d67900b3b84fe924de49",
+   "orig_bytes": 5179,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/map_control.mined.csv",
+   "orig_sha256": "7350d0dab437be3e0641b4916cd88315500d320e02a0030f3f89a817eb2469d9",
+   "orig_bytes": 8539,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/map_domain.csv",
+   "orig_sha256": "26daad704c1b4adab56530a295bbb5a657944a68083a8ab5f2e25f49f976a779",
+   "orig_bytes": 283,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/map_event.csv",
+   "orig_sha256": "1059ee5d6bdd6ce720283cb864e993b285817136c087348aa679dac03eae6346",
+   "orig_bytes": 3883,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/map_event.mined.csv",
+   "orig_sha256": "283fc941427b889f537c03efe5a6d141113c836ee91474be2f9852d320efa7de",
+   "orig_bytes": 4772,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/map_field.csv",
+   "orig_sha256": "93f003a888000211224131dcb1cdf00f2389942be4b28027014ffb15aba910bd",
+   "orig_bytes": 2909,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/map_screen.csv",
+   "orig_sha256": "c26b234bf2109ffbb28c41ce7665e7d487d58b81cf38bc4b5e4463e99db6ca54",
+   "orig_bytes": 2258,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/norm_rules.csv",
+   "orig_sha256": "243a498877de302be4ee8675791c9724252341266f8df46aa155ee7013e490ad",
+   "orig_bytes": 1594,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/pairs.csv",
+   "orig_sha256": "434291db1307aace780b53bbb19c44157449ede3a12a70ce6bb08af4b05e8450",
+   "orig_bytes": 6351,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/param_map.csv",
+   "orig_sha256": "c9e6f598afcdb77fcbeb63e82497f7f58cd805011de880182eea159e8469b01f",
+   "orig_bytes": 359800,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/rule_applicability.csv",
+   "orig_sha256": "e654c691d7e2215e866c2c33abd340bda1089dc83a3abec8fba11e3c879068d0",
+   "orig_bytes": 8868,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/search_cond.csv",
+   "orig_sha256": "4865746443421f47a4f13f555a9e55544fb3dd53486d8287da391fc0511f0287",
+   "orig_bytes": 311532,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/sp_pair.csv",
+   "orig_sha256": "d6b4cd0f86ca77503d4fb3e48db66baef30c69f847d2921c992363970cc6839d",
+   "orig_bytes": 50833,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/sp_replaced.csv",
+   "orig_sha256": "c5db4da8153bc4892f0d74cd0f4de0c7fe21ac0b61eb98310b5eb49f41b3b33f",
+   "orig_bytes": 409,
+   "chosen": "text-BASE-TPL",
+   "chosen_same": true,
+   "methods": {
+    "text-BASE-TPL": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/tobe_catalog.csv",
+   "orig_sha256": "a74c7b3dc59b0a72dc43185f3b6fa888855cb7268c093423e362627eb9a97f26",
+   "orig_bytes": 38906,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/tobe_rule_kind.csv",
+   "orig_sha256": "6a29485d939bd8a1e4e396e9e3ac3e157f61a6468bae4a71921238e713cd3b2e",
+   "orig_bytes": 13194,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/tobe_rule_registry.csv",
+   "orig_sha256": "88f5de2a9c036b12ab162cb9d6c0cc9c824986fa02faf50ba23b6ef53b7960bb",
+   "orig_bytes": 193080,
+   "chosen": "rows",
+   "chosen_same": true,
+   "methods": {
+    "rows": true,
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/tobe_rules.md",
+   "orig_sha256": "fca37d2833377f8f4ba01cef57719dc6caa7262770358e663a3708b092ad891c",
+   "orig_bytes": 4642,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/toolhealth_rc.csv",
+   "orig_sha256": "36a0b7e8fd53e1ab6f4e4b9bb4a4a48adfaf067f2d390061a9df62a4bc2fce62",
+   "orig_bytes": 1181,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/ui_design_split.csv",
+   "orig_sha256": "e0535db8810e3151bdbc30b5cdf2240be29052d5a7d154e60258cc6813606fdc",
+   "orig_bytes": 714,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/vmo_generators.csv",
+   "orig_sha256": "313b323fafecf8cc1778bc941575468bd94671e637f315074ca772b4d132c51f",
+   "orig_bytes": 223,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/vmo_work_areas.csv",
+   "orig_sha256": "26b8483b4668f958579c2cbf45ca1d9152705cd19042d0b833a04928b8f4acc0",
+   "orig_bytes": 8713,
+   "chosen": "text-BASE-TPL",
+   "chosen_same": true,
+   "methods": {
+    "text-BASE-TPL": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/rules/vmw_screen_rules.csv",
+   "orig_sha256": "d0def461542e95b9518d244076f1e9adfd7573a69db3e37a769dc7b0c9460703",
+   "orig_bytes": 1074,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/_tmp_new_sort.py",
+   "orig_sha256": "700655a31f8796cf27386af22326cccaae1e577f6bc5102109df6d62df1bfebc",
+   "orig_bytes": 10860,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/a1_live.py",
+   "orig_sha256": "e6a27e4af192b3a03315815f032e9604b885e3eb10cb8de1f7092ade3c8aba6f",
+   "orig_bytes": 24471,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/active_policy.py",
+   "orig_sha256": "ff5ae652c17ea5bc1c2f438ec19a0295ac9fc31914bc6e13a64191baec8984d2",
+   "orig_bytes": 3536,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/ai_usage.py",
+   "orig_sha256": "fc9c79eacdcac09e363428fc4ab56dbb8d1733c1afb9b434c9140ef2d5ea6b4c",
+   "orig_bytes": 7357,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/align_check.py",
+   "orig_sha256": "8532a327a19cfbf731eb7b0df1e0735afa5d961e87ed8b169405908eb9cb6add",
+   "orig_bytes": 10290,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/all_cols_check.py",
+   "orig_sha256": "4b1185f5d58aa099db1f2873732699145185b5565e42d47f83f16bb51286a361",
+   "orig_bytes": 16548,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/applicability.py",
+   "orig_sha256": "2a72f44656a5f21fbded7a559ee14182c2d3e0511ec0ddaa16dc37a9be1fe38c",
+   "orig_bytes": 10727,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/asis_delete.py",
+   "orig_sha256": "1a5c26827d51d705e1dea115b0aed63f0557052b0cd03f5969455bd3fbbae02d",
+   "orig_bytes": 4155,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/asis_fp.py",
+   "orig_sha256": "efd6b125493da8d875ccc6b96ed2400188f4c292e4822a5ac0b951eaef78efbd",
+   "orig_bytes": 7135,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/asis_layout.py",
+   "orig_sha256": "2ae542a8c8f920290481359fdd3d5cf5e7d0d312e6a671d7d14fbe0a95022aa6",
+   "orig_bytes": 8007,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/asis_live.py",
+   "orig_sha256": "2976b3be2bb07a795fb87b6631d54a6c84248896f3acb8c7fbafc4e7167d8cdb",
+   "orig_bytes": 9667,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/asis_live_auto.py",
+   "orig_sha256": "a7f4f26d0eafeeba43bd7999af3193932747f00e2ee6ece9febe84cb3050e2b2",
+   "orig_bytes": 17994,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/asis_live_doc.py",
+   "orig_sha256": "93ad5ab58864014796e9ea502ba96b3ea11a0258d2b313ecf0c235680dcffb98",
+   "orig_bytes": 9739,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/asis_live_ingest.py",
+   "orig_sha256": "6a3614d51a95d797603e2ecc8c5a76eca58375a0773c2057ffc61cff46537af7",
+   "orig_bytes": 14947,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/asis_live_rows.py",
+   "orig_sha256": "7f37445a33f554d05084ad91a9c1b72cc800b004303037401c24c5230caeb70c",
+   "orig_bytes": 16355,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/asis_sem.py",
+   "orig_sha256": "80771defeedbf8a46eb45b3972ff249892ffb384efe6778055b5b7111c2571c1",
+   "orig_bytes": 13371,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/asis_sp_src.py",
+   "orig_sha256": "2079eb3b0353d48012e25518888f2a2b7359e4fca6ba4d5d19821985885d1a55",
+   "orig_bytes": 6501,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/asis_variant.py",
+   "orig_sha256": "89b1de23648bf36e07cb4b97bc4f98e1800d7dcb244a2ccdfa2e13498e3fd81e",
+   "orig_bytes": 2983,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/asislive_scan.py",
+   "orig_sha256": "8c4b32e2d302cf28687d5f1184289403845d8cb4f522c5944b7f05cc819a508f",
+   "orig_bytes": 23077,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/b7_check.py",
+   "orig_sha256": "b827ddcb52e3c804d766e34e1212365d8377d09392fceac6760ee46823315157",
+   "orig_bytes": 12358,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/backlog_types.py",
+   "orig_sha256": "358b951c327d0a8dbf13de3fd85acf2f3cc19a83d5fb1055fe70867ac3ca5c64",
+   "orig_bytes": 11961,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/bg_style_check.py",
+   "orig_sha256": "603839072076b6be357f712326d7341f0b780e1c5eab480723072dc5c8b80b5d",
+   "orig_bytes": 5935,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/checker_defect_scan.py",
+   "orig_sha256": "5f2cab13f1228f987cdad2ecd783ef36f5e41418ba71f0c20045f376370de499",
+   "orig_bytes": 66539,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/checker_regress.py",
+   "orig_sha256": "8525948b69bb91e3d8d2e1042f1eae02e2e24b26abee91581a54f26cf7e56394",
+   "orig_bytes": 9243,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/checklist_run.py",
+   "orig_sha256": "5c14b25ccc69fe41fbe7671295c2cb368ae95a396356e135934c8412d790008e",
+   "orig_bytes": 41637,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/checklist_selftest.py",
+   "orig_sha256": "50560b6e59c09b2ef46a240df80a45ece0f1d4c47aa4a57d3b91066485a0680b",
+   "orig_bytes": 8636,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/chkspeed_scan.py",
+   "orig_sha256": "75f57ab434f39165d46846902f170f474377c7ca638260c5f95dfc995afa480a",
+   "orig_bytes": 52828,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/cleanup_marker.py",
+   "orig_sha256": "4007fd3586575047adbf40728da3c24681de4fca9a996caabc1790a669bea89b",
+   "orig_bytes": 14797,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/combo_branch_filter.py",
+   "orig_sha256": "3ea8ac00673d5c1f28a1c7b5f5a6fb67a6fa7e096074f3ae49c0546fee671019",
+   "orig_bytes": 6006,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/combo_live_check.py",
+   "orig_sha256": "7fe6163c998033fd2d3e51fb46556fc1465688421929480afb19dacb5063b9ac",
+   "orig_bytes": 11797,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/combo_oracle.py",
+   "orig_sha256": "a64f57fedc1948d74f9409a814a933ded1a3f31ab7660c3bce51f26f73ca9848",
+   "orig_bytes": 89074,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/cond_plan.py",
+   "orig_sha256": "54da34a5f176027ce8bf5f2d2c70afba9eacc07b3d3d3173222478b6e1f1c408",
+   "orig_bytes": 53343,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/coverage.py",
+   "orig_sha256": "87561919f4b3299dd52d61bc8746ba5cc985e2db9d21dd74efac3bc9b2b2e88e",
+   "orig_bytes": 11522,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/criteria_build.py",
+   "orig_sha256": "2c1cb170f30cdf84b96a42f385e9b013b0ad95a88a7ed592c6a1da0418aae72a",
+   "orig_bytes": 44477,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/db_orphan_sessions.py",
+   "orig_sha256": "dc0b2f2bc50b4cfd9e84edecd6417ebf2804b1465b9d0ce0e204f86e930e9327",
+   "orig_bytes": 30151,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/db_ref_check.py",
+   "orig_sha256": "c317e4be9a2e0295ce13101e500220c30284adbbf9094389668746c57204b934",
+   "orig_bytes": 32542,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/db_snapshot.py",
+   "orig_sha256": "9857270c38505c56aca3b7e31f0aa9f6d5bf4824adfdfdcedf17477f3d224932",
+   "orig_bytes": 5499,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/dbq.py",
+   "orig_sha256": "a968bd4cac3e9d598ade5bf219e04a552cc4c3a71b5ea516cc2755c24fc392df",
+   "orig_bytes": 1868,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/decide_apply.py",
+   "orig_sha256": "2e4926aec357dc2431ab288995f418e0be7c1510d03d22fa1db1b54c24f5acfa",
+   "orig_bytes": 22128,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/decisions.py",
+   "orig_sha256": "8b02aea6d70eb646944263c2e3602948bbfc2ca8cc2635f6e28dd763f44048c5",
+   "orig_bytes": 14905,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/dedup_general.py",
+   "orig_sha256": "1231f0ca4812f2527ed6b9ad0fca610a9bfa1cbe340a1150c12a576b4d4323fc",
+   "orig_bytes": 14862,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/dedup_pre.py",
+   "orig_sha256": "11625d4a8d2537c5ac6e3d7b0b7225c4502b3e15c86d5ecf38f0f3ceaa1f6266",
+   "orig_bytes": 14404,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/dedup_same_measure.py",
+   "orig_sha256": "6a2fc193d5f3abc197b14b89eb2b861789d8cad035b8b9576581fc90557dfe0c",
+   "orig_bytes": 7105,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/dedup_screen.py",
+   "orig_sha256": "34d11a49bab66bb56ea2098c0cf4b4ee4bbad4102b68e962aa5d99e87b76bd17",
+   "orig_bytes": 18550,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/defects_import.py",
+   "orig_sha256": "af9e64dd8d2eec1998731a060283b1bf001c0240a14fb3c9ba8781bbbd2d579e",
+   "orig_bytes": 6635,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/defects_sources_merge.py",
+   "orig_sha256": "ed847452624d433eed99efe2327ffd98bedc7427cab9679a88e736f172fd3834",
+   "orig_bytes": 11680,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/delta_scope.py",
+   "orig_sha256": "baee086c4a13fba5ece433c31863bc53ef6e8afbea44b7661865445fa7038443",
+   "orig_bytes": 39201,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/diagnose_layer.py",
+   "orig_sha256": "7dc62264ab8c90563063f61d38f81f04e7095bf2ee2a280c97bd34ca660c547f",
+   "orig_bytes": 13645,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/dict_sweep.py",
+   "orig_sha256": "faec3bc1388c95a317b11cf66b6e50582699cebc4e4fd8d9d653f85b7ff8ba99",
+   "orig_bytes": 4269,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/diff_ingest.py",
+   "orig_sha256": "aef5250fe0fce65db6e69fa2b9be2abefaa8673c4cfb6167b5ad3fbcf4f55e20",
+   "orig_bytes": 12981,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/diff_verify.py",
+   "orig_sha256": "c95b955802e7ae1856f0e51cb00107fd5b9b4effa94af913afe842d04f708432",
+   "orig_bytes": 49853,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/display_sort_check.py",
+   "orig_sha256": "cd53f6b134f0731cf8f515181316a6f5bbeec1cdb51ffd45166630e10f6d2fa6",
+   "orig_bytes": 4714,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/doc_patterns.py",
+   "orig_sha256": "6ba887b550d90dbfc70c30b8f3d14b3db09f1313d55c50ddddf6abecdab74f11",
+   "orig_bytes": 10449,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/doc_proof.py",
+   "orig_sha256": "718954f6b75b049e15e48baae880162cc4056ca63cb2f976bffe0b087ad96dda",
+   "orig_bytes": 13884,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/dup_audit.py",
+   "orig_sha256": "4cb14b6d27ca65e8c5fa1cc16c4620022b9089086156f5457606fb1eac7746a1",
+   "orig_bytes": 10390,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/e2e_paths.py",
+   "orig_sha256": "7d7db63b2e3db46223f5769148799fb836f5f5dd1880517766b3fbb51ab6caba",
+   "orig_bytes": 4456,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/e2e_shard.py",
+   "orig_sha256": "7cf26d17a77a4fc7a46dbbace0093bbb2f5d7cd779b0d02b4d45bde2baa71cf6",
+   "orig_bytes": 101906,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/e2e_suite.py",
+   "orig_sha256": "2d39838bd9a0abc6ce6ef8e6c41ed2962221951a6d6c0fbfd29dc8e22117c8a3",
+   "orig_bytes": 19413,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/e2e_suite_ingest.py",
+   "orig_sha256": "5d14175b7e5f377e18c10c749cabddd894b27790bbf1882e0daafce866d19ee9",
+   "orig_bytes": 21114,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/eg_chain.py",
+   "orig_sha256": "24b408fbe25616bfcbc465b64959dc5a3e35de4c305ef33e5d10529e052a9f64",
+   "orig_bytes": 39987,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/eg_ingest.py",
+   "orig_sha256": "4d69d53cf82950ccce4b4838e25b1db11afe87f66a5cd9dcb3f892999b98acb4",
+   "orig_bytes": 28866,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/engine_audit.py",
+   "orig_sha256": "85f1a3997d153952e7f553bd3ab8c01b7dad9b30a7041880642c599bd47fc415",
+   "orig_bytes": 4811,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/engine_gap_cluster.py",
+   "orig_sha256": "d881d09e01032222686f517051d35b50199540fe457f1daba2a60f33fdfd6b97",
+   "orig_bytes": 3747,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/engine_gap_merge.py",
+   "orig_sha256": "002b7cfa2ed6382bf39673b31ffaebc0b176126e2e89c71543e260b38b31ccc1",
+   "orig_bytes": 3437,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/engine_gate.py",
+   "orig_sha256": "74cf602ceaf48e8a528ef1c0df89d151e9b24ad46a9dc81e12db43499e302037",
+   "orig_bytes": 21709,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/engine_selfcheck.py",
+   "orig_sha256": "9fa9184cf862f3e8fca67f9131655c2f9aeb174357271d21c1c2063a07d7c12b",
+   "orig_bytes": 20331,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/envelope.py",
+   "orig_sha256": "3da2fe91811271f375443ae952d3f32c6faf29df393e9361488acb79f4e3012b",
+   "orig_bytes": 3296,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/evidence_check.py",
+   "orig_sha256": "0262549d611eeafec459d048296ee59b7aabf152e19be9db2d4c9a41ca13521c",
+   "orig_bytes": 6061,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/excel_stage_clean.py",
+   "orig_sha256": "ef57e85d367248dc5d9b7063db6fe771102b149dcafd3d35a1892fa26e0848cb",
+   "orig_bytes": 4376,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/expect_rows.py",
+   "orig_sha256": "bd19f6002f3783b0750abf15f0e8c766bde030ba4724fe8f53dc0a2ead31bb08",
+   "orig_bytes": 9276,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/f10_check.py",
+   "orig_sha256": "e324ce23bd5ec2984f5316c3b01f6f2ce92c50a1b6239594742a7a17abd4ccf5",
+   "orig_bytes": 11813,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/facts_append_tables.py",
+   "orig_sha256": "61d72dbf5b4bac86a6febd77dfb2e95aa47e63219bac517603ae3518ccb9ff2f",
+   "orig_bytes": 5962,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/facts_auth.py",
+   "orig_sha256": "b7af299fee66d9c951a10b6e6cdb6b2a8346fac1646a81feb153f75e72218dcc",
+   "orig_bytes": 24608,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/facts_auth_combo.py",
+   "orig_sha256": "212d6a0885c9a0fb840db2e014223969eeb8c7743baa4887ed2de3d578e9ce5b",
+   "orig_bytes": 4916,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/facts_auth_db.py",
+   "orig_sha256": "b18d570abcae02017621ad1a4544bf8d8a733a59eed721366fa0884493ca6657",
+   "orig_bytes": 12615,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/facts_cellclear.py",
+   "orig_sha256": "4b5375e5410112cefe4b166b68328ed02ff21d84ed3a6aa341a07b147527deef",
+   "orig_bytes": 5620,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/facts_cellrules.py",
+   "orig_sha256": "2e75230eb37da9ceef37d83b9c358021e9cf16bf650e74067eef720e7daf48ae",
+   "orig_bytes": 24755,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/facts_combosrc.py",
+   "orig_sha256": "8d5af4a7fe5890914792245996d77e56cf91bfbbf2015e0ee3f1bf348e45ce31",
+   "orig_bytes": 48471,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/facts_combovalues.py",
+   "orig_sha256": "a356c015271c4386df22ce7de4f51bd8b9943e5d7caebd8ad22ba8221ff406d3",
+   "orig_bytes": 5837,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/facts_defcols.py",
+   "orig_sha256": "9b3dd40be6c082b5f9a1568d8a44b2a1f4ca74254a81b83e4f3085280cbbed08",
+   "orig_bytes": 13714,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/facts_dyncols.py",
+   "orig_sha256": "15298478c7cfe7fec9aa192b5e477be670b233025430c8a7d6b8813b2a456de7",
+   "orig_bytes": 11453,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/facts_gridcols.py",
+   "orig_sha256": "b66b81c1571066fb75bf1dcc9c8af8676576d9de6573acf74985dc41c0939973",
+   "orig_bytes": 10541,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/facts_lockrules.py",
+   "orig_sha256": "772cde0983a8a1ab5a047b3022700ece45ebe01b4a97c65b97a7a8b7684e05f6",
+   "orig_bytes": 281191,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/facts_popup.py",
+   "orig_sha256": "3478b90ba77d6c2b96626fc34fe219e712bcff306dd6fda1c2b49a11e885a01c",
+   "orig_bytes": 23975,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/facts_popup_accounts.py",
+   "orig_sha256": "8d69e58fcf4ec5033dd225ad47032eea274ba10ed89fc8899e9118c4dbbfc1c0",
+   "orig_bytes": 2266,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/facts_popup_golden.py",
+   "orig_sha256": "6b20a7e9152284c453e56319f98ad72585dd2f5f86630dad24635215b3640355",
+   "orig_bytes": 8246,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/facts_popup_meta.py",
+   "orig_sha256": "86d26b49656d859ec99737bf2a6c20cff96b56cca243bae22708d15c0389c9a4",
+   "orig_bytes": 3898,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/facts_prereq.py",
+   "orig_sha256": "01326cbe56931a9a032d1330414459f9d660b6418d9b7d2e036ba1c63aedd511",
+   "orig_bytes": 7510,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/facts_scan.py",
+   "orig_sha256": "397cd8331665dbbab1fa89e284d143a740950e711c007a5f75bad75d18ded654",
+   "orig_bytes": 27966,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/facts_sortrules.py",
+   "orig_sha256": "ab9fe02760881273fcafa0fafe9f28106d0fcbfa6aa6d28aeb56390f228e648e",
+   "orig_bytes": 19571,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/fe_gate.py",
+   "orig_sha256": "53ce23e93c8d50547a6f9b49a76e8ffac6a5e97acd80019a33189a0ab386e67a",
+   "orig_bytes": 10146,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/feature_inventory.py",
+   "orig_sha256": "6f594a15be4ea7ae1f6eec1ccd91dc67aa569ddacc4c16b627684cab88c22361",
+   "orig_bytes": 13311,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/form_scen_gen.py",
+   "orig_sha256": "c1f26c724489db2423ab4bf6ceaf307fcde813eb8a957956e6f47196f4be1c4a",
+   "orig_bytes": 104780,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/formscen_scan.py",
+   "orig_sha256": "55f95884d60b4bfbe804b3423fa58a153ec774f46549fa15431b073f3ef2e018",
+   "orig_bytes": 11371,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/g2_asis.py",
+   "orig_sha256": "aad0491e2a70a9a0133e668a44dc866b8a899a949c85d07cb1d8734c68d27e57",
+   "orig_bytes": 5170,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/gap267_setprice_run.py",
+   "orig_sha256": "dbc11ddab0d0735d6106508f2442da34cf29be2a960922263640761fa9e536c8",
+   "orig_bytes": 9728,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/gen_candidate_scan.py",
+   "orig_sha256": "5609fc0355d1aa812b2c40f3f39ed1ecda25f097be28b9a81e53a9bdefe84635",
+   "orig_bytes": 22737,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/gen_cleanup_spec.py",
+   "orig_sha256": "6bcb61436416a94c6a6b85ae2068ce0fc0e7dde9a44318327884ad9f8d7e4e2e",
+   "orig_bytes": 10650,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/gen_expect.py",
+   "orig_sha256": "d82ceb21beba279eb3f537ca1eabf860c75887d8183ce71e1bef856833eaa330",
+   "orig_bytes": 82563,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/gen_expect_recall.py",
+   "orig_sha256": "546c5d36953b93cca2ecbad4e02efe00c1e2002986811d58344bc9a353d6ada1",
+   "orig_bytes": 3457,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/gen_param_map.py",
+   "orig_sha256": "872ab09c71232cb8c3ecfc63ae78cbb693026dfab80c08e0bfec243dd95d4190",
+   "orig_bytes": 37327,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/gen_param_map_manual.py",
+   "orig_sha256": "da951d23bb5756bb49dde24db3bfb11abba310eb53efee1fe6dbfc02dc9c860f",
+   "orig_bytes": 5065,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/grid_absent_guard.py",
+   "orig_sha256": "adc0987dc004adf11611384d6e754706c94385d0e59f6a57db4739ca986869de",
+   "orig_bytes": 13464,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/guess_scan.py",
+   "orig_sha256": "9aa937e95f4417d4f441280c6817340621b6d8f2df6b2179f1e903dd31a0a41d",
+   "orig_bytes": 17802,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/i18n_lang_check.py",
+   "orig_sha256": "3f3f262fe840a22954d6785f135644702f5a1e7c3ce83122b95e6cbbf161582d",
+   "orig_bytes": 16707,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/i18n_static.py",
+   "orig_sha256": "f6babfa13aef15fcbc5df12ae5c027d6bbb288ed131624ae498451d42c593cfb",
+   "orig_bytes": 14421,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/impl_engine.py",
+   "orig_sha256": "63e2d18dae772dd637d0502d6154edc55a88b5d96b2da05414a66198715dfc1d",
+   "orig_bytes": 16665,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/improve_discover.py",
+   "orig_sha256": "0161932861bfebe019b7947fb3026574f23e8a80c45f6181015238764b2e4ad5",
+   "orig_bytes": 38644,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/judge.py",
+   "orig_sha256": "bf557bd1093cff155ff8b207824f571b08797c2fda27192647ecad18a172f2b9",
+   "orig_bytes": 383040,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/judge_e4f1_selftest.py",
+   "orig_sha256": "1b66304d6aba114e23f92f7f35b98c41530086854437fa07b2a3b6b142b4a9d5",
+   "orig_bytes": 2590,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/judge_lockfile_selftest.py",
+   "orig_sha256": "be55ae9c271a47522bfebf92cc674e4c51b93e68e92d977b2973b9c12df95813",
+   "orig_bytes": 1764,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/judge_popup_selftest.py",
+   "orig_sha256": "7fd0ff2b65e8229217db8d43e103cbb7b660ad0a5bfd4376f2f58c608e9869d5",
+   "orig_bytes": 5164,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/keyset_guard.py",
+   "orig_sha256": "1753e9414a82c60c96a228abf5608b8ef556021967ee16d550490e8029933d24",
+   "orig_bytes": 6203,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/ledger.py",
+   "orig_sha256": "0d578620f1e488cb82ffa5e821afa1d5216826e424da4f17919262af8f69eba0",
+   "orig_bytes": 111654,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/ledger_diff.py",
+   "orig_sha256": "cd648b6680437d400867591bd124540942f294c58091d1d63bfcb10c9e893a53",
+   "orig_bytes": 9295,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/ledger_guard.py",
+   "orig_sha256": "1e50b0ee181bb675b9cae5eaed98f9e88d27867eebe3c40e9acb0af58a66224c",
+   "orig_bytes": 7133,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/llm_call.py",
+   "orig_sha256": "d44ddf8235f4e0d2dcdd3c8e0c5daf3fc75853ba9e76fd40684cf4a9ef19e904",
+   "orig_bytes": 19456,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/llm_desc.py",
+   "orig_sha256": "e3dfdae248ce934c8f8dca9a4898de8d24ab6d75be677c0e65f6c64c2188e568",
+   "orig_bytes": 13974,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/llm_facts.py",
+   "orig_sha256": "1e38e5a18426607e3020ed9d7aa3c13f0f5d7a81f343e05481e14bab3dbb280e",
+   "orig_bytes": 15454,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/llm_review.py",
+   "orig_sha256": "e56b9f4122ca1ece1aee9a4b79254e5915721719c3c8c1e7c673594dec20907a",
+   "orig_bytes": 57875,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/lockfacts_scan.py",
+   "orig_sha256": "90672018905bd4ded506359a652322b16f9574365343b68e812a9ee5cbe0e431",
+   "orig_bytes": 40984,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/lookup_check.py",
+   "orig_sha256": "625cf36010f3443d564a01d12cb314006d0cb19898a7546558a29ba1427a237d",
+   "orig_bytes": 9465,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/make_test_report.py",
+   "orig_sha256": "fed87515d9205779b9d6bf9954956b3a7eb43d04cb9a2d5f8c6f581c3771295c",
+   "orig_bytes": 32574,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/make_ui_test_sheet.py",
+   "orig_sha256": "971dff43ecc56b4a9feb9b3f0cb9a07e2057ee2a63d2ca4757b8658fb1b79935",
+   "orig_bytes": 15483,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/make_verify_docs.py",
+   "orig_sha256": "b728d962ee0d7e47ecfda2319930490758641ad59a27ed61ee947180ba180e0c",
+   "orig_bytes": 105787,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/mapping_trace.py",
+   "orig_sha256": "b6674072af41c95f503a41b22968735390724ac0f68c41c7893e34069189e157",
+   "orig_bytes": 239033,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/master_sweep.py",
+   "orig_sha256": "1367718eb2e1536a191790bfb5d7668eb6dfcb5b74f8dadb4ccad4c9db0fbac8",
+   "orig_bytes": 23025,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/measure_by_site_check.py",
+   "orig_sha256": "06195d00b1dcdef3e68ae336286895bad799b7353d1de62715e27b6514d77251",
+   "orig_bytes": 9037,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/measure_sweep.py",
+   "orig_sha256": "14d14b2d3e28b3795d07ce3cd53808dcd8981a7e932b240fe92df4ecaf1975e9",
+   "orig_bytes": 7581,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/menu_auth_sync.py",
+   "orig_sha256": "cc8163fa38aab011e7071fe1e6da2f0cb7395b54cb1e8197e2446eb767e88d8d",
+   "orig_bytes": 11948,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/meta_live_check.py",
+   "orig_sha256": "a008e8fdd491b1e9ab907dad6d9a1662f1c9d2b80687fb220405ab1550c4f0aa",
+   "orig_bytes": 17978,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/new_screen_precheck.py",
+   "orig_sha256": "0d62328cdeaf7eefbf1de36c00f657db96da155179b87b9d5b26943bdf208e95",
+   "orig_bytes": 13057,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/opinion_intake.py",
+   "orig_sha256": "ccfe8647f7fe7fb8f0d8a5d607b9b39e0e047aa9bb908a69cdd88f7335f55b6c",
+   "orig_bytes": 16994,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/oracle_class.py",
+   "orig_sha256": "a1d6dae3ae06923b06236b50dfe80ce8c553cf3ec07a8bdba79a7c0451afb6bc",
+   "orig_bytes": 9193,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/orch_event.py",
+   "orig_sha256": "ce176ad1f42ef3995cc36503de2880402a848c372029d457eff533288c76ffdb",
+   "orig_bytes": 3251,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/pattern_coverage.py",
+   "orig_sha256": "32fbf5c863cd658cc446c1bedff39ec4cd994f583df14fdb1aaa88c6ea188733",
+   "orig_bytes": 6528,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/pending_recheck.py",
+   "orig_sha256": "9d04466f7af9555c389d2bf70c753dda9c96f089ca4fdb9e8b23f2f528aa3a3a",
+   "orig_bytes": 3916,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/pkg_asis_map.py",
+   "orig_sha256": "fbc512e8469a455cfc70f08a097cf972de359dad760f67880f596c3ed203d3c7",
+   "orig_bytes": 11204,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/pkg_gate.py",
+   "orig_sha256": "638db7a2ea65c0e466bad08d542b84c810c3d016d691a88cf3e316366de9fe98",
+   "orig_bytes": 10232,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/plain_detail.py",
+   "orig_sha256": "5404ce5402736e4bd1a1d95b67bb9df5fbd942082eaa464d080b314e04dd86d7",
+   "orig_bytes": 24899,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/popup_args_check.py",
+   "orig_sha256": "9282498b974443465e21c16658c56d562745b41287357953b9c246bfb12e0037",
+   "orig_bytes": 50571,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/popup_data_check.py",
+   "orig_sha256": "bd4294319d7a565139579b45eca069b22c67c15d5c4a6cd48b8d1c4dbf899121",
+   "orig_bytes": 20509,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/port_review.py",
+   "orig_sha256": "87ce85c9fd783432df9f58561956ae54a93111d92a59eca609f700c215aab226",
+   "orig_bytes": 14395,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/precision.py",
+   "orig_sha256": "1248d085b14cc18d86b3eb1ae6d784cd146ca37c995477e1d1f54b5dcb66650b",
+   "orig_bytes": 6770,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/prereq.py",
+   "orig_sha256": "db5a5518d14387bf64cc69a6b5676a7f9d6e012366f485c1e1590c7f1bd420d4",
+   "orig_bytes": 43500,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/proc_errmsg.py",
+   "orig_sha256": "723b468bb8b2002e009b6de07e70325f867ac60cc6eed6825c0e7f663fb930dc",
+   "orig_bytes": 3359,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/proof_backlog.py",
+   "orig_sha256": "99514f7b0cbe1b7ac5bf3073da5c24c6f4fa2844e22a986e8707a663b28b054f",
+   "orig_bytes": 19118,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/regress.py",
+   "orig_sha256": "1c7b4bcfc61254edceb14a265854998274b768cced99f2ce713216976cd8613b",
+   "orig_bytes": 20371,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/repair_apply.py",
+   "orig_sha256": "7dbfbf0f181ad15364ca8e19d91a9b226a0c061ef6939351d6f72b8882edf2d3",
+   "orig_bytes": 8705,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/repair_close.py",
+   "orig_sha256": "16b46bf70e833a6fa7971a17013544564fd7aea0b5b23999ae1ffe85fe572cec",
+   "orig_bytes": 14451,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/repair_plan.py",
+   "orig_sha256": "ecdc27f64db5be101e469db7a6b9bd7a602b75075e607b97ba3258c579b227e0",
+   "orig_bytes": 4735,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/repair_scope.py",
+   "orig_sha256": "506ddb846fae306b699cf4bfd4bbcf6f8520926fbd08710d3d1cb1d0ee8e972d",
+   "orig_bytes": 14545,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/restore_touched.py",
+   "orig_sha256": "6b0e246a856acf73771e2228a79d2c00b64a853bf65050d6f5f1d91e1f1364fd",
+   "orig_bytes": 25918,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/row_probe.py",
+   "orig_sha256": "fd2dc17addb3b93045f40b236590774dd2d153a1a5527520cff6beb76b5220f8",
+   "orig_bytes": 5704,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/row_run.py",
+   "orig_sha256": "1e324a341d089ff67d9812e23df73fcc8c340e84414fcef258153ae9e0f96bb0",
+   "orig_bytes": 46058,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/run_docs_batch.py",
+   "orig_sha256": "67431a8e30ff94bb16be0e6c9693caa0e282712af4c6dbe4d8b75947fef62b55",
+   "orig_bytes": 4159,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/run_verify.py",
+   "orig_sha256": "9398b5ade4c2c2f6d1f38d2f91fa7a6d72e95e2d3f96952f1a8409bb760e89b9",
+   "orig_bytes": 214788,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/safe_io.py",
+   "orig_sha256": "4f13a0c6e9ac2c1406bbb416a1c921750fb0cfc5077ac2ade64a433a9b9082a7",
+   "orig_bytes": 5225,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/save_audit.py",
+   "orig_sha256": "6734607805b1863f16f1370b98861c30029ca3b2d6fbd64245dd6d4980ca9871",
+   "orig_bytes": 18769,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/save_diff.py",
+   "orig_sha256": "21f9fec50b00d16def0748929872b2ac00aa12e7a3d0f0c17e19bc57cff3c2b9",
+   "orig_bytes": 39359,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/save_diff_targets.py",
+   "orig_sha256": "7fd4a59efe03e4378f30c5efadf67cd4943789d3010374f60a153197ebd403ac",
+   "orig_bytes": 16833,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/save_residue.py",
+   "orig_sha256": "389ff90a2b386e80cc91e0efe4421758b7feefd6627279c3848fe96e7efe5593",
+   "orig_bytes": 3358,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/scan_io.py",
+   "orig_sha256": "6265e0345a3739fe128bd7a8725d357c6b1fe5c07b52c3115b6652285f23ba38",
+   "orig_bytes": 5190,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/scenario_env.py",
+   "orig_sha256": "0ef189f148566817c71300dd78579be90367bff407b658b5324b452e089a0cf3",
+   "orig_bytes": 8420,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/server_guard.py",
+   "orig_sha256": "6249a5123449a5caea5bb5a359196a9f7d13dc88fb20a89d659d0d31b6f7f80e",
+   "orig_bytes": 12409,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/session_work_scan.py",
+   "orig_sha256": "90715fa08c380d6d2ef8375fd5bd0b7e11f0c39ba437996fa60ab67d2a4886b6",
+   "orig_bytes": 122178,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/set_auto_improve_scope.py",
+   "orig_sha256": "4a70165dff6e7e210b0a8c25f51ed666bb59899204e6a9ce9b48d24d3fa86bed",
+   "orig_bytes": 6410,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/set_harness_flag.py",
+   "orig_sha256": "1c046a9bf9940049da60b9cc49516a1b5ea025318e59f95f312681dbd8ce8d0d",
+   "orig_bytes": 7804,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/set_live_view.py",
+   "orig_sha256": "793044a24e30d1bbd0dcf7182cb18983eb0a376f065cb490adb70be165ea919e",
+   "orig_bytes": 7155,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/set_llm_review.py",
+   "orig_sha256": "2c418f246d7e5c2118248efa120c0335ab3579a1f9ba5fd881fed3d382f56dee",
+   "orig_bytes": 5479,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/set_scope.py",
+   "orig_sha256": "c7affd7976d3ccc0f661a19284732dc113ddf2201c9ff3e8a9c6e8414f057e1d",
+   "orig_bytes": 11315,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/set_vmo_rerun.py",
+   "orig_sha256": "297ed0a48258597957f54c2d0052f1d76f543270d5cd13a29d6573169bbc247b",
+   "orig_bytes": 6141,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/sheet_data_cond.py",
+   "orig_sha256": "35813ac1f8b1aa3cf03cf86bccc17ba167adb03044062aba1bded21b52020e50",
+   "orig_bytes": 20259,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/sheet_nav_gen.py",
+   "orig_sha256": "895052255c16f60a616540d4af0fc9f7bdb4513749a9abb7c80905ee6cd62906",
+   "orig_bytes": 19800,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/snap_approve.py",
+   "orig_sha256": "f6e3a5548441372034b4a24ac6e5e8786382379162b240ebb3d91b67b418fc9c",
+   "orig_bytes": 10171,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/snap_expect.py",
+   "orig_sha256": "18444f601668167416d84412f07a62d0a074d329862c0bcb50402b1f3f68a5b2",
+   "orig_bytes": 10008,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/snap_parallel.py",
+   "orig_sha256": "31cbd297c610f9c4fc79702b2be57cd942bc85eec5319c8cda6318bab2241658",
+   "orig_bytes": 3448,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/snap_validate.py",
+   "orig_sha256": "ba289a2b3993deeb17d10a10f7791d1449629e8d8c1ccf4befe5c7b0d35c474d",
+   "orig_bytes": 10418,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/sort_check.py",
+   "orig_sha256": "7129076cbe70961aa3aeaf5f7062d48c014757b44289d59c7ba5c2d0e51906f5",
+   "orig_bytes": 29591,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/sort_ci_check.py",
+   "orig_sha256": "20cfb5bf579dc5033ecb9d57421119024bf74ba785cb80c7b072a4a9e1bfafb4",
+   "orig_bytes": 39154,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/source_snap.py",
+   "orig_sha256": "2b10bbe1abae08961ae59de519216a6cbe1ded29cead321c04be5ea1237ceb2c",
+   "orig_bytes": 15171,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/sources_extract.py",
+   "orig_sha256": "14762b0a2f7fc7e7ad6f4dd588c3dd6db0d63639cab57f690e847ae3b8faa1db",
+   "orig_bytes": 28642,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/sp_branch_check.py",
+   "orig_sha256": "07b8d1a94d40356f9e4468d9af8c91ad9fe32cbbf4bbb0b2f8986d2e8ca277f5",
+   "orig_bytes": 12482,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/sp_dml_check.py",
+   "orig_sha256": "a0d4689aef9cafc8c84515b15085d6558c35088355348595291e7f948b96cdad",
+   "orig_bytes": 8434,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/sqllog_calls.py",
+   "orig_sha256": "5cb26e1b5e01b82799e17cec276f544f4056285b6d96b1a99dd7c90d7bcd3810",
+   "orig_bytes": 24597,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/static_gate.py",
+   "orig_sha256": "b3a2e96985f7b408e3cbbc0f9fb9f0ffb22cef210126bacf416ea85db10639b5",
+   "orig_bytes": 5986,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/syn_check.py",
+   "orig_sha256": "cfb6157d39e5a667ce78951b145b8daa219dd48714a1dd49e4edf996e8377e3a",
+   "orig_bytes": 20837,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/syn_fix.py",
+   "orig_sha256": "151353e29b3f460948a3222b46d3b7124be568b3762b6ac408975aa1b078bc53",
+   "orig_bytes": 10927,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/test_unverified_gate.py",
+   "orig_sha256": "322ed3b4d2025960ed6183d4faff84492245fab133cc264b458e97ed81c26c40",
+   "orig_bytes": 11074,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/timing_report.py",
+   "orig_sha256": "2f416ce0050a421feabf04a6bfd6c262e07ab9e8946c0f7786f3f7b0269ea2ee",
+   "orig_bytes": 19838,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/titleset_check.py",
+   "orig_sha256": "9383406865431cde1e16d3396881a3f507866948fc14d62e88f2c420823aeb77",
+   "orig_bytes": 10591,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/titleset_guard.py",
+   "orig_sha256": "b70a52a4582e0c8942f847d1654f104f7e73762712198d6a31f04abb8ff5411f",
+   "orig_bytes": 3790,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/tobe_rule_registry.py",
+   "orig_sha256": "50866a56cac9a08ea661ad0aabe471e7e7c428bf922b046dc3ff4205feeca5f4",
+   "orig_bytes": 25977,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/toolhealth_scan.py",
+   "orig_sha256": "1341a3ae764a0afc54aa014c34515d1e5122c5f5037fd4ec77c2cc478bf9e38e",
+   "orig_bytes": 36987,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/trace_all.py",
+   "orig_sha256": "32b8fc1bb1168cfc56e97ce6eb25317384b630b273498945f981a374564c3781",
+   "orig_bytes": 8996,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/unverified_resolve.py",
+   "orig_sha256": "5f6b20157c63575610456ec231fa6ee427b09f2d16b52d886b6ce15e61f768bb",
+   "orig_bytes": 66103,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/validate_classified.py",
+   "orig_sha256": "2e6e5cb6d1d0ceca2414c02b62f7ddbecd210d8000314e1690a56a8169ccd5b6",
+   "orig_bytes": 9506,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/verify_if_stale.py",
+   "orig_sha256": "78d3e89e59d27d075b623daab079166274a0e140143c30b027c295341c6a1a88",
+   "orig_bytes": 10921,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/weaken_check.py",
+   "orig_sha256": "92030eb54d05a8c8fb6e7cacfe878130f70db0e3a42a0ff0ca9223775a061045",
+   "orig_bytes": 6271,
+   "chosen": "whole-BASE",
+   "chosen_same": true,
+   "methods": {
+    "whole-BASE": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/xlsx_probe.py",
+   "orig_sha256": "bbecf25258b5f4aa6d51d3b9c8ce29ebf19371a42b560074bc3eab410c5f9a06",
+   "orig_bytes": 5483,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/Harness/verify/xlsx_rows.py",
+   "orig_sha256": "e495ff7f37af516d6ce6e03e7170285a39254ce2b436abd813361d2edeaf6bd6",
+   "orig_bytes": 1673,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/VibeManager/orch-selfcheck.js",
+   "orig_sha256": "61f05152107ef8e07c5142d87426097fe23041a686ecad773a87ffc92fde9510",
+   "orig_bytes": 205679,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/VibeManager/orch-watch.js",
+   "orig_sha256": "55a99c883f10acecd444cc5ded082b203da2937b7e6acf4e0e9c8c85bd15992c",
+   "orig_bytes": 75003,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/VibeManager/quick.json",
+   "orig_sha256": "a2039b6288bfec8555d22cda7ee2d8ff5c67d78aaadbc60e3766db194a17d1b3",
+   "orig_bytes": 206702,
+   "chosen": "rows",
+   "chosen_same": true,
+   "methods": {
+    "rows": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/VibeManager/rules/00_ENV.md",
+   "orig_sha256": "0eee61fbe1a9444ceb0e1ba6a941556018d38e3a582867ac8c31c89dfe94bb7d",
+   "orig_bytes": 4566,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/VibeManager/rules/10_RULES_KEEP.md",
+   "orig_sha256": "8c9488f68c24f3668bc2aeec64c121cfc61f067d1654d99096392613cbfe020b",
+   "orig_bytes": 71440,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/VibeManager/rules/20_RULES_SKIP.md",
+   "orig_sha256": "d1764ed5277d69f90e8712ed8271377b9fa4677e2cb5e36bdb0001a08e24b4b5",
+   "orig_bytes": 9092,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/VibeManager/rules/30_HOOK_DISPOSITION.csv",
+   "orig_sha256": "c8832be400dafe8f6911d058e2c2ed9c1bb05b1543eaff1690ad8745c6775c8e",
+   "orig_bytes": 59527,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/VibeManager/rules/40_SEARCH_COND.md",
+   "orig_sha256": "40527935b584ca4b9b94904c0f3ab8bddb327f5e2e82ab706d126c03b98c6afe",
+   "orig_bytes": 228279,
+   "chosen": "text-BASE-TPL",
+   "chosen_same": true,
+   "methods": {
+    "text-BASE-TPL": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/VibeManager/rules/50_DOC_STYLE.md",
+   "orig_sha256": "255113ac8902c11b3def6c17e1e8861c4f5d26ff8a46a04de482d8679787d61e",
+   "orig_bytes": 14144,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/VibeManager/rules/env.json",
+   "orig_sha256": "5f136bcfd2c7003da01660fb3a4a513d0f2826e5e1553f4d90007c3b97a465ef",
+   "orig_bytes": 1880,
+   "chosen": "whole-PROJECT",
+   "chosen_same": true,
+   "methods": {
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/VibeManager/steps.json",
+   "orig_sha256": "1330e9c37d4a2c3eaf03a63c5d36353a4060422f559ee12fa15e4e1dd02bce9d",
+   "orig_bytes": 126442,
+   "chosen": "rows",
+   "chosen_same": true,
+   "methods": {
+    "rows": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/VibeManager/user_checks.json",
+   "orig_sha256": "ed594b4c06305695c9909691e1e1d8b0bd8389a509a4faef24afd0a00a724e0d",
+   "orig_bytes": 39897,
+   "chosen": "rows",
+   "chosen_same": true,
+   "methods": {
+    "rows": true,
+    "whole-PROJECT": true
+   }
+  },
+  {
+   "file": "tools/VibeManager/user_rules.json",
+   "orig_sha256": "c5cffaad3f4f55041a0a1c46f16bfb2308f837d599ed1a83d99fe59dff11cf7b",
+   "orig_bytes": 410420,
+   "chosen": "rows",
+   "chosen_same": true,
+   "methods": {
+    "rows": true,
+    "whole-PROJECT": true
+   }
+  }
+ ]
+}

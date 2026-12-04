@@ -11,7 +11,10 @@
 """
 import csv, os, re, sys, time
 
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+HERE = os.path.dirname(os.path.abspath(__file__))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 VD = os.path.join(ROOT, 'Doc', 'verify')
 
 # (유형 id, 이름, 사유 정규식, 고칠 것)
@@ -58,7 +61,7 @@ def selftest():
         ('원천 컬럼 분기 해석 불가 — 조건 ~', 'Y06'),
         ('| 검사기(~(@~) W4b 팝업 내부 조회(~) )가 이 대상을 실행하지 못함', 'Y08'),
         ('| 검사기(~(@~) · ~(@~) W5)가 이 대상을 실행하지 못함 — 검증 엔진 확장 대상', 'Y09'),
-        ('진입점 집계 3검사 — ~ (미실행 검사가 남아 판정필요)', 'Y11'),
+        ('진입점 집계 3검사 — ~ (미실행 검사가 남아 미검증)', 'Y11'),
         ('전혀 다른 문장', 'Y99'),
         ('신규행 없음 과 진입점 집계 가 같이 있으면 앞 규칙', 'Y01'),
     ]

@@ -3,7 +3,7 @@
   "at": "2026-12-01T18:31:38+09:00",
   "ms": 1796117498846,
   "source": "self",
-  "status": "applying",
+  "status": "applied",
   "sig": "조사 한 번 난 사건 n문장의 로그 유무 확인",
   "title": "조사: 한 번 난 사건 11문장의 로그 유무 확인",
   "evidence": "_REPORT_session_open_20261201.md 부록 98, 110, 121, 131, 143, 146, 189, 197, 209, 239, 241번",
@@ -33,6 +33,82 @@
       "at": "2026-12-03T09:42:12+09:00",
       "by": "VMO",
       "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T09:56:55+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 177/177개 파일 통과(PASS 4242, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T09:56:55+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전: Doc/verify/_REPORT_session_open_oneoff_20261201.md 없음(Glob 09:42, 표 행 0) → 반영 뒤 2026-12-03 09:49 v1.py '표 행 수 11 · 근거 칸 빈 행 0'. 문장 규칙 tools/Docs/doc_style.py: 처음 위반 1(화살표 기호) → 고친 뒤 '문장 28 | 위반 0'. 239번 ZIOUI1 SCM_MGR 조회 2026-12-03 09:47: SCP_MST_SHIPMENT_LOT_SIZE, _H 11-20 18:00~20:00 수정·생성 행 · 변경 61개 파일 · 대상 목록 밖 변경 51개: Doc/_doc_style/orch-usercheck.js.style.csv, tools/Harness/gate_baseline.tsv, tools/VibeManager/CHANGELOG.md, Doc/_doc_style/_REPORT_session_open_oneoff_20261201.md.style.csv, Doc/_doc_style/_REPORT_sqllog_calls_advisor_20261201.md.style.csv, Doc/verify/_REPORT_session_open_oneoff_20261201.md",
+      "log": ".vibe\\logs\\2026-12-03T09-42-14_20261201183138SELF2_claude_orch.log",
+      "sec": 431,
+      "costUsd": 4.506711000000001,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/e2e/specs/_verify.spec.ts",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/_doc_style/_REPORT_session_open_oneoff_20261201.md.style.csv",
+        "Doc/_doc_style/_REPORT_sqllog_calls_advisor_20261201.md.style.csv",
+        "Doc/verify/_REPORT_session_open_oneoff_20261201.md",
+        "Doc/verify/_REPORT_sqllog_calls_advisor_20261201.md",
+        "Doc/verify/_REPORT_vmo_stall_20261126.md",
+        "_artifacts/_diagnostics/F4_session_open_logs/extract.py",
+        "_artifacts/_diagnostics/F4_session_open_logs/ingest.txt",
+        "_artifacts/_diagnostics/F4_session_open_logs/job_scp0005.txt",
+        "_artifacts/_diagnostics/F4_session_open_logs/jobs.py",
+        "_artifacts/_diagnostics/F4_session_open_logs/jobs.txt",
+        "_artifacts/_diagnostics/F4_session_open_logs/jobs_summary.txt",
+        "_artifacts/_diagnostics/F4_session_open_logs/lines.txt",
+        "_artifacts/_diagnostics/F4_session_open_logs/scan.py",
+        "_artifacts/_diagnostics/F4_session_open_logs/scan.txt",
+        "_artifacts/_diagnostics/F4_session_open_logs/scan2.py",
+        "_artifacts/_diagnostics/F4_session_open_logs/scan2.txt",
+        "_artifacts/_diagnostics/F4_session_open_logs/sp_callers.txt",
+        "_artifacts/_diagnostics/F4_session_open_logs/stale.txt",
+        "_artifacts/_diagnostics/F4_session_open_logs/timing.txt",
+        "_artifacts/_diagnostics/ONEOFF_20261203/ctx.txt",
+        "_artifacts/_diagnostics/ONEOFF_20261203/extract.py",
+        "_artifacts/_diagnostics/ONEOFF_20261203/q239.py",
+        "_artifacts/_diagnostics/ONEOFF_20261203/q239.txt",
+        "_artifacts/_diagnostics/ONEOFF_20261203/run1.py",
+        "_artifacts/_diagnostics/ONEOFF_20261203/run2.py",
+        "_artifacts/_diagnostics/ONEOFF_20261203/s098.txt",
+        "_artifacts/_diagnostics/ONEOFF_20261203/s110.txt",
+        "_artifacts/_diagnostics/ONEOFF_20261203/s121.txt",
+        "_artifacts/_diagnostics/ONEOFF_20261203/s131.txt",
+        "_artifacts/_diagnostics/ONEOFF_20261203/s143.txt",
+        "_artifacts/_diagnostics/ONEOFF_20261203/s143b.txt",
+        "_artifacts/_diagnostics/ONEOFF_20261203/s146.txt",
+        "_artifacts/_diagnostics/ONEOFF_20261203/s189.txt",
+        "_artifacts/_diagnostics/ONEOFF_20261203/s197.txt",
+        "_artifacts/_diagnostics/ONEOFF_20261203/s241.txt",
+        "_artifacts/_diagnostics/ONEOFF_20261203/search.py",
+        "_artifacts/_diagnostics/ONEOFF_20261203/t209.py",
+        "_artifacts/_diagnostics/ONEOFF_20261203/t209.txt",
+        "_artifacts/_diagnostics/ONEOFF_20261203/v1.py",
+        "_artifacts/_diagnostics/ONEOFF_20261203/w098.txt",
+        "_artifacts/_diagnostics/ONEOFF_20261203/w121.txt",
+        "_artifacts/_diagnostics/ONEOFF_20261203/w146.txt",
+        "_artifacts/_diagnostics/ONEOFF_20261203/w241.txt",
+        "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/00_out.txt",
+        "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/00_read_session.py",
+        "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/01_cold_read_outside.py",
+        "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/01_out_a.txt",
+        "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/01_out_b.txt",
+        "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/01_out_c.txt",
+        "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/01_out_d.txt",
+        "_artifacts/_diagnostics/SQLLOG_ADVISOR_20261203/02_doc_style.txt",
+        "_artifacts/_diagnostics/SSP_CUTOFF_PERF_20261203/06_erp_gate_variants.py",
+        "_artifacts/_diagnostics/SSP_CUTOFF_PERF_20261203/07_whbal_equiv.py",
+        "tools/VibeManager/orch-jarvis.js",
+        "tools/VibeManager/test/t_orch_jarvis.js",
+        "tools/VibeManager/test/t_orch_resume_wave.js"
+      ]
     }
   ],
   "self": true,
@@ -46,5 +122,39 @@
   "autoTries": 1,
   "autoMs": 1796258201209,
   "autoFp": "4bfacfe3ff",
-  "applyStartMs": 1796258532504
+  "applyStartMs": 1796258532504,
+  "verifyJudge": {
+    "at": "2026-12-03T09:49:28+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 177/177개 파일 통과(PASS 4242, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼"
+  },
+  "selfTag": "20261203_self0937",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796259415154,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python _artifacts/_diagnostics/ONEOFF_20261203/v1.py → 표 행 수 11 · 근거 칸 빈 행 0 · 칸 수 어긋난 행 0 · 번호 98,110,121,131,143,146,189,197,209,239,241 (2026-12-03 09:49). 반영 전 = 파일 없음(표 행 0)"
+      }
+    ],
+    "changed_files": [
+      "Doc/verify/_REPORT_session_open_oneoff_20261201.md"
+    ],
+    "verify_result": "반영 전: Doc/verify/_REPORT_session_open_oneoff_20261201.md 없음(Glob 09:42, 표 행 0) → 반영 뒤 2026-12-03 09:49 v1.py '표 행 수 11 · 근거 칸 빈 행 0'. 문장 규칙 tools/Docs/doc_style.py: 처음 위반 1(화살표 기호) → 고친 뒤 '문장 28 | 위반 0'. 239번 ZIOUI1 SCM_MGR 조회 2026-12-03 09:47: SCP_MST_SHIPMENT_LOT_SIZE, _H 11-20 18:00~20:00 수정·생성 행 0건",
+    "note": "닫음 5건(110, 131, 143, 197, 239), 자료 없음 6건(98, 121, 146, 189, 209, 241). 검색 스크립트와 결과는 _artifacts/_diagnostics/ONEOFF_20261203/. 전체 시험은 지시대로 실행하지 않음. 대상 밖 수정 없음. 추가 확인 후보(보고서 4절): 98, 146, 189 사건 때 프로세스 목록 기록 여부 미결정, 209 SSP0005 재발 여부 미측정"
+  },
+  "snap": "prop_20261201183138_SELF_2"
 }

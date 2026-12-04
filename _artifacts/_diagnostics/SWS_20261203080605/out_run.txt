@@ -1,0 +1,16 @@
+[session_work] 세션 1109개 중 사람 세션 30개(최근 7일) · 영역 27개 · 이어받을 작업(W) 0개 · 놓친 것 점검(G) 8개 → _artifacts\_diagnostics\SWS_20261203080605\out.json
+   covered   VM                       세션 15 · 편집 657(명령 337) · 반복
+   human     ARTIFACT                 세션 5 · 편집 144(명령 100) · 반복
+   human     ANALYSIS                 세션 2 · 편집 84(명령 75) · 반복
+   covered   CHECKER                  세션 7 · 편집 83(명령 26) · 반복
+   human     DB                       세션 8 · 편집 53(명령 36) · 반복
+   human     DOCS_TOOL                세션 1 · 편집 38(명령 31) · 반복
+   covered   VERIFY                   세션 1 · 편집 33(명령 0) · 반복
+   covered   FACTS                    세션 2 · 편집 20(명령 19) · 반복
+   human     ORCHSTATE                세션 6 · 편집 19(명령 19) · 반복
+   human     RULES                    세션 3 · 편집 17(명령 14) · 반복
+   human     VERIFY_PERF              세션 2 · 편집 15(명령 2) · 반복
+   covered   DISCOVER                 세션 5 · 편집 13(명령 7) · 반복
+   human     HOOKS                    세션 4 · 편집 13(명령 2) · 반복
+   covered   LOCKFACTS                세션 4 · 편집 11(명령 5) · 반복
+   covered   CHKSPEED                 세션 1 · 편집 10(명령 4) · 반복

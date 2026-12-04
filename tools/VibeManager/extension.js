@@ -229,16 +229,21 @@ async function runShell(task, vars, extraArgs) {
   //        프로파일(-NoExit · shellIntegration off) 때문에 종료를 못 잡아 exit undefined 경고·'실행 중' 고착 → fallback 으로만.
   if (await workbench.runShell(task, vars, args)) return;
   // 1.9.14: 새 화면 생성 작업은 기존 생성분 확인(중지/삭제 후 신규)이 워크벤치에 있다 — 워크벤치 없이 터미널로 바로 돌리지 않는다
-  if (task.newScreen) { vscode.window.showWarningMessage(`Vibe_Manager: '${task.title}' 는 Workbench 에서 실행하세요 (기존 생성분 확인 후 진행)`); return; }
+  if (task.newScreen) { vscode.window.showWarningMessage(`Vibe_Manager: '${task.title}' 는 VMU 에서 실행하세요 (기존 생성분 확인 후 진행)`); return; }
   const so = { cwd, env: claudeEnv(p) }; // 1.7.5: 하네스·agent 가 같은 (최신) Claude CLI 를 쓰도록
   const exec = task.kind === 'node' ? new vscode.ShellExecution(p.node, [script, ...args], so) : task.kind === 'python' ? new vscode.ShellExecution(p.python || 'python', [script, ...args], so) : task.kind === 'cmd' ? new vscode.ShellExecution('cmd', ['/c', script, ...args], so) : new vscode.ShellExecution(p.powershell, ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', script, ...args], so);
   const histId = (vars.inputs && (vars.inputs.id || (vars.inputs.ids || '').split(/\s+/)[0]) || '').toUpperCase();
   let histDir = null; try { histDir = history.begin(Object.assign({}, p, { pageDirOf: pageDirOfId }), histId, task.id, `${path.basename(script)} ${args.join(' ')}`.trim()); } catch (e) { log(`이력 스냅샷 실패: ${e.message}`); }
-  const t = new vscode.Task({ type: 'vibeManager', task: task.id, histDir: histDir || '' }, vscode.TaskScope.Workspace, task.title, 'Vibe_Manager', exec);
+  // 개선안 20261202035814_SELF: VS Code 작업 실행도 proc.start, proc.end 를 남겨 orch-state 실행 중 목록에 넣는다(History 행 경과 표시). procId 는 워크벤치 번호와 겹치지 않게 'vt' 접두
+  const evProcId = `vt${++taskEvSeq}`; const evT0 = Date.now(); const evCmd = `${path.basename(script)} ${args.join(' ')}`.trim();
+  taskEvt(p, 'proc.start', { wb: 0, screen: histId, label: task.title || task.id, stream: 'task', procId: evProcId, childPid: null, log: '', cmd: evCmd.slice(0, 400) });
+  const t = new vscode.Task({ type: 'vibeManager', task: task.id, histDir: histDir || '', evProcId, evT0, evScreen: histId, evLabel: task.title || task.id }, vscode.TaskScope.Workspace, task.title, 'Vibe_Manager', exec);
   t.presentationOptions = { reveal: vscode.TaskRevealKind.Always, panel: vscode.TaskPanelKind.Dedicated, clear: true, showReuseMessage: false, echo: true, focus: false };
   recordRun(task.id, { event: 'start', time: Date.now(), exitCode: null, note: `${path.basename(script)} ${args.join(' ')}`.trim() }); tree.refresh();
-  try { await vscode.tasks.executeTask(t); } catch (e) { recordRun(task.id, { event: 'error', exitCode: -1, note: e.message }); vscode.window.showErrorMessage(`실행 실패: ${e.message}`); }
+  try { await vscode.tasks.executeTask(t); } catch (e) { taskEvt(p, 'proc.end', { wb: 0, screen: histId, label: task.title || task.id, stream: 'task', procId: evProcId, exit: -1, ms_run: Date.now() - evT0, server: false, stopped: false, why: String(e.message || '').slice(0, 200), sig: '' }); recordRun(task.id, { event: 'error', exitCode: -1, note: e.message }); vscode.window.showErrorMessage(`실행 실패: ${e.message}`); }
 }
+let taskEvSeq = 0;
+function taskEvt(p, type, data) { try { if (!p || !p.vibeDir) return; const oe = require('./orch-events'); oe.init(p.vibeDir); oe.emit(type, data); } catch (ex) { try { require('./orch-errlog').note('extension', `taskEvt.${type}`, ex); } catch { /* 기록 실패 = 그대로 진행 */ } } }
 function claudeEnv(p, model) {
   const e = { CLAUDE_BIN: p.claude, ASISFACTS_CLAUDE: p.claude };
   const m = model != null ? model : p.claudeModel; if (m) e.CLAUDE_MODEL = m;
@@ -247,9 +252,10 @@ function claudeEnv(p, model) {
 function onTaskEnd(e) {
   const def = e.execution && e.execution.task && e.execution.task.definition; if (!def || def.type !== 'vibeManager') return;
   const id = def.task, code = e.exitCode; recordRun(id, { event: 'end', endTime: Date.now(), exitCode: code });
+  if (def.evProcId) taskEvt(paths(), 'proc.end', { wb: 0, screen: def.evScreen || '', label: def.evLabel || id, stream: 'task', procId: def.evProcId, exit: code == null ? null : code, ms_run: Date.now() - (def.evT0 || Date.now()), server: false, stopped: false, why: '', sig: '' });
   if (def.histDir) { try { history.finish(Object.assign({}, paths(), { pageDirOf: pageDirOfId }), def.histDir, code); } catch (err) { log(`이력 after 실패: ${err.message}`); } }
   const task = findTask(id); const title = task ? task.title : id;
-  if (code == null) { vscode.window.showWarningMessage(`Vibe_Manager ? ${title}. 터미널이 종료 코드를 돌려주지 않았습니다(터미널 프로파일 -NoExit/shellIntegration off). 워크벤치를 열어 두고 실행하면 작업 출력 탭에서 실제 결과를 볼 수 있습니다.`); tree.refresh(); refreshDashboard(); updateStatusBar(); return; }
+  if (code == null) { vscode.window.showWarningMessage(`Vibe_Manager ? ${title}. 터미널이 종료 코드를 돌려주지 않았습니다(터미널 프로파일 -NoExit/shellIntegration off). VMU 를 열어 두고 실행하면 작업 출력 탭에서 실제 결과를 볼 수 있습니다.`); tree.refresh(); refreshDashboard(); updateStatusBar(); return; }
   if (code === 0) vscode.window.showInformationMessage(`Vibe_Manager ✓ ${title}`);
   else if (code === 1 && task && task.kind === 'node' && /check\.js|gap\.js|recon\.js|repair-loop\.js|probe\.py|golden\.py/.test(task.script || '')) vscode.window.showWarningMessage(`Vibe_Manager ! ${title}. 경고 있음 (터미널 확인)`);
   else vscode.window.showWarningMessage(`Vibe_Manager ✗ ${title} (exit ${code}). 터미널 출력을 확인하세요`);
@@ -730,7 +736,7 @@ async function openDashboard() {
   dashboard.webview.onDidReceiveMessage(m => { if (m.type === 'run') { const t = findTask(m.id); if (t) runTask(t); } if (m.type === 'refresh') refreshDashboard(); if (m.type === 'quick') quickScreen(); });
   refreshDashboard();
 }
-function refreshDashboard() { if (dashboard) dashboard.webview.html = dashboardHtml(); try { workbench.refreshHtmlTab && workbench.refreshHtmlTab('dashboard'); } catch { } }
+function refreshDashboard() { if (dashboard) dashboard.webview.html = require('./tiptheme').inject(dashboardHtml()); try { workbench.refreshHtmlTab && workbench.refreshHtmlTab('dashboard'); } catch { } }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 function dashboardHtml() {
   const p = paths(); const vars = Object.assign({}, p, { inputs: {} }); const r = runs(); const steps = loadSteps();
@@ -765,6 +771,8 @@ function activate(context) {
   // 2026-12-02 VM 멀티 프로젝트 P2: 첫 paths() 전에 이 창의 프로젝트를 정함(창 선택 → 작업 폴더 감지)
   try { const why = pickStartProject(context); pathsMemo = null; log(`VM 프로젝트 확정: ${why}`); } catch (e) { log(`VM 프로젝트 확정 실패, 종전 계산으로 진행: ${e.message}`); }
   try { require('./proc-registry').init(paths().vibeDir); } catch (e) { log(`프로세스 원장 시작 실패: ${e.message}`); } // 2026-12-02 메모리 플랜 M2-1: VM 이 띄우는 하위 프로세스 기록(.vibe/orch/procs.jsonl)
+  // 2026-12-04 사용자 'Claude 로그인이 안 될 때 로그인 처리': 만료 24시간 전 알림(시작 30초 뒤 1번, 그 뒤 6시간마다. 같은 만료 시각은 1번만 알림)
+  try { const cl = require('./claude-login'); const chk = () => { try { cl.checkExpiry({ root: paths().root }); } catch { } }; const t1 = setTimeout(chk, 30000); const t2 = setInterval(chk, 6 * 3600 * 1000); context.subscriptions.push({ dispose: () => { clearTimeout(t1); clearInterval(t2); } }); } catch (e) { log(`로그인 만료 확인 시작 실패: ${e.message}`); }
   // 1.7.5: 최신 Claude CLI 를 확정해 확장 호스트 env 에 심는다 → 워크벤치 spawn 자식(하네스 node·agent)도 상속
   try { const p0 = paths(); process.env.CLAUDE_BIN = p0.claude; process.env.ASISFACTS_CLAUDE = p0.claude; } catch (e) { log(`Claude CLI 확인 실패: ${e.message}`); }
   tree = new StepsProvider(); harnessTree = new HarnessProvider(); envTree = new EnvProvider(); dodTree = new DodProvider(); menuTree = new MenuProvider();
@@ -806,6 +814,12 @@ function activate(context) {
     vscode.commands.registerCommand('vibeManager.openDashboard', openDashboard),
     vscode.commands.registerCommand('vibeManager.openWorkbench', () => { workbench.open(wbApi()); }),
     vscode.commands.registerCommand('vibeManager.openWorkbenchNew', () => { workbench.open(wbApi(), { fresh: true }); }),
+    vscode.commands.registerCommand('vibeManager.openWorkbenchFree', () => { workbench.openFree(wbApi()); }), // 2026-12-03 사용자 지시: WORKBENCH-UI비종속형(화면 ID 없이 BATCH JOB, VM 작업)
+    // 2026-12-03 사용자 지시 '오픈되어 있는 VMA 창은 리로드 시 리로드 이전 상태로 오픈': VS Code 가 되살린 VMA 창에 이름, 세션, Console 기록을 다시 채움(vma-restore.js) · 7일 넘은 기록 정리
+    vscode.window.registerWebviewPanelSerializer('vibeManager.vma', { deserializeWebviewPanel: async (panel, state) => { try { workbench.restoreFree(wbApi(), panel, state || {}); } catch (e) { try { require('./orch-errlog').note('extension', 'vmaRestore', e); } catch { } vscode.window.showErrorMessage(`Vibe_Manager VMA 창 복원 실패: ${e.message}`); } } }),
+    // 2026-12-04 사용자 지시 'VMU 와 VMA 는 쌍둥이(인터페이스, UI/UX 공통)': VMU 창도 다시 로드 때 이름(화면 ID), 세션, Console 기록 복원
+    vscode.window.registerWebviewPanelSerializer('vibeManager.workbench', { deserializeWebviewPanel: async (panel, state) => { try { workbench.restoreVmu(wbApi(), panel, state || {}); } catch (e) { try { require('./orch-errlog').note('extension', 'vmuRestore', e); } catch { } vscode.window.showErrorMessage(`Vibe_Manager VMU 창 복원 실패: ${e.message}`); } } }),
+    (() => { try { require('./vma-restore').prune(wbApi().paths()); } catch { } return { dispose() { } }; })(),
     // 2026-11-19 VMO P2: VMO 창(기능 · BE/FE Log · 상황판). tab = board | belog | felog | task
     // 2026-11-19 VMO P8: 업무 작업창(업무 1개 × 화면 여러 개 일괄 실행). 여러 개 열 수 있다
     vscode.commands.registerCommand('vibeManager.openJobs', (id) => { try { require('./jobs').open(wbApi(), typeof id === 'string' ? id : ''); } catch (e) { vscode.window.showErrorMessage(`Vibe_Manager VMW 창을 열 수 없음: ${e.message}`); } }),
@@ -821,14 +835,14 @@ function activate(context) {
     vscode.commands.registerCommand('vibeManager.toggleHook', toggleHook),
     vscode.commands.registerCommand('vibeManager.openItem', async node => { if (!node || !node.target) return; let t = node.target;
       if (node.relTo === 'page' && !path.isAbsolute(t)) { try { const r = JSON.parse(fs.readFileSync(path.join(paths().genDir, node.id, 'register.json'), 'utf8')); t = path.join(paths().tobeDir, 'features', r.feature, 'src', 'pages', r.pageDir, t); } catch { } }
-      if (node.line && fs.existsSync(t)) { // 1.9.0: 파일:라인 도 Workbench 탭(해당 줄 강조) — Workbench 가 없을 때만 에디터
+      if (node.line && fs.existsSync(t)) { // 1.9.0: 파일:라인 도 VMU 탭(해당 줄 강조) — VMU 가 없을 때만 에디터
         try { await vscode.commands.executeCommand('vibeManager.openWorkbench'); if (workbench.openTab(t, { line: node.line })) return; } catch { }
         const doc = await vscode.workspace.openTextDocument(vscode.Uri.file(t)); const ed = await vscode.window.showTextDocument(doc, { preview: false }); const pos = new vscode.Position(Math.max(0, node.line - 1), 0); ed.selection = new vscode.Selection(pos, pos); ed.revealRange(new vscode.Range(pos, pos), vscode.TextEditorRevealType.InCenter); return; }
       openPath(t); }),
     vscode.commands.registerCommand('vibeManager.checkEnv', checkEnv),
     vscode.tasks.onDidEndTaskProcess(onTaskEnd),
     vscode.workspace.onDidChangeConfiguration(e => { if (e.affectsConfiguration('vibeManager')) { pathsMemo = null; if (e.affectsConfiguration('vibeManager.claudeCommand')) { const p1 = paths(); process.env.CLAUDE_BIN = p1.claude; process.env.ASISFACTS_CLAUDE = p1.claude; }
-      if (e.affectsConfiguration('vibeManager.language')) { const ko = paths().language === 'ko'; vscode.window.showInformationMessage(ko ? 'Vibe_Manager 언어: 한국어. 사이드바 메뉴는 즉시, Workbench 는 새 창부터 적용됩니다.' : 'Vibe_Manager language: English — sidebar menu updates now; Workbench applies to newly opened windows.'); }
+      if (e.affectsConfiguration('vibeManager.language')) { const ko = paths().language === 'ko'; vscode.window.showInformationMessage(ko ? 'Vibe_Manager 언어: 한국어. 사이드바 메뉴는 즉시, VMU 는 새 창부터 적용됩니다.' : 'Vibe_Manager language: English — sidebar menu updates now; VMU applies to newly opened windows.'); }
       tree.refresh(); refreshDashboard(); } }));
   // 1.8.3: 새 VSIX 가 설치됐는데 아직 이전 버전이 실행 중이면(Reload 전) 메뉴(quick.json 실시간)와 코드가 어긋난다 → 활성화 시 안내
   try {
@@ -858,7 +872,8 @@ function activate(context) {
   // 사용자가 설정으로 끄려면 vibeManager.autoOpenWorkbench=false 로 지정하면 skip.
   try {
     const auto = cfg().get('autoOpenWorkbench');
-    if (auto !== false) setTimeout(() => { vscode.commands.executeCommand('vibeManager.openWorkbench'); }, 300);
+    // 2026-12-04 VMU 다시 로드 복원: 되살린 VMU 창이 먼저 열리도록 1500ms 뒤 확인. 열린 VMU 창이 있으면 그 창을 앞으로(새로 만들지 않음)
+    if (auto !== false) setTimeout(() => { vscode.commands.executeCommand('vibeManager.openWorkbench'); }, 1500);
   } catch { }
   // 2026-11-19 VMO P2: 서버 서비스(상태 표시줄 BE·FE 상시 표시 · 서버 소유)와 실행 상태 모음을 창과 무관하게 시작한다.
   //   VMO 창은 Workbench 뒤에 배경 탭으로 연다(설정 vibeManager.orch.autoOpen=false 로 끔). 실패해도 Workbench 는 그대로 동작한다
@@ -879,6 +894,8 @@ function activate(context) {
       const vmoNt = require('./orch-notify');
       vmoNt.init({ merge: () => { try { const h = JSON.parse(fs.readFileSync(require('./vibe-ctx').harnessFileOf(paths()), 'utf8').replace(/^﻿/, '')); return !(h && h.orch && h.orch.notifyMerge === false); } catch { return true; } },
         show: (text, o) => { Promise.resolve(vscode.window.showInformationMessage(text, ...(o.button ? [o.button] : []))).then(a => { if (a && o.open) vscode.commands.executeCommand('vibeManager.openOrchestra', o.open); }, () => { }); } });
+      // 2026-12-04 사용자 지시 '사용자 판단이 필요해 멈춰 있으면 자비스 모드든 일반 모드든 팝업이나 선택 창 · 사용자 판단 최소화': orch-decide.js(BATCH JOB 을 막는 사람 승인 안, 범위 확정 사람 결정 질문만)
+      try { require('./orch-decide').init({ paths, ask: (text, buttons, o) => workbench.decideAsk(text, buttons, o) || vscode.window.showWarningMessage(text, ...buttons), /* 2026-12-04 투명 팝업 먼저, 열린 VM 창이 없으면 VS Code 알림 */ deps: () => { const sc = require('./orch-selfcheck'); return { imp: require('./orch-improve'), eligible: p => sc.autoEligible(p) }; } }); } catch (e) { log(`VMO 선택 창 시작 실패: ${e.message}`); }
       require('./orch-agent').init({
         paths, serverSvc: require('./server-service'),
         loadQuick: () => promptPanel.loadQuick(paths().extDir, paths().root).groups.flatMap(g => g.items || []),
@@ -891,13 +908,16 @@ function activate(context) {
       // P5 상시 개선안: 체인이 끝났을 때와 1시간마다 확인해 마지막 분석에서 reviewEveryHours 지났으면 분석 1회. 반영은 사용자 승인 뒤에만
       require('./orch-improve').init({ notify: (text, kind, key) => { vmoNt.send(kind || vmoNt.kindOf(text), `Vibe_Manager VMO — ${String(text).slice(0, 200)}`, { key, button: '개선안 보기', open: 'prop' }); } });
       // 2026-11-19 자가진단 Q2~Q6: 작업 이력 취합과 VM 자가진단. 수집 · 점검은 코드만 쓰고 Claude 는 진단과 주제별 정리에서만 부른다
+      // 2026-12-03 사용자 지시(Extension Host 멈춤 해소): 세션 기록 스캔, 작업 이력 취합, S1 구문 검사를 worker 스레드에서(offthread.js) · 메인 스레드 멈춤 기록(host-lag.js → .vibe/orch/host_block.jsonl)
+      try { require('./offthread').enable(cfg().get('orch.offthread') !== false); } catch (e) { log(`offthread 시작 실패: ${e.message}`); }
+      try { require('./host-lag').start({ paths }); } catch (e) { log(`멈춤 기록 시작 실패: ${e.message}`); }
       try {
         require('./orch-history').init({ paths });
         // 2026-11-20 사용자 지적 점검(S13)과 큰 그림 점검. 큰 그림 점검 주기·적용 여부 = 환경설정 orch.visionEveryDays(기본 1일) · orch.visionEnabled(기본 적용)
         require('./orch-usercheck').init({ paths });
         // 2026-11-20 작업 재개: 켜진 뒤 8초에 창 다시 로드로 끊긴 체인이 있으면 알림 1건(VMW 작업 · Workbench 체인)
-        setTimeout(() => { try { const rs = workbench.resumable(paths()); if (!rs.length) return; const jobsN = new Set(rs.filter(r => r.job).map(r => r.job)).size; const wbN = rs.filter(r => !r.job).length;
-          Promise.resolve(vscode.window.showInformationMessage(`Vibe_Manager: 창 다시 로드로 끊긴 작업 재개 가능 ${rs.length}건(VMW 작업 ${jobsN} · Workbench 체인 ${wbN}). 끊긴 단계부터 다시 실행할 수 있습니다`, ...(jobsN ? ['VMW 열기'] : []), ...(wbN ? ['Workbench 열기'] : []))).then(a => { if (a === 'VMW 열기') vscode.commands.executeCommand('vibeManager.openJobs'); else if (a === 'Workbench 열기') vscode.commands.executeCommand('vibeManager.openWorkbench'); });
+        setTimeout(() => { try { const rs = workbench.resumable(paths()); if (!rs.length) return; const jobsN = new Set(rs.filter(r => r.job).map(r => r.job)).size; const wbN = rs.filter(r => !r.job && !r.free).length; const vmaN = rs.filter(r => r.free).length; // 2026-12-03 사용자 지시: VMA 창의 끊긴 대화도 재개(VMA 열기 = 재개 띠)
+          Promise.resolve(vscode.window.showInformationMessage(`Vibe_Manager: 창 다시 로드로 끊긴 작업 재개 가능 ${rs.length}건(VMW 작업 ${jobsN} · VMU 체인 ${wbN} · VMA 대화 ${vmaN}). 끊긴 단계부터 다시 실행할 수 있습니다`, ...(jobsN ? ['VMW 열기'] : []), ...(wbN ? ['VMU 열기'] : []), ...(vmaN ? ['VMA 열기'] : []))).then(a => { if (a === 'VMW 열기') vscode.commands.executeCommand('vibeManager.openJobs'); else if (a === 'VMU 열기') vscode.commands.executeCommand('vibeManager.openWorkbench'); else if (a === 'VMA 열기') vscode.commands.executeCommand('vibeManager.openWorkbenchFree'); });
         } catch (e) { log(`재개 알림 실패: ${e.message}`); } }, 8000);
         require('./orch-vision').init({ paths, settings: () => ({ visionEnabled: cfg().get('orch.visionEnabled') !== false, visionEveryDays: Number(cfg().get('orch.visionEveryDays')) || 1 }), notify: text => { vmoNt.send('approval', `Vibe_Manager VMO. ${String(text).slice(0, 200)}`, { button: '개선안 보기', open: 'prop' }); } });
         // 개선안 20261122130655_REVIEW_2: busy = 실행 중 체인(workbench liveChains) 있음 · subscribeChainEnd = events chain.end 구독 · notifyReload = 실행 중 체인 0개일 때 창 다시 로드 알림 1회
@@ -913,12 +933,16 @@ function activate(context) {
 function deactivate() {
   // 서버는 기본으로 남긴다(다시 로드하면 server-service 가 .vibe/orch/servers.json 으로 다시 붙는다). 설정 vibeManager.orch.stopServersOnExit=true 면 종료
   try { require('./server-service').dispose(cfg().get('orch.stopServersOnExit') === true); } catch { }
+  try { require('./vma-restore').flushAll(); } catch { } // 2026-12-03 VMA 다시 로드 복원: 모아 둔 Console 기록을 쓰고 끝냄
   try { require('./job-runner').dispose(); } catch { } // 실행 중이던 업무 작업은 '중단됨'으로 남긴다(다시 열어 이어서 실행)
   try { require('./workbench').abortRunningChains('VM 창 종료로 중단'); } catch { } // 개선안 20261120065425_SELF: job 없이 띄운 체인도 chain.end(aborted) 를 남긴다
   try { require('./orch-selfcheck').dispose(); } catch { }
+  try { require('./offthread').stopAll(); } catch { } // 2026-12-03 worker 스레드 끝냄
+  try { require('./host-lag').stop(); } catch { }
   try { require('./orch-vision').dispose(); } catch { }
   try { require('./orch-improve').dispose(); } catch { }
   try { require('./orch-notify').dispose(); } catch { } // 개선안 20261126164445_VISION_3
+  try { require('./orch-decide').dispose(); } catch { } // 2026-12-04 선택 창
   try { require('./orch-agent').dispose(); } catch { }
   try { require('./orch-watch').dispose(); } catch { }
   try { require('./orch-state').dispose(); } catch { }

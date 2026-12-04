@@ -1,0 +1,41 @@
+{
+ "id": "20261203124923_SELF",
+ "at": "2026-12-03T12:49:23+09:00",
+ "ms": 1796269763085,
+ "source": "self",
+ "status": "pending",
+ "sig": "조회조건 동작 칸에서 연결 이벤트 문구가 잘림",
+ "title": "조회조건 동작 칸에서 연결 이벤트 문구가 잘림",
+ "evidence": "반영 뒤 DMF0045 txtProject, txtItemId 동작 칸 'Click이 값 대입) 시 연동'. 연결 이벤트 원문 '(btnProject_Click이 값 대입)'을 ev.split('_')[-1]로 자름. 'SelectedIndexChanged → cboDivision_SelectedIndexChanged' 형식도 acts 처리 함수 키와 맞지 않아 대체 문구로 감",
+ "targets": [
+  "tools/Docs/make_docs.py"
+ ],
+ "before_after": "연결 이벤트 칸에서 '→' 뒤 처리 함수명을 뽑아 acts와 맞추고, 괄호 설명형은 원문을 그대로 둠",
+ "verify": "probe_make_docs.py DMF0045 4.조회조건·버튼 동작 칸. 지금 'Click이 값 대입) 시 연동' 2행 → 기대 0행",
+ "rollback": "tools/Docs/make_docs.py.bak_<날짜>",
+ "impact": "fix",
+ "level": "",
+ "levelWhy": "",
+ "incident": "",
+ "screen": "",
+ "history": [
+  {
+   "at": "2026-12-03 18:26:24",
+   "by": "사용자",
+   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
+  }
+ ],
+ "self": true,
+ "check": "FU",
+ "selfKey": "FU|20261201154712_SELF",
+ "kind": "fix",
+ "autoWaitMs": 1801473984264,
+ "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+ "park": {
+  "group": "보완",
+  "at": "2026-12-03 18:26:24",
+  "by": "사용자 지시 2026-12-03 재취합",
+  "from": "미룬 항목"
+ },
+ "autoTried": false
+}

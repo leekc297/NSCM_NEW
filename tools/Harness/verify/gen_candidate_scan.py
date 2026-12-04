@@ -307,6 +307,9 @@ def selftest():
 
 
 def main(argv):
+    bad = [x for x in argv if x.startswith('-') and x not in ('--selftest', '--out', '--days', '--if-changed')]
+    if bad:   # 모르는 옵션 = 도움말 후 종료 코드 2(-h, --help 만이면 0)
+        print(__doc__); return 0 if set(bad) <= {'-h', '--help'} else 2
     if '--selftest' in argv:
         return selftest()
     val = lambda n, d: argv[argv.index(n) + 1] if n in argv and argv.index(n) + 1 < len(argv) else d

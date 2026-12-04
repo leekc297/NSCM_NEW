@@ -1,0 +1,31 @@
+{
+  "id": "20261203201717_SELF",
+  "at": "2026-12-03T20:17:17+09:00",
+  "ms": 1796296637803,
+  "source": "self",
+  "status": "pending",
+  "sig": "whole base 사본 n건 quick.json 계층 행을 현재 원문으로 다시 만듦",
+  "title": "whole-BASE 사본 29건, quick.json 계층 행을 현재 원문으로 다시 만듦",
+  "evidence": "roundtrip diff 30, staleManifest 30: tools/Harness/verify/*.py 29건(manifest.json sha256 ≠ 원문), tools/VibeManager/quick.json rows(manifest_entry sha256 ≠ 원문)",
+  "targets": [
+    "Doc/vm_multi_project/p3/manifest.json",
+    "Doc/vm_multi_project/p3/base/tools/Harness/verify/",
+    "Doc/vm_multi_project/p3/layers/quick/"
+  ],
+  "before_after": "roundtrip diffCount 30 → 0, staleManifestCount 30 → 0",
+  "verify": "python -u rt_build.py C:/Projects/NSCM --dry. 지금 잰 값 diff 30 stale 30, 기대 0. quick 은 같은 묶음 quick 12행 분류 안 반영 뒤 측정",
+  "rollback": "manifest.json, base/, layers/quick 이전 판 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261203123304_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796352969906,
+  "batchWait": "B20261202_110738xxxx"
+}

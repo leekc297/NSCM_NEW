@@ -3,7 +3,7 @@
   "at": "2026-12-02T04:27:54+09:00",
   "ms": 1796153274053,
   "source": "incident",
-  "status": "pending",
+  "status": "applied",
   "sig": "대조표 상태 해당 없음 띄어쓰기 을 제외 행으로 인식",
   "title": "대조표 상태 '해당 없음'(띄어쓰기)을 제외 행으로 인식",
   "evidence": "tools/Harness/verify/mapping_trace.py:540 RX_EXCL_ST 는 '해당없음'만 받음. SSP0005 대조표 79줄 상태 '해당 없음'이 X-LOC 검사로 감(T-9c47fb04 AI 판정 검토 메모와 일치). 다른 화면 영향 건수 미측정",
@@ -18,7 +18,102 @@
   "levelWhy": "오판 1건",
   "incident": "20261202_042049_R1_SSP0005",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T13:51:31+09:00",
+      "by": "claude-code a02a1add",
+      "what": "반영 전 점검 중 13:21:42 창 다시 로드로 끊김(13:20 병렬 묶음). 시도로 세지 않고 다시 대기"
+    },
+    {
+      "at": "2026-12-03T13:57:24+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T14:01:07+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4436, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1357"
+    },
+    {
+      "at": "2026-12-03T14:01:13+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T14:10:27+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T14:10:27+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 14:02:14 반영 전: python -m py_compile 통과, --selftest 'selftest 108/108', 제외 행 'screens 110 excl 1552 k4excl 1388 spaced 5 rows 11092'. 2026-12-03 14:02:56 반영 뒤: compile_ok, 'PASS T261 INC …' 4줄, 'selftest 112/112', 'screens 110 excl 1559 k4excl 1395 spaced 7 rows 11092', 'changed screens 4' · 변경 16개 파일 · 대상 목록 밖 변경 11개: Doc/verify/SSP0005/sheet_data_cond.md, tools/VibeManager/orch-state.js, .tmp_mt/excl_after.json, .tmp_mt/excl_after_k4.json, .tmp_mt/excl_before.json, .tmp_mt/self_after.txt",
+      "log": ".vibe\\logs\\2026-12-03T14-01-14_20261202042754INC_claude_orch.log",
+      "sec": 150,
+      "costUsd": 0.9471844,
+      "files": [
+        "Doc/verify/SSP0005/sheet_data_cond.md",
+        "tools/Harness/verify/make_test_report.py",
+        "tools/Harness/verify/mapping_trace.py",
+        "tools/Harness/verify/prereq.py",
+        "tools/Harness/verify/sheet_data_cond.py",
+        "tools/Harness/verify/timing_report.py",
+        "tools/VibeManager/orch-state.js",
+        ".tmp_mt/excl_after.json",
+        ".tmp_mt/excl_after_k4.json",
+        ".tmp_mt/excl_before.json",
+        ".tmp_mt/self_after.txt",
+        ".tmp_mt/self_before.txt",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v1.xlsx.style.csv",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v2.xlsx.style.csv",
+        "Doc/테스트결과서/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v2.xlsx",
+        "Doc/테스트결과서/old/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v1.xlsx"
+      ]
+    }
+  ],
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796273819931,
+  "autoFp": "e077e84771",
+  "testsChecked": true,
+  "applyStartMs": 1796274073445,
+  "aiEndMs": 1796274224376,
+  "verifyJudge": {
+    "at": "2026-12-03T14:03:53+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1357",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796274627514,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/mapping_trace.py --selftest: 반영 전 selftest 108/108 → 반영 뒤 112/112(INC 사례 4건 PASS: 해당없음=제외, '해당 없음 (공용 처리)'=제외, 해당 없음 행=X-REASON 만, '해당 사항 있음'=제외 아님). 화면별 제외 행 수(parse_mapping+is_excl 를 원본에서 추출해 110화면 대조표 집계): 전체 1552 → 1559, 바뀐 화면 4개 shipment-working-day(SSP0005) 26→28, plan-control 21→24, capa-line-assign 5→6, inventory-raw 0→1. K4 제외 정규식 기준 1388 → 1395. 근거 행 shipment-working-day 79줄 '해당 없음' 포함 확인"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/mapping_trace.py"
+    ],
+    "verify_result": "2026-12-03 14:02:14 반영 전: python -m py_compile 통과, --selftest 'selftest 108/108', 제외 행 'screens 110 excl 1552 k4excl 1388 spaced 5 rows 11092'. 2026-12-03 14:02:56 반영 뒤: compile_ok, 'PASS T261 INC …' 4줄, 'selftest 112/112', 'screens 110 excl 1559 k4excl 1395 spaced 7 rows 11092', 'changed screens 4'. spaced 5→7 은 상태 열 없는 표의 대체 정규식(442줄)이 새로 잡은 2건",
+    "note": "개선안이 적은 줄 번호 540/440/2507 은 현재 542/442/2509 임(3곳 모두 반영). 전체 시험(run_all.js, engine_selfcheck.py)은 지시대로 실행하지 않음. 측정용 임시 파일 .tmp_mt/(저장소 안)와 %TEMP%/excl_count.py 는 삭제 명령이 권한 확인에 걸려 남아 있음. 지워야 함. 추가 확인 후보: 4화면에서 새로 제외 행이 된 7행은 사유 근거 검사(X-REASON)로 판정이 바뀜. 화면 CheckList 결과 변화는 미측정(화면 측정 필요)."
+  },
+  "snap": "prop_20261202042754_INC"
 }

@@ -1,0 +1,29 @@
+{
+  "id": "20261203113622_SELF",
+  "at": "2026-12-03T11:36:22+09:00",
+  "ms": 1796265382495,
+  "source": "self",
+  "status": "pending",
+  "sig": "report.md 걸린 시간 표의 항목 n 행 다시 반영 중 갱신",
+  "title": "REPORT.md 걸린 시간 표의 항목 16 행 '다시 반영 중' 갱신",
+  "evidence": "REPORT.md 108줄(반영 뒤 기준 110줄) '20261202194314_SELF 로 다시 반영 중'. changed_outside.md, git_same.md 는 19:46:32~19:47:56 측정 끝남",
+  "targets": [
+    "Doc/vm_multi_project/p2/REPORT.md"
+  ],
+  "before_after": "'다시 반영 중' → 20261202194314_SELF 반영 끝 시각과 소요(proposals json applyStartMs, appliedMs)",
+  "verify": "REPORT.md 전체 '반영 중' 수 = 1(43줄 거절 조건만). 지금 2",
+  "rollback": "REPORT.md 해당 줄 원복",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202202726_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796288491888,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

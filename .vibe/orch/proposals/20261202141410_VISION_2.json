@@ -1,24 +1,38 @@
 {
-  "id": "20261202141410_VISION_2",
-  "at": "2026-12-02T14:14:10+09:00",
-  "ms": 1796188450991,
-  "source": "vision",
-  "status": "pending",
-  "sig": "컨설팅 run_verify 시작 구간 순서를 진입 확인 엔진 점검으로 바꿈 진입 실패면 엔진 점검 생략",
-  "title": "컨설팅: run_verify 시작 구간 순서를 진입 확인 → 엔진 점검으로 바꿈(진입 실패면 엔진 점검 생략)",
-  "evidence": "_timing.csv: engine_selfcheck.py 13:58:56 76.1초 → screen_sync.py 4.0초 → 진입 확인 131.2초 rc 7. 측정을 시작하지 않았으므로 76.1초 엔진 점검 결과는 쓰이지 않음. run_verify.py:1435~1442 진입 확인 호출, 엔진 점검은 그 앞 timing_call('engine_selfcheck.py'). 엔진 점검은 검사기 파일만 보고(engine_selfcheck.py:248 fingerprint) 진입 확인은 화면과 서버만 봄. 둘은 서로 결과를 쓰지 않음",
-  "targets": [
-    "tools/Harness/verify/run_verify.py"
-  ],
-  "before_after": "전: 엔진 점검 → 소스 받기 → 진입 확인. 진입 실패여도 엔진 점검 76.1초를 먼저 씀 → 후: 소스 받기 → 진입 확인 → 엔진 점검. 진입 실패면 엔진 점검을 돌리지 않고 _timing.csv 에 '엔진 점검 생략(진입 실패)' 행을 남김. 진입 성공 실행의 총 소요와 판정은 그대로",
-  "verify": "반영 때: python tools/Harness/verify/run_verify.py --selftest(517, 529줄 시작 구간 순서 시험을 새 순서로 고치고 진입 실패 때 엔진 점검 미호출 시험 추가), python tools/Harness/verify/engine_selfcheck.py. 반영 뒤: 다음 CheckList 실행 _timing.csv pre 행 순서와 진입 실패 실행의 시작 구간 합계 확인",
-  "rollback": "run_verify.py 를 반영 직전 .bak 판으로 되돌림",
-  "impact": "core",
-  "level": "L3",
-  "levelWhy": "",
-  "incident": "",
-  "screen": "",
-  "history": [],
-  "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261203042419_SELF"
+ "id": "20261202141410_VISION_2",
+ "at": "2026-12-02T14:14:10+09:00",
+ "ms": 1796188450991,
+ "source": "vision",
+ "status": "pending",
+ "sig": "컨설팅 run_verify 시작 구간 순서를 진입 확인 엔진 점검으로 바꿈 진입 실패면 엔진 점검 생략",
+ "title": "컨설팅: run_verify 시작 구간 순서를 진입 확인 → 엔진 점검으로 바꿈(진입 실패면 엔진 점검 생략)",
+ "evidence": "_timing.csv: engine_selfcheck.py 13:58:56 76.1초 → screen_sync.py 4.0초 → 진입 확인 131.2초 rc 7. 측정을 시작하지 않았으므로 76.1초 엔진 점검 결과는 쓰이지 않음. run_verify.py:1435~1442 진입 확인 호출, 엔진 점검은 그 앞 timing_call('engine_selfcheck.py'). 엔진 점검은 검사기 파일만 보고(engine_selfcheck.py:248 fingerprint) 진입 확인은 화면과 서버만 봄. 둘은 서로 결과를 쓰지 않음",
+ "targets": [
+  "tools/Harness/verify/run_verify.py"
+ ],
+ "before_after": "전: 엔진 점검 → 소스 받기 → 진입 확인. 진입 실패여도 엔진 점검 76.1초를 먼저 씀 → 후: 소스 받기 → 진입 확인 → 엔진 점검. 진입 실패면 엔진 점검을 돌리지 않고 _timing.csv 에 '엔진 점검 생략(진입 실패)' 행을 남김. 진입 성공 실행의 총 소요와 판정은 그대로",
+ "verify": "반영 때: python tools/Harness/verify/run_verify.py --selftest(517, 529줄 시작 구간 순서 시험을 새 순서로 고치고 진입 실패 때 엔진 점검 미호출 시험 추가), python tools/Harness/verify/engine_selfcheck.py. 반영 뒤: 다음 CheckList 실행 _timing.csv pre 행 순서와 진입 실패 실행의 시작 구간 합계 확인",
+ "rollback": "run_verify.py 를 반영 직전 .bak 판으로 되돌림",
+ "impact": "core",
+ "level": "L3",
+ "levelWhy": "",
+ "incident": "",
+ "screen": "",
+ "history": [
+  {
+   "at": "2026-12-03 18:26:24",
+   "by": "사용자",
+   "what": "BATCH JOB 재취합: 기능 추가 → VM 전환 연결 묶음으로 보류. 종전 위치 지금 묶음"
+  }
+ ],
+ "kind": "fix",
+ "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+ "park": {
+  "group": "VM 전환 연결",
+  "at": "2026-12-03 18:26:24",
+  "by": "사용자 지시 2026-12-03 재취합",
+  "from": "지금 묶음"
+ },
+ "autoWaitMs": 1801473984264,
+ "autoTried": false
 }

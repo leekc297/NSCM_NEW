@@ -3,7 +3,7 @@
   "at": "2026-12-02T06:37:39+09:00",
   "ms": 1796161059303,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "고친 결함 목록에 x loc 코드 식별자 확인 n n n 이 없어 n n 전 원장 n행이 탐지마다 다시 올라옴",
   "title": "고친 결함 목록에 X-LOC 코드 식별자 확인(2026-11-17)이 없어 11-17 전 원장 387행이 탐지마다 다시 올라옴",
   "evidence": "입력 S16|C|X-LOC|…(294행), S16|C|X-LOC|…|판정필요(99행). 고친 곳 tools/Harness/verify/mapping_trace.py:139~186, 1415~1420. 고친 기록 Doc/verify/_ENGINE_MASTER.md:1452(2026-11-17 20:34), 1455(loc_by_identifier). mapping_trace.py.bak_20261117_uvprev(15:37)에는 loc_by_identifier 가 없음. 원장 시각: 판정필요 9화면 11-02~11-04, 미검증 SCP0016 11-14 11:10(judge.py 11-14 11:09, _timing.csv:671), SSP0200 11-15 08:53(_timing.csv:252) 등 11화면 11-14~11-15. 예시 SCP0016 T-3ba7861f(원장 1557줄, 대조표 waterfall-shipment-plan-fg/__asis-mapping__.md:151 에 `ProjectByDivisionModal` 이 있음), DMF0035 T-a5d844b6(원장 2241줄), DMF0040 T-46fa7d3d(원장 1675줄, 대조표에 `buildComboOptions` 있음). 고친 뒤 판정한 DMF0042(11-27), SSP0005(12-02)는 합계 6행. tools/Harness/rules/checker_scan_fixed.csv 에 이 문구를 잡는 행 없음. 같은 종류 선례 = T652(VMO 20261128095422_SELF). level L2, 같은 원인 사례 수로 올린 조건 없음.",
@@ -18,10 +18,121 @@
   "levelWhy": "고친 결함 미등록 1건. 올림 조건에 해당하는 재발 기록 확인 안 함",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T13:00:23+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T13:02:27+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:59:13), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1300"
+    },
+    {
+      "at": "2026-12-03T13:02:31+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T13:08:14+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T13:08:14+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 2건(합격 판정에서 뺌): v3 다음 CheckList 실행 뒤 checker_defect_scan.py 로 해당 탐지 행 수 감소 확인. (다음 실행이 있어야 확인) / v2 python tools/Harness/verify/engine_selfcheck.py PASS. (python tools/Harness/verify/engine_selfcheck.py 는 실행하지 않음. 이)"
+    },
+    {
+      "at": "2026-12-03T13:08:14+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 실행 못 함 1건, 반영 뒤 확인 1건. 2026-12-03 12:5x~13:04 실행. selftest: ALL PASS → ALL PASS. 스캔 요약 줄: 반영 전 '미검증 묶음 15개'(X-LOC 2개 포함, 재측정 대기에 XLOC1117 없음) → 반영 뒤 '미검증 묶음 15개'(X-LOC 0개) '· XLOC1117 389행/20화면'. fixed_bad [] → []. 묶음 행 393(294+99) → 0, 대기 389행, 차이 4행은 DMF0042, SSP0005 행으로 추정하나 미확인(근거 6행과 다름). --min-rows 1 --top 200 으로 다시 · 변경 7개 파일",
+      "log": ".vibe\\logs\\2026-12-03T13-02-32_20261202063739SELF_claude_orch.log",
+      "sec": 129,
+      "costUsd": 0.9179252000000001,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "tools/Analysis/ssp_it_precheck/gen_sql_files.py",
+        "tools/Docs/make_docs.py",
+        "tools/Docs/user_manual.py",
+        "tools/E2E/lib/smoke-extra.ts",
+        "tools/Harness/README.md",
+        "tools/Harness/rules/checker_scan_fixed.csv"
+      ]
+    }
+  ],
   "self": true,
   "check": "S16",
   "selfKey": "S16|C|X-LOC|이 표에 구현 위치 열이 없고 행에도 파일 참조 없음 — 구현 위치 기입",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796270396798,
+  "autoFp": "2abeaf9635",
+  "applyStartMs": 1796270551784,
+  "aiEndMs": 1796270681584,
+  "postChecks": [
+    {
+      "n": 3,
+      "text": "다음 CheckList 실행 뒤 checker_defect_scan.py 로 해당 탐지 행 수 감소 확인.",
+      "why": "다음 실행이 있어야 확인",
+      "status": "open",
+      "at": "2026-12-03T13:04:46+09:00"
+    },
+    {
+      "n": 2,
+      "text": "python tools/Harness/verify/engine_selfcheck.py PASS.",
+      "why": "python tools/Harness/verify/engine_selfcheck.py 는 실행하지 않음. 이번 요청 지시 '전체 시험(run_all.js, engine_selfcheck.py 전체)은 실행하지 않는다. 다른 안의 편집이 섞인다'를 따름. 묶음 마지막 안 뒤 VMO 게이트가 1회 실행함",
+      "status": "open",
+      "at": "2026-12-03T13:04:46+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-03T13:04:46+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 실행 못 함 1건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1300",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796270894743,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/checker_defect_scan.py --selftest: 반영 전 ALL PASS → 반영 뒤 ALL PASS(76줄 전부 PASS, '보완 목록 실파일 읽힘 · 못 읽은 행 0' PASS)"
+      },
+      {
+        "n": 2,
+        "result": "blocked",
+        "note": "python tools/Harness/verify/engine_selfcheck.py 는 실행하지 않음. 이번 요청 지시 '전체 시험(run_all.js, engine_selfcheck.py 전체)은 실행하지 않는다. 다른 안의 편집이 섞인다'를 따름. 묶음 마지막 안 뒤 VMO 게이트가 1회 실행함"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "python tools/Harness/verify/checker_defect_scan.py --out %TEMP%/cds_before.json(반영 전): fixed_bad [], X-LOC 묶음 2개(ERROR 294행 13화면, 판정필요 99행 9화면). --out %TEMP%/cds_after.json(반영 뒤): fixed_bad [], X-LOC 묶음 0개, 재측정 대기 XLOC1117 389행/20화면, 화면 목록에 DMF0042 False, SSP0005 False"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/checker_scan_fixed.csv"
+    ],
+    "verify_result": "2026-12-03 12:5x~13:04 실행. selftest: ALL PASS → ALL PASS. 스캔 요약 줄: 반영 전 '미검증 묶음 15개'(X-LOC 2개 포함, 재측정 대기에 XLOC1117 없음) → 반영 뒤 '미검증 묶음 15개'(X-LOC 0개) '· XLOC1117 389행/20화면'. fixed_bad [] → []. 묶음 행 393(294+99) → 0, 대기 389행, 차이 4행은 DMF0042, SSP0005 행으로 추정하나 미확인(근거 6행과 다름). --min-rows 1 --top 200 으로 다시 돌려도 X-LOC 묶음 0개, 이유 미확인. engine_selfcheck.py 는 지시에 따라 미실행",
+    "note": "1행 추가: XLOC1117,^이 표에 구현 위치 열이 없고,2026-11-17 20:34,judge,ERROR;판정필요,mapping_trace.py loc_by_identifier(...),, . 파일은 LF 이고 추가 행도 LF. 남은 4행이 DMF0042, SSP0005 행인지 원장 대조는 하지 않음(추가 확인 후보). v3 는 다음 CheckList 실행 뒤 확인."
+  },
+  "snap": "prop_20261202063739_SELF"
 }

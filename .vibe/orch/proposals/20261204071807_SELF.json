@@ -1,0 +1,39 @@
+{
+  "id": "20261204071807_SELF",
+  "at": "2026-12-04T07:18:07+09:00",
+  "ms": 1796336287362,
+  "source": "self",
+  "status": "pending",
+  "sig": "engine selfcheck spawn fail split",
+  "title": "엔진 점검이 프로세스 시작 실패(종료 코드 3221225794, 오류 문구 없음)를 구문 검사, 자체 시험의 신규 실패로 세지 않고 '프로세스 시작 실패' 묶음으로 따로 셈",
+  "evidence": "Doc/verify/_engine_selfcheck.json at 2026-12-04 07:11:05, mode full, 14.5초, counts JS_SYNTAX 278(신규 278), SELFTEST_JS 49, SELFTEST_PY 100, RULE_REGISTRY 1, GEN_SMOKE 1. 합계 429 = S7 '신규 실패 429건'. SELFTEST_JS, SELFTEST_PY, GEN_SMOKE 줄은 'exit 3221225794 · '(문구 없음), JS_SYNTAX 줄은 파일 이름 뒤 문구 없음. 8초 뒤 07:11:13 창 다시 로드(.vibe/orch/activations.jsonl pid 13492). engine_selfcheck.py:144-151 chk_js 가 node --check 종료 코드를 적지 않고 stderr 의 Error 줄만 적음. :182-184, :204-205, :227-229 는 종료 코드만 적음. :104-115 par_run 은 실패 항목을 혼자 1번 더 돌릴 뿐 시작 실패를 따로 나누지 않음. :342-345 이 결과가 신규 실패로 잡혀 result FAIL",
+  "targets": [
+    "tools/Harness/verify/engine_selfcheck.py"
+  ],
+  "before_after": "종료 코드 3221225794(0xC0000142) 또는 node --check 가 0 이 아닌데 stderr 가 빈 항목 = 각 검사(JS_SYNTAX, SELFTEST_JS, SELFTEST_PY, RULE_REGISTRY, GEN_SMOKE)의 신규 실패로 셈 → 그 항목은 각 검사에서 빼고 새 묶음 ENV_SPAWN('<검사> <파일> 프로세스 시작 실패 exit <코드>')에 넣음. ENV_SPAWN 도 신규 실패로 세어 result FAIL, 시작 막힘은 그대로. chk_js 실패 문구에 exit 코드를 붙임. selftest 에 시작 실패 분리 사례 1건 추가",
+  "verify": "python tools/Harness/verify/engine_selfcheck.py --selftest: 반영 전 10/10 → 반영 뒤 기대 11/11(시작 실패 분리 사례 추가)",
+  "rollback": "engine_selfcheck.py 를 반영 전 사본으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "1회 실행(2026-12-04 07:11:05)의 오판 1건. 같은 원인 재발 기록은 확인 못 함",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "self": true,
+  "check": "S7",
+  "selfKey": "S7|engine",
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-04 07:18:12",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801520292861,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

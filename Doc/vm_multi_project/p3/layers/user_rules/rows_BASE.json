@@ -785,7 +785,7 @@
     {
       "key": "R181",
       "ord": 1810,
-      "text": "{\n   \"id\": \"R181\",\n   \"at\": \"2026-11-20 20:45\",\n   \"quote\": \"VMW 도 같은 글래스모피즘으로 적용해주세요\",\n   \"rule\": \"VM 웹뷰(VMO, VMW, WORKBENCH, FLOW 등)는 사용자가 고른 한 가지 디자인 양식(글래스모피즘)을 같게 씀\",\n   \"category\": \"ui-look\",\n   \"scope\": \"orchestra.js, jobs.js, workbench.js, flow-panel.js, menu-view.js, prompt-panel.js, history.js, tabview.js CSS\",\n   \"check\": \"웹뷰마다 배경, 테두리, 반투명, blur 값을 비교해 VMO 양식과 다른 웹뷰를 찾음\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\",\n   \"also\": [\n    \"2026-11-20T22:52:39+09:00 Workbench 도 같은 글래스모피즘으로 적용해주세요\",\n    \"2026-11-20T23:09:42+09:00 FLOW 탭도 같은 글래스모피즘으로 적용해주세요\"\n   ]\n  }"
+      "text": "{\n   \"id\": \"R181\",\n   \"at\": \"2026-11-20 20:45\",\n   \"quote\": \"VMW 도 같은 글래스모피즘으로 적용해주세요\",\n   \"rule\": \"VM 웹뷰(VMO, VMW, WORKBENCH, FLOW 등)는 사용자가 고른 한 가지 디자인 양식(글래스모피즘)을 같게 씀\",\n   \"category\": \"ui-look\",\n   \"scope\": \"orchestra.js, jobs.js, workbench.js, flow-panel.js, menu-view.js, prompt-panel.js, history.js, tabview.js CSS\",\n   \"check\": \"웹뷰마다 배경, 테두리, 반투명, blur 값을 비교해 VMO 양식과 다른 웹뷰를 찾음\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\",\n   \"also\": [\n    \"2026-11-20T22:52:39+09:00 Workbench 도 같은 글래스모피즘으로 적용해주세요\",\n    \"2026-11-20T23:09:42+09:00 FLOW 탭도 같은 글래스모피즘으로 적용해주세요\",\n    \"2026-12-03T10:38:43+09:00 ZOOM IN 으로 들어가서 보이는 상세 BOARD 의 경우에도 세련된 디자인으로 디자인에 신경 써주세요.\"\n   ]\n  }"
     },
     {
       "key": "R182",
@@ -1330,7 +1330,7 @@
     {
       "key": "R312",
       "ord": 3120,
-      "text": "{\n   \"id\": \"R312\",\n   \"at\": \"2026-11-30 16:18\",\n   \"quote\": \"VMO - 상황판 - 지금 실행 중 에 BATCH JOB 실행 목록이 보이지 않습니다. 작업을 하고 있지 않나요?\",\n   \"rule\": \"실행 중을 보이는 화면은 AI 호출이 없는 구간(반영 전 점검, 게이트, 대기)을 포함해 진행 중인 묶음 작업(BATCH JOB)을 완료 수, 지금 하는 항목, 대기 사유와 함께 보임\",\n   \"category\": \"flow\",\n   \"scope\": \"orchestra.js 지금 실행 중(aRun, bjRunCards), jobs.js 실행 중 작업 줄, workbench.js 상단 실행 표시, menu-view.js 상태 표시\",\n   \"check\": \"실행 중 목록을 그리는 함수의 자료 원천을 나열해 BATCH JOB 상태, VMW 작업, 체인, 자가진단, 반영 게이트 중 빠진 것을 찾음. AI 호출 여부만으로 실행 중을 정하는 식을 찾음\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\"\n  }"
+      "text": "{\n   \"id\": \"R312\",\n   \"at\": \"2026-11-30 16:18\",\n   \"quote\": \"VMO - 상황판 - 지금 실행 중 에 BATCH JOB 실행 목록이 보이지 않습니다. 작업을 하고 있지 않나요?\",\n   \"rule\": \"실행 중을 보이는 화면은 AI 호출이 없는 구간(반영 전 점검, 게이트, 대기)을 포함해 진행 중인 묶음 작업(BATCH JOB)을 완료 수, 지금 하는 항목, 대기 사유와 함께 보임\",\n   \"category\": \"flow\",\n   \"scope\": \"orchestra.js 지금 실행 중(aRun, bjRunCards), jobs.js 실행 중 작업 줄, workbench.js 상단 실행 표시, menu-view.js 상태 표시\",\n   \"check\": \"실행 중 목록을 그리는 함수의 자료 원천을 나열해 BATCH JOB 상태, VMW 작업, 체인, 자가진단, 반영 게이트 중 빠진 것을 찾음. AI 호출 여부만으로 실행 중을 정하는 식을 찾음\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\",\n   \"also\": [\n    \"2026-12-03T10:41:17+09:00 이번 BATCH JOB 은 오래 실행되네요. 실제 수행되고 있는지 확인해주세요.\"\n   ]\n  }"
     },
     {
       "key": "R313",

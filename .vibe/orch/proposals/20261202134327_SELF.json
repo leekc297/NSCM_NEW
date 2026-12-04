@@ -3,7 +3,7 @@
   "at": "2026-12-02T13:43:27+09:00",
   "ms": 1796186607957,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "screenid 식 결정을 결정 목록에 기록",
   "title": "screenId 식 결정을 결정 목록에 기록",
   "evidence": "Doc/asisfacts/screens 폴더 445개 중 플랜 예시 식 일치 385개, 불일치 60개(13:42:26 실측)",
@@ -19,10 +19,89 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T11:28:01+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T11:32:21+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 180/182개 파일 통과(PASS 4312, FAIL 3)(시험 다시 잼: 앞 S2 도중 변경(VM 밖 파일 변경: vm/user_checks.json, vm/user_rules.json)), 정의 정합 통과, 문장 규칙 위반 0, 점검 도중 VM 파일이 계속 바뀜(3회), 재측정 필요 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261203_self1128"
+    },
+    {
+      "at": "2026-12-03T11:32:26+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T11:36:21+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 182/182개 파일 통과(PASS 4315, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T11:36:21+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 11:32:46 반영 전: same:false, 플랜 식 일치 385/445(불일치 60 = DM 21, GSCM_ 9, GSD 7, NSD 7, NMM 5, FM 3, MM 3, FDM 2, DEMO 1, NLE 1, NPP 1), 결정 항목 없음 → 11:33:22 반영 뒤: same:true, dirs 445 plan match 445, G1 items 1, 20261202134327_SELF 1. 줄 끝: 결정 목록 CRLF 292/292, 플랜 LF 633(CR 0) 유지 · 변경 6개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/orch-usercheck.js.style.csv, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/test/t_batch_dep_stall.js",
+      "log": ".vibe\\logs\\2026-12-03T11-32-26_20261202134327SELF_claude_orch.log",
+      "sec": 71,
+      "costUsd": 0.6738243,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "Doc/vm_multi_project/p2/REPORT.md",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/test/t_batch_dep_stall.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261202133644_SELF",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261202105219_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796264873121,
+  "autoFp": "1e0a2e16d6",
+  "applyStartMs": 1796265146098,
+  "verifyJudge": {
+    "at": "2026-12-03T11:33:43+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 182/182개 파일 통과(PASS 4315, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261203_self1128",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796265381166,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node -e 로 vibe/project.json screenId 와 플랜 120줄 식 비교: 반영 전 same:false → 반영 뒤 same:true. 플랜 식에 맞는 Doc/asisfacts/screens 폴더: 385/445 → 445/445. 결정 목록 G1 항목: 0건 → 1건(11:33:22)"
+      }
+    ],
+    "changed_files": [
+      "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+      "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+    ],
+    "verify_result": "11:32:46 반영 전: same:false, 플랜 식 일치 385/445(불일치 60 = DM 21, GSCM_ 9, GSD 7, NSD 7, NMM 5, FM 3, MM 3, FDM 2, DEMO 1, NLE 1, NPP 1), 결정 항목 없음 → 11:33:22 반영 뒤: same:true, dirs 445 plan match 445, G1 items 1, 20261202134327_SELF 1. 줄 끝: 결정 목록 CRLF 292/292, 플랜 LF 633(CR 0) 유지",
+    "note": "플랜 120줄 식을 ^(?:(?:DEMO|DMF|DM|FDM|FM|FPC|FP|GSD|MM|NLE|NMM|NPP|NSD|SCM|SCP|SSP)\\d+|GSCM_[A-Z]+)$ 로 바꿈. 결정 목록 끝에 '2026-12-03 11:3x VM 멀티 프로젝트 project.json 화면 ID 식 권장안' 절과 G1 항목을 추가함. screens 폴더 안 446개 중 _index.csv 는 파일이라 폴더 수 445개로 셈. 대상이 .js 가 아니어서 구문 검사는 해당 없음. 전체 시험은 VMO 게이트가 실행함"
+  },
+  "snap": "prop_20261202134327_SELF"
 }

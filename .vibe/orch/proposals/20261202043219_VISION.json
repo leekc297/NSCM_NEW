@@ -3,7 +3,7 @@
   "at": "2026-12-02T04:32:19+09:00",
   "ms": 1796153539196,
   "source": "vision",
-  "status": "pending",
+  "status": "applied",
   "sig": "컨설팅 퇴행 확인과 행 단위 재측정 뒤에 권장안 적용 행을 다시 적용해 스스로 만든 미검증이 문서에 남지 않게 함",
   "title": "컨설팅: 퇴행 확인과 행 단위 재측정 뒤에 권장안 적용 행을 다시 적용해 스스로 만든 미검증이 문서에 남지 않게 함",
   "evidence": "Doc/verify/SSP0014/regress_rows.json 5행이 ai_recommend.csv 의 applied 5행(12-01 22:02:42)과 같음. judge.py:938~945 가 실행마다 되돌리고 '분류 뒤 decide_apply 가 다시 적용한다' 고 적혀 있으나 다시 적용하는 곳은 unverified_resolve.py:713 1곳이며 row_run.py:199 fold, 383 regress 에는 없음. 로그: REC_RESET 2, 판정 ERROR 4 → 6, 문서 v12 ERROR 6, 해소 게이트 열린 행 0",
@@ -21,10 +21,144 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T19:01:03+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T19:03:23+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 68개 파일 통과, 시험 194/194개 파일 통과(PASS 4615, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:00:08), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1901"
+    },
+    {
+      "at": "2026-12-03T19:03:29+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T19:05:59+09:00",
+      "by": "VMO",
+      "what": "반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 편집만 되돌림 · 대상 파일 4개(decide_apply.py AI 편집 5건만 되돌림(반영 전과 같음) / row_run.py AI 편집 1건만 되돌림(반영 전과 같음) / _checker_defects.md AI 편집 1건만 되돌림(반영 전과 같음)) · 다시 대기(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-03T19:07:05+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T19:09:50+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 68개 파일 통과, 시험 194/194개 파일 통과(PASS 4615, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1907"
+    },
+    {
+      "at": "2026-12-03T19:09:55+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T19:12:28+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 6개(tools/Harness/verify/decide_apply.py, tools/Harness/verify/row_run.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-03T19:19:02+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 69개 파일 통과, 시험 194/194개 파일 통과(PASS 4629, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T19:19:02+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v3 반영 뒤 확인: 다음 CheckList 의 regress_rows.json 과 ai_recommend.csv 를 대조 (다음 실행이 있어야 확인)"
+    },
+    {
+      "at": "2026-12-03T19:19:02+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 반영 뒤 확인 1건. 반영 전(2026-12-03 19:10:38): test_decide_reapply.py 파일 없음(실행 불가), decide_apply --selftest 13/13 PASS, row_run --selftest 19/19 PASS → 반영 뒤(19:11:44): test_decide_reapply 8/8 TEST OK, decide_apply --selftest 15/15 SELFTEST OK, row_run --selftest 19/19 selftest OK, engine_selfcheck --selftest 10/10, py_ · 변경 12개 파일 · 대상 목록 밖 변경 3개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/workbench.js, tools/VibeManager/vma-title.js",
+      "log": ".vibe\\logs\\2026-12-03T19-09-57_20261202043219VISION_claude_orch.log",
+      "sec": 145,
+      "costUsd": 1.4110477000000006,
+      "files": [
+        "Doc/verify/_checker_defects.md",
+        "Doc/vm_multi_project/p0/P0_REPORT.md",
+        "Doc/vm_multi_project/p0/_git_status_after.txt",
+        "Doc/vm_multi_project/p4/B1/ledger.json",
+        "Doc/vm_multi_project/p4/p4_bundle.py",
+        "tools/Harness/verify/decide_apply.py",
+        "tools/Harness/verify/facts_lockrules.py",
+        "tools/Harness/verify/row_run.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/workbench.js",
+        "tools/Harness/verify/test_decide_reapply.py",
+        "tools/VibeManager/vma-title.js"
+      ]
+    }
+  ],
   "newFiles": [
     "tools/Harness/verify/test_decide_reapply.py"
   ],
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261202131426_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796292420761,
+  "autoFp": "5333131cd0",
+  "testsChecked": true,
+  "applyStartMs": 1796292595253,
+  "interrupted": true,
+  "aiEndMs": 1796292742553,
+  "postChecks": [
+    {
+      "n": 3,
+      "text": "반영 뒤 확인: 다음 CheckList 의 regress_rows.json 과 ai_recommend.csv 를 대조",
+      "why": "다음 실행이 있어야 확인",
+      "status": "open",
+      "at": "2026-12-03T19:12:28+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-03T19:12:28+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 69개 파일 통과, 시험 194/194개 파일 통과(PASS 4629, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼"
+  },
+  "selfTag": "20261203_self1907",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796293142502,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "19:11:44 python tools/Harness/verify/test_decide_reapply.py → TEST OK 8/8. decide_apply.py --selftest → SELFTEST OK 15/15(반영 전 13/13). row_run.py --selftest → selftest OK 19/19(반영 전 19/19). engine_selfcheck.py 는 지시(전체 시험 실행 금지)에 따라 --selftest 만 실행 → 10/10. 전체 실행은 VMO 게이트 몫"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "test_decide_reapply.py 사례: 실측 같음(공백 차이만) = R1 판정필요 다시 적용 PASS, 실측 다름 = R2 ERROR 유지·보고 PASS, base 없는 행 = R3 적용 안 함 PASS, 이미 PASS 인 행 = R4 적용 안 함 PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/decide_apply.py",
+      "tools/Harness/verify/row_run.py",
+      "tools/Harness/verify/test_decide_reapply.py",
+      "Doc/verify/_checker_defects.md"
+    ],
+    "verify_result": "반영 전(2026-12-03 19:10:38): test_decide_reapply.py 파일 없음(실행 불가), decide_apply --selftest 13/13 PASS, row_run --selftest 19/19 PASS → 반영 뒤(19:11:44): test_decide_reapply 8/8 TEST OK, decide_apply --selftest 15/15 SELFTEST OK, row_run --selftest 19/19 selftest OK, engine_selfcheck --selftest 10/10, py_compile 3파일 COMPILE_OK, 0x08 제어 문자 0건",
+    "note": "decide_apply.reapply_rows(순수 함수)와 reapply(mid, say, vd) 추가. row_run.fold 끝에서 1회 호출(try, 실패 시 WARN). regress 는 fold 뒤 before, after 비교라 다시 적용한 행은 퇴행에서 빠지고 실측이 달라진 행만 ERROR 퇴행으로 남음. _checker_defects.md T827 1행 추가. v3(다음 CheckList 의 regress_rows.json, ai_recommend.csv 대조)는 반영 뒤 확인 항목이라 미확인. engine_selfcheck 전체, run_all.js 는 실행하지 않음(VMO 게이트 몫). 같은 묶음의 다른 안 파일(facts_lockrules.py, lockfacts_scan_ignore.csv, p4_bundle.py, ledger.json)은 읽지도 고치지도 않음. followups 없음."
+  },
+  "snap": "prop_20261202043219_VISION"
 }

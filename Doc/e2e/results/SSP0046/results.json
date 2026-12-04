@@ -108,7 +108,7 @@
     "updateSnapshots": "default",
     "updateSourceMethod": "patch",
     "version": "1.64.1",
-    "workers": 2,
+    "workers": 1,
     "webServer": null
   },
   "suites": [
@@ -150,6 +150,10 @@
                     {
                       "type": "authcrud",
                       "description": "kijung03.kim div=40 mode=no-save save=false insert=false delete=false editable=null saved=false found=false cleaned=true restored=true"
+                    },
+                    {
+                      "type": "dberr",
+                      "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
                     }
                   ],
                   "expectedStatus": "passed",
@@ -160,7 +164,7 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 23813,
+                      "duration": 24584,
                       "error": {
                         "message": "Error: [kijung03.kim] 대표 Division 40 가 Division 후보에 있음\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m",
                         "stack": "Error: [kijung03.kim] 대표 Division 40 가 Division 후보에 있음\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m\n    at C:\\Projects\\NSCM\\Doc\\e2e\\specs\\SSP0046.authcrud.spec.ts:32:116",
@@ -188,7 +192,7 @@
                       ],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-02T05:25:47.732Z",
+                      "startTime": "2026-12-03T12:37:20.085Z",
                       "annotations": [
                         {
                           "type": "authcrud",
@@ -205,6 +209,10 @@
                         {
                           "type": "authcrud",
                           "description": "kijung03.kim div=40 mode=no-save save=false insert=false delete=false editable=null saved=false found=false cleaned=true restored=true"
+                        },
+                        {
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
                         }
                       ],
                       "attachments": [
@@ -234,7 +242,7 @@
                       "workerIndex": 1,
                       "parallelIndex": 0,
                       "status": "failed",
-                      "duration": 24797,
+                      "duration": 25186,
                       "error": {
                         "message": "Error: [kijung03.kim] 대표 Division 40 가 Division 후보에 있음\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m",
                         "stack": "Error: [kijung03.kim] 대표 Division 40 가 Division 후보에 있음\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m\n    at C:\\Projects\\NSCM\\Doc\\e2e\\specs\\SSP0046.authcrud.spec.ts:32:116",
@@ -262,7 +270,7 @@
                       ],
                       "stderr": [],
                       "retry": 1,
-                      "startTime": "2026-12-02T05:26:19.028Z",
+                      "startTime": "2026-12-03T12:37:49.323Z",
                       "annotations": [
                         {
                           "type": "authcrud",
@@ -279,6 +287,10 @@
                         {
                           "type": "authcrud",
                           "description": "kijung03.kim div=40 mode=no-save save=false insert=false delete=false editable=null saved=false found=false cleaned=true restored=true"
+                        },
+                        {
+                          "type": "dberr",
+                          "description": "BE 5xx 1건 (500 notice/44/attachments) · 같은 시간 BE 로그 DB 오류 0건: "
                         }
                       ],
                       "attachments": [
@@ -320,8 +332,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-02T05:25:47.121Z",
-    "duration": 60620.904,
+    "startTime": "2026-12-03T12:37:19.563Z",
+    "duration": 59308.546,
     "expected": 0,
     "skipped": 0,
     "unexpected": 1,

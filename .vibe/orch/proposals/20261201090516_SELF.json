@@ -3,7 +3,7 @@
   "at": "2026-12-01T09:05:16+09:00",
   "ms": 1796083516494,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "vmo view list 자르기 기준 마지막 활동 끝나지 않은 것 전부",
   "title": "VMO 개선안, 사건 목록을 보낼 때 끝나지 않은 것은 자르지 않고 나머지는 마지막 활동 순으로 자름(화면, 감지기 같은 시각 함수)",
   "evidence": "workbench.js:3213, 3223, orch-improve.js:37-39, orch-watch.js:50-53, orchestra.js:691, 729, 778, 785, 796, 813, orch-usercheck.js:30, 983-984, .vibe/orch/usercheck/ui.json miss, events.jsonl:4158, 12226, 12230 · 진단 사다리 묶음 L3|usercheck|U8",
@@ -121,7 +121,117 @@
   "levelWhy": "U8 표시 누락 사건 20261124_230425_R12_ALL, 20261201_090105_R12_ALL 2건(재발 2건 기준 충족)이 같은 자르기에서 나옴. ui.json 10분 넘는 prop 누락 14행이 100번째 밖",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T18:38:28+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T18:38:47+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 68개 파일 통과, 시험 193/193개 파일 통과(PASS 4590, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 18:38:13), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261203_self1838"
+    },
+    {
+      "at": "2026-12-03T18:38:52+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T18:48:40+09:00",
+      "by": "VMO",
+      "what": "게이트 도중 다른 작업이 바꾼 파일 3개: tools/VibeManager/extension.js, tools/VibeManager/package.json, tools/VibeManager/test/t_wb_free.js · 게이트 다시 잼 2회(VM 파일 변경 / VM 파일 변경)"
+    },
+    {
+      "at": "2026-12-03T18:48:41+09:00",
+      "by": "VMO",
+      "what": "게이트 판정 보류. 반영 중에 AI 가 고치지 않은 파일이 바뀜(다른 작업): tools/VibeManager/extension.js, tools/VibeManager/package.json, tools/VibeManager/test/t_wb_free.js · 새로 어긋난 항목 1건은 개선안 실패로 세지 않음 · 대상 파일 104개 되돌림(orch-improve.js AI 편집 2건만 되돌림(반영 전과 같음) / orch-watch.js AI 편집 2건만 되돌림(반영 전과 같음) / workbench.js AI 편집 1건만 되돌림(다른 쪽 편집 유지) / orchestra.js AI 편집 2건만 되돌림(반영 전과 같음) / t_orch_viewlist.js AI 편집 1건만 되돌림(반영 전과 같음)) · 10분 뒤 다시 시도"
+    },
+    {
+      "at": "2026-12-03T22:09:37+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T22:09:49+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 70개 파일 통과, 시험 198/198개 파일 통과(PASS 4798, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 22:09:02), 정의 정합 통과, 문장 규칙 위반 1 · 백업 태그 20261203_self2209"
+    },
+    {
+      "at": "2026-12-03T22:09:55+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T22:15:33+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 70개 파일 통과, 시험 198/198개 파일 통과(PASS 4805, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 1 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orchestra.js, workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-03T22:15:33+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v11 실데이터는 읽기만: 창 다시 로드 뒤 ui.json miss 에 tab prop, gapMs > 600000 새 행이 늘지 않음 (창 다시 로드 뒤 확인)"
+    },
+    {
+      "at": "2026-12-03T22:15:33+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 10건, 반영 뒤 확인 1건. 2026-12-03 22:10:42 반영 전: t_orch_viewlist.js PASS 43 'ALL PASS', usercheck 529/0, inc_time 8/0. 22:11:56 반영 뒤: node --check workbench.js, orchestra.js, t_orch_viewlist.js 통과('checks ok'). t_orch_viewlist.js PASS 50 'ALL PASS'. run_all.js 'ALL OK 파일 198/198 PASS 4805 FAIL 0 69.4s'. doc_style.py: orch · 변경 44개 파일 · 대상 목록 밖 변경 41개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/orchestra.js.style.csv, Doc/_doc_style/workbench.js.style.csv, Doc/verify/SSP0046/_test_timing.jsonl, Doc/verify/SSP0046/calls/_trace_W4_M4_팝업_선택값_반영_AS-IS_0.json, Doc/verify/SSP0046/calls/_verify_Division별_조회_오류_콤보_이름_F4_A2__0.json",
+      "log": ".vibe\\logs\\2026-12-03T22-09-56_claude_orch.log",
+      "sec": 252,
+      "costUsd": 1.3592202,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/_doc_style/orchestra.js.style.csv",
+        "Doc/_doc_style/workbench.js.style.csv",
+        "Doc/verify/SSP0046/_test_timing.jsonl",
+        "Doc/verify/SSP0046/calls/_trace_W4_M4_팝업_선택값_반영_AS-IS_0.json",
+        "Doc/verify/SSP0046/calls/_verify_Division별_조회_오류_콤보_이름_F4_A2__0.json",
+        "Doc/verify/SSP0046/calls/_verify_그리드_조작_K3_Ctrl_클릭_다중선택_헤더_클릭_열_선택_Copy_Ctrl_C_우클릭_Hide_Colum_0.json",
+        "Doc/verify/SSP0046/calls/_verify_동적_칸_정렬_방향키_응답_K1_L1__0.json",
+        "Doc/verify/SSP0046/calls/_verify_문서_시나리오_1_4_0.json",
+        "Doc/verify/SSP0046/calls/_verify_병합_셀_입력_Delete_원값_복원_H3_F5_D1_F3__0.json",
+        "Doc/verify/SSP0046/calls/_verify_조회조건_콤보_후보_품질_B1_B2__0.json",
+        "Doc/verify/SSP0046/calls/_verify_필터_유지_재조회_K1__0.json",
+        "Doc/verify/SSP0046/calls/_verify_필터_항목_연속_조회_본문_K1_G6__0.json",
+        "Doc/verify/SSP0046/combo_runtime.json",
+        "Doc/verify/SSP0046/dyn_facts.json",
+        "Doc/verify/SSP0046/e2e/load_samples.csv",
+        "Doc/verify/SSP0046/e2e/results_read10.json",
+        "Doc/verify/SSP0046/e2e/results_read7.json",
+        "Doc/verify/SSP0046/e2e/results_read8.json",
+        "Doc/verify/SSP0046/e2e/results_read9.json",
+        "Doc/verify/SSP0046/e2e/shots/index_trace.json",
+        "Doc/verify/SSP0046/e2e/shots/index_verify.json",
+        "Doc/verify/SSP0046/e2e/shots/trace_W4_M4_팝업_선택값_반영_AS_IS.png",
+        "Doc/verify/SSP0046/e2e/shots/verify_그리드_조작_K3_Ctrl_클릭_다중선택_헤더_클릭_열_선택_Copy_Ctrl_C_우클릭_Hide_Colum.png",
+        "Doc/verify/SSP0046/e2e/shots/verify_병합_셀_입력_Delete_원값_복원_H3_F5_D1_F3.png",
+        "Doc/verify/SSP0046/e2e/shots/verify_조회조건_콤보_후보_품질_B1_B2.png",
+        "Doc/verify/SSP0046/e2e_results.json",
+        "Doc/verify/SSP0046/e2e_test_kind.jsonl",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-jarvis.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_orch_jarvis.js",
+        "tools/VibeManager/workbench.js",
+        "Doc/e2e/_run.acct.13220.json",
+        "Doc/e2e/_run.acct.2460.json",
+        "Doc/e2e/_run.acct.24700.json",
+        "Doc/verify/SSP0046/e2e/read9/scn_1.png",
+        "Doc/verify/SSP0046/e2e/read9/scn_2.png",
+        "Doc/verify/SSP0046/e2e/read9/scn_3.png",
+        "Doc/verify/SSP0046/e2e/read9/scn_4.png",
+        "Doc/verify/SSP0046/e2e/read9/scn_5.png",
+        "Doc/verify/SSP0046/e2e/read9/scn_end.png",
+        "tools/VibeManager/test/t_orch_viewlist.js"
+      ]
+    },
+    {
+      "at": "2026-12-04T00:00:48+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-03T23:59:10+09:00"
+    }
+  ],
   "newFiles": [
     "tools/VibeManager/test/t_orch_viewlist.js"
   ],
@@ -268,5 +378,112 @@
     "tools/VibeManager/test/t_webview_syntax.js",
     "tools/VibeManager/test/t_webview_theme_sel.js"
   ],
-  "waitNote": "앞 차례 대기: 20261202091416_SELF"
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/workbench.js",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 2,
+  "autoMs": 1796303374942,
+  "autoFp": "8cfe1769ee",
+  "applyStartMs": 1796303395407,
+  "aiEndMs": 1796303647918,
+  "verifyJudge": {
+    "at": "2026-12-03T22:14:13+09:00",
+    "verified": true,
+    "text": "실행 통과 10건, 반영 뒤 확인 1건",
+    "why": ""
+  },
+  "autoWaitMs": 1796291921449,
+  "postChecks": [
+    {
+      "n": 11,
+      "text": "실데이터는 읽기만: 창 다시 로드 뒤 ui.json miss 에 tab prop, gapMs > 600000 새 행이 늘지 않음",
+      "why": "창 다시 로드 뒤 확인",
+      "status": "open",
+      "at": "2026-12-03T22:14:13+09:00"
+    }
+  ],
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 70개 파일 통과, 시험 198/198개 파일 통과(PASS 4805, FAIL 0), 정의 정합 통과, 문장 규칙 위반 1 → 1"
+  },
+  "selfTag": "20261203_self2209",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orchestra.js",
+    "workbench.js"
+  ],
+  "appliedMs": 1796303733406,
+  "synced": [
+    "orchestra.js",
+    "workbench.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep workbench.js 'orchImprove.list().slice(0, 100)' 0곳, 'orchWatch.list(150)' 0곳(반영 전 0 → 반영 뒤 0. 20261202091416_SELF가 먼저 바꿈). node test/t_orch_viewlist.js: 'PASS ① pick 첫 행 = 이름 역순 175번째 pending', 'PASS ① noteUi gapMs 0'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "'PASS ② 끝난 안의 최신 활동 = 보낸 행에 포함(첫 행)', 'PASS ② noteUi gapMs 0'"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "새 항목 'PASS ③ 11-25 280건 중 107번째 포함 100'"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "새 항목 'PASS ④ 11-27 422건 중 321번째 포함 100'"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "새 항목 'PASS ⑤ 표본: pending 152건, 100번째 밖 67건 152 67', 'PASS ⑤ 보낸 행의 pending 152건 252'"
+      },
+      {
+        "n": 6,
+        "result": "pass",
+        "note": "새 항목 'PASS ⑥ 끝난 안만 300건 → 100건'"
+      },
+      {
+        "n": 7,
+        "result": "pass",
+        "note": "'PASS ④ 이름 순 200번째 open 사건 포함 151', 'PASS ④ 끝난 상태로 바뀌면 건수 제한 적용(150건)'"
+      },
+      {
+        "n": 8,
+        "result": "pass",
+        "note": "'PASS ⑥ 개선안 전 행 웹뷰 prLast = 호스트 lastMsOf', 'PASS ⑥ 사건 전 행 웹뷰 incLast = 호스트 lastMsOf'"
+      },
+      {
+        "n": 9,
+        "result": "pass",
+        "note": "'PASS ⑦ 종전 자르기 = noteUi gapMs > 600000', 'PASS ⑦ ui.json miss 에 received < total, srcId 기록'"
+      },
+      {
+        "n": 10,
+        "result": "pass",
+        "note": "t_orch_usercheck.js 반영 전 PASS 529, FAIL 0 → 반영 뒤 PASS 529, FAIL 0. t_orch_inc_time.js 8/0 → 8/0"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/workbench.js",
+      "tools/VibeManager/orchestra.js",
+      "tools/VibeManager/test/t_orch_viewlist.js"
+    ],
+    "verify_result": "2026-12-03 22:10:42 반영 전: t_orch_viewlist.js PASS 43 'ALL PASS', usercheck 529/0, inc_time 8/0. 22:11:56 반영 뒤: node --check workbench.js, orchestra.js, t_orch_viewlist.js 통과('checks ok'). t_orch_viewlist.js PASS 50 'ALL PASS'. run_all.js 'ALL OK 파일 198/198 PASS 4805 FAIL 0 69.4s'. doc_style.py: orch-improve.js 위반 0, orch-watch.js 위반 0, workbench.js 위반 1, orchestra.js 위반 0, orch-usercheck.js 위반 0(반영 전 0, 0, 1, 0, 0과 같음)",
+    "note": "before_after 1), 2), 4)는 뒤의 개선안 20261202091416_SELF가 orch-viewlist.js(pick, lastMsOf)로 이미 반영함. 같은 일을 하는 viewList를 orch-improve.js, orch-watch.js에 다시 만들지 않음. orch-improve.js, orch-watch.js, orch-usercheck.js는 고치지 않음. 이번에 더한 것은 3) workbench.js postProposals 자동 반영 대기 사유를 map 밖에서 1번 읽기, 5) orchestra.js moreLine(200건 넘으면 '그 밖 N건, 검색으로 보임'), 그리고 시험 7건(③④⑤⑥, 3), 5) 확인). 나머지 test 대상 파일은 고치지 않음. v11(창 다시 로드 뒤 ui.json miss 확인)은 반영 뒤 확인 항목이라 실행하지 않음."
+  },
+  "snap": "prop_20261201090516_SELF",
+  "effectiveMs": 1796309950460,
+  "effectiveAt": "2026-12-03T23:59:10+09:00"
 }

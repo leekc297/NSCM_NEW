@@ -1,4 +1,4 @@
-// 개선안 20261201180703_SELF 시험: 병렬 반영에서 안 자체가 실패(반영 안 됨, 검증 항목 실패)하면 같은 안을 다시 반영하지 않고 반영 실패 진단으로 넘김.
+// 개선안 20261201180703_SELF 시험(20261203065319_SELF: 반영 안 됨은 대기, 1건씩): 병렬 반영에서 안 자체가 실패(실행한 검증 항목 실패)하면 같은 안을 다시 반영하지 않고 반영 실패 진단으로 넘김.
 //   임시 저장소 + 가짜 claude(반영과 진단 둘 다). 실제 Claude 호출 없음. 사용: node test/t_wave_own_fail.js <VibeManager 폴더>
 //   묶음 재현 = 2026-12-01 사건 5건 모양(014325_SELF_2 = 반영 안 됨, 221219_SELF, 015106_SELF, 015105_SELF, 112710_SELF_2 = 검증 항목 실패)
 'use strict';
@@ -6,7 +6,7 @@ const path = require('path'); const fs = require('fs'); const os = require('os')
 const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wown-')); const vibeDir = path.join(root, '.vibe'); const inst = path.join(root, 'installed'); const NL = String.fromCharCode(10);
 const W = (rel, s) => { const f = path.join(root, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
-const harness = on => W('tools/Harness/harness.json', JSON.stringify({ repairScope: 'DB_FE', orch: { batchMode: true, busyCheck: false, agentEnabled: false, agentTimeoutMin: 1, selfTestTimeoutSec: 60, selfRepairEnabled: on } }));
+const harness = on => W('tools/Harness/harness.json', JSON.stringify({ repairScope: 'DB_FE', orch: { noHumanStop: false, batchMode: true, busyCheck: false, agentEnabled: false, agentTimeoutMin: 1, selfTestTimeoutSec: 60, selfRepairEnabled: on } }));
 harness(true);
 const A0 = 'module.exports = { value: 1 };' + NL; const FILES = ['a', 'b', 'c', 'd', 'e'];
 for (const f of FILES) W(`tools/VibeManager/${f}.js`, A0);
@@ -42,23 +42,27 @@ const after = id => { const h = im.get(id).history || []; let i = -1; h.forEach(
 const startBeforeDiag = id => { const a = after(id) || []; const k = a.findIndex(w => /^반영 실패 진단/.test(w)); return (k < 0 ? a : a.slice(0, k)).filter(w => /^반영 시작/.test(w)).length; };
 (async () => {
   // ① 사건 5건 모양을 병렬 묶음에 넣음
+  //   개선안 20261203065319_SELF: 반영 안 됨(014325_SELF_2 모양)은 진단으로 보내지 않고 대기, 1건씩(20261201181002_SELF 기준). 진단 = 실행한 검증 항목 실패 4건
   const CASES = [['a', 'no', '014325_SELF_2'], ['b', 'vfail', '221219_SELF'], ['c', 'vfail', '015106_SELF'], ['d', 'vfail', '015105_SELF'], ['e', 'vfail', '112710_SELF_2']];
-  reset(); modes(Object.assign(Object.fromEntries(CASES.map(c => [c[0], c[1]])), { r_a: 'retry', r_b: 'revise', r_c: 'stop', r_d: 'stop', r_e: 'stop' }));
-  const ids = CASES.map(c => add(c[0], c[2]));
+  reset(); modes(Object.assign(Object.fromEntries(CASES.map(c => [c[0], c[1]])), { r_a: 'retry', r_b: 'revise', r_c: 'retry', r_d: 'stop', r_e: 'stop' }));
+  const ids = CASES.map(c => add(c[0], c[2])); const vids = ids.slice(1);
   chk('자동 반영 기준 = code(시험 전제)', ids.every(i => sc.autoEligible(im.get(i)).kind === 'code'), ids.map(i => sc.autoEligible(im.get(i))));
   let r = await im.approveWave(ids, 'VMO 자동');
-  chk('5건 = 반영 실패(진단 대기), 1건씩 표시, 결과 JSON 남김, 편집 되돌림', ids.every(i => im.get(i).status === 'apply-failed' && im.get(i).noWave && im.get(i).result && r[i] && r[i].status === 'apply-failed') && FILES.every(f => fs.readFileSync(path.join(root, 'tools', 'VibeManager', `${f}.js`), 'utf8') === A0), ids.map(i => [im.get(i).status, (im.get(i).history || []).slice(-1)]));
-  chk('병렬 실패 줄 = 종전 머리말 + 원인 진단으로 넘김', ids.every(i => (im.get(i).history || []).some(h => WAVE.test(h.what) && /원인 진단으로 넘김\(반영 실패로 세지 않음\)/.test(h.what))));
+  chk('검증 항목 실패 4건 = 반영 실패(진단 대기), 1건씩 표시, 결과 JSON 남김, 편집 되돌림', vids.every(i => im.get(i).status === 'apply-failed' && im.get(i).noWave && im.get(i).result && r[i] && r[i].status === 'apply-failed') && FILES.every(f => fs.readFileSync(path.join(root, 'tools', 'VibeManager', `${f}.js`), 'utf8') === A0), ids.map(i => [im.get(i).status, (im.get(i).history || []).slice(-1)]));
+  { const q = im.get(ids[0]); chk('반영 안 됨 1건 = 진단 아님, 대기, 1건씩, 결과 저장 안 함', q.status === 'pending' && q.noWave && !q.result && !(q.history || []).some(h => /원인 진단으로 넘김/.test(h.what)), [q.status, q.noWave, (q.history || []).slice(-1)]); }
+  chk('병렬 실패 줄 = 종전 머리말 + 원인 진단으로 넘김(검증 항목 실패 4건)', vids.every(i => (im.get(i).history || []).some(h => WAVE.test(h.what) && /원인 진단으로 넘김\(반영 실패로 세지 않음\)/.test(h.what))));
   for (let k = 0; k < 6; k++) { const d = await sc.repairFailedNext(true); if (!d || !d.id) break; }
-  const nexts = ids.map(i => (after(i) || [])[0] || ''); const diagN = nexts.filter(w => /^반영 실패 진단/.test(w)).length; const startN = ids.reduce((s, i) => s + startBeforeDiag(i), 0);
-  console.log(`  병렬 실패 뒤 다음 기록 '반영 실패 진단' ${diagN}/5건, 그 앞 '반영 시작' ${startN}건`);
-  chk('5건 다 다음 기록 = 반영 실패 진단, 그 앞 반영 시작 0건', diagN === 5 && startN === 0, nexts);
+  const nexts = vids.map(i => (after(i) || [])[0] || ''); const diagN = nexts.filter(w => /^반영 실패 진단/.test(w)).length; const startN = vids.reduce((s, i) => s + startBeforeDiag(i), 0);
+  console.log(`  병렬 실패 뒤 다음 기록 '반영 실패 진단' ${diagN}/4건, 그 앞 '반영 시작' ${startN}건`);
+  chk('4건 다 다음 기록 = 반영 실패 진단, 그 앞 반영 시작 0건', diagN === 4 && startN === 0, nexts);
+  chk('반영 안 됨 안은 진단하지 않음', !fs.readFileSync(path.join(vibeDir, 'repairs.txt'), 'utf8').split(NL).some(l => /^a /.test(l)));
   // 진단 결과 주입: retry = noWave 로 1건씩 다시 반영, revise = 원래 안 superseded
-  const [ia, ib] = ids; const qa = im.get(ia);
-  chk('retry = 대기, 1건씩 표시', qa.status === 'pending' && qa.noWave && /1건씩/.test(String(bt.noPar(qa) || '')), [qa.status, qa.noWave, bt.noPar(qa)]);
+  const [ia, ib, ic] = ids; const qc = im.get(ic);
+  chk('retry = 대기, 1건씩 표시', qc.status === 'pending' && qc.noWave && /1건씩/.test(String(bt.noPar(qc) || '')), [qc.status, qc.noWave, bt.noPar(qc)]);
   chk('revise = 원래 안 superseded, 고친 안 대기', im.get(ib).status === 'superseded' && im.get(ib).supersededBy && im.get(im.get(ib).supersededBy).status === 'pending', [im.get(ib).status, im.get(ib).supersededBy]);
-  chk('stop = 사람 확인', ids.slice(2).every(i => im.get(i).needsUser && im.get(i).repair && im.get(i).repair.decision === 'stop'));
-  modes({ a: 'good' }); r = await im.approve(ia, 'VMO 자동'); chk('retry 안을 1건씩 다시 반영 = 반영 완료', r && r.ok && im.get(ia).status === 'applied', [r, (im.get(ia).history || []).slice(-2)]);
+  chk('stop = 사람 확인', ids.slice(3).every(i => im.get(i).needsUser && im.get(i).repair && im.get(i).repair.decision === 'stop'));
+  modes({ a: 'good', c: 'good' }); r = await im.approve(ic, 'VMO 자동'); chk('retry 안을 1건씩 다시 반영 = 반영 완료', r && r.ok && im.get(ic).status === 'applied', [r, (im.get(ic).history || []).slice(-2)]);
+  r = await im.approve(ia, 'VMO 자동'); chk('반영 안 됨 안을 1건씩 다시 반영 = 반영 완료', r && r.ok && im.get(ia).status === 'applied', [r, (im.get(ia).history || []).slice(-2)]);
   // ② Claude exit 안과 게이트 어긋남 안 = 종전(대기)
   reset(); modes({ c: 'exit', d: 'bad' }); const x1 = add('c', 'exit'), x2 = add('d', 'gate'); await im.approveWave([x1, x2], 'VMO 자동');
   chk('Claude exit 안, 게이트 어긋남 안 = 대기(종전)', [x1, x2].every(i => im.get(i).status === 'pending' && im.get(i).noWave), [x1, x2].map(i => [im.get(i).status, (im.get(i).history || []).slice(-1)]));

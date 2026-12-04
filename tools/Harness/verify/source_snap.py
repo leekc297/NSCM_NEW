@@ -46,6 +46,14 @@ def rel(p):
 
 
 def asis_of(mid):
+    # 2026-12-03 개선안 20261201125323_SELF: ui_design_split.csv asis_id → map_screen.csv → 같은 ID(run_verify.asis_of 순서)
+    try:
+        with open(os.path.join(ROOT, 'tools', 'Harness', 'rules', 'ui_design_split.csv'), encoding='utf-8-sig', newline='') as f:
+            for r in csv.DictReader(f):
+                if (r.get('id') or '').strip().upper() == mid and (r.get('asis_id') or '').strip():
+                    return r['asis_id'].strip().upper()
+    except OSError:
+        pass
     try:
         with open(os.path.join(ROOT, 'tools', 'Harness', 'rules', 'map_screen.csv'), encoding='utf-8-sig', newline='') as f:
             for r in csv.DictReader(f):

@@ -1,0 +1,34 @@
+{
+  "id": "20261204041324_SELF",
+  "at": "2026-12-04T04:13:24+09:00",
+  "ms": 1796325204748,
+  "source": "self",
+  "status": "pending",
+  "sig": "생성기 후보 탐지 같은 세션의 다른 요청을 첫 요청에 합치지 않고 요청별로 나눔",
+  "title": "생성기 후보 탐지: 같은 세션의 다른 요청을 첫 요청에 합치지 않고 요청별로 나눔",
+  "evidence": "tools/Harness/verify/gen_candidate_scan.py:141 (k = e.get('session') or e.get('log') 로 세션 전체 sec 합산), :154-156 (세션 1개 = G1 작업 1개), :168 (첫 실행 로그의 요청 글로 key). events.jsonl 실측 2026-12-04 04:10: d352ef74 세션 prompt 실행 23건(성공 22) 10283초. 첫 요청 '마지막 세션의 프롬프트와 작업내용 다시 보여주세요'는 93초(.vibe/logs/2026-12-03T21-22-07_claude_wb1.log duration_ms 86663)인데 입력 sec_avg 8194. 299f0809 '이전 마지막 작업한 내용 확인 가능 한가요?' 89초가 2309초로, a9515d79 '클로드 코드 의 VMO 배치 GATE PASS 실패 세션을 여기에서 이어 받을 수 있나요?' 102초가 501초로, 487ff169 'PKG 조회 속도 확인해서 개선부분 개선할 수 있도록 해주세요' 1779초가 5534초로 잡힘. 입력 묶음 4개 모두 이 원인. 파일 머리말 8줄의 의도는 '같은 세션의 이어진 실행을 1건으로'이므로 '남은 항목 진행' 같은 이어진 글만 합쳐야 함",
+  "targets": [
+    "tools/Harness/verify/gen_candidate_scan.py"
+  ],
+  "before_after": "전: works() 가 세션 id 하나에 모든 prompt 실행 sec 를 더하고 첫 실행 요청 글로 묶음. 뒤: 세션 안 실행을 시각 순으로 보며 read_req 요청 글의 tokens 가 3개 이하이거나, 앞머리가 RX_CONT(남은|잔여 항목·작업, 작업 재개, 이어서, 계속, 네, 진행해 주세요, 권장대로, 결과 회신)에 맞거나, 같은 작업 첫 요청과 same() 이면 앞 작업에 합침. 그 밖이면 새 작업(first = 그 실행)을 시작. MIN_AI 판정과 logs/refs 는 작업 단위로 적용. selftest 추가: 같은 세션의 다른 요청 2건 = G1 묶음 2개, '남은 항목을 진행해주세요' = 앞 요청에 합산. 머리말 8줄 문구를 '같은 세션에서 이어진 실행(짧은 글, 진행·계속·회신 글, 같은 뜻)만 1건으로'로 고침",
+  "verify": "1) python tools/Harness/verify/gen_candidate_scan.py --selftest: 반영 전 PASS 19건(04:10) → 반영 뒤 기대 21건 PASS(새 시험 2건 추가, 기존 '뜻이 같은 요청 390', '이어진 실행 2회 400', '실행 6회 refs 4개' 그대로 통과. 기존 fixture '추가 열도 넣어주세요' tokens 3개라 합산 유지 확인함). 2) python tools/Harness/verify/gen_candidate_scan.py --out <임시 json> 실행 뒤 clusters: 'G1|마지막+세션+프롬프트+작업내용+보여주세요' sec_total 반영 전 8194 → 반영 뒤 기대 없음(93초 < MIN_AI 120), 'G1|이전+마지막+작업한+내용+한가요' 2309 → 없음(89초), 'G1|클로드+코드+VMO+배치+GATE+PASS+실패+세션' 501 → 없음(102초), 'G1|PKG+조회+속도+확인해서+개선부분+개선할+있도록+먼저' sec_total 5534 → 1779 runs 1(같은 규칙을 events.jsonl 4개 세션에 미리 돌린 값, 04:12)",
+  "rollback": "git checkout -- tools/Harness/verify/gen_candidate_scan.py 대신 반영 전 백업(.bak_<시각>)으로 되돌림(커밋 안 된 main() 3줄 변경 보존)",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "S16",
+  "selfKey": "G1|마지막+세션+프롬프트+작업내용+보여주세요",
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-04 04:21:22",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801509682032,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

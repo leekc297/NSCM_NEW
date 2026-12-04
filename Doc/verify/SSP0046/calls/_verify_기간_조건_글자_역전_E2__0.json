@@ -7,9 +7,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 256,
-  "at": "2026-12-02T05:48:41.934Z",
-  "user": "candoism",
+  "dur": 186,
+  "at": "2026-12-03T13:15:22.422Z",
+  "user": "minyonglee1",
   "test": "기간 조건 글자·역전(E2)"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 591,
-  "at": "2026-12-02T05:48:41.947Z",
-  "user": "candoism",
+  "dur": 193,
+  "at": "2026-12-03T13:15:22.433Z",
+  "user": "minyonglee1",
   "test": "기간 조건 글자·역전(E2)"
  },
  {
@@ -33,9 +33,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 456,
-  "at": "2026-12-02T05:48:51.800Z",
-  "user": "candoism",
+  "dur": 172,
+  "at": "2026-12-03T13:15:31.850Z",
+  "user": "minyonglee1",
   "test": "기간 조건 글자·역전(E2)"
  },
  {
@@ -46,9 +46,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 214,
-  "at": "2026-12-02T05:48:51.801Z",
-  "user": "candoism",
+  "dur": 187,
+  "at": "2026-12-03T13:15:31.851Z",
+  "user": "minyonglee1",
   "test": "기간 조건 글자·역전(E2)"
  },
  {
@@ -59,9 +59,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 619,
-  "at": "2026-12-02T05:49:06.385Z",
-  "user": "candoism",
+  "dur": 160,
+  "at": "2026-12-03T13:15:45.022Z",
+  "user": "minyonglee1",
   "test": "기간 조건 글자·역전(E2)"
  },
  {
@@ -72,9 +72,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 659,
-  "at": "2026-12-02T05:49:06.391Z",
-  "user": "candoism",
+  "dur": 193,
+  "at": "2026-12-03T13:15:45.057Z",
+  "user": "minyonglee1",
   "test": "기간 조건 글자·역전(E2)"
  },
  {
@@ -85,9 +85,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 511,
-  "at": "2026-12-02T05:49:16.394Z",
-  "user": "candoism",
+  "dur": 173,
+  "at": "2026-12-03T13:15:55.280Z",
+  "user": "minyonglee1",
   "test": "기간 조건 글자·역전(E2)"
  },
  {
@@ -98,9 +98,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 213,
-  "at": "2026-12-02T05:49:16.408Z",
-  "user": "candoism",
+  "dur": 191,
+  "at": "2026-12-03T13:15:55.306Z",
+  "user": "minyonglee1",
   "test": "기간 조건 글자·역전(E2)"
  }
 ]

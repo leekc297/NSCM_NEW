@@ -1,27 +1,41 @@
 {
-  "id": "20261202073120_SELF",
-  "at": "2026-12-02T07:31:20+09:00",
-  "ms": 1796164280708,
-  "source": "self",
-  "status": "pending",
-  "sig": "row_run 이 시험별 완료 여부와 검사기 지문을 row_run_runs.jsonl 에 남김",
-  "title": "row_run 이 시험별 완료 여부와 검사기 지문을 row_run_runs.jsonl 에 남김",
-  "evidence": "row_run_runs.jsonl 에 고른 시험 이름만 있어 SSP0005 02:50 실행에서 '저장 세부'가 완료 목록에 없는 것, 03:31 실행 뒤 e2e_suite_ingest.py 수정(03:39)을 구분하지 못함",
-  "targets": [
-    "tools/Harness/verify/row_run.py"
-  ],
-  "before_after": "전: titles, rows 만 기록. 후: 시험별 완료 상태와 소요(row_run_results.json), 검사기 파일 지문을 함께 기록. 시험 빼기는 지문이 같고 완료된 시험만 대상으로 하고, 다 빠지면 종전 목록으로 되돌림. 기록이 쌓인 뒤 뺄 수 있는 수를 다시 셈",
-  "verify": "python tools/Harness/verify/row_run.py --selftest (지문 다름 = 안 뺌, 미완료 = 안 뺌, 다 빠짐 = 종전 목록)",
-  "rollback": "row_run.py 사본으로 되돌림",
-  "impact": "fix",
-  "level": "",
-  "levelWhy": "",
-  "incident": "",
-  "screen": "",
-  "history": [],
-  "self": true,
-  "check": "FU",
-  "selfKey": "FU|20261202070656_SELF",
-  "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261202043219_VISION"
+ "id": "20261202073120_SELF",
+ "at": "2026-12-02T07:31:20+09:00",
+ "ms": 1796164280708,
+ "source": "self",
+ "status": "pending",
+ "sig": "row_run 이 시험별 완료 여부와 검사기 지문을 row_run_runs.jsonl 에 남김",
+ "title": "row_run 이 시험별 완료 여부와 검사기 지문을 row_run_runs.jsonl 에 남김",
+ "evidence": "row_run_runs.jsonl 에 고른 시험 이름만 있어 SSP0005 02:50 실행에서 '저장 세부'가 완료 목록에 없는 것, 03:31 실행 뒤 e2e_suite_ingest.py 수정(03:39)을 구분하지 못함",
+ "targets": [
+  "tools/Harness/verify/row_run.py"
+ ],
+ "before_after": "전: titles, rows 만 기록. 후: 시험별 완료 상태와 소요(row_run_results.json), 검사기 파일 지문을 함께 기록. 시험 빼기는 지문이 같고 완료된 시험만 대상으로 하고, 다 빠지면 종전 목록으로 되돌림. 기록이 쌓인 뒤 뺄 수 있는 수를 다시 셈",
+ "verify": "python tools/Harness/verify/row_run.py --selftest (지문 다름 = 안 뺌, 미완료 = 안 뺌, 다 빠짐 = 종전 목록)",
+ "rollback": "row_run.py 사본으로 되돌림",
+ "impact": "fix",
+ "level": "",
+ "levelWhy": "",
+ "incident": "",
+ "screen": "",
+ "history": [
+  {
+   "at": "2026-12-03 18:26:24",
+   "by": "사용자",
+   "what": "BATCH JOB 재취합: 보완 → VM 전환 연결 묶음으로 보류. 종전 위치 지금 묶음"
+  }
+ ],
+ "self": true,
+ "check": "FU",
+ "selfKey": "FU|20261202070656_SELF",
+ "kind": "fix",
+ "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+ "park": {
+  "group": "VM 전환 연결",
+  "at": "2026-12-03 18:26:24",
+  "by": "사용자 지시 2026-12-03 재취합",
+  "from": "지금 묶음"
+ },
+ "autoWaitMs": 1801473984264,
+ "autoTried": false
 }

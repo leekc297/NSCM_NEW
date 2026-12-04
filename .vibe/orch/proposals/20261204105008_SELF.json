@@ -1,0 +1,30 @@
+{
+  "id": "20261204105008_SELF",
+  "at": "2026-12-04T10:50:08+09:00",
+  "ms": 1796349008030,
+  "source": "self",
+  "status": "pending",
+  "sig": "fe 팩 계약 tobefe.port 추가",
+  "title": "FE 팩 계약 tobeFe.port 추가",
+  "evidence": "tools/packs/tobe-fe/react18-nscm/contract.js 100줄 exports 에 tobeFe 없음. 10:44 실행 결과 typeof tobeFe = undefined. orch-dict.js pack.tobeFe.port() 는 기본값 5173 으로 동작함",
+  "targets": [
+    "tools/packs/tobe-fe/react18-nscm/contract.js",
+    "tools/packs/tobe-fe/react18-nscm/pack.json"
+  ],
+  "before_after": "전: FE 포트를 팩에서 주지 않음. 후: pack.json values.port 5173, contract.js tobeFe.port() 가 그 값을 돌려줌",
+  "verify": "node tools/VibeManager/test/t_orch_dict_pack.js 지금 4/4(기본값). 반영 뒤 4/4 이고 node -e \"require('./tools/packs/tobe-fe/react18-nscm/contract.js').tobeFe.port()\" = 5173",
+  "rollback": "두 파일 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204080748_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796352969906,
+  "batchWait": "B20261202_110738xxxx",
+  "waitNote": "BATCH JOB B20261202_110738xxxx 마무리 뒤 일괄 진행"
+}

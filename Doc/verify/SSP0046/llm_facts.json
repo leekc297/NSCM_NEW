@@ -1,11 +1,11 @@
 {
  "menu_id": "SSP0046",
  "asis_id": "SSP0046",
- "at": "2026-12-02 14:29:32",
- "candidates": 9,
- "verified": 9,
+ "at": "2026-12-03 21:41:54",
+ "candidates": 14,
+ "verified": 14,
  "cached": false,
- "cost": 1.5540234000000002,
+ "cost": 1.8493632000000002,
  "facts": [
   "Doc/asisfacts/screens/SSP0046/grid_effective.csv",
   "Doc/asisfacts/screens/SSP0046/edit_expect.csv",

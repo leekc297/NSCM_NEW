@@ -107,6 +107,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('menu_id')
     ap.add_argument('--asis', default='')
+    # 2026-12-03 VMO 20261202160031_SELF: 회귀 게이트 5 는 ledger.py 생성 행끼리 비교한다. --out 을 주면 그 경로에만 쓰고
+    #   CheckList 가 읽는 Doc/verify/<ID>/verify_ledger.csv(뒤 단계가 덧붙인 행 포함)는 수동 판정 이월 입력으로 읽기만 한다
+    ap.add_argument('--out', default='')
     a = ap.parse_args()
     mid = a.menu_id.upper()
     asis_id = (a.asis or mid).upper()
@@ -985,6 +988,9 @@ def main():
     # 보존 = 사람이 직접 적은 판정만(tobe_ref 가 '수동' 으로 시작) + 사람 지정 보완 계층(fix_layer·fix_class).
     #   자동 판정(E2E·META·STATIC·상속)은 매 실행 다시 계산한다 — 이전 실행 값이 남아 '낡은 PASS/FAIL' 이 되지 않게(2026-10-23 실측: 상속 판정 0건 갱신 사고)
     prev = {r['row_id']: r for r in read_csv(out)}
+    if a.out:
+        out = os.path.abspath(a.out)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
     for r in rows:
         p = prev.get(r['row_id'])
         if not p:

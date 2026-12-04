@@ -1,0 +1,21 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-03T20:40:31+09:00",
+  "end": "2026-12-03T20:49:50+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "font color 가 아직도 green 계열이네요. 이부분 theme 에 맞도록 변경해주세요.  기본적으로 black theme 에는 whte 를 사용해주세요. \n그리고 입력한 프롬프트가 scroll 되면 보이지 않습니다. 보이는 console 의 마지막 프롬프트는 항상 고정되어 보이도록 해주세요. \nbash 의 in/out  edit 의 좌/우 에 box 내에 보이는 글자의 폰트는 더 작게 줄여주세요.",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-03T20-40-31_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

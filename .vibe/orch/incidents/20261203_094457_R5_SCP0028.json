@@ -14,7 +14,66 @@
     "log": "",
     "pid": null
   },
-  "status": "open",
+  "status": "resolved",
   "notice": false,
-  "actions": []
+  "actions": [
+    {
+      "at": "2026-12-03T09:59:44+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-03T10:01:44+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: 11-20 00:33:52 시작한 SCP0028 CheckList 체인(events.jsonl:261, runId SCP0028_1795102432165)은 끝 기록이 없고 주인 VM PID 23528 의 마지막 기록은 11-20 00:47:34(job.item.end). PID 23528 은 지금 RuntimeBroker.exe(tasklist 2026-12-03 10:00:12). 오늘 추가된 orch-state.js:88-93 ownerGone 이 PID 재사용으로 판정해 sweep(:105)에서 지웠는데, orch-watch · 허용 범위 밖 파일 변경 3개: tools/VibeManager/workbench.js, _artifacts/_diagnostics/SSP_CUTOFF_PERF_20261203/10_compare_output.py, tools/VibeManager/test/t_consult_batch.js · 개선안 등록 20261203100141_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-03T09-59-51_claude_orch.log",
+      "sec": 103,
+      "turns": 18,
+      "costUsd": 1.0755348,
+      "files": []
+    },
+    {
+      "at": "2026-12-03T10:19:56+09:00",
+      "by": "사용자 지시(Claude Code)",
+      "what": "사용자가 삭제한 작업의 실행이라 종료 처리. J20261120_003352 SCP0028 체인. 11-21 14:59 job.autodelete(중단 작업 자동 삭제). 원인 = 끝 기록 없는 시작 기록을 다시 읽음(orch-state 이어 읽기), 12-03 수정으로 재발 막음"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "11-20 00:33:52 시작한 SCP0028 CheckList 체인(events.jsonl:261, runId SCP0028_1795102432165)은 끝 기록이 없고 주인 VM PID 23528 의 마지막 기록은 11-20 00:47:34(job.item.end). PID 23528 은 지금 RuntimeBroker.exe(tasklist 2026-12-03 10:00:12). 오늘 추가된 orch-state.js:88-93 ownerGone 이 PID 재사용으로 판정해 sweep(:105)에서 지웠는데, orch-watch.js:537 은 state.pidAlive(g.owner) 만 봐서 '창 다시 로드로 끊긴 실행' 알림 대신 R5 gone 사건(events.jsonl:17057)을 올림. 같은 경로로 SCP0005 체인 사건 _2(events.jsonl:17058, 주인 12548 = copilotapp.exe)도 생김. orch-watch.js:581 reloadCause 도 alive(owner) 만 봐서 열린 사건을 알림으로 바꾸지 못함",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "events.jsonl 의 SCP0028 체인 기록 추적, PID 23528·12548 현재 프로세스 확인, orch-state.js sweep·ownerGone 과 orch-watch.js:526-542·575-584 읽기, 대기 개선안 20261203082747_INC·20261203095819_INC 대상 대조",
+        "result": "체인 끝 기록 없음, 주인 PID 두 개 모두 다른 프로그램에 다시 배정됨. 09:44:24 첫 정리 뒤 09:44:57 시작 시각 조회 결과로 gone 처리, 같은 tick 에 R5 gone 3건. 대기 개선안 2건은 기록 다시 읽기와 Claude 재호출 묶음이 대상이라 이 분류 경로와 원인이 다름"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. tools/VibeManager 수정은 C 등급이라 고친 파일 없음. 반증 확인: 진단이 틀렸다면 PID 23528 이 없거나 VM 프로세스여야 함 → 2026-12-03 10:00:12 tasklist 결과 RuntimeBroker.exe, 12548 은 10:01:02 copilotapp.exe",
+    "status": "proposal",
+    "next_for_user": "",
+    "summary": "13일 전 끝난 체인이 PID 재사용 정리 뒤 사건으로 올라온 오탐. 이 개선안이 반영되면 같은 tick 의 SCP0028, SCP0005 체인 사건이 '창 다시 로드로 끊긴 실행' 알림 1건으로 묶임. 20261203082747_INC 와는 대상 파일 일부가 같고 원인은 다름",
+    "proposal": {
+      "title": "PID 가 다른 프로그램에 다시 배정돼 지워진 실행을 '창 다시 로드로 끊긴 실행' 알림으로 묶음",
+      "evidence": "events.jsonl:261(SCP0028 chain.start 11-20 00:33:52, 주인 23528 마지막 기록 00:47:34), events.jsonl:17057·17058(R5 gone 09:44:57), orch-state.js:88-93·105(ownerGone), orch-watch.js:537(pidAlive 만 확인), orch-watch.js:581(reloadCause alive 만 확인), tasklist 10:00:12 PID 23528 = RuntimeBroker.exe, 10:01:02 PID 12548 = copilotapp.exe",
+      "targets": [
+        "tools/VibeManager/orch-state.js",
+        "tools/VibeManager/orch-watch.js",
+        "tools/VibeManager/test/t_orch_state_pidreuse.js",
+        "tools/VibeManager/test/t_orch_reloadmark.js"
+      ],
+      "before_after": "변경 전: sweep 이 PID 재사용으로 지운 항목도 gone 에 그대로 들어가고, orch-watch.js:537 은 !pidAlive(owner) 일 때만 cut 으로 묶어 재사용 PID 는 R5 gone 사건이 됨. reloadCause:581 도 alive(owner) 면 판정 안 함. 변경 후: orch-state.js sweep 이 ownerGone 결과가 '재사용'(pidAlive 참, 시작 시각이 t0 보다 뒤)이면 gone 항목에 ownerReused:true 를 넣고 ownerReused(pid, t0) 함수를 내보냄. orch-watch.js:537 조건 = owner 가 있고 이 VM 이 아니며 (ownerReused 또는 !pidAlive). R5 gone 사건 evidence 에 owner, t0 를 넣고 reloadCause 는 alive(owner) 여도 ctx.reused(owner, t0) 가 참이면 cut 으로 봄",
+      "verify": "1) node tools/VibeManager/test/t_orch_state_pidreuse.js: 재사용 주인 체인의 gone 항목에 ownerReused true 확인 추가. 2) t_orch_reloadmark.js: 주인 PID 는 살아 있고 시작 시각이 t0 뒤인 R5 gone = 'cut' 표본 추가(지금 = '' 반환, 기대 = 'cut'). 3) node tools/VibeManager/test/run_all.js 전체 통과. 반영 전 값: 09:44:57 한 tick 에 R5 gone 사건 3건(events.jsonl:17056-17058) 중 체인 2건이 이 경로. 기대값: 같은 상황이면 체인 2건이 run.cut 기록과 알림 1건으로 묶이고 R5 gone 체인 사건 0건. 실사건 재현은 반영 전 미측정",
+      "rollback": "orch-state.js, orch-watch.js 를 반영 전 사본으로 되돌리고 추가한 시험 표본을 지움",
+      "level": "L2",
+      "levelWhy": "오늘 추가된 PID 재사용 정리에서 분류 경로 1곳(orch-watch.js:537, 581)이 남은 결함 1건. 같은 서명의 과거 사건 0건, 고친 뒤 재발 없음이라 L3 조건 해당 없음"
+    },
+    "followups": []
+  },
+  "proposal": "20261203100141_INC",
+  "shownAt": "2026-12-03T10:04:37+09:00",
+  "shownMs": 1796259877035,
+  "prevStatus": "need-user",
+  "deleted": true
 }

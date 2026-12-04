@@ -34,73 +34,73 @@
     },
     {
       "key": "groups[2].items[0]",
-      "ord": 580,
+      "ord": 590,
       "pack": "react18-nscm;springboot3",
       "text": "{\r\n          \"label\": \"🔄 BE & FE Finish & Start\",\r\n          \"kind\": \"multi\",\r\n          \"hint\": \"BE(8080)·FE(5173) 재기동 — 종료(포트 해제 확인, 최대 20초) 후 기동. 포트가 비지 않거나 보호 프로세스(VPN 등)가 점유하면 기동 생략\",\r\n          \"items\": [\r\n            \"🟥 BE Finish\",\r\n            \"🟧 FE Finish\",\r\n            \"☕ BE Start\",\r\n            \"🎨 FE Start\"\r\n          ],\r\n          \"label_en\": \"🔄 BE & FE Finish & Start\",\r\n          \"sub\": \"To-Be\",\r\n          \"sub_en\": \"To-Be\",\r\n          \"sub_icon\": \"🧱\"\r\n        }"
     },
     {
       "key": "groups[2].items[1]",
-      "ord": 590,
+      "ord": 600,
       "pack": "react18-nscm;springboot3",
       "text": "{\r\n          \"label\": \"🔁 BE & FE Start\",\r\n          \"kind\": \"multi\",\r\n          \"hint\": \"BE(8080) + FE(5173) 동시 기동 — 각각 기동 완료 메시지를 확인\",\r\n          \"items\": [\r\n            \"☕ BE Start\",\r\n            \"🎨 FE Start\"\r\n          ],\r\n          \"label_en\": \"🔁 BE & FE Start\",\r\n          \"sub\": \"To-Be\",\r\n          \"sub_en\": \"To-Be\",\r\n          \"sub_icon\": \"🧱\"\r\n        }"
     },
     {
       "key": "groups[2].items[2]",
-      "ord": 600,
+      "ord": 610,
       "pack": "springboot3",
       "text": "{\r\n          \"label\": \"☕ BE Start\",\r\n          \"kind\": \"terminal\",\r\n          \"name\": \"NSCM BE\",\r\n          \"cwd\": \"${root}\\\\nscm-be\",\r\n          \"cmd\": \".\\\\gradlew.bat bootRun -I ..\\\\tools\\\\CommonSync\\\\be_sso.init.gradle --args=\\\"--spring.profiles.active=local\\\"\",\r\n          \"port\": 8080,\r\n          \"ready\": \"Started ScpApplication in ([\\\\d.]+) seconds\",\r\n          \"readyTimeoutSec\": 300,\r\n          \"hint\": \"8080 · gradlew.bat bootRun (local 프로파일) · 완료 = 'Started ScpApplication' · 약 80초. 이 PC 는 NoDefaultCurrentDirectoryInExePath 라 .\\\\gradlew.bat 로 경로 명시. -I be_sso.init.gradle = 로컬 build.gradle 에서 주석 처리된 SSO jar 6개 연결(2026-11-14 SsoService 컴파일 오류 대응)\",\r\n          \"label_en\": \"☕ BE Start\",\r\n          \"sub\": \"To-Be\",\r\n          \"sub_en\": \"To-Be\",\r\n          \"sub_icon\": \"🧱\"\r\n        }"
     },
     {
       "key": "groups[2].items[3]",
-      "ord": 610,
+      "ord": 620,
       "pack": "react18-nscm",
       "text": "{\r\n          \"label\": \"🎨 FE Start\",\r\n          \"kind\": \"terminal\",\r\n          \"name\": \"NSCM FE\",\r\n          \"cwd\": \"${root}\\\\nscm-fe\\\\apps\\\\web\",\r\n          \"cmd\": \"..\\\\..\\\\..\\\\tools\\\\Env\\\\fe_start.cmd\",\r\n          \"port\": 5173,\r\n          \"ready\": \"Local:\\\\s+\\\\S*http://127\\\\.0\\\\.0\\\\.1:\\\\S*5173\",\r\n          \"readyTimeoutSec\": 120,\r\n          \"hint\": \"http://127.0.0.1:5173 · vite.cmd 직접 호출(pnpm 금지) · 완료 = 'Local: http://127.0.0.1:5173/'\",\r\n          \"label_en\": \"🎨 FE Start\",\r\n          \"sub\": \"To-Be\",\r\n          \"sub_en\": \"To-Be\",\r\n          \"sub_icon\": \"🧱\"\r\n        }"
     },
     {
       "key": "groups[2].items[4]",
-      "ord": 620,
+      "ord": 630,
       "pack": "react18-nscm;springboot3",
       "text": "{\r\n          \"label\": \"🛑 BE & FE Finish\",\r\n          \"kind\": \"multi\",\r\n          \"hint\": \"BE(8080) + FE(5173) 종료 — 포트가 비워질 때까지 확인\",\r\n          \"items\": [\r\n            \"🟥 BE Finish\",\r\n            \"🟧 FE Finish\"\r\n          ],\r\n          \"label_en\": \"🛑 BE & FE Finish\",\r\n          \"sub\": \"To-Be\",\r\n          \"sub_en\": \"To-Be\",\r\n          \"sub_icon\": \"🧱\"\r\n        }"
     },
     {
       "key": "groups[2].items[5]",
-      "ord": 630,
+      "ord": 640,
       "pack": "springboot3",
       "text": "{\r\n          \"label\": \"🟥 BE Finish\",\r\n          \"kind\": \"server-stop\",\r\n          \"name\": \"NSCM BE\",\r\n          \"port\": 8080,\r\n          \"expectProc\": \"java|cmd|powershell|pwsh\",\r\n          \"hint\": \"8080 점유 프로세스(java) 종료 + 워크벤치에서 띄운 gradlew 트리 종료 → 포트 해제 확인. VPN 프로세스(F5FltSrv 등)는 절대 종료하지 않음\",\r\n          \"label_en\": \"🟥 BE Finish\",\r\n          \"sub\": \"To-Be\",\r\n          \"sub_en\": \"To-Be\",\r\n          \"sub_icon\": \"🧱\"\r\n        }"
     },
     {
       "key": "groups[2].items[6]",
-      "ord": 640,
+      "ord": 650,
       "pack": "react18-nscm",
       "text": "{\r\n          \"label\": \"🟧 FE Finish\",\r\n          \"kind\": \"server-stop\",\r\n          \"name\": \"NSCM FE\",\r\n          \"port\": 5173,\r\n          \"expectProc\": \"node|cmd|powershell|pwsh\",\r\n          \"hint\": \"5173 점유 프로세스(node/vite) 종료 + 워크벤치에서 띄운 트리 종료 → 포트 해제 확인\",\r\n          \"label_en\": \"🟧 FE Finish\",\r\n          \"sub\": \"To-Be\",\r\n          \"sub_en\": \"To-Be\",\r\n          \"sub_icon\": \"🧱\"\r\n        }"
     },
     {
       "key": "groups[2].items[8]",
-      "ord": 660,
+      "ord": 670,
       "pack": "csharp-winforms",
       "text": "{\r\n          \"label\": \"▶ AS-IS IIS & Launcher Start\",\r\n          \"label_en\": \"▶ AS-IS IIS & Launcher Start\",\r\n          \"kind\": \"multi\",\r\n          \"items\": [\r\n            \"🖥 AS-IS IIS Start\",\r\n            \"🪟 AS-IS Launcher\"\r\n          ],\r\n          \"hint\": \"AS-IS 로컬 실행 — IIS Express(8086) 기동 후 포트가 열리면 GSCM.Launcher.exe 실행. IIS 가 이미 떠 있으면 기동은 건너뛰고 런처만 실행\",\r\n          \"sub\": \"As-Is\",\r\n          \"sub_en\": \"As-Is\",\r\n          \"sub_icon\": \"📦\"\r\n        }"
     },
     {
       "key": "groups[2].items[9]",
-      "ord": 670,
+      "ord": 680,
       "pack": "csharp-winforms",
       "text": "{\r\n          \"label\": \"🖥 AS-IS IIS Start\",\r\n          \"label_en\": \"🖥 AS-IS IIS Start\",\r\n          \"kind\": \"terminal\",\r\n          \"name\": \"ASIS IIS\",\r\n          \"cwd\": \"${root}\\\\tools\\\\AsisLocal\",\r\n          \"cmd\": \".\\\\asis_iis.cmd\",\r\n          \"port\": 8086,\r\n          \"ready\": \"IIS Express.*(running|실행)|Successfully registered URL\",\r\n          \"readyTimeoutSec\": 90,\r\n          \"hint\": \"http://localhost:8086 · IIS Express(사이트 AsisLocal · GSCM\\\\_asis_local\\\\applicationhost.config) · 8086 이 이미 열려 있으면 기동 생략\",\r\n          \"sub\": \"As-Is\",\r\n          \"sub_en\": \"As-Is\",\r\n          \"sub_icon\": \"📦\"\r\n        }"
     },
     {
       "key": "groups[2].items[10]",
-      "ord": 680,
+      "ord": 690,
       "pack": "csharp-winforms",
       "text": "{\r\n          \"label\": \"🪟 AS-IS Launcher\",\r\n          \"label_en\": \"🪟 AS-IS Launcher\",\r\n          \"kind\": \"app\",\r\n          \"name\": \"ASIS Launcher\",\r\n          \"path\": \"${root}\\\\GSCM\\\\02.Launcher\\\\GSCM.Launcher\\\\bin\\\\Debug\\\\GSCM.Launcher.exe\",\r\n          \"waitPort\": 8086,\r\n          \"waitSec\": 90,\r\n          \"proc\": \"GSCM.Launcher.exe\",\r\n          \"requireConfig\": {\r\n            \"file\": \"ClientConfig.xml\",\r\n            \"address\": \"GSCM\",\r\n            \"baseUrl\": \"http://localhost:8086/\"\r\n          },\r\n          \"hint\": \"GSCM.Launcher.exe 실행 — 먼저 8086(IIS) 이 열려 있는지, ClientConfig.xml 접속 주소가 http://localhost:8086/ 인지 확인(다르면 실행 안 함 · 재빌드하면 원본 서버 주소로 되돌아감)\",\r\n          \"sub\": \"As-Is\",\r\n          \"sub_en\": \"As-Is\",\r\n          \"sub_icon\": \"📦\"\r\n        }"
     },
     {
       "key": "groups[3].items[4]",
-      "ord": 730,
+      "ord": 740,
       "pack": "react18-nscm",
       "text": "{\r\n          \"label\": \"🌐 다국어 JSON 재생성\",\r\n          \"kind\": \"task\",\r\n          \"task\": \"S2.genI18n\",\r\n          \"hint\": \"pnpm gen 과 같은 내용(gen:icons → gen:i18n)을 pnpm 없이 실행 — 로컬 BE(127.0.0.1:8080) 메시지만 사용. 로컬 BE 가 메시지를 안 주면 아무것도 바꾸지 않고 중단(목데이터 덮어쓰기 방지). 산출 nscm-fe/public/locales/{KO,EN,CN}.json · 전후 키 수 보고\",\r\n          \"label_en\": \"🌐 Regenerate i18n JSON\"\r\n        }"
     },
     {
       "key": "groups[4].items[15]",
-      "ord": 890,
+      "ord": 900,
       "pack": "csharp-winforms",
       "text": "{\r\n          \"label\": \"🖥️ AS-IS 실측 화면 (창 없이 실행 / 창 띄우기 / 녹화 / 캡처)\",\r\n          \"kind\": \"task\",\r\n          \"task\": \"S8.asisView\",\r\n          \"label_en\": \"🖥️ AS-IS Live View (Hidden / Window / Record / Capture)\",\r\n          \"hint\": \"AS-IS 실측(런처 실행기)을 창 없이 실행할지, 창을 띄울지, 녹화할지 정한다. 창 없이 실행 = 실행기 창을 화면 밖으로 옮김(조작·화면 사진은 같음 · 창이 처음 뜰 때 잠깐 보임). 녹화 = 창 없이(투명 창) 1초마다 화면을 찍어 동영상 저장(<실행 폴더>/record.webm · Playwright 전용 ffmpeg). 캡처 = 창 없이(투명 창) 실행하고 새 창이 뜰 때와 끝날 때만 사진 저장(<실행 폴더>/captures/*.jpg). 값은 tools/Harness/harness.json asisLiveView\"\r\n        }"
     }

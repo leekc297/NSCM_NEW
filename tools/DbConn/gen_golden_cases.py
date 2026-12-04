@@ -10,7 +10,14 @@ import sys as _sys
 try: _sys.stdout.reconfigure(encoding='utf-8', errors='replace'); _sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 except Exception: pass
 import sys, os, csv, json, re
-HERE = os.path.dirname(os.path.abspath(__file__))
+# 2026-12-03 VMO 20261202071254_SELF: 옵션 없음. '-' 로 시작하는 인자는 종전에 화면ID 로 쓰여 golden_cases.csv 를 다시 썼음
+#   → 쓰기 전에 사용법만 출력하고 2 로 끝냄. --help, -h = 사용법 0
+_bad = [x for x in sys.argv[1:] if x.startswith('-') and x not in ('--help', '-h')]
+if _bad:
+    print(f"사용법에 없는 옵션: {' '.join(_bad)} (옵션 없음, 인자 = 화면ID)\n{__doc__}", file=sys.stderr); sys.exit(2)
+if '--help' in sys.argv[1:] or '-h' in sys.argv[1:]:
+    print(__doc__); sys.exit(0)
+HERE =os.path.dirname(os.path.abspath(__file__))
 # 2026-12-03 VMO 20261202234728_SELF: harness.json 경로 = tools/Harness/vibe_ctx.py(NSCM = 종전 tools/Harness/harness.json). import 실패 = 종전 계산
 sys.path.append(os.path.join(os.path.dirname(HERE), 'Harness'))
 try:

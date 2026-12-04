@@ -1,7 +1,7 @@
 {
  "menu_id": "SSP0046",
  "asis_id": "SSP0046",
- "generated": "2026-12-02 14:42:30",
+ "generated": "2026-12-03 21:44:19",
  "a": {
   "verdict": "NA",
   "note": "저장 SP SSP0046_SAVE_SHIPMENT_REQUEST 대상 DM_PLN_SHIPMENT_REQ, DM_PLN_SHIPMENT_REQ_H 와 콤보 원천 15종이 읽는 테이블이 겹치지 않음 — 이 화면 저장으로 바뀌는 후보 없음",

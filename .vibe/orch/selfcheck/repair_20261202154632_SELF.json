@@ -1,0 +1,106 @@
+{
+ "proposal": {
+  "id": "20261202154632_SELF",
+  "title": "제자리 덮어쓰기로 남은 WORKLOG.md, interventions.jsonl, CHANGELOG.md 쓰기를 임시 파일 쓰고 바꾸기(writeFileAtomic)로 바꿈",
+  "evidence": "vm_errors.jsonl 181줄(orch-history.js:506 writeFileSyncRetry, WORKLOG.md, retry 6회 1292ms), 176줄(orch-ledger.js:31 writeAll, interventions.jsonl, retry 6회 1299ms). 서명 orch-improve.changelogSelf 8건(orch-improve.js:859 CHANGELOG.md 제자리 쓰기). fs-retry.js:23 writeFileAtomic 은 CHANGELOG 절 20261130235424_SELF(12-01 03:59)에서 writeJson 5개 모듈에만 적용됨. 대조 orch-watch.js:47, orch-ladder.js:22, orch-agent.js:37 은 writeFileAtomic 사용, 12-01 03:59 뒤 해당 서명 재발 0건",
+  "targets": [
+   "tools/VibeManager/orch-history.js",
+   "tools/VibeManager/orch-ledger.js",
+   "tools/VibeManager/orch-improve.js",
+   "tools/VibeManager/test/t_fs_retry.js",
+   "tools/VibeManager/test/t_apply_stale_code.js",
+   "tools/VibeManager/test/t_claim_overlap.js",
+   "tools/VibeManager/test/t_consult_wait.js",
+   "tools/VibeManager/test/t_impact_rule.js",
+   "tools/VibeManager/test/t_incident_handler.js",
+   "tools/VibeManager/test/t_json_retry.js",
+   "tools/VibeManager/test/t_orch_afterwork.js",
+   "tools/VibeManager/test/t_orch_apply_recover.js",
+   "tools/VibeManager/test/t_orch_applyfail.js",
+   "tools/VibeManager/test/t_orch_consult.js",
+   "tools/VibeManager/test/t_orch_coreauto.js",
+   "tools/VibeManager/test/t_orch_errlog.js",
+   "tools/VibeManager/test/t_orch_evkind.js",
+   "tools/VibeManager/test/t_orch_histauto.js",
+   "tools/VibeManager/test/t_orch_history.js",
+   "tools/VibeManager/test/t_orch_history_kind.js",
+   "tools/VibeManager/test/t_orch_hotreload.js",
+   "tools/VibeManager/test/t_orch_improve.js",
+   "tools/VibeManager/test/t_orch_ladder.js",
+   "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+   "tools/VibeManager/test/t_orch_ledger.js",
+   "tools/VibeManager/test/t_orch_longrun.js",
+   "tools/VibeManager/test/t_orch_plans.js",
+   "tools/VibeManager/test/t_orch_postcheck.js",
+   "tools/VibeManager/test/t_orch_propstate.js",
+   "tools/VibeManager/test/t_orch_proptarget.js",
+   "tools/VibeManager/test/t_orch_selfapply.js",
+   "tools/VibeManager/test/t_orch_selfcheck.js",
+   "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+   "tools/VibeManager/test/t_orch_undo.js",
+   "tools/VibeManager/test/t_orch_usercheck.js",
+   "tools/VibeManager/test/t_orch_userrule.js",
+   "tools/VibeManager/test/t_orch_verify.js",
+   "tools/VibeManager/test/t_orch_vision.js",
+   "tools/VibeManager/test/t_orch_watch_gone.js",
+   "tools/VibeManager/test/t_orch_wave.js",
+   "tools/VibeManager/test/t_orch_worklist.js",
+   "tools/VibeManager/test/t_plan_release.js",
+   "tools/VibeManager/test/t_preflight_newfile.js",
+   "tools/VibeManager/test/t_run_end.js",
+   "tools/VibeManager/test/t_s6_group.js"
+  ],
+  "before_after": "전: orch-history.js:506 WORKLOG.md, orch-ledger.js:31 writeAll, orch-improve.js:859 changelogSelf 가 writeFileSyncRetry(f) 로 대상 파일을 제자리에서 덮어씀. 후: 세 곳이 (fr.writeFileAtomic || fr.writeFileSyncRetry)(f, …) 를 씀. 실패 기록(errlog.note)과 changelog 대기 파일 처리(860줄)는 그대로 둠. t_fs_retry.js 의 쓰기 함수 정의 줄 검사 목록에 세 곳을 더함",
+  "verify": "grep -n \"writeFileSyncRetry(path.join(vmDir(), 'WORKLOG.md')\\|writeFileSyncRetry(file(), txt\\|writeFileSyncRetry(f, top\" tools/VibeManager/orch-history.js tools/VibeManager/orch-ledger.js tools/VibeManager/orch-improve.js: 반영 전 3줄 → 반영 뒤 0줄. node tools/VibeManager/test/t_fs_retry.js: 검사 줄 반영 전 미측정 → 반영 뒤 3건 늘어남",
+  "sig": "atomic write remaining n",
+  "check": "errors",
+  "selfKey": "orch-history.writeMd | UNKNOWN: unknown error, open '<path>'"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "grep -n \"writeFileSyncRetry(path.join(vmDir(), 'WORKLOG.md')\\|writeFileSyncRetry(file(), txt\\|writeFileSyncRetry(f, top\" 세 파일: 반영 전 3줄(orch-history.js:539, orch-ledger.js:31, orch-improve.js:983) → 반영 뒤 grep -c 세 파일 모두 0"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "note": "node tools/VibeManager/test/t_fs_retry.js: 반영 전 PASS 25줄 ALL PASS → 반영 뒤 PASS 28줄 ALL PASS. 늘어난 3건 'orch-history.js WORKLOG.md 쓰기 = 임시 파일 쓰고 바꾸기 쓰기 줄 1', 'orch-ledger.js interventions.jsonl 쓰기 = 임시 파일 쓰고 바꾸기 쓰기 줄 1', 'orch-improve.js CHANGELOG.md 쓰기 = 임시 파일 쓰고 바꾸기 쓰기 줄 1'"
+   }
+  ],
+  "changed_files": [
+   "tools/VibeManager/orch-history.js",
+   "tools/VibeManager/orch-ledger.js",
+   "tools/VibeManager/orch-improve.js",
+   "tools/VibeManager/test/t_fs_retry.js"
+  ],
+  "verify_result": "2026-12-04 01:16:51 반영 전: grep 3줄, t_fs_retry PASS 25 ALL PASS. 2026-12-04 01:17:23 반영 뒤: grep -c 세 파일 0, node --check 4파일 SYNTAX_OK, t_fs_retry PASS 28 ALL PASS, doc_style --quiet 'orch-history.js | 문장 44 | 위반 0', 'orch-ledger.js | 문장 63 | 위반 0 | 제외 1', 'orch-improve.js | 문장 232 | 위반 0'(반영 전 0, 0, 0 → 반영 뒤 0, 0, 0)",
+  "note": "세 곳을 (fr.writeFileAtomic || fr.writeFileSyncRetry)(…) 로 바꿈. 개선안의 줄 번호 506, 859 는 지금 파일 기준 539, 983 임. 실패 기록(errlog.note)과 CHANGELOG 대기 파일 처리(orch-improve.js:984)는 그대로 둠. targets 의 다른 test/t_*.js 44개는 이번 변경과 관계없어 고치지 않음. S2 전체 시험은 VMO 반영 뒤 게이트가 돌리므로 실행하지 않음. .bak 은 만들지 않았고 CHANGELOG.md, 설치 폴더는 건드리지 않음"
+ },
+ "gate": {
+  "ok": false,
+  "text": "구문 검사 75개 파일 통과, 시험 201/202개 파일 통과(PASS 4925, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 1개 파일 9.8초(다시 실패 1)",
+  "newBad": [
+   "S2 t_orch_improve.js 실패: exit 1 · PASS 91 · FAIL 1 · FAIL CHANGELOG 쓰기 실패 → 대기 파일 1줄 → 다음 호출 뒤 0줄 · 두 절 모두 있음 ok1=true n1=0 ok2=true n2=0 / SOME FAIL"
+  ]
+ },
+ "history": [
+  "01:04:54 VMO: 게이트 시험 다시 실행(실패한 시험 파일만): t_orch_improve.js 10.2초 · 다시 실패 1건",
+  "01:04:57 VMO: 게이트 도중 다른 작업이 바꾼 파일 1개: tools/Harness/gate_baseline.tsv",
+  "01:04:58 VMO: 게이트 판정 보류. 반영 중에 AI 가 고치지 않은 파일이 바뀜(다른 작업): tools/Harness/gate_baseline.tsv · 새로 어긋난 항목 1건은 개선안 실패로 세지 않음 · 대상 파일 45개 되돌림(orch-history.js AI 편집 1건만 되돌림(반영 전과 같음) / orch-ledger.js AI 편집 1건만 되돌림(반영 전과 같음) / orch-improve.js AI 편집 1건만 되돌림(반영 전과 같음) / t_fs_retry.js AI 편집 1건만 되돌림(반영 전과 같음)) · 10분 뒤 다시 시도",
+  "01:15:05 VMO 자동(게이트 통과 조건): 승인",
+  "01:16:29 VMO: 반영 전 게이트: 구문 검사 75개 파일 통과, 시험 202/202개 파일 통과(PASS 4923, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261204_self0115",
+  "01:16:33 VMO: 반영 시작",
+  "01:19:08 VMO: 게이트 시험 다시 실행(실패한 시험 파일만): t_orch_improve.js 9.8초 · 다시 실패 1건",
+  "01:19:11 VMO: 반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_orch_improve.js 실패: exit 1 · PASS 91 · FAIL 1 · FAIL CHANGELOG 쓰기 실패 → 대기 파일 1줄 → 다음 호출 뒤 0줄 · 두 절 모두 있음 ok1=true n1=0 ok2=true n2=0 / SOME FAIL · 구문 검사 75개 파일 통과, 시험 201/202개 파일 통과(PASS 4925, FAIL 1), 정의 정합 통과, 문장 규칙 위반 0 → 0, 시험 다시 실행 1개 파일 9.8초(다시 실패 1) · 대상 파일 45개 복원(orch-history.js AI 편집 1건만 되돌림(반영 전과 같음) / orch-ledger.js AI 편집 1건만 되돌림(반영 전과 같음) / orch-improve.js AI 편집 1건만 되돌림(반영 전과 같음) / t_fs_retry.js AI 편집 1건만 되돌림(반영 전과 같음))"
+ ],
+ "tries": 3,
+ "depth": 0,
+ "root": "20261202154632_SELF",
+ "heldFollowups": [],
+ "followups": []
+}

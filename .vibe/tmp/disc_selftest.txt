@@ -1,0 +1,47 @@
+PASS 예외 일치는 빼고 셈
+PASS F6 가린 건수 0 예외 행 = 경고
+PASS F6 D1 표본(실제 예외 행 적용)
+PASS F6 D1 표본 0(ENGINE_MASTER) 뒤집으면 어긋남 1건
+PASS F6 D1 표본 1(ENGINE_MASTER) 뒤집으면 어긋남 1건
+PASS F6 D1 표본 2(ENGINE_MASTER) 뒤집으면 어긋남 1건
+PASS F6 D1 표본 3(ENGINE_MASTER) 뒤집으면 어긋남 1건
+PASS F6 D1 표본 4(CHANGELOG) 뒤집으면 어긋남 1건
+PASS F6 D1 표본 5(CHANGELOG) 뒤집으면 어긋남 1건
+PASS F6 D1 표본 6(CHANGELOG) 뒤집으면 어긋남 1건
+PASS F6 D1 표본 7(CHANGELOG) 뒤집으면 어긋남 1건
+PASS F6 예외 행이 잡혀야 할 표본을 가림 · 표본 빠짐 = 어긋남
+PASS Traceback 파일·줄·오류
+PASS 미완 표시 = 주석만
+PASS 평상 보고 문장 제외
+PASS 남은 일 문장
+PASS CHANGELOG 설명 줄의 인용·건수 변화·문구 이름 제외
+PASS 미확인으로 남김·미확인 N건으로 남음 = 남은 일(CHANGELOG, 진행 기록)
+PASS 진행 기록 = 탐지기 설명 속 낱말 제외, 남은 일 유지
+PASS 탐지기 설명·끝난 확인 보고 속 남은 일 낱말 제외
+PASS 같은 낱말이 있어도 남은 일은 유지
+PASS 답변 첫 줄·옮김 보고·검사 이름·건수 변화·일감 이름·동작 설명 제외
+PASS 옮김 보고·건수 변화와 같은 낱말이 있어도 남은 일은 유지
+PASS 결함 번호 중복 없음(코드 블록, 다른 칸의 번호는 안 셈)
+PASS 결함 번호 중복 1건
+PASS R#, U# 번호 중복 없음(다른 칸의 번호, 번호 없는 항목은 안 셈)
+PASS R# 번호 중복 1건
+PASS U# 번호 중복 1건
+PASS D8 원천 = user_rules.json, user_checks.json
+PASS 끝난 보고 제외
+PASS 탐지기 설명문·JSON 조각 제외
+PASS 탐지기 설명문 인용·변경 전/후 문장 제외
+PASS D7 기간 = 최근 days 일만
+PASS 설치 폴더 복사 0개 절의 창 다시 로드 문구 제외
+PASS 복사 1개 절 유지
+PASS 복사 0개라도 '반영 뒤 확인 1건' 유지
+PASS '설치 폴더 복사 실패' 유지
+PASS 복사 건너뜀 사유 절 유지
+PASS 기록 파일 없음·못 읽음 유지
+PASS 앞 절의 개선안이 다음 절에 이어지지 않음
+PASS D2 시간 초과 뒤 화면 닫힘 줄은 안 잡힘
+PASS D2 시간 초과 없는(7줄 밖) 같은 문구는 잡힘
+PASS D2 마지막 timedOut = 1건 · 뒤 passed·기간 밖·_tmp·full 없음 = 0건 · 깨진 줄 뒤에도 셈
+PASS fingerprint 원천에 _test_timing.jsonl
+PASS 실제 스캔 실행(원천 오류 0)
+PASS F6 scan 예외 경고 = 정규식 오류 행 · 가린 건수 0 행 · 원천 오류면 재지 않음
+ALL PASS

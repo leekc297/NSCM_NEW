@@ -1,0 +1,39 @@
+{
+ "at": "2026-12-03 19:48:45",
+ "screens": 52,
+ "snapshot": ".vibe/orch/selfcheck/lockfacts_snap/20261203_194722",
+ "fail": [],
+ "changed_cells": 51,
+ "changed_by_screen": {
+  "DMF0021": 1,
+  "DMF0042": 2,
+  "DMF0044": 47,
+  "DMF0049": 1
+ },
+ "transitions": {
+  "Y/COND → Y/COND": 40,
+  "N/COND → N/COND": 8,
+  "COND/COND → COND/COND": 3
+ },
+ "row_diff": [],
+ "examples": [
+  "DMF0021 Sales Plan.<DYNAMIC:LOOP>: RULES:[{\"g\": \"(SRCH(cboBucketType)==\\\"WEEKLY\\\" || SRCH(cboBucketType)==\\\"MONTHLY\\\") && RAW(i_EditSta → RULES:[{\"g\": \"(SRCH(cboBucketType)==\\\"WEEKLY\\\" || SRCH(cboBucketType)==\\\"MONTHLY\\\") && RAW(i_EditSta",
+  "DMF0042 Biz Plan.MEASURE: RULES:[{\"g\": \"SRCH(cboBucketType)==\\\"MONTHLY\\\" && !(SELF~\\\"^M_\\\")\", \"lock\": \"Y\", \"ref\": \"EditButton: → RULES:[{\"g\": \"SRCH(cboBucketType)==\\\"MONTHLY\\\" && !(SELF~\\\"^M_\\\")\", \"lock\": \"Y\", \"ref\": \"EditButton:",
+  "DMF0042 Biz Plan.<DYNAMIC:LOOP>: RULES:[{\"g\": \"SRCH(cboBucketType)==\\\"MONTHLY\\\" && !(SELF~\\\"^M_\\\")\", \"lock\": \"Y\", \"ref\": \"EditButton: → RULES:[{\"g\": \"SRCH(cboBucketType)==\\\"MONTHLY\\\" && !(SELF~\\\"^M_\\\")\", \"lock\": \"Y\", \"ref\": \"EditButton:",
+  "DMF0044 MDF Reports.CURRENCY: RULES:[{\"g\": \"COL(EDIT_FLAG)==\\\"Y\\\"\", \"lock\": \"Y\", \"ref\": \"EditButton:327\"}, {\"g\": \"!(COL(EDIT_FLAG) → RULES:[{\"g\": \"COL(EDIT_FLAG)==\\\"Y\\\"\", \"lock\": \"Y\", \"ref\": \"EditButton:327\"}, {\"g\": \"!(COL(EDIT_FLAG)",
+  "DMF0044 MDF Reports.CUST_GROUP_DTL: RULES:[{\"g\": \"COL(EDIT_FLAG)==\\\"Y\\\"\", \"lock\": \"Y\", \"ref\": \"EditButton:327\"}, {\"g\": \"!(COL(EDIT_FLAG) → RULES:[{\"g\": \"COL(EDIT_FLAG)==\\\"Y\\\"\", \"lock\": \"Y\", \"ref\": \"EditButton:327\"}, {\"g\": \"!(COL(EDIT_FLAG)",
+  "DMF0044 MDF Reports.COLUMN DESCRIPTION: RULES:[{\"g\": \"COL(EDIT_FLAG)==\\\"Y\\\"\", \"lock\": \"Y\", \"ref\": \"EditButton:327\"}, {\"g\": \"!(COL(EDIT_FLAG) → RULES:[{\"g\": \"COL(EDIT_FLAG)==\\\"Y\\\"\", \"lock\": \"Y\", \"ref\": \"EditButton:327\"}, {\"g\": \"!(COL(EDIT_FLAG)",
+  "DMF0044 MDF Reports.ITEM_NAME: RULES:[{\"g\": \"COL(EDIT_FLAG)==\\\"Y\\\"\", \"lock\": \"Y\", \"ref\": \"EditButton:327\"}, {\"g\": \"!(COL(EDIT_FLAG) → RULES:[{\"g\": \"COL(EDIT_FLAG)==\\\"Y\\\"\", \"lock\": \"Y\", \"ref\": \"EditButton:327\"}, {\"g\": \"!(COL(EDIT_FLAG)",
+  "DMF0044 MDF Reports.SCM_SITE_ID: RULES:[{\"g\": \"COL(EDIT_FLAG)==\\\"Y\\\"\", \"lock\": \"Y\", \"ref\": \"EditButton:327\"}, {\"g\": \"!(COL(EDIT_FLAG) → RULES:[{\"g\": \"COL(EDIT_FLAG)==\\\"Y\\\"\", \"lock\": \"Y\", \"ref\": \"EditButton:327\"}, {\"g\": \"!(COL(EDIT_FLAG)"
+ ],
+ "unknown_before": 80,
+ "raw_rules_before": 212,
+ "raw_atoms_before": 815,
+ "loop_approx_before": 51,
+ "unresolved_before": 2,
+ "unknown_after": 80,
+ "raw_rules_after": 212,
+ "raw_atoms_after": 868,
+ "loop_approx_after": 51,
+ "unresolved_after": 2
+}

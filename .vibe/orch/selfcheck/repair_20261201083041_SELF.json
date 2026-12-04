@@ -1,0 +1,41 @@
+{
+ "proposal": {
+  "id": "20261201083041_SELF",
+  "title": "EG H4 4행과 T-fd52bd41 판정 바뀜 원인 조사",
+  "evidence": "EG-0ccbaafd, EG-8f15347c NA → PASS, EG-c84c4ce0, EG-e9ebf3d5 PASS → NA, T-fd52bd41 ERROR → PASS(ledger_diff.json 08:29:07). 20261129154320_VISION(D4)이 eg_popup.spec.ts 를 고침",
+  "targets": [
+   "Doc/e2e/specs/eg_popup.spec.ts"
+  ],
+  "before_after": "원인 미확인 → 원인 확인 뒤 수정",
+  "verify": "그 행의 행 단위 재측정",
+  "sig": "eg hn n행과 t fdnbdn 판정 바뀜 원인 조사",
+  "check": "FU",
+  "selfKey": "FU|20261201015107_SELF_2"
+ },
+ "result": null,
+ "gate": null,
+ "history": [
+  "17:54:47 VMO 자동(게이트 통과 조건): 승인",
+  "18:00:26 VMO: 반영 전 게이트: 구문 검사 67개 파일 통과, 시험 188/190개 파일 통과(PASS 4526, FAIL 2)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 점검 도중 VM 파일이 계속 바뀜(3회), 재측정 필요 · 반영 전부터 어긋난 항목 2건 · 백업 태그 20261203_self1754",
+  "18:00:29 VMO: 반영 시작",
+  "18:30:08 VMO: 반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 편집만 되돌림 · 대상 파일 1개(eg_popup.spec.ts AI 편집 13건만 되돌림(반영 전과 같음)) · 다시 대기(실패로 세지 않음)",
+  "18:49:02 VMO 자동(게이트 통과 조건): 승인",
+  "18:51:08 VMO: 반영 전 게이트: 구문 검사 68개 파일 통과, 시험 194/194개 파일 통과(PASS 4615, FAIL 0)(시험 다시 잼: 앞 S2 도중 변경(VM 파일 변경)), 정의 정합 통과 · 백업 태그 20261203_self1849",
+  "18:51:12 VMO: 반영 시작",
+  "18:56:35 VMO: 반영 실패. Claude exit 1 · 대상 파일 1개 복원(eg_popup.spec.ts AI 편집 2건만 되돌림(반영 전과 같음)) · 대상 밖 변경 Doc/verify/SCP0005/_test_timing.jsonl, Doc/verify/SCP0005/calls/eg_popup__eg-popup_CORNERS_SCP0005_0_ExcelUploadForm2_BTN_btnEaxel_Up_0.json, Doc/verify/SCP0005/calls/eg_popup__eg-popup_MAIN_SCP0005_0_ExcelUploadForm2_BTN_btnEaxel_Uploa_0.json, Doc/verify/SCP0005/e2e_test_kind.jsonl, Doc/verify/SCP0005/eg/popup/popup_results.json, Doc/verify/SCP0005/eg/popup/popup_rowsets.json 는 AI 가 고치지 않아 그대로 남음"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261201083041_SELF",
+ "heldFollowups": [
+  {
+   "title": "SCP0005 팝업 크게 조절 뒤 오른쪽 아래 핸들을 가리는 클래스 없는 최상위 div 확인",
+   "evidence": "Doc/verify/SCP0005/verify_ledger.csv EG-0ccbaafd, EG-8f15347c(12-03 16:57 row_run): '그 자리 맨 위 div. · 조상 [] · 핸들 1번째 아래에 가려짐', 팝업 rect {x:32,y:32,w:1856,h:1016}",
+   "targets": [
+    "Doc/e2e/specs/eg_popup.spec.ts",
+    "nscm-fe/packages/shared/src/components/molecules/dialog/CustomDialog.tsx"
+   ]
+  }
+ ],
+ "followups": []
+}

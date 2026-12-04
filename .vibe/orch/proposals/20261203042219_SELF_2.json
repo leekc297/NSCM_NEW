@@ -3,7 +3,7 @@
   "at": "2026-12-03T04:22:19+09:00",
   "ms": 1796239339839,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "수정 모드 전환 switchlock 뒤 행 상태 칸 visible 검사 해석 columns.get 형 전환 뒤 방향",
   "title": "수정 모드 전환(SwitchLock()) 뒤 행 상태 칸 Visible 검사 해석(Columns.Get 형 + 전환 뒤 방향)",
   "evidence": "DMF0045_ShipmentRequest.cs EditButton:444 siMain.SwitchLock() → :453 'Columns.Get(GetColumnFromTag(null, CAppSetting.StringAction).Index).Visible == false', 주석 :452 'F2를 눌러서 Edit 를 종료했을 경우 --> 원래대로 초기화', 블록 끝 return. SSP0046 cs:462 → :471 같은 구조. SpreadInfo.cs:9643~9683 SwitchLock(): 숨김이면 보이게 + 잠금 해제 + IsEditMode=true, 보이면 숨김 + 잠금. 그래서 전환 뒤 숨김 = 수정 모드 끝 = 편집 기대 기준 FALSE. 기존 T684(facts_lockrules.py:763~774)는 DMF0082 EditButton:1570 처럼 전환 전에 검사하는 형('siMain.SwitchLock(); 대신' 주석 :1567)과 Columns[x] 형만 다룸. 같은 형 7화면 원문 확인: DMF0066 :489→:498, FP02843 :1204→:1216, SCP0045 :411→:419, SCP0046 :655→:662(Visible == true '//수정모드일시'), SSP0045 :450→:458, DMF0045, SSP0046 전부 전환 호출이 검사보다 앞",
@@ -20,10 +20,165 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-04T00:01:01+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T00:04:34+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 74개 파일 통과, 시험 201/201개 파일 통과(PASS 4886, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261204_self0001"
+    },
+    {
+      "at": "2026-12-04T00:04:38+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04 00:12:51",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-04T00:15:06+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 74개 파일 통과, 시험 201/201개 파일 통과(PASS 4886, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-04 00:15:07",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261204001506_SELF"
+    },
+    {
+      "at": "2026-12-04T00:15:07+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. 2026-12-04 반영 전 → 반영 뒤. selftest ALL PASS 162줄 → ALL PASS 167줄. regen-compare 실패 0, 행 수 차이 0, 바뀐 칸 4(DMF0045, SSP0046 Cell Biz, Pack Biz <DYNAMIC:LOOP>), :456, :474 cond RAW → FALSE, RAW 원자 854 → 852. engine_selfcheck PASS → PASS(신규 0). lockfacts_scan 이 묶음 2 → 0, L2 90 → 88. py_compile OK(00:12:22) · 변경 40개 파일 · 대상 목록 밖 변경 37개: Doc/asisfacts/screens/DMF0003/lock_rules.csv, Doc/asisfacts/screens/DMF0005/edit_expect.csv, Doc/asisfacts/screens/DMF0005/lock_rules.csv, Doc/asisfacts/screens/DMF0006/lock_rules.csv, Doc/asisfacts/screens/DMF0020/edit_expect.csv, Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+      "log": ".vibe\\logs\\2026-12-04T00-04-41_20261203042219SELF2_claude_orch.log",
+      "sec": 485,
+      "costUsd": 1.7070793999999996,
+      "files": [
+        "Doc/asisfacts/screens/DMF0003/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0005/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0005/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0006/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0020/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0021/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0021/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0042/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0042/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0043/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0043/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/DMF0043/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0044/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0044/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0045/color_rules.csv",
+        "Doc/asisfacts/screens/DMF0045/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0045/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/DMF0045/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0049/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0049/lock_rules.csv",
+        "Doc/asisfacts/screens/DMF0082/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0082/lock_rules.csv",
+        "Doc/asisfacts/screens/SCP0020/color_rules.csv",
+        "Doc/asisfacts/screens/SSP0015/edit_expect.csv",
+        "Doc/asisfacts/screens/SSP0015/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0020/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0021/edit_expect.csv",
+        "Doc/asisfacts/screens/SSP0021/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0046/color_rules.csv",
+        "Doc/asisfacts/screens/SSP0046/edit_expect.csv",
+        "Doc/asisfacts/screens/SSP0046/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/SSP0046/lock_rules.csv",
+        "Doc/asisfacts/screens/SSP0060/edit_expect.csv",
+        "Doc/asisfacts/screens/SSP0060/edit_expect_sheets.csv",
+        "Doc/asisfacts/screens/SSP0060/lock_rules.csv",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/verify/facts_lockrules.py"
+      ]
+    }
+  ],
   "self": true,
   "check": "S16",
   "selfKey": "L2|fps.ActiveSheet.Columns.Get(fps.ActiveSheet.GetColumnFromTag(null, CAppSetting.S",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261203042219_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796310058228,
+  "autoFp": "2dcceebbda",
+  "applyStartMs": 1796310278341,
+  "aiEndMs": 1796310766523,
+  "verifyJudge": {
+    "at": "2026-12-04T00:12:51+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 74개 파일 통과, 시험 201/201개 파일 통과(PASS 4886, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261204_self0001",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796310906309,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/facts_lockrules.py --selftest → ALL PASS, 162 → 167줄. T684 3건 PASS, SELF_2 전환 뒤 Visible == false = FALSE, Visible == true = TRUE, else = TRUE, 전환 없는 Columns.Get 형 = TRUE, EditButton 밖 = RAW 5건 PASS(2026-12-04 00:08)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/lockfacts_scan.py --regen-compare --out .vibe/tmp/sw2/regen.json → '52화면 · 실패 0 · 행 수 차이 0 · 바뀐 칸 4 {DMF0045: 2, SSP0046: 2} · UNKNOWN 46 → 46 · RAW 규칙 208 → 206 · RAW 원자 854 → 852'. DMF0045 lock_rules EditButton,456 cond FALSE, SSP0046 EditButton,474 cond FALSE. DMF0066, FP02843, SCP0045, SCP0046, SSP0045 lock_rules 에 Visible 가드 0행이라 변화 0(00:09)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/engine_selfcheck.py → '[selfcheck] PASS' 전 항목 신규 0, 반영 전도 PASS(00:07 → 00:11)"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/lockfacts_scan.py → 묶음 'L2|fps.ActiveSheet.Columns.Get(fps.ActiveSheet.GetColumnFromTag(null, CAppSetting.S…' count 2 → 없음, L2 90 → 88, 묶음 40 → 39(00:06 → 00:11)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/facts_lockrules.py",
+      "Doc/verify/_checker_defects.md",
+      "Doc/verify/_ENGINE_MASTER.md",
+      "Doc/asisfacts/screens/DMF0045/lock_rules.csv",
+      "Doc/asisfacts/screens/SSP0046/lock_rules.csv"
+    ],
+    "verify_result": "2026-12-04 반영 전 → 반영 뒤. selftest ALL PASS 162줄 → ALL PASS 167줄. regen-compare 실패 0, 행 수 차이 0, 바뀐 칸 4(DMF0045, SSP0046 Cell Biz, Pack Biz <DYNAMIC:LOOP>), :456, :474 cond RAW → FALSE, RAW 원자 854 → 852. engine_selfcheck PASS → PASS(신규 0). lockfacts_scan 이 묶음 2 → 0, L2 90 → 88. py_compile OK(00:12:22)",
+    "note": "atom() 에 Columns.Get(X.GetColumnFromTag(null, CAppSetting.StringAction).Index) 형 분기 추가, Resolver.switched_before_check 신설(검사 줄 앞 주석 뺀 '<ctl>.SwitchLock()' 이 있으면 방향 뒤집음, 근거 SpreadInfo.cs:9655~9683, DMF0045 EditButton:444 → :453). 검사기 결함 T835 기록. Doc/asisfacts 화면 파일은 regen-compare 재생성 결과이고 이번 안으로 바뀐 칸은 DMF0045, SSP0046 4칸(git status 의 다른 asisfacts 변경은 앞선 안들의 미커밋 변경). 걸린 시간 약 8분(00:04~00:12), 오래 걸린 단계 = regen-compare 86.9초, lockfacts_scan 48~50초, engine_selfcheck 47~48초.",
+    "followups": [
+      {
+        "title": "SSP0015 EditButton:1795 Columns.Get(xCol1) 변수 형 행 상태 칸 검사 해석",
+        "evidence": "SSP0015_ShipmentPSI.cs:1790 'int xCol1 = 0;', :1791 'xCol1 = fps.ActiveSheet.GetColumnFromTag(null, CAppSetting.StringAction).Index;', :1795 'if (fps.ActiveSheet.Columns.Get(xCol1).Visible == true)'. lockfacts_scan 묶음 'fps.ActiveSheet.Columns.Get(xColN).Visible == true' count 1(EditButton:1826). SwitchLock 은 :1894 siDetail 로 검사 뒤라 전환 전 검사(T684 방향)",
+        "targets": [
+          "tools/Harness/verify/facts_lockrules.py"
+        ],
+        "before_after": "전: Columns.Get(<변수>) 형은 RAW. 후: 변수 대입이 0 초기화와 GetColumnFromTag(null, CAppSetting.StringAction).Index 1종이면 행 상태 칸으로 보고 T684/SELF_2 방향 적용",
+        "verify": "lockfacts_scan.py 묶음 'Columns.Get(xColN).Visible == true' 지금 1 → 0 기대. regen-compare 바뀐 칸 SSP0015 만",
+        "rollback": "변수 형 분기 삭제 후 SSP0015 재생성",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261203042219_SELF_2"
 }

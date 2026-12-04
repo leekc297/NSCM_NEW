@@ -16,8 +16,8 @@ ROOT = vibe_ctx.project_root()
 GSCM = os.path.join(ROOT, "GSCM")
 LAUNCH_DIR = os.path.join(GSCM, "02.Launcher", "GSCM.Launcher", "bin", "Debug")
 WSL_COPY = os.path.join(GSCM, "_asis_local", "04.WSL")
-HOST_SRC = os.path.join(ROOT, "tools", "AsisLive", "host", "AsisLiveHost.cs")
-HOST_BIN = os.path.join(ROOT, "tools", "AsisLive", "host", "bin", "AsisLive.Host.exe")
+HOST_SRC = os.path.join(vibe_ctx.tools_root(), "AsisLive", "host", "AsisLiveHost.cs")
+HOST_BIN = os.path.join(vibe_ctx.tools_root(), "AsisLive", "host", "bin", "AsisLive.Host.exe")
 HOST_EXE = os.path.join(LAUNCH_DIR, "AsisLive.Host.exe")
 CSC = r"C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\MSBuild\Current\Bin\Roslyn\csc.exe"
 REFASM = r"C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.1"
@@ -288,7 +288,7 @@ def warm_menu(user):
        런처를 띄우기 전에 같은 SP 를 서버 안 임시 테이블로 한 번 실행해(결과를 받지 않음 · 캐시가 데워져 있으면 0.8초) 캐시를 데운다. 실패해도 실측은 계속한다.
        반환 (초, 행 수) 또는 (None, 사유)"""
     try:
-        sys.path.insert(0, os.path.join(ROOT, "tools", "DbConn")); import dbconn
+        sys.path.insert(0, os.path.join(vibe_ctx.tools_root(), "DbConn")); import dbconn
         c = dbconn.connect("asis")
         try: c.timeout = 600
         except Exception: pass
@@ -341,7 +341,7 @@ def db_inflight():
     2026-11-12 2차에서 확인한 결함 보정: 서비스 호출 기록(DbProfile)은 호출이 끝나야 남으므로, 25초 넘게 걸리는 조회를 '호출 없음'으로 잘못 판정했다."""
     try:
         if _DBX["cx"] is None:
-            sys.path.insert(0, os.path.join(ROOT, "tools", "DbConn"))
+            sys.path.insert(0, os.path.join(vibe_ctx.tools_root(), "DbConn"))
             from dbconn import connect
             import socket
             _DBX["cx"] = connect("asis"); _DBX["cx"].autocommit = True; _DBX["host"] = socket.gethostname()

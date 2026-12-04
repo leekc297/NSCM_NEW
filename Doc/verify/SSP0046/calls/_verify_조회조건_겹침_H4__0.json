@@ -7,9 +7,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 245,
-  "at": "2026-12-02T05:45:06.273Z",
-  "user": "candoism",
+  "dur": 162,
+  "at": "2026-12-03T13:16:05.698Z",
+  "user": "bindy122678",
   "test": "조회조건 겹침(H4)"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 542,
-  "at": "2026-12-02T05:45:06.293Z",
-  "user": "candoism",
+  "dur": 192,
+  "at": "2026-12-03T13:16:05.711Z",
+  "user": "bindy122678",
   "test": "조회조건 겹침(H4)"
  }
 ]

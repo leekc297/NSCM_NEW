@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-04T06:59:06+09:00",
+  "end": "2026-12-04T07:04:45+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "VMA 의 이중진자운동 아이콘을 상단에서 제고하고 CONSOLE 의 제일 하단에 현재 표기되고 있는 Crafting 왼쪽의 움직이는 아이콘의 자리에 이중진자운동 움직이는 아이콘을 넣어주세요.",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-04T06-59-06_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

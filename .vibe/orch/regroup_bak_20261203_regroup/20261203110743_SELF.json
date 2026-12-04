@@ -1,0 +1,29 @@
+{
+  "id": "20261203110743_SELF",
+  "at": "2026-12-03T11:07:43+09:00",
+  "ms": 1796263663779,
+  "source": "self",
+  "status": "pending",
+  "sig": "inherit_format.md n절 tobe_rule_registry.csv 늘어난 n행 출처 미확인 문구 갱신",
+  "title": "inherit_format.md 7절 tobe_rule_registry.csv 늘어난 1행 출처 미확인 문구 갱신",
+  "evidence": "Doc/vm_multi_project/p3/inherit_format.md 106행 '늘어난 1행의 출처는 미확인'. 2026-12-03 10:36 집합 차이 = HR045(part 3 rules_hooks.csv, PROJECT)",
+  "targets": [
+    "Doc/vm_multi_project/p3/inherit_format.md"
+  ],
+  "before_after": "'늘어난 1행의 출처는 미확인' → '늘어난 1행 = HR045(부분표 3 파일 단위 행, PROJECT). 원문 rule_id 357행과 별개라 유지'",
+  "verify": "grep -n '출처는 미확인' Doc/vm_multi_project/p3/inherit_format.md: 지금 106행 1건 → 반영 뒤 tobe_rule_registry 줄 0건",
+  "rollback": "inherit_format.md 이전 판 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202213330_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796288491888,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

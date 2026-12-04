@@ -1,0 +1,29 @@
+{
+  "id": "20261203_120302_R12_ALL_2",
+  "at": "2026-12-03T12:03:02+09:00",
+  "ms": 1796266982193,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U11 반영 실패 개선안 25시간 방치",
+  "screen": "",
+  "sig": "R12|S13|U11|20261202085920_SELF",
+  "count": 1,
+  "repeat": null,
+  "detail": "20261202085920_SELF P8 대기 초 합(20468초)과 손 합산(23522초) 차이 원인 확인 · 재진단 없음",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U11|20261202085920_SELF",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-03T12:34:33+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ]
+}

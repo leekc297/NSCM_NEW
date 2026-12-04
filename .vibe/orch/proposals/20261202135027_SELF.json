@@ -3,7 +3,7 @@
   "at": "2026-12-02T13:50:27+09:00",
   "ms": 1796187027823,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "projectroot 설정과 vm 프로젝트 선택의 우선 순서를 플랜 n절에 적기",
   "title": "projectRoot 설정과 VM 프로젝트 선택의 우선 순서를 플랜 3.5절에 적기",
   "evidence": "플랜 3.5절 132~135줄에 projectRoot 설정이 없음. vibe-ctx.js pickRoot 는 선택 목록 → projectRoot → 위로 찾기 순서",
@@ -18,10 +18,86 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T12:59:58+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T13:01:46+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:59:13), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1300"
+    },
+    {
+      "at": "2026-12-03T13:01:50+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T13:08:12+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T13:08:12+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. node tools/VibeManager/test/t_vibe_ctx.js: 반영 전 ALL PASS 39 → 반영 뒤 ALL PASS 39 (2026-12-03 13:03:15). C5 'projectRoot 설정이 위로 올라가기보다 앞' PASS, C7 '목록 선택 안 씀' 4건 PASS · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-03T13-01-52_20261202135027SELF_claude_orch.log",
+      "sec": 97,
+      "costUsd": 0.6725907000000001,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "tools/Docs/make_docs.py",
+        "tools/Harness/README.md"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261202133644_SELF_2",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261202124032_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796270393241,
+  "autoFp": "2abeaf9635",
+  "applyStartMs": 1796270510327,
+  "aiEndMs": 1796270609130,
+  "verifyJudge": {
+    "at": "2026-12-03T13:03:34+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1300",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796270892226,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_vibe_ctx.js 실행. 반영 전: 'PASS C5 projectRoot 설정이 위로 올라가기보다 앞 출처=setting:projectRoot id=SETD', 'ALL PASS  39'. 반영 뒤(2026-12-03 13:03:15): 같은 C5 2줄 PASS, 'ALL PASS  39'"
+      }
+    ],
+    "changed_files": [
+      "Doc/VM_MULTI_PROJECT_PLAN_20261202.md"
+    ],
+    "verify_result": "node tools/VibeManager/test/t_vibe_ctx.js: 반영 전 ALL PASS 39 → 반영 뒤 ALL PASS 39 (2026-12-03 13:03:15). C5 'projectRoot 설정이 위로 올라가기보다 앞' PASS, C7 '목록 선택 안 씀' 4건 PASS",
+    "note": "136줄 순서를 'VIBE_PROJECT → VM 이 고른 프로젝트 → 위로 찾기 → 종전 계산' 에서 'VIBE_PROJECT(폴더, project.json 경로, 목록 id) → 설정 vibeManager.projectRoot → 작업 폴더에서 위로 찾기 → 종전 계산' 으로 고침. 목록 projects.json 은 VIBE_PROJECT id 변환에만 쓰고 selected 는 순서에 없다는 문장 추가. before_after 는 5단계였으나 4단계로 적음. 개선안 근거('선택 목록 → projectRoot → 위로 찾기')는 지금 코드와 다름. vibe-ctx.js 8줄과 pickRoot 113~146줄은 개선안 20261202171744_SELF 뒤로 selected 를 해석에 쓰지 않고, 시험 C7 '목록 선택 안 씀'이 이 동작을 확인함. 그래서 코드 순서대로 적음. 전체 시험 run_all.js 는 지시대로 실행하지 않음."
+  },
+  "snap": "prop_20261202135027_SELF"
 }

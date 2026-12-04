@@ -3,7 +3,7 @@
   "at": "2026-12-01T11:29:54+09:00",
   "ms": 1796092194841,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/cloudpkg/cloud_pkg.py|모든실행sql머리hdr가실행계정을주석으로만적음로그인계정currentsch",
   "title": "사용자 지시 R324 같은 문제: tools/CloudPkg/cloud_pkg.py:512 모든 실행 SQL 머리(hdr)가 실행 계정을 주석으로만 적음. 로그인 계정, CURRENT_SCHEMA, 권한 확인이 없고 05, 10, 20, 30, 40, ",
   "evidence": "규칙 R324 \"클라우드 이관 SQL 생성기는 실행 앞부분에서 로그인 계정, CURRENT_SCHEMA, 필요한 권한을 확인해 대상 스키마와 다르거나 권한이 없으면 사유와 조치 문구를 출력하고 변경 전에 멈춤\" (원래 지시 2026-11-25 14:58 \"클라우드에서 05 실행시에도 오류 발생, 20 실행 시 아래 오류 발생 합니다. > FOUND 보완 구간 1345~1361줄 DECLARE * 오류 발생 행: 1: ORA-01031: 권한이 불충분합니다 ORA-06512: 97행 https://docs.oracle.com/error-h\") · tools/CloudPkg/cloud_pkg.py:512 f\" * 실행 계정 = SCM_MGR (전체 F5 · 반복 실행 안전){extra}\\n */\\nSET DEFINE OFF\\nSET SERVEROUTPUT ON SIZE UNLIMITED\\n\")",
@@ -18,7 +18,89 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T17:10:41+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T17:14:19+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4483, FAIL 0)(시험 다시 잼: VM 밖 파일 변경: cl), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1710"
+    },
+    {
+      "at": "2026-12-03T17:14:25+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T17:24:33+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4486, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T17:24:33+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js (node tools/VibeManager/test/run_all.js 는 전체 시험이라 묶음 지시('전체 시)"
+    },
+    {
+      "at": "2026-12-03T17:24:33+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 반영 전: run_all.js 미측정(전체 시험 금지 지시). 반영 뒤: python -m py_compile tools/CloudPkg/cloud_pkg.py → COMPILE_OK (17:17:49). python -u _artifacts/_diagnostics/CLOUDPKG_R324_20261203/selftest.py (사내 SCM_MGR, 17:20:49) → 'RESULT 10 / 10': SCM_MGR 정상 OK 줄, 없는 권한 'ORA-20981: 권한 없음: CREATE FAKEPRIV — 변경 전에 멈춤', CU · 변경 41개 파일 · 대상 목록 밖 변경 30개: Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_TestCases4_v1.0.xlsx.style.csv, Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_UI분석서_v1.0.xlsx.style.csv, Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_화면설계서_v1.0.xlsx.style.csv, Doc/_doc_style/orch-usercheck.js.style.csv, Doc/_doc_style/make_testcases.py.style.csv, Doc/_doc_style/make_testcases_head.py.style.csv",
+      "log": ".vibe\\logs\\2026-12-03T17-14-26_20261201112954SELF_claude_orch.log",
+      "sec": 438,
+      "costUsd": 2.0497871999999995,
+      "files": [
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_TestCases4_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_UI분석서_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_화면설계서_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_common/CLOUD_USER_ERROR_LIST_20261123.sql",
+        "tools/Analysis/verify_query/verify_query.py",
+        "tools/CloudPkg/cloud_pkg.py",
+        "tools/Docs/make_testcases.py",
+        "tools/Harness/prompts/vmo_work_facts.md",
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "Doc/_doc_style/make_testcases.py.style.csv",
+        "Doc/_doc_style/make_testcases_head.py.style.csv",
+        "_artifacts/_diagnostics/CLOUDPKG_R324_20261203/selftest.py",
+        "_artifacts/_tmp/count_csv_tc.py",
+        "_artifacts/_tmp/sample_tc.py",
+        "_artifacts/_tmp/tc_csv_after/SCP0096_ShipmentWorkingDayOSP_GAP_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_after/SCP0096_ShipmentWorkingDayOSP_TestCases4_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_after/SCP0096_ShipmentWorkingDayOSP_UI분석서_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_after/SCP0096_ShipmentWorkingDayOSP_화면설계서_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_after/count.txt",
+        "_artifacts/_tmp/tc_csv_after/log.txt",
+        "_artifacts/_tmp/tc_csv_after/sample.txt",
+        "_artifacts/_tmp/tc_csv_after2/SCP0096_ShipmentWorkingDayOSP_GAP_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_after2/SCP0096_ShipmentWorkingDayOSP_TestCases4_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_after2/SCP0096_ShipmentWorkingDayOSP_UI분석서_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_after2/SCP0096_ShipmentWorkingDayOSP_화면설계서_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_after2/count.txt",
+        "_artifacts/_tmp/tc_csv_after2/log.txt",
+        "_artifacts/_tmp/tc_csv_after2/make_testcases_head.py",
+        "_artifacts/_tmp/tc_csv_after2/sample.txt",
+        "_artifacts/_tmp/tc_csv_after2/style.txt",
+        "_artifacts/_tmp/tc_csv_after2/style_head.txt",
+        "_artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_GAP_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_TestCases4_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_UI분석서_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_화면설계서_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_before/count.txt",
+        "_artifacts/_tmp/tc_csv_before/log.txt"
+      ]
+    },
+    {
+      "at": "2026-12-03T17:41:11+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-03T17:36:14+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
   "plain": {
     "what": "클라우드 이관 SQL 생성기는 실행 앞부분에서 로그인 계정, CURRENT_SCHEMA, 필요한 권한을 확인해 대상 스키마와 다르거나 권한이 없으면 사유와 조치 문구를 출력하고 변경 전에 멈춤 규칙을 tools/CloudPkg/cloud_pkg.py 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -28,5 +110,59 @@
   "check": "S13",
   "selfKey": "S13|R324|tools/CloudPkg/cloud_pkg.py",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261201112952_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796285404352,
+  "autoFp": "82d25645bb",
+  "applyStartMs": 1796285665481,
+  "aiEndMs": 1796286104714,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "node tools/VibeManager/test/run_all.js 는 전체 시험이라 묶음 지시('전체 시험 실행하지 않음, VMO 게이트가 묶음 끝에 1회')로 실행 안 함. 대상이 .py 라 웹뷰 구문 시험 해당 없음. 대신 node tools/VibeManager/test/t_cloud_reveal.js 실행 → 't_cloud_reveal: 6/6",
+      "status": "closed",
+      "at": "2026-12-03T17:21:50+09:00",
+      "closedAt": "2026-12-03T17:41:11+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-03T17:36:14+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-03T17:21:50+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4486, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1710",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796286273442,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "node tools/VibeManager/test/run_all.js 는 전체 시험이라 묶음 지시('전체 시험 실행하지 않음, VMO 게이트가 묶음 끝에 1회')로 실행 안 함. 대상이 .py 라 웹뷰 구문 시험 해당 없음. 대신 node tools/VibeManager/test/t_cloud_reveal.js 실행 → 't_cloud_reveal: 6/6 통과' (2026-12-03 17:21:20)"
+      }
+    ],
+    "changed_files": [
+      "tools/CloudPkg/cloud_pkg.py"
+    ],
+    "verify_result": "반영 전: run_all.js 미측정(전체 시험 금지 지시). 반영 뒤: python -m py_compile tools/CloudPkg/cloud_pkg.py → COMPILE_OK (17:17:49). python -u _artifacts/_diagnostics/CLOUDPKG_R324_20261203/selftest.py (사내 SCM_MGR, 17:20:49) → 'RESULT 10 / 10': SCM_MGR 정상 OK 줄, 없는 권한 'ORA-20981: 권한 없음: CREATE FAKEPRIV — 변경 전에 멈춤', CURRENT_SCHEMA=SYSTEM 'ORA-20980: 실행 계정 SCM_MGR / CURRENT_SCHEMA SYSTEM 가 SCM_MGR 아님 — 변경 전에 멈춤', 00/90 WARN 줄만, 30 조건 다른 스키마 0행/SCM_MGR 1행, rehearse() 00·05·20·20패치·40·90·99 fail 0 · 각 파일 '> OK 실행 계정 SCM_MGR' 줄. node tools/VibeManager/test/t_cloud_reveal.js → 6/6 통과 (17:21:20)",
+    "note": "hdr() 에 확인 블록(acct_guard)을 더함: SESSION_USER·CURRENT_SCHEMA ≠ SCM_MGR 이면 ORA-20980, SESSION_PRIVS 에 필요 권한(CREATE 또는 CREATE ANY) 없으면 ORA-20981. 둘 다 STOP 줄과 조치 문구를 먼저 출력함. 같은 검사를 10·20(전체 원문·patchgen 패치 블록)·40·05·99 블록 BEGIN 바로 뒤에 넣음. patchgen.py 는 targets 밖이라 build_20 에서 문장 치환으로 삽입하고, 위치를 못 찾으면 warns 에 적음. 30_META 는 PL/SQL 블록이 없어 INSERT WHERE 와 MERGE USING 에 GUARD_PRED 를 붙여 계정이 다르면 0행. 25_SHARED 는 파일 앞에 블록을 붙이고 권한은 파일 안 CREATE 종류로 정함. 00·90 은 WARN 출력만. 한계: 20 의 VIEW 는 일반 CREATE VIEW 문장이라 블록 안 검사가 없고 파일 머리 블록만 적용됨. 리허설 자료에 테이블과 META 행이 없어 10·30 은 리허설하지 않았고, 30 조건식과 검사 블록을 따로 실행해 확인함. 시험 스크립트 _artifacts/_diagnostics/CLOUDPKG_R324_20261203/selftest.py, 로그 selftest.log. 리허설 ZB_R324T_* 표 2개는 rehearse() 가 삭제함."
+  },
+  "snap": "prop_20261201112954_SELF"
 }

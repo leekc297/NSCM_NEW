@@ -105,7 +105,7 @@
     {
       "key": "R357",
       "ord": 3570,
-      "text": "{\n   \"id\": \"R357\",\n   \"at\": \"2026-12-02 17:20\",\n   \"quote\": \"VMO 의 UI/UX 에 대해서 한가지 제안을 더 해볼게요. \\nVMO 의 현재 UI 는 제가 작업하는 입장에서 필요한 것들만 한눈에 잘 보이도록 되어 있습니다. 하지만 다른 사람이 보면 너무 많은 내용이 한눈에 보여서 눈이 피곤할 수도 있을 것 같아요. 그래서 현재의 UI/UX 을 그대로 유지하고 자비스 UI/UX 로 볼 수 있도록 기능을 추가하고자 합니다. 상단의 기능 버턴에서 자비스 모드로 변경가능하도록 하고 자비스 모드에서도 일반 모드로 변경 가능하도록 기능 추가해주세요. 자비스모드에서는 전체가 한눈에 보이는 것이 아니고 3D 로 분산된 각각의 객체를 선택해서 볼때만 자세히 보이도록 해주세요. 부하내역은 사이즈를 줄여서 상단이나 하단이 항상 보이면 좋겠어요. 가능 한지, 가능하다면 먼저 플랜 수립후에 \",\n   \"rule\": \"웹뷰에 보기 모드를 추가할 때 기존 화면을 그대로 두고 상단 기능 단추로 두 모드를 오가게 하며, 부하 현황은 어느 모드에서든 상단이나 하단에 작게 항상 보임\",\n   \"category\": \"ui-space\",\n   \"scope\": \"tools/VibeManager/orchestra.js, orch-jarvis.js, 보기 모드를 둘 수 있는 workbench.js, jobs.js\",\n   \"check\": \"보기 모드 전환 단추가 양쪽 모드에 모두 있는지, 각 모드 DOM 에 부하 현황 요소가 있는지 확인함\",\n   \"fixedIn\": \"Claude Code 2026-12-02T17:20 Doc/VMO_JARVIS_MODE_PLAN_20261202.md\",\n   \"status\": \"active\"\n  }"
+      "text": "{\n   \"id\": \"R357\",\n   \"at\": \"2026-12-02 17:20\",\n   \"quote\": \"VMO 의 UI/UX 에 대해서 한가지 제안을 더 해볼게요. \\nVMO 의 현재 UI 는 제가 작업하는 입장에서 필요한 것들만 한눈에 잘 보이도록 되어 있습니다. 하지만 다른 사람이 보면 너무 많은 내용이 한눈에 보여서 눈이 피곤할 수도 있을 것 같아요. 그래서 현재의 UI/UX 을 그대로 유지하고 자비스 UI/UX 로 볼 수 있도록 기능을 추가하고자 합니다. 상단의 기능 버턴에서 자비스 모드로 변경가능하도록 하고 자비스 모드에서도 일반 모드로 변경 가능하도록 기능 추가해주세요. 자비스모드에서는 전체가 한눈에 보이는 것이 아니고 3D 로 분산된 각각의 객체를 선택해서 볼때만 자세히 보이도록 해주세요. 부하내역은 사이즈를 줄여서 상단이나 하단이 항상 보이면 좋겠어요. 가능 한지, 가능하다면 먼저 플랜 수립후에 \",\n   \"rule\": \"웹뷰에 보기 모드를 추가할 때 기존 화면을 그대로 두고 상단 기능 단추로 두 모드를 오가게 하며, 부하 현황은 어느 모드에서든 상단이나 하단에 작게 항상 보임\",\n   \"category\": \"ui-space\",\n   \"scope\": \"tools/VibeManager/orchestra.js, orch-jarvis.js, 보기 모드를 둘 수 있는 workbench.js, jobs.js\",\n   \"check\": \"보기 모드 전환 단추가 양쪽 모드에 모두 있는지, 각 모드 DOM 에 부하 현황 요소가 있는지 확인함\",\n   \"fixedIn\": \"Claude Code 2026-12-02T17:20 Doc/VMO_JARVIS_MODE_PLAN_20261202.md / Claude Code 2026-12-03T10:17 tools/VibeManager/orch-jarvis.js\",\n   \"status\": \"active\",\n   \"also\": [\n    \"2026-12-03T10:17:04+09:00 그리고 선택했을 때 오른쪽에 상세 VIEW 가 보이는 방식도 좋은데, 다른방식도 하나 제안해볼께요. 프레지와 같이 선택했을 때, ZOOM IN 으로 들어가서 상세한 내역이 보이는 것도 하나의 방식으로 보고 싶습니다. 기존의 방식은 유지하고 ZOOM IN 으로 들어가서 상세한 그세계를 보고, 그안에서 다시 더 상세한 내역을 보고 싶을 때는 다시 ZOOM IN\"\n   ]\n  }"
     },
     {
       "key": "R358",
@@ -120,7 +120,7 @@
     {
       "key": "R360",
       "ord": 3600,
-      "text": "{\n   \"id\": \"R360\",\n   \"at\": \"2026-12-02 17:44\",\n   \"quote\": \"그리고 자비스/일반 모드 는 영문으로 보이도록 해주세요.\",\n   \"rule\": \"VM 웹뷰의 보기 모드 이름(JARVIS, NORMAL)은 언어 설정과 관계없이 영문으로 표시함\",\n   \"category\": \"text\",\n   \"scope\": \"tools/VibeManager/orch-jarvis.js, orchestra.js, orch-dict.js, 언어 사전을 거치는 모드 단추 문구\",\n   \"check\": \"모드 전환 단추 문구가 언어 사전(한글 설정)에서 '자비스', '일반'으로 바뀌는 곳을 찾음\",\n   \"fixedIn\": \"Claude Code 2026-12-02T17:44 tools/VibeManager/orch-jarvis.js, orch-jarvis.js, tools/VibeManager/CHANGELOG.md\",\n   \"status\": \"active\"\n  }"
+      "text": "{\n   \"id\": \"R360\",\n   \"at\": \"2026-12-02 17:44\",\n   \"quote\": \"그리고 자비스/일반 모드 는 영문으로 보이도록 해주세요.\",\n   \"rule\": \"VM 웹뷰의 보기 모드 이름(JARVIS, NORMAL)은 언어 설정과 관계없이 영문으로 표시함\",\n   \"category\": \"text\",\n   \"scope\": \"tools/VibeManager/orch-jarvis.js, orchestra.js, orch-dict.js, 언어 사전을 거치는 모드 단추 문구\",\n   \"check\": \"모드 전환 단추 문구가 언어 사전(한글 설정)에서 '자비스', '일반'으로 바뀌는 곳을 찾음\",\n   \"fixedIn\": \"Claude Code 2026-12-02T17:44 tools/VibeManager/orch-jarvis.js, orch-jarvis.js, tools/VibeManager/CHANGELOG.md / Claude Code 2026-12-03T10:49 tools/VibeManager/orch-jarvis.js\",\n   \"status\": \"active\",\n   \"also\": [\n    \"2026-12-03T10:49:47+09:00 상단의 RADIO BUTTON 명칭은 BOARD, ZOOM 으로 명명하도록 해주세요\"\n   ]\n  }"
     },
     {
       "key": "R361",
@@ -156,6 +156,101 @@
       "key": "R367",
       "ord": 3670,
       "text": "{\n   \"id\": \"R367\",\n   \"at\": \"2026-12-02 19:54\",\n   \"quote\": \"네 적용 확인 했습니다.\\n지금 실행 중은 현재의 상태에서 scrollbar 없이 항상 보이도록 해주세요. \\nBatch job 은 15개 Row 정도의 높이에 Scroll Bar 는 없애고, 상단부터 하단까지를 천천히 스클롤 시켜주세요. 끝에 도달하면 2초 머문후에 다시 처음으로 옮겨서 다리 밑으로 스크롤 시켜주세요. \\n그리고 둘다 투명한 유리의 음영으로 보이듯이 투명한 느낌으로 보이도록 해주세요. 정확한 색상과 윤곽이 보이기를 원하지 않습니다.\",\n   \"rule\": \"상시 표시 패널은 스크롤바를 보이지 않고, 긴 목록 패널은 정한 높이(15행) 안에서 위에서 아래로 천천히 자동 스크롤해 끝에서 2초 머문 뒤 처음부터 다시 돌며, 배경은 색, 윤곽이 흐린 유리 질감(글래스모피즘)으로 씀\",\n   \"category\": \"ui-space\",\n   \"scope\": \"tools/VibeManager/orch-jarvis.js 지금 실행 중, BATCH JOB 패널, 상시 표시 목록이 있는 orchestra.js 상황판\",\n   \"check\": \"상시 표시 패널 CSS 에서 overflow auto, scroll 로 스크롤바가 보이는 곳과 border, background 가 불투명색인 곳을 찾고, 자동 스크롤 타이머에 끝 지점 2초 대기와 처음 복귀가 있는지 확인함\",\n   \"fixedIn\": \"Claude Code 2026-12-02T19:54 orch-jarvis.js\",\n   \"status\": \"active\"\n  }"
+    },
+    {
+      "key": "R368",
+      "ord": 3680,
+      "text": "{\n   \"id\": \"R368\",\n   \"at\": \"2026-12-02 20:07\",\n   \"quote\": \"batch job 의 경우 하단에 붙여서 ui 높이의 30% 정도만 사용하도록 해주세요. \\n배경은 투명하게되었는데, 글자와 선과 board 가 너무 선명해서 투명이 느낌이 나지 않습니다. 보완 요청 합니다.\",\n   \"rule\": \"상시 표시 보조 패널(BATCH JOB)은 화면 하단에 붙여 높이를 화면의 30% 안으로 두고, 반투명 패널은 배경, 글자, 선, 테두리의 불투명도를 같이 낮춰 투명 느낌을 맞춤\",\n   \"category\": \"ui-look\",\n   \"scope\": \"tools/VibeManager/orch-jarvis.js(고친 파일), orchestra.js, workbench.js, jobs.js, flow-panel.js 의 고정 표시 패널 CSS\",\n   \"check\": \"패널 CSS 에서 background 만 rgba, opacity 를 쓰고 color, border-color, box-shadow 가 불투명 값인 곳 찾기. 보조 패널의 max-height 가 vh 또는 % 상한 없이 열린 곳 찾기\",\n   \"fixedIn\": \"Claude Code 2026-12-02T20:07 orch-jarvis.js\",\n   \"status\": \"active\"\n  }"
+    },
+    {
+      "key": "R369",
+      "ord": 3690,
+      "text": "{\n   \"id\": \"R369\",\n   \"at\": \"2026-12-02 20:16\",\n   \"quote\": \"vmo batch job 의 gate pass 가 반복해서 실패한것 같아요. 원인 찾아서 보완 해주세요\",\n   \"rule\": \"반영 전 게이트는 기존 불일치를 줄 번호가 아닌 파일과 내용 지문으로 대조하고, 다른 작업 편집으로 줄만 밀린 기존 불일치를 새 불일치로 세지 않음\",\n   \"category\": \"flow\",\n   \"scope\": \"tools/VibeManager/orch-improve.js(고친 파일), orch-batch.js 의 gate 판정, tools/Harness/verify 의 기준선 대조 스크립트, gate_baseline.tsv 를 읽는 종료 전 게이트\",\n   \"check\": \"게이트, 기준선 비교 코드에서 키가 '파일:줄' 이나 line 필드를 포함하는 Set, Map 비교 찾기. 같은 개선안의 되돌림이 2회 이상인 proposals JSON 찾기\",\n   \"fixedIn\": \"Claude Code 2026-12-02T20:16 tools/VibeManager/orch-improve.js\",\n   \"status\": \"active\"\n  }"
+    },
+    {
+      "key": "R370",
+      "ord": 3700,
+      "text": "{\n   \"id\": \"R370\",\n   \"at\": \"2026-12-02 20:18\",\n   \"quote\": \"한번 선택하고나면 중앙 회전이 멈추네요. 선택을 해제하면 다시 회신하게 해주세요.\",\n   \"rule\": \"사용자 조작(선택, 마우스 올림, 초점)으로 멈춘 자동 동작(회전, 자동 스크롤)은 조작을 풀면 다시 시작함\",\n   \"category\": \"flow\",\n   \"scope\": \"tools/VibeManager/orch-jarvis.js(고친 파일), orchestra.js, workbench.js, jobs.js 의 requestAnimationFrame, setInterval 자동 동작\",\n   \"check\": \"선택, hover, focus 처리에서 회전, 스크롤 플래그를 끄는 코드를 찾고 선택 해제, mouseleave, blur 처리에서 같은 플래그를 다시 켜는지 대조\",\n   \"fixedIn\": \"Claude Code 2026-12-02T20:18 orch-jarvis.js / Claude Code 2026-12-02T20:54 orch-jarvis.js, orchestra.js, orch-batch.js\",\n   \"status\": \"active\",\n   \"also\": [\n    \"2026-12-02T20:54:11+09:00 scroll 멈춘 batch job 도 포커스 벗어나면 scroll 재개해주세요.\"\n   ]\n  }"
+    },
+    {
+      "key": "R371",
+      "ord": 3710,
+      "text": "{\n   \"id\": \"R371\",\n   \"at\": \"2026-12-02 20:30\",\n   \"quote\": \"batch job 스크롤 속도 지금의 1.5배 빠르게\",\n   \"rule\": \"자동 스크롤, 회전 속도는 패널마다 상수 1곳에 두고 같은 종류 패널이 그 값을 같이 씀\",\n   \"category\": \"ui-look\",\n   \"scope\": \"tools/VibeManager/orch-jarvis.js(고친 파일)의 자동 스크롤 패널, 같은 자동 스크롤을 쓰는 orchestra.js 패널\",\n   \"check\": \"scrollTop 증분, 간격 ms 숫자 리터럴이 함수 안에 따로 적힌 곳 찾기\",\n   \"fixedIn\": \"Claude Code 2026-12-02T20:30 orch-jarvis.js\",\n   \"status\": \"active\"\n  }"
+    },
+    {
+      "key": "R372",
+      "ord": 3720,
+      "text": "{\n   \"id\": \"R372\",\n   \"at\": \"2026-12-02 20:52\",\n   \"quote\": \"batch job실행 중 실패 발생 시 원인 확인해서 보완 후 재시도 하도록 기능 추가해주세요\",\n   \"rule\": \"VMO 는 사용자 지시 없이 BATCH JOB 항목 실패를 사건으로 올려 원인 확인, 보완 뒤 그 항목을 다시 실행하고, 재시도 횟수는 작업마다 2번까지로 두며 3번째 실패면 대기 사유와 함께 멈춤\",\n   \"category\": \"flow\",\n   \"scope\": \"tools/VibeManager/orch-batch.js, orch-improve.js, orch-agent.js, orch-watch.js 의 BATCH JOB 항목 상태 전이, harness.json orch.rerunAfterFix, rerunMax\",\n   \"check\": \"orch-batch.js 에서 항목 상태를 실패로 바꾸는 경로를 찾고, 그 뒤 사건 기록, 진단 요청, 재시도 호출이 있는지와 재시도 횟수 상한 검사가 있는지 대조\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\"\n  }"
+    },
+    {
+      "key": "R373",
+      "ord": 3730,
+      "text": "{\n   \"id\": \"R373\",\n   \"at\": \"2026-12-03 06:56\",\n   \"quote\": \"batch job 에서 현재 진행중인 batch job의 이름이 보이지 않습니다. Batch job 내 상세작업명은 보이는데,  Batch Job 이름이 보이지 않네요. 보완해주세요.\",\n   \"rule\": \"진행 중 BATCH JOB 을 보이는 모든 곳은 지금 하는 항목명과 함께 그 BATCH JOB 요청 이름을 보임\",\n   \"category\": \"flow\",\n   \"scope\": \"tools/VibeManager/orchestra.js, orch-jarvis.js, orch-batch.js, workbench.js(VMW 카드), jobs.js\",\n   \"check\": \"BATCH JOB 카드, 패널 렌더 함수에서 항목명(title, step)을 그리는 곳에 요청 이름(batch name, title) 출력이 같이 있는지 grep\",\n   \"fixedIn\": \"Claude Code 2026-12-03T06:56 tools/VibeManager/orchestra.js, tools/VibeManager/orch-jarvis.js\",\n   \"status\": \"active\"\n  }"
+    },
+    {
+      "key": "R374",
+      "ord": 3740,
+      "text": "{\n   \"id\": \"R374\",\n   \"at\": \"2026-12-03 06:59\",\n   \"quote\": \"그리고 batch Job 의 이름 보여줄 때 옆에 Batch Job 전체 목록을 기준으로 진행율도 보이도록 해주세요. 전체 진행율을 볼때 지금은 하단의 대기 목록에 있는 Batch Job 을 확인해야 하는데, 상단의 Batch job 명을확인할 때 옆에 전체 진행율이 있으면 더 보기 편할 것 같아요\",\n   \"rule\": \"BATCH JOB 이름 옆에 전체 BATCH JOB 요청 목록 기준 진행률(끝난 요청/전체 요청)을 보이고 요청 안 진행률은 하단 카드에만 둠\",\n   \"category\": \"flow\",\n   \"scope\": \"tools/VibeManager/orchestra.js, orch-jarvis.js, orch-batch.js\",\n   \"check\": \"BATCH JOB 이름을 그리는 곳에서 요청 목록 전체 건수(n/N) 계산과 출력이 있는지 확인\",\n   \"fixedIn\": \"Claude Code 2026-12-03T06:59 tools/VibeManager/orchestra.js, tools/VibeManager/orch-jarvis.js / Claude Code 2026-12-03T07:27 orch-batch.js, tools/VibeManager/orchestra.js, tools/VibeManager/orch-jarvis.js, tools/VibeManager/orch-batch.js\",\n   \"status\": \"active\",\n   \"also\": [\n    \"2026-12-03T07:27:43+09:00 제가 원하는 Batch Job 이름은 \\\"VM 멀티 프로젝트 P5 팩 구분(NSCM)\\\" 와 같이 프로젝트 명을 보여달라는 것입니다. 그리고 전체 프로젝트 목록의 진척율을 보여달라는 것 입니다. 프로젝트내 진행율은 하단에서 충분히 보입니다.\"\n   ]\n  }"
+    },
+    {
+      "key": "R375",
+      "ord": 3750,
+      "text": "{\n   \"id\": \"R375\",\n   \"at\": \"2026-12-03 09:15\",\n   \"quote\": \"VMO JAVIS 에 메뉴 목록 중 VMO 을 제외한 메뉴목록을 또다른 하나의 객체로 만들어서 신규 회전객체의 GROUP 을 생성해주세요.\",\n   \"rule\": \"자비스 모드는 기능 묶음(VMO, VM 메뉴)마다 서로 떨어진 별도 회전 객체 그룹으로 배치해 고를 대상이 겹치지 않게 함\",\n   \"category\": \"ui-space\",\n   \"scope\": \"tools/VibeManager/orch-jarvis.js, orchestra.js 자비스 모드 객체 생성부\",\n   \"check\": \"orch-jarvis.js 객체 그룹 생성에서 묶음마다 중심 좌표가 따로 있는지, 한 그룹 안 다층 배치로 합쳐졌는지 확인\",\n   \"fixedIn\": \"Claude Code 2026-12-03T09:15 orch-jarvis.js, tools/VibeManager/orch-jarvis.js / Claude Code 2026-12-03T09:26 tools/VibeManager/orch-jarvis.js, orch-jarvis.js, tools/VibeManager/.claude/launch.json\",\n   \"status\": \"active\",\n   \"also\": [\n    \"2026-12-03T09:26:02+09:00 저는 VMO 에 JARVIS 에 V 객체를 현재의 객체 옆에 하나 더 생성해서 마치 2개의 은하가 있는 것처럼 구성하기를 원했는데, 지금은 하나의 객체에 다차원의 구성으로 했네요. 현재의 구성은 보기는 좋은데 선택하기가 쉽지 않네요. 선택하기 쉽도록 할 방법을 찾던지 아니면 2개의 은하로 구성되도록 해주세요.\"\n   ]\n  }"
+    },
+    {
+      "key": "R376",
+      "ord": 3760,
+      "text": "{\n   \"id\": \"R376\",\n   \"at\": \"2026-12-03 09:33\",\n   \"quote\": \"리로드 후 BATCH JOB 중 병렬로 실행되던 작업이 병렬로 동시 재시작하지 않고, 한건만 시작되는 것 같습니다. 이전에 병렬로 설정되어 있던 부분에서 리로드 되면 병렬작업 동시시작 할 수 있도록 보완 요청 합니다.\",\n   \"rule\": \"창 다시 로드 뒤 재개는 로드 전 실행 설정(순차, 병렬, 동시 건수)을 그대로 복원해 실행 중이던 항목을 같은 동시 건수로 다시 시작함\",\n   \"category\": \"flow\",\n   \"scope\": \"tools/VibeManager/orch-batch.js 재개 경로, workbench.js, job-runner.js, chain-runner.js 재개 경로\",\n   \"check\": \"재개 함수가 .vibe/orch/batch.json 의 병렬 설정, 동시 건수를 읽고 실행 중 항목 전체를 다시 띄우는지 확인\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\"\n  }"
+    },
+    {
+      "key": "R377",
+      "ord": 3770,
+      "text": "{\n   \"id\": \"R377\",\n   \"at\": \"2026-12-03 09:35\",\n   \"quote\": \"JARVIS 의 객체는 영문으로 보여주세요.\",\n   \"rule\": \"자비스 모드 객체, 보기 모드 이름은 언어 설정과 관계없이 영문으로 표시함\",\n   \"category\": \"text\",\n   \"scope\": \"tools/VibeManager/orch-jarvis.js, orchestra.js 객체 이름 표\",\n   \"check\": \"orch-jarvis.js 객체 라벨이 언어 설정 함수(t(), lang) 를 거쳐 한글로 바뀌는지 확인\",\n   \"fixedIn\": \"Claude Code 2026-12-03T09:35 orch-jarvis.js, tools/VibeManager/orch-jarvis.js, tools/VibeManager/orchestra.js, orchestra.js\",\n   \"status\": \"active\"\n  }"
+    },
+    {
+      "key": "R378",
+      "ord": 3780,
+      "text": "{\n   \"id\": \"R378\",\n   \"at\": \"2026-12-03 09:39\",\n   \"quote\": \"SCROLL 을 통한 확대/축소를 할 때, 마우스가 있는 포인트를 중심으로 확대/축소 되도록 해주세요.\",\n   \"rule\": \"웹뷰의 휠 확대, 축소는 마우스 포인터 위치를 중심으로 함\",\n   \"category\": \"input\",\n   \"scope\": \"tools/VibeManager/orch-jarvis.js, orch-selfcheck.js(점검 추가), 휠 확대를 쓰는 다른 웹뷰(flow-panel.js 등)\",\n   \"check\": \"wheel 처리기에서 확대 뒤 이동량을 clientX, clientY 기준으로 보정하는지 grep\",\n   \"fixedIn\": \"Claude Code 2026-12-03T09:39 tools/VibeManager/orch-selfcheck.js\",\n   \"status\": \"active\"\n  }"
+    },
+    {
+      "key": "R379",
+      "ord": 3790,
+      "text": "{\n   \"id\": \"R379\",\n   \"at\": \"2026-12-03 09:41\",\n   \"quote\": \"SCROLL 을 통한 확대/축소를 할 때, 마우스가 있는 포인트를 중심으로 확대/축소 되도록 해주세요. 다른건 문제가 안되는데, 지금 실행 중과 BATCH JOB 은 UI 의 이동에 맞도록 화면상 왼쪽에 자동 위치 하도록 하는 것도 작업이 되어야 겠네요.\",\n   \"rule\": \"고정 표시 패널은 화면 이동, 확대 뒤에도 정한 화면 자리(왼쪽)를 유지함\",\n   \"category\": \"ui-space\",\n   \"scope\": \"tools/VibeManager/orch-jarvis.js 고정 패널 배치\",\n   \"check\": \"확대, 이동 뒤 고정 패널 좌표를 다시 계산하는 처리가 있는지 확인\",\n   \"fixedIn\": \"Claude Code 2026-12-03T09:41 tools/VibeManager/orch-jarvis.js, orch-jarvis.js\",\n   \"status\": \"active\"\n  }"
+    },
+    {
+      "key": "R380",
+      "ord": 3800,
+      "text": "{\n   \"id\": \"R380\",\n   \"at\": \"2026-12-03 09:57\",\n   \"quote\": \"BATCH JOB 이 수행중일때는 컨설팅은 진행되지 않도록 해주세요. 컨설팅을 진행했을 때는 컨설팅의 결과를 필요 시 BATCH JOB으로 연결하도록 하는 프로세스를 생성해주세요. 컨설팅을 했고, 컨설팅의 결과로 작업해야할 것이 나오면 BATCH JOB 으로 연결해서 작업이 진행될 수 있도록 하고자 하는 목적입니다.\",\n   \"rule\": \"BATCH JOB 진행 중에는 컨설팅을 시작하지 않고, 컨설팅 결과에서 나온 작업 항목은 BATCH JOB 요청으로 등록함\",\n   \"category\": \"flow\",\n   \"scope\": \"tools/VibeManager/orch-consult.js, orch-batch.js, orchestra.js, workbench.js\",\n   \"check\": \"orch-consult.js 시작 조건에 BATCH JOB 실행 중 확인이 있는지, 결과 처리에 BATCH JOB 등록 경로가 있는지 확인\",\n   \"fixedIn\": \"Claude Code 2026-12-03T09:57 tools/VibeManager/orch-consult.js, tools/VibeManager/orch-batch.js, tools/VibeManager/orchestra.js, tools/VibeManager/workbench.js\",\n   \"status\": \"active\"\n  }"
+    },
+    {
+      "key": "R381",
+      "ord": 3810,
+      "text": "{\n   \"id\": \"R381\",\n   \"at\": \"2026-12-03 10:01\",\n   \"quote\": \"VMO EVENT 에서 작업중인 종료없이 사라진 실행의 경우 리로드 로 중단된 프로세스는 사용자가 다시 실행할 수 있습니다. 사용자가 중지하고 삭제한 경우에는 종료가 없어서 원천 삭제해서 다시 종료없는 프로세스로 인식되면 안됩니다.\",\n   \"rule\": \"사용자가 중지, 삭제한 작업은 종료 기록을 남기고 실행 원장에서 지워 '종료 없이 사라진 실행' 으로 다시 잡지 않고, 창 다시 로드로 끊긴 실행만 재실행 대상으로 둠\",\n   \"category\": \"flow\",\n   \"scope\": \"tools/VibeManager/orch-state.js, orch-improve.js(고침), workbench.js 삭제 경로, jobs.js\",\n   \"check\": \"삭제 처리 함수가 종료 기록을 쓰는지, 사라진 실행 판정이 삭제 기록을 제외하는지 확인\",\n   \"fixedIn\": \"Claude Code 2026-12-03T10:01 orch-state.js, orch-improve.js\",\n   \"status\": \"active\"\n  }"
+    },
+    {
+      "key": "R382",
+      "ord": 3820,
+      "text": "{\n   \"id\": \"R382\",\n   \"at\": \"2026-12-03 10:05\",\n   \"quote\": \"현재의 작업이 종료되면 VMO 의 노란색 박스에 종료없이 사라진 실행에 대한 사용자선택 3건도 종료처리 되도록 해주세요.\",\n   \"rule\": \"사람확인 상자 항목은 대상 작업이 끝나면 같은 시점에 종료 처리하고 상자와 알림 목록에서 뺌\",\n   \"category\": \"flow\",\n   \"scope\": \"tools/VibeManager/orch-state.js(고침), orchestra.js 사람확인 상자\",\n   \"check\": \"사람확인 항목 목록 계산에서 대상 작업 종료 상태를 확인하는지 확인\",\n   \"fixedIn\": \"Claude Code 2026-12-03T10:05 orch-state.js\",\n   \"status\": \"active\"\n  }"
+    },
+    {
+      "key": "R383",
+      "ord": 3830,
+      "text": "{\n   \"id\": \"R383\",\n   \"at\": \"2026-12-03 10:26\",\n   \"quote\": \"ZOOM IN, ZOOM OUT 시 ANIMATION 효과를 넣어 사용자의 시각적인 만족감을 충족하면 더 좋겠습니다.\",\n   \"rule\": \"화면 확대, 축소 전환(ZOOM IN, ZOOM OUT)에는 전환 애니메이션을 둠\",\n   \"category\": \"ui-look\",\n   \"scope\": \"tools/VibeManager/orch-jarvis.js(고침), flow-panel.js 등 확대 전환이 있는 웹뷰\",\n   \"check\": \"확대 전환 함수가 transition 이나 requestAnimationFrame 보간을 쓰는지 확인\",\n   \"fixedIn\": \"Claude Code 2026-12-03T10:26 tools/VibeManager/orch-jarvis.js\",\n   \"status\": \"active\"\n  }"
+    },
+    {
+      "key": "R384",
+      "ord": 3840,
+      "text": "{\n   \"id\": \"R384\",\n   \"at\": \"2026-12-03 10:40\",\n   \"quote\": \"지금과 같이 JARVIS 전체가 보이지 않고 ZOOMIN BOARD 만 보이는건 너무 삭막하네요. 전체공간을 다 사용하지 않고 전체 공간 중 일부만 ZOOM IN 으로 커진 느낌이면 더 좋을 것 같아요.\",\n   \"rule\": \"상세 보기로 들어가도 배경 객체가 보이게 화면 일부 영역만 확대해 보임\",\n   \"category\": \"ui-space\",\n   \"scope\": \"tools/VibeManager/orch-jarvis.js(고침)\",\n   \"check\": \"ZOOM 상세 BOARD 크기가 화면 전체(100vw, 100vh)로 고정됐는지 확인\",\n   \"fixedIn\": \"Claude Code 2026-12-03T10:40 orch-jarvis.js\",\n   \"status\": \"active\"\n  }"
+    },
+    {
+      "key": "R385",
+      "ord": 3850,
+      "text": "{\n   \"id\": \"R385\",\n   \"at\": \"2026-12-03 10:43\",\n   \"quote\": \"그리고 실제 작업 종료된 프로세스는 시간 계속 사용하지 않고 종료 시간 시간의 소요시간만 표기하도록 해주세요.\",\n   \"rule\": \"끝난 작업 카드, 목록은 경과 시간 갱신을 멈추고 종료 시각과 소요 시간만 보임\",\n   \"category\": \"ui-look\",\n   \"scope\": \"tools/VibeManager/orchestra.js, orch-jarvis.js, workbench.js, jobs.js 경과 시간 타이머\",\n   \"check\": \"1초 갱신 타이머가 종료 상태 항목을 제외하고 종료 시각 기준으로 소요를 계산하는지 확인\",\n   \"fixedIn\": \"\",\n   \"status\": \"active\"\n  }"
+    },
+    {
+      "key": "R386",
+      "ord": 3860,
+      "text": "{\n   \"id\": \"R386\",\n   \"at\": \"2026-12-03 11:00\",\n   \"quote\": \"게이트 시간이 너무 길어요. 줄이는 방법 찾아서 보완해주세요\",\n   \"rule\": \"반영 전 게이트는 검사별 소요를 기록하고 검사 항목을 빼지 않은 채 바뀐 파일과 관계있는 검사 우선, 서로 독립인 검사 병렬로 소요를 줄임\",\n   \"category\": \"speed\",\n   \"scope\": \"tools/VibeManager/workbench.js(고침), orch-improve.js 게이트, tools/VibeManager/test/run_all.js\",\n   \"check\": \"게이트 실행 함수가 검사를 순차 루프로 도는지, 검사별 소요 기록이 있는지 확인\",\n   \"fixedIn\": \"Claude Code 2026-12-03T11:00 tools/VibeManager/workbench.js\",\n   \"status\": \"active\"\n  }"
     }
   ]
 }

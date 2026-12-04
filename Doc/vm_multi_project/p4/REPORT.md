@@ -12,6 +12,7 @@
 - 게이트 6 통과, 결과 폴더 밖 변경 차이 0, Git 설정 차이 0
 - 게이트 1 은 묶음1 실패 처리, 게이트 2~5 는 묶음 1~6 미측정
 - P5 는 p4/GATE_PASS 가 생길 때까지 시작하지 않음
+- 2026-12-04 07:4x 다시 판정에서 (다) 0건, GATE_PASS 작성('GATE 다시 판정' 절, 개선안 20261204035313_SELF)
 
 ## 1. 선행 조건
 
@@ -92,3 +93,62 @@
 - 게이트 7: NSCM 화면 1개 CheckList 실행 뒤 판정 건수 전후 대조. GATE_PASS 판정에서 뺌
 - 실행 hook 3개 해석기 경유 초안(p4/hook_drafts) 적용 여부와 시점
 - Doc/recon 5개 처리: 권장안은 그대로 두고 판정에서 뺌
+
+## GATE 다시 판정
+
+- 개선안 20261204035313_SELF, 측정 2026-12-04 07:21:28~07:44:26
+- 사람 확인 1~3번은 사용자 상시 지시(2026-12-03, 사람 판단과 승인을 기다리지 않고 권장안 처리)에 따라 권장안으로 진행함. 결정 목록 Doc/verify/_TWO_SCREENS_DECISIONS.md '2026-12-04 07:4x P4 GATE 다시 판정' 절 K1~K3
+- 실행 스크립트 %TEMP%\p4_regate(build.py, run_rest.py, collect.py, g6check.py, outcheck.py), %TEMP%\p4_gate6\p4_gate6.py, %TEMP%\p4_outside\p4_outside.py. 저장소 밖이고 git 쓰기 명령 없음
+- 게이트는 확인 모드(gates --check)로 돌림. 실패해도 묶음 파일 되돌림 0, STOP 작성 0. 첫 실패 뒤 남은 게이트를 하나씩 이어 돌려 summary.json 에 합침(앞 결과 summary_g123.json)
+
+### 묶음 원장
+
+- B1 원장 193개(2026-12-03 01:21:46), 지금 원장과 다름 185개, STOP 없음, 원장에서 뺀 파일 19개
+- B2~B6 원장 07:21:28~07:21:44 작성. 반영 전 사본 = git 008e3d077 판(cat-file --filters)
+
+| 묶음 | 원장 | 원장에서 뺀 파일 | 지금 원장과 다름 |
+|---|---|---|---|
+| B2 E2E | 45 | 0 | 45 |
+| B3 AsisLive | 28 | 0 | 28 |
+| B4 DbConn | 5 | 0 | 5 |
+| B5 Docs | 12 | 0 | 12 |
+| B6 그 밖 | 77 | 9 | 77 |
+
+- B6 에서 뺀 9개: 다른 작업 d352ef74 가 지금 고치는 extension.js, orch-agent.js, orch-improve.js, workbench.js 4개와 B1 원장에서 이미 뺀 vibe_ctx.py, vibe_merge.py, log-retention.js, orch-mem.js, vibe-ctx.js 5개. 게이트 5 바꿔 끼우기 대상 아님
+
+### 게이트 표
+
+| 묶음 | 측정 | 1 VM 시험 | 2 selfcheck, inventory | 3 paths() 전후 | 4 Fact Pack 해시 | 5 원장 재생성 행 비교 |
+|---|---|---|---|---|---|---|
+| B1 | 07:21:48~07:25:55 | 206/206, PASS 4994, FAIL 0 | 0/0 | 3경우 rulesDir 1키 차이, 종전 계산식 대비 차이 0 | 생성 파일 다름 0, 지금 폴더 DMF0042 2개 다름 | 바꿔 끼우기 185, 되돌림 185, 충돌 0, 행 차이 0 |
+| B2 | 07:25:58~07:29:15 | 206/206, PASS 5000, FAIL 0 | 0/0 | B1 과 같음 | B1 과 같음 | 45, 45, 0, 0 |
+| B3 | 07:29:18~07:32:17 | 205/206, PASS 4986, FAIL 13(t_orch_worklist.js) | 0/0 | B1 과 같음 | B1 과 같음 | 28, 28, 0, 0 |
+| B4 | 07:32:17~07:35:24 | 207/207, PASS 5004, FAIL 0 | 0/0 | B1 과 같음 | B1 과 같음 | 5, 5, 0, 0 |
+| B5 | 07:35:28~07:38:17 | 208/208, PASS 5007, FAIL 0 | 0/0 | B1 과 같음 | B1 과 같음 | 12, 12, 0, 0 |
+| B6 | 07:38:17~07:41:20 | 208/208, PASS 5007, FAIL 0 | 0/0 | B1 과 같음 | B1 과 같음 | 77, 77, 0, 0 |
+
+- 출처 B1~B6/summary.json, gate1~5.json. 게이트 5 화면별 행 SCP0005 1357, DMF0042 2685, SSP0014 1068(6묶음 같음)
+- 게이트 1 시험 파일 수가 206 → 208 로 늘어난 것은 측정 중 다른 작업이 시험 파일을 더함
+
+| 게이트 | 대상 | 값 | 측정 시각 | 출처 | 판정 |
+|---|---|---|---|---|---|
+| 6 룰, hook, 프롬프트 목록 이름과 해시 | P4 전체 | 비교 280, 이름 차이 3, 해시 차이 9, P4 변경 파일 원인 0, 해석기 원인 0, 해석기와 디스크 불일치 0. 도구 판정 pass false | 07:44:07 | gate6_assets.json | 차이 12건 P4 밖 |
+| 결과 폴더 밖 변경 | P4 전체 | 묶음 원장 밖 P4 변경 0. git status 에 없는 원장 파일 276건은 백업 커밋 403a1d74e 에 276건 있음 | 07:44:14 | changed_outside.md '다시 판정 재측정' | 통과 |
+| Git 동작 차이 | P4 전체 | git 설정 값 차이 0(4파일), project.json git 항목 d698f1c69556ae7c 같음 | 07:44:14 | git_same.md '다시 판정 재측정' | 통과 |
+| 7 NSCM 화면 1개 CheckList 판정 건수 전후 | 사용자 실행 | 미측정 | 없음 | 없음 | 사용자 확인 대기 |
+
+### 실패 항목 분류
+
+| 분류 | 대상 | 근거 |
+|---|---|---|
+| (가) | 게이트 1 B3 t_orch_worklist.js FAIL 13 | 측정 07:29:18~07:30:26 중 다른 작업이 tools/VibeManager/orch-worklist.js(07:29:56), test/t_orch_worklist.js(07:31:09)를 고침. 두 파일은 B3 원장에 없음. 07:41:49 같은 시험 단독 실행 ALL PASS, PASS 52 |
+| (가) | 게이트 3 rulesDir 1키 차이(6묶음) | 개선안 20261202120659_SELF 의 package.json rulesDir 기본값 변경. 종전 계산식 대비 차이 0 |
+| (가) | 게이트 4 지금 폴더 DMF0042 edit_expect.csv, lock_rules.csv | 잠금 규칙 개선안 20261203042219_SELF_2, 20261203042220_SELF 뒤 재생성. Fact Pack 재생성 결과는 기준과 다름 0 |
+| (가) | 게이트 6 이름 차이 3(fe_gate_scan_ignore.csv, open_text_rules.json, vmo_work_fegate.md) | 3개 P4 개선안 changed_files 밖(g6check.py). fe_gate_scan_ignore.csv, vmo_work_fegate.md 2건은 열린 개선안 20261203201715_SELF 대상 |
+| (가) | 게이트 6 해시 차이 9 | tobe_catalog.csv 는 P1 부터 단계 밖 변경. 나머지 8개(request-ledger-and-subclause-mapping.md, checker_scan_fixed.csv, improve_discover_ignore.csv, lockfacts_scan_ignore.csv, map_screen.csv, ui_design_split.csv, vmo_work_areas.csv, vmo_work_facts.md)는 P4 개선안 changed_files 밖 |
+| (가) | user_checks.json, user_rules.json 04:26:22 수정 | P4 개선안 changed_files 밖, P4 마무리(12-03 04:04:06) 뒤 수정 |
+| (가) | remotes 기록 NSCM origin/main 12-03 09:53:21, nscm-fe common/main 12-03 21:29:12 | 백업 커밋 BACKUP_20261203_095148, nscm-fe common 받기. P4 스크립트 git 쓰기 0 |
+| (나) | B1~B6 gate3/, gate5_backup/, summary_g123.json, %TEMP%\p4_regate\gates.log | 게이트 실행 기록 |
+| (다) | 없음 | 앞 판정 (다) 3건 해소: B1/STOP 없음, B1 원장과 다름 185(반영 유지), 묶음 2~6 게이트 1~5 측정 끝 |
+
+- (다) 0건이라 GATE_PASS 작성. 게이트 7 은 플랜 527~528줄에 따라 사용자 확인 대기로 남김

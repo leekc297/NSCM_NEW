@@ -1,0 +1,32 @@
+{
+  "id": "20261204091442_INC",
+  "at": "2026-12-04T09:14:42+09:00",
+  "ms": 1796343282146,
+  "source": "incident",
+  "status": "pending",
+  "sig": "창 다시 로드 때 이미 컨설팅 주기를 넘었으면 n분 대신 n초 뒤 첫 실행 n_inc 와 같음",
+  "title": "창 다시 로드 때 이미 컨설팅 주기를 넘었으면 25분 대신 60초 뒤 첫 실행(20261204075515_INC 와 같음)",
+  "evidence": "orch-consult.js:204 firstDelayMs lastMs 있으면 25*60000 · activations.jsonl 2026-12-04 08:59:31 · meta.json lastAt 2026-12-02 14:14:08 · events.jsonl 08:59~09:11 consult 줄 0건 · 사건 20261204_091127_R12_ALL_2",
+  "targets": [
+    "tools/VibeManager/orch-consult.js",
+    "tools/VibeManager/test/t_orch_consult.js"
+  ],
+  "before_after": "075515_INC 그대로",
+  "verify": "075515_INC 그대로",
+  "rollback": "075515_INC 그대로",
+  "impact": "",
+  "level": "L2",
+  "levelWhy": "원인 1곳(orch-consult.js:204 firstDelayMs). U32 사건 오늘 3건(07:22, 08:57, 09:11)은 반영 전 보류 상태의 반복이며 고친 뒤 재발이 아니라 L3 조건 아님",
+  "incident": "20261204_091127_R12_ALL_2",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-04 09:14:59",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801527299078,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

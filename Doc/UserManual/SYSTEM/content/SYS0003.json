@@ -83,7 +83,8 @@
   "captures/SYS0003.png"
  ],
  "facts": [
-  "Doc/tobefacts/screens/SYS0003/"
+  "Doc/tobefacts/screens/SYS0003/",
+  "Doc/gen/SYS0003/"
  ],
  "buttons": [
   "levelOneMenu:DELETE",

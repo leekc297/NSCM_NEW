@@ -102,7 +102,7 @@ cursor data 추출 코드 작성 전 다음 cross-check 의무:
 
 1. [ ] **SP signature 조회** — `SELECT POSITION, ARGUMENT_NAME, IN_OUT FROM ALL_ARGUMENTS WHERE OBJECT_NAME='...'`
 2. [ ] **PROC_M 메타 조회** — `SELECT COL_NM FROM {{dbTable.SCM_ADM_PROC_M}} WHERE PROC_NM='...' AND COL_TP_CD='OUT'`
-3. [ ] **BE log 실제 응답 키 확인** — `SCM_COM_SQL_LOG.PARAMS` 또는 SystemLogAspect 의 callProc result JSON
+3. [ ] **BE log 실제 응답 키 확인** — `{{dbTable.SCM_COM_SQL_LOG}}.PARAMS` 또는 SystemLogAspect 의 callProc result JSON
 4. [ ] **fallback chain 작성** — primary `??` alias `?? []`
 
 위 4 점검 모두 ✅ 일 때만 진행. cursor 이름 추측 금지.

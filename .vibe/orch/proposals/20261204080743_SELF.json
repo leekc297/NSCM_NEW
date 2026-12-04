@@ -1,0 +1,121 @@
+{
+  "id": "20261204080743_SELF",
+  "at": "2026-12-04T08:07:43+09:00",
+  "ms": 1796339263576,
+  "source": "self",
+  "status": "applied",
+  "sig": "reactn nscm 팩 pack.json 계약 감쌈 tobefacts gengate selftest",
+  "title": "react18-nscm 팩: pack.json, 계약 감쌈(tobeFacts, genGate), selftest",
+  "evidence": "TO-BE 사실 = tools/TobeFacts/index.js, framework.js, db/export_tobe_meta.sql, verify/crosscheck.py. 생성·게이트 = tools/Harness/gen.js, check.js, templates.js(module.exports :171, :464, :796, :842). 해당 코드 265파일(Harness 177, Analysis 33, E2E 22)",
+  "targets": [
+    "tools/packs/tobe-fe/react18-nscm/pack.json (신규)",
+    "tools/packs/tobe-fe/react18-nscm/contract.js (신규)",
+    "tools/packs/tobe-fe/react18-nscm/selftest.js (신규)"
+  ],
+  "before_after": "전: 팩 표시 없음. 후: provides [tobeFacts, genGate], skills [vercel-react-best-practices]. contract.js 는 기존 모듈을 require 해 이름만 붙임. selftest = SCP0005 tobeFacts 를 임시 폴더에 만들어 Doc/tobefacts 현재 파일과 해시 비교, check.js 읽기 전용 1화면. nscm-fe 쓰기 0",
+  "verify": "node tools/packs/tobe-fe/react18-nscm/selftest.js 반영 전 파일 없음 → 반영 뒤 ALL PASS",
+  "rollback": "tools/packs/tobe-fe/react18-nscm 폴더 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T09:48:27+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T09:48:44+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 77개 파일 통과, 시험 209/209개 파일 통과(PASS 5030, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 09:48:04), 정의 정합 통과 · 백업 태그 20261204_self0948"
+    },
+    {
+      "at": "2026-12-04T09:48:48+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T09:52:34+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-04T09:52:34+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-04 09:51:27~09:51:46 node --check contract.js, selftest.js 통과, pack.json JSON 파싱 통과. selftest.js 반영 전 파일 없음 → 반영 뒤 ALL PASS 5/5. nscm-fe, Doc/gen/SCP0005, Doc/tobefacts/screens/SCP0005 쓰기 0(감시 35파일 변경 0) · 변경 11개 파일 · 대상 목록 밖 변경 5개: Doc/verify/_vq/INDEX.csv, Doc/verify/_vq/runs.jsonl, tools/Harness/gate_baseline.tsv, tools/VibeManager/CHANGELOG.md, Doc/verify/SSP0045/VQ_REPLY_SSP0045_20261204_095104.xlsx",
+      "log": ".vibe\\logs\\2026-12-04T09-48-49_20261204080743SELF_claude_orch.log",
+      "sec": 219,
+      "costUsd": 1.3091925999999998,
+      "files": [
+        "Doc/verify/_vq/INDEX.csv",
+        "Doc/verify/_vq/runs.jsonl",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/verify/SSP0045/VQ_REPLY_SSP0045_20261204_095104.xlsx",
+        "tools/packs/asis-db/mssql/contract.py",
+        "tools/packs/asis-db/mssql/pack.json",
+        "tools/packs/asis-db/mssql/selftest.py",
+        "tools/packs/tobe-fe/react18-nscm/contract.js",
+        "tools/packs/tobe-fe/react18-nscm/pack.json",
+        "tools/packs/tobe-fe/react18-nscm/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-04T10:03:00+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 77개 파일 통과, 시험 210/210개 파일 통과(PASS 5046, FAIL 0), 정의 정합 통과, 점검 도중 VM 파일 변경으로 2회 다시 잼"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796345298891,
+  "autoFp": "658067be54",
+  "applyStartMs": 1796345328692,
+  "aiEndMs": 1796345549153,
+  "verifyJudge": {
+    "at": "2026-12-04T09:52:34+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261204_self0948",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796345554680,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/packs/tobe-fe/react18-nscm/selftest.js. 반영 전 = 파일 없음(Cannot find module) → 반영 뒤 = PASS T1 pack.json(provides tobeFacts,genGate, 구현 파일 없음 0건), PASS T2 계약 함수(필요 6개, 없음 0개), PASS T3 TO-BE 사실 해시(추출 종료 코드 0, SCP0005 파일 11개, 불일치 0개), PASS T4 계약 읽기 함수(화면 149, 컴포넌트 47/47, API 8/8, 그리드 컬럼 3/3), PASS T5 check.js 읽기 전용 1화면(지적 53건, 감시 파일 35개 중 바뀐 것 0개), ALL PASS 5/5"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/tobe-fe/react18-nscm/pack.json",
+      "tools/packs/tobe-fe/react18-nscm/contract.js",
+      "tools/packs/tobe-fe/react18-nscm/selftest.js"
+    ],
+    "verify_result": "2026-12-04 09:51:27~09:51:46 node --check contract.js, selftest.js 통과, pack.json JSON 파싱 통과. selftest.js 반영 전 파일 없음 → 반영 뒤 ALL PASS 5/5. nscm-fe, Doc/gen/SCP0005, Doc/tobefacts/screens/SCP0005 쓰기 0(감시 35파일 변경 0)",
+    "note": "기존 모듈 수정 0. gen.js 는 실행 때 Doc/gen/<ID> 를 지우고 다시 만들어서 contract.js 의 genGate.scaffold, check 는 genOutDir 만 임시 폴더로 바꾼 harness.json 사본으로 실행하고 --apply 는 쓰지 않음. 값이 없으면 null(contract_v1 missing_rule 미검증). scaffold 는 함수 제공만 시험함(개선안 selftest 범위 = check.js 1화면). 전체 시험 run_all.js 는 지시대로 실행 안 함(묶음 끝 VMO 게이트). 걸린 시간 09:48:59~09:51:46, 오래 걸린 단계 = TO-BE 사실 추출 24.4초(사전 측정), selftest 19초. 사전 측정 임시 폴더 tf_probe1 삭제함."
+  },
+  "snap": "prop_20261204080743_SELF",
+  "earlyClosed": "2026-12-04T09:52:34+09:00"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "20261203141040_SELF",
+  "at": "2026-12-03T14:10:40+09:00",
+  "ms": 1796274640663,
+  "source": "self",
+  "status": "pending",
+  "sig": "xlsx_to_csv.py 가 xlsx 에서 map_screen.csv 를 다시 만들 때 지운 sysn term 행을 되살림",
+  "title": "xlsx_to_csv.py 가 xlsx 에서 map_screen.csv 를 다시 만들 때 지운 SYS0002 Term 행을 되살림",
+  "evidence": "tools/Recon/xlsx_to_csv.py 97~108행: manual 행은 asis_id 기준 보존, 그 밖의 xlsx 행은 다시 씀. 행을 빼는 표시 없음",
+  "targets": [
+    "tools/Recon/xlsx_to_csv.py"
+  ],
+  "before_after": "변경 전: 재생성 시 SYS0002,SYS0002,Term,1ST,Common,xlsx 다시 생김 → 변경 후: source=excluded 행(또는 제외 목록)의 asis_id 는 쓰지 않음",
+  "verify": "xlsx_to_csv.py 실행 뒤 map_screen.csv tobe_id 중복 0건, Term 행 0건. 반영 전 미측정",
+  "rollback": "xlsx_to_csv.py 백업에서 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201142434_SELF_2",
+  "kind": "fix",
+  "autoWaitMs": 1796288491888,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

@@ -1,0 +1,52 @@
+{
+  "bundle": "B3",
+  "started": "2026-12-04 07:29:18",
+  "order": [
+    1,
+    2,
+    3
+  ],
+  "ledger_changed_files": 28,
+  "changed_files": [
+    "tools/AsisLive/asis_live_cell_facts.py",
+    "tools/AsisLive/asis_live_cond.py",
+    "tools/AsisLive/asis_live_datafind.py",
+    "tools/AsisLive/asis_live_excel.py",
+    "tools/AsisLive/asis_live_msg_cover.py",
+    "tools/AsisLive/asis_live_overlap.py",
+    "tools/AsisLive/asis_live_proof_answers.py",
+    "tools/AsisLive/asis_live_proof_join.py",
+    "tools/AsisLive/asis_live_proof_targets.py",
+    "tools/AsisLive/asis_live_rule_map.py",
+    "tools/AsisLive/asis_live_run.py",
+    "tools/AsisLive/asis_live_save.py",
+    "tools/AsisLive/asis_live_save_cmp.py",
+    "tools/AsisLive/asis_live_save_draft.py",
+    "tools/AsisLive/asis_live_scen.py",
+    "tools/AsisLive/asis_live_scen_cmp.py",
+    "tools/AsisLive/asis_live_scen_cov.py",
+    "tools/AsisLive/asis_live_scen_event.py",
+    "tools/AsisLive/asis_live_scen_input.py",
+    "tools/AsisLive/asis_live_scen_loop.py",
+    "tools/AsisLive/asis_live_scen_matrix.py",
+    "tools/AsisLive/asis_live_scen_spec.py",
+    "tools/AsisLive/asis_live_scen_src.py",
+    "tools/AsisLive/asis_live_scen_unreached.py",
+    "tools/AsisLive/asis_live_scen_values.py",
+    "tools/AsisLive/asis_live_screen.py",
+    "tools/AsisLive/asis_live_sheet_nav.py",
+    "tools/AsisLive/asis_view.py"
+  ],
+  "gates": [
+    {
+      "gate": 1,
+      "title": "VM 시험 run_all.js",
+      "pass": false,
+      "file": "gate1.json"
+    }
+  ],
+  "pass": false,
+  "failed_gate": 1,
+  "ended": "2026-12-04 07:30:26",
+  "check_mode": true
+}

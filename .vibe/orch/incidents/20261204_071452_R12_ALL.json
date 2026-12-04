@@ -1,0 +1,40 @@
+{
+  "id": "20261204_071452_R12_ALL",
+  "at": "2026-12-04T07:14:52+09:00",
+  "ms": 1796336092170,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U43 BATCH JOB 다음 항목 시작 안 됨 21분 B20261202_110738xxxg2",
+  "screen": "",
+  "sig": "R12|S13|U43|B20261202_110738xxxg2",
+  "count": 1,
+  "repeat": null,
+  "detail": "BATCH JOB B20261202_110738xxxg2 VM 멀티 프로젝트 P4 도구의 맥락 읽기 GATE 판정 단계 run, 끝 1/2, 마지막 끝 또는 시작 2026-12-04 06:53, 기준 5분 · 다음 항목 20261204035313_SELF 상태 pending · 대기 사유 기록 없음 · 자가진단 2026-12-04 07:08 정기 · 기록 .vibe/orch/batches/B20261202_110738xxxg2.md",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U43|B20261202_110738xxxg2",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-04T07:18:42+09:00",
+      "by": "VMO",
+      "what": "에이전트 담당 아님: 규칙 R12 은 agentRules(R1, R2, R3, R4, R5, R10, R11, R13, R14) 밖. 사건은 열린 채 둠"
+    },
+    {
+      "at": "2026-12-04T07:22:40+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "handler": {
+    "by": "selfdiag",
+    "ref": "",
+    "at": "2026-12-04T07:18:42+09:00"
+  },
+  "progressAt": "2026-12-04T07:18:42+09:00"
+}

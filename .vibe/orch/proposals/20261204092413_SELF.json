@@ -1,0 +1,47 @@
+{
+  "id": "20261204092413_SELF",
+  "at": "2026-12-04T09:24:13+09:00",
+  "ms": 1796343853636,
+  "source": "self",
+  "status": "pending",
+  "sig": "userrule|rn|tools/vibemanager/prompt panel.js|화면idid가비어있어도프롬프트패널의보내기와새대화가vmuopenworkbe",
+  "title": "사용자 지시 R399 같은 문제: tools/VibeManager/prompt-panel.js:106 화면 ID(id)가 비어 있어도 프롬프트 패널의 보내기와 새 대화가 VMU(openWorkbench)를 열어 실행함. 109줄 quick 의 claude, tas",
+  "evidence": "규칙 R399 \"화면과 묶이지 않는 AI 작업(BATCH JOB, VM 보완)은 화면 ID 없는 작업 창(VMA)에서 실행하고 화면별 작업 창(VMU)과 섞지 않음\" (원래 지시 2026-12-03 18:37 \"WORKBENCH 는 UI 종속형 작업을 기본으로 합니다. BATCH JOB 이나 개선 관련해서는 클로드코드 창을 열어서 작업을 진행하고 있는데 WORKBENCH - UI 비종속형 을 만들어서 BATCH JOB 이나 그외 클로드코드를 통해서 작업하는 것을 진행하고자 합니다. 신규 기능으\") · tools/VibeManager/prompt-panel.js:106 case 'send': case 'new': case 'continue': await vscode.commands.executeCommand('vibeManager.openWorkbench'); if (m.type === 'send' && this.api.workbenchAsk) this.api.workbenchAsk(withCtx(m.text), auto",
+  "targets": [
+    "tools/VibeManager/prompt-panel.js",
+    "tools/VibeManager/test/t_quick_tpl.js",
+    "tools/VibeManager/test/t_tiptheme.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "id 가 없으면 'vibeManager.openWorkbenchFree' 를 열고 VMA 창으로 보냄. workbench.ask 가 lastWB 를 쓰므로 VMA 창(free)을 받는 ask 경로를 하나 둠. id 가 있으면 지금처럼 VMU",
+  "verify": "node --check tools/VibeManager/prompt-panel.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/prompt-panel.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "화면과 묶이지 않는 AI 작업(BATCH JOB, VM 보완)은 화면 ID 없는 작업 창(VMA)에서 실행하고 화면별 작업 창(VMU)과 섞지 않음 규칙을 tools/VibeManager/prompt-panel.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R399|tools/VibeManager/prompt-panel.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_quick_tpl.js",
+    "tools/VibeManager/test/t_tiptheme.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "park": {
+    "group": "보완",
+    "at": "2026-12-04 09:24:22",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801527862866,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

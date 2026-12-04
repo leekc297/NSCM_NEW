@@ -43,88 +43,28 @@
       "text": "{\r\n          \"label\": \"🚒 자동보완\",\r\n          \"desc\": \"CheckList → 오류분 보완 → 재판정 반복 → 문서\",\r\n          \"batch\": true,\r\n          \"label_en\": \"🚒 Auto Fix\",\r\n          \"desc_en\": \"CheckList → fix failures → re-check loop → docs\",\r\n          \"kind\": \"chain\",\r\n          \"chainId\": \"autofix-full\",\r\n          \"needsId\": true,\r\n          \"outputs\": [\r\n            \"Doc/UI_CHECKLIST/${id}_*_CheckList_v*.xlsx\",\r\n            \"Doc/UI_CHECKLIST/${id}_*_ActionItemList_v*.xlsx\",\r\n            \"Doc/UI_TEST(SCP&SSP)/☆NSCME_SCP&SSP 테스트_${id}(*).xlsx\",\r\n            \"Doc/화면설계서/${id}_*_화면설계서_v*.xlsx\",\r\n            \"Doc/화면분석서/${id}_*_UI분석서_v*.xlsx\",\r\n            \"Doc/단위테스트/${id}_*_TestCases4_v*.xlsx\"\r\n          ],\r\n          \"sub\": \"보완\",\r\n          \"sub_en\": \"Fix\",\r\n          \"sub_icon\": \"🪛\",\r\n          \"hint\": \"CheckList(최신이 아닐 때만 · E2E 포함) → 🧯 오류분(fixlist 조치 필요 행) 자동 보완 → CheckList 재판정 — 조치 필요 행이 남으면 다시 보완·재판정(최대 2회) → 문서 Excel → 클라우드 이관 파일. 2026-11-04 E2E 4단계 메뉴 단계 폐지(E2E 는 CheckList 안에서 실행) · 2026-11-11 보완 전 원인 계층 진단·판정 스냅샷, 재판정 뒤 종결·회귀 비교 단계 추가\",\r\n          \"confirm\": \"CheckList(최신이 아닐 때만) → 🧯 오류분 자동 보완(Claude · 골격 재생성 금지 · 작업 모드 범위) → CheckList 재판정(조치 필요가 남으면 보완·재판정 반복, 최대 2회) → 문서 Excel 을 순서대로 실행합니다.\",\r\n          \"steps\": [\r\n            {\r\n              \"task\": \"S1.live\",\r\n              \"title\": \"AS-IS 실측\",\r\n              \"desc\": \"런처 구동 → 화면 열기·조회·캡처·호출 수집 — 실측이 없을 때만\",\r\n              \"optional\": true,\r\n              \"ifMissing\": [\r\n                \"${root}/Doc/asislive/${id}/latest.json\"\r\n              ]\r\n            },\r\n            {\r\n              \"task\": \"S8.verifyIfStale\",\r\n              \"title\": \"CheckList 최신 확인\",\r\n              \"desc\": \"CheckList — 최신이 아닐 때만 실행 (보완 전 · E2E 포함 · 최신이면 건너뜀 · 실패하거나 결과가 없으면 체인 중단)\",\r\n              \"verify\": {\r\n                \"type\": \"fileExists\",\r\n                \"file\": \"${root}/Doc/verify/${id}/fixlist.csv\"\r\n              }\r\n            },\r\n            {\r\n              \"use\": \"unverifiedLoop\"\r\n            },\r\n            {\r\n              \"task\": \"S8.diagnose\",\r\n              \"title\": \"원인 계층 진단\",\r\n              \"desc\": \"조치 필요 행 — 메타·PKG·FE 중 원인을 실측\",\r\n              \"optional\": true,\r\n              \"okCodes\": [\r\n                2\r\n              ]\r\n            },\r\n            {\r\n              \"task\": \"S8.repairSnapshot\",\r\n              \"title\": \"보완 전 판정 스냅샷\",\r\n              \"desc\": \"종결·회귀 비교 기준\",\r\n              \"optional\": true\r\n            },\r\n            {\r\n              \"claudeOf\": \"🧯 자동 보완\",\r\n              \"title\": \"오류분 자동 보완\",\r\n              \"desc\": \"Claude · CheckList 조치 필요 행 · 작업 모드 범위 · 끝나면 화면 최종 게이트(UI/DB MODE 만, 막힌 항목 보완 최대 2회)\",\r\n              \"gate\": {\r\n                \"task\": \"S5.finalId\",\r\n                \"rounds\": 2\r\n              }\r\n            },\r\n            {\r\n              \"task\": \"S8.verify\",\r\n              \"title\": \"CheckList 재판정\",\r\n              \"desc\": \"보완 후 · 최대 2회 · 조치 필요 행이 남으면 🧯 오류분 자동 보완 → 재판정 반복\",\r\n              \"verify\": {\r\n                \"type\": \"checklistOpen\"\r\n              },\r\n              \"repair\": {\r\n                \"claudeOf\": \"🧯 자동 보완\",\r\n                \"rounds\": 2,\r\n                \"on\": \"verify\"\r\n              },\r\n              \"okCodes\": [\r\n                10\r\n              ]\r\n            },\r\n            {\r\n              \"use\": \"unverifiedLoop\"\r\n            },\r\n            {\r\n              \"task\": \"S8.repairCompare\",\r\n              \"title\": \"보완 결과 증명\",\r\n              \"desc\": \"보완 전 ↔ 재판정 — 종결·미종결·회귀 수\",\r\n              \"optional\": true\r\n            },\r\n            {\r\n              \"task\": \"S3.xlsx\",\r\n              \"title\": \"문서 Excel\",\r\n              \"desc\": \"설계서·분석서·테스트\",\r\n              \"verify\": {\r\n                \"type\": \"fileExists\",\r\n                \"file\": \"${root}/Doc/화면설계서\"\r\n              }\r\n            },\r\n            {\r\n              \"task\": \"S5.cloudStage\",\r\n              \"title\": \"클라우드 이관 파일 사전 생성\",\r\n              \"desc\": \"작업 모드 기준 수정본·전체 — 메뉴에서 바로 취합\",\r\n              \"optional\": true\r\n            }\r\n          ]\r\n        }"
     },
     {
-      "key": "groups[1].items[9]",
-      "ord": 500,
-      "text": "{\r\n          \"label\": \"👤 계정 확인\",\r\n          \"kind\": \"task\",\r\n          \"task\": \"S7.probe\",\r\n          \"label_en\": \"👤 Check Accounts\"\r\n        }"
-    },
-    {
-      "key": "groups[1].items[10]",
-      "ord": 510,
-      "text": "{\r\n          \"label\": \"📋 대조표\",\r\n          \"kind\": \"task\",\r\n          \"task\": \"S1.recondash\",\r\n          \"label_en\": \"📋 Reconciliation Table\"\r\n        }"
-    },
-    {
-      "key": "groups[1].items[12]",
-      "ord": 530,
-      "text": "{\r\n          \"label\": \"📜 이관 룰셋\",\r\n          \"kind\": \"open\",\r\n          \"path\": \"${root}\\\\tools\\\\VibeManager\\\\rules\\\\10_RULES_KEEP.md\",\r\n          \"label_en\": \"📜 Migration Rule Set\"\r\n        }"
-    },
-    {
-      "key": "groups[1].items[14]",
-      "ord": 550,
+      "key": "groups[1].items[15]",
+      "ord": 560,
       "text": "{\r\n          \"label\": \"🧾 대조표 검증 커버리지 (전 화면)\",\r\n          \"kind\": \"open\",\r\n          \"path\": \"${root}\\\\Doc\\\\verify\\\\_trace_all.md\",\r\n          \"hint\": \"v2 — 대조표 전 행(FE __asis-mapping__ + AS-IS 액션 진입점·전 문장)이 검증 대상. 검증완료·FAIL·미구현·미검증(NOT_RUN 미실행 · NOPATH 실행 경로 없음 · TODO 검사기 미구현) · 검사별 TODO/NOPATH = 검증 엔진 구현 우선순위 · FE 대조표 없음 · 시노님/권한. 화면별 = Doc/verify/<ID>/mapping_trace.md · work_ledger.md(작업 원장 — PASS 외 전부 할 일 W1~W9). 갱신: python tools/Harness/verify/trace_all.py (🔎 UI CheckList은 화면 단위 자동 — @trace 포함)\",\r\n          \"label_en\": \"🧾 Reconciliation Verification Coverage (all screens)\"\r\n        }"
     },
     {
-      "key": "groups[1].items[16]",
-      "ord": 570,
-      "text": "{\r\n          \"label\": \"📂 산출물 폴더 (Doc/asisfacts)\",\r\n          \"kind\": \"command\",\r\n          \"command\": \"vibeManager.openOutputFolder\",\r\n          \"label_en\": \"📂 Output Folder (Doc/asisfacts)\"\r\n        }"
-    },
-    {
       "key": "groups[2].items[7]",
-      "ord": 650,
+      "ord": 660,
       "text": "{\r\n          \"label\": \"🌐 Open Browser(NSCM)\",\r\n          \"kind\": \"browser\",\r\n          \"url\": \"http://127.0.0.1:5173/\",\r\n          \"hint\": \"FE 접속 (USER_ID minyonglee1)\",\r\n          \"label_en\": \"🌐 Open Browser (NSCM)\",\r\n          \"sub\": \"To-Be\",\r\n          \"sub_en\": \"To-Be\",\r\n          \"sub_icon\": \"🧱\"\r\n        }"
     },
     {
-      "key": "groups[4].items[0]",
-      "ord": 740,
-      "text": "{\r\n          \"label\": \"🔌 DB 접속 (.env.asis)\",\r\n          \"kind\": \"open\",\r\n          \"path\": \"${root}\\\\.env.asis\",\r\n          \"label_en\": \"🔌 DB Connection (.env.asis)\"\r\n        }"
-    },
-    {
-      "key": "groups[4].items[1]",
-      "ord": 750,
-      "text": "{\r\n          \"label\": \"🗄️ AS-IS (asisfacts.json)\",\r\n          \"kind\": \"open\",\r\n          \"path\": \"${root}\\\\tools\\\\AsisFacts\\\\asisfacts.json\",\r\n          \"label_en\": \"🗄️ AS-IS (asisfacts.json)\"\r\n        }"
-    },
-    {
-      "key": "groups[4].items[2]",
-      "ord": 760,
-      "text": "{\r\n          \"label\": \"🏗️ TO-BE (tobefacts.json)\",\r\n          \"kind\": \"open\",\r\n          \"path\": \"${root}\\\\tools\\\\TobeFacts\\\\tobefacts.json\",\r\n          \"label_en\": \"🏗️ TO-BE (tobefacts.json)\"\r\n        }"
-    },
-    {
-      "key": "groups[4].items[3]",
-      "ord": 770,
-      "text": "{\r\n          \"label\": \"🔩 하네스 (harness.json)\",\r\n          \"kind\": \"open\",\r\n          \"path\": \"${root}\\\\tools\\\\Harness\\\\harness.json\",\r\n          \"label_en\": \"🔩 Harness (harness.json)\"\r\n        }"
-    },
-    {
       "key": "groups[4].items[4]",
-      "ord": 780,
+      "ord": 790,
       "text": "{\r\n          \"label\": \"🧭 작업 모드 (DB MODE / UI/DB MODE)\",\r\n          \"kind\": \"work-mode\",\r\n          \"label_en\": \"🧭 Work Mode (DB MODE / UI/DB MODE)\",\r\n          \"hint\": \"UI/DB MODE = FE·BE·DB 제약 없이 개발·수정 · Git Download & Merge 때 로컬 소스 보호 / DB MODE = DB·META 만 개발·수정, FE·BE 는 가이드만 · Git Download & Merge 때 로컬 소스 보호 안 함. 클라우드 이관 범위·자동 보완도 이 값을 따른다. CheckList 는 모드와 무관하게 전체 수행\"\r\n        }"
     },
     {
-      "key": "groups[4].items[17]",
-      "ord": 910,
-      "text": "{\r\n          \"label\": \"🎭 E2E (e2e.config.json)\",\r\n          \"kind\": \"open\",\r\n          \"path\": \"${root}\\\\tools\\\\E2E\\\\e2e.config.json\",\r\n          \"label_en\": \"🎭 E2E (e2e.config.json)\"\r\n        }"
-    },
-    {
-      "key": "groups[4].items[18]",
-      "ord": 920,
-      "text": "{\r\n          \"label\": \"🧾 환경 요약 (env.json)\",\r\n          \"kind\": \"open\",\r\n          \"path\": \"${root}\\\\tools\\\\VibeManager\\\\rules\\\\env.json\",\r\n          \"label_en\": \"🧾 Environment Summary (env.json)\"\r\n        }"
-    },
-    {
-      "key": "groups[4].items[19]",
-      "ord": 930,
-      "text": "{\r\n          \"label\": \"🩺 DB 접속 확인 (probe)\",\r\n          \"kind\": \"task\",\r\n          \"task\": \"S2.probe\",\r\n          \"label_en\": \"🩺 Check DB Connection (probe)\"\r\n        }"
-    },
-    {
-      "key": "groups[4].items[21]",
-      "ord": 950,
-      "text": "{\r\n          \"label\": \"🔧 환경 노트\",\r\n          \"kind\": \"open\",\r\n          \"path\": \"${root}\\\\tools\\\\VibeManager\\\\rules\\\\00_ENV.md\",\r\n          \"label_en\": \"🔧 Environment Notes\"\r\n        }"
-    },
-    {
       "key": "groups[4].items[25]",
-      "ord": 990,
+      "ord": 1000,
       "text": "{\r\n          \"label\": \"⬆️ Source Backup\",\r\n          \"kind\": \"git-upload\",\r\n          \"credUser\": \"leekc297\",\r\n          \"cwd\": \"${root}\",\r\n          \"remote\": \"origin\",\r\n          \"branch\": \"main\",\r\n          \"hint\": \"저장소 백업. 계정 leekc297, 저장소 NSCM_NEW. git status 로 바뀐 경로 확인 → 최상위 폴더 묶음별 add(Doc, _artifacts, tools 는 한 단계 아래로 나눔) → commit \\\"BACKUP_YYYYMMDD_HH24MISS\\\"(확인 없이 자동) → push origin main\",\r\n          \"label_en\": \"⬆️ Source Backup\",\r\n          \"autoMessage\": \"BACKUP_${ts}\"\r\n        }"
     },
     {
       "key": "groups[4].items[26]",
-      "ord": 1000,
+      "ord": 1010,
       "text": "{\r\n          \"label\": \"👥 E2E 사용자 관리 (users.json)\",\r\n          \"kind\": \"open\",\r\n          \"path\": \"${root}\\\\tools\\\\E2E\\\\users.json\",\r\n          \"hint\": \"E2E 계정 명부 — Division 별 역할 계정(DM Admin/Planner/Planner(W/S)/Viewer/SCP Planner) + ADMIN 계정(DM/SCP/SSP). 저장하면 다음 스펙 생성부터 반영(run-e2e.cmd 가 로그인 가능 여부 확인)\",\r\n          \"label_en\": \"👥 E2E Users (users.json)\"\r\n        }"
     }
   ]

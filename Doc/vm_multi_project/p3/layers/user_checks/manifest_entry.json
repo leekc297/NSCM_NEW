@@ -14,14 +14,14 @@
   "bom": false,
   "final_newline": false,
   "encoding": "utf-8",
-  "sha256": "33642067334f6266cf2bd3ce7b0f75cff94988d8730523f36c3b8d06a0f48fbf",
-  "bytes": 37084,
+  "sha256": "ed594b4c06305695c9909691e1e1d8b0bd8389a509a4faef24afd0a00a724e0d",
+  "bytes": 39897,
   "proposal": "20261202204458_SELF",
   "counts": {
     "BASE": 34,
     "BASE-TPL": 6,
     "PACK": 0,
-    "PROJECT": 6
+    "PROJECT": 9
   },
   "unclassified": [
     "U41",
@@ -29,6 +29,9 @@
     "U43",
     "U44",
     "U45",
-    "U46"
+    "U46",
+    "U47",
+    "U48",
+    "U49"
   ]
 }

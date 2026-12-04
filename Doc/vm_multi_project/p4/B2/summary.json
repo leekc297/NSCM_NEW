@@ -1,0 +1,127 @@
+{
+  "bundle": "B2",
+  "started": "2026-12-04 07:25:58",
+  "ended": "2026-12-04 07:29:15",
+  "order": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "ledger_changed_files": 45,
+  "changed_files": [
+    "tools/E2E/extract-role-users.py",
+    "tools/E2E/fixtures/test.ts",
+    "tools/E2E/gen-e2e.js",
+    "tools/E2E/lib/asisdelete.selftest.js",
+    "tools/E2E/lib/btnmodal.selftest.js",
+    "tools/E2E/lib/btnpopup.selftest.js",
+    "tools/E2E/lib/cellclear.selftest.js",
+    "tools/E2E/lib/celledit.selftest.js",
+    "tools/E2E/lib/cellfill.selftest.js",
+    "tools/E2E/lib/colsetting.selftest.js",
+    "tools/E2E/lib/condcol.selftest.js",
+    "tools/E2E/lib/condeval.selftest.js",
+    "tools/E2E/lib/condmemo.selftest.js",
+    "tools/E2E/lib/condplan.selftest.js",
+    "tools/E2E/lib/disp2.selftest.js",
+    "tools/E2E/lib/docui.selftest.js",
+    "tools/E2E/lib/dynperiod.selftest.js",
+    "tools/E2E/lib/exceldl.selftest.js",
+    "tools/E2E/lib/extrabtn.selftest.js",
+    "tools/E2E/lib/filterkeep.selftest.js",
+    "tools/E2E/lib/griddisp.selftest.js",
+    "tools/E2E/lib/inputcheck.selftest.js",
+    "tools/E2E/lib/insertrowconds.selftest.js",
+    "tools/E2E/lib/langlock.selftest.js",
+    "tools/E2E/lib/layout2.selftest.js",
+    "tools/E2E/lib/lookupguard.selftest.js",
+    "tools/E2E/lib/multisel.selftest.js",
+    "tools/E2E/lib/newrow.selftest.js",
+    "tools/E2E/lib/nscm.required.selftest.js",
+    "tools/E2E/lib/numguard.selftest.js",
+    "tools/E2E/lib/pagereg.selftest.js",
+    "tools/E2E/lib/periodasis.selftest.js",
+    "tools/E2E/lib/popk3.selftest.js",
+    "tools/E2E/lib/rowlink.selftest.js",
+    "tools/E2E/lib/rowstate.selftest.js",
+    "tools/E2E/lib/savecheck.selftest.js",
+    "tools/E2E/lib/savehist.selftest.js",
+    "tools/E2E/lib/savepath.selftest.js",
+    "tools/E2E/lib/scenario.selftest.js",
+    "tools/E2E/lib/shellcheck.selftest.js",
+    "tools/E2E/lib/snap.selftest.js",
+    "tools/E2E/lib/sumcheck.selftest.js",
+    "tools/E2E/lib/viewcheck.selftest.js",
+    "tools/E2E/playwright.config.ts",
+    "tools/E2E/video_keep.js"
+  ],
+  "gates": [
+    {
+      "gate": 1,
+      "title": "VM 시험 run_all.js",
+      "pass": true,
+      "file": "gate1.json"
+    },
+    {
+      "gate": 2,
+      "title": "engine_selfcheck.py, inventory_check.py",
+      "pass": true,
+      "file": "gate2.json"
+    },
+    {
+      "gate": 3,
+      "title": "paths() 값 전후 비교",
+      "pass": false,
+      "file": "gate3.json"
+    },
+    {
+      "gate": 4,
+      "title": "Fact Pack 재생성 해시",
+      "pass": false,
+      "file": "gate4.json"
+    },
+    {
+      "gate": 5,
+      "title": "원장 재생성 행 비교",
+      "pass": true,
+      "file": "gate5.json"
+    }
+  ],
+  "check_mode": true,
+  "merged": "확인 모드(--check)는 첫 실패에서 멈춤. 실패 뒤 남은 게이트를 하나씩 이어 돌려 합침(개선안 20261204031256_SELF). 앞 실행 요약 summary_g123.json",
+  "runs": [
+    {
+      "started": "2026-12-04 07:25:58",
+      "ended": "2026-12-04 07:28:20",
+      "gates": [
+        1,
+        2,
+        3
+      ],
+      "failed_gate": 3
+    },
+    {
+      "started": "2026-12-04 07:28:20",
+      "ended": "2026-12-04 07:28:44",
+      "gates": [
+        4
+      ],
+      "failed_gate": 4
+    },
+    {
+      "started": "2026-12-04 07:28:44",
+      "ended": "2026-12-04 07:29:15",
+      "gates": [
+        5
+      ],
+      "failed_gate": null
+    }
+  ],
+  "failed_gates": [
+    3,
+    4
+  ],
+  "pass": false
+}

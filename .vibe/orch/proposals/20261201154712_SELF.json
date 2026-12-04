@@ -3,7 +3,7 @@
   "at": "2026-12-01T15:47:12+09:00",
   "ms": 1796107632033,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "make_docs.py 조회조건 표의 컨트롤 명세 열 위치가 머리글과 어긋남",
   "title": "make_docs.py 조회조건 표의 컨트롤 명세 열 위치가 머리글과 어긋남",
   "evidence": "build_design 조회조건은 r[0], r[1], r[2], r[3], r[4], r[5], r[6] 고정. DMF0045 컨트롤 명세는 #, 컨트롤명, 타입 순서라 항목 칸에 UsrCombo, 유형 칸에 cboDivision, 동작 칸에 '확인 필요 시 연동'이 들어감(2026-12-01 출력). SSP0202 도 같음. 버튼, 그리드 행도 걸러지지 않음",
@@ -18,10 +18,158 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T12:36:33+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T12:37:19+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:33:42), 정의 정합 통과 · 백업 태그 20261203_self1236"
+    },
+    {
+      "at": "2026-12-03T12:37:22+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 12:40:21",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 4건 보관(지금 4건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-03T12:49:20+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03 12:49:24",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 4건 등록(BATCH JOB 마무리 뒤 일괄): 20261203124920_SELF, 20261203124922_SELF, 20261203124923_SELF, 20261203124924_SELF"
+    },
+    {
+      "at": "2026-12-03T12:49:24+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 12:39 KST. python -m py_compile tools/Docs/make_docs.py → COMPILE_OK. 시트 비교(반영 전 → 반영 뒤): DMF0045 4.조회조건·버튼 43행 → 37행이고 항목 칸이 타입명에서 라벨로 바뀜, 바뀐 시트 4.조회조건·버튼, 6.EVENT. SSP0202 항목 칸이 타입명에서 라벨로 바뀜, 바뀐 시트 3.LAYOUT, 4.조회조건·버튼, 6.EVENT. 3.LAYOUT과 6.EVENT 변경은 label_of가 # 열 표에서 라벨을 찾게 된 결과임. SCP01 · 변경 19개 파일 · 대상 목록 밖 변경 11개: Doc/PERF_점검/UI/DMF0045/_statements.json, Doc/_doc_style/make_docs.py.style.csv, Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1238.sql, Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1238_일괄.sql, Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1240.sql, Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1240_일괄.sql",
+      "log": ".vibe\\logs\\2026-12-03T12-37-23_20261201154712SELF_claude_orch.log",
+      "sec": 173,
+      "costUsd": 1.5264528,
+      "files": [
+        "Doc/PERF_점검/UI/DMF0045/_statements.json",
+        "Doc/_doc_style/make_docs.py.style.csv",
+        "tools/Analysis/lookup_migrate/lookup_migrate.py",
+        "tools/Analysis/perf_check/perf_check.py",
+        "tools/Analysis/ssp_batch_vt/dedup.py",
+        "tools/Analysis/ssp_it_precheck/gen_sql_files.py",
+        "tools/Docs/make_docs.py",
+        "tools/Docs/ops_manual.py",
+        "Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1238.sql",
+        "Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1238_일괄.sql",
+        "Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1240.sql",
+        "Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1240_일괄.sql",
+        "tools/Analysis/ssp_it_precheck/_tmp_verify_20261203/apply_pre.ps1",
+        "tools/Analysis/ssp_it_precheck/_tmp_verify_20261203/make.py",
+        "tools/Analysis/ssp_it_precheck/_tmp_verify_20261203/prep.ps1",
+        "tools/Analysis/ssp_it_precheck/_tmp_verify_20261203/scn.json",
+        "tools/Analysis/ssp_it_precheck/_tmp_verify_20261203/vq.json",
+        "tools/Analysis/ssp_it_precheck/_tmp_verify_20261203/wb_b5.xlsx",
+        "tools/Analysis/ssp_it_precheck/_tmp_verify_20261203/wb_b7.xlsx"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261130214206_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796268966350,
+  "autoFp": "f2ac4d0565",
+  "applyStartMs": 1796269042365,
+  "aiEndMs": 1796269216076,
+  "verifyJudge": {
+    "at": "2026-12-03T12:40:21+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261203_self1236",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796269760372,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -m py_compile tools/Docs/make_docs.py 출력 COMPILE_OK. 파일을 쓰지 않는 시험 스크립트(%TEMP%/probe_make_docs.py, build_design·build_analysis 시트 전체 덤프)로 반영 전과 뒤를 비교함. DMF0045 4.조회조건·버튼: 반영 전 항목 칸 'UsrCombo', 유형 칸 'cboDivision', 동작 칸 '확인 필요 시 연동', 버튼 4행, 그리드 2행 포함 → 반영 뒤 항목 칸 'Division(clbDivision.Text:936)', 유형 'UsrCombo', 값 출처 '단일 선택 콤보(Wijmo ComboBox 계열)', 동작 '선택 변경 시 연동', 조회조건 10행. SSP0202: 반영 전 항목 칸 'UsrCheckedList', 유형 'clbDivision' → 반영 뒤 항목 칸 '\"Division\" (lcDivision)', 유형 '다중 선택 목록', 버튼 5행, 그리드 4행 빠짐. SCP0111: 반영 전후 바뀐 시트 0개. 2026-12-03 12:39 KST"
+      }
+    ],
+    "changed_files": [
+      "tools/Docs/make_docs.py"
+    ],
+    "verify_result": "2026-12-03 12:39 KST. python -m py_compile tools/Docs/make_docs.py → COMPILE_OK. 시트 비교(반영 전 → 반영 뒤): DMF0045 4.조회조건·버튼 43행 → 37행이고 항목 칸이 타입명에서 라벨로 바뀜, 바뀐 시트 4.조회조건·버튼, 6.EVENT. SSP0202 항목 칸이 타입명에서 라벨로 바뀜, 바뀐 시트 3.LAYOUT, 4.조회조건·버튼, 6.EVENT. 3.LAYOUT과 6.EVENT 변경은 label_of가 # 열 표에서 라벨을 찾게 된 결과임. SCP0111 바뀐 시트 [] (차이 없음). doc_style.py tools/Docs/make_docs.py: 위반 27 → 27(새 위반 0). 줄바꿈 CR 0 → 0.",
+    "note": "Src.ctrl_specs()를 추가해 컨트롤 명세 표의 머리글(컨트롤명, 타입, 라벨, 초기값, 필수, 연결 이벤트, To-Be 컴포넌트)로 열 위치를 찾음. 머리글에 컨트롤명이 없는 표는 종전 열 위치를 씀. build_design 4.조회조건·버튼과 Src.label_of가 이 함수를 씀. 값 출처 칸은 종전대로 To-Be 컴포넌트 열에서 가져옴. 전체 시험(run_all.js)은 지시대로 실행하지 않음.",
+    "followups": [
+      {
+        "title": "SSP0202 설계서 조회조건에 상세 폼 입력칸 10행이 들어감",
+        "evidence": "반영 뒤 SSP0202 4.조회조건·버튼에 usrLayoutControl3(panel1) 안의 txtRequestNo~txtRejectReason 10행이 '입력칸'으로 나옴. 상세 폼 컨트롤이고 조회조건 아님",
+        "targets": [
+          "tools/Docs/make_docs.py"
+        ],
+        "before_after": "build_design 조회조건 행을 controls.csv parent 기준으로 조회조건 영역(UsrConditionPanel 아래) 컨트롤만 남김",
+        "verify": "probe_make_docs.py SSP0202 4.조회조건·버튼 행 수. 지금 조회조건 17행(입력칸 10행 포함) → 기대 7행. SCP0111, DMF0045 차이 없음",
+        "rollback": "tools/Docs/make_docs.py.bak_<날짜>",
+        "impact": "fix"
+      },
+      {
+        "title": "라벨이 '확인 필요'인 컨트롤은 컨트롤명이 사라짐",
+        "evidence": "반영 뒤 DMF0045 6.EVENT E01 이름 칸 '확인 필요(layoutControlItem4 Text 미추출)'(btnMeasure), SSP0202 3.LAYOUT txtTitle 등 '확인 필요(입력칸)'. label_of가 라벨 원문을 그대로 돌려줌",
+        "targets": [
+          "tools/Docs/make_docs.py"
+        ],
+        "before_after": "label_of 결과가 '확인 필요'로 시작하면 컨트롤명을 돌려주거나 '컨트롤명(라벨 확인 필요)'로 표시함",
+        "verify": "probe_make_docs.py DMF0045 6.EVENT E01 이름 칸. 지금 '확인 필요(layoutControlItem4 Text 미추출)' → 기대 btnMeasure 포함",
+        "rollback": "tools/Docs/make_docs.py.bak_<날짜>",
+        "impact": "fix"
+      },
+      {
+        "title": "조회조건 동작 칸에서 연결 이벤트 문구가 잘림",
+        "evidence": "반영 뒤 DMF0045 txtProject, txtItemId 동작 칸 'Click이 값 대입) 시 연동'. 연결 이벤트 원문 '(btnProject_Click이 값 대입)'을 ev.split('_')[-1]로 자름. 'SelectedIndexChanged → cboDivision_SelectedIndexChanged' 형식도 acts 처리 함수 키와 맞지 않아 대체 문구로 감",
+        "targets": [
+          "tools/Docs/make_docs.py"
+        ],
+        "before_after": "연결 이벤트 칸에서 '→' 뒤 처리 함수명을 뽑아 acts와 맞추고, 괄호 설명형은 원문을 그대로 둠",
+        "verify": "probe_make_docs.py DMF0045 4.조회조건·버튼 동작 칸. 지금 'Click이 값 대입) 시 연동' 2행 → 기대 0행",
+        "rollback": "tools/Docs/make_docs.py.bak_<날짜>",
+        "impact": "fix"
+      },
+      {
+        "title": "UsrCombo 유형이 업무 단어로 바뀌지 않음",
+        "evidence": "SSP0202 cboStatus, cboChangeType 유형 칸과 SCP0111 cboDivision 등 유형 칸 'UsrCombo'. UsrComboBox는 '콤보'로 나옴. CTRL_KO 미확인",
+        "targets": [
+          "tools/Docs/make_docs.py"
+        ],
+        "before_after": "CTRL_KO에 UsrCombo → 콤보 대응 추가",
+        "verify": "probe_make_docs.py 유형 칸 'UsrCombo' 건수. 지금 DMF0045 2, SSP0202 2, SCP0111 3 → 기대 0",
+        "rollback": "tools/Docs/make_docs.py.bak_<날짜>",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261201154712_SELF"
 }

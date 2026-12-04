@@ -303,10 +303,13 @@ def guard_servers(where):
     return rc
 
 
-def preflight_open(mid):
+def preflight_open(mid, _once=None, _guard=None):
     """2026-11-20 A1 진입 확인 선행: 본 측정 전에 화면을 1번 열어 본다(Doc/e2e/specs/_open.spec.ts → Doc/verify/<ID>/open_check.json).
     열리지 않으면 원인별로 1번 고친 뒤 다시 본다 — 공용 파일 없음(vite 'Failed to resolve import') = screen_sync.py --deps-only · BE 응답 없음 = 서버 확인.
-    그래도 안 열리면 False(측정 시작 안 함). 확인 도구 자체가 실패하면(결과 파일 없음) True(종전처럼 진행 · 본 시험이 진입 실패를 기록)"""
+    그래도 안 열리면 False(측정 시작 안 함). 확인 도구 자체가 실패하면(결과 파일 없음) True(종전처럼 진행 · 본 시험이 진입 실패를 기록)
+    2026-12-03 개선안 20261202141408_VISION: 화면 없음(notFound, 권한 있음)은 고칠 것 없이 같은 방법을 다시 부르지 않는다(65초 × 2 같은 결과) → 1번만 확인하고 진입 실패.
+    _once, _guard = 자기 시험용 가짜(호출 횟수 확인)"""
+    guard = _guard or guard_servers
     p = os.path.join(ROOT, 'Doc', 'verify', mid, 'open_check.json'); e2e_out = os.path.join(ROOT, 'Doc', 'verify', mid, 'e2e', 'open')
     env = dict(os.environ, VERIFY_ID=mid, VERIFY_RUN_ID=time.strftime('%Y%m%d%H%M%S'), E2E_RESULTS=e2e_out, PLAYWRIGHT_JSON_OUTPUT_NAME=os.path.join(e2e_out, 'results.json'))
     def once():
@@ -322,24 +325,42 @@ def preflight_open(mid):
             return None
         print(f"[시간] 진입 확인 · {time.time() - t0:.1f}s · {'열림' if j.get('ok') else '열리지 않음'}", flush=True)
         return j
-    guard_servers('진입 확인')
+    if _once:
+        once = _once
+    guard('진입 확인')
     j = once()
     if j is None:
         print(f'[WARN] 진입 확인 결과 없음(_open.spec 실행 실패) — 종전처럼 측정 진행', flush=True); return True
     if j.get('ok'):
         return True
+    def add_route(j):   # 2026-12-03 개선안 20261202141409_VISION: 메뉴 경로, 화면 폴더 대조를 사유와 open_check.json 에 남김(자기 시험 가짜 호출은 파일에 쓰지 않음)
+        try:
+            j['route'] = open_route(mid)
+        except Exception as e:
+            j['route'] = {'state': '', 'error': str(e)[:200]}
+        if not _once and os.path.exists(p):
+            try:
+                with open(p, 'w', encoding='utf-8') as _h:
+                    json.dump(j, _h, ensure_ascii=False, indent=1)
+            except OSError as e:
+                print(f'[WARN] open_check.json route 기록 실패 {e}', flush=True)
+        return j
+    add_route(j)
     fe = j.get('feError') or ''
     if 'Failed to resolve import' in fe:
         print(f'[진입 확인] {mid}: FE 변환 오류 — {fe[:200]} → 빠진 공용 파일 받기(screen_sync.py --deps-only)', flush=True)
         subprocess.call([sys.executable, os.path.join(ROOT, 'tools', 'CommonSync', 'screen_sync.py'), mid, '--deps-only'], cwd=ROOT, timeout=600)
     elif j.get('beDown'):
-        print(f'[진입 확인] {mid}: BE 응답 없음 → 서버 확인 뒤 다시', flush=True); guard_servers('진입 확인 재시도')
+        print(f'[진입 확인] {mid}: BE 응답 없음 → 서버 확인 뒤 다시', flush=True); guard('진입 확인 재시도')
+    elif j.get('notFound') and j.get('authorized'):
+        print(f'[ERROR] [진입 실패] {mid}: {open_fail_why(j)} · 같은 방법 재확인 안 함 — 화면 진입 실패로 처리 · CheckList 측정을 시작하지 않음(원장은 직전 판 유지) · Doc/verify/{mid}/open_check.json', flush=True)
+        return False
     else:
         print(f"[진입 확인] {mid}: {open_fail_why(j)} → 1번 더 확인", flush=True)
     j = once()
     if j and j.get('ok'):
         print(f'[진입 확인] {mid}: 고친 뒤 열림 — 측정 진행', flush=True); return True
-    j = j or {}
+    j = add_route(j) if j else {}
     # 2026-12-02 사건 20261202_140229_R1_SSP0046: 이 줄에 [ERROR] 표식이 없어 VM 실패 사유(workbench.js FAIL_RE)가 뒤따른 미검증 분류의 '원장 없음' 줄을 집었다 → [ERROR] 를 앞에 붙임('[진입 실패]', '화면 진입 실패로 처리' 문구는 orch-watch 감지가 쓰므로 유지)
     print(f'[ERROR] [진입 실패] {mid}: {open_fail_why(j)} — 화면 진입 실패로 처리 · CheckList 측정을 시작하지 않음(원장은 직전 판 유지) · Doc/verify/{mid}/open_check.json', flush=True)
     return False
@@ -353,8 +374,50 @@ def open_fail_why(j):
     if j.get('beDown'):
         return 'BE 응답 없음'
     if j.get('notFound') and j.get('authorized'):
-        return f"화면 없음(Not Found 표시 · 권한은 있음 · 사용자 {j.get('user', '')} · {j.get('url', '')}) · 메뉴 ROUTE_PATH 와 FE 화면 폴더 index.ts, FE 개발 서버 반영 확인"
+        _rt = j.get('route')
+        _tail = route_why(_rt) if isinstance(_rt, dict) and _rt.get('state') else '메뉴 ROUTE_PATH 와 FE 화면 폴더 index.ts, FE 개발 서버 반영 확인'
+        return f"화면 없음(Not Found 표시 · 권한은 있음 · 사용자 {j.get('user', '')} · {j.get('url', '')}) · {_tail}"
     return f"권한 안내 또는 Home 으로 돌아감(사용자 {j.get('user', '')} · {j.get('url', '')})"
+
+
+def open_route(mid):
+    """2026-12-03 개선안 20261202141409_VISION: 진입 실패 때 메뉴 경로와 FE 화면 폴더 대조(DB 조회 안 함).
+    Doc/tobefacts/db/menu.csv 의 ROUTE_PATH, MNU_URL → nscm-fe/features/<도메인>/src/pages/<폴더>/index.ts.
+    찾는 순서 = apps/web/src/mdi/viewRegistry.tsx findLoader 와 같음(ROUTE_PATH → MNU_URL 끝 세그먼트). URL_ALIASES 2건은 보지 않음.
+    state = 'ROUTE_PATH 없음' | '폴더 없음' | '등록 일치'"""
+    mp = os.path.join(ROOT, 'Doc', 'tobefacts', 'db', 'menu.csv')
+    _ts = lambda f: time.strftime('%m-%d %H:%M', time.localtime(os.path.getmtime(f)))
+    out = {'routePath': '', 'mnuUrl': '', 'pageIndex': '', 'indexMtime': '', 'menuCsvAt': _ts(mp) if os.path.exists(mp) else '', 'menuRow': False, 'state': ''}
+    row = next((r for r in _rows_of('Doc', 'tobefacts', 'db', 'menu.csv') if (r.get('mnu_id') or '').strip().upper() == mid.upper()), None)
+    if row:
+        out['menuRow'] = True
+        out['routePath'] = (row.get('route_path') or '').strip().strip('/')
+        out['mnuUrl'] = (row.get('mnu_url') or '').strip()
+    leaf = [x for x in out['mnuUrl'].split('/') if x][-1:]
+    keys = [k for k in [out['routePath']] + leaf if k]
+    if not keys:
+        out['state'] = 'ROUTE_PATH 없음'; return out
+    feat = os.path.join(ROOT, 'nscm-fe', 'features')
+    for k in keys:
+        if '/' in k:
+            _d, _f = k.split('/')[0], k.split('/')[-1]
+            hits = [os.path.join(feat, _d, 'src', 'pages', _f, 'index.ts')] if k.count('/') == 1 else []
+        else:
+            hits = [os.path.join(feat, _d, 'src', 'pages', k, 'index.ts') for _d in (sorted(os.listdir(feat)) if os.path.isdir(feat) else [])]
+        hit = next((h for h in hits if os.path.isfile(h)), None)
+        if hit:
+            out['pageIndex'] = os.path.relpath(hit, ROOT).replace(os.sep, '/'); out['indexMtime'] = _ts(hit); out['state'] = '등록 일치'; return out
+    out['state'] = '폴더 없음'; return out
+
+
+def route_why(rt):
+    """open_route 결과 → 진입 실패 사유 뒷부분 1줄"""
+    at = f"menu.csv 스냅샷 {rt.get('menuCsvAt')}" if rt.get('menuCsvAt') else 'menu.csv 없음'
+    if rt.get('state') == 'ROUTE_PATH 없음':
+        return f"ROUTE_PATH 없음({'menu.csv 에 ROUTE_PATH, MNU_URL 빈 값' if rt.get('menuRow') else 'menu.csv 에 화면 행 없음'}, {at})"
+    if rt.get('state') == '폴더 없음':
+        return f"폴더 없음(ROUTE_PATH {rt.get('routePath') or '빈 값'}, MNU_URL {rt.get('mnuUrl') or '빈 값'}, nscm-fe/features/*/src/pages 에 index.ts 없음, {at})"
+    return f"등록 일치(계정 메뉴 목록 또는 FE 개발 서버 반영 확인, ROUTE_PATH {rt.get('routePath') or '빈 값'}, {rt.get('pageIndex')} 수정 {rt.get('indexMtime')}, {at})"
 
 
 def timing_add(name, t0, rc=''):
@@ -496,6 +559,19 @@ def selftest():
         chk('진입 실패 사유: 권한 있음 + 404 = 화면 없음(권한 문구 아님)', open_fail_why(_oc).startswith('화면 없음') and '권한 안내' not in open_fail_why(_oc))
         chk('진입 실패 사유: 권한 없음 = 종전 권한 문구', open_fail_why(dict(_oc, authorized=False, notFound=False)).startswith('권한 안내 또는 Home'))
         chk('진입 실패 사유: FE 변환 오류, BE 응답 없음 우선', open_fail_why(dict(_oc, feError='x')).startswith('FE 변환 오류') and open_fail_why(dict(_oc, beDown=True)) == 'BE 응답 없음')
+        # 2026-12-03 개선안 20261202141408_VISION: 화면 없음(권한 있음) = 같은 방법 재확인 안 함(once 1번) · 권한 없음 = 종전대로 1번 더(once 2번)
+        def _pf(res):
+            n = [0]
+            def _fake():
+                n[0] += 1; return dict(res)
+            rc = preflight_open('SSP0046', _once=_fake, _guard=lambda w: 0)
+            return rc, n[0]
+        _r = _pf(_oc)
+        chk('진입 확인: 화면 없음(권한 있음) = 확인 1번, 진입 실패', _r == (False, 1))
+        _r = _pf(dict(_oc, authorized=False, notFound=False))
+        chk('진입 확인: 권한 없음, Home 으로 돌아감 = 1번 더 확인(2번), 진입 실패', _r == (False, 2))
+        _r = _pf(dict(_oc, notFound=True, authorized=False))
+        chk('진입 확인: Not Found 지만 권한 없음 = 종전대로 2번', _r == (False, 2))
     finally:
         shutil.rmtree(_d, ignore_errors=True)
     chk('11-25 SCP0028 표본(e2e_tests 97, e2e 키 없음) = 빈틈 1건', len(timing_gaps({'e2e_tests': 97, 'stage_min': {'pre': 10.2, 'post': 8.1}, 'unattributed_min': 37.9})) == 1)
@@ -625,6 +701,21 @@ def selftest():
         _put('Doc/tobefacts/db/menu.csv', ['mnu_id', 'mnu_desc'], ['ZZZ0003', 'Old Name'])
         screen_map_check('ZZZ0003', 'AAA0003')
         chk('명칭이 맞으면 지난 확인 목록 삭제', not os.path.exists(_cf))
+        # 2026-12-03 개선안 20261202141409_VISION: 진입 실패(화면 없음) 사유 = 메뉴 경로, 화면 폴더 대조 3갈래(임시 menu.csv, 임시 페이지 폴더)
+        _put('Doc/tobefacts/db/menu.csv', ['mnu_id', 'mnu_url', 'route_path'], ['ZZZ0001', 'zz-one', 'demand/zz-one'], ['ZZZ0002', 'x/zz-two', ''], ['ZZZ0003', 'zz-three', 'demand/zz-three'], ['ZZZ0004', '', ''])
+        _put('nscm-fe/features/demand/src/pages/zz-one/index.ts', ['export {};'])
+        _put('nscm-fe/features/supply/src/pages/zz-two/index.ts', ['export {};'])
+        _nf = {'ok': False, 'url': 'u', 'authorized': True, 'notFound': True, 'beDown': False, 'feError': '', 'user': 'tester'}
+        _why = lambda i: open_fail_why(dict(_nf, route=open_route(i)))
+        _r1, _r2 = open_route('zzz0001'), open_route('ZZZ0002')
+        chk('화면 경로: ROUTE_PATH 와 폴더 있음 = 등록 일치, index.ts 경로, 수정 시각, menu.csv 시각',
+            _r1['state'] == '등록 일치' and _r1['pageIndex'] == 'nscm-fe/features/demand/src/pages/zz-one/index.ts' and _r1['indexMtime'] and _r1['menuCsvAt']
+            and _why('ZZZ0001').startswith('화면 없음') and '등록 일치(계정 메뉴 목록 또는 FE 개발 서버 반영 확인' in _why('ZZZ0001'))
+        chk('화면 경로: ROUTE_PATH 빈 값 = MNU_URL 끝 세그먼트로 다른 도메인 폴더 찾음', _r2['state'] == '등록 일치' and '/supply/' in _r2['pageIndex'])
+        chk('화면 경로: 폴더 없음', open_route('ZZZ0003')['state'] == '폴더 없음' and '폴더 없음(ROUTE_PATH demand/zz-three' in _why('ZZZ0003'))
+        chk('화면 경로: ROUTE_PATH, MNU_URL 빈 값 또는 행 없음 = ROUTE_PATH 없음',
+            'ROUTE_PATH 없음(menu.csv 에 ROUTE_PATH, MNU_URL 빈 값' in _why('ZZZ0004') and 'ROUTE_PATH 없음(menu.csv 에 화면 행 없음' in _why('ZZZ0009'))
+        chk('화면 경로: route 항목 없는 지난 결과 = 종전 문구', 'FE 개발 서버 반영 확인' in open_fail_why(_nf) and '등록 일치' not in open_fail_why(_nf))
     finally:
         ROOT = _root; GATE_WARN[:] = _gw; shutil.rmtree(_d, ignore_errors=True)
     # 2026-12-02 개선안 20261201072653_INC: 부하 입장 순서(임시 폴더, 가짜 시계, 이벤트 기록 없음)

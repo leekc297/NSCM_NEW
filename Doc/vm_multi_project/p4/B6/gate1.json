@@ -1,0 +1,21 @@
+{
+  "gate": 1,
+  "title": "VM 시험 run_all.js",
+  "bundle": "B6",
+  "started": "2026-12-04 07:38:17",
+  "ended": "2026-12-04 07:39:34",
+  "cmd": "node tools/VibeManager/test/run_all.js tools/VibeManager",
+  "rc": 0,
+  "sec": 77.3,
+  "files_ok": 208,
+  "files_total": 208,
+  "pass_count": 5007,
+  "fail_count": 0,
+  "failed_files": [],
+  "skipped": [
+    "t_orch_agent_real.js",
+    "t_orch_agent_diag.js"
+  ],
+  "log": "gate1_run_all.txt",
+  "pass": true
+}

@@ -3,7 +3,7 @@
   "at": "2026-12-02T13:14:26+09:00",
   "ms": 1796184866480,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "dmfn 지난주 칸 w_ slastweek 잠금 예외 행 추가",
   "title": "DMF0020 지난주 칸(W_ + sLastWeek) 잠금 예외 행 추가",
   "evidence": "입력 key L2|sThisWeek != sLastWeek(EditButton:1151, InsertRow:2165). DMF0020_SalesFuturePrice.cs:405 dtWeek = GetWeekData(), :490~505 DM.DMF0020_GET_WEEKDATA(p_yyyymmdd = 오늘) 결과 Tables[0]. :1140~1156, :2154~2170 dtWeek BASIS_START_DATE 첫 행과 다른 첫 값으로 끝 칸 'W_' + sLastWeek 결정. 같은 두 문장의 L3 근사 칸 범위(최근 스캔 2026-12-01 14:29 lockfacts_scan.json DMF0020 EditButton·InsertRow 각 1건)도 같은 원인. T826 예정",
@@ -20,10 +20,131 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T17:42:38+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T17:44:34+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4491, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:41:19), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1742"
+    },
+    {
+      "at": "2026-12-03T17:44:39+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T17:54:33+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4515, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T17:54:33+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v3 3) engine_selfcheck.py PASS (engine_selfcheck.py 전체는 묶음 지시('전체 시험(run_all.js, engine_self)"
+    },
+    {
+      "at": "2026-12-03T17:54:33+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건, 실행 못 함 1건. 2026-12-03 17:45:29 반영 전 lockfacts_scan: L2 73, L3 24, L5 0, 예외 775 → 17:47:50 반영 뒤: L2 71, L3 22, L5 0, 예외 779(새 사유 4건). DMF0020 남은 L2 = drpDateTime 1, dtMeasureCount 2, int.Parse(sYYYYMMDD) EditButton:980 1(대상 아님, 변동 없음). 17:48 lockfacts_scan --selftest ALL PASS. engine_selfcheck 전체는 묶음 지시로 미실행(bl · 변경 22개 파일 · 대상 목록 밖 변경 5개: Doc/_doc_style/orch-usercheck.js.style.csv, tools/Harness/gate_baseline.tsv, tools/VibeManager/orch-batch.js, tools/VibeManager/orchestra.js, Doc/_doc_style/SYS0019_BatchLog_TestCases4_v1.0.xlsx.style.csv",
+      "log": ".vibe\\logs\\2026-12-03T17-44-39_20261202131426SELF_claude_orch.log",
+      "sec": 278,
+      "costUsd": 1.0214422,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/verify/_checker_defects.md",
+        "tools/Analysis/verify_query/verify_query.py",
+        "tools/Docs/make_docs.py",
+        "tools/Docs/screen_status.py",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/rules/lockfacts_scan_ignore.csv",
+        "tools/Harness/verify/form_scen_gen.py",
+        "tools/Harness/verify/test_unverified_gate.py",
+        "tools/Harness/verify/unverified_resolve.py",
+        "tools/VibeManager/flow-panel.js",
+        "tools/VibeManager/job-runner.js",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/orch-checkerscan.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/orchestra.js",
+        "tools/VibeManager/test/t_checkerscan.js",
+        "tools/VibeManager/test/t_job_dup.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "Doc/_doc_style/SYS0019_BatchLog_TestCases4_v1.0.xlsx.style.csv"
+      ]
+    }
+  ],
   "self": true,
   "check": "S16",
   "selfKey": "L2|sThisWeek != sLastWeek",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261202131425_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796287340868,
+  "autoFp": "92282a0750",
+  "applyStartMs": 1796287479316,
+  "aiEndMs": 1796287758237,
+  "postChecks": [
+    {
+      "n": 3,
+      "text": "3) engine_selfcheck.py PASS",
+      "why": "engine_selfcheck.py 전체는 묶음 지시('전체 시험(run_all.js, engine_selfcheck.py 전체)은 실행하지 않는다')로 실행 안 함. 묶음 마지막 안 뒤 VMO 게이트가 1회 실행함. 대신 고친 예외 파일을 쓰는 도구의 python tools/Harness/verify/lockfacts_scan.py --selftest 실",
+      "status": "open",
+      "at": "2026-12-03T17:49:21+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-03T17:49:21+09:00",
+    "verified": true,
+    "text": "실행 통과 2건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4515, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼"
+  },
+  "selfTag": "20261203_self1742",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796288073032,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/lockfacts_scan.py --out .vibe/tmp/lf_*.json 반영 전(17:45:29) '52화면 · L1 34 · L2 73 · L3 24 · L4 2 · L5 0 · L6 0 · 묶음 49개 · 예외 775' → 반영 뒤(17:47:50) '52화면 · L1 34 · L2 71 · L3 22 · L4 2 · L5 0 · L6 0 · 묶음 46개 · 예외 779'. L2 'sThisWeek != sLastWeek' 2건 → 0건, L3 'DMF0020 EditButton 근사 칸 범위' 1건, 'DMF0020 InsertRow 근사 칸 범위' 1건 → 0건, 새 사유 '끝 칸 W_ = 주차 조회 DM.DMF0020_GET_WEEKDATA…' ignored 4건, L5 0"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "같은 스캔 결과 비교. L2 'drpDateTime.ValueN < System.DateTime.Now.AddDays(-N)' DMF0020 EditButton:1151 1건 → 1건, 'dtMeasureCount.Rows[i][\"LOOKUP_CODE\"]…!= \"LOC\"' InsertRow:2110, 2165 2건 → 2건, 변동 없음"
+      },
+      {
+        "n": 3,
+        "result": "blocked",
+        "note": "engine_selfcheck.py 전체는 묶음 지시('전체 시험(run_all.js, engine_selfcheck.py 전체)은 실행하지 않는다')로 실행 안 함. 묶음 마지막 안 뒤 VMO 게이트가 1회 실행함. 대신 고친 예외 파일을 쓰는 도구의 python tools/Harness/verify/lockfacts_scan.py --selftest 실행: ALL PASS, FAIL 0줄(17:48)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/lockfacts_scan_ignore.csv",
+      "Doc/verify/_checker_defects.md",
+      "Doc/verify/_ENGINE_MASTER.md"
+    ],
+    "verify_result": "2026-12-03 17:45:29 반영 전 lockfacts_scan: L2 73, L3 24, L5 0, 예외 775 → 17:47:50 반영 뒤: L2 71, L3 22, L5 0, 예외 779(새 사유 4건). DMF0020 남은 L2 = drpDateTime 1, dtMeasureCount 2, int.Parse(sYYYYMMDD) EditButton:980 1(대상 아님, 변동 없음). 17:48 lockfacts_scan --selftest ALL PASS. engine_selfcheck 전체는 묶음 지시로 미실행(blocked).",
+    "note": "근거 원문 확인: GSCM/06.UIL/GSCM.DM.Forms.UIL/Master/DMF0020_SalesFuturePrice/DMF0020_SalesFuturePrice.cs:405 dtWeek = GetWeekData(), 490~505 DM.DMF0020_GET_WEEKDATA(p_yyyymmdd = 오늘) Tables[0], 1140~1156 및 2154~2170 BASIS_START_DATE 첫 행과 다른 첫 값으로 끝 칸 'W_' + sLastWeek 결정. 추가 행 decided_at = date 실행값 2026-12-03 17:47. CSV 는 LF 전용 파일이라 Edit 로 1행만 추가(CR 0 유지). 스캔 결과는 기본 결과 파일을 덮지 않도록 .vibe/tmp 에 쓰고 지움. open_proposals.md 121행 = 이번 안 자체라 dupOf 없음. followups 없음."
+  },
+  "snap": "prop_20261202131426_SELF"
 }

@@ -1,0 +1,29 @@
+{
+  "id": "20261203110747_SELF",
+  "at": "2026-12-03T11:07:47+09:00",
+  "ms": 1796263667809,
+  "source": "self",
+  "status": "pending",
+  "sig": "부분표 rules_hooks.csv hrn 행 method 칸에 합본과 같은 유지 근거 반영",
+  "title": "부분표 rules_hooks.csv HR045 행 method 칸에 합본과 같은 유지 근거 반영",
+  "evidence": "asset_class.csv 560행 method 칸만 근거를 덧붙임. 부분표 asset_class_parts/rules_hooks.csv 46행은 같은 묶음의 다른 개선안(문서류 91행 AI 검토)이 고치고 있어 이번에 고치지 않음. 합본을 부분표에서 다시 만들면 이번 근거가 사라짐",
+  "targets": [
+    "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv"
+  ],
+  "before_after": "HR045 method 칸 근거 없음 → asset_class.csv 560행 method 칸과 같은 문장",
+  "verify": "python 으로 rules_hooks.csv HR045 method 칸과 asset_class.csv HR045 method 칸 비교: 지금 다름 → 반영 뒤 같음",
+  "rollback": "rules_hooks.csv 이전 판 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202213330_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796288491888,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

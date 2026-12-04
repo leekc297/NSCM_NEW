@@ -13,7 +13,10 @@
   python tools/Harness/verify/doc_proof.py   → Doc/verify/_doc_proof.csv · _doc_proof_rows.csv · 콘솔 요약
 """
 import collections, csv, datetime, glob, json, os, re, sys
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+HERE = os.path.dirname(os.path.abspath(__file__))
+try:
+    import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
+except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 V = os.path.join(ROOT, 'Doc', 'verify')
 TARGET = {'DEFECT', '', 'REQ', 'OPEN'}
 RX = re.compile(r'^(E2E|STATIC|META|SYN|DB|W1 |sort)')

@@ -1,13 +1,13 @@
 {
- "at": "2026-12-03 08:06:52",
- "fingerprint": "76e0c23fa63760b9d26ff0e8738515546e3326a4",
+ "at": "2026-12-03 23:21:00",
+ "fingerprint": "35138eca179e100340de4b8dbb8f6495ec8bad6f",
  "totals": {
   "UNRESOLVED": 55,
   "WRAPS_FOX_REQUEST": 733,
   "BIZ_NOT_FOUND": 120,
   "COMBO_UNRESOLVED": 61,
   "TOBE_PACK": 0,
-  "INPUT_MIXED": 13,
+  "INPUT_MIXED": 0,
   "INPUT_STALE": 0,
   "INPUT_ORDER": 0
  },

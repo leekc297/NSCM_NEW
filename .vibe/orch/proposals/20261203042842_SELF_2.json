@@ -3,7 +3,7 @@
   "at": "2026-12-03T04:28:42+09:00",
   "ms": 1796239722713,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "모르는 옵션을 거르기만 하지 말고 막기 asis_live_ingest bn_check checker_regress combo_live_check",
   "title": "모르는 '-' 옵션을 거르기만 하지 말고 막기(asis_live_ingest, b7_check, checker_regress, combo_live_check)",
   "evidence": "T6 입력 키 asis_live_ingest.py, b7_check.py, checker_regress.py(영역 CHECKER), combo_live_check.py. asis_live_ingest.py:72 '-' 인자를 버리기만 함 → 'SCP0104 --bogus' 는 :84 이후 live_calls.csv 등 4종을 씀. b7_check.py:126 같은 방식 → :164 b7_check.json 씀, '--help' 만 넣으면 :127 IndexError. checker_regress.py:39 같은 방식 → '--strct' 는 악화가 있어도 rc 0, '--baselin' 은 대조 모드로 기준 파일과 received 를 씀. combo_live_check.py:157 같은 방식 → :146 combo_live.csv 씀, '--help' 만 넣으면 :160 IndexError. 호출자 옵션: run_verify.py:1708 b7_check '--asis', snap_approve.py:145 checker_regress '--baseline --only', run_verify.py:2162, :2337, :2225 는 <ID> 만 넘김.",
@@ -21,10 +21,136 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T13:09:41+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T13:12:10+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0)(시험 다시 잼: VM 밖 파일 변경: cl), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1309"
+    },
+    {
+      "at": "2026-12-03T13:12:14+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T13:20:06+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T13:20:06+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v5 4) python tools/Harness/verify/engine_selfcheck.py PASS. (engine_selfcheck.py 전체는 이번 지시('전체 시험 실행하지 않음, 묶음 마지막에 VMO 게이)"
+    },
+    {
+      "at": "2026-12-03T13:20:06+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건, 실행 못 함 1건. 2026-12-03 13:13:58 고치기 전: t6_check 4개 걸림, --bogus 쓰기 진행 → 13:15:04 고친 뒤: t6_check 4개 None, --help/-h rc 0, ZZTEST --bogus rc 2에 새 파일 0, 정상 인자 전후 같음, selftest b7 4/4, combo ok, py_compile 4개 0 → 13:15:22 toolhealth_scan --selftest ALL PASS, T6 네 도구 0건(87건 중). git diff --stat 69줄 추가, 1줄 삭제(4파일) · 변경 16개 파일",
+      "log": ".vibe\\logs\\2026-12-03T13-12-14_20261203042842SELF2_claude_orch.log",
+      "sec": 225,
+      "costUsd": 1.7069361999999997,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "tools/Docs/make_docs.py",
+        "tools/Harness/rules/map_screen.csv",
+        "tools/Harness/verify/align_check.py",
+        "tools/Harness/verify/all_cols_check.py",
+        "tools/Harness/verify/asis_live_ingest.py",
+        "tools/Harness/verify/asis_live_rows.py",
+        "tools/Harness/verify/b7_check.py",
+        "tools/Harness/verify/bg_style_check.py",
+        "tools/Harness/verify/checker_regress.py",
+        "tools/Harness/verify/combo_live_check.py",
+        "tools/Harness/verify/cond_plan.py",
+        "tools/Harness/verify/diff_verify.py",
+        "tools/Harness/verify/e2e_shard.py",
+        "tools/Harness/verify/e2e_suite.py"
+      ]
+    }
+  ],
   "self": true,
   "check": "S16",
   "selfKey": "T6|tools/Harness/verify/asis_live_ingest.py|argv",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796270955607,
+  "autoFp": "2abeaf9635",
+  "applyStartMs": 1796271134134,
+  "aiEndMs": 1796271359747,
+  "postChecks": [
+    {
+      "n": 5,
+      "text": "4) python tools/Harness/verify/engine_selfcheck.py PASS.",
+      "why": "engine_selfcheck.py 전체는 이번 지시('전체 시험 실행하지 않음, 묶음 마지막에 VMO 게이트가 1회 실행')로 돌리지 않음. 대신 네 파일 es.undefined_names [] , 제어 문자 없음 확인",
+      "status": "open",
+      "at": "2026-12-03T13:16:04+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-03T13:16:04+09:00",
+    "verified": true,
+    "text": "실행 통과 4건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1309",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796271606882,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "임시 폴더 사본(HEAD 대 고친 뒤) measure.py 13:15:04. 고친 뒤 --help, -h rc 0, ZZTEST --bogus rc 2, 네 도구 새 파일 0. 고치기 전: asis_live_ingest --help 2, -h 3, --bogus 0에 새 파일 5. b7_check --help, -h 오류로 rc 1, --bogus 0에 b7_check.json. checker_regress --help 2, -h 0, --bogus 0. combo_live_check --help 오류로 1, -h 0, --bogus 오류로 1. checker_regress --strct, --baselin 0 → 2"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "정상 인자 3종 전후 같음: b7_check 'ZZTEST --asis ZZTEST' rc 0, 같은 b7_check.json. checker_regress 'ZZTEST --baseline --only 스냅샷' rc 0, '기준 저장 0행'. combo_live_check 'ZZTEST --user u1' 전후 같은 지점까지 감(FAKE_CONNECT 뒤 가짜 cursor 오류 rc 1). b7_check 는 가짜 접속 사본에서 돌렸고 저장 SP 자료가 없어 접속 전 '저장 SP 없음' 분기로 끝남(전후 같음)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "b7_check --selftest rc 0 'b7_check selftest 4/4', combo_live_check --selftest rc 0 'selftest ok', python -m py_compile 4개 rc 0"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "toolhealth_scan.py --selftest: PASS 23줄, ALL PASS. scan(run_tests=False) 13:15:22: T6 전체 87, 네 도구 T6 []. 고치기 전 t6_check 결과 asis_live_ingest (74,35), b7_check (128,166), checker_regress (42,31), combo_live_check (156,148) → 고친 뒤 4개 None"
+      },
+      {
+        "n": 5,
+        "result": "blocked",
+        "note": "engine_selfcheck.py 전체는 이번 지시('전체 시험 실행하지 않음, 묶음 마지막에 VMO 게이트가 1회 실행')로 돌리지 않음. 대신 네 파일 es.undefined_names [] , 제어 문자 없음 확인"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/asis_live_ingest.py",
+      "tools/Harness/verify/b7_check.py",
+      "tools/Harness/verify/checker_regress.py",
+      "tools/Harness/verify/combo_live_check.py"
+    ],
+    "verify_result": "2026-12-03 13:13:58 고치기 전: t6_check 4개 걸림, --bogus 쓰기 진행 → 13:15:04 고친 뒤: t6_check 4개 None, --help/-h rc 0, ZZTEST --bogus rc 2에 새 파일 0, 정상 인자 전후 같음, selftest b7 4/4, combo ok, py_compile 4개 0 → 13:15:22 toolhealth_scan --selftest ALL PASS, T6 네 도구 0건(87건 중). git diff --stat 69줄 추가, 1줄 삭제(4파일)",
+    "note": "네 파일에 같은 arg_guard(av, allow, takes)를 넣음: --help, -h = __doc__ 출력 뒤 0, 허용 목록 밖 '-' 인자 = 사용법 뒤 2, takes 옵션 다음 인자는 값으로 건너뜀. 허용 목록: asis_live_ingest 없음, b7_check --asis/--selftest, checker_regress --baseline/--only/--approve/--by/--strict, combo_live_check --user/--selftest. b7_check 끝 줄은 main() → sys.exit(main())로 바꿈(종전에는 main 반환값을 버려 rc 2 가 밖으로 안 나감, 정상 경로는 None 이라 rc 0 그대로). 호출자 확인: run_verify(b7_check --asis, 나머지 <ID> 만), snap_approve(checker_regress --baseline --only 스냅샷), row_run POST_STATIC(combo_live_check <ID> 만) 모두 허용 목록 안. 같은 검사 함수가 네 파일에 따로 들어감(targets 가 네 파일이라 공용 모듈은 만들지 않음). followups 없음"
+  },
+  "snap": "prop_20261203042842_SELF_2"
 }

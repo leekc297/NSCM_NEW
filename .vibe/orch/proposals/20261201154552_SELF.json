@@ -3,7 +3,7 @@
   "at": "2026-12-01T15:45:52+09:00",
   "ms": 1796107552066,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "사용자 매뉴얼 system sysn 은 제외라 빠지는데 바꿀 id 가 없어 notice setup sysn 장표가 빠짐",
   "title": "사용자 매뉴얼 SYSTEM: SYS0018 은 제외라 빠지는데 바꿀 ID 가 없어 Notice Setup(SYS0016) 장표가 빠짐",
   "evidence": "tools/Harness/rules/vmw_screen_rules.csv 12행 SYS0018 exclude, 사유 'Notice Setup 은 SYS0016'. Doc/UserManual/SYSTEM/plan.json 352, 424행이 SYS0018 이고 content 에 SYS0018.json 은 있고 SYS0016.json 은 없음. 가짜 캡처 시험에서 SYS0018 이 빠지고 SYS0016 은 만들어지지 않음. 실제 캡처 파일의 목록 표에 SYS0016 이 있는지는 미확인",
@@ -18,10 +18,128 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T14:23:11+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T14:24:22+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 14:21:38), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1423"
+    },
+    {
+      "at": "2026-12-03T14:24:26+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T14:26:55+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 12-01 R310 capture_moves 가 exclude 규칙 + ui_design_split.csv capture_id 로 SYS0018 캡처를 SYS0016 으로 옮겨 개선안 목적이 이미 처리됨. alias 로 바꾸면 VM 화면 목록(flow-panel.js 등)에서 SYS0018 이 SYS0016 으로 바뀌고 매뉴얼 결과는 같아 바꾸지 않음. 결). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-03T14:29:13+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T14:29:13+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 14:25:07 반영 전: SYS0016 in order True, SYS0018 in order False. 2026-12-03 14:26:27 확인: SYS0016 in order True, SYS0018 in order False. vmw_screen_rules.csv git diff 없음(편집 안 함). 반영 전 → 반영 뒤 값 같음(편집 없음) · 변경 40개 파일 · 대상 목록 밖 변경 38개: Doc/UserManual/SYSTEM/content/SYS0001.json, Doc/UserManual/SYSTEM/content/SYS0002.json, Doc/UserManual/SYSTEM/content/SYS0003.json, Doc/UserManual/SYSTEM/content/SYS0004.json, Doc/UserManual/SYSTEM/content/SYS0007.json, Doc/UserManual/SYSTEM/content/SYS0008.json",
+      "log": ".vibe\\logs\\2026-12-03T14-24-29_20261201154552SELF_claude_orch.log",
+      "sec": 141,
+      "costUsd": 1.0638217,
+      "files": [
+        "Doc/UserManual/SYSTEM/content/SYS0001.json",
+        "Doc/UserManual/SYSTEM/content/SYS0002.json",
+        "Doc/UserManual/SYSTEM/content/SYS0003.json",
+        "Doc/UserManual/SYSTEM/content/SYS0004.json",
+        "Doc/UserManual/SYSTEM/content/SYS0007.json",
+        "Doc/UserManual/SYSTEM/content/SYS0008.json",
+        "Doc/UserManual/SYSTEM/content/SYS0010.json",
+        "Doc/UserManual/SYSTEM/content/SYS0011.json",
+        "Doc/UserManual/SYSTEM/content/SYS0012.json",
+        "Doc/UserManual/SYSTEM/content/SYS0013.json",
+        "Doc/UserManual/SYSTEM/content/SYS0014.json",
+        "Doc/UserManual/SYSTEM/content/SYS0017.json",
+        "Doc/UserManual/SYSTEM/content/SYS0019.json",
+        "Doc/UserManual/SYSTEM/content/SYS0020.json",
+        "Doc/UserManual/SYSTEM/content/SYS0021.json",
+        "Doc/UserManual/SYSTEM/plan.json",
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/rules/ui_design_split.csv",
+        "tools/Harness/verify/backlog_types.py",
+        "tools/Harness/verify/mapping_trace.py",
+        "tools/VibeManager/WORKLOG.md",
+        "Doc/UserManual/SYSTEM/captures/SYS0016.png",
+        "Doc/UserManual/SYSTEM/content/SYS0016.json",
+        "Doc/UserManual/_capture_ids.json",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/07_insp_variants.py",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/07_plan_82P_V0.txt",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/07_plan_82P_V1.txt",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/07_plan_82P_V3.txt",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/07_plan_82P_V5.txt",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/out_BASE1_40A.tsv",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/out_BASE1_81A.tsv",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/out_BASE1_82A.tsv",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/out_BASE2_40A.tsv",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/out_BASE2_40P.tsv",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/out_BASE2_81A.tsv",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/out_BASE2_82A.tsv",
+        "_artifacts/_th_scan_20261203.json",
+        "_artifacts/_th_scan_20261203.txt",
+        "_artifacts/_th_selftest_20261203.txt"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261130154218_SELF",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261201162816_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796275389064,
+  "autoFp": "ae690441b0",
+  "applyStartMs": 1796275466900,
+  "aiEndMs": 1796275610345,
+  "verifyJudge": {
+    "at": "2026-12-03T14:26:55+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1423",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796275753117,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Docs/user_manual.py prep --module SYSTEM 실행(반영 전 14:25:07 rc 0, 재확인 14:26:27 rc 0). 출력 '화면 범위 규칙으로 ID 바꿈: SYS0018 → SYS0016'. plan.json order 에 SYS0016 있음, SYS0018 없음, plan 전체 문자열에도 SYS0018 없음, notInCapture 0건"
+      }
+    ],
+    "changed_files": [
+      "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+    ],
+    "verify_result": "2026-12-03 14:25:07 반영 전: SYS0016 in order True, SYS0018 in order False. 2026-12-03 14:26:27 확인: SYS0016 in order True, SYS0018 in order False. vmw_screen_rules.csv git diff 없음(편집 안 함). 반영 전 → 반영 뒤 값 같음(편집 없음)",
+    "note": "12-01 R310 capture_moves 가 exclude 규칙 + ui_design_split.csv capture_id 로 SYS0018 캡처를 SYS0016 으로 옮겨 개선안 목적이 이미 처리됨. alias 로 바꾸면 VM 화면 목록(flow-panel.js 등)에서 SYS0018 이 SYS0016 으로 바뀌고 매뉴얼 결과는 같아 바꾸지 않음. 결정 목록 I1, I2 기록. 확인 명령 prep 이 도구 동작으로 tools/Harness/rules/ui_design_split.csv(SYS0016 행 capture_id SYS0018 → SYS0016), Doc/UserManual/_capture_ids.json, Doc/UserManual/SYSTEM/captures/SYS0016.png, content/SYS0016.json, plan.json, content/SYS00xx.json 을 다시 씀. 전체 시험은 지시대로 실행 안 함(VMO 게이트가 실행)."
+  },
+  "snap": "prop_20261201154552_SELF"
 }

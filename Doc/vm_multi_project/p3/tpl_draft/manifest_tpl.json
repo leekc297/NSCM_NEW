@@ -1,6 +1,6 @@
 {
  "format": "Doc/vm_multi_project/p3/inherit_format.md",
- "created": "2026-12-03 09:00:16",
+ "created": "2026-12-03 19:23:53",
  "proposal": "20261202204459_SELF",
  "status": "사용자 확인 대기",
  "values": "Doc/vm_multi_project/p3/nscm_values.json",
@@ -277,9 +277,10 @@
    "bytes": 5360,
    "names": [
     "dbTable.SCM_ADM_PROC_M",
+    "dbTable.SCM_COM_SQL_LOG",
     "screen.DMF0008"
    ],
-   "replaced": 10,
+   "replaced": 11,
    "unused_names": [],
    "lb_escaped": 0
   },
@@ -479,13 +480,13 @@
    "bom": false,
    "final_newline": true,
    "encoding": "utf-8",
-   "sha256": "17357fc589b44e6415d6efa172372223c646fb118cde1c521c5fedd5ef9f7a4a",
-   "bytes": 3114,
-   "names": [
+   "sha256": "a8c38ddc7b92a7284763a286ef51145cbcb14d9f9c697a4e72d509114c5cdd66",
+   "bytes": 3104,
+   "names": [],
+   "replaced": 0,
+   "unused_names": [
     "screen.SCP0005"
    ],
-   "replaced": 1,
-   "unused_names": [],
    "lb_escaped": 0
   },
   {
@@ -519,8 +520,8 @@
    "bom": false,
    "final_newline": true,
    "encoding": "utf-8",
-   "sha256": "04becace56756b861684a68aa6a7b0c154f29f6ce28948f947a912772e5b6eb2",
-   "bytes": 7912,
+   "sha256": "26b8483b4668f958579c2cbf45ca1d9152705cd19042d0b833a04928b8f4acc0",
+   "bytes": 8713,
    "names": [
     "asisSrcRoot",
     "beRoot",

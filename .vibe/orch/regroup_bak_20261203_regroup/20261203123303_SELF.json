@@ -1,0 +1,32 @@
+{
+  "id": "20261203123303_SELF",
+  "at": "2026-12-03T12:33:03+09:00",
+  "ms": 1796268783819,
+  "source": "self",
+  "status": "pending",
+  "sig": "왕복 diffcount n 계층 사본이 원문보다 오래됨",
+  "title": "왕복 diffCount 33 = 계층 사본이 원문보다 오래됨",
+  "evidence": "%TEMP%/vmo_rt_20261203/before.json diffs 33: tools/Harness/verify/*.py 29(whole-BASE), quick.json, user_checks.json, user_rules.json(rows), tools/Harness/rules/vmo_work_areas.csv(text-BASE-TPL). 22:30:38 이후 원문 sha256이 바뀐 파일 240",
+  "targets": [
+    "Doc/vm_multi_project/p3/base/",
+    "Doc/vm_multi_project/p3/manifest.json",
+    "Doc/vm_multi_project/p3/tpl_draft/",
+    "Doc/vm_multi_project/p3/layers/"
+  ],
+  "before_after": "계층 사본 33건이 원문과 다름 → 사본과 sha256 다시 만들어 diffCount 0",
+  "verify": "rt_build.py 재측정 diffCount 33 → 0 (12:29:57 측정)",
+  "rollback": "백업한 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202223649_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796288491888,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

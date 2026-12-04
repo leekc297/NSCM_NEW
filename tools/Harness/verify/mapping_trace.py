@@ -419,6 +419,19 @@ def page_sources(page):
 
 
 # ── 대조표 파싱 ──
+# 2026-12-03 20261202063739_SELF_2(SCP0020 tact-time 대조표 12줄 '미이식 (design 01 §1 dead)', 머리글에 상태 열 없음): 대체 정규식에 '미이식'이 없어
+#   상태가 빈 값 → X-LOC 로 갔다. 기존 정규식에 맞는 칸이 하나도 없을 때만 둘째 칸 이후의 '미이식'·'이식 안 함' 칸을 상태로 쓴다(앞뒤 ** 뗌)
+RX_ST_FALLBACK = re.compile(r'^(구현|미구현|제외|해당 ?없음|부분|완료|OK|N/A)')
+RX_ST_NOPORT = re.compile(r'^(?:\*\*)?(미이식|이식 ?안 ?함)')
+
+
+def row_status(cells, st_i):
+    if st_i is not None and st_i < len(cells): return cells[st_i]
+    st = next((c for c in cells if RX_ST_FALLBACK.match(c)), '')
+    if st: return st
+    return next((c.replace('**', '').strip() for c in cells[1:] if RX_ST_NOPORT.match(c)), '')
+
+
 def parse_mapping(page):
     """__asis-mapping__.md 의 모든 표 행 — (섹션, 헤더, 행). 상태 열은 헤더 '상태' 또는 값으로, 구현 위치 열은 헤더 '구현 위치'·'위치' 로 찾는다"""
     p = os.path.join(page, '__asis-mapping__.md'); rows = []
@@ -439,7 +452,7 @@ def parse_mapping(page):
         st_i = next((i for i, h in enumerate(head) if '상태' in h or h.lower() in ('status', '판정')), None)
         loc_i = next((i for i, h in enumerate(head) if '구현 위치' in h or h.strip() in ('위치', 'TO-BE', 'To-Be 위치')), None)
         why_i = next((i for i, h in enumerate(head) if '사유' in h), None)
-        status = cells[st_i] if st_i is not None and st_i < len(cells) else next((c for c in cells if re.match(r'^(구현|미구현|제외|해당없음|부분|완료|OK|N/A)', c)), '')
+        status = row_status(cells, st_i)
         rows.append({'line': ln, 'section': sec, 'id': cells[0][:60], 'text': ' '.join(cells), 'status': status, 'label': (cells[1] if len(cells) > 1 else '')[:160],
                      'loc': cells[loc_i] if loc_i is not None and loc_i < len(cells) else '', 'has_loc': loc_i is not None, 'why': cells[why_i] if why_i is not None and why_i < len(cells) else '', 'src': 'FE 대조표',
                      'restate': bool(re.search(r'서술본', f'{sec} {h2}')),
@@ -539,7 +552,8 @@ def parse_actions(asis):
 
 # ── 행 → 검사 ID ──
 # T558(2026-11-25 SCP0005 X-NOTIMPL 1행): 상태 '미구현(신설 금지)' = 만들지 않기로 한 행(제외). X-NOTIMPL(구현 대상 FAIL)로 보내면 W9 가 사유와 무관하게 FAIL 을 썼다 → X-REASON(사유 근거 검사)로
-RX_EXCL_ST = re.compile(r'^(제외|해당없음|N/A|없음|미이식|이식 ?안 ?함|불필요|삭제|dead|미구현\s*\(\s*(?:신설|이식)\s*금지)', re.I)
+# 2026-12-03 20261202042754_INC(SSP0005 대조표 79줄 T-9c47fb04): 상태 '해당 없음'(띄어쓰기)이 X-LOC 로 갔다 → '해당 ?없음'
+RX_EXCL_ST = re.compile(r'^(제외|해당 ?없음|N/A|없음|미이식|이식 ?안 ?함|불필요|삭제|dead|미구현\s*\(\s*(?:신설|이식)\s*금지)', re.I)
 RX_EXCL_SEC = re.compile(r'이식하지 않|미이식|데드코드|잔재|무발동|제외 목록')
 
 
@@ -765,11 +779,26 @@ def ev_ledger():
     return [r for r in rows if r.get('source') not in ('MAPPING', 'TRACE')], {r['row_id']: r for r in rows if r.get('source') == 'TRACE'}
 
 
+def e2e_stale_kinds():
+    """20261201163041_SELF: e2e_suite.json 에 갱신 안 됨으로 적힌 E2E 종류(e2e_suite_ingest.not_fresh, T770). 파일이 없거나 못 읽으면 빈 집합(종전)"""
+    try:
+        with open(os.path.join(DOC, 'verify', MENU, 'e2e_suite.json'), encoding='utf-8') as f:
+            suite = json.load(f)
+    except (OSError, ValueError):
+        return set()
+    try:
+        from e2e_suite_ingest import not_fresh
+    except Exception:
+        not_fresh = lambda rec: rec.get('fresh') is False
+    return {k for k, v in suite.items() if isinstance(v, dict) and not_fresh(v)} if isinstance(suite, dict) else set()
+
+
 def ev_e2e(elems):
-    """E2E 요약 어노테이션 → (검사 ID, 대상 단위, 이름/라벨, 결과, 출처)"""
+    """E2E 요약 어노테이션 → (검사 ID, 대상 단위, 이름/라벨, 결과, 출처). 갱신 안 된 종류의 지난 행은 쓰지 않음(20261201163041_SELF, 미측정으로 남김)"""
     out = []
     import e2e_paths  # 2026-11-06: 화면별 요약(Doc/e2e/results/<ID>/_summary.csv) 우선 · 없으면 공용 색인
-    for r in [x for x in rdcsv(e2e_paths.summary_path(MENU)) if x.get('menu_id', '').upper() == MENU]:
+    stale = e2e_stale_kinds()
+    for r in [x for x in rdcsv(e2e_paths.summary_path(MENU)) if x.get('menu_id', '').upper() == MENU and (x.get('kind') or '') not in stale]:
         kind, st = r.get('kind', ''), r.get('status', '')
         stres = 'PASS' if st == 'PASS' else ('FAIL' if st == 'FAIL' else 'NOT_RUN')
         for part in (r.get('annotations') or '').split(' || '):
@@ -1557,7 +1586,7 @@ def main():
             if others:
                 rs = [o['result'] for o in others]; w = worst(rs)
                 d['result'] = 'ERROR' if w in ('NOT_RUN', 'TODO', 'NOPATH') else w  # 2026-11-26 T660: 검사 경로 없음(NOPATH)도 재지 못한 것 = 미검증(ERROR) — 종전 NA(NOPATH 가 NOT_RUN 보다 앞이라 미실행 검사가 섞여도 NA · 증거 '미실행 검사가 남아' 와 결과 어긋남) · 미실행 집계 = 미검증(ERROR) — 판정필요는 A1 만(2026-10-28)
-                d['why'] = f"진입점 집계 {len(others)}검사 — " + ' · '.join(f'{k}:{v}' for k, v in collections.Counter(rs).most_common()) + ('' if w not in ('NOT_RUN', 'NOPATH', 'TODO') else ' (미실행 검사가 남아 판정필요)')
+                d['why'] = f"진입점 집계 {len(others)}검사 — " + ' · '.join(f'{k}:{v}' for k, v in collections.Counter(rs).most_common()) + ('' if w not in ('NOT_RUN', 'NOPATH', 'TODO') else ' (미실행 검사가 남아 미검증)')
                 d['agg'] = [o['key'] for o in others][:40]
             else:
                 kinds = {rmap[rid].get('kind') for rid in rows_of_entry.get(ent, set()) if rid in rmap}
@@ -1580,7 +1609,7 @@ def main():
         d['result'] = 'ERROR' if w in ('NOT_RUN', 'TODO', 'NOPATH') else w  # 2026-11-26 T660: 검사 경로 없음(NOPATH)도 재지 못한 것 = 미검증(ERROR) — 종전 NA(NOPATH 가 NOT_RUN 보다 앞이라 미실행 검사가 섞여도 NA · 증거 '미실행 검사가 남아' 와 결과 어긋남) · 미실행 집계 = 미검증(ERROR) — 판정필요는 A1 만(2026-10-28)
         lab = (rmap.get(d['name'], {}).get('label') or '') if d['et'] == 'ROW' else ''
         bad = [o for o in pool if o['result'] in ('FAIL', 'REVIEW')]
-        d['why'] = f"{'진입점' if d['et'] == 'ENTRY' else '행'} 집계 — 대조표 {d['name']}{(' ' + repr(lab[:50])) if lab else ''} 의 {d['check']} {len(pool)}요소: " + ' · '.join(f'{k}:{v}' for k, v in collections.Counter(rs).most_common()) + ((' · FAIL 요소: ' + '; '.join(f"{o.get('display', '')[:30]} — {CLEAN(o.get('why') or '')[:80]}" for o in bad[:4])) if bad else '') + ('' if w not in ('NOT_RUN', 'NOPATH', 'TODO') else ' (미실행 요소가 남아 판정필요)')
+        d['why'] = f"{'진입점' if d['et'] == 'ENTRY' else '행'} 집계 — 대조표 {d['name']}{(' ' + repr(lab[:50])) if lab else ''} 의 {d['check']} {len(pool)}요소: " + ' · '.join(f'{k}:{v}' for k, v in collections.Counter(rs).most_common()) + ((' · FAIL 요소: ' + '; '.join(f"{o.get('display', '')[:30]} — {CLEAN(o.get('why') or '')[:80]}" for o in bad[:4])) if bad else '') + ('' if w not in ('NOT_RUN', 'NOPATH', 'TODO') else ' (미실행 요소가 남아 미검증)')
         d['agg'] = [o['key'] for o in pool][:40]
     # 대조표가 '제외/해당없음' 으로 결정한 AS-IS 동작(예: EditButton 토글 어포던스 미이식) — 그 메서드 문장의 원장 ASIS 행은 검사 대상 아님(NA, 대조표 사유 인용)
     excl_rows = [r for r in rmap.values() if r.get('src') == 'FE 대조표' and is_excl(r)]
@@ -2205,6 +2234,11 @@ def selftest():
               ('T297 둘 다 0행 = 해당 없음', golden_zero_side(0, 0) == ''),
               ('T297 행 수 미상(-1) = 해당 없음', golden_zero_side(-1, 0) == ''),
               ('T297 둘 다 행 있음 = 해당 없음', golden_zero_side(3, 5) == '')]
+    # 2026-12-03 20261202042754_INC: 상태 '해당 없음'(띄어쓰기)도 제외 행(X-REASON)
+    cases += [('INC 상태 해당없음 = 제외 행', is_excl({'status': '해당없음', 'src': 'FE 대조표', 'section': ''})),
+              ('INC 상태 해당 없음(띄어쓰기) = 제외 행', is_excl({'status': '해당 없음 (공용 처리)', 'src': 'FE 대조표', 'section': ''})),
+              ('INC 해당 없음 행 = X-REASON 만', checks_for({'status': '해당 없음', 'src': 'FE 대조표', 'section': '', 'text': ''})[0] == ['X-REASON']),
+              ('INC 상태 해당 사항 있음 = 제외 아님(변이)', not is_excl({'status': '해당 사항 있음', 'src': 'FE 대조표', 'section': ''}))]
     # 2026-11-20 T401: 부록 서술본 행 ↔ 본표 행(요소 이름 + cs 줄 번호 둘 다 일치)
     _rm = {'D00-3-001': {'src': 'FE 대조표', 'text': 'D00-3-001 §3 SmartColMerge / 223 (InitSpread 초기병합)', 'restate': False},
            'D00-3-014': {'src': 'FE 대조표', 'text': 'D00-3-014 §3 SmartColMerge / 622 (TopChange 재병합)', 'restate': False},
@@ -2259,6 +2293,13 @@ def selftest():
               ('T480 컬럼 조건 없이 셀 팝업이 열리면 = 판단 재료 없음', popup_linkage('H6', 'COL', 'X_COL', {('M', 'spdMain_CellDoubleClick'): [_R('spdMain_CellDoubleClick', 'POPUP', 'new P()', g='else of (e.Column == siMain.GetColumnIndex(DefColumns.A))')]}, 'M', _ev, _cd)[0] is None),
               ('T480 AS-IS 문장 없음 = 판단 재료 없음', popup_linkage('G5', 'COND', 'clbFromSite', {}, 'M', _ev, _cd)[0] is None),
               ('T480 NA 근거에 파일:줄 인용', 'X.Designer.cs:5' in popup_linkage('G5', 'COND', 'clbFromSite', _pa, 'M', _ev, _cd)[1] and popup_linkage('G5', 'COND', 'clbFromSite', _pa, 'M', _ev, _cd)[1].startswith('검사 대상 아님'))]
+    _nh = None  # 상태 열 없는 표(머리글 '영역|AS-IS|To-Be|파일')
+    cases += [('SELF_2 상태 열 없는 표 미이식 칸 = 제외 행', row_status(['usrLayoutControl1', 'layoutControlGroup1 (orphan dead)', '미이식 (design 01 §1 dead)', '-'], _nh) == '미이식 (design 01 §1 dead)'
+               and is_excl({'status': row_status(['a', 'b', '미이식 (design 01 §1 dead)', '-'], _nh), 'src': 'FE 대조표', 'section': ''})),
+              ('SELF_2 ** 굵은 표시 뗌', row_status(['a', 'b', '**미이식** (dead)'], _nh) == '미이식 (dead)'),
+              ('SELF_2 같은 표 구현 칸 행 = 종전 상태', row_status(['a', '미이식 메모', '구현 (x.tsx:3)'], _nh) == '구현 (x.tsx:3)'),
+              ('SELF_2 첫 칸 미이식 = 대상 아님', row_status(['미이식', 'b', 'c'], _nh) == ''),
+              ('SELF_2 상태 열 있는 표 = 종전', row_status(['a', '미이식 (dead)', '구현'], 2) == '구현' and row_status(['a', 'b', ''], 2) == '')]
     bad = 0
     for n, ok in cases:
         print(('PASS ' if ok else 'FAIL ') + 'T261 ' + n)
@@ -2506,7 +2547,7 @@ def engine_condition(d, rmap):
         acts = rdcsv(os.path.join(DOC, 'asisfacts', 'screens', asis_id(), 'actions.csv'))
         main = collections.Counter(x['class'] for x in acts).most_common(1)[0][0] if acts else ''
         ms = {x['method'] for x in acts if x['class'] == main}
-        excl = [r for r in rmap.values() if r.get('src') == 'FE 대조표' and re.match(r'^(제외|해당없음)', r.get('status', ''))]
+        excl = [r for r in rmap.values() if r.get('src') == 'FE 대조표' and re.match(r'^(제외|해당 ?없음)', r.get('status', ''))]
         j['excluded'] = sorted({b for b, m in (('Edit', 'EditButton'), ('Insert', 'InsertButton'), ('Delete', 'DeleteButton'), ('Save', 'SaveButton'), ('Search', 'FindButton')) if any(m in r['text'] for r in excl)} | {'Edit'})  # 대조표가 제외로 결정한 버튼 + Edit(CR-093: TO-BE 는 편집 모드 버튼 없이 셀 직접 편집 — 사용자 결정 2026-10-30)
         j['buttons'] = [b for b, m in (('Search', 'FindButton'), ('Insert', 'InsertButton'), ('Delete', 'DeleteButton'), ('Save', 'SaveButton'), ('Edit', 'EditButton'), ('Excel', 'ExcelButton'), ('Print', 'PrintButton')) if m in ms]
         j['custom'] = sorted({m.group(1) for x in acts if 'ButtonList' in x['method'] for m in re.finditer(r'"([A-Za-z][A-Za-z ]{1,30})"', x['raw'])})

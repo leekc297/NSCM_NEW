@@ -1,0 +1,108 @@
+== 행 단위 측정 SCP0005 · 4행 · eg 4 · 2026-12-03 18:04:22 ==
+$ C:\Python3.11.5\python.exe C:\Projects\NSCM\tools\Harness\verify\eg_chain.py SCP0005 --asis SCP0005 --calls 0,2,3,5
+SCP0005 calls 8 {'BTN': 3, 'CELL': 5} classes 3 pack 3
+SCP0005 columns 88 measures 0 titleset 0 no_personal []
+
+Running 10 tests using 1 worker
+
+  ok  1 [chromium] › ..\..\Doc\e2e\specs\eg_popup.spec.ts:1168:9 › @eg-popup MAIN SCP0005 #0 ExcelUploadForm2 BTN:btnEaxel_Upload (20.1s)
+  ok  2 [chromium] › ..\..\Doc\e2e\specs\eg_popup.spec.ts:1168:9 › @eg-popup CORNERS SCP0005 #0 ExcelUploadForm2 BTN:btnEaxel_Upload (11.9s)
+[F4 진단-목록] egp checked=1/248 · 첫 체크 칸 item checked=false ind=true
+[F4 진단] egp 값 목록 249 · 적용 직전 체크 1 · 전체 칸 false · 적용 뒤 행 56 · filter=function items=56 src=89417
+  ok  3 [chromium] › ..\..\Doc\e2e\specs\eg_popup.spec.ts:1168:9 › @eg-popup MAIN SCP0005 #2 SCM0002_CitybyCountry BTN:btnToSrch (51.4s)
+  ok  4 [chromium] › ..\..\Doc\e2e\specs\eg_popup.spec.ts:1168:9 › @eg-popup CORNERS SCP0005 #2 SCM0002_CitybyCountry BTN:btnToSrch (13.4s)
+[F4 진단-목록] egp checked=1/248 · 첫 체크 칸 item checked=false ind=true
+[F4 진단] egp 값 목록 249 · 적용 직전 체크 1 · 전체 칸 false · 적용 뒤 행 56 · filter=function items=56 src=89417
+  ok  5 [chromium] › ..\..\Doc\e2e\specs\eg_popup.spec.ts:1168:9 › @eg-popup MAIN SCP0005 #3 SCM0002_CitybyCountry CELL:FROM_COUNTRY (58.0s)
+  ok  6 [chromium] › ..\..\Doc\e2e\specs\eg_popup.spec.ts:1168:9 › @eg-popup PICK SCP0005 #3 SCM0002_CitybyCountry CELL:FROM_COUNTRY (23.7s)
+  ok  7 [chromium] › ..\..\Doc\e2e\specs\eg_popup.spec.ts:1168:9 › @eg-popup CELL SCP0005 #3 SCM0002_CitybyCountry CELL:FROM_COUNTRY (9.8s)
+[F4 진단-목록] egp checked=1/248 · 첫 체크 칸 item checked=false ind=true
+[F4 진단] egp 값 목록 249 · 적용 직전 체크 1 · 전체 칸 false · 적용 뒤 행 56 · filter=function items=56 src=89417
+  ok  8 [chromium] › ..\..\Doc\e2e\specs\eg_popup.spec.ts:1168:9 › @eg-popup MAIN SCP0005 #5 SCM0002_CitybyCountry CELL:FROM_CITY (50.7s)
+  ok  9 [chromium] › ..\..\Doc\e2e\specs\eg_popup.spec.ts:1168:9 › @eg-popup PICK SCP0005 #5 SCM0002_CitybyCountry CELL:FROM_CITY (26.4s)
+  ok 10 [chromium] › ..\..\Doc\e2e\specs\eg_popup.spec.ts:1168:9 › @eg-popup CELL SCP0005 #5 SCM0002_CitybyCountry CELL:FROM_CITY (9.9s)
+
+  10 passed (5.0m)
+[eg_chain] popup_results.json: 고른 호출 0,2,3,5 새 결과 168 + 다른 호출 지난 결과 153
+[eg_chain] popup_rowsets.json: 고른 호출 0,2,3,5 새 결과 4 + 다른 호출 지난 결과 3
+1 ASIS 판정필요 | AS-IS SCM0002_GET_CITY_BY_COUNTY_POPUP 20000행 | TO-BE 89417행 · 인자 {"p_country": "", "p_city": ""} · 미대응 []
+6 ASIS 판정필요 | AS-IS SCM0002_GET_CITY_BY_COUNTY_POPUP 20000행 | TO-BE 89417행 · 인자 {"p_country": "", "p_city": ""} · 미대응 []
+7 ASIS 판정필요 | AS-IS SCM0002_GET_CITY_BY_COUNTY_POPUP 20000행 | TO-BE 89417행 · 인자 {"p_country": "", "p_city": ""} · 미대응 []
+0 ASIS 판정필요 | AS-IS PR_SCM_ADM_GET_UPLOAD_INFO 0행 | TO-BE -1행 · 인자 {"p_program_id": "ALL", "p_sheet_name": "ALL"} · 미대응 ['p_program_id', 'p_sheet_name']
+2 ASIS 판정필요 | AS-IS SCM0002_GET_CITY_BY_COUNTY_POPUP 20000행 | TO-BE 89417행 · 인자 {"p_country": "", "p_city": ""} · 미대응 []
+3 ASIS 판정필요 | AS-IS SCM0002_GET_CITY_BY_COUNTY_POPUP 20000행 | TO-BE 89417행 · 인자 {"p_country": "", "p_city": ""} · 미대응 []
+5 ASIS 판정필요 | AS-IS SCM0002_GET_CITY_BY_COUNTY_POPUP 20000행 | TO-BE 89417행 · 인자 {"p_country": "", "p_city": ""} · 미대응 []
+[eg_chain] SCP0005 팝업 호출 0,2,3,5 만 · rc=0 · 5.3분
+[시간] eg_chain --calls · 316.3s · rc=0
+$ C:\Python3.11.5\python.exe C:\Projects\NSCM\tools\Harness\verify\db_orphan_sessions.py SCP0005 --kill
+[실측 2026-12-03 18:09:40] SCP0005: 이 PC=LEE-03 · 화면 PKG=PKG_SCP0005 · 10분 이상 실행 중이거나 잠금 대기인 세션 3개 · 종료 대상 0개(기준 1800초)
+  KEEP sid=385,633 SYSTEM@P2605LN0024 1667초 PR_SCM_LGTM_INV_ALLOCATION_SPRD.- 대기=db file parallel read 막는세션=- 트랜잭션=열림 — 다른 PC(P2605LN0024)
+  KEEP sid=270,60586 SYS@localhost.localdomain 11379초 -.- 대기=direct path read 막는세션=- 트랜잭션=없음 — 다른 PC(localhost.localdomain)
+  KEEP sid=605,49353 SYS@localhost.localdomain 11379초 -.- 대기=db file sequential read 막는세션=- 트랜잭션=열림 — 다른 PC(localhost.localdomain)
+  → Doc\verify\SCP0005\db_orphan_sessions.csv
+[시간] db_orphan_sessions · 0.5s · rc=0
+$ C:\Python3.11.5\python.exe C:\Projects\NSCM\tools\Harness\verify\restore_touched.py SCP0005 --keep-trace
+[restore_touched] SCP0005: 기록 없음
+[시간] restore_touched · 0.0s · rc=0
+$ C:\Python3.11.5\python.exe C:\Projects\NSCM\tools\Harness\verify\cleanup_marker.py SCP0005
+SCP0005: 정리할 저장 키 없음(crud_keys.json)
+[시간] cleanup_marker · 0.1s · rc=0
+$ C:\Python3.11.5\python.exe C:\Projects\NSCM\tools\Harness\verify\mapping_trace.py SCP0005 --asis SCP0005 --to-ledger
+원장 편입: TRACE 439행(원장 연결 없던 검사 인스턴스) — X-ROW:37 X-LOC:35 C3:34 H2:30 C2:27 A5:26 H5:26 C6:25 E4:24 D3:19 M4:17 D5:17 → C:\Projects\NSCM\Doc\verify\SCP0005\verify_ledger.csv
+SCP0005: 대조표 714행(FE 39 · 액션 675) → 인스턴스 560 — 행 FAIL 379 · 검증완료 223 · 미검증 81 · 해당없음 30 · 미구현 1 | 인스턴스 PASS 361 · NA 117 · FAIL 55 · ERROR 23 · WARN 3 · REVIEW 1 → Doc/verify/SCP0005/mapping_trace.md
+[시간] mapping_trace.py · 3.3s · rc=0
+$ C:\Python3.11.5\python.exe C:\Projects\NSCM\tools\Harness\verify\eg_ingest.py SCP0005
+[eg_ingest] 적용성 보충 836행 → {'Y': 320, 'N': 14, 'UNKNOWN': 63}
+[eg_ingest] SCP0005: 팝업 321건·권한 99건·SP 문구 2건 → 원장 행 397 · 결과 {'PASS': 305, 'FAIL': 10, 'NA': 76, '판정필요': 6} · 규칙 대응 없음 ['CLOSE_KEEP', 'COMBO', 'FILTER', 'GRID_OPS', 'NOSEL', 'PICK']
+[시간] eg_ingest.py · 0.2s · rc=0
+$ C:\Python3.11.5\python.exe C:\Projects\NSCM\tools\Harness\verify\e2e_suite_ingest.py SCP0005
+[e2e_suite_ingest] SCP0005: E2E 기록 crud 1 · auth 0 · authcrud 2 → 원장 ES- 행 11 · {'PASS': 4, 'NA': 6, 'ERROR': 1}
+[시간] e2e_suite_ingest.py · 0.2s · rc=0
+$ C:\Python3.11.5\python.exe C:\Projects\NSCM\tools\Harness\verify\judge.py SCP0005
+[judge] AI 판정 검토 반입 끔(llmJudgeApply false) — 판정 = 검사엔진 측정만, AI 검토는 보완 후보로만 씀
+SCP0005: 판정 반영 E2E 1314 · META 2 · STATIC 0 · DEFECT 579 · USER_RESET 0 · AI_RESET 0 · REC_RESET 0 · PRECOND_ERROR 0 · H11_ASIS_NOPROG 1 · TRIAL 0 · SIMILAR_VERDICT 3 · ENGINE_FAIL_ERROR 0 · ENGINE_FAIL_CLEARED 0 · ENGINE_NOJUDGE 0 · BLOCKER 2 · F4_STALE 0 · H5_E2E_DEFER 0 · ORDER_LAYOUT 0 · H5_NO_STD 0 · F10 2 · F10_UPLOAD_ROW_NA 1 · SORT 4 · SORT_ACTUAL 1 · A6_OFFPATH 3 · A7 4 · SAVE_AUDIT 6 · ALIGN 55 · POPUP_ARGS 4 · J4_DEFECT_LINK 1 · J4_MENU_AUTH 2 · POPUP_DATA 0 · W1 26 · SMOKE 0 · USER 0 · USER_REMAP 0 · H5_CR071 0 · H5_CR092 0 · CR092_LEFT 1 · J2_NOACCESS 0 · J2_MASTER 9 · D6_CR074 0 · H3_CR073 0 · E4_F1LINK 2 · P32_REVIEW 1 · MS1 11 · PATH_GAP_ERROR 0 · REVIEW_SWEEP 15 · SORT_REVIEW 0 · INSERT_NOOP_NA 0 · LOCK_PARSE_ERROR 0 · STATIC_VERDICT 0 · AI_REVIEW 0 · AI_REVIEW_STALE 0 · FACT_HINT 0 · READONLY_GRID_NA 0 · SRC_LOCKED_NA 0 · NO_SEARCH_ARG_NA 0 · J1_NO_DIV_NA 1 · CR071_COND_NA 0 · DESIGN_NA 2 · DESIGN_CAND 0 · DESIGN_UV 0 · CONTRACT 0 · C4_DIV_CLEAR 0 · B2_B4 0 · UC02_CODE_PASS 0 · R37_NA 0 · CONTRACT_ERROR 0 · TOOLFAIL_ERROR 0 · F4_COMMON_NA 0 · F4_COMBO_WIRED 0 · F4_REPLACED 0 · F4_UNUSED 0 · ABSENT_NA 0 · CR113 0 · APP_LEVEL 2 · SCREEN_AGG 0 · POPUP_CELL 0 · LOCKED_BOTH 0 · CR093 0 · INHERIT 0 · INHERIT_POPUP 2 · APPLICABLE_N 53 · B4_ASIS_ONLY 0 · SAVE_PRECOND_ERROR 0 · CR096 4 · BACKSTOP 0 · EVIDENCE_GATE 0 · HOLD_RULE 0 · STATIC_LINK 0 · INHERIT_RECALC 1 · DUP_REP 35 · CRITERIA_NA 1 · CRITERIA_INHERIT 4 · EVIDENCE_DUP_TRIM 38
+  결과 분포: ERROR 34 · FAIL 56 · NA 859 · PASS 1322 · 판정필요 9
+[시간] judge.py · 13.5s · rc=0
+$ C:\Python3.11.5\python.exe C:\Projects\NSCM\tools\Harness\verify\mapping_trace.py SCP0005 --asis SCP0005 --to-ledger
+원장 편입: TRACE 439행(원장 연결 없던 검사 인스턴스) — X-ROW:37 X-LOC:35 C3:34 H2:30 C2:27 A5:26 H5:26 C6:25 E4:24 D3:19 M4:17 D5:17 → C:\Projects\NSCM\Doc\verify\SCP0005\verify_ledger.csv
+SCP0005: 대조표 714행(FE 39 · 액션 675) → 인스턴스 560 — 행 FAIL 379 · 검증완료 223 · 미검증 81 · 해당없음 30 · 미구현 1 | 인스턴스 PASS 361 · NA 117 · FAIL 59 · ERROR 20 · WARN 3 → Doc/verify/SCP0005/mapping_trace.md
+[시간] mapping_trace.py · 3.0s · rc=0
+$ C:\Python3.11.5\python.exe C:\Projects\NSCM\tools\Harness\verify\eg_ingest.py SCP0005
+[eg_ingest] 적용성 보충 836행 → {'Y': 320, 'N': 14, 'UNKNOWN': 63}
+[eg_ingest] SCP0005: 팝업 321건·권한 99건·SP 문구 2건 → 원장 행 397 · 결과 {'PASS': 305, 'FAIL': 10, 'NA': 76, '판정필요': 6} · 규칙 대응 없음 ['CLOSE_KEEP', 'COMBO', 'FILTER', 'GRID_OPS', 'NOSEL', 'PICK']
+[시간] eg_ingest.py · 0.2s · rc=0
+$ C:\Python3.11.5\python.exe C:\Projects\NSCM\tools\Harness\verify\e2e_suite_ingest.py SCP0005
+[e2e_suite_ingest] SCP0005: E2E 기록 crud 1 · auth 0 · authcrud 2 → 원장 ES- 행 11 · {'PASS': 4, 'NA': 6, 'ERROR': 1}
+[시간] e2e_suite_ingest.py · 0.2s · rc=0
+$ C:\Python3.11.5\python.exe C:\Projects\NSCM\tools\Harness\verify\judge.py SCP0005
+[judge] AI 판정 검토 반입 끔(llmJudgeApply false) — 판정 = 검사엔진 측정만, AI 검토는 보완 후보로만 씀
+SCP0005: 판정 반영 E2E 1314 · META 2 · STATIC 0 · DEFECT 579 · USER_RESET 0 · AI_RESET 0 · REC_RESET 0 · PRECOND_ERROR 0 · H11_ASIS_NOPROG 1 · TRIAL 0 · SIMILAR_VERDICT 3 · ENGINE_FAIL_ERROR 0 · ENGINE_FAIL_CLEARED 0 · ENGINE_NOJUDGE 0 · BLOCKER 2 · F4_STALE 0 · H5_E2E_DEFER 0 · ORDER_LAYOUT 0 · H5_NO_STD 0 · F10 2 · F10_UPLOAD_ROW_NA 1 · SORT 4 · SORT_ACTUAL 1 · A6_OFFPATH 3 · A7 4 · SAVE_AUDIT 6 · ALIGN 55 · POPUP_ARGS 4 · J4_DEFECT_LINK 1 · J4_MENU_AUTH 2 · POPUP_DATA 0 · W1 26 · SMOKE 0 · USER 0 · USER_REMAP 0 · H5_CR071 0 · H5_CR092 0 · CR092_LEFT 1 · J2_NOACCESS 0 · J2_MASTER 9 · D6_CR074 0 · H3_CR073 0 · E4_F1LINK 2 · P32_REVIEW 1 · MS1 11 · PATH_GAP_ERROR 0 · REVIEW_SWEEP 14 · SORT_REVIEW 0 · INSERT_NOOP_NA 0 · LOCK_PARSE_ERROR 0 · STATIC_VERDICT 0 · AI_REVIEW 0 · AI_REVIEW_STALE 0 · FACT_HINT 0 · READONLY_GRID_NA 0 · SRC_LOCKED_NA 0 · NO_SEARCH_ARG_NA 0 · J1_NO_DIV_NA 1 · CR071_COND_NA 0 · DESIGN_NA 2 · DESIGN_CAND 0 · DESIGN_UV 0 · CONTRACT 0 · C4_DIV_CLEAR 0 · B2_B4 0 · UC02_CODE_PASS 0 · R37_NA 0 · CONTRACT_ERROR 0 · TOOLFAIL_ERROR 0 · F4_COMMON_NA 0 · F4_COMBO_WIRED 0 · F4_REPLACED 0 · F4_UNUSED 0 · ABSENT_NA 0 · CR113 0 · APP_LEVEL 2 · SCREEN_AGG 0 · POPUP_CELL 0 · LOCKED_BOTH 0 · CR093 0 · INHERIT 0 · INHERIT_POPUP 2 · APPLICABLE_N 53 · B4_ASIS_ONLY 0 · SAVE_PRECOND_ERROR 0 · CR096 4 · BACKSTOP 0 · EVIDENCE_GATE 0 · HOLD_RULE 0 · STATIC_LINK 0 · INHERIT_RECALC 1 · DUP_REP 35 · CRITERIA_NA 1 · CRITERIA_INHERIT 4 · EVIDENCE_DUP_TRIM 38
+  결과 분포: ERROR 33 · FAIL 57 · NA 859 · PASS 1322 · 판정필요 9
+[시간] judge.py · 12.7s · rc=0
+$ C:\Python3.11.5\python.exe C:\Projects\NSCM\tools\Harness\verify\mapping_trace.py SCP0005 --asis SCP0005 --to-ledger
+원장 편입: TRACE 439행(원장 연결 없던 검사 인스턴스) — X-ROW:37 X-LOC:35 C3:34 H2:30 C2:27 A5:26 H5:26 C6:25 E4:24 D3:19 M4:17 D5:17 → C:\Projects\NSCM\Doc\verify\SCP0005\verify_ledger.csv
+SCP0005: 대조표 714행(FE 39 · 액션 675) → 인스턴스 560 — 행 FAIL 379 · 검증완료 223 · 미검증 81 · 해당없음 30 · 미구현 1 | 인스턴스 PASS 361 · NA 117 · FAIL 59 · ERROR 19 · WARN 3 · REVIEW 1 → Doc/verify/SCP0005/mapping_trace.md
+[시간] mapping_trace.py · 3.1s · rc=0
+$ C:\Python3.11.5\python.exe C:\Projects\NSCM\tools\Harness\verify\eg_ingest.py SCP0005
+[eg_ingest] 적용성 보충 836행 → {'Y': 320, 'N': 14, 'UNKNOWN': 63}
+[eg_ingest] SCP0005: 팝업 321건·권한 99건·SP 문구 2건 → 원장 행 397 · 결과 {'PASS': 305, 'FAIL': 10, 'NA': 76, '판정필요': 6} · 규칙 대응 없음 ['CLOSE_KEEP', 'COMBO', 'FILTER', 'GRID_OPS', 'NOSEL', 'PICK']
+[시간] eg_ingest.py · 0.2s · rc=0
+$ C:\Python3.11.5\python.exe C:\Projects\NSCM\tools\Harness\verify\e2e_suite_ingest.py SCP0005
+[e2e_suite_ingest] SCP0005: E2E 기록 crud 1 · auth 0 · authcrud 2 → 원장 ES- 행 11 · {'PASS': 4, 'NA': 6, 'ERROR': 1}
+[시간] e2e_suite_ingest.py · 0.3s · rc=0
+$ C:\Python3.11.5\python.exe C:\Projects\NSCM\tools\Harness\verify\judge.py SCP0005
+[judge] AI 판정 검토 반입 끔(llmJudgeApply false) — 판정 = 검사엔진 측정만, AI 검토는 보완 후보로만 씀
+SCP0005: 판정 반영 E2E 1314 · META 2 · STATIC 0 · DEFECT 579 · USER_RESET 0 · AI_RESET 0 · REC_RESET 0 · PRECOND_ERROR 0 · H11_ASIS_NOPROG 1 · TRIAL 0 · SIMILAR_VERDICT 3 · ENGINE_FAIL_ERROR 0 · ENGINE_FAIL_CLEARED 0 · ENGINE_NOJUDGE 0 · BLOCKER 2 · F4_STALE 0 · H5_E2E_DEFER 0 · ORDER_LAYOUT 0 · H5_NO_STD 0 · F10 2 · F10_UPLOAD_ROW_NA 1 · SORT 4 · SORT_ACTUAL 1 · A6_OFFPATH 3 · A7 4 · SAVE_AUDIT 6 · ALIGN 55 · POPUP_ARGS 4 · J4_DEFECT_LINK 1 · J4_MENU_AUTH 2 · POPUP_DATA 0 · W1 26 · SMOKE 0 · USER 0 · USER_REMAP 0 · H5_CR071 0 · H5_CR092 0 · CR092_LEFT 1 · J2_NOACCESS 0 · J2_MASTER 9 · D6_CR074 0 · H3_CR073 0 · E4_F1LINK 2 · P32_REVIEW 1 · MS1 11 · PATH_GAP_ERROR 0 · REVIEW_SWEEP 15 · SORT_REVIEW 0 · INSERT_NOOP_NA 0 · LOCK_PARSE_ERROR 0 · STATIC_VERDICT 0 · AI_REVIEW 0 · AI_REVIEW_STALE 0 · FACT_HINT 0 · READONLY_GRID_NA 0 · SRC_LOCKED_NA 0 · NO_SEARCH_ARG_NA 0 · J1_NO_DIV_NA 1 · CR071_COND_NA 0 · DESIGN_NA 2 · DESIGN_CAND 0 · DESIGN_UV 0 · CONTRACT 0 · C4_DIV_CLEAR 0 · B2_B4 0 · UC02_CODE_PASS 0 · R37_NA 0 · CONTRACT_ERROR 0 · TOOLFAIL_ERROR 0 · F4_COMMON_NA 0 · F4_COMBO_WIRED 0 · F4_REPLACED 0 · F4_UNUSED 0 · ABSENT_NA 0 · CR113 0 · APP_LEVEL 2 · SCREEN_AGG 0 · POPUP_CELL 0 · LOCKED_BOTH 0 · CR093 0 · INHERIT 0 · INHERIT_POPUP 2 · APPLICABLE_N 53 · B4_ASIS_ONLY 0 · SAVE_PRECOND_ERROR 0 · CR096 4 · BACKSTOP 0 · EVIDENCE_GATE 0 · HOLD_RULE 0 · STATIC_LINK 0 · INHERIT_RECALC 1 · DUP_REP 35 · CRITERIA_NA 1 · CRITERIA_INHERIT 4 · EVIDENCE_DUP_TRIM 38
+  결과 분포: ERROR 33 · FAIL 57 · NA 859 · PASS 1322 · 판정필요 9
+[시간] judge.py · 13.2s · rc=0
+$ C:\Python3.11.5\python.exe C:\Projects\NSCM\tools\Harness\verify\mapping_trace.py SCP0005 --asis SCP0005
+SCP0005: 대조표 714행(FE 39 · 액션 675) → 인스턴스 560 — 행 FAIL 379 · 검증완료 223 · 미검증 81 · 해당없음 30 · 미구현 1 | 인스턴스 PASS 361 · NA 117 · FAIL 59 · ERROR 20 · WARN 3 → Doc/verify/SCP0005/mapping_trace.md
+[시간] mapping_trace.py · 1.9s · rc=0
+[INFO] 시험 데이터 구간 잠금 해제 — _run.dbwin.SCP0005.lock
+[행별 결과] 6.2분
+  열림 EG-0ccbaafd: ERROR → ERROR · 기대 축소 → 조건·버튼 겹침 없음 · 실제 rect {"x":60,"y":32,"w":1800,"h":1016} · 겹침 [] · 핸들이 다른 요소 아래(맨 위 div < body < html · style 'position: fixed; displ
+  열림 EG-8f15347c: ERROR → ERROR · 기대 축소 → 조건·버튼 겹침 없음 · 실제 rect {"x":60,"y":32,"w":1800,"h":1016} · 겹침 [] · 핸들이 다른 요소 아래(맨 위 div < body < html · style 'position: fixed; displ
+  닫힘 EG-c84c4ce0: PASS → PASS · 기대 축소 → 조건·버튼 겹침 없음 · 실제 rect {"x":360,"y":315,"w":1200,"h":450} · 겹침 [] · 근거 문서 DM-166
+  열림 EG-e9ebf3d5: PASS → ERROR · 기대 축소 → 조건·버튼 겹침 없음 · 실제 rect {"x":60,"y":32,"w":1800,"h":1016} · 겹침 [] · 핸들이 다른 요소 아래(맨 위 div < body < html · style 'position: fixed; displ
+[해소 원장] 열린 행 0 · 닫힘·결정 0 / 9
+[INFO] 닫힘 1/4 · 6.2분

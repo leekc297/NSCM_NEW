@@ -1,0 +1,11 @@
+# -*- coding: utf-8 -*-
+# 변수 0개 행 18개의 item_id, title, text 출력(읽기 전용)
+import json, os, sys
+sys.stdout.reconfigure(encoding='utf-8')
+R = 'C:/Projects/NSCM/Doc/vm_multi_project/p3/tpl_draft/rows'
+for n in ['quick', 'user_rules']:
+    d = json.load(open(os.path.join(R, n + '.json'), encoding='utf-8'))
+    for r in d['rows']:
+        if not r['names']:
+            print('=====', n, r['key'], r['item_id'], '|', r['title'])
+            print(r['tpl'])

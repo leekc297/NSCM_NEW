@@ -5,7 +5,7 @@
 //     C1 실행 중 일 없음 = 호출 순서(멈춤 server-service → orch-watch → orch-state, 맥락 교체, init proc-registry → orch-errlog → orch-events → server-service → orch-state → orch-watch, 창 알림) · killAll, abortRunningChains 안 부름
 //     C2 실행 중 체인 1개 = 거절, 사유 '실행 중 체인 1개', dispose·init 0회
 //     C3 VMW 작업 실행 중 = 거절, 사유에 작업 id
-//     C4 BATCH JOB intake, scope, plan, run 단계 = 각각 거절 · closed 단계 = 허용
+//     C4 BATCH JOB intake, scope, plan, confirm, run 단계 = 각각 거절 · closed 단계 = 허용
 //     C5 VMO 반영 중 안(status applying) = 거절 · 에이전트 처리 중 = 거절 · 상태 읽기 오류 = 거절
 //     C6 새 프로젝트 init 실패 = ok false, restored true, VIBE_PROJECT·창 선택 원래 값, 마지막 init 은 원래 루트, orch-errlog 기록
 //     C7 같은 리스너 중복 0: 전환 3번 뒤 리스너 수 = 처음 시작 뒤 수 · 목록에 없는 id, 같은 프로젝트 = 거절
@@ -86,7 +86,7 @@ try {
     ok(r.ok === false && (r.reasons || []).some(s => re.test(s)) && touched === 0 && process.env.VIBE_PROJECT === undefined, `${label} 거절 사유=${JSON.stringify(r.reasons)} 감시 호출 ${touched}회`); };
   refused('C2 실행 중 체인', { chains: 1 }, /^실행 중 체인 1개$/);
   refused('C3 VMW 작업', { jobs: [{ id: 'J20261202_1' }] }, /VMW 작업 1개\(J20261202_1\)/);
-  for (const ph of ['intake', 'scope', 'plan', 'run']) refused(`C4 BATCH JOB ${ph}`, { batch: { id: 'B1', phase: ph } }, new RegExp(`BATCH JOB B1 ${ph} 단계`));
+  for (const ph of ['intake', 'scope', 'plan', 'confirm', 'run']) refused(`C4 BATCH JOB ${ph}`, { batch: { id: 'B1', phase: ph } }, new RegExp(`BATCH JOB B1 ${ph} 단계`));
   { setEnv(undefined); const w = makeWorld({ busy: { batch: { id: 'B1', phase: 'closed' } } }); sw.startWatch(w.paths()); const r = sw.switchTo('SAMWON'); ok(r.ok === true, `C4 BATCH JOB closed 단계 = 허용 ok=${r.ok}`); }
   refused('C5 VMO 반영 중 안', { props: [{ id: 'P1', status: 'applying' }, { id: 'P2', status: 'pending' }] }, /VMO 반영 중 안 1건\(P1\)/);
   refused('C5 에이전트 처리 중', { agent: { current: 'INC9' } }, /VMO 에이전트 처리 중\(INC9\)/);

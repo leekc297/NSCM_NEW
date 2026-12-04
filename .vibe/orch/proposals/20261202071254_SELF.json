@@ -3,7 +3,7 @@
   "at": "2026-12-02T07:12:54+09:00",
   "ms": 1796163174239,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "tools/dbconn n개 도구 사용법에 없는 옵션이면 db 접속과 쓰기 전에 사용법만 출력",
   "title": "tools/DbConn 5개 도구: 사용법에 없는 옵션이면 DB 접속과 쓰기 전에 사용법만 출력",
   "evidence": "입력 key T6|tools/DbConn/export_tobe_meta.py|argv, T6|tools/DbConn/gen_golden_cases.py|argv, T6|tools/DbConn/probe.py|argv, T6|tools/DbConn/run_sql.py|argv. run_sql.py:57 이 '--' 인자를 버려 'x.sql --help', 'x.sql --comit', 'x.sql --define=V_X=1' 이 65행 쓰기 접속과 74행 실행까지 감. CREATE 문은 97행 ROLLBACK 으로 되돌아가지 않음(meta_apply.py:8 'DDL 은 ROLLBACK 불가'). '--help' 만 주면 58행에서 끝남. export_tobe_meta.py: '--help' 가 51행 이름이 되어 52행 접속, 58행 KeyError, 65~66행 _export_log.md 추가. 'proc_meta --bogus' 는 59행 proc_meta.csv 도 다시 씀. gen_golden_cases.py: '--help' 가 64행 화면이 되어 93~94행이 golden_cases.csv 를 다시 씀(prereq.py:306 의 producer_lock 밖). probe.py: '--help' 가 16행 접속 이름이 되어 21~23행 설정 오류, 46~51행 probe_*.md 생성. 같은 폴더 같은 종류 meta_apply.py:44~45: 첫 인자만 검사하므로 'DMF0052 --commit --chek' 는 75행 비교만 하고 끝나는 분기를 지나 84행, 96행에서 커밋 실행. golden.py:744~752 는 반영돼 있어 같은 방식의 예로 씀",
@@ -22,10 +22,167 @@
   "levelWhy": "R281 종류를 다른 도구에 반영. 재발 묶음 없음",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T12:36:30+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T12:37:13+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:33:42), 정의 정합 통과 · 백업 태그 20261203_self1236"
+    },
+    {
+      "at": "2026-12-03T12:37:17+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 12:42:37",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-03T12:49:28+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03 12:49:29",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203124928_SELF"
+    },
+    {
+      "at": "2026-12-03T12:49:29+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 7건. 2026-12-03 12:39~12:42. py_compile 5개 COMPILE_OK. 사본 측정 35건(%TEMP%/t6chk/before.json → after.json): run_sql 'x.sql --bogus' rc0 connect1 execute2 → rc2 connect0 execute0. 'x.sql --help' rc0 connect1 → rc0 connect0. export '--help' rc1 connect1 _export_log 변경 → rc0 connect0 변경 0. gen_golden 'DMF0003  · 변경 27개 파일 · 대상 목록 밖 변경 13개: Doc/PERF_점검/UI/DMF0045/_statements.json, Doc/_doc_style/make_docs.py.style.csv, Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1238.sql, Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1238_일괄.sql, Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1240.sql, Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1240_일괄.sql",
+      "log": ".vibe\\logs\\2026-12-03T12-37-17_20261202071254SELF_claude_orch.log",
+      "sec": 316,
+      "costUsd": 2.1300715999999995,
+      "files": [
+        "Doc/PERF_점검/UI/DMF0045/_statements.json",
+        "Doc/_doc_style/make_docs.py.style.csv",
+        "tools/Analysis/lookup_migrate/lookup_migrate.py",
+        "tools/Analysis/perf_check/perf_check.py",
+        "tools/Analysis/ssp_batch_vt/dedup.py",
+        "tools/Analysis/ssp_it_precheck/apply_all.ps1",
+        "tools/Analysis/ssp_it_precheck/gen_sql_files.py",
+        "tools/DbConn/export_tobe_meta.py",
+        "tools/DbConn/gen_golden_cases.py",
+        "tools/DbConn/meta_apply.py",
+        "tools/DbConn/probe.py",
+        "tools/DbConn/run_sql.py",
+        "tools/Docs/make_docs.py",
+        "tools/Docs/ops_manual.py",
+        "Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1238.sql",
+        "Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1238_일괄.sql",
+        "Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1240.sql",
+        "Doc/PERF_점검/UI/DMF0045/UI_속도점검_DMF0045_20261203_1240_일괄.sql",
+        "tools/Analysis/ssp_it_precheck/_tmp_verify_20261203/apply_pre.ps1",
+        "tools/Analysis/ssp_it_precheck/_tmp_verify_20261203/make.py",
+        "tools/Analysis/ssp_it_precheck/_tmp_verify_20261203/prep.ps1",
+        "tools/Analysis/ssp_it_precheck/_tmp_verify_20261203/scn.json",
+        "tools/Analysis/ssp_it_precheck/_tmp_verify_20261203/vq.json",
+        "tools/Analysis/ssp_it_precheck/_tmp_verify_20261203/wb_a5.xlsx",
+        "tools/Analysis/ssp_it_precheck/_tmp_verify_20261203/wb_b5.xlsx",
+        "tools/Analysis/ssp_it_precheck/_tmp_verify_20261203/wb_b7.xlsx",
+        "tools/Analysis/ssp_it_precheck/_tmp_verify_20261203/wb_x.xlsx"
+      ]
+    }
+  ],
   "self": true,
   "check": "S16",
   "selfKey": "T6|tools/DbConn/run_sql.py|argv",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796268965791,
+  "autoFp": "f2ac4d0565",
+  "applyStartMs": 1796269037388,
+  "aiEndMs": 1796269354032,
+  "verifyJudge": {
+    "at": "2026-12-03T12:42:37+09:00",
+    "verified": true,
+    "text": "실행 통과 7건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261203_self1236",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796269768442,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -m py_compile tools/DbConn/{run_sql,export_tobe_meta,gen_golden_cases,probe,meta_apply}.py → COMPILE_OK. 줄 끝 문자는 파일마다 반영 전과 같은 한 종류(run_sql, gen_golden_cases CRLF / 나머지 LF), 0x08 0건"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "%TEMP%/t6chk/runner.py(케이스마다 새 사본, 가짜 dbconn). 반영 전 'x.sql --bogus' rc=0 connect=1 execute=2(실행 확인), '--comit', '--define=V=1', '--define' 도 같음. 'x.sql --help', '-h' rc=0 connect=1 execute=2. 반영 뒤 'x.sql --help', 'x.sql -h' rc=0 connect=0, '--bogus', '--comit', '--define=V=1', '--define' rc=2 connect=0 execute=0"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "반영 전 export '--help', '-h', '--bogus' rc=1 connect=1, _export_log.md 바뀜, 'proc_meta --bogus' 는 proc_meta.csv 도 다시 씀. gen_golden 'DMF0003 --bogus' 는 golden_cases.csv 바뀜. probe '--bogus' rc=1 probe_*.md 생성, 'tobe --bogus' connect=1. 반영 뒤 3개 도구 모두 --help, -h rc=0, '--bogus' 와 '정상 인자 --bogus' rc=2, connect=0, 새 파일 0, 바뀐 파일 0(_export_log.md, golden_cases.csv 해시 그대로)"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "subprocess.run 은 run_sql 호출만 가짜로 받음. 반영 전 'DMF0052 --commit --chek' rc=0 connect=2 run_sql 호출 2회(PKG --commit, registration --commit), '--help' rc=1. 반영 뒤 'DMF0052 --commit --chek' rc=1 connect=0 호출 0회, '--help', '-h' rc=0. 'DMF0052', '--check', '--commit', '--force-pkg' 와 인자 없음은 rc, 접속 수, 실행 명령, 출력, 산출 파일 전후 같음(SAME)"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "before.json 과 after.json 비교(시각 글자 제외): run_sql 'x.sql', 'x.sql --commit', 'x.sql --define V_X=1 --commit', 인자 없음(rc 1), export 인자 없음, 'proc_meta', gen_golden 'DMF0003', probe 'tobe' 의 rc, 접속, 실행 수, 출력, 새 파일, 바뀐 파일 13건 SAME"
+      },
+      {
+        "n": 6,
+        "result": "pass",
+        "note": "'verify_query.py --selftest' 는 도구에 없는 인자라 반영 전후 같은 사용법 출력에 rc 2. 실제 자체 시험 'verify_query.py selftest' 는 반영 전후 같은 PASS 47줄 + ALL PASS"
+      },
+      {
+        "n": 7,
+        "result": "pass",
+        "note": "toolhealth_scan.py --selftest 반영 전후 ALL PASS(23줄). t6_check: 반영 전 run_sql (57,96), export_tobe_meta (55,69), gen_golden_cases (72,101), probe (16,51), meta_apply None. 반영 뒤 5개 모두 None. 4개 파일이 빠짐. 실제 DB 접속 없음"
+      }
+    ],
+    "changed_files": [
+      "tools/DbConn/run_sql.py",
+      "tools/DbConn/export_tobe_meta.py",
+      "tools/DbConn/gen_golden_cases.py",
+      "tools/DbConn/probe.py",
+      "tools/DbConn/meta_apply.py"
+    ],
+    "verify_result": "2026-12-03 12:39~12:42. py_compile 5개 COMPILE_OK. 사본 측정 35건(%TEMP%/t6chk/before.json → after.json): run_sql 'x.sql --bogus' rc0 connect1 execute2 → rc2 connect0 execute0. 'x.sql --help' rc0 connect1 → rc0 connect0. export '--help' rc1 connect1 _export_log 변경 → rc0 connect0 변경 0. gen_golden 'DMF0003 --bogus' golden_cases.csv 변경 → rc2 변경 0. probe '--bogus' rc1 probe_T.md 생성 → rc2 생성 0. meta_apply 'DMF0052 --commit --chek' rc0 run_sql 2회 → rc1 0회. 정상 인자 13건 SAME. toolhealth_scan --selftest ALL PASS → ALL PASS, t6_check 걸림 4건 → 0건. verify_query selftest ALL PASS → ALL PASS",
+    "note": "run_sql: --define 값은 공백 다음 인자만 받고, '--define=값' 이나 값 없는 --define 은 오류 2. 반영 전에는 '--define V_X=1 x.sql' 순서면 경로가 'V_X=1' 이 되었는데, 이제 옵션 값과 경로를 나눠 읽어 경로가 x.sql. 뒤 값이 '-' 로 시작하면 값 없음으로 봄(저장소 호출에서 해당 0건 확인). 호출 인자 재검색: tools(steps.json S2.probe, S2.export, S4.goldgen, S5.regrun, S5.regcommit, S5.revert, S5.revertcommit, harness_pkg.cmd, pkg_gate.py, pipeline.js), Doc(PIPELINE.md 의 run_sql --commit), .claude(0건). 허용 목록 밖 옵션 0건. _artifacts 는 Grep 20초 제한으로 미확인. 검증 명령 6의 '--selftest' 는 verify_query.py 에 없는 형식이라 'selftest' 하위 명령으로 판정. 전체 시험(run_all.js)은 지시대로 실행하지 않음. 백업은 만들지 않음(반영 전 사본은 측정용으로 %TEMP%/t6chk/before_src 에 둠).",
+    "followups": [
+      {
+        "title": "개선안 verify 문구의 verify_query 자체 시험 명령 형식 정정",
+        "evidence": "verify_query.py 사용법 마지막 줄 'python -u verify_query.py selftest'. '--selftest' 로 실행하면 사용법 출력 후 rc 2(12:41 실측)",
+        "targets": [
+          "tools/VibeManager/orch-selfcheck.js 또는 개선안 생성 문구(어느 쪽이 '--selftest' 를 적는지 미확인)"
+        ],
+        "before_after": "전: verify 문구에 'verify_query.py --selftest'(rc 2, 시험 안 돎). 후: 'verify_query.py selftest'",
+        "verify": "python tools/Analysis/verify_query/verify_query.py selftest → 지금 ALL PASS. 문구를 만드는 위치는 반영 전 미측정",
+        "rollback": "문구를 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202071254_SELF"
 }

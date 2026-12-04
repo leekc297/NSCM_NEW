@@ -1,7 +1,7 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 // AS-IS 잠금 규칙 정규형(facts_lockrules.py v2 · edit_expect.csv '*_cond' = 'RULES:[{g, lock, ref}]') 평가기 — 2026-10-30 SCP0111 D1 UNKNOWN 계기
-//   원자: GROUP=="X" · DIV=="X" · COL(NAME)=="X" · COL(NAME)[a:b]!="X" · COL(SELF)=="" · TRUE/FALSE · RAW(...)(평가 불가)
+//   원자: GROUP=="X" · DIV=="X" · COL(NAME)=="X" · COL(NAME)[a:b]!="X" · COL(SELF)=="" · TRUE/FALSE · RAW(...)(평가 불가) · NUM(SELF:접두:자릿수)<NUM(출처:자릿수)(기간 비교)
 //   연산: && · || · !( ) · ( )
 //   규칙 목록은 AS-IS 원문 순서대로 적용한 마지막 상태가 정답(기본 = 편집 가능). 한 규칙이라도 RAW 를 평가해야 결론이 갈리면 '평가 불가'.
 //   화면 리터럴 없음 — GROUP 은 계정 속성(plan.json accounts: admin·groups·tobeGroups), DIV 는 조회 요청의 divisionId, COL 은 그 행의 dataItem.
@@ -91,11 +91,42 @@ function evalAtom(a: string, ctx: CondCtx): boolean {
     return ms8[1] < weekMonday(a, ctx);
   }
   // 2026-12-01 T765 MONTH(SELF)<MONTH(WEEKMON) = M_ 월 칸 이름의 yyyyMM < 이번 주 월요일의 yyyyMM(DMF0003_MktFcst.cs:1066 sYYYYMMDD.Substring(0, 6) > M_ 칸).
-  //   칸 이름이 'M_숫자 6자리'(dbo.DMF0003_GET_SPREAD_TITLE.sql:212, 327)일 때만 평가. DMF0020 M_20261001 처럼 자릿수가 다르면 평가 불가
+  //   칸 이름이 'M_숫자 6자리'(dbo.DMF0003_GET_SPREAD_TITLE.sql:212, 327)일 때 평가.
+  //   VMO 20261203051830_SELF: 'M_숫자 8자리'(DMF0020 M_20261001)는 AS-IS 6자리 년월 정수 > 8자리 정수가 항상 거짓(DMF0020_SalesFuturePrice.cs:1000)이라 false. 그 밖 자릿수는 평가 불가
   if (a === 'MONTH(SELF)<MONTH(WEEKMON)') {
+    if (/^M_\d{8}$/.test(ctx.self || '')) return false;
     const ms6 = /^M_(\d{6})$/.exec(ctx.self || '');
     if (!ms6) throw new Unknown(`${a} — 칸 이름 '${ctx.self}' 이 M_ 숫자 6자리가 아님`);
     return ms6[1] < weekMonday(a, ctx).slice(0, 6);
+  }
+  // VMO 20261201181728_SELF_2 NUM(SELF[a:b]:접두:자릿수)op NUM(출처[a:b]:자릿수) = 기간 칸 이름의 숫자 ↔ 출처 숫자 크기 비교(facts_lockrules.py period_atom).
+  //   AS-IS int.Parse·Convert.ToInt32 정수 비교, GetDateFromYYYYMMDD 날짜 비교(yyyyMMdd 8자리)와 같음(DMF0020 EditButton:978 · DMF0042_BizPlan.cs:675~678 · SSP0060 EditButton:2778).
+  //   출처 WEEKMON = 이번 주 월요일 yyyyMMdd · YEAR = 오늘의 해 · SRCH(키) = 조회 요청 값 · COL(X) = 그 행 X 칸 값.
+  //   칸 이름 접두가 원자와 다르거나, 자른 값의 자릿수가 원자와 다르거나, 값이 숫자가 아니면 평가 불가
+  const mnum = /^NUM\(SELF(?:\[(\d+):(\d*)\])?:([A-Za-z0-9]*_?):(\d+)\)(<=|>=|<|>)NUM\((WEEKMON|YEAR|SRCH\((\w+)\)|COL\((\w+)\))(?:\[(\d+):(\d*)\])?:(\d+)\)$/.exec(a);
+  if (mnum) {
+    const cut = (v: string, s?: string, e?: string) => (s === undefined ? v : v.slice(Number(s), e ? Number(e) : undefined));
+    const name = ctx.self || '';
+    if (mnum[3] && !name.startsWith(mnum[3])) throw new Unknown(`${a} — 칸 이름 '${name}' 접두가 '${mnum[3]}' 아님`);
+    const lv = mnum[1] !== undefined ? cut(name, mnum[1], mnum[2]) : name.slice(mnum[3].length);
+    if (!new RegExp(`^\\d{${mnum[4]}}$`).test(lv)) throw new Unknown(`${a} — 칸 이름 '${name}' 의 값 '${lv}' 이 숫자 ${mnum[4]}자리가 아님`);
+    let src: string;
+    if (mnum[6] === 'WEEKMON') src = weekMonday(a, ctx);
+    else if (mnum[6] === 'YEAR') {
+      const d = new Date(); const td = ctx.today ?? `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+      if (!/^\d{8}$/.test(td)) throw new Unknown(`${a} — 오늘 값 '${ctx.today}' 이 8자리 숫자가 아님`);
+      src = td.slice(0, 4);
+    }
+    else if (mnum[7] !== undefined) {
+      if (!ctx.search) throw new Unknown(`${a} — 조회 요청 문맥 없음`);
+      const key = Object.keys(ctx.search).find(k => nrm(k) === nrm(mnum[7]));
+      if (key === undefined) throw new Unknown(`${a} — 조회 요청에 '${mnum[7]}' 키 없음`);
+      src = String(ctx.search[key] ?? '');
+    } else { const v = ctx.col(mnum[8]); if (v == null) throw new Unknown(`COL(${mnum[8]}) 없음`); src = v; }
+    const rv = cut(src, mnum[9], mnum[10]);
+    if (!new RegExp(`^\\d{${mnum[11]}}$`).test(rv)) throw new Unknown(`${a} — 출처 값 '${rv}' 이 숫자 ${mnum[11]}자리가 아님`);
+    const l = Number(lv), r = Number(rv);
+    return mnum[5] === '<' ? l < r : mnum[5] === '<=' ? l <= r : mnum[5] === '>' ? l > r : l >= r;
   }
   // SHEET=="이름" = AS-IS 다중 시트 컨트롤의 활성 시트 조건 — 지금 재는 시트를 알 때만 평가(공백·기호 무시 비교)
   const msh = /^SHEET\s*(==|!=)\s*"([^"]*)"$/.exec(a);

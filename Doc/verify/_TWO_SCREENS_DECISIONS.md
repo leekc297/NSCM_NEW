@@ -14,45 +14,45 @@
 
 | 6 | 11-16 10:4x | 잠금 사실 규칙 변경(facts_lockrules.py): 조회 결과 바인딩 블록의 컬럼 범위 잠금 + EditButton 해제 없음 = 기존행 잠금 | 적용(전 화면 공용 규칙) | SSP0020 cs:294·307 · D1 허위 FAIL 8행 | facts_lockrules.py.bak_20261116_searchlock | 미확인. 영향 실측: 27화면 중 SSP0003 54컬럼이 편집 가능 → 잠금으로 바뀜(CHK 제외 전). SSP0003 은 사실 파일을 종전 값으로 되돌려 둠. 그 화면 처리 때 원문 확인 필요 |
 | 7 | 11-16 11:1x | 실행으로 재지 못한 행의 처리 방식 | 정적 판정 기록(Doc/verify/<ID>/static_verdicts.csv)을 판정기가 반영. 한 행씩 AS-IS·TO-BE 원문을 대조해 근거(파일:행)를 적은 것만 반영하고 '[정적 판정]'으로 표시 | 사용자 지시 '정적으로 가능한 부분은 정적으로' | static_verdicts.csv 삭제 후 재판정 | 미확인. 완료 후 정적 판정 전체 목록을 보여 드리고 확인받음 |
-| 8 | 11-16 11:0x | AS-IS 실구동 건수 ↔ TO-BE 건수 대조에서 조회 SP 인자가 세션·언어뿐인 경우 | 판정 제외(해당없음 + 근거). 로그인 계정이 달라 같은 조건이 아님 | SSP0020 'TO-BE 에 데이터가 없음' 허위 FAIL | asis_live_rows.py 해당 구간 삭제 | 미확인. 11-13 지시(소량 차이 판정필요 · 큰 차이 조치 필요)는 그 밖의 화면에 그대로 적용 |
-| 9 | 11-16 14:3x | SSP0020 조회영역의 All 체크박스 | AS-IS 는 Division 목록 옆에 All 체크박스가 따로 있음. TO-BE 는 Division 선택 칸 안의 전체 선택 항목으로 대신함. 같은 기능으로 보고 PASS(정적 판정 + 실행 측정) | AS-IS cs:924~940 · TO-BE DelegateForm.tsx allOption · 시나리오 F08·F09 | static_verdicts.csv 의 T-08875613 행 삭제 | 미확인 |
-| 10 | 11-16 12:5x | SSP0020 해제 프로시저의 '위임받은 쪽 해제' 분기 | AS-IS SP 에는 있고 TO-BE PROC 에는 없음. 양쪽 화면 모두 그 경로의 버튼이 숨겨져 있어 화면 동작은 같다고 보고 대상 없음 처리 | AS-IS dbo.SSP0020_SAVE_UNSET.sql:97~123 · cs:240~243 · TO-BE Delegate.tsx:334·412 | static_verdicts.csv 의 EG-9fd40fb0 행 삭제 | 미확인 |
-| 11 | 11-16 | 권한 없는 계정이 주소를 직접 입력하면 SSP0020 화면이 열림(EG-f6eeda7b) | 미판정으로 남김(공통 접근 제어 · 기존 기록에 'FAIL 승격 여부는 사용자 결정') | 실측 authorized=true | - | 미확인. 오류로 볼지 결정 필요 → 11-16 23:5x 결정 35 로 대체(FAIL 판정) |
-| 12 | 11-16 | 스냅샷 6건(조회조건·버튼·머리글 2·화면 캡처 2) | 승인 대기로 남김 | snap_approve.py 승인은 사용자 절차 | - | 미확인. 캡처를 보고 승인 필요 → 11-16 23:5x 결정 34 로 대체(5건 승격·헤더 2건 FAIL) |
+| 8 | 11-16 11:0x | AS-IS 실구동 건수 ↔ TO-BE 건수 대조에서 조회 SP 인자가 세션, 언어뿐일 때 | 판정 제외(해당없음 + 근거). 로그인 계정이 달라 같은 조건이 아님 | SSP0020 'TO-BE 에 데이터가 없음' 허위 FAIL | asis_live_rows.py 해당 구간 삭제 | 미확인. 11-13 지시(소량 차이 판정필요 · 큰 차이 조치 필요)는 그 밖의 화면에 그대로 적용 |
+| 9 | 11-16 14:3x | SSP0020 조회영역의 All 체크박스 | AS-IS 는 Division 목록 옆에 All 체크박스가 따로 있음. TO-BE 는 Division 선택 칸 안의 전체 선택 항목으로 대신함. 같은 기능으로 보고 PASS(정적 판정 + 실행 측정) | AS-IS cs:924~940, TO-BE DelegateForm.tsx allOption, 시나리오 F08·F09 | static_verdicts.csv 의 T-08875613 행 삭제 | 미확인 |
+| 10 | 11-16 12:5x | SSP0020 해제 프로시저의 '위임받은 쪽 해제' 분기 | AS-IS SP 에는 있고 TO-BE PROC 에는 없음. 양쪽 화면에서 그 경로의 버튼이 숨겨져 있어 화면 동작은 같다고 보고 대상 없음 처리 | AS-IS dbo.SSP0020_SAVE_UNSET.sql:97~123, cs:240~243, TO-BE Delegate.tsx:334·412 | static_verdicts.csv 의 EG-9fd40fb0 행 삭제 | 미확인 |
+| 11 | 11-16 | 권한 없는 계정이 주소를 직접 입력하면 SSP0020 화면이 열림(EG-f6eeda7b) | 미판정으로 남김(공통 접근 제어 · 기존 기록에 'FAIL 승격 여부는 사용자 결정') | 실측 authorized=true | - | 미확인. 오류로 볼지 결정 필요. 11-16 23:5x 결정 35 로 대체(FAIL 판정) |
+| 12 | 11-16 | 스냅샷 6건(조회조건·버튼·머리글 2·화면 캡처 2) | 승인 대기로 남김 | snap_approve.py 승인은 사용자 절차 | - | 미확인. 캡처를 보고 승인 필요. 11-16 23:5x 결정 34 로 대체(5건 승격·헤더 2건 FAIL) |
 | 13 | 11-16 13:1x | 사용자 찾기 팝업의 필터 적용 조작(EG-153fcc99) | 미검증으로 남김. 첫 컬럼 필터 창은 열리고 두 번째 컬럼은 잡히지 않음 | 진단 실측 | - | 원인 미확인 → 11-16 22:5x 원인 확정: 검사기 결함(필터 목록에 전체 선택 칸이 없어 첫 값을 전체 선택으로 오인 · 적용 직전 1,592/1,592 선택). popupprobe.ts 수정 뒤 PASS(8,612→1→8,612행) · 건수 표시는 NA |
 | 14 | 11-16 16:4x | SCP0104 SOP 탭에서 새로 추가한 행의 편집 범위 | AS-IS 는 새 행도 SOP 일자·Active 두 칸만 편집 가능. TO-BE 는 컬럼 설정(메타)에서 '신규 행만 편집'으로 지정한 칸(Div·Plant·Building·Line·Operation·Line Type 등)도 새 행에서 편집 가능. TO-BE 기준으로 판정 | AS-IS SCP0104_CAPA_Line_Assign.cs:4042~4057 · TO-BE capaLineAssign.editLock.ts isSopCellEditable 주석 '사용자 결정 2026-10-28 메타 정본' | Doc/verify/SCP0104/edit_expect_manual.csv 의 SOP 시트 new_row 값을 N 으로 | 미확인. 10-28 결정이 이 범위까지 포함하는지 확인 필요 |
 | 15 | 11-16 16:4x | SCP0104 선택 팝업 2종(CAPA Line 찾기 · SOP 모델 찾기) 안 그리드의 '새 행' 검사 | 대상 없음 처리. 팝업 버튼은 Search·OK·Close 뿐이라 새 행이 생기지 않음. 기존 행은 체크 칸만 편집 가능으로 기대 | AS-IS SCP0104_CAPA_Line.cs:799~808 · SCP0104_CAPA_Line_Assign_Model.cs:1057~1066 | edit_expect_manual.csv 의 LINE·SOP_MODEL 행 삭제 | 미확인 |
-| 16 | 11-16 16:4x | SCP0104 그리드 편집 기대값 | 자동 해석이 '해석 못 한 잠금'으로 남긴 칸을 AS-IS 잠금 원문을 읽어 139행 수기 사실로 채움(Line Assign: 기존 행 잠금 · 새 행 편집 · Lane 수량과 Active 는 상시 편집 / 전극 새 행 Nickname 잠금) | SCP0104_CAPA_Line_Assign.cs:3949~4060 · 5419~5422 | edit_expect_manual.csv 삭제 · ledger.py.bak_20261116_eemanual | 미확인 |
+| 16 | 11-16 16:4x | SCP0104 그리드 편집 기대값 | 자동 해석이 '해석 못 한 잠금'으로 남긴 칸을 AS-IS 잠금 원문을 읽어 139행 수기 사실로 채움(Line Assign: 기존 행 잠금, 새 행 편집, Lane 수량과 Active 는 상시 편집 / 전극 새 행 Nickname 잠금) | SCP0104_CAPA_Line_Assign.cs:3949~4060, 5419~5422 | edit_expect_manual.csv 삭제, ledger.py.bak_20261116_eemanual | 미확인 |
 | 17 | 11-16 16:4x | SCP0104 SOP 탭 검사용 조회 조건 | Division 81_HG 로 조회(SOP 데이터가 81_HG 42행 · 81_ST 22행에만 있음). 새 행 검사는 팝업 안에서 Division 81 후보를 골라 추가(81_HG 후보 27행은 화면 27행과 같아 중복 제외됨) | TO-BE DB 조회 11-16 · 화면 실측 16:5x | sheet_nav.json | 미확인 |
-| 18 | 11-16 16:4x | SCP0104 Line Assign 그리드 셀 더블클릭 | 양쪽 모두 더블클릭하면 CAPA Line 찾기 팝업이 열림(Nickname·Model 칸 제외). 검사기는 편집할 때 팝업을 닫고 F2 로 편집 | AS-IS spdAssign_CellDoubleClick · TO-BE CapaLineAssign.tsx:597~604 | nscm.ts.bak_20261116_scp0104p1 | 미확인 |
-| 19 | 11-16 18:1x | SCP0104 저장 시험이 남긴 수정자·수정일시 | 되돌리지 않고 둠. 전극 라인 1개(Div 81 · DMY_3801 · APCAN2364C)의 기간 행 29건과 모델 행 1건에 수정자 minyonglee1, 수정일시 11-16 17:19~17:24 가 남음. 수량·우선순위·Active 값은 시험 전과 같음(저장 직전 기록·09-27 백업·9월 마감본과 대조). 자동 복원은 DB 과거 시점 조회 한계(15분)로 실패 | restore_touched 로그 · DB 조회 18:1x | 09-27 백업 표의 수정자·수정일시로 덮어쓰기(그 뒤 변경 여부는 알 수 없음) | 미확인. 수정자·수정일시를 09-27 백업 값으로 되돌릴지 결정 필요 · 추가(11-17 04:5x 대조): 2행 동시 저장 시험이 다른 행(r240)도 저장해 수정자·수정일시만 바뀐 행이 배정 87·모델 3 으로 늘어남. 값 변경 0 · 새 행 0 · 사라진 행 0(보관본 18:38:34 대조) |
-| 20 | 11-16 19:0x | SCP0104 대응표(__asis-mapping__.md) 요약 행 3건(콤보 D01~D10 · 그리드 G01~G48 · 버튼 가드 B01~B38) | 대상 없음 처리. 대응표에 ID 별 열거가 없음(D 8개 · G 45개 미열거 · B 는 범위 표기와 건수 불일치). 기능 판정은 검사기가 AS-IS 원문에서 직접 뽑은 컬럼·진입점 행이 가짐 | 조사 결과 Doc/verify/SCP0104/_static_out_doc.csv | static_verdicts.csv 해당 3행 삭제 | 미확인. 대응표 문서를 ID 단위로 보완할지 결정 필요(기능 오류는 아님) |
+| 18 | 11-16 16:4x | SCP0104 Line Assign 그리드 셀 더블클릭 | 양쪽 화면에서 더블클릭하면 CAPA Line 찾기 팝업이 열림(Nickname·Model 칸 제외). 검사기는 편집할 때 팝업을 닫고 F2 로 편집 | AS-IS spdAssign_CellDoubleClick · TO-BE CapaLineAssign.tsx:597~604 | nscm.ts.bak_20261116_scp0104p1 | 미확인 |
+| 19 | 11-16 18:1x | SCP0104 저장 시험이 남긴 수정자·수정일시 | 되돌리지 않고 둠. 전극 라인 1개(Div 81, DMY_3801, APCAN2364C)의 기간 행 29건과 모델 행 1건에 수정자 minyonglee1, 수정일시 11-16 17:19~17:24 가 남음. 수량·우선순위·Active 값은 시험 전과 같음(저장 직전 기록·09-27 백업·9월 마감본과 대조). 자동 복원은 DB 과거 시점 조회 한계(15분)로 실패 | restore_touched 로그 · DB 조회 18:1x | 09-27 백업 표의 수정자·수정일시로 덮어쓰기(그 뒤 변경 여부는 알 수 없음) | 미확인. 수정자·수정일시를 09-27 백업 값으로 되돌릴지 결정 필요 · 추가(11-17 04:5x 대조): 2행 동시 저장 시험이 다른 행(r240)도 저장해 수정자·수정일시만 바뀐 행이 배정 87·모델 3 으로 늘어남. 값 변경 0, 새 행 0, 사라진 행 0(보관본 18:38:34 대조) |
+| 20 | 11-16 19:0x | SCP0104 대응표(__asis-mapping__.md) 요약 행 3건(콤보 D01~D10, 그리드 G01~G48, 버튼 가드 B01~B38) | 대상 없음 처리. 대응표에 ID 별 열거가 없음(D 8개, G 45개 미열거, B 는 범위 표기와 건수 불일치). 기능 판정은 검사기가 AS-IS 원문에서 직접 뽑은 컬럼·진입점 행이 가짐 | 조사 결과 Doc/verify/SCP0104/_static_out_doc.csv | static_verdicts.csv 해당 3행 삭제 | 미확인. 대응표 문서를 ID 단위로 보완할지 결정 필요(기능 오류는 아님) |
 | 21 | 11-16 19:0x | SCP0104 사용자별 컬럼 숨김의 조회·편집 상태별 폭 처리(대응표 6-14) | 미판정으로 남김. AS-IS 는 사용자가 숨긴 컬럼을 조회 상태에서 폭 0 으로 접고 편집 상태에서 다시 펼침(AS-IS DB 에 해당 설정 6행 · 사용자 2명). TO-BE 는 조회·편집 상태 구분이 없고 해당 설정 값이 비어 있어 동작하지 않음 | AS-IS SCM_MST_TITLESET_USER ATTRIBUTE3 · 대응표 6-14 '사용자 결정 대기' | - | 미확인. TO-BE 에서 이 동작을 구현 대상으로 볼지 결정 필요 |
 | 22 | 11-16 19:0x | SCP0104 SOP 그리드 컬럼 순서 메타(대응표 6-7) | 미판정으로 남김. AS-IS 정렬 번호는 Line Type 150 · SOP 일자 190, TO-BE 는 둘 다 200 으로 같음 | TO-BE·AS-IS SCM_MST_SHEET_COLUMNS 조회 11-16 | - | 미확인. 화면 표시 순서 실측(헤더 스냅샷) 뒤 판정 |
-| 23 | 11-16 19:2x | SCP0104 CAPA Line 찾기 팝업·SOP 모델 찾기 팝업을 열 때 메인 화면 조회조건 전달 | 오류 후보로 판정(3행). AS-IS 는 메인 화면에서 고른 Site·Plant·Building·Line(SOP 모델은 Operation·Line Type 포함)을 팝업 조건에 채우고 자동 조회. TO-BE 는 Division(SOP 모델은 버전 포함)만 넘기고 나머지는 전체로 시작 | AS-IS SCP0104_CAPA_Line_Assign.cs:5892~5975 · SCP0104_CAPA_Line.cs:405~437 · TO-BE CapaLineAssign.tsx:875~897 · CapaLineModal.tsx:123~126 | static_verdicts.csv 의 V-73037cda·V-e38e474a·T-79cc3699 를 PASS 로 | 미확인. 공용 검색 팝업 규칙(CR-096: 팝업이 받는 인자만 연동)을 이 화면 전용 팝업에도 적용하면 오류 아님. 적용 여부 결정 필요 |
+| 23 | 11-16 19:2x | SCP0104 CAPA Line 찾기 팝업·SOP 모델 찾기 팝업을 열 때 메인 화면 조회조건 전달 | 오류 후보로 판정(3행). AS-IS 는 메인 화면에서 고른 Site·Plant·Building·Line(SOP 모델은 Operation·Line Type 포함)을 팝업 조건에 채우고 자동 조회. TO-BE 는 Division(SOP 모델은 버전 포함)만 넘기고 나머지는 전체로 시작 | AS-IS SCP0104_CAPA_Line_Assign.cs:5892~5975, SCP0104_CAPA_Line.cs:405~437, TO-BE CapaLineAssign.tsx:875~897, CapaLineModal.tsx:123~126 | static_verdicts.csv 의 V-73037cda·V-e38e474a·T-79cc3699 를 PASS 로 | 미확인. 공용 검색 팝업 규칙(CR-096: 팝업이 받는 인자만 연동)을 이 화면 전용 팝업에도 적용하면 오류 아님. 적용 여부 결정 필요 |
 | 24 | 11-16 19:2x | SCP0104 컬럼 설정 팝업의 버튼 구성(2행) | 미판정으로 남김. AS-IS 버튼은 Default·OK·Cancel, TO-BE 공용 컬럼 설정 팝업은 Default·Save 이고 닫기는 제목 줄 아이콘 | AS-IS SCM002_CAPAColumnPopup.designer.cs:256~267 · TO-BE ColumnLayoutModal.tsx:526·552~568 | - | 미확인. 공용 컬럼 설정 팝업의 버튼 구성을 TO-BE 표준으로 볼지 결정 필요(전 화면 공통) |
 
 > 정정(18:26 · date 실측): 19~24번 일시 칸의 시각은 실측값이 아님. 19~24번은 11-16 18:01(SCP0104 2회차 종료)~18:26 사이에 적음.
 
-| 25 | 11-16 21:42 | SCP0104 배정 시트 저장에서 바뀐 행이 0건일 때 TO-BE 만 ORA-01840 으로 저장 실패 | 오류 후보로 판정(F1 V-24aa4bc5 · F2 V-ea2314b3 FAIL 유지). TO-BE 저장 SP 가 끝에서 검사 SP P_SCP0106_CHK_LOSS_ASGN_ELTR 를 조건 없이 부르고, 검사 SP 는 바뀐 행 표가 비면 버전 값이 NULL 인 채 TO_DATE(V_VERSION || '01') 을 실행함. Oracle 은 NULL || '01' = '01' 이라 ORA-01840. AS-IS 는 같은 자리에서 NULL + '01' = NULL 이라 오류 없이 지나감. ASSEMBLY 쪽 P_SCP0106_CHK_LOSS_ASGN_ASM:1796 도 같은 식 | TO-BE PKG_SCP0104 본문 9176(호출) · 3113~3120 · 1796~1797(사내 DB all_source 11-16 21:3x 조회) · AS-IS SCP0104_SAVE_CAPA_LINE_ASSIGN_ELTR:1748 · SCP0106_CHECK_CAPA_LOSS_PLAN_BY_ASSIGN_ELTR:364~365, 1558~1559 · BE 로그 ORA-01840 6회(17:14·17:24·18:57·19:07·20:45·20:57, 월 값이 전부 빈 저장 요청) | 보완 단계에서 PKG_SCP0104 검사 SP 2개에 V_VERSION 이 NULL 이면 날짜 계산을 건너뛰는 처리 추가 | 미확인. AS-IS 화면 실행으로 같은 입력 저장 성공 여부는 미실측(원문 대조만) · 정정(11-17 04:5x): '바뀐 행 0건이면 V_VERSION NULL' 은 원문을 읽고 세운 추정이고 확정 아님. 같은 ORA-01840 이 Lane Number 빈 값 저장(04:51:08 · 바뀐 행 있음)에서도 남 — 결정 37·40 과 같은 오류로 묶어 원인 위치 미확인으로 둠 |
+| 25 | 11-16 21:42 | SCP0104 배정 시트 저장에서 바뀐 행이 0건일 때 TO-BE 만 ORA-01840 으로 저장 실패 | 오류 후보로 판정(F1 V-24aa4bc5 · F2 V-ea2314b3 FAIL 유지). TO-BE 저장 SP 가 끝에서 검사 SP P_SCP0106_CHK_LOSS_ASGN_ELTR 를 조건 없이 부르고, 검사 SP 는 바뀐 행 표가 비면 버전 값이 NULL 인 채 TO_DATE(V_VERSION || '01') 을 실행함. Oracle 은 NULL || '01' = '01' 이라 ORA-01840. AS-IS 는 같은 자리에서 NULL + '01' = NULL 이라 오류 없이 지나감. ASSEMBLY 쪽 P_SCP0106_CHK_LOSS_ASGN_ASM:1796 도 같은 식 | TO-BE PKG_SCP0104 본문 9176(호출) · 3113~3120 · 1796~1797(사내 DB all_source 11-16 21:3x 조회) · AS-IS SCP0104_SAVE_CAPA_LINE_ASSIGN_ELTR:1748 · SCP0106_CHECK_CAPA_LOSS_PLAN_BY_ASSIGN_ELTR:364~365, 1558~1559 · BE 로그 ORA-01840 6회(17:14·17:24·18:57·19:07·20:45·20:57, 월 값이 전부 빈 저장 요청) | 보완 단계에서 PKG_SCP0104 검사 SP 2개에 V_VERSION 이 NULL 이면 날짜 계산을 건너뛰는 처리 추가 | 미확인. AS-IS 화면 실행으로 같은 입력 저장 성공 여부는 미실측(원문 대조만) · 정정(11-17 04:5x): '바뀐 행 0건이면 V_VERSION NULL' 은 원문을 읽고 세운 추정이고 확정 아님. 같은 ORA-01840 이 Lane Number 빈 값 저장(04:51:08 · 바뀐 행 있음)에서도 남. 결정 37·40 과 같은 오류로 묶어 원인 위치 미확인으로 둠 |
 
-> 11-16 21:41 저장 시험 흔적 대조(보관본 18:38:34 ↔ 현재): 8개 표 새 행 0 · 사라진 행 0 · 값 변경 0 · 수정일시·수정자만 바뀐 행 30(ELTR_LINE_ASSIGN 29 · ELTR_LINE_MDL 1).
-| 26 | 11-16 22:3x | SCP0104 저장 전 키 칸 공란 차단 문구에 라벨 대신 컬럼 ID 표시 | 미판정으로 남김. TO-BE 화면 자체 검증(findDroppedRowKey)이 '[COMPANY_ID] 값은 필수 입력 항목입니다.' 처럼 컬럼 ID 를 넣음. 공용 필수 검증(useSaveWithValidation:89)은 라벨을 넣음. AS-IS 에는 이 검증이 없고 저장 SP 가 키 공란 행을 오류 없이 버림 | TO-BE CapaLineAssign.tsx:545~553 · useCapaLineAssignValidation.ts:24~33 · 신규행 시험 로그 11-16 21:50~22:26 | 보완 단계에서 문구에 컬럼 라벨(colLblNm) 사용 | 미확인. TO-BE 가 추가한 검증이라 AS-IS 대조 기준 없음. 문구 표기를 결함으로 볼지 결정 필요 |
-| 27 | 11-16 22:4x | SCP0104 상위 메뉴 'Capa Plan' 권한이 ADMIN 그룹에만 있어 다른 그룹은 메뉴 트리에 SCP0104 가 안 보임 | 오류 후보로 판정(EG382 FAIL 유지). TO-BE SCM_ADM_USER_GR_MNU_MPG_M 에 'Capa Plan' 행은 ADMIN 1개. SCP0104 자체 권한은 8개 그룹(ADMIN, CAPA Planner, FP Planner, FP Viewer, SCM PI Admin, SCM Viewer, SCP Planner, SCP Tester)에 있음. 같은 Supply 아래 다른 폴더(Supply_Plan 등)는 그룹 13~15개에 권한이 있음. AS-IS TB_FX_GroupMenuAuth 는 폴더 행 없이 화면 행만으로 트리를 보여 줌. 'Capa Plan' 아래 화면 6개(SCP0104~0108, SCP0114) 모두 해당 | 사내 DB 11-16 22:4x 조회 · eg/auth/e2e.json EG382 8건(ADMIN 만 PASS) | 보완 단계에서 'Capa Plan' 폴더 권한을 SCP0104 권한 보유 그룹에 추가(메타 데이터) | 미확인. 폴더 권한 등록 기준(하위 화면 권한 그룹 합집합)을 정할 필요 |
-| 28 | 11-16 22:4x | SCP0104 CAPA Planner 그룹에 EDIT 버튼 권한 행이 없음 | 오류 후보로 판정(측정 계정 없음, 정적 대조). AS-IS TB_FX_GroupMenuAuth CAPA Planner = C·R·U·D 모두 True. TO-BE SCM_ADM_USER_GR_MNU_BTN_MPG_M CAPA Planner = INSERT·SAVE·DELETE·SEARCH Y, EDIT 행 없음. TO-BE 화면은 canEdit = hasButton('EDIT') 이고 Insert 도 canEdit 조건이라 이 그룹은 편집·Insert 불가 | TO-BE CapaLineAssign.tsx:124·571 · 사내 DB 11-16 22:4x 조회 | 보완 단계에서 CAPA Planner EDIT 권한 행 추가(시트 ASSEMBLY·ELTR·SOP_ASSEMBLY·SOP_ELTR) | 미확인. 화면 실측은 CAPA Planner 계정이 명부에 없어 미실행 |
-| 29 | 11-16 23:3x | SCP0104 Line Type 후보 정렬 기준이 콤보 SQL 반환 순서에 기댐 | 현재 결과는 AS-IS 와 같아 PASS(V-1d6aa69b). 같은 코드가 순번 2개(예 Div 81 Anode 115001·117401)인데 TO-BE 는 처음 나온 행의 순번을 씀. 콤보 OperationElectrodeType_SCP_ALL 에 ORDER BY 없음 | TO-BE useCapaLineCascade.ts:262~272 · combo_sql.csv · AS-IS cs:1726~1728 | 보완 단계에서 콤보 SQL 에 ORDER BY DISPLAY_SEQ 추가하거나 코드별 최소 순번 사용 | 미확인. 결과가 같은 지금 보완할지 결정 필요 |
+> 11-16 21:41 저장 시험 흔적 대조(보관본 18:38:34 ↔ 현재): 8개 표 새 행 0, 사라진 행 0, 값 변경 0, 수정일시·수정자만 바뀐 행 30(ELTR_LINE_ASSIGN 29 · ELTR_LINE_MDL 1).
+| 26 | 11-16 22:3x | SCP0104 저장 전 키 칸 공란 차단 문구에 라벨 대신 컬럼 ID 표시 | 미판정으로 남김. TO-BE 화면 자체 검증(findDroppedRowKey)이 '[COMPANY_ID] 값은 필수 입력 항목입니다.' 처럼 컬럼 ID 를 넣음. 공용 필수 검증(useSaveWithValidation:89)은 라벨을 넣음. AS-IS 에는 이 검증이 없고 저장 SP 가 키 공란 행을 오류 없이 버림 | TO-BE CapaLineAssign.tsx:545~553, useCapaLineAssignValidation.ts:24~33, 신규행 시험 로그 11-16 21:50~22:26 | 보완 단계에서 문구에 컬럼 라벨(colLblNm) 사용 | 미확인. TO-BE 가 추가한 검증이라 AS-IS 대조 기준 없음. 문구 표기를 결함으로 볼지 결정 필요 |
+| 27 | 11-16 22:4x | SCP0104 상위 메뉴 'Capa Plan' 권한이 ADMIN 그룹에만 있어 다른 그룹은 메뉴 트리에 SCP0104 가 안 보임 | 오류 후보로 판정(EG382 FAIL 유지). TO-BE SCM_ADM_USER_GR_MNU_MPG_M 에 'Capa Plan' 행은 ADMIN 1개. SCP0104 자체 권한은 8개 그룹(ADMIN, CAPA Planner, FP Planner, FP Viewer, SCM PI Admin, SCM Viewer, SCP Planner, SCP Tester)에 있음. 같은 Supply 아래 다른 폴더(Supply_Plan 등)는 그룹 13~15개에 권한이 있음. AS-IS TB_FX_GroupMenuAuth 는 폴더 행 없이 화면 행만으로 트리를 보여 줌. 'Capa Plan' 아래 화면 6개(SCP0104~0108, SCP0114)에 해당 | 사내 DB 11-16 22:4x 조회 · eg/auth/e2e.json EG382 8건(ADMIN 만 PASS) | 보완 단계에서 'Capa Plan' 폴더 권한을 SCP0104 권한 보유 그룹에 추가(메타 데이터) | 미확인. 폴더 권한 등록 기준(하위 화면 권한 그룹 합집합)을 정할 필요 |
+| 28 | 11-16 22:4x | SCP0104 CAPA Planner 그룹에 EDIT 버튼 권한 행이 없음 | 오류 후보로 판정(측정 계정 없음, 정적 대조). AS-IS TB_FX_GroupMenuAuth CAPA Planner = C·R·U·D 4개 True. TO-BE SCM_ADM_USER_GR_MNU_BTN_MPG_M CAPA Planner = INSERT·SAVE·DELETE·SEARCH Y, EDIT 행 없음. TO-BE 화면은 canEdit = hasButton('EDIT') 이고 Insert 도 canEdit 조건이라 이 그룹은 편집·Insert 불가 | TO-BE CapaLineAssign.tsx:124·571 · 사내 DB 11-16 22:4x 조회 | 보완 단계에서 CAPA Planner EDIT 권한 행 추가(시트 ASSEMBLY·ELTR·SOP_ASSEMBLY·SOP_ELTR) | 미확인. 화면 실측은 CAPA Planner 계정이 명부에 없어 미실행 |
+| 29 | 11-16 23:3x | SCP0104 Line Type 후보 정렬 기준이 콤보 SQL 반환 순서에 기댐 | 현재 결과는 AS-IS 와 같아 PASS(V-1d6aa69b). 같은 코드가 순번 2개(예 Div 81 Anode 115001·117401)인데 TO-BE 는 처음 나온 행의 순번을 씀. 콤보 OperationElectrodeType_SCP_ALL 에 ORDER BY 없음 | TO-BE useCapaLineCascade.ts:262~272, combo_sql.csv, AS-IS cs:1726~1728 | 보완 단계에서 콤보 SQL 에 ORDER BY DISPLAY_SEQ 추가하거나 코드별 최소 순번 사용 | 미확인. 결과가 같은 지금 보완할지 결정 필요 |
 | 30 | 11-16 23:4x | SCP0104 ELTR 시트 조회조건 Material 이 NICK_NAME 으로 걸러 Model ID 로 조회하면 0행 | 오류 후보로 판정(G1·G2·G8·G9 4행 FAIL · 정적). AS-IS ELTR 조회 SP 는 ITEM_ID IN(SCP0104_GET_CAPA_LINE_ASSIGN_ELTR:720·802). TO-BE 는 UPPER(NICK_NAME) IN(PKG_SCP0104 6267~6270). ELTR 배정 22,359행 NICK_NAME 전부 '-' | 사내 DB all_source·데이터 11-16 23:4x · AS-IS OBJECT_DEFINITION | 보완 단계에서 ELTR 조회 비교 컬럼을 ITEM_ID 로(대소문자 무시 유지) · 같은 PKG 의 엑셀·제목용 같은 식 함께 | 화면 실측 미실행(5회차 G8·G9 결과로 확인 예정) |
 | 31 | 11-16 23:4x | SCP0104 ASSEMBLY 시트 조회조건 Material 이 AS-IS 정확 일치 → TO-BE 부분 일치 | 미판정으로 남김. AS-IS NICK_NAME IN(SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY:405·477). TO-BE UPPER(ITEM_ID) LIKE 또는 UPPER(NICK_NAME) LIKE(PKG_SCP0104 5619~5628 · '2026.10.07 AJS Model/Nickname 검색' 주석). 11-13 기준 'LIKE 는 AS-IS 가 LIKE 일 때만'과 다름 | 사내 DB all_source 11-16 23:4x | 보완 또는 TO-BE 룰 등록 중 결정 필요 | 미확인. 10-07 변경이 요청에 따른 변경인지 확인 필요 |
 | 32 | 11-16 23:3x | SCP0104 Dummy 코드 채번에서 대소문자만 다른 이름을 TO-BE 는 새 코드로 만듦 | 오류 후보로 판정(A7 V-65c8f9a7 FAIL · 정적). AS-IS SCP_MST_CAPA_DUMMY_CODE.NAME 정렬 규칙 Latin1_General_CI_AS 라 MERGE 이름 비교가 대소문자 무시. TO-BE NOT EXISTS(A.NAME = V_NAME) 는 대소문자 구분(PKG_SCP0104 4740~4761) | AS-IS 개발 DB 정렬 규칙·사내 DB all_source 11-16 23:3x | 보완 단계에서 이름 비교를 UPPER 양쪽으로, 반환 조회(WHERE NAME = V_NAME)도 같이 | 미확인. AS-IS 운영 DB 정렬 규칙은 개발 DB 로만 확인 |
 | 33 | 11-16 23:4x | SCP0104 화면 기능 밖 행 3건을 NA 로 둠 | 'Home / Auth Request 메뉴'(V-fd20668f)·무권한 첫 화면(EG-db0867cb) = 공통 셸 기능, 사용자 칸 설정 이관 건수(EG-fe725c3e) = 이관 데이터(AS-IS 접속이 개발 DB) | static_verdicts.csv 3행 | 공통 기능·이관 검증으로 넘김 | 미확인. 무권한 첫 화면 측정에 GUEST 전용 계정을 만들지 결정 필요 |
 | 34 | 11-16 23:5x | SSP0020 스냅샷 골든 승격 5건(조회조건·버튼·팝업·화면샷 2) · 헤더 2건은 FAIL | 헤더 2건은 'Valid' 잔존(CR-092 미반영 · V-d1f0e5dc)과 같은 결함이라 골든으로 올리지 않고 FAIL. 화면샷 기준본에도 Valid 가 찍혀 있어 보완 뒤 화면샷 재승인 필요. 조회조건 'All' 누락 = Division 칸 전체 선택으로 이동(T-08875613), 버튼 USER_CHECK 누락 = 버튼 아님 | snap_validate.csv 11-16 23:5x | 보완 단계에서 메타 VALID 라벨 Active 로 · 화면샷 재승인 | 미확인. 골든 승인은 검증엔진 세션 임시 승인(--no-verdict) |
-| 35 | 11-16 23:5x | 메뉴 권한 없는 계정이 URL 로 화면을 열 수 있음(SSP0020 실측, 전 화면 공통) | 오류 후보로 판정(EG-f6eeda7b FAIL · 공통 셸). SSP Viewer 계정 SSP0020 메뉴 권한 없음 → URL 직접 접근 authorized=true. AS-IS 는 메뉴 트리에 있는 화면만 열림 | eg_auth 10회차 실측 · _engine_gap.csv GAPSELF-22·DM-65 | 보완 단계에서 FE 라우트 가드(메뉴 권한 없는 경로 차단) — 공통 기능 | 미확인. 저장 버튼 권한은 BE PR_CHECK_MNU_BTN_AUTH 가 따로 검사함(BE 로그 확인), 조회 차단 여부 결정 필요 |
-| 36 | 11-17 00:0x | SSP0020 저장하는 동안 로딩 표시 없음(시험 검사 CM-003) | 판정필요 유지(V-9e99f124). 저장 응답을 1,500ms 늦춘 실측에서 로딩 표시가 보이지 않음. AS-IS 는 저장 동안 진행 창 표시(SSP0020_Delegate.cs:482~483 ProgressForm.Show → 응답 뒤 Close). TO-BE Delegate.tsx 저장은 apiClient.post 직접 호출이고 로딩 상태 처리 없음 | 10회차 폼 저장형 시나리오 F09 · AS-IS·TO-BE 원문 | 보완 단계에서 저장 중 로딩 표시 추가 | 미확인. 시험 검사 CM-003 을 확정 검사로 올릴지(FAIL 승격) 결정 필요 · SCP0104(V-ab913b0f) 도 같은 검사에서 0회. 다만 SCP0104 는 저장 중 ProgressIndicator(CapaLineAssign.tsx:989 open={saving} · MUI CircularProgress role=progressbar)를 띄우는 코드가 있어 검사기 측정 방식 확인 필요(11-17 00:5x) · 정정(11-17 01:2x): SSP0020 11회차에서는 같은 시나리오가 '로딩 표시 보임' PASS(V-9e99f124). 10회차 0회 ↔ 11회차 보임으로 측정이 회차마다 다름 — 'TO-BE 저장 로딩 처리 없음'은 확정 사실 아님(apiClient 공통 로딩 여부 미확인). 결정 내용 = 시험 검사 CM-003 의 측정 안정성 확인 필요 |
-| 37 | 11-17 00:3x | SCP0104 기간 값이 모두 빈 ELTR 행에 연도 칸(Y_2031)만 넣고 저장하면 ORA-01840 | 오류 후보로 판정(F1 V-cc74e5aa FAIL). 3·4·5회차 매회 재현(BE 로그 17:24·19:07·20:57·23:4x). 대상 행 = Div 81 · FP_E6M02_A · A7, 기간 행 29개 모두 우선순위 0 · Active N. 원인 위치는 원문 대조로 확정 못 함(연도 행 날짜 계산은 4자리 분기 있음 · STRING_SPLIT 빈 칸 유지 확인) | BE 로그 · 사내 DB 조회 11-17 00:3x | 보완 단계에서 DEBUG 로 SP 단계별 실행해 원인 확정 뒤 수정 | 미확인. AS-IS 에서 같은 입력 저장 결과는 미실측 · 추가(11-17 04:5x): 같은 오류 재현 조건 3가지 = 기간 값 전부 빈 행 수정 저장 · 그 행에 Y_2031 만 입력 · Lane Number 빈 값 저장(결정 40). 0 을 넣은 저장(04:50:42)은 정상 |
+| 35 | 11-16 23:5x | 메뉴 권한 없는 계정이 URL 로 화면을 열 수 있음(SSP0020 실측, 전 화면 공통) | 오류 후보로 판정(EG-f6eeda7b FAIL · 공통 셸). SSP Viewer 계정 SSP0020 메뉴 권한 없음. URL 직접 접근 authorized=true. AS-IS 는 메뉴 트리에 있는 화면만 열림 | eg_auth 10회차 실측 · _engine_gap.csv GAPSELF-22·DM-65 | 보완 단계에서 FE 라우트 가드(메뉴 권한 없는 경로 차단), 공통 기능 | 미확인. 저장 버튼 권한은 BE PR_CHECK_MNU_BTN_AUTH 가 따로 검사함(BE 로그 확인), 조회 차단 여부 결정 필요 |
+| 36 | 11-17 00:0x | SSP0020 저장하는 동안 로딩 표시 없음(시험 검사 CM-003) | 판정필요 유지(V-9e99f124). 저장 응답을 1,500ms 늦춘 실측에서 로딩 표시가 보이지 않음. AS-IS 는 저장 동안 진행 창 표시(SSP0020_Delegate.cs:482~483 ProgressForm.Show → 응답 뒤 Close). TO-BE Delegate.tsx 저장은 apiClient.post 직접 호출이고 로딩 상태 처리 없음 | 10회차 폼 저장형 시나리오 F09 · AS-IS·TO-BE 원문 | 보완 단계에서 저장 중 로딩 표시 추가 | 미확인. 시험 검사 CM-003 을 확정 검사로 올릴지(FAIL 승격) 결정 필요 · SCP0104(V-ab913b0f) 도 같은 검사에서 0회. 다만 SCP0104 는 저장 중 ProgressIndicator(CapaLineAssign.tsx:989 open={saving} · MUI CircularProgress role=progressbar)를 띄우는 코드가 있어 검사기 측정 방식 확인 필요(11-17 00:5x) · 정정(11-17 01:2x): SSP0020 11회차에서는 같은 시나리오가 '로딩 표시 보임' PASS(V-9e99f124). 10회차 0회 ↔ 11회차 보임으로 측정이 회차마다 다름. 'TO-BE 저장 로딩 처리 없음'은 확정 사실 아님(apiClient 공통 로딩 여부 미확인). 결정 내용 = 시험 검사 CM-003 의 측정 안정성 확인 필요 |
+| 37 | 11-17 00:3x | SCP0104 기간 값이 전부 빈 ELTR 행에 연도 칸(Y_2031)만 넣고 저장하면 ORA-01840 | 오류 후보로 판정(F1 V-cc74e5aa FAIL). 3·4·5회차 매회 재현(BE 로그 17:24·19:07·20:57·23:4x). 대상 행 = Div 81, FP_E6M02_A, A7. 기간 행 29개의 우선순위 0, Active N. 원인 위치는 원문 대조로 확정 못 함(연도 행 날짜 계산은 4자리 분기 있음, STRING_SPLIT 빈 칸 유지 확인) | BE 로그, 사내 DB 조회 11-17 00:3x | 보완 단계에서 DEBUG 로 SP 단계별 실행해 원인 확정 뒤 수정 | 미확인. AS-IS 에서 같은 입력 저장 결과는 미실측 · 추가(11-17 04:5x): 같은 오류 재현 조건 3가지 = 기간 값 전부 빈 행 수정 저장, 그 행에 Y_2031 만 입력, Lane Number 빈 값 저장(결정 40). 0 을 넣은 저장(04:50:42)은 정상 |
 | 38 | 11-17 00:3x | SCP0104 Nickname·Model 칸에 목록 밖 이름을 넣어 Dummy 코드를 만드는 기능이 TO-BE 에서 동작하지 않음 | 오류 후보로 판정(T-228fc738 FAIL · 화면 재현). AS-IS 는 목록 밖 이름이면 DMY_ 코드 채번(cs:3658~3688). TO-BE 는 셀 후보 목록 밖 값을 받지 않아 채번 호출 0건. 채번 유틸(capaLineAssign.dummyCode.ts)은 있으나 도달 경로가 막힘 | 화면 재현 11-16 18:25 · BE 로그 호출 0건 | 보완 단계에서 Nickname(ASSEMBLY)·Model(ELTR) 셀이 후보 밖 값을 받도록(DataMap isEditable) | 미확인 |
 | 39 | 11-17 00:3x | SCP0104 상위 칸(Site 등) 편집을 값 변경 없이 끝내도 하위 칸이 지워짐 | 오류 후보로 판정(화면 재현). 신규 행 Site 칸 F2 → Esc 또는 Enter → Company~Line 8칸 빈 값. TO-BE CapaLineAssignGrid.tsx:184~195 cellEditEnded 가 변경 여부를 보지 않고 하위 칸 비움. AS-IS 는 값이 바뀔 때만(Change 이벤트) 비움 | 화면 재현 11-16 18:25 · 신규행 시험 22:14 에서도 같은 현상 | 보완 단계에서 값이 바뀐 경우에만 하위 칸 비움 | 미확인 |
 
-| 40 | 11-17 04:5x | SCP0104 ELTR 배정에서 Lane Number 를 빈 칸으로 저장하면 ORA-01840 | 오류 후보로 판정(F6 빈값 저장 V-34ccc111 FAIL · 실측). 04:51:08 저장 요청 p_lane_qty '' → RESULT_CODE F · ORA-01840. 같은 행에 0 을 넣은 저장(04:50:42)은 정상. AS-IS 결과는 미실측 | BE 로그 SCM_COM_SQL_LOG 04:51:08 · 저장 세부 단독 실행 04:41~04:54 | 결정 25·37 과 같은 오류 — 보완 단계에서 DEBUG 로 원인 확정 | 미확인. AS-IS 빈 값 저장 결과 미실측 |
+| 40 | 11-17 04:5x | SCP0104 ELTR 배정에서 Lane Number 를 빈 칸으로 저장하면 ORA-01840 | 오류 후보로 판정(F6 빈값 저장 V-34ccc111 FAIL · 실측). 04:51:08 저장 요청 p_lane_qty '' → RESULT_CODE F · ORA-01840. 같은 행에 0 을 넣은 저장(04:50:42)은 정상. AS-IS 결과는 미실측 | BE 로그 SCM_COM_SQL_LOG 04:51:08 · 저장 세부 단독 실행 04:41~04:54 | 결정 25·37 과 같은 오류. 보완 단계에서 DEBUG 로 원인 확정 | 미확인. AS-IS 빈 값 저장 결과 미실측 |
 ## 사용자 확정 (11-17 07:56)
 일괄 질의(Doc/verify/_TWO_SCREENS_QUESTIONS.html) 28문항에 사용자 답 '권장안대로 확정'(11-17 07:39 수신).
 | 문항 | 결정 번호 | 확정 내용 | 반영 |
@@ -63,7 +63,7 @@
 | Q6 | 14 | 메타 기준 유지 | 판정 변경 없음 |
 | Q7 | 19 | 수정자·수정일시 그대로 둠 | 데이터 변경 없음 |
 | Q8 | 21 | 구현 대상 아님 | TO-BE 룰 CR-107 등록 · T-a8e20ad5 NA |
-| Q9·Q10·Q12~Q16·Q18~Q24·Q26 | 22·23·26~30·32·38·39·25·37·40·2, T-9f1114a7, T-4ae38c68, T-750f3c40 | 오류로 판정 · 보완 대상 | FAIL 유지 · 보완 단계 |
+| Q9·Q10·Q12~Q16·Q18~Q24·Q26 | 22·23·26~30·32·38·39·25·37·40·2, T-9f1114a7, T-4ae38c68, T-750f3c40 | 오류로 판정, 보완 대상 | FAIL 유지, 보완 단계 |
 | Q11 | 24 | TO-BE 표준 인정 | TO-BE 룰 CR-106 등록 |
 | Q25 | T-fbb27c4d | TO-BE 동작 인정 | TO-BE 룰 CR-108 등록 · PASS |
 | Q17 | 31 | 권장안이 '확인 필요'(10-07 변경이 요청에 따른 것인지) | 11-17 08:22 사용자 답 '요청 변경 인정' → TO-BE 룰 CR-109 등록(ASSEMBLY 시트 부분 일치 · 11-13 LIKE 기준의 예외). CR-109 확정 행 V-6a37ba39 PASS. V-a09892ce 는 ELTR 근거(결정 30)로 FAIL 유지 |
@@ -98,7 +98,7 @@ SCP0104 CheckList v22 사용자의견 12건, SSP0020 3번 사용자 확인.
 ## SCP0104 v27 조치 필요 사용자의견 처리 (11-17 13:5x)
 | 조치 No | 검증 ID | 사용자의견 | 처리 |
 |---|---|---|---|
-| 1 | V-73037cda | AS-IS 도 동일 · 오류 아님 | FAIL 유지. AS-IS 런처 실측 13:39: 메인 Site ALL 79행, A001 선택 17행. TO-BE 팝업은 항상 ALL 시작. 메인 조건 ALL 일 때만 같음 → 재확인 요청 |
+| 1 | V-73037cda | AS-IS 도 동일 · 오류 아님 | FAIL 유지. AS-IS 런처 실측 13:39: 메인 Site ALL 79행, A001 선택 17행. TO-BE 팝업은 항상 ALL 시작. 메인 조건 ALL 일 때만 같음. 재확인 요청 |
 | 2 | V-e38e474a | AS-IS 도 동일 · 오류 아님 | FAIL 유지. AS-IS 런처 실측: 메인 Site ALL 50행, A001 선택 2행 → 재확인 요청 |
 | 3 | T-f3de1469 | 오류 맞음 | 유지 |
 | 4 | T-bc2f6848 | DB 객체에서 '-' 누락 사유 찾아 보완 | DB 원천에는 '-' 있음. FE 코드가 제외(gridCombos.ts:51 외 4곳) → DB 보완 불가, FE 가이드 |
@@ -120,7 +120,7 @@ action_summary.csv 쉼표 미인용으로 칸 밀림 7행(11-17 오전 v27 설�
 
 ## SOP 탭 실측 (11-17 19:36 v46)
 - 데이터 조건(sheet_data_cond.json 15:53): SOP_ASSEMBLY 81_HG 27·81_ST 12, SOP_ELTR 81_HG 6·81_ST 6, 그 밖 Division 0. 새 행 조건 Div 81(SOP 행 0, 팝업 미배정 모델 ELTR 50·ASSEMBLY 168) → sheet_nav.json new_row_cond.
-- 검사기 보완: 시나리오 근거 시트로 이동(_verify.spec.ts) · Insert 선택 팝업 확정(첫·마지막·가운데) · 신규 행 미생성 시 측정 경로 없음 · 새 행 조건 시 ensureRows 생략 · 감사 컬럼 날짜 칸 제외(gen_expect.py) · 달력 입력 단계 차단 = 기대 충족(scenario.ts).
+- 검사기 보완: 시나리오 근거 시트로 이동(_verify.spec.ts), Insert 선택 팝업 확정(첫·마지막·가운데), 신규 행 미생성 시 측정 경로 없음, 새 행 조건 시 ensureRows 생략, 감사 컬럼 날짜 칸 제외(gen_expect.py), 달력 입력 단계 차단 = 기대 충족(scenario.ts).
 - 결과: V-120002fd·V-aa928a0d·V-18b4a0c6 PASS(Div 81 새 행 실측), V-912ca6bd PASS(입력 단계 차단), V-e3504cd4 정적 PASS(데이터 조건상 재현 불가 · V-120002fd 연결), V-cc6cf8fa NA.
 - 미해결: --only 실행 뒤 ASIS_DIFF 180행 원장 소실(원인 미확인) → --only 뒤 --skip-e2e 재판정으로 복원.
 - AS-IS 런처 SOP 실측(11-17 19:48~19:50, asis_live_scen_run.py --division sheet:SOP_ELTR,sheet:SOP_ASSEMBLY): SOP_ELTR 81_ST AS-IS 6 = TO-BE 6. SOP_ASSEMBLY 81_HG AS-IS 36, TO-BE 27 → 차이 9행 = Line Type '-' 행(AS-IS SP 에서 '-' 빼면 27). 조치 필요 2번(T-bc2f6848) 영향으로 설명 추가.
@@ -128,8 +128,8 @@ action_summary.csv 쉼표 미인용으로 칸 밀림 7행(11-17 오전 v27 설�
 
 ## SSP0020 시험 잔존 위임 행 삭제 (11-17 21:37, 사용자 승인 '백업 후 삭제')
 - TO-BE 사내 SSP_MST_DELEGATE: CREATED_BY·USER_ID minyonglee1, VALID_YN N, DELEGATEE_ID jiangguoping·jinqianhuanj, CREATION_DATE ≥ 11-10 → 535행 삭제(1,234 → 699행). 백업 Doc/verify/SSP0020/applied/SSP_MST_DELEGATE_test_residue_deleted_20261117_213753.csv.
-- 원인: SSP0020 저장 시험(실행 1회 26행)이 위임 생성 뒤 해제(N)만 하고 행을 지우지 않음 — 시험 정리 단계(restore_touched) 결함, 미보완.
-- SSP0020 v40(21:32): FAIL 7 · 판정필요 1(V-22b7adc8 로딩 표시 시험 검사) · 미검증 1(V-7c0fa6e6 LAST_UPDATED_BY 폭 메타 100 / 화면 150, 사람 판정 대상).
+- 원인: SSP0020 저장 시험(실행 1회 26행)이 위임 생성 뒤 해제(N)만 하고 행을 지우지 않음. 시험 정리 단계(restore_touched) 결함, 미보완.
+- SSP0020 v40(21:32): FAIL 7, 판정필요 1(V-22b7adc8 로딩 표시 시험 검사), 미검증 1(V-7c0fa6e6 LAST_UPDATED_BY 폭 메타 100 / 화면 150, 사람 판정 대상).
 
 ## 2026-11-18 08:14 SSP0020 v51 (I2 재측정 · K3 연결 허위 FAIL 보완)
 - I2 언어 전환 EG-0e8e3e72·EG-152a8aa6: 다른 화면 E2E 잠금이 빈 뒤 `--only I2` 재측정(08:08) → PASS(KO 10건·EN 11건 일치).
@@ -139,12 +139,12 @@ action_summary.csv 쉼표 미인용으로 칸 밀림 7행(11-17 오전 v27 설�
 ## 2026-11-18 09:08 SSP0020 v52 (H11 사용자 판정 FAIL)
 - V-9e99f124 저장 중 로딩 표시 없음: 사용자 판정 '오류로 판정해주세요' → `_user_verdicts_direct.csv` FAIL 기록. 근거 AS-IS SaveData ProgressForm(cs:482~483·517·524), UnSet(cs:582·586), TO-BE Delegate.tsx 249·343 저장·해제 호출에 로딩 표시 없음.
 - FE 가이드 `Doc/verify/SSP0020/FE_GUIDE_20261118_0910.md`(DB MODE · FE 미수정).
-- 결과 v52: FAIL 8 · 판정필요 0 · 미검증 0 · regress 위반 0.
+- 결과 v52: FAIL 8, 판정필요 0, 미검증 0, regress 위반 0.
 
 ## 2026-11-18 09:55 SSP0020 v53 (헤더 Valid FAIL 해소 · MSG00219 FE 가이드)
 - V-db5fae91·V-52d828e2: 11-16 23:00 수신본 'Valid' 기준 정적 FAIL 이 남아 있었음. 11-17 22:46 수신본 헤더 2건 'Active', snap_validate 11-18 OK → static_verdicts PASS 로 갱신(백업 .bak_20261118_a5) · 헤더 골든 2건 임시 승인(--no-verdict, 결정 34 '보완 뒤 승인' 이행). 화면샷 골든(11-17 00:57)은 재승인 안 함, 비교 PASS 유지.
-- MSG00219 3행: 사내 SCM_ADM_MSG_M 에 MSG00219 없음(09:45 조회). AS-IS MSG00219 문구 = TO-BE MSG01230 문구. 메시지 표 규칙(같은 문구 코드 재사용)에 따라 DB 신규 등록 안 함 → FE 가이드 G2(PERIOD_REVERSED MSG00219 → MSG01230).
-- 결과 v53: FAIL 6(H11 1 · MSG00219 3 · 집계 2, 전부 FE 수정 대상) · 판정필요 0 · 미검증 0 · regress 위반 0.
+- MSG00219 3행: 사내 SCM_ADM_MSG_M 에 MSG00219 없음(09:45 조회). AS-IS MSG00219 문구 = TO-BE MSG01230 문구. 메시지 표 규칙(같은 문구 코드 재사용)에 따라 DB 신규 등록 안 함. FE 가이드 G2(PERIOD_REVERSED MSG00219 → MSG01230).
+- 결과 v53: FAIL 6(H11 1, MSG00219 3, 집계 2, 전부 FE 수정 대상), 판정필요 0, 미검증 0, regress 위반 0.
 
 ## 2026-11-18 10:30 SCP0104 보완 단계 (DB 보완 대상 없음 · FE 가이드 13항목)
 - FAIL 195 = 조치 필요 묶음 10건 + 연결 109 + 집계 55 + 같은 결함 다른 칸 13. DB 원인 ORA-01840(V-8c0651f6)은 11-17 보완 뒤 PASS. 남은 원인 전부 FE → DB MODE 라 `Doc/verify/SCP0104/FE_GUIDE_20261118_1030.md`(G1~G10 수정, G11~G13 원장 PASS 라 수정 안 함 · 문장 규칙 위반 0).
@@ -153,11 +153,11 @@ action_summary.csv 쉼표 미인용으로 칸 밀림 7행(11-17 오전 v27 설�
 ## 2026-11-18 11:01 SCP0104 v50 (G1·G10 사용자 판정 FAIL)
 - 사용자 답 '둘 다 오류' → _user_verdicts_direct.csv FAIL 3행(V-f5a0b46a, V-e38e474a, V-73037cda). 집계 행 12건이 따라 FAIL.
 - 10:24 재판정에서 H4 T-333db77e 가 '검사 조건 바뀐 뒤 미재실행' ERROR(다른 세션의 검사 변경) → `--only H4`(10:32~10:49) 재측정 PASS → `--skip-e2e`(10:49~11:01).
-- 결과 v50: 3,342행 · FAIL 210 · 판정필요 0 · 미검증 0 · regress 위반 0. v47 대비 NA 행 5 줄고 NA→PASS 48(다른 세션 엔진 변경분, 원인 행별 미대조).
+- 결과 v50: 3,342행, FAIL 210, 판정필요 0, 미검증 0, regress 위반 0. v47 대비 NA 행 5 줄고 NA→PASS 48(다른 세션 엔진 변경분, 원인 행별 미대조).
 - FE 가이드 G1·G10 원장 상태 문구 갱신(문장 규칙 위반 0).
 
 ## 2026-11-18 11:3x CheckList '미검증' 시트 행(보류)
-- 원장 ERROR·판정필요 0 이지만 CheckList '미검증' 시트에 NA 이면서 직접 실측 없는 행이 SCP0104 v50 467건(직접 실측 없음 367 · 대상 일치 요소 없음 50 · 기타 50), SSP0020 v53 401건(직접 실측 없음 371). 앞선 '미검증 0' 보고 정정.
+- 원장 ERROR·판정필요 0 이지만 CheckList '미검증' 시트에 NA 이면서 직접 실측 없는 행이 SCP0104 v50 467건(직접 실측 없음 367, 대상 일치 요소 없음 50, 기타 50), SSP0020 v53 401건(직접 실측 없음 371). 앞선 '미검증 0' 보고 정정.
 - 사용자 답 '지금은 두기' → 재분류(측정 대상 ↔ 근거 있는 NA) 미착수.
 
 ## 2026-11-18 11:52 용어 '대조표' → 'GAP' · SSP0020 CheckList 문구 정리 · 테스트 Excel 재생성
@@ -183,7 +183,7 @@ action_summary.csv 쉼표 미인용으로 칸 밀림 7행(11-17 오전 v27 설�
 ## 2026-11-25 06:1x SCP0005 미검증 해소 라운드 4 권장안 진행
 | 항목 | 선택 | 근거 | 되돌리는 방법 | 사용자 확인 |
 |---|---|---|---|---|
-| 후보 밖 붙여넣기 전제 없음(T562) | 칸 전체 후보 밖 값 또는 합성 토큰을 붙여넣고 TO-BE 결과만 기록, 판정은 ERROR 유지 | 8076행 중 후보 밖 값 행 0 · SpreadInfo.cs:521 · 화면 cs 붙여넣기 처리 0건 | _verify.spec.ts T562 블록 되돌림(.bak_20261125_scp05u4) | 미확인 |
+| 후보 밖 붙여넣기 전제 없음(T562) | 칸 전체 후보 밖 값 또는 합성 토큰을 붙여넣고 TO-BE 결과만 기록, 판정은 ERROR 유지 | 8076행 중 후보 밖 값 행 0, SpreadInfo.cs:521, 화면 cs 붙여넣기 처리 0건 | _verify.spec.ts T562 블록 되돌림(.bak_20261125_scp05u4) | 미확인 |
 | 원복 실패 칸 DB 복원 위임(T556) | touched_rows 기록 + ID 칸 있으면 다음 칸 계속, 그 행 시험 대상 제외 | restore_touched.py 기록 순서 복원 · DB 05:45 ROUTE_ID 3764 복원 확인 | saveprobe.ts T556 블록 되돌림 | 미확인 |
 | 정렬 키 NULL 위치 = 데이터 실측 PASS(T546) | UPPER 원문 증명은 NA, NULL 0행 실측은 PASS(실측 명시) | Table_DDL:48168~48187 NULL 허용 · 05:49 NULL 0행 | sort_ci_check.py moot 분기 삭제 | 미확인 |
 | 원장 행 ID 30개 변경(T579-a) | 셀 규칙 (시트, 칸) 조회 유지 | 근거 줄 팝업 cs:141~145 → 본 화면 cs:251~255 | ledger.py:501~506 되돌림 | 미확인 |
@@ -204,7 +204,7 @@ action_summary.csv 쉼표 미인용으로 칸 밀림 7행(11-17 오전 v27 설�
 |---|---|---|---|---|
 | PKG_DMF0045 클라우드 반영 방식 (14:35 변경) | 클라우드 원문은 그대로 두고 보완 17줄 구간만 교체하는 전용 스크립트 | 클라우드 본 2436줄은 사내 2399줄과 달라 전체 교체 시 클라우드 쪽 차이가 사라짐. 클라우드 본에 사내 11-13 보완(STORAGE_ID 빈 문자열 비교) 미반영 확인 | 99_ROLLBACK_PKG_DMF0045.sql | 미확인 |
 | W/H BOH 82 사업부 수정 방향 | 재고 뷰 SSP_DNM_ESS_PACKER_STOCK_V 를 1번만 읽고 일자 최대값은 같은 읽기 안에서 구함(힌트 없음) | 클라우드 1261줄 1회 960.18초, 처리 행 0, 실행계획에서 뷰 2번 읽기 | 수정 전 PKG 원문 재컴파일 | 미확인 |
-| DMF0082 단가 월 SUM 칸, 그 달에 수량이 없는 경우(11-26 13:3x) | 종전처럼 그 달 단가 전체 평균을 표시. Monthly 조회에서는 이 칸이 단가 입력 칸이라 빈칸으로 두면 수량 없는 달의 단가가 안 보임 | 사용자 요청은 '수량 없으면 평균 대상에서 제외'. 15행 기대값 798.260 은 수량 있는 달 사례 | PKG_DMF0082 M_ 단가 식에서 ELSE 를 NULL 로 바꾸면 빈칸 | 미확인 |
+| DMF0082 단가 월 SUM 칸, 그 달에 수량이 없을 때(11-26 13:3x) | 종전처럼 그 달 단가 전체 평균을 표시. Monthly 조회에서는 이 칸이 단가 입력 칸이라 빈칸으로 두면 수량 없는 달의 단가가 안 보임 | 사용자 요청은 '수량 없으면 평균 대상에서 제외'. 15행 기대값 798.260 은 수량 있는 달 사례 | PKG_DMF0082 M_ 단가 식에서 ELSE 를 NULL 로 바꾸면 빈칸 | 미확인 |
 | DMF0082 단가 주(W_) SUM 칸 | 바꾸지 않음. Weekly 조회에서 W_ 칸이 단가 입력 칸이고, SP 는 조회 Bucket 값을 받지 않아 Daily 조회 때만 다르게 계산할 수 없음 | P_DMF0082_GET_MAIN_DATA 인자 16개에 Bucket 없음 | W_ 단가 식도 M_ 과 같은 CASE 로 바꿈 | 미확인 |
 | DMF0082 평균 판단에 쓰는 수량 메저 | MKT_FCST, MKT_FCST_PP, MKT_FCST_RP_CAR, MKT_FCST_RP_CELL, SCM_FCST, RTF_SYS_RP, RTF_SYS_RP_CAR, RTF_SYS_RP_CELL, RTF_SCP, TMM_FCST(값 0 제외). Cust. FCST, Balance, In-Transit, VMI, AS, Fcst Gap, Amt 는 넣지 않음 | 사용자 예시 'MKT_FCST, SCM_FCST, RTF 등' · SCM_MST_SHEET_MEASURE DMF0082 26행 | PKG QW_ 목록 수정 | 미확인 |
 
@@ -221,7 +221,7 @@ action_summary.csv 쉼표 미인용으로 칸 밀림 7행(11-17 오전 v27 설�
 
 | 항목 | 선택 | 근거 | 되돌리는 방법 |
 |---|---|---|---|
-| 등록되지 않은 사용자 알림을 8칸 모두 없는 값으로 확인 | 저장 요청은 막고 확인 조회만 보냄 | SSP0014_ShipmentModelPIC.cs:441~493 | lookupguard.ts, _trace.spec.ts 백업 bak_20261201_ssp14u |
+| 등록되지 않은 사용자 알림을 8칸 전부 없는 값으로 확인 | 저장 요청은 막고 확인 조회만 보냄 | SSP0014_ShipmentModelPIC.cs:441~493 | lookupguard.ts, _trace.spec.ts 백업 bak_20261201_ssp14u |
 | 저장 버튼에서만 부르는 조회는 조회조건 근거에서 뺌 | 전 화면 적용(9화면 17개) | actions_entries.csv, endpoints.csv | judge.py 백업 bak_20261201_ssp14u |
 | 부르는 곳 없는 메서드의 셀 형식은 사실에서 뺌 | 전 화면 적용(18화면 53행) | SSP0014_ShipmentModelPIC.cs:365 주석 | facts_cellrules.py 백업 bak_20261201_ssp14u |
 
@@ -278,3 +278,112 @@ Doc/vm_multi_project/p4/root_usage.csv 238파일 1,578행 중 미정 571행. rec
 | E4 VM 시험 파일(tools/VibeManager/test) 처리 | 시험 파일 102개 중 실제 저장소 tools/Harness/harness.json 을 읽는 시험만 고침. 임시 폴더에 만든 harness.json 을 읽는 시험은 그대로 둠 | 임시 폴더 시험은 프로젝트 위치와 관계없이 돎. 실제 저장소 파일을 읽는 시험만 다른 프로젝트에서 NSCM 값을 읽음 | 고친 시험 파일을 묶음 원장 백업본으로 되돌림 | 미확인 |
 | E4-1 저장소 harness.json 을 읽는 VM 시험 t_vibe_ctx.js(2026-12-03 개선안 20261202234730_SELF_2) | 고치지 않고 분류표 Doc/vm_multi_project/p4/vm_tests_class.csv 에 '유지(해석기 대조 기준값)'로 적음 | 12-03 03:1x 분류 결과 harness.json 을 적은 시험 101파일 중 fixture 100, 저장소 읽기 1(t_vibe_ctx.js 46, 177줄). 두 줄은 해석기 결과와 비교하는 종전 계산, 종전 경로 기대값이라 해석기를 거치면 같은 값끼리 비교함 | t_vibe_ctx.js 177줄 hf 를 vc.harnessFile() 로, 46줄 docPaths 를 vc.harnessFileOf(root) 로 바꿈 | 미확인 |
 | E5 묶음6 그 밖 폴더에서 고치지 않은 파일(2026-12-03 개선안 20261202234731_SELF_2) | 자기 도구 폴더 안 경로만 쓰는 줄은 그대로 둠: AsisFacts/verify/crosscheck.py 107줄(asisfacts.json), TobeFacts/verify/crosscheck.py 8줄(tobefacts.json), VibeManager/build_vsix.py(자기 폴더 package.json, media), Analysis/ssp_batch_vt/cases/DNM.py 205줄(facts/jobs.csv), Analysis/asis_batch_facts.py 7줄(형제 DbConn), recon.js 12줄(rules 기본값), 자기 폴더 sys.path 줄 14파일 | 저장소 ROOT 를 거치지 않고 파일 위치 기준으로 같은 도구 폴더를 가리킴. 개선안이 형제 import 는 그대로 두라고 정함 | crosscheck 2파일 --config 기본값을 os.path.join(vibe_ctx.tools_root(), 'AsisFacts', 'asisfacts.json') 식으로 바꿈 | 미확인 |
+
+## 2026-12-03 10:39 UI 속도 점검 쿼리 이어서 실행 때 오류 블록 처리 권장안(개선안 20261202105219_SELF)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 | 사용자 확인 |
+|---|---|---|---|---|
+| F1 회신 결과에서 오류로 끝난 블록을 이어서 실행 파일에 다시 넣을지 | 오류 블록도 끝난 블록으로 보고 이어서 실행 파일에서 뺌(지금 동작 유지). 다른 선택지는 ORA-01013(사용자 취소)으로 끝난 블록만 다시 넣는 것. 고르면 tools/Analysis/perf_check/perf_check.py done_keys 가 그 블록을 끝난 키에서 빼고 _일괄_이어서.sql 에 그 블록이 다시 들어감 | perf_check.py 984~992줄 done_keys 가 상태 '정상', '오류' 이고 끊기지 않은 블록을 끝난 키로 셈. 자기 시험 '온전한 회신(오류 블록도 끝 표지 있음): 이어서 실행 파일 없음' PASS(12-03 10:3x). 이 선택이면 사용자가 실행 중 취소한 블록(ORA-01013)은 결과가 없는 채 건너뛰어짐 | done_keys 990줄 조건에서 '오류' 를 빼거나, 오류 줄에 ORA-01013 이 있는 블록만 빼는 조건 추가. 자기 시험 1127줄 기대값도 같이 바꿈 | 미확인 |
+
+## 2026-12-03 11:3x VM 멀티 프로젝트 project.json 화면 ID 식 권장안(개선안 20261202134327_SELF)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 | 사용자 확인 |
+|---|---|---|---|---|
+| G1 vibe/project.json screenId 식 | 접두어 16종(DEMO, DMF, DM, FDM, FM, FPC, FP, GSD, MM, NLE, NMM, NPP, NSD, SCM, SCP, SSP) 뒤 숫자, 또는 GSCM_ 뒤 영문 대문자. 식 `^(?:(?:DEMO\|DMF\|DM\|FDM\|FM\|FPC\|FP\|GSD\|MM\|NLE\|NMM\|NPP\|NSD\|SCM\|SCP\|SSP)\d+\|GSCM_[A-Z]+)$`. 플랜 3.4절 120줄도 같은 식으로 바꿈 | 12-03 11:32 실측 Doc/asisfacts/screens 폴더 445개 중 이 식 일치 445개. 플랜 종전 예시 식 `^(DMF\|SCM\|SCP\|SSP\|FP)\w+$` 일치 385개, 불일치 60개(DM 21, GSCM_ 9, GSD 7, NSD 7, NMM 5, FM 3, MM 3, FDM 2, DEMO 1, NLE 1, NPP 1) | vibe/project.json screenId 와 플랜 120줄을 `^(DMF\|SCM\|SCP\|SSP\|FP)\w+$` 로 되돌림. 되돌리면 불일치 60개 폴더가 화면 ID 로 안 잡힘 | 미확인 |
+
+## 2026-12-03 13:12 GSCM_BASECODE(Code) TO-BE 화면, SCM0010 연결 권장안(개선안 20261201142434_SELF)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 | 사용자 확인 |
+|---|---|---|---|---|
+| H1 GSCM_BASECODE 의 TO-BE 화면 | TO-BE 화면 없음으로 보고 tools/Harness/rules/map_screen.csv 14행을 GSCM_BASECODE,GSCM_BASECODE,Code,1ST,Common,manual 로 고침. 같은 작업에서 20행 SCM0010 을 SCM0010,SYS0016,Notice Setup,1ST,Common,manual 로 고침. 다른 선택지는 SYS0010(Lookup) 연결. 고르면 14행 tobe_id 가 SYS0010 이 되고 SYS0010 행이 2건(SCM0003, GSCM_BASECODE)이 됨 | Doc/tobefacts/db/menu.csv 186~202행 SYS 메뉴 17건 중 Code 화면 없음. SYS0016 = Notice Setup(201행). TO-BE 화면이 없는 15행 GSCM_MESSAGEINFO 가 asis_id 를 tobe_id 에 그대로 씀. 반영 뒤 SYS0016 행 1건, 첫 행 SCM0010. 사용자 상시 지시 2026-12-03(사람 승인 기다리지 않고 권장안 처리) | map_screen.csv 14행을 GSCM_BASECODE,SYS0016,Code,1ST,Common,xlsx, 20행을 SCM0010,SYS0018,Notice Setup,1ST,Common,xlsx 로 되돌림. 백업 map_screen.csv.bak_<날짜>_self<시각> | 미확인 |
+
+## 2026-12-03 14:05 map_screen.csv 에서 TO-BE 연결을 정하지 않은 행 권장안(개선안 20261201142434_SELF_2)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 | 사용자 확인 |
+|---|---|---|---|---|
+| H2 SYS0002 Term 행(17행) | 행을 지움. 다른 선택지는 행 유지. 유지하면 SYS0002 행 2건이 남고 화면 생성기가 TO-BE SYS0002(User)의 AS-IS 를 GSCM_USERINFO 대신 SYS0002 로 찾음 | Doc/tobefacts/db/menu.csv SYS 메뉴 17건에 Term 없음. Doc/asisfacts/screens/SYS0002 폴더 없음. 반영 전 tools/Harness/gen.js 규칙으로 SYS0002 → AS-IS SYS0002, 반영 뒤 GSCM_USERINFO. 개발대상 xlsx 에서 표를 다시 만들면(tools/Recon/xlsx_to_csv.py) 이 행이 xlsx 로 돌아옴 | 18행 SCM0004 앞에 SYS0002,SYS0002,Term,1ST,Common,xlsx 를 넣음. 백업 map_screen.csv.bak_<날짜>_self<시각> | 미확인 |
+| H3 GSCM_USERINFO User(4행) | SYS0002 유지, source manual | menu.csv 187행 SYS0002 = User(admin/admin-menu/user-management) | source 를 xlsx 로 되돌림 | 미확인 |
+| H4 SCP0014 Plan Problem(8행) | SCP0014 유지, source manual | menu.csv 에 SCP0014 없음. Doc/asisfacts/screens/SCP0014 있음. TO-BE 화면 미개발로 보고 같은 ID 유지 | source 를 xlsx 로 되돌림 | 미확인 |
+| H5 SYS0022 OLAP(9행, AS-IS 신규) | SYS0022 유지, source manual | menu.csv 에 SYS0022 없음. 신규 화면이라 AS-IS 짝 없음 | source 를 xlsx 로 되돌림 | 미확인 |
+| H6 GSCM_PROGRAMINFO Program(10행) | SYS0015 유지, source manual | menu.csv 200행 SYS0015 = Program, USE_YN N | source 를 xlsx 로 되돌림 | 미확인 |
+| H7 GSCM_MESSAGEINFO Message(15행) | GSCM_MESSAGEINFO 유지, source manual. 다른 선택지는 SYS0001 연결. 고르면 SYS0001 행 2건(GSCM_MESSAGEINFO, SYS0001 신규)이 됨 | menu.csv 186행 SYS0001 = Message. 16행 SYS0001 신규 행이 SYS0001 을 씀 | source 를 xlsx 로 되돌림 | 미확인 |
+| H8 제외 화면 DMF0022, DMF0051, DMF0081(44, 45, 40행) | 같은 ID 유지, source manual | menu.csv 49행 DMF0022 USE_YN Y, 64행 DMF0051 USE_YN N, 74행 DMF0081 USE_YN N. Doc/asisfacts/screens 3폴더 있음 | source 를 xlsx 로 되돌림 | 미확인 |
+
+## 2026-12-03 14:3x 사용자 매뉴얼 SYSTEM Notice Setup 장표 권장안(개선안 20261201154552_SELF)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 | 사용자 확인 |
+|---|---|---|---|---|
+| I1 vmw_screen_rules.csv 12행 SYS0018 | exclude 유지, alias SYS0016 으로 바꾸지 않음. 다른 선택지는 alias SYS0016. 고르면 VM 화면 목록(flow-panel.js 등)에서 SYS0018 이 SYS0016 으로 바뀌고 매뉴얼 장표 결과는 같음 | 12-03 14:25 반영 전 실행 python tools/Docs/user_manual.py prep --module SYSTEM 출력 '화면 범위 규칙으로 ID 바꿈: SYS0018 → SYS0016'. plan.json order 에 SYS0016 있음, SYS0018 없음, notInCapture 0건. 12-01 추가된 capture_moves 가 exclude 화면 캡처를 ui_design_split.csv capture_id 로 옮겨 개선안 목적을 처리함. 이 실행이 ui_design_split.csv SYS0016 행 capture_id 를 SYS0018 → SYS0016 으로 바꾸고 Doc/UserManual/_capture_ids.json, captures/SYS0016.png, content/SYS0016.json 을 만듦 | vmw_screen_rules.csv 12행을 SYS0018,alias,SYS0016 으로 바꿈 | 미확인 |
+| I2 content/SYS0018.json 내용을 SYS0016 으로 옮길지 | 옮기지 않음. prep 이 content/SYS0016.json(3205바이트)을 새로 만듦. SYS0018.json(11-24 13:02)은 plan 에서 빠져 쓰이지 않음 | 위 실행의 파일 시각 14:25:10 | SYS0018.json 내용을 SYS0016.json 에 복사 | 미확인 |
+
+## 2026-12-03 14:4x SSP0045 PKG_SSP0045 조회 속도 개선 권장안
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 | 사용자 확인 |
+|---|---|---|---|---|
+| J1 7. Inspection plan 분기 | 출하 행 INSERT 에서 떼어 내 특성 공정 변수 10개 IN 목록으로 실행. 10개 초과면 종전 서브쿼리 문장 | _artifacts/_diagnostics/SSP0045_PERF_20261203/07_insp_82P*.log 서브쿼리 1,440,000 gets, 변수 IN 목록 711,000 gets. 사내 6개 조회 결과 해시 수정 전후 일치 | A_DB/99_ROLLBACK.sql 또는 11_apply_tuning.py restore | 미확인 |
+| J2 대상 품목 0건 | GT_SSP0045_FILTER 0건이면 7번 INSERT 건너뜀 | SQL*Plus(NLS KOREAN) 81/P 0행 조회에서 이 문장이 5.52초, 1,184,668 gets. 건너뛴 뒤 0.13초 | 같은 원복 | 미확인 |
+| J3 BOD 팝업 인덱스 | 추가하지 않음 | 09_popup_BASE.log 재조회 0.05~0.06초, 4,900 gets | 해당 없음 | 미확인 |
+| J4 SCM_DNM_PLAN_FROZEN_V(FP_MGR) 수정 | 이번에 하지 않음. 남은 5.5초(1,184,666 gets)는 이 뷰 안 사업부, 품목 조건 미전달이 원인 | 06_FP_MGR.IF_FP_RELEASE_PLAN_V.sql, 14_plan_L1267.txt | 해당 없음 | 미확인 |
+| J5 클라우드 02 구간(FG 출하계획 대상 8.7초) 조치 | 뷰 수정, 인덱스 추가 전에 확인 SQL UI_구간점검02_SSP0045_20261203_1527.sql 회신을 먼저 받음 | 사내 REGEXP 판정 19,255행 0.37초, INSTR, TRANSLATE 판정 0.05초, 결과 다른 행 0. 클라우드 같은 스캔 7.72초가 판정 비용인지 미확인 | 해당 없음 | 미확인 |
+| J6 클라우드 optimizer_adaptive_plans TRUE, optimizer_dynamic_sampling 2 적용 방법 | PKG_SSP0045.P_SSP0045_GET_SHIPMENT_REQUEST 조회 문장 25곳에 OPT_PARAM 힌트. ALTER SESSION 은 WAS 풀 세션에 값이 남고 V$PARAMETER 권한 없이 원래 값을 되돌릴 수 없어 제외 | 사내 6조합 2회 결과 해시 일치. 결과 조회 문장은 실행마다 새 자식 커서(Auto Reoptimization Mismatch, 19회 중 17개, 회당 0.7~4.8초)가 사내에서 측정됨. 클라우드 영향 미측정 | SSP0045_OPTPARAM_CLOUD_20261203 99_ROLLBACK, 사내 26_optparam.py restore | 클라우드 적용 회신 대기 |
+| J7 클라우드 82 사업부 53초(OPT_PARAM 적용 뒤) 보완 대상 | 구간 점검 UI_구간점검03_SSP0045_82_20261203_1604.sql 회신을 먼저 받고 가장 긴 구간을 고침 | 사내 82/P 6.93~7.17초 중 Inspection plan 5.52~5.90초(읽기 1,184,204, 결과 0행). SCM_DNM_PLAN_FROZEN_V 안 FP_DAILY_PRODUCTIOIN_PLAN_H 4.12초, SCM_DAILY_PRODUCT_RESULT_H 1.00초. 뷰가 558행을 만든 뒤 대상 품목 30개와 맞춰 0행이 됨. 클라우드 같은 구간인지 미확인 | 해당 없음(조회 전용) | 클라우드 회신 대기 |
+| J8 클라우드 82/P Inspection plan 보완 방법 | PKG 안에서 줄일 방법 없음으로 판단. FP_MGR.IF_FP_RELEASE_PLAN_V 조회 순서 변경 또는 FP_DAILY_PRODUCTIOIN_PLAN_H 품목 인덱스를 FP 담당과 협의 후보로 둠 | 클라우드 1604 회신: 82/P 첫 실행 60.69초 중 Inspection 54.23초(디스크 대기 40.51초, 디스크 읽기 170,731), 같은 문장 메모리에 있을 때 4.89~5.03초. 화면 세션 6회 평균 30.4초. 사내 측정: 대상 품목 30개로 원천 표 미리 확인 120초 넘어 중단(ITEM_ID 앞자리 인덱스 없음). 뷰가 사업부 전체 558행을 만든 뒤 품목과 맞춰 0행 | 해당 없음(변경 없음) | 사용자 결정 대기 |
+
+## 2026-12-04 07:4x VM 멀티 프로젝트 P4 GATE 다시 판정 권장안(BATCH JOB B20261202_110738xxxg2 · 개선안 20261204035313_SELF)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 | 사용자 확인 |
+|---|---|---|---|---|
+| K1 묶음 2~6 게이트 1~5(앞 판정 사람 확인 2번) | 지금 반영을 두고 묶음 2~6 원장을 git 008e3d077 판 사본으로 만든 뒤 묶음 순서대로 게이트 1~5 를 확인 모드로 실행 | 07:21:48~07:41:20 측정. 게이트 1, 2, 5 는 6묶음 통과(B3 게이트 1 은 다른 작업 수정 중 실패, 07:41:49 단독 재실행 PASS 52). 게이트 3, 4 실패는 P4 밖 원인(p4/REPORT.md GATE 다시 판정 절) | B2~B6/ledger.json 과 backup/ 을 지우고 summary.json 을 *.bak_20261204_regate 판으로 둠 | 미확인. 사용자 상시 지시(2026-12-03)에 따라 권장안 진행 |
+| K2 묶음1 실패 뒤 묶음 2~6 진행(앞 판정 사람 확인 3번) | 되돌리지 않고 K1 게이트 결과로 판정 | 6묶음 게이트 5 바꿔 끼우기 185, 45, 28, 5, 12, 77파일 충돌 0, 행 차이 0. 되돌리면 173파일을 반영 전으로 돌리고 다시 반영해야 함 | p4_bundle.py revert B2~B6 로 묶음 2~6 파일을 원장 사본으로 되돌린 뒤 묶음 순서대로 다시 반영 | 미확인. 사용자 상시 지시(2026-12-03)에 따라 권장안 진행 |
+| K3 묶음6 바꿔 끼우기 제외 | 다른 작업 d352ef74 가 고치는 extension.js, orch-agent.js, orch-improve.js, workbench.js 와 B1 원장에서 뺀 5개, 모두 9개를 B6 원장 excluded 로 둠 | 게이트 5 는 원장 파일을 반영 전 사본으로 바꿔 끼웠다가 되돌림. 다른 작업이 고치는 중인 파일을 바꿔 끼우면 그 작업 변경이 덮일 위험이 있음 | %TEMP%\p4_regate\build.py BUSY 목록에서 빼고 다시 실행한 뒤 B6 게이트 5 재실행 | 미확인 |
+
+## 2026-12-04 09:4x VM 멀티 프로젝트 P5 팩 추출 권장안(BATCH JOB B20261202_110738xxxx · 개선안 20261204080750_SELF_2)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 | 사용자 확인 |
+|---|---|---|---|---|
+| L1 P5 팩 폴더와 CORE 폴더 위치 | 팩 폴더는 tools/packs/<축>/<이름>. P9 에서 VibeCore/packs 로 옮김. CORE 폴더는 P5 에서 만들지 않고 P9 에서 만듦 | 이 파일 252줄 'CORE 폴더는 P5 또는 P9 에서 만듦'. 플랜 500줄 P5 = 처음에는 옮기지 않고 목록만. CORE 폴더를 P5 에서 만들면 P9 이동 때 경로를 한 번 더 바꿈 | 팩 폴더를 VibeCore/packs 로 바로 만들고 P5 에서 CORE 폴더 생성 | 미확인. 사용자 상시 지시(2026-12-03)에 따라 권장안 진행 |
+| L2 P5 계약 파일 위치 | tools/packs/contract_v1.json 하나에 계약 함수 이름을 적음 | 12-04 09:45 tools/packs/contract_v1.json 있음. pack_members.csv '맡는 계약' 열(tobeFacts, genGate, tobeProbe 등)이 이 이름을 씀 | 계약을 팩마다 pack.json 안으로 나누고 contract_v1.json 삭제 | 미확인 |
+| L3 P5 playwright 처리 | CORE 시험 도구로 두고 7팩에 넣지 않음. 다른 팩 낱말 없이 playwright 만 있는 13행은 pack_members.csv 에 넣지 않음 | P0 asset_class.csv pack 값 playwright 17행, pack_name_map.csv 16행 P0 PACK 21행. 7팩(csharp-winforms, db-first, mssql, oracle19c, react18-nscm, springboot35-mybatis, wijmo-flexgrid)에 없음. E2E 와 CheckList 는 프로젝트 기술과 관계없이 화면을 띄워 잼 | playwright 팩을 만들고 pack_name_map.csv 16행 팩 열을 playwright 로, 보류 13행을 pack_members.csv 에 추가 | 미확인 |
+| L4 P5 섞인 파일(여러 팩 낱말) | 낱말 줄 수가 가장 많은 팩을 주 팩으로 두고 나머지 팩은 보조 팩 열에 적음. 같으면 pack_name_map.csv 순서 앞 팩 | 12-04 09:45 실측 pack_members.csv 1,188행, 파일 676개 중 섞인 파일 288개. 처리 규칙이 없으면 한 파일이 팩 2곳 이상으로 옮겨짐 | 보조 팩 열을 지우고 팩마다 한 행씩(지금 1,188행 형태) 되돌림 | 미확인 |
+| L5 P5 팩 selftest 범위 | DB 접속과 실행 화면 없이 함. 파서·규칙 입력은 팩 폴더 안 시험 자료만 씀 | 플랜 99줄 팩 구성에 selftest, 172줄 팩 selftest 통과가 조건. DB 접속이나 화면 실행을 넣으면 CheckList, 사내 DB 사용 중에 시험이 막힘(D5 NSCM 병행 방식, 플랜 596줄) | selftest 에 DB 접속 확인, 화면 1개 실행 단계를 추가 | 미확인 |
+
+## 2026-12-04 10:1x VMU, VMA 쌍둥이와 BATCH JOB 멈춤 권장안(VMA 대화)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 | 사용자 확인 |
+|---|---|---|---|---|
+| M1 VMU 작업 고르기 범위 | 대분류 화면 검증, DB·화면 보완, 이관·검증 쿼리 + VM 도구, VMO·BATCH JOB 이 아닌 분류 중 화면 ID 있는 글만 보임. 화면 ID 1개인 글은 현재 VMU 화면 ID 로 바꿔 채움 | 사용자 지시 '작업 고르기 중 UI 전용'. task-pick.js isUi | task-pick.js.bak 설치 태그 .bak_20261204_vmu | 권장안 적용, 확인 대기 |
+| M2 추천 프롬프트 규칙 | 남은 항목 → 추가 조치 → 추천 순서. 추천 = 미확인 줄 먼저, VMU 는 '<화면ID> 이번 변경을 화면에서 확인', VMA 는 '이번 작업 결과를 점검' | 사용자 지시 '없을 때도 VMA, VMU 둘 다 추천'. 10:11 Edge 확인 3종 일치 | workbench.js suggRec | 권장안 적용, 확인 대기 |
+| M3 사람 결정 질문 자동 결정 | 선택 창 30분 응답 없음 = 권장안으로 진행(orch.decideAutoMin 30). 사람 승인 대상 개선안은 자동 승인 안 함 | 사용자 상시 지시 12-03 '사람 판단 기다리지 않고 권장안', 12-04 '사용자 판단 최소화' | harness.json orch.decideAutoMin 0 = 자동 결정 끔 | 권장안 적용, 확인 대기 |
+| M4 결과 뒤 끝나지 않는 AI 실행 | 결과 줄을 받은 뒤 15초(orch.agentAfterResultSec) 안에 안 끝나면 프로세스 묶음 끊고 결과대로 판정 | 12-04 08:22 결과 success 뒤 08:48 시간 초과 실패, 반영 되돌림 실측 | orch.agentAfterResultSec 값 변경 | 권장안 적용, 확인 대기 |
+| M5 VMU 쌍둥이 범위 | 공통 = 스피너, 탭 줄 프롬프트, Console 글꼴, 작업 고르기, 권장·추천 글, 완료 ✔, 작업 중 추가 요청 합침, 다시 로드 복원, Console 지우기. 다른 채로 둠 = VMA 이름(첫 프롬프트 이름), BATCH JOB 등록 버튼, Log 탭 숨김, Task 줄 Console 표시, History = Task | 사용자 지시 'VMA 는 BATCH JOB, 일반 작업, VMU 는 UI 종속 작업 차이만'. VMU 이름은 화면 ID(11-03 명명 규칙), Log 탭은 VMU 화면 체인이 씀 | workbench.js.bak_20261204_vmu(설치 폴더) | 권장안 적용, 확인 대기 |
+| M6 작업 중 추가 프롬프트 목록 | 남은 일만 적던 목록 → 전체 목록(끝남, 진행 중, 남음, 새 요청 상태 표시) | 사용자 지시 '변경된 전체 작업목록을 보여주고 계속 진행(VMA, VMU 공통)' | workbench.js FREE_ORDER_FIRST | 권장안 적용, 확인 대기 |
+
+## 2026-12-04 10:1x VM 멀티 프로젝트 P5 팩 selftest 일괄 실행 권장안(BATCH JOB B20261202_110738xxxx · 개선안 20261204080749_SELF)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 | 사용자 확인 |
+|---|---|---|---|---|
+| N1 pack.json 필수 키 7개 중 빈 키 처리 | name, axis, provides, selftest 가 없으면 실패. skills, requires, members 가 없으면 빈 키 목록에 적고 실패로 보지 않음. 같은 뜻 키를 받음(name ← pack, requires ← requires_tools, selftest ← entry.selftest 또는 팩 폴더 selftest 파일) | 10:13 실측 7팩 중 키 7개 다 있는 팩 csharp-winforms 1개. 빈 키 mssql(skills, members), db-first(skills), springboot35-mybatis(requires, members), oracle19c(members), react18-nscm(members), wijmo-flexgrid(skills, requires, members). pack.json 7개는 이번 안 대상 밖 | node tools/packs/selftest_all.js --strict 로 실행하면 빈 키도 실패. 빈 키를 채우는 안은 후속 항목 | 미확인. 사용자 상시 지시(2026-12-03)에 따라 권장안 진행 |
+
+## 2026-12-04 10:4x SSP0045 FP 계획 표 IX06 사용(사내 적용, 클라우드 SQL 전달)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 | 사용자 확인 |
+|---|---|---|---|---|
+| K1 사내 ZIOUI1 IX06 적용 유지 | IX06_FP_DAILY_PRODUCTIOIN_PLAN_H 생성(1,009초, 304MB), IF_FP_RELEASE_PLAN_V 174행 힌트 IX01 → IX06, IX06 VISIBLE 상태로 둠 | 같은 조회 552행, 수량 합 12,619,597, 투입 합 12,721,101 변경 전후 같음. 읽은 블록 1,178,976 → 463,602, 5.67초 → 1.16초. 화면 82/P 3.1초(12-03 6.2초) | FP_IX06_원복_SSP0045_20261204_1030.sql(보관 표 SYSTEM.ZB_FPV_SSP0045_20261204), 인덱스 삭제는 FP_인덱스_SSP0045_20261203_1627_원복.sql | 미확인. 사용자 상시 지시(2026-12-03)에 따라 권장안 진행 |
+| K2 클라우드 뷰에 IX01 힌트가 없을 때 | 뷰는 바꾸지 않고 IX06 VISIBLE 만 함. [F0] 힌트 줄 회신 뒤 뷰 변경 문구 확정 | 12-04 09:42 클라우드 회신 뷰 길이 27,217자, IX01 힌트 0곳(사내 27,623자, 1곳) | FP_IX06_원복 [R1] INVISIBLE | 미확인 |
+
+## 2026-12-04 10:3x 자동 승인 확대와 결정 팝업 권장안(VMA 대화)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 | 사용자 확인 |
+|---|---|---|---|---|
+| N1 실행 hook 스크립트 | 자동 반영 | 사용자 지시 '추가, 보완은 전부 자동'. 11-26 이후 사람 승인 16건 중 5건이 hook 안 | harness.json orch.hookAutoApply false | 권장안 적용, 확인 대기 |
+| N2 저장소 밖 경로 | 임시 폴더, 휴지통, VM 설치 폴더만 자동. 그 밖(C:/Users/LG/p4_scratch 같은 곳)은 승인 유지 | 사용자 지시 'VM과 선택 프로젝트 안이면 삭제 가능' | orch.outsideAutoRoots 에 경로 추가 | 권장안 적용, 확인 대기 |
+| N3 승인으로 남긴 대상 | AS-IS 소스(GSCM/), 작업 모드 값 변경, DB MODE 의 FE·BE 소스, .claude/settings.json | AS-IS 는 수정하지 않음, 작업 모드는 사용자가 고르는 값, FE·BE 는 실행 hook 이 막음, settings 는 반영 세션 권한 밖 | 해당 없음 | 권장안 적용, 확인 대기 |
+| N4 추천 프롬프트 AI 호출 | 남은 항목, 추가 조치 없는 답변마다 haiku 1회 | 10:27 실측 4.8초 | orch.nextPromptAi false | 권장안 적용, 확인 대기 |
+
+## 2026-12-04 11:0x 자동 승인 = 금지 목록 방식(VMA 대화)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 | 사용자 확인 |
+|---|---|---|---|---|
+| P1 금지 목록 기본값 | AS-IS 소스(GSCM/), 작업 모드 값 변경, DB MODE 의 FE·BE 소스 3개만 승인. 저장소 밖 경로, .claude 설정, 실행 hook 은 자동 | 사용자 지시 '해서는 안 되는 것만 사용자가 지정, 지금 범위는 전체 자동'. 3개는 사용자가 앞서 정한 규칙(CLAUDE.md 작업 모드, AS-IS 수정 안 함) | harness.json orch.autoDenyKeys 에 키 추가(outside, settings, hook) 또는 3개 중 빼기 | 권장안 적용, 확인 대기 |
+| P2 사람 결정 질문 | 권장안이 있으면 묻지 않고 바로 권장안(orch.decideAutoMin 0). 권장안 없는 질문만 팝업 | 10:56 선택 창 질문(실행 hook check-work-mode.ps1 의 db-first 팩 경유 적용)을 사용자가 권장안으로 고름 | orch.decideAutoMin 30 = 30분 기다린 뒤 권장안 | 권장안 적용, 확인 대기 |
+| P3 보류 풀기 | 대기 개선안 4건 보류 해제(20261126223020_SELF_2, 20261201104726_SELF BE 로그 사본 삭제, 20261130144533_SELF, 20261201113001_SELF .claude/hooks) | 새 기준 자동 대상. 11:00 재판정 | %TEMP%/vmacheck/prop_bak 사본으로 되돌림 | 권장안 적용, 확인 대기 |

@@ -1,31 +1,45 @@
 {
-  "id": "20261202184837_SELF",
-  "at": "2026-12-02T18:48:37+09:00",
-  "ms": 1796204917043,
-  "source": "self",
-  "status": "pending",
-  "sig": "vm state key.js keys 의 at 줄 번호 갱신",
-  "title": "vm-state-key.js KEYS 의 at 줄 번호 갱신",
-  "evidence": "vm-state-key.js:12,15 at = workbench.js:815,3346,…,3262,3643. 이번 반영 뒤 실제 줄 = 823,3354,3382,3386,3529,3533,3713,3717(lastId), 3270,3651(logOn), 814(stateKey)",
-  "targets": [
-    "tools/VibeManager/vm-state-key.js",
-    "tools/VibeManager/test/t_state_key.js"
-  ],
-  "before_after": "at 문자열의 workbench.js 줄 번호 → 현재 줄 번호",
-  "verify": "grep -n \"skey(\" tools/VibeManager/workbench.js 와 at 값 대조",
-  "rollback": "vm-state-key.js 이전 판 복원",
-  "impact": "fix",
-  "level": "",
-  "levelWhy": "",
-  "incident": "",
-  "screen": "",
-  "history": [],
-  "self": true,
-  "check": "FU",
-  "selfKey": "FU|20261202171747_SELF",
-  "kind": "fix",
-  "testsAdded": [
-    "tools/VibeManager/test/t_state_key.js"
-  ],
-  "waitNote": "앞 차례 대기: 20261202185736_SELF"
+ "id": "20261202184837_SELF",
+ "at": "2026-12-02T18:48:37+09:00",
+ "ms": 1796204917043,
+ "source": "self",
+ "status": "pending",
+ "sig": "vm state key.js keys 의 at 줄 번호 갱신",
+ "title": "vm-state-key.js KEYS 의 at 줄 번호 갱신",
+ "evidence": "vm-state-key.js:12,15 at = workbench.js:815,3346,…,3262,3643. 이번 반영 뒤 실제 줄 = 823,3354,3382,3386,3529,3533,3713,3717(lastId), 3270,3651(logOn), 814(stateKey)",
+ "targets": [
+  "tools/VibeManager/vm-state-key.js",
+  "tools/VibeManager/test/t_state_key.js"
+ ],
+ "before_after": "at 문자열의 workbench.js 줄 번호 → 현재 줄 번호",
+ "verify": "grep -n \"skey(\" tools/VibeManager/workbench.js 와 at 값 대조",
+ "rollback": "vm-state-key.js 이전 판 복원",
+ "impact": "fix",
+ "level": "",
+ "levelWhy": "",
+ "incident": "",
+ "screen": "",
+ "history": [
+  {
+   "at": "2026-12-03 18:26:24",
+   "by": "사용자",
+   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
+  }
+ ],
+ "self": true,
+ "check": "FU",
+ "selfKey": "FU|20261202171747_SELF",
+ "kind": "fix",
+ "testsAdded": [
+  "tools/VibeManager/test/t_state_key.js"
+ ],
+ "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+ "park": {
+  "group": "보완",
+  "at": "2026-12-03 18:26:24",
+  "by": "사용자 지시 2026-12-03 재취합",
+  "from": "지금 묶음"
+ },
+ "autoWaitMs": 1801473984264,
+ "autoTried": false
 }

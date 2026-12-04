@@ -1,0 +1,31 @@
+{
+  "id": "20261204044432_VISION_2",
+  "at": "2026-12-04T04:44:32+09:00",
+  "ms": 1796327072978,
+  "source": "vision",
+  "status": "pending",
+  "sig": "batch|urgent|sn limith",
+  "title": "시한 있는 문장 규칙 정리 안(S11 L1)을 BATCH JOB 보류(park)와 마무리 뒤 미룸에서 뺌",
+  "evidence": "orch-batch.js:34 urgent() 가 selfKey S1, S2, S4 와 approvedWait 만 급한 안으로 봄. :451 이 run 단계에서 급하지 않은 대기 안을 전부 '마무리 뒤 일괄'로 미룸. 20261203150018_SELF(selfKey S11|L1, 대상 orch-selfcheck.js 문구 1건)는 park {group 보완, at 2026-12-03 18:26:24, by '사용자 지시 2026-12-03 재취합'}, autoWaitMs 1801473984264. styleRule overdueAfterEff 1, remain 2. 12-03 재취합 지시(보완 안 보류)와 문장 규칙 시한(limitH 24)이 부딪힘. 이 안은 S11 L1 문구 정리만 보류에서 뺌",
+  "targets": [
+    "tools/VibeManager/orch-batch.js"
+  ],
+  "before_after": "urgent(): S1, S2, S4, 사람 승인 안만 → S11|L1 안도 급한 안. park 대상 고르기와 :451 미룸에서 이 안을 빼고 BATCH JOB 항목 사이 빈 자리에서 반영",
+  "verify": "node -e 로 orch-batch.js urgent({selfKey:'S11|L1'}) 반영 전 false(34행 정규식 기준) → 반영 뒤 기대 true. urgent({selfKey:'S9|x'}) 는 false 유지. 시험 파일 위치는 미확인이라 시험 추가 건수는 반영 전 미측정",
+  "rollback": "반영 백업으로 orch-batch.js 복원",
+  "impact": "core",
+  "level": "L2",
+  "levelWhy": "효력 뒤 시한(24시간) 초과 1건(12-02 17:50 증가, openMin 2088). 판정 이력 11-27 어긋남, 11-29 맞음, 12-01 맞음이라 연속 조건 아님",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "VM 화면 문구가 문장 규칙을 어기면 24시간 안에 고친다는 규칙을 지키려고, 문구 1줄 정리 안은 BATCH JOB 보류와 상관없이 빈 자리에서 처리합니다.",
+    "risk": "12-03 '보완 안은 프로젝트 도입 뒤' 지시의 예외가 생깁니다. 대상은 문장 규칙 정리 안으로 한정합니다.",
+    "undo": "개선안 탭에서 되돌리기."
+  },
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796352969906,
+  "batchWait": "B20261202_110738xxxx"
+}

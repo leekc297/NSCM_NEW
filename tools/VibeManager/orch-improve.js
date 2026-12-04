@@ -38,6 +38,8 @@ function list() {
   let names = []; try { names = fs.readdirSync(propDir()).filter(f => f.endsWith('.json')).sort().reverse(); } catch { }
   return names.map(n => readJson(path.join(propDir(), n), null)).filter(Boolean);
 }
+/** 개선안 전체(이름 자르기 없음). 화면에 보낼 행과 감지기 원본이 같은 목록에서 고름(개선안 20261202091416_SELF, orch-viewlist.js) */
+function listAll() { return list(); }
 function get(id) { return readJson(path.join(propDir(), `${id}.json`), null); }
 function save(pr) { writeJson(path.join(propDir(), `${pr.id}.json`), pr); changed(); return pr; }
 function log(pr, by, what, extra) { pr.history = pr.history || []; pr.history.push(Object.assign({ at: nowLocal(), by, what }, extra || {})); return pr; }
@@ -100,7 +102,10 @@ function add(o, source) {
   if (o.plain && typeof o.plain === 'object') pr.plain = { what: String(o.plain.what || '').slice(0, 300), risk: String(o.plain.risk || '').slice(0, 300), undo: String(o.plain.undo || '').slice(0, 300) }; // 승인 대상의 업무 말 설명
   if (source === 'self') { pr.self = true; pr.check = String(o.check || ''); pr.selfKey = String(o.selfKey || ''); }
   // 개선안 20261127102322_SELF(L4 원장 20261126001528_VISION 단계 2): 재발 서명. 정규화 = orch-recursig.js norm(빈 서명 = 저장 안 함)
-  if (o.recurSig) { try { const rs = require('./orch-recursig').norm(o.recurSig); if (rs) pr.recurSig = rs; } catch (e) { errlog.note('orch-improve', 'recurSig', e); } }
+  //   개선안 20261203133824_SELF: norm 이 null 이고 입력 events 가 있으면 원문 글을 pr.recurSigUnparsed 에 남김(셈과 L4 판정에는 쓰지 않음, 최대 10개, 글마다 200자)
+  if (o.recurSig) { try { const rs = require('./orch-recursig').norm(o.recurSig); if (rs) pr.recurSig = rs;
+    else if (o.recurSig && Array.isArray(o.recurSig.events) && o.recurSig.events.length) { const raw = [...new Set(o.recurSig.events.map(e => (e && typeof e === 'object' ? JSON.stringify(e) : String(e == null ? '' : e).trim()).slice(0, 200)).filter(Boolean))].slice(0, 10); if (raw.length) pr.recurSigUnparsed = raw; }
+  } catch (e) { errlog.note('orch-improve', 'recurSig', e); } }
   // 개선안 20261123122722_SELF: 종류(detector = 감지기 추가, 감시 시작점 · fix = 결함 수정)를 등록 때 저장. 판정 = orch-ladder.js proposalKind
   try { const lad = require('./orch-ladder'); if (lad && typeof lad.proposalKind === 'function') pr.kind = lad.proposalKind(pr); } catch { /* 사다리 모듈 없음: kind 없이 저장, scan() 이 targets 로 판정 */ }
   if (source === 'self' || o.gated) addTestTargets(pr);
@@ -208,7 +213,7 @@ function digest(days) {
   const steps = {}, waits = {}, chains = {}, claude = { n: 0, fail: 0, timedOut: 0, stopped: 0, noResult: 0, ms: 0, cost: 0, costN: 0, retry: 0, waitMs: 0 }, procs = {};
   // VMO 개선안 20261119193539_REVIEW_4(사용자 승인 2026-11-19): 끝 사건 없이 사라진 대기와 Claude 호출도 센다 — 종전에는 wait.end · claude.end 만 세어 중간에 끝난 실행의 대기 3건과 호출 1건이 집계에 없었다
   const wOpen = new Map(); const wKey = e => `${e.src}:${e.pid}:${e.kind}:${e.screen || ''}`; const wOf = k => waits[k] || (waits[k] = { kind: k, n: 0, sec: 0, max: 0, gaveUp: 0, screens: {}, started: 0, gone: 0, goneSec: 0, goneUnknown: 0, open: [] });
-  let cStart = 0; const cByP = {}; const cWaitEvs = [];
+  let cStart = 0; const cByP = {}; const cWaitEvs = []; const scs = {};
   // 개선안 20261130010108_REVIEW: claude.start 를 pid, childPid 로 claude.end 와 짝 맞춰 남은 것을 목록(unfinishedRows)으로 남김. childPid 가 없는 기록은 화면, 라벨이 같은 것을 먼저 맞춤. 창 다시 로드로 끊긴 것(run.cut)은 cutByReload 로 셈
   const cOpen = new Map(); let cCut = 0; const cKey = e => `${e.pid}:${e.childPid || ''}`;
   const cDrop = (k, i) => { const l = cOpen.get(k); l.splice(i, 1); if (!l.length) cOpen.delete(k); };
@@ -267,6 +272,9 @@ function digest(days) {
     if (e.type === 'step.end') { const k = EK.stepBase(e); /* 개선안 20261122130655_REVIEW_3: 문서 생성(:--docs)을 측정과 따로 집계 */ const s = steps[k] || (steps[k] = { key: k, actor: e.actor, n: 0, fail: 0, stopped: 0, stoppedBy: newStopBy(), cancel: 0, cancelMs: 0, warn: 0, ms: [], runs: [], repairs: 0 }); s.n++; if (e.status === 'FAIL') { if (wasStopped(e)) { s.stopped++; countStop(s, e); } else s.fail++; } /* 개선안 20261125123144_REVIEW_2: 취소(CANCEL) = 중지 표시(stopped)면 stopped, stoppedBy 에 더하고 아니면(AI 사용 불가 등) cancel 로 셈. 취소 단계 소요는 중앙값, p90 에서 뺌 */ const cancel = e.status === 'CANCEL'; if (cancel) { if (e.stopped === true || wasStopped(e)) { s.stopped++; countStop(s, e); } else s.cancel++; } if (e.status === 'WARN' || e.status === 'HOLD') s.warn++; if (e.ms_run && !cancel) { s.ms.push(e.ms_run); s.runs.push(e); } else if (e.ms_run) s.cancelMs += e.ms_run; s.repairs += e.repairs || 0; }
     else if (e.type === 'wait.end') { const w = wOf(e.kind); wOpen.delete(wKey(e)); w.n++; w.sec += e.sec_wait || 0; w.max = Math.max(w.max, e.sec_wait || 0); if (e.gave_up) w.gaveUp++; if (e.screen) w.screens[e.screen] = (w.screens[e.screen] || 0) + (e.sec_wait || 0); }
     else if (e.type === 'chain.start') { if (e.runId) chOpen.set(e.runId, e); }
+    // 2026-12-03 사용자 지시: 사용자가 중지하고 삭제한 실행(job.delete, job.autodelete, progress.drop userDrop·jobRemove·ttl·normalEnd) = 끝 기록. 끝 기록 없음(noEnd)에서 뺌(orch-state 와 같은 기준)
+    else if (e.type === 'job.delete' || e.type === 'job.autodelete') { if (e.job) for (const [k, o] of chOpen) if (o.job === e.job) chOpen.delete(k); }
+    else if (e.type === 'progress.drop' && e.runId && /^(userDrop|jobRemove|ttl|normalEnd)$/.test(String(e.why || ''))) chOpen.delete(e.runId);
     // 개선안 20261126214604_REVIEW: 창 다시 로드로 끊긴 체인(run.cut) = 끝 기록 없음(noEnd)에서 빼고 cutByReload 로 셈. runId 또는 주인 PID·시작 시각이 같은 chain.start
     else if (EK.is.runCut(e)) { for (const r of EK.cutRuns(e)) { if (r.what === 'claude') cCutRun(r, e); if (r.what !== 'chain') continue; let hit = r.runId && chOpen.has(r.runId) ? r.runId : ''; if (!hit) for (const [k, o] of chOpen) if (EK.cutMatchStart(o, r, e)) { hit = k; break; } if (!hit) continue; const o = chOpen.get(hit); chOpen.delete(hit); const c = chOf(o.chain || o.chainLabel, o.chainLabel); (c.cut || (c.cut = [])).push(o); } }
     else if (e.type === 'chain.end') { if (e.runId) chOpen.delete(e.runId); const k = e.chain || e.chainLabel; const c = chOf(k, e.chainLabel); c.n++; if (e.ok) c.ok++; else if (wasStopped(e)) { c.stopped++; countStop(c, e); } else { c.fail++; if (c.failRows.length < 10) { const rows = Array.isArray(e.rows) ? e.rows : []; const f = rows.find(r => r && r.status === 'FAIL') || rows.find(r => r && e.failNo != null && r.no === e.failNo); c.failRows.push({ runId: e.runId || '', screen: e.screen || '', failNo: e.failNo != null ? e.failNo : (f ? f.no : null), task: (f && f.task) || '', why: String(e.why || (e.runId && stepFailWhy.get(e.runId)) || '').replace(/\s+/g, ' ').trim().slice(0, 120) }); } } if (e.runId) stepFailWhy.delete(e.runId); if (e.ms_run) c.ms.push(e.ms_run); c.claudeRan += e.claudeRan || 0; c.claudeSkipped += e.claudeSkipped || 0; if (!e.claudeRan) c.noClaude++; }
@@ -275,6 +283,8 @@ function digest(days) {
     else if (e.type === 'claude.result' && e.costUsd != null) { claude.cost += addResultCost(e); claude.costN++; }
     else if (e.type === 'claude.retry') claude.retry++;
     else if (e.type === 'claude.wait') { claude.waitMs += e.ms_wait || 0; cWaitEvs.push(e); }
+    // 개선안 20261201065648_REVIEW_2: 자가진단 실행 시간을 why, S2(전체 시험) 포함 여부로 나눠 셈
+    else if (e.type === 'selfcheck' && typeof e.sec === 'number') { const s2 = Array.isArray(e.ran) && e.ran.includes('S2'); const why = String(e.why || '미지정'); const k = `${why}|${s2 ? 1 : 0}`; const o = scs[k] || (scs[k] = { why, withS2: s2, sec: [], fail: 0 }); o.sec.push(e.sec); if (e.fail > 0) o.fail++; }
     else if (e.type === 'proc.end' && !e.server) { const k = e.label; const pr = procs[k] || (procs[k] = { label: k, n: 0, fail: 0, stopped: 0, exits: {} }); pr.n++; if (e.exit !== 0 && wasStopped(e)) pr.stopped++; else if (e.exit !== 0) { pr.fail++; pr.exits[e.exit] = (pr.exits[e.exit] || 0) + 1; } }
   }
   for (const e of wOpen.values()) wOf(e.kind).open.push(e);           // 끝 사건이 없는 대기(지금 기다리는 중인 것 포함)
@@ -310,6 +320,9 @@ function digest(days) {
   const cWaitRows = (() => { const m = {}; for (const c of cWaitEvs) { const reason = c.reason || 'busy', step = waitStep(c.label); const k = `${reason}|${step}`; const o = m[k] || (m[k] = { reason, step, ms: [] }); o.ms.push(c.ms_wait || 0); } return Object.values(m).map(o => ({ reason: o.reason, step: o.step, n: o.ms.length, sec: r1(o.ms.reduce((a, b) => a + b, 0)), medianSec: r1(med(o.ms)), maxSec: r1(Math.max(...o.ms)) })).sort((a, b) => b.sec - a.sec || b.n - a.n).slice(0, 30); })();
   const cLeft =[...cOpen.values()].flat().sort((a, b) => (b.ms || 0) - (a.ms || 0)); // 늦게 시작한 것부터 10건. live = 시작을 적은 VM 프로세스(pid) 생존
   const cLeftRows = cLeft.slice(0, 10).map(e => ({ at: e.at || '', screen: e.screen || '', source: e.source || '', label: String(e.label || '').slice(0, 80), pid: e.pid || null, childPid: e.childPid || null, live: state.pidAlive(e.pid) }));
+  // 개선안 20261201065648_REVIEW_2: selfchecks = why, S2 포함 여부별 n, 합(초), 중앙값, 최대, fail 건수. applyCost = 개선안 반영 AI 시간 합 + S2 포함 반영 게이트 합을 개선안 반영 호출 수로 나눔
+  const scRows = Object.values(scs).map(o => ({ why: o.why, withS2: o.withS2, n: o.sec.length, sec: o.sec.reduce((a, b) => a + b, 0), medianSec: med(o.sec), maxSec: Math.max(...o.sec), fail: o.fail })).sort((a, b) => b.sec - a.sec || b.n - a.n);
+  const applyCost = (() => { const ai = Object.values(cByP).filter(o => o.purpose === '개선안 반영'); const n = ai.reduce((a, o) => a + o.n, 0); const aiSec = r1(ai.reduce((a, o) => a + o.ms, 0)); const gateSec = scRows.filter(r => r.why.startsWith('개선안 반영 게이트') && r.withS2).reduce((a, r) => a + r.sec, 0); /* 다시 잰 게이트(why 뒤 괄호) 포함 */ return { aiSec, gateSec, n, perApplySec: n ? Math.round((aiSec + gateSec) / n * 10) / 10 : null }; })();
   const d = {
     at: nowLocal(), days, code: codeInfo(), events: evs.length, firstEventAt: evs.length ? evs[0].at : '', lastEventAt: evs.length ? evs[evs.length - 1].at : '',
     steps: Object.values(steps).map(s => ({ key: s.key, actor: s.actor, n: s.n, fail: s.fail, stopped: s.stopped, stoppedBy: s.stoppedBy, stoppedOther: s.stoppedOther || [], stoppedNoBy: s.stoppedNoBy || [], cancel: s.cancel, warn: s.warn, repairs: s.repairs, medianSec: r1n(s.ms), p90Sec: s.ms.length ? r1(pct(s.ms, 0.9)) : null, waitSec: r1(s.waitMs), netMedianSec: r1n(s.net), totalSec: r1(s.ms.reduce((a, b) => a + b, 0)), cancelSec: r1(s.cancelMs) })).sort((a, b) => (b.totalSec + b.cancelSec) - (a.totalSec + a.cancelSec)).slice(0, 30), // 취소 단계 소요(cancelSec)는 중앙값에서 빼고 순위에는 넣음
@@ -321,6 +334,7 @@ function digest(days) {
     chainsNoEnd: Object.values(chains).reduce((a, c) => a + (c.open || []).length, 0),
     chainsCutByReload: Object.values(chains).reduce((a, c) => a + (c.cut || []).length, 0),
     claude: { started: cStart, unfinished: cLeft.length, unfinishedRows: cLeftRows, cutByReload: cCut, runningNow: cRunning, calls: claude.n, fail: claude.fail, timedOut: claude.timedOut, stopped: claude.stopped, noResult: claude.noResult, totalSec: r1(claude.ms), costUsd: Math.round(claude.cost * 1000) / 1000, costCounted: claude.costN, costSessions: costSess.size, sessionRetry: claude.retry, waitedSec: r1(claude.waitMs), waits: cWaitRows, byPurpose: claudePurposeRows(cByP) },
+    selfchecks: scRows, applyCost,
     procFails: Object.values(procs).filter(x => x.fail || x.stopped).sort((a, b) => b.fail - a.fail || b.stopped - a.stopped).slice(0, 20),
     incidents: { total: incs.length, byRule, topRepeats: Object.values(bySig).sort((a, b) => b.n - a.n).slice(0, 15).map(s => ({ rule: s.rule, n: s.n, screens: [...s.screens], title: s.title, statuses: s.statuses, sig: s.sig })) },
   };
@@ -346,7 +360,7 @@ async function review(manual) {
     '- 필요한 수치가 집계에 없으면 그 수치를 기록하게 하는 "측정 추가" 개선안을 올린다.',
     '- 필요하면 .vibe/orch/events.jsonl · .vibe/orch/incidents/ · .vibe/logs/ · Doc/verify/<ID>/_timing.csv · _test_timing.jsonl · 해당 소스를 읽어 원인을 확인한 뒤 올린다.',
     '- 이미 올라온 개선안(아래 목록)과 같은 내용, 반려된 내용은 다시 올리지 않는다.',
-    '- 대상이 tools/VibeManager, tools/Harness, tools/E2E, tools/Docs, tools/CloudPkg 의 코드, CheckList 검사 spec(Doc/e2e/specs), 룰 문서(tools/VibeManager/rules, Doc/_rules_v2, Doc/_rules_consolidation), VM 설정(harness.json, .gitignore), 개념 문서(.vibe/orch/vision)뿐인 안과 로그(.vibe/logs, nscm-be/logs), 백업, 스냅샷 삭제 안은 impact 와 상관없이 VMO 가 승인 없이 반영한다(2026-11-23, 게이트 통과 조건, 삭제는 7일 지난 것만). 그 밖의 대상(FE, BE 소스, DB 객체, 실행 hook 스크립트(.claude/hooks, tools/Harness/hooks), .claude/settings.json, 시험 계정 설정, 작업 모드 repairScope, 코드 파일 삭제)은 사용자 승인 대상이므로 plain 에 개발 용어 없이 업무 말로 what(무엇이 달라지는지), risk(잘못되면 보이는 증상), undo(되돌리는 방법)를 1문장씩 적는다.',
+    '- 대상이 tools/VibeManager, tools/Harness, tools/E2E, tools/Docs, tools/CloudPkg 의 코드, CheckList 검사 spec(Doc/e2e/specs), 룰 문서(tools/VibeManager/rules, Doc/_rules_v2, Doc/_rules_consolidation), VM 설정(harness.json, .gitignore), 개념 문서(.vibe/orch/vision)뿐인 안과 로그(.vibe/logs, nscm-be/logs), 백업, 스냅샷 삭제 안은 impact 와 상관없이 VMO 가 승인 없이 반영한다(2026-11-23, 게이트 통과 조건, 삭제는 7일 지난 것만). 지금 기준(2026-12-04 자동 승인 확대): ' + (() => { try { return require('./orch-selfcheck').approvalNote(); } catch { return '사용자 승인 기준 읽기 실패'; } })() + ' 사용자 승인 대상이면 plain 에 개발 용어 없이 업무 말로 what(무엇이 달라지는지), risk(잘못되면 보이는 증상), undo(되돌리는 방법)를 1문장씩 적는다.',
     '- 올릴 것이 없으면 proposals 를 빈 배열로 낸다.',
     '- 마지막 출력은 아래 형식의 JSON 코드 블록 1개다.',
     impactRule(),
@@ -382,7 +396,8 @@ function backupTargets(pr) {
   //   삭제 안 판정이 빗나가면 noCopy 가 비어 다시 복사됨(11-27 10:24, 12:43). 판정과 상관없이 생성물(pt.isGen: 로그, .bak_, 스냅샷)과 orch.backupMaxMB(기본 100MB) 넘는 파일은 사본을 만들지 않음
   const maxB = Number(cfg().backupMaxMB != null ? cfg().backupMaxMB : 100) * 1048576;
   for (const t of pr.targets || []) {
-    const rel = String(t).replace(/\\/g, '/').replace(/^\.\//, ''); const src = path.resolve(root, rel);
+    // 개선안 20261201080554_SELF: 'x.js (함수 수정)' 처럼 끝 괄호를 붙인 대상도 사본을 만들도록 orch-proptarget norm 경로를 씀(종전 = 괄호 붙은 이름으로 absent)
+    const rel = pt.norm(t); if (!rel) continue; const src = path.resolve(root, rel);
     if (path.relative(root, src).startsWith('..')) continue;
     if (skip.has(rel.trim().toLowerCase())) { skipped.push(rel); continue; }
     if (pt.isGen(pt.norm(rel))) { skipped.push(rel); skipWhy.push(`${rel}(생성물)`); continue; }
@@ -491,6 +506,13 @@ async function flakyRecheck(o) {
 }
 /** 2026-11-23 같은 지시: Claude 반영 세션(--permission-mode acceptEdits)은 .claude/ 아래 설정 파일을 고칠 수 없다(18:12 20261122140538_VISION 'you haven't granted it yet'). 이런 대상이 든 안은 AI 를 부르지 않는다 */
 const CLAUDE_PROTECTED = /^\.claude\/settings(?:\.local)?\.json$/;
+// 2026-12-04 사용자 지시 '해서는 안 되는 것만 사용자가 지정, 그 밖은 전부 자동': 반영 세션 권한. .claude/ 아래 대상 = 권한 확인 없음(acceptEdits 가 거부함), 저장소 밖 대상 = 그 폴더를 작업 폴더로 더함
+function applyPerm(pr) {
+  const o = {}; let ts = []; try { ts = pt.targets(pr); } catch { ts = []; }
+  if (ts.some(t => /^\.claude\//.test(t))) o.permissionMode = 'bypassPermissions';
+  const dirs = [...new Set(ts.filter(t => /^[A-Za-z]:[\\/]/.test(t)).map(t => path.dirname(t.replace(/[\\/]+$/, ''))).filter(d => d.length > 3))];
+  if (dirs.length) o.addDirs = dirs; return o;
+}
 function restoreTargets(pr, opt) {
   const root = P().root; const dir = path.join(orchDir(), 'snap', `prop_${pr.id}`); const b = readJson(path.join(dir, 'before.json'), null); if (!b) return { ok: false, why: '사본 없음' };
   const done = [], fail = [], skipped = []; const after = (opt && opt.force) ? null : readJson(path.join(dir, 'after.json'), null);
@@ -519,7 +541,8 @@ function recoverInterrupted(id) {
   try { const af = readJson(path.join(dir, 'after.json'), null) || { at: nowLocal(), sig: {} }; if (logRel) af.log = logRel; writeJson(path.join(dir, 'after.json'), af); } catch (ex) { errlog.note('orch-improve', 'recoverAfter', ex); }
   const rs = restoreTargets(pr);
   pr.status = 'pending'; pr.autoTried = false; pr.interrupted = true; if (pr.autoTries) pr.autoTries = Math.max(0, pr.autoTries - 1);
-  const note = `반영 도중 VMO 가 다시 시작됨(창 다시 로드). ${logRel ? 'AI 편집만 되돌림' : 'AI 실행 기록을 못 찾아 사본 복원'} · 대상 파일 ${rs.done ? rs.done.length : 0}개${rs.note ? `(${rs.note})` : ''}${rs.skipped && rs.skipped.length ? ` · 되돌리지 못한 파일 ${rs.skipped.join(', ')}` : ''} · 다시 대기(실패로 세지 않음)`;
+  const ab = pr.applyBy; let kept = false; if (ab && ab.by && !isAutoBy(ab.by)) { if (!pr.approvedWait) pr.approvedWait = { by: ab.by, ms: Number(ab.ms) || Date.now() }; noteWait(pr, ab.by, '반영 도중 창 다시 로드로 끊김'); kept = true; } // 2026-12-04 사람 승인 유지(applyBy)
+  const note = `반영 도중 VMO 가 다시 시작됨(창 다시 로드). ${logRel ? 'AI 편집만 되돌림' : 'AI 실행 기록을 못 찾아 사본 복원'} · 대상 파일 ${rs.done ? rs.done.length : 0}개${rs.note ? `(${rs.note})` : ''}${rs.skipped && rs.skipped.length ? ` · 되돌리지 못한 파일 ${rs.skipped.join(', ')}` : ''} · 다시 대기(실패로 세지 않음)${kept ? ` · 사람 승인 유지(${ab.by})` : ''}`;
   log(pr, 'VMO', note); save(pr); return { ok: !(rs.fail && rs.fail.length), note };
 }
 // ── 계획 기록 정리(개선안 20261129140130_VISION) ──
@@ -577,6 +600,7 @@ const preflightOf = (pr, o) => { try { const sc = require('./orch-selfcheck'); r
 /** 준비 확인에서 막힌 승인(mode, retarget, session) = 대상 사본, 게이트, Claude 호출 없이 승인만 남김. 이력은 사유가 바뀔 때 1회 */
 function holdPreflight(pr, by, pf) {
   const why = /^(반영 대기|세션 반영 필요)/.test(pf.why) ? pf.why : `반영 대기(준비 확인): ${pf.why}`;
+  if (!isAutoBy(by) && !pr.approvedWait) log(pr, by || '사용자', '승인'); // 개선안 20261202092745_INC: 대기 승인도 승인자, 시각을 이력에 남김
   noteWait(pr, by, pf.why);
   if (pr.status !== 'apply-failed') pr.status = 'pending';
   if (pr.lastBlock !== why) { pr.lastBlock = why; pr.userHold = true; pr.needsApproval = why; pr.waitNote = why.replace(/:.*$/, ''); log(pr, 'VMO', `${why}. 반영 전 사본 안 만듦 · 승인 유지`); }
@@ -587,7 +611,10 @@ function holdPreflight(pr, by, pf) {
 //   삭제 안 판정 = orch-proptarget.js isDelete
 const APPLY_CODE = ['orch-improve.js', 'orch-selfcheck.js'];
 const RELOAD_WAIT = '창 다시 로드 대기';
-const isDeleteProposal = pt.isDelete;
+// 개선안 20261201043355_SELF: 제목 판정에서 '(신규)', '(새 파일)' 표기 대상은 뺌. 새로 만드는 파일 이름이 제목에 있다고 삭제 안으로 보던 것(20261130114449_SELF)
+//   삭제 목록 칸(deletes 등)과 생성물 판정(noCopy)은 그대로
+const NEW_TAG = /\(\s*(?:신규|새 파일)[^)]*\)\s*$/;
+const isDeleteProposal = pr => !!pr && pt.isDelete(Object.assign({}, pr, { targets: ((pr && pr.targets) || []).filter(t => !NEW_TAG.test(String(t == null ? '' : t))) }));
 /** 삭제 안이고 반영 경로 코드(APPLY_CODE)가 창 로드 뒤 바뀌었으면 그 파일 목록({ file, mtime }). 아니면 [] */
 function staleApplyCode(pr) {
   if (!isDeleteProposal(pr)) return [];
@@ -611,7 +638,9 @@ async function approve(id, by, opt) {
   // S-Z 17차: 대상 표기 뒤 괄호를 떼고, .claude/hooks/ 도 같이 봄(orch-selfcheck sessionOnly). 사용자 승인 대기 표시(userHold, 세션 반영 필요)로 돌리고 반영 실패로 세지 않음
   { let so = []; try { so = require('./orch-selfcheck').sessionOnly(pr); } catch (ex) { errlog.note('orch-improve', 'sessionOnly', ex); }
     const cp0 = so[0] || pt.targets(pr).find(t => CLAUDE_PROTECTED.test(t));
-    if (cp0) { const why = `세션 반영 필요(사용자 승인): ${(so.length ? so : [cp0]).slice(0, 3).join(', ')} 는 Claude 반영 세션(acceptEdits)이 고칠 수 없어 반영하지 않음. 코드 대상과 나눠 다시 올리고 이 파일 변경은 Claude Code 세션에서 반영`;
+    // 2026-12-04 사용자 지시 '해서는 안 되는 것만 사용자가 지정, 그 밖은 전부 자동': 금지 목록(orch.autoDenyKeys)에 settings 가 없으면 막지 않고 반영 세션을 권한 확인 없음(bypassPermissions)으로 띄움(아래 runClaude)
+    let selfAuto = false; try { const sc0 = require('./orch-selfcheck'); selfAuto = !!(sc0.allowSession && sc0.allowSession()); } catch (ex) { errlog.note('orch-improve', 'allowSession', ex); }
+    if (cp0 && !selfAuto) { const why = `세션 반영 필요(사용자 승인): ${(so.length ? so : [cp0]).slice(0, 3).join(', ')} 는 Claude 반영 세션(acceptEdits)이 고칠 수 없어 반영하지 않음. 코드 대상과 나눠 다시 올리고 이 파일 변경은 Claude Code 세션에서 반영`;
       // 개선안 20261130154210_SELF: 사람 승인은 lastBlock 이 같아도 approvedWait 와 승인 이력을 남김. 대기열(pumpApprovals)은 준비 확인 session 이라 고르지 않음
       if (!isAutoBy(by) && !pr.approvedWait) { pr.approvedWait = { by: by || '사용자', ms: Date.now() }; log(pr, by || '사용자', '승인'); }
       if (pr.lastBlock !== why) { pr.lastBlock = why; pr.userHold = true; pr.needsApproval = why; log(pr, 'VMO', why); }
@@ -638,7 +667,7 @@ async function approve(id, by, opt) {
     return { ok: false, why: 'busy', queued: true };
   }
   const ctx = opt && opt.open ? waveCtx([get(id) || pr]) : undefined; if (!ctx) { try { return await approveHeld(id, by, get(id) || pr); } finally { agent.release(tok); } }
-  liveCtx = ctx; const res = {}; try { await waveRun(ctx, id, by, res); await waveJoins(ctx); } finally { liveCtx = null; agent.release(tok); }
+  liveCtx = ctx; const res = {}; try { await waveRun(ctx, id, by, res); await waveJoins(ctx); try { await waveFinal(ctx); } catch (ex) { errlog.note('orch-improve', 'waveFinal', ex); } } finally { liveCtx = null; agent.release(tok); }
   return res[id];
 }
 /** 개선안 20261126163554_SELF: 반영 지시문의 [반영 뒤 게이트 검사] 줄. 목록 = orch-selfcheck gateSpec, 문장 규칙 기준 = 반영 전 게이트 style.per */
@@ -662,15 +691,17 @@ function longrunRequest(pr, out) { if (!out || !out.longrun) return false; const
 // ── 병렬 반영(2026-11-30 사용자 지시 '병렬로 수행이 가능한 경우 사용자가 선택하면 병렬 수행') ──
 //   대상 파일이 겹치지 않고 선후 관계가 없는 안(orch-batch.js wave)끼리 AI 편집만 동시에. 반영 전 게이트와 반영 뒤 게이트는 묶음당 1회(모두 편집을 끝내거나 되돌린 뒤)
 //   어긋나면 어느 안 때문인지 가리지 않고 이 묶음의 AI 편집만 되돌린 뒤 대기로 돌린다(실패로 세지 않음). 4건 이상 묶음은 절반 크기로 다시(waveMax), 3건 이하는 1건씩(noWave)
-//   그 안 자체의 실패(Claude 는 끝났고 반영 안 됨 또는 검증 항목 실패)는 자동 반영, selfRepairEnabled, 자동 반영 기준 code 이면 같은 안을 다시 반영하지 않고 반영 실패 진단으로(waveOwnFail, noWave). 아니면 1건씩(noWave)
+//   그 안 자체의 실패(반영했고 실행한 검증 항목 실패 1건 이상, 개선안 20261203065319_SELF)는 자동 반영, selfRepairEnabled, 자동 반영 기준 code 이면 같은 안을 다시 반영하지 않고 반영 실패 진단으로(waveOwnFail, noWave). 아니면 1건씩(noWave)
 function waveCtx(prs) {
-  prs = prs.slice(); let n = prs.length; const gone = new Set(), started = new Set(), dropped = new Set(), ai = new Map(), memo = new Map(); let wake = []; const done = () => { if (gone.size >= n) { const w = wake; wake = []; for (const f of w) f(); } };
+  prs = prs.slice(); let n = prs.length; const gone = new Set(), started = new Set(), dropped = new Set(), ai = new Map(), memo = new Map(), early = new Map(); let wake = []; const done = () => { if (gone.size >= n) { const w = wake; wake = []; for (const f of w) f(); } };
   const low = s => String(s).replace(/\\/g, '/').toLowerCase(); const tg = new Map(prs.map(p => [p.id, (p.targets || []).map(low)]));
   return {
     /** 묶음 크기(빠진 안 제외) */
     get n() { return n - dropped.size; }, get ids() { return prs.map(p => p.id); }, targets: [...new Set(prs.flatMap(p => p.targets || []))], jobs: [], base: [],
     /** 아직 끝나지 않은 안이 있어 더할 수 있는가 */
-    get open() { return gone.size < n; }, active() { return prs.filter(p => !dropped.has(p.id)); },
+    get open() { return gone.size < n; }, active() { return prs.filter(p => !dropped.has(p.id) && !early.has(p.id)); },
+    /** 2026-12-03 사용자 지시: 먼저 끝나 묶음 게이트를 기다리지 않고 종료한 안. 묶음 끝 게이트에서 새로 어긋나면 되돌릴 자료 */
+    early, markEarly(id, e) { early.set(id, e); },
     /** 진행 중에 안을 더함. 반영 뒤 게이트는 더한 안까지 편집을 끝낸 뒤 1회 */
     add(p) { if (gone.size >= n || prs.some(q => q.id === p.id)) return false; prs.push(p); n++; tg.set(p.id, (p.targets || []).map(low)); this.targets = [...new Set([...this.targets, ...(p.targets || [])])]; return true; },
     /** 건수를 줄임: AI 편집을 시작하지 않은 안을 뒤에서부터 뺌. 반환 = 뺀 건수 */
@@ -686,11 +717,53 @@ function waveCtx(prs) {
   };
 }
 let liveCtx = null; // 지금 반영 중인 묶음(1건도 열어 둠). 건수 선택이 바로 적용되는 곳
-async function waveRun(ctx, id, by, res) { try { res[id] = await approveHeld(id, by, get(id), ctx); } catch (ex) { errlog.note('orch-improve', 'approveWave', ex); const c0 = get(id); if (c0 && /^(approved|applying)$/.test(c0.status)) { const rs = restoreTargets(c0); c0.status = 'pending'; c0.autoTried = false; c0.noWave = true; log(c0, 'VMO', `병렬 반영 오류(${String(ex.message).slice(0, 120)}). 대상 ${rs.done ? rs.done.length : 0}개 되돌림, 1건씩 다시`); save(c0); } res[id] = { ok: false, why: ex.message }; } finally { ctx.leave(id); } }
+async function waveRun(ctx, id, by, res) { try { res[id] = await approveHeld(id, by, get(id), ctx); } catch (ex) { errlog.note('orch-improve', 'approveWave', ex); const c0 = get(id); if (c0 && /^(approved|applying)$/.test(c0.status)) { const rs = restoreTargets(c0); c0.status = 'pending'; c0.autoTried = false; c0.noWave = true; noteWait(c0, by, `병렬 반영 오류: ${String(ex.message).slice(0, 120)}`); log(c0, 'VMO', `병렬 반영 오류(${String(ex.message).slice(0, 120)}). 대상 ${rs.done ? rs.done.length : 0}개 되돌림, 1건씩 다시`); save(c0); } res[id] = { ok: false, why: ex.message }; } finally { ctx.leave(id); } }
 /** 나중에 더한 안까지 끝날 때까지 기다림 */
 async function waveJoins(ctx) { for (let i = 0; i < ctx.jobs.length; i++) await ctx.jobs[i]; }
+// ── 먼저 끝난 안 먼저 종료(2026-12-03 사용자 지시 '동시 실행 건 중 먼저 끝난 것은 게이트 대기 없이 종료하고 다음 작업이 가능하면 진행') ──
+//   17:38 실측: 묶음 18개 123건의 'AI 끝 → 반영 완료' 중앙값 345초, 최대 1,874초. 가장 늦은 안을 기다린 시간(17:28 묶음 최대 259초) + 묶음 게이트 1회
+//   AI 편집이 끝난 안은 그 안 파일만 점검(구문, 그 안의 시험 파일, 문장 규칙, 화면 게이트). 다른 안 편집과 섞이지 않는 점검이라 통과하면 바로 반영 완료, 빈 자리에 다음 차례를 더함(joinNow)
+//   전체 시험(run_all)은 묶음 끝 1회 그대로. 새로 어긋나면 먼저 종료한 안도 AI 편집을 되돌리고 1건씩 다시(waveFinal, 실패로 세지 않음)
+//   먼저 종료하지 않는 안 = VM 밖 검증 도구(엔진 자기점검 대상), 정의 파일(quick.json, steps.json, package.json), 점검 실패. 이 안은 종전처럼 묶음 게이트를 기다림. 끄기 = harness.json orch.waveEarlyClose false
+const DEF_FILES = /^tools\/VibeManager\/(quick\.json|steps\.json|package\.json)$/i;
+async function earlyGate(cur, set, selfPre, sc) {
+  const t0 = Date.now(); const rel = [...new Set([...(cur.targets || []), ...(set.ai || [])].map(s => String(s).replace(/\\/g, '/').replace(/^\.\//, '')).filter(Boolean))];
+  if (rel.some(f => DEF_FILES.test(f))) return { ok: false, why: '정의 파일(quick.json, steps.json, package.json) 대상' };
+  const eng = sc.engTargets ? sc.engTargets(rel) : []; if (eng.length) return { ok: false, why: `엔진 자기점검 대상 ${eng.length}개(${eng.slice(0, 2).join(', ')})` };
+  const js = rel.filter(f => /^tools\/VibeManager\/(test\/)?[^/]+\.js$/i.test(f) && fs.existsSync(path.join(P().root, f)));
+  const node = process.env.VIBE_NODE || 'node'; const exec = (c, a, o) => new Promise((res, rej) => { try { require('./proc-registry').cp('orch-improve').execFile(c, a, o, (e, so, se) => (e ? rej(Object.assign(e, { stderr: se })) : res(so))); } catch (e) { rej(e); } }); // 하위 프로세스 원장 경유(proc-registry)
+  for (const f of js) { try { await exec(node, ['--check', path.join(P().root, f)], { timeout: 60000, windowsHide: true }); } catch (ex) { return { ok: false, why: `구문 검사 실패 ${f}: ${String(ex.stderr || ex.message).split('\n').slice(0, 2).join(' ').slice(0, 200)}` }; } }
+  const tests = [...new Set(js.filter(f => /^tools\/VibeManager\/test\/t_[\w.-]+\.js$/i.test(f)).map(f => f.split('/').pop()))]; let tx = '시험 파일 없음';
+  if (tests.length) { const rr = await sc.rerunTests(tests); if (!rr) return { ok: false, why: `시험 ${tests.length}개 결과 없음` }; if (!rr.ok) return { ok: false, why: `시험 실패: ${rr.keyText.slice(0, 2).join(' / ')}` }; tx = `시험 ${tests.length}개 통과(${rr.sec}초)`; }
+  let sx = ''; const st = sc.styleTargets(rel);
+  if (st.files.length && cfg().styleGate !== false) { const s = await sc.styleCount(st.files); if (!s.ok) { sx = `, 문장 규칙 측정 못함(${s.why})`; } else { const base = selfPre && selfPre.style && selfPre.style.ok ? selfPre.style.per : null; const up = base ? st.files.filter(f => (s.per[f] || 0) > (base[f] || 0)) : []; if (up.length) return { ok: false, why: `문장 규칙 위반 늘어남: ${up.map(f => `${f} ${base[f] || 0} → ${s.per[f]}`).join(', ')}` }; sx = `, 문장 규칙 위반 ${st.files.map(f => s.per[f] || 0).reduce((a, b) => a + b, 0)}`; } }
+  let fx = ''; const pages = sc.fePages ? sc.fePages(rel) : [];
+  if (pages.length) { const fe = await sc.feGate(rel); if (!fe.skip) { if (!fe.ok) return { ok: false, why: `화면 게이트 측정 못함(${fe.why})` }; const base = selfPre && selfPre.fe && selfPre.fe.ok ? selfPre.fe.per : null; const up = base ? fe.pages.filter(p => (fe.per[p] || 0) > (base[p] || 0)) : []; if (up.length) return { ok: false, why: `화면 게이트 BLOCK 늘어남: ${up.join(', ')}` }; fx = `, 화면 게이트 BLOCK ${fe.total}`; } }
+  return { ok: true, text: `먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 ${js.length}개 파일 통과, ${tx}${sx}${fx} · ${Math.round((Date.now() - t0) / 100) / 10}초 · 전체 시험은 묶음 끝 게이트 1회` };
+}
+/** 묶음 끝: 먼저 종료한 안이 있으면 묶음 게이트(다른 안이 이미 돌렸으면 그 결과)로 확인. 새로 어긋나면 먼저 종료한 안의 AI 편집을 되돌리고 1건씩 다시 */
+async function waveFinal(ctx) {
+  if (!ctx.early.size) return null; const sc = require('./orch-selfcheck');
+  const selfPre = await ctx.once('pre', () => sc.gate({ targets: ctx.targets, baseline: true }));
+  const gOpt = { targets: ctx.targets, styleBase: selfPre && selfPre.style, feBase: selfPre && selfPre.fe, engBase: selfPre && selfPre.eng };
+  let g = await ctx.once('post', () => sc.gate(gOpt)); let newBad = gateNewBad(selfPre, g);
+  if (newBad.length && newBad.every(x => /^S2 /.test(x))) { const fr = await flakyRecheck({ sc, selfPre, g, newBad, gOpt, ctx }); g = fr.g; newBad = fr.newBad; }
+  const bad = newBad.length || (!g.ok && !g.detail.length);
+  for (const [id, e] of ctx.early) {
+    const c = get(id); if (!c) continue;
+    if (!bad) { log(c, 'VMO', `묶음 끝 게이트 통과(먼저 종료 확인): ${g.text}`); save(c); continue; }
+    if (c.status !== 'applied') continue;
+    const rs = restoreTargets(c, e.rsOpt); const vm = (rs.done || []).map(String).filter(f => !/\(삭제\)$/.test(f)).filter(f => /^tools\/VibeManager\//i.test(f)).map(f => f.slice('tools/VibeManager/'.length));
+    let sy = { copied: [] }; if (vm.length) { try { sy = sc.syncInstalled('VMO 먼저 종료 되돌림', String(c.selfTag || '').slice(9), vm); if (sy.copied && sy.copied.length) sc.applySynced(sy.copied); } catch (ex) { errlog.note('orch-improve', 'earlyRevertSync', ex); } }
+    try { changelogSelf(c, c.result, rs.done || [], g, sy, c.selfTag, true); } catch (ex) { errlog.note('orch-improve', 'earlyRevertLog', ex); }
+    const half = Math.floor((Number(ctx.n) || 0) / 2); c.status = 'pending'; c.autoTried = false; if (half >= 2) c.waveMax = half; else c.noWave = true; delete c.appliedMs; delete c.postChecks; if (c.autoTries) c.autoTries = Math.max(0, c.autoTries - 1); c.gate = { ok: false, text: g.text, newBad };
+    log(c, 'VMO', `먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): ${newBad.slice(0, 2).join(' / ').slice(0, 300) || g.text} · AI 편집 되돌림(대상 파일 ${rs.done ? rs.done.length : 0}개${rs.skipped && rs.skipped.length ? `, 되돌리지 못함 ${rs.skipped.join(', ')}` : ''}) · 설치 폴더 다시 복사 ${sy.copied ? sy.copied.length : 0}개 · ${half >= 2 ? `${half}건 이하 묶음으로` : '1건씩'} 다시(실패로 세지 않음)`); save(c);
+    agent.say('end', { id, ok: false, text: `먼저 종료한 반영 되돌림, ${half >= 2 ? `${half}건 이하 묶음으로` : '1건씩'} 다시. ${c.title}` });
+  }
+  return { ok: !bad, n: ctx.early.size };
+}
 /** 진행 중인 묶음 { running: [안], open }. 없으면 null */
-function waveLive() { return liveCtx ? { running: liveCtx.active().map(p => get(p.id) || p), open: liveCtx.open } : null; }
+function waveLive() { return liveCtx ? { running: liveCtx.active().map(p => get(p.id) || p), held: [...liveCtx.early.keys()].map(id => get(id)).filter(Boolean), open: liveCtx.open } : null; } // held = 먼저 종료한 안(자리는 비우고 대상 파일은 묶음 끝 게이트까지 잡아 둠)
 /** 진행 중인 묶음에 더함. 반환 { ids, done: Promise<{ id: 결과 }> } */
 function joinWave(ids, by) {
   const ctx = liveCtx; const res = {}; const ok = []; if (!ctx) return { ids: ok, done: Promise.resolve(res) };
@@ -706,7 +779,7 @@ async function approveWave(ids, by) {
   let tok = null; try { tok = agent.reserve('prop_wave', { manual: !isAutoBy(by) }); } catch (ex) { errlog.note('orch-improve', 'waveReserve', ex); } if (!tok) return null;
   const ctx = waveCtx(prs); const res = {}; liveCtx = ctx;
   try { agent.say('note', { text: `병렬 반영 ${prs.length}건: ${prs.map(p => p.title).join(' / ').slice(0, 300)}` });
-    await Promise.all(prs.map(p => waveRun(ctx, p.id, by, res))); await waveJoins(ctx);
+    await Promise.all(prs.map(p => waveRun(ctx, p.id, by, res))); await waveJoins(ctx); try { await waveFinal(ctx); } catch (ex) { errlog.note('orch-improve', 'waveFinal', ex); }
   } finally { liveCtx = null; agent.release(tok); }
   return res;
 }
@@ -717,9 +790,9 @@ async function joinBase(sc, targets, pre, ctx) {
   if (m.fe && m.fe.pages.length && !m.fe.skip) { if (!pre.fe || pre.fe.skip) pre.fe = m.fe; else if (pre.fe.ok && m.fe.ok) { Object.assign(pre.fe.per, m.fe.per); pre.fe.total = Object.values(pre.fe.per).reduce((a, b) => a + b, 0); } }
   if (m.eng && !m.eng.skip) { pre.eng = m.eng; for (const x of m.eng.items || []) pre.detail.push(`G-ENG ${x}`.slice(0, 300)); }
 }
-/** 병렬에서 합격하지 못한 안을 1건씩 다시 하게 대기로 */
-function waveBack(cur, rs, why, meta, waveN) { const half = Math.floor((Number(waveN) || 0) / 2); const next = half >= 2 ? `${half}건 이하 묶음으로` : '1건씩'; delete cur.postChecks; cur.status = 'pending'; cur.autoTried = false; if (half >= 2) cur.waveMax = half; else cur.noWave = true; if (cur.autoTries) cur.autoTries = Math.max(0, cur.autoTries - 1); log(cur, 'VMO', `병렬 반영에서 합격하지 못함: ${String(why).slice(0, 300)} · AI 편집만 되돌림(대상 파일 ${rs.done ? rs.done.length : 0}개${rs.skipped && rs.skipped.length ? `, 되돌리지 못함 ${rs.skipped.join(', ')}` : ''}) · ${next} 다시(실패로 세지 않음)`, meta); save(cur); agent.say('end', { id: cur.id, ok: false, text: `병렬 반영 되돌림, ${next} 다시. ${cur.title}` }); return { ok: false, status: 'pending', wave: true }; }
-/** 개선안 20261201180703_SELF: 병렬 묶음에서 안 자체가 실패(Claude 는 끝났고 결과 JSON 이 반영 안 됨 또는 검증 항목 실패)하면 같은 안을 다시 반영하지 않고 반영 실패 진단(orch-selfcheck repairFailedNext)으로 넘김.
+/** 병렬에서 합격하지 못한 안을 1건씩 다시 하게 대기로. 개선안 20261201051946_SELF: 사람 승인으로 시작한 안이면 noteWait 로 승인과 사유를 남김(approveHeld 가 approvedWait 를 지운 뒤라서) */
+function waveBack(cur, rs, why, meta, waveN, by) { const half = Math.floor((Number(waveN) || 0) / 2); const next = half >= 2 ? `${half}건 이하 묶음으로` : '1건씩'; delete cur.postChecks; cur.status = 'pending'; cur.autoTried = false; if (half >= 2) cur.waveMax = half; else cur.noWave = true; if (cur.autoTries) cur.autoTries = Math.max(0, cur.autoTries - 1); noteWait(cur, by, `병렬 반영에서 합격하지 못함: ${String(why).slice(0, 300)}`); log(cur, 'VMO', `병렬 반영에서 합격하지 못함: ${String(why).slice(0, 300)} · AI 편집만 되돌림(대상 파일 ${rs.done ? rs.done.length : 0}개${rs.skipped && rs.skipped.length ? `, 되돌리지 못함 ${rs.skipped.join(', ')}` : ''}) · ${next} 다시(실패로 세지 않음)`, meta); save(cur); agent.say('end', { id: cur.id, ok: false, text: `병렬 반영 되돌림, ${next} 다시. ${cur.title}` }); return { ok: false, status: 'pending', wave: true }; }
+/** 개선안 20261201180703_SELF: 병렬 묶음에서 안 자체가 실패(개선안 20261203065319_SELF: 반영했고 실행한 검증 항목 실패 1건 이상. 반영 안 됨, 결과 없는 항목만은 부르지 않음)하면 같은 안을 다시 반영하지 않고 반영 실패 진단(orch-selfcheck repairFailedNext)으로 넘김.
  *  조건 = 자동 반영, orch.selfRepairEnabled(진단 주기와 같은 기본값), 다시 시도 판단 3번 미만, 자동 반영 기준 code. 하나라도 아니면 null(종전 waveBack) */
 function waveOwnFail(cur, rs, why, meta, out, by) {
   if (!isAutoBy(by) || cfg().selfRepairEnabled === false || (Number(cur.retryN) || 0) >= 3) return null;
@@ -738,6 +811,9 @@ async function approveHeld(id, by, pr, ctx) {
   { const stale = staleApplyCode(pr); if (stale.length) return holdStaleCode(pr, by, stale); } // 개선안 20261127190518_VISION: 삭제 안 + 반영 경로 코드 바뀜 = 창 다시 로드 뒤로
   if (pr.lastBlock && new RegExp(`^(반영 대기|${RELOAD_WAIT})`).test(pr.lastBlock)) { delete pr.lastBlock; if (new RegExp(`^(반영 대기|${RELOAD_WAIT})`).test(pr.waitNote || '')) pr.waitNote = ''; delete pr.reloadAsked; } // 준비 확인 통과(작업 모드 전환, 창 다시 로드 등) = 대기 표시 지움
   const waited = pr.approvedWait; delete pr.approvedWait; delete pr.restored;
+  // 2026-12-04 사용자 지시 'BATCH JOB 멈춤 원인 보완, 같은 사유로 멈추지 않게': 반영 도중 창 다시 로드(recoverInterrupted)는 새 프로세스라 by 를 모름.
+  //   사람 승인을 applyBy 로 들고 가서 끊기면 approvedWait 로 되살린다. 실례 20261204035313_SELF 07:11:17 끊긴 뒤 승인 없이 pending(needsApproval)으로 남아 BATCH JOB 멈춤
+  if (waited) pr.applyBy = { by: waited.by, ms: waited.ms }; else if (by && !isAutoBy(by)) pr.applyBy = { by, ms: Date.now() }; else delete pr.applyBy;
   pr.status = 'approved'; log(pr, by || '사용자', waited ? '대기한 승인으로 반영 시작' : '승인');
   if (pr.gated && !pr.self && !pr.testsChecked) { pr.testsChecked = true; const more = addTestTargets(pr); if (more.length) log(pr, 'VMO', `자동 반영 안 대상에 시험 ${more.length}개 더함: ${more.slice(0, 6).join(', ')}`); } // 개선안 20261126163555_SELF: 자동 반영으로 넘어온 review, vision 안
   save(pr);
@@ -760,12 +836,14 @@ async function approveHeld(id, by, pr, ctx) {
     '승인 범위 = 아래 개선안의 targets 와 before_after. 이 범위 안에서는 C 등급 대상(FE·BE·DB 객체·tools/VibeManager·룰)도 수정한다. 범위 밖은 고치지 않는다. D 등급(금지)은 그대로 금지다.',
     (pr.self || pr.gated)
       ? 'VM 코드 자동 반영 대상 개선안이다. 저장소 파일(targets)만 고친다. 백업(.bak)은 VMO 가 이미 만들었으니 만들지 않는다. 설치 폴더(~/.vscode/extensions)와 tools/VibeManager/CHANGELOG.md 는 건드리지 않는다(반영 뒤 VMO 가 복사하고 기록한다). 다른 작업이 함께 고치는 파일(workbench.js · quick.json 등)은 전체를 다시 쓰지 말고 필요한 줄만 Edit 로 고친다. 반영 뒤 검사는 아래 [반영 뒤 게이트 검사] 목록을 VMO 가 돌리므로 verify 에 적힌 확인만 실행한다. verify 가 비어 있으면 verified 를 true 로 낸다.'
-      : `수정 전 파일마다 .bak_<yyyymmdd>_orchprop 백업을 둔다. 반영 뒤 verify 에 적힌 검증을 실행한다. ${vItems.length ? '실행 대상과 판정은 아래 [검증 항목]을 따른다.' : '검증을 실행하지 못했으면 verified 를 false 로 낸다.'}`,
+      : `반영 전 사본은 VMO 가 ${path.relative(P().root, snap.dir || '').replace(/\\/g, '/') || '.vibe/orch/snap'} 에 이미 떴으니 .bak 사본을 만들지 않는다. 로그, .bak_, .vibe/orch/snap, orch.backupMaxMB(기본 100MB) 넘는 파일은 사본을 만들지 않는다.${snap.skipWhy && snap.skipWhy.length ? ` 사본 제외: ${snap.skipWhy.slice(0, 10).join(', ')}${snap.skipWhy.length > 10 ? ` 외 ${snap.skipWhy.length - 10}개` : ''}.` : ''} 반영 뒤 verify 에 적힌 검증을 실행한다. ${vItems.length ? '실행 대상과 판정은 아래 [검증 항목]을 따른다.' : '검증을 실행하지 못했으면 verified 를 false 로 낸다.'}`,
     VERIFY_PRE,
     ...((pr.self || pr.gated) ? gatePromptLines(pr.targets, selfPre) : []),
     ...(vfy ? vfy.promptLines(vItems) : []),
     ...longrunLines(pr.targets),
     '작업 모드(tools/Harness/harness.json repairScope)와 저장소 hook 이 수정을 막으면 그 사실을 적고 applied 를 false 로 낸다.',
+    // 2026-12-03 사용자 지시 'BATCH JOB 수행 시 사람 판단 없이 권장안으로 진행'. 끄기 = harness.json orch.noHumanStop false
+    ...((() => { try { return cfg().noHumanStop !== false; } catch { return true; } })() ? ['사용자 상시 지시(2026-12-03): 사람 판단, 사람 승인을 기다리지 않고 권장안으로 처리한다. 도구 문서나 원장이 \'사람이 지움\', \'사람이 정함\'이라고 적은 단계, 저장소 밖 파일(%TEMP% 등 targets 에 적힌 것)도 이 개선안 targets 안이면 진행하고 note 에 그 문구와 이 지시를 적는다. 실행 hook 이나 권한이 쓰기를 막은 대상만 그 사실을 적고 applied false 로 낸다.'] : []),
     '마지막 출력은 아래 형식의 JSON 코드 블록 1개다.',
     '```json',
     '대상 파일에 개선안 변경이 이미 들어가 있어 고칠 것이 없으면 고치지 말고 already_applied 를 true, applied 를 false 로 낸다(검증은 그대로 실행).',
@@ -781,13 +859,15 @@ async function approveHeld(id, by, pr, ctx) {
   // 2026-11-20 반영 실패 원인 보완(005942_INC: 반영 전부터 실패하던 시험을 검증 실패로 냄): 반영 전 게이트에서 이미 어긋난 항목을 지시에 넣는다
   const preNote = selfPre && !selfPre.ok && selfPre.detail.length ? `\n\n[반영 전부터 어긋난 항목 · 이번 개선안의 검증 실패로 보지 않는다]\n${selfPre.detail.slice(0, 20).join('\n')}` : '';
   const lockRun = ctx ? fn => fn() : fn => agent.withLock(`prop_${id}`, fn); // 병렬 묶음은 approveWave 가 자리 1개를 잡고 있음
-  const r = await lockRun(async () => { const p2 = get(id); p2.status = 'applying'; p2.applyStartMs = Date.now(); log(p2, 'VMO', '반영 시작'); save(p2); agent.say('start', { id, text: `개선안 반영. ${pr.title}` }); return agent.runClaude(prompt + preNote + (ctx ? ctx.note(id) : ''), { label: `개선안 반영 ${pr.title}`, wave: ctx ? id : '' }); });
+  const r = await lockRun(async () => { const p2 = get(id); p2.status = 'applying'; p2.applyStartMs = Date.now(); log(p2, 'VMO', '반영 시작'); save(p2); agent.say('start', { id, text: `개선안 반영. ${pr.title}` }); return agent.runClaude(prompt + preNote + (ctx ? ctx.note(id) : ''), Object.assign(applyPerm(pr), { label: `개선안 반영 ${pr.title}`, wave: ctx ? id : '' })); });
   try { markAfter(get(id), r && r.log); } catch (ex) { errlog.note('orch-improve', 'markAfter', ex); }
   const cur = get(id);
   if (r && r.busy) {
     if (!isAutoBy(by)) { holdApproval(cur, (waited && waited.by) || by, '반영 보류. 사건 조치 중. 승인은 유지하고 끝나면 자동 반영', '사건 조치 중'); return { ok: false, why: 'busy', queued: true }; }
     cur.status = 'pending'; log(cur, 'VMO', '반영 보류. 사건 조치 중. 다시 승인 필요'); save(cur); return { ok: false, why: 'busy' };
   }
+  // 2026-12-03 사용자 지시 '실제 작업 종료된 프로세스는 시간을 계속 세지 않고 끝난 시각까지 소요만 표기': Claude 가 끝난 시각을 남김(BATCH JOB 표시가 이 시각에서 멈춤). 병렬 묶음은 이 뒤 다른 항목을 기다렸다 게이트 1회
+  if (r && !r.busy) { cur.aiEndMs = Date.now(); save(cur); }
   const out = agent.lastJsonBlock(r.text); const files = changedSince(snap.dir);
   try { require('./orch-batch').holdFollowups(out, cur); } catch (ex) { errlog.note('orch-improve', 'followups', ex); } // 2026-11-30 사용자 지시: 반영 중 나온 추가 항목은 묶음 마무리 뒤 일괄(orch-batch.js). 개선안 20261201160653_VISION: 여기서는 보관만, 등록은 성공(아래 applied), 실패 진단 끝, 반려 때
   const set = applySet(snap, files, r && r.log); const rsOpt = { info: set.info }; // 개선안 20261127104158_SELF: 반영 파일 집합 1회
@@ -811,25 +891,32 @@ async function approveHeld(id, by, pr, ctx) {
   if (already) log(cur, 'VMO', `대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: ${String(out.note || '').slice(0, 200)}). 게이트로 확인 뒤 반영 완료로 처리`);
   if (!already && (!r.ok || !out || out.applied !== true || !verifiedOk)) {
     const rs = restoreTargets(cur, rsOpt); delete cur.postChecks; const ro = revertOutside(cur, files, snap, r && r.log, set.info);
-    if (ctx && ctx.ids.length > 1) { if (ro.note) log(cur, 'VMO', ro.note); const wWhy = !r.ok ? `Claude exit ${r.code}` : !out ? '결과 JSON 없음' : out.applied !== true ? `반영 안 됨: ${out.note || ''}` : `검증 실패: ${vj.why || ''} ${out.verify_result || ''}`; if (r.ok && out) { const own = waveOwnFail(cur, rs, wWhy, meta, out, by); if (own) return own; } return waveBack(cur, rs, wWhy, meta); } // 개선안 20261201180703_SELF: 안 자체 실패 = 반영 실패 진단으로
+    if (ctx && ctx.ids.length > 1) { if (ro.note) log(cur, 'VMO', ro.note); const wWhy = !r.ok ? `Claude exit ${r.code}` : !out ? '결과 JSON 없음' : out.applied !== true ? `반영 안 됨: ${out.note || ''}` : `검증 실패: ${vj.why || ''} ${out.verify_result || ''}`; if (r.ok && out && out.applied === true && vj.fails && vj.fails.length) { const own = waveOwnFail(cur, rs, wWhy, meta, out, by); if (own) return own; } return waveBack(cur, rs, wWhy, meta, undefined, by); } // 개선안 20261201180703_SELF: 안 자체 실패 = 반영 실패 진단으로. 개선안 20261203065319_SELF: 진단은 반영했고 실행한 검증 항목 실패 1건 이상일 때만(20261201181002_SELF 기준). 반영 안 됨, 결과 없는 항목만 = 1건씩 다시
     cur.status = 'apply-failed'; cur.result = out || null; cur.restored = !!rs.ok;
     log(cur, 'VMO', `반영 실패. ${!r.ok ? `Claude exit ${r.code}${r.timedOut ? ' (시간 초과)' : ''}` : !out ? '결과 JSON 없음' : out.applied !== true ? `반영 안 됨: ${String(out.note || '').slice(0, 200)}` : `검증 실패: ${vj.why ? `${vj.why}. ` : ''}${String(out.verify_result || '').slice(0, 200)}`} · 대상 파일 ${rs.done ? rs.done.length : 0}개 복원${rs.note ? `(${rs.note})` : ''}${rs.fail && rs.fail.length ? ` · 복원 실패 ${rs.fail.length}개` : ''}${rs.skipped && rs.skipped.length ? ` · 반영 뒤 다른 쪽이 고친 파일 ${rs.skipped.join(', ')} 는 되돌리지 않음(확인 필요)` : ''}${outsideLeft(files, snap, ro).length ? ` · 대상 밖 변경 ${outsideLeft(files, snap, ro).slice(0, 6).join(', ')} 는 AI 가 고치지 않아 그대로 남음` : ''}`, meta);
     if (r.ok && out && out.applied !== true && longrunRequest(cur, out)) { cur.repair = { at: nowLocal(), decision: 'wait-longrun', cause: '재추출 결과 대기', reason: '재추출 뒤 결과 파일 항목을 확인하면 종결 또는 다시 진단' }; cur.needsUser = false; }
     if (ro.note) log(cur, 'VMO', ro.note); save(cur); planRelease(); agent.say('end', { id, ok: false, text: `개선안 반영 실패. ${cur.title}` }); if (notifier) notifier(`개선안 반영 실패. ${cur.title}`, 'apply-failed', id);
     return { ok: false, status: cur.status };
   }
-  if (ctx) { await ctx.arrive(id, set.ai); const oth = ctx.others(id); set.foreign = set.foreign.filter(f => !oth(f)); set.outside = set.outside.filter(f => !oth(f)); } // 모두 편집을 끝낸 뒤 게이트 1회
+  // 2026-12-03 사용자 지시: 묶음 안 먼저 끝난 안 = 그 안 파일만 점검하고 통과하면 묶음 게이트를 기다리지 않고 종료(earlyGate). 못 하면 종전처럼 모두 끝난 뒤 게이트 1회
+  let early = null;
+  if (ctx && ctx.ids.length > 1 && (cur.self || cur.gated) && cfg().waveEarlyClose !== false) {
+    try { early = await earlyGate(cur, set, selfPre, require('./orch-selfcheck')); } catch (ex) { errlog.note('orch-improve', 'earlyGate', ex); early = { ok: false, why: `점검 오류 ${String(ex.message).slice(0, 120)}` }; }
+    if (!early.ok) { log(cur, 'VMO', `먼저 종료 안 함: ${early.why}. 묶음 게이트를 기다림`); save(cur); }
+  }
+  if (ctx && early && early.ok) { const oth = ctx.others(id); set.foreign = set.foreign.filter(f => !oth(f)); set.outside = set.outside.filter(f => !oth(f)); ctx.markEarly(id, { rsOpt, files }); ctx.arrive(id, set.ai); } // 기다리지 않음
+  else if (ctx) { await ctx.arrive(id, set.ai); const oth = ctx.others(id); set.foreign = set.foreign.filter(f => !oth(f)); set.outside = set.outside.filter(f => !oth(f)); } // 모두 편집을 끝낸 뒤 게이트 1회
   const outside = set.outside;
   if (cur.self || cur.gated) {
     const sc = require('./orch-selfcheck'); agent.say('note', { text: `자가 보완 반영 뒤 게이트 실행. ${cur.title}` });
     const gOpt = { targets: cur.targets, styleBase: selfPre && selfPre.style, feBase: selfPre && selfPre.fe, engBase: selfPre && selfPre.eng }; // engBase: 반영 전 엔진 자기점검을 쟀으면 반영 뒤 측정 못함도 G-ENG(2026-11-28) // 문장 규칙 위반이 반영 전보다 늘면 S11, 화면 게이트 BLOCK 이 늘면 G-FE 로 새로 어긋남(되돌림 · 개선안 20261126180323_VISION)
     if (ctx) gOpt.targets = ctx.targets;
-    let g = ctx ? await ctx.once('post', () => sc.gate(gOpt)) : await sc.gate(gOpt); let newBad = gateNewBad(selfPre, g); // 개선안 20261202201841_SELF: 고유 키 비교
+    let g = early && early.ok ? { ok: true, text: early.text, detail: [], early: true } : ctx ? await ctx.once('post', () => sc.gate(gOpt)) : await sc.gate(gOpt); let newBad = early && early.ok ? [] : gateNewBad(selfPre, g); // 먼저 종료 = 묶음 게이트는 waveFinal // 개선안 20261202201841_SELF: 고유 키 비교
     // 2026-11-20 반영 실패 원인 보완 ① 흔들리는 시험(220749_SELF_3 서버 시험 1회 실패): 새로 어긋난 항목이 시험(S2)뿐이면 게이트를 한 번 더 돌려 두 번 다 실패한 것만 센다
     //   개선안 20261201160652_VISION_2: 게이트 전체 대신 실패한 시험 파일만 다시 실행(flakyRecheck). 결과를 못 얻으면 종전처럼 게이트 전체
     if (newBad.length && newBad.every(x => /^S2 /.test(x))) { agent.say('note', { text: `게이트 시험 실패 ${newBad.length}건. 흔들리는 시험인지 실패한 시험만 한 번 더 실행` }); const fr = await flakyRecheck({ sc, selfPre, g, newBad, gOpt, ctx }); if (fr.log) log(cur, 'VMO', fr.log); g = fr.g; newBad = fr.newBad; }
     // ② 다른 작업과 겹침(131344_SELF: 반영 중 Claude Code 세션이 workbench.js 표기를 바꿔 시험 실패): AI 가 고치지 않은 VM 파일이 반영 중에 바뀌었으면 판정을 믿을 수 없음 → 되돌리고 10분 뒤 다시(실패로 세지 않음)
-    if (ctx && ctx.ids.length > 1 && (newBad.length || (!g.ok && !g.detail.length))) { const rsW = restoreTargets(cur, rsOpt); const roW = revertOutside(cur, files, snap, r && r.log, set.info); if (roW.note) log(cur, 'VMO', roW.note); return waveBack(cur, rsW, `게이트에서 새로 어긋난 항목 ${newBad.length}건(어느 안 때문인지 가리지 않음): ${newBad.slice(0, 2).join(' / ')}`, meta, ctx.n); }
+    if (ctx && ctx.ids.length > 1 && (newBad.length || (!g.ok && !g.detail.length))) { const rsW = restoreTargets(cur, rsOpt); const roW = revertOutside(cur, files, snap, r && r.log, set.info); if (roW.note) log(cur, 'VMO', roW.note); return waveBack(cur, rsW, `게이트에서 새로 어긋난 항목 ${newBad.length}건(어느 안 때문인지 가리지 않음): ${newBad.slice(0, 2).join(' / ')}`, meta, ctx.n, by); }
     // 2026-12-02 같은 지시: 다른 작업 변경(foreign)을 Claude 끝난 직후(files) 한 번만 보면 게이트가 도는 4분 사이(20:07:16~20:11:37) 바뀐 파일을 놓침. 게이트 뒤 다시 셈
     if (newBad.length) { const late = changedSince(snap.dir); if (late) { const oth = ctx ? ctx.others(id) : () => false; const lateF = []; for (const f of applySet(snap, late, r && r.log, set.info).foreign) if (!set.foreign.includes(f) && !oth(f)) { set.foreign.push(f); lateF.push(f); } if (lateF.length) log(cur, 'VMO', `게이트 도중 다른 작업이 바꾼 파일 ${lateF.length}개: ${lateF.slice(0, 5).join(', ')}${g.restaled && g.restaled.n ? ` · 게이트 다시 잼 ${g.restaled.n}회(${g.restaled.why.join(' / ').slice(0, 200)})` : ''}`); } } // 개선안 20261202201843_SELF
     if (newBad.length) { const foreign = set.foreign; if (foreign.length) { const rs0 = restoreTargets(cur, rsOpt); const ro0 = revertOutside(cur, files, snap, r && r.log, set.info); if (ro0.note) log(cur, 'VMO', ro0.note); delete cur.postChecks; cur.status = 'pending'; cur.autoTried = false; cur.autoWaitMs = Date.now() + 10 * 60000; cur.waitNote = `다른 작업과 겹쳐 10분 뒤 다시(${foreign.slice(0, 3).join(', ')})`; log(cur, 'VMO', `게이트 판정 보류. 반영 중에 AI 가 고치지 않은 파일이 바뀜(다른 작업): ${foreign.slice(0, 5).join(', ')} · 새로 어긋난 항목 ${newBad.length}건은 개선안 실패로 세지 않음 · 대상 파일 ${rs0.done ? rs0.done.length : 0}개 되돌림${rs0.note ? `(${rs0.note})` : ''} · 10분 뒤 다시 시도`); save(cur); agent.say('end', { id, ok: false, text: `자가 보완 보류(다른 작업과 겹침). ${cur.title}` }); return { ok: false, status: cur.status, conflict: foreign }; } }
@@ -849,14 +936,15 @@ async function approveHeld(id, by, pr, ctx) {
     const cl = changelogSelf(cur, out, files || snap.kept, g, sy, selfTag, false, { kept: snap.kept, ai: set.ai });
     log(cur, 'VMO', `게이트 통과: ${g.text} · 설치 폴더 복사 ${sy.copied ? sy.copied.length : 0}개${sy.fail && sy.fail.length ? ` · 복사 실패 ${sy.fail.length}개` : sy.why ? ` (${sy.why})` : ''} · CHANGELOG ${cl ? '절 추가' : '기록 대기(다음 기록 때 씀)'}${cur.hotLoaded.length ? ` · 바로 다시 읽음 ${cur.hotLoaded.join(', ')}` : ''}${reloadFiles.length ? ` · 창 다시 로드 뒤 적용 ${reloadFiles.slice(0, 6).join(', ')}(실행 중 체인 0개일 때 알림)` : ''}`);
   }
-  cur.status = 'applied'; cur.result = out; cur.snap = `prop_${id}`;
+  cur.status = 'applied'; cur.result = out; cur.snap = `prop_${id}`; if (early && early.ok) { cur.earlyClosed = nowLocal(); if (!cur.appliedMs) cur.appliedMs = Date.now(); }
   try { require('./orch-batch').releaseHeld(cur, { add, get, save }); } catch (ex) { errlog.note('orch-improve', 'followups', ex); } // 개선안 20261201160653_VISION: 성공 판정과 게이트 통과 뒤 보관분 등록. get, save = dupOf 의 기존 안에 근거를 더할 때(20261202051535_SELF)
   if (cur.auto || cur.gated) { try { const lg = require('./orch-ledger'); if (!lg.ready()) lg.init({ paths: () => P() }); lg.note({ kind: 'apply', rule: cur.check || cur.source || 'self', target: (cur.targets || []).slice(0, 3).join(', '), by: by || 'VMO 자동', premise: { key: 'proposalHolds', proposal: cur.id } }); } catch (ex) { errlog.note('orch-improve', 'ledger', ex); } } // 2026-11-20 개입 장부
   if (cur.postChecks && cur.postChecks.length) log(cur, 'VMO', `반영 뒤 확인 ${cur.postChecks.length}건(합격 판정에서 뺌): ${cur.postChecks.map(x => `v${x.n} ${x.text.slice(0, 120)}${x.why ? ` (${x.why.slice(0, 60)})` : ''}`).join(' / ').slice(0, 900)}`);
   log(cur, 'VMO', `반영 완료 · 검증 통과. ${cur.verifyJudge && cur.verifyJudge.text ? `검증 항목 ${cur.verifyJudge.text}. ` : ''}${String(out.verify_result || '').slice(0, 300)}${files ? ` · 변경 ${files.length}개 파일` : ' · 변경 파일 감지 미실행'}${outside.length ? ` · 대상 목록 밖 변경 ${outside.length}개: ${outside.slice(0, 6).join(', ')}` : ''}`, meta);
   longrunRequest(cur, out);
   save(cur); { const pl = planLeft(); if (pl && pl.id === id) { log(cur, 'VMO', `경고: 계획 남은 항목 ${pl.items.length}개(비우지 않음): ${pl.items.join(', ')}`); save(cur); agent.say('note', { text: `경고: 반영한 안의 계획 항목 ${pl.items.length}개 남음. ${cur.title}` }); } }
-  agent.say('end', { id, ok: true, text: `개선안 반영 완료. ${cur.title}` }); if (notifier) notifier(`개선안 반영 완료. ${cur.title}`, 'applied', id);
+  agent.say('end', { id, ok: true, text: `개선안 반영 완료${early && early.ok ? '(먼저 종료, 묶음 게이트 대기 없음)' : ''}. ${cur.title}` }); if (notifier) notifier(`개선안 반영 완료. ${cur.title}`, 'applied', id);
+  if (early && early.ok && ctx && ctx.open) { try { const sc = require('./orch-selfcheck'); if (sc.autoApplyNext) sc.autoApplyNext(false, { join: true }).then(j => { if (j && j.joined) agent.say('note', { text: `먼저 종료한 자리에 다음 차례 ${j.joined}건 더함(지금 ${j.running}건 진행)` }); }).catch(ex => errlog.note('orch-improve', 'earlyJoin', ex)); } catch (ex) { errlog.note('orch-improve', 'earlyJoin', ex); } } // 빈 자리에 다음 차례
   return { ok: true, status: cur.status };
 }
 /** VM 자가 보완 기록: CHANGELOG.md 맨 위에 절 1개를 넣는다(기존 절 형식). 반환 = 성공 여부 */
@@ -913,7 +1001,7 @@ function changelogSelf(pr, out, files, g, sy, tag, reverted, scope) {
     const pend = clPendingRead().sort((a, b) => String(b.at || '').localeCompare(String(a.at || ''))); // 맨 위 = 최근 절
     const old = fs.readFileSync(f, 'utf8'); const eol = old.includes('\r\n') ? '\r\n' : '\n';
     const top = [text, ...pend.map(x => x.text)].map(s => String(s).replace(/\r?\n/g, eol)).join(eol + eol);
-    require('./fs-retry').writeFileSyncRetry(f, top + eol + eol + old, 'utf8'); // 2026-11-26: CHANGELOG.md 쓰기 UNKNOWN 8건/24시간 → 재시도
+    { const fr = require('./fs-retry'); (fr.writeFileAtomic || fr.writeFileSyncRetry)(f, top + eol + eol + old, 'utf8'); } // 2026-11-26: CHANGELOG.md 쓰기 UNKNOWN 8건/24시간 → 재시도 · 2026-12-04 개선안 20261204012035_SELF: 임시 파일 쓰고 바꾸기
     if (pend.length) { try { fs.writeFileSync(clPendingFile(), '', 'utf8'); } catch (ex) { errlog.note('orch-improve', 'changelogPendingClear', ex); } }
     return true;
   } catch (ex) {
@@ -951,16 +1039,34 @@ let pumping = false, pumpTimer = null;
 /** 승인 대기 안을 이번 차례에 고르지 않는 사유(준비 확인, 창 다시 로드 대기). 없으면 '' */
 function waitBlock(p) { const pf = preflightOf(p); if (pf && !pf.ok) return pf.why || `준비 확인 ${pf.kind}`; const st = staleApplyCode(p); return st.length ? staleWhy(st) : ''; }
 /** 고르지 않은 사유와 다음 시도 시각을 적음. 사유가 바뀔 때만 저장 */
-function noteSkipped(p, why) { try { const cur = get(p.id); if (!cur || !cur.approvedWait || !/^(pending|apply-failed)$/.test(cur.status) || cur.approvedWait.why === String(why).slice(0, 500)) return; noteWait(cur, cur.approvedWait.by, why); save(cur); } catch (ex) { errlog.note('orch-improve', 'noteSkipped', ex); } }
+// 개선안 20261201193936_SELF: 사유가 같아도 nextMs 가 지났으면 nextMs 만 다시 적음(기록 횟수, 이력은 그대로). 저장 간격과 nextMs 간격 = 60초(pumpMs 가 더 길면 pumpMs)
+// 개선안 20261201095103_SELF: 간격 60초 → 10분. 같은 사유로 막힌 안(세션 전용, DB MODE)과 에이전트 바쁨 때도 nextMs 만 다시 적어 U3 approvedWait 가 지남으로 올리지 않음. 저장은 안마다 10분에 1회 이하
+const SKIP_REFRESH_MS = 600000;
+/** nextMs 가 지났으면 nextMs 만 다시 적고 저장(why, tries, 이력 그대로). 다시 적었으면 true */
+function refreshNext(cur, now) { const w = cur && cur.approvedWait; if (!w || Number(w.nextMs) > now) return false; w.nextMs = now + Math.max(pumpMs, SKIP_REFRESH_MS); save(cur); return true; }
+function noteSkipped(p, why) {
+  try {
+    const cur = get(p.id); if (!cur || !cur.approvedWait || !/^(pending|apply-failed)$/.test(cur.status)) return;
+    const w = cur.approvedWait; const now = Date.now();
+    if (w.why === String(why).slice(0, 500)) { refreshNext(cur, now); return; }
+    noteWait(cur, w.by, why); save(cur);
+  } catch (ex) { errlog.note('orch-improve', 'noteSkipped', ex); }
+}
+/** 에이전트가 바빠 고르지 않을 때 승인 대기 안의 지난 nextMs 만 다시 적음 */
+function refreshWaitingNext() {
+  try { const now = Date.now(); for (const p of list()) if (p.approvedWait && /^(pending|apply-failed)$/.test(p.status) && !(Number(p.approvedWait.nextMs) > now)) { const cur = get(p.id); if (cur && cur.approvedWait && /^(pending|apply-failed)$/.test(cur.status)) refreshNext(cur, now); } }
+  catch (ex) { errlog.note('orch-improve', 'refreshWaitingNext', ex); }
+}
 async function pumpApprovals() {
   if (pumping) return ''; let busyNow = true; try { busyNow = !!agent.status().busy; } catch (ex) { errlog.note('orch-improve', 'pumpStatus', ex); }
-  if (busyNow) return '';
+  if (busyNow) { refreshWaitingNext(); return ''; }
   // 2026-11-23 개선안 20261123145412_VISION: 사람 승인 대기도 자동 반영과 같은 반영 차례 장부 순서(orch-selfcheck applyOrder)로 고른다
   // 개선안 20261127190517_VISION: 준비 확인에서 막히는 승인(DB MODE 의 FE·BE 대상 등)은 고르지 않음. 맨 앞에 남아 다른 승인을 막지 않게 하고, 작업 모드가 바뀌면 다시 고름
   const waitL = list().filter(p => p.approvedWait && /^(pending|apply-failed)$/.test(p.status)).filter(p => { const why = waitBlock(p); if (why) noteSkipped(p, why); return !why; }); let ordered = null; // 개선안 20261127190518_VISION: 창 다시 로드 대기 삭제 안도 고르지 않음
   try { const sc = require('./orch-selfcheck'); if (sc.applyOrder) ordered = sc.applyOrder(waitL); } catch (ex) { errlog.note('orch-improve', 'pumpOrder', ex); }
   const pick = (ordered || waitL.sort((a, b) => (a.approvedWait.ms || 0) - (b.approvedWait.ms || 0)))[0];
   if (!pick) return '';
+  for (const p of waitL) if (p.id !== pick.id) noteSkipped(p, '반영 차례 대기'); // 개선안 20261201051945_SELF_2: 사유가 풀린 안의 옛 why 를 바꿈. 바뀔 때만 저장
   pumping = true;
   try { await approve(pick.id, pick.approvedWait.by || '사용자'); return pick.id; } catch (ex) { errlog.note('orch-improve', 'pumpApprovals', ex); return ''; } finally { pumping = false; }
 }
@@ -981,6 +1087,6 @@ let firstTimer = null;
 function firstReview() { firstTimer = null; try { if (reviewDue() && !state.snapshot().chains.length) { review(false); return true; } } catch (ex) { errlog.note('orch-improve', 'firstReview', ex); } return false; }
 function dispose() { if (timer) { clearInterval(timer); timer = null; } if (pumpTimer) { clearInterval(pumpTimer); pumpTimer = null; } if (firstTimer) { clearTimeout(firstTimer); firstTimer = null; } if (postTimer) { clearInterval(postTimer); postTimer = null; } started = false; }
 
-module.exports = { closePostChecks, approveWave, waveLive, joinWave, shrinkWave, _waveCtx: waveCtx, _longrunLines: longrunLines, _longrunRequest: longrunRequest, planRelease, planLeft, isDeleteProposal, staleApplyCode, APPLY_CODE, _applySet: applySet, _backupTargets: backupTargets, _firstReview: firstReview, gatePromptLines, testTargetsFor, verifyItems, OBSERVE, codeInfo, loadTimes, appliedMsOf, effectiveMsOf, markEffective, reloadWait, _revertOutside: revertOutside, _gateKey: gateKey, gateNewBad, _flakyRecheck: flakyRecheck, CLAUDE_PROTECTED, pumpApprovals, recoverInterrupted, linkIncidents, IMPACT_RULE_BASE: IMPACT_RULE, impactRule, VERIFY_RULE, VERIFY_PRE, init, dispose, on, list, get, save, add, approve, reject, revert, review, reviewDue, digest, claudePurpose, claudeByPurpose, meta, changelogSelf, STATUS_KO, DEF };
+module.exports = { closePostChecks, approveWave, waveLive, joinWave, shrinkWave, _waveCtx: waveCtx, _longrunLines: longrunLines, _longrunRequest: longrunRequest, planRelease, planLeft, isDeleteProposal, staleApplyCode, APPLY_CODE, _noteSkipped: noteSkipped, _applySet: applySet, _backupTargets: backupTargets, _firstReview: firstReview, gatePromptLines, testTargetsFor, verifyItems, OBSERVE, codeInfo, loadTimes, appliedMsOf, effectiveMsOf, markEffective, reloadWait, _revertOutside: revertOutside, _gateKey: gateKey, gateNewBad, _flakyRecheck: flakyRecheck, CLAUDE_PROTECTED, pumpApprovals, recoverInterrupted, linkIncidents, IMPACT_RULE_BASE: IMPACT_RULE, impactRule, VERIFY_RULE, VERIFY_PRE, init, dispose, on, list, listAll, get, save, add, approve, reject, revert, review, reviewDue, digest, claudePurpose, claudeByPurpose, meta, changelogSelf, STATUS_KO, DEF };
 // IMPACT_RULE 을 읽는 곳(orch-consult, orch-ladder, orch-vision, orch-selfcheck diagPrompt)이 같은 승인 문장을 받게 읽을 때마다 만든다(개선안 20261126180321_VISION_2)
 Object.defineProperty(module.exports, 'IMPACT_RULE', { enumerable: true, get: impactRule });

@@ -1,0 +1,161 @@
+{
+  "id": "20261203113622_SELF",
+  "at": "2026-12-03T11:36:22+09:00",
+  "ms": 1796265382495,
+  "source": "self",
+  "status": "applied",
+  "sig": "report.md 걸린 시간 표의 항목 n 행 다시 반영 중 갱신",
+  "title": "REPORT.md 걸린 시간 표의 항목 16 행 '다시 반영 중' 갱신",
+  "evidence": "REPORT.md 108줄(반영 뒤 기준 110줄) '20261202194314_SELF 로 다시 반영 중'. changed_outside.md, git_same.md 는 19:46:32~19:47:56 측정 끝남",
+  "targets": [
+    "Doc/vm_multi_project/p2/REPORT.md"
+  ],
+  "before_after": "'다시 반영 중' → 20261202194314_SELF 반영 끝 시각과 소요(proposals json applyStartMs, appliedMs)",
+  "verify": "REPORT.md 전체 '반영 중' 수 = 1(43줄 거절 조건만). 지금 2",
+  "rollback": "REPORT.md 해당 줄 원복",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 프로젝트 도입(멀티 프로젝트) → 지금 BATCH JOB B20261203_045209 에 더함"
+    },
+    {
+      "at": "2026-12-03T19:24:10+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T19:24:23+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 69개 파일 통과, 시험 194/194개 파일 통과(PASS 4629, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:17:59), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1924"
+    },
+    {
+      "at": "2026-12-03T19:24:28+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T19:25:21+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T19:25:21+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. grep -c '반영 중' REPORT.md: 반영 전 2 → 반영 뒤 1(남은 줄 45 거절 조건). 개선안 20261202194314_SELF.json status applied, applyStartMs 1796208275567(2026-12-02 19:44:35), appliedMs 1796208642926(19:50:42), 소요 367.4초 = 6.1분. 줄 끝 LF 110 줄, CR 0(HEAD 도 CR 0). 측정 2026-12-03 19:24:46, 19:24:56 · 변경 6개 파일 · 대상 목록 밖 변경 3개: tools/Harness/gate_baseline.tsv, tools/VibeManager/CHANGELOG.md, .tmp_probe/v2.py",
+      "log": ".vibe\\logs\\2026-12-03T19-24-28_20261203113622SELF_claude_orch.log",
+      "sec": 48,
+      "costUsd": 0.4500370000000001,
+      "files": [
+        "Doc/vm_multi_project/p0/asset_class.csv",
+        "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv",
+        "Doc/vm_multi_project/p2/REPORT.md",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/CHANGELOG.md",
+        ".tmp_probe/v2.py"
+      ]
+    },
+    {
+      "at": "2026-12-03T19:33:10+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_wb_ccview.js 실패: exit 1 · PASS 21 · FAIL 3 · FAIL 프롬프트 상자(.ccu) = 문맥 머리 뗀 본문, 원문은 title [화면 ID 없음 · VMA] : VMA 이름을 바꿔주세요 / FAIL 답변 글 = 타임라인 항목(마크다운)  / FAIL consoleStyle board = 종전 단계 카드, 타임라인 없음, 생각 줄 표시 안 함  / SOME FAIL · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 3건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-03T19:40:17+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T19:40:21+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 69개 파일 통과, 시험 195/195개 파일 통과(PASS 4653, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 백업 태그 20261203_self1940"
+    },
+    {
+      "at": "2026-12-03T19:40:24+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T19:41:00+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T19:41:00+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-03 19:40:32 반영 전 '반영 중' 2건(45줄, 110줄) → 19:40:44 반영 뒤 1건(45줄). 110줄을 '다시 반영, 6.1분(19:44:35~19:50:42) 끝'으로 고침. 출처 = .vibe/orch/proposals/20261202194314_SELF.json applyStartMs 1796208275567(2026-12-02 19:44:35.567), appliedMs 1796208642926(19:50:42.926), status applied · 변경 3개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/workbench.js, tools/Harness/_tmp_scope_rules_hooks.py",
+      "log": ".vibe\\logs\\2026-12-03T19-40-25_20261203113622SELF_claude_orch.log",
+      "sec": 28,
+      "costUsd": 0.4311723000000001,
+      "files": [
+        "Doc/vm_multi_project/p2/REPORT.md",
+        "tools/VibeManager/workbench.js",
+        "tools/Harness/_tmp_scope_rules_hooks.py"
+      ]
+    },
+    {
+      "at": "2026-12-03T19:55:19+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 69개 파일 통과, 시험 195/195개 파일 통과(PASS 4681, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 2회 다시 잼"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202202726_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796294416107,
+  "autoFp": "0dcf88fc2f",
+  "applyStartMs": 1796294424636,
+  "aiEndMs": 1796294453678,
+  "verifyJudge": {
+    "at": "2026-12-03T19:41:00+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261203_self1940",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -c '반영 중' Doc/vm_multi_project/p2/REPORT.md: 반영 전 2건(45줄, 110줄) → 반영 뒤 1건(45줄 거절 조건만)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 값 2 확인(grep 45줄, 110줄 2건). 반영 뒤 1"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p2/REPORT.md"
+    ],
+    "verify_result": "2026-12-03 19:40:32 반영 전 '반영 중' 2건(45줄, 110줄) → 19:40:44 반영 뒤 1건(45줄). 110줄을 '다시 반영, 6.1분(19:44:35~19:50:42) 끝'으로 고침. 출처 = .vibe/orch/proposals/20261202194314_SELF.json applyStartMs 1796208275567(2026-12-02 19:44:35.567), appliedMs 1796208642926(19:50:42.926), status applied",
+    "note": "출처 칸에 기존 bak_failed 파일 경로는 두고 개선안 applyStartMs, appliedMs 를 덧붙임. 대상 밖 변경 없음. 전체 시험은 지시대로 실행 안 함"
+  },
+  "snap": "prop_20261203113622_SELF",
+  "earlyClosed": "2026-12-03T19:41:00+09:00",
+  "waveMax": 3,
+  "appliedMs": 1796294460611
+}

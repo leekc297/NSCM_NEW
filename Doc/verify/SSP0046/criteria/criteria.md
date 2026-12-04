@@ -1,9 +1,9 @@
-# SSP0046 기준 원장 (2026-12-02 14:42:15)
+# SSP0046 기준 원장 (2026-12-03 21:44:02)
 
 - 원장 1380행 → 기준 항목 1280개 · 요소 142개 · 상태 확정 1028 · 대상 아님 229 · 판단 대기 23
-- 다른 문서 행 710행: 같은 확인으로 합침 100 · 요소 지정 115 · 화면 전체 238 · 대상 아님(검색 0건 확인) 222 · 판단 대기 22
-- TO-BE 룰 결합 399건(인용 불일치로 버림 0) · AS-IS 실측 연결 42건(판단 대기 40) · 사용자의견 고정 0건
-- AI 호출 39(기억 0 · 실패 0 · 바꾼 것 없는 호출 0) · 비용 출처 Doc/verify/SSP0046/llm_usage.csv
+- 다른 문서 행 710행: 같은 확인으로 합침 100 · 요소 지정 114 · 화면 전체 239 · 대상 아님(검색 0건 확인) 222 · 판단 대기 22
+- TO-BE 룰 결합 375건(인용 불일치로 버림 0) · AS-IS 실측 연결 42건(판단 대기 40) · 사용자의견 고정 0건
+- AI 호출 1(기억 38 · 실패 0 · 바꾼 것 없는 호출 0) · 비용 출처 Doc/verify/SSP0046/llm_usage.csv
 
 ## 판단 대기(사용자 확인)
 
@@ -131,7 +131,7 @@
 | C-65624520c1 | C1 | [DMF0044 결함 유형] 조회조건 Report Type→Data Type | SSP0046 AS-IS 소스와 TO-BE 화면 폴더에 Report Type·Data Type 조회조건이 없습니다. · 검색어 REPORT_TYPE, Report Type, cboReportType: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
 | C-9fed17ded1 | K4 | [DMF0044 결함 유형] Delete 버튼 | Cutoff Data일 때 Delete 버튼을 숨기는 기능이 SSP0046 AS-IS 소스에는 없고, TO-BE의 cutoff는 신규 행 frozen 일자라서 뜻이 다르다. · 검색어 Cutoff Data, CUTOFF_DATA, CUTOFF_YN: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
 | C-dba627b252 | J2 | [DMF0044 결함 유형] Delete 버튼 | SSP0046에는 Cutoff Data 상태에 따라 Delete 버튼을 숨기는 기능이 없고, 신규 행에 오늘+10일 Frozen 잠금만 있다. · 검색어 Cutoff Data, CUTOFF_YN, CUTOFF_STATUS: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
-| C-5fc15d17d0 | D2 | [DMF0044 결함 유형] 입력 가능 Measure(Business Plan·Unit Price(LOC)) | SSP0046에는 Business Plan·Unit Price(LOC) Measure가 없다. · 검색어 Business Plan, BUSINESS_PLAN, UNIT_PRICE: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
+| C-5fc15d17d0 | D2 | [DMF0044 결함 유형] 입력 가능 Measure(Business Plan·Unit Price(LOC)) | SSP0046에는 Business Plan·Unit Price(LOC) Measure가 없다. · 검색어 Business Plan, BIZ_PLAN, UNIT_PRICE: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
 | C-4604da0314 | G5 | [DMF0044 결함 유형] Version 팝업 Div 조건 | 이 화면에는 Version 조회조건도 Version 팝업도 없다. · 검색어 cboVersion, VersionPopup, lblVersion: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
 | C-f162d66a69 | E4 | [DMF0005 결함 유형] 하단 Grid Owner 다건 · 상단 더블클릭 하단 조회 | SSP0046 Designer에는 그리드가 spdMain 하나뿐이라 하단 Grid Owner 다건 등록 기능이 없다. · 검색어 spdSub, spdDetail, spdBottom: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
 | C-eac95c685a | F1 | [DMF0005 결함 유형] 하단 Grid Owner 다건 · 상단 더블클릭 하단 조회 | SSP0046 화면에는 하단 그리드가 없고 Owner 는 Project 팝업이 넣어 주는 PROJECT_OWNER 표시 컬럼뿐이다. · 검색어 spdDetail, spdBottom, OWNER_ID: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
@@ -164,7 +164,7 @@
 | C-838dddc129 | M1 | [DMF0074 결함 유형] Excel Form 양식 헤더 | SSP0046에는 Excel Form 양식이 없어 2단 헤더(병합) 양식을 확인할 대상이 없다. · 검색어 ExcelForm, Excel Form, btnExcelForm: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
 | C-1e7ee1ff49 | M1 | [DMF0074 결함 유형] Excel Upload Key 영역·Period From/To 컬럼·Validation 메시지 | SSP0046에는 Excel Upload 기능이 없고 TO-BE 공통버튼도 upload: false라서 Key·Period From/To 업로드 검증 대상이 없다. · 검색어 ExcelUpload, Period From, btnExcelUpload: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
 | C-0a2b3ce632 | M1 | [DMF0082 결함 유형] Excel Form 양식 Bucket | SSP0046에는 Excel Form 양식이 없어 Monthly Bucket·M0~M12 공란을 확인할 대상이 없다. · 검색어 ExcelForm, Excel Form, btnExcelForm: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
-| C-abc63dc893 | D1 | [DMF0021 결함 유형] ETC 입력 Team·Measure 컬럼 | SSP0046에는 DMF0021의 ETC 입력과 Sales AMT(LOC) Measure가 없다. · 검색어 SALES_AMT, Sales AMT: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
+| C-abc63dc893 | D1 | [DMF0021 결함 유형] ETC 입력 Team·Measure 컬럼 | SSP0046 Measure는 SHIP_REQ·SHIP_PLAN·RTF 계열이며, Sales AMT(LOC) Measure 기반 ETC 입력 기능은 없다. · 검색어 SALES_AMT, Sales AMT(LOC), Sales AMT: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
 | C-b558c773f0 | B4 | [DMF0021 결함 유형] ETC 입력 Team·Measure 컬럼 | 이 화면에는 DMF0021 의 ETC 입력 Team 콤보와 Sales AMT(LOC) 고정 Measure 컬럼이 없습니다. · 검색어 Sales AMT, SALES_AMT: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
 | C-8b03e9f546 | E3 | [DMF0021 결함 유형] ETC 입력 Team·Measure 컬럼 | SSP0046 화면에는 Measure를 Sales AMT(LOC)로 고정하는 ETC 입력 행이 없다. · 검색어 Sales AMT(LOC), SALES_AMT_LOC, SSPM: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
 | C-5dfc7e96a2 | D4 | [DMF0021 결함 유형] ETC 입력 Team·Measure 컬럼 | SSP0046 에는 DMF0021 의 ETC 입력용 Team 컬럼과 Sales AMT(LOC) Measure 가 없다. · 검색어 Sales AMT, SALES_AMT, SSPM: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
@@ -184,7 +184,7 @@
 | C-b3bb906789 | B4 | [DMF0005 결함 유형] Owner 팝업 사용자 목록 | 이 화면에는 Owner 사용자 선택 팝업이 없습니다. · 검색어 OwnerPopup, btnOwner, SCM_ADM_USER_M: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
 | C-e593637c8a | G4 | [DMF0040 결함 유형] Ver. 조회조건 기본값 | SSP0046 조회조건에는 Ver. 조회조건이 없습니다. · 검색어 cboVersion, txtVersion, VERSION_ID: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
 | C-2db3758220 | G6 | [DMF0040 결함 유형] Ver. 조회조건 기본값 | 이 화면에는 Ver. 조회조건이 없다. · 검색어 cboVersion, lblVersion, VersionPopup: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
-| C-10b7fa3f20 | D2 | [DMF0082 결함 유형] Current 버전 입력 Measure(MKT_FCST·SCM_FCST·Unit Price·AS_In_Req·VMI_In_Req)·AS From Site 콤보 | SSP0046에는 MKT_FCST·SCM_FCST·AS_In_Req·VMI_In_Req Measure가 없다. · 검색어 AS_IN_REQ, VMI_IN_REQ, MKT_FCST, GET_ADMIN_GROUP_MEASURE: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
+| C-10b7fa3f20 | D2 | [DMF0082 결함 유형] Current 버전 입력 Measure(MKT_FCST·SCM_FCST·Unit Price·AS_In_Req·VMI_In_Req)·AS From Site 콤보 | SSP0046에는 MKT_FCST·SCM_FCST·Unit Price·AS_In_Req·VMI_In_Req Measure가 없다. · 검색어 AS_In_Req, VMI_In_Req, MKT_FCST: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
 | C-56c88aac7e | J3 | [DMF0082 결함 유형] Current 버전 입력 Measure(MKT_FCST·SCM_FCST·Unit Price·AS_In_Req·VMI_In_Req)·AS From Site 콤보 | SSP0046 AS-IS 소스와 TO-BE 화면 폴더에는 MKT_FCST·SCM_FCST·AS_In_Req·VMI_In_Req Measure와 AS From Site 콤보가 없다. · 검색어 AS_In_Req, VMI_In_Req, MKT_FCST, GET_ADMIN_GROUP_MEASURE: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
 | C-8e6359929d | B5 | [DMF0082 결함 유형] Current 버전 입력 Measure(MKT_FCST·SCM_FCST·Unit Price·AS_In_Req·VMI_In_Req)·AS From Site 콤보 | AS_In_Req·VMI_In_Req Measure 와 GET_ADMIN_GROUP_MEASURE 통제는 DMF0082 기능이며 SSP0046 AS-IS 소스와 TO-BE 화면 폴더에서 찾지 못했다. · 검색어 AS_In_Req, VMI_In_Req, GET_ADMIN_GROUP_MEASURE: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
 | C-740f6d329c | B4 | [DMF0082 결함 유형] Current 버전 입력 Measure(MKT_FCST·SCM_FCST·Unit Price·AS_In_Req·VMI_In_Req)·AS From Site 콤보 | AS_In_Req·VMI_In_Req Measure 와 GET_ADMIN_GROUP_MEASURE 통제는 DMF0082 기능이며 SSP0046 AS-IS 소스와 TO-BE 화면 폴더에서 찾지 못했다. · 검색어 AS_In_Req, VMI_In_Req, GET_ADMIN_GROUP_MEASURE: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
@@ -194,7 +194,7 @@
 | C-0d1365e133 | F2 | [DMF0082 결함 일반화] Exchange Rate 팝업(Save 건수·Close/재오픈·BPS I/F) | SSP0046 화면 소스에는 Exchange Rate 팝업이 없다. · 검색어 Exchange Rate, EXCHANGE_RATE, ExchangeRate: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
 | C-d097494a99 | M2 | [DMF0082 결함 일반화] Exchange Rate 팝업(Save 건수·Close/재오픈·BPS I/F) | SSP0046 AS-IS 소스와 TO-BE 화면 폴더에는 Exchange Rate 팝업과 BPS I/F 버튼이 없습니다. · 검색어 ExchangeRate, Exchange Rate, BPS I/F: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
 | C-1196595f6e | M4 | [DMF0082 결함 일반화] Exchange Rate 팝업(Save 건수·Close/재오픈·BPS I/F) | SSP0046 AS-IS 소스에는 Exchange Rate 팝업을 여는 코드가 없다. · 검색어 ExchangeRate, Exchange Rate, EXCHANGE_RATE, BPS: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
-| C-68539db8a7 | D2 | [DMF0021 결함 유형] RTF[R+P] 편집 가능 조건 | SSP0046에서 RTF 행은 조회만 되고 Cutoff 상태에 따라 RTF[R+P]를 편집하는 기능이 없다. · 검색어 GET_ADMIN_GROUP_MEASURE, ADMIN_GROUP_MEASURE: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
+| C-68539db8a7 | D2 | [DMF0021 결함 유형] RTF[R+P] 편집 가능 조건 | SSP0046의 RTF Measure는 편집 대상이 아니며, Cutoff 상태에 따라 RTF[R+P]를 편집하는 기능은 없다. · 검색어 RTF[R+P], GET_ADMIN_GROUP_MEASURE, 수정불가: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
 | C-9ed8274fc5 | J3 | [DMF0021 결함 유형] RTF[R+P] 편집 가능 조건 | SSP0046은 Measure 값 RTF를 행 배경색에만 쓰며, Cutoff 상태로 RTF[R+P] 편집을 막는 기능이 없다. · 검색어 RTF[R+P], GET_ADMIN_GROUP_MEASURE, CUTOFF_STATUS: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
 | C-01c8bf2fc2 | E4 | [DMF0021 결함 유형] Text 필수 Validation·ETC 수정 저장 | SSP0046에는 FCST Type=ETC일 때 필수가 되는 Text 컬럼이나 ETC 테이블 저장 경로가 없다. · 검색어 ETC_TEXT, FCST_TEXT, ETC 테이블: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
 | C-186396efce | F1 | [DMF0021 결함 유형] Text 필수 Validation·ETC 수정 저장 | SSP0046 저장 파라미터(SaveData)에는 Text 컬럼과 ETC 테이블 갱신이 없고 FCST Type 은 콤보 값으로만 저장된다. · 검색어 ETC_TEXT, ETC_REMARK, MKT_FCST_ETC: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
@@ -217,7 +217,7 @@
 | C-abb21dbab9 | K2 | [DMF0035 결함 유형] Measure 명칭 MKT FCST[R+P] | Measure 명칭 MKT FCST[R+P] 는 DMF0035 의 Measure 이며, SSP0046 AS-IS 소스와 TO-BE 폴더에서 R+P 가 나오지 않는다. · 검색어 MKT FCST[R+P], R+P, MKT_FCST_RP: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
 | C-cd415ee27e | H5 | [DMF0035 결함 유형] Measure 명칭 MKT FCST[R+P] | Measure 명칭 MKT FCST[R+P] 는 DMF0035 메저셋팅 화면의 Measure 이고, SSP0046 Shipment Request 화면의 Measure 컬럼에서는 쓰지 않는다. · 검색어 MKT FCST[R+P], R+P, MKT_FCST_RP: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
 | C-6fc5d98213 | H8 | [SYS0012 결함 유형] Request Date 컬럼 | SSP0046 요소 목록에 Request Date 컬럼이 없고, AS-IS 소스와 TO-BE 폴더에서도 REQUEST_DATE 가 검색되지 않는다. · 검색어 REQUEST_DATE, Request Date, RequestDate: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
-| C-09011b7203 | D1 | [SYS0002 결함 유형] Dept 컬럼 / Use Y/N·Active 헤더 | SSP0046에는 SYS0002의 Dept 입력과 Use Y/N 헤더 기능이 없다. · 검색어 USE_YN, Use Y/N: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
+| C-09011b7203 | D1 | [SYS0002 결함 유형] Dept 컬럼 / Use Y/N·Active 헤더 | 사용자 선택 시 SSO DEPT 자동 세팅과 Use Y/N 헤더는 SYS0002 사용자 관리 기능이며, SSP0046에는 없다. · 검색어 USE_YN, Use Y/N, SSO_DEPT: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
 | C-0d26e57a0f | C3 | [SYS0002 결함 유형] Dept 컬럼 / Use Y/N·Active 헤더 | SSP0046 에는 사용자 선택 시 SSO DEPT 를 세팅하는 Dept 컬럼과 Use Y/N·Active 헤더가 없다. · 검색어 USE_YN, Use Y/N, ACTIVE_YN: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
 | C-e1837affe1 | H3 | [SYS0002 결함 유형] Dept 컬럼 / Use Y/N·Active 헤더 | SSP0046 그리드에는 User 선택 시 SSO DEPT를 자동으로 채우는 동작과 Use Y/N·Active 헤더 병합이 없다. · 검색어 Use Y/N, USE_YN, USE_FLAG: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
 | C-45cd4f220c | H5 | [SYS0002 결함 유형] Dept 컬럼 / Use Y/N·Active 헤더 | SYS0002 사용자 관리 화면의 Dept 입력 컬럼과 Use Y/N 병합 헤더가 SSP0046 화면에는 없다. · 검색어 Use Y/N, USE_YN, SSO DEPT: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
@@ -227,7 +227,7 @@
 | C-b0e843301c | F6 | [SYS0014 결함 유형] Division 시트 저장(JV Planner) | SSP0046 은 일별 Shipment Request 시트 하나를 저장하고 JV Planner 의 Division 시트가 없다. · 검색어 JV Planner, JV_PLANNER, JvPlanner: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
 | C-f8486822cb | B4 | [SYS0010 결함 유형] System 컬럼 입력 방식 | System 컬럼 Lookup 콤보는 SYS0010 화면 요소이며 SSP0046 그리드 컬럼 목록에 없다. · 검색어 SYSTEM_LOOKUP, SYS0010: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
 | C-adbca3ae54 | A5 | [SYS0003 결함 유형] URL-ROUTE_PATH 컬럼 | SSP0046 에 URL-ROUTE_PATH 입력 컬럼이 없다. · 검색어 ROUTE_PATH, Route Path: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
-| C-9ba69cf86f | D1 | [SYS0003 결함 유형] URL-ROUTE_PATH 컬럼 | SSP0046 AS-IS 소스와 TO-BE 화면 폴더에 URL-ROUTE_PATH 컬럼이 없다. · 검색어 ROUTE_PATH, Route Path: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
+| C-9ba69cf86f | D1 | [SYS0003 결함 유형] URL-ROUTE_PATH 컬럼 | SSP0046 AS-IS 소스와 TO-BE 화면 폴더에 URL·ROUTE_PATH 컬럼이 없다. · 검색어 ROUTE_PATH, routePath, Route Path: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
 | C-7ca6c0bd41 | B6 | [SYS0005 결함 유형] Schema 조회조건 | SSP0046 조회조건에 Schema가 없다. · 검색어 Schema, SCHEMA_NAME, cboSchema: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
 | C-63e3466e81 | G2 | [SYS0005 결함 유형] Schema 조회조건 | SSP0046 조회조건에는 Schema 가 없다. · 검색어 Schema, SCHEMA_NAME, cboSchema: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
 | C-d9cc560ee8 | G1 | [SYS0005 결함 유형] Schema 조회조건 | SSP0046 조회조건에는 Schema 조건이 없습니다. · 검색어 cboSchema, clbSchema, SCHEMA_NAME: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
@@ -277,8 +277,8 @@
 | C-5afe3d8cfe | A5 | [결함 유형 묶음 A5-G09 · 2건] Div 40 Report 컬럼 표시 | SSP0046 에 Cell Prod. Site (S&OP Report) 컬럼과 Sold-to Cust(Report) 컬럼이 없다. · 검색어 Cell Prod, Sold-to Cust, S&OP Report: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
 | C-3ebc1795c0 | B4 | [결함 유형 묶음 B4-G01 · 3건] 저장 · Sales Site 조회조건 콤보 | SSP0046 의 Save 는 Shipment Request 저장이며 신규 Sales Site 를 등록하는 기능이 없다. · 검색어 SAVE_SALES_SITE, SCM_MST_SALES_SITE, SalesSiteSave: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
 | C-2f0d2d3324 | C5 | [결함 유형 묶음 C5-G01 · 2건] 사용자 좌/우 그리드 더블클릭 추가/제거 | SSP0046 에는 사용자를 더블클릭으로 추가/제거하는 좌/우 그리드가 없다. · 검색어 spdUserLeft, spdUserRight, Mail Setup: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
-| C-d38793ceea | D2 | [결함 유형 묶음 D2-G01 · 2건] MKT_FCST·SCM_FCST 편집 권한(GET_ADMIN_GROUP_MEASURE) | SSP0046에는 MKT_FCST·SCM_FCST Measure와 GET_ADMIN_GROUP_MEASURE 편집 권한 룩업이 없다. · 검색어 MKT_FCST, SCM_FCST, GET_ADMIN_GROUP_MEASURE: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
-| C-bd343fa067 | D2 | [결함 유형 묶음 D2-G02 · 3건] Bucket 유형별 Measure 편집 구간 | SSP0046에는 MKT_FCST·SCM_FCST·Unit Price(LOC) Measure가 없다. · 검색어 MKT_FCST, SCM_FCST, Unit Price: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
+| C-d38793ceea | D2 | [결함 유형 묶음 D2-G01 · 2건] MKT_FCST·SCM_FCST 편집 권한(GET_ADMIN_GROUP_MEASURE) | SSP0046에는 MKT_FCST·SCM_FCST Measure와 GET_ADMIN_GROUP_MEASURE 편집 권한 판정이 없다. · 검색어 MKT_FCST, SCM_FCST, GET_ADMIN_GROUP_MEASURE: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
+| C-bd343fa067 | D2 | [결함 유형 묶음 D2-G02 · 3건] Bucket 유형별 Measure 편집 구간 | SSP0046의 Bucket 유형별 편집 구간은 Ship Req 기준이며, MKT_FCST·SCM_FCST·Unit Price(LOC) Measure는 없다. · 검색어 MKT_FCST, SCM_FCST, Unit Price(LOC): AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
 | C-43525e645f | D4 | [결함 유형 묶음 D4-G01 · 2건] 하단 메시지설정 탭의 Insert(행추가) | SSP0046 에는 하단 메시지설정 탭이 없고, AS-IS·TO-BE 소스에서도 찾지 못했다. · 검색어 메시지설정, Message Setting, MESSAGE_SET: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
 | C-874aadaef1 | D5 | [결함 유형 묶음 D5-G01 · 2건] 코드성 컬럼의 셀 입력 방식(Menu Type·Auth Unit·System) | SSP0046 에는 Menu Type·Auth Unit·System 코드성 컬럼이 없다. · 검색어 Menu Type, MENU_TYPE, AUTH_UNIT: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |
 | C-f5686bef84 | E4 | [결함 유형 묶음 E4-G01 · 2건] Excel Upload Validation 메시지(행·항목별) | SSP0046 AS-IS에는 Excel Upload 경로가 없고 TO-BE도 upload:false로 설정되어 있다. · 검색어 ExcelUpload, Excel Upload, ImportExcel: AS-IS 화면 소스·TO-BE 화면 폴더 24개 파일·요소 목록 0건 |

@@ -15,7 +15,7 @@ term.F7,{{term.F7}},TO-BE 룰 낱말,,F7,asset_class.csv CR-087 근거,1,1,tools
 term.F9,{{term.F9}},TO-BE 룰 낱말,,F9,asset_class.csv CR-085 근거,1,1,tools/Harness/rules/tobe_rule_registry.csv#CR-085
 term.langKoEnCn,{{term.langKoEnCn}},TO-BE 룰 낱말,,KO/EN/CN,asset_class.csv CR-063 근거,1,1,tools/Harness/rules/tobe_rule_registry.csv#CR-063
 term.LBL_MSG,{{term.LBL_MSG}},TO-BE 룰 낱말,,LBL/MSG,asset_class.csv CR-032 근거,1,1,tools/Harness/rules/tobe_rule_registry.csv#CR-032
-term.META,{{term.META}},TO-BE 룰 낱말,,META,asset_class.csv CR-003 근거,1,1,tools/Harness/rules/tobe_rule_registry.csv#CR-003
+term.META,{{term.META}},TO-BE 룰 낱말,,META,asset_class.csv CR-003 근거,2,2,tools/Harness/rules/tobe_rule_registry.csv#CR-003; tools/VibeManager/quick.json#Q078
 term.MSG_LBL,{{term.MSG_LBL}},TO-BE 룰 낱말,,MSG/LBL,asset_class.csv CR-067 근거,1,1,tools/Harness/rules/tobe_rule_registry.csv#CR-067
 term.MSG00344,{{term.MSG00344}},TO-BE 룰 낱말,,MSG00344,asset_class.csv CR-113 근거,1,1,tools/Harness/rules/tobe_rule_registry.csv#CR-113
 term.MSG00445,{{term.MSG00445}},TO-BE 룰 낱말,,MSG00445,asset_class.csv CR-008 근거,1,1,tools/Harness/rules/tobe_rule_registry.csv#CR-008
@@ -37,10 +37,19 @@ term.columnSettingSpaced,{{term.columnSettingSpaced}},TO-BE 룰 낱말,,컬럼 �
 term.columnSetting,{{term.columnSetting}},TO-BE 룰 낱말,,컬럼셋팅,asset_class.csv CR-011 근거,2,2,tools/Harness/rules/tobe_rule_registry.csv#CR-011; tools/Harness/rules/tobe_rule_registry.csv#CR-053
 term.colorGray,{{term.colorGray}},TO-BE 룰 낱말,,회색,asset_class.csv CR-018 근거,1,1,tools/Harness/rules/tobe_rule_registry.csv#CR-018
 term.colorWhite,{{term.colorWhite}},TO-BE 룰 낱말,,흰색,asset_class.csv CR-016 근거,1,1,tools/Harness/rules/tobe_rule_registry.csv#CR-016
+term.cloudMigration,{{term.cloudMigration}},TO-BE 룰 낱말,,클라우드 이관,행 글자(개선안 20261203152628_SELF),1,1,tools/VibeManager/quick.json#Q078
 repoRoot.win,{{repoRoot.win}},경로,ABS,C:\Projects\NSCM,nscm_constants.csv 428줄(tools/VibeManager/CHANGELOG.md:3974),1,3,Doc/_rules_v2/hooks/issue-log-daily-workflow.md#H052
+docDir.testResult,{{docDir.testResult}},경로,DOC,Doc/테스트결과서,행 글자(개선안 20261203152628_SELF),1,3,tools/VibeManager/quick.json#Q006
+docDir.screenDesign,{{docDir.screenDesign}},경로,DOC,Doc/화면설계서,행 글자(개선안 20261203152628_SELF),1,2,tools/VibeManager/quick.json#Q008
+docDir.screenAnalysis,{{docDir.screenAnalysis}},경로,DOC,Doc/화면분석서,행 글자(개선안 20261203152628_SELF),1,2,tools/VibeManager/quick.json#Q008
+docDir.unitTest,{{docDir.unitTest}},경로,DOC,Doc/단위테스트,행 글자(개선안 20261203152628_SELF),1,2,tools/VibeManager/quick.json#Q008
+feFile.asisMapping,{{feFile.asisMapping}},파일 이름,FE,__asis-mapping__,행 글자(개선안 20261203152628_SELF),1,1,tools/VibeManager/quick.json#Q055
+repo.NSCM_NEW,{{repo.NSCM_NEW}},저장소 이름,REPO,NSCM_NEW,행 글자(개선안 20261203152628_SELF),1,1,tools/VibeManager/quick.json#Q099
+session.vm_dmf0082,{{session.vm_dmf0082}},세션 이름,SES,vm-dmf0082,행 글자(개선안 20261203152628_SELF),1,1,tools/VibeManager/user_rules.json#UR-R184
 account.asisLiveUser,{{account.asisLiveUser}},계정,ACC,asisLiveUser,nscm_constants.csv 2204줄(tools/VibeManager/user_rules.json:2498),1,1,tools/VibeManager/user_rules.json#UR-R336
 account.jaeuk_shin,{{account.jaeuk_shin}},계정,ACC,jaeuk.shin,nscm_constants.csv 1991줄(tools/VibeManager/steps.json:527),1,1,tools/VibeManager/steps.json#S1L
 account.minyonglee1,{{account.minyonglee1}},계정,ACC,minyonglee1,nscm_constants.csv 1938줄(tools/VibeManager/quick.json:2732),2,2,Doc/_rules_v2/hooks/pinpoint-request-scope-first.md#H075; tools/VibeManager/quick.json#Q065
+account.leekc297,{{account.leekc297}},계정,ACC,leekc297,행 글자(개선안 20261203152628_SELF),1,2,tools/VibeManager/quick.json#Q099
 db.SCM_MGR,{{db.SCM_MGR}},DB 이름,DB,SCM_MGR,nscm_constants.csv 374줄(tools/VibeManager/CHANGELOG.md:3282),1,2,Doc/_rules_v2/hooks/msg-table-cloud-sync-and-insert-only.md#H061
 beRoot,{{beRoot}},폴더 이름,FEBE,nscm-be,nscm_constants.csv 5635줄(tools/Harness/prompts/vmo_work_chkspeed.md:22) / project.json paths.be,5,5,Doc/_rules_v2/hooks/msg-table-cloud-sync-and-insert-only.md#H061; tools/Harness/prompts/vmo_work_chkspeed.md#HP004; tools/Harness/prompts/vmo_work_gencand.md#HP008; tools/Harness/prompts/vmo_work_toolhealth.md#HP010; tools/Harness/rules/vmo_work_areas.csv#HR050
 feRoot,{{feRoot}},폴더 이름,FEBE,nscm-fe,nscm_constants.csv 2162줄(tools/VibeManager/user_rules.json:147) / project.json paths.fe,12,18,Doc/_rules_v2/hooks/i18n-ko-en-alignment.md#H050; Doc/_rules_v2/hooks/msg-table-cloud-sync-and-insert-only.md#H061; Doc/_rules_v2/hooks/procedure-dts-ssot-mandatory.md#H086; Doc/_rules_v2/hooks/request-ledger-and-subclause-mapping.md#H091; tools/Harness/prompts/vmo_work_chkspeed.md#HP004; tools/Harness/prompts/vmo_work_gencand.md#HP008; tools/Harness/prompts/vmo_work_toolhealth.md#HP010; tools/Harness/rules/edit_meta_rule.csv#HR016; tools/Harness/rules/vmo_work_areas.csv#HR050; tools/VibeManager/user_rules.json#UR-R10; tools/VibeManager/user_rules.json#UR-R309; tools/VibeManager/user_rules.json#UR-R98
@@ -172,4 +181,5 @@ screen.SSP0201,{{screen.SSP0201}},화면 ID 규칙,SCR,SSP0201,nscm_constants.cs
 screen.SSP0202,{{screen.SSP0202}},화면 ID 규칙,SCR,SSP0202,nscm_constants.csv 2680줄(tools/VibeManager/rules/40_SEARCH_COND.md:2194) / project.json screenId,2,11,tools/Harness/rules/_candidates.md#HR002; tools/VibeManager/rules/40_SEARCH_COND.md#VR005
 dbTable.SCM_ADM_MSG_M,{{dbTable.SCM_ADM_MSG_M}},DB 객체 이름,TBL,SCM_ADM_MSG_M,"asset_class.csv H050 근거(DB 이름 7줄), H061 근거(DB 이름 6줄)",2,13,Doc/_rules_v2/hooks/i18n-ko-en-alignment.md#H050; Doc/_rules_v2/hooks/msg-table-cloud-sync-and-insert-only.md#H061
 dbTable.SCM_ADM_PROC_M,{{dbTable.SCM_ADM_PROC_M}},DB 객체 이름,TBL,SCM_ADM_PROC_M,"asset_class.csv H120 근거(DB 이름 1줄, 104줄)",1,1,Doc/_rules_v2/hooks/sp-cursor-name-response-key.md#H120
+dbTable.SCM_COM_SQL_LOG,{{dbTable.SCM_COM_SQL_LOG}},DB 객체 이름,TBL,SCM_COM_SQL_LOG,"asset_class.csv H120 근거(DB 이름 1줄, 105줄)",1,1,Doc/_rules_v2/hooks/sp-cursor-name-response-key.md#H120
 dbTable.SHEET_COLUMNS,{{dbTable.SHEET_COLUMNS}},DB 객체 이름,TBL,SHEET_COLUMNS,"asset_class.csv H112 근거(TO-BE 메타 1줄, 142줄)",1,1,Doc/_rules_v2/hooks/search-condition-asis-tobe-catalog.md#H112

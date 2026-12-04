@@ -1,0 +1,42 @@
+{
+ "id": "20261203124926_SELF",
+ "at": "2026-12-03T12:49:26+09:00",
+ "ms": 1796269766583,
+ "source": "self",
+ "status": "pending",
+ "sig": "dbeaver.build 가 asis 에 없는 vn 번호에서 keyerror 시트 쿼리 계획 시작일 program_name 기본값 정의 없음",
+ "title": "dbeaver.build 가 ASIS 에 없는 v9 번호에서 KeyError, 시트 쿼리 계획 시작일·PROGRAM_NAME 기본값 정의 없음",
+ "evidence": "tools/Analysis/ssp_it_precheck/dbeaver.py:154 mssql(i, ASIS[i][0]) 무조건 호출, :15 PLAN_OFFSET 에 VQ-18,19,23~26 없음, :13 DESC·:16 BASE_FIXED 에 PROGRAM_NAME 없음. 이번에는 gen_sql_files.py 가 setdefault 와 자체 행 생성으로 우회함",
+ "targets": [
+  "tools/Analysis/ssp_it_precheck/dbeaver.py",
+  "tools/Analysis/ssp_it_precheck/gen_sql_files.py"
+ ],
+ "before_after": "dbeaver.py 154줄: i in ASIS 일 때만 mssql, 아니면 '-'. PLAN_OFFSET 에 VQ-18:0, 19:0, 23:0, 24:1, 25:1, 26:0 추가. DESC·BASE_FIXED 에 PROGRAM_NAME 추가. 문자열 안 콜론을 바인드로 읽지 않게 oracle() rx 앞에서 가림. 그 뒤 gen_sql_files.py 의 우회 코드(setdefault, _lit_mask, 자체 v9 행 생성)를 D.build(v9) 로 되돌림",
+ "verify": "python -u gen_sql_files.py 20261201 V10.xlsx scn.json <out> --no-db. 지금 값 = 'ORACLE 1237줄', '일괄실행 쿼리 38', '생성 블록에 없는 VQ 0'. 기대값 = 같은 출력(생성 시각 줄 제외 파일 내용 같음). python dbeaver_test.py 반영 전 미측정",
+ "rollback": "dbeaver.py.bak_<날짜>_self<시각>",
+ "impact": "fix",
+ "level": "",
+ "levelWhy": "",
+ "incident": "",
+ "screen": "",
+ "history": [
+  {
+   "at": "2026-12-03 18:26:24",
+   "by": "사용자",
+   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
+  }
+ ],
+ "self": true,
+ "check": "FU",
+ "selfKey": "FU|20261201131047_SELF",
+ "kind": "fix",
+ "autoWaitMs": 1801473984264,
+ "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+ "park": {
+  "group": "보완",
+  "at": "2026-12-03 18:26:24",
+  "by": "사용자 지시 2026-12-03 재취합",
+  "from": "미룬 항목"
+ },
+ "autoTried": false
+}

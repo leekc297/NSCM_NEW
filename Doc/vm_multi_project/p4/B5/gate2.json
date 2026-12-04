@@ -1,0 +1,20 @@
+{
+  "gate": 2,
+  "title": "engine_selfcheck.py, inventory_check.py",
+  "bundle": "B5",
+  "started": "2026-12-04 07:36:36",
+  "ended": "2026-12-04 07:37:26",
+  "inventory_check": {
+    "rc": 0,
+    "sec": 0.4,
+    "pass_line": true
+  },
+  "engine_selfcheck": {
+    "rc": 0,
+    "sec": 50.3,
+    "pass_line": true,
+    "summary": "[selfcheck] full · 50.1초 · PY_COMPILE 0(신규 0) · PY_UNDEF 0(신규 0) · CTRL_CHARS 0(신규 0) · JS_SYNTAX 0(신규 0) · SPEC_SIZE 0(신규 0) · TSC 0(신규 0) · SELFTEST_JS 0(신규 0) · SELFTEST_PY 0(신규 0) · RULE_REGISTRY 0(신규 0) · GEN_SMOKE 0(신규 0) · selftest JS 49개·PY 100개 실행(DB 필요 4개 미실행)"
+  },
+  "log": "gate2_selfcheck.txt",
+  "pass": true
+}

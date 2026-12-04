@@ -3,7 +3,7 @@
   "at": "2026-12-02T11:12:48+09:00",
   "ms": 1796177568778,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/vibemanager/chain runner.js|체인단계를프로젝트asis유무조건없이실행함stepsjsonnasis실측",
   "title": "사용자 지시 R336 같은 문제: tools/VibeManager/chain-runner.js:70 체인 단계를 프로젝트 AS-IS 유무 조건 없이 실행함. steps.json 142 AS-IS 실측 체인(chain asislive, tools/AsisLive/",
   "evidence": "규칙 R336 \"프로젝트 설정에서 AS-IS 는 선택 항목으로 두고 AS-IS 없는 프로젝트는 AS-IS 파싱, 실측, 대조 단계를 메뉴, 체인, 게이트에서 빼고 실행함\" (원래 지시 2026-12-02 10:52 \"추가적으로 신규 프로젝트에 AS-IS 가 필수는 아닙니다. AS-IS 없이 TO-BE 만 생성하는 신규프로젝트도 가능하니 이부분도 플랜에 감안해주세요.\") · tools/VibeManager/chain-runner.js:70 const chain = item.kind === 'chain' ? item : { label: item.label, chainId: item.flowId || 'menuFlow', steps: item.flow };",
@@ -28,7 +28,71 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T13:22:54+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T13:24:51+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 13:18:46), 정의 정합 통과, 문장 규칙 위반 3, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1322"
+    },
+    {
+      "at": "2026-12-03T13:24:57+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 13:30:29",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 4건 보관(지금 4건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-03T13:38:33+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 186/186개 파일 통과(PASS 4402, FAIL 0), 정의 정합 통과, 문장 규칙 위반 3 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 chain-runner.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-03 13:38:45",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 4건 등록(BATCH JOB 마무리 뒤 일괄): 20261203133834_SELF, 20261203133837_SELF, 20261203133840_SELF, 20261203133843_SELF"
+    },
+    {
+      "at": "2026-12-03T13:38:45+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 13:27:44 반영 전: node --check 통과, t_chain_runner.js 'ALL PASS'(21건), doc_style 'chain-runner.js | 문장 5 | 위반 0 |'. 2026-12-03 13:29~13:29:54 반영 뒤: node --check 통과, t_chain_runner.js 'ALL PASS'(31건, 새 시험 'PASS AS-IS 없음: asislive 체인 = 해당없음, 실행 안 함 {\"ok\":true,\"status\":\"BLOCKED\",\"na\":\"asis\",...} · 변경 18개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/orch-jarvis.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-03T13-24-58_20261202111248SELF2_claude_orch.log",
+      "sec": 328,
+      "costUsd": 1.4758787999999998,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "Doc/_doc_style/orch-jarvis.js.style.csv",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/vm_multi_project/p1/constants_scope.csv",
+        "tools/VibeManager/chain-runner.js",
+        "tools/VibeManager/orch-afterwork.js",
+        "tools/VibeManager/orch-dict.js",
+        "tools/VibeManager/orch-jarvis.js",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/orch-recursig.js",
+        "tools/VibeManager/package.json",
+        "tools/VibeManager/server-service.js",
+        "tools/VibeManager/test/t_chain_runner.js",
+        "tools/VibeManager/test/t_orch_afterwork.js",
+        "tools/VibeManager/test/t_orch_ladder.js",
+        "tools/VibeManager/test/t_run_end.js",
+        "tools/VibeManager/test/t_afterwork_joblabel.js",
+        "tools/VibeManager/test/t_orch_recursig.js"
+      ]
+    },
+    {
+      "at": "2026-12-03T14:55:27+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-03T14:53:51+09:00"
+    }
+  ],
   "plain": {
     "what": "프로젝트 설정에서 AS-IS 는 선택 항목으로 두고 AS-IS 없는 프로젝트는 AS-IS 파싱, 실측, 대조 단계를 메뉴, 체인, 게이트에서 빼고 실행함 규칙을 tools/VibeManager/chain-runner.js 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -50,5 +114,102 @@
     "tools/VibeManager/test/t_resume_inner.js",
     "tools/VibeManager/test/t_run_end.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796271757703,
+  "autoFp": "2abeaf9635",
+  "applyStartMs": 1796271897806,
+  "aiEndMs": 1796272226466,
+  "verifyJudge": {
+    "at": "2026-12-03T13:30:29+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 186/186개 파일 통과(PASS 4402, FAIL 0), 정의 정합 통과, 문장 규칙 위반 3 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼"
+  },
+  "selfTag": "20261203_self1322",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "chain-runner.js"
+  ],
+  "appliedMs": 1796272713316,
+  "synced": [
+    "chain-runner.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/chain-runner.js 반영 전 출력 없음(통과) → 반영 뒤 출력 없음(통과). 전체 시험 run_all.js 는 묶음 지시대로 돌리지 않음(blocked 사유: 다른 안의 편집이 섞임, 묶음 마지막에 VMO 게이트가 1회 실행). 고친 파일 시험 t_chain_runner.js 반영 전 21 PASS, ALL PASS → 반영 뒤 31 PASS, ALL PASS. 같은 대상 시험 t_chain_resume, t_chain_userstop, t_run_end, t_chain_loop, t_chain_skip_post 반영 뒤 ALL PASS. 웹뷰 파일 아님(t_webview_syntax 해당없음)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/chain-runner.js",
+      "tools/VibeManager/test/t_chain_runner.js"
+    ],
+    "verify_result": "2026-12-03 13:27:44 반영 전: node --check 통과, t_chain_runner.js 'ALL PASS'(21건), doc_style 'chain-runner.js | 문장 5 | 위반 0 |'. 2026-12-03 13:29~13:29:54 반영 뒤: node --check 통과, t_chain_runner.js 'ALL PASS'(31건, 새 시험 'PASS AS-IS 없음: asislive 체인 = 해당없음, 실행 안 함 {\"ok\":true,\"status\":\"BLOCKED\",\"na\":\"asis\",...}', 'PASS AS-IS 없음: requiresAsis 단계만 빼고 나머지 실행 {\"status\":\"OK\",\"n\":1,...}', 'PASS AS-IS 있음: requiresAsis 단계도 실행 {\"status\":\"OK\",\"n\":2}'), t_chain_resume, t_chain_userstop, t_run_end, t_chain_loop, t_chain_skip_post 각 'ALL PASS', doc_style 'chain-runner.js | 문장 7 | 위반 0 |'(0 → 0), NSCM 저장소 projectHasAsis = true(종전 동작 유지)",
+    "note": "AS-IS 유무 = vibe/project.json asis(boolean 또는 {enabled}) 우선. 없으면 paths.asisSrc, packs.asisLang, kind 'conversion' 중 하나가 있을 때 있음. project.json 없음, 구문 오류 = 있음(종전). AS-IS 없음이면 requiresAsis 항목과 chainId asislive 는 실행하지 않고 { ok: true, status: 'BLOCKED', na: 'asis', summary: '해당없음, AS-IS 없음' } 를 돌려줌(job-runner 표시 = 건너뜀). 체인 안 requiresAsis 단계만 빼고 나머지는 실행, 뺀 단계는 onNote 로 남김. steps.json, quick.json 에 requiresAsis 붙이기와 메뉴, 게이트 처리는 targets 밖이라 followups 로 넘김.",
+    "followups": [
+      {
+        "title": "quick.json, steps.json 의 AS-IS 메뉴와 단계에 requiresAsis: true 표시",
+        "evidence": "tools/VibeManager/quick.json:83~87 '🎥 AS-IS 실측' chainId asislive 에 requiresAsis 없음. AS-IS 파싱(S1.*), 대조 단계 표시 없음. chain-runner.js 는 표시 전까지 chainId asislive 만 이름으로 판별",
+        "targets": [
+          "tools/VibeManager/quick.json",
+          "tools/VibeManager/steps.json"
+        ],
+        "before_after": "AS-IS 파싱, 실측, 대조 메뉴와 체인 단계 → requiresAsis: true 추가(필요한 줄만 Edit)",
+        "verify": "node -e 로 quick.json 의 requiresAsis 항목 수 세기. 반영 전 0건 미측정, 반영 뒤 AS-IS 메뉴 수와 같아야 함. node tools/VibeManager/test/t_chain_runner.js ALL PASS",
+        "rollback": "quick.json, steps.json 의 .bak 복원",
+        "impact": "fix"
+      },
+      {
+        "title": "업무 작업 화면에 AS-IS 없음 항목을 '해당없음'으로 표시",
+        "evidence": "tools/VibeManager/job-runner.js:251 map 에 NA 없음. 지금은 status BLOCKED → 'skip'(건너뜀)으로 표시되고 r.na 는 쓰지 않음",
+        "targets": [
+          "tools/VibeManager/job-runner.js"
+        ],
+        "before_after": "r.na === 'asis' 면 s.status 'skip' 과 summary '해당없음, AS-IS 없음' 을 그대로 표시",
+        "verify": "반영 전 미측정. job-runner 시험에 AS-IS 없음 프로젝트 표본을 넣어 summary 가 '해당없음, AS-IS 없음' 인지 확인",
+        "rollback": "job-runner.js .bak 복원",
+        "impact": "fix"
+      },
+      {
+        "title": "Workbench 창 실행과 메뉴, 게이트에도 AS-IS 유무 적용",
+        "evidence": "chain-runner.js 는 창 없이 실행하는 경로만 처리함. workbench.js 창 체인 실행과 메뉴 구성(extension.js menuSections), 화면 최종 게이트의 AS-IS 대조 항목은 그대로 둠",
+        "targets": [
+          "tools/VibeManager/workbench.js",
+          "tools/VibeManager/extension.js"
+        ],
+        "before_after": "chain-runner.projectHasAsis 를 같이 써서 AS-IS 없는 프로젝트의 requiresAsis 메뉴를 숨기고 창 체인 단계도 같은 방식으로 뺌",
+        "verify": "반영 전 미측정. node tools/VibeManager/test/run_all.js tools/VibeManager",
+        "rollback": "workbench.js, extension.js .bak 복원",
+        "impact": "fix"
+      },
+      {
+        "title": "AS-IS 단계를 뺀 체인을 다시 이어 실행할 때 단계 번호 확인",
+        "evidence": "chain-runner.js 가 뺀 단계 수만큼 단계 번호가 줄어듦. t_chain_resume.js 는 체인 정의가 바뀌면 다시 이어 실행을 거부함. 같은 프로젝트에서는 매번 같은 단계를 빼므로 일치할 것으로 보이나 시험 없음",
+        "targets": [
+          "tools/VibeManager/test/t_chain_resume.js"
+        ],
+        "before_after": "AS-IS 없음 프로젝트에서 끊긴 체인을 다시 이어 실행하는 시험 추가",
+        "verify": "반영 전 미측정. node tools/VibeManager/test/t_chain_resume.js ALL PASS",
+        "rollback": "시험 추가분 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202111248_SELF_2",
+  "effectiveMs": 1796277231329,
+  "effectiveAt": "2026-12-03T14:53:51+09:00"
 }

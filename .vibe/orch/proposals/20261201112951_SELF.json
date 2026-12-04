@@ -3,7 +3,7 @@
   "at": "2026-12-01T11:29:51+09:00",
   "ms": 1796092191708,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|doc/verify/_common/cloud_user_error_list_n.sql|makeuserverifyquerypyn가복사하는틀의첫블록이화면별건수",
   "title": "사용자 지시 R321 같은 문제: Doc/verify/_common/CLOUD_USER_ERROR_LIST_20261123.sql:4 make_user(verify_query.py:910)가 복사하는 틀의 첫 블록이 화면별 건수임. 오류 1건 1행과 오류 원문(ORA_MSG)은 [2] 에 있음",
   "evidence": "규칙 R321 \"검증 쿼리 생성기는 사용자가 확인하려는 결과(오류 발생 건과 원인)를 첫 블록에 1건 1행으로 내고 블록마다 결과 행이 뜻하는 내용을 주석으로 적음\" (원래 지시 2026-11-23 15:14 \"무슨 내용을 보여주고 있는 건가요? 클라우드, 운영에서 DMF0082 에서 SQL ERROR 발생분에 대해서 조회하고 원인을 확인하고자 하는 것 입니다.\") · Doc/verify/_common/CLOUD_USER_ERROR_LIST_20261123.sql:4 -- [1] 화면별 오류 건수",
@@ -18,7 +18,62 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T17:10:19+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T17:13:45+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4483, FAIL 0)(시험 다시 잼: VM 밖 파일 변경: cl), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1710"
+    },
+    {
+      "at": "2026-12-03T17:13:50+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T17:24:19+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4486, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T17:24:19+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js (node tools/VibeManager/test/run_all.js 는 실행 안 함. 묶음 지시 '전체 시)"
+    },
+    {
+      "at": "2026-12-03T17:24:19+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 2026-12-03 17:15:08 자기 점검(python 바이트 검사): 블록 머리 순서 [1] 오류 요청 상세 → [2] 화면별 오류 건수 → [3]~[5] 그대로. 치환 대상 'regina28' 6곳, 'SYSDATE - 30' 4곳으로 반영 전과 같음. 문장 끝 ';' 5개. CR 0, LF 105(원래 LF 파일, 줄 끝 유지). git diff --stat 22 insertions, 21 deletions. 17:15 이후 python -u tools/Analysis/verify_query/verify_query.py s · 변경 14개 파일 · 대상 목록 밖 변경 10개: Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_UI분석서_v1.0.xlsx.style.csv, Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_화면설계서_v1.0.xlsx.style.csv, _artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_GAP_v1.0.xlsx, _artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_TestCases4_v1.0.xlsx, _artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_UI분석서_v1.0.xlsx, _artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_화면설계서_v1.0.xlsx",
+      "log": ".vibe\\logs\\2026-12-03T17-13-51_20261201112951SELF_claude_orch.log",
+      "sec": 104,
+      "costUsd": 0.6645813,
+      "files": [
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_UI분석서_v1.0.xlsx.style.csv",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOSP_화면설계서_v1.0.xlsx.style.csv",
+        "Doc/verify/_common/CLOUD_USER_ERROR_LIST_20261123.sql",
+        "tools/Harness/prompts/vmo_work_facts.md",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "_artifacts/_tmp/count_csv_tc.py",
+        "_artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_GAP_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_TestCases4_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_UI분석서_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_before/SCP0096_ShipmentWorkingDayOSP_화면설계서_v1.0.xlsx",
+        "_artifacts/_tmp/tc_csv_before/count.txt",
+        "_artifacts/_tmp/tc_csv_before/log.txt",
+        "_artifacts/_tmp/vmo723/run_before.txt",
+        "_artifacts/_tmp/vmo723/st_before.txt"
+      ]
+    },
+    {
+      "at": "2026-12-03T17:31:12+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-03T17:22:57+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
   "plain": {
     "what": "검증 쿼리 생성기는 사용자가 확인하려는 결과(오류 발생 건과 원인)를 첫 블록에 1건 1행으로 내고 블록마다 결과 행이 뜻하는 내용을 주석으로 적음 규칙을 Doc/verify/_common/CLOUD_USER_ERROR_LIST_20261123.sql 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -28,5 +83,59 @@
   "check": "S13",
   "selfKey": "S13|R321|Doc/verify/_common/CLOUD_USER_ERROR_LIST_20261123.sql",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261201112950_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796285398870,
+  "autoFp": "82d25645bb",
+  "applyStartMs": 1796285630061,
+  "aiEndMs": 1796285735312,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "node tools/VibeManager/test/run_all.js 는 실행 안 함. 묶음 지시 '전체 시험(run_all.js)은 실행하지 않는다. 묶음의 마지막 안이 끝난 뒤 VMO 게이트가 1회 실행한다'에 따름. 대상이 .sql 파일이라 웹뷰 파일 아님, t_webview_syntax.js 해당 없음. 대신 이 틀을 읽는 tools/Analysis",
+      "status": "closed",
+      "at": "2026-12-03T17:15:45+09:00",
+      "closedAt": "2026-12-03T17:31:12+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-03T17:22:57+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-03T17:15:45+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4486, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1710",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796286259496,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "node tools/VibeManager/test/run_all.js 는 실행 안 함. 묶음 지시 '전체 시험(run_all.js)은 실행하지 않는다. 묶음의 마지막 안이 끝난 뒤 VMO 게이트가 1회 실행한다'에 따름. 대상이 .sql 파일이라 웹뷰 파일 아님, t_webview_syntax.js 해당 없음. 대신 이 틀을 읽는 tools/Analysis/verify_query/verify_query.py selftest 를 실행함. 결과 'PASS 사용자 틀 파일' 포함 ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "Doc/verify/_common/CLOUD_USER_ERROR_LIST_20261123.sql"
+    ],
+    "verify_result": "2026-12-03 17:15:08 자기 점검(python 바이트 검사): 블록 머리 순서 [1] 오류 요청 상세 → [2] 화면별 오류 건수 → [3]~[5] 그대로. 치환 대상 'regina28' 6곳, 'SYSDATE - 30' 4곳으로 반영 전과 같음. 문장 끝 ';' 5개. CR 0, LF 105(원래 LF 파일, 줄 끝 유지). git diff --stat 22 insertions, 21 deletions. 17:15 이후 python -u tools/Analysis/verify_query/verify_query.py selftest 결과 ALL PASS(PASS 사용자 틀 파일 포함). 반영 전 값 → 반영 뒤 값: 첫 블록 '-- [1] 화면별 오류 건수'(집계) → '-- [1] 오류 요청 상세 (최근 100건)'(오류 요청 1건 = 1행, ORA_MSG 오류 원문). selftest 반영 전 값은 미측정(편집 뒤에 실행함). run_all.js 는 묶음 지시에 따라 blocked.",
+    "note": "before_after 대로 [2] 오류 요청 상세를 첫 블록으로 옮기고 주석 '오류 요청 1건 = 1행. 화면에 'Sql Error' 등 오류가 뜬 요청을 최근 순으로 냄'과 'ORA_MSG = 오류 원문(원인)'을 넣음. 화면별 건수는 [2] 로 옮기고 '화면, 시트, 버튼 1개 = 1행' 주석을 넣음. [4] 주석의 '[2] 로 봄'이 오류 요청 상세를 가리키므로 '[1] 로 봄'으로 고침. SQL 본문은 바꾸지 않음. make_user(verify_query.py:1033)는 'regina28' 문자열과 'SYSDATE - 30'만 치환하고 블록 순서는 쓰지 않음. tools 안 *.py, *.js, *.json, *.csv 에서 블록 이름과 ERR_CNT, ORA_MSG_SAMPLE 을 참조하는 곳은 0건(perf_check.py 의 ERR_CNT 는 별도 쿼리). 백업은 VMO 가 이미 만들었으므로 만들지 않음. followups 없음."
+  },
+  "snap": "prop_20261201112951_SELF"
 }

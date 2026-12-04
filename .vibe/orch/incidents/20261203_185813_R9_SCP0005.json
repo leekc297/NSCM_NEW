@@ -1,0 +1,26 @@
+{
+  "id": "20261203_185813_R9_SCP0005",
+  "at": "2026-12-03T18:58:13+09:00",
+  "ms": 1796291893985,
+  "rule": "R9",
+  "ruleName": "죽은 잠금",
+  "title": "죽은 잠금. _run.dbwin.SCP0005.lock (PID 32000 없음)",
+  "screen": "SCP0005",
+  "sig": "R9|_run.dbwin.SCP0005.lock",
+  "count": 1,
+  "repeat": null,
+  "detail": "시작 2026-12-03 18:55:37 · 인자 SCP0005 EG-0ccbaafd,EG-8f15347c,EG-c84c4ce0,EG-e9ebf3d5,T-fd52bd41 · 부모 bash.exe(55064)",
+  "evidence": {
+    "file": "Doc/e2e/_run.dbwin.SCP0005.lock",
+    "pid": 32000
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-04T02:56:21+09:00",
+      "by": "VMO",
+      "what": "잠금 파일이 이미 없음: Doc/e2e/_run.dbwin.SCP0005.lock"
+    }
+  ]
+}

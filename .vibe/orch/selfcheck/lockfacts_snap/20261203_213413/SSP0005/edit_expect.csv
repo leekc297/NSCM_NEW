@@ -1,0 +1,4 @@
+﻿column,asis_visible,new_row,existing_row,new_row_cond,existing_cond,ambiguous,ref,control,sheet
+COMPANY_ID,Y,NONE,N,,잠금 (EditButton:355),,기존행 SSP0005_ShipmentWorkingDay:355 LockColumn,,Shipment Working Day
+DIVISION_ID,Y,NONE,N,,잠금 (EditButton:355),,기존행 SSP0005_ShipmentWorkingDay:355 LockColumn,,Shipment Working Day
+<DYNAMIC:LOOP>,,NONE,Y,,,,기존행 SSP0005_ShipmentWorkingDay:353 SwitchLock(동적 칸 잠금 문장 없음),,Shipment Working Day

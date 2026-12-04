@@ -1,0 +1,32 @@
+{
+  "id": "20261203112618_REVIEW",
+  "at": "2026-12-03T11:26:18+09:00",
+  "ms": 1796264778038,
+  "source": "review",
+  "status": "pending",
+  "sig": "orch watch|notice dedupe",
+  "title": "알림 사건(notice)도 같은 규칙, 서명, 화면이면 묶음 시간(dedupeMin) 안에서는 새 파일 대신 횟수만 올림",
+  "evidence": "집계 incidents.topRepeats R18|orphan n=222(전체 사건 417건의 53%). 11:25:52 재집계 223개, 2026-12-02 15:33:45 ~ 2026-12-03 11:23:02 사이 약 5분마다 1개(orch-mem.js memMin 5). 종류는 8개뿐이고 가장 많은 묶음은 107건(22580 asis_iis.cmd, 51308 pwsh). 원인: orch-watch.js:72 묶음 조건이 status resolved 를 빼는데, orch-watch.js:74 가 알림(o.notice)을 처음부터 resolved 로 만듦. 그래서 알림은 묶이지 않고 매번 새 파일이 됨. 알림 사건 전체 267건 중 R18|orphan 222, R5|reloadcut 10, R18|hold 7",
+  "targets": [
+    "tools/VibeManager/orch-watch.js",
+    "tools/VibeManager/test/t_orch_watch.js"
+  ],
+  "before_after": "변경 전: raise() 72줄이 열린 사건만 찾아서, 알림 사건은 5분마다 새 파일 → 변경 후: o.notice 이면 같은 rule, sig, screen 의 알림 사건(notice true)을 status 와 상관없이 ms 가 dedupeMin(30분) 안에 있는지 찾음. 있으면 count+1, lastAt, lastMs, detail, evidence 를 갱신하고 저장(새 파일, incident 이벤트 없음). 알림이 아닌 사건은 종전 조건 그대로",
+  "verify": "python 으로 .vibe/orch/incidents 의 sig R18|orphan 파일을 생성 시각 1시간 단위로 셈. 반영 전 시간당 약 11개(2026-12-02 15:33 ~ 12-03 11:23, 223개) → 반영 뒤 기대 시간당 2개 이하, 같은 파일 count 2 이상. node tools/VibeManager/test/t_orch_watch.js 에 시험 2건 추가: 같은 sig 알림 2회 = 파일 1개, count 2 / dedupeMin 지난 뒤 알림 = 새 파일. 시험 수 반영 전 미측정 → 반영 뒤 기대 +2",
+  "rollback": "orch-watch.js 72줄 조건을 종전 식으로 되돌리고 t_orch_watch.js 추가 시험 2건 삭제",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "orch-mem.js 10줄 설계 의도(같은 내용은 orch-watch dedupe 로 횟수만 올림)와 다르게 동작하는 결함 1건. 사건 파일 223개가 같은 서명 R18|orphan",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "같은 내용의 알림은 30분 동안 사건 목록에 한 줄로 남고 횟수만 올라갑니다.",
+    "risk": "잘못되면 내용이 다른 알림이 한 줄로 합쳐져 새 알림이 목록에 안 보입니다.",
+    "undo": "VMO 가 orch-watch.js 를 반영 전 백업으로 되돌립니다."
+  },
+  "kind": "fix",
+  "autoWaitMs": 1796288491888,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

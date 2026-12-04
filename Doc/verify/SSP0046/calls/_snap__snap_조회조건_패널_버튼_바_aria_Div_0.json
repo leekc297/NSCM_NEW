@@ -7,8 +7,8 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 293,
-  "at": "2026-12-02T05:45:56.598Z",
+  "dur": 164,
+  "at": "2026-12-03T13:20:53.848Z",
   "user": "minyonglee1",
   "test": "@snap 조회조건 패널·버튼 바 aria ×Div"
  },
@@ -20,8 +20,8 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 214,
-  "at": "2026-12-02T05:45:56.610Z",
+  "dur": 189,
+  "at": "2026-12-03T13:20:53.890Z",
   "user": "minyonglee1",
   "test": "@snap 조회조건 패널·버튼 바 aria ×Div"
  }

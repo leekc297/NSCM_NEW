@@ -54,12 +54,27 @@ def subst(stmt, defines):
     return re.sub(r'&(\w+)\.?', rep, stmt)
 
 def main():
-    args = [x for x in sys.argv[1:] if not x.startswith('--')]
+    # 2026-12-03 VMO 20261202071254_SELF: 사용법에 없는 '-' 인자('x.sql --comit', '--define=V=1', 값 없는 '--define')는
+    #   종전에 버려져 쓰기 접속과 실행까지 갔음(CREATE 는 ROLLBACK 안 됨) → 접속 전에 사용법만 출력하고 2 로 끝냄. --help, -h = 사용법 0
+    a = sys.argv[1:]; args, bad, defs, commit, want_help = [], [], [], False, False
+    i = 0
+    while i < len(a):
+        x = a[i]
+        if x == '--define':
+            if i + 1 >= len(a) or a[i + 1].startswith('-'): bad.append(x); i += 1; continue
+            defs.append(a[i + 1]); i += 2; continue
+        if x == '--commit': commit = True
+        elif x in ('--help', '-h'): want_help = True
+        elif x.startswith('-'): bad.append(x)
+        else: args.append(x)
+        i += 1
+    if bad:
+        print(f"사용법에 없는 옵션: {' '.join(bad)} (허용 = --commit, --define V_X=값)\n{__doc__}", file=sys.stderr); sys.exit(2)
+    if want_help: print(__doc__); sys.exit(0)
     if not args: sys.exit(__doc__)
-    path = args[0]; commit = '--commit' in sys.argv
+    path = args[0]
     defines = {}
-    for i, x in enumerate(sys.argv):
-        if x == '--define' and i + 1 < len(sys.argv): k, _, v = sys.argv[i + 1].partition('='); defines[k.strip()] = v.strip().strip("'")
+    for d in defs: k, _, v = d.partition('='); defines[k.strip()] = v.strip().strip("'")
     text = open(path, encoding='utf-8-sig').read()
     stmts = split_script(text, defines)
     cfg = dbconn.load_cfg(); cx = dbconn.connect('tobe', cfg, write=True); cur = cx.cursor()

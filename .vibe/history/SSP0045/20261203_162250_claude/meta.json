@@ -1,0 +1,43 @@
+{
+  "id": "SSP0045",
+  "task": "claude",
+  "scope": "both",
+  "note": "[화면 SSP0045] · Doc/gen/SSP0045/CHECK.md · Doc/gen/SSP0045/DOD.md · AS-IS 액션 대조표: Doc/asisfacts/screens/SSP0045/__asis-actions__.md · Doc/asi",
+  "start": "2026-12-03T16:22:50+09:00",
+  "end": "2026-12-03T16:23:23+09:00",
+  "exit": 0,
+  "sources": [
+    {
+      "name": "fe",
+      "dir": "C:\\Projects\\NSCM\\nscm-fe\\features\\shipping\\src\\pages\\shipment-request-semi",
+      "files": 16
+    },
+    {
+      "name": "db",
+      "dir": "C:\\Projects\\NSCM\\Doc\\gen\\SSP0045",
+      "files": 0
+    },
+    {
+      "name": "docs",
+      "dir": "C:\\Projects\\NSCM\\Doc\\asisfacts\\agent\\SSP0045",
+      "files": 8
+    },
+    {
+      "name": "gap",
+      "dir": "C:\\Projects\\NSCM\\Doc\\gap",
+      "files": 1
+    }
+  ],
+  "source": "prompt",
+  "label": "",
+  "text": "다른 방법에 대해서 문의 드리면 _V, _H 에 시간이 많이 소요되고 권한밖의 일이라면 해당 데이터를 TEMP TABLE 에 대상에 대해서만 INDEX 을 활용할 수 있는 수준에서 넣어놓고, TEMP TABLE 에 INDEX 을 걸어서 사용하는 방법은 어떨까요?",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-03T16-22-50_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "afterAt": "2026-12-03T16:23:23+09:00",
+  "changed": []
+}

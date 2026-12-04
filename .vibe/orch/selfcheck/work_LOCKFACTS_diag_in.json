@@ -1,5 +1,5 @@
 {
- "at": "2026-12-03 04:22:05",
+ "at": "2026-12-04 11:50:06",
  "area": {
   "area": "LOCKFACTS",
   "name": "AS-IS 잠금 사실 해석",
@@ -11,36 +11,36 @@
   "note": "2026-11-27 세션 T678~T686 이관",
   "since": "2026-11-27 11:01"
  },
- "scanAt": "2026-12-02 14:46:50",
+ "scanAt": "2026-12-04 01:06:29",
  "totals": {
   "L5": 0,
   "L6": 0,
-  "L1": 34,
-  "L2": 79,
-  "L3": 27,
-  "L4": 2
+  "L2": 80,
+  "L3": 24
  },
  "ignored": {
   "잠그는 칸은 W_ 칸, 비교 날짜는 다음 칸(iCol + 1) 이름. 다음 칸 = 제목 SP DM.DMF00": 2,
   "기준 월 stdDT = 조회 결과 2번째 표 dt8Week 첫 행 MONTH_NAME(DMF0003_MktF": 8,
   "끝 칸 iResultCol = 실적 일자(sResultYYYYMMDD) 이전 마지막 D_ 칸 · 조회 값으로": 5,
   "W_ 칸 다음 칸의 날짜와 이번 주 월요일 비교 · 다음 칸 = 제목 SP 결과 칸 순서(DMF0003_1_": 2,
-  "콤보 변경 이벤트의 바뀐 칸 검사(e.Column = 사용자가 방금 바꾼 칸) · 조회 뒤 화면 값으로 평가": 158,
+  "콤보 변경 이벤트의 바뀐 칸 검사(e.Column = 사용자가 방금 바꾼 칸) · 조회 뒤 화면 값으로 평가": 176,
   "popText = 클릭한 칸 왼쪽 칸 문구 siSub1.GetText(e.Row, e.Column - 1)(": 3,
+  "GetBGColor(e.Row, e.Column) = 클릭한 칸의 배경색(DMF0003_1_MktFcst.c": 5,
   "끝 칸 iResultCol2 = 조회 기간 칸 목록에서 이번 주 월요일(sResultYYYYMMDD)보다 앞": 2,
   "끝 칸 iResultCol = 제목 SP 결과 칸 목록에서 이번 주 월요일(sResultYYYYMMDD)보다": 2,
-  "콤보 변경·붙여넣기 이벤트의 바뀐 칸 검사(e.Column = 사용자가 방금 바꾼 칸, iCol = 붙여넣은": 21,
+  "콤보 변경·붙여넣기 이벤트의 바뀐 칸 검사(e.Column = 사용자가 방금 바꾼 칸, iCol = 붙여넣은": 24,
   "다른 표 조회(dtAsSalesSite = Data.Common AS_FROM_SITE · dtAsFcstT": 10,
   "다른 표 조회(dtAsSalesSite = Data.Common AS_FROM_SITE, dtAsFcstTy": 5,
   "L6 호출되지 않는 메서드": 7,
   "L6 본체 아닌 파일(shared)": 394,
   "L6 팝업 클래스": 128,
-  "popItem = 칸 더블클릭 뒤 뜬 팝업 DM0002_ItembyDivisionPopupEx 에서 고른 품": 3,
+  "popItem = 칸 더블클릭 뒤 뜬 팝업 DM0002_ItembyDivisionPopupEx 에서 고른 품": 5,
   "cDivision = 정비 표(siRepair) 더블클릭 행 Division 칸 값(DMF0008_ErpEd": 14,
   "AS-IS 'Sales Price' 그리드에 없는 칸. DEPT_NAME_KO 는 'Owner Popup' ": 4,
+  "끝 칸 W_ = 주차 조회 DM.DMF0020_GET_WEEKDATA(p_yyyymmdd 오늘) 결과 BAS": 4,
   "AS-IS 그리드에 없는 칸. TEAM_INCHARGE 는 dbmeta SHEET_COLUMNS 에 없음, ": 8,
-  "편집 시작 칸 = 조회 결과 기간 칸 목록과 이번 주·이번 달 칸 위치로 정해짐(DMF0021_SalesPl": 36,
-  "수정 가능 권한 = 조회 결과 3번째 표 EDIT_AUTH 값(DMF0021_SalesPlan.cs:942~": 91,
+  "편집 시작 칸 = 조회 결과 기간 칸 목록과 이번 주·이번 달 칸 위치로 정해짐(DMF0021_SalesPl": 35,
+  "수정 가능 권한 = 조회 결과 3번째 표 EDIT_AUTH 값(DMF0021_SalesPlan.cs:942~": 82,
   "기간 칸 머리 yyyyMM 과 오늘+3개월 비교(DMF0021_SalesPlan.cs:977~993 · 49": 12,
   "시작 칸 j 와 list_EDIT_Week, list_EDIT_Month 의 칸 번호 = 조회 결과 기간 칸": 13,
   "편집 시작 칸 i_EditStartCol = 조회 결과 기간 칸 목록과 이번 주·이번 달 칸 위치로 정해짐(": 24,
@@ -48,131 +48,41 @@
   "L6 빌드 안 되는 사본": 74,
   "조회 결과 2번째 표 첫 행 값 ds.Tables[1].Rows[0](DMF0042_BizPlan.cs:83": 114,
   "입력 행 측정 코드(sMeasure = dtMeasure CODE · 칸 값은 NAME, DMF0042_Bi": 160,
+  "끝 칸 = iStartCol + FrozenCnt. FrozenCnt = 행 ShipFrozen 값을 D_ ": 3,
   "끝 칸 iResultCol = 제목 SP 결과 칸 목록에서 오늘+10일보다 앞선 마지막 D_ 칸(DMF004": 2,
   "AS-IS 그리드에 없는 칸. dbmeta SHEET_COLUMNS DMF0049 42행과 제목 SP dbo": 8,
   "허용 측정 sEditMeasure = 공통 조회 DM_LOOKUP_DIV DM_SR_ETC_CURRENCY ": 4,
   "화면 자체 Insert():9303 활성 셀 없으면 행 전체 해제, 그 밖은 Draw:1812 열 잠금 상속": 36,
+  "셀 변경 이벤트의 바뀐 칸 검사(sColName = GetColumnTag(e.Column), e.Type ": 4,
   "다른 표 조회 건수(drsTo = dtCountryCity.Select, SCP0007_BOD.cs:473~": 2,
   "다른 표 조회(dtCountryCity SITE_TYPE, SCP0007_BOD.cs:626·637 조회 S": 6,
   "머리글 2단 \"SUM\" 칸 = 제목 SP 결과(dsSpdTitle.Tables[0]) 주·월 묶음 첫 칸(S": 6
  },
  "items": [
   {
-   "key": "L1|SSP0046 existing_row 해석 못 한 잠금: EditButton:N siMain.LockRange(iRow, iStartCol + ",
-   "what": "SSP0046 existing_row 해석 못 한 잠금: EditButton:N siMain.LockRange(iRow, iStartCol + FrozenCnt +",
-   "kind": "L1",
-   "count": 34,
-   "screens": [
-    "SSP0046"
-   ],
-   "refs": [
-    "SSP0046 EditButton:563"
-   ],
-   "samples": [
-    {
-     "screen": "SSP0046",
-     "ref": "EditButton:563",
-     "file": "GSCM/06.UIL/GSCM.SSP.Forms.UIL/Plan/SSP0046_ShipmentRequest.UIL/SSP0046_ShipmentRequest.cs",
-     "text": "Cell Biz.DIVISION_ID 해석 못 한 잠금: EditButton:563 siMain.LockRange(iRow, iStartCol + FrozenCnt + 1, iRow, siMa · EditButton:574 siMain.LockRange(iRow, iStartCol + FrozenCnt + 1, iRow, siMa"
-    }
-   ]
-  },
-  {
-   "key": "L2|siMain.GetMaxRowIndex() > N",
-   "what": "siMain.GetMaxRowIndex() > N",
-   "kind": "L2",
-   "count": 8,
-   "screens": [
-    "DMF0003",
-    "DMF0045",
-    "SSP0046"
-   ],
-   "refs": [
-    "DMF0003 EditButton:1248",
-    "DMF0003 EditButton:1142",
-    "DMF0045 InsertRow:1015",
-    "DMF0045 InsertRow:1016",
-    "DMF0045 InsertRow:1017",
-    "SSP0046 InsertRow:1032",
-    "SSP0046 InsertRow:1033",
-    "SSP0046 InsertRow:1034"
-   ],
-   "samples": [
-    {
-     "screen": "DMF0003",
-     "ref": "EditButton:1248",
-     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0003_1_MktFcst/DMF0003_1_MktFcst.cs",
-     "text": "siMain.LockRange(iRow, siMain.GetColumnIndex(DefColumns.SoldToCustomer), iRow, siMain.GetColumnIndex(DefColumns.SoldToCustomer), true)"
-    },
-    {
-     "screen": "DMF0003",
-     "ref": "EditButton:1142",
-     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0003_MktFcst/DMF0003_MktFcst.cs",
-     "text": "siMain.LockRange(iRow, siMain.GetColumnIndex(DefColumns.SoldToCustomer), iRow, siMain.GetColumnIndex(DefColumns.SoldToCustomer), true)"
-    },
-    {
-     "screen": "DMF0045",
-     "ref": "InsertRow:1015",
-     "file": "GSCM/06.UIL/GSCM.DM.Plan.UIL/DMF0045_ShipmentRequest.cs",
-     "text": "siMain.LockRange(iRow, siMain.GetColumnIndex(DefColumns.Division), iRow, siMain.GetColumnIndex(DefColumns.Division), true)"
-    },
-    {
-     "screen": "DMF0045",
-     "ref": "InsertRow:1016",
-     "file": "GSCM/06.UIL/GSCM.DM.Plan.UIL/DMF0045_ShipmentRequest.cs",
-     "text": "siMain.LockRange(iRow, siMain.GetColumnIndex(DefColumns.NickName), iRow, siMain.GetColumnIndex(DefColumns.Customer), true)"
-    },
-    {
-     "screen": "DMF0045",
-     "ref": "InsertRow:1017",
-     "file": "GSCM/06.UIL/GSCM.DM.Plan.UIL/DMF0045_ShipmentRequest.cs",
-     "text": "siMain.LockRange(iRow, siMain.GetColumnIndex(DefColumns.Measure), iRow, siMain.GetColumnIndex(DefColumns.Requestor), true)"
-    },
-    {
-     "screen": "SSP0046",
-     "ref": "InsertRow:1032",
-     "file": "GSCM/06.UIL/GSCM.SSP.Forms.UIL/Plan/SSP0046_ShipmentRequest.UIL/SSP0046_ShipmentRequest.cs",
-     "text": "siMain.LockRange(iRow, siMain.GetColumnIndex(DefColumns.DIVISION_ID), iRow, siMain.GetColumnIndex(DefColumns.DIVISION_ID), true)"
-    },
-    {
-     "screen": "SSP0046",
-     "ref": "InsertRow:1033",
-     "file": "GSCM/06.UIL/GSCM.SSP.Forms.UIL/Plan/SSP0046_ShipmentRequest.UIL/SSP0046_ShipmentRequest.cs",
-     "text": "siMain.LockRange(iRow, siMain.GetColumnIndex(DefColumns.NICK_NAME), iRow, siMain.GetColumnIndex(DefColumns.END_CUSTOMER), true)"
-    },
-    {
-     "screen": "SSP0046",
-     "ref": "InsertRow:1034",
-     "file": "GSCM/06.UIL/GSCM.SSP.Forms.UIL/Plan/SSP0046_ShipmentRequest.UIL/SSP0046_ShipmentRequest.cs",
-     "text": "siMain.LockRange(iRow, siMain.GetColumnIndex(DefColumns.MEASURE), iRow, siMain.GetColumnIndex(DefColumns.LAST_UPDATED_BY), true)"
-    }
-   ]
-  },
-  {
-   "key": "L2|fps.ActiveSheet.Columns.Get(fps.ActiveSheet.GetColumnFromTag(null, CAppSetting.S",
-   "what": "fps.ActiveSheet.Columns.Get(fps.ActiveSheet.GetColumnFromTag(null, CAppSetting.StringAction).Index).Visible == false",
+   "key": "L2|popItem.ItemClassName.ToUpper().IndexOf(\"CELL\") >= N",
+   "what": "popItem.ItemClassName.ToUpper().IndexOf(\"CELL\") >= N",
    "kind": "L2",
    "count": 2,
    "screens": [
-    "DMF0045",
-    "SSP0046"
+    "DMF0006"
    ],
    "refs": [
-    "DMF0045 EditButton:456",
-    "SSP0046 EditButton:474"
+    "DMF0006 spdMain_CellDoubleClick:1087",
+    "DMF0006 spdMain_CellDoubleClick:1088"
    ],
    "samples": [
     {
-     "screen": "DMF0045",
-     "ref": "EditButton:456",
-     "file": "GSCM/06.UIL/GSCM.DM.Plan.UIL/DMF0045_ShipmentRequest.cs",
-     "text": "siMain.LockRange(0, siMain.GetColumnIndex(DefColumns.Requestor) + 1, siMain.ActiveSheet.RowCount - 1, siMain.ActiveSheet.ColumnCount - 1, true)"
+     "screen": "DMF0006",
+     "ref": "spdMain_CellDoubleClick:1087",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Master/DMF0006_CustomerModelMapping/DMF0006_CustomerModelMapping.cs",
+     "text": "siMain.LockRange(e.Row, siMain.GetColumnIndex(DefColumns.CONVERT_QTY_CELL), e.Row, siMain.GetColumnIndex(DefColumns.CONVERT_QTY_CELL), true)"
     },
     {
-     "screen": "SSP0046",
-     "ref": "EditButton:474",
-     "file": "GSCM/06.UIL/GSCM.SSP.Forms.UIL/Plan/SSP0046_ShipmentRequest.UIL/SSP0046_ShipmentRequest.cs",
-     "text": "siMain.LockRange(0, siMain.GetColumnIndex(DefColumns.LAST_UPDATED_BY) + 1, siMain.ActiveSheet.RowCount - 1, siMain.ActiveSheet.ColumnCount - 1, true)"
+     "screen": "DMF0006",
+     "ref": "spdMain_CellDoubleClick:1088",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Master/DMF0006_CustomerModelMapping/DMF0006_CustomerModelMapping.cs",
+     "text": "siMain.LockRange(e.Row, siMain.GetColumnIndex(DefColumns.CONVERT_QTY_MODULE), e.Row, siMain.GetColumnIndex(DefColumns.CONVERT_QTY_MODULE), true)"
     }
    ]
   },
@@ -294,6 +204,46 @@
      "ref": "Insert_Row_Assign:5421",
      "file": "GSCM/06.UIL/GSCM.SCP.Forms.UIL/Master/SCP0104_CAPA_Line_Assign/SCP0104_CAPA_Line_Assign.cs",
      "text": "_siAssign.LockRange(newCell, _siAssign.GetColumnIndex(DefColumns.NICK_NAME), _siAssign.GetColumnIndex(DefColumns.NICK_NAME), true)"
+    }
+   ]
+  },
+  {
+   "key": "L2|chkColor.Checked == true",
+   "what": "chkColor.Checked == true",
+   "kind": "L2",
+   "count": 1,
+   "screens": [
+    "DMF0003"
+   ],
+   "refs": [
+    "DMF0003 InsertRow:2808"
+   ],
+   "samples": [
+    {
+     "screen": "DMF0003",
+     "ref": "InsertRow:2808",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Plan/DMF0003_MktFcst/DMF0003_MktFcst.cs",
+     "text": "siMain.LockRange(iRow, iStartCol, iRow, iResultCol, true)"
+    }
+   ]
+  },
+  {
+   "key": "L2|drpDateTime.ValueN < System.DateTime.Now.AddDays(-N)",
+   "what": "drpDateTime.ValueN < System.DateTime.Now.AddDays(-N)",
+   "kind": "L2",
+   "count": 1,
+   "screens": [
+    "DMF0020"
+   ],
+   "refs": [
+    "DMF0020 EditButton:1151"
+   ],
+   "samples": [
+    {
+     "screen": "DMF0020",
+     "ref": "EditButton:1151",
+     "file": "GSCM/06.UIL/GSCM.DM.Forms.UIL/Master/DMF0020_SalesFuturePrice/DMF0020_SalesFuturePrice.cs",
+     "text": "siMain.LockRange2(iRow, siMain.GetColumnIndex(DefColumns.MEASURE), iRow, siMain.GetColumnIndex(\"W_\" + sLastWeek), true)"
     }
    ]
   }

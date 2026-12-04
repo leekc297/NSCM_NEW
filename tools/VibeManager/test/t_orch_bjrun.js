@@ -52,7 +52,7 @@ chk('R311 1초 타이머와 카드 6곳', /setInterval\(elTick,1000\)/.test(src)
   chk('R312 칩 = BATCH JOB 16/39', el.aRunChip.textContent === 'BATCH JOB 16/39' && el.aRunChip.style.display === '');
   t = run({ bjD: bj({ next: { no: 18, wait: '부하 대기' } }) }); chk('R312 대기 구간 = 대기 사유', t === '실행 중 BATCH JOB 16/39 순차 진행 · 다음 18번 부하 대기', t);
   t = run({ bjD: bj({}, { paused: true }) }); chk('R312 멈춤', t === '실행 중 BATCH JOB 16/39 멈춤', t);
-  t = run({ window: { _vmw: 1, _ob: { procs: 1, labels: ['x'] } }, lastBoard: { chains: [{ job: 'J1' }, { job: '' }], claudes: [{}] }, bjD: bj({}) }); chk('R312 VMW 체인은 VMW 수에만', t === '실행 중 x, VMW 화면 1, Workbench 체인 1, BATCH JOB 16/39 순차 진행', t);
+  t = run({ window: { _vmw: 1, _ob: { procs: 1, labels: ['x'] } }, lastBoard: { chains: [{ job: 'J1' }, { job: '' }], claudes: [{}] }, bjD: bj({}) }); chk('R312 VMW 체인은 VMW 수에만', t === '실행 중 x, VMW 화면 1, VMU 체인 1, BATCH JOB 16/39 순차 진행', t);
   chk('R312 AI 실행 중이면 칩 = AI 수', el.aRunChip.textContent === 'AI Agent 1 실행 중', el.aRunChip.textContent);
   const pb = src.slice(src.indexOf('function paintBatch('), src.indexOf('document.querySelectorAll(\'input[name=bjPar]\').forEach(i=>i.onchange')); chk('R312 5초 자료가 오면 다시 그림', /drawBusy\(\); \}\s*$/.test(pb)); }
 // 2026-12-02 R312(개선안 20261130173533_SELF_2): 자가진단 점검, BATCH JOB 밖 반영 게이트, 컨설팅 카드

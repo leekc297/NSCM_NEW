@@ -1,0 +1,36 @@
+{
+  "id": "20261204040018_SELF",
+  "at": "2026-12-04T04:00:18+09:00",
+  "ms": 1796324418660,
+  "source": "self",
+  "status": "pending",
+  "sig": "dmfn 더블클릭한 칸 검사 getcolumntag e.column 예외 행 추가",
+  "title": "DMF0006 더블클릭한 칸 검사(GetColumnTag(e.Column)) 예외 행 추가",
+  "evidence": "입력 key L2|siMain.GetColumnTag(e.Column) == siMain.GetColumnTag(siMain.GetColumnIndex(DefCo 12건, refs spdMain_CellDoubleClick:1077, 1087, 1088. 원문 DMF0006_CustomerModelMapping.cs spdMain_CellDoubleClick:999, 1024 'GetColumnTag(e.Column) == PROJECT_NAME || == PROJECT_CODE' 가지, 1058 else-if 'ITEM_CLASS_NAME || ITEM_ID' 가지, 1061~1065 팝업 DM0002_ItembyDivisionPopupEx 를 띄우고 닫은 뒤 1075~1088 잠금. e.Column = 사용자가 더블클릭한 칸이라 화면 값으로 평가할 재료 없음. 같은 잠금의 popItem 원자는 예외 34행(2026-12-01 15:50)에 이미 있고 칸 검사 원자 4종은 빠져 있음",
+  "targets": [
+    "tools/Harness/rules/lockfacts_scan_ignore.csv",
+    "Doc/verify/_checker_defects.md",
+    "Doc/verify/_ENGINE_MASTER.md"
+  ],
+  "before_after": "lockfacts_scan_ignore.csv 끝에 1행 추가(변경 전 없음): DMF0006,spdMain_CellDoubleClick:\\d+,\"^siMain\\.GetColumnTag\\(e\\.Column\\) == siMain\\.GetColumnTag\\(siMain\\.GetColumnIndex\\(DefColumns\\.(?:PROJECT_NAME|PROJECT_CODE|ITEM_CLASS_NAME|ITEM_ID)\\)\\)$\",\"더블클릭 이벤트의 클릭한 칸 검사(e.Column = 사용자가 더블클릭한 칸, DMF0006_CustomerModelMapping.cs:999, 1024, 1058). 잠금 1077, 1087, 1088 은 ITEM_CLASS_NAME, ITEM_ID 칸 더블클릭으로 뜬 팝업 DM0002_ItembyDivisionPopupEx 를 닫은 뒤의 문장(1061~1072). 조회 뒤 화면 값으로 평가할 재료 없음\",<반영 시각 date 실행값>,VMO 원문 확인. 기록: _checker_defects.md 새 T번호 행, _ENGINE_MASTER.md '- HH:MM 추가:' 한 줄",
+  "verify": "python tools/Harness/verify/lockfacts_scan.py 실행 뒤 out JSON 에서 key 'L2|siMain.GetColumnTag(e.Column) == siMain.GetColumnTag(siMain.GetColumnIndex(DefCo' 반영 전 1개(12건) → 반영 뒤 0개. totals L2 12 감소. ignored 에 '더블클릭 이벤트의 클릭한 칸 검사…' 0 → 12(03:58 시뮬레이션: DMF0006 PROJECT_NAME, PROJECT_CODE, ITEM_CLASS_NAME, ITEM_ID 각 3원자, 다른 화면·메서드 일치 0). 새 행 L5 일치 0건 아님",
+  "rollback": "lockfacts_scan_ignore.csv 에서 추가한 DMF0006 spdMain_CellDoubleClick 행 삭제. 기록 2곳의 추가 줄 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "S16",
+  "selfKey": "L2|siMain.GetColumnTag(e.Column) == siMain.GetColumnTag(siMain.GetColumnIndex(DefCo",
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-04 04:21:22",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801509682032,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

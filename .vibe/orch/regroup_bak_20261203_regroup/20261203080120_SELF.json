@@ -1,0 +1,30 @@
+{
+  "id": "20261203080120_SELF",
+  "at": "2026-12-03T08:01:20+09:00",
+  "ms": 1796252480606,
+  "source": "self",
+  "status": "pending",
+  "sig": "pn_report.md _git_status_after.txt 의 style.csv 경로 갱신",
+  "title": "P0_REPORT.md, _git_status_after.txt 의 style.csv 경로 갱신",
+  "evidence": "Doc/vm_multi_project/p0/P0_REPORT.md 106줄, _git_status_after.txt 27줄이 Doc/_doc_style/samwon_tool_review.md.style.csv 를 가리킴. 이번 반영으로 p0/_doc_style/ 로 이동",
+  "targets": [
+    "Doc/vm_multi_project/p0/P0_REPORT.md",
+    "Doc/vm_multi_project/p0/_git_status_after.txt"
+  ],
+  "before_after": "옛 경로 Doc/_doc_style/... → Doc/vm_multi_project/p0/_doc_style/... 와 이동 시각 07:55 기록",
+  "verify": "grep -n 'Doc/_doc_style/samwon' Doc/vm_multi_project/p0/*.md *.txt: 지금 2줄(07:56 측정) → 기대 0줄",
+  "rollback": "파일 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202130604_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796288491888,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

@@ -1,10 +1,10 @@
 ﻿column,asis_visible,new_row,existing_row,new_row_cond,existing_cond,ambiguous,ref,control,sheet
-VER_SEQ,Y,NONE,COND,,"RULES:[{""g"": ""RAW(usrHis.Checked == false)"", ""lock"": ""Y"", ""ref"": ""EditButton:198""}]",,기존행 DMF0043_Contribute_Main:198 LockColumn,,ContributeMain
-DEPARTMENT_ID,Y,NONE,COND,,"RULES:[{""g"": ""RAW(usrHis.Checked == false)"", ""lock"": ""Y"", ""ref"": ""EditButton:198""}]",,기존행 DMF0043_Contribute_Main:198 LockColumn,,ContributeMain
-DEPT_ID,Y,NONE,COND,,"RULES:[{""g"": ""RAW(usrHis.Checked == false)"", ""lock"": ""Y"", ""ref"": ""EditButton:198""}]",,기존행 DMF0043_Contribute_Main:198 LockColumn,,ContributeMain
-END_CUST_REPORT,Y,NONE,COND,,"RULES:[{""g"": ""RAW(usrHis.Checked == false)"", ""lock"": ""Y"", ""ref"": ""EditButton:198""}]",,기존행 DMF0043_Contribute_Main:198 LockColumn,,ContributeMain
-SOLDTO_CUST_REPORT,Y,NONE,COND,,"RULES:[{""g"": ""RAW(usrHis.Checked == false)"", ""lock"": ""Y"", ""ref"": ""EditButton:198""}]",,기존행 DMF0043_Contribute_Main:198 LockColumn,,ContributeMain
-PRODUCT_GROUP,Y,NONE,COND,,"RULES:[{""g"": ""RAW(usrHis.Checked == false)"", ""lock"": ""Y"", ""ref"": ""EditButton:198""}]",,기존행 DMF0043_Contribute_Main:198 LockColumn,,ContributeMain
-DM_BIZ_TYPE,Y,NONE,COND,,"RULES:[{""g"": ""RAW(usrHis.Checked == false)"", ""lock"": ""Y"", ""ref"": ""EditButton:198""}]",,기존행 DMF0043_Contribute_Main:198 LockColumn,,ContributeMain
-EDIT_FLAG,N,NONE,COND,,"RULES:[{""g"": ""RAW(usrHis.Checked == false)"", ""lock"": ""Y"", ""ref"": ""EditButton:198""}]",,기존행 DMF0043_Contribute_Main:198 LockColumn,,ContributeMain
-<DYNAMIC:LOOP>,,NONE,COND,,"RULES:[{""g"": ""RAW(usrHis.Checked == false) && COL(EDIT_FLAG)==\""N\"""", ""lock"": ""Y"", ""ref"": ""EditButton:204""}]",,기존행 DMF0043_Contribute_Main:204 LockRange,,ContributeMain
+VER_SEQ,Y,NONE,COND,,"RULES:[{""g"": ""SRCH(his)==\""N\"""", ""lock"": ""Y"", ""ref"": ""EditButton:198""}]",,기존행 DMF0043_Contribute_Main:198 LockColumn,,ContributeMain
+DEPARTMENT_ID,Y,NONE,COND,,"RULES:[{""g"": ""SRCH(his)==\""N\"""", ""lock"": ""Y"", ""ref"": ""EditButton:198""}]",,기존행 DMF0043_Contribute_Main:198 LockColumn,,ContributeMain
+DEPT_ID,Y,NONE,COND,,"RULES:[{""g"": ""SRCH(his)==\""N\"""", ""lock"": ""Y"", ""ref"": ""EditButton:198""}]",,기존행 DMF0043_Contribute_Main:198 LockColumn,,ContributeMain
+END_CUST_REPORT,Y,NONE,COND,,"RULES:[{""g"": ""SRCH(his)==\""N\"""", ""lock"": ""Y"", ""ref"": ""EditButton:198""}]",,기존행 DMF0043_Contribute_Main:198 LockColumn,,ContributeMain
+SOLDTO_CUST_REPORT,Y,NONE,COND,,"RULES:[{""g"": ""SRCH(his)==\""N\"""", ""lock"": ""Y"", ""ref"": ""EditButton:198""}]",,기존행 DMF0043_Contribute_Main:198 LockColumn,,ContributeMain
+PRODUCT_GROUP,Y,NONE,COND,,"RULES:[{""g"": ""SRCH(his)==\""N\"""", ""lock"": ""Y"", ""ref"": ""EditButton:198""}]",,기존행 DMF0043_Contribute_Main:198 LockColumn,,ContributeMain
+DM_BIZ_TYPE,Y,NONE,COND,,"RULES:[{""g"": ""SRCH(his)==\""N\"""", ""lock"": ""Y"", ""ref"": ""EditButton:198""}]",,기존행 DMF0043_Contribute_Main:198 LockColumn,,ContributeMain
+EDIT_FLAG,N,NONE,COND,,"RULES:[{""g"": ""SRCH(his)==\""N\"""", ""lock"": ""Y"", ""ref"": ""EditButton:198""}]",,기존행 DMF0043_Contribute_Main:198 LockColumn,,ContributeMain
+<DYNAMIC:LOOP>,,NONE,COND,,"RULES:[{""g"": ""SRCH(his)==\""N\"" && COL(EDIT_FLAG)==\""N\"""", ""lock"": ""Y"", ""ref"": ""EditButton:204""}]",,기존행 DMF0043_Contribute_Main:204 LockRange,,ContributeMain

@@ -70,7 +70,24 @@ def live_key(c):
     return k
 
 
+def arg_guard(av, allow=(), takes=()):
+    """2026-12-03 옵션 이름 검사: '--help', '-h' → 사용법 뒤 0, 허용 목록 밖 '-' 인자 → 사용법 뒤 2, 그 밖 None. takes 옵션의 다음 인자는 값으로 건너뜀"""
+    skip = False
+    for x in av:
+        if skip:
+            skip = False; continue
+        if x in ('--help', '-h'):
+            print(__doc__); return 0
+        if x.startswith('-') and x not in allow:
+            print(f'[asis_live_ingest] 모르는 옵션 {x}'); print(__doc__); return 2
+        skip = x in takes
+    return None
+
+
 def main():
+    rc = arg_guard(sys.argv[1:])
+    if rc is not None:
+        return rc
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     if not args:
         print(__doc__); return 2

@@ -3,13 +3,26 @@
   "at": "2026-12-02T16:59:32+09:00",
   "ms": 1796198372577,
   "source": "incident",
-  "status": "pending",
+  "status": "applied",
   "sig": "개선안 n_inc 의 재발 서명이 규칙 rn 전체라 효력 뒤 모든 rn 사건을 재발로 셈",
   "title": "개선안 20261130131200_INC 의 재발 서명이 규칙 R12 전체라 효력 뒤 모든 R12 사건을 재발로 셈",
   "evidence": "proposals/20261130131200_INC.json recurSig rules ['R12']. orch-recursig.js:9 ruleHit 은 '|' 없는 항목이면 inc.rule 만 비교. orch-ladder.js:203 recurOf 가 이 hits 로 L3 재발을 셈",
   "targets": [
     ".vibe/orch/proposals/20261130131200_INC.json",
-    "tools/VibeManager/orch-ladder.js"
+    "tools/VibeManager/orch-ladder.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_worklist.js"
   ],
   "before_after": "전: rules ['R12'] → R12 사건 전부가 재발. 후: rules ['R12|S13|U3|stuckProp'] 로 좁히고, 진단 사다리 프롬프트(orch-ladder.js:259)에 R12 는 sig 앞부분까지 적도록 문구 추가",
   "verify": "orch-recursig.hits 에 12-01 09:37 이후 사건을 넣어 R12 전체 건수와 좁힌 건수 비교",
@@ -19,7 +32,138 @@
   "levelWhy": "",
   "incident": "20261202_153646_R12_ALL",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T15:04:22+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T15:04:22+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 13개 더함: tools/VibeManager/test/t_fs_retry.js, tools/VibeManager/test/t_orch_history.js, tools/VibeManager/test/t_orch_history_kind.js, tools/VibeManager/test/t_orch_improve.js, tools/VibeManager/test/t_orch_ladder.js, tools/VibeManager/test/t_orch_ladder_recur_time.js"
+    },
+    {
+      "at": "2026-12-03T15:06:37+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 188/188개 파일 통과(PASS 4460, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 15:03:54), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1504"
+    },
+    {
+      "at": "2026-12-03T15:06:42+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T15:14:53+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4462, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 바로 다시 읽음 orch-ladder.js"
+    },
+    {
+      "at": "2026-12-03T15:14:53+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 15:07 이후 실행. v1 반영 전 → 반영 뒤: 파일 서명 12-01 09:37 이후 68 → 1, 효력 뒤 50 → 1. node --check tools/VibeManager/orch-ladder.js CHECK_OK. node test/t_orch_ladder.js 종료 코드 0 'ALL PASS'. node test/t_orch_ladder_recur_time.js 종료 코드 0 'ALL PASS'. python tools/Docs/doc_style.py tools/VibeManager/orch-lad · 변경 32개 파일 · 대상 목록 밖 변경 17개: Doc/verify/_vq/INDEX.csv, Doc/PERF_점검/UI/SSP0045/UI_구간점검_SSP0045_20261203_1459.sql, _artifacts/_diagnostics/SSP0045_PERF_20261203/20_build_section_check.py, _artifacts/_diagnostics/SSP0045_PERF_20261203/21_run/_k7.sql, _artifacts/_diagnostics/SSP0045_PERF_20261203/21_run/_r7.sql, _artifacts/_diagnostics/recursig_20261202165932/t1.txt",
+      "log": ".vibe\\logs\\2026-12-03T15-06-43_20261202165932INC_claude_orch.log",
+      "sec": 151,
+      "costUsd": 0.9995485,
+      "files": [
+        "Doc/verify/_vq/INDEX.csv",
+        "Doc/vm_multi_project/p0/asset_class.csv",
+        "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv",
+        "Doc/vm_multi_project/p3/nscm_values.json",
+        "Doc/vm_multi_project/p3/placeholders.csv",
+        "tools/E2E/lib/condeval.selftest.js",
+        "tools/E2E/lib/condeval.ts",
+        "tools/Harness/verify/facts_lockrules.py",
+        "tools/Harness/verify/prereq.py",
+        "tools/Harness/verify/session_work_scan.py",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/test/t_perf_job.js",
+        "Doc/PERF_점검/UI/SSP0045/UI_구간점검_SSP0045_20261203_1459.sql",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/20_build_section_check.py",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/21_run/_k7.sql",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/21_run/_r7.sql",
+        "_artifacts/_diagnostics/SWS_20261203080605/repro.py",
+        "_artifacts/_diagnostics/recursig_20261202165932/t1.txt",
+        "_artifacts/_diagnostics/recursig_20261202165932/t2.txt",
+        "_artifacts/_diagnostics/recursig_20261202165932/v1_after.txt",
+        "_artifacts/_diagnostics/recursig_20261202165932/v1_recur.js",
+        "_artifacts/_diagnostics/self_20261203123302/apply.py",
+        "_artifacts/_diagnostics/self_20261203123302/inspect.py",
+        "_artifacts/_diagnostics/vmo_1830/v1_before.txt",
+        "_artifacts/_diagnostics/vmo_1830/v2_after.txt",
+        "_artifacts/_diagnostics/vmo_1830/v2_before.txt",
+        "_artifacts/_diagnostics/vmo_1830/v3_after.txt",
+        "_artifacts/_diagnostics/vmo_1830/v3_before.txt",
+        "_artifacts/fs_before.json",
+        "_artifacts/fs_before.txt",
+        "_artifacts/pr_before.txt",
+        "tools/VibeManager/test/t_harness_ps1_parse.js"
+      ]
+    }
+  ],
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261201231418_INC"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796277850353,
+  "autoFp": "70ee397d5c",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_worklist.js"
+  ],
+  "applyStartMs": 1796278002566,
+  "aiEndMs": 1796278154792,
+  "verifyJudge": {
+    "at": "2026-12-03T15:09:21+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4462, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1504",
+  "needsReload": false,
+  "hotLoaded": [
+    "orch-ladder.js"
+  ],
+  "reloadFiles": [],
+  "appliedMs": 1796278493186,
+  "synced": [
+    "orch-ladder.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node _artifacts/_diagnostics/recursig_20261202165932/v1_recur.js (orch-recursig.hits, 사건 824건, events 제외). 12-01 09:37 이후: R12 전체 n=68, 좁힌 R12|S13|U3|stuckProp n=1(20261202_152237_R12_ALL). 개선안 파일 서명 기준 효력(12-01 18:02:41) 뒤: 반영 전 n=50 → 반영 뒤 n=1. norm 결과 rules ['R12|S13|U3|stuckProp'] 유지(RULE_RE 통과)"
+      }
+    ],
+    "changed_files": [
+      ".vibe/orch/proposals/20261130131200_INC.json",
+      "tools/VibeManager/orch-ladder.js"
+    ],
+    "verify_result": "2026-12-03 15:07 이후 실행. v1 반영 전 → 반영 뒤: 파일 서명 12-01 09:37 이후 68 → 1, 효력 뒤 50 → 1. node --check tools/VibeManager/orch-ladder.js CHECK_OK. node test/t_orch_ladder.js 종료 코드 0 'ALL PASS'. node test/t_orch_ladder_recur_time.js 종료 코드 0 'ALL PASS'. python tools/Docs/doc_style.py tools/VibeManager/orch-ladder.js --quiet = 'orch-ladder.js | 문장 144 | 위반 0' (반영 전 0 → 반영 뒤 0). 개선안 JSON 파싱 정상",
+    "note": "프롬프트 문구는 개선안이 적은 259줄이 아니라 281줄 recurSig 안내 문장에 있어 그곳에 R12 는 sig 앞부분까지 적는다는 문장을 더함. recurSig.note 에 변경 일자와 되돌리기 값(rules ['R12'])을 기록. targets 의 시험 파일 13개는 고칠 내용이 없어 수정 안 함. run_all.js 전체 시험은 지시대로 실행 안 함(VMO 게이트 몫). 검증 스크립트와 출력: _artifacts/_diagnostics/recursig_20261202165932/"
+  },
+  "snap": "prop_20261202165932_INC"
 }

@@ -9,7 +9,16 @@ $p = "$($payload.prompt)"
 $rxId = '\b(DMF|SCP|SSP|SCM|SYS|COM|SDM)\d{4}(_\d{2})?\b'
 $rxIntent = '신규|생성|만들|개발|이식|구현|새 화면|new screen|generate|implement'
 $id = $null
-foreach ($s in [regex]::Split($p, '[\r\n]+|(?<=[.!?。])\s+')) {
+# 2026-12-04 개선안 20261201113001_SELF_2(규칙 R328): 붙여 넣은 결과, 로그, SQL 줄과 코드 블록 안 줄은 판정에서 뺀다. 사람이 쓴 요청 문장만 본다.
+$rxPasted = '^\s*(\||#|--|//|/\*|>|\[?\d{4}[-./]\d{2}[-./]\d{2}|\[?\d{1,2}:\d{2}(:\d{2})?\b|(SELECT|INSERT|UPDATE|DELETE|MERGE|WITH|FROM|WHERE|CREATE|ALTER|BEGIN|EXEC|DECLARE)\b)'
+$inCode = $false
+$kept = foreach ($ln in [regex]::Split($p, '\r?\n')) {
+  if ($ln -match '^\s*(```|~~~)') { $inCode = -not $inCode; continue }
+  if ($inCode) { continue }
+  if ($ln -cmatch $rxPasted) { continue }
+  $ln
+}
+foreach ($s in [regex]::Split(($kept -join "`n"), '[\r\n]+|(?<=[.!?。])\s+')) {
   $m = [regex]::Match($s, $rxId)
   if ($m.Success -and ($s -match $rxIntent)) { $id = $m.Value; break }
 }

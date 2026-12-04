@@ -1,0 +1,123 @@
+{
+  "id": "20261203152633_SELF",
+  "at": "2026-12-03T15:26:33+09:00",
+  "ms": 1796279193941,
+  "source": "self",
+  "status": "applied",
+  "sig": "base tpl 파일 초안 n개가 원문 변경 뒤 갱신 안 됨",
+  "title": "BASE-TPL 파일 초안 2개가 원문 변경 뒤 갱신 안 됨",
+  "evidence": "15:22 make_tpl_draft.py --verify 21/23. FAIL 파일은 tools/Harness/rules/improve_discover_ignore.csv(원문 aa694993ddd3, 초안 17357fc589b4)와 tools/Harness/rules/vmo_work_areas.csv(원문 26b8483b4668, 초안 04becace5675)",
+  "targets": [
+    "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/improve_discover_ignore.csv",
+    "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/vmo_work_areas.csv",
+    "Doc/vm_multi_project/p3/tpl_draft/manifest_tpl.json"
+  ],
+  "before_after": "초안 sha256 불일치 2개 → make_tpl_draft.py 재생성으로 23/23",
+  "verify": "python -u Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py --verify 지금 값 21/23 RESULT FAIL. 기대 23/23 RESULT PASS",
+  "rollback": "tpl_draft 폴더 이전 판 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 프로젝트 도입(멀티 프로젝트) → 지금 BATCH JOB B20261203_045209 에 더함"
+    },
+    {
+      "at": "2026-12-03T20:18:59+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T20:20:43+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 69개 파일 통과, 시험 195/195개 파일 통과(PASS 4683, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 20:17:50), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self2019"
+    },
+    {
+      "at": "2026-12-03T20:20:49+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T20:21:34+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: 대상 3개 파일에 재생성 결과가 이미 들어가 있어 고치지 않음. 재생성하면 manifest created 시각만 바뀌고 대상 밖 replace_report.csv 를 다시 씀. 전체 시험(run_all.js)은 지시대로 실행 안 함). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-03T20:21:34+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T20:21:34+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-03 20:21:14 make_tpl_draft.py --verify. 반영 전 23/23 RESULT PASS → 반영 뒤 23/23 RESULT PASS(편집 없음). 개선안 근거 15:22 21/23 FAIL 은 19:23:53 재생성(manifest_tpl.json created 2026-12-03 19:23:53, 초안 2개 수정 시각 19:23:53)으로 이미 해소됨 · 변경 2개 파일 · 대상 목록 밖 변경 2개: tools/Harness/plan_state.json, tools/VibeManager/workbench.js",
+      "log": ".vibe\\logs\\2026-12-03T20-20-51_20261203152633SELF_claude_orch.log",
+      "sec": 37,
+      "costUsd": 0.5383542,
+      "files": [
+        "tools/Harness/plan_state.json",
+        "tools/VibeManager/workbench.js"
+      ]
+    },
+    {
+      "at": "2026-12-03T20:26:45+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 69개 파일 통과, 시험 196/196개 파일 통과(PASS 4695, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202221533_SELF",
+  "kind": "fix",
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: Doc/vm_multi_project/p3/tpl_draft/manifest_tpl.json",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796296731170,
+  "autoFp": "e384b6cb35",
+  "applyStartMs": 1796296849574,
+  "aiEndMs": 1796296889283,
+  "verifyJudge": {
+    "at": "2026-12-03T20:21:34+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261203_self2019",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796296894123,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "2026-12-03 20:21:14 python -u Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py --verify 실행. 대상 파일 수 기대 23, manifest 23 + 뺀 파일 0, 기준 파일 23 / 목록 일치 True / 합친 결과 sha256 = 원문 23/23 / RESULT PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "기대 23/23 RESULT PASS. 같은 실행 출력 '합친 결과 sha256 = 원문 23/23', 'RESULT PASS' 로 일치함"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-03 20:21:14 make_tpl_draft.py --verify. 반영 전 23/23 RESULT PASS → 반영 뒤 23/23 RESULT PASS(편집 없음). 개선안 근거 15:22 21/23 FAIL 은 19:23:53 재생성(manifest_tpl.json created 2026-12-03 19:23:53, 초안 2개 수정 시각 19:23:53)으로 이미 해소됨",
+    "note": "대상 3개 파일에 재생성 결과가 이미 들어가 있어 고치지 않음. 재생성하면 manifest created 시각만 바뀌고 대상 밖 replace_report.csv 를 다시 씀. 전체 시험(run_all.js)은 지시대로 실행 안 함"
+  },
+  "snap": "prop_20261203152633_SELF",
+  "earlyClosed": "2026-12-03T20:21:34+09:00"
+}

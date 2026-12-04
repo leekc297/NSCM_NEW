@@ -1,27 +1,41 @@
 {
-  "id": "20261202132325_SELF",
-  "at": "2026-12-02T13:23:25+09:00",
-  "ms": 1796185405644,
-  "source": "self",
-  "status": "pending",
-  "sig": "mdnxlsx.py 에서 h 와 목록에 없는 옵션이면 사용법만 출력",
-  "title": "md2xlsx.py 에서 '-h'와 목록에 없는 옵션이면 사용법만 출력",
-  "evidence": "T6 입력 key T6|tools/Docs/md2xlsx.py|argv. md2xlsx.py:22 '--out' 만 해석, :23 '--' 로 시작하는 인자만 버림. '-h' 단독이면 '-H' 를 화면ID로 받고, 79~108행에 입력 없음 분기가 없어 109행 makedirs, 113행 wb.save 로 Doc/documents/-H/-H_화면문서_YYYYMMDD.xlsx(표지만) 생성. '--outt X SCP0104' 이면 'X' 를 화면ID로 받아 Doc/documents/X/ 에 파일 생성. '--help' 단독은 24행 sys.exit(__doc__) 로 rc 1. 호출자 = tools/AsisFacts/agent.ps1:28 (& python md2xlsx.py @Ids, 화면ID만 넘김, rc 미사용). 사람이 맡은 영역(DOCS_TOOL) 파일이라 이 파일만 대상.",
-  "targets": [
-    "tools/Docs/md2xlsx.py"
-  ],
-  "before_after": "변경 전: 21~23행이 '--out' 밖의 '--' 인자는 버리고 '-' 하나로 시작하는 인자와 오타 옵션 뒤 값은 화면ID로 받아 저장함. 변경 후: 21행 직후 '--out <폴더>' 와 화면ID 위치 인자만 허용. '--help', '-h' 는 __doc__ 출력 후 rc 0. 그 밖의 '-' 인자, '--out' 뒤 값 없음은 사용법 출력 후 rc 2. 화면ID 없음은 종전대로 사용법 출력. 정상 인자 동작은 그대로.",
-  "verify": "임시 폴더 사본(ROOT 를 임시 폴더로)에 '--help'(rc 0), '-h'(rc 0), '--bogus SCP0104'(rc 2), '--outt X SCP0104'(rc 2), 'SCP0104 --out <임시>'(정상) 실행. 비정상 4건은 새 파일 0, 정상 인자는 변경 전 사본과 같은 시트 수와 파일명. py_compile 통과. toolhealth_scan.py --selftest ALL PASS 와 이 묶음 없어짐. engine_selfcheck.py PASS.",
-  "rollback": "tools/Docs/md2xlsx.py.bak_<태그> 로 되돌림",
-  "impact": "fix",
-  "level": "",
-  "levelWhy": "",
-  "incident": "",
-  "screen": "",
-  "history": [],
-  "self": true,
-  "check": "S16",
-  "selfKey": "T6|tools/Docs/md2xlsx.py|argv",
-  "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261202132326_SELF"
+ "id": "20261202132325_SELF",
+ "at": "2026-12-02T13:23:25+09:00",
+ "ms": 1796185405644,
+ "source": "self",
+ "status": "pending",
+ "sig": "mdnxlsx.py 에서 h 와 목록에 없는 옵션이면 사용법만 출력",
+ "title": "md2xlsx.py 에서 '-h'와 목록에 없는 옵션이면 사용법만 출력",
+ "evidence": "T6 입력 key T6|tools/Docs/md2xlsx.py|argv. md2xlsx.py:22 '--out' 만 해석, :23 '--' 로 시작하는 인자만 버림. '-h' 단독이면 '-H' 를 화면ID로 받고, 79~108행에 입력 없음 분기가 없어 109행 makedirs, 113행 wb.save 로 Doc/documents/-H/-H_화면문서_YYYYMMDD.xlsx(표지만) 생성. '--outt X SCP0104' 이면 'X' 를 화면ID로 받아 Doc/documents/X/ 에 파일 생성. '--help' 단독은 24행 sys.exit(__doc__) 로 rc 1. 호출자 = tools/AsisFacts/agent.ps1:28 (& python md2xlsx.py @Ids, 화면ID만 넘김, rc 미사용). 사람이 맡은 영역(DOCS_TOOL) 파일이라 이 파일만 대상.",
+ "targets": [
+  "tools/Docs/md2xlsx.py"
+ ],
+ "before_after": "변경 전: 21~23행이 '--out' 밖의 '--' 인자는 버리고 '-' 하나로 시작하는 인자와 오타 옵션 뒤 값은 화면ID로 받아 저장함. 변경 후: 21행 직후 '--out <폴더>' 와 화면ID 위치 인자만 허용. '--help', '-h' 는 __doc__ 출력 후 rc 0. 그 밖의 '-' 인자, '--out' 뒤 값 없음은 사용법 출력 후 rc 2. 화면ID 없음은 종전대로 사용법 출력. 정상 인자 동작은 그대로.",
+ "verify": "임시 폴더 사본(ROOT 를 임시 폴더로)에 '--help'(rc 0), '-h'(rc 0), '--bogus SCP0104'(rc 2), '--outt X SCP0104'(rc 2), 'SCP0104 --out <임시>'(정상) 실행. 비정상 4건은 새 파일 0, 정상 인자는 변경 전 사본과 같은 시트 수와 파일명. py_compile 통과. toolhealth_scan.py --selftest ALL PASS 와 이 묶음 없어짐. engine_selfcheck.py PASS.",
+ "rollback": "tools/Docs/md2xlsx.py.bak_<태그> 로 되돌림",
+ "impact": "fix",
+ "level": "",
+ "levelWhy": "",
+ "incident": "",
+ "screen": "",
+ "history": [
+  {
+   "at": "2026-12-03 18:26:24",
+   "by": "사용자",
+   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 지금 묶음"
+  }
+ ],
+ "self": true,
+ "check": "S16",
+ "selfKey": "T6|tools/Docs/md2xlsx.py|argv",
+ "kind": "fix",
+ "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+ "park": {
+  "group": "보완",
+  "at": "2026-12-03 18:26:24",
+  "by": "사용자 지시 2026-12-03 재취합",
+  "from": "지금 묶음"
+ },
+ "autoWaitMs": 1801473984264,
+ "autoTried": false
 }

@@ -1,0 +1,33 @@
+{
+  "id": "20261203_145447_R5_ALL",
+  "at": "2026-12-03T14:54:47+09:00",
+  "ms": 1796277287262,
+  "rule": "R5",
+  "ruleName": "진행 없음",
+  "title": "창 다시 로드로 끊긴 실행 1건(알림)",
+  "screen": "",
+  "sig": "R5|reloadcut|50468",
+  "count": 1,
+  "repeat": null,
+  "detail": "Claude SSP0045  · 시작 14:52",
+  "evidence": {
+    "owner": 50468,
+    "runs": [
+      {
+        "what": "claude",
+        "screen": "SSP0045",
+        "label": "",
+        "log": ""
+      }
+    ]
+  },
+  "status": "resolved",
+  "notice": true,
+  "actions": [
+    {
+      "at": "2026-12-03T14:54:47+09:00",
+      "by": "VMO",
+      "what": "알림(사건 아님). Claude 조치 없음"
+    }
+  ]
+}

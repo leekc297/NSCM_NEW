@@ -1,0 +1,152 @@
+{
+  "id": "20261204080745_SELF",
+  "at": "2026-12-04T08:07:45+09:00",
+  "ms": 1796339265362,
+  "source": "self",
+  "status": "applied",
+  "sig": "springbootn mybatis 팩 pack.json 계약 감쌈 tobefacts.endpoints 생성 규약 selftest",
+  "title": "springboot35-mybatis 팩: pack.json, 계약 감쌈(tobeFacts.endpoints, 생성 규약), selftest",
+  "evidence": "해당 코드 48파일(VibeManager 27, Harness 12, TobeFacts 3, .claude/hooks 2). .claude/rules/01-be.md 가 BE 규약",
+  "targets": [
+    "tools/packs/tobe-be/springboot35-mybatis/pack.json (신규)",
+    "tools/packs/tobe-be/springboot35-mybatis/contract.js (신규)",
+    "tools/packs/tobe-be/springboot35-mybatis/selftest.js (신규)"
+  ],
+  "before_after": "전: 팩 표시 없음. 후: provides [tobeBe.endpoints, tobeBe.logDir, tobeBe.port], skills [java-springboot], rules [.claude/rules/01-be.md 등 PACK 행]. 값은 현재 코드의 값(nscm-be/logs, 8080)을 그대로 돌려줌. nscm-be 쓰기 0",
+  "verify": "node tools/packs/tobe-be/springboot35-mybatis/selftest.js 반영 전 파일 없음 → 반영 뒤 logDir 'nscm-be/logs', port 8080 이 orch-dict.js 현재 값과 같음",
+  "rollback": "tools/packs/tobe-be/springboot35-mybatis 폴더 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T09:51:28+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T09:51:49+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 77개 파일 통과, 시험 209/209개 파일 통과(PASS 5030, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 09:48:04), 정의 정합 통과 · 백업 태그 20261204_self0951"
+    },
+    {
+      "at": "2026-12-04T09:51:54+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04 09:54:23",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-04T09:54:23+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-04 09:54:25",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261204095423_SELF"
+    },
+    {
+      "at": "2026-12-04T09:54:25+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-04 09:53:31 node --check contract.js, selftest.js = syntax_ok. node selftest.js = 9/9 통과(logDir nscm-be/logs = orch-dict.js, port 8080 = server-service.js LABEL BE, endpoints 현행 53건 주석 포함 56건, rules 7건 01-be.md 첫 행, provides 3건, skills java-springboot, genGate null 미검증, 쓰기 호출 0). 반영 전 파일 없음  · 변경 19개 파일 · 대상 목록 밖 변경 6개: Doc/verify/_llm_usage.csv, tools/Harness/gate_baseline.tsv, tools/VibeManager/CHANGELOG.md, tools/VibeManager/workbench.js, Doc/verify/_PROMPT_CATALOG/llm_usage.csv, tools/VibeManager/task-pick.js",
+      "log": ".vibe\\logs\\2026-12-04T09-51-55_20261204080745SELF_claude_orch.log",
+      "sec": 143,
+      "costUsd": 0.9765188000000001,
+      "files": [
+        "Doc/verify/_llm_usage.csv",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/workbench.js",
+        "Doc/verify/_PROMPT_CATALOG/llm_usage.csv",
+        "tools/VibeManager/task-pick.js",
+        "tools/packs/dev-mode/db-first/contract.js",
+        "tools/packs/dev-mode/db-first/contract.py",
+        "tools/packs/dev-mode/db-first/pack.json",
+        "tools/packs/dev-mode/db-first/selftest.js",
+        "tools/packs/tobe-be/springboot35-mybatis/contract.js",
+        "tools/packs/tobe-be/springboot35-mybatis/pack.json",
+        "tools/packs/tobe-be/springboot35-mybatis/selftest.js",
+        "tools/packs/tobe-db/oracle19c/contract.py",
+        "tools/packs/tobe-db/oracle19c/pack.json",
+        "tools/packs/tobe-db/oracle19c/selftest.py",
+        "tools/packs/tobe-grid/wijmo-flexgrid/contract.js",
+        "tools/packs/tobe-grid/wijmo-flexgrid/pack.json",
+        "tools/packs/tobe-grid/wijmo-flexgrid/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-04T10:03:03+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 77개 파일 통과, 시험 210/210개 파일 통과(PASS 5046, FAIL 0), 정의 정합 통과, 점검 도중 VM 파일 변경으로 2회 다시 잼"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796345480652,
+  "autoFp": "658067be54",
+  "applyStartMs": 1796345514926,
+  "aiEndMs": 1796345658891,
+  "verifyJudge": {
+    "at": "2026-12-04T09:54:23+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261204_self0951",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796345663386,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/packs/tobe-be/springboot35-mybatis/selftest.js (2026-12-04 09:53:31). 반영 전 파일 없음(Glob tools/packs/** 에 tobe-be 폴더 없음) → 반영 뒤 'PASS logDir = orch-dict.js : 팩 nscm-be/logs / orch-dict.js nscm-be/logs', 'PASS port = server-service.js BE : 팩 8080 / server-service.js LABEL BE 8080, HEALTH 등록 true', '합계 9/9 통과'. orch-dict.js 에 포트 값 없음 → server-service.js 22~24줄과 비교"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/tobe-be/springboot35-mybatis/pack.json",
+      "tools/packs/tobe-be/springboot35-mybatis/contract.js",
+      "tools/packs/tobe-be/springboot35-mybatis/selftest.js"
+    ],
+    "verify_result": "2026-12-04 09:53:31 node --check contract.js, selftest.js = syntax_ok. node selftest.js = 9/9 통과(logDir nscm-be/logs = orch-dict.js, port 8080 = server-service.js LABEL BE, endpoints 현행 53건 주석 포함 56건, rules 7건 01-be.md 첫 행, provides 3건, skills java-springboot, genGate null 미검증, 쓰기 호출 0). 반영 전 파일 없음 → 반영 뒤 통과. git status -- nscm-be 변경 0건",
+    "note": "포트 8080 은 orch-dict.js 에 없음(46줄 S10 에 nscm-be/logs 만 있음). selftest 는 port 를 server-service.js LABEL, HEALTH 의 BE 포트와 비교하고, orch-dict.js 에 포트 값이 생기면 그 값과도 비교함. genGate scaffold, check 는 tools 에 BE 생성기, 검사기가 없어(System.out, @Autowired, ResponseEntity 검색 0건) null 반환, 계약 missing_rule 에 따라 미검증. rules 는 asset_class.csv pack 열 spring-be 행 7건(01-be.md 등, class 는 PROJECT, BASE-TPL, PACK 혼재). 전체 시험 run_all.js 는 지시대로 미실행. 다른 반영 중 안의 파일은 읽거나 고치지 않음",
+    "followups": [
+      {
+        "title": "BE 금지 패턴 검사기(genGate.check) 없음",
+        "evidence": "CLAUDE.md §4 BE 금지 항목(System.out.println, @Autowired 필드 주입, ResponseEntity 직접)을 검사하는 코드가 tools/**/*.js, *.py 에 0건(2026-12-04 Grep)",
+        "targets": [
+          "tools/packs/tobe-be/springboot35-mybatis/contract.js genGate.check"
+        ],
+        "before_after": "전: check() = null(미검증). 후: 파일 목록을 받아 BE 금지 패턴 위반 [{file,line,rule}] 반환",
+        "verify": "node tools/packs/tobe-be/springboot35-mybatis/selftest.js 의 'genGate 미검증' 항목을 위반 검출 시험으로 바꿈. 반영 전 미측정",
+        "rollback": "contract.js genGate.check 를 null 반환으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204080745_SELF",
+  "earlyClosed": "2026-12-04T09:54:23+09:00"
+}

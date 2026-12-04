@@ -17,3 +17,4 @@ SSP0046,SSP0046_GET_TITLESET_POPUP,Doc\asisfacts\db\modules\dbo.SSP0046_GET_TITL
 SSP0046,SSP0046_GET_TITLESET_POPUP,Doc\asisfacts\db\modules\dbo.SSP0046_GET_TITLESET_POPUP.sql,124,,SORT_ORDER_NO,,,,,REVIEW,TO-BE 프로시저 배선(PROC_M) 없음 — 대응 프로시저 확인
 SSP0046,SSP0046_GET_TITLESET_POPUP,Doc\asisfacts\db\modules\dbo.SSP0046_GET_TITLESET_POPUP.sql,153,,SORT_ORDER_NO,,,,,REVIEW,TO-BE 프로시저 배선(PROC_M) 없음 — 대응 프로시저 확인
 SSP0046,SSP0046_SET_TITLESET_POPUP,Doc\asisfacts\db\modules\dbo.SSP0046_SET_TITLESET_POPUP.sql,,,,,,,,REVIEW,TO-BE 프로시저 배선(PROC_M) 없음 — 대응 프로시저 확인
+SSP0046,SSP0046_GET_SHIPMENT_R,,,,,,,,,REVIEW,TO-BE 전용 SP — AS-IS 경로 SP 집합(화면·팝업 원문 25종)에 SSP0046_GET_SHIPMENT_R 없음 · TO-BE 프로시저 위치 못 찾음(PROC_M·BE 매퍼 0)

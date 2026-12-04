@@ -3,7 +3,7 @@
   "at": "2026-12-01T17:28:44+09:00",
   "ms": 1796113724610,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "perf_check.py reply 자체 시험을 t_perf_job.js 에 추가",
   "title": "perf_check.py reply 자체 시험을 t_perf_job.js 에 추가",
   "evidence": "tools/VibeManager/test/t_perf_job.js 에 reply 시험 없음. 자체 시험은 perf_check.py --selftest",
@@ -18,10 +18,112 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T15:04:27+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T15:06:46+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 188/188개 파일 통과(PASS 4460, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 15:03:54), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1504"
+    },
+    {
+      "at": "2026-12-03T15:06:51+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T15:14:51+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4462, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T15:14:51+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 15:07:44 반영 전 node tools/VibeManager/test/t_perf_job.js = PASS 24건, ALL PASS(reply 자체 시험 항목 없음) → 2026-12-03 15:08:30 반영 뒤 = PASS 25건, ALL PASS. 추가 줄: 'PASS reply 자체 시험(--selftest): 종료 코드 0, ALL PASS 종료 코드 0, 시험 20건 통과, 실패 0건'. node --check tools/VibeManager/test/t_perf_job.js 출력 없음(오류 0) · 변경 29개 파일 · 대상 목록 밖 변경 14개: Doc/verify/_vq/INDEX.csv, Doc/PERF_점검/UI/SSP0045/UI_구간점검_SSP0045_20261203_1459.sql, _artifacts/_diagnostics/SSP0045_PERF_20261203/20_build_section_check.py, _artifacts/_diagnostics/SSP0045_PERF_20261203/21_run/_k7.sql, _artifacts/_diagnostics/SSP0045_PERF_20261203/21_run/_r7.sql, _artifacts/_diagnostics/recursig_20261202165932/t1.txt",
+      "log": ".vibe\\logs\\2026-12-03T15-06-51_20261201172844SELF_claude_orch.log",
+      "sec": 115,
+      "costUsd": 0.8195308000000001,
+      "files": [
+        "Doc/verify/_vq/INDEX.csv",
+        "Doc/vm_multi_project/p0/asset_class.csv",
+        "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv",
+        "Doc/vm_multi_project/p3/nscm_values.json",
+        "Doc/vm_multi_project/p3/placeholders.csv",
+        "tools/E2E/lib/condeval.selftest.js",
+        "tools/E2E/lib/condeval.ts",
+        "tools/Harness/verify/facts_lockrules.py",
+        "tools/Harness/verify/prereq.py",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/test/t_perf_job.js",
+        "Doc/PERF_점검/UI/SSP0045/UI_구간점검_SSP0045_20261203_1459.sql",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/20_build_section_check.py",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/21_run/_k7.sql",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/21_run/_r7.sql",
+        "_artifacts/_diagnostics/SWS_20261203080605/repro.py",
+        "_artifacts/_diagnostics/recursig_20261202165932/t1.txt",
+        "_artifacts/_diagnostics/recursig_20261202165932/t2.txt",
+        "_artifacts/_diagnostics/recursig_20261202165932/v1_after.txt",
+        "_artifacts/_diagnostics/recursig_20261202165932/v1_recur.js",
+        "_artifacts/_diagnostics/self_20261203123302/apply.py",
+        "_artifacts/_diagnostics/self_20261203123302/inspect.py",
+        "_artifacts/_diagnostics/vmo_1830/v1_before.txt",
+        "_artifacts/_diagnostics/vmo_1830/v2_before.txt",
+        "_artifacts/_diagnostics/vmo_1830/v3_before.txt",
+        "_artifacts/fs_before.json",
+        "_artifacts/fs_before.txt",
+        "_artifacts/pr_before.txt",
+        "tools/VibeManager/test/t_harness_ps1_parse.js"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261130225445_SELF_2",
   "kind": "detector",
-  "waitNote": "앞 차례 대기: 20261201165944_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796277850921,
+  "autoFp": "70ee397d5c",
+  "applyStartMs": 1796278011177,
+  "aiEndMs": 1796278127029,
+  "verifyJudge": {
+    "at": "2026-12-03T15:09:01+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4462, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1504",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796278491087,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_perf_job.js: 반영 전 15:07:44 PASS 24, ALL PASS, 종료 코드 0 → 반영 뒤 15:08:30 PASS 25, ALL PASS, 새 줄 'PASS reply 자체 시험(--selftest): 종료 코드 0, ALL PASS 종료 코드 0, 시험 20건 통과, 실패 0건'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/test/t_perf_job.js"
+    ],
+    "verify_result": "2026-12-03 15:07:44 반영 전 node tools/VibeManager/test/t_perf_job.js = PASS 24건, ALL PASS(reply 자체 시험 항목 없음) → 2026-12-03 15:08:30 반영 뒤 = PASS 25건, ALL PASS. 추가 줄: 'PASS reply 자체 시험(--selftest): 종료 코드 0, ALL PASS 종료 코드 0, 시험 20건 통과, 실패 0건'. node --check tools/VibeManager/test/t_perf_job.js 출력 없음(오류 0)",
+    "note": "생성기 경로는 tools/Analysis/perf_check/perf_check.py(기존 run() 사용). 자체 시험 출력의 여러 줄과 'ALL PASS' 줄이 바깥 시험 출력에 섞이지 않게 상세는 건수 한 줄로 적고, 실패 때만 끝 200자를 한 줄로 붙임. 전체 시험 run_all.js 는 지시대로 실행하지 않음(묶음 마지막 VMO 게이트가 실행)."
+  },
+  "snap": "prop_20261201172844_SELF"
 }

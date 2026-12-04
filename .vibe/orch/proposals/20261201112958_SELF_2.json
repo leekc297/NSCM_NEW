@@ -3,7 +3,7 @@
   "at": "2026-12-01T11:29:58+09:00",
   "ms": 1796092198907,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "userrule|rn|tools/cloudpkg/cloud_pkg.py|권한을alltabprivs로만읽고권한행n건인패키지를경고하지않음buildn",
   "title": "사용자 지시 R327 같은 문제: tools/CloudPkg/cloud_pkg.py:211 권한을 ALL_TAB_PRIVS 로만 읽고, 권한 행 0건인 패키지를 경고하지 않음. build_40(812행)은 있는 행만 쓰고 1535행은 권한, 시노님이 0",
   "evidence": "규칙 R327 \"클라우드 이관 패키지 생성기는 새 패키지, 프로시저의 앱 계정 EXECUTE 권한을 같은 화면군의 기존 객체 권한과 대조해 40_GRANT 에 넣고, 권한 행이 0건인 객체는 생성 때 경고와 확인 목록에 올림\" (원래 지시 2026-11-30 10:46 \"다운로드 폴더 내 20260608_01.txt 파일에 결과 회신합니다.\") · tools/CloudPkg/cloud_pkg.py:211 FROM ALL_TAB_PRIVS WHERE TABLE_SCHEMA = '{OWNER}' AND TABLE_NAME IN ({inlist(names)})",
@@ -18,7 +18,65 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T17:27:01+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T17:29:06+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4486, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:22:57), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1727"
+    },
+    {
+      "at": "2026-12-03T17:29:11+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T17:37:09+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4490, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T17:37:09+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js (node tools/VibeManager/test/run_all.js 미실행. 지시: 묶음의 다른 안 편집이)"
+    },
+    {
+      "at": "2026-12-03T17:37:09+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 못 함 1건. 2026-12-03 17:30:39 반영 전: py_compile 'compile ok', CR 2086. 2026-12-03 17:31:40 반영 뒤: python -u .vibe/tmp/t_cloudpkg_r327.py 출력 'DBA_TAB_PRIVS added [(PKG_SSP0046,SCMP_APP),(SP_SSP0046_X,SCMD_APP),(SP_SSP0046_X,SCMP_APP)] zero [SP_SSP0046_X]', '[WARN] 권한 조회 DBA_TAB_PRIVS 실패, 다음 뷰로: ORA-00942', 'ALL_ · 변경 17개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/asisfacts/screens/DMF0020/edit_expect.csv, Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+      "log": ".vibe\\logs\\2026-12-03T17-29-11_20261201112958SELF2_claude_orch.log",
+      "sec": 169,
+      "costUsd": 1.0320491,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/asisfacts/screens/DMF0020/edit_expect.csv",
+        "Doc/asisfacts/screens/DMF0020/lock_rules.csv",
+        "tools/Analysis/verify_query/verify_query.py",
+        "tools/AsisLive/asis_live_scen_run.py",
+        "tools/CloudPkg/cloud_pkg.py",
+        "tools/Docs/make_testcases.py",
+        "tools/Harness/verify/asis_live.py",
+        "tools/Harness/verify/form_scen_gen.py",
+        "tools/Harness/verify/gen_expect.py",
+        "tools/Harness/verify/ledger_diff.py",
+        "tools/Harness/verify/sort_check.py",
+        "tools/Harness/verify/source_snap.py",
+        "tools/Harness/verify/unverified_resolve.py",
+        "tools/Harness/verify/verify_if_stale.py",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ]
+    },
+    {
+      "at": "2026-12-03T17:41:10+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건 닫음, 남은 0건: v1 2026-12-03T17:36:14+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
   "plain": {
     "what": "클라우드 이관 패키지 생성기는 새 패키지, 프로시저의 앱 계정 EXECUTE 권한을 같은 화면군의 기존 객체 권한과 대조해 40_GRANT 에 넣고, 권한 행이 0건인 객체는 생성 때 경고와 확인 목록에 올림 규칙을 tools/CloudPkg/cloud_pkg.py 에도 적용",
     "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
@@ -28,5 +86,59 @@
   "check": "S13",
   "selfKey": "S13|R327|tools/CloudPkg/cloud_pkg.py",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261201112954_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796286403421,
+  "autoFp": "9f91585395",
+  "applyStartMs": 1796286551248,
+  "aiEndMs": 1796286721200,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+      "why": "node tools/VibeManager/test/run_all.js 미실행. 지시: 묶음의 다른 안 편집이 섞이므로 전체 시험은 마지막 안 뒤 VMO 게이트가 1회 실행. 대상이 .py 이고 웹뷰 파일 아님(t_webview_syntax.js 해당 없음). 대신 py_compile(반영 전 compile ok → 반영 뒤 compile ok)과 자기 시험",
+      "status": "closed",
+      "at": "2026-12-03T17:32:08+09:00",
+      "closedAt": "2026-12-03T17:41:10+09:00",
+      "closedBy": "gate",
+      "closedWhy": "2026-12-03T17:36:14+09:00 게이트 S2 ok:0(시험 실패 0)"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-03T17:32:08+09:00",
+    "verified": true,
+    "text": "실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 189/189개 파일 통과(PASS 4490, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1727",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796287029176,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "blocked",
+        "note": "node tools/VibeManager/test/run_all.js 미실행. 지시: 묶음의 다른 안 편집이 섞이므로 전체 시험은 마지막 안 뒤 VMO 게이트가 1회 실행. 대상이 .py 이고 웹뷰 파일 아님(t_webview_syntax.js 해당 없음). 대신 py_compile(반영 전 compile ok → 반영 뒤 compile ok)과 자기 시험 python -u .vibe/tmp/t_cloudpkg_r327.py 실행, 출력 'SELFTEST OK'"
+      }
+    ],
+    "changed_files": [
+      "tools/CloudPkg/cloud_pkg.py"
+    ],
+    "verify_result": "2026-12-03 17:30:39 반영 전: py_compile 'compile ok', CR 2086. 2026-12-03 17:31:40 반영 뒤: python -u .vibe/tmp/t_cloudpkg_r327.py 출력 'DBA_TAB_PRIVS added [(PKG_SSP0046,SCMP_APP),(SP_SSP0046_X,SCMD_APP),(SP_SSP0046_X,SCMP_APP)] zero [SP_SSP0046_X]', '[WARN] 권한 조회 DBA_TAB_PRIVS 실패, 다음 뷰로: ORA-00942', 'ALL_TAB_PRIVS added ... zero [SP_SSP0046_X]', build_40 g() 4줄과 -1917 처리 확인, 'SELFTEST OK'. py_compile 'compile ok', CR 2151 = LF 2151, 0x08 0건. run_all.js 는 지시대로 미실행(blocked)",
+    "note": "변경: collect_db 의 권한 수집을 collect_grants 로 교체(DBA_TAB_PRIVS OWNER 조건 → 실패 시 ALL_TAB_PRIVS, D['grants_src'] 기록). 새 함수 grant_gap 은 화면ID 앞 영문 모듈(예 SSP)의 기존 PACKAGE, PROCEDURE, FUNCTION 이 EXECUTE 를 준 *_APP 계정을 모으고, 이번 객체에 빠진 계정을 D['grant_added'] 에, 사내 권한 0건 객체를 D['grant_zero'] 에 둠. build_40 이 grant_added 를 g() 줄과 기준 객체 수 주석으로 냄(없는 계정은 기존 -1917 WARN 유지). main 이 권한 0건, 권한 추가를 warns 에 넣어 README '확인 필요'에 올림. 사내 ZIOUI1 실DB 생성 실행은 미확인: DBA_TAB_PRIVS 조회 권한과 실제 추가 건수 미측정. 확인 방법은 python tools/CloudPkg/cloud_pkg.py SSP0046 실행 뒤 40_GRANT_SSP0046.sql 과 README 확인 목록 확인. 다른 안이 고치는 파일은 읽지도 고치지도 않음."
+  },
+  "snap": "prop_20261201112958_SELF_2"
 }

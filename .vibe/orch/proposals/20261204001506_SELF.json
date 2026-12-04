@@ -1,0 +1,29 @@
+{
+  "id": "20261204001506_SELF",
+  "at": "2026-12-04T00:15:06+09:00",
+  "ms": 1796310906686,
+  "source": "self",
+  "status": "pending",
+  "sig": "sspn editbutton n columns.get xcoln 변수 형 행 상태 칸 검사 해석",
+  "title": "SSP0015 EditButton:1795 Columns.Get(xCol1) 변수 형 행 상태 칸 검사 해석",
+  "evidence": "SSP0015_ShipmentPSI.cs:1790 'int xCol1 = 0;', :1791 'xCol1 = fps.ActiveSheet.GetColumnFromTag(null, CAppSetting.StringAction).Index;', :1795 'if (fps.ActiveSheet.Columns.Get(xCol1).Visible == true)'. lockfacts_scan 묶음 'fps.ActiveSheet.Columns.Get(xColN).Visible == true' count 1(EditButton:1826). SwitchLock 은 :1894 siDetail 로 검사 뒤라 전환 전 검사(T684 방향)",
+  "targets": [
+    "tools/Harness/verify/facts_lockrules.py"
+  ],
+  "before_after": "전: Columns.Get(<변수>) 형은 RAW. 후: 변수 대입이 0 초기화와 GetColumnFromTag(null, CAppSetting.StringAction).Index 1종이면 행 상태 칸으로 보고 T684/SELF_2 방향 적용",
+  "verify": "lockfacts_scan.py 묶음 'Columns.Get(xColN).Visible == true' 지금 1 → 0 기대. regen-compare 바뀐 칸 SSP0015 만",
+  "rollback": "변수 형 분기 삭제 후 SSP0015 재생성",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261203042219_SELF_2",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796352969906,
+  "batchWait": "B20261202_110738xxxx"
+}

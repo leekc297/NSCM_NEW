@@ -3,7 +3,7 @@
   "at": "2026-12-01T13:55:38+09:00",
   "ms": 1796100938575,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "improve_discover_ignore.csv 가린 건수 n 예외 행 n건 정리",
   "title": "improve_discover_ignore.csv 가린 건수 0 예외 행 7건 정리",
   "evidence": "2026-12-01 13:54:59 improve_discover.scan(3) ignore_zero 7/18: unverified_resolve.py:KeyError 'order', session:e0c530f6 hold 안, ENGINE_MASTER '실제 동시 작업자 수', session:4f30164e 3행(이전 판과의 차이, facts_scan.py 20261129062611_SELF, 새 orch-verify.js), session:cb30e3d5 exit 1. 3일 기간과 ENGINE_MASTER 끝 150줄 밖으로 나간 행인지는 미확인",
@@ -18,10 +18,115 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T13:00:25+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T13:02:33+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:59:13), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1300"
+    },
+    {
+      "at": "2026-12-03T13:02:36+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03 13:05:47",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-03T13:08:16+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03 13:08:18",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261203130817_SELF"
+    },
+    {
+      "at": "2026-12-03T13:08:18+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 13:03:42 반영 전: selftest ALL PASS, scan(3) ignore_zero 13/18, totals {D1:2,D2:2,D4:1,D7:9} → 2026-12-03 13:04:58 반영 뒤: selftest ALL PASS(42 PASS), scan(3) ignore_zero 6/11, totals {D1:2,D2:2,D4:1,D7:9}, errors []. 파일 12줄(머리 1 + 11행), CR 0 · 변경 9개 파일",
+      "log": ".vibe\\logs\\2026-12-03T13-02-37_20261201135538SELF_claude_orch.log",
+      "sec": 187,
+      "costUsd": 1.1435106,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "tools/Analysis/ssp_it_precheck/gen_sql_files.py",
+        "tools/Docs/make_docs.py",
+        "tools/Docs/user_manual.py",
+        "tools/E2E/lib/smoke-extra.ts",
+        "tools/Harness/README.md",
+        "tools/Harness/rules/checker_scan_fixed.csv",
+        "tools/Harness/rules/improve_discover_ignore.csv",
+        "tools/Harness/rules/lockfacts_scan_ignore.csv"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261201015103_SELF_2",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796270397351,
+  "autoFp": "2abeaf9635",
+  "applyStartMs": 1796270556893,
+  "aiEndMs": 1796270744510,
+  "verifyJudge": {
+    "at": "2026-12-03T13:05:47+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1300",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796270896927,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/improve_discover.py --selftest: 반영 전 ALL PASS → 반영 뒤 ALL PASS(PASS 42줄). scan(3): ignore_zero 13/18 → 6/11, totals D1 2·D2 2·D4 1·D7 9 → D1 2·D2 2·D4 1·D7 9(D1, D2, D7 증가 0), errors 0"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/improve_discover_ignore.csv"
+    ],
+    "verify_result": "2026-12-03 13:03:42 반영 전: selftest ALL PASS, scan(3) ignore_zero 13/18, totals {D1:2,D2:2,D4:1,D7:9} → 2026-12-03 13:04:58 반영 뒤: selftest ALL PASS(42 PASS), scan(3) ignore_zero 6/11, totals {D1:2,D2:2,D4:1,D7:9}, errors []. 파일 12줄(머리 1 + 11행), CR 0",
+    "note": "근거에 적힌 7행을 행마다 확인함. 7행 모두 기간이 지난 행이고 정규식이 안 맞는 행은 0건. (1) unverified_resolve.py KeyError 'order': 해당 오류가 찍힌 마지막 실행 로그는 2026-11-25 03:26 이며 최근 3일 범위 밖. 최근 3일 로그에 이 오류 0건. (2) session:e0c530f6, (3~5) session:4f30164e 3행: session_work.json(12-03 12:34, open_items 120건)에 두 세션 문장 0건. (6) 진행 기록 '실제 동시 작업자 수': _ENGINE_MASTER.md 1812줄. 탐지 범위 끝 150줄은 1865~2014줄이라 범위 밖. (7) session:cb30e3d5 'exit 1의 원인은 미확인입니다': session_work_scan.py:1348 이 세션마다 마지막 8문장만 남기는데, 12-01 15:27 이후 문장 8건에 밀려 빠짐. session_work.json 에 'exit 1의 원인' 0건. 7행을 뺀 것은 자가 시험의 D1 표본(실제 예외 행 적용)에 영향 없음(반영 뒤 ALL PASS). 전체 시험(run_all.js, engine_selfcheck.py)은 묶음 지시대로 실행하지 않음. 진단 스크립트는 저장소 밖 %TEMP%/vmo_ign_diag 에 두고 읽기만 함.",
+    "followups": [
+      {
+        "title": "improve_discover_ignore.csv 가린 건수 0 예외 행 6건 추가 정리",
+        "evidence": "2026-12-03 13:04:58 scan(3) ignore_zero 6/11. ENGINE_MASTER '미구현: 데이터전제 행 1단계 재측정' = _ENGINE_MASTER.md:1863(탐지 범위 1865~2014줄 밖). session:f9277565 '로그 테이블에 행이 남았는지는' = 2026-11-30 11:15 문장(최근 3일 기준 2026-11-30 13:03 이전). session:0af975be 3행, session:8a8d6c8b 1행 = session_work.json 같은 세션 문장 8건, 4건 중 일치 0건",
+        "targets": [
+          "tools/Harness/rules/improve_discover_ignore.csv"
+        ],
+        "before_after": "전: 가린 건수 0 행 6건. 후: 기간이 지난 행 6건을 뺌",
+        "verify": "python tools/Harness/verify/improve_discover.py --selftest ALL PASS. 지금 잰 값은 scan(3) ignore_zero 6/11, totals D1 2·D2 2·D4 1·D7 9. 이 안의 변경만으로 기대하는 값은 ignore_zero 0/5, totals 그대로",
+        "rollback": "improve_discover_ignore.csv 를 반영 전 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261201135538_SELF"
 }

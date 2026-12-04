@@ -3,7 +3,7 @@
   "at": "2026-12-02T19:03:57+09:00",
   "ms": 1796205837552,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "server service 다시 init 때 루트와 상태 표시줄 항목 처리",
   "title": "server-service 다시 init 때 루트와 상태 표시줄 항목 처리",
   "evidence": "server-service.js:362 'if (p && p.root && !root)' 이고 dispose(380~386)는 root 를 비우지 않음. 그래서 전환 뒤 init 이 옛 루트를 유지함. init 365~369 는 매번 상태 표시줄 항목을 새로 만들고, dispose 는 bars 를 정리하지 않음",
@@ -23,7 +23,60 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T13:23:19+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T13:25:46+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 13:18:46), 정의 정합 통과, 문장 규칙 위반 3, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1323"
+    },
+    {
+      "at": "2026-12-03T13:25:52+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T13:38:16+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 186/186개 파일 통과(PASS 4402, FAIL 0), 정의 정합 통과, 문장 규칙 위반 3 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 server-service.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-03T13:38:16+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 13:26:54 node --check server-service.js → CHECK_OK. v1 반영 전 'root=B false | created 4 | alive 4' → 반영 뒤 'root=B true | vibeDir=B/.vibe true | created 4 | alive 2'. doc_style.py server-service.js --quiet 'server-service.js | 문장 40 | 위반 0 |' (반영 전 0 → 반영 뒤 0). 13:28:09까지 대상 시험: t_server_ser · 변경 17개 파일",
+      "log": ".vibe\\logs\\2026-12-03T13-25-53_20261202190357SELF_claude_orch.log",
+      "sec": 155,
+      "costUsd": 0.8460317999999999,
+      "files": [
+        "Doc/VM_MULTI_PROJECT_PLAN_20261202.md",
+        "Doc/verify/_ENGINE_MASTER.md",
+        "Doc/vm_multi_project/p1/constants_scope.csv",
+        "tools/VibeManager/chain-runner.js",
+        "tools/VibeManager/orch-afterwork.js",
+        "tools/VibeManager/orch-dict.js",
+        "tools/VibeManager/orch-jarvis.js",
+        "tools/VibeManager/orch-ladder.js",
+        "tools/VibeManager/orch-recursig.js",
+        "tools/VibeManager/package.json",
+        "tools/VibeManager/server-service.js",
+        "tools/VibeManager/test/t_chain_runner.js",
+        "tools/VibeManager/test/t_orch_afterwork.js",
+        "tools/VibeManager/test/t_orch_ladder.js",
+        "tools/VibeManager/test/t_run_end.js",
+        "tools/VibeManager/test/t_afterwork_joblabel.js",
+        "tools/VibeManager/test/t_orch_recursig.js"
+      ]
+    },
+    {
+      "at": "2026-12-03T14:55:23+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-03T14:53:51+09:00"
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261202171749_SELF",
@@ -35,5 +88,53 @@
     "tools/VibeManager/test/t_server_service.js",
     "tools/VibeManager/test/t_spawn_logcap.js"
   ],
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796271761828,
+  "autoFp": "2abeaf9635",
+  "applyStartMs": 1796271952820,
+  "aiEndMs": 1796272108411,
+  "verifyJudge": {
+    "at": "2026-12-03T13:28:34+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 186/186개 파일 통과(PASS 4402, FAIL 0), 정의 정합 통과, 문장 규칙 위반 3 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼"
+  },
+  "selfTag": "20261203_self1323",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "server-service.js"
+  ],
+  "appliedMs": 1796272696889,
+  "synced": [
+    "server-service.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node %TEMP%/vmo_v1_190357/v1.js tools/VibeManager/server-service.js (가짜 vscode, init(A) → dispose(false) → init(B)). 반영 전 13:26:29 'root=B false | vibeDir=B/.vibe false | created 4 | alive 4' → 반영 뒤 13:26:54 'root=B true | vibeDir=B/.vibe true | created 4 | alive 2'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/server-service.js"
+    ],
+    "verify_result": "2026-12-03 13:26:54 node --check server-service.js → CHECK_OK. v1 반영 전 'root=B false | created 4 | alive 4' → 반영 뒤 'root=B true | vibeDir=B/.vibe true | created 4 | alive 2'. doc_style.py server-service.js --quiet 'server-service.js | 문장 40 | 위반 0 |' (반영 전 0 → 반영 뒤 0). 13:28:09까지 대상 시험: t_server_service 'ALL PASS', t_proc_registry OK, t_project_switch OK, t_server_belog OK, t_spawn_logcap OK. 전체 시험 run_all.js는 지시대로 실행하지 않음",
+    "note": "dispose 끝에 bars[k].dispose() 뒤 bars 비움, root='' vibeDir='' 추가함. saveReg 뒤에 두어 killServers 저장 경로는 바뀌지 않음. 대상 시험 파일 5개는 고치지 않음. v1 확인 스크립트는 저장소 밖 %TEMP%/vmo_v1_190357/v1.js에 둠"
+  },
+  "snap": "prop_20261202190357_SELF",
+  "effectiveMs": 1796277231329,
+  "effectiveAt": "2026-12-03T14:53:51+09:00"
 }

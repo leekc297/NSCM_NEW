@@ -1,0 +1,2 @@
+@k.sql
+EXIT

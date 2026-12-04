@@ -11,7 +11,7 @@ let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x 
 if (process.argv[3] === '--cycle') { // orch-selfcheck worklistCycle + 실제 orch-worklist(사건·개선안·에이전트 모듈은 가짜, Claude 호출 없음)
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wl-cycle-')); const vibeDir = path.join(root, '.vibe');
   fs.mkdirSync(path.join(root, 'tools', 'Harness'), { recursive: true }); fs.mkdirSync(path.join(vibeDir, 'orch'), { recursive: true });
-  const hj = path.join(root, 'tools', 'Harness', 'harness.json'); const setCfg = o => fs.writeFileSync(hj, JSON.stringify({ orch: Object.assign({ worklistDueMin: 60, selfDiagGapMin: 60, agentRules: ['R1'] }, o) }));
+  const hj = path.join(root, 'tools', 'Harness', 'harness.json'); const setCfg = o => fs.writeFileSync(hj, JSON.stringify({ orch: Object.assign({ worklistDueMin: 60, selfDiagGapMin: 60, agentRules: ['R1'], agentAllIncidents: false }, o) }));
   setCfg({});
   const p = { root, vibeDir }; const MIN = 60000; const T = Date.parse('2026-11-24T00:00:24+09:00');
   const AGES = { '20261123_115110_R12_ALL': 729, '20261123_141335_R12_ALL_3': 587, '20261123_161917_R12_ALL': 461, '20261123_171236_R12_ALL': 408 };
@@ -49,7 +49,7 @@ if (process.argv[3] === '--cycle') { // orch-selfcheck worklistCycle + 실제 or
 if (process.argv[3] === '--contract') { // need-user 계약(개선안 20261126103110_SELF, L4 단계 원장 20261124000718_VISION 단계 4). 사건 4건 = 2026-11-24 S7 need-user 4건 표본(원인 글은 사건 파일 발췌)
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wl-contract-')); const vibeDir = path.join(root, '.vibe');
   fs.mkdirSync(path.join(root, 'tools', 'Harness'), { recursive: true }); fs.mkdirSync(path.join(vibeDir, 'orch'), { recursive: true });
-  const hj = path.join(root, 'tools', 'Harness', 'harness.json'); const setCfg = o => fs.writeFileSync(hj, JSON.stringify({ orch: Object.assign({ worklistDueMin: 60, selfDiagGapMin: 60 }, o) }));
+  const hj = path.join(root, 'tools', 'Harness', 'harness.json'); const setCfg = o => fs.writeFileSync(hj, JSON.stringify({ orch: Object.assign({ worklistDueMin: 60, selfDiagGapMin: 60, agentAllIncidents: false }, o) }));
   setCfg({});
   const p = { root, vibeDir }; const MIN = 60000; const T = Date.parse('2026-11-24T00:00:24+09:00');
   const A = (m, what) => ({ at: new Date(T - m * MIN).toISOString(), by: 'VMO', what });
@@ -89,7 +89,7 @@ if (process.argv[3] === '--contract') { // need-user 계약(개선안 2026112610
 if (process.argv[3] === '--drain') { // 실제 orch-watch + orch-agent(R12 는 Claude 까지 가지 않음)
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wl-drain-')); const vibeDir = path.join(root, '.vibe');
   fs.mkdirSync(path.join(root, 'tools', 'Harness'), { recursive: true }); fs.mkdirSync(path.join(vibeDir, 'orch'), { recursive: true });
-  fs.writeFileSync(path.join(root, 'tools', 'Harness', 'harness.json'), JSON.stringify({ orch: { agentEnabled: true, agentRules: ['R1'] } }));
+  fs.writeFileSync(path.join(root, 'tools', 'Harness', 'harness.json'), JSON.stringify({ orch: { agentEnabled: true, agentRules: ['R1'], agentAllIncidents: false } }));
   const p = { root, vibeDir, claude: 'none', claudeModel: '' };
   const watch = require(path.join(dir, 'orch-watch')); const agent = require(path.join(dir, 'orch-agent'));
   watch.init(p, { noReloadSweep: true }); agent.init({ paths: () => p, serverSvc: null, loadQuick: () => [], restoreDelayMs: 600000 });

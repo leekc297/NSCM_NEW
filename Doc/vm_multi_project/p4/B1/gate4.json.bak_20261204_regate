@@ -1,0 +1,118 @@
+{
+  "gate": 4,
+  "title": "Fact Pack 재생성 해시",
+  "bundle": "B1",
+  "started": "2026-12-03 11:42:06",
+  "ended": "2026-12-03 11:43:09",
+  "baseline": "Doc/vm_multi_project/p0/baseline.json screens",
+  "rule": "sha256 = 파일 바이트 전체, 이름에 .bak 가 든 파일 제외",
+  "command": "tools/AsisFacts/_bin/AsisFacts.exe pack SCP0005 DMF0042 SSP0014 --out <임시 폴더>",
+  "exe_sha256": "c682a101229d9ecc30f33960e378d3363374f6eef6238a83377170c06a8c8a79",
+  "input_copy": {
+    "top_files": 23,
+    "scope": "Doc/asisfacts 상위 파일 + db 폴더(screens 제외)",
+    "seconds": 44.9
+  },
+  "pack": {
+    "rc": 0,
+    "seconds": 16.2,
+    "stdout": [
+      "프로그램ID 별칭 13건 (TB_FX_ProgramInfo)",
+      "db: objects 5271, modules with refs 3465",
+      "actions: rows 10079 · statements 9267 · OTHER 0 · CALL_EXT 114",
+      "screens: 3 → C:\\Users\\LG\\AppData\\Local\\Temp\\p4_g4_qb5cchq6\\out\\screens"
+    ]
+  },
+  "totals": {
+    "baseline": 125,
+    "current_same_as_baseline": 125,
+    "generated_same_as_baseline": 77,
+    "generated_diff": 0,
+    "not_generated_by_pack": 48,
+    "generated_not_in_baseline": 0,
+    "current_diff": 0
+  },
+  "screens": {
+    "SCP0005": {
+      "baseline_files": 41,
+      "generated_files": 25,
+      "generated_same_as_baseline": 25,
+      "generated_diff": [],
+      "generated_not_in_baseline": [],
+      "current_diff": [],
+      "not_generated_by_pack": [
+        "__asis-actions__.md",
+        "action_data.csv",
+        "action_links.csv",
+        "append_tables.csv",
+        "cell_clear.csv",
+        "cell_prereq.csv",
+        "cell_rules.csv",
+        "color_rules.csv",
+        "combo_src.csv",
+        "combo_values.json",
+        "dyn_columns.csv",
+        "edit_expect.csv",
+        "edit_expect_sheets.csv",
+        "grid_columns_asis.csv",
+        "lock_rules.csv",
+        "sort_rules.csv"
+      ]
+    },
+    "DMF0042": {
+      "baseline_files": 44,
+      "generated_files": 28,
+      "generated_same_as_baseline": 28,
+      "generated_diff": [],
+      "generated_not_in_baseline": [],
+      "current_diff": [],
+      "not_generated_by_pack": [
+        "__asis-actions__.md",
+        "action_data.csv",
+        "action_links.csv",
+        "append_tables.csv",
+        "cell_clear.csv",
+        "cell_prereq.csv",
+        "cell_rules.csv",
+        "color_rules.csv",
+        "combo_src.csv",
+        "combo_values.json",
+        "dyn_columns.csv",
+        "edit_expect.csv",
+        "edit_expect_sheets.csv",
+        "grid_columns_asis.csv",
+        "lock_rules.csv",
+        "sort_rules.csv"
+      ]
+    },
+    "SSP0014": {
+      "baseline_files": 40,
+      "generated_files": 24,
+      "generated_same_as_baseline": 24,
+      "generated_diff": [],
+      "generated_not_in_baseline": [],
+      "current_diff": [],
+      "not_generated_by_pack": [
+        "__asis-actions__.md",
+        "action_data.csv",
+        "action_links.csv",
+        "append_tables.csv",
+        "cell_clear.csv",
+        "cell_prereq.csv",
+        "cell_rules.csv",
+        "color_rules.csv",
+        "combo_src.csv",
+        "combo_values.json",
+        "dyn_columns.csv",
+        "edit_expect.csv",
+        "edit_expect_sheets.csv",
+        "grid_columns_asis.csv",
+        "lock_rules.csv",
+        "sort_rules.csv"
+      ]
+    }
+  },
+  "pass": true,
+  "temp_dir_deleted": true,
+  "finished": "2026-12-03 11:43:09"
+}

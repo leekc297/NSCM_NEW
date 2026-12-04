@@ -5,8 +5,8 @@
    "at": "2026-11-30 09:25:36"
   },
   "S16|W|G|VM": {
-   "rows": 458,
-   "at": "2026-12-03 04:33:17"
+   "rows": 1023,
+   "at": "2026-12-04 04:20:35"
   },
   "S16|W|W|ANALYSIS": {
    "rows": 79,
@@ -57,10 +57,10 @@
    "at": "2026-12-03 04:33:17"
   }
  },
- "lastMs": 1796239997397,
- "lastAt": "2026-12-03 04:33:17",
- "lastResult": "개선안 2건",
- "summary": "입력 2건 판정. (1) S16|W|W|OTHER:.vibe/orch = (나) human. 편집 13회 중 batch_requests.json 6회는 0af975be 12-02 04:21 'GATE_PASS 생성', 04:51 '권장안 확정' 등 사용자 결정 등록. 나머지는 개선안 반영 세션의 기록 정정 1회성(dd2cfcda 11-27 01:29 20261122000646_SELF recurSig 소급, 11-26 08:07 20261126164445_VISION_3 깨진 글자, d1e7f3cd 11-26 07:13 사건 20261126_155834_R12_ALL 오판 종결, 43df20fa 11-26 06:41 events.jsonl 시험 줄 삭제, fb1fbaaf 11-26 answers 복구). 같은 방식으로 다시 찾을 결함 유형 없음. 영역 행 추가 개선안 1건. (2) S16|W|G|VM = 못 잡은 유형 있음. 12-02 사용자 지적 3건(0af975be 04:17 'BATCHJOB 이 대기에만 있고 미수행', e0cb01f9 16:55 'P1 의 STEP 별 JOB 완료되었는데 다음 STEP 으로 넘어가지 않습니다', a02a1add 20:1",
+ "lastMs": 1796325635680,
+ "lastAt": "2026-12-04 04:20:35",
+ "lastResult": "개선안 1건",
+ "summary": "입력 1건 S16|W|G|VM(kind G, 세션 14개, 편집 1023회) 판정. 맡은 점검(사용자 지적 학습, S13)이 12-03 11:20 뒤 세션이 고친 VM 결함을 못 잡음. learn.json lastAt 2026-12-03T11:20:17, coveredUntil 2026-12-03T11:00:43, 사용자 지시 규칙 마지막 R386(12-03 11:00). 04:14:35 S13 결과 newPrompts 135, learnStarted true인데 학습 기록이 바뀌지 않음. 원인: orch-usercheck.js:1654 learn() 이 withLock 의 busy, yielded 를 받으면 learn.json 에 남기지 않고 돌아가고, orch-selfcheck.js:1151 batchYield 는 'usercheck' 를 BATCH JOB 양보 예외(BATCH_LOCKS, 1139줄)에 넣지 않음. BATCH JOB B20261203_045209 가 12-03 04:52~12-04 03:10(279건) 이어져 학습이 자리를 못 잡음. 양보 메모(yieldNote)는 메모리 feed 에만 있어 .vibe 기록 0건이라 증상이 안 보임. 학",
  "left": {},
  "remaining": []
 }

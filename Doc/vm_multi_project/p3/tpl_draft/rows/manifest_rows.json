@@ -1,6 +1,6 @@
 {
  "format": "Doc/vm_multi_project/p3/inherit_format.md 2.3절, 3절, 5절",
- "created": "2026-12-02 22:14:49",
+ "created": "2026-12-03 19:59:58",
  "proposal": "20261202204500_SELF",
  "status": "사용자 확인 대기",
  "values": "Doc/vm_multi_project/p3/nscm_values.json",
@@ -21,40 +21,20 @@
    "file": "tools/VibeManager/user_rules.json",
    "path": "Doc/vm_multi_project/p3/tpl_draft/rows/user_rules.json",
    "rows": 25,
-   "rows_with_names": 24,
-   "rows_without_names": [
-    "R184"
-   ],
-   "placeholders": 50,
-   "source_layer_sha256": "cbf34de6f7ca3d03f56630614394d4a630eeec4b8eb1c8af6863220b6880506a"
+   "rows_with_names": 25,
+   "rows_without_names": [],
+   "placeholders": 51,
+   "source_layer_sha256": "8326291809bd6ca6c6f93e10333971bcc2a445c80d485c2dfb1a77782950a834"
   },
   {
    "name": "quick",
    "file": "tools/VibeManager/quick.json",
    "path": "Doc/vm_multi_project/p3/tpl_draft/rows/quick.json",
-   "rows": 25,
-   "rows_with_names": 8,
-   "rows_without_names": [
-    "groups[0].items[5]",
-    "groups[0].items[7]",
-    "groups[1].items[9]",
-    "groups[1].items[10]",
-    "groups[1].items[12]",
-    "groups[1].items[14]",
-    "groups[1].items[16]",
-    "groups[4].items[0]",
-    "groups[4].items[1]",
-    "groups[4].items[2]",
-    "groups[4].items[3]",
-    "groups[4].items[4]",
-    "groups[4].items[17]",
-    "groups[4].items[18]",
-    "groups[4].items[19]",
-    "groups[4].items[21]",
-    "groups[4].items[25]"
-   ],
-   "placeholders": 28,
-   "source_layer_sha256": "1292fc052d070e53ea18f1b3b8223752a4da679bb90048d10208540925679f7b"
+   "rows": 13,
+   "rows_with_names": 13,
+   "rows_without_names": [],
+   "placeholders": 43,
+   "source_layer_sha256": "9ecc44ea0a068c9b34df95a3bee3398845d258ceff70e3dc47ba97858bc21fe8"
   },
   {
    "name": "user_checks",
@@ -64,7 +44,7 @@
    "rows_with_names": 6,
    "rows_without_names": [],
    "placeholders": 14,
-   "source_layer_sha256": "5272a8ab927c8157a72259b51bdfeccec50dd50268d05da2c7cc1367cab62d13"
+   "source_layer_sha256": "73a2b5874a0a2863e0ae5508a72a908064e1b2f22a48675210111bee981b04f1"
   },
   {
    "name": "steps",

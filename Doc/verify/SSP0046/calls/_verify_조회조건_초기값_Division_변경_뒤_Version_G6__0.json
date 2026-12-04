@@ -7,9 +7,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 194,
-  "at": "2026-12-02T05:48:16.642Z",
-  "user": "candoism",
+  "dur": 170,
+  "at": "2026-12-03T13:22:14.320Z",
+  "user": "minyonglee1",
   "test": "조회조건 초기값·Division 변경 뒤 Version(G6)"
  },
  {
@@ -20,9 +20,9 @@
   "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
   "status": 200,
   "rows": 0,
-  "dur": 216,
-  "at": "2026-12-02T05:48:16.655Z",
-  "user": "candoism",
+  "dur": 186,
+  "at": "2026-12-03T13:22:14.358Z",
+  "user": "minyonglee1",
   "test": "조회조건 초기값·Division 변경 뒤 Version(G6)"
  }
 ]

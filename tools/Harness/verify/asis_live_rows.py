@@ -209,4 +209,8 @@ def main():
 
 
 if __name__ == '__main__':
+    # 2026-12-03 VMO 20261203042842_SELF: 화면ID 자리에 옵션이 오면 폴더·파일 쓰기 전에 끝냄. --help, -h = 사용법 0 · 모르는 '-' 인자 = 사용법 2(인자 오류)
+    if {'--help', '-h'} & set(sys.argv[1:]): print(__doc__); sys.exit(0)
+    bad = [x for x in sys.argv[1:] if x.startswith('-') and x not in ('--selftest',)]
+    if bad: print(f'[asis_live_rows] 모르는 옵션 {bad}\n{__doc__}'); sys.exit(2)
     sys.exit(main())

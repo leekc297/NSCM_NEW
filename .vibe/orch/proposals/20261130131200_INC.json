@@ -161,8 +161,9 @@
   ],
   "recurSig": {
     "rules": [
-      "R12"
+      "R12|S13|U3|stuckProp"
     ],
+    "note": "개선안 20261202165932_INC: R12 전체 → R12|S13|U3|stuckProp(2026-12-03). 되돌리기 = rules ['R12']",
     "funcs": [
       {
         "file": "orch-usercheck.js",

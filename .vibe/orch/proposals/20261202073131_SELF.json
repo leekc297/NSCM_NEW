@@ -3,7 +3,7 @@
   "at": "2026-12-02T07:31:31+09:00",
   "ms": 1796164291016,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "sheet_data_cond.json 의 div 에 다중 선택 값 쉼표로 이은 코드 이 들어감",
   "title": "sheet_data_cond.json 의 div 에 다중 선택 값(쉼표로 이은 코드)이 들어감",
   "evidence": "SSP0005 실행 출력 'Div 81,40,82,81_UC,81_HM,81_ST,81_HD,81_HG'. 소비처 smoke-extra.ts 784행은 nscm.setDivision(code) 에 한 값을 넘김. 쉼표 값을 넘긴 결과는 미확인. SSP0005 는 이번 측정에서 행이 0 이라 divs 에는 들어가지 않음",
@@ -18,10 +18,86 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T14:14:04+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T14:16:09+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 14:08:37), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1414"
+    },
+    {
+      "at": "2026-12-03T14:16:16+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T14:22:51+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T14:22:51+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 2026-12-03 14:16:31 --selftest 21/21 → 반영 뒤 14:16:52 py_compile COMPILE_OK, --selftest 23/23(NG 0) · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-03T14-16-17_20261202073131SELF_claude_orch.log",
+      "sec": 49,
+      "costUsd": 0.5838381,
+      "files": [
+        "tools/Harness/verify/e2e_suite.py",
+        "tools/Harness/verify/sheet_data_cond.py",
+        "_artifacts/_diagnostics/MT_MIIISIK_20261203/excl_snapshot.py"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261202070650_SELF",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261202073130_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796274817172,
+  "autoFp": "ae690441b0",
+  "applyStartMs": 1796274976843,
+  "aiEndMs": 1796275026656,
+  "verifyJudge": {
+    "at": "2026-12-03T14:17:11+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1414",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796275371551,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/sheet_data_cond.py --selftest 실행. 신규 사례 'Division 순서 · 다중 선택 쉼표 값은 divs·both 에서 뺌', 'Division 순서 · 쉼표 값만 있으면 비움' OK. 합계 23/23"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/sheet_data_cond.py"
+    ],
+    "verify_result": "반영 전 2026-12-03 14:16:31 --selftest 21/21 → 반영 뒤 14:16:52 py_compile COMPILE_OK, --selftest 23/23(NG 0)",
+    "note": "쉼표 값(다중 선택)은 div_order() 에서 divs, both 후보에서 뺌. tried 에는 그대로 남김. 코드별로 나누지 않은 이유는 합친 행 수를 한 Division 의 행 수로 적게 되기 때문임. 범위 밖 sh['tobe'/'asis'].div 에도 쉼표 값이 들어갈 수 있음. 소비처 미확인이라 추가 확인 후보로만 적고 고치지 않음. 전체 시험은 묶음 지시대로 미실행(VMO 게이트가 실행)."
+  },
+  "snap": "prop_20261202073131_SELF"
 }

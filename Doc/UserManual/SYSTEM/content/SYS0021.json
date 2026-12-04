@@ -60,10 +60,20 @@
  ],
  "id": "SYS0021",
  "uiName": "SCP IF Blocking",
- "menuPath": "SYSTEM> 메뉴 미등록> SCP IF Blocking",
+ "menuPath": "SYSTEM> System> SCP IF Blocking",
  "captures": [
   "captures/SYS0021.png"
  ],
- "facts": [],
- "buttons": []
+ "facts": [
+  "Doc/tobefacts/screens/SCM0019/",
+  "Doc/asisfacts/screens/SCM0019/",
+  "Doc/gen/SYS0021/"
+ ],
+ "buttons": [
+  "main:DELETE",
+  "main:EDIT",
+  "main:INSERT",
+  "main:SAVE",
+  "main:SEARCH"
+ ]
 }

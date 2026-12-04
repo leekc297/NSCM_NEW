@@ -131,8 +131,12 @@ def sp_base(name):
 
 
 def asis_of(mid, asis=''):
-    """AS-IS ID — 인자 우선, 없으면 tools/Harness/rules/map_screen.csv(TO-BE→AS-IS), 없으면 같은 ID"""
+    """AS-IS ID — 인자 우선, 없으면 run_verify.asis_of 와 같은 순서(ui_design_split.csv asis_id → map_screen.csv → 같은 ID)
+    2026-12-03 개선안 20261201125323_SELF: split asis_id 를 먼저 봄"""
     if asis: return asis.upper()
+    for r in _rd(os.path.join(ROOT, 'tools', 'Harness', 'rules', 'ui_design_split.csv')):
+        if (r.get('id') or '').strip().upper() == mid.upper() and (r.get('asis_id') or '').strip():
+            return r['asis_id'].strip().upper()
     for r in _rd(os.path.join(ROOT, 'tools', 'Harness', 'rules', 'map_screen.csv')):
         if (r.get('tobe_id') or '').upper() == mid.upper(): return r['asis_id'].upper()
     return mid.upper()

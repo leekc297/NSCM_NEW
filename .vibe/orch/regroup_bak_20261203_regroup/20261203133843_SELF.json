@@ -1,0 +1,29 @@
+{
+  "id": "20261203133843_SELF",
+  "at": "2026-12-03T13:38:43+09:00",
+  "ms": 1796272723260,
+  "source": "self",
+  "status": "pending",
+  "sig": "as is 단계를 뺀 체인을 다시 이어 실행할 때 단계 번호 확인",
+  "title": "AS-IS 단계를 뺀 체인을 다시 이어 실행할 때 단계 번호 확인",
+  "evidence": "chain-runner.js 가 뺀 단계 수만큼 단계 번호가 줄어듦. t_chain_resume.js 는 체인 정의가 바뀌면 다시 이어 실행을 거부함. 같은 프로젝트에서는 매번 같은 단계를 빼므로 일치할 것으로 보이나 시험 없음",
+  "targets": [
+    "tools/VibeManager/test/t_chain_resume.js"
+  ],
+  "before_after": "AS-IS 없음 프로젝트에서 끊긴 체인을 다시 이어 실행하는 시험 추가",
+  "verify": "반영 전 미측정. node tools/VibeManager/test/t_chain_resume.js ALL PASS",
+  "rollback": "시험 추가분 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202111248_SELF_2",
+  "kind": "detector",
+  "autoWaitMs": 1796288491888,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

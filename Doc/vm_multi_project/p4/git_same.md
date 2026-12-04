@@ -69,3 +69,18 @@
 - remote 절, [user] 절 값 반영 전과 같음. nscm-fe, nscm-be, ~/.gitconfig 해시와 수정 시각 반영 전과 같음
 - remotes 기록 23:41:06 이후 수정 0건, project.json 수정 시각 13:42:51
 - 반영 전후 git 설정 값 차이 0
+
+## 다시 판정 재측정
+
+- 2026-12-04 07:44:14 재실행. 결과 %TEMP%\p4_outside\p4_outside_regate.json(개선안 20261204035313_SELF)
+
+| 파일 | 07:44:14 sha256 앞 16자리 | 값 차이 |
+|---|---|---|
+| NSCM .git/config | cadc8d07273019e9 | 0 |
+| nscm-fe .git/config | 84083ff4a1749944 | 0 |
+| nscm-be .git/config | 3892fb9a9a3fba75 | 0 |
+| ~/.gitconfig | 062f801b2fba660b | 0 |
+| vibe/project.json git 항목 | d698f1c69556ae7c | 같음 |
+
+- NSCM, nscm-fe 해시 차이는 gk-last-accessed, gk-last-modified 시각 줄 변경과 겹침. remote 절, [user] 절 값 03:59:07 측정과 같음
+- remotes 기록: NSCM origin/main 2026-12-03 09:53:21(백업 커밋 BACKUP_20261203_095148), nscm-fe common/main 2026-12-03 21:29:12. P4 스크립트 git 쓰기 명령 0

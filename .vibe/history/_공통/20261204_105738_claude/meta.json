@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-04T10:57:38+09:00",
+  "end": "2026-12-04T11:06:15+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "VMO 에 방금도 사용자 확인 나온 정도의 작업은 권장안으로 자동승인 해주세요. \n자동승인의 경우 해서는 안되는 것만 제가 별도로 지정하고, 그게 아니면 자동승인 대상으로 할게요. 지금 현재의 범위에서는 전체 자동승인 대상입니다. ",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-04T10-57-38_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

@@ -140,6 +140,9 @@ const endStopped = (name, runId, by) => { const e = endsOf(runId); chk(`${name}:
     const SIG = { rules: ['R14', 'R11', 'R5|gone'], funcs: ['workbench.js:endRun', 'workbench.js:stopInst', 'workbench.js:abortRunningChains', 'job-runner.js:stop', 'job-runner.js:stopScreen', 'job-runner.js:requeueScreen', 'job-runner.js:dispose'], events: ['user.stop runId 없음 실행 중'] };
     const ns = rs.norm(SIG); chk('서명 정규화: 규칙 3 · 함수 7 · 이벤트 조건 1(runId 없음, 실행 중)', ns && ns.rules.length === 3 && ns.funcs.length === 7 && ns.events.length === 1 && ns.events[0].type === 'user.stop' && ns.events[0].noRunId && ns.events[0].running, JSON.stringify(ns));
     chk('빈 서명 = null', rs.norm({ rules: ['x'], funcs: ['bad'], events: [] }) === null);
+    // 개선안 20261201231418_INC: 읽은 조건만 있는 서명에는 unparsed 없음 · 읽지 못한 글은 unparsed 에 남고 events 에 들지 않음
+    chk('사례 서명 unparsed 없음', ns && !('unparsed' in ns), JSON.stringify(ns));
+    { const nu = rs.norm(Object.assign({}, SIG, { events: SIG.events.concat(['체인 중지 뒤 남은 대기']) })); chk('읽지 못한 조건 글 = unparsed 1건 · events 1개 그대로', nu && nu.events.length === 1 && nu.unparsed && nu.unparsed.length === 1, JSON.stringify(nu)); }
     const ev = readEv(); const per = {}; const all = rs.hits(SIG, { incidents: incs, events: ev, sinceMs: 0 });
     for (const it of all.items) { const scr = it.kind === 'incident' ? ((incs.find(x => x.id === it.id) || {}).screen || '') : it.screen; per[scr] = (per[scr] || 0) + 1; }
     const screens = [...new Set(ev.filter(e => /^TST\d+$/.test(e.screen || '')).map(e => e.screen))].sort();

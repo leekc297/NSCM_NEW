@@ -1,0 +1,47 @@
+{
+  "id": "20261204085337_INC",
+  "at": "2026-12-04T08:53:37+09:00",
+  "ms": 1796342017357,
+  "source": "incident",
+  "status": "pending",
+  "sig": "승인된 저장소 밖 대상 경로를 반영 실행 작업 폴더로 더함",
+  "title": "승인된 저장소 밖 대상 경로를 반영 실행 작업 폴더로 더함",
+  "evidence": "orch-selfcheck.js:948 저장소 밖 경로 = 승인 대상 / orch-agent.js:306 --add-dir = tmpdir + outsideAutoRoots 만 / orch-improve.js:853 runClaude 에 대상 경로 전달 없음 / .vibe/logs/2026-12-04T08-00-22_claude_orch.log:52 permission_denied 'outside the working directories'",
+  "targets": [
+    "tools/VibeManager/orch-agent.js",
+    "tools/VibeManager/orch-improve.js",
+    "tools/VibeManager/test/t_orch_outside_adddir.js"
+  ],
+  "before_after": "전: 승인된 저장소 밖 대상도 반영 세션 작업 폴더 밖이라 Bash rm, Write 가 거부되고 applied false. 후: orch-improve.js:853 이 history 에 사용자 '승인'이 있는 안의 저장소 밖 targets(임시 폴더, outsideAutoRoots 아래 제외)마다 상위 폴더를 opts.addDirs 로 넘김. orch-agent.js:306 이 opts.addDirs 도 --add-dir 로 더함. 승인 없는 안은 종전대로 넘기지 않음",
+  "verify": "1) node tools/VibeManager/test/t_orch_outside_adddir.js: 승인 기록 있는 안의 targets C:/Users/LG/p1_scratch → addDirs 에 C:/Users/LG 포함, 승인 없는 안 → 빈 목록, %TEMP% 아래 → 빈 목록. 2) node tools/VibeManager/test/run_all.js 실패 0. 3) 20261202163134_SELF 재반영 뒤 ls /c/Users/LG/p1_scratch /c/Users/LG/p1_gs_end.txt: 반영 전 2026-12-04 08:52:45 5개, 기대 0개. 4) 반영 로그 1행에 --add-dir C:/Users/LG 있음",
+  "rollback": "두 파일을 백업 태그로 되돌리고 시험 파일 삭제. 되돌리면 저장소 밖 승인 안은 종전처럼 반영 실패",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 원인(반영 세션 작업 폴더 밖)의 반영 실패 2건: 20261202163134_SELF 2026-12-03 11:59:46, 2026-12-04 08:00:52. 2회 모두 사용자 승인 뒤 같은 권한 거부",
+  "incident": "20261204_080409_R12_ALL_2",
+  "screen": "",
+  "history": [],
+  "recurSig": {
+    "rules": [
+      "R12"
+    ],
+    "funcs": [
+      {
+        "file": "orch-agent.js",
+        "fn": "runClaude"
+      },
+      {
+        "file": "orch-improve.js",
+        "fn": "apply"
+      }
+    ],
+    "events": [],
+    "unparsed": [
+      "개선안 반영 실패 note 'outside the working directories'"
+    ]
+  },
+  "kind": "fix",
+  "autoWaitMs": 1796352969906,
+  "batchWait": "B20261202_110738xxxx",
+  "waitNote": "BATCH JOB B20261202_110738xxxx 마무리 뒤 일괄 진행"
+}

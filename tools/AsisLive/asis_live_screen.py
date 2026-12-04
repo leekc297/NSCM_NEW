@@ -172,10 +172,37 @@ RUN_KIND = {   # 단계 → 그 단계가 실행하는 진입 경로·축(진입
     "run": lambda r: "button:" in r["entry"],
     "conds": lambda r: "COND" in r["ax"] or bool(re.search(r"event:[^|]*(CheckedChanged|SelectedIndexChanged|EditValueChanged|ValueChanged|ComboCloseUp)", r["entry"])),
     "cells": lambda r: bool(re.search(r"event:[^|]*(Cell\w*Click|CellDoubleClick|DoubleClick|ButtonClicked|ComboSelChange|_Click)", r["entry"])),
-    "input": lambda r: "SHEET" in r["ax"] or bool(re.search(r"event:[^|]*(EditMode\w*|LeaveCell|EnterCell|TextChanged|_Change\b|SelectionChanged|Validat\w*)", r["entry"])),
-    "event": lambda r: bool(re.search(r"event:[^|]*(Key(Down|Press|Up)|Scroll|ClipboardPasted|Paste)", r["entry"])),
+    "input": None,   # 2026-12-03 VMO 20261201103044_SELF: input·event 는 정규식 대신 그 단계 도구의 targets() 분기 ID 기준(stage_targets)
+    "event": None,   #   종전 정규식은 Changed·CellChanged·.Change 를 못 봐 4화면 동적 대상 62개가 목록 밖이었음(12-01 10:28 측정)
     "values": lambda r: bool(r["ax"] & {"DIVISION", "AUTH", "COND"}),
 }
+
+
+def stage_targets(mid):
+    """{"input": set, "event": set} = asis_live_scen_input.targets(시트 전환 + 셀 값 입력), asis_live_scen_event.targets(스크롤·키·붙여넣기)의 분기 ID.
+       읽기 실패한 단계는 None(그 단계는 --only 없이 종전대로 실행)"""
+    if HERE not in sys.path: sys.path.insert(0, HERE)
+    res = {"input": None, "event": None}
+    try:
+        import asis_live_scen_input as SI
+        t = SI.targets(mid); res["input"] = {x["id"] for x in t["input"]} | {i for l in t["tab"].values() for i in l}
+    except Exception as ex:
+        print("[판정 단위] %s input 대상 읽기 실패(%s) — 그 단계는 목록 없이 실행" % (mid, str(ex)[:120]), flush=True)
+    try:
+        import asis_live_scen_event as SE
+        t = SE.targets(mid); res["event"] = {x["id"] for k in ("scroll", "key", "paste") for l in t[k].values() for x in l}
+    except Exception as ex:
+        print("[판정 단위] %s event 대상 읽기 실패(%s) — 그 단계는 목록 없이 실행" % (mid, str(ex)[:120]), flush=True)
+    return res
+
+
+def stage_lists(mid, dyn):
+    """동적 분기 dyn([{id, entry, ax}]) → ({단계: [분기 ID] | None}, stage_targets 결과). 파일에 쓰지 않음(plan 시험이 부름)"""
+    tg = stage_targets(mid); res = {}
+    for k, fn in RUN_KIND.items():
+        if fn is None: res[k] = None if tg.get(k) is None else [x["id"] for x in dyn if x["id"] in tg[k]]
+        else: res[k] = [x["id"] for x in dyn if fn(x)]
+    return res, tg
 
 
 def unit_of(r):
@@ -203,14 +230,30 @@ def classify(mid):
     d = P("Doc", "asislive", mid)
     with open(os.path.join(d, "scen_units.csv"), "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(out[0].keys())); w.writeheader(); w.writerows(out)
-    res = {}
-    for k, fn in RUN_KIND.items():
-        ids = [x["id"] for x in dyn if fn(x)]; rel = "/".join(("Doc", "asislive", mid, "scen_only_%s.txt" % k))
-        with open(P(*rel.split("/")), "w", encoding="utf-8") as f: f.write("\n".join(ids))
-        res[k] = (len(ids), rel)
+    res = {}; lists, tg = stage_lists(mid, dyn)
+    for k, ids in lists.items():
+        rel = "/".join(("Doc", "asislive", mid, "scen_only_%s.txt" % k))
+        with open(P(*rel.split("/")), "w", encoding="utf-8") as f: f.write("\n".join(ids or []))
+        # (동적 건수 | None = 대상 읽기 실패, 목록 파일, 그 단계 도구 대상 수 | None)
+        res[k] = (None if ids is None else len(ids), rel, None if tg.get(k) is None else len(tg[k]))
     c = {u: sum(1 for x in out if x["unit"] == u) for u in ("정적", "정적 우선", "동적")}
-    print("[판정 단위] %s 분기 %d · 정적 %d · 정적 우선 %d · 동적 %d · 단계별 동적 %s" % (mid, len(out), c["정적"], c["정적 우선"], c["동적"], " ".join("%s %d" % (k, v[0]) for k, v in res.items())), flush=True)
+    print("[판정 단위] %s 분기 %d · 정적 %d · 정적 우선 %d · 동적 %d · 단계별 동적 %s" % (mid, len(out), c["정적"], c["정적 우선"], c["동적"], " ".join("%s %s" % (k, "미확인" if v[0] is None else v[0]) for k, v in res.items())), flush=True)
     return res
+
+
+def recheck_stage(mid, kind, rel):
+    """input·event 단계 실행 직전 확인: scen_units.csv 의 동적 분기 ∩ 그 단계 도구 targets() → 목록 파일 다시 씀. 반환 (동적 건수 | None, 대상 수 | None)"""
+    import csv
+    try:
+        with open(P("Doc", "asislive", mid, "scen_units.csv"), encoding="utf-8-sig", newline="") as f:
+            dyn = [{"id": r.get("scenario_id") or "", "entry": r.get("entry") or "", "ax": set((r.get("axes") or "").split("+"))} for r in csv.DictReader(f) if r.get("unit") == "동적"]
+    except OSError:
+        return None, None
+    tg = stage_targets(mid).get(kind)
+    if tg is None: return None, None
+    ids = [x["id"] for x in dyn if x["id"] in tg]
+    with open(P(*rel.split("/")), "w", encoding="utf-8") as f: f.write("\n".join(ids))
+    return len(ids), len(tg)
 
 
 def mark_cov(mid):
@@ -313,10 +356,13 @@ def main():
             def dstep(kind, name, args, timeout=2400):
                 """동적 분기만 런처로 실행 — 그 단계의 동적 분기가 0건이면 런처를 띄우지 않는다(분류 못 했으면 종전대로 실행)"""
                 if units is None: return step(st, name, args, timeout)
-                n, rel = units[kind]
+                n, rel, tot = units[kind]
+                if RUN_KIND.get(kind) is None: n, tot = recheck_stage(mid, kind, rel)   # input·event: 실행 직전 갱신된 분기 실행 현황 기준으로 다시 확인
+                if n is None: return step(st, name + " · 대상 목록 미확인", args, timeout)
                 if not n:
-                    st.append({"step": name, "rc": None, "sec": 0, "note": "동적 분기 0건 — 정적 판정(Doc/asislive/%s/scen_units.csv) · 런처 실행 안 함" % mid})
-                    print("\n[실측 %d] %s — 동적 분기 0건, 정적 판정 · 런처 실행 안 함" % (len(st), name), flush=True); return None
+                    why = "동적 분기 0건" if tot is None else "그 단계 도구 대상 %d개 중 동적 0건" % tot
+                    st.append({"step": name, "rc": None, "sec": 0, "note": "%s — 정적 판정(Doc/asislive/%s/scen_units.csv) · 런처 실행 안 함" % (why, mid)})
+                    print("\n[실측 %d] %s — %s, 정적 판정 · 런처 실행 안 함" % (len(st), name, why), flush=True); return None
                 return step(st, "%s · 동적 분기 %d건" % (name, n), args + ["--only=" + rel], timeout)
             dstep("run", "버튼 분기 실행(팝업·메시지·Excel 기록 후 닫기)", [T("asis_live_scen_run.py"), mid])
             # "수정모드가 아니므로 …" 메시지를 낸 버튼은 수정 모드에서 다시 눌러야 그 분기가 실행된다(없으면 런처를 띄우지 않고 끝난다 · 닫을 때 저장하지 않음)

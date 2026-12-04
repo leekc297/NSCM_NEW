@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-04T10:20:56+09:00",
+  "end": "2026-12-04T10:38:22+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "3. 추천 프롬프트의 뜻은 추천 프롬프트를 추천해서 넣어달라는 이야기 입니다. 추천해 주세요 가 아닌 추천받은 프롬프트을 제안해달라는 의미 입니다. \n5. 사람 승인 필요 시 투명 팝업으로 띄워주고 바로 선택 받을 수 있도록 해주세요.  그리고 승인이 필요한 개선안이 지금까지 제가 볼때는 제가 승인한 항목중에는 없었습니다. 자동승인의 폭을 지금보다 훨씬 더 커게 가져가도록 해주세요. 제가 일주일동안 볼 수 없는 환경이라도 알아서 돌아가도록 하고 싶습니다. 지금은 사용자 승인이 너무 많습니다. ",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-04T10-20-56_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

@@ -1,0 +1,41 @@
+[
+ {
+  "menu": "SSP0046",
+  "sheet": "titleSet",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/titleSet/SEARCH/call-proc",
+  "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
+  "status": 200,
+  "rows": 0,
+  "dur": 154,
+  "at": "2026-12-03T13:39:16.559Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup TITLESET SSP0046 #2 SSP0046_TitleSetForm_Popup BTN:btnMeasure"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "titleSet",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/titleSet/SEARCH/call-proc",
+  "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"\"}",
+  "status": 200,
+  "rows": 0,
+  "dur": 191,
+  "at": "2026-12-03T13:39:16.593Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup TITLESET SSP0046 #2 SSP0046_TitleSetForm_Popup BTN:btnMeasure"
+ },
+ {
+  "menu": "SSP0046",
+  "sheet": "titleSet",
+  "btn": "SEARCH",
+  "url": "http://127.0.0.1:5173/api/SSP0046/titleSet/SEARCH/call-proc",
+  "postData": "{\"programId\":\"SSP0046\",\"sheetName\":\"Pack Biz\",\"columnType\":\"C\",\"divisionId\":\"82\"}",
+  "status": 200,
+  "rows": 16,
+  "dur": 86,
+  "at": "2026-12-03T13:39:28.273Z",
+  "user": "minyonglee1",
+  "test": "@eg-popup TITLESET SSP0046 #2 SSP0046_TitleSetForm_Popup BTN:btnMeasure"
+ }
+]

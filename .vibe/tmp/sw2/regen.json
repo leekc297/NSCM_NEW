@@ -1,0 +1,31 @@
+{
+ "at": "2026-12-04 00:09:48",
+ "screens": 52,
+ "snapshot": ".vibe/orch/selfcheck/lockfacts_snap/20261204_000821",
+ "fail": [],
+ "changed_cells": 4,
+ "changed_by_screen": {
+  "DMF0045": 2,
+  "SSP0046": 2
+ },
+ "transitions": {
+  "COND/COND → COND/COND": 4
+ },
+ "row_diff": [],
+ "examples": [
+  "DMF0045 Cell Biz.<DYNAMIC:LOOP>: RULES:[{\"g\": \"RAW(fps.ActiveSheet.Columns.Get(fps.ActiveSheet.GetColumnFromTag(null, CAppSetting.Str → RULES:[{\"g\": \"COL(SHIP_FROZEN)!=0 && RAW(루프 칸 범위 근사)\", \"lock\": \"Y\", \"ref\": \"EditButton:539\"}, {\"g\": ",
+  "DMF0045 Pack Biz.<DYNAMIC:LOOP>: RULES:[{\"g\": \"RAW(fps.ActiveSheet.Columns.Get(fps.ActiveSheet.GetColumnFromTag(null, CAppSetting.Str → RULES:[{\"g\": \"COL(SHIP_FROZEN)!=0 && RAW(루프 칸 범위 근사)\", \"lock\": \"Y\", \"ref\": \"EditButton:539\"}, {\"g\": ",
+  "SSP0046 Cell Biz.<DYNAMIC:LOOP>: RULES:[{\"g\": \"RAW(fps.ActiveSheet.Columns.Get(fps.ActiveSheet.GetColumnFromTag(null, CAppSetting.Str → RULES:[{\"g\": \"COL(SHIP_FROZEN)!=0 && RAW(루프 칸 범위 근사)\", \"lock\": \"Y\", \"ref\": \"EditButton:557\"}, {\"g\": ",
+  "SSP0046 Pack Biz.<DYNAMIC:LOOP>: RULES:[{\"g\": \"RAW(fps.ActiveSheet.Columns.Get(fps.ActiveSheet.GetColumnFromTag(null, CAppSetting.Str → RULES:[{\"g\": \"COL(SHIP_FROZEN)!=0 && RAW(루프 칸 범위 근사)\", \"lock\": \"Y\", \"ref\": \"EditButton:557\"}, {\"g\": "
+ ],
+ "unknown_before": 46,
+ "raw_rules_before": 208,
+ "raw_atoms_before": 854,
+ "loop_approx_before": 53,
+ "unresolved_before": 0,
+ "unknown_after": 46,
+ "raw_rules_after": 206,
+ "raw_atoms_after": 852,
+ "loop_approx_after": 53,
+ "unresolved_after": 0
+}

@@ -458,6 +458,67 @@ def resolve(cfg=None, workspace_folders=None, extension_path=None, doc_paths=Non
     return out
 
 
+# ── 팩 목록(개선안 20261204080747_SELF_2, vibe-ctx.js packList 와 같은 키·값) ──
+def _axis_dir(a):
+    return re.sub(r'[A-Z]', lambda m: '-' + m.group(0).lower(), str(a))
+
+
+def packs_dir_of(ctx):
+    """<도구 폴더>/packs. legacy-in-repo = <root>/tools, 그 밖 = project.json paths.tools"""
+    root = (ctx or {}).get('root') or ''
+    pj = (ctx or {}).get('project') or {}
+    if (pj.get('layout') or LEGACY_LAYOUT) == LEGACY_LAYOUT:
+        return _join(root, 'tools', 'packs')
+    paths = pj.get('paths') if isinstance(pj.get('paths'), dict) else {}
+    t = paths.get('tools') or 'tools'
+    return _join(t if _is_abs(t) else _join(root, t), 'packs')
+
+
+def _str_list(v):
+    return [x for x in v if isinstance(x, str)] if isinstance(v, list) else []
+
+
+def pack_list(ctx, packs_dir=None):
+    """project.json packs 축마다 pack.json 요약 목록. 키 = axis, dir, name, file, missing, error, label, provides, skills, members"""
+    base = packs_dir or packs_dir_of(ctx)
+    pj = (ctx or {}).get('project') or {}
+    packs = pj.get('packs') if isinstance(pj.get('packs'), dict) else {}
+    out = []
+    for axis, v in packs.items():
+        want = v if isinstance(v, str) else (v.get('name') if isinstance(v, dict) and isinstance(v.get('name'), str) else '')
+        d = _axis_dir(axis)
+        file = _join(base, d, want, 'pack.json')
+        rec = {'axis': axis, 'dir': d, 'name': want, 'file': file, 'missing': False, 'error': '', 'label': '',
+               'provides': [], 'skills': {'required': [], 'recommended': []}, 'members': 0}
+        if not want or not os.path.isfile(file):
+            rec['missing'] = True
+            out.append(rec)
+            continue
+        try:
+            data = _read_json(file)
+        except (OSError, ValueError):
+            rec['error'] = '구문 오류'
+            out.append(rec)
+            continue
+        if not isinstance(data, dict):
+            rec['error'] = '형식 오류'
+            out.append(rec)
+            continue
+        nm = data.get('name') if isinstance(data.get('name'), str) and data.get('name') else None
+        pk = data.get('pack') if isinstance(data.get('pack'), str) and data.get('pack') else None
+        rec['name'] = nm or pk or want
+        rec['label'] = data['label'] if isinstance(data.get('label'), str) else ''
+        rec['provides'] = _str_list(data.get('provides'))
+        sk = data.get('skills')
+        if isinstance(sk, list):
+            rec['skills'] = {'required': _str_list(sk), 'recommended': []}
+        elif isinstance(sk, dict):
+            rec['skills'] = {'required': _str_list(sk.get('required')), 'recommended': _str_list(sk.get('recommended'))}
+        rec['members'] = len(data['members']) if isinstance(data.get('members'), list) else 0
+        out.append(rec)
+    return out
+
+
 # ── 경량 진입 함수(VS Code 설정 안 읽음, 한 프로세스 안 기억) ──
 _LITE = {}
 
@@ -714,6 +775,30 @@ def _selftest():
         p1 = _lite_pick()
         check('경량 한 프로세스 기억', p1 is _lite_pick())
         _lite_reset()
+        # 팩 목록: NSCM 저장소 7축 = pack.json 있음
+        pl = pack_list(resolve(env={}, cwd=REPO))
+        miss = [p['axis'] for p in pl if p['missing'] or p['error']]
+        check('팩 목록 NSCM 7축 없음 0', len(pl) == 7 and not miss, (len(pl), miss))
+        check('팩 목록 NSCM provides 7축 값 있음', all(p['provides'] for p in pl), [p['axis'] for p in pl if not p['provides']])
+        check('팩 목록 NSCM 축 폴더 kebab', any(p['axis'] == 'asisLang' and p['dir'] == 'asis-lang' for p in pl))
+        # 팩 목록: 없음, 구문 오류, 형식 오류, skills 배열, members 수, 다른 layout 도구 폴더
+        mk('P/vibe/project.json', {'id': 'PP', 'layout': 'tools-outside', 'paths': {'tools': 'tl'},
+                                   'packs': {'tobeFe': 'x1', 'asisDb': 'x2', 'tobeDb': 'x3', 'devMode': 'x4', 'tobeBe': 'nope'}})
+        mk('P/tl/packs/tobe-fe/x1/pack.json', {'name': 'x1n', 'provides': ['a', 1, 'b'], 'skills': {'required': ['s1'], 'recommended': ['s2']}, 'members': [{}, {}]})
+        mk('P/tl/packs/asis-db/x2/pack.json', {'pack': 'x2p', 'skills': ['s3'], 'label': 'L2'})
+        mk('P/tl/packs/tobe-db/x3/pack.json', text='{ "name": ')
+        mk('P/tl/packs/dev-mode/x4/pack.json', text='[1]')
+        pp = pack_list(resolve(cfg=empty_cfg, env={}, cwd=os.path.join(tmp, 'P'), **kw))
+        by = dict((p['axis'], p) for p in pp)
+        check('팩 목록 다른 layout 도구 폴더', by['tobeFe']['file'] == _join(norm_drive(_resolve(os.path.join(tmp, 'P'))), 'tl', 'packs', 'tobe-fe', 'x1', 'pack.json'), by['tobeFe']['file'])
+        check('팩 목록 name, provides, skills, members', by['tobeFe']['name'] == 'x1n' and by['tobeFe']['provides'] == ['a', 'b']
+              and by['tobeFe']['skills'] == {'required': ['s1'], 'recommended': ['s2']} and by['tobeFe']['members'] == 2, by['tobeFe'])
+        check('팩 목록 pack 키 이름, skills 배열', by['asisDb']['name'] == 'x2p' and by['asisDb']['skills'] == {'required': ['s3'], 'recommended': []}
+              and by['asisDb']['label'] == 'L2' and by['asisDb']['members'] == 0, by['asisDb'])
+        check('팩 목록 구문 오류, 형식 오류', by['tobeDb']['error'] == '구문 오류' and by['devMode']['error'] == '형식 오류'
+              and not by['tobeDb']['missing'], (by['tobeDb']['error'], by['devMode']['error']))
+        check('팩 목록 없음 표시', by['tobeBe']['missing'] and by['tobeBe']['name'] == 'nope' and [p['axis'] for p in pp] == ['tobeFe', 'asisDb', 'tobeDb', 'devMode', 'tobeBe'])
+        check('팩 목록 packs 없음 = 빈 목록', pack_list(resolve(cfg=empty_cfg, env={}, cwd=c, **kw)) == [])
     except Exception as e:  # 시험 자체 오류는 FAIL 1건으로
         check('시험 실행 오류', False, repr(e))
     finally:

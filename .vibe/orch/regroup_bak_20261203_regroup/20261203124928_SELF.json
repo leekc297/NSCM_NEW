@@ -1,0 +1,29 @@
+{
+  "id": "20261203124928_SELF",
+  "at": "2026-12-03T12:49:28+09:00",
+  "ms": 1796269768675,
+  "source": "self",
+  "status": "pending",
+  "sig": "개선안 verify 문구의 verify_query 자체 시험 명령 형식 정정",
+  "title": "개선안 verify 문구의 verify_query 자체 시험 명령 형식 정정",
+  "evidence": "verify_query.py 사용법 마지막 줄 'python -u verify_query.py selftest'. '--selftest' 로 실행하면 사용법 출력 후 rc 2(12:41 실측)",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js 또는 개선안 생성 문구(어느 쪽이 '--selftest' 를 적는지 미확인)"
+  ],
+  "before_after": "전: verify 문구에 'verify_query.py --selftest'(rc 2, 시험 안 돎). 후: 'verify_query.py selftest'",
+  "verify": "python tools/Analysis/verify_query/verify_query.py selftest → 지금 ALL PASS. 문구를 만드는 위치는 반영 전 미측정",
+  "rollback": "문구를 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202071254_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1796288491888,
+  "batchWait": "B20261203_045209",
+  "waitNote": "BATCH JOB B20261203_045209 마무리 뒤 일괄 진행"
+}

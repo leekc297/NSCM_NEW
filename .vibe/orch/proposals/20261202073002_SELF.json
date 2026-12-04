@@ -3,7 +3,7 @@
   "at": "2026-12-02T07:30:02+09:00",
   "ms": 1796164202354,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "n화면 적용 전후 비교 집계를 timing_report.py 에 추가",
   "title": "4화면 적용 전후 비교 집계를 timing_report.py 에 추가",
   "evidence": "이번 집계 스크립트는 C:/Users/LG/AppData/Local/Temp/ckspeed_gen.py 에만 있음",
@@ -18,10 +18,105 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T13:51:31+09:00",
+      "by": "claude-code a02a1add",
+      "what": "반영 전 점검 중 13:21:42 창 다시 로드로 끊김(13:20 병렬 묶음). 시도로 세지 않고 다시 대기"
+    },
+    {
+      "at": "2026-12-03T13:57:38+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T14:01:34+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4436, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1357"
+    },
+    {
+      "at": "2026-12-03T14:01:38+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T14:10:24+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T14:10:24+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전: --compare 옵션 없음. 두 run_at 비교는 미측정이고, 기존 집계는 실행 1회 결과만 출력. 반영 뒤 2026-12-03 14:03:18: python -m py_compile 통과(COMPILE_OK). --compare 출력이 문서 2절, 3절 측정 구간, 4절 측정 구간 값과 4화면 일치. 없는 run_at 은 '_timing.csv 에 run_at … 기록 없음' 안내. 기존 단일 집계 timing_report.py SCP0028 정상 종료(SINGLE_OK) · 변경 17개 파일 · 대상 목록 밖 변경 12개: Doc/verify/SSP0005/sheet_data_cond.json, Doc/verify/SSP0005/sheet_data_cond.md, tools/VibeManager/orch-state.js, .tmp_mt/excl_after.json, .tmp_mt/excl_after_k4.json, .tmp_mt/excl_before.json",
+      "log": ".vibe\\logs\\2026-12-03T14-01-39_20261202073002SELF_claude_orch.log",
+      "sec": 119,
+      "costUsd": 1.0033588,
+      "files": [
+        "Doc/verify/SSP0005/sheet_data_cond.json",
+        "Doc/verify/SSP0005/sheet_data_cond.md",
+        "tools/Harness/verify/make_test_report.py",
+        "tools/Harness/verify/mapping_trace.py",
+        "tools/Harness/verify/prereq.py",
+        "tools/Harness/verify/sheet_data_cond.py",
+        "tools/Harness/verify/timing_report.py",
+        "tools/VibeManager/orch-state.js",
+        ".tmp_mt/excl_after.json",
+        ".tmp_mt/excl_after_k4.json",
+        ".tmp_mt/excl_before.json",
+        ".tmp_mt/self_after.txt",
+        ".tmp_mt/self_before.txt",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v1.xlsx.style.csv",
+        "Doc/_doc_style/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v2.xlsx.style.csv",
+        "Doc/테스트결과서/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v2.xlsx",
+        "Doc/테스트결과서/old/SCP0096_ShipmentWorkingDayOsp_테스트결과서_v1.xlsx"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261202070657_SELF",
   "kind": "fix",
-  "waitNote": ""
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796273822170,
+  "autoFp": "e077e84771",
+  "applyStartMs": 1796274098974,
+  "aiEndMs": 1796274218404,
+  "verifyJudge": {
+    "at": "2026-12-03T14:03:43+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1357",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796274624721,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/timing_report.py SCP0028,SSP0005,SSP0014 --compare \"2026-12-01 20:09:04\" \"2026-12-01 20:09:04\" 과 SCP0005 --compare \"2026-11-30 22:07:40\" latest 실행. 문서 Doc/verify/_REPORT_checklist_speed_20261202.md 2절 단계(예 SCP0028 diff 1734.5, 측정(전체) 5795.5), 3절 측정 구간(예 SSP0005 e2e 읽기 작업자 80건, 실패 15, 16020.5초, 조회 430회), 4절 측정 구간 waitWhy(예 SSP0005 rows 577건 20417.2, 빠진 건수 15) 4화면 일치. 1차 실행 때 2곳 소수 첫째 자리 차이(SSP0014 eg 읽기 811.9 대 812.0, SCP0005 화면 열기 152.0 대 152.1)는 ms 합 뒤 1회 나눔으로 고친 뒤 812.0, 152.1 로 일치"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/timing_report.py"
+    ],
+    "verify_result": "반영 전: --compare 옵션 없음. 두 run_at 비교는 미측정이고, 기존 집계는 실행 1회 결과만 출력. 반영 뒤 2026-12-03 14:03:18: python -m py_compile 통과(COMPILE_OK). --compare 출력이 문서 2절, 3절 측정 구간, 4절 측정 구간 값과 4화면 일치. 없는 run_at 은 '_timing.csv 에 run_at … 기록 없음' 안내. 기존 단일 집계 timing_report.py SCP0028 정상 종료(SINGLE_OK)",
+    "note": "추가 함수 cmp_group, cmp_run, compare_part 와 main 의 --compare 인자 처리, docstring 사용 예 1줄. 되돌리기는 이 함수들과 --compare 분기 제거. 비교 범위는 측정 구간이고, 문서 3절, 4절의 '측정 뒤' 구간은 끝 시각이 없어 이후 실행이 섞이므로 넣지 않음. 전체 시험(run_all.js, engine_selfcheck.py)은 지시대로 실행 안 함(묶음 끝 VMO 게이트가 1회 실행). 걸린 시간 14:01:49~14:03:18(1분 29초), 오래 걸린 단계 = 반올림 차이 원인 확인 뒤 재대조"
+  },
+  "snap": "prop_20261202073002_SELF"
 }

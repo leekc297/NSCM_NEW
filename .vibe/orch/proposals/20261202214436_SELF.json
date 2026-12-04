@@ -3,7 +3,7 @@
   "at": "2026-12-02T21:44:36+09:00",
   "ms": 1796215476855,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "inherit_format.md n절 project n행 n행 차이 출처 기재",
   "title": "inherit_format.md 7절 PROJECT 240행 1행 차이 출처 기재",
   "evidence": "asset_class.csv 560줄 part 3 HR045 = 파일 단위 분류 행, 원문 rule_id 에 없음",
@@ -18,10 +18,84 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T12:22:43+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T12:22:55+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:22:03), 정의 정합 통과 · 백업 태그 20261203_self1222"
+    },
+    {
+      "at": "2026-12-03T12:23:00+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T12:25:21+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T12:25:21+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. Grep 문구 확인(2026-12-03): 반영 전 '늘어난 1행의 출처는 미확인' 1건 → 반영 뒤 '늘어난 1행은 part 3 HR045 파일 단위 행(p0/asset_class.csv 560줄). 행 분류는 part 2 357행(PROJECT 239)만 씀' 1건, 옛 문구 0건 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-03T12-23-02_20261202214436SELF_claude_orch.log",
+      "sec": 30,
+      "costUsd": 0.45862499999999995,
+      "files": [
+        "Doc/vm_multi_project/p3/inherit_format.md"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261202204457_SELF_2",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261202212524_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796268160499,
+  "autoFp": "f2ac4d0565",
+  "applyStartMs": 1796268180028,
+  "aiEndMs": 1796268211868,
+  "verifyJudge": {
+    "at": "2026-12-03T12:23:36+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 184/184개 파일 통과(PASS 4353, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261203_self1222",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796268321635,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "Grep '출처는 미확인|part 3 HR045 파일 단위 행' on inherit_format.md: 반영 전 108줄 '늘어난 1행의 출처는 미확인' 1건 → 반영 뒤 옛 문구 0건, 새 문구 108줄 1건. 근거 p0/asset_class.csv 560줄 part 3 HR045 PROJECT 행 확인"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p3/inherit_format.md"
+    ],
+    "verify_result": "Grep 문구 확인(2026-12-03): 반영 전 '늘어난 1행의 출처는 미확인' 1건 → 반영 뒤 '늘어난 1행은 part 3 HR045 파일 단위 행(p0/asset_class.csv 560줄). 행 분류는 part 2 357행(PROJECT 239)만 씀' 1건, 옛 문구 0건",
+    "note": "108줄 한 곳만 Edit. 개선안의 asset_class.csv 경로는 Doc/vm_multi_project/p0/asset_class.csv 임. manifest.json 은 읽지도 고치지도 않음. 시각 date 미실행(Bash 차단)"
+  },
+  "snap": "prop_20261202214436_SELF"
 }

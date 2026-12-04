@@ -1,0 +1,127 @@
+{
+  "id": "20261204080744_SELF",
+  "at": "2026-12-04T08:07:44+09:00",
+  "ms": 1796339264477,
+  "source": "self",
+  "status": "applied",
+  "sig": "wijmo flexgrid 팩 pack.json 계약 감쌈 tobeprobe selftest",
+  "title": "wijmo-flexgrid 팩: pack.json, 계약 감쌈(tobeProbe), selftest",
+  "evidence": "tools/E2E/lib .bak 뺀 110파일(selftest 49). Wijmo 낱말 코드 25파일(E2E 15, Harness 5, TobeFacts 2, .claude/hooks 2)",
+  "targets": [
+    "tools/packs/tobe-grid/wijmo-flexgrid/pack.json (신규)",
+    "tools/packs/tobe-grid/wijmo-flexgrid/contract.js (신규)",
+    "tools/packs/tobe-grid/wijmo-flexgrid/selftest.js (신규)"
+  ],
+  "before_after": "전: 프로브 함수가 E2E lib 파일에 흩어짐. 후: contract.js 가 grid, cond, button, popup 이름에 기존 lib 함수 경로를 대응시킴. lib 파일은 고치지 않음(CheckList 가 읽음). selftest = 대응한 함수가 lib 에 있는지 정적 확인. 브라우저 실행 없음",
+  "verify": "node tools/packs/tobe-grid/wijmo-flexgrid/selftest.js 반영 전 파일 없음 → 반영 뒤 대응 함수 없음 0",
+  "rollback": "tools/packs/tobe-grid/wijmo-flexgrid 폴더 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T09:51:24+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T09:51:43+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 77개 파일 통과, 시험 209/209개 파일 통과(PASS 5030, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 09:48:04), 정의 정합 통과 · 백업 태그 20261204_self0951"
+    },
+    {
+      "at": "2026-12-04T09:51:48+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T09:54:17+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-04T09:54:17+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-04 09:52:27 반영 전: node selftest.js → Error: Cannot find module ...wijmo-flexgrid\\selftest.js. 2026-12-04 09:53:37 반영 뒤: node --check contract.js, selftest.js 통과 / node selftest.js → '대응 22건, 있음 22' '계약 어긋남 0' '대응 함수 없음 0' 종료 코드 0. 검출 확인: grid.rows 함수 이름을 zzzNone 으로 바꿔 실행 → '없음 grid.rows → to · 변경 17개 파일 · 대상 목록 밖 변경 7개: Doc/verify/_llm_usage.csv, tools/Harness/gate_baseline.tsv, tools/VibeManager/CHANGELOG.md, Doc/verify/_PROMPT_CATALOG/llm_usage.csv, tools/packs/tobe-be/springboot35-mybatis/contract.js, tools/packs/tobe-be/springboot35-mybatis/pack.json",
+      "log": ".vibe\\logs\\2026-12-04T09-51-48_20261204080744SELF_claude_orch.log",
+      "sec": 143,
+      "costUsd": 1.0535772,
+      "files": [
+        "Doc/verify/_llm_usage.csv",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/verify/_PROMPT_CATALOG/llm_usage.csv",
+        "tools/packs/dev-mode/db-first/contract.js",
+        "tools/packs/dev-mode/db-first/contract.py",
+        "tools/packs/dev-mode/db-first/pack.json",
+        "tools/packs/dev-mode/db-first/selftest.js",
+        "tools/packs/tobe-be/springboot35-mybatis/contract.js",
+        "tools/packs/tobe-be/springboot35-mybatis/pack.json",
+        "tools/packs/tobe-be/springboot35-mybatis/selftest.js",
+        "tools/packs/tobe-db/oracle19c/contract.py",
+        "tools/packs/tobe-db/oracle19c/pack.json",
+        "tools/packs/tobe-db/oracle19c/selftest.py",
+        "tools/packs/tobe-grid/wijmo-flexgrid/contract.js",
+        "tools/packs/tobe-grid/wijmo-flexgrid/pack.json",
+        "tools/packs/tobe-grid/wijmo-flexgrid/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-04T10:03:02+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 77개 파일 통과, 시험 210/210개 파일 통과(PASS 5046, FAIL 0), 정의 정합 통과, 점검 도중 VM 파일 변경으로 2회 다시 잼"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796345479887,
+  "autoFp": "658067be54",
+  "applyStartMs": 1796345508007,
+  "aiEndMs": 1796345652365,
+  "verifyJudge": {
+    "at": "2026-12-04T09:54:16+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261204_self0951",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796345656969,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/packs/tobe-grid/wijmo-flexgrid/selftest.js. 반영 전 09:52 MODULE_NOT_FOUND(파일 없음) → 반영 뒤 09:53 '대응 22건, 있음 22' '계약 어긋남 0' '대응 함수 없음 0' 종료 코드 0"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/tobe-grid/wijmo-flexgrid/pack.json",
+      "tools/packs/tobe-grid/wijmo-flexgrid/contract.js",
+      "tools/packs/tobe-grid/wijmo-flexgrid/selftest.js"
+    ],
+    "verify_result": "2026-12-04 09:52:27 반영 전: node selftest.js → Error: Cannot find module ...wijmo-flexgrid\\selftest.js. 2026-12-04 09:53:37 반영 뒤: node --check contract.js, selftest.js 통과 / node selftest.js → '대응 22건, 있음 22' '계약 어긋남 0' '대응 함수 없음 0' 종료 코드 0. 검출 확인: grid.rows 함수 이름을 zzzNone 으로 바꿔 실행 → '없음 grid.rows → tools/E2E/lib/probe.ts zzzNone (member)' '대응 함수 없음 1' 종료 코드 1",
+    "note": "lib 파일(tools/E2E/lib) 수정 없음. 계약 함수 grid(rows, cell, setCell, select), cond(get, set, options), button(exists, enabled, click, list), popup(open, rows, pick, close) 동작 15개를 probe.ts, nscm.ts, popupprobe.ts, sheetid.ts 의 함수 22건에 대응. 같은 묶음 다른 팩 파일은 읽지 않음. 전체 시험 run_all.js 는 지시대로 실행 안 함(묶음 끝 VMO 게이트). 추가 확인 후보: cond.set 이 applyUserConds(사용자 조건 전체 입력)에 대응함. 조건 이름 1개를 받는 입력 함수는 lib 에 없음(nscm.ts 메서드 이름 검색 기준). 걸린 시간 09:52:27 → 09:54 약 2분, 오래 걸린 단계 = lib 함수 위치 확인(Grep 5회)"
+  },
+  "snap": "prop_20261204080744_SELF",
+  "earlyClosed": "2026-12-04T09:54:17+09:00"
+}

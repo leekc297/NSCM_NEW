@@ -1,0 +1,29 @@
+{
+  "id": "20261203194149_SELF",
+  "at": "2026-12-03T19:41:49+09:00",
+  "ms": 1796294509963,
+  "source": "self",
+  "status": "pending",
+  "sig": "합본 asset_class.csv hrn 행 pack evidence confirm 을 부분표와 맞춤",
+  "title": "합본 asset_class.csv HR045 행 pack, evidence, confirm 을 부분표와 맞춤",
+  "evidence": "19:41:04 대조에서 HR045 만 pack(부분표 farpoint 없음), evidence, confirm(부분표 N, 합본 Y) 3칸이 다름. 같은 묶음의 부분표 HR045 보완 안이 끝난 뒤 확인해야 함",
+  "targets": [
+    "Doc/vm_multi_project/p0/asset_class.csv"
+  ],
+  "before_after": "HR045 3칸 차이 → 0",
+  "verify": "HR045 행 부분표, 합본 칸별 비교. 지금 다른 칸 3건",
+  "rollback": "이전 판 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261203110756_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796352969906,
+  "batchWait": "B20261202_110738xxxx"
+}

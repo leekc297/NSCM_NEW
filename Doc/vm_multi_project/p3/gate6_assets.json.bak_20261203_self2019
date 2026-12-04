@@ -1,0 +1,789 @@
+{
+ "id": "20261202204508_SELF",
+ "title": "P3 게이트 6 룰·hook·프롬프트 목록 이름·해시와 합친 결과 비교",
+ "made": "2026-12-02 22:36:23",
+ "method": "P2 gate6_assets.json 과 같은 방법(vibe-ctx.js assetLists 대 baseline.json assets). P3 추가 = 자산 파일마다 합친 결과(tools/Harness/vibe_merge.py merge, 계층 rows → text-BASE-TPL → whole-BASE → whole-PROJECT)를 디스크 원문, 전환 전 목록과 대조. 항목 17 roundtrip.json 요약과 자산 행 대조",
+ "p1_result": "Doc/vm_multi_project/p1/gate6_assets.json(이름 차이 0, 해시 차이 1 tobe_catalog.csv, P1 밖 변경으로 판정 제외, p2/REPORT.md 24~28줄)",
+ "p2_result": "Doc/vm_multi_project/p2/gate6_assets.json(19:34:54, 비교 280건, 이름 차이 0, 해시 차이 1 tobe_catalog.csv p1_known)",
+ "baseline": {
+  "file": "Doc/vm_multi_project/p0/baseline.json",
+  "assets_id": "20261202115658_SELF_2",
+  "made": "2026-12-02 12:34"
+ },
+ "resolver": {
+  "file": "tools/VibeManager/vibe-ctx.js",
+  "sha256": "3863c3a96e330aec75069955cd7e2248b9d88fe27c7f17c3a76e2d99c3edeb68",
+  "root": "C:\\Projects\\NSCM",
+  "layers": [
+   "NSCM"
+  ],
+  "call_ms": 54,
+  "call": "assetLists(resolve({cfg:{},workspaceFolders:[root],env:{}}), {includeBak:true,hash:true,recursive:true})"
+ },
+ "merge": {
+  "tool": "tools/Harness/vibe_merge.py",
+  "tool_sha256": "342db59f3d9a7265aee80ab88b46fb2d2b5d48331940e42e9db6095e12de1d04",
+  "values": "Doc/vm_multi_project/p3/nscm_values.json",
+  "layers": {
+   "rows": "Doc/vm_multi_project/p3/layers/*/manifest_entry.json",
+   "text-BASE-TPL": "Doc/vm_multi_project/p3/tpl_draft/manifest_tpl.json",
+   "whole-BASE": "Doc/vm_multi_project/p3/manifest.json",
+   "whole-PROJECT": "원문 경로 통째"
+  }
+ },
+ "cutoff_p2_gate_pass": "2026-12-02 20:26:53",
+ "cutoff_p3_start": "2026-12-02 20:36:57",
+ "p3_changed_files": [
+  "Doc/vm_multi_project/p3/inherit_format.md",
+  "Doc/vm_multi_project/p3/questions.csv",
+  "Doc/vm_multi_project/p3/QUESTIONS.md",
+  "Doc/vm_multi_project/p3/placeholders.csv",
+  "Doc/vm_multi_project/p3/nscm_values.json",
+  "tools/VibeManager/vibe-merge.js",
+  "tools/VibeManager/test/t_vibe_merge.js",
+  "tools/Harness/vibe_merge.py",
+  "Doc/vm_multi_project/p3/merge_js_py_diff.json",
+  "Doc/vm_multi_project/p3/confirmed_base.csv",
+  "Doc/vm_multi_project/p3/manifest.json",
+  "Doc/vm_multi_project/p3/base/** (61개)",
+  "Doc/vm_multi_project/p3/layers/tobe_rule_registry/split.js",
+  "Doc/vm_multi_project/p3/layers/tobe_rule_registry/manifest_entry.json",
+  "Doc/vm_multi_project/p3/layers/tobe_rule_registry/frame.json",
+  "Doc/vm_multi_project/p3/layers/tobe_rule_registry/rows_BASE.json",
+  "Doc/vm_multi_project/p3/layers/tobe_rule_registry/rows_BASE-TPL.json",
+  "Doc/vm_multi_project/p3/layers/tobe_rule_registry/rows_PACK.json",
+  "Doc/vm_multi_project/p3/layers/tobe_rule_registry/rows_PROJECT.json",
+  "Doc/vm_multi_project/p3/layers/user_rules/split.js",
+  "Doc/vm_multi_project/p3/layers/user_rules/frame.json",
+  "Doc/vm_multi_project/p3/layers/user_rules/manifest_entry.json",
+  "Doc/vm_multi_project/p3/layers/user_rules/rows_BASE.json",
+  "Doc/vm_multi_project/p3/layers/user_rules/rows_BASE-TPL.json",
+  "Doc/vm_multi_project/p3/layers/user_rules/rows_PACK.json",
+  "Doc/vm_multi_project/p3/layers/user_rules/rows_PROJECT.json",
+  "Doc/vm_multi_project/p3/layers/user_checks/split.js",
+  "Doc/vm_multi_project/p3/layers/user_checks/frame.json",
+  "Doc/vm_multi_project/p3/layers/user_checks/manifest_entry.json",
+  "Doc/vm_multi_project/p3/layers/user_checks/rows_BASE.json",
+  "Doc/vm_multi_project/p3/layers/user_checks/rows_BASE-TPL.json",
+  "Doc/vm_multi_project/p3/layers/user_checks/rows_PACK.json",
+  "Doc/vm_multi_project/p3/layers/user_checks/rows_PROJECT.json",
+  "Doc/vm_multi_project/p3/layers/quick/split.js",
+  "Doc/vm_multi_project/p3/layers/quick/frame.json",
+  "Doc/vm_multi_project/p3/layers/quick/manifest_entry.json",
+  "Doc/vm_multi_project/p3/layers/quick/rows_BASE.json",
+  "Doc/vm_multi_project/p3/layers/quick/rows_BASE-TPL.json",
+  "Doc/vm_multi_project/p3/layers/quick/rows_PACK.json",
+  "Doc/vm_multi_project/p3/layers/quick/rows_PROJECT.json",
+  "Doc/vm_multi_project/p3/layers/steps/split.js",
+  "Doc/vm_multi_project/p3/layers/steps/frame.json",
+  "Doc/vm_multi_project/p3/layers/steps/manifest_entry.json",
+  "Doc/vm_multi_project/p3/layers/steps/rows_BASE.json",
+  "Doc/vm_multi_project/p3/layers/steps/rows_BASE-TPL.json",
+  "Doc/vm_multi_project/p3/layers/steps/rows_PACK.json",
+  "Doc/vm_multi_project/p3/layers/steps/rows_PROJECT.json",
+  "Doc/vm_multi_project/p3/manifest.json",
+  "Doc/vm_multi_project/p3/tpl_draft/make_tpl_draft.py",
+  "Doc/vm_multi_project/p3/tpl_draft/manifest_tpl.json",
+  "Doc/vm_multi_project/p3/tpl_draft/replace_report.csv",
+  "Doc/vm_multi_project/p3/tpl_draft/README.md",
+  "Doc/vm_multi_project/p3/tpl_draft/.claude/hooks/check-work-mode.ps1",
+  "Doc/vm_multi_project/p3/tpl_draft/Doc/_rules_v2/hooks/ (11개)",
+  "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/rules/ (6개)",
+  "Doc/vm_multi_project/p3/tpl_draft/tools/Harness/prompts/ (3개)",
+  "Doc/vm_multi_project/p3/tpl_draft/tools/VibeManager/rules/40_SEARCH_COND.md",
+  "Doc/vm_multi_project/p3/tpl_draft/rows/make_rows_draft.py",
+  "Doc/vm_multi_project/p3/tpl_draft/rows/README.md",
+  "Doc/vm_multi_project/p3/tpl_draft/rows/manifest_rows.json",
+  "Doc/vm_multi_project/p3/tpl_draft/rows/tobe_rule_registry.json",
+  "Doc/vm_multi_project/p3/tpl_draft/rows/user_rules.json",
+  "Doc/vm_multi_project/p3/tpl_draft/rows/quick.json",
+  "Doc/vm_multi_project/p3/tpl_draft/rows/user_checks.json",
+  "Doc/vm_multi_project/p3/tpl_draft/rows/steps.json",
+  "Doc/vm_multi_project/p3/tpl_code_deferred.csv",
+  "Doc/vm_multi_project/p3/spec_code_deferred.csv",
+  "Doc/vm_multi_project/p3/spec_draft_index.csv",
+  "Doc/vm_multi_project/p3/spec_draft/README.md",
+  "Doc/vm_multi_project/p3/spec_draft/line_map.csv",
+  "Doc/vm_multi_project/p3/spec_draft/_build_spec_draft.py",
+  "Doc/vm_multi_project/p3/spec_draft/**/*.spec.md (26개)",
+  "Doc/vm_multi_project/p3/roundtrip.json",
+  "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+ ],
+ "roundtrip_item17": {
+  "file": "Doc/vm_multi_project/p3/roundtrip.json",
+  "measuredAt": "2026-12-02T22:30:38+09:00",
+  "files": 564,
+  "chosenByMethod": {
+   "rows": 5,
+   "text-BASE-TPL": 22,
+   "whole-BASE": 61,
+   "whole-PROJECT": 476
+  },
+  "byMethod": {
+   "rows": {
+    "files": 5,
+    "same": 5,
+    "diff": 0,
+    "error": 0
+   },
+   "text-BASE-TPL": {
+    "files": 22,
+    "same": 22,
+    "diff": 0,
+    "error": 0
+   },
+   "whole-BASE": {
+    "files": 61,
+    "same": 61,
+    "diff": 0,
+    "error": 0
+   },
+   "whole-PROJECT": {
+    "files": 564,
+    "same": 564,
+    "diff": 0,
+    "error": 0
+   }
+  },
+  "chosenSame": 564,
+  "diffCount": 0,
+  "missingCount": 0,
+  "staleManifestCount": 0,
+  "extraArtifactCount": 0,
+  "skippedTpl": [
+   "Doc/_rules_v2/hooks/request-ledger-and-subclause-mapping.md (줄바꿈 섞임(CRLF 0, LF 97, CR 단독 1, CR 단독 줄 [97]). inherit_format.md 4절로 text 방식 불가)"
+  ]
+ },
+ "rule": "이름 = 폴더 기준 상대 이름, 해시 = sha256 파일 바이트 전체. 합격 판정 = .bak 제외 파일과 하위 폴더 파일. .bak 포함 비교는 참고값. 해시 차이 파일마다 P1 때 이미 차이(p1_known), P2 때 이미 차이(p2_known), P3 변경 파일(p3_change), P3 시작 뒤 수정(after_p3_start), 해석기 원인(resolver_cause)을 표시",
+ "notes": [
+  "해시 차이 1건 tools/Harness/rules/tobe_catalog.csv = P1, P2 게이트 6 에서 이미 나온 차이(14:16 수정, git M). P3 변경 파일 아님, P3 시작 뒤 수정 아님, 해석기 원인 아님. 합친 결과도 이 파일은 디스크 원문과 같고 전환 전 sha256 과 다름(merged_vs_baseline_diff 1)",
+  "tools/Harness/prompts/examples 39개는 p0/asset_class.csv 에 없어 항목 17 roundtrip.json 행이 없음(roundtrip_missing_asset_file 39). 이번 비교에서 whole-PROJECT 로 합쳐 디스크 원문과 같음",
+  "합친 결과 자산 280개: rows 1, text-BASE-TPL 21, whole-BASE 14, whole-PROJECT 244. 계층 산출물이 2개 이상인 파일은 방법마다 따로 합쳐 디스크 원문과 대조(merged_method_diff 0)",
+  "Doc/vm_multi_project/p3/source_untouched.json(항목 18, 같은 묶음 반영 중)은 읽지 않음"
+ ],
+ "totals": {
+  "compared": 280,
+  "name_only_baseline": 0,
+  "name_only_resolver": 0,
+  "hash_diff": 1,
+  "resolver_vs_disk_mismatch": 0,
+  "bak_name_diff": 0,
+  "bak_hash_diff": 0,
+  "hash_diff_p1_known": 1,
+  "hash_diff_p2_known": 1,
+  "hash_diff_p3_change": 0,
+  "hash_diff_after_p3_start": 0,
+  "hash_diff_resolver_cause": 0,
+  "merged_compared": 280,
+  "merged_vs_disk_diff": 0,
+  "merged_vs_baseline_diff": 1,
+  "merged_method_diff": 0,
+  "merged_chosen_rows": 1,
+  "merged_chosen_text": 21,
+  "merged_chosen_whole_base": 14,
+  "merged_chosen_whole_project": 244,
+  "roundtrip_rows_in_assets": 241,
+  "roundtrip_not_same": 0,
+  "roundtrip_orig_vs_disk_diff": 0,
+  "roundtrip_missing_asset_file": 39,
+  "changed_after_p3_start": 0,
+  "p3_target_in_assets": 0
+ },
+ "verdict": {
+  "name_diff": 0,
+  "hash_diff": 1,
+  "hash_diff_by_p3": 0,
+  "hash_diff_p1_known": 1,
+  "resolver_vs_disk_mismatch": 0,
+  "roundtrip_diff": 0,
+  "merged_vs_baseline_diff": 1,
+  "pass": true,
+  "pass_rule": "이름 차이 0, P3 원인 해시 차이 0(P3 변경 파일, P3 시작 20:36:57 뒤 수정, 해석기 원인), 왕복 다름 0(항목 17 roundtrip.json diff·missing·stale·extra 0, 자산 파일 합친 결과 = 디스크 원문, 계층 방법끼리 같음), 해석기 sha256 과 디스크 sha256 불일치 0"
+ },
+ "items": {
+  "Doc/_rules_v2/hooks": {
+   "label": "룰 hook 문서",
+   "dir": "Doc/_rules_v2/hooks",
+   "main": {
+    "baseline_count": 157,
+    "resolver_count": 157,
+    "name_only_baseline": [],
+    "name_only_resolver": [],
+    "hash_diff_count": 0,
+    "hash_diff": [],
+    "resolver_vs_disk_mismatch": 0,
+    "changed_after_p3_start": []
+   },
+   "merged": {
+    "compared": 157,
+    "not_whole_project_or_diff": [
+     {
+      "name": "claude-md-changelog-policy.md",
+      "chosen": "text-BASE-TPL",
+      "methods": {
+       "text-BASE-TPL": true,
+       "whole-PROJECT": true
+      },
+      "merged_sha256": "7d0a1b8c8affbe6215c21a8aa591089a604b0d58c4dd17358adf42f6e4c7574c",
+      "same_disk": true,
+      "same_baseline": true,
+      "roundtrip_chosen": "text-BASE-TPL"
+     },
+     {
+      "name": "destructive-git-ops.md",
+      "chosen": "whole-BASE",
+      "methods": {
+       "whole-BASE": true,
+       "whole-PROJECT": true
+      },
+      "merged_sha256": "abc013c4302ebc82d3811292248673f79298a9cadb25e7e2d1a93f2cde3ebe1c",
+      "same_disk": true,
+      "same_baseline": true,
+      "roundtrip_chosen": "whole-BASE"
+     },
+     {
+      "name": "i18n-ko-en-alignment.md",
+      "chosen": "text-BASE-TPL",
+      "methods": {
+       "text-BASE-TPL": true,
+       "whole-PROJECT": true
+      },
+      "merged_sha256": "6b8df51cc0ea692735c8970bca71cc9a197329a754102563299bfe4e142526f2",
+      "same_disk": true,
+      "same_baseline": true,
+      "roundtrip_chosen": "text-BASE-TPL"
+     },
+     {
+      "name": "issue-log-daily-workflow.md",
+      "chosen": "text-BASE-TPL",
+      "methods": {
+       "text-BASE-TPL": true,
+       "whole-PROJECT": true
+      },
+      "merged_sha256": "33f6b65243569100a81315d4d0e3e043a82c8c04d8a0942e9499c82597c11169",
+      "same_disk": true,
+      "same_baseline": true,
+      "roundtrip_chosen": "text-BASE-TPL"
+     },
+     {
+      "name": "msg-table-cloud-sync-and-insert-only.md",
+      "chosen": "text-BASE-TPL",
+      "methods": {
+       "text-BASE-TPL": true,
+       "whole-PROJECT": true
+      },
+      "merged_sha256": "b9ac36bd8360b1eb0be44a1fa7855dde1635244e88a347b2650f6c347e234d60",
+      "same_disk": true,
+      "same_baseline": true,
+      "roundtrip_chosen": "text-BASE-TPL"
+     },
+     {
+      "name": "pinpoint-request-scope-first.md",
+      "chosen": "text-BASE-TPL",
+      "methods": {
+       "text-BASE-TPL": true,
+       "whole-PROJECT": true
+      },
+      "merged_sha256": "d89428d9806a498cb6833b4903e00b6bd5c37cf692ca664c846dd85c3df97fbb",
+      "same_disk": true,
+      "same_baseline": true,
+      "roundtrip_chosen": "text-BASE-TPL"
+     },
+     {
+      "name": "plan-complete-before-test.md",
+      "chosen": "text-BASE-TPL",
+      "methods": {
+       "text-BASE-TPL": true,
+       "whole-PROJECT": true
+      },
+      "merged_sha256": "f9d3f96d41535ab3c184bf150313773ae51574a48a6e73cba1dfba2e688e6037",
+      "same_disk": true,
+      "same_baseline": true,
+      "roundtrip_chosen": "text-BASE-TPL"
+     },
+     {
+      "name": "procedure-dts-ssot-mandatory.md",
+      "chosen": "text-BASE-TPL",
+      "methods": {
+       "text-BASE-TPL": true,
+       "whole-PROJECT": true
+      },
+      "merged_sha256": "fb2c74ee7282d002e57af0c10c9b9dfa323c678162b68391ca530014af3944fd",
+      "same_disk": true,
+      "same_baseline": true,
+      "roundtrip_chosen": "text-BASE-TPL"
+     },
+     {
+      "name": "remediation-closure-symptom-reproduction.md",
+      "chosen": "text-BASE-TPL",
+      "methods": {
+       "text-BASE-TPL": true,
+       "whole-PROJECT": true
+      },
+      "merged_sha256": "7e2009d27a63098e4e7838653be5a81e880aa2842d4838f80b1b5549a0df635c",
+      "same_disk": true,
+      "same_baseline": true,
+      "roundtrip_chosen": "text-BASE-TPL"
+     },
+     {
+      "name": "screen-entry-asis-baseline.md",
+      "chosen": "text-BASE-TPL",
+      "methods": {
+       "text-BASE-TPL": true,
+       "whole-PROJECT": true
+      },
+      "merged_sha256": "0a6aa39324a0b566b16b357066ffe3339e117eb58f59a0570d8cb93a0f80ef55",
+      "same_disk": true,
+      "same_baseline": true,
+      "roundtrip_chosen": "text-BASE-TPL"
+     },
+     {
+      "name": "search-condition-asis-tobe-catalog.md",
+      "chosen": "text-BASE-TPL",
+      "methods": {
+       "text-BASE-TPL": true,
+       "whole-PROJECT": true
+      },
+      "merged_sha256": "3624270fd4fd9ce070e324e7bcf8fb09cbfcfdf281b8c5c29b7e775dcec7090a",
+      "same_disk": true,
+      "same_baseline": true,
+      "roundtrip_chosen": "text-BASE-TPL"
+     },
+     {
+      "name": "sp-cursor-name-response-key.md",
+      "chosen": "text-BASE-TPL",
+      "methods": {
+       "text-BASE-TPL": true,
+       "whole-PROJECT": true
+      },
+      "merged_sha256": "2c31df79db9f8eb09b1a9105eaa92ef048f5f6919284b201a236933eb6d76593",
+      "same_disk": true,
+      "same_baseline": true,
+      "roundtrip_chosen": "text-BASE-TPL"
+     }
+    ]
+   },
+   "bak_reference": {
+    "baseline_count": 3,
+    "resolver_count": 3,
+    "name_diff": [],
+    "hash_diff": []
+   }
+  },
+  "tools/Harness/rules": {
+   "label": "하네스 규칙",
+   "dir": "tools/Harness/rules",
+   "main": {
+    "baseline_count": 51,
+    "resolver_count": 51,
+    "name_only_baseline": [],
+    "name_only_resolver": [],
+    "hash_diff_count": 1,
+    "hash_diff": [
+     {
+      "name": "tobe_catalog.csv",
+      "path": "tools/Harness/rules/tobe_catalog.csv",
+      "baseline_sha256": "71be296fdc52f6961a4d09dd3d19d90262abc0e4a9fa587d36233c1110bad336",
+      "now_sha256": "a74c7b3dc59b0a72dc43185f3b6fa888855cb7268c093423e362627eb9a97f26",
+      "disk_sha256": "a74c7b3dc59b0a72dc43185f3b6fa888855cb7268c093423e362627eb9a97f26",
+      "mtime": "2026-12-02 14:16:02",
+      "p1_known": true,
+      "p2_known": true,
+      "after_p2_pass": false,
+      "after_p3_start": false,
+      "p3_change": false,
+      "resolver_cause": false,
+      "git_status": "M"
+     }
+    ],
+    "resolver_vs_disk_mismatch": 0,
+    "changed_after_p3_start": []
+   },
+   "merged": {
+    "compared": 51,
+    "not_whole_project_or_diff": [
+     {
+      "name": "_candidates.md",
+      "chosen": "text-BASE-TPL",
+      "methods": {
+       "text-BASE-TPL": true,
+       "whole-PROJECT": true
+      },
+      "merged_sha256": "c5a9dfb4b69167c2c8d30584c448e06dddaa8571e900e55286edeefed31eaade",
+      "same_disk": true,
+      "same_baseline": true,
+      "roundtrip_chosen": "text-BASE-TPL"
+     },
+     {
+      "name": "app_level_scope.csv",
+      "chosen": "text-BASE-TPL",
+      "methods": {
+       "text-BASE-TPL": true,
+       "whole-PROJECT": true
+      },
+      "merged_sha256": "842a71214852994135b66fa1eaa02d8e52807eac09a1c696c332cf02c4b04760",
+      "same_disk": true,
+      "same_baseline": true,
+      "roundtrip_chosen": "text-BASE-TPL"
+     },
+     {
+      "name": "checker_scan_ignore.csv",
+      "chosen": "whole-BASE",
+      "methods": {
+       "whole-BASE": true,
+       "whole-PROJECT": true
+      },
+      "merged_sha256": "8a2276a75374a3c440f5c71eea440bd29ecbe9cac99e354a2aa06eeae7b4b1b5",
+      "same_disk": true,
+      "same_baseline": true,
+      "roundtrip_chosen": "whole-BASE"
+     },
+     {
+      "name": "col_alias.csv",
+      "chosen": "whole-BASE",
+      "methods": {
+       "whole-BASE": true,
+       "whole-PROJECT": true
+      },
+      "merged_sha256": "9b2d079bf82643300fd0dd58c309fe83c0cc67d3a50fc2e3fe819677c3673b91",
+      "same_disk": true,
+      "same_baseline": true,
+      "roundtrip_chosen": "whole-BASE"
+     },
+     {
+      "name": "edit_meta_rule.csv",
+      "chosen": "text-BASE-TPL",
+      "methods": {
+       "text-BASE-TPL": true,
+       "whole-PROJECT": true
+      },
+      "merged_sha256": "e60035ca1caae96cdcc872578805e50c99c8f1ac69177b1fcba90006a8d761ea",
+      "same_disk": true,
+      "same_baseline": true,
+      "roundtrip_chosen": "text-BASE-TPL"
+     },
+     {
+      "name": "gen_candidate_ignore.csv",
+      "chosen": "whole-BASE",
+      "methods": {
+       "whole-BASE": true,
+       "whole-PROJECT": true
+      },
+      "merged_sha256": "5d3c809934e95c6efd2aaeb1ae3db9b8d8504adff597d70c3d007199b23415b9",
+      "same_disk": true,
+      "same_baseline": true,
+      "roundtrip_chosen": "whole-BASE"
+     },
+     {
+      "name": "improve_discover_ignore.csv",
+      "chosen": "text-BASE-TPL",
+      "methods": {
+       "text-BASE-TPL": true,
+       "whole-PROJECT": true
+      },
+      "merged_sha256": "17357fc589b44e6415d6efa172372223c646fb118cde1c521c5fedd5ef9f7a4a",
+      "same_disk": true,
+      "same_baseline": true,
+      "roundtrip_chosen": "text-BASE-TPL"
+     },
+     {
+      "name": "key_map.csv",
+      "chosen": "whole-BASE",
+      "methods": {
+       "whole-BASE": true,
+       "whole-PROJECT": true
+      },
+      "merged_sha256": "105a59ae6f21697feb685b33080270af80de9bb8a230684db690e013eff3b2a6",
+      "same_disk": true,
+      "same_baseline": true,
+      "roundtrip_chosen": "whole-BASE"
+     },
+     {
+      "name": "lbl_codes.csv",
+      "chosen": "whole-BASE",
+      "methods": {
+       "whole-BASE": true,
+       "whole-PROJECT": true
+      },
+      "merged_sha256": "dc33fa286dad52be863db9947026261fb8efa779f96284900c3ca65d8129609e",
+      "same_disk": true,
+      "same_baseline": true,
+      "roundtrip_chosen": "whole-BASE"
+     },
+     {
+      "name": "map_button.csv",
+      "chosen": "whole-BASE",
+      "methods": {
+       "whole-BASE": true,
+       "whole-PROJECT": true
+      },
+      "merged_sha256": "e153bc6818f2627a00e141afaa550840e962611e521e8b8add394de053fb6bef",
+      "same_disk": true,
+      "same_baseline": true,
+      "roundtrip_chosen": "whole-BASE"
+     },
+     {
+      "name": "map_field.csv",
+      "chosen": "whole-BASE",
+      "methods": {
+       "whole-BASE": true,
+       "whole-PROJECT": true
+      },
+      "merged_sha256": "93f003a888000211224131dcb1cdf00f2389942be4b28027014ffb15aba910bd",
+      "same_disk": true,
+      "same_baseline": true,
+      "roundtrip_chosen": "whole-BASE"
+     },
+     {
+      "name": "sp_replaced.csv",
+      "chosen": "text-BASE-TPL",
+      "methods": {
+       "text-BASE-TPL": true,
+       "whole-PROJECT": true
+      },
+      "merged_sha256": "c5db4da8153bc4892f0d74cd0f4de0c7fe21ac0b61eb98310b5eb49f41b3b33f",
+      "same_disk": true,
+      "same_baseline": true,
+      "roundtrip_chosen": "text-BASE-TPL"
+     },
+     {
+      "name": "tobe_catalog.csv",
+      "chosen": "whole-PROJECT",
+      "methods": {
+       "whole-PROJECT": true
+      },
+      "merged_sha256": "a74c7b3dc59b0a72dc43185f3b6fa888855cb7268c093423e362627eb9a97f26",
+      "same_disk": true,
+      "same_baseline": false,
+      "roundtrip_chosen": "whole-PROJECT"
+     },
+     {
+      "name": "tobe_rule_kind.csv",
+      "chosen": "whole-BASE",
+      "methods": {
+       "whole-BASE": true,
+       "whole-PROJECT": true
+      },
+      "merged_sha256": "6a29485d939bd8a1e4e396e9e3ac3e157f61a6468bae4a71921238e713cd3b2e",
+      "same_disk": true,
+      "same_baseline": true,
+      "roundtrip_chosen": "whole-BASE"
+     },
+     {
+      "name": "tobe_rule_registry.csv",
+      "chosen": "rows",
+      "methods": {
+       "rows": true,
+       "whole-PROJECT": true
+      },
+      "merged_sha256": "88f5de2a9c036b12ab162cb9d6c0cc9c824986fa02faf50ba23b6ef53b7960bb",
+      "same_disk": true,
+      "same_baseline": true,
+      "roundtrip_chosen": "rows"
+     },
+     {
+      "name": "toolhealth_rc.csv",
+      "chosen": "whole-BASE",
+      "methods": {
+       "whole-BASE": true,
+       "whole-PROJECT": true
+      },
+      "merged_sha256": "36a0b7e8fd53e1ab6f4e4b9bb4a4a48adfaf067f2d390061a9df62a4bc2fce62",
+      "same_disk": true,
+      "same_baseline": true,
+      "roundtrip_chosen": "whole-BASE"
+     },
+     {
+      "name": "vmo_generators.csv",
+      "chosen": "whole-BASE",
+      "methods": {
+       "whole-BASE": true,
+       "whole-PROJECT": true
+      },
+      "merged_sha256": "313b323fafecf8cc1778bc941575468bd94671e637f315074ca772b4d132c51f",
+      "same_disk": true,
+      "same_baseline": true,
+      "roundtrip_chosen": "whole-BASE"
+     },
+     {
+      "name": "vmo_work_areas.csv",
+      "chosen": "text-BASE-TPL",
+      "methods": {
+       "text-BASE-TPL": true,
+       "whole-PROJECT": true
+      },
+      "merged_sha256": "017cff36d8e8630c6f3379c502bfcd487b6d90da9c319371a0e49cec84389885",
+      "same_disk": true,
+      "same_baseline": true,
+      "roundtrip_chosen": "text-BASE-TPL"
+     }
+    ]
+   },
+   "bak_reference": {
+    "baseline_count": 93,
+    "resolver_count": 93,
+    "name_diff": [],
+    "hash_diff": []
+   }
+  },
+  "tools/Harness/prompts": {
+   "label": "프롬프트",
+   "dir": "tools/Harness/prompts",
+   "main": {
+    "baseline_count": 49,
+    "resolver_count": 49,
+    "name_only_baseline": [],
+    "name_only_resolver": [],
+    "hash_diff_count": 0,
+    "hash_diff": [],
+    "resolver_vs_disk_mismatch": 0,
+    "changed_after_p3_start": []
+   },
+   "merged": {
+    "compared": 49,
+    "not_whole_project_or_diff": [
+     {
+      "name": "vmo_work_chkspeed.md",
+      "chosen": "text-BASE-TPL",
+      "methods": {
+       "text-BASE-TPL": true,
+       "whole-PROJECT": true
+      },
+      "merged_sha256": "953a925d4ae9fced849622e5fbbef59f00b091f46d0813fc8ff4a3ee91e7a1c4",
+      "same_disk": true,
+      "same_baseline": true,
+      "roundtrip_chosen": "text-BASE-TPL"
+     },
+     {
+      "name": "vmo_work_discover.md",
+      "chosen": "whole-BASE",
+      "methods": {
+       "whole-BASE": true,
+       "whole-PROJECT": true
+      },
+      "merged_sha256": "6dec8a9c4b44415150bef96c95c767247782d34612c63be27359bf760c247446",
+      "same_disk": true,
+      "same_baseline": true,
+      "roundtrip_chosen": "whole-BASE"
+     },
+     {
+      "name": "vmo_work_gencand.md",
+      "chosen": "text-BASE-TPL",
+      "methods": {
+       "text-BASE-TPL": true,
+       "whole-PROJECT": true
+      },
+      "merged_sha256": "2a7c67108785bdee6312b313d4c21839240ecd1a69cd063f80088814c9a13234",
+      "same_disk": true,
+      "same_baseline": true,
+      "roundtrip_chosen": "text-BASE-TPL"
+     },
+     {
+      "name": "vmo_work_toolhealth.md",
+      "chosen": "text-BASE-TPL",
+      "methods": {
+       "text-BASE-TPL": true,
+       "whole-PROJECT": true
+      },
+      "merged_sha256": "830ea5d25851a2ba3ac95667d34d1f59321435926055358873d2b5096159fca1",
+      "same_disk": true,
+      "same_baseline": true,
+      "roundtrip_chosen": "text-BASE-TPL"
+     }
+    ]
+   },
+   "bak_reference": {
+    "baseline_count": 19,
+    "resolver_count": 19,
+    "name_diff": [],
+    "hash_diff": []
+   }
+  },
+  ".claude/hooks": {
+   "label": "실행 hook",
+   "dir": ".claude/hooks",
+   "main": {
+    "baseline_count": 19,
+    "resolver_count": 19,
+    "name_only_baseline": [],
+    "name_only_resolver": [],
+    "hash_diff_count": 0,
+    "hash_diff": [],
+    "resolver_vs_disk_mismatch": 0,
+    "changed_after_p3_start": []
+   },
+   "merged": {
+    "compared": 19,
+    "not_whole_project_or_diff": [
+     {
+      "name": "auto-improve-on-stop.js",
+      "chosen": "whole-BASE",
+      "methods": {
+       "whole-BASE": true,
+       "whole-PROJECT": true
+      },
+      "merged_sha256": "ed29619b726c57ef7da21dd741029931291d91f8f0794edc293d4cea196382fa",
+      "same_disk": true,
+      "same_baseline": true,
+      "roundtrip_chosen": "whole-BASE"
+     },
+     {
+      "name": "check-vm-doc-style.py",
+      "chosen": "whole-BASE",
+      "methods": {
+       "whole-BASE": true,
+       "whole-PROJECT": true
+      },
+      "merged_sha256": "554833ab2749583ee7be86f4b6412cf95ecec90b897e3c251611828b9e72bf83",
+      "same_disk": true,
+      "same_baseline": true,
+      "roundtrip_chosen": "whole-BASE"
+     },
+     {
+      "name": "check-work-mode.ps1",
+      "chosen": "text-BASE-TPL",
+      "methods": {
+       "text-BASE-TPL": true,
+       "whole-PROJECT": true
+      },
+      "merged_sha256": "16420c40fef9a9110587a2a1d72f87b8413c1415e25b549564cff6a13163a117",
+      "same_disk": true,
+      "same_baseline": true,
+      "roundtrip_chosen": "text-BASE-TPL"
+     }
+    ]
+   },
+   "bak_reference": {
+    "baseline_count": 9,
+    "resolver_count": 9,
+    "name_diff": [],
+    "hash_diff": []
+   }
+  },
+  ".claude/rules": {
+   "label": ".claude/rules",
+   "dir": ".claude/rules",
+   "main": {
+    "baseline_count": 4,
+    "resolver_count": 4,
+    "name_only_baseline": [],
+    "name_only_resolver": [],
+    "hash_diff_count": 0,
+    "hash_diff": [],
+    "resolver_vs_disk_mismatch": 0,
+    "changed_after_p3_start": []
+   },
+   "merged": {
+    "compared": 4,
+    "not_whole_project_or_diff": []
+   },
+   "bak_reference": {
+    "baseline_count": 2,
+    "resolver_count": 2,
+    "name_diff": [],
+    "hash_diff": []
+   }
+  }
+ },
+ "seconds": 0.2
+}

@@ -3,7 +3,7 @@
   "at": "2026-12-01T14:58:38+09:00",
   "ms": 1796104718911,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "gen_candidate_scan.py 모르는 옵션을 막는 분기 추가",
   "title": "gen_candidate_scan.py 모르는 옵션을 막는 분기 추가",
   "evidence": "main 이 모르는 '-' 인자를 막지 않고 work_GENCAND.json 을 씀. 반영 전 T6 묶음에 나옴",
@@ -18,10 +18,97 @@
   "levelWhy": "",
   "incident": "",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-03T14:14:09+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-03T14:16:18+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 14:08:37), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261203_self1414"
+    },
+    {
+      "at": "2026-12-03T14:16:22+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-03T14:17:44+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: gen_candidate_scan.py:310-312 main 에 모르는 옵션 분기가 이미 들어가 있음. --selftest, --out, --days, --if-changed 밖의 '-' 인자면 사용법을 출력하고 종료 코드 2, -h/--help 만이면 0. 파일 수정 없음. 전체 시험(run_all.js, engine_selfcheck.py 전체)은 지). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-03T14:22:52+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-03T14:22:52+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-03 14:17:02~14:17:23 실행. --selftest ALL PASS(19건 PASS). --bogus 종료 코드 2, 사용법 출력. work_GENCAND.json 해시 9F945D92…3900 → 9F945D92…3900(변경 없음). 반영 전 값과 반영 뒤 값이 같은 상태: 반영 전에 이미 변경이 들어가 있어 1회 측정 · 변경 11개 파일 · 대상 목록 밖 변경 7개: _artifacts/_diagnostics/MT_MIIISIK_20261203/before.json, _artifacts/_diagnostics/SSP0045_PERF_20261203/03_measure.py, _artifacts/_diagnostics/SSP0045_PERF_20261203/04_measure_small.py, _artifacts/_diagnostics/SSP0045_PERF_20261203/out_BASE_40P.tsv, _artifacts/_diagnostics/SSP0045_PERF_20261203/out_BASE_81P.tsv, _artifacts/_diagnostics/VMO_20261202141409/of_before.txt",
+      "log": ".vibe\\logs\\2026-12-03T14-16-24_20261201145838SELF_claude_orch.log",
+      "sec": 74,
+      "costUsd": 0.6624374999999999,
+      "files": [
+        "tools/Harness/verify/e2e_suite.py",
+        "tools/Harness/verify/mapping_trace.py",
+        "tools/Harness/verify/sheet_data_cond.py",
+        "_artifacts/_diagnostics/MT_MIIISIK_20261203/before.json",
+        "_artifacts/_diagnostics/MT_MIIISIK_20261203/excl_snapshot.py",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/03_measure.py",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/04_measure_small.py",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/out_BASE_40P.tsv",
+        "_artifacts/_diagnostics/SSP0045_PERF_20261203/out_BASE_81P.tsv",
+        "_artifacts/_diagnostics/VMO_20261202141409/of_before.txt",
+        "_artifacts/_diagnostics/VMO_20261202141409/rv_before.txt"
+      ]
+    }
+  ],
   "self": true,
   "check": "FU",
   "selfKey": "FU|20261201015105_SELF",
   "kind": "fix",
-  "waitNote": "앞 차례 대기: 20261201142446_SELF"
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796274818730,
+  "autoFp": "ae690441b0",
+  "applyStartMs": 1796274982944,
+  "aiEndMs": 1796275058311,
+  "verifyJudge": {
+    "at": "2026-12-03T14:17:44+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 67개 파일 통과, 시험 187/187개 파일 통과(PASS 4437, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261203_self1414",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796275372091,
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/gen_candidate_scan.py --selftest → 19건 PASS, 'ALL PASS'. python -u tools/Harness/verify/gen_candidate_scan.py --bogus → Exit code 2, 사용법(__doc__) 출력. .vibe/orch/selfcheck/work_GENCAND.json SHA256 실행 전(14:17:02) 9F945D926100D6331C57669DA236DED762D03576ABB6778464D28B3FC28F3900 = 실행 뒤(14:17:23) 같은 값, 결과 파일 변경 없음"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-03 14:17:02~14:17:23 실행. --selftest ALL PASS(19건 PASS). --bogus 종료 코드 2, 사용법 출력. work_GENCAND.json 해시 9F945D92…3900 → 9F945D92…3900(변경 없음). 반영 전 값과 반영 뒤 값이 같은 상태: 반영 전에 이미 변경이 들어가 있어 1회 측정",
+    "note": "gen_candidate_scan.py:310-312 main 에 모르는 옵션 분기가 이미 들어가 있음. --selftest, --out, --days, --if-changed 밖의 '-' 인자면 사용법을 출력하고 종료 코드 2, -h/--help 만이면 0. 파일 수정 없음. 전체 시험(run_all.js, engine_selfcheck.py 전체)은 지시대로 실행 안 함. 반영 전 측정은 PowerShell 합성 명령이 권한 검사(subexpression, 리다이렉트, 파이프)에 7회 막혀 단일 명령으로 나눠 실행함. 수정 시각은 출력되지 않아 해시로만 판정"
+  },
+  "snap": "prop_20261201145838_SELF"
 }
