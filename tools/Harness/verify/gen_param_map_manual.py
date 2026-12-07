@@ -8,6 +8,20 @@ gen_param_map.py 는 자기 알고리즘으로 짝을 못 찾은 SP 의 인자 �
 status 가 MANUAL 로 시작하는 행은 gen_param_map.py 가 다시 돌아도 보존한다(그 도구 349행). 같은 (tobe_proc, fe_key, asis_param) 행이 이미 있으면 건드리지 않는다.
 입력 Doc/tobefacts/db/proc_params.csv · Doc/asisfacts/db/db_params.csv · 출력 tools/Harness/rules/param_map.csv(덧붙임)
 """
+# 신규 프로젝트 = AS-IS 실측 단계 대상 아님(개선안 20261205161954_SELF, 플랜 3.8.2). 맥락 해석기 stageApplies 단계 2 로 판정
+if __name__ == '__main__' and '--selftest' not in __import__('sys').argv:
+    import os as _o, sys as _s
+    try:
+        _s.path.append(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__)))); import vibe_ctx as _vc
+        _st = _vc.stage_applies({'project': _vc._lite_pick()['project']}, 2)
+    except Exception:  # 해석기를 못 읽으면 종전 동작(전환 프로젝트)
+        _st = {'applies': True, 'reason': ''}
+    if not _st['applies']:
+        try:
+            _s.stdout.reconfigure(encoding='utf-8', errors='replace')
+        except Exception:
+            pass
+        print('대상 아님(%s)' % _st['reason']); _s.exit(0)
 import csv, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 try:

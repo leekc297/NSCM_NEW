@@ -1,0 +1,5 @@
+﻿"variant","file","class","member","line","control","control_kind","dataobject","link_kind","dw_file","inherited_from"
+"current","w_cm_master_115.srw","w_cm_master_115","","251","dw_t1","datawindow","dw_cm_master_115_t1","static","dw_cm_master_115_t1.srd",""
+"current","w_cm_master_115.srw","w_cm_master_115","","300","dw_t2","datawindow","dw_cm_master_115_t2","static","dw_cm_master_115_t2.srd",""
+"current","f_dw_saveas.srf","w_cm_master_115","f_dw_saveas","30","lds_t","datastore","dw_cm_set_dwcolumn","runtime","dw_cm_set_dwcolumn.srd","f_dw_saveas.srf"
+"current","f_dw_saveas_dll.srf","w_cm_master_115","f_dw_saveas_dll","71","lds_t","datastore","dw_cm_set_dwcolumn","runtime","dw_cm_set_dwcolumn.srd","f_dw_saveas_dll.srf"

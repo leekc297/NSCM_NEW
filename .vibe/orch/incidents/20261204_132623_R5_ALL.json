@@ -1,0 +1,33 @@
+{
+  "id": "20261204_132623_R5_ALL",
+  "at": "2026-12-04T13:26:23+09:00",
+  "ms": 1796358383423,
+  "rule": "R5",
+  "ruleName": "진행 없음",
+  "title": "창 다시 로드로 끊긴 실행 1건(알림)",
+  "screen": "",
+  "sig": "R5|reloadcut|31456",
+  "count": 1,
+  "repeat": null,
+  "detail": "Claude VM 멀티 프로젝트 플랜 남은 항목: PB 환경 확인, 컴파일 오류 0 확인, 실제 표본 대조, 실제 이동 … · 시작 13:25",
+  "evidence": {
+    "owner": 31456,
+    "runs": [
+      {
+        "what": "claude",
+        "screen": "",
+        "label": "VM 멀티 프로젝트 플랜 남은 항목: PB 환경 확인, 컴파일 오류 0 확인, 실제 표본 대조, 실제 이동 …",
+        "log": ""
+      }
+    ]
+  },
+  "status": "resolved",
+  "notice": true,
+  "actions": [
+    {
+      "at": "2026-12-04T13:26:23+09:00",
+      "by": "VMO",
+      "what": "알림(사건 아님). Claude 조치 없음"
+    }
+  ]
+}

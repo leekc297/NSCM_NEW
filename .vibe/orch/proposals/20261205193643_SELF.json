@@ -1,0 +1,29 @@
+{
+  "id": "20261205193643_SELF",
+  "at": "2026-12-05T19:36:43+09:00",
+  "ms": 1796467003898,
+  "source": "self",
+  "status": "pending",
+  "sig": "vmo_work_areas.csv 에 spec 영역 행 추가 탐지기 spec_scan.py 진단 지시 vmo_work_spec.md",
+  "title": "vmo_work_areas.csv 에 SPEC 영역 행 추가(탐지기 spec_scan.py, 진단 지시 vmo_work_spec.md)",
+  "evidence": "tools/Harness/rules/vmo_work_areas.csv 영역마다 detector, scan_cmd, hint 열이 있음. LOCKFACTS 행 = lockfacts_scan.py, vmo_work_lockfacts.md. 이번 안의 대상에 vmo_work_areas.csv 가 없어 SPEC 행을 넣지 않음. open_proposals.md 에 같은 안 없음",
+  "targets": [
+    "tools/Harness/rules/vmo_work_areas.csv"
+  ],
+  "before_after": "SPEC 영역 행 없음 → SPEC,요구 원장 불일치·미해결·원천 없는 행,^tools/Harness/verify/spec_scan\\.py$|^tools/Harness/prompts/vmo_work_spec\\.md$|^tools/Harness/rules/spec_scan_ignore\\.csv$|^tools/packs/spec/,covered,요구 원장 영역(spec_scan.py Q1~Q6),tools/Harness/verify/spec_scan.py,tools/Harness/prompts/vmo_work_spec.md,...,kinds=greenfield",
+  "verify": "python -c 로 vmo_work_areas.csv 에서 area=SPEC 행 수 확인. 지금 0(2026-12-05 19:33 이전 grep 결과로 SPEC 행 없음 확인, 행 수 측정 명령은 반영 전 미측정) → 기대 1. 영역을 부르는 쪽(orch-checkerscan.js 등)이 kinds 열로 신규 프로젝트에서만 켜는지는 미확인",
+  "rollback": "추가한 행 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205162005_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

@@ -1,0 +1,296 @@
+{
+  "id": "20261204080751_SELF",
+  "title": "P5 팩 selftest",
+  "command": "node tools/packs/selftest_all.js",
+  "started": "2026-12-04 11:58:47",
+  "finished": "2026-12-04 11:59:20",
+  "exit": 0,
+  "sec": 33.5,
+  "packs": [
+    {
+      "name": "mssql",
+      "axis": "asisDb",
+      "keys": {
+        "name": "pack",
+        "axis": "axis",
+        "provides": "provides",
+        "requires": "requires",
+        "selftest": "selftest"
+      },
+      "keyGaps": [
+        "키 없음 skills",
+        "키 없음 members"
+      ],
+      "errors": [],
+      "required": [
+        "asisDb"
+      ],
+      "covered": [
+        "asisDb"
+      ],
+      "unverified": [],
+      "missingMembers": 0,
+      "selftest": "selftest.py",
+      "dir": "tools/packs/asis-db/mssql",
+      "run": {
+        "code": 0,
+        "pass": 16,
+        "fail": 0,
+        "failLines": [],
+        "last": "ALL PASS",
+        "ms": 91
+      },
+      "ok": true
+    },
+    {
+      "name": "csharp-winforms",
+      "axis": "asisLang",
+      "keys": {
+        "name": "name",
+        "axis": "axis",
+        "provides": "provides",
+        "skills": "skills",
+        "requires": "requires",
+        "members": "members",
+        "selftest": "selftest"
+      },
+      "keyGaps": [],
+      "errors": [],
+      "required": [
+        "asisParser"
+      ],
+      "covered": [
+        "asisParser"
+      ],
+      "unverified": [],
+      "missingMembers": 0,
+      "selftest": "selftest.py",
+      "dir": "tools/packs/asis-lang/csharp-winforms",
+      "run": {
+        "code": 0,
+        "pass": 0,
+        "fail": 0,
+        "failLines": [],
+        "last": "ALL PASS · 6/6 PASS · 21.4초",
+        "ms": 21549
+      },
+      "ok": true
+    },
+    {
+      "name": "db-first",
+      "axis": "devMode",
+      "keys": {
+        "name": "name",
+        "axis": "axis",
+        "provides": "provides",
+        "requires": "requires",
+        "members": "members",
+        "selftest": "selftest"
+      },
+      "keyGaps": [
+        "키 없음 skills"
+      ],
+      "errors": [],
+      "required": [
+        "devMode"
+      ],
+      "covered": [
+        "devMode"
+      ],
+      "unverified": [],
+      "missingMembers": 0,
+      "selftest": "selftest.js",
+      "dir": "tools/packs/dev-mode/db-first",
+      "run": {
+        "code": 0,
+        "pass": 6,
+        "fail": 0,
+        "failLines": [],
+        "last": "결과 6/6 통과",
+        "ms": 257
+      },
+      "ok": true
+    },
+    {
+      "name": "springboot35-mybatis",
+      "axis": "tobeBe",
+      "keys": {
+        "name": "name",
+        "axis": "axis",
+        "provides": "provides",
+        "skills": "skills",
+        "selftest": "entry.selftest"
+      },
+      "keyGaps": [
+        "키 없음 requires",
+        "키 없음 members"
+      ],
+      "errors": [],
+      "required": [
+        "genGate"
+      ],
+      "covered": [
+        "genGate"
+      ],
+      "unverified": [
+        "genGate.scaffold,check"
+      ],
+      "missingMembers": 0,
+      "selftest": "selftest.js",
+      "dir": "tools/packs/tobe-be/springboot35-mybatis",
+      "run": {
+        "code": 0,
+        "pass": 9,
+        "fail": 0,
+        "failLines": [],
+        "last": "합계 9/9 통과",
+        "ms": 93
+      },
+      "ok": true
+    },
+    {
+      "name": "oracle19c",
+      "axis": "tobeDb",
+      "keys": {
+        "name": "name",
+        "axis": "axis",
+        "provides": "provides",
+        "skills": "skills",
+        "requires": "requires",
+        "selftest": "entry.selftest"
+      },
+      "keyGaps": [
+        "키 없음 members"
+      ],
+      "errors": [],
+      "required": [
+        "dbConvert"
+      ],
+      "covered": [
+        "dbConvert"
+      ],
+      "unverified": [],
+      "missingMembers": 0,
+      "selftest": "selftest.py",
+      "dir": "tools/packs/tobe-db/oracle19c",
+      "run": {
+        "code": 0,
+        "pass": 11,
+        "fail": 0,
+        "failLines": [],
+        "last": "RESULT PASS 11/11",
+        "ms": 59
+      },
+      "ok": true
+    },
+    {
+      "name": "react18-nscm",
+      "axis": "tobeFe",
+      "keys": {
+        "name": "name",
+        "axis": "axis",
+        "provides": "provides",
+        "skills": "skills",
+        "requires": "requires_tools",
+        "selftest": "selftest"
+      },
+      "keyGaps": [
+        "키 없음 members"
+      ],
+      "errors": [],
+      "required": [
+        "tobeFacts",
+        "genGate"
+      ],
+      "covered": [
+        "tobeFacts",
+        "genGate"
+      ],
+      "unverified": [],
+      "missingMembers": 0,
+      "selftest": "selftest.js",
+      "dir": "tools/packs/tobe-fe/react18-nscm",
+      "run": {
+        "code": 0,
+        "pass": 5,
+        "fail": 0,
+        "failLines": [],
+        "last": "ALL PASS 5/5",
+        "ms": 11283
+      },
+      "ok": true
+    },
+    {
+      "name": "wijmo-flexgrid",
+      "axis": "tobeGrid",
+      "keys": {
+        "name": "name",
+        "axis": "axis",
+        "provides": "provides",
+        "selftest": "entry.selftest"
+      },
+      "keyGaps": [
+        "키 없음 skills",
+        "키 없음 requires",
+        "키 없음 members"
+      ],
+      "errors": [],
+      "required": [
+        "tobeProbe"
+      ],
+      "covered": [
+        "tobeProbe"
+      ],
+      "unverified": [],
+      "missingMembers": 0,
+      "selftest": "selftest.js",
+      "dir": "tools/packs/tobe-grid/wijmo-flexgrid",
+      "run": {
+        "code": 0,
+        "pass": 0,
+        "fail": 0,
+        "failLines": [],
+        "last": "대응 함수 없음 0",
+        "ms": 72
+      },
+      "ok": true
+    }
+  ],
+  "result": {
+    "at": "2026-12-04T02:59:20.774Z",
+    "packs": 7,
+    "pass": 7,
+    "fail": 0,
+    "missingPacks": [],
+    "keyGaps": [
+      "mssql: 키 없음 skills, 키 없음 members",
+      "db-first: 키 없음 skills",
+      "springboot35-mybatis: 키 없음 requires, 키 없음 members",
+      "oracle19c: 키 없음 members",
+      "react18-nscm: 키 없음 members",
+      "wijmo-flexgrid: 키 없음 skills, 키 없음 requires, 키 없음 members"
+    ],
+    "unverified": [
+      "springboot35-mybatis: genGate.scaffold,check"
+    ],
+    "run": true,
+    "strict": false,
+    "sec": 33.4,
+    "ok": true
+  },
+  "stdout_tail": [
+    "PACK {\"name\":\"mssql\",\"axis\":\"asisDb\",\"keys\":{\"name\":\"pack\",\"axis\":\"axis\",\"provides\":\"provides\",\"requires\":\"requires\",\"selftest\":\"selftest\"},\"keyGaps\":[\"키 없음 skills\",\"키 없음 members\"],\"errors\":[],\"required\":[\"asisDb\"],\"covered\":[\"asisDb\"],\"unverified\":[],\"missingMembers\":0,\"selftest\":\"selftest.py\",\"dir\":\"tools/packs/asis-db/mssql\",\"run\":{\"code\":0,\"pass\":16,\"fail\":0,\"failLines\":[],\"last\":\"ALL PASS\",\"ms\":91},\"ok\":true}",
+    "PACK {\"name\":\"csharp-winforms\",\"axis\":\"asisLang\",\"keys\":{\"name\":\"name\",\"axis\":\"axis\",\"provides\":\"provides\",\"skills\":\"skills\",\"requires\":\"requires\",\"members\":\"members\",\"selftest\":\"selftest\"},\"keyGaps\":[],\"errors\":[],\"required\":[\"asisParser\"],\"covered\":[\"asisParser\"],\"unverified\":[],\"missingMembers\":0,\"selftest\":\"selftest.py\",\"dir\":\"tools/packs/asis-lang/csharp-winforms\",\"run\":{\"code\":0,\"pass\":0,\"fail\":0,\"failLines\":[],\"last\":\"ALL PASS · 6/6 PASS · 21.4초\",\"ms\":21549},\"ok\":true}",
+    "PACK {\"name\":\"db-first\",\"axis\":\"devMode\",\"keys\":{\"name\":\"name\",\"axis\":\"axis\",\"provides\":\"provides\",\"requires\":\"requires\",\"members\":\"members\",\"selftest\":\"selftest\"},\"keyGaps\":[\"키 없음 skills\"],\"errors\":[],\"required\":[\"devMode\"],\"covered\":[\"devMode\"],\"unverified\":[],\"missingMembers\":0,\"selftest\":\"selftest.js\",\"dir\":\"tools/packs/dev-mode/db-first\",\"run\":{\"code\":0,\"pass\":6,\"fail\":0,\"failLines\":[],\"last\":\"결과 6/6 통과\",\"ms\":257},\"ok\":true}",
+    "PACK {\"name\":\"springboot35-mybatis\",\"axis\":\"tobeBe\",\"keys\":{\"name\":\"name\",\"axis\":\"axis\",\"provides\":\"provides\",\"skills\":\"skills\",\"selftest\":\"entry.selftest\"},\"keyGaps\":[\"키 없음 requires\",\"키 없음 members\"],\"errors\":[],\"required\":[\"genGate\"],\"covered\":[\"genGate\"],\"unverified\":[\"genGate.scaffold,check\"],\"missingMembers\":0,\"selftest\":\"selftest.js\",\"dir\":\"tools/packs/tobe-be/springboot35-mybatis\",\"run\":{\"code\":0,\"pass\":9,\"fail\":0,\"failLines\":[],\"last\":\"합계 9/9 통과\",\"ms\":93},\"ok\":true}",
+    "PACK {\"name\":\"oracle19c\",\"axis\":\"tobeDb\",\"keys\":{\"name\":\"name\",\"axis\":\"axis\",\"provides\":\"provides\",\"skills\":\"skills\",\"requires\":\"requires\",\"selftest\":\"entry.selftest\"},\"keyGaps\":[\"키 없음 members\"],\"errors\":[],\"required\":[\"dbConvert\"],\"covered\":[\"dbConvert\"],\"unverified\":[],\"missingMembers\":0,\"selftest\":\"selftest.py\",\"dir\":\"tools/packs/tobe-db/oracle19c\",\"run\":{\"code\":0,\"pass\":11,\"fail\":0,\"failLines\":[],\"last\":\"RESULT PASS 11/11\",\"ms\":59},\"ok\":true}",
+    "PACK {\"name\":\"react18-nscm\",\"axis\":\"tobeFe\",\"keys\":{\"name\":\"name\",\"axis\":\"axis\",\"provides\":\"provides\",\"skills\":\"skills\",\"requires\":\"requires_tools\",\"selftest\":\"selftest\"},\"keyGaps\":[\"키 없음 members\"],\"errors\":[],\"required\":[\"tobeFacts\",\"genGate\"],\"covered\":[\"tobeFacts\",\"genGate\"],\"unverified\":[],\"missingMembers\":0,\"selftest\":\"selftest.js\",\"dir\":\"tools/packs/tobe-fe/react18-nscm\",\"run\":{\"code\":0,\"pass\":5,\"fail\":0,\"failLines\":[],\"last\":\"ALL PASS 5/5\",\"ms\":11283},\"ok\":true}",
+    "PACK {\"name\":\"wijmo-flexgrid\",\"axis\":\"tobeGrid\",\"keys\":{\"name\":\"name\",\"axis\":\"axis\",\"provides\":\"provides\",\"selftest\":\"entry.selftest\"},\"keyGaps\":[\"키 없음 skills\",\"키 없음 requires\",\"키 없음 members\"],\"errors\":[],\"required\":[\"tobeProbe\"],\"covered\":[\"tobeProbe\"],\"unverified\":[],\"missingMembers\":0,\"selftest\":\"selftest.js\",\"dir\":\"tools/packs/tobe-grid/wijmo-flexgrid\",\"run\":{\"code\":0,\"pass\":0,\"fail\":0,\"failLines\":[],\"last\":\"대응 함수 없음 0\",\"ms\":72},\"ok\":true}",
+    "ALL PASS 팩 7/7 · 키 빈칸 6팩 · 미검증 계약 1팩 · 33.4s",
+    "RESULT {\"at\":\"2026-12-04T02:59:20.774Z\",\"packs\":7,\"pass\":7,\"fail\":0,\"missingPacks\":[],\"keyGaps\":[\"mssql: 키 없음 skills, 키 없음 members\",\"db-first: 키 없음 skills\",\"springboot35-mybatis: 키 없음 requires, 키 없음 members\",\"oracle19c: 키 없음 members\",\"react18-nscm: 키 없음 members\",\"wijmo-flexgrid: 키 없음 skills, 키 없음 requires, 키 없음 members\"],\"unverified\":[\"springboot35-mybatis: genGate.scaffold,check\"],\"run\":true,\"strict\":false,\"sec\":33.4,\"ok\":true}"
+  ],
+  "pass_count": 7,
+  "pack_count": 7,
+  "pass": true,
+  "pass_rule": "종료 코드 0, 팩 7개, 팩마다 PASS"
+}

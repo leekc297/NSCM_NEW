@@ -1,0 +1,29 @@
+{
+  "name": "mssql",
+  "axis": "tobeDb",
+  "label": "TO-BE DB MSSQL(변환 없음)",
+  "contract_version": "v1",
+  "contract_ref": "tools/packs/contract_v1.json",
+  "project": "PartnerERP_SAMWON",
+  "provides": ["dbConvert"],
+  "skills": [],
+  "skills_note": "MSSQL 스킬 없음. db 스킬은 Oracle 전용이라 넣지 않음",
+  "requires": [],
+  "requires_note": "변환 없음이라 DB 접속, 외부 모듈 없음",
+  "members": [
+    { "path": "tools/packs/tobe-db/mssql/pack.json", "edit": false },
+    { "path": "tools/packs/tobe-db/mssql/contract.js", "edit": false },
+    { "path": "tools/packs/tobe-db/mssql/selftest.js", "edit": false }
+  ],
+  "entry": {
+    "contract": "contract.js",
+    "selftest": "selftest.js"
+  },
+  "selftest": "selftest.js",
+  "dbConvert": {
+    "rules": [],
+    "check": "AS-IS, TO-BE 모두 MSSQL 이라 변환 없음. 근거 contract_v1.json dbConvert note(109줄), Doc/VM_MULTI_PROJECT_PLAN_20261202.md 94줄 SAMWON TO-BE DB mssql(변환 없음)"
+  },
+  "written_at": "2026-12-05",
+  "proposal": "20261204233833_SELF"
+}

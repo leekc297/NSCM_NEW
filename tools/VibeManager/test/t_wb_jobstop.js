@@ -57,6 +57,13 @@ const lastBusy = w => w.got.filter(m => m.type === 'busy').pop() || null;
   chk('실행 중 창에서 중지 = VMW 화면 중지 요청', M.mirrorStop(A) === true);
   const d2 = await waitEnd(j2.id);
   chk('중지 뒤 작업 끝 · job=false', !!d2 && !jr.runningScreen('TST0001') && lastBusy(A).job === false, d2 && d2.screens.map(s => `${s.id}:${s.status}`).join(' '));
+  // 개선안 20261204190219_SELF: VMW 작업에서 입장 대기(admit) 중인 화면 창 = 업무 이름과 대기 사유, 실행 전이라 job=false
+  { const D = fakeWb('TST0003'); const j3 = jr.create({ itemLabel: chain.label, screens: ['TST0003'], onFail: 'continue', autoAnswer: false });
+    const s3 = j3.screens.find(x => x.id === 'TST0003'); jr.setWait(s3, 'admit', '부하 기준 초과 시험');
+    const b = lastBusy(D);
+    chk('입장 대기 화면 창: 업무 이름과 대기 사유 표시', !!b && (b.labels || []).some(x => x.includes(j3.id) && x.includes('입장 대기') && x.includes('부하 기준 초과 시험')) && !!b.chain && b.chain.label === chain.label && String(b.chain.wait).includes('부하 기준 초과 시험'), JSON.stringify(b));
+    chk('입장 대기 화면 창: 실행 전이라 job=false', !!b && b.job === false && jr.runningScreen('TST0003') === '', JSON.stringify(b));
+    s3.status = 'wait'; s3.summary = ''; jr.clearWait(s3); }
   panels.clear(); try { jr.dispose(); } catch { } try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })();

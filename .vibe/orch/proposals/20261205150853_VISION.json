@@ -1,0 +1,65 @@
+{
+  "id": "20261205150853_VISION",
+  "at": "2026-12-05T15:08:53+09:00",
+  "ms": 1796450933766,
+  "source": "vision",
+  "status": "pending",
+  "sig": "ln|useraxis|postreporttail",
+  "title": "개념 재정립: VMA 보고 뒤 남은 작업을 요청 소유 기준으로 처리",
+  "evidence": "workbench.js:1363-1377 settle, 1414-1419 bgOpen와 알림 턴 재진행, 1465-1471 bgOnly 마감. events.jsonl 12-04 17:33:26~17:41:51, 18:00:16~18:16:12(win vma, wb 1) claude.result와 claude.label 대조. memory feedback_vma_no_wait_other_session_20261203.md:13. 10_RULES_KEEP.md:182 H22 · 진단 사다리 묶음 L4|useraxis|postReportTail · 문서 .vibe/orch/vision/concept_20261205_L4_useraxis_postReportTail.md",
+  "targets": [
+    "tools/VibeManager/workbench.js",
+    "tools/VibeManager/run-rule.js",
+    "tools/VibeManager/rules/10_RULES_KEEP.md",
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/user_checks.json",
+    "tools/VibeManager/test/t_wb_vma_bgonly.js",
+    "tools/Harness/harness.json"
+  ],
+  "before_after": "변경 전: 보고 뒤 남은 작업을 프로세스 생존과 백그라운드 표시로만 보고, 백그라운드만 남으면 완료로 마감했다가 알림이 올 때마다 다시 진행 중으로 바꿈. 변경 후: 남은 작업을 이 요청에 필요한 작업과 다른 세션 감시로 나눔. 이 요청 작업은 끝날 때까지 기다려 최종 보고 1회, 감시는 VMA 실행에서 떼어 VMO 감시로 넘기고 AI 를 깨우지 않음.",
+  "verify": "명령: events.jsonl 에서 win=vma 실행별로 보고(첫 claude.result) 뒤 claude.label 없는 claude.result 수와 보고 뒤 claude.end 까지 시간을 집계함. 지금 값: 12-04 창1 실행 2건, 사용자 입력 없는 결과 6회와 4회, 보고 뒤 지속 8분 25초와 15분 56초. 기대값: 사용자 입력 없는 결과 0회, 감시만 남은 실행의 보고 뒤 지속 0초, 측정 요청의 최종 보고 1회. 시험: node tools/VibeManager/test/t_wb_vma_bgonly.js 갱신본 통과",
+  "rollback": "git 으로 workbench.js, run-rule.js, 10_RULES_KEEP.md, orch-usercheck.js, user_checks.json, 시험 파일 변경을 되돌림. 또는 harness.json vma.ownerSplit 을 false 로 바꿔 종전 bgOnly 동작으로 돌림",
+  "impact": "core",
+  "level": "L4",
+  "levelWhy": "같은 목적 축(postReportTail) 사용자 지적 3건이 7일 안에 나옴(U66, U67, U68). 12-03 구조 보완(bgOnly) 뒤 12-04 VMA 창1 실행 2건에서 보고 뒤 사용자 입력 없는 결과가 10회 나오고, 보고 뒤 실행이 8분 25초, 15분 56초 이어짐",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "VMA 가 보고한 뒤 다른 세션 작업을 지켜보느라 창이 묶이지 않습니다. 직접 시킨 측정은 끝까지 기다렸다가 결과를 한 번에 보고합니다.",
+    "risk": "남은 작업을 잘못 나누면 측정 결과가 없어지거나 VMA 가 다시 묶입니다.",
+    "undo": "변경 파일을 되돌리거나 환경설정 값 하나(vma.ownerSplit)를 끄면 지금 방식으로 돌아갑니다."
+  },
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "workbench.js",
+        "fn": "settle"
+      },
+      {
+        "file": "workbench.js",
+        "fn": "claudeInject"
+      }
+    ],
+    "events": [
+      {
+        "type": "claude.bgOnly",
+        "noRunId": false,
+        "running": false
+      }
+    ],
+    "unparsed": [
+      "보고 뒤 claude.end 지연"
+    ]
+  },
+  "kind": "fix",
+  "park": {
+    "group": "기능 추가",
+    "at": "2026-12-05 15:09:05",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801634945995,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

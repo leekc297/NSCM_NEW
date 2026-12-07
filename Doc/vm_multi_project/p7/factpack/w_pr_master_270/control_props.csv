@@ -1,0 +1,204 @@
+﻿variant,file,class,control,control_line,line,prop_kind,type,prop,value
+current,w_pr_master_270.srw,w_pr_master_270,w_pr_master_270,10,11,property,integer,width,6679
+current,w_pr_master_270.srw,w_pr_master_270,w_pr_master_270,10,12,other,,,dw_4 dw_4
+current,w_pr_master_270.srw,w_pr_master_270,w_pr_master_270,10,13,other,,,dw_1 dw_1
+current,w_pr_master_270.srw,w_pr_master_270,dw_c1,82,83,property,string,dataobject,"""dw_pr_master_270_c1"""
+current,w_pr_master_270.srw,w_pr_master_270,dw_t1,86,87,property,integer,y,580
+current,w_pr_master_270.srw,w_pr_master_270,dw_t1,86,88,property,integer,width,4274
+current,w_pr_master_270.srw,w_pr_master_270,dw_t1,86,89,property,string,dataobject,"""dw_pr_master_270_t1"""
+current,w_pr_master_270.srw,w_pr_master_270,dw_t1,86,90,property,boolean,ib_notmodified_check,false
+current,w_pr_master_270.srw,w_pr_master_270,dw_4,158,159,property,integer,x,4974
+current,w_pr_master_270.srw,w_pr_master_270,dw_4,158,160,property,integer,y,112
+current,w_pr_master_270.srw,w_pr_master_270,dw_4,158,161,property,integer,width,603
+current,w_pr_master_270.srw,w_pr_master_270,dw_4,158,162,property,integer,height,156
+current,w_pr_master_270.srw,w_pr_master_270,dw_4,158,163,property,integer,taborder,40
+current,w_pr_master_270.srw,w_pr_master_270,dw_4,158,164,property,boolean,bringtotop,true
+current,w_pr_master_270.srw,w_pr_master_270,dw_4,158,165,property,string,title,"""가공계획작성"""
+current,w_pr_master_270.srw,w_pr_master_270,dw_4,158,166,property,string,is_img_src,""".\image\button_small\b_dw_print.gif"""
+current,w_pr_master_270.srw,w_pr_master_270,dw_1,191,192,property,integer,x,5632
+current,w_pr_master_270.srw,w_pr_master_270,dw_1,191,193,property,integer,y,112
+current,w_pr_master_270.srw,w_pr_master_270,dw_1,191,194,property,integer,width,603
+current,w_pr_master_270.srw,w_pr_master_270,dw_1,191,195,property,integer,height,156
+current,w_pr_master_270.srw,w_pr_master_270,dw_1,191,196,property,integer,taborder,50
+current,w_pr_master_270.srw,w_pr_master_270,dw_1,191,197,property,boolean,bringtotop,true
+current,w_pr_master_270.srw,w_pr_master_270,dw_1,191,198,property,string,title,"""제조5팀계획작성"""
+current,w_pr_master_270.srw,w_pr_master_270,dw_1,191,199,property,string,is_img_src,""".\image\button_small\b_dw_print.gif"""
+current,w_common_r22.srw,w_common_r22,w_common_r22,14,15,property,boolean,visible,true
+current,w_common_r22.srw,w_common_r22,w_common_r22,14,16,event_decl,,ue_ok,( )
+current,w_common_r22.srw,w_common_r22,w_common_r22,14,17,other,,,dw_c1 dw_c1
+current,w_common_r22.srw,w_common_r22,w_common_r22,14,18,other,,,dw_t1 dw_t1
+current,w_common_r22.srw,w_common_r22,w_common_r22,14,19,other,,,gb_c1 gb_c1
+current,w_common_r22.srw,w_common_r22,w_common_r22,14,20,other,,,gb_t1 gb_t1
+current,w_common_r22.srw,w_common_r22,p_print,313,314,property,boolean,visible,false
+current,w_common_r22.srw,w_common_r22,dw_c1,317,318,property,integer,x,475
+current,w_common_r22.srw,w_common_r22,dw_c1,317,319,property,integer,y,120
+current,w_common_r22.srw,w_common_r22,dw_c1,317,320,property,integer,width,4297
+current,w_common_r22.srw,w_common_r22,dw_c1,317,321,property,integer,height,140
+current,w_common_r22.srw,w_common_r22,dw_c1,317,322,property,boolean,bringtotop,true
+current,w_common_r22.srw,w_common_r22,dw_c1,317,323,property,boolean,border,false
+current,w_common_r22.srw,w_common_r22,dw_c1,317,324,property,borderstyle,borderstyle,stylebox!
+current,w_common_r22.srw,w_common_r22,dw_t1,330,331,event_decl,,ue_check_duplicate,( )
+current,w_common_r22.srw,w_common_r22,dw_t1,330,332,property,integer,x,466
+current,w_common_r22.srw,w_common_r22,dw_t1,330,333,property,integer,y,596
+current,w_common_r22.srw,w_common_r22,dw_t1,330,334,property,integer,width,4311
+current,w_common_r22.srw,w_common_r22,dw_t1,330,335,property,integer,taborder,20
+current,w_common_r22.srw,w_common_r22,dw_t1,330,336,property,boolean,bringtotop,true
+current,w_common_r22.srw,w_common_r22,dw_t1,330,337,property,boolean,hscrollbar,true
+current,w_common_r22.srw,w_common_r22,dw_t1,330,338,property,boolean,vscrollbar,true
+current,w_common_r22.srw,w_common_r22,dw_t1,330,339,property,boolean,hsplitscroll,true
+current,w_common_r22.srw,w_common_r22,dw_t1,330,340,property,borderstyle,borderstyle,stylebox!
+current,w_common_r22.srw,w_common_r22,dw_t1,330,341,property,string,is_type,"""grid_t"""
+current,w_common_r22.srw,w_common_r22,gb_c1,481,482,property,integer,x,443
+current,w_common_r22.srw,w_common_r22,gb_c1,481,483,property,integer,y,48
+current,w_common_r22.srw,w_common_r22,gb_c1,481,484,property,integer,width,4613
+current,w_common_r22.srw,w_common_r22,gb_c1,481,485,property,integer,height,256
+current,w_common_r22.srw,w_common_r22,gb_c1,481,486,property,integer,taborder,10
+current,w_common_r22.srw,w_common_r22,gb_c1,481,487,property,integer,textsize,-9
+current,w_common_r22.srw,w_common_r22,gb_c1,481,488,property,fontcharset,fontcharset,hangeul!
+current,w_common_r22.srw,w_common_r22,gb_c1,481,489,property,fontfamily,fontfamily,modern!
+current,w_common_r22.srw,w_common_r22,gb_c1,481,490,property,string,facename,"""나눔고딕"""
+current,w_common_r22.srw,w_common_r22,gb_c1,481,491,property,borderstyle,borderstyle,stylebox!
+current,w_common_r22.srw,w_common_r22,gb_t1,494,495,property,integer,x,425
+current,w_common_r22.srw,w_common_r22,gb_t1,494,496,property,integer,y,516
+current,w_common_r22.srw,w_common_r22,gb_t1,494,497,property,integer,width,4613
+current,w_common_r22.srw,w_common_r22,gb_t1,494,498,property,integer,height,272
+current,w_common_r22.srw,w_common_r22,gb_t1,494,499,property,integer,taborder,60
+current,w_common_r22.srw,w_common_r22,gb_t1,494,500,property,integer,textsize,-9
+current,w_common_r22.srw,w_common_r22,gb_t1,494,501,property,fontcharset,fontcharset,hangeul!
+current,w_common_r22.srw,w_common_r22,gb_t1,494,502,property,fontfamily,fontfamily,modern!
+current,w_common_r22.srw,w_common_r22,gb_t1,494,503,property,string,facename,"""나눔고딕"""
+current,w_common_r22.srw,w_common_r22,gb_t1,494,504,property,borderstyle,borderstyle,stylebox!
+current,w_common.srw,w_common,w_common,36,37,property,boolean,visible,false
+current,w_common.srw,w_common,w_common,36,38,property,integer,width,4718
+current,w_common.srw,w_common,w_common,36,39,property,integer,height,4540
+current,w_common.srw,w_common,w_common,36,40,property,boolean,border,false
+current,w_common.srw,w_common,w_common,36,41,property,windowtype,windowtype,child!
+current,w_common.srw,w_common,w_common,36,42,property,string,icon,"""AppIcon!"""
+current,w_common.srw,w_common,w_common,36,43,event_decl,,syscommand,pbm_syscommand
+current,w_common.srw,w_common,w_common,36,44,event_decl,,ue_add_fav,( )
+current,w_common.srw,w_common,w_common,36,45,event_decl,,ue_cancel,( )
+current,w_common.srw,w_common,w_common,36,46,event_decl,,ue_check_popup,( )
+current,w_common.srw,w_common,w_common,36,47,event_decl,,ue_clear_popup,( )
+current,w_common.srw,w_common,w_common,36,48,event_decl,,ue_clipboard_copy,( )
+current,w_common.srw,w_common,w_common,36,49,event_decl,,ue_clipboard_paste,( )
+current,w_common.srw,w_common,w_common,36,50,event_decl,,ue_close,( )
+current,w_common.srw,w_common,w_common,36,51,event_decl,,ue_copy,( )
+current,w_common.srw,w_common,w_common,36,52,event_decl,,ue_delete,( )
+current,w_common.srw,w_common,w_common,36,53,event_decl,,ue_delete_fav,( )
+current,w_common.srw,w_common,w_common,36,54,event_decl,,ue_detail,( )
+current,w_common.srw,w_common,w_common,36,55,event_decl,,ue_download,( )
+current,w_common.srw,w_common,w_common,36,56,event_decl,,ue_download_form,( )
+current,w_common.srw,w_common,w_common,36,57,event_decl,,ue_dw_position,( string as_flg )
+current,w_common.srw,w_common,w_common,36,58,event_decl,,ue_filter,( )
+current,w_common.srw,w_common,w_common,36,59,event_decl,,ue_find,( )
+current,w_common.srw,w_common,w_common,36,60,event_decl,,ue_first,( )
+current,w_common.srw,w_common,w_common,36,61,event_decl,,ue_insert,( )
+current,w_common.srw,w_common,w_common,36,62,event_decl,,ue_item_view,( )
+current,w_common.srw,w_common,w_common,36,63,event_decl,,ue_last,( )
+current,w_common.srw,w_common,w_common,36,64,event_decl,,ue_menu,( )
+current,w_common.srw,w_common,w_common,36,65,event_decl,,ue_menu_enabled,( )
+current,w_common.srw,w_common,w_common,36,66,event_decl,,ue_menu_enabled_window,( )
+current,w_common.srw,w_common,w_common,36,67,event_decl,,ue_next,( )
+current,w_common.srw,w_common,w_common,36,68,event_decl,,ue_obj_enabled,( boolean ab_flag )
+current,w_common.srw,w_common,w_common,36,69,event_decl,,ue_open,( )
+current,w_common.srw,w_common,w_common,36,70,event_decl,,ue_open_child,( )
+current,w_common.srw,w_common,w_common,36,71,event_decl,,ue_print,( )
+current,w_common.srw,w_common,w_common,36,72,event_decl,,ue_prior,( )
+current,w_common.srw,w_common,w_common,36,73,event_decl,,ue_resize,( )
+current,w_common.srw,w_common,w_common,36,74,event_decl,,ue_save,( )
+current,w_common.srw,w_common,w_common,36,75,event_decl,,ue_select_mode,( )
+current,w_common.srw,w_common,w_common,36,76,event_decl,,ue_sort,( )
+current,w_common.srw,w_common,w_common,36,77,event_decl,,ue_update,( )
+current,w_common.srw,w_common,w_common,36,78,event_decl,,ue_upload,( )
+current,w_common.srw,w_common,w_common,36,79,event_decl,,ue_mousemove,( string as_focus_name )
+current,w_common.srw,w_common,w_common,36,80,event_decl,,ue_clear,( )
+current,w_common.srw,w_common,w_common,36,81,event_decl,,ue_dw_print,( ref datawindow adw_t )
+current,w_common.srw,w_common,w_common,36,82,event_decl,,ue_retrieve,( )
+current,w_common.srw,w_common,w_common,36,83,event_decl,,ue_add_fav_menu,( )
+current,w_common.srw,w_common,w_common,36,84,event_decl,,ue_condition,( )
+current,w_common.srw,w_common,w_common,36,85,event_decl,,ue_set_message,( string as_msg )
+current,w_common.srw,w_common,w_common,36,86,event_decl,,type,string ue_get_message ( )
+current,w_common.srw,w_common,w_common,36,87,event_decl,,ue_settransobject,( )
+current,w_common.srw,w_common,w_common,36,88,other,,,p_background_round p_background_round
+current,w_common.srw,w_common,w_common,36,89,other,,,p_retrieve p_retrieve
+current,w_common.srw,w_common,w_common,36,90,other,,,p_insert p_insert
+current,w_common.srw,w_common,w_common,36,91,other,,,p_update p_update
+current,w_common.srw,w_common,w_common,36,92,other,,,p_delete p_delete
+current,w_common.srw,w_common,w_common,36,93,other,,,p_copy p_copy
+current,w_common.srw,w_common,w_common,36,94,other,,,p_detail p_detail
+current,w_common.srw,w_common,w_common,36,95,other,,,p_close p_close
+current,w_common.srw,w_common,w_common,36,96,other,,,p_temp p_temp
+current,w_common.srw,w_common,w_common,36,97,other,,,dw_submenu_sort dw_submenu_sort
+current,w_common.srw,w_common,w_common,36,98,other,,,st_menu st_menu
+current,w_common.srw,w_common,w_common,36,99,other,,,p_ok p_ok
+current,w_common.srw,w_common,w_common,36,100,other,,,p_cancel p_cancel
+current,w_common.srw,w_common,w_common,36,101,other,,,p_download p_download
+current,w_common.srw,w_common,w_common,36,102,other,,,p_print p_print
+current,w_common.srw,w_common,p_background_round,1020,1021,event_decl,,ue_mousemove,pbm_mousemove
+current,w_common.srw,w_common,p_background_round,1020,1022,property,integer,x,352
+current,w_common.srw,w_common,p_background_round,1020,1023,property,integer,width,41
+current,w_common.srw,w_common,p_background_round,1020,1024,property,integer,height,36
+current,w_common.srw,w_common,p_background_round,1020,1025,property,boolean,originalsize,true
+current,w_common.srw,w_common,p_background_round,1020,1026,property,string,picturename,""".\image\skin01\background_round.jpg"""
+current,w_common.srw,w_common,p_background_round,1020,1027,property,boolean,focusrectangle,false
+current,w_common.srw,w_common,p_retrieve,1038,1039,property,string,tag,"""50"""
+current,w_common.srw,w_common,p_retrieve,1038,1040,property,integer,x,32
+current,w_common.srw,w_common,p_retrieve,1038,1041,property,integer,y,344
+current,w_common.srw,w_common,p_insert,1048,1049,property,string,tag,"""0"""
+current,w_common.srw,w_common,p_insert,1048,1050,property,integer,x,32
+current,w_common.srw,w_common,p_insert,1048,1051,property,integer,y,620
+current,w_common.srw,w_common,p_update,1057,1058,property,string,tag,"""0"""
+current,w_common.srw,w_common,p_update,1057,1059,property,integer,x,32
+current,w_common.srw,w_common,p_update,1057,1060,property,integer,y,900
+current,w_common.srw,w_common,p_delete,1067,1068,property,integer,x,32
+current,w_common.srw,w_common,p_delete,1067,1069,property,integer,y,1180
+current,w_common.srw,w_common,p_copy,1075,1076,property,integer,x,32
+current,w_common.srw,w_common,p_copy,1075,1077,property,integer,y,1460
+current,w_common.srw,w_common,p_detail,1083,1084,property,integer,x,32
+current,w_common.srw,w_common,p_detail,1083,1085,property,integer,y,1740
+current,w_common.srw,w_common,p_close,1091,1092,property,integer,x,32
+current,w_common.srw,w_common,p_close,1091,1093,property,integer,y,36
+current,w_common.srw,w_common,p_temp,1099,1100,property,boolean,visible,false
+current,w_common.srw,w_common,p_temp,1099,1101,property,integer,x,55
+current,w_common.srw,w_common,p_temp,1099,1102,property,integer,y,3192
+current,w_common.srw,w_common,p_temp,1099,1103,property,integer,width,274
+current,w_common.srw,w_common,p_temp,1099,1104,property,integer,height,144
+current,w_common.srw,w_common,p_temp,1099,1105,property,boolean,originalsize,true
+current,w_common.srw,w_common,p_temp,1099,1106,property,boolean,focusrectangle,false
+current,w_common.srw,w_common,dw_submenu_sort,1131,1132,property,boolean,visible,false
+current,w_common.srw,w_common,dw_submenu_sort,1131,1133,property,integer,x,41
+current,w_common.srw,w_common,dw_submenu_sort,1131,1134,property,integer,y,3348
+current,w_common.srw,w_common,dw_submenu_sort,1131,1135,property,integer,width,622
+current,w_common.srw,w_common,dw_submenu_sort,1131,1136,property,integer,height,704
+current,w_common.srw,w_common,dw_submenu_sort,1131,1137,property,integer,taborder,10
+current,w_common.srw,w_common,dw_submenu_sort,1131,1138,property,boolean,bringtotop,true
+current,w_common.srw,w_common,dw_submenu_sort,1131,1139,property,boolean,titlebar,true
+current,w_common.srw,w_common,dw_submenu_sort,1131,1140,property,string,title,"""작업버튼순서적용"""
+current,w_common.srw,w_common,dw_submenu_sort,1131,1141,property,string,dataobject,"""dw_cm_submenu_sort"""
+current,w_common.srw,w_common,dw_submenu_sort,1131,1142,property,boolean,livescroll,true
+current,w_common.srw,w_common,dw_submenu_sort,1131,1143,property,borderstyle,borderstyle,stylelowered!
+current,w_common.srw,w_common,st_menu,1146,1147,event_decl,,ue_mousemove,pbm_mousemove
+current,w_common.srw,w_common,st_menu,1146,1148,property,integer,x,5
+current,w_common.srw,w_common,st_menu,1146,1149,property,integer,width,347
+current,w_common.srw,w_common,st_menu,1146,1150,property,integer,height,1888
+current,w_common.srw,w_common,st_menu,1146,1151,property,integer,textsize,-12
+current,w_common.srw,w_common,st_menu,1146,1152,property,integer,weight,400
+current,w_common.srw,w_common,st_menu,1146,1153,property,fontcharset,fontcharset,ansi!
+current,w_common.srw,w_common,st_menu,1146,1154,property,fontpitch,fontpitch,variable!
+current,w_common.srw,w_common,st_menu,1146,1155,property,fontfamily,fontfamily,swiss!
+current,w_common.srw,w_common,st_menu,1146,1156,property,string,facename,"""Tahoma"""
+current,w_common.srw,w_common,st_menu,1146,1157,property,long,textcolor,33554432
+current,w_common.srw,w_common,st_menu,1146,1158,property,long,backcolor,67108864
+current,w_common.srw,w_common,st_menu,1146,1159,property,boolean,focusrectangle,false
+current,w_common.srw,w_common,p_ok,1170,1171,property,string,tag,"""50"""
+current,w_common.srw,w_common,p_ok,1170,1172,property,integer,x,32
+current,w_common.srw,w_common,p_ok,1170,1173,property,integer,y,2020
+current,w_common.srw,w_common,p_cancel,1179,1180,property,integer,x,32
+current,w_common.srw,w_common,p_cancel,1179,1181,property,integer,y,2300
+current,w_common.srw,w_common,p_download,1187,1188,property,string,tag,"""50"""
+current,w_common.srw,w_common,p_download,1187,1189,property,boolean,visible,false
+current,w_common.srw,w_common,p_download,1187,1190,property,integer,x,32
+current,w_common.srw,w_common,p_download,1187,1191,property,integer,y,2580
+current,w_common.srw,w_common,p_print,1197,1198,property,string,tag,"""50"""
+current,w_common.srw,w_common,p_print,1197,1199,property,integer,x,32
+current,w_common.srw,w_common,p_print,1197,1200,property,integer,y,2860

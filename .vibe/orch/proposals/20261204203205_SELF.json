@@ -1,0 +1,36 @@
+{
+  "id": "20261204203205_SELF",
+  "at": "2026-12-04T20:32:05+09:00",
+  "ms": 1796383925047,
+  "source": "self",
+  "status": "pending",
+  "sig": "python vibe_ctx.py resolve 의 excludescreens envfiles 를 js 와 같이 project.json 먼저 읽기",
+  "title": "Python vibe_ctx.py resolve 의 excludeScreens, envFiles 를 JS 와 같이 project.json 먼저 읽기",
+  "evidence": "tools/Harness/vibe_ctx.py 439~445줄은 layout 과 상관없이 get('envFiles'), get('excludeScreenPatterns') 만 읽음. 이번에 고친 JS vibe-ctx.js resolve() 는 non-legacy 에서 project.json 값을 먼저 읽음",
+  "targets": [
+    "tools/Harness/vibe_ctx.py",
+    "tools/VibeManager/test/t_vibe_ctx.js"
+  ],
+  "before_after": "non-legacy 프로젝트의 excludeScreens, envFiles: Python = VS Code 설정 → Python = project.json 배열 우선(JS 와 같음). legacy-in-repo 는 그대로",
+  "verify": "t_vibe_ctx.js 에 C8 다른 layout 사례로 JS·Python resolve excludeScreens, envFiles 대조를 추가해 차이 0 확인. 반영 전 미측정",
+  "rollback": "vibe_ctx.py 백업 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:44:36",
+      "by": "VMO",
+      "what": "반영 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261205161947_SELF): Python resolve 의 non-legacy excludeScreens, envFiles 를 project.json 먼저 읽기(JS 206~214줄과 차이) / vibe-ctx.js resolve 206~214줄에만 있음, vibe_ctx.py resolve 에 없음"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204194547_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

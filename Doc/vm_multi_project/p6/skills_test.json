@@ -1,0 +1,536 @@
+{
+  "proposal": "20261204194557_SELF",
+  "title": "스킬 표 시험(내려받기 0)",
+  "measuredAt": "2026-12-04T12:57:49.116Z",
+  "node": "v24.22.2",
+  "command": "node %TEMP%\\vm_p6_skills_test.js C:/Projects/NSCM Doc/vm_multi_project/p6/skills_test.json",
+  "module": "tools/VibeManager/vm-skills.js table, candidates, install (읽기만)",
+  "packsDir": "tools/packs",
+  "projects": [
+    {
+      "id": "NSCM",
+      "kind": "현재 프로젝트",
+      "packs": {
+        "asisLang": "csharp-winforms",
+        "asisDb": "mssql",
+        "tobeFe": "react18-nscm",
+        "tobeGrid": "wijmo-flexgrid",
+        "tobeBe": "springboot35-mybatis",
+        "tobeDb": "oracle19c",
+        "devMode": "db-first"
+      },
+      "packList": [
+        {
+          "axis": "asisLang",
+          "name": "csharp-winforms",
+          "missing": false,
+          "error": ""
+        },
+        {
+          "axis": "asisDb",
+          "name": "mssql",
+          "missing": false,
+          "error": ""
+        },
+        {
+          "axis": "tobeFe",
+          "name": "react18-nscm",
+          "missing": false,
+          "error": ""
+        },
+        {
+          "axis": "tobeGrid",
+          "name": "wijmo-flexgrid",
+          "missing": false,
+          "error": ""
+        },
+        {
+          "axis": "tobeBe",
+          "name": "springboot35-mybatis",
+          "missing": false,
+          "error": ""
+        },
+        {
+          "axis": "tobeDb",
+          "name": "oracle19c",
+          "missing": false,
+          "error": ""
+        },
+        {
+          "axis": "devMode",
+          "name": "db-first",
+          "missing": false,
+          "error": ""
+        }
+      ],
+      "counts": {
+        "need": 6,
+        "installed": 6,
+        "missing": 0
+      },
+      "byStatus": {
+        "설치됨": 6
+      },
+      "byNeed": {
+        "required": 4,
+        "recommended": 2
+      },
+      "rows": [
+        {
+          "name": "csharp-expert",
+          "need": "required",
+          "status": "설치됨",
+          "version": "",
+          "from": [
+            "asisLang/csharp-winforms"
+          ],
+          "places": [
+            "사용자"
+          ],
+          "steps": []
+        },
+        {
+          "name": "db",
+          "need": "required",
+          "status": "설치됨",
+          "version": "",
+          "from": [
+            "tobeDb/oracle19c",
+            "devMode/db-first"
+          ],
+          "places": [
+            "사용자"
+          ],
+          "steps": []
+        },
+        {
+          "name": "java-springboot",
+          "need": "required",
+          "status": "설치됨",
+          "version": "",
+          "from": [
+            "tobeBe/springboot35-mybatis"
+          ],
+          "places": [
+            "사용자"
+          ],
+          "steps": []
+        },
+        {
+          "name": "winforms-expert",
+          "need": "required",
+          "status": "설치됨",
+          "version": "",
+          "from": [
+            "asisLang/csharp-winforms"
+          ],
+          "places": [
+            "사용자"
+          ],
+          "steps": []
+        },
+        {
+          "name": "vercel-react-best-practices",
+          "need": "recommended",
+          "status": "설치됨",
+          "version": "1.0.0",
+          "from": [
+            "tobeFe/react18-nscm"
+          ],
+          "places": [
+            "사용자"
+          ],
+          "steps": []
+        },
+        {
+          "name": "webapp-testing",
+          "need": "recommended",
+          "status": "설치됨",
+          "version": "",
+          "from": [
+            "tobeGrid/wijmo-flexgrid"
+          ],
+          "places": [
+            "사용자"
+          ],
+          "steps": []
+        }
+      ],
+      "drafts": [],
+      "candidates": [],
+      "installedTotal": 16
+    },
+    {
+      "id": "T1_CONVERT",
+      "kind": "전환(C# WinForms → React, Spring, Oracle)",
+      "packs": {
+        "asisLang": "csharp-winforms",
+        "asisDb": "mssql",
+        "tobeFe": "react18-nscm",
+        "tobeBe": "springboot35-mybatis",
+        "tobeDb": "oracle19c"
+      },
+      "packList": [
+        {
+          "axis": "asisLang",
+          "name": "csharp-winforms",
+          "missing": false,
+          "error": ""
+        },
+        {
+          "axis": "asisDb",
+          "name": "mssql",
+          "missing": false,
+          "error": ""
+        },
+        {
+          "axis": "tobeFe",
+          "name": "react18-nscm",
+          "missing": false,
+          "error": ""
+        },
+        {
+          "axis": "tobeBe",
+          "name": "springboot35-mybatis",
+          "missing": false,
+          "error": ""
+        },
+        {
+          "axis": "tobeDb",
+          "name": "oracle19c",
+          "missing": false,
+          "error": ""
+        }
+      ],
+      "counts": {
+        "need": 5,
+        "installed": 5,
+        "missing": 0
+      },
+      "byStatus": {
+        "설치됨": 5
+      },
+      "byNeed": {
+        "required": 4,
+        "recommended": 1
+      },
+      "rows": [
+        {
+          "name": "csharp-expert",
+          "need": "required",
+          "status": "설치됨",
+          "version": "",
+          "from": [
+            "asisLang/csharp-winforms"
+          ],
+          "places": [
+            "사용자"
+          ],
+          "steps": []
+        },
+        {
+          "name": "db",
+          "need": "required",
+          "status": "설치됨",
+          "version": "",
+          "from": [
+            "tobeDb/oracle19c"
+          ],
+          "places": [
+            "사용자"
+          ],
+          "steps": []
+        },
+        {
+          "name": "java-springboot",
+          "need": "required",
+          "status": "설치됨",
+          "version": "",
+          "from": [
+            "tobeBe/springboot35-mybatis"
+          ],
+          "places": [
+            "사용자"
+          ],
+          "steps": []
+        },
+        {
+          "name": "winforms-expert",
+          "need": "required",
+          "status": "설치됨",
+          "version": "",
+          "from": [
+            "asisLang/csharp-winforms"
+          ],
+          "places": [
+            "사용자"
+          ],
+          "steps": []
+        },
+        {
+          "name": "vercel-react-best-practices",
+          "need": "recommended",
+          "status": "설치됨",
+          "version": "1.0.0",
+          "from": [
+            "tobeFe/react18-nscm"
+          ],
+          "places": [
+            "사용자"
+          ],
+          "steps": []
+        }
+      ],
+      "drafts": [],
+      "candidates": [],
+      "installedTotal": 14
+    },
+    {
+      "id": "T2_NEW",
+      "kind": "신규(TO-BE 만, 프로젝트 선언 스킬 포함)",
+      "packs": {
+        "tobeFe": "react18-nscm",
+        "tobeBe": "springboot35-mybatis",
+        "tobeDb": "oracle19c",
+        "devMode": "db-first"
+      },
+      "packList": [
+        {
+          "axis": "tobeFe",
+          "name": "react18-nscm",
+          "missing": false,
+          "error": ""
+        },
+        {
+          "axis": "tobeBe",
+          "name": "springboot35-mybatis",
+          "missing": false,
+          "error": ""
+        },
+        {
+          "axis": "tobeDb",
+          "name": "oracle19c",
+          "missing": false,
+          "error": ""
+        },
+        {
+          "axis": "devMode",
+          "name": "db-first",
+          "missing": false,
+          "error": ""
+        }
+      ],
+      "counts": {
+        "need": 5,
+        "installed": 4,
+        "missing": 1
+      },
+      "byStatus": {
+        "설치됨": 4,
+        "없음": 1
+      },
+      "byNeed": {
+        "required": 3,
+        "recommended": 2
+      },
+      "rows": [
+        {
+          "name": "db",
+          "need": "required",
+          "status": "설치됨",
+          "version": "",
+          "from": [
+            "tobeDb/oracle19c",
+            "devMode/db-first"
+          ],
+          "places": [
+            "사용자"
+          ],
+          "steps": []
+        },
+        {
+          "name": "java-springboot",
+          "need": "required",
+          "status": "설치됨",
+          "version": "",
+          "from": [
+            "tobeBe/springboot35-mybatis"
+          ],
+          "places": [
+            "사용자"
+          ],
+          "steps": []
+        },
+        {
+          "name": "webapp-testing",
+          "need": "required",
+          "status": "설치됨",
+          "version": "",
+          "from": [
+            "project"
+          ],
+          "places": [
+            "사용자"
+          ],
+          "steps": [
+            "tobe-dev"
+          ]
+        },
+        {
+          "name": "mes-domain-guide",
+          "need": "recommended",
+          "status": "없음",
+          "version": "",
+          "from": [
+            "project"
+          ],
+          "places": [],
+          "steps": [
+            "tobe-dev"
+          ]
+        },
+        {
+          "name": "vercel-react-best-practices",
+          "need": "recommended",
+          "status": "설치됨",
+          "version": "1.0.0",
+          "from": [
+            "tobeFe/react18-nscm"
+          ],
+          "places": [
+            "사용자"
+          ],
+          "steps": []
+        }
+      ],
+      "drafts": [],
+      "candidates": [
+        "mes-domain-guide"
+      ],
+      "installedTotal": 14
+    },
+    {
+      "id": "T3_MAINT",
+      "kind": "유지보수(PowerBuilder, 팩 없음)",
+      "packs": {
+        "asisLang": "powerbuilder2025",
+        "tobeDb": "oracle19c"
+      },
+      "packList": [
+        {
+          "axis": "asisLang",
+          "name": "powerbuilder2025",
+          "missing": true,
+          "error": ""
+        },
+        {
+          "axis": "tobeDb",
+          "name": "oracle19c",
+          "missing": false,
+          "error": ""
+        }
+      ],
+      "counts": {
+        "need": 2,
+        "installed": 1,
+        "missing": 1
+      },
+      "byStatus": {
+        "설치됨": 1,
+        "없음": 1
+      },
+      "byNeed": {
+        "required": 2
+      },
+      "rows": [
+        {
+          "name": "db",
+          "need": "required",
+          "status": "설치됨",
+          "version": "",
+          "from": [
+            "tobeDb/oracle19c",
+            "project"
+          ],
+          "places": [
+            "사용자"
+          ],
+          "steps": []
+        },
+        {
+          "name": "powerbuilder-datawindow",
+          "need": "required",
+          "status": "없음",
+          "version": "",
+          "from": [
+            "project"
+          ],
+          "places": [],
+          "steps": []
+        }
+      ],
+      "drafts": [],
+      "candidates": [
+        "powerbuilder-datawindow"
+      ],
+      "installedTotal": 14
+    }
+  ],
+  "install": {
+    "noApproval": {
+      "ok": false,
+      "reason": "승인 기록 없음(approvedBy, at 필요). 마법사 화면에서 승인한 뒤 받음"
+    },
+    "badName": {
+      "ok": false,
+      "reason": "스킬 이름 형식 아님"
+    },
+    "approvedPlanOnly": {
+      "ok": true,
+      "planned": true,
+      "plan": {
+        "name": "mes-domain-guide",
+        "approvedBy": "test",
+        "at": "2026-12-04T21:00:00+09:00"
+      },
+      "result": null
+    },
+    "runCalled": 0
+  },
+  "skillDirs": {
+    "before": [
+      {
+        "dir": "C:\\Users\\LG\\.claude\\skills",
+        "exists": true,
+        "entries": 16,
+        "sha256": "d95cdc4627e55f13e3f5642c70f215a3fc8627420765f40bab65c76666c2d7b1"
+      },
+      {
+        "dir": "C:\\Projects\\NSCM\\.claude\\skills",
+        "exists": true,
+        "entries": 2,
+        "sha256": "2e02bbc6885a468b1a972f8b95c115f79e32d48806df58e3df115d46c25d95ef"
+      }
+    ],
+    "after": [
+      {
+        "dir": "C:\\Users\\LG\\.claude\\skills",
+        "exists": true,
+        "entries": 16,
+        "sha256": "d95cdc4627e55f13e3f5642c70f215a3fc8627420765f40bab65c76666c2d7b1"
+      },
+      {
+        "dir": "C:\\Projects\\NSCM\\.claude\\skills",
+        "exists": true,
+        "entries": 2,
+        "sha256": "2e02bbc6885a468b1a972f8b95c115f79e32d48806df58e3df115d46c25d95ef"
+      }
+    ],
+    "same": true
+  },
+  "externalCalls": {
+    "count": 0,
+    "list": []
+  },
+  "pass": true
+}

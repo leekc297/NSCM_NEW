@@ -1,0 +1,29 @@
+{
+  "id": "20261205192401_SELF",
+  "at": "2026-12-05T19:24:01+09:00",
+  "ms": 1796466241972,
+  "source": "self",
+  "status": "pending",
+  "sig": "세션 작업 탐지기가 영역 표 kinds 열을 보지 않음",
+  "title": "세션 작업 탐지기가 영역 표 kinds 열을 보지 않음",
+  "evidence": "tools/Harness/verify/session_work_scan.py load_areas(66~77줄)가 csv.DictReader 로 모든 행을 읽고 kinds 로 거르지 않음",
+  "targets": [
+    "tools/Harness/verify/session_work_scan.py"
+  ],
+  "before_after": "모든 종류에서 전 영역 매칭 → 맥락 kind(vibe_ctx.py)에 맞지 않는 kinds 행 제외",
+  "verify": "python tools/Harness/verify/session_work_scan.py --selftest. 반영 전 greenfield 맥락 AS-IS 영역 매칭 수 미측정 → 반영 뒤 기대 0",
+  "rollback": ".bak 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205162004_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

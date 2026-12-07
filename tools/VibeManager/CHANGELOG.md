@@ -1,3 +1,3240 @@
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: P11 GATE 판정과 GATE 파일 작성(REPORT 'GATE 판정' 절, REPORT 문장 위반 1건 수정 포함) (2026-12-05 20:49)
+- 사용자(2026-12-05 20:49): 개선안 20261205203453_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxg1). 근거 = Doc/vm_multi_project/p11/REPORT.md 8~17줄 판정, 88줄 게이트 3 결과 파일 pass false(p11_cause_diff 0, rulesDir 1키, P6, P7 게이트 3 과 같은 차이), 91줄과 103줄 게이트 6 pass false(P11 원인 3건: spec_scan_ignore.csv 19:32:34 새 파일, vmo_work_spec.md 19:33:30 새 파일, vmo_work_areas.csv 19:16:43 해시 차이). gate6_assets.json 445~446줄 p11_cause_diff 3, pass false. 게이트 1, 2, 4, 5 pass true(gate1_run_all.txt 4줄 PASS 5985 FAIL 0, gate2_selfc
+- 변경: GATE_PASS 없음, REPORT 에 GATE 판정 절 없음, 문장 위반 1건 → 실행 전에 CheckList와 검증이 실행 중인지 확인함. 마무리 조건(완료 조건 6행, 게이트 1~6, 결과 폴더 밖 변경, Git 동작 차이)을 한 줄씩 다시 확인하고 값, 시각, 출처를 적음. 결과 폴더 밖 변경은 changed_files 기준으로 다시 잼. 실패 항목은 (가) 무관 변경, (나) 검사 부산물, (다) 결과 결함으로 나눔. 게이트 3 rulesDir 1키와 게이트 4 DMF0042 파일 2개는 (가)로 나눔(P6 GATE_PASS 와 같은 근거). 게이트 6 P11 원인 3건은 항목 32, 33 에서 의도한 신규 자산인지 판정함. 근거는 vmo_work_areas.csv kinds 열로 NSCM(전환) 종류 영역 행이 P11 전과 같은지, 해석기와 디스크 sha256 불일치 0 인지로 확인함. 같으면 (가)/(나)에 준하는 의도된 변경, 다르면 (다)로 나눔. 시험 흐름 보강 . 파일 Doc/vm_multi_project/p11/REPORT.md, Doc/vm_multi_project/p11/_doc_style/REPORT.md.style.csv, Doc/vm_multi_project/p11/GATE_PASS.
+- 확인(20:49 실행): 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5985, FAIL 0), 정의 정합 통과. 개선안 확인: 2026-12-05 20:46:32~20:46:51. GATE_PASS 없음 → 있음(첫 줄 20:45). REPORT 문장 130 위반 0, GATE_PASS 문장 24 위반 0. '## GATE 판정' 0 → 1. 게이트 6 미분류 3 → 0. 판정 근거 재측정: 실행 전 확인 20:43:17 프로세스 432 중 CheckList, 검증 0(%TEMP%/p11_gatepass/precheck.json). 영역 표 20:42:57 반영 전 사본 29행 kinds 밖 차이 0, NSCM(conversion) 켜짐 29행 같음, 신규
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p11/REPORT.md.bak_20261205_self2041, Doc/vm_multi_project/p11/_doc_style/REPORT.md.style.csv.bak_20261205_self2041(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: P11 게이트 6 자산 비교에서 P11 변경 파일이 원인인 차이 3건 분류 (2026-12-05 20:41)
+- 사용자(2026-12-05 20:41): 개선안 20261205200008_SELF 승인(VM 자가진단 FU FU|20261205195310_SELF). 근거 = Doc/vm_multi_project/p11/gate6_assets.json verdict.pass=false, name_diff_by_p6 2, hash_diff_by_p6 1. diff 목록에서 'P11 변경 파일' 3건: tools/Harness/rules/vmo_work_areas.csv(19:16:43), tools/Harness/rules/spec_scan_ignore.csv(19:32:34), tools/Harness/prompts/vmo_work_spec.md(19:33:30)
+- 변경: P11 원인 차이 3건 미분류 → 건마다 의도한 신규 자산(합격)인지 해석기 결함인지 판정을 적음. 파일 Doc/vm_multi_project/p11/gate6_assets.json.
+- 확인(20:41 실행): 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5985, FAIL 0), 정의 정합 통과. 개선안 확인: py_compile COMPILE_OK. 반영 전 2026-12-05 20:38:26 verdict pass=false(P11 원인 이름 차이 2, 해시 차이 1, 19:57:52 값과 같음) → 반영 뒤 20:38:58 pass=true, 미분류 0. vmo_work_areas.csv 해시 차이 = 의도한 자산 수정(20261205162004_SELF 반영 구간 19:13:34~19:17:32, 파일 수정 19:16:43, applied, verified true). spec_scan_ignore.csv 이름 차이 = 의도한 신규
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p11/gate6_assets.json.bak_20261205_self2037(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: REPORT.md 작성과 문장 규칙 검사(--out Doc/vm_multi_project/p11/_doc_style) (2026-12-05 20:12)
+- 사용자(2026-12-05 20:12): 개선안 20261205162014_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = 요청 마무리 조건, 문장 규칙 검사 경로 지정
+- 변경: 없음 → 완료 조건, 게이트 1~6 값·시각·출처, 게이트 7 '사용자 확인 대기', 시험 표본 표시, 미해결과 사람 확정 대기 목록. 파일 Doc/vm_multi_project/p11/REPORT.md. 대상 밖 변경 1개(다른 작업).
+- 확인(20:12 실행): 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5985, FAIL 0), 정의 정합 통과. 개선안 확인: doc_style.py REPORT.md: 반영 전 파일 없음 → 반영 뒤 문장 97, 위반 0(2026-12-05 20:10:52, 종료 코드 0)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 결과 폴더 밖 변경, Git 동작 차이 (2026-12-05 20:06)
+- 사용자(2026-12-05 20:06): 개선안 20261205162013_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = 요청 '결과 폴더 밖 변경 판정', Git 계정 규칙 ③ 'NSCM project.json git 동작 차이 0(게이트)'
+- 변경: 없음 → 이 BATCH 항목 result.changed_files 만 셈. 다른 세션, .vibe/orch, user_checks.json, user_rules.json, 검사 부산물은 따로 적음. Git 원격, 계정, pushurl 전후 같음. 파일 Doc/vm_multi_project/p11/changed_outside.md, Doc/vm_multi_project/p11/git_same.md. 대상 밖 변경 1개(다른 작업).
+- 확인(20:06 실행): 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5985, FAIL 0), 정의 정합 통과. 개선안 확인: 2026-12-05 20:01:38 반영 전 p11_outside.py before: status 51387줄, 시작 뒤 480, 커밋 0, union 103(out 86, px 17), only_ledger 0, only_changed 0, git_write 0, git_same.md 없음 → 20:03:43 반영 뒤 p11_outside.py after: 시작 뒤 483(self 2, .vibe/orch +1), union 103 = 변경 103, 차이 0. p11_who.py after: NSCM, nscm-fe, nscm-b
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 게이트 1~6 측정(전경 실행, 생성 로그 대상 제외) (2026-12-05 20:00)
+- 사용자(2026-12-05 20:00): 개선안 20261205195310_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = 앞 안 20261205195136_SELF 가 19:52:24 준비 확인에서 '대상 파일 없음: %TEMP%/p11_gates/g6.log' 로 실패함. orch-proptarget.js:83 은 %TEMP% 경로를 존재 여부로만 봐서 실행 중에 생길 로그를 대상에 두면 넘지 못함. g6.log 는 run_p11.py:7~8 이 게이트 6 실행 때 만듦. 그 앞 안 20261205162012_SELF 는 19:49:33 run_p11.py 를 백그라운드로 띄우고 턴을 끝내 gates.log 가 '시작 1' 에서 멈춤(.vibe/logs/2026-12-05T19-48-16_20261205162012SELF_claude_orch.log). 19:52:36 확인: Doc/vm_multi_project/p11 의 
+- 변경: 없음 → 게이트마다 값, 시각, 출처. 실행 = %TEMP%/p11_gates 기존 스크립트 재사용. p11_changed.py 를 다시 돌린 뒤 'python -u C:/Users/LG/AppData/Local/Temp/p11_gates/run_p11.py' 를 Bash 전경, timeout 600000ms 로 1회 실행함. run_in_background, Monitor 를 쓰지 않고 끝날 때까지 기다린 뒤 결과 JSON 을 냄. Bash 는 cd 없이 절대 경로로 한 번에 한 명령씩 실행함. run_p11.py 가 실행 중에 %TEMP%/p11_gates/g6.log 를 새로 만듦(게이트 6 출력). 준비 확인이 저장소 밖 새 파일을 대상으로 받지 않아 targets 에서 뺌. 게이트 3 rulesDir 1키는 gate3_paths.json 의 p5_known, p6_known, p7_known 에 P5, P6, P7 과 같은 차이인지 적음. 파일 없음. 대상 밖 변경 7개(다른 작업).
+- 확인(20:00 실행): 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5985, FAIL 0), 정의 정합 통과. 개선안 확인: p11_changed.py 실행: 개선안 36건, 파일 97개. run_p11.py 전경 실행(Bash timeout 600000ms) 출력 'p11_gates.py rc 0', 'p11_gate6.py rc 0'. 실행 19:54:10~19:57:52. 반영 전 → 반영 뒤 값: v1 gate 파일 0개 → 6개, v2 gates.log 끝 줄 '시작 1' → '# 끝 2026-12-05 19:57:51 종료 코드 0', v3 g6.log 없음 → '# 끝 2026-12-05 19:57:52 종료 코드 0'.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 시험 흐름 전체: 원천 문서 → 요구 원장 → 개발 → 원장 → 판정 → CheckList 문서, 대상 아님 행 미검증 제외 시험 (2026-12-05 19:45)
+- 사용자(2026-12-05 19:45): 개선안 20261205162011_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = 플랜 6절 505줄 완료 조건. 요청 '대상 아님 행이 미검증으로 세지지 않는지 시험'
+- 변경: 없음 → 3화면 단계별 산출 파일, 행 수, 판정 분포(PASS, FAIL, 대상 아님, 미검증), 대상 아님 행 중 미검증 집계 행 수. 앱 미기동 E2E 행은 미검증(결정 K2). 파일 Doc/vm_multi_project/p11/flow_test.py. 대상 밖 변경 1개(다른 작업).
+- 확인(19:45 실행): 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5985, FAIL 0), 정의 정합 통과. 개선안 확인: 반영 전 flow_test.json 없음(19:37 Glob) → 반영 뒤 19:43:08 확인: naCountedAsUnverified 0, 6단계 3화면 산출 있음, 판정 분포 합 PASS 3, FAIL 0, 대상 아님 3, 미검증 343, E2E 286행 미검증(미검증 시트 286), 미검증 시트 112/116/115행 = checklist_counts 측정못함 112/116/115. --selftest 14/14 통과
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 요구 원장 영역 탐지기와 진단 지시 (2026-12-05 19:36)
+- 사용자(2026-12-05 19:36): 개선안 20261205162005_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = vmo_work_areas.csv 영역마다 detector, scan_cmd 열. 요구 원장 영역 탐지기 없음
+- 변경: 없음 → 시험 프로젝트 요구 원장에서 불일치, 미해결, 원천 없는 행 목록. 파일 tools/Harness/prompts/vmo_work_spec.md, tools/Harness/rules/spec_scan_ignore.csv, tools/Harness/verify/spec_scan.py. 대상 밖 변경 3개(다른 작업).
+- 확인(19:36 실행): 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5985, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-05 19:33:34 실행. 반영 전 spec_scan.py 없음(ls: No such file) → 반영 뒤 --sample 미해결 2(SCR003 screens.csv 필수 열 없음 auth_groups, SCR002 actions.csv 허용 값 밖 kind=승인요청). --selftest 11항목 ALL PASS. py_compile COMPILE_OK. NSCM 실행(--out 임시 폴더) = '대상 아님 · 신규 프로젝트 아님(kind=conversion), 요구 원장 폴더 없음'. 전체 시험(run_all
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 도구별 대상 아님 시험(AS-IS 파일 없는 프로젝트에서 82개 + 항목 11~16 도구 6개 실행, 오류 종료 도구는 원인과 처리 안 번호로 기록) (2026-12-05 19:32)
+- 사용자(2026-12-05 19:32): 개선안 20261205192500_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = Doc/VM_MULTI_PROJECT_PLAN_20261202.md:581 'AS-IS 파일이 없을 때 오류 대신 대상 아님을 내는지 P11 에서 도구마다 시험'. 앞 반영(19:13~19:21) 결과 88행 중 오류 종료 17개 = 대기 안 20261205185346_SELF 14개 + 보관 추가 항목(doc_proof.py, backlog_types.py, run_docs_batch.py) 3개. 시험 결과를 0으로 만드는 일은 이 안의 대상 밖이라 기록만 함 (반영 실패한 20261205161957_SELF_2 를 고친 안 · 원인 검증 기대값이 대상 밖 파일에 걸려 있음. repair_20261205161957_SELF_2.json 11줄 verify 가 'na_tools.json 오류 종료 도구 수
+- 변경: 파일 없음 → %TEMP%\vm_p11_project(신규 프로젝트) 사본을 도구마다 %TEMP%\vmo_na_run\<번호> 로 만들어 VIBE_PROJECT, 현재 폴더로 두고 60초 제한으로 실행. 입력은 19:20 2차 실행 방식(checklist_run --gate, row_probe R0, evidence_check 봉투, pattern_coverage 선행 gen_expect 를 실제로 쓰지 않는 호출). 행마다 종료 코드, 대상 아님 줄, 오류 줄, 오류 분류(known = 처리 중인 개선안 번호, unknown = 새 원인과 파일:줄)를 적고 summary 에 tools, items, error_exit, na, ok, nscm_writes, unknown 목록을 적음. 끝나면 사본 폴더 삭제. 파일 Doc/vm_multi_project/p11/na_tools.py. 대상 밖 변경 3개(다른 작업).
+- 확인(19:32 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤. v1: na_tools.json 없음(19:29 ls 결과 p11 폴더에 spec_crosscheck.json, specpack_factpack_map.csv, tobe_confirm.json 3개) → 19:32:12 생성, total 88(tools 82, items 6), nscm_writes 0, error_exit 17행 모두 분류 있음(known 14건 개선안 번호 있음, unknown 3건 파일:줄 있음). v2: --selftest 미측정(파일 없음) → 19/19 통과. 오류 종료 17 = 1
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: VMO 영역 표 프로젝트 종류 열과 요구 원장 영역 3행, 영역 고르기 종류 거르기 (2026-12-05 19:24)
+- 사용자(2026-12-05 19:24): 개선안 20261205162004_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = 플랜 3.8.3 213줄. vmo_work_areas.csv 29행, 열 9개에 종류 열 없음(16:15 측정). 대기 개선안 20261204040426_SELF 도 이 파일에 SELFTEST 행 추가(내용 다름, dupOf 아님)
+- 변경: 종류 구분 없음 → kinds 열(LOCKFACTS, ASISLIVE, FACTS, FORMSCEN 일부 = conversion 만). 새 행 SPECGAP(원천과 원장 불일치), SPECOPEN(미해결 행), SPECNOSRC(원천 없는 행) = greenfield 만. orch-sessionwork.js 가 ctx kind 로 거름. 파일 tools/Harness/rules/vmo_work_areas.csv, tools/VibeManager/orch-sessionwork.js, tools/VibeManager/test/t_orch_sessionwork.js. 대상 밖 변경 5개(다른 작업).
+- 바꾸지 않은 대상 2개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(19:24 실행): 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5985, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-05 19:15:43 반영 전 → 19:17:03 반영 뒤: greenfield AS-IS 영역 4 → 0, 요구 원장 영역 0 → 3, NSCM 영역 29개 목록 같음. 19:16:51 node test/t_orch_sessionwork.js 'ALL PASS'(PASS 31, ⑦ 6건 포함), t_orch_hotreload 'ALL PASS 40', t_orch_proptarget 'ALL PASS'(23). node --check orch-sessionwork.js, t_orch_sessionwork.js 통과.
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/rules/vmo_work_areas.csv.bak_20261205_self1912, tools/VibeManager/orch-sessionwork.js.bak_20261205_self1912, tools/VibeManager/test/t_orch_sessionwork.js.bak_20261205_self1912(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 업무 작업 화면에 AS-IS 없음 항목 해당없음 표시 (2026-12-05 19:17)
+- 사용자(2026-12-05 19:17): 개선안 20261205162001_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = 대기 개선안 20261203133837_SELF(pending)
+- 변경: 20261203133837_SELF 와 같음. 파일 tools/VibeManager/job-runner.js, tools/VibeManager/test/t_job_runner.js. 대상 밖 변경 5개(다른 작업).
+- 바꾸지 않은 대상 31개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(19:17 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 35개 파일 통과, 시험 32개 통과(54.5초), 문장 규칙 위반 0 · 58.3초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: verify 비어 있음. 대상 시험 node tools/VibeManager/test/t_job_runner.js tools/VibeManager: 반영 전(2026-12-05 19:15:03) PASS 50, ALL PASS → 반영 뒤(19:15:48) PASS 54, ALL PASS. 추가 4건 출력: 'PASS AS-IS 없음: 화면 = 건너뜀, 요약 해당없음, AS-IS 없음, 실행 안 함 TST0061:skip TST0062:skip', 'PASS AS-IS 없음: SUMMARY.md 결과 열 = 해당없음 2행 ... |
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/job-runner.js.bak_20261205_self1911, tools/VibeManager/test/t_job_runner.js.bak_20261205_self1911(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: AS-IS 단계를 뺀 체인을 다시 이어 실행할 때 단계 번호 시험 (2026-12-05 19:17)
+- 사용자(2026-12-05 19:17): 개선안 20261205162002_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = 대기 개선안 20261203133843_SELF(pending)
+- 변경: 20261203133843_SELF 와 같음. 파일 tools/VibeManager/test/t_chain_runner.js. 대상 밖 변경 6개(다른 작업).
+- 확인(19:17 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(14.1초) · 15.1초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 개선안 verify 비어 있음. 자체 확인: node tools/VibeManager/test/t_chain_runner.js . 반영 전(2026-12-05 19:14:07~19:14:50) PASS 36, FAIL 0, 'ALL PASS' → 반영 뒤 node --check 통과, (19:15:27~19:16:18) PASS 42, FAIL 0, 'ALL PASS'. 추가 6줄 인용: 'PASS AS-IS 뺀 체인 끊김: 진행 기록 단계 수 3(4단계 중 AS-IS 1개 뺌), 2단계부터 ... {"steps":3,"from":
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/test/t_chain_runner.js.bak_20261205_self1912(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: VMU 창 실행과 메뉴, 게이트에 AS-IS 유무 적용(AS-IS 메뉴 숨김) (2026-12-05 19:11)
+- 사용자(2026-12-05 19:11): 개선안 20261205162000_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = 대기 개선안 20261203133840_SELF(pending). 플랜 3.8.3 212줄
+- 변경: 20261203133840_SELF 와 같음. 파일 tools/VibeManager/workbench.js, tools/VibeManager/extension.js, tools/VibeManager/test/t_chain_skip_post.js. 대상 밖 변경 3개(다른 작업).
+- 바꾸지 않은 대상 75개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(19:11 실행): 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5969, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2. 개선안 확인: 개선안 verify 빈칸. 자체 확인: node --check workbench.js, extension.js, t_chain_skip_post.js 오류 0 / node tools/VibeManager/test/run_all.js tools/VibeManager 반영 전 'ALL OK 파일 240/240 PASS 5964 FAIL 0'(2026-12-05 19:05) → 반영 뒤 'ALL OK 파일 240/240 PASS 5969 FAIL 0'(19:09) / t_chain_skip_post.js 추가 5건 PASS('창 체인 A
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/workbench.js.bak_20261205_self1903, tools/VibeManager/extension.js.bak_20261205_self1903, tools/VibeManager/test/t_chain_skip_post.js.bak_20261205_self1903(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 신규 프로젝트 단계 1·4·5·6 제목과 작업 바꿈(단계 1 = 요구 원장 생성, 단계 2 = 대상 아님) (2026-12-05 19:01)
+- 사용자(2026-12-05 19:01): 개선안 20261205162003_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = 플랜 3.8.2 198~208줄, 5.3절 473줄. steps.json S1 '1. AS-IS 분석 (C# 파서 · 대조표)', S1L '2. AS-IS 실측'(16:15 측정). requiresAsis 표시(dupOf 안)와 내용 다름
+- 변경: 단계 제목 1벌 → kind 별 제목(titleByKind)과 greenfield 단계 1 작업 'spec_build → spec_crosscheck → spec_project'. 단계 2 는 '대상 아님' 표시. 파일 tools/VibeManager/steps.json, tools/VibeManager/extension.js. 대상 밖 변경 1개(다른 작업).
+- 바꾸지 않은 대상 13개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(19:01 실행): 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5964, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-05 18:57:23 node C:/Users/LG/AppData/Local/Temp/verify_162003.js 출력: 'S1 node --check extension.js exit 0', 'v1 titleByKind.greenfield 단계 수 5 단계 번호 1,2,4,5,6'(반영 전 0 → 반영 뒤 5), applyStepKind 자기 시험 PASS 9 FAIL 0(greenfield 단계 1 작업 S1.spec_build,S1.spec_crosscheck,S1.spec_project, 단계 2 na 작업 0
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/steps.json.bak_20261205_self1854, tools/VibeManager/extension.js.bak_20261205_self1854(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: AS-IS 의존 코드 요구 원장 판: E2E lib 34개, gen-e2e.js (2026-12-05 18:53)
+- 사용자(2026-12-05 18:53): 개선안 20261205161957_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = spec_code_deferred.csv 48~82번 행. gen-e2e.js AS-IS 낱말 64줄. 대기 개선안 20261203055801_SELF, 20261203125916_SELF 도 gen-e2e.js 대상(원인 다름)
+- 변경: AS-IS 기대(asis 파리티) 전제 → gen-e2e.js 가 ctx expectDir 로 기대값을 넣고, AS-IS 전용 검사(asisdelete, periodasis 등)는 신규 프로젝트에서 생성하지 않고 대상 아님 목록에 적음. 파일 tools/E2E/gen-e2e.js, tools/E2E/lib/asisdelete.selftest.js, tools/E2E/lib/insertrowconds.selftest.js.
+- 확인(18:53 실행): 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5964, FAIL 0), 정의 정합 통과. 개선안 확인: 반영 전 → 반영 뒤. v1: AS-IS 전용 검사 수 미측정(반영 전 gen-e2e 는 신규 프로젝트에서도 NSCM Doc/e2e/specs 에 써서 실행 안 함) → 0, 대상 아님 목록 10행(2026-12-05 18:51:39 KST). v2: lib selftest 49/49 → 49/49(18:47:49, 18:51:15). node --check gen-e2e.js, asisdelete.selftest.js, insertrowconds.selftest.js SYNTAX_OK. 시험 프로젝트 맥락 selftest 2개: 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/E2E/gen-e2e.js.bak_20261205_self1845(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: AS-IS 의존 코드 요구 원장 판: VMO 발굴, 점검 묶음 검증 도구 (2026-12-05 18:43)
+- 사용자(2026-12-05 18:43): 개선안 20261205161956_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = spec_code_deferred.csv 8, 10, 12~14, 16, 17, 27, 28, 34, 36, 37, 45번 행(backlog_types, chkspeed_scan, dedup_general, dedup_same_measure, dedup_screen, engine_selfcheck, evidence_check, improve_discover, judge_popup_selftest, proof_backlog, run_docs_batch, safe_io, toolhealth_scan)
+- 변경: AS-IS 폴더 전제 → ctx expectDir, stageApplies. engine_selfcheck.py 는 게이트 2 도구라 NSCM 출력 같음 확인 필수. 파일 tools/Harness/verify/backlog_types.py, tools/Harness/verify/engine_selfcheck.py, tools/Harness/verify/improve_discover.py, tools/Harness/verify/proof_backlog.py, tools/Harness/verify/run_docs_batch.py. 대상 밖 변경 1개(다른 작업).
+- 바꾸지 않은 대상 8개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(18:43 실행): 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5964, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-05 18:38:23 check.py: py_compile 13/13 OK, 줄바꿈 종전 유지(CRLF 11, LF 2), bare CR 0, 0x08 0, 바뀐 파일 5개(나머지 8개는 .bak_20261205_self1828 과 같음). --selftest: backlog_types 'selftest 12/12', engine_selfcheck '11/11'(신규 1건 포함), improve_discover 'ALL PASS'(신규 'PASS D5 = expectDir 아래 화면 사실 · 문구에 그 폴더', 'PA
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/backlog_types.py.bak_20261205_self1828, tools/Harness/verify/engine_selfcheck.py.bak_20261205_self1828, tools/Harness/verify/improve_discover.py.bak_20261205_self1828, tools/Harness/verify/proof_backlog.py.bak_20261205_self1828, tools/Harness/verify/run_docs_batch.py.bak_20261205_self1828(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 미검증 집계에서 프로젝트 종류 대상 아님 행 빼기(checklist_run.py, doc_proof.py, unverified_resolve.py) (2026-12-05 18:28)
+- 사용자(2026-12-05 18:28): 개선안 20261205161953_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = 요청 '대상 아님 행이 미검증으로 세지지 않는지 시험'. 세 파일 모두 spec_code_deferred.csv 9, 15, 47번 행(P11 넘김)
+- 변경: 대상 아님 근거 '플랜 3.8.2' 행 → 미검증 분자, 분모에서 빼고 '대상 아님(프로젝트 종류) n' 으로 따로 셈. NSCM 집계 같음. 파일 tools/Harness/verify/checklist_run.py, tools/Harness/verify/doc_proof.py, tools/Harness/verify/unverified_resolve.py. 대상 밖 변경 4개(다른 작업).
+- 확인(18:28 실행): 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5964, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-05 18:22:53~18:25:30. v1 시험 프로젝트 doc_proof 미검증 중 대상 아님 근거 행 2 → 0. py_compile 3개 파일 compile_ok. checklist_run.py --selftest 'selftest OK', unverified_resolve.py --selftest 'OK'. engine_selfcheck.py '[selfcheck] full · 73.5초 · PY_COMPILE 0(신규 0) … SELFTEST_PY 0(신규 0) … [selfcheck] PASS'. NSCM
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/checklist_run.py.bak_20261205_self1820, tools/Harness/verify/doc_proof.py.bak_20261205_self1820, tools/Harness/verify/unverified_resolve.py.bak_20261205_self1820(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: make_verify_docs.py CheckList 문서의 'AS-IS 원문' 칸 → '요구 원천(문서, 위치)', 원천 없는 행 수 머리 (2026-12-05 18:18)
+- 사용자(2026-12-05 18:18): 개선안 20261205161952_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = 플랜 3.8.3 214줄. make_verify_docs.py AS-IS 낱말 67곳(16:16 grep count)
+- 변경: 칸 이름 고정 → greenfield 면 '요구 원천(문서, 위치)' 와 sources.csv 값. 머리에 원천 없는 행 수. NSCM 문서 같음. 파일 tools/Harness/verify/make_verify_docs.py.
+- 확인(18:18 실행): 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5964, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 18:14:57 py_compile make_verify_docs.py → COMPILE_OK. 18:14 check_mvd.py 반영 전 '요구 원천' 칸 0, 'AS-IS 원문' 칸 0 → 반영 뒤 '요구 원천' 칸 1, 'AS-IS 원문' 칸 0, 머리 '요구 원천 없는 행 1행'. NSCM import 확인: _doc_ctx {'kind': 'conversion', 'new': False}, src_col_name 'AS-IS 근거', spec_no_source_count None(종전 같음). .bak_20261205_se
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/make_verify_docs.py.bak_20261205_self1810(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: judge.py 기대값 원천 전환과 프로젝트 종류 대상 아님(근거 = 플랜 3.8.2) (2026-12-05 18:10)
+- 사용자(2026-12-05 18:10): 개선안 20261205161950_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = judge.py asisfacts 24곳, 3867줄 '해당없음은 원문·메타 근거가 있는 것만'. 신규 프로젝트의 AS-IS 실측, 차등 검증 행에 줄 근거가 없음
+- 변경: AS-IS 실측, 차등 검증 행 → greenfield 면 ctx stageApplies 근거로 대상 아님(NA, 근거 '신규 프로젝트, 플랜 3.8.2'). 기대값 원천 ctx expectDir. CheckList 머리에 원천 없는 행 수(플랜 580줄). 파일 tools/Harness/verify/judge.py.
+- 확인(18:10 실행): 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5964, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-05 18:06:59 실행. py_compile COMPILE_OK, CRLF 4135/LF 4135, 0x08 0건. 시험 프로젝트 대상 아님 행 중 미검증 표시 3 → 0. judge_*_selftest 통과 수 11/7/22 → 11/7/22(변경 없음). git diff --stat: judge.py 93 insertions, 22 deletions(asisfacts 경로 21곳 XP 전환, judge_at.json 1줄)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/judge.py.bak_20261205_self1802(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: mapping_trace.py 기대값 원천 전환(대조표 → 요구 원장) (2026-12-05 18:00)
+- 사용자(2026-12-05 18:00): 개선안 20261205161949_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = mapping_trace.py asisfacts 33곳, 'AS-IS 원문' 7곳(16:15 grep count)
+- 변경: Doc/asisfacts 와 __asis-mapping__ 고정 → ctx expectDir. greenfield 면 요구 원장 행 id 와 원천 위치로 추적. 파일 tools/Harness/verify/mapping_trace.py. 대상 밖 변경 49개(다른 작업).
+- 확인(18:00 실행): 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5964, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-05 17:52~17:56. v1 반영 전 0행(오류) → 반영 뒤 2행 = 투영 actions 2행. v2 같은 해시 시드 15파일 차이 0 → 0. 자체 시험 python -X utf8 tools/Harness/verify/mapping_trace.py --selftest: 반영 전 사본 'selftest 117/117' → 반영 뒤 'selftest 117/117'. 구문 검사 py_compile 통과, 줄 끝 CRLF 2801/2801, 0x08 0개. 전체 시험(run_all.js, engine_selfche
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/mapping_trace.py.bak_20261205_self1744(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: AS-IS 의존 코드 요구 원장 판: 사실 추출, 시험 생성 묶음 검증 도구 (2026-12-05 18:00)
+- 사용자(2026-12-05 18:00): 개선안 20261205161955_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = spec_code_deferred.csv 11, 18~23, 26, 29~31, 35, 42, 43, 46번 행(combo_branch_filter, expect_rows, facts_append_tables, facts_cellclear, facts_combovalues, facts_popup_accounts, facts_prereq, grid_absent_guard, llm_desc, make_ui_test_sheet, pattern_coverage, row_probe, set_llm_review, sources_extract, trace_all)
+- 변경: AS-IS 원천 고정 → expectDir 로 읽고, 요구 원장에 없는 사실(AS-IS 소스 줄)만 대상 아님. 파일 tools/Harness/verify/combo_branch_filter.py, tools/Harness/verify/expect_rows.py, tools/Harness/verify/facts_append_tables.py, tools/Harness/verify/facts_cellclear.py, tools/Harness/verify/facts_combovalues.py, tools/Harness/verify/facts_popup_accounts.py, tools/Harness/verify/facts_prereq.py, tools/Harness/verify/grid_absent_guard.py, tools/Harness/verify/llm_desc.py, tools/Harness/verify/make_ui_test_sheet.py, tools/Harness/verify/pattern_coverage.py, tools/Harness/verify/set_llm_review.py, tools/Harness/verify/sources_extract.py, tools/Harness/verify/trace_all.py, Doc/verify/_TWO_SCREENS_DECISIONS.md. 대상 밖 변경 35개(다른 작업).
+- 바꾸지 않은 대상 1개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(18:00 실행): 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5964, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 17:56:46 python -m py_compile 15개 → COMPILE_OK_15. --selftest: combo_branch_filter 4/4, grid_absent_guard ALL PASS, llm_desc SELFTEST OK(8 OK, 신규 프로젝트 프롬프트 1건 추가), row_probe selftest OK, set_llm_review SELFTEST OK. NSCM 불변 비교 cmp_nscm.py(.bak_20261205_self1745 대비) 19항목 ALL PASS: EXPECT_DIR = Doc/asi
+- 미확인: 반영 뒤 확인 1건: na_tools.json 중 이 15개 오류 종료 수: 반영 전 미측정 → 반영 뒤 기대 0.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/combo_branch_filter.py.bak_20261205_self1745, tools/Harness/verify/expect_rows.py.bak_20261205_self1745, tools/Harness/verify/facts_append_tables.py.bak_20261205_self1745, tools/Harness/verify/facts_cellclear.py.bak_20261205_self1745, tools/Harness/verify/facts_combovalues.py.bak_20261205_self1745, tools/Harness/verify/facts_popup_accounts.py.bak_20261205_self1745, tools/Harness/verify/facts_prereq.py.bak_20261205_self1745, tools/Harness/verify/grid_absent_guard.py.bak_20261205_self1745, tools/Harness/verify/llm_desc.py.bak_20261205_self1745, tools/Harness/verify/make_ui_test_sheet.py.bak_20261205_self1745, tools/Harness/verify/pattern_coverage.py.bak_20261205_self1745, tools/Harness/verify/set_llm_review.py.bak_20261205_self1745, tools/Harness/verify/sources_extract.py.bak_20261205_self1745, tools/Harness/verify/trace_all.py.bak_20261205_self1745(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: AS-IS 의존 코드 요구 원장 판: AS-IS 실측, 저장 대조 묶음 검증 도구 (2026-12-05 18:00)
+- 사용자(2026-12-05 18:00): 개선안 20261205161954_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = spec_code_deferred.csv 1~7, 24, 25, 32, 33, 38~41, 44번 행(asis_delete, asis_fp, asis_live_auto, asis_live_doc, asis_live_rows, asis_sp_src, asislive_scan, g2_asis, gen_param_map_manual, pkg_asis_map, port_review, save_audit, save_diff, save_diff_targets, scenario_env, sp_dml_check)
+- 변경: AS-IS 파일 없으면 오류나 빈 결과 → 시작 때 ctx stageApplies 가 대상 아님이면 '대상 아님(신규 프로젝트, 플랜 3.8.2)' 1줄과 종료 코드 0. 요구 원장으로 바꿀 수 있는 대조(save_diff 기대 칸)는 expectDir 로 읽음. 파일 tools/Harness/verify/asis_delete.py, tools/Harness/verify/asis_fp.py, tools/Harness/verify/asis_live_auto.py, tools/Harness/verify/asis_live_doc.py, tools/Harness/verify/asis_live_rows.py, tools/Harness/verify/asis_sp_src.py, tools/Harness/verify/asislive_scan.py, tools/Harness/verify/g2_asis.py, tools/Harness/verify/gen_param_map_manual.py, tools/Harness/verify/pkg_asis_map.py, tools/Harness/verify/port_review.py, tools/Harness/verify/save_audit.py, tools/Harness/verify/save_diff.py, tools/Harness/verify/save_diff_targets.py, tools/Harness/verify/scenario_env.py, tools/Harness/verify/sp_dml_check.py. 대상 밖 변경 38개(다른 작업).
+- 확인(18:00 실행): 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5964, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 항목 21 na_tools 16개: 반영 전 미측정 → 반영 뒤 16/16 대상 아님(17:52:38, rc 0, stderr 0). 구문 검사 py_compile 16/16 OK(17:52:34), 줄바꿈 종전 유지(asis_delete LF, 15개 CRLF, bare CR 0, 0x08 0). NSCM 전환: stage2 applies True, save_diff.expect_dir = C:\Projects\NSCM\Doc\asisfacts(종전 경로와 같음), identity 표 33개(17:52:35). --selftest
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/asis_delete.py.bak_20261205_self1745, tools/Harness/verify/asis_fp.py.bak_20261205_self1745, tools/Harness/verify/asis_live_auto.py.bak_20261205_self1745, tools/Harness/verify/asis_live_doc.py.bak_20261205_self1745, tools/Harness/verify/asis_live_rows.py.bak_20261205_self1745, tools/Harness/verify/asis_sp_src.py.bak_20261205_self1745, tools/Harness/verify/asislive_scan.py.bak_20261205_self1745, tools/Harness/verify/g2_asis.py.bak_20261205_self1745, tools/Harness/verify/gen_param_map_manual.py.bak_20261205_self1745, tools/Harness/verify/pkg_asis_map.py.bak_20261205_self1745, tools/Harness/verify/port_review.py.bak_20261205_self1745, tools/Harness/verify/save_audit.py.bak_20261205_self1745, tools/Harness/verify/save_diff.py.bak_20261205_self1745, tools/Harness/verify/save_diff_targets.py.bak_20261205_self1745, tools/Harness/verify/scenario_env.py.bak_20261205_self1745, tools/Harness/verify/sp_dml_check.py.bak_20261205_self1745(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: coverage.py(4축 커버리지), gen_expect.py 요구 원장 기준 판 (2026-12-05 18:00)
+- 사용자(2026-12-05 18:00): 개선안 20261205161951_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = 플랜 3.8 180줄 '4축 커버리지, 원장 기대값'. coverage.py asisfacts 1곳, gen_expect.py 2곳, gen_expect.py 'AS-IS 원문' 2곳
+- 변경: AS-IS 대비 → greenfield 면 요구 원장 대비(ctx expectDir). NSCM 결과 같음. 파일 tools/Harness/verify/coverage.py, tools/Harness/verify/gen_expect.py. 대상 밖 변경 52개(다른 작업).
+- 확인(18:00 실행): 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5964, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-05 17:52:01 python -m py_compile coverage.py gen_expect.py → COMPILE_OK. gen_expect.py --selftest → PASS 2, ALL PASS. 17:52:03 measure.py after: v1 분모 미산출 → 5(확정 5, 같음). NSCM 같음 확인: SCP0104 '규칙 91개 · 요소 행 2502 · 측정 1044 · NA 596' 반영 전후 같음, SSP0020 '규칙 84개 · 요소 행 631 · 측정 273 · NA 258' 같음, co
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/coverage.py.bak_20261205_self1745, tools/Harness/verify/gen_expect.py.bak_20261205_self1745(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: ledger.py 기대값 원천과 TO-BE RULE 원천을 맥락 해석기에서 읽음 (2026-12-05 18:00)
+- 사용자(2026-12-05 18:00): 개선안 20261205161948_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = ledger.py asisfacts 16곳(10, 116, 166, 170, 181, 290, 308, 331, 414, 439, 469, 495, 782, 793, 794, 1032줄). 1032줄 'AS-IS actions.csv 없음' 경고
+- 변경: Doc/asisfacts 고정 → ctx expectDir. greenfield 면 1032줄 경고 대신 '요구 원장 투영 없음'. TO-BE 행 원천은 ctx tobeRules. NSCM 생성 행은 같음. 파일 tools/Harness/verify/ledger.py. 대상 밖 변경 12개(다른 작업).
+- 확인(18:00 실행): 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5964, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-05 17:49:06 반영 전 측정 SCP0005 1357행, DMF0042 2685행, SSP0014 1068행(데이터 행) → 17:50:21 반영 뒤 같은 행 수, 다중집합 차이 0(3화면). py_compile COMPILE_OK. 17:51:03 시험 프로젝트 T0001 ASIS 0 → 98(전환 기준 98 일치). 17:51:17 T0002 경고 문구, CONFIRMED 107/107. ledger.py 는 --selftest, 전용 시험 없음. 전체 시험은 VMO 게이트 몫이라 실행 안 함
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/ledger.py.bak_20261205_self1744(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: gen.js 가 요구 원장 투영과 tobe_stack.json(FE, 그리드 팩)을 읽어 화면 틀 생성 (2026-12-05 17:53)
+- 사용자(2026-12-05 17:53): 개선안 20261205162010_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = gen.js 3줄 'As-is Fact Pack(Doc/asisfacts/screens/<ID>)' 고정, tobe_stack 읽기 0건(16:17 grep). 요청 '판정·생성 단계가 vibe/tobe_stack.json 과 TO-BE RULE 초안을 읽는지 시험'
+- 변경: asisfacts 고정 → ctx expectDir. 생성 팩은 ctx tobeStack 값. check.js 금지 목록은 ctx tobeRules. 파일 tools/Harness/gen.js, tools/Harness/check.js. 대상 밖 변경 48개(다른 작업).
+- 확인(17:53 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 17:50:41 반영 전: 시험 프로젝트 읽은 원장 0건, NSCM 3화면 생성 exit 0. 17:51:26 반영 뒤: 읽은 원장 2건('읽은 TO-BE 원장: tobe_stack.json, tobe_rule_registry.csv · 생성 팩 fe=react18-nscm grid=wijmo-flexgrid(tobe_stack.json) · 금지 3건'). 17:52:05 생성 비교 '내용 다름 0개', check.js 3화면 stdout 이전 백업본과 같음(exit 1→1, 1→1, 2→2), 시험 프로젝트 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/gen.js.bak_20261205_self1745, tools/Harness/check.js.bak_20261205_self1745(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 요구 원장 → Fact Pack 투영 spec_project.py(Doc/spec/screens/<ID>, 확정 행만) (2026-12-05 17:41)
+- 사용자(2026-12-05 17:41): 개선안 20261205161946_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = 플랜 3.8.1 194줄 '원장, 판정, 문서, CheckList 는 기대값 원천만 바꿔 같은 코드'. ledger.py 116, 166, 170, 782, 794줄이 Doc/asisfacts/screens/<ID>/actions.csv 등 Fact Pack 파일 이름으로 읽음
+- 변경: 없음 → 확정 행(시험은 시험용 자동 확정)을 actions.csv, grid_columns_asis.csv, files.csv 등 factpack_v1 파일 이름과 열로 씀. 확정 전 행은 넣지 않고 건수만 남김. 파일 tools/packs/spec/doc-spec/gen/spec_project.py. 대상 밖 변경 4개(다른 작업).
+- 확인(17:41 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤: spec_project.py 파일 없음(투영 불가) → 투영 actions.csv 행 수 = 원장 확정 행 수(일반 0=0, 시험용 자동 확정 13=13). python -u -B spec_project.py --selftest → '결과 11/11 통과'. ast.parse → PARSE_OK. 2026-12-05 17:40:38
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 마법사 9번 점검: 신규면 요구 원장 생성기 1화면 시험 (2026-12-05 17:37)
+- 사용자(2026-12-05 17:37): 개선안 20261205162008_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = 플랜 5.2-9 468줄. vm-project-create.js 320줄 '요구 원장 생성기 없음(P11)'
+- 변경: '생성기 없음' 표시 → spec_build 1화면 실행 결과(행 수, 미해결 수). 파일 tools/VibeManager/vm-project-create.js, tools/VibeManager/test/t_project_create.js. 대상 밖 변경 2개(다른 작업).
+- 바꾸지 않은 대상 1개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(17:37 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 5개 파일 통과, 시험 2개 통과(2.6초), 문장 규칙 위반 0 · 3.2초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 17:35:03 반영 전: t_project_create.js ALL PASS 47, '생성기 없음' 1건, doc_style 'vm-project-create.js | 문장 49 | 위반 0'. 2026-12-05 17:36:10 반영 뒤: node --check vm-project-create.js, t_project_create.js 통과, t_project_create.js 'ALL PASS 51', '생성기 없음' 0건, 'PASS C8 신규 = 요구 원장 1화면 통과 SCR001 행 8, 미해결 0, 
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/vm-project-create.js.bak_20261205_self1733, tools/VibeManager/test/t_project_create.js.bak_20261205_self1733(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 시험 프로젝트 생성과 TO-BE 구성 확정(%TEMP%\vm_p11_project, 제안 선택 → tobe_stack.json, TO-BE RULE 초안) (2026-12-05 17:35)
+- 사용자(2026-12-05 17:35): 개선안 20261205162009_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = 요청 'TO-BE 구성(플랜 3.11절): 요구 원장 생성 전에 P6 의 TO-BE 구성 제안·선택으로 확정'. vm-tobe-propose.js 250~334줄 commit 이 vibe/tobe_stack.json, vibe/rules/tobe_rule_registry.csv 를 만듦
+- 변경: 없음 → 마법사 엔진으로 greenfield 프로젝트 생성, 필요 기능(항목 32) 반영 제안 3안 중 권장안 확정. 있는 파일 덮기 0. 파일 없음. 대상 밖 변경 4개(다른 작업).
+- 확인(17:35 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 17:34:10 반영 전: tobe_confirm.json 없음, %TEMP%\vm_p11_project 없음 → 17:34 node %TEMP%/vm_p11_tools/p11_confirm.js: 'DONE ... 계획 3, 권장 NSCM+ag-grid-enterprise, 필요 기능 8, 규칙 17, 쓴 파일 14, 덮기 0(확정 직전 파일 15개 중 0), 차이 1, 165ms' → 17:34:37 반영 뒤 검사: files 에 tobe_stack.json(3811B), tobe_rule_registry.c
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 마법사 화면의 설계 문서 신규 필요 기능을 요구 원장 화면 패턴 수에서 만듦 (2026-12-05 17:33)
+- 사용자(2026-12-05 17:33): 개선안 20261205162007_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = 대기 개선안 20261204212629_SELF(pending)
+- 변경: 20261204212629_SELF 와 같음. 파일 tools/VibeManager/vm-wizard-panel.js, tools/VibeManager/test/t_wizard_panel.js.
+- 확인(17:33 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 1개 통과(0.6초), 문장 규칙 위반 0 · 1초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 개선안 verify 빈 값. 확인한 명령과 결과(반영 전 → 반영 뒤): (1) node tools/VibeManager/test/t_wizard_panel.js 결과 PASS 74, FAIL 0, ALL PASS(17:31:50) → PASS 82, FAIL 0, ALL PASS(17:33:14). 추가 행 'PASS 요구 원장 화면 패턴 → 필요 기능 켬 6, 필수 4(조회 그리드 기능), 마스터-디테일, 간트 선택', 'PASS 업무 분야 SCM 더함 = 켬 9, 필수 7(SCM 6 + 고정 열·행)', 'PASS 다음 = 안
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/vm-wizard-panel.js.bak_20261205_self1730, tools/VibeManager/test/t_wizard_panel.js.bak_20261205_self1730(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: TO-BE 제안 모델에 요구 원장 화면 패턴 수 → 필요 기능 목록(needsFromSpec) (2026-12-05 17:28)
+- 사용자(2026-12-05 17:28): 개선안 20261205162006_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = 플랜 3.11.7-1 392줄. vm-tobe-propose.js 78줄 needsFor(domain) 만 있음. 화면 패널 쪽은 대기 개선안 20261204212629_SELF(일부만 같음, dupOf 아님)
+- 변경: 업무 분야 초안만 → screens.csv pattern 열의 패턴별 화면 수에서 필요 기능(필수, 선택)을 만들고 propose 입력으로 씀. 파일 tools/VibeManager/vm-tobe-propose.js, tools/VibeManager/test/t_tobe_propose.js, tools/VibeManager/test/t_tobe_propose_spec.js. 대상 밖 변경 3개(다른 작업).
+- 확인(17:28 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 5개 파일 통과, 시험 2개 통과(0.2초), 문장 규칙 위반 0 · 0.7초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 17:26:55 반영 전: t_tobe_propose_spec.js 없음, t_tobe_propose.js PASS 145 FAIL 0, doc_style vm-tobe-propose.js 위반 0. 2026-12-05 17:28:20 반영 뒤: node --check 3개 파일 SYNTAX_OK, t_tobe_propose_spec.js ALL PASS(20), t_tobe_propose.js PASS 147 FAIL 0 'ALL PASS', --selftest 'SELFTEST PASS 안 3, 권장 1, 필
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/vm-tobe-propose.js.bak_20261205_self1726, tools/VibeManager/test/t_tobe_propose.js.bak_20261205_self1726(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 요구 원장 교차검증(Excel 원천과 Markdown 원천 결과 건수 대조) (2026-12-05 17:28)
+- 사용자(2026-12-05 17:28): 개선안 20261205161945_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = 플랜 2절 원칙 4, 3.3절 105줄 '두 구현 교차검증' 원칙을 요구 원장에도 적용
+- 변경: 없음 → 같은 3화면의 두 원천 결과를 파일별, 화면별 건수로 대조. 파일 tools/packs/spec/doc-spec/gen/spec_crosscheck.py. 대상 밖 변경 4개(다른 작업).
+- 확인(17:28 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 spec_crosscheck.json 없음 → 반영 뒤 diff_count 0(2026-12-05 17:28:13). 자기 시험 python -u -B spec_crosscheck.py --selftest 17:28:09 '결과 5/5 통과'(같은 표본 차이 0, 원장 행 26=26, 화면 목록 같음, md 행 1개 뺌 → 차이 3 SCR001 controls.csv 3→2, --skip-page 행 수 기록 3). 파일별·화면별 건수와 행 값 전체 대조, 표지 시트 7행 제외 기록, 열로 표현 못 한 문장 xlsx 152
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 요구 원장 생성기 본체 spec_build.py(CSV 8종, sources.csv, 미해결, 확정 상태) (2026-12-05 17:23)
+- 사용자(2026-12-05 17:23): 개선안 20261205161944_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = 플랜 3.8.1 183~196줄, 3.3절 112줄 '없음(새로 만듦)'. vm-project-create.js 320줄 '요구 원장 생성기 없음(P11)'
+- 변경: 없음 → <프로젝트>/Doc/spec/ 아래 CSV 8종. 행마다 원천 위치, 상태 초안(사람 확정 전 판정 기준 아님), 미해결 건수 요약. 파일 tools/packs/spec/doc-spec/gen/spec_build.py. 대상 밖 변경 1개(다른 작업).
+- 확인(17:23 실행): 구문 검사 89개 파일 통과, 시험 239/239개 파일 통과(PASS 5930, FAIL 0), 정의 정합 통과. 개선안 확인: 반영 전 17:20:16 ls Doc/spec → 'No such file or directory', gen 폴더에 spec_build.py 없음 → 반영 뒤 2026-12-05 17:22:00 새 표본 실행: sources 26, 7종 합 26(screens 3, controls 7, grid_columns 7, actions 4, validations 1, data 3, rules 1), 미해결 2. 자기 시험 --selftest '결과 22/22 통과'. 회귀: spec_xlsx --selftest '결과 6/6 통과', sp
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 원천 문서 읽기(Excel 시트별 화면 설계, Markdown 표와 절) (2026-12-05 17:19)
+- 사용자(2026-12-05 17:19): 개선안 20261205161943_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = 플랜 3.8.1 195줄 '형식은 Excel, Markdown'. 결정 D14(606줄) 둘 다
+- 변경: 없음 → 원천 1개를 요구 원장 중간 행(파일, 시트·절, 행 위치)으로 읽음. 표현 못 한 문장은 미해결 행. 파일 tools/packs/spec/doc-spec/gen/spec_md.py, tools/packs/spec/doc-spec/gen/spec_xlsx.py.
+- 확인(17:19 실행): 구문 검사 89개 파일 통과, 시험 239/239개 파일 통과(PASS 5930, FAIL 0), 정의 정합 통과. 개선안 확인: 반영 전 2026-12-05 17:11:25 gen 폴더 없음(ls: No such file or directory) → 반영 뒤 2026-12-05 17:17:13 spec_xlsx --selftest '결과 6/6 통과', spec_md --selftest '결과 7/7 통과', 표본 3화면 행 수 29(초안 24, 미해결 5) 기대 일치. 참고 node tools/packs/spec/doc-spec/selftest.js '결과 4/4 통과', 'INFO 생성기 5개 중 아직 없음 3개'
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 시험 원천 문서 3화면(Excel 1권, Markdown 3개, '시험 표본' 표시) (2026-12-05 17:08)
+- 사용자(2026-12-05 17:08): 개선안 20261205161941_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = 요청 글 '원천 문서 표본이 없으니 시험용 원천 문서(화면 3개)'. 플랜 10절 625줄 '요구 원천 문서 표본 없음'. 3.11.7-5 화면 패턴
+- 변경: 없음 → 화면 3개(조회 그리드 1, 마스터-디테일 1, 계획 편집 1), 시트별 화면 설계, 같은 내용 Markdown. 모든 파일 첫 줄과 시트 머리에 '시험 표본'. 일부러 표현 못 할 문장 2줄 넣어 미해결 시험. 파일 없음. 대상 밖 변경 4개(다른 작업).
+- 확인(17:08 실행): 구문 검사 89개 파일 통과, 시험 239/239개 파일 통과(PASS 5930, FAIL 0), 정의 정합 통과. 개선안 확인: 2026-12-05 17:06:59 grep -l '시험 표본' 결과: 반영 전 0 (폴더 없음) → 반영 뒤 4/4. openpyxl load_workbook 결과 시트 4개 A1='시험 표본…' (표지 6행, TST0001 63행, TST0002 80행, TST0003 74행). 미해결 문장 grep -c 결과 TST0001:0, TST0002:1, TST0003:1, 합 2줄
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 문서 요구 원장 판 105행 적용: 합치기 도구가 greenfield 면 spec_draft 판을 고름 (2026-12-05 17:02)
+- 사용자(2026-12-05 17:02): 개선안 20261205161958_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = p3/spec_draft_index.csv 105행(초안 87, 신규 대상 아님 18), 원본 26개 파일. vibe-merge.js 에 spec, kind 분기 없음(16:16 grep 0건)
+- 변경: kind 무관 같은 계층 → greenfield 면 AS-IS 의존 Y 행을 .spec.md 판으로 바꿔 합침. 사람 확정 전 판은 '초안' 표시, 시험은 시험용 자동 확정. NSCM 합친 결과 같음(게이트 6). 파일 tools/VibeManager/vibe-merge.js, tools/VibeManager/test/t_vibe_merge.js. 대상 밖 변경 4개(다른 작업).
+- 확인(17:02 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 1개 통과(0.2초), 문장 규칙 위반 0 · 0.5초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 17:01:56 실행. node --check vibe-merge.js, t_vibe_merge.js 통과. t_vibe_merge.js 56/56 → 'ALL PASS 74/74'. node vibe-merge.js --selftest 'ALL PASS 22/22'. python tools/Docs/doc_style.py tools/VibeManager/vibe-merge.js --quiet: 반영 전 '문장 50 | 위반 0' → 반영 뒤 '문장 54 | 위반 0'. loadSpecIndex(spec_draf
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/vibe-merge.js.bak_20261205_self1659, tools/VibeManager/test/t_vibe_merge.js.bak_20261205_self1659(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 요구 원장 팩 폴더 tools/packs/spec/doc-spec(pack.json, selftest) (2026-12-05 17:01)
+- 사용자(2026-12-05 17:01): 개선안 20261205161940_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = 플랜 3.2절 99줄 팩 구성. tools/packs 아래 축 폴더 7개에 spec 축 없음(16:14 ls)
+- 변경: 팩 없음 → pack.json(이름 doc-spec, 종류 spec, 제공 기능 specLedger, 원천 형식 xlsx, md, 결정 D14) + selftest. 파일 tools/packs/spec/doc-spec/pack.json, tools/packs/spec/doc-spec/selftest.js. 대상 밖 변경 3개(다른 작업).
+- 확인(17:01 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: node --check tools/packs/spec/doc-spec/selftest.js 통과. node tools/packs/spec/doc-spec/selftest.js → PASS T1~T4, '결과 4/4 통과'. node tools/packs/selftest_all.js 팩 수 13 → 14(2026-12-05 16:59:29 → 17:01:06 KST)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 맥락 해석기에 paths.spec, expectDir, stageApplies(3.8.2), tobeStack·tobeRules 경로 추가(JS, Python 같게) + 시험 (2026-12-05 16:59)
+- 사용자(2026-12-05 16:59): 개선안 20261205161947_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = vibe_ctx.py 453줄, vibe-ctx.js 217줄에 kind 만 있고 단계 분기 없음. 플랜 8절 581줄 '대상 아님 분기를 맥락 해석기 한 곳에서'. vibe_ctx.py 424줄 outDir 가 asisfacts 고정
+- 변경: kind 만 반환 → expectDir(conversion = Doc/asisfacts, greenfield = Doc/spec 투영), stageApplies(단계 번호) = 적용 또는 대상 아님과 사유('신규 프로젝트, 플랜 3.8.2'), tobeStack = vibe/tobe_stack.json, tobeRules = vibe/rules/tobe_rule_registry.csv(없으면 종전 값). NSCM 반환 값은 글자까지 같음. 파일 tools/Harness/vibe_ctx.py, tools/VibeManager/vibe-ctx.js, tools/VibeManager/test/t_spec_ctx.js. 대상 밖 변경 3개(다른 작업).
+- 바꾸지 않은 대상 5개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(16:59 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 8개 파일 통과, 시험 6개 통과(1.1초), 문장 규칙 위반 0 · 2.1초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 16:58 실행. t_spec_ctx.js 없음 → ALL PASS 19. NSCM resolve 덤프 비교: 종전 키 차이 0, 새 project 키 specDir,expectDir,stages,tobeStack,tobeRules. t_vibe_ctx.js ALL PASS 55 → ALL PASS 55. vibe_ctx.py --selftest ALL PASS (46) → ALL PASS (46). t_skills.js PASS 15, t_vm_projects.js ALL PASS 39. node --check
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/vibe_ctx.py.bak_20261205_self1653, tools/VibeManager/vibe-ctx.js.bak_20261205_self1653(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 팩 계약 contract_v1.json 에 specLedger 계약 추가, selftest_all.js 인식 (2026-12-05 16:58)
+- 사용자(2026-12-05 16:58): 개선안 20261205161939_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = tools/packs/contract_v1.json 13~19줄 excluded specLedger '구현 없음'. P7 이 이 파일을 12-05 15:32 에 고침(bak_20261205_self1532). 반영 직전에 다시 읽음
+- 변경: excluded 1건 → contracts 에 specLedger(axis spec, functions build, project, crosscheck, skipWhenKind conversion·maintenance), excluded 0건. 파일 tools/packs/contract_v1.json, tools/packs/selftest_all.js. 대상 밖 변경 2개(다른 작업).
+- 확인(16:58 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 16:55:51 → 16:56:53. v1 excluded 1 → 0, specLedger 0 → 1. node --check tools/packs/selftest_all.js = SYNTAX_OK. node tools/packs/selftest_all.js --no-run: 반영 전 'SOME FAIL 팩 7/13 · 키 빈칸 5팩 · 미검증 계약 3팩' → 반영 뒤 'SOME FAIL 팩 7/13 · 키 빈칸 5팩 · 미검증 계약 3팩 · 계약 축 spec 대상 아님(conversion)', missingPa
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/packs/contract_v1.json.bak_20261205_self1653, tools/packs/selftest_all.js.bak_20261205_self1653(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 문서 요구 원장 판 105행 적용: 합치기 도구가 greenfield 면 spec_draft 판을 고름 (2026-12-05 16:50)
+- 사용자(2026-12-05 16:50): 개선안 20261205161958_SELF 되돌리기 실행.
+- 복원: tools/VibeManager/vibe-merge.js, tools/VibeManager/test/t_vibe_merge.js. 설치 폴더 복사 1개.
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 요구 원장 팩 폴더 tools/packs/spec/doc-spec(pack.json, selftest) (2026-12-05 16:50)
+- 사용자(2026-12-05 16:50): 개선안 20261205161940_SELF 되돌리기 실행.
+- 복원: tools/packs/spec/doc-spec/pack.json(삭제), tools/packs/spec/doc-spec/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 맥락 해석기에 paths.spec, expectDir, stageApplies(3.8.2), tobeStack·tobeRules 경로 추가(JS, Python 같게) + 시험 (2026-12-05 16:50)
+- 사용자(2026-12-05 16:50): 개선안 20261205161947_SELF 되돌리기 실행.
+- 복원: tools/Harness/vibe_ctx.py, tools/VibeManager/vibe-ctx.js, tools/VibeManager/test/t_orch_hotreload.js, tools/VibeManager/test/t_project_roundtrip.js, tools/VibeManager/test/t_skills.js, tools/VibeManager/test/t_vibe_ctx.js, tools/VibeManager/test/t_vm_projects.js, tools/VibeManager/test/t_spec_ctx.js(삭제). 설치 폴더 복사 1개.
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 팩 계약 contract_v1.json 에 specLedger 계약 추가, selftest_all.js 인식 (2026-12-05 16:50)
+- 사용자(2026-12-05 16:50): 개선안 20261205161939_SELF 되돌리기 실행.
+- 복원: tools/packs/contract_v1.json, tools/packs/selftest_all.js. 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 문서 요구 원장 판 105행 적용: 합치기 도구가 greenfield 면 spec_draft 판을 고름 (2026-12-05 16:47)
+- 사용자(2026-12-05 16:47): 개선안 20261205161958_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = p3/spec_draft_index.csv 105행(초안 87, 신규 대상 아님 18), 원본 26개 파일. vibe-merge.js 에 spec, kind 분기 없음(16:16 grep 0건)
+- 변경: kind 무관 같은 계층 → greenfield 면 AS-IS 의존 Y 행을 .spec.md 판으로 바꿔 합침. 사람 확정 전 판은 '초안' 표시, 시험은 시험용 자동 확정. NSCM 합친 결과 같음(게이트 6). 파일 tools/VibeManager/vibe-merge.js, tools/VibeManager/test/t_vibe_merge.js. 대상 밖 변경 1개(다른 작업).
+- 확인(16:47 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 1개 통과(0.2초), 문장 규칙 위반 0 · 0.5초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 16:46:36. node --check 두 파일 통과. t_vibe_merge.js 56/56 → 68/68 ALL PASS. vibe-merge.js --selftest ALL PASS 22/22. doc_style: vibe-merge.js 문장 53 위반 0(반영 전 0), t_vibe_merge.js 문장 64 위반 0. 실제 색인 spec_draft_index.csv 26개 파일, 105행, 초안 87행, 초안 있는 파일 24개. NSCM manifest.json 62개 mergeAll match tr
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/vibe-merge.js.bak_20261205_self1645, tools/VibeManager/test/t_vibe_merge.js.bak_20261205_self1645(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 요구 원장 팩 폴더 tools/packs/spec/doc-spec(pack.json, selftest) (2026-12-05 16:46)
+- 사용자(2026-12-05 16:46): 개선안 20261205161940_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = 플랜 3.2절 99줄 팩 구성. tools/packs 아래 축 폴더 7개에 spec 축 없음(16:14 ls)
+- 변경: 팩 없음 → pack.json(이름 doc-spec, 종류 spec, 제공 기능 specLedger, 원천 형식 xlsx, md, 결정 D14) + selftest. 파일 tools/packs/spec/doc-spec/pack.json, tools/packs/spec/doc-spec/selftest.js. 대상 밖 변경 3개(다른 작업).
+- 확인(16:46 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 16:43:28 반영 전 selftest_all RESULT packs 13, pass 7, fail 6, skippedAxes [spec]. 16:44:54 node --check selftest.js 통과, node tools/packs/spec/doc-spec/selftest.js: T1 pack.json, T2 계약 대조(축 spec 필수 specLedger, 계약 함수 1개 미구현), T3 원천 형식 D14(xlsx, md, 플랜 D14 행 있음), T4 요구 원장 파일 8종(specpack_v1.json 8종 = pack
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 맥락 해석기에 paths.spec, expectDir, stageApplies(3.8.2), tobeStack·tobeRules 경로 추가(JS, Python 같게) + 시험 (2026-12-05 16:44)
+- 사용자(2026-12-05 16:44): 개선안 20261205161947_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = vibe_ctx.py 453줄, vibe-ctx.js 217줄에 kind 만 있고 단계 분기 없음. 플랜 8절 581줄 '대상 아님 분기를 맥락 해석기 한 곳에서'. vibe_ctx.py 424줄 outDir 가 asisfacts 고정
+- 변경: kind 만 반환 → expectDir(conversion = Doc/asisfacts, greenfield = Doc/spec 투영), stageApplies(단계 번호) = 적용 또는 대상 아님과 사유('신규 프로젝트, 플랜 3.8.2'), tobeStack = vibe/tobe_stack.json, tobeRules = vibe/rules/tobe_rule_registry.csv(없으면 종전 값). NSCM 반환 값은 글자까지 같음. 파일 tools/Harness/vibe_ctx.py, tools/VibeManager/vibe-ctx.js, tools/VibeManager/test/t_spec_ctx.js. 대상 밖 변경 3개(다른 작업).
+- 바꾸지 않은 대상 5개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(16:44 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 8개 파일 통과, 시험 6개 통과(1.1초), 문장 규칙 위반 0 · 2.2초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 16:43:05 t_spec_ctx.js 반영 전 파일 없음 → 반영 뒤 ALL PASS 13/13. 16:43~16:44 node --check vibe-ctx.js, t_spec_ctx.js 통과. python vibe_ctx.py --selftest ALL PASS (46). Python NSCM resolve 종전 사본 대비 'PY NSCM 차이 0 [] 키 33'. t_vibe_ctx ALL PASS 55, t_project_roundtrip ALL PASS 19/19, t_skills ALL PASS 
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/vibe_ctx.py.bak_20261205_self1640, tools/VibeManager/vibe-ctx.js.bak_20261205_self1640(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 팩 계약 contract_v1.json 에 specLedger 계약 추가, selftest_all.js 인식 (2026-12-05 16:42)
+- 사용자(2026-12-05 16:42): 개선안 20261205161939_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = tools/packs/contract_v1.json 13~19줄 excluded specLedger '구현 없음'. P7 이 이 파일을 12-05 15:32 에 고침(bak_20261205_self1532). 반영 직전에 다시 읽음
+- 변경: excluded 1건 → contracts 에 specLedger(axis spec, functions build, project, crosscheck, skipWhenKind conversion·maintenance), excluded 0건. 파일 tools/packs/contract_v1.json, tools/packs/selftest_all.js. 대상 밖 변경 1개(다른 작업).
+- 확인(16:42 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 16:41:12 반영 전 excluded 1, specLedger 0, selftest_all --no-run 'SOME FAIL 팩 7/13 · 키 빈칸 5팩 · 미검증 계약 3팩' → 16:41:52 반영 뒤 node --check selftest_all.js SYNTAX_OK, excluded 0, specLedger 1, selftest_all --no-run 'SOME FAIL 팩 7/13 · 키 빈칸 5팩 · 미검증 계약 3팩'(반영 전과 같음, 팩 실패 7건은 반영 전부터 있음), RESULT missingPacks [
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/packs/contract_v1.json.bak_20261205_self1640, tools/packs/selftest_all.js.bak_20261205_self1640(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 요구 원장 계약 specpack_v1.json 과 Fact Pack 열 대응표 (2026-12-05 16:40)
+- 사용자(2026-12-05 16:40): 개선안 20261205161938_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = 플랜 3.8.1 182~197줄 파일 8종, '열 이름과 요소 키는 Fact Pack 과 맞춤'. 계약 원본 Doc/vm_multi_project/p0/factpack_v1.json
+- 변경: 계약 파일 없음 → screens, controls, grid_columns, actions, validations, data, rules, sources 8종 열 정의, 행 상태 열(초안, 확정, 미해결), kind 열(화면 단위 greenfield, 3.8.4). 대응표 = 요구 원장 열 ↔ factpack_v1 kinds 열. 파일 Doc/vm_multi_project/p11/specpack_factpack_map.csv, tools/packs/specpack_v1.json.
+- 확인(16:40 실행): 구문 검사 89개 파일 통과, 시험 238/238개 파일 통과(PASS 5892, FAIL 0), 정의 정합 통과. 개선안 확인: 16:36:09 반영 전: node -e require specpack_v1.json → ERR MODULE_NOT_FOUND. 16:38:26 반영 뒤: files keys = 8. 자기 시험 specpack_check.js: rows 76 bad 0 unmapped 0 {요구 원장 전용:23, 같은 이름:38, 이름 다름:15}, screens kind [greenfield, conversion], row_status [초안, 확정, 미해결]
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: P11 결정 목록 기록(기대값 원천 전환 방식, 시험 프로젝트 CheckList 범위, 82개 파일 대상 아님 방식, 시험용 자동 확정 표시) (2026-12-05 16:35)
+- 사용자(2026-12-05 16:35): 개선안 20261205161937_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = 플랜 6절 505줄 완료 조건 '요구 원장 → 개발 → CheckList 까지'. 3.8.1 194줄 '기대값 원천만 바꿔 같은 코드를 씀'. 결정 목록 558줄 N23 이 P11 마지막 행. 세션 d352ef74 가 이 파일을 고치는 중이라 반영 직전에 다시 읽고 P11 절만 덧붙임
+- 변경: P11 결정 행 0 → 4행(K1 기대값 원천 = 요구 원장을 Fact Pack 파일 이름으로 투영한 Doc/spec/screens/<ID> 를 맥락 해석기 expectDir 로 읽음, K2 시험 프로젝트 CheckList = 원장, 판정, 문서 생성까지이며 앱 미기동 E2E 행은 미검증, K3 AS-IS 의존 코드 82개 = 맥락 해석기 stageApplies 한 곳에서 대상 아님 반환, K4 사람 확정 전 행은 시험에서만 '시험용 자동 확정' 표시). 행마다 선택, 근거, 되돌리는 방법. 파일 Doc/verify/_TWO_SCREENS_DECISIONS.md.
+- 확인(16:35 실행): 구문 검사 89개 파일 통과, 시험 238/238개 파일 통과(PASS 5892, FAIL 0), 정의 정합 통과. 개선안 확인: grep -c '^| K[1-4] P11' Doc/verify/_TWO_SCREENS_DECISIONS.md 반영 전 0 → 반영 뒤 4 (2026-12-05 16:33:24 → 16:33:49). 파일 559줄 → 569줄, CRLF 유지(file 명령 출력 'with CRLF line terminators')
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/verify/_TWO_SCREENS_DECISIONS.md.bak_20261205_self1633(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: quick.json, steps.json AS-IS 메뉴와 단계에 requiresAsis 표시 (2026-12-05 16:29)
+- 사용자(2026-12-05 16:29): 개선안 20261205161959_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxx). 근거 = 대기 개선안 20261203133834_SELF(status pending). steps.json 174개 중 AS-IS 낱말 44개, quick.json 101개 중 32개(16:15 측정)
+- 변경: 20261203133834_SELF 와 같음. 파일 tools/VibeManager/quick.json, tools/VibeManager/steps.json.
+- 확인(16:29 실행): 구문 검사 89개 파일 통과, 시험 238/238개 파일 통과(PASS 5892, FAIL 0), 정의 정합 통과. 개선안 확인: 2026-12-05 16:27:22. (1) node -e 로 requiresAsis 수 세기: 반영 전 quick.json, steps.json 0건 → 반영 뒤 'quick items 11 quick steps 31 steps.json tasks 37'. (2) node tools/VibeManager/test/t_chain_runner.js: 반영 전 'ALL PASS'(tcr_before.txt 39행) → 반영 뒤 'ALL PASS'(tcr_after.txt 39행). (3) 삽입 스크립트 자체 대조: okS true, o
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/quick.json.bak_20261205_self1623, tools/VibeManager/steps.json.bak_20261205_self1623(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) t_packs.js 종료 코드 기대값을 이름 오류 수로 정함 (2026-12-05 16:03)
+- 사용자 지시: 'batch job 이 다시 반복 수행되고 있네요' 뒤 '보완해 주세요'.
+- 원인: 15:35~15:45 먼저 종료한 3건(20261205000556_SELF, 20261205000549_SELF, 20261204233547_SELF) 중 233547 이 팩 이름 검사를 고쳐 selftest_all.js 가 13/13, 종료 코드 0 이 됐는데 test/t_packs.js 는 '새 팩이 있으면 1'을 기대해 15:48 묶음 끝 판정에서 3건이 함께 되돌려지고 1건씩 다시 반영됨.
+- 고친 파일: test/t_packs.js(새 팩 중 이름 규칙 오류가 남은 팩이 있으면 1, 없으면 0). 15:59 반영 전 상태에서 PASS 27, FAIL 0.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 줄 번호 기준과 잘린 파일 끝 처리 통일(두 구현) (2026-12-05 16:01)
+- 사용자(2026-12-05 16:01): 개선안 20261205000556_SELF 승인(VM 자가진단 FU FU|20261204230924_SELF). 근거 = C02 728행 21파일(dw_cm_denso_060_1.srd 단독 CR 5개: B 66줄, A 61줄), C03 18행(w_pr_input_460.srw 32,770바이트 1043행 ; 없는 SELECT 를 B 만 냄), C05 2행(w_preview_ds.srw:1162 'type pb_land from picturebutton withi'), C52 2행(dw_pr_input_060_p1_개선.srd id=13 컨트롤 149행 visible=0, 150행 visible=1)
+- 변경: 두 구현 기준이 다름 → 권장안: 줄 번호는 CRLF, LF 만 줄바꿈으로 셈(단독 CR 은 줄 안 문자), 잘린 파일 끝의 끝나지 않은 문장과 줄은 미해결 표시 1행, 열 표시 컨트롤은 보이는 컨트롤 우선. 결정 목록 회신 전 권장안으로 진행. 파일 tools/packs/asis-lang/powerbuilder/parser/pbscript.js, tools/packs/asis-lang/powerbuilder/parser_py/pb_parse.py.
+- 바꾸지 않은 대상 1개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(16:01 실행): 구문 검사 89개 파일 통과, 시험 238/238개 파일 통과(PASS 5892, FAIL 0), 정의 정합 통과, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 2026-12-05 15:54:34 반영 전 crosscheck: diff_rows 1977, C02 728, C03 18, C05 2, C52 2 → 15:58:02 반영 뒤: diff_rows 1227, C02 0, C03 0, C05 0, C52 0, unclassified 0. node --check pbscript.js, srd.js 와 py_compile pb_parse.py 통과(COMPILE_OK). 자기 시험 pb_parse selftest 46/46 ALL PASS, pbscript.js selftest 8/8, 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/packs/asis-lang/powerbuilder/parser/pbscript.js.bak_20261205_self1551, tools/packs/asis-lang/powerbuilder/parser_py/pb_parse.py.bak_20261205_self1551(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 줄 번호 기준과 잘린 파일 끝 처리 통일(두 구현) (2026-12-05 15:48)
+- 사용자(2026-12-05 15:48): 개선안 20261205000556_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/parser/pbscript.js, tools/packs/asis-lang/powerbuilder/parser/srd.js, tools/packs/asis-lang/powerbuilder/parser_py/pb_parse.py. 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 구현 A 참조 테이블 추출: (NOLOCK) 힌트와 3단 이름 (2026-12-05 15:48)
+- 사용자(2026-12-05 15:48): 개선안 20261205000549_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/parser/sql.js. 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: selftest_all.js 팩 이름 검사를 NSCM 외 팩 이름도 받게 고침 (2026-12-05 15:48)
+- 사용자(2026-12-05 15:48): 개선안 20261204233547_SELF 되돌리기 실행.
+- 복원: tools/packs/selftest_all.js, tools/packs/contract_v1.json. 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 줄 번호 기준과 잘린 파일 끝 처리 통일(두 구현) (2026-12-05 15:45)
+- 사용자(2026-12-05 15:45): 개선안 20261205000556_SELF 승인(VM 자가진단 FU FU|20261204230924_SELF). 근거 = C02 728행 21파일(dw_cm_denso_060_1.srd 단독 CR 5개: B 66줄, A 61줄), C03 18행(w_pr_input_460.srw 32,770바이트 1043행 ; 없는 SELECT 를 B 만 냄), C05 2행(w_preview_ds.srw:1162 'type pb_land from picturebutton withi'), C52 2행(dw_pr_input_060_p1_개선.srd id=13 컨트롤 149행 visible=0, 150행 visible=1)
+- 변경: 두 구현 기준이 다름 → 권장안: 줄 번호는 CRLF, LF 만 줄바꿈으로 셈(단독 CR 은 줄 안 문자), 잘린 파일 끝의 끝나지 않은 문장과 줄은 미해결 표시 1행, 열 표시 컨트롤은 보이는 컨트롤 우선. 결정 목록 회신 전 권장안으로 진행. 파일 tools/packs/asis-lang/powerbuilder/parser/pbscript.js, tools/packs/asis-lang/powerbuilder/parser/srd.js, tools/packs/asis-lang/powerbuilder/parser_py/pb_parse.py. 대상 밖 변경 7개(다른 작업).
+- 확인(15:45 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 2026-12-05 15:35 crosscheck_pb.py 전체(3,864파일, 53.8초): 차이 1977행, C02 728(21파일), C03 18, C05 2, C52 2, 미분류 0. 반영 뒤 15:43 같은 명령(30.2초): 차이 1165행, C02 0, C03 0, C05 0, C52 0, 미분류 0. 종류별: file A만/B만 21/21→0/0, dw_column_ctl 224/224→0/0, dw_compute 120/120→0/0, sql B만 9→0, control B만 2→0. 새로 생긴 차이 17
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/packs/asis-lang/powerbuilder/parser/pbscript.js.bak_20261205_self1532, tools/packs/asis-lang/powerbuilder/parser/srd.js.bak_20261205_self1532, tools/packs/asis-lang/powerbuilder/parser_py/pb_parse.py.bak_20261205_self1532(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 구현 A 참조 테이블 추출: (NOLOCK) 힌트와 3단 이름 (2026-12-05 15:38)
+- 사용자(2026-12-05 15:38): 개선안 20261205000549_SELF 승인(VM 자가진단 FU FU|20261204230924_SELF). 근거 = C10d 이름 128건(f_pr_get_part_info.srf:20 'FROM PR_M_PROC_GAGONG (NOLOCK)' 을 A 가 표 반환 함수로 보고 뺌, sql.js:98~101), C10c 이름 20건(DRAWING.DBO.PR_M_ITEM_DOC 를 A 가 PR_M_ITEM_DOC 로 줄임)
+- 변경: 이름 뒤 ( 면 함수로 봄 → ( 안이 nolock 등 표 힌트면 표로 셈. DB 이름 붙은 이름은 DB.이름 유지(같은 이름의 다른 DB 표 구분). 파일 tools/packs/asis-lang/powerbuilder/parser/sql.js. 대상 밖 변경 7개(다른 작업).
+- 확인(15:38 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 15:36:26 반영 전 crosscheck table_name_causes {'C10a': 354, 'C10d': 128, 'C10f': 74, 'C10e': 38, 'C51': 32, 'C10b': 32, 'C10c': 20}, 차이 1977행 → 2026-12-05 15:38:04 반영 뒤 {'C10a': 354, 'C10f': 74, 'C10e': 38, 'C51': 32, 'C10b': 32}, 차이 1915행, 원인 미분류 0행. node --check sql.js 오류 없음. node sql.js -
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/packs/asis-lang/powerbuilder/parser/sql.js.bak_20261205_self1532(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: selftest_all.js 팩 이름 검사를 NSCM 외 팩 이름도 받게 고침 (2026-12-05 15:38)
+- 사용자(2026-12-05 15:38): 개선안 20261204233547_SELF 승인(VM 자가진단 FU FU|20261204230928_SELF). 근거 = tools/packs/selftest_all.js:75 'if (axis && n.name !== undefined && axis.nscm !== n.name) errors.push(...)'. contract_v1.json axes 는 축마다 nscm 이름 1개만 있음. 23:20:54 실행 결과 react19-vite-tailwind 오류 '축 tobeFe 팩 이름 react18-nscm 과 다름'
+- 변경: 축마다 nscm 이름 1개만 통과 → contract_v1.json axes[].packs(예: tobeFe = react18-nscm, react19-vite-tailwind)에 적은 이름이나 nscm 이름이면 통과. 이름 검사는 그대로 둠. 파일 tools/packs/selftest_all.js, tools/packs/contract_v1.json. 대상 밖 변경 4개(다른 작업).
+- 확인(15:38 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤: --only react19-vite-tailwind ok false(이름 오류 1건) → ok true(미검증 genGate.scaffold 1). 전체 팩 7/13 PASS → 13/13 PASS, NSCM 7팩 결과 변경 없음. node --check tools/packs/selftest_all.js 통과, contract_v1.json JSON 파싱 통과. 이름 검사 유지 확인: checkPack 에 name 'vue3-x', axis tobeFe 를 넣으면 errors ['축 tobeFe 팩 이름 re
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/packs/selftest_all.js.bak_20261205_self1532, tools/packs/contract_v1.json.bak_20261205_self1532(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) BATCH JOB 마무리 때 새로 붙은 '마무리 뒤 일괄' 표시도 풀기 (2026-12-05 15:31)
+- 사용자 지시: '454행 수정: 처음 목록 대신 파일을 다시 읽어 표시를 지우거나, 마무리하는 처리에서는 표시 붙이기를 건너뛰게 고치기'.
+- 원인: 12-05 15:09:05 B20261202_110738xxxxxx 마무리 때 orch-batch.js 451행이 179건에 표시를 새로 붙였고, 454행은 처리 시작 때 읽은 목록으로 표시를 지워 179건이 대기 시한 15:29:05 까지 남음.
+- 고친 파일: orch-batch.js(마무리 때 파일을 다시 읽어 표시가 있는 안을 전부 풀고, batch_history.jsonl 에 released, lateMarked 기록), test/t_batch_close_release.js(신규 6건, 고치기 전 코드는 3건 실패).
+- 확인: 전체 시험 238/238 파일(PASS 5892, FAIL 0, 15:28:42~15:30:25). 동시 실행에서 t_orch_batch_yield.js 1번 실패 뒤 단독 통과, 단독 다시 2번 통과. 적용은 VS Code 창 다시 로드 뒤.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 창 다시 로드 없이는 반영이 멈출 때 가운데 팝업으로 회신 받기 (2026-12-05 14:47)
+- 사용자 지시: '창을 다시 로드해야하면 팝업으로 즉시 사용자 회신 받도록' 뒤 '다시 로드하지 않으면 작업이 진행되지 않고 대기가 발생할 때는 팝업으로 사용자에게 알려주세요'.
+- 원인: 12-05 13:28~14:31 #33(20261205132805_SELF)이 '창 다시 로드 대기'로 63분 멈췄는데 대기 표시만 있고 알림이 없었음.
+- 고친 파일: orch-selfcheck.js(reloadBlockAsk, 정기 실행마다 확인), reload-ask.js(신규, 팝업 버튼과 체인 끝 뒤 다시 로드), extension.js(askReloadBlocked 연결, 모달 팝업), test/t_reload_block_ask.js(신규 18건).
+- 동작: 대기, 반영 실패 안 중 '창 다시 로드 대기'이고 지금도 반영 코드가 창 로드 뒤 바뀐 안이 있으면 팝업. 버튼 '지금 다시 로드', 체인이 돌면 '작업 끝나면 다시 로드'. 같은 막힘은 1번, 닫으면 orch.reloadBlockRemindMin(기본 60분)마다 다시 물음. 막힘 없는 반영 알림은 종전대로 오른쪽 아래 알림.
+- 확인: 새 시험 18건 PASS, 전체 시험 237/237 파일(PASS 5886, FAIL 0, 14:44:56~14:46:35). 적용은 VS Code 창 다시 로드 뒤.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: GATE_PASS 판정 (2026-12-05 14:40)
+- 사용자(2026-12-05 14:40): 개선안 20261204230944_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 요청 '전부 통과한 때만 GATE_PASS'
+- 변경: 없음 → 전부 통과면 통과 시각 1줄, 아니면 만들지 않고 human 에 실패 항목. 파일 없음. 대상 밖 변경 1개(다른 작업).
+- 확인(14:40 실행): 구문 검사 88개 파일 통과, 시험 236/236개 파일 통과(PASS 5868, FAIL 0), 정의 정합 통과. 개선안 확인: 2026-12-05 14:38:31 python 으로 결과 파일 판정 다시 읽음: crosscheck diff 1977, gate3 pass False, gate4~6 pass True, pack_selftest pass False(ok 7/13), source_untouched PASS, gate1_run_all.txt pass=True FAIL 0, gate2_selfcheck.txt pass=True. ls p7/GATE_PASS: 반영 전 없음 → 반영 뒤 없음(14:38:38). REPORT.md 판정 절과 일치
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: sp-first.md 26행 추상어 수정 후 p7 문장 규칙 검사 결과 폴더 정리 (2026-12-05 14:37)
+- 사용자(2026-12-05 14:37): 개선안 20261205132805_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = python -u tools/Docs/doc_style.py Doc/vm_multi_project/p7/REPORT.md Doc/vm_multi_project/p7/count_compare.md tools/packs/dev-mode/sp-first/rules/sp-first.md 2026-12-05 재실행: sp-first.md 문장 24, 위반 1(추상어 '…SP 를 여러 화면이 쓰면 화…'), 나머지 2개 파일 위반 0. Doc/vm_multi_project/p7/_doc_style 에 13:27 실패 반영이 남긴 sp-first.md.style.csv 1개 있음. doc_style.py:685 는 위반이 없는 파일의 csv 를 만들지도 지우지도 않음 (반영 실패한 20261204230943_SELF 를
+- 변경: sp-first.md 26행 '한 SP 를 여러 화면이 쓰면 화면 쪽을 고침' → '한 SP 를 화면 2개 이상이 쓰면 화면 쪽을 고침'. 결과 폴더의 옛 sp-first.md.style.csv 삭제 후 --out Doc/vm_multi_project/p7/_doc_style 로 검사 재실행. 파일 tools/packs/dev-mode/sp-first/rules/sp-first.md, Doc/vm_multi_project/p7/_doc_style/sp-first.md.style.csv.
+- 확인(14:37 실행): 구문 검사 88개 파일 통과, 시험 236/236개 파일 통과(PASS 5868, FAIL 0), 정의 정합 통과. 개선안 확인: 2026-12-05 14:35:37 반영 전: REPORT.md 위반 0 | count_compare.md 위반 0 | sp-first.md 위반 1 추상어 1, csv 1개 → 2026-12-05 14:35:49 반영 뒤: REPORT.md 문장 93 위반 0 | count_compare.md 문장 43 위반 0 | sp-first.md 문장 24 위반 0, csv 0개
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/packs/dev-mode/sp-first/rules/sp-first.md.bak_20261205_self1434, Doc/vm_multi_project/p7/_doc_style/sp-first.md.style.csv.bak_20261205_self1434(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: P7 REPORT.md (2026-12-05 13:22)
+- 사용자(2026-12-05 13:22): 개선안 20261204230941_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 요청 마무리 조건
+- 변경: 없음 → 완료 조건 3개(교차검증 차이 0, Fact Pack 3화면, 건수 대조), 게이트 1~6 값, 시각, 출처, 게이트 7 사용자 확인 대기. 파일 Doc/vm_multi_project/p7/REPORT.md.
+- 확인(13:22 실행): 구문 검사 88개 파일 통과, 시험 236/236개 파일 통과(PASS 5868, FAIL 0), 정의 정합 통과. 개선안 확인: 개선안 verify 비어 있음(반영 전 → 반영 뒤 비교 대상 없음, 2026-12-05 13:18:34 반영 전 p7 폴더에 REPORT.md 없음 → 13:20 작성). 자체 확인: crosscheck.json causes 23종 합 1977 = diff_rows 1977(python 출력 '23 1977'), 보고서 원인 표 7종 1688 + 그 밖 16종 289 = 1977. 금지 표현 Grep(—, **, ⇒, 에 대한, 에 의해, 로 인해, 를 통해, 의 경우, 것으로 보인, 일 수 있, 매우, 반드시, 정확히) 0건. 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 결과 폴더 밖 변경과 Git 동작 차이 (2026-12-05 13:18)
+- 사용자(2026-12-05 13:18): 개선안 20261204230940_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 요청 '결과 폴더 밖 변경 판정' · Git 계정 규칙 ①~④
+- 변경: 없음 → P7 개선안 changed_files 합과 실제 변경 대조, 다른 작업, VMO 기록, 검사 부산물 분리. git 설정, project.json git 해시 d698f1c69556ae7c 같음. 파일 Doc/vm_multi_project/p7/changed_outside.md, Doc/vm_multi_project/p7/git_same.md.
+- 확인(13:18 실행): 구문 검사 88개 파일 통과, 시험 236/236개 파일 통과(PASS 5868, FAIL 0), 정의 정합 통과. 개선안 확인: 반영 전 2026-12-05 13:12:06: 차이 0, 커밋 0, push 0, fetch 0, project.json git d698f1c69556ae7c → 반영 뒤 13:14:57, 다시 잼 13:15:52: 차이 0(60=60), 커밋 0, push 0, fetch 0, git 설정 파일 5개 sha256 같음, project.json git d698f1c69556ae7c. 시작 뒤 git status 970 → 973줄(늘어난 3줄 = 이 문서 2개, VMO 사건 파일 1개). doc_style.py 두 문서 위반 0(결
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: NSCM 회귀 게이트 1~6 측정 (2026-12-05 13:06)
+- 사용자(2026-12-05 13:06): 개선안 20261204230939_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 플랜 443~449줄
+- 변경: 없음 → 게이트별 값, 시각, P7 원인 차이. 파일 없음. 대상 밖 변경 7개(다른 작업).
+- 확인(13:06 실행): 구문 검사 88개 파일 통과, 시험 236/236개 파일 통과(PASS 5868, FAIL 0), 정의 정합 통과. 개선안 확인: 반영 전: 결과 파일 6개 없음(미측정) → 반영 뒤 2026-12-05 13:00:07~13:04:24: 게이트 1 '# 판정 pass=True 종료 코드 0 파일 236/236 PASS 5868 FAIL 0 실패 파일 [] P7 원인 차이 0', 게이트 2 inventory_check, engine_selfcheck 종료 코드 0, 0, 게이트 3 pass False(종료 코드 [1,1,1], rulesDir, p6_known true, p7_cause_diff 0), 게이트 4 pass True(generated_diff 0,
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: TO-BE 구성 후보 SAMWON 형 갱신 (2026-12-05 12:58)
+- 사용자(2026-12-05 12:58): 개선안 20261204230936_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = tools/catalog/stack_presets.json:253 '팩 없음(P7 대기)', :266 be.dataAccess '직접 SQL' 이 SP 우선과 다름
+- 변경: status 팩 없음, packs [] → 검증됨, packs 6개(react19, tanstack, express-mssql, tobe-db mssql, sp-first, powerbuilder), 근거 p7/pack_selftest.json, be.dataAccess 'SP 호출(mssql)'. 파일 tools/catalog/stack_presets.json.
+- 확인(12:58 실행): 구문 검사 88개 파일 통과, 시험 236/236개 파일 통과(PASS 5868, FAIL 0), 정의 정합 통과. 개선안 확인: 2026-12-05 12:55:49 반영 전: samwon status=팩 없음(P7 대기) packs=0 dataAccess=직접 SQL(mssql, oracledb 드라이버) hasPack=false, t_tobe_propose ALL PASS. 2026-12-05 12:56:10 반영 뒤: JSON OK, samwon status=검증됨 packs=6 missingDir=[] dataAccess=SP 호출(mssql) hasPack=true, t_tobe_propose PASS 145 ALL PASS
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/catalog/stack_presets.json.bak_20261205_self1254(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 팩 selftest 전체 실행 기록(판정기 보완 전 현재 결과 그대로 기록) (2026-12-05 12:51)
+- 사용자(2026-12-05 12:51): 개선안 20261205124735_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = repair_20261204230937_SELF.json result: 12-05 12:42:31 selftest_all.js 결과는 팩 7/13, exit 1이었습니다. NSCM 7팩은 ok이고, 새 팩 6개는 팩 시험 종료 코드 0인데 selftest_all.js:75 팩 이름 검사로 ok=false 입니다. 판정기 보완은 대기 개선안 20261204233547_SELF 가 맡습니다. 앞 안은 기대값을 판정기 보완 뒤 상태로 잡아서 실패했습니다. (반영 실패한 20261204230937_SELF 를 고친 안 · 원인 반영한 기록 파일(Doc/vm_multi_project/p7/pack_selftest.json)에는 이상이 없었습니다. 실패한 것은 검증 기대값 '7 + 새 팩 전부 ok'였고, 이 값이 대
+- 변경: 파일 없음 → node tools/packs/selftest_all.js 를 반영 시각에 실행한 결과를 p5/pack_selftest.json 형식(command, started, finished, exit, sec, packs, result, stdout_tail, pass_count, pack_count, pass, pass_rule)으로 기록합니다. 여기에 baseline(p5 12-04 11:58:47 7/7), nscm_packs, new_packs(경로 기준), missing_nscm_packs, selftest_exit_by_pack, fail_cause 를 더합니다. fail_cause 에는 팩마다 errors 원문과 판정기 보완안 id 20261204233547_SELF 를 적습니다. pass_rule 에는 '판정기 보완 반영 뒤 다시 기록함'을 적습니다. 실행 결과가 FAIL 이어도 값을 고치지 않고 그대로 적습니다.. 파일 없음. 대상 밖 변경 1개(다른 작업).
+- 확인(12:51 실행): 구문 검사 88개 파일 통과, 시험 236/236개 파일 통과(PASS 5868, FAIL 0), 정의 정합 통과. 개선안 확인: 반영 전: node -e 읽기 결과 ENOENT, 파일 없음(2026-12-05 12:48). 반영 뒤: node tools/packs/selftest_all.js 실행 2026-12-05 12:49:27, 36.1초, exit 1. RESULT packs 13, pass 7. 출력 줄 'WROTE exit=1 packs=13 pass=7 sec=36.1 started=2026-12-05 12:49:27'. 검증 출력 'pack_count 13 RESULT.packs 13 pass_count 7 RESULT.pass 7', 'sel
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 새 팩으로 기대값이 바뀌는 기존 시험 3개 조정 (2026-12-05 12:44)
+- 사용자(2026-12-05 12:44): 개선안 20261204230934_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = t_packs.js:68~69 팩 이름 = NSCM 7팩 · t_project_create.js:95 react19-vite-tailwind = 팩 없음 · t_wizard_model.js:101 powerbuilder 팩 없음
+- 변경: NSCM 7팩만 기대, 두 시험이 P7 팩을 '없음'으로 기대 → NSCM 7팩 포함 + 새 팩 전부 PASS 기대, 없는 팩 시험은 P7 에 없는 이름(visual-basic-6 등)으로, powerbuilder 는 팩 있음. 파일 tools/VibeManager/test/t_packs.js, tools/VibeManager/test/t_project_create.js, tools/VibeManager/test/t_wizard_model.js. 대상 밖 변경 1개(다른 작업).
+- 확인(12:44 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 6개 파일 통과, 시험 3개 통과(39.8초) · 40.3초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤(2026-12-05 12:43, 파일별 실행): t_packs PASS 20 FAIL 7 → 'R1 팩 13/13(NSCM 7, 새 팩 6) · 기대 NSCM 7팩 · 종료 코드 1(기대 1)', '결과 PASS 27 FAIL 0' / t_project_create PASS 25 FAIL 3 → 'ALL PASS 47' / t_wizard_model PASS 129 FAIL 1 → 'PASS powerbuilder 팩 있음', 'ALL PASS'. node --check 3개 파일 SYNTAX_OK. 전체 시험
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/test/t_packs.js.bak_20261205_self1237, tools/VibeManager/test/t_project_create.js.bak_20261205_self1237, tools/VibeManager/test/t_wizard_model.js.bak_20261205_self1237(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: SAMWON 저장소 무변경 확인 (2026-12-05 12:43)
+- 사용자(2026-12-05 12:43): 개선안 20261204230938_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 요청 'C:/Projects/SAMWON_PartnerERP 는 읽기만'
+- 변경: 없음 → 시작 전후 git status, HEAD, asis_source sha256 목록 비교. 파일 없음. 대상 밖 변경 4개(다른 작업).
+- 확인(12:43 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전: 기록 파일 없음, 첫 실행(12:42:24) 기준 = clone 시각이라 clone 뒤 준비 작업 32417건이 차이로 잡힘(모두 2026-12-02 09:54:13 이전) → 기준을 작업 시작 2026-12-02 12:01:52 로 바꿔 재실행 → 반영 뒤(12:43:20, 12:43:24): HEAD 9e3959f1 변화 없음, HEAD 이력 마지막 2026-12-02 09:25:35(clone), git 색인 시각 2026-12-02 09:25:41, 작업 시작 뒤 바뀐 추적 파일 0, 없어진 파일 0, 새 파일 0
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tanstack-table-v8 프로브 팩 (2026-12-05 12:35)
+- 사용자(2026-12-05 12:35): 개선안 20261204230930_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:82~93 tobeProbe grid, cond, button, popup · SAMWON components/data-grid/DataGrid.tsx useReactTable
+- 변경: 팩 없음 → DataGrid.tsx DOM 기준 grid(rows, cell, setCell, select), cond(search-form), button, popup(LookupPopup) 함수. 시험은 정적 HTML 표본. 파일 tools/packs/tobe-grid/tanstack-table-v8/contract.js, tools/packs/tobe-grid/tanstack-table-v8/fixtures/samwon_screen.html, tools/packs/tobe-grid/tanstack-table-v8/pack.json, tools/packs/tobe-grid/tanstack-table-v8/selftest.js.
+- 확인(12:35 실행): 구문 검사 88개 파일 통과, 시험 233/236개 파일 통과(PASS 5838, FAIL 11), 정의 정합 통과. 개선안 확인: 반영 전: 팩 폴더에 pack.json, contract.js, selftest.js 없음(12:27 Glob, fixtures 에 앞 시도 사본 .bak_failed 1개만) → 반영 뒤: node --check contract.js, selftest.js 통과(12:32:32 SYNTAX_OK) · node selftest.js ALL PASS 7/7 · 2.0s 종료 코드 0 · node tools/packs/selftest_all.js --only tanstack-table-v8 12:32:41 run code 0 pass 
+- 미확인: 반영 뒤 확인 1건: SAMWON 실화면 실행은 P8.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: samwon_*.json 건수 대조 (2026-12-05 12:25)
+- 사용자(2026-12-05 12:25): 개선안 20261204230927_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 요청 'samwon_func_spec.json 과 건수 대조' · samwon_tool_review.md:145 화면 941, DW 2,352, 함수 349, SQL 4,213
+- 변경: 없음 → 항목별 새 파서 값, 기존 JSON 값, 차이와 원인(한글 SP 이름 3종 → 20종 등). 파일 Doc/vm_multi_project/p7/count_compare.md.
+- 확인(12:25 실행): 구문 검사 88개 파일 통과, 시험 233/236개 파일 통과(PASS 5838, FAIL 10), 정의 정합 통과. 개선안 확인: 반영 전: count_compare.md 없음, 대조값 미측정 → 반영 뒤: 2026-12-05 12:21:07 대조 실행 결과 화면 941, DW 2,352, 함수 349 일치. SQL 4,213 vs 4,198 차이 15건 원인 줄 인용. 12:22 doc_style.py 출력 'count_compare.md | 문장 43 | 위반 0 |'
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 게이트 반영 전후 비교에서 시험 소요 초 값을 지워 반영 전부터 실패한 t_packs.js 를 새 실패로 세지 않게 함 (2026-12-05 12:01)
+- 사용자(2026-12-05 12:01): 개선안 20261205112606_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = repair_20261204230926_SELF.json gate.newBad 'S2 t_packs.js 실패 ... selftest 종료 코드 0 0.1s ... 1.9s ...' · history 11:13:26 '반영 전 게이트(11:02:50)와 반영 뒤 게이트(11:11:26) 수치 같음' · 11:24:36 같은 사유로 두 번째 반영 실패 · t_packs.js:67 실패 문장의 '${Math.round(p.run.ms / 100) / 10}s' · orch-improve.js:473 gateKey 정규식에 초 값 제거 없음 · orch-improve.js:480 gateNewBad 가 gateKey(keyText)로 비교 · 20261204230925_SELF 기록에도 'gateKey 는 PAS
+- 변경: orch-improve.js:473 gateKey: PASS/FAIL 건수, 'N줄'만 지움 → 시험 소요 표기(숫자 또는 소수 뒤 's', '초', 'ms')도 'N초'로 바꿔 지움. module.exports 에 _gateKey, _gateNewBad 추가(시험용). 새 시험 t_orch_gatekey.js: 초 값만 다른 t_packs.js 실패 문장 2개를 반영 전, 반영 뒤로 넣어 gateNewBad 가 빈 배열을 돌려주는지, 실패 건수(FAIL 6 → FAIL 7)나 실패 팩 이름이 다르면 새 실패로 남는지 확인. 파일 tools/VibeManager/orch-improve.js, tools/VibeManager/test/t_orch_gatekey.js.
+- 바꾸지 않은 대상 58개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(12:01 실행): 구문 검사 88개 파일 통과, 시험 233/236개 파일 통과(PASS 5838, FAIL 10), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-05 11:56~11:58. node --check orch-improve.js → SYNTAX_OK. t_orch_gatekey.js → 'PASS 1 초 값만 다른 문장 gateKey 같음 ... PASS 8 종전 동작 유지 ... ALL PASS'(미측정 → PASS 8 FAIL 0). node -e gateKey('...0.1s...')===gateKey('...0.3s...') → 반영 전 false, 반영 뒤 true. run_all --only 7개 파일: t_gate_flaky_rerun 26/0, t_
+- 미확인: VS Code 실화면(창 다시 로드 필요). 반영 뒤 확인 1건: 이 안을 반영한 뒤 20261204230926_SELF(화면 3개 Fact Pack)를 다시 반영하면 게이트 newBad 에 t_packs.js 가 들어가지 않아야 함: 반영 전 newBad 1건(S2 t_packs.js) → 반영 뒤 기대 0건.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/orch-improve.js.bak_20261205_self1153(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: SAMWON TO-BE 사실 추출 시험 출력 (2026-12-05 11:34)
+- 사용자(2026-12-05 11:34): 개선안 20261204230929_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 요청 'react19-vite-tailwind·express-mssql 사실 추출' · 결과는 SAMWON 저장소에 쓰지 않음
+- 변경: 없음 → 화면 목록, 3개 표본 화면 대응 tsx(PR_MASTER_060 등) 컴포넌트, API 호출, 그리드 컬럼, BE 엔드포인트와 SP. 파일 Doc/vm_multi_project/p7/tobefacts/README.md, Doc/vm_multi_project/p7/tobefacts/_check.py, Doc/vm_multi_project/p7/tobefacts/_extract.py. 대상 밖 변경 9개(다른 작업).
+- 확인(11:34 실행): 구문 검사 88개 파일 통과, 시험 232/235개 파일 통과(PASS 5830, FAIL 10), 정의 정합 통과. 개선안 확인: 2026-12-05 11:31:57 _check.py 출력: v1a_screens_csv 244, v1a_tsx_glob 244, v1a_pass true, v1b_sites_csv 217, v1b_sites_grep 217, v1b_called_sp 164, v1b_called_not_in_routes [], v1b_pass true, grid_columns_csv 2606 = grep 2606, search_fields_csv 796 = grep 796, miss 174, miss_matcher_suspect []. Grep 대
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 판 지원 시험(5, 8, 10.5, 2025 합성) (2026-12-05 11:00)
+- 사용자(2026-12-05 11:00): 개선안 20261204230925_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 플랜 502줄 'srd 형식 5·8·10.5 와 2025 에서 저장한 형식 모두' · pb_gap.md:35~38 2025 형식 0개, 판별 방법 미확인
+- 변경: 없음 → 실표본 3판 + 2025 합성 표본(release 값 미확인 표시) + 잘린 파일 표본, 합성 표본만 표시. 파일 tools/packs/asis-lang/powerbuilder/fixtures/manifest.json, tools/packs/asis-lang/powerbuilder/selftest.js.
+- 확인(11:00 실행): 구문 검사 88개 파일 통과, 시험 232/235개 파일 통과(PASS 5830, FAIL 10), 정의 정합 통과. 개선안 확인: 2026-12-05 10:57 node selftest.js: 반영 전 Error: Cannot find module selftest.js(exit 1) → 반영 뒤 'PASS R5 판 5 실표본', 'PASS R8 판 8 실표본', 'PASS R10.5 판 10.5 실표본', 'PASS R2025 판 2025 합성 표본 :: releaseConfirmed=false release=25 known=false', 'PASS T 잘린 파일 합성 표본 :: tableComplete=false columns=23', 'selftest 20
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가진단, BATCH JOB 의 AI 사용률 90% 멈춤(주간 + 5시간 한도) (2026-12-05 10:37)
+- 사용자 지시: 'VMO 이 자가진단 및 BATCH JOB 의 경우에 AI 사용율이 90% 가 넘으면 진행을 멈추도록 기능 추가해주세요.'
+- 종전: 주간 한도 멈춤 기능(orch.aiWeeklyStopPct)은 있었으나 기준 100(2026-11-26 다 쓴 때만), 5시간 한도는 보지 않음.
+- 고친 파일: tools/Harness/harness.json(orch.aiWeeklyStopPct 100 → 90), orch-agent.js aiLimit(5시간 한도 five_hour 도 같은 기준, 별도 기준 orch.aiSessionStopPct, 0 = 5시간 한도 끔), test/t_orch_ailimit.js(⑥ 5건, 전체 18건).
+- 시험: run_all 232/235 파일, PASS 5830, FAIL 10 = t_packs.js, t_project_create.js, t_wizard_model.js(BATCH JOB 이 반영한 새 팩 때문, 20261204230934_SELF 가 고칠 대상). 10:31:11 묶음 끝 판정이 이 3건을 뒤 차례 안 몫으로 보고 되돌리지 않음(되풀이 멈춤 확인).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 10:27)
+- 사용자(2026-12-05 10:27): 개선안 20261204230932_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 플랜 95줄 'SP 우선, 인라인 SQL 금지' · 7절 564줄 SP 반환 컬럼 대소문자 검사 · SAMWON docs/samwon_erp_sp.sql 있음
+- 변경: 팩 없음 → scope, allowedTargets, 룰 문서, SP 원문 파일 기준 반환 컬럼과 FE 필드 대소문자 정적 검사. DB 조회 검사는 미검증. 파일 tools/packs/dev-mode/sp-first/contract.js, tools/packs/dev-mode/sp-first/pack.json, tools/packs/dev-mode/sp-first/rules/sp-first.md, tools/packs/dev-mode/sp-first/selftest.js. 대상 밖 변경 4개(다른 작업).
+- 확인(10:27 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 10:27:19 node --check contract.js, selftest.js → syntax-ok. selftest 반영 전 없음 → 반영 뒤 ALL PASS(11/11). T11 SAMWON 실데이터: SP 199/359(SELECT * 36, SELECT 없음 117), 라우트 217/232, 인라인 SQL 17건, 화면 244 필드 2418 일치 1033 대소문자 차이 41 SP 에 없음 538 미검증 806, 1637ms
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 10:25)
+- 사용자(2026-12-05 10:25): 개선안 20261204230917_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:30~45 asisParser parse, crosscheck · 플랜 89줄 지원 판 5~2025, 확장자 9종
+- 변경: 팩 없음 → provides asisParser, 지원 판 5~2025, 확장자 srd·srw·sru·srf·srs·srm·srp·srj·sra, asisLive 없음(미검증), skills recommended 없음 표시. 파일 tools/packs/asis-lang/powerbuilder/contract.js, tools/packs/asis-lang/powerbuilder/pack.json. 대상 밖 변경 2개(다른 작업).
+- 확인(10:25 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 10:25:19 node --check contract.js 통과. node contract.js 자기 시험 'powerbuilder contract selftest 6/6 PASS'(pack.json 키와 지원 범위, 실측 null, 구성 파일 존재, 확장자 색인, 화면·조상·dataobject 추적, 없는 화면 null). selftest_all --only powerbuilder --no-run: 반영 전 팩 0/0 → 반영 뒤 키 빈칸 0팩, 미검증 계약 0팩, 이름 불일치 오류 1건(검사기 범위 밖)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 10:23)
+- 사용자(2026-12-05 10:23): 개선안 20261205000542_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 요청 '파서 교차검증' · 원천 3,865파일(pb_gap.md:22). 20261204230924_SELF 반영 결과 두 해석기 차이 1,977행이 원인 23종으로 분류됨. 해석기 수정은 별도 추가 항목 11건이 맡음 (반영 실패한 20261204230924_SELF 를 고친 안 · 원인 검증 기대값 '대상 3,864파일, 차이 0'(repair_20261204230924_SELF.json:11)은 대상 밖 해석기 파일 parser/pbscript.js, parser/srd.js, parser/sql.js, parser_py/pb_parse.py 를 고쳐야 나오는 값임. 반영 결과(2026-12-04 23:58:58~23:59:33) 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행. 차
+- 변경: 없음 → 파일 1개를 구현 A(pbscript.parseFile, srd.parseSrdFile, sql.extractTables)와 구현 B(pb_parse.parse_file)로 각각 해석함. 결과를 파일, 종류, 행 단위로 비교해 차이 행 목록과 원인 분류를 crosscheck.json 에 냄. 맞춤 규칙은 표기 차이만 맞추고 사실 행을 빼지 않음. 해석기 파일은 읽기만 함. 파일 없음. 대상 밖 변경 6개(다른 작업).
+- 확인(10:23 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전(10:18:43): crosscheck_pb.py 없음, Doc/vm_multi_project/p7 빈 폴더 → 미측정. 반영 뒤: v1 10:20:53 selftest 26/26 ALL PASS. v2 10:22:06~10:22:47 대상 3,864파일(zip 1 제외), 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행, 종료 코드 0, crosscheck.json JSON 읽힘(865,101바이트, 원인 없는 행 0)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 10:22)
+- 사용자(2026-12-05 10:22): 개선안 20261204233545_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:23 tobeFe required tobeFacts, genGate · SAMWON packages/web package.json react ^19, vite ^6, tailwindcss ^4 · 23:20 1차 반영의 팩 selftest ALL PASS 8/8(T3 화면 246, T4 API 호출 629 = 정규식 629, T5 그리드 컬럼 2606 = 정규식 2606, T8 SAMWON 감시 파일 380개 변경 0) · 실패는 selftest_all.js:75 이름 비교 1건뿐임(이 안 대상 밖, 추가 항목으로 따로 등록) (반영 실패한 20261204230928_SELF 를 고친 안 · 원인 tools/packs/selftest_all.js:75 'if (axis && n
+- 변경: 팩 없음 → tobeFe 축 react19-vite-tailwind 팩. screens(App.tsx Route 의 @/features 컴포넌트), components, apiCalls(@/services/api-client 경유 get, post, put, delete, patch · proc 빈 값), gridColumns(createColumnHelper accessor, display). genGate.check = SAMWON CLAUDE.md 금지사항 1, 2 와 api-client 우회 검사, genGate.scaffold = null(미검증). 23:20 1차 반영 내용과 같게 다시 작성함. 파일 tools/packs/tobe-fe/react19-vite-tailwind/contract.js, tools/packs/tobe-fe/react19-vite-tailwind/pack.json, tools/packs/tobe-fe/react19-vite-tailwind/selftest.js. 대상 밖 변경 3개(다른 작업).
+- 확인(10:22 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤. v1: 팩 폴더 없음(Glob tools/packs/tobe-fe/** 결과 react18-nscm 3파일만) → ALL PASS 8/8, 종료 코드 0. v2: 반영 전 이 팩 0개 → RESULT at 2026-12-05T01:21:58.617Z(KST 10:21:58) packs 1, pass 0, fail 1, keyGaps 0, unverified 1, errors 1건(이름 비교, 대상 밖). node --check contract.js, selftest.js 출력 없음(구문 오류 0). 시각 20
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 10:19)
+- 사용자(2026-12-05 10:19): 개선안 20261204230921_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = samwon_tool_review.md:143 run.js 는 상속, DW 역할, 표준버튼 판정 함수만 옮김 · pb_gap.md:76~81 조상 창 동작 펼침
+- 변경: 없음 → 조상 따라 유효 컨트롤, 이벤트 펼침, DW 역할 판정, 잘린 파일(32,770바이트) 미해결 표시, 화면 폴더별 factpack_v1 kinds + 확장 열 CSV. 파일 tools/packs/asis-lang/powerbuilder/parser/factpack.js. 대상 밖 변경 1개(다른 작업).
+- 확인(10:19 실행): 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 10:18~10:20 실행. node --check factpack.js 이상 없음. node factpack.js --selftest: 'factpack.js selftest 25/25 PASS, FAIL 0'(G2 'w_common_r12.srw:157 ue_retrieve 행' PASS 포함). v1: --screen w_cm_master_070 결과 CSV 6종 생성, events.csv 에 w_common_r12 ue_retrieve 행 있음. 반영 전 미측정(파일이 이미 있음) → 반영 뒤 행 있음
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 10:16)
+- 사용자(2026-12-05 10:16): 개선안 20261204233642_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:25 tobeBe 필수 genGate · packages/api express ^5, mssql ^11 · 2026-12-04 Grep(SAMWON_PartnerERP/packages/api/src/routes, \b(dbQuery|dbQueryOne|dbExecute)\b, import 줄 제외) = auth.routes.ts 6, cm.routes.ts 2, pr.routes.ts 9, 합계 17 · 직전 안의 6곳은 '\s*\(' 패턴이라 dbQueryOne<any>( 같은 타입 인자 호출 11곳이 빠진 값 · 직전 반영 결과 contract.js check total 17, selftest 17/17 통과 (반영 실패한 20261204230931_SELF 를 고친 안 ·
+- 변경: 팩 없음 → 엔드포인트와 SP 대응 추출, genGate.check = 직접 SQL 호출 위치 목록(dbQuery, dbQueryOne, dbExecute 에 SQL 문자열, 타입 인자 dbQueryOne<T>( 포함, import 줄 제외), scaffold null(미검증). SAMWON 저장소는 읽기만 함. 파일 tools/packs/tobe-be/express-mssql/contract.js, tools/packs/tobe-be/express-mssql/pack.json, tools/packs/tobe-be/express-mssql/selftest.js. 대상 밖 변경 4개(다른 작업).
+- 확인(10:16 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤. v1: 팩 없음(실행 불가) → total 17, auth 6, cm 2, pr 9(줄 번호 기대값과 같음). v2: node selftest.js 'Error: Cannot find module ...express-mssql\selftest.js' → '합계 9/9 통과', check 17 / 원문 17. node --check contract.js, selftest.js 통과. 2026-12-05 10:16:01
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 10:15)
+- 사용자(2026-12-05 10:15): 개선안 20261204233833_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:109 같은 DB 면 convert 는 원문 그대로, rules 는 빈 목록. 플랜 94줄 SAMWON TO-BE DB mssql(변환 없음). 23:18:24 반영 시도 결과 팩 자체 시험 6/6 통과, 이름 오류 1건만 남음(selftest_all.js:75, 이름 비교 수정은 20261204233547_SELF 대기 중). 그 안의 contract_v1.json axes[].packs 에 tobeDb mssql 이 들어가야 이름 오류가 사라짐 (반영 실패한 20261204230933_SELF 를 고친 안 · 원인 검증 기대값 오류. tools/packs/selftest_all.js:75 가 팩 이름을 contract_v1.json:26 tobeDb 축 이름 oracle19
+- 변경: tobeDb mssql 팩 없음 → pack.json(name mssql, axis tobeDb, provides dbConvert, project PartnerERP_SAMWON), contract.js(convert 는 원문 반환, rules 는 빈 목록), selftest.js(T1~T6). 파일 tools/packs/tobe-db/mssql/contract.js, tools/packs/tobe-db/mssql/pack.json, tools/packs/tobe-db/mssql/selftest.js. 대상 밖 변경 1개(다른 작업).
+- 확인(10:15 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 10:14:43 node --check contract.js, selftest.js 통과(SYNTAX_OK). 10:14:43 selftest.js '결과 6/6 통과' 종료 코드 0. 10:14:45 selftest_all --only mssql: 반영 전(10:14:10) 팩 1/1 ALL PASS → 반영 뒤 팩 2개, tobeDb mssql run pass 6 fail 0, covered [dbConvert], keyGaps [], errors 이름 비교 1건만, asisDb mssql ok 그대로. 종료
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 10:08)
+- 사용자(2026-12-05 10:08): 개선안 20261204230932_SELF 되돌리기 실행.
+- 복원: tools/packs/dev-mode/sp-first/pack.json(삭제), tools/packs/dev-mode/sp-first/contract.js(삭제), tools/packs/dev-mode/sp-first/rules/sp-first.md(삭제), tools/packs/dev-mode/sp-first/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 10:08)
+- 사용자(2026-12-05 10:08): 개선안 20261204230917_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/pack.json(삭제), tools/packs/asis-lang/powerbuilder/contract.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 10:08)
+- 사용자(2026-12-05 10:08): 개선안 20261204230921_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/parser/factpack.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 10:08)
+- 사용자(2026-12-05 10:08): 개선안 20261204233545_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-fe/react19-vite-tailwind/pack.json(삭제), tools/packs/tobe-fe/react19-vite-tailwind/contract.js(삭제), tools/packs/tobe-fe/react19-vite-tailwind/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 10:08)
+- 사용자(2026-12-05 10:08): 개선안 20261205000542_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/crosscheck_pb.py(삭제), Doc/vm_multi_project/p7/crosscheck.json(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 10:08)
+- 사용자(2026-12-05 10:08): 개선안 20261204233642_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-be/express-mssql/pack.json(삭제), tools/packs/tobe-be/express-mssql/contract.js(삭제), tools/packs/tobe-be/express-mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 10:08)
+- 사용자(2026-12-05 10:08): 개선안 20261204233833_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-db/mssql/pack.json(삭제), tools/packs/tobe-db/mssql/contract.js(삭제), tools/packs/tobe-db/mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 10:05)
+- 사용자(2026-12-05 10:05): 개선안 20261204230932_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 플랜 95줄 'SP 우선, 인라인 SQL 금지' · 7절 564줄 SP 반환 컬럼 대소문자 검사 · SAMWON docs/samwon_erp_sp.sql 있음
+- 변경: 팩 없음 → scope, allowedTargets, 룰 문서, SP 원문 파일 기준 반환 컬럼과 FE 필드 대소문자 정적 검사. DB 조회 검사는 미검증. 파일 tools/packs/dev-mode/sp-first/contract.js, tools/packs/dev-mode/sp-first/pack.json, tools/packs/dev-mode/sp-first/rules/sp-first.md, tools/packs/dev-mode/sp-first/selftest.js. 대상 밖 변경 4개(다른 작업).
+- 확인(10:05 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 10:04:50 node tools/packs/dev-mode/sp-first/selftest.js: 반영 전 없음(MODULE_NOT_FOUND, exit 1) → 반영 뒤 ALL PASS 8/8. T8 실원문: SP_WEB_CM_CODE_DETAIL_LIST [code,name,sortOrder,extra1,extra2,num1], SP_WEB_LG_RECEIVING_LIST 13개, SP_WEB_CM_CUST_LIST SELECT *(미검증), CustListPage accessor 10개 첫 CUST_CO
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 10:04)
+- 사용자(2026-12-05 10:04): 개선안 20261204230917_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:30~45 asisParser parse, crosscheck · 플랜 89줄 지원 판 5~2025, 확장자 9종
+- 변경: 팩 없음 → provides asisParser, 지원 판 5~2025, 확장자 srd·srw·sru·srf·srs·srm·srp·srj·sra, asisLive 없음(미검증), skills recommended 없음 표시. 파일 tools/packs/asis-lang/powerbuilder/contract.js, tools/packs/asis-lang/powerbuilder/pack.json. 대상 밖 변경 2개(다른 작업).
+- 확인(10:04 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 10:03:03 반영 전: 'SOME FAIL 팩 0/0 · 키 빈칸 0팩' packs 0 → 10:03:40 반영 뒤: node --check contract.js 통과, 'SOME FAIL 팩 0/1 · 키 빈칸 0팩 · 미검증 계약 0팩', keyGaps [], errors 1건(축 이름 비교). 10:03:46 node tools/packs/asis-lang/powerbuilder/contract.js: 'ALL PASS 10/10'(구현 B pb_parse.py --selftest 종료 코드 0 'ALL
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 10:02)
+- 사용자(2026-12-05 10:02): 개선안 20261204230921_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = samwon_tool_review.md:143 run.js 는 상속, DW 역할, 표준버튼 판정 함수만 옮김 · pb_gap.md:76~81 조상 창 동작 펼침
+- 변경: 없음 → 조상 따라 유효 컨트롤, 이벤트 펼침, DW 역할 판정, 잘린 파일(32,770바이트) 미해결 표시, 화면 폴더별 factpack_v1 kinds + 확장 열 CSV. 파일 tools/packs/asis-lang/powerbuilder/parser/factpack.js. 대상 밖 변경 20개(다른 작업).
+- 확인(10:02 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: node --check factpack.js → SYNTAX_OK. node factpack.js --selftest → 'factpack.js selftest 22/22 PASS, FAIL 0'(합성 T1~T16, 표본 P1~P6: P1 w_common_r12.srw:157 ue_retrieve 펼침, P2 w_cm_master_070.srw:136 call super before, P3 :90 p_retrieve 상속 ancestor_file=w_common.srw std_button=retrieve, P4 :133 dataob
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 09:58)
+- 사용자(2026-12-05 09:58): 개선안 20261204233545_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:23 tobeFe required tobeFacts, genGate · SAMWON packages/web package.json react ^19, vite ^6, tailwindcss ^4 · 23:20 1차 반영의 팩 selftest ALL PASS 8/8(T3 화면 246, T4 API 호출 629 = 정규식 629, T5 그리드 컬럼 2606 = 정규식 2606, T8 SAMWON 감시 파일 380개 변경 0) · 실패는 selftest_all.js:75 이름 비교 1건뿐임(이 안 대상 밖, 추가 항목으로 따로 등록) (반영 실패한 20261204230928_SELF 를 고친 안 · 원인 tools/packs/selftest_all.js:75 'if (axis && n
+- 변경: 팩 없음 → tobeFe 축 react19-vite-tailwind 팩. screens(App.tsx Route 의 @/features 컴포넌트), components, apiCalls(@/services/api-client 경유 get, post, put, delete, patch · proc 빈 값), gridColumns(createColumnHelper accessor, display). genGate.check = SAMWON CLAUDE.md 금지사항 1, 2 와 api-client 우회 검사, genGate.scaffold = null(미검증). 23:20 1차 반영 내용과 같게 다시 작성함. 파일 tools/packs/tobe-fe/react19-vite-tailwind/contract.js, tools/packs/tobe-fe/react19-vite-tailwind/pack.json, tools/packs/tobe-fe/react19-vite-tailwind/selftest.js. 대상 밖 변경 7개(다른 작업).
+- 확인(09:58 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전: 팩 폴더 없음(편집 전 Glob 확인). 반영 전 명령 재실행은 실행 hook 이 변수 포함 명령을 막아 못 했고, 개선안 23:19:48 값 팩 0/0, packs 0 을 인용함 → 반영 뒤: v1 09:57:52 'ALL PASS 8/8' 종료 코드 0, v2 09:58:03 'RESULT packs 1 ... unverified [react19-vite-tailwind: genGate.scaffold] ... keyGaps []', errors 는 이름 비교 1건만. node --check contract.js, s
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 09:58)
+- 사용자(2026-12-05 09:58): 개선안 20261205000542_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 요청 '파서 교차검증' · 원천 3,865파일(pb_gap.md:22). 20261204230924_SELF 반영 결과 두 해석기 차이 1,977행이 원인 23종으로 분류됨. 해석기 수정은 별도 추가 항목 11건이 맡음 (반영 실패한 20261204230924_SELF 를 고친 안 · 원인 검증 기대값 '대상 3,864파일, 차이 0'(repair_20261204230924_SELF.json:11)은 대상 밖 해석기 파일 parser/pbscript.js, parser/srd.js, parser/sql.js, parser_py/pb_parse.py 를 고쳐야 나오는 값임. 반영 결과(2026-12-04 23:58:58~23:59:33) 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행. 차
+- 변경: 없음 → 파일 1개를 구현 A(pbscript.parseFile, srd.parseSrdFile, sql.extractTables)와 구현 B(pb_parse.parse_file)로 각각 해석함. 결과를 파일, 종류, 행 단위로 비교해 차이 행 목록과 원인 분류를 crosscheck.json 에 냄. 맞춤 규칙은 표기 차이만 맞추고 사실 행을 빼지 않음. 해석기 파일은 읽기만 함. 파일 없음. 대상 밖 변경 10개(다른 작업).
+- 확인(09:58 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전(2026-12-05 09:56:49): crosscheck_pb.py 없음(Errno 2), Doc/vm_multi_project/p7 비어 있음 → 반영 뒤: v1 09:56:52 selftest 26/26 ALL PASS. v2 09:56:58~09:57:37 대상 3,864파일(zip 1 제외), 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행, crosscheck.json JSON 읽힘(865,101바이트). 출력 사본 %TEMP%/xcrec5/st17.txt, run17.txt
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) BATCH JOB 묶음 끝 되돌림 되풀이 막음, 먼저 종료 알림 문구, 되돌림 바탕화면 알림 (2026-12-05 09:56)
+- 사용자 지시: 'batch job 에서 동일 작업이 반복되고 있는 것 같은데 확인 해주세요.' + 'orch-improve.js의 먼저 종료 알림 문구를 '먼저 종료, 묶음 끝 판정 전'으로 바꾸고, 되돌릴 때도 바탕화면 알림을 보내도록 고쳐 주세요.'
+- 원인: P7 SAMWON 팩 묶음에서 팩 반영 안 7건(powerbuilder, sp-first, react19-vite-tailwind, express-mssql, tobe-db mssql, 상속 해석, 교차검증)이 2026-12-05 00:04 ~ 09:44 동안 26~30번씩 반영, 되돌림을 되풀이함. 팩이 생기면 t_packs.js 기대값(축마다 기본 팩 이름)이 어긋나고, 기대값을 고칠 안 20261204230934_SELF 는 팩 안 반영을 선행으로 기다림. 묶음 끝 되돌림은 실패로 세지 않아 상한이 없었음.
+- 고친 파일: orch-improve.js(laterFix: BATCH JOB 순서표의 뒤 차례 안이 대상으로 가진 시험 파일 실패는 묶음 끝 되돌림 사유에서 뺌, EARLY_REVERT_MAX 3: 같은 안 되돌림 3번째면 1건씩, 먼저 종료 알림 '(먼저 종료, 묶음 끝 판정 전)', 되돌림 때 반영 실패 종류 바탕화면 알림), test/t_wave_early_close.js(⑥ ⑦ 와 알림 확인, 18건).
+- 시험: run_all 235 파일 가운데 234 통과, PASS 5847, FAIL 3 = t_packs.js(지금 묶음에서 반영 중인 팩 때문, 이번 수정과 무관, 20261204230934_SELF 반영 때 풀림). orch-improve.js 는 즉시 다시 읽는 모듈이 아니라 창 다시 로드 뒤 적용.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 09:54)
+- 사용자(2026-12-05 09:54): 개선안 20261204233642_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:25 tobeBe 필수 genGate · packages/api express ^5, mssql ^11 · 2026-12-04 Grep(SAMWON_PartnerERP/packages/api/src/routes, \b(dbQuery|dbQueryOne|dbExecute)\b, import 줄 제외) = auth.routes.ts 6, cm.routes.ts 2, pr.routes.ts 9, 합계 17 · 직전 안의 6곳은 '\s*\(' 패턴이라 dbQueryOne<any>( 같은 타입 인자 호출 11곳이 빠진 값 · 직전 반영 결과 contract.js check total 17, selftest 17/17 통과 (반영 실패한 20261204230931_SELF 를 고친 안 ·
+- 변경: 팩 없음 → 엔드포인트와 SP 대응 추출, genGate.check = 직접 SQL 호출 위치 목록(dbQuery, dbQueryOne, dbExecute 에 SQL 문자열, 타입 인자 dbQueryOne<T>( 포함, import 줄 제외), scaffold null(미검증). SAMWON 저장소는 읽기만 함. 파일 tools/packs/tobe-be/express-mssql/contract.js, tools/packs/tobe-be/express-mssql/pack.json, tools/packs/tobe-be/express-mssql/selftest.js. 대상 밖 변경 6개(다른 작업).
+- 확인(09:54 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 09:54:34 node --check contract.js, selftest.js 통과. 반영 전: 팩 폴더 없음(실행 불가) → 반영 뒤: contract.js check total 17(auth 6, cm 2, pr 9 줄 일치), selftest 'check 17 / 원문 17 통과' 8/8
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 09:54)
+- 사용자(2026-12-05 09:54): 개선안 20261204233833_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:109 같은 DB 면 convert 는 원문 그대로, rules 는 빈 목록. 플랜 94줄 SAMWON TO-BE DB mssql(변환 없음). 23:18:24 반영 시도 결과 팩 자체 시험 6/6 통과, 이름 오류 1건만 남음(selftest_all.js:75, 이름 비교 수정은 20261204233547_SELF 대기 중). 그 안의 contract_v1.json axes[].packs 에 tobeDb mssql 이 들어가야 이름 오류가 사라짐 (반영 실패한 20261204230933_SELF 를 고친 안 · 원인 검증 기대값 오류. tools/packs/selftest_all.js:75 가 팩 이름을 contract_v1.json:26 tobeDb 축 이름 oracle19
+- 변경: tobeDb mssql 팩 없음 → pack.json(name mssql, axis tobeDb, provides dbConvert, project PartnerERP_SAMWON), contract.js(convert 는 원문 반환, rules 는 빈 목록), selftest.js(T1~T6). 파일 tools/packs/tobe-db/mssql/contract.js, tools/packs/tobe-db/mssql/pack.json, tools/packs/tobe-db/mssql/selftest.js. 대상 밖 변경 5개(다른 작업).
+- 확인(09:54 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 09:53:58 node --check contract.js, selftest.js 통과 · selftest.js 결과 6/6 통과(반영 전 파일 없음 → 반영 뒤 6/6) · 09:54:01 selftest_all --only mssql 팩 1개(ALL PASS 1/1) → 팩 2개(SOME FAIL 1/2), tobeDb mssql 행 pass 6 fail 0, covered dbConvert, keyGaps 0, 오류는 이름 비교 1건만 · asisDb mssql ok 유지
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 09:44)
+- 사용자(2026-12-05 09:44): 개선안 20261204230932_SELF 되돌리기 실행.
+- 복원: tools/packs/dev-mode/sp-first/pack.json(삭제), tools/packs/dev-mode/sp-first/contract.js(삭제), tools/packs/dev-mode/sp-first/rules/sp-first.md(삭제), tools/packs/dev-mode/sp-first/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 09:44)
+- 사용자(2026-12-05 09:44): 개선안 20261204230917_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/pack.json(삭제), tools/packs/asis-lang/powerbuilder/contract.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 09:44)
+- 사용자(2026-12-05 09:44): 개선안 20261204233545_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-fe/react19-vite-tailwind/pack.json(삭제), tools/packs/tobe-fe/react19-vite-tailwind/contract.js(삭제), tools/packs/tobe-fe/react19-vite-tailwind/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 09:44)
+- 사용자(2026-12-05 09:44): 개선안 20261205000542_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/crosscheck_pb.py(삭제), Doc/vm_multi_project/p7/crosscheck.json(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 09:44)
+- 사용자(2026-12-05 09:44): 개선안 20261204230921_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/parser/factpack.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 09:44)
+- 사용자(2026-12-05 09:44): 개선안 20261204233642_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-be/express-mssql/pack.json(삭제), tools/packs/tobe-be/express-mssql/contract.js(삭제), tools/packs/tobe-be/express-mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 09:44)
+- 사용자(2026-12-05 09:44): 개선안 20261204233833_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-db/mssql/pack.json(삭제), tools/packs/tobe-db/mssql/contract.js(삭제), tools/packs/tobe-db/mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 09:40)
+- 사용자(2026-12-05 09:40): 개선안 20261204230932_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 플랜 95줄 'SP 우선, 인라인 SQL 금지' · 7절 564줄 SP 반환 컬럼 대소문자 검사 · SAMWON docs/samwon_erp_sp.sql 있음
+- 변경: 팩 없음 → scope, allowedTargets, 룰 문서, SP 원문 파일 기준 반환 컬럼과 FE 필드 대소문자 정적 검사. DB 조회 검사는 미검증. 파일 tools/packs/dev-mode/sp-first/contract.js, tools/packs/dev-mode/sp-first/pack.json, tools/packs/dev-mode/sp-first/rules/sp-first.md, tools/packs/dev-mode/sp-first/selftest.js. 대상 밖 변경 5개(다른 작업).
+- 확인(09:40 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 09:3x 반영 전 node tools/packs/dev-mode/sp-first/selftest.js = 파일 없음(모듈 못 찾음) → 반영 뒤 같은 명령 = 'PASS T1 pack.json' ~ 'PASS T9 SAMWON 원문 | 정의 해석기 197개 · 줄 정규식 197개 · 반환 컬럼 있음 114 · SELECT * 58 · 결과 SELECT 없음 73', '결과 9/9 통과', 'ALL PASS'. node --check contract.js, selftest.js 오류 없음. 종료 시각 2026-1
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 09:35)
+- 사용자(2026-12-05 09:35): 개선안 20261204230917_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:30~45 asisParser parse, crosscheck · 플랜 89줄 지원 판 5~2025, 확장자 9종
+- 변경: 팩 없음 → provides asisParser, 지원 판 5~2025, 확장자 srd·srw·sru·srf·srs·srm·srp·srj·sra, asisLive 없음(미검증), skills recommended 없음 표시. 파일 tools/packs/asis-lang/powerbuilder/contract.js, tools/packs/asis-lang/powerbuilder/pack.json. 대상 밖 변경 1개(다른 작업).
+- 확인(09:35 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 09:32:49 반영 전: selftest_all.js --only powerbuilder --no-run → packs 0, keyGaps []. 09:34:32 반영 뒤: packs 1, keyGaps [], errors 1건(팩 이름 다름). node --check contract.js 통과. node contract.js → 'powerbuilder contract.js selftest 5/5'. selftest_all.js --only powerbuilder(실행 포함) → run.code 0, pass
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 09:32)
+- 사용자(2026-12-05 09:32): 개선안 20261204233545_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:23 tobeFe required tobeFacts, genGate · SAMWON packages/web package.json react ^19, vite ^6, tailwindcss ^4 · 23:20 1차 반영의 팩 selftest ALL PASS 8/8(T3 화면 246, T4 API 호출 629 = 정규식 629, T5 그리드 컬럼 2606 = 정규식 2606, T8 SAMWON 감시 파일 380개 변경 0) · 실패는 selftest_all.js:75 이름 비교 1건뿐임(이 안 대상 밖, 추가 항목으로 따로 등록) (반영 실패한 20261204230928_SELF 를 고친 안 · 원인 tools/packs/selftest_all.js:75 'if (axis && n
+- 변경: 팩 없음 → tobeFe 축 react19-vite-tailwind 팩. screens(App.tsx Route 의 @/features 컴포넌트), components, apiCalls(@/services/api-client 경유 get, post, put, delete, patch · proc 빈 값), gridColumns(createColumnHelper accessor, display). genGate.check = SAMWON CLAUDE.md 금지사항 1, 2 와 api-client 우회 검사, genGate.scaffold = null(미검증). 23:20 1차 반영 내용과 같게 다시 작성함. 파일 tools/packs/tobe-fe/react19-vite-tailwind/contract.js, tools/packs/tobe-fe/react19-vite-tailwind/pack.json, tools/packs/tobe-fe/react19-vite-tailwind/selftest.js. 대상 밖 변경 4개(다른 작업).
+- 확인(09:32 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 09:29:18 반영 전 selftest_all --only react19-vite-tailwind: 'SOME FAIL 팩 0/0', packs 0 → 09:32 node --check contract.js, selftest.js 통과 · selftest.js 'ALL PASS 8/8' 종료 코드 0 · 09:32:32 selftest_all: PACK run {code:0, pass:8, fail:0, last:'ALL PASS 8/8'}, RESULT packs 1, unverified ['react19-v
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 09:32)
+- 사용자(2026-12-05 09:32): 개선안 20261205000542_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 요청 '파서 교차검증' · 원천 3,865파일(pb_gap.md:22). 20261204230924_SELF 반영 결과 두 해석기 차이 1,977행이 원인 23종으로 분류됨. 해석기 수정은 별도 추가 항목 11건이 맡음 (반영 실패한 20261204230924_SELF 를 고친 안 · 원인 검증 기대값 '대상 3,864파일, 차이 0'(repair_20261204230924_SELF.json:11)은 대상 밖 해석기 파일 parser/pbscript.js, parser/srd.js, parser/sql.js, parser_py/pb_parse.py 를 고쳐야 나오는 값임. 반영 결과(2026-12-04 23:58:58~23:59:33) 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행. 차
+- 변경: 없음 → 파일 1개를 구현 A(pbscript.parseFile, srd.parseSrdFile, sql.extractTables)와 구현 B(pb_parse.parse_file)로 각각 해석함. 결과를 파일, 종류, 행 단위로 비교해 차이 행 목록과 원인 분류를 crosscheck.json 에 냄. 맞춤 규칙은 표기 차이만 맞추고 사실 행을 빼지 않음. 해석기 파일은 읽기만 함. 파일 없음. 대상 밖 변경 7개(다른 작업).
+- 확인(09:32 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전(2026-12-05 09:30:45): crosscheck_pb.py 없음(Errno 2), Doc/vm_multi_project/p7 비어 있음 → 반영 뒤: v1 09:30:49 selftest 26/26 ALL PASS. v2 09:31:05~09:31:37 대상 3,864파일(zip 1 제외), 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행, crosscheck.json JSON 읽힘(865,101바이트). 출력 사본 %TEMP%/xcrec5/run16.txt
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 09:31)
+- 사용자(2026-12-05 09:31): 개선안 20261204230921_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = samwon_tool_review.md:143 run.js 는 상속, DW 역할, 표준버튼 판정 함수만 옮김 · pb_gap.md:76~81 조상 창 동작 펼침
+- 변경: 없음 → 조상 따라 유효 컨트롤, 이벤트 펼침, DW 역할 판정, 잘린 파일(32,770바이트) 미해결 표시, 화면 폴더별 factpack_v1 kinds + 확장 열 CSV. 파일 tools/packs/asis-lang/powerbuilder/parser/factpack.js. 대상 밖 변경 12개(다른 작업).
+- 확인(09:31 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 09:31:26. node --check factpack.js 결과 SYNTAX_OK. node factpack.js --selftest 결과 'factpack.js selftest 9/9'(조상 체인, 조상 이벤트 펼침, call super 위치와 조상 핸들러, 유효 컨트롤 DW 역할 표준버튼, dw_links 정적/실행 중, endpoints 임베디드 SQL과 dw_retrieve, 없는 dataobject, 잘린 파일과 없는 조상, CSV 열 수). v1: 반영 전 없음(MODULE_NOT_FOUND) → 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 09:29)
+- 사용자(2026-12-05 09:29): 개선안 20261204233642_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:25 tobeBe 필수 genGate · packages/api express ^5, mssql ^11 · 2026-12-04 Grep(SAMWON_PartnerERP/packages/api/src/routes, \b(dbQuery|dbQueryOne|dbExecute)\b, import 줄 제외) = auth.routes.ts 6, cm.routes.ts 2, pr.routes.ts 9, 합계 17 · 직전 안의 6곳은 '\s*\(' 패턴이라 dbQueryOne<any>( 같은 타입 인자 호출 11곳이 빠진 값 · 직전 반영 결과 contract.js check total 17, selftest 17/17 통과 (반영 실패한 20261204230931_SELF 를 고친 안 ·
+- 변경: 팩 없음 → 엔드포인트와 SP 대응 추출, genGate.check = 직접 SQL 호출 위치 목록(dbQuery, dbQueryOne, dbExecute 에 SQL 문자열, 타입 인자 dbQueryOne<T>( 포함, import 줄 제외), scaffold null(미검증). SAMWON 저장소는 읽기만 함. 파일 tools/packs/tobe-be/express-mssql/contract.js, tools/packs/tobe-be/express-mssql/pack.json, tools/packs/tobe-be/express-mssql/selftest.js. 대상 밖 변경 4개(다른 작업).
+- 확인(09:29 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 09:29:00 실행. node --check contract.js, selftest.js 출력 없음(구문 오류 0). v1 반영 전 팩 폴더 비어 있음(실행 불가) → 반영 뒤 total 17(auth 6, cm 2, pr 9, 줄 번호 기대값 일치). v2 반영 전 파일 없음 → 반영 뒤 check 17 / 원문 17, 합계 9/9 통과
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 09:28)
+- 사용자(2026-12-05 09:28): 개선안 20261204233833_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:109 같은 DB 면 convert 는 원문 그대로, rules 는 빈 목록. 플랜 94줄 SAMWON TO-BE DB mssql(변환 없음). 23:18:24 반영 시도 결과 팩 자체 시험 6/6 통과, 이름 오류 1건만 남음(selftest_all.js:75, 이름 비교 수정은 20261204233547_SELF 대기 중). 그 안의 contract_v1.json axes[].packs 에 tobeDb mssql 이 들어가야 이름 오류가 사라짐 (반영 실패한 20261204230933_SELF 를 고친 안 · 원인 검증 기대값 오류. tools/packs/selftest_all.js:75 가 팩 이름을 contract_v1.json:26 tobeDb 축 이름 oracle19
+- 변경: tobeDb mssql 팩 없음 → pack.json(name mssql, axis tobeDb, provides dbConvert, project PartnerERP_SAMWON), contract.js(convert 는 원문 반환, rules 는 빈 목록), selftest.js(T1~T6). 파일 tools/packs/tobe-db/mssql/contract.js, tools/packs/tobe-db/mssql/pack.json, tools/packs/tobe-db/mssql/selftest.js. 대상 밖 변경 3개(다른 작업).
+- 확인(09:28 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤. v1: 파일 없음 → '결과 6/6 통과' exit 0. v2: 2026-12-05T00:27:48Z 팩 1개(asisDb mssql ok, ALL PASS 1/1) → 2026-12-05T00:28:21Z 팩 2개(asisDb mssql ok, tobeDb mssql run pass 6 fail 0, covered ['dbConvert'], keyGaps [], errors 이름 오류 1건만). node --check contract.js, selftest.js 통과
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 09:22)
+- 사용자(2026-12-05 09:22): 개선안 20261204230932_SELF 되돌리기 실행.
+- 복원: tools/packs/dev-mode/sp-first/pack.json(삭제), tools/packs/dev-mode/sp-first/contract.js(삭제), tools/packs/dev-mode/sp-first/rules/sp-first.md(삭제), tools/packs/dev-mode/sp-first/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 09:22)
+- 사용자(2026-12-05 09:22): 개선안 20261204230917_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/pack.json(삭제), tools/packs/asis-lang/powerbuilder/contract.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 09:22)
+- 사용자(2026-12-05 09:22): 개선안 20261204230921_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/parser/factpack.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 09:22)
+- 사용자(2026-12-05 09:22): 개선안 20261205000542_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/crosscheck_pb.py(삭제), Doc/vm_multi_project/p7/crosscheck.json(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 09:22)
+- 사용자(2026-12-05 09:22): 개선안 20261204233545_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-fe/react19-vite-tailwind/pack.json(삭제), tools/packs/tobe-fe/react19-vite-tailwind/contract.js(삭제), tools/packs/tobe-fe/react19-vite-tailwind/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 09:22)
+- 사용자(2026-12-05 09:22): 개선안 20261204233642_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-be/express-mssql/pack.json(삭제), tools/packs/tobe-be/express-mssql/contract.js(삭제), tools/packs/tobe-be/express-mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 09:22)
+- 사용자(2026-12-05 09:22): 개선안 20261204233833_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-db/mssql/pack.json(삭제), tools/packs/tobe-db/mssql/contract.js(삭제), tools/packs/tobe-db/mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 09:19)
+- 사용자(2026-12-05 09:19): 개선안 20261204230932_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 플랜 95줄 'SP 우선, 인라인 SQL 금지' · 7절 564줄 SP 반환 컬럼 대소문자 검사 · SAMWON docs/samwon_erp_sp.sql 있음
+- 변경: 팩 없음 → scope, allowedTargets, 룰 문서, SP 원문 파일 기준 반환 컬럼과 FE 필드 대소문자 정적 검사. DB 조회 검사는 미검증. 파일 tools/packs/dev-mode/sp-first/contract.js, tools/packs/dev-mode/sp-first/pack.json, tools/packs/dev-mode/sp-first/rules/sp-first.md, tools/packs/dev-mode/sp-first/selftest.js. 대상 밖 변경 6개(다른 작업).
+- 확인(09:19 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전: 팩 없음(selftest 파일 없음) → 반영 뒤: node --check contract.js, selftest.js 오류 0. node tools/packs/dev-mode/sp-first/selftest.js 출력 'PASS T1 pack.json', 'PASS T2 계약 함수 | 필요 4개 · 없음 0개', 'PASS T3 scope() | 비교 5건 · 차이 0건', 'PASS T4 allowedTargets', 'PASS T5 SP 반환 열 | SP 3개(기대 3) · 차이 0건', 'PASS T6 대소문자 검
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 09:18)
+- 사용자(2026-12-05 09:18): 개선안 20261204230917_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:30~45 asisParser parse, crosscheck · 플랜 89줄 지원 판 5~2025, 확장자 9종
+- 변경: 팩 없음 → provides asisParser, 지원 판 5~2025, 확장자 srd·srw·sru·srf·srs·srm·srp·srj·sra, asisLive 없음(미검증), skills recommended 없음 표시. 파일 tools/packs/asis-lang/powerbuilder/contract.js, tools/packs/asis-lang/powerbuilder/pack.json. 대상 밖 변경 2개(다른 작업).
+- 확인(09:18 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 09:17:37 반영 전: selftest_all --only powerbuilder --no-run 'SOME FAIL 팩 0/0 · 키 빈칸 0팩' (팩 없음) → 09:18:27 반영 뒤: 'SOME FAIL 팩 0/1 · 키 빈칸 0팩 · 미검증 계약 0팩', keyGaps [], errors 1건(팩 이름이 NSCM 팩 csharp-winforms 과 다름). node --check contract.js CHECK_OK. node contract.js 'RESULT PASS 10 FAIL 0'(확장자 9
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 09:17)
+- 사용자(2026-12-05 09:17): 개선안 20261204230921_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = samwon_tool_review.md:143 run.js 는 상속, DW 역할, 표준버튼 판정 함수만 옮김 · pb_gap.md:76~81 조상 창 동작 펼침
+- 변경: 없음 → 조상 따라 유효 컨트롤, 이벤트 펼침, DW 역할 판정, 잘린 파일(32,770바이트) 미해결 표시, 화면 폴더별 factpack_v1 kinds + 확장 열 CSV. 파일 tools/packs/asis-lang/powerbuilder/parser/factpack.js. 대상 밖 변경 14개(다른 작업).
+- 확인(09:17 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 09:15~09:16. node --check factpack.js → SYNTAX_OK. node factpack.js --selftest → 'factpack.js selftest 21/21 PASS, FAIL 0'(V1 조상 w_common_r12 ue_retrieve 행 line 157, V2 w_cm_master_070.srw:136 call super before → uo_dw_list.sru:59, V3 :90 p_retrieve inherited Y, V4 :133 dataobject dw_cm_m
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 09:14)
+- 사용자(2026-12-05 09:14): 개선안 20261205000542_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 요청 '파서 교차검증' · 원천 3,865파일(pb_gap.md:22). 20261204230924_SELF 반영 결과 두 해석기 차이 1,977행이 원인 23종으로 분류됨. 해석기 수정은 별도 추가 항목 11건이 맡음 (반영 실패한 20261204230924_SELF 를 고친 안 · 원인 검증 기대값 '대상 3,864파일, 차이 0'(repair_20261204230924_SELF.json:11)은 대상 밖 해석기 파일 parser/pbscript.js, parser/srd.js, parser/sql.js, parser_py/pb_parse.py 를 고쳐야 나오는 값임. 반영 결과(2026-12-04 23:58:58~23:59:33) 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행. 차
+- 변경: 없음 → 파일 1개를 구현 A(pbscript.parseFile, srd.parseSrdFile, sql.extractTables)와 구현 B(pb_parse.parse_file)로 각각 해석함. 결과를 파일, 종류, 행 단위로 비교해 차이 행 목록과 원인 분류를 crosscheck.json 에 냄. 맞춤 규칙은 표기 차이만 맞추고 사실 행을 빼지 않음. 해석기 파일은 읽기만 함. 파일 없음. 대상 밖 변경 7개(다른 작업).
+- 확인(09:14 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전(2026-12-05 09:13:23): crosscheck_pb.py 없음(Errno 2), Doc/vm_multi_project/p7 비어 있음, 미측정. 반영: %TEMP%/xcrec5/crosscheck_pb.py(45,468바이트, 01:11 반영본) 복사, cmp 일치(cmp_ok), py_compile compile_ok. 반영 뒤: v1 09:13:32 selftest 26/26 ALL PASS. v2 09:13:32~09:14:04 대상 3,864파일(zip 1 제외), 차이 1,977행, 차이 파일 526/
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 09:13)
+- 사용자(2026-12-05 09:13): 개선안 20261204233545_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:23 tobeFe required tobeFacts, genGate · SAMWON packages/web package.json react ^19, vite ^6, tailwindcss ^4 · 23:20 1차 반영의 팩 selftest ALL PASS 8/8(T3 화면 246, T4 API 호출 629 = 정규식 629, T5 그리드 컬럼 2606 = 정규식 2606, T8 SAMWON 감시 파일 380개 변경 0) · 실패는 selftest_all.js:75 이름 비교 1건뿐임(이 안 대상 밖, 추가 항목으로 따로 등록) (반영 실패한 20261204230928_SELF 를 고친 안 · 원인 tools/packs/selftest_all.js:75 'if (axis && n
+- 변경: 팩 없음 → tobeFe 축 react19-vite-tailwind 팩. screens(App.tsx Route 의 @/features 컴포넌트), components, apiCalls(@/services/api-client 경유 get, post, put, delete, patch · proc 빈 값), gridColumns(createColumnHelper accessor, display). genGate.check = SAMWON CLAUDE.md 금지사항 1, 2 와 api-client 우회 검사, genGate.scaffold = null(미검증). 23:20 1차 반영 내용과 같게 다시 작성함. 파일 tools/packs/tobe-fe/react19-vite-tailwind/contract.js, tools/packs/tobe-fe/react19-vite-tailwind/pack.json, tools/packs/tobe-fe/react19-vite-tailwind/selftest.js. 대상 밖 변경 1개(다른 작업).
+- 확인(09:13 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 09:12:30 node --check contract.js, selftest.js SYNTAX_OK. selftest.js: 반영 전 폴더 비어 있음(09:09:22 ls) → 반영 뒤 'ALL PASS 8/8' 종료 코드 0 (첫 실행 09:12:18 FAIL 5/8 = App.tsx Route 태그 끝 오인, element 중괄호 짝 맞춤으로 고친 뒤 통과). 09:12:33 selftest_all --only react19-vite-tailwind: 'RESULT {packs:1, pass:0, fail:
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 09:09)
+- 사용자(2026-12-05 09:09): 개선안 20261204233642_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:25 tobeBe 필수 genGate · packages/api express ^5, mssql ^11 · 2026-12-04 Grep(SAMWON_PartnerERP/packages/api/src/routes, \b(dbQuery|dbQueryOne|dbExecute)\b, import 줄 제외) = auth.routes.ts 6, cm.routes.ts 2, pr.routes.ts 9, 합계 17 · 직전 안의 6곳은 '\s*\(' 패턴이라 dbQueryOne<any>( 같은 타입 인자 호출 11곳이 빠진 값 · 직전 반영 결과 contract.js check total 17, selftest 17/17 통과 (반영 실패한 20261204230931_SELF 를 고친 안 ·
+- 변경: 팩 없음 → 엔드포인트와 SP 대응 추출, genGate.check = 직접 SQL 호출 위치 목록(dbQuery, dbQueryOne, dbExecute 에 SQL 문자열, 타입 인자 dbQueryOne<T>( 포함, import 줄 제외), scaffold null(미검증). SAMWON 저장소는 읽기만 함. 파일 tools/packs/tobe-be/express-mssql/contract.js, tools/packs/tobe-be/express-mssql/pack.json, tools/packs/tobe-be/express-mssql/selftest.js. 대상 밖 변경 4개(다른 작업).
+- 확인(09:09 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 09:09:14 실행. node --check contract.js, selftest.js = syntax-ok. v1: 반영 전 팩 폴더 없음(Glob tools/packs/tobe-be/** 결과 springboot35-mybatis 만, 실행 불가) → 반영 뒤 total 17, auth 6(24,38,97,103,113,119), cm 2(128,566), pr 9(54,1997,2007,2624,2629,2652,2674,2679,2699). v2: 반영 전 파일 없음 → 반영 뒤 'PASS check 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 09:09)
+- 사용자(2026-12-05 09:09): 개선안 20261204233833_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:109 같은 DB 면 convert 는 원문 그대로, rules 는 빈 목록. 플랜 94줄 SAMWON TO-BE DB mssql(변환 없음). 23:18:24 반영 시도 결과 팩 자체 시험 6/6 통과, 이름 오류 1건만 남음(selftest_all.js:75, 이름 비교 수정은 20261204233547_SELF 대기 중). 그 안의 contract_v1.json axes[].packs 에 tobeDb mssql 이 들어가야 이름 오류가 사라짐 (반영 실패한 20261204230933_SELF 를 고친 안 · 원인 검증 기대값 오류. tools/packs/selftest_all.js:75 가 팩 이름을 contract_v1.json:26 tobeDb 축 이름 oracle19
+- 변경: tobeDb mssql 팩 없음 → pack.json(name mssql, axis tobeDb, provides dbConvert, project PartnerERP_SAMWON), contract.js(convert 는 원문 반환, rules 는 빈 목록), selftest.js(T1~T6). 파일 tools/packs/tobe-db/mssql/contract.js, tools/packs/tobe-db/mssql/pack.json, tools/packs/tobe-db/mssql/selftest.js. 대상 밖 변경 3개(다른 작업).
+- 확인(09:09 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 09:08:14 반영 전 selftest_all --only mssql = 'ALL PASS 팩 1/1'(asisDb mssql). 반영 뒤 node tools/packs/tobe-db/mssql/selftest.js = '결과 6/6 통과' 종료 0. 09:08:43 selftest_all --only mssql = 'SOME FAIL 팩 1/2', tobeDb mssql run pass 6 fail 0, covered ['dbConvert'], keyGaps [], errors 이름 오류 1건만, asisDb
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 09:03)
+- 사용자(2026-12-05 09:03): 개선안 20261204230932_SELF 되돌리기 실행.
+- 복원: tools/packs/dev-mode/sp-first/pack.json(삭제), tools/packs/dev-mode/sp-first/contract.js(삭제), tools/packs/dev-mode/sp-first/rules/sp-first.md(삭제), tools/packs/dev-mode/sp-first/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 09:03)
+- 사용자(2026-12-05 09:03): 개선안 20261204230917_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/pack.json(삭제), tools/packs/asis-lang/powerbuilder/contract.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 09:03)
+- 사용자(2026-12-05 09:03): 개선안 20261204230921_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/parser/factpack.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 09:03)
+- 사용자(2026-12-05 09:03): 개선안 20261205000542_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/crosscheck_pb.py(삭제), Doc/vm_multi_project/p7/crosscheck.json(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 09:03)
+- 사용자(2026-12-05 09:03): 개선안 20261204233545_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-fe/react19-vite-tailwind/pack.json(삭제), tools/packs/tobe-fe/react19-vite-tailwind/contract.js(삭제), tools/packs/tobe-fe/react19-vite-tailwind/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 09:03)
+- 사용자(2026-12-05 09:03): 개선안 20261204233642_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-be/express-mssql/pack.json(삭제), tools/packs/tobe-be/express-mssql/contract.js(삭제), tools/packs/tobe-be/express-mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 09:03)
+- 사용자(2026-12-05 09:03): 개선안 20261204233833_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-db/mssql/pack.json(삭제), tools/packs/tobe-db/mssql/contract.js(삭제), tools/packs/tobe-db/mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 08:58)
+- 사용자(2026-12-05 08:58): 개선안 20261204230932_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 플랜 95줄 'SP 우선, 인라인 SQL 금지' · 7절 564줄 SP 반환 컬럼 대소문자 검사 · SAMWON docs/samwon_erp_sp.sql 있음
+- 변경: 팩 없음 → scope, allowedTargets, 룰 문서, SP 원문 파일 기준 반환 컬럼과 FE 필드 대소문자 정적 검사. DB 조회 검사는 미검증. 파일 tools/packs/dev-mode/sp-first/contract.js, tools/packs/dev-mode/sp-first/pack.json, tools/packs/dev-mode/sp-first/rules/sp-first.md, tools/packs/dev-mode/sp-first/selftest.js. 대상 밖 변경 6개(다른 작업).
+- 확인(08:58 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤: selftest 없음 → ALL PASS 8/8(08:58:12). node --check contract.js, selftest.js 통과. T5 합성 SP 12개 기대값 다름 0건. T8 SAMWON samwon_erp_sp.sql SP 197개 = 줄머리 CREATE/ALTER PROC 197줄, ok 64, star 58, noResult 72, unnamed 2, dynamic 1, CM_MASTER_070↔SP_WEB_HR_DEPT_LIST 일치 3/3, PR_MASTER_160↔SP_WEB_PR_
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 08:55)
+- 사용자(2026-12-05 08:55): 개선안 20261204230917_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:30~45 asisParser parse, crosscheck · 플랜 89줄 지원 판 5~2025, 확장자 9종
+- 변경: 팩 없음 → provides asisParser, 지원 판 5~2025, 확장자 srd·srw·sru·srf·srs·srm·srp·srj·sra, asisLive 없음(미검증), skills recommended 없음 표시. 파일 tools/packs/asis-lang/powerbuilder/contract.js, tools/packs/asis-lang/powerbuilder/pack.json. 대상 밖 변경 1개(다른 작업).
+- 확인(08:55 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 08:54:04 반영 전 selftest_all --only powerbuilder --no-run = 팩 0/0 → 08:55:05 반영 뒤 = 팩 1개, 키 빈칸 0팩, 미검증 계약 0팩, errors 1(팩 이름 축 비교). node --check contract.js 출력 없음(통과). node contract.js = '결과 8/8 통과'(T1 pack.json, T2 계약 함수 parse·crosscheck, T3 확장자 9종 해석기 파일 존재, T4 지원 판 5,8,10.5,2025, T5 asisL
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 08:53)
+- 사용자(2026-12-05 08:53): 개선안 20261204230921_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = samwon_tool_review.md:143 run.js 는 상속, DW 역할, 표준버튼 판정 함수만 옮김 · pb_gap.md:76~81 조상 창 동작 펼침
+- 변경: 없음 → 조상 따라 유효 컨트롤, 이벤트 펼침, DW 역할 판정, 잘린 파일(32,770바이트) 미해결 표시, 화면 폴더별 factpack_v1 kinds + 확장 열 CSV. 파일 tools/packs/asis-lang/powerbuilder/parser/factpack.js. 대상 밖 변경 13개(다른 작업).
+- 확인(08:53 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 08:52:36 node --check factpack.js → CHECK_OK; node factpack.js --selftest → 'factpack.js selftest 11/11'; 08:52:39 --screen w_cm_master_070 → counts files 10, members 99, controls 23, events 157, endpoints 11, dw_links 7, inheritedRows members 92/events 149/endpoints 6/controls 19, 잘린 파일 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 08:52)
+- 사용자(2026-12-05 08:52): 개선안 20261205000542_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 요청 '파서 교차검증' · 원천 3,865파일(pb_gap.md:22). 20261204230924_SELF 반영 결과 두 해석기 차이 1,977행이 원인 23종으로 분류됨. 해석기 수정은 별도 추가 항목 11건이 맡음 (반영 실패한 20261204230924_SELF 를 고친 안 · 원인 검증 기대값 '대상 3,864파일, 차이 0'(repair_20261204230924_SELF.json:11)은 대상 밖 해석기 파일 parser/pbscript.js, parser/srd.js, parser/sql.js, parser_py/pb_parse.py 를 고쳐야 나오는 값임. 반영 결과(2026-12-04 23:58:58~23:59:33) 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행. 차
+- 변경: 없음 → 파일 1개를 구현 A(pbscript.parseFile, srd.parseSrdFile, sql.extractTables)와 구현 B(pb_parse.parse_file)로 각각 해석함. 결과를 파일, 종류, 행 단위로 비교해 차이 행 목록과 원인 분류를 crosscheck.json 에 냄. 맞춤 규칙은 표기 차이만 맞추고 사실 행을 빼지 않음. 해석기 파일은 읽기만 함. 파일 없음. 대상 밖 변경 8개(다른 작업).
+- 확인(08:52 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전(2026-12-05 08:50:58): crosscheck_pb.py 없음(Errno 2), Doc/vm_multi_project/p7 비어 있음, 미측정. 반영: %TEMP%/xcrec5/crosscheck_pb.py(45,468바이트, 01:11 반영본) 복사, cmp 일치(cmp_ok), py_compile compile_ok. 반영 뒤: v1 --selftest 08:51:04 26/26 ALL PASS. v2 전체 실행 08:51:09~08:51:48 대상 3,864파일(zip 1 제외), 차이 1,977행, 차이
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 08:51)
+- 사용자(2026-12-05 08:51): 개선안 20261204233545_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:23 tobeFe required tobeFacts, genGate · SAMWON packages/web package.json react ^19, vite ^6, tailwindcss ^4 · 23:20 1차 반영의 팩 selftest ALL PASS 8/8(T3 화면 246, T4 API 호출 629 = 정규식 629, T5 그리드 컬럼 2606 = 정규식 2606, T8 SAMWON 감시 파일 380개 변경 0) · 실패는 selftest_all.js:75 이름 비교 1건뿐임(이 안 대상 밖, 추가 항목으로 따로 등록) (반영 실패한 20261204230928_SELF 를 고친 안 · 원인 tools/packs/selftest_all.js:75 'if (axis && n
+- 변경: 팩 없음 → tobeFe 축 react19-vite-tailwind 팩. screens(App.tsx Route 의 @/features 컴포넌트), components, apiCalls(@/services/api-client 경유 get, post, put, delete, patch · proc 빈 값), gridColumns(createColumnHelper accessor, display). genGate.check = SAMWON CLAUDE.md 금지사항 1, 2 와 api-client 우회 검사, genGate.scaffold = null(미검증). 23:20 1차 반영 내용과 같게 다시 작성함. 파일 tools/packs/tobe-fe/react19-vite-tailwind/contract.js, tools/packs/tobe-fe/react19-vite-tailwind/pack.json. 대상 밖 변경 5개(다른 작업).
+- 확인(08:51 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 08:49:48 반영 전: selftest.js MODULE_NOT_FOUND, selftest_all --only react19-vite-tailwind '팩 0/0' packs 0 → 08:50 반영 뒤: node --check contract.js, selftest.js 통과, pack.json JSON.parse 'syntax ok'. selftest.js 'ALL PASS 8/8' 종료 코드 0. 08:50:39 selftest_all packs 1, run.code 0, unverified genGat
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 08:48)
+- 사용자(2026-12-05 08:48): 개선안 20261204233642_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:25 tobeBe 필수 genGate · packages/api express ^5, mssql ^11 · 2026-12-04 Grep(SAMWON_PartnerERP/packages/api/src/routes, \b(dbQuery|dbQueryOne|dbExecute)\b, import 줄 제외) = auth.routes.ts 6, cm.routes.ts 2, pr.routes.ts 9, 합계 17 · 직전 안의 6곳은 '\s*\(' 패턴이라 dbQueryOne<any>( 같은 타입 인자 호출 11곳이 빠진 값 · 직전 반영 결과 contract.js check total 17, selftest 17/17 통과 (반영 실패한 20261204230931_SELF 를 고친 안 ·
+- 변경: 팩 없음 → 엔드포인트와 SP 대응 추출, genGate.check = 직접 SQL 호출 위치 목록(dbQuery, dbQueryOne, dbExecute 에 SQL 문자열, 타입 인자 dbQueryOne<T>( 포함, import 줄 제외), scaffold null(미검증). SAMWON 저장소는 읽기만 함. 파일 tools/packs/tobe-be/express-mssql/contract.js, tools/packs/tobe-be/express-mssql/pack.json, tools/packs/tobe-be/express-mssql/selftest.js. 대상 밖 변경 4개(다른 작업).
+- 확인(08:48 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 08:48 실행. 반영 전 팩 폴더 비어 있어 실행 불가(Glob 0건) → 반영 뒤 node --check contract.js, selftest.js 통과(syntax-ok). v1 contract.js check total 17, auth 6, cm 2, pr 9 줄 번호 기대값과 일치. v2 selftest.js 5/5 통과, check 17 / 원문 17. 추가로 contract.js endpoints = 엔드포인트 232, SP 대응 217(엔드포인트 232건은 라우트 파일 4개를 grep 으로 센 5
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 08:48)
+- 사용자(2026-12-05 08:48): 개선안 20261204233833_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:109 같은 DB 면 convert 는 원문 그대로, rules 는 빈 목록. 플랜 94줄 SAMWON TO-BE DB mssql(변환 없음). 23:18:24 반영 시도 결과 팩 자체 시험 6/6 통과, 이름 오류 1건만 남음(selftest_all.js:75, 이름 비교 수정은 20261204233547_SELF 대기 중). 그 안의 contract_v1.json axes[].packs 에 tobeDb mssql 이 들어가야 이름 오류가 사라짐 (반영 실패한 20261204230933_SELF 를 고친 안 · 원인 검증 기대값 오류. tools/packs/selftest_all.js:75 가 팩 이름을 contract_v1.json:26 tobeDb 축 이름 oracle19
+- 변경: tobeDb mssql 팩 없음 → pack.json(name mssql, axis tobeDb, provides dbConvert, project PartnerERP_SAMWON), contract.js(convert 는 원문 반환, rules 는 빈 목록), selftest.js(T1~T6). 파일 tools/packs/tobe-db/mssql/contract.js, tools/packs/tobe-db/mssql/pack.json, tools/packs/tobe-db/mssql/selftest.js. 대상 밖 변경 3개(다른 작업).
+- 확인(08:48 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: node --check contract.js, selftest.js 통과. v1 08:47 파일 없음 → 08:48:02 결과 6/6 통과(종료 0). v2 08:47:25 팩 1/1 → 08:48:03 팩 2개, tobeDb mssql pass 6 fail 0, 오류 이름 비교 1건만(기대값과 같음), asisDb mssql ok
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 08:42)
+- 사용자(2026-12-05 08:42): 개선안 20261205000542_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/crosscheck_pb.py(삭제), Doc/vm_multi_project/p7/crosscheck.json(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 08:42)
+- 사용자(2026-12-05 08:42): 개선안 20261204230932_SELF 되돌리기 실행.
+- 복원: tools/packs/dev-mode/sp-first/pack.json(삭제), tools/packs/dev-mode/sp-first/contract.js(삭제), tools/packs/dev-mode/sp-first/rules/sp-first.md(삭제), tools/packs/dev-mode/sp-first/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 08:42)
+- 사용자(2026-12-05 08:42): 개선안 20261204230921_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/parser/factpack.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 08:42)
+- 사용자(2026-12-05 08:42): 개선안 20261204233545_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-fe/react19-vite-tailwind/pack.json(삭제), tools/packs/tobe-fe/react19-vite-tailwind/contract.js(삭제), tools/packs/tobe-fe/react19-vite-tailwind/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 08:42)
+- 사용자(2026-12-05 08:42): 개선안 20261204233642_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-be/express-mssql/pack.json(삭제), tools/packs/tobe-be/express-mssql/contract.js(삭제), tools/packs/tobe-be/express-mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 08:42)
+- 사용자(2026-12-05 08:42): 개선안 20261204233833_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-db/mssql/pack.json(삭제), tools/packs/tobe-db/mssql/contract.js(삭제), tools/packs/tobe-db/mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 08:37)
+- 사용자(2026-12-05 08:37): 개선안 20261205000542_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 요청 '파서 교차검증' · 원천 3,865파일(pb_gap.md:22). 20261204230924_SELF 반영 결과 두 해석기 차이 1,977행이 원인 23종으로 분류됨. 해석기 수정은 별도 추가 항목 11건이 맡음 (반영 실패한 20261204230924_SELF 를 고친 안 · 원인 검증 기대값 '대상 3,864파일, 차이 0'(repair_20261204230924_SELF.json:11)은 대상 밖 해석기 파일 parser/pbscript.js, parser/srd.js, parser/sql.js, parser_py/pb_parse.py 를 고쳐야 나오는 값임. 반영 결과(2026-12-04 23:58:58~23:59:33) 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행. 차
+- 변경: 없음 → 파일 1개를 구현 A(pbscript.parseFile, srd.parseSrdFile, sql.extractTables)와 구현 B(pb_parse.parse_file)로 각각 해석함. 결과를 파일, 종류, 행 단위로 비교해 차이 행 목록과 원인 분류를 crosscheck.json 에 냄. 맞춤 규칙은 표기 차이만 맞추고 사실 행을 빼지 않음. 해석기 파일은 읽기만 함. 파일 tools/packs/asis-lang/powerbuilder/crosscheck_pb.py. 대상 밖 변경 12개(다른 작업).
+- 확인(08:37 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전(08:18:51): crosscheck_pb.py 없음, Doc/vm_multi_project/p7 빈 폴더 → 미측정. 반영 뒤: v1 08:36:10 selftest 36/36 ALL PASS. v2 08:36:15~08:36:53(37.9초) 대상 3,864파일(zip 1 제외), 차이 6,860행, 차이 파일 1,390/3,864, 원인 미분류 0행, crosscheck.json JSON 읽힘(1,858,140바이트). 원인별 W02 1765, E01 1588, W03 1435, E02 482, X01 248, W0
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 08:29)
+- 사용자(2026-12-05 08:29): 개선안 20261204230932_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 플랜 95줄 'SP 우선, 인라인 SQL 금지' · 7절 564줄 SP 반환 컬럼 대소문자 검사 · SAMWON docs/samwon_erp_sp.sql 있음
+- 변경: 팩 없음 → scope, allowedTargets, 룰 문서, SP 원문 파일 기준 반환 컬럼과 FE 필드 대소문자 정적 검사. DB 조회 검사는 미검증. 파일 tools/packs/dev-mode/sp-first/contract.js, tools/packs/dev-mode/sp-first/pack.json, tools/packs/dev-mode/sp-first/rules/sp-first.md, tools/packs/dev-mode/sp-first/selftest.js. 대상 밖 변경 2개(다른 작업).
+- 확인(08:29 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤: selftest 없음(MODULE_NOT_FOUND, 08:23) → ALL PASS 7/7(08:28:38). node --check contract.js, selftest.js 통과. T7 SAMWON: samwon_erp_sp.sql SP 197개 = 줄머리 CREATE PROC 197개, 컬럼 확정 67, 결과 집합 없음 67, SELECT * 59, 이름 없는 식 3, 동적 SQL 1. SP_WEB_HR_DEPT_LIST 컬럼 7개 일치, SP_WEB_PR_WORK_LIST 미검증(SELECT *),
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 08:22)
+- 사용자(2026-12-05 08:22): 개선안 20261204230921_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = samwon_tool_review.md:143 run.js 는 상속, DW 역할, 표준버튼 판정 함수만 옮김 · pb_gap.md:76~81 조상 창 동작 펼침
+- 변경: 없음 → 조상 따라 유효 컨트롤, 이벤트 펼침, DW 역할 판정, 잘린 파일(32,770바이트) 미해결 표시, 화면 폴더별 factpack_v1 kinds + 확장 열 CSV. 파일 tools/packs/asis-lang/powerbuilder/parser/factpack.js. 대상 밖 변경 11개(다른 작업).
+- 확인(08:22 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 08:21:24 node --check factpack.js → SYNTAX_OK / node factpack.js --selftest → 'factpack.js selftest 9/9' / node factpack.js --screen w_cm_master_070 → chain w_cm_master_070;w_common_r12;w_common;window, rows files 25 members 99 controls 23 events 131 endpoints 11 dw_links 7, 'w_common_r12
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 08:22)
+- 사용자(2026-12-05 08:22): 개선안 20261204233545_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:23 tobeFe required tobeFacts, genGate · SAMWON packages/web package.json react ^19, vite ^6, tailwindcss ^4 · 23:20 1차 반영의 팩 selftest ALL PASS 8/8(T3 화면 246, T4 API 호출 629 = 정규식 629, T5 그리드 컬럼 2606 = 정규식 2606, T8 SAMWON 감시 파일 380개 변경 0) · 실패는 selftest_all.js:75 이름 비교 1건뿐임(이 안 대상 밖, 추가 항목으로 따로 등록) (반영 실패한 20261204230928_SELF 를 고친 안 · 원인 tools/packs/selftest_all.js:75 'if (axis && n
+- 변경: 팩 없음 → tobeFe 축 react19-vite-tailwind 팩. screens(App.tsx Route 의 @/features 컴포넌트), components, apiCalls(@/services/api-client 경유 get, post, put, delete, patch · proc 빈 값), gridColumns(createColumnHelper accessor, display). genGate.check = SAMWON CLAUDE.md 금지사항 1, 2 와 api-client 우회 검사, genGate.scaffold = null(미검증). 23:20 1차 반영 내용과 같게 다시 작성함. 파일 tools/packs/tobe-fe/react19-vite-tailwind/contract.js, tools/packs/tobe-fe/react19-vite-tailwind/pack.json, tools/packs/tobe-fe/react19-vite-tailwind/selftest.js. 대상 밖 변경 3개(다른 작업).
+- 확인(08:22 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤. v1: 08:18 selftest.js 파일 없음(Glob 0건) → 08:21:04 종료 코드 0, ALL PASS 8/8. v2: 08:18:41 '팩 0/0' packs 0 → 08:21:37 packs 1, run.code 0, unverified genGate.scaffold 1건, keyGaps 0, errors 팩 이름 1건만. 구문 검사 node --check contract.js, selftest.js 통과, pack.json JSON.parse 'syntax ok'
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 08:18)
+- 사용자(2026-12-05 08:18): 개선안 20261204233642_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:25 tobeBe 필수 genGate · packages/api express ^5, mssql ^11 · 2026-12-04 Grep(SAMWON_PartnerERP/packages/api/src/routes, \b(dbQuery|dbQueryOne|dbExecute)\b, import 줄 제외) = auth.routes.ts 6, cm.routes.ts 2, pr.routes.ts 9, 합계 17 · 직전 안의 6곳은 '\s*\(' 패턴이라 dbQueryOne<any>( 같은 타입 인자 호출 11곳이 빠진 값 · 직전 반영 결과 contract.js check total 17, selftest 17/17 통과 (반영 실패한 20261204230931_SELF 를 고친 안 ·
+- 변경: 팩 없음 → 엔드포인트와 SP 대응 추출, genGate.check = 직접 SQL 호출 위치 목록(dbQuery, dbQueryOne, dbExecute 에 SQL 문자열, 타입 인자 dbQueryOne<T>( 포함, import 줄 제외), scaffold null(미검증). SAMWON 저장소는 읽기만 함. 파일 tools/packs/tobe-be/express-mssql/contract.js, tools/packs/tobe-be/express-mssql/pack.json, tools/packs/tobe-be/express-mssql/selftest.js. 대상 밖 변경 4개(다른 작업).
+- 확인(08:18 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 08:18:12. 반영 전 팩 폴더 없음(Glob tools/packs/tobe-be/** 결과 springboot35-mybatis 만 있음, 실행 불가) → 반영 뒤 node --check contract.js, selftest.js 통과(SYNTAX_OK). contract.js check total 17 byFile auth 6, cm 2, pr 9. selftest '합계 6/6 통과', 'check 17 / 원문 17'
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 08:17)
+- 사용자(2026-12-05 08:17): 개선안 20261204233833_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:109 같은 DB 면 convert 는 원문 그대로, rules 는 빈 목록. 플랜 94줄 SAMWON TO-BE DB mssql(변환 없음). 23:18:24 반영 시도 결과 팩 자체 시험 6/6 통과, 이름 오류 1건만 남음(selftest_all.js:75, 이름 비교 수정은 20261204233547_SELF 대기 중). 그 안의 contract_v1.json axes[].packs 에 tobeDb mssql 이 들어가야 이름 오류가 사라짐 (반영 실패한 20261204230933_SELF 를 고친 안 · 원인 검증 기대값 오류. tools/packs/selftest_all.js:75 가 팩 이름을 contract_v1.json:26 tobeDb 축 이름 oracle19
+- 변경: tobeDb mssql 팩 없음 → pack.json(name mssql, axis tobeDb, provides dbConvert, project PartnerERP_SAMWON), contract.js(convert 는 원문 반환, rules 는 빈 목록), selftest.js(T1~T6). 파일 tools/packs/tobe-db/mssql/contract.js, tools/packs/tobe-db/mssql/pack.json, tools/packs/tobe-db/mssql/selftest.js. 대상 밖 변경 3개(다른 작업).
+- 확인(08:17 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: node --check contract.js, selftest.js 통과. selftest.js: 반영 전 파일 없음 → 반영 뒤 '결과 6/6 통과' exit 0 (08:17:34). selftest_all --only mssql: 반영 전 팩 1개 asisDb mssql ok (08:16:51) → 반영 뒤 팩 2개, tobeDb mssql pass 6 fail 0, covered dbConvert, keyGaps 0, 오류는 이름 비교 1건만, asisDb mssql ok (08:17:38)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 08:10)
+- 사용자(2026-12-05 08:10): 개선안 20261204230932_SELF 되돌리기 실행.
+- 복원: tools/packs/dev-mode/sp-first/pack.json(삭제), tools/packs/dev-mode/sp-first/contract.js(삭제), tools/packs/dev-mode/sp-first/rules/sp-first.md(삭제), tools/packs/dev-mode/sp-first/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 08:10)
+- 사용자(2026-12-05 08:10): 개선안 20261204230917_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/pack.json(삭제), tools/packs/asis-lang/powerbuilder/contract.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 08:10)
+- 사용자(2026-12-05 08:10): 개선안 20261205000542_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/crosscheck_pb.py(삭제), Doc/vm_multi_project/p7/crosscheck.json(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 08:10)
+- 사용자(2026-12-05 08:10): 개선안 20261204230921_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/parser/factpack.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 08:10)
+- 사용자(2026-12-05 08:10): 개선안 20261204233545_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-fe/react19-vite-tailwind/pack.json(삭제), tools/packs/tobe-fe/react19-vite-tailwind/contract.js(삭제), tools/packs/tobe-fe/react19-vite-tailwind/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 08:10)
+- 사용자(2026-12-05 08:10): 개선안 20261204233642_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-be/express-mssql/pack.json(삭제), tools/packs/tobe-be/express-mssql/contract.js(삭제), tools/packs/tobe-be/express-mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 08:10)
+- 사용자(2026-12-05 08:10): 개선안 20261204233833_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-db/mssql/pack.json(삭제), tools/packs/tobe-db/mssql/contract.js(삭제), tools/packs/tobe-db/mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 08:06)
+- 사용자(2026-12-05 08:06): 개선안 20261204230932_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 플랜 95줄 'SP 우선, 인라인 SQL 금지' · 7절 564줄 SP 반환 컬럼 대소문자 검사 · SAMWON docs/samwon_erp_sp.sql 있음
+- 변경: 팩 없음 → scope, allowedTargets, 룰 문서, SP 원문 파일 기준 반환 컬럼과 FE 필드 대소문자 정적 검사. DB 조회 검사는 미검증. 파일 tools/packs/dev-mode/sp-first/contract.js, tools/packs/dev-mode/sp-first/pack.json, tools/packs/dev-mode/sp-first/rules/sp-first.md, tools/packs/dev-mode/sp-first/selftest.js. 대상 밖 변경 5개(다른 작업).
+- 확인(08:06 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 08:06:05 selftest: 반영 전 없음 → 반영 뒤 ALL PASS 9/9. SAMWON 원문 8개 파일 SP 정의 520건(정규식 520건), SP_WEB_HR_DEPT_LIST 컬럼 7개 일치, PR_MASTER_160 미검증(SP_WEB_PR_WORK_LIST SELECT *). 08:06:10 node tools/packs/selftest_all.js --only sp-first --no-run → errors ['축 devMode 팩 이름 db-first 과 다름(sp-first)'] 1건(대상
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 08:02)
+- 사용자(2026-12-05 08:02): 개선안 20261204230917_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:30~45 asisParser parse, crosscheck · 플랜 89줄 지원 판 5~2025, 확장자 9종
+- 변경: 팩 없음 → provides asisParser, 지원 판 5~2025, 확장자 srd·srw·sru·srf·srs·srm·srp·srj·sra, asisLive 없음(미검증), skills recommended 없음 표시. 파일 tools/packs/asis-lang/powerbuilder/contract.js, tools/packs/asis-lang/powerbuilder/pack.json.
+- 확인(08:02 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤: selftest_all --only powerbuilder --no-run '팩 0/0 · 키 빈칸 0팩'(팩 없음) → 'PACK powerbuilder keyGaps [] covered [asisParser] missingMembers 0 · 키 빈칸 0팩 · 미검증 계약 0팩'(2026-12-05 08:02:11). node --check contract.js SYNTAX_OK. node contract.js 'ALL PASS 10/10'(키 7개, 확장자 9종, 지원 판 5~2025, asisLive 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 08:00)
+- 사용자(2026-12-05 08:00): 개선안 20261205000542_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 요청 '파서 교차검증' · 원천 3,865파일(pb_gap.md:22). 20261204230924_SELF 반영 결과 두 해석기 차이 1,977행이 원인 23종으로 분류됨. 해석기 수정은 별도 추가 항목 11건이 맡음 (반영 실패한 20261204230924_SELF 를 고친 안 · 원인 검증 기대값 '대상 3,864파일, 차이 0'(repair_20261204230924_SELF.json:11)은 대상 밖 해석기 파일 parser/pbscript.js, parser/srd.js, parser/sql.js, parser_py/pb_parse.py 를 고쳐야 나오는 값임. 반영 결과(2026-12-04 23:58:58~23:59:33) 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행. 차
+- 변경: 없음 → 파일 1개를 구현 A(pbscript.parseFile, srd.parseSrdFile, sql.extractTables)와 구현 B(pb_parse.parse_file)로 각각 해석함. 결과를 파일, 종류, 행 단위로 비교해 차이 행 목록과 원인 분류를 crosscheck.json 에 냄. 맞춤 규칙은 표기 차이만 맞추고 사실 행을 빼지 않음. 해석기 파일은 읽기만 함. 파일 없음. 대상 밖 변경 7개(다른 작업).
+- 확인(08:00 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전(2026-12-05 07:58:41): crosscheck_pb.py 없음(Errno 2), p7 폴더 비어 있음 → 반영 뒤: cmp 원본 일치, py_compile 통과, v1 --selftest 07:59:02 26/26 ALL PASS, v2 전체 실행 07:59:08~07:59:49 대상 3,864파일(zip 1 제외), 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행, crosscheck.json JSON 읽힘. 원인 23종: C02 728, C42 483, C10a 186, C32 74, C
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 07:58)
+- 사용자(2026-12-05 07:58): 개선안 20261204230921_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = samwon_tool_review.md:143 run.js 는 상속, DW 역할, 표준버튼 판정 함수만 옮김 · pb_gap.md:76~81 조상 창 동작 펼침
+- 변경: 없음 → 조상 따라 유효 컨트롤, 이벤트 펼침, DW 역할 판정, 잘린 파일(32,770바이트) 미해결 표시, 화면 폴더별 factpack_v1 kinds + 확장 열 CSV. 파일 tools/packs/asis-lang/powerbuilder/parser/factpack.js. 대상 밖 변경 10개(다른 작업).
+- 확인(07:58 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤: factpack.js 없음(명령 실행 불가) → w_common_r12 ue_retrieve 행 있음(events.csv 1행, members.csv 1행). node --check factpack.js: SYNTAX_OK. node factpack.js --selftest: 'factpack.js selftest 23/23 PASS, FAIL 0'(2026-12-05 07:57:49). 합성 시험 T1~T17 통과(조상 사슬, 조상 이벤트 펼침, call super before/after/override, 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 07:58)
+- 사용자(2026-12-05 07:58): 개선안 20261204233545_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:23 tobeFe required tobeFacts, genGate · SAMWON packages/web package.json react ^19, vite ^6, tailwindcss ^4 · 23:20 1차 반영의 팩 selftest ALL PASS 8/8(T3 화면 246, T4 API 호출 629 = 정규식 629, T5 그리드 컬럼 2606 = 정규식 2606, T8 SAMWON 감시 파일 380개 변경 0) · 실패는 selftest_all.js:75 이름 비교 1건뿐임(이 안 대상 밖, 추가 항목으로 따로 등록) (반영 실패한 20261204230928_SELF 를 고친 안 · 원인 tools/packs/selftest_all.js:75 'if (axis && n
+- 변경: 팩 없음 → tobeFe 축 react19-vite-tailwind 팩. screens(App.tsx Route 의 @/features 컴포넌트), components, apiCalls(@/services/api-client 경유 get, post, put, delete, patch · proc 빈 값), gridColumns(createColumnHelper accessor, display). genGate.check = SAMWON CLAUDE.md 금지사항 1, 2 와 api-client 우회 검사, genGate.scaffold = null(미검증). 23:20 1차 반영 내용과 같게 다시 작성함. 파일 tools/packs/tobe-fe/react19-vite-tailwind/contract.js, tools/packs/tobe-fe/react19-vite-tailwind/pack.json, tools/packs/tobe-fe/react19-vite-tailwind/selftest.js. 대상 밖 변경 3개(다른 작업).
+- 확인(07:58 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 07:56:12 반영 전: selftest.js 없음(MODULE_NOT_FOUND), selftest_all '팩 0/0' packs 0. 07:57:53 node --check contract.js, selftest.js 통과. selftest.js 'ALL PASS 8/8'. 07:58:05 selftest_all --only react19-vite-tailwind: 'SOME FAIL 팩 0/1 · 키 빈칸 0팩 · 미검증 계약 1팩', RESULT packs 1, unverified ['react19-v
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 07:55)
+- 사용자(2026-12-05 07:55): 개선안 20261204233642_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:25 tobeBe 필수 genGate · packages/api express ^5, mssql ^11 · 2026-12-04 Grep(SAMWON_PartnerERP/packages/api/src/routes, \b(dbQuery|dbQueryOne|dbExecute)\b, import 줄 제외) = auth.routes.ts 6, cm.routes.ts 2, pr.routes.ts 9, 합계 17 · 직전 안의 6곳은 '\s*\(' 패턴이라 dbQueryOne<any>( 같은 타입 인자 호출 11곳이 빠진 값 · 직전 반영 결과 contract.js check total 17, selftest 17/17 통과 (반영 실패한 20261204230931_SELF 를 고친 안 ·
+- 변경: 팩 없음 → 엔드포인트와 SP 대응 추출, genGate.check = 직접 SQL 호출 위치 목록(dbQuery, dbQueryOne, dbExecute 에 SQL 문자열, 타입 인자 dbQueryOne<T>( 포함, import 줄 제외), scaffold null(미검증). SAMWON 저장소는 읽기만 함. 파일 tools/packs/tobe-be/express-mssql/contract.js, tools/packs/tobe-be/express-mssql/pack.json, tools/packs/tobe-be/express-mssql/selftest.js. 대상 밖 변경 4개(다른 작업).
+- 확인(07:55 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 07:53:25 반영 전: tools/packs/tobe-be 에 springboot35-mybatis 만 있음(express-mssql 없음, v1, v2 실행 불가). 07:54~07:55 반영 뒤: node --check contract.js, selftest.js 통과, pack.json 'SYNTAX_JSON_OK'. v1 total 17(auth 6, cm 2, pr 9, 줄 번호 기대값과 같음). v2 '합계 8/8 통과', 'check 17 / 원문 17'
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 07:54)
+- 사용자(2026-12-05 07:54): 개선안 20261204233833_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:109 같은 DB 면 convert 는 원문 그대로, rules 는 빈 목록. 플랜 94줄 SAMWON TO-BE DB mssql(변환 없음). 23:18:24 반영 시도 결과 팩 자체 시험 6/6 통과, 이름 오류 1건만 남음(selftest_all.js:75, 이름 비교 수정은 20261204233547_SELF 대기 중). 그 안의 contract_v1.json axes[].packs 에 tobeDb mssql 이 들어가야 이름 오류가 사라짐 (반영 실패한 20261204230933_SELF 를 고친 안 · 원인 검증 기대값 오류. tools/packs/selftest_all.js:75 가 팩 이름을 contract_v1.json:26 tobeDb 축 이름 oracle19
+- 변경: tobeDb mssql 팩 없음 → pack.json(name mssql, axis tobeDb, provides dbConvert, project PartnerERP_SAMWON), contract.js(convert 는 원문 반환, rules 는 빈 목록), selftest.js(T1~T6). 파일 tools/packs/tobe-db/mssql/contract.js, tools/packs/tobe-db/mssql/pack.json, tools/packs/tobe-db/mssql/selftest.js. 대상 밖 변경 1개(다른 작업).
+- 확인(07:54 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 07:53:45 반영 전: selftest.js 없음, selftest_all --only mssql 팩 1/1 ALL PASS → 07:54:14 node --check contract.js, selftest.js 통과, selftest.js 결과 6/6 통과 종료 0 → 07:54:17 selftest_all --only mssql 팩 2개, tobeDb mssql pass 6 fail 0 covered [dbConvert] keyGaps [] errors 이름 오류 1건만, asisDb mssql ok
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 07:47)
+- 사용자(2026-12-05 07:47): 개선안 20261204230917_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/pack.json(삭제), tools/packs/asis-lang/powerbuilder/contract.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 07:47)
+- 사용자(2026-12-05 07:47): 개선안 20261204230932_SELF 되돌리기 실행.
+- 복원: tools/packs/dev-mode/sp-first/pack.json(삭제), tools/packs/dev-mode/sp-first/contract.js(삭제), tools/packs/dev-mode/sp-first/rules/sp-first.md(삭제), tools/packs/dev-mode/sp-first/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 07:47)
+- 사용자(2026-12-05 07:47): 개선안 20261205000542_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/crosscheck_pb.py(삭제), Doc/vm_multi_project/p7/crosscheck.json(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 07:47)
+- 사용자(2026-12-05 07:47): 개선안 20261204230921_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/parser/factpack.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 07:47)
+- 사용자(2026-12-05 07:47): 개선안 20261204233545_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-fe/react19-vite-tailwind/pack.json(삭제), tools/packs/tobe-fe/react19-vite-tailwind/contract.js(삭제), tools/packs/tobe-fe/react19-vite-tailwind/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 07:47)
+- 사용자(2026-12-05 07:47): 개선안 20261204233642_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-be/express-mssql/pack.json(삭제), tools/packs/tobe-be/express-mssql/contract.js(삭제), tools/packs/tobe-be/express-mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 07:47)
+- 사용자(2026-12-05 07:47): 개선안 20261204233833_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-db/mssql/pack.json(삭제), tools/packs/tobe-db/mssql/contract.js(삭제), tools/packs/tobe-db/mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 07:43)
+- 사용자(2026-12-05 07:43): 개선안 20261204230917_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:30~45 asisParser parse, crosscheck · 플랜 89줄 지원 판 5~2025, 확장자 9종
+- 변경: 팩 없음 → provides asisParser, 지원 판 5~2025, 확장자 srd·srw·sru·srf·srs·srm·srp·srj·sra, asisLive 없음(미검증), skills recommended 없음 표시. 파일 tools/packs/asis-lang/powerbuilder/contract.js, tools/packs/asis-lang/powerbuilder/pack.json. 대상 밖 변경 2개(다른 작업).
+- 확인(07:43 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 07:43:29 node --check contract.js 통과 · node contract.js 'RESULT pass 10 fail 0' · selftest_all --only powerbuilder --no-run 반영 전 팩 0 → 반영 뒤 키 빈칸 0팩(keyGaps [])
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 07:43)
+- 사용자(2026-12-05 07:43): 개선안 20261204230932_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 플랜 95줄 'SP 우선, 인라인 SQL 금지' · 7절 564줄 SP 반환 컬럼 대소문자 검사 · SAMWON docs/samwon_erp_sp.sql 있음
+- 변경: 팩 없음 → scope, allowedTargets, 룰 문서, SP 원문 파일 기준 반환 컬럼과 FE 필드 대소문자 정적 검사. DB 조회 검사는 미검증. 파일 tools/packs/dev-mode/sp-first/contract.js, tools/packs/dev-mode/sp-first/pack.json, tools/packs/dev-mode/sp-first/rules/sp-first.md, tools/packs/dev-mode/sp-first/selftest.js. 대상 밖 변경 6개(다른 작업).
+- 확인(07:43 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 07:42:38 node tools/packs/dev-mode/sp-first/selftest.js: 반영 전 없음 → 반영 뒤 ALL PASS 8/8. T3 scope 6경우 기대 일치, T6 spColumns 합성 SP 16경우 기대 일치, T8 SAMWON 원문 8파일 정의 520 SP 359 줄 계수 차이 0, SP_MB_PR_PLAN_010_01 컬럼 24개 일치, CM_BOARD_010 필드 7개 ↔ SP_WEB_CM_BOARD_LIST2 ok(일치 7), 원문 없는 SP 미검증, 접두어 표 비교 해석
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 07:42)
+- 사용자(2026-12-05 07:42): 개선안 20261205000542_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 요청 '파서 교차검증' · 원천 3,865파일(pb_gap.md:22). 20261204230924_SELF 반영 결과 두 해석기 차이 1,977행이 원인 23종으로 분류됨. 해석기 수정은 별도 추가 항목 11건이 맡음 (반영 실패한 20261204230924_SELF 를 고친 안 · 원인 검증 기대값 '대상 3,864파일, 차이 0'(repair_20261204230924_SELF.json:11)은 대상 밖 해석기 파일 parser/pbscript.js, parser/srd.js, parser/sql.js, parser_py/pb_parse.py 를 고쳐야 나오는 값임. 반영 결과(2026-12-04 23:58:58~23:59:33) 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행. 차
+- 변경: 없음 → 파일 1개를 구현 A(pbscript.parseFile, srd.parseSrdFile, sql.extractTables)와 구현 B(pb_parse.parse_file)로 각각 해석함. 결과를 파일, 종류, 행 단위로 비교해 차이 행 목록과 원인 분류를 crosscheck.json 에 냄. 맞춤 규칙은 표기 차이만 맞추고 사실 행을 빼지 않음. 해석기 파일은 읽기만 함. 파일 tools/packs/asis-lang/powerbuilder/crosscheck_pb.py. 대상 밖 변경 8개(다른 작업).
+- 확인(07:42 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전(2026-12-05 07:39:14): --selftest 실행 결과 'No such file or directory', p7 폴더 비어 있음(미측정). 반영 뒤 v1 --selftest 07:40:48 26/26 ALL PASS. 반영 뒤 v2 전체 실행 07:40:49~07:41:32 대상 3,864파일, zip 1개 제외, 원인 미분류 0행, crosscheck.json 865,101바이트 JSON 읽힘, 차이 1,977행(23:59:33 측정값 1,977행과 같음), 차이 파일 526/3,864. 미측정 → 1v A
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 07:37)
+- 사용자(2026-12-05 07:37): 개선안 20261204230921_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = samwon_tool_review.md:143 run.js 는 상속, DW 역할, 표준버튼 판정 함수만 옮김 · pb_gap.md:76~81 조상 창 동작 펼침
+- 변경: 없음 → 조상 따라 유효 컨트롤, 이벤트 펼침, DW 역할 판정, 잘린 파일(32,770바이트) 미해결 표시, 화면 폴더별 factpack_v1 kinds + 확장 열 CSV. 파일 tools/packs/asis-lang/powerbuilder/parser/factpack.js. 대상 밖 변경 11개(다른 작업).
+- 확인(07:37 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 반영 전: node factpack.js --screen w_cm_master_070 → MODULE_NOT_FOUND. 반영 뒤: node --check factpack.js 통과, node factpack.js --selftest → factpack.js selftest 8/8 (PASS 조상 ue_retrieve 행 펼침, PASS call super 없이 다시 쓴 조상 스크립트 = effective N, PASS 미해결: 없는 srd, 잘린 파일, 소스 없는 조상 등). 07:37:21 node factp
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 07:36)
+- 사용자(2026-12-05 07:36): 개선안 20261204233545_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:23 tobeFe required tobeFacts, genGate · SAMWON packages/web package.json react ^19, vite ^6, tailwindcss ^4 · 23:20 1차 반영의 팩 selftest ALL PASS 8/8(T3 화면 246, T4 API 호출 629 = 정규식 629, T5 그리드 컬럼 2606 = 정규식 2606, T8 SAMWON 감시 파일 380개 변경 0) · 실패는 selftest_all.js:75 이름 비교 1건뿐임(이 안 대상 밖, 추가 항목으로 따로 등록) (반영 실패한 20261204230928_SELF 를 고친 안 · 원인 tools/packs/selftest_all.js:75 'if (axis && n
+- 변경: 팩 없음 → tobeFe 축 react19-vite-tailwind 팩. screens(App.tsx Route 의 @/features 컴포넌트), components, apiCalls(@/services/api-client 경유 get, post, put, delete, patch · proc 빈 값), gridColumns(createColumnHelper accessor, display). genGate.check = SAMWON CLAUDE.md 금지사항 1, 2 와 api-client 우회 검사, genGate.scaffold = null(미검증). 23:20 1차 반영 내용과 같게 다시 작성함. 파일 tools/packs/tobe-fe/react19-vite-tailwind/contract.js, tools/packs/tobe-fe/react19-vite-tailwind/pack.json, tools/packs/tobe-fe/react19-vite-tailwind/selftest.js. 대상 밖 변경 1개(다른 작업).
+- 확인(07:36 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 07:35:26 반영 전: selftest.js MODULE_NOT_FOUND, selftest_all --only react19-vite-tailwind = '팩 0/0', packs 0 → 07:35 node --check contract.js, selftest.js 통과, pack.json JSON 읽기 통과 → selftest.js = 'ALL PASS 8/8' → 07:35:57 selftest_all = '팩 0/1 · 키 빈칸 0팩 · 미검증 계약 1팩', packs 1, run.code 0, unv
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 07:35)
+- 사용자(2026-12-05 07:35): 개선안 20261204233642_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:25 tobeBe 필수 genGate · packages/api express ^5, mssql ^11 · 2026-12-04 Grep(SAMWON_PartnerERP/packages/api/src/routes, \b(dbQuery|dbQueryOne|dbExecute)\b, import 줄 제외) = auth.routes.ts 6, cm.routes.ts 2, pr.routes.ts 9, 합계 17 · 직전 안의 6곳은 '\s*\(' 패턴이라 dbQueryOne<any>( 같은 타입 인자 호출 11곳이 빠진 값 · 직전 반영 결과 contract.js check total 17, selftest 17/17 통과 (반영 실패한 20261204230931_SELF 를 고친 안 ·
+- 변경: 팩 없음 → 엔드포인트와 SP 대응 추출, genGate.check = 직접 SQL 호출 위치 목록(dbQuery, dbQueryOne, dbExecute 에 SQL 문자열, 타입 인자 dbQueryOne<T>( 포함, import 줄 제외), scaffold null(미검증). SAMWON 저장소는 읽기만 함. 파일 tools/packs/tobe-be/express-mssql/contract.js, tools/packs/tobe-be/express-mssql/pack.json, tools/packs/tobe-be/express-mssql/selftest.js. 대상 밖 변경 5개(다른 작업).
+- 확인(07:35 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 07:34:41 실행. node --check contract.js, selftest.js 오류 없음. v1 반영 전 팩 없음(실행 불가) → 반영 뒤 contract.js check total 17(auth 6, cm 2, pr 9, 줄 번호 기대값과 일치). v2 반영 전 파일 없음 → 반영 뒤 selftest 'check 17 / 원문 17', 합계 7/7 통과. 추가로 contract.js endpoints total 232, withSp 217
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 07:34)
+- 사용자(2026-12-05 07:34): 개선안 20261204233833_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:109 같은 DB 면 convert 는 원문 그대로, rules 는 빈 목록. 플랜 94줄 SAMWON TO-BE DB mssql(변환 없음). 23:18:24 반영 시도 결과 팩 자체 시험 6/6 통과, 이름 오류 1건만 남음(selftest_all.js:75, 이름 비교 수정은 20261204233547_SELF 대기 중). 그 안의 contract_v1.json axes[].packs 에 tobeDb mssql 이 들어가야 이름 오류가 사라짐 (반영 실패한 20261204230933_SELF 를 고친 안 · 원인 검증 기대값 오류. tools/packs/selftest_all.js:75 가 팩 이름을 contract_v1.json:26 tobeDb 축 이름 oracle19
+- 변경: tobeDb mssql 팩 없음 → pack.json(name mssql, axis tobeDb, provides dbConvert, project PartnerERP_SAMWON), contract.js(convert 는 원문 반환, rules 는 빈 목록), selftest.js(T1~T6). 파일 tools/packs/tobe-db/mssql/contract.js, tools/packs/tobe-db/mssql/pack.json, tools/packs/tobe-db/mssql/selftest.js. 대상 밖 변경 2개(다른 작업).
+- 확인(07:34 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: v1 node tools/packs/tobe-db/mssql/selftest.js: 반영 전 파일 없음 → 반영 뒤 '결과 6/6 통과' 종료 코드 0. v2 node tools/packs/selftest_all.js --only mssql: 반영 전 2026-12-04T22:33:08Z packs 1 pass 1 → 반영 뒤 2026-12-04T22:33:50Z packs 2 pass 1 fail 1, tobeDb mssql run pass 6 fail 0, covered [dbConvert], keyGaps [], errors 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 07:27)
+- 사용자(2026-12-05 07:27): 개선안 20261204230932_SELF 되돌리기 실행.
+- 복원: tools/packs/dev-mode/sp-first/pack.json(삭제), tools/packs/dev-mode/sp-first/contract.js(삭제), tools/packs/dev-mode/sp-first/rules/sp-first.md(삭제), tools/packs/dev-mode/sp-first/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 07:27)
+- 사용자(2026-12-05 07:27): 개선안 20261204230917_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/pack.json(삭제), tools/packs/asis-lang/powerbuilder/contract.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 07:27)
+- 사용자(2026-12-05 07:27): 개선안 20261204230921_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/parser/factpack.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 07:27)
+- 사용자(2026-12-05 07:27): 개선안 20261205000542_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/crosscheck_pb.py(삭제), Doc/vm_multi_project/p7/crosscheck.json(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 07:27)
+- 사용자(2026-12-05 07:27): 개선안 20261204233545_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-fe/react19-vite-tailwind/pack.json(삭제), tools/packs/tobe-fe/react19-vite-tailwind/contract.js(삭제), tools/packs/tobe-fe/react19-vite-tailwind/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 07:27)
+- 사용자(2026-12-05 07:27): 개선안 20261204233642_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-be/express-mssql/pack.json(삭제), tools/packs/tobe-be/express-mssql/contract.js(삭제), tools/packs/tobe-be/express-mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 07:27)
+- 사용자(2026-12-05 07:27): 개선안 20261204233833_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-db/mssql/pack.json(삭제), tools/packs/tobe-db/mssql/contract.js(삭제), tools/packs/tobe-db/mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 07:22)
+- 사용자(2026-12-05 07:22): 개선안 20261204230932_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 플랜 95줄 'SP 우선, 인라인 SQL 금지' · 7절 564줄 SP 반환 컬럼 대소문자 검사 · SAMWON docs/samwon_erp_sp.sql 있음
+- 변경: 팩 없음 → scope, allowedTargets, 룰 문서, SP 원문 파일 기준 반환 컬럼과 FE 필드 대소문자 정적 검사. DB 조회 검사는 미검증. 파일 tools/packs/dev-mode/sp-first/contract.js, tools/packs/dev-mode/sp-first/pack.json, tools/packs/dev-mode/sp-first/rules/sp-first.md, tools/packs/dev-mode/sp-first/selftest.js. 대상 밖 변경 5개(다른 작업).
+- 확인(07:22 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 07:22:09 node --check contract.js, selftest.js 통과. node tools/packs/dev-mode/sp-first/selftest.js: PASS T1 pack.json, PASS T2 계약 함수(계약 2개 + 팩 고유 4개), PASS T3 scope(), PASS T4 allowedTargets, PASS T5 SP 반환 컬럼 해석, PASS T6 FE 필드 추출 8개, PASS T7 checkCase, PASS T8 SAMWON SP 원문(197개 = 197개), PA
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 07:21)
+- 사용자(2026-12-05 07:21): 개선안 20261204230917_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:30~45 asisParser parse, crosscheck · 플랜 89줄 지원 판 5~2025, 확장자 9종
+- 변경: 팩 없음 → provides asisParser, 지원 판 5~2025, 확장자 srd·srw·sru·srf·srs·srm·srp·srj·sra, asisLive 없음(미검증), skills recommended 없음 표시. 파일 tools/packs/asis-lang/powerbuilder/contract.js, tools/packs/asis-lang/powerbuilder/pack.json. 대상 밖 변경 1개(다른 작업).
+- 확인(07:21 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 07:20:37 node --check contract.js → CHECK_OK · node contract.js → PASS 9건, RESULT fail=0 · selftest_all --only powerbuilder --no-run: 반영 전 팩 0/0(팩 없음) → 반영 뒤 키 빈칸 0팩, 미검증 계약 0팩, 팩 이름 불일치 오류 1건(검사 도구 구조, followup)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 07:19)
+- 사용자(2026-12-05 07:19): 개선안 20261204230921_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = samwon_tool_review.md:143 run.js 는 상속, DW 역할, 표준버튼 판정 함수만 옮김 · pb_gap.md:76~81 조상 창 동작 펼침
+- 변경: 없음 → 조상 따라 유효 컨트롤, 이벤트 펼침, DW 역할 판정, 잘린 파일(32,770바이트) 미해결 표시, 화면 폴더별 factpack_v1 kinds + 확장 열 CSV. 파일 tools/packs/asis-lang/powerbuilder/parser/factpack.js. 대상 밖 변경 13개(다른 작업).
+- 확인(07:19 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 07:13~07:18. node --check factpack.js → SYNTAX_OK. node factpack.js --selftest → factpack.js selftest 8/8(조상 이벤트 펼침, call super before/after와 조상 핸들러, 유효 컨트롤·DW 역할·표준버튼, dw_links 정적/실행 중/미해결, 호스트 변수 방향·retrieve 연결, inherited_from, 32,770바이트 잘린 파일 표시, CSV 따옴표). node factpack.js --screen w_c
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 07:17)
+- 사용자(2026-12-05 07:17): 개선안 20261205000542_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 요청 '파서 교차검증' · 원천 3,865파일(pb_gap.md:22). 20261204230924_SELF 반영 결과 두 해석기 차이 1,977행이 원인 23종으로 분류됨. 해석기 수정은 별도 추가 항목 11건이 맡음 (반영 실패한 20261204230924_SELF 를 고친 안 · 원인 검증 기대값 '대상 3,864파일, 차이 0'(repair_20261204230924_SELF.json:11)은 대상 밖 해석기 파일 parser/pbscript.js, parser/srd.js, parser/sql.js, parser_py/pb_parse.py 를 고쳐야 나오는 값임. 반영 결과(2026-12-04 23:58:58~23:59:33) 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행. 차
+- 변경: 없음 → 파일 1개를 구현 A(pbscript.parseFile, srd.parseSrdFile, sql.extractTables)와 구현 B(pb_parse.parse_file)로 각각 해석함. 결과를 파일, 종류, 행 단위로 비교해 차이 행 목록과 원인 분류를 crosscheck.json 에 냄. 맞춤 규칙은 표기 차이만 맞추고 사실 행을 빼지 않음. 해석기 파일은 읽기만 함. 파일 없음. 대상 밖 변경 7개(다른 작업).
+- 확인(07:17 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전(2026-12-05 07:16:09): crosscheck_pb.py 없음(Errno 2), crosscheck.json 없음, 미측정 → 반영 뒤: cmp 원본 일치(cmp_ok), v1 --selftest 26/26 ALL PASS, v2 전체 실행 07:16:31~07:17:26 대상 3,864파일(zip 1 제외), 차이 1,977행, 차이 파일 526/3,864, 원인 23종(C02 728, C42 483, C10a 186 등), unclassified_rows 0, crosscheck.json JSON 읽힘
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 07:17)
+- 사용자(2026-12-05 07:17): 개선안 20261204233545_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:23 tobeFe required tobeFacts, genGate · SAMWON packages/web package.json react ^19, vite ^6, tailwindcss ^4 · 23:20 1차 반영의 팩 selftest ALL PASS 8/8(T3 화면 246, T4 API 호출 629 = 정규식 629, T5 그리드 컬럼 2606 = 정규식 2606, T8 SAMWON 감시 파일 380개 변경 0) · 실패는 selftest_all.js:75 이름 비교 1건뿐임(이 안 대상 밖, 추가 항목으로 따로 등록) (반영 실패한 20261204230928_SELF 를 고친 안 · 원인 tools/packs/selftest_all.js:75 'if (axis && n
+- 변경: 팩 없음 → tobeFe 축 react19-vite-tailwind 팩. screens(App.tsx Route 의 @/features 컴포넌트), components, apiCalls(@/services/api-client 경유 get, post, put, delete, patch · proc 빈 값), gridColumns(createColumnHelper accessor, display). genGate.check = SAMWON CLAUDE.md 금지사항 1, 2 와 api-client 우회 검사, genGate.scaffold = null(미검증). 23:20 1차 반영 내용과 같게 다시 작성함. 파일 없음. 대상 밖 변경 5개(다른 작업).
+- 확인(07:17 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤. v1: 07:16 selftest.js 없음(MODULE_NOT_FOUND) → 07:16 종료 코드 0, ALL PASS 8/8. v2: 07:16:12 '팩 0/0' packs 0 → 07:16:44 'SOME FAIL 팩 0/1 · 키 빈칸 0팩 · 미검증 계약 1팩', packs 1, run.code 0, unverified genGate.scaffold 1건, keyGaps 0, errors 팩 이름 1건. 07:16:30 node --check contract.js, selftest.js 통과, p
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 07:15)
+- 사용자(2026-12-05 07:15): 개선안 20261204233642_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:25 tobeBe 필수 genGate · packages/api express ^5, mssql ^11 · 2026-12-04 Grep(SAMWON_PartnerERP/packages/api/src/routes, \b(dbQuery|dbQueryOne|dbExecute)\b, import 줄 제외) = auth.routes.ts 6, cm.routes.ts 2, pr.routes.ts 9, 합계 17 · 직전 안의 6곳은 '\s*\(' 패턴이라 dbQueryOne<any>( 같은 타입 인자 호출 11곳이 빠진 값 · 직전 반영 결과 contract.js check total 17, selftest 17/17 통과 (반영 실패한 20261204230931_SELF 를 고친 안 ·
+- 변경: 팩 없음 → 엔드포인트와 SP 대응 추출, genGate.check = 직접 SQL 호출 위치 목록(dbQuery, dbQueryOne, dbExecute 에 SQL 문자열, 타입 인자 dbQueryOne<T>( 포함, import 줄 제외), scaffold null(미검증). SAMWON 저장소는 읽기만 함. 파일 tools/packs/tobe-be/express-mssql/contract.js, tools/packs/tobe-be/express-mssql/pack.json, tools/packs/tobe-be/express-mssql/selftest.js. 대상 밖 변경 4개(다른 작업).
+- 확인(07:15 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 07:15:03 기준. 반영 전: 팩 폴더 없음(실행 불가) → 반영 뒤: v1 check total 17(auth 6, cm 2, pr 9 줄 번호 일치), v2 selftest 'check 17 / 원문 17', 합계 7/7 통과. node --check contract.js, selftest.js 출력 없음(통과)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 07:14)
+- 사용자(2026-12-05 07:14): 개선안 20261204233833_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:109 같은 DB 면 convert 는 원문 그대로, rules 는 빈 목록. 플랜 94줄 SAMWON TO-BE DB mssql(변환 없음). 23:18:24 반영 시도 결과 팩 자체 시험 6/6 통과, 이름 오류 1건만 남음(selftest_all.js:75, 이름 비교 수정은 20261204233547_SELF 대기 중). 그 안의 contract_v1.json axes[].packs 에 tobeDb mssql 이 들어가야 이름 오류가 사라짐 (반영 실패한 20261204230933_SELF 를 고친 안 · 원인 검증 기대값 오류. tools/packs/selftest_all.js:75 가 팩 이름을 contract_v1.json:26 tobeDb 축 이름 oracle19
+- 변경: tobeDb mssql 팩 없음 → pack.json(name mssql, axis tobeDb, provides dbConvert, project PartnerERP_SAMWON), contract.js(convert 는 원문 반환, rules 는 빈 목록), selftest.js(T1~T6). 파일 tools/packs/tobe-db/mssql/contract.js, tools/packs/tobe-db/mssql/pack.json, tools/packs/tobe-db/mssql/selftest.js. 대상 밖 변경 3개(다른 작업).
+- 확인(07:14 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 07:13:52 반영 전: selftest.js 파일 없음(MODULE_NOT_FOUND), selftest_all --only mssql 팩 1/1(asisDb mssql). 07:14:24 반영 뒤: node --check contract.js, selftest.js 통과. selftest.js '결과 6/6 통과' 종료 코드 0. selftest_all --only mssql 'SOME FAIL 팩 1/2', tobeDb mssql run pass 6 fail 0 covered [dbConvert] keyG
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 07:07)
+- 사용자(2026-12-05 07:07): 개선안 20261204230932_SELF 되돌리기 실행.
+- 복원: tools/packs/dev-mode/sp-first/pack.json(삭제), tools/packs/dev-mode/sp-first/contract.js(삭제), tools/packs/dev-mode/sp-first/rules/sp-first.md(삭제), tools/packs/dev-mode/sp-first/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 07:07)
+- 사용자(2026-12-05 07:07): 개선안 20261204230917_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/pack.json(삭제), tools/packs/asis-lang/powerbuilder/contract.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 07:07)
+- 사용자(2026-12-05 07:07): 개선안 20261205000542_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/crosscheck_pb.py(삭제), Doc/vm_multi_project/p7/crosscheck.json(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 07:07)
+- 사용자(2026-12-05 07:07): 개선안 20261204230921_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/parser/factpack.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 07:07)
+- 사용자(2026-12-05 07:07): 개선안 20261204233545_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-fe/react19-vite-tailwind/pack.json(삭제), tools/packs/tobe-fe/react19-vite-tailwind/contract.js(삭제), tools/packs/tobe-fe/react19-vite-tailwind/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 07:07)
+- 사용자(2026-12-05 07:07): 개선안 20261204233642_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-be/express-mssql/pack.json(삭제), tools/packs/tobe-be/express-mssql/contract.js(삭제), tools/packs/tobe-be/express-mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 07:07)
+- 사용자(2026-12-05 07:07): 개선안 20261204233833_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-db/mssql/pack.json(삭제), tools/packs/tobe-db/mssql/contract.js(삭제), tools/packs/tobe-db/mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 07:04)
+- 사용자(2026-12-05 07:04): 개선안 20261204230932_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 플랜 95줄 'SP 우선, 인라인 SQL 금지' · 7절 564줄 SP 반환 컬럼 대소문자 검사 · SAMWON docs/samwon_erp_sp.sql 있음
+- 변경: 팩 없음 → scope, allowedTargets, 룰 문서, SP 원문 파일 기준 반환 컬럼과 FE 필드 대소문자 정적 검사. DB 조회 검사는 미검증. 파일 tools/packs/dev-mode/sp-first/contract.js, tools/packs/dev-mode/sp-first/pack.json, tools/packs/dev-mode/sp-first/rules/sp-first.md, tools/packs/dev-mode/sp-first/selftest.js. 대상 밖 변경 3개(다른 작업).
+- 확인(07:04 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: selftest 반영 전 없음(파일 없음) → 반영 뒤 ALL PASS 9/9 (2026-12-05 07:03). T9: samwon_erp_sp.sql 정의 197 = 줄 단위 계수 197, 원문 8파일 SP 359개(정의 520), SP_MB_PR_PLAN_010_01 컬럼 24개(create_sp.sql:3937), CM_BOARD_010 + SP_WEB_CM_BOARD_LIST2 PASS 일치 7. 참고: node tools/packs/selftest_all.js --only sp-first --no-run → '축 devM
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 06:59)
+- 사용자(2026-12-05 06:59): 개선안 20261204230917_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:30~45 asisParser parse, crosscheck · 플랜 89줄 지원 판 5~2025, 확장자 9종
+- 변경: 팩 없음 → provides asisParser, 지원 판 5~2025, 확장자 srd·srw·sru·srf·srs·srm·srp·srj·sra, asisLive 없음(미검증), skills recommended 없음 표시. 파일 tools/packs/asis-lang/powerbuilder/contract.js, tools/packs/asis-lang/powerbuilder/pack.json. 대상 밖 변경 1개(다른 작업).
+- 확인(06:59 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 06:59:31 node --check contract.js 통과, node contract.js 'ALL PASS powerbuilder contract selftest fail 0'(PASS 10줄). 06:59:32 selftest_all --only powerbuilder --no-run: 반영 전 팩 0/0 → 반영 뒤 팩 1건, 키 빈칸 0팩, 미검증 계약 0팩
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 06:58)
+- 사용자(2026-12-05 06:58): 개선안 20261205000542_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 요청 '파서 교차검증' · 원천 3,865파일(pb_gap.md:22). 20261204230924_SELF 반영 결과 두 해석기 차이 1,977행이 원인 23종으로 분류됨. 해석기 수정은 별도 추가 항목 11건이 맡음 (반영 실패한 20261204230924_SELF 를 고친 안 · 원인 검증 기대값 '대상 3,864파일, 차이 0'(repair_20261204230924_SELF.json:11)은 대상 밖 해석기 파일 parser/pbscript.js, parser/srd.js, parser/sql.js, parser_py/pb_parse.py 를 고쳐야 나오는 값임. 반영 결과(2026-12-04 23:58:58~23:59:33) 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행. 차
+- 변경: 없음 → 파일 1개를 구현 A(pbscript.parseFile, srd.parseSrdFile, sql.extractTables)와 구현 B(pb_parse.parse_file)로 각각 해석함. 결과를 파일, 종류, 행 단위로 비교해 차이 행 목록과 원인 분류를 crosscheck.json 에 냄. 맞춤 규칙은 표기 차이만 맞추고 사실 행을 빼지 않음. 해석기 파일은 읽기만 함. 파일 없음. 대상 밖 변경 7개(다른 작업).
+- 확인(06:58 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전(2026-12-05 06:56:31): crosscheck_pb.py 없음(Errno 2), crosscheck.json 없음, 미측정 → 반영 뒤: py_compile 통과, v1 --selftest 06:56:42 '26/26' 'ALL PASS', v2 전체 실행 06:56:48~06:57:32 대상 3864파일(zip 1 제외), 차이 1977행, 차이 파일 526/3864, 원인 미분류 0행, crosscheck.json(865,101바이트) JSON 읽힘
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 06:57)
+- 사용자(2026-12-05 06:57): 개선안 20261204230921_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = samwon_tool_review.md:143 run.js 는 상속, DW 역할, 표준버튼 판정 함수만 옮김 · pb_gap.md:76~81 조상 창 동작 펼침
+- 변경: 없음 → 조상 따라 유효 컨트롤, 이벤트 펼침, DW 역할 판정, 잘린 파일(32,770바이트) 미해결 표시, 화면 폴더별 factpack_v1 kinds + 확장 열 CSV. 파일 tools/packs/asis-lang/powerbuilder/parser/factpack.js. 대상 밖 변경 12개(다른 작업).
+- 확인(06:57 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 06:53:19 반영 전: node factpack.js --screen w_cm_master_070 → Error: Cannot find module factpack.js. 06:57:00 반영 뒤: node --check factpack.js 통과, node factpack.js --selftest → 'factpack.js selftest 17/17'(표본 5건 포함: w_common_r12.srw:157 ue_retrieve 행, w_cm_master_070.srw:136 call super before,
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 06:57)
+- 사용자(2026-12-05 06:57): 개선안 20261204233545_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:23 tobeFe required tobeFacts, genGate · SAMWON packages/web package.json react ^19, vite ^6, tailwindcss ^4 · 23:20 1차 반영의 팩 selftest ALL PASS 8/8(T3 화면 246, T4 API 호출 629 = 정규식 629, T5 그리드 컬럼 2606 = 정규식 2606, T8 SAMWON 감시 파일 380개 변경 0) · 실패는 selftest_all.js:75 이름 비교 1건뿐임(이 안 대상 밖, 추가 항목으로 따로 등록) (반영 실패한 20261204230928_SELF 를 고친 안 · 원인 tools/packs/selftest_all.js:75 'if (axis && n
+- 변경: 팩 없음 → tobeFe 축 react19-vite-tailwind 팩. screens(App.tsx Route 의 @/features 컴포넌트), components, apiCalls(@/services/api-client 경유 get, post, put, delete, patch · proc 빈 값), gridColumns(createColumnHelper accessor, display). genGate.check = SAMWON CLAUDE.md 금지사항 1, 2 와 api-client 우회 검사, genGate.scaffold = null(미검증). 23:20 1차 반영 내용과 같게 다시 작성함. 파일 tools/packs/tobe-fe/react19-vite-tailwind/contract.js, tools/packs/tobe-fe/react19-vite-tailwind/pack.json, tools/packs/tobe-fe/react19-vite-tailwind/selftest.js. 대상 밖 변경 4개(다른 작업).
+- 확인(06:57 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤. v1: 06:56:35 파일 없음 → 06:56:56 종료 코드 0, ALL PASS 8/8. v2: 06:56:36 packs 0, ok false → 06:57:08 packs 1, run.code 0, unverified genGate.scaffold 1건, keyGaps 0, errors 팩 이름 1건. node --check contract.js, selftest.js 통과(06:56:56)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 06:54)
+- 사용자(2026-12-05 06:54): 개선안 20261204233642_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:25 tobeBe 필수 genGate · packages/api express ^5, mssql ^11 · 2026-12-04 Grep(SAMWON_PartnerERP/packages/api/src/routes, \b(dbQuery|dbQueryOne|dbExecute)\b, import 줄 제외) = auth.routes.ts 6, cm.routes.ts 2, pr.routes.ts 9, 합계 17 · 직전 안의 6곳은 '\s*\(' 패턴이라 dbQueryOne<any>( 같은 타입 인자 호출 11곳이 빠진 값 · 직전 반영 결과 contract.js check total 17, selftest 17/17 통과 (반영 실패한 20261204230931_SELF 를 고친 안 ·
+- 변경: 팩 없음 → 엔드포인트와 SP 대응 추출, genGate.check = 직접 SQL 호출 위치 목록(dbQuery, dbQueryOne, dbExecute 에 SQL 문자열, 타입 인자 dbQueryOne<T>( 포함, import 줄 제외), scaffold null(미검증). SAMWON 저장소는 읽기만 함. 파일 tools/packs/tobe-be/express-mssql/contract.js, tools/packs/tobe-be/express-mssql/pack.json, tools/packs/tobe-be/express-mssql/selftest.js. 대상 밖 변경 4개(다른 작업).
+- 확인(06:54 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 06:53:56 node --check contract.js, selftest.js 통과. 06:54 v1 contract.js check: 반영 전 팩 없음(실행 불가) → 반영 뒤 total 17, auth 6, cm 2, pr 9 (기대 줄 번호 일치). v2 selftest.js: 반영 전 파일 없음 → 반영 뒤 'check 17 / 원문 17', '합계 7/7 통과'
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 06:53)
+- 사용자(2026-12-05 06:53): 개선안 20261204233833_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:109 같은 DB 면 convert 는 원문 그대로, rules 는 빈 목록. 플랜 94줄 SAMWON TO-BE DB mssql(변환 없음). 23:18:24 반영 시도 결과 팩 자체 시험 6/6 통과, 이름 오류 1건만 남음(selftest_all.js:75, 이름 비교 수정은 20261204233547_SELF 대기 중). 그 안의 contract_v1.json axes[].packs 에 tobeDb mssql 이 들어가야 이름 오류가 사라짐 (반영 실패한 20261204230933_SELF 를 고친 안 · 원인 검증 기대값 오류. tools/packs/selftest_all.js:75 가 팩 이름을 contract_v1.json:26 tobeDb 축 이름 oracle19
+- 변경: tobeDb mssql 팩 없음 → pack.json(name mssql, axis tobeDb, provides dbConvert, project PartnerERP_SAMWON), contract.js(convert 는 원문 반환, rules 는 빈 목록), selftest.js(T1~T6). 파일 tools/packs/tobe-db/mssql/contract.js, tools/packs/tobe-db/mssql/pack.json, tools/packs/tobe-db/mssql/selftest.js. 대상 밖 변경 2개(다른 작업).
+- 확인(06:53 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 06:52:30 반영 전 v1 파일 없음, v2 팩 1개 ok → 06:53:07~06:53:09 반영 뒤 v1 결과 6/6 통과 종료 코드 0, v2 팩 2개 중 tobeDb mssql pass 6 fail 0 covered ['dbConvert'] keyGaps [] errors 이름 비교 1건만, asisDb mssql ok
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 06:47)
+- 사용자(2026-12-05 06:47): 개선안 20261204230917_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/pack.json(삭제), tools/packs/asis-lang/powerbuilder/contract.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 06:47)
+- 사용자(2026-12-05 06:47): 개선안 20261204230932_SELF 되돌리기 실행.
+- 복원: tools/packs/dev-mode/sp-first/pack.json(삭제), tools/packs/dev-mode/sp-first/contract.js(삭제), tools/packs/dev-mode/sp-first/rules/sp-first.md(삭제), tools/packs/dev-mode/sp-first/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 06:47)
+- 사용자(2026-12-05 06:47): 개선안 20261205000542_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/crosscheck_pb.py(삭제), Doc/vm_multi_project/p7/crosscheck.json(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 06:47)
+- 사용자(2026-12-05 06:47): 개선안 20261204230921_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/parser/factpack.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 06:47)
+- 사용자(2026-12-05 06:47): 개선안 20261204233545_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-fe/react19-vite-tailwind/pack.json(삭제), tools/packs/tobe-fe/react19-vite-tailwind/contract.js(삭제), tools/packs/tobe-fe/react19-vite-tailwind/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 06:47)
+- 사용자(2026-12-05 06:47): 개선안 20261204233642_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-be/express-mssql/pack.json(삭제), tools/packs/tobe-be/express-mssql/contract.js(삭제), tools/packs/tobe-be/express-mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 06:47)
+- 사용자(2026-12-05 06:47): 개선안 20261204233833_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-db/mssql/pack.json(삭제), tools/packs/tobe-db/mssql/contract.js(삭제), tools/packs/tobe-db/mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 06:44)
+- 사용자(2026-12-05 06:44): 개선안 20261204230917_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:30~45 asisParser parse, crosscheck · 플랜 89줄 지원 판 5~2025, 확장자 9종
+- 변경: 팩 없음 → provides asisParser, 지원 판 5~2025, 확장자 srd·srw·sru·srf·srs·srm·srp·srj·sra, asisLive 없음(미검증), skills recommended 없음 표시. 파일 tools/packs/asis-lang/powerbuilder/contract.js, tools/packs/asis-lang/powerbuilder/pack.json. 대상 밖 변경 1개(다른 작업).
+- 확인(06:44 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 06:43:12 반영 전 selftest_all --only powerbuilder --no-run = packs 0, keyGaps 0 → 06:44:11 반영 뒤 packs 1, keyGaps 0, covered asisParser, unverified 0, errors 1(팩 이름 비교). node --check contract.js = SYNTAX_OK. node contract.js 자기 점검 RESULT 15/15 PASS
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 06:43)
+- 사용자(2026-12-05 06:43): 개선안 20261204230932_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 플랜 95줄 'SP 우선, 인라인 SQL 금지' · 7절 564줄 SP 반환 컬럼 대소문자 검사 · SAMWON docs/samwon_erp_sp.sql 있음
+- 변경: 팩 없음 → scope, allowedTargets, 룰 문서, SP 원문 파일 기준 반환 컬럼과 FE 필드 대소문자 정적 검사. DB 조회 검사는 미검증. 파일 tools/packs/dev-mode/sp-first/contract.js, tools/packs/dev-mode/sp-first/pack.json, tools/packs/dev-mode/sp-first/rules/sp-first.md, tools/packs/dev-mode/sp-first/selftest.js. 대상 밖 변경 4개(다른 작업).
+- 확인(06:43 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 없음(폴더 없음) → 반영 뒤 2026-12-05 06:42:38 node tools/packs/dev-mode/sp-first/selftest.js: PASS T1 pack.json · T2 계약 함수 필요 5개 없음 0개 · T3 scope() sp-first 'SP_FIRST', db-first null, 파일 없음 null, SAMWON vibe/project.json 없음 → null · T4 allowedTargets · T5 룰 문서 · T6 SP 반환 컬럼 · T7 대소문자 판정 {ok 2, case 2, p
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 06:42)
+- 사용자(2026-12-05 06:42): 개선안 20261205000542_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 요청 '파서 교차검증' · 원천 3,865파일(pb_gap.md:22). 20261204230924_SELF 반영 결과 두 해석기 차이 1,977행이 원인 23종으로 분류됨. 해석기 수정은 별도 추가 항목 11건이 맡음 (반영 실패한 20261204230924_SELF 를 고친 안 · 원인 검증 기대값 '대상 3,864파일, 차이 0'(repair_20261204230924_SELF.json:11)은 대상 밖 해석기 파일 parser/pbscript.js, parser/srd.js, parser/sql.js, parser_py/pb_parse.py 를 고쳐야 나오는 값임. 반영 결과(2026-12-04 23:58:58~23:59:33) 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행. 차
+- 변경: 없음 → 파일 1개를 구현 A(pbscript.parseFile, srd.parseSrdFile, sql.extractTables)와 구현 B(pb_parse.parse_file)로 각각 해석함. 결과를 파일, 종류, 행 단위로 비교해 차이 행 목록과 원인 분류를 crosscheck.json 에 냄. 맞춤 규칙은 표기 차이만 맞추고 사실 행을 빼지 않음. 해석기 파일은 읽기만 함. 파일 없음. 대상 밖 변경 8개(다른 작업).
+- 확인(06:42 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전(06:41:14) crosscheck_pb.py 없음(selftest 실행 Errno 2), p7 폴더 비어 있음 → 반영 뒤 py_compile 통과, selftest 26/26 ALL PASS(06:41:25), 전체 실행 대상 3,864파일(zip 1개 제외), 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행, crosscheck.json JSON 읽힘(06:42:04)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 06:39)
+- 사용자(2026-12-05 06:39): 개선안 20261204230921_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = samwon_tool_review.md:143 run.js 는 상속, DW 역할, 표준버튼 판정 함수만 옮김 · pb_gap.md:76~81 조상 창 동작 펼침
+- 변경: 없음 → 조상 따라 유효 컨트롤, 이벤트 펼침, DW 역할 판정, 잘린 파일(32,770바이트) 미해결 표시, 화면 폴더별 factpack_v1 kinds + 확장 열 CSV. 파일 tools/packs/asis-lang/powerbuilder/parser/factpack.js. 대상 밖 변경 11개(다른 작업).
+- 확인(06:39 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 2026-12-05 06:33:34 node factpack.js --screen w_cm_master_070 → MODULE_NOT_FOUND(파일 없음). 반영 뒤 node --check factpack.js 통과, node factpack.js --selftest → 'factpack.js selftest 18/18 PASS, FAIL 0'(합성 13건 + 표본 pb_gap.md 3.4 5건: V3.4:157 조상 w_common_r12 ue_retrieve 펼침 PASS, V3.4:136 call super befo
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 06:36)
+- 사용자(2026-12-05 06:36): 개선안 20261204233545_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:23 tobeFe required tobeFacts, genGate · SAMWON packages/web package.json react ^19, vite ^6, tailwindcss ^4 · 23:20 1차 반영의 팩 selftest ALL PASS 8/8(T3 화면 246, T4 API 호출 629 = 정규식 629, T5 그리드 컬럼 2606 = 정규식 2606, T8 SAMWON 감시 파일 380개 변경 0) · 실패는 selftest_all.js:75 이름 비교 1건뿐임(이 안 대상 밖, 추가 항목으로 따로 등록) (반영 실패한 20261204230928_SELF 를 고친 안 · 원인 tools/packs/selftest_all.js:75 'if (axis && n
+- 변경: 팩 없음 → tobeFe 축 react19-vite-tailwind 팩. screens(App.tsx Route 의 @/features 컴포넌트), components, apiCalls(@/services/api-client 경유 get, post, put, delete, patch · proc 빈 값), gridColumns(createColumnHelper accessor, display). genGate.check = SAMWON CLAUDE.md 금지사항 1, 2 와 api-client 우회 검사, genGate.scaffold = null(미검증). 23:20 1차 반영 내용과 같게 다시 작성함. 파일 tools/packs/tobe-fe/react19-vite-tailwind/contract.js, tools/packs/tobe-fe/react19-vite-tailwind/pack.json, tools/packs/tobe-fe/react19-vite-tailwind/selftest.js. 대상 밖 변경 4개(다른 작업).
+- 확인(06:36 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 06:36:01~02 반영 전: selftest.js 없음(MODULE_NOT_FOUND), selftest_all '팩 0/0' packs 0 → 06:36:17 node --check contract.js, selftest.js 통과, pack.json JSON 파싱 통과, selftest.js 'ALL PASS 8/8' 종료 코드 0 → 06:36:22 selftest_all 'SOME FAIL 팩 0/1 · 키 빈칸 0팩 · 미검증 계약 1팩', packs 1, run.code 0, unverified '
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 06:36)
+- 사용자(2026-12-05 06:36): 개선안 20261204233642_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:25 tobeBe 필수 genGate · packages/api express ^5, mssql ^11 · 2026-12-04 Grep(SAMWON_PartnerERP/packages/api/src/routes, \b(dbQuery|dbQueryOne|dbExecute)\b, import 줄 제외) = auth.routes.ts 6, cm.routes.ts 2, pr.routes.ts 9, 합계 17 · 직전 안의 6곳은 '\s*\(' 패턴이라 dbQueryOne<any>( 같은 타입 인자 호출 11곳이 빠진 값 · 직전 반영 결과 contract.js check total 17, selftest 17/17 통과 (반영 실패한 20261204230931_SELF 를 고친 안 ·
+- 변경: 팩 없음 → 엔드포인트와 SP 대응 추출, genGate.check = 직접 SQL 호출 위치 목록(dbQuery, dbQueryOne, dbExecute 에 SQL 문자열, 타입 인자 dbQueryOne<T>( 포함, import 줄 제외), scaffold null(미검증). SAMWON 저장소는 읽기만 함. 파일 tools/packs/tobe-be/express-mssql/contract.js, tools/packs/tobe-be/express-mssql/pack.json, tools/packs/tobe-be/express-mssql/selftest.js. 대상 밖 변경 7개(다른 작업).
+- 확인(06:36 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 06:36:01 node --check contract.js, selftest.js 통과(syntax-ok). 반영 전: 팩 폴더 없음(실행 불가, Glob 결과 tools/packs/tobe-be 에 springboot35-mybatis 만 있음) → 반영 뒤: contract.js check total 17(auth 6, cm 2, pr 9 줄 번호 기대값과 일치), selftest '합계 7/7 통과' 종료 코드 0
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 06:34)
+- 사용자(2026-12-05 06:34): 개선안 20261204233833_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:109 같은 DB 면 convert 는 원문 그대로, rules 는 빈 목록. 플랜 94줄 SAMWON TO-BE DB mssql(변환 없음). 23:18:24 반영 시도 결과 팩 자체 시험 6/6 통과, 이름 오류 1건만 남음(selftest_all.js:75, 이름 비교 수정은 20261204233547_SELF 대기 중). 그 안의 contract_v1.json axes[].packs 에 tobeDb mssql 이 들어가야 이름 오류가 사라짐 (반영 실패한 20261204230933_SELF 를 고친 안 · 원인 검증 기대값 오류. tools/packs/selftest_all.js:75 가 팩 이름을 contract_v1.json:26 tobeDb 축 이름 oracle19
+- 변경: tobeDb mssql 팩 없음 → pack.json(name mssql, axis tobeDb, provides dbConvert, project PartnerERP_SAMWON), contract.js(convert 는 원문 반환, rules 는 빈 목록), selftest.js(T1~T6). 파일 tools/packs/tobe-db/mssql/contract.js, tools/packs/tobe-db/mssql/pack.json, tools/packs/tobe-db/mssql/selftest.js.
+- 확인(06:34 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 06:34 측정. node --check contract.js, selftest.js 통과. v1 반영 전 파일 없음(MODULE_NOT_FOUND) → 반영 뒤 '결과 6/6 통과' 종료 코드 0. v2 반영 전 'ALL PASS 팩 1/1' → 반영 뒤 'SOME FAIL 팩 1/2', tobeDb mssql run pass 6 fail 0, covered dbConvert, keyGaps 0, errors 1건(팩 이름 oracle19c 비교)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 06:28)
+- 사용자(2026-12-05 06:28): 개선안 20261204230932_SELF 되돌리기 실행.
+- 복원: tools/packs/dev-mode/sp-first/pack.json(삭제), tools/packs/dev-mode/sp-first/contract.js(삭제), tools/packs/dev-mode/sp-first/rules/sp-first.md(삭제), tools/packs/dev-mode/sp-first/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 06:28)
+- 사용자(2026-12-05 06:28): 개선안 20261204230917_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/pack.json(삭제), tools/packs/asis-lang/powerbuilder/contract.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 06:28)
+- 사용자(2026-12-05 06:28): 개선안 20261204230921_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/parser/factpack.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 06:28)
+- 사용자(2026-12-05 06:28): 개선안 20261204233545_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-fe/react19-vite-tailwind/pack.json(삭제), tools/packs/tobe-fe/react19-vite-tailwind/contract.js(삭제), tools/packs/tobe-fe/react19-vite-tailwind/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 06:28)
+- 사용자(2026-12-05 06:28): 개선안 20261205000542_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/crosscheck_pb.py(삭제), Doc/vm_multi_project/p7/crosscheck.json(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 06:28)
+- 사용자(2026-12-05 06:28): 개선안 20261204233642_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-be/express-mssql/pack.json(삭제), tools/packs/tobe-be/express-mssql/contract.js(삭제), tools/packs/tobe-be/express-mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 06:28)
+- 사용자(2026-12-05 06:28): 개선안 20261204233833_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-db/mssql/pack.json(삭제), tools/packs/tobe-db/mssql/contract.js(삭제), tools/packs/tobe-db/mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 06:24)
+- 사용자(2026-12-05 06:24): 개선안 20261204230932_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 플랜 95줄 'SP 우선, 인라인 SQL 금지' · 7절 564줄 SP 반환 컬럼 대소문자 검사 · SAMWON docs/samwon_erp_sp.sql 있음
+- 변경: 팩 없음 → scope, allowedTargets, 룰 문서, SP 원문 파일 기준 반환 컬럼과 FE 필드 대소문자 정적 검사. DB 조회 검사는 미검증. 파일 tools/packs/dev-mode/sp-first/contract.js, tools/packs/dev-mode/sp-first/pack.json, tools/packs/dev-mode/sp-first/rules/sp-first.md, tools/packs/dev-mode/sp-first/selftest.js. 대상 밖 변경 3개(다른 작업).
+- 확인(06:24 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 06:23:45 node --check contract.js, selftest.js 통과 · pack.json JSON 해석 OK · node tools/packs/dev-mode/sp-first/selftest.js 반영 전 없음 → 반영 뒤 'PASS T1 pack.json' ~ 'PASS T8 쓰기 없음', '결과 8/8 통과', 'ALL PASS'. T7 SAMWON 원본: 화면 244 · ok 49 · 대소문자 다름 14화면 43칸 · SP 에 없는 칸 83화면 · 미검증 98화면 · SP 정의 359개
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 06:20)
+- 사용자(2026-12-05 06:20): 개선안 20261204230917_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:30~45 asisParser parse, crosscheck · 플랜 89줄 지원 판 5~2025, 확장자 9종
+- 변경: 팩 없음 → provides asisParser, 지원 판 5~2025, 확장자 srd·srw·sru·srf·srs·srm·srp·srj·sra, asisLive 없음(미검증), skills recommended 없음 표시. 파일 tools/packs/asis-lang/powerbuilder/contract.js, tools/packs/asis-lang/powerbuilder/pack.json. 대상 밖 변경 1개(다른 작업).
+- 확인(06:20 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 06:18:44 반영 전: selftest_all --only powerbuilder --no-run → packs 0. 06:19:40 반영 뒤: node --check contract.js 통과 · node contract.js → PASS 11, 'ALL PASS'(지원 판 5~2025, 확장자 9종, asisLive null, skills recommended 없음, members 7건 존재) · selftest_all --only powerbuilder --no-run → keyGaps [] '키 빈칸 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 06:18)
+- 사용자(2026-12-05 06:18): 개선안 20261204230921_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = samwon_tool_review.md:143 run.js 는 상속, DW 역할, 표준버튼 판정 함수만 옮김 · pb_gap.md:76~81 조상 창 동작 펼침
+- 변경: 없음 → 조상 따라 유효 컨트롤, 이벤트 펼침, DW 역할 판정, 잘린 파일(32,770바이트) 미해결 표시, 화면 폴더별 factpack_v1 kinds + 확장 열 CSV. 파일 tools/packs/asis-lang/powerbuilder/parser/factpack.js. 대상 밖 변경 12개(다른 작업).
+- 확인(06:18 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 06:17 node --check factpack.js 통과 · node factpack.js --selftest → 'factpack.js selftest 21/21 PASS, FAIL 0'(합성 15 + 표본 G1~G6: w_common_r12.srw:157 ue_retrieve, w_cm_master_070.srw:136 call super before, :90 p_retrieve 상속, :133 dataobject, :165 호스트 변수 ls_max_time out) · v1 반영 전 MODULE_NOT_
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 06:17)
+- 사용자(2026-12-05 06:17): 개선안 20261204233545_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:23 tobeFe required tobeFacts, genGate · SAMWON packages/web package.json react ^19, vite ^6, tailwindcss ^4 · 23:20 1차 반영의 팩 selftest ALL PASS 8/8(T3 화면 246, T4 API 호출 629 = 정규식 629, T5 그리드 컬럼 2606 = 정규식 2606, T8 SAMWON 감시 파일 380개 변경 0) · 실패는 selftest_all.js:75 이름 비교 1건뿐임(이 안 대상 밖, 추가 항목으로 따로 등록) (반영 실패한 20261204230928_SELF 를 고친 안 · 원인 tools/packs/selftest_all.js:75 'if (axis && n
+- 변경: 팩 없음 → tobeFe 축 react19-vite-tailwind 팩. screens(App.tsx Route 의 @/features 컴포넌트), components, apiCalls(@/services/api-client 경유 get, post, put, delete, patch · proc 빈 값), gridColumns(createColumnHelper accessor, display). genGate.check = SAMWON CLAUDE.md 금지사항 1, 2 와 api-client 우회 검사, genGate.scaffold = null(미검증). 23:20 1차 반영 내용과 같게 다시 작성함. 파일 tools/packs/tobe-fe/react19-vite-tailwind/contract.js, tools/packs/tobe-fe/react19-vite-tailwind/pack.json, tools/packs/tobe-fe/react19-vite-tailwind/selftest.js. 대상 밖 변경 4개(다른 작업).
+- 확인(06:17 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 2026-12-05 06:14:17: selftest_all --only react19-vite-tailwind = 'SOME FAIL 팩 0/0', packs 0. selftest.js = 파일 없음(MODULE_NOT_FOUND). 06:16:31 node --check contract.js, selftest.js 통과. selftest.js = ALL PASS 8/8(화면 246, API 629, 그리드 컬럼 2606, 감시 400개 변경 0). 06:16:51 selftest_all --only react19-vit
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 06:15)
+- 사용자(2026-12-05 06:15): 개선안 20261205000542_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 요청 '파서 교차검증' · 원천 3,865파일(pb_gap.md:22). 20261204230924_SELF 반영 결과 두 해석기 차이 1,977행이 원인 23종으로 분류됨. 해석기 수정은 별도 추가 항목 11건이 맡음 (반영 실패한 20261204230924_SELF 를 고친 안 · 원인 검증 기대값 '대상 3,864파일, 차이 0'(repair_20261204230924_SELF.json:11)은 대상 밖 해석기 파일 parser/pbscript.js, parser/srd.js, parser/sql.js, parser_py/pb_parse.py 를 고쳐야 나오는 값임. 반영 결과(2026-12-04 23:58:58~23:59:33) 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행. 차
+- 변경: 없음 → 파일 1개를 구현 A(pbscript.parseFile, srd.parseSrdFile, sql.extractTables)와 구현 B(pb_parse.parse_file)로 각각 해석함. 결과를 파일, 종류, 행 단위로 비교해 차이 행 목록과 원인 분류를 crosscheck.json 에 냄. 맞춤 규칙은 표기 차이만 맞추고 사실 행을 빼지 않음. 해석기 파일은 읽기만 함. 파일 없음. 대상 밖 변경 4개(다른 작업).
+- 확인(06:15 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 06:14:24 반영 전: crosscheck_pb.py 없음(Errno 2), p7 폴더 비어 있음 → 반영 뒤: cmp_ok(%TEMP%/crosscheck_pb_recovered.py md5 ad403acc6e915c6493a0a6d72e9a43d5 와 일치), ast compile_ok. v1 06:14:42 26/26 ALL PASS. v2 06:14:48~06:15:24 대상 3864파일, zip 1 제외, 차이 1977행, 차이 파일 526/3864, 원인 미분류 0행, crosscheck.json 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 06:13)
+- 사용자(2026-12-05 06:13): 개선안 20261204233642_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:25 tobeBe 필수 genGate · packages/api express ^5, mssql ^11 · 2026-12-04 Grep(SAMWON_PartnerERP/packages/api/src/routes, \b(dbQuery|dbQueryOne|dbExecute)\b, import 줄 제외) = auth.routes.ts 6, cm.routes.ts 2, pr.routes.ts 9, 합계 17 · 직전 안의 6곳은 '\s*\(' 패턴이라 dbQueryOne<any>( 같은 타입 인자 호출 11곳이 빠진 값 · 직전 반영 결과 contract.js check total 17, selftest 17/17 통과 (반영 실패한 20261204230931_SELF 를 고친 안 ·
+- 변경: 팩 없음 → 엔드포인트와 SP 대응 추출, genGate.check = 직접 SQL 호출 위치 목록(dbQuery, dbQueryOne, dbExecute 에 SQL 문자열, 타입 인자 dbQueryOne<T>( 포함, import 줄 제외), scaffold null(미검증). SAMWON 저장소는 읽기만 함. 파일 tools/packs/tobe-be/express-mssql/contract.js, tools/packs/tobe-be/express-mssql/pack.json, tools/packs/tobe-be/express-mssql/selftest.js. 대상 밖 변경 4개(다른 작업).
+- 확인(06:13 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 06:13:08 node --check contract.js, selftest.js 오류 0. v1 반영 전 팩 없음(실행 불가) → 반영 뒤 total 17(auth 6, cm 2, pr 9). v2 반영 전 파일 없음 → 반영 뒤 check 17 / 원문 17, 6/6 통과
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 06:13)
+- 사용자(2026-12-05 06:13): 개선안 20261204233833_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:109 같은 DB 면 convert 는 원문 그대로, rules 는 빈 목록. 플랜 94줄 SAMWON TO-BE DB mssql(변환 없음). 23:18:24 반영 시도 결과 팩 자체 시험 6/6 통과, 이름 오류 1건만 남음(selftest_all.js:75, 이름 비교 수정은 20261204233547_SELF 대기 중). 그 안의 contract_v1.json axes[].packs 에 tobeDb mssql 이 들어가야 이름 오류가 사라짐 (반영 실패한 20261204230933_SELF 를 고친 안 · 원인 검증 기대값 오류. tools/packs/selftest_all.js:75 가 팩 이름을 contract_v1.json:26 tobeDb 축 이름 oracle19
+- 변경: tobeDb mssql 팩 없음 → pack.json(name mssql, axis tobeDb, provides dbConvert, project PartnerERP_SAMWON), contract.js(convert 는 원문 반환, rules 는 빈 목록), selftest.js(T1~T6). 파일 tools/packs/tobe-db/mssql/contract.js, tools/packs/tobe-db/mssql/pack.json, tools/packs/tobe-db/mssql/selftest.js. 대상 밖 변경 3개(다른 작업).
+- 확인(06:13 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 06:12:16 반영 전 selftest_all --only mssql: 'ALL PASS 팩 1/1'(asisDb mssql) → 06:12:55 반영 뒤: tobeDb mssql 행 run pass 6 fail 0, covered dbConvert, keyGaps [], errors 이름 비교 1건만, 'SOME FAIL 팩 1/2'. selftest.js 단독: 파일 없음 → '결과 6/6 통과' 종료 0
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 06:06)
+- 사용자(2026-12-05 06:06): 개선안 20261204230932_SELF 되돌리기 실행.
+- 복원: tools/packs/dev-mode/sp-first/pack.json(삭제), tools/packs/dev-mode/sp-first/contract.js(삭제), tools/packs/dev-mode/sp-first/rules/sp-first.md(삭제), tools/packs/dev-mode/sp-first/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 06:06)
+- 사용자(2026-12-05 06:06): 개선안 20261204230917_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/pack.json(삭제), tools/packs/asis-lang/powerbuilder/contract.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 06:06)
+- 사용자(2026-12-05 06:06): 개선안 20261204230921_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/parser/factpack.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 06:06)
+- 사용자(2026-12-05 06:06): 개선안 20261205000542_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/crosscheck_pb.py(삭제), Doc/vm_multi_project/p7/crosscheck.json(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 06:06)
+- 사용자(2026-12-05 06:06): 개선안 20261204233545_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-fe/react19-vite-tailwind/pack.json(삭제), tools/packs/tobe-fe/react19-vite-tailwind/contract.js(삭제), tools/packs/tobe-fe/react19-vite-tailwind/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 06:06)
+- 사용자(2026-12-05 06:06): 개선안 20261204233642_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-be/express-mssql/pack.json(삭제), tools/packs/tobe-be/express-mssql/contract.js(삭제), tools/packs/tobe-be/express-mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 06:06)
+- 사용자(2026-12-05 06:06): 개선안 20261204233833_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-db/mssql/pack.json(삭제), tools/packs/tobe-db/mssql/contract.js(삭제), tools/packs/tobe-db/mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 06:03)
+- 사용자(2026-12-05 06:03): 개선안 20261204230932_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 플랜 95줄 'SP 우선, 인라인 SQL 금지' · 7절 564줄 SP 반환 컬럼 대소문자 검사 · SAMWON docs/samwon_erp_sp.sql 있음
+- 변경: 팩 없음 → scope, allowedTargets, 룰 문서, SP 원문 파일 기준 반환 컬럼과 FE 필드 대소문자 정적 검사. DB 조회 검사는 미검증. 파일 tools/packs/dev-mode/sp-first/contract.js, tools/packs/dev-mode/sp-first/pack.json, tools/packs/dev-mode/sp-first/rules/sp-first.md, tools/packs/dev-mode/sp-first/selftest.js. 대상 밖 변경 7개(다른 작업).
+- 확인(06:03 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 06:0x node tools/packs/dev-mode/sp-first/selftest.js: 반영 전 'Cannot find module ...sp-first\selftest.js' → 반영 뒤 PASS T1~T8, '결과 8/8 통과', 'ALL PASS'. T8 실제 원문 'SAMWON 파일 8/8개 · 정의 520개 · SP 359개(중복 이름 160) · 줄 계산 차이 0건 · 컬럼 확정 120 · 미해결 있음 81(SELECT * 79) · 동적 SQL 1 · SP_WEB_HR_DEPT_LIST 7컬
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 06:02)
+- 사용자(2026-12-05 06:02): 개선안 20261204230917_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:30~45 asisParser parse, crosscheck · 플랜 89줄 지원 판 5~2025, 확장자 9종
+- 변경: 팩 없음 → provides asisParser, 지원 판 5~2025, 확장자 srd·srw·sru·srf·srs·srm·srp·srj·sra, asisLive 없음(미검증), skills recommended 없음 표시. 파일 tools/packs/asis-lang/powerbuilder/contract.js, tools/packs/asis-lang/powerbuilder/pack.json. 대상 밖 변경 4개(다른 작업).
+- 확인(06:02 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 06:01:01 반영 전: selftest_all --only powerbuilder --no-run → 'SOME FAIL 팩 0/0 · 키 빈칸 0팩' packs 0(팩 없음). 2026-12-05 06:02:21 반영 뒤: node --check contract.js → SYNTAX_OK, node contract.js → 'powerbuilder contract.js selftest 8/8', selftest_all --only powerbuilder --no-run → 'SOME FAIL 팩 0/1 · 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 06:00)
+- 사용자(2026-12-05 06:00): 개선안 20261204230921_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = samwon_tool_review.md:143 run.js 는 상속, DW 역할, 표준버튼 판정 함수만 옮김 · pb_gap.md:76~81 조상 창 동작 펼침
+- 변경: 없음 → 조상 따라 유효 컨트롤, 이벤트 펼침, DW 역할 판정, 잘린 파일(32,770바이트) 미해결 표시, 화면 폴더별 factpack_v1 kinds + 확장 열 CSV. 파일 tools/packs/asis-lang/powerbuilder/parser/factpack.js. 대상 밖 변경 15개(다른 작업).
+- 확인(06:00 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 05:59:57 node --check factpack.js → CHECK_OK. node factpack.js --selftest → 'factpack.js selftest 14/14'. node factpack.js --screen w_cm_master_070 → counts files 25, members 195, controls 23, events 185, endpoints 11, dw_links 7, dw_objects 7, dw_columns 56, dw_expressions 48. errors [].
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 05:59)
+- 사용자(2026-12-05 05:59): 개선안 20261205000542_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 요청 '파서 교차검증' · 원천 3,865파일(pb_gap.md:22). 20261204230924_SELF 반영 결과 두 해석기 차이 1,977행이 원인 23종으로 분류됨. 해석기 수정은 별도 추가 항목 11건이 맡음 (반영 실패한 20261204230924_SELF 를 고친 안 · 원인 검증 기대값 '대상 3,864파일, 차이 0'(repair_20261204230924_SELF.json:11)은 대상 밖 해석기 파일 parser/pbscript.js, parser/srd.js, parser/sql.js, parser_py/pb_parse.py 를 고쳐야 나오는 값임. 반영 결과(2026-12-04 23:58:58~23:59:33) 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행. 차
+- 변경: 없음 → 파일 1개를 구현 A(pbscript.parseFile, srd.parseSrdFile, sql.extractTables)와 구현 B(pb_parse.parse_file)로 각각 해석함. 결과를 파일, 종류, 행 단위로 비교해 차이 행 목록과 원인 분류를 crosscheck.json 에 냄. 맞춤 규칙은 표기 차이만 맞추고 사실 행을 빼지 않음. 해석기 파일은 읽기만 함. 파일 없음. 대상 밖 변경 9개(다른 작업).
+- 확인(05:59 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 05:58:25 반영 전: crosscheck_pb.py 없음(Errno 2), crosscheck.json 없음 → 반영 뒤: cmp_ok, compile_ok. v1 05:58:38 26/26 ALL PASS. v2 05:58:45~05:59:21(36.4초) 대상 3864파일, 제외 zip 1, 차이 1977행, 차이 파일 526/3864, 원인 미분류 0행, crosscheck.json JSON 읽힘
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 05:57)
+- 사용자(2026-12-05 05:57): 개선안 20261204233545_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:23 tobeFe required tobeFacts, genGate · SAMWON packages/web package.json react ^19, vite ^6, tailwindcss ^4 · 23:20 1차 반영의 팩 selftest ALL PASS 8/8(T3 화면 246, T4 API 호출 629 = 정규식 629, T5 그리드 컬럼 2606 = 정규식 2606, T8 SAMWON 감시 파일 380개 변경 0) · 실패는 selftest_all.js:75 이름 비교 1건뿐임(이 안 대상 밖, 추가 항목으로 따로 등록) (반영 실패한 20261204230928_SELF 를 고친 안 · 원인 tools/packs/selftest_all.js:75 'if (axis && n
+- 변경: 팩 없음 → tobeFe 축 react19-vite-tailwind 팩. screens(App.tsx Route 의 @/features 컴포넌트), components, apiCalls(@/services/api-client 경유 get, post, put, delete, patch · proc 빈 값), gridColumns(createColumnHelper accessor, display). genGate.check = SAMWON CLAUDE.md 금지사항 1, 2 와 api-client 우회 검사, genGate.scaffold = null(미검증). 23:20 1차 반영 내용과 같게 다시 작성함. 파일 tools/packs/tobe-fe/react19-vite-tailwind/contract.js, tools/packs/tobe-fe/react19-vite-tailwind/pack.json, tools/packs/tobe-fe/react19-vite-tailwind/selftest.js. 대상 밖 변경 2개(다른 작업).
+- 확인(05:57 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 05:55:58 반영 전: selftest.js 없음, selftest_all --only react19-vite-tailwind = 'SOME FAIL 팩 0/0', packs 0. 05:56:56 node --check contract.js, selftest.js 통과, pack.json JSON 읽기 통과. 05:56 selftest.js = 'ALL PASS 8/8'(종료 코드 0). 05:56:59 selftest_all --only react19-vite-tailwind = 'SOME FAIL 팩 0/
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 05:56)
+- 사용자(2026-12-05 05:56): 개선안 20261204233642_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:25 tobeBe 필수 genGate · packages/api express ^5, mssql ^11 · 2026-12-04 Grep(SAMWON_PartnerERP/packages/api/src/routes, \b(dbQuery|dbQueryOne|dbExecute)\b, import 줄 제외) = auth.routes.ts 6, cm.routes.ts 2, pr.routes.ts 9, 합계 17 · 직전 안의 6곳은 '\s*\(' 패턴이라 dbQueryOne<any>( 같은 타입 인자 호출 11곳이 빠진 값 · 직전 반영 결과 contract.js check total 17, selftest 17/17 통과 (반영 실패한 20261204230931_SELF 를 고친 안 ·
+- 변경: 팩 없음 → 엔드포인트와 SP 대응 추출, genGate.check = 직접 SQL 호출 위치 목록(dbQuery, dbQueryOne, dbExecute 에 SQL 문자열, 타입 인자 dbQueryOne<T>( 포함, import 줄 제외), scaffold null(미검증). SAMWON 저장소는 읽기만 함. 파일 tools/packs/tobe-be/express-mssql/contract.js, tools/packs/tobe-be/express-mssql/pack.json, tools/packs/tobe-be/express-mssql/selftest.js. 대상 밖 변경 4개(다른 작업).
+- 확인(05:56 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 05:56 실행. node --check contract.js, selftest.js 통과. pack.json JSON 읽기 통과. v1 contract.js check → total 17, byFile auth 6, cm 2, pr 9(기대 줄 번호와 일치). v2 selftest.js → '합계 7/7 통과', 'check 17 / 원문 17'. 반영 전 → 반영 뒤: 팩 없음(실행 불가) → total 17, 7/7 통과
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 05:55)
+- 사용자(2026-12-05 05:55): 개선안 20261204233833_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:109 같은 DB 면 convert 는 원문 그대로, rules 는 빈 목록. 플랜 94줄 SAMWON TO-BE DB mssql(변환 없음). 23:18:24 반영 시도 결과 팩 자체 시험 6/6 통과, 이름 오류 1건만 남음(selftest_all.js:75, 이름 비교 수정은 20261204233547_SELF 대기 중). 그 안의 contract_v1.json axes[].packs 에 tobeDb mssql 이 들어가야 이름 오류가 사라짐 (반영 실패한 20261204230933_SELF 를 고친 안 · 원인 검증 기대값 오류. tools/packs/selftest_all.js:75 가 팩 이름을 contract_v1.json:26 tobeDb 축 이름 oracle19
+- 변경: tobeDb mssql 팩 없음 → pack.json(name mssql, axis tobeDb, provides dbConvert, project PartnerERP_SAMWON), contract.js(convert 는 원문 반환, rules 는 빈 목록), selftest.js(T1~T6). 파일 tools/packs/tobe-db/mssql/contract.js, tools/packs/tobe-db/mssql/pack.json, tools/packs/tobe-db/mssql/selftest.js. 대상 밖 변경 1개(다른 작업).
+- 확인(05:55 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 05:54:33 selftest_all --only mssql: 'ALL PASS 팩 1/1'(asisDb mssql ok), tobe-db/mssql 폴더 없음 → 반영 뒤 05:54:57: selftest.js '결과 6/6 통과' 종료 0, selftest_all 'SOME FAIL 팩 1/2', tobeDb mssql 오류 이름 비교 1건만, asisDb mssql ok. node --check contract.js 출력 없음(통과)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 05:49)
+- 사용자(2026-12-05 05:49): 개선안 20261204230917_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/pack.json(삭제), tools/packs/asis-lang/powerbuilder/contract.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 05:49)
+- 사용자(2026-12-05 05:49): 개선안 20261204230932_SELF 되돌리기 실행.
+- 복원: tools/packs/dev-mode/sp-first/pack.json(삭제), tools/packs/dev-mode/sp-first/contract.js(삭제), tools/packs/dev-mode/sp-first/rules/sp-first.md(삭제), tools/packs/dev-mode/sp-first/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 05:49)
+- 사용자(2026-12-05 05:49): 개선안 20261205000542_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/crosscheck_pb.py(삭제), Doc/vm_multi_project/p7/crosscheck.json(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 05:49)
+- 사용자(2026-12-05 05:49): 개선안 20261204230921_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/parser/factpack.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 05:49)
+- 사용자(2026-12-05 05:49): 개선안 20261204233545_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-fe/react19-vite-tailwind/pack.json(삭제), tools/packs/tobe-fe/react19-vite-tailwind/contract.js(삭제), tools/packs/tobe-fe/react19-vite-tailwind/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 05:49)
+- 사용자(2026-12-05 05:49): 개선안 20261204233642_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-be/express-mssql/pack.json(삭제), tools/packs/tobe-be/express-mssql/contract.js(삭제), tools/packs/tobe-be/express-mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 05:49)
+- 사용자(2026-12-05 05:49): 개선안 20261204233833_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-db/mssql/pack.json(삭제), tools/packs/tobe-db/mssql/contract.js(삭제), tools/packs/tobe-db/mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 05:45)
+- 사용자(2026-12-05 05:45): 개선안 20261204230917_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:30~45 asisParser parse, crosscheck · 플랜 89줄 지원 판 5~2025, 확장자 9종
+- 변경: 팩 없음 → provides asisParser, 지원 판 5~2025, 확장자 srd·srw·sru·srf·srs·srm·srp·srj·sra, asisLive 없음(미검증), skills recommended 없음 표시. 파일 tools/packs/asis-lang/powerbuilder/contract.js, tools/packs/asis-lang/powerbuilder/pack.json. 대상 밖 변경 1개(다른 작업).
+- 확인(05:45 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 05:43:49 반영 전 selftest_all --only powerbuilder --no-run: packs 0 → 05:45:27 반영 뒤: packs 1, 키 빈칸 0팩, covered asisParser. node --check contract.js 통과. node contract.js 자기 시험 'RESULT powerbuilder contract 14/14' (PASS 14, FAIL 0)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 05:43)
+- 사용자(2026-12-05 05:43): 개선안 20261204230932_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 플랜 95줄 'SP 우선, 인라인 SQL 금지' · 7절 564줄 SP 반환 컬럼 대소문자 검사 · SAMWON docs/samwon_erp_sp.sql 있음
+- 변경: 팩 없음 → scope, allowedTargets, 룰 문서, SP 원문 파일 기준 반환 컬럼과 FE 필드 대소문자 정적 검사. DB 조회 검사는 미검증. 파일 tools/packs/dev-mode/sp-first/contract.js, tools/packs/dev-mode/sp-first/pack.json, tools/packs/dev-mode/sp-first/rules/sp-first.md, tools/packs/dev-mode/sp-first/selftest.js. 대상 밖 변경 4개(다른 작업).
+- 확인(05:43 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 05:42 node --check contract.js, selftest.js 출력 없음(통과). node tools/packs/dev-mode/sp-first/selftest.js: 반영 전 없음 → 반영 뒤 ALL PASS 8/8. 'PASS T5 spColumns 합성 | SP 10개 · 기대 10개 · 다름 0건', 'PASS T7 SAMWON 실원문 | SQL 파일 8개 · 정의 해석 520 / 줄 검색 520 · SP 이름 359개, 해석만 0, 줄 검색만 0 · 상태 {ok:120, unverifie
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 05:43)
+- 사용자(2026-12-05 05:43): 개선안 20261205000542_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 요청 '파서 교차검증' · 원천 3,865파일(pb_gap.md:22). 20261204230924_SELF 반영 결과 두 해석기 차이 1,977행이 원인 23종으로 분류됨. 해석기 수정은 별도 추가 항목 11건이 맡음 (반영 실패한 20261204230924_SELF 를 고친 안 · 원인 검증 기대값 '대상 3,864파일, 차이 0'(repair_20261204230924_SELF.json:11)은 대상 밖 해석기 파일 parser/pbscript.js, parser/srd.js, parser/sql.js, parser_py/pb_parse.py 를 고쳐야 나오는 값임. 반영 결과(2026-12-04 23:58:58~23:59:33) 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행. 차
+- 변경: 없음 → 파일 1개를 구현 A(pbscript.parseFile, srd.parseSrdFile, sql.extractTables)와 구현 B(pb_parse.parse_file)로 각각 해석함. 결과를 파일, 종류, 행 단위로 비교해 차이 행 목록과 원인 분류를 crosscheck.json 에 냄. 맞춤 규칙은 표기 차이만 맞추고 사실 행을 빼지 않음. 해석기 파일은 읽기만 함. 파일 없음. 대상 밖 변경 8개(다른 작업).
+- 확인(05:43 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전(2026-12-05 05:41:37): crosscheck_pb.py 없음(Errno 2), p7 폴더 비어 있음 → 반영 뒤: cmp 원본 일치(cmp_ok), ast 구문 검사 compile_ok, 05:41:50 --selftest 26/26 ALL PASS, 05:41:55~05:42:42 전체 실행 대상 3,864파일(zip 1 제외), 차이 1,977행, 차이 파일 526/3,864, 원인 23종(C02 728, C42 483, C10a 186 등), unclassified_rows 0, crosscheck.js
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 05:38)
+- 사용자(2026-12-05 05:38): 개선안 20261204230921_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = samwon_tool_review.md:143 run.js 는 상속, DW 역할, 표준버튼 판정 함수만 옮김 · pb_gap.md:76~81 조상 창 동작 펼침
+- 변경: 없음 → 조상 따라 유효 컨트롤, 이벤트 펼침, DW 역할 판정, 잘린 파일(32,770바이트) 미해결 표시, 화면 폴더별 factpack_v1 kinds + 확장 열 CSV. 파일 tools/packs/asis-lang/powerbuilder/parser/factpack.js. 대상 밖 변경 11개(다른 작업).
+- 확인(05:38 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: node --check factpack.js → CHECK_OK. node factpack.js --selftest → 16/16 PASS(조상 이벤트 펼침, call super before/after/override, 컨트롤 클래스 조상 핸들러, 유효 컨트롤, 표준버튼, dataobject 정적/실행 중, 임베디드 SQL 호스트 변수 방향, retrieve 끝점, 32,770바이트 잘린 파일 표시, 화면 없음 미해결, CSV 따옴표). 2026-12-05 05:38:12 node factpack.js --screen w_cm_ma
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 05:36)
+- 사용자(2026-12-05 05:36): 개선안 20261204233545_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:23 tobeFe required tobeFacts, genGate · SAMWON packages/web package.json react ^19, vite ^6, tailwindcss ^4 · 23:20 1차 반영의 팩 selftest ALL PASS 8/8(T3 화면 246, T4 API 호출 629 = 정규식 629, T5 그리드 컬럼 2606 = 정규식 2606, T8 SAMWON 감시 파일 380개 변경 0) · 실패는 selftest_all.js:75 이름 비교 1건뿐임(이 안 대상 밖, 추가 항목으로 따로 등록) (반영 실패한 20261204230928_SELF 를 고친 안 · 원인 tools/packs/selftest_all.js:75 'if (axis && n
+- 변경: 팩 없음 → tobeFe 축 react19-vite-tailwind 팩. screens(App.tsx Route 의 @/features 컴포넌트), components, apiCalls(@/services/api-client 경유 get, post, put, delete, patch · proc 빈 값), gridColumns(createColumnHelper accessor, display). genGate.check = SAMWON CLAUDE.md 금지사항 1, 2 와 api-client 우회 검사, genGate.scaffold = null(미검증). 23:20 1차 반영 내용과 같게 다시 작성함. 파일 tools/packs/tobe-fe/react19-vite-tailwind/contract.js, tools/packs/tobe-fe/react19-vite-tailwind/pack.json, tools/packs/tobe-fe/react19-vite-tailwind/selftest.js. 대상 밖 변경 2개(다른 작업).
+- 확인(05:36 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전: 팩 폴더 없음(Glob), selftest_all 팩 0/0, packs 0(23:19:48 기록값, 이번 세션 미측정) → 반영 뒤: node --check contract.js, selftest.js 통과 · 2026-12-05 05:35:52 selftest.js ALL PASS 8/8(화면 246, API 629 = 629, 그리드 컬럼 2606 = 2606, 감시 파일 380개 변경 0) · 05:36:04 selftest_all --only react19-vite-tailwind = 'SOME FAIL 팩 0/
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 05:33)
+- 사용자(2026-12-05 05:33): 개선안 20261204233642_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:25 tobeBe 필수 genGate · packages/api express ^5, mssql ^11 · 2026-12-04 Grep(SAMWON_PartnerERP/packages/api/src/routes, \b(dbQuery|dbQueryOne|dbExecute)\b, import 줄 제외) = auth.routes.ts 6, cm.routes.ts 2, pr.routes.ts 9, 합계 17 · 직전 안의 6곳은 '\s*\(' 패턴이라 dbQueryOne<any>( 같은 타입 인자 호출 11곳이 빠진 값 · 직전 반영 결과 contract.js check total 17, selftest 17/17 통과 (반영 실패한 20261204230931_SELF 를 고친 안 ·
+- 변경: 팩 없음 → 엔드포인트와 SP 대응 추출, genGate.check = 직접 SQL 호출 위치 목록(dbQuery, dbQueryOne, dbExecute 에 SQL 문자열, 타입 인자 dbQueryOne<T>( 포함, import 줄 제외), scaffold null(미검증). SAMWON 저장소는 읽기만 함. 파일 tools/packs/tobe-be/express-mssql/contract.js, tools/packs/tobe-be/express-mssql/pack.json, tools/packs/tobe-be/express-mssql/selftest.js. 대상 밖 변경 5개(다른 작업).
+- 확인(05:33 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 05:33:13 node --check contract.js, selftest.js → SYNTAX_OK. v1: 반영 전 팩 없음(실행 불가) → 반영 뒤 total 17(auth 6, cm 2, pr 9, 줄 번호 기대와 같음). v2: 반영 전 파일 없음 → 반영 뒤 '합계 8/8 통과', check 17 / 원문 17
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 05:32)
+- 사용자(2026-12-05 05:32): 개선안 20261204233833_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:109 같은 DB 면 convert 는 원문 그대로, rules 는 빈 목록. 플랜 94줄 SAMWON TO-BE DB mssql(변환 없음). 23:18:24 반영 시도 결과 팩 자체 시험 6/6 통과, 이름 오류 1건만 남음(selftest_all.js:75, 이름 비교 수정은 20261204233547_SELF 대기 중). 그 안의 contract_v1.json axes[].packs 에 tobeDb mssql 이 들어가야 이름 오류가 사라짐 (반영 실패한 20261204230933_SELF 를 고친 안 · 원인 검증 기대값 오류. tools/packs/selftest_all.js:75 가 팩 이름을 contract_v1.json:26 tobeDb 축 이름 oracle19
+- 변경: tobeDb mssql 팩 없음 → pack.json(name mssql, axis tobeDb, provides dbConvert, project PartnerERP_SAMWON), contract.js(convert 는 원문 반환, rules 는 빈 목록), selftest.js(T1~T6). 파일 tools/packs/tobe-db/mssql/contract.js, tools/packs/tobe-db/mssql/pack.json, tools/packs/tobe-db/mssql/selftest.js. 대상 밖 변경 3개(다른 작업).
+- 확인(05:32 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 05:31:47 selftest_all --only mssql = 팩 1개(asisDb mssql ok, ALL PASS 1/1), tobe-db/mssql 빈 폴더 → 반영 뒤 05:32:35 node --check contract.js, selftest.js SYNTAX_OK · 05:32:36 selftest.js '결과 6/6 통과' 종료 0 · 05:32:37 selftest_all --only mssql 팩 2개, tobeDb mssql run pass 6 fail 0, covered ['dbConvert'], 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 05:26)
+- 사용자(2026-12-05 05:26): 개선안 20261204230932_SELF 되돌리기 실행.
+- 복원: tools/packs/dev-mode/sp-first/pack.json(삭제), tools/packs/dev-mode/sp-first/contract.js(삭제), tools/packs/dev-mode/sp-first/rules/sp-first.md(삭제), tools/packs/dev-mode/sp-first/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 05:26)
+- 사용자(2026-12-05 05:26): 개선안 20261204230917_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/pack.json(삭제), tools/packs/asis-lang/powerbuilder/contract.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 05:26)
+- 사용자(2026-12-05 05:26): 개선안 20261205000542_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/crosscheck_pb.py(삭제), Doc/vm_multi_project/p7/crosscheck.json(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 05:26)
+- 사용자(2026-12-05 05:26): 개선안 20261204230921_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/parser/factpack.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 05:26)
+- 사용자(2026-12-05 05:26): 개선안 20261204233545_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-fe/react19-vite-tailwind/pack.json(삭제), tools/packs/tobe-fe/react19-vite-tailwind/contract.js(삭제), tools/packs/tobe-fe/react19-vite-tailwind/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 05:26)
+- 사용자(2026-12-05 05:26): 개선안 20261204233642_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-be/express-mssql/pack.json(삭제), tools/packs/tobe-be/express-mssql/contract.js(삭제), tools/packs/tobe-be/express-mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 05:26)
+- 사용자(2026-12-05 05:26): 개선안 20261204233833_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-db/mssql/pack.json(삭제), tools/packs/tobe-db/mssql/contract.js(삭제), tools/packs/tobe-db/mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 05:23)
+- 사용자(2026-12-05 05:23): 개선안 20261204230932_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 플랜 95줄 'SP 우선, 인라인 SQL 금지' · 7절 564줄 SP 반환 컬럼 대소문자 검사 · SAMWON docs/samwon_erp_sp.sql 있음
+- 변경: 팩 없음 → scope, allowedTargets, 룰 문서, SP 원문 파일 기준 반환 컬럼과 FE 필드 대소문자 정적 검사. DB 조회 검사는 미검증. 파일 tools/packs/dev-mode/sp-first/contract.js, tools/packs/dev-mode/sp-first/pack.json, tools/packs/dev-mode/sp-first/rules/sp-first.md, tools/packs/dev-mode/sp-first/selftest.js. 대상 밖 변경 5개(다른 작업).
+- 확인(05:23 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 05:22 전 실행. node --check contract.js, selftest.js 출력 없음(통과). node tools/packs/dev-mode/sp-first/selftest.js: 반영 전 파일 없음 → 반영 뒤 'PASS T8 SAMWON SP 원문 | 파일 8개 · SP 359개(정의 줄 520줄, 줄 검색 이름 359개) · 해석만 0개, 줄 검색만 0개 · 컬럼 확정 121개, unresolved 238개 · CODE_DETAIL_LIST code,name,sortOrder,extra1,ex
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 05:21)
+- 사용자(2026-12-05 05:21): 개선안 20261204230917_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:30~45 asisParser parse, crosscheck · 플랜 89줄 지원 판 5~2025, 확장자 9종
+- 변경: 팩 없음 → provides asisParser, 지원 판 5~2025, 확장자 srd·srw·sru·srf·srs·srm·srp·srj·sra, asisLive 없음(미검증), skills recommended 없음 표시. 파일 tools/packs/asis-lang/powerbuilder/contract.js, tools/packs/asis-lang/powerbuilder/pack.json. 대상 밖 변경 3개(다른 작업).
+- 확인(05:21 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 05:20:05 반영 전: node tools/packs/selftest_all.js --only powerbuilder --no-run → 'SOME FAIL 팩 0/0 · 키 빈칸 0팩 · 미검증 계약 0팩'(packs 0). 2026-12-05 05:21:03 반영 뒤: 같은 명령 → 'SOME FAIL 팩 0/1 · 키 빈칸 0팩 · 미검증 계약 0팩', PACK keyGaps [], covered [asisParser], missingMembers 0. node --check contract.js → S
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 05:19)
+- 사용자(2026-12-05 05:19): 개선안 20261205000542_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 요청 '파서 교차검증' · 원천 3,865파일(pb_gap.md:22). 20261204230924_SELF 반영 결과 두 해석기 차이 1,977행이 원인 23종으로 분류됨. 해석기 수정은 별도 추가 항목 11건이 맡음 (반영 실패한 20261204230924_SELF 를 고친 안 · 원인 검증 기대값 '대상 3,864파일, 차이 0'(repair_20261204230924_SELF.json:11)은 대상 밖 해석기 파일 parser/pbscript.js, parser/srd.js, parser/sql.js, parser_py/pb_parse.py 를 고쳐야 나오는 값임. 반영 결과(2026-12-04 23:58:58~23:59:33) 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행. 차
+- 변경: 없음 → 파일 1개를 구현 A(pbscript.parseFile, srd.parseSrdFile, sql.extractTables)와 구현 B(pb_parse.parse_file)로 각각 해석함. 결과를 파일, 종류, 행 단위로 비교해 차이 행 목록과 원인 분류를 crosscheck.json 에 냄. 맞춤 규칙은 표기 차이만 맞추고 사실 행을 빼지 않음. 해석기 파일은 읽기만 함. 파일 없음. 대상 밖 변경 8개(다른 작업).
+- 확인(05:19 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 2026-12-05 05:17:54 crosscheck_pb.py 없음(Errno 2), p7 폴더 비어 있음 → 반영 뒤 cmp 원본 일치(cmp_ok), ast 구문 검사 compile_ok, 05:17:59 --selftest 26/26 ALL PASS, 05:18:05~05:18:46 전체 실행 대상 3,864파일(zip 1 제외), 차이 1,977행, 차이 파일 526/3,864, 원인 23종(C02 728, C42 483, C10a 186 등), unclassified_rows 0, crosscheck.json 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 05:18)
+- 사용자(2026-12-05 05:18): 개선안 20261204230921_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = samwon_tool_review.md:143 run.js 는 상속, DW 역할, 표준버튼 판정 함수만 옮김 · pb_gap.md:76~81 조상 창 동작 펼침
+- 변경: 없음 → 조상 따라 유효 컨트롤, 이벤트 펼침, DW 역할 판정, 잘린 파일(32,770바이트) 미해결 표시, 화면 폴더별 factpack_v1 kinds + 확장 열 CSV. 파일 tools/packs/asis-lang/powerbuilder/parser/factpack.js. 대상 밖 변경 11개(다른 작업).
+- 확인(05:18 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 없음 → 반영 뒤 조상 w_common_r12 ue_retrieve 행 있음(w_common_r12.srw:157, call_super=before, ancestor_handler=w_common.srw:753). node --check factpack.js 통과. node factpack.js --selftest 14/14 PASS. --all 전체 창 941/941 출력, 오류 0(05:17:09~05:17:26, 임시 폴더 출력 후 삭제). 시각 2026-12-05 05:17
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 05:16)
+- 사용자(2026-12-05 05:16): 개선안 20261204233545_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:23 tobeFe required tobeFacts, genGate · SAMWON packages/web package.json react ^19, vite ^6, tailwindcss ^4 · 23:20 1차 반영의 팩 selftest ALL PASS 8/8(T3 화면 246, T4 API 호출 629 = 정규식 629, T5 그리드 컬럼 2606 = 정규식 2606, T8 SAMWON 감시 파일 380개 변경 0) · 실패는 selftest_all.js:75 이름 비교 1건뿐임(이 안 대상 밖, 추가 항목으로 따로 등록) (반영 실패한 20261204230928_SELF 를 고친 안 · 원인 tools/packs/selftest_all.js:75 'if (axis && n
+- 변경: 팩 없음 → tobeFe 축 react19-vite-tailwind 팩. screens(App.tsx Route 의 @/features 컴포넌트), components, apiCalls(@/services/api-client 경유 get, post, put, delete, patch · proc 빈 값), gridColumns(createColumnHelper accessor, display). genGate.check = SAMWON CLAUDE.md 금지사항 1, 2 와 api-client 우회 검사, genGate.scaffold = null(미검증). 23:20 1차 반영 내용과 같게 다시 작성함. 파일 tools/packs/tobe-fe/react19-vite-tailwind/contract.js, tools/packs/tobe-fe/react19-vite-tailwind/pack.json, tools/packs/tobe-fe/react19-vite-tailwind/selftest.js. 대상 밖 변경 3개(다른 작업).
+- 확인(05:16 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 05:13:59 반영 전: selftest_all --only react19-vite-tailwind = 'SOME FAIL 팩 0/0', packs 0. 05:16:00 node --check contract.js, selftest.js 출력 없음(통과), pack.json JSON_OK. 05:16:22 selftest.js = ALL PASS 8/8. 05:16:26 반영 뒤: selftest_all = 'SOME FAIL 팩 0/1 · 키 빈칸 0팩 · 미검증 계약 1팩 · 1.1s', run.code 0
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 05:14)
+- 사용자(2026-12-05 05:14): 개선안 20261204233642_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:25 tobeBe 필수 genGate · packages/api express ^5, mssql ^11 · 2026-12-04 Grep(SAMWON_PartnerERP/packages/api/src/routes, \b(dbQuery|dbQueryOne|dbExecute)\b, import 줄 제외) = auth.routes.ts 6, cm.routes.ts 2, pr.routes.ts 9, 합계 17 · 직전 안의 6곳은 '\s*\(' 패턴이라 dbQueryOne<any>( 같은 타입 인자 호출 11곳이 빠진 값 · 직전 반영 결과 contract.js check total 17, selftest 17/17 통과 (반영 실패한 20261204230931_SELF 를 고친 안 ·
+- 변경: 팩 없음 → 엔드포인트와 SP 대응 추출, genGate.check = 직접 SQL 호출 위치 목록(dbQuery, dbQueryOne, dbExecute 에 SQL 문자열, 타입 인자 dbQueryOne<T>( 포함, import 줄 제외), scaffold null(미검증). SAMWON 저장소는 읽기만 함. 파일 tools/packs/tobe-be/express-mssql/contract.js, tools/packs/tobe-be/express-mssql/pack.json, tools/packs/tobe-be/express-mssql/selftest.js. 대상 밖 변경 4개(다른 작업).
+- 확인(05:14 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 05:14:02 node --check contract.js, selftest.js 통과(SYNTAX_OK). v1 contract.js check: 반영 전 팩 없음(실행 불가) → 반영 뒤 total 17(auth 6, cm 2, pr 9, 위치 기대값 일치). v2 selftest.js: 반영 전 파일 없음 → 반영 뒤 9/9 통과, check 17 / 원문 17
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 05:13)
+- 사용자(2026-12-05 05:13): 개선안 20261204233833_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:109 같은 DB 면 convert 는 원문 그대로, rules 는 빈 목록. 플랜 94줄 SAMWON TO-BE DB mssql(변환 없음). 23:18:24 반영 시도 결과 팩 자체 시험 6/6 통과, 이름 오류 1건만 남음(selftest_all.js:75, 이름 비교 수정은 20261204233547_SELF 대기 중). 그 안의 contract_v1.json axes[].packs 에 tobeDb mssql 이 들어가야 이름 오류가 사라짐 (반영 실패한 20261204230933_SELF 를 고친 안 · 원인 검증 기대값 오류. tools/packs/selftest_all.js:75 가 팩 이름을 contract_v1.json:26 tobeDb 축 이름 oracle19
+- 변경: tobeDb mssql 팩 없음 → pack.json(name mssql, axis tobeDb, provides dbConvert, project PartnerERP_SAMWON), contract.js(convert 는 원문 반환, rules 는 빈 목록), selftest.js(T1~T6). 파일 tools/packs/tobe-db/mssql/contract.js, tools/packs/tobe-db/mssql/pack.json, tools/packs/tobe-db/mssql/selftest.js. 대상 밖 변경 1개(다른 작업).
+- 확인(05:13 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤. 1) selftest.js: 파일 없음(05:12:36) → 결과 6/6 통과, 종료 코드 0(05:13:08). 2) selftest_all --only mssql: 팩 1개 ALL PASS 1/1(05:12:36) → 팩 2개 SOME FAIL 1/2, tobeDb mssql 행 pass 6 fail 0, covered [dbConvert], keyGaps [], 오류는 이름 비교 1건만(05:13:11). node --check contract.js, selftest.js 통과
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 05:07)
+- 사용자(2026-12-05 05:07): 개선안 20261204230917_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/pack.json(삭제), tools/packs/asis-lang/powerbuilder/contract.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 05:07)
+- 사용자(2026-12-05 05:07): 개선안 20261204230932_SELF 되돌리기 실행.
+- 복원: tools/packs/dev-mode/sp-first/pack.json(삭제), tools/packs/dev-mode/sp-first/contract.js(삭제), tools/packs/dev-mode/sp-first/rules/sp-first.md(삭제), tools/packs/dev-mode/sp-first/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 05:07)
+- 사용자(2026-12-05 05:07): 개선안 20261205000542_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/crosscheck_pb.py(삭제), Doc/vm_multi_project/p7/crosscheck.json(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 05:07)
+- 사용자(2026-12-05 05:07): 개선안 20261204230921_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/parser/factpack.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 05:07)
+- 사용자(2026-12-05 05:07): 개선안 20261204233545_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-fe/react19-vite-tailwind/pack.json(삭제), tools/packs/tobe-fe/react19-vite-tailwind/contract.js(삭제), tools/packs/tobe-fe/react19-vite-tailwind/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 05:07)
+- 사용자(2026-12-05 05:07): 개선안 20261204233642_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-be/express-mssql/pack.json(삭제), tools/packs/tobe-be/express-mssql/contract.js(삭제), tools/packs/tobe-be/express-mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 05:07)
+- 사용자(2026-12-05 05:07): 개선안 20261204233833_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-db/mssql/pack.json(삭제), tools/packs/tobe-db/mssql/contract.js(삭제), tools/packs/tobe-db/mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 05:02)
+- 사용자(2026-12-05 05:02): 개선안 20261204230917_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:30~45 asisParser parse, crosscheck · 플랜 89줄 지원 판 5~2025, 확장자 9종
+- 변경: 팩 없음 → provides asisParser, 지원 판 5~2025, 확장자 srd·srw·sru·srf·srs·srm·srp·srj·sra, asisLive 없음(미검증), skills recommended 없음 표시. 파일 tools/packs/asis-lang/powerbuilder/contract.js, tools/packs/asis-lang/powerbuilder/pack.json. 대상 밖 변경 4개(다른 작업).
+- 확인(05:02 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전(2026-12-04T20:01:25Z = 12-05 05:01:25 KST) selftest_all --only powerbuilder --no-run: 'SOME FAIL 팩 0/0 · 키 빈칸 0팩' packs 0 → 반영 뒤(2026-12-04T20:01:59Z = 12-05 05:01:59 KST): 'SOME FAIL 팩 0/1 · 키 빈칸 0팩 · 미검증 계약 0팩', keyGaps [], errors 1건(축 asisLang 팩 이름 csharp-winforms 과 다름). node --check contrac
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 05:02)
+- 사용자(2026-12-05 05:02): 개선안 20261204230932_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 플랜 95줄 'SP 우선, 인라인 SQL 금지' · 7절 564줄 SP 반환 컬럼 대소문자 검사 · SAMWON docs/samwon_erp_sp.sql 있음
+- 변경: 팩 없음 → scope, allowedTargets, 룰 문서, SP 원문 파일 기준 반환 컬럼과 FE 필드 대소문자 정적 검사. DB 조회 검사는 미검증. 파일 tools/packs/dev-mode/sp-first/contract.js, tools/packs/dev-mode/sp-first/pack.json, tools/packs/dev-mode/sp-first/rules/sp-first.md, tools/packs/dev-mode/sp-first/selftest.js. 대상 밖 변경 7개(다른 작업).
+- 확인(05:02 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤: selftest 없음 → ALL PASS(9/9). node --check contract.js, selftest.js 통과. 05:00:56 1회차 T7 FAIL(CREATE PROC 줄 520, 해석 정의 204; samwon_erp_sp.sql GO 0줄이라 묶음당 첫 SP 만 읽음) → 묶음 안 전체 해석으로 수정. 05:01:11 2회차 T5 FAIL(CREATE OR ALTER 의 ALTER 를 다시 셈, 정의 3개) → 수정. 05:01:24 3회차 9/9 PASS: T7 파일 8/8, CREAT
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 05:00)
+- 사용자(2026-12-05 05:00): 개선안 20261205000542_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 요청 '파서 교차검증' · 원천 3,865파일(pb_gap.md:22). 20261204230924_SELF 반영 결과 두 해석기 차이 1,977행이 원인 23종으로 분류됨. 해석기 수정은 별도 추가 항목 11건이 맡음 (반영 실패한 20261204230924_SELF 를 고친 안 · 원인 검증 기대값 '대상 3,864파일, 차이 0'(repair_20261204230924_SELF.json:11)은 대상 밖 해석기 파일 parser/pbscript.js, parser/srd.js, parser/sql.js, parser_py/pb_parse.py 를 고쳐야 나오는 값임. 반영 결과(2026-12-04 23:58:58~23:59:33) 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행. 차
+- 변경: 없음 → 파일 1개를 구현 A(pbscript.parseFile, srd.parseSrdFile, sql.extractTables)와 구현 B(pb_parse.parse_file)로 각각 해석함. 결과를 파일, 종류, 행 단위로 비교해 차이 행 목록과 원인 분류를 crosscheck.json 에 냄. 맞춤 규칙은 표기 차이만 맞추고 사실 행을 빼지 않음. 해석기 파일은 읽기만 함. 파일 없음. 대상 밖 변경 9개(다른 작업).
+- 확인(05:00 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 04:58:52 crosscheck_pb.py 없음(selftest 실행 시 Errno 2), p7 폴더 비어 있음 → 반영 뒤 04:58:58 selftest 26/26 ALL PASS, 04:59:05~04:59:44 전체 실행 대상 3,864파일(zip 1 제외), 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행, crosscheck.json 865,101바이트 JSON 읽힘
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 04:57)
+- 사용자(2026-12-05 04:57): 개선안 20261204230921_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = samwon_tool_review.md:143 run.js 는 상속, DW 역할, 표준버튼 판정 함수만 옮김 · pb_gap.md:76~81 조상 창 동작 펼침
+- 변경: 없음 → 조상 따라 유효 컨트롤, 이벤트 펼침, DW 역할 판정, 잘린 파일(32,770바이트) 미해결 표시, 화면 폴더별 factpack_v1 kinds + 확장 열 CSV. 파일 tools/packs/asis-lang/powerbuilder/parser/factpack.js. 대상 밖 변경 11개(다른 작업).
+- 확인(04:57 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 04:52:40 반영 전 node factpack.js --screen w_cm_master_070 → MODULE_NOT_FOUND. 04:56 반영 뒤 node --check 오류 0, node factpack.js --selftest → factpack.js selftest 16/16(표본 w_common_r12.srw:157 ue_retrieve 펼침 PASS, w_cm_master_070.srw:90 p_retrieve 조상 컨트롤 PASS, :133 dataobject·:136 call super·:1
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 04:54)
+- 사용자(2026-12-05 04:54): 개선안 20261204233545_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:23 tobeFe required tobeFacts, genGate · SAMWON packages/web package.json react ^19, vite ^6, tailwindcss ^4 · 23:20 1차 반영의 팩 selftest ALL PASS 8/8(T3 화면 246, T4 API 호출 629 = 정규식 629, T5 그리드 컬럼 2606 = 정규식 2606, T8 SAMWON 감시 파일 380개 변경 0) · 실패는 selftest_all.js:75 이름 비교 1건뿐임(이 안 대상 밖, 추가 항목으로 따로 등록) (반영 실패한 20261204230928_SELF 를 고친 안 · 원인 tools/packs/selftest_all.js:75 'if (axis && n
+- 변경: 팩 없음 → tobeFe 축 react19-vite-tailwind 팩. screens(App.tsx Route 의 @/features 컴포넌트), components, apiCalls(@/services/api-client 경유 get, post, put, delete, patch · proc 빈 값), gridColumns(createColumnHelper accessor, display). genGate.check = SAMWON CLAUDE.md 금지사항 1, 2 와 api-client 우회 검사, genGate.scaffold = null(미검증). 23:20 1차 반영 내용과 같게 다시 작성함. 파일 없음. 대상 밖 변경 4개(다른 작업).
+- 확인(04:54 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤. v1: 2026-12-05 04:52 selftest.js MODULE_NOT_FOUND → 04:53 ALL PASS 8/8, 종료 코드 0. v2: 04:52:48 '팩 0/0', packs 0 → 04:53:41 packs 1, run.code 0, unverified genGate.scaffold 1건, keyGaps 0, errors 이름 비교 1건만. 구문 검사 node --check contract.js, selftest.js 통과, pack.json JSON.parse 'SYNTAX_OK'
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 04:51)
+- 사용자(2026-12-05 04:51): 개선안 20261204233642_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:25 tobeBe 필수 genGate · packages/api express ^5, mssql ^11 · 2026-12-04 Grep(SAMWON_PartnerERP/packages/api/src/routes, \b(dbQuery|dbQueryOne|dbExecute)\b, import 줄 제외) = auth.routes.ts 6, cm.routes.ts 2, pr.routes.ts 9, 합계 17 · 직전 안의 6곳은 '\s*\(' 패턴이라 dbQueryOne<any>( 같은 타입 인자 호출 11곳이 빠진 값 · 직전 반영 결과 contract.js check total 17, selftest 17/17 통과 (반영 실패한 20261204230931_SELF 를 고친 안 ·
+- 변경: 팩 없음 → 엔드포인트와 SP 대응 추출, genGate.check = 직접 SQL 호출 위치 목록(dbQuery, dbQueryOne, dbExecute 에 SQL 문자열, 타입 인자 dbQueryOne<T>( 포함, import 줄 제외), scaffold null(미검증). SAMWON 저장소는 읽기만 함. 파일 tools/packs/tobe-be/express-mssql/contract.js, tools/packs/tobe-be/express-mssql/pack.json, tools/packs/tobe-be/express-mssql/selftest.js. 대상 밖 변경 4개(다른 작업).
+- 확인(04:51 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 04:51:34 node --check contract.js, selftest.js 통과. selftest 9/9 통과(check 17 / 원문 17, endpoints 232건 SP 대응 217건, scaffold null, SAMWON 쓰기 0). contract.js check total 17, 파일별 줄 기대값 일치. 반영 전 → 반영 뒤: 팩 없음(실행 불가) → total 17, selftest 17/17
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 04:51)
+- 사용자(2026-12-05 04:51): 개선안 20261204233833_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:109 같은 DB 면 convert 는 원문 그대로, rules 는 빈 목록. 플랜 94줄 SAMWON TO-BE DB mssql(변환 없음). 23:18:24 반영 시도 결과 팩 자체 시험 6/6 통과, 이름 오류 1건만 남음(selftest_all.js:75, 이름 비교 수정은 20261204233547_SELF 대기 중). 그 안의 contract_v1.json axes[].packs 에 tobeDb mssql 이 들어가야 이름 오류가 사라짐 (반영 실패한 20261204230933_SELF 를 고친 안 · 원인 검증 기대값 오류. tools/packs/selftest_all.js:75 가 팩 이름을 contract_v1.json:26 tobeDb 축 이름 oracle19
+- 변경: tobeDb mssql 팩 없음 → pack.json(name mssql, axis tobeDb, provides dbConvert, project PartnerERP_SAMWON), contract.js(convert 는 원문 반환, rules 는 빈 목록), selftest.js(T1~T6). 파일 tools/packs/tobe-db/mssql/contract.js, tools/packs/tobe-db/mssql/pack.json, tools/packs/tobe-db/mssql/selftest.js. 대상 밖 변경 2개(다른 작업).
+- 확인(04:51 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 04:50:26 KST 반영 전: selftest.js 없음(종료 1), selftest_all --only mssql 팩 1/1 ALL PASS → 04:50:57 반영 뒤: selftest.js 결과 6/6 통과 종료 0, selftest_all --only mssql 팩 2개, tobeDb mssql pass 6 fail 0 covered [dbConvert] keyGaps [] 오류 이름 비교 1건만, asisDb mssql ok. node --check contract.js, selftest.js SYN
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 04:45)
+- 사용자(2026-12-05 04:45): 개선안 20261204230932_SELF 되돌리기 실행.
+- 복원: tools/packs/dev-mode/sp-first/pack.json(삭제), tools/packs/dev-mode/sp-first/contract.js(삭제), tools/packs/dev-mode/sp-first/rules/sp-first.md(삭제), tools/packs/dev-mode/sp-first/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 04:45)
+- 사용자(2026-12-05 04:45): 개선안 20261204230917_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/pack.json(삭제), tools/packs/asis-lang/powerbuilder/contract.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 04:45)
+- 사용자(2026-12-05 04:45): 개선안 20261204233545_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-fe/react19-vite-tailwind/pack.json(삭제), tools/packs/tobe-fe/react19-vite-tailwind/contract.js(삭제), tools/packs/tobe-fe/react19-vite-tailwind/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 04:45)
+- 사용자(2026-12-05 04:45): 개선안 20261204230921_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/parser/factpack.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 04:45)
+- 사용자(2026-12-05 04:45): 개선안 20261205000542_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/crosscheck_pb.py(삭제), Doc/vm_multi_project/p7/crosscheck.json(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 04:45)
+- 사용자(2026-12-05 04:45): 개선안 20261204233642_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-be/express-mssql/pack.json(삭제), tools/packs/tobe-be/express-mssql/contract.js(삭제), tools/packs/tobe-be/express-mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 04:45)
+- 사용자(2026-12-05 04:45): 개선안 20261204233833_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-db/mssql/pack.json(삭제), tools/packs/tobe-db/mssql/contract.js(삭제), tools/packs/tobe-db/mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 04:40)
+- 사용자(2026-12-05 04:40): 개선안 20261204230932_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 플랜 95줄 'SP 우선, 인라인 SQL 금지' · 7절 564줄 SP 반환 컬럼 대소문자 검사 · SAMWON docs/samwon_erp_sp.sql 있음
+- 변경: 팩 없음 → scope, allowedTargets, 룰 문서, SP 원문 파일 기준 반환 컬럼과 FE 필드 대소문자 정적 검사. DB 조회 검사는 미검증. 파일 tools/packs/dev-mode/sp-first/contract.js, tools/packs/dev-mode/sp-first/pack.json, tools/packs/dev-mode/sp-first/rules/sp-first.md, tools/packs/dev-mode/sp-first/selftest.js. 대상 밖 변경 3개(다른 작업).
+- 확인(04:40 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 04:40 node --check contract.js, selftest.js 통과. node tools/packs/dev-mode/sp-first/selftest.js: 반영 전 파일 없음 → 반영 뒤 PASS T1~T9, '결과 9/9 통과', 'ALL PASS'. 1차 실행은 T8 FAIL(samwon_erp_sp.sql 해석 1/197. 원문에 GO 줄 0줄) → SP 경계를 줄 첫머리 CREATE/ALTER 문장으로 바꾼 뒤 197/197. 표본 SP_WEB_CM_WINDOW_LIST 반환 컬럼 5개가 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 04:36)
+- 사용자(2026-12-05 04:36): 개선안 20261204230917_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:30~45 asisParser parse, crosscheck · 플랜 89줄 지원 판 5~2025, 확장자 9종
+- 변경: 팩 없음 → provides asisParser, 지원 판 5~2025, 확장자 srd·srw·sru·srf·srs·srm·srp·srj·sra, asisLive 없음(미검증), skills recommended 없음 표시. 파일 tools/packs/asis-lang/powerbuilder/contract.js, tools/packs/asis-lang/powerbuilder/pack.json. 대상 밖 변경 1개(다른 작업).
+- 확인(04:36 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 04:35:22 반영 전 selftest_all --only powerbuilder --no-run: packs 0, keyGaps [] (팩 없음) → 04:35:54 반영 뒤: packs 1, keyGaps [], covered [asisParser], missingMembers 0, errors 1건(팩 이름 축 비교, 기존 안 중복). node --check contract.js 통과. node contract.js 자기 시험 'powerbuilder contract selftest 8/8'
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 04:35)
+- 사용자(2026-12-05 04:35): 개선안 20261204233545_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:23 tobeFe required tobeFacts, genGate · SAMWON packages/web package.json react ^19, vite ^6, tailwindcss ^4 · 23:20 1차 반영의 팩 selftest ALL PASS 8/8(T3 화면 246, T4 API 호출 629 = 정규식 629, T5 그리드 컬럼 2606 = 정규식 2606, T8 SAMWON 감시 파일 380개 변경 0) · 실패는 selftest_all.js:75 이름 비교 1건뿐임(이 안 대상 밖, 추가 항목으로 따로 등록) (반영 실패한 20261204230928_SELF 를 고친 안 · 원인 tools/packs/selftest_all.js:75 'if (axis && n
+- 변경: 팩 없음 → tobeFe 축 react19-vite-tailwind 팩. screens(App.tsx Route 의 @/features 컴포넌트), components, apiCalls(@/services/api-client 경유 get, post, put, delete, patch · proc 빈 값), gridColumns(createColumnHelper accessor, display). genGate.check = SAMWON CLAUDE.md 금지사항 1, 2 와 api-client 우회 검사, genGate.scaffold = null(미검증). 23:20 1차 반영 내용과 같게 다시 작성함. 파일 tools/packs/tobe-fe/react19-vite-tailwind/contract.js, tools/packs/tobe-fe/react19-vite-tailwind/pack.json, tools/packs/tobe-fe/react19-vite-tailwind/selftest.js. 대상 밖 변경 6개(다른 작업).
+- 확인(04:35 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 04:34:37 KST(RESULT at 2026-12-04T19:34:37.238Z). node --check contract.js, selftest.js 출력 없음(통과). v1 반영 전 파일 없음 → 반영 뒤 'ALL PASS 8/8' 종료 코드 0. v2 반영 전(23:19:48) 팩 0/0, packs 0 → 반영 뒤 'SOME FAIL 팩 0/1 · 키 빈칸 0팩 · 미검증 계약 1팩 · 24.8s', packs 1, run.code 0, unverified genGate.scaffold 1건, err
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 04:34)
+- 사용자(2026-12-05 04:34): 개선안 20261204230921_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = samwon_tool_review.md:143 run.js 는 상속, DW 역할, 표준버튼 판정 함수만 옮김 · pb_gap.md:76~81 조상 창 동작 펼침
+- 변경: 없음 → 조상 따라 유효 컨트롤, 이벤트 펼침, DW 역할 판정, 잘린 파일(32,770바이트) 미해결 표시, 화면 폴더별 factpack_v1 kinds + 확장 열 CSV. 파일 tools/packs/asis-lang/powerbuilder/parser/factpack.js. 대상 밖 변경 13개(다른 작업).
+- 확인(04:34 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 04:28: node factpack.js --screen w_cm_master_070 → Error: Cannot find module (파일 없음). 반영 뒤 04:33:27: 같은 명령 → events.csv 에 조상 w_common_r12.srw:157 ue_retrieve 행 있음(call_super=before, ancestor_handler=w_common.srw:753, effective=Y). --summary: 상속 사슬 w_cm_master_070 → w_common_r12 → w_common → win
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 04:33)
+- 사용자(2026-12-05 04:33): 개선안 20261205000542_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 요청 '파서 교차검증' · 원천 3,865파일(pb_gap.md:22). 20261204230924_SELF 반영 결과 두 해석기 차이 1,977행이 원인 23종으로 분류됨. 해석기 수정은 별도 추가 항목 11건이 맡음 (반영 실패한 20261204230924_SELF 를 고친 안 · 원인 검증 기대값 '대상 3,864파일, 차이 0'(repair_20261204230924_SELF.json:11)은 대상 밖 해석기 파일 parser/pbscript.js, parser/srd.js, parser/sql.js, parser_py/pb_parse.py 를 고쳐야 나오는 값임. 반영 결과(2026-12-04 23:58:58~23:59:33) 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행. 차
+- 변경: 없음 → 파일 1개를 구현 A(pbscript.parseFile, srd.parseSrdFile, sql.extractTables)와 구현 B(pb_parse.parse_file)로 각각 해석함. 결과를 파일, 종류, 행 단위로 비교해 차이 행 목록과 원인 분류를 crosscheck.json 에 냄. 맞춤 규칙은 표기 차이만 맞추고 사실 행을 빼지 않음. 해석기 파일은 읽기만 함. 파일 없음. 대상 밖 변경 5개(다른 작업).
+- 확인(04:33 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전(2026-12-05 04:32:21): crosscheck_pb.py 없음(Errno 2), crosscheck.json 없음, 미측정 → 반영 뒤: cmp 원본 일치, py_compile 통과, --selftest 26/26 ALL PASS(04:32:30), 전체 실행 대상 3,864파일(zip 1 제외), 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행, crosscheck.json JSON 읽힘(04:33:20)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 04:31)
+- 사용자(2026-12-05 04:31): 개선안 20261204233642_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:25 tobeBe 필수 genGate · packages/api express ^5, mssql ^11 · 2026-12-04 Grep(SAMWON_PartnerERP/packages/api/src/routes, \b(dbQuery|dbQueryOne|dbExecute)\b, import 줄 제외) = auth.routes.ts 6, cm.routes.ts 2, pr.routes.ts 9, 합계 17 · 직전 안의 6곳은 '\s*\(' 패턴이라 dbQueryOne<any>( 같은 타입 인자 호출 11곳이 빠진 값 · 직전 반영 결과 contract.js check total 17, selftest 17/17 통과 (반영 실패한 20261204230931_SELF 를 고친 안 ·
+- 변경: 팩 없음 → 엔드포인트와 SP 대응 추출, genGate.check = 직접 SQL 호출 위치 목록(dbQuery, dbQueryOne, dbExecute 에 SQL 문자열, 타입 인자 dbQueryOne<T>( 포함, import 줄 제외), scaffold null(미검증). SAMWON 저장소는 읽기만 함. 파일 tools/packs/tobe-be/express-mssql/contract.js, tools/packs/tobe-be/express-mssql/pack.json, tools/packs/tobe-be/express-mssql/selftest.js. 대상 밖 변경 5개(다른 작업).
+- 확인(04:31 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 04:30:12 실행. 반영 전 → 반영 뒤. v1 팩 없음(node 모듈 찾기 실패) → total 17, auth 6, cm 2, pr 9 줄 번호 기대값 일치. v2 파일 없음 → 합계 9/9 통과(check 17 / 원문 17). node --check contract.js, selftest.js 구문 이상 없음
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 04:29)
+- 사용자(2026-12-05 04:29): 개선안 20261204233833_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:109 같은 DB 면 convert 는 원문 그대로, rules 는 빈 목록. 플랜 94줄 SAMWON TO-BE DB mssql(변환 없음). 23:18:24 반영 시도 결과 팩 자체 시험 6/6 통과, 이름 오류 1건만 남음(selftest_all.js:75, 이름 비교 수정은 20261204233547_SELF 대기 중). 그 안의 contract_v1.json axes[].packs 에 tobeDb mssql 이 들어가야 이름 오류가 사라짐 (반영 실패한 20261204230933_SELF 를 고친 안 · 원인 검증 기대값 오류. tools/packs/selftest_all.js:75 가 팩 이름을 contract_v1.json:26 tobeDb 축 이름 oracle19
+- 변경: tobeDb mssql 팩 없음 → pack.json(name mssql, axis tobeDb, provides dbConvert, project PartnerERP_SAMWON), contract.js(convert 는 원문 반환, rules 는 빈 목록), selftest.js(T1~T6). 파일 tools/packs/tobe-db/mssql/contract.js, tools/packs/tobe-db/mssql/pack.json, tools/packs/tobe-db/mssql/selftest.js. 대상 밖 변경 2개(다른 작업).
+- 확인(04:29 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤. v1 selftest.js 파일 없음 → '결과 6/6 통과' 종료 0. v2 selftest_all --only mssql 04:28:38 팩 1개(asisDb mssql ok) → 04:29:17 팩 2개, tobeDb mssql run pass 6 fail 0, covered dbConvert, keyGaps [], 오류 '축 tobeDb 팩 이름 oracle19c 과 다름(mssql)' 1건, asisDb mssql ok 그대로
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 04:23)
+- 사용자(2026-12-05 04:23): 개선안 20261204230932_SELF 되돌리기 실행.
+- 복원: tools/packs/dev-mode/sp-first/pack.json(삭제), tools/packs/dev-mode/sp-first/contract.js(삭제), tools/packs/dev-mode/sp-first/rules/sp-first.md(삭제), tools/packs/dev-mode/sp-first/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 04:23)
+- 사용자(2026-12-05 04:23): 개선안 20261204230917_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/pack.json(삭제), tools/packs/asis-lang/powerbuilder/contract.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 04:23)
+- 사용자(2026-12-05 04:23): 개선안 20261204230921_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/parser/factpack.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 04:23)
+- 사용자(2026-12-05 04:23): 개선안 20261204233545_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-fe/react19-vite-tailwind/pack.json(삭제), tools/packs/tobe-fe/react19-vite-tailwind/contract.js(삭제), tools/packs/tobe-fe/react19-vite-tailwind/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 04:23)
+- 사용자(2026-12-05 04:23): 개선안 20261205000542_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/crosscheck_pb.py(삭제), Doc/vm_multi_project/p7/crosscheck.json(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 04:23)
+- 사용자(2026-12-05 04:23): 개선안 20261204233642_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-be/express-mssql/pack.json(삭제), tools/packs/tobe-be/express-mssql/contract.js(삭제), tools/packs/tobe-be/express-mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 04:23)
+- 사용자(2026-12-05 04:23): 개선안 20261204233833_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-db/mssql/pack.json(삭제), tools/packs/tobe-db/mssql/contract.js(삭제), tools/packs/tobe-db/mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 04:19)
+- 사용자(2026-12-05 04:19): 개선안 20261204230932_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 플랜 95줄 'SP 우선, 인라인 SQL 금지' · 7절 564줄 SP 반환 컬럼 대소문자 검사 · SAMWON docs/samwon_erp_sp.sql 있음
+- 변경: 팩 없음 → scope, allowedTargets, 룰 문서, SP 원문 파일 기준 반환 컬럼과 FE 필드 대소문자 정적 검사. DB 조회 검사는 미검증. 파일 tools/packs/dev-mode/sp-first/contract.js, tools/packs/dev-mode/sp-first/pack.json, tools/packs/dev-mode/sp-first/rules/sp-first.md, tools/packs/dev-mode/sp-first/selftest.js. 대상 밖 변경 5개(다른 작업).
+- 확인(04:19 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 04:19:29 node tools/packs/dev-mode/sp-first/selftest.js: 반영 전 없음 → 반영 뒤 PASS T1~T11, '결과 11/11 통과 · ALL PASS'. T9 samwon_erp_sp.sql CREATE PROC 197개(다른 정규식 197개), SP_MB_CM_LIST_010_01 [file_name,file_datetime,file_tag]. T10 CM_CODE_020.tsx 키 20개(다른 정규식 20개), SP_WEB_CM_MASTER_DETAIL_LIST 대
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 04:18)
+- 사용자(2026-12-05 04:18): 개선안 20261204230917_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:30~45 asisParser parse, crosscheck · 플랜 89줄 지원 판 5~2025, 확장자 9종
+- 변경: 팩 없음 → provides asisParser, 지원 판 5~2025, 확장자 srd·srw·sru·srf·srs·srm·srp·srj·sra, asisLive 없음(미검증), skills recommended 없음 표시. 파일 tools/packs/asis-lang/powerbuilder/contract.js, tools/packs/asis-lang/powerbuilder/pack.json. 대상 밖 변경 2개(다른 작업).
+- 확인(04:18 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 04:17:23 반영 전: selftest_all --only powerbuilder --no-run → packs 0, keyGaps 0 → 04:18:20 반영 뒤: packs 1, keyGaps 0, unverified 0, errors 1(팩 이름 대조). node --check contract.js → CHECK_OK. node contract.js(자기 시험) → PASS 10, ALL PASS. 04:18:25 node contract.js --src C:/Projects/SAMWON_PartnerE
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 04:16)
+- 사용자(2026-12-05 04:16): 개선안 20261204230921_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = samwon_tool_review.md:143 run.js 는 상속, DW 역할, 표준버튼 판정 함수만 옮김 · pb_gap.md:76~81 조상 창 동작 펼침
+- 변경: 없음 → 조상 따라 유효 컨트롤, 이벤트 펼침, DW 역할 판정, 잘린 파일(32,770바이트) 미해결 표시, 화면 폴더별 factpack_v1 kinds + 확장 열 CSV. 파일 tools/packs/asis-lang/powerbuilder/parser/factpack.js. 대상 밖 변경 12개(다른 작업).
+- 확인(04:16 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 04:15 기준. node --check factpack.js 오류 없음. node factpack.js --selftest → 'factpack.js selftest 10/10'. v1 반영 전 MODULE_NOT_FOUND → 반영 뒤 ' w_common_r12.srw:157 w_common_r12::ue_retrieve call_super=before' 출력, 자기 행 'w_cm_master_070.srw:136 dw_t1::ue_retrieve call_super=before ancestor_handler
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 04:14)
+- 사용자(2026-12-05 04:14): 개선안 20261204233545_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:23 tobeFe required tobeFacts, genGate · SAMWON packages/web package.json react ^19, vite ^6, tailwindcss ^4 · 23:20 1차 반영의 팩 selftest ALL PASS 8/8(T3 화면 246, T4 API 호출 629 = 정규식 629, T5 그리드 컬럼 2606 = 정규식 2606, T8 SAMWON 감시 파일 380개 변경 0) · 실패는 selftest_all.js:75 이름 비교 1건뿐임(이 안 대상 밖, 추가 항목으로 따로 등록) (반영 실패한 20261204230928_SELF 를 고친 안 · 원인 tools/packs/selftest_all.js:75 'if (axis && n
+- 변경: 팩 없음 → tobeFe 축 react19-vite-tailwind 팩. screens(App.tsx Route 의 @/features 컴포넌트), components, apiCalls(@/services/api-client 경유 get, post, put, delete, patch · proc 빈 값), gridColumns(createColumnHelper accessor, display). genGate.check = SAMWON CLAUDE.md 금지사항 1, 2 와 api-client 우회 검사, genGate.scaffold = null(미검증). 23:20 1차 반영 내용과 같게 다시 작성함. 파일 tools/packs/tobe-fe/react19-vite-tailwind/contract.js, tools/packs/tobe-fe/react19-vite-tailwind/pack.json, tools/packs/tobe-fe/react19-vite-tailwind/selftest.js. 대상 밖 변경 6개(다른 작업).
+- 확인(04:14 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: node --check contract.js, selftest.js 통과. 1) selftest.js: 반영 전 파일 없음(종료 코드 1) → 반영 뒤 ALL PASS 8/8, 종료 코드 0. 2) selftest_all --only react19-vite-tailwind: 반영 전(04:11) packs 0, pass 0 → 반영 뒤(04:13:50 KST) packs 1, run.code 0, unverified genGate.scaffold 1건, keyGaps 0, errors 이름 비교 1건만
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 04:14)
+- 사용자(2026-12-05 04:14): 개선안 20261205000542_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 요청 '파서 교차검증' · 원천 3,865파일(pb_gap.md:22). 20261204230924_SELF 반영 결과 두 해석기 차이 1,977행이 원인 23종으로 분류됨. 해석기 수정은 별도 추가 항목 11건이 맡음 (반영 실패한 20261204230924_SELF 를 고친 안 · 원인 검증 기대값 '대상 3,864파일, 차이 0'(repair_20261204230924_SELF.json:11)은 대상 밖 해석기 파일 parser/pbscript.js, parser/srd.js, parser/sql.js, parser_py/pb_parse.py 를 고쳐야 나오는 값임. 반영 결과(2026-12-04 23:58:58~23:59:33) 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행. 차
+- 변경: 없음 → 파일 1개를 구현 A(pbscript.parseFile, srd.parseSrdFile, sql.extractTables)와 구현 B(pb_parse.parse_file)로 각각 해석함. 결과를 파일, 종류, 행 단위로 비교해 차이 행 목록과 원인 분류를 crosscheck.json 에 냄. 맞춤 규칙은 표기 차이만 맞추고 사실 행을 빼지 않음. 해석기 파일은 읽기만 함. 파일 없음. 대상 밖 변경 5개(다른 작업).
+- 확인(04:14 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전(2026-12-05 04:12): crosscheck_pb.py 없음(Errno 2), crosscheck.json 없음, 미측정 → 반영 뒤: cmp 원본 일치, py_compile 통과, --selftest 26/26 ALL PASS, 전체 실행 대상 3,864파일(zip 1 제외), 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행, crosscheck.json JSON 읽힘(04:13:45)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 04:11)
+- 사용자(2026-12-05 04:11): 개선안 20261204233642_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:25 tobeBe 필수 genGate · packages/api express ^5, mssql ^11 · 2026-12-04 Grep(SAMWON_PartnerERP/packages/api/src/routes, \b(dbQuery|dbQueryOne|dbExecute)\b, import 줄 제외) = auth.routes.ts 6, cm.routes.ts 2, pr.routes.ts 9, 합계 17 · 직전 안의 6곳은 '\s*\(' 패턴이라 dbQueryOne<any>( 같은 타입 인자 호출 11곳이 빠진 값 · 직전 반영 결과 contract.js check total 17, selftest 17/17 통과 (반영 실패한 20261204230931_SELF 를 고친 안 ·
+- 변경: 팩 없음 → 엔드포인트와 SP 대응 추출, genGate.check = 직접 SQL 호출 위치 목록(dbQuery, dbQueryOne, dbExecute 에 SQL 문자열, 타입 인자 dbQueryOne<T>( 포함, import 줄 제외), scaffold null(미검증). SAMWON 저장소는 읽기만 함. 파일 tools/packs/tobe-be/express-mssql/contract.js, tools/packs/tobe-be/express-mssql/pack.json, tools/packs/tobe-be/express-mssql/selftest.js. 대상 밖 변경 4개(다른 작업).
+- 확인(04:11 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 04:11:26 이후 실행. 반영 전: 팩 폴더 없음(Glob tools/packs/tobe-be/** 에 springboot35-mybatis 만 있음), v1, v2 실행 불가 → 반영 뒤: node --check 2파일 SYNTAX_OK, v1 contract.js check total 17(auth 6, cm 2, pr 9, 줄 번호 기대값과 일치), v2 selftest '합계 7/7 통과', 'check 17 / 원문 17'
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 04:10)
+- 사용자(2026-12-05 04:10): 개선안 20261204233833_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:109 같은 DB 면 convert 는 원문 그대로, rules 는 빈 목록. 플랜 94줄 SAMWON TO-BE DB mssql(변환 없음). 23:18:24 반영 시도 결과 팩 자체 시험 6/6 통과, 이름 오류 1건만 남음(selftest_all.js:75, 이름 비교 수정은 20261204233547_SELF 대기 중). 그 안의 contract_v1.json axes[].packs 에 tobeDb mssql 이 들어가야 이름 오류가 사라짐 (반영 실패한 20261204230933_SELF 를 고친 안 · 원인 검증 기대값 오류. tools/packs/selftest_all.js:75 가 팩 이름을 contract_v1.json:26 tobeDb 축 이름 oracle19
+- 변경: tobeDb mssql 팩 없음 → pack.json(name mssql, axis tobeDb, provides dbConvert, project PartnerERP_SAMWON), contract.js(convert 는 원문 반환, rules 는 빈 목록), selftest.js(T1~T6). 파일 tools/packs/tobe-db/mssql/contract.js, tools/packs/tobe-db/mssql/pack.json, tools/packs/tobe-db/mssql/selftest.js.
+- 확인(04:10 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 04:09:26~27: selftest.js 파일 없음, selftest_all --only mssql 팩 1/1 ALL PASS → 반영 뒤 04:09:49~50: selftest.js 결과 6/6 통과 종료 코드 0, selftest_all 팩 2개 중 tobeDb mssql 은 run pass 6 fail 0, covered ['dbConvert'], keyGaps [], 오류 '축 tobeDb 팩 이름 oracle19c 과 다름(mssql)' 1건(기대값), asisDb mssql ok
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 04:04)
+- 사용자(2026-12-05 04:04): 개선안 20261204230917_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/pack.json(삭제), tools/packs/asis-lang/powerbuilder/contract.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 04:04)
+- 사용자(2026-12-05 04:04): 개선안 20261204230932_SELF 되돌리기 실행.
+- 복원: tools/packs/dev-mode/sp-first/pack.json(삭제), tools/packs/dev-mode/sp-first/contract.js(삭제), tools/packs/dev-mode/sp-first/rules/sp-first.md(삭제), tools/packs/dev-mode/sp-first/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 04:04)
+- 사용자(2026-12-05 04:04): 개선안 20261204230921_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/parser/factpack.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 04:04)
+- 사용자(2026-12-05 04:04): 개선안 20261205000542_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/crosscheck_pb.py(삭제), Doc/vm_multi_project/p7/crosscheck.json(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 04:04)
+- 사용자(2026-12-05 04:04): 개선안 20261204233545_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-fe/react19-vite-tailwind/pack.json(삭제), tools/packs/tobe-fe/react19-vite-tailwind/contract.js(삭제), tools/packs/tobe-fe/react19-vite-tailwind/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 04:04)
+- 사용자(2026-12-05 04:04): 개선안 20261204233642_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-be/express-mssql/pack.json(삭제), tools/packs/tobe-be/express-mssql/contract.js(삭제), tools/packs/tobe-be/express-mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 04:04)
+- 사용자(2026-12-05 04:04): 개선안 20261204233833_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-db/mssql/pack.json(삭제), tools/packs/tobe-db/mssql/contract.js(삭제), tools/packs/tobe-db/mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 04:00)
+- 사용자(2026-12-05 04:00): 개선안 20261204230917_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:30~45 asisParser parse, crosscheck · 플랜 89줄 지원 판 5~2025, 확장자 9종
+- 변경: 팩 없음 → provides asisParser, 지원 판 5~2025, 확장자 srd·srw·sru·srf·srs·srm·srp·srj·sra, asisLive 없음(미검증), skills recommended 없음 표시. 파일 tools/packs/asis-lang/powerbuilder/contract.js, tools/packs/asis-lang/powerbuilder/pack.json. 대상 밖 변경 2개(다른 작업).
+- 확인(04:00 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 04:00:26 KST. node --check contract.js 통과. node contract.js 자기 시험 'ALL PASS 8/8'(확장자 9종, 지원 판 5~2025, srd 판 = dwsyntax KNOWN_RELEASES 5·8·10.5, CSV 읽기, 빈 인자 null, asisLive null, pb_parse.py 실제 실행 결과 CSV 8종 받음). selftest_all --only powerbuilder --no-run: 반영 전 팩 없음 → 반영 뒤 '키 빈칸 0팩 · 미검증 계약 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 04:00)
+- 사용자(2026-12-05 04:00): 개선안 20261204230932_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 플랜 95줄 'SP 우선, 인라인 SQL 금지' · 7절 564줄 SP 반환 컬럼 대소문자 검사 · SAMWON docs/samwon_erp_sp.sql 있음
+- 변경: 팩 없음 → scope, allowedTargets, 룰 문서, SP 원문 파일 기준 반환 컬럼과 FE 필드 대소문자 정적 검사. DB 조회 검사는 미검증. 파일 tools/packs/dev-mode/sp-first/contract.js, tools/packs/dev-mode/sp-first/pack.json, tools/packs/dev-mode/sp-first/rules/sp-first.md, tools/packs/dev-mode/sp-first/selftest.js. 대상 밖 변경 5개(다른 작업).
+- 확인(04:00 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 sp-first 폴더에 rules 빈 폴더만 있어 selftest 없음 → 반영 뒤 node --check contract.js, selftest.js 통과. node tools/packs/dev-mode/sp-first/selftest.js 출력 '결과 8/8 통과' 'ALL PASS' (2026-12-05 03:59:30). 참고 실행 node contract.js: 'SP 이름 295 · 정의 520 · 여러 곳 정의 100 · 라우트 232(SP 없음 14) · 인라인 SQL 17곳 · 화면 133(조회 SP 연결 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 03:58)
+- 사용자(2026-12-05 03:58): 개선안 20261204230921_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = samwon_tool_review.md:143 run.js 는 상속, DW 역할, 표준버튼 판정 함수만 옮김 · pb_gap.md:76~81 조상 창 동작 펼침
+- 변경: 없음 → 조상 따라 유효 컨트롤, 이벤트 펼침, DW 역할 판정, 잘린 파일(32,770바이트) 미해결 표시, 화면 폴더별 factpack_v1 kinds + 확장 열 CSV. 파일 tools/packs/asis-lang/powerbuilder/parser/factpack.js. 대상 밖 변경 14개(다른 작업).
+- 확인(03:58 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 03:52:49 반영 전 node factpack.js --screen w_cm_master_070 → MODULE_NOT_FOUND. 03:56 반영 뒤 같은 명령 → 조상 w_common_r12 ue_retrieve 행(157행, call_super before, ancestor_handler w_common.srw:753) 있음, files 25, members 101, controls 23, events 187, endpoints 11, props 180, dw_links 7. node --check fa
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 03:57)
+- 사용자(2026-12-05 03:57): 개선안 20261205000542_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 요청 '파서 교차검증' · 원천 3,865파일(pb_gap.md:22). 20261204230924_SELF 반영 결과 두 해석기 차이 1,977행이 원인 23종으로 분류됨. 해석기 수정은 별도 추가 항목 11건이 맡음 (반영 실패한 20261204230924_SELF 를 고친 안 · 원인 검증 기대값 '대상 3,864파일, 차이 0'(repair_20261204230924_SELF.json:11)은 대상 밖 해석기 파일 parser/pbscript.js, parser/srd.js, parser/sql.js, parser_py/pb_parse.py 를 고쳐야 나오는 값임. 반영 결과(2026-12-04 23:58:58~23:59:33) 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행. 차
+- 변경: 없음 → 파일 1개를 구현 A(pbscript.parseFile, srd.parseSrdFile, sql.extractTables)와 구현 B(pb_parse.parse_file)로 각각 해석함. 결과를 파일, 종류, 행 단위로 비교해 차이 행 목록과 원인 분류를 crosscheck.json 에 냄. 맞춤 규칙은 표기 차이만 맞추고 사실 행을 빼지 않음. 해석기 파일은 읽기만 함. 파일 없음. 대상 밖 변경 8개(다른 작업).
+- 확인(03:57 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전: 2026-12-05 03:53 ls 결과 대상 2개 파일 없음(미측정). 반영 뒤: --selftest 26/26 ALL PASS(03:55). 전체 실행 03:55:54~03:56:32, 대상 3864파일(zip 1 제외), 차이 1977행, 차이 파일 526/3864, 원인 미분류 0행, crosscheck.json JSON 읽기 성공(proposal 20261205000542_SELF)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 03:53)
+- 사용자(2026-12-05 03:53): 개선안 20261204233545_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:23 tobeFe required tobeFacts, genGate · SAMWON packages/web package.json react ^19, vite ^6, tailwindcss ^4 · 23:20 1차 반영의 팩 selftest ALL PASS 8/8(T3 화면 246, T4 API 호출 629 = 정규식 629, T5 그리드 컬럼 2606 = 정규식 2606, T8 SAMWON 감시 파일 380개 변경 0) · 실패는 selftest_all.js:75 이름 비교 1건뿐임(이 안 대상 밖, 추가 항목으로 따로 등록) (반영 실패한 20261204230928_SELF 를 고친 안 · 원인 tools/packs/selftest_all.js:75 'if (axis && n
+- 변경: 팩 없음 → tobeFe 축 react19-vite-tailwind 팩. screens(App.tsx Route 의 @/features 컴포넌트), components, apiCalls(@/services/api-client 경유 get, post, put, delete, patch · proc 빈 값), gridColumns(createColumnHelper accessor, display). genGate.check = SAMWON CLAUDE.md 금지사항 1, 2 와 api-client 우회 검사, genGate.scaffold = null(미검증). 23:20 1차 반영 내용과 같게 다시 작성함. 파일 없음. 대상 밖 변경 4개(다른 작업).
+- 확인(03:53 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 03:53:01 반영 전: selftest.js 없음(MODULE_NOT_FOUND), selftest_all --only = 'SOME FAIL 팩 0/0', packs 0. 반영 뒤: node --check contract.js, selftest.js 통과, pack.json JSON 읽기 통과. selftest.js = 'ALL PASS 8/8'. 03:53:31 selftest_all --only react19-vite-tailwind = '팩 0/1 · 키 빈칸 0팩 · 미검증 계약 1팩', run.co
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 03:52)
+- 사용자(2026-12-05 03:52): 개선안 20261204233642_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:25 tobeBe 필수 genGate · packages/api express ^5, mssql ^11 · 2026-12-04 Grep(SAMWON_PartnerERP/packages/api/src/routes, \b(dbQuery|dbQueryOne|dbExecute)\b, import 줄 제외) = auth.routes.ts 6, cm.routes.ts 2, pr.routes.ts 9, 합계 17 · 직전 안의 6곳은 '\s*\(' 패턴이라 dbQueryOne<any>( 같은 타입 인자 호출 11곳이 빠진 값 · 직전 반영 결과 contract.js check total 17, selftest 17/17 통과 (반영 실패한 20261204230931_SELF 를 고친 안 ·
+- 변경: 팩 없음 → 엔드포인트와 SP 대응 추출, genGate.check = 직접 SQL 호출 위치 목록(dbQuery, dbQueryOne, dbExecute 에 SQL 문자열, 타입 인자 dbQueryOne<T>( 포함, import 줄 제외), scaffold null(미검증). SAMWON 저장소는 읽기만 함. 파일 tools/packs/tobe-be/express-mssql/contract.js, tools/packs/tobe-be/express-mssql/pack.json, tools/packs/tobe-be/express-mssql/selftest.js. 대상 밖 변경 4개(다른 작업).
+- 확인(03:52 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 03:52:18 node --check contract.js, selftest.js = SYNTAX_OK · v1 반영 전 팩 없음 → 반영 뒤 total 17(auth 6, cm 2, pr 9 줄 번호 기대와 일치) · v2 반영 전 파일 없음 → 반영 뒤 check 17 / 원문 17, 합계 8/8 통과
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 03:52)
+- 사용자(2026-12-05 03:52): 개선안 20261204233833_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:109 같은 DB 면 convert 는 원문 그대로, rules 는 빈 목록. 플랜 94줄 SAMWON TO-BE DB mssql(변환 없음). 23:18:24 반영 시도 결과 팩 자체 시험 6/6 통과, 이름 오류 1건만 남음(selftest_all.js:75, 이름 비교 수정은 20261204233547_SELF 대기 중). 그 안의 contract_v1.json axes[].packs 에 tobeDb mssql 이 들어가야 이름 오류가 사라짐 (반영 실패한 20261204230933_SELF 를 고친 안 · 원인 검증 기대값 오류. tools/packs/selftest_all.js:75 가 팩 이름을 contract_v1.json:26 tobeDb 축 이름 oracle19
+- 변경: tobeDb mssql 팩 없음 → pack.json(name mssql, axis tobeDb, provides dbConvert, project PartnerERP_SAMWON), contract.js(convert 는 원문 반환, rules 는 빈 목록), selftest.js(T1~T6). 파일 tools/packs/tobe-db/mssql/contract.js, tools/packs/tobe-db/mssql/pack.json, tools/packs/tobe-db/mssql/selftest.js. 대상 밖 변경 2개(다른 작업).
+- 확인(03:52 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: node --check contract.js, selftest.js 통과. 1) selftest.js: 파일 없음 → 결과 6/6 통과(종료 0). 2) selftest_all --only mssql: 18:51:00Z 팩 1개(asisDb mssql ok) → 18:51:39Z 팩 2개, tobeDb mssql pass 6 fail 0, covered ['dbConvert'], keyGaps [], errors 이름 비교 1건만, asisDb mssql ok (시각 UTC, KST 2026-12-05 03:51)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 03:45)
+- 사용자(2026-12-05 03:45): 개선안 20261204230932_SELF 되돌리기 실행.
+- 복원: tools/packs/dev-mode/sp-first/pack.json(삭제), tools/packs/dev-mode/sp-first/contract.js(삭제), tools/packs/dev-mode/sp-first/rules/sp-first.md(삭제), tools/packs/dev-mode/sp-first/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 03:45)
+- 사용자(2026-12-05 03:45): 개선안 20261204230917_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/pack.json(삭제), tools/packs/asis-lang/powerbuilder/contract.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 03:45)
+- 사용자(2026-12-05 03:45): 개선안 20261204233545_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-fe/react19-vite-tailwind/pack.json(삭제), tools/packs/tobe-fe/react19-vite-tailwind/contract.js(삭제), tools/packs/tobe-fe/react19-vite-tailwind/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 03:45)
+- 사용자(2026-12-05 03:45): 개선안 20261204230921_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/parser/factpack.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 03:45)
+- 사용자(2026-12-05 03:45): 개선안 20261205000542_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/crosscheck_pb.py(삭제), Doc/vm_multi_project/p7/crosscheck.json(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 03:45)
+- 사용자(2026-12-05 03:45): 개선안 20261204233642_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-be/express-mssql/pack.json(삭제), tools/packs/tobe-be/express-mssql/contract.js(삭제), tools/packs/tobe-be/express-mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 03:45)
+- 사용자(2026-12-05 03:45): 개선안 20261204233833_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-db/mssql/pack.json(삭제), tools/packs/tobe-db/mssql/contract.js(삭제), tools/packs/tobe-db/mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 03:40)
+- 사용자(2026-12-05 03:40): 개선안 20261204230932_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 플랜 95줄 'SP 우선, 인라인 SQL 금지' · 7절 564줄 SP 반환 컬럼 대소문자 검사 · SAMWON docs/samwon_erp_sp.sql 있음
+- 변경: 팩 없음 → scope, allowedTargets, 룰 문서, SP 원문 파일 기준 반환 컬럼과 FE 필드 대소문자 정적 검사. DB 조회 검사는 미검증. 파일 tools/packs/dev-mode/sp-first/contract.js, tools/packs/dev-mode/sp-first/pack.json, tools/packs/dev-mode/sp-first/rules/sp-first.md, tools/packs/dev-mode/sp-first/selftest.js. 대상 밖 변경 3개(다른 작업).
+- 확인(03:40 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤. 반영 전 2026-12-05 03:37 node tools/packs/dev-mode/sp-first/selftest.js = MODULE_NOT_FOUND(빈 폴더 sp-first, rules 만 있음). 반영 뒤 2026-12-05 03:40 같은 명령 = 'PASS T5 spColumns 합성 | SP 3개 · SP_A 결과 집합 2개 · 다름 0건', 'PASS T8 SAMWON 실파일 | SP 파서 197개 · 줄 단위 CREATE PROC 197개 · 이름 중복 0개 · 결과 집합 128개(SELE
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 03:37)
+- 사용자(2026-12-05 03:37): 개선안 20261204230917_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:30~45 asisParser parse, crosscheck · 플랜 89줄 지원 판 5~2025, 확장자 9종
+- 변경: 팩 없음 → provides asisParser, 지원 판 5~2025, 확장자 srd·srw·sru·srf·srs·srm·srp·srj·sra, asisLive 없음(미검증), skills recommended 없음 표시. 파일 tools/packs/asis-lang/powerbuilder/contract.js, tools/packs/asis-lang/powerbuilder/pack.json. 대상 밖 변경 1개(다른 작업).
+- 확인(03:37 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 03:37:04 실행. node --check contract.js 통과. node contract.js 자기 검사 9/9 PASS(이름/축, provides asisParser, 판 5~2025, 확장자 9종, asisLive 미검증, skills recommended 빈 목록, members 8파일 존재, parse 인자 없음 null, 없는 폴더 null). selftest_all --only powerbuilder --no-run: 반영 전 팩 0/0 → 반영 뒤 '키 빈칸 0팩 · 미검증 계약 0팩', 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 03:35)
+- 사용자(2026-12-05 03:35): 개선안 20261204233545_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:23 tobeFe required tobeFacts, genGate · SAMWON packages/web package.json react ^19, vite ^6, tailwindcss ^4 · 23:20 1차 반영의 팩 selftest ALL PASS 8/8(T3 화면 246, T4 API 호출 629 = 정규식 629, T5 그리드 컬럼 2606 = 정규식 2606, T8 SAMWON 감시 파일 380개 변경 0) · 실패는 selftest_all.js:75 이름 비교 1건뿐임(이 안 대상 밖, 추가 항목으로 따로 등록) (반영 실패한 20261204230928_SELF 를 고친 안 · 원인 tools/packs/selftest_all.js:75 'if (axis && n
+- 변경: 팩 없음 → tobeFe 축 react19-vite-tailwind 팩. screens(App.tsx Route 의 @/features 컴포넌트), components, apiCalls(@/services/api-client 경유 get, post, put, delete, patch · proc 빈 값), gridColumns(createColumnHelper accessor, display). genGate.check = SAMWON CLAUDE.md 금지사항 1, 2 와 api-client 우회 검사, genGate.scaffold = null(미검증). 23:20 1차 반영 내용과 같게 다시 작성함. 파일 tools/packs/tobe-fe/react19-vite-tailwind/contract.js, tools/packs/tobe-fe/react19-vite-tailwind/pack.json, tools/packs/tobe-fe/react19-vite-tailwind/selftest.js. 대상 밖 변경 5개(다른 작업).
+- 확인(03:35 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: node --check contract.js, selftest.js 통과. v1 03:33:51 반영 전 파일 없음 → 반영 뒤 ALL PASS 8/8, 종료 코드 0. v2 03:34:24 반영 전 packs 0(23:19:48 기록) → 반영 뒤 packs 1, run.code 0, unverified genGate.scaffold 1건, keyGaps 0, errors 이름 비교 1건만
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 03:35)
+- 사용자(2026-12-05 03:35): 개선안 20261204230921_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = samwon_tool_review.md:143 run.js 는 상속, DW 역할, 표준버튼 판정 함수만 옮김 · pb_gap.md:76~81 조상 창 동작 펼침
+- 변경: 없음 → 조상 따라 유효 컨트롤, 이벤트 펼침, DW 역할 판정, 잘린 파일(32,770바이트) 미해결 표시, 화면 폴더별 factpack_v1 kinds + 확장 열 CSV. 파일 tools/packs/asis-lang/powerbuilder/parser/factpack.js. 대상 밖 변경 13개(다른 작업).
+- 확인(03:35 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 03:31:56 반영 전: factpack.js 없음 → 03:33~03:34 반영 뒤: node --check CHECK_OK, --selftest 'factpack.js selftest 11/11', --screen w_cm_master_070 조상 w_common_r12 ue_retrieve 행 있음(members 45행, events 219행), 창 941개 --out 임시 폴더 실행 예외 0건 '## summary {"screens":941,"unresolvedScreens":870}'
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 03:34)
+- 사용자(2026-12-05 03:34): 개선안 20261205000542_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 요청 '파서 교차검증' · 원천 3,865파일(pb_gap.md:22). 20261204230924_SELF 반영 결과 두 해석기 차이 1,977행이 원인 23종으로 분류됨. 해석기 수정은 별도 추가 항목 11건이 맡음 (반영 실패한 20261204230924_SELF 를 고친 안 · 원인 검증 기대값 '대상 3,864파일, 차이 0'(repair_20261204230924_SELF.json:11)은 대상 밖 해석기 파일 parser/pbscript.js, parser/srd.js, parser/sql.js, parser_py/pb_parse.py 를 고쳐야 나오는 값임. 반영 결과(2026-12-04 23:58:58~23:59:33) 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행. 차
+- 변경: 없음 → 파일 1개를 구현 A(pbscript.parseFile, srd.parseSrdFile, sql.extractTables)와 구현 B(pb_parse.parse_file)로 각각 해석함. 결과를 파일, 종류, 행 단위로 비교해 차이 행 목록과 원인 분류를 crosscheck.json 에 냄. 맞춤 규칙은 표기 차이만 맞추고 사실 행을 빼지 않음. 해석기 파일은 읽기만 함. 파일 없음. 대상 밖 변경 6개(다른 작업).
+- 확인(03:34 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전(2026-12-05 03:33:13): crosscheck_pb.py 없음(Errno 2), crosscheck.json 없음, 미측정 → 반영 뒤: cmp 원본 일치(cmp_ok), py_compile compile_ok, v1 --selftest 03:33:27 26/26 ALL PASS, v2 전체 실행 03:33:32~03:34:11 대상 3,864파일(zip 1 제외), 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행, crosscheck.json JSON 읽힘
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 03:32)
+- 사용자(2026-12-05 03:32): 개선안 20261204233642_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:25 tobeBe 필수 genGate · packages/api express ^5, mssql ^11 · 2026-12-04 Grep(SAMWON_PartnerERP/packages/api/src/routes, \b(dbQuery|dbQueryOne|dbExecute)\b, import 줄 제외) = auth.routes.ts 6, cm.routes.ts 2, pr.routes.ts 9, 합계 17 · 직전 안의 6곳은 '\s*\(' 패턴이라 dbQueryOne<any>( 같은 타입 인자 호출 11곳이 빠진 값 · 직전 반영 결과 contract.js check total 17, selftest 17/17 통과 (반영 실패한 20261204230931_SELF 를 고친 안 ·
+- 변경: 팩 없음 → 엔드포인트와 SP 대응 추출, genGate.check = 직접 SQL 호출 위치 목록(dbQuery, dbQueryOne, dbExecute 에 SQL 문자열, 타입 인자 dbQueryOne<T>( 포함, import 줄 제외), scaffold null(미검증). SAMWON 저장소는 읽기만 함. 파일 tools/packs/tobe-be/express-mssql/contract.js, tools/packs/tobe-be/express-mssql/pack.json, tools/packs/tobe-be/express-mssql/selftest.js. 대상 밖 변경 5개(다른 작업).
+- 확인(03:32 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 03:31:49 실행. node --check contract.js exit=0, selftest.js exit=0, pack.json JSON OK. v1: 반영 전 팩 없음(실행 불가) → 반영 뒤 total 17, auth 6(24,38,97,103,113,119), cm 2(128,566), pr 9(54,1997,2007,2624,2629,2652,2674,2679,2699). v2: 반영 전 파일 없음 → 반영 뒤 '합계 8/8 통과'(check 17 / 원문 17). 03:31:31 1차 실행에서 s
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 03:30)
+- 사용자(2026-12-05 03:30): 개선안 20261204233833_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:109 같은 DB 면 convert 는 원문 그대로, rules 는 빈 목록. 플랜 94줄 SAMWON TO-BE DB mssql(변환 없음). 23:18:24 반영 시도 결과 팩 자체 시험 6/6 통과, 이름 오류 1건만 남음(selftest_all.js:75, 이름 비교 수정은 20261204233547_SELF 대기 중). 그 안의 contract_v1.json axes[].packs 에 tobeDb mssql 이 들어가야 이름 오류가 사라짐 (반영 실패한 20261204230933_SELF 를 고친 안 · 원인 검증 기대값 오류. tools/packs/selftest_all.js:75 가 팩 이름을 contract_v1.json:26 tobeDb 축 이름 oracle19
+- 변경: tobeDb mssql 팩 없음 → pack.json(name mssql, axis tobeDb, provides dbConvert, project PartnerERP_SAMWON), contract.js(convert 는 원문 반환, rules 는 빈 목록), selftest.js(T1~T6). 파일 tools/packs/tobe-db/mssql/contract.js, tools/packs/tobe-db/mssql/pack.json, tools/packs/tobe-db/mssql/selftest.js. 대상 밖 변경 3개(다른 작업).
+- 확인(03:30 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 03:30:04 반영 전: selftest.js 파일 없음(MODULE_NOT_FOUND), selftest_all --only mssql 팩 1/1 ALL PASS → 03:30:35 반영 뒤: selftest.js '결과 6/6 통과' 종료 코드 0, selftest_all --only mssql 팩 2개, tobeDb mssql pass 6 fail 0, covered ['dbConvert'], keyGaps [], 오류는 이름 비교 1건(20261204233547_SELF 대기)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 03:25)
+- 사용자(2026-12-05 03:25): 개선안 20261204230932_SELF 되돌리기 실행.
+- 복원: tools/packs/dev-mode/sp-first/pack.json(삭제), tools/packs/dev-mode/sp-first/contract.js(삭제), tools/packs/dev-mode/sp-first/rules/sp-first.md(삭제), tools/packs/dev-mode/sp-first/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 03:25)
+- 사용자(2026-12-05 03:25): 개선안 20261204230917_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/pack.json(삭제), tools/packs/asis-lang/powerbuilder/contract.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 03:25)
+- 사용자(2026-12-05 03:25): 개선안 20261205000542_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/crosscheck_pb.py(삭제), Doc/vm_multi_project/p7/crosscheck.json(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 03:25)
+- 사용자(2026-12-05 03:25): 개선안 20261204233545_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-fe/react19-vite-tailwind/pack.json(삭제), tools/packs/tobe-fe/react19-vite-tailwind/contract.js(삭제), tools/packs/tobe-fe/react19-vite-tailwind/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 03:25)
+- 사용자(2026-12-05 03:25): 개선안 20261204230921_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/parser/factpack.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 03:25)
+- 사용자(2026-12-05 03:25): 개선안 20261204233642_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-be/express-mssql/pack.json(삭제), tools/packs/tobe-be/express-mssql/contract.js(삭제), tools/packs/tobe-be/express-mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 03:25)
+- 사용자(2026-12-05 03:25): 개선안 20261204233833_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-db/mssql/pack.json(삭제), tools/packs/tobe-db/mssql/contract.js(삭제), tools/packs/tobe-db/mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 03:21)
+- 사용자(2026-12-05 03:21): 개선안 20261204230932_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 플랜 95줄 'SP 우선, 인라인 SQL 금지' · 7절 564줄 SP 반환 컬럼 대소문자 검사 · SAMWON docs/samwon_erp_sp.sql 있음
+- 변경: 팩 없음 → scope, allowedTargets, 룰 문서, SP 원문 파일 기준 반환 컬럼과 FE 필드 대소문자 정적 검사. DB 조회 검사는 미검증. 파일 tools/packs/dev-mode/sp-first/contract.js, tools/packs/dev-mode/sp-first/pack.json, tools/packs/dev-mode/sp-first/rules/sp-first.md, tools/packs/dev-mode/sp-first/selftest.js. 대상 밖 변경 5개(다른 작업).
+- 확인(03:21 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 없음 → 반영 뒤 ALL PASS. node --check contract.js, selftest.js 통과, pack.json JSON 해석 OK. selftest 11/11 통과(2026-12-05 03:20:36): T3 scope 7건 일치, T5 SP 원문 해석 11건 일치, T9 작은 프로젝트 화면 5(일치 1, 차이 1, 미검증 3), 인라인 SQL 2곳, T11 SAMWON 원문 8개 파일 정의 수 grep 실측과 일치(520), 인라인 SQL 17곳 grep 실측 일치, PR_MASTER_160 미검증(SP
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 03:17)
+- 사용자(2026-12-05 03:17): 개선안 20261204230917_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:30~45 asisParser parse, crosscheck · 플랜 89줄 지원 판 5~2025, 확장자 9종
+- 변경: 팩 없음 → provides asisParser, 지원 판 5~2025, 확장자 srd·srw·sru·srf·srs·srm·srp·srj·sra, asisLive 없음(미검증), skills recommended 없음 표시. 파일 tools/packs/asis-lang/powerbuilder/contract.js, tools/packs/asis-lang/powerbuilder/pack.json. 대상 밖 변경 1개(다른 작업).
+- 확인(03:17 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 03:16:29 반영 전: 'SOME FAIL 팩 0/0 · 키 빈칸 0팩' packs 0 → 03:17:08 반영 뒤: 'SOME FAIL 팩 0/1 · 키 빈칸 0팩 · 미검증 계약 0팩' keyGaps []. node --check contract.js 통과. node contract.js 'ALL PASS 10/10'(확장자 9종, pb_parse.py FORMATS 9종 일치, 지원 판 5~2025, 실측 미검증, members 없는 파일 0건)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 03:15)
+- 사용자(2026-12-05 03:15): 개선안 20261205000542_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 요청 '파서 교차검증' · 원천 3,865파일(pb_gap.md:22). 20261204230924_SELF 반영 결과 두 해석기 차이 1,977행이 원인 23종으로 분류됨. 해석기 수정은 별도 추가 항목 11건이 맡음 (반영 실패한 20261204230924_SELF 를 고친 안 · 원인 검증 기대값 '대상 3,864파일, 차이 0'(repair_20261204230924_SELF.json:11)은 대상 밖 해석기 파일 parser/pbscript.js, parser/srd.js, parser/sql.js, parser_py/pb_parse.py 를 고쳐야 나오는 값임. 반영 결과(2026-12-04 23:58:58~23:59:33) 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행. 차
+- 변경: 없음 → 파일 1개를 구현 A(pbscript.parseFile, srd.parseSrdFile, sql.extractTables)와 구현 B(pb_parse.parse_file)로 각각 해석함. 결과를 파일, 종류, 행 단위로 비교해 차이 행 목록과 원인 분류를 crosscheck.json 에 냄. 맞춤 규칙은 표기 차이만 맞추고 사실 행을 빼지 않음. 해석기 파일은 읽기만 함. 파일 tools/packs/asis-lang/powerbuilder/crosscheck_pb.py. 대상 밖 변경 5개(다른 작업).
+- 확인(03:15 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전: 두 파일 없음(ls: No such file or directory, 03:11:14) 미측정 → 반영 뒤: py_compile OK, --selftest 26/26 ALL PASS, 전체 실행 대상 3,864파일(zip 1 제외), 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행, crosscheck.json JSON 읽힘 (2026-12-05 03:15:20)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 03:13)
+- 사용자(2026-12-05 03:13): 개선안 20261204233545_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:23 tobeFe required tobeFacts, genGate · SAMWON packages/web package.json react ^19, vite ^6, tailwindcss ^4 · 23:20 1차 반영의 팩 selftest ALL PASS 8/8(T3 화면 246, T4 API 호출 629 = 정규식 629, T5 그리드 컬럼 2606 = 정규식 2606, T8 SAMWON 감시 파일 380개 변경 0) · 실패는 selftest_all.js:75 이름 비교 1건뿐임(이 안 대상 밖, 추가 항목으로 따로 등록) (반영 실패한 20261204230928_SELF 를 고친 안 · 원인 tools/packs/selftest_all.js:75 'if (axis && n
+- 변경: 팩 없음 → tobeFe 축 react19-vite-tailwind 팩. screens(App.tsx Route 의 @/features 컴포넌트), components, apiCalls(@/services/api-client 경유 get, post, put, delete, patch · proc 빈 값), gridColumns(createColumnHelper accessor, display). genGate.check = SAMWON CLAUDE.md 금지사항 1, 2 와 api-client 우회 검사, genGate.scaffold = null(미검증). 23:20 1차 반영 내용과 같게 다시 작성함. 파일 tools/packs/tobe-fe/react19-vite-tailwind/contract.js, tools/packs/tobe-fe/react19-vite-tailwind/pack.json, tools/packs/tobe-fe/react19-vite-tailwind/selftest.js. 대상 밖 변경 3개(다른 작업).
+- 확인(03:13 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤. v1: selftest.js 파일 없음(MODULE_NOT_FOUND, 03:10:38) → 종료 코드 0, ALL PASS 8/8(03:13:12). v2: 팩 0/0, packs 0(03:10:38) → packs 1, run.code 0, unverified genGate.scaffold 1건, keyGaps 0, errors 이름 비교 1건(03:13:26). node --check contract.js, selftest.js 통과(SYNTAX_OK)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 03:11)
+- 사용자(2026-12-05 03:11): 개선안 20261204230921_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = samwon_tool_review.md:143 run.js 는 상속, DW 역할, 표준버튼 판정 함수만 옮김 · pb_gap.md:76~81 조상 창 동작 펼침
+- 변경: 없음 → 조상 따라 유효 컨트롤, 이벤트 펼침, DW 역할 판정, 잘린 파일(32,770바이트) 미해결 표시, 화면 폴더별 factpack_v1 kinds + 확장 열 CSV. 파일 없음. 대상 밖 변경 8개(다른 작업).
+- 확인(03:11 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤. node factpack.js --screen w_cm_master_070: MODULE_NOT_FOUND(03:10) → 조상 w_common_r12.srw:157 ue_retrieve 행 있음(03:10:45, files 25, members 214, controls 23, events 190, props 161, endpoints 11, dw_links 7). node --check factpack.js 오류 없음. node factpack.js --selftest 'factpack.js selftest
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 03:10)
+- 사용자(2026-12-05 03:10): 개선안 20261204233642_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:25 tobeBe 필수 genGate · packages/api express ^5, mssql ^11 · 2026-12-04 Grep(SAMWON_PartnerERP/packages/api/src/routes, \b(dbQuery|dbQueryOne|dbExecute)\b, import 줄 제외) = auth.routes.ts 6, cm.routes.ts 2, pr.routes.ts 9, 합계 17 · 직전 안의 6곳은 '\s*\(' 패턴이라 dbQueryOne<any>( 같은 타입 인자 호출 11곳이 빠진 값 · 직전 반영 결과 contract.js check total 17, selftest 17/17 통과 (반영 실패한 20261204230931_SELF 를 고친 안 ·
+- 변경: 팩 없음 → 엔드포인트와 SP 대응 추출, genGate.check = 직접 SQL 호출 위치 목록(dbQuery, dbQueryOne, dbExecute 에 SQL 문자열, 타입 인자 dbQueryOne<T>( 포함, import 줄 제외), scaffold null(미검증). SAMWON 저장소는 읽기만 함. 파일 tools/packs/tobe-be/express-mssql/contract.js, tools/packs/tobe-be/express-mssql/pack.json, tools/packs/tobe-be/express-mssql/selftest.js. 대상 밖 변경 5개(다른 작업).
+- 확인(03:10 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전(2026-12-05 03:08:50): express-mssql 폴더 비어 있음, contract.js 실행 시 모듈 없음 오류(실행 불가) → 반영 뒤(2026-12-05 03:10:27): node --check 2개 파일 통과(SYNTAX_OK), contract.js check total 17(auth 6, cm 2, pr 9 줄 번호 기대값과 같음), selftest 합계 9/9 통과(check 17 / 원문 17)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 03:09)
+- 사용자(2026-12-05 03:09): 개선안 20261204233833_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:109 같은 DB 면 convert 는 원문 그대로, rules 는 빈 목록. 플랜 94줄 SAMWON TO-BE DB mssql(변환 없음). 23:18:24 반영 시도 결과 팩 자체 시험 6/6 통과, 이름 오류 1건만 남음(selftest_all.js:75, 이름 비교 수정은 20261204233547_SELF 대기 중). 그 안의 contract_v1.json axes[].packs 에 tobeDb mssql 이 들어가야 이름 오류가 사라짐 (반영 실패한 20261204230933_SELF 를 고친 안 · 원인 검증 기대값 오류. tools/packs/selftest_all.js:75 가 팩 이름을 contract_v1.json:26 tobeDb 축 이름 oracle19
+- 변경: tobeDb mssql 팩 없음 → pack.json(name mssql, axis tobeDb, provides dbConvert, project PartnerERP_SAMWON), contract.js(convert 는 원문 반환, rules 는 빈 목록), selftest.js(T1~T6). 파일 tools/packs/tobe-db/mssql/contract.js, tools/packs/tobe-db/mssql/pack.json, tools/packs/tobe-db/mssql/selftest.js. 대상 밖 변경 2개(다른 작업).
+- 확인(03:09 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 03:09 KST. node --check contract.js, selftest.js 통과. selftest.js '결과 6/6 통과' exit 0 (반영 전 파일 없음 → 반영 뒤 6/6). selftest_all --only mssql 'SOME FAIL 팩 1/2' (반영 전 팩 1/1 → 반영 뒤 팩 2개, tobeDb mssql 오류는 이름 비교 1건만, 기대값과 같음)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 03:03)
+- 사용자(2026-12-05 03:03): 개선안 20261204230932_SELF 되돌리기 실행.
+- 복원: tools/packs/dev-mode/sp-first/pack.json(삭제), tools/packs/dev-mode/sp-first/contract.js(삭제), tools/packs/dev-mode/sp-first/rules/sp-first.md(삭제), tools/packs/dev-mode/sp-first/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 03:03)
+- 사용자(2026-12-05 03:03): 개선안 20261204230917_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/pack.json(삭제), tools/packs/asis-lang/powerbuilder/contract.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 03:03)
+- 사용자(2026-12-05 03:03): 개선안 20261204230921_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/parser/factpack.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 03:03)
+- 사용자(2026-12-05 03:03): 개선안 20261204233545_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-fe/react19-vite-tailwind/pack.json(삭제), tools/packs/tobe-fe/react19-vite-tailwind/contract.js(삭제), tools/packs/tobe-fe/react19-vite-tailwind/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 03:03)
+- 사용자(2026-12-05 03:03): 개선안 20261205000542_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/crosscheck_pb.py(삭제), Doc/vm_multi_project/p7/crosscheck.json(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 03:03)
+- 사용자(2026-12-05 03:03): 개선안 20261204233642_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-be/express-mssql/pack.json(삭제), tools/packs/tobe-be/express-mssql/contract.js(삭제), tools/packs/tobe-be/express-mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 03:03)
+- 사용자(2026-12-05 03:03): 개선안 20261204233833_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-db/mssql/pack.json(삭제), tools/packs/tobe-db/mssql/contract.js(삭제), tools/packs/tobe-db/mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 03:00)
+- 사용자(2026-12-05 03:00): 개선안 20261204230932_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 플랜 95줄 'SP 우선, 인라인 SQL 금지' · 7절 564줄 SP 반환 컬럼 대소문자 검사 · SAMWON docs/samwon_erp_sp.sql 있음
+- 변경: 팩 없음 → scope, allowedTargets, 룰 문서, SP 원문 파일 기준 반환 컬럼과 FE 필드 대소문자 정적 검사. DB 조회 검사는 미검증. 파일 tools/packs/dev-mode/sp-first/contract.js, tools/packs/dev-mode/sp-first/pack.json, tools/packs/dev-mode/sp-first/rules/sp-first.md, tools/packs/dev-mode/sp-first/selftest.js. 대상 밖 변경 5개(다른 작업).
+- 확인(03:00 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: selftest: 반영 전 없음(폴더 없음) → 반영 뒤 ALL PASS 9/9. node tools/packs/dev-mode/sp-first/selftest.js, 2026-12-05 02:59:57. 추가: python -u tools/Docs/doc_style.py rules/sp-first.md → 위반 1(추측) → 고친 뒤 위반 0
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 02:58)
+- 사용자(2026-12-05 02:58): 개선안 20261204230917_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:30~45 asisParser parse, crosscheck · 플랜 89줄 지원 판 5~2025, 확장자 9종
+- 변경: 팩 없음 → provides asisParser, 지원 판 5~2025, 확장자 srd·srw·sru·srf·srs·srm·srp·srj·sra, asisLive 없음(미검증), skills recommended 없음 표시. 파일 tools/packs/asis-lang/powerbuilder/contract.js, tools/packs/asis-lang/powerbuilder/pack.json. 대상 밖 변경 2개(다른 작업).
+- 확인(02:58 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-04T17:56:54Z 반영 전 RESULT packs 0 → 2026-12-04T17:57:38Z 반영 뒤 RESULT packs 1, keyGaps [], unverified []. node --check contract.js 통과, node contract.js 자기 시험 PASS 10건 ALL PASS
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 02:55)
+- 사용자(2026-12-05 02:55): 개선안 20261204230921_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = samwon_tool_review.md:143 run.js 는 상속, DW 역할, 표준버튼 판정 함수만 옮김 · pb_gap.md:76~81 조상 창 동작 펼침
+- 변경: 없음 → 조상 따라 유효 컨트롤, 이벤트 펼침, DW 역할 판정, 잘린 파일(32,770바이트) 미해결 표시, 화면 폴더별 factpack_v1 kinds + 확장 열 CSV. 파일 tools/packs/asis-lang/powerbuilder/parser/factpack.js. 대상 밖 변경 12개(다른 작업).
+- 확인(02:55 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤. node factpack.js --screen w_cm_master_070: 파일 없음(MODULE_NOT_FOUND, 02:51:22) → 조상 w_common_r12.srw:157 ue_retrieve 행 있음(02:55:25). node --check factpack.js: CHECK_OK. node factpack.js --selftest: 10/10. node factpack.js --all: windows 941, ok 941, errors 0, 13568ms(02:55:04~02:55:17, 출력
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 02:54)
+- 사용자(2026-12-05 02:54): 개선안 20261204233545_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:23 tobeFe required tobeFacts, genGate · SAMWON packages/web package.json react ^19, vite ^6, tailwindcss ^4 · 23:20 1차 반영의 팩 selftest ALL PASS 8/8(T3 화면 246, T4 API 호출 629 = 정규식 629, T5 그리드 컬럼 2606 = 정규식 2606, T8 SAMWON 감시 파일 380개 변경 0) · 실패는 selftest_all.js:75 이름 비교 1건뿐임(이 안 대상 밖, 추가 항목으로 따로 등록) (반영 실패한 20261204230928_SELF 를 고친 안 · 원인 tools/packs/selftest_all.js:75 'if (axis && n
+- 변경: 팩 없음 → tobeFe 축 react19-vite-tailwind 팩. screens(App.tsx Route 의 @/features 컴포넌트), components, apiCalls(@/services/api-client 경유 get, post, put, delete, patch · proc 빈 값), gridColumns(createColumnHelper accessor, display). genGate.check = SAMWON CLAUDE.md 금지사항 1, 2 와 api-client 우회 검사, genGate.scaffold = null(미검증). 23:20 1차 반영 내용과 같게 다시 작성함. 파일 tools/packs/tobe-fe/react19-vite-tailwind/contract.js, tools/packs/tobe-fe/react19-vite-tailwind/pack.json, tools/packs/tobe-fe/react19-vite-tailwind/selftest.js. 대상 밖 변경 3개(다른 작업).
+- 확인(02:54 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 02:50:53 selftest_all --only react19-vite-tailwind = 'SOME FAIL 팩 0/0', packs 0, 팩 폴더 없음 → 반영 뒤 02:53 node --check contract.js, selftest.js 통과. 02:53:29 selftest.js = ALL PASS 8/8(화면 246, API 629 = 정규식 629, 그리드 컬럼 2606 = 정규식 2606, SAMWON 400개 파일 변경 0). 02:53:41 selftest_all = packs 1, run.code 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 02:53)
+- 사용자(2026-12-05 02:53): 개선안 20261205000542_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 요청 '파서 교차검증' · 원천 3,865파일(pb_gap.md:22). 20261204230924_SELF 반영 결과 두 해석기 차이 1,977행이 원인 23종으로 분류됨. 해석기 수정은 별도 추가 항목 11건이 맡음 (반영 실패한 20261204230924_SELF 를 고친 안 · 원인 검증 기대값 '대상 3,864파일, 차이 0'(repair_20261204230924_SELF.json:11)은 대상 밖 해석기 파일 parser/pbscript.js, parser/srd.js, parser/sql.js, parser_py/pb_parse.py 를 고쳐야 나오는 값임. 반영 결과(2026-12-04 23:58:58~23:59:33) 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행. 차
+- 변경: 없음 → 파일 1개를 구현 A(pbscript.parseFile, srd.parseSrdFile, sql.extractTables)와 구현 B(pb_parse.parse_file)로 각각 해석함. 결과를 파일, 종류, 행 단위로 비교해 차이 행 목록과 원인 분류를 crosscheck.json 에 냄. 맞춤 규칙은 표기 차이만 맞추고 사실 행을 빼지 않음. 해석기 파일은 읽기만 함. 파일 없음. 대상 밖 변경 5개(다른 작업).
+- 확인(02:53 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전(2026-12-05 02:52:06): crosscheck_pb.py 없음(Errno 2), crosscheck.json 없음, 미측정. 반영 뒤: cmp 원본 일치, ast 구문 검사 compile_ok. v1 --selftest 02:52:16 26/26 ALL PASS. v2 전체 실행 02:52:21~02:53:05 대상 3,864파일(zip 1 제외), 차이 1,977행, 차이 파일 526/3,864, 원인 23종(C02 728, C42 483, C10a 186 등), unclassified_rows 0, cros
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 02:50)
+- 사용자(2026-12-05 02:50): 개선안 20261204233642_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:25 tobeBe 필수 genGate · packages/api express ^5, mssql ^11 · 2026-12-04 Grep(SAMWON_PartnerERP/packages/api/src/routes, \b(dbQuery|dbQueryOne|dbExecute)\b, import 줄 제외) = auth.routes.ts 6, cm.routes.ts 2, pr.routes.ts 9, 합계 17 · 직전 안의 6곳은 '\s*\(' 패턴이라 dbQueryOne<any>( 같은 타입 인자 호출 11곳이 빠진 값 · 직전 반영 결과 contract.js check total 17, selftest 17/17 통과 (반영 실패한 20261204230931_SELF 를 고친 안 ·
+- 변경: 팩 없음 → 엔드포인트와 SP 대응 추출, genGate.check = 직접 SQL 호출 위치 목록(dbQuery, dbQueryOne, dbExecute 에 SQL 문자열, 타입 인자 dbQueryOne<T>( 포함, import 줄 제외), scaffold null(미검증). SAMWON 저장소는 읽기만 함. 파일 tools/packs/tobe-be/express-mssql/contract.js, tools/packs/tobe-be/express-mssql/pack.json, tools/packs/tobe-be/express-mssql/selftest.js. 대상 밖 변경 4개(다른 작업).
+- 확인(02:50 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 02:50 실행. 반영 전 팩 폴더 없음(v1, v2 실행 불가) → 반영 뒤 node --check 2파일 SYNTAX_OK, v1 total 17(auth 6, cm 2, pr 9 줄 번호 기대값과 일치), v2 '합계 8/8 통과', 'check 17 / 원문 17'
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 02:50)
+- 사용자(2026-12-05 02:50): 개선안 20261204233833_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:109 같은 DB 면 convert 는 원문 그대로, rules 는 빈 목록. 플랜 94줄 SAMWON TO-BE DB mssql(변환 없음). 23:18:24 반영 시도 결과 팩 자체 시험 6/6 통과, 이름 오류 1건만 남음(selftest_all.js:75, 이름 비교 수정은 20261204233547_SELF 대기 중). 그 안의 contract_v1.json axes[].packs 에 tobeDb mssql 이 들어가야 이름 오류가 사라짐 (반영 실패한 20261204230933_SELF 를 고친 안 · 원인 검증 기대값 오류. tools/packs/selftest_all.js:75 가 팩 이름을 contract_v1.json:26 tobeDb 축 이름 oracle19
+- 변경: tobeDb mssql 팩 없음 → pack.json(name mssql, axis tobeDb, provides dbConvert, project PartnerERP_SAMWON), contract.js(convert 는 원문 반환, rules 는 빈 목록), selftest.js(T1~T6). 파일 tools/packs/tobe-db/mssql/contract.js, tools/packs/tobe-db/mssql/pack.json, tools/packs/tobe-db/mssql/selftest.js. 대상 밖 변경 2개(다른 작업).
+- 확인(02:50 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 02:48:46 반영 전: selftest.js 없음(MODULE_NOT_FOUND), selftest_all --only mssql 팩 1/1 ALL PASS. 02:49:46 반영 뒤: node --check contract.js, selftest.js 통과, selftest.js '결과 6/6 통과' 종료 코드 0. 02:49:47 selftest_all --only mssql 팩 2개, tobeDb mssql pass 6 fail 0 covered dbConvert keyGaps [] errors 1건(이름 비교, 기대값),
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 02:44)
+- 사용자(2026-12-05 02:44): 개선안 20261204230932_SELF 되돌리기 실행.
+- 복원: tools/packs/dev-mode/sp-first/pack.json(삭제), tools/packs/dev-mode/sp-first/contract.js(삭제), tools/packs/dev-mode/sp-first/rules/sp-first.md(삭제), tools/packs/dev-mode/sp-first/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 02:43)
+- 사용자(2026-12-05 02:43): 개선안 20261204230917_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/pack.json(삭제), tools/packs/asis-lang/powerbuilder/contract.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 02:43)
+- 사용자(2026-12-05 02:43): 개선안 20261205000542_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/crosscheck_pb.py(삭제), Doc/vm_multi_project/p7/crosscheck.json(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 02:43)
+- 사용자(2026-12-05 02:43): 개선안 20261204230921_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/parser/factpack.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 02:43)
+- 사용자(2026-12-05 02:43): 개선안 20261204233545_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-fe/react19-vite-tailwind/pack.json(삭제), tools/packs/tobe-fe/react19-vite-tailwind/contract.js(삭제), tools/packs/tobe-fe/react19-vite-tailwind/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 02:43)
+- 사용자(2026-12-05 02:43): 개선안 20261204233642_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-be/express-mssql/pack.json(삭제), tools/packs/tobe-be/express-mssql/contract.js(삭제), tools/packs/tobe-be/express-mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 02:43)
+- 사용자(2026-12-05 02:43): 개선안 20261204233833_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-db/mssql/pack.json(삭제), tools/packs/tobe-db/mssql/contract.js(삭제), tools/packs/tobe-db/mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 02:36)
+- 사용자(2026-12-05 02:36): 개선안 20261204230932_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 플랜 95줄 'SP 우선, 인라인 SQL 금지' · 7절 564줄 SP 반환 컬럼 대소문자 검사 · SAMWON docs/samwon_erp_sp.sql 있음
+- 변경: 팩 없음 → scope, allowedTargets, 룰 문서, SP 원문 파일 기준 반환 컬럼과 FE 필드 대소문자 정적 검사. DB 조회 검사는 미검증. 파일 tools/packs/dev-mode/sp-first/contract.js, tools/packs/dev-mode/sp-first/pack.json, tools/packs/dev-mode/sp-first/rules/sp-first.md, tools/packs/dev-mode/sp-first/selftest.js. 대상 밖 변경 6개(다른 작업).
+- 확인(02:36 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤: selftest 없음(MODULE_NOT_FOUND) → ALL PASS 10/10. 2026-12-05 02:35:57 실행. 출력 줄: 'PASS T9 SAMWON 실파일 | PU_STOCK_200 ↔ SP_WEB_PU_LAYOUT_LIST 컬럼 6 같음 4 대소문자 0 없음 0 · PR_PLAN_040 ↔ SP_MB_PR_PLAN_010_02 컬럼 19 화면 36 같음 13 대소문자 0 없음 23', 'PASS T10 전체 해석 | SP 197개 · 못 찾음 0 · 결과 없음 69 · 결과 집합 139 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 02:26)
+- 사용자(2026-12-05 02:26): 개선안 20261204230917_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:30~45 asisParser parse, crosscheck · 플랜 89줄 지원 판 5~2025, 확장자 9종
+- 변경: 팩 없음 → provides asisParser, 지원 판 5~2025, 확장자 srd·srw·sru·srf·srs·srm·srp·srj·sra, asisLive 없음(미검증), skills recommended 없음 표시. 파일 tools/packs/asis-lang/powerbuilder/contract.js, tools/packs/asis-lang/powerbuilder/pack.json. 대상 밖 변경 1개(다른 작업).
+- 확인(02:26 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-04T17:25:25Z(KST 12-05 02:25) 반영 전 selftest_all --only powerbuilder --no-run: packs 0 → 2026-12-04T17:26:19Z 반영 뒤 packs 1, keyGaps [], errors 1(팩 이름 비교). node --check contract.js 통과. node contract.js: 'selftest 18/18 PASS, FAIL 0'(확장자 9종, 지원 판 5~2025, 검증 판 5·8·10.5 = KNOWN_RELEASES, asisLive
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 02:24)
+- 사용자(2026-12-05 02:24): 개선안 20261205000542_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 요청 '파서 교차검증' · 원천 3,865파일(pb_gap.md:22). 20261204230924_SELF 반영 결과 두 해석기 차이 1,977행이 원인 23종으로 분류됨. 해석기 수정은 별도 추가 항목 11건이 맡음 (반영 실패한 20261204230924_SELF 를 고친 안 · 원인 검증 기대값 '대상 3,864파일, 차이 0'(repair_20261204230924_SELF.json:11)은 대상 밖 해석기 파일 parser/pbscript.js, parser/srd.js, parser/sql.js, parser_py/pb_parse.py 를 고쳐야 나오는 값임. 반영 결과(2026-12-04 23:58:58~23:59:33) 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행. 차
+- 변경: 없음 → 파일 1개를 구현 A(pbscript.parseFile, srd.parseSrdFile, sql.extractTables)와 구현 B(pb_parse.parse_file)로 각각 해석함. 결과를 파일, 종류, 행 단위로 비교해 차이 행 목록과 원인 분류를 crosscheck.json 에 냄. 맞춤 규칙은 표기 차이만 맞추고 사실 행을 빼지 않음. 해석기 파일은 읽기만 함. 파일 없음. 대상 밖 변경 7개(다른 작업).
+- 확인(02:24 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전(2026-12-05 02:22:52): crosscheck_pb.py 없음(Errno 2), crosscheck.json 없음, 미측정. 반영 뒤: cmp 원본 일치, ast 구문 검사 compile_ok. v1 --selftest 02:23:01 26/26 ALL PASS. v2 전체 실행 02:23:09~02:23:51 대상 3,864파일(zip 1 제외), 차이 1,977행, 차이 파일 526/3,864, unclassified_rows 0, crosscheck.json(865,101바이트) JSON 읽힘. 원인 23
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 02:24)
+- 사용자(2026-12-05 02:24): 개선안 20261204230921_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = samwon_tool_review.md:143 run.js 는 상속, DW 역할, 표준버튼 판정 함수만 옮김 · pb_gap.md:76~81 조상 창 동작 펼침
+- 변경: 없음 → 조상 따라 유효 컨트롤, 이벤트 펼침, DW 역할 판정, 잘린 파일(32,770바이트) 미해결 표시, 화면 폴더별 factpack_v1 kinds + 확장 열 CSV. 파일 tools/packs/asis-lang/powerbuilder/parser/factpack.js. 대상 밖 변경 12개(다른 작업).
+- 확인(02:24 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 02:23:37 node --check factpack.js 통과 · node factpack.js --selftest 10/10 PASS · node factpack.js --screen w_cm_master_070: 조상 체인 w_cm_master_070 → w_common_r12 → w_common → window, counts files 10, members 99, controls 23, events 157, endpoints 11, dw_links 7, unresolved 0, inheritedEvent
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 02:22)
+- 사용자(2026-12-05 02:22): 개선안 20261204233545_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:23 tobeFe required tobeFacts, genGate · SAMWON packages/web package.json react ^19, vite ^6, tailwindcss ^4 · 23:20 1차 반영의 팩 selftest ALL PASS 8/8(T3 화면 246, T4 API 호출 629 = 정규식 629, T5 그리드 컬럼 2606 = 정규식 2606, T8 SAMWON 감시 파일 380개 변경 0) · 실패는 selftest_all.js:75 이름 비교 1건뿐임(이 안 대상 밖, 추가 항목으로 따로 등록) (반영 실패한 20261204230928_SELF 를 고친 안 · 원인 tools/packs/selftest_all.js:75 'if (axis && n
+- 변경: 팩 없음 → tobeFe 축 react19-vite-tailwind 팩. screens(App.tsx Route 의 @/features 컴포넌트), components, apiCalls(@/services/api-client 경유 get, post, put, delete, patch · proc 빈 값), gridColumns(createColumnHelper accessor, display). genGate.check = SAMWON CLAUDE.md 금지사항 1, 2 와 api-client 우회 검사, genGate.scaffold = null(미검증). 23:20 1차 반영 내용과 같게 다시 작성함. 파일 없음. 대상 밖 변경 8개(다른 작업).
+- 확인(02:22 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 02:22:15 node --check contract.js, selftest.js 통과, pack.json JSON.parse 'syntax ok'. v1 반영 전 MODULE_NOT_FOUND → 반영 뒤 'ALL PASS 8/8' 종료 코드 0. v2 반영 전(02:21:59) packs 0, '팩 0/0' → 반영 뒤(02:22:19) packs 1, run.code 0, unverified genGate.scaffold 1건, keyGaps 0, errors 팩 이름 1건만
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 02:21)
+- 사용자(2026-12-05 02:21): 개선안 20261204233642_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:25 tobeBe 필수 genGate · packages/api express ^5, mssql ^11 · 2026-12-04 Grep(SAMWON_PartnerERP/packages/api/src/routes, \b(dbQuery|dbQueryOne|dbExecute)\b, import 줄 제외) = auth.routes.ts 6, cm.routes.ts 2, pr.routes.ts 9, 합계 17 · 직전 안의 6곳은 '\s*\(' 패턴이라 dbQueryOne<any>( 같은 타입 인자 호출 11곳이 빠진 값 · 직전 반영 결과 contract.js check total 17, selftest 17/17 통과 (반영 실패한 20261204230931_SELF 를 고친 안 ·
+- 변경: 팩 없음 → 엔드포인트와 SP 대응 추출, genGate.check = 직접 SQL 호출 위치 목록(dbQuery, dbQueryOne, dbExecute 에 SQL 문자열, 타입 인자 dbQueryOne<T>( 포함, import 줄 제외), scaffold null(미검증). SAMWON 저장소는 읽기만 함. 파일 tools/packs/tobe-be/express-mssql/contract.js, tools/packs/tobe-be/express-mssql/pack.json, tools/packs/tobe-be/express-mssql/selftest.js. 대상 밖 변경 4개(다른 작업).
+- 확인(02:21 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 02:20:52 node --check contract.js, selftest.js + pack.json JSON.parse = SYNTAX_JSON_OK. v1 반영 전 MODULE_NOT_FOUND → 반영 뒤 total 17(auth 6, cm 2, pr 9, 위치 기대값과 같음). v2 반영 전 파일 없음 → 반영 뒤 합계 12/12 통과(check 17 / 원문 17)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 02:20)
+- 사용자(2026-12-05 02:20): 개선안 20261204233833_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:109 같은 DB 면 convert 는 원문 그대로, rules 는 빈 목록. 플랜 94줄 SAMWON TO-BE DB mssql(변환 없음). 23:18:24 반영 시도 결과 팩 자체 시험 6/6 통과, 이름 오류 1건만 남음(selftest_all.js:75, 이름 비교 수정은 20261204233547_SELF 대기 중). 그 안의 contract_v1.json axes[].packs 에 tobeDb mssql 이 들어가야 이름 오류가 사라짐 (반영 실패한 20261204230933_SELF 를 고친 안 · 원인 검증 기대값 오류. tools/packs/selftest_all.js:75 가 팩 이름을 contract_v1.json:26 tobeDb 축 이름 oracle19
+- 변경: tobeDb mssql 팩 없음 → pack.json(name mssql, axis tobeDb, provides dbConvert, project PartnerERP_SAMWON), contract.js(convert 는 원문 반환, rules 는 빈 목록), selftest.js(T1~T6). 파일 tools/packs/tobe-db/mssql/contract.js, tools/packs/tobe-db/mssql/pack.json, tools/packs/tobe-db/mssql/selftest.js. 대상 밖 변경 1개(다른 작업).
+- 확인(02:20 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 02:19:04 selftest_all --only mssql: 팩 1개(asisDb mssql ok, 'ALL PASS 팩 1/1'), tobe-db/mssql 폴더 비어 있음(selftest.js 없음) → 반영 뒤 02:19:41 node --check contract.js, selftest.js 통과, selftest.js '결과 6/6 통과' 종료 코드 0 / 02:19:43 selftest_all --only mssql 팩 2개, tobeDb mssql pass 6 fail 0, covered ['dbConver
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 02:14)
+- 사용자(2026-12-05 02:14): 개선안 20261204230921_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/parser/factpack.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 02:14)
+- 사용자(2026-12-05 02:14): 개선안 20261204230932_SELF 되돌리기 실행.
+- 복원: tools/packs/dev-mode/sp-first/pack.json(삭제), tools/packs/dev-mode/sp-first/contract.js(삭제), tools/packs/dev-mode/sp-first/rules/sp-first.md(삭제), tools/packs/dev-mode/sp-first/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 02:14)
+- 사용자(2026-12-05 02:14): 개선안 20261205000542_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/crosscheck_pb.py(삭제), Doc/vm_multi_project/p7/crosscheck.json(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 02:14)
+- 사용자(2026-12-05 02:14): 개선안 20261204233545_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-fe/react19-vite-tailwind/pack.json(삭제), tools/packs/tobe-fe/react19-vite-tailwind/contract.js(삭제), tools/packs/tobe-fe/react19-vite-tailwind/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 02:14)
+- 사용자(2026-12-05 02:14): 개선안 20261204233642_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-be/express-mssql/pack.json(삭제), tools/packs/tobe-be/express-mssql/contract.js(삭제), tools/packs/tobe-be/express-mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 02:14)
+- 사용자(2026-12-05 02:14): 개선안 20261204233833_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-db/mssql/pack.json(삭제), tools/packs/tobe-db/mssql/contract.js(삭제), tools/packs/tobe-db/mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 02:11)
+- 사용자(2026-12-05 02:11): 개선안 20261204230921_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = samwon_tool_review.md:143 run.js 는 상속, DW 역할, 표준버튼 판정 함수만 옮김 · pb_gap.md:76~81 조상 창 동작 펼침
+- 변경: 없음 → 조상 따라 유효 컨트롤, 이벤트 펼침, DW 역할 판정, 잘린 파일(32,770바이트) 미해결 표시, 화면 폴더별 factpack_v1 kinds + 확장 열 CSV. 파일 tools/packs/asis-lang/powerbuilder/parser/factpack.js. 대상 밖 변경 17개(다른 작업).
+- 확인(02:11 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: node --check factpack.js → CHECK_OK · node factpack.js --selftest → 10/10 PASS · node factpack.js --screen w_cm_master_070 --out %TEMP%/pb_factpack → RESULT screens 1 errors 0, 조상 w_common_r12 ue_retrieve 행(157행) 있음, 2026-12-05 02:10:25. 반영 전 없음(파일 없음) → 반영 뒤 있음
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 02:10)
+- 사용자(2026-12-05 02:10): 개선안 20261204230932_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 플랜 95줄 'SP 우선, 인라인 SQL 금지' · 7절 564줄 SP 반환 컬럼 대소문자 검사 · SAMWON docs/samwon_erp_sp.sql 있음
+- 변경: 팩 없음 → scope, allowedTargets, 룰 문서, SP 원문 파일 기준 반환 컬럼과 FE 필드 대소문자 정적 검사. DB 조회 검사는 미검증. 파일 tools/packs/dev-mode/sp-first/pack.json. 대상 밖 변경 7개(다른 작업).
+- 확인(02:10 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 없음 → 반영 뒤 ALL PASS. 2026-12-05 02:09:29 node --check contract.js, selftest.js 통과, pack.json 읽기 정상. node tools/packs/dev-mode/sp-first/selftest.js: 'PASS T5 spColumns | 6/6', 'PASS T7 caseCheck | 불일치 1건, 없음 1건, 판정 FAIL', 'PASS T9 SAMWON CM_USER_010 | SP 원문 359개 · 연결 SP_WEB_CM_USER_LIST · 필드 19개,
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 02:09)
+- 사용자(2026-12-05 02:09): 개선안 20261205000542_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 요청 '파서 교차검증' · 원천 3,865파일(pb_gap.md:22). 20261204230924_SELF 반영 결과 두 해석기 차이 1,977행이 원인 23종으로 분류됨. 해석기 수정은 별도 추가 항목 11건이 맡음 (반영 실패한 20261204230924_SELF 를 고친 안 · 원인 검증 기대값 '대상 3,864파일, 차이 0'(repair_20261204230924_SELF.json:11)은 대상 밖 해석기 파일 parser/pbscript.js, parser/srd.js, parser/sql.js, parser_py/pb_parse.py 를 고쳐야 나오는 값임. 반영 결과(2026-12-04 23:58:58~23:59:33) 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행. 차
+- 변경: 없음 → 파일 1개를 구현 A(pbscript.parseFile, srd.parseSrdFile, sql.extractTables)와 구현 B(pb_parse.parse_file)로 각각 해석함. 결과를 파일, 종류, 행 단위로 비교해 차이 행 목록과 원인 분류를 crosscheck.json 에 냄. 맞춤 규칙은 표기 차이만 맞추고 사실 행을 빼지 않음. 해석기 파일은 읽기만 함. 파일 없음. 대상 밖 변경 11개(다른 작업).
+- 확인(02:09 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전(2026-12-05 02:07:56): crosscheck_pb.py 없음(Errno 2), crosscheck.json 없음, 미측정. 반영 뒤: cmp 원본 일치(cmp_ok), py_compile compile_ok. v1 --selftest 02:08:06 26/26 ALL PASS. v2 전체 실행 02:08:13~02:08:54 대상 3,864파일(zip 1 제외), 차이 1,977행, 차이 파일 526/3,864, unclassified_rows 0, crosscheck.json(865,101바이트) JSON 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 02:07)
+- 사용자(2026-12-05 02:07): 개선안 20261204233545_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:23 tobeFe required tobeFacts, genGate · SAMWON packages/web package.json react ^19, vite ^6, tailwindcss ^4 · 23:20 1차 반영의 팩 selftest ALL PASS 8/8(T3 화면 246, T4 API 호출 629 = 정규식 629, T5 그리드 컬럼 2606 = 정규식 2606, T8 SAMWON 감시 파일 380개 변경 0) · 실패는 selftest_all.js:75 이름 비교 1건뿐임(이 안 대상 밖, 추가 항목으로 따로 등록) (반영 실패한 20261204230928_SELF 를 고친 안 · 원인 tools/packs/selftest_all.js:75 'if (axis && n
+- 변경: 팩 없음 → tobeFe 축 react19-vite-tailwind 팩. screens(App.tsx Route 의 @/features 컴포넌트), components, apiCalls(@/services/api-client 경유 get, post, put, delete, patch · proc 빈 값), gridColumns(createColumnHelper accessor, display). genGate.check = SAMWON CLAUDE.md 금지사항 1, 2 와 api-client 우회 검사, genGate.scaffold = null(미검증). 23:20 1차 반영 내용과 같게 다시 작성함. 파일 tools/packs/tobe-fe/react19-vite-tailwind/contract.js, tools/packs/tobe-fe/react19-vite-tailwind/pack.json, tools/packs/tobe-fe/react19-vite-tailwind/selftest.js. 대상 밖 변경 1개(다른 작업).
+- 확인(02:07 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤. v1 selftest.js: 파일 없음(MODULE_NOT_FOUND) → 02:06:53 ALL PASS 8/8, 종료 코드 0. v2 selftest_all --only react19-vite-tailwind: 02:06:01 '팩 0/0' packs 0 → 02:07:04 packs 1, run.code 0, unverified 1건(genGate.scaffold), keyGaps 0, errors 1건(팩 이름 react18-nscm 과 다름)만. node --check contract.js, self
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 02:06)
+- 사용자(2026-12-05 02:06): 개선안 20261204233642_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:25 tobeBe 필수 genGate · packages/api express ^5, mssql ^11 · 2026-12-04 Grep(SAMWON_PartnerERP/packages/api/src/routes, \b(dbQuery|dbQueryOne|dbExecute)\b, import 줄 제외) = auth.routes.ts 6, cm.routes.ts 2, pr.routes.ts 9, 합계 17 · 직전 안의 6곳은 '\s*\(' 패턴이라 dbQueryOne<any>( 같은 타입 인자 호출 11곳이 빠진 값 · 직전 반영 결과 contract.js check total 17, selftest 17/17 통과 (반영 실패한 20261204230931_SELF 를 고친 안 ·
+- 변경: 팩 없음 → 엔드포인트와 SP 대응 추출, genGate.check = 직접 SQL 호출 위치 목록(dbQuery, dbQueryOne, dbExecute 에 SQL 문자열, 타입 인자 dbQueryOne<T>( 포함, import 줄 제외), scaffold null(미검증). SAMWON 저장소는 읽기만 함. 파일 tools/packs/tobe-be/express-mssql/contract.js, tools/packs/tobe-be/express-mssql/pack.json, tools/packs/tobe-be/express-mssql/selftest.js. 대상 밖 변경 4개(다른 작업).
+- 확인(02:06 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤. v1: 팩 없음, 실행 불가(02:04:34 폴더 비어 있음) → total 17, byFile auth 6, cm 2, pr 9 일치(02:05:55). v2: 파일 없음 → 'check 17 / 원문 17', 합계 5/5 통과(02:05:4x). node --check contract.js, selftest.js SYNTAX_OK(02:05:37).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 02:05)
+- 사용자(2026-12-05 02:05): 개선안 20261204233833_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:109 같은 DB 면 convert 는 원문 그대로, rules 는 빈 목록. 플랜 94줄 SAMWON TO-BE DB mssql(변환 없음). 23:18:24 반영 시도 결과 팩 자체 시험 6/6 통과, 이름 오류 1건만 남음(selftest_all.js:75, 이름 비교 수정은 20261204233547_SELF 대기 중). 그 안의 contract_v1.json axes[].packs 에 tobeDb mssql 이 들어가야 이름 오류가 사라짐 (반영 실패한 20261204230933_SELF 를 고친 안 · 원인 검증 기대값 오류. tools/packs/selftest_all.js:75 가 팩 이름을 contract_v1.json:26 tobeDb 축 이름 oracle19
+- 변경: tobeDb mssql 팩 없음 → pack.json(name mssql, axis tobeDb, provides dbConvert, project PartnerERP_SAMWON), contract.js(convert 는 원문 반환, rules 는 빈 목록), selftest.js(T1~T6). 파일 tools/packs/tobe-db/mssql/contract.js, tools/packs/tobe-db/mssql/pack.json, tools/packs/tobe-db/mssql/selftest.js. 대상 밖 변경 2개(다른 작업).
+- 확인(02:05 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: v1 파일 없음 → '결과 6/6 통과' 종료 0. v2 팩 1개(asisDb mssql ok) → 팩 2개, tobeDb mssql pass 6 fail 0 covered ['dbConvert'] keyGaps [] 오류는 이름 비교 1건만, asisDb mssql ok. node --check contract.js, selftest.js SYNTAX_OK. 측정 2026-12-05 02:04:23~02:05:00 KST
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 01:59)
+- 사용자(2026-12-05 01:59): 개선안 20261204230932_SELF 되돌리기 실행.
+- 복원: tools/packs/dev-mode/sp-first/pack.json(삭제), tools/packs/dev-mode/sp-first/contract.js(삭제), tools/packs/dev-mode/sp-first/rules/sp-first.md(삭제), tools/packs/dev-mode/sp-first/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 01:59)
+- 사용자(2026-12-05 01:59): 개선안 20261204230917_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/pack.json(삭제), tools/packs/asis-lang/powerbuilder/contract.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 01:59)
+- 사용자(2026-12-05 01:59): 개선안 20261205000542_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/crosscheck_pb.py(삭제), Doc/vm_multi_project/p7/crosscheck.json(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 01:59)
+- 사용자(2026-12-05 01:59): 개선안 20261204233545_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-fe/react19-vite-tailwind/pack.json(삭제), tools/packs/tobe-fe/react19-vite-tailwind/contract.js(삭제), tools/packs/tobe-fe/react19-vite-tailwind/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 01:59)
+- 사용자(2026-12-05 01:59): 개선안 20261204230921_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/parser/factpack.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 01:59)
+- 사용자(2026-12-05 01:59): 개선안 20261204233642_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-be/express-mssql/pack.json(삭제), tools/packs/tobe-be/express-mssql/contract.js(삭제), tools/packs/tobe-be/express-mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 01:59)
+- 사용자(2026-12-05 01:59): 개선안 20261204233833_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-db/mssql/pack.json(삭제), tools/packs/tobe-db/mssql/contract.js(삭제), tools/packs/tobe-db/mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 01:55)
+- 사용자(2026-12-05 01:55): 개선안 20261204230932_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 플랜 95줄 'SP 우선, 인라인 SQL 금지' · 7절 564줄 SP 반환 컬럼 대소문자 검사 · SAMWON docs/samwon_erp_sp.sql 있음
+- 변경: 팩 없음 → scope, allowedTargets, 룰 문서, SP 원문 파일 기준 반환 컬럼과 FE 필드 대소문자 정적 검사. DB 조회 검사는 미검증. 파일 tools/packs/dev-mode/sp-first/contract.js, tools/packs/dev-mode/sp-first/pack.json, tools/packs/dev-mode/sp-first/rules/sp-first.md, tools/packs/dev-mode/sp-first/selftest.js. 대상 밖 변경 6개(다른 작업).
+- 확인(01:55 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 없음 → 반영 뒤 ALL PASS. 2026-12-05 01:55:16 node --check contract.js, selftest.js 통과. node selftest.js: 'PASS T5 spColumns | 6/6', 'PASS T7 caseCheck | 불일치 1건, 없음 1건, 판정 FAIL · 일치 표본 PASS · SELECT * 미검증 · SP 없음 미검증', 'PASS T9 SAMWON CM_USER_010 | SP 원문 359개 · 연결 SP_WEB_CM_USER_LIST · 필드 19개, 일치 12,
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 01:55)
+- 사용자(2026-12-05 01:55): 개선안 20261204230917_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:30~45 asisParser parse, crosscheck · 플랜 89줄 지원 판 5~2025, 확장자 9종
+- 변경: 팩 없음 → provides asisParser, 지원 판 5~2025, 확장자 srd·srw·sru·srf·srs·srm·srp·srj·sra, asisLive 없음(미검증), skills recommended 없음 표시. 파일 tools/packs/asis-lang/powerbuilder/contract.js, tools/packs/asis-lang/powerbuilder/pack.json. 대상 밖 변경 4개(다른 작업).
+- 확인(01:55 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 01:55:06. node --check contract.js 통과. node contract.js 결과 PASS 12건, FAIL 0건, 종료 코드 0. selftest_all --only powerbuilder 실행 결과 run.code 0, pass 13줄(합계 줄 포함), keyGaps 0. 반영 전 팩 0/0 → 반영 뒤 키 빈칸 0팩
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 01:52)
+- 사용자(2026-12-05 01:52): 개선안 20261205000542_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 요청 '파서 교차검증' · 원천 3,865파일(pb_gap.md:22). 20261204230924_SELF 반영 결과 두 해석기 차이 1,977행이 원인 23종으로 분류됨. 해석기 수정은 별도 추가 항목 11건이 맡음 (반영 실패한 20261204230924_SELF 를 고친 안 · 원인 검증 기대값 '대상 3,864파일, 차이 0'(repair_20261204230924_SELF.json:11)은 대상 밖 해석기 파일 parser/pbscript.js, parser/srd.js, parser/sql.js, parser_py/pb_parse.py 를 고쳐야 나오는 값임. 반영 결과(2026-12-04 23:58:58~23:59:33) 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행. 차
+- 변경: 없음 → 파일 1개를 구현 A(pbscript.parseFile, srd.parseSrdFile, sql.extractTables)와 구현 B(pb_parse.parse_file)로 각각 해석함. 결과를 파일, 종류, 행 단위로 비교해 차이 행 목록과 원인 분류를 crosscheck.json 에 냄. 맞춤 규칙은 표기 차이만 맞추고 사실 행을 빼지 않음. 해석기 파일은 읽기만 함. 파일 없음. 대상 밖 변경 7개(다른 작업).
+- 확인(01:52 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전(2026-12-05 01:51:26): crosscheck_pb.py 없음(Errno 2), crosscheck.json 없음, 미측정. 반영 뒤: cmp 원본 일치, py_compile compile_ok. v1 --selftest 01:51:35 26/26 ALL PASS. v2 전체 실행 01:51:42~01:52:25 대상 3,864파일(zip 1 제외), 차이 1,977행, 차이 파일 526/3,864, unclassified_rows 0, crosscheck.json(865,101바이트) JSON 읽힘. 원인 2
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 01:50)
+- 사용자(2026-12-05 01:50): 개선안 20261204233545_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:23 tobeFe required tobeFacts, genGate · SAMWON packages/web package.json react ^19, vite ^6, tailwindcss ^4 · 23:20 1차 반영의 팩 selftest ALL PASS 8/8(T3 화면 246, T4 API 호출 629 = 정규식 629, T5 그리드 컬럼 2606 = 정규식 2606, T8 SAMWON 감시 파일 380개 변경 0) · 실패는 selftest_all.js:75 이름 비교 1건뿐임(이 안 대상 밖, 추가 항목으로 따로 등록) (반영 실패한 20261204230928_SELF 를 고친 안 · 원인 tools/packs/selftest_all.js:75 'if (axis && n
+- 변경: 팩 없음 → tobeFe 축 react19-vite-tailwind 팩. screens(App.tsx Route 의 @/features 컴포넌트), components, apiCalls(@/services/api-client 경유 get, post, put, delete, patch · proc 빈 값), gridColumns(createColumnHelper accessor, display). genGate.check = SAMWON CLAUDE.md 금지사항 1, 2 와 api-client 우회 검사, genGate.scaffold = null(미검증). 23:20 1차 반영 내용과 같게 다시 작성함. 파일 tools/packs/tobe-fe/react19-vite-tailwind/contract.js, tools/packs/tobe-fe/react19-vite-tailwind/pack.json, tools/packs/tobe-fe/react19-vite-tailwind/selftest.js. 대상 밖 변경 3개(다른 작업).
+- 확인(01:50 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤. 1) selftest.js: 01:48:49 파일 없음(MODULE_NOT_FOUND) → 01:50:18 종료 코드 0, ALL PASS 8/8. 2) selftest_all --only react19-vite-tailwind: 01:48:50 '팩 0/0', packs 0, ok false → 01:50:21 'SOME FAIL 팩 0/1 · 키 빈칸 0팩 · 미검증 계약 1팩', packs 1, run.code 0, unverified 1건(genGate.scaffold), keyGaps 0, error
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 01:48)
+- 사용자(2026-12-05 01:48): 개선안 20261204230921_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = samwon_tool_review.md:143 run.js 는 상속, DW 역할, 표준버튼 판정 함수만 옮김 · pb_gap.md:76~81 조상 창 동작 펼침
+- 변경: 없음 → 조상 따라 유효 컨트롤, 이벤트 펼침, DW 역할 판정, 잘린 파일(32,770바이트) 미해결 표시, 화면 폴더별 factpack_v1 kinds + 확장 열 CSV. 파일 없음. 대상 밖 변경 8개(다른 작업).
+- 확인(01:48 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 01:47:34 반영 전 factpack.js 없음(MODULE_NOT_FOUND) → 01:47 node --check factpack.js SYNTAX_OK, node factpack.js --selftest 'factpack.js selftest 11/11', --screen w_cm_master_070 종료 0, events.csv w_common_r12.srw:157 ue_retrieve 행(call_super before, ancestor_handler w_common.srw:753), controls
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 01:48)
+- 사용자(2026-12-05 01:48): 개선안 20261204233642_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:25 tobeBe 필수 genGate · packages/api express ^5, mssql ^11 · 2026-12-04 Grep(SAMWON_PartnerERP/packages/api/src/routes, \b(dbQuery|dbQueryOne|dbExecute)\b, import 줄 제외) = auth.routes.ts 6, cm.routes.ts 2, pr.routes.ts 9, 합계 17 · 직전 안의 6곳은 '\s*\(' 패턴이라 dbQueryOne<any>( 같은 타입 인자 호출 11곳이 빠진 값 · 직전 반영 결과 contract.js check total 17, selftest 17/17 통과 (반영 실패한 20261204230931_SELF 를 고친 안 ·
+- 변경: 팩 없음 → 엔드포인트와 SP 대응 추출, genGate.check = 직접 SQL 호출 위치 목록(dbQuery, dbQueryOne, dbExecute 에 SQL 문자열, 타입 인자 dbQueryOne<T>( 포함, import 줄 제외), scaffold null(미검증). SAMWON 저장소는 읽기만 함. 파일 tools/packs/tobe-be/express-mssql/contract.js, tools/packs/tobe-be/express-mssql/pack.json, tools/packs/tobe-be/express-mssql/selftest.js. 대상 밖 변경 5개(다른 작업).
+- 확인(01:48 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 01:47:32 node --check contract.js, selftest.js = SYNTAX_OK. 반영 전 팩 없음(실행 불가) → 반영 뒤 contract.js check total 17(auth 6, cm 2, pr 9, 줄 번호 기대와 일치). 반영 전 selftest.js 없음 → 반영 뒤 '합계 12/12 통과 · check 17 / 원문 17'. 01:47:47 node tools/packs/selftest_all.js --only express-mssql = 팩 selftest code 0 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 01:46)
+- 사용자(2026-12-05 01:46): 개선안 20261204233833_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:109 같은 DB 면 convert 는 원문 그대로, rules 는 빈 목록. 플랜 94줄 SAMWON TO-BE DB mssql(변환 없음). 23:18:24 반영 시도 결과 팩 자체 시험 6/6 통과, 이름 오류 1건만 남음(selftest_all.js:75, 이름 비교 수정은 20261204233547_SELF 대기 중). 그 안의 contract_v1.json axes[].packs 에 tobeDb mssql 이 들어가야 이름 오류가 사라짐 (반영 실패한 20261204230933_SELF 를 고친 안 · 원인 검증 기대값 오류. tools/packs/selftest_all.js:75 가 팩 이름을 contract_v1.json:26 tobeDb 축 이름 oracle19
+- 변경: tobeDb mssql 팩 없음 → pack.json(name mssql, axis tobeDb, provides dbConvert, project PartnerERP_SAMWON), contract.js(convert 는 원문 반환, rules 는 빈 목록), selftest.js(T1~T6). 파일 tools/packs/tobe-db/mssql/contract.js, tools/packs/tobe-db/mssql/pack.json, tools/packs/tobe-db/mssql/selftest.js. 대상 밖 변경 1개(다른 작업).
+- 확인(01:46 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 01:46:03 반영 전: selftest.js 없음(MODULE_NOT_FOUND), selftest_all --only mssql 팩 1/1 ALL PASS → 01:46:38 반영 뒤: node --check 2파일 통과, selftest.js '결과 6/6 통과' 종료 0, selftest_all --only mssql 팩 2개, tobeDb mssql pass 6 fail 0 keyGaps [] covered [dbConvert], errors 이름 비교 1건만(기대값과 같음)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 01:41)
+- 사용자(2026-12-05 01:41): 개선안 20261204230932_SELF 되돌리기 실행.
+- 복원: tools/packs/dev-mode/sp-first/pack.json(삭제), tools/packs/dev-mode/sp-first/contract.js(삭제), tools/packs/dev-mode/sp-first/rules/sp-first.md(삭제), tools/packs/dev-mode/sp-first/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 01:41)
+- 사용자(2026-12-05 01:41): 개선안 20261204230917_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/pack.json(삭제), tools/packs/asis-lang/powerbuilder/contract.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 01:41)
+- 사용자(2026-12-05 01:41): 개선안 20261204230921_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/parser/factpack.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 01:41)
+- 사용자(2026-12-05 01:41): 개선안 20261205000542_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/crosscheck_pb.py(삭제), Doc/vm_multi_project/p7/crosscheck.json(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 01:41)
+- 사용자(2026-12-05 01:41): 개선안 20261204233545_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-fe/react19-vite-tailwind/pack.json(삭제), tools/packs/tobe-fe/react19-vite-tailwind/contract.js(삭제), tools/packs/tobe-fe/react19-vite-tailwind/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 01:41)
+- 사용자(2026-12-05 01:41): 개선안 20261204233642_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-be/express-mssql/pack.json(삭제), tools/packs/tobe-be/express-mssql/contract.js(삭제), tools/packs/tobe-be/express-mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 01:41)
+- 사용자(2026-12-05 01:41): 개선안 20261204233833_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-db/mssql/pack.json(삭제), tools/packs/tobe-db/mssql/contract.js(삭제), tools/packs/tobe-db/mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 01:37)
+- 사용자(2026-12-05 01:37): 개선안 20261204230932_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 플랜 95줄 'SP 우선, 인라인 SQL 금지' · 7절 564줄 SP 반환 컬럼 대소문자 검사 · SAMWON docs/samwon_erp_sp.sql 있음
+- 변경: 팩 없음 → scope, allowedTargets, 룰 문서, SP 원문 파일 기준 반환 컬럼과 FE 필드 대소문자 정적 검사. DB 조회 검사는 미검증. 파일 tools/packs/dev-mode/sp-first/contract.js, tools/packs/dev-mode/sp-first/pack.json, tools/packs/dev-mode/sp-first/rules/sp-first.md, tools/packs/dev-mode/sp-first/selftest.js. 대상 밖 변경 5개(다른 작업).
+- 확인(01:37 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 없음 → 반영 뒤 ALL PASS(9/9). 01:36:02 1차 = SP 이름 파싱 버그로 예외 → 수정, 01:36:17 2차 = T5 CASE 안 ELSE/END 버그 → 수정, 01:37:14 3차 9/9 PASS. T9 SAMWON 실제 원문 = SQL 9개, SP 359개, 반환 컬럼 확정 271개, 미검증 88개(SELECT * 78, 다른 SP 호출 7, 정의 충돌 2, 동적 SQL 1), 화면 tsx 378개 판정 ok 57, caseMismatch 21, missing 92, unverified 142, 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 01:34)
+- 사용자(2026-12-05 01:34): 개선안 20261204230917_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:30~45 asisParser parse, crosscheck · 플랜 89줄 지원 판 5~2025, 확장자 9종
+- 변경: 팩 없음 → provides asisParser, 지원 판 5~2025, 확장자 srd·srw·sru·srf·srs·srm·srp·srj·sra, asisLive 없음(미검증), skills recommended 없음 표시. 파일 tools/packs/asis-lang/powerbuilder/contract.js, tools/packs/asis-lang/powerbuilder/pack.json. 대상 밖 변경 1개(다른 작업).
+- 확인(01:34 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 01:33:54 반영 전 selftest_all --only powerbuilder --no-run = 팩 0/0, 키 빈칸 0팩 → 01:34:29 반영 뒤 키 빈칸 0팩, keyGaps [], members 없음 0건. node --check contract.js 통과. node contract.js 자기 시험 PASS 9, FAIL 0(지원 판 5~2025, 확장자 9종, asisLive null, 시험 원본 14개 parse 종류 8개, files.csv 7행). 01:34:33 selftest_all -
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 01:32)
+- 사용자(2026-12-05 01:32): 개선안 20261204230921_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = samwon_tool_review.md:143 run.js 는 상속, DW 역할, 표준버튼 판정 함수만 옮김 · pb_gap.md:76~81 조상 창 동작 펼침
+- 변경: 없음 → 조상 따라 유효 컨트롤, 이벤트 펼침, DW 역할 판정, 잘린 파일(32,770바이트) 미해결 표시, 화면 폴더별 factpack_v1 kinds + 확장 열 CSV. 파일 tools/packs/asis-lang/powerbuilder/parser/factpack.js. 대상 밖 변경 14개(다른 작업).
+- 확인(01:32 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 01:32:08 node --check factpack.js → CHECK_OK. node factpack.js --selftest → 'factpack.js selftest 11/11'(첫 실행 10/11 은 시험 기대 줄 18 오기, 원문 17행이 맞아 기대값만 정정). node factpack.js --screen w_cm_master_070 → 종료 0, chain=w_cm_master_070>w_common_r12>w_common>window, files 25행, members 205행, controls
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 01:32)
+- 사용자(2026-12-05 01:32): 개선안 20261205000542_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 요청 '파서 교차검증' · 원천 3,865파일(pb_gap.md:22). 20261204230924_SELF 반영 결과 두 해석기 차이 1,977행이 원인 23종으로 분류됨. 해석기 수정은 별도 추가 항목 11건이 맡음 (반영 실패한 20261204230924_SELF 를 고친 안 · 원인 검증 기대값 '대상 3,864파일, 차이 0'(repair_20261204230924_SELF.json:11)은 대상 밖 해석기 파일 parser/pbscript.js, parser/srd.js, parser/sql.js, parser_py/pb_parse.py 를 고쳐야 나오는 값임. 반영 결과(2026-12-04 23:58:58~23:59:33) 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행. 차
+- 변경: 없음 → 파일 1개를 구현 A(pbscript.parseFile, srd.parseSrdFile, sql.extractTables)와 구현 B(pb_parse.parse_file)로 각각 해석함. 결과를 파일, 종류, 행 단위로 비교해 차이 행 목록과 원인 분류를 crosscheck.json 에 냄. 맞춤 규칙은 표기 차이만 맞추고 사실 행을 빼지 않음. 해석기 파일은 읽기만 함. 파일 없음. 대상 밖 변경 8개(다른 작업).
+- 확인(01:32 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전(2026-12-05 01:30:25): crosscheck_pb.py 없음(Errno 2), crosscheck.json 없음, 미측정. 반영 뒤: py_compile compile_ok(01:30:26). v1 --selftest 01:30:45 '26/26' 'ALL PASS'. v2 전체 실행 01:30:49~01:31:31 대상 3,864파일(zip 1 제외), 차이 1,977행, 차이 파일 526/3,864, unclassified_rows 0, crosscheck.json JSON 읽힘. 원인별 행 수 지난 반영
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 01:30)
+- 사용자(2026-12-05 01:30): 개선안 20261204233545_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:23 tobeFe required tobeFacts, genGate · SAMWON packages/web package.json react ^19, vite ^6, tailwindcss ^4 · 23:20 1차 반영의 팩 selftest ALL PASS 8/8(T3 화면 246, T4 API 호출 629 = 정규식 629, T5 그리드 컬럼 2606 = 정규식 2606, T8 SAMWON 감시 파일 380개 변경 0) · 실패는 selftest_all.js:75 이름 비교 1건뿐임(이 안 대상 밖, 추가 항목으로 따로 등록) (반영 실패한 20261204230928_SELF 를 고친 안 · 원인 tools/packs/selftest_all.js:75 'if (axis && n
+- 변경: 팩 없음 → tobeFe 축 react19-vite-tailwind 팩. screens(App.tsx Route 의 @/features 컴포넌트), components, apiCalls(@/services/api-client 경유 get, post, put, delete, patch · proc 빈 값), gridColumns(createColumnHelper accessor, display). genGate.check = SAMWON CLAUDE.md 금지사항 1, 2 와 api-client 우회 검사, genGate.scaffold = null(미검증). 23:20 1차 반영 내용과 같게 다시 작성함. 파일 tools/packs/tobe-fe/react19-vite-tailwind/pack.json. 대상 밖 변경 5개(다른 작업).
+- 확인(01:30 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤. v1: 2026-12-05 01:30:06 selftest.js MODULE_NOT_FOUND → 01:30 종료 코드 0, ALL PASS 8/8. v2: 01:30:08 'SOME FAIL 팩 0/0', packs 0 → 01:30:30 packs 1, run.code 0, unverified genGate.scaffold 1건, keyGaps 0, errors 이름 1건만. 구문 검사 node --check contract.js, selftest.js 통과, pack.json JSON.parse 통과
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 01:29)
+- 사용자(2026-12-05 01:29): 개선안 20261204233642_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:25 tobeBe 필수 genGate · packages/api express ^5, mssql ^11 · 2026-12-04 Grep(SAMWON_PartnerERP/packages/api/src/routes, \b(dbQuery|dbQueryOne|dbExecute)\b, import 줄 제외) = auth.routes.ts 6, cm.routes.ts 2, pr.routes.ts 9, 합계 17 · 직전 안의 6곳은 '\s*\(' 패턴이라 dbQueryOne<any>( 같은 타입 인자 호출 11곳이 빠진 값 · 직전 반영 결과 contract.js check total 17, selftest 17/17 통과 (반영 실패한 20261204230931_SELF 를 고친 안 ·
+- 변경: 팩 없음 → 엔드포인트와 SP 대응 추출, genGate.check = 직접 SQL 호출 위치 목록(dbQuery, dbQueryOne, dbExecute 에 SQL 문자열, 타입 인자 dbQueryOne<T>( 포함, import 줄 제외), scaffold null(미검증). SAMWON 저장소는 읽기만 함. 파일 tools/packs/tobe-be/express-mssql/contract.js, tools/packs/tobe-be/express-mssql/pack.json, tools/packs/tobe-be/express-mssql/selftest.js. 대상 밖 변경 4개(다른 작업).
+- 확인(01:29 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 01:28:37 node --check contract.js, selftest.js → syntax-ok. v1 contract.js check → total 17 (auth 6, cm 2, pr 9, 줄 번호 기대값 일치). v2 selftest.js → 합계 6/6 통과, check 17 / 원문 17. 반영 전: 팩 폴더 없음(Glob 0건), 원문 Grep import 줄 제외 17곳 → 반영 뒤: check 17
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 01:28)
+- 사용자(2026-12-05 01:28): 개선안 20261204233833_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:109 같은 DB 면 convert 는 원문 그대로, rules 는 빈 목록. 플랜 94줄 SAMWON TO-BE DB mssql(변환 없음). 23:18:24 반영 시도 결과 팩 자체 시험 6/6 통과, 이름 오류 1건만 남음(selftest_all.js:75, 이름 비교 수정은 20261204233547_SELF 대기 중). 그 안의 contract_v1.json axes[].packs 에 tobeDb mssql 이 들어가야 이름 오류가 사라짐 (반영 실패한 20261204230933_SELF 를 고친 안 · 원인 검증 기대값 오류. tools/packs/selftest_all.js:75 가 팩 이름을 contract_v1.json:26 tobeDb 축 이름 oracle19
+- 변경: tobeDb mssql 팩 없음 → pack.json(name mssql, axis tobeDb, provides dbConvert, project PartnerERP_SAMWON), contract.js(convert 는 원문 반환, rules 는 빈 목록), selftest.js(T1~T6). 파일 tools/packs/tobe-db/mssql/contract.js, tools/packs/tobe-db/mssql/pack.json, tools/packs/tobe-db/mssql/selftest.js. 대상 밖 변경 2개(다른 작업).
+- 확인(01:28 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: node --check contract.js, selftest.js 통과. selftest.js 6/6 통과(반영 전 파일 없음 → 반영 뒤 6/6, 종료 코드 0). selftest_all.js --only mssql 팩 1개(16:27:25Z) → 팩 2개(16:27:55Z), tobeDb mssql pass 6 fail 0, keyGaps [], covered [dbConvert], 오류는 이름 비교 1건만(기대값 그대로). 측정 시각 2026-12-05 01:27:25, 01:27:55 KST
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 01:22)
+- 사용자(2026-12-05 01:22): 개선안 20261204230932_SELF 되돌리기 실행.
+- 복원: tools/packs/dev-mode/sp-first/pack.json(삭제), tools/packs/dev-mode/sp-first/contract.js(삭제), tools/packs/dev-mode/sp-first/rules/sp-first.md(삭제), tools/packs/dev-mode/sp-first/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 01:22)
+- 사용자(2026-12-05 01:22): 개선안 20261204230917_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/pack.json(삭제), tools/packs/asis-lang/powerbuilder/contract.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 01:22)
+- 사용자(2026-12-05 01:22): 개선안 20261205000542_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/crosscheck_pb.py(삭제), Doc/vm_multi_project/p7/crosscheck.json(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 01:22)
+- 사용자(2026-12-05 01:22): 개선안 20261204230921_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/parser/factpack.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 01:22)
+- 사용자(2026-12-05 01:22): 개선안 20261204233545_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-fe/react19-vite-tailwind/pack.json(삭제), tools/packs/tobe-fe/react19-vite-tailwind/contract.js(삭제), tools/packs/tobe-fe/react19-vite-tailwind/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 01:22)
+- 사용자(2026-12-05 01:22): 개선안 20261204233642_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-be/express-mssql/pack.json(삭제), tools/packs/tobe-be/express-mssql/contract.js(삭제), tools/packs/tobe-be/express-mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 01:22)
+- 사용자(2026-12-05 01:22): 개선안 20261204233833_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-db/mssql/pack.json(삭제), tools/packs/tobe-db/mssql/contract.js(삭제), tools/packs/tobe-db/mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 01:18)
+- 사용자(2026-12-05 01:18): 개선안 20261204230932_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 플랜 95줄 'SP 우선, 인라인 SQL 금지' · 7절 564줄 SP 반환 컬럼 대소문자 검사 · SAMWON docs/samwon_erp_sp.sql 있음
+- 변경: 팩 없음 → scope, allowedTargets, 룰 문서, SP 원문 파일 기준 반환 컬럼과 FE 필드 대소문자 정적 검사. DB 조회 검사는 미검증. 파일 tools/packs/dev-mode/sp-first/contract.js, tools/packs/dev-mode/sp-first/pack.json, tools/packs/dev-mode/sp-first/rules/sp-first.md, tools/packs/dev-mode/sp-first/selftest.js. 대상 밖 변경 8개(다른 작업).
+- 확인(01:18 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 없음(2026-12-05 01:10:53 확인. sp-first 폴더에 빈 rules/ 만 있음) → 반영 뒤 ALL PASS(01:18:25). node --check contract.js, selftest.js 통과. selftest 출력: T1 계약 함수 devMode 2개 없음 0개 / T2 scope() [SP_FIRST,SP_FIRST,null,null,null] / T3 수정 packages/web,packages/api, 가이드만 db:schema,db:sp,docs/create_sp.sql / T4 룰 문서
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 01:15)
+- 사용자(2026-12-05 01:15): 개선안 20261204230917_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:30~45 asisParser parse, crosscheck · 플랜 89줄 지원 판 5~2025, 확장자 9종
+- 변경: 팩 없음 → provides asisParser, 지원 판 5~2025, 확장자 srd·srw·sru·srf·srs·srm·srp·srj·sra, asisLive 없음(미검증), skills recommended 없음 표시. 파일 tools/packs/asis-lang/powerbuilder/contract.js, tools/packs/asis-lang/powerbuilder/pack.json. 대상 밖 변경 2개(다른 작업).
+- 확인(01:15 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 01:13:39 반영 전 node tools/packs/selftest_all.js --only powerbuilder --no-run: 'SOME FAIL 팩 0/0 · 키 빈칸 0팩 · 미검증 계약 0팩' → 01:14:56 반영 뒤: 'PACK {"name":"powerbuilder","axis":"asisLang",..."keyGaps":[],"covered":["asisParser"],"missingMembers":0,...}' 'SOME FAIL 팩 0/1 · 키 빈칸 0팩 · 미검증 계약 0팩'. n
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 01:12)
+- 사용자(2026-12-05 01:12): 개선안 20261205000542_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 요청 '파서 교차검증' · 원천 3,865파일(pb_gap.md:22). 20261204230924_SELF 반영 결과 두 해석기 차이 1,977행이 원인 23종으로 분류됨. 해석기 수정은 별도 추가 항목 11건이 맡음 (반영 실패한 20261204230924_SELF 를 고친 안 · 원인 검증 기대값 '대상 3,864파일, 차이 0'(repair_20261204230924_SELF.json:11)은 대상 밖 해석기 파일 parser/pbscript.js, parser/srd.js, parser/sql.js, parser_py/pb_parse.py 를 고쳐야 나오는 값임. 반영 결과(2026-12-04 23:58:58~23:59:33) 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행. 차
+- 변경: 없음 → 파일 1개를 구현 A(pbscript.parseFile, srd.parseSrdFile, sql.extractTables)와 구현 B(pb_parse.parse_file)로 각각 해석함. 결과를 파일, 종류, 행 단위로 비교해 차이 행 목록과 원인 분류를 crosscheck.json 에 냄. 맞춤 규칙은 표기 차이만 맞추고 사실 행을 빼지 않음. 해석기 파일은 읽기만 함. 파일 없음. 대상 밖 변경 4개(다른 작업).
+- 확인(01:12 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: py_compile OK(01:11:27). selftest 26/26 ALL PASS(01:11). 전체 실행 3,864파일, 차이 1,977행(C02 728, C42 483, C10a 186 등 원인 23종), 원인 미분류 0행, crosscheck.json JSON 읽힘(01:12:16). 반영 전 값은 두 항목 모두 파일 없음 미측정
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 01:12)
+- 사용자(2026-12-05 01:12): 개선안 20261204230921_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = samwon_tool_review.md:143 run.js 는 상속, DW 역할, 표준버튼 판정 함수만 옮김 · pb_gap.md:76~81 조상 창 동작 펼침
+- 변경: 없음 → 조상 따라 유효 컨트롤, 이벤트 펼침, DW 역할 판정, 잘린 파일(32,770바이트) 미해결 표시, 화면 폴더별 factpack_v1 kinds + 확장 열 CSV. 파일 tools/packs/asis-lang/powerbuilder/parser/factpack.js. 대상 밖 변경 12개(다른 작업).
+- 확인(01:12 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 2026-12-05 01:08:05 node factpack.js --screen w_cm_master_070 → Cannot find module (행 없음). 반영 뒤 node --check factpack.js 오류 없음, node factpack.js --selftest → 'factpack.js selftest 21/21'(합성 T1~T15, 표본 P1 w_common_r12.srw:157 ue_retrieve 펼침, P2 :136 call super before, P3 :90 p_retrieve 조상 w_comm
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 01:10)
+- 사용자(2026-12-05 01:10): 개선안 20261204233545_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:23 tobeFe required tobeFacts, genGate · SAMWON packages/web package.json react ^19, vite ^6, tailwindcss ^4 · 23:20 1차 반영의 팩 selftest ALL PASS 8/8(T3 화면 246, T4 API 호출 629 = 정규식 629, T5 그리드 컬럼 2606 = 정규식 2606, T8 SAMWON 감시 파일 380개 변경 0) · 실패는 selftest_all.js:75 이름 비교 1건뿐임(이 안 대상 밖, 추가 항목으로 따로 등록) (반영 실패한 20261204230928_SELF 를 고친 안 · 원인 tools/packs/selftest_all.js:75 'if (axis && n
+- 변경: 팩 없음 → tobeFe 축 react19-vite-tailwind 팩. screens(App.tsx Route 의 @/features 컴포넌트), components, apiCalls(@/services/api-client 경유 get, post, put, delete, patch · proc 빈 값), gridColumns(createColumnHelper accessor, display). genGate.check = SAMWON CLAUDE.md 금지사항 1, 2 와 api-client 우회 검사, genGate.scaffold = null(미검증). 23:20 1차 반영 내용과 같게 다시 작성함. 파일 tools/packs/tobe-fe/react19-vite-tailwind/pack.json. 대상 밖 변경 5개(다른 작업).
+- 확인(01:10 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤. v1: 파일 없음 → 01:10 selftest.js 종료 코드 0, ALL PASS 8/8. v2: 01:09:41 'SOME FAIL 팩 0/0', packs 0 → 01:10:08 'SOME FAIL 팩 0/1 · 키 빈칸 0팩 · 미검증 계약 1팩', packs 1, run.code 0, unverified genGate.scaffold 1건, keyGaps 0, errors 이름 1건만. 구문 검사 01:09:52 node --check contract.js, selftest.js 통과, pack.j
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 01:09)
+- 사용자(2026-12-05 01:09): 개선안 20261204233642_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:25 tobeBe 필수 genGate · packages/api express ^5, mssql ^11 · 2026-12-04 Grep(SAMWON_PartnerERP/packages/api/src/routes, \b(dbQuery|dbQueryOne|dbExecute)\b, import 줄 제외) = auth.routes.ts 6, cm.routes.ts 2, pr.routes.ts 9, 합계 17 · 직전 안의 6곳은 '\s*\(' 패턴이라 dbQueryOne<any>( 같은 타입 인자 호출 11곳이 빠진 값 · 직전 반영 결과 contract.js check total 17, selftest 17/17 통과 (반영 실패한 20261204230931_SELF 를 고친 안 ·
+- 변경: 팩 없음 → 엔드포인트와 SP 대응 추출, genGate.check = 직접 SQL 호출 위치 목록(dbQuery, dbQueryOne, dbExecute 에 SQL 문자열, 타입 인자 dbQueryOne<T>( 포함, import 줄 제외), scaffold null(미검증). SAMWON 저장소는 읽기만 함. 파일 tools/packs/tobe-be/express-mssql/contract.js, tools/packs/tobe-be/express-mssql/pack.json, tools/packs/tobe-be/express-mssql/selftest.js. 대상 밖 변경 7개(다른 작업).
+- 확인(01:09 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤. 반영 전 2026-12-05 01:08:15: express-mssql 폴더 비어 있음, contract.js, selftest.js MODULE_NOT_FOUND(실행 불가). 반영 뒤 01:09:18 node --check contract.js, selftest.js 통과, pack.json JSON 읽기 'json-ok'. v1 01:09:33 total 17(auth 6, cm 2, pr 9, 줄 번호 일치). v2 01:09 '합계 8/8 통과 · check 17 / 원문 17'. 참고 실행 self
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 01:08)
+- 사용자(2026-12-05 01:08): 개선안 20261204233833_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:109 같은 DB 면 convert 는 원문 그대로, rules 는 빈 목록. 플랜 94줄 SAMWON TO-BE DB mssql(변환 없음). 23:18:24 반영 시도 결과 팩 자체 시험 6/6 통과, 이름 오류 1건만 남음(selftest_all.js:75, 이름 비교 수정은 20261204233547_SELF 대기 중). 그 안의 contract_v1.json axes[].packs 에 tobeDb mssql 이 들어가야 이름 오류가 사라짐 (반영 실패한 20261204230933_SELF 를 고친 안 · 원인 검증 기대값 오류. tools/packs/selftest_all.js:75 가 팩 이름을 contract_v1.json:26 tobeDb 축 이름 oracle19
+- 변경: tobeDb mssql 팩 없음 → pack.json(name mssql, axis tobeDb, provides dbConvert, project PartnerERP_SAMWON), contract.js(convert 는 원문 반환, rules 는 빈 목록), selftest.js(T1~T6). 파일 tools/packs/tobe-db/mssql/contract.js, tools/packs/tobe-db/mssql/pack.json, tools/packs/tobe-db/mssql/selftest.js.
+- 확인(01:08 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 01:07:27~01:08:01. node --check contract.js, selftest.js 통과. 1) selftest.js: 파일 없음 → '결과 6/6 통과', 종료 0. 2) selftest_all --only mssql: 팩 1개(asisDb mssql ok) → 팩 2개, tobeDb mssql pass 6 fail 0, covered [dbConvert], keyGaps [], 이름 오류 1건만, asisDb mssql ok 유지
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 01:02)
+- 사용자(2026-12-05 01:02): 개선안 20261204230932_SELF 되돌리기 실행.
+- 복원: tools/packs/dev-mode/sp-first/pack.json(삭제), tools/packs/dev-mode/sp-first/contract.js(삭제), tools/packs/dev-mode/sp-first/rules/sp-first.md(삭제), tools/packs/dev-mode/sp-first/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 01:02)
+- 사용자(2026-12-05 01:02): 개선안 20261204230917_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/pack.json(삭제), tools/packs/asis-lang/powerbuilder/contract.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 01:02)
+- 사용자(2026-12-05 01:02): 개선안 20261204230921_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/parser/factpack.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 01:02)
+- 사용자(2026-12-05 01:02): 개선안 20261205000542_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/crosscheck_pb.py(삭제), Doc/vm_multi_project/p7/crosscheck.json(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 01:02)
+- 사용자(2026-12-05 01:02): 개선안 20261204233545_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-fe/react19-vite-tailwind/pack.json(삭제), tools/packs/tobe-fe/react19-vite-tailwind/contract.js(삭제), tools/packs/tobe-fe/react19-vite-tailwind/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 01:02)
+- 사용자(2026-12-05 01:02): 개선안 20261204233642_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-be/express-mssql/pack.json(삭제), tools/packs/tobe-be/express-mssql/contract.js(삭제), tools/packs/tobe-be/express-mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 01:02)
+- 사용자(2026-12-05 01:02): 개선안 20261204233833_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-db/mssql/pack.json(삭제), tools/packs/tobe-db/mssql/contract.js(삭제), tools/packs/tobe-db/mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 00:59)
+- 사용자(2026-12-05 00:59): 개선안 20261204230932_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 플랜 95줄 'SP 우선, 인라인 SQL 금지' · 7절 564줄 SP 반환 컬럼 대소문자 검사 · SAMWON docs/samwon_erp_sp.sql 있음
+- 변경: 팩 없음 → scope, allowedTargets, 룰 문서, SP 원문 파일 기준 반환 컬럼과 FE 필드 대소문자 정적 검사. DB 조회 검사는 미검증. 파일 tools/packs/dev-mode/sp-first/contract.js, tools/packs/dev-mode/sp-first/pack.json, tools/packs/dev-mode/sp-first/rules/sp-first.md, tools/packs/dev-mode/sp-first/selftest.js. 대상 밖 변경 7개(다른 작업).
+- 확인(00:59 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 00:58 node --check contract.js, selftest.js 오류 0 · node tools/packs/dev-mode/sp-first/selftest.js: 반영 전 'Cannot find module ...sp-first\selftest.js' → 반영 뒤 'PASS T6 결과 SELECT 판별 | SP_T1 [line_no,ITEM_CODE,qty,Lot No,cx,flag,mm,c_a] 못 정함 1', 'PASS T7 대소문자 대조 | SP_T1 FAIL 차이 item_code>ITEM_
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 00:56)
+- 사용자(2026-12-05 00:56): 개선안 20261204230917_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:30~45 asisParser parse, crosscheck · 플랜 89줄 지원 판 5~2025, 확장자 9종
+- 변경: 팩 없음 → provides asisParser, 지원 판 5~2025, 확장자 srd·srw·sru·srf·srs·srm·srp·srj·sra, asisLive 없음(미검증), skills recommended 없음 표시. 파일 tools/packs/asis-lang/powerbuilder/contract.js, tools/packs/asis-lang/powerbuilder/pack.json. 대상 밖 변경 1개(다른 작업).
+- 확인(00:56 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 00:56:25 node --check contract.js 통과 · node contract.js 자기 시험 'RESULT PASS 15 FAIL 0' · selftest_all --only powerbuilder --no-run: 반영 전 'SOME FAIL 팩 0/0 · 키 빈칸 0팩' → 반영 뒤 'SOME FAIL 팩 0/1 · 키 빈칸 0팩 · 미검증 계약 0팩', keyGaps [], covered [asisParser], missingMembers 0
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 00:54)
+- 사용자(2026-12-05 00:54): 개선안 20261204230921_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = samwon_tool_review.md:143 run.js 는 상속, DW 역할, 표준버튼 판정 함수만 옮김 · pb_gap.md:76~81 조상 창 동작 펼침
+- 변경: 없음 → 조상 따라 유효 컨트롤, 이벤트 펼침, DW 역할 판정, 잘린 파일(32,770바이트) 미해결 표시, 화면 폴더별 factpack_v1 kinds + 확장 열 CSV. 파일 tools/packs/asis-lang/powerbuilder/parser/factpack.js. 대상 밖 변경 14개(다른 작업).
+- 확인(00:54 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 00:54 node --check factpack.js → SYNTAX_OK. node factpack.js --selftest → 'factpack.js selftest 17/17 PASS, FAIL 0' (합성 S1~S12, 표본 R1 w_common_r12.srw:157 ue_retrieve 행, R2 w_cm_master_070.srw:136 call super before, R3 p_retrieve 조상 w_common_r12 표준 버튼 retrieve, R4 dw_t1 역할 조회 dataobject d
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 00:54)
+- 사용자(2026-12-05 00:54): 개선안 20261205000542_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 요청 '파서 교차검증' · 원천 3,865파일(pb_gap.md:22). 20261204230924_SELF 반영 결과 두 해석기 차이 1,977행이 원인 23종으로 분류됨. 해석기 수정은 별도 추가 항목 11건이 맡음 (반영 실패한 20261204230924_SELF 를 고친 안 · 원인 검증 기대값 '대상 3,864파일, 차이 0'(repair_20261204230924_SELF.json:11)은 대상 밖 해석기 파일 parser/pbscript.js, parser/srd.js, parser/sql.js, parser_py/pb_parse.py 를 고쳐야 나오는 값임. 반영 결과(2026-12-04 23:58:58~23:59:33) 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행. 차
+- 변경: 없음 → 파일 1개를 구현 A(pbscript.parseFile, srd.parseSrdFile, sql.extractTables)와 구현 B(pb_parse.parse_file)로 각각 해석함. 결과를 파일, 종류, 행 단위로 비교해 차이 행 목록과 원인 분류를 crosscheck.json 에 냄. 맞춤 규칙은 표기 차이만 맞추고 사실 행을 빼지 않음. 해석기 파일은 읽기만 함. 파일 tools/packs/asis-lang/powerbuilder/crosscheck_pb.py. 대상 밖 변경 4개(다른 작업).
+- 확인(00:54 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전(2026-12-05 00:52:42): crosscheck_pb.py 없음(Errno 2), Doc/vm_multi_project/p7 없음, 미측정. 반영 뒤: py_compile 통과(compile_ok 00:53:01). v1 --selftest '26/26' 'ALL PASS'. v2 전체 실행 00:53:09~00:53:46 '대상 3864파일 ... 제외 {zip: 1}', '차이 1977행, 차이 있는 파일 526 / 3864', unclassified_rows 0, JSON 읽힘. 원인별 행 수 지난 반영과 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 00:52)
+- 사용자(2026-12-05 00:52): 개선안 20261204233545_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:23 tobeFe required tobeFacts, genGate · SAMWON packages/web package.json react ^19, vite ^6, tailwindcss ^4 · 23:20 1차 반영의 팩 selftest ALL PASS 8/8(T3 화면 246, T4 API 호출 629 = 정규식 629, T5 그리드 컬럼 2606 = 정규식 2606, T8 SAMWON 감시 파일 380개 변경 0) · 실패는 selftest_all.js:75 이름 비교 1건뿐임(이 안 대상 밖, 추가 항목으로 따로 등록) (반영 실패한 20261204230928_SELF 를 고친 안 · 원인 tools/packs/selftest_all.js:75 'if (axis && n
+- 변경: 팩 없음 → tobeFe 축 react19-vite-tailwind 팩. screens(App.tsx Route 의 @/features 컴포넌트), components, apiCalls(@/services/api-client 경유 get, post, put, delete, patch · proc 빈 값), gridColumns(createColumnHelper accessor, display). genGate.check = SAMWON CLAUDE.md 금지사항 1, 2 와 api-client 우회 검사, genGate.scaffold = null(미검증). 23:20 1차 반영 내용과 같게 다시 작성함. 파일 없음. 대상 밖 변경 7개(다른 작업).
+- 확인(00:52 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 2026-12-05 00:50:53~54: selftest.js MODULE_NOT_FOUND, selftest_all --only react19-vite-tailwind = 'SOME FAIL 팩 0/0', packs 0 → 반영 뒤 00:51: node --check contract.js, selftest.js 통과, pack.json JSON 읽기 통과. 00:51:43 selftest.js ALL PASS 8/8 종료 코드 0. 00:51:48 selftest_all packs 1, run.code 0, unveri
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 00:51)
+- 사용자(2026-12-05 00:51): 개선안 20261204233642_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:25 tobeBe 필수 genGate · packages/api express ^5, mssql ^11 · 2026-12-04 Grep(SAMWON_PartnerERP/packages/api/src/routes, \b(dbQuery|dbQueryOne|dbExecute)\b, import 줄 제외) = auth.routes.ts 6, cm.routes.ts 2, pr.routes.ts 9, 합계 17 · 직전 안의 6곳은 '\s*\(' 패턴이라 dbQueryOne<any>( 같은 타입 인자 호출 11곳이 빠진 값 · 직전 반영 결과 contract.js check total 17, selftest 17/17 통과 (반영 실패한 20261204230931_SELF 를 고친 안 ·
+- 변경: 팩 없음 → 엔드포인트와 SP 대응 추출, genGate.check = 직접 SQL 호출 위치 목록(dbQuery, dbQueryOne, dbExecute 에 SQL 문자열, 타입 인자 dbQueryOne<T>( 포함, import 줄 제외), scaffold null(미검증). SAMWON 저장소는 읽기만 함. 파일 tools/packs/tobe-be/express-mssql/contract.js, tools/packs/tobe-be/express-mssql/pack.json. 대상 밖 변경 5개(다른 작업).
+- 확인(00:51 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 00:51:12 실행. node --check contract.js exit 0, node --check selftest.js exit 0, pack.json JSON 파싱 OK. v1 반영 전 팩 없음(실행 불가) → 반영 뒤 total 17(auth 6, cm 2, pr 9, 줄 번호 기대값과 일치). v2 반영 전 파일 없음 → 반영 뒤 '합계 17/17 통과'(check 17 / 원문 17)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 00:50)
+- 사용자(2026-12-05 00:50): 개선안 20261204233833_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:109 같은 DB 면 convert 는 원문 그대로, rules 는 빈 목록. 플랜 94줄 SAMWON TO-BE DB mssql(변환 없음). 23:18:24 반영 시도 결과 팩 자체 시험 6/6 통과, 이름 오류 1건만 남음(selftest_all.js:75, 이름 비교 수정은 20261204233547_SELF 대기 중). 그 안의 contract_v1.json axes[].packs 에 tobeDb mssql 이 들어가야 이름 오류가 사라짐 (반영 실패한 20261204230933_SELF 를 고친 안 · 원인 검증 기대값 오류. tools/packs/selftest_all.js:75 가 팩 이름을 contract_v1.json:26 tobeDb 축 이름 oracle19
+- 변경: tobeDb mssql 팩 없음 → pack.json(name mssql, axis tobeDb, provides dbConvert, project PartnerERP_SAMWON), contract.js(convert 는 원문 반환, rules 는 빈 목록), selftest.js(T1~T6). 파일 tools/packs/tobe-db/mssql/contract.js, tools/packs/tobe-db/mssql/pack.json, tools/packs/tobe-db/mssql/selftest.js.
+- 확인(00:50 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤. v1: 00:49:15 파일 없음(MODULE_NOT_FOUND) → 00:49:53 '결과 6/6 통과' 종료 코드 0. v2: 00:49:16 'ALL PASS 팩 1/1' → 00:49:54 'SOME FAIL 팩 1/2', tobeDb mssql pass 6 fail 0, covered dbConvert, keyGaps 0, errors 는 이름 비교 1건만. node --check contract.js, selftest.js 통과
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 00:44)
+- 사용자(2026-12-05 00:44): 개선안 20261204230932_SELF 되돌리기 실행.
+- 복원: tools/packs/dev-mode/sp-first/pack.json(삭제), tools/packs/dev-mode/sp-first/contract.js(삭제), tools/packs/dev-mode/sp-first/rules/sp-first.md(삭제), tools/packs/dev-mode/sp-first/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 00:44)
+- 사용자(2026-12-05 00:44): 개선안 20261204230917_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/pack.json(삭제), tools/packs/asis-lang/powerbuilder/contract.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 00:44)
+- 사용자(2026-12-05 00:44): 개선안 20261204233545_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-fe/react19-vite-tailwind/pack.json(삭제), tools/packs/tobe-fe/react19-vite-tailwind/contract.js(삭제), tools/packs/tobe-fe/react19-vite-tailwind/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 00:44)
+- 사용자(2026-12-05 00:44): 개선안 20261204230921_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/parser/factpack.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 00:44)
+- 사용자(2026-12-05 00:44): 개선안 20261205000542_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/crosscheck_pb.py(삭제), Doc/vm_multi_project/p7/crosscheck.json(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 00:44)
+- 사용자(2026-12-05 00:44): 개선안 20261204233642_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-be/express-mssql/pack.json(삭제), tools/packs/tobe-be/express-mssql/contract.js(삭제), tools/packs/tobe-be/express-mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 00:44)
+- 사용자(2026-12-05 00:44): 개선안 20261204233833_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-db/mssql/pack.json(삭제), tools/packs/tobe-db/mssql/contract.js(삭제), tools/packs/tobe-db/mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 00:41)
+- 사용자(2026-12-05 00:41): 개선안 20261204230932_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 플랜 95줄 'SP 우선, 인라인 SQL 금지' · 7절 564줄 SP 반환 컬럼 대소문자 검사 · SAMWON docs/samwon_erp_sp.sql 있음
+- 변경: 팩 없음 → scope, allowedTargets, 룰 문서, SP 원문 파일 기준 반환 컬럼과 FE 필드 대소문자 정적 검사. DB 조회 검사는 미검증. 파일 tools/packs/dev-mode/sp-first/contract.js, tools/packs/dev-mode/sp-first/pack.json, tools/packs/dev-mode/sp-first/rules/sp-first.md, tools/packs/dev-mode/sp-first/selftest.js. 대상 밖 변경 3개(다른 작업).
+- 확인(00:41 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 00:40:20 실행. 반영 전: tools/packs/dev-mode/sp-first 폴더 없음(Glob 결과 0건), selftest 없음 → 반영 뒤: node tools/packs/dev-mode/sp-first/selftest.js 출력 'PASS T1 pack.json' ~ 'PASS T9 룰 문서', '결과 9/9 통과', 'ALL PASS'. 참고 실행: node tools/packs/selftest_all.js --only sp-first --strict → 팩 selftest code 0 pas
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 00:37)
+- 사용자(2026-12-05 00:37): 개선안 20261204230917_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:30~45 asisParser parse, crosscheck · 플랜 89줄 지원 판 5~2025, 확장자 9종
+- 변경: 팩 없음 → provides asisParser, 지원 판 5~2025, 확장자 srd·srw·sru·srf·srs·srm·srp·srj·sra, asisLive 없음(미검증), skills recommended 없음 표시. 파일 tools/packs/asis-lang/powerbuilder/contract.js, tools/packs/asis-lang/powerbuilder/pack.json. 대상 밖 변경 2개(다른 작업).
+- 확인(00:37 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 00:35:35 반영 전 selftest_all --only powerbuilder --no-run: 팩 0/0(없는 팩) → 00:36:38 반영 뒤: 팩 1건 인식, 키 빈칸 0팩, keyGaps [], 필수 계약 asisParser 통과. 00:36:36 node --check contract.js 통과, pack.json 읽기 통과, node contract.js --selftest 'powerbuilder contract.js selftest 6/6'(PASS 6줄)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 00:34)
+- 사용자(2026-12-05 00:34): 개선안 20261204233545_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:23 tobeFe required tobeFacts, genGate · SAMWON packages/web package.json react ^19, vite ^6, tailwindcss ^4 · 23:20 1차 반영의 팩 selftest ALL PASS 8/8(T3 화면 246, T4 API 호출 629 = 정규식 629, T5 그리드 컬럼 2606 = 정규식 2606, T8 SAMWON 감시 파일 380개 변경 0) · 실패는 selftest_all.js:75 이름 비교 1건뿐임(이 안 대상 밖, 추가 항목으로 따로 등록) (반영 실패한 20261204230928_SELF 를 고친 안 · 원인 tools/packs/selftest_all.js:75 'if (axis && n
+- 변경: 팩 없음 → tobeFe 축 react19-vite-tailwind 팩. screens(App.tsx Route 의 @/features 컴포넌트), components, apiCalls(@/services/api-client 경유 get, post, put, delete, patch · proc 빈 값), gridColumns(createColumnHelper accessor, display). genGate.check = SAMWON CLAUDE.md 금지사항 1, 2 와 api-client 우회 검사, genGate.scaffold = null(미검증). 23:20 1차 반영 내용과 같게 다시 작성함. 파일 없음. 대상 밖 변경 9개(다른 작업).
+- 확인(00:34 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 2026-12-05 00:30:45: selftest.js MODULE_NOT_FOUND, selftest_all --only react19-vite-tailwind = 'SOME FAIL 팩 0/0', packs 0 → 반영 뒤 00:34:02 node --check contract.js, selftest.js 통과, 00:34 selftest.js ALL PASS 8/8 종료 코드 0, 00:34:09 selftest_all packs 1, run.code 0, unverified genGate.scaffold 1건, 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 00:34)
+- 사용자(2026-12-05 00:34): 개선안 20261204230921_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = samwon_tool_review.md:143 run.js 는 상속, DW 역할, 표준버튼 판정 함수만 옮김 · pb_gap.md:76~81 조상 창 동작 펼침
+- 변경: 없음 → 조상 따라 유효 컨트롤, 이벤트 펼침, DW 역할 판정, 잘린 파일(32,770바이트) 미해결 표시, 화면 폴더별 factpack_v1 kinds + 확장 열 CSV. 파일 tools/packs/asis-lang/powerbuilder/parser/factpack.js. 대상 밖 변경 14개(다른 작업).
+- 확인(00:34 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: node --check factpack.js 통과. node factpack.js --selftest 2026-12-05 00:33 'factpack.js selftest 8/8'. node factpack.js --screen w_cm_master_070 2026-12-05 00:33:39: summary counts files 10, members 102, controls 23, events 131, endpoints 11, dw_links 7, top dw_objects 7, dw_columns 56, dw_expression
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 00:34)
+- 사용자(2026-12-05 00:34): 개선안 20261205000542_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 요청 '파서 교차검증' · 원천 3,865파일(pb_gap.md:22). 20261204230924_SELF 반영 결과 두 해석기 차이 1,977행이 원인 23종으로 분류됨. 해석기 수정은 별도 추가 항목 11건이 맡음 (반영 실패한 20261204230924_SELF 를 고친 안 · 원인 검증 기대값 '대상 3,864파일, 차이 0'(repair_20261204230924_SELF.json:11)은 대상 밖 해석기 파일 parser/pbscript.js, parser/srd.js, parser/sql.js, parser_py/pb_parse.py 를 고쳐야 나오는 값임. 반영 결과(2026-12-04 23:58:58~23:59:33) 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행. 차
+- 변경: 없음 → 파일 1개를 구현 A(pbscript.parseFile, srd.parseSrdFile, sql.extractTables)와 구현 B(pb_parse.parse_file)로 각각 해석함. 결과를 파일, 종류, 행 단위로 비교해 차이 행 목록과 원인 분류를 crosscheck.json 에 냄. 맞춤 규칙은 표기 차이만 맞추고 사실 행을 빼지 않음. 해석기 파일은 읽기만 함. 파일 tools/packs/asis-lang/powerbuilder/crosscheck_pb.py. 대상 밖 변경 6개(다른 작업).
+- 확인(00:34 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전(2026-12-05 00:32:33): crosscheck_pb.py 없음(Errno 2), Doc/vm_multi_project/p7/crosscheck.json 없음, 미측정. 반영 뒤: py_compile 통과(compile_ok). v1 --selftest 00:32:56 '26/26' 'ALL PASS'. v2 전체 실행 00:33:00~00:33:44 '대상 3864파일 ... 제외 {zip: 1}', '차이 1977행, 차이 있는 파일 526 / 3864', unclassified_rows 0, JSON 읽힘.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 00:31)
+- 사용자(2026-12-05 00:31): 개선안 20261204233642_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:25 tobeBe 필수 genGate · packages/api express ^5, mssql ^11 · 2026-12-04 Grep(SAMWON_PartnerERP/packages/api/src/routes, \b(dbQuery|dbQueryOne|dbExecute)\b, import 줄 제외) = auth.routes.ts 6, cm.routes.ts 2, pr.routes.ts 9, 합계 17 · 직전 안의 6곳은 '\s*\(' 패턴이라 dbQueryOne<any>( 같은 타입 인자 호출 11곳이 빠진 값 · 직전 반영 결과 contract.js check total 17, selftest 17/17 통과 (반영 실패한 20261204230931_SELF 를 고친 안 ·
+- 변경: 팩 없음 → 엔드포인트와 SP 대응 추출, genGate.check = 직접 SQL 호출 위치 목록(dbQuery, dbQueryOne, dbExecute 에 SQL 문자열, 타입 인자 dbQueryOne<T>( 포함, import 줄 제외), scaffold null(미검증). SAMWON 저장소는 읽기만 함. 파일 tools/packs/tobe-be/express-mssql/contract.js, tools/packs/tobe-be/express-mssql/pack.json, tools/packs/tobe-be/express-mssql/selftest.js. 대상 밖 변경 5개(다른 작업).
+- 확인(00:31 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 00:30:50 기준. 반영 전 → 반영 뒤. 반영 전 express-mssql 폴더 비어 있음(파일 0개, 실행 불가) → 반영 뒤 node --check contract.js, selftest.js 출력 'syntax-ok', contract.js check total 17(auth 6, cm 2, pr 9, 줄 번호 기대값과 같음), selftest.js '합계 6/6 통과', check 17 / 원문 17
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 00:30)
+- 사용자(2026-12-05 00:30): 개선안 20261204233833_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:109 같은 DB 면 convert 는 원문 그대로, rules 는 빈 목록. 플랜 94줄 SAMWON TO-BE DB mssql(변환 없음). 23:18:24 반영 시도 결과 팩 자체 시험 6/6 통과, 이름 오류 1건만 남음(selftest_all.js:75, 이름 비교 수정은 20261204233547_SELF 대기 중). 그 안의 contract_v1.json axes[].packs 에 tobeDb mssql 이 들어가야 이름 오류가 사라짐 (반영 실패한 20261204230933_SELF 를 고친 안 · 원인 검증 기대값 오류. tools/packs/selftest_all.js:75 가 팩 이름을 contract_v1.json:26 tobeDb 축 이름 oracle19
+- 변경: tobeDb mssql 팩 없음 → pack.json(name mssql, axis tobeDb, provides dbConvert, project PartnerERP_SAMWON), contract.js(convert 는 원문 반환, rules 는 빈 목록), selftest.js(T1~T6). 파일 tools/packs/tobe-db/mssql/contract.js, tools/packs/tobe-db/mssql/pack.json, tools/packs/tobe-db/mssql/selftest.js. 대상 밖 변경 3개(다른 작업).
+- 확인(00:30 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤. 1) selftest.js 파일 없음 → '결과 6/6 통과' exit 0. 2) selftest_all --only mssql 팩 1개(15:29:20Z, ALL PASS 1/1) → 팩 2개(15:29:50Z), tobeDb mssql pass 6 fail 0, covered dbConvert, keyGaps [], 오류 '축 tobeDb 팩 이름 oracle19c 과 다름(mssql)' 1건만, asisDb mssql ok
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 00:24)
+- 사용자(2026-12-05 00:24): 개선안 20261204230932_SELF 되돌리기 실행.
+- 복원: tools/packs/dev-mode/sp-first/pack.json(삭제), tools/packs/dev-mode/sp-first/contract.js(삭제), tools/packs/dev-mode/sp-first/rules/sp-first.md(삭제), tools/packs/dev-mode/sp-first/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 00:24)
+- 사용자(2026-12-05 00:24): 개선안 20261204230917_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/pack.json(삭제), tools/packs/asis-lang/powerbuilder/contract.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 00:24)
+- 사용자(2026-12-05 00:24): 개선안 20261205000542_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/crosscheck_pb.py(삭제), Doc/vm_multi_project/p7/crosscheck.json(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 00:24)
+- 사용자(2026-12-05 00:24): 개선안 20261204233545_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-fe/react19-vite-tailwind/pack.json(삭제), tools/packs/tobe-fe/react19-vite-tailwind/contract.js(삭제), tools/packs/tobe-fe/react19-vite-tailwind/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 00:24)
+- 사용자(2026-12-05 00:24): 개선안 20261204230921_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/parser/factpack.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 00:24)
+- 사용자(2026-12-05 00:24): 개선안 20261204233642_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-be/express-mssql/pack.json(삭제), tools/packs/tobe-be/express-mssql/contract.js(삭제), tools/packs/tobe-be/express-mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 00:24)
+- 사용자(2026-12-05 00:24): 개선안 20261204233833_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-db/mssql/pack.json(삭제), tools/packs/tobe-db/mssql/contract.js(삭제), tools/packs/tobe-db/mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 00:21)
+- 사용자(2026-12-05 00:21): 개선안 20261204230932_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 플랜 95줄 'SP 우선, 인라인 SQL 금지' · 7절 564줄 SP 반환 컬럼 대소문자 검사 · SAMWON docs/samwon_erp_sp.sql 있음
+- 변경: 팩 없음 → scope, allowedTargets, 룰 문서, SP 원문 파일 기준 반환 컬럼과 FE 필드 대소문자 정적 검사. DB 조회 검사는 미검증. 파일 tools/packs/dev-mode/sp-first/contract.js, tools/packs/dev-mode/sp-first/pack.json, tools/packs/dev-mode/sp-first/rules/sp-first.md, tools/packs/dev-mode/sp-first/selftest.js. 대상 밖 변경 5개(다른 작업).
+- 확인(00:21 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 00:20:17 node tools/packs/dev-mode/sp-first/selftest.js → 'PASS T1~T7', 'ALL PASS 결과 7/7 통과', 종료 코드 0. 반영 전 → 반영 뒤 = selftest 없음 → ALL PASS 7/7
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: powerbuilder 팩 pack.json, 계약 진입 (2026-12-05 00:18)
+- 사용자(2026-12-05 00:18): 개선안 20261204230917_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:30~45 asisParser parse, crosscheck · 플랜 89줄 지원 판 5~2025, 확장자 9종
+- 변경: 팩 없음 → provides asisParser, 지원 판 5~2025, 확장자 srd·srw·sru·srf·srs·srm·srp·srj·sra, asisLive 없음(미검증), skills recommended 없음 표시. 파일 tools/packs/asis-lang/powerbuilder/contract.js, tools/packs/asis-lang/powerbuilder/pack.json. 대상 밖 변경 2개(다른 작업).
+- 확인(00:18 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤: selftest_all --only powerbuilder --no-run 팩 0/0 → 팩 1, keyGaps [] (키 빈칸 0팩), covered [asisParser], missingMembers 0. node --check contract.js 통과. node contract.js 'RESULT PASS 실패 0건'(13건 PASS). 시각 2026-12-04T15:17:12Z → 15:18:03Z
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 교차검증 도구와 전체 실행(차이 목록과 원인 분류까지) (2026-12-05 00:16)
+- 사용자(2026-12-05 00:16): 개선안 20261205000542_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 요청 '파서 교차검증' · 원천 3,865파일(pb_gap.md:22). 20261204230924_SELF 반영 결과 두 해석기 차이 1,977행이 원인 23종으로 분류됨. 해석기 수정은 별도 추가 항목 11건이 맡음 (반영 실패한 20261204230924_SELF 를 고친 안 · 원인 검증 기대값 '대상 3,864파일, 차이 0'(repair_20261204230924_SELF.json:11)은 대상 밖 해석기 파일 parser/pbscript.js, parser/srd.js, parser/sql.js, parser_py/pb_parse.py 를 고쳐야 나오는 값임. 반영 결과(2026-12-04 23:58:58~23:59:33) 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행. 차
+- 변경: 없음 → 파일 1개를 구현 A(pbscript.parseFile, srd.parseSrdFile, sql.extractTables)와 구현 B(pb_parse.parse_file)로 각각 해석함. 결과를 파일, 종류, 행 단위로 비교해 차이 행 목록과 원인 분류를 crosscheck.json 에 냄. 맞춤 규칙은 표기 차이만 맞추고 사실 행을 빼지 않음. 해석기 파일은 읽기만 함. 파일 tools/packs/asis-lang/powerbuilder/crosscheck_pb.py. 대상 밖 변경 7개(다른 작업).
+- 확인(00:16 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전(2026-12-05 00:13:54): crosscheck_pb.py 없음(python: can't open file, Errno 2), Doc/vm_multi_project/p7 없음. 미측정 → 반영 뒤: v1 --selftest 00:15:13 'crosscheck_pb.py selftest 26/26' 'ALL PASS'. v2 전체 실행 00:15:14~00:15:50 '대상 3864파일 ... 제외 {zip: 1}', '차이 1977행, 차이 있는 파일 526 / 3864', crosscheck.json JSON
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 00:14)
+- 사용자(2026-12-05 00:14): 개선안 20261204233545_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:23 tobeFe required tobeFacts, genGate · SAMWON packages/web package.json react ^19, vite ^6, tailwindcss ^4 · 23:20 1차 반영의 팩 selftest ALL PASS 8/8(T3 화면 246, T4 API 호출 629 = 정규식 629, T5 그리드 컬럼 2606 = 정규식 2606, T8 SAMWON 감시 파일 380개 변경 0) · 실패는 selftest_all.js:75 이름 비교 1건뿐임(이 안 대상 밖, 추가 항목으로 따로 등록) (반영 실패한 20261204230928_SELF 를 고친 안 · 원인 tools/packs/selftest_all.js:75 'if (axis && n
+- 변경: 팩 없음 → tobeFe 축 react19-vite-tailwind 팩. screens(App.tsx Route 의 @/features 컴포넌트), components, apiCalls(@/services/api-client 경유 get, post, put, delete, patch · proc 빈 값), gridColumns(createColumnHelper accessor, display). genGate.check = SAMWON CLAUDE.md 금지사항 1, 2 와 api-client 우회 검사, genGate.scaffold = null(미검증). 23:20 1차 반영 내용과 같게 다시 작성함. 파일 tools/packs/tobe-fe/react19-vite-tailwind/contract.js, tools/packs/tobe-fe/react19-vite-tailwind/pack.json, tools/packs/tobe-fe/react19-vite-tailwind/selftest.js. 대상 밖 변경 5개(다른 작업).
+- 확인(00:14 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 2026-12-05 00:12:41: selftest.js 파일 없음(MODULE_NOT_FOUND), selftest_all --only react19-vite-tailwind = '팩 0/0', packs 0 → 반영 뒤: node --check contract.js, selftest.js 통과. 00:14:10 selftest.js ALL PASS 8/8, 종료 코드 0. 00:14:14 selftest_all packs 1, run.code 0, unverified 'react19-vite-tailwind: genG
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 00:14)
+- 사용자(2026-12-05 00:14): 개선안 20261204230921_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = samwon_tool_review.md:143 run.js 는 상속, DW 역할, 표준버튼 판정 함수만 옮김 · pb_gap.md:76~81 조상 창 동작 펼침
+- 변경: 없음 → 조상 따라 유효 컨트롤, 이벤트 펼침, DW 역할 판정, 잘린 파일(32,770바이트) 미해결 표시, 화면 폴더별 factpack_v1 kinds + 확장 열 CSV. 파일 tools/packs/asis-lang/powerbuilder/parser/factpack.js. 대상 밖 변경 12개(다른 작업).
+- 확인(00:14 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 00:10:51 반영 전: node factpack.js --screen w_cm_master_070 → Error: Cannot find module ...factpack.js (없음). 00:14:00 반영 뒤: node --check factpack.js 통과, node factpack.js --selftest → 'factpack.js selftest 8/8'. 00:14 node factpack.js --screen w_cm_master_070 --out %TEMP%/pbfp_verify → {rows: files 25, 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 00:12)
+- 사용자(2026-12-05 00:12): 개선안 20261204233642_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:25 tobeBe 필수 genGate · packages/api express ^5, mssql ^11 · 2026-12-04 Grep(SAMWON_PartnerERP/packages/api/src/routes, \b(dbQuery|dbQueryOne|dbExecute)\b, import 줄 제외) = auth.routes.ts 6, cm.routes.ts 2, pr.routes.ts 9, 합계 17 · 직전 안의 6곳은 '\s*\(' 패턴이라 dbQueryOne<any>( 같은 타입 인자 호출 11곳이 빠진 값 · 직전 반영 결과 contract.js check total 17, selftest 17/17 통과 (반영 실패한 20261204230931_SELF 를 고친 안 ·
+- 변경: 팩 없음 → 엔드포인트와 SP 대응 추출, genGate.check = 직접 SQL 호출 위치 목록(dbQuery, dbQueryOne, dbExecute 에 SQL 문자열, 타입 인자 dbQueryOne<T>( 포함, import 줄 제외), scaffold null(미검증). SAMWON 저장소는 읽기만 함. 파일 tools/packs/tobe-be/express-mssql/contract.js, tools/packs/tobe-be/express-mssql/pack.json, tools/packs/tobe-be/express-mssql/selftest.js. 대상 밖 변경 4개(다른 작업).
+- 확인(00:12 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-05 00:11:56 실행. node --check contract.js, selftest.js → SYNTAX_OK. v1 반영 전 팩 없음(실행 불가) → 반영 뒤 total 17, auth 6(24,38,97,103,113,119), cm 2(128,566), pr 9(54,1997,2007,2624,2629,2652,2674,2679,2699). v2 반영 전 파일 없음 → 반영 뒤 'check 17 / 원문 17', 합계 8/8 통과
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 00:11)
+- 사용자(2026-12-05 00:11): 개선안 20261204233833_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:109 같은 DB 면 convert 는 원문 그대로, rules 는 빈 목록. 플랜 94줄 SAMWON TO-BE DB mssql(변환 없음). 23:18:24 반영 시도 결과 팩 자체 시험 6/6 통과, 이름 오류 1건만 남음(selftest_all.js:75, 이름 비교 수정은 20261204233547_SELF 대기 중). 그 안의 contract_v1.json axes[].packs 에 tobeDb mssql 이 들어가야 이름 오류가 사라짐 (반영 실패한 20261204230933_SELF 를 고친 안 · 원인 검증 기대값 오류. tools/packs/selftest_all.js:75 가 팩 이름을 contract_v1.json:26 tobeDb 축 이름 oracle19
+- 변경: tobeDb mssql 팩 없음 → pack.json(name mssql, axis tobeDb, provides dbConvert, project PartnerERP_SAMWON), contract.js(convert 는 원문 반환, rules 는 빈 목록), selftest.js(T1~T6). 파일 tools/packs/tobe-db/mssql/contract.js, tools/packs/tobe-db/mssql/pack.json, tools/packs/tobe-db/mssql/selftest.js. 대상 밖 변경 1개(다른 작업).
+- 확인(00:11 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤. v1: 파일 없음(00:10:09) → '결과 6/6 통과' 종료 코드 0(00:10:46). v2: 팩 1개 asisDb mssql ok(00:10:09) → 팩 2개, tobeDb mssql pass 6 fail 0, covered ['dbConvert'], keyGaps [], errors 이름 오류 1건, asisDb mssql ok(00:10:48)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-05 00:05)
+- 사용자(2026-12-05 00:05): 개선안 20261204230932_SELF 되돌리기 실행.
+- 복원: tools/packs/dev-mode/sp-first/pack.json(삭제), tools/packs/dev-mode/sp-first/contract.js(삭제), tools/packs/dev-mode/sp-first/rules/sp-first.md(삭제), tools/packs/dev-mode/sp-first/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-05 00:05)
+- 사용자(2026-12-05 00:05): 개선안 20261204230921_SELF 되돌리기 실행.
+- 복원: tools/packs/asis-lang/powerbuilder/parser/factpack.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-05 00:04)
+- 사용자(2026-12-05 00:04): 개선안 20261204233642_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-be/express-mssql/pack.json(삭제), tools/packs/tobe-be/express-mssql/contract.js(삭제), tools/packs/tobe-be/express-mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-05 00:04)
+- 사용자(2026-12-05 00:04): 개선안 20261204233545_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-fe/react19-vite-tailwind/pack.json(삭제), tools/packs/tobe-fe/react19-vite-tailwind/contract.js(삭제), tools/packs/tobe-fe/react19-vite-tailwind/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완 되돌림: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-05 00:04)
+- 사용자(2026-12-05 00:04): 개선안 20261204233833_SELF 되돌리기 실행.
+- 복원: tools/packs/tobe-db/mssql/pack.json(삭제), tools/packs/tobe-db/mssql/contract.js(삭제), tools/packs/tobe-db/mssql/selftest.js(삭제). 설치 폴더 복사 0개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: sp-first 개발 방식 팩(SP 우선 룰) (2026-12-04 23:51)
+- 사용자(2026-12-04 23:51): 개선안 20261204230932_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = 플랜 95줄 'SP 우선, 인라인 SQL 금지' · 7절 564줄 SP 반환 컬럼 대소문자 검사 · SAMWON docs/samwon_erp_sp.sql 있음
+- 변경: 팩 없음 → scope, allowedTargets, 룰 문서, SP 원문 파일 기준 반환 컬럼과 FE 필드 대소문자 정적 검사. DB 조회 검사는 미검증. 파일 tools/packs/dev-mode/sp-first/contract.js, tools/packs/dev-mode/sp-first/pack.json, tools/packs/dev-mode/sp-first/rules/sp-first.md, tools/packs/dev-mode/sp-first/selftest.js. 대상 밖 변경 3개(다른 작업).
+- 확인(23:51 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-04 23:50:58 node tools/packs/dev-mode/sp-first/selftest.js: 반영 전 없음(폴더 없음) → 반영 뒤 ALL PASS 8/8. T5 SP 11건 다름 0건, T7 화면 대조 6경우 기대 일치, T8 SAMWON SP 파일 8개 CREATE PROC 수 대조 차이 0건(197,198,18,16,20,41,23,7), 표본 SP 4건 다름 0건, MOVE_PLAN_010 대소문자 3건, 화면 244개 {ok 49, 미검증 98, fail 97}, 5636ms
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 구현 A: 상속 해석과 Fact Pack CSV 출력 (2026-12-04 23:47)
+- 사용자(2026-12-04 23:47): 개선안 20261204230921_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = samwon_tool_review.md:143 run.js 는 상속, DW 역할, 표준버튼 판정 함수만 옮김 · pb_gap.md:76~81 조상 창 동작 펼침
+- 변경: 없음 → 조상 따라 유효 컨트롤, 이벤트 펼침, DW 역할 판정, 잘린 파일(32,770바이트) 미해결 표시, 화면 폴더별 factpack_v1 kinds + 확장 열 CSV. 파일 tools/packs/asis-lang/powerbuilder/parser/factpack.js. 대상 밖 변경 11개(다른 작업).
+- 확인(23:47 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤. v1: 23:43:06 node factpack.js --screen w_cm_master_070 = Cannot find module → 23:46:13 같은 명령, 조상 사슬 w_cm_master_070 → w_common_r12 → w_common → window, 행 수 files 25, members 211, controls 23, events 185, endpoints 14, dw_links 7, dw_objects 7, dw_columns 56, dw_expressions 48, events.cs
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: express-mssql 팩(직접 SQL 기대값을 타입 인자 호출 포함 17곳으로 정정) (2026-12-04 23:42)
+- 사용자(2026-12-04 23:42): 개선안 20261204233642_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:25 tobeBe 필수 genGate · packages/api express ^5, mssql ^11 · 2026-12-04 Grep(SAMWON_PartnerERP/packages/api/src/routes, \b(dbQuery|dbQueryOne|dbExecute)\b, import 줄 제외) = auth.routes.ts 6, cm.routes.ts 2, pr.routes.ts 9, 합계 17 · 직전 안의 6곳은 '\s*\(' 패턴이라 dbQueryOne<any>( 같은 타입 인자 호출 11곳이 빠진 값 · 직전 반영 결과 contract.js check total 17, selftest 17/17 통과 (반영 실패한 20261204230931_SELF 를 고친 안 ·
+- 변경: 팩 없음 → 엔드포인트와 SP 대응 추출, genGate.check = 직접 SQL 호출 위치 목록(dbQuery, dbQueryOne, dbExecute 에 SQL 문자열, 타입 인자 dbQueryOne<T>( 포함, import 줄 제외), scaffold null(미검증). SAMWON 저장소는 읽기만 함. 파일 tools/packs/tobe-be/express-mssql/contract.js, tools/packs/tobe-be/express-mssql/pack.json, tools/packs/tobe-be/express-mssql/selftest.js. 대상 밖 변경 7개(다른 작업).
+- 확인(23:42 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-04 23:42:33 node --check contract.js, selftest.js SYNTAX_OK. v1 반영 전 팩 없음(실행 불가) → 반영 뒤 contract.js check total 17, byFile auth 6(24,38,97,103,113,119) cm 2(128,566) pr 9(54,1997,2007,2624,2629,2652,2674,2679,2699). v2 반영 전 파일 없음 → 반영 뒤 'PASS genGate.check = 원문 : check 17 / 원문 17', '합계 7/7 통
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정 (2026-12-04 23:42)
+- 사용자(2026-12-04 23:42): 개선안 20261204233545_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:23 tobeFe required tobeFacts, genGate · SAMWON packages/web package.json react ^19, vite ^6, tailwindcss ^4 · 23:20 1차 반영의 팩 selftest ALL PASS 8/8(T3 화면 246, T4 API 호출 629 = 정규식 629, T5 그리드 컬럼 2606 = 정규식 2606, T8 SAMWON 감시 파일 380개 변경 0) · 실패는 selftest_all.js:75 이름 비교 1건뿐임(이 안 대상 밖, 추가 항목으로 따로 등록) (반영 실패한 20261204230928_SELF 를 고친 안 · 원인 tools/packs/selftest_all.js:75 'if (axis && n
+- 변경: 팩 없음 → tobeFe 축 react19-vite-tailwind 팩. screens(App.tsx Route 의 @/features 컴포넌트), components, apiCalls(@/services/api-client 경유 get, post, put, delete, patch · proc 빈 값), gridColumns(createColumnHelper accessor, display). genGate.check = SAMWON CLAUDE.md 금지사항 1, 2 와 api-client 우회 검사, genGate.scaffold = null(미검증). 23:20 1차 반영 내용과 같게 다시 작성함. 파일 tools/packs/tobe-fe/react19-vite-tailwind/contract.js, tools/packs/tobe-fe/react19-vite-tailwind/pack.json, tools/packs/tobe-fe/react19-vite-tailwind/selftest.js. 대상 밖 변경 7개(다른 작업).
+- 확인(23:42 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-04 23:41:47 반영 전: selftest.js 파일 없음(MODULE_NOT_FOUND), selftest_all --only react19-vite-tailwind = 'SOME FAIL 팩 0/0', packs 0. 23:42:09 node --check contract.js, selftest.js 통과, selftest.js = 'ALL PASS 8/8' 종료 코드 0. 23:42:16 selftest_all --only react19-vite-tailwind = 'SOME FAIL 팩 0/1 · 키 빈칸
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: tobe-db mssql 팩(변환 없음), 검증 기대값 수정 (2026-12-04 23:42)
+- 사용자(2026-12-04 23:42): 개선안 20261204233833_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:109 같은 DB 면 convert 는 원문 그대로, rules 는 빈 목록. 플랜 94줄 SAMWON TO-BE DB mssql(변환 없음). 23:18:24 반영 시도 결과 팩 자체 시험 6/6 통과, 이름 오류 1건만 남음(selftest_all.js:75, 이름 비교 수정은 20261204233547_SELF 대기 중). 그 안의 contract_v1.json axes[].packs 에 tobeDb mssql 이 들어가야 이름 오류가 사라짐 (반영 실패한 20261204230933_SELF 를 고친 안 · 원인 검증 기대값 오류. tools/packs/selftest_all.js:75 가 팩 이름을 contract_v1.json:26 tobeDb 축 이름 oracle19
+- 변경: tobeDb mssql 팩 없음 → pack.json(name mssql, axis tobeDb, provides dbConvert, project PartnerERP_SAMWON), contract.js(convert 는 원문 반환, rules 는 빈 목록), selftest.js(T1~T6). 파일 tools/packs/tobe-db/mssql/contract.js, tools/packs/tobe-db/mssql/pack.json, tools/packs/tobe-db/mssql/selftest.js. 대상 밖 변경 6개(다른 작업).
+- 확인(23:42 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: v1 node tools/packs/tobe-db/mssql/selftest.js: 파일 없음 → '결과 6/6 통과', 종료 코드 0. v2 node tools/packs/selftest_all.js --only mssql: 23:41:22 팩 1개(asisDb mssql ok) → 23:41:51 팩 2개, tobeDb mssql pass 6 fail 0, covered ['dbConvert'], keyGaps [], errors 이름 오류 1건만, asisDb mssql ok
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 구현 B: Python 독립 파서 (2026-12-04 23:33)
+- 사용자(2026-12-04 23:33): 개선안 20261204230923_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = contract_v1.json:44 두 구현 비교 · samwon_tool_review.md:72 두 번째 구현 없음
+- 변경: 없음 → 구현 A 코드를 보지 않고 같은 Fact Pack 열을 내는 Python 해석기(형식 9종). 파일 tools/packs/asis-lang/powerbuilder/parser_py/pb_parse.py. 대상 밖 변경 7개(다른 작업).
+- 확인(23:33 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전(23:24:36): 파일 없음, python -u pb_parse.py --selftest → Errno 2 No such file or directory. 반영 뒤(23:32:22): python -m py_compile 통과, python -u pb_parse.py --selftest → 'PASS 계약 열 8종 = factpack_v1 화면 범위 열', 'PASS 형식 9종 처리', 'PASS 한글 든 SP 이름 전체', 'PASS 긴 토큰 문장 2초 안 처리', 'selftest 46/46', 'ALL PASS'. 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 구현 A: PowerScript 객체와 SQL 해석기 (2026-12-04 23:25)
+- 사용자(2026-12-04 23:25): 개선안 20261204230920_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = samwon_tool_review.md:79~83 \w 한글 결함(SP 20종 → 3종) · :65 액션 없는 이벤트 10개 빠짐 · pb_gap.md:149 sra SQL 여러 줄
+- 변경: 없음 → srw·sru·srf·srm·sra·srs·srp·srj 객체, 컨트롤 전부(ole 포함, 숨김 표시), 이벤트 전부와 줄 번호, pbm_* 연결, call super, 임베디드 SQL 문장 단위와 호스트 변수, 한글 SP 이름. 파일 tools/packs/asis-lang/powerbuilder/parser/pbscript.js, tools/packs/asis-lang/powerbuilder/parser/sql.js. 대상 밖 변경 4개(다른 작업).
+- 확인(23:25 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤: 270:208 SP 이름 SP_PR_CREATE_PROC_PLAN_NEW_ → SP_PR_CREATE_PROC_PLAN_NEW_제조5팀만, 060 출력 이벤트 10 → 이벤트 행 20, sra UPDATE 1 → 1 (2026-12-04 23:20:07 / 23:24:32). 추가: srd 제외 1,512개 parseError 0, 크기 잘림 105개, 한글 SP 호출 24곳 이름 20종 잘림 0(sql.js parseSpCall 소스 전체), node --check 2개 통과, pbscript.js --se
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 구현 A: DataWindow(srd) 해석기 (2026-12-04 23:23)
+- 사용자(2026-12-04 23:23): 개선안 20261204230919_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = samwon_tool_review.md:139~140 dwsyntax.js, srd.js 흡수 · :68 조건식 탭 뒤 표현식 버림 · pb_gap.md:26~33 판 10.5 2235, 8 115, 5 2
+- 변경: 없음 → release 줄 판 기록(모르는 판도 멈추지 않고 기록), 컬럼, 밴드, 조건식 속성, 계산 열, retrieve, arguments, update, updatewhere 추출. 이름 정규식 [\p{L}\p{N}_] u 플래그. 파일 tools/packs/asis-lang/powerbuilder/parser/dwsyntax.js, tools/packs/asis-lang/powerbuilder/parser/srd.js. 대상 밖 변경 1개(다른 작업).
+- 확인(23:23 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전: 대상 파일 없음(parser 폴더 없음, 미측정) → 반영 뒤: node --check 2개 파일 오류 0, srd.js --selftest 37/37 PASS FAIL 0 (2026-12-04 23:22:57). 자기 시험: asis_source srd 2,352개 전체 해석 errors 0, release {10.5:2235, 8:115, 5:2} = pb_gap.md 2절 일치, 조건식 속성 파일 570 = pb_gap.md 4절 '~t' 570 일치(sparse.names 32건 제외 수정 뒤)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: PowerBuilder Fact Pack 확장 열 정의 (2026-12-04 23:18)
+- 사용자(2026-12-04 23:18): 개선안 20261204230916_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = pb_gap.md:151~161 계약 보완 후보 6건 · 플랜 114줄 NSCM 전용 열은 확장 열로 분리
+- 변경: 없음 → DataWindow 종류(판, dbname, key, update, retrieve, arguments, updatewhere), 속성식·계산 열 식, 조상 열, 이벤트 pbm_* 과 call super 순서, 임베디드 SQL kind(호스트 변수), 창-srd 연결(정적, 실행 중). p0/factpack_v1.json 은 고치지 않음. 파일 tools/packs/asis-lang/powerbuilder/factpack_ext.json. 대상 밖 변경 4개(다른 작업).
+- 확인(23:18 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-04 23:18:23 node -e kinds 확인. 반영 전 파일 없음(ls: No such file or directory) → 반영 뒤 kinds 8, candidates 6, miss 0. git status 기준 Doc/vm_multi_project/p0/factpack_v1.json 변경 없음
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: P7 결정 목록 작성 (2026-12-04 23:15)
+- 사용자(2026-12-04 23:15): 개선안 20261204230915_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxx). 근거 = pb_gap.md:161 '메뉴 소스, 파이프라인, 빌드 설정 종류는 범위 결정 필요' · tools/packs 에 tobe-db/mssql 없음(contract_v1.json:26 tobeDb 필수 dbConvert) · pb_gap.md:35 2025 형식 객체 0개 · 플랜 565줄 화면 ID 규칙 미확인
+- 변경: P7 절 없음 → 결정 5건(메뉴, 파이프라인, 빌드 설정 종류 신설 여부 / TO-BE DB mssql 팩 포함 / 2025 형식은 합성 표본으로 시험 / Fact Pack 화면 키 = 창 파일명 / 표본 화면 3개 = w_pr_master_060, w_cm_master_115, w_pr_master_270)마다 선택, 근거, 되돌리는 방법. 파일 Doc/verify/_TWO_SCREENS_DECISIONS.md.
+- 확인(23:15 실행): 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0), 정의 정합 통과. 개선안 확인: grep -c '^| P7-' Doc/verify/_TWO_SCREENS_DECISIONS.md 반영 전 0 → 반영 뒤 5, 파일 496 → 506줄, 2026-12-04 23:13:50
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/verify/_TWO_SCREENS_DECISIONS.md.bak_20261204_self2312(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: P6 GATE 판정 다시 하고 GATE_PASS, REPORT 'GATE 판정' 절, 결정 목록 기록 (2026-12-04 23:00)
+- 사용자(2026-12-04 23:00): 개선안 20261204224306_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxg1). 근거 = 194602_SELF result note 'GATE_PASS 를 만들지 않음, 게이트 3 pass false'. p6/gate3_paths.json p6_cause_diff 0, diff_keys rulesDir p5_known true. p5/GATE_PASS 와 p5/REPORT.md:94~101 이 같은 차이를 '다른 작업'으로 나눠 통과 처리. p6/REPORT.md 에 'GATE 판정' 절 0개, 2절 34, 35 '반영 전', 8절 남은 항목 34, 35 그대로. changed_outside.md 는 22:20:38 측정이라 194600, 194601, 194602 와 항목 1 변경 미포함
+- 변경: 항목 1 반영 뒤 실행. 실행 전 CheckList, 검증 실행 0건 확인 → 항목 1 이 VM 코드를 바꿨으니 게이트 1(test/run_all.js)과 게이트 3(p1_paths_diff.js 3경우) 다시 잼(앞쪽 실행, 570초 상한) → 결과 폴더 밖 변경을 194600, 194601, 194602, 항목 1 changed_files 까지 넣어 다시 잼 → 완료 조건, 게이트 1~6 을 한 줄씩 값, 시각, 출처로 다시 확인 → 실패 항목을 (가) 다른 작업, (나) 검사 도구 부산물, (다) 결과 결함으로 나눈 표 작성. (다) 0이면 GATE_PASS 작성(첫 줄 시각, 다음 줄부터 근거), REPORT.md 에 '## GATE 판정' 절 추가와 2절 34, 35 상태, 8절 남은 항목 갱신. (다)가 남으면 GATE_PASS 를 만들지 않고 human 에 항목, 근거, 권장안. 결정 목록에 '게이트 3 rulesDir 차이를 P4, P5 처럼 다른 작업으로 나눔, 19. 파일 Doc/vm_multi_project/p6/REPORT.md, Doc/vm_multi_project/p6/changed_outside.md, Doc/verify/_TWO_SCREENS_DECISIONS.md, Doc/vm_multi_project/p6/GATE_PASS.
+- 확인(23:00 실행): 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0), 정의 정합 통과. 개선안 확인: 2026-12-04 22:54~22:58. 실행 전 확인 22:54:29 프로세스 423 중 CheckList, 검증 실행 0. 게이트 1 다시 잼(p6_gates.g1, 결과 %TEMP%/p6_gate_rejudge/out) 22:54:29~22:55:55 '파일 235/235 PASS 5843 FAIL 0 종료 코드 0'. 게이트 3 다시 잼 22:55:55~22:55:56 rc [1,1,1], 종전 계산 차이 0, keys [('rulesDir', p5_known True)], p6_cause_diff 0, p5_diff_co
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p6/REPORT.md.bak_20261204_self2253, Doc/vm_multi_project/p6/changed_outside.md.bak_20261204_self2253, Doc/verify/_TWO_SCREENS_DECISIONS.md.bak_20261204_self2253(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 설치된 VM 마법사가 팩, 기능표, 승인 기록을 프로젝트 루트 기준으로 읽게 함 (2026-12-04 22:52)
+- 사용자(2026-12-04 22:52): 개선안 20261204224305_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxg1). 근거 = tools/VibeManager/vm-wizard-panel.js:29 REPO_ROOT=__dirname/../.., :30 PACKS_DIR=__dirname/../packs, :31 SCALE_FILE=__dirname/../catalog/scale_profiles.json, :56 APPROVAL_LOG=REPO_ROOT/.vibe, :146 o.packsDir||PACKS_DIR. extension.js:720 wp.open(ctx) 에 opts 없음. 설치 폴더 C:\Users\LG\.vscode\extensions\marisoft.vibe-manager-2.0.1 은 링크 아닌 폴더(LinkType 빈 값), extensions\packs, extensions\catalog 없음(2026-12-
+- 변경: 설치 폴더에서 마법사 열기 때 packsDir = extensions\packs, 기능표 = extensions\catalog\scale_profiles.json, 승인 기록 = ~/.vscode/.vibe/skill_approvals.jsonl, 하위 실행 cwd = ~/.vscode → extension.js newProject 가 고른 프로젝트 루트(맥락 해석기 paths())의 tools/packs, tools/catalog, .vibe 를 opts 로 넘기고 panel 은 opts 를 우선, 없으면 종전 값. 하위 모듈(vm-wizard-model, vm-project-create, vm-skills) 호출에 같은 packsDir 를 넘기는지 확인해 빠진 곳만 넘김. 고친 파일을 설치 폴더에 복사하고 install_sha.md 에 sha256 대조 줄 추가. 파일 tools/VibeManager/vm-wizard-panel.js, tools/VibeManager/extension.js, tools/VibeManager/test/t_wizard_panel.js, Doc/vm_multi_project/p6/install_sha.md.
+- 바꾸지 않은 대상 11개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(22:52 실행): 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-04 22:46~22:50. node --check vm-wizard-panel.js, extension.js, t_wizard_panel.js: 구문 오류 0. t_wizard_panel.js PASS 68 → 74, FAIL 0. run_all.js: 반영 전 235/235 FAIL 0(p6/REPORT.md:62, 22:07~22:09) → 반영 뒤 22:49:43 'ALL OK 파일 235/235 PASS 5843 FAIL 0 82.6s'. doc_style.py --quiet: 반영 전 vm-wizard-pa
+- 미확인: VS Code 실화면(창 다시 로드 필요). 반영 뒤 확인 2건: node 로 설치 폴더 vm-wizard-panel.js 를 opts 없이, extension 이 넘기는 opts 로 각각 불러 쓰는 packsDir, 기능표, 승인 기록 경로와 existsSync 출력. / 설치 폴더 대조 고친 파일 sha256 같음.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/vm-wizard-panel.js.bak_20261204_self2245, tools/VibeManager/extension.js.bak_20261204_self2245, tools/VibeManager/test/t_wizard_panel.js.bak_20261204_self2245, Doc/vm_multi_project/p6/install_sha.md.bak_20261204_self2245(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: GATE_PASS 판정(만들거나 못 만든 이유를 human 에) (2026-12-04 22:34)
+- 사용자(2026-12-04 22:34): 개선안 20261204194602_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxx). 근거 = 요청 글 '전부 통과한 때만 GATE_PASS(통과 시각 1줄)'. 다음 단계 P7 요청 선행 파일 p6/GATE_PASS(플랜 6.1절 표)
+- 변경: 없음 → 완료 조건과 게이트 1~6 전부 통과면 통과 시각 1줄 + 근거. 하나라도 실패, 미측정이면 만들지 않고 실패 항목을 human 에. 파일 없음.
+- 확인(22:34 실행): 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5837, FAIL 0), 정의 정합 통과. 개선안 확인: 2026-12-04 22:32:31 python 결과 파일 확인: create_test pass True, tobe_test verify.pass True, skills_test pass True, gate3_paths pass False(rc 1,1,1, rulesDir 1키, p6_cause_diff 0), gate4 True, gate5 True, gate6 True. gate1_run_all.txt '판정 pass=True 파일 235/235 PASS 5837 FAIL 0', gate2_selfcheck.txt '판정 pas
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 문장 규칙 검사(결과 폴더 안에 씀) (2026-12-04 22:30)
+- 사용자(2026-12-04 22:30): 개선안 20261204194600_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxx). 근거 = 요청 글 'tools/Docs/doc_style.py --out Doc/vm_multi_project/p6/_doc_style'
+- 변경: 없음 → REPORT.md, changed_outside.md, git_same.md, 결정 목록 P6 절 검사 결과. Doc/_doc_style 에 쓰지 않음. 파일 Doc/vm_multi_project/p6/_doc_style/RESULT.md. 대상 밖 변경 2개(다른 작업).
+- 확인(22:30 실행): 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5837, FAIL 0), 정의 정합 통과. 개선안 확인: 반영 전 22:27:44: p6/_doc_style 없음, Doc/_doc_style에 19:48 이후 생긴 P6 결과 0건 → 반영 뒤 22:28:31: p6/_doc_style에 파일 3개, Doc/_doc_style에 19:48 이후 생긴 P6 결과 0건(같은 2건만 있음). 실행 명령 python -u tools/Docs/doc_style.py p6/REPORT.md p6/changed_outside.md p6/git_same.md p6/_doc_style/_TWO_SCREENS_DECISIONS_P6_L480-490.md 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: REPORT.md 작성(완료 조건, 게이트 1~6, 게이트 7 사용자 확인 대기) (2026-12-04 22:27)
+- 사용자(2026-12-04 22:27): 개선안 20261204194601_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxx). 근거 = 요청 글 마무리 조건. P5 REPORT 형식
+- 변경: 없음 → 완료 조건(생성 시험 3종, 덮기 0, TO-BE 시험, 스킬 시험)과 게이트 1~6 값, 시각, 출처. 게이트 7 '사용자 확인 대기'. 미측정 목록(창 다시 로드 뒤 실화면), 걸린 시간. 파일 Doc/vm_multi_project/p6/REPORT.md.
+- 확인(22:27 실행): 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5837, FAIL 0), 정의 정합 통과. 개선안 확인: 반영 전 22:24:13 REPORT.md 없음 → 반영 뒤 22:25 p6_report_verify.py 출력 'OK g1: 파일 235/235 PASS 5837 FAIL 0' … 'OK git: git_same d698f1c69556ae7c', '합계 12/12 일치 PASS'
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 결과 폴더 밖 변경 판정과 Git 동작 차이 (2026-12-04 22:22)
+- 사용자(2026-12-04 22:22): 개선안 20261204194559_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxx). 근거 = 요청 글 결과 폴더 밖 변경 판정(개선안 result.changed_files 만 셈), Git 계정 규칙 ①~④. P5 changed_outside.md, git_same.md 방식
+- 변경: 없음 → P6 changed_files 합과 git status 차이(다른 세션, .vibe/orch, user_checks/user_rules, 검사 부산물 따로). git 설정 값, NSCM project.json git sha256, 원격 기록 전후 같음, push/fetch/커밋 0. 파일 Doc/vm_multi_project/p6/changed_outside.md, Doc/vm_multi_project/p6/git_same.md.
+- 확인(22:22 실행): 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5837, FAIL 0), 정의 정합 통과. 개선안 확인: 반영 전 22:18:25: git status 49,785줄, 시작 뒤 296(vibe_orch 216, other 5, p6_outside 41, p6 12, bak 22), union 54(out 42, p6 12), 차이 0(.gitignore 1건 별도 확인), project.json git sha256 d698f1c6 P5 와 같음 → 반영 뒤 22:20:38: 49,787줄, 시작 뒤 298(+self 2), 그 밖 묶음 목록 같음, 차이 0, sha256 같음, git 설정 값 차이 0. doc_style.py 22:2
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: NSCM 회귀 게이트 1~6 측정(게이트마다 앞쪽 실행) (2026-12-04 22:14)
+- 사용자(2026-12-04 22:14): 개선안 20261204220457_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxx). 근거 = 지난 반영(22:00~22:03)이 측정을 백그라운드로 돌리고 결과 JSON 없이 끝남(.vibe/logs/2026-12-04T22-00-32_20261204194558SELF_claude_orch.log 13:03:02Z~13:03:10Z). 측정 스크립트는 그 반영이 이미 만듦: %TEMP%\p6_gates\p6_gates.py(인자 '1'~'5' 게이트 선택), p6_gate6.py, p6_changed.json(P6 변경 파일 48개). P5 소요 게이트1 116.7초, 게이트2 100.2초, 나머지 각 16초 이하(Doc/vm_multi_project/p5/gate*.txt/json). 플랜 4.3(Doc/VM_MULTI_PROJECT_PLAN_20261202.md 443~449줄) (반영 실패한 
+- 변경: p6 게이트 파일 0개 → 6개(게이트마다 값, 측정 시각, 종료 코드, P5 대비 차이 건수). 실행 방식 고정: run_in_background 와 Monitor 를 쓰지 않음. 게이트마다 Bash 1번씩 앞쪽 실행(timeout 600000): python -u %TEMP%/p6_gates/p6_gates.py 1 → 2 → 3 → 4 → 5, 그다음 python -u %TEMP%/p6_gates/p6_gate6.py. 앞 호출이 끝나야 다음 호출. 6개 파일을 다 쓰고 결과 JSON 을 낸 뒤에만 턴 종료, 진행 문장으로 턴을 끝내지 않음. 게이트 하나가 600초를 넘거나 실패하면 그 게이트 파일에 timeout/실패 사유와 종료 코드를 적고 다음 게이트로 넘어감. 시작 전 %TEMP%/p6_gates/gates.log 를 보고 22:03 실행기에서 남은 python(명령줄에 p6_gates.py, run_all.js) 이 있으면 끝날 때까지 기다리거나 종료한 뒤 시작. 실행. 파일 없음. 대상 밖 변경 7개(다른 작업).
+- 확인(22:14 실행): 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5837, FAIL 0), 정의 정합 통과. 개선안 확인: 2026-12-04 22:06:24 반영 전 p6 gate* 0개, 남은 python/node 0건(left_procs.py) → 22:07:46~22:12:17 게이트 1~6 앞쪽 실행 → ls gate* 6개. g1 22:07:46~22:09:17 pass=True 235/235 FAIL 0, g2 22:09:23~22:10:47 pass=True, g3 22:10:52~22:10:53 pass=False(P5 와 같은 rulesDir 3건, P5 대비 차이 0), g4 22:10:58~22:11:47 pass=True, g5 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 스킬 표 시험(내려받기 0) (2026-12-04 21:58)
+- 사용자(2026-12-04 21:58): 개선안 20261204194557_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxx). 근거 = 요청 글 '이 BATCH JOB 안에서는 내려받지 않음'
+- 변경: 없음 → NSCM 과 시험 프로젝트 3종의 스킬 표 행, 상태별 건수. 시험 전후 ~/.claude/skills, .claude/skills 목록 sha256, 외부 호출 0. 파일 없음. 대상 밖 변경 2개(다른 작업).
+- 확인(21:58 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전: skills_test.json 없음, 21:57:31 미리 실행(결과는 %TEMP%) sha 같음, 외부 호출 0 → 반영 뒤 21:57:48: pass=true shaSame=true externalCalls=0, NSCM 필요 6/설치됨 6/없음 0, 전환 5/5/0, 신규 5/4/1, 유지보수 2/1/1. 21:57:54 재측정 sha 같음
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: TO-BE 제안 시험(신규 1종을 안 선택과 항목 조정으로 각각 생성, SCM 계획과 MES 비교) (2026-12-04 21:56)
+- 사용자(2026-12-04 21:56): 개선안 20261204194556_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxx). 근거 = 요청 글 '신규 1종을 안 선택과 항목 조정 둘 다로 만들어 결과 3종 확인', '업무 SCM 계획과 MES 로 각각 제안을 만들어 그리드·컴포넌트 후보가 달라지는지 확인'
+- 변경: 없음 → 시험 A 안 선택만, 시험 B 안 선택 + 라디오 2개 + 직접 입력 1개. 각각 project.json tobe, vibe/tobe_stack.json, TO-BE RULE 초안 3종 존재와 출처 값. SCM 계획 대 MES 안의 그리드 후보, 컴포넌트 목록 차이 표, 필수 미충족 후보 제외 건수, AI 호출 횟수. 파일 없음. 대상 밖 변경 4개(다른 작업).
+- 확인(21:56 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전: tobe_test.json 없음(ls 'No such file or directory', 2026-12-04 21:54:42) → 반영 뒤: 결과 3종 × 2 존재, SCM/MES 그리드와 컴포넌트 후보 차이 15개(그리드 SCM wijmo-flexgrid, ag-grid-enterprise / MES tanstack-table-v8, ag-grid-community), 필수 미충족 후보가 안에 SCM 0, MES 0, 거르기 제외 SCM 14, MES 8, AI 호출 0(빈 항목 0), 2026-12-04 21:55:2
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 생성 시험 3종(전환, 신규, 유지보수)과 있는 파일 덮기 0 시험 (2026-12-04 21:55)
+- 사용자(2026-12-04 21:55): 개선안 20261204194555_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxx). 근거 = 요청 글 '임시 폴더에 전환 1종, 신규 1종, 유지보수 1종 생성 시험. 있는 파일 덮기 0'. 플랜 6절 P6 완료 조건(500줄). PB 설치 없음이라 유지보수는 가이드만(3.10.2 317줄)
+- 변경: 없음 → %TEMP%/vm_p6_wizard/<종류> 3곳 생성. 종류마다 생성 파일 목록, project.json kind 와 종류별 키, git 빈 값으로 Git 작업 0. 같은 폴더에 2회째 실행(미리 둔 파일 포함) 뒤 sha256 전후 같음. NSCM 저장소와 ~/.vibe-manager/projects.json 변경 0(시험은 임시 HOME). 파일 Doc/vm_multi_project/p6/create_test.js. 대상 밖 변경 2개(다른 작업).
+- 확인(21:55 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전: create_test.json 없음, 측정 불가. 첫 실행(21:54:54)은 시험 입력 오류로 종류 2/3(유지보수 소스 관리 방식 'export' 형식 오류)이어서 입력을 'workspace' 로 고침. 반영 뒤(21:55:11~21:55:15): 종류 3/3 pass(conversion 21검사, greenfield 21검사, maintenance 22검사), 덮은 파일 0, 시험 중 Git 명령 0, 외부 명령 0, 저장소 git status --porcelain 전후 차이 0, ~/.vibe-manager/pro
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 설치 폴더 반영(P2 와 같은 파일 복사, sha256 대조) (2026-12-04 21:51)
+- 사용자(2026-12-04 21:51): 개선안 20261204194553_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxx). 근거 = Doc/vm_multi_project/p2/install_sha.md, install_sha.py. 결정(p2 REPORT 87줄) 설치 반영 = 파일 복사
+- 변경: 없음 → 바뀐 VM 파일 설치 폴더 복사, 저장소와 설치 폴더 sha256 대조 표. 파일 Doc/vm_multi_project/p6/install_sha.md.
+- 확인(21:51 실행): 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5837, FAIL 0), 정의 정합 통과. 개선안 확인: 2026-12-04 21:48:51 반영 전 대조 같음 12/25, 불일치 13(templates/project 13개 설치 폴더에 없음) → 21:48:58 apply 뒤 같음 25/25, 불일치 0. 재측정 p6_after.txt '같음 25 / 25 불일치 0'. doc_style.py install_sha.md '문장 35 | 위반 0' (21:49:14)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: extension.js, package.json 연결(새 프로젝트 명령, 선택 목록에 '새 프로젝트 만들기', 생성 뒤 목록 추가와 전환 묻기), 판 번호 3.0.0 (2026-12-04 21:44)
+- 사용자(2026-12-04 21:44): 개선안 20261204194552_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxx). 근거 = extension.js:682 목록 끝 '폴더 추가'만, 686 P6 안내 문구. package.json version 2.0.1(5줄), 결정 D7, p2/REPORT.md:79
+- 변경: '다음 판(P6)' 문구 1건 → 0건, 명령 vibeManager.newProject 추가, 생성 뒤 vm-projects.add, 판 2.0.1 → 3.0.0. 파일 tools/VibeManager/extension.js, tools/VibeManager/package.json, tools/VibeManager/test/t_wb_load.js.
+- 바꾸지 않은 대상 10개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(21:44 실행): 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5837, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-04 21:37:43 반영 전: grep -c '다음 판(P6)' = 1, version 2.0.1, run_all 'ALL OK 파일 235/235 PASS 5833 FAIL 0', doc_style 'extension.js | 문장 266 | 위반 0'. 21:41:00 반영 뒤: node --check extension.js SYNTAX_OK, grep -c = 0, 'version 3.0.0 newProject true', doc_style 'extension.js | 문장 276 | 위반 0', t_wb_lo
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/extension.js.bak_20261204_self2137, tools/VibeManager/package.json.bak_20261204_self2137, tools/VibeManager/test/t_wb_load.js.bak_20261204_self2137(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 마법사 화면 3과 환경설정 스킬 표(7번, 승인 버튼) (2026-12-04 21:35)
+- 사용자(2026-12-04 21:35): 개선안 20261204194551_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxx). 근거 = 플랜 5.2-7(466줄), 5.4 'VM 환경설정에 스킬 표'(479줄). 환경설정 메뉴는 workbench.js:4 아코디언. 메모리 A-17 VMU, VMA 둘 다 있는 화면이면 두 창 공통
+- 변경: 없음 → 스킬 표(필요, 설치됨, 없음, 판). 없음 행은 후보 보기, '설치 승인' 버튼(누를 때마다 승인 기록). 같은 표를 환경설정에서 보기. 파일 tools/VibeManager/vm-wizard-panel.js, tools/VibeManager/workbench.js, tools/VibeManager/test/t_wizard_panel.js. 대상 밖 변경 2개(다른 작업).
+- 바꾸지 않은 대상 72개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(21:35 실행): 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5833, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2. 개선안 확인: 2026-12-04 21:27~21:33. 반영 전 → 반영 뒤: t_wizard_panel 57 PASS(7번 = 안내 문구, 표 없음, 설치 호출 코드 없음) → 68 PASS(표 3행 = vm-skills.table 3행, 승인 전 설치 호출 0). node --check vm-wizard-panel.js, workbench.js, t_wizard_panel.js 통과. 웹뷰 스크립트 new Function 검사 wizard OK, skills OK. node tools/VibeManager/test/run_all.js too
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/vm-wizard-panel.js.bak_20261204_self2126, tools/VibeManager/workbench.js.bak_20261204_self2126, tools/VibeManager/test/t_wizard_panel.js.bak_20261204_self2126(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 마법사 화면 2: TO-BE 4번(필요 기능 체크박스, 안 카드 3, 항목별 라디오와 직접 입력, 조합 경고, 계층 미리보기, 확정) (2026-12-04 21:26)
+- 사용자(2026-12-04 21:26): 개선안 20261204194550_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxx). 근거 = 플랜 3.11.4 0~5(371~377줄), 결정 D25
+- 변경: 없음 → 4번 하위 6화면. 직접 입력 값 '팩 없음' 표시, 경고가 있어도 확정 가능. TO-BE 소스가 있으면 분석 결과를 먼저 채움. 파일 tools/VibeManager/vm-wizard-panel.js, tools/VibeManager/test/t_wizard_panel.js.
+- 확인(21:26 실행): 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5822, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-04 21:16~21:24 KST. (1) t_wizard_panel.js 반영 전 PASS 40 ALL PASS → 반영 뒤 PASS 57 ALL PASS. (2) node tools/VibeManager/test/run_all.js tools/VibeManager → 'ALL OK 파일 235/235 PASS 5822 FAIL 0 재실행 0 83.6s'. (3) node --check vm-wizard-panel.js, t_wizard_panel.js 통과, 웹뷰 스크립트 new Function 검사 WEBVIEW
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/vm-wizard-panel.js.bak_20261204_self2116, tools/VibeManager/test/t_wizard_panel.js.bak_20261204_self2116(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 마법사 화면 1: 기본, 종류, AS-IS, 개발 방식, 상속 미리보기, 생성, 점검(1~3, 5, 6, 8, 9번) (2026-12-04 21:14)
+- 사용자(2026-12-04 21:14): 개선안 20261204194549_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxx). 근거 = 플랜 5.2. 메모리 A-18 입력은 창 안 POPUP(VS Code 상단 입력 상자 대신). extension.js:686 '새 프로젝트 만들기는 다음 판(P6)에서 지원합니다' 1건
+- 변경: 없음 → 웹뷰 패널 단계 화면. 입력은 창 안 POPUP(직접 입력 + 목록). 종류별 단계 건너뜀, 생성 전 파일 계획(새로 씀, 건너뜀, 차이) 표시. 파일 tools/VibeManager/test/t_wizard_panel.js, tools/VibeManager/vm-wizard-panel.js. 대상 밖 변경 1개(다른 작업).
+- 확인(21:14 실행): 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5805, FAIL 0), 정의 정합 통과. 개선안 확인: 반영 전(21:10) node test/t_wizard_panel.js → 'Cannot find module'(시험 파일 없음) → 반영 뒤(21:13) PASS 40, FAIL 0, 'ALL PASS'. 첫 실행 FAIL 5(3번 훑기 응답을 기다리지 않음: 패널 메시지 처리기가 Promise 를 돌려주지 않음) 원인 확인 뒤 1회 수정, 다시 실행 통과. node --check vm-wizard-panel.js, test/t_wizard_panel.js → SYNTAX_OK
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 생성 뒤 점검(마법사 9번): 도구 버전, 팩 selftest, 파서 시험 1화면 (2026-12-04 21:06)
+- 사용자(2026-12-04 21:06): 개선안 20261204194543_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxx). 근거 = 플랜 5.2-9(468줄). 팩 selftest 일괄 tools/packs/selftest_all.js(P5). DB 접속은 사용자가 값 넣은 뒤. 신규의 요구 원장 생성기는 P11 산출물
+- 변경: 없음 → check(root): node, python, java 등 팩 requires 버전, 고른 팩 selftest(시간 제한 120초), 전환이면 AS-IS 파서 1화면, 신규면 '요구 원장 생성기 없음(P11)' 표시, 유지보수면 빌드 도구 없음 → '가이드만'. 파일 tools/VibeManager/vm-project-create.js, tools/VibeManager/test/t_project_create.js.
+- 확인(21:06 실행): 구문 검사 87개 파일 통과, 시험 234/234개 파일 통과(PASS 5765, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-04 21:04 기준. 반영 전 → 반영 뒤: t_project_create.js ALL PASS 32 → ALL PASS 46(C8 15건 추가). node --check vm-project-create.js 통과. run_all.js: 첫 실행 '파일 233/234 FAIL 1(t_proc_registry: VM js 에 child_process 직접 require 없음 [vm-project-create.js])' → require('./proc-registry').cp('vm-project-create') 로 바
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/vm-project-create.js.bak_20261204_self2058, tools/VibeManager/test/t_project_create.js.bak_20261204_self2058(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 없는 팩을 고르면 '팩 없음' 표시와 팩 만들기 BATCH JOB 초안 (2026-12-04 20:57)
+- 사용자(2026-12-04 20:57): 개선안 20261204194542_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxx). 근거 = 플랜 5.2 끝 줄(469줄). 계약 tools/packs/contract_v1.json
+- 변경: 없음 → packRequestDraft(axis, name): 계약 항목 목록 기준 초안 파일을 새 프로젝트 vibe/pack_requests/<이름>.md 에 씀. VMO 요청 등록은 하지 않음(사용자가 올림). 파일 tools/VibeManager/vm-project-create.js, tools/VibeManager/test/t_project_create.js.
+- 확인(20:57 실행): 구문 검사 87개 파일 통과, 시험 234/234개 파일 통과(PASS 5751, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-04 20:55:19 반영 전: typeof packRequestDraft = undefined, t_project_create.js 'ALL PASS 25', doc_style 'vm-project-create.js | 문장 12 | 위반 0 |'. 2026-12-04 20:56:01 반영 뒤: node --check 2파일 통과, t_project_create.js 'ALL PASS 32'(C7 7건 추가), doc_style 'vm-project-create.js | 문장 20 | 위반 0 |'. 위반 0 → 0
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/vm-project-create.js.bak_20261204_self2054, tools/VibeManager/test/t_project_create.js.bak_20261204_self2054(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 생성 엔진 vm-project-create.js 신규(계획 → 없는 파일만 씀 → 차이 보고) (2026-12-04 20:54)
+- 사용자(2026-12-04 20:54): 개선안 20261204194540_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxx). 근거 = 플랜 5.2-8(467줄) 생성 파일 vibe/project.json, vibe/rules/, vibe/harness.json, .claude/(CLAUDE.md 틀, rules, hooks, settings 초안), Doc/ 산출 폴더, .env.example. 있는 파일은 덮지 않음. 기존 vm-projects.js:164 writeProjectJson 은 defaultScreen, domains 2키만 다룸. 3.4절 종류별 키(maintenance packs.maint, paths.maintSrc, greenfield paths.spec, generative domain, scale, tenancy)
+- 변경: 없음 → plan(input) = 파일 목록(새로 씀, 있음 건너뜀, 차이), apply(plan) = 새로 쓸 파일만. git 항목은 사용자 입력이 없으면 빈 값으로 두고 Git 작업 0. 접속 정보, 계정은 넣지 않음(.env.example 은 키 이름만). 파일 tools/VibeManager/test/t_project_create.js, tools/VibeManager/vm-project-create.js.
+- 확인(20:54 실행): 구문 검사 87개 파일 통과, 시험 234/234개 파일 통과(PASS 5744, FAIL 0), 정의 정합 통과. 개선안 확인: 반영 전 20:51:06 node -e require('./vm-project-create') = MODULE_NOT_FOUND, test/t_project_create.js 없음 → 반영 뒤 20:52:14 node --check 2파일 CHECK_OK, node test/t_project_create.js = PASS 25 FAIL 0('C1 apply 뒤 있는 파일 3개 sha256 같음', 'C1 apply 새로 씀 3(기대 3), 건너뜀 3(기대 3)'), 20:52:21 run_all --only = OK t_projec
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: harness.json 기본값 + 프로젝트 vibe/harness.json 덮어쓰기(3.6절, 기본값 파일 신규 표시) (2026-12-04 20:48)
+- 사용자(2026-12-04 20:48): 개선안 20261204204054_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxx). 근거 = 플랜 3.6 'CORE 기본값 + 프로젝트 vibe/harness.json 덮어쓰기. NSCM 은 지금 파일을 프로젝트 값으로 인정'(147줄). vibe-ctx.js:410~418 harnessFileOf, 420~426 loadHarness 는 파일 1개만 읽음. non-legacy 기본 위치가 paths.tools/Harness 라 마법사가 쓰는 vibe/harness.json(templates/project/vibe/harness.json.tpl)과 다름. 기본값 파일 templates/project/harness.default.json 은 아직 없음(새로 만듦). 직전 반영 실패 = newFiles 누락으로 준비 확인 retarget(20:33:54). vibe_ctx.py 는 CheckList 가
+- 변경: loadHarness, harnessFileOf: 파일 1개 → non-legacy 는 기본값 파일(templates/project/harness.default.json) 위에 프로젝트 vibe/harness.json 을 키 단위로 덮음. legacy-in-repo(NSCM)는 종전 tools/Harness/harness.json 1개 그대로. vibe_ctx.py 같은 규칙. 파일 tools/VibeManager/vibe-ctx.js, tools/Harness/vibe_ctx.py, tools/VibeManager/test/t_vibe_ctx.js. 대상 밖 변경 1개(다른 작업).
+- 바꾸지 않은 대상 4개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(20:48 실행): 구문 검사 86개 파일 통과, 시험 233/233개 파일 통과(PASS 5719, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-04 20:44:13 반영 전 t_vibe_ctx.js ALL PASS 53 → 20:45:18 반영 뒤 ALL PASS 55(H1, H2 추가, P1 7사례 차이 0). vibe_ctx.py --selftest ALL PASS (46). node --check vibe-ctx.js, t_vibe_ctx.js 통과. 20:46:01 t_orch_hotreload ALL PASS 40, t_project_roundtrip ALL PASS 19/19, t_vm_projects ALL PASS 39, t_skills ALL
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/vibe-ctx.js.bak_20261204_self2042, tools/Harness/vibe_ctx.py.bak_20261204_self2042, tools/VibeManager/test/t_vibe_ctx.js.bak_20261204_self2042(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: TO-BE 확정 결과 생성(project.json tobe, vibe/tobe_stack.json, TO-BE RULE 초안, 폴더 틀) (2026-12-04 20:39)
+- 사용자(2026-12-04 20:39): 개선안 20261204194538_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxx). 근거 = 플랜 3.11.5(379~385줄), 3.11.7-6(417줄). TO-BE RULE 등록부 형식 = tools/Harness/rules/tobe_rule_registry.csv 헤더 14열(rule_id, kind, scope, detect_rules, title, requirement, phase, enforcers, declared_harness, origin, decided_at, status, source, integrity)
+- 변경: 없음 → commit(root, choice): project.json tobe(축별 값, 출처 분석/제안 선택/직접 입력), vibe/tobe_stack.json(항목, 값, 고른 안, 다른 후보, 근거, 시각, 확정한 사람, 필요 기능, 충족표, 패턴별 묶음), vibe/rules/tobe_rule_registry.csv 초안(헤더 14열 같음), 계층 미리보기대로 빈 폴더와 기본 파일. 있는 파일 덮기 0, 차이만 보고. 파일 tools/VibeManager/vm-tobe-propose.js, tools/VibeManager/test/t_tobe_propose.js. 대상 밖 변경 1개(다른 작업).
+- 확인(20:39 실행): 구문 검사 86개 파일 통과, 시험 233/233개 파일 통과(PASS 5717, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-04 20:34~20:37 KST. 반영 전 → 반영 뒤: commit 함수 undefined → 있음, t_tobe_propose PASS 135 FAIL 0 → PASS 145 FAIL 0. node --check 2개 파일 이상 없음(SYNTAX_OK). --selftest 'SELFTEST PASS', 'AIFILL0 PASS', 'AIFILL2 PASS'. run_all.js 'ALL OK 파일 233/233 PASS 5717 FAIL 0 82.1s'. doc_style 'vm-tobe-propose.js |
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/vm-tobe-propose.js.bak_20261204_self2034, tools/VibeManager/test/t_tobe_propose.js.bak_20261204_self2034(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: VS Code 설정 프로젝트 값 분류표와 project.json 우선 읽기(3.6절) (2026-12-04 20:32)
+- 사용자(2026-12-04 20:32): 개선안 20261204194547_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxx). 근거 = 플랜 3.6 'VS Code 설정 32개: 도구 실행값은 그대로, 프로젝트 값은 project.json 으로 이동'(146줄). 19:4x 측정 package.json vibeManager.* 설정 34개(플랜 32 와 차이). P2 반영은 상태 키, 감시까지(CHANGELOG 3127, 3150, 3166줄)
+- 변경: 없음 → 설정 34개 분류(도구 실행값, 프로젝트 값). 프로젝트 값은 non-legacy 프로젝트에서 project.json 값이 우선. legacy-in-repo(NSCM)는 종전 계산 그대로. 파일 tools/VibeManager/vibe-ctx.js, tools/VibeManager/test/t_vibe_ctx.js, Doc/vm_multi_project/p6/settings_class.csv. 대상 밖 변경 5개(다른 작업).
+- 바꾸지 않은 대상 3개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(20:32 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 7개 파일 통과, 시험 4개 통과(1.1초), 문장 규칙 위반 0 · 8.1초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전(20:30:16~20:30) → 반영 뒤(20:31:22). node --check vibe-ctx.js, t_vibe_ctx.js = SYNTAX_OK. 게이트 3 합계 차이 0 → 0. t_vibe_ctx ALL PASS 47 → ALL PASS 53(C8 6건 추가). t_orch_hotreload ALL PASS 40 → 40. t_project_roundtrip ALL PASS 19/19 → 19/19. t_vm_projects ALL PASS 39 → 39. python tools/Docs/doc_style.py
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/vibe-ctx.js.bak_20261204_self2026, tools/VibeManager/test/t_vibe_ctx.js.bak_20261204_self2026(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: AI 제안 호출부(빈 항목만, 읽기 전용) (2026-12-04 20:30)
+- 사용자(2026-12-04 20:30): 개선안 20261204194537_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxx). 근거 = 플랜 3.11.3-1-3 '읽기 전용 호출. 1, 2 로 채우지 못한 항목만. 후보마다 근거와 팩 유무 표시'(367줄). 메모리 'Claude 호출에 USD 상한 금지', 감·예측 금지
+- 변경: 없음 → aiFill(emptyItems): 쓰기 도구 없는 호출 지시문, 결과 후보마다 근거와 '팩 없음' 표시. 빈 항목이 0이면 호출 0. 시험용 대체 함수 주입. 파일 tools/VibeManager/vm-tobe-propose.js. 대상 밖 변경 3개(다른 작업).
+- 확인(20:30 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 2개 파일 통과, 시험 파일 없음, 문장 규칙 위반 0 · 2초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전(20:27:14): typeof aiFill = undefined, doc_style 'vm-tobe-propose.js | 문장 42 | 위반 0'. 반영 뒤(20:29:42~20:29:52): node --check 통과(CHECK_OK), --selftest exit 0(SELFTEST PASS 안 3 권장 1 필수 미충족 0, AIFILL0 PASS 호출 0, AIFILL2 PASS 호출 1), test/t_tobe_propose.js ALL PASS, test/t_tobe_analyze.js ALL PASS, do
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/vm-tobe-propose.js.bak_20261204_self2026(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 상속 미리보기(마법사 6번) (2026-12-04 20:29)
+- 사용자(2026-12-04 20:29): 개선안 20261204194539_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxx). 근거 = 플랜 5.2-6(465줄) BASE n, BASE-TPL n, 팩 룰 n, 빠지는 NSCM 전용 n, 신규면 AS-IS 의존 자산의 요구 원장 판 목록. 분류표 Doc/vm_multi_project/p0/asset_class.csv 열 class, pack, asis_dep. P3 manifest.json, spec_draft_index.csv
+- 변경: 없음 → inheritPreview(packs, kind): 분류별 건수와 파일 목록, 뺌/넣음 결과를 project.json inherit 에 적음. 파일 tools/VibeManager/vm-wizard-model.js, tools/VibeManager/test/t_wizard_model.js. 대상 밖 변경 2개(다른 작업).
+- 확인(20:29 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 4개 파일 통과, 시험 1개 통과(0.3초), 문장 규칙 위반 0 · 2.5초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전(20:28:08): inheritPreview undefined(v1 미측정), t_wizard_model PASS 121 ALL PASS, doc_style 'vm-wizard-model.js | 문장 60 | 위반 0'. 반영 뒤(20:29:03): node --check 2파일 SYNTAX_OK, t_wizard_model PASS 131 ALL PASS(신규 10건), 'PASS NSCM 팩 7개 BASE 487 = 분류표 BASE 487', 'PASS 분류 합계 1480 = 분류표 행 1480', doc_style
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/vm-wizard-model.js.bak_20261204_self2026, tools/VibeManager/test/t_wizard_model.js.bak_20261204_self2026(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 고정 스킬 이름을 해석기의 단계별 스킬 목록으로(orch-agent.js SKILL_NOTE, orch-consult.js 기본 역할 스킬) (2026-12-04 20:25)
+- 사용자(2026-12-04 20:25): 개선안 20261204194546_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxx). 근거 = orch-agent.js:238 SKILL_NOTE 에 vmo-diagnosis-ladder, systematic-debugging, verification-before-completion 고정. orch-consult.js:74 기본 { db, ui, csharp, react, spring } 고정. 플랜 5.4 사용(482줄). orch-consult.js 는 끝나지 않은 개선안 20261204075515_INC, 20261204191632_INC(컨설팅 대기 시간)의 대상이라 반영 때 그 줄을 건너뛰고 74줄만 고침
+- 변경: 고정 문자열 → vibe-ctx skillsFor(stage, ctx) 결과. NSCM 은 팩 스킬 + 종전 기본값이라 SKILL_NOTE 문자열, 역할별 스킬 목록이 글자까지 같음. 컨설팅 역할 목록도 팩 pack.json 에서 읽음(없으면 종전). 파일 tools/VibeManager/vibe-ctx.js, tools/VibeManager/orch-agent.js, tools/VibeManager/orch-consult.js, tools/VibeManager/test/t_skills.js.
+- 바꾸지 않은 대상 64개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(20:25 실행): 구문 검사 86개 파일 통과, 시험 233/233개 파일 통과(PASS 5690, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-04 20:20:58 v1 비교 NSCM 차이 0건(13항목), 임시 프로젝트 바뀜 3건. 20:21:42 python tools/Docs/doc_style.py vibe-ctx.js orch-agent.js orch-consult.js --quiet: 'vibe-ctx.js | 문장 8 | 위반 0', 'orch-agent.js | 문장 152 | 위반 0', 'orch-consult.js | 문장 64 | 위반 0' (반영 전 0, 0, 0 → 반영 뒤 0, 0, 0). node --check 4파일 통과. nod
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/vibe-ctx.js.bak_20261204_self2016, tools/VibeManager/orch-agent.js.bak_20261204_self2016, tools/VibeManager/orch-consult.js.bak_20261204_self2016, tools/VibeManager/test/t_skills.js.bak_20261204_self2016(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 새 프로젝트 기본 파일 틀 tools/VibeManager/templates/project/ 신규 (2026-12-04 20:16)
+- 사용자(2026-12-04 20:16): 개선안 20261204194541_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxx). 근거 = 플랜 5.2-8 CLAUDE.md 틀, rules, hooks, settings 초안, harness 기본값. BASE 기준 파일 Doc/vm_multi_project/p3/base, 합치기 tools/VibeManager/vibe-merge.js(renderText 64줄 자리표시 {{...}})
+- 변경: 없음(19:47 Glob 0건) → CLAUDE.md 틀(자리표시 {{projectName}}, {{screenIdRule}} 등), .claude/rules 틀, settings.draft.json, harness 기본값, .env.example, vibe/rules/README.md. 파일 tools/VibeManager/templates/project/CLAUDE.md.tpl, tools/VibeManager/templates/project/README.md, tools/VibeManager/templates/project/_claude/rules/00-fe-screen.md.tpl, tools/VibeManager/templates/project/_claude/rules/01-be.md.tpl, tools/VibeManager/templates/project/_claude/rules/02-db-sql.md.tpl, tools/VibeManager/templates/project/_claude/rules/03-analysis-docs.md.tpl, tools/VibeManager/templates/project/_claude/settings.draft.json.tpl, tools/VibeManager/templates/project/placeholders.csv, tools/VibeManager/templates/project/values.nscm.json, tools/VibeManager/templates/project/vibe/harness.json.tpl, tools/VibeManager/templates/project/vibe/rules/README.md.tpl.
+- 확인(20:16 실행): 구문 검사 86개 파일 통과, 시험 233/233개 파일 통과(PASS 5688, FAIL 0), 정의 정합 통과. 개선안 확인: 반영 전 → 반영 뒤. 반영 전 2026-12-04 20:12:48 node -e fs.existsSync('tools/VibeManager/templates/project') = false(틀 0개, 렌더 대상 없음). 반영 뒤 2026-12-04 20:14:30 node %TEMP%/vmo_tpl_verify_194541.js 출력: 틀 9개 남은 '{{' 각 0, "합계 남은 '{{' 0 오류 0", "틀 9 개, 사전 20 개, 사전 미사용 0, 사전 밖 0", harness 경로 7개와 repairScope 일치, scre
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: TO-BE 제안 엔진 vm-tobe-propose.js 신규(필요 기능 거르기, 3안, 충족표, 조합 경고) (2026-12-04 20:09)
+- 사용자(2026-12-04 20:09): 개선안 20261204194536_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxx). 근거 = 플랜 3.11.3(362~369줄) 원천 순서 팩 조합 → 다른 프로젝트 설정 → AI(빈 항목만), 결정 D23·D24·D27. 3.11.7-2 필수 미충족 후보 제외, 안마다 'n개 중 m개'
+- 변경: 없음 → propose({needs, scale, tenancy, org, fixed}): 안 3개(권장 1 + 대안 2), 안마다 항목 값, 이유, 맞는 규모, 팩 유무, 유료 여부, 다른 안과 다른 항목, 충족 수와 못 채운 기능(추가 컴포넌트 후보 또는 직접 개발). check(stack) = 맞지 않는 조합 경고(확정은 막지 않음). 수치는 측정값 있을 때만. 파일 tools/VibeManager/test/t_tobe_propose.js, tools/VibeManager/vm-tobe-propose.js. 대상 밖 변경 5개(다른 작업).
+- 확인(20:09 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 2개 파일 통과, 시험 1개 통과(0.2초), 문장 규칙 위반 0 · 2.3초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전(20:06:08): 두 파일 없음, 시험 실행할 수 없음 → 반영 뒤(20:09:06~20:09:12): node --check 두 파일 통과(CHECK_OK), --selftest 'SELFTEST PASS 안 3, 권장 1, 필수 미충족 안 0', t_tobe_propose.js PASS 134 FAIL 0 ALL PASS(exit 0). 첫 실행(20:08:10)은 MES, WMS, ERP, HR, QMS 안 0개, BI 안 2개로 FAIL. 후보 만들기를 그리드 교체와 컴포넌트 추가 조합으로 고치고, 제공 컴포넌트 
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: AS-IS 소스 폴더 훑기와 팩 추천(마법사 3번) (2026-12-04 20:07)
+- 사용자(2026-12-04 20:07): 개선안 20261204194533_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxx). 근거 = 플랜 5.2-3 '소스 폴더를 훑어 확장자 수를 보여 주고 팩을 추천'(462줄). 3.2 축 표(89줄) PB 확장자, 3.7절 VB, MiPlatform, XPlatform 형식. 팩 있음 = csharp-winforms 1개
+- 변경: 없음 → scanAsis(dir): 확장자별 파일 수(상한 시간 30초, 넘으면 중단 표시), 확장자 → 팩 후보 대응, 팩 폴더에 없으면 '팩 없음'. 파일 tools/VibeManager/vm-wizard-model.js, tools/VibeManager/test/t_wizard_model.js. 대상 밖 변경 4개(다른 작업).
+- 확인(20:07 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 4개 파일 통과, 시험 1개 통과(0.2초), 문장 규칙 위반 0 · 2.3초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-04 20:06:45 반영 전: scanAsis undefined, doc_style 'vm-wizard-model.js | 문장 58 | 위반 0', t_wizard_model PASS 111 ALL PASS → 2026-12-04 20:07:25 반영 뒤: node --check 두 파일 SYNTAX_OK, t_wizard_model PASS 120 FAIL 0 'ALL PASS', doc_style 'vm-wizard-model.js | 문장 60 | 위반 0'(반영 전 0, 늘지 않음)
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/vm-wizard-model.js.bak_20261204_self2005, tools/VibeManager/test/t_wizard_model.js.bak_20261204_self2005(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 스킬 받기 후보 표시와 승인 뒤 설치 경로(이번 BATCH JOB 안 내려받기 0) (2026-12-04 20:07)
+- 사용자(2026-12-04 20:07): 개선안 20261204194545_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxx). 근거 = 요청 글 '스킬 내려받기는 매번 사용자 승인(마법사 화면에서), 이 BATCH JOB 안에서는 내려받지 않음'. 플랜 5.4 받기(480줄) find-skills, 조직 스킬 목록
+- 변경: 없음 → candidates(name): 후보 목록만(네트워크 호출 없이 로컬 목록, 외부 조회는 버튼 승인 때). install(name, {approvedBy, at}): 승인 기록 없으면 거부. 시험은 install 거부 경로만. 파일 tools/VibeManager/vm-skills.js, tools/VibeManager/test/t_skills.js. 대상 밖 변경 1개(다른 작업).
+- 확인(20:07 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 4개 파일 통과, 시험 1개 통과(0.2초), 문장 규칙 위반 0 · 2.8초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-04 20:06:05 반영 전: install 함수 없음(typeof undefined), t_skills ALL PASS 11, ~/.claude/skills 16개 sha256 18b43ebb4faf..., doc_style 'vm-skills.js | 문장 3 | 위반 0'. 20:06:38~20:06:45 반영 뒤: node --check 2파일 CHECK_OK, t_skills 'ALL PASS PASS 13'(K7 거부 5건, 받기 호출 0, sha256 18b43ebb4faf → 18b43ebb4faf),
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/vm-skills.js.bak_20261204_self2005, tools/VibeManager/test/t_skills.js.bak_20261204_self2005(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: TO-BE 소스 분석 vm-tobe-analyze.js 신규(있는 층은 분석, 없는 층만 제안) (2026-12-04 20:02)
+- 사용자(2026-12-04 20:02): 개선안 20261204194535_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxx). 근거 = 플랜 3.11.1(343~348줄) package.json, build.gradle, 폴더 구조, 설정 파일에서 3.11.2 항목 값을 읽음. 일부만 있으면 있는 층 값과 맞지 않는 후보를 제안에서 뺌
+- 변경: 없음 → analyze(root, paths): 층별 값과 근거(파일:줄), 못 읽은 항목 목록. 결과는 제안 엔진의 고정값으로 넘김. 파일 tools/VibeManager/test/t_tobe_analyze.js, tools/VibeManager/vm-tobe-analyze.js. 대상 밖 변경 2개(다른 작업).
+- 확인(20:02 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 2개 파일 통과, 시험 1개 통과(0.3초), 문장 규칙 위반 0 · 2.3초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 → 반영 뒤. 2026-12-04 19:56:46 대상 파일 2개 없음 → 2026-12-04 20:02:04 node --check 두 파일 SYNTAX_OK, run_all --only t_tobe_analyze PASS 28 FAIL 0. NSCM 실분석(node vm-tobe-analyze.js C:/Projects/NSCM --fe nscm-fe --be nscm-be --db nscm-be/db): fe.framework=react 18, be.framework=spring boot 3.5, be.dataAcce
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 스킬 표 모듈 vm-skills.js 신규(필요, 설치됨, 없음, 판 정보, 단계별 연결) (2026-12-04 19:57)
+- 사용자(2026-12-04 19:57): 개선안 20261204194544_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxx). 근거 = 플랜 5.4(477~482줄). vibe-ctx.js:263~283 packList 가 skills {required, recommended} 를 읽음. 설치 위치 ~/.claude/skills 15개, 프로젝트 .claude/skills 2개(19:3x ls)
+- 변경: 없음 → table(ctx): 스킬마다 필요(팩, project.json), 상태(설치됨 위치, 없음), 판(SKILL.md 머리 version), 쓰는 단계. 맞는 스킬이 없는 팩 축은 '프로젝트 스킬 만들기 BATCH JOB 초안' 표시. 파일 tools/VibeManager/test/t_skills.js, tools/VibeManager/vm-skills.js. 대상 밖 변경 3개(다른 작업).
+- 확인(19:57 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 2개 파일 통과, 시험 1개 통과(0.2초), 문장 규칙 위반 0 · 2.4초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전: 두 파일 없음(19:56 Glob), 시험 실행 불가 → 반영 뒤: node --check vm-skills.js, test/t_skills.js 출력 CHECK_OK. node test/t_skills.js 출력 'ALL PASS PASS 11', K1 필요 3/설치됨 2/없음 1 일치. 2026-12-04 19:57:12
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 검증된 팩 조합, 정할 항목, 맞지 않는 조합 규칙 tools/catalog/stack_presets.json 신규 (2026-12-04 19:56)
+- 사용자(2026-12-04 19:56): 개선안 20261204194529_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxx). 근거 = 플랜 3.11.2(350~360줄), 3.11.3-1(365줄 NSCM 형, SAMWON 형), 3.11.4-3(375줄). P5 팩 selftest 7/7(Doc/vm_multi_project/p5/pack_selftest.json). SAMWON 형 팩 0개(tools/packs 7팩 중 react19, tanstack, express 없음)
+- 변경: 없음 → 정할 항목 8층(FE, BE, DB, 폴더 계층, 공통 규칙, 개발 방식, 검사, 배포)과 항목별 후보 2~4개. 조합: NSCM 형(팩 7개, 검증됨 근거 pack_selftest.json), SAMWON 형(팩 없음, P7 대기). 맞지 않는 조합 규칙(메타 구동 FE + 다른 그리드, SP 중심 + JPA 단독 등). 파일 tools/catalog/stack_presets.json. 대상 밖 변경 4개(다른 작업).
+- 확인(19:56 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-04 19:56:02 node -e 파싱과 팩 이름 대조. 반영 전: 파일 없음(tools/catalog 에 components.json, scale_profiles.json 만 있음) → 반영 뒤: parse ok, 8층, NSCM 형 7개 불일치 0
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 업무 유형별 필요 기능 초안과 화면 패턴별 컴포넌트 묶음 tools/catalog/business_needs.json 신규 (2026-12-04 19:56)
+- 사용자(2026-12-04 19:56): 개선안 20261204194528_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxx). 근거 = 플랜 3.11.7-4 표 7업무(404~412줄), 3.11.7-5 화면 패턴 7종(414~416줄), 결정 D27
+- 변경: 없음 → 업무 7종(SCM 계획, MES, WMS, ERP, HR·급여, QMS, 대시보드·분석) × 화면 패턴, 필요 기능(필수, 선택), 언어·사양 영향. 화면 패턴 7종 × 컴포넌트 묶음, 공용 컴포넌트 틀. 출처 열 = '플랜 초안(제품 문서, 팩 프로브 미확인)'. 파일 tools/catalog/business_needs.json. 대상 밖 변경 4개(다른 작업).
+- 확인(19:56 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전(2026-12-04 19:54:55): ls tools/catalog/business_needs.json → No such file or directory. 반영 뒤(2026-12-04 19:55:55): node -e 파싱 성공, 업무 0→7, 패턴 0→7, 필수 기능 참조 24건 중 components.json 에 없는 이름 0건, 선택 기능과 화면 패턴 참조도 없는 이름 0건
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 마법사 단계 모델 vm-wizard-model.js 신규(1~9단계 입력, 종류별 검증, 건너뜀) (2026-12-04 19:55)
+- 사용자(2026-12-04 19:55): 개선안 20261204194532_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxx). 근거 = 플랜 5.2 1~9(459~469줄). 종류 4(conversion, greenfield, generative, maintenance, 3.4절 129~131줄). 신규면 3번 건너뜀, 유지보수는 기술 팩, 소스 폴더, 소스 관리 방식(3.10.2), 빌드 도구 위치
+- 변경: 없음 → steps(kind) 가 단계 목록을 돌려줌(신규 = 3번 없음), validate(step, input) 가 빈 입력과 형식 오류를 돌려줌. 유지보수 빌드 도구가 없으면 소스 관리 방식 '가이드만'(3.10.2 317줄). generative 는 scale_profiles.json 입력 8종. 파일 tools/VibeManager/test/t_wizard_model.js, tools/VibeManager/vm-wizard-model.js. 대상 밖 변경 5개(다른 작업).
+- 확인(19:55 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 2개 파일 통과, 시험 1개 통과(0.2초), 문장 규칙 위반 0 · 0.7초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: node --check vm-wizard-model.js, node --check test/t_wizard_model.js 통과. node test/t_wizard_model.js: 반영 전 Cannot find module(파일 없음) → 반영 뒤 PASS 111줄, FAIL 0줄, ALL PASS. 시각 2026-12-04 19:55:14
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 팩 pack.json 스킬 키 채우기(스킬 표 선언 원천) (2026-12-04 19:55)
+- 사용자(2026-12-04 19:55): 개선안 20261204194554_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxx). 근거 = 끝나지 않은 개선안 20261204101618_SELF(open_proposals.md:228) 대상 팩 6개 pack.json 빈 키 채움. 결정 N1(_TWO_SCREENS_DECISIONS.md:365)
+- 변경: 스킬 키 없음 → 있음. 파일 tools/packs/asis-db/mssql/pack.json, tools/packs/dev-mode/db-first/pack.json, tools/packs/tobe-grid/wijmo-flexgrid/pack.json. 대상 밖 변경 4개(다른 작업).
+- 확인(19:55 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 개선안 verify 칸이 비어 있어 대신 확인함. (1) node JSON.parse 3개 파일: JSON OK, skills = mssql {required:[],recommended:[]}, db-first {required:[],recommended:[db]}, wijmo-flexgrid {required:[],recommended:[webapp-testing]}. (2) node tools/packs/selftest_all.js: 반영 전 19:53:48 'ALL PASS 팩 7/7 · 키 빈칸 6팩', 빈 키 mssql(s
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/packs/asis-db/mssql/pack.json.bak_20261204_self1952, tools/packs/dev-mode/db-first/pack.json.bak_20261204_self1952, tools/packs/tobe-grid/wijmo-flexgrid/pack.json.bak_20261204_self1952(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 컴포넌트 기능표 tools/catalog/components.json 신규(종류 13, 그리드 기능 10항목, 확인됨/미확인) (2026-12-04 19:54)
+- 사용자(2026-12-04 19:54): 개선안 20261204194527_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxx). 근거 = 플랜 3.11.7-3(398~401줄). 팩 프로브는 wijmo-flexgrid 팩 1개(tools/packs/tobe-grid/wijmo-flexgrid/pack.json provides tobeProbe)
+- 변경: 없음(19:47 Glob 0건) → 종류 13(그리드, 일정·간트, 차트·대시보드, 피벗, 트리, 폼·입력, 파일 입출력, 출력, 현장 단말, 실시간, 결재, 다국어, 지도), 후보마다 지원 기능, 판, 라이선스, 팩 유무, 확인 방법. 그리드는 10개 기능 열. 팩 프로브 contract.js 에 대응 함수가 있는 기능만 '확인됨', 나머지 '미확인'. 파일 tools/catalog/components.json. 대상 밖 변경 5개(다른 작업).
+- 확인(19:54 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 2026-12-04 19:52:53: components.json 없음, wijmo-flexgrid selftest.js '대응 22건, 있음 22 / 계약 어긋남 0 / 대응 함수 없음 0'. 반영 뒤 2026-12-04 19:53:57 node -e 검증: kinds 13, grid_features 10, feature_columns 10, 기능 행 89, 확인됨 1(Wijmo FlexGrid 셀 편집기 종류 → pack wijmo-flexgrid, probe grid.setCell = probe.ts setByEdit
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 규모 등급 프로필과 생성형 입력 목록 tools/catalog/scale_profiles.json 신규 (2026-12-04 19:53)
+- 사용자(2026-12-04 19:53): 개선안 20261204194531_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxx). 근거 = 플랜 3.9.3 입력 8종(240~250줄), 3.9.4 S·M·L·E 10항목(252~264줄), 결정 D16. 마법사 2번에서 등급 프로필 표를 보여 줌(5.2-2, 461줄)
+- 변경: 없음 → 등급 4 × 항목 10, 생성형 입력 8종(업무 분야, 세부 업종, 규모, 운영 형태, 모듈, 언어·통화, 규제, TO-BE 기술)과 값 목록, 항목별 덮어쓰기 허용 표시. 파일 tools/catalog/scale_profiles.json.
+- 확인(19:53 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 2026-12-04 19:52:32 파일 없음(ENOENT) → 반영 뒤 2026-12-04 19:52:54 파싱 성공, 등급 4 × 항목 10 = 40칸, 빈칸 0, 생성형 입력 8종, 덮어쓰기 허용 10/10
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: P6 결정 목록 기록(컴포넌트 기능표 위치, 업무 유형 필요 기능 초안 위치, 마법사 화면 형태, 새 프로젝트 settings 초안 파일 이름, 판 번호 3.0.0 시점, 생성 시험 임시 폴더, 시험 때 AI 제안  (2026-12-04 19:50)
+- 사용자(2026-12-04 19:50): 개선안 20261204194526_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxx). 근거 = Doc/verify/_TWO_SCREENS_DECISIONS.md:344 L1 'CORE 폴더는 P9 에서 만듦'(플랜 3.11.7-3 은 CORE/catalog/components.json 을 가리킴). Doc/vm_multi_project/p2/REPORT.md:79 '3.0.0 은 P6 프로젝트 만들기 마법사 반영 때 올림'. 플랜 2절 원칙 6 실행 hook, settings 는 프로젝트마다 사람이 확정. 메모리 A-18 값 입력은 창 안 POPUP
+- 변경: 없음 → P6 결정 7줄(항목, 선택, 근거, 되돌리는 방법). 권장안: ①기능표, 필요 기능 초안, 팩 조합은 tools/catalog/ 에 두고 P9 에서 VibeCore/catalog 로 옮김 ②업무 유형 필요 기능은 도메인 팩(P12)이 생기기 전까지 tools/catalog/business_needs.json 에 둠 ③마법사 = 웹뷰 패널, 입력은 창 안 POPUP ④새 프로젝트 settings 는 .claude/settings.draft.json 으로 쓰고 적용은 사람이 함 ⑤판 번호 3.0.0 은 마법사 반영 항목에서 올림 ⑥시험 폴더 %TEMP%/vm_p6_wizard/<종류> ⑦시험의 AI 제안은 빈 항목이 있을 때만 읽기 전용 1회, 없으면 미호출로 기록. 파일 Doc/verify/_TWO_SCREENS_DECISIONS.md.
+- 확인(19:50 실행): 구문 검사 82개 파일 통과, 시험 229/229개 파일 통과(PASS 5393, FAIL 0), 정의 정합 통과. 개선안 확인: 반영 전 2026-12-04 19:48:55 awk+grep -c 'P6' (P6 절) = 0 → 반영 뒤 2026-12-04 19:49:12 결정 행 7, 절 제목 1
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/verify/_TWO_SCREENS_DECISIONS.md.bak_20261204_self1948(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: package.json keywords 'LGES', 설정 설명의 종전 기본 폴더 'C:\Projects\NSCM' 문구 (2026-12-04 19:26)
+- 사용자(2026-12-04 19:26): 개선안 20261203055421_SELF 승인(VM 자가진단 FU FU|20261203031528_SELF). 근거 = tools/VibeManager/package.json 20줄 keywords 'LGES', 370줄 description '종전 기본 폴더(Windows C:\\Projects\\NSCM)'
+- 변경: keywords 'LGES' 삭제. 370줄은 기본 폴더 해석 코드가 그 경로를 쓰면 유지, 아니면 문구 수정(코드 확인 필요). 파일 tools/VibeManager/package.json. 대상 밖 변경 1개(다른 작업).
+- 확인(19:26 실행): 구문 검사 82개 파일 통과, 시험 229/229개 파일 통과(PASS 5393, FAIL 0), 정의 정합 통과. 개선안 확인: node -e "const p=require('./package.json');console.log('ok',p.keywords.length,p.keywords.includes('LGES'))" 반영 전 2026-12-04 19:25:05 'ok 5 true' → 반영 뒤 19:25:13 'ok 4 false'. git diff --stat: package.json 1 insertion, 2 deletions.
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/package.json.bak_20261204_self1924(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: VMW 에서 입장 대기(admit, busy) 중인 화면도 Workbench 상단에 대기 사유 표시(기존 대기 복귀 문장 유지, clearWait 에서 표시 갱신) (2026-12-04 19:13)
+- 사용자(2026-12-04 19:13): 개선안 20261204190219_SELF 승인(VM 자가진단 FU FU|20261130173535_SELF). 근거 = job-runner.js:407 runningScreen 은 실행기가 있는 화면만 돌려줌. job-runner.js:31 setWait 가 대기 사유(s.summary)를 채우지만 job-runner.js:408 wbRunChanged 는 실행기 시작과 끝(253줄, 265줄)에만 불림. 직전 반영(2026-12-04 18:56, 로그 18-56-14)에서 t_wb_jobstop.js 새 검사 2건은 반영 전 FAIL, 반영 뒤 PASS 13 FAIL 0 이었음. 실패 원인은 job-runner.js 대기 복귀 5곳을 unWait(s) 로 합친 것. t_job_runner.js:151 이 그 문장 형태를 원문 정규식으로 검사하므로 게이트에서 FAIL 1(19:00:49). 이번 안은 318, 324, 327
+- 변경: job-runner.js: setWait(31줄)는 상태나 사유가 바뀔 때만 wbRunChanged(s.id) 호출. clearWait(32줄)는 'delete s.waitAt;' 뒤에 s.id 가 있으면 wbRunChanged(s.id) 호출. 318, 324, 327, 346, 466, 187줄 대기 복귀 문장은 글자 하나 바꾸지 않음(unWait 같은 새 함수 만들지 않음). waitingScreen(screen) 를 추가해 admit, busy 화면의 작업 번호와 s.summary 를 돌려주고 module.exports 에 넣음. workbench.js: 고치기 직전 다시 읽고 대기 화면 조회 함수 1곳, updateBusy else 분기 1곳만 Edit. 입장 대기 화면은 'VMW <작업> 작업 입장 대기: <사유>' 를 보이고 job=false. t_wb_jobstop.js: 입장 대기 화면 창 검사 2건 추가. t_job_runner.js: 152줄 뒤에 'clearWa. 파일 tools/VibeManager/job-runner.js, tools/VibeManager/workbench.js, tools/VibeManager/test/t_wb_jobstop.js, tools/VibeManager/test/t_job_runner.js. 대상 밖 변경 1개(다른 작업).
+- 바꾸지 않은 대상 85개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(19:13 실행): 구문 검사 82개 파일 통과, 시험 229/229개 파일 통과(PASS 5393, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2. 개선안 확인: 19:10:44 node --check job-runner.js, workbench.js 오류 없음 · t_wb_jobstop.js PASS 11 → PASS 13 FAIL 0 ALL PASS · 19:10:50 t_job_runner.js PASS 49 → PASS 50 FAIL 0 ALL PASS · doc_style.py --quiet: 'job-runner.js | 문장 107 | 위반 0', 'workbench.js | 문장 746 | 위반 2 | 수식어 1 기호 1'(반영 전 0, 2 와 같음) · 대기 복귀 문장 5개 
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/job-runner.js.bak_20261204_self1908, tools/VibeManager/workbench.js.bak_20261204_self1908, tools/VibeManager/test/t_wb_jobstop.js.bak_20261204_self1908, tools/VibeManager/test/t_job_runner.js.bak_20261204_self1908(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 실패로 끝난 체인을 실패한 단계부터 이어서 실행하는 버튼과 요청(resume) 추가(검증 명령을 새 시험 1개로 줄임) (2026-12-04 19:08)
+- 사용자(2026-12-04 19:08): 개선안 20261204174237_SELF 승인(VM 자가진단  ). 근거 = workbench.js:1667 이 정상 종료와 실패를 같이 진행 기록 삭제(normalEnd)로 처리해 실패 뒤 재개 기록이 없음. resumable()(132~146)은 끊긴 기록만 돌려줌. job-runner.js:366~375 requeueScreen 은 화면을 처음부터 다시 실행함. SSP0005 는 29,508초 뒤 게이트 1개에서 끝나 남은 2단계를 사용자가 명령으로 실행함(사건 20261202_042049_R1). 2026-12-04 17:33 반영 시도에서 구현과 새 시험 28항목 PASS 까지 끝냈으나, verify 에 든 run_all.js 가 뒤에서 도는 작업으로 넘어가 결과 JSON 없이 끝나 복원됨(.vibe/logs/2026-12-04T17-33-39_claude_orch.log 
+- 변경: 전: 실패하면 진행 기록을 지우고, 다시 누르면 1단계부터 실행함. 후: 스크립트 단계 실패로 끝난 체인은 진행 기록을 failed 상태로 남김. 사용자 중지와 확장 재시작은 종전대로 처리함. 남긴 기록의 resumeFrom 은 실패한 단계이고 loopRounds 를 포함함. 체인 정의가 바뀌어 sig 가 다르면 이어서 실행하지 않고 사유를 보임. failed 기록은 resumable() 기본 목록에서 빼서 자동 재개하지 않음. VMW 카드에 단계 이름이 든 '[단계 번호]. [단계 이름]부터 이어서' 버튼과 [처음부터 다시] 버튼을 두고, 키보드로 초점을 옮길 수 있게 함. stop_requests 에 action resume 을 추가함. resume 은 재수행 한도(orch.rerunMax)를 같이 쓰고 화면 전체 측정을 다시 하지 않음. 카드 구성은 상태 줄, 판정 줄, 실패 원인 1줄, 버튼 2개임. 버튼 설명에 앞 단계 기록 시각을 적음. 반영 세션은 run_all.js 를. 파일 tools/VibeManager/workbench.js, tools/VibeManager/job-runner.js, tools/VibeManager/jobs.js. 대상 밖 변경 3개(다른 작업).
+- 바꾸지 않은 대상 89개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(19:08 실행): 구문 검사 82개 파일 통과, 시험 229/229개 파일 통과(PASS 5390, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2. 개선안 확인: 2026-12-04 19:05~19:06. node --check workbench.js, job-runner.js, jobs.js, test/t_resume_failed.js → check ALL ok. node test/t_resume_failed.js tools/VibeManager → 반영 전 파일 없음 → 반영 뒤 PASS 28, ALL PASS. python tools/Docs/doc_style.py workbench.js job-runner.js jobs.js --quiet → 반영 전 위반 workbench.js 2,
+- 미확인: VS Code 실화면(창 다시 로드 필요). 반영 뒤 확인 1건: 반영 뒤 확인: VS Code 다시 로드 뒤 시험 체인에서 버튼 동작(실화면).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/workbench.js.bak_20261204_self1903, tools/VibeManager/job-runner.js.bak_20261204_self1903, tools/VibeManager/jobs.js.bak_20261204_self1903(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R341 같은 문제: tools/VibeManager/workbench.js:3948 Source Backup이 quick.json credUser가 없으면 PC 전역 git 계정으로 push함. 원격도 (2026-12-04 18:55)
+- 사용자(2026-12-04 18:55): 개선안 20261202133233_SELF 승인(VM 자가진단 S13 S13|R341|tools/VibeManager/workbench.js). 근거 = 규칙 R341 "VM 도구 소스(VM, VMO, VMW) 백업은 VM 전용 계정(leekc297)과 VM 원격으로만 실행하고, 프로젝트 소스 Git 은 프로젝트 설정에 적은 계정과 원격으로 실행하며, 기존 프로젝트(NSCM)의 소스 다운로드 계정, 원격 설정은 바꾸지 않음" (원래 지시 2026-12-02 12:46 "다시 정정할게요.. vm, vmo, vmw 등 vm 관련 소스는 backup 시 leekc297 계정으로만 각각의 프로젝트별 git 사용은 프로젝트 설정에서 설정 후 진행하도록 합니다. NSCM 은 기존 git download소스를 유지해야 합니다.") · tools/VibeManager/workbench.js:3948 const cred = item.credUser ? `-c credenti
+- 변경: VM 소스 백업은 VM 전용 설정(계정 leekc297, VM 원격 URL)을 한 곳에서 읽어 '-c credential...username=leekc297'과 URL을 명시해 push함. 계정이 leekc297이 아니거나 비어 있으면 push 전에 멈춤. 파일 tools/VibeManager/workbench.js, tools/VibeManager/test/t_backup_push.js. 대상 밖 변경 1개(다른 작업).
+- 바꾸지 않은 대상 43개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(18:55 실행): 구문 검사 82개 파일 통과, 시험 228/228개 파일 통과(PASS 5362, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2. 개선안 확인: 2026-12-04 18:49 반영 전: node --check 통과, run_all 228/228 PASS 5352 FAIL 0, doc_style workbench.js '위반 2'. 2026-12-04 18:52 반영 뒤: node --check workbench.js, t_backup_push.js 통과. node test/t_backup_push.js 'ALL PASS'(③ 10건 추가: VM_BACKUP = leekc297, NSCM_NEW URL / credUser 없음 = '-c credential.https://gi
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/workbench.js.bak_20261204_self1846, tools/VibeManager/test/t_backup_push.js.bak_20261204_self1846(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R341 같은 문제: tools/VibeManager/workbench.js:3866 Source Upload(UI)가 프로젝트 Git 원격과 계정을 프로젝트 설정에서 읽지 않음. quick.json 항 (2026-12-04 18:22)
+- 사용자(2026-12-04 18:22): 개선안 20261202133231_SELF 승인(VM 자가진단 S13 S13|R341|tools/VibeManager/workbench.js). 근거 = 규칙 R341 "VM 도구 소스(VM, VMO, VMW) 백업은 VM 전용 계정(leekc297)과 VM 원격으로만 실행하고, 프로젝트 소스 Git 은 프로젝트 설정에 적은 계정과 원격으로 실행하며, 기존 프로젝트(NSCM)의 소스 다운로드 계정, 원격 설정은 바꾸지 않음" (원래 지시 2026-12-02 12:46 "다시 정정할게요.. vm, vmo, vmw 등 vm 관련 소스는 backup 시 leekc297 계정으로만 각각의 프로젝트별 git 사용은 프로젝트 설정에서 설정 후 진행하도록 합니다. NSCM 은 기존 git download소스를 유지해야 합니다.") · tools/VibeManager/workbench.js:3866 const url = String(item.url || 'https://g
+- 변경: 프로젝트 설정(harness.json 프로젝트별 git.upload.url, credUser)에서 원격과 계정을 읽고, 값이 없으면 실행을 멈추고 설정 위치를 알림. NSCM 프로젝트 설정에는 현재 값(eunjoo-hwang/nscm-fe.git, gyucheollee297)을 그대로 넣어 다운로드와 업로드 동작을 유지함. 파일 tools/VibeManager/workbench.js. 대상 밖 변경 11개(다른 작업).
+- 바꾸지 않은 대상 44개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(18:22 실행): 구문 검사 82개 파일 통과, 시험 228/228개 파일 통과(PASS 5352, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 2026-12-04 18:15~18:19 실행. node --check 1회차 1488행 SyntaxError → 18:19:01 CHECK_OK(이번 안 편집 없음, 동시 편집 중 일시 오류). run_all: ALL OK 파일 227/227 PASS 5339 FAIL 0 167.8s. t_webview_syntax: ALL PASS 119. doc_style workbench.js: '문장 734 | 위반 2 | 수식어 1 기호 1' (반영 전 2 → 반영 뒤 2, 편집 없음).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/workbench.js.bak_20261204_self1813(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMA, VMU 맨 앞 '우선' 요청 먼저 처리, 이관 파일 링크 실행 중 즉시 표시 (2026-12-04 18:20)
+- 사용자 지시: '우선 이라고 앞에 붙이면 현재 작업에 우선해서 먼저 작업이 진행되도록 해주세요. 혹시 이와 유사한 기능이 있으면 지금을 무시하고 그 기능을 알려주세요. 조금전 다른 세션과 같이 클라우드 이관 파일을 완성해놓고 링크를 제공하지 않고 계속 다른 일을 진행하면 사용자는 계속 기다리기만 해야 하는 현상이 발생합니다.'
+- 비슷한 기능: 없음. 맨 앞 '+' 는 진행 중인 작업에 합침(결론은 끝에 한 번), '>' 는 대기열이라 먼저 처리하지 않음.
+- 원인: 이관 파일 링크 알림이 Claude 실행 종료(종료 코드 0) 뒤에만 나감(workbench.js 종료 처리). 실행 룰에 산출물 완성 즉시 알림 항목 없음.
+- 고친 파일: workbench.js(priorityOf, PRI_PRE, 우선 분기 2줄, [우선 결과]/[산출물 완성] 카드, cloudLinkCard, 실행 중 이관 링크 카드), run-rule.js(15), rules/10_RULES_KEEP.md(A-13 15, 16), test/t_wb_priority.js(13건).
+- 시험: run_all 228/228, PASS 5352, FAIL 0.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R334 같은 문제: tools/VibeManager/workbench.js:3865 프로젝트 설정 없이 NSCM 값을 직접 씀. 3865 화면 소스 올리기 저장소 주소 기본값 nscm-fe.git, 3 (2026-12-04 18:12)
+- 사용자(2026-12-04 18:12): 개선안 20261202111246_SELF 승인(VM 자가진단 S13 S13|R334|tools/VibeManager/workbench.js). 근거 = 규칙 R334 "VM 환경설정, 룰, hook, 하네스, DB 접속은 프로젝트 단위로 두고 새 프로젝트는 공통 기본만 이어받아 그 프로젝트의 AS-IS, TO-BE 구성 기준으로 다시 설정함" (원래 지시 2026-12-02 10:25 "VM, VMW, VMO 의 현재의 모든 설정은 NSCM 이라는 PROJECT 의 항목입니다. VM의 기능으로 프로젝트 생성, 프로젝트 선택 기능을 추가하고자 합니다 . 현재의 모든 환경설정 및 로직은 NSCM 선택 시 적용대상입니다. 다음 프로젝트로 PartnerERP_SAMWON 을 ") · tools/VibeManager/workbench.js:3865 const url = String(item.url || 'https://github.com/eunjoo-hwang/ns
+- 변경: 현재 프로젝트 설정(예: harness.json project.feDir, beDir, feRepoUrl, dbAlias)을 읽는 함수 1개를 두고 5곳 문구와 기본값을 그 값으로 바꿈. feRepoUrl 이 없으면 NSCM 주소로 대체하지 않고 오류로 멈춤. 파일 tools/VibeManager/workbench.js. 대상 밖 변경 2개(다른 작업).
+- 바꾸지 않은 대상 44개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(18:12 실행): 구문 검사 82개 파일 통과, 시험 227/227개 파일 통과(PASS 5339, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 반영 전(2026-12-04 18:04:09): node --check 통과, run_all 'ALL OK 파일 227/227 PASS 5339 FAIL 0 83.5s', doc_style 'workbench.js | 문장 725 | 위반 2' → 반영 뒤(18:07:34~18:09:02): node --check 통과, run_all 'ALL OK 파일 227/227 PASS 5339 FAIL 0 83.2s', t_webview_syntax ALL PASS, doc_style 'workbench.js | 문장 728 | 위반 2'
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/workbench.js.bak_20261204_self1803(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: U8 누락 기록에 누락 종류(잘려서 안 보냄, 보냈는데 시각이 다름)를 남겨 진단이 한쪽 유형만 고치지 않게 함 (2026-12-04 18:03)
+- 사용자(2026-12-04 18:03): 개선안 20261202091417_SELF 승인(VM 자가진단  ). 근거 = orch-usercheck.js:1193 miss 행 필드에 보낸 목록 포함 여부 없음, :218 uiShown detail 에도 없음. workbench.js:3287, 3297 보낸 id 를 남기지 않음. ui.json inc 13행 received=total, prop 36행 received < total · 진단 사다리 묶음 L3|usercheck|U8
+- 변경: 전: miss 행 = ms, tab, received, total, gapMs, shownAt, srcAt, srcId. 감지기 문구 '화면 표시 누락'만 나옴. 후: 1) workbench.js postProposals, postIncidents 가 보낸 id 목록을 모듈 변수 sent[tab] = { ms, ids:Set } 로 남기고 orch-usercheck 에 noteSent(tab, ids) 로 넘김. 2) noteUi 가 miss 행에 kind 를 적음: srcId 가 보낸 목록에 없으면 'cut', 있으면 'time'. 3) uiShown detail 끝에 '원인 종류 cut(보낸 목록 밖)' 또는 '원인 종류 time(보냈지만 화면 시각 다름)'을 붙임. 판정 기준(60초 기록, 10분 실패)은 바꾸지 않음. 파일 tools/VibeManager/workbench.js, tools/VibeManager/orch-usercheck.js, tools/VibeManager/test/t_orch_usercheck.js. 대상 밖 변경 3개(다른 작업).
+- 바꾸지 않은 대상 53개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(18:03 실행): 구문 검사 82개 파일 통과, 시험 227/227개 파일 통과(PASS 5339, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2. 개선안 확인: 2026-12-04 18:00:17 반영 전 node tools/VibeManager/test/t_orch_usercheck.js = PASS 531, FAIL 0, kind 항목 0개 → 18:01:12 반영 뒤 PASS 533, FAIL 0, EXIT0, ① kind cut PASS, ② kind time PASS. node --check workbench.js, orch-usercheck.js, t_orch_usercheck.js 통과. python tools/Docs/doc_style.py tools/VibeManager/w
+- 미확인: VS Code 실화면(창 다시 로드 필요). 반영 뒤 확인 1건: 실데이터는 읽기만: 창 다시 로드 뒤 ui.json 새 miss 행에 kind 필드가 있음(반영 전 kind 있는 행 0행).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/workbench.js.bak_20261204_self1758, tools/VibeManager/orch-usercheck.js.bak_20261204_self1758, tools/VibeManager/test/t_orch_usercheck.js.bak_20261204_self1758(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 퇴행 확인에서 판정 행이 미검증으로 바뀌어도 체인이 정상으로 끝남: 바뀐 행을 해소 원장 열린 행으로 올리고 작업 카드 사유에 행 수를 적음 (2026-12-04 17:58)
+- 사용자(2026-12-04 17:58): 개선안 20261202100407_REVIEW 승인(VM 자가진단  ). 근거 = events.jsonl 2026-12-01T22:11:08 step.end S8.rowRegress SSP0014 exit 2 WARN, why '[ERROR] 퇴행 확인: 판정이 나 있던 행 중 미검증으로 바뀐 행 5 · 6.5분'. 같은 체인 chain.end 22:11:44 ok true, 11단계 S8.unverifiedGate OK(퇴행 확인 전에 끝남). Doc/verify/SSP0014/regress_rows.json 5행(V-62f2170d, V-3bb51520, T-d1bd8978, T-bab6f023, T-f5883fbb 모두 판정필요 → ERROR). Doc/verify/SSP0014/unverified_worklist.json 22:04:31 open 0 이후 갱신 없음. verify_
+- 변경: 퇴행 행 5건 → regress_rows.json 에만 남고 체인 ok, 작업 카드 사유 빈 값 → row_run.py regress() 가 퇴행 행을 unverified_worklist.json 열린 행(사유 '퇴행 확인')으로 더하고 open 을 늘림. quick.json 두 체인(286줄, 436줄)의 8. 퇴행 확인 뒤에 '7. 미검증 해소 게이트'를 ifJsonGt(unverified_worklist.json open > 0)로 1번 더 둬서 체인이 남은 행과 함께 오류로 끝남. 9. 문서 갱신은 지금처럼 돎. 파일 tools/Harness/verify/row_run.py, tools/VibeManager/quick.json, tools/VibeManager/test/t_chain_loop.js. 대상 밖 변경 19개(다른 작업).
+- 확인(17:58 실행): 구문 검사 82개 파일 통과, 시험 227/227개 파일 통과(PASS 5337, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-04 17:52 반영 전: row_run --selftest PASS 25 selftest OK, t_chain_loop PASS 25 ALL PASS. 17:55:00 반영 뒤: row_run --selftest PASS 28 selftest OK(퇴행 표본 3건 추가), t_chain_loop ALL PASS(퇴행 표본 3건 추가, quick.json 뒤 단계 검사 갱신), t_job_verdict ALL PASS, t_quick_tpl ALL PASS, node --check t_chain_loop.js와 py_
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/row_run.py.bak_20261204_self1749, tools/VibeManager/quick.json.bak_20261204_self1749, tools/VibeManager/test/t_chain_loop.js.bak_20261204_self1749(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 새 화면 체인 3개의 자동 보완 뒤와, 4개 체인의 CheckList 재판정 뒤에 화면 최종 게이트 추가(UI/DB MODE 만) (2026-12-04 17:48)
+- 사용자(2026-12-04 17:48): 개선안 20261201160653_VISION_2 승인(VM 자가진단  ). 근거 = quick.json S5.finalId 검색 1건(2305행). 생성 화면 자동 보완 단계 1544, 1795, 1998행에는 gate 없음. 재판정 단계의 repair.claudeOf '🧯 자동 보완' 은 1556, 1807, 2010, 2317행이고 그 보완 뒤 게이트 없음(workbench.js:1556 게이트는 st.gate 가 있는 단계만). 새 화면 체인은 화면을 처음 만드는 체인이고 S5.pipeline 4/8 FE 수선 루프는 optional 이라 막힌 항목이 남아도 다음 단계로 진행(new-asis-full 1695행). 게이트 구현은 workbench.js:1553-1580 에 있고 DB MODE 는 건너뜀을 기록
+- 변경: 변경 전: 화면 최종 게이트(check.js --final)는 autofix-full 의 자동 보완 단계 뒤 1곳. 변경 후: 1) 생성 화면 자동 보완 단계 3곳에 gate { task S5.finalId, rounds 2 } 2) CheckList 재판정 단계 4곳에 gate { task S5.finalId, rounds 0 } = 재판정 안 보완까지 끝난 화면을 한 번 재고 막히면 경고(WARN)와 막힌 항목 수를 결과에 남김. 재판정 뒤에는 고치지 않음(고치면 CheckList 판정과 화면이 어긋남) 3) 재판정 단계는 okCodes 10 을 쓰므로 workbench.js:1556 의 code 0 조건이 okCodes 로 통과한 단계에도 맞는지 확인하고, 맞지 않으면 통과 코드로 끝난 단계에도 게이트를 실행하게 고침 4) DB MODE 는 종전처럼 건너뜀 기록. CheckList 판정 항목과 순서는 그대로. 파일 tools/VibeManager/quick.json, tools/VibeManager/workbench.js, tools/VibeManager/test/t_chain_runner.js. 대상 밖 변경 1개(다른 작업).
+- 바꾸지 않은 대상 70개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(17:48 실행): 구문 검사 82개 파일 통과, 시험 227/227개 파일 통과(PASS 5334, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2. 개선안 확인: 2026-12-04 17:46 측정. node --check workbench.js, t_chain_runner.js = SYNTAX_OK. Grep S5.finalId 1 → 8. t_chain_runner.js ALL PASS. python tools/Docs/doc_style.py tools/VibeManager/workbench.js --quiet = '위반 2 | 수식어 1 기호 1'(반영 전 2 → 반영 뒤 2, 늘지 않음)
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/quick.json.bak_20261204_self1742, tools/VibeManager/workbench.js.bak_20261204_self1742, tools/VibeManager/test/t_chain_runner.js.bak_20261204_self1742(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 컨설팅: FULLRUN.md, 작업 보고, 카드의 실패 단계 번호를 화면에 보이는 번호로 통일 (2026-12-04 17:32)
+- 사용자(2026-12-04 17:32): 개선안 20261202043221_VISION 승인(VM 자가진단  ). 근거 = Doc/gen/SSP0005/FULLRUN.md 제목 '15단계에서 중단', 표 11행, 단계 이름 '7.', 로그 '[11/11]'. workbench.js:1340, 1344 는 fail.no, 1341 은 pos(i), 1644 는 pos(fail.no - 1). orch-afterwork.js:37 은 chain.end failNo(15)를 그대로 보여 이번 요청 문장이 '실패(단계 15)' 가 됨. failNo 는 orch-watch.js:297 stepFailKey 등이 기록 번호로 쓰므로 값은 바꾸지 않음
+- 변경: 전: 제목과 안내 '15단계', 보고 '실패(단계 15)'. 후: FULLRUN.md 제목과 안내는 pos(fail.no - 1) 과 단계 이름을 써 '11번째 단계에서 중단 (7. 미검증 해소 게이트)', chain.end 에 failPos, failName 을 추가로 남기고 orch-afterwork.js:37 은 '실패(7. 미검증 해소 게이트)' 로 보임. 기존 failNo 필드와 R1, R11 판정은 그대로. 파일 tools/VibeManager/workbench.js, tools/VibeManager/orch-afterwork.js, tools/VibeManager/test/t_fail_step_no.js. 대상 밖 변경 12개(다른 작업).
+- 바꾸지 않은 대상 72개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(17:32 실행): 구문 검사 82개 파일 통과, 시험 227/227개 파일 통과(PASS 5330, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2. 개선안 확인: 2026-12-04 17:23(반영 전) → 17:30(반영 뒤). run_all: 'ALL OK 파일 226/226 PASS 5322 FAIL 0' → 'ALL OK 파일 227/227 PASS 5330 FAIL 0'(t_fail_step_no.js PASS 8 추가). doc_style --quiet: 'workbench.js | 문장 724 | 위반 2' → 'workbench.js | 문장 724 | 위반 2', 'orch-afterwork.js | 문장 8 | 위반 0' → 'orch-afterwork.js | 문장 7 |
+- 미확인: VS Code 실화면(창 다시 로드 필요). 반영 뒤 확인 1건: 반영 뒤 확인: 다음 실패 체인의 FULLRUN.md.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/workbench.js.bak_20261204_self1722, tools/VibeManager/orch-afterwork.js.bak_20261204_self1722(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 컨설팅: CheckList 카드의 미검증 건수를 해소 원장에서 읽고, 보완 뒤 문서가 갱신되지 않은 화면과 소스 받기 실패를 판정 줄에 표시 (2026-12-04 17:16)
+- 사용자(2026-12-04 17:16): 개선안 20261202043221_VISION_2 승인(VM 자가진단  ). 근거 = job.json 3화면 unv null. job-runner.js:487 unvOf 가 찾는 '미검증 N건 · 처리 대상 N건' 이 workbench.js:1395 조건(jo.after) 때문에 나오지 않음. quick.json 반복 묶음은 unverified_worklist.json(open, total, closed, continue)을 읽음. 1397 chain.unv 사건도 같은 조건이라 VMO 카드에도 건수 없음. SSP0005 는 1판(01:01) 뒤 148행이 닫혔으나 문서 갱신 전에 실패해 runVerdict(329~341)는 run_verify.result.json 건수와 ActionItemList v8 을 다음 행동으로 안내하게 됨(이번 실행에는 verdict 가 저장되지 않아 실제 표시는
+- 변경: 전: 반복 회차 줄에 건수 없음, 카드 미검증 줄 빈칸, 실패 화면도 보완 전 건수와 1판 문서를 안내. 후: 반복 판단 줄에 worklist 의 열린 행, 닫힘, 전체를 붙이고 unvOf 와 chain.unv 가 그 값을 읽음. 봉투 시각 뒤에 해소 원장이 바뀌었고 문서 갱신이 성공하지 않았으면 봉투 건수 대신 '보완 뒤 문서 갱신 전, 해소 원장 열린 행 N(닫힘 M/전체 K)' 를 적고 다음 행동을 실패 단계 확인으로 바꿈. screen_sync.json 이 이번 실행에 error 면 '화면 소스 받기 실패, 로컬 소스로 측정' 을 판정 줄 끝에 붙이고 ok 는 false. 화면 구성: 카드 판정 줄 1줄, 미검증 줄 1줄, 다음 행동 1줄. 색에만 기대지 않고 글자로 상태를 적음. 파일 tools/VibeManager/workbench.js, tools/VibeManager/job-runner.js, tools/VibeManager/jobs.js, tools/VibeManager/test/t_job_unv.js, tools/VibeManager/test/t_job_verdict.js. 대상 밖 변경 18개(다른 작업).
+- 바꾸지 않은 대상 87개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(17:16 실행): 구문 검사 82개 파일 통과, 시험 226/226개 파일 통과(PASS 5322, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2. 개선안 확인: 2026-12-04 17:08~17:14. 반영 전 → 반영 뒤: t_job_unv ALL PASS → ALL PASS, t_job_verdict ALL PASS → ALL PASS(54), t_webview_syntax ALL PASS → ALL PASS, run_all 반영 전 값은 편집 중 구문 오류가 섞여 'SOME FAIL 파일 201/226 FAIL 12'(본 세션 catch 뒤 주석 오류, 즉시 고침)이라 기준으로 쓰지 않음 → 반영 뒤 'ALL OK 파일 226/226 PASS 5322 FAIL 0'. node --c
+- 미확인: VS Code 실화면(창 다시 로드 필요). 반영 뒤 확인 1건: 반영 뒤 확인: VS Code 다시 로드 뒤 SSP0005 카드와 FULLRUN.md 첫 부분(실화면).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/workbench.js.bak_20261204_self1707, tools/VibeManager/job-runner.js.bak_20261204_self1707, tools/VibeManager/jobs.js.bak_20261204_self1707, tools/VibeManager/test/t_job_unv.js.bak_20261204_self1707, tools/VibeManager/test/t_job_verdict.js.bak_20261204_self1707(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 컨설팅: CheckList 체인이 측정 전에 멈추면 판정 줄과 다음 할 일에 진입 실패 사유와 결과 파일 링크를 씀 (2026-12-04 17:07)
+- 사용자(2026-12-04 17:07): 개선안 20261202141409_VISION_2 승인(VM 자가진단  ). 근거 = FULLRUN.md 3줄 '이번 실행 판정 결과 없음', 5줄 '다음: 실행 기록에서 단계 결과 확인', 14줄 '다음 할 일: 1단계 ... Task Log 에서 확인'. workbench.js:339~340 runVerdict 는 run_verify.result.json 건수만 보고 open_check.json 을 읽지 않음. 1345~1347 은 vdt 가 있어도 다음 할 일 줄을 따로 써 다음 행동이 2줄임. frontend-design 기준: 오류는 무엇이 잘못됐고 어떻게 고치는지, 한 행동은 한 이름
+- 변경: 전: FULLRUN 위쪽 '이번 실행 판정 결과 없음 / 다음: 실행 기록에서 단계 결과 확인', 아래쪽 'Task Log 에서 확인' 2줄 → 후: open_check.json 의 at 이 이번 체인 시작 뒤이고 ok false 면 판정 줄 '화면 진입 실패: <open_fail_why 와 같은 사유>', 다음 '[진입 확인 결과 열기](Doc/verify/<ID>/open_check.json)'. vdt 가 다음 행동을 채우면 아래쪽 다음 할 일 줄은 쓰지 않음. 화면 구성: 제목(상태와 멈춘 단계) / 판정 줄 1개 / 다음 행동 링크 1개 / 단계 표 순서. 파일 tools/VibeManager/workbench.js, tools/VibeManager/test/t_job_verdict.js. 대상 밖 변경 1개(다른 작업).
+- 바꾸지 않은 대상 69개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(17:07 실행): 구문 검사 82개 파일 통과, 시험 226/226개 파일 통과(PASS 5306, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2. 개선안 확인: 2026-12-04 17:02~17:05. node --check tools/VibeManager/workbench.js → SYNTAX_OK. t_job_verdict.js 반영 전 PASS 32, ALL PASS → 반영 뒤 PASS 43, ALL PASS. run_all.js → ALL OK 파일 226/226 PASS 5306 FAIL 0 (at 2026-12-04T08:04:29Z). python tools/Docs/doc_style.py tools/VibeManager/workbench.js --quiet: 반영 전 '위
+- 미확인: VS Code 실화면(창 다시 로드 필요). 반영 뒤 확인 1건: 반영 뒤: VS Code 창 다시 로드 뒤 진입 실패 체인 1회의 FULLRUN.md 와 VMW 카드 판정 줄 확인.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/workbench.js.bak_20261204_self1701, tools/VibeManager/test/t_job_verdict.js.bak_20261204_self1701(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 진입 확인 화면 없음일 때 디스크 화면 폴더와 실행 중 Vite 화면 목록 대조, 빠졌으면 'Vite 재시작 필요' 원인 표시 (2026-12-04 17:01)
+- 사용자(2026-12-04 17:01): 개선안 20261203042419_SELF 승인(VM 자가진단 S16 D7|session:f0aafda2). 근거 = 세션 f0aafda2 12-02 14:10 '왜 빠졌는지는 미확인입니다.' 같은 세션 tool 394~424: GET http://127.0.0.1:5173/src/mdi/viewRegistry.tsx 응답의 '../../../../features/*/src/pages/*/index.ts' 145개, 디스크 146개, 차이 shipment-request-ssp0046 1개. 412: Vite PID 25652 CreationDate 2026-11-23 11:24:48, 폴더 index.ts 2026-12-02 09:10:28. 14:11:31 server_guard.py --ports 5173 재기동 뒤 146=146. 현재 tools/Harness/verify/run_verify.py:333-334 는 n
+- 변경: 전: preflight_open 첫 확인이 notFound+authorized 이면 open_fail_why 문구만 찍고 같은 Vite 로 재확인, 실패하면 '[ERROR] [진입 실패] … 화면 없음 … FE 개발 서버 반영 확인'. 후: run_verify.py 에 vite_registry_gap(mid) 추가. (1) SCM_ADM_MNU_M 대신 nscm-fe/features/*/src/pages/*/index.ts 디스크 목록, (2) urllib 로 http://127.0.0.1:5173/src/mdi/viewRegistry.tsx(시간 제한 10초) 응답에서 정규식 '\.\./\.\./\.\./\.\./features/[^"?]*index\.ts' 목록을 구해 디스크에만 있는 폴더를 돌려줌(응답 실패면 None = 판단 안 함). preflight_open 의 else 분기(notFound+authorized)에서 호출해 빠진 폴더가 있으면 '[진입 확인] {mid}: . 파일 tools/Harness/verify/run_verify.py, tools/Harness/rules/improve_discover_ignore.csv, Doc/verify/_checker_defects.md, Doc/verify/_ENGINE_MASTER.md. 대상 밖 변경 5개(다른 작업).
+- 확인(17:01 실행): 구문 검사 82개 파일 통과, 시험 226/226개 파일 통과(PASS 5295, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 2026-12-04 16:57 run_verify --selftest: selftest OK(반영 전 미측정 → 반영 뒤 OK) · 16:57 실 Vite 대조 vite_registry_gap('SSP0046') = {'missing': [], 'disk': 146, 'server': 146} · 16:57→16:58 improve_discover: D7 12→11묶음, 예외 10→11, D7|session:f0aafda2 있음 → 빠짐 · 16:58 engine_selfcheck: [selfcheck] PASS
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/run_verify.py.bak_20261204_self1654, tools/Harness/rules/improve_discover_ignore.csv.bak_20261204_self1654, Doc/verify/_checker_defects.md.bak_20261204_self1654, Doc/verify/_ENGINE_MASTER.md.bak_20261204_self1654(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 컨설팅: run_verify 시작 구간 순서를 진입 확인 → 엔진 점검으로 바꿈(진입 실패면 엔진 점검 생략) + 차단 시험 t_gate_why.js 호출 대상을 engine_gate 로 (2026-12-04 16:53)
+- 사용자(2026-12-04 16:53): 개선안 20261204164535_SELF 승인(VM 자가진단  ). 근거 = _timing.csv: engine_selfcheck.py 13:58:56 76.1초 → screen_sync.py 4.0초 → 진입 확인 131.2초 rc 7. 측정을 시작하지 않았으므로 엔진 점검 76.1초 결과를 쓰지 않음. 1차 반영(20261202141410_VISION_2, 2026-12-04 16:35~16:43)은 run_verify.py --selftest, engine_selfcheck.py 통과였으나 게이트에서 tools/VibeManager/test/t_gate_why.js 가 깨짐(PASS 3, FAIL 7). 이 시험의 gate.py(22~29줄)는 rv.main() 을 Doc/e2e 없는 임시 폴더에서 불러 종료 코드 13 을 기대하는데, 새 순서에서는 main() 이 엔진 점검 
+- 변경: run_verify.py: 전 = 엔진 점검 → 소스 받기 → 진입 확인. 진입 실패여도 엔진 점검 76.1초를 먼저 씀 → 후 = 소스 받기 → 진입 확인 → engine_gate(). 진입 실패면 engine_gate('진입 실패') 가 '엔진 점검 생략(진입 실패)' 행(rc 0)만 남기고 return 7. --resume-docs 는 종전 자리에서 점검함. 차단(13)은 run_mode_keep/run_mode_restore 로 run_mode.json 을 기록 전 내용으로 되돌림. 내부 시험은 1차 반영 내용 그대로임(517, 529줄 시험을 새 순서로, 진입 실패 때 엔진 점검 미호출 시험, 차단 시험은 engine_gate() 호출). t_gate_why.js: 전 = gate.py 가 sys.argv 를 ZZZ0001 로 두고 rc = rv.main() → 후 = rc = rv.engine_gate()(가짜 subprocess.run 결과로 차단 문구와 13 을 확인). 파일 tools/Harness/verify/run_verify.py, tools/VibeManager/test/t_gate_why.js. 대상 밖 변경 1개(다른 작업).
+- 확인(16:53 실행): 구문 검사 82개 파일 통과, 시험 226/226개 파일 통과(PASS 5295, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0. 개선안 확인: 반영 전: 이번 직접 실행 미측정(파일 출력, 이어 쓴 명령이 권한에서 막힘). 개선안 기록값 selftest OK(16:40), t_gate_why PASS 10 FAIL 0(16:32:24 게이트 기록), engine_selfcheck 신규 실패 0(16:40). 반영 뒤(2026-12-04 16:49~16:50): run_verify.py --selftest → 'selftest OK', 새 시험 4건 PASS. t_gate_why.js → PASS 10, FAIL 0, ALL PASS. engine_selfcheck.py →
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/run_verify.py.bak_20261204_self1646, tools/VibeManager/test/t_gate_why.js.bak_20261204_self1646(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: run_verify 종료 코드 7 이 진입 실패와 판정 단계 실패를 함께 씀 (2026-12-04 16:33)
+- 사용자(2026-12-04 16:33): 개선안 20261202140851_INC 승인(VM 자가진단  ). 근거 = run_verify.py:1423(진입 확인), 2111, 2130, 2160(judge.py 실패) 모두 return 7. run_verify.result.json why 'exit 7, 멈춘 단계: 판정(judge)' 로 진입 실패를 판정 단계로 표시
+- 변경: 전: 진입 실패도 '멈춘 단계: 판정' 으로 기록 → 후: 진입 실패 전용 종료 코드 또는 result.json 멈춘 단계 '진입 확인' 기록. 파일 tools/Harness/verify/run_verify.py, tools/Harness/verify/checklist_run.py, tools/VibeManager/workbench.js. 대상 밖 변경 7개(다른 작업).
+- 바꾸지 않은 대상 69개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(16:33 실행): 구문 검사 82개 파일 통과, 시험 226/226개 파일 통과(PASS 5295, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 2026-12-04 16:28:17~16:28:22 run_verify --selftest selftest OK(64줄 → 68줄), checklist_run --selftest selftest OK(PASS 17 → 20). py_compile 2파일 COMPILE_OK. python tools/Docs/doc_style.py tools/VibeManager/workbench.js --quiet: '위반 2 | 수식어 1 기호 1' (반영 전 2 → 반영 뒤 2, workbench.js 이번 안에서 수정 없음). 16:28:32
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/run_verify.py.bak_20261204_self1621, tools/Harness/verify/checklist_run.py.bak_20261204_self1621, tools/VibeManager/workbench.js.bak_20261204_self1621(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R328 같은 문제: tools/VibeManager/workbench.js:2523 LITE 예측이 화면 접두만 떼고 글 전체 길이와 낱말로 정함. 붙여 넣은 SQL 의 UPDATE, 로그의 '적용'  (2026-12-04 16:21)
+- 사용자(2026-12-04 16:21): 개선안 20261201113000_SELF_2 승인(VM 자가진단 S13 S13|R328|tools/VibeManager/workbench.js). 근거 = 규칙 R328 "프롬프트 낱말로 자동 표시나 자동 실행을 정하는 기능은 붙여 넣은 결과, 로그, SQL, 자동 덧붙임 문구를 빼고 사람이 쓴 요청 문장만 문장 단위로 판정함" (원래 지시 2026-11-30 17:48 "갑자기 건수현황이 나온 이유는 무엇인가요? 버그로 보이는데 수정해주세요.") · tools/VibeManager/workbench.js:2523 return p.length<300&&LITE_Q.test(p)&&!LITE_ACT.test(p);}
+- 변경: 웹뷰 스크립트 안에 붙여 넣은 줄(표 구분자, SQL, 로그 시각, 코드 블록, 자동 덧붙임 문구)을 빼는 함수를 두고 남은 사람 문장에 길이, LITE_Q, LITE_ACT 를 검. 템플릿 문자열 안이라 역슬래시는 두 번 씀. t_webview_syntax.js 통과 확인.. 파일 tools/VibeManager/workbench.js. 대상 밖 변경 4개(다른 작업).
+- 바꾸지 않은 대상 40개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(16:21 실행): 구문 검사 82개 파일 통과, 시험 224/224개 파일 통과(PASS 5284, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2. 개선안 확인: 2026-12-04 16:19:24 기준. 반영 전 → 반영 뒤. node --check workbench.js CHECK_OK → CHECK_OK. run_all.js 'ALL OK 파일 224/224 PASS 5284 FAIL 0 80.2s' → 'ALL OK 파일 224/224 PASS 5284 FAIL 0 재실행 0 86.9s'. t_webview_syntax.js 'ALL PASS' → 'ALL PASS'(workbench(ko/en) 스크립트 1개 구문, 같은 이름 함수 선언 없음 PASS). python tools/Do
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/workbench.js.bak_20261204_self1613(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R325 같은 문제: tools/VibeManager/jobs.js:470 VMW 카드가 미검증 합계와 처리 대상만 보임. 담당 결정, 집계 행과 증가 사유 없음 (2026-12-04 16:12)
+- 사용자(2026-12-04 16:12): 개선안 20261201112956_SELF 승인(VM 자가진단 S13 S13|R325|tools/VibeManager/jobs.js). 근거 = 규칙 R325 "미검증 건수를 보이는 곳은 처리 대상, 담당 결정, 집계 행을 나눠 보이고 앞 회차보다 늘면 늘어난 행의 종류와 사유를 함께 적음" (원래 지시 2026-11-25 19:43 "제가 의문이 생기는 지점은 방금 미검증 해소를 해서 미검증 41을 처리했는데, 지금 실행한 미검증 해소에 미검증이 103건으로 표기되는 이유가 무었인지 확인해주세요.?") · tools/VibeManager/jobs.js:470 (KO?'미검증 '+u.total+'건 · 처리 대상 '+u.actionable+'건':'unverified '+u.total+' · actionable '+u.actionable)
+- 변경: job-runner.js unvOf 가 decide, aggregate, added 를 담게 하고 unvLine 에 '결정 n건, 집계 n건'을 더함. 증가 사유는 title 에 적음. 값이 없는 옛 기록은 종전 표시.. 파일 tools/VibeManager/jobs.js, tools/VibeManager/test/t_job_unv.js. 대상 밖 변경 3개(다른 작업).
+- 바꾸지 않은 대상 18개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(16:12 실행): 구문 검사 82개 파일 통과, 시험 224/224개 파일 통과(PASS 5284, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-04 16:06:32 반영 전: node --check jobs.js 통과, run_all pass 5280 fail 0, doc_style jobs.js 위반 0 → 2026-12-04 16:10:17 반영 뒤: node --check 통과, run_all pass 5284 fail 0, t_webview_syntax 통과, doc_style 'jobs.js | 문장 79 | 위반 0 | | 제외 1 | 표지 2' (위반 0 → 0)
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/jobs.js.bak_20261204_self1606, tools/VibeManager/test/t_job_unv.js.bak_20261204_self1606(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R325 같은 문제: tools/VibeManager/workbench.js:1351 회차 단계 이름(1351), 회차 판단 줄(1353), chain.unv 사건(1355)에 담당 결정, 집계 건수와  (2026-12-04 16:05)
+- 사용자(2026-12-04 16:05): 개선안 20261201112955_SELF_2 승인(VM 자가진단 S13 S13|R325|tools/VibeManager/workbench.js). 근거 = 규칙 R325 "미검증 건수를 보이는 곳은 처리 대상, 담당 결정, 집계 행을 나눠 보이고 앞 회차보다 늘면 늘어난 행의 종류와 사유를 함께 적음" (원래 지시 2026-11-25 19:43 "제가 의문이 생기는 지점은 방금 미검증 해소를 해서 미검증 41을 처리했는데, 지금 실행한 미검증 해소에 미검증이 103건으로 표기되는 이유가 무었인지 확인해주세요.?") · tools/VibeManager/workbench.js:1351 const ucnt = go && jo && jo.after && typeof jo.after.total === 'number' ? `미검증 ${jo.after.total}건 · 처리 대상
+- 변경: after.decide, after.human, after.aggregate 를 읽어 '결정 n건, 집계 n건'을 붙이고 chain.unv 에 decide, aggregate, added 를 더함. job-runner.js:428 unvOf 와 orch-evkind.js:36 STEP_TAIL 정규식, t_chain_loop.js, t_job_unv.js 를 함께 맞춤. 기존 두 값 순서 유지.. 파일 tools/VibeManager/workbench.js, tools/VibeManager/test/t_chain_loop.js, tools/VibeManager/test/t_job_unv.js, tools/VibeManager/job-runner.js, tools/VibeManager/orch-evkind.js. 대상 밖 변경 13개(다른 작업).
+- 바꾸지 않은 대상 38개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(16:05 실행): 구문 검사 82개 파일 통과, 시험 224/224개 파일 통과(PASS 5280, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2. 개선안 확인: 2026-12-04 15:58:54~16:03:53 실행. node --check 3파일 rc 0. run_all: 반영 전 PASS 5273 FAIL 0 → 반영 뒤 PASS 5280 FAIL 0(224/224, 89.9s). t_chain_loop.js 'PASS R325 회차 단계 이름 = ... 2. 보완 · 미검증 103건 · 처리 대상 13건 · 결정 7건 · 집계 40건', 'PASS R325 chain.unv 사건 = decide, aggregate, added', 'PASS R325 단계 통계 키 = 나눈 건수 꼬리
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/workbench.js.bak_20261204_self1556, tools/VibeManager/test/t_chain_loop.js.bak_20261204_self1556, tools/VibeManager/test/t_job_unv.js.bak_20261204_self1556(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: R350 나눈 첫 조각: .vibe/runs.log 를 날짜별 runs_<yyyymmdd>.log 로 나눠 쓰고 읽는 곳 3곳을 최근 파일 이어 읽기로 바꾸고 보관 정리 대상에 더함(activations.jsonl  (2026-12-04 15:36)
+- 사용자(2026-12-04 15:36): 개선안 20261204152707_SELF 승인(VM 자가진단 S13 S13|R350|tools/VibeManager/extension.js). 근거 = 규칙 R350 'VM 이 쓰거나 받는 로그 파일은 날짜별로 나눠 쓰고 보관 일수(orch.logKeepDays, 기본 7)가 지난 파일은 자동으로 지움'(원 지시 2026-12-02 16:29). 2026-12-04 15:25 측정: .vibe/runs.log 248,885B 3,290줄 1개 파일. 쓰는 곳 extension.js:173 appendFileSync(path.join(p.vibeDir,'runs.log')), 여는 곳 extension.js:764 openTaskLog, 읽는 곳 orch-history.js:412 runsLogByDay(하루별 실행 수), orch-usercheck.js:1449 wbInputs(24시간 안 워크벤치 입력). log-retention.js:13 SERVER_
+- 변경: 전: extension.js:173 이 .vibe/runs.log 한 파일에 계속 덧붙임. 읽는 곳 3곳이 그 파일 이름을 직접 씀. 보관 정리 대상 아님. 후: runs-log.js 에 fileFor(vibeDir, ms) = .vibe/runs_<yyyymmdd>.log, files(vibeDir, sinceMs) = 옛 runs.log + 날짜 파일 중 sinceMs 뒤 날짜만(이름순), readSince(vibeDir, sinceMs) = 이어 읽은 글. extension.js:173 은 fileFor 로 씀, :764 openTaskLog 는 오늘 파일(없으면 옛 runs.log)을 엶. orch-history.js:412 runsLogByDay 는 files(전체)를 이어 읽음. orch-usercheck.js:1449 wbInputs 는 24시간 안 파일만 읽고 캐시 키를 파일별 크기, 수정 시각 묶음으로 바꿈. log-retention.js candidates 에 .v. 파일 tools/VibeManager/extension.js, tools/VibeManager/orch-history.js, tools/VibeManager/orch-usercheck.js, tools/VibeManager/log-retention.js, tools/VibeManager/runs-log.js, tools/VibeManager/test/t_runs_log.js. 대상 밖 변경 7개(다른 작업).
+- 바꾸지 않은 대상 37개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(15:36 실행): 구문 검사 82개 파일 통과, 시험 224/224개 파일 통과(PASS 5273, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-04 15:34 실행. node --check runs-log.js, extension.js, orch-history.js, orch-usercheck.js, log-retention.js, test/t_runs_log.js 오류 0(SYNTAX_OK). ① grep 2,1,1 → 0,0,0. ② t_runs_log ALL PASS(11건). ③ t_log_retention 14→14, t_offthread 15→15, t_orch_usercheck 531→531, FAIL 0. doc_style --quiet(15:
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/extension.js.bak_20261204_self1527, tools/VibeManager/orch-history.js.bak_20261204_self1527, tools/VibeManager/orch-usercheck.js.bak_20261204_self1527, tools/VibeManager/log-retention.js.bak_20261204_self1527(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 창 사용 중 projectRoot 설정 변경이 활성화 때 넣은 VIBE_PROJECT 에 가려짐 (2026-12-04 15:20)
+- 사용자(2026-12-04 15:20): 개선안 20261202191228_SELF 승인(VM 자가진단 FU FU|20261202171751_SELF). 근거 = vibe-ctx.js:125 VIBE_PROJECT 가 projectRoot 설정(131)보다 먼저 적용. extension.js pickStartProject 가 감지한 루트를 VIBE_PROJECT 에 넣음. onDidChangeConfiguration 은 pathsMemo 만 비움
+- 변경: onDidChangeConfiguration 에서 vibeManager.projectRoot 가 바뀌고 창 선택(vibeManager.projectId)이 없으면 VIBE_PROJECT 를 지우고 pickStartProject 다시 실행 → afterProjectChange. 파일 tools/VibeManager/extension.js. 대상 밖 변경 5개(다른 작업).
+- 바꾸지 않은 대상 3개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(15:20 실행): 구문 검사 81개 파일 통과, 시험 223/223개 파일 통과(PASS 5260, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 반영 전 2026-12-04 15:16:28: node --check CHECK_OK, t_wb_load.js 종료 0 PASS 10 FAIL 0 → 반영 뒤 15:16:47: node --check CHECK_OK, t_wb_load.js 종료 0 PASS 10 FAIL 0. python tools/Docs/doc_style.py tools/VibeManager/extension.js --quiet 출력 'extension.js | 문장 266 | 위반 0 | 제외 1 | 표지 1', 위반 0 → 0
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/extension.js.bak_20261204_self1515(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: extension.js 에 전환 모듈 연결 (2026-12-04 15:15)
+- 사용자(2026-12-04 15:15): 개선안 20261202190358_SELF 승인(VM 자가진단 FU FU|20261202171749_SELF). 근거 = extension.js:778~781 이 감시 모듈을 직접 init 함. 이때 등록된 리스너는 vm-project-switch 해제 목록에 없음. pathsMemo(extension.js:69)를 비울 함수가 밖으로 나와 있지 않음
+- 변경: activate 에서 require('./vm-project-switch').init({ paths, resetPaths: () => { pathsMemo = null; }, ctx: context, wbApi, log }) 뒤 778~781 의 init 4줄을 sw.startWatch(p) 로 바꾸고, 프로젝트 선택 명령에서 sw.switchTo(id) 호출. 파일 tools/VibeManager/extension.js. 대상 밖 변경 5개(다른 작업).
+- 바꾸지 않은 대상 3개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(15:15 실행): 구문 검사 81개 파일 통과, 시험 223/223개 파일 통과(PASS 5258, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-04 15:12:56 기준. node --check extension.js: 출력 없음, 오류 없음. node test/t_project_switch.js: 'ALL PASS 26/26' → 'ALL PASS 26/26'. node test/run_all.js: 'ALL OK 파일 223/223 PASS 5258 FAIL 0 83.7s' → 'ALL OK 파일 223/223 PASS 5258 FAIL 0 81.7s'. python tools/Docs/doc_style.py extension.js --quiet: 위반 
+- 미확인: VS Code 실화면(창 다시 로드 필요). 반영 뒤 확인 1건: node test/t_project_switch.js ALL PASS + run_all.js 전 파일 통과 + 창 다시 로드 뒤 전환 1회와 서버 상태 표시.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/extension.js.bak_20261204_self1505(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R320 같은 문제: tools/VibeManager/jobs.js:581 동시·순차 단추와 최대 화면 수를 바꿔도 안내 글만 다시 그림. 실행 중 작업에 보내는 메시지와 받는 처리기(104~152줄 s (2026-12-04 14:52)
+- 사용자(2026-12-04 14:52): 개선안 20261201104235_SELF 승인(VM 자가진단 S13 S13|R320|tools/VibeManager/jobs.js). 근거 = 규칙 R320 "실행 중 바꿀 수 있는 작업 설정(동시 건수, 순차·병렬, 부하 상한)은 고르는 즉시 진행 중인 작업에 적용하고, 늘리면 항목을 더하고 줄이면 시작하지 않은 항목을 대기로 돌리며, 바로 적용하지 못하면 저장한 뒤 사유와 적용 시점을 알림과 카드에 보임" (원래 지시 2026-12-01 09:18 "VMO 의 BATCH JOB 병렬 건수 선택 시 즉시 반영되도록 해주세요.") · tools/VibeManager/jobs.js:581 document.querySelectorAll('input[name=md]').forEach(r=>r.onchange=()=>{ paintPar(); $('parInfo').title=$('parInfo').textContent; }); $('mp').oninput
+- 변경: 보고 있는 작업이 running, pausing, paused, interrupted 이면 작업 머리줄에 그 작업의 동시·순차와 최대 화면 수 입력을 두고 바꾸는 즉시 { type:'par', id, mode, maxPar } 를 보냄. 새 작업 설정 칸(md, mp)은 새 작업용으로 남겨 진행 중 작업 값과 섞지 않음. switch 에 case 'par' 를 더해 jr.setPar 를 부르고 결과 글을 note 와 VS Code 알림, 작업 머리줄(job.parNote)에 보임. 입력 중 jobs 갱신으로 값이 지워지지 않게 함. create, par 처리 때 loadCfg 값을 다시 보내 CFG 상한을 갱신함.. 파일 tools/VibeManager/jobs.js, tools/VibeManager/test/t_job_list.js. 대상 밖 변경 5개(다른 작업).
+- 바꾸지 않은 대상 18개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(14:52 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 22개 파일 통과, 시험 19개 통과(18.6초), 문장 규칙 위반 0 · 23초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전 2026-12-04 14:48:09 → 반영 뒤 14:50:29. node --check jobs.js exit 0 → exit 0. python tools/Docs/doc_style.py tools/VibeManager/jobs.js --quiet: 'jobs.js | 문장 75 | 위반 0' → 'jobs.js | 문장 79 | 위반 0'. t_webview_syntax.js ALL PASS → ALL PASS. t_job_par.js ALL PASS → ALL PASS. t_job_list.js ALL PASS → A
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/jobs.js.bak_20261204_self1441, tools/VibeManager/test/t_job_list.js.bak_20261204_self1441(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R323 같은 문제: tools/VibeManager/vq-route.js:20 결과 회신 프롬프트에도 요약 5줄과 링크만 적으라고 지시함. 원인, 근거 값, 조치를 본문에 적으라는 지시가 없음 (2026-12-04 14:48)
+- 사용자(2026-12-04 14:48): 개선안 20261201112953_SELF 승인(VM 자가진단 S13 S13|R323|tools/VibeManager/vq-route.js). 근거 = 규칙 R323 "사용자가 회신한 실행 결과를 분석하는 작업은 원인, 근거 값, 조치를 답변 본문에 적고 분석 파일 링크를 함께 제시함" (원래 지시 2026-11-25 14:11 "클라우드 분석 내용이 안보입니다..") · tools/VibeManager/vq-route.js:20 '요청 가운데 이 결과에 없는 항목만 처리하고, 없으면 결과 요약 5줄 이내와 링크만 적고 끝낸다. 클라우드 원인은 회신 전에 단정하지 않는다.'
+- 변경: 회신 결과(md 에 '## 회신 결과 해석' 있음)면 '원인, 근거 값, 조치를 답변 본문에 적고 분석 파일 링크를 함께 적는다'로 바꿈. 그 밖의 종류는 지금 문구 유지. t_vq_route.js 에 회신 문구 시험을 더함.. 파일 tools/VibeManager/vq-route.js, tools/VibeManager/test/t_vq_route.js. 대상 밖 변경 1개(다른 작업).
+- 확인(14:48 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 4개 파일 통과, 시험 1개 통과(0.9초), 문장 규칙 위반 0 · 3.4초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-04 14:47:48 반영 전: node --check vq-route.js CHECK_OK · t_vq_route.js 26 PASS 'ALL PASS' · doc_style.py vq-route.js '문장 8 | 위반 0'. 2026-12-04 14:48:06 반영 뒤: node --check vq-route.js CHECK_OK, t_vq_route.js TCHECK_OK · t_vq_route.js 28 PASS 'ALL PASS' · doc_style.py vq-route.js '문장 9 | 위반 0'(0 
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/vq-route.js.bak_20261204_self1441, tools/VibeManager/test/t_vq_route.js.bak_20261204_self1441(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R320 같은 문제: tools/VibeManager/job-runner.js:99 VMW 작업의 순차·동시와 최대 화면 수를 만들 때 값으로 끝까지 씀. loop 는 241줄에서 job.mode, jo (2026-12-04 14:13)
+- 사용자(2026-12-04 14:13): 개선안 20261201104233_SELF 승인(VM 자가진단 S13 S13|R320|tools/VibeManager/job-runner.js). 근거 = 규칙 R320 "실행 중 바꿀 수 있는 작업 설정(동시 건수, 순차·병렬, 부하 상한)은 고르는 즉시 진행 중인 작업에 적용하고, 늘리면 항목을 더하고 줄이면 시작하지 않은 항목을 대기로 돌리며, 바로 적용하지 못하면 저장한 뒤 사유와 적용 시점을 알림과 카드에 보임" (원래 지시 2026-12-01 09:18 "VMO 의 BATCH JOB 병렬 건수 선택 시 즉시 반영되도록 해주세요.") · tools/VibeManager/job-runner.js:99 mode: opts.mode === 'par' ? 'par' : 'seq', maxPar: Math.max(1, Number(opts.maxPar) || 1)
+- 변경: setPar(id, { mode, maxPar }) 를 추가해 내보냄. 값을 1 ~ parCap 으로 자르고 저장한 뒤 loop 의 266줄(실행 중 대기)과 264줄(빈 대기)의 sleep 을 깨워 바로 다시 계산함. 늘리면 admitWhy 부하 기준 안에서 대기 화면을 시작하고, 줄이면 실행 중 화면은 끝까지 두고 admit 화면을 wait 로 돌림. loop 안에서 findItem 을 바퀴마다 다시 읽음(null 이면 앞 값 유지). 반환 글(적용 건수, 바로 적용하지 못한 사유, 적용 시점)을 job.parNote 에도 남김. CheckList 처럼 스스로 부하 입장하는 업무는 지금 동작 유지. t_job_par.js 에 실행 중 늘림, 줄임, 순차 전환, 끝난 작업 시험을 더함.. 파일 tools/VibeManager/job-runner.js, tools/VibeManager/test/t_job_par.js. 대상 밖 변경 5개(다른 작업).
+- 바꾸지 않은 대상 24개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(14:13 실행): 구문 검사 81개 파일 통과, 시험 221/221개 파일 통과(PASS 5198, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 2026-12-04 14:04~14:09. node --check job-runner.js 통과 → 통과. run_all: 220/221(t_task_pick.js 실패, 대상 밖) → 'ALL OK 파일 221/221 PASS 5185 FAIL 0 86.8s'. t_job_par.js 단독: 'ALL PASS', 새 시험 7건 통과('실행 중 늘림 = 대기 화면 2개 바로 시작', '실행 중 줄임 = 실행 중 3개는 끝까지, 4번째는 3개가 끝난 뒤 시작', '실행 중 순차 전환', '부하 기준 초과에서 늘림 = 바로 시작 0개 
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/job-runner.js.bak_20261204_self1404, tools/VibeManager/test/t_job_par.js.bak_20261204_self1404(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R346 같은 문제: tools/VibeManager/job-runner.js:284 작업 목록의 동시 화면 입장을 여유 메모리 3072MB 이상인지만 보고 정함. 화면 1개 몫 메모리와 사용자 몫 예약 (2026-12-04 14:02)
+- 사용자(2026-12-04 14:02): 개선안 20261202174938_SELF 승인(VM 자가진단 S13 S13|R346|tools/VibeManager/job-runner.js). 근거 = 규칙 R346 "VM 이 띄운 프로세스는 원장(proc-registry)에 작업 ID와 함께 등록하고, 원장에 없는 고아 프로세스는 정리 대상으로 표시하며, 동시 실행 입장은 여유 메모리와 작업자 1개 메모리 기준으로 정함" (원래 지시 2026-12-02 14:58 "이컴퓨터의 메모리는 32g 입니다. 불필요하게 메모리 사용하는 부분을 정리해서 VM 이 더 많은 메모리를 사용하며 작업을 하게 하고 싶습니다. 물론 VM 역시도 불필요한 메모리는 사용하지 않도록 구조를 잡아야 합니다. 먼저 이컴의 상태를 확인해주세요.") · tools/VibeManager/job-runner.js:284 if (l.cpu >= cfg.cpuMax || l.memFreeMB < cfg.memMin) return `부하 기준 초
+- 변경: 입장 조건을 memFreeMB >= max(cfg.memMin, orch.memReserveMB) + 화면 1개 몫(harness e2eWorkerMemMB 또는 새 설정 jobWorkerMemMB)으로 바꾸고 사유 문구에 기준값을 같이 적음. 파일 tools/VibeManager/job-runner.js, tools/VibeManager/test/t_job_par.js, tools/VibeManager/test/t_jobs_prog_scroll.js, tools/VibeManager/test/t_orch_usercheck.js. 대상 밖 변경 7개(다른 작업).
+- 바꾸지 않은 대상 25개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(14:02 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 31개 파일 통과, 시험 28개 통과(42.2초), 문장 규칙 위반 0 · 46.2초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-04 14:00:33~14:01:38. node --check job-runner.js 반영 전 CHECK_OK → 반영 뒤 CHECK_OK. t_job_par.js 반영 뒤 ALL PASS 24건, 추가 2건 출력: '여유 메모리 6276MB(기준 ≥ 99000000 = max(입장 0, 사용자 몫 0) + 화면 1개 몫 99000000) → 순차로 진행', '(기준 ≥ 99000000 = max(입장 0, 사용자 몫 99000000) + 화면 1개 몫 0)'. doc_style: job-runner.js 위반 0 
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/job-runner.js.bak_20261204_self1358, tools/VibeManager/test/t_job_par.js.bak_20261204_self1358, tools/VibeManager/test/t_jobs_prog_scroll.js.bak_20261204_self1358, tools/VibeManager/test/t_orch_usercheck.js.bak_20261204_self1358(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: U34 생산자: jobs.js paintRunBar 가 줄에 그린 작업 ID(barIds)를 uiStat job 보고에 실음 (2026-12-04 14:02)
+- 사용자(2026-12-04 14:02): 개선안 20261201212329_SELF 승인(VM 자가진단 FU FU|20261130113144_SELF). 근거 = 개선안 20261130113144_SELF before_after 에 있으나 jobs.js 가 targets 밖이고 R311 안이 반영 중이라 고치지 않음. 2026-12-01 ui.json jobs 에 barIds 없음(jobIds 1건, runIds 0건)
+- 변경: uiStat job 보고에 barIds 없음 → paintRunBar 가 그린 작업 ID 배열(없으면 빈 배열)을 barIds 로 실음. t_orch_usercheck.js 에 jobs.js job 송출 줄의 barIds 정적 검사 추가. 파일 tools/VibeManager/jobs.js, tools/VibeManager/test/t_orch_usercheck.js, tools/VibeManager/test/t_jobs_prog_scroll.js, tools/VibeManager/test/t_webview_syntax.js. 대상 밖 변경 7개(다른 작업).
+- 바꾸지 않은 대상 16개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(14:02 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 24개 파일 통과, 시험 19개 통과(18.8초), 문장 규칙 위반 0 · 23초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-04 13:59:26 반영 전: node --check jobs.js CHECK_OK, t_orch_usercheck ALL PASS(PASS 529). 14:00:10 반영 뒤: node --check jobs.js, t_orch_usercheck.js CHECK_OK. t_orch_usercheck ALL PASS(PASS 531). 문장 규칙: jobs.js 위반 0 → 0, t_orch_usercheck.js 24 → 24(HEAD 사본 24), t_webview_syntax.js 4 → 4, t_jobs_pr
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/jobs.js.bak_20261204_self1358, tools/VibeManager/test/t_orch_usercheck.js.bak_20261204_self1358, tools/VibeManager/test/t_jobs_prog_scroll.js.bak_20261204_self1358, tools/VibeManager/test/t_webview_syntax.js.bak_20261204_self1358(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R319 같은 문제: tools/VibeManager/workbench.js:1634 단일 작업 실행(Status 단계 3463행, 업무 메뉴 3664행)이 같은 작업과 화면의 실행 중 여부를 검사하지  (2026-12-04 13:58)
+- 사용자(2026-12-04 13:58): 개선안 20261201090237_SELF 승인(VM 자가진단 S13 S13|R319|tools/VibeManager/workbench.js). 근거 = 규칙 R319 "작업을 시작하는 모든 실행 경로(시작, 이어서 실행, 다시 실행, 작업재개)는 누르는 즉시 시작 단추를 잠그고, 같은 업무로 실행 중이거나 대기 중인 화면은 다시 실행하지 않으며, 시작 또는 중복 차단 결과를 알림 1번으로 보임" (원래 지시 2026-12-01 07:38 "vmw 에서 작업을 실행 후 실행여부가 보이지 않아서 다시 실행을 한 경우에 두번 실행 됩니다. 한번 실행하면 동일 화면의 실행 버턴이 동작하지 않도록 해주세요. 그리고 실행되었다고 토스트 등으로 알려주세요.") · tools/VibeManager/workbench.js:1634 async runTaskStreaming(p, taskId, id, opts = {}) {
+- 변경: opts.inFlow 가 아닐 때 '작업 ID|화면 ID' 키가 모듈 Set 에 있으면 중복 경고 1번 뒤 null 반환, 없으면 넣고 finally 에서 뺌. 입력 수집(1654행) 뒤 시작 알림 1번. 체인 안 단계와 보완 재실행은 막지 않음. 4051행 runShell 의 execShell 호출도 같은 키를 씀. 파일 tools/VibeManager/workbench.js. 대상 밖 변경 3개(다른 작업).
+- 바꾸지 않은 대상 40개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(13:58 실행): 구문 검사 81개 파일 통과, 시험 221/221개 파일 통과(PASS 5172, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2. 개선안 확인: 반영 전(2026-12-04 13:52:39): node --check 통과, run_all ALL OK 파일 221/221 PASS 5172 FAIL 0 80.9s, doc_style 위반 2 → 반영 뒤(13:55:03~13:56:23): node --check 통과, run_all ALL OK 파일 221/221 PASS 5172 FAIL 0 78.6s, t_webview_syntax ALL PASS, doc_style 'workbench.js | 문장 705 | 위반 2 | 수식어 1 기호 1' (2 → 2, 늘지 않음)
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/workbench.js.bak_20261204_self1352(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R319 같은 문제: tools/VibeManager/workbench.js:3285 VMW 작업재개가 같은 업무의 다른 작업에서 실행 중인 화면을 검사하지 않고 시작하며, 성공하면 시작 알림 없이 VM (2026-12-04 13:51)
+- 사용자(2026-12-04 13:51): 개선안 20261201090236_SELF 승인(VM 자가진단 S13 S13|R319|tools/VibeManager/workbench.js). 근거 = 규칙 R319 "작업을 시작하는 모든 실행 경로(시작, 이어서 실행, 다시 실행, 작업재개)는 누르는 즉시 시작 단추를 잠그고, 같은 업무로 실행 중이거나 대기 중인 화면은 다시 실행하지 않으며, 시작 또는 중복 차단 결과를 알림 1번으로 보임" (원래 지시 2026-12-01 07:38 "vmw 에서 작업을 실행 후 실행여부가 보이지 않아서 다시 실행을 한 경우에 두번 실행 됩니다. 한번 실행하면 동일 화면의 실행 버턴이 동작하지 않도록 해주세요. 그리고 실행되었다고 토스트 등으로 알려주세요.") · tools/VibeManager/workbench.js:3285 if (rec.job) { const jrm = require('./job-runner'); if (!jrm.start(rec.job)) vsc
+- 변경: jrm.start 앞에 require('./jobs').dupBlocked(rec.job) 이면 wb.postResume() 뒤 break. 성공하면 jobs.notifyStart(jrm.get(rec.job), '작업재개') 1번. 실패 알림과 openJobs 호출은 그대로 둠. 웹뷰 재개 단추(3063행)는 누르면 띠를 숨기므로 그대로 둠. 파일 tools/VibeManager/workbench.js. 대상 밖 변경 2개(다른 작업).
+- 바꾸지 않은 대상 40개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(13:51 실행): 구문 검사 81개 파일 통과, 시험 221/221개 파일 통과(PASS 5172, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2. 개선안 확인: 2026-12-04 13:46~13:50 실행. node --check: 반영 전 check_ok → 반영 뒤 check_ok. run_all.js: 반영 전 'ALL OK 파일 221/221 PASS 5172 FAIL 0' → 반영 뒤 'ALL OK 파일 221/221 PASS 5172 FAIL 0 ... 83.2s'. t_webview_syntax.js 반영 뒤 'ALL PASS'. doc_style.py workbench.js --quiet: 반영 전 '위반 2 | 수식어 1 기호 1' → 반영 뒤 '문장 700 | 위반 2 
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/workbench.js.bak_20261204_self1345(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R319 같은 문제: tools/VibeManager/workbench.js:1269 Workbench 체인 실행(업무 메뉴 3670행, flow 메뉴 3641행, Batch Run 1687행, Chec (2026-12-04 13:45)
+- 사용자(2026-12-04 13:45): 개선안 20261201090236_SELF_2 승인(VM 자가진단 S13 S13|R319|tools/VibeManager/workbench.js). 근거 = 규칙 R319 "작업을 시작하는 모든 실행 경로(시작, 이어서 실행, 다시 실행, 작업재개)는 누르는 즉시 시작 단추를 잠그고, 같은 업무로 실행 중이거나 대기 중인 화면은 다시 실행하지 않으며, 시작 또는 중복 차단 결과를 알림 1번으로 보임" (원래 지시 2026-12-01 07:38 "vmw 에서 작업을 실행 후 실행여부가 보이지 않아서 다시 실행을 한 경우에 두번 실행 됩니다. 한번 실행하면 동일 화면의 실행 버턴이 동작하지 않도록 해주세요. 그리고 실행되었다고 토스트 등으로 알려주세요.") · tools/VibeManager/workbench.js:1269 async runChain(p, item, id, harness, opts) {
+- 변경: runChain 첫 줄에서 await 전에 '체인 label|화면 ID' 키를 모듈 Set 에 넣고 finally 에서 뺌. 키가 이미 있거나 liveChains 에 같은 label 과 화면이 있으면 중복 경고 1번 뒤 반환. 작업 실행기(headless)는 busyElsewhere 대기가 맡으므로 막지 않음. 시작 알림은 검사를 통과한 뒤 1번만 띄우고 3669행, 1686행 알림은 이 위치로 옮김. 재개는 단계 정의 확인(1281행) 같은 차단을 지난 뒤 알림. 파일 tools/VibeManager/workbench.js. 대상 밖 변경 3개(다른 작업).
+- 바꾸지 않은 대상 40개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(13:45 실행): 구문 검사 81개 파일 통과, 시험 221/221개 파일 통과(PASS 5172, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2. 개선안 확인: 2026-12-04 13:39~13:40 반영 전: node --check 통과, run_all 'ALL OK 파일 221/221 PASS 5172 FAIL 0 81.7s', t_webview_syntax ALL PASS, doc_style 'workbench.js | 문장 698 | 위반 2'. 2026-12-04 13:41~13:43 반영 뒤: node --check 통과, run_all 'ALL OK 파일 221/221 PASS 5172 FAIL 0 79.8s', t_webview_syntax ALL PASS, doc_styl
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/workbench.js.bak_20261204_self1338(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 측정 추가: 체인, 프롬프트 Claude 끝 기록에 결과 줄 여부, 마지막 줄 종류, 턴 수, 시간 초과를 남김 (2026-12-04 13:38)
+- 사용자(2026-12-04 13:38): 개선안 20261202100408_REVIEW 승인(VM 자가진단  ). 근거 = events.jsonl 7일 claude.end 847건 중 source orch 740건은 hasResult, lastType, turns, timedOut 이 있고 chain 81건, prompt 26건(합 107건)은 4개 필드가 없음. 집계 byPurpose 'chain 체인 단계' 60309.3초, 'prompt 프롬프트' 9510.6초(Claude 전체 278581.7초의 25%)를 턴 수, 결과 줄 유무로 나눌 수 없음. 예: '[2/7] 분석 내용 작성' 37건 ms_run 중앙 695초인데 turns 없음. orch-watch.js:349 R7 분류는 hasResult === false 일 때 '결과 줄 없이 끊김' 으로 나누는데 체인 기록은 필드가 없어 '응답 중 종료' 또는 '미분류' 로
+- 변경: workbench.js claude.end 필드 9개 → orch-agent.js 와 같은 hasResult(결과 줄 받음), lastType(마지막 stream 줄 종류 80자), turns(결과 줄 num_turns, 없으면 0), timedOut(시간 초과로 끊음) 4개 추가. 비용은 지금처럼 claude.result 로 셈. 파일 tools/VibeManager/workbench.js, tools/VibeManager/test/t_wb_claude_end.js. 대상 밖 변경 1개(다른 작업).
+- 바꾸지 않은 대상 67개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(13:38 실행): 구문 검사 81개 파일 통과, 시험 221/221개 파일 통과(PASS 5172, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2. 개선안 확인: 2026-12-04 13:34:34 node --check workbench.js, t_wb_claude_end.js 오류 없음 · t_wb_claude_end.js 반영 전 '필드 0/4' → 반영 뒤 '필드 4/4 ALL PASS' · run_all.js 'ALL OK 파일 221/221 PASS 5172 FAIL 0 재실행 0 … 89.8s'(RESULT at 2026-12-04T04:34:43Z) · doc_style workbench.js '위반 2'(반영 전 2 → 반영 뒤 2), t_wb_claude_end.js '위반
+- 미확인: VS Code 실화면(창 다시 로드 필요). 반영 뒤 확인 1건: 반영 전 0/4 → 반영 뒤 4/4. 반영 뒤 첫 체인 실행 다음 events.jsonl 의 source chain claude.end 중 hasResult 필드가 있는 건수 반영 전 0/81 → 반영 뒤 새 기록 전부.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/workbench.js.bak_20261204_self1333(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 메뉴 대조에 ui_design_split.csv meta_id 적용 (2026-12-04 13:32)
+- 사용자(2026-12-04 13:32): 개선안 20261201195806_SELF 승인(VM 자가진단 FU FU|20261130132125_INC). 근거 = menu.csv 에 SYS0019, SYS0020, SYS0021 없음. ui_design_split.csv 의 meta_id = SCM0016, SCM0007, SCM0019 이고 3건은 menu.csv 에 있음. ui_design.py:103 은 meta_id 로 메뉴를 찾음
+- 변경: 변경 전: 3건이 unknownScreens 에 들어가 알림이 나옴. 변경 후: meta_id 가 menu.csv 에 있으면 없는 화면에서 뺌. 파일 tools/VibeManager/job-runner.js, tools/VibeManager/test/t_uidesign_job.js.
+- 바꾸지 않은 대상 25개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(13:32 실행): 구문 검사 81개 파일 통과, 시험 220/220개 파일 통과(PASS 5164, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-04 13:29:54 반영 전: t_uidesign_job.js PASS 28, ALL PASS. doc_style job-runner.js '문장 80 | 위반 0'. 2026-12-04 13:30:17 반영 뒤: node --check job-runner.js, t_uidesign_job.js 통과. t_uidesign_job.js PASS 28 → 30, ALL PASS. doc_style job-runner.js 위반 0 → 0. 실제 Doc/tobefacts/db/menu.csv 91, 93, 94행에 SCM
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/job-runner.js.bak_20261204_self1327, tools/VibeManager/test/t_uidesign_job.js.bak_20261204_self1327(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: jobs.js 화면 카드, 진행률, 끝 알림 건수에서 s.out 화면을 뺌 (2026-12-04 13:25)
+- 사용자(2026-12-04 13:25): 개선안 20261201191832_SELF_2 승인(VM 자가진단 FU FU|20261130154218_SELF_2). 근거 = 19:11 검색 결과 jobs.js:21 완료 ok/j.screens.length, 461 jobPct, 486 fin/j.screens.length 가 뺀 화면까지 셈. job-runner summaryOf total 은 s.out 을 뺀 수
+- 변경: 세 곳의 분모, 분자를 s.out 이 아닌 화면만 셈. 파일 tools/VibeManager/jobs.js, tools/VibeManager/test/t_uidesign_job.js. 대상 밖 변경 2개(다른 작업).
+- 바꾸지 않은 대상 18개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(13:25 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 21개 파일 통과, 시험 19개 통과(19.9초), 문장 규칙 위반 0 · 23.2초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-04 13:24:28 반영 전 → 반영 뒤: node --check jobs.js CHECK_OK → CHECK_OK · t_webview_syntax.js 118 PASS, ALL PASS → 118 PASS, ALL PASS · python tools/Docs/doc_style.py tools/VibeManager/jobs.js --quiet 위반 0 → 'jobs.js | 문장 75 | 위반 0 | | 제외 1'
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/jobs.js.bak_20261204_self1323, tools/VibeManager/test/t_uidesign_job.js.bak_20261204_self1323(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: jobs.js 의 화면 범위 규칙 중복 필터 삭제, job-runner.js screenRules 를 공용 읽기로 바꿈 (2026-12-04 13:23)
+- 사용자(2026-12-04 13:23): 개선안 20261201185119_SELF 승인(VM 자가진단 FU FU|20261130154216_SELF). 근거 = tools/VibeManager/jobs.js:39~41 이 flow.targets 결과에 같은 규칙을 다시 적용함. tools/VibeManager/job-runner.js:41 이 같은 CSV 를 따로 읽음(exclude, alias 만). 20261130154216_SELF 의 before_after 에 있으나 targets 밖이라 고치지 않음
+- 변경: 규칙 읽기를 screen-rules.js 로 옮기고 flow-panel.js 와 job-runner.js 가 씀. job-runner.js 는 exclude, alias 행만 써서 keep 행이 화면을 빼지 않게 함. jobs.js:39~41 삭제, VMW 화면 목록에 noMenu 표시. 파일 tools/VibeManager/jobs.js, tools/VibeManager/job-runner.js, tools/VibeManager/flow-panel.js, tools/VibeManager/screen-rules.js. 대상 밖 변경 6개(다른 작업).
+- 바꾸지 않은 대상 34개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(13:23 실행): 구문 검사 81개 파일 통과, 시험 220/220개 파일 통과(PASS 5162, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0. 개선안 확인: 2026-12-04 13:17:22 반영 전: node --check 2건 종료 0, t_jobs_focus/t_uidesign_job/t_webview_syntax 각 'ALL PASS', doc_style jobs.js 위반 0, job-runner.js 위반 0, flow-panel.js 위반 0. 13:18:38~13:19:10 반영 뒤: node --check jobs.js, job-runner.js, flow-panel.js, screen-rules.js 종료 0, 3건 각 'ALL PASS', 추가로 t_job_runn
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/jobs.js.bak_20261204_self1316, tools/VibeManager/job-runner.js.bak_20261204_self1316, tools/VibeManager/flow-panel.js.bak_20261204_self1316(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 이중진자 원 크기, 선 두께 반으로 (2026-12-04 13:22)
+- 사용자 지시: '이중진자의 동그라미 사이즈를 와 선 두께를 지금의 반으로 줄여주세요.'
+- workbench.js #dpend: 선 두께 1.4 → .7(상단, 진행 줄 둘 다). 원 반지름 끝 추 2.6 → 1.3, 시작점 3 → 1.5, 가운데 관절 3 → 1.5, 흰 점 1.3 → .65. 팔 길이, 움직임은 그대로
+- 시험 t_wb_vma_style ⑪ 그림 구성 갱신, ⑯ 선 두께 추가. 전체 13:20:50~13:22:33 220/220 파일 PASS 5162. Edge VMA, VMU 확대 캡처 확인
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 실행 중 목록 VMA 카드 첫 줄 'VMA - 제목' (2026-12-04 14:25)
+- 사용자 지시: '지금 실행중에 VMA 에 대한 목록 표기시 VMO 와 같이 상단에 VMA - 제목 (EX.VMA - 마지막 세션 프롬프트 조회) 을 표기 추가해주세요.'
+- workbench.js: 실행 사건(evBase, evCB)에 title = freeLabel. 제목이 늦게 정해지면 freeTitleSet 이 vma.title 사건을 보냄
+- orch-state.js: procs, claudes 에 title 보관. vma.title 사건이 같은 창(wb, owner) 항목 제목을 갱신. 상황(snapshot)에 title 전달
+- orchestra.js: AI Agent 카드 = 굵은 첫 줄 'VMA - 제목', 옆에 프롬프트 요약. 명령 카드 = 화면 ID 없으면 'VMA - 제목'. 제목 없으면 'VMA'
+- 시험 t_vma_win_label ④ 3건 추가. 전체 14:22:42~14:24:24 221개 중 220개 PASS 5147. 실패 1개 t_task_pick 은 다른 세션이 실행 중(14:24:27)에 고치던 파일이고 단독 재실행 ALL PASS. Edge VMO 카드 캡처 확인
+- 설치 폴더 workbench.js 는 이 변경분만 넣음(다른 세션의 작업 고르기 변경 131줄은 넣지 않음)
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 사람 확인 경로 권장안 (2026-12-04 14:47)
+- 사용자 지시: 'orch-agent.js 의 사람 확인 경로 6곳에 권장안을 남기도록 고치고, 남은 R7 사건(20261204_111002_R7_ALL)은 새 세션으로 1회 재실행해 주세요.'
+- orch-agent.js: needUser 도우미 = 사람 확인 + 권장안(rec) + 바로 자동 승인 판정. 사람 확인을 직접 쓰던 12곳 전부 이 도우미로(되돌리기, 잠금 삭제 실패, 서버 재기동 4곳, TCP 연결 수, Claude 비정상 종료, 조치 상한, Claude 조치 실패, 조치 중 오류, 에이전트 결과에 다음 행동 없음)
+- autoNeedUser: 코드 조치 권장안(rec)도 읽음. 조치 상한과 무관하게 사건마다 1회. 금지 목록 대상, 허용 범위 밖 파일 변경은 사람 확인 그대로
+- drain: 권장안 진행, 열린 일 장부 다시 넘김(지시 붙은 자동 조치)은 코드 조치를 다시 돌리지 않음. 종전 = R7 이 열린 일 장부로 다시 넘어가도 같은 분류를 다시 해 사람 확인으로 되돌아감(14:38:07)
+- orch-watch.js needUserTop: 다음 행동 = 권장안
+- 시험 t_need_rec 신규, t_orch_agent 는 종전 경로 확인용으로 needUserAuto false. 전체 14:45:01~14:46:47 223/223 파일 PASS 5241
+- 사건 20261204_111002_R7_ALL: 다시 실행하지 않고 해결 처리(14:47:07). 끊긴 반영 20261204080751_SELF 는 20261204111245_SELF, 20261204122402_SELF 가 반영 완료. 결정 N1~N3
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 완료 표시 = 깜빡이는 로고 (2026-12-04 15:08)
+- 사용자 지시: 'VMA, VMU 에서 작업이 끝나면 현재는 완료 표시로 CHECK 을 추가 합니다. 완료가 되면 현재의 로고에 색감을 주어 깜빡이는 효과를 주도록 해주세요.'
+- workbench.js: 탭 이름 앞 '✔ ' 없앰(DONE_MARK 빈 값). doneMark, doneClear 가 탭 로고를 바꿈(doneIcon). 완료 = media/vibe-done.svg, 지우면 원래 로고
+- media/vibe-done.svg 신규: 원래 로고에 초록 바탕(#5BE38A → #16A34A)이 1.2초마다 깜빡임. 표시, 지우는 시점은 종전과 같음(실행 끝 표시, 그 탭을 다시 보거나 다음 프롬프트 시작 때 지움)
+- 시험 t_wb_donemark ①~⑤ 로고 기준으로 바꿈, ⑩ 추가. Edge 배경 그림 캡처 4장(0, 0.3, 0.6, 0.9초) 4장 모두 다름, 초록과 원래 색 확인. 전체 15:05:30~15:07:32 223개 중 222개 PASS 5253, 실패 1개 t_unv_gate 는 단독 재실행 ALL PASS(이번 변경과 무관한 미검증 게이트 시험)
+- 15:31 사용자 '로고 초록색은 별로 네요... 다른 색으로 깜빡임 처리해주세요.' → 보라색(#C4B5FD → #7C3AED, VM 의 AI Agent 표시 색). 금색은 원래 주황과 차이가 작아 뺌. Edge 캡처 4장 모두 다름, 보라와 원래 주황 번갈아 확인. t_wb_donemark ⑩ 보라색 기준
+- 16:04 사용자 '보라색 말구 다른 색. 배경이 주황색인데, BLACK THEME 일때는 BLACK 이나 진한회색' → 진한 회색 #3A3A3A ~ 검정 #141414. 밝은 테마도 같은 그림(결정 N4). Edge 캡처 4장 모두 다름, 원래 주황과 검정 번갈아 확인. t_wb_donemark ⑩ 검정 기준
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) BATCH JOB 속도 개선 회신 = 자동 회신 카드 없음, 회신 대기 추천 글 (2026-12-04 16:31)
+- 사용자 지시: 'BATCH JOB 에 대한 속도 개선 중에는 불필요하게 보이네요', '점검 쿼리를 생성한 후에 다음의 추천 프롬프트는 "점검 결과 회신합니다." 가 추천되는게 맞습니다'
+- vq-route.js batchPerf: BATCH 실행 로그('===== START BATCH_'), BATCH JOB 속도 개선 글이고 검증 쿼리 결과 줄(VQ|)이 없으면 검증 쿼리 자동 회신 카드 없이 바로 AI. 16:17 카드 = VQ 줄 0개, ORA-30926 뜻 없음, 39초
+- workbench.js replyWait(VMA, VMU 공통 화면 글): 결론에 클라우드, 점검(검증) 쿼리 회신 대기가 있으면 남은 항목, AI 추천보다 먼저 '점검 결과 회신합니다.'(검증 쿼리만 = '검증 결과 회신합니다.'). 종전 = 남은 항목 2개(회신 대기, 다음 단계)를 묶어 '진행해 주세요'
+- next-prompt.js: AI 추천 지시문에 같은 규칙
+- t_orch_batch_yield: 14:47 사람 확인 권장안 자동 진행 때문에 대기열 수가 달라져 실패 → 시험 설정 needUserAuto false(수정 전 orch-agent 로 돌리면 통과 확인)
+- 시험 t_vq_batchperf, t_sugg_reply 신규. 전체 16:29:34~16:31:22 226/226 파일 PASS 5295
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: row_run 이 시험별 완료 여부와 검사기 지문을 row_run_runs.jsonl 에 남김 (2026-12-04 13:13)
+- 사용자(2026-12-04 13:13): 개선안 20261202073120_SELF 승인(VM 자가진단 FU FU|20261202070656_SELF). 근거 = row_run_runs.jsonl 에 고른 시험 이름만 있어 SSP0005 02:50 실행에서 '저장 세부'가 완료 목록에 없는 것, 03:31 실행 뒤 e2e_suite_ingest.py 수정(03:39)을 구분하지 못함
+- 변경: 전: titles, rows 만 기록. 후: 시험별 완료 상태와 소요(row_run_results.json), 검사기 파일 지문을 함께 기록. 시험 빼기는 지문이 같고 완료된 시험만 대상으로 하고, 다 빠지면 종전 목록으로 되돌림. 기록이 쌓인 뒤 뺄 수 있는 수를 다시 셈. 파일 tools/Harness/verify/row_run.py. 대상 밖 변경 8개(다른 작업).
+- 확인(13:13 실행): 구문 검사 80개 파일 통과, 시험 220/220개 파일 통과(PASS 5161, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼. 개선안 확인: 2026-12-04 13:05:59 반영 전 row_run.py --selftest PASS 19 → 13:07:35 반영 뒤 py_compile 통과, --selftest PASS 25, FAIL 0, 'selftest OK'. 13:08 지금 기록 적용값 no_result_hist stats: SCP0005 runs 0, fp_diff 12 · SCP0028 fp_diff 3 · SSP0005 fp_diff 9 · SSP0014 fp_diff 4 · 4화면 pairs 0(지문 없는 예전 기록은 빼기에 안 씀, 반영 뒤 실행부터 
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/Harness/verify/row_run.py.bak_20261204_self1303(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 연속 프롬프트 작업 목록 = 번호별 세로 배열 (2026-12-04 13:11)
+- 사용자 지시: '프롬프트를 연속해서 입력할 경우에 보여지는 작업의 순서를 현재와 같이 가로형 나열에서 순번별로 세로 배열로 표기되도록 해주세요.'
+- 원인: Claude Code 방식 Console 메타 카드(ccMeta)의 .ccm 에 줄바꿈 유지 설정이 없어 요청 목록 카드, [작업 목록] 카드의 줄이 한 줄로 합쳐짐
+- workbench.js ccMeta: 'N. ' 번호 줄이 있는 여러 줄 글은 머리 줄 + 줄마다 한 행(번호 열 오른쪽 맞춤, 내용 열)으로 그림. 목록 전체를 한 격자로 두어 1. 과 10. 의 내용 시작 위치가 같음. 한 줄 메타는 종전대로. VMA, VMU 공통 화면 코드
+- 시험 t_wb_ask_list ③ 추가. 전체 13:09:09~13:11:12 220/220 파일 PASS 5161. Edge VMA, VMU 캡처에서 요청 목록 2행, [작업 목록] 3행 세로 확인
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: R311 나머지: job-runner.js 에서 입장 대기(admit), 다른 곳에서 실행 중(busy) 시작 시각 waitAt 을 남김 (2026-12-04 13:08)
+- 사용자(2026-12-04 13:08): 개선안 20261201212257_SELF 승인(VM 자가진단 FU FU|20261130173532_SELF_2). 근거 = tools/VibeManager/job-runner.js:301,303 이 status 를 busy, admit 으로 바꾸지만 waitAt 을 남기지 않음(편집 전 tools/VibeManager 의 .js, .json, .md 에서 waitAt 검색 결과는 orch-ladder.js 1개 파일뿐). jobs.js waitTxt 는 waitAt 이 없으면 빈 글을 냄. 개선안 20261130173532_SELF_2 의 before_after 에 있으나 targets 에 빠짐
+- 변경: status 가 admit, busy 로 처음 바뀔 때 s.waitAt=nowLocal() 을 남김. 사유(summary)만 바뀌면 유지. run, wait 로 바뀌는 곳(301, 304, 321줄, 다시 불러올 때 172, 174줄, 실행 시작 runOne)과 중지(cancel)에서 waitAt 을 지움. t_job_runner.js 에 기록, 유지, 지우기 시험 추가. 파일 tools/VibeManager/job-runner.js, tools/VibeManager/test/t_job_runner.js. 대상 밖 변경 6개(다른 작업).
+- 바꾸지 않은 대상 25개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(13:08 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 29개 파일 통과, 시험 26개 통과(38.4초), 문장 규칙 위반 0 · 49.6초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 반영 전(2026-12-04 13:06:08 기록): node --check 통과, t_job_runner ALL PASS(PASS 43), t_jobs_prog_scroll ALL PASS, doc_style 'job-runner.js | 문장 80 | 위반 0 |' → 반영 뒤(2026-12-04 13:07:15 기록): node --check job-runner.js, t_job_runner.js check_ok, t_job_runner ALL PASS(PASS 49, FAIL 0. 'PASS waitAt 기록: wait → 
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/job-runner.js.bak_20261204_self1303, tools/VibeManager/test/t_job_runner.js.bak_20261204_self1303(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사용자 지시 R319 같은 문제: tools/VibeManager/jobs.js:594 작업 재개와 다시 실행 단추를 눌러도 즉시 잠기지 않음. 시작하지 못한 결과(134, 135행 else 앞 post note)는 (2026-12-04 13:08)
+- 사용자(2026-12-04 13:08): 개선안 20261201090238_SELF_2 승인(VM 자가진단 S13 S13|R319|tools/VibeManager/jobs.js). 근거 = 규칙 R319 "작업을 시작하는 모든 실행 경로(시작, 이어서 실행, 다시 실행, 작업재개)는 누르는 즉시 시작 단추를 잠그고, 같은 업무로 실행 중이거나 대기 중인 화면은 다시 실행하지 않으며, 시작 또는 중복 차단 결과를 알림 1번으로 보임" (원래 지시 2026-12-01 07:38 "vmw 에서 작업을 실행 후 실행여부가 보이지 않아서 다시 실행을 한 경우에 두번 실행 됩니다. 한번 실행하면 동일 화면의 실행 버턴이 동작하지 않도록 해주세요. 그리고 실행되었다고 토스트 등으로 알려주세요.") · tools/VibeManager/jobs.js:594 $('bResume').onclick=()=>job&&vscode.postMessage({type:'start',id:job.id}); $('bRetry'
+- 변경: 누르면 bResume, bRetry 를 잠그고 goPend 와 같은 대기 표시를 둠. paintJob 485행의 disabled 계산에 대기 표시를 더함. 134, 135행은 dupBlocked 를 포함한 모든 결과에서 post({type:'started', id, ok}) 를 보내고 웹뷰가 받으면 풂(15초 뒤 자동 해제 유지). 시작하지 못한 결과는 showWarningMessage 1번. 파일 tools/VibeManager/jobs.js, tools/VibeManager/test/t_job_runner.js. 대상 밖 변경 7개(다른 작업).
+- 바꾸지 않은 대상 18개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(13:08 실행): 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 21개 파일 통과, 시험 19개 통과(22초), 문장 규칙 위반 0 · 23.8초 · 전체 시험은 묶음 끝 게이트 1회. 개선안 확인: 2026-12-04 13:06:04 반영 전: node --check OK, t_webview_syntax OK, t_job_dup OK, doc_style 'jobs.js | 문장 73 | 위반 0'. 2026-12-04 13:06:39 반영 뒤: node --check OK, t_webview_syntax OK(jobs ko/en 구문 PASS), t_job_dup OK, t_job_resume OK, t_jobs_focus OK, doc_style 'jobs.js | 문장 75 | 위반 0 | 제외 1'(0 → 0)
+- 미확인: VS Code 실화면(창 다시 로드 필요).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/jobs.js.bak_20261204_self1302, tools/VibeManager/test/t_job_runner.js.bak_20261204_self1302(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 이중 진자 흰색 점 = 시작점 → 가운데 관절 (2026-12-04 13:07)
+- 사용자 지시: '끝이 흰색이 아닌 가운데가 흰색이 들어가야 할 것 같아요.'
+- workbench.js #dpend: 흰색 계열 점(.dpc, r 1.3)을 시작점에서 가운데 관절(dpB1, r 2 → 3) 안으로 옮김. dpDraw 가 dpB1c 좌표를 dpB1 과 같이 갱신함. 시작점은 아이콘 색 원(r 3)만 둠
+- 시험 t_wb_vma_style ⑪ 그림 구성 갱신. 전체 13:05:31~13:07:13 220/220 파일 PASS 5154. Edge VMA, VMU 캡처에서 흰 점이 가운데 관절과 같은 좌표(1.18, 5.07)로 움직임 확인
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 이중 진자 아이콘 시작점 = 아이콘 색 원 + 흰색 계열 가운데 (2026-12-04 13:03)
+- 사용자 지시: '이중관절운동 아이콘의 시작점을 동그란 포인트를 두고, 가운데를 화이트 계열로 하면 vm 의 로고를 가지고 움직이는 모양'
+- workbench.js #dpend: 시작점 원 r 1.3(투명도 .55) → 아이콘 색 원 r 3(투명도 1) + 가운데 흰색 계열 #f4f6fb r 1.3. 팔과 추 위에 그림(svg 맨 끝). 상단(#busy), Console 진행 줄(.ccsp) 둘 다. VMA, VMU 공통
+- 시험 t_wb_vma_style ⑪ 그림 구성 갱신. 전체 13:00~13:02 220/220 파일 PASS 5154. Edge 확대 캡처로 시작점, 팔, 추 확인
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 사건 기록의 시각(at)을 데이터가 덮어써 chain.unv 5줄의 at 이 기록 시각과 다른 값, 다른 형식으로 남는 결함 (2026-12-04 13:02)
+- 사용자(2026-12-04 13:02): 개선안 20261201065648_REVIEW_3 승인(VM 자가진단  ). 근거 = events.jsonl 에서 'YYYY-MM-DD HH:MM:SS' 형식 at 은 chain.unv 5줄뿐(4310, 4323, 4364, 4590, 4728줄). 4364줄 at 2026-11-25 02:47:03, ms 1795542577585. 같은 파일 4455줄의 at 03:24:27(ms 1795544667400)에서 역산하면 02:49:37 로 154초 다름. 원인: orch-events.js emit 이 Object.assign({ at, ms, type, src, pid }, data) 로 data 를 뒤에 합치고, workbench.js:1355 가 at: jo.at(분류 파일의 측정 시각)를 넘김. orch-state.js:46 이 이 at 을 미검증 측정 시각으로 씀
+- 변경: 변경 전: chain.unv at = 분류 파일 시각 → 변경 후: workbench.js 가 unvAt: jo.at 로 넘기고 orch-state.js 는 unv.at = ev.unvAt || ev.at 로 읽음(옛 기록 호환). orch-events.js emit 은 data 의 at, ms 를 뺀 나머지만 합침(src, pid 는 종전대로 data 우선). 파일 tools/VibeManager/workbench.js, tools/VibeManager/orch-state.js, tools/VibeManager/orch-events.js, tools/VibeManager/test/t_orch_unv.js, tools/VibeManager/test/t_orch_improve.js, tools/VibeManager/test/t_wb_vma_style.js. 대상 밖 변경 6개(다른 작업).
+- 바꾸지 않은 대상 115개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(13:02 실행): 구문 검사 80개 파일 통과, 시험 220/220개 파일 통과(PASS 5154, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2. 개선안 확인: 2026-12-04 13:00:05 기준. node --check orch-events.js, orch-state.js, workbench.js → syntax-ok. node tools/VibeManager/test/run_all.js tools/VibeManager: 반영 전 'ALL OK 파일 219/219 PASS 5148 FAIL 0' → 반영 뒤 'ALL OK 파일 220/220 PASS 5154 FAIL 0 동시실패 단독통과 1(t_hist_console.js)' (12:59:57). 1차 반영 뒤 실행에서 t_orch
+- 미확인: VS Code 실화면(창 다시 로드 필요). 반영 뒤 확인 1건: 2) Grep '^\{"at":"2026-\d\d-\d\d [0-9:]+"' .vibe/orch/events.jsonl: 반영 전 5줄(2026-12-01 측정) → 반영 뒤 새 CheckList 실행의 chain.unv 는 이 형식에 걸리지 않음(옛 5줄은 파일이 바뀔 때까지 남음).
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 tools/VibeManager/workbench.js.bak_20261204_self1249, tools/VibeManager/orch-state.js.bak_20261204_self1249, tools/VibeManager/orch-events.js.bak_20261204_self1249, tools/VibeManager/test/t_orch_unv.js.bak_20261204_self1249, tools/VibeManager/test/t_orch_improve.js.bak_20261204_self1249, tools/VibeManager/test/t_wb_vma_style.js.bak_20261204_self1249(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) JARVIS 블랙홀 가운데 V 로고 · 툴팁 Black Hole (2026-12-04 12:58)
+- 사용자 지시: '블랙홀의 홀 가운데 V 로고를 짙은 회색으로 은은하게 추가', 'TOOLTIP 으로 MOUSE 올라가면 블랙홀을 영문으로'
+- orch-jarvis.js drawHole: 검은 핵을 그린 뒤 가운데 V(짙은 회색 72,74,82, 투명도 0.55, 선 1.5px). 툴팁 = 'Black Hole'(종전 '누르면 운석 미리 보기', 누르면 운석 미리 보기는 그대로)
+- 시험 t_jv_bh_v.js 2건. 전체 시험 12:55~12:57 220개 중 218개 통과. 실패 t_orch_improve 3건(Claude 호출 집계)은 같은 시각 VMO 반영 20261201065648_REVIEW_3 이 고치는 orch-state.js, orch-events.js 쪽이라 이번 변경과 무관
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 창 상태 키 호출부를 vm-state-key.js key() 로 연결 (2026-12-04 12:44)
+- 사용자(2026-12-04 12:44): 개선안 20261202172707_SELF 승인(VM 자가진단 FU FU|20261202171745_SELF). 근거 = extension.js:15,27,175,177,328,329,454,706, workbench.js:806,815,3262,3346,3374,3378,3521,3525,3640,3702,3706, prompt-panel.js:119,121,125,126,136 가 키 문자열을 직접 씀
+- 변경: 'vibeManager.lastId' 등 직접 문자열 → require('./vm-state-key').key(<선택 프로젝트 id>, '<이름>'). NSCM 은 결과 문자열이 같아 동작 차이 0. 파일 없음. 대상 밖 변경 1개(다른 작업).
+- 바꾸지 않은 대상 50개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(12:44 실행): 구문 검사 80개 파일 통과, 시험 219/219개 파일 통과(PASS 5148, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2. 개선안 확인: 2026-12-04 12:42:07 기준. (1) t_state_key.js ALL PASS 22/22. (2) node --check extension.js, workbench.js, prompt-panel.js 종료 코드 0, 출력 없음. (3) python tools/Docs/doc_style.py ... --quiet → extension.js 위반 0, workbench.js 위반 2(수식어 1 기호 1), prompt-panel.js 위반 0. 반영 전 0/2/0 → 반영 뒤 0/2/0. 파일을 고치지 않아 반영 전과 반
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 프로젝트 전환 때 VMW 창에 'project' 메시지 보내기 연결 (2026-12-04 12:41)
+- 사용자(2026-12-04 12:41): 개선안 20261202185736_SELF 승인(VM 자가진단 FU FU|20261202171748_SELF). 근거 = jobs.projectChanged(api) 를 새로 내보냈으나 부르는 곳 0건. 전환 진입점은 workbench.js:4203 projectChanged(VM 창, VMO 창만 보냄)
+- 변경: workbench.projectChanged 끝에 try { n += require('./jobs').projectChanged(api); } catch (ex) { orch-errlog note } 추가. 파일 없음. 대상 밖 변경 1개(다른 작업).
+- 바꾸지 않은 대상 47개(반영 전 사본과 같음, 파일 목록에서 뺌).
+- 확인(12:41 실행): 구문 검사 80개 파일 통과, 시험 219/219개 파일 통과(PASS 5148, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2. 개선안 확인: 2026-12-04 12:39:29 실행. node --check workbench.js: 오류 없음. run_all --only t_wb_project_head,t_jobs_focus(+t_project_switch,t_project_roundtrip): 'ALL OK 파일 4/4 PASS 81 FAIL 0'. doc_style.py workbench.js --quiet: '문장 698 | 위반 2 | 수식어 1 기호 1' (종료 코드 1, 반영 전 2 → 반영 뒤 2, 늘지 않음, 변경 없음)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: P5 GATE 판정과 GATE 파일 작성(게이트 2~5 측정 포함) (2026-12-04 12:33)
+- 사용자(2026-12-04 12:33): 개선안 20261204122402_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxg1). 근거 = Doc/vm_multi_project/p5/REPORT.md:10 'GATE_PASS 만들지 않음. 게이트 2~5 미측정', :45~48 게이트 2~5 '측정 없음', :56 '11:08:41 백그라운드로 띄웠으나 세션 종료로 끊김'. %TEMP%/p5_gates/gates.log 에 게이트 2~5 실행 줄 없음(st, 1 만 있음). p5 폴더에 gate2_selfcheck.txt, gate3_paths.json, gate4_factpack.json, gate5_ledger.json, GATE_PASS 없음(12:22~12:23 ls). 측정 스크립트 %TEMP%/p5_gates/p5_gates.py:69~174 g2~g5 준비됨(p4_bundle.gate2~4 재사용, 게이트 5 ledger.py 2회 
+- 변경: 전: 게이트 1, 6, 팩 selftest, 결과 폴더 밖 변경, Git 동작 차이 통과. 게이트 2~5 미측정. GATE_PASS 없음. 후: (1) CheckList, BATCH JOB 실행이 없는지 확인(D5, orch-busy). (2) python -u %TEMP%/p5_gates/p5_gates.py 2, 3, 4, 5 를 게이트마다 포그라운드로 1번씩 실행. 게이트 5 는 화면 3개, 회당 900초 상한 2회. (3) 게이트 1~6, 팩 selftest 를 결과 파일 값, 시각, 출처로 한 줄씩 다시 확인. 결과 폴더 밖 변경은 changed_outside.md 를 12:09:16 뒤 반영분(항목 17, 18, 19 changed_files)까지 넣어 다시 잼. (4) 실패 항목을 (가) 다른 세션, .vibe/orch, user_checks.json, user_rules.json, 사용자 파일 변경, (나) 검사 도구 부산물(doc_style 결과 csv, 게이트 3 . 파일 Doc/vm_multi_project/p5/REPORT.md, Doc/vm_multi_project/p5/GATE_PASS. 대상 밖 변경 5개(다른 작업).
+- 확인(12:33 실행): 구문 검사 80개 파일 통과, 시험 219/219개 파일 통과(PASS 5148, FAIL 0), 정의 정합 통과. 개선안 확인: 2026-12-04 12:25~12:31. 반영 전 → 반영 뒤: GATE_PASS 없음 → 있음, 게이트 결과 파일 0 → 4개, GATE 판정 절 0 → 1, 미측정 행 4 → 0, doc_style 반영 전 미측정 → REPORT.md 위반 0(문장 69), verify_ledger.csv 3개 sha256 전후 같음. 게이트 2 inventory_check rc 0, engine_selfcheck rc 0, 검사 10종 0건(신규 0). 게이트 3 키 33, 종전 계산 대비 차이 0, rulesDir 차이로 rc 1. 게이트
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 Doc/vm_multi_project/p5/REPORT.md.bak_20261204_self1225(설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: REPORT.md 작성, 문장 검사, GATE_PASS 판정 (2026-12-04 12:16)
+- 사용자(2026-12-04 12:16): 개선안 20261204080753_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxx). 근거 = 요청 마무리 조건. 게이트 7 은 '사용자 확인 대기'로 적고 판정에서 뺌. 문장 검사는 tools/Docs/doc_style.py --out Doc/vm_multi_project/p5/_doc_style
+- 변경: 전: 없음. 후: 완료 조건, 게이트 1~6 값, 시각, 출처, 팩 selftest 결과, 게이트 7 사용자 확인 대기. 전부 통과면 GATE_PASS 1줄(통과 시각). 실패나 미측정이 있으면 GATE_PASS 를 만들지 않고 실패 항목을 human 에 적음. 파일 Doc/vm_multi_project/p5/REPORT.md.
+- 확인(12:16 실행): 구문 검사 80개 파일 통과, 시험 219/219개 파일 통과(PASS 5148, FAIL 0), 정의 정합 통과. 개선안 확인: 반영 전 2026-12-04 12:14:19: REPORT.md, p5/_doc_style, GATE_PASS 없음, Doc/_doc_style 557개 → 반영 뒤 12:14:24: doc_style.py rc 0 'REPORT.md | 문장 57 | 위반 0 |', Doc/_doc_style 557개 새 파일 0, GATE_PASS 없음(ls: No such file)
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 결과 폴더 밖 변경 판정과 Git 동작 차이 확인 (2026-12-04 12:11)
+- 사용자(2026-12-04 12:11): 개선안 20261204080752_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxx). 근거 = 요청 '결과 폴더 밖 변경 판정' 규칙. P4 기록 project.json git 항목 sha256 앞 16자리 d698f1c69556ae7c(p4/git_same.md)
+- 변경: 전: 없음. 후: P5 개선안 changed_files 와 git status 대조. 다른 작업, .vibe/orch, user_checks.json, user_rules.json, 검사 부산물은 따로 적고 판정에서 뺌. git 설정 4파일 값 비교, project.json git 항목 해시 비교, push, fetch, 커밋 0 확인. 파일 Doc/vm_multi_project/p5/changed_outside.md, Doc/vm_multi_project/p5/git_same.md. 대상 밖 변경 1개(다른 작업).
+- 확인(12:11 실행): 구문 검사 80개 파일 통과, 시험 219/219개 파일 통과(PASS 5148, FAIL 0), 정의 정합 통과. 개선안 확인: 2026-12-04 12:05:39 반영 전: git status 46,401줄, 시작 뒤 120줄 + 백업 커밋 434건 = 554건, P5 변경 39 = changed_files 39, 세션 로그 밖 쓰기 0, git 설정 값 차이 0(P4 다시 판정 대비), project.json git d698f1c69556ae7c. 12:09:16 반영 뒤: git status 46,404줄, 시작 뒤 123줄(결과 파일 2, .vibe/orch 1 늘어남), P5 변경 39 = 39, 차이 0, git 설정 값 차이 0, project.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: P5 팩 selftest, 게이트 6, 게이트 1 결과 기록(게이트 1~6 나눈 첫 조각) (2026-12-04 12:03)
+- 사용자(2026-12-04 12:03): 개선안 20261204111245_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxx). 근거 = 직전 반영(20261204080751_SELF, 11:05~11:10)에서 팩 selftest 7/7(34초), 게이트 6 P5 원인 해시 차이 0, 이름 차이 0(1.4초)이 측정됐으나 결과 JSON 이 없어 복원됨. 게이트 1 run_all.js 는 P4 에서 112.3초(p4/REPORT.md 39줄)였고, 이번 반영 전 게이트 시험은 215/215 파일, PASS 5120, FAIL 0(11:05:41). 게이트 2~5 는 백그라운드 실행이 세션 종료로 끊겨 미측정. 게이트 5 는 회당 900초 상한 6회라 다음 조각으로 나눔. 플랜 4.3절 게이트 1, 6 과 6절 P5 완료 조건. (반영 실패한 20261204080751_SELF 를 고친 안 · 원인 반영 세션(.vibe/logs/2026-12-
+- 변경: 전: p5 폴더에 게이트 결과 파일 없음. 직전 반영이 만든 2개는 복원됨. 후: 3개 파일에 값, 측정 시각, 명령을 적음. 실행 방법: %TEMP%/p5_gates 의 기존 스크립트를 쓴다. 명령마다 포그라운드 Bash 1회로 돌리고 timeout 을 600000 이하로 둔다. 1) python -u p5_gates.py st 2) python -u p5_gate6.py 3) python -u p5_gates.py 1. run_in_background 를 쓰지 않고, sleep 이나 for, while 로 기다리지 않는다. 세 명령이 끝나면 턴을 끝내기 전에 결과 JSON 을 쓴다. 게이트 2~5 는 이번 안에서 돌리지 않고 다음 조각으로 남긴다.. 파일 없음. 대상 밖 변경 7개(다른 작업).
+- 확인(12:03 실행): 구문 검사 80개 파일 통과, 시험 219/219개 파일 통과(PASS 5148, FAIL 0), 정의 정합 통과. 개선안 확인: 반영 전 2026-12-04 11:58:42: p5 폴더에 결과 파일 3개 없음(11:46 복원됨). 반영 뒤: pack_selftest.json '7 7' exit 0 started 11:58:47 / gate6_assets.json verdict {'name_diff_by_p5': 0, 'hash_diff_by_p5': 0, 'pass': True} 11:59:22 / gate1_run_all.txt '판정 pass=True 파일 219/219 PASS 5148 FAIL 0' 측정 11:59:27~12:01:23 / gates.
+- 되돌리기: VMO 창 개선안 탭의 되돌리기 버튼, 또는 (설치 폴더는 같은 태그).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) Console 복원 맨 아래 · 사람 확인 자동 승인 · 작업 고르기 검색 · 요청 목록 카드 · 추천 글 회색 · JARVIS 글자 크기 맞춤 (2026-12-04 11:58)
+- 다시 로드 뒤 VMA 를 고르면 스크롤이 길게 움직임: 복원 4002건을 200건씩 보내며 매번 맨 아래로 옮김(Edge 실측 위치 바뀜 20번). workbench.js vmaReplay 앞뒤 vma:replay 알림, 웹뷰 rplSet 이 복원 중 Console 을 가리고 끝에 맨 아래로 1번(실측 0번). 끝 알림이 없으면 20초 뒤 보임
+- VMO 사람 확인: orch-agent.js autoNeedUser. need-user 사건의 개선안이 자동 반영 기준을 통과하면 조치 중(autoapply), 개선안 없이 next_for_user 가 있으면 권장안으로 1회 자동 조치. 금지 목록(recDenied) 대상과 조치 상한 사건은 그대로. 조치 결과 직후와 1분마다 판정. 끄기 orch.needUserAuto false. 현재 사람 확인 2건(20261204_073109_R12_ALL, 20261204_080409_R12_ALL)의 개선안 2건 모두 기준 통과(11:55 판정)
+- 작업 고르기 팝업 맨 위 검색 줄: 범위 = 고른 대분류(중분류) 아래 전부, 고른 것 없음 또는 TimeLine = 전체. 낱말 여러 개 = 모두 포함. 결과 시각 최근 순 최대 300줄. 검색 중 대분류는 눌러야 범위 바꿈. Esc = 검색어 먼저 지움
+- 추가 프롬프트 때 작업 순서 목록이 Console 에 안 보임: 추가 요청 직후 첫 응답의 글이 Claude 출력과 대화 기록에 없음(11:37~11:51 5건). VM 이 요청 목록 카드를 직접 보임(freeAskList). 11:55 '도구 먼저 부른 뒤 목록' 지시는 실측 실패(목록 글 없음)라 뺌. AI 지시 = 목록을 Bash printf 출력(첫 줄 [작업 목록])으로 내고, VM 이 그 도구 출력을 Console 카드로 보임(ORDER_MARK). 시험 12:00~12:02 219/219 PASS 5148
+- 추천 프롬프트 글자색: 어두운 테마에서 #bdbdbd, 투명도 .6(밝은 테마는 종전)
+- JARVIS: 휠 확대·축소와 BOARD 열림(왼쪽 축소)에 핵, 항목, 메뉴 객체 글자 크기를 같이 맞춤(fz = dist × S ÷ 칸 없을 때 S, 0.45~2). Edge 실측 핵 92 → 확대 113, 축소 63, BOARD 41px
+- 규칙 10_RULES_KEEP A-17: VMA·VMU 둘 다 있는 기능은 말하지 않아도 두 창 공통
+- 시험: 새 파일 t_need_user_auto, t_vma_replay_scroll, t_wb_ask_list, t_jv_fontsync. 전체 219/219 파일 PASS 5148(11:56~11:58)
+
 ## (판 번호 없음, VM 저장소 + 설치 폴더) 작업 고르기 TimeLine = 대분류 맨 아래, 전체 목록 시간순, 수행 일자 시간 (2026-12-04 11:30)
 - 사용자 지시: '작업고르기 에 대분류 제일 하단에 TimeLine 을 추가하고, 전체 목록에 대해서 시간순으로 정렬한 목록을 보여주도록 해주세요. 이때 수행했던 일자 시간까지 표기하도록 해주세요.(vma, vmw 공통적용)', 'Timeline 추가할 때 상단과 Timeline 사이에 구분선 하나 추가해주세요.'
 - task-pick.js: 상세마다 at 칸(대표 글 마지막 수행 시각, 한국 시각 YYYY-MM-DD HH:MM, kst()). pick.json 다시 만듦 1707개 중 1707개 at 있음(11:28)

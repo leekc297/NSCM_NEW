@@ -1,0 +1,35 @@
+﻿file,dw_name,line,seq,name,type,dbname,key,update,updatewhereclause,initial,values
+dw_cm_get_dwcolumn.srd,dw_cm_get_dwcolumn,7,1,dw_code,char(30),CM_T_DWCOLUMN_INFO.DW_CODE,,no,yes,,
+dw_cm_get_dwcolumn.srd,dw_cm_get_dwcolumn,8,2,column_code,char(30),CM_T_DWCOLUMN_INFO.COLUMN_CODE,,no,yes,,
+dw_cm_get_dwcolumn.srd,dw_cm_get_dwcolumn,9,3,column_seq,long,CM_T_DWCOLUMN_INFO.COLUMN_SEQ,,no,yes,,
+dw_cm_get_dwcolumn.srd,dw_cm_get_dwcolumn,10,4,visible_flag,char(1),CM_T_DWCOLUMN_INFO.VISIBLE_FLAG,,no,yes,,
+dw_cm_get_dwcolumn.srd,dw_cm_get_dwcolumn,11,5,column_x,real,CM_T_DWCOLUMN_INFO.COLUMN_X,,no,yes,,
+dw_cm_get_dwcolumn.srd,dw_cm_get_dwcolumn,12,6,column_width,real,CM_T_DWCOLUMN_INFO.COLUMN_WIDTH,,no,yes,,
+dw_cm_set_dwcolumn.srd,dw_cm_set_dwcolumn,7,1,user_id,char(20),CM_T_DWCOLUMN_INFO.USER_ID,Y,yes,yes,empty,
+dw_cm_set_dwcolumn.srd,dw_cm_set_dwcolumn,8,2,dw_code,char(30),CM_T_DWCOLUMN_INFO.DW_CODE,Y,yes,yes,empty,
+dw_cm_set_dwcolumn.srd,dw_cm_set_dwcolumn,9,3,column_code,char(30),CM_T_DWCOLUMN_INFO.COLUMN_CODE,Y,yes,yes,empty,
+dw_cm_set_dwcolumn.srd,dw_cm_set_dwcolumn,10,4,column_name,char(50),CM_T_DWCOLUMN_INFO.COLUMN_NAME,,yes,yes,empty,
+dw_cm_set_dwcolumn.srd,dw_cm_set_dwcolumn,11,5,column_seq,long,CM_T_DWCOLUMN_INFO.COLUMN_SEQ,,yes,yes,0,
+dw_cm_set_dwcolumn.srd,dw_cm_set_dwcolumn,12,6,visible_flag,char(1),CM_T_DWCOLUMN_INFO.VISIBLE_FLAG,,yes,yes,empty,
+dw_cm_set_dwcolumn.srd,dw_cm_set_dwcolumn,13,7,column_x,real,CM_T_DWCOLUMN_INFO.COLUMN_X,,yes,yes,0,
+dw_cm_set_dwcolumn.srd,dw_cm_set_dwcolumn,14,8,column_width,real,CM_T_DWCOLUMN_INFO.COLUMN_WIDTH,,yes,yes,0,
+dw_cm_set_dwcolumn.srd,dw_cm_set_dwcolumn,15,9,modify_sw,char(1),modify_sw,,no,yes,empty,
+dw_cm_submenu_sort.srd,dw_cm_submenu_sort,7,1,menu_pos,number,menu_pos,,no,no,,
+dw_cm_submenu_sort.srd,dw_cm_submenu_sort,8,2,menu_y,number,menu_y,,no,no,,
+dw_cm_submenu_sort.srd,dw_cm_submenu_sort,9,3,menu_name,char(50),menu_nam,,no,no,,
+dw_pr_master_270_c1.srd,dw_pr_master_270_c1,7,1,proc_gubun,char(1),name_1,,no,yes,%,전체	%/커팅	1/가공	2/중간공정	3/제조5팀	5/
+dw_pr_master_270_c1.srd,dw_pr_master_270_c1,8,2,work_gubun,char(1),name_2,,no,yes,%,전체	%/작업처	1/협력사	2/
+dw_pr_master_270_c1.srd,dw_pr_master_270_c1,9,3,cust_code,char(20),cust_code,,no,no,empty,
+dw_pr_master_270_c1.srd,dw_pr_master_270_c1,10,4,work_desc,char(30),work_desc,,no,yes,empty,
+dw_pr_master_270_c1.srd,dw_pr_master_270_c1,11,5,bom_level,number,name_3,,no,yes,0,전체	0/1레벨	1/2레벨	2/3레벨	3/4레벨	4/5레벨	5/6레벨	6/7레벨	7/
+dw_pr_master_270_t1.srd,dw_pr_master_270_t1,7,1,proc_gubun,char(1),PR_M_PROC_PLAN_DAY.proc_gubun,Y,yes,yes,2,1:컷팅	1/2:가공	2/3:중간공정	3/5:제조5팀	5/
+dw_pr_master_270_t1.srd,dw_pr_master_270_t1,8,2,work_gubun,char(1),PR_M_PROC_PLAN_DAY.work_gubun,Y,yes,yes,1,1:작업처	1/2:협력사	2/
+dw_pr_master_270_t1.srd,dw_pr_master_270_t1,9,3,cust_code,char(10),PR_M_PROC_PLAN_DAY.cust_code,Y,yes,yes,empty,
+dw_pr_master_270_t1.srd,dw_pr_master_270_t1,10,4,bom_level,long,PR_M_PROC_PLAN_DAY.bom_level,Y,yes,yes,2,
+dw_pr_master_270_t1.srd,dw_pr_master_270_t1,11,5,plan_day,long,PR_M_PROC_PLAN_DAY.plan_day,,yes,yes,1,
+dw_pr_master_270_t1.srd,dw_pr_master_270_t1,12,6,update_user_id,char(20),PR_M_PROC_PLAN_DAY.UPDATE_USER_ID,,yes,yes,,
+dw_pr_master_270_t1.srd,dw_pr_master_270_t1,13,7,update_datetime,datetime,PR_M_PROC_PLAN_DAY.UPDATE_DATETIME,,yes,yes,,
+dw_pr_master_270_t1.srd,dw_pr_master_270_t1,14,8,update_ip,char(20),PR_M_PROC_PLAN_DAY.UPDATE_IP,,yes,yes,,
+dw_pr_master_270_t1.srd,dw_pr_master_270_t1,15,9,update_computer,char(20),PR_M_PROC_PLAN_DAY.UPDATE_COMPUTER,,yes,yes,,
+dw_pr_master_270_t1.srd,dw_pr_master_270_t1,16,10,update_window,char(30),PR_M_PROC_PLAN_DAY.UPDATE_WINDOW,,yes,yes,,
+dw_pr_master_270_t1.srd,dw_pr_master_270_t1,17,11,cust_desc,char(50),CM_M_CUST.cust_desc,,no,yes,,

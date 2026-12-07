@@ -1,0 +1,103 @@
+{
+  "id": "20261205200008_SELF",
+  "at": "2026-12-05T20:00:08+09:00",
+  "ms": 1796468408568,
+  "source": "self",
+  "status": "applied",
+  "sig": "pn 게이트 n 자산 비교에서 pn 변경 파일이 원인인 차이 n건 분류",
+  "title": "P11 게이트 6 자산 비교에서 P11 변경 파일이 원인인 차이 3건 분류",
+  "evidence": "Doc/vm_multi_project/p11/gate6_assets.json verdict.pass=false, name_diff_by_p6 2, hash_diff_by_p6 1. diff 목록에서 'P11 변경 파일' 3건: tools/Harness/rules/vmo_work_areas.csv(19:16:43), tools/Harness/rules/spec_scan_ignore.csv(19:32:34), tools/Harness/prompts/vmo_work_spec.md(19:33:30)",
+  "targets": [
+    "Doc/vm_multi_project/p11/gate6_assets.json",
+    "%TEMP%/p11_gates/p11_gate6.py"
+  ],
+  "before_after": "P11 원인 차이 3건 미분류 → 건마다 의도한 신규 자산(합격)인지 해석기 결함인지 판정을 적음",
+  "verify": "python -u C:/Users/LG/AppData/Local/Temp/p11_gates/p11_gate6.py 실행: 지금 값 verdict.pass=false, P11 원인 이름 차이 2건, 해시 차이 1건(2026-12-05 19:57:52) → 기대는 분류 규칙 반영 뒤 미분류 0건",
+  "rollback": "gate6_assets.json 을 이번 측정본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T20:37:38+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T20:37:44+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5985, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 20:12:36), 정의 정합 통과 · 백업 태그 20261205_self2037"
+    },
+    {
+      "at": "2026-12-05T20:37:48+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05T20:41:01+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5985, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05T20:41:01+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. py_compile COMPILE_OK. 반영 전 2026-12-05 20:38:26 verdict pass=false(P11 원인 이름 차이 2, 해시 차이 1, 19:57:52 값과 같음) → 반영 뒤 20:38:58 pass=true, 미분류 0. vmo_work_areas.csv 해시 차이 = 의도한 자산 수정(20261205162004_SELF 반영 구간 19:13:34~19:17:32, 파일 수정 19:16:43, applied, verified true). spec_scan_ignore.csv 이름 차이 = 의도한 신규 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-05T20-37-49_20261205200008SELF_claude_orch.log",
+      "sec": 89,
+      "costUsd": 0.9448334000000002,
+      "files": [
+        "Doc/vm_multi_project/p11/gate6_assets.json"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205195310_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796470656239,
+  "autoFp": "755c970c01",
+  "applyStartMs": 1796470668103,
+  "aiEndMs": 1796470758807,
+  "verifyJudge": {
+    "at": "2026-12-05T20:39:22+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5985, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261205_self2037",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796470861173,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u C:/Users/LG/AppData/Local/Temp/p11_gates/p11_gate6.py 반영 전 2026-12-05 20:38:26: pass=false, name_diff_by_p6 2, hash_diff_by_p6 1 → 반영 뒤 20:38:58: p11_cause_intended 3, p11_cause_resolver_defect 0, p11_cause_unclassified 0, resolver_vs_disk_mismatch 0, pass=true, exit_code 0"
+      }
+    ],
+    "changed_files": [
+      "%TEMP%/p11_gates/p11_gate6.py",
+      "Doc/vm_multi_project/p11/gate6_assets.json"
+    ],
+    "verify_result": "py_compile COMPILE_OK. 반영 전 2026-12-05 20:38:26 verdict pass=false(P11 원인 이름 차이 2, 해시 차이 1, 19:57:52 값과 같음) → 반영 뒤 20:38:58 pass=true, 미분류 0. vmo_work_areas.csv 해시 차이 = 의도한 자산 수정(20261205162004_SELF 반영 구간 19:13:34~19:17:32, 파일 수정 19:16:43, applied, verified true). spec_scan_ignore.csv 이름 차이 = 의도한 신규 자산(20261205162005_SELF 반영 구간 19:29:11~19:34:04, 수정 19:32:34). vmo_work_spec.md 이름 차이 = 의도한 신규 자산(같은 안, 수정 19:33:30). 해석기 결함 0(3건 모두 해석기 sha256 = 디스크 sha256).",
+    "note": "분류 규칙: 해석기 결함 = 해석기와 디스크 sha256 다름. 의도한 신규 자산/자산 수정 = 그 파일을 changed_files 에 적은 P11 개선안이 applied, verified true 이고 파일 수정 시각이 applyStartMs~aiEndMs(앞뒤 60초) 안. 나머지 = 미분류(불합격). 합격 판정을 'P11 원인 차이 0' 에서 '미분류 0, 해석기 결함 0, 불일치 0' 으로 바꿈. 결과 JSON 에 verdict.p11_cause_intended/resolver_defect/unclassified, p11_cause_judge(규칙, 목록), 차이 행마다 judge, judge_why, judge_evidence 추가. 반영 전 결과 사본 %TEMP%/p11_gates/work/gate6_assets_before_20261205200008.json(되돌림용). 미분류, 해석기 결함 분기는 이번 자료에 해당 행이 없어 실행되지 않음(음성 시험 미실행). open_proposals.md 에 같은 원인, 대상 안 없음(dupOf 없음). followups 없음."
+  },
+  "snap": "prop_20261205200008_SELF"
+}

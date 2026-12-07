@@ -1,0 +1,21 @@
+이름,뜻,쓰는 틀,NSCM 값 출처
+projectId,프로젝트 id(영문 대문자),CLAUDE.md.tpl; vibe/harness.json.tpl; vibe/rules/README.md.tpl,vibe/project.json id
+projectName,프로젝트 이름,CLAUDE.md.tpl; .env.example.tpl,vibe/project.json name
+projectKind,프로젝트 종류(conversion/new-doc/new-ai/maintenance),CLAUDE.md.tpl,vibe/project.json kind
+domains,업무 도메인 목록(쉼표 구분),CLAUDE.md.tpl,vibe/project.json domains
+asisLang,AS-IS 언어와 UI,CLAUDE.md.tpl,vibe/project.json packs.asisLang
+asisDb,AS-IS DB,CLAUDE.md.tpl,vibe/project.json packs.asisDb
+tobeFe,TO-BE FE 팩,CLAUDE.md.tpl; _claude/rules/00-fe-screen.md.tpl,vibe/project.json packs.tobeFe
+tobeBe,TO-BE BE 팩,CLAUDE.md.tpl; _claude/rules/01-be.md.tpl,vibe/project.json packs.tobeBe
+tobeDb,TO-BE DB 팩,CLAUDE.md.tpl; _claude/rules/02-db-sql.md.tpl; .env.example.tpl,vibe/project.json packs.tobeDb
+devMode,개발 방식(db-first/screen-first),CLAUDE.md.tpl,vibe/project.json packs.devMode
+feRoot,FE 폴더(루트 기준 상대 경로),CLAUDE.md.tpl; _claude/rules/00-fe-screen.md.tpl; vibe/harness.json.tpl,vibe/project.json paths.fe
+beRoot,BE 폴더(루트 기준 상대 경로),CLAUDE.md.tpl; _claude/rules/01-be.md.tpl; vibe/harness.json.tpl,vibe/project.json paths.be
+asisSrcRoot,AS-IS 소스 폴더(루트 기준 상대 경로),CLAUDE.md.tpl; vibe/harness.json.tpl,vibe/project.json paths.asisSrc
+docRoot,산출 문서 폴더(루트 기준 상대 경로),CLAUDE.md.tpl; _claude/rules/03-analysis-docs.md.tpl; vibe/harness.json.tpl,vibe/project.json paths.doc
+repoRootFwd,루트 절대 경로(슬래시),_claude/settings.draft.json.tpl,tools/Harness/harness.json feRoot 앞부분
+repoRootJson,루트 절대 경로(JSON 이스케이프한 역슬래시),vibe/harness.json.tpl,tools/Harness/harness.json feRoot 앞부분
+screenIdRule,화면 ID 정규식(원문),CLAUDE.md.tpl; _claude/rules/00-fe-screen.md.tpl,vibe/project.json screenId
+screenIdRuleJson,화면 ID 정규식(JSON 이스케이프),vibe/harness.json.tpl,vibe/project.json screenId
+repairScope,작업 모드(DB_FE/DB_ONLY),CLAUDE.md.tpl; vibe/harness.json.tpl,tools/Harness/harness.json repairScope
+createdDate,생성 일자(YYYY-MM-DD),CLAUDE.md.tpl; vibe/rules/README.md.tpl; _claude/rules/*.tpl,생성 마법사 실행 일자

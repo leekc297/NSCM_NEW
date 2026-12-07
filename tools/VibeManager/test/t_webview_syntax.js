@@ -214,8 +214,10 @@ try {
   const fn = /function hasRunJob\(list,cur\)\{.*\}/.exec(h); const hr = new Function(fn[0] + ';return hasRunJob')();
   chk('jobs R303: 실행 중 판정(running, pausing, paused)', ['running', 'pausing', 'paused'].every(s => hr([{ id: 'a', status: s }], null) && hr([], { id: 'a', status: s })) && !hr([{ id: 'a', status: 'done' }], null) && !hr([], null));
   chk('jobs R303: 보는 작업이 끝났으면 목록의 옛 상태 무시', !hr([{ id: 'a', status: 'running' }], { id: 'a', status: 'done' }) && hr([{ id: 'b', status: 'running' }], { id: 'a', status: 'done' }));
-  { const cls = {}; const b = {}; const src = /function paintRunBar\(\)\{.*?return; \}/.exec(h)[0] + '}'; const go = (JOBS, job) => new Function('document', '$', 'JOBS', 'job', fn[0] + '\n' + src + '\npaintRunBar();')({ querySelector: s => ({ classList: { toggle: (c, on) => { cls[s + c] = on; } } }) }, () => b, JOBS, job);
-    go([], { id: 'a', status: 'running' }); const on = cls['.mainhasRun']; go([], { id: 'a', status: 'done' }); chk('jobs R303: paintRunBar 가 .main 표시 클래스를 켜고 끔', on === true && cls['.mainhasRun'] === false, JSON.stringify(cls)); }
+  { const cls = {}; const b = {}; const sent = []; const src = /function paintRunBar\(\)\{.*?return; \}/.exec(h)[0] + '}'; const go = (JOBS, job) => new Function('document', '$', 'JOBS', 'job', 'sent', 'let BARIDS=null; function jobStat(){ sent.push(BARIDS); }\n' + fn[0] + '\n' + src + '\npaintRunBar();')({ querySelector: s => ({ classList: { toggle: (c, on) => { cls[s + c] = on; } } }) }, () => b, JOBS, job, sent);
+    go([], { id: 'a', status: 'running' }); const on = cls['.mainhasRun']; go([], { id: 'a', status: 'done' }); chk('jobs R303: paintRunBar 가 .main 표시 클래스를 켜고 끔', on === true && cls['.mainhasRun'] === false, JSON.stringify(cls));
+    // 개선안 20261201212329_SELF: 줄을 숨기면 barIds 빈 배열로 작업 보고를 다시 보냄
+    chk('jobs U34: 줄 숨김 = barIds [] 재송출', sent.length === 2 && sent.every(x => Array.isArray(x) && x.length === 0), JSON.stringify(sent)); }
 } catch (e) { chk('jobs R2 검사', false, e.message); }
 // 2026-12-01 개선안 20261130131851_SELF(사용자 지시 R303): 프롬프트 대기열(#pq)은 높이 제한과 안쪽 스크롤, 머리 줄 고정, 다시 그려도 스크롤 위치 유지
 try {

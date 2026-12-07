@@ -36,6 +36,34 @@ env('VD0005', Date.now(), 0, 0, 0); docs('VD0005', 2); v = V(root, item, 'VD0005
 chk('남은 건 0 = CheckList 열기, ok', v.ok === true && v.next === 'CheckList v2 열기', JSON.stringify(v));
 const old = path.join(root, 'Doc/UI_CHECKLIST/VD0006_A_ActionItemList_v1.xlsx'); env('VD0006', Date.now(), 1, 0, 0); docs('VD0006', 1); fs.utimesSync(old, new Date(t0 - 9e6), new Date(t0 - 9e6)); v = V(root, item, 'VD0006', t0);
 chk('이번에 만들지 않은 문서는 열기 대상 아님', v.file === '' && v.next === '실행 기록에서 단계 결과 확인', JSON.stringify(v));
+// 1-2) 진입 실패 봉투(개선안 20261202141409_VISION_2): open_check.json 의 at 이 이번 체인 뒤이고 ok false = 판정 줄 사유, 다음 = 진입 확인 결과
+const OC = (id, ms, o) => W(`Doc/verify/${id}/open_check.json`, Object.assign({ ok: false, at: new Date(ms).toISOString(), url: 'http://127.0.0.1:5173/view/' + id, authorized: true, notFound: true, beDown: false, feError: '', user: 'u1' }, o || {}));
+OC('VD0007', Date.now()); v = V(root, item, 'VD0007', t0);
+chk('진입 실패 봉투 = 판정 줄 사유(run_verify.py 와 같은 문구)', v.text === `화면 진입 실패: 화면 없음(Not Found 표시 · 권한은 있음 · 사용자 u1 · http://127.0.0.1:5173/view/VD0007) · 메뉴 ROUTE_PATH 와 FE 화면 폴더 index.ts, FE 개발 서버 반영 확인` && v.ok === false, v.text);
+chk('진입 실패 봉투 = 다음 진입 확인 결과 열기', v.next === '진입 확인 결과 열기' && v.file === 'Doc/verify/VD0007/open_check.json', JSON.stringify(v));
+OC('VD0007', Date.now(), { route: { state: '폴더 없음', routePath: 'a/b', mnuUrl: '', menuCsvAt: '12-04 10:00' }, viteMissing: { missing: ['scp/x'], disk: 146, server: 145 } });
+chk('진입 실패: 폴더 없음 사유와 Vite 꼬리', /· 폴더 없음\(ROUTE_PATH a\/b, MNU_URL 빈 값, nscm-fe\/features\/\*\/src\/pages 에 index\.ts 없음, menu\.csv 스냅샷 12-04 10:00\) · FE 개발 서버 화면 목록에 없음 scp\/x \(디스크 146, 서버 145\) → Vite 재시작 필요/.test(V(root, item, 'VD0007', t0).text));
+OC('VD0007', Date.now(), { feError: 'Failed to resolve import x' }); chk('진입 실패: FE 변환 오류 우선', V(root, item, 'VD0007', t0).text === '화면 진입 실패: FE 변환 오류 Failed to resolve import x');
+OC('VD0007', Date.now(), { authorized: false, notFound: false }); chk('진입 실패: 권한 없음 = 권한 문구', /^화면 진입 실패: 권한 안내 또는 Home 으로 돌아감\(사용자 u1 · /.test(V(root, item, 'VD0007', t0).text));
+OC('VD0008', t0 - 3600000); v = V(root, item, 'VD0008', t0);
+chk('지난 open_check 무시 = 결과 없음', v.text === '이번 실행 판정 결과 없음' && v.file === '' && !v.openFail, JSON.stringify(v));
+OC('VD0009', Date.now(), { ok: true }); chk('열린 open_check = 결과 없음', V(root, item, 'VD0009', t0).text === '이번 실행 판정 결과 없음');
+OC('VD0001', Date.now()); chk('이번 건수가 있으면 open_check 보지 않음', /^판정 FAIL 55/.test(V(root, item, 'VD0001', t0).text)); fs.unlinkSync(path.join(root, 'Doc/verify/VD0001/open_check.json'));
+// 1-3) 개선안 20261202043221_VISION_2: 봉투 뒤 해소 원장 변경 + 문서 갱신 없음 = 해소 원장 값, 다음 = 실패 단계 확인 · 문서 갱신 성공 = 종전 · screen_sync error = 판정 줄 꼬리, ok false
+const WL = (id, ms, o) => W(`Doc/verify/${id}/unverified_worklist.json`, Object.assign({ at: loc(ms), open: 3, closed: 148, total: 158, continue: 0 }, o || {}));
+env('VD0010', t0 + 10000, 5, 2, 158); docs('VD0010', 1); WL('VD0010', t0 + 40000);
+v = V(root, item, 'VD0010', t0, { docOk: false, failStep: "8단계 '퇴행 확인'" });
+chk('봉투 뒤 원장 변경 + 문서 갱신 없음 = 해소 원장 값, 봉투 건수 없음', v.text === '보완 뒤 문서 갱신 전, 해소 원장 열린 행 3(닫힘 148/전체 158)' && v.counts === null && v.ok === false && !!v.stale, JSON.stringify(v));
+chk('문서 갱신 전 다음 = 실패 단계 확인, 1판 문서 열기 아님', v.next === "8단계 '퇴행 확인' 실패 원인 확인" && v.file === '', JSON.stringify(v));
+chk('문서 갱신 전 실패 단계 없음 = 실행 기록 확인', V(root, item, 'VD0010', t0).next === '실행 기록에서 단계 결과 확인');
+v = V(root, item, 'VD0010', t0, { docOk: true });
+chk('문서 갱신 성공 = 봉투 건수와 문서 열기', /^판정 FAIL 5, 판정필요 2, 미검증 158 \(결과 봉투 \d\d:\d\d\)$/.test(v.text) && v.next === 'ActionItemList v1 열기' && !v.stale, JSON.stringify(v));
+WL('VD0010', t0 + 5000); chk('원장이 봉투보다 앞 = 종전 건수', /^판정 FAIL 5/.test(V(root, item, 'VD0010', t0).text));
+const SS = (id, ms, st) => W(`Doc/verify/${id}/screen_sync.json`, { menu_id: id, at: loc(ms), state: st, step: 'dry-run', rc: 2 });
+env('VD0011', Date.now(), 0, 0, 0); docs('VD0011', 2); SS('VD0011', t0 + 2000, 'error'); v = V(root, item, 'VD0011', t0);
+chk('screen_sync error = 판정 줄 끝 꼬리, ok false', /^판정 FAIL 0, 판정필요 0, 미검증 0 \(결과 봉투 \d\d:\d\d\), 화면 소스 받기 실패, 로컬 소스로 측정$/.test(v.text) && v.ok === false, JSON.stringify(v));
+SS('VD0011', t0 - 3600000, 'error'); chk('지난 실행 screen_sync error = 꼬리 없음, ok', V(root, item, 'VD0011', t0).ok === true);
+SS('VD0011', t0 + 2000, 'ok'); chk('screen_sync ok = 꼬리 없음', !/소스 받기/.test(V(root, item, 'VD0011', t0).text));
 // 2) E2E
 const E = o => { W('Doc/verify/VD0001/e2e_suite.json', o); return V(root, item, 'VD0001', t0); }; const at = loc(t0 + 5000);
 v = E({ crud: { at, ran: true, rc: 1 }, auth: { at, ran: false, rc: 6, reason: '실행 실패 rc=6' }, authcrud: { at, ran: true, rc: 0 } });
@@ -64,10 +92,14 @@ chk('카드 그리기: 상태 줄 바로 아래, 산출물 위', html.indexOf("+
 W('tools/Harness/harness.json', { repairScope: 'DB_FE', llmReview: false });
 const mJs = W('tools/t/m.js', "const fs=require('fs');const id=process.argv[2];fs.mkdirSync('Doc/verify/'+id,{recursive:true});fs.mkdirSync('Doc/UI_CHECKLIST',{recursive:true});fs.mkdirSync('Doc/UI_TEST(SCP&SSP)',{recursive:true});fs.writeFileSync('Doc/verify/'+id+'/run_verify.result.json',JSON.stringify({ts:new Date().toISOString(),summary:{FAIL:55,'판정필요':42,'미검증':4}}));for(const k of ['CheckList','ActionItemList'])fs.writeFileSync('Doc/UI_CHECKLIST/'+id+'_A B_'+k+'_v15.xlsx','x');fs.writeFileSync('Doc/UI_TEST(SCP&SSP)/t_'+id+'(1).xlsx','x');");
 const badJs = W('tools/t/bad.js', "console.log('[FAIL] 원인');process.exit(1);"); const okJs = W('tools/t/ok.js', "console.log('ok');");
+const openJs = W('tools/t/open.js', "const fs=require('fs');const id=process.argv[2];fs.mkdirSync('Doc/verify/'+id,{recursive:true});fs.writeFileSync('Doc/verify/'+id+'/open_check.json',JSON.stringify({ok:false,at:new Date().toISOString(),url:'u',authorized:true,notFound:true,beDown:false,feError:'',user:'u1'}));console.log('[ERROR] [진입 실패] '+id);process.exit(1);");
+const wlJs = W('tools/t/wl.js', "const fs=require('fs');const id=process.argv[2];const d='Doc/verify/'+id;fs.mkdirSync(d,{recursive:true});fs.mkdirSync('Doc/UI_CHECKLIST',{recursive:true});fs.writeFileSync(d+'/run_verify.result.json',JSON.stringify({ts:new Date().toISOString(),summary:{FAIL:5,'판정필요':2,'미검증':158}}));fs.writeFileSync('Doc/UI_CHECKLIST/'+id+'_A_ActionItemList_v1.xlsx','x');const t=new Date(Date.now()+5000),p=n=>String(n).padStart(2,'0');fs.writeFileSync(d+'/unverified_worklist.json',JSON.stringify({at:t.getFullYear()+'-'+p(t.getMonth()+1)+'-'+p(t.getDate())+' '+p(t.getHours())+':'+p(t.getMinutes())+':'+p(t.getSeconds()),open:3,closed:148,total:158,continue:0}));");
 const T = (id, script, args) => ({ id, title: id, kind: 'node', script, args: args || [], cwd: root });
-const tasks = { 'T.m': T('T.m', mJs, ['${input:ids}']), 'T.bad': T('T.bad', badJs), 'T.ok': T('T.ok', okJs) };
-const mk = (label, chainId, task) => ({ label, kind: 'chain', chainId, batch: true, outputs: chainId === 'checklist' ? OUT : undefined, steps: [{ task, title: '1. 측정', args: task === 'T.m' ? ['${input:ids}'] : undefined }] });
-const chains = [mk('CL 정상', 'checklist', 'T.m'), mk('CL 실패', 'checklist', 'T.bad'), mk('다른 업무', 'other', 'T.ok')];
+const tasks = { 'T.m': T('T.m', mJs, ['${input:ids}']), 'T.bad': T('T.bad', badJs), 'T.ok': T('T.ok', okJs), 'T.open': T('T.open', openJs, ['${input:ids}']), 'T.wl': T('T.wl', wlJs, ['${input:ids}']) };
+const mk = (label, chainId, task) => ({ label, kind: 'chain', chainId, batch: true, outputs: chainId === 'checklist' ? OUT : undefined, steps: [{ task, title: '1. 측정', args: /^T\.(m|open)$/.test(task) ? ['${input:ids}'] : undefined }] });
+const wlF = '${root}/Doc/verify/${id}/unverified_worklist.json'; // 개선안 20261202043221_VISION_2: 해소 원장 반복 + 문서 갱신 실패
+const loopItem = { label: 'CL 반복', kind: 'chain', chainId: 'checklist', batch: true, outputs: OUT, steps: [{ task: 'T.wl', title: '1. CheckList 측정', args: ['${input:ids}'] }, { task: 'T.ok', title: '6. 해소 원장 점검', loop: 'fix' }, { task: 'T.bad', title: '9. 문서 갱신' }], loops: { fix: { first: { file: wlF, key: 'open', gt: 0 }, while: { file: wlF, key: 'continue', gt: 0 }, max: 3 } } };
+const chains = [mk('CL 정상', 'checklist', 'T.m'), mk('CL 실패', 'checklist', 'T.bad'), mk('다른 업무', 'other', 'T.ok'), mk('CL 진입 실패', 'checklist', 'T.open'), loopItem];
 W('.vibe/quick.json', { groups: [{ title: 'g', items: chains }] });
 const p = { root, vibeDir, extDir: dir, genDir: path.join(root, 'Doc', 'gen'), outDir: path.join(root, 'Doc', 'asisfacts'), tobeDir: path.join(root, 'nscm-fe'), promptsDir: path.join(root, 'prompts'), node: 'node', python: 'python', powershell: 'powershell', claude: 'claude', claudeModel: '', permissionMode: 'bypassPermissions', language: 'ko' };
 const api = { ctx: { workspaceState: { get: () => undefined, update: () => { } }, extensionPath: dir }, paths: () => p, loadSteps: () => ({}), findTask: id => tasks[id] || null,
@@ -88,6 +120,14 @@ const run = async (label, id) => { const j = jr.create({ itemLabel: label, scree
   chk('SUMMARY.md 다음 링크 파일 있음', !!sm && fs.existsSync(path.join(vibeDir, 'jobs', r.j, decodeURI(sm[1]))), sl);
   r = await run('CL 실패', 'VDR0002');
   chk('실패 체인: 결과 없음, 실패 단계 다음 할 일 유지', r.s.status === 'fail' && r.s.verdict.text === '이번 실행 판정 결과 없음' && r.md[2] === '이번 실행 판정 결과 없음' && r.md.some(l => /^다음 할 일: 1단계/.test(l)), r.md.join(' / '));
+  r = await run('CL 진입 실패', 'VDR0004'); const ol = r.md.find(l => l.startsWith('다음: ')) || '';
+  chk('진입 실패 체인 FULLRUN: 판정 줄 사유, 다음 링크 1줄', r.s.status === 'fail' && /^화면 진입 실패: 화면 없음\(Not Found 표시/.test(r.md[2]) && r.md[4] === ol && /^다음: \[진입 확인 결과 열기\]\(([^)]+)\)$/.test(ol), r.md.join(' / '));
+  const om = /\]\(([^)]+)\)/.exec(ol); chk('진입 실패 링크 파일 있음', !!om && fs.existsSync(path.join(root, 'Doc', 'gen', 'VDR0004', decodeURI(om[1]))), ol);
+  chk('진입 실패 체인: 아래쪽 다음 할 일 줄 없음(다음 행동 1줄)', !r.md.some(l => /^다음 할 일/.test(l)) && r.md.filter(l => /^다음/.test(l)).length === 1, r.md.join(' / '));
+  r = await run('CL 반복', 'VDR0005'); const u5 = r.s.unv || {};
+  chk('반복 판단 줄 해소 원장 건수 → 카드 기록(열린 행, 닫힘, 전체)', u5.wl === true && u5.open === 3 && u5.closed === 148 && u5.all === 158 && u5.round === 1 && u5.go === true, JSON.stringify(r.s.unv));
+  chk('문서 갱신 실패 체인: 판정 줄 = 해소 원장 값', r.s.status === 'fail' && r.s.verdict && r.s.verdict.text === '보완 뒤 문서 갱신 전, 해소 원장 열린 행 3(닫힘 148/전체 158)' && r.md[2] === r.s.verdict.text, JSON.stringify(r.s.verdict) + ' / ' + r.md.slice(0, 6).join(' / '));
+  chk('문서 갱신 실패 체인: 다음 = 실패 단계 확인 1줄, 1판 문서 링크 없음', /^\d+단계 '9\. 문서 갱신' 실패 원인 확인$/.test(r.s.verdict.next) && r.s.verdict.file === '' && r.md[4] === `다음: ${r.s.verdict.next}` && r.md.filter(l => /^다음/.test(l)).length === 1, r.md.join(' / '));
   r = await run('다른 업무', 'VDR0003');
   chk('CheckList 아닌 업무: 판정 줄 없음, 종전 문구', r.s.status === 'done' && !r.s.verdict && !r.sum.some(l => /판정/.test(l)) && r.md.some(l => /Status 탭의 단계/.test(l)) && !r.md.some(l => /판정/.test(l)), r.md.join(' / '));
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

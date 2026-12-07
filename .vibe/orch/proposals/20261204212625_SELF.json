@@ -1,0 +1,36 @@
+{
+  "id": "20261204212625_SELF",
+  "at": "2026-12-04T21:26:25+09:00",
+  "ms": 1796387185987,
+  "source": "self",
+  "status": "pending",
+  "sig": "생성 계획 vm project create.plan 이 tobe 입력을 직접 받게 함",
+  "title": "생성 계획(vm-project-create.plan)이 tobe 입력을 직접 받게 함",
+  "evidence": "vm-project-create.js 31~68줄 project.json 내용에 tobe 키 없음. 지금은 vm-wizard-panel.js writeTobe 가 이번에 새로 쓴 project.json 만 다시 읽어 tobe 를 넣음",
+  "targets": [
+    "tools/VibeManager/vm-project-create.js",
+    "tools/VibeManager/vm-wizard-panel.js",
+    "tools/VibeManager/test/t_project_create.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "before_after": "panel 이 생성 뒤 project.json 고침 → plan 입력 tobe 로 처음부터 넣음, 8번 계획 차이에도 tobe 표시",
+  "verify": "node tools/VibeManager/test/t_project_create.js tools/VibeManager 와 t_wizard_panel.js. 반영 전 미측정",
+  "rollback": "추가 부분 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204194550_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_project_create.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

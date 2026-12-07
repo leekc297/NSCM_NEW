@@ -1,0 +1,42 @@
+{
+  "id": "20261205143003_INC",
+  "at": "2026-12-05T14:30:03+09:00",
+  "ms": 1796448603618,
+  "source": "incident",
+  "status": "pending",
+  "sig": "재발 서명의 사건이 다시 난 개선안은 batch job 마무리 뒤로 미루지 않고 반영 줄 맨 앞에 세움",
+  "title": "재발 서명의 사건이 다시 난 개선안은 BATCH JOB 마무리 뒤로 미루지 않고 반영 줄 맨 앞에 세움",
+  "evidence": "orch-batch.js:34 urgent = selfKey S1/S2/S4 또는 approvedWait. orch-batch.js:451 urgent 가 아닌 대기 안을 deferred 로 넣고 waitNote 'BATCH JOB <id> 마무리 뒤 일괄 진행'. 20261204192319_INC recurSig.rules ['R12|S13|U3|stuckProp'], batchWait B20261202_110738xxxxxx, 등록 2026-12-04 19:23. 같은 서명 사건 20261205_112542_R12_ALL, 20261205_134058_R12_ALL_2 는 등록 뒤 발생. 사건 20261205_134058_R12_ALL_2 detail '줄 맨 앞 20261204230944_SELF ... 앞 차례 대기: 20261204230943_SELF(다시 세운 20261205132805_SELF)', 20261205132805_SELF waitNote '창 다시 로드 대기'",
+  "targets": [
+    "tools/VibeManager/orch-batch.js",
+    "tools/VibeManager/test/t_orch_batch.js"
+  ],
+  "before_after": "전: 재발 방지 안도 BATCH JOB 실행 단계에서는 추가 항목으로 마무리 뒤로 미뤄짐. 실행 단계가 877분째라 경보와 사건이 되풀이됨. 후: urgent(p) 에 조건을 더함. p.recurSig.rules 의 서명으로 p.ms 뒤에 생긴 사건이 1건 이상이면(사건 저장소 .vibe/orch/incidents 의 sig 와 ms 비교) urgent 로 봄. urgent 안은 기존 경로(orch-batch.js:531-533)대로 반영 줄 맨 앞에 서고 deferred 에 넣지 않음. 이미 deferred 인 안은 다음 tick 에서 release 함. 사건 판정 함수는 tick 1회에 1번만 읽음",
+  "verify": "node tools/VibeManager/test/t_orch_batch.js 에 실제 사건 줄 재현 시험 추가: (1) 20261204192319_INC(recurSig R12|S13|U3|stuckProp, ms 1796379799091) + 사건 20261205_112542_R12_ALL, 20261205_134058_R12_ALL_2 → urgent true, deferred 에 없음, pick 결과 첫 항목. (2) 같은 안에 p.ms 뒤 사건 0건 → 종전대로 deferred. (3) recurSig 없는 안 → 종전과 같음. 이어서 node tools/VibeManager/test/run_all.js 와 구문 검사. 지금 잰 값: 20261204192319_INC 대기 1,146분, waitNote '마무리 뒤 일괄 진행'(2026-12-05 14:29). 기대값: 반영 뒤 첫 tick 에서 20261204192319_INC 가 반영 줄 맨 앞에 섬. 그 안이 반영되고 효력이 시작된 뒤 S13|U3|stuckProp 의 앞 차례 대기, 창 다시 로드 대기 패턴 사건 0건(관찰 24시간, 반영 전 미측정)",
+  "rollback": "tools/VibeManager/orch-batch.js, test/t_orch_batch.js 를 반영 전 사본으로 되돌리고 VS Code 창 다시 로드",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 서명 R12|S13|U3|stuckProp 사건 23건(11-20~12-05), 자동 조치 5회 뒤 재발. 재발 방지 안 20261204192319_INC 를 올린 뒤에도 2건 재발(12-05 11:25, 13:40)했고, 그 안은 미뤄진 채 1,146분째 대기",
+  "incident": "20261205_134058_R12_ALL_2",
+  "screen": "",
+  "history": [],
+  "recurSig": {
+    "rules": [
+      "R12|S13|U3|stuckProp"
+    ],
+    "funcs": [
+      {
+        "file": "orch-batch.js",
+        "fn": "urgent"
+      }
+    ],
+    "events": [],
+    "unparsed": [
+      "개선안 recurSig 서명의 사건이 p.ms 뒤 발생했는데 waitNote 'BATCH JOB * 마무리 뒤 일괄 진행'으로 남음"
+    ]
+  },
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

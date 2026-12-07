@@ -47,6 +47,13 @@ except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.ab
 _ROOT0 = ROOT  # 자기 시험이 ROOT 를 임시 폴더로 바꿨는지 가리는 값(_harness_path)
 def _harness_path(): return _vc_hfile() if ROOT == _ROOT0 else os.path.join(ROOT, 'tools', 'Harness', 'harness.json')  # harness.json = vibe_ctx harness_file()(개선안 20261202234725_SELF)
 P = lambda *a: os.path.join(ROOT, *a)
+# 기대값 원천(개선안 20261205161955_SELF): AS-IS 단계(2) 대상 아님(신규 프로젝트)이면 근거 칸 이름 'AS-IS 근거' → '요구 원장 근거',
+#   요청 칸 'asis 와 동일하게 수정' → '요구 원장과 같게 수정'. 전환 프로젝트(NSCM)는 종전 문구 그대로
+try:
+    from vibe_ctx import resolve as _vc_resolve, stage_applies as _vc_stage
+    _ST2 = _vc_stage(_vc_resolve(), 2)
+    ASIS_NA = '' if _ST2.get('applies', True) else '대상 아님(%s)' % (_ST2.get('reason') or '신규 프로젝트, 플랜 3.8.2')
+except Exception: ASIS_NA = ''
 
 
 
@@ -196,7 +203,7 @@ def test_text(r):
     if desc:
         lines.append(desc)
     if r.get('AS-IS 근거') and 'O1' in (r.get('정답') or ''):  # O2·O3 행의 근거 칸은 규칙 정의라 AS-IS 근거로 적지 않는다
-        lines.append(f"- AS-IS 근거 : {r['AS-IS 근거']}")
+        lines.append(f"- {'요구 원장 근거' if ASIS_NA else 'AS-IS 근거'} : {r['AS-IS 근거']}")
     return _plain('\n'.join(lines))
 
 
@@ -228,7 +235,7 @@ def request_text(r):
     if not o:  # 권한 시험(eg-auth) 행은 정답 칸이 비고 오라클 칸만 있음
         o = {'ASIS': 'O1', 'RULE': 'O2'}.get((r.get('오라클') or '').strip().upper(), '')
     if o == 'O1':
-        return 'asis 와 동일하게 수정'
+        return '요구 원장과 같게 수정' if ASIS_NA else 'asis 와 동일하게 수정'
     if o == 'O2':
         cr = CR_RX.search((r.get('AS-IS 근거') or '') + ' ' + (r.get('기대 원천') or ''))
         if cr:

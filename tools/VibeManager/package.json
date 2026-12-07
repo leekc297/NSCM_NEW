@@ -2,7 +2,7 @@
   "name": "vibe-manager",
   "displayName": "Vibe_Manager",
   "description": "프로젝트 전환(AS-IS → TO-BE) 6단계 작업을 VS Code 에서 실행·판정하는 관리 패널 — 프로그램 ID 하나로 단계별 작업, 룰·Hook·하네스 관리, 환경설정, 실행 이력",
-  "version": "2.0.1",
+  "version": "3.0.0",
   "publisher": "marisoft",
   "license": "UNLICENSED",
   "private": true,
@@ -16,8 +16,7 @@
     "Vibe_Manager",
     "Claude Code",
     "migration",
-    "AsisFacts",
-    "LGES"
+    "AsisFacts"
   ],
   "main": "./extension.js",
   "activationEvents": [
@@ -33,7 +32,7 @@
       "activitybar": [
         {
           "id": "vibeManager",
-          "title": "Vibe Manager 2.0.1",
+          "title": "Vibe Manager 3.0.0",
           "icon": "media/vibe.svg"
         }
       ]
@@ -42,7 +41,7 @@
       "vibeManager": [
         {
           "id": "vibeManager.menu",
-          "name": "Vibe Manager 2.0.1",
+          "name": "Vibe Manager 3.0.0",
           "icon": "media/vibe.svg",
           "contextualTitle": "Vibe Manager",
           "type": "webview",
@@ -50,7 +49,7 @@
         },
         {
           "id": "vibeManager.menuTree",
-          "name": "Vibe Manager 2.0.1",
+          "name": "Vibe Manager 3.0.0",
           "icon": "media/vibe.svg",
           "contextualTitle": "Vibe Manager",
           "when": "config.vibeManager.menuStyle == 'tree'"
@@ -91,6 +90,12 @@
         "title": "VM 프로젝트 선택",
         "category": "Vibe_Manager",
         "icon": "$(folder)"
+      },
+      {
+        "command": "vibeManager.newProject",
+        "title": "VM 새 프로젝트 만들기",
+        "category": "Vibe_Manager",
+        "icon": "$(new-folder)"
       },
       {
         "command": "vibeManager.openOrchestra",

@@ -1,0 +1,29 @@
+{
+  "id": "20261205170850_SELF",
+  "at": "2026-12-05T17:08:50+09:00",
+  "ms": 1796458130550,
+  "source": "self",
+  "status": "pending",
+  "sig": "pn 시험 표본 미해결 기대값 원장",
+  "title": "P11 시험 표본 미해결 기대값 원장",
+  "evidence": "sample_src 는 승인 범위가 Excel 1권과 Markdown 3개라서 미해결 2줄 위치를 적은 기대값 파일이 없음",
+  "targets": [
+    "Doc/vm_multi_project/p11/sample_expect.csv (신규, sample_src 밖)"
+  ],
+  "before_after": "없음 → 화면ID, 파일, 위치(비고 n행), 문장, 기대 row_status=미해결 2행",
+  "verify": "요구 원장 생성기를 sample_src 에 돌린 뒤 미해결 행 수 = 2. 반영 전 미측정(생성기 없음)",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205161941_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

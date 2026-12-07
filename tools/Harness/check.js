@@ -14,6 +14,14 @@ const VARIANT = require('./lib/variant');  // 2026-11-09 T172: variant 'only' �
 const a = process.argv.slice(2); const opt = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
 const cfg = JSON.parse(fs.readFileSync(opt('--config', HARNESS_JSON), 'utf8').replace(/^﻿/, ''));
 const R = cfg.rulesDir || path.join(__dirname, 'rules');
+// 2026-12-05 VMO 20261205162010_SELF: 맥락 해석기(vibe-ctx resolve) 값. 기대값 원천 = 신규(greenfield, generative) 면 project.expectDir, 그 밖 = 종전 cfg.asisOutDir
+//   금지 목록 = forbidden.csv + project.tobeRules(TO-BE RULE 등록부) detect_rules 'forbid.*' 중 forbidden.csv 에 같은 패턴이 없는 것. 해석 실패 = 종전 값
+const VCX = (() => { try { return require(path.join(__dirname, '..', 'VibeManager', 'vibe-ctx')); } catch (_) { return null; } })();
+const PCTX = (() => { try { const r = VCX && VCX.resolve({ cwd: process.cwd() }); return r && r.project ? r.project : null; } catch (_) { return null; } })();
+if (PCTX && VCX && (VCX.NEW_KINDS || []).includes(PCTX.kind) && PCTX.expectDir) cfg.asisOutDir = PCTX.expectDir; else if (!cfg.asisOutDir && PCTX && PCTX.expectDir) cfg.asisOutDir = PCTX.expectDir;
+// TO-BE RULE 금지 id(vm-tobe-propose.js layout().forbid) → tsx 검사 패턴. be.*, db.* 는 tsx 대상 아님, fe.featureCross 는 feature 이름이 프로젝트마다 달라 패턴 없음
+const TOBE_FORBID_RE = { 'fe.import': "from\\s+'(\\.\\./){3,}", 'fe.any': ':\\s*any\\b|as\\s+any\\b|<any>', 'fe.inlineStyle': 'style=\\{\\{' };
+const tobeForbidRows = (() => { const f = PCTX && PCTX.tobeRules; if (!f || !fs.existsSync(f)) return []; try { return readCsv(f).filter(r => /(^|;)\s*forbid\./.test(r.detect_rules || '')); } catch (_) { return []; } })();
 const FINAL = a.includes('--final');
 let pageDir = opt('--page');
 if (!pageDir && opt('--file')) { let d = path.dirname(path.resolve(opt('--file'))); while (d && !/[\\/]pages$/.test(path.dirname(d)) && d !== path.dirname(d)) d = path.dirname(d); pageDir = /[\\/]pages$/.test(path.dirname(d)) ? d : null; }
@@ -31,7 +39,9 @@ if (!ID) F('BLOCK', 'S00', 'MENU_ID 상수 없음 — {page}.constants.ts 에 `e
 
 // 1) 금지 패턴 (주석 제외 — 주석 속 코드로 오탐하지 않음)
 const stripComments = t => t.replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, ' ')).replace(/(^|[^:])\/\/.*$/gm, (m, p) => p + ' '.repeat(m.length - p.length));
-for (const r of readCsv(path.join(R, 'forbidden.csv'))) {
+const forbidList = readCsv(path.join(R, 'forbidden.csv'));
+for (const t of tobeForbidRows) { const id = (t.detect_rules.match(/forbid\.([\w.]+)/) || [])[1]; const pat = TOBE_FORBID_RE[id]; if (pat && !forbidList.some(r => r.scope === 'tsx' && r.pattern === pat)) forbidList.push({ id: t.rule_id, pattern: pat, scope: 'tsx', level: 'BLOCK', message: `${t.title} (TO-BE RULE ${t.rule_id})` }); }
+for (const r of forbidList) {
   if (r.scope !== 'tsx') continue;
   const re = new RegExp(r.pattern, 'g');
   for (const [f, t] of Object.entries(src)) { const code = stripComments(t); let m; re.lastIndex = 0; while ((m = re.exec(code))) F(r.level, r.id, r.message, `${rel(f)}:${code.slice(0, m.index).split('\n').length}`); }

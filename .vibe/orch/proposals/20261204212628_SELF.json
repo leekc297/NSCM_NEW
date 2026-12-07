@@ -1,0 +1,33 @@
+{
+  "id": "20261204212628_SELF",
+  "at": "2026-12-04T21:26:28+09:00",
+  "ms": 1796387188414,
+  "source": "self",
+  "status": "pending",
+  "sig": "원천 n 같은 pc 다른 프로젝트 설정 를 마법사 제안에 넘김",
+  "title": "원천 2(같은 PC 다른 프로젝트 설정)를 마법사 제안에 넘김",
+  "evidence": "propose(opts.projects) 지원, panel 은 projects 를 넘기지 않음(플랜 3.11.3 원천 2)",
+  "targets": [
+    "tools/VibeManager/vm-wizard-panel.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "before_after": "팩 조합과 변형만 → projects.json 프로젝트 설정 후보 포함",
+  "verify": "t_wizard_panel.js 에 projects 후보 시험 추가. 반영 전 미측정",
+  "rollback": "추가 부분 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204194550_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

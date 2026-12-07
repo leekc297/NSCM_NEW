@@ -1,0 +1,139 @@
+{
+  "id": "20261205000549_SELF",
+  "at": "2026-12-05T00:05:49+09:00",
+  "ms": 1796396749182,
+  "source": "self",
+  "status": "pending",
+  "sig": "구현 a 참조 테이블 추출 nolock 힌트와 n단 이름",
+  "title": "구현 A 참조 테이블 추출: (NOLOCK) 힌트와 3단 이름",
+  "evidence": "C10d 이름 128건(f_pr_get_part_info.srf:20 'FROM PR_M_PROC_GAGONG (NOLOCK)' 을 A 가 표 반환 함수로 보고 뺌, sql.js:98~101), C10c 이름 20건(DRAWING.DBO.PR_M_ITEM_DOC 를 A 가 PR_M_ITEM_DOC 로 줄임)",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/parser/sql.js"
+  ],
+  "before_after": "이름 뒤 ( 면 함수로 봄 → ( 안이 nolock 등 표 힌트면 표로 셈. DB 이름 붙은 이름은 DB.이름 유지(같은 이름의 다른 DB 표 구분)",
+  "verify": "crosscheck_pb.py table_name_causes C10d, C10c : 지금 128, 20 → 0",
+  "rollback": "git 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T15:29:51+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T15:31:31+09:00",
+      "by": "VMO",
+      "what": "반영 시작 전에 VMO 가 다시 시작됨(창 다시 로드). 다시 대기"
+    },
+    {
+      "at": "2026-12-05T15:32:43+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T15:34:58+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 89개 파일 통과, 시험 238/238개 파일 통과(PASS 5892, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과 · 백업 태그 20261205_self1532"
+    },
+    {
+      "at": "2026-12-05T15:35:02+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05T15:38:39+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05T15:38:39+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 15:36:26 반영 전 crosscheck table_name_causes {'C10a': 354, 'C10d': 128, 'C10f': 74, 'C10e': 38, 'C51': 32, 'C10b': 32, 'C10c': 20}, 차이 1977행 → 2026-12-05 15:38:04 반영 뒤 {'C10a': 354, 'C10f': 74, 'C10e': 38, 'C51': 32, 'C10b': 32}, 차이 1915행, 원인 미분류 0행. node --check sql.js 오류 없음. node sql.js - · 변경 8개 파일 · 대상 목록 밖 변경 4개: Doc/verify/_PROMPT_CATALOG/llm_usage.csv, Doc/verify/_llm_usage.csv, tools/Harness/gate_baseline.tsv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-05T15-35-04_20261205000549SELF_claude_orch.log",
+      "sec": 211,
+      "costUsd": 1.2019951999999996,
+      "files": [
+        "Doc/verify/_PROMPT_CATALOG/llm_usage.csv",
+        "Doc/verify/_llm_usage.csv",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/packs/contract_v1.json",
+        "tools/packs/selftest_all.js",
+        "tools/packs/asis-lang/powerbuilder/parser/sql.js",
+        "tools/packs/asis-lang/powerbuilder/parser_py/pb_parse.py"
+      ]
+    },
+    {
+      "at": "2026-12-05T15:48:38+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 26 · FAIL 1 · FAIL R1 팩 13/13(NSCM 7, 새 팩 6) · 기대 NSCM 7팩 · 종료 코드 0(기대 1) / SOME FAIL · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 1건씩 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230924_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "auto": true,
+  "gated": true,
+  "autoTried": false,
+  "autoTries": 1,
+  "autoMs": 1796452352759,
+  "autoFp": "c073590bf6",
+  "applyStartMs": 1796452502743,
+  "aiEndMs": 1796452715378,
+  "verifyJudge": {
+    "at": "2026-12-05T15:38:39+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": false,
+    "text": "구문 검사 89개 파일 통과, 시험 237/238개 파일 통과(PASS 5891, FAIL 1), 정의 정합 통과, 시험 다시 실행 1개 파일 72.6초(다시 실패 1)",
+    "newBad": [
+      "S2 t_packs.js 실패: exit 1 · PASS 26 · FAIL 1 · FAIL R1 팩 13/13(NSCM 7, 새 팩 6) · 기대 NSCM 7팩 · 종료 코드 0(기대 1) / SOME FAIL"
+    ]
+  },
+  "selfTag": "20261205_self1532",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/packs/asis-lang/powerbuilder/crosscheck_pb.py --root C:/Projects/SAMWON_PartnerERP/asis_source --out %TEMP%/xc549_before|xc549_after. table_name_causes 반영 전(15:36:26) C10d 128, C10c 20 → 반영 뒤(15:38:04) C10d 0, C10c 0. 나머지 이름 원인 C10a 354, C10f 74, C10e 38, C51 32, C10b 32 변동 없음. 전체 차이 1977 → 1915행, 원인 미분류 0 → 0"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/asis-lang/powerbuilder/parser/sql.js"
+    ],
+    "verify_result": "2026-12-05 15:36:26 반영 전 crosscheck table_name_causes {'C10a': 354, 'C10d': 128, 'C10f': 74, 'C10e': 38, 'C51': 32, 'C10b': 32, 'C10c': 20}, 차이 1977행 → 2026-12-05 15:38:04 반영 뒤 {'C10a': 354, 'C10f': 74, 'C10e': 38, 'C51': 32, 'C10b': 32}, 차이 1915행, 원인 미분류 0행. node --check sql.js 오류 없음. node sql.js --selftest 'sql.js selftest 8/8'. crosscheck_pb.py --selftest 'crosscheck_pb.py selftest 26/26 ALL PASS'. 전체 시험 run_all.js 는 묶음 지시대로 실행하지 않음(VMO 게이트 몫)",
+    "note": "이름 뒤 ( 안이 표 힌트(NOLOCK, UPDLOCK, ROWLOCK, INDEX= 등)면 표로 셈. 대상 FROM 바로 뒤, 별칭 뒤 힌트(FROM T a (NOLOCK), U), JOIN T (NOLOCK). 힌트가 아닌 ( 는 종전처럼 표 반환 함수로 봄. DB 이름 붙은 3단 이름은 전체 이름 유지(tableName), 2단 이름과 SP 이름(normalizeName)은 종전대로 마지막 이름. 행 단위 원인 C10a 186→198, C10b 16→32, C10f 22→24 는 C10d 가 빠진 같은 행이 남은 원인으로 다시 분류된 것이고 이름 단위 건수는 변동 없음. sql.js 는 git 미추적(??) 파일이라 rollback 'git 되돌림'은 불가, VMO 백업으로 되돌림. 같은 묶음의 pbscript.js, srd.js, pb_parse.py 는 읽지 않음. followups 없음"
+  },
+  "snap": "prop_20261205000549_SELF",
+  "earlyClosed": "2026-12-05T15:38:39+09:00",
+  "noWave": true,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

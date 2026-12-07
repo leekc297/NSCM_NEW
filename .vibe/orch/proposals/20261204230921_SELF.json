@@ -1,0 +1,1763 @@
+{
+  "id": "20261204230921_SELF",
+  "at": "2026-12-04T23:09:21+09:00",
+  "ms": 1796393361927,
+  "source": "self",
+  "status": "applied",
+  "sig": "구현 a 상속 해석과 fact pack csv 출력",
+  "title": "구현 A: 상속 해석과 Fact Pack CSV 출력",
+  "evidence": "samwon_tool_review.md:143 run.js 는 상속, DW 역할, 표준버튼 판정 함수만 옮김 · pb_gap.md:76~81 조상 창 동작 펼침",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/parser/factpack.js (신규)"
+  ],
+  "before_after": "없음 → 조상 따라 유효 컨트롤, 이벤트 펼침, DW 역할 판정, 잘린 파일(32,770바이트) 미해결 표시, 화면 폴더별 factpack_v1 kinds + 확장 열 CSV",
+  "verify": "node factpack.js --screen w_cm_master_070 : 반영 전 없음 → 반영 뒤 조상 w_common_r12 ue_retrieve 행 있음",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T23:40:03+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T23:40:26+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 23:34:42), 정의 정합 통과 · 백업 태그 20261204_self2340"
+    },
+    {
+      "at": "2026-12-04T23:40:30+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04 23:47:24",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-04T23:47:24+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-04 23:47:29",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261204234726_SELF, 20261204234728_SELF"
+    },
+    {
+      "at": "2026-12-04T23:47:29+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤. v1: 23:43:06 node factpack.js --screen w_cm_master_070 = Cannot find module → 23:46:13 같은 명령, 조상 사슬 w_cm_master_070 → w_common_r12 → w_common → window, 행 수 files 25, members 211, controls 23, events 185, endpoints 14, dw_links 7, dw_objects 7, dw_columns 56, dw_expressions 48, events.cs · 변경 12개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/CHANGELOG.md, tools/packs/dev-mode/sp-first/pack.json",
+      "log": ".vibe\\logs\\2026-12-04T23-40-33_20261204230921SELF_claude_orch.log",
+      "sec": 407,
+      "costUsd": 2.608505,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/packs/asis-lang/powerbuilder/parser/factpack.js",
+        "tools/packs/dev-mode/sp-first/pack.json",
+        "tools/packs/tobe-be/express-mssql/contract.js",
+        "tools/packs/tobe-be/express-mssql/pack.json",
+        "tools/packs/tobe-be/express-mssql/selftest.js",
+        "tools/packs/tobe-db/mssql/contract.js",
+        "tools/packs/tobe-db/mssql/pack.json",
+        "tools/packs/tobe-db/mssql/selftest.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/contract.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/pack.json",
+        "tools/packs/tobe-fe/react19-vite-tailwind/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T00:05:00+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 5 · FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 6s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0 0.1s 오류 축 tobeBe 팩 이름 springboot35-mybatis 과 다름(express-mssql) / FAIL R1 팩 mssql(tobeDb) selftest 종료 코드 0 0.1s 오류 · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 3건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-05T00:07:47+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T00:09:34+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 백업 태그 20261205_self0007"
+    },
+    {
+      "at": "2026-12-05T00:09:38+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 00:14:36",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T00:14:36+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 00:14:41",
+      "by": "VMO",
+      "what": "기존 안에 더한 추가 항목 1건: 20261204234726_SELF"
+    },
+    {
+      "at": "2026-12-05 00:14:41",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261205001439_SELF"
+    },
+    {
+      "at": "2026-12-05T00:14:41+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 00:10:51 반영 전: node factpack.js --screen w_cm_master_070 → Error: Cannot find module ...factpack.js (없음). 00:14:00 반영 뒤: node --check factpack.js 통과, node factpack.js --selftest → 'factpack.js selftest 8/8'. 00:14 node factpack.js --screen w_cm_master_070 --out %TEMP%/pbfp_verify → {rows: files 25,  · 변경 13개 파일 · 대상 목록 밖 변경 3개: tools/Harness/plan_state.json, tools/VibeManager/CHANGELOG.md, tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+      "log": ".vibe\\logs\\2026-12-05T00-09-41_20261204230921SELF_claude_orch.log",
+      "sec": 290,
+      "costUsd": 2.2720152,
+      "files": [
+        "tools/Harness/plan_state.json",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+        "tools/packs/asis-lang/powerbuilder/parser/factpack.js",
+        "tools/packs/tobe-be/express-mssql/contract.js",
+        "tools/packs/tobe-be/express-mssql/pack.json",
+        "tools/packs/tobe-be/express-mssql/selftest.js",
+        "tools/packs/tobe-db/mssql/contract.js",
+        "tools/packs/tobe-db/mssql/pack.json",
+        "tools/packs/tobe-db/mssql/selftest.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/contract.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/pack.json",
+        "tools/packs/tobe-fe/react19-vite-tailwind/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T00:24:48+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.1s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 1.8s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0  · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 3건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-05T00:26:50+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T00:28:36+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 백업 태그 20261205_self0026"
+    },
+    {
+      "at": "2026-12-05T00:28:40+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 00:34:30",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T00:34:30+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 00:34:33",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261205003430_SELF, 20261205003432_SELF"
+    },
+    {
+      "at": "2026-12-05T00:34:33+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. node --check factpack.js 통과. node factpack.js --selftest 2026-12-05 00:33 'factpack.js selftest 8/8'. node factpack.js --screen w_cm_master_070 2026-12-05 00:33:39: summary counts files 10, members 102, controls 23, events 131, endpoints 11, dw_links 7, top dw_objects 7, dw_columns 56, dw_expression · 변경 15개 파일 · 대상 목록 밖 변경 4개: tools/Harness/plan_state.json, tools/VibeManager/CHANGELOG.md, tools/VibeManager/WORKLOG.md, Doc/vm_multi_project/p7/crosscheck.json",
+      "log": ".vibe\\logs\\2026-12-05T00-28-42_20261204230921SELF_claude_orch.log",
+      "sec": 343,
+      "costUsd": 2.3895512,
+      "files": [
+        "tools/Harness/plan_state.json",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/WORKLOG.md",
+        "Doc/vm_multi_project/p7/crosscheck.json",
+        "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+        "tools/packs/asis-lang/powerbuilder/parser/factpack.js",
+        "tools/packs/tobe-be/express-mssql/contract.js",
+        "tools/packs/tobe-be/express-mssql/pack.json",
+        "tools/packs/tobe-be/express-mssql/selftest.js",
+        "tools/packs/tobe-db/mssql/contract.js",
+        "tools/packs/tobe-db/mssql/pack.json",
+        "tools/packs/tobe-db/mssql/selftest.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/contract.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/pack.json",
+        "tools/packs/tobe-fe/react19-vite-tailwind/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T00:44:46+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.1s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 0.7s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0  · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 3건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-05T00:46:37+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T00:48:25+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 백업 태그 20261205_self0046"
+    },
+    {
+      "at": "2026-12-05T00:48:29+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05T00:54:55+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05T00:54:55+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 00:54 node --check factpack.js → SYNTAX_OK. node factpack.js --selftest → 'factpack.js selftest 17/17 PASS, FAIL 0' (합성 S1~S12, 표본 R1 w_common_r12.srw:157 ue_retrieve 행, R2 w_cm_master_070.srw:136 call super before, R3 p_retrieve 조상 w_common_r12 표준 버튼 retrieve, R4 dw_t1 역할 조회 dataobject d · 변경 15개 파일 · 대상 목록 밖 변경 4개: tools/Harness/plan_state.json, tools/VibeManager/CHANGELOG.md, Doc/vm_multi_project/p7/crosscheck.json, tools/packs/dev-mode/sp-first/pack.json",
+      "log": ".vibe\\logs\\2026-12-05T00-48-32_20261204230921SELF_claude_orch.log",
+      "sec": 379,
+      "costUsd": 2.6133557999999995,
+      "files": [
+        "tools/Harness/plan_state.json",
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p7/crosscheck.json",
+        "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+        "tools/packs/asis-lang/powerbuilder/parser/factpack.js",
+        "tools/packs/dev-mode/sp-first/pack.json",
+        "tools/packs/tobe-be/express-mssql/contract.js",
+        "tools/packs/tobe-be/express-mssql/pack.json",
+        "tools/packs/tobe-be/express-mssql/selftest.js",
+        "tools/packs/tobe-db/mssql/contract.js",
+        "tools/packs/tobe-db/mssql/pack.json",
+        "tools/packs/tobe-db/mssql/selftest.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/contract.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/pack.json",
+        "tools/packs/tobe-fe/react19-vite-tailwind/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T01:02:49+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.1s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 2.4s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0  · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 3건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-05T01:04:59+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T01:06:46+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 백업 태그 20261205_self0105"
+    },
+    {
+      "at": "2026-12-05T01:06:51+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 01:12:18",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 3건 보관(지금 3건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T01:12:18+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 01:12:25",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 3건 등록(BATCH JOB 마무리 뒤 일괄): 20261205011220_SELF, 20261205011222_SELF, 20261205011224_SELF"
+    },
+    {
+      "at": "2026-12-05T01:12:25+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 2026-12-05 01:08:05 node factpack.js --screen w_cm_master_070 → Cannot find module (행 없음). 반영 뒤 node --check factpack.js 오류 없음, node factpack.js --selftest → 'factpack.js selftest 21/21'(합성 T1~T15, 표본 P1 w_common_r12.srw:157 ue_retrieve 펼침, P2 :136 call super before, P3 :90 p_retrieve 조상 w_comm · 변경 13개 파일 · 대상 목록 밖 변경 3개: tools/VibeManager/CHANGELOG.md, Doc/vm_multi_project/p7/crosscheck.json, tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+      "log": ".vibe\\logs\\2026-12-05T01-06-53_20261204230921SELF_claude_orch.log",
+      "sec": 321,
+      "costUsd": 2.4564028000000007,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p7/crosscheck.json",
+        "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+        "tools/packs/asis-lang/powerbuilder/parser/factpack.js",
+        "tools/packs/tobe-be/express-mssql/contract.js",
+        "tools/packs/tobe-be/express-mssql/pack.json",
+        "tools/packs/tobe-be/express-mssql/selftest.js",
+        "tools/packs/tobe-db/mssql/contract.js",
+        "tools/packs/tobe-db/mssql/pack.json",
+        "tools/packs/tobe-db/mssql/selftest.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/contract.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/pack.json",
+        "tools/packs/tobe-fe/react19-vite-tailwind/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T01:22:40+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.1s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 4.7s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0  · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 3건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-05T01:24:55+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T01:26:40+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 백업 태그 20261205_self0124"
+    },
+    {
+      "at": "2026-12-05T01:26:44+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 01:32:41",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T01:32:41+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 01:32:46",
+      "by": "VMO",
+      "what": "기존 안에 더한 추가 항목 1건: 20261204234726_SELF"
+    },
+    {
+      "at": "2026-12-05 01:32:46",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261205013243_SELF"
+    },
+    {
+      "at": "2026-12-05T01:32:46+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 01:32:08 node --check factpack.js → CHECK_OK. node factpack.js --selftest → 'factpack.js selftest 11/11'(첫 실행 10/11 은 시험 기대 줄 18 오기, 원문 17행이 맞아 기대값만 정정). node factpack.js --screen w_cm_master_070 → 종료 0, chain=w_cm_master_070>w_common_r12>w_common>window, files 25행, members 205행, controls · 변경 15개 파일 · 대상 목록 밖 변경 5개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/WORKLOG.md, Doc/vm_multi_project/p7/crosscheck.json, tools/packs/asis-lang/powerbuilder/crosscheck_pb.py, tools/packs/dev-mode/sp-first/pack.json",
+      "log": ".vibe\\logs\\2026-12-05T01-26-47_20261204230921SELF_claude_orch.log",
+      "sec": 350,
+      "costUsd": 2.2082972,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/WORKLOG.md",
+        "Doc/vm_multi_project/p7/crosscheck.json",
+        "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+        "tools/packs/asis-lang/powerbuilder/parser/factpack.js",
+        "tools/packs/dev-mode/sp-first/pack.json",
+        "tools/packs/tobe-be/express-mssql/contract.js",
+        "tools/packs/tobe-be/express-mssql/pack.json",
+        "tools/packs/tobe-be/express-mssql/selftest.js",
+        "tools/packs/tobe-db/mssql/contract.js",
+        "tools/packs/tobe-db/mssql/pack.json",
+        "tools/packs/tobe-db/mssql/selftest.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/contract.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/pack.json",
+        "tools/packs/tobe-fe/react19-vite-tailwind/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T01:41:23+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.5s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 0.9s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0  · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 3건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-05T01:43:27+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T01:45:13+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 백업 태그 20261205_self0143"
+    },
+    {
+      "at": "2026-12-05T01:45:17+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 01:48:38",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T01:48:38+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 01:48:39",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261205014838_SELF"
+    },
+    {
+      "at": "2026-12-05T01:48:39+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 01:47:34 반영 전 factpack.js 없음(MODULE_NOT_FOUND) → 01:47 node --check factpack.js SYNTAX_OK, node factpack.js --selftest 'factpack.js selftest 11/11', --screen w_cm_master_070 종료 0, events.csv w_common_r12.srw:157 ue_retrieve 행(call_super before, ancestor_handler w_common.srw:753), controls · 변경 8개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-05T01-45-20_20261204230921SELF_claude_orch.log",
+      "sec": 193,
+      "costUsd": 1.7817894000000003,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/packs/asis-lang/powerbuilder/parser/factpack.js",
+        "tools/packs/tobe-be/express-mssql/contract.js",
+        "tools/packs/tobe-be/express-mssql/pack.json",
+        "tools/packs/tobe-be/express-mssql/selftest.js",
+        "tools/packs/tobe-db/mssql/contract.js",
+        "tools/packs/tobe-db/mssql/pack.json",
+        "tools/packs/tobe-db/mssql/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T01:59:22+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.3s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 1.4s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0  · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 3건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-05T02:01:45+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T02:03:35+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 백업 태그 20261205_self0201"
+    },
+    {
+      "at": "2026-12-05T02:03:39+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05T02:11:00+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05T02:11:00+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. node --check factpack.js → CHECK_OK · node factpack.js --selftest → 10/10 PASS · node factpack.js --screen w_cm_master_070 --out %TEMP%/pb_factpack → RESULT screens 1 errors 0, 조상 w_common_r12 ue_retrieve 행(157행) 있음, 2026-12-05 02:10:25. 반영 전 없음(파일 없음) → 반영 뒤 있음 · 변경 18개 파일 · 대상 목록 밖 변경 7개: tools/Harness/plan_state.json, tools/VibeManager/CHANGELOG.md, Doc/vm_multi_project/p7/crosscheck.json, tools/packs/asis-lang/powerbuilder/crosscheck_pb.py, tools/packs/dev-mode/sp-first/contract.js, tools/packs/dev-mode/sp-first/rules/sp-first.md",
+      "log": ".vibe\\logs\\2026-12-05T02-03-42_20261204230921SELF_claude_orch.log",
+      "sec": 434,
+      "costUsd": 2.0946518000000003,
+      "files": [
+        "tools/Harness/plan_state.json",
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p7/crosscheck.json",
+        "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+        "tools/packs/asis-lang/powerbuilder/parser/factpack.js",
+        "tools/packs/dev-mode/sp-first/contract.js",
+        "tools/packs/dev-mode/sp-first/pack.json",
+        "tools/packs/dev-mode/sp-first/rules/sp-first.md",
+        "tools/packs/dev-mode/sp-first/selftest.js",
+        "tools/packs/tobe-be/express-mssql/contract.js",
+        "tools/packs/tobe-be/express-mssql/pack.json",
+        "tools/packs/tobe-be/express-mssql/selftest.js",
+        "tools/packs/tobe-db/mssql/contract.js",
+        "tools/packs/tobe-db/mssql/pack.json",
+        "tools/packs/tobe-db/mssql/selftest.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/contract.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/pack.json",
+        "tools/packs/tobe-fe/react19-vite-tailwind/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T02:14:36+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 5 · FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 0.5s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0 0.1s 오류 축 tobeBe 팩 이름 springboot35-mybatis 과 다름(express-mssql) / FAIL R1 팩 mssql(tobeDb) selftest 종료 코드 0 0.1s  · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 3건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-05T02:16:35+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T02:18:21+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 백업 태그 20261205_self0216"
+    },
+    {
+      "at": "2026-12-05T02:18:26+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 02:24:12",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T02:24:12+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 02:24:18",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261205022414_SELF, 20261205022416_SELF"
+    },
+    {
+      "at": "2026-12-05T02:24:18+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 02:23:37 node --check factpack.js 통과 · node factpack.js --selftest 10/10 PASS · node factpack.js --screen w_cm_master_070: 조상 체인 w_cm_master_070 → w_common_r12 → w_common → window, counts files 10, members 99, controls 23, events 157, endpoints 11, dw_links 7, unresolved 0, inheritedEvent · 변경 13개 파일 · 대상 목록 밖 변경 3개: tools/VibeManager/CHANGELOG.md, Doc/vm_multi_project/p7/crosscheck.json, tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+      "log": ".vibe\\logs\\2026-12-05T02-18-29_20261204230921SELF_claude_orch.log",
+      "sec": 340,
+      "costUsd": 2.0794994000000004,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p7/crosscheck.json",
+        "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+        "tools/packs/asis-lang/powerbuilder/parser/factpack.js",
+        "tools/packs/tobe-be/express-mssql/contract.js",
+        "tools/packs/tobe-be/express-mssql/pack.json",
+        "tools/packs/tobe-be/express-mssql/selftest.js",
+        "tools/packs/tobe-db/mssql/contract.js",
+        "tools/packs/tobe-db/mssql/pack.json",
+        "tools/packs/tobe-db/mssql/selftest.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/contract.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/pack.json",
+        "tools/packs/tobe-fe/react19-vite-tailwind/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T02:43:56+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.1s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 65.3s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0 · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 3건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-05T02:46:27+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T02:48:12+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 백업 태그 20261205_self0246"
+    },
+    {
+      "at": "2026-12-05T02:48:16+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05T02:55:49+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05T02:55:49+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤. node factpack.js --screen w_cm_master_070: 파일 없음(MODULE_NOT_FOUND, 02:51:22) → 조상 w_common_r12.srw:157 ue_retrieve 행 있음(02:55:25). node --check factpack.js: CHECK_OK. node factpack.js --selftest: 10/10. node factpack.js --all: windows 941, ok 941, errors 0, 13568ms(02:55:04~02:55:17, 출력 · 변경 13개 파일 · 대상 목록 밖 변경 3개: tools/VibeManager/CHANGELOG.md, Doc/vm_multi_project/p7/crosscheck.json, tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+      "log": ".vibe\\logs\\2026-12-05T02-48-19_20261204230921SELF_claude_orch.log",
+      "sec": 446,
+      "costUsd": 2.7550638000000003,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p7/crosscheck.json",
+        "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+        "tools/packs/asis-lang/powerbuilder/parser/factpack.js",
+        "tools/packs/tobe-be/express-mssql/contract.js",
+        "tools/packs/tobe-be/express-mssql/pack.json",
+        "tools/packs/tobe-be/express-mssql/selftest.js",
+        "tools/packs/tobe-db/mssql/contract.js",
+        "tools/packs/tobe-db/mssql/pack.json",
+        "tools/packs/tobe-db/mssql/selftest.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/contract.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/pack.json",
+        "tools/packs/tobe-fe/react19-vite-tailwind/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T03:03:55+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.1s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 1.5s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0  · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 3건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-05T03:06:24+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T03:08:11+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 백업 태그 20261205_self0306"
+    },
+    {
+      "at": "2026-12-05T03:08:15+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05T03:11:20+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05T03:11:20+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤. node factpack.js --screen w_cm_master_070: MODULE_NOT_FOUND(03:10) → 조상 w_common_r12.srw:157 ue_retrieve 행 있음(03:10:45, files 25, members 214, controls 23, events 190, props 161, endpoints 11, dw_links 7). node --check factpack.js 오류 없음. node factpack.js --selftest 'factpack.js selftest · 변경 8개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-05T03-08-18_20261204230921SELF_claude_orch.log",
+      "sec": 178,
+      "costUsd": 1.1970395999999999,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/packs/asis-lang/powerbuilder/parser/factpack.js",
+        "tools/packs/tobe-be/express-mssql/contract.js",
+        "tools/packs/tobe-be/express-mssql/pack.json",
+        "tools/packs/tobe-be/express-mssql/selftest.js",
+        "tools/packs/tobe-db/mssql/contract.js",
+        "tools/packs/tobe-db/mssql/pack.json",
+        "tools/packs/tobe-db/mssql/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T03:25:02+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.1s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 4.5s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0  · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 3건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-05T03:27:16+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T03:29:07+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 백업 태그 20261205_self0327"
+    },
+    {
+      "at": "2026-12-05T03:29:12+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05T03:35:18+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05T03:35:18+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 03:31:56 반영 전: factpack.js 없음 → 03:33~03:34 반영 뒤: node --check CHECK_OK, --selftest 'factpack.js selftest 11/11', --screen w_cm_master_070 조상 w_common_r12 ue_retrieve 행 있음(members 45행, events 219행), 창 941개 --out 임시 폴더 실행 예외 0건 '## summary {\"screens\":941,\"unresolvedScreens\":870}' · 변경 14개 파일 · 대상 목록 밖 변경 4개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/WORKLOG.md, Doc/vm_multi_project/p7/crosscheck.json, tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+      "log": ".vibe\\logs\\2026-12-05T03-29-15_20261204230921SELF_claude_orch.log",
+      "sec": 359,
+      "costUsd": 2.4296644,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/WORKLOG.md",
+        "Doc/vm_multi_project/p7/crosscheck.json",
+        "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+        "tools/packs/asis-lang/powerbuilder/parser/factpack.js",
+        "tools/packs/tobe-be/express-mssql/contract.js",
+        "tools/packs/tobe-be/express-mssql/pack.json",
+        "tools/packs/tobe-be/express-mssql/selftest.js",
+        "tools/packs/tobe-db/mssql/contract.js",
+        "tools/packs/tobe-db/mssql/pack.json",
+        "tools/packs/tobe-db/mssql/selftest.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/contract.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/pack.json",
+        "tools/packs/tobe-fe/react19-vite-tailwind/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T03:45:54+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.1s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 1.9s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0  · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 3건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-05T03:48:23+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T03:50:15+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 백업 태그 20261205_self0348"
+    },
+    {
+      "at": "2026-12-05T03:50:19+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05T03:58:19+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05T03:58:19+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 03:52:49 반영 전 node factpack.js --screen w_cm_master_070 → MODULE_NOT_FOUND. 03:56 반영 뒤 같은 명령 → 조상 w_common_r12 ue_retrieve 행(157행, call_super before, ancestor_handler w_common.srw:753) 있음, files 25, members 101, controls 23, events 187, endpoints 11, props 180, dw_links 7. node --check fa · 변경 15개 파일 · 대상 목록 밖 변경 5개: tools/VibeManager/CHANGELOG.md, Doc/vm_multi_project/p7/crosscheck.json, tools/packs/asis-lang/powerbuilder/crosscheck_pb.py, tools/packs/dev-mode/sp-first/contract.js, tools/packs/dev-mode/sp-first/pack.json",
+      "log": ".vibe\\logs\\2026-12-05T03-50-22_20261204230921SELF_claude_orch.log",
+      "sec": 473,
+      "costUsd": 2.8904428,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p7/crosscheck.json",
+        "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+        "tools/packs/asis-lang/powerbuilder/parser/factpack.js",
+        "tools/packs/dev-mode/sp-first/contract.js",
+        "tools/packs/dev-mode/sp-first/pack.json",
+        "tools/packs/tobe-be/express-mssql/contract.js",
+        "tools/packs/tobe-be/express-mssql/pack.json",
+        "tools/packs/tobe-be/express-mssql/selftest.js",
+        "tools/packs/tobe-db/mssql/contract.js",
+        "tools/packs/tobe-db/mssql/pack.json",
+        "tools/packs/tobe-db/mssql/selftest.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/contract.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/pack.json",
+        "tools/packs/tobe-fe/react19-vite-tailwind/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T04:04:27+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.3s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 0.8s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0  · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 3건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-05T04:06:58+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T04:08:44+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 백업 태그 20261205_self0407"
+    },
+    {
+      "at": "2026-12-05T04:08:48+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 04:16:24",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T04:16:24+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 04:16:27",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261205041626_SELF"
+    },
+    {
+      "at": "2026-12-05T04:16:27+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 04:15 기준. node --check factpack.js 오류 없음. node factpack.js --selftest → 'factpack.js selftest 10/10'. v1 반영 전 MODULE_NOT_FOUND → 반영 뒤 '  w_common_r12.srw:157 w_common_r12::ue_retrieve call_super=before' 출력, 자기 행 'w_cm_master_070.srw:136 dw_t1::ue_retrieve call_super=before ancestor_handle · 변경 13개 파일 · 대상 목록 밖 변경 3개: tools/VibeManager/CHANGELOG.md, Doc/vm_multi_project/p7/crosscheck.json, tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+      "log": ".vibe\\logs\\2026-12-05T04-08-51_20261204230921SELF_claude_orch.log",
+      "sec": 449,
+      "costUsd": 2.4207642000000007,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p7/crosscheck.json",
+        "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+        "tools/packs/asis-lang/powerbuilder/parser/factpack.js",
+        "tools/packs/tobe-be/express-mssql/contract.js",
+        "tools/packs/tobe-be/express-mssql/pack.json",
+        "tools/packs/tobe-be/express-mssql/selftest.js",
+        "tools/packs/tobe-db/mssql/contract.js",
+        "tools/packs/tobe-db/mssql/pack.json",
+        "tools/packs/tobe-db/mssql/selftest.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/contract.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/pack.json",
+        "tools/packs/tobe-fe/react19-vite-tailwind/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T04:23:42+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.1s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 5.8s 오류 members 파일 없음 2건(C:/Projects/SAMWON_PartnerERP/CLAUDE.md, C:/Projects/SAMWON_PartnerERP/do · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 3건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-05T04:26:13+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T04:27:59+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 백업 태그 20261205_self0426"
+    },
+    {
+      "at": "2026-12-05T04:28:03+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05T04:34:01+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05T04:34:01+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 04:28: node factpack.js --screen w_cm_master_070 → Error: Cannot find module (파일 없음). 반영 뒤 04:33:27: 같은 명령 → events.csv 에 조상 w_common_r12.srw:157 ue_retrieve 행 있음(call_super=before, ancestor_handler=w_common.srw:753, effective=Y). --summary: 상속 사슬 w_cm_master_070 → w_common_r12 → w_common → win · 변경 14개 파일 · 대상 목록 밖 변경 4개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/WORKLOG.md, Doc/vm_multi_project/p7/crosscheck.json, tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+      "log": ".vibe\\logs\\2026-12-05T04-28-06_20261204230921SELF_claude_orch.log",
+      "sec": 350,
+      "costUsd": 2.2764048000000003,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/WORKLOG.md",
+        "Doc/vm_multi_project/p7/crosscheck.json",
+        "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+        "tools/packs/asis-lang/powerbuilder/parser/factpack.js",
+        "tools/packs/tobe-be/express-mssql/contract.js",
+        "tools/packs/tobe-be/express-mssql/pack.json",
+        "tools/packs/tobe-be/express-mssql/selftest.js",
+        "tools/packs/tobe-db/mssql/contract.js",
+        "tools/packs/tobe-db/mssql/pack.json",
+        "tools/packs/tobe-db/mssql/selftest.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/contract.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/pack.json",
+        "tools/packs/tobe-fe/react19-vite-tailwind/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T04:45:22+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.1s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 1.4s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0  · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 3건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-05T04:47:52+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T04:49:40+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 백업 태그 20261205_self0447"
+    },
+    {
+      "at": "2026-12-05T04:49:44+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 04:57:30",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T04:57:30+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 04:57:35",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261205045732_SELF, 20261205045734_SELF"
+    },
+    {
+      "at": "2026-12-05T04:57:35+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 04:52:40 반영 전 node factpack.js --screen w_cm_master_070 → MODULE_NOT_FOUND. 04:56 반영 뒤 node --check 오류 0, node factpack.js --selftest → factpack.js selftest 16/16(표본 w_common_r12.srw:157 ue_retrieve 펼침 PASS, w_cm_master_070.srw:90 p_retrieve 조상 컨트롤 PASS, :133 dataobject·:136 call super·:1 · 변경 12개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/CHANGELOG.md, tools/packs/dev-mode/sp-first/pack.json",
+      "log": ".vibe\\logs\\2026-12-05T04-49-47_20261204230921SELF_claude_orch.log",
+      "sec": 459,
+      "costUsd": 2.9802648,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/packs/asis-lang/powerbuilder/parser/factpack.js",
+        "tools/packs/dev-mode/sp-first/pack.json",
+        "tools/packs/tobe-be/express-mssql/contract.js",
+        "tools/packs/tobe-be/express-mssql/pack.json",
+        "tools/packs/tobe-be/express-mssql/selftest.js",
+        "tools/packs/tobe-db/mssql/contract.js",
+        "tools/packs/tobe-db/mssql/pack.json",
+        "tools/packs/tobe-db/mssql/selftest.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/contract.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/pack.json",
+        "tools/packs/tobe-fe/react19-vite-tailwind/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T05:07:13+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.1s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 1.4s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0  · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 3건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-05T05:09:55+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T05:11:47+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 백업 태그 20261205_self0509"
+    },
+    {
+      "at": "2026-12-05T05:11:52+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 05:18:13",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T05:18:13+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 05:18:19",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261205051815_SELF, 20261205051817_SELF"
+    },
+    {
+      "at": "2026-12-05T05:18:19+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 없음 → 반영 뒤 조상 w_common_r12 ue_retrieve 행 있음(w_common_r12.srw:157, call_super=before, ancestor_handler=w_common.srw:753). node --check factpack.js 통과. node factpack.js --selftest 14/14 PASS. --all 전체 창 941/941 출력, 오류 0(05:17:09~05:17:26, 임시 폴더 출력 후 삭제). 시각 2026-12-05 05:17 · 변경 12개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/CHANGELOG.md, tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+      "log": ".vibe\\logs\\2026-12-05T05-11-55_20261204230921SELF_claude_orch.log",
+      "sec": 374,
+      "costUsd": 2.1478628000000004,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+        "tools/packs/asis-lang/powerbuilder/parser/factpack.js",
+        "tools/packs/tobe-be/express-mssql/contract.js",
+        "tools/packs/tobe-be/express-mssql/pack.json",
+        "tools/packs/tobe-be/express-mssql/selftest.js",
+        "tools/packs/tobe-db/mssql/contract.js",
+        "tools/packs/tobe-db/mssql/pack.json",
+        "tools/packs/tobe-db/mssql/selftest.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/contract.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/pack.json",
+        "tools/packs/tobe-fe/react19-vite-tailwind/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T05:26:50+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.1s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 0.9s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0  · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 3건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-05T05:29:25+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T05:31:12+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 백업 태그 20261205_self0529"
+    },
+    {
+      "at": "2026-12-05T05:31:16+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 05:38:57",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T05:38:57+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 05:39:02",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261205053859_SELF, 20261205053901_SELF"
+    },
+    {
+      "at": "2026-12-05T05:39:02+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. node --check factpack.js → CHECK_OK. node factpack.js --selftest → 16/16 PASS(조상 이벤트 펼침, call super before/after/override, 컨트롤 클래스 조상 핸들러, 유효 컨트롤, 표준버튼, dataobject 정적/실행 중, 임베디드 SQL 호스트 변수 방향, retrieve 끝점, 32,770바이트 잘린 파일 표시, 화면 없음 미해결, CSV 따옴표). 2026-12-05 05:38:12 node factpack.js --screen w_cm_ma · 변경 12개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-05T05-31-19_20261204230921SELF_claude_orch.log",
+      "sec": 453,
+      "costUsd": 2.854869,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/packs/asis-lang/powerbuilder/parser/factpack.js",
+        "tools/packs/tobe-be/express-mssql/contract.js",
+        "tools/packs/tobe-be/express-mssql/pack.json",
+        "tools/packs/tobe-be/express-mssql/selftest.js",
+        "tools/packs/tobe-db/mssql/contract.js",
+        "tools/packs/tobe-db/mssql/pack.json",
+        "tools/packs/tobe-db/mssql/selftest.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/contract.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/pack.json",
+        "tools/packs/tobe-fe/react19-vite-tailwind/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T05:49:24+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.1s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 1.5s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0  · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 3건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-05T05:51:57+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T05:53:42+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 백업 태그 20261205_self0552"
+    },
+    {
+      "at": "2026-12-05T05:53:47+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05T06:00:26+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05T06:00:26+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 05:59:57 node --check factpack.js → CHECK_OK. node factpack.js --selftest → 'factpack.js selftest 14/14'. node factpack.js --screen w_cm_master_070 → counts files 25, members 195, controls 23, events 185, endpoints 11, dw_links 7, dw_objects 7, dw_columns 56, dw_expressions 48. errors []. · 변경 16개 파일 · 대상 목록 밖 변경 6개: tools/Harness/plan_state.json, tools/VibeManager/CHANGELOG.md, Doc/vm_multi_project/p7/crosscheck.json, tools/packs/asis-lang/powerbuilder/crosscheck_pb.py, tools/packs/dev-mode/sp-first/contract.js, tools/packs/dev-mode/sp-first/pack.json",
+      "log": ".vibe\\logs\\2026-12-05T05-53-50_20261204230921SELF_claude_orch.log",
+      "sec": 392,
+      "costUsd": 2.6108826,
+      "files": [
+        "tools/Harness/plan_state.json",
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p7/crosscheck.json",
+        "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+        "tools/packs/asis-lang/powerbuilder/parser/factpack.js",
+        "tools/packs/dev-mode/sp-first/contract.js",
+        "tools/packs/dev-mode/sp-first/pack.json",
+        "tools/packs/tobe-be/express-mssql/contract.js",
+        "tools/packs/tobe-be/express-mssql/pack.json",
+        "tools/packs/tobe-be/express-mssql/selftest.js",
+        "tools/packs/tobe-db/mssql/contract.js",
+        "tools/packs/tobe-db/mssql/pack.json",
+        "tools/packs/tobe-db/mssql/selftest.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/contract.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/pack.json",
+        "tools/packs/tobe-fe/react19-vite-tailwind/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T06:06:50+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.1s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 2.7s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0  · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 3건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-05T06:09:40+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T06:11:30+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 백업 태그 20261205_self0609"
+    },
+    {
+      "at": "2026-12-05T06:11:34+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05T06:18:11+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05T06:18:11+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 06:17 node --check factpack.js 통과 · node factpack.js --selftest → 'factpack.js selftest 21/21 PASS, FAIL 0'(합성 15 + 표본 G1~G6: w_common_r12.srw:157 ue_retrieve, w_cm_master_070.srw:136 call super before, :90 p_retrieve 상속, :133 dataobject, :165 호스트 변수 ls_max_time out) · v1 반영 전 MODULE_NOT_ · 변경 13개 파일 · 대상 목록 밖 변경 3개: tools/VibeManager/CHANGELOG.md, Doc/vm_multi_project/p7/crosscheck.json, tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+      "log": ".vibe\\logs\\2026-12-05T06-11-37_20261204230921SELF_claude_orch.log",
+      "sec": 389,
+      "costUsd": 2.4196004000000007,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p7/crosscheck.json",
+        "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+        "tools/packs/asis-lang/powerbuilder/parser/factpack.js",
+        "tools/packs/tobe-be/express-mssql/contract.js",
+        "tools/packs/tobe-be/express-mssql/pack.json",
+        "tools/packs/tobe-be/express-mssql/selftest.js",
+        "tools/packs/tobe-db/mssql/contract.js",
+        "tools/packs/tobe-db/mssql/pack.json",
+        "tools/packs/tobe-db/mssql/selftest.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/contract.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/pack.json",
+        "tools/packs/tobe-fe/react19-vite-tailwind/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T06:28:38+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.1s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 2s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0 0. · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 3건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-05T06:31:34+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T06:33:22+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 백업 태그 20261205_self0631"
+    },
+    {
+      "at": "2026-12-05T06:33:26+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05T06:39:32+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05T06:39:32+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 2026-12-05 06:33:34 node factpack.js --screen w_cm_master_070 → MODULE_NOT_FOUND(파일 없음). 반영 뒤 node --check factpack.js 통과, node factpack.js --selftest → 'factpack.js selftest 18/18 PASS, FAIL 0'(합성 13건 + 표본 pb_gap.md 3.4 5건: V3.4:157 조상 w_common_r12 ue_retrieve 펼침 PASS, V3.4:136 call super befo · 변경 12개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/CHANGELOG.md, tools/packs/dev-mode/sp-first/pack.json",
+      "log": ".vibe\\logs\\2026-12-05T06-33-27_20261204230921SELF_claude_orch.log",
+      "sec": 360,
+      "costUsd": 2.3404813999999994,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/packs/asis-lang/powerbuilder/parser/factpack.js",
+        "tools/packs/dev-mode/sp-first/pack.json",
+        "tools/packs/tobe-be/express-mssql/contract.js",
+        "tools/packs/tobe-be/express-mssql/pack.json",
+        "tools/packs/tobe-be/express-mssql/selftest.js",
+        "tools/packs/tobe-db/mssql/contract.js",
+        "tools/packs/tobe-db/mssql/pack.json",
+        "tools/packs/tobe-db/mssql/selftest.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/contract.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/pack.json",
+        "tools/packs/tobe-fe/react19-vite-tailwind/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T06:47:54+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.1s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 2.4s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0  · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 3건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-05T06:50:05+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T06:51:44+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 백업 태그 20261205_self0650"
+    },
+    {
+      "at": "2026-12-05T06:51:48+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05T06:57:49+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05T06:57:49+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 06:53:19 반영 전: node factpack.js --screen w_cm_master_070 → Error: Cannot find module factpack.js. 06:57:00 반영 뒤: node --check factpack.js 통과, node factpack.js --selftest → 'factpack.js selftest 17/17'(표본 5건 포함: w_common_r12.srw:157 ue_retrieve 행, w_cm_master_070.srw:136 call super before, · 변경 13개 파일 · 대상 목록 밖 변경 3개: tools/VibeManager/CHANGELOG.md, Doc/vm_multi_project/p7/crosscheck.json, tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+      "log": ".vibe\\logs\\2026-12-05T06-51-49_20261204230921SELF_claude_orch.log",
+      "sec": 357,
+      "costUsd": 2.2545496000000003,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p7/crosscheck.json",
+        "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+        "tools/packs/asis-lang/powerbuilder/parser/factpack.js",
+        "tools/packs/tobe-be/express-mssql/contract.js",
+        "tools/packs/tobe-be/express-mssql/pack.json",
+        "tools/packs/tobe-be/express-mssql/selftest.js",
+        "tools/packs/tobe-db/mssql/contract.js",
+        "tools/packs/tobe-db/mssql/pack.json",
+        "tools/packs/tobe-db/mssql/selftest.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/contract.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/pack.json",
+        "tools/packs/tobe-fe/react19-vite-tailwind/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T07:07:51+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.1s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 4.4s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0  · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 3건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-05T07:11:10+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T07:13:04+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 백업 태그 20261205_self0711"
+    },
+    {
+      "at": "2026-12-05T07:13:09+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 07:19:24",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T07:19:24+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 07:19:27",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261205071924_SELF, 20261205071926_SELF"
+    },
+    {
+      "at": "2026-12-05T07:19:27+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 07:13~07:18. node --check factpack.js → SYNTAX_OK. node factpack.js --selftest → factpack.js selftest 8/8(조상 이벤트 펼침, call super before/after와 조상 핸들러, 유효 컨트롤·DW 역할·표준버튼, dw_links 정적/실행 중/미해결, 호스트 변수 방향·retrieve 연결, inherited_from, 32,770바이트 잘린 파일 표시, CSV 따옴표). node factpack.js --screen w_c · 변경 14개 파일 · 대상 목록 밖 변경 4개: tools/VibeManager/CHANGELOG.md, Doc/vm_multi_project/p7/crosscheck.json, tools/packs/asis-lang/powerbuilder/crosscheck_pb.py, tools/packs/dev-mode/sp-first/pack.json",
+      "log": ".vibe\\logs\\2026-12-05T07-13-10_20261204230921SELF_claude_orch.log",
+      "sec": 369,
+      "costUsd": 2.1997596,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p7/crosscheck.json",
+        "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+        "tools/packs/asis-lang/powerbuilder/parser/factpack.js",
+        "tools/packs/dev-mode/sp-first/pack.json",
+        "tools/packs/tobe-be/express-mssql/contract.js",
+        "tools/packs/tobe-be/express-mssql/pack.json",
+        "tools/packs/tobe-be/express-mssql/selftest.js",
+        "tools/packs/tobe-db/mssql/contract.js",
+        "tools/packs/tobe-db/mssql/pack.json",
+        "tools/packs/tobe-db/mssql/selftest.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/contract.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/pack.json",
+        "tools/packs/tobe-fe/react19-vite-tailwind/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T07:27:07+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.1s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 4.1s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0  · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 3건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-05T07:30:35+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T07:32:29+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 백업 태그 20261205_self0730"
+    },
+    {
+      "at": "2026-12-05T07:32:33+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05T07:37:46+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05T07:37:46+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 반영 전: node factpack.js --screen w_cm_master_070 → MODULE_NOT_FOUND. 반영 뒤: node --check factpack.js 통과, node factpack.js --selftest → factpack.js selftest 8/8 (PASS 조상 ue_retrieve 행 펼침, PASS call super 없이 다시 쓴 조상 스크립트 = effective N, PASS 미해결: 없는 srd, 잘린 파일, 소스 없는 조상 등). 07:37:21 node factp · 변경 12개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-05T07-32-35_20261204230921SELF_claude_orch.log",
+      "sec": 306,
+      "costUsd": 1.8849528,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/packs/asis-lang/powerbuilder/parser/factpack.js",
+        "tools/packs/tobe-be/express-mssql/contract.js",
+        "tools/packs/tobe-be/express-mssql/pack.json",
+        "tools/packs/tobe-be/express-mssql/selftest.js",
+        "tools/packs/tobe-db/mssql/contract.js",
+        "tools/packs/tobe-db/mssql/pack.json",
+        "tools/packs/tobe-db/mssql/selftest.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/contract.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/pack.json",
+        "tools/packs/tobe-fe/react19-vite-tailwind/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T07:47:45+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.1s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 2.3s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0  · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 3건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-05T07:50:55+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T07:52:46+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 백업 태그 20261205_self0750"
+    },
+    {
+      "at": "2026-12-05T07:52:51+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 07:58:56",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T07:58:56+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 07:58:58",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261205075857_SELF"
+    },
+    {
+      "at": "2026-12-05T07:58:58+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤: factpack.js 없음(명령 실행 불가) → w_common_r12 ue_retrieve 행 있음(events.csv 1행, members.csv 1행). node --check factpack.js: SYNTAX_OK. node factpack.js --selftest: 'factpack.js selftest 23/23 PASS, FAIL 0'(2026-12-05 07:57:49). 합성 시험 T1~T17 통과(조상 사슬, 조상 이벤트 펼침, call super before/after/override,  · 변경 11개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-05T07-52-52_20261204230921SELF_claude_orch.log",
+      "sec": 359,
+      "costUsd": 2.1633248,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/packs/asis-lang/powerbuilder/parser/factpack.js",
+        "tools/packs/tobe-be/express-mssql/contract.js",
+        "tools/packs/tobe-be/express-mssql/pack.json",
+        "tools/packs/tobe-be/express-mssql/selftest.js",
+        "tools/packs/tobe-db/mssql/contract.js",
+        "tools/packs/tobe-db/mssql/pack.json",
+        "tools/packs/tobe-db/mssql/selftest.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/contract.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/pack.json",
+        "tools/packs/tobe-fe/react19-vite-tailwind/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T08:10:38+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.3s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 1.7s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0  · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 3건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-05T08:14:00+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T08:15:56+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 백업 태그 20261205_self0814"
+    },
+    {
+      "at": "2026-12-05T08:16:01+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05T08:22:27+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05T08:22:27+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 08:21:24 node --check factpack.js → SYNTAX_OK / node factpack.js --selftest → 'factpack.js selftest 9/9' / node factpack.js --screen w_cm_master_070 → chain w_cm_master_070;w_common_r12;w_common;window, rows files 25 members 99 controls 23 events 131 endpoints 11 dw_links 7, 'w_common_r12 · 변경 12개 파일 · 대상 목록 밖 변경 2개: tools/Harness/plan_state.json, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-05T08-16-02_20261204230921SELF_claude_orch.log",
+      "sec": 381,
+      "costUsd": 2.5054746000000003,
+      "files": [
+        "tools/Harness/plan_state.json",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/packs/asis-lang/powerbuilder/parser/factpack.js",
+        "tools/packs/tobe-be/express-mssql/contract.js",
+        "tools/packs/tobe-be/express-mssql/pack.json",
+        "tools/packs/tobe-be/express-mssql/selftest.js",
+        "tools/packs/tobe-db/mssql/contract.js",
+        "tools/packs/tobe-db/mssql/pack.json",
+        "tools/packs/tobe-db/mssql/selftest.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/contract.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/pack.json",
+        "tools/packs/tobe-fe/react19-vite-tailwind/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T08:42:20+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 5 · FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 1.1s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0 0.1s 오류 축 tobeBe 팩 이름 springboot35-mybatis 과 다름(express-mssql) / FAIL R1 팩 mssql(tobeDb) selftest 종료 코드 0 0.1s  · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 3건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-05T08:44:47+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T08:46:40+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 백업 태그 20261205_self0844"
+    },
+    {
+      "at": "2026-12-05T08:46:44+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 08:53:16",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T08:53:16+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 08:53:19",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261205085317_SELF"
+    },
+    {
+      "at": "2026-12-05T08:53:19+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 08:52:36 node --check factpack.js → CHECK_OK; node factpack.js --selftest → 'factpack.js selftest 11/11'; 08:52:39 --screen w_cm_master_070 → counts files 10, members 99, controls 23, events 157, endpoints 11, dw_links 7, inheritedRows members 92/events 149/endpoints 6/controls 19, 잘린 파일  · 변경 14개 파일 · 대상 목록 밖 변경 4개: tools/Harness/gate_baseline.tsv, tools/VibeManager/CHANGELOG.md, Doc/vm_multi_project/p7/crosscheck.json, tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+      "log": ".vibe\\logs\\2026-12-05T08-46-45_20261204230921SELF_claude_orch.log",
+      "sec": 387,
+      "costUsd": 2.609121799999999,
+      "files": [
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p7/crosscheck.json",
+        "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+        "tools/packs/asis-lang/powerbuilder/parser/factpack.js",
+        "tools/packs/tobe-be/express-mssql/contract.js",
+        "tools/packs/tobe-be/express-mssql/pack.json",
+        "tools/packs/tobe-be/express-mssql/selftest.js",
+        "tools/packs/tobe-db/mssql/contract.js",
+        "tools/packs/tobe-db/mssql/pack.json",
+        "tools/packs/tobe-db/mssql/selftest.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/contract.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/pack.json",
+        "tools/packs/tobe-fe/react19-vite-tailwind/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T09:03:10+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.1s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 0.9s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0  · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 3건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-05T09:05:35+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T09:07:28+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 백업 태그 20261205_self0905"
+    },
+    {
+      "at": "2026-12-05T09:07:32+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 09:17:02",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T09:17:02+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 09:17:04",
+      "by": "VMO",
+      "what": "기존 안에 더한 추가 항목 2건: 20261205045732_SELF, 20261205045734_SELF"
+    },
+    {
+      "at": "2026-12-05T09:17:04+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 09:15~09:16. node --check factpack.js → SYNTAX_OK. node factpack.js --selftest → 'factpack.js selftest 21/21 PASS, FAIL 0'(V1 조상 w_common_r12 ue_retrieve 행 line 157, V2 w_cm_master_070.srw:136 call super before → uo_dw_list.sru:59, V3 :90 p_retrieve inherited Y, V4 :133 dataobject dw_cm_m · 변경 15개 파일 · 대상 목록 밖 변경 5개: tools/VibeManager/CHANGELOG.md, Doc/vm_multi_project/p7/crosscheck.json, tools/packs/asis-lang/powerbuilder/crosscheck_pb.py, tools/packs/dev-mode/sp-first/contract.js, tools/packs/dev-mode/sp-first/pack.json",
+      "log": ".vibe\\logs\\2026-12-05T09-07-33_20261204230921SELF_claude_orch.log",
+      "sec": 566,
+      "costUsd": 3.4635256000000005,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p7/crosscheck.json",
+        "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+        "tools/packs/asis-lang/powerbuilder/parser/factpack.js",
+        "tools/packs/dev-mode/sp-first/contract.js",
+        "tools/packs/dev-mode/sp-first/pack.json",
+        "tools/packs/tobe-be/express-mssql/contract.js",
+        "tools/packs/tobe-be/express-mssql/pack.json",
+        "tools/packs/tobe-be/express-mssql/selftest.js",
+        "tools/packs/tobe-db/mssql/contract.js",
+        "tools/packs/tobe-db/mssql/pack.json",
+        "tools/packs/tobe-db/mssql/selftest.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/contract.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/pack.json",
+        "tools/packs/tobe-fe/react19-vite-tailwind/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T09:22:56+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.1s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 1.6s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0  · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 3건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-05T09:25:11+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T09:26:52+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 백업 태그 20261205_self0925"
+    },
+    {
+      "at": "2026-12-05T09:26:55+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05T09:31:58+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05T09:31:58+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 09:31:26. node --check factpack.js 결과 SYNTAX_OK. node factpack.js --selftest 결과 'factpack.js selftest 9/9'(조상 체인, 조상 이벤트 펼침, call super 위치와 조상 핸들러, 유효 컨트롤 DW 역할 표준버튼, dw_links 정적/실행 중, endpoints 임베디드 SQL과 dw_retrieve, 없는 dataobject, 잘린 파일과 없는 조상, CSV 열 수). v1: 반영 전 없음(MODULE_NOT_FOUND) →  · 변경 13개 파일 · 대상 목록 밖 변경 3개: tools/VibeManager/CHANGELOG.md, Doc/vm_multi_project/p7/crosscheck.json, tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+      "log": ".vibe\\logs\\2026-12-05T09-26-56_20261204230921SELF_claude_orch.log",
+      "sec": 299,
+      "costUsd": 2.6095466000000007,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p7/crosscheck.json",
+        "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+        "tools/packs/asis-lang/powerbuilder/parser/factpack.js",
+        "tools/packs/tobe-be/express-mssql/contract.js",
+        "tools/packs/tobe-be/express-mssql/pack.json",
+        "tools/packs/tobe-be/express-mssql/selftest.js",
+        "tools/packs/tobe-db/mssql/contract.js",
+        "tools/packs/tobe-db/mssql/pack.json",
+        "tools/packs/tobe-db/mssql/selftest.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/contract.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/pack.json",
+        "tools/packs/tobe-fe/react19-vite-tailwind/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T09:44:06+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.1s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 0.6s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0  · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 3건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-05T09:46:19+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T09:47:48+09:00",
+      "by": "VMO",
+      "what": "반영 시작 전에 VMO 가 다시 시작됨(창 다시 로드). 다시 대기"
+    },
+    {
+      "at": "2026-12-05T09:49:26+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T09:52:48+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 백업 태그 20261205_self0949"
+    },
+    {
+      "at": "2026-12-05T09:52:52+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 10:02:08",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 3건 보관(지금 3건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T10:02:08+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 10:02:14",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 3건 등록(BATCH JOB 마무리 뒤 일괄): 20261205100209_SELF, 20261205100211_SELF, 20261205100212_SELF"
+    },
+    {
+      "at": "2026-12-05T10:02:14+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. node --check factpack.js → SYNTAX_OK. node factpack.js --selftest → 'factpack.js selftest 22/22 PASS, FAIL 0'(합성 T1~T16, 표본 P1~P6: P1 w_common_r12.srw:157 ue_retrieve 펼침, P2 w_cm_master_070.srw:136 call super before, P3 :90 p_retrieve 상속 ancestor_file=w_common.srw std_button=retrieve, P4 :133 dataob · 변경 21개 파일 · 대상 목록 밖 변경 11개: Doc/verify/_PROMPT_CATALOG/llm_usage.csv, Doc/verify/_TWO_SCREENS_DECISIONS.md, Doc/verify/_llm_usage.csv, tools/Harness/gate_baseline.tsv, tools/VibeManager/CHANGELOG.md, tools/VibeManager/orch-improve.js",
+      "log": ".vibe\\logs\\2026-12-05T09-52-53_20261204230921SELF_claude_orch.log",
+      "sec": 551,
+      "costUsd": 3.2771466,
+      "files": [
+        "Doc/verify/_PROMPT_CATALOG/llm_usage.csv",
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "Doc/verify/_llm_usage.csv",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_wave_early_close.js",
+        "Doc/vm_multi_project/p7/crosscheck.json",
+        "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+        "tools/packs/asis-lang/powerbuilder/parser/factpack.js",
+        "tools/packs/dev-mode/sp-first/contract.js",
+        "tools/packs/dev-mode/sp-first/pack.json",
+        "tools/packs/tobe-be/express-mssql/contract.js",
+        "tools/packs/tobe-be/express-mssql/pack.json",
+        "tools/packs/tobe-be/express-mssql/selftest.js",
+        "tools/packs/tobe-db/mssql/contract.js",
+        "tools/packs/tobe-db/mssql/pack.json",
+        "tools/packs/tobe-db/mssql/selftest.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/contract.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/pack.json",
+        "tools/packs/tobe-fe/react19-vite-tailwind/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T10:08:44+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.6s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 2.2s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0  · AI 편집 되돌림(대상 파일 1개) · 설치 폴더 다시 복사 0개 · 3건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-05T10:11:45+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T10:13:24+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5848, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 백업 태그 20261205_self1011"
+    },
+    {
+      "at": "2026-12-05T10:13:28+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05T10:16:42+09:00",
+      "by": "VMO",
+      "what": "반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 편집만 되돌림 · 대상 파일 0개 · 다시 대기(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-05T10:17:46+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T10:18:09+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5848, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 10:13:23), 정의 정합 통과 · 백업 태그 20261205_self1017"
+    },
+    {
+      "at": "2026-12-05T10:18:16+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05T10:19:59+09:00",
+      "by": "VMO",
+      "what": "대상 파일에 개선안 변경이 이미 들어가 있음(AI 확인: tools/packs/asis-lang/powerbuilder/parser/factpack.js(35,758바이트, git 미추적)가 이번 세션 시작 전에 있었고, 조상 펼침, 유효 컨트롤, DW 역할, 표준버튼, 잘린 파일 미해결 표시, factpack_v1 kinds 와 확장 열 CSV 출력이 들어가 있어 수정 없음. controls.csv 의 dw_r). 게이트로 확인 뒤 반영 완료로 처리"
+    },
+    {
+      "at": "2026-12-05T10:19:59+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05T10:19:59+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 10:18~10:20 실행. node --check factpack.js 이상 없음. node factpack.js --selftest: 'factpack.js selftest 25/25 PASS, FAIL 0'(G2 'w_common_r12.srw:157 ue_retrieve 행' PASS 포함). v1: --screen w_cm_master_070 결과 CSV 6종 생성, events.csv 에 w_common_r12 ue_retrieve 행 있음. 반영 전 미측정(파일이 이미 있음) → 반영 뒤 행 있음 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-05T10-18-17_20261204230921SELF_claude_orch.log",
+      "sec": 95,
+      "costUsd": 0.8645166,
+      "files": [
+        "tools/packs/tobe-fe/react19-vite-tailwind/pack.json"
+      ]
+    },
+    {
+      "at": "2026-12-05T10:31:11+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 88개 파일 통과, 시험 232/235개 파일 통과(PASS 5825, FAIL 10), 정의 정합 통과, 시험 다시 실행 3개 파일 71.3초(다시 실패 3) · 시험 실패 3건은 뒤 차례 안이 고칠 대상이라 되돌리지 않음(t_packs.js → 20261204230934_SELF, t_project_create.js → 20261204230934_SELF, t_wizard_model.js → 20261204230934_SELF)"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 2,
+  "autoMs": 1796433461260,
+  "autoFp": "d59660b2f4",
+  "applyStartMs": 1796433496443,
+  "aiEndMs": 1796433592813,
+  "verifyJudge": {
+    "at": "2026-12-05T10:19:59+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261205_self1017",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "synced": [],
+  "result": {
+    "applied": false,
+    "already_applied": true,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node factpack.js --screen w_cm_master_070 --out %TEMP%/fp_v1 실행. 조상 w_cm_master_070>w_common_r12>w_common>window. events.csv 에 w_common_r12.srw:157 ue_retrieve 행 있음(call_super before, ancestor_handler w_common.srw:753). unresolved.csv 0행"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-05 10:18~10:20 실행. node --check factpack.js 이상 없음. node factpack.js --selftest: 'factpack.js selftest 25/25 PASS, FAIL 0'(G2 'w_common_r12.srw:157 ue_retrieve 행' PASS 포함). v1: --screen w_cm_master_070 결과 CSV 6종 생성, events.csv 에 w_common_r12 ue_retrieve 행 있음. 반영 전 미측정(파일이 이미 있음) → 반영 뒤 행 있음",
+    "note": "tools/packs/asis-lang/powerbuilder/parser/factpack.js(35,758바이트, git 미추적)가 이번 세션 시작 전에 있었고, 조상 펼침, 유효 컨트롤, DW 역할, 표준버튼, 잘린 파일 미해결 표시, factpack_v1 kinds 와 확장 열 CSV 출력이 들어가 있어 수정 없음. controls.csv 의 dw_role, std_button 열은 factpack_ext.json 에 정의가 없는 추가 열(파일 50행 주석). 전체 시험 run_all.js 는 지시대로 실행 안 함"
+  },
+  "snap": "prop_20261204230921_SELF",
+  "earlyClosed": "2026-12-05T10:19:59+09:00",
+  "waveMax": 3,
+  "interrupted": true,
+  "appliedMs": 1796433599431
+}

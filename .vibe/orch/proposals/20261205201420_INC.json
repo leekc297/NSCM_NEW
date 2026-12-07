@@ -1,0 +1,27 @@
+{
+  "id": "20261205201420_INC",
+  "at": "2026-12-05T20:14:20+09:00",
+  "ms": 1796469260735,
+  "source": "incident",
+  "status": "pending",
+  "sig": "같은 보류로 열린 사건 n_n_rn_all pn n_n_rn_all pn 을 의도한 보류 로 닫기",
+  "title": "같은 보류로 열린 사건 20261205_161126_R4_ALL(P13), 20261205_161125_R4_ALL(P8)을 '의도한 보류'로 닫기",
+  "evidence": "사건 160804는 사용자 지시(VMA)로 '의도한 보류, 조치 없음' 해결. 같은 원인의 P8, P13 사건은 open",
+  "targets": [
+    ".vibe/orch/incidents/20261205_161125_R4_ALL.json",
+    ".vibe/orch/incidents/20261205_161126_R4_ALL.json"
+  ],
+  "before_after": "전: open 2건. 후: resolved, 사유 '16:01:51 사용자 P7 보류, 재개 요청 BQ20261205_SAMWON_PB'",
+  "verify": "사건 파일 status 확인. 반영 전 open 2건",
+  "rollback": "status를 open으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261205_161125_R4_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

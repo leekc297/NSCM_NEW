@@ -1,0 +1,43 @@
+{
+  "id": "20261205164437_SELF",
+  "at": "2026-12-05T16:44:37+09:00",
+  "ms": 1796456677734,
+  "source": "self",
+  "status": "pending",
+  "sig": "화면 단위 신규 방식 플랜 n.n screens.greenfield screens.csv kind 열 을 stageapplies 에 반영",
+  "title": "화면 단위 신규 방식(플랜 3.8.4 screens.greenfield, screens.csv kind 열)을 stageApplies 에 반영",
+  "evidence": "플랜 216~217줄. 이번 stageApplies 는 프로젝트 kind 만 봄",
+  "targets": [
+    "tools/VibeManager/vibe-ctx.js",
+    "tools/Harness/vibe_ctx.py",
+    "tools/VibeManager/test/t_spec_ctx.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_skills.js",
+    "tools/VibeManager/test/t_vibe_ctx.js",
+    "tools/VibeManager/test/t_vm_projects.js"
+  ],
+  "before_after": "stageApplies(단계, ctx) → stageApplies(단계, ctx, 화면ID) 로 전환 프로젝트 안 신규 화면은 단계 2 대상 아님",
+  "verify": "node tools/VibeManager/test/t_spec_ctx.js 에 섞인 경우 사례 추가. 반영 전 미측정",
+  "rollback": ".bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205161947_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_skills.js",
+    "tools/VibeManager/test/t_vibe_ctx.js",
+    "tools/VibeManager/test/t_vm_projects.js"
+  ],
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

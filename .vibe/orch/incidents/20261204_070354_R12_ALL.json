@@ -16,7 +16,7 @@
     "file": "",
     "result": ".vibe/orch/selfcheck/result.json"
   },
-  "status": "acting",
+  "status": "resolved",
   "notice": false,
   "actions": [
     {
@@ -57,6 +57,12 @@
       "turns": 24,
       "costUsd": 1.0695729999999999,
       "files": []
+    },
+    {
+      "at": "2026-12-04T19:13:46+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S8 항목에서 사라짐",
+      "grade": "A"
     }
   ],
   "handler": {

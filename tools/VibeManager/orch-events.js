@@ -37,7 +37,9 @@ function rotate(f) {
 /** 사건 1건 기록. 반환 = 기록한 객체(기록 실패여도 객체는 돌려준다 — 구독자 전달용) */
 function emit(type, data) {
   const ms = Date.now();
-  const ev = Object.assign({ at: nowLocal(ms), ms, type: String(type), src: 'vm', pid: process.pid }, data || {});
+  // 개선안 20261201065648_REVIEW_3: 기록 시각(at, ms)은 data 가 덮어쓰지 못함(chain.unv 5줄 at 이 분류 파일 시각으로 남던 결함). src, pid 는 종전대로 data 우선
+  const rest = Object.assign({}, data || {}); delete rest.at; delete rest.ms;
+  const ev = Object.assign({ at: nowLocal(ms), ms, type: String(type), src: 'vm', pid: process.pid }, rest);
   const f = file();
   if (f) { try { rotate(f); fs.appendFileSync(f, JSON.stringify(ev) + '\n', 'utf8'); } catch { } }
   for (const fn of listeners) { try { fn(ev); } catch { } }

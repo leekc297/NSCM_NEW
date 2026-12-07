@@ -1,0 +1,133 @@
+{
+  "id": "20261204194556_SELF",
+  "at": "2026-12-04T19:45:56+09:00",
+  "ms": 1796381156756,
+  "source": "self",
+  "status": "applied",
+  "sig": "to be 제안 시험 신규 n종을 안 선택과 항목 조정으로 각각 생성 scm 계획과 mes 비교",
+  "title": "TO-BE 제안 시험(신규 1종을 안 선택과 항목 조정으로 각각 생성, SCM 계획과 MES 비교)",
+  "evidence": "요청 글 '신규 1종을 안 선택과 항목 조정 둘 다로 만들어 결과 3종 확인', '업무 SCM 계획과 MES 로 각각 제안을 만들어 그리드·컴포넌트 후보가 달라지는지 확인'",
+  "targets": [
+    "Doc/vm_multi_project/p6/tobe_test.json (신규)"
+  ],
+  "before_after": "없음 → 시험 A 안 선택만, 시험 B 안 선택 + 라디오 2개 + 직접 입력 1개. 각각 project.json tobe, vibe/tobe_stack.json, TO-BE RULE 초안 3종 존재와 출처 값. SCM 계획 대 MES 안의 그리드 후보, 컴포넌트 목록 차이 표, 필수 미충족 후보 제외 건수, AI 호출 횟수",
+  "verify": "tobe_test.json: 결과 3종 × 2 존재, SCM/MES 그리드 또는 컴포넌트 후보 차이 1개 이상, 필수 미충족 후보가 안에 0",
+  "rollback": "결과 파일, 임시 폴더 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T21:52:29+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T21:52:48+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5837, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 21:51:07), 정의 정합 통과 · 백업 태그 20261204_self2152"
+    },
+    {
+      "at": "2026-12-04T21:52:52+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04 21:56:19",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-04T21:56:19+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-04 21:56:22",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261204215621_SELF"
+    },
+    {
+      "at": "2026-12-04T21:56:22+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전: tobe_test.json 없음(ls 'No such file or directory', 2026-12-04 21:54:42) → 반영 뒤: 결과 3종 × 2 존재, SCM/MES 그리드와 컴포넌트 후보 차이 15개(그리드 SCM wijmo-flexgrid, ag-grid-enterprise / MES tanstack-table-v8, ag-grid-community), 필수 미충족 후보가 안에 SCM 0, MES 0, 거르기 제외 SCM 14, MES 8, AI 호출 0(빈 항목 0), 2026-12-04 21:55:2 · 변경 4개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/CHANGELOG.md, Doc/vm_multi_project/p6/create_test.json",
+      "log": ".vibe\\logs\\2026-12-04T21-52-53_20261204194556SELF_claude_orch.log",
+      "sec": 202,
+      "costUsd": 1.3185972000000004,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p6/create_test.js",
+        "Doc/vm_multi_project/p6/create_test.json",
+        "Doc/vm_multi_project/p6/tobe_test.json"
+      ]
+    },
+    {
+      "at": "2026-12-04T21:59:59+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5837, FAIL 0), 정의 정합 통과"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796388741355,
+  "autoFp": "952f21996d",
+  "applyStartMs": 1796388772587,
+  "aiEndMs": 1796388975381,
+  "verifyJudge": {
+    "at": "2026-12-04T21:56:19+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261204_self2152",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796388979356,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node %TEMP%/tobe_test_p6/run.js → 'V1 PASS 결과3종x2=true SCM/MES 차이=15 필수미충족 SCM=0 MES=0 B출처=true AI호출 propose=0 aiFill=0 tmp삭제=true'. 결과 JSON 별도 재검사: 결과 파일 A 3/3, B 3/3, 차이 15, 기능표로 다시 센 필수 미충족 안 SCM 0/3, MES 0/3"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p6/tobe_test.json"
+    ],
+    "verify_result": "반영 전: tobe_test.json 없음(ls 'No such file or directory', 2026-12-04 21:54:42) → 반영 뒤: 결과 3종 × 2 존재, SCM/MES 그리드와 컴포넌트 후보 차이 15개(그리드 SCM wijmo-flexgrid, ag-grid-enterprise / MES tanstack-table-v8, ag-grid-community), 필수 미충족 후보가 안에 SCM 0, MES 0, 거르기 제외 SCM 14, MES 8, AI 호출 0(빈 항목 0), 2026-12-04 21:55:20 재검사",
+    "note": "시험 엔진 tools/VibeManager/vm-tobe-propose.js propose, aiFill, commit(고치지 않음). 입력 신규, 규모 M, single, 기본 기능표(미확인). 시험 A = 권장안 선택만, 출처 전부 제안 선택, 초안 17행. 시험 B = 2번 안 + 라디오 2개(fe react19-vite-tailwind → react18-nscm, grid tanstack-table-v8 → ag-grid-community) + 직접 입력 feTemplate=meta-custom-test, 출처 제안 선택 6개, 직접 입력 1개, 초안 13행, 조합 경고 0. SCM 안 3개는 grid 값만 달라 라디오 2개 조정이 안 되어 시험 A, B 입력을 MES 로 함(input.domainWhy). AI 대체 함수로 호출 수를 셈, 실제 Claude 호출 0. 시험 스크립트와 임시 폴더는 %TEMP% 에 두고 실행 뒤 삭제(저장소 targets 밖 파일 0). 전체 시험 run_all.js 는 지시대로 실행 안 함",
+    "followups": [
+      {
+        "title": "SCM 계획 안 3개가 그리드 값만 달라 항목 조정 선택지가 1개 항목뿐",
+        "evidence": "tobe_test.json input.radioKeys.SCM = [grid], 안 NSCM+ag-grid-enterprise, NSCM+react-pivottable, NSCM+wijmo-olap. 모두 NSCM 변형",
+        "targets": [
+          "tools/VibeManager/vm-tobe-propose.js propose 안 3개 고르기(178행)"
+        ],
+        "before_after": "같은 기본 조합 변형만 3안 → 기본 조합이 다른 후보가 있으면 최소 1안은 다른 기본 조합에서 고름",
+        "verify": "propose({needs: needsFor('SCM'), scale:'M', tenancy:'single'}) 안의 base 종류 수: 지금 1(NSCM) → 기대 2 이상. 다른 기본 조합 후보가 필수 기능을 채우는지는 반영 전 미측정",
+        "rollback": "178행 선택 규칙 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204194556_SELF",
+  "earlyClosed": "2026-12-04T21:56:19+09:00"
+}

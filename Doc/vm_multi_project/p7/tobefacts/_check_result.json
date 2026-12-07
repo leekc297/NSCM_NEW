@@ -1,0 +1,54 @@
+{
+ "v1a_screens_csv": 244,
+ "v1a_tsx_glob": 244,
+ "v1a_pass": true,
+ "v1b_sites_csv": 217,
+ "v1b_sites_grep": 217,
+ "v1b_called_sp": 164,
+ "v1b_called_not_in_routes": [],
+ "v1b_pass": true,
+ "miss": 174,
+ "miss_matcher_suspect": [],
+ "miss_bad_source": [],
+ "grid_columns_csv": 2606,
+ "grid_columns_grep": 2606,
+ "search_fields_csv": 796,
+ "search_fields_grep": 796,
+ "pr_master_060_calls": [
+  [
+   "55",
+   "GET",
+   "/api/pr/work",
+   "packages/api/src/routes/pr.routes.ts:1459",
+   "SP_WEB_PR_WORK_LIST"
+  ],
+  [
+   "66",
+   "GET",
+   "/api/pr/model-bom",
+   "packages/api/src/routes/pr.routes.ts:1543",
+   "SP_WEB_PR_MODEL_BOM_LIST"
+  ],
+  [
+   "78",
+   "POST",
+   "/api/pr/model-bom",
+   "(대응 엔드포인트 없음)",
+   ""
+  ],
+  [
+   "79",
+   "PUT",
+   "/api/pr/model-bom/:p",
+   "(대응 엔드포인트 없음)",
+   ""
+  ],
+  [
+   "86",
+   "DELETE",
+   "/api/pr/model-bom/:p",
+   "(대응 엔드포인트 없음)",
+   ""
+  ]
+ ]
+}

@@ -11,6 +11,7 @@ const fs = require('fs'); const path = require('path');
 const DAY = 86400000;
 const BE_DAILY = /^nscm\.(\d{8})\.log(\.bak_.*)?$/i;
 const SERVER_LOG = /^\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}_[A-Z][A-Z0-9]*(?:_[A-Z][A-Z0-9]*)*(?:_part\d+(?:_\d{8})?)?\.log$/;
+const RUNS_DAILY = /^runs_(\d{8})\.log$/;
 const dayEnd = s => new Date(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8) + 1).getTime(); // 그 날짜가 끝나는 시각
 const low = s => String(s).replace(/\\/g, '/').toLowerCase();
 function readJson(f, d) { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return d; } }
@@ -37,6 +38,12 @@ function candidates(o) {
     let st; try { st = fs.statSync(full); } catch { continue; } if (st.mtimeMs >= limit) continue;
     out.push({ file: path.relative(root, full).replace(/\\/g, '/'), full, bytes: st.size, why: `서버 출력 로그, 수정 ${new Date(st.mtimeMs).toISOString().slice(0, 10)}` });
   }
+  // 대상 3 = .vibe/runs_<yyyymmdd>.log(VM 실행 기록 날짜 파일, runs-log.js): 이름 날짜가 보관 일수보다 오래됨. 오늘 파일, 옛 runs.log 는 대상 아님(개선안 20261204152707_SELF)
+  const today = require('./runs-log').ymd(now);
+  for (const n of ls(vibeDir)) {
+    const m = RUNS_DAILY.exec(n); if (!m || m[1] === today || dayEnd(m[1]) >= limit) continue; const full = path.join(vibeDir, n); let st; try { st = fs.statSync(full); } catch { continue; }
+    out.push({ file: path.relative(root, full).replace(/\\/g, '/'), full, bytes: st.size, why: `실행 기록 날짜 ${m[1]}` });
+  }
   return out;
 }
 /** 정리. o.dry = 지우지 않고 목록만. 반환 { off?, keepDays, removed: [], failed: [], bytes } */
@@ -57,4 +64,4 @@ if (require.main === module) { // node log-retention.js <저장소> [--dry] [--d
   for (const x of r.failed) console.log(`실패 ${x.file} ${x.err}`);
   console.log(`합계 ${r.removed.length}개 ${(r.bytes / 1073741824).toFixed(2)}GB · 보관 ${r.keepDays}일`);
 }
-module.exports = { prune, candidates, activeLogs, BE_DAILY, SERVER_LOG };
+module.exports = { prune, candidates, activeLogs, BE_DAILY, SERVER_LOG, RUNS_DAILY };

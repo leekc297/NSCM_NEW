@@ -32,6 +32,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 try:
     import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
 except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+try:  # 개선안 20261205161956_SELF: 프로젝트 종류(AS-IS 단계 2 적용 여부). 해석기를 못 읽으면 종전 동작(전환 프로젝트)
+    from vibe_ctx import resolve as _vc_resolve, stage_applies as _vc_stage
+    ASIS_APPLIES = _vc_stage(_vc_resolve(), 2).get('applies', True)
+except Exception: ASIS_APPLIES = True
 BASELINE = os.path.join(HERE, '_selfcheck_baseline.json')
 OUT = os.path.join(ROOT, 'Doc', 'verify', '_engine_selfcheck.json')
 E2E = os.path.join(ROOT, 'tools', 'E2E')
@@ -157,6 +161,10 @@ def chk_spec_size(prev):
     for r in SPEC_WATCH:
         p = os.path.join(ROOT, r)
         if not os.path.isfile(p):
+            # 개선안 20261205161956_SELF: 신규 프로젝트(AS-IS 단계 대상 아님)는 감시 파일(전환 프로젝트 E2E·판정기)이 처음부터 없을 수 있음.
+            #   직전 기록에도 없던 파일만 빼고, 기록에 있던 파일이 없어지면 종전처럼 실패. 전환 프로젝트는 종전과 같음
+            if not ASIS_APPLIES and r not in (prev or {}):
+                continue
             out.append(f"{r} 파일 없음"); continue
         n = os.path.getsize(p); cur[r] = n
         was = (prev or {}).get(r)
@@ -262,6 +270,7 @@ def load(p, d):
 
 
 def selftest():
+    global ASIS_APPLIES, SPEC_WATCH
     cases = [
         ('정의 안 된 전역(함수 안)', "import os\ndef f():\n    return os.path.join(DOC, 'x')\n", ['DOC']),
         ('정의된 전역', "import os\nDOC = 1\ndef f():\n    return DOC\n", []),
@@ -282,13 +291,22 @@ def selftest():
     f, _ = chk_spec_size({SPEC_WATCH[0]: 10 ** 9})
     c2 = any(SPEC_WATCH[0] in x for x in f)
     print(f"{'OK ' if c2 else 'NG '} 크기 급감 검출"); bad += 0 if c2 else 1
+    keep_ap, keep_sw = ASIS_APPLIES, SPEC_WATCH
+    try:  # 개선안 20261205161956_SELF: 신규 프로젝트 = 기록에 없던 감시 파일 없음은 실패 아님, 기록에 있던 파일 없음은 실패 · 전환 = 종전(실패)
+        SPEC_WATCH = ['__no_such__/x.ts']
+        ASIS_APPLIES = False; n1 = chk_spec_size({})[0]; n2 = chk_spec_size({'__no_such__/x.ts': 5})[0]
+        ASIS_APPLIES = True; n3 = chk_spec_size({})[0]
+    finally:
+        ASIS_APPLIES, SPEC_WATCH = keep_ap, keep_sw
+    c4 = n1 == [] and len(n2) == 1 and len(n3) == 1
+    print(f"{'OK ' if c4 else 'NG '} 감시 파일 없음: 신규 프로젝트 첫 기록 전 = 통과 · 기록 뒤 없어짐 = 실패 · 전환 = 실패"); bad += 0 if c4 else 1
     seen = []
     def one(x):
         seen.append(x)
         return '' if x == 'a' or (x == 'b' and seen.count('b') == 2) else x
     c3 = par_run(['a', 'b', 'c'], one, 3) == ['c'] and seen.count('a') == 1 and seen.count('b') == 2 and seen.count('c') == 2
     print(f"{'OK ' if c3 else 'NG '} 동시 점검: 실패만 혼자 다시, 다시 통과하면 실패 아님, 계속 실패하면 실패"); bad += 0 if c3 else 1
-    print(f"{len(cases) + 3 - bad}/{len(cases) + 3}")
+    print(f"{len(cases) + 4 - bad}/{len(cases) + 4}")
     return 1 if bad else 0
 
 

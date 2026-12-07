@@ -1,0 +1,41 @@
+{
+  "id": "20261204204814_SELF",
+  "at": "2026-12-04T20:48:14+09:00",
+  "ms": 1796384894724,
+  "source": "self",
+  "status": "pending",
+  "sig": "harness.json 직접 읽는 호출부를 loadharness 경유로 non legacy 기본값 합치기",
+  "title": "harness.json 직접 읽는 호출부를 loadHarness 경유로(non-legacy 기본값 합치기)",
+  "evidence": "docPathsLocal(vibe-ctx.js 104줄)과 harnessFileOf 를 쓰는 VM js 40여 파일은 readJson(harnessFileOf(...)) 로 파일 1개만 읽음. NSCM(legacy) 영향 없음",
+  "targets": [
+    "tools/VibeManager/vibe-ctx.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_skills.js",
+    "tools/VibeManager/test/t_vibe_ctx.js",
+    "tools/VibeManager/test/t_vm_projects.js"
+  ],
+  "before_after": "non-legacy: 프로젝트 파일 1개 → 기본값 + 프로젝트 파일 합친 값",
+  "verify": "반영 전 미측정",
+  "rollback": "git checkout -- 대상 파일",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204204054_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_skills.js",
+    "tools/VibeManager/test/t_vibe_ctx.js",
+    "tools/VibeManager/test/t_vm_projects.js"
+  ],
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

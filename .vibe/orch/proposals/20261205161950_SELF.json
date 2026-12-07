@@ -1,0 +1,124 @@
+{
+  "id": "20261205161950_SELF",
+  "at": "2026-12-05T16:19:50+09:00",
+  "ms": 1796455190273,
+  "source": "self",
+  "status": "applied",
+  "sig": "judge.py 기대값 원천 전환과 프로젝트 종류 대상 아님 근거 플랜 n.n",
+  "title": "judge.py 기대값 원천 전환과 프로젝트 종류 대상 아님(근거 = 플랜 3.8.2)",
+  "evidence": "judge.py asisfacts 24곳, 3867줄 '해당없음은 원문·메타 근거가 있는 것만'. 신규 프로젝트의 AS-IS 실측, 차등 검증 행에 줄 근거가 없음",
+  "targets": [
+    "tools/Harness/verify/judge.py"
+  ],
+  "before_after": "AS-IS 실측, 차등 검증 행 → greenfield 면 ctx stageApplies 근거로 대상 아님(NA, 근거 '신규 프로젝트, 플랜 3.8.2'). 기대값 원천 ctx expectDir. CheckList 머리에 원천 없는 행 수(플랜 580줄)",
+  "verify": "시험 프로젝트 판정 결과의 대상 아님 행 중 미검증 표시 행 수: 반영 전 미측정 → 반영 뒤 기대 0. NSCM 판정 코드 경로 변경 없음(judge_*_selftest 통과 수 반영 전과 같음)",
+  "rollback": ".bak 사본으로 되돌림",
+  "impact": "core",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T18:02:22+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T18:03:21+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5964, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:59:07), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261205_self1802"
+    },
+    {
+      "at": "2026-12-05T18:03:24+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 18:07:47",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T18:10:13+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5964, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 18:10:14",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261205181013_SELF"
+    },
+    {
+      "at": "2026-12-05T18:10:14+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 18:06:59 실행. py_compile COMPILE_OK, CRLF 4135/LF 4135, 0x08 0건. 시험 프로젝트 대상 아님 행 중 미검증 표시 3 → 0. judge_*_selftest 통과 수 11/7/22 → 11/7/22(변경 없음). git diff --stat: judge.py 93 insertions, 22 deletions(asisfacts 경로 21곳 XP 전환, judge_at.json 1줄) · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-05T18-03-25_20261205161950SELF_claude_orch.log",
+      "sec": 259,
+      "costUsd": 2.0686708000000005,
+      "files": [
+        "tools/Harness/verify/judge.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796461340618,
+  "autoFp": "10bdcee54d",
+  "applyStartMs": 1796461404181,
+  "aiEndMs": 1796461664392,
+  "verifyJudge": {
+    "at": "2026-12-05T18:07:47+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5964, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261205_self1802",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796461813534,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python %TEMP%/jg_sel/gf_test.py (kind greenfield 시험 프로젝트, 원장 6행 중 AS-IS 실측, 차등 검증 행 3) → 반영 전 judge 사본: '대상 아님 0 미검증 표시 3', 반영 뒤: '대상 아님 3 미검증 표시 0'. judge_at.json {\"specNoSource\": 1, \"projectKind\": \"greenfield\"}. judge_e4f1/lockfile/popup_selftest --selftest PASS/FAIL 반영 전 (11,0)(7,0)(22,0) → 반영 뒤 (11,0)(7,0)(22,0) same. NSCM ctx kind conversion, XP == 종전 P('Doc','asisfacts',…) True, new_project_na 0행"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/judge.py"
+    ],
+    "verify_result": "2026-12-05 18:06:59 실행. py_compile COMPILE_OK, CRLF 4135/LF 4135, 0x08 0건. 시험 프로젝트 대상 아님 행 중 미검증 표시 3 → 0. judge_*_selftest 통과 수 11/7/22 → 11/7/22(변경 없음). git diff --stat: judge.py 93 insertions, 22 deletions(asisfacts 경로 21곳 XP 전환, judge_at.json 1줄)",
+    "note": "XP(), _judge_ctx(), asis_stage_row(), new_project_na(), spec_no_source()를 추가함. 전환 프로젝트는 Doc/asisfacts 경로를 그대로 쓰고 행을 바꾸지 않음. 신규 프로젝트는 vibe_ctx stage_applies 단계 2 사유로 AS-IS 실측, 차등 검증 행을 NA로 표시하고, 원장 쓰기 직전 모든 판정 단계 뒤에 적용함. 원천 없는 행 수는 judge_at.json specNoSource와 실행 출력에 남김. CheckList 머리 표시는 make_verify_docs.py가 대상 밖이라 followups에 적음. 반영 전 사본을 %TEMP%에서 돌려 공통 행 2건의 미검증 사유 문구가 반영 뒤 실행과 다르며, 측정 대상 3행과는 관계없음. 엔진 자기점검 게이트는 VMO가 실행함.",
+    "followups": [
+      {
+        "title": "CheckList 머리에 요구 원천 없는 행 수 표시(플랜 580줄)",
+        "evidence": "judge.py가 신규 프로젝트에서 Doc/verify/<ID>/judge_at.json specNoSource를 씀(시험 프로젝트 값 1). CheckList 머리를 만드는 make_verify_docs.py는 이 값을 읽지 않음",
+        "targets": [
+          "tools/Harness/verify/make_verify_docs.py"
+        ],
+        "before_after": "신규 프로젝트 CheckList 머리 원천 없는 행 수 표시 없음 → judge_at.json specNoSource를 읽어 '요구 원천 없는 행 N' 표시. 전환 프로젝트는 키가 없어 표시하지 않음",
+        "verify": "시험 프로젝트(%TEMP%/jg_sel/gf) CheckList 머리의 원천 없는 행 수: 반영 전 미측정 → 반영 뒤 기대 1. NSCM 화면 CheckList 머리 변경 없음",
+        "rollback": ".bak 사본으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205161950_SELF"
+}

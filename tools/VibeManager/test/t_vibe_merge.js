@@ -11,6 +11,7 @@
 //     M7 값 빠짐 = MISSING_VALUE 오류(rows BASE-TPL 행, text 모드)
 //     M8 모르는 변수 = UNKNOWN_NAME 오류(변수 사전 지정 때), 사전 없으면 값 빠짐 오류
 //     M9 같은 이름: P3 는 덮어쓰지 않고 멈춤(inherit_format.md 17줄). 같은 행 키 = DUP_KEY, 문구는 읽는 순서 BASE → PROJECT. 같은 file 두 항목 = MANIFEST
+//     M11 신규 프로젝트(greenfield, generative) 요구 원장 판 적용, 전환은 바이트 같음, 초안 표시, 대상 아님 행 빼기, 색인 CSV 읽기
 //     M10 vibe-merge.js --selftest 22건 표본(S1~S22, 개선안 20261202212523_SELF): lb, RESERVED, EOL_MIXED, DUP_ORD, FRAME_COUNT, LAYER, SEP_MIXED, whole, sha256 대조, detectFormat
 'use strict';
 const path = require('path');
@@ -206,6 +207,62 @@ const lay3 = n => (n % 3 === 1 ? 'BASE' : n % 3 === 2 ? 'PROJECT' : 'PACK');
   ok(all[0].match === true && all[1].match === false, 'M10 S21 mergeAll sha256 대조');
   const f = detectFormat(orig);
   ok(f.bom && f.eol === 'CRLF' && f.final_newline && f.encoding === 'utf-8', 'M10 S22 detectFormat');
+}
+
+// ── M11 신규 프로젝트 요구 원장 판(개선안 20261205161958_SELF, 2026-12-05) ──
+//   greenfield 면 AS-IS 의존 행을 판 문장으로 바꿔 합침, 전환은 바이트 같음, 확정 전 판은 초안 표시, 시험은 자동 확정
+{
+  const { loadSpecIndex, parseCsv } = vm;
+  const orig = Buffer.from('id,v\nR1,a\nR2,asis {{x}}\nR3,c\n', 'utf8');
+  const { entry } = roundTrip(orig, '\n', n => (n === 2 ? 'BASE-TPL' : 'BASE'));
+  const e = { ...entry, file: 'rules.csv' };
+  const spec = [{ file: 'rules.csv', key: 'R2', text: 'R2,spec {{feRoot}}', status: '초안' }];
+
+  // 전환(kind 없음, conversion)은 spec 을 읽지 않음 → 원문 바이트 같음(게이트 6)
+  ok(merge(e, VALS, { spec }).equals(orig), 'M11 kind 없음 = spec 무시, 원문 바이트 같음');
+  ok(merge(e, VALS, { kind: 'conversion', spec }).equals(orig), 'M11 conversion = spec 무시, 원문 바이트 같음');
+
+  // greenfield: R2 행이 판 문장으로 바뀜(BASE-TPL 이라 자리표시 치환)
+  const rep = [];
+  const g = merge(e, VALS, { kind: 'greenfield', spec, specReport: rep });
+  ok(g.toString('utf8') === 'id,v\nR1,a\nR2,spec nscm-fe\nR3,c\n', 'M11 greenfield AS-IS 의존 행 → 판 문장으로 합침');
+  ok(rep.length === 1 && rep[0].action === 'SWAP' && rep[0].draft === true && rep[0].status === '초안', 'M11 확정 전 판 = 초안 표시');
+  const rep2 = [];
+  merge(e, VALS, { kind: 'greenfield', spec, specAutoConfirm: true, specReport: rep2 });
+  ok(rep2[0].draft === false && rep2[0].status === '확정', 'M11 시험용 자동 확정 = 확정');
+  ok(merge({ ...e, kind: 'greenfield' }, VALS, { spec }).equals(g), 'M11 manifest.kind greenfield 도 같은 결과');
+
+  // 대상 아님 행은 뺌(parts 틀, head/sep/tail 틀)
+  const drop = [{ file: 'rules.csv', key: 'R3', status: '초안(신규 대상 아님)' }];
+  ok(merge(e, VALS, { kind: 'greenfield', spec: drop }).toString('utf8') === 'id,v\nR1,a\nR2,asis {{x}}\n', 'M11 대상 아님 마지막 행 뺌(parts 틀)');
+  const drop1 = [{ file: 'rules.csv', key: 'R1', status: '초안(신규 대상 아님)' }];
+  ok(merge(e, VALS, { kind: 'greenfield', spec: drop1 }).toString('utf8') === 'id,v\nR2,asis {{x}}\nR3,c\n', 'M11 대상 아님 첫 행 뺌(parts 틀)');
+  const hst = { file: 'h.csv', mode: 'rows', eol: 'LF', bom: false, final_newline: true, frame: { head: 'h\n', sep: '\n', tail: '\n' },
+    layers: { BASE: [{ key: 'a', ord: 10, text: 'A' }, { key: 'b', ord: 20, text: 'B' }, { key: 'c', ord: 30, text: 'C' }] } };
+  ok(merge(hst, VALS, { kind: 'greenfield', spec: [{ file: 'h.csv', key: 'b', drop: true }] }).toString() === 'h\nA\nC\n', 'M11 대상 아님 행 뺌(head/sep/tail 틀)');
+
+  // 판 문장 없는 초안 = 원문 유지 + TEXT_PENDING, 원문에 없는 키 = NO_ROW
+  const rep3 = [];
+  const p = merge(e, VALS, { kind: 'greenfield', spec: [{ file: 'rules.csv', key: 'R1', status: '초안' }, { file: 'rules.csv', key: 'R9', text: 'x' }], specReport: rep3 });
+  ok(p.equals(orig) && rep3.map(r => r.action).sort().join(',') === 'NO_ROW,TEXT_PENDING', 'M11 판 문장 없음 = 원문 유지(TEXT_PENDING), 없는 키 = NO_ROW');
+  ok(errCode(() => merge(e, VALS, { kind: 'greenfield', spec: [{ file: 'rules.csv', key: 'R1', text: 'a' }, { file: 'rules.csv', key: 'R1', text: 'b' }] })) === 'SPEC', 'M11 판 같은 키 2개 = SPEC');
+
+  // whole, text 파일 전체 판(key '*')
+  ok(merge({ file: 'hook.md', mode: 'whole', content: 'asis' }, VALS, { kind: 'greenfield', spec: [{ file: 'hook.md', key: '*', text: 'spec' }] }).toString() === 'spec', 'M11 whole 파일 전체 판');
+  ok(merge({ file: 'hook.md', mode: 'text', eol: 'LF', bom: false, final_newline: true, content: 'asis\n' }, VALS, { kind: 'generative', spec: [{ file: 'hook.md', key: 'H1', text: 'spec {{feRoot}}' }] }).toString() === 'spec nscm-fe\n', 'M11 text 파일 판(항목 1개, generative)');
+
+  // mergeAll: manifest.kind 로 판 적용, 파일별 초안 수
+  const all = mergeAll({ kind: 'greenfield', files: [e, { file: 'w.txt', mode: 'whole', content: 'w' }] }, VALS, { spec });
+  ok(all[0].specDraft === 1 && all[0].spec[0].key === 'R2' && all[1].spec === undefined, 'M11 mergeAll 파일별 초안 수');
+  const conv = mergeAll({ files: [{ ...e, sha256: vm.sha256(orig) }] }, VALS, { spec });
+  ok(conv[0].match === true && conv[0].spec === undefined, 'M11 mergeAll 전환 = sha256 같음');
+
+  // 색인 CSV 읽기(spec_draft_index.csv 열 모양)
+  const csv = '﻿순번,항목,파일,분류,종류,제목,판 파일,상태\r\n1,CR-029,tools/r.csv,BASE-TPL,"룰, 문서","a ""b""",p/r.csv.spec.md,초안\r\n2,CR-101,tools/r.csv,BASE,룰,t,p/r.csv.spec.md,초안(신규 대상 아님)\r\n';
+  const idx = loadSpecIndex(csv);
+  ok(idx.length === 2 && idx[0].key === 'CR-029' && idx[0].layer === 'BASE-TPL' && idx[1].status === '초안(신규 대상 아님)', 'M11 색인 CSV 읽기(따옴표 쉼표, BOM, CRLF)');
+  ok(parseCsv('a,"x\ny",b')[0][1] === 'x\ny', 'M11 CSV 따옴표 안 줄바꿈');
+  ok(errCode(() => loadSpecIndex('a,b\n1,2\n')) === 'SPEC', 'M11 색인 열 없음 = SPEC');
 }
 
 console.log(fails ? `SOME FAIL ${fails}/${passes + fails}` : `ALL PASS ${passes}/${passes}`);

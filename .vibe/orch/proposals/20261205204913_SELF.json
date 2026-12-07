@@ -1,0 +1,26 @@
+{
+  "id": "20261205204913_SELF",
+  "at": "2026-12-05T20:49:13+09:00",
+  "ms": 1796471353479,
+  "source": "self",
+  "status": "pending",
+  "sig": "doc_style.py 위반 n 일 때 이전 위반 보고 csv 가 남음",
+  "title": "doc_style.py 위반 0 일 때 이전 위반 보고 csv 가 남음",
+  "evidence": "tools/Docs/doc_style.py 406~416줄 after_save 와 CLI 경로는 rows 0 이면 report() 를 부르지 않음. 20:46 REPORT.md 위반 0 검사 뒤에도 _doc_style/REPORT.md.style.csv(20:10, L103 위반 1행)가 그대로 남음",
+  "targets": [
+    "tools/Docs/doc_style.py"
+  ],
+  "before_after": "위반 0 이면 csv 유지 → 위반 0 이어도 기존 .style.csv 가 있으면 머리 줄만 남겨 덮음",
+  "verify": "위반 있는 사본 md 검사 → 고친 뒤 재검사 → csv 행 수: 반영 전 미측정, 기대 머리 줄 1행",
+  "rollback": "doc_style.py 백업에서 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205203453_SELF",
+  "kind": "fix"
+}

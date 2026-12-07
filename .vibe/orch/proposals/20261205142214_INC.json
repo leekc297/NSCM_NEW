@@ -1,0 +1,30 @@
+{
+  "id": "20261205142214_INC",
+  "at": "2026-12-05T14:22:14+09:00",
+  "ms": 1796448134957,
+  "source": "incident",
+  "status": "pending",
+  "sig": "추가 항목 이관 기록 반영 실패한 문구가 un 실패 시각 판정에서 반영 실패로 셈",
+  "title": "추가 항목 이관 기록 '반영 실패한 …' 문구가 U21, 실패 시각 판정에서 반영 실패로 셈",
+  "evidence": "사건 20261205_132928_R12_ALL key S13|U21|count|20261205132805_SELF|1796444886000 · orch-batch.js:645 문구 '반영 실패한 ${cur.id} 의 추가 항목' · orch-usercheck.js:586 isFail · orch-propstate.js:12 lastFailMs 정규식 /^(반영 실패(?!\\s*진단)|…)/ · orch-batch.js:476 · orch-improve.js:559 · node 재현 2026-12-05 14:21 20261205132805_SELF(pending) lastFailMs 13:28:06",
+  "targets": [
+    "tools/VibeManager/orch-batch.js",
+    "tools/VibeManager/orch-propstate.js",
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/orch-improve.js",
+    "tools/VibeManager/test/t_orch_usercheck.js"
+  ],
+  "before_after": "orch-batch.js:645 문구 '반영 실패한 X 의 추가 항목 N건 포함됨: …' → '추가 항목 N건 포함됨(반영 실패한 X 에서): …'. orch-propstate.js 에 isFailLine(what) 추가: '반영 실패'로 시작하되 '반영 실패 진단', '반영 실패(준비 확인)', '반영 실패한' 은 뺌. orch-usercheck.js:586, orch-propstate.js:12 lastFailMs, orch-batch.js:476, orch-improve.js:559 가 이 함수를 씀. 이미 남은 기록 줄도 '반영 실패한' 제외로 빠짐",
+  "verify": "node tools/VibeManager/test/run_all.js · t_orch_usercheck.js 에 표본 추가(history '반영 실패한 A 의 추가 항목 1건 포함됨' 만 있는 pending 안 = U21 실패 0건, '반영 실패. 검증 실패' = 1건) · 지금 잰 값: 20261205132805_SELF 실패 줄 1건, lastFailMs 2026-12-05 13:28:06(14:21 node 재현). 이 안만으로 기대값 = 실패 줄 0건, lastFailMs = 안 생성 시각 13:28:05. U21 24시간 건수 3 → 2(14:37 지나면 1)",
+  "rollback": "대상 5개 파일을 반영 전 백업(.bak_<날짜>_self<시각>)으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "오판 1건(20261205132805_SELF 13:28:06 줄). 같은 원인 U21 오판은 이번이 처음이고, 20261204121911_INC, 20261204035043_VISION 은 원인이 달라 L3 조건(같은 원인 2건 이상) 아님",
+  "incident": "20261205_132928_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

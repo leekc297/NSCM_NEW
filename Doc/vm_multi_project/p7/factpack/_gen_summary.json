@@ -1,0 +1,90 @@
+{
+ "made_at": "2026-12-05 11:05:45",
+ "src": "C:/Projects/SAMWON_PartnerERP/asis_source",
+ "screens": [
+  {
+   "screen": "w_pr_master_060",
+   "chain": "w_pr_master_060 > w_common_r23_v > w_common > window",
+   "files": [
+    "Doc/vm_multi_project/p7/factpack/w_pr_master_060/members.csv",
+    "Doc/vm_multi_project/p7/factpack/w_pr_master_060/controls.csv",
+    "Doc/vm_multi_project/p7/factpack/w_pr_master_060/events.csv",
+    "Doc/vm_multi_project/p7/factpack/w_pr_master_060/endpoints.csv",
+    "Doc/vm_multi_project/p7/factpack/w_pr_master_060/dw_links.csv",
+    "Doc/vm_multi_project/p7/factpack/w_pr_master_060/unresolved.csv",
+    "Doc/vm_multi_project/p7/factpack/w_pr_master_060/dw_objects.csv",
+    "Doc/vm_multi_project/p7/factpack/w_pr_master_060/dw_columns.csv",
+    "Doc/vm_multi_project/p7/factpack/w_pr_master_060/dw_controls.csv",
+    "Doc/vm_multi_project/p7/factpack/w_pr_master_060/control_props.csv"
+   ],
+   "rows": {
+    "members.csv": 262,
+    "controls.csv": 23,
+    "events.csv": 126,
+    "endpoints.csv": 37,
+    "dw_links.csv": 16,
+    "unresolved.csv": 0,
+    "dw_objects.csv": 8,
+    "dw_columns.csv": 61,
+    "dw_controls.csv": 48,
+    "control_props.csv": 240
+   }
+  },
+  {
+   "screen": "w_cm_master_115",
+   "chain": "w_cm_master_115 > w_common_popup > window",
+   "files": [
+    "Doc/vm_multi_project/p7/factpack/w_cm_master_115/members.csv",
+    "Doc/vm_multi_project/p7/factpack/w_cm_master_115/controls.csv",
+    "Doc/vm_multi_project/p7/factpack/w_cm_master_115/events.csv",
+    "Doc/vm_multi_project/p7/factpack/w_cm_master_115/endpoints.csv",
+    "Doc/vm_multi_project/p7/factpack/w_cm_master_115/dw_links.csv",
+    "Doc/vm_multi_project/p7/factpack/w_cm_master_115/unresolved.csv",
+    "Doc/vm_multi_project/p7/factpack/w_cm_master_115/dw_objects.csv",
+    "Doc/vm_multi_project/p7/factpack/w_cm_master_115/dw_columns.csv",
+    "Doc/vm_multi_project/p7/factpack/w_cm_master_115/dw_controls.csv",
+    "Doc/vm_multi_project/p7/factpack/w_cm_master_115/control_props.csv"
+   ],
+   "rows": {
+    "members.csv": 91,
+    "controls.csv": 9,
+    "events.csv": 77,
+    "endpoints.csv": 3,
+    "dw_links.csv": 4,
+    "unresolved.csv": 0,
+    "dw_objects.csv": 3,
+    "dw_columns.csv": 15,
+    "dw_controls.csv": 16,
+    "control_props.csv": 150
+   }
+  },
+  {
+   "screen": "w_pr_master_270",
+   "chain": "w_pr_master_270 > w_common_r22 > w_common > window",
+   "files": [
+    "Doc/vm_multi_project/p7/factpack/w_pr_master_270/members.csv",
+    "Doc/vm_multi_project/p7/factpack/w_pr_master_270/controls.csv",
+    "Doc/vm_multi_project/p7/factpack/w_pr_master_270/events.csv",
+    "Doc/vm_multi_project/p7/factpack/w_pr_master_270/endpoints.csv",
+    "Doc/vm_multi_project/p7/factpack/w_pr_master_270/dw_links.csv",
+    "Doc/vm_multi_project/p7/factpack/w_pr_master_270/unresolved.csv",
+    "Doc/vm_multi_project/p7/factpack/w_pr_master_270/dw_objects.csv",
+    "Doc/vm_multi_project/p7/factpack/w_pr_master_270/dw_columns.csv",
+    "Doc/vm_multi_project/p7/factpack/w_pr_master_270/dw_controls.csv",
+    "Doc/vm_multi_project/p7/factpack/w_pr_master_270/control_props.csv"
+   ],
+   "rows": {
+    "members.csv": 221,
+    "controls.csv": 21,
+    "events.csv": 98,
+    "endpoints.csv": 30,
+    "dw_links.csv": 6,
+    "unresolved.csv": 0,
+    "dw_objects.csv": 5,
+    "dw_columns.csv": 34,
+    "dw_controls.csv": 31,
+    "control_props.csv": 203
+   }
+  }
+ ]
+}

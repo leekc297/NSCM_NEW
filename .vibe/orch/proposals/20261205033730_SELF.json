@@ -1,0 +1,29 @@
+{
+  "id": "20261205033730_SELF",
+  "at": "2026-12-05T03:37:30+09:00",
+  "ms": 1796409450422,
+  "source": "self",
+  "status": "pending",
+  "sig": "selftest_all.js 축 팩 이름 검사가 nscm 기본 팩 이름만 받음",
+  "title": "selftest_all.js 축 팩 이름 검사가 NSCM 기본 팩 이름만 받음",
+  "evidence": "tools/packs/selftest_all.js:75 axis.nscm !== n.name 이면 오류. contract_v1.json:21 asisLang nscm = csharp-winforms. powerbuilder, tobe-db mssql 등 다른 프로젝트 팩은 전부 FAIL",
+  "targets": [
+    "tools/packs/selftest_all.js"
+  ],
+  "before_after": "축 팩 이름이 nscm 과 다르면 오류 → nscm 과 다르면 참고(otherProject)로만 적고 오류로 보지 않음. 또는 contract_v1.json axes 에 허용 팩 목록 추가",
+  "verify": "node tools/packs/selftest_all.js --only powerbuilder --no-run : 지금 SOME FAIL 0/1(errors '축 asisLang 팩 이름 csharp-winforms 과 다름') → 기대 ALL PASS 1/1",
+  "rollback": "selftest_all.js 75줄 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230917_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

@@ -1,0 +1,245 @@
+﻿screen,file,title,screenId,api_calls,grid_columns,datagrids,datagrid_column_vars
+CM_BOARD_010,packages/web/src/features/screen/CM_BOARD_010.tsx,공지사항,cm_board_010,4,7,1,gridColumns
+CM_CODE_010,packages/web/src/features/screen/CM_CODE_010.tsx,System코드관리,cm_code_010,4,7,1,gridColumns
+CM_CODE_020,packages/web/src/features/screen/CM_CODE_020.tsx,System별 코드관리,cm_code_020,4,20,1,gridColumns
+CM_CODE_030,packages/web/src/features/screen/CM_CODE_030.tsx,System별 코드별 상세코드관리,cm_code_030,5,10,1,detailColumns
+CM_COLUMN_FORMAT_010,packages/web/src/features/screen/CM_COLUMN_FORMAT_010.tsx,항목 표시(Format) 및 편집(Edit) 형식 내역 - P/G용,cm_column_format_010,4,8,1,gridColumns
+CM_COLUMN_FORMAT_020,packages/web/src/features/screen/CM_COLUMN_FORMAT_020.tsx,항목 표시(Format) 및 편집(Edit) 형식 내역,cm_column_format_020,4,5,1,gridColumns
+CM_FAQ_010,packages/web/src/features/screen/CM_FAQ_010.tsx,전산의뢰관리,cm_faq_010,4,8,1,gridColumns
+CM_I18N_010,packages/web/src/features/screen/CM_I18N_010.tsx,,,3,9,1,columns
+CM_MASTER_030,packages/web/src/features/screen/CM_MASTER_030.tsx,샘플개발대장,cm_master_030,1,7,0,
+CM_MASTER_040,packages/web/src/features/screen/CM_MASTER_040.tsx,물품청구대장,cm_master_040,1,7,0,
+CM_MASTER_050,packages/web/src/features/screen/CM_MASTER_050.tsx,거래처MASTER,cm_master_050,1,22,0,
+CM_MASTER_070,packages/web/src/features/screen/CM_MASTER_070.tsx,부서관리,cm_master_070,4,3,1,gridColumns
+CM_MASTER_080,packages/web/src/features/screen/CM_MASTER_080.tsx,제품개발리스트,cm_master_080,1,7,0,
+CM_MASTER_200,packages/web/src/features/screen/CM_MASTER_200.tsx,연결배관샘플리스트,cm_master_200,1,7,0,
+CM_MASTER_210,packages/web/src/features/screen/CM_MASTER_210.tsx,신규제품개발리스트,cm_master_210,2,6,2,masterColumns | detailColumns
+CM_MASTER_220,packages/web/src/features/screen/CM_MASTER_220.tsx,샘플품목관리,cm_master_220,4,20,1,gridColumns
+CM_MASTER_230,packages/web/src/features/screen/CM_MASTER_230.tsx,샘플BOM관리,cm_master_230,2,8,2,masterColumns | detailColumns
+CM_MENU_010,packages/web/src/features/screen/CM_MENU_010.tsx,MENU관리,cm_menu_010,1,7,0,
+CM_MENU_020,packages/web/src/features/screen/CM_MENU_020.tsx,메뉴그룹설정,cm_menu_020,7,9,2,masterColumns | detailColumns
+CM_MENU_030,packages/web/src/features/screen/CM_MENU_030.tsx,사용자별 메뉴설정,cm_menu_030,5,9,2,masterColumns | detailColumns
+CM_SCHEDULE_020,packages/web/src/features/screen/CM_SCHEDULE_020.tsx,사용자 스케줄관리,cm_schedule_020,5,11,2,masterColumns | detailColumns
+CM_TABLE_010,packages/web/src/features/screen/CM_TABLE_010.tsx,프로그램작업용 (DB 테이블 뷰어),cm_table_010,2,6,2,masterColumns | detailColumns
+CM_USER_010,packages/web/src/features/screen/CM_USER_010.tsx,사용자 정보관리,cm_user_010,4,19,0,
+CM_USER_LOGIN,packages/web/src/features/screen/CM_USER_LOGIN.tsx,사용자 로그인현황,cm_user_login,1,5,1,gridColumns
+CM_USER_MEETING_200,packages/web/src/features/screen/CM_USER_MEETING_200.tsx,실장회의록,cm_user_meeting_200,1,5,1,gridColumns
+CM_WINDOW_010,packages/web/src/features/screen/CM_WINDOW_010.tsx,WINDOW관리,cm_window_010,4,3,0,
+CS_MANAGER_MAINT,packages/web/src/features/screen/CS_MANAGER_MAINT.tsx,프로그램 작업용,cs_manager_maint,1,2,1,gridColumns
+CS_MASTER_040,packages/web/src/features/screen/CS_MASTER_040.tsx,바로가기에 사용할 윈도우 정보,cs_master_040,4,6,1,gridColumns
+CUST_QA_INPUT_010,packages/web/src/features/screen/CUST_QA_INPUT_010.tsx,협력사 검사성적서 작성,cust_qa_input_010,1,6,1,gridColumns
+CUST_QA_LIST_010,packages/web/src/features/screen/CUST_QA_LIST_010.tsx,협력사 검사성적서 등록 현황,cust_qa_list_010,4,10,1,gridColumns
+DAILY_CHECK_LIST_010,packages/web/src/features/screen/DAILY_CHECK_LIST_010.tsx,일일체크리스트,daily_check_list_010,5,9,2,masterColumns | detailColumns
+DS_ZIG_010,packages/web/src/features/screen/DS_ZIG_010.tsx,"작업의뢰요청(지그,일반)",ds_zig_010,4,15,1,gridColumns
+FI_COM_050,packages/web/src/features/screen/FI_COM_050.tsx,환율/금속가격(LME),fi_com_050,5,25,2,masterColumns | detailColumns
+GM_MASTER_020,packages/web/src/features/screen/GM_MASTER_020.tsx,설비정보,gm_master_020,4,16,1,gridColumns
+GM_MASTER_050,packages/web/src/features/screen/GM_MASTER_050.tsx,설비별 정비점검정보,gm_master_050,5,7,2,masterColumns | detailColumns
+GM_MASTER_060,packages/web/src/features/screen/GM_MASTER_060.tsx,설비별 관리자정보,gm_master_060,5,7,2,masterColumns | detailColumns
+GM_MASTER_070,packages/web/src/features/screen/GM_MASTER_070.tsx,설비별 부품정보,gm_master_070,5,7,1,detailColumns
+GM_MASTER_080,packages/web/src/features/screen/GM_MASTER_080.tsx,설비별 금형정보,gm_master_080,5,6,1,detailColumns
+GM_MASTER_090,packages/web/src/features/screen/GM_MASTER_090.tsx,설비별 재해마스터,gm_master_090,5,3,2,masterColumns | detailColumns
+GM_MASTER_100,packages/web/src/features/screen/GM_MASTER_100.tsx,설비별 안전보호구마스터,gm_master_100,5,3,2,masterColumns | detailColumns
+GM_PROD_080,packages/web/src/features/screen/GM_PROD_080.tsx,설비보전의뢰관리,gm_prod_080,1,3,0,
+GM_PROD_090,packages/web/src/features/screen/GM_PROD_090.tsx,설비별 예방점검 리포트,gm_prod_090,1,3,1,gridColumns
+GW_ESANCTION_010,packages/web/src/features/screen/GW_ESANCTION_010.tsx,전자결재환경설정,gw_esanction_010,1,5,1,gridColumns
+GW_ESANCTION_020,packages/web/src/features/screen/GW_ESANCTION_020.tsx,전자결재라인관리,gw_esanction_020,5,5,2,masterColumns | detailColumns
+GW_ESANCTION_050,packages/web/src/features/screen/GW_ESANCTION_050.tsx,보낸결재함,gw_esanction_050,4,5,1,gridColumns
+GW_ESANCTION_060,packages/web/src/features/screen/GW_ESANCTION_060.tsx,받은결재함,gw_esanction_060,4,5,1,gridColumns
+HR_MASTER_010,packages/web/src/features/screen/HR_MASTER_010.tsx,부서MASTER,hr_master_010,4,3,1,gridColumns
+HR_MASTER_060,packages/web/src/features/screen/HR_MASTER_060.tsx,근무달력MASTER,hr_master_060,4,6,1,gridColumns
+IQC_INPUT_060,packages/web/src/features/screen/IQC_INPUT_060.tsx,가공OQC검사,iqc_input_060,5,11,2,masterColumns | detailColumns
+IQC_INPUT_080,packages/web/src/features/screen/IQC_INPUT_080.tsx,가공OQC검사내역,iqc_input_080,4,7,1,gridColumns
+ITEM_STOCK_100,packages/web/src/features/screen/ITEM_STOCK_100.tsx,소모품구매내역,item_stock_100,4,12,1,gridColumns
+MA_COST_170,packages/web/src/features/screen/MA_COST_170.tsx,제조원가관리,ma_cost_170,5,12,2,masterColumns | detailColumns
+MA_COST_180,packages/web/src/features/screen/MA_COST_180.tsx,4주간원가정보,ma_cost_180,1,1,1,gridColumns
+MA_COST_190,packages/web/src/features/screen/MA_COST_190.tsx,4주간 예상매입매출,ma_cost_190,1,9,1,gridColumns
+MA_COST_210,packages/web/src/features/screen/MA_COST_210.tsx,제조원가관리_일괄조회,ma_cost_210,3,9,2,masterColumns | detailColumns
+MA_COST_500,packages/web/src/features/screen/MA_COST_500.tsx,품목별 제조원가 현황,ma_cost_500,1,1,1,gridColumns
+MC_LAYOUT_010,packages/web/src/features/screen/MC_LAYOUT_010.tsx,생산현장 디지털현황판,mc_layout_010,1,4,1,gridColumns
+MC_MASTER_010,packages/web/src/features/screen/MC_MASTER_010.tsx,설비레이아웃관리,mc_master_010,4,8,1,gridColumns
+MC_MASTER_030,packages/web/src/features/screen/MC_MASTER_030.tsx,공무관리물품,mc_master_030,4,5,1,gridColumns
+MC_WORK_010,packages/web/src/features/screen/MC_WORK_010.tsx,공무업무실적현황,mc_work_010,4,12,1,gridColumns
+MOVE_PLAN_010,packages/web/src/features/screen/MOVE_PLAN_010.tsx,WEEKLY FORECAST,move_plan_010,1,10,1,gridColumns
+PC_LAYOUT_010,packages/web/src/features/screen/PC_LAYOUT_010.tsx,전산물품레이아웃배치도,pc_layout_010,4,8,1,gridColumns
+PC_MASTER_010,packages/web/src/features/screen/PC_MASTER_010.tsx,전산장비관리,pc_master_010,4,12,1,gridColumns
+PC_PROD_010,packages/web/src/features/screen/PC_PROD_010.tsx,전산보수의뢰관리,pc_prod_010,4,12,1,gridColumns
+PR_CHECK_QA_010,packages/web/src/features/screen/PR_CHECK_QA_010.tsx,협력사 성적서 치수 관리,pr_check_qa_010,4,9,1,gridColumns
+PR_INPUT_010_PART,packages/web/src/features/screen/PR_INPUT_010_PART.tsx,자재입고현황,pr_input_010_part,4,11,1,gridColumns
+PR_INPUT_010_PROC,packages/web/src/features/screen/PR_INPUT_010_PROC.tsx,자재개별입고현황(개선),pr_input_010_proc,4,11,1,gridColumns
+PR_INPUT_020_NEW,packages/web/src/features/screen/PR_INPUT_020_NEW.tsx,생산실적등록,pr_input_020_new,1,8,1,gridColumns
+PR_INPUT_040,packages/web/src/features/screen/PR_INPUT_040.tsx,출하실적등록,pr_input_040,1,12,1,gridColumns
+PR_INPUT_090,packages/web/src/features/screen/PR_INPUT_090.tsx,현장작업지시서,pr_input_090,1,13,1,gridColumns
+PR_INPUT_110,packages/web/src/features/screen/PR_INPUT_110.tsx,일별투입공수입력,pr_input_110,2,15,2,masterColumns | detailColumns
+PR_INPUT_130_PART,packages/web/src/features/screen/PR_INPUT_130_PART.tsx,자재세트입고현황,pr_input_130_part,4,11,1,gridColumns
+PR_INPUT_170,packages/web/src/features/screen/PR_INPUT_170.tsx,생산계획수동편집,pr_input_170,2,18,2,masterColumns | detailColumns
+PR_INPUT_280,packages/web/src/features/screen/PR_INPUT_280.tsx,가공바코드실적처리,pr_input_280,1,12,1,gridColumns
+PR_INPUT_280_NEW,packages/web/src/features/screen/PR_INPUT_280_NEW.tsx,가공바코드실적처리(가공계획조회),pr_input_280_new,1,12,1,gridColumns
+PR_INPUT_300,packages/web/src/features/screen/PR_INPUT_300.tsx,생산실적등록[중간공정-도번별],pr_input_300,4,13,0,
+PR_INPUT_310,packages/web/src/features/screen/PR_INPUT_310.tsx,중간공정계획현황,pr_input_310,1,6,1,gridColumns
+PR_INPUT_410,packages/web/src/features/screen/PR_INPUT_410.tsx,파트별 생산계획(파트그룹),pr_input_410,1,13,1,gridColumns
+PR_INPUT_410_NEW,packages/web/src/features/screen/PR_INPUT_410_NEW.tsx,파트별 생산계획,pr_input_410_new,1,13,1,gridColumns
+PR_INPUT_420_NEW,packages/web/src/features/screen/PR_INPUT_420_NEW.tsx,가공생산진척관리(전표발행),pr_input_420_new,1,20,1,gridColumns
+PR_INPUT_440,packages/web/src/features/screen/PR_INPUT_440.tsx,공정별 생산계획,pr_input_440,1,13,1,gridColumns
+PR_INPUT_460_NEW,packages/web/src/features/screen/PR_INPUT_460_NEW.tsx,준비실적처리(키팅),pr_input_460_new,1,12,0,
+PR_INPUT_490,packages/web/src/features/screen/PR_INPUT_490.tsx,생산전표출력관리,pr_input_490,2,9,2,masterColumns | detailColumns
+PR_INPUT_510_NEW,packages/web/src/features/screen/PR_INPUT_510_NEW.tsx,가공공정 파트별 생산계획(NEW),pr_input_510_new,1,20,1,gridColumns
+PR_INPUT_520,packages/web/src/features/screen/PR_INPUT_520.tsx,공정별 바코드생산실적,pr_input_520,2,16,2,masterColumns | detailColumns
+PR_INPUT_520_POP,packages/web/src/features/screen/PR_INPUT_520_POP.tsx,공정별 바코드생산실적(POPUP),pr_input_520_pop,2,16,2,masterColumns | detailColumns
+PR_INPUT_520_POP_DIV,packages/web/src/features/screen/PR_INPUT_520_POP_DIV.tsx,공정별 바코드생산실적(분할),pr_input_520_pop_div,2,16,2,masterColumns | detailColumns
+PR_INPUT_520_POP_SUB,packages/web/src/features/screen/PR_INPUT_520_POP_SUB.tsx,공정별 바코드생산실적(SUB용접),pr_input_520_pop_sub,2,15,2,masterColumns | detailColumns
+PR_INPUT_540,packages/web/src/features/screen/PR_INPUT_540.tsx,스태커출고계획,pr_input_540,1,8,1,gridColumns
+PR_INPUT_550,packages/web/src/features/screen/PR_INPUT_550.tsx,생산창고 출고계획,pr_input_550,1,8,1,gridColumns
+PR_INPUT_560,packages/web/src/features/screen/PR_INPUT_560.tsx,세트출하처리,pr_input_560,1,10,1,gridColumns
+PR_INPUT_570,packages/web/src/features/screen/PR_INPUT_570.tsx,자동창고관리,pr_input_570,2,8,2,masterColumns | detailColumns
+PR_LABEL_100,packages/web/src/features/screen/PR_LABEL_100.tsx,생산전표출력관리,pr_label_100,3,16,1,gridColumns
+PR_LABEL_200,packages/web/src/features/screen/PR_LABEL_200.tsx,소형라벨출력관리,pr_label_200,3,18,1,gridColumns
+PR_LIST_010,packages/web/src/features/screen/PR_LIST_010.tsx,생산실적현황,pr_list_010,1,14,1,gridColumns
+PR_LIST_040,packages/web/src/features/screen/PR_LIST_040.tsx,가공실적현황,pr_list_040,1,20,1,gridColumns
+PR_LIST_050,packages/web/src/features/screen/PR_LIST_050.tsx,축관실적현황,pr_list_050,1,12,1,gridColumns
+PR_LIST_080,packages/web/src/features/screen/PR_LIST_080.tsx,중간공정실적현황,pr_list_080,1,12,1,gridColumns
+PR_LIST_090,packages/web/src/features/screen/PR_LIST_090.tsx,파트별생산실적현황,pr_list_090,1,12,1,gridColumns
+PR_LIST_120,packages/web/src/features/screen/PR_LIST_120.tsx,제조5팀-가공실적현황,pr_list_120,1,12,1,gridColumns
+PR_LIST_140,packages/web/src/features/screen/PR_LIST_140.tsx,자동용접결과정보,pr_list_140,1,12,0,
+PR_LIST_150,packages/web/src/features/screen/PR_LIST_150.tsx,자동검사결과정보,pr_list_150,1,13,0,
+PR_LIST_160,packages/web/src/features/screen/PR_LIST_160.tsx,설비오류이력현황,pr_list_160,1,3,1,gridColumns
+PR_LIST_170,packages/web/src/features/screen/PR_LIST_170.tsx,모니터링 PDF등록,pr_list_170,2,4,2,masterColumns | detailColumns
+PR_MASTER_001,packages/web/src/features/screen/PR_MASTER_001.tsx,품번 상세 분석,pr_master_001,1,7,0,
+PR_MASTER_010,packages/web/src/features/screen/PR_MASTER_010.tsx,일괄품목정보,pr_master_010,4,19,1,gridColumns
+PR_MASTER_020,packages/web/src/features/screen/PR_MASTER_020.tsx,일괄모델BOM,pr_master_020,4,10,1,gridColumns
+PR_MASTER_030,packages/web/src/features/screen/PR_MASTER_030.tsx,일반간판품목,pr_master_030,4,3,1,gridColumns
+PR_MASTER_040,packages/web/src/features/screen/PR_MASTER_040.tsx,일괄품목BOM,pr_master_040,4,20,1,gridColumns
+PR_MASTER_050,packages/web/src/features/screen/PR_MASTER_050.tsx,모델BOM변경이력,pr_master_050,5,6,2,masterColumns | detailColumns
+PR_MASTER_060,packages/web/src/features/screen/PR_MASTER_060.tsx,모델BOM,pr_master_060,5,11,2,masterColumns | detailColumns
+PR_MASTER_070,packages/web/src/features/screen/PR_MASTER_070.tsx,모델BOM제외조건,pr_master_070,5,4,2,masterColumns | detailColumns
+PR_MASTER_080,packages/web/src/features/screen/PR_MASTER_080.tsx,품번별추가정보,pr_master_080,4,10,1,gridColumns
+PR_MASTER_090,packages/web/src/features/screen/PR_MASTER_090.tsx,품목정보등록,pr_master_090,4,20,1,gridColumns
+PR_MASTER_092,packages/web/src/features/screen/PR_MASTER_092.tsx,품목정보조회,pr_master_092,1,7,0,
+PR_MASTER_100,packages/web/src/features/screen/PR_MASTER_100.tsx,조립공정MASTER,pr_master_100,4,8,1,gridColumns
+PR_MASTER_110_NEW,packages/web/src/features/screen/PR_MASTER_110_NEW.tsx,단품공정MASTER(NEW),pr_master_110_new,4,30,1,gridColumns
+PR_MASTER_120,packages/web/src/features/screen/PR_MASTER_120.tsx,품목BOM관리,pr_master_120,2,13,1,detailColumns
+PR_MASTER_122,packages/web/src/features/screen/PR_MASTER_122.tsx,품목BOM조회,pr_master_122,1,7,1,gridColumns
+PR_MASTER_160,packages/web/src/features/screen/PR_MASTER_160.tsx,사업부MASTER,pr_master_160,4,32,1,gridColumns
+PR_MASTER_190,packages/web/src/features/screen/PR_MASTER_190.tsx,LINE-NO MASTER,pr_master_190,4,5,1,gridColumns
+PR_MASTER_200,packages/web/src/features/screen/PR_MASTER_200.tsx,설계도면관리,pr_master_200,2,4,1,gridColumns
+PR_MASTER_200_VIEW,packages/web/src/features/screen/PR_MASTER_200_VIEW.tsx,설계도면조회,pr_master_200_view,1,4,1,gridColumns
+PR_MASTER_210,packages/web/src/features/screen/PR_MASTER_210.tsx,품목시방관리,pr_master_210,3,6,1,gridColumns
+PR_MASTER_210_VIEW,packages/web/src/features/screen/PR_MASTER_210_VIEW.tsx,품목시방조회,pr_master_210_view,1,6,1,gridColumns
+PR_MASTER_220,packages/web/src/features/screen/PR_MASTER_220.tsx,품목작업표준서관리,pr_master_220,3,7,1,gridColumns
+PR_MASTER_220_VIEW,packages/web/src/features/screen/PR_MASTER_220_VIEW.tsx,품목작업표준서조회,pr_master_220_view,1,7,1,gridColumns
+PR_MASTER_260,packages/web/src/features/screen/PR_MASTER_260.tsx,품목BOM 일괄조회,pr_master_260,6,8,2,masterColumns | detailColumns
+PR_MASTER_280,packages/web/src/features/screen/PR_MASTER_280.tsx,파트MASTER,pr_master_280,4,13,1,gridColumns
+PR_MASTER_350,packages/web/src/features/screen/PR_MASTER_350.tsx,파트별 상세정보관리,pr_master_350,5,4,2,masterColumns | detailColumns
+PR_MEMBER_001,packages/web/src/features/screen/PR_MEMBER_001.tsx,인원현황,pr_member_001,5,8,2,masterColumns | detailColumns
+PR_OUTSIDE_030,packages/web/src/features/screen/PR_OUTSIDE_030.tsx,거래명세서 수정,pr_outside_030,5,8,2,masterColumns | detailColumns
+PR_OUTSIDE_040,packages/web/src/features/screen/PR_OUTSIDE_040.tsx,협력사자재계획현황,pr_outside_040,1,7,1,gridColumns
+PR_OUTSIDE_410,packages/web/src/features/screen/PR_OUTSIDE_410.tsx,4주간 계획수량,pr_outside_410,1,7,1,gridColumns
+PR_OUTSIDE_420,packages/web/src/features/screen/PR_OUTSIDE_420.tsx,거래명세서 발행,pr_outside_420,1,7,1,gridColumns
+PR_OUTSIDE_440,packages/web/src/features/screen/PR_OUTSIDE_440.tsx,자재납품계획(원본기준),pr_outside_440,1,7,1,gridColumns
+PR_OUTSIDE_450,packages/web/src/features/screen/PR_OUTSIDE_450.tsx,4주간 계획 수량(원본기준),pr_outside_450,1,7,1,gridColumns
+PR_OUTSIDE_520,packages/web/src/features/screen/PR_OUTSIDE_520.tsx,거래명세서 발행(부자재),pr_outside_520,1,7,1,gridColumns
+PR_OUTSIDE_530,packages/web/src/features/screen/PR_OUTSIDE_530.tsx,4주간 계획수량(부자재),pr_outside_530,1,7,1,gridColumns
+PR_OUTSIDE_600,packages/web/src/features/screen/PR_OUTSIDE_600.tsx,라벨출력관리,pr_outside_600,4,13,1,gridColumns
+PR_PLAN_010,packages/web/src/features/screen/PR_PLAN_010.tsx,주문UPLOAD,pr_plan_010,3,13,0,
+PR_PLAN_020_NEW,packages/web/src/features/screen/PR_PLAN_020_NEW.tsx,생산계획UPLOAD,pr_plan_020_new,2,20,1,gridColumns
+PR_PLAN_030,packages/web/src/features/screen/PR_PLAN_030.tsx,생산계획현황,pr_plan_030,1,13,1,gridColumns
+PR_PLAN_032,packages/web/src/features/screen/PR_PLAN_032.tsx,생산계획현황(단가표시),pr_plan_032,1,13,1,gridColumns
+PR_PLAN_040,packages/web/src/features/screen/PR_PLAN_040.tsx,자재계획현황,pr_plan_040,1,36,1,gridColumns
+PR_PLAN_040_LG,packages/web/src/features/screen/PR_PLAN_040_LG.tsx,자재계획현황(OUTPUT기준),pr_plan_040_lg,1,36,1,gridColumns
+PR_PLAN_050,packages/web/src/features/screen/PR_PLAN_050.tsx,영업계획현황,pr_plan_050,1,13,1,gridColumns
+PR_PLAN_060,packages/web/src/features/screen/PR_PLAN_060.tsx,생산계획추가입력,pr_plan_060,4,25,1,gridColumns
+PR_PLAN_070,packages/web/src/features/screen/PR_PLAN_070.tsx,생산계획삭제이력,pr_plan_070,1,13,1,gridColumns
+PR_PLAN_170,packages/web/src/features/screen/PR_PLAN_170.tsx,W/O계획정보 강제수정,pr_plan_170,1,8,1,gridColumns
+PR_PLAN_210,packages/web/src/features/screen/PR_PLAN_210.tsx,교차정보MASTER,pr_plan_210,4,3,1,gridColumns
+PR_PLAN_220,packages/web/src/features/screen/PR_PLAN_220.tsx,교차생산 계획순서,pr_plan_220,1,20,1,gridColumns
+PR_PROCESSING_010,packages/web/src/features/screen/PR_PROCESSING_010.tsx,가공전표이력현황,pr_processing_010,1,18,1,gridColumns
+PR_PROC_STOCK_010,packages/web/src/features/screen/PR_PROC_STOCK_010.tsx,공정별 재고현황,pr_proc_stock_010,1,5,1,gridColumns
+PR_SEA_PLAN_060,packages/web/src/features/screen/PR_SEA_PLAN_060.tsx,해상재고입력,pr_sea_plan_060,4,20,1,gridColumns
+PR_SIBANG_LIST_020,packages/web/src/features/screen/PR_SIBANG_LIST_020.tsx,시방LIST관리,pr_sibang_list_020,4,20,1,gridColumns
+PR_STOCK_030,packages/web/src/features/screen/PR_STOCK_030.tsx,매출대비재료비정보,pr_stock_030,1,9,1,gridColumns
+PR_STOCK_040,packages/web/src/features/screen/PR_STOCK_040.tsx,제품재고현황,pr_stock_040,1,8,1,gridColumns
+PR_STOCK_110,packages/web/src/features/screen/PR_STOCK_110.tsx,제품입출고현황,pr_stock_110,3,18,2,masterColumns | detailColumns
+PR_STOCK_150,packages/web/src/features/screen/PR_STOCK_150.tsx,자재개별출고관리,pr_stock_150,4,14,1,gridColumns
+PR_STOCK_460,packages/web/src/features/screen/PR_STOCK_460.tsx,생산파트재고입출고현황,pr_stock_460,2,8,1,gridColumns
+PR_STOCK_470,packages/web/src/features/screen/PR_STOCK_470.tsx,자재개별재고조정,pr_stock_470,4,13,1,gridColumns
+PR_STOCK_480,packages/web/src/features/screen/PR_STOCK_480.tsx,생산재고수불현황,pr_stock_480,1,15,1,gridColumns
+PR_SUPPORT_TIME_001,packages/web/src/features/screen/PR_SUPPORT_TIME_001.tsx,지원시간관리,pr_support_time_001,4,14,1,gridColumns
+PR_SUPPORT_TIME_020,packages/web/src/features/screen/PR_SUPPORT_TIME_020.tsx,지원공수등록(New),pr_support_time_020,1,12,0,
+PR_WORKTIME_001,packages/web/src/features/screen/PR_WORKTIME_001.tsx,근무시간관리,pr_worktime_001,4,14,1,gridColumns
+PR_WORKTIME_020,packages/web/src/features/screen/PR_WORKTIME_020.tsx,근무시간현황(New),pr_worktime_020,1,12,0,
+PR_WORKTIME_030,packages/web/src/features/screen/PR_WORKTIME_030.tsx,인원관리,pr_worktime_030,1,9,0,
+PU_NEED_030_PART,packages/web/src/features/screen/PU_NEED_030_PART.tsx,단품자재필요현황,pu_need_030_part,1,10,1,gridColumns
+PU_NEED_090_PART,packages/web/src/features/screen/PU_NEED_090_PART.tsx,부자재 발주,pu_need_090_part,1,10,1,gridColumns
+PU_OUTPUT_010,packages/web/src/features/screen/PU_OUTPUT_010.tsx,판매및출고등록,pu_output_010,4,13,1,gridColumns
+PU_OUTPUT_050,packages/web/src/features/screen/PU_OUTPUT_050.tsx,사급출고관리,pu_output_050,1,9,1,gridColumns
+PU_PURCHASE_010,packages/web/src/features/screen/PU_PURCHASE_010.tsx,단품자재발주관리,pu_purchase_010,4,12,1,gridColumns
+PU_RACK_MASTER_010,packages/web/src/features/screen/PU_RACK_MASTER_010.tsx,스태커 RACK 관리,pu_rack_master_010,4,5,1,gridColumns
+PU_RAW_STOCK_160,packages/web/src/features/screen/PU_RAW_STOCK_160.tsx,원소재수불현황,pu_raw_stock_160,1,11,1,gridColumns
+PU_READY_STOCK_010,packages/web/src/features/screen/PU_READY_STOCK_010.tsx,생산준비재고관리,pu_ready_stock_010,1,11,1,gridColumns
+PU_SALE_001,packages/web/src/features/screen/PU_SALE_001.tsx,매입매출현황,pu_sale_001,1,8,1,gridColumns
+PU_SALE_P100,packages/web/src/features/screen/PU_SALE_P100.tsx,통합매입매출현황,pu_sale_p100,1,8,1,gridColumns
+PU_STOCK_010,packages/web/src/features/screen/PU_STOCK_010.tsx,자재개별재고조정,pu_stock_010,4,12,1,gridColumns
+PU_STOCK_050,packages/web/src/features/screen/PU_STOCK_050.tsx,자재입고관리,pu_stock_050,4,14,1,gridColumns
+PU_STOCK_060_WH,packages/web/src/features/screen/PU_STOCK_060_WH.tsx,자재파트재고입출고현황,pu_stock_060_wh,1,6,1,gridColumns
+PU_STOCK_070,packages/web/src/features/screen/PU_STOCK_070.tsx,자재세트재고입출고현황,pu_stock_070,1,6,1,gridColumns
+PU_STOCK_080,packages/web/src/features/screen/PU_STOCK_080.tsx,사급재고입출고현황,pu_stock_080,1,6,1,gridColumns
+PU_STOCK_090,packages/web/src/features/screen/PU_STOCK_090.tsx,사급재고조정,pu_stock_090,4,10,1,gridColumns
+PU_STOCK_130,packages/web/src/features/screen/PU_STOCK_130.tsx,자재세트재고조정,pu_stock_130,5,15,2,masterColumns | detailColumns
+PU_STOCK_140,packages/web/src/features/screen/PU_STOCK_140.tsx,자재세트입고관리,pu_stock_140,4,9,1,gridColumns
+PU_STOCK_150,packages/web/src/features/screen/PU_STOCK_150.tsx,자재개별출고관리,pu_stock_150,4,11,1,gridColumns
+PU_STOCK_160,packages/web/src/features/screen/PU_STOCK_160.tsx,자재수불현황,pu_stock_160,1,11,1,gridColumns
+PU_STOCK_170,packages/web/src/features/screen/PU_STOCK_170.tsx,업체별 매입매출금액현황,pu_stock_170,1,8,1,gridColumns
+PU_STOCK_200,packages/web/src/features/screen/PU_STOCK_200.tsx,자재재고위치관리,pu_stock_200,2,15,2,masterColumns | detailColumns
+PU_STOCK_210,packages/web/src/features/screen/PU_STOCK_210.tsx,자재재고위치검색,pu_stock_210,2,9,2,masterColumns | detailColumns
+PU_STOCK_270,packages/web/src/features/screen/PU_STOCK_270.tsx,자재재고정확도,pu_stock_270,1,8,1,gridColumns
+PU_STOCK_320,packages/web/src/features/screen/PU_STOCK_320.tsx,자재창고재고 이동관리,pu_stock_320,4,8,1,gridColumns
+PU_STOCK_350,packages/web/src/features/screen/PU_STOCK_350.tsx,자재재고금액,pu_stock_350,1,6,1,gridColumns
+PU_STOCK_C_020,packages/web/src/features/screen/PU_STOCK_C_020.tsx,설치-구매입력,pu_stock_c_020,4,12,1,gridColumns
+PU_STOCK_C_030,packages/web/src/features/screen/PU_STOCK_C_030.tsx,설치-판매입력,pu_stock_c_030,4,12,1,gridColumns
+PU_STOCK_C_040,packages/web/src/features/screen/PU_STOCK_C_040.tsx,도입-구매입력,pu_stock_c_040,4,12,1,gridColumns
+PU_STOCK_C_050,packages/web/src/features/screen/PU_STOCK_C_050.tsx,도입-판매입력,pu_stock_c_050,4,12,1,gridColumns
+PU_STOCK_C_070,packages/web/src/features/screen/PU_STOCK_C_070.tsx,통합구매입력현황,pu_stock_c_070,1,12,1,gridColumns
+PU_STOCK_D_020,packages/web/src/features/screen/PU_STOCK_D_020.tsx,구매입력,pu_stock_d_020,4,12,1,gridColumns
+PU_STOCK_D_040,packages/web/src/features/screen/PU_STOCK_D_040.tsx,판매입력,pu_stock_d_040,4,11,1,gridColumns
+PU_STOCK_MC_020,packages/web/src/features/screen/PU_STOCK_MC_020.tsx,공무-구매내역,pu_stock_mc_020,4,13,1,gridColumns
+PU_STOCK_S_020,packages/web/src/features/screen/PU_STOCK_S_020.tsx,소모품-구매입력,pu_stock_s_020,4,12,1,gridColumns
+QA_CALL_030,packages/web/src/features/screen/QA_CALL_030.tsx,문자발송설정,qa_call_030,4,12,0,
+QA_INPUT_020,packages/web/src/features/screen/QA_INPUT_020.tsx,품질불량관리,qa_input_020,4,12,0,
+QA_INPUT_040,packages/web/src/features/screen/QA_INPUT_040.tsx,X bar R관리도,qa_input_040,2,8,2,masterColumns | detailColumns
+QA_INPUT_050,packages/web/src/features/screen/QA_INPUT_050.tsx,X bar R관리품목분류,qa_input_050,1,7,0,
+QA_INPUT_060,packages/web/src/features/screen/QA_INPUT_060.tsx,OQC실적등록,qa_input_060,5,13,2,masterColumns | detailColumns
+QA_INPUT_080,packages/web/src/features/screen/QA_INPUT_080.tsx,OQC검사내역,qa_input_080,4,11,1,gridColumns
+QA_INPUT_090,packages/web/src/features/screen/QA_INPUT_090.tsx,IQC자재개별검사,qa_input_090,4,11,1,gridColumns
+QA_INPUT_110,packages/web/src/features/screen/QA_INPUT_110.tsx,IQC바코드세트검사,qa_input_110,4,20,1,gridColumns
+QA_INPUT_140,packages/web/src/features/screen/QA_INPUT_140.tsx,IQC검사내역,qa_input_140,1,20,1,gridColumns
+QA_INPUT_150,packages/web/src/features/screen/QA_INPUT_150.tsx,협력사 X bar R관리도,qa_input_150,2,8,2,masterColumns | detailColumns
+QA_INPUT_160,packages/web/src/features/screen/QA_INPUT_160.tsx,자재개별검사관리,qa_input_160,1,12,1,gridColumns
+QA_INPUT_800,packages/web/src/features/screen/QA_INPUT_800.tsx,차압식누설검사DATA관리,qa_input_800,1,11,1,gridColumns
+QA_INPUT_QTY_010,packages/web/src/features/screen/QA_INPUT_QTY_010.tsx,친환경수량입력,qa_input_qty_010,4,10,1,gridColumns
+QA_SPARE_PART_010,packages/web/src/features/screen/QA_SPARE_PART_010.tsx,SPARE_PART관리MASTER,qa_spare_part_010,4,16,1,gridColumns
+QA_SPARE_PART_020,packages/web/src/features/screen/QA_SPARE_PART_020.tsx,SPARE PART관리대장,qa_spare_part_020,2,18,2,masterColumns | detailColumns
+QM_MASTER_210,packages/web/src/features/screen/QM_MASTER_210.tsx,품질제원시트관리,qm_master_210,1,5,1,gridColumns
+QM_MASTER_220,packages/web/src/features/screen/QM_MASTER_220.tsx,품질제원시트처리,qm_master_220,1,5,1,gridColumns
+SA_INPUT_010,packages/web/src/features/screen/SA_INPUT_010.tsx,라벨바코드체크,sa_input_010,4,10,1,gridColumns
+SA_LIST_010,packages/web/src/features/screen/SA_LIST_010.tsx,출하실적현황,sa_list_010,1,14,1,gridColumns
+SA_MASTER_010,packages/web/src/features/screen/SA_MASTER_010.tsx,라인별 달력관리,sa_master_010,1,6,1,gridColumns
+SA_MASTER_020,packages/web/src/features/screen/SA_MASTER_020.tsx,파트별 달력관리,sa_master_020,4,6,1,gridColumns
+SA_SAGUB_110,packages/web/src/features/screen/SA_SAGUB_110.tsx,LG사급관리,sa_sagub_110,1,10,1,gridColumns
+SA_SALE_010,packages/web/src/features/screen/SA_SALE_010.tsx,출하실적송장발행,sa_sale_010,4,15,1,gridColumns
+SA_SALE_110,packages/web/src/features/screen/SA_SALE_110.tsx,LG리시빙관리,sa_sale_110,2,14,1,gridColumns
+SA_SALE_310,packages/web/src/features/screen/SA_SALE_310.tsx,출하품대비리시빙현황,sa_sale_310,1,14,1,gridColumns
+SA_STOCK_010,packages/web/src/features/screen/SA_STOCK_010.tsx,제품재고조정,sa_stock_010,4,12,1,gridColumns
+SA_STOCK_020,packages/web/src/features/screen/SA_STOCK_020.tsx,제번변경현황,sa_stock_020,2,20,2,masterColumns | detailColumns
+SIGNAL_TOWER,packages/web/src/features/screen/SIGNAL_TOWER.tsx,시그날타워램프제어,signal_tower,1,15,1,gridColumns
+SOURCING_INPUT_010_PART,packages/web/src/features/screen/SOURCING_INPUT_010_PART.tsx,소싱자재입고현황,sourcing_input_010_part,1,9,1,gridColumns
+TC_MASTER_090,packages/web/src/features/screen/TC_MASTER_090.tsx,품목단가관리,tc_master_090,5,11,2,masterColumns | detailColumns
+TC_MASTER_160,packages/web/src/features/screen/TC_MASTER_160.tsx,품목단가일괄관리,tc_master_160,5,14,1,gridColumns
+TT_LIST_010,packages/web/src/features/screen/TT_LIST_010.tsx,종합실적현황,tt_list_010,1,19,1,gridColumns
+TT_LIST_020,packages/web/src/features/screen/TT_LIST_020.tsx,종합재고현황,tt_list_020,1,6,1,gridColumns
+TT_LIST_040,packages/web/src/features/screen/TT_LIST_040.tsx,마감정확도,tt_list_040,1,8,1,gridColumns
+TT_LIST_090,packages/web/src/features/screen/TT_LIST_090.tsx,업체별재고금액,tt_list_090,1,5,1,gridColumns
+TT_MONIT_010,packages/web/src/features/screen/TT_MONIT_010.tsx,세척장비모니터링,tt_monit_010,1,8,1,gridColumns
+TT_PLAN_010,packages/web/src/features/screen/TT_PLAN_010.tsx,물동자료업로드,tt_plan_010,1,8,1,gridColumns
+TT_PLAN_020,packages/web/src/features/screen/TT_PLAN_020.tsx,물동현황,tt_plan_020,1,8,1,gridColumns
+TT_PLAN_030,packages/web/src/features/screen/TT_PLAN_030.tsx,월별자재정확도,tt_plan_030,1,8,1,gridColumns
+TT_PLAN_060,packages/web/src/features/screen/TT_PLAN_060.tsx,구매실적보고,tt_plan_060,1,8,1,gridColumns
+TT_PLAN_080,packages/web/src/features/screen/TT_PLAN_080.tsx,월별자재정확도(개선),tt_plan_080,1,8,1,gridColumns

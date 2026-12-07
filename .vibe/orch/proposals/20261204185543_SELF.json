@@ -1,0 +1,37 @@
+{
+  "id": "20261204185543_SELF",
+  "at": "2026-12-04T18:55:43+09:00",
+  "ms": 1796378143510,
+  "source": "self",
+  "status": "pending",
+  "sig": "prompt panel.js 의 옛 source backup git upload 경로가 계정 없이 원격 이름으로 push",
+  "title": "prompt-panel.js 의 옛 Source Backup(git-upload) 경로가 계정 없이 원격 이름으로 push",
+  "evidence": "tools/VibeManager/prompt-panel.js:62~69 if (item.kind === 'git-upload') ... t.sendText(`git add -A && git commit -m \"${safe}\" && git push ${item.remote} ${item.branch}`)",
+  "targets": [
+    "tools/VibeManager/prompt-panel.js",
+    "tools/VibeManager/test/t_quick_tpl.js",
+    "tools/VibeManager/test/t_tiptheme.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "전: 터미널에서 'git push origin main'(PC 전역 계정, origin 이름) → 후: workbench.js VM_BACKUP 확인과 같은 기준으로 계정 leekc297 과 URL 을 명시하거나, 이 경로를 workbench.js Source Backup 으로 넘김",
+  "verify": "grep -n \"git push \\${item.remote}\" tools/VibeManager/prompt-panel.js 지금 1건(18:52 미측정, Read 로 69줄 확인) → 이 안의 변경 뒤 0건 기대",
+  "rollback": "prompt-panel.js 반영 전 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202133233_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_quick_tpl.js",
+    "tools/VibeManager/test/t_tiptheme.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

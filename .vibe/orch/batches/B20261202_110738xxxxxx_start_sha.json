@@ -1,0 +1,747 @@
+{
+ "id": "B20261202_110738xxxxxx",
+ "at": "2026-12-04 23:11:16",
+ "targets": 58,
+ "n": 123,
+ "cut": false,
+ "rows": [
+  {
+   "path": "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+   "exists": true,
+   "bytes": 105207,
+   "sha256": "96600c02a58299e883a2952c46a3dec252a842bb17c0229f3fd95d99eb262c3f"
+  },
+  {
+   "path": "tools/VibeManager/test/t_packs.js",
+   "exists": true,
+   "bytes": 5416,
+   "sha256": "8664b79116d1fa5f3bc61f03bb3bf9eb64272de0a35567fa0f95e96cd14ed4ca"
+  },
+  {
+   "path": "tools/VibeManager/test/t_project_create.js",
+   "exists": true,
+   "bytes": 14754,
+   "sha256": "934be364494b45cadce1132ebb6eb645c81fa6c8e557c9852b6c52c829adce7f"
+  },
+  {
+   "path": "tools/VibeManager/test/t_wizard_model.js",
+   "exists": true,
+   "bytes": 12191,
+   "sha256": "011a67a1ac672a3072bbc25dc6e69be04a71e4741f1a4f0cd6751eb69744dc96"
+  },
+  {
+   "path": "tools/catalog/stack_presets.json",
+   "exists": true,
+   "bytes": 14057,
+   "sha256": "6790b69dc28fe871d991f88c9e5d0f90820dcf88d87db4cd95fcc55e6fb7c2bf"
+  },
+  {
+   "path": "tools/packs/contract_v1.json",
+   "exists": true,
+   "bytes": 7768,
+   "sha256": "70bfe3f07d824de3316b068f878d336b1f4f82df8539a544d3f7b2050cdd2bff"
+  },
+  {
+   "path": "tools/packs/selftest_all.js",
+   "exists": true,
+   "bytes": 9409,
+   "sha256": "1b3e1a37530802a90f59b017ea759a056c2320f05ddc169ea7cd06fabfcf86c8"
+  },
+  {
+   "path": "tools/packs/asis-db/mssql/__pycache__/contract.cpython-311.pyc",
+   "exists": true,
+   "bytes": 9361,
+   "sha256": "32fadc6400fa1532e8fd9c183199ea5f5a72f4c929524ff82c8a15bf9506222b"
+  },
+  {
+   "path": "tools/packs/asis-db/mssql/__pycache__/selftest.cpython-311.pyc",
+   "exists": true,
+   "bytes": 13677,
+   "sha256": "838ed5da8372d90ffaa3ac1aabe2153005e6f282bd6b49f04982398dc5995a55"
+  },
+  {
+   "path": "tools/packs/asis-db/mssql/contract.py",
+   "exists": true,
+   "bytes": 4645,
+   "sha256": "402b5757bff1a9bb749e28a078d62bc5192a34f92509df79dab52d27d69bd729"
+  },
+  {
+   "path": "tools/packs/asis-db/mssql/pack.json",
+   "exists": true,
+   "bytes": 1279,
+   "sha256": "012bec6036da19b34baf8d8daf1cd471db5fe11e5b43f60334e7ee036089ccc0"
+  },
+  {
+   "path": "tools/packs/asis-db/mssql/pack.json.bak_20261204_self1952",
+   "exists": true,
+   "bytes": 1098,
+   "sha256": "c71fc792b2f687dcf4bd5b559d00cce9f83a4bf76d34a5c3d959fd078c88d55a"
+  },
+  {
+   "path": "tools/packs/asis-db/mssql/selftest.py",
+   "exists": true,
+   "bytes": 6666,
+   "sha256": "501358213b3bb091250c144a3988ffd40990461b766c488335740d7eff88b138"
+  },
+  {
+   "path": "tools/packs/asis-lang/csharp-winforms/__pycache__/contract.cpython-311.pyc",
+   "exists": true,
+   "bytes": 16076,
+   "sha256": "b5f1606514bb3ced651e37b33638c66247e97aeac8d8e90f6270cbdd3d04dd70"
+  },
+  {
+   "path": "tools/packs/asis-lang/csharp-winforms/__pycache__/selftest.cpython-311.pyc",
+   "exists": true,
+   "bytes": 27019,
+   "sha256": "b9b6de23fc9ffb725a6835ed9631b87cdad5c797b51f8bc6f65139d2834622e1"
+  },
+  {
+   "path": "tools/packs/asis-lang/csharp-winforms/contract.py",
+   "exists": true,
+   "bytes": 9179,
+   "sha256": "be2918cd18fcfedc82e461d0332509b56808aabfdc1fd2efe6c733fbfc876d55"
+  },
+  {
+   "path": "tools/packs/asis-lang/csharp-winforms/pack.json",
+   "exists": true,
+   "bytes": 38565,
+   "sha256": "e0f1e950288ff414468afe4644d170c481ccf80e455f15d3a67887de57ff1fe7"
+  },
+  {
+   "path": "tools/packs/asis-lang/csharp-winforms/selftest.py",
+   "exists": true,
+   "bytes": 11161,
+   "sha256": "1882cdebcfb07b22766da95deb97770a5b719d337773ce72b3c15edcbc1f4f98"
+  },
+  {
+   "path": "tools/packs/dev-mode/db-first/contract.js",
+   "exists": true,
+   "bytes": 1818,
+   "sha256": "599588c37c417dbaec8960788cdcf8e7826848c248a70fc70419d548edfcf89b"
+  },
+  {
+   "path": "tools/packs/dev-mode/db-first/contract.py",
+   "exists": true,
+   "bytes": 1960,
+   "sha256": "e9a7cc08a76370f753a5aae68c232af1800bf9fcdb5774cb979e8d2a7b3da74e"
+  },
+  {
+   "path": "tools/packs/dev-mode/db-first/pack.json",
+   "exists": true,
+   "bytes": 1803,
+   "sha256": "3b5f29383979234b7f348295754b51b0eca25ade036802e1cf9a1ded7bd2e11d"
+  },
+  {
+   "path": "tools/packs/dev-mode/db-first/pack.json.bak_20261204_self1952",
+   "exists": true,
+   "bytes": 1619,
+   "sha256": "7e5b1602fd504f86eae9999009422e3f9072a74dba5eb59ed90ee175e62b2ea2"
+  },
+  {
+   "path": "tools/packs/dev-mode/db-first/selftest.js",
+   "exists": true,
+   "bytes": 5048,
+   "sha256": "6a4c41e91fb4411b1ad3c8dd4f9c1d92e56f3a63b44a50e5c46bbd46b7f8f099"
+  },
+  {
+   "path": "tools/packs/tobe-be/springboot35-mybatis/contract.js",
+   "exists": true,
+   "bytes": 3303,
+   "sha256": "a3bdaaf0e6f92cfc25d97af98e79b277cc423f15998d62cd88d6fde2b3790bc5"
+  },
+  {
+   "path": "tools/packs/tobe-be/springboot35-mybatis/pack.json",
+   "exists": true,
+   "bytes": 1349,
+   "sha256": "2ff8cc0b828b9cc3377cc240ada10d13efc3c1c31c72a596017d95096f717b9e"
+  },
+  {
+   "path": "tools/packs/tobe-be/springboot35-mybatis/selftest.js",
+   "exists": true,
+   "bytes": 3847,
+   "sha256": "e374f0991f24b3cb53966e17f7c289c5d0882b66c686c47e079e4a79050ac66c"
+  },
+  {
+   "path": "tools/packs/tobe-be/springboot35-mybatis/selftest.js.bak_20261204_self1052",
+   "exists": true,
+   "bytes": 3432,
+   "sha256": "a9bd23e6ff24400b22c1dbca0bd57865718b0bb487dea442269b5fccc24c7686"
+  },
+  {
+   "path": "tools/packs/tobe-db/oracle19c/contract.py",
+   "exists": true,
+   "bytes": 3351,
+   "sha256": "a8b22ea27c27d5c68a623cdbe71bc323e9bd6e1fd3150eee450cf95699e593a5"
+  },
+  {
+   "path": "tools/packs/tobe-db/oracle19c/pack.json",
+   "exists": true,
+   "bytes": 799,
+   "sha256": "fb4b38c731ea982b583e83e9c802db373380b4f6b938d4b9aed1c923164c2000"
+  },
+  {
+   "path": "tools/packs/tobe-db/oracle19c/selftest.py",
+   "exists": true,
+   "bytes": 1987,
+   "sha256": "b0ebc09996de9425fed2fce6f4e5e61dae5605bcf04ecfdf3d48bcb9d9986f53"
+  },
+  {
+   "path": "tools/packs/tobe-fe/react18-nscm/contract.js",
+   "exists": true,
+   "bytes": 5873,
+   "sha256": "d859b97f8d07112f53680f2c8014f9cc5673c81384cc7fc203147af5b3c046e0"
+  },
+  {
+   "path": "tools/packs/tobe-fe/react18-nscm/pack.json",
+   "exists": true,
+   "bytes": 991,
+   "sha256": "2433d1b8dab98650c06dba3ff147ecd16bc6b858cd7f297032c2b92f5c4b34de"
+  },
+  {
+   "path": "tools/packs/tobe-fe/react18-nscm/selftest.js",
+   "exists": true,
+   "bytes": 6095,
+   "sha256": "b2f03256ee6ba2999563519e911d47bcdd1c84c9b470a8b02c697a0300fe8865"
+  },
+  {
+   "path": "tools/packs/tobe-grid/wijmo-flexgrid/contract.js",
+   "exists": true,
+   "bytes": 2980,
+   "sha256": "ce6eaec65c9bd3c25f91bad77a280baf312856d294adea0c71f52d98784c8ec4"
+  },
+  {
+   "path": "tools/packs/tobe-grid/wijmo-flexgrid/pack.json",
+   "exists": true,
+   "bytes": 862,
+   "sha256": "c8971765ff92e44baa37d33e12c13fba76e1debddddf96b4540add20d2b00d1d"
+  },
+  {
+   "path": "tools/packs/tobe-grid/wijmo-flexgrid/pack.json.bak_20261204_self1952",
+   "exists": true,
+   "bytes": 638,
+   "sha256": "7f590fdfbed638c6a7eb60e427c3d88e016cf23ef2a8267b3ea6013fbd7e8e00"
+  },
+  {
+   "path": "tools/packs/tobe-grid/wijmo-flexgrid/selftest.js",
+   "exists": true,
+   "bytes": 3236,
+   "sha256": "6db4d9c6ae49ffc97f37f094dc5077fd843c18a03c756fc924002234f4c473b9"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/pb_gap.md",
+   "exists": true,
+   "bytes": 11326,
+   "sha256": "92c0191049a9272058500bd73e6f057d03e70aa97b9bc987cfb65b3532a0e2ef"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/samwon_tool_review.md",
+   "exists": true,
+   "bytes": 13328,
+   "sha256": "4fa40c3e349ecbee2029599fcf100d77178b279e5270cd33bd1b482a21452de7"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/GATE_PASS",
+   "exists": true,
+   "bytes": 20,
+   "sha256": "c5910c7675e4980546bd343acf092129f8058236d185bed6302043fe5d8765fc"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/P0_REPORT.md",
+   "exists": true,
+   "bytes": 9663,
+   "sha256": "0792ee408bdcca071ea4f3fa48e4cc2001cc49a14bfbfec580609b88ca4e70f3"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/P0_REPORT.md.bak_20261203_self1128",
+   "exists": true,
+   "bytes": 8290,
+   "sha256": "8ba92db0023c824a7923e421af0f67c3cba3e6128c4ecc334944d54ce112ebf8"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/P0_REPORT.md.bak_20261203_self1911",
+   "exists": true,
+   "bytes": 9610,
+   "sha256": "daa25249f3aa5a2b8cc524f778ebda88b736004a2d200e07d7bf80be6627db6c"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/_doc_style/samwon_tool_review.md.style.csv",
+   "exists": true,
+   "bytes": 769,
+   "sha256": "a7ebfdfad6dda6f72012e68e63f1469554a3f26e9758ff95a47de080ebff1b8f"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/_git_status_after.txt",
+   "exists": true,
+   "bytes": 50626,
+   "sha256": "b39661c71d0ffb8733ea590e73bd55fe6e9b3b6ac375e35235334875bd1cbcf7"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/_git_status_after.txt.bak_20261203_self1911",
+   "exists": true,
+   "bytes": 50518,
+   "sha256": "f79e73f01ac9695c23bc06cbc4fc2372e1ba194e13427b9a6e9e0ed62ed23450"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/_git_status_before.txt",
+   "exists": true,
+   "bytes": 48136,
+   "sha256": "5aa8f51ba416635aff1dec729356c5ab150f32e96a0b46457570850ab7f9c028"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/_selfcheck.txt",
+   "exists": true,
+   "bytes": 3134,
+   "sha256": "dc08da9d6e1ea8430789972678c8ec50753f3350af4afe97dc48a2c6cd319c65"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/asset_class.csv",
+   "exists": true,
+   "bytes": 661793,
+   "sha256": "70ea79dab8b310fc5f7983e0c249c07c262ff000adc67056eb917a96c9becb8c"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/asset_class.csv.bak_20261203_self1004",
+   "exists": true,
+   "bytes": 616539,
+   "sha256": "645bd025b06868004c438edac5b3e5f6abe02d94dc2f1aa84a810636c912810e"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/asset_class.csv.bak_20261203_self1128",
+   "exists": true,
+   "bytes": 616799,
+   "sha256": "1a8df526a9a831f614075d3c7fe69b23bab81d608b8ba36c39611db572b2f05f"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/asset_class.csv.bak_20261203_self1226",
+   "exists": true,
+   "bytes": 616799,
+   "sha256": "1a8df526a9a831f614075d3c7fe69b23bab81d608b8ba36c39611db572b2f05f"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/asset_class.csv.bak_20261203_self1504",
+   "exists": true,
+   "bytes": 616799,
+   "sha256": "1a8df526a9a831f614075d3c7fe69b23bab81d608b8ba36c39611db572b2f05f"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/asset_class.csv.bak_20261203_self1924",
+   "exists": true,
+   "bytes": 636830,
+   "sha256": "225e71d38502d4626e2bfe6ee8a1744ef207946081f033a04c0ace0c10172504"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/asset_class.csv.bak_20261203_self1940",
+   "exists": true,
+   "bytes": 636830,
+   "sha256": "225e71d38502d4626e2bfe6ee8a1744ef207946081f033a04c0ace0c10172504"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/asset_class.csv.bak_20261203_self1956",
+   "exists": true,
+   "bytes": 661841,
+   "sha256": "fdbde9cc22ba22ad8c3bc49c3e1c07736abb9d3b5f06d09c98557434e03edb63"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/asset_class.csv.bak_prerestore_20261203_123048",
+   "exists": true,
+   "bytes": 636830,
+   "sha256": "225e71d38502d4626e2bfe6ee8a1744ef207946081f033a04c0ace0c10172504"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/asset_class.csv.bak_prerestore_20261203_193311",
+   "exists": true,
+   "bytes": 662055,
+   "sha256": "bac76b199c75494ab5b7cddfc6a46ee5e42a170e18e42d4dba3612d654aaa15a"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/asset_class_parts/hooks.csv",
+   "exists": true,
+   "bytes": 120438,
+   "sha256": "dd44a1a4fa705636206555a0d5e45ec0f5947f832fe66a5493be906be903d6f6"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv",
+   "exists": true,
+   "bytes": 220628,
+   "sha256": "3a3e0bbf741b888246d6228e1fcacfe4008c887ed58fa59e53e55d4931809600"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv.bak_20261203_self1004",
+   "exists": true,
+   "bytes": 175814,
+   "sha256": "8de0b521820fe166a60b9403c842e7d7b21a2c17c3d53378030fe7e5c30c1695"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv.bak_20261203_self1504",
+   "exists": true,
+   "bytes": 201027,
+   "sha256": "a30404d9d2666ca8c6e37a17d57e16f4faa6d70c17e4163683314addd6d8fbd7"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv.bak_20261203_self1924",
+   "exists": true,
+   "bytes": 220356,
+   "sha256": "e7f903a5cc8649444c8c5162490f8e554dcd49bce48557f0d1ffd7b53736e0eb"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/asset_class_parts/rules_hooks.csv.bak_20261203_self1935",
+   "exists": true,
+   "bytes": 220356,
+   "sha256": "e7f903a5cc8649444c8c5162490f8e554dcd49bce48557f0d1ffd7b53736e0eb"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/asset_class_parts/tobe_rules.csv",
+   "exists": true,
+   "bytes": 79101,
+   "sha256": "5ae68569ad2669efdff3a25ce04635a06caea51c6d9592dbae00152c7157a743"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/asset_class_parts/tools.csv",
+   "exists": true,
+   "bytes": 115575,
+   "sha256": "5ed657bc23e7108e17d794ae7ad85194b8f4f751e63ec21efb2349a33ee0277d"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/asset_class_parts/vm_items.csv",
+   "exists": true,
+   "bytes": 37472,
+   "sha256": "cad6f17aa78cf8b2016062b28dae53e018bdd0cc14aed41ed9ba7e92a438e051"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/asset_class_summary.md",
+   "exists": true,
+   "bytes": 2217,
+   "sha256": "a86b1e41b4b746f081ccf53df4f176c1bf8336eea4243ab35deae4f38c9f24b7"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/baseline.json",
+   "exists": true,
+   "bytes": 111613,
+   "sha256": "5f1624404ed72eec422937a130563f27cbbf1898849fe59379f6e9f441d0306a"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/consumers.csv",
+   "exists": true,
+   "bytes": 429350,
+   "sha256": "9065e21bd5f3a367ea30222c71e7810d27c0a2766509d68c1be2db2cc2c1296a"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/consumers.csv.bak_20261203_self1004",
+   "exists": true,
+   "bytes": 425323,
+   "sha256": "9d175f4da67d3b26159fd4ffb203100f1a52736bfbb829429a0c19bc82b4a8c3"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/factpack_header_variants.csv",
+   "exists": true,
+   "bytes": 849,
+   "sha256": "a7b64d78798130cc154eafc1b3e1891a7879c1b46d963deb6fccbeb9b312f1db"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/factpack_v1.json",
+   "exists": true,
+   "bytes": 165680,
+   "sha256": "71cf82ff1c883dcdc032863c9f1c62de641112ce67aabc2bec7c8976ec9c36d8"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/factpack_v1.json.bak_20261203_self1004",
+   "exists": true,
+   "bytes": 150824,
+   "sha256": "f89fd33b9031fb46eafa9fabc0a1489f752110fa08cc510fa9f21d94f4d22b8c"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/nscm_constants.csv",
+   "exists": true,
+   "bytes": 4203148,
+   "sha256": "000780f1ddbf039f0ca62c09372e6fca971c84bf195e91d760edd41c1e15d3f2"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/p0_paths.js",
+   "exists": true,
+   "bytes": 10512,
+   "sha256": "d2c781a58dba14e39d86b2d327f9a552563e1062efb8c493b3c7a44c7f36a1fb"
+  },
+  {
+   "path": "Doc/vm_multi_project/p6/GATE_PASS",
+   "exists": true,
+   "bytes": 2666,
+   "sha256": "e48acb894f45fdb8517dcd5e33c57256bb5b634f1115506184777766c4a0d47c"
+  },
+  {
+   "path": "tools/packs/asis-lang/powerbuilder/factpack_ext.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/asis-lang/powerbuilder/parser/dwsyntax.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/asis-lang/powerbuilder/parser/srd.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/asis-lang/powerbuilder/parser/pbscript.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/asis-lang/powerbuilder/parser/sql.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/asis-lang/powerbuilder/parser/factpack.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/asis-lang/powerbuilder/parser_py/pb_parse.py",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p7/crosscheck.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/asis-lang/powerbuilder/pack.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/asis-lang/powerbuilder/contract.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/asis-lang/powerbuilder/selftest.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/asis-lang/powerbuilder/fixtures",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p7/factpack",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p7/count_compare.md",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/tobe-fe/react19-vite-tailwind/pack.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/tobe-fe/react19-vite-tailwind/contract.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/tobe-fe/react19-vite-tailwind/selftest.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/tobe-be/express-mssql/pack.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/tobe-be/express-mssql/contract.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/tobe-be/express-mssql/selftest.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p7/tobefacts",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/tobe-grid/tanstack-table-v8/pack.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/tobe-grid/tanstack-table-v8/contract.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/tobe-grid/tanstack-table-v8/selftest.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/tobe-grid/tanstack-table-v8/fixtures",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/dev-mode/sp-first/pack.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/dev-mode/sp-first/contract.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/dev-mode/sp-first/rules/sp-first.md",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/dev-mode/sp-first/selftest.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/tobe-db/mssql/pack.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/tobe-db/mssql/contract.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/tobe-db/mssql/selftest.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p7/pack_selftest.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p7/source_untouched.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p7/gate1_run_all.txt",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p7/gate2_selfcheck.txt",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p7/gate3_paths.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p7/gate4_factpack.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p7/gate5_ledger.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p7/gate6_assets.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p7/changed_outside.md",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p7/git_same.md",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p7/REPORT.md",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p7/_doc_style",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p7/GATE_PASS",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  }
+ ]
+}

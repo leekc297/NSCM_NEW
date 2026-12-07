@@ -21,5 +21,13 @@ const m = oh.match(/function aWin\(w,x\)\{[^\n]*\}/); const m2 = oh.match(/const
 let aWin = null, win = null; try { aWin = new Function(m[0] + ';return aWin;')(); win = new Function('KO', m2[0] + ';return win;')(true); } catch (e) { console.log(e.message); }
 chk('③ VMO 표기 = VMA, VMU#n, VMO', !!aWin && aWin(1, 'vma') === 'VMA' && aWin(1, '') === 'VMU#1' && aWin(0) === 'VMO' && aWin(null) === '' && !!win && win(1, 'vma') === 'VMA' && win(3) === 'VMU#3' && win(0) === 'VMO');
 chk('③ 표기 부르는 곳 전부 win 함께 넘김', !/aWin\([cp]\.wb\)/.test(oh) && !/[^a]win\([cp]\.wb\)/.test(oh) && (oh.match(/aWin\([cp]\.wb,[cp]\.win\)/g) || []).length === 6 && (oh.match(/[^a]win\([cp]\.wb,[cp]\.win\)/g) || []).length === 3);
+// ④ 2026-12-04 사용자 지시 'VMO 실행 중 목록에서 VMA 도 VMO 처럼 상단에 VMA - 제목'
+st.apply({ at: 'x', ms: now, type: 'claude.start', src: 'vm', pid: process.pid, wb: 5, win: 'vma', title: 'VMA', screen: '', source: 'prompt', label: '제목 시험', childPid: 990005 }, true);
+st.apply({ at: 'x', ms: now, type: 'vma.title', src: 'vm', pid: process.pid, wb: 5, win: 'vma', title: 'VMA - 마지막 세션 프롬프트 조회' }, true);
+st.apply({ at: 'x', ms: now, type: 'vma.title', src: 'vm', pid: process.pid, wb: 6, win: 'vma', title: 'VMA - 다른 창' }, true);
+const c5 = (st.snapshot().claudes || []).find(c => c.label === '제목 시험');
+chk('④ 시작 사건 title, 제목 바뀜(vma.title) = 같은 창 항목만 갱신해 상황에 넘김', !!c5 && c5.title === 'VMA - 마지막 세션 프롬프트 조회', JSON.stringify(c5));
+chk('④ workbench 시작 사건 2곳에 title, 제목 정할 때 vma.title 사건', wb.includes("win: this.free ? 'vma' : '', title: this.free ? freeLabel(this) : '', screen: this.titleId || ''") && wb.includes("win: this.free ? 'vma' : '', title: this.free ? freeLabel(this) : '', screen: (s.id || '').toUpperCase()") && wb.includes("'vma.title', { wb: wb.inst, win: 'vma', title: freeLabel(wb) }"));
+chk('④ VMO 카드 = VMA 는 굵은 첫 줄에 VMA - 제목, 옆에 프롬프트 요약(AI Agent, 명령)', oh.includes("(c.win==='vma'&&!c.screen?'<b title=\"'+esc(c.title||'VMA')+'\">'+esc(c.title||'VMA')+'</b><span>'+esc(c.label||c.source||'AI Agent')+'</span>'") && oh.includes("esc(p.screen||(p.win==='vma'?(p.title||'VMA'):'-'))"));
 try { st.dispose && st.dispose(); } catch { }
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

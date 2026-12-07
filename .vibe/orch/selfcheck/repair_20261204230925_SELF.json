@@ -1,0 +1,79 @@
+{
+ "proposal": {
+  "id": "20261204230925_SELF",
+  "title": "판 지원 시험(5, 8, 10.5, 2025 합성)",
+  "evidence": "플랜 502줄 'srd 형식 5·8·10.5 와 2025 에서 저장한 형식 모두' · pb_gap.md:35~38 2025 형식 0개, 판별 방법 미확인",
+  "targets": [
+   "tools/packs/asis-lang/powerbuilder/selftest.js (신규)",
+   "tools/packs/asis-lang/powerbuilder/fixtures/ (신규)"
+  ],
+  "before_after": "없음 → 실표본 3판 + 2025 합성 표본(release 값 미확인 표시) + 잘린 파일 표본, 합성 표본만 표시",
+  "verify": "node selftest.js : 반영 전 없음 → 반영 뒤 판 4종 시험 PASS, 마지막 줄 ALL PASS",
+  "sig": "판 지원 시험 n n n n 합성",
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxx"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "cd tools/packs/asis-lang/powerbuilder && node --check selftest.js && node selftest.js 실행, 2026-12-05 10:45. 반영 전 selftest.js 없음 → 반영 뒤 판 4종(5, 8, 10.5, 2025 합성) 묶음 PASS, 표본 확인 15/15, 잘린 파일 3/3, 마지막 줄 'ALL PASS 39', 종료 코드 0"
+   }
+  ],
+  "changed_files": [
+   "tools/packs/asis-lang/powerbuilder/selftest.js",
+   "tools/packs/asis-lang/powerbuilder/fixtures/manifest.json"
+  ],
+  "verify_result": "node selftest.js (2026-12-05 10:45): 반영 전 파일 없음 → 반영 뒤 'PASS 묶음 판 5 4/4', 'PASS 묶음 판 8 5/5', 'PASS 묶음 판 10.5 5/5', 'PASS 묶음 판 2025 7/7', 'PASS 묶음 잘린 파일 3/3', 'PASS 묶음 표본 15/15', 마지막 줄 'ALL PASS 39'",
+  "note": "fixtures/real 3개, fixtures/synth 2개는 같은 개선안의 앞선 시도(10:39~10:40)가 만들어 둠. 실표본 3개는 SAMWON_PartnerERP/asis_source 원본과 sha1 일치, 잘린 표본은 dw_cm_check_list_010.srd 앞 3,966바이트와 일치함을 확인하고 그대로 씀. 표본 목록 fixtures/manifest.json 을 추가해 kind=real/synth, 2025 표본 releaseConfirmed=false(파일 안 값 25는 가정값, pb_gap.md:36 미확인)를 적음. 해석기(parser/*.js), pack.json, CHANGELOG 는 고치지 않음. 걸린 시간 10:43:52~10:45:25.",
+  "followups": [
+   {
+    "title": "pack.json selftest 진입에 판 지원 시험 연결",
+    "evidence": "tools/packs/asis-lang/powerbuilder/pack.json entry.selftest, selftest 가 contract.js 를 가리킴. selftest.js 가 팩 자기 시험에서 실행되지 않음",
+    "targets": [
+     "tools/packs/asis-lang/powerbuilder/pack.json",
+     "tools/packs/asis-lang/powerbuilder/contract.js"
+    ],
+    "before_after": "팩 자기 시험 = contract.js 만 → contract.js 자기 시험 끝에 selftest.js 결과를 합치거나 members 에 selftest.js 를 올림",
+    "verify": "node tools/VibeManager/test/t_packs.js : 반영 전 미측정(이번 안 범위 밖) → powerbuilder selftest 출력에 판 4종 묶음 PASS 가 포함됨",
+    "rollback": "pack.json, contract.js 되돌림",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": {
+  "ok": false,
+  "text": "구문 검사 88개 파일 통과, 시험 232/235개 파일 통과(PASS 5830, FAIL 10), 정의 정합 통과, 시험 다시 실행 1개 파일 74초(다시 실패 1)",
+  "newBad": [
+   "S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.1s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 1.7s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0 "
+  ]
+ },
+ "history": [
+  "10:40:35 VMO: 반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 편집만 되돌림 · 대상 파일 0개 · 다시 대기(실패로 세지 않음)",
+  "10:41:27 VMO 자동(게이트 통과 조건): 승인",
+  "10:43:42 VMO: 반영 전 게이트: 구문 검사 88개 파일 통과, 시험 232/235개 파일 통과(PASS 5830, FAIL 10)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261205_self1041",
+  "10:43:45 VMO: 반영 시작",
+  "10:45:46 VMO: 반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "10:49:02 VMO: 게이트 시험 다시 실행(실패한 시험 파일만): t_packs.js 74초 · 다시 실패 1건",
+  "10:49:05 VMO: 반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.1s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 1.7s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0  · 구문 검사 88개 파일 통과, 시험 232/235개 파일 통과(PASS 5830, FAIL 10), 정의 정합 통과, 시험 다시 실행 1개 파일 74초(다시 실패 1) · 대상 파일 1개 복원",
+  "10:49:05 VMO: 대상 밖 새 파일 1개 치움(이름 끝 .bak_failed_20261204230925_SELF): tools/packs/asis-lang/powerbuilder/fixtures/manifest.json"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261204230925_SELF",
+ "heldFollowups": [
+  {
+   "title": "pack.json selftest 진입에 판 지원 시험 연결",
+   "evidence": "tools/packs/asis-lang/powerbuilder/pack.json entry.selftest, selftest 가 contract.js 를 가리킴. selftest.js 가 팩 자기 시험에서 실행되지 않음",
+   "targets": [
+    "tools/packs/asis-lang/powerbuilder/pack.json",
+    "tools/packs/asis-lang/powerbuilder/contract.js"
+   ]
+  }
+ ],
+ "followups": []
+}

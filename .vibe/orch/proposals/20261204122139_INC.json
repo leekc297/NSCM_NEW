@@ -1,0 +1,31 @@
+{
+  "id": "20261204122139_INC",
+  "at": "2026-12-04T12:21:39+09:00",
+  "ms": 1796354499450,
+  "source": "incident",
+  "status": "pending",
+  "sig": "메모리 상태 파일 mem_state.json 쓰기에 일시 실패 재시도 적용 orch mem.js n",
+  "title": "메모리 상태 파일 mem_state.json 쓰기에 일시 실패 재시도 적용(orch-mem.js:98)",
+  "evidence": "vm_errors.jsonl:296, 336, 358, 360 orch-mem.state UNKNOWN open mem_state.json 4건(12-03 14:14 ~ 12-04 02:41) · orch-mem.js:98 fs.writeFileSync 직접 호출",
+  "targets": [
+    "tools/VibeManager/orch-mem.js"
+  ],
+  "before_after": "변경 전: fs.writeFileSync(path.join(orch, 'mem_state.json'), ...) · 변경 후: fs-retry writeFileAtomic 으로 같은 내용 쓰기",
+  "verify": "node --check tools/VibeManager/orch-mem.js · node tools/VibeManager/test/run_all.js · 지금 값 = orch-mem.state UNKNOWN 4건(12-03 14:14 ~ 12-04 02:41), 반영 뒤 새 줄 0건 기대",
+  "rollback": "orch-mem.js:98 을 fs.writeFileSync 직접 호출로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261204_121838_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-04 12:21:43",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801538503639,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

@@ -1,0 +1,159 @@
+{
+  "id": "20261204230923_SELF",
+  "at": "2026-12-04T23:09:23+09:00",
+  "ms": 1796393363218,
+  "source": "self",
+  "status": "applied",
+  "sig": "구현 b python 독립 파서",
+  "title": "구현 B: Python 독립 파서",
+  "evidence": "contract_v1.json:44 두 구현 비교 · samwon_tool_review.md:72 두 번째 구현 없음",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/parser_py/pb_parse.py (신규)"
+  ],
+  "before_after": "없음 → 구현 A 코드를 보지 않고 같은 Fact Pack 열을 내는 Python 해석기(형식 9종)",
+  "verify": "python -u pb_parse.py --selftest : 반영 전 없음 → 반영 뒤 ALL PASS",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T23:18:59+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T23:19:16+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 23:15:38), 정의 정합 통과 · 백업 태그 20261204_self2319"
+    },
+    {
+      "at": "2026-12-04T23:19:20+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04 23:33:07",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 3건 보관(지금 3건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-04T23:33:07+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-04 23:33:13",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 3건 등록(BATCH JOB 마무리 뒤 일괄): 20261204233309_SELF, 20261204233310_SELF, 20261204233312_SELF"
+    },
+    {
+      "at": "2026-12-04T23:33:13+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(23:24:36): 파일 없음, python -u pb_parse.py --selftest → Errno 2 No such file or directory. 반영 뒤(23:32:22): python -m py_compile 통과, python -u pb_parse.py --selftest → 'PASS 계약 열 8종 = factpack_v1 화면 범위 열', 'PASS 형식 9종 처리', 'PASS 한글 든 SP 이름 전체', 'PASS 긴 토큰 문장 2초 안 처리', 'selftest 46/46', 'ALL PASS'.  · 변경 8개 파일 · 대상 목록 밖 변경 3개: tools/Harness/plan_state.json, tools/VibeManager/CHANGELOG.md, tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-04T23-19-23_20261204230923SELF_claude_orch.log",
+      "sec": 820,
+      "costUsd": 3.4227905999999995,
+      "files": [
+        "tools/Harness/plan_state.json",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/packs/asis-lang/powerbuilder/parser/dwsyntax.js",
+        "tools/packs/asis-lang/powerbuilder/parser/pbscript.js",
+        "tools/packs/asis-lang/powerbuilder/parser/sql.js",
+        "tools/packs/asis-lang/powerbuilder/parser/srd.js",
+        "tools/packs/asis-lang/powerbuilder/parser_py/pb_parse.py"
+      ]
+    },
+    {
+      "at": "2026-12-04T23:34:45+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0), 정의 정합 통과"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796393930268,
+  "autoFp": "8f6ba30fcc",
+  "applyStartMs": 1796393960908,
+  "aiEndMs": 1796394783510,
+  "verifyJudge": {
+    "at": "2026-12-04T23:33:07+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261204_self2319",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796394787149,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "cd tools/packs/asis-lang/powerbuilder/parser_py && python -u pb_parse.py --selftest → 'selftest 46/46', 'ALL PASS' (2026-12-04 23:32:22)"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/asis-lang/powerbuilder/parser_py/pb_parse.py"
+    ],
+    "verify_result": "반영 전(23:24:36): 파일 없음, python -u pb_parse.py --selftest → Errno 2 No such file or directory. 반영 뒤(23:32:22): python -m py_compile 통과, python -u pb_parse.py --selftest → 'PASS 계약 열 8종 = factpack_v1 화면 범위 열', 'PASS 형식 9종 처리', 'PASS 한글 든 SP 이름 전체', 'PASS 긴 토큰 문장 2초 안 처리', 'selftest 46/46', 'ALL PASS'. 주석 지우기를 끈 변경 주입 실행: 'FAIL 주석 안 조회 제외, 조회 1건 : 3', 'selftest 44/46'. 시험이 결함을 잡음을 확인함. 남은 임시 폴더 0개.",
+    "note": "구현 A 코드(parser/*.js)와 factpack_ext.json(동시 반영 대상)은 읽지 않음. 출력 열 = factpack_v1.json 화면 범위 공통 kind 8종 머리글(자기 시험이 factpack_v1.json 과 직접 대조). 계약 요소 대응: files=files.csv, controls=controls.csv, events=events.csv(op script/declare, 액션 없는 이벤트 포함), actions=actions.csv(문장 단위, 줄 번호, guard), endpoints=endpoints.csv(DW SQL/SP/Update, 임베디드 SQL, 파이프라인), grid_columns=grid_columns_asis.csv(DW 컬럼, 계산, 조건식), validations=actions kind validate(DW validation) 와 msg, popups=actions kind open(창, 인자, 파일), 미해결=endpoints status unresolved(없는 DW, 변수 dataobject, 동적 SQL, 상속 export 없음) 와 props parse_error/truncated(32,770바이트). 작업 중 결함 2건 고침: _row 인자 이름 충돌, 긴 토큰 정규식 시간 제곱(토큰 시작 lookbehind). plan_state set → done → clear 기록. py_compile 이 만든 __pycache__ 삭제. 전체 시험(run_all.js)은 지시대로 실행 안 함.",
+    "followups": [
+      {
+        "title": "구현 A 와 구현 B 결과 대조기",
+        "evidence": "tools/packs/contract_v1.json 44행 crosscheck '두 구현 결과를 비교함', samwon_tool_review.md 72행 두 구현 교차검증 없음",
+        "targets": [
+          "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py (신규)"
+        ],
+        "before_after": "없음 → 같은 화면을 구현 A(parser/*.js) 와 pb_parse.py 로 해석해 kind 별 행 수와 키 열을 비교한 crosscheck_report.csv(file, metric, python, roslyn 자리에 js) 출력",
+        "verify": "python -u crosscheck_pb.py --selftest : 반영 전 미측정(파일 없음) → 반영 뒤 ALL PASS",
+        "rollback": "파일 삭제",
+        "impact": "fix"
+      },
+      {
+        "title": "pb_parse.py 에 PowerBuilder 확장 열 출력 추가",
+        "evidence": "samwon_tool_review.md 75행 상속 해석, DW 역할, 표준버튼, 라벨 위치 = 팩 확장 열. factpack_ext.json 은 이번 묶음에서 동시 작성 중이라 읽지 않았음",
+        "targets": [
+          "tools/packs/asis-lang/powerbuilder/parser_py/pb_parse.py"
+        ],
+        "before_after": "공통 열 8종만 출력 → factpack_ext.json 에 정의된 확장 열도 출력",
+        "verify": "python -u pb_parse.py --selftest : 지금 46/46 → 확장 열 시험 추가 뒤 ALL PASS",
+        "rollback": "git 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "SAMWON 실제 소스로 pb_parse.py 건수 대조",
+        "evidence": "samwon_tool_review.md 145행 화면 941, DW 2,352, 함수 349, SQL 4,213 행 대조 기준",
+        "targets": [
+          "Doc/vm_multi_project/p0/pb_parse_samwon_compare.md (신규)"
+        ],
+        "before_after": "실제 소스 실행 없음 → 화면 941, DW 2,352, 함수 349 건수와 한글 SP 이름 20종 대조 결과",
+        "verify": "python -u pb_parse.py --src C:/Projects/SAMWON_PartnerERP/asis_source --screen w_pr_master_270 --out <폴더> : 반영 전 미측정 → endpoints.csv 에 SP_PR_CREATE_PROC_PLAN_NEW_제조5팀만 1행",
+        "rollback": "문서 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204230923_SELF",
+  "earlyClosed": "2026-12-04T23:33:07+09:00"
+}

@@ -1,0 +1,256 @@
+{
+  "name": "components",
+  "version": 1,
+  "written_at": "2026-12-04",
+  "proposal": "20261204194527_SELF",
+  "source": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 3.11.7-3(398~401줄), 결정 D27",
+  "note": "지원 기능 값은 제품 문서 기준 초안이며 제품 문서와 대조하지 않음. 팩 프로브(contract.js)에 대응 함수가 있는 기능만 '확인됨', 나머지는 '미확인'",
+  "status_values": ["확인됨", "미확인"],
+  "support_values": ["지원", "일부", "미지원", "모름"],
+  "status_rule": {
+    "확인됨": "pack 과 probe 를 가짐. probe.fn, probe.op 는 팩 contract.js CONTRACT.functions 의 함수, 동작 이름",
+    "미확인": "팩 프로브 대응 함수 없음. pack, probe 는 null"
+  },
+  "grid_features": [
+    { "key": "virtualRows", "label": "대량 행 가상화" },
+    { "key": "mergeCells", "label": "셀 병합" },
+    { "key": "multiHeader", "label": "다단 머리글" },
+    { "key": "tree", "label": "트리" },
+    { "key": "pivot", "label": "피벗" },
+    { "key": "frozen", "label": "고정 열·행" },
+    { "key": "bulkEditPaste", "label": "대량 편집·붙여넣기" },
+    { "key": "groupSubtotal", "label": "행 그룹·소계" },
+    { "key": "excelIO", "label": "Excel 내보내기·가져오기" },
+    { "key": "cellEditors", "label": "셀 편집기 종류" }
+  ],
+  "kinds": [
+    {
+      "key": "grid",
+      "label": "그리드",
+      "feature_columns": ["virtualRows", "mergeCells", "multiHeader", "tree", "pivot", "frozen", "bulkEditPaste", "groupSubtotal", "excelIO", "cellEditors"],
+      "candidates": [
+        {
+          "name": "Wijmo FlexGrid",
+          "edition": "Wijmo Enterprise",
+          "license": "유료(상용)",
+          "pack": "wijmo-flexgrid",
+          "verify_method": "팩 프로브 tools/packs/tobe-grid/wijmo-flexgrid/contract.js(tobeProbe), 정적 확인 selftest.js",
+          "features": {
+            "virtualRows": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "mergeCells": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "multiHeader": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "tree": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "pivot": { "support": "지원", "status": "미확인", "pack": null, "probe": null, "remark": "별도 모듈 wijmo.olap" },
+            "frozen": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "bulkEditPaste": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "groupSubtotal": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "excelIO": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "cellEditors": {
+              "support": "지원",
+              "status": "확인됨",
+              "pack": "wijmo-flexgrid",
+              "probe": { "fn": "grid", "op": "setCell", "impl": ["tools/E2E/lib/probe.ts setByEditor", "tools/E2E/lib/nscm.ts setCell"] },
+              "remark": "편집기를 열어 셀 값 입력까지 확인. 편집기 종류별(콤보, 날짜, 숫자) 확인은 대응 함수 없음"
+            }
+          }
+        },
+        {
+          "name": "AG Grid",
+          "edition": "Community / Enterprise",
+          "license": "Community MIT, Enterprise 유료",
+          "pack": null,
+          "verify_method": "팩 없음. 제품 문서 대조 또는 팩 작성 뒤 프로브",
+          "features": {
+            "virtualRows": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "mergeCells": { "support": "일부", "status": "미확인", "pack": null, "probe": null, "remark": "행 병합 rowSpan" },
+            "multiHeader": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "tree": { "support": "지원", "status": "미확인", "pack": null, "probe": null, "remark": "Enterprise" },
+            "pivot": { "support": "지원", "status": "미확인", "pack": null, "probe": null, "remark": "Enterprise" },
+            "frozen": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "bulkEditPaste": { "support": "지원", "status": "미확인", "pack": null, "probe": null, "remark": "범위 붙여넣기는 Enterprise" },
+            "groupSubtotal": { "support": "지원", "status": "미확인", "pack": null, "probe": null, "remark": "Enterprise" },
+            "excelIO": { "support": "일부", "status": "미확인", "pack": null, "probe": null, "remark": "Excel 내보내기 Enterprise, 가져오기 별도 개발" },
+            "cellEditors": { "support": "지원", "status": "미확인", "pack": null, "probe": null }
+          }
+        },
+        {
+          "name": "Handsontable",
+          "edition": "상용판",
+          "license": "유료(비상업 무료 키 별도)",
+          "pack": null,
+          "verify_method": "팩 없음. 제품 문서 대조 또는 팩 작성 뒤 프로브",
+          "features": {
+            "virtualRows": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "mergeCells": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "multiHeader": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "tree": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "pivot": { "support": "미지원", "status": "미확인", "pack": null, "probe": null },
+            "frozen": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "bulkEditPaste": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "groupSubtotal": { "support": "일부", "status": "미확인", "pack": null, "probe": null },
+            "excelIO": { "support": "일부", "status": "미확인", "pack": null, "probe": null, "remark": "CSV 내보내기, Excel 은 별도 개발" },
+            "cellEditors": { "support": "지원", "status": "미확인", "pack": null, "probe": null }
+          }
+        },
+        {
+          "name": "RealGrid2",
+          "edition": "RealGrid2",
+          "license": "유료(상용)",
+          "pack": null,
+          "verify_method": "팩 없음. 제품 문서 대조 또는 팩 작성 뒤 프로브",
+          "features": {
+            "virtualRows": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "mergeCells": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "multiHeader": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "tree": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "pivot": { "support": "모름", "status": "미확인", "pack": null, "probe": null },
+            "frozen": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "bulkEditPaste": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "groupSubtotal": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "excelIO": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "cellEditors": { "support": "지원", "status": "미확인", "pack": null, "probe": null }
+          }
+        },
+        {
+          "name": "IBSheet8",
+          "edition": "IBSheet8",
+          "license": "유료(상용)",
+          "pack": null,
+          "verify_method": "팩 없음. 제품 문서 대조 또는 팩 작성 뒤 프로브",
+          "features": {
+            "virtualRows": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "mergeCells": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "multiHeader": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "tree": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "pivot": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "frozen": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "bulkEditPaste": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "groupSubtotal": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "excelIO": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "cellEditors": { "support": "지원", "status": "미확인", "pack": null, "probe": null }
+          }
+        },
+        {
+          "name": "TanStack Table",
+          "edition": "v8",
+          "license": "MIT",
+          "pack": null,
+          "verify_method": "팩 없음. 화면 없는 표 로직이라 기능마다 직접 개발 범위 확인",
+          "features": {
+            "virtualRows": { "support": "일부", "status": "미확인", "pack": null, "probe": null, "remark": "TanStack Virtual 결합" },
+            "mergeCells": { "support": "미지원", "status": "미확인", "pack": null, "probe": null },
+            "multiHeader": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "tree": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "pivot": { "support": "미지원", "status": "미확인", "pack": null, "probe": null },
+            "frozen": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "bulkEditPaste": { "support": "미지원", "status": "미확인", "pack": null, "probe": null },
+            "groupSubtotal": { "support": "지원", "status": "미확인", "pack": null, "probe": null },
+            "excelIO": { "support": "미지원", "status": "미확인", "pack": null, "probe": null },
+            "cellEditors": { "support": "미지원", "status": "미확인", "pack": null, "probe": null }
+          }
+        }
+      ]
+    },
+    {
+      "key": "schedule",
+      "label": "일정·간트",
+      "candidates": [
+        { "name": "Bryntum Gantt", "edition": "상용판", "license": "유료", "pack": null, "verify_method": "팩 없음. 제품 문서 대조", "features": [{ "label": "간트, 의존 관계, 자원 배정", "support": "지원", "status": "미확인", "pack": null, "probe": null }] },
+        { "name": "DHTMLX Gantt", "edition": "Standard / PRO", "license": "Standard GPL, PRO 유료", "pack": null, "verify_method": "팩 없음. 제품 문서 대조", "features": [{ "label": "간트, 의존 관계, 임계 경로(PRO)", "support": "지원", "status": "미확인", "pack": null, "probe": null }] },
+        { "name": "FullCalendar", "edition": "Standard / Premium", "license": "Standard MIT, Premium 유료", "pack": null, "verify_method": "팩 없음. 제품 문서 대조", "features": [{ "label": "달력, 자원 타임라인(Premium)", "support": "지원", "status": "미확인", "pack": null, "probe": null }] }
+      ]
+    },
+    {
+      "key": "chart",
+      "label": "차트·대시보드",
+      "candidates": [
+        { "name": "Apache ECharts", "edition": "5.x", "license": "Apache-2.0", "pack": null, "verify_method": "팩 없음. 제품 문서 대조", "features": [{ "label": "선, 막대, 원, 히트맵, 대량 점", "support": "지원", "status": "미확인", "pack": null, "probe": null }] },
+        { "name": "Wijmo FlexChart", "edition": "Wijmo Enterprise", "license": "유료(상용)", "pack": null, "verify_method": "그리드 팩 wijmo-flexgrid 은 차트 프로브 없음. 제품 문서 대조", "features": [{ "label": "선, 막대, 원, 재무 차트", "support": "지원", "status": "미확인", "pack": null, "probe": null }] },
+        { "name": "Recharts", "edition": "2.x", "license": "MIT", "pack": null, "verify_method": "팩 없음. 제품 문서 대조", "features": [{ "label": "선, 막대, 원, 영역", "support": "지원", "status": "미확인", "pack": null, "probe": null }] }
+      ]
+    },
+    {
+      "key": "pivot",
+      "label": "피벗",
+      "candidates": [
+        { "name": "Wijmo OLAP", "edition": "Wijmo Enterprise", "license": "유료(상용)", "pack": null, "verify_method": "그리드 팩 wijmo-flexgrid 은 피벗 프로브 없음. 제품 문서 대조", "features": [{ "label": "피벗 패널, 피벗 그리드, 피벗 차트", "support": "지원", "status": "미확인", "pack": null, "probe": null }] },
+        { "name": "AG Grid Enterprise 피벗", "edition": "Enterprise", "license": "유료", "pack": null, "verify_method": "팩 없음. 제품 문서 대조", "features": [{ "label": "그리드 내 피벗, 집계", "support": "지원", "status": "미확인", "pack": null, "probe": null }] },
+        { "name": "WebDataRocks", "edition": "무료판", "license": "무료(행 수 제한)", "pack": null, "verify_method": "팩 없음. 제품 문서 대조", "features": [{ "label": "피벗 표, 내보내기", "support": "지원", "status": "미확인", "pack": null, "probe": null }] }
+      ]
+    },
+    {
+      "key": "tree",
+      "label": "트리",
+      "candidates": [
+        { "name": "Wijmo TreeView", "edition": "Wijmo Enterprise", "license": "유료(상용)", "pack": null, "verify_method": "그리드 팩 wijmo-flexgrid 은 트리 프로브 없음. 제품 문서 대조", "features": [{ "label": "트리, 체크박스, 지연 적재, 끌어 놓기", "support": "지원", "status": "미확인", "pack": null, "probe": null }] },
+        { "name": "react-arborist", "edition": "3.x", "license": "MIT", "pack": null, "verify_method": "팩 없음. 제품 문서 대조", "features": [{ "label": "가상화 트리, 끌어 놓기", "support": "지원", "status": "미확인", "pack": null, "probe": null }] }
+      ]
+    },
+    {
+      "key": "form",
+      "label": "폼·입력",
+      "candidates": [
+        { "name": "React Hook Form", "edition": "7.x", "license": "MIT", "pack": null, "verify_method": "팩 없음. 제품 문서 대조", "features": [{ "label": "폼 상태, 검증 연결", "support": "지원", "status": "미확인", "pack": null, "probe": null }] },
+        { "name": "Wijmo Input", "edition": "Wijmo Enterprise", "license": "유료(상용)", "pack": null, "verify_method": "팩 tobe-fe/react18-nscm 은 입력 컴포넌트 프로브 없음. 제품 문서 대조", "features": [{ "label": "콤보, 날짜, 숫자, 다중 선택 입력", "support": "지원", "status": "미확인", "pack": null, "probe": null }] }
+      ]
+    },
+    {
+      "key": "fileIO",
+      "label": "파일 입출력",
+      "candidates": [
+        { "name": "SheetJS", "edition": "Community", "license": "Apache-2.0", "pack": null, "verify_method": "팩 없음. 제품 문서 대조", "features": [{ "label": "Excel 읽기, 쓰기", "support": "지원", "status": "미확인", "pack": null, "probe": null }] },
+        { "name": "ExcelJS", "edition": "4.x", "license": "MIT", "pack": null, "verify_method": "팩 없음. 제품 문서 대조", "features": [{ "label": "Excel 읽기, 쓰기, 서식", "support": "지원", "status": "미확인", "pack": null, "probe": null }] },
+        { "name": "pdfmake", "edition": "0.2.x", "license": "MIT", "pack": null, "verify_method": "팩 없음. 제품 문서 대조", "features": [{ "label": "PDF 생성", "support": "지원", "status": "미확인", "pack": null, "probe": null }] }
+      ]
+    },
+    {
+      "key": "print",
+      "label": "출력",
+      "candidates": [
+        { "name": "JasperReports", "edition": "Community", "license": "LGPL", "pack": null, "verify_method": "팩 없음. 제품 문서 대조", "features": [{ "label": "보고서 양식 출력(BE)", "support": "지원", "status": "미확인", "pack": null, "probe": null }] },
+        { "name": "OZ Report", "edition": "상용판", "license": "유료", "pack": null, "verify_method": "팩 없음. 제품 문서 대조", "features": [{ "label": "보고서, 전자 서식 출력", "support": "지원", "status": "미확인", "pack": null, "probe": null }] },
+        { "name": "JsBarcode", "edition": "3.x", "license": "MIT", "pack": null, "verify_method": "팩 없음. 제품 문서 대조", "features": [{ "label": "바코드 생성(라벨 출력은 별도)", "support": "지원", "status": "미확인", "pack": null, "probe": null }] }
+      ]
+    },
+    {
+      "key": "fieldDevice",
+      "label": "현장 단말",
+      "candidates": [
+        { "name": "브라우저 키보드 입력형 스캐너", "edition": "해당 없음", "license": "해당 없음", "pack": null, "verify_method": "팩 없음. 단말 실측", "features": [{ "label": "스캐너 입력(키보드 흉내), 터치 화면", "support": "지원", "status": "미확인", "pack": null, "probe": null }] },
+        { "name": "html5-qrcode", "edition": "2.x", "license": "Apache-2.0", "pack": null, "verify_method": "팩 없음. 제품 문서 대조", "features": [{ "label": "카메라 바코드, QR 인식", "support": "지원", "status": "미확인", "pack": null, "probe": null }] }
+      ]
+    },
+    {
+      "key": "realtime",
+      "label": "실시간",
+      "candidates": [
+        { "name": "Spring WebSocket + STOMP", "edition": "Spring Boot 3.5", "license": "Apache-2.0", "pack": null, "verify_method": "팩 tobe-be/springboot35-mybatis 은 실시간 프로브 없음. 제품 문서 대조", "features": [{ "label": "WebSocket, 구독", "support": "지원", "status": "미확인", "pack": null, "probe": null }] },
+        { "name": "Server-Sent Events", "edition": "브라우저 표준", "license": "해당 없음", "pack": null, "verify_method": "팩 없음. 제품 문서 대조", "features": [{ "label": "서버 푸시(단방향)", "support": "지원", "status": "미확인", "pack": null, "probe": null }] }
+      ]
+    },
+    {
+      "key": "approval",
+      "label": "결재",
+      "candidates": [
+        { "name": "사내 그룹웨어 결재 연동", "edition": "사내 표준", "license": "사내", "pack": null, "verify_method": "팩 없음. 연동 규격 확인 필요", "features": [{ "label": "결재 상신, 결과 회신", "support": "모름", "status": "미확인", "pack": null, "probe": null }] },
+        { "name": "Flowable", "edition": "Community", "license": "Apache-2.0", "pack": null, "verify_method": "팩 없음. 제품 문서 대조", "features": [{ "label": "결재선, 업무 흐름 엔진", "support": "지원", "status": "미확인", "pack": null, "probe": null }] }
+      ]
+    },
+    {
+      "key": "i18n",
+      "label": "다국어",
+      "candidates": [
+        { "name": "i18next / react-i18next", "edition": "23.x", "license": "MIT", "pack": null, "verify_method": "팩 tobe-fe/react18-nscm 은 다국어 프로브 없음. 제품 문서 대조", "features": [{ "label": "문구 사전, 언어 전환", "support": "지원", "status": "미확인", "pack": null, "probe": null }] },
+        { "name": "DB 다국어 메타", "edition": "프로젝트 메타", "license": "해당 없음", "pack": null, "verify_method": "팩 없음. 메타 테이블 조회", "features": [{ "label": "화면 문구 DB 관리", "support": "지원", "status": "미확인", "pack": null, "probe": null }] }
+      ]
+    },
+    {
+      "key": "map",
+      "label": "지도",
+      "candidates": [
+        { "name": "Leaflet", "edition": "1.9", "license": "BSD-2-Clause", "pack": null, "verify_method": "팩 없음. 제품 문서 대조", "features": [{ "label": "지도, 표식, 영역", "support": "지원", "status": "미확인", "pack": null, "probe": null }] },
+        { "name": "OpenLayers", "edition": "9.x", "license": "BSD-2-Clause", "pack": null, "verify_method": "팩 없음. 제품 문서 대조", "features": [{ "label": "지도, 좌표계 변환, 벡터 레이어", "support": "지원", "status": "미확인", "pack": null, "probe": null }] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "20261205144958_VISION",
+  "at": "2026-12-05T14:49:58+09:00",
+  "ms": 1796449798014,
+  "source": "vision",
+  "status": "pending",
+  "sig": "sn|bak|keepnd",
+  "title": "VM 도구 폴더 백업 파일(.bak_) 보관 규칙: 7일 지난 것을 .vibe/orch/bak 로 옮김",
+  "evidence": "2026-12-05 14:4x find 실측: tools/VibeManager 1층 항목 1918개 중 .bak_ 파일 1807개, workbench.js.bak_* 246개. 같은 폴더 ls 가 120초 제한을 넘어 멈춤. tools/Harness 1층 100개 중 .bak_ 62개. orch-selfcheck.js:912 AUTO_DENY 에 .bak_ 가 있어 백업 삭제 안이 자동 반영 대상에서 빠지고, 정기 정리 코드가 없음(orch-*.js Grep). 사용자 결정(memory feedback_vmo_self_repair_auto_20261119): 로그, 백업, 스냅샷은 마지막 수정 뒤 7일 지난 것만 자동 정리",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/test/t_orch_bakkeep.js"
+  ],
+  "before_after": "백업 파일이 저장소 도구 폴더에 쌓이기만 함 → S10 점검 tick 이 tools/VibeManager, tools/Harness 1층의 .bak_ 중 마지막 수정 뒤 7일 지난 것을 .vibe/orch/bak/<yyyymm>/<폴더>/ 로 옮김(삭제 안 함). 원본 파일마다 최근 3개는 날짜와 상관없이 남김. 반영 중 개선안이 쓰는 백업 태그는 건너뜀. 옮긴 목록을 .vibe/orch/bak/moved.jsonl 에 남김",
+  "verify": "node tools/VibeManager/test/t_orch_bakkeep.js: 7일 지난 표본 이동, 최근 3개 유지, 반영 중 태그 건너뜀 시험 반영 전 0건 → 반영 뒤 3건 통과. find tools/VibeManager -maxdepth 1 -name '*.bak_*' 수 반영 전 1807 → 반영 뒤 첫 S10 실행 뒤 7일 안 파일과 원본별 최근 3개 수로 줄어듦(줄어든 수 반영 전 미측정)",
+  "rollback": ".vibe/orch/bak/moved.jsonl 의 경로대로 원래 폴더로 되옮김. orch-selfcheck.js 는 반영 백업으로 복원",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "결함 1건(백업 파일 정리 경로 없음). 재발 대조 없음",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    "tools/VibeManager/test/t_orch_bakkeep.js"
+  ],
+  "plain": {
+    "what": "VM 도구 폴더에 쌓인 1800여 개 백업 사본 가운데 7일 지난 것을 VMO 기록 폴더로 옮겨 폴더 열기와 검색을 빠르게 함",
+    "risk": "7일 넘은 백업으로 되돌릴 일이 생기면 .vibe/orch/bak 에서 찾아야 함. 삭제하지 않으므로 잃는 파일 없음",
+    "undo": "moved.jsonl 대로 되옮기거나 개선안 탭에서 되돌리기"
+  },
+  "kind": "fix",
+  "park": {
+    "group": "기능 추가",
+    "at": "2026-12-05 14:54:36",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801634076411,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

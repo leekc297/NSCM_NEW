@@ -33,6 +33,15 @@ def split_rules(s):
 
 
 AGG_SRC = {'GENERAL', 'DEFECT', 'CONFIRMED', 'ASIS'}  # 결함·확정·일반화·AS-IS 대조 행 = 화면 실측 행 결과를 받는 집계 행(스스로 측정하지 않음)
+# 개선안 20261205161953_SELF: 프로젝트 종류 대상 아님 행(judge.py new_project_na, 도구 ASIS_NA 문구, 근거 플랜 3.8.2) = 미검증·입증 집계 분자, 분모에서 빼고 따로 셈. NSCM(전환) = 해당 행 0
+PROJECT_NA_REF = '대상 아님(프로젝트 종류)'
+PROJECT_NA_TAG = '[대상 아님 · 신규 프로젝트]'
+
+
+def project_na(r):
+    """원장 행이 프로젝트 종류 대상 아님(신규 프로젝트, 플랜 3.8.2)인지. 결과가 ERROR 로 남아도 같은 근거면 대상 아님"""
+    ev = r.get('evidence') or ''
+    return (r.get('tobe_ref') or '') == PROJECT_NA_REF or PROJECT_NA_TAG in ev or ('대상 아님' in ev and '플랜 3.8.2' in ev)
 
 
 def c_reasons(V, rules, refs):
@@ -61,6 +70,8 @@ def c_reasons(V, rules, refs):
             if x not in st:
                 continue
             e = r.get('evidence') or ''
+            if project_na(r):  # 프로젝트 종류 대상 아님 = 측정 0 원인 집계에서 뺌(main 이 따로 셈)
+                continue
             if r.get('applicable') == 'N':  # W8-A(플랜 1-7): 이 화면에 대상 기능 없음(applicability) — 측정 0 원인이 아니라 대상 밖
                 st[x]['적용불가'] += 1
                 continue
@@ -117,10 +128,14 @@ def main():
     defs = {d['check']: d for d in rd(os.path.join(HERE, 'mapping_checkdefs.csv'))}
     leds = sorted(glob.glob(os.path.join(V, '*', 'verify_ledger.csv')))
     st = collections.defaultdict(collections.Counter); scr = collections.defaultdict(set); run = {}
+    pna = collections.Counter()  # 프로젝트 종류 대상 아님 행(규칙별) — 미검증·입증 집계에서 뺌
     for f in leds:
         m = os.path.basename(os.path.dirname(f)); run[m] = datetime.datetime.fromtimestamp(os.path.getmtime(f)).strftime('%m-%d %H:%M')
         for r in rd(f):
             if not r.get('rule_id'):
+                continue
+            if project_na(r):
+                pna[r['rule_id']] += 1
                 continue
             meas = r['result'] in ('PASS', 'FAIL') and RX.match(r.get('tobe_ref') or '') and not INH.search(r.get('evidence') or '')
             k = ('mP' if r['result'] == 'PASS' else 'mF') if meas else (r['result'] or 'NOT_RUN')
@@ -195,6 +210,8 @@ def main():
     print(f"[실측 {datetime.datetime.now():%Y-%m-%d %H:%M}] 문서 {len(D)}행 중 대상 {len(T)}행 · 원장 {len(leds)}화면: " + ' '.join(f'{k}@{v}' for k, v in run.items()))
     for k in ('입증', '반쪽', '미입증', '기계검출불가'):
         print(f"  {k}: {L[k]}행 ({100 * L[k] / len(T):.1f}%)")
+    if pna:
+        print(f"  {PROJECT_NA_REF} {sum(pna.values())}행(미검증, 입증 집계에서 뺌): " + ' '.join(f'{x}({n})' for x, n in pna.most_common()))
     print(f"  문서 대상 메뉴 {len(menus)}개 중 원장 있는 메뉴 {sum(1 for m in menus if m in run)}개 · 그 메뉴의 문서 행 {menu_run}/{len(T)}")
     for g in ('F', 'F*', 'Fm', 'D', 'E', 'C', 'B', 'A'):
         if gr[g]:

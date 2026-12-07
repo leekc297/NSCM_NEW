@@ -1,0 +1,51 @@
+{
+  "id": "20261204223909_INC",
+  "at": "2026-12-04T22:39:09+09:00",
+  "ms": 1796391549011,
+  "source": "incident",
+  "status": "pending",
+  "sig": "결과 json 문자열 안 백틱 n개 때문에 vmo 가 claude 결과를 못 읽음 반영 되돌림 사건 조치 결과 없음 처리",
+  "title": "결과 JSON 문자열 안 백틱 3개 때문에 VMO 가 Claude 결과를 못 읽음(반영 되돌림, 사건 조치 결과 없음 처리)",
+  "evidence": "orch-agent.js:272 정규식 json 여는 표시 뒤 첫 백틱 3개에서 블록 끝으로 봄. :279 jsonParseError 도 같은 정규식. 재현 22:38:35 로그 2건 null. 호출처 13개 모듈(orch-improve.js:379,871 orch-selfcheck.js:831,1104 orch-batch.js:307,436 orch-agent.js:293,299,398,673 등)",
+  "targets": [
+    "tools/VibeManager/orch-agent.js",
+    "tools/VibeManager/test/t_orch_agent.js"
+  ],
+  "before_after": "전: 여는 표시 뒤 첫 백틱 3개에서 자르고 JSON.parse 실패면 cause_class 탐색만. 후: 여는 표시마다 뒤쪽 백틱 3개 후보를 차례로 붙여 JSON.parse 가 되는 첫 끝을 쓰고 마지막으로 성공한 블록을 돌려줌. jsonParseError 도 같은 후보 방식으로 마지막 블록 판정. 대체 탐색은 유지",
+  "verify": "node tools/VibeManager/test/t_orch_agent.js 에 표본 추가: 일반 블록, 문자열 안 백틱 3개 블록, 블록 2개 중 뒤, 깨진 블록 null. 실제 로그 재현: node %TEMP%/u21_repro2.js 로 22-34-47, 14-31-35 둘 다 null 에서 읽힘으로 바뀜(지금 잰 값 null 2건, 기대 읽힘 2건). node tools/VibeManager/test/run_all.js 통과",
+  "rollback": "orch-agent.js lastJsonBlock, jsonParseError 두 함수를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 원인(lastJsonBlock 해석 실패)의 결과 유실 2건: 14:37 반영 20261201112959_SELF, 22:36 사건 20261204_220551_R12_ALL 조치. 공통 함수 1개를 13개 모듈이 사용",
+  "incident": "20261204_220551_R12_ALL",
+  "screen": "",
+  "history": [],
+  "recurSig": {
+    "rules": [
+      "R12"
+    ],
+    "funcs": [
+      {
+        "file": "orch-agent.js",
+        "fn": "lastJsonBlock"
+      },
+      {
+        "file": "orch-agent.js",
+        "fn": "jsonParseError"
+      }
+    ],
+    "events": [],
+    "unparsed": [
+      "결과 JSON 없음 인데 로그 result 글에 json 블록 있음"
+    ]
+  },
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-04 22:39:14",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801575554123,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

@@ -27,7 +27,10 @@ const fakeCmd = path.join(root, '.vibe', 'fake_claude.cmd'); fs.writeFileSync(fa
 const setMode = m => fs.writeFileSync(path.join(vibeDir, 'mode.txt'), m);
 const calls = () => { try { return fs.readFileSync(path.join(vibeDir, 'calls.txt'), 'utf8').trim().split('\n').filter(Boolean); } catch { return []; } };
 const p = { root, vibeDir, claude: fakeCmd, claudeModel: '' };
-const ev = require(path.join(dir, 'orch-events')); const st = require(path.join(dir, 'orch-state')); const watch = require(path.join(dir, 'orch-watch'));
+const ev = require(path.join(dir, 'orch-events'));
+// 개선안 20261201065648_REVIEW_3: emit 은 data 의 at, ms 를 받지 않음 → 지난 시각 사건은 VM 밖 기록기처럼 파일에 직접 덧붙임
+const emitAt = (type, data) => { const ms = data.ms; fs.appendFileSync(ev.file(), JSON.stringify(Object.assign({ at: ev.nowLocal(ms), ms, type, src: 'vm', pid: process.pid }, data)) + '\n'); };
+const st =require(path.join(dir, 'orch-state')); const watch = require(path.join(dir, 'orch-watch'));
 const agent = require(path.join(dir, 'orch-agent')); const im = require(path.join(dir, 'orch-improve'));
 ev.init(vibeDir); watch.init(p, {}); const notes = []; agent.init({ paths: () => p, serverSvc: null, loadQuick: () => [] }); im.init({ notify: t => notes.push(t) });
 let ok = true; const chk = (name, cond, extra) => { console.log(cond ? 'PASS' : 'FAIL', name, extra || ''); if (!cond) ok = false; };
@@ -51,7 +54,7 @@ const sleep = t => new Promise(r => setTimeout(r, t));
   ev.emit('wait.start', { kind: 'dbwin', screen: 'TST0091', pid: 999991, src: 'py' }); ev.emit('wait.start', { kind: 'dbwin', screen: 'TST0092', pid: 999992, src: 'py' });
   ev.emit('wait.start', { kind: 'dbwin', screen: 'TST0093', pid: 999993, src: 'py' }); ev.emit('wait.end', { kind: 'dbwin', screen: 'TST0093', pid: 999993, src: 'py', sec_wait: 30, gave_up: false });
   ev.emit('wait.gone', { kind: 'dbwin', screen: 'TST0091', waiter_pid: 999991, sec_wait: 1749 }); ev.emit('claude.start', { wb: 0, source: 'orch', childPid: 880001 });
-  const openLabel = '끝 기록 없는 호출 '.repeat(20); const t108 = Date.now() - 300000; ev.emit('claude.start', { ms: t108, pid: 999994, wb: 1, screen: 'TSTK001', source: 'chain', label: openLabel, childPid: 880002 });
+  const openLabel = '끝 기록 없는 호출 '.repeat(20); const t108 = Date.now() - 300000; emitAt('claude.start', { ms: t108, pid: 999994, wb: 1, screen: 'TSTK001', source: 'chain', label: openLabel, childPid: 880002 });
   ev.emit('claude.end', { exit: 0, ms_run: 1000, childPid: 880001 }); // 시작 3 · 끝 2(앞에서 넣은 시작, 끝 1쌍 포함) = 끝 사건 없는 호출 1(TSTK001)
   { const d2 = im.digest(7); const wd = d2.waits.find(x => x.kind === 'dbwin'); const wa2 = d2.waits.find(x => x.kind === 'admit');
     chk('집계: 끝 사건 없는 대기 1건(사라진 대기 1건 제외) · 화면 목록 · 사라진 대기 1건', wd && wd.started === 3 && wd.unfinished === 1 && wd.unfinishedLive === 0 && wd.unfinishedScreens.join(',') === 'TST0092' && wd.gone === 1 && wd.goneSec === 1749 && wd.n === 1 && wd.totalSec === 30, JSON.stringify(wd));
@@ -72,7 +75,7 @@ const sleep = t => new Promise(r => setTimeout(r, t));
     chk('집계: 자가진단 게이트 S2 미포함 n 1 합 2, 정기 S2 포함 n 1 합 372', b.n === 1 && b.sec === 2 && c.n === 1 && c.sec === 372, JSON.stringify(sc));
     const ac = ds.applyCost || {}; chk('집계: applyCost 게이트 660초, 개선안 반영 AI 0회, 건당 null(뒤 시험의 Claude 건수를 바꾸지 않게 AI 사건은 넣지 않음)', ac.gateSec === 660 && ac.n === 0 && ac.aiSec === 0 && ac.perApplySec === null, JSON.stringify(ac)); }
   // 개선안 20261130010108_REVIEW: 끝 기록 없는 호출 1건(TSTK001) + run.cut(what claude)로 끊긴 호출 1건(TSTK002) → unfinished 1, unfinishedRows 1행, cutByReload 1. 주인 PID 가 다른 run.cut 항목은 맞추지 않음
-  { ev.emit('claude.start', { ms: t108 + 1000, pid: 999995, wb: 2, screen: 'TSTK002', source: 'chain', label: '끊긴 호출', childPid: 880003 });
+  { emitAt('claude.start', { ms: t108 + 1000, pid: 999995, wb: 2, screen: 'TSTK002', source: 'chain', label: '끊긴 호출', childPid: 880003 });
     ev.emit('run.cut', { owner: 999995, runs: [{ what: 'claude', owner: 999996, screen: 'TSTK001', t0: t108 }, { what: 'claude', owner: 999995, screen: 'TSTK002', label: '끊긴 호출', t0: t108 + 1000 }] });
     const c8 = im.digest(7).claude; const rw = c8.unfinishedRows || []; const r0 = rw[0] || {};
     chk('집계: 끝 기록 없는 Claude 호출 목록 1행(화면, 출처, 라벨 80자, pid, childPid, 주인 생존 false)', rw.length === 1 && r0.screen === 'TSTK001' && r0.source === 'chain' && r0.label === openLabel.slice(0, 80) && r0.pid === 999994 && r0.childPid === 880002 && r0.live === false && !!r0.at, JSON.stringify(rw));
@@ -136,15 +139,15 @@ const sleep = t => new Promise(r => setTimeout(r, t));
     chk('집계: claude.waits = reason, 단계 이름별 n 2, 합 80, 중앙값 40, 최대 50 · reason 없는 대기 = busy', cw && cw.n === 2 && cw.sec === 80 && cw.medianSec === 40 && cw.maxSec === 50 && cb2 && cb2.n === 1 && typeof dw.claude.waitedSec === 'number', JSON.stringify(dw.claude.waits)); }
   // 개선안 20261128230406_REVIEW: 같은 job user.stop 4줄 21초 안(by 사용자) → stopActions 1건, screens 4, 중지로 센 단계 소요 합 = cancelSec. 다른 job 중지 1줄 = 따로 1건
   { const t0 = Date.now() - 120000; const scr = ['TSTU001', 'TSTU002', 'TSTU003', 'TSTU004']; const off = [0, 12000, 17000, 21000];
-    scr.forEach((s, i) => ev.emit('user.stop', { ms: t0 + off[i], wb: `JTST_STOP:${s}`, screen: s, job: 'JTST_STOP', runId: `${s}_1`, by: '사용자', why: 'Workbench 창에서 중지' }));
-    ev.emit('user.stop', { ms: t0 + 5000, wb: 'JTST_OTHER:TSTU009', screen: 'TSTU009', job: 'JTST_OTHER', runId: 'TSTU009_1', by: '사용자', why: 'Workbench 창에서 중지' });
-    ev.emit('step.end', { ms: t0 + 1000, task: 'S8.stopActTest', actor: 'script', status: 'CANCEL', stopped: true, ms_run: 100000, screen: 'TSTU001', runId: 'TSTU001_1' });
-    ev.emit('step.end', { ms: t0 + 13000, task: 'S8.stopActTest', actor: 'script', status: 'FAIL', ms_run: 50000, screen: 'TSTU002', runId: 'TSTU002_1' });
+    scr.forEach((s, i) => emitAt('user.stop', { ms: t0 + off[i], wb: `JTST_STOP:${s}`, screen: s, job: 'JTST_STOP', runId: `${s}_1`, by: '사용자', why: 'Workbench 창에서 중지' }));
+    emitAt('user.stop', { ms: t0 + 5000, wb: 'JTST_OTHER:TSTU009', screen: 'TSTU009', job: 'JTST_OTHER', runId: 'TSTU009_1', by: '사용자', why: 'Workbench 창에서 중지' });
+    emitAt('step.end', { ms: t0 + 1000, task: 'S8.stopActTest', actor: 'script', status: 'CANCEL', stopped: true, ms_run: 100000, screen: 'TSTU001', runId: 'TSTU001_1' });
+    emitAt('step.end', { ms: t0 + 13000, task: 'S8.stopActTest', actor: 'script', status: 'FAIL', ms_run: 50000, screen: 'TSTU002', runId: 'TSTU002_1' });
     const sa = im.digest(7).stopActions || []; const a1 = sa.filter(x => x.job === 'JTST_STOP'); const a2 = sa.filter(x => x.job === 'JTST_OTHER');
     chk('집계: 같은 job 중지 4줄 21초 안 → stopActions 1건, screens 4, stops 4, cancelSec 150 · 다른 job 1건 따로', a1.length === 1 && a1[0].screens.length === 4 && a1[0].screens.join(',') === scr.join(',') && a1[0].stops === 4 && a1[0].by === '사용자' && a1[0].why === 'Workbench 창에서 중지' && a1[0].cancelSec === 150 && a2.length === 1 && a2[0].stops === 1 && a2[0].cancelSec === 0, JSON.stringify(sa.filter(x => /^JTST_/.test(x.job)))); }
   // 개선안 20261130010106_REVIEW: claude.result costUsd 는 세션 누적값 → 세션별 증가분만 더함. 값이 줄면 0 을 더하고 새 기준. 창 앞 마지막 값이 첫 기준(옮겨 둔 events_*.jsonl 포함)
   { const DAY = 86400000; const step = fn => { const a = im.digest(7).claude; fn(); const b = im.digest(7).claude; return { usd: Math.round((b.costUsd - a.costUsd) * 1000) / 1000, n: b.costCounted - a.costCounted, sess: (b.costSessions || 0) - (a.costSessions || 0), all: b.costSessions }; };
-    const res = (session, costUsd, ms) => ev.emit('claude.result', Object.assign({ session, isError: false, turns: 1, costUsd }, ms ? { ms } : {}));
+    const res = (session, costUsd, ms) => (ms ? emitAt : ev.emit)('claude.result', Object.assign({ session, isError: false, turns: 1, costUsd }, ms ? { ms } : {}));
     const t0 = Date.now() - 600000;
     const r1 = step(() => { for (let i = 0; i < 3; i++) res('sess-same', 58.4618406, t0 + i * 1000); });
     chk('비용: 같은 세션 같은 값 3줄 → 58.462 한 번, costCounted 3, costSessions 1', r1.usd === 58.462 && r1.n === 3 && r1.sess === 1 && r1.all === 1, JSON.stringify(r1));

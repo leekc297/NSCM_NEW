@@ -73,5 +73,82 @@
     "min": 0.1
    }
   ]
+ },
+ {
+  "run_at": "2026-12-03 21:27:38",
+  "stopped": true,
+  "wall_min": 86.7,
+  "stage_sum_min": 86.1,
+  "unattributed_min": 0.6,
+  "stage_min": {
+   "pre": 10.6,
+   "facts": 5.6,
+   "static": 0.8,
+   "e2e": 51.1,
+   "eg": 18.1,
+   "diff": 0.0
+  },
+  "top": [
+   {
+    "stage": "e2e",
+    "tool": "e2e_shard (E2E 나눠 실행)",
+    "start": "21:44:59",
+    "min": 51.1
+   },
+   {
+    "stage": "eg",
+    "tool": "eg_chain.py",
+    "start": "22:36:10",
+    "min": 18.1
+   },
+   {
+    "stage": "pre",
+    "tool": "prereq.py",
+    "start": "21:29:40",
+    "min": 5.6
+   },
+   {
+    "stage": "facts",
+    "tool": "llm_facts.py",
+    "start": "21:38:42",
+    "min": 3.2
+   },
+   {
+    "stage": "pre",
+    "tool": "e2e_suite.py",
+    "start": "21:35:17",
+    "min": 3.0
+   },
+   {
+    "stage": "facts",
+    "tool": "criteria_build.py",
+    "start": "21:42:10",
+    "min": 1.9
+   },
+   {
+    "stage": "pre",
+    "tool": "engine_selfcheck.py",
+    "start": "21:27:38",
+    "min": 1.4
+   },
+   {
+    "stage": "static",
+    "tool": "mapping_trace.py",
+    "start": "21:44:20",
+    "min": 0.5
+   },
+   {
+    "stage": "pre",
+    "tool": "진입 확인",
+    "start": "21:29:15",
+    "min": 0.4
+   },
+   {
+    "stage": "facts",
+    "tool": "cond_plan.py",
+    "start": "21:41:54",
+    "min": 0.2
+   }
+  ]
  }
 ]

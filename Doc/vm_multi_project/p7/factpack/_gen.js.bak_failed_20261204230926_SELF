@@ -1,0 +1,124 @@
+'use strict';
+// 화면 3개 Fact Pack CSV 생성(개선안 20261204230926_SELF, 2026-12-05)
+// 근거: Doc/vm_multi_project/p0/samwon_tool_review.md:85~133 표본 화면 3개, 대조 항목 24건
+// 화면 종류 CSV(members, controls, events, endpoints, dw_links, unresolved) = tools/packs/asis-lang/powerbuilder/parser/factpack.js
+// DW 종류 CSV(dw_objects, dw_columns) = factpack_ext.json 헤더 그대로, 화면이 dataobject 로 지정한 srd 만 담음
+// dw_controls.csv = srd 의 column, compute, button 컨트롤 행(factpack_ext.json 에 없는 종류, 확장 후보)
+// control_props.csv = 화면, 조상 srw 의 type 블록 속성 줄과 이벤트 선언 줄(factpack_ext.json 에 없는 종류, 확장 후보)
+// 사용: node Doc/vm_multi_project/p7/factpack/_gen.js [--src <asis_source 폴더>]
+const fs = require('fs');
+const path = require('path');
+const ROOT = path.resolve(__dirname, '../../../..');
+const PACK = path.join(ROOT, 'tools/packs/asis-lang/powerbuilder');
+const FP = require(path.join(PACK, 'parser/factpack.js'));
+const { parseSrdFile } = require(path.join(PACK, 'parser/srd.js'));
+const ext = JSON.parse(fs.readFileSync(path.join(PACK, 'factpack_ext.json'), 'utf8'));
+
+const SCREENS = ['w_pr_master_060', 'w_cm_master_115', 'w_pr_master_270'];
+const argv = process.argv.slice(2);
+const si = argv.indexOf('--src');
+const SRC = si >= 0 ? argv[si + 1] : 'C:/Projects/SAMWON_PartnerERP/asis_source';
+const OUT = __dirname;
+
+const q = v => {
+  if (v === undefined || v === null) return '';
+  const s = String(v);
+  return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+};
+const csv = (h, rows) => '\uFEFF' + [h.map(q).join(','), ...rows.map(r => h.map(c => q(r[c])).join(','))].join('\r\n') + '\r\n';
+const headerOf = kind => ext.kinds.find(k => k.kind === kind).header;
+const CONTROL_PROPS_HEADER = ['variant', 'file', 'class', 'control', 'control_line', 'line', 'prop_kind', 'type', 'prop', 'value'];
+const DW_CONTROLS_HEADER =['file', 'dw_name', 'line', 'object', 'object_type', 'band', 'visible', 'column_id', 'edit_style', 'tabsequence', 'protect', 'text', 'expression'];
+
+const repo = FP.makeRepo(SRC);
+const summary = [];
+for (const scr of SCREENS) {
+  const res = FP.buildScreen(repo, scr);
+  const files = FP.writeScreen(res, OUT);
+  // 화면(조상 포함)이 지정한 srd
+  const dwNames = [...new Set(res.out['dw_links.csv'].filter(l => l.dw_file && l.dw_file !== '미해결').map(l => String(l.dataobject).toLowerCase()))].sort();
+  const objs = [], cols = [], ctls = [];
+  for (const dn of dwNames) {
+    const e = repo.entry(dn + '.srd');
+    if (!e) continue;
+    const dw = parseSrdFile(path.join(SRC, e.file), { truncated: e.size === FP_TRUNC() });
+    objs.push({
+      file: e.file, dw_name: dn, release: dw.release, processing: dw.processing,
+      source_kind: dw.retrieve ? 'retrieve' : dw.procedure ? 'procedure' : 'external',
+      retrieve_sql: dw.sql, retrieve_line: dw.retrieve ? dw.retrieve.line : dw.procedure ? dw.procedure.line : '',
+      arguments: dw.args.map(a => a.name + ':' + a.type).join(';'),
+      update_table: dw.updateTableRaw, updatewhere: dw.updatewhere, updatekeyinplace: dw.updatekeyinplace,
+      update_line: dw.updateLine || '',
+    });
+    dw.columns.forEach((c, i) => cols.push({
+      file: e.file, dw_name: dn, line: c.line, seq: i + 1, name: c.name, type: c.type, dbname: c.dbname,
+      key: c.key ? 'Y' : '', update: c.update ? 'yes' : 'no', updatewhereclause: c.updatewhereclause ? 'yes' : 'no',
+      initial: c.initial, values: c.values,
+    }));
+    // 컬럼 컨트롤은 dw.columns 에 붙은 대표 1개가 아니라 srd 의 column 요소 전체를 다시 읽음
+    for (const el of srdControls(path.join(SRC, e.file))) ctls.push({ file: e.file, dw_name: dn, ...el });
+  }
+  const dir = path.join(OUT, scr);
+  const rows = Object.fromEntries(Object.keys(res.out).map(k => [k, res.out[k].length]));
+  const put = (name, h, list) => { const p = path.join(dir, name); fs.writeFileSync(p, csv(h, list)); files.push(p); rows[name] = list.length; };
+  put('dw_objects.csv', headerOf('dw_objects.csv'), objs);
+  put('dw_columns.csv', headerOf('dw_columns.csv'), cols);
+  put('dw_controls.csv', DW_CONTROLS_HEADER, ctls);
+  // 화면, 조상 파일의 type 블록 속성(visible, dataobject, 이벤트 선언 등)
+  const chainFiles = [...new Set(res.chain.map(n => repo.entry(n)).filter(e => e && e.ext === 'srw').map(e => e.file))];
+  const props = [];
+  for (const f of chainFiles) props.push(...typeProps(f));
+  put('control_props.csv', CONTROL_PROPS_HEADER, props);
+  summary.push({ screen: scr, chain: res.chain.join(' > '), files: files.map(f => path.relative(ROOT, f).replace(/\\/g, '/')), rows });
+}
+fs.writeFileSync(path.join(OUT, '_gen_summary.json'), JSON.stringify({ made_at: stamp(), src: SRC, screens: summary }, null, 1));
+for (const s of summary) console.log(s.screen, JSON.stringify(s.rows));
+
+function FP_TRUNC() { return 32770; }
+
+// type X from Y[ within Z] ~ end type 블록 안의 속성 줄과 이벤트 선언 줄
+function typeProps(file) {
+  const lines = fs.readFileSync(path.join(SRC, file), 'utf8').split(/\r?\n/);
+  const cls = path.basename(file, path.extname(file)).toLowerCase();
+  const rows = [];
+  let cur = null;
+  lines.forEach((ln, i) => {
+    const m = /^(?:global\s+)?type\s+([^\s`]+(?:`[^\s]+)?)\s+from\s+(\S+)(?:\s+within\s+(\S+))?\s*$/i.exec(ln);
+    if (m) {
+      const name = m[1].split('`').pop().toLowerCase();
+      cur = { name, ancestor: m[2].toLowerCase(), parent: (m[3] || '').toLowerCase(), line: i + 1 };
+      return;
+    }
+    if (!cur) return;
+    if (/^end\s+type\b/i.test(ln)) { cur = null; return; }
+    const base = { variant: 'current', file, class: cls, control: cur.name, control_line: cur.line, line: i + 1 };
+    const ev = /^\s*event\s+(\w+)\s*(.*)$/i.exec(ln);
+    if (ev) { rows.push({ ...base, prop_kind: 'event_decl', type: '', prop: ev[1].toLowerCase(), value: ev[2].trim() }); return; }
+    const p = /^\s*(\w+)\s+([\w.]+)\s*=\s*(.*)$/.exec(ln);
+    if (p) { rows.push({ ...base, prop_kind: 'property', type: p[1].toLowerCase(), prop: p[2].toLowerCase(), value: p[3].trim() }); return; }
+    if (ln.trim()) rows.push({ ...base, prop_kind: 'other', type: '', prop: '', value: ln.trim() });
+  });
+  return rows;
+}
+function stamp() { const d = new Date(); const p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`; }
+
+// srd 의 column, compute, button 요소. dwsyntax 요소 스캐너로 읽음
+function srdControls(file) {
+  const { parseElements, parseProps, propsToObject } = require(path.join(PACK, 'parser/dwsyntax.js'));
+  const text = fs.readFileSync(file, 'utf8');
+  const { elements } = parseElements(text);
+  const rows = [];
+  for (const el of elements) {
+    if (!['column', 'compute', 'button'].includes(el.type)) continue;
+    const p = propsToObject(parseProps(el.body, el.bodyOffset));
+    const base = v => (v === undefined ? '' : String(v).split('\t')[0].replace(/^"|"$/g, ''));
+    rows.push({
+      line: el.line, object: String(p.name || '').toLowerCase(), object_type: el.type, band: base(p.band),
+      visible: base(p.visible) === '0' ? '0' : '1', column_id: el.type === 'column' ? base(p.id) : '',
+      edit_style: el.type === 'column' ? (Object.keys(p).find(k => /^(edit|dddw|ddlb|editmask|checkbox|radiobuttons)\./.test(k)) || '').split('.')[0] : '',
+      tabsequence: base(p.tabsequence), protect: base(p.protect),
+      text: el.type === 'button' ? base(p.text) : '', expression: el.type === 'compute' ? base(p.expression) : '',
+    });
+  }
+  return rows;
+}

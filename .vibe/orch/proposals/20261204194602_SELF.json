@@ -1,0 +1,134 @@
+{
+  "id": "20261204194602_SELF",
+  "at": "2026-12-04T19:46:02+09:00",
+  "ms": 1796381162855,
+  "source": "self",
+  "status": "applied",
+  "sig": "gate_pass 판정 만들거나 못 만든 이유를 human 에",
+  "title": "GATE_PASS 판정(만들거나 못 만든 이유를 human 에)",
+  "evidence": "요청 글 '전부 통과한 때만 GATE_PASS(통과 시각 1줄)'. 다음 단계 P7 요청 선행 파일 p6/GATE_PASS(플랜 6.1절 표)",
+  "targets": [
+    "Doc/vm_multi_project/p6/GATE_PASS (신규)"
+  ],
+  "before_after": "없음 → 완료 조건과 게이트 1~6 전부 통과면 통과 시각 1줄 + 근거. 하나라도 실패, 미측정이면 만들지 않고 실패 항목을 human 에",
+  "verify": "GATE_PASS 가 있으면 REPORT.md 판정 절과 시각 같음",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T22:31:49+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T22:31:58+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5837, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 22:30:18), 정의 정합 통과 · 백업 태그 20261204_self2231"
+    },
+    {
+      "at": "2026-12-04T22:32:02+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04 22:33:05",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-04T22:34:35+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5837, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-04 22:34:37",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261204223435_SELF, 20261204223437_SELF"
+    },
+    {
+      "at": "2026-12-04T22:34:37+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-04 22:32:31 python 결과 파일 확인: create_test pass True, tobe_test verify.pass True, skills_test pass True, gate3_paths pass False(rc 1,1,1, rulesDir 1키, p6_cause_diff 0), gate4 True, gate5 True, gate6 True. gate1_run_all.txt '판정 pass=True 파일 235/235 PASS 5837 FAIL 0', gate2_selfcheck.txt '판정 pas · 변경 0개 파일",
+      "log": ".vibe\\logs\\2026-12-04T22-32-04_20261204194602SELF_claude_orch.log",
+      "sec": 57,
+      "costUsd": 0.7074806,
+      "files": []
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796391107043,
+  "autoFp": "952f21996d",
+  "applyStartMs": 1796391122162,
+  "aiEndMs": 1796391181751,
+  "verifyJudge": {
+    "at": "2026-12-04T22:33:05+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5837, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261204_self2231",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796391275646,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "Glob Doc/vm_multi_project/p6/GATE_PASS → No files found(반영 전 22:32:31 ls 'No such file' → 반영 뒤 같음). REPORT.md 판정 절 10줄 'p6/GATE_PASS 없음(22:24:13 확인)'과 일치. GATE_PASS 없음이라 시각 대조 대상 없음"
+      }
+    ],
+    "changed_files": [],
+    "verify_result": "2026-12-04 22:32:31 python 결과 파일 확인: create_test pass True, tobe_test verify.pass True, skills_test pass True, gate3_paths pass False(rc 1,1,1, rulesDir 1키, p6_cause_diff 0), gate4 True, gate5 True, gate6 True. gate1_run_all.txt '판정 pass=True 파일 235/235 PASS 5837 FAIL 0', gate2_selfcheck.txt '판정 pass=True'. changed_outside.md '차이 0건', git_same.md '차이 0'. GATE_PASS 반영 전 없음 → 반영 뒤 없음",
+    "note": "판정 결과 GATE_PASS 를 만들지 않음. 실패 항목(human): 게이트 3 paths() 전후 비교 결과 파일 pass false, 3경우 종료 코드 1, 기준 Doc/vm_multi_project/p0/baseline.json 대비 rulesDir 1키 차이. 원인은 P6 밖 개선안 20261202120659_SELF(package.json rulesDir 기본값), P6 원인 차이 0. 개선안 before_after '하나라도 실패면 만들지 않음'을 따름. P4, P5 는 같은 차이로 GATE_PASS 를 만들어 판정이 다름. P7 요청은 p6/GATE_PASS 가 없어 시작되지 않음. 게이트 7, 마법사 실화면은 사용자 확인 대기로 판정에서 뺌. 결정 목록(_TWO_SCREENS_DECISIONS.md) 기록은 대상 밖이라 followups 로 올림",
+    "followups": [
+      {
+        "title": "게이트 3 기준값 rulesDir 갱신 또는 승인된 차이 목록 반영",
+        "evidence": "p6/gate3_paths.json pass false, diff_non_env_keys [rulesDir] 3경우, p5_known true. P4, P5 GATE_PASS 는 같은 차이를 다른 작업 원인으로 통과 처리",
+        "targets": [
+          "Doc/vm_multi_project/p0/baseline.json paths.values.rulesDir",
+          "Doc/vm_multi_project/p1/p1_paths_diff.js 154줄 종료 코드 판정"
+        ],
+        "before_after": "기준 rulesDir 이 20261202120659_SELF 전 값 → 승인된 package.json 기본값으로 갱신(또는 승인 차이 키 목록을 두고 종료 코드 0)",
+        "verify": "node Doc/vm_multi_project/p1/p1_paths_diff.js 3경우 종료 코드. 지금 1,1,1(22:10:53), 기대 0,0,0",
+        "rollback": "baseline.json 이전 값 복원",
+        "impact": "fix"
+      },
+      {
+        "title": "P6 GATE_PASS 다시 판정과 결정 목록 기록",
+        "evidence": "이번 판정은 게이트 3 실패로 만들지 않음. P5 판정과 기준 다름",
+        "targets": [
+          "Doc/vm_multi_project/p6/GATE_PASS",
+          "Doc/vm_multi_project/p6/REPORT.md 판정 절",
+          "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+        ],
+        "before_after": "GATE_PASS 없음 → 게이트 3 기준 갱신 뒤 게이트 3 재측정 통과면 통과 시각 1줄 작성, REPORT.md 판정 절에 같은 시각 기록, 결정 목록에 P4, P5 기준과 차이 처리 기록",
+        "verify": "p6/GATE_PASS 시각 = REPORT.md 판정 절 시각. 반영 전 미측정",
+        "rollback": "GATE_PASS 삭제, REPORT.md 판정 절 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204194602_SELF"
+}

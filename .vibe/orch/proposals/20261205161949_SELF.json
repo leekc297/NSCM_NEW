@@ -1,0 +1,195 @@
+{
+  "id": "20261205161949_SELF",
+  "at": "2026-12-05T16:19:49+09:00",
+  "ms": 1796455189332,
+  "source": "self",
+  "status": "applied",
+  "sig": "mapping_trace.py 기대값 원천 전환 대조표 요구 원장",
+  "title": "mapping_trace.py 기대값 원천 전환(대조표 → 요구 원장)",
+  "evidence": "mapping_trace.py asisfacts 33곳, 'AS-IS 원문' 7곳(16:15 grep count)",
+  "targets": [
+    "tools/Harness/verify/mapping_trace.py"
+  ],
+  "before_after": "Doc/asisfacts 와 __asis-mapping__ 고정 → ctx expectDir. greenfield 면 요구 원장 행 id 와 원천 위치로 추적",
+  "verify": "시험 프로젝트 1화면 --to-ledger 추가 행 수: 반영 전 미측정 → 반영 뒤 기대 = 투영 actions 행 수. NSCM 3화면 출력 차이 0",
+  "rollback": ".bak 사본으로 되돌림",
+  "impact": "core",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T17:44:55+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T17:47:17+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5964, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:43:00), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261205_self1744"
+    },
+    {
+      "at": "2026-12-05T17:47:21+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 17:57:36",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T17:57:37+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/verify/mapping_trace.py, tools/harness/verify/mapping_trace.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-05T18:00:27+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5964, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 18:00:29",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261205180027_SELF, 20261205180028_SELF"
+    },
+    {
+      "at": "2026-12-05T18:00:29+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-05 17:52~17:56. v1 반영 전 0행(오류) → 반영 뒤 2행 = 투영 actions 2행. v2 같은 해시 시드 15파일 차이 0 → 0. 자체 시험 python -X utf8 tools/Harness/verify/mapping_trace.py --selftest: 반영 전 사본 'selftest 117/117' → 반영 뒤 'selftest 117/117'. 구문 검사 py_compile 통과, 줄 끝 CRLF 2801/2801, 0x08 0개. 전체 시험(run_all.js, engine_selfche · 변경 50개 파일 · 대상 목록 밖 변경 13개: Doc/gen/SCP0096/CHECK.md, Doc/gen/SCP0096/DOD.md, tools/VibeManager/CHANGELOG.md, Doc/gen/DMF0004/CHECK.md, Doc/gen/DMF0004/CHECK.result.json, Doc/gen/DMF0004/DOD.md",
+      "log": ".vibe\\logs\\2026-12-05T17-47-21_20261205161949SELF_claude_orch.log",
+      "sec": 612,
+      "costUsd": 4.331416000000003,
+      "files": [
+        "Doc/gen/SCP0096/CHECK.md",
+        "Doc/gen/SCP0096/DOD.md",
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "tools/Harness/check.js",
+        "tools/Harness/gen.js",
+        "tools/Harness/verify/asis_delete.py",
+        "tools/Harness/verify/asis_fp.py",
+        "tools/Harness/verify/asis_live_auto.py",
+        "tools/Harness/verify/asis_live_doc.py",
+        "tools/Harness/verify/asis_live_rows.py",
+        "tools/Harness/verify/asis_sp_src.py",
+        "tools/Harness/verify/asislive_scan.py",
+        "tools/Harness/verify/combo_branch_filter.py",
+        "tools/Harness/verify/coverage.py",
+        "tools/Harness/verify/expect_rows.py",
+        "tools/Harness/verify/facts_append_tables.py",
+        "tools/Harness/verify/facts_cellclear.py",
+        "tools/Harness/verify/facts_combovalues.py",
+        "tools/Harness/verify/facts_popup_accounts.py",
+        "tools/Harness/verify/facts_prereq.py",
+        "tools/Harness/verify/g2_asis.py",
+        "tools/Harness/verify/gen_expect.py",
+        "tools/Harness/verify/gen_param_map_manual.py",
+        "tools/Harness/verify/grid_absent_guard.py",
+        "tools/Harness/verify/ledger.py",
+        "tools/Harness/verify/llm_desc.py",
+        "tools/Harness/verify/make_ui_test_sheet.py",
+        "tools/Harness/verify/mapping_trace.py",
+        "tools/Harness/verify/pattern_coverage.py",
+        "tools/Harness/verify/pkg_asis_map.py",
+        "tools/Harness/verify/port_review.py",
+        "tools/Harness/verify/save_audit.py",
+        "tools/Harness/verify/save_diff.py",
+        "tools/Harness/verify/save_diff_targets.py",
+        "tools/Harness/verify/scenario_env.py",
+        "tools/Harness/verify/set_llm_review.py",
+        "tools/Harness/verify/sources_extract.py",
+        "tools/Harness/verify/sp_dml_check.py",
+        "tools/Harness/verify/trace_all.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/gen/DMF0004/CHECK.md",
+        "Doc/gen/DMF0004/CHECK.result.json",
+        "Doc/gen/DMF0004/DOD.md",
+        "Doc/gen/SCP0096/CHECK.result.json",
+        "Doc/gen/SCP0104/CHECK.md",
+        "Doc/gen/SCP0104/CHECK.result.json",
+        "Doc/gen/SCP0104/DOD.md",
+        "Doc/gen/SSP0020/CHECK.md",
+        "Doc/gen/SSP0020/CHECK.result.json",
+        "Doc/gen/SSP0020/DOD.md"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796460288706,
+  "autoFp": "10bdcee54d",
+  "applyStartMs": 1796460441253,
+  "aiEndMs": 1796461053809,
+  "verifyJudge": {
+    "at": "2026-12-05T17:57:37+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5964, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261205_self1744",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796461227295,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u %TEMP%/mt_v2/run_v1.py before|after (vm_p11_project 사본 mt_v2/p11_copy, spec_project.py --test-confirm 투영 후 TST0001 --to-ledger, VIBE_PROJECT=사본). 반영 전: find_page FileNotFoundError(nscm-fe/features 없음) rc 1, TRACE 추가 0행 → 반영 뒤: rc 0, '원장 편입: TRACE 2행 — X-ROW:2', 추가 2행 = 투영 actions 2행(REQ:S00001 BTN_SEARCH 조회, REQ:S00002 BTN_EXCEL 출력, asis_ref 'S00001 · TST0001_제품_재고_조회.md:TST0001 제품 재고 조회 (시험 표본) > 동작')"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python -u %TEMP%/mt_v2/seed_cmp.py (PYTHONHASHSEED=7, 반영 전 사본과 반영 뒤 파일을 SSP0020, SCP0104, DMF0082 에서 실행, 시각 정규화). 출력 5종 × 3화면 = 15파일 차이 0 (2026-12-05 17:56:23). 시드를 고정하지 않은 첫 비교는 DMF0082 2파일이 다름. 진입점 X-ROW 5곳에서 건수가 같은 항목의 순서만 다르고 정규화 뒤 같음. 이번 변경 전부터 있던 결과(followups 2). 측정 뒤 3화면 Doc/verify 출력은 원본으로 되돌림, 15파일 바이트 일치"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/mapping_trace.py"
+    ],
+    "verify_result": "2026-12-05 17:52~17:56. v1 반영 전 0행(오류) → 반영 뒤 2행 = 투영 actions 2행. v2 같은 해시 시드 15파일 차이 0 → 0. 자체 시험 python -X utf8 tools/Harness/verify/mapping_trace.py --selftest: 반영 전 사본 'selftest 117/117' → 반영 뒤 'selftest 117/117'. 구문 검사 py_compile 통과, 줄 끝 CRLF 2801/2801, 0x08 0개. 전체 시험(run_all.js, engine_selfcheck.py 전체)은 지시대로 실행 안 함(VMO 게이트 대상)",
+    "note": "변경: (1) _expect_ctx() 로 vibe_ctx.resolve 의 project.kind, expectDir, paths 를 읽음. 전환 = EXPECT_BASE Doc/asisfacts(종전 글자). 신규(greenfield, generative) = expectDir/screens 가 있으면 그것, 없으면 <doc>/spec. (2) Doc/asisfacts 경로 31곳 → fdir(), EXPECT_BASE. (3) find_page 가 신규면 paths.fe 아래 src/features, features 를 보고 없는 폴더는 건너뜀(전환은 nscm-fe/features 그대로). (4) 신규면 main_spec(): 투영 actions 행을 (target, event, seq)로 원장 actions.csv 에 이어 행 id = source_id, 원천 위치 = 파일:절. 행마다 X-ROW 검사 1개, 원장 증거 = asis_ref 에 행 id 또는 원천 위치가 있는 원장 행. 출력 파일과 원장 편입은 종전 함수(to_ledger, summarize)를 씀. (5) 화면에 보이는 'AS-IS 원문' 3곳 → SRC_LABEL(신규 = '요구 원천'). 남은 한계: summarize 의 md 머리 문구('대조표', 'AS-IS <ID>')는 신규에서도 종전 글자임(이 안의 before_after 범위 밖이라 그대로 둠). 동시 반영 중인 ledger.py 는 읽지도 실행하지도 않음. 시험 프로젝트 원본 %TEMP%/vm_p11_project 는 바꾸지 않고 사본에서 측정함.",
+    "followups": [
+      {
+        "title": "맥락 해석기 expectDir 가 요구 원장 투영 폴더가 아닌 원천 문서 폴더(paths.spec)를 가리킴",
+        "evidence": "tools/Harness/vibe_ctx.py:481~485 spec_dir = paths.spec, expectDir = spec_dir. 시험 프로젝트 vibe/project.json paths.spec = Doc/spec_src(원천 문서). spec_build.py:129 원장 출력 = <project>/Doc/spec, spec_project.py:115 투영 = Doc/spec/screens. 결정 K1(Doc/verify/_TWO_SCREENS_DECISIONS.md:566)은 'Doc/spec/screens/<ID> 를 expectDir 로 읽음'. 17:5x 실측: resolve 결과 expectDir 에 screens 없음",
+        "targets": [
+          "tools/Harness/vibe_ctx.py",
+          "tools/VibeManager/vibe-ctx.js"
+        ],
+        "before_after": "expectDir = paths.spec(원천 문서) → expectDir = 요구 원장 폴더(<doc>/spec, 또는 project.json 에 원장 폴더 키를 새로 두고 그 값). specDir(원천 문서)와 이름을 나눔",
+        "verify": "python -c \"import sys;sys.path.insert(0,'tools/Harness');import vibe_ctx as v;import os;os.environ['VIBE_PROJECT']=r'%TEMP%/vm_p11_project';print(v.resolve()['project']['expectDir'])\" 지금 값 = <tp>/Doc/spec_src(측정 17:5x, 시험 프로젝트 사본 기준). 이 안의 변경만으로 기대값 = <tp>/Doc/spec",
+        "rollback": ".bak 사본으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "mapping_trace 진입점 집계 문구에서 동점 건수 항목의 순서가 실행마다 바뀌어 출력 비교에서 차이가 남",
+        "evidence": "DMF0082 X-ROW|ENTRY:DMF0082_SaveSalesFuturePrice_Popup.DefineProperty why 'NOT_RUN:5 · NA:1 · FAIL:1'(17:52 실행) ↔ 'NOT_RUN:5 · FAIL:1 · NA:1'(17:54 실행), 같은 코드에서 5곳. 원인: tools/Harness/verify/mapping_trace.py 진입점 집계의 rows_of_entry(set) 순회 순서가 문자열 해시 시드에 따름. Counter.most_common 동점 순서가 입력 순서를 따름",
+        "targets": [
+          "tools/Harness/verify/mapping_trace.py"
+        ],
+        "before_after": "others 를 set 순회 순서로 모음 → 키 정렬 뒤 집계(또는 Counter 결과를 (-건수, 이름)으로 정렬)",
+        "verify": "PYTHONHASHSEED 를 달리해 python -X utf8 tools/Harness/verify/mapping_trace.py DMF0082 를 2번 실행하고 mapping_trace_instances.csv 비교. 지금 값: 시드 고정 없는 2회 실행에서 차이 5행(17:52, 17:54). 이 안의 변경만으로 기대값 = 0행",
+        "rollback": ".bak 사본으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205161949_SELF"
+}

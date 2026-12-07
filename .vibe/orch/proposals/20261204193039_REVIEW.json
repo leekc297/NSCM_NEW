@@ -1,0 +1,32 @@
+{
+  "id": "20261204193039_REVIEW",
+  "at": "2026-12-04T19:30:39+09:00",
+  "ms": 1796380239221,
+  "source": "review",
+  "status": "pending",
+  "sig": "selfcheck failids measure",
+  "title": "측정 추가: 자가진단 끝 기록(selfcheck)에 실패한 점검 항목 이름을 남기고 집계에 항목별 실패 수를 더함",
+  "evidence": "집계 selfchecks '개선안 반영 게이트' S2 포함 n 659, fail 507(77%), 합 149587초. S2 없음 n 260, fail 255(98%), 중앙값 3초. events.jsonl 전체 게이트 점검 1648건 중 fail 1423건. 기록 예: 2026-12-04T19:26:59 ran [S1,S2,S4] fail 1 warn 8 으로 어느 항목이 실패했는지 없음. 원인: orch-selfcheck.js:692 emit 이 fail 건수만 적음. 반영 전 게이트가 거의 매번 실패로 끝나는 원인이 반영 대상 탓인지, 상시 실패 항목 탓인지 집계로 가를 수 없음",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/orch-improve.js"
+  ],
+  "before_after": "selfcheck 이벤트 = why, ran, sec, fail, warn, newIncidents → 여기에 failIds(fail 판정 점검 항목 id 목록, 최대 20개) 추가. orch-improve.js:287 집계가 why, S2 여부별로 failIds 상위 10개 건수를 selfchecks 행의 failTop 으로 냄",
+  "verify": "python 으로 .vibe/orch/events.jsonl 의 type selfcheck 행 중 failIds 키가 있는 행 수를 셈. 반영 전 0 → 반영 뒤 fail>0 인 새 selfcheck 행마다 failIds 있음. 집계 selfchecks 행에 failTop 필드 생김(반영 전 없음)",
+  "rollback": "두 파일 변경 줄 되돌림. 이미 쓴 events.jsonl 의 failIds 필드는 다른 읽는 곳이 무시함",
+  "impact": "fix",
+  "level": "L1",
+  "levelWhy": "기록 필드 추가와 집계 1항목 추가",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

@@ -1,0 +1,31 @@
+// 2026-11-20 사용자 지시 'VMW 카드에도 미검증 건수 표기' — Workbench 회차 판단 줄 → job-runner unvOf → 화면 기록 unv → jobs.js 카드 한 줄
+const path = require('path'); const Module = require('module');
+const stub = new Proxy(function () { }, { get: (t, k) => (k === 'then' ? undefined : stub), apply: () => stub, construct: () => stub });
+const orig = Module._load; Module._load = function (req, ...rest) { return req === 'vscode' ? stub : orig.call(this, req, ...rest); };
+const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
+let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x || ''); if (!c) ok = false; };
+const jr = require(path.join(dir, 'job-runner'));
+let u = jr.unvOf('\n↻ 반복 1회차 진행: actionable = 13 · 미검증 30건 · 처리 대상 13건\n');
+chk('진행 줄 → 건수', u && u.round === 1 && u.go === true && u.total === 30 && u.actionable === 13, JSON.stringify(u));
+u = jr.unvOf('\n↻ 반복 3회차 없음(반복 끝): continue = 0 · 미검증 22건 · 처리 대상 0건\n');
+chk('반복 끝 줄 → 마지막 건수', u && u.round === 3 && u.go === false && u.total === 22 && u.actionable === 0, JSON.stringify(u));
+u = jr.unvOf('\n↻ 반복 2회차 진행: continue = 1 · 미검증 103건 · 처리 대상 13건 · 결정 7건 · 집계 40건 · 앞 회차 41건보다 62건 늘어남(새 행 64건, 사유 새 규칙 50)\n');
+chk('R325 나눈 건수 줄 → 두 값 + 결정, 집계', u && u.round === 2 && u.total === 103 && u.actionable === 13 && u.decide === 7 && u.aggregate === 40, JSON.stringify(u));
+chk('R325 옛 줄 = 결정, 집계 없음', !('decide' in jr.unvOf('↻ 반복 1회차 진행: x · 미검증 30건 · 처리 대상 13건')));
+chk('건수 없는 줄 = 없음', jr.unvOf('\n↻ 반복 2회차 없음(반복 끝): 직전 회차가 분류 결과를 갱신하지 않음\n') === null && jr.unvOf('[OK] 판정 끝') === null);
+const html = require(path.join(dir, 'jobs')).html({ language: 'ko' });
+chk('VMW 카드 건수 줄 함수', /function unvLine\(u\)/.test(html) && html.includes('+unvLine(s.unv)'));
+{ // 2026-12-04 R325 카드 = 처리 대상, 결정, 집계 나눠 표시 · 늘어난 사유는 title · 옛 기록 = 종전 표시
+  const src = ['unvAdded', 'unvLine'].map(n => { const i = html.indexOf('function ' + n + '('); const j = html.indexOf('</div>\'; }', i); return i >= 0 && j > i ? html.slice(i, j + 10) : ''; }).join('\n');
+  const mk = new Function('KO', 'esc', 'fmtD', src + '\nreturn unvLine;'); const esc = s => String(s).replace(/"/g, '&quot;'); const L = mk(true, esc, s => s), E = mk(false, esc, s => s);
+  const r1 = L({ round: 2, go: true, total: 103, actionable: 13, decide: 7, aggregate: 40, at: 'x', added: { prev: 41, delta: 62, rows: 64, byReason: { '새 규칙': 50, '부분 재측정': 14 } } });
+  chk('R325 카드 결정, 집계 표시', r1.includes('미검증 103건 · 처리 대상 13건 · 결정 7건 · 집계 40건'), r1);
+  chk('R325 title 증가 사유', r1.includes('앞 회차 41건보다 62건 늘어남, 새 행 64건, 사유 새 규칙 50건, 부분 재측정 14건'), r1);
+  const r0 = L({ round: 1, go: true, total: 30, actionable: 13, at: 'x' });
+  chk('R325 옛 기록 = 종전 표시', />미검증 30건 · 처리 대상 13건<\/div>$/.test(r0) && !r0.includes('결정') && !r0.includes('늘어남'), r0);
+  const r2 = E({ round: 2, go: false, total: 5, actionable: 1, decide: 2, aggregate: 2, at: 'x', added: '사유 문자열' });
+  chk('R325 영문 + 문자열 사유', r2.includes(' · decide 2 · aggregate 2') && r2.includes('사유 문자열'), r2);
+}
+const wb = require('fs').readFileSync(path.join(dir, 'workbench.js'), 'utf8');
+chk('workbench 회차 줄 건수 = fresh 분류 결과일 때만(진행 여부 무관)', /const ucntLog = fresh && jo && jo\.after/.test(wb) && wb.includes("${ucntLog ? ` · ${ucntLog}` : ''}"));
+console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

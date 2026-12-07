@@ -1,0 +1,29 @@
+{
+  "id": "20261204_183036_R12_ALL",
+  "at": "2026-12-04T18:30:36+09:00",
+  "ms": 1796376636851,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U3 승인했는데 반영 시작 안 된 개선안 3건",
+  "screen": "",
+  "sig": "R12|S13|U3|approvedWait",
+  "count": 1,
+  "repeat": null,
+  "detail": "기준 30분 · 20261201155212_SELF DMF0020 TO-BE 지난 월 칸 잠금 조건의 AS-IS 차이 확인 (승인 뒤 4047분 · pending · 사유 반영 대기(작업 모드): DB MODE 라 FE·BE 파일은 실행 hook 이 막음. UI/DB MODE 전환 뒤 반영하거나 사람이 직접 처리( · 다음 시도 2026-12-04 18:29 지남) / 20261126223020_SELF_2 BE 로그 백업 사본 4개 삭제(nscm-be/logs *.log.bak_20261123_ (승인 뒤 666분 · pending · 사유 반영 대기(작업 모드): DB MODE 라 FE·BE 파일은 실행 hook 이 막음. UI/DB MODE 전환 뒤 반영하거나 사람이 직접 처리( · 다음 시도 2026-12-04 18:29 지남) / 20261201104726_SELF BE 로그 사본의 사본 6개 삭제(nscm-be/logs *.bak_20261123_sel (승인 뒤 665분 · pending · 사유 반영 대기(작업 모드): DB MODE 라 FE·BE 파일은 실행 hook 이 막음. UI/DB MODE 전환 뒤 반영하거나 사람이 직접 처리( · 다",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U3|approvedWait",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-04T19:01:48+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ]
+}

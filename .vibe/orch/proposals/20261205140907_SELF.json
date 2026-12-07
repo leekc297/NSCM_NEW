@@ -1,0 +1,94 @@
+{
+  "id": "20261205140907_SELF",
+  "at": "2026-12-05T14:09:07+09:00",
+  "ms": 1796447347134,
+  "source": "self",
+  "status": "pending",
+  "sig": "사다리 반영 실패 집계가 원인 진단 retry 를 읽지 않음",
+  "title": "사다리 반영 실패 집계가 원인 진단 결과를 읽음: 다시 시도로 정한 시각 앞의 실패는 빼고, 앞 진단 뒤 새 실패가 기준 수 미만이면 대기",
+  "evidence": "orch-ladder.js:97, :101, :262~267 / orch-selfcheck.js:1109 / proposals/20261202163134_SELF.json repair.at 2026-12-04T11:34:15 / events.jsonl:20536, :26315 / CHANGELOG.md:2886~2889 · 진단 사다리 묶음 L3|applyfail|p1_scratch",
+  "targets": [
+    "tools/VibeManager/orch-ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_applyfail_repair.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_worklist.js"
+  ],
+  "before_after": "전: orch-ladder.js:101 은 '반영 실패.' 줄을 7일 범위에서 전부 셈. p.repair 는 보지 않음. applyfail 묶음은 앞 진단 24시간 뒤면 새 근거 없이 다시 진단(:267). 후: (1) :101 에서 p.repair.decision 이 'retry' 이고 repair.at 이 있으면, 그 시각 앞의 실패 줄은 세지 않음(원인 진단이 고쳐졌다고 본 실패). 'revise', 'stop' 결정은 종전대로 셈. (2) update 에서 applyfail 묶음은 앞 진단(runs 마지막 ms) 뒤에 생긴 근거가 l3ApplyFailMin 미만이면 status wait, statusLabel '앞 진단 뒤 새 실패 N건(기준 M)'으로 두고 다시 진단하지 않음. edits 묶음의 :262~266 과 같은 방식",
+  "verify": "1) node tools/VibeManager/test/t_orch_ladder_applyfail_repair.js 실행. 20261202163134_SELF 의 history 실패 3줄과 repair(retry, 2026-12-04T11:34:15)를 넣은 재현 시험: 반영 전 미측정(시험 파일 없음) → 반영 뒤 기대 L3|applyfail|p1_scratch 후보 0건. repair 가 없는 같은 입력은 후보 1건 유지, repair.decision 'revise' 면 후보 1건 유지, 앞 진단 뒤 새 실패 1건이면 status wait. 4항목 통과. 2) .vibe/orch/ladder.json 의 L3|applyfail|p1_scratch 근거: 반영 전 3건(lastSeen 2026-12-05 13:58) → 반영 뒤 다음 자가진단에서 묶음 status resolved, 근거 0건",
+  "rollback": "orch-ladder.js 를 반영 전 백업 태그로 되돌리고 t_orch_ladder_applyfail_repair.js 를 지움. 되돌리면 원인을 고친 실패도 7일 동안 묶음 근거로 남음",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 원인의 반영 실패 3건(20261202163134_SELF 12-03 11:59, 12-04 08:00, 09:44)이 원인 수정(12-04 11:05) 뒤에도 묶음 근거로 남아 12-04 09:05, 12-05 14:06 두 번 진단됨. 원인 진단 retry 기록이 있는 안 17건 전부 같은 집계를 거침",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    "tools/VibeManager/test/t_orch_ladder_applyfail_repair.js"
+  ],
+  "plain": {
+    "what": "VMO 가 '고쳐서 다시 해 보기로 한 실패'를 반복 실패로 세지 않습니다. 지난 진단 뒤 새 실패가 2건이 안 되면 같은 묶음을 다시 진단하지 않고 대기로 둡니다.",
+    "risk": "원인 진단이 다시 시도로 잘못 정한 경우, 그 앞의 실패가 빠져 묶음이 늦게 올라올 수 있습니다. 다시 시도 뒤 실패가 2건 나면 다시 올라옵니다.",
+    "undo": "orch-ladder.js 를 반영 전 백업 태그로 되돌리고 시험 파일을 지웁니다."
+  },
+  "self": true,
+  "check": "",
+  "selfKey": "",
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "orch-ladder.js",
+        "fn": "candidates"
+      },
+      {
+        "file": "orch-ladder.js",
+        "fn": "update"
+      }
+    ],
+    "events": [
+      {
+        "type": "ladder.diag",
+        "noRunId": false,
+        "running": false
+      }
+    ],
+    "note": "이 결함은 사건 규칙으로 올라오지 않고 사다리 진단(ladder.diag 이벤트)으로만 남아 events 조건으로 셈"
+  },
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_worklist.js"
+  ],
+  "park": {
+    "group": "보완",
+    "at": "2026-12-05 14:30:34",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801632634786,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

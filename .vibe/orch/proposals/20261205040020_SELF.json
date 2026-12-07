@@ -1,0 +1,41 @@
+{
+  "id": "20261205040020_SELF",
+  "at": "2026-12-05T04:00:20+09:00",
+  "ms": 1796410820224,
+  "source": "self",
+  "status": "pending",
+  "sig": "samwon 조회 sp n개 원문이 docs sp 파일에 없어 화면 n개 대소문자 대조 미검증",
+  "title": "SAMWON 조회 SP 15개 원문이 docs SP 파일에 없어 화면 22개 대소문자 대조 미검증",
+  "evidence": "node tools/packs/dev-mode/sp-first/contract.js --out → noSp: SP_WEB_DASHBOARD_KPI, SP_WEB_PR_MACHINE_ERROR_LIST, SP_WEB_PR_LINE_CALENDAR_LIST, SP_WEB_PR_PART_CALENDAR_LIST, SP_WEB_PR_PROC_STOCK_LIST, SP_WEB_PR_PRODUCT_STOCK_LIST, SP_WEB_PR_STOCK_MOVE_LIST, SP_WEB_PR_STOCK_OUT_LIST, SP_WEB_PR_CUST_INSPECT_LIST, SP_WEB_PR_DEFECT_LIST, SP_WEB_PR_OQC_LIST, SP_WEB_PR_SET_INPUT_REQ_LIST, SP_WEB_PR_IQC_LIST, SP_WEB_PR_SMS_SETTING_LIST, SP_WEB_PR_EYECHECK_LIST (화면 22개)",
+  "targets": [
+    "tools/packs/dev-mode/sp-first/contract.js",
+    "tools/packs/dev-mode/sp-first/pack.json"
+  ],
+  "before_after": "원문 파일 8개만 읽음 → DB 에서 SP 원문을 받아 쓰는 경로 추가(asisDb.spSource 계약) 또는 원문 파일 추가",
+  "verify": "node tools/packs/dev-mode/sp-first/contract.js : 지금 원문 없는 SP 15개, 화면 22개 → 기대 0개. DB 경로는 반영 전 미측정",
+  "rollback": "추가 경로 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230932_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

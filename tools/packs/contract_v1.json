@@ -10,13 +10,7 @@
     "status": "미검증",
     "text": "팩이 계약 함수를 제공하지 않거나 함수가 null 을 돌려주면 그 함수로 채우는 행은 미검증으로 표시함. 해당없음으로 바꾸지 않음"
   },
-  "excluded": [
-    {
-      "name": "specLedger",
-      "label": "요구 원장(신규 프로젝트)",
-      "reason": "구현 없음(계약 표 112줄 '없음(새로 만듦)'). 신규 프로젝트 팩을 만들 때 v2 에 추가함"
-    }
-  ],
+  "excluded": [],
   "axes": [
     { "key": "asisLang", "label": "AS-IS 언어·UI", "nscm": "csharp-winforms", "required": ["asisParser"], "optional": ["asisLive"], "skipWhenKind": ["greenfield", "generative"] },
     { "key": "asisDb", "label": "AS-IS DB", "nscm": "mssql", "required": ["asisDb"], "optional": [], "skipWhenKind": ["greenfield", "generative"] },
@@ -120,6 +114,19 @@
       "functions": [
         { "name": "scope", "args": { "project": "project.json" }, "returns": "작업 모드 이름(NSCM = DB_ONLY 또는 DB_FE)", "when_missing": "미검증" },
         { "name": "allowedTargets", "args": { "scope": "작업 모드 이름" }, "returns": "직접 수정할 수 있는 폴더 목록과 가이드만 내는 폴더 목록 {edit:[], guideOnly:[]}", "when_missing": "미검증" }
+      ]
+    },
+    {
+      "name": "specLedger",
+      "label": "요구 원장(신규 프로젝트)",
+      "axis": "spec",
+      "skipWhenKind": ["conversion", "maintenance"],
+      "nscm_impl": "없음(NSCM = conversion 이라 대상 아님). 2026-12-05 개선안 20261205161939_SELF 로 excluded 에서 옮김",
+      "note": "spec 축은 axes 7축에 넣지 않음(NSCM 팩 이름 없음). 프로젝트 종류가 skipWhenKind 에 있으면 selftest_all.js 가 대상 아님으로 셈. 근거 플랜 3.3절 112줄, 3.8.1절 182~196줄",
+      "functions": [
+        { "name": "build", "args": { "specSrc": "요구 원천 문서 폴더(project.json paths.spec)", "screen": "화면ID, 비우면 전체" }, "returns": "Spec Pack 폴더. 파일 = screens.csv, controls.csv, grid_columns.csv, actions.csv, validations.csv, data.csv, rules.csv, sources.csv. 표현 못 한 문장은 미해결 행", "when_missing": "미검증" },
+        { "name": "project", "args": { "specPack": "Spec Pack 폴더", "screen": "화면ID" }, "returns": "Fact Pack 과 같은 요소 키의 기대값(factpack_v1.json kinds). 확정 전 행은 넣지 않음", "factpack_ref": "Doc/vm_multi_project/p0/factpack_v1.json", "when_missing": "미검증" },
+        { "name": "crosscheck", "args": { "specSrc": "요구 원천 문서 폴더", "specPack": "Spec Pack 폴더" }, "returns": "불일치 목록 [{screen, kind(원천과 원장 다름, 미해결, 원천 없음), file, row, note}]", "when_missing": "미검증" }
       ]
     }
   ]

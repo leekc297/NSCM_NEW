@@ -1,0 +1,46 @@
+{
+  "id": "20261205045734_SELF",
+  "at": "2026-12-05T04:57:34+09:00",
+  "ms": 1796414254114,
+  "source": "self",
+  "status": "pending",
+  "sig": "datawindow 저장 update 호출 을 endpoints kind 값으로 추가",
+  "title": "DataWindow 저장(update() 호출)을 endpoints kind 값으로 추가",
+  "evidence": "pbscript.js analyzeScript updates 배열은 있으나 factpack_ext.json endpoints values 에 dw_update 없음. dw_objects.update_table 667건(pb_gap.md 4절)과 잇는 호출 위치 행 없음",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/factpack_ext.json",
+    "tools/packs/asis-lang/powerbuilder/parser/factpack.js"
+  ],
+  "before_after": "update() 호출 행 없음 → kind=dw_update 행(대상 DW, update_table)",
+  "verify": "node factpack.js --screen w_pr_master_270 --kind endpoints.csv 의 dw_update 행 수. 반영 전 미측정",
+  "rollback": "두 파일 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 09:17:03",
+      "by": "VMO",
+      "what": "반영 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261204230921_SELF): endpoints.csv kind 값 dw_update(DataWindow update() 호출) 정의 / factpack.js dwRows(a.updates, 'update')"
+    },
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230921_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

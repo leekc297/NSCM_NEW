@@ -1,0 +1,120 @@
+{
+  "id": "20261205162008_SELF",
+  "at": "2026-12-05T16:20:08+09:00",
+  "ms": 1796455208874,
+  "source": "self",
+  "status": "applied",
+  "sig": "마법사 n번 점검 신규면 요구 원장 생성기 n화면 시험",
+  "title": "마법사 9번 점검: 신규면 요구 원장 생성기 1화면 시험",
+  "evidence": "플랜 5.2-9 468줄. vm-project-create.js 320줄 '요구 원장 생성기 없음(P11)'",
+  "targets": [
+    "tools/VibeManager/vm-project-create.js",
+    "tools/VibeManager/test/t_project_create.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "before_after": "'생성기 없음' 표시 → spec_build 1화면 실행 결과(행 수, 미해결 수)",
+  "verify": "t_project_create.js greenfield 점검 결과에 '생성기 없음' 문구 수: 반영 전 1 → 반영 뒤 기대 0",
+  "rollback": ".bak 사본으로 되돌림",
+  "impact": "core",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T17:33:47+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T17:33:51+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5952, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:30:21), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261205_self1733"
+    },
+    {
+      "at": "2026-12-05T17:33:54+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05T17:37:18+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 5개 파일 통과, 시험 2개 통과(2.6초), 문장 규칙 위반 0 · 3.2초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-project-create.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-05T17:37:18+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 17:35:03 반영 전: t_project_create.js ALL PASS 47, '생성기 없음' 1건, doc_style 'vm-project-create.js | 문장 49 | 위반 0'. 2026-12-05 17:36:10 반영 뒤: node --check vm-project-create.js, t_project_create.js 통과, t_project_create.js 'ALL PASS 51', '생성기 없음' 0건, 'PASS C8 신규 = 요구 원장 1화면 통과 SCR001 행 8, 미해결 0,  · 변경 4개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/CHANGELOG.md, Doc/vm_multi_project/p11/tobe_confirm.json",
+      "log": ".vibe\\logs\\2026-12-05T17-33-55_20261205162008SELF_claude_orch.log",
+      "sec": 191,
+      "costUsd": 1.2160968,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p11/tobe_confirm.json",
+        "tools/VibeManager/test/t_project_create.js",
+        "tools/VibeManager/vm-project-create.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T17:43:02+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5964, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxx",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796459625664,
+  "autoFp": "57c884ef1c",
+  "applyStartMs": 1796459634539,
+  "aiEndMs": 1796459826991,
+  "verifyJudge": {
+    "at": "2026-12-05T17:37:10+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 5개 파일 통과, 시험 2개 통과(2.6초), 문장 규칙 위반 0 · 3.2초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261205_self1733",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-project-create.js"
+  ],
+  "appliedMs": 1796459838682,
+  "synced": [
+    "vm-project-create.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_project_create.js 출력에서 grep -c '생성기 없음': 반영 전 1(17:35:03, 'PASS C8 신규 = 요구 원장 생성기 없음(P11)...') → 반영 뒤 0(17:36:10). 신규 점검 결과 '요구 원장 통과(SCR001 행 8, 미해결 0) | 원장 전체 행 26, 미해결 2'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-project-create.js",
+      "tools/VibeManager/test/t_project_create.js"
+    ],
+    "verify_result": "2026-12-05 17:35:03 반영 전: t_project_create.js ALL PASS 47, '생성기 없음' 1건, doc_style 'vm-project-create.js | 문장 49 | 위반 0'. 2026-12-05 17:36:10 반영 뒤: node --check vm-project-create.js, t_project_create.js 통과, t_project_create.js 'ALL PASS 51', '생성기 없음' 0건, 'PASS C8 신규 = 요구 원장 1화면 통과 SCR001 행 8, 미해결 0, 원장 전체 26(기대 26), 미해결 2(기대 2)', 'PASS C8 신규 화면 지정 SCR002 = ... 요구 원장 통과(SCR002 행 10, 미해결 1)', 'PASS C8 신규 점검은 프로젝트 파일을 쓰지 않음(Doc/spec 없음)', doc_style 'vm-project-create.js | 문장 59 | 위반 0'(0 → 0). 임시 폴더 vm_check_spec_* 남은 것 0, gen 폴더 __pycache__ 없음. 전체 시험 run_all.js 는 지시대로 실행 안 함(묶음 끝 VMO 게이트)",
+    "note": "신규, 생성형 프로젝트 점검 = specCheck(paths.spec 원천 → spec_build.build 를 임시 폴더로 실행 → opts.screen 또는 screens.csv 첫 화면의 행 수, 미해결 수). 요약 줄 표기 '요구 원장 <상태>(<화면> 행 n, 미해결 n)'. 원천 경로 없음, 원천 없음, 생성기 파일 없음 = '실행 안 함'과 사유. targets 의 t_wizard_panel.js 는 같은 묶음에서 동시에 반영 중인 안(마법사 화면 설계 문서 신규 필요 기능)의 대상이라 지시대로 읽지도 고치지도 않음. 이번 변경은 그 파일 없이 끝남. followups 없음."
+  },
+  "snap": "prop_20261205162008_SELF",
+  "earlyClosed": "2026-12-05T17:37:18+09:00"
+}

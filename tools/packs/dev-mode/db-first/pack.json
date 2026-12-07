@@ -6,6 +6,8 @@
   "contract_version": "v1",
   "contract_ref": "tools/packs/contract_v1.json",
   "provides": ["devMode"],
+  "skills": { "required": [], "recommended": ["db"] },
+  "skills_note": "DB 객체 우선 작업(PKG, SP 수정)에 Oracle db 스킬 권장. TO-BE DB 팩 oracle19c 와 같은 스킬",
   "requires": [],
   "entry": { "py": "contract.py", "js": "contract.js" },
   "selftest": "selftest.js",

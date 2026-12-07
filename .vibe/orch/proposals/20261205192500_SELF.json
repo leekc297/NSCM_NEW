@@ -1,0 +1,124 @@
+{
+  "id": "20261205192500_SELF",
+  "at": "2026-12-05T19:25:00+09:00",
+  "ms": 1796466300819,
+  "source": "self",
+  "status": "applied",
+  "sig": "도구별 대상 아님 시험 as is 파일 없는 프로젝트 오류 종료 원인 분류 기록 rn",
+  "title": "도구별 대상 아님 시험(AS-IS 파일 없는 프로젝트에서 82개 + 항목 11~16 도구 6개 실행, 오류 종료 도구는 원인과 처리 안 번호로 기록)",
+  "evidence": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md:581 'AS-IS 파일이 없을 때 오류 대신 대상 아님을 내는지 P11 에서 도구마다 시험'. 앞 반영(19:13~19:21) 결과 88행 중 오류 종료 17개 = 대기 안 20261205185346_SELF 14개 + 보관 추가 항목(doc_proof.py, backlog_types.py, run_docs_batch.py) 3개. 시험 결과를 0으로 만드는 일은 이 안의 대상 밖이라 기록만 함 (반영 실패한 20261205161957_SELF_2 를 고친 안 · 원인 검증 기대값이 대상 밖 파일에 걸려 있음. repair_20261205161957_SELF_2.json 11줄 verify 가 'na_tools.json 오류 종료 도구 수 반영 뒤 기대 0' 으로 적음. na_tools.py 는 다른 도구 88개를 실행해 결과를 적는 시험 도구라, 오류 종료 수는 대상 2개 파일이 아닌 시험받는 도구 상태로 정해짐. 19:20:16 2차 실행 결과 오류 종료 17개: tools/E2E/lib/*.selftest.js 14개(FE node_modules\\typescript 없음, 대기 안 20261205185346_SELF 와 같은 원인), doc_proof.py:127, backlog_types.py:86-87, run_docs_batch.py:31 의 FileNotFoundError 3개(반영 세션이 heldFollowups 로 보관). 도구 82 + 항목 6 = 88행, na_tools.py --selftest 11/11, py_compile 통과로 안이 만든 산출물은 기대대로 나옴. 19:21:18 VMO 가 verify v1 실패로 AI 편집 2개 파일을 되돌림(gate null, 환경 오류 기록 없음))",
+  "targets": [
+    "Doc/vm_multi_project/p11/na_tools.py",
+    "Doc/vm_multi_project/p11/na_tools.json"
+  ],
+  "before_after": "파일 없음 → %TEMP%\\vm_p11_project(신규 프로젝트) 사본을 도구마다 %TEMP%\\vmo_na_run\\<번호> 로 만들어 VIBE_PROJECT, 현재 폴더로 두고 60초 제한으로 실행. 입력은 19:20 2차 실행 방식(checklist_run --gate, row_probe R0, evidence_check 봉투, pattern_coverage 선행 gen_expect 를 실제로 쓰지 않는 호출). 행마다 종료 코드, 대상 아님 줄, 오류 줄, 오류 분류(known = 처리 중인 개선안 번호, unknown = 새 원인과 파일:줄)를 적고 summary 에 tools, items, error_exit, na, ok, nscm_writes, unknown 목록을 적음. 끝나면 사본 폴더 삭제",
+  "verify": "python -u Doc/vm_multi_project/p11/na_tools.py 실행 뒤 na_tools.json: 반영 전 파일 없음(19:21 되돌림 뒤 Doc/vm_multi_project/p11 에 3개 파일만 있음) → 반영 뒤 기대 total 88(tools 82, items 6), nscm_writes 0, error_exit 행 전부 분류 칸이 비지 않음(known 행은 개선안 번호 있음, unknown 행은 파일:줄 있음). na_tools.py --selftest 반영 전 미측정(파일 없음) → 반영 뒤 기대 전부 통과. 오류 종료 수 자체는 시험받는 도구 상태에 걸려 기대값으로 쓰지 않음(앞 실행 19:20 실측 17)",
+  "rollback": "Doc/vm_multi_project/p11/na_tools.py, na_tools.json 2개 삭제. %TEMP%\\vmo_na_run 사본 폴더가 남았으면 삭제",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T19:27:47+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T19:29:14+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5985, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:22:51), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261205_self1927"
+    },
+    {
+      "at": "2026-12-05T19:29:18+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05T19:32:50+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05T19:32:50+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전 → 반영 뒤. v1: na_tools.json 없음(19:29 ls 결과 p11 폴더에 spec_crosscheck.json, specpack_factpack_map.csv, tobe_confirm.json 3개) → 19:32:12 생성, total 88(tools 82, items 6), nscm_writes 0, error_exit 17행 모두 분류 있음(known 14건 개선안 번호 있음, unknown 3건 파일:줄 있음). v2: --selftest 미측정(파일 없음) → 19/19 통과. 오류 종료 17 = 1 · 변경 4개 파일 · 대상 목록 밖 변경 2개: tools/Harness/rules/spec_scan_ignore.csv, tools/Harness/verify/spec_scan.py",
+      "log": ".vibe\\logs\\2026-12-05T19-29-18_20261205192500SELF_claude_orch.log",
+      "sec": 207,
+      "costUsd": 1.3443523999999998,
+      "files": [
+        "Doc/vm_multi_project/p11/na_tools.json",
+        "Doc/vm_multi_project/p11/na_tools.py",
+        "tools/Harness/rules/spec_scan_ignore.csv",
+        "tools/Harness/verify/spec_scan.py"
+      ]
+    },
+    {
+      "at": "2026-12-05T19:36:45+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5985, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+    }
+  ],
+  "newFiles": [
+    "Doc/vm_multi_project/p11/na_tools.py",
+    "Doc/vm_multi_project/p11/na_tools.json"
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxx",
+  "kind": "fix",
+  "repairOf": "20261205161957_SELF_2",
+  "repairRoot": "20261205161957_SELF_2",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796466461317,
+  "autoFp": "755c970c01",
+  "applyStartMs": 1796466558065,
+  "aiEndMs": 1796466766143,
+  "verifyJudge": {
+    "at": "2026-12-05T19:32:50+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261205_self1927",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796466770290,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p11/na_tools.py 19:32 실행, 종료 코드 0. 출력 '도구 82 + 항목 6 = 88 · 오류 종료 17(known 14, unknown 3, 분류 빈 행 0) · 대상 아님 26 · 정상 종료 45 · NSCM 쓰기 0 · 11.5초', '사본 폴더 삭제: ...vmo_na_run 없음'. check3.py 확인 결과 total 88, tools 82, items 6, nscm_writes 0, 분류 빈 행 [], known 14건 모두 20261205185346_SELF, unknown 3건 backlog_types.py:87, doc_proof.py:27, run_docs_batch.py:25 (원인 FileNotFoundError)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p11/na_tools.py --selftest 19:31:54 실행, 'selftest 19/19 통과', 종료 코드 0. py_compile COMPILE_OK"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p11/na_tools.py",
+      "Doc/vm_multi_project/p11/na_tools.json"
+    ],
+    "verify_result": "반영 전 → 반영 뒤. v1: na_tools.json 없음(19:29 ls 결과 p11 폴더에 spec_crosscheck.json, specpack_factpack_map.csv, tobe_confirm.json 3개) → 19:32:12 생성, total 88(tools 82, items 6), nscm_writes 0, error_exit 17행 모두 분류 있음(known 14건 개선안 번호 있음, unknown 3건 파일:줄 있음). v2: --selftest 미측정(파일 없음) → 19/19 통과. 오류 종료 17 = 19:20 실측 17과 같음(기대값으로 쓰지 않음)",
+    "note": "19:21 되돌림으로 지워진 19:20 판 na_tools.py 를 앞 반영 세션 기록(839aa4fc-99cf-44ba-9a8f-f18cc656ef6f.jsonl)의 Write 1회와 Edit 9회로 복원(어긋난 Edit 0건)한 뒤 이번 안 차이를 넣음. 차이: 오류 종료 행 err_class, proposal, err_cause, err_at 칸 추가(Python Traceback과 node 스택에서 저장소 안 마지막 위치를 찾음), summary 에 known, known_by_proposal, unknown, class_blank 추가, proposal 번호 20261205192500_SELF 로 바꿈(prev_proposal 에 앞 안 번호), 종료 코드 1 은 분류 빈 행이나 NSCM 쓰기가 있을 때만(오류 종료 수는 시험받는 도구 상태라 종료 코드에 안 씀), --only 실행 뒤에도 사본 폴더 삭제, 자기 시험 11 → 19개. 실행 입력 방식은 19:20 2차 실행과 같음. unknown 3건(backlog_types.py:87, doc_proof.py:27, run_docs_batch.py:25 FileNotFoundError)은 이 안의 대상 밖이라 고치지 않고 기록만 함. 앞 반영 세션이 heldFollowups 로 보관한 항목과 같아 followups 로 다시 올리지 않음. evidence 의 doc_proof.py:127 은 이번 실행에서 저장소 안 마지막 위치 doc_proof.py:27 로 나옴. 전체 시험(run_all.js)은 지시대로 실행하지 않음. 묶음 끝 VMO 게이트 몫. 시작 19:29:32, 끝 19:32:24.",
+    "followups": []
+  },
+  "snap": "prop_20261205192500_SELF",
+  "earlyClosed": "2026-12-05T19:32:50+09:00"
+}

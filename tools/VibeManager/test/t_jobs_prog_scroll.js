@@ -39,7 +39,8 @@ chk('경과 시계가 카드와 머리글에도 감', src.includes("'#detail .el
   const q = { id: 'SCP0005', step: '[5] AI', status: 'run', summary: '', startedAt: t0, prog: '', out: false, fin: 4, n: 7 };
   Object.assign(ctx, { document: { querySelector: () => ({ classList: { toggle() { } } }) }, KO: true, JK: {}, SK: {}, job: null, JOBS: [], hasRunJob: () => true, esc: x => String(x), sec: n => Math.floor(n) + 's' });
   ctx.X = { id: 'J9', itemLabel: 'UI 설계서', status: 'running', startedAt: t0, total: 1, out: 0, counts: { run: 1 }, runs: [q] };
-  let e3 = ''; try { vm.runInContext(code2 + ';JOBS=[X];paintRunBar();', ctx); } catch (e) { e3 = e.message; } chk('실행 중 작업 줄 그리기', !e3 && !bar.hidden, e3);
+  ctx.SENT = []; let e3 = ''; try { vm.runInContext('var BARIDS=[]; function jobStat(){ SENT.push(BARIDS); }\n' + code2 + ';JOBS=[X];paintRunBar();', ctx); } catch (e) { e3 = e.message; } chk('실행 중 작업 줄 그리기', !e3 && !bar.hidden, e3);
+  chk('줄에 그린 작업 ID 보고(barIds J9, 개선안 20261201212329_SELF)', JSON.stringify(ctx.SENT) === '[["J9"]]', JSON.stringify(ctx.SENT));
   const h = bar.innerHTML; chk('화면 1개 작업의 AI 단계 진도 57%', /<span class="pg">57% · /.test(h)); chk('경과 = 시작 시각부터', h.includes('<span class="el" data-t0="' + t0 + '">6') && /6[5-9]s<\/span>/.test(h));
   chk('title 은 종전 문구', h.includes('title="running · UI 설계서 · 0/1 · SCP0005 [5] AI"'));
   ctx.X.status = 'paused'; run('paintRunBar()'); chk('일시 중지는 경과 없음', !/class="el"/.test(bar.innerHTML) && /57%/.test(bar.innerHTML));

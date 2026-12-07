@@ -1,0 +1,33 @@
+{
+ "proposal": {
+  "id": "20261201112959_SELF",
+  "title": "사용자 지시 R328 같은 문제: tools/VibeManager/vq-route.js:10 프롬프트 전체 글에 정규식을 바로 검. verify_query.py classify(75행)도 글 전체를 봄. 붙여 넣은 SQL, 로그 낱말로 자동 회신이 시작됨",
+  "evidence": "규칙 R328 \"프롬프트 낱말로 자동 표시나 자동 실행을 정하는 기능은 붙여 넣은 결과, 로그, SQL, 자동 덧붙임 문구를 빼고 사람이 쓴 요청 문장만 문장 단위로 판정함\" (원래 지시 2026-11-30 17:48 \"갑자기 건수현황이 나온 이유는 무엇인가요? 버그로 보이는데 수정해주세요.\") · tools/VibeManager/vq-route.js:10 function looks(text) { return LOOKS.test(String(text || '')); }",
+  "targets": [
+   "tools/VibeManager/vq-route.js",
+   "tools/VibeManager/test/t_vq_route.js"
+  ],
+  "before_after": "status-ask.js 의 pasted, body 를 공용 함수로 내보내 사람이 쓴 문장에서만 요청 낱말을 찾음. classify 도 사람이 쓴 줄과 붙여 넣은 줄을 나눔.\nVQ|HEAD, 경과 시간, 표 구분선으로 회신을 알아보는 조건(kinds.csv reply)은 붙여 넣은 줄에서 보는 것이 목적이므로 유지. deploy 의 오류 원문 해석에는 글 전체를 넘김.",
+  "verify": "node --check tools/VibeManager/vq-route.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "sig": "userrule|rn|tools/vibemanager/vq route.js|프롬프트전체글에정규식을바로검verifyquerypyclassifyn행도",
+  "check": "S13",
+  "selfKey": "S13|R328|tools/VibeManager/vq-route.js"
+ },
+ "result": null,
+ "gate": null,
+ "history": [
+  "14:24:18 VMO 자동(게이트 통과 조건): 승인",
+  "14:27:23 VMO: 반영 시작 전에 VMO 가 다시 시작됨(창 다시 로드). 다시 대기",
+  "14:28:20 VMO 자동(게이트 통과 조건): 승인",
+  "14:31:27 VMO: 반영 전 게이트: 구문 검사 81개 파일 통과, 시험 221/221개 파일 통과(PASS 5214, FAIL 0)(시험 다시 잼: 앞 S2 도중 변경(VM 파일 변경)), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261204_self1428",
+  "14:31:32 VMO: 반영 시작",
+  "14:37:20 VMO: 반영 실패. 결과 JSON 없음 · 대상 파일 2개 복원(vq-route.js AI 편집 2건만 되돌림(반영 전과 같음) / t_vq_route.js AI 편집 2건만 되돌림(반영 전과 같음)) · 대상 밖 변경 tools/Harness/gate_baseline.tsv, tools/VibeManager/task-pick.js, tools/VibeManager/test/t_task_pick.js, tools/VibeManager/workbench.js 는 AI 가 고치지 않아 그대로 남음",
+  "14:37:20 VMO: 대상 밖 파일 AI 편집 되돌림: tools/VibeManager/status-ask.js",
+  "14:39:30 VMO: 반영 실패 진단 결과 없음(exit 0). 다음 진단 주기에 다시 봄"
+ ],
+ "tries": 2,
+ "depth": 0,
+ "root": "20261201112959_SELF",
+ "heldFollowups": [],
+ "followups": []
+}

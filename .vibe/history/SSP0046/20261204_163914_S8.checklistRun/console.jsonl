@@ -1,0 +1,43 @@
+{"t":1796369954749,"m":{"type":"out","stream":"task","text":"▶ CheckList 수행 — run_verify 전체(AI 검토 포함: 사용자의견 처리·AS-IS 사실 검토·판정 검토·설명 문장) → 미검증 분류(unverified_triage) · 🔎 CheckList 체인 1단계 \n  $ python C:\\Projects\\NSCM\\tools\\Harness/verify/checklist_run.py SSP0046 --no-docs\n","cls":"cmd"}}
+{"t":1796369954839,"m":{"type":"out","stream":"task","text":"[INFO] 전체기능 재점검: 전 행 판정 · 측정 결과는 소스·기능(FE 소스, 스펙, E2E 라이브러리, SP 지문, DDL)이 바뀐 것만 다시 측정, 나머지 재사용\n","cls":""}}
+{"t":1796369954840,"m":{"type":"out","stream":"task","text":"[작업 1/2] CheckList 전체(run_verify)\n","cls":""}}
+{"t":1796369954841,"m":{"type":"out","stream":"task","text":"$ C:\\Projects\\NSCM\\tools\\Harness\\verify\\run_verify.py SSP0046\n","cls":""}}
+{"t":1796369954964,"m":{"type":"out","stream":"task","text":"[재개 거부] SSP0046: 재개 신호 없음(VM_RESUME=1, --resume 없음) → 처음부터 실행\n","cls":""}}
+{"t":1796369955043,"m":{"type":"out","stream":"task","text":"[VM_INNER] run_verify run_id=20261204163915\n","cls":""}}
+{"t":1796369955051,"m":{"type":"out","stream":"task","text":"[시간] 중지된 앞 실행(2026-12-03 21:27:38) 도구 행 38건 → _timing.csv, run_timing.json(stopped)\n","cls":""}}
+{"t":1796369956782,"m":{"type":"out","stream":"task","text":"== 화면 소스 Download & Merge SSP0046 · DB MODE · 대상 nscm-fe/features/demand/src/pages/shipment-request-ssp0046 · 2026-12-04 16:39:16 ==\n","cls":""}}
+{"t":1796369956784,"m":{"type":"out","stream":"task","text":"[세부 1/2] 공통 최신 받기 + 파일별 판정(미리보기 · 파일 변경 없음)\n","cls":""}}
+{"t":1796369956944,"m":{"type":"out","stream":"task","text":"⬇️ git fetch https://gyucheollee297@github.com/eunjoo-hwang/nscm-fe.git (계정 gyucheollee297) …\n","cls":""}}
+{"t":1796369959459,"m":{"type":"out","stream":"task","text":"From https://github.com/eunjoo-hwang/nscm-fe\n","cls":""}}
+{"t":1796369959460,"m":{"type":"out","stream":"task","text":"   8696f0886..0df64a782  main       -> common/main\n","cls":""}}
+{"t":1796369959932,"m":{"type":"out","stream":"task","text":"기준선 1b0e34c7f → 최신 0df64a782 2026-12-04 15:28 eunjoo_hwang fix(SSP): F6 조회조건 저장을 AS-IS와 일치 — Plan Date·하단 detail-bar 조건 저장 제외 · 신규 커밋 41\n","cls":""}}
+{"t":1796369959933,"m":{"type":"out","stream":"task","text":"[FE] 대상 0건 분류 중 …\n","cls":""}}
+{"t":1796369959933,"m":{"type":"out","stream":"task","text":"⚠ DB MODE — 로컬 소스 보호 안 함: 내 편집본도 공통 원문으로 덮어씁니다\n","cls":""}}
+{"t":1796369960842,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796369960842,"m":{"type":"out","stream":"task","text":"분류 결과\n","cls":""}}
+{"t":1796369960842,"m":{"type":"out","stream":"task","text":"     22  동일\n","cls":""}}
+{"t":1796369960843,"m":{"type":"out","stream":"task","text":"  → 적용: 공통 채택/신규 0 · 병합 0 · 삭제 0 · 로컬 유지 0 · 변경 없음 22 · 결정 대기 0\n","cls":""}}
+{"t":1796369960843,"m":{"type":"out","stream":"task","text":"  [FE] 공통 채택/신규 0 · 병합 0 · 삭제 0 · 로컬 유지 0 · 결정 대기 0\n","cls":""}}
+{"t":1796369960843,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796369960844,"m":{"type":"out","stream":"task","text":"미리보기 → C:\\Projects\\NSCM\\.vibe\\common_sync\\PLAN_20261204_163916.md\n","cls":""}}
+{"t":1796369960844,"m":{"type":"out","stream":"task","text":"[OK] SSP0046 화면 소스 최신 — 공통 0df64a782 2026-12-04 15:28 eunjoo_hwang fix(SSP): F6 조회조건 저장 과 같음(파일 22건)\n","cls":""}}
+{"t":1796369960844,"m":{"type":"out","stream":"task","text":"== UI CheckList SSP0046 (AS-IS SSP0046) ==\n","cls":""}}
+{"t":1796369960844,"m":{"type":"out","stream":"task","text":"[시간] screen_sync.py · 시작 16:39:16 · 3.5s · rc=0\n","cls":""}}
+{"t":1796369964606,"m":{"type":"out","stream":"task","text":"[부하 기록] 16:39:20 진입 확인 작업자 1 · CPU 26.5% · 여유 메모리 9469MB · claude 16개 2915MB · node 2개 · 브라우저 29개 1149MB · java 1129MB\n","cls":""}}
+{"t":1796369965433,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796369965434,"m":{"type":"out","stream":"task","text":"Running 1 test using 1 worker\n","cls":""}}
+{"t":1796369965436,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796369973988,"m":{"type":"out","stream":"task","text":"[진입 확인] SSP0046 열림 · http://127.0.0.1:5173/view/SSP0046\n","cls":""}}
+{"t":1796369974303,"m":{"type":"out","stream":"task","text":"  ok 1 [chromium] › ..\\..\\Doc\\e2e\\specs\\_open.spec.ts:15:7 › 진입 확인 SSP0046 @open › 화면 열기 1회 (4.4s)\n","cls":""}}
+{"t":1796369974515,"m":{"type":"out","stream":"task","text":"\n","cls":""}}
+{"t":1796369974516,"m":{"type":"out","stream":"task","text":"  1 passed (9.5s)\n","cls":""}}
+{"t":1796369974534,"m":{"type":"out","stream":"task","text":"[시간] 진입 확인 · 14.2s · 열림\n","cls":""}}
+{"t":1796369974534,"m":{"type":"out","stream":"task","text":"[시간] 진입 확인 · 시작 16:39:20 · 14.4s · rc=0\n","cls":""}}
+{"t":1796369985202,"m":{"type":"out","stream":"task","text":"■ 종료 exit 1, 중지됨(사용자 지시), 로그 .vibe\\logs\\2026-12-04T16-39-14_SSP0046_1_CheckList______run_verify____AI_________________AS-IS_____________________________unverified_triage_______CheckList____1__.log\n","cls":"warn"}}
+{"t":1796369985203,"m":{"type":"chat","role":"meta","text":"⏹ CheckList 수행 — run_verify 전체(AI 검토 포함: 사용자의견 처리·AS-IS 사실 검토·판정 검토·설명 문장) → 미검증 분류(unverified_triage) · 🔎 CheckList 체인 1단계 중지됨(사용자 지시) (exit 1)\n로그: .vibe\\logs\\2026-12-04T16-39-14_SSP0046_1_CheckList______run_verify____AI_________________AS-IS_____________________________unverified_triage_______CheckList____1__.log"}}
+{"t":1796369985324,"m":{"type":"fb","state":"step","id":1,"no":1,"status":"CANCEL","code":1,"sec":31,"repairs":0}}
+{"t":1796369985330,"m":{"type":"out","stream":"task","text":"✖ [1/2] 1. CheckList 측정 — CANCEL (exit 1) · 31s\n","cls":"bad"}}
+{"t":1796369985332,"m":{"type":"fb","state":"step","id":1,"no":2,"status":"NOT_RUN"}}
+{"t":1796369985342,"m":{"type":"out","stream":"task","text":"\n✖ 체인 중단: 1/2 '1. CheckList 측정' CANCEL · 완료 0단계 · 31s · 취소 사유: 사용자 중지\n   실행 주체: Script 1단계 · AI Agent 0회 · AI Agent 단계 건너뜀 1 · AI 검토 켬, 이번 실행 0회 호출 · 0행 · 0.00 USD(상한 없음)\n   → Doc\\gen\\SSP0046\\FULLRUN.md\n","cls":"bad"}}
+{"t":1796369985342,"m":{"type":"chat","role":"meta","text":"실행 주체: Script 1단계 · AI Agent 0회 · AI Agent 단계 건너뜀 1 · AI 검토 켬, 이번 실행 0회 호출 · 0행 · 0.00 USD(상한 없음)"}}
+{"t":1796369985344,"m":{"type":"fb","state":"end","id":1,"ok":false,"warn":false,"summary":"✖ 체인 중단: 1/2 '1. CheckList 측정' CANCEL · 완료 0단계 · 31s · 취소 사유: 사용자 중지","sec":31}}

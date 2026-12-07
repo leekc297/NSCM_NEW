@@ -1,0 +1,281 @@
+{
+  "id": "20261205112606_SELF",
+  "at": "2026-12-05T11:26:06+09:00",
+  "ms": 1796437566273,
+  "source": "self",
+  "status": "applied",
+  "sig": "게이트 비교 키에 시험 소요 초 값 남음 rn",
+  "title": "게이트 반영 전후 비교에서 시험 소요 초 값을 지워 반영 전부터 실패한 t_packs.js 를 새 실패로 세지 않게 함",
+  "evidence": "repair_20261204230926_SELF.json gate.newBad 'S2 t_packs.js 실패 ... selftest 종료 코드 0 0.1s ... 1.9s ...' · history 11:13:26 '반영 전 게이트(11:02:50)와 반영 뒤 게이트(11:11:26) 수치 같음' · 11:24:36 같은 사유로 두 번째 반영 실패 · t_packs.js:67 실패 문장의 '${Math.round(p.run.ms / 100) / 10}s' · orch-improve.js:473 gateKey 정규식에 초 값 제거 없음 · orch-improve.js:480 gateNewBad 가 gateKey(keyText)로 비교 · 20261204230925_SELF 기록에도 'gateKey 는 PASS, FAIL 건수와 줄 번호만 빼고 초 값은 빼지 않음. 실행할 때마다 초 값이 달라져 같은 실패를 새 실패로 셈' 이 남아 있으나 그 안은 applied 이고 orch-improve.js:473 은 그대로임 (반영 실패한 20261204230926_SELF 를 고친 안 · 원인 tools/VibeManager/test/t_packs.js:67 실패 문장에 팩별 selftest 소요 초(Math.round(p.run.ms/100)/10 + 's')가 들어감. tools/VibeManager/orch-selfcheck.js:126 이 그 문장을 keyText 로 쓰고 tools/VibeManager/orch-improve.js:473 gateKey 는 PASS/FAIL 건수와 'N줄'만 지우고 초 값(0.1s, 1.9s)은 지우지 않음. orch-improve.js:480 gateNewBad 가 키 S2|t_packs.js + gateKey(문장)로 반영 전후를 비교해 반영 전부터 실패하던 t_packs.js 를 새 실패로 셈(반영 전 게이트 11:18:23 '반영 전부터 어긋난 항목 3건', 반영 뒤 게이트 수치 같음 232/235, PASS 5830, FAIL 10). flakyRecheck(orch-improve.js:498)는 같은 파일이 다시 실패하므로 keep 으로 남겨 11:24:36 반영 실패. 11:13:26 진단도 같은 원인으로 다시 시도했고 같은 결과가 나옴. 반영 결과 자체는 verified true, Doc/vm)",
+  "targets": [
+    "tools/VibeManager/orch-improve.js",
+    "tools/VibeManager/test/t_orch_gatekey.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_consult_batch.js",
+    "tools/VibeManager/test/t_consult_wait.js",
+    "tools/VibeManager/test/t_decide_popup_np.js",
+    "tools/VibeManager/test/t_engine_gate.js",
+    "tools/VibeManager/test/t_followup_dup.js",
+    "tools/VibeManager/test/t_followups_failed.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_gate_flaky_rerun.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_incident_handler.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_need_user_auto.js",
+    "tools/VibeManager/test/t_no_human_stop.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_backup_gen.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_yield.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_evkind.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_longrun.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_postcheck.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_sessionwork.js",
+    "tools/VibeManager/test/t_orch_state_deldrop.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_preflight_batch_deps.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_recover_pending_tried.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_wave_early_close.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "before_after": "orch-improve.js:473 gateKey: PASS/FAIL 건수, 'N줄'만 지움 → 시험 소요 표기(숫자 또는 소수 뒤 's', '초', 'ms')도 'N초'로 바꿔 지움. module.exports 에 _gateKey, _gateNewBad 추가(시험용). 새 시험 t_orch_gatekey.js: 초 값만 다른 t_packs.js 실패 문장 2개를 반영 전, 반영 뒤로 넣어 gateNewBad 가 빈 배열을 돌려주는지, 실패 건수(FAIL 6 → FAIL 7)나 실패 팩 이름이 다르면 새 실패로 남는지 확인",
+  "verify": "node tools/VibeManager/test/t_orch_gatekey.js : 반영 전 파일 없음(미측정) → 반영 뒤 기대 PASS 3 이상, FAIL 0. 확인 node -e 로 초 값만 다른 문장 2개의 gateKey 비교: 반영 전 미측정(이번 진단 때 실행 승인 없음, 소스상 다름으로 판정) → 반영 뒤 기대 같음(true). 이 안을 반영한 뒤 20261204230926_SELF(화면 3개 Fact Pack)를 다시 반영하면 게이트 newBad 에 t_packs.js 가 들어가지 않아야 함: 반영 전 newBad 1건(S2 t_packs.js) → 반영 뒤 기대 0건",
+  "rollback": "orch-improve.js 를 반영 전 백업 태그로 되돌리고 tools/VibeManager/test/t_orch_gatekey.js 삭제",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T11:53:52+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T11:56:01+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 232/235개 파일 통과(PASS 5830, FAIL 10)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261205_self1153"
+    },
+    {
+      "at": "2026-12-05T11:56:04+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 11:59:19",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T12:01:26+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 88개 파일 통과, 시험 233/236개 파일 통과(PASS 5838, FAIL 10), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-improve.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-05 12:01:28",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261205120126_SELF"
+    },
+    {
+      "at": "2026-12-05T12:01:28+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v2 이 안을 반영한 뒤 20261204230926_SELF(화면 3개 Fact Pack)를 다시 반영하면 게이트 newBad 에 t_packs.js 가 들어가지 않아야 함: 반영 전 newBad 1건(S2 t_packs (20261204230926_SELF 를 VMO 가 다시 반영해야 게이트 newBad 를 잴 수 있음(VMO )"
+    },
+    {
+      "at": "2026-12-05T12:01:28+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건, 실행 못 함 1건. 2026-12-05 11:56~11:58. node --check orch-improve.js → SYNTAX_OK. t_orch_gatekey.js → 'PASS 1 초 값만 다른 문장 gateKey 같음 ... PASS 8 종전 동작 유지 ... ALL PASS'(미측정 → PASS 8 FAIL 0). node -e gateKey('...0.1s...')===gateKey('...0.3s...') → 반영 전 false, 반영 뒤 true. run_all --only 7개 파일: t_gate_flaky_rerun 26/0, t_ · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-05T11-56-05_claude_orch.log",
+      "sec": 191,
+      "costUsd": 1.155444,
+      "files": [
+        "tools/VibeManager/orch-improve.js",
+        "tools/VibeManager/test/t_orch_gatekey.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T14:32:27+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-05T14:31:39+09:00"
+    }
+  ],
+  "newFiles": [
+    "tools/VibeManager/test/t_orch_gatekey.js"
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxx",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_checkerscan.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_consult_batch.js",
+    "tools/VibeManager/test/t_consult_wait.js",
+    "tools/VibeManager/test/t_decide_popup_np.js",
+    "tools/VibeManager/test/t_engine_gate.js",
+    "tools/VibeManager/test/t_followup_dup.js",
+    "tools/VibeManager/test/t_followups_failed.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_gate_flaky_rerun.js",
+    "tools/VibeManager/test/t_impact_rule.js",
+    "tools/VibeManager/test/t_incident_handler.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_need_user_auto.js",
+    "tools/VibeManager/test/t_no_human_stop.js",
+    "tools/VibeManager/test/t_orch_afterwork.js",
+    "tools/VibeManager/test/t_orch_apply_recover.js",
+    "tools/VibeManager/test/t_orch_applyfail.js",
+    "tools/VibeManager/test/t_orch_backup_gen.js",
+    "tools/VibeManager/test/t_orch_batch.js",
+    "tools/VibeManager/test/t_orch_batch_yield.js",
+    "tools/VibeManager/test/t_orch_consult.js",
+    "tools/VibeManager/test/t_orch_coreauto.js",
+    "tools/VibeManager/test/t_orch_errlog.js",
+    "tools/VibeManager/test/t_orch_evkind.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_longrun.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_postcheck.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_sessionwork.js",
+    "tools/VibeManager/test/t_orch_state_deldrop.js",
+    "tools/VibeManager/test/t_orch_undo.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_verify.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_orch_watch_gone.js",
+    "tools/VibeManager/test/t_orch_wave.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_plan_release.js",
+    "tools/VibeManager/test/t_preflight_batch_deps.js",
+    "tools/VibeManager/test/t_preflight_newfile.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_recover_pending_tried.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_wave_early_close.js",
+    "tools/VibeManager/test/t_wave_own_fail.js"
+  ],
+  "repairOf": "20261204230926_SELF",
+  "repairRoot": "20261204230926_SELF",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796439231231,
+  "autoFp": "9c2ab440c5",
+  "applyStartMs": 1796439364649,
+  "aiEndMs": 1796439556994,
+  "postChecks": [
+    {
+      "n": 2,
+      "text": "이 안을 반영한 뒤 20261204230926_SELF(화면 3개 Fact Pack)를 다시 반영하면 게이트 newBad 에 t_packs.js 가 들어가지 않아야 함: 반영 전 newBad 1건(S2 t_packs.js) → 반영 뒤 기대 0건",
+      "why": "20261204230926_SELF 를 VMO 가 다시 반영해야 게이트 newBad 를 잴 수 있음(VMO 반영 순서와 설치 폴더 복사가 필요함). repair_20261204230926_SELF.json 에는 반영 뒤 게이트 문장만 있고 반영 전 게이트 문장이 없어 지금 비교할 수 없음",
+      "status": "open",
+      "at": "2026-12-05T11:59:19+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-05T11:59:19+09:00",
+    "verified": true,
+    "text": "실행 통과 1건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 88개 파일 통과, 시험 233/236개 파일 통과(PASS 5838, FAIL 10), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261205_self1153",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-improve.js"
+  ],
+  "appliedMs": 1796439685767,
+  "synced": [
+    "orch-improve.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_orch_gatekey.js tools/VibeManager: 반영 전 파일 없음(미측정) → 반영 뒤 PASS 8, FAIL 0, ALL PASS. node -e 초 값만 다른 t_packs.js 문장 2개 gateKey 비교: 반영 전 false(11:56) → 반영 뒤 true(11:57)"
+      },
+      {
+        "n": 2,
+        "result": "blocked",
+        "note": "20261204230926_SELF 를 VMO 가 다시 반영해야 게이트 newBad 를 잴 수 있음(VMO 반영 순서와 설치 폴더 복사가 필요함). repair_20261204230926_SELF.json 에는 반영 뒤 게이트 문장만 있고 반영 전 게이트 문장이 없어 지금 비교할 수 없음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/orch-improve.js",
+      "tools/VibeManager/test/t_orch_gatekey.js"
+    ],
+    "verify_result": "2026-12-05 11:56~11:58. node --check orch-improve.js → SYNTAX_OK. t_orch_gatekey.js → 'PASS 1 초 값만 다른 문장 gateKey 같음 ... PASS 8 종전 동작 유지 ... ALL PASS'(미측정 → PASS 8 FAIL 0). node -e gateKey('...0.1s...')===gateKey('...0.3s...') → 반영 전 false, 반영 뒤 true. run_all --only 7개 파일: t_gate_flaky_rerun 26/0, t_orch_gatekey 8/0, t_orch_improve 99/0, t_orch_selfapply 95/0, t_orch_wave 40/0, t_wave_early_close 18/0, t_wave_own_fail 17/0. python tools/Docs/doc_style.py orch-improve.js --quiet → '문장 242 | 위반 0'(0 → 0)",
+    "note": "orch-improve.js:475 gateKey 가 시험 소요 표기(숫자 또는 소수 뒤 s, ms, 초)를 N초로 바꿈. 단어나 파일 이름 안의 숫자(t_s2s.js, v1.2s)는 제외함. module.exports 에 _gateNewBad 를 추가함(_gateKey 는 원래 있었음). targets 의 기존 시험 파일은 고칠 곳이 없어 고치지 않음.",
+    "followups": [
+      {
+        "title": "게이트 비교 문장이 300자에서 잘려 초 값 자릿수가 바뀌면 같은 실패를 새 실패로 셀 수 있음",
+        "evidence": "orch-selfcheck.js:126 과 :743 이 keyText 를 slice(0, 300) 으로 자름. repair_20261204230926_SELF.json gate.newBad[0] 이 'express-mssql(tobeBe) selftest 종료 코드 0 ' 에서 잘림. 초 값 자릿수가 바뀌면(9.9s → 10.1s) 잘리는 위치가 1자 이상 밀려 gateKey 뒤 문장 끝이 달라짐",
+        "targets": [
+          "tools/VibeManager/orch-improve.js",
+          "tools/VibeManager/orch-selfcheck.js"
+        ],
+        "before_after": "keyText 를 300자에서 자름 → gateKey 정규화를 먼저 하고 자르거나, 잘린 문장은 마지막 ' / ' 뒤 끊긴 조각을 빼고 비교",
+        "verify": "t_orch_gatekey.js 에 300자에서 잘린 문장 2개(초 값 0.9s 와 10.1s) 비교 항목을 추가함. 반영 전 미측정 → 반영 뒤 기대 새 실패 0건",
+        "rollback": "두 파일을 반영 전 백업 태그로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205112606_SELF",
+  "effectiveMs": 1796448699578,
+  "effectiveAt": "2026-12-05T14:31:39+09:00"
+}

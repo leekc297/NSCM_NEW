@@ -1,17 +1,39 @@
-# [Harness] SCP0096 shipment-working-day-osp — BLOCK 0 / WARN 15
+# [Harness] SCP0096 shipment-working-day-osp — BLOCK 0 / WARN 37
 
-- WARN AC1 액션 대조표 미처리 139행: AC-ab592920(상태 빈칸 CALL_EXT siMain.ActiveSheet.Columns.Get), AC-33978044(상태 빈칸 MESSAGE MessageHelper.GMessageBox), AC-7936e161(상태 빈칸 RETURN return;), AC-ce477761(상태 빈칸 RETURN return;), AC-02e1befa(상태 빈칸 MESSAGE MessageHelper.GMessageBox), AC-2a8d5188(상태 빈칸 RETURN return;), AC-db5ba668(상태 빈칸 RETURN return;), AC-aa878da9(상태 빈칸 RETURN return;) … @Doc/asisfacts/screens/SCP0096/__asis-actions__.md
-- WARN AC2 사전 미등록 외부/상속 호출 의미 미기입 7행(AS-IS 원문 위치를 열어 '의미' 칸에 실제 동작 기입): AC-ab592920(siMain.ActiveSheet.Columns.Get @SCP0096_Shipment_Working_Day_OSP.cs:686), AC-a538041b(spdMain.ActiveSheet.GetModelColumnFromVi @SCP0096_Shipment_Working_Day_OSP.cs:737), AC-e978cb8f(spdMain.ActiveSheet.GetModelColumnFromVi @SCP0096_Shipment_Working_Day_OSP.cs:738), AC-a8e480ad(DateUtil.GetDayRange @SCP0096_Shipment_Working_Day_OSP.cs:843), AC-5a5e6522(row.SetModified @SCP0096_Shipment_Working_Day_OSP.cs:603), AC-22ebf26a(dsInput.GetChanges @SCP0096_Shipment_Working_Day_OSP.cs:609), AC-12c2a484(siMain.SetDblClickColumnShowHide @SCP0096_Shipment_Working_Day_OSP.cs:822) @Doc/asisfacts/screens/SCP0096/__asis-actions__.md
-- WARN M07 커밋본에 있던 파일이 삭제됨: __tests__/ShipmentWorkingDayOsp.spec.ts — 골격 재생성으로 기능 유실 의심(git checkout -- 로 복원 후 병합, 저장소 C:\Projects\NSCM) @__tests__/ShipmentWorkingDayOsp.spec.ts
-- WARN M07 커밋본에 있던 파일이 삭제됨: hooks/useShipmentWorkingDayOspInputValue.ts — 골격 재생성으로 기능 유실 의심(git checkout -- 로 복원 후 병합, 저장소 C:\Projects\NSCM) @hooks/useShipmentWorkingDayOspInputValue.ts
-- WARN M06 대조표 후퇴: 행 80→68 · 구현 53→46 (커밋본 대비) — 기존 대조표를 재생성하지 말고 커밋본 위에 행을 추가 @__asis-mapping__.md
-- WARN G02 As-is 엔드포인트 SCP.SCP0096_GET_SHIPMENT_WORKING_DAY_OSP (SCP0096_GET_SHIPMENT_WORKING_DAY_OSP) 매핑표 §4 에 없음
-- WARN G02 As-is 엔드포인트 SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN (SCP0009_GET_SHEET_CALENDAR_3SPAN) 매핑표 §4 에 없음
-- WARN G03 As-is 이벤트 this.Load → Form_Load 매핑표 §2 에 없음
+- WARN F12 미확정 메시지/라벨 코드 — SCM_ADM_MESSAGE_M 등록 코드로 교체 @ShipmentWorkingDayOsp.tsx:90
+- WARN M04 미구현: D00-1-001 §1 usrButton1 / UsrButton — 버튼 배선·로직 이식 필요 @__asis-mapping__.md
+- WARN M04 미구현: D00-1-004 §1 btnInput / UsrButton — 버튼 배선·로직 이식 필요 @__asis-mapping__.md
+- WARN M04 미구현: D00-1-008 §1 cboInputValue / UsrCombo — 조회조건 기준표(SCP 73행): hook #155 — 조회영역에서 빼고 SubTitle customButtons(Input) + <Page>InputModal 로 이동(정본 SCP0096). 구현 위치 = InputModal @__asis-mapping__.md
+- WARN M04 미구현: D00-1-009 §1 cboDayWeek / UsrCombo — 조회조건 기준표(SCP 72행): hook #155 — 조회영역에서 빼고 SubTitle customButtons(Input) + <Page>InputModal 로 이동(정본 SCP0096). 구현 위치 = InputModal @__asis-mapping__.md
+- WARN M04 미구현: D00-2-002 §2 spdMain / CellDoubleClick — 스텁만 생성 — 로직 이식 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-2-003 §2 spdMain / TopChange — 스텁만 생성 — 로직 이식 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-2-004 §2 cboDivision / SelectedIndexChanged — 스텁만 생성 — 로직 이식 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-2-005 §2 clbPlantSite / SelectedIndexChanged — 스텁만 생성 — 로직 이식 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-2-006 §2 cboDayWeek / SelectedIndexChanged — 스텁만 생성 — 로직 이식 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-2-007 §2 btnInput / Click — 스텁만 생성 — 로직 이식 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-2-008 §2 chkSum / CheckedChanged — 스텁만 생성 — 로직 이식 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-4-001 §4 biz:CommonData.CommonDataList / — SCM_ADM_PROC_M 등록 + Oracle PKG 배포 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-4-002 §4 biz:CommonData.YesOrNo / — SCM_ADM_PROC_M 등록 + Oracle PKG 배포 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-4-004 §4 SCP.SCP0096_GET_SHIPMENT_WORKING_DAY_OSP / SCP0096_GET_SHIPMENT_WORKING_DAY_OSP — SCM_ADM_PROC_M 등록 + Oracle PKG 배포 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-4-005 §4 SCP.SCP0096_SAVE_SHIPMENT_WORKING_DAY_OSP / SCP0096_SAVE_SHIPMENT_WORKING_DAY_OSP — SCM_ADM_PROC_M 등록 + Oracle PKG 배포 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-4-006 §4 SCP.SCP0009_GET_SHEET_CALENDAR_3SPAN / SCP0009_GET_SHEET_CALENDAR_3SPAN — SCM_ADM_PROC_M 등록 + Oracle PKG 배포 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-6-001 §6 동적 헤더 원천 SCP0009_GET_SHEET_CALENDAR_3SPAN → 시트 'calendar' (사내 PKG_COM0000.P_SCP0009_GET_SHEET_CALENDAR_3SPAN) — 타이틀 시트를 조회기간으로 조회해 o_rc1 로 헤더 생성 후 구현으로(B27) @__asis-mapping__.md
+- WARN M04 미구현: D00-6-002 §6 InitSpreadDateColumn / 196 (DB루프 컬럼 생성 ← 타이틀 SP 결과셋) — o_rc1 행(COLUMN_NAME·COLUMN_LABEL_NAME·SMALL/LARGE_CLASS_LABEL_NAME·DAY_CODE) → 컬럼 생성 후 구현으로(M08) @__asis-mapping__.md
+- WARN M04 미구현: D00-6-003 §6 InitSpreadDateColumn / 203 (DB루프 컬럼 생성 ← 타이틀 SP 결과셋) — o_rc1 행(COLUMN_NAME·COLUMN_LABEL_NAME·SMALL/LARGE_CLASS_LABEL_NAME·DAY_CODE) → 컬럼 생성 후 구현으로(M08) @__asis-mapping__.md
+- WARN AC1 액션 대조표 미처리 139행: AC-ab592920(상태 빈칸 CALL_EXT siMain.ActiveSheet.Columns.Get), AC-33978044(상태 빈칸 MESSAGE MessageHelper.GMessageBox), AC-7936e161(상태 빈칸 RETURN return;), AC-ce477761(상태 빈칸 RETURN return;), AC-02e1befa(상태 빈칸 MESSAGE MessageHelper.GMessageBox), AC-2a8d5188(상태 빈칸 RETURN return;), AC-db5ba668(상태 빈칸 RETURN return;), AC-aa878da9(상태 빈칸 RETURN return;) … @__asis-actions__.md
+- WARN AC2 사전 미등록 외부/상속 호출 의미 미기입 7행(AS-IS 원문 위치를 열어 '의미' 칸에 실제 동작 기입): AC-ab592920(siMain.ActiveSheet.Columns.Get @SCP0096_Shipment_Working_Day_OSP.cs:686), AC-a538041b(spdMain.ActiveSheet.GetModelColumnFromVi @SCP0096_Shipment_Working_Day_OSP.cs:737), AC-e978cb8f(spdMain.ActiveSheet.GetModelColumnFromVi @SCP0096_Shipment_Working_Day_OSP.cs:738), AC-a8e480ad(DateUtil.GetDayRange @SCP0096_Shipment_Working_Day_OSP.cs:843), AC-5a5e6522(row.SetModified @SCP0096_Shipment_Working_Day_OSP.cs:603), AC-22ebf26a(dsInput.GetChanges @SCP0096_Shipment_Working_Day_OSP.cs:609), AC-12c2a484(siMain.SetDblClickColumnShowHide @SCP0096_Shipment_Working_Day_OSP.cs:822) @__asis-actions__.md
 - WARN VR1 VALIDATION 취합(20261022) 기준 UI 미적용 2건 — 화면 열기(OPEN) SEQ1 [MSG00097] 권한을 가진 Division이 없습 / 조회(SEARCH) SEQ1 [MSG00097] 권한을 가진 Division이 없습 → 이식 또는 __asis-mapping__ 에 제외 근거 @Doc/화면분석서/SCP_화면_VALIDATION_취합_20261022/SCP0096.md
-- WARN I18N1 다국어 미적용 — 화면에 '_Invalid input value.' 가 그대로 보임: 코드 MSG00050 가 msg_master 에 없음. 기존 LBL/MSG 재사용(문구로 찾기) 또는 SCM_ADM_MSG_M 신규 등록(KO/EN/CN, LBL01001+/MSG01001+) 후 코드 기입 @ShipmentWorkingDayOsp.tsx:314
-- WARN R05 `any` / `as unknown as` 금지 (#73 procedure-dts-ssot) @ShipmentWorkingDayOsp.tsx:82
-- WARN R16 진입 Page 425 라인 > 400 — components/ 분리 (#9) @ShipmentWorkingDayOsp.tsx
-- WARN B20 __tests__/*.spec.ts 단위 테스트 — 룰 17 9-Step ⑨
-- WARN B22 조회 filter 키 = 사내 PROC_M COL_NM (P_SCM0001_GET_SCP_MONTH_PERIOD · 시트 'dayRange') — 누락 planCycle, fromDate, offsetMonth, timeZone — 현재 키: divisionId · BE positional 매핑이라 값이 NULL 로 감
-- WARN M08 대조표에 As-is DB루프 컬럼 생성 행 없음: InitSpreadDateColumn:196, InitSpreadDateColumn:203 — '## §6 동적 컬럼' 에 행 추가(요지 'InitSpreadDateColumn / 196 (DB루프 컬럼 생성 ← 타이틀 SP)', 구현 위치 = 동적 컬럼 생성 코드 + 타이틀 시트 조회 위치) @__asis-mapping__.md
+- WARN BU1 조회영역 일괄 입력(기준표 Day of the week·Input Value·Input (SCP 72행~)) — SubTitle customButtons 에 Input 버튼 없음. hook #155: 조회영역에서 빼고 customButtons [{ label: t(LBL.INPUT, '_Input'), action: handleInputOpen }](편집 권한 게이트 · 조회 선행 가드) — 정본 SCP0096
+- WARN BU1 조회영역 일괄 입력(기준표 Day of the week·Input Value·Input (SCP 72행~)) — 입력 팝업 components/<Page>InputModal.tsx 없음. hook #155 정본 ShipmentWorkingDayOspInputModal(CustomDialog 520×280 modaless · FormItem · OK/Close · onConfirm boolean · EditTracker 경유 셀 기록)
+- WARN VC1 대조표 FAIL 9행 (Doc/verify/SCP0096/mapping_trace.md §FAIL)
+- WARN VC1 대조표 미검증 50행 — 검사 사유 NOT_RUN 5 · ERROR 20 · WARN 29 · REVIEW 2 (NOT_RUN = 검사기 있음·미실행 · NOPATH = 검사기 있으나 이 대상 실행 경로 없음 · TODO = 검사기 미구현). 미검증은 PASS 가 아니다
+- WARN VC1 작업 원장 미완료 27건 / 검사 인스턴스 372 — W3 9 · W6 2 · W7 5 · W9 11 (Doc/verify/SCP0096/work_ledger.md)
+- WARN VC1 대조표 검증 추적이 385시간 전 결과 — 재실행 후 판정
+- WARN I18N1 다국어 미적용 — 화면에 '_Button1' 가 그대로 보임: 코드 LBL?????(미확정). 기존 LBL/MSG 재사용(문구로 찾기) 또는 SCM_ADM_MSG_M 신규 등록(KO/EN/CN, LBL01001+/MSG01001+) 후 코드 기입 (msg_master 스냅샷 44시간 전 — python tools/DbConn/export_tobe_meta.py msg_master 로 새로고침 후 재판정) @ShipmentWorkingDayOsp.tsx:90
+- WARN B22 조회 filter 키 = 사내 PROC_M COL_NM (P_SCP0096_GET_SHIPMENT_WORKING_DAY_OSP · 시트 'Shipment Working Day OSP') — 누락 plantSiteId, fromYyyymmdd, toYyyymmdd — 현재 키: divisionId, plantSiteIds, sumYn, periodFrom, periodTo · BE positional 매핑이라 값이 NULL 로 감
+- WARN B22 filter 키 plantSiteIds, sumYn, periodFrom, periodTo 는 P_SCP0096_GET_SHIPMENT_WORKING_DAY_OSP 의 IN 파라미터가 아님(서버가 무시) @store
+- WARN B22 조회 filter 키 = 사내 PROC_M COL_NM (P_SCP0009_GET_SHEET_CALENDAR_3SPAN · 시트 'calendar') — 누락 startYyyymmdd, endYyyymmdd — 현재 키: divisionId, plantSiteIds, sumYn, periodFrom, periodTo · BE positional 매핑이라 값이 NULL 로 감
+- WARN B22 filter 키 divisionId, plantSiteIds, sumYn, periodFrom, periodTo 는 P_SCP0009_GET_SHEET_CALENDAR_3SPAN 의 IN 파라미터가 아님(서버가 무시) @store
+- WARN B24 As-is Form_Load 초기 조회기간(InitValue/GetDayRange) → store 초기값 — As-is: dCalendar.InitValue = GetDayRange(); — 프레임워크 유틸 호출은 flow.csv 에 없으므로 .cs 를 직접 읽어 채운다(DateUtil.GetDayRange = SCM0001_GET_SCP_MONTH_PERIOD, Doc/tobefacts/db/proc_meta.csv 의 dayRange 배선 참조)
+- WARN B26 RESPONSE_SET.MAIN='o_rc' 는 SCP0096 배선 프로시저의 OUT 이 아님(타 메뉴 프로시저 OUT 에는 있음 — 타 menuId 로 호출하는지 확인) @constants
+- WARN B27 동적 헤더 원천 SCP0009_GET_SHEET_CALENDAR_3SPAN → FE 조회 — As-is GetSpdTitle → SCP0009_GET_SHEET_CALENDAR_3SPAN [sp명+메서드 + grid_code DB루프 InitSpreadDateColumn:196,InitSpreadDateColumn:203] · 사내 배선 시트 'calendar'(PKG_COM0000.P_SCP0009_GET_SHEET_CALENDAR_3SPAN)를 FE 가 조회하지 않음 → 기간 컬럼이 그려지지 않음. SHEETS 에 시트 추가 + useTabProcQuery 로 조회기간을 넘겨 o_rc1(COLUMN_NAME·COLUMN_LABEL_NAME·SMALL/LARGE_CLASS_LABEL_NAME·DAY_CODE)로 헤더 생성(As-is InitSpreadDateColumn 1:1)

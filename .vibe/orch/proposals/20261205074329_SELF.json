@@ -1,0 +1,40 @@
+{
+  "id": "20261205074329_SELF",
+  "at": "2026-12-05T07:43:29+09:00",
+  "ms": 1796424209421,
+  "source": "self",
+  "status": "pending",
+  "sig": "select 를 쓰는 samwon sp n개의 반환 컬럼 미검증",
+  "title": "SELECT * 를 쓰는 SAMWON SP 100개의 반환 컬럼 미검증",
+  "evidence": "07:42 측정: 해석 불가 239개 중 SELECT * 100, 앞선 EXEC 30, SELECT 없음 55, 그 밖 54",
+  "targets": [
+    "tools/packs/dev-mode/sp-first/contract.js"
+  ],
+  "before_after": "SELECT * → null(미검증) → 참조 테이블 컬럼 정의(docs/samwon_dw_columns.json 또는 테이블 DDL)로 펼침",
+  "verify": "selftest T8 미검증 수: 지금 239 → 기대 239 미만. 펼친 SP 표본 대조 필요. 반영 전 기대값 미측정",
+  "rollback": "함수 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230932_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

@@ -1,0 +1,72 @@
+{
+ "proposal": {
+  "id": "20261205161957_SELF_2",
+  "title": "도구별 대상 아님 시험(AS-IS 파일 없는 프로젝트에서 82개 + 기대값 도구 실행)",
+  "evidence": "플랜 8절 581줄 '도구가 AS-IS 파일이 없을 때 오류 대신 대상 아님을 내는지 P11 에서 도구마다 시험'",
+  "targets": [
+   "Doc/vm_multi_project/p11/na_tools.py (신규)",
+   "Doc/vm_multi_project/p11/na_tools.json (신규)"
+  ],
+  "before_after": "없음 → 시험 프로젝트를 VIBE_PROJECT 로 두고 도구마다 시간 제한 60초 실행. 종료 코드, 대상 아님 줄, 오류 줄 기록",
+  "verify": "na_tools.json 오류 종료 도구 수: 반영 전 파일 없음 → 반영 뒤 기대 0, 도구 수 82 + 항목 11~16 도구",
+  "sig": "도구별 대상 아님 시험 as is 파일 없는 프로젝트에서 n개 기대값 도구 실행",
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxx"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": false,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "fail",
+    "note": "python -u Doc/vm_multi_project/p11/na_tools.py (2026-12-05 19:20:16) → na_tools.json summary: tools 82, items 6(I11~I16), total 88, error_exit 17, na 26, ok 45, nscm_writes 0. 도구 수 82 + 항목 11~16 도구 6개는 기대와 맞음. 오류 종료 기대 0 → 실제 17: selftest.js 14개(fe\\node_modules\\typescript 없음, 개선안 20261205185346_SELF 와 같은 원인), doc_proof.py, backlog_types.py, run_docs_batch.py 3개(FileNotFoundError)"
+   }
+  ],
+  "changed_files": [
+   "Doc/vm_multi_project/p11/na_tools.py",
+   "Doc/vm_multi_project/p11/na_tools.json"
+  ],
+  "verify_result": "반영 전 → 반영 뒤. na_tools.json: 반영 전 파일 없음(19:13 ls Doc/vm_multi_project/p11) → 오류 종료 17개, 도구 82 + 항목 6 = 88(19:20:43 python check.py 'tools 82 items 6 total 88 error_exit 17 na 26 ok 45 nscm_writes 0', 'error known(dup) 14 error unknown [8, 15, 36]'). na_tools.py --selftest 'selftest 11/11 통과', py_compile 통과. 1차 실행(19:19) 오류 종료 21개 중 4개(checklist_run --gate, row_probe R0, evidence_check 봉투 없음, pattern_coverage 선행 gen_expect 없음)는 시험 입력을 잘못 고른 것이라 실행 방식을 바꾼 뒤 2차 실행(19:20)",
+  "note": "시험 프로젝트 = %TEMP%\\vm_p11_project(greenfield), 도구마다 %TEMP%\\vmo_na_run\\<번호> 사본을 만들어 VIBE_PROJECT, 현재 폴더로 둠. 끝나면 사본 폴더 삭제(확인함). DB 실행, AI 호출, 런처, CheckList 전체 실행이 들어가는 도구는 그 기능을 쓰지 않는 방식으로 부름(MODES why 칸). .ts 23개는 실행 진입점이 없어 typescript 로 변환해 읽기만 함. 항목 11~16 은 사본 1개에서 순서대로 실행하고 원천 Markdown 3개를 Doc/spec_src 에 넣음(tobe_confirm.json 과 같은 원천). plan_state 20261205161957_SELF_2 2개 항목 done. 전체 시험(run_all.js)은 지시대로 실행 안 함",
+  "followups": [
+   {
+    "title": "신규 프로젝트에서 집계 원천 파일이 없을 때 doc_proof.py, backlog_types.py, run_docs_batch.py 가 Traceback 으로 멈춤",
+    "evidence": "na_tools.json 8, 15, 36번: FileNotFoundError Doc/verify/defects_classified.csv(doc_proof.py:127), _proof_backlog_detail.csv(backlog_types.py:86-87), _doc_proof_rows.csv(run_docs_batch.py:31). doc_proof.py 는 ASIS_NA 낱말이 36줄 주석에만 있고 127줄 읽기 앞에 판정 없음",
+    "targets": [
+     "tools/Harness/verify/doc_proof.py",
+     "tools/Harness/verify/backlog_types.py",
+     "tools/Harness/verify/run_docs_batch.py"
+    ],
+    "before_after": "원천 파일 없음 → Traceback, 종료 코드 1 → 신규 프로젝트(stage_applies 단계 2 대상 아님)면 '대상 아님(사유)' 출력 뒤 종료 코드 0, 전환 프로젝트에서 파일이 없으면 [ERROR] 한 줄과 종료 코드 2",
+    "verify": "python -u Doc/vm_multi_project/p11/na_tools.py --only 8,15,36: 지금 오류 종료 3(19:20:16) → 반영 뒤 기대 0. NSCM 에서 python tools/Harness/verify/doc_proof.py 결과 줄 수는 반영 전과 같음(반영 전 미측정)",
+    "rollback": ".bak 사본으로 되돌림",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "19:12:04 VMO 자동(게이트 통과 조건): 승인",
+  "19:13:36 VMO: 반영 전 게이트: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5969, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:11:33), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261205_self1912",
+  "19:13:40 VMO: 반영 시작",
+  "19:21:18 VMO: 반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "19:21:18 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 반영 전 → 반영 뒤. na_tools.json: 반영 전 파일 없음(19:13 ls Doc/vm_multi_project/p11) → 오류 종료 17개, 도구 82 + 항목 6 = 88(19:20:43 python check.py 'tools 82 items 6 total 88 error_exit 17 na 26 ok 45 nscm_writes 0', 'error known(dup) 14 error unknown [8, 15, 36]'). na_tools.py --selftest 'sel · AI 편집만 되돌림(대상 파일 2개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261205161957_SELF_2",
+ "heldFollowups": [
+  {
+   "title": "신규 프로젝트에서 집계 원천 파일이 없을 때 doc_proof.py, backlog_types.py, run_docs_batch.py 가 Traceback 으로 멈춤",
+   "evidence": "na_tools.json 8, 15, 36번: FileNotFoundError Doc/verify/defects_classified.csv(doc_proof.py:127), _proof_backlog_detail.csv(backlog_types.py:86-87), _doc_proof_rows.csv(run_docs_batch.py:31). doc_proof.py 는 ASIS_NA 낱말이 36줄 주석에만 있고 127줄 읽기 앞에 판정 없음",
+   "targets": [
+    "tools/Harness/verify/doc_proof.py",
+    "tools/Harness/verify/backlog_types.py",
+    "tools/Harness/verify/run_docs_batch.py"
+   ]
+  }
+ ],
+ "followups": []
+}

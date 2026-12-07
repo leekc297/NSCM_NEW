@@ -1,0 +1,40 @@
+{
+  "id": "20261205000546_SELF",
+  "at": "2026-12-05T00:05:46+09:00",
+  "ms": 1796396746194,
+  "source": "self",
+  "status": "pending",
+  "sig": "구현 a dataobject 대입 판정 비교식 이어 붙인 문자열",
+  "title": "구현 A dataobject 대입 판정(비교식, 이어 붙인 문자열)",
+  "evidence": "C36 3행(w_pr_plan_130.srw:31 'if dw_t1.dataobject = ... then'), C37 35행(w_hr_member_010.srw:189 'dw_hr_member_010_' + is_work_tag). pbscript.js:137 RE_DATAOBJECT",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/parser/pbscript.js"
+  ],
+  "before_after": "조건식 비교도 대입으로 셈, 앞 문자열 조각을 DW 이름으로 냄 → 문장 시작 대입만, 이어 붙인 식은 변수 대입(미해결)으로 표시",
+  "verify": "crosscheck_pb.py C36, C37 : 지금 3행, 35행 → 0행(B 의 C37 2행은 B 안에서 함께 고침)",
+  "rollback": "git 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230924_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

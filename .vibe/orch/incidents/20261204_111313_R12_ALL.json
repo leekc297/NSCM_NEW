@@ -16,7 +16,72 @@
     "file": "",
     "result": ".vibe/orch/selfcheck/result.json"
   },
-  "status": "open",
+  "status": "acting",
   "notice": false,
-  "actions": []
+  "actions": [
+    {
+      "at": "2026-12-04T12:17:44+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-04T12:18:39+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-04T12:19:12+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: U21 실패 4건 중 3건은 20261202163134_SELF 저장소 밖 삭제가 권한에 막힌 것(proposals/20261202163134_SELF.json history 12-03 11:59, 12-04 08:00, 09:44)이고, 1건은 20261204080751_SELF 반영 세션이 백그라운드 게이트를 띄운 뒤 결과 JSON 없이 끝난 것(repair.cause, 로그 .vibe/logs/2026-12-04T11-05-45_20261204080751SELF_claude_orch.log 129, 157, 160, 163줄) · 개선안 등록 20261204121911_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-04T12-17-51_claude_orch.log",
+      "sec": 75,
+      "turns": 15,
+      "costUsd": 0.8506239999999999,
+      "files": []
+    }
+  ],
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261204121911_INC",
+    "at": "2026-12-04T12:19:12+09:00"
+  },
+  "progressAt": "2026-12-04T12:19:12+09:00",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "U21 실패 4건 중 3건은 20261202163134_SELF 저장소 밖 삭제가 권한에 막힌 것(proposals/20261202163134_SELF.json history 12-03 11:59, 12-04 08:00, 09:44)이고, 1건은 20261204080751_SELF 반영 세션이 백그라운드 게이트를 띄운 뒤 결과 JSON 없이 끝난 것(repair.cause, 로그 .vibe/logs/2026-12-04T11-05-45_20261204080751SELF_claude_orch.log 129, 157, 160, 163줄). 080751 은 고친 안 20261204111245_SELF 가 12:03:44 반영 완료되어 orch-usercheck.js:596 에서 제외되고, 남은 3건은 마지막 실패 09:44 < 올린 실패 11:10 이라 :606 조건으로 warn. 권한에 막힌 안을 반영 실패로 세는 구조는 orch-usercheck.js:586, :596 이고 대기 안 20261204035043_VISION 과 같은 원인.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "proposals 080751, 163134, 121740_INC, 111245, 035043_VISION, 090825_INC 읽기, orch-usercheck.js:583-608 읽기",
+        "result": "실패 4건 원인 확인, 중복 안 2건 확인"
+      },
+      {
+        "grade": "A",
+        "what": "node 로 orch-propstate.stateOf 읽기만 실행(12:18:35)",
+        "result": "20261204080751_SELF done, 20261204111245_SELF done, 20261202163134_SELF open"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-04 12:18:35 node -e orch-propstate.stateOf 결과 080751 done, 111245 done, 163134 open. 다음 S13 에서 U21 이 warn 으로 나오는지는 미실행(감지기 실행이 x.state 를 바꾸므로 읽기 전용 실행 안 함)",
+    "status": "proposal",
+    "next_for_user": "20261204035043_VISION(U21 원인 부류별 판정, 반영할 수 없는 안 제외) 승인 여부 결정",
+    "proposal": {
+      "title": "U21 반영 실패 감시가 권한에 막힌 안의 실패를 셈(대기 안과 같음)",
+      "evidence": "orch-usercheck.js:586 isFail, :596 권한 막힘 구분 없음 · 사건 20261204_111313_R12_ALL detail 반영 안 됨 3(20261202163134_SELF), 실행 끊김 1(20261204080751_SELF, 12:03 고친 안 반영 완료)",
+      "targets": [
+        "tools/VibeManager/orch-usercheck.js"
+      ],
+      "before_after": "20261204035043_VISION before_after 와 같음",
+      "verify": "20261204035043_VISION verify 와 같음",
+      "rollback": "20261204035043_VISION rollback 과 같음",
+      "impact": "core",
+      "level": "L4",
+      "levelWhy": "U21 묶음 L4|struct|usercheck|U21 이 이미 L4 로 올라 개념 재정립 안 20261204035043_VISION 대기 중. 이번 사건도 같은 원인(권한 막힘 3건 포함)",
+      "dupOf": "20261204035043_VISION"
+    },
+    "followups": []
+  },
+  "proposal": "20261204121911_INC"
 }

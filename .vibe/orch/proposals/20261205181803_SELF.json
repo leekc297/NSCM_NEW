@@ -1,0 +1,35 @@
+{
+  "id": "20261205181803_SELF",
+  "at": "2026-12-05T18:18:03+09:00",
+  "ms": 1796462283901,
+  "source": "self",
+  "status": "pending",
+  "sig": "make_verify_docs.py 가 프로젝트 루트 tools/docs 에서 doc_archive 를 불러와 신규 프로젝트에서 pythonpath 없이 실행 못 함",
+  "title": "make_verify_docs.py 가 프로젝트 루트 tools/Docs 에서 doc_archive 를 불러와 신규 프로젝트에서 PYTHONPATH 없이 실행 못 함",
+  "evidence": "make_verify_docs.py 54-55줄 sys.path.insert(0, P('tools','Docs')); import doc_archive. P = 프로젝트 ROOT. vm_p11_project 에 tools 폴더 없음",
+  "targets": [
+    "tools/Harness/verify/make_verify_docs.py"
+  ],
+  "before_after": "P('tools','Docs') → 이 파일 위치 기준 ../../Docs 를 먼저 넣음",
+  "verify": "VIBE_PROJECT=vm_p11_project, PYTHONPATH 없이 make_verify_docs.py TST0001 종료 코드: 반영 전 미측정 → 반영 뒤 0",
+  "rollback": ".bak 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 19:45:29",
+      "by": "VMO",
+      "what": "반영 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261205162011_SELF): make_verify_docs.py 가 doc_archive 를 프로젝트 루트 tools/Docs 에서 찾아 신규 프로젝트에서 실행 못 함 / flow_test.json gaps CheckList 문서 TST0001~3 첫 실행 ModuleNotFoundError(make_verify_docs.py:61-62, P = 프로젝트 루트)"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205161952_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

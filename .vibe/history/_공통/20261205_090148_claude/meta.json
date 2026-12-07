@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-05T09:01:48+09:00",
+  "end": "2026-12-05T09:02:30+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "남은 항목 진행해 주세요. 1) 묶음 종료 뒤 저장소, 설치 폴더 반영(대기 스크립트 PID 47740) 2) 반영 뒤 VS Code 창 다시 로드(사용자) 3) 반영 결과 확인",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-05T09-01-48_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

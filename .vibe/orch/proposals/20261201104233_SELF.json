@@ -1,98 +1,204 @@
 {
- "id": "20261201104233_SELF",
- "at": "2026-12-01T10:42:33+09:00",
- "ms": 1796089353512,
- "source": "self",
- "status": "pending",
- "sig": "userrule|rn|tools/vibemanager/job runner.js|vmw작업의순차동시와최대화면수를만들때값으로끝까지씀loop는n줄에서jo",
- "title": "사용자 지시 R320 같은 문제: tools/VibeManager/job-runner.js:99 VMW 작업의 순차·동시와 최대 화면 수를 만들 때 값으로 끝까지 씀. loop 는 241줄에서 job.mode, job.maxPar 를 바퀴마다 읽지만 실행 중",
- "evidence": "규칙 R320 \"실행 중 바꿀 수 있는 작업 설정(동시 건수, 순차·병렬, 부하 상한)은 고르는 즉시 진행 중인 작업에 적용하고, 늘리면 항목을 더하고 줄이면 시작하지 않은 항목을 대기로 돌리며, 바로 적용하지 못하면 저장한 뒤 사유와 적용 시점을 알림과 카드에 보임\" (원래 지시 2026-12-01 09:18 \"VMO 의 BATCH JOB 병렬 건수 선택 시 즉시 반영되도록 해주세요.\") · tools/VibeManager/job-runner.js:99 mode: opts.mode === 'par' ? 'par' : 'seq', maxPar: Math.max(1, Number(opts.maxPar) || 1)",
- "targets": [
-  "tools/VibeManager/job-runner.js",
-  "tools/VibeManager/test/t_job_autodel.js",
-  "tools/VibeManager/test/t_job_dup.js",
-  "tools/VibeManager/test/t_job_list.js",
-  "tools/VibeManager/test/t_job_mirror.js",
-  "tools/VibeManager/test/t_job_par.js",
-  "tools/VibeManager/test/t_job_prog.js",
-  "tools/VibeManager/test/t_job_resume.js",
-  "tools/VibeManager/test/t_job_runner.js",
-  "tools/VibeManager/test/t_job_tidy.js",
-  "tools/VibeManager/test/t_job_unv.js",
-  "tools/VibeManager/test/t_jobs_focus.js",
-  "tools/VibeManager/test/t_jobs_prog_scroll.js",
-  "tools/VibeManager/test/t_lk_job.js",
-  "tools/VibeManager/test/t_om_job.js",
-  "tools/VibeManager/test/t_orch_history_kind.js",
-  "tools/VibeManager/test/t_orch_hotreload.js",
-  "tools/VibeManager/test/t_orch_ladder_recur_time.js",
-  "tools/VibeManager/test/t_orch_selfapply.js",
-  "tools/VibeManager/test/t_orch_usercheck.js",
-  "tools/VibeManager/test/t_perf_job.js",
-  "tools/VibeManager/test/t_uidesign_job.js",
-  "tools/VibeManager/test/t_um_job.js",
-  "tools/VibeManager/test/t_usercheck_u17_u28.js",
-  "tools/VibeManager/test/t_vi_job.js",
-  "tools/VibeManager/test/t_wb_jobstop.js"
- ],
- "before_after": "setPar(id, { mode, maxPar }) 를 추가해 내보냄. 값을 1 ~ parCap 으로 자르고 저장한 뒤 loop 의 266줄(실행 중 대기)과 264줄(빈 대기)의 sleep 을 깨워 바로 다시 계산함. 늘리면 admitWhy 부하 기준 안에서 대기 화면을 시작하고, 줄이면 실행 중 화면은 끝까지 두고 admit 화면을 wait 로 돌림. loop 안에서 findItem 을 바퀴마다 다시 읽음(null 이면 앞 값 유지).\n반환 글(적용 건수, 바로 적용하지 못한 사유, 적용 시점)을 job.parNote 에도 남김. CheckList 처럼 스스로 부하 입장하는 업무는 지금 동작 유지. t_job_par.js 에 실행 중 늘림, 줄임, 순차 전환, 끝난 작업 시험을 더함.",
- "verify": "node --check tools/VibeManager/job-runner.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
- "rollback": "tools/VibeManager/job-runner.js.bak_<날짜>_self<시각>",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → VM 전환 연결 묶음으로 보류. 종전 위치 지금 묶음"
-  }
- ],
- "plain": {
-  "what": "실행 중 바꿀 수 있는 작업 설정(동시 건수, 순차·병렬, 부하 상한)은 고르는 즉시 진행 중인 작업에 적용하고, 늘리면 항목을 더하고 줄이면 시작하지 않은 항목을 대기로 돌리며, 바로 적용하지 못하면 저장한 뒤 사유와 적용 시점을 알림과 카드에 보임 규칙을 tools/VibeManager/job-runner.js 에도 적용",
-  "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
-  "undo": "VMO Fixes 탭 되돌리기"
- },
- "self": true,
- "check": "S13",
- "selfKey": "S13|R320|tools/VibeManager/job-runner.js",
- "kind": "fix",
- "testsAdded": [
-  "tools/VibeManager/test/t_job_autodel.js",
-  "tools/VibeManager/test/t_job_dup.js",
-  "tools/VibeManager/test/t_job_list.js",
-  "tools/VibeManager/test/t_job_mirror.js",
-  "tools/VibeManager/test/t_job_par.js",
-  "tools/VibeManager/test/t_job_prog.js",
-  "tools/VibeManager/test/t_job_resume.js",
-  "tools/VibeManager/test/t_job_runner.js",
-  "tools/VibeManager/test/t_job_tidy.js",
-  "tools/VibeManager/test/t_job_unv.js",
-  "tools/VibeManager/test/t_jobs_focus.js",
-  "tools/VibeManager/test/t_jobs_prog_scroll.js",
-  "tools/VibeManager/test/t_lk_job.js",
-  "tools/VibeManager/test/t_om_job.js",
-  "tools/VibeManager/test/t_orch_history_kind.js",
-  "tools/VibeManager/test/t_orch_hotreload.js",
-  "tools/VibeManager/test/t_orch_ladder_recur_time.js",
-  "tools/VibeManager/test/t_orch_selfapply.js",
-  "tools/VibeManager/test/t_orch_usercheck.js",
-  "tools/VibeManager/test/t_perf_job.js",
-  "tools/VibeManager/test/t_uidesign_job.js",
-  "tools/VibeManager/test/t_um_job.js",
-  "tools/VibeManager/test/t_usercheck_u17_u28.js",
-  "tools/VibeManager/test/t_vi_job.js",
-  "tools/VibeManager/test/t_wb_jobstop.js"
- ],
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "VM 전환 연결",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "지금 묶음"
- },
- "autoWaitMs": 1801473984264,
- "autoTried": false
+  "id": "20261201104233_SELF",
+  "at": "2026-12-01T10:42:33+09:00",
+  "ms": 1796089353512,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/job runner.js|vmw작업의순차동시와최대화면수를만들때값으로끝까지씀loop는n줄에서jo",
+  "title": "사용자 지시 R320 같은 문제: tools/VibeManager/job-runner.js:99 VMW 작업의 순차·동시와 최대 화면 수를 만들 때 값으로 끝까지 씀. loop 는 241줄에서 job.mode, job.maxPar 를 바퀴마다 읽지만 실행 중",
+  "evidence": "규칙 R320 \"실행 중 바꿀 수 있는 작업 설정(동시 건수, 순차·병렬, 부하 상한)은 고르는 즉시 진행 중인 작업에 적용하고, 늘리면 항목을 더하고 줄이면 시작하지 않은 항목을 대기로 돌리며, 바로 적용하지 못하면 저장한 뒤 사유와 적용 시점을 알림과 카드에 보임\" (원래 지시 2026-12-01 09:18 \"VMO 의 BATCH JOB 병렬 건수 선택 시 즉시 반영되도록 해주세요.\") · tools/VibeManager/job-runner.js:99 mode: opts.mode === 'par' ? 'par' : 'seq', maxPar: Math.max(1, Number(opts.maxPar) || 1)",
+  "targets": [
+    "tools/VibeManager/job-runner.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_dup.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_job_mirror.js",
+    "tools/VibeManager/test/t_job_par.js",
+    "tools/VibeManager/test/t_job_prog.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_tidy.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_jobs_focus.js",
+    "tools/VibeManager/test/t_jobs_prog_scroll.js",
+    "tools/VibeManager/test/t_lk_job.js",
+    "tools/VibeManager/test/t_om_job.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_perf_job.js",
+    "tools/VibeManager/test/t_uidesign_job.js",
+    "tools/VibeManager/test/t_um_job.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_vi_job.js",
+    "tools/VibeManager/test/t_wb_jobstop.js"
+  ],
+  "before_after": "setPar(id, { mode, maxPar }) 를 추가해 내보냄. 값을 1 ~ parCap 으로 자르고 저장한 뒤 loop 의 266줄(실행 중 대기)과 264줄(빈 대기)의 sleep 을 깨워 바로 다시 계산함. 늘리면 admitWhy 부하 기준 안에서 대기 화면을 시작하고, 줄이면 실행 중 화면은 끝까지 두고 admit 화면을 wait 로 돌림. loop 안에서 findItem 을 바퀴마다 다시 읽음(null 이면 앞 값 유지).\n반환 글(적용 건수, 바로 적용하지 못한 사유, 적용 시점)을 job.parNote 에도 남김. CheckList 처럼 스스로 부하 입장하는 업무는 지금 동작 유지. t_job_par.js 에 실행 중 늘림, 줄임, 순차 전환, 끝난 작업 시험을 더함.",
+  "verify": "node --check tools/VibeManager/job-runner.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/job-runner.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → VM 전환 연결 묶음으로 보류. 종전 위치 지금 묶음"
+    },
+    {
+      "at": "2026-12-04T14:04:26+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T14:04:37+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 81개 파일 통과, 시험 221/221개 파일 통과(PASS 5178, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 14:04:12), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261204_self1404"
+    },
+    {
+      "at": "2026-12-04T14:04:45+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04 14:10:28",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-04T14:13:19+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 81개 파일 통과, 시험 221/221개 파일 통과(PASS 5198, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 job-runner.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-04 14:13:20",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261204141319_SELF"
+    },
+    {
+      "at": "2026-12-04T14:13:20+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-04 14:04~14:09. node --check job-runner.js 통과 → 통과. run_all: 220/221(t_task_pick.js 실패, 대상 밖) → 'ALL OK 파일 221/221 PASS 5185 FAIL 0 86.8s'. t_job_par.js 단독: 'ALL PASS', 새 시험 7건 통과('실행 중 늘림 = 대기 화면 2개 바로 시작', '실행 중 줄임 = 실행 중 3개는 끝까지, 4번째는 3개가 끝난 뒤 시작', '실행 중 순차 전환', '부하 기준 초과에서 늘림 = 바로 시작 0개  · 변경 7개 파일 · 대상 목록 밖 변경 5개: tools/Harness/gate_baseline.tsv, tools/VibeManager/task-pick.js, tools/VibeManager/test/t_task_pick.js, tools/VibeManager/workbench.js, tools/VibeManager/routine_work.json",
+      "log": ".vibe\\logs\\2026-12-04T14-04-48_20261201104233SELF_claude_orch.log",
+      "sec": 336,
+      "costUsd": 1.6247017999999998,
+      "files": [
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/job-runner.js",
+        "tools/VibeManager/task-pick.js",
+        "tools/VibeManager/test/t_job_par.js",
+        "tools/VibeManager/test/t_task_pick.js",
+        "tools/VibeManager/workbench.js",
+        "tools/VibeManager/routine_work.json"
+      ]
+    },
+    {
+      "at": "2026-12-04T14:28:13+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-04T14:27:21+09:00"
+    }
+  ],
+  "plain": {
+    "what": "실행 중 바꿀 수 있는 작업 설정(동시 건수, 순차·병렬, 부하 상한)은 고르는 즉시 진행 중인 작업에 적용하고, 늘리면 항목을 더하고 줄이면 시작하지 않은 항목을 대기로 돌리며, 바로 적용하지 못하면 저장한 뒤 사유와 적용 시점을 알림과 카드에 보임 규칙을 tools/VibeManager/job-runner.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R320|tools/VibeManager/job-runner.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_dup.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_job_mirror.js",
+    "tools/VibeManager/test/t_job_par.js",
+    "tools/VibeManager/test/t_job_prog.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_tidy.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_jobs_focus.js",
+    "tools/VibeManager/test/t_jobs_prog_scroll.js",
+    "tools/VibeManager/test/t_lk_job.js",
+    "tools/VibeManager/test/t_om_job.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_perf_job.js",
+    "tools/VibeManager/test/t_uidesign_job.js",
+    "tools/VibeManager/test/t_um_job.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_vi_job.js",
+    "tools/VibeManager/test/t_wb_jobstop.js"
+  ],
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796360664134,
+  "autoFp": "83538c979d",
+  "applyStartMs": 1796360685270,
+  "aiEndMs": 1796361025367,
+  "verifyJudge": {
+    "at": "2026-12-04T14:10:28+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 81개 파일 통과, 시험 221/221개 파일 통과(PASS 5198, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 점검 도중 VM 파일 변경으로 1회 다시 잼"
+  },
+  "selfTag": "20261204_self1404",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "job-runner.js"
+  ],
+  "appliedMs": 1796361199400,
+  "synced": [
+    "job-runner.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/job-runner.js 통과(반영 전과 뒤 모두). node tools/VibeManager/test/run_all.js tools/VibeManager: 반영 전 'SOME FAIL 파일 220/221 PASS 5173 FAIL 5'(실패 t_task_pick.js, 대상 밖. 실행 도중 편집 시작이라 반영 전 값이 섞였을 수 있음) → 반영 뒤 'ALL OK 파일 221/221 PASS 5185 FAIL 0', 't_job_par.js PASS 30'. job-runner.js 는 웹뷰 파일이 아니라 t_webview_syntax.js 는 해당 없음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/job-runner.js",
+      "tools/VibeManager/test/t_job_par.js"
+    ],
+    "verify_result": "2026-12-04 14:04~14:09. node --check job-runner.js 통과 → 통과. run_all: 220/221(t_task_pick.js 실패, 대상 밖) → 'ALL OK 파일 221/221 PASS 5185 FAIL 0 86.8s'. t_job_par.js 단독: 'ALL PASS', 새 시험 7건 통과('실행 중 늘림 = 대기 화면 2개 바로 시작', '실행 중 줄임 = 실행 중 3개는 끝까지, 4번째는 3개가 끝난 뒤 시작', '실행 중 순차 전환', '부하 기준 초과에서 늘림 = 바로 시작 0개 · 사유 표시', '끝난 작업 = 상한으로 자르고 값만 저장', '늘린 뒤 겹침 3', '없는 작업 = 거부'). 문장 규칙: 'job-runner.js | 문장 80 | 위반 0' → 'job-runner.js | 문장 94 | 위반 0'",
+    "note": "setPar(id, {mode, maxPar}) 추가와 내보내기 끝. loop 의 sleep 2곳(실행 중 대기, 빈 대기)을 깨울 수 있는 nap 으로 바꿈. 바퀴마다 findItem 을 다시 읽고, 읽지 못하면 앞 값 유지. 동시 수보다 실행 중 화면이 많으면 입장 대기 화면을 대기로 돌림. 반환 글은 job.parNote, 사건 기록은 job.par. 반영 전 run_all 은 편집과 겹쳐 돌아 작업 실행 시험 일부가 고친 파일로 돌았을 수 있음. VMW 작업창 선택을 setPar 에 연결하는 일은 대상 밖이라 followups 에 적음",
+    "followups": [
+      {
+        "title": "VMW 작업창의 순차·동시, 최대 수 선택을 job-runner.setPar 에 연결",
+        "evidence": "tools/VibeManager 의 .js 에서 setPar 를 Grep 한 결과 jr.setPar 를 부르는 곳 0건. 결과는 orch-batch.js 의 BATCH JOB 건수 setPar 와 workbench.js:4471 의 bt.setPar 뿐임",
+        "targets": [
+          "VMW 작업창 메시지 처리 파일(미확인, 추가 확인 후보: workbench.js 의 VMW 작업 메시지 처리부와 VMW 웹뷰)"
+        ],
+        "before_after": "선택을 바꾸면 값이 저장되지 않거나 다음 작업에만 쓰임 → 실행 중 작업이면 jr.setPar(jobId, {mode, maxPar}) 를 부르고, 돌아온 text 를 알림과 작업 카드(job.parNote)에 보임",
+        "verify": "VMW 에서 실행 중 작업의 동시 수를 1에서 3으로 바꾼 뒤 .vibe/jobs/<작업번호>/job.json 의 parNote.text 와 events.jsonl 의 job.par 줄 확인. 반영 전 미측정",
+        "rollback": "연결 코드 줄 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261201104233_SELF",
+  "effectiveMs": 1796362041243,
+  "effectiveAt": "2026-12-04T14:27:21+09:00"
 }

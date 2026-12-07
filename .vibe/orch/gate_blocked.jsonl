@@ -1,3 +1,7 @@
 {"at":"2026-12-03 04:15:42","id":"B20261202_110738xxxg1","req":"BQ20261202_110738xxxg1","gate":"Doc/vm_multi_project/p4/GATE_PASS","blocked":["BQ20261202_110738xxxx"]}
 {"at":"2026-12-03 09:10:27","kind":"orphan","id":"B20261203_045209","req":"BQ20261202_110738xxxx","after":"Doc/vm_multi_project/p4/GATE_PASS","title":"VM 멀티 프로젝트 P5 팩 구분(NSCM)"}
 {"at":"2026-12-03 18:31:04","kind":"orphan","id":"B20261203_045209","req":"BQ20261203_REGROUP_PV","after":"Doc/vm_multi_project/p4/GATE_PASS","title":"VM 멀티 프로젝트 VM 전환 연결(workbench, extension)과 선행"}
+{"at":"2026-12-05 16:08:03","kind":"orphan","id":"B20261202_110738xxxxxxg1","req":"BQ20261205_SAMWON_PB","after":"Doc/vm_multi_project/hold/RESUME_SAMWON_PB","title":"SAMWON·PowerBuilder 상세 재개(P7 남은 일)"}
+{"at":"2026-12-05 16:08:03","id":"B20261202_110738xxxxxxg1","req":"BQ20261202_110738xxxxxxg1","gate":"Doc/vm_multi_project/p7/GATE_PASS","blocked":["BQ20261202_110738xxxxxxx","BQ20261202_110738xxxxxxxx"]}
+{"at":"2026-12-05 16:11:24","kind":"orphan","id":"B20261202_110738xxxxxxxxxx","req":"BQ20261202_110738xxxxxxx","after":"Doc/vm_multi_project/p7/GATE_PASS","title":"VM 멀티 프로젝트 P8 SAMWON 시범"}
+{"at":"2026-12-05 16:11:24","kind":"orphan","id":"B20261202_110738xxxxxxxxxx","req":"BQ20261202_110738xxxxxxxx","after":"Doc/vm_multi_project/p7/GATE_PASS","title":"VM 멀티 프로젝트 P13 PB 유지보수 팩(설치 전 부분)"}

@@ -1,0 +1,24 @@
+﻿file,dw_name,release,processing,source_kind,retrieve_sql,retrieve_line,arguments,update_table,updatewhere,updatekeyinplace,update_line
+dw_cm_master_115_t1.srd,dw_cm_master_115_t1,10.5,0,external,,,,,,,
+dw_cm_master_115_t2.srd,dw_cm_master_115_t2,10.5,1,retrieve,"SELECT A.SEQ,   
+       A.SEQ_ROW,   
+       A.COMMENT_TEXT,   
+       A.INSERT_USER_ID,   
+       A.INSERT_DATETIME  
+	FROM WEB_T_LG_EMAIL_COMMENT	A
+  WHERE A.SEQ	= :an_seq
+",12,an_seq:number,,,,
+dw_cm_set_dwcolumn.srd,dw_cm_set_dwcolumn,10.5,1,retrieve,"SELECT A.USER_ID,   
+       A.DW_CODE,   
+       A.COLUMN_CODE,   
+       A.COLUMN_NAME,   
+       A.COLUMN_SEQ,   
+       A.VISIBLE_FLAG,   
+       A.COLUMN_X,   
+       A.COLUMN_WIDTH,
+       convert(char(1),'1')   as modify_sw
+   FROM CM_T_DWCOLUMN_INFO A
+  WHERE A.USER_ID			= :as_user_id
+	 AND A.DW_CODE			= :as_dw_code
+  ORDER BY A.COLUMN_X ASC
+",16,as_user_id:string;as_dw_code:string,CM_T_DWCOLUMN_INFO,1,yes,29

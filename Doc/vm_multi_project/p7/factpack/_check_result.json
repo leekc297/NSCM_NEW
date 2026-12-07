@@ -1,0 +1,485 @@
+{
+ "checked_at": "2026-12-05 11:20:23",
+ "src": "C:/Projects/SAMWON_PartnerERP/asis_source",
+ "total": 24,
+ "match": 24,
+ "mismatch": 0,
+ "items": [
+  {
+   "n": 1,
+   "screen": "w_pr_master_060",
+   "item": "줄 수",
+   "source": 425,
+   "factpack": 425,
+   "result": "일치",
+   "review_before": "일치"
+  },
+  {
+   "n": 2,
+   "screen": "w_pr_master_060",
+   "item": "DW 수(dataobject 종류)",
+   "source": [
+    "dw_pr_master_060_c1",
+    "dw_pr_master_060_t1_f",
+    "dw_pr_master_060_t1_r",
+    "dw_pr_master_060_t2_f",
+    "dw_pr_master_060_t2_r"
+   ],
+   "factpack": [
+    "dw_pr_master_060_c1",
+    "dw_pr_master_060_t1_f",
+    "dw_pr_master_060_t1_r",
+    "dw_pr_master_060_t2_f",
+    "dw_pr_master_060_t2_r"
+   ],
+   "result": "일치",
+   "review_before": "일치"
+  },
+  {
+   "n": 3,
+   "screen": "w_pr_master_060",
+   "item": "조회 호출 줄",
+   "source": [
+    125,
+    380
+   ],
+   "factpack": [
+    125,
+    380
+   ],
+   "result": "일치",
+   "review_before": "일치"
+  },
+  {
+   "n": 4,
+   "screen": "w_pr_master_060",
+   "item": "임베디드 SQL 줄",
+   "source": [
+    147
+   ],
+   "factpack": [
+    147
+   ],
+   "result": "일치",
+   "review_before": "일치"
+  },
+  {
+   "n": 5,
+   "screen": "w_pr_master_060",
+   "item": "추가버튼(숨김 여부 포함)",
+   "source": {
+    "dw_b_work_retrieve": "hidden"
+   },
+   "factpack": {
+    "dw_b_work_retrieve": "hidden"
+   },
+   "result": "일치",
+   "review_before": "일치(숨김 사실 출력 안 됨)"
+  },
+  {
+   "n": 6,
+   "screen": "w_pr_master_060",
+   "item": "t2_f 컬럼(table column, detail compute)",
+   "source": {
+    "cols": 18,
+    "comp_detail": 1
+   },
+   "factpack": {
+    "cols": 18,
+    "comp_detail": 1
+   },
+   "result": "일치",
+   "review_before": "일치"
+  },
+  {
+   "n": 7,
+   "screen": "w_pr_master_060",
+   "item": "t2_f 표시 필드(column 컨트롤, detail compute)",
+   "source": {
+    "col_ctl": 11,
+    "comp_detail": 1
+   },
+   "factpack": {
+    "col_ctl": 11,
+    "comp_detail": 1
+   },
+   "result": "일치",
+   "review_before": "일치"
+  },
+  {
+   "n": 8,
+   "screen": "w_pr_master_060",
+   "item": "t2_r 컬럼, column 컨트롤",
+   "source": {
+    "cols": 18,
+    "col_ctl": 11
+   },
+   "factpack": {
+    "cols": 18,
+    "col_ctl": 11
+   },
+   "result": "일치",
+   "review_before": "일치"
+  },
+  {
+   "n": 9,
+   "screen": "w_pr_master_060",
+   "item": "c1 컬럼, column 컨트롤",
+   "source": {
+    "cols": 5,
+    "col_ctl": 5
+   },
+   "factpack": {
+    "cols": 5,
+    "col_ctl": 5
+   },
+   "result": "일치",
+   "review_before": "일치"
+  },
+  {
+   "n": 10,
+   "screen": "w_pr_master_060",
+   "item": "이벤트 줄(스크립트, 선언)",
+   "source": [
+    81,
+    104,
+    110,
+    121,
+    129,
+    143,
+    161,
+    189,
+    208,
+    211,
+    230,
+    245,
+    280,
+    285,
+    292,
+    356,
+    362,
+    366,
+    375,
+    411
+   ],
+   "factpack": [
+    81,
+    104,
+    110,
+    121,
+    129,
+    143,
+    161,
+    189,
+    208,
+    211,
+    230,
+    245,
+    280,
+    285,
+    292,
+    356,
+    362,
+    366,
+    375,
+    411
+   ],
+   "result": "일치",
+   "review_before": "출력 안 됨(액션 없는 이벤트 10개)"
+  },
+  {
+   "n": 11,
+   "screen": "w_cm_master_115",
+   "item": "줄 수",
+   "source": 341,
+   "factpack": 341,
+   "result": "일치",
+   "review_before": "일치"
+  },
+  {
+   "n": 12,
+   "screen": "w_cm_master_115",
+   "item": "DW 수(dataobject 종류)",
+   "source": [
+    "dw_cm_master_115_t1",
+    "dw_cm_master_115_t2"
+   ],
+   "factpack": [
+    "dw_cm_master_115_t1",
+    "dw_cm_master_115_t2"
+   ],
+   "result": "일치",
+   "review_before": "일치"
+  },
+  {
+   "n": 13,
+   "screen": "w_cm_master_115",
+   "item": "조회 호출 줄",
+   "source": [
+    331,
+    337
+   ],
+   "factpack": [
+    331,
+    337
+   ],
+   "result": "일치",
+   "review_before": "일치"
+  },
+  {
+   "n": 14,
+   "screen": "w_cm_master_115",
+   "item": "임베디드 SQL(줄, 종류, 테이블)",
+   "source": [
+    [
+     40,
+     "INSERT",
+     "WEB_T_LG_EMAIL_COMMENT"
+    ]
+   ],
+   "factpack": [
+    [
+     40,
+     "INSERT",
+     "WEB_T_LG_EMAIL_COMMENT"
+    ]
+   ],
+   "result": "일치",
+   "review_before": "일치"
+  },
+  {
+   "n": 15,
+   "screen": "w_cm_master_115",
+   "item": "t2 컬럼(table column, detail compute)",
+   "source": {
+    "cols": 5,
+    "comp_detail": 1
+   },
+   "factpack": {
+    "cols": 5,
+    "comp_detail": 1
+   },
+   "result": "일치",
+   "review_before": "일치"
+  },
+  {
+   "n": 16,
+   "screen": "w_cm_master_115",
+   "item": "t1 srd 버튼(이름, 문구)",
+   "source": {
+    "b_retrieve": "새로고침",
+    "b_insert": "추가"
+   },
+   "factpack": {
+    "b_retrieve": "새로고침",
+    "b_insert": "추가"
+   },
+   "result": "일치",
+   "review_before": "일치"
+  },
+  {
+   "n": 17,
+   "screen": "w_cm_master_115",
+   "item": "컨트롤 ole_1(클래스, 이벤트 선언 줄)",
+   "source": {
+    "type": "olecustomcontrol",
+    "events": [
+     146,
+     147,
+     148,
+     149,
+     150,
+     151,
+     152,
+     153,
+     154,
+     155,
+     156,
+     157,
+     158,
+     159,
+     160,
+     161,
+     162,
+     163,
+     164,
+     165,
+     166,
+     167,
+     168,
+     169,
+     170,
+     171,
+     172,
+     173,
+     174,
+     175,
+     176,
+     177,
+     178,
+     179,
+     180,
+     181
+    ]
+   },
+   "factpack": {
+    "type": "olecustomcontrol",
+    "events": [
+     146,
+     147,
+     148,
+     149,
+     150,
+     151,
+     152,
+     153,
+     154,
+     155,
+     156,
+     157,
+     158,
+     159,
+     160,
+     161,
+     162,
+     163,
+     164,
+     165,
+     166,
+     167,
+     168,
+     169,
+     170,
+     171,
+     172,
+     173,
+     174,
+     175,
+     176,
+     177,
+     178,
+     179,
+     180,
+     181
+    ]
+   },
+   "result": "일치",
+   "review_before": "출력 안 됨"
+  },
+  {
+   "n": 18,
+   "screen": "w_pr_master_270",
+   "item": "줄 수",
+   "source": 225,
+   "factpack": 225,
+   "result": "일치",
+   "review_before": "일치"
+  },
+  {
+   "n": 19,
+   "screen": "w_pr_master_270",
+   "item": "DW 수(dataobject 종류)",
+   "source": [
+    "dw_pr_master_270_c1",
+    "dw_pr_master_270_t1"
+   ],
+   "factpack": [
+    "dw_pr_master_270_c1",
+    "dw_pr_master_270_t1"
+   ],
+   "result": "일치",
+   "review_before": "일치"
+  },
+  {
+   "n": 20,
+   "screen": "w_pr_master_270",
+   "item": "조회 호출 줄, 104행 retrieve 인자 수 = t1 arguments 수",
+   "source": [
+    [
+     104
+    ],
+    6
+   ],
+   "factpack": [
+    [
+     104
+    ],
+    6
+   ],
+   "result": "일치",
+   "review_before": "일치"
+  },
+  {
+   "n": 21,
+   "screen": "w_pr_master_270",
+   "item": "SP 호출(줄, 이름)",
+   "source": [
+    [
+     175,
+     "SP_PR_CREATE_PROC_PLAN"
+    ],
+    [
+     208,
+     "SP_PR_CREATE_PROC_PLAN_NEW_제조5팀만"
+    ]
+   ],
+   "factpack": [
+    [
+     175,
+     "SP_PR_CREATE_PROC_PLAN"
+    ],
+    [
+     208,
+     "SP_PR_CREATE_PROC_PLAN_NEW_제조5팀만"
+    ]
+   ],
+   "result": "일치",
+   "review_before": "이름 잘림(208행)"
+  },
+  {
+   "n": 22,
+   "screen": "w_pr_master_270",
+   "item": "추가버튼",
+   "source": [
+    "dw_1",
+    "dw_4"
+   ],
+   "factpack": [
+    "dw_1",
+    "dw_4"
+   ],
+   "result": "일치",
+   "review_before": "일치"
+  },
+  {
+   "n": 23,
+   "screen": "w_pr_master_270",
+   "item": "t1 컬럼, column 컨트롤",
+   "source": {
+    "cols": 11,
+    "col_ctl": 8
+   },
+   "factpack": {
+    "cols": 11,
+    "col_ctl": 8
+   },
+   "result": "일치",
+   "review_before": "일치"
+  },
+  {
+   "n": 24,
+   "screen": "w_pr_master_270",
+   "item": "t1 Update 대상, arguments 수",
+   "source": {
+    "update": "pr_m_proc_plan_day",
+    "args": 6
+   },
+   "factpack": {
+    "update": "pr_m_proc_plan_day",
+    "args": 6
+   },
+   "result": "일치",
+   "review_before": "일치"
+  }
+ ]
+}

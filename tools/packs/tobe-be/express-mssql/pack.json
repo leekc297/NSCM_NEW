@@ -1,0 +1,35 @@
+{
+  "name": "express-mssql",
+  "axis": "tobeBe",
+  "label": "TO-BE BE Express 5 + mssql 11",
+  "contract_version": "v1",
+  "written_at": "2026-12-05",
+  "proposal": "20261204233642_SELF",
+  "entry": { "js": "contract.js", "selftest": "selftest.js" },
+  "provides": ["tobeBe.endpoints", "tobeBe.spCalls"],
+  "contracts": {
+    "genGate": {
+      "scaffold": null,
+      "check": "contract.js genGate.check",
+      "when_missing": "미검증",
+      "reason": "scaffold = Express 라우트 생성기 없음(미검증). check = 직접 SQL 호출 위치 목록(dbQuery, dbQueryOne, dbExecute, 타입 인자 dbQueryOne<T>( 포함, import 줄 제외)"
+    }
+  },
+  "skills": [],
+  "requires": ["node"],
+  "members": [],
+  "values": {
+    "rootEnv": "SAMWON_ROOT",
+    "rootDefault": "C:/Projects/SAMWON_PartnerERP",
+    "apiIndex": "packages/api/src/index.ts",
+    "routesDir": "packages/api/src/routes",
+    "directSqlFns": ["dbQuery", "dbQueryOne", "dbExecute"],
+    "spFn": "dbExecSP"
+  },
+  "valueSources": {
+    "framework": "SAMWON_PartnerERP/packages/api/package.json express ^5, mssql ^11",
+    "directSqlFns": "SAMWON_PartnerERP/packages/api/src/routes/*.routes.ts 2줄 import { dbQuery, dbQueryOne, dbExecute, dbExecSP } from '../db.js'",
+    "mount": "SAMWON_PartnerERP/packages/api/src/index.ts 30~35줄 app.use('/api/auth' 등)"
+  },
+  "writes": []
+}

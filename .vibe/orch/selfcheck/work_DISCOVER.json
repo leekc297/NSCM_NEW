@@ -1,11 +1,10 @@
 {
- "at": "2026-12-04 11:46:27",
+ "at": "2026-12-05 20:33:33",
  "days": 3,
  "totals": {
   "D1": 2,
-  "D2": 1,
   "D4": 1,
-  "D7": 12
+  "D7": 9
  },
  "clusters": [
   {
@@ -57,62 +56,30 @@
    "key": "D1|CHANGELOG",
    "kind": "D1",
    "what": "VM CHANGELOG 의 미확인 항목",
-   "count": 7,
+   "count": 4,
    "screens": [],
    "refs": [
-    "tools/VibeManager/CHANGELOG.md:17",
-    "tools/VibeManager/CHANGELOG.md:27",
-    "tools/VibeManager/CHANGELOG.md:35",
-    "tools/VibeManager/CHANGELOG.md:44",
-    "tools/VibeManager/CHANGELOG.md:51",
-    "tools/VibeManager/CHANGELOG.md:61",
-    "tools/VibeManager/CHANGELOG.md:69"
+    "tools/VibeManager/CHANGELOG.md:42",
+    "tools/VibeManager/CHANGELOG.md:50",
+    "tools/VibeManager/CHANGELOG.md:64",
+    "tools/VibeManager/CHANGELOG.md:72"
    ],
    "samples": [
     {
-     "ref": "tools/VibeManager/CHANGELOG.md:17",
-     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMU 상단 고정 프롬프트 = Log 탭 오른쪽 (2026-12-04 11:22)] 미확인: VS Code 실화면(창 다시 로드 필요)."
+     "ref": "tools/VibeManager/CHANGELOG.md:42",
+     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: VMO 영역 표 프로젝트 종류 열과 요구 원장 영역 3행, 영역 고르기 ] 미확인: VS Code 실화면(창 다시 로드 필요)."
     },
     {
-     "ref": "tools/VibeManager/CHANGELOG.md:27",
-     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) 자동 승인 = 사용자 금지 목록만 승인, 나머지 전부 자동 (2026-12-04 11:05)] 미확인: 권한 확인 없는 반영 세션이 .claude/hooks 파일을 실제로 쓰는지(다음 반영 때 확인), VS Code 실화면(창 다시 로드 필요)."
+     "ref": "tools/VibeManager/CHANGELOG.md:50",
+     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 업무 작업 화면에 AS-IS 없음 항목 해당없음 표시 (2026-12-0] 미확인: VS Code 실화면(창 다시 로드 필요)."
     },
     {
-     "ref": "tools/VibeManager/CHANGELOG.md:35",
-     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: VMO 점검 S10, S16과 감시 R6, R13의 NSCM 값을 팩 계] 미확인: VS Code 실화면(창 다시 로드 필요)."
+     "ref": "tools/VibeManager/CHANGELOG.md:64",
+     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: VMU 창 실행과 메뉴, 게이트에 AS-IS 유무 적용(AS-IS 메뉴 ] 미확인: VS Code 실화면(창 다시 로드 필요)."
     },
     {
-     "ref": "tools/VibeManager/CHANGELOG.md:44",
-     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) 자동 승인 확대 · 투명 결정 팝업(단계별) · 추천 프롬프트 = 다음 지시문 (2026-1] 미확인: VS Code 실화면(창 다시 로드 필요). 11-26 이후 개선안 1,220건 재판정 결과 사람 승인 16건 중 실행 hook 5건은 이번부터 자동."
-    },
-    {
-     "ref": "tools/VibeManager/CHANGELOG.md:51",
-     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 팩 selftest 일괄 실행과 pack.json 형식 검사, VM 시험] 미확인: 반영 뒤 확인 1건: run_all.js 시험 파일 수 반영 전 대비 +2(t_packs.js, t_orch_dict_pack.js)."
-    },
-    {
-     "ref": "tools/VibeManager/CHANGELOG.md:61",
-     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMU, VMA 쌍둥이 · BATCH JOB 멈춤 원인 · 판단 선택 창 · 블랙홀 위치 (] 미확인: VS Code 실화면(창 다시 로드 필요), VMU 다시 로드 복원 실동작."
-    }
-   ]
-  },
-  {
-   "key": "D2|e2e-timeout:SSP0005",
-   "kind": "D2",
-   "what": "E2E 시험 시간 초과(시험별 마지막 결과) SSP0005",
-   "count": 2,
-   "screens": [],
-   "refs": [
-    "Doc/verify/SSP0005/_test_timing.jsonl:884",
-    "Doc/verify/SSP0005/_test_timing.jsonl:885"
-   ],
-   "samples": [
-    {
-     "ref": "Doc/verify/SSP0005/_test_timing.jsonl:884",
-     "text": "A6 조회 결과 행 순서 = AS-IS ORDER BY · 2026-12-01T12:12:36.804Z · Test timeout of 300000ms exceeded."
-    },
-    {
-     "ref": "Doc/verify/SSP0005/_test_timing.jsonl:885",
-     "text": "D6 Insert 위치·상태 = AS-IS · 2026-12-01T12:16:48.495Z · Test timeout of 240000ms exceeded."
+     "ref": "tools/VibeManager/CHANGELOG.md:72",
+     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 신규 프로젝트 단계 1·4·5·6 제목과 작업 바꿈(단계 1 = 요구 원] 미확인: VS Code 실화면(창 다시 로드 필요)."
     }
    ]
   },
@@ -120,7 +87,7 @@
    "key": "D4|selftest",
    "kind": "D4",
    "what": "자가 시험 없는 검증 도구(최근 바뀜)",
-   "count": 64,
+   "count": 63,
    "screens": [],
    "refs": [
     "tools/Harness/verify/align_check.py",
@@ -162,42 +129,43 @@
    ]
   },
   {
-   "key": "D7|session:3f9fd101",
+   "key": "D7|session:c7d620b8",
    "kind": "D7",
-   "what": "사람 세션 미확인·남은 일 3f9fd101 MSSQL 준비 상태 점검 쿼리 변환",
-   "count": 8,
+   "what": "사람 세션 미확인·남은 일 c7d620b8 ",
+   "count": 7,
    "screens": [],
    "refs": [
-    "세션 3f9fd101 2026-12-01 18:27",
-    "세션 3f9fd101 2026-12-01 18:34",
-    "세션 3f9fd101 2026-12-01 18:37",
-    "세션 3f9fd101 2026-12-01 18:41",
-    "세션 3f9fd101 2026-12-01 18:43"
+    "세션 c7d620b8 2026-12-04 15:02",
+    "세션 c7d620b8 2026-12-04 15:07",
+    "세션 c7d620b8 2026-12-04 15:11",
+    "세션 c7d620b8 2026-12-04 15:17",
+    "세션 c7d620b8 2026-12-04 15:19",
+    "세션 c7d620b8 2026-12-04 15:26"
    ],
    "samples": [
     {
-     "ref": "세션 3f9fd101 2026-12-01 18:27",
-     "text": "클라우드 실행 결과는 미확인입니다."
+     "ref": "세션 c7d620b8 2026-12-04 15:02",
+     "text": "VS Code 창 안에서는 아직 확인하지 못했습니다(미확인)."
     },
     {
-     "ref": "세션 3f9fd101 2026-12-01 18:34",
-     "text": "20270117 확정 6건을 어느 프로그램이 만들었는지, 두 DB에서 실행 순서가 왜 달랐는지는 미확인입니다."
+     "ref": "세션 c7d620b8 2026-12-04 15:07",
+     "text": "수정본은 15:07에 설치 폴더로 복사했고, VS Code 창 안에서는 아직 확인하지 못했습니다(미확인)."
     },
     {
-     "ref": "세션 3f9fd101 2026-12-01 18:37",
-     "text": "근거는 AS-IS 원문이고, 클라우드와 MSSQL의 EE 로그는 미확인입니다."
+     "ref": "세션 c7d620b8 2026-12-04 15:11",
+     "text": "순위를 매기는 쿼리는 사내 DB(ZIOUI1)에서 오류 없이 돌았고, 클라우드 회신으로는 아직 확인하지 못했습니다(미확인)."
     },
     {
-     "ref": "세션 3f9fd101 2026-12-01 18:37",
-     "text": "운영 일정에서 두 SP의 순서가 어느 쪽인지는 미확인입니다."
+     "ref": "세션 c7d620b8 2026-12-04 15:11",
+     "text": "회신 정리 엑셀에서 [L2-0]이 별도 시트로 나오는지는 실제 회신 파일로 보지 않았습니다(미확인)."
     },
     {
-     "ref": "세션 3f9fd101 2026-12-01 18:37",
-     "text": "그 사이에 무엇을 고쳤는지는 미확인입니다."
+     "ref": "세션 c7d620b8 2026-12-04 15:17",
+     "text": "시험은 통과했고, VS Code 창 안에서는 아직 확인하지 못했습니다(미확인)."
     },
     {
-     "ref": "세션 3f9fd101 2026-12-01 18:41",
-     "text": "보내주신 차이 표에는 NB00만 있어 다른 4개 법인은 미확인입니다."
+     "ref": "세션 c7d620b8 2026-12-04 15:19",
+     "text": "시험은 통과했고, VS Code 창 안에서는 아직 확인하지 못했습니다(미확인)."
     }
    ]
   },
@@ -238,39 +206,6 @@
     {
      "ref": "세션 4f313de0 2026-12-03 23:56",
      "text": "미확인:** 앞서 누른 ⏹ 중지가 VM 까지 가지 않은 원인입니다."
-    }
-   ]
-  },
-  {
-   "key": "D7|session:d352ef74",
-   "kind": "D7",
-   "what": "사람 세션 미확인·남은 일 d352ef74 마지막 세션 프롬프트와 작업 내용",
-   "count": 5,
-   "screens": [],
-   "refs": [
-    "세션 d352ef74 2026-12-04 10:15",
-    "세션 d352ef74 2026-12-04 11:06"
-   ],
-   "samples": [
-    {
-     "ref": "세션 d352ef74 2026-12-04 10:15",
-     "text": "실제 테마에서 보이는 정도는 미확인입니다."
-    },
-    {
-     "ref": "세션 d352ef74 2026-12-04 10:15",
-     "text": "실제 순서는 미확인입니다."
-    },
-    {
-     "ref": "세션 d352ef74 2026-12-04 10:15",
-     "text": "남은 일만 적던 목록 대신, 이 대화에서 받은 요청 전부에 상태(끝남, 진행 중, 남음, 새 요청)를 붙여 먼저 보여 준 뒤 이어서 진행합니다."
-    },
-    {
-     "ref": "세션 d352ef74 2026-12-04 11:06",
-     "text": "승인 대상으로 남은 것은 DB MODE 의 FE·BE 수정 3건뿐입니다(20261201155212_SELF, 20261202092746_INC, 20261203190022_SELF)."
-    },
-    {
-     "ref": "세션 d352ef74 2026-12-04 11:06",
-     "text": "미확인: 권한 확인 없는 반영 세션이 .claude/hooks 파일을 실제로 쓰는지는 위 2건이 반영될 때 확인됩니다."
     }
    ]
   },
@@ -344,6 +279,37 @@
    ]
   },
   {
+   "key": "D7|session:d352ef74",
+   "kind": "D7",
+   "what": "사람 세션 미확인·남은 일 d352ef74 마지막 세션 프롬프트와 작업 내용",
+   "count": 4,
+   "screens": [],
+   "refs": [
+    "세션 d352ef74 2026-12-04 14:05",
+    "세션 d352ef74 2026-12-04 14:25",
+    "세션 d352ef74 2026-12-04 14:32",
+    "세션 d352ef74 2026-12-04 15:08"
+   ],
+   "samples": [
+    {
+     "ref": "세션 d352ef74 2026-12-04 14:05",
+     "text": "VM 코드가 아니어서 다시 로드 시점과의 관계는 미확인입니다."
+    },
+    {
+     "ref": "세션 d352ef74 2026-12-04 14:25",
+     "text": "아직 미확인인 VMA, VMU 작업 목록 세로 배열"
+    },
+    {
+     "ref": "세션 d352ef74 2026-12-04 14:32",
+     "text": "앞서 요청하신 VMA, VMU 작업 목록 세로 배열은 아직 실제 화면에서 보지 못했습니다(미확인)."
+    },
+    {
+     "ref": "세션 d352ef74 2026-12-04 15:08",
+     "text": "VS Code 창을 다시 로드해야 적용되고, 실제 VS Code 탭에서는 아직 보지 못했습니다(미확인)."
+    }
+   ]
+  },
+  {
    "key": "D7|session:a02a1add",
    "kind": "D7",
    "what": "사람 세션 미확인·남은 일 a02a1add Vmo 배치 gate pass 실패",
@@ -371,61 +337,6 @@
     {
      "ref": "세션 a02a1add 2026-12-03 18:54",
      "text": "VS Code 창을 다시 로드해야 보이고, 아직 화면에서 확인하지 못했습니다."
-    }
-   ]
-  },
-  {
-   "key": "D7|session:cb30e3d5",
-   "kind": "D7",
-   "what": "사람 세션 미확인·남은 일 cb30e3d5 Vmw 체크리스트 작업 오류",
-   "count": 4,
-   "screens": [],
-   "refs": [
-    "세션 cb30e3d5 2026-12-01 15:27",
-    "세션 cb30e3d5 2026-12-01 16:08",
-    "세션 cb30e3d5 2026-12-01 16:25"
-   ],
-   "samples": [
-    {
-     "ref": "세션 cb30e3d5 2026-12-01 15:27",
-     "text": "1차 실행에서 메일이 나갔는지는 미확인입니다."
-    },
-    {
-     "ref": "세션 cb30e3d5 2026-12-01 15:27",
-     "text": "클라우드 Oracle 결과는 회신에 없어 Oracle 쪽 원인은 미확인입니다."
-    },
-    {
-     "ref": "세션 cb30e3d5 2026-12-01 16:08",
-     "text": "SP 재실행과 클라우드 실행은 하지 않았으며, 클라우드 SP 원문이 개발 원문과 같은지는 미확인입니다."
-    },
-    {
-     "ref": "세션 cb30e3d5 2026-12-01 16:25",
-     "text": "SP와 위 확인 쿼리는 실행하지 않았고, 클라우드 원문과 LOOKUP 값은 미확인입니다."
-    }
-   ]
-  },
-  {
-   "key": "D7|session:0af975be",
-   "kind": "D7",
-   "what": "사람 세션 미확인·남은 일 0af975be VM 기능개선",
-   "count": 3,
-   "screens": [],
-   "refs": [
-    "세션 0af975be 2026-12-03 10:52",
-    "세션 0af975be 2026-12-03 13:37"
-   ],
-   "samples": [
-    {
-     "ref": "세션 0af975be 2026-12-03 10:52",
-     "text": "실제 자료가 있는 화면에서 단계별로 고를 영역이 어떻게 나오는지는 미확인입니다."
-    },
-    {
-     "ref": "세션 0af975be 2026-12-03 10:52",
-     "text": "새로고침한 뒤 ZOOM 선택이 유지되는지도 미확인입니다."
-    },
-    {
-     "ref": "세션 0af975be 2026-12-03 13:37",
-     "text": "VS Code 실제 화면은 창을 다시 로드해야 볼 수 있어 아직 확인하지 않았습니다."
     }
    ]
   },
@@ -476,39 +387,23 @@
    ]
   },
   {
-   "key": "D7|session:f0aafda2",
+   "key": "D7|session:0af975be",
    "kind": "D7",
-   "what": "사람 세션 미확인·남은 일 f0aafda2 VMO 상단 빈 노란 BOX",
+   "what": "사람 세션 미확인·남은 일 0af975be VM 기능개선",
    "count": 1,
    "screens": [],
    "refs": [
-    "세션 f0aafda2 2026-12-02 14:10"
+    "세션 0af975be 2026-12-03 13:37"
    ],
    "samples": [
     {
-     "ref": "세션 f0aafda2 2026-12-02 14:10",
-     "text": "왜 빠졌는지는 미확인입니다."
-    }
-   ]
-  },
-  {
-   "key": "D7|session:1a09d305",
-   "kind": "D7",
-   "what": "사람 세션 미확인·남은 일 1a09d305 VMO TAGPAGE VM 기능 아이콘",
-   "count": 1,
-   "screens": [],
-   "refs": [
-    "세션 1a09d305 2026-12-01 23:19"
-   ],
-   "samples": [
-    {
-     "ref": "세션 1a09d305 2026-12-01 23:19",
-     "text": "시간 초과 12개의 원인이 전부 이 대기인지는 시험별로 대조하지 않아 미확인입니다."
+     "ref": "세션 0af975be 2026-12-03 13:37",
+     "text": "VS Code 실제 화면은 창을 다시 로드해야 볼 수 있어 아직 확인하지 않았습니다."
     }
    ]
   }
  ],
- "cluster_count": 16,
+ "cluster_count": 12,
  "ignored": {
   "lockfacts_scan_ignore.csv:18 예외 등록으로 해소(11-28 21:52)": 1,
   "_ENGINE_MASTER.md:1938 · run.ps1:31 · endpoint_usage.csv def": 1,
@@ -516,10 +411,7 @@
   "_ENGINE_MASTER.md:1938 INPUT_MIXED 0 · INPUT_STALE 0(07:13)": 1,
   "_ENGINE_MASTER.md:2005·2007 L1 20 → 4 → 0, work_LOCKFACTS.js": 1,
   "B20261130_104034.md:4 진행 39/39, 80행 마무리 12-01 01:25:43(사람 결정": 1,
-  "mapping_trace.py:2591 보고서 제목 문자열(미완 코드 아님)": 1,
-  "SSP0005 e2e/row_run_results.json:271 '(앞 시험이 찾은 조건 → 3행)'": 1,
-  "T792(_checker_defects.md:985, 실화면 3건 선택 일치), _ENGINE_MASTER.": 1,
-  "세션 기록 1356행 판정 문장의 '남은 것' 낱말, 클라우드 SP 원문 미확인은 16:08 문장이 따로 셈": 1
+  "mapping_trace.py:2591 보고서 제목 문자열(미완 코드 아님)": 1
  },
  "ignore_zero": [
   {
@@ -559,13 +451,37 @@
    "why": "가린 건수 0"
   },
   {
+   "source": "^session:1a09d305$",
+   "pattern": "실제 화면에서 조건이 재사용되는 것은",
+   "reason": "SSP0005 e2e/row_run_results.json:271 '(앞 시험이 찾은 조건 → 3행)'",
+   "why": "가린 건수 0"
+  },
+  {
+   "source": "^session:1a09d305$",
+   "pattern": "EG022 의 .Div 선택 실패. ERROR 7건",
+   "reason": "T792(_checker_defects.md:985, 실화면 3건 선택 일치), _ENGINE_MASTER.md:2013 SSP0005 95행 중 86행 닫힘, 남은 9행은 Plant Site",
+   "why": "가린 건수 0"
+  },
+  {
    "source": "^session:a1e9e1e0$",
    "pattern": "클라우드 오류 원인은 미확인입니다",
    "reason": "같은 세션 11-30 10:49 답변, Doc/verify/SSP0046/CLOUD_FIX_GRANT_PKG_SSP0046_20261130.sql:3 앱 계정 EXECUTE 없음(PLS-00201)",
+   "why": "가린 건수 0"
+  },
+  {
+   "source": "^session:cb30e3d5$",
+   "pattern": "운영 DB 이름이 SP에 남은 것으로 판정합니다",
+   "reason": "세션 기록 1356행 판정 문장의 '남은 것' 낱말, 클라우드 SP 원문 미확인은 16:08 문장이 따로 셈",
+   "why": "가린 건수 0"
+  },
+  {
+   "source": "^session:f0aafda2$",
+   "pattern": "왜 빠졌는지는 미확인입니다",
+   "reason": "Vite 재시작 14:11 해소(세션 f0aafda2 12-02 14:11) · 재발 탐지 run_verify.py:401 vite_registry_gap",
    "why": "가린 건수 0"
   }
  ],
  "errors": [],
  "tool": "tools/Harness/verify/improve_discover.py",
- "fingerprint": "73ab6e1d4eb6cd10b308e5976f26a825d5986b58"
+ "fingerprint": "29eaf6057dff1345eb33aab6e503c69ffbf65a06"
 }

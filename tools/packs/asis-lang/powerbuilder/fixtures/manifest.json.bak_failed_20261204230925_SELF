@@ -1,0 +1,53 @@
+{
+  "proposal": "20261204230925_SELF",
+  "written_at": "2026-12-05",
+  "evidence": [
+    "Doc/VM_MULTI_PROJECT_PLAN_20261202.md:502 srd 형식 5, 8, 10.5 와 2025 에서 저장한 형식",
+    "Doc/vm_multi_project/p0/pb_gap.md:35~38 2025 형식 0개, 2025 가 쓰는 release 값 미확인"
+  ],
+  "fixtures": [
+    {
+      "file": "real/d_dw2xls_object_sort.srd",
+      "kind": "real",
+      "release": "5",
+      "source": "C:/Projects/SAMWON_PartnerERP/asis_source/d_dw2xls_object_sort.srd",
+      "bytes": 314,
+      "sha1": "6012d46d898f7a843f9cb1ae03a29ae0ea9ee92c"
+    },
+    {
+      "file": "real/dw_hr_master_050.srd",
+      "kind": "real",
+      "release": "8",
+      "source": "C:/Projects/SAMWON_PartnerERP/asis_source/dw_hr_master_050.srd",
+      "bytes": 11941,
+      "sha1": "53da5312ce23d4819dc8ed028119e5258d08aaec"
+    },
+    {
+      "file": "real/dw_cm_check_list_010.srd",
+      "kind": "real",
+      "release": "10.5",
+      "source": "C:/Projects/SAMWON_PartnerERP/asis_source/dw_cm_check_list_010.srd",
+      "bytes": 30724,
+      "sha1": "0b01e70cec77525e08545af793c8168d8337da0f"
+    },
+    {
+      "file": "synth/d_synth_release_2025.srd",
+      "kind": "synth",
+      "release": "2025",
+      "releaseInFile": "25",
+      "releaseConfirmed": false,
+      "note": "합성 표본. PowerBuilder 2025 가 저장하는 release 값 미확인(pb_gap.md:36, 2025 미설치). 25 는 가정값임. 2025 실저장본을 받으면 real 로 바꿈",
+      "bytes": 5386,
+      "sha1": "d6a19aef42df16d7f19aacf3485fc4f6baa444cd"
+    },
+    {
+      "file": "synth/truncated_dw_cm_check_list_010.srd",
+      "kind": "synth",
+      "release": "10.5",
+      "note": "합성 표본. real/dw_cm_check_list_010.srd 앞 3,966바이트만 남긴 잘린 파일(30행 retrieve 도중 끊김)",
+      "derivedFrom": "real/dw_cm_check_list_010.srd",
+      "bytes": 3966,
+      "sha1": "297a54df22b36822d635e123956fc3c49b3f11f5"
+    }
+  ]
+}

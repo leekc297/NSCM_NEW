@@ -113,7 +113,8 @@ def main():
         md.append(f"| {n} | {b} | {c} | {s.replace('|', '/')} |")
     open(os.path.join(VD, '_backlog_types.md'), 'w', encoding='utf-8').write('\n'.join(md) + '\n')
     with open(os.path.join(VD, '_backlog_types.csv'), 'w', encoding='utf-8-sig', newline='') as f:
-        w = csv.DictWriter(f, fieldnames=list(out[0].keys())); w.writeheader(); w.writerows(out)
+        # 개선안 20261205161956_SELF: 입력 0행(신규 프로젝트 첫 실행)이면 out 이 비어 out[0] 오류였다. 칸 이름 고정(종전 out[0] 키 순서와 같음)
+        w = csv.DictWriter(f, fieldnames=['at', 'type', 'name', 'count', 'checks', 'buckets', 'fix', 'example']); w.writeheader(); w.writerows(out)
     # 2026-11-12: 유형 × 화면(화면별 건수 — 대표 화면이 아니라 실제 건수)
     sp = os.path.join(VD, '_proof_backlog_detail_by_screen.csv')
     if os.path.exists(sp):

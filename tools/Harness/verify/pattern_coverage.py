@@ -109,7 +109,9 @@ def coverage(mid):
             k, v = kv.rsplit(':', 1)
             tot[k] += int(v)
     now = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
-    print(f"[실측 {now}] {mid}(AS-IS {rep.get('asis') or '-'}) 패턴 {len(out)}개: " + ' · '.join(f'{k} {v}' for k, v in sc.most_common()))
+    # 개선안 20261205161955_SELF: 신규 프로젝트(AS-IS 단계 대상 아님)는 AS-IS 화면 ID 대신 기대값 원천 = 요구 원장
+    src = '기대값 요구 원장' if getattr(ER, 'ASIS_NA', '') else f"AS-IS {rep.get('asis') or '-'}"
+    print(f"[실측 {now}] {mid}({src}) 패턴 {len(out)}개: " + ' · '.join(f'{k} {v}' for k, v in sc.most_common()))
     print(f"  자동 행 생성 {sum(gen_n.values())} · 소비 {sum(use_n.values())} · 손 행 대체 {sum(gen_n.values()) - sum(use_n.values())} · 권한 제외 {sum(drop_n.values())} · 측정 결과 {dict(tot) or '없음'}")
     print(f"  생성 {gt:%m-%d %H:%M} · 원장 {lt:%m-%d %H:%M}" + (' ⚠ 원장이 생성보다 이전 — 지금 자동 행은 아직 측정 안 됨(다음 CheckList 에서 측정)' if stale else '') if lt else f"  생성 {gt:%m-%d %H:%M} · 원장 없음(CheckList 미실행)")
     for x in out:

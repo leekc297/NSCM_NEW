@@ -24,11 +24,14 @@ const cases = [
 ];
 // 실제 사실 파일 — SSP0021·SSP0015·SSP0060 은 SHIPMENT_STATUS=C 가 나와야 하고 SSP0023(상태 조건 없음 — cs:1902)은 없어야 한다
 const parse = (txt) => { const rows = []; let cur = [], cell = '', q = false; const t = txt.replace(/^﻿/, ''); for (let i = 0; i < t.length; i++) { const ch = t[i]; if (q) { if (ch === '"') { if (t[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += ch; } else if (ch === '"') q = true; else if (ch === ',') { cur.push(cell); cell = ''; } else if (ch === '\n') { cur.push(cell); rows.push(cur); cur = []; cell = ''; } else if (ch !== '\r') cell += ch; } if (cell || cur.length) { cur.push(cell); rows.push(cur); } const h = rows.shift() || []; return rows.map(r => Object.fromEntries(h.map((k, i) => [k, r[i] || '']))); };
-for (const [id, want] of [['SSP0021', true], ['SSP0015', true], ['SSP0060', true], ['SSP0023', false]]) {
-  const fp = path.join(__dirname, '..', '..', '..', 'Doc', 'asisfacts', 'screens', id, 'actions.csv');
+// 2026-12-05 VMO 20261205161957_SELF: AS-IS 사실 폴더 = 맥락 해석기 project.expectDir(전환 = Doc/asisfacts, 종전 값). 신규 프로젝트(AS-IS 단계 2 대상 아님) = 실제 사실 대조 4건을 대상 아님으로 건너뜀. 해석 실패 = 종전 경로
+const VC = (() => { try { const c = require(path.join(__dirname, '..', '..', 'VibeManager', 'vibe-ctx.js')); const r = c.resolve({ cwd: process.cwd() }); const st = c.stageApplies(r, 2); return { dir: r.project.expectDir, applies: !(c.NEW_KINDS || []).includes(r.project.kind) && st.applies !== false, why: `${r.project.kind}${st.reason ? ', ' + st.reason : ''}` }; } catch { return null; } })();
+for (const [id, want] of (VC && !VC.applies ? [] : [['SSP0021', true], ['SSP0015', true], ['SSP0060', true], ['SSP0023', false]])) {
+  const fp = path.join((VC && VC.dir) || path.join(__dirname, '..', '..', '..', 'Doc', 'asisfacts'), 'screens', id, 'actions.csv');
   if (!fs.existsSync(fp)) { cases.push([`${id} 사실 파일 없음 — 건너뜀`, 'skip', 'skip']); continue; }
   const got = f(parse(fs.readFileSync(fp, 'utf8'))).some(x => x.col === 'SHIPMENT_STATUS' && x.val === 'C');
   cases.push([`${id} 실제 사실: SHIPMENT_STATUS=C ${want ? '있음' : '없음'}`, String(got), String(want)]);
 }
+if (VC && !VC.applies) console.log(`대상 아님 실제 사실 대조 4건(AS-IS 단계 대상 아님: ${VC.why})`);
 let bad = 0; for (const [n, got, want] of cases) { const ok = got === want; if (!ok) bad++; console.log(`${ok ? 'PASS' : 'FAIL'} ${n}${ok ? '' : ` → ${got} (기대 ${want})`}`); }
 console.log(`selftest ${cases.length - bad}/${cases.length}`); process.exit(bad ? 1 : 0);

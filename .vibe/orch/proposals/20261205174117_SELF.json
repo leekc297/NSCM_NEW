@@ -1,0 +1,29 @@
+{
+  "id": "20261205174117_SELF",
+  "at": "2026-12-05T17:41:17+09:00",
+  "ms": 1796460077995,
+  "source": "self",
+  "status": "pending",
+  "sig": "ledger.py 가 신규 greenfield 화면이면 doc/spec/screens/ id 투영을 읽게 경로 분기",
+  "title": "ledger.py 가 신규(greenfield) 화면이면 Doc/spec/screens/<ID> 투영을 읽게 경로 분기",
+  "evidence": "tools/Harness/verify/ledger.py 116, 166, 170, 782, 793~794줄이 P('Doc','asisfacts','screens',asis_id, ...) 만 읽음",
+  "targets": [
+    "tools/Harness/verify/ledger.py"
+  ],
+  "before_after": "Doc/asisfacts/screens/<ID> 고정 → screens.csv kind=greenfield 화면은 Doc/spec/screens/<ID>",
+  "verify": "신규 표본 화면 원장 H1, 액션 행 수: 반영 전 미측정(0행 예상 아님, 미측정) → 투영 grid_columns_asis 와 actions 확정 행 수만큼 생성",
+  "rollback": "분기 줄 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205161946_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

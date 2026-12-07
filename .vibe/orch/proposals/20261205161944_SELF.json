@@ -1,0 +1,103 @@
+{
+  "id": "20261205161944_SELF",
+  "at": "2026-12-05T16:19:44+09:00",
+  "ms": 1796455184230,
+  "source": "self",
+  "status": "applied",
+  "sig": "요구 원장 생성기 본체 spec_build.py csv n종 sources.csv 미해결 확정 상태",
+  "title": "요구 원장 생성기 본체 spec_build.py(CSV 8종, sources.csv, 미해결, 확정 상태)",
+  "evidence": "플랜 3.8.1 183~196줄, 3.3절 112줄 '없음(새로 만듦)'. vm-project-create.js 320줄 '요구 원장 생성기 없음(P11)'",
+  "targets": [
+    "tools/packs/spec/doc-spec/gen/spec_build.py (신규)"
+  ],
+  "before_after": "없음 → <프로젝트>/Doc/spec/ 아래 CSV 8종. 행마다 원천 위치, 상태 초안(사람 확정 전 판정 기준 아님), 미해결 건수 요약",
+  "verify": "시험 표본으로 실행 후 Doc/spec/sources.csv 행 수 = 다른 7종 행 수 합: 반영 전 파일 없음 → 반영 뒤 기대 같음, 미해결 2",
+  "rollback": "신규 파일 삭제",
+  "impact": "core",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T17:19:22+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T17:19:27+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 89개 파일 통과, 시험 239/239개 파일 통과(PASS 5930, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:19:07), 정의 정합 통과 · 백업 태그 20261205_self1719"
+    },
+    {
+      "at": "2026-12-05T17:19:30+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05T17:23:53+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 89개 파일 통과, 시험 239/239개 파일 통과(PASS 5930, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05T17:23:53+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 17:20:16 ls Doc/spec → 'No such file or directory', gen 폴더에 spec_build.py 없음 → 반영 뒤 2026-12-05 17:22:00 새 표본 실행: sources 26, 7종 합 26(screens 3, controls 7, grid_columns 7, actions 4, validations 1, data 3, rules 1), 미해결 2. 자기 시험 --selftest '결과 22/22 통과'. 회귀: spec_xlsx --selftest '결과 6/6 통과', sp · 변경 2개 파일 · 대상 목록 밖 변경 1개: tools/Harness/plan_state.json",
+      "log": ".vibe\\logs\\2026-12-05T17-19-31_20261205161944SELF_claude_orch.log",
+      "sec": 169,
+      "costUsd": 1.431313,
+      "files": [
+        "tools/Harness/plan_state.json",
+        "tools/packs/spec/doc-spec/gen/spec_build.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796458759599,
+  "autoFp": "e683a62e86",
+  "applyStartMs": 1796458770349,
+  "aiEndMs": 1796458940401,
+  "verifyJudge": {
+    "at": "2026-12-05T17:22:23+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 89개 파일 통과, 시험 239/239개 파일 통과(PASS 5930, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261205_self1719",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796459033352,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "새 표본(spec_xlsx.write_sample_xlsx → C:/Users/LG/AppData/Local/Temp/spec_build_v1/src)으로 python -u tools/packs/spec/doc-spec/gen/spec_build.py --project C:/Users/LG/AppData/Local/Temp/spec_build_v1 <src> 실행. 출력 'sources.csv 26행', '미해결 2건'. 별도 python csv 집계 'sources 26 7종합 26 미해결 2'. 반영 전 파일 없음 → 반영 뒤 같음(26=26), 미해결 2"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/spec/doc-spec/gen/spec_build.py"
+    ],
+    "verify_result": "반영 전 17:20:16 ls Doc/spec → 'No such file or directory', gen 폴더에 spec_build.py 없음 → 반영 뒤 2026-12-05 17:22:00 새 표본 실행: sources 26, 7종 합 26(screens 3, controls 7, grid_columns 7, actions 4, validations 1, data 3, rules 1), 미해결 2. 자기 시험 --selftest '결과 22/22 통과'. 회귀: spec_xlsx --selftest '결과 6/6 통과', spec_md --selftest '결과 7/7 통과', node selftest.js '결과 4/4 통과'. gen 폴더에 __pycache__ 없음",
+    "note": "원장 열로 표현 못 한 문장(대상 파일 없음 3건)은 7종 CSV 에 넣을 곳이 없어 Doc/spec/_summary.json unmapped 에 원문, 위치를 남김. 그래서 sources.csv 는 원장 행 1개당 1행. 다시 만들 때 앞 판 확정 행은 키, 값이 같으면 유지, 값이 바뀌면 초안으로 되돌리고 요약에 적음. source_id 없는 행(사람, AI 초안)은 유지. 첫 CLI 확인은 자기 시험 3단계가 넣은 원천 없는 행 1건이 남은 폴더라 7종 합 27이었고, 새 표본 폴더로 다시 재서 26=26 확인. pack.json planned 와 selftest.js 는 대상 밖이라 고치지 않음(selftest.js T5 정보 줄 '아직 없음 2개'로 바뀜). plan_state set/done 기록, 남은 항목 0.",
+    "followups": []
+  },
+  "snap": "prop_20261205161944_SELF"
+}

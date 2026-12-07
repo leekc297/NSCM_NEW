@@ -16,7 +16,71 @@
     "file": "",
     "result": ".vibe/orch/selfcheck/result.json"
   },
-  "status": "open",
+  "status": "resolved",
   "notice": false,
-  "actions": []
+  "actions": [
+    {
+      "at": "2026-12-04T12:19:14+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-04T12:20:19+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: orch-consult.js:204 firstDelayMs 가 실행 기록이 있으면 주기를 넘겼어도 창 로드 뒤 25분을 기다림. 11:32 로드 뒤 14분째(11:46)에 감지기 U32 가 미기동으로 올림. 11:57:22 첫 실행은 BATCH JOB B20261202_110738xxxx 진행 중이라 orch-consult.js:147 이 정기 실행을 미룸(events.jsonl consult.hold). · 같은 개선안이 이미 있음 20261204075515_INC(pending, 자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-04T12-19-20_claude_orch.log",
+      "sec": 53,
+      "turns": 10,
+      "costUsd": 0.6644676,
+      "files": []
+    },
+    {
+      "at": "2026-12-04T14:38:05+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "orch-consult.js:204 firstDelayMs 가 실행 기록이 있으면 주기를 넘겼어도 창 로드 뒤 25분을 기다림. 11:32 로드 뒤 14분째(11:46)에 감지기 U32 가 미기동으로 올림. 11:57:22 첫 실행은 BATCH JOB B20261202_110738xxxx 진행 중이라 orch-consult.js:147 이 정기 실행을 미룸(events.jsonl consult.hold).",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "orch-consult.js:142-204, consult/meta.json, events.jsonl 컨설팅 기록, batch.json, 관련 개선안 4건 상태 조회",
+        "result": "마지막 실행 2026-12-02 14:14:08 · 로드 뒤 첫 실행 11:57:22 consult.hold · 관련 안 4건 pending"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 이번 진단은 코드를 바꾸지 않음. 반영 뒤 확인: node tools/VibeManager/test/t_orch_usercheck.js, 창 다시 로드 뒤 events.jsonl 에서 60초 안에 consult.start 또는 consult.hold 1줄, U32 미발생. 반증 확인: 12:19:45 events.jsonl 조회 결과 10:19:07 다음 컨설팅 기록은 11:57:22 뿐(로드 + 25분과 일치)",
+    "status": "proposal",
+    "next_for_user": "",
+    "level": "L2",
+    "levelWhy": "결함 1건. 같은 원인 안 20261204075515_INC 가 07:55 부터 대기 중이고 반영 전이라 재발로 세지 않음(L3 조건인 '해결 뒤 다시 걸림' 해당 없음)",
+    "dupOf": "20261204075515_INC",
+    "proposal": {
+      "title": "창 다시 로드 때 이미 컨설팅 주기를 넘었으면 25분 대신 60초 뒤 첫 실행",
+      "evidence": "tools/VibeManager/orch-consult.js:204 lastMs 있으면 25*60000 · meta.json lastAt 2026-12-02 14:14:08 · 사건 20261204_114637_R12_ALL(로드 11:32, 11:46 미기동) · events.jsonl 2026-12-04T11:57:22 consult.hold",
+      "targets": [
+        "tools/VibeManager/orch-consult.js"
+      ],
+      "before_after": "변경 전: firstDelayMs = lastMs 있으면 25분. 변경 후: due() 가 참이면(주기 초과) 60초, 아니면 25분",
+      "verify": "node tools/VibeManager/test/t_orch_usercheck.js 와 firstDelayMs 시험(lastMs 2일 전 → 60000). 지금 잰 값 25분(1500000). 기대값 60000",
+      "rollback": "orch-consult.js:204 를 종전 식으로 되돌림"
+    },
+    "related": [
+      "20261204085704_INC",
+      "20261204044617_SELF"
+    ],
+    "summary": "새 개선안 없음. 25분 대기 원인은 20261204075515_INC 와 같아 dupOf 로 적음. 이 안만 반영하면 BATCH JOB 진행 중에는 미룸이 생기고 U32 가 다시 걸림. 20261204085704_INC(감지기가 미룸을 사유 있는 대기로 처리)를 함께 반영해야 U32 가 멈춤. 관련 안 4건이 pending 이라 같은 감지기 사건이 되풀이됨.",
+    "followups": []
+  },
+  "proposal": "20261204075515_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261204075515_INC",
+    "at": "2026-12-04T12:20:19+09:00"
+  },
+  "progressAt": "2026-12-04T12:20:19+09:00"
 }

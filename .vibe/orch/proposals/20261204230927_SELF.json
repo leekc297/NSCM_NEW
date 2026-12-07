@@ -1,0 +1,181 @@
+{
+  "id": "20261204230927_SELF",
+  "at": "2026-12-04T23:09:27+09:00",
+  "ms": 1796393367406,
+  "source": "self",
+  "status": "applied",
+  "sig": "samwon_ .json 건수 대조",
+  "title": "samwon_*.json 건수 대조",
+  "evidence": "요청 'samwon_func_spec.json 과 건수 대조' · samwon_tool_review.md:145 화면 941, DW 2,352, 함수 349, SQL 4,213",
+  "targets": [
+    "Doc/vm_multi_project/p7/count_compare.md (신규)"
+  ],
+  "before_after": "없음 → 항목별 새 파서 값, 기존 JSON 값, 차이와 원인(한글 SP 이름 3종 → 20종 등)",
+  "verify": "화면 941, DW 2,352, 함수 349 일치. SQL 차이는 원인 줄 인용 : 반영 전 미측정",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T12:01:41+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T12:03:48+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 233/236개 파일 통과(PASS 5838, FAIL 10)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261205_self1201"
+    },
+    {
+      "at": "2026-12-05T12:03:51+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 12:08:26",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T12:11:49+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_packs.js, t_project_create.js, t_wizard_model.js 74.5초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-05T12:11:51+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.1s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 1.8s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0  · 구문 검사 88개 파일 통과, 시험 233/236개 파일 통과(PASS 5838, FAIL 10), 정의 정합 통과, 시험 다시 실행 3개 파일 74.5초(다시 실패 3) · 대상 파일 1개 복원 · 대상 밖 변경 Doc/_doc_style/count_compare.md.style.csv 는 AI 가 고치지 않아 그대로 남음",
+      "log": ".vibe\\logs\\2026-12-05T12-03-52_20261204230927SELF_claude_orch.log",
+      "sec": 271,
+      "costUsd": 1.9798804000000003,
+      "files": [
+        "Doc/_doc_style/count_compare.md.style.csv",
+        "Doc/vm_multi_project/p7/count_compare.md"
+      ]
+    },
+    {
+      "at": "2026-12-05T12:13:23+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 환경 문제로 판단해 다시 시도. 원인 반영 대상은 Doc/vm_multi_project/p7/count_compare.md 1개(문서)임. 반영 전 게이트(12:03:48)와 반영 뒤 게이트(12:10:34) 모두 VM 파일 지문 6079574b27, 시험 실패 3건(t_packs.js, t_project_create.js, t_wizard_model.js) 같음(.vibe/orch/selfcheck/history.jsonl). t_packs.js 실패(팩 이름 다름)는 2026-12-04 23:04 result.json 에도 있던 반영 전 실패임. 새로 어긋남 판정 원인: orch-improve.js:482-483 gateNewBad 가 키(S2|t_packs.js)와 함께 300자로 자른 문구(orch-selfcheck.js:743 slice(0,300))를 비교함. t_packs.js:67 실패 줄에 팩별 실행 시간(0.1s, 1.8s)이 들어가 시간 자릿수에 따라 300자 끝 위치가 바뀜. 반영 뒤 문구는 300자에서 'express-mssql(tobeBe) selftest 종료 코드 0 ' 바로 뒤가 잘림. 같은 판정에서 t_project_create.js, t_wizard_model."
+    },
+    {
+      "at": "2026-12-05T12:16:58+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T12:19:14+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 233/236개 파일 통과(PASS 5838, FAIL 10)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261205_self1217"
+    },
+    {
+      "at": "2026-12-05T12:19:17+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 12:23:00",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 3건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T12:25:02+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 88개 파일 통과, 시험 233/236개 파일 통과(PASS 5838, FAIL 10), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 12:25:05",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 3건 등록(BATCH JOB 마무리 뒤 일괄): 20261205122502_SELF, 20261205122503_SELF, 20261205122504_SELF"
+    },
+    {
+      "at": "2026-12-05T12:25:05+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전: count_compare.md 없음, 대조값 미측정 → 반영 뒤: 2026-12-05 12:21:07 대조 실행 결과 화면 941, DW 2,352, 함수 349 일치. SQL 4,213 vs 4,198 차이 15건 원인 줄 인용. 12:22 doc_style.py 출력 'count_compare.md | 문장 43 | 위반 0 |' · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-05T12-19-18_20261204230927SELF_claude_orch.log",
+      "sec": 220,
+      "costUsd": 2.0673529999999998,
+      "files": [
+        "Doc/vm_multi_project/p7/count_compare.md"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796440616116,
+  "autoFp": "6079574b27",
+  "applyStartMs": 1796440757014,
+  "aiEndMs": 1796440977667,
+  "verifyJudge": {
+    "at": "2026-12-05T12:23:00+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u %TEMP%/cc_samwon/count_compare.py (2026-12-05 12:20:44~12:21:07, 3,864파일 6.8초, 오류 0): 화면 func_spec 941/screen_list 941 vs srw 941 이름 차이 0, DW dw_table_map 2,352 vs srd 2,352 이름 차이 0, SQL종류 분포 SQL 1,600/없음 723/SP 25/PBSELECT 4 일치, 함수 function_list 349 vs srf 349 이름 차이 0"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "SQL 4,213 vs 4,198 차이 15 = 커서 선언 15곳(window 12, function 3). 원인 줄 인용: SAMWON lib/pbscript.js 126행(CURSOR 를 SELECT 로 push), 팩 parser/sql.js 161행(CURSOR 분류). sql_inventory 의 DECLARE 로 시작하는 SELECT 15행과 새 파서 CURSOR 15행 오브젝트 일치. SP 이름 차이 원인 lib/sql.js 69행 \\w 인용, 한글 이름 20종 24곳 → 잘린 이름 4종 24곳"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p7/count_compare.md"
+    ],
+    "verify_result": "반영 전: count_compare.md 없음, 대조값 미측정 → 반영 뒤: 2026-12-05 12:21:07 대조 실행 결과 화면 941, DW 2,352, 함수 349 일치. SQL 4,213 vs 4,198 차이 15건 원인 줄 인용. 12:22 doc_style.py 출력 'count_compare.md | 문장 43 | 위반 0 |'",
+    "note": "대조 스크립트는 저장소 밖 %TEMP%/cc_samwon 에 둠. SAMWON 저장소 파일은 읽기만 함. samwon_tool_review.md 4절의 잘린 이름 3종은 실측 4종(SP_PR_CREATE_PLAN_AGV 누락). 그 문서는 이번 targets 밖이라 고치지 않음",
+    "followups": [
+      {
+        "title": "samwon_tool_review.md 4절 잘린 SP 이름 종 수 3종 → 4종 정정",
+        "evidence": "Doc/vm_multi_project/p7/count_compare.md 3절, samwon_sql_inventory.json SP 열 'SP_PR_CREATE_PLAN_AGV' 1곳(dw_pr_input_530_t1, 원본 SP_PR_CREATE_PLAN_AGV이동계획_NEW_210928)",
+        "targets": [
+          "Doc/vm_multi_project/p0/samwon_tool_review.md"
+        ],
+        "before_after": "81행 '끝이 _ 로 잘린 SP 이름 3종 ... 20종이 3종으로 합쳐짐' → '잘린 SP 이름 4종(SP_PR_CREATE_PLAN_AGV 추가) ... 20종이 4종으로 합쳐짐'",
+        "verify": "python %TEMP%/cc_samwon/count_compare.py 결과 sp_json 의 한글 없이 잘린 이름 4종. 지금 문서 값 3종, 이 안 반영 뒤 기대값 4종",
+        "rollback": "81행 원래 문장으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 88개 파일 통과, 시험 233/236개 파일 통과(PASS 5838, FAIL 10), 정의 정합 통과"
+  },
+  "repair": {
+    "at": "2026-12-05T12:13:23+09:00",
+    "decision": "retry",
+    "cause": "반영 대상은 Doc/vm_multi_project/p7/count_compare.md 1개(문서)임. 반영 전 게이트(12:03:48)와 반영 뒤 게이트(12:10:34) 모두 VM 파일 지문 6079574b27, 시험 실패 3건(t_packs.js, t_project_create.js, t_wizard_model.js) 같음(.vibe/orch/selfcheck/history.jsonl). t_packs.js 실패(팩 이름 다름)는 2026-12-04 23:04 result.json 에도 있던 반영 전 실패임. 새로 어긋남 판정 원인: orch-improve.js:482-483 gateNewBad 가 키(S2|t_packs.js)와 함께 300자로 자른 문구(orch-selfcheck.js:743 slice(0,300))를 비교함. t_packs.js:67 실패 줄에 팩별 실행 시간(0.1s, 1.8s)이 들어가 시간 자릿수에 따라 300자 끝 위치가 바뀜. 반영 뒤 문구는 300자에서 'express-mssql(tobeBe) selftest 종료 코드 0 ' 바로 뒤가 잘림. 같은 판정에서 t_project_create.js, t_wizard_model.",
+    "reason": "개선안 내용과 검증(화면 941, DW 2352, 함수 349, SQL 4213 일치)은 맞음. 반영 전부터 있던 t_packs.js 실패의 실행 시간 값이 게이트 비교에 걸려 되돌려졌으므로 같은 안을 다시 반영함",
+    "log": ".vibe\\logs\\2026-12-05T12-11-59_claude_orch.log",
+    "costUsd": 0.8525799999999999,
+    "sec": 85
+  },
+  "retryN": 1,
+  "selfTag": "20261205_self1217",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796441102522,
+  "synced": [],
+  "snap": "prop_20261204230927_SELF"
+}

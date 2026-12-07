@@ -1,0 +1,88 @@
+{
+  "id": "20261205_152234_R12_ALL_2",
+  "at": "2026-12-05T15:22:34+09:00",
+  "ms": 1796451754873,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U37 VMO 지금 실행 중에 BATCH JOB 없음 B20261202_110738xxxxxxg1",
+  "screen": "",
+  "sig": "R12|S13|U37|card|B20261202_110738xxxxxxg1",
+  "count": 1,
+  "repeat": null,
+  "detail": "BATCH JOB B20261202_110738xxxxxxg1 VM 멀티 프로젝트 P7 SAMWON 팩 GATE 판정 단계 run · 화면 보고 2026-12-05 15:20 카드 없음",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U37|card|B20261202_110738xxxxxxg1",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-05T16:02:45+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-05T16:03:47+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: VMO 화면이 보고한 BATCH JOB 카드 id B20261202_110738xxxxxxg1 이 끝의 g1 때문에 orch-usercheck.js:1389 의 /^B\\d{8}_\\d{6}x*$/ 검사를 통과하지 못해 ui.json batch.id 가 빈 값으로 저장됨(15:57:28 보고 phase run, total 25 는 지금 BATCH JOB 과 같음). orch-usercheck.js:1112 가 빈 id 를 카드 없음으로 보고 fail 을 냄. 감지기 오판이며 카드는 화면에 있음 · 개선안 등록 20261205160346_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-05T16-02-52_claude_orch.log",
+      "sec": 49,
+      "turns": 10,
+      "costUsd": 0.690075,
+      "files": []
+    },
+    {
+      "at": "2026-12-05T16:04:24+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "VMO 화면이 보고한 BATCH JOB 카드 id B20261202_110738xxxxxxg1 이 끝의 g1 때문에 orch-usercheck.js:1389 의 /^B\\d{8}_\\d{6}x*$/ 검사를 통과하지 못해 ui.json batch.id 가 빈 값으로 저장됨(15:57:28 보고 phase run, total 25 는 지금 BATCH JOB 과 같음). orch-usercheck.js:1112 가 빈 id 를 카드 없음으로 보고 fail 을 냄. 감지기 오판이며 카드는 화면에 있음",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "ui.json batch, batch.json 읽기, 현재 식과 대기 안 식 node 대조(2026-12-05 16:03:12)",
+        "result": "ui.json batch = {id:'', phase:'run', done:0, total:25}, batch.json id B20261202_110738xxxxxxg1 phase run, 현재 식 false, 대기 안 식 /^B\\d{8}_\\w{1,60}$/ true"
+      },
+      {
+        "grade": "A",
+        "what": "open_proposals.md 대조",
+        "result": "20261204191839_INC 와 원인(orch-usercheck.js:1389 id 형식 검사)과 대상 파일 같음 → dupOf"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 수정 없음. 대기 안 반영 뒤 확인 방법: node tools/VibeManager/test/t_orch_usercheck.js ALL PASS, 창 다시 로드 뒤 3분 안 ui.json batch.id = 'B20261202_110738xxxxxxg1', 다음 자가진단에 S13|U37|card|B20261202_110738xxxxxxg1 없음",
+    "status": "proposal",
+    "next_for_user": "",
+    "dupOf": "20261204191839_INC",
+    "proposal": {
+      "title": "U37 BATCH JOB 카드 id 형식 검사가 gN 접미사 id(B20261202_110738xxxxxxg1)를 빈 값으로 저장해 카드 없음으로 오판함",
+      "dupOf": "20261204191839_INC",
+      "level": "L2",
+      "levelWhy": "감지기 형식 검사 1곳 결함. 같은 원인 사건이 3개 BATCH JOB(REGROUP_PV 3건, xxxg2 2건, xxxxxxg1 1건)에 났으나 수정 반영 뒤 재발이 아니므로 L3 조건 아님. 대기 안 20261204191839_INC 가 12-04 19:23 재취합으로 보류돼 반영 전까지 새 BATCH JOB 마다 같은 사건이 남",
+      "evidence": "orch-usercheck.js:1389 /^B\\d{8}_\\d{6}x*$/, orch-usercheck.js:1112 rep.id !== b.id → fail. ui.json batch {id:'', phase:'run', done:0, total:25} 15:57:28. node 대조 16:03:12 현재 식 false, 새 식 true",
+      "targets": [
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ],
+      "before_after": "20261204191839_INC 와 같음: noteUi batch id 검사 /^B\\d{8}_\\d{6}x*$/ → /^B\\d{8}_\\w{1,60}$/, 시험 표본에 'B20261202_110738xxxxxxg1' 추가",
+      "verify": "node tools/VibeManager/test/t_orch_usercheck.js ALL PASS. 지금 잰 값 ui.json batch.id = ''(15:57:28). 기대값: 반영 후 창 다시 로드 3분 안 batch.id = 'B20261202_110738xxxxxxg1', S13|U37|card 항목 0건",
+      "rollback": "orch-usercheck.js:1389 식을 /^B\\d{8}_\\d{6}x*$/ 로 되돌리고 더한 시험 줄 삭제"
+    },
+    "followups": []
+  },
+  "proposal": "20261205160346_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261205160346_INC",
+    "at": "2026-12-05T16:03:47+09:00"
+  },
+  "progressAt": "2026-12-05T16:03:47+09:00"
+}

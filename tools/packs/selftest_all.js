@@ -11,6 +11,8 @@
 //     C contract_v1.json 축별 필수 계약: axes[축].required 계약마다 provides 에 계약 이름(또는 '계약.' 으로 시작하는 항목)이 있거나
 //       pack.json contracts 에 그 계약을 적었으면 통과. contracts 에 적고 함수가 null 이면 미검증 계약(missing_rule)으로 적고 FAIL 로 보지 않음
 //       name 이 contract_v1.json axes[축].nscm 과 다르면 FAIL. members 에 적은 파일(file 또는 path)이 없으면 FAIL
+//       axes 에 없는 축의 계약(spec 축 specLedger, 2026-12-05 20261205161939_SELF)도 축으로 받음. 팩 이름 비교 없음.
+//       프로젝트 종류(--kind, vibe/project.json kind, 기본 conversion)가 계약 skipWhenKind 에 있으면 대상 아님, 아니면 그 축 팩이 없을 때 없는 팩으로 셈
 //     S 팩 selftest 실행(.js = node, .py = python -u), 팩마다 시간 제한 180초. 종료 코드 0 이면 PASS
 //   DB 접속, 화면 실행 없음(각 팩 selftest 범위 = 결정 목록 L5)
 const fs = require('fs');
@@ -24,6 +26,28 @@ const REQ_KEYS = ['name', 'axis', 'provides', 'skills', 'requires', 'members', '
 const HARD_KEYS = ['name', 'axis', 'provides', 'selftest'];
 
 const readJson = f => JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, ''));
+const axesOf = c => (Array.isArray(c.axis) ? c.axis : [c.axis]);
+
+// axes 에 없는 축의 계약(spec 축 specLedger 등, 개선안 20261205161939_SELF). 축 = {key, nscm:null, required, skipWhenKind, contractOnly}
+function contractAxes(cv) {
+  const known = new Set(((cv && cv.axes) || []).map(a => a.key));
+  const m = new Map();
+  for (const c of (cv && cv.contracts) || []) for (const k of axesOf(c)) {
+    if (!k || known.has(k)) continue;
+    if (!m.has(k)) m.set(k, { key: k, label: c.label, nscm: null, required: [], optional: [], skipWhenKind: [], contractOnly: true });
+    const a = m.get(k);
+    (c.optional ? a.optional : a.required).push(c.name);
+    for (const s of c.skipWhenKind || []) if (!a.skipWhenKind.includes(s)) a.skipWhenKind.push(s);
+  }
+  return [...m.values()];
+}
+
+// 프로젝트 종류: --kind 값 > vibe/project.json kind > conversion(NSCM 기본, vibe-ctx.js 와 같음)
+function projectKind(argv) {
+  const i = argv.indexOf('--kind'); if (i >= 0 && argv[i + 1]) return argv[i + 1];
+  try { const pj = readJson(path.join(ROOT, 'vibe', 'project.json')); if (pj && pj.kind) return pj.kind; } catch (_) { /* 파일 없음 = 기본값 */ }
+  return 'conversion';
+}
 
 // 팩 폴더 목록: tools/packs/<축 폴더>/<팩 이름>/pack.json
 function listPacks(base = PACKS) {
@@ -70,9 +94,9 @@ function checkPack(pack, dir, cv, opt = {}) {
     if (missingMembers.length) errors.push(`members 파일 없음 ${missingMembers.length}건(${missingMembers.slice(0, 3).join(', ')})`);
   }
   if (n.selftest !== undefined && !fs.existsSync(path.join(dir, n.selftest))) errors.push(`selftest 파일 없음 ${n.selftest}`);
-  const axis = cv && Array.isArray(cv.axes) ? cv.axes.find(x => x.key === n.axis) : null;
+  const axis = cv && Array.isArray(cv.axes) ? (cv.axes.find(x => x.key === n.axis) || contractAxes(cv).find(x => x.key === n.axis) || null) : null;
   if (n.axis !== undefined && !axis) errors.push(`contract_v1.json 에 없는 축 ${n.axis}`);
-  if (axis && n.name !== undefined && axis.nscm !== n.name) errors.push(`축 ${axis.key} 팩 이름 ${axis.nscm} 과 다름(${n.name})`);
+  if (axis && axis.nscm && n.name !== undefined && axis.nscm !== n.name) errors.push(`축 ${axis.key} 팩 이름 ${axis.nscm} 과 다름(${n.name})`);
   const covered = [];
   if (axis) {
     const prov = Array.isArray(n.provides) ? n.provides : [];
@@ -127,12 +151,21 @@ function main(argv) {
   }
   const axesWant = cv.axes.map(a => a.nscm);
   const missingPacks = only ? [] : axesWant.filter(nm => !res.some(r => r.name === nm));
-  const out = { at: new Date().toISOString(), packs: res.length, pass: res.filter(r => r.ok).length, fail: res.filter(r => !r.ok).length, missingPacks, keyGaps: res.filter(r => r.keyGaps && r.keyGaps.length).map(r => `${r.name}: ${r.keyGaps.join(', ')}`), unverified: res.filter(r => r.unverified && r.unverified.length).map(r => `${r.name}: ${r.unverified.join(' / ')}`), run: !noRun, strict, sec: Math.round((Date.now() - t00) / 100) / 10 };
+  // axes 밖 계약 축: 프로젝트 종류가 skipWhenKind 에 있으면 대상 아님, 아니면 그 축 팩이 1개 이상 있어야 함
+  const kind = projectKind(argv);
+  const contractOnly = contractAxes(cv).map(a => {
+    const skipped = a.skipWhenKind.includes(kind);
+    const packs = res.filter(r => r.axis === a.key).map(r => r.name);
+    return { axis: a.key, contracts: a.required.concat(a.optional), skipWhenKind: a.skipWhenKind, skipped, packs };
+  });
+  if (!only) for (const a of contractOnly) if (!a.skipped && !a.packs.length) missingPacks.push(`${a.axis}(${a.contracts.join(',')})`);
+  const out = { at: new Date().toISOString(), kind, contractOnly, packs: res.length, pass: res.filter(r => r.ok).length, fail: res.filter(r => !r.ok).length, missingPacks, keyGaps: res.filter(r => r.keyGaps && r.keyGaps.length).map(r => `${r.name}: ${r.keyGaps.join(', ')}`), unverified: res.filter(r => r.unverified && r.unverified.length).map(r => `${r.name}: ${r.unverified.join(' / ')}`), run: !noRun, strict, sec: Math.round((Date.now() - t00) / 100) / 10 };
   out.ok = out.fail === 0 && !missingPacks.length && res.length > 0;
-  console.log(`${out.ok ? 'ALL PASS' : 'SOME FAIL'} 팩 ${out.pass}/${out.packs}${missingPacks.length ? ` · 없는 팩 ${missingPacks.join(',')}` : ''} · 키 빈칸 ${out.keyGaps.length}팩 · 미검증 계약 ${out.unverified.length}팩 · ${out.sec}s`);
+  const coText = contractOnly.map(a => `${a.axis} ${a.skipped ? `대상 아님(${kind})` : `팩 ${a.packs.length}개`}`).join(', ');
+  console.log(`${out.ok ? 'ALL PASS' : 'SOME FAIL'} 팩 ${out.pass}/${out.packs}${missingPacks.length ? ` · 없는 팩 ${missingPacks.join(',')}` : ''} · 키 빈칸 ${out.keyGaps.length}팩 · 미검증 계약 ${out.unverified.length}팩${coText ? ` · 계약 축 ${coText}` : ''} · ${out.sec}s`);
   console.log('RESULT ' + JSON.stringify(out));
   return out.ok ? 0 : 1;
 }
 
-module.exports = { listPacks, normalize, checkPack, runSelftest, REQ_KEYS, HARD_KEYS };
+module.exports = { listPacks, normalize, checkPack, runSelftest, contractAxes, projectKind, REQ_KEYS, HARD_KEYS };
 if (require.main === module) process.exit(main(process.argv.slice(2)));

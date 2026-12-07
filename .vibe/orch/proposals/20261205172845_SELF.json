@@ -1,0 +1,29 @@
+{
+  "id": "20261205172845_SELF",
+  "at": "2026-12-05T17:28:45+09:00",
+  "ms": 1796459325253,
+  "source": "self",
+  "status": "pending",
+  "sig": "markdown html 주석 줄을 미해결 문장으로 읽음",
+  "title": "Markdown HTML 주석 줄을 미해결 문장으로 읽음",
+  "evidence": "spec_md.read_md 가 '<!-- 시험 표본 | ... -->' 줄을 md 3개에서 1건씩, 모두 3건의 미해결 문장으로 냄(spec_crosscheck.json unmapped.raw_diff)",
+  "targets": [
+    "tools/packs/spec/doc-spec/gen/spec_md.py"
+  ],
+  "before_after": "HTML 주석 줄 → 미해결 문장 / 주석은 건너뜀",
+  "verify": "spec_crosscheck.json unmapped.md: 지금 146 → 반영 뒤 143 기대",
+  "rollback": "spec_md.py 변경 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205161945_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

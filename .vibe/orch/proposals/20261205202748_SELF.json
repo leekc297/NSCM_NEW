@@ -1,0 +1,45 @@
+{
+  "id": "20261205202748_SELF",
+  "at": "2026-12-05T20:27:48+09:00",
+  "ms": 1796470068593,
+  "source": "self",
+  "status": "pending",
+  "sig": "userrule|rn|tools/vibemanager/webview kit.js|ctrl휠글자확대축소가vmuvmaconsolechatworkbenchjs",
+  "title": "사용자 지시 R408 같은 문제: tools/VibeManager/webview-kit.js:90 Ctrl+휠 글자 확대·축소가 VMU, VMA Console(#chat, workbench.js:3450)에만 있음. 아래 곳에는 wheel 처리기가 없음. wo",
+  "evidence": "규칙 R408 \"VM 웹뷰에서 글을 보이는 영역(CONSOLE, 로그, 결과 표)은 Ctrl+휠로 글자 확대, 축소함\" (원래 지시 2026-12-03 20:58 \"VMU, VMA 의 console 창에서 Ctrl+스크롤 시 확대/축소 되도록 해주세요.\") · tools/VibeManager/webview-kit.js:90 const PARTS = {",
+  "targets": [
+    "tools/VibeManager/webview-kit.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_webview_kit.js"
+  ],
+  "before_after": "workbench.js:3444~3450 의 CZ, czSet, wheel 처리기를 webview-kit.js 의 kitZoom(selector, stateKey) 로 옮겨 PARTS 에 'zoom' 으로 넣음. workbench(로그 칸, 파일 탭), orchestra(.log), history(#r)에서 같은 함수를 부르고 배율은 setState 로 칸마다 유지함. 0.6~2배, 10% 단위는 그대로 둠",
+  "verify": "node --check tools/VibeManager/webview-kit.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/webview-kit.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "VM 웹뷰에서 글을 보이는 영역(CONSOLE, 로그, 결과 표)은 Ctrl+휠로 글자 확대, 축소함 규칙을 tools/VibeManager/webview-kit.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R408|tools/VibeManager/webview-kit.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_webview_kit.js"
+  ],
+  "park": {
+    "group": "보완",
+    "at": "2026-12-05 20:28:03",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801654083593,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

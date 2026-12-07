@@ -155,9 +155,37 @@ function srcText(cat) {
 //   pick.json = POPUP 이 그대로 쓰는 자료(at, src, tree). prompt_catalog.py 가 취합 끝에 이 파일을 만듦(node task-pick.js --build)
 //   웹뷰가 이 파일을 직접 읽음(확장 프로세스가 다른 일로 멈춰도 열림). 당일 글은 확장 쪽 refresh 가 백그라운드로 다시 취합
 function pickPath(root) { return path.join(root, '.vibe', 'prompt_catalog', 'pick.json'); }
+// 2026-12-04 사용자 지시 '작업 고르기 첫 메뉴 = Routine work / 구분선 / History / Timeline. Routine work 에 자주 하는 업무 등록(BATCH JOB 속도개선, UI 속도개선)'
+//   routine = routine_work.json(대분류 → 중분류 → 상세). 상세 모양은 pickData 상세와 같음(VMU 는 ui 인 것만 보임). 파일이 없거나 깨지면 빈 목록
+const ROUTINE_FILE = path.join(__dirname, 'routine_work.json');
+// arg = 파일 또는 프로젝트 루트 폴더. 루트면 저장소 tools/VibeManager/routine_work.json 을 먼저 읽음(설치 폴더에 복사하지 않아도 저장소에서 고친 정형업무가 보임), 없으면 이 파일 옆
+function routineFile(arg) {
+  if (!arg) return ROUTINE_FILE;
+  try { if (fs.statSync(arg).isDirectory()) { const f = path.join(arg, 'tools', 'VibeManager', 'routine_work.json'); return fs.existsSync(f) ? f : ROUTINE_FILE; } } catch { }
+  return arg;
+}
+function routine(file) {
+  let j; try { j = JSON.parse(fs.readFileSync(routineFile(file), 'utf8').replace(/^﻿/, '')); } catch { return []; }
+  return ((j && j.tree) || []).map(t => {
+    const subs = (t.subs || []).map(s => {
+      const items = (s.items || []).filter(x => x && x.text).map(x => Object.assign({ label: String(x.label || oneLine(x.text, 90)), desc: String(x.desc || '정형업무'), full: oneLine(x.text, 600), text: String(x.text).trim(), ui: !!x.ui, scr: [], at: '' },
+        Array.isArray(x.fields) && x.fields.length ? { fields: x.fields.filter(f => f && f.key && f.type) } : {})); // fields = 누르면 입력 POPUP(웹뷰 tfOpen)
+      return { cat2: String(s.cat2 || ''), n: items.length, items };
+    }).filter(s => s.n);
+    return { cat1: String(t.cat1 || ''), n: subs.reduce((a, s) => a + s.n, 0), subs };
+  }).filter(t => t.n);
+}
+// 2026-12-04 사용자 지시 '값 입력, 선택은 VS Code 상단 입력 상자 대신 POPUP': 입력 POPUP 선택 목록(batch, screens, parts) = scripts/routine_options.py 가 만든 파일
+//   fillText = 입력 값으로 글 만들기(웹뷰 tfText 와 같은 규칙: {key} 자리에 값, 값이 빈 칸이 있는 줄은 뺌, 여러 값은 쉼표로)
+function optsPath(root) { return path.join(root, '.vibe', 'prompt_catalog', 'routine_options.json'); }
+function readOpts(root) { try { const j = JSON.parse(fs.readFileSync(optsPath(root), 'utf8')); return j && Array.isArray(j.batch) ? j : null; } catch { return null; } }
+function fillText(text, vals) {
+  const v = k => { const x = vals && vals[k]; return Array.isArray(x) ? x.filter(Boolean).join(', ') : String(x == null ? '' : x).trim(); };
+  return String(text || '').split('\n').filter(l => !/\{([^{}\s]+)\}/.test(l) || l.match(/\{([^{}\s]+)\}/g).every(m => v(m.slice(1, -1)))).map(l => l.replace(/\{([^{}\s]+)\}/g, (m, k) => v(k))).join('\n');
+}
 function pickJson(cat) {
   const at = cat && cat.at ? String(cat.at).slice(0, 16).replace('T', ' ') : '';
-  return { type: 'pickData', at, err: cat ? '' : '목록이 없습니다. 다시 취합을 누르세요', src: srcText(cat), tree: pickData(cat) };
+  return { type: 'pickData', at, err: cat ? '' : '목록이 없습니다. 다시 취합을 누르세요', src: srcText(cat), tree: pickData(cat), routine: routine() };
 }
 function build(root) {
   const cat = load(root); if (!cat) return null;
@@ -167,7 +195,7 @@ function build(root) {
 }
 function readPick(root) { try { const j = JSON.parse(fs.readFileSync(pickPath(root), 'utf8')); return j && Array.isArray(j.tree) ? j : null; } catch { return null; } }
 
-module.exports = { kst, isUi, UI_CAT1, VM_CAT1, pickPath, pickJson, build, readPick, srcText, pickData, REBUILD, SIMPLE_CAT1, MIN_DAYS, SIM, MIN_LEN, catalogPath, load, level1, level2, level3, prefillText, pickTree, groupsOf, isSimple, normText, _t: { day, secText, oneLine } };
+module.exports = { optsPath, readOpts, fillText, routine, ROUTINE_FILE, kst,isUi, UI_CAT1, VM_CAT1, pickPath, pickJson, build, readPick, srcText, pickData, REBUILD, SIMPLE_CAT1, MIN_DAYS, SIM, MIN_LEN, catalogPath, load, level1, level2, level3, prefillText, pickTree, groupsOf, isSimple, normText, _t: { day, secText, oneLine } };
 
 if (require.main === module && process.argv[2] === '--build') { // python prompt_catalog.py 가 취합 끝에 부름
   const t0 = Date.now(); const j = build(process.argv[3] || process.cwd());

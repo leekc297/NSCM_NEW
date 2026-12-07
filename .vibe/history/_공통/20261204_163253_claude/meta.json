@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-04T16:32:53+09:00",
+  "end": "2026-12-04T17:27:23+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "남은 항목 진행해 주세요. 1) 작업 매뉴얼 1~4단계(사내 측정, 개선, 사내 적용, 클라우드 패키지) 진행 여부는 결정해 주셔야 합니다. 진행하면 사내에서 81 MA 계획 회차를 재현해 4727줄 개선 전후 소요를 잽니다. 2) 클라우드 IDX01_SCM_WORK_CALENDAR_M 열 순서와 12-03 18시 구간 통계는 미확인입니다.",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-04T16-32-53_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

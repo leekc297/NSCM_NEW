@@ -1,0 +1,42 @@
+{
+  "id": "20261205011248_SELF",
+  "at": "2026-12-05T01:12:48+09:00",
+  "ms": 1796400768050,
+  "source": "self",
+  "status": "pending",
+  "sig": "묶음 게이트 sn 실패 n건 t_packs.js t_project_create.js 원인 확인",
+  "title": "묶음 게이트 S2 실패 2건(t_packs.js, t_project_create.js) 원인 확인",
+  "evidence": ".vibe/orch/proposals/20261205000542_SELF.json gate.newBad: 't_packs.js 실패 PASS 20 FAIL 6 (팩 powerbuilder 오류 축 asisLang 팩 이름 csharp-winforms 과 다름 등)', 't_project_create.js 실패 FAIL C7 react19-vite-tailwind = 팩 없음'",
+  "targets": [
+    "tools/VibeManager/test/t_packs.js",
+    "tools/VibeManager/test/t_project_create.js",
+    "tools/packs/*/pack.json"
+  ],
+  "before_after": "같은 묶음의 팩 안(express-mssql, react19-vite-tailwind, tobe-db mssql)이 다 반영된 뒤에도 실패가 남는지 확인 → 남으면 시험 기대값이나 팩 등록을 고침. crosscheck_pb.py 는 이 시험과 관계없음",
+  "verify": "node tools/VibeManager/test/run_all.js tools/VibeManager : 지금 미측정(전체 시험 실행 금지 지시). 지난 측정 00:54 232/235 파일 통과, FAIL 10",
+  "rollback": "시험 파일, pack.json 수정 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205000542_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

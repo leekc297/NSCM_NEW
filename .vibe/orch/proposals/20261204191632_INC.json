@@ -1,0 +1,32 @@
+{
+  "id": "20261204191632_INC",
+  "at": "2026-12-04T19:16:32+09:00",
+  "ms": 1796379392736,
+  "source": "incident",
+  "status": "pending",
+  "sig": "창 로드 뒤 컨설팅 미기동 사건 un 되풀이 n분 고정 대기와 batch job 대기 미반영 대기 개선안과 같음",
+  "title": "창 로드 뒤 컨설팅 미기동 사건(U32) 되풀이 = 25분 고정 대기와 BATCH JOB 대기 미반영(대기 개선안과 같음)",
+  "evidence": "orch-consult.js:204 firstDelayMs lastMs 있으면 25*60000 · orch-usercheck.js:975 dueAtLoad 면 A + grace(10분) 부터 fail · 사건 20261204_184040_R12_ALL(창 로드 18:28:44, 12분째) · events.jsonl 18:53:46 consult.hold why BATCH JOB B20261203_REGROUP_PV · U32 사건 16건",
+  "targets": [
+    "tools/VibeManager/orch-consult.js",
+    "tools/VibeManager/orch-usercheck.js"
+  ],
+  "before_after": "전: 주기 넘긴 창 로드에도 25분 대기, BATCH JOB 대기 중에도 미기동 fail. 후: 주기 넘었으면 60초 뒤 첫 실행(20261204075515_INC), consult.hold 기록이 있으면 사유 있는 대기로 표시(20261204085704_INC)",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js 와 orch-consult firstDelayMs 시험. 반영 전 미측정. 기대값: 주기 넘긴 창 로드 뒤 60초 안 consult.start 또는 consult.hold 기록, hold 뒤 U32 fail 0건",
+  "rollback": "두 파일을 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "고친 뒤 재발이 아님. 원인 같은 개선안 2건이 pending 이라 반영 전 같은 사건이 되풀이됨(U32 사건 16건)",
+  "incident": "20261204_184040_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-04 19:23:53",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801563833209,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

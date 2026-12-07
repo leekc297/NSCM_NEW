@@ -1,0 +1,40 @@
+{
+  "id": "20261204233309_SELF",
+  "at": "2026-12-04T23:33:09+09:00",
+  "ms": 1796394789080,
+  "source": "self",
+  "status": "pending",
+  "sig": "구현 a 와 구현 b 결과 대조기",
+  "title": "구현 A 와 구현 B 결과 대조기",
+  "evidence": "tools/packs/contract_v1.json 44행 crosscheck '두 구현 결과를 비교함', samwon_tool_review.md 72행 두 구현 교차검증 없음",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py (신규)"
+  ],
+  "before_after": "없음 → 같은 화면을 구현 A(parser/*.js) 와 pb_parse.py 로 해석해 kind 별 행 수와 키 열을 비교한 crosscheck_report.csv(file, metric, python, roslyn 자리에 js) 출력",
+  "verify": "python -u crosscheck_pb.py --selftest : 반영 전 미측정(파일 없음) → 반영 뒤 ALL PASS",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230923_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

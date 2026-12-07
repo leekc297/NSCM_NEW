@@ -1,0 +1,129 @@
+{
+  "id": "20261205_134058_R12_ALL_2",
+  "at": "2026-12-05T13:40:58+09:00",
+  "ms": 1796445658925,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U3 자동 반영 대상인데 반영 안 된 개선안 395건",
+  "screen": "",
+  "sig": "R12|S13|U3|stuckProp",
+  "count": 1,
+  "repeat": null,
+  "detail": "9분(최근 간격 x 2) 안에 반영 시도 기록 없음 · 최근 시도 2026-12-05 13:27 · 멈춘 구간 3분 뺌 · 최근 간격 중앙값 5분(간격 229개 실측) · 줄 맨 앞 20261204230944_SELF 9분째 · BATCH JOB 단계 run 877분째, BATCH JOB 목록 밖 394건 · 1. 20261204230944_SELF GATE_PASS 판정 (871분 · 앞 차례 대기: 20261204230943_SELF(다시 세운 20261205132805_SELF)) / 2. 20261203120203_SELF 20261201072653_INC 재발 서명에서 규칙 R4 와 wait.start 조건을  (2979분 · 보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)) / 3. 20261201022120_SELF 자가진단 미확인 추적(S6)이 반영 뒤 값이 있는 확인 줄을 '반영 전 미측정' 때문에 남 (6439분 · 보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)) / 4. 20261201022120_SELF_2 자가진단 S15 가 AI 진단을 하지 않는 L2 묶음에도 '다음 점검 때 진단' 이라고 적 (6439분 · 보완 프로젝트로 재취합",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U3|stuckProp",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-05T14:22:16+09:00",
+      "by": "VMO",
+      "what": "같은 서명으로 5회 조치한 뒤 다시 발생. 자동 조치 중단. 권장안: 같은 문제가 되풀이되는 공통 원인을 구조 단계(L3)로 올려 찾고 개선안으로 올림. 앞 조치와 같은 방법은 다시 하지 않음"
+    },
+    {
+      "at": "2026-12-05T14:22:22+09:00",
+      "by": "VMO",
+      "what": "사람 확인 → 자동 승인(권장안: 같은 문제가 되풀이되는 공통 원인을 구조 단계(L3)로 올려 찾고 개선안으로 올림. 앞 조치와 같은 방법은 다시 하지 않음). 2026-12-04 사용자 지시: 사람 확인도 금지 대상이 아니면 권장안으로 자동 승인"
+    },
+    {
+      "at": "2026-12-05T14:26:07+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-05T14:30:04+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: U3 stuckProp 재발을 막는 L3 개선안 20261204192319_INC(줄 판정이 앞 차례 대기, 창 다시 로드 대기를 보지 않는 결함, orch-selfcheck.js:1220-1231 applyQueue)가 orch-batch.js:451 에서 'BATCH JOB B20261202_110738xxxxxx 마무리 뒤 일괄 진행'으로 미뤄져 1,146분째 반영되지 않음. 미루기 예외 orch-batch.js:34 urgent 는 selfKey S1/S2/S4 와 approvedWait 만 봄. 그래서 열린 사건의 재발을  · 개선안 등록 20261205143003_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-05T14-26-11_claude_orch.log",
+      "sec": 230,
+      "turns": 25,
+      "costUsd": 1.4236875999999998,
+      "files": []
+    },
+    {
+      "at": "2026-12-05T14:42:36+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261205143003_INC",
+    "at": "2026-12-05T14:30:04+09:00"
+  },
+  "progressAt": "2026-12-05T14:30:04+09:00",
+  "rec": "같은 문제가 되풀이되는 공통 원인을 구조 단계(L3)로 올려 찾고 개선안으로 올림. 앞 조치와 같은 방법은 다시 하지 않음",
+  "autoRec": "2026-12-05T14:22:22+09:00",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "U3 stuckProp 재발을 막는 L3 개선안 20261204192319_INC(줄 판정이 앞 차례 대기, 창 다시 로드 대기를 보지 않는 결함, orch-selfcheck.js:1220-1231 applyQueue)가 orch-batch.js:451 에서 'BATCH JOB B20261202_110738xxxxxx 마무리 뒤 일괄 진행'으로 미뤄져 1,146분째 반영되지 않음. 미루기 예외 orch-batch.js:34 urgent 는 selfKey S1/S2/S4 와 approvedWait 만 봄. 그래서 열린 사건의 재발을 막는 안도 일반 추가 항목과 같이 미뤄지고, 실행 단계 877분 동안 같은 서명이 12-05 11:25, 13:40 에 다시 남.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "같은 서명 사건 23건 대조(.vibe/orch/incidents, sig R12|S13|U3|stuckProp)",
+        "result": "11-20~12-05 23건. 12-03 15:27 이후 6건이 줄 맨 앞 '앞 차례 대기' 또는 '다시 세운 안' 패턴"
+      },
+      {
+        "grade": "A",
+        "what": "24시간 반영 기록 집계(events.jsonl selfcheck.autoapply 305건, 간격 223개)",
+        "result": "간격 중앙값 4.5분. 반영 소요 94건 중앙값 7.6분, p90 13.6분, 9분 초과 27건"
+      },
+      {
+        "grade": "A",
+        "what": "반증: 사건 4건(12-02 15:22, 12-04 09:11, 12-04 11:36, 12-05 13:40) 시각에 반영 중인 안 확인",
+        "result": "4건 모두 반영 중인 안 0건. '반영 소요가 시한보다 길어 오판' 가설 기각"
+      },
+      {
+        "grade": "A",
+        "what": "줄 맨 앞과 앞 차례 상태 확인(.vibe/orch/proposals)",
+        "result": "20261204230944_SELF pending(앞 차례 대기), 20261204230943_SELF superseded(13:25:19 시작, 13:27:21 apply-failed), 20261205132805_SELF pending waitNote '창 다시 로드 대기'"
+      },
+      {
+        "grade": "A",
+        "what": "기존 재발 방지 안 20261204192319_INC 상태 확인",
+        "result": "status pending, batchWait B20261202_110738xxxxxx, waitNote 'BATCH JOB B20261202_110738xxxxxx 마무리 뒤 일괄 진행', recurSig.rules ['R12|S13|U3|stuckProp']"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. DB MODE 이고 tools/VibeManager 는 C 등급이라 고치지 않음. 측정 명령: python C:/Users/LG/AppData/Local/Temp/u3_ev.py, u3_dur.py, u3_at.py (2026-12-05 14:26~14:29)",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "재발 서명의 사건이 다시 난 개선안은 BATCH JOB 마무리 뒤로 미루지 않고 반영 줄 맨 앞에 세움",
+      "level": "L3",
+      "levelWhy": "같은 서명 R12|S13|U3|stuckProp 사건 23건(11-20~12-05), 자동 조치 5회 뒤 재발. 재발 방지 안 20261204192319_INC 를 올린 뒤에도 2건 재발(12-05 11:25, 13:40)했고, 그 안은 미뤄진 채 1,146분째 대기",
+      "evidence": "orch-batch.js:34 urgent = selfKey S1/S2/S4 또는 approvedWait. orch-batch.js:451 urgent 가 아닌 대기 안을 deferred 로 넣고 waitNote 'BATCH JOB <id> 마무리 뒤 일괄 진행'. 20261204192319_INC recurSig.rules ['R12|S13|U3|stuckProp'], batchWait B20261202_110738xxxxxx, 등록 2026-12-04 19:23. 같은 서명 사건 20261205_112542_R12_ALL, 20261205_134058_R12_ALL_2 는 등록 뒤 발생. 사건 20261205_134058_R12_ALL_2 detail '줄 맨 앞 20261204230944_SELF ... 앞 차례 대기: 20261204230943_SELF(다시 세운 20261205132805_SELF)', 20261205132805_SELF waitNote '창 다시 로드 대기'",
+      "targets": [
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/test/t_orch_batch.js"
+      ],
+      "before_after": "전: 재발 방지 안도 BATCH JOB 실행 단계에서는 추가 항목으로 마무리 뒤로 미뤄짐. 실행 단계가 877분째라 경보와 사건이 되풀이됨. 후: urgent(p) 에 조건을 더함. p.recurSig.rules 의 서명으로 p.ms 뒤에 생긴 사건이 1건 이상이면(사건 저장소 .vibe/orch/incidents 의 sig 와 ms 비교) urgent 로 봄. urgent 안은 기존 경로(orch-batch.js:531-533)대로 반영 줄 맨 앞에 서고 deferred 에 넣지 않음. 이미 deferred 인 안은 다음 tick 에서 release 함. 사건 판정 함수는 tick 1회에 1번만 읽음",
+      "verify": "node tools/VibeManager/test/t_orch_batch.js 에 실제 사건 줄 재현 시험 추가: (1) 20261204192319_INC(recurSig R12|S13|U3|stuckProp, ms 1796379799091) + 사건 20261205_112542_R12_ALL, 20261205_134058_R12_ALL_2 → urgent true, deferred 에 없음, pick 결과 첫 항목. (2) 같은 안에 p.ms 뒤 사건 0건 → 종전대로 deferred. (3) recurSig 없는 안 → 종전과 같음. 이어서 node tools/VibeManager/test/run_all.js 와 구문 검사. 지금 잰 값: 20261204192319_INC 대기 1,146분, waitNote '마무리 뒤 일괄 진행'(2026-12-05 14:29). 기대값: 반영 뒤 첫 tick 에서 20261204192319_INC 가 반영 줄 맨 앞에 섬. 그 안이 반영되고 효력이 시작된 뒤 S13|U3|stuckProp 의 앞 차례 대기, 창 다시 로드 대기 패턴 사건 0건(관찰 24시간, 반영 전 미측정)",
+      "rollback": "tools/VibeManager/orch-batch.js, test/t_orch_batch.js 를 반영 전 사본으로 되돌리고 VS Code 창 다시 로드",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U3|stuckProp"
+        ],
+        "funcs": [
+          {
+            "file": "orch-batch.js",
+            "fn": "urgent"
+          }
+        ],
+        "events": [
+          "개선안 recurSig 서명의 사건이 p.ms 뒤 발생했는데 waitNote 'BATCH JOB * 마무리 뒤 일괄 진행'으로 남음"
+        ]
+      },
+      "impact": "fix",
+      "note": "이 안도 일반 추가 항목으로 등록되면 같은 미루기에 걸림. 등록 때 반영 차례 맨 앞 지정(approvedWait) 필요. 앞 조치 20261204192319_INC(줄 판정 진입 조건 통일)는 원인 일부만 같아 dupOf 쓰지 않음"
+    },
+    "followups": []
+  },
+  "proposal": "20261205143003_INC"
+}

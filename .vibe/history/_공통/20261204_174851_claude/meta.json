@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-04T17:48:51+09:00",
+  "end": "2026-12-04T18:16:12+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "속도 개선 확인 됩니다. \n다음은 PR_SCP_XLS_PSI_GLOBAL_SMALL 에 대한 속도 개선 진행 하도록 할게요.",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-04T17-48-51_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

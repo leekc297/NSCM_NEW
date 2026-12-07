@@ -1,0 +1,40 @@
+{
+  "id": "20261205003458_SELF",
+  "at": "2026-12-05T00:34:58+09:00",
+  "ms": 1796398498803,
+  "source": "self",
+  "status": "pending",
+  "sig": "t_project_create.js cn 없는 팩 표본을 reactn vite tailwind 에서 실제로 없는 이름으로 바꿈",
+  "title": "t_project_create.js C7 없는 팩 표본을 react19-vite-tailwind 에서 실제로 없는 이름으로 바꿈",
+  "evidence": "tools/VibeManager/test/t_project_create.js:11, 95, 98 이 react19-vite-tailwind 를 '없는 팩' 표본으로 씀. 2026-12-05 00:24:49 묶음 게이트 S2 t_project_create.js FAIL 3건 'C7 react19-vite-tailwind = 팩 없음', 'C7 초안 0개(기대 1)', 예외 ERR_INVALID_ARG_TYPE. 이 팩이 생기면 매번 실패함",
+  "targets": [
+    "tools/VibeManager/test/t_project_create.js"
+  ],
+  "before_after": "C7 표본 팩 이름 react19-vite-tailwind → 팩 폴더에 없는 이름(예 vue3-sample-none). 시험 내용은 그대로 둠",
+  "verify": "node tools/VibeManager/test/t_project_create.js : 지금 react19-vite-tailwind 팩이 있는 상태에서 FAIL 3건(00:24:49 게이트 값, 이번에 다시 재지 않음) → 반영 뒤 FAIL 0",
+  "rollback": "t_project_create.js .bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204233545_SELF",
+  "kind": "detector",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

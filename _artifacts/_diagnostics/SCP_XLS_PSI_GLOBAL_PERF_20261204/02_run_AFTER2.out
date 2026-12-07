@@ -1,0 +1,39 @@
+17:32:48 proc=PR_SCP_XLS_PSI_GLOBAL sid=505 serial=607 ds0=0 args={'cyc': 'WEEKLY', 'st': '20261116', 'pid': '1470', 'mid': '1', 'seq': '1', 'pt': 'MA', 'mst': '81::WEEKLY', 'div': '81', 'eng': '1470::MA::1'}
+17:34:12 elapsed_sec=84.6 return=1 err=None
+17:34:12 stat session logical reads = 11941970
+17:34:12 stat CPU used by this session = 8421
+17:34:12 stat physical reads = 1
+17:34:16 result rows=17389 md5=683b6a62a5f20e25774c798fc1305450
+17:34:19 rollback done
+17:34:19 ash sql=6pf9k6gtu6j5c plan=2064003023 samples=19 obj=PR_SCP_XLS_PSI_GLOBAL_S line=2418
+17:34:19 ash sql=f7npjbfzc23as plan=4073378825 samples=18 obj=PR_SCP_XLS_PSI_GLOBAL_S line=251
+17:34:19 ash sql=fd72k2k0tycc2 plan=92840034 samples=8 obj=FN_LINE_WORKINGTIME_BY_LOSS line=34
+17:34:19 ash sql=gxgya2jhakxks plan=1500130179 samples=8 obj=PR_SCP_XLS_PSI_GLOBAL line=1230
+17:34:19 ash sql=6agdrg9v5rk59 plan=4108234974 samples=7 obj=PR_SCP_XLS_PSI_GLOBAL line=524
+17:34:19 ash sql=gy6ryaf6hf9rr plan=2313056752 samples=5 obj=PR_SCP_XLS_PSI_GLOBAL_S line=874
+17:34:20 ash sql=c0hspa7pazhbp plan=3674865835 samples=4 obj=PR_SCP_XLS_PSI_GLOBAL line=253
+17:34:20 ash sql=ggty13dn8m1qx plan=2693664670 samples=2 obj=PR_SCP_XLS_PSI_GLOBAL_S line=2012
+17:34:20 ash sql=492w7sjgt9w2v plan=2343296248 samples=2 obj= line=4521
+17:34:20 ash sql=2acuwp4jnc43c plan=3233318154 samples=2 obj=PR_SCP_XLS_PSI_GLOBAL_S line=143
+17:34:20 ash sql=69n9b6wzf3nq0 plan=615569965 samples=1 obj=PR_SCP_XLS_PSI_GLOBAL_S line=3059
+17:34:20 ash sql=8w2qj2pnqu5xs plan=424859518 samples=1 obj= line=4583
+17:34:20 ash sql=1cgqanp39swat plan=4185127472 samples=1 obj= line=4494
+17:34:20 ash sql=20jz6mq889bp2 plan=669103369 samples=1 obj= line=4037
+17:34:20 ash sql=aza3kj3uh4zv4 plan=1346278558 samples=1 obj= line=2808
+17:34:20 ashline sql=f7npjbfzc23as id=13 op=SORT GROUP BY samples=18
+17:34:20 ashline sql=fd72k2k0tycc2 id=5 op=HASH JOIN OUTER samples=7
+17:34:20 ashline sql=gy6ryaf6hf9rr id=9 op=TABLE ACCESS FULL samples=5
+17:34:20 ashline sql=6pf9k6gtu6j5c id=216 op=TABLE ACCESS BY INDEX ROWID samples=3
+17:34:20 ashline sql=gxgya2jhakxks id=67 op=UNION-ALL  samples=3
+17:34:20 ashline sql=6pf9k6gtu6j5c id=173 op=SORT UNIQUE samples=3
+17:34:20 ashline sql=6pf9k6gtu6j5c id=32 op=INDEX RANGE SCAN samples=2
+17:34:20 ashline sql=6pf9k6gtu6j5c id=174 op=UNION-ALL  samples=2
+17:34:20 ashline sql=6pf9k6gtu6j5c id=199 op=TABLE ACCESS BY INDEX ROWID samples=2
+17:34:20 ashline sql=6pf9k6gtu6j5c id=211 op=TABLE ACCESS BY INDEX ROWID samples=2
+17:34:20 ashline sql=6pf9k6gtu6j5c id=215 op=INDEX RANGE SCAN samples=2
+17:34:20 ashline sql=ggty13dn8m1qx id=1 op=LOAD TABLE CONVENTIONAL  samples=2
+17:34:20 ashline sql=2acuwp4jnc43c id=1 op=LOAD TABLE CONVENTIONAL  samples=1
+17:34:20 ashline sql=6pf9k6gtu6j5c id=18 op=SORT GROUP BY samples=1
+17:34:20 ashline sql=6pf9k6gtu6j5c id=33 op=TABLE ACCESS BY INDEX ROWID samples=1
+17:34:20 vsql ('2acuwp4jnc43c', 3233318154, 6, 4.26, 202789, 2, 154257, 143)
+17:34:20 end

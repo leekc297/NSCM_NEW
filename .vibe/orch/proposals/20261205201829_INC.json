@@ -1,0 +1,27 @@
+{
+  "id": "20261205201829_INC",
+  "at": "2026-12-05T20:18:29+09:00",
+  "ms": 1796469509091,
+  "source": "incident",
+  "status": "pending",
+  "sig": "un 감지기 batch job 막힘 판정이 보류 요청 안의 gate 판정 항목을 만들 요청으로 보지 않아 pn pn 을 막힘으로 올림",
+  "title": "U41 감지기, BATCH JOB 막힘 판정이 보류 요청 안의 GATE 판정 항목을 만들 요청으로 보지 않아 P8, P13 을 막힘으로 올림",
+  "evidence": "사건 20261205_161247_R12_ALL. gate_blocked.jsonl 6, 7줄(16:11:24 orphan P8, P13). batch_requests.json BQ20261205_SAMWON_PB gate 없음, ids 에 20261205151600_SELF 있음. 151600_SELF targets Doc/vm_multi_project/p7/GATE_PASS. orch-usercheck.js:1314 made, orch-batch.js:136-139 orphanOf 둘 다 q.gate 일치만 봄",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/orch-batch.js"
+  ],
+  "before_after": "전: 선행 파일을 만들 요청을 gate 칸으로만 찾음. 보류 요청 안의 GATE 판정 항목은 보지 않음. P8, P13 이 막힘 fail 로 올라 사건과 gate_blocked orphan 줄이 생김. 후: orch-batch.js 에 producerOf 를 넓힌 공용 함수를 둠. 만들 요청 = gate 가 같은 요청, 또는 ids 의 개선안 targets 에 그 파일이 있는 요청. orphanOf 와 batchCtx.made 가 이 함수를 씀. 만들 요청 자체가 보류 선행 파일(hold/ 아래)을 기다리면 U41 은 fail 대신 '사용자 보류 연쇄'로 표시하고 사건을 만들지 않음. 보류 파일 자체 처리는 20261205201418_INC, 20261205201647_INC 와 함께 반영",
+  "verify": "test/t_orch_usercheck.js U41 절에 재현 표본 추가. ① 지금 batch_requests.json 사본(P8, P13 after p7, BQ20261205_SAMWON_PB ids 에 151600_SELF)과 151600_SELF 사본 = U41 fail 0. ② 같은 사본에서 SAMWON_PB 의 ids 를 빼면 fail 1(막힘 판정 유지). ③ 기존 U41 시험 873~884줄 통과. orch-batch orphanOf 도 ①이면 false. 반영 전 측정값: 실제 자료로 U41 fail 1(result.json, 16:12:47). 이 안의 변경만으로 기대값은 0",
+  "rollback": "orch-usercheck.js, orch-batch.js 를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "U41 오판 2건(161246 hold/RESUME_SAMWON_PB, 161247 p7/GATE_PASS)이 같은 보류 1회(12-05 16:01:51)에서 남. 고친 뒤 재발한 이력 0건이라 L3 조건(재발 2건 이상)에 해당하지 않음",
+  "incident": "20261205_161247_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

@@ -1,0 +1,138 @@
+{
+  "id": "20261205162003_SELF",
+  "at": "2026-12-05T16:20:03+09:00",
+  "ms": 1796455203864,
+  "source": "self",
+  "status": "applied",
+  "sig": "신규 프로젝트 단계 n n n n 제목과 작업 바꿈 단계 n 요구 원장 생성 단계 n 대상 아님",
+  "title": "신규 프로젝트 단계 1·4·5·6 제목과 작업 바꿈(단계 1 = 요구 원장 생성, 단계 2 = 대상 아님)",
+  "evidence": "플랜 3.8.2 198~208줄, 5.3절 473줄. steps.json S1 '1. AS-IS 분석 (C# 파서 · 대조표)', S1L '2. AS-IS 실측'(16:15 측정). requiresAsis 표시(dupOf 안)와 내용 다름",
+  "targets": [
+    "tools/VibeManager/steps.json",
+    "tools/VibeManager/extension.js",
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_claude_login.js",
+    "tools/VibeManager/test/t_orch_decide.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_reload_block_ask.js",
+    "tools/VibeManager/test/t_tiptheme.js",
+    "tools/VibeManager/test/t_vma_restore.js",
+    "tools/VibeManager/test/t_wb_free.js",
+    "tools/VibeManager/test/t_wb_load.js",
+    "tools/VibeManager/test/t_wb_vma_resume.js",
+    "tools/VibeManager/test/t_wb_vmu_twin.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "before_after": "단계 제목 1벌 → kind 별 제목(titleByKind)과 greenfield 단계 1 작업 'spec_build → spec_crosscheck → spec_project'. 단계 2 는 '대상 아님' 표시",
+  "verify": "node -e 로 steps.json titleByKind.greenfield 가 있는 단계 수: 반영 전 0 → 반영 뒤 기대 5(1, 2, 4, 5, 6)",
+  "rollback": ".bak 사본으로 되돌림",
+  "impact": "core",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T18:54:01+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T18:54:07+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5964, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 18:53:44), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261205_self1854"
+    },
+    {
+      "at": "2026-12-05T18:54:11+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05T19:01:08+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5964, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 extension.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-05T19:01:08+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 18:57:23 node C:/Users/LG/AppData/Local/Temp/verify_162003.js 출력: 'S1 node --check extension.js exit 0', 'v1 titleByKind.greenfield 단계 수 5 단계 번호 1,2,4,5,6'(반영 전 0 → 반영 뒤 5), applyStepKind 자기 시험 PASS 9 FAIL 0(greenfield 단계 1 작업 S1.spec_build,S1.spec_crosscheck,S1.spec_project, 단계 2 na 작업 0 · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/extension.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-05T18-54-14_claude_orch.log",
+      "sec": 314,
+      "costUsd": 1.9086217999999997,
+      "files": [
+        "Doc/_doc_style/extension.js.style.csv",
+        "tools/VibeManager/extension.js",
+        "tools/VibeManager/steps.json"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxx",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_claude_login.js",
+    "tools/VibeManager/test/t_orch_decide.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_reload_block_ask.js",
+    "tools/VibeManager/test/t_tiptheme.js",
+    "tools/VibeManager/test/t_vma_restore.js",
+    "tools/VibeManager/test/t_wb_free.js",
+    "tools/VibeManager/test/t_wb_load.js",
+    "tools/VibeManager/test/t_wb_vma_resume.js",
+    "tools/VibeManager/test/t_wb_vmu_twin.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796464438991,
+  "autoFp": "10bdcee54d",
+  "applyStartMs": 1796464451261,
+  "aiEndMs": 1796464768943,
+  "verifyJudge": {
+    "at": "2026-12-05T18:59:32+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5964, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261205_self1854",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "extension.js"
+  ],
+  "appliedMs": 1796464867881,
+  "synced": [
+    "extension.js",
+    "steps.json"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node -e 로 steps.json 에서 titleByKind.greenfield 가 있는 단계 수 측정: 반영 전 0(18:55:55) → 반영 뒤 5, 단계 번호 1,2,4,5,6(18:57:23)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/steps.json",
+      "tools/VibeManager/extension.js"
+    ],
+    "verify_result": "2026-12-05 18:57:23 node C:/Users/LG/AppData/Local/Temp/verify_162003.js 출력: 'S1 node --check extension.js exit 0', 'v1 titleByKind.greenfield 단계 수 5 단계 번호 1,2,4,5,6'(반영 전 0 → 반영 뒤 5), applyStepKind 자기 시험 PASS 9 FAIL 0(greenfield 단계 1 작업 S1.spec_build,S1.spec_crosscheck,S1.spec_project, 단계 2 na 작업 0, conversion 종전 유지). python tools/Docs/doc_style.py tools/VibeManager/extension.js --quiet 출력 'extension.js | 문장 280 | 위반 0'(반영 전 0 → 반영 뒤 0). node tools/VibeManager/test/run_all.js tools/VibeManager 출력 'ALL OK 파일 240/240 PASS 5964 FAIL 0 재실행 0 89.5s'.",
+    "note": "steps.json 의 S1, S1L, S3, S5, S8 에 titleByKind, titleByKind_en(greenfield, generative)을 넣음. S1, S1L 에는 detailByKind 도 넣음. S1L 에 naKinds 를 넣고, S1 에 kinds 가 붙은 spec 작업 3건(spec_build, spec_crosscheck, spec_project)을 추가함. CRLF 와 기존 한 줄 배열을 그대로 두고 줄 단위로 끼워 넣음. extension.js 의 loadSteps 를 loadStepsRaw 와 applyStepKind(project.json kind 기준)로 나눔. naKinds 단계는 stepStatus 가 '대상 아님'을 내고 stepChainItem 이 null 을 냄. allTasks 는 원본 전체에서 찾음. 시험용으로 _applyStepKind 를 내보냄. targets 의 test 파일 13개는 전체 시험 실패 0건이라 고치지 않음. 백업, 설치 폴더, CHANGELOG 는 건드리지 않음."
+  },
+  "snap": "prop_20261205162003_SELF"
+}

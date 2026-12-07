@@ -1,0 +1,29 @@
+{
+  "id": "20261205180028_SELF",
+  "at": "2026-12-05T18:00:28+09:00",
+  "ms": 1796461228808,
+  "source": "self",
+  "status": "pending",
+  "sig": "mapping_trace 진입점 집계 문구에서 동점 건수 항목의 순서가 실행마다 바뀌어 출력 비교에서 차이가 남",
+  "title": "mapping_trace 진입점 집계 문구에서 동점 건수 항목의 순서가 실행마다 바뀌어 출력 비교에서 차이가 남",
+  "evidence": "DMF0082 X-ROW|ENTRY:DMF0082_SaveSalesFuturePrice_Popup.DefineProperty why 'NOT_RUN:5 · NA:1 · FAIL:1'(17:52 실행) ↔ 'NOT_RUN:5 · FAIL:1 · NA:1'(17:54 실행), 같은 코드에서 5곳. 원인: tools/Harness/verify/mapping_trace.py 진입점 집계의 rows_of_entry(set) 순회 순서가 문자열 해시 시드에 따름. Counter.most_common 동점 순서가 입력 순서를 따름",
+  "targets": [
+    "tools/Harness/verify/mapping_trace.py"
+  ],
+  "before_after": "others 를 set 순회 순서로 모음 → 키 정렬 뒤 집계(또는 Counter 결과를 (-건수, 이름)으로 정렬)",
+  "verify": "PYTHONHASHSEED 를 달리해 python -X utf8 tools/Harness/verify/mapping_trace.py DMF0082 를 2번 실행하고 mapping_trace_instances.csv 비교. 지금 값: 시드 고정 없는 2회 실행에서 차이 5행(17:52, 17:54). 이 안의 변경만으로 기대값 = 0행",
+  "rollback": ".bak 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205161949_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

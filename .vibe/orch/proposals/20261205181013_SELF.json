@@ -1,0 +1,29 @@
+{
+  "id": "20261205181013_SELF",
+  "at": "2026-12-05T18:10:13+09:00",
+  "ms": 1796461813793,
+  "source": "self",
+  "status": "pending",
+  "sig": "checklist 머리에 요구 원천 없는 행 수 표시 플랜 n줄",
+  "title": "CheckList 머리에 요구 원천 없는 행 수 표시(플랜 580줄)",
+  "evidence": "judge.py가 신규 프로젝트에서 Doc/verify/<ID>/judge_at.json specNoSource를 씀(시험 프로젝트 값 1). CheckList 머리를 만드는 make_verify_docs.py는 이 값을 읽지 않음",
+  "targets": [
+    "tools/Harness/verify/make_verify_docs.py"
+  ],
+  "before_after": "신규 프로젝트 CheckList 머리 원천 없는 행 수 표시 없음 → judge_at.json specNoSource를 읽어 '요구 원천 없는 행 N' 표시. 전환 프로젝트는 키가 없어 표시하지 않음",
+  "verify": "시험 프로젝트(%TEMP%/jg_sel/gf) CheckList 머리의 원천 없는 행 수: 반영 전 미측정 → 반영 뒤 기대 1. NSCM 화면 CheckList 머리 변경 없음",
+  "rollback": ".bak 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205161950_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

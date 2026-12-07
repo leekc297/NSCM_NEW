@@ -29,6 +29,13 @@ from facts_cellclear import const_map, rd
 try:
     import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
 except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+# 기대값 원천(개선안 20261205161955_SELF): 화면 사실 폴더 = ctx expectDir(전환 = Doc/asisfacts, 종전 값).
+#   AS-IS 단계(2) 대상 아님(신규 프로젝트)이면 AS-IS C# 소스를 읽지 않고 '대상 아님' 1줄, 종료 코드 0
+try:
+    from vibe_ctx import resolve as _vc_resolve, stage_applies as _vc_stage
+    _VC = _vc_resolve(); EXPECT_DIR = _VC['project']['expectDir']; _ST2 = _vc_stage(_VC, 2)
+    ASIS_NA = '' if _ST2.get('applies', True) else '대상 아님(%s)' % (_ST2.get('reason') or '신규 프로젝트, 플랜 3.8.2')
+except Exception: EXPECT_DIR, ASIS_NA = os.path.join(ROOT, 'Doc', 'asisfacts'), ''
 csv.field_size_limit(10 ** 8)
 HANDLER = re.compile(r'CellClick|CellDoubleClick|EditModeOn|ButtonClicked|EnterCell|LeaveCell')
 EMPTY_IF = re.compile(r'^if \(\s*(?:!\s*)?(?:string|String)\.IsNullOrEmpty\(\s*(\w+)(?:\.Trim\(\))?\s*\)'
@@ -43,12 +50,16 @@ COLS = ['target', 'except', 'prereq', 'scope', 'cond_kind', 'msg', 'cond', 'ref'
 
 
 def src_lines(file_rel):
+    if ASIS_NA:
+        return []
     q = next((x for x in (os.path.join(ROOT, 'GSCM', file_rel), os.path.join(ROOT, 'GSCM_20260512', file_rel)) if os.path.exists(x)), '')
     return open(q, encoding='utf-8-sig', errors='replace').read().splitlines() if q else []
 
 
 def main(sid):
-    d = os.path.join(ROOT, 'Doc', 'asisfacts', 'screens', sid)
+    if ASIS_NA:
+        print(f"{sid or '-'}: 선행 칸 {ASIS_NA}"); return
+    d = os.path.join(EXPECT_DIR, 'screens', sid)
     if not os.path.isdir(d) or not os.path.exists(os.path.join(d, 'actions.csv')):
         print(f"{sid}: actions.csv 없음 — 건너뜀"); return
     files ={f['file'] for f in rd(os.path.join(d, 'files.csv')) if is_cur(f)}
@@ -111,5 +122,5 @@ def main(sid):
 
 
 if __name__ == '__main__':
-    for s in sys.argv[1:]:
+    for s in sys.argv[1:] or ([''] if ASIS_NA else []):
         main(s.upper())

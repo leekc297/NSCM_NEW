@@ -1,0 +1,29 @@
+{
+  "id": "20261205174122_SELF",
+  "at": "2026-12-05T17:41:22+09:00",
+  "ms": 1796460082088,
+  "source": "self",
+  "status": "pending",
+  "sig": "pack.json planned 목록에 spec_project.py 가 아직 추가 예정으로 남음",
+  "title": "pack.json planned 목록에 spec_project.py 가 아직 추가 예정으로 남음",
+  "evidence": "tools/packs/spec/doc-spec/pack.json 29줄 planned gen/spec_project.py",
+  "targets": [
+    "tools/packs/spec/doc-spec/pack.json"
+  ],
+  "before_after": "planned → members",
+  "verify": "pack.json planned 에 spec_project.py: 지금 있음 → 없음",
+  "rollback": "pack.json 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205161946_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

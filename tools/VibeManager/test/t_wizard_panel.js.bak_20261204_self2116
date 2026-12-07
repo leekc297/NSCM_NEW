@@ -1,0 +1,153 @@
+// 2026-12-04 개선안 20261204194549_SELF 시험: 프로젝트 생성 마법사 화면 1(vm-wizard-panel.js)
+//   웹뷰 메시지 왕복(wiz:init, set, popup, next, back, goto, scan, create, check)으로 단계 이동. 신규 종류에서 3번 미표시
+//   입력 = 창 안 POPUP(직접 입력 + 목록). VS Code 상단 입력 상자(showInputBox, showQuickPick) 호출 없음
+//   8번 생성 전 파일 계획(새로 씀, 건너뜀, 차이). 쓰기는 임시 폴더만, 끝에 지움
+//   사용: node test/t_wizard_panel.js <VibeManager 폴더>
+'use strict';
+const path = require('path'); const fs = require('fs'); const os = require('os'); const Module = require('module');
+const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
+let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x === undefined ? '' : x); if (!c) ok = false; };
+
+// 가짜 vscode: 웹뷰 패널 1개, 상단 입력 상자 호출 수를 셈
+const calls = { inputBox: 0, quickPick: 0 };
+let recv = null; const posted = []; let disposed = null;
+const fakePanel = {
+  webview: { html: '', cspSource: 'vscode-resource:', postMessage: m => { posted.push(m); return Promise.resolve(true); }, onDidReceiveMessage: f => { recv = f; return { dispose() { } }; } },
+  reveal() { }, onDidDispose: f => { disposed = f; return { dispose() { } }; },
+};
+const vs = {
+  window: { createWebviewPanel: () => fakePanel, showInputBox: () => { calls.inputBox++; }, showQuickPick: () => { calls.quickPick++; } },
+  ViewColumn: { One: 1 },
+};
+const orig = Module._load; Module._load = function (r, ...a) { return r === 'vscode' ? vs : orig.call(this, r, ...a); };
+
+const wp = require(path.join(dir, 'vm-wizard-panel'));
+const pc = require(path.join(dir, 'vm-project-create'));
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'vm_t_wizpanel_'));
+const root = path.join(tmp, 'PRJ'); const asis = path.join(tmp, 'asis'); const emptyPacks = path.join(tmp, 'packs');
+fs.mkdirSync(path.join(asis, 'sub'), { recursive: true }); fs.mkdirSync(emptyPacks);
+['a.cs', 'b.cs', 'sub/c.cs', 'p.csproj', 'x.resx', 'r.txt'].forEach(f => fs.writeFileSync(path.join(asis, f), 'x'));
+const rows = [
+  { file: 'r/base.md', item_id: 'B1', title: '공통 룰', kind: 'rule', class: 'BASE', pack: '', asis_dep: 'N' },
+  { file: 'r/tpl.md', item_id: 'T1', title: '틀', kind: 'rule', class: 'BASE-TPL', pack: '', asis_dep: 'Y' },
+  { file: 'r/react.md', item_id: 'P1', title: 'React 룰', kind: 'rule', class: 'PACK', pack: 'react', asis_dep: 'N' },
+  { file: 'r/nscm.md', item_id: 'N1', title: 'NSCM 전용', kind: 'rule', class: 'PROJECT', pack: '', asis_dep: 'N' },
+];
+const checkOpt = { skipTools: true, packsDir: emptyPacks };
+const runs = [];
+const run = (kind, args) => { runs.push(kind); return kind === 'scan' ? wp.runChild(path.join(dir, 'vm-wizard-model.js'), 'scanAsis', args, 40000) : Promise.resolve(pc.check(args[0], Object.assign({}, args[1], checkOpt))); };
+
+const last = t => { for (let i = posted.length - 1; i >= 0; i--) if (!t || posted[i].type === t) return posted[i]; return null; };
+const send = async m => { const n = posted.length; await recv(m); return posted.slice(n); };
+const state = () => last('wiz:state');
+const set = (field, value) => send({ type: 'wiz:set', field, value });
+
+(async () => {
+  try {
+    const src = fs.readFileSync(path.join(dir, 'vm-wizard-panel.js'), 'utf8');
+    chk('입력 = 창 안 POPUP. 상단 입력 상자 호출 코드 없음', !/showInputBox|showQuickPick|createQuickPick/.test(src) && /class="pop"/.test(src));
+    wp.open({ subscriptions: [] }, { run, inheritOpt: { rows, specRows: [] } });
+    chk('패널 열림, 웹뷰 스크립트 nonce, 첫 메시지 wiz:init', typeof recv === 'function' && /<script nonce="[0-9a-f]{32}">/.test(fakePanel.webview.html) && /send\(\{type:'wiz:init'\}\)/.test(fakePanel.webview.html));
+
+    let s = (await send({ type: 'wiz:init' }))[0];
+    chk('init → 1번 기본, 종류 고르기 전 단계 9개', s.type === 'wiz:state' && s.cur === 1 && s.steps.map(x => x.n).join() === '1,2,3,4,5,6,7,8,9', s.steps.map(x => x.n).join());
+    s = (await send({ type: 'wiz:next' }))[0];
+    chk('1번 빈 입력 다음 = 머묾, 오류 3건', s.cur === 1 && s.errors.length === 3, JSON.stringify(s.errors));
+    await set('id', 'WIZT'); await set('name', '마법사 시험'); await set('root', root);
+    s = (await send({ type: 'wiz:next' }))[0];
+    chk('1번 → 2번 이동', s.cur === 2 && s.steps.find(x => x.n === 2).visited);
+    const pop = (await send({ type: 'wiz:popup', field: 'kind' }))[0];
+    chk('종류 POPUP = 직접 입력 값 + 목록 4개', pop.type === 'wiz:popup' && pop.options.length === 4 && pop.options.map(o => o.label).join('|').includes('신규(AI 생성)'), pop.options.map(o => o.value).join());
+    chk('이 단계에 없는 칸 POPUP = 오류 문구', !!(await send({ type: 'wiz:popup', field: 'asisSrc' }))[0].error);
+
+    // 신규(설계 문서 받음): 3번 미표시
+    s = (await set('kind', 'greenfield'))[0];
+    chk('신규 고름 → 단계 목록에 3번 없음, 건너뛴 단계 [3]', !s.steps.some(x => x.n === 3) && s.skipped.join() === '3' && s.fields.some(f => f.key === 'specDir'), s.steps.map(x => x.n).join());
+    s = (await send({ type: 'wiz:next' }))[0];
+    chk('신규 2번 요구 원천 문서 폴더 빈 값 = 머묾', s.cur === 2 && s.errors.some(e => e.field === 'specDir'));
+    await set('specDir', path.join(tmp, 'spec'));
+    s = (await send({ type: 'wiz:next' }))[0];
+    chk('신규 2번 → 4번(3번 건너뜀)', s.cur === 4 && !s.steps.some(x => x.n === 3), String(s.cur));
+    s = (await send({ type: 'wiz:back' }))[0];
+    chk('이전 → 2번', s.cur === 2);
+    s = (await send({ type: 'wiz:goto', n: 6 }))[0];
+    chk('가지 않은 6번 goto = 이동 안 함', s.cur === 2 && /이동 안 함/.test(s.note));
+
+    // 전환으로 바꿈: 3번 다시 나타남, 2번 뒤 방문 기록 지움
+    s = (await set('kind', 'conversion'))[0];
+    chk('전환 고름 → 3번 있음, 4번 방문 기록 지움', s.steps.some(x => x.n === 3) && !s.steps.find(x => x.n === 4).visited);
+    s = (await send({ type: 'wiz:next' }))[0];
+    chk('전환 2번 → 3번', s.cur === 3 && s.fields.map(f => f.key).join() === 'asisLang,asisSrc,asisDb');
+    await set('asisSrc', asis);
+    const sc = await send({ type: 'wiz:scan' });
+    s = sc[sc.length - 1];
+    chk('3번 훑기 = 진행 표시 뒤 결과(자식 프로세스)', sc.length === 2 && /훑는 중/.test(sc[0].busy) && s.busy === '' && runs[0] === 'scan');
+    chk('훑기 결과 파일 6개, .cs 3개, 추천 csharp-winforms', s.scan && s.scan.files === 6 && s.scan.exts.find(e => e.ext === '.cs').count === 3 && s.scan.recommend === 'csharp-winforms', JSON.stringify(s.scan && { files: s.scan.files, rec: s.scan.recommend, err: s.scan.errors }));
+    const lp = (await send({ type: 'wiz:popup', field: 'asisLang' }))[0];
+    chk('언어·UI POPUP 첫 줄 = 훑기 추천 팩', lp.options[0].value === 'csharp-winforms' && /훑기 추천/.test(lp.options[0].note), lp.options[0].note);
+    await set('asisLang', 'csharp-winforms'); await set('asisDb', 'mssql');
+    s = (await send({ type: 'wiz:next' }))[0];
+    chk('3번 → 4번, 다음 화면 안내 문구', s.cur === 4 && /다음 화면/.test(s.later));
+    const fp = (await send({ type: 'wiz:popup', field: 'fe' }))[0];
+    chk('FE POPUP 목록 = tools/packs/tobe-fe 폴더', fp.options.some(o => o.value === 'react18-nscm'), fp.options.map(o => o.value).join());
+    await set('fe', 'react18-nscm'); await set('grid', 'wijmo-flexgrid'); await set('be', 'springboot35-mybatis'); await set('db', 'oracle19c'); await set('layers', 'foundation/shared/features');
+    s = (await send({ type: 'wiz:next' }))[0];
+    chk('4번 → 5번', s.cur === 5);
+    const wpop = (await send({ type: 'wiz:popup', field: 'workMode' }))[0];
+    chk('작업 모드 POPUP = 업무 이름(DB MODE, UI/DB MODE)', wpop.options.map(o => o.label).join() === 'DB MODE,UI/DB MODE');
+    await set('devMode', 'db-first'); await set('workMode', 'DB_ONLY'); await set('screenIdRule', '^[A-Z]{3}\\d{4}$');
+    s = (await send({ type: 'wiz:next' }))[0];
+    chk('5번 → 6번 상속 미리보기 건수', s.cur === 6 && s.preview && s.preview.counts.base === 1 && s.preview.counts.baseTpl === 1 && s.preview.counts.pack === 1 && s.preview.counts.dropProject === 1, JSON.stringify(s.preview && s.preview.counts));
+    s = (await set('exclude', 'P1'))[0];
+    chk('6번 뺄 항목 입력 = 미리보기 다시 셈(팩 룰 1 → 0)', s.preview.counts.pack === 0 && s.preview.counts.excluded === 1);
+    s = (await send({ type: 'wiz:next' }))[0];
+    chk('6번 → 7번(입력 없음)', s.cur === 7 && /다음 화면/.test(s.later));
+    s = (await send({ type: 'wiz:next' }))[0];
+    chk('7번 → 8번 파일 계획 = 새로 씀 6, 건너뜀 0', s.cur === 8 && s.plan.ok && s.plan.counts.new === 6 && s.plan.counts.skip === 0 && s.plan.items.every(x => x.action === 'new'), JSON.stringify(s.plan.counts || s.plan.errors));
+    chk('생성 전 파일 쓰지 않음', !fs.existsSync(path.join(root, 'vibe', 'project.json')));
+    s = (await send({ type: 'wiz:next' }))[0];
+    chk('생성 안 하고 다음 = 머묾', s.cur === 8 && /생성 안 함/.test(s.errors[0].msg));
+    s = (await send({ type: 'wiz:create' }))[0];
+    const pj = JSON.parse(fs.readFileSync(path.join(root, 'vibe', 'project.json'), 'utf8'));
+    chk('생성 = 6개 씀, project.json 종류 전환, 상속 뺌 반영', s.created.ok && s.created.written.length === 6 && pj.kind === 'conversion' && pj.packs.asisLang === 'csharp-winforms' && pj.inherit.exclude.join() === 'r/react.md#P1', s.created.summary);
+    s = (await send({ type: 'wiz:next' }))[0];
+    chk('8번 → 9번(마지막 단계, 다음 단추 없음)', s.cur === 9 && s.last && s.fields.some(f => f.key === 'checkScreen'));
+    const ck = await send({ type: 'wiz:check' }); s = ck[ck.length - 1];
+    chk('9번 점검 = project.json 읽고 결과 요약', s.check && s.check.ok && /파서 대상 아님/.test(s.check.summary) && s.check.db.status === '대상 아님', s.check && (s.check.summary || JSON.stringify(s.check.errors)));
+    chk('상단 입력 상자 호출 0회', calls.inputBox === 0 && calls.quickPick === 0);
+
+    // 같은 루트에 신규로 다시: 8번 계획 = 건너뜀과 차이
+    const out2 = []; const c2 = wp.createController({ post: m => out2.push(m), run, inheritOpt: { rows, specRows: [] } });
+    const go = async m => { await c2.handle(m); return out2[out2.length - 1]; };
+    for (const [k, v] of [['id', 'WIZT'], ['name', '마법사 시험'], ['root', root], ['kind', 'greenfield'], ['specDir', path.join(tmp, 'spec')], ['fe', 'react18-nscm'], ['grid', 'wijmo-flexgrid'], ['be', 'springboot35-mybatis'], ['db', 'oracle19c'], ['layers', 'x'], ['devMode', 'db-first'], ['workMode', 'DB_FE'], ['screenIdRule', '^A']]) await go({ type: 'wiz:set', field: k, value: v });
+    const trail = []; let v2 = await go({ type: 'wiz:init' });
+    while (!v2.last && trail.length < 12) { trail.push(v2.cur); v2 = await go({ type: 'wiz:next' }); if (v2.errors.length) break; }
+    trail.push(v2.cur);
+    chk('신규 다음 경로 = 1,2,4,5,6,7,8(3번 없음)', trail.slice(0, 7).join() === '1,2,4,5,6,7,8', trail.join());
+    chk('신규 6번 = 요구 원장 판 집계 있음(AS-IS 의존 1건 → 판 없음 1)', !!c2.state.preview.spec && c2.state.preview.spec.none === 1);
+    const p2 = c2.state.plan;
+    chk('있는 루트 계획 = 건너뜀 6, 내용 다른 파일 차이 표시, 새로 씀 0', p2.counts.new === 0 && p2.counts.skip === 6 && p2.items.find(x => x.rel === 'vibe/project.json').diff.includes('줄부터 다름'), JSON.stringify(p2.counts));
+    v2 = await go({ type: 'wiz:next' });
+    chk('새로 쓸 파일 0 = 생성 없이 9번', v2.cur === 9);
+
+    // 유지보수: 전환 겸함 아니면 3번 없음, 겸함이면 있음. AI 생성: 3번 없음, 규모 등급 목록
+    const c3 = wp.createController({ post: () => { }, run });
+    await c3.handle({ type: 'wiz:set', field: 'kind', value: 'maintenance' });
+    chk('유지보수 = 3번 없음', !c3.view().steps.some(x => x.n === 3));
+    await c3.handle({ type: 'wiz:set', field: 'alsoConversion', value: '예' });
+    chk('유지보수 + 전환 겸함 = 3번 있음', c3.view().steps.some(x => x.n === 3));
+    c3.state.cur = 2; await c3.handle({ type: 'wiz:set', field: 'kind', value: 'generative' });
+    const gv = c3.view();
+    chk('AI 생성 = 3번 없음, 2번 생성 입력 8칸', !gv.steps.some(x => x.n === 3) && gv.fields.length === 9, String(gv.fields.length));
+    const sp = []; const c4 = wp.createController({ post: m => sp.push(m), run }); c4.state.cur = 2; await c4.handle({ type: 'wiz:set', field: 'kind', value: 'generative' });
+    await c4.handle({ type: 'wiz:popup', field: 'scale' });
+    chk('규모 등급 POPUP 목록 있음', sp[sp.length - 1].options.length >= 1, sp[sp.length - 1].options.map(o => o.value).join());
+    await c4.handle({ type: 'wiz:set', field: 'modules', value: '생산, 품질' });
+    chk('목록 칸 = 쉼표로 나눠 배열', JSON.stringify(c4.state.input.modules) === '["생산","품질"]');
+
+    if (disposed) disposed();
+  } catch (e) { chk('예외 없음', false, e.stack); }
+  finally { try { fs.rmSync(tmp, { recursive: true, force: true }); } catch { } }
+  console.log(ok ? 'ALL PASS' : 'SOME FAIL');
+  process.exit(ok ? 0 : 1);
+})();

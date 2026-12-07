@@ -42,26 +42,38 @@
      "doc": "",
      "summary": "workbench.js 결함 31건은 2026-11-17~11-23 일자 합이고 최근 7일(11-24~11-30)은 7건임. 집계가 전체 기간의 7일 최대를 쓰고 진단 사다리가 앞선 진단 뒤 새 결함 수를 보지 않아 지난 근거로 같은 묶음이 다시 올라오는 것이 공통 원인임. 최근 7건 중 같은 원인은 정의 안 된 이름 2건뿐이고 S1 검사가 11-27 10:18 켜져, 집계 구간 안(core)과 새 근거 조건 안(core)을 냄.",
      "log": ".vibe\\logs\\2026-11-30T09-03-04_claude_orch.log"
+    },
+    {
+     "at": "2026-12-04T19:35:57+09:00",
+     "ms": 1796380557922,
+     "level": "L3",
+     "proposal": "20261204193557_SELF",
+     "proposals": [
+      "20261204193557_SELF"
+     ],
+     "doc": "",
+     "summary": "workbench.js 결함 절 중 2026-12-01~12-04 기록 13줄은 원인 영역이 9곳으로 갈리고 같은 원인은 목록 자르기 2건뿐임. 공통 원인은 이력 집계가 개선안 번호 종류(_SELF, _INC)를 결함 표지로 쓰는 규칙(orch-history.js:149, 168)이고, _SELF 번호는 BATCH JOB 계획 항목(orch-batch.js:314), 후속 항목(orch-batch.js:616), 기능 추가 안에도 붙어 13줄 중 후속 5, BATCH JOB 1, 기능 추가 1이 결함으로 셈. 앞선 L3 안 4건(20261122000646_SELF_2, 20261126164030_SELF, 20261130090551_SELF, 20261130090553_SELF)은 반영 완료 상태이고 출처를",
+     "log": ".vibe\\logs\\2026-12-04T19-32-59_claude_orch.log"
     }
    ],
    "level": "L3",
    "kind": "edits",
-   "title": "workbench.js 7일 결함 수정 17건, 상위 3개 밖",
-   "why": "결함 수정 17건 ≥ 4, 상위 3개 밖이라 진단 안 함",
+   "title": "workbench.js 7일 결함 수정 25건, 상위 3개 밖",
+   "why": "결함 수정 25건 ≥ 4, 상위 3개 밖이라 진단 안 함",
    "evidence": [
     {
      "src": "S9",
-     "what": "workbench.js 7일 결함 수정 17건",
-     "detail": "2026-11-28 부터, 전체 182건, 세션 수정 768건",
-     "defect": 17
+     "what": "workbench.js 7일 결함 수정 25건",
+     "detail": "2026-11-29 부터, 전체 213건, 세션 수정 900건",
+     "defect": 25
     }
    ],
-   "lastSeenAt": "2026-12-04T11:51:05+09:00",
-   "lastSeenMs": 1796352665572,
+   "lastSeenAt": "2026-12-05T20:41:44+09:00",
+   "lastSeenMs": 1796470904937,
    "status": "wait",
    "resolvedAt": "2026-11-25T00:09:36+09:00",
    "statusLabel": "상위 3개 밖",
-   "waitAt": "2026-12-04T11:51:05+09:00"
+   "waitAt": "2026-12-05T20:41:44+09:00"
   },
   "L3|edits|orch-watch.js": {
    "key": "L3|edits|orch-watch.js",
@@ -267,7 +279,7 @@
     {
      "src": "S13",
      "what": "U13 창 다시 로드 뒤 재실행 없음 SSP0046",
-     "detail": "중단 2026-12-03 23:58 SSP0046_1796300856111 🔎 CheckList 전체기능 재점검 뒤 707분째 같은 화면 chain.start, 같은 작업 job.start 없음 · 작업 J20261203_212735 상태 interrupted, 남은 화면 SSP0046 · 단계 재개 기록 없음, 재개하면 단계 처음부터",
+     "detail": "중단 2026-12-03 23:58 SSP0046_1796300856111 🔎 CheckList 전체기능 재점검 뒤 950분째 같은 화면 chain.start, 같은 작업 job.start 없음 · 작업 J20261203_212735 상태 interrupted, 남은 화면 SSP0046 · 단계 재개 기록 없음, 재개하면 단계 처음부터",
      "ms": 1796309931129,
      "key": "S13|U13|SSP0046_1796300856111"
     },
@@ -277,10 +289,10 @@
      "proposal": "20261127201413_SELF"
     }
    ],
-   "lastSeenAt": "2026-12-04T11:51:05+09:00",
-   "lastSeenMs": 1796352665572,
-   "status": "open",
-   "resolvedAt": "2026-12-04T10:23:10+09:00"
+   "lastSeenAt": "2026-12-04T16:44:36+09:00",
+   "lastSeenMs": 1796370276771,
+   "status": "resolved",
+   "resolvedAt": "2026-12-04T16:53:49+09:00"
   },
   "L3|usercheck|U21": {
    "key": "L3|usercheck|U21",
@@ -528,7 +540,7 @@
    "level": "L4",
    "kind": "usercheck",
    "title": "사용자 지적 U8 이 고친 뒤 다시 걸림",
-   "why": "구조 개선안 20261202091416_SELF 효력(2026-12-03 18:57) 뒤 서명 재발 351건(R12 61, 이벤트 290) · 반영 완료 1건 효력(2026-11-20 13:55) 뒤 2026-12-03 14:54 재발",
+   "why": "구조 개선안 20261202091416_SELF 효력(2026-12-03 18:57) 뒤 서명 재발 409건(R12 67, 이벤트 342) · 반영 완료 1건 효력(2026-11-20 13:55) 뒤 2026-12-03 14:54 재발",
    "evidence": [
     {
      "src": "recur",
@@ -591,10 +603,10 @@
      "ms": 1796308692073
     }
    ],
-   "lastSeenAt": "2026-12-04T11:51:05+09:00",
-   "lastSeenMs": 1796352665572,
-   "status": "open",
-   "resolvedAt": "2026-12-04T10:23:10+09:00"
+   "lastSeenAt": "2026-12-04T15:02:51+09:00",
+   "lastSeenMs": 1796364171503,
+   "status": "resolved",
+   "resolvedAt": "2026-12-04T15:03:45+09:00"
   },
   "L4|struct|usercheck|U13": {
    "key": "L4|struct|usercheck|U13",
@@ -940,19 +952,31 @@
      "doc": "",
      "summary": "12-04 02:55 U3 가 다시 올린 열린 사건 8건 가운데 R6, R7, R9 7건은 Claude 를 부르지 않는 코드 조치 대상입니다. 이 사건들이 BATCH JOB B20261203_045209 진행 동안 AI 자리 대기(drain 의 busy 검사, yieldInc 의 batchYield)에 같이 묶여 182~478분 동안 기록 없이 남았고, 02:56:22~02:57:07 에 한꺼번에 처리됐습니다. 지난 U3 보완(approvedWait nextMs, watch.suspend, applyQueue, handler/progressAt)도 같은 모양입니다. 기다리는 경로가 U3 가 읽는 사건과 개선안 필드에 사유를 남기지 않아 생산자를 하나씩 고쳐 왔습니다.",
      "log": ".vibe\\logs\\2026-12-04T02-59-54_claude_orch.log"
+    },
+    {
+     "at": "2026-12-05T14:04:28+09:00",
+     "ms": 1796447068740,
+     "level": "L3",
+     "proposal": "20261205140427_SELF",
+     "proposals": [
+      "20261205140427_SELF"
+     ],
+     "doc": "",
+     "summary": "U3 묶음 지금 사례 3건(R6 사건 2건 조치 없음, 반영 안 된 개선안 398건)은 대기 안 20261204030244_SELF, 20261204030245_SELF, 20261204192319_INC 와 원인, 대상이 같고 세 안 모두 미반영(보류, BATCH JOB 마무리 대기)임. 묶음을 다시 연 공통 원인은 진단 사다리가 원인이 다른 반영 안을 '고친 뒤 재발' 근거로 세고(orch-ladder.js:121, selfKey 의 U3 번호만 비교), 앞 진단의 구조 개선안이 미반영이어도 시간 간격만으로 다시 진단하는 것(orch-ladder.js:267)임. 이 원인을 없애는 사다리 개선안 1건을 내고, 나머지는 dupOf 로 이음.",
+     "log": ".vibe\\logs\\2026-12-05T14-02-14_claude_orch.log"
     }
    ],
    "level": "L3",
    "kind": "usercheck",
    "title": "사용자 지적 U3 이 고친 뒤 다시 걸림",
-   "why": "반영 완료 2건 효력(2026-12-03 07:24) 뒤 2026-12-04 11:46 재발 · 감지기 개선안 3건 제외",
+   "why": "반영 완료 2건 효력(2026-12-03 07:24) 뒤 2026-12-05 20:12 재발 · 감지기 개선안 3건 제외",
    "evidence": [
     {
      "src": "S13",
-     "what": "U3 자동 반영 대상인데 반영 안 된 개선안 262건",
-     "detail": "같은 안이 줄 맨 앞에서 21분(2주기 13분 넘음) · 최근 시도 2026-12-04 11:46 · 최근 간격 중앙값 6분(간격 135개 실측) · 줄 맨 앞 20261204080752_SELF 21분째 · BATCH JOB 단계 run 217분째, BATCH JOB 목록 밖 260건 · 1. 20261204080752_SELF 결과 폴더 밖 변경 판정과 Git 동작 차이 확인 (218분 · 앞 차례 대기: 20261204080751_SELF(다시 세운 20261204111245_SELF)) / 2. 20261204080753_SELF REPORT.md 작성, 문장 검사, GATE_PASS 판정 (218분 · 앞 차례 대기: 20261204080751_SELF(다시 세운 20261204111245_SELF)) / 3. 20261203120203_SELF 20261201072653_INC 재발 서명에서 규칙 R4 와 wait.start 조건을  (1424분 · 보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)) / 4. 20261201022120_SELF 자가진단 미확인 추적(S6)이 반영 뒤 값이 있는 확인 줄을 '반영 전 미측정' 때문에 남 (4885분 ·",
-     "ms": 1796352370130,
-     "key": "S13|U3|stuckProp"
+     "what": "U3 조치 기록 없는 열린 사건 3건",
+     "detail": "20261205_161247_R12_ALL R12 VM 자가진단 S13 사용자 지적: U41 BATCH JOB 요청 2건 선행 파일 없음 Doc/vm_mult (240분) / 20261205_161246_R12_ALL R12 VM 자가진단 S13 사용자 지적: U41 BATCH JOB 요청 1건 선행 파일 없음 Doc/vm_mult (240분) / 20261205_161126_R4_ALL R4 BATCH JOB 대기 요청 막힘. VM 멀티 프로젝트 P13 PB 유지보수 팩(설치 전 부분): 선행 파일 (241분)",
+     "ms": 1796469173233,
+     "key": "S13|U3|idleInc"
     },
     {
      "src": "applied",
@@ -965,10 +989,10 @@
      "proposal": "20261201043355_SELF"
     }
    ],
-   "lastSeenAt": "2026-12-04T11:51:05+09:00",
-   "lastSeenMs": 1796352665572,
-   "status": "open",
-   "resolvedAt": "2026-12-04T09:21:21+09:00"
+   "lastSeenAt": "2026-12-05T20:22:58+09:00",
+   "lastSeenMs": 1796469778063,
+   "status": "resolved",
+   "resolvedAt": "2026-12-05T20:23:58+09:00"
   },
   "L3|applyfail|orch-ladder.js": {
    "key": "L3|applyfail|orch-ladder.js",
@@ -1283,22 +1307,22 @@
    ],
    "level": "L3",
    "kind": "edits",
-   "title": "orch-usercheck.js 7일 결함 수정 19건, 상위 3개 밖",
-   "why": "결함 수정 19건 ≥ 4, 상위 3개 밖이라 진단 안 함",
+   "title": "orch-usercheck.js 7일 결함 수정 17건, 상위 3개 밖",
+   "why": "결함 수정 17건 ≥ 4, 상위 3개 밖이라 진단 안 함",
    "evidence": [
     {
      "src": "S9",
-     "what": "orch-usercheck.js 7일 결함 수정 19건",
-     "detail": "2026-11-28 부터, 전체 85건, 세션 수정 237건",
-     "defect": 19
+     "what": "orch-usercheck.js 7일 결함 수정 17건",
+     "detail": "2026-11-29 부터, 전체 87건, 세션 수정 245건",
+     "defect": 17
     }
    ],
-   "lastSeenAt": "2026-12-04T11:51:05+09:00",
-   "lastSeenMs": 1796352665572,
+   "lastSeenAt": "2026-12-05T20:41:44+09:00",
+   "lastSeenMs": 1796470904937,
    "status": "wait",
    "resolvedAt": "2026-11-26T15:23:23+09:00",
    "statusLabel": "상위 3개 밖",
-   "waitAt": "2026-12-04T11:51:05+09:00"
+   "waitAt": "2026-12-05T20:41:44+09:00"
   },
   "L3|edits|t_orch_usercheck.js": {
    "key": "L3|edits|t_orch_usercheck.js",
@@ -1569,12 +1593,24 @@
      "doc": ".vibe/orch/vision/concept_20261204_L4_struct_usercheck_U21.md",
      "summary": "U21 감지기는 원인과 관계없이 '반영 실패' 글 24시간 2건이면 걸리고, L3 구조 개선은 원인 1부류만 고치므로 다른 부류가 2건 생기면 다시 걸립니다. 2026-12-03 07:24 효력 뒤 10건 중 L3 대상 원인(게이트 줄 번호 비교)은 0건이고 3건은 실패가 아닌 안내 글, 4건은 VMO 가 반영할 수 없는 안이었습니다. 권장안은 U21 을 원인 부류 단위로 나눠 감시하고, 반영할 수 없는 안을 반영 실패에서 빼 다른 경로로 보내는 것입니다.",
      "log": ".vibe\\logs\\2026-12-04T03-48-19_claude_orch.log"
+    },
+    {
+     "at": "2026-12-05T14:02:13+09:00",
+     "ms": 1796446933938,
+     "level": "L4",
+     "proposal": "20261205140212_VISION",
+     "proposals": [
+      "20261205140212_VISION"
+     ],
+     "doc": ".vibe/orch/vision/concept_20261205_L4_struct_usercheck_U21.md",
+     "summary": "U21 L4 3회째(12-05 13:28 재발)를 일으킨 기록은 실패가 아니라 안내 글 '반영 실패한 20261204230943_SELF 의 추가 항목 1건 포함됨'입니다. 이 글은 12-04 개념 재정립 안 20261204035043_VISION 이 빼기로 한 유형인데, 그 안은 34시간째 BATCH JOB 대기라 반영되지 않았습니다. 권장안은 같은 묶음에 대기 중인 L4 안이 있으면 새 L4를 만들지 않고 그 안을 BATCH JOB 앞 차례로 올리는 것과, 여러 안에서 같은 게이트 시험 실패나 같은 실행 끊김이 나면 원인 1건으로 세는 것입니다.",
+     "log": ".vibe\\logs\\2026-12-05T14-00-05_claude_orch.log"
     }
    ],
    "level": "L4",
    "kind": "usercheck",
    "title": "사용자 지적 U21 이 고친 뒤 다시 걸림",
-   "why": "구조 개선안 20261202201841_SELF 효력(2026-12-03 07:24) 뒤 서명 재발 362건(R12 82, 이벤트 280) · 반영 완료 2건 효력(2026-12-03 07:24) 뒤 2026-12-04 11:10 재발 · 감지기 개선안 3건 제외 / 구조 개선안 20261202201841_SELF 효력(2026-12-03 07:24) 뒤 서명 재발 362건(R12 82, 이벤트 280) · 반영 완료 2건 효력(2026-12-03 07:24) 뒤 2026-12-04 09:44 재발 · 감지기 개선안 3건 제외",
+   "why": "구조 개선안 20261202201841_SELF 효력(2026-12-03 07:24) 뒤 서명 재발 731건(R12 123, 이벤트 608) · 반영 완료 2건 효력(2026-12-03 07:24) 뒤 2026-12-05 13:28 재발 · 감지기 개선안 3건 제외",
    "evidence": [
     {
      "src": "recur",
@@ -1637,10 +1673,10 @@
      "ms": 1796268872861
     }
    ],
-   "lastSeenAt": "2026-12-04T11:51:05+09:00",
-   "lastSeenMs": 1796352665572,
-   "status": "open",
-   "resolvedAt": "2026-12-04T10:23:10+09:00"
+   "lastSeenAt": "2026-12-05T14:40:40+09:00",
+   "lastSeenMs": 1796449240937,
+   "status": "resolved",
+   "resolvedAt": "2026-12-05T14:43:35+09:00"
   },
   "L3|edits|user_checks.json": {
    "key": "L3|edits|user_checks.json",
@@ -1729,25 +1765,22 @@
    ],
    "level": "L3",
    "kind": "edits",
-   "title": "orch-improve.js 7일 결함 수정 25건 · 요청 20건, 문구 1건, 지시 같은 방식 반영 3건(표시만)",
-   "why": "결함 수정 25건 ≥ 4(상위 3개) · 요청 20건, 문구 1건, 지시 같은 방식 반영 3건(표시만)",
+   "title": "orch-improve.js 7일 결함 수정 27건, 상위 3개 밖",
+   "why": "결함 수정 27건 ≥ 4, 상위 3개 밖이라 진단 안 함",
    "evidence": [
     {
      "src": "S9",
-     "what": "orch-improve.js 7일 결함 수정 25건",
-     "detail": "2026-11-28 부터, 전체 104건, 세션 수정 352건",
-     "defect": 25,
-     "request": 20,
-     "style": 1,
-     "propagate": 3
+     "what": "orch-improve.js 7일 결함 수정 27건",
+     "detail": "2026-11-29 부터, 전체 106건, 세션 수정 354건",
+     "defect": 27
     }
    ],
-   "lastSeenAt": "2026-12-04T11:51:05+09:00",
-   "lastSeenMs": 1796352665572,
+   "lastSeenAt": "2026-12-05T20:41:44+09:00",
+   "lastSeenMs": 1796470904937,
    "status": "wait",
    "resolvedAt": "2026-11-29T18:06:15+09:00",
-   "statusLabel": "새 결함 0건(기준 4)",
-   "waitAt": "2026-12-04T11:51:05+09:00"
+   "statusLabel": "상위 3개 밖",
+   "waitAt": "2026-12-05T20:41:44+09:00"
   },
   "L2|usercheck-first|U30": {
    "key": "L2|usercheck-first|U30",
@@ -1836,25 +1869,22 @@
    ],
    "level": "L3",
    "kind": "edits",
-   "title": "facts_lockrules.py 7일 결함 수정 26건 · 요청 0건, 문구 0건(표시만)",
-   "why": "결함 수정 26건 ≥ 4(상위 3개) · 요청 0건, 문구 0건(표시만) · 구조 개선안 20261201181728_SELF 효력(2026-12-03 19:55) 뒤 재발 미측정(서명에 사건 규칙, 이벤트 조건 없음), L4 올림 보류(같은 파일의 다른 결함은 L3 로 남김)",
+   "title": "facts_lockrules.py 7일 결함 수정 21건, 상위 3개 밖",
+   "why": "결함 수정 21건 ≥ 4, 상위 3개 밖이라 진단 안 함",
    "evidence": [
     {
      "src": "S9",
-     "what": "facts_lockrules.py 7일 결함 수정 26건",
-     "detail": "2026-11-28 부터, 전체 35건, 세션 수정 0건",
-     "defect": 26,
-     "request": 0,
-     "style": 0,
-     "propagate": 0
+     "what": "facts_lockrules.py 7일 결함 수정 21건",
+     "detail": "2026-11-29 부터, 전체 35건, 세션 수정 0건",
+     "defect": 21
     }
    ],
-   "lastSeenAt": "2026-12-04T11:51:05+09:00",
-   "lastSeenMs": 1796352665572,
+   "lastSeenAt": "2026-12-05T20:41:44+09:00",
+   "lastSeenMs": 1796470904937,
    "status": "wait",
    "resolvedAt": "2026-11-29T19:29:21+09:00",
-   "statusLabel": "새 결함 2건(기준 4)",
-   "waitAt": "2026-12-04T11:51:05+09:00"
+   "statusLabel": "상위 3개 밖",
+   "waitAt": "2026-12-05T20:41:44+09:00"
   },
   "L3|edits|README.md": {
    "key": "L3|edits|README.md",
@@ -1912,24 +1942,21 @@
    ],
    "level": "L3",
    "kind": "edits",
-   "title": "orch-selfcheck.js 7일 결함 수정 20건 · 요청 22건, 문구 0건, 지시 같은 방식 반영 1건(표시만)",
-   "why": "결함 수정 20건 ≥ 4(상위 3개) · 요청 22건, 문구 0건, 지시 같은 방식 반영 1건(표시만) · 구조 개선안 20261202065758_SELF 효력(2026-12-03 13:38) 뒤 재발 미측정(서명에 사건 규칙, 이벤트 조건 없음), L4 올림 보류(같은 파일의 다른 결함은 L3 로 남김)",
+   "title": "orch-selfcheck.js 7일 결함 수정 21건, 상위 3개 밖",
+   "why": "결함 수정 21건 ≥ 4, 상위 3개 밖이라 진단 안 함",
    "evidence": [
     {
      "src": "S9",
-     "what": "orch-selfcheck.js 7일 결함 수정 20건",
-     "detail": "2026-11-28 부터, 전체 102건, 세션 수정 313건",
-     "defect": 20,
-     "request": 22,
-     "style": 0,
-     "propagate": 1
+     "what": "orch-selfcheck.js 7일 결함 수정 21건",
+     "detail": "2026-11-29 부터, 전체 103건, 세션 수정 318건",
+     "defect": 21
     }
    ],
-   "lastSeenAt": "2026-12-04T11:51:05+09:00",
-   "lastSeenMs": 1796352665572,
+   "lastSeenAt": "2026-12-05T20:41:44+09:00",
+   "lastSeenMs": 1796470904937,
    "status": "wait",
-   "statusLabel": "새 결함 1건(기준 4)",
-   "waitAt": "2026-12-04T11:51:05+09:00"
+   "statusLabel": "상위 3개 밖",
+   "waitAt": "2026-12-05T20:41:44+09:00"
   },
   "L3|edits|orch-history.js": {
    "key": "L3|edits|orch-history.js",
@@ -1956,15 +1983,15 @@
     {
      "src": "S9",
      "what": "orch-history.js 7일 결함 수정 12건",
-     "detail": "2026-11-28 부터, 전체 29건, 세션 수정 76건",
+     "detail": "2026-11-29 부터, 전체 30건, 세션 수정 79건",
      "defect": 12
     }
    ],
-   "lastSeenAt": "2026-12-04T11:51:05+09:00",
-   "lastSeenMs": 1796352665572,
+   "lastSeenAt": "2026-12-05T20:41:44+09:00",
+   "lastSeenMs": 1796470904937,
    "status": "wait",
    "statusLabel": "상위 3개 밖",
-   "waitAt": "2026-12-04T11:51:05+09:00"
+   "waitAt": "2026-12-05T20:41:44+09:00"
   },
   "L3|applyfail|toolhealth_scan.py": {
    "key": "L3|applyfail|toolhealth_scan.py",
@@ -2016,14 +2043,14 @@
    "level": "L2",
    "kind": "usercheck-first",
    "title": "사용자 지적 U43 첫 감지(동작 수정 없음)",
-   "why": "감지기 개선안 1건 효력(2026-12-03 11:07) 뒤 2026-12-04 11:14 첫 감지 · 동작 수정 개선안 반영 없음",
+   "why": "감지기 개선안 1건 효력(2026-12-03 11:07) 뒤 2026-12-05 20:12 첫 감지 · 동작 수정 개선안 반영 없음",
    "evidence": [
     {
      "src": "S13",
-     "what": "U43 BATCH JOB 다음 항목 시작 안 됨 21분 B20261202_110738xxxx",
-     "detail": "BATCH JOB B20261202_110738xxxx VM 멀티 프로젝트 P5 팩 구분(NSCM) 단계 run, 끝 15/19, 마지막 끝 또는 시작 2026-12-04 11:14, 기준 5분 · 다음 항목 20261204080752_SELF 상태 pending · 대기 사유 앞 차례 대기: 20261204080751_SELF(다시 세운 20261204111245_SELF) · 자가진단 2026-12-04 11:25 정기 · 기록 .vibe/orch/batches/B20261202_110738xxxx.md",
-     "ms": 1796350497948,
-     "key": "S13|U43|B20261202_110738xxxx"
+     "what": "U43 BATCH JOB 다음 항목 시작 안 됨 10분 B20261202_110738xxxxxxxxxx",
+     "detail": "BATCH JOB B20261202_110738xxxxxxxxxx VM 멀티 프로젝트 P11 신규 프로젝트(설계 문서) 단계 run, 끝 40/41, 마지막 끝 또는 시작 2026-12-05 20:12, 기준 5분 · 남은 항목의 안을 찾지 못함 · 자가진단 2026-12-05 20:13 정기 · 기록 .vibe/orch/batches/B20261202_110738xxxxxxxxxx.md",
+     "ms": 1796469157866,
+     "key": "S13|U43|B20261202_110738xxxxxxxxxx"
     },
     {
      "src": "detector",
@@ -2031,10 +2058,10 @@
      "proposal": "20261202165312_SELF"
     }
    ],
-   "lastSeenAt": "2026-12-04T11:46:06+09:00",
-   "lastSeenMs": 1796352366015,
+   "lastSeenAt": "2026-12-05T20:33:15+09:00",
+   "lastSeenMs": 1796470395566,
    "status": "resolved",
-   "resolvedAt": "2026-12-04T11:47:05+09:00"
+   "resolvedAt": "2026-12-05T20:34:15+09:00"
   },
   "L2|usercheck-first|U32": {
    "key": "L2|usercheck-first|U32",
@@ -2043,14 +2070,14 @@
    "level": "L2",
    "kind": "usercheck-first",
    "title": "사용자 지적 U32 첫 감지(동작 수정 없음)",
-   "why": "감지기 개선안 1건 효력(2026-11-26 18:23) 뒤 2026-12-04 11:32 첫 감지 · 동작 수정 개선안 반영 없음",
+   "why": "감지기 개선안 1건 효력(2026-11-26 18:23) 뒤 2026-12-05 15:31 첫 감지 · 동작 수정 개선안 반영 없음",
    "evidence": [
     {
      "src": "S13",
-     "what": "U32 창 로드 뒤 컨설팅 미기동 14분",
-     "detail": "창 로드 2026-12-04 11:32(activations.jsonl) · 마지막 컨설팅 2026-12-02 14:14(진단 9건, 로드맵 7건, 개선안 5건 등록) · 주기 1일 · 창 로드 때 이미 주기 넘음 · 창 연 뒤 첫 실행 25분 고정(orch-consult.js init) · 지금까지 새 실행 기록 없음(.vibe/orch/consult/meta.json)",
-     "ms": 1796351540981,
-     "key": "S13|U32|1796351540981"
+     "what": "U32 창 로드 뒤 컨설팅 미기동 302분",
+     "detail": "창 로드 2026-12-05 15:31(activations.jsonl) · 마지막 컨설팅 2026-12-02 14:14(진단 9건, 로드맵 7건, 개선안 5건 등록) · 주기 1일 · 창 로드 때 이미 주기 넘음 · 창 연 뒤 첫 실행 25분 고정(orch-consult.js init) · 지금까지 새 실행 기록 없음(.vibe/orch/consult/meta.json)",
+     "ms": 1796452289659,
+     "key": "S13|U32|1796452289659"
     },
     {
      "src": "detector",
@@ -2058,10 +2085,10 @@
      "proposal": "20261126180937_SELF"
     }
    ],
-   "lastSeenAt": "2026-12-04T11:51:05+09:00",
-   "lastSeenMs": 1796352665572,
+   "lastSeenAt": "2026-12-05T20:41:44+09:00",
+   "lastSeenMs": 1796470904937,
    "status": "open",
-   "resolvedAt": "2026-12-04T11:46:06+09:00"
+   "resolvedAt": "2026-12-05T15:01:05+09:00"
   },
   "L2|usercheck-first|U45": {
    "key": "L2|usercheck-first|U45",
@@ -2097,14 +2124,26 @@
    "level": "L2",
    "kind": "usercheck-first",
    "title": "사용자 지적 U41 첫 감지(동작 수정 없음)",
-   "why": "감지기 개선안 1건 효력(2026-12-03 11:36) 뒤 2026-12-03 18:31 첫 감지 · 동작 수정 개선안 반영 없음",
+   "why": "감지기 개선안 1건 효력(2026-12-03 11:36) 뒤 2026-12-05 16:08 첫 감지 · 동작 수정 개선안 반영 없음",
    "evidence": [
     {
      "src": "S13",
-     "what": "U41 BATCH JOB 요청 2건 선행 파일 없음 Doc/vm_multi_project/p4/GATE_PASS",
-     "detail": "gate_blocked.jsonl 2026-12-03 04:15:42 GATE 판정 뒤에도 없음 · gate_blocked.jsonl 2026-12-03 09:10:27 막힌 요청 · gate_blocked.jsonl 2026-12-03 18:31:04 막힌 요청 · 막힌 요청 BQ20261202_110738xxxx 587분(기준 10분) · 기다리는 요청 BQ20261202_110738xxxx VM 멀티 프로젝트 P5 팩 구분(NSCM), BQ20261203_REGROUP_PV VM 멀티 프로젝트 VM 전환 연결(workbench, extension · 만들 요청 없음 · 기록 .vibe/orch/batches/B20261202_110738xxxg1.md · REPORT Doc/vm_multi_project/p4/REPORT.md",
-     "ms": 1796290264000,
-     "key": "S13|U41|Doc/vm_multi_project/p4/GATE_PASS"
+     "what": "U41 BATCH JOB 요청 1건 선행 파일 없음 Doc/vm_multi_project/hold/RESUME_SAMWON_PB",
+     "detail": "gate_blocked.jsonl 2026-12-05 16:08:03 막힌 요청 · 막힌 요청 BQ20261205_SAMWON_PB 269분(기준 10분) · 기다리는 요청 BQ20261205_SAMWON_PB SAMWON·PowerBuilder 상세 재개(P7 남은 일) · 만들 요청 없음 · 기록 .vibe/orch/batches/B20261202_110738xxxxxxg1.md · REPORT Doc/vm_multi_project/hold/REPORT.md",
+     "ms": 1796454483000,
+     "key": "S13|U41|Doc/vm_multi_project/hold/RESUME_SAMWON_PB"
+    },
+    {
+     "src": "detector",
+     "what": "20261202132921_SELF 사용자 지적 감지기 추가 U41 batchGateBlocked: VMO BATCH JOB 요청 13건(P1~ 효력 2026-12-03 11:36",
+     "proposal": "20261202132921_SELF"
+    },
+    {
+     "src": "S13",
+     "what": "U41 BATCH JOB 요청 2건 선행 파일 없음 Doc/vm_multi_project/p7/GATE_PASS",
+     "detail": "gate_blocked.jsonl 2026-12-05 16:08:03 GATE 판정 뒤에도 없음 · gate_blocked.jsonl 2026-12-05 16:11:24 막힌 요청 · gate_blocked.jsonl 2026-12-05 16:11:24 막힌 요청 · 막힌 요청 BQ20261202_110738xxxxxxx 261분(기준 10분) · 막힌 요청 BQ20261202_110738xxxxxxxx 261분(기준 10분) · 기다리는 요청 BQ20261202_110738xxxxxxx VM 멀티 프로젝트 P8 SAMWON 시범, BQ20261202_110738xxxxxxxx VM 멀티 프로젝트 P13 PB 유지보수 팩(설치 전 부분) · 만들 요청 없음 · 기록 .vibe/orch/batches/B20261202_110738xxxxxxg1.md · REPORT Doc/vm_multi_project/p7/REPORT.md",
+     "ms": 1796454752627,
+     "key": "S13|U41|Doc/vm_multi_project/p7/GATE_PASS"
     },
     {
      "src": "detector",
@@ -2112,9 +2151,9 @@
      "proposal": "20261202132921_SELF"
     }
    ],
-   "lastSeenAt": "2026-12-03T19:33:32+09:00",
-   "lastSeenMs": 1796294012256,
-   "status": "resolved",
+   "lastSeenAt": "2026-12-05T20:41:44+09:00",
+   "lastSeenMs": 1796470904937,
+   "status": "open",
    "resolvedAt": "2026-12-03T19:55:38+09:00"
   },
   "L2|usercheck-first|U37": {
@@ -2124,14 +2163,14 @@
    "level": "L2",
    "kind": "usercheck-first",
    "title": "사용자 지적 U37 첫 감지(동작 수정 없음)",
-   "why": "감지기 개선안 1건 효력(2026-12-02 06:09) 뒤 2026-12-04 07:30 첫 감지 · 동작 수정 개선안 반영 없음",
+   "why": "감지기 개선안 1건 효력(2026-12-02 06:09) 뒤 2026-12-05 15:20 첫 감지 · 동작 수정 개선안 반영 없음",
    "evidence": [
     {
      "src": "S13",
-     "what": "U37 VMO 지금 실행 중에 BATCH JOB 없음 B20261202_110738xxxg2",
-     "detail": "BATCH JOB B20261202_110738xxxg2 VM 멀티 프로젝트 P4 도구의 맥락 읽기 GATE 판정 단계 run · 화면 보고 2026-12-04 07:30 카드 없음",
-     "ms": 1796337022159,
-     "key": "S13|U37|card|B20261202_110738xxxg2"
+     "what": "U37 VMO 지금 실행 중에 BATCH JOB 없음 B20261202_110738xxxxxxg1",
+     "detail": "BATCH JOB B20261202_110738xxxxxxg1 VM 멀티 프로젝트 P7 SAMWON 팩 GATE 판정 단계 run · 화면 보고 2026-12-05 15:20 카드 없음",
+     "ms": 1796451640869,
+     "key": "S13|U37|card|B20261202_110738xxxxxxg1"
     },
     {
      "src": "detector",
@@ -2139,10 +2178,10 @@
      "proposal": "20261130171412_SELF"
     }
    ],
-   "lastSeenAt": "2026-12-04T07:37:49+09:00",
-   "lastSeenMs": 1796337469638,
+   "lastSeenAt": "2026-12-05T16:02:05+09:00",
+   "lastSeenMs": 1796454125875,
    "status": "resolved",
-   "resolvedAt": "2026-12-04T07:39:49+09:00"
+   "resolvedAt": "2026-12-05T16:04:58+09:00"
   },
   "L4|useraxis|cpuMetricMismatch": {
    "key": "L4|useraxis|cpuMetricMismatch",
@@ -2159,6 +2198,16 @@
      "doc": ".vibe/orch/vision/concept_20261204_L4_useraxis_cpuMetricMismatch.md",
      "summary": "VMO 의 CPU 값은 2초 구간 1개를 확장 호스트 타이머로 재서 화면 표시와 입장 판단에 같이 씀. 작업관리자, run_verify 입장 판단과 재는 방법과 구간이 달라 12-03 지적 7건(U51, U53~U58)이 났음. 권장안은 측정 원천을 Windows 성능 카운터 하나로 모으고, 화면에 1초 값과 30초 평균을 이름 붙여 보이며, 입장 판단은 평균으로 하는 것임.",
      "log": ".vibe\\logs\\2026-12-04T04-27-21_claude_orch.log"
+    },
+    {
+     "at": "2026-12-05T14:00:04+09:00",
+     "ms": 1796446804984,
+     "level": "L4",
+     "proposal": "",
+     "proposals": [],
+     "doc": ".vibe/orch/vision/concept_20261205_L4_useraxis_cpuMetricMismatch.md",
+     "summary": "12-04 04:29 개념 재정립 뒤 33시간 동안 CPU 측정 코드는 바뀌지 않았음. 비교 기록 243행에서 VMO 값이 Windows 값보다 15 이상 높은 행이 79건, Windows 값 50 미만인 행이 34건으로 같은 차이가 계속됨. 원인과 대상이 같은 안 20261204042902_VISION 이 승인 대기(pending, 반영 이력 0건)라서 새 안 대신 dupOf 로 그 안을 가리키고, 문서에는 최신 측정값과 바뀐 줄 번호를 반영함.",
+     "log": ".vibe\\logs\\2026-12-05T13-58-29_claude_orch.log"
     }
    ],
    "level": "L4",
@@ -2209,8 +2258,8 @@
      "ms": 1796276040000
     }
    ],
-   "lastSeenAt": "2026-12-04T11:51:05+09:00",
-   "lastSeenMs": 1796352665572,
+   "lastSeenAt": "2026-12-05T20:41:44+09:00",
+   "lastSeenMs": 1796470904937,
    "status": "open"
   },
   "L3|recur|orch-improve.js": {
@@ -2238,25 +2287,25 @@
    "evidence": [
     {
      "src": "S8",
-     "what": "개선안 반영 뒤 같은 사건 2건: 작업 모드 대기 경로(holdPreflight)에서 사람 승인 이력 '승인' 줄을 남김",
-     "detail": "개선안 20261202092745_INC 반영 2026-12-04 02:48 · 재발 20261204_112013_R12_ALL, 20261204_072239_R12_ALL",
+     "what": "개선안 반영 뒤 같은 사건 3건: 작업 모드 대기 경로(holdPreflight)에서 사람 승인 이력 '승인' 줄을 남김",
+     "detail": "개선안 20261202092745_INC 반영 2026-12-04 02:48 · 재발 20261204_183036_R12_ALL, 20261204_112013_R12_ALL, 20261204_072239_R12_ALL",
      "proposal": "20261202092745_INC",
      "ms": 0,
      "floorMs": 1796320091836
     },
     {
      "src": "S8",
-     "what": "개선안 반영 뒤 같은 사건 4건: 같은 사유로 막힌 승인 안의 다음 시도 시각 갱신(기존 안 20261201193936_SELF 와 같음, 새",
-     "detail": "개선안 20261202092744_INC 반영 2026-12-04 02:34 · 재발 20261204_112013_R12_ALL, 20261204_072239_R12_ALL, 20261204_070355_R12_ALL, 20261204_065527_R12_ALL",
+     "what": "개선안 반영 뒤 같은 사건 5건: 같은 사유로 막힌 승인 안의 다음 시도 시각 갱신(기존 안 20261201193936_SELF 와 같음, 새",
+     "detail": "개선안 20261202092744_INC 반영 2026-12-04 02:34 · 재발 20261204_183036_R12_ALL, 20261204_112013_R12_ALL, 20261204_072239_R12_ALL, 20261204_070355_R12_ALL",
      "proposal": "20261202092744_INC",
      "ms": 0,
      "floorMs": 1796319244769
     }
    ],
-   "lastSeenAt": "2026-12-04T11:51:05+09:00",
-   "lastSeenMs": 1796352665572,
-   "status": "open",
-   "resolvedAt": "2026-12-04T10:23:10+09:00"
+   "lastSeenAt": "2026-12-04T19:13:20+09:00",
+   "lastSeenMs": 1796379200624,
+   "status": "resolved",
+   "resolvedAt": "2026-12-04T19:14:36+09:00"
   },
   "L3|applyfail|p1_scratch": {
    "key": "L3|applyfail|p1_scratch",
@@ -2274,6 +2323,18 @@
      "doc": "",
      "summary": "20261202163134_SELF(C:/Users/LG/p1_scratch 삭제)가 12-03 11:59, 12-04 08:00 두 번 반영 실패했다. 공통 원인은 승인 판정(autoEligible)과 반영 실행(runClaude 의 --add-dir, allowedTools)이 저장소 밖 경로 목록을 따로 들고 있고, 반영 전 준비 확인이 실행 세션이 처리할 수 있는지를 보지 않는 설계다. 승인 경로를 --add-dir 로 넘기는 부분은 열린 안 20261204085337_INC 와 같아 dupOf 로 두고, 준비 확인이 실행 세션과 같은 폴더 목록을 읽어 처리할 수 없는 안은 Claude 를 부르지 않게 하는 구조 개선 1건을 낸다.",
      "log": ".vibe\\logs\\2026-12-04T09-03-32_claude_orch.log"
+    },
+    {
+     "at": "2026-12-05T14:09:07+09:00",
+     "ms": 1796447347988,
+     "level": "L3",
+     "proposal": "20261205140907_SELF",
+     "proposals": [
+      "20261205140907_SELF"
+     ],
+     "doc": "",
+     "summary": "p1_scratch 묶음의 반영 실패 3건(12-03 11:59, 12-04 08:00, 09:44)은 모두 20261202163134_SELF 한 안에서 났다. 원인인 반영 세션 작업 폴더 범위는 12-04 11:05 applyPerm(orch-improve.js:512~516, orch-agent.js:331, CHANGELOG.md:2889)으로 고쳐졌고 11:34 원인 진단도 다시 시도로 정했다. 그런데 사다리 반영 실패 집계(orch-ladder.js:101)는 실패 줄 문구와 7일 범위만 보고 원인 진단 결과(repair)와 앞 진단 뒤 새 실패 수를 보지 않아, 새 실패 0건인 묶음을 12-05 14:06 에 다시 진단했다(사다리 진단 1회 1.09 USD, events.jsonl:20533).",
+     "log": ".vibe\\logs\\2026-12-05T14-06-48_claude_orch.log"
     }
    ],
    "level": "L3",
@@ -2303,8 +2364,8 @@
      "ms": 1796345061000
     }
    ],
-   "lastSeenAt": "2026-12-04T11:51:05+09:00",
-   "lastSeenMs": 1796352665572,
+   "lastSeenAt": "2026-12-05T20:41:44+09:00",
+   "lastSeenMs": 1796470904937,
    "status": "open",
    "resolvedAt": "2026-12-04T10:23:10+09:00"
   },
@@ -2336,8 +2397,342 @@
    "lastSeenMs": 1796347775076,
    "status": "resolved",
    "resolvedAt": "2026-12-04T10:31:36+09:00"
+  },
+  "L3|applyfail|run_verify.py": {
+   "key": "L3|applyfail|run_verify.py",
+   "firstAt": "2026-12-04T16:43:57+09:00",
+   "runs": [],
+   "level": "L3",
+   "kind": "applyfail",
+   "title": "run_verify.py 대상 개선안 반영 실패 2건(7일)",
+   "why": "반영 실패 2건 ≥ 2",
+   "evidence": [
+    {
+     "src": "apply",
+     "what": "20261202141410_VISION_2 컨설팅: run_verify 시작 구간 순서를 진입 확인 → 엔진 점검으로 바꿈(진입 실패면 엔진 점검 생략",
+     "detail": "반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_gate_why.js 실패: exit 1 · PASS 3 · FAIL 7 · FAIL 차단 문구 1줄에 GEN_SMOKE 와 첫 신규 실패, 건수, 종료 코드 13 [1,[],\"py\\\", line 1056, in dbwin_acquire\\r\\n    fd = os.open(fp, os.O_CREAT | os.O_EXCL | os.O_WRONLY)\\r\\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ / FAIL 원인이 다르면 사건 서명이 다름",
+     "proposal": "20261202141410_VISION_2",
+     "ms": 1796370229000
+    },
+    {
+     "src": "apply",
+     "what": "20261201204532_INC 20261201072653_INC 의 recurSig 에서 규칙 R4 를 뺌(입장 순서만 바꾸면 R4 는 남",
+     "detail": "반영 실패. 반영 안 됨: targets 의 run_verify.py 에 고칠 줄 없음(before_after 에 '코드 변경 없음'). 고칠 값은 targets 밖 .vibe/orch/proposals/20261201072653_INC.json recurSig 임. orch-recursig.js:25-26 이 한글로 시작하는 조건을 버려 지금 바꾸면 추월 재발을 0건으로 셈. 선행 · 대상 파일 1개 복원",
+     "proposal": "20261201204532_INC",
+     "ms": 1796166633000
+    }
+   ],
+   "lastSeenAt": "2026-12-04T16:44:36+09:00",
+   "lastSeenMs": 1796370276771,
+   "status": "resolved",
+   "resolvedAt": "2026-12-04T16:53:49+09:00"
+  },
+  "L3|applyfail|job-runner.js": {
+   "key": "L3|applyfail|job-runner.js",
+   "firstAt": "2026-12-04T19:00:56+09:00",
+   "runs": [],
+   "level": "L3",
+   "kind": "applyfail",
+   "title": "job-runner.js 대상 개선안 반영 실패 2건(7일)",
+   "why": "반영 실패 2건 ≥ 2",
+   "evidence": [
+    {
+     "src": "apply",
+     "what": "20261204150426_SELF VMW 에서 입장 대기(admit, busy) 중인 화면도 Workbench 상단에 대기 사유 표시(확인 명",
+     "detail": "반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_job_runner.js 실패: exit 1 · PASS 48 · FAIL 1 · FAIL waitAt 지우는 곳: 실행 시작, 대기 복귀, 다시 불러오기, 중지  / SOME FAIL · 구문 검사 82개 파일 통과, 시험 227/228개 파일 통과(PASS 5363, FAIL 1), 정의 정합 통과, 문장 규칙 위반 2 → 2, 시험 다시 실행 1개 파일 20.7초(다시 실패 1) · 대상 파일 87개 복원(job-runner.js AI 편집 8건만 되돌림(반영 전과 같음",
+     "proposal": "20261204150426_SELF",
+     "ms": 1796378449000
+    },
+    {
+     "src": "apply",
+     "what": "20261202022014_SELF VMW 에서 입장 대기(admit, busy) 중인 화면도 Workbench 상단에 대기 사유 표시",
+     "detail": "반영 실패. 결과 JSON 없음 · 대상 파일 62개 복원(job-runner.js AI 편집 8건만 되돌림(반영 전과 같음) / workbench.js AI 편집 2건만 되돌림(다른 쪽 편집 유지) / t_wb_jobstop.js AI 편집 1건만 되돌림(반영 전과 같음)) · 대상 밖 변경 Doc/_doc_style/workbench.js.style.csv, Doc/verify/_TWO_SCREENS_DECISIONS.md, tools/Harness/gate_baseline.tsv, tools/VibeManager/test/t_",
+     "proposal": "20261202022014_SELF",
+     "ms": 1796364160000
+    }
+   ],
+   "lastSeenAt": "2026-12-04T19:08:21+09:00",
+   "lastSeenMs": 1796378901849,
+   "status": "resolved",
+   "resolvedAt": "2026-12-04T19:13:20+09:00"
+  },
+  "L3|edits|pack.json": {
+   "key": "L3|edits|pack.json",
+   "firstAt": "2026-12-05T01:41:29+09:00",
+   "runs": [
+    {
+     "at": "2026-12-05T14:11:56+09:00",
+     "ms": 1796447516180,
+     "level": "L3",
+     "proposal": "20261205141154_SELF",
+     "proposals": [
+      "20261205141154_SELF",
+      "20261205141155_SELF"
+     ],
+     "doc": "",
+     "summary": "pack.json 7일 결함 수정 154건(stats.json byFile, 12-05 143건, 12-04 11건) 대부분은 BATCH JOB 묶음 끝 되돌림 반복에서 나왔습니다. 개선안 20261204230917_SELF(powerbuilder 팩), 20261204230932_SELF(sp-first 팩), 20261204233545_SELF(react19-vite-tailwind 팩) 등 팩 반영 안이 12-04 23:42 ~ 12-05 10:27 동안 반영과 되돌림을 되풀이했고, 반영 절과 되돌림 절이 매번 결함 수정 1건으로 세어졌습니다. 반영과 되돌림 반복 자체는 2026-12-05 09:56 CHANGELOG 절(orch-improve.js laterFix, EARLY_REVERT_MAX 3)",
+     "log": ".vibe\\logs\\2026-12-05T14-09-08_claude_orch.log"
+    }
+   ],
+   "level": "L3",
+   "kind": "edits",
+   "title": "pack.json 7일 결함 수정 156건 · 요청 0건, 문구 0건(표시만)",
+   "why": "결함 수정 156건 ≥ 4(상위 3개) · 요청 0건, 문구 0건(표시만)",
+   "evidence": [
+    {
+     "src": "S9",
+     "what": "pack.json 7일 결함 수정 156건",
+     "detail": "2026-11-29 부터, 전체 156건, 세션 수정 0건",
+     "defect": 156,
+     "request": 0,
+     "style": 0,
+     "propagate": 0
+    }
+   ],
+   "lastSeenAt": "2026-12-05T20:41:44+09:00",
+   "lastSeenMs": 1796470904937,
+   "status": "wait",
+   "statusLabel": "새 결함 0건(기준 4)",
+   "waitAt": "2026-12-05T20:41:44+09:00"
+  },
+  "L3|edits|contract.js": {
+   "key": "L3|edits|contract.js",
+   "firstAt": "2026-12-05T01:41:29+09:00",
+   "runs": [
+    {
+     "at": "2026-12-05T14:15:05+09:00",
+     "ms": 1796447705355,
+     "level": "L3",
+     "proposal": "20261205141503_SELF",
+     "proposals": [
+      "20261205141503_SELF",
+      "20261205141504_SELF"
+     ],
+     "doc": "",
+     "summary": "contract.js 7일 결함 148건은 tools/packs 아래 서로 다른 경로 10개의 contract.js 를 새로 만드는 개선안 10건이 묶음 끝 되돌림으로 반영 31번까지 되풀이된 기록을, 이력 집계가 파일 이름으로 합산하고 새 파일 생성 절까지 결함으로 센 값임. 되풀이 자체는 2026-12-05 09:56 절(EARLY_REVERT_MAX, laterFix)이 막았고 마지막 되돌림 절은 10:08 이며, 되돌림 절과 재반영 집계 제외는 대기 중인 20261205141154_SELF 가 맡음. 남은 공통 원인은 같은 이름 다른 경로 합산(contract.js, pack.json, selftest.js)과 새 파일 생성 절의 결함 분류라 이 둘을 개선안으로 냄.",
+     "log": ".vibe\\logs\\2026-12-05T14-11-56_claude_orch.log"
+    }
+   ],
+   "level": "L3",
+   "kind": "edits",
+   "title": "contract.js 7일 결함 수정 148건 · 요청 0건, 문구 0건(표시만)",
+   "why": "결함 수정 148건 ≥ 4(상위 3개) · 요청 0건, 문구 0건(표시만)",
+   "evidence": [
+    {
+     "src": "S9",
+     "what": "contract.js 7일 결함 수정 148건",
+     "detail": "2026-11-29 부터, 전체 148건, 세션 수정 0건",
+     "defect": 148,
+     "request": 0,
+     "style": 0,
+     "propagate": 0
+    }
+   ],
+   "lastSeenAt": "2026-12-05T20:41:44+09:00",
+   "lastSeenMs": 1796470904937,
+   "status": "wait",
+   "statusLabel": "새 결함 0건(기준 4)",
+   "waitAt": "2026-12-05T20:41:44+09:00"
+  },
+  "L3|edits|selftest.js": {
+   "key": "L3|edits|selftest.js",
+   "firstAt": "2026-12-05T02:44:08+09:00",
+   "runs": [
+    {
+     "at": "2026-12-05T14:17:08+09:00",
+     "ms": 1796447828363,
+     "level": "L3",
+     "proposal": "20261205141707_SELF",
+     "proposals": [
+      "20261205141707_SELF"
+     ],
+     "doc": "",
+     "summary": "selftest.js 7일 결함 수정 120건은 tools/packs 아래 경로가 다른 selftest.js 10개를 이름 하나로 합친 값이고, 개선안 4건(20261204233833_SELF 31절, 20261204230932_SELF 30절, 20261204233642_SELF 30절, 20261204233545_SELF 22절)의 재반영 절이 매번 1건씩 들어간 값임. 120절 모두 원인 줄이 없는 새 팩 생성 절(BATCH JOB 요청 selfKey BQ|BQ20261202_110738xxxxxx)인데 개선안 id 가 SELF 라 결함 수정으로 분류됨. 공통 원인 3건 모두 대기 개선안이 맡고 있어 새 안은 dupOf 로만 적음.",
+     "log": ".vibe\\logs\\2026-12-05T14-15-05_claude_orch.log"
+    }
+   ],
+   "level": "L3",
+   "kind": "edits",
+   "title": "selftest.js 7일 결함 수정 122건 · 요청 0건, 문구 0건(표시만)",
+   "why": "결함 수정 122건 ≥ 4(상위 3개) · 요청 0건, 문구 0건(표시만)",
+   "evidence": [
+    {
+     "src": "S9",
+     "what": "selftest.js 7일 결함 수정 122건",
+     "detail": "2026-11-29 부터, 전체 122건, 세션 수정 0건",
+     "defect": 122,
+     "request": 0,
+     "style": 0,
+     "propagate": 0
+    }
+   ],
+   "lastSeenAt": "2026-12-05T20:41:44+09:00",
+   "lastSeenMs": 1796470904937,
+   "status": "wait",
+   "statusLabel": "새 결함 0건(기준 4)",
+   "waitAt": "2026-12-05T20:41:44+09:00"
+  },
+  "L3|applyfail| (신규)": {
+   "key": "L3|applyfail| (신규)",
+   "firstAt": "2026-12-05T11:11:31+09:00",
+   "runs": [
+    {
+     "at": "2026-12-05T14:06:48+09:00",
+     "ms": 1796447208261,
+     "level": "L3",
+     "proposal": "20261205140646_SELF",
+     "proposals": [
+      "20261205140646_SELF",
+      "20261205140647_SELF"
+     ],
+     "doc": "",
+     "summary": "반영 실패 2건(20261204230943_SELF, 20261202234725_SELF_2)은 BATCH JOB 범위 확정에서 나온 작업 항목입니다. 대상은 결과 폴더뿐이고, verify에는 대상 밖 파일 상태로 정해지는 절대값(위반 0, run_all FAIL 0, 차이 0)이 적혀 있었습니다. 작업이 실제 결함을 찾자 그 결과가 반영 실패로 처리되었고, 대상이 폴더라서 사본, 복원, 대상 안팎 구분이 파일 단위로만 동작해 실패 기록에 '복원 실패 1개'와 대상 밖 변경 오표시가 남았습니다.",
+     "log": ".vibe\\logs\\2026-12-05T14-04-28_claude_orch.log"
+    }
+   ],
+   "level": "L3",
+   "kind": "applyfail",
+   "title": " (신규) 대상 개선안 반영 실패 2건(7일)",
+   "why": "반영 실패 2건 ≥ 2",
+   "evidence": [
+    {
+     "src": "apply",
+     "what": "20261204230943_SELF 문장 규칙 검사",
+     "detail": "반영 실패. 검증 실패: 실행한 항목 실패 1건(v1). 2026-12-05 13:27 실행. 반영 전 = _doc_style 폴더 없음, 위반 수 미측정. 반영 뒤 = 문장 160개 중 위반 1건(sp-first.md 26행, 추상어 '여러 화면'). 위반 없는 파일은 csv 를 만들지 않아 폴더에 sp-first.md.style.csv 1개만 있음 · 대상 파일 0개 복원 · 복원 실패 1개 · 대상 밖 변경 Doc/vm_multi_project/p7/_doc_style/sp-first.md.style.csv 는 AI 가 고치지",
+     "proposal": "20261204230943_SELF",
+     "ms": 1796444839000
+    },
+    {
+     "src": "apply",
+     "what": "20261202234725_SELF_2 10 묶음1 게이트 1~5",
+     "detail": "반영 실패. 검증 실패: 실행한 항목 실패 1건(v1). 반영 전 → 반영 뒤. p4_bundle.py status B1: 01:57:56 '원장 212개, 원장과 다름 183개, STOP 없음' → 02:01:09 '원장 212개, 원장과 다름 0개, STOP 있음'. gates B1: gate1 실패 처리(rc 0, 마지막 줄 'RESULT {...ok:true, pass:4020, fail:0}' 을 도구가 · 대상 파일 0개 복원 · 대상 밖 변경 tools/Harness/verify/checklist_run.py, tool",
+     "proposal": "20261202234725_SELF_2",
+     "ms": 1796230907000
+    }
+   ],
+   "lastSeenAt": "2026-12-05T14:32:28+09:00",
+   "lastSeenMs": 1796448748661,
+   "status": "resolved",
+   "resolvedAt": "2026-12-05T14:37:54+09:00"
+  },
+  "L2|usercheck-first|U47": {
+   "key": "L2|usercheck-first|U47",
+   "firstAt": "2026-12-05T11:26:18+09:00",
+   "runs": [],
+   "level": "L2",
+   "kind": "usercheck-first",
+   "title": "사용자 지적 U47 첫 감지(동작 수정 없음)",
+   "why": "감지기 개선안 1건 효력(2026-12-03 09:35) 뒤 2026-12-05 11:24 첫 감지 · 동작 수정 개선안 반영 없음",
+   "evidence": [
+    {
+     "src": "S13",
+     "what": "U47 BATCH JOB 항목 반영 2회 실패 20261204230926_SELF",
+     "detail": "BATCH JOB B20261202_110738xxxxxx 목록 항목 20261204230926_SELF 화면 3개 Fact Pack 생성 · 실패 2026-12-05 11:11 apply-failed, 2026-12-05 11:24 apply-failed(events.jsonl selfcheck.autoapply) · 실패 뒤 반영 성공 없음 · 지금 상태 apply-failed",
+     "ms": 1796437478737,
+     "key": "S13|U47|20261204230926_SELF"
+    },
+    {
+     "src": "detector",
+     "what": "20261202233533_SELF 사용자 지적 감지기 추가 U47 gatePassRepeatFail: VMO BATCH JOB GATE_PAS 효력 2026-12-03 09:35",
+     "proposal": "20261202233533_SELF"
+    }
+   ],
+   "lastSeenAt": "2026-12-05T12:12:03+09:00",
+   "lastSeenMs": 1796440323909,
+   "status": "resolved",
+   "resolvedAt": "2026-12-05T12:25:10+09:00"
+  },
+  "L4|useraxis|extHostBlock": {
+   "key": "L4|useraxis|extHostBlock",
+   "firstAt": "2026-12-05T15:03:05+09:00",
+   "runs": [
+    {
+     "at": "2026-12-05T15:05:58+09:00",
+     "ms": 1796450758498,
+     "level": "L4",
+     "proposal": "20261205150557_VISION",
+     "proposals": [
+      "20261205150557_VISION"
+     ],
+     "doc": ".vibe/orch/vision/concept_20261205_L4_useraxis_extHostBlock.md",
+     "summary": "12-03 대책(VM 을 별도 확장 실행 프로세스로 분리, 세션 기록 스캔 2곳과 S1 을 worker 로 이전) 뒤에도 VM 확장 실행 프로세스 멈춤은 12-04 1,096건 10,328초, 12-05 00:00~15:03 756건 13,604초(60초 이상 44건)로 줄지 않았고, 절반(406/756)은 멈춘 작업 이름이 없음. 고칠 것은 멈춘 함수를 찾아 하나씩 옮기는 방식이 아니라 VMO 판단 작업을 어디서 돌리는가라는 개념이라 보고, VMO 엔진을 별도 프로세스로 옮기는 안(B)을 권장함. 같은 대상 파일 extension.js, orch-selfcheck.js 를 세션 d352ef74 가 고치는 중이며, U62 감지기 추가안 20261205150224_SELF 는 원인 일부만 같아 dupOf 를 ",
+     "log": ".vibe\\logs\\2026-12-05T15-03-05_claude_orch.log"
+    }
+   ],
+   "level": "L4",
+   "kind": "useraxis",
+   "title": "같은 축 사용자 지적 3건(extHostBlock, 7일)",
+   "why": "같은 목적 키 지적 3건 ≥ 3 · 같은 목적 반영 개선안 없음",
+   "evidence": [
+    {
+     "src": "user",
+     "what": "U62 2026-12-03 22:42 extHostBlock",
+     "detail": "방금 입력한 프롬프트가 보이지 않습니다.",
+     "ms": 1796305320000
+    },
+    {
+     "src": "user",
+     "what": "U63 2026-12-03 22:44 extHostBlock",
+     "detail": "방금의 경우 VMA 에서 입력한 프롬프트가 보이지도 않고 진행이 되지도 않았습니다. 그리고 클로드코드창을 열었는데도 반응이 없었습니다. 왜 그랬는지 이유를 알려주세요.",
+     "ms": 1796305440000
+    },
+    {
+     "src": "user",
+     "what": "U64 2026-12-03 22:48 extHostBlock",
+     "detail": "VS Code 확장 실행 프로세스(Extension Host)가 약 11분 동안 멈춘 데 있습니다 - 에서 Extension Host 가 멈춘 이유가 무었인가요? 자주 멈추는 현상이 발생하는 것 같은데, 원인이 무엇이고 안멈출 수 있는 방법은 없나요?",
+     "ms": 1796305680000
+    }
+   ],
+   "lastSeenAt": "2026-12-05T20:41:44+09:00",
+   "lastSeenMs": 1796470904937,
+   "status": "open"
+  },
+  "L4|useraxis|postReportTail": {
+   "key": "L4|useraxis|postReportTail",
+   "firstAt": "2026-12-05T15:03:05+09:00",
+   "runs": [
+    {
+     "at": "2026-12-05T15:08:54+09:00",
+     "ms": 1796450934645,
+     "level": "L4",
+     "proposal": "20261205150853_VISION",
+     "proposals": [
+      "20261205150853_VISION"
+     ],
+     "doc": ".vibe/orch/vision/concept_20261205_L4_useraxis_postReportTail.md",
+     "summary": "VMA 는 보고 뒤 남은 작업을 프로세스 살아 있음과 백그라운드 표시로만 판단합니다. 그 작업이 이 요청에 필요한 것인지, 다른 세션 작업인지는 보지 않습니다. 12-03 보완(bgOnly) 뒤인 12-04 VMA 창1 실행 2건에서 사용자 입력 없는 결과가 10회 나왔고, 실행은 보고 뒤 8분 25초와 15분 56초 더 이어졌습니다. 개념을 '요청 소유 기준(이 요청 작업은 끝까지 기다려 보고 1회, 다른 세션 감시는 실행에서 떼어 VMO 로 넘김)'으로 바꾸는 core 안 1건을 올립니다.",
+     "log": ".vibe\\logs\\2026-12-05T15-05-58_claude_orch.log"
+    }
+   ],
+   "level": "L4",
+   "kind": "useraxis",
+   "title": "같은 축 사용자 지적 3건(postReportTail, 7일)",
+   "why": "같은 목적 키 지적 3건 ≥ 3 · 같은 목적 반영 개선안 없음",
+   "evidence": [
+    {
+     "src": "user",
+     "what": "U66 2026-12-03 23:39 postReportTail",
+     "detail": "VMA 에서 보고 완료 후 후속작업에 시간이 많이 소요되는 것 같은데 원인 확인 해주세요.",
+     "ms": 1796308740000
+    },
+    {
+     "src": "user",
+     "what": "U67 2026-12-03 23:54 postReportTail",
+     "detail": "VMA 에서 계속 후속 작업 하는 것 같은데, 무슨 작업 하는지 다시 확인해주세요.",
+     "ms": 1796309640000
+    },
+    {
+     "src": "user",
+     "what": "U68 2026-12-03 23:55 postReportTail",
+     "detail": "VMA 가 다른 세션의 작업 때문에 계속 후속작업을 하면 안된다고 이전에 전달했습니다. VMA 후속작업 종료시켜 주세요",
+     "ms": 1796309700000
+    }
+   ],
+   "lastSeenAt": "2026-12-05T20:41:44+09:00",
+   "lastSeenMs": 1796470904937,
+   "status": "open"
   }
  },
- "day": "2026-12-04",
- "dayRuns": 8
+ "day": "2026-12-05",
+ "dayRuns": 10
 }

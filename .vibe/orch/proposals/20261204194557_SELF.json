@@ -1,0 +1,131 @@
+{
+  "id": "20261204194557_SELF",
+  "at": "2026-12-04T19:45:57+09:00",
+  "ms": 1796381157763,
+  "source": "self",
+  "status": "applied",
+  "sig": "스킬 표 시험 내려받기 n",
+  "title": "스킬 표 시험(내려받기 0)",
+  "evidence": "요청 글 '이 BATCH JOB 안에서는 내려받지 않음'",
+  "targets": [
+    "Doc/vm_multi_project/p6/skills_test.json (신규)"
+  ],
+  "before_after": "없음 → NSCM 과 시험 프로젝트 3종의 스킬 표 행, 상태별 건수. 시험 전후 ~/.claude/skills, .claude/skills 목록 sha256, 외부 호출 0",
+  "verify": "skills_test.json 폴더 sha256 전후 같음, 설치 호출 0",
+  "rollback": "결과 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T21:55:43+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T21:55:46+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5837, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 21:51:07), 정의 정합 통과 · 백업 태그 20261204_self2155"
+    },
+    {
+      "at": "2026-12-04T21:55:50+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04 21:58:24",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-04T21:58:24+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-04 21:58:28",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261204215826_SELF"
+    },
+    {
+      "at": "2026-12-04T21:58:28+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전: skills_test.json 없음, 21:57:31 미리 실행(결과는 %TEMP%) sha 같음, 외부 호출 0 → 반영 뒤 21:57:48: pass=true shaSame=true externalCalls=0, NSCM 필요 6/설치됨 6/없음 0, 전환 5/5/0, 신규 5/4/1, 유지보수 2/1/1. 21:57:54 재측정 sha 같음 · 변경 2개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-04T21-55-51_20261204194557SELF_claude_orch.log",
+      "sec": 149,
+      "costUsd": 1.0728144,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p6/skills_test.json"
+      ]
+    },
+    {
+      "at": "2026-12-04T22:00:00+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5837, FAIL 0), 정의 정합 통과"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796388942551,
+  "autoFp": "952f21996d",
+  "applyStartMs": 1796388950543,
+  "aiEndMs": 1796389100847,
+  "verifyJudge": {
+    "at": "2026-12-04T21:58:24+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261204_self2155",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796389104668,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node %TEMP%\\vm_p6_skills_test.js C:/Projects/NSCM Doc/vm_multi_project/p6/skills_test.json (2026-12-04 21:57:48) 출력 'pass=true shaSame=true externalCalls=0'. 사용자 스킬 16개 d95cdc4627e55f13e3f5642c70f215a3fc8627420765f40bab65c76666c2d7b1 → 같음, 프로젝트 .claude/skills 2개 2e02bbc6885a468b1a972f8b95c115f79e32d48806df58e3df115d46c25d95ef → 같음. 21:57:54 재측정도 같음. 외부 호출 0(child_process, http, https, net, tls, dns, fetch 감시). 승인 없는 설치 거부, 이름 형식 오류 거부, 승인 뒤 계획만 돌려줌"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p6/skills_test.json"
+    ],
+    "verify_result": "반영 전: skills_test.json 없음, 21:57:31 미리 실행(결과는 %TEMP%) sha 같음, 외부 호출 0 → 반영 뒤 21:57:48: pass=true shaSame=true externalCalls=0, NSCM 필요 6/설치됨 6/없음 0, 전환 5/5/0, 신규 5/4/1, 유지보수 2/1/1. 21:57:54 재측정 sha 같음",
+    "note": "시험 스크립트는 저장소 밖 %TEMP%\\vm_p6_skills_test.js(읽기만). 시험 3종은 임시 루트에 파일을 만들지 않고 프로젝트 값만 넘기며, 팩은 NSCM tools/packs 에서 읽음. 같은 묶음의 create_test.*, tobe_test.json 은 읽거나 고치지 않음. 전체 시험은 실행하지 않음(VMO 게이트가 실행)",
+    "followups": [
+      {
+        "title": "필요한 스킬이 없을 때 프로젝트 스킬 초안이 생기지 않음(프로젝트에만 선언한 스킬, 팩이 없는 경우)",
+        "evidence": "skills_test.json 유지보수 시험: powerbuilder-datawindow 상태 없음, 팩 powerbuilder2025 없음, 초안 0건. vm-skills.js:105~115 는 팩이 있고 팩 필수 스킬이 없을 때만 초안을 만듦. 플랜 5.4 '맞는 스킬이 없으면(지금 PowerBuilder) 프로젝트 스킬을 만드는 BATCH JOB 초안'",
+        "targets": [
+          "tools/VibeManager/vm-skills.js"
+        ],
+        "before_after": "초안 = 팩 필수 스킬 없음일 때만 → 프로젝트 필수 스킬 없음과 팩 없는 축도 초안 1건씩(재료 = 프로젝트 분석 산출물)",
+        "verify": "node %TEMP%\\vm_p6_skills_test.js C:/Projects/NSCM - 의 유지보수 시험 초안 건수. 지금 0 → 기대 1 이상",
+        "rollback": "vm-skills.js drafts 부분 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204194557_SELF",
+  "earlyClosed": "2026-12-04T21:58:24+09:00"
+}

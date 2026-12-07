@@ -1,0 +1,89 @@
+{
+  "id": "20261205_160423_R12_ALL",
+  "at": "2026-12-05T16:04:23+09:00",
+  "ms": 1796454263807,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U32 창 로드 뒤 컨설팅 미기동 33분",
+  "screen": "",
+  "sig": "R12|S13|U32|1796452289659",
+  "count": 1,
+  "repeat": null,
+  "detail": "창 로드 2026-12-05 15:31(activations.jsonl) · 마지막 컨설팅 2026-12-02 14:14(진단 9건, 로드맵 7건, 개선안 5건 등록) · 주기 1일 · 창 로드 때 이미 주기 넘음 · 창 연 뒤 첫 실행 25분 고정(orch-consult.js init) · 지금까지 새 실행 기록 없음(.vibe/orch/consult/meta.json)",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U32|1796452289659",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-05T16:05:53+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-05T16:07:07+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 15:56:31 orch-consult.js:154 가 BATCH JOB B20261202_110738xxxxxxg1 진행 중이라 컨설팅을 보류함(events.jsonl consult.hold). U32 감지기(orch-usercheck.js:965-978)는 consult.hold 를 보지 않고 meta.json lastMs 만 봐서 fail 로 올림(대기 안 20261204044617_SELF 와 같음). 근본 원인은 BATCH JOB 이 이어서 도는 동안 보류에 상한이 없어 12-02 14:14 이후 컨설팅이 0회이고 cons · 개선안 등록 20261205160706_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-05T16-05-58_claude_orch.log",
+      "sec": 65,
+      "turns": 13,
+      "costUsd": 0.716978,
+      "files": []
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "15:56:31 orch-consult.js:154 가 BATCH JOB B20261202_110738xxxxxxg1 진행 중이라 컨설팅을 보류함(events.jsonl consult.hold). U32 감지기(orch-usercheck.js:965-978)는 consult.hold 를 보지 않고 meta.json lastMs 만 봐서 fail 로 올림(대기 안 20261204044617_SELF 와 같음). 근본 원인은 BATCH JOB 이 이어서 도는 동안 보류에 상한이 없어 12-02 14:14 이후 컨설팅이 0회이고 consult.hold 가 76건(12-03~12-05)인 것임.",
+    "dupOf": "20261204044617_SELF",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "activations.jsonl, consult/meta.json, events.jsonl consult.* 조회, orch-consult.js:138,154,203-211, orch-usercheck.js:951-978 읽기",
+        "result": "15:56:31 consult.hold 1건 확인, 15:31 뒤 consult.start 0건, consult.hold 일자별 12-03 14건, 12-04 32건, 12-05 20건"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 수정 파일 없음(C 등급). 진단 근거는 2026-12-05 16:06 events.jsonl 집계",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "컨설팅 BATCH JOB 보류 상한: 주기를 consultHoldMaxHours(기본 24)시간 넘긴 보류는 BATCH JOB 항목 사이 빈 때에 실행",
+      "level": "L3",
+      "levelWhy": "같은 원인(BATCH JOB 보류에 상한 없음)으로 U32 사건 되풀이, 대기 개선안 6건 누적(20261205145112_INC), consult.hold 76건, 12-02 14:14 이후 실행 0회",
+      "evidence": "orch-consult.js:154 batchBusy() 가 참이면 무조건 skipped, 상한 없음. events.jsonl consult.hold 12-03 14건, 12-04 32건, 12-05 20건(16:06 기준), BATCH JOB 7개가 이어서 진행. meta.json lastAt 2026-12-02 14:14:08",
+      "targets": [
+        "tools/VibeManager/orch-consult.js",
+        "tools/VibeManager/test/t_orch_consult.js"
+      ],
+      "before_after": "전: BATCH JOB 진행 중이면 주기 컨설팅이 끝없이 보류됨. 후: 마지막 실행 뒤 주기 + consultHoldMaxHours 를 넘기면 orch-batch 의 항목 사이 빈 때(실행 중 항목 0건)에 1회 실행하고 consult.hold 대신 consult.start 를 남김. 상한 안이면 종전처럼 보류",
+      "verify": "node tools/VibeManager/test/t_orch_consult.js 에 표본 2개 추가(lastMs 3일 전 + batch 진행 + 빈 때 → run 시작 / lastMs 2시간 전 + batch 진행 → hold). 지금 값: 12-02 14:14 이후 consult.start 0건. 기대값: 반영 뒤 BATCH JOB 이 계속 돌아도 24시간 안에 consult.end 1건 이상",
+      "rollback": "orch-consult.js 의 상한 분기 제거(종전 batchBusy 보류만 남김)",
+      "recurSig": {
+        "rules": [
+          "R12"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-consult.js:run",
+          "tools/VibeManager/orch-consult.js:batchBusy"
+        ],
+        "events": [
+          "consult.hold 연속, 마지막 consult.end 뒤 주기 + 24시간 초과"
+        ]
+      },
+      "impact": "fix"
+    },
+    "followups": []
+  },
+  "proposal": "20261205160706_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261205160706_INC",
+    "at": "2026-12-05T16:07:07+09:00"
+  },
+  "progressAt": "2026-12-05T16:07:07+09:00"
+}

@@ -1,0 +1,45 @@
+{
+  "id": "20261205082916_SELF",
+  "at": "2026-12-05T08:29:16+09:00",
+  "ms": 1796426956149,
+  "source": "self",
+  "status": "pending",
+  "sig": "sp first 룰 n be 인라인 sql 금지 위반 검사 위치 없음",
+  "title": "sp-first 룰 2(BE 인라인 SQL 금지) 위반 검사 위치 없음",
+  "evidence": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 95줄, 560줄 '인라인 SQL 금지'. sp-first 팩은 대소문자 검사만 구현함(이번 안 범위). express-mssql 팩의 직접 SQL 17곳 검사가 이 룰을 맡는지는 그 팩 파일을 읽지 않아 미확인",
+  "targets": [
+    "tools/packs/tobe-be/express-mssql/contract.js 또는 tools/packs/dev-mode/sp-first/contract.js"
+  ],
+  "before_after": "인라인 SQL 위반 검사 위치 미확인 → 한 곳에서 BE 소스의 SQL 문자열과 request.query 호출 목록을 냄",
+  "verify": "반영 전 미측정",
+  "rollback": "추가한 검사 함수 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 08:58:53",
+      "by": "VMO",
+      "what": "반영 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261204230932_SELF): sp-first 룰 3절 BE 인라인 SQL 금지 위반 검사 위치 없음 / Doc/VM_MULTI_PROJECT_PLAN_20261202.md 95줄, 560줄. 이 팩은 대소문자 검사만 구현함"
+    },
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230932_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

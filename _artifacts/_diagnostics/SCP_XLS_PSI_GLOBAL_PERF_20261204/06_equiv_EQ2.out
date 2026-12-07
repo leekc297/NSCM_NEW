@@ -1,0 +1,7 @@
+16:58:56 label=EQ2 opt=ds0 binds={'V_DIVISION_ID': '81', 'V_PLAN_START_YYYYMMDD': '20261116', 'P_PLAN_TYPE': 'MA', 'V_SEQ': 1, 'V_P_TO_YYYYMMDD': '20281112'} (horizon=20280402 bp=Y)
+16:59:37 prefix return=9 elapsed=41.4s gets=5010677 phys=3
+16:59:37 GT_XGLB_PSI_GLOBAL_AUTO before=464645
+16:59:37 GT_XGLB_LINE_WORKTIME=266844
+16:59:37 session optimizer_dynamic_sampling = 0
+17:00:36 NEW#1 elapsed=1.54s rowcounts=[0, 51419, 159034] gets=89012 phys=0 cpu_cs=151 total_rows=623679 md5=60c3be60a5bc7f7d2b4ea5d3359fdbe5
+17:23:46 OLD#1 제한 1000초 안에 끝나지 않음: DPY-4011: the database or network closed the connection

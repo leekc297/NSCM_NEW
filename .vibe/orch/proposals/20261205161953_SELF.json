@@ -1,0 +1,134 @@
+{
+  "id": "20261205161953_SELF",
+  "at": "2026-12-05T16:19:53+09:00",
+  "ms": 1796455193156,
+  "source": "self",
+  "status": "applied",
+  "sig": "미검증 집계에서 프로젝트 종류 대상 아님 행 빼기 checklist_run.py doc_proof.py unverified_resolve.py",
+  "title": "미검증 집계에서 프로젝트 종류 대상 아님 행 빼기(checklist_run.py, doc_proof.py, unverified_resolve.py)",
+  "evidence": "요청 '대상 아님 행이 미검증으로 세지지 않는지 시험'. 세 파일 모두 spec_code_deferred.csv 9, 15, 47번 행(P11 넘김)",
+  "targets": [
+    "tools/Harness/verify/checklist_run.py",
+    "tools/Harness/verify/doc_proof.py",
+    "tools/Harness/verify/unverified_resolve.py"
+  ],
+  "before_after": "대상 아님 근거 '플랜 3.8.2' 행 → 미검증 분자, 분모에서 빼고 '대상 아님(프로젝트 종류) n' 으로 따로 셈. NSCM 집계 같음",
+  "verify": "시험 프로젝트 doc_proof 출력의 미검증 중 대상 아님 근거 행 수: 반영 전 미측정 → 반영 뒤 기대 0",
+  "rollback": ".bak 사본으로 되돌림",
+  "impact": "core",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T18:20:11+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T18:21:04+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5964, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 18:17:10), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261205_self1820"
+    },
+    {
+      "at": "2026-12-05T18:21:07+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 18:26:00",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T18:28:29+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5964, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 18:28:30",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261205182829_SELF"
+    },
+    {
+      "at": "2026-12-05T18:28:30+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 18:22:53~18:25:30. v1 시험 프로젝트 doc_proof 미검증 중 대상 아님 근거 행 2 → 0. py_compile 3개 파일 compile_ok. checklist_run.py --selftest 'selftest OK', unverified_resolve.py --selftest 'OK'. engine_selfcheck.py '[selfcheck] full · 73.5초 · PY_COMPILE 0(신규 0) … SELFTEST_PY 0(신규 0) … [selfcheck] PASS'. NSCM · 변경 7개 파일 · 대상 목록 밖 변경 4개: Doc/verify/_doc_proof.csv, Doc/verify/_doc_proof_c.csv, Doc/verify/_doc_proof_rows.csv, Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-12-05T18-21-08_20261205161953SELF_claude_orch.log",
+      "sec": 288,
+      "costUsd": 2.2350852,
+      "files": [
+        "Doc/verify/_doc_proof.csv",
+        "Doc/verify/_doc_proof_c.csv",
+        "Doc/verify/_doc_proof_rows.csv",
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/verify/checklist_run.py",
+        "tools/Harness/verify/doc_proof.py",
+        "tools/Harness/verify/unverified_resolve.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796462409514,
+  "autoFp": "10bdcee54d",
+  "applyStartMs": 1796462467602,
+  "aiEndMs": 1796462756969,
+  "verifyJudge": {
+    "at": "2026-12-05T18:26:00+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5964, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261205_self1820",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796462909100,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u %TEMP%/pna_verify.py (VIBE_PROJECT=임시 greenfield 프로젝트, ZZZ0001 원장 5행: 대상 아님 근거 AD-1 NA, AD-2 ERROR, V-3 ERROR, 근거 없는 V-4 ERROR, V-5 PASS). 반영 전 18:22:53: doc_proof A1 ERROR=3 NA=1, 미검증 중 대상 아님 근거 행 2, unverified_resolve 분류 3행. 반영 뒤 18:23:52: ERROR=1 NA=0, 미검증 중 대상 아님 근거 행 0, 콘솔 '대상 아님(프로젝트 종류) 3행(미검증, 입증 집계에서 뺌): A1(3)', 분류 ['V-4'] total 1 project_na 3"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/checklist_run.py",
+      "tools/Harness/verify/doc_proof.py",
+      "tools/Harness/verify/unverified_resolve.py"
+    ],
+    "verify_result": "2026-12-05 18:22:53~18:25:30. v1 시험 프로젝트 doc_proof 미검증 중 대상 아님 근거 행 2 → 0. py_compile 3개 파일 compile_ok. checklist_run.py --selftest 'selftest OK', unverified_resolve.py --selftest 'OK'. engine_selfcheck.py '[selfcheck] full · 73.5초 · PY_COMPILE 0(신규 0) … SELFTEST_PY 0(신규 0) … [selfcheck] PASS'. NSCM doc_proof 반영 전후 _doc_proof.csv, _doc_proof_c.csv, _doc_proof_rows.csv cmp 같음, 콘솔 13줄 같음(측정 시각 제외)",
+    "note": "대상 아님 판별 = tobe_ref '대상 아님(프로젝트 종류)' 또는 근거에 '[대상 아님 · 신규 프로젝트]' 또는 근거에 '대상 아님'과 '플랜 3.8.2'가 함께 있음(judge.py new_project_na, 도구 ASIS_NA 문구). 결과가 ERROR로 남은 행도 뺌. 따로 셈 표시는 1행 이상일 때만 찍어 NSCM 출력과 json 키는 종전과 같음. 다른 작업이 고치는 attach-context.ps1은 건드리지 않음. .bak 사본은 VMO가 만든 것(bak_20261205_self1820)을 그대로 둠",
+    "followups": [
+      {
+        "title": "CheckList 미검증 시트 수치에서 프로젝트 종류 대상 아님 행 빼기",
+        "evidence": "unverified_resolve.py note '미검증 시트(원장 NA 중 직접 실측 없음)는 참고 수치'. checklist_counts.json unverified_sheet를 make_verify_docs.py가 만듦. judge.py new_project_na는 대상 아님 행을 NA로 둠. 시트에 섞이는지는 미확인",
+        "targets": [
+          "tools/Harness/verify/make_verify_docs.py"
+        ],
+        "before_after": "미검증 시트 NA 중 직접 실측 없음 행 → 대상 아님(프로젝트 종류) 행 제외, 따로 셈. NSCM 같음",
+        "verify": "시험 프로젝트 checklist_counts.json unverified_sheet 중 대상 아님 근거 행 수: 반영 전 미측정 → 반영 뒤 기대 0",
+        "rollback": ".bak 사본으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205161953_SELF"
+}

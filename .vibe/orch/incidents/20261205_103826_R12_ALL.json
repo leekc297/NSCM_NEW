@@ -1,0 +1,29 @@
+{
+  "id": "20261205_103826_R12_ALL",
+  "at": "2026-12-05T10:38:26+09:00",
+  "ms": 1796434706599,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S2 시험: t_packs.js 실패",
+  "screen": "",
+  "sig": "R12|S2|t_packs.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.1s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 1.9s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0 0.1s 오류 축 tobeBe 팩 이름 springboot35-mybatis 과 다름(express-mssql) / FAIL R1 팩 mssql(tobeDb) selftest 종료 코드 0 0.1s 오류 축 tobeDb 팩 이름 oracle19c 과 다름(mssql) / FAIL R1 팩 react19-vite-tailwind(tobeFe) selftest 종료 코드 0 0.5s 오류 축 tobeFe 팩 이름 react18-nscm 과 다름(react19-vite-tailwind)",
+  "evidence": {
+    "check": "S2",
+    "key": "S2|t_packs.js",
+    "file": "t_packs.js",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-05T12:45:49+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라짐",
+      "grade": "A"
+    }
+  ]
+}

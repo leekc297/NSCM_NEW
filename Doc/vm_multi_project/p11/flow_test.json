@@ -1,0 +1,1091 @@
+{
+ "proposal": "20261205162011_SELF",
+ "generator": "Doc/vm_multi_project/p11/flow_test.py",
+ "started_at": "2026-12-05 19:42:48",
+ "finished_at": "2026-12-05 19:42:55",
+ "sec": 7.2,
+ "project": {
+  "root": "%TEMP%\\vm_p11_project",
+  "copy": "%TEMP%\\vmo_flow_run",
+  "kind": "greenfield",
+  "spec_dir": "Doc/spec_src",
+  "source": "Doc/vm_multi_project/p11/sample_src *.md → 사본 Doc/spec_doc"
+ },
+ "decision": {
+  "K2": "앱을 띄우지 않는 시험 프로젝트라 E2E 행은 미검증(Doc/verify/_TWO_SCREENS_DECISIONS.md 567줄)"
+ },
+ "excluded": {
+  "criteria_build.py": "AI 호출 단계",
+  "run_verify E2E, gen-e2e.js": "앱 미기동(결정 K2)",
+  "coverage.py": "AS-IS 4축 커버리지(신규 프로젝트 기준 아님)",
+  "judge DB 대조": "--no-db(DB 실행 없음)"
+ },
+ "rule": {
+  "대상 아님": "원장 result NA",
+  "미검증": "원장 result ERROR, NOT_RUN, 빈 값",
+  "naCountedAsUnverified": "대상 아님 행 중 CheckList 미검증 시트 검증 ID 에 있는 행 수(3화면 합)",
+  "exit": "종료 코드 1 = naCountedAsUnverified > 0, 산출 없는 단계, NSCM 쓰기"
+ },
+ "summary": {
+  "steps": [
+   "원천 문서",
+   "요구 원장",
+   "개발",
+   "원장",
+   "판정",
+   "CheckList 문서"
+  ],
+  "screens": [
+   "TST0001",
+   "TST0002",
+   "TST0003"
+  ],
+  "step_status": {
+   "TST0001": {
+    "원천 문서": "정상",
+    "요구 원장": "정상",
+    "개발": "보강 실행",
+    "원장": "정상",
+    "판정": "정상",
+    "CheckList 문서": "보강 실행"
+   },
+   "TST0002": {
+    "원천 문서": "정상",
+    "요구 원장": "정상",
+    "개발": "보강 실행",
+    "원장": "정상",
+    "판정": "정상",
+    "CheckList 문서": "보강 실행"
+   },
+   "TST0003": {
+    "원천 문서": "정상",
+    "요구 원장": "정상",
+    "개발": "보강 실행",
+    "원장": "정상",
+    "판정": "정상",
+    "CheckList 문서": "보강 실행"
+   }
+  },
+  "step_files": {
+   "TST0001": {
+    "원천 문서": 1,
+    "요구 원장": 16,
+    "개발": 13,
+    "원장": 9,
+    "판정": 1,
+    "CheckList 문서": 2
+   },
+   "TST0002": {
+    "원천 문서": 1,
+    "요구 원장": 16,
+    "개발": 13,
+    "원장": 9,
+    "판정": 1,
+    "CheckList 문서": 2
+   },
+   "TST0003": {
+    "원천 문서": 1,
+    "요구 원장": 16,
+    "개발": 13,
+    "원장": 9,
+    "판정": 1,
+    "CheckList 문서": 2
+   }
+  },
+  "missing_outputs": [],
+  "failed_steps": [],
+  "ledger_rows": {
+   "TST0001": 114,
+   "TST0002": 118,
+   "TST0003": 117
+  },
+  "result_dist": {
+   "TST0001": {
+    "PASS": 1,
+    "FAIL": 0,
+    "대상 아님": 1,
+    "미검증": 112,
+    "그 밖": 0,
+    "그 밖 내역": {}
+   },
+   "TST0002": {
+    "PASS": 1,
+    "FAIL": 0,
+    "대상 아님": 1,
+    "미검증": 116,
+    "그 밖": 0,
+    "그 밖 내역": {}
+   },
+   "TST0003": {
+    "PASS": 1,
+    "FAIL": 0,
+    "대상 아님": 1,
+    "미검증": 115,
+    "그 밖": 0,
+    "그 밖 내역": {}
+   }
+  },
+  "result_dist_total": {
+   "PASS": 3,
+   "FAIL": 0,
+   "대상 아님": 3,
+   "미검증": 343,
+   "그 밖": 0
+  },
+  "na_rows": 3,
+  "unverified_sheet_rows": {
+   "TST0001": 112,
+   "TST0002": 116,
+   "TST0003": 115
+  },
+  "naCountedAsUnverified": 0,
+  "naCountedAsUnverified_ids": {
+   "TST0001": [],
+   "TST0002": [],
+   "TST0003": []
+  },
+  "e2e_rows": {
+   "TST0001": 95,
+   "TST0002": 99,
+   "TST0003": 98
+  },
+  "e2eUnverified": 286,
+  "e2e_in_unverified_sheet": 286,
+  "gaps": 12,
+  "nscm_writes": []
+ },
+ "gaps": [
+  {
+   "step": "개발",
+   "screen": "TST0001",
+   "tool": "tools/Harness/gen.js:29",
+   "cause": "생성 팩 그리드 ag-grid-enterprise(tobe_stack.json 확정값) 틀 없음. templates.js 는 wijmo-flexgrid 만 만듦",
+   "workaround": "사본 tobe_stack.json grid 를 제안 others 값 wijmo-flexgrid 로 바꿔 생성, 생성 뒤 원래 값으로 되돌림",
+   "first_rc": 2,
+   "second_rc": 0
+  },
+  {
+   "step": "개발",
+   "screen": "TST0001",
+   "tool": "tools/Harness/gen.js:234",
+   "cause": "시험 프로젝트 vibe/harness.json 에 genOutDir, feRoot, tobeOutDir, analysisRoot 없음 → path.join(undefined) TypeError ERR_INVALID_ARG_TYPE",
+   "workaround": "--config 사본 vibe/_flow_gen_harness.json(빠진 키를 사본 안 경로로 채움)",
+   "first_rc": 2,
+   "second_rc": 0
+  },
+  {
+   "step": "판정",
+   "screen": "TST0001",
+   "tool": "tools/Harness/verify/judge.py",
+   "cause": "경고 줄 '[WARN] 사용자판정 반입 실패: No module named 'doc_archive''(종료 코드 0, 판정 계속)",
+   "workaround": "없음(경고만)",
+   "first_rc": 0,
+   "second_rc": null
+  },
+  {
+   "step": "CheckList 문서",
+   "screen": "TST0001",
+   "tool": "tools/Harness/verify/make_verify_docs.py",
+   "cause": "ModuleNotFoundError: No module named 'doc_archive'(도구가 tools/Docs 를 프로젝트 폴더 기준으로 찾음)",
+   "workaround": "PYTHONPATH=<저장소>/tools/Docs 로 다시 실행",
+   "first_rc": 1,
+   "second_rc": 0
+  },
+  {
+   "step": "개발",
+   "screen": "TST0002",
+   "tool": "tools/Harness/gen.js:29",
+   "cause": "생성 팩 그리드 ag-grid-enterprise(tobe_stack.json 확정값) 틀 없음. templates.js 는 wijmo-flexgrid 만 만듦",
+   "workaround": "사본 tobe_stack.json grid 를 제안 others 값 wijmo-flexgrid 로 바꿔 생성, 생성 뒤 원래 값으로 되돌림",
+   "first_rc": 2,
+   "second_rc": 0
+  },
+  {
+   "step": "개발",
+   "screen": "TST0002",
+   "tool": "tools/Harness/gen.js:234",
+   "cause": "시험 프로젝트 vibe/harness.json 에 genOutDir, feRoot, tobeOutDir, analysisRoot 없음 → path.join(undefined) TypeError ERR_INVALID_ARG_TYPE",
+   "workaround": "--config 사본 vibe/_flow_gen_harness.json(빠진 키를 사본 안 경로로 채움)",
+   "first_rc": 2,
+   "second_rc": 0
+  },
+  {
+   "step": "판정",
+   "screen": "TST0002",
+   "tool": "tools/Harness/verify/judge.py",
+   "cause": "경고 줄 '[WARN] 사용자판정 반입 실패: No module named 'doc_archive''(종료 코드 0, 판정 계속)",
+   "workaround": "없음(경고만)",
+   "first_rc": 0,
+   "second_rc": null
+  },
+  {
+   "step": "CheckList 문서",
+   "screen": "TST0002",
+   "tool": "tools/Harness/verify/make_verify_docs.py",
+   "cause": "ModuleNotFoundError: No module named 'doc_archive'(도구가 tools/Docs 를 프로젝트 폴더 기준으로 찾음)",
+   "workaround": "PYTHONPATH=<저장소>/tools/Docs 로 다시 실행",
+   "first_rc": 1,
+   "second_rc": 0
+  },
+  {
+   "step": "개발",
+   "screen": "TST0003",
+   "tool": "tools/Harness/gen.js:29",
+   "cause": "생성 팩 그리드 ag-grid-enterprise(tobe_stack.json 확정값) 틀 없음. templates.js 는 wijmo-flexgrid 만 만듦",
+   "workaround": "사본 tobe_stack.json grid 를 제안 others 값 wijmo-flexgrid 로 바꿔 생성, 생성 뒤 원래 값으로 되돌림",
+   "first_rc": 2,
+   "second_rc": 0
+  },
+  {
+   "step": "개발",
+   "screen": "TST0003",
+   "tool": "tools/Harness/gen.js:234",
+   "cause": "시험 프로젝트 vibe/harness.json 에 genOutDir, feRoot, tobeOutDir, analysisRoot 없음 → path.join(undefined) TypeError ERR_INVALID_ARG_TYPE",
+   "workaround": "--config 사본 vibe/_flow_gen_harness.json(빠진 키를 사본 안 경로로 채움)",
+   "first_rc": 2,
+   "second_rc": 0
+  },
+  {
+   "step": "판정",
+   "screen": "TST0003",
+   "tool": "tools/Harness/verify/judge.py",
+   "cause": "경고 줄 '[WARN] 사용자판정 반입 실패: No module named 'doc_archive''(종료 코드 0, 판정 계속)",
+   "workaround": "없음(경고만)",
+   "first_rc": 0,
+   "second_rc": null
+  },
+  {
+   "step": "CheckList 문서",
+   "screen": "TST0003",
+   "tool": "tools/Harness/verify/make_verify_docs.py",
+   "cause": "ModuleNotFoundError: No module named 'doc_archive'(도구가 tools/Docs 를 프로젝트 폴더 기준으로 찾음)",
+   "workaround": "PYTHONPATH=<저장소>/tools/Docs 로 다시 실행",
+   "first_rc": 1,
+   "second_rc": 0
+  }
+ ],
+ "common_runs": {
+  "요구 원장": [
+   {
+    "cmd": "python.exe -u spec_build.py --project . Doc/spec_doc --out Doc/spec_src",
+    "rc": 0,
+    "timeout": false,
+    "sec": 0.1,
+    "tail": [
+     "  rules.csv          8행 (초안 8)",
+     "  sources.csv        68행",
+     "  미해결 44건, 열로 표현 못 한 문장 146건, 원천 없는 행 유지 0건",
+     "  확정 유지 0, 초안으로 되돌림 0, 원천에서 사라짐 0"
+    ],
+    "status": "정상"
+   },
+   {
+    "cmd": "python.exe -u spec_project.py --project . --spec Doc/spec_src --out Doc/spec_src/screens --test-confirm",
+    "rc": 0,
+    "timeout": false,
+    "sec": 0.1,
+    "tail": [
+     "  validations.csv  원장 미해결 10 → 투영 원천 행 0",
+     "  data.csv         원장 미해결 34 → 투영 원천 행 0",
+     "  rules.csv        원장 초안 8 → 투영 원천 행 8",
+     "  화면 3개, 전환 화면 건너뜀 0개, 대응 파일 없는 규칙 0"
+    ],
+    "status": "정상"
+   }
+  ]
+ },
+ "screens": {
+  "TST0001": {
+   "원천 문서": {
+    "status": "정상",
+    "tool": "sample_src 복사",
+    "files": [
+     "Doc/spec_doc/TST0001_제품_재고_조회.md"
+    ],
+    "rows": {
+     "TST0001_제품_재고_조회.md": 81
+    },
+    "sha256": {
+     "TST0001_제품_재고_조회.md": "16cf96999e167daa04eb1f3087b6ed16f8220368c50f400bddb3bc377e843031"
+    }
+   },
+   "요구 원장": {
+    "status": "정상",
+    "tool": "spec_build.py, spec_project.py --test-confirm",
+    "ledger_rows_by_status": {
+     "screens.csv": {
+      "초안": 1
+     },
+     "actions.csv": {
+      "초안": 2
+     },
+     "validations.csv": {
+      "미해결": 3
+     },
+     "rules.csv": {
+      "초안": 2
+     }
+    },
+    "files": [
+     "Doc/spec_src/screens/TST0001/_TEST_CONFIRM",
+     "Doc/spec_src/screens/TST0001/actions.csv",
+     "Doc/spec_src/screens/TST0001/append_tables.csv",
+     "Doc/spec_src/screens/TST0001/cell_prereq.csv",
+     "Doc/spec_src/screens/TST0001/cell_rules.csv",
+     "Doc/spec_src/screens/TST0001/color_rules.csv",
+     "Doc/spec_src/screens/TST0001/combo_src.csv",
+     "Doc/spec_src/screens/TST0001/controls.csv",
+     "Doc/spec_src/screens/TST0001/edit_expect.csv",
+     "Doc/spec_src/screens/TST0001/events.csv",
+     "Doc/spec_src/screens/TST0001/files.csv",
+     "Doc/spec_src/screens/TST0001/grid_columns_asis.csv",
+     "Doc/spec_src/screens/TST0001/grid_rule.csv",
+     "Doc/spec_src/screens/TST0001/lock_rules.csv",
+     "Doc/spec_src/screens/TST0001/props.csv",
+     "Doc/spec_src/screens/TST0001/sort_rules.csv"
+    ],
+    "rows": {
+     "actions.csv": 2,
+     "color_rules.csv": 1,
+     "events.csv": 2,
+     "files.csv": 1,
+     "sort_rules.csv": 1
+    }
+   },
+   "개발": {
+    "status": "보강 실행",
+    "tool": "tools/Harness/gen.js",
+    "runs": [
+     {
+      "cmd": "node gen.js TST0001 --config vibe/_flow_gen_harness.json",
+      "rc": 0,
+      "timeout": false,
+      "sec": 0.1,
+      "tail": [
+       "읽은 TO-BE 원장: tobe_stack.json, tobe_rule_registry.csv · 생성 팩 fe=react18-nscm grid=wijmo-flexgrid(tobe_stack.json) · 금지 8건",
+       "액션 대조표: 2행 · 의미 확인 필요 0",
+       "TST0001 → C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_flow_run\\Doc\\gen\\TST0001  (11 files)  page=features\\misc\\src\\pages\\tst0001  fields=0 buttons=0 sheets=1+0popup procs=0 handlers=0 tcs=0 V=0 E=0"
+      ],
+      "status": "보강 실행",
+      "first": {
+       "cmd": "node gen.js TST0001",
+       "rc": 2,
+       "timeout": false,
+       "sec": 0.1,
+       "tail": [
+        "생성 팩 그리드 ag-grid-enterprise(tobe_stack.json) 틀 없음 — templates.js 는 wijmo-flexgrid 만 만듦. 생성하지 않음"
+       ]
+      }
+     }
+    ],
+    "files": [
+     "Doc/gen/TST0001/GEN_NOTES.md",
+     "Doc/gen/TST0001/e2e_plan.json",
+     "Doc/gen/TST0001/features/misc/src/pages/tst0001/Tst0001.tsx",
+     "Doc/gen/TST0001/features/misc/src/pages/tst0001/__asis-actions__.md",
+     "Doc/gen/TST0001/features/misc/src/pages/tst0001/__asis-mapping__.md",
+     "Doc/gen/TST0001/features/misc/src/pages/tst0001/components/Tst0001Form.tsx",
+     "Doc/gen/TST0001/features/misc/src/pages/tst0001/components/Tst0001Grid.tsx",
+     "Doc/gen/TST0001/features/misc/src/pages/tst0001/index.ts",
+     "Doc/gen/TST0001/features/misc/src/pages/tst0001/tst0001.constants.ts",
+     "Doc/gen/TST0001/features/misc/src/pages/tst0001/useTst0001Store.ts",
+     "Doc/gen/TST0001/gen_pack.json",
+     "Doc/gen/TST0001/msg_map.json",
+     "Doc/gen/TST0001/register.json"
+    ],
+    "rows": {
+     "files": 13
+    }
+   },
+   "원장": {
+    "status": "정상",
+    "tool": "gen_expect.py, ledger.py, mapping_trace.py --to-ledger",
+    "runs": [
+     {
+      "cmd": "python.exe -u gen_expect.py TST0001",
+      "rc": 0,
+      "timeout": false,
+      "sec": 0.1,
+      "tail": [
+       "TST0001: 자동 행 0 {} · env -(sheet_columns 단일 Division 칸 없음 → 기본 계정·기본 조건)",
+       "합계 0행 · 화면 1"
+      ],
+      "status": "정상"
+     },
+     {
+      "cmd": "python.exe -u ledger.py TST0001",
+      "rc": 0,
+      "timeout": false,
+      "sec": 0.1,
+      "tail": [
+       "  [WARN] Doc/verify/_oracle_class.csv 없음 — 전 행 oracle_class=HOLD(python tools/Harness/verify/oracle_class.py --init)",
+       "  적용성: UNKNOWN 112",
+       "TST0001: 112행 → C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_flow_run\\Doc\\verify\\TST0001\\verify_ledger.csv",
+       "  RULE_SCREEN 95 · CONFIRMED 17"
+      ],
+      "status": "정상"
+     },
+     {
+      "cmd": "python.exe -u mapping_trace.py TST0001 --to-ledger",
+      "rc": 0,
+      "timeout": false,
+      "sec": 0.1,
+      "tail": [
+       "원장 편입: TRACE 2행(원장 연결 없던 검사 인스턴스) — X-ROW:2 → C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_flow_run\\Doc\\verify\\TST0001\\verify_ledger.csv",
+       "TST0001: 대조표 2행(FE 0 · 액션 2) → 인스턴스 2 — 행 미검증 2 | 인스턴스 NOT_RUN 2 → Doc/verify/TST0001/mapping_trace.md"
+      ],
+      "status": "정상"
+     }
+    ],
+    "files": [
+     "Doc/verify/TST0001/auto_expect/_all/scenario_expect.csv",
+     "Doc/verify/TST0001/auto_expect/_gen_report.json",
+     "Doc/verify/TST0001/auto_expect/scenario_expect.csv",
+     "Doc/verify/TST0001/mapping_trace.csv",
+     "Doc/verify/TST0001/mapping_trace.md",
+     "Doc/verify/TST0001/mapping_trace_checks.csv",
+     "Doc/verify/TST0001/mapping_trace_instances.csv",
+     "Doc/verify/TST0001/mapping_trace_summary.json",
+     "Doc/verify/TST0001/verify_ledger.csv"
+    ],
+    "rows": {
+     "verify_ledger.csv": 114
+    },
+    "source_dist": {
+     "CONFIRMED": 17,
+     "RULE_SCREEN": 95,
+     "TRACE": 2
+    }
+   },
+   "판정": {
+    "status": "정상",
+    "tool": "judge.py --no-db",
+    "runs": [
+     {
+      "cmd": "python.exe -u judge.py TST0001 --no-db",
+      "rc": 0,
+      "timeout": false,
+      "sec": 0.4,
+      "tail": [
+       "[judge] AI 판정 검토 반입 끔(llmJudgeApply false) — 판정 = 검사엔진 측정만, AI 검토는 보완 후보로만 씀",
+       "TST0001: 판정 반영 E2E 0 · META 2 · STATIC 0 · DEFECT 0 · USER_RESET 0 · AI_RESET 0 · REC_RESET 0 · PRECOND_ERROR 0 · H11_ASIS_NOPROG 0 · TRIAL 0 · SIMILAR_VERDICT 0 · ENGINE_FAIL_ERROR 0 · ENGINE_FAIL_CLEARED 0 · ENGINE_NOJUDGE 0 · BLOCKER 1 · F4_STALE 0 · H5_E2E_DEFER 0 · ORDER_LAYOUT 0 · H5_NO_STD 1 ",
+       "  결과 분포: ERROR 112 · NA 1 · PASS 1",
+       "  요구 원천 없는 행 3"
+      ],
+      "status": "정상"
+     }
+    ],
+    "files": [
+     "Doc/verify/TST0001/verify_ledger.csv"
+    ],
+    "rows": {
+     "verify_ledger.csv": 114
+    },
+    "result_dist": {
+     "PASS": 1,
+     "FAIL": 0,
+     "대상 아님": 1,
+     "미검증": 112,
+     "그 밖": 0,
+     "그 밖 내역": {}
+    },
+    "na_rows": [
+     "V-1b62a704"
+    ],
+    "na_by_tobe_ref": {
+     "STATIC search_cond.csv 행 0": 1
+    },
+    "e2e_rows": 95,
+    "e2e_unverified": 93
+   },
+   "CheckList 문서": {
+    "status": "보강 실행",
+    "tool": "make_verify_docs.py",
+    "runs": [
+     {
+      "cmd": "python.exe -u make_verify_docs.py TST0001",
+      "rc": 0,
+      "timeout": false,
+      "sec": 0.9,
+      "tail": [
+       "ActionItemList v1: C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_flow_run\\Doc\\UI_CHECKLIST\\TST0001_TST0001_ActionItemList_v1.xlsx (설정 DB_ONLY)",
+       "UI 테스트 Sheet: 대상 아님(TST0001 · SCP·SSP 화면만 Doc\\UI_TEST(SCP&SSP) 에 생성)",
+       "   · 기계용 C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_flow_run\\Doc\\verify\\TST0001\\fixlist.csv",
+       "[설명 정리 필요] 0건"
+      ],
+      "status": "보강 실행",
+      "first": {
+       "cmd": "python.exe -u make_verify_docs.py TST0001",
+       "rc": 1,
+       "timeout": false,
+       "sec": 0.3,
+       "tail": [
+        "  File \"C:\\Projects\\NSCM\\tools\\Harness\\verify\\make_verify_docs.py\", line 62, in <module>",
+        "    import doc_archive  # noqa: E402",
+        "    ^^^^^^^^^^^^^^^^^^",
+        "ModuleNotFoundError: No module named 'doc_archive'"
+       ]
+      }
+     }
+    ],
+    "files": [
+     "Doc/UI_CHECKLIST/TST0001_TST0001_CheckList_v1.xlsx",
+     "Doc/UI_CHECKLIST/TST0001_TST0001_ActionItemList_v1.xlsx"
+    ],
+    "rows": {
+     "요약": 28,
+     "검증 전체": 113,
+     "해당없음": 1,
+     "조치 필요": 0,
+     "판정 필요": 0,
+     "기준": 0,
+     "결함 원장 대조": 0,
+     "설계 결정(GAP)": 0,
+     "미검증": 112,
+     "검출 규칙": 0
+    },
+    "unverified_sheet": true,
+    "unverified_rows": 112,
+    "unverified_ids_read": 112,
+    "na_in_unverified": [],
+    "e2e_in_unverified": 93,
+    "checklist_counts": {
+     "menu_id": "TST0001",
+     "unverified_sheet": 112,
+     "unverified_by_reason": {
+      "측정못함": 112
+     },
+     "direct_unmeasured": 0
+    }
+   }
+  },
+  "TST0002": {
+   "원천 문서": {
+    "status": "정상",
+    "tool": "sample_src 복사",
+    "files": [
+     "Doc/spec_doc/TST0002_구매_요청_등록.md"
+    ],
+    "rows": {
+     "TST0002_구매_요청_등록.md": 100
+    },
+    "sha256": {
+     "TST0002_구매_요청_등록.md": "0f8b26cd7aa66df88f57112fd1a6a78c3dc96c6a03c8178349fc8a1297aa7398"
+    }
+   },
+   "요구 원장": {
+    "status": "정상",
+    "tool": "spec_build.py, spec_project.py --test-confirm",
+    "ledger_rows_by_status": {
+     "screens.csv": {
+      "초안": 1
+     },
+     "actions.csv": {
+      "초안": 6
+     },
+     "validations.csv": {
+      "미해결": 4
+     },
+     "rules.csv": {
+      "초안": 3
+     }
+    },
+    "files": [
+     "Doc/spec_src/screens/TST0002/_TEST_CONFIRM",
+     "Doc/spec_src/screens/TST0002/actions.csv",
+     "Doc/spec_src/screens/TST0002/append_tables.csv",
+     "Doc/spec_src/screens/TST0002/cell_prereq.csv",
+     "Doc/spec_src/screens/TST0002/cell_rules.csv",
+     "Doc/spec_src/screens/TST0002/color_rules.csv",
+     "Doc/spec_src/screens/TST0002/combo_src.csv",
+     "Doc/spec_src/screens/TST0002/controls.csv",
+     "Doc/spec_src/screens/TST0002/edit_expect.csv",
+     "Doc/spec_src/screens/TST0002/events.csv",
+     "Doc/spec_src/screens/TST0002/files.csv",
+     "Doc/spec_src/screens/TST0002/grid_columns_asis.csv",
+     "Doc/spec_src/screens/TST0002/grid_rule.csv",
+     "Doc/spec_src/screens/TST0002/lock_rules.csv",
+     "Doc/spec_src/screens/TST0002/props.csv",
+     "Doc/spec_src/screens/TST0002/sort_rules.csv"
+    ],
+    "rows": {
+     "actions.csv": 6,
+     "color_rules.csv": 1,
+     "events.csv": 6,
+     "files.csv": 1,
+     "lock_rules.csv": 2
+    }
+   },
+   "개발": {
+    "status": "보강 실행",
+    "tool": "tools/Harness/gen.js",
+    "runs": [
+     {
+      "cmd": "node gen.js TST0002 --config vibe/_flow_gen_harness.json",
+      "rc": 0,
+      "timeout": false,
+      "sec": 0.1,
+      "tail": [
+       "읽은 TO-BE 원장: tobe_stack.json, tobe_rule_registry.csv · 생성 팩 fe=react18-nscm grid=wijmo-flexgrid(tobe_stack.json) · 금지 8건",
+       "액션 대조표: 6행 · 의미 확인 필요 0",
+       "TST0002 → C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_flow_run\\Doc\\gen\\TST0002  (11 files)  page=features\\misc\\src\\pages\\tst0002  fields=0 buttons=0 sheets=1+0popup procs=0 handlers=0 tcs=0 V=0 E=0"
+      ],
+      "status": "보강 실행",
+      "first": {
+       "cmd": "node gen.js TST0002",
+       "rc": 2,
+       "timeout": false,
+       "sec": 0.1,
+       "tail": [
+        "생성 팩 그리드 ag-grid-enterprise(tobe_stack.json) 틀 없음 — templates.js 는 wijmo-flexgrid 만 만듦. 생성하지 않음"
+       ]
+      }
+     }
+    ],
+    "files": [
+     "Doc/gen/TST0002/GEN_NOTES.md",
+     "Doc/gen/TST0002/e2e_plan.json",
+     "Doc/gen/TST0002/features/misc/src/pages/tst0002/Tst0002.tsx",
+     "Doc/gen/TST0002/features/misc/src/pages/tst0002/__asis-actions__.md",
+     "Doc/gen/TST0002/features/misc/src/pages/tst0002/__asis-mapping__.md",
+     "Doc/gen/TST0002/features/misc/src/pages/tst0002/components/Tst0002Form.tsx",
+     "Doc/gen/TST0002/features/misc/src/pages/tst0002/components/Tst0002Grid.tsx",
+     "Doc/gen/TST0002/features/misc/src/pages/tst0002/index.ts",
+     "Doc/gen/TST0002/features/misc/src/pages/tst0002/tst0002.constants.ts",
+     "Doc/gen/TST0002/features/misc/src/pages/tst0002/useTst0002Store.ts",
+     "Doc/gen/TST0002/gen_pack.json",
+     "Doc/gen/TST0002/msg_map.json",
+     "Doc/gen/TST0002/register.json"
+    ],
+    "rows": {
+     "files": 13
+    }
+   },
+   "원장": {
+    "status": "정상",
+    "tool": "gen_expect.py, ledger.py, mapping_trace.py --to-ledger",
+    "runs": [
+     {
+      "cmd": "python.exe -u gen_expect.py TST0002",
+      "rc": 0,
+      "timeout": false,
+      "sec": 0.1,
+      "tail": [
+       "TST0002: 자동 행 0 {} · env -(sheet_columns 단일 Division 칸 없음 → 기본 계정·기본 조건)",
+       "합계 0행 · 화면 1"
+      ],
+      "status": "정상"
+     },
+     {
+      "cmd": "python.exe -u ledger.py TST0002",
+      "rc": 0,
+      "timeout": false,
+      "sec": 0.1,
+      "tail": [
+       "  [WARN] Doc/verify/_oracle_class.csv 없음 — 전 행 oracle_class=HOLD(python tools/Harness/verify/oracle_class.py --init)",
+       "  적용성: UNKNOWN 112",
+       "TST0002: 112행 → C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_flow_run\\Doc\\verify\\TST0002\\verify_ledger.csv",
+       "  RULE_SCREEN 95 · CONFIRMED 17"
+      ],
+      "status": "정상"
+     },
+     {
+      "cmd": "python.exe -u mapping_trace.py TST0002 --to-ledger",
+      "rc": 0,
+      "timeout": false,
+      "sec": 0.1,
+      "tail": [
+       "원장 편입: TRACE 6행(원장 연결 없던 검사 인스턴스) — X-ROW:6 → C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_flow_run\\Doc\\verify\\TST0002\\verify_ledger.csv",
+       "TST0002: 대조표 6행(FE 0 · 액션 6) → 인스턴스 6 — 행 미검증 6 | 인스턴스 NOT_RUN 6 → Doc/verify/TST0002/mapping_trace.md"
+      ],
+      "status": "정상"
+     }
+    ],
+    "files": [
+     "Doc/verify/TST0002/auto_expect/_all/scenario_expect.csv",
+     "Doc/verify/TST0002/auto_expect/_gen_report.json",
+     "Doc/verify/TST0002/auto_expect/scenario_expect.csv",
+     "Doc/verify/TST0002/mapping_trace.csv",
+     "Doc/verify/TST0002/mapping_trace.md",
+     "Doc/verify/TST0002/mapping_trace_checks.csv",
+     "Doc/verify/TST0002/mapping_trace_instances.csv",
+     "Doc/verify/TST0002/mapping_trace_summary.json",
+     "Doc/verify/TST0002/verify_ledger.csv"
+    ],
+    "rows": {
+     "verify_ledger.csv": 118
+    },
+    "source_dist": {
+     "CONFIRMED": 17,
+     "RULE_SCREEN": 95,
+     "TRACE": 6
+    }
+   },
+   "판정": {
+    "status": "정상",
+    "tool": "judge.py --no-db",
+    "runs": [
+     {
+      "cmd": "python.exe -u judge.py TST0002 --no-db",
+      "rc": 0,
+      "timeout": false,
+      "sec": 0.4,
+      "tail": [
+       "[judge] AI 판정 검토 반입 끔(llmJudgeApply false) — 판정 = 검사엔진 측정만, AI 검토는 보완 후보로만 씀",
+       "TST0002: 판정 반영 E2E 0 · META 2 · STATIC 0 · DEFECT 0 · USER_RESET 0 · AI_RESET 0 · REC_RESET 0 · PRECOND_ERROR 0 · H11_ASIS_NOPROG 0 · TRIAL 0 · SIMILAR_VERDICT 0 · ENGINE_FAIL_ERROR 0 · ENGINE_FAIL_CLEARED 0 · ENGINE_NOJUDGE 0 · BLOCKER 1 · F4_STALE 0 · H5_E2E_DEFER 0 · ORDER_LAYOUT 0 · H5_NO_STD 1 ",
+       "  결과 분포: ERROR 116 · NA 1 · PASS 1",
+       "  요구 원천 없는 행 3"
+      ],
+      "status": "정상"
+     }
+    ],
+    "files": [
+     "Doc/verify/TST0002/verify_ledger.csv"
+    ],
+    "rows": {
+     "verify_ledger.csv": 118
+    },
+    "result_dist": {
+     "PASS": 1,
+     "FAIL": 0,
+     "대상 아님": 1,
+     "미검증": 116,
+     "그 밖": 0,
+     "그 밖 내역": {}
+    },
+    "na_rows": [
+     "V-fc2a8ca5"
+    ],
+    "na_by_tobe_ref": {
+     "STATIC search_cond.csv 행 0": 1
+    },
+    "e2e_rows": 99,
+    "e2e_unverified": 97
+   },
+   "CheckList 문서": {
+    "status": "보강 실행",
+    "tool": "make_verify_docs.py",
+    "runs": [
+     {
+      "cmd": "python.exe -u make_verify_docs.py TST0002",
+      "rc": 0,
+      "timeout": false,
+      "sec": 1.0,
+      "tail": [
+       "ActionItemList v1: C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_flow_run\\Doc\\UI_CHECKLIST\\TST0002_TST0002_ActionItemList_v1.xlsx (설정 DB_ONLY)",
+       "UI 테스트 Sheet: 대상 아님(TST0002 · SCP·SSP 화면만 Doc\\UI_TEST(SCP&SSP) 에 생성)",
+       "   · 기계용 C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_flow_run\\Doc\\verify\\TST0002\\fixlist.csv",
+       "[설명 정리 필요] 0건"
+      ],
+      "status": "보강 실행",
+      "first": {
+       "cmd": "python.exe -u make_verify_docs.py TST0002",
+       "rc": 1,
+       "timeout": false,
+       "sec": 0.3,
+       "tail": [
+        "  File \"C:\\Projects\\NSCM\\tools\\Harness\\verify\\make_verify_docs.py\", line 62, in <module>",
+        "    import doc_archive  # noqa: E402",
+        "    ^^^^^^^^^^^^^^^^^^",
+        "ModuleNotFoundError: No module named 'doc_archive'"
+       ]
+      }
+     }
+    ],
+    "files": [
+     "Doc/UI_CHECKLIST/TST0002_TST0002_CheckList_v1.xlsx",
+     "Doc/UI_CHECKLIST/TST0002_TST0002_ActionItemList_v1.xlsx"
+    ],
+    "rows": {
+     "요약": 28,
+     "검증 전체": 117,
+     "해당없음": 1,
+     "조치 필요": 0,
+     "판정 필요": 0,
+     "기준": 0,
+     "결함 원장 대조": 0,
+     "설계 결정(GAP)": 0,
+     "미검증": 116,
+     "검출 규칙": 0
+    },
+    "unverified_sheet": true,
+    "unverified_rows": 116,
+    "unverified_ids_read": 116,
+    "na_in_unverified": [],
+    "e2e_in_unverified": 97,
+    "checklist_counts": {
+     "menu_id": "TST0002",
+     "unverified_sheet": 116,
+     "unverified_by_reason": {
+      "측정못함": 116
+     },
+     "direct_unmeasured": 0
+    }
+   }
+  },
+  "TST0003": {
+   "원천 문서": {
+    "status": "정상",
+    "tool": "sample_src 복사",
+    "files": [
+     "Doc/spec_doc/TST0003_주간_생산_계획_편집.md"
+    ],
+    "rows": {
+     "TST0003_주간_생산_계획_편집.md": 92
+    },
+    "sha256": {
+     "TST0003_주간_생산_계획_편집.md": "a4444cb7a58878694b389cac9d878fccae0e1f4314f5ad72c9ca9ec66ea92b85"
+    }
+   },
+   "요구 원장": {
+    "status": "정상",
+    "tool": "spec_build.py, spec_project.py --test-confirm",
+    "ledger_rows_by_status": {
+     "screens.csv": {
+      "초안": 1
+     },
+     "actions.csv": {
+      "초안": 5
+     },
+     "validations.csv": {
+      "미해결": 3
+     },
+     "rules.csv": {
+      "초안": 3
+     }
+    },
+    "files": [
+     "Doc/spec_src/screens/TST0003/_TEST_CONFIRM",
+     "Doc/spec_src/screens/TST0003/actions.csv",
+     "Doc/spec_src/screens/TST0003/append_tables.csv",
+     "Doc/spec_src/screens/TST0003/cell_prereq.csv",
+     "Doc/spec_src/screens/TST0003/cell_rules.csv",
+     "Doc/spec_src/screens/TST0003/color_rules.csv",
+     "Doc/spec_src/screens/TST0003/combo_src.csv",
+     "Doc/spec_src/screens/TST0003/controls.csv",
+     "Doc/spec_src/screens/TST0003/edit_expect.csv",
+     "Doc/spec_src/screens/TST0003/events.csv",
+     "Doc/spec_src/screens/TST0003/files.csv",
+     "Doc/spec_src/screens/TST0003/grid_columns_asis.csv",
+     "Doc/spec_src/screens/TST0003/grid_rule.csv",
+     "Doc/spec_src/screens/TST0003/lock_rules.csv",
+     "Doc/spec_src/screens/TST0003/props.csv",
+     "Doc/spec_src/screens/TST0003/sort_rules.csv"
+    ],
+    "rows": {
+     "actions.csv": 5,
+     "color_rules.csv": 1,
+     "events.csv": 5,
+     "files.csv": 1,
+     "lock_rules.csv": 2
+    }
+   },
+   "개발": {
+    "status": "보강 실행",
+    "tool": "tools/Harness/gen.js",
+    "runs": [
+     {
+      "cmd": "node gen.js TST0003 --config vibe/_flow_gen_harness.json",
+      "rc": 0,
+      "timeout": false,
+      "sec": 0.1,
+      "tail": [
+       "읽은 TO-BE 원장: tobe_stack.json, tobe_rule_registry.csv · 생성 팩 fe=react18-nscm grid=wijmo-flexgrid(tobe_stack.json) · 금지 8건",
+       "액션 대조표: 5행 · 의미 확인 필요 0",
+       "TST0003 → C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_flow_run\\Doc\\gen\\TST0003  (11 files)  page=features\\misc\\src\\pages\\tst0003  fields=0 buttons=0 sheets=1+0popup procs=0 handlers=0 tcs=0 V=0 E=0"
+      ],
+      "status": "보강 실행",
+      "first": {
+       "cmd": "node gen.js TST0003",
+       "rc": 2,
+       "timeout": false,
+       "sec": 0.1,
+       "tail": [
+        "생성 팩 그리드 ag-grid-enterprise(tobe_stack.json) 틀 없음 — templates.js 는 wijmo-flexgrid 만 만듦. 생성하지 않음"
+       ]
+      }
+     }
+    ],
+    "files": [
+     "Doc/gen/TST0003/GEN_NOTES.md",
+     "Doc/gen/TST0003/e2e_plan.json",
+     "Doc/gen/TST0003/features/misc/src/pages/tst0003/Tst0003.tsx",
+     "Doc/gen/TST0003/features/misc/src/pages/tst0003/__asis-actions__.md",
+     "Doc/gen/TST0003/features/misc/src/pages/tst0003/__asis-mapping__.md",
+     "Doc/gen/TST0003/features/misc/src/pages/tst0003/components/Tst0003Form.tsx",
+     "Doc/gen/TST0003/features/misc/src/pages/tst0003/components/Tst0003Grid.tsx",
+     "Doc/gen/TST0003/features/misc/src/pages/tst0003/index.ts",
+     "Doc/gen/TST0003/features/misc/src/pages/tst0003/tst0003.constants.ts",
+     "Doc/gen/TST0003/features/misc/src/pages/tst0003/useTst0003Store.ts",
+     "Doc/gen/TST0003/gen_pack.json",
+     "Doc/gen/TST0003/msg_map.json",
+     "Doc/gen/TST0003/register.json"
+    ],
+    "rows": {
+     "files": 13
+    }
+   },
+   "원장": {
+    "status": "정상",
+    "tool": "gen_expect.py, ledger.py, mapping_trace.py --to-ledger",
+    "runs": [
+     {
+      "cmd": "python.exe -u gen_expect.py TST0003",
+      "rc": 0,
+      "timeout": false,
+      "sec": 0.1,
+      "tail": [
+       "TST0003: 자동 행 0 {} · env -(sheet_columns 단일 Division 칸 없음 → 기본 계정·기본 조건)",
+       "합계 0행 · 화면 1"
+      ],
+      "status": "정상"
+     },
+     {
+      "cmd": "python.exe -u ledger.py TST0003",
+      "rc": 0,
+      "timeout": false,
+      "sec": 0.1,
+      "tail": [
+       "  [WARN] Doc/verify/_oracle_class.csv 없음 — 전 행 oracle_class=HOLD(python tools/Harness/verify/oracle_class.py --init)",
+       "  적용성: UNKNOWN 112",
+       "TST0003: 112행 → C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_flow_run\\Doc\\verify\\TST0003\\verify_ledger.csv",
+       "  RULE_SCREEN 95 · CONFIRMED 17"
+      ],
+      "status": "정상"
+     },
+     {
+      "cmd": "python.exe -u mapping_trace.py TST0003 --to-ledger",
+      "rc": 0,
+      "timeout": false,
+      "sec": 0.1,
+      "tail": [
+       "원장 편입: TRACE 5행(원장 연결 없던 검사 인스턴스) — X-ROW:5 → C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_flow_run\\Doc\\verify\\TST0003\\verify_ledger.csv",
+       "TST0003: 대조표 5행(FE 0 · 액션 5) → 인스턴스 5 — 행 미검증 5 | 인스턴스 NOT_RUN 5 → Doc/verify/TST0003/mapping_trace.md"
+      ],
+      "status": "정상"
+     }
+    ],
+    "files": [
+     "Doc/verify/TST0003/auto_expect/_all/scenario_expect.csv",
+     "Doc/verify/TST0003/auto_expect/_gen_report.json",
+     "Doc/verify/TST0003/auto_expect/scenario_expect.csv",
+     "Doc/verify/TST0003/mapping_trace.csv",
+     "Doc/verify/TST0003/mapping_trace.md",
+     "Doc/verify/TST0003/mapping_trace_checks.csv",
+     "Doc/verify/TST0003/mapping_trace_instances.csv",
+     "Doc/verify/TST0003/mapping_trace_summary.json",
+     "Doc/verify/TST0003/verify_ledger.csv"
+    ],
+    "rows": {
+     "verify_ledger.csv": 117
+    },
+    "source_dist": {
+     "CONFIRMED": 17,
+     "RULE_SCREEN": 95,
+     "TRACE": 5
+    }
+   },
+   "판정": {
+    "status": "정상",
+    "tool": "judge.py --no-db",
+    "runs": [
+     {
+      "cmd": "python.exe -u judge.py TST0003 --no-db",
+      "rc": 0,
+      "timeout": false,
+      "sec": 0.4,
+      "tail": [
+       "[judge] AI 판정 검토 반입 끔(llmJudgeApply false) — 판정 = 검사엔진 측정만, AI 검토는 보완 후보로만 씀",
+       "TST0003: 판정 반영 E2E 0 · META 2 · STATIC 0 · DEFECT 0 · USER_RESET 0 · AI_RESET 0 · REC_RESET 0 · PRECOND_ERROR 0 · H11_ASIS_NOPROG 0 · TRIAL 0 · SIMILAR_VERDICT 0 · ENGINE_FAIL_ERROR 0 · ENGINE_FAIL_CLEARED 0 · ENGINE_NOJUDGE 0 · BLOCKER 1 · F4_STALE 0 · H5_E2E_DEFER 0 · ORDER_LAYOUT 0 · H5_NO_STD 1 ",
+       "  결과 분포: ERROR 115 · NA 1 · PASS 1",
+       "  요구 원천 없는 행 3"
+      ],
+      "status": "정상"
+     }
+    ],
+    "files": [
+     "Doc/verify/TST0003/verify_ledger.csv"
+    ],
+    "rows": {
+     "verify_ledger.csv": 117
+    },
+    "result_dist": {
+     "PASS": 1,
+     "FAIL": 0,
+     "대상 아님": 1,
+     "미검증": 115,
+     "그 밖": 0,
+     "그 밖 내역": {}
+    },
+    "na_rows": [
+     "V-f1072d2a"
+    ],
+    "na_by_tobe_ref": {
+     "STATIC search_cond.csv 행 0": 1
+    },
+    "e2e_rows": 98,
+    "e2e_unverified": 96
+   },
+   "CheckList 문서": {
+    "status": "보강 실행",
+    "tool": "make_verify_docs.py",
+    "runs": [
+     {
+      "cmd": "python.exe -u make_verify_docs.py TST0003",
+      "rc": 0,
+      "timeout": false,
+      "sec": 0.9,
+      "tail": [
+       "ActionItemList v1: C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_flow_run\\Doc\\UI_CHECKLIST\\TST0003_TST0003_ActionItemList_v1.xlsx (설정 DB_ONLY)",
+       "UI 테스트 Sheet: 대상 아님(TST0003 · SCP·SSP 화면만 Doc\\UI_TEST(SCP&SSP) 에 생성)",
+       "   · 기계용 C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_flow_run\\Doc\\verify\\TST0003\\fixlist.csv",
+       "[설명 정리 필요] 0건"
+      ],
+      "status": "보강 실행",
+      "first": {
+       "cmd": "python.exe -u make_verify_docs.py TST0003",
+       "rc": 1,
+       "timeout": false,
+       "sec": 0.3,
+       "tail": [
+        "  File \"C:\\Projects\\NSCM\\tools\\Harness\\verify\\make_verify_docs.py\", line 62, in <module>",
+        "    import doc_archive  # noqa: E402",
+        "    ^^^^^^^^^^^^^^^^^^",
+        "ModuleNotFoundError: No module named 'doc_archive'"
+       ]
+      }
+     }
+    ],
+    "files": [
+     "Doc/UI_CHECKLIST/TST0003_TST0003_CheckList_v1.xlsx",
+     "Doc/UI_CHECKLIST/TST0003_TST0003_ActionItemList_v1.xlsx"
+    ],
+    "rows": {
+     "요약": 28,
+     "검증 전체": 116,
+     "해당없음": 1,
+     "조치 필요": 0,
+     "판정 필요": 0,
+     "기준": 0,
+     "결함 원장 대조": 0,
+     "설계 결정(GAP)": 0,
+     "미검증": 115,
+     "검출 규칙": 0
+    },
+    "unverified_sheet": true,
+    "unverified_rows": 115,
+    "unverified_ids_read": 115,
+    "na_in_unverified": [],
+    "e2e_in_unverified": 96,
+    "checklist_counts": {
+     "menu_id": "TST0003",
+     "unverified_sheet": 115,
+     "unverified_by_reason": {
+      "측정못함": 115
+     },
+     "direct_unmeasured": 0
+    }
+   }
+  }
+ }
+}

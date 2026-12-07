@@ -1,47 +1,287 @@
 {
- "id": "20261202100408_REVIEW",
- "at": "2026-12-02T10:04:08+09:00",
- "ms": 1796173448665,
- "source": "review",
- "status": "pending",
- "sig": "wb claude end fields",
- "title": "측정 추가: 체인, 프롬프트 Claude 끝 기록에 결과 줄 여부, 마지막 줄 종류, 턴 수, 시간 초과를 남김",
- "evidence": "events.jsonl 7일 claude.end 847건 중 source orch 740건은 hasResult, lastType, turns, timedOut 이 있고 chain 81건, prompt 26건(합 107건)은 4개 필드가 없음. 집계 byPurpose 'chain 체인 단계' 60309.3초, 'prompt 프롬프트' 9510.6초(Claude 전체 278581.7초의 25%)를 턴 수, 결과 줄 유무로 나눌 수 없음. 예: '[2/7] 분석 내용 작성' 37건 ms_run 중앙 695초인데 turns 없음. orch-watch.js:349 R7 분류는 hasResult === false 일 때 '결과 줄 없이 끊김' 으로 나누는데 체인 기록은 필드가 없어 '응답 중 종료' 또는 '미분류' 로만 감. orch-improve.js:274 noResult 도 체인 호출을 세지 못함. 원인: workbench.js:1206 claude.end 가 exit, ms_run, anyOutput, resultError, session, stderrTail, log, runId, stoppedBy 만 씀(orch-agent.js:327 은 hasResult, lastType, turns, timedOut 포함)",
- "targets": [
-  "tools/VibeManager/workbench.js",
-  "tools/VibeManager/test/t_wb_claude_end.js"
- ],
- "before_after": "workbench.js claude.end 필드 9개 → orch-agent.js 와 같은 hasResult(결과 줄 받음), lastType(마지막 stream 줄 종류 80자), turns(결과 줄 num_turns, 없으면 0), timedOut(시간 초과로 끊음) 4개 추가. 비용은 지금처럼 claude.result 로 셈",
- "verify": "node tools/VibeManager/test/t_wb_claude_end.js(신규): workbench.js 의 evt(p, 'claude.end' 줄에 hasResult, lastType, turns, timedOut 4개가 있는지 검사. 반영 전 0/4 → 반영 뒤 4/4. 반영 뒤 첫 체인 실행 다음 events.jsonl 의 source chain claude.end 중 hasResult 필드가 있는 건수 반영 전 0/81 → 반영 뒤 새 기록 전부",
- "rollback": "workbench.js 를 반영 전 사본(.bak_<시각>)으로 되돌리고 t_wb_claude_end.js 삭제",
- "impact": "fix",
- "level": "L1",
- "levelWhy": "기록 필드 누락. 동작 변경 없음",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 기능 추가 → VM 전환 연결 묶음으로 보류. 종전 위치 지금 묶음"
-  }
- ],
- "newFiles": [
-  "tools/VibeManager/test/t_wb_claude_end.js"
- ],
- "plain": {
-  "what": "",
-  "risk": "",
-  "undo": ""
- },
- "kind": "fix",
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "VM 전환 연결",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "지금 묶음"
- },
- "autoWaitMs": 1801473984264,
- "autoTried": false
+  "id": "20261202100408_REVIEW",
+  "at": "2026-12-02T10:04:08+09:00",
+  "ms": 1796173448665,
+  "source": "review",
+  "status": "applied",
+  "sig": "wb claude end fields",
+  "title": "측정 추가: 체인, 프롬프트 Claude 끝 기록에 결과 줄 여부, 마지막 줄 종류, 턴 수, 시간 초과를 남김",
+  "evidence": "events.jsonl 7일 claude.end 847건 중 source orch 740건은 hasResult, lastType, turns, timedOut 이 있고 chain 81건, prompt 26건(합 107건)은 4개 필드가 없음. 집계 byPurpose 'chain 체인 단계' 60309.3초, 'prompt 프롬프트' 9510.6초(Claude 전체 278581.7초의 25%)를 턴 수, 결과 줄 유무로 나눌 수 없음. 예: '[2/7] 분석 내용 작성' 37건 ms_run 중앙 695초인데 turns 없음. orch-watch.js:349 R7 분류는 hasResult === false 일 때 '결과 줄 없이 끊김' 으로 나누는데 체인 기록은 필드가 없어 '응답 중 종료' 또는 '미분류' 로만 감. orch-improve.js:274 noResult 도 체인 호출을 세지 못함. 원인: workbench.js:1206 claude.end 가 exit, ms_run, anyOutput, resultError, session, stderrTail, log, runId, stoppedBy 만 씀(orch-agent.js:327 은 hasResult, lastType, turns, timedOut 포함)",
+  "targets": [
+    "tools/VibeManager/workbench.js",
+    "tools/VibeManager/test/t_wb_claude_end.js",
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_backup_push.js",
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_chain_loop.js",
+    "tools/VibeManager/test/t_chain_resume.js",
+    "tools/VibeManager/test/t_chain_skip_post.js",
+    "tools/VibeManager/test/t_claude_login.js",
+    "tools/VibeManager/test/t_cloud_reveal.js",
+    "tools/VibeManager/test/t_decide_popup_np.js",
+    "tools/VibeManager/test/t_flow_repair_open.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_hist_console.js",
+    "tools/VibeManager/test/t_hist_own.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_mirror.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_job_verdict.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_proc_registry.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_reap_orphans.js",
+    "tools/VibeManager/test/t_resume_inner.js",
+    "tools/VibeManager/test/t_run_all_fastenv.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_status_ask.js",
+    "tools/VibeManager/test/t_task_pick.js",
+    "tools/VibeManager/test/t_tiptheme.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_verify_fresh.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_vma_replay_scroll.js",
+    "tools/VibeManager/test/t_vma_restore.js",
+    "tools/VibeManager/test/t_vma_vmo_label.js",
+    "tools/VibeManager/test/t_vma_win_label.js",
+    "tools/VibeManager/test/t_vq_route.js",
+    "tools/VibeManager/test/t_wb_ask_list.js",
+    "tools/VibeManager/test/t_wb_ccview.js",
+    "tools/VibeManager/test/t_wb_donemark.js",
+    "tools/VibeManager/test/t_wb_free.js",
+    "tools/VibeManager/test/t_wb_jobstop.js",
+    "tools/VibeManager/test/t_wb_late.js",
+    "tools/VibeManager/test/t_wb_load.js",
+    "tools/VibeManager/test/t_wb_logname.js",
+    "tools/VibeManager/test/t_wb_openscreen.js",
+    "tools/VibeManager/test/t_wb_project_head.js",
+    "tools/VibeManager/test/t_wb_resultdone.js",
+    "tools/VibeManager/test/t_wb_stopmark.js",
+    "tools/VibeManager/test/t_wb_vma_bgonly.js",
+    "tools/VibeManager/test/t_wb_vma_resume.js",
+    "tools/VibeManager/test/t_wb_vma_style.js",
+    "tools/VibeManager/test/t_wb_vmu_twin.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "before_after": "workbench.js claude.end 필드 9개 → orch-agent.js 와 같은 hasResult(결과 줄 받음), lastType(마지막 stream 줄 종류 80자), turns(결과 줄 num_turns, 없으면 0), timedOut(시간 초과로 끊음) 4개 추가. 비용은 지금처럼 claude.result 로 셈",
+  "verify": "node tools/VibeManager/test/t_wb_claude_end.js(신규): workbench.js 의 evt(p, 'claude.end' 줄에 hasResult, lastType, turns, timedOut 4개가 있는지 검사. 반영 전 0/4 → 반영 뒤 4/4. 반영 뒤 첫 체인 실행 다음 events.jsonl 의 source chain claude.end 중 hasResult 필드가 있는 건수 반영 전 0/81 → 반영 뒤 새 기록 전부",
+  "rollback": "workbench.js 를 반영 전 사본(.bak_<시각>)으로 되돌리고 t_wb_claude_end.js 삭제",
+  "impact": "fix",
+  "level": "L1",
+  "levelWhy": "기록 필드 누락. 동작 변경 없음",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 기능 추가 → VM 전환 연결 묶음으로 보류. 종전 위치 지금 묶음"
+    },
+    {
+      "at": "2026-12-04T13:33:11+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T13:33:11+09:00",
+      "by": "VMO",
+      "what": "자동 반영 안 대상에 시험 67개 더함: tools/VibeManager/test/t_apply_stale_code.js, tools/VibeManager/test/t_backup_push.js, tools/VibeManager/test/t_chain_abort.js, tools/VibeManager/test/t_chain_loop.js, tools/VibeManager/test/t_chain_resume.js, tools/VibeManager/test/t_chain_skip_post.js"
+    },
+    {
+      "at": "2026-12-04T13:33:19+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 81개 파일 통과, 시험 220/220개 파일 통과(PASS 5164, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 13:32:20), 정의 정합 통과, 문장 규칙 위반 2 · 백업 태그 20261204_self1333"
+    },
+    {
+      "at": "2026-12-04T13:33:25+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T13:38:01+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 81개 파일 통과, 시험 221/221개 파일 통과(PASS 5172, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 workbench.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-04T13:38:01+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v2 반영 전 0/4 → 반영 뒤 4/4. 반영 뒤 첫 체인 실행 다음 events.jsonl 의 source chain claude.end 중 hasResult 필드가 있는 건수 반영 전 0/81 → 반영 뒤 새 기록  (반영 뒤 첫 체인 실행 다음 events.jsonl 의 source chain claude.end 중 has)"
+    },
+    {
+      "at": "2026-12-04T13:38:01+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건, 실행 못 함 1건. 2026-12-04 13:34:34 node --check workbench.js, t_wb_claude_end.js 오류 없음 · t_wb_claude_end.js 반영 전 '필드 0/4' → 반영 뒤 '필드 4/4 ALL PASS' · run_all.js 'ALL OK  파일 221/221  PASS 5172  FAIL 0  재실행 0 … 89.8s'(RESULT at 2026-12-04T04:34:43Z) · doc_style workbench.js '위반 2'(반영 전 2 → 반영 뒤 2), t_wb_claude_end.js · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/workbench.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-04T13-33-26_claude_orch.log",
+      "sec": 183,
+      "costUsd": 0.8675176,
+      "files": [
+        "Doc/_doc_style/workbench.js.style.csv",
+        "tools/VibeManager/workbench.js",
+        "tools/VibeManager/test/t_wb_claude_end.js"
+      ]
+    },
+    {
+      "at": "2026-12-04T14:28:11+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-04T14:27:21+09:00"
+    }
+  ],
+  "newFiles": [
+    "tools/VibeManager/test/t_wb_claude_end.js"
+  ],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "kind": "fix",
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/workbench.js",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796358789404,
+  "autoFp": "e18d6fd819",
+  "testsChecked": true,
+  "testsAdded": [
+    "tools/VibeManager/test/t_apply_stale_code.js",
+    "tools/VibeManager/test/t_backup_push.js",
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_chain_loop.js",
+    "tools/VibeManager/test/t_chain_resume.js",
+    "tools/VibeManager/test/t_chain_skip_post.js",
+    "tools/VibeManager/test/t_claude_login.js",
+    "tools/VibeManager/test/t_cloud_reveal.js",
+    "tools/VibeManager/test/t_decide_popup_np.js",
+    "tools/VibeManager/test/t_flow_repair_open.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_hist_console.js",
+    "tools/VibeManager/test/t_hist_own.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_mirror.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_job_verdict.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_inc_time.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_unv.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_proc_registry.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_reap_orphans.js",
+    "tools/VibeManager/test/t_resume_inner.js",
+    "tools/VibeManager/test/t_run_all_fastenv.js",
+    "tools/VibeManager/test/t_run_end.js",
+    "tools/VibeManager/test/t_status_ask.js",
+    "tools/VibeManager/test/t_task_pick.js",
+    "tools/VibeManager/test/t_tiptheme.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_verify_fresh.js",
+    "tools/VibeManager/test/t_vision_history.js",
+    "tools/VibeManager/test/t_vma_replay_scroll.js",
+    "tools/VibeManager/test/t_vma_restore.js",
+    "tools/VibeManager/test/t_vma_vmo_label.js",
+    "tools/VibeManager/test/t_vma_win_label.js",
+    "tools/VibeManager/test/t_vq_route.js",
+    "tools/VibeManager/test/t_wb_ask_list.js",
+    "tools/VibeManager/test/t_wb_ccview.js",
+    "tools/VibeManager/test/t_wb_donemark.js",
+    "tools/VibeManager/test/t_wb_free.js",
+    "tools/VibeManager/test/t_wb_jobstop.js",
+    "tools/VibeManager/test/t_wb_late.js",
+    "tools/VibeManager/test/t_wb_load.js",
+    "tools/VibeManager/test/t_wb_logname.js",
+    "tools/VibeManager/test/t_wb_openscreen.js",
+    "tools/VibeManager/test/t_wb_project_head.js",
+    "tools/VibeManager/test/t_wb_resultdone.js",
+    "tools/VibeManager/test/t_wb_stopmark.js",
+    "tools/VibeManager/test/t_wb_vma_bgonly.js",
+    "tools/VibeManager/test/t_wb_vma_resume.js",
+    "tools/VibeManager/test/t_wb_vma_style.js",
+    "tools/VibeManager/test/t_wb_vmu_twin.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js",
+    "tools/VibeManager/test/t_webview_theme_sel.js"
+  ],
+  "applyStartMs": 1796358805174,
+  "aiEndMs": 1796358989282,
+  "postChecks": [
+    {
+      "n": 2,
+      "text": "반영 전 0/4 → 반영 뒤 4/4. 반영 뒤 첫 체인 실행 다음 events.jsonl 의 source chain claude.end 중 hasResult 필드가 있는 건수 반영 전 0/81 → 반영 뒤 새 기록 전부",
+      "why": "반영 뒤 첫 체인 실행 다음 events.jsonl 의 source chain claude.end 중 hasResult 필드 건수는 체인 실행이 필요해 지금 측정할 수 없음(반영 전 0/81 은 개선안 근거 수치이고 이번에 다시 재지 않음)",
+      "status": "open",
+      "at": "2026-12-04T13:36:32+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-04T13:36:32+09:00",
+    "verified": true,
+    "text": "실행 통과 1건, 실행 못 함 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 81개 파일 통과, 시험 221/221개 파일 통과(PASS 5172, FAIL 0), 정의 정합 통과, 문장 규칙 위반 2 → 2"
+  },
+  "selfTag": "20261204_self1333",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "workbench.js"
+  ],
+  "appliedMs": 1796359080213,
+  "synced": [
+    "workbench.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_wb_claude_end.js tools/VibeManager · 반영 전(13:34:02) '필드 0/4' SOME FAIL → 반영 뒤(13:34:34) '필드 4/4' ALL PASS(결과 줄 hasResult=true, num_turns→turns, lastType 80자 갱신 검사 포함)"
+      },
+      {
+        "n": 2,
+        "result": "blocked",
+        "note": "반영 뒤 첫 체인 실행 다음 events.jsonl 의 source chain claude.end 중 hasResult 필드 건수는 체인 실행이 필요해 지금 측정할 수 없음(반영 전 0/81 은 개선안 근거 수치이고 이번에 다시 재지 않음)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/workbench.js",
+      "tools/VibeManager/test/t_wb_claude_end.js"
+    ],
+    "verify_result": "2026-12-04 13:34:34 node --check workbench.js, t_wb_claude_end.js 오류 없음 · t_wb_claude_end.js 반영 전 '필드 0/4' → 반영 뒤 '필드 4/4 ALL PASS' · run_all.js 'ALL OK  파일 221/221  PASS 5172  FAIL 0  재실행 0 … 89.8s'(RESULT at 2026-12-04T04:34:43Z) · doc_style workbench.js '위반 2'(반영 전 2 → 반영 뒤 2), t_wb_claude_end.js '위반 0'",
+    "note": "workbench.js 4곳만 Edit 로 고침. 1259행 변수 hasResult, lastType, turns 선언 · handle() 에서 keep_alive 를 뺀 stream 줄마다 lastType 갱신(type:tool_name 또는 type:subtype, 80자) · result 줄에서 hasResult=true, turns=num_turns · claude.end 에 hasResult, lastType, turns, timedOut 추가. workbench.js Claude 실행에는 자체 시간 제한이 없어 timedOut 은 vmStopBy 에 '시간 초과' 또는 timeout 이 있을 때만 true. 비용은 지금처럼 claude.result 로 셈. targets 의 다른 시험 파일은 고치지 않음(전체 시험 통과)."
+  },
+  "snap": "prop_20261202100408_REVIEW",
+  "effectiveMs": 1796362041243,
+  "effectiveAt": "2026-12-04T14:27:21+09:00"
 }

@@ -32,6 +32,7 @@ const tasks = {
   'S8.verify': { id: 'S8.verify', title: 'CheckList', kind: 'node', script: verJs, args: [], cwd: root },
   'T.ok': { id: 'T.ok', title: '산출물 만들기', kind: 'node', script: okJs, args: ['${input:id}'], cwd: root },
   'T.bad': { id: 'T.bad', title: '실패하는 작업', kind: 'node', script: badJs, args: [], cwd: root },
+  'T.ten': { id: 'T.ten', title: 'CheckList 재판정(경고 종료코드 10)', kind: 'node', script: W('tools/t/ten.js', "require('fs').appendFileSync(require('path').join('.vibe','seq.txt'),'verify\\n');process.exit(10);"), args: [], cwd: root },
 };
 const p = { root, vibeDir, extDir: dir, genDir: path.join(root, 'Doc', 'gen'), outDir: path.join(root, 'Doc', 'asisfacts'), tobeDir: path.join(root, 'nscm-fe'), promptsDir: path.join(root, 'prompts'), node: 'node', python: 'python', powershell: 'powershell', claude: fakeCmd, claudeModel: '', permissionMode: 'bypassPermissions', language: 'ko' };
 const records = [];
@@ -117,6 +118,25 @@ const calls = () => { try { return R('.vibe/calls.txt').trim().split('\n').lengt
   chk('페이지 폴더 없음 = 통과로 보지 않고 미판정 경고, 재판정 진행', seq().join(',') === 'claude,verify' && g5.steps[0].status === 'WARN' && /미판정\(페이지 폴더 없음\)/.test(g5.steps[0].note), `${seq().join(',')} / ${g5.steps[0].note}`);
   const qj = JSON.parse(fs.readFileSync(path.join(dir, 'quick.json'), 'utf8').replace(/^﻿/, '')); const af = qj.groups.flatMap(x => x.items).find(x => x.chainId === 'autofix-full'); const gi = af.steps.findIndex(s => s.gate && s.gate.task === 'S5.finalId');
   chk('quick.json 자동보완 체인: 게이트 있는 보완 단계 바로 뒤 = S8.verify', gi >= 0 && !!af.steps[gi].claudeOf && af.steps[gi + 1].task === 'S8.verify', `${gi}`);
+  // 개선안 20261201160653_VISION_2: 재판정 단계 게이트(rounds 0) = okCodes 로 통과한 단계에도 실행, 막히면 경고만(보완 안 함), DB MODE 건너뜀 기록
+  {
+    const reChain = { kind: 'chain', label: '재판정 게이트 체인', chainId: 'tregate', steps: [{ task: 'T.ten', title: 'CheckList 재판정', okCodes: [10], repair: { claudeOf: '🧯 자동 보완', rounds: 2, on: 'verify' }, gate: { task: 'S5.finalId', rounds: 0 } }] };
+    const runR = async id => { resetG(); W(`nscm-fe/features/x/src/pages/${id.toLowerCase()}/__asis-mapping__.md`, `# ${id}\n`); const r = new ChainRunner(api, { id }); const o = await r.run(reChain); r.dispose(); return o; };
+    mode('DB_FE'); W('.vibe/gate_block.txt', '0');
+    const k1 = await runR('TST0031');
+    chk('재판정 게이트: okCodes 10 으로 통과한 단계에도 게이트 실행', seq().join(',') === 'verify,gate' && /종료코드 10 경고/.test(k1.steps[0].note) && /게이트 통과/.test(k1.steps[0].note), `${seq().join(',')} / ${k1.steps[0].note}`);
+    W('.vibe/gate_block.txt', '9');
+    const k2 = await runR('TST0032');
+    chk('재판정 게이트 rounds 0 막힘 = 경고와 막힌 항목 수만, 보완 안 함', k2.ok && seq().join(',') === 'verify,gate' && k2.steps[0].status === 'WARN' && /막힘 1건\(재판정 뒤 확인, 보완 안 함/.test(k2.steps[0].note) && !prompts(), `${seq().join(',')} / ${k2.steps[0].note}`);
+    mode('DB_ONLY');
+    const k3 = await runR('TST0033');
+    chk('재판정 게이트 DB MODE = 건너뜀 기록', k3.ok && seq().join(',') === 'verify' && /게이트 건너뜀\(DB MODE\)/.test(k3.steps[0].note), `${seq().join(',')} / ${k3.steps[0].note}`);
+    mode('DB_FE'); W('.vibe/gate_block.txt', '0');
+    const items = qj.groups.flatMap(x => x.items).filter(x => x.kind === 'chain');
+    const autoG = items.flatMap(x => x.steps || []).filter(s => s.claudeOf === '🧯 자동 보완' && s.gate && s.gate.task === 'S5.finalId' && s.gate.rounds === 2).length;
+    const reG = items.flatMap(x => x.steps || []).filter(s => s.task === 'S8.verify' && s.repair && s.gate && s.gate.task === 'S5.finalId' && s.gate.rounds === 0).length;
+    chk('quick.json: 자동 보완 게이트 4곳, 재판정 게이트(rounds 0) 4곳', autoG === 4 && reG === 4, `${autoG}/${reG}`);
+  }
   // 2026-12-03 R336: AS-IS 없는 프로젝트는 AS-IS 단계와 체인을 '해당없음, AS-IS 없음'으로 건너뜀
   {
     const cr = require(path.join(dir, 'chain-runner'));
@@ -143,6 +163,40 @@ const calls = () => { try { return R('.vibe/calls.txt').trim().split('\n').lengt
     W('vibe/project.json', JSON.stringify({ id: 'C', asis: true }));
     const rY = await new ChainRunner(api, { id: 'TST0024' }).run({ kind: 'chain', label: '섞인 체인', chainId: 'tmix2', steps: [{ task: 'T.ok', title: 'AS-IS 대조', requiresAsis: true }, { task: 'T.ok', title: 'TO-BE 산출물' }] });
     chk('AS-IS 있음: requiresAsis 단계도 실행', rY.status === 'OK' && (rY.steps || []).length === 2, JSON.stringify({ status: rY.status, n: (rY.steps || []).length }));
+    // 개선안 20261205162002_SELF(20261203133843_SELF): AS-IS 없는 프로젝트에서 AS-IS 단계를 뺀 체인이 끊긴 뒤 다시 이어 실행할 때 단계 번호
+    //   뺀 뒤 단계 번호 = 줄어든 번호. 진행 기록(단계 수, 이어 실행 단계, 체인 지문)과 다시 이어 실행 결과가 같은 번호를 쓰는지 확인
+    {
+      const wbm = require(path.join(dir, 'workbench'));
+      const rcJs = W('tools/t/rcnt.js', "const fs=require('fs'),path=require('path');const k=process.argv[2];const f=path.join(process.cwd(),'out','rcnt_'+k+'.txt');fs.mkdirSync(path.dirname(f),{recursive:true});fs.appendFileSync(f,'x');");
+      const rsJs = W('tools/t/rslow.js', "const fs=require('fs'),path=require('path');if(fs.existsSync(path.join(process.cwd(),'rfast.flag')))process.exit(0);setTimeout(()=>process.exit(0),8000);");
+      tasks['T.ra'] = { id: 'T.ra', title: '첫 TO-BE 단계', kind: 'node', script: rcJs, args: ['a'], cwd: root };
+      tasks['T.rslow'] = { id: 'T.rslow', title: '오래 걸리는 단계', kind: 'node', script: rsJs, args: [], cwd: root };
+      tasks['T.rc'] = { id: 'T.rc', title: '끝 단계', kind: 'node', script: rcJs, args: ['c'], cwd: root };
+      const rcnt = k => { try { return R(`out/rcnt_${k}.txt`).length; } catch { return 0; } };
+      const rChain = { kind: 'chain', label: 'AS-IS 뺀 재개', chainId: 'tasisresume', steps: [{ task: 'T.bad', title: '1. AS-IS 대조', requiresAsis: true }, { task: 'T.ra', title: '2. TO-BE 산출물' }, { task: 'T.rslow', title: '3. 오래 걸림' }, { task: 'T.rc', title: '4. 끝 단계' }] };
+      const kept = cr.dropAsisSteps(rChain.steps).steps;
+      const cutRun = async id => { const r = new ChainRunner(api, { id, jobId: 'JR', onNote: () => { } }); const pr = r.run(rChain); setTimeout(() => { r.stop(); wbm.abortRunningChains('시험: AS-IS 뺀 체인 다시 로드'); }, 1800); await pr; r.dispose(); return wbm.resumable(p, { screen: id })[0]; };
+      W('vibe/project.json', JSON.stringify({ id: 'NEW', asis: false }));
+      try { fs.unlinkSync(path.join(root, 'rfast.flag')); } catch { }
+      const notes3 = []; const r7 = new ChainRunner(api, { id: 'RSA0001', jobId: 'JR', onNote: t => notes3.push(t) }); const pr7 = r7.run(rChain);
+      setTimeout(() => { r7.stop(); wbm.abortRunningChains('시험: AS-IS 뺀 체인 다시 로드'); }, 1800); await pr7; r7.dispose();
+      const rec = wbm.resumable(p, { screen: 'RSA0001' })[0];
+      chk('AS-IS 뺀 체인 끊김: 진행 기록 단계 수 3(4단계 중 AS-IS 1개 뺌), 2단계부터, 1단계 = TO-BE 산출물 OK', !!rec && rec.steps === 3 && rec.resumeFrom === 2 && rec.res[0] && rec.res[0].status === 'OK' && rcnt('a') === 1 && notes3.some(n => n.includes('1. AS-IS 대조')), JSON.stringify(rec && { steps: rec.steps, from: rec.resumeFrom, res: rec.res }));
+      chk('AS-IS 뺀 체인 끊김: 체인 지문 = 뺀 뒤 단계 기준', !!rec && rec.sig === wbm.chainSig(kept) && rec.sig !== wbm.chainSig(rChain.steps));
+      W('rfast.flag', '1');
+      const r8 = new ChainRunner(api, { id: 'RSA0001', jobId: 'JR', onNote: () => { } }); const b8 = await r8.run(rChain, { resume: rec }); r8.dispose();
+      chk('AS-IS 뺀 체인 다시 이어 실행: OK, 단계 3개, 2단계 TO-BE 산출물 다시 실행 안 함, 끝 단계 1회', b8.status === 'OK' && (b8.steps || []).length === 3 && rcnt('a') === 1 && rcnt('c') === 1 && /이전 실행 결과\(재개\)/.test((b8.steps[0] || {}).note || ''), JSON.stringify({ s: b8.status, sum: b8.summary, n: (b8.steps || []).length, a: rcnt('a'), c: rcnt('c') }));
+      const rsv = events().filter(e => e.type === 'chain.resume' && e.resumedFrom === (rec && rec.runId)).pop();
+      chk('AS-IS 뺀 체인 다시 이어 실행 사건: 전체 3단계, 2단계부터, 이전 결과 1번 OK', !!rsv && rsv.steps === 3 && rsv.resumeFrom === 2 && rsv.carried.length === 1 && rsv.carried[0].no === 1 && rsv.carried[0].status === 'OK', JSON.stringify(rsv && { s: rsv.steps, f: rsv.resumeFrom, c: rsv.carried }));
+      chk('AS-IS 뺀 체인 다시 이어 실행 끝 = 진행 기록 없음', wbm.resumable(p, { screen: 'RSA0001' }).length === 0);
+      // 끊긴 뒤 프로젝트가 AS-IS 있음으로 바뀌면 단계 구성이 달라져 다시 이어 실행 거부, 기록은 남음
+      try { fs.unlinkSync(path.join(root, 'rfast.flag')); } catch { }
+      const rec2 = await cutRun('RSA0002');
+      W('vibe/project.json', JSON.stringify({ id: 'C', asis: true })); W('rfast.flag', '1');
+      const r9 = new ChainRunner(api, { id: 'RSA0002', jobId: 'JR', onNote: () => { } }); const b9 = await r9.run(rChain, { resume: rec2 }); r9.dispose();
+      chk('끊긴 뒤 AS-IS 있음으로 바뀜 = 다시 이어 실행 거부, 기록 남음', !!rec2 && rec2.steps === 3 && b9.status === 'BLOCKED' && /체인 정의/.test(b9.summary || '') && wbm.resumable(p, { screen: 'RSA0002' }).length === 1, JSON.stringify({ s: b9.status, sum: b9.summary }));
+      if (rec2) wbm._progDel(p, rec2.runId, 'userDrop');
+    }
     try { fs.rmSync(pjf); } catch { }
   }
   await new Promise(r => setTimeout(r, 700));

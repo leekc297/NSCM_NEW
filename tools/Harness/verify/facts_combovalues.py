@@ -15,6 +15,13 @@ try:
     import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
 except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'DbConn'))
+# 기대값 원천(개선안 20261205161955_SELF): 화면 사실 폴더 = ctx expectDir(전환 = Doc/asisfacts, 종전 값).
+#   AS-IS 단계(2) 대상 아님(신규 프로젝트)이면 AS-IS DB 콤보 SP 를 실행하지 않고 '대상 아님' 1줄, 종료 코드 0
+try:
+    from vibe_ctx import resolve as _vc_resolve, stage_applies as _vc_stage
+    _VC = _vc_resolve(); EXPECT_DIR = _VC['project']['expectDir']; _ST2 = _vc_stage(_VC, 2)
+    ASIS_NA = '' if _ST2.get('applies', True) else '대상 아님(%s)' % (_ST2.get('reason') or '신규 프로젝트, 플랜 3.8.2')
+except Exception: EXPECT_DIR, ASIS_NA = os.path.join(ROOT, 'Doc', 'asisfacts'), ''
 
 
 def literal(expr):
@@ -27,8 +34,10 @@ def literal(expr):
 
 
 def main():
+    if ASIS_NA:
+        print(f"{(sys.argv[1] if len(sys.argv) > 1 else '-').upper()}: AS-IS 콤보 원천 값 {ASIS_NA}"); return 0
     sid = sys.argv[1].upper()
-    sd = os.path.join(ROOT, 'Doc', 'asisfacts', 'screens', sid)
+    sd = os.path.join(EXPECT_DIR, 'screens', sid)
     src = os.path.join(sd, 'combo_src.csv')
     if not os.path.exists(src):
         print(f'{sid}: combo_src.csv 없음 — facts_combosrc.py 먼저'); return 0

@@ -1,0 +1,230 @@
+# -*- coding: utf-8 -*-
+# 화면 3개 Fact Pack 재대조(개선안 20261204230926_SELF, 2026-12-05)
+# 기준: Doc/vm_multi_project/p0/samwon_tool_review.md 5절 대조 항목 24건(5.1 10건, 5.2 7건, 5.3 7건)
+# 원본 값 = asis_source 의 srw, srd 를 Python 정규식으로 직접 셈(생성기 parser/*.js 와 다른 구현)
+# Fact Pack 값 = 이 폴더 <화면>/*.csv
+# 사용: python -I Doc/vm_multi_project/p7/factpack/_check.py [asis_source 폴더]
+import csv
+import io
+import json
+import os
+import re
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = sys.argv[1] if len(sys.argv) > 1 else 'C:/Projects/SAMWON_PartnerERP/asis_source'
+
+
+def src_lines(name):
+    with io.open(os.path.join(SRC, name), encoding='utf-8', newline='') as f:
+        return f.read().splitlines()
+
+
+def fp(screen, kind):
+    with io.open(os.path.join(HERE, screen, kind), encoding='utf-8-sig', newline='') as f:
+        return list(csv.DictReader(f))
+
+
+def code(ln):
+    return not ln.lstrip().startswith('//')
+
+
+def src_dataobjects(lines):
+    out = set()
+    for ln in lines:
+        if not code(ln):
+            continue
+        for m in re.finditer(r"dataobject\s*=\s*[\"']([\w]+)[\"']", ln, re.I):
+            out.add(m.group(1).lower())
+    return out
+
+
+def src_retrieve_lines(lines):
+    return {i + 1 for i, ln in enumerate(lines) if code(ln) and re.search(r'\.retrieve\s*\(', ln, re.I)}
+
+
+SQL_RE = re.compile(r'(?:^|;)\s*(SELECT\b|INSERT\s+INTO\b|UPDATE\s+\w+\s+SET\b|DELETE\s+FROM\b|DECLARE\s+\w+\s+(?:PROCEDURE|CURSOR)\b)', re.I)
+
+
+def src_sql_lines(lines):
+    return {i + 1 for i, ln in enumerate(lines) if code(ln) and SQL_RE.search(ln)}
+
+
+def src_srd(name):
+    lines = src_lines(name + '.srd')
+    cols = sum(len(re.findall(r'\bcolumn=\(type=', ln)) for ln in lines)
+    col_ctl = sum(1 for ln in lines if re.match(r'\s*column\(band=', ln))
+    comp_detail = sum(1 for ln in lines if re.match(r'\s*compute\(band=detail\b', ln))
+    buttons = {}
+    for ln in lines:
+        if re.match(r'\s*button\(band=', ln):
+            n = re.search(r'\bname=(\w+)', ln)
+            t = re.search(r'\btext="([^"]*)"', ln)
+            buttons[n.group(1).lower() if n else ''] = t.group(1) if t else ''
+    upd = ''
+    args = 0
+    for ln in lines:
+        m = re.search(r'\bupdate="([^"]+)"', ln)
+        if m:
+            upd = m.group(1).lower()
+        m = re.search(r'\barguments=\((.*)\)\s*\)?\s*$', ln)
+        if m:
+            args = len(re.findall(r'\(\s*"[^"]+"\s*,', ln))
+    return dict(cols=cols, col_ctl=col_ctl, comp_detail=comp_detail, buttons=buttons, update=upd, args=args)
+
+
+def fp_srd(screen, dw):
+    cols = [r for r in fp(screen, 'dw_columns.csv') if r['dw_name'] == dw]
+    ctl = [r for r in fp(screen, 'dw_controls.csv') if r['dw_name'] == dw]
+    obj = [r for r in fp(screen, 'dw_objects.csv') if r['dw_name'] == dw]
+    o = obj[0] if obj else {}
+    return dict(
+        cols=len(cols),
+        col_ctl=sum(1 for r in ctl if r['object_type'] == 'column'),
+        comp_detail=sum(1 for r in ctl if r['object_type'] == 'compute' and r['band'] == 'detail'),
+        buttons={r['object']: r['text'] for r in ctl if r['object_type'] == 'button'},
+        update=o.get('update_table', '').lower(),
+        args=len([a for a in o.get('arguments', '').split(';') if a]),
+    )
+
+
+ITEMS = []
+
+
+def item(screen, title, src_val, fp_val, review):
+    ok = src_val == fp_val
+    ITEMS.append(dict(n=len(ITEMS) + 1, screen=screen, item=title, source=src_val, factpack=fp_val,
+                      result='일치' if ok else '불일치', review_before=review))
+
+
+def class_lines(screen):
+    r = [x for x in fp(screen, 'members.csv') if x['file'] == screen + '.srw' and x['kind'] == 'Class']
+    return int(r[0]['lines']) if r else -1
+
+
+def fp_own(screen, csv_name, **cond):
+    f = screen + '.srw'
+    return [r for r in fp(screen, csv_name) if r['file'] == f and all(r.get(k) in v for k, v in cond.items())]
+
+
+def common(screen, review):
+    L = src_lines(screen + '.srw')
+    # 줄 수 기준 = 줄바꿈으로 나눈 조각 수(samwon_tool_review.md 5절, SAMWON 코드Lines 와 같은 기준. wc -l 은 1 적음)
+    with io.open(os.path.join(SRC, screen + '.srw'), encoding='utf-8', newline='') as f:
+        pieces = len(f.read().split('\n'))
+    item(screen, '줄 수', pieces, class_lines(screen), review[0])
+    item(screen, 'DW 수(dataobject 종류)', sorted(src_dataobjects(L)),
+         sorted({r['dataobject'].lower() for r in fp_own(screen, 'dw_links.csv')}), review[1])
+    item(screen, '조회 호출 줄', sorted(src_retrieve_lines(L)),
+         sorted({int(r['line']) for r in fp_own(screen, 'endpoints.csv', kind={'dw_retrieve'})}), review[2])
+    return L
+
+
+# 5.1 w_pr_master_060
+S = 'w_pr_master_060'
+L = common(S, ['일치', '일치', '일치'])
+item(S, '임베디드 SQL 줄', sorted(src_sql_lines(L)),
+     sorted({int(r['line']) for r in fp_own(S, 'endpoints.csv', kind={'embedded_sql', 'embedded_cursor'},
+                                             sql_verb={'SELECT', 'INSERT', 'UPDATE', 'DELETE', 'DECLARE'})}), '일치')
+# 추가버튼: 버튼 컨트롤과 숨김 여부
+src_btn = {}
+cur = None
+for i, ln in enumerate(L):
+    m = re.match(r'type (\w+) from (uo_dw_button\w*) within', ln)
+    if m:
+        cur = m.group(1).lower()
+        src_btn[cur] = 'visible'
+        continue
+    if ln.startswith('end type'):
+        cur = None
+    elif cur and re.match(r'boolean visible\s*=\s*false', ln.strip(), re.I):
+        src_btn[cur] = 'hidden'
+fp_btn = {}
+for r in fp_own(S, 'controls.csv', dw_role={'버튼'}):
+    hid = [p for p in fp_own(S, 'control_props.csv', control={r['name']}, prop={'visible'}) if p['value'].lower() == 'false']
+    fp_btn[r['name']] = 'hidden' if hid else 'visible'
+item(S, '추가버튼(숨김 여부 포함)', src_btn, fp_btn, '일치(숨김 사실 출력 안 됨)')
+for dw, keys, title in [('dw_pr_master_060_t2_f', ('cols', 'comp_detail'), 't2_f 컬럼(table column, detail compute)'),
+                        ('dw_pr_master_060_t2_f', ('col_ctl', 'comp_detail'), 't2_f 표시 필드(column 컨트롤, detail compute)'),
+                        ('dw_pr_master_060_t2_r', ('cols', 'col_ctl'), 't2_r 컬럼, column 컨트롤'),
+                        ('dw_pr_master_060_c1', ('cols', 'col_ctl'), 'c1 컬럼, column 컨트롤')]:
+    a, b = src_srd(dw), fp_srd(S, dw)
+    item(S, title, {k: a[k] for k in keys}, {k: b[k] for k in keys}, '일치')
+src_ev = sorted(i + 1 for i, ln in enumerate(L) if re.match(r'\s*event\s', ln, re.I))
+fp_ev = sorted({int(r['line']) for r in fp_own(S, 'events.csv')} |
+               {int(r['line']) for r in fp_own(S, 'control_props.csv', prop_kind={'event_decl'})})
+item(S, '이벤트 줄(스크립트, 선언)', src_ev, fp_ev, '출력 안 됨(액션 없는 이벤트 10개)')
+
+# 5.2 w_cm_master_115
+S = 'w_cm_master_115'
+L = common(S, ['일치', '일치', '일치'])
+src_sql = []
+for i, ln in enumerate(L):
+    m = re.search(r'INSERT\s+INTO\s+(\w+)', ln, re.I) if code(ln) else None
+    if m:
+        src_sql.append([i + 1, 'INSERT', m.group(1).upper()])
+fp_sql = [[int(r['line']), r['sql_verb'], r['objects'].upper()] for r in fp_own(S, 'endpoints.csv', kind={'embedded_sql'})]
+item(S, '임베디드 SQL(줄, 종류, 테이블)', src_sql, fp_sql, '일치')
+a, b = src_srd('dw_cm_master_115_t2'), fp_srd(S, 'dw_cm_master_115_t2')
+item(S, 't2 컬럼(table column, detail compute)', {k: a[k] for k in ('cols', 'comp_detail')}, {k: b[k] for k in ('cols', 'comp_detail')}, '일치')
+a, b = src_srd('dw_cm_master_115_t1'), fp_srd(S, 'dw_cm_master_115_t1')
+item(S, 't1 srd 버튼(이름, 문구)', a['buttons'], b['buttons'], '일치')
+src_ole = {'type': '', 'events': []}
+cur = False
+for i, ln in enumerate(L):
+    m = re.match(r'type ole_1 from (\w+) within', ln)
+    if m:
+        src_ole['type'] = m.group(1).lower()
+        cur = True
+        continue
+    if cur and ln.startswith('end type'):
+        cur = False
+    elif cur and re.match(r'event\s', ln):
+        src_ole['events'].append(i + 1)
+ctl = fp_own(S, 'controls.csv', name={'ole_1'})
+fp_ole = {'type': ctl[0]['type'] if ctl else '', 'events': sorted(int(r['line']) for r in fp_own(S, 'events.csv', target={'ole_1'}))}
+item(S, '컨트롤 ole_1(클래스, 이벤트 선언 줄)', src_ole, fp_ole, '출력 안 됨')
+
+# 5.3 w_pr_master_270
+S = 'w_pr_master_270'
+L = common(S, ['일치', '일치', '일치'])
+# 104행 retrieve 인자 수(괄호 짝, & 줄 이음)
+start = 103
+buf = ''
+for ln in L[start:start + 10]:
+    buf += ln.rstrip().rstrip('&') + ' '
+    if buf.count('(') and buf.count('(') == buf.count(')'):
+        break
+inner = buf[buf.index('retrieve(') + len('retrieve('):buf.rindex(')')]
+depth, n = 0, 1
+for ch in inner:
+    depth += ch in '(['
+    depth -= ch in ')]'
+    n += (ch == ',' and depth == 0)
+# 리뷰 5.3 조회 호출 항목 = 호출 줄 + 인자 6개. common() 이 넣은 호출 줄 항목에 인자 수를 합쳐 1건으로 둠
+rt = ITEMS.pop()
+item(S, '조회 호출 줄, 104행 retrieve 인자 수 = t1 arguments 수', [rt['source'], n],
+     [rt['factpack'], fp_srd(S, 'dw_pr_master_270_t1')['args']], '일치')
+src_sp = []
+for i, ln in enumerate(L):
+    m = re.search(r'PROCEDURE\s+FOR\s+([\w.]+)', ln, re.I) if code(ln) else None
+    if m:
+        src_sp.append([i + 1, m.group(1)])
+fp_sp = [[int(r['line']), r['key']] for r in fp_own(S, 'endpoints.csv', kind={'embedded_cursor'}, sql_verb={'DECLARE'})]
+item(S, 'SP 호출(줄, 이름)', src_sp, fp_sp, '이름 잘림(208행)')
+src_b = sorted({m.group(1).lower() for m in (re.match(r'type (\w+) from uo_dw_button\w* within', ln) for ln in L) if m})
+fp_b = sorted(r['name'] for r in fp_own(S, 'controls.csv', dw_role={'버튼'}))
+item(S, '추가버튼', src_b, fp_b, '일치')
+a, b = src_srd('dw_pr_master_270_t1'), fp_srd(S, 'dw_pr_master_270_t1')
+item(S, 't1 컬럼, column 컨트롤', {k: a[k] for k in ('cols', 'col_ctl')}, {k: b[k] for k in ('cols', 'col_ctl')}, '일치')
+item(S, 't1 Update 대상, arguments 수', {k: a[k] for k in ('update', 'args')}, {k: b[k] for k in ('update', 'args')}, '일치')
+
+ok = sum(1 for x in ITEMS if x['result'] == '일치')
+res = dict(checked_at=time.strftime('%Y-%m-%d %H:%M:%S'), src=SRC, total=len(ITEMS), match=ok, mismatch=len(ITEMS) - ok, items=ITEMS)
+with io.open(os.path.join(HERE, '_check_result.json'), 'w', encoding='utf-8') as f:
+    json.dump(res, f, ensure_ascii=False, indent=1)
+for x in ITEMS:
+    print(x['n'], x['screen'], x['item'], x['result'], '' if x['result'] == '일치' else json.dumps([x['source'], x['factpack']], ensure_ascii=False))
+print('합계 %d, 일치 %d, 불일치 %d' % (len(ITEMS), ok, len(ITEMS) - ok))
+sys.exit(0 if ok == len(ITEMS) else 1)

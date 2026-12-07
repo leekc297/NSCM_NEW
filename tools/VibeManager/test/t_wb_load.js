@@ -16,6 +16,11 @@ for (const f of ['orch-events.js', 'workbench.js', 'extension.js']) {
   chk('P2 상태 표시줄 프로젝트 항목 → selectProject', /projectBar\.command = 'vibeManager\.selectProject'/.test(src) && /\$\(folder\) \$\{projName\(\)\}/.test(src));
   chk('P2 파일 감시 = 목록(fileWatchers), 전환 뒤 다시 만듦, 종료 때 해제', /fileWatchers\.push\(w\)/.test(src) && /startFileWatchers\(p\.root\)/.test(src) && /disposeFileWatchers\(\)/.test(src) && !/context\.subscriptions\.push\(w\)/.test(src));
   chk('P2 runs, lastId 키 = vm-state-key 경유', !/workspaceState\.(get|update)\('vibeManager\.lastId'/.test(src) && !/workspaceState\.(get|update)\(RUNS_KEY/.test(src));
+  // 2026-12-04 P6 연결(개선안 20261204194552_SELF): 새 프로젝트 명령, 선택 목록 항목, 생성 뒤 목록 추가와 전환 묻기, 판 3.0.0
+  chk('P6 newProject 등록(extension.js) + 선언(package.json)', /registerCommand\('vibeManager\.newProject', newProject\)/.test(src) && (pkg.contributes.commands || []).some(c => c.command === 'vibeManager.newProject'));
+  chk("P6 선택 목록 '새 프로젝트 만들기' → newProject, '다음 판(P6)' 안내 없음", /새 프로젝트 만들기', description: '생성 마법사', create: true/.test(src) && /if \(pick\.create\) \{ newProject\(\); return; \}/.test(src) && !src.includes('다음 판(P6)'));
+  chk('P6 생성 뒤 vm-projects.add, 전환 묻기 → switchProject', /function afterProjectCreate\(/.test(src) && /VM 프로젝트 추가\(새로 만듦\)/.test(src) && /'바꾸기', '나중에'/.test(src) && /switchProject\(d\.id, reg\)/.test(src));
+  chk('P6 판 3.0.0(version, 사이드바 제목 3곳)', pkg.version === '3.0.0' && !JSON.stringify(pkg.contributes).includes('2.0.1'));
   chk('P2 활성화 첫 paths() 전에 프로젝트 확정', src.indexOf('pickStartProject(context)') > 0 && src.indexOf('pickStartProject(context)') < src.indexOf("require('./proc-registry').init(paths().vibeDir)"));
 }
 // 2026-12-03 VM 멀티 프로젝트 묶음6(개선안 20261202234731_SELF): 기본 화면, 도메인 목록, FE 폴더 이름 = project.json 값. NSCM 메뉴 라벨 문자열은 종전과 같음

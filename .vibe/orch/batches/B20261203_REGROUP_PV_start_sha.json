@@ -1,0 +1,639 @@
+{
+ "id": "B20261203_REGROUP_PV",
+ "at": "2026-12-04 12:37:48",
+ "targets": 105,
+ "n": 105,
+ "cut": false,
+ "rows": [
+  {
+   "path": "tools/VibeManager/vm-project-switch.js",
+   "exists": true,
+   "bytes": 9249,
+   "sha256": "b9d53373ddd674fc94be65bba8e65d922fe98443967579f051c533828b7f1a64"
+  },
+  {
+   "path": "tools/VibeManager/status-ask.js",
+   "exists": true,
+   "bytes": 3583,
+   "sha256": "9ecf1dc363757335b09673bcb869cf60e23379f83f7770c970d37a1e916177b7"
+  },
+  {
+   "path": "tools/VibeManager/orch-evkind.js",
+   "exists": true,
+   "bytes": 3427,
+   "sha256": "fd5e899abc59fb229d09bfca5953883ed224be49f28c957d803a2cc7d17ca31b"
+  },
+  {
+   "path": "tools/VibeManager/log-retention.js",
+   "exists": true,
+   "bytes": 5881,
+   "sha256": "09f96578b0531f5e809c1f15e5d935e326309d07e8ad58c1f5d97cfb48f4099d"
+  },
+  {
+   "path": "tools/VibeManager/vm-projects.js",
+   "exists": true,
+   "bytes": 10249,
+   "sha256": "fc2d1120a127ffdf93005c70c31fba3711407f5583960d7928d427f8c4db5498"
+  },
+  {
+   "path": "tools/VibeManager/orch-watch.js",
+   "exists": true,
+   "bytes": 75689,
+   "sha256": "cb3e26d6c402a22e4c729c98445fae432cdc71121132621a8b915c4380a514b6"
+  },
+  {
+   "path": "tools/Harness/harness.json",
+   "exists": true,
+   "bytes": 5960,
+   "sha256": "62a3e8b9415c84b084f0403610b3fd0c488bb7a0ce325a47353d9dd318c161c3"
+  },
+  {
+   "path": "tools/VibeManager/workbench.js",
+   "exists": true,
+   "bytes": 637143,
+   "sha256": "7b50db6d2b09814736c784114201d4f06e0dc14348485bd63c774204b352b8bf"
+  },
+  {
+   "path": "tools/VibeManager/test/t_apply_stale_code.js",
+   "exists": true,
+   "bytes": 14722,
+   "sha256": "006ea61c80b76c538447c7eaa51e9662e29a38adde5aed8f2b23307b6de553f8"
+  },
+  {
+   "path": "tools/VibeManager/test/t_backup_push.js",
+   "exists": true,
+   "bytes": 4762,
+   "sha256": "5e89c7a9a7fe77aac91174812fe09f25b18ef3d9b39fe333b1776afec8a68ec1"
+  },
+  {
+   "path": "tools/VibeManager/test/t_chain_abort.js",
+   "exists": true,
+   "bytes": 3503,
+   "sha256": "1a007946af9123c153945f422547612305f991fd1b90a197278dfdfd64053462"
+  },
+  {
+   "path": "tools/VibeManager/test/t_chain_loop.js",
+   "exists": true,
+   "bytes": 16751,
+   "sha256": "b0ad655b0cd7f90a3ed4cf5181b588e9625e077e22c8d0d43f64fc1a9dea0210"
+  },
+  {
+   "path": "tools/VibeManager/test/t_chain_resume.js",
+   "exists": true,
+   "bytes": 15665,
+   "sha256": "33636d6ebebaf119537b2d3c73a1588e4a82023dbb8d6d5038950694245f5dba"
+  },
+  {
+   "path": "tools/VibeManager/test/t_chain_skip_post.js",
+   "exists": true,
+   "bytes": 9164,
+   "sha256": "cd29227b81a38cf7d50acae7907ca8b025ca1c60434e9028a38439b0b9bcb3f8"
+  },
+  {
+   "path": "tools/VibeManager/test/t_cloud_reveal.js",
+   "exists": true,
+   "bytes": 4338,
+   "sha256": "664502c511fc35acb82594f2ba84b5470716d6a709e16652bf17da409487d049"
+  },
+  {
+   "path": "tools/VibeManager/test/t_flow_repair_open.js",
+   "exists": true,
+   "bytes": 3879,
+   "sha256": "6ee2e778da7ce25322cf9373b287fd06292fe75b0290af528cd7b54b35b50cf1"
+  },
+  {
+   "path": "tools/VibeManager/test/t_fs_retry.js",
+   "exists": true,
+   "bytes": 7380,
+   "sha256": "81d928f9c107186910f18806f9a4008ccfa43af31ed829609c7b930c96fd6788"
+  },
+  {
+   "path": "tools/VibeManager/test/t_hist_console.js",
+   "exists": true,
+   "bytes": 16563,
+   "sha256": "51ae1dc40defa4ce3d03b032322d3a420baecd1edcd39946ab577ca9dda9130c"
+  },
+  {
+   "path": "tools/VibeManager/test/t_hist_own.js",
+   "exists": true,
+   "bytes": 3596,
+   "sha256": "607eaab26f9d205f9e0a9f319bacedb1839464b17058d3bd0c6d27fe24d57813"
+  },
+  {
+   "path": "tools/VibeManager/test/t_job_autodel.js",
+   "exists": true,
+   "bytes": 10399,
+   "sha256": "7edc07a954cf9d95ddec18fedc27b3df650daf6de80de7a5ee8fb1543fec0548"
+  },
+  {
+   "path": "tools/VibeManager/test/t_job_mirror.js",
+   "exists": true,
+   "bytes": 8838,
+   "sha256": "5f6233d3fd0263844aea39340c0075c3b467b1b75e763d1aa02dab6f1494e93c"
+  },
+  {
+   "path": "tools/VibeManager/test/t_job_resume.js",
+   "exists": true,
+   "bytes": 14928,
+   "sha256": "0228881d6dbc4daecd4204a689258096acaaa47e90af95a2d2d5bae053f1d5d6"
+  },
+  {
+   "path": "tools/VibeManager/test/t_job_runner.js",
+   "exists": true,
+   "bytes": 22568,
+   "sha256": "4d6d28a2c5f58bf115617327c84de4455bf0a3aa508b1cde9944bcc4a464c2c0"
+  },
+  {
+   "path": "tools/VibeManager/test/t_job_unv.js",
+   "exists": true,
+   "bytes": 1957,
+   "sha256": "b8aa6028e7ceb0b8422252e86af6c42c1ea187693a77dc76b79b52f990f613f4"
+  },
+  {
+   "path": "tools/VibeManager/test/t_job_verdict.js",
+   "exists": true,
+   "bytes": 13719,
+   "sha256": "e26221acec7f5ebe69b4069b3f68388c79e9e51db0b7ab46d6735f4684847f34"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_ccwork.js",
+   "exists": true,
+   "bytes": 5723,
+   "sha256": "42b03c9d03715c564096d7045b356ec3d1db220b953278f1bb9281e7e6a4d8f9"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_history.js",
+   "exists": true,
+   "bytes": 38687,
+   "sha256": "e90e92260e212195749003e6da0f3d21ba2fd1195cae540d9658359bebe09003"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_history_kind.js",
+   "exists": true,
+   "bytes": 35701,
+   "sha256": "739f5671561b337e60f5692e9a47847164b7e9bd501657f7473fc907299b3f9b"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_hotreload.js",
+   "exists": true,
+   "bytes": 14791,
+   "sha256": "6cfa207ef554fa2afb00dbcc127ff15ab805857cdf34a6c82a27f5022383daeb"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_improve.js",
+   "exists": true,
+   "bytes": 59590,
+   "sha256": "04ebfc04fae01f8b866878ed356276d872c78eb9797d46a5584cc4fe3dc2f1e4"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_inc_time.js",
+   "exists": true,
+   "bytes": 1832,
+   "sha256": "818975f99c7607eaa9fb90fe466f46f0be78f7a7f9d12723b99c698b50756d52"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_ladder.js",
+   "exists": true,
+   "bytes": 67151,
+   "sha256": "1e12cb4fe601a2f323a77a1524730f7987ffe8b544c9861b004fe6c9052417ac"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_unv.js",
+   "exists": true,
+   "bytes": 2358,
+   "sha256": "a881eaaf01b730bde86bf497291d5484da38302b3860db18d00ad8605a490034"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_usercheck.js",
+   "exists": true,
+   "bytes": 191687,
+   "sha256": "0ab08d533b2663834022e88a766a01271b6ce64c0328e1586ac77c57516a8689"
+  },
+  {
+   "path": "tools/VibeManager/test/t_proc_registry.js",
+   "exists": true,
+   "bytes": 6752,
+   "sha256": "b494497b7cf733ec56e022c4063acce41d610fee9c29fe8ef16d6ab3c9e68468"
+  },
+  {
+   "path": "tools/VibeManager/test/t_reap_orphans.js",
+   "exists": true,
+   "bytes": 4176,
+   "sha256": "42fa70ab4eadfa9ab26dfee5e3b7894797a0c595e9e71331c2e533ae99126980"
+  },
+  {
+   "path": "tools/VibeManager/test/t_resume_inner.js",
+   "exists": true,
+   "bytes": 14767,
+   "sha256": "0dea11e5c2412effcaab308fda1e0e0083d4ab9b0d58b2ecea8cfe5f1246f5d3"
+  },
+  {
+   "path": "tools/VibeManager/test/t_run_end.js",
+   "exists": true,
+   "bytes": 22723,
+   "sha256": "81738a7376a9457a346e2a62d9747efc3884c54ca86d9c0bad9ec7747ce6ce52"
+  },
+  {
+   "path": "tools/VibeManager/test/t_status_ask.js",
+   "exists": true,
+   "bytes": 2811,
+   "sha256": "8d6ef285d0a01722ae613acabe8d18226a3ce022629bdbbf2acee488eb2a3cbc"
+  },
+  {
+   "path": "tools/VibeManager/test/t_usercheck_u17_u28.js",
+   "exists": true,
+   "bytes": 8252,
+   "sha256": "677ffc54c9f5909db4677bf8df0c3e228a18f4c1fbe1c2e862b988c7ef687279"
+  },
+  {
+   "path": "tools/VibeManager/test/t_verify_fresh.js",
+   "exists": true,
+   "bytes": 1898,
+   "sha256": "d3c903f6c03bab8d92c9b95de45c41551dd1f937f902554c384511f6af6b095e"
+  },
+  {
+   "path": "tools/VibeManager/test/t_vision_history.js",
+   "exists": true,
+   "bytes": 4108,
+   "sha256": "48d33aedd5fd0ed15c8d6ec57dd02d7a04a879c0d0497cdf3a3d3eeccc0877b0"
+  },
+  {
+   "path": "tools/VibeManager/test/t_vq_route.js",
+   "exists": true,
+   "bytes": 5362,
+   "sha256": "b0e831bdb3aedb76477f051003f965b99b71ce701f5a694bd2291bea5932a784"
+  },
+  {
+   "path": "tools/VibeManager/test/t_wb_jobstop.js",
+   "exists": true,
+   "bytes": 8050,
+   "sha256": "dbe0f87d76674c739204889abd5ada9dcf01d226e8a24a3816308673a409e30e"
+  },
+  {
+   "path": "tools/VibeManager/test/t_wb_late.js",
+   "exists": true,
+   "bytes": 5069,
+   "sha256": "82fef89b46abfbeb165cb080d42fa7ab267897f6f0a337b397bf9d1e54f43b72"
+  },
+  {
+   "path": "tools/VibeManager/test/t_wb_load.js",
+   "exists": true,
+   "bytes": 5215,
+   "sha256": "4b556b705b148d54747a16d53a3509305ba0afa8ca59a383bd1656d56c2b68d8"
+  },
+  {
+   "path": "tools/VibeManager/test/t_wb_logname.js",
+   "exists": true,
+   "bytes": 3198,
+   "sha256": "e1611aae89222f0ecaa4e72299a974c2611d5d4faf2de160f0228390b7aef1d3"
+  },
+  {
+   "path": "tools/VibeManager/test/t_wb_openscreen.js",
+   "exists": true,
+   "bytes": 3151,
+   "sha256": "8ed120be07cf14107479b8eac01dc6b112a21f9d3830993c18eb5d3fe66b28e5"
+  },
+  {
+   "path": "tools/VibeManager/test/t_wb_project_head.js",
+   "exists": true,
+   "bytes": 7577,
+   "sha256": "6fe07012eb8e57d82236d655f33cde0e296be41c3a383813fe8e5e260cebfbe9"
+  },
+  {
+   "path": "tools/VibeManager/test/t_wb_resultdone.js",
+   "exists": true,
+   "bytes": 7779,
+   "sha256": "3e0df770e3926eb61ccfea87fec06bac1a455489834d65cac5b01b0491adf8b5"
+  },
+  {
+   "path": "tools/VibeManager/test/t_wb_stopmark.js",
+   "exists": true,
+   "bytes": 4375,
+   "sha256": "d2e438d3187e68e2550cd649c4964d00247888883a663146e4dc04641a39931c"
+  },
+  {
+   "path": "tools/VibeManager/test/t_webview_kit.js",
+   "exists": true,
+   "bytes": 10393,
+   "sha256": "a7993a1fd727ff3ccbc2244bc955ea05cf7298839a82d52c410a136035b0a4f1"
+  },
+  {
+   "path": "tools/VibeManager/test/t_webview_syntax.js",
+   "exists": true,
+   "bytes": 48222,
+   "sha256": "7a861ef9b1822d0b7eb7e7a3228731bf12a8bce9384f09d3fc8b9cdef94895e3"
+  },
+  {
+   "path": "tools/VibeManager/test/t_webview_theme_sel.js",
+   "exists": true,
+   "bytes": 9339,
+   "sha256": "41a42c0a6f639b3872d7d611b3724843a70351471f107a5586736c1a59f830a5"
+  },
+  {
+   "path": "tools/VibeManager/extension.js",
+   "exists": true,
+   "bytes": 125357,
+   "sha256": "aca1dc097033666a5454444a3f6106c2f39057571f8da96b6bee3aef7c3c82e2"
+  },
+  {
+   "path": "tools/VibeManager/prompt-panel.js",
+   "exists": true,
+   "bytes": 17526,
+   "sha256": "4d789fa78c357967bdb83536dcac5646a3dcac6f3a20d00f2efc3c881013d6f8"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_selfcheck.js",
+   "exists": true,
+   "bytes": 26592,
+   "sha256": "2495eb8bd535ba7d3be7f70c89d7dffd58051bbdd747507ac8b76248e2d13214"
+  },
+  {
+   "path": "tools/VibeManager/test/t_quick_tpl.js",
+   "exists": true,
+   "bytes": 10047,
+   "sha256": "78c6c972da31381e5a4fef3c52af245ad805b5c06e098de9361166f41ba25b1b"
+  },
+  {
+   "path": "tools/VibeManager/orch-state.js",
+   "exists": true,
+   "bytes": 31208,
+   "sha256": "873751c1a5a9cf5cbab580ac128bd6f1b01ce2d1c6c3bcfe3c98489081eb023b"
+  },
+  {
+   "path": "tools/VibeManager/orch-events.js",
+   "exists": true,
+   "bytes": 4219,
+   "sha256": "71f106bf9ae48a6189c99c8de755e76f81ecab801d00595fe23bcecfd09418e3"
+  },
+  {
+   "path": "tools/VibeManager/test/t_wb_claude_end.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/VibeManager/jobs.js",
+   "exists": true,
+   "bytes": 107383,
+   "sha256": "e009b975efa4dbf971abb518b9e54fb96eaad0df584459c11ff7cce8c6d085f2"
+  },
+  {
+   "path": "tools/VibeManager/test/t_claim_overlap.js",
+   "exists": true,
+   "bytes": 6063,
+   "sha256": "c8c428dec595cf06b9e4eb4ddb893e502e66714a6bca8d95432e59bc327915d0"
+  },
+  {
+   "path": "tools/VibeManager/test/t_job_dup.js",
+   "exists": true,
+   "bytes": 9533,
+   "sha256": "5c63e286f1420327ef7aca627651ab3195ecc5a0cd04889235b5e9b8d701ab77"
+  },
+  {
+   "path": "tools/VibeManager/test/t_job_list.js",
+   "exists": true,
+   "bytes": 3546,
+   "sha256": "a41254a6b4ab9f8476459a264d5a5e2f69aab7202f37f99e698d1a8fe47b1826"
+  },
+  {
+   "path": "tools/VibeManager/test/t_job_tidy.js",
+   "exists": true,
+   "bytes": 2193,
+   "sha256": "c0b09ffce97b7ed38895057d354cebdfcef7556c1475ec050706ab4aef3d3c36"
+  },
+  {
+   "path": "tools/VibeManager/test/t_jobs_focus.js",
+   "exists": true,
+   "bytes": 6622,
+   "sha256": "6e4762b57b5f5ad07672bfad03a56ada5042799c49ec7464dcb4d345c8bd079f"
+  },
+  {
+   "path": "tools/VibeManager/test/t_jobs_prog_scroll.js",
+   "exists": true,
+   "bytes": 7730,
+   "sha256": "6ce7b5f9f65dde99403e6793efceb60e4e992b481e3a9be8b9cd9ad1931288d6"
+  },
+  {
+   "path": "tools/VibeManager/test/t_jobs_recent.js",
+   "exists": true,
+   "bytes": 3525,
+   "sha256": "9f1d2a51e3f29b6a13c77c142eafc85a6cfa82cec749eedaeec5303705b6fff1"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_stopleak.js",
+   "exists": true,
+   "bytes": 8940,
+   "sha256": "abd1092cac26f48e26626171fcf822b2227c8c600516f9c0aa5a7b0b321b9803"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_userrule.js",
+   "exists": true,
+   "bytes": 11033,
+   "sha256": "dea6a4bc6107136532e136289033e418d4447d04439af27e53d9cc1eead3f433"
+  },
+  {
+   "path": "tools/VibeManager/test/t_uidesign_job.js",
+   "exists": true,
+   "bytes": 12862,
+   "sha256": "1494bcb045b1908fe0d1bb141c44bf4b259179dcc26bd41b00517c5c4aa31de5"
+  },
+  {
+   "path": "tools/VibeManager/job-runner.js",
+   "exists": true,
+   "bytes": 67762,
+   "sha256": "7eedc2c62020f4c54c4812a41105785c014a9c21e992d13bbc1bc864595fdcaa"
+  },
+  {
+   "path": "tools/VibeManager/flow-panel.js",
+   "exists": true,
+   "bytes": 44128,
+   "sha256": "9653cac319ec6d8c7ede6434d16e84398e695caf1d5166138eed01f02eaf534a"
+  },
+  {
+   "path": "tools/VibeManager/screen-rules.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/VibeManager/test/t_job_par.js",
+   "exists": true,
+   "bytes": 14691,
+   "sha256": "d05e932b2db225103b00f8cab9d14c765002c4f43069c0d598a9b9e8731c4f38"
+  },
+  {
+   "path": "tools/VibeManager/test/t_job_prog.js",
+   "exists": true,
+   "bytes": 2472,
+   "sha256": "80f96eb55564e67515b242207bb05a9e30811648f8009fdd80d10b07530b332c"
+  },
+  {
+   "path": "tools/VibeManager/test/t_lk_job.js",
+   "exists": true,
+   "bytes": 8154,
+   "sha256": "7575a4dc0fad7bdda58f4a1884dc6254fedad85f5cbd151b75217fbfeafbaa28"
+  },
+  {
+   "path": "tools/VibeManager/test/t_om_job.js",
+   "exists": true,
+   "bytes": 6931,
+   "sha256": "eeb3ba935a0dcb068cc876d58454fe0f85f0484028816c5c6c47b2a5df2c9f38"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_coreauto.js",
+   "exists": true,
+   "bytes": 5701,
+   "sha256": "ff969bd1d1c039fec86e8af6a338f8d5e2bb65278e7ac216e8bb0eb34e0160ec"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+   "exists": true,
+   "bytes": 17621,
+   "sha256": "d8fd5bc69c4e01a41bbf01e8292e4c6ba57109ddd8ec477f983476bd700ab052"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_selfapply.js",
+   "exists": true,
+   "bytes": 60339,
+   "sha256": "206f9585ea8384e190fffdb41dcf5202de58790579c26c84b8e8306d1dd58fb2"
+  },
+  {
+   "path": "tools/VibeManager/test/t_perf_job.js",
+   "exists": true,
+   "bytes": 18435,
+   "sha256": "7d8125d6ec337f62f3f71105cc2a3ae602e15cdfdea83f83f24042645c7a5035"
+  },
+  {
+   "path": "tools/VibeManager/test/t_um_job.js",
+   "exists": true,
+   "bytes": 9492,
+   "sha256": "28a7f0c3c8620b9d5d6ff4a6f95f81432f6712d997e93b9cf905b4d2bcca103f"
+  },
+  {
+   "path": "tools/VibeManager/test/t_vi_job.js",
+   "exists": true,
+   "bytes": 6475,
+   "sha256": "15642023e6c2d72a9bf1c77c8169a2e6b20511d8dcd64bf5cea3274a12cc42c4"
+  },
+  {
+   "path": "tools/VibeManager/vq-route.js",
+   "exists": true,
+   "bytes": 5602,
+   "sha256": "654594bb466b1d4d66d11f2185cbfa604f6f395a7fc3eb6712902a167e4a80f1"
+  },
+  {
+   "path": "tools/Harness/verify/run_verify.py",
+   "exists": true,
+   "bytes": 214788,
+   "sha256": "9398b5ade4c2c2f6d1f38d2f91fa7a6d72e95e2d3f96952f1a8409bb760e89b9"
+  },
+  {
+   "path": "tools/Harness/verify/checklist_run.py",
+   "exists": true,
+   "bytes": 41637,
+   "sha256": "5c14b25ccc69fe41fbe7671295c2cb368ae95a396356e135934c8412d790008e"
+  },
+  {
+   "path": "tools/Harness/rules/improve_discover_ignore.csv",
+   "exists": true,
+   "bytes": 3104,
+   "sha256": "a8c38ddc7b92a7284763a286ef51145cbcb14d9f9c697a4e72d509114c5cdd66"
+  },
+  {
+   "path": "Doc/verify/_checker_defects.md",
+   "exists": true,
+   "bytes": 492910,
+   "sha256": "a3bdf3225b05f87ed1557142466bb0b0b97220c4e2ccfe08ab0706ec68952281"
+  },
+  {
+   "path": "Doc/verify/_ENGINE_MASTER.md",
+   "exists": true,
+   "bytes": 562147,
+   "sha256": "06225d78d73175391d9b56de9f6687dd792800e0bad224a1525e2690a847544d"
+  },
+  {
+   "path": "tools/VibeManager/orch-afterwork.js",
+   "exists": true,
+   "bytes": 9131,
+   "sha256": "f91abfafa0acc81ef312ee90a968f7a3161af01edcdbfa47644451196626472e"
+  },
+  {
+   "path": "tools/VibeManager/test/t_fail_step_no.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/VibeManager/test/t_resume_failed.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/VibeManager/quick.json",
+   "exists": true,
+   "bytes": 206702,
+   "sha256": "a2039b6288bfec8555d22cda7ee2d8ff5c67d78aaadbc60e3766db194a17d1b3"
+  },
+  {
+   "path": "tools/VibeManager/test/t_chain_runner.js",
+   "exists": true,
+   "bytes": 17619,
+   "sha256": "f308df31177016ce3e58dad1bc5638e4f7927d1311f64cd2c3af1559ad593f97"
+  },
+  {
+   "path": "tools/Harness/verify/row_run.py",
+   "exists": true,
+   "bytes": 46058,
+   "sha256": "1e324a341d089ff67d9812e23df73fcc8c340e84414fcef258153ae9e0f96bb0"
+  },
+  {
+   "path": "tools/VibeManager/orch-usercheck.js",
+   "exists": true,
+   "bytes": 216561,
+   "sha256": "a9f0995da2158f667576a16e20dc479c6b158884c6561b0d0eba65c90307239b"
+  },
+  {
+   "path": "tools/VibeManager/test/t_json_retry.js",
+   "exists": true,
+   "bytes": 6416,
+   "sha256": "50bc42658954723ced9f1c709c6a020345a988818b2afa8161fdea3f6372de02"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_ledger.js",
+   "exists": true,
+   "bytes": 20558,
+   "sha256": "e5a419fb5a067e9d9b05dca0765aa0eb60dbf01ca8b8dc4709df05f58981f90d"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_plans.js",
+   "exists": true,
+   "bytes": 22580,
+   "sha256": "a1280a6a3c40bfbce6dee51e52c3daba9247767b12a5e22a8edc3b2b41b9365e"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_propstate.js",
+   "exists": true,
+   "bytes": 4955,
+   "sha256": "e9c6731eae5da4ff5668cc8ded67018c7a83d69c2ffae7010311a025d7ffb0bc"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+   "exists": true,
+   "bytes": 5401,
+   "sha256": "fe2c2c324ff90d333063f1c21cbd6a367fd911a915dd8fefb8525d827756cac8"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_vision.js",
+   "exists": true,
+   "bytes": 20659,
+   "sha256": "b7059ac6e61be68dac3c189cecaf58a5c7b4c8d0d590eff5103f973812fa2fb4"
+  },
+  {
+   "path": "tools/VibeManager/test/t_u33_consult.js",
+   "exists": true,
+   "bytes": 2690,
+   "sha256": "dd812bb75ee54774197643014ad9a370e6d4d6247d9c5f5fff7593f28edc004e"
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+  "id": "20261205_145044_R12_ALL",
+  "at": "2026-12-05T14:50:44+09:00",
+  "ms": 1796449844192,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U43 BATCH JOB 다음 항목 시작 안 됨 10분 B20261202_110738xxxxxx",
+  "screen": "",
+  "sig": "R12|S13|U43|B20261202_110738xxxxxx",
+  "count": 1,
+  "repeat": null,
+  "detail": "BATCH JOB B20261202_110738xxxxxx VM 멀티 프로젝트 P7 SAMWON 팩 단계 run, 끝 32/33, 마지막 끝 또는 시작 2026-12-05 14:40, 기준 5분 · 남은 항목의 안을 찾지 못함 · 자가진단 2026-12-05 14:42 정기 · 기록 .vibe/orch/batches/B20261202_110738xxxxxx.md",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U43|B20261202_110738xxxxxx",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-05T14:51:13+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-05T14:53:46+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: BATCH JOB B20261202_110738xxxxxx 33건은 14:40:37 에 모두 끝남(반영 26, 바꾼 안이 반영된 대체 7). orch-selfcheck.js:1219-1220 batchYield 의 마무리 판정은 supersededBy 가 있는 대체 안을 끝으로 세지 않아 'BATCH JOB 마무리 먼저'를 돌려주지 않았고, 그사이 큰 그림 점검(14:41:43~14:49:55)과 사건 조치 2건이 AI 를 잡음. 마무리 처리(orch-batch tick)는 orch-selfcheck.js:1475, :1485 에서 · 개선안 등록 20261205145344_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-05T14-51-18_claude_orch.log",
+      "sec": 141,
+      "turns": 26,
+      "costUsd": 1.5797472000000001,
+      "files": []
+    },
+    {
+      "at": "2026-12-05T15:12:19+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "BATCH JOB B20261202_110738xxxxxx 33건은 14:40:37 에 모두 끝남(반영 26, 바꾼 안이 반영된 대체 7). orch-selfcheck.js:1219-1220 batchYield 의 마무리 판정은 supersededBy 가 있는 대체 안을 끝으로 세지 않아 'BATCH JOB 마무리 먼저'를 돌려주지 않았고, 그사이 큰 그림 점검(14:41:43~14:49:55)과 사건 조치 2건이 AI 를 잡음. 마무리 처리(orch-batch tick)는 orch-selfcheck.js:1475, :1485 에서 AI 가 쉬는 때만 불려 14:37:55 뒤 한 번도 돌지 않음. U43 문구 '끝 32/33, 남은 항목의 안을 찾지 못함'은 orch-usercheck.js:1169, :1178 이 batch.json 의 지난 endedN 을 읽은 결과임",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "events.jsonl 14:37~14:51 기록, batch.json, 목록 33건 개선안 상태 조회",
+        "result": "applied 26, superseded 7(모두 바꾼 안 반영됨), batch.json 수정 14:37:55, 14:40:37 뒤 batch tick 기록 없음"
+      },
+      {
+        "grade": "A",
+        "what": "node 로 batchYield 마무리 판정식과 orch-propstate stateOf 를 같은 목록에 적용(14:52:57)",
+        "result": "마무리 판정 false, stateOf done 33/33. 판정 불일치 재현"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. C등급(tools/VibeManager) 개선안이라 수정하지 않음. 진단 근거 확인 2026-12-05 14:51:24~14:52:57",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "BATCH JOB 항목 끝 판정을 orch-batch 한 곳으로 모으고, 목록이 다 끝나면 AI 사용 중이어도 마무리 처리를 부름",
+      "level": "L3",
+      "levelWhy": "같은 사용자 지적 U43(서명 R12|S13|U43|B20261202_110738xxxxxx)이 13:40 사건 해결 뒤 14:50 에 다시 걸림. 두 사례 원인은 다르지만(13:40 설치본 지난 코드로 반영 막힘, 14:50 대체 안을 끝으로 안 셈) 항목 끝 판정을 orch-batch.js:61 ended, orch-selfcheck.js:1219 batchYield, orch-usercheck.js:1169 endedN 세 곳이 따로 하고, U43 문구가 두 번 모두 실제 대기 사유를 보여 주지 못함",
+      "evidence": "events.jsonl 14:40:37 selfcheck.autoapply 20261204230944_SELF applied, 14:41:43 claude.start 큰 그림 점검, 14:50:06·14:51:18 사건 조치 claude.start, 14:50:44 incident U43. batch.json mtime 14:37:55 endedN 32. 목록 33건 상태 applied 26 superseded 7(supersededBy 반영됨). node 재현: batchYield 판정식 false, propState.stateOf done 33/33",
+      "targets": [
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_batch_yield.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ],
+      "before_after": "변경 전: orch-selfcheck.js:1219 prop() 는 status 가 applied, rejected, planned 이거나 supersededBy 없는 superseded 일 때만 끝으로 셈. 마무리 처리는 :1475, :1485 에서 에이전트가 쉬는 때만 부름. U43(orch-usercheck.js:1169)은 batch.json endedN 을 그대로 씀. 변경 후: orch-batch.js 에 allEnded(st, get) 를 내보냄(ended() 와 같은 propState.stateOf 기준). batchYield 마무리 판정과 U43 은 이 함수를 씀. 목록이 다 끝났으면 :1485 에서 에이전트가 바빠도 bt.tick 만 부름(run 단계 마무리는 AI 를 쓰지 않음). U43 은 목록이 다 끝났는데 마무리가 안 된 경우 '목록 끝남, 마무리 대기: <bjWait 사유>'로 적음. orch-selfcheck.js 는 세션 d352ef74 가 고치는 중이라 반영 직전에 다시 읽고 해당 줄만 Edit",
+      "verify": "node tools/VibeManager/test/t_orch_batch_yield.js 에 대체 안(supersededBy 있고 바꾼 안 applied) 7건을 포함한 33건 목록 표본을 넣어 batchYield 가 'BATCH JOB 마무리 먼저'를 돌려주는지, 에이전트 busy 상태에서도 tick 뒤 phase closed 인지 확인. 지금 값: 판정 false, 기대값: '마무리 먼저', closed. t_orch_usercheck.js 에 같은 표본으로 U43 문구가 '마무리 대기'인지 확인. 이어서 node tools/VibeManager/test/run_all.js 통과",
+      "rollback": "대상 5개 파일을 반영 전 백업으로 되돌림",
+      "recurSig": {
+        "rules": [
+          "R12"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-selfcheck.js:batchYield",
+          "tools/VibeManager/orch-usercheck.js:batchJobStall",
+          "tools/VibeManager/orch-batch.js:ended"
+        ],
+        "events": [
+          "selfcheck.autoapply 목록 마지막 항목 applied 뒤 5분 넘게 batch.json 갱신 없음"
+        ]
+      }
+    },
+    "followups": []
+  },
+  "proposal": "20261205145344_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261205145344_INC",
+    "at": "2026-12-05T14:53:46+09:00"
+  },
+  "progressAt": "2026-12-05T14:53:46+09:00"
+}

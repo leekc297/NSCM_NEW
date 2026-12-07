@@ -1,0 +1,40 @@
+{
+  "id": "20261205144035_SELF",
+  "at": "2026-12-05T14:40:35+09:00",
+  "ms": 1796449235114,
+  "source": "self",
+  "status": "pending",
+  "sig": "pn report.md 판정 절에 gate_pass 판정 결과 기록",
+  "title": "P7 REPORT.md 판정 절에 GATE_PASS 판정 결과 기록",
+  "evidence": "REPORT.md 12줄 '원인 분류만으로 통과로 볼지는 항목 26 판정 대상', 134줄 남은 항목에 항목 26 있음",
+  "targets": [
+    "Doc/vm_multi_project/p7/REPORT.md"
+  ],
+  "before_after": "판정 절 'GATE_PASS 판정 대상' → '2026-12-05 14:38 판정 통과 못 함(교차검증 차이 1,977행, 팩 selftest 새 팩 6개 ok false), GATE_PASS 만들지 않음'. 9절 남은 항목에서 항목 26 제외",
+  "verify": "grep -n '통과 못 함' Doc/vm_multi_project/p7/REPORT.md. 지금 0줄, 반영 뒤 1줄 이상",
+  "rollback": "판정 절 줄을 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230944_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "20261205202225_INC",
+  "at": "2026-12-05T20:22:25+09:00",
+  "ms": 1796469745651,
+  "source": "incident",
+  "status": "pending",
+  "sig": "batch job 자신의 막힘 사건 rn batch orphan un 은 batch job 에 양보하지 않음",
+  "title": "BATCH JOB 자신의 막힘 사건(R4 BATCH orphan, U41)은 BATCH JOB 에 양보하지 않음",
+  "evidence": "yieldInc(orch-agent.js:630)는 rule R1 과 진행 중 화면 사건만 빼고 모두 양보. R4 BATCH|orphan 2건, U41 2건이 자기를 막는 BATCH JOB 에 4시간 양보",
+  "targets": [
+    "tools/VibeManager/orch-agent.js"
+  ],
+  "before_after": "전: R4 BATCH 사건과 U41 사건도 batchYield 로 미룸. 후: sig 가 R4|BATCH| 이거나 R12|S13|U41| 이면 yieldInc false",
+  "verify": "반영 전 미측정. 기대값: 사건 20261205_161125_R4_ALL 같은 줄을 넣은 시험에서 yieldInc false",
+  "rollback": "orch-agent.js 를 .bak 으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261205_192457_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-05 20:28:03",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801654083593,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

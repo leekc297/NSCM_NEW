@@ -1,0 +1,72 @@
+{
+ "proposal": {
+  "id": "20261204230928_SELF",
+  "title": "react19-vite-tailwind 팩(TO-BE 사실)",
+  "evidence": "contract_v1.json:71~81 tobeFacts 4함수 · SAMWON packages/web package.json react ^19, vite ^6, tailwindcss ^4 · tsx 387",
+  "targets": [
+   "tools/packs/tobe-fe/react19-vite-tailwind/pack.json (신규)",
+   "tools/packs/tobe-fe/react19-vite-tailwind/contract.js (신규)",
+   "tools/packs/tobe-fe/react19-vite-tailwind/selftest.js (신규)"
+  ],
+  "before_after": "팩 없음 → screens, components, apiCalls(api-client.ts 경유), gridColumns. genGate.scaffold 는 null(미검증)",
+  "verify": "selftest_all --only react19-vite-tailwind : 반영 전 없는 팩 → 반영 뒤 ok, 미검증 계약 genGate.scaffold 1",
+  "sig": "reactn vite tailwind 팩 to be 사실",
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxx"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": false,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "fail",
+    "note": "node tools/packs/selftest_all.js --only react19-vite-tailwind (2026-12-04 23:20:54). 반영 전(23:19:48) '팩 0/0', RESULT packs 0, ok false → 반영 뒤 '팩 0/1 · 미검증 계약 1팩', unverified ['react19-vite-tailwind: genGate.scaffold'], 팩 selftest code 0 'ALL PASS 8/8'. 미검증 계약 1건은 기대와 맞음. ok 는 false. 오류 1건 '축 tobeFe 팩 이름 react18-nscm 과 다름(react19-vite-tailwind)'. selftest_all.js:75 가 축마다 contract_v1.json axes[].nscm 이름 1개만 받음. 두 파일 모두 이번 승인 범위 밖이라 고치지 않음(followups 1)"
+   }
+  ],
+  "changed_files": [
+   "tools/packs/tobe-fe/react19-vite-tailwind/pack.json",
+   "tools/packs/tobe-fe/react19-vite-tailwind/contract.js",
+   "tools/packs/tobe-fe/react19-vite-tailwind/selftest.js"
+  ],
+  "verify_result": "2026-12-04 23:19:48 반영 전: selftest_all --only react19-vite-tailwind = '팩 0/0', ok false. 23:20 node --check contract.js, selftest.js 통과. 23:20 selftest.js = ALL PASS 8/8. T3 화면 246(features/screen 244 = Route 정규식 244 = lazy 244), T4 API 호출 629 = 정규식 629, T5 그리드 컬럼 2606 = 정규식 2606, T8 SAMWON 감시 파일 380개 변경 0. 23:20:54 반영 뒤: selftest_all --only react19-vite-tailwind = '팩 0/1 · 미검증 계약 1팩'. errors ['축 tobeFe 팩 이름 react18-nscm 과 다름(react19-vite-tailwind)'], unverified ['react19-vite-tailwind: genGate.scaffold']. 반영 전 없는 팩 → 반영 뒤 팩 1개, 미검증 1건 일치, ok 는 false",
+  "note": "targets 3개 파일 신규 작성. contract.js 는 TypeScript 구문 트리로 읽음(SAMWON 루트 node_modules typescript). screens 는 App.tsx Route element 의 @/features 컴포넌트, components 는 JSX 태그와 검색 조건, apiCalls 는 @/services/api-client 기본 이름의 get, post, put, delete, patch 호출을 읽음. apiCalls 의 proc 은 빈 값임(BE 팩이 채움). gridColumns 는 createColumnHelper accessor, display 호출을 읽음. genGate.scaffold 는 null(미검증). genGate.check 는 SAMWON CLAUDE.md 금지사항 1, 2 와 api-client 우회를 봄. 경로에 연결되지 않은 features/* 페이지(API 호출 140건)는 계약 범위 밖. 전체 시험 run_all.js 는 지시대로 실행하지 않음. 같은 축 이름 검사 때문에 tobe-db mssql 팩(oracle19c 축)도 같은 오류가 날 것으로 보이나 미측정",
+  "followups": [
+   {
+    "title": "selftest_all.js 팩 이름 검사를 NSCM 외 팩 이름도 받게 고침",
+    "evidence": "tools/packs/selftest_all.js:75 'if (axis && n.name !== undefined && axis.nscm !== n.name) errors.push(...)'. contract_v1.json axes 는 축마다 nscm 이름 1개만 있음. 23:20:54 실행 결과 react19-vite-tailwind 오류 '축 tobeFe 팩 이름 react18-nscm 과 다름'",
+    "targets": [
+     "tools/packs/selftest_all.js",
+     "tools/packs/contract_v1.json"
+    ],
+    "before_after": "축마다 nscm 이름 1개만 통과 → contract_v1.json axes[].packs(예: tobeFe = react18-nscm, react19-vite-tailwind)에 적은 이름이나 nscm 이름이면 통과. 이름 검사는 그대로 둠",
+    "verify": "node tools/packs/selftest_all.js --only react19-vite-tailwind : 지금(23:20:54) ok false, errors 1건(이름) → 반영 뒤 ok true, 미검증 계약 genGate.scaffold 1. node tools/packs/selftest_all.js : NSCM 7팩 결과는 변경 없음",
+    "rollback": "두 파일 .bak 복원",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "23:16:06 VMO 자동(게이트 통과 조건): 승인",
+  "23:16:32 VMO: 반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 23:15:38), 정의 정합 통과 · 백업 태그 20261204_self2316",
+  "23:16:37 VMO: 반영 시작",
+  "23:21:33 VMO: 반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "23:21:33 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 2026-12-04 23:19:48 반영 전: selftest_all --only react19-vite-tailwind = '팩 0/0', ok false. 23:20 node --check contract.js, selftest.js 통과. 23:20 selftest.js = ALL PASS 8/8. T3 화면 246(features/screen 244 = Route 정규식 244 = lazy 244), T4 API 호출 629 = 정규식 629, T5 그리드 컬럼 2606 = 정규식  · AI 편집만 되돌림(대상 파일 3개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261204230928_SELF",
+ "heldFollowups": [
+  {
+   "title": "selftest_all.js 팩 이름 검사를 NSCM 외 팩 이름도 받게 고침",
+   "evidence": "tools/packs/selftest_all.js:75 'if (axis && n.name !== undefined && axis.nscm !== n.name) errors.push(...)'. contract_v1.json axes 는 축마다 nscm 이름 1개만 있음. 23:20:54 실행 결과 react19-vite-tailwind 오류 '축 tobeFe 팩 이름 react18-nscm 과 다름'",
+   "targets": [
+    "tools/packs/selftest_all.js",
+    "tools/packs/contract_v1.json"
+   ]
+  }
+ ],
+ "followups": []
+}

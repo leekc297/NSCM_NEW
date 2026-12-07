@@ -1,0 +1,29 @@
+{
+  "id": "20261205185346_SELF",
+  "at": "2026-12-05T18:53:46+09:00",
+  "ms": 1796464426365,
+  "source": "self",
+  "status": "pending",
+  "sig": "lib selftest typescript 경로 신규 프로젝트에 fe node_modules 없으면 실패",
+  "title": "lib selftest typescript 경로: 신규 프로젝트에 FE node_modules 없으면 실패",
+  "evidence": "시험 프로젝트(paths.fe 미지정)에서 asisdelete.selftest.js, insertrowconds.selftest.js exit 1 'Cannot find module …\\proj\\nscm-fe\\node_modules\\typescript' (2026-12-05 18:51:22)",
+  "targets": [
+    "tools/E2E/lib/*.selftest.js 4~3줄 typescript require"
+  ],
+  "before_after": "project.json paths.fe 의 node_modules 만 봄 → 없으면 도구 저장소(NSCM nscm-fe) typescript 로 넘어감",
+  "verify": "시험 프로젝트(paths.fe 없음)에서 node tools/E2E/lib/asisdelete.selftest.js: 지금 exit 1 → 반영 뒤 exit 0",
+  "rollback": ".bak 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205161957_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

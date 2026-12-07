@@ -1,0 +1,29 @@
+{
+  "id": "20261205171908_SELF",
+  "at": "2026-12-05T17:19:08+09:00",
+  "ms": 1796458748825,
+  "source": "self",
+  "status": "pending",
+  "sig": "doc spec 팩 자기 시험이 생성기 자기 시험을 돌리지 않음",
+  "title": "doc-spec 팩 자기 시험이 생성기 자기 시험을 돌리지 않음",
+  "evidence": "tools/packs/spec/doc-spec/selftest.js 54~57줄 T5 는 planned 파일 존재만 세고 spec_xlsx.py, spec_md.py 의 --selftest 를 실행하지 않음",
+  "targets": [
+    "tools/packs/spec/doc-spec/selftest.js"
+  ],
+  "before_after": "생성기 존재만 INFO 표시 → 있는 생성기마다 python -u <파일> --selftest 실행, 종료 코드 0 이 아니면 FAIL",
+  "verify": "node tools/packs/spec/doc-spec/selftest.js: 지금 '결과 4/4 통과'(T5 실행 없음) → 반영 뒤 기대 T5 생성기 2개 시험 통과 표시 포함 5/5",
+  "rollback": "selftest.js T5 이전 줄로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205161943_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

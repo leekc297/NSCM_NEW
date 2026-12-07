@@ -1,0 +1,41 @@
+{
+  "id": "20261205072245_SELF",
+  "at": "2026-12-05T07:22:45+09:00",
+  "ms": 1796422965302,
+  "source": "self",
+  "status": "pending",
+  "sig": "selftest_all.js 에서 sp first 팩의 provides spfirst 계약 vn 밖 처리 확인",
+  "title": "selftest_all.js 에서 sp-first 팩의 provides spFirst(계약 v1 밖) 처리 확인",
+  "evidence": "tools/packs/selftest_all.js 31~53줄이 팩 폴더와 selftest.js 를 자동 탐색. sp-first pack.json provides = devMode, spFirst",
+  "targets": [
+    "tools/packs/selftest_all.js",
+    "tools/packs/contract_v1.json"
+  ],
+  "before_after": "spFirst 처리 미확인 → 계약 v1 밖 provides 는 팩 고유로 통과 또는 contract_v2 에 spFirst 추가",
+  "verify": "node tools/packs/selftest_all.js 의 sp-first 행. 반영 전 미측정(묶음 진행 중이라 실행 안 함)",
+  "rollback": "변경 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230932_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

@@ -659,7 +659,7 @@ function needUserTop(limit) {
     const pi = pushInfoOf(x);
     const line = pi ? `${x.title} · ${pi.cause}${pi.http ? ` HTTP ${pi.http}` : ''}${pi.reason ? ` · ${pi.reason}` : ''}${pi.unpushed != null ? ` · 미push 커밋 ${pi.unpushed}건` : ''}` : String(x.title || '');
     const lastAct = (x.actions || []).slice().reverse().find(a => /다음 행동|사용자 확인 필요/.test(String(a.what || '')));
-    const nx = pi ? pi.next : (/다음 행동 '([^']+)'/.exec(String(lastAct && lastAct.what || '')) || [])[1] || '사건 탭에서 원인 확인 뒤 닫기 또는 다시 실행';
+    const nx = pi ? pi.next : (/다음 행동 '([^']+)'/.exec(String(lastAct && lastAct.what || '')) || [])[1] || (x.rec ? `권장안: ${x.rec}` : '') || '사건 탭에서 원인 확인 뒤 닫기 또는 다시 실행'; // 2026-12-04 사용자 지시 '사람 확인 경로에 권장안을 남기도록': 코드 조치 권장안(rec)
     return { id: x.id, rule: x.rule, at: x.at, line: line.slice(0, 300), next: nx, shownAt: x.shownAt || '' };
   });
 }

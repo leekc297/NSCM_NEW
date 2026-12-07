@@ -1,0 +1,49 @@
+{
+  "id": "20261205202751_SELF",
+  "at": "2026-12-05T20:27:51+09:00",
+  "ms": 1796470071197,
+  "source": "self",
+  "status": "pending",
+  "sig": "userrule|rn|tools/vibemanager/orch busy.js|세션기록폴더claudeprojects저장소jsonl전체를확장메인스레드에서",
+  "title": "사용자 지시 R415 같은 문제: tools/VibeManager/orch-busy.js:93 세션 기록 폴더(~/.claude/projects/<저장소>/*.jsonl) 전체를 확장 메인 스레드에서 동기 스캔함. sessions() 는 7일 안 파일마다 ",
+  "evidence": "규칙 R415 \"VM 확장의 큰 파일 읽기와 세션 기록 스캔은 확장 메인 스레드에서 하지 않고 worker 로 돌림\" (원래 지시 2026-12-03 22:44 \"방금의 경우 VMA 에서 입력한 프롬프트가 보이지도 않고 진행이 되지도 않았습니다. 그리고 클로드코드창을 열었는데도 반응이 없었습니다. 왜 그랬는지 이유를 알려주세요.\") · tools/VibeManager/orch-busy.js:93 for (const d of sessionDirs(root, o.home)) for (const n of (() => { try { return fs.readdirSync(d); } catch { return []; } })()) {",
+  "targets": [
+    "tools/VibeManager/orch-busy.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_claim_proposal.js",
+    "tools/VibeManager/test/t_orch_busy.js",
+    "tools/VibeManager/test/t_orch_hotreload.js"
+  ],
+  "before_after": "offthread.enabled() 이면 offthread.call('busy', { module: 'orch-busy.js', fn: 'sessions' 또는 'note', args }) 로 돌리고, 꺼져 있으면 종전 동기 호출을 씀. 호출 5곳은 await 로 바꿈. 60초 memo 는 worker 안에 남김",
+  "verify": "node --check tools/VibeManager/orch-busy.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/orch-busy.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "VM 확장의 큰 파일 읽기와 세션 기록 스캔은 확장 메인 스레드에서 하지 않고 worker 로 돌림 규칙을 tools/VibeManager/orch-busy.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R415|tools/VibeManager/orch-busy.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_claim_proposal.js",
+    "tools/VibeManager/test/t_orch_busy.js",
+    "tools/VibeManager/test/t_orch_hotreload.js"
+  ],
+  "park": {
+    "group": "보완",
+    "at": "2026-12-05 20:28:03",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801654083593,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

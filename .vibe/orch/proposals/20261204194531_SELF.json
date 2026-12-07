@@ -1,0 +1,107 @@
+{
+  "id": "20261204194531_SELF",
+  "at": "2026-12-04T19:45:31+09:00",
+  "ms": 1796381131140,
+  "source": "self",
+  "status": "applied",
+  "sig": "규모 등급 프로필과 생성형 입력 목록 tools/catalog/scale_profiles.json 신규",
+  "title": "규모 등급 프로필과 생성형 입력 목록 tools/catalog/scale_profiles.json 신규",
+  "evidence": "플랜 3.9.3 입력 8종(240~250줄), 3.9.4 S·M·L·E 10항목(252~264줄), 결정 D16. 마법사 2번에서 등급 프로필 표를 보여 줌(5.2-2, 461줄)",
+  "targets": [
+    "tools/catalog/scale_profiles.json (신규)"
+  ],
+  "before_after": "없음 → 등급 4 × 항목 10, 생성형 입력 8종(업무 분야, 세부 업종, 규모, 운영 형태, 모듈, 언어·통화, 규제, TO-BE 기술)과 값 목록, 항목별 덮어쓰기 허용 표시",
+  "verify": "node -e 파싱, 등급 4 × 항목 10 = 40칸 빈칸 0",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T19:51:53+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T19:52:09+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 82개 파일 통과, 시험 229/229개 파일 통과(PASS 5393, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:50:53), 정의 정합 통과 · 백업 태그 20261204_self1951"
+    },
+    {
+      "at": "2026-12-04T19:52:13+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T19:53:10+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-04T19:53:10+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 2026-12-04 19:52:32 파일 없음(ENOENT) → 반영 뒤 2026-12-04 19:52:54 파싱 성공, 등급 4 × 항목 10 = 40칸, 빈칸 0, 생성형 입력 8종, 덮어쓰기 허용 10/10 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-04T19-52-13_20261204194531SELF_claude_orch.log",
+      "sec": 52,
+      "costUsd": 0.558126,
+      "files": [
+        "tools/catalog/scale_profiles.json"
+      ]
+    },
+    {
+      "at": "2026-12-04T20:04:05+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 85개 파일 통과, 시험 232/232개 파일 통과(PASS 5543, FAIL 0), 정의 정합 통과"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796381505541,
+  "autoFp": "0bcc924a81",
+  "applyStartMs": 1796381533142,
+  "aiEndMs": 1796381586245,
+  "verifyJudge": {
+    "at": "2026-12-04T19:53:10+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261204_self1951",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796381590390,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node -e 로 tools/catalog/scale_profiles.json 파싱 후 grades × items 칸 수 셈. 출력: grades 4 items 10 cells 40 empty 0 inputs 8 overridable 10"
+      }
+    ],
+    "changed_files": [
+      "tools/catalog/scale_profiles.json"
+    ],
+    "verify_result": "반영 전 2026-12-04 19:52:32 파일 없음(ENOENT) → 반영 뒤 2026-12-04 19:52:54 파싱 성공, 등급 4 × 항목 10 = 40칸, 빈칸 0, 생성형 입력 8종, 덮어쓰기 허용 10/10",
+    "note": "값 출처 Doc/VM_MULTI_PROJECT_PLAN_20261202.md 240~267줄(3.9.3, 3.9.4), 608줄 D16. 기준값이 D16 확정 전 초안이라 status draft 로 둠(629줄). 모듈 선택, TO-BE 기술 입력은 값 목록을 도메인 팩, TO-BE 팩에서 가져오므로 values 빈 배열 + valueSource 로 적음. 대상이 .js 아님(S1 해당 없음). 전체 시험은 지시대로 실행하지 않음. followups 없음"
+  },
+  "snap": "prop_20261204194531_SELF",
+  "earlyClosed": "2026-12-04T19:53:10+09:00"
+}

@@ -1,0 +1,41 @@
+{
+  "id": "20261205004116_SELF",
+  "at": "2026-12-05T00:41:16+09:00",
+  "ms": 1796398876453,
+  "source": "self",
+  "status": "pending",
+  "sig": "팩 일괄 검사의 축별 팩 이름 조건이 samwon 팩을 오류로 냄",
+  "title": "팩 일괄 검사의 축별 팩 이름 조건이 SAMWON 팩을 오류로 냄",
+  "evidence": "tools/packs/selftest_all.js 75줄 axis.nscm !== n.name 이면 오류. tools/VibeManager/test/t_packs.js 67~69줄 R1 은 팩 전부 ok, 팩 이름 = contract_v1.json axes nscm 7개 일치를 요구. node tools/packs/selftest_all.js --only sp-first --strict 결과 errors ['축 devMode 팩 이름 db-first 과 다름(sp-first)'], run code 0 pass 9",
+  "targets": [
+    "tools/packs/selftest_all.js",
+    "tools/VibeManager/test/t_packs.js"
+  ],
+  "before_after": "축별 nscm 팩 이름과 다르면 오류, 팩 수 7개 고정 → 축의 nscm 팩은 이름 일치 검사를 유지하고, 다른 프로젝트용 팩(pack.json project_root 가 NSCM 밖)은 축, 필수 계약, selftest 만 검사. R1 기대 팩 목록 = 7개 + 프로젝트용 팩",
+  "verify": "node tools/packs/selftest_all.js --only sp-first --strict: 지금 FAIL(오류 1건) → 기대 PASS. node tools/VibeManager/test/t_packs.js: 반영 전 미측정(다른 안 편집 중이라 실행 안 함) → 기대 FAIL 0",
+  "rollback": "두 파일을 .bak 으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230932_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

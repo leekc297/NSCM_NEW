@@ -1,94 +1,194 @@
 {
- "id": "20261201195806_SELF",
- "at": "2026-12-01T19:58:06+09:00",
- "ms": 1796122686015,
- "source": "self",
- "status": "pending",
- "sig": "메뉴 대조에 ui_design_split.csv meta_id 적용",
- "title": "메뉴 대조에 ui_design_split.csv meta_id 적용",
- "evidence": "menu.csv 에 SYS0019, SYS0020, SYS0021 없음. ui_design_split.csv 의 meta_id = SCM0016, SCM0007, SCM0019 이고 3건은 menu.csv 에 있음. ui_design.py:103 은 meta_id 로 메뉴를 찾음",
- "targets": [
-  "tools/VibeManager/job-runner.js",
-  "tools/VibeManager/test/t_uidesign_job.js",
-  "tools/VibeManager/test/t_job_autodel.js",
-  "tools/VibeManager/test/t_job_dup.js",
-  "tools/VibeManager/test/t_job_list.js",
-  "tools/VibeManager/test/t_job_mirror.js",
-  "tools/VibeManager/test/t_job_par.js",
-  "tools/VibeManager/test/t_job_prog.js",
-  "tools/VibeManager/test/t_job_resume.js",
-  "tools/VibeManager/test/t_job_runner.js",
-  "tools/VibeManager/test/t_job_tidy.js",
-  "tools/VibeManager/test/t_job_unv.js",
-  "tools/VibeManager/test/t_jobs_focus.js",
-  "tools/VibeManager/test/t_jobs_prog_scroll.js",
-  "tools/VibeManager/test/t_jobs_recent.js",
-  "tools/VibeManager/test/t_lk_job.js",
-  "tools/VibeManager/test/t_om_job.js",
-  "tools/VibeManager/test/t_orch_history_kind.js",
-  "tools/VibeManager/test/t_orch_hotreload.js",
-  "tools/VibeManager/test/t_orch_ladder_recur_time.js",
-  "tools/VibeManager/test/t_orch_selfapply.js",
-  "tools/VibeManager/test/t_orch_usercheck.js",
-  "tools/VibeManager/test/t_perf_job.js",
-  "tools/VibeManager/test/t_um_job.js",
-  "tools/VibeManager/test/t_usercheck_u17_u28.js",
-  "tools/VibeManager/test/t_vi_job.js",
-  "tools/VibeManager/test/t_wb_jobstop.js"
- ],
- "before_after": "변경 전: 3건이 unknownScreens 에 들어가 알림이 나옴. 변경 후: meta_id 가 menu.csv 에 있으면 없는 화면에서 뺌",
- "verify": "node tools/VibeManager/test/t_uidesign_job.js 에 meta_id 가 있는 화면 표본 추가, FAIL 0",
- "rollback": "대상 2개 파일을 반영 전 백업으로 되돌림",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → VM 전환 연결 묶음으로 보류. 종전 위치 지금 묶음"
-  }
- ],
- "self": true,
- "check": "FU",
- "selfKey": "FU|20261130132125_INC",
- "kind": "fix",
- "testsAdded": [
-  "tools/VibeManager/test/t_job_autodel.js",
-  "tools/VibeManager/test/t_job_dup.js",
-  "tools/VibeManager/test/t_job_list.js",
-  "tools/VibeManager/test/t_job_mirror.js",
-  "tools/VibeManager/test/t_job_par.js",
-  "tools/VibeManager/test/t_job_prog.js",
-  "tools/VibeManager/test/t_job_resume.js",
-  "tools/VibeManager/test/t_job_runner.js",
-  "tools/VibeManager/test/t_job_tidy.js",
-  "tools/VibeManager/test/t_job_unv.js",
-  "tools/VibeManager/test/t_jobs_focus.js",
-  "tools/VibeManager/test/t_jobs_prog_scroll.js",
-  "tools/VibeManager/test/t_jobs_recent.js",
-  "tools/VibeManager/test/t_lk_job.js",
-  "tools/VibeManager/test/t_om_job.js",
-  "tools/VibeManager/test/t_orch_history_kind.js",
-  "tools/VibeManager/test/t_orch_hotreload.js",
-  "tools/VibeManager/test/t_orch_ladder_recur_time.js",
-  "tools/VibeManager/test/t_orch_selfapply.js",
-  "tools/VibeManager/test/t_orch_usercheck.js",
-  "tools/VibeManager/test/t_perf_job.js",
-  "tools/VibeManager/test/t_um_job.js",
-  "tools/VibeManager/test/t_usercheck_u17_u28.js",
-  "tools/VibeManager/test/t_vi_job.js",
-  "tools/VibeManager/test/t_wb_jobstop.js"
- ],
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "VM 전환 연결",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "지금 묶음"
- },
- "autoWaitMs": 1801473984264,
- "autoTried": false
+  "id": "20261201195806_SELF",
+  "at": "2026-12-01T19:58:06+09:00",
+  "ms": 1796122686015,
+  "source": "self",
+  "status": "applied",
+  "sig": "메뉴 대조에 ui_design_split.csv meta_id 적용",
+  "title": "메뉴 대조에 ui_design_split.csv meta_id 적용",
+  "evidence": "menu.csv 에 SYS0019, SYS0020, SYS0021 없음. ui_design_split.csv 의 meta_id = SCM0016, SCM0007, SCM0019 이고 3건은 menu.csv 에 있음. ui_design.py:103 은 meta_id 로 메뉴를 찾음",
+  "targets": [
+    "tools/VibeManager/job-runner.js",
+    "tools/VibeManager/test/t_uidesign_job.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_dup.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_job_mirror.js",
+    "tools/VibeManager/test/t_job_par.js",
+    "tools/VibeManager/test/t_job_prog.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_tidy.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_jobs_focus.js",
+    "tools/VibeManager/test/t_jobs_prog_scroll.js",
+    "tools/VibeManager/test/t_jobs_recent.js",
+    "tools/VibeManager/test/t_lk_job.js",
+    "tools/VibeManager/test/t_om_job.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_perf_job.js",
+    "tools/VibeManager/test/t_um_job.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_vi_job.js",
+    "tools/VibeManager/test/t_wb_jobstop.js"
+  ],
+  "before_after": "변경 전: 3건이 unknownScreens 에 들어가 알림이 나옴. 변경 후: meta_id 가 menu.csv 에 있으면 없는 화면에서 뺌",
+  "verify": "node tools/VibeManager/test/t_uidesign_job.js 에 meta_id 가 있는 화면 표본 추가, FAIL 0",
+  "rollback": "대상 2개 파일을 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → VM 전환 연결 묶음으로 보류. 종전 위치 지금 묶음"
+    },
+    {
+      "at": "2026-12-04T13:23:19+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T13:23:33+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 81개 파일 통과, 시험 220/220개 파일 통과(PASS 5162, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 13:23:04), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261204_self1323"
+    },
+    {
+      "at": "2026-12-04T13:23:36+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T13:25:56+09:00",
+      "by": "VMO",
+      "what": "반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 편집만 되돌림 · 대상 파일 27개(job-runner.js AI 편집 4건만 되돌림(반영 전과 같음) / t_uidesign_job.js AI 편집 1건만 되돌림(반영 전과 같음)) · 다시 대기(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-04T13:27:08+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T13:29:11+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 81개 파일 통과, 시험 220/220개 파일 통과(PASS 5162, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261204_self1327"
+    },
+    {
+      "at": "2026-12-04T13:29:16+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T13:32:23+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 81개 파일 통과, 시험 220/220개 파일 통과(PASS 5164, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 job-runner.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-04T13:32:23+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-04 13:29:54 반영 전: t_uidesign_job.js PASS 28, ALL PASS. doc_style job-runner.js '문장 80 | 위반 0'. 2026-12-04 13:30:17 반영 뒤: node --check job-runner.js, t_uidesign_job.js 통과. t_uidesign_job.js PASS 28 → 30, ALL PASS. doc_style job-runner.js 위반 0 → 0. 실제 Doc/tobefacts/db/menu.csv 91, 93, 94행에 SCM · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-04T13-29-19_20261201195806SELF_claude_orch.log",
+      "sec": 82,
+      "costUsd": 0.8605753999999999,
+      "files": [
+        "tools/VibeManager/job-runner.js",
+        "tools/VibeManager/test/t_uidesign_job.js"
+      ]
+    },
+    {
+      "at": "2026-12-04T14:28:13+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-04T14:27:21+09:00"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130132125_INC",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_dup.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_job_mirror.js",
+    "tools/VibeManager/test/t_job_par.js",
+    "tools/VibeManager/test/t_job_prog.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_tidy.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_jobs_focus.js",
+    "tools/VibeManager/test/t_jobs_prog_scroll.js",
+    "tools/VibeManager/test/t_jobs_recent.js",
+    "tools/VibeManager/test/t_lk_job.js",
+    "tools/VibeManager/test/t_om_job.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_perf_job.js",
+    "tools/VibeManager/test/t_um_job.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_vi_job.js",
+    "tools/VibeManager/test/t_wb_jobstop.js"
+  ],
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796358425695,
+  "autoFp": "8ceedd70f3",
+  "applyStartMs": 1796358556212,
+  "aiEndMs": 1796358641707,
+  "interrupted": true,
+  "verifyJudge": {
+    "at": "2026-12-04T13:30:46+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 81개 파일 통과, 시험 220/220개 파일 통과(PASS 5164, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261204_self1327",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "job-runner.js"
+  ],
+  "appliedMs": 1796358742715,
+  "synced": [
+    "job-runner.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_uidesign_job.js tools/VibeManager 실행. 반영 전 13:29:54 PASS 28, ALL PASS. 반영 뒤 13:30:17 PASS 30, ALL PASS, FAIL 0. 추가 표본: 'PASS meta_id 가 메뉴에 있는 화면은 unknownScreens 에서 뺌 SYS0020,SYS0021', 'PASS meta_id 열이 없으면 종전과 같음 SYS0019'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/job-runner.js",
+      "tools/VibeManager/test/t_uidesign_job.js"
+    ],
+    "verify_result": "2026-12-04 13:29:54 반영 전: t_uidesign_job.js PASS 28, ALL PASS. doc_style job-runner.js '문장 80 | 위반 0'. 2026-12-04 13:30:17 반영 뒤: node --check job-runner.js, t_uidesign_job.js 통과. t_uidesign_job.js PASS 28 → 30, ALL PASS. doc_style job-runner.js 위반 0 → 0. 실제 Doc/tobefacts/db/menu.csv 91, 93, 94행에 SCM0007, SCM0016, SCM0019 있음(읽기만).",
+    "note": "job-runner.js 에 metaIds() 추가(ui_design_split.csv id → meta_id, ui_design.py asis_id_of 와 같은 규칙). unknownScreens 는 화면 ID 나 meta_id 가 menu.csv 에 있으면 뺌. menu.csv 가 없으면 split 파일을 읽지 않음. 나머지 시험 파일 25개는 바꿀 내용 없어 고치지 않음. 새 시험의 실패 재현(고치기 전 코드 실행)은 하지 않음. 고치기 전 코드면 SYS0019 가 남아 실패함. 임시 로그 2개는 삭제함. 설치 폴더와 CHANGELOG.md 는 건드리지 않음.",
+    "followups": []
+  },
+  "snap": "prop_20261201195806_SELF",
+  "effectiveMs": 1796362041243,
+  "effectiveAt": "2026-12-04T14:27:21+09:00"
 }

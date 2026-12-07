@@ -1,0 +1,91 @@
+{
+ "proposal": {
+  "id": "20261204230926_SELF",
+  "title": "화면 3개 Fact Pack 생성",
+  "evidence": "요청 '화면 3개 Fact Pack' · samwon_tool_review.md:85~127 표본 3개",
+  "targets": [
+   "Doc/vm_multi_project/p7/factpack/ (신규)"
+  ],
+  "before_after": "없음 → w_pr_master_060, w_cm_master_115, w_pr_master_270 화면 폴더별 CSV",
+  "verify": "화면 3개 폴더 존재, samwon_tool_review 5절 24개 대조 항목 재대조 : 반영 전 기존 도구 일치 21, 빠짐 2, 잘림 1 → 반영 뒤 24 일치 기대",
+  "sig": "화면 n개 fact pack 생성",
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxx"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "화면 폴더 3개(w_pr_master_060, w_cm_master_115, w_pr_master_270) 있음. 폴더마다 CSV 10종. python -I %TEMP%/fp_20261204230926/check.py 출력 '합계 24, 일치 24, 불일치 0'. 반영 전(samwon_tool_review.md 5.4) 일치 21, 빠짐 2, 잘림 1 → 반영 뒤 일치 24. 2026-12-05 11:20:23"
+   }
+  ],
+  "changed_files": [
+   "Doc/vm_multi_project/p7/factpack/_check_result.json"
+  ],
+  "verify_result": "11:20 node %TEMP%/fp_20261204230926/gen.js 로 다시 생성 → 화면별 행 수가 _gen_summary.json 과 같음. diff -rq 로 저장소 화면 폴더 3개와 비교 → '30개파일동일'. python -I -u check.py → 1~24 전부 '일치', '합계 24, 일치 24, 불일치 0'(2026-12-05 11:20:23). 반영 전 → 반영 뒤 = 일치 21, 빠짐 2, 잘림 1 → 일치 24. 직접 확인: w_pr_master_270/endpoints.csv:5 SP_PR_CREATE_PROC_PLAN_NEW_제조5팀만, w_cm_master_115/controls.csv:6 ole_1 olecustomcontrol, w_cm_master_115/events.csv 의 ole_1 36건",
+  "note": "11:05 이전 시도가 만든 화면 폴더 CSV 30개는 다시 생성한 결과와 같아 그대로 둠. 이전 시도가 실패한 이유는 게이트가 반영 전부터 실패하던 t_packs.js 를 새 실패로 본 것임(제안 기록 history 11:11:26, 11:13:26). 이번에 바꾼 파일은 _check_result.json 1개이고 11:07 결과를 11:20:23 결과로 바꿈. 생성기와 대조 스크립트는 VMO 가 .bak_failed_20261204230926_SELF 로 이름을 바꿔 둔 것을 %TEMP%/fp_20261204230926 사본으로 실행함(바꾼 것은 경로만). 저장소에 .js, .py 새 파일 없음",
+  "followups": [
+   {
+    "title": "대상 경로 끝 ' (신규)' 때문에 대상 폴더 안 파일을 대상 밖으로 판정함",
+    "evidence": ".vibe/orch/proposals/20261204230926_SELF.json history 11:11:26: targets 가 'Doc/vm_multi_project/p7/factpack/ (신규)' 인데 그 폴더 안의 _check_result.json, w_cm_master_115/*.csv 를 '대상 밖 변경'으로 적고 _check.py, _gen.js 를 '대상 밖 새 파일'로 치움",
+    "targets": [
+     "VMO 반영 대상 비교 코드(파일 미확인, tools/VibeManager 안 orch 반영 담당 js)"
+    ],
+    "before_after": "targets 문자열 그대로 앞부분 비교 → 끝의 ' (신규)' 같은 괄호 표기를 지운 뒤 경로 앞부분 비교",
+    "verify": "반영 전 미측정. 확인 방법: 이 개선안 targets 로 대상 비교 함수 호출 → 'Doc/vm_multi_project/p7/factpack/_gen.js' 대상 여부. 기대 지금 false → 반영 뒤 true",
+    "rollback": "비교 코드 백업으로 되돌림",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": {
+  "ok": false,
+  "text": "구문 검사 88개 파일 통과, 시험 232/235개 파일 통과(PASS 5830, FAIL 10), 정의 정합 통과, 시험 다시 실행 1개 파일 76초(다시 실패 1)",
+  "newBad": [
+   "S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.1s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 1.9s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0 "
+  ]
+ },
+ "history": [
+  "11:11:26 VMO: 대상 밖 새 파일 2개 치움(이름 끝 .bak_failed_20261204230926_SELF): Doc/vm_multi_project/p7/factpack/_check.py, Doc/vm_multi_project/p7/factpack/_gen.js",
+  "11:13:26 VMO: 반영 실패 진단: 환경 문제로 판단해 다시 시도. 원인 게이트 비교 결함. 반영 전부터 실패하던 t_packs.js(2026-12-04 10:48 로그부터 계속, 팩 이름 검사가 NSCM 이름만 받음, 수정안 20261204233547_SELF 외 16건 대기)를 새로 어긋난 항목으로 판정함. 반영 전 게이트(11:02:50)와 반영 뒤 게이트(11:11:26) 수치 같음(232/235, PASS 5830, FAIL 10). t_packs.js:67 실패 문장에 팩별 시험 시간(0.1s, 0.3s, 0.5s, 0.6s, 1.9s)이 들어가고 orch-selfcheck.js:126 이 그 문장을 비교 문장으로 쓰는데 orch-improve.js:473 이 초 값을 지우지 않아 같은 실패도 새 항목이 됨. 이번 안 대상은 Doc/vm_multi_project/p7/factpack/ 새 파일뿐이고 tools/packs 는 그 폴더를 읽지 않음(powerbuilder/selftest.js:4 는 주석). 반영 결과 11:07:08 _check.py 일치 24/24.",
+  "11:16:17 VMO 자동(게이트 통과 조건): 승인",
+  "11:18:23 VMO: 반영 전 게이트: 구문 검사 88개 파일 통과, 시험 232/235개 파일 통과(PASS 5830, FAIL 10)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261205_self1116",
+  "11:18:26 VMO: 반영 시작",
+  "11:21:13 VMO: 반영 중 나온 추가 항목 1건 보관(지금 3건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "11:24:34 VMO: 게이트 시험 다시 실행(실패한 시험 파일만): t_packs.js 76초 · 다시 실패 1건",
+  "11:24:36 VMO: 반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.1s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 1.9s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0  · 구문 검사 88개 파일 통과, 시험 232/235개 파일 통과(PASS 5830, FAIL 10), 정의 정합 통과, 시험 다시 실행 1개 파일 76초(다시 실패 1) · 대상 파일 0개 복원 · 대상 밖 변경 Doc/vm_multi_project/p7/factpack/_check_result.json 는 AI 가 고치지 않아 그대로 남음"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261204230926_SELF",
+ "heldFollowups": [
+  {
+   "title": "factpack_ext.json 에 dw_controls.csv, control_props.csv 종류 정의 추가",
+   "evidence": "Doc/vm_multi_project/p7/factpack/_gen.js 가 확장 정의에 없는 2종을 만듦. 리뷰 5절 표시 필드(column 컨트롤 11), srd 버튼, 숨김 버튼 visible=false 를 이 2종으로만 대조할 수 있음",
+   "targets": [
+    "tools/packs/asis-lang/powerbuilder/factpack_ext.json",
+    "tools/packs/asis-lang/powerbuilder/parser/factpack.js"
+   ]
+  },
+  {
+   "title": "events.csv 에서 스크립트가 있는 이벤트의 선언 줄이 빠짐",
+   "evidence": "factpack.js:351 decl 행에 scriptLine 이 있으면 건너뜀. w_pr_master_060.srw 104행 event ue_set_filter ( ) 선언이 events.csv 에 없고 110행 스크립트 행만 있음",
+   "targets": [
+    "tools/packs/asis-lang/powerbuilder/parser/factpack.js",
+    "tools/packs/asis-lang/powerbuilder/factpack_ext.json"
+   ]
+  },
+  {
+   "title": "대상 경로 끝 ' (신규)' 때문에 대상 폴더 안 파일을 대상 밖으로 판정함",
+   "evidence": ".vibe/orch/proposals/20261204230926_SELF.json history 11:11:26: targets 가 'Doc/vm_multi_project/p7/factpack/ (신규)' 인데 그 폴더 안의 _check_result.json, w_cm_master_115/*.csv 를 '대상 밖 변경'으로 적고 _check.py, _gen.js 를 '대상 밖 새 파일'로 치움",
+   "targets": [
+    "VMO 반영 대상 비교 코드(파일 미확인, tools/VibeManager 안 orch 반영 담당 js)"
+   ]
+  }
+ ],
+ "followups": []
+}

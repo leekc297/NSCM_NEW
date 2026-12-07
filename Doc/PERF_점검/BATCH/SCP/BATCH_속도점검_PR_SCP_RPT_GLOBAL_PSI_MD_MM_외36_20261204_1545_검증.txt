@@ -1,0 +1,17 @@
+속도 점검 쿼리 로컬 검증 2026-12-04 15:45:22
+방식 : 파일의 쿼리를 사내 ZIOUI1 에서 차례로 실행(조회. 재실행 블록 뒤 ROLLBACK). 5초 넘는 블록 = [SLOW] + 실행계획
+ZIOUI1 ('2026-12-04 15:45:17', 'SCM_MGR')
+[L0] ALTER SESSION SET CURRENT_SCHEMA = SCM_MGR
+[L0-1] 1.9초 · 37행 · 첫 행 ('PR_SCP_ANL_CAPA_BALANCE_40', 'PROCEDURE', 'VALID', '2026-11-17 17:17:13', 2969, 2969, 'Y')
+[L1] 0.1초 · 64행 · 첫 행 (datetime.datetime(2026, 12, 4, 13, 48, 45), 'PR_SCP_ANL_WORKING_TIME', 'TXN', 1, 'INSERT INTO SCP_ANL_WORKING_TIME', 'Process Complete...:20261204', None, None, 'SCP')
+[L2] 0.1초 · 20행 · 첫 행 ('PR_SCP_ANL_CAPA_BALANCE_40', datetime.datetime(2026, 12, 4, 13, 29, 12), datetime.datetime(2026, 12, 4, 13, 30, 7), 'END', 0.9, '13:29')
+[L2-0] 0.1초 · 18행 · 첫 행 (1, 'PR_SCP_ANL_TACT_TIME', 'LOG', 1, 1, 0, 11.7, 11.7, 11.7, 11.7, datetime.datetime(2026, 12, 4, 13, 35, 43))
+[L2-1] 0.0초 · 0행
+[L3] 0.5초 · 7행 · 첫 행 ('JOB_PR_SCP_ANL_PSI_PRODUCTION_AMEND', 'FALSE', 'DISABLED', None, None, None, 'FREQ=WEEKLY;BYDAY=WED;BYHOUR=1;BYMINUTE=1;BYSECOND=0', None, None)
+[L3-1] 0.0초 · 0행
+[L4] 0.8초 · 0행
+[L5] 0.6초 · 50행 · 첫 행 ('PR_SCP_ANL_TACT_TIME', 565, '/* 2.4 차차월이후  사내 TACT TIME = SCP TACT TIME */', 'aa98h358pq0vg', 1, 404.9, 404.88, 26.5, 16415371, 35173, 1601548, 3374324452, datetime.datetime(2026, 12, 4, 13, 43, 46)
+[L6] 0.2초 · 0행
+[L7] 0.0초 · 1행 · 첫 행 (1, 'ZIO', 'localhost.localdomain')
+[L8] 0.3초 · 6행 · 첫 행 ('PR_SCP_ANL_WORKING_TIME', '/* 2. SCP_ANL_WORKING_TIME 입력 (outsourcing packer 제외) */', 78, '8z9mv3v9k9jtx', 'db file sequential read', 13, datetime.datetime(2026, 12, 4, 13, 48, 17, 734000), datetime
+결과 : PASS · 실패 0건 · 느린 블록(5초 초과) 0건

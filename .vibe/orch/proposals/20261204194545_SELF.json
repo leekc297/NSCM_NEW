@@ -1,0 +1,122 @@
+{
+  "id": "20261204194545_SELF",
+  "at": "2026-12-04T19:45:45+09:00",
+  "ms": 1796381145249,
+  "source": "self",
+  "status": "applied",
+  "sig": "스킬 받기 후보 표시와 승인 뒤 설치 경로 이번 batch job 안 내려받기 n",
+  "title": "스킬 받기 후보 표시와 승인 뒤 설치 경로(이번 BATCH JOB 안 내려받기 0)",
+  "evidence": "요청 글 '스킬 내려받기는 매번 사용자 승인(마법사 화면에서), 이 BATCH JOB 안에서는 내려받지 않음'. 플랜 5.4 받기(480줄) find-skills, 조직 스킬 목록",
+  "targets": [
+    "tools/VibeManager/vm-skills.js",
+    "tools/VibeManager/test/t_skills.js"
+  ],
+  "before_after": "없음 → candidates(name): 후보 목록만(네트워크 호출 없이 로컬 목록, 외부 조회는 버튼 승인 때). install(name, {approvedBy, at}): 승인 기록 없으면 거부. 시험은 install 거부 경로만",
+  "verify": "시험: 승인 기록 없는 install 거부 1건, ~/.claude/skills 폴더 목록 sha256 전후 같음",
+  "rollback": "함수 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T20:05:10+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T20:05:28+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 85개 파일 통과, 시험 232/232개 파일 통과(PASS 5543, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 20:04:05), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261204_self2005"
+    },
+    {
+      "at": "2026-12-04T20:05:32+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T20:07:08+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 4개 파일 통과, 시험 1개 통과(0.2초), 문장 규칙 위반 0 · 2.8초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-skills.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-04T20:07:08+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-04 20:06:05 반영 전: install 함수 없음(typeof undefined), t_skills ALL PASS 11, ~/.claude/skills 16개 sha256 18b43ebb4faf..., doc_style 'vm-skills.js | 문장 3 | 위반 0'. 20:06:38~20:06:45 반영 뒤: node --check 2파일 CHECK_OK, t_skills 'ALL PASS  PASS 13'(K7 거부 5건, 받기 호출 0, sha256 18b43ebb4faf → 18b43ebb4faf) · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-04T20-05-35_20261204194545SELF_claude_orch.log",
+      "sec": 85,
+      "costUsd": 0.7360481999999999,
+      "files": [
+        "tools/VibeManager/test/t_skills.js",
+        "tools/VibeManager/vm-skills.js",
+        "tools/VibeManager/vm-wizard-model.js"
+      ]
+    },
+    {
+      "at": "2026-12-04T20:11:11+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 86개 파일 통과, 시험 233/233개 파일 통과(PASS 5688, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    },
+    {
+      "at": "2026-12-05T09:48:41+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-05T09:47:45+09:00"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796382307577,
+  "autoFp": "285110e793",
+  "applyStartMs": 1796382332597,
+  "aiEndMs": 1796382420699,
+  "verifyJudge": {
+    "at": "2026-12-04T20:07:04+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 4개 파일 통과, 시험 1개 통과(0.2초), 문장 규칙 위반 0 · 2.8초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261204_self2005",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-skills.js"
+  ],
+  "appliedMs": 1796382428577,
+  "synced": [
+    "vm-skills.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_skills.js → 'PASS K7 승인 기록 없는 install 거부 5건, 받기 호출 0', 'PASS K7 ~/.claude/skills 폴더 목록 sha256 전후 같음 (18b43ebb4faf → 18b43ebb4faf)', 'ALL PASS  PASS 13'. 별도 node 실측도 16개 18b43ebb4fafbf3ea8ea1a800d11f5895bc0a3d5eccdb13b17fbb5b124057ced 전후 같음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-skills.js",
+      "tools/VibeManager/test/t_skills.js"
+    ],
+    "verify_result": "2026-12-04 20:06:05 반영 전: install 함수 없음(typeof undefined), t_skills ALL PASS 11, ~/.claude/skills 16개 sha256 18b43ebb4faf..., doc_style 'vm-skills.js | 문장 3 | 위반 0'. 20:06:38~20:06:45 반영 뒤: node --check 2파일 CHECK_OK, t_skills 'ALL PASS  PASS 13'(K7 거부 5건, 받기 호출 0, sha256 18b43ebb4faf → 18b43ebb4faf), doc_style 'vm-skills.js | 문장 5 | 위반 0'(0 → 0). 반영 전 → 반영 뒤: 거부 시험 없음 → 거부 5건, 시험 11 → 13 PASS, 위반 0 → 0",
+    "note": "candidates(name, opt) 추가: 로컬 목록만(table 의 없음 행 + opt.catalog), 네트워크 호출 없음. install(name, {approvedBy, at}, opt) 추가: 승인 기록 없거나 at 날짜 아님이면 거부, 모듈은 내려받지 않고 opt.run 이 있을 때만 계획 전달. 시험은 install 거부 경로와 실제 ~/.claude/skills 목록 sha256 전후 비교만. 이번 작업 안 내려받기 0. 전체 시험(run_all.js)은 지시대로 실행 안 함(VMO 게이트가 묶음 끝에 실행). vm-wizard-model.js, vm-tobe-propose.js 는 읽거나 고치지 않음. followups 없음."
+  },
+  "snap": "prop_20261204194545_SELF",
+  "earlyClosed": "2026-12-04T20:07:08+09:00",
+  "effectiveMs": 1796431665164,
+  "effectiveAt": "2026-12-05T09:47:45+09:00"
+}

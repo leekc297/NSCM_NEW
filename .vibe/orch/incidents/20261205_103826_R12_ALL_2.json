@@ -1,0 +1,29 @@
+{
+  "id": "20261205_103826_R12_ALL_2",
+  "at": "2026-12-05T10:38:26+09:00",
+  "ms": 1796434706886,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S2 시험: t_project_create.js 실패",
+  "screen": "",
+  "sig": "R12|S2|t_project_create.js",
+  "count": 1,
+  "repeat": null,
+  "detail": "exit 1 · PASS 25 · FAIL 3 · FAIL C7 react19-vite-tailwind = 팩 없음 / FAIL C7 초안 0개(기대 1) / FAIL 예외 TypeError [ERR_INVALID_ARG_TYPE]: The \"path\" argument must be of type string or an instance of Buffer or URL. Received undefined / SOME FAIL 3 / PASS 25",
+  "evidence": {
+    "check": "S2",
+    "key": "S2|t_project_create.js",
+    "file": "t_project_create.js",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-05T12:45:49+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S2 항목에서 사라짐",
+      "grade": "A"
+    }
+  ]
+}

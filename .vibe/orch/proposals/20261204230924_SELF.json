@@ -1,0 +1,246 @@
+{
+  "id": "20261204230924_SELF",
+  "at": "2026-12-04T23:09:24+09:00",
+  "ms": 1796393364268,
+  "source": "self",
+  "status": "superseded",
+  "sig": "교차검증 도구와 전체 실행",
+  "title": "교차검증 도구와 전체 실행",
+  "evidence": "요청 '파서 교차검증 차이 0' · 원천 3,865파일(pb_gap.md:22)",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py (신규)",
+    "Doc/vm_multi_project/p7/crosscheck.json (신규)"
+  ],
+  "before_after": "없음 → 두 구현 결과를 파일, 종류, 행 단위로 비교. 차이 행 목록과 원인",
+  "verify": "python -u crosscheck_pb.py --root C:/Projects/SAMWON_PartnerERP/asis_source --out Doc/vm_multi_project/p7 : 대상 3,864파일(zip 제외), 차이 0",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T23:47:36+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T23:47:41+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 23:34:42), 정의 정합 통과 · 백업 태그 20261204_self2347"
+    },
+    {
+      "at": "2026-12-04T23:47:45+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 00:01:16",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 11건 보관(지금 11건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T00:01:16+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 반영 전(2026-12-04 23:47:53): ls 결과 Doc/vm_multi_project/p7 없음, crosscheck_pb.py 없음. 이 시점에 검증 명령은 실행하지 않음(대상 파일 없음, 미측정). 반영 뒤 1차(23:52:33~23:53:04) 차이 2,009행. 대조 도구 맞춤 보완(dbo. 스키마, 원인 분류 규칙) 뒤 마지막 실행(23:58:58~23:59:33): 차이 1,977행, 차이 파일 526/3,864, 종류 32개 중 15개 차이 0(dw_column 69 · AI 편집만 되돌림(대상 파일 2개) · 원인 진단으로 넘김(반영 실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-04T23-47-45_20261204230924SELF_claude_orch.log",
+      "sec": 806,
+      "costUsd": 5.318276600000001,
+      "files": [
+        "tools/Harness/plan_state.json",
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p7/crosscheck.json",
+        "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+        "tools/packs/dev-mode/sp-first/contract.js",
+        "tools/packs/dev-mode/sp-first/rules/sp-first.md",
+        "tools/packs/dev-mode/sp-first/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T00:05:43+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261205000542_SELF 로 다시 올림(자동 반영). 원인 검증 기대값 '대상 3,864파일, 차이 0'(repair_20261204230924_SELF.json:11)은 대상 밖 해석기 파일 parser/pbscript.js, parser/srd.js, parser/sql.js, parser_py/pb_parse.py 를 고쳐야 나오는 값임. 반영 결과(2026-12-04 23:58:58~23:59:33) 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행. 차이 전부 두 해석기 자체 차이(C02 728, C42 483, C10a 186 등)로 분류됨. 자기 시험 26/26 통과. 대상 2개 파일은 만들어졌지만 기대값 때문에 실패 판정을 받음(history 00:01:16)"
+    },
+    {
+      "at": "2026-12-05 00:05:57",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 11건 등록(BATCH JOB 마무리 뒤 일괄): 20261205000543_SELF, 20261205000544_SELF, 20261205000546_SELF, 20261205000547_SELF, 20261205000549_SELF, 20261205000550_SELF, 20261205000551_SELF, 20261205000553_SELF, 20261205000554_SELF, 20261205000555_SELF, 20261205000556_SELF"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796395655242,
+  "autoFp": "8f6ba30fcc",
+  "applyStartMs": 1796395665247,
+  "aiEndMs": 1796396472155,
+  "verifyJudge": {
+    "at": "2026-12-05T00:01:16+09:00",
+    "verified": false,
+    "text": "실패 1건",
+    "why": "실행한 항목 실패 1건(v1)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": false,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "fail",
+        "note": "python -u tools/packs/asis-lang/powerbuilder/crosscheck_pb.py --root C:/Projects/SAMWON_PartnerERP/asis_source --out Doc/vm_multi_project/p7 (2026-12-04 23:58:58~23:59:33, 종료 코드 1). 출력 '대상 3864파일 {sra 1, srd 2352, srf 349, srj 1, srm 11, srp 6, srs 64, sru 139, srw 941}, 제외 {zip: 1}', '차이 1977행, 차이 있는 파일 526 / 3864, 34.4초'. 기대 차이 0 과 다름. 원인 미분류 0행. 차이는 모두 두 해석기 자체 차이로 분류됨(대조 도구 맞춤 오류 아님): C02 단독 CR 줄바꿈 728, C42 B pbm_ 선언 미인식 483, C10a B CTE 를 표로 셈 186, C32 B .open( 포함 74, C35 & 이어쓰기 줄 번호 74, C04 A 중첩 블록 주석 72, C41 A within 없는 type 미인식 71, C10 테이블 혼합 70, C10d A (NOLOCK) 앞 표 누락 42, C37 dataobject 이어 붙인 문자열 35, C22 B & 외부 함수 22, C10f B 주석 속 표 22, C10c 3단 이름 20, C03 잘린 파일 끝 SQL 18, C51 B 주석으로 시작하는 DW SQL 18, C10b 2자 별칭 16, C20 변수 블록 주석 10, C43 '-' 메뉴 항목 6, C36 3, C10e 2, C52 2, C05 2, C38 1"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py",
+      "Doc/vm_multi_project/p7/crosscheck.json"
+    ],
+    "verify_result": "반영 전(2026-12-04 23:47:53): ls 결과 Doc/vm_multi_project/p7 없음, crosscheck_pb.py 없음. 이 시점에 검증 명령은 실행하지 않음(대상 파일 없음, 미측정). 반영 뒤 1차(23:52:33~23:53:04) 차이 2,009행. 대조 도구 맞춤 보완(dbo. 스키마, 원인 분류 규칙) 뒤 마지막 실행(23:58:58~23:59:33): 차이 1,977행, 차이 파일 526/3,864, 종류 32개 중 15개 차이 0(dw_column 69,673행, event_script 10,365행, function 1,758행, dw_arg 3,897행, dw_update 667행, srj_entry 244행 등). 미측정(파일 없음) → 차이 1,977행. 기대 0 과 다름. 자기 시험 python -u crosscheck_pb.py --selftest → 'crosscheck_pb.py selftest 26/26', 'ALL PASS'(00:00). py_compile 통과. crosscheck.json 은 JSON 으로 읽힘. 실행 중 생긴 __pycache__ 2개 삭제. plan_state set → done → clear 기록.",
+    "note": "대상 2개 파일만 만듦. 해석기(parser/*.js, parser_py/pb_parse.py, factpack.js), 동시 반영 중인 팩 파일, SAMWON 원천은 읽기만 함. 대조 단위 = 파일 1개를 A(pbscript.parseFile, srd.parseSrdFile, sql.extractTables)와 B(pb_parse.parse_file)로 각각 해석한 사실 행. 화면 단위 상속 펼침(factpack.js)은 B 에 같은 출력이 없어 비교하지 않음. 맞춤 규칙은 표기 차이만 맞추고 사실을 빼지 않음(crosscheck.json normalize N1~N11). 원천 srd 2,352개는 첫 줄이 release 라서 자기 시험 표본도 같은 형식으로 만듦. 같은 형식 B 는 $PBExportHeader$ 머리 줄을 건너뛰지만 A 는 건너뛰지 않음(원천 0개라 후속 개선안에서 뺌). 열린 개선안 20261204233309_SELF(구현 A 와 구현 B 결과 대조기, 같은 대상)의 확인 기준 '--selftest ALL PASS' 는 이번 반영으로 충족됨. 결정 2건(단독 CR 줄 셈, 잘린 파일 끝 SQL)은 사람 승인을 기다리지 않는다는 사용자 상시 지시(2026-12-03)에 따라 권장안으로 후속 개선안에 넣음. 전체 시험(run_all.js)은 묶음 지시대로 실행하지 않음.",
+    "followups": [
+      {
+        "title": "구현 A 중첩 블록 주석 처리",
+        "evidence": "crosscheck.json C04 72행 15파일. w_cm_user_meeting_100.srw 88행 /*, 108행 /*, 113행 */, 124행 */. A 가 113행에서 주석을 닫아 118행 retrieve, 212행 update, 213행 commit 을 읽음. pbscript.js:32~38 scanCode 가 첫 */ 에서 닫음",
+        "targets": [
+          "tools/packs/asis-lang/powerbuilder/parser/pbscript.js"
+        ],
+        "before_after": "첫 */ 에서 닫음 → /* 깊이를 세어 바깥 */ 에서 닫음",
+        "verify": "python -u tools/packs/asis-lang/powerbuilder/crosscheck_pb.py --root C:/Projects/SAMWON_PartnerERP/asis_source --out %TEMP%/xc 의 C04 : 지금 72행 → 0행",
+        "rollback": "git 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "구현 A within 없는 type 줄 인식",
+        "evidence": "C41 71행 6파일. authority.sru 'type blobheader from structure' 구조체 필드 71개, w_pr_input_540.srw:1098 'type dw_3 from uo_dw_button_sm'. pbscript.js:214 RE_TYPE 가 within 을 요구함",
+        "targets": [
+          "tools/packs/asis-lang/powerbuilder/parser/pbscript.js"
+        ],
+        "before_after": "within 필수 → within 없으면 부모 빈칸으로 읽음",
+        "verify": "crosscheck_pb.py C41 : 지금 71행 → 0행",
+        "rollback": "git 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "구현 A dataobject 대입 판정(비교식, 이어 붙인 문자열)",
+        "evidence": "C36 3행(w_pr_plan_130.srw:31 'if dw_t1.dataobject = ... then'), C37 35행(w_hr_member_010.srw:189 'dw_hr_member_010_' + is_work_tag). pbscript.js:137 RE_DATAOBJECT",
+        "targets": [
+          "tools/packs/asis-lang/powerbuilder/parser/pbscript.js"
+        ],
+        "before_after": "조건식 비교도 대입으로 셈, 앞 문자열 조각을 DW 이름으로 냄 → 문장 시작 대입만, 이어 붙인 식은 변수 대입(미해결)으로 표시",
+        "verify": "crosscheck_pb.py C36, C37 : 지금 3행, 35행 → 0행(B 의 C37 2행은 B 안에서 함께 고침)",
+        "rollback": "git 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "구현 A 변수 블록 안 블록 주석 줄",
+        "evidence": "C20 10행. n_dwr_const.sru 12~21행 /* enum ... */ 를 A 가 변수 줄로 셈. pbscript.js:282~288 은 // 로 시작하는 줄만 뺌",
+        "targets": [
+          "tools/packs/asis-lang/powerbuilder/parser/pbscript.js"
+        ],
+        "before_after": "블록 주석 안 줄도 변수 → 주석 지운 뒤 빈 줄은 뺌",
+        "verify": "crosscheck_pb.py C20 : 지금 10행 → 0행",
+        "rollback": "git 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "구현 A 참조 테이블 추출: (NOLOCK) 힌트와 3단 이름",
+        "evidence": "C10d 이름 128건(f_pr_get_part_info.srf:20 'FROM PR_M_PROC_GAGONG (NOLOCK)' 을 A 가 표 반환 함수로 보고 뺌, sql.js:98~101), C10c 이름 20건(DRAWING.DBO.PR_M_ITEM_DOC 를 A 가 PR_M_ITEM_DOC 로 줄임)",
+        "targets": [
+          "tools/packs/asis-lang/powerbuilder/parser/sql.js"
+        ],
+        "before_after": "이름 뒤 ( 면 함수로 봄 → ( 안이 nolock 등 표 힌트면 표로 셈. DB 이름 붙은 이름은 DB.이름 유지(같은 이름의 다른 DB 표 구분)",
+        "verify": "crosscheck_pb.py table_name_causes C10d, C10c : 지금 128, 20 → 0",
+        "rollback": "git 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "구현 A, B 의 '-' 가 든 메뉴 항목 이름",
+        "evidence": "C43 6행. m_menu.srm:1231 'type m_-3 from menu within m_p'. A 는 type 줄을 읽지 않고 B 는 1232, 1233행 선언을 앞 항목 m_cancel 소속으로 읽음",
+        "targets": [
+          "tools/packs/asis-lang/powerbuilder/parser/pbscript.js",
+          "tools/packs/asis-lang/powerbuilder/parser_py/pb_parse.py"
+        ],
+        "before_after": "이름 문자에 '-' 없음 → 메뉴 항목 이름에 '-' 허용",
+        "verify": "crosscheck_pb.py C43 : 지금 6행 → 0행",
+        "rollback": "git 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "구현 B 이벤트 선언 pbm_ 꼬리 인식",
+        "evidence": "C42 483행 229파일. uo_button.sru:12 'event ue_lbuttondown pbm_lbuttondown'. pb_parse.py:617 RE_EVENT_DECL 이 이름 뒤 pbm_ 을 받지 않음",
+        "targets": [
+          "tools/packs/asis-lang/powerbuilder/parser_py/pb_parse.py"
+        ],
+        "before_after": "pbm_ 붙은 선언 누락 → 선언 행으로 냄",
+        "verify": "crosscheck_pb.py C42 : 지금 483행 → 0행. python -u pb_parse.py --selftest ALL PASS 유지",
+        "rollback": "git 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "구현 B 호출 판정: .open(, & 이어쓰기 줄 번호, & 외부 함수, choose case",
+        "evidence": "C32 74행(authority.sru:629 lo_httpRequest.open( 을 창 열기로 셈, pb_parse.py:401), C35 74행(w_cm_master_065.srw:67 this.retrieve 를 68행으로 냄, pb_parse.py:354 ; 뒤 조각에 끝 줄 사용), C22 22행(authority.sru:101 'Function boolean CryptGetHashParam ( &', pb_parse.py:702), C38 1행(f_dw_clipboard.srf:79 choose case f_messagebox_yesnocancel(...))",
+        "targets": [
+          "tools/packs/asis-lang/powerbuilder/parser_py/pb_parse.py"
+        ],
+        "before_after": "객체 메서드 open 포함, ; 뒤 조각 줄 = 끝 줄, 한 줄 괄호만, choose case 식 호출 없음 → 앞이 . 인 open 제외, 조각 시작 줄, & 이어 붙여 읽음, choose case 식에서도 호출 행 냄",
+        "verify": "crosscheck_pb.py C32, C35, C22, C38 : 지금 74, 74, 22, 1 → 0",
+        "rollback": "git 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "구현 B 참조 테이블 추출: CTE, 2자 별칭, SQL 안 주석",
+        "evidence": "table_name_causes C10a 354건(CTE_BOM 68 등), C10b 32건(별칭 A, B), C10f 74건(dw_cm_denso_067_t1.srd 주석 속 pr_t_layout_worker). pb_parse.py:242 sql_tables 가 주석과 CTE 를 거르지 않음",
+        "targets": [
+          "tools/packs/asis-lang/powerbuilder/parser_py/pb_parse.py"
+        ],
+        "before_after": "CTE, 별칭, 주석 속 이름을 표로 셈 → 셈에서 뺌(A sql.js:80~86 과 같은 기준)",
+        "verify": "crosscheck_pb.py table_name_causes C10a, C10b, C10f : 지금 354, 32, 74 → 0",
+        "rollback": "git 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "구현 B 주석으로 시작하는 DataWindow SQL",
+        "evidence": "C51 18행 6파일. dw_daily_check_list_010_13.srd retrieve=\"/*####...*/ select ...\" 를 B 가 원천 없음으로 판정. pb_parse.py:1066 _first_word 가 주석에서 단어를 못 찾음",
+        "targets": [
+          "tools/packs/asis-lang/powerbuilder/parser_py/pb_parse.py"
+        ],
+        "before_after": "sql_kind 없음, 참조 테이블 없음 → 주석 뒤 첫 단어로 분류하고 테이블 추출",
+        "verify": "crosscheck_pb.py C51 : 지금 18행 → 0행",
+        "rollback": "git 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "줄 번호 기준과 잘린 파일 끝 처리 통일(두 구현)",
+        "evidence": "C02 728행 21파일(dw_cm_denso_060_1.srd 단독 CR 5개: B 66줄, A 61줄), C03 18행(w_pr_input_460.srw 32,770바이트 1043행 ; 없는 SELECT 를 B 만 냄), C05 2행(w_preview_ds.srw:1162 'type pb_land from picturebutton withi'), C52 2행(dw_pr_input_060_p1_개선.srd id=13 컨트롤 149행 visible=0, 150행 visible=1)",
+        "targets": [
+          "tools/packs/asis-lang/powerbuilder/parser/pbscript.js",
+          "tools/packs/asis-lang/powerbuilder/parser/srd.js",
+          "tools/packs/asis-lang/powerbuilder/parser_py/pb_parse.py"
+        ],
+        "before_after": "두 구현 기준이 다름 → 권장안: 줄 번호는 CRLF, LF 만 줄바꿈으로 셈(단독 CR 은 줄 안 문자), 잘린 파일 끝의 끝나지 않은 문장과 줄은 미해결 표시 1행, 열 표시 컨트롤은 보이는 컨트롤 우선. 결정 목록 회신 전 권장안으로 진행",
+        "verify": "crosscheck_pb.py C02, C03, C05, C52 : 지금 728, 18, 2, 2 → 0",
+        "rollback": "git 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "restored": true,
+  "noWave": true,
+  "repair": {
+    "at": "2026-12-05T00:05:42+09:00",
+    "decision": "revise",
+    "cause": "검증 기대값 '대상 3,864파일, 차이 0'(repair_20261204230924_SELF.json:11)은 대상 밖 해석기 파일 parser/pbscript.js, parser/srd.js, parser/sql.js, parser_py/pb_parse.py 를 고쳐야 나오는 값임. 반영 결과(2026-12-04 23:58:58~23:59:33) 차이 1,977행, 차이 파일 526/3,864, 원인 미분류 0행. 차이 전부 두 해석기 자체 차이(C02 728, C42 483, C10a 186 등)로 분류됨. 자기 시험 26/26 통과. 대상 2개 파일은 만들어졌지만 기대값 때문에 실패 판정을 받음(history 00:01:16)",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-05T00-05-08_claude_orch.log",
+    "costUsd": 0.5234498000000001,
+    "sec": 34
+  },
+  "supersededBy": "20261205000542_SELF"
+}

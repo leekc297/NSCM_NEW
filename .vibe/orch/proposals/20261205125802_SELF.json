@@ -1,0 +1,44 @@
+{
+  "id": "20261205125802_SELF",
+  "at": "2026-12-05T12:58:02+09:00",
+  "ms": 1796443082817,
+  "source": "self",
+  "status": "pending",
+  "sig": "제안 엔진 samwon 항목 값을 stack_presets 와 맞춤",
+  "title": "제안 엔진 SAMWON 항목 값을 stack_presets 와 맞춤",
+  "evidence": "tools/VibeManager/vm-tobe-propose.js:67-69 SAMWON items logic 'app', dataAccess 'sql'. stack_presets samwon be.dataAccess 'SP 호출(mssql)', 팩 sp-first",
+  "targets": [
+    "tools/VibeManager/vm-tobe-propose.js",
+    "tools/VibeManager/test/t_tobe_propose.js"
+  ],
+  "before_after": "SAMWON items logic 'app', dataAccess 'sql' → sp-first 팩 기준 값(logic 'sp', dataAccess 'sp-mssql' 등)으로, why 문구도 맞춤",
+  "verify": "node tools/VibeManager/test/t_tobe_propose.js tools/VibeManager: 지금 ALL PASS(145) → 반영 뒤 ALL PASS 유지, SAMWON 조합 check() 경고 0. 반영 전 값 대조 미측정",
+  "rollback": ".bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230936_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_tobe_propose.js"
+  ],
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "20261205160551_INC",
+  "at": "2026-12-05T16:05:51+09:00",
+  "ms": 1796454351813,
+  "source": "incident",
+  "status": "pending",
+  "sig": "n번 항목 반영 n n 뒤 batch.json endedn lastendms 가 갱신되지 않음",
+  "title": "1번 항목 반영(15:58) 뒤 batch.json endedN, lastEndMs 가 갱신되지 않음",
+  "evidence": "20261205000556_SELF appliedMs 1796454111833(15:58). batch.json endedN 0, lastEndMs = runMs 1796451115036(15:11:55). batches md 기록 시각 15:48:45(16:04 확인)",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/orch-batch.js"
+  ],
+  "before_after": "원인 미확인. tick 이 15:48 뒤 불리지 않았는지, 다른 조건으로 건너뛰는지 확인 필요",
+  "verify": "반영 전 미측정. 확인: events.jsonl 15:48 뒤 selfcheck.autoapply, batch tick 기록과 batch.json endedN",
+  "rollback": "해당 없음(조사 항목)",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261205_152235_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

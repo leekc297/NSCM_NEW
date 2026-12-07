@@ -1,0 +1,45 @@
+{
+  "id": "20261205151556_SELF",
+  "at": "2026-12-05T15:15:56+09:00",
+  "ms": 1796451356963,
+  "source": "self",
+  "status": "pending",
+  "sig": "nscm 회귀 게이트 n n 다시 측정",
+  "title": "NSCM 회귀 게이트 1~6 다시 측정",
+  "evidence": "gate1~6 은 13:00~13:04 측정. 그 뒤 sp-first.md(14:35, 20261205132805_SELF)와 항목 1~13 변경이 생김",
+  "targets": [
+    "Doc/vm_multi_project/p7/gate1_run_all.txt",
+    "Doc/vm_multi_project/p7/gate2_selfcheck.txt",
+    "Doc/vm_multi_project/p7/gate3_paths.json",
+    "Doc/vm_multi_project/p7/gate4_factpack.json",
+    "Doc/vm_multi_project/p7/gate5_ledger.json",
+    "Doc/vm_multi_project/p7/gate6_assets.json"
+  ],
+  "before_after": "13:00~13:04 값 → 마지막 변경 뒤 값. 실행 전 CheckList, 검증 실행 0건 확인",
+  "verify": "20261204230939_SELF 기록 명령 다시 실행: 게이트 1 FAIL 0, 2 종료 코드 0, 3 P7 원인 차이 0, 4~6 pass true 유지",
+  "rollback": "게이트 파일 백업 판으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxg1",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  },
+  "autoWaitMs": 1801638111105
+}

@@ -1,104 +1,232 @@
 {
- "id": "20261202174938_SELF",
- "at": "2026-12-02T17:49:38+09:00",
- "ms": 1796201378574,
- "source": "self",
- "status": "pending",
- "sig": "userrule|rn|tools/vibemanager/job runner.js|작업목록의동시화면입장을여유메모리nmb이상인지만보고정함화면n개몫메모리",
- "title": "사용자 지시 R346 같은 문제: tools/VibeManager/job-runner.js:284 작업 목록의 동시 화면 입장을 여유 메모리 3072MB 이상인지만 보고 정함. 화면 1개 몫 메모리와 사용자 몫 예약(orch.memReserveMB)을 보지 않",
- "evidence": "규칙 R346 \"VM 이 띄운 프로세스는 원장(proc-registry)에 작업 ID와 함께 등록하고, 원장에 없는 고아 프로세스는 정리 대상으로 표시하며, 동시 실행 입장은 여유 메모리와 작업자 1개 메모리 기준으로 정함\" (원래 지시 2026-12-02 14:58 \"이컴퓨터의 메모리는 32g 입니다. 불필요하게 메모리 사용하는 부분을 정리해서 VM 이 더 많은 메모리를 사용하며 작업을 하게 하고 싶습니다. 물론 VM 역시도 불필요한 메모리는 사용하지 않도록 구조를 잡아야 합니다. 먼저 이컴의 상태를 확인해주세요.\") · tools/VibeManager/job-runner.js:284 if (l.cpu >= cfg.cpuMax || l.memFreeMB < cfg.memMin) return `부하 기준 초과: ...`",
- "targets": [
-  "tools/VibeManager/job-runner.js",
-  "tools/VibeManager/test/t_chain_skip_post.js",
-  "tools/VibeManager/test/t_job_autodel.js",
-  "tools/VibeManager/test/t_job_dup.js",
-  "tools/VibeManager/test/t_job_list.js",
-  "tools/VibeManager/test/t_job_mirror.js",
-  "tools/VibeManager/test/t_job_par.js",
-  "tools/VibeManager/test/t_job_prog.js",
-  "tools/VibeManager/test/t_job_resume.js",
-  "tools/VibeManager/test/t_job_runner.js",
-  "tools/VibeManager/test/t_job_tidy.js",
-  "tools/VibeManager/test/t_job_unv.js",
-  "tools/VibeManager/test/t_job_verdict.js",
-  "tools/VibeManager/test/t_jobs_focus.js",
-  "tools/VibeManager/test/t_jobs_prog_scroll.js",
-  "tools/VibeManager/test/t_jobs_recent.js",
-  "tools/VibeManager/test/t_lk_job.js",
-  "tools/VibeManager/test/t_om_job.js",
-  "tools/VibeManager/test/t_orch_history_kind.js",
-  "tools/VibeManager/test/t_orch_hotreload.js",
-  "tools/VibeManager/test/t_orch_ladder_recur_time.js",
-  "tools/VibeManager/test/t_orch_selfapply.js",
-  "tools/VibeManager/test/t_orch_usercheck.js",
-  "tools/VibeManager/test/t_perf_job.js",
-  "tools/VibeManager/test/t_uidesign_job.js",
-  "tools/VibeManager/test/t_um_job.js",
-  "tools/VibeManager/test/t_usercheck_u17_u28.js",
-  "tools/VibeManager/test/t_vi_job.js",
-  "tools/VibeManager/test/t_wb_jobstop.js"
- ],
- "before_after": "입장 조건을 memFreeMB >= max(cfg.memMin, orch.memReserveMB) + 화면 1개 몫(harness e2eWorkerMemMB 또는 새 설정 jobWorkerMemMB)으로 바꾸고 사유 문구에 기준값을 같이 적음",
- "verify": "node --check tools/VibeManager/job-runner.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
- "rollback": "tools/VibeManager/job-runner.js.bak_<날짜>_self<시각>",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → VM 전환 연결 묶음으로 보류. 종전 위치 지금 묶음"
-  }
- ],
- "plain": {
-  "what": "VM 이 띄운 프로세스는 원장(proc-registry)에 작업 ID와 함께 등록하고, 원장에 없는 고아 프로세스는 정리 대상으로 표시하며, 동시 실행 입장은 여유 메모리와 작업자 1개 메모리 기준으로 정함 규칙을 tools/VibeManager/job-runner.js 에도 적용",
-  "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
-  "undo": "VMO Fixes 탭 되돌리기"
- },
- "self": true,
- "check": "S13",
- "selfKey": "S13|R346|tools/VibeManager/job-runner.js",
- "kind": "fix",
- "testsAdded": [
-  "tools/VibeManager/test/t_chain_skip_post.js",
-  "tools/VibeManager/test/t_job_autodel.js",
-  "tools/VibeManager/test/t_job_dup.js",
-  "tools/VibeManager/test/t_job_list.js",
-  "tools/VibeManager/test/t_job_mirror.js",
-  "tools/VibeManager/test/t_job_par.js",
-  "tools/VibeManager/test/t_job_prog.js",
-  "tools/VibeManager/test/t_job_resume.js",
-  "tools/VibeManager/test/t_job_runner.js",
-  "tools/VibeManager/test/t_job_tidy.js",
-  "tools/VibeManager/test/t_job_unv.js",
-  "tools/VibeManager/test/t_job_verdict.js",
-  "tools/VibeManager/test/t_jobs_focus.js",
-  "tools/VibeManager/test/t_jobs_prog_scroll.js",
-  "tools/VibeManager/test/t_jobs_recent.js",
-  "tools/VibeManager/test/t_lk_job.js",
-  "tools/VibeManager/test/t_om_job.js",
-  "tools/VibeManager/test/t_orch_history_kind.js",
-  "tools/VibeManager/test/t_orch_hotreload.js",
-  "tools/VibeManager/test/t_orch_ladder_recur_time.js",
-  "tools/VibeManager/test/t_orch_selfapply.js",
-  "tools/VibeManager/test/t_orch_usercheck.js",
-  "tools/VibeManager/test/t_perf_job.js",
-  "tools/VibeManager/test/t_uidesign_job.js",
-  "tools/VibeManager/test/t_um_job.js",
-  "tools/VibeManager/test/t_usercheck_u17_u28.js",
-  "tools/VibeManager/test/t_vi_job.js",
-  "tools/VibeManager/test/t_wb_jobstop.js"
- ],
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "VM 전환 연결",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "지금 묶음"
- },
- "autoWaitMs": 1801473984264,
- "autoTried": false
+  "id": "20261202174938_SELF",
+  "at": "2026-12-02T17:49:38+09:00",
+  "ms": 1796201378574,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/job runner.js|작업목록의동시화면입장을여유메모리nmb이상인지만보고정함화면n개몫메모리",
+  "title": "사용자 지시 R346 같은 문제: tools/VibeManager/job-runner.js:284 작업 목록의 동시 화면 입장을 여유 메모리 3072MB 이상인지만 보고 정함. 화면 1개 몫 메모리와 사용자 몫 예약(orch.memReserveMB)을 보지 않",
+  "evidence": "규칙 R346 \"VM 이 띄운 프로세스는 원장(proc-registry)에 작업 ID와 함께 등록하고, 원장에 없는 고아 프로세스는 정리 대상으로 표시하며, 동시 실행 입장은 여유 메모리와 작업자 1개 메모리 기준으로 정함\" (원래 지시 2026-12-02 14:58 \"이컴퓨터의 메모리는 32g 입니다. 불필요하게 메모리 사용하는 부분을 정리해서 VM 이 더 많은 메모리를 사용하며 작업을 하게 하고 싶습니다. 물론 VM 역시도 불필요한 메모리는 사용하지 않도록 구조를 잡아야 합니다. 먼저 이컴의 상태를 확인해주세요.\") · tools/VibeManager/job-runner.js:284 if (l.cpu >= cfg.cpuMax || l.memFreeMB < cfg.memMin) return `부하 기준 초과: ...`",
+  "targets": [
+    "tools/VibeManager/job-runner.js",
+    "tools/VibeManager/test/t_chain_skip_post.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_dup.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_job_mirror.js",
+    "tools/VibeManager/test/t_job_par.js",
+    "tools/VibeManager/test/t_job_prog.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_tidy.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_job_verdict.js",
+    "tools/VibeManager/test/t_jobs_focus.js",
+    "tools/VibeManager/test/t_jobs_prog_scroll.js",
+    "tools/VibeManager/test/t_jobs_recent.js",
+    "tools/VibeManager/test/t_lk_job.js",
+    "tools/VibeManager/test/t_om_job.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_perf_job.js",
+    "tools/VibeManager/test/t_uidesign_job.js",
+    "tools/VibeManager/test/t_um_job.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_vi_job.js",
+    "tools/VibeManager/test/t_wb_jobstop.js"
+  ],
+  "before_after": "입장 조건을 memFreeMB >= max(cfg.memMin, orch.memReserveMB) + 화면 1개 몫(harness e2eWorkerMemMB 또는 새 설정 jobWorkerMemMB)으로 바꾸고 사유 문구에 기준값을 같이 적음",
+  "verify": "node --check tools/VibeManager/job-runner.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/job-runner.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → VM 전환 연결 묶음으로 보류. 종전 위치 지금 묶음"
+    },
+    {
+      "at": "2026-12-04T13:58:38+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T13:58:50+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 81개 파일 통과, 시험 221/221개 파일 통과(PASS 5172, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 13:58:29), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261204_self1358"
+    },
+    {
+      "at": "2026-12-04T13:58:53+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04 14:02:05",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-04T14:02:52+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 31개 파일 통과, 시험 28개 통과(42.2초), 문장 규칙 위반 0 · 46.2초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 job-runner.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-04 14:02:53",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261204140252_SELF, 20261204140253_SELF"
+    },
+    {
+      "at": "2026-12-04T14:02:53+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-04 14:00:33~14:01:38. node --check job-runner.js 반영 전 CHECK_OK → 반영 뒤 CHECK_OK. t_job_par.js 반영 뒤 ALL PASS 24건, 추가 2건 출력: '여유 메모리 6276MB(기준 ≥ 99000000 = max(입장 0, 사용자 몫 0) + 화면 1개 몫 99000000) → 순차로 진행', '(기준 ≥ 99000000 = max(입장 0, 사용자 몫 99000000) + 화면 1개 몫 0)'. doc_style: job-runner.js 위반 0  · 변경 11개 파일 · 대상 목록 밖 변경 5개: Doc/_doc_style/t_orch_usercheck.js.style.csv, Doc/verify/_TWO_SCREENS_DECISIONS.md, tools/Harness/gate_baseline.tsv, tools/Harness/plan_state.json, Doc/_doc_style/t_jobs_prog_scroll.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-04T13-58-56_20261202174938SELF_claude_orch.log",
+      "sec": 186,
+      "costUsd": 1.1029066,
+      "files": [
+        "Doc/_doc_style/t_orch_usercheck.js.style.csv",
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/Harness/plan_state.json",
+        "tools/VibeManager/job-runner.js",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/test/t_job_par.js",
+        "tools/VibeManager/test/t_jobs_prog_scroll.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/test/t_webview_syntax.js",
+        "Doc/_doc_style/t_jobs_prog_scroll.js.style.csv"
+      ]
+    },
+    {
+      "at": "2026-12-04T14:04:14+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 81개 파일 통과, 시험 221/221개 파일 통과(PASS 5178, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    },
+    {
+      "at": "2026-12-04T14:28:11+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-04T14:27:21+09:00"
+    }
+  ],
+  "plain": {
+    "what": "VM 이 띄운 프로세스는 원장(proc-registry)에 작업 ID와 함께 등록하고, 원장에 없는 고아 프로세스는 정리 대상으로 표시하며, 동시 실행 입장은 여유 메모리와 작업자 1개 메모리 기준으로 정함 규칙을 tools/VibeManager/job-runner.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R346|tools/VibeManager/job-runner.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_chain_skip_post.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_dup.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_job_mirror.js",
+    "tools/VibeManager/test/t_job_par.js",
+    "tools/VibeManager/test/t_job_prog.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_tidy.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_job_verdict.js",
+    "tools/VibeManager/test/t_jobs_focus.js",
+    "tools/VibeManager/test/t_jobs_prog_scroll.js",
+    "tools/VibeManager/test/t_jobs_recent.js",
+    "tools/VibeManager/test/t_lk_job.js",
+    "tools/VibeManager/test/t_om_job.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_perf_job.js",
+    "tools/VibeManager/test/t_uidesign_job.js",
+    "tools/VibeManager/test/t_um_job.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_vi_job.js",
+    "tools/VibeManager/test/t_wb_jobstop.js"
+  ],
+  "waitNote": "준비 확인: 다른 세션이 같은 파일을 고치는 중: tools/VibeManager/job-runner.js",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796360316349,
+  "autoFp": "7cdecbca21",
+  "applyStartMs": 1796360333636,
+  "aiEndMs": 1796360522634,
+  "verifyJudge": {
+    "at": "2026-12-04T14:02:05+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 31개 파일 통과, 시험 28개 통과(42.2초), 문장 규칙 위반 0 · 46.2초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261204_self1358",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "job-runner.js"
+  ],
+  "appliedMs": 1796360571845,
+  "synced": [
+    "job-runner.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/job-runner.js → CHECK_OK. node --check test/t_job_par.js → CHECK_T_OK. 고친 파일의 시험 node test/t_job_par.js . → PASS 24건, FAIL 0건, ALL PASS(신규 2건 포함). 전체 시험 run_all.js 는 묶음 지시에 따라 실행 안 함, VMO 게이트가 1회 실행함(그 부분 blocked). 웹뷰 파일 변경 없음이라 t_webview_syntax.js 해당 없음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/job-runner.js",
+      "tools/VibeManager/test/t_job_par.js"
+    ],
+    "verify_result": "2026-12-04 14:00:33~14:01:38. node --check job-runner.js 반영 전 CHECK_OK → 반영 뒤 CHECK_OK. t_job_par.js 반영 뒤 ALL PASS 24건, 추가 2건 출력: '여유 메모리 6276MB(기준 ≥ 99000000 = max(입장 0, 사용자 몫 0) + 화면 1개 몫 99000000) → 순차로 진행', '(기준 ≥ 99000000 = max(입장 0, 사용자 몫 99000000) + 화면 1개 몫 0)'. doc_style: job-runner.js 위반 0 → 0, jobs.js 위반 0 → 0(jobs.js 는 안 고침). run_all.js 전체: blocked(묶음 마지막에 VMO 게이트가 실행)",
+    "note": "job-runner.js 284줄 → 현재 300줄 admitWhy: 메모리 기준 = max(memMin, orch.memReserveMB 기본 6144) + 화면 1개 몫(orch.jobWorkerMemMB → e2eWorkerMemMB 기본 1721). loadCfg 에 memReserve, workerMem 추가. 사유 문구에 기준식 값 표기. 지금 harness 값이면 기준 7865MB, 시험 때 여유 6268MB 라 CheckList 가 아닌 동시 작업은 순차로 진행됨. 다른 시험 파일 27개는 동시 실행 작업을 만들지 않아 안 고침.",
+    "followups": [
+      {
+        "title": "jobs.js 동시 실행 안내(parInfo, CFG.memMin)가 3072MB 기준만 표시",
+        "evidence": "tools/VibeManager/jobs.js:471 let CFG={...memMin:3072...}, jobs.js:127 cfg 전달",
+        "targets": [
+          "tools/VibeManager/jobs.js"
+        ],
+        "before_after": "안내 기준 3072MB → max(memMin, memReserve) + workerMem 값(loadCfg 의 memReserve, workerMem 전달)",
+        "verify": "node tools/VibeManager/test/t_jobs_focus.js, 반영 전 미측정",
+        "rollback": "jobs.js.bak",
+        "impact": "fix"
+      },
+      {
+        "title": "orch-selfcheck.js loadOk, memOk 가 jobLoadMemFreeMinMB 만 봄",
+        "evidence": "tools/VibeManager/orch-selfcheck.js:1377, 1482",
+        "targets": [
+          "tools/VibeManager/orch-selfcheck.js",
+          "tools/VibeManager/test/t_orch_resume_wave.js"
+        ],
+        "before_after": "memFreeMB >= memMin → memFreeMB >= max(memMin, memReserveMB) + workerMem",
+        "verify": "node tools/VibeManager/test/t_orch_resume_wave.js, 반영 전 미측정",
+        "rollback": "orch-selfcheck.js.bak",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202174938_SELF",
+  "earlyClosed": "2026-12-04T14:02:52+09:00",
+  "effectiveMs": 1796362041243,
+  "effectiveAt": "2026-12-04T14:27:21+09:00"
 }

@@ -167,7 +167,10 @@ if __name__ == '__main__':
         ids = [os.path.basename(os.path.dirname(f)) for f in sorted(glob.glob(os.path.join(root, 'Doc', 'verify', '*', 'verify_ledger.csv')))] if sys.argv[1].upper() == 'ALL' else [sys.argv[1].upper()]
         tot = 0
         for m in ids:
-            rows = list(csv.DictReader(open(os.path.join(root, 'Doc', 'verify', m, 'verify_ledger.csv'), encoding='utf-8-sig')))
+            lp = os.path.join(root, 'Doc', 'verify', m, 'verify_ledger.csv')
+            if not os.path.exists(lp):  # 개선안 20261205161955_SELF: 원장 없는 화면(신규 프로젝트 첫 실행 전 등) = 바뀔 행 0, 오류 종료 대신 안내
+                print(f'{m}: 원장 없음(Doc/verify/{m}/verify_ledger.csv) · 바뀔 행 0'); continue
+            rows = list(csv.DictReader(open(lp, encoding='utf-8-sig')))
             n = apply(rows)
             if n:
                 print(f'{m}: 해당없음 → 미검증 {n}행'); tot += n

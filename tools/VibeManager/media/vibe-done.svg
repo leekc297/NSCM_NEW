@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- 2026-12-04 사용자 지시 '작업이 끝나면 로고에 색감을 주어 깜빡이는 효과': 완료 표시용 로고(VMA, VMU 탭). 바탕을 진한 회색, 검정으로 1.2초마다 깜빡임(15:29 초록 → 보라, 15:3x 사용자 '보라색 말고 BLACK THEME 일때는 BLACK 이나 진한회색' → 진한 회색 #3A3A3A~검정 #141414). 원본 = vibe-color.svg
+       Vibe_Manager 컬러 아이콘 — Claude 팔레트(테라코타 #E8956F→#C55F3D, 크림 #F4EFE6, 잉크 #1F1E1D). AS-IS(좌)→Vibe 허브(하)→TO-BE(우) V 흐름, 팔의 점 = 단계, 허브 링 중심 = Claude -->
+  <defs>
+    <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A3A3A"/><stop offset="1" stop-color="#141414"/></linearGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8956F"/><stop offset="1" stop-color="#C55F3D"/></linearGradient>
+    <linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF8F1"/><stop offset="1" stop-color="#F1E9DD"/></linearGradient>
+    <filter id="s" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#5A2A18" flood-opacity=".35"/></filter>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="30" fill="url(#g)"/>
+  <rect x="8" y="8" width="112" height="112" rx="30" fill="url(#gd)"><animate attributeName="opacity" values="1;0.1;1" keyTimes="0;0.5;1" dur="1.2s" repeatCount="indefinite"/></rect>
+  <path d="M31 34 L58 86 Q64 97 70 86 L97 34" fill="none" stroke="url(#v)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" filter="url(#s)"/>
+  <g fill="#1F1E1D" fill-opacity=".45"><circle cx="41" cy="53" r="3.3"/><circle cx="50" cy="70" r="3.3"/><circle cx="87" cy="53" r="3.3"/><circle cx="78" cy="70" r="3.3"/></g>
+  <circle cx="31" cy="34" r="8.5" fill="#F4EFE6" filter="url(#s)"/><circle cx="97" cy="34" r="8.5" fill="#F4EFE6" filter="url(#s)"/>
+  <circle cx="64" cy="94" r="12" fill="#1F1E1D" filter="url(#s)"/><circle cx="64" cy="94" r="6.5" fill="none" stroke="#F4EFE6" stroke-width="2.2"/><circle cx="64" cy="94" r="2.2" fill="#E8956F"/>
+</svg>

@@ -1,0 +1,3159 @@
+{
+ "id": "B20261202_110738xxxxxxxxxx",
+ "at": "2026-12-05 16:21:47",
+ "targets": 210,
+ "n": 525,
+ "cut": false,
+ "rows": [
+  {
+   "path": "Doc/vm_multi_project/p6/GATE_PASS",
+   "exists": true,
+   "bytes": 2666,
+   "sha256": "e48acb894f45fdb8517dcd5e33c57256bb5b634f1115506184777766c4a0d47c"
+  },
+  {
+   "path": "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+   "exists": true,
+   "bytes": 113356,
+   "sha256": "5595e4cb82c8679f55f50b1246f3b8141dbba0c5c169e468d68c43e0037957cd"
+  },
+  {
+   "path": "tools/packs/contract_v1.json",
+   "exists": true,
+   "bytes": 7768,
+   "sha256": "70bfe3f07d824de3316b068f878d336b1f4f82df8539a544d3f7b2050cdd2bff"
+  },
+  {
+   "path": "tools/Harness/vibe_ctx.py",
+   "exists": true,
+   "bytes": 41306,
+   "sha256": "b1f176ab6b25ad52f2d9703cfb529ad5f57c36d2b9b84faf6c951ec3ca9e209c"
+  },
+  {
+   "path": "tools/VibeManager/vibe-ctx.js",
+   "exists": true,
+   "bytes": 27481,
+   "sha256": "727ae7a75444186f367445c842eee6d099a93c6b0f3b1a4333ebfc0ab164f4b0"
+  },
+  {
+   "path": "tools/VibeManager/steps.json",
+   "exists": true,
+   "bytes": 126442,
+   "sha256": "1330e9c37d4a2c3eaf03a63c5d36353a4060422f559ee12fa15e4e1dd02bce9d"
+  },
+  {
+   "path": "tools/VibeManager/quick.json",
+   "exists": true,
+   "bytes": 209376,
+   "sha256": "7bc28daaa5f07c882c300a7e26b6c51d92313b1cb3b7797539c8046729591536"
+  },
+  {
+   "path": "tools/VibeManager/extension.js",
+   "exists": true,
+   "bytes": 130856,
+   "sha256": "b2b155ca0977345c2fb75babe055543be438ebf793f6bc934cef8e8a25ec4360"
+  },
+  {
+   "path": "tools/VibeManager/workbench.js",
+   "exists": true,
+   "bytes": 688734,
+   "sha256": "b78454da45cb8363c57a127bc3a92516301069c402c3b8b70a3231690c4c19a1"
+  },
+  {
+   "path": "tools/VibeManager/job-runner.js",
+   "exists": true,
+   "bytes": 81490,
+   "sha256": "6aac43ae6951b4f5eb10555fd3905a3cbac4c8a978c0a312ede5547bb37d9446"
+  },
+  {
+   "path": "tools/VibeManager/chain-runner.js",
+   "exists": true,
+   "bytes": 11155,
+   "sha256": "837a2575542a88af80c68c90d4c5519973cc97114a819c41355cc7d5053a1084"
+  },
+  {
+   "path": "tools/VibeManager/vibe-merge.js",
+   "exists": true,
+   "bytes": 19965,
+   "sha256": "6b76e51bda2cc9af7fe0ddf411f63fb622c48aada8791e4e5bbb51bb702c1194"
+  },
+  {
+   "path": "tools/Harness/verify/ledger.py",
+   "exists": true,
+   "bytes": 111654,
+   "sha256": "0d578620f1e488cb82ffa5e821afa1d5216826e424da4f17919262af8f69eba0"
+  },
+  {
+   "path": "tools/Harness/verify/judge.py",
+   "exists": true,
+   "bytes": 383040,
+   "sha256": "bf557bd1093cff155ff8b207824f571b08797c2fda27192647ecad18a172f2b9"
+  },
+  {
+   "path": "tools/Harness/verify/engine_selfcheck.py",
+   "exists": true,
+   "bytes": 20331,
+   "sha256": "9fa9184cf862f3e8fca67f9131655c2f9aeb174357271d21c1c2063a07d7c12b"
+  },
+  {
+   "path": "tools/Harness/rules/vmo_work_areas.csv",
+   "exists": true,
+   "bytes": 8713,
+   "sha256": "26b8483b4668f958579c2cbf45ca1d9152705cd19042d0b833a04928b8f4acc0"
+  },
+  {
+   "path": "tools/E2E/gen-e2e.js",
+   "exists": true,
+   "bytes": 72600,
+   "sha256": "0145ee1d35d4527d3ab03f9b65fe19afa2919ef866acfbb20cc23614318c274a"
+  },
+  {
+   "path": "tools/Harness/gen.js",
+   "exists": true,
+   "bytes": 31718,
+   "sha256": "5bd7b599b61d743a53fcebd1dc9a709eb39e73a3281f63379365b76419fadfc0"
+  },
+  {
+   "path": "tools/Harness/check.js",
+   "exists": true,
+   "bytes": 87337,
+   "sha256": "c8d83d234f39f9245d013be5896e846efd564bed1247f772a8db68d0b701b9c6"
+  },
+  {
+   "path": "vibe/project.json",
+   "exists": true,
+   "bytes": 1791,
+   "sha256": "8fa6620369d72098de6a04314068ddfe802d77bfa22a314ccc1f0ed61e707273"
+  },
+  {
+   "path": ".git/config",
+   "exists": true,
+   "bytes": 504,
+   "sha256": "2a77115bde914dca65814cd6a0881a48fd47dd393fd019bf052859b8861904a0"
+  },
+  {
+   "path": "Doc/vm_multi_project/p3/spec_draft_index.csv",
+   "exists": true,
+   "bytes": 35904,
+   "sha256": "a6fb3f13dc1bc3f0542a882498c6853f7c0e6dd893cfa001c545ecce2b8bd56c"
+  },
+  {
+   "path": "tools/packs/specpack_v1.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p11/specpack_factpack_map.csv",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/selftest_all.js",
+   "exists": true,
+   "bytes": 9409,
+   "sha256": "1b3e1a37530802a90f59b017ea759a056c2320f05ddc169ea7cd06fabfcf86c8"
+  },
+  {
+   "path": "tools/packs/spec/doc-spec/pack.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/spec/doc-spec/selftest.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/VibeManager/test/t_spec_ctx.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_hotreload.js",
+   "exists": true,
+   "bytes": 14791,
+   "sha256": "6cfa207ef554fa2afb00dbcc127ff15ab805857cdf34a6c82a27f5022383daeb"
+  },
+  {
+   "path": "tools/VibeManager/test/t_project_roundtrip.js",
+   "exists": true,
+   "bytes": 18129,
+   "sha256": "b55c7b3bfed08d9fb5ea130e6fcc025fe9f68a781ac6c7c598e8f340ebbe9929"
+  },
+  {
+   "path": "tools/VibeManager/test/t_skills.js",
+   "exists": true,
+   "bytes": 8123,
+   "sha256": "6e29ddeb3e0aed9b7f6bb881019bb8730c4477d69df6ed1a8702b20629481658"
+  },
+  {
+   "path": "tools/VibeManager/test/t_vibe_ctx.js",
+   "exists": true,
+   "bytes": 31460,
+   "sha256": "f767715f30f6d1968e2118faa74faa04cfda61190981ac1f93704cd0308b2af1"
+  },
+  {
+   "path": "tools/VibeManager/test/t_vm_projects.js",
+   "exists": true,
+   "bytes": 12997,
+   "sha256": "8792dee610175f0fb575bdaa718699f06a1954d0f4a2cf7b0ee5488aa4ef744a"
+  },
+  {
+   "path": "Doc/vm_multi_project/p11/sample_src",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/spec/doc-spec/gen/spec_xlsx.py",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/spec/doc-spec/gen/spec_md.py",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/spec/doc-spec/gen/spec_build.py",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/spec/doc-spec/gen/spec_crosscheck.py",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p11/spec_crosscheck.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/VibeManager/vm-tobe-propose.js",
+   "exists": true,
+   "bytes": 32217,
+   "sha256": "1cb5a4c1ba74f875d86eb5f4a7a88650bcf3d847a55e77b4a158f4a76974251e"
+  },
+  {
+   "path": "tools/VibeManager/test/t_tobe_propose_spec.js",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/VibeManager/test/t_tobe_propose.js",
+   "exists": true,
+   "bytes": 11504,
+   "sha256": "5832ca4ff0d636138332b9cd0d44a979ca609ec457316b997b9da9df53e8ad1f"
+  },
+  {
+   "path": "tools/VibeManager/vm-wizard-panel.js",
+   "exists": true,
+   "bytes": 55759,
+   "sha256": "c0e9a4381aef877b1af39eaa9da3fac0cf1eeb2b371f25c46248842efe5dcd29"
+  },
+  {
+   "path": "tools/VibeManager/test/t_wizard_panel.js",
+   "exists": true,
+   "bytes": 30046,
+   "sha256": "4a28f85093adb6fd8e45cbeda4f193bc295acd2c0139bced2fb6823d7f56e1c6"
+  },
+  {
+   "path": "tools/VibeManager/vm-project-create.js",
+   "exists": true,
+   "bytes": 22789,
+   "sha256": "3c1cb400c26bddb6f783c20e90f42fb6ca203d3b274208568d5cb8dc282aba2f"
+  },
+  {
+   "path": "tools/VibeManager/test/t_project_create.js",
+   "exists": true,
+   "bytes": 15059,
+   "sha256": "68c56eb29a5cdacdb616b34e5806ae0377795cd61c3b2cf10ed29fedb1d4a038"
+  },
+  {
+   "path": "Doc/vm_multi_project/p11/tobe_confirm.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/packs/spec/doc-spec/gen/spec_project.py",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/Harness/verify/mapping_trace.py",
+   "exists": true,
+   "bytes": 239033,
+   "sha256": "b6674072af41c95f503a41b22968735390724ac0f68c41c7893e34069189e157"
+  },
+  {
+   "path": "tools/Harness/verify/coverage.py",
+   "exists": true,
+   "bytes": 11522,
+   "sha256": "87561919f4b3299dd52d61bc8746ba5cc985e2db9d21dd74efac3bc9b2b2e88e"
+  },
+  {
+   "path": "tools/Harness/verify/gen_expect.py",
+   "exists": true,
+   "bytes": 82563,
+   "sha256": "d82ceb21beba279eb3f537ca1eabf860c75887d8183ce71e1bef856833eaa330"
+  },
+  {
+   "path": "tools/Harness/verify/make_verify_docs.py",
+   "exists": true,
+   "bytes": 105787,
+   "sha256": "b728d962ee0d7e47ecfda2319930490758641ad59a27ed61ee947180ba180e0c"
+  },
+  {
+   "path": "tools/Harness/verify/checklist_run.py",
+   "exists": true,
+   "bytes": 44282,
+   "sha256": "c8aa71ef99f2d33e7cfbfd4f2329aab4bc9d4c615e10e6242630aafb68a63519"
+  },
+  {
+   "path": "tools/Harness/verify/doc_proof.py",
+   "exists": true,
+   "bytes": 13884,
+   "sha256": "718954f6b75b049e15e48baae880162cc4056ca63cb2f976bffe0b087ad96dda"
+  },
+  {
+   "path": "tools/Harness/verify/unverified_resolve.py",
+   "exists": true,
+   "bytes": 66103,
+   "sha256": "5f6b20157c63575610456ec231fa6ee427b09f2d16b52d886b6ce15e61f768bb"
+  },
+  {
+   "path": "tools/Harness/verify/asis_delete.py",
+   "exists": true,
+   "bytes": 4155,
+   "sha256": "1a5c26827d51d705e1dea115b0aed63f0557052b0cd03f5969455bd3fbbae02d"
+  },
+  {
+   "path": "tools/Harness/verify/asis_fp.py",
+   "exists": true,
+   "bytes": 7135,
+   "sha256": "efd6b125493da8d875ccc6b96ed2400188f4c292e4822a5ac0b951eaef78efbd"
+  },
+  {
+   "path": "tools/Harness/verify/asis_live_auto.py",
+   "exists": true,
+   "bytes": 17994,
+   "sha256": "a7f4f26d0eafeeba43bd7999af3193932747f00e2ee6ece9febe84cb3050e2b2"
+  },
+  {
+   "path": "tools/Harness/verify/asis_live_doc.py",
+   "exists": true,
+   "bytes": 9739,
+   "sha256": "93ad5ab58864014796e9ea502ba96b3ea11a0258d2b313ecf0c235680dcffb98"
+  },
+  {
+   "path": "tools/Harness/verify/asis_live_rows.py",
+   "exists": true,
+   "bytes": 16355,
+   "sha256": "7f37445a33f554d05084ad91a9c1b72cc800b004303037401c24c5230caeb70c"
+  },
+  {
+   "path": "tools/Harness/verify/asis_sp_src.py",
+   "exists": true,
+   "bytes": 6501,
+   "sha256": "2079eb3b0353d48012e25518888f2a2b7359e4fca6ba4d5d19821985885d1a55"
+  },
+  {
+   "path": "tools/Harness/verify/asislive_scan.py",
+   "exists": true,
+   "bytes": 23077,
+   "sha256": "8c4b32e2d302cf28687d5f1184289403845d8cb4f522c5944b7f05cc819a508f"
+  },
+  {
+   "path": "tools/Harness/verify/g2_asis.py",
+   "exists": true,
+   "bytes": 5170,
+   "sha256": "aad0491e2a70a9a0133e668a44dc866b8a899a949c85d07cb1d8734c68d27e57"
+  },
+  {
+   "path": "tools/Harness/verify/gen_param_map_manual.py",
+   "exists": true,
+   "bytes": 5065,
+   "sha256": "da951d23bb5756bb49dde24db3bfb11abba310eb53efee1fe6dbfc02dc9c860f"
+  },
+  {
+   "path": "tools/Harness/verify/pkg_asis_map.py",
+   "exists": true,
+   "bytes": 11204,
+   "sha256": "fbc512e8469a455cfc70f08a097cf972de359dad760f67880f596c3ed203d3c7"
+  },
+  {
+   "path": "tools/Harness/verify/port_review.py",
+   "exists": true,
+   "bytes": 14395,
+   "sha256": "87ce85c9fd783432df9f58561956ae54a93111d92a59eca609f700c215aab226"
+  },
+  {
+   "path": "tools/Harness/verify/save_audit.py",
+   "exists": true,
+   "bytes": 18769,
+   "sha256": "6734607805b1863f16f1370b98861c30029ca3b2d6fbd64245dd6d4980ca9871"
+  },
+  {
+   "path": "tools/Harness/verify/save_diff.py",
+   "exists": true,
+   "bytes": 39359,
+   "sha256": "21f9fec50b00d16def0748929872b2ac00aa12e7a3d0f0c17e19bc57cff3c2b9"
+  },
+  {
+   "path": "tools/Harness/verify/save_diff_targets.py",
+   "exists": true,
+   "bytes": 16833,
+   "sha256": "7fd4a59efe03e4378f30c5efadf67cd4943789d3010374f60a153197ebd403ac"
+  },
+  {
+   "path": "tools/Harness/verify/scenario_env.py",
+   "exists": true,
+   "bytes": 8420,
+   "sha256": "0ef189f148566817c71300dd78579be90367bff407b658b5324b452e089a0cf3"
+  },
+  {
+   "path": "tools/Harness/verify/sp_dml_check.py",
+   "exists": true,
+   "bytes": 8434,
+   "sha256": "a0d4689aef9cafc8c84515b15085d6558c35088355348595291e7f948b96cdad"
+  },
+  {
+   "path": "tools/Harness/verify/combo_branch_filter.py",
+   "exists": true,
+   "bytes": 6006,
+   "sha256": "3ea8ac00673d5c1f28a1c7b5f5a6fb67a6fa7e096074f3ae49c0546fee671019"
+  },
+  {
+   "path": "tools/Harness/verify/expect_rows.py",
+   "exists": true,
+   "bytes": 9276,
+   "sha256": "bd19f6002f3783b0750abf15f0e8c766bde030ba4724fe8f53dc0a2ead31bb08"
+  },
+  {
+   "path": "tools/Harness/verify/facts_append_tables.py",
+   "exists": true,
+   "bytes": 5962,
+   "sha256": "61d72dbf5b4bac86a6febd77dfb2e95aa47e63219bac517603ae3518ccb9ff2f"
+  },
+  {
+   "path": "tools/Harness/verify/facts_cellclear.py",
+   "exists": true,
+   "bytes": 5620,
+   "sha256": "4b5375e5410112cefe4b166b68328ed02ff21d84ed3a6aa341a07b147527deef"
+  },
+  {
+   "path": "tools/Harness/verify/facts_combovalues.py",
+   "exists": true,
+   "bytes": 5837,
+   "sha256": "a356c015271c4386df22ce7de4f51bd8b9943e5d7caebd8ad22ba8221ff406d3"
+  },
+  {
+   "path": "tools/Harness/verify/facts_popup_accounts.py",
+   "exists": true,
+   "bytes": 2266,
+   "sha256": "8d69e58fcf4ec5033dd225ad47032eea274ba10ed89fc8899e9118c4dbbfc1c0"
+  },
+  {
+   "path": "tools/Harness/verify/facts_prereq.py",
+   "exists": true,
+   "bytes": 7510,
+   "sha256": "01326cbe56931a9a032d1330414459f9d660b6418d9b7d2e036ba1c63aedd511"
+  },
+  {
+   "path": "tools/Harness/verify/grid_absent_guard.py",
+   "exists": true,
+   "bytes": 13464,
+   "sha256": "adc0987dc004adf11611384d6e754706c94385d0e59f6a57db4739ca986869de"
+  },
+  {
+   "path": "tools/Harness/verify/llm_desc.py",
+   "exists": true,
+   "bytes": 13974,
+   "sha256": "e3dfdae248ce934c8f8dca9a4898de8d24ab6d75be677c0e65f6c64c2188e568"
+  },
+  {
+   "path": "tools/Harness/verify/make_ui_test_sheet.py",
+   "exists": true,
+   "bytes": 15483,
+   "sha256": "971dff43ecc56b4a9feb9b3f0cb9a07e2057ee2a63d2ca4757b8658fb1b79935"
+  },
+  {
+   "path": "tools/Harness/verify/pattern_coverage.py",
+   "exists": true,
+   "bytes": 6528,
+   "sha256": "32fbf5c863cd658cc446c1bedff39ec4cd994f583df14fdb1aaa88c6ea188733"
+  },
+  {
+   "path": "tools/Harness/verify/row_probe.py",
+   "exists": true,
+   "bytes": 5704,
+   "sha256": "fd2dc17addb3b93045f40b236590774dd2d153a1a5527520cff6beb76b5220f8"
+  },
+  {
+   "path": "tools/Harness/verify/set_llm_review.py",
+   "exists": true,
+   "bytes": 5479,
+   "sha256": "2c418f246d7e5c2118248efa120c0335ab3579a1f9ba5fd881fed3d382f56dee"
+  },
+  {
+   "path": "tools/Harness/verify/sources_extract.py",
+   "exists": true,
+   "bytes": 28642,
+   "sha256": "14762b0a2f7fc7e7ad6f4dd588c3dd6db0d63639cab57f690e847ae3b8faa1db"
+  },
+  {
+   "path": "tools/Harness/verify/trace_all.py",
+   "exists": true,
+   "bytes": 8996,
+   "sha256": "32b8fc1bb1168cfc56e97ce6eb25317384b630b273498945f981a374564c3781"
+  },
+  {
+   "path": "tools/Harness/verify/backlog_types.py",
+   "exists": true,
+   "bytes": 11961,
+   "sha256": "358b951c327d0a8dbf13de3fd85acf2f3cc19a83d5fb1055fe70867ac3ca5c64"
+  },
+  {
+   "path": "tools/Harness/verify/chkspeed_scan.py",
+   "exists": true,
+   "bytes": 52828,
+   "sha256": "75f57ab434f39165d46846902f170f474377c7ca638260c5f95dfc995afa480a"
+  },
+  {
+   "path": "tools/Harness/verify/dedup_general.py",
+   "exists": true,
+   "bytes": 14862,
+   "sha256": "1231f0ca4812f2527ed6b9ad0fca610a9bfa1cbe340a1150c12a576b4d4323fc"
+  },
+  {
+   "path": "tools/Harness/verify/dedup_same_measure.py",
+   "exists": true,
+   "bytes": 7105,
+   "sha256": "6a2fc193d5f3abc197b14b89eb2b861789d8cad035b8b9576581fc90557dfe0c"
+  },
+  {
+   "path": "tools/Harness/verify/dedup_screen.py",
+   "exists": true,
+   "bytes": 18550,
+   "sha256": "34d11a49bab66bb56ea2098c0cf4b4ee4bbad4102b68e962aa5d99e87b76bd17"
+  },
+  {
+   "path": "tools/Harness/verify/evidence_check.py",
+   "exists": true,
+   "bytes": 6061,
+   "sha256": "0262549d611eeafec459d048296ee59b7aabf152e19be9db2d4c9a41ca13521c"
+  },
+  {
+   "path": "tools/Harness/verify/improve_discover.py",
+   "exists": true,
+   "bytes": 46969,
+   "sha256": "65a649d26656dc505524f704a8533545e3078dddb58a17a80d6b05949e45fc6a"
+  },
+  {
+   "path": "tools/Harness/verify/judge_popup_selftest.py",
+   "exists": true,
+   "bytes": 5164,
+   "sha256": "7fd0ff2b65e8229217db8d43e103cbb7b660ad0a5bfd4376f2f58c608e9869d5"
+  },
+  {
+   "path": "tools/Harness/verify/proof_backlog.py",
+   "exists": true,
+   "bytes": 19118,
+   "sha256": "99514f7b0cbe1b7ac5bf3073da5c24c6f4fa2844e22a986e8707a663b28b054f"
+  },
+  {
+   "path": "tools/Harness/verify/run_docs_batch.py",
+   "exists": true,
+   "bytes": 4159,
+   "sha256": "67431a8e30ff94bb16be0e6c9693caa0e282712af4c6dbe4d8b75947fef62b55"
+  },
+  {
+   "path": "tools/Harness/verify/safe_io.py",
+   "exists": true,
+   "bytes": 5225,
+   "sha256": "4f13a0c6e9ac2c1406bbb416a1c921750fb0cfc5077ac2ade64a433a9b9082a7"
+  },
+  {
+   "path": "tools/Harness/verify/toolhealth_scan.py",
+   "exists": true,
+   "bytes": 36987,
+   "sha256": "1341a3ae764a0afc54aa014c34515d1e5122c5f5037fd4ec77c2cc478bf9e38e"
+  },
+  {
+   "path": "tools/E2E/lib/asisdelete.selftest.js",
+   "exists": true,
+   "bytes": 5138,
+   "sha256": "45d6f4e52214c2caac7721613ccf5394cd5f62de5b2a99f777cce17a0d93bf02"
+  },
+  {
+   "path": "tools/E2E/lib/authprobe.ts",
+   "exists": true,
+   "bytes": 21745,
+   "sha256": "8c496a98b43d689f43b790f1988090dc41ea33669efa7fb03d4f4e1f9a25b8cb"
+  },
+  {
+   "path": "tools/E2E/lib/authprobe.ts.bak_20261116_divopen",
+   "exists": true,
+   "bytes": 16477,
+   "sha256": "a5372cfa78081458b2aef181912586cd0b31751a934ccc4a03fd406a7d57415f"
+  },
+  {
+   "path": "tools/E2E/lib/authprobe.ts.bak_20261118_acct2",
+   "exists": true,
+   "bytes": 18726,
+   "sha256": "8c295f6d887037d7268e5492c43b06664f68577ce9361fac8748be66250c97c7"
+  },
+  {
+   "path": "tools/E2E/lib/authprobe.ts.bak_20261118_scracct",
+   "exists": true,
+   "bytes": 18569,
+   "sha256": "f8c436c395ab1c9a1969af065b8afa5b5ae6671120de1589e9e49e14db139f74"
+  },
+  {
+   "path": "tools/E2E/lib/authprobe.ts.bak_20261120_scp28u2",
+   "exists": true,
+   "bytes": 19089,
+   "sha256": "d07afccb4d3a4995766ea049a1bd744db490e4ffba7674f45458b0413e607068"
+  },
+  {
+   "path": "tools/E2E/lib/btnmodal.selftest.js",
+   "exists": true,
+   "bytes": 3125,
+   "sha256": "46ea9f50c5ea37fa2a7ecb6bba6323dbc9154518839f1f3278d105fb2929c3c1"
+  },
+  {
+   "path": "tools/E2E/lib/btnmodal.ts",
+   "exists": true,
+   "bytes": 9956,
+   "sha256": "47806dcc14efe5a5d8399b590e105e77b4620265242f4f0794e1e55c9d20c3b9"
+  },
+  {
+   "path": "tools/E2E/lib/btnpopup.selftest.js",
+   "exists": true,
+   "bytes": 7757,
+   "sha256": "bed1453b526bc59ad47829984514e635869e2b9cfbf53a9967c8df8bb3daae26"
+  },
+  {
+   "path": "tools/E2E/lib/btnpopup.selftest.js.bak_20261201_scp28u9",
+   "exists": true,
+   "bytes": 6439,
+   "sha256": "8cf279955d4ba865c6aad372701c6eadb314e84b872f0b72a6c60e7a01caf5ad"
+  },
+  {
+   "path": "tools/E2E/lib/btnpopup.ts",
+   "exists": true,
+   "bytes": 14116,
+   "sha256": "b5b3eca08740ba1a04ace71024c180e639b9b8feda0f2f06faaf7d523e8a1f0c"
+  },
+  {
+   "path": "tools/E2E/lib/btnpopup.ts.bak_20261201_scp28u9",
+   "exists": true,
+   "bytes": 13005,
+   "sha256": "4f3359b88a7d747d622cf532629da2620e76d61946cacf6c014f63d647586bf7"
+  },
+  {
+   "path": "tools/E2E/lib/cascade.ts",
+   "exists": true,
+   "bytes": 3879,
+   "sha256": "0d9a2a134aea7290f6ee8bcd9cfda5af0b7d6fe2279322a4d77408ee09ff9117"
+  },
+  {
+   "path": "tools/E2E/lib/cellclear.selftest.js",
+   "exists": true,
+   "bytes": 2935,
+   "sha256": "b05d5b61bf4ef8b3988f9c632a0b877cc9b4c466512dee5be74c698be62cc6c3"
+  },
+  {
+   "path": "tools/E2E/lib/cellclear.ts",
+   "exists": true,
+   "bytes": 3153,
+   "sha256": "1f830ca747ff06d6520145279ae14db538106165641d0829c8cd32c514667c94"
+  },
+  {
+   "path": "tools/E2E/lib/celledit.selftest.js",
+   "exists": true,
+   "bytes": 2504,
+   "sha256": "149a3c9bfb0a87c496963e23e8a8840d5fc132605033d8253406368e00dcddd2"
+  },
+  {
+   "path": "tools/E2E/lib/celledit.ts",
+   "exists": true,
+   "bytes": 3704,
+   "sha256": "e50a28be52cd4bc930a164dda6c28a5c58dd4c38571d5920e572dd2274007f7d"
+  },
+  {
+   "path": "tools/E2E/lib/celledit.ts.bak_20261118_a2",
+   "exists": true,
+   "bytes": 2813,
+   "sha256": "d01957b4449a435c34dc7834a4aebba7d3f9abc4c775a4d7ecfae4e6ae5d8016"
+  },
+  {
+   "path": "tools/E2E/lib/cellfill.selftest.js",
+   "exists": true,
+   "bytes": 2020,
+   "sha256": "1d869bc49cca4cdc1b8aad2328f4fa3839ed4e08ef4e234c667b574393d39803"
+  },
+  {
+   "path": "tools/E2E/lib/cellfill.ts",
+   "exists": true,
+   "bytes": 1976,
+   "sha256": "1fb9ecab34c67652bdeba0f02984839f27e32a72df0604d531213746438815ad"
+  },
+  {
+   "path": "tools/E2E/lib/colsetting.selftest.js",
+   "exists": true,
+   "bytes": 3265,
+   "sha256": "75f0fb7c5b79cd56b9cbebfc409d73b85f0cfdd2ef0e8bbe0225795e5217e90d"
+  },
+  {
+   "path": "tools/E2E/lib/colsetting.ts",
+   "exists": true,
+   "bytes": 5620,
+   "sha256": "f15b3cc5ce59de0f38e7232b993f616892d9627f14d4df73b2ad66c5821deca6"
+  },
+  {
+   "path": "tools/E2E/lib/condcol.selftest.js",
+   "exists": true,
+   "bytes": 2382,
+   "sha256": "1b926f2090fe38683a8ea3d4974901c0107096c0876f3c77bc1f7fc9f3abf40e"
+  },
+  {
+   "path": "tools/E2E/lib/condcol.ts",
+   "exists": true,
+   "bytes": 5603,
+   "sha256": "4bf039a57b2aead1722a1bc6e77f28ff9b5eae32f53572c32e98f825671662dd"
+  },
+  {
+   "path": "tools/E2E/lib/condcol.ts.bak_20261120_scp28u5",
+   "exists": true,
+   "bytes": 2590,
+   "sha256": "c7ba3944b3a16f8d734ba974155f1062c6fcf5a857b12258d97966f8c9858ff1"
+  },
+  {
+   "path": "tools/E2E/lib/condcol.ts.bak_20261120_scp28u6",
+   "exists": true,
+   "bytes": 3626,
+   "sha256": "dadb3fde2b72c3c43f0c32014b7b25abe9ed376373426321c13f69c0433756b2"
+  },
+  {
+   "path": "tools/E2E/lib/condcol.ts.bak_20261125_scp05u4",
+   "exists": true,
+   "bytes": 5032,
+   "sha256": "984660905acaf2f132f908787965abaf6256b25cfef0d6358c2abb16c699e9f3"
+  },
+  {
+   "path": "tools/E2E/lib/condeval.selftest.js",
+   "exists": true,
+   "bytes": 12909,
+   "sha256": "97357caf9317c20e0cc4fe857a75459fa4cc46611e4a5110546ab5cba3c5d5ed"
+  },
+  {
+   "path": "tools/E2E/lib/condeval.selftest.js.bak_20261129_self1702",
+   "exists": true,
+   "bytes": 4054,
+   "sha256": "033cf4b49c8dfab0d044f8f7b3c65f2a5d306a8093d05eb95b26f5a31ed00c19"
+  },
+  {
+   "path": "tools/E2E/lib/condeval.selftest.js.bak_20261129_self2328",
+   "exists": true,
+   "bytes": 6252,
+   "sha256": "2bfb8cbf94d40ea189f60d74c195511431e02c492e4d66e86061df52ea014d2f"
+  },
+  {
+   "path": "tools/E2E/lib/condeval.selftest.js.bak_20261201_self1049",
+   "exists": true,
+   "bytes": 7670,
+   "sha256": "2c9dade259c9986855173e28f5bb68056de8e10a9fef687bccdc1d02973da2e1"
+  },
+  {
+   "path": "tools/E2E/lib/condeval.selftest.js.bak_20261203_self1504",
+   "exists": true,
+   "bytes": 9992,
+   "sha256": "9ef32d03d900a48678592d2e11c05b4e4008975601ed485ef3b30e475e45c6e4"
+  },
+  {
+   "path": "tools/E2E/lib/condeval.selftest.js.bak_20261203_self1956",
+   "exists": true,
+   "bytes": 10018,
+   "sha256": "a70c05bd587b11379495f51852c6fbeb4d7602009f5b885c91d09df687958c6f"
+  },
+  {
+   "path": "tools/E2E/lib/condeval.ts",
+   "exists": true,
+   "bytes": 20908,
+   "sha256": "ece403e73b05b080aa25afabfc0580918a054d4ec2c61834c3c4741aaef3ac33"
+  },
+  {
+   "path": "tools/E2E/lib/condeval.ts.bak_20261118_exists",
+   "exists": true,
+   "bytes": 10123,
+   "sha256": "bbcfbcc81abd0b99b8b7eeaef09b79545b9daae92a680246841df2d34dea9f69"
+  },
+  {
+   "path": "tools/E2E/lib/condeval.ts.bak_20261129_self1702",
+   "exists": true,
+   "bytes": 14899,
+   "sha256": "927de6a2389dc2e39290a087ae562073895e424ad51b46c16590cbbdbd3f4af0"
+  },
+  {
+   "path": "tools/E2E/lib/condeval.ts.bak_20261129_self2328",
+   "exists": true,
+   "bytes": 16012,
+   "sha256": "b9acf96b4ec536c663cf3dde4093e692a644bea537f6965cb40a64e90ca1dedc"
+  },
+  {
+   "path": "tools/E2E/lib/condeval.ts.bak_20261201_self1049",
+   "exists": true,
+   "bytes": 17139,
+   "sha256": "51f9300349fd03f577612e1d973a7ab41825209f14ed598c532080c4d707d4e6"
+  },
+  {
+   "path": "tools/E2E/lib/condeval.ts.bak_20261203_self1504",
+   "exists": true,
+   "bytes": 18002,
+   "sha256": "f67f65c5f94b841854d340ff9c4d024ff32c1763e4fb0bdbeded2400419ddfab"
+  },
+  {
+   "path": "tools/E2E/lib/condeval.ts.bak_20261203_self1956",
+   "exists": true,
+   "bytes": 18212,
+   "sha256": "887a4fe1a1a2b8367cc8664bb5ac3eb16a99c23a3725e47abeabede2bd6c150a"
+  },
+  {
+   "path": "tools/E2E/lib/condmemo.selftest.js",
+   "exists": true,
+   "bytes": 6223,
+   "sha256": "0e973e4d930d3010ed437368eedbf6e39d9122567ae9e72a652d4d1c5125aa24"
+  },
+  {
+   "path": "tools/E2E/lib/condmemo.selftest.js.bak_20261202_self0723",
+   "exists": true,
+   "bytes": 4638,
+   "sha256": "bca85f3a9b2f392d1fb758ae4a23f6583b07fdd5f373ec26c221860862287d01"
+  },
+  {
+   "path": "tools/E2E/lib/condmemo.ts",
+   "exists": true,
+   "bytes": 5549,
+   "sha256": "5c2047795f8b671b2691e3d5b058079b48f96fa48cbd41ecda2b631f5faedbf4"
+  },
+  {
+   "path": "tools/E2E/lib/condmemo.ts.bak_20261202_self0723",
+   "exists": true,
+   "bytes": 5334,
+   "sha256": "8f58adef21f4982e9d6f4036a26a0f29b6a6c885be739d410f05c577da5be484"
+  },
+  {
+   "path": "tools/E2E/lib/condplan.selftest.js",
+   "exists": true,
+   "bytes": 16548,
+   "sha256": "1eadcaccf0cb26af2d5253441f83253d169f87a86e252bec69c5b3715d043a45"
+  },
+  {
+   "path": "tools/E2E/lib/condplan.ts",
+   "exists": true,
+   "bytes": 15999,
+   "sha256": "5d2b5189aadd2fac6b134b67f8f58baa573575e765d1a17acee419cc8636be43"
+  },
+  {
+   "path": "tools/E2E/lib/crud.ts",
+   "exists": true,
+   "bytes": 66756,
+   "sha256": "70694a4e9d611f2afe887761afa7fdecbf0bee6ff2e74b2a57d87ebb7bc6142d"
+  },
+  {
+   "path": "tools/E2E/lib/crud.ts.bak_20261106",
+   "exists": true,
+   "bytes": 16505,
+   "sha256": "3180cd438280ecdd84e2b63c104453d13324f678349c7524d0e91b4b971711e9"
+  },
+  {
+   "path": "tools/E2E/lib/crud.ts.bak_20261107_w8b",
+   "exists": true,
+   "bytes": 20767,
+   "sha256": "4cd0127c050f7dc3d9aadf1d811e07611a9bc445a80926a9f1769eb9f6bb962a"
+  },
+  {
+   "path": "tools/E2E/lib/crud.ts.bak_20261109_t175",
+   "exists": true,
+   "bytes": 27974,
+   "sha256": "126c8fd85fe4b7cb645a880dfa40429b866d8c59ec8a30933952e61e2ce28901"
+  },
+  {
+   "path": "tools/E2E/lib/crud.ts.bak_20261110_t179",
+   "exists": true,
+   "bytes": 29061,
+   "sha256": "ce77ef348752ea77748a07f68643636110e7275a9a7ec9aadd41f38b455b2aad"
+  },
+  {
+   "path": "tools/E2E/lib/crud.ts.bak_20261118_editonly",
+   "exists": true,
+   "bytes": 30721,
+   "sha256": "25ea15f01bd8a9795cf9c9f115f9808ed8e3b5a10e6844e3b3864e6ad85b8359"
+  },
+  {
+   "path": "tools/E2E/lib/crud.ts.bak_20261118_virtins",
+   "exists": true,
+   "bytes": 30721,
+   "sha256": "25ea15f01bd8a9795cf9c9f115f9808ed8e3b5a10e6844e3b3864e6ad85b8359"
+  },
+  {
+   "path": "tools/E2E/lib/crud.ts.bak_20261119_ssp14u",
+   "exists": true,
+   "bytes": 33529,
+   "sha256": "bc7c6c66b443e03ee933575f1fb4325b600738c757b013dc73275583162ecfaa"
+  },
+  {
+   "path": "tools/E2E/lib/crud.ts.bak_20261120_scp28u2",
+   "exists": true,
+   "bytes": 38113,
+   "sha256": "1c9045b41e827287add069d522bd6d5bd88adae836d44677eee3bc516fb09d4c"
+  },
+  {
+   "path": "tools/E2E/lib/crud.ts.bak_20261120_ssp14u",
+   "exists": true,
+   "bytes": 36421,
+   "sha256": "aa48904989a9a28b2d43da81ff7022585eb0ef17f8dea248bb547ebd3708f131"
+  },
+  {
+   "path": "tools/E2E/lib/crud.ts.bak_20261120_ssp14u_r4",
+   "exists": true,
+   "bytes": 41585,
+   "sha256": "fc096bb68061f3cefb2628ad419ff2b98ea03b6327fbf774307f4171c88d363b"
+  },
+  {
+   "path": "tools/E2E/lib/crud.ts.bak_20261125_scp05u3",
+   "exists": true,
+   "bytes": 42027,
+   "sha256": "d234855ebb053b3daa9e063374afcfb448ecd84d8d24d5a9023ab39c05f18a7c"
+  },
+  {
+   "path": "tools/E2E/lib/crud.ts.bak_20261125_scp05u4",
+   "exists": true,
+   "bytes": 45323,
+   "sha256": "c5d9d8aa2a4ead04ad7b07c0055b32190afe506e45641236a2e06fa3e7444407"
+  },
+  {
+   "path": "tools/E2E/lib/crud.ts.bak_20261125_scp05u5",
+   "exists": true,
+   "bytes": 49476,
+   "sha256": "eac1f3aa63b359a0396c845f2d742d9569e4ac64881bc48975e6e0dc6c2ba2e1"
+  },
+  {
+   "path": "tools/E2E/lib/crud.ts.bak_20261125_scp05u6",
+   "exists": true,
+   "bytes": 52495,
+   "sha256": "5c0efc63620307a9d1dd2640a9c6228bd6249475801294e2db08e328b6f0fa3c"
+  },
+  {
+   "path": "tools/E2E/lib/crud.ts.bak_20261126_sc",
+   "exists": true,
+   "bytes": 58739,
+   "sha256": "5e6172cf3663cdb8905f54c695921d72de2cc5cd73ca1b2e0f7083dbbfb5b04e"
+  },
+  {
+   "path": "tools/E2E/lib/crud.ts.bak_20261129_self1629",
+   "exists": true,
+   "bytes": 59278,
+   "sha256": "6db5d7ba45e9b4c4b814c5036b060382f232b98c310335f9a5ecca7f9b4d8524"
+  },
+  {
+   "path": "tools/E2E/lib/crud.ts.bak_20261201_scp28u9",
+   "exists": true,
+   "bytes": 64665,
+   "sha256": "bfe0be3eb4c09c1a7a25599254cdaef8eeb575c34ed1171a37162f3190ab3b5d"
+  },
+  {
+   "path": "tools/E2E/lib/disp2.selftest.js",
+   "exists": true,
+   "bytes": 6102,
+   "sha256": "779a6d0ca0c64c79886f15a0b5155958a427c62eb8f5cfbfdc32fb6f8661686b"
+  },
+  {
+   "path": "tools/E2E/lib/disp2.selftest.js.bak_20261119_t338",
+   "exists": true,
+   "bytes": 5091,
+   "sha256": "1fd29bdec02650731e49c86419dc0703c7d497404126b7cb52a9a27f99909851"
+  },
+  {
+   "path": "tools/E2E/lib/disp2.ts",
+   "exists": true,
+   "bytes": 9996,
+   "sha256": "c5195fcb5360662484b9e2acc4d78aa64e56d5a94a2f8a0c855bbdc28bf98bfc"
+  },
+  {
+   "path": "tools/E2E/lib/disp2.ts.bak_20261110_t186",
+   "exists": true,
+   "bytes": 8055,
+   "sha256": "7b02d57e4b82609b74c2891fdb6fae9a5dca08236f0f2745012a21ddca2becc6"
+  },
+  {
+   "path": "tools/E2E/lib/disp2.ts.bak_20261119_t338",
+   "exists": true,
+   "bytes": 8854,
+   "sha256": "58f1c319a52a5c7d7ef5ebbc45d978681a5ebe6e33c113bdd15372561e70cdec"
+  },
+  {
+   "path": "tools/E2E/lib/docui.selftest.js",
+   "exists": true,
+   "bytes": 2256,
+   "sha256": "5f4b5550702691f890a44ec87c7fa60a537717fe23d39d6c2b9c2f65730cb719"
+  },
+  {
+   "path": "tools/E2E/lib/docui.ts",
+   "exists": true,
+   "bytes": 1460,
+   "sha256": "85f738c72889c9d8dfb440ec056b48c7e00c12cf219b38c2efddc342ef8d1cab"
+  },
+  {
+   "path": "tools/E2E/lib/dynperiod.selftest.js",
+   "exists": true,
+   "bytes": 3010,
+   "sha256": "d6b89e4bfcc8d9bd63c3e5b2b9baac68e8aacae53a6bbe94e7d4a2e6a757729d"
+  },
+  {
+   "path": "tools/E2E/lib/dynperiod.ts",
+   "exists": true,
+   "bytes": 4288,
+   "sha256": "52ec516bcbe4f3302358219a777c84aa386c1adb681fb39117cd8e891b310861"
+  },
+  {
+   "path": "tools/E2E/lib/evalguard.selftest.js",
+   "exists": true,
+   "bytes": 2686,
+   "sha256": "acb1d7f65369bf68b15ccd048f7bdaa616a0a9fc5d3e8f9900e5b26938961592"
+  },
+  {
+   "path": "tools/E2E/lib/evalguard.ts",
+   "exists": true,
+   "bytes": 2235,
+   "sha256": "6b00597ce4259e36eea70e3c5599f2590881d8e3a174f9976787f45b17ba406e"
+  },
+  {
+   "path": "tools/E2E/lib/excelcheck.selftest.js",
+   "exists": true,
+   "bytes": 6663,
+   "sha256": "e2b6003f48d110d08897f6406301c9f6d2f82fc1f26e62acd81d5699d5dd4fb0"
+  },
+  {
+   "path": "tools/E2E/lib/excelcheck.selftest.js.bak_20261125_scp05u5",
+   "exists": true,
+   "bytes": 5393,
+   "sha256": "c39abfb92657b99a1ed427a7381bdc50c98051fe91c6162eb0c340bde495ef69"
+  },
+  {
+   "path": "tools/E2E/lib/excelcheck.selftest.js.bak_20261203_self0552",
+   "exists": true,
+   "bytes": 6223,
+   "sha256": "c9fe500bee6f053c1f692c06493597deefbfd13fcb7dd0e9b15d496420798a41"
+  },
+  {
+   "path": "tools/E2E/lib/excelcheck.ts",
+   "exists": true,
+   "bytes": 11682,
+   "sha256": "8f80731006ca38fe85cc9d5442450c1e193c3c5da10a7a7ab44f0c876b03e34a"
+  },
+  {
+   "path": "tools/E2E/lib/excelcheck.ts.bak_20261110_1905",
+   "exists": true,
+   "bytes": 8207,
+   "sha256": "be3e7912a190737db3a51cdaeb46cc798ae69e8e26a206fbeaaa86bd52bf66d6"
+  },
+  {
+   "path": "tools/E2E/lib/excelcheck.ts.bak_20261125_scp05u5",
+   "exists": true,
+   "bytes": 10105,
+   "sha256": "ef6ade79a3c911b712f373c7ad8bd657294e965410d90e1856e5b5304d332615"
+  },
+  {
+   "path": "tools/E2E/lib/exceldl.selftest.js",
+   "exists": true,
+   "bytes": 2186,
+   "sha256": "aa93308cc106f6fb3e49741719896c8f8211881bc44844a2827f431dc2eb0ab5"
+  },
+  {
+   "path": "tools/E2E/lib/exceldl.ts",
+   "exists": true,
+   "bytes": 2550,
+   "sha256": "f52005e2188baba4e3455e404bdd345f7b673000d32b43e4eaf3cd57f940ab5b"
+  },
+  {
+   "path": "tools/E2E/lib/extrabtn.selftest.js",
+   "exists": true,
+   "bytes": 2004,
+   "sha256": "40cafac6bf2f84756525c0293268649588c5bf9b867a2e7c12485c23aee78d08"
+  },
+  {
+   "path": "tools/E2E/lib/extrabtn.ts",
+   "exists": true,
+   "bytes": 1634,
+   "sha256": "ae98218710306a86f240511491fe033bc343ef1b3ea50c290d2a120b521dd9fb"
+  },
+  {
+   "path": "tools/E2E/lib/filterkeep.selftest.js",
+   "exists": true,
+   "bytes": 1974,
+   "sha256": "668644332817564e90d23ab71282a0c6da6fecb373bc90d009b70ea5b4bc9f1a"
+  },
+  {
+   "path": "tools/E2E/lib/filterkeep.selftest.js.bak_20261111",
+   "exists": true,
+   "bytes": 1314,
+   "sha256": "ef7a99bdf758ed325c0bbe1248ffd44d714379763e3b16b776e0d2acbc2e5d30"
+  },
+  {
+   "path": "tools/E2E/lib/filterkeep.ts",
+   "exists": true,
+   "bytes": 2033,
+   "sha256": "5bf67b1825014d3d5e1de55a15eb643c701cfa2bff825d8972e5a4d062846e8e"
+  },
+  {
+   "path": "tools/E2E/lib/filterkeep.ts.bak_20261106_k1",
+   "exists": true,
+   "bytes": 1375,
+   "sha256": "5221e2c805da6be4e21965514a54c25da959a43e5f7e8503cf3c2e04e7f07516"
+  },
+  {
+   "path": "tools/E2E/lib/formscen.ts",
+   "exists": true,
+   "bytes": 46088,
+   "sha256": "93e61fbad71704165fa14520df07b8c3597f6ed77d5918e9c93e19daa70108ea"
+  },
+  {
+   "path": "tools/E2E/lib/formscen.ts.bak_20261118_midnight",
+   "exists": true,
+   "bytes": 28924,
+   "sha256": "63403d329146dfc4e2b40f859e2fba31d553ce62b94d56b248259a99414ad9c3"
+  },
+  {
+   "path": "tools/E2E/lib/formscen.ts.bak_20261126_sc",
+   "exists": true,
+   "bytes": 29352,
+   "sha256": "63007f2220980fb5905be167ee53822eb0b28ce92e0fbf8abd2d02be18a26376"
+  },
+  {
+   "path": "tools/E2E/lib/formscen.ts.bak_20261126_sc2",
+   "exists": true,
+   "bytes": 31462,
+   "sha256": "2774a9c320d535f628440378f0fbba90a3336d7a2ab87279fabffb396f157c1b"
+  },
+  {
+   "path": "tools/E2E/lib/formscen.ts.bak_20261126_sc3",
+   "exists": true,
+   "bytes": 33349,
+   "sha256": "185e83e394297fcd06774c5ced11f2667cab2c51a075f6238e26749790092455"
+  },
+  {
+   "path": "tools/E2E/lib/formscen.ts.bak_20261126_sc4",
+   "exists": true,
+   "bytes": 41026,
+   "sha256": "865c0bd3cdb2dd8e5cc5b32c4a7dcad0c449c77c027dc1b42804bb00f3ead74f"
+  },
+  {
+   "path": "tools/E2E/lib/formscen.ts.bak_20261127_sc5",
+   "exists": true,
+   "bytes": 43483,
+   "sha256": "2417cd086b5b648d6270bfd47e8b2e52d6dda3368b97476281c0ec3aaa6a9c2c"
+  },
+  {
+   "path": "tools/E2E/lib/griddisp.selftest.js",
+   "exists": true,
+   "bytes": 8998,
+   "sha256": "58b05dfe7b0a4f7f5b85d39aeeb9c70b8402a12d67cedaadd73443bee76edf6f"
+  },
+  {
+   "path": "tools/E2E/lib/griddisp.ts",
+   "exists": true,
+   "bytes": 18279,
+   "sha256": "95e874a56406f1c15af8ceb646b4de3869e174cab26bf0cde495f4a00c345413"
+  },
+  {
+   "path": "tools/E2E/lib/inputcheck.selftest.js",
+   "exists": true,
+   "bytes": 3488,
+   "sha256": "ceb39a34b63c83015351eea7c8cd9fbb56a68d973947c5d468935da28a3d10c4"
+  },
+  {
+   "path": "tools/E2E/lib/inputcheck.selftest.js.bak_20261119_unvr4",
+   "exists": true,
+   "bytes": 1611,
+   "sha256": "7f30a37c11638076796feb14df9dda968de566753d09fea8707ba30a27f1dbf9"
+  },
+  {
+   "path": "tools/E2E/lib/inputcheck.ts",
+   "exists": true,
+   "bytes": 5265,
+   "sha256": "26d5260afc5077412602643e50d700d7be8a561e494b7c471e40ff258aaef895"
+  },
+  {
+   "path": "tools/E2E/lib/inputcheck.ts.bak_20261119_unvr4",
+   "exists": true,
+   "bytes": 2261,
+   "sha256": "914e0e6a922b44f56414a0eb8630a468784314c08c66c2a27f9a587838e7d3e4"
+  },
+  {
+   "path": "tools/E2E/lib/insertpre.selftest.js",
+   "exists": true,
+   "bytes": 4027,
+   "sha256": "d43eb59e5efb874967568a0223947454d98e039221dbf84a0d66fad79532a3e4"
+  },
+  {
+   "path": "tools/E2E/lib/insertpre.selftest.js.bak_20261203_self0552",
+   "exists": true,
+   "bytes": 3587,
+   "sha256": "e9ba18ed542b60ee04f88f8e01dc72c390c1f301578a40429e31ccf631fab368"
+  },
+  {
+   "path": "tools/E2E/lib/insertpre.ts",
+   "exists": true,
+   "bytes": 19049,
+   "sha256": "5c6fb18200812e367595ca08470be95c6244b76023d276bf9518b0f133d2c3f9"
+  },
+  {
+   "path": "tools/E2E/lib/insertpre.ts.bak_20261127_sc8",
+   "exists": true,
+   "bytes": 15897,
+   "sha256": "dfa24af8c5ed9ce28d82f8bd326a778b76dbb986e7a2369dcea32a58613396d3"
+  },
+  {
+   "path": "tools/E2E/lib/insertpre.ts.bak_t224",
+   "exists": true,
+   "bytes": 3662,
+   "sha256": "87d2fe37add25b5f31b3d3b11138d8b323a08551d12471cb77eb1267fde48fa6"
+  },
+  {
+   "path": "tools/E2E/lib/insertrowconds.selftest.js",
+   "exists": true,
+   "bytes": 4546,
+   "sha256": "ea257e8b6275ab3b99dad3b1a15099e97ab8c896f897e4fee19d21c0cd50e202"
+  },
+  {
+   "path": "tools/E2E/lib/labelalias.ts",
+   "exists": true,
+   "bytes": 4642,
+   "sha256": "941d5d8bb145fbcfba312e016ba573b77ede02f07356ffb8bcfcb4ea1d591f4e"
+  },
+  {
+   "path": "tools/E2E/lib/labelalias.ts.bak_20261120_scp28u2",
+   "exists": true,
+   "bytes": 2909,
+   "sha256": "1b457366d99f472fbf89d5a2b977f35116718f37afbe9fa919d49363a81998ac"
+  },
+  {
+   "path": "tools/E2E/lib/labeltrans.ts",
+   "exists": true,
+   "bytes": 2689,
+   "sha256": "a30f406545b3a88a858442761c81b9eb8f2d248cc2d7912f3e0c4fa1710857c1"
+  },
+  {
+   "path": "tools/E2E/lib/labeltrans.ts.bak_20261120_scp28u2",
+   "exists": true,
+   "bytes": 1871,
+   "sha256": "67a0631229b286996dc7ca15857f908c0ba0f5804cd246697c5639f5e498cca1"
+  },
+  {
+   "path": "tools/E2E/lib/langacct.ts",
+   "exists": true,
+   "bytes": 10560,
+   "sha256": "b0da62d3e86c649a2367f97fab1e684e08cc18b857a64a7b0d14b47db64b5324"
+  },
+  {
+   "path": "tools/E2E/lib/langacct.ts.bak_20261125_readwait",
+   "exists": true,
+   "bytes": 10044,
+   "sha256": "c03b9d0c04d237d42e9c61b924b91ce3e42f3886f61a6855a8412e52ce3ef3ca"
+  },
+  {
+   "path": "tools/E2E/lib/langacct.ts.bak_20261125_scp28u8",
+   "exists": true,
+   "bytes": 5971,
+   "sha256": "c2064677fd5314aa938dd186633abbe107964a38724484e23cad907c9f886d1b"
+  },
+  {
+   "path": "tools/E2E/lib/langlock.selftest.js",
+   "exists": true,
+   "bytes": 3583,
+   "sha256": "570da0363c353bb1440e734e28a3da544d35645e1e4ca8823b6396d8c80a4e55"
+  },
+  {
+   "path": "tools/E2E/lib/langlock.ts",
+   "exists": true,
+   "bytes": 8224,
+   "sha256": "81965f6a6b12a8c34d989d5a174964d0adeaf786ab45f7a0b3e47573f1126bf3"
+  },
+  {
+   "path": "tools/E2E/lib/langlock.ts.bak_t208",
+   "exists": true,
+   "bytes": 4678,
+   "sha256": "09a5b6f4c2eba1d99d130c97803abf1c274bbd904ed1e2211e2a16b80dded152"
+  },
+  {
+   "path": "tools/E2E/lib/layout2.selftest.js",
+   "exists": true,
+   "bytes": 4470,
+   "sha256": "2d622720f1f2e9e73d6b801ac066b701801ff09b6032d8fe251411118fbeec1b"
+  },
+  {
+   "path": "tools/E2E/lib/layout2.ts",
+   "exists": true,
+   "bytes": 8469,
+   "sha256": "c7ce3cc55e9bbd64d206ceb1346680caccbc558f298301dc7501fed90ffab85c"
+  },
+  {
+   "path": "tools/E2E/lib/layout2.ts.bak_t216",
+   "exists": true,
+   "bytes": 7490,
+   "sha256": "8af505dcb992325c868ac5ef2a40e360669c043fce084ec54b57e33fdaaf78f8"
+  },
+  {
+   "path": "tools/E2E/lib/lookupguard.selftest.js",
+   "exists": true,
+   "bytes": 3815,
+   "sha256": "bf7a2dc1d81b57bea3587f2a4ee15af177865efd73f0f1983fff38e774727205"
+  },
+  {
+   "path": "tools/E2E/lib/lookupguard.ts",
+   "exists": true,
+   "bytes": 6077,
+   "sha256": "d6523b085911759be5aaf04bdab744e7048f865d1903c1b757778911586ccda7"
+  },
+  {
+   "path": "tools/E2E/lib/m1upload.selftest.js",
+   "exists": true,
+   "bytes": 7646,
+   "sha256": "e63171ec39a27f40464238719f3ca488e3030cae963ddc32d5308f9e98acdcff"
+  },
+  {
+   "path": "tools/E2E/lib/m1upload.selftest.js.bak_20261125_scp05u5",
+   "exists": true,
+   "bytes": 2873,
+   "sha256": "fdfc36e46169ddb1552b8d8f838bbfa3f011f5e2b1aa871fa1399bac42ce345b"
+  },
+  {
+   "path": "tools/E2E/lib/m1upload.selftest.js.bak_20261203_self0552",
+   "exists": true,
+   "bytes": 7206,
+   "sha256": "21bc7292e7d0c0c25bc8c29ff9e6849b7140e47fc8a4703e1916f47f6558cd66"
+  },
+  {
+   "path": "tools/E2E/lib/m1upload.ts",
+   "exists": true,
+   "bytes": 19087,
+   "sha256": "1bbed3e5e63edfef7a97c8d559785e300b50b9830b9e11ed4e0d02de8873c625"
+  },
+  {
+   "path": "tools/E2E/lib/m1upload.ts.bak_20261125_scp05u5",
+   "exists": true,
+   "bytes": 9408,
+   "sha256": "79b5f66af24fe59f588d16c9d82c36c6136ed0715d4095dbdadae192a1d7a17c"
+  },
+  {
+   "path": "tools/E2E/lib/m1upload.ts.bak_20261125_scp05u6",
+   "exists": true,
+   "bytes": 15898,
+   "sha256": "8907ef36b63ff8bed733bfd47606fab3d5a07ef6cd018e40ce802ff93d95145b"
+  },
+  {
+   "path": "tools/E2E/lib/mergecheck.selftest.js",
+   "exists": true,
+   "bytes": 4677,
+   "sha256": "7b4670ee1e0c710db4e407353fc468578ef1b6cce65327d316ff7bab6d02e159"
+  },
+  {
+   "path": "tools/E2E/lib/mergecheck.selftest.js.bak_20261119_t341",
+   "exists": true,
+   "bytes": 2865,
+   "sha256": "d25afe97fe1abfb140158fd413e4acc154d8ca7e348edcc8179d93357f237a89"
+  },
+  {
+   "path": "tools/E2E/lib/mergecheck.selftest.js.bak_20261120_scp28u2",
+   "exists": true,
+   "bytes": 3760,
+   "sha256": "f7021b311f66be318e6e54c2d341a954148707fcc517c27036ad0696749bb75e"
+  },
+  {
+   "path": "tools/E2E/lib/mergecheck.selftest.js.bak_20261203_self0552",
+   "exists": true,
+   "bytes": 4237,
+   "sha256": "fd57a5b56770fa7adea083675cfdba87d49855a6c3eb42b156953242d224ad6b"
+  },
+  {
+   "path": "tools/E2E/lib/mergecheck.ts",
+   "exists": true,
+   "bytes": 8084,
+   "sha256": "47f8563f4005de1cf0de39d53d12c03c793154c87a77e82a9b9ceab917ed1b79"
+  },
+  {
+   "path": "tools/E2E/lib/mergecheck.ts.bak_20261119_t341",
+   "exists": true,
+   "bytes": 6295,
+   "sha256": "cb7e6de44378258e2020965288f1e5a259d9d7b75fb89e220d34b0bd873524c1"
+  },
+  {
+   "path": "tools/E2E/lib/mergecheck.ts.bak_20261120_scp28u2",
+   "exists": true,
+   "bytes": 7390,
+   "sha256": "a98ba9bfb1a7a838d2bb8c08612077cfb87ab518af827d1ffed834d559c7cf1f"
+  },
+  {
+   "path": "tools/E2E/lib/multisel.selftest.js",
+   "exists": true,
+   "bytes": 2549,
+   "sha256": "d4929ee73cb6aa321a6f69d51f73b340b5f094ffbf320b8ff72d17aa74f67441"
+  },
+  {
+   "path": "tools/E2E/lib/multisel.ts",
+   "exists": true,
+   "bytes": 5373,
+   "sha256": "84aac1cf8af36a27959639ed255afc5c73ebb84cec36512ecfdf3ee1d4243bac"
+  },
+  {
+   "path": "tools/E2E/lib/mutate.ts",
+   "exists": true,
+   "bytes": 12457,
+   "sha256": "9e2648e31357496d3bb05b393ba06d176ef66b7bf44da78cc32a4b20bb6d377c"
+  },
+  {
+   "path": "tools/E2E/lib/newrow.selftest.js",
+   "exists": true,
+   "bytes": 3325,
+   "sha256": "cbb26a32c215a7c5ed879e52f9373b4162981a5e13dd57d97f7a93cd3f77ed0d"
+  },
+  {
+   "path": "tools/E2E/lib/newrow.ts",
+   "exists": true,
+   "bytes": 10627,
+   "sha256": "c60dc28e479b8698c274e493a84c092df7e8dc1a8c01f21d881d70f1131bb5ba"
+  },
+  {
+   "path": "tools/E2E/lib/newrow.ts.bak_20261109_ssp25",
+   "exists": true,
+   "bytes": 4295,
+   "sha256": "74a0dd65827ffb81392c825cf5e32e21463a220b63c29186d90d3c4656690486"
+  },
+  {
+   "path": "tools/E2E/lib/newrow.ts.bak_20261110_t180",
+   "exists": true,
+   "bytes": 6437,
+   "sha256": "7f2df1d5de2de717c3885798e285917a844c68f8ef7764061e4d67da53020b0e"
+  },
+  {
+   "path": "tools/E2E/lib/newrow.ts.bak_20261110_t190",
+   "exists": true,
+   "bytes": 7408,
+   "sha256": "8dae0b1aa7a591dea057c1fc7731edb45c43cabd708b61cbc93ceff0935b06e8"
+  },
+  {
+   "path": "tools/E2E/lib/newrow.ts.bak_20261130_sb3",
+   "exists": true,
+   "bytes": 10559,
+   "sha256": "043da57a4c593f8109543d0f590f89cc078c66d71e6d919ba80bcd4357d51cfa"
+  },
+  {
+   "path": "tools/E2E/lib/nscm.required.selftest.js",
+   "exists": true,
+   "bytes": 2297,
+   "sha256": "2ffc076b222e5478b6c91e0c07010c056153bc3d0b91d9b07c7c8387fb3f6cf0"
+  },
+  {
+   "path": "tools/E2E/lib/nscm.ts",
+   "exists": true,
+   "bytes": 114353,
+   "sha256": "fcd4b6d2b7375d7d28c7b5eaf753aebd691ea67a4aec32978f5335487c5f4e7f"
+  },
+  {
+   "path": "tools/E2E/lib/nscm.ts.bak_20261106",
+   "exists": true,
+   "bytes": 51922,
+   "sha256": "068910ea992010ed4bd48b4ee95272b98ca923dc260dc4b4b1dccb986aaba7d1"
+  },
+  {
+   "path": "tools/E2E/lib/nscm.ts.bak_20261106_timing",
+   "exists": true,
+   "bytes": 57314,
+   "sha256": "9e4689704c1b4e1acf9cd6304dbc3fad05bcb7e3bc01d2cb137e3f7179971b87"
+  },
+  {
+   "path": "tools/E2E/lib/nscm.ts.bak_20261107_w8b",
+   "exists": true,
+   "bytes": 60923,
+   "sha256": "ebc15207493aa238bbd2b7c7beb18a2d44ac838077351d960966f267d1e2d3d4"
+  },
+  {
+   "path": "tools/E2E/lib/nscm.ts.bak_20261110_1925",
+   "exists": true,
+   "bytes": 64985,
+   "sha256": "76b10937a5257281bd3a59d3f7811fa84fd14aa96c717e08944dbaf5ffcee41a"
+  },
+  {
+   "path": "tools/E2E/lib/nscm.ts.bak_20261110_t189",
+   "exists": true,
+   "bytes": 64797,
+   "sha256": "1d40588ab9113cb5d021a94cbd65bc35fb7b8ba2e9a4a0064479315c079ecedb"
+  },
+  {
+   "path": "tools/E2E/lib/nscm.ts.bak_20261113_audit",
+   "exists": true,
+   "bytes": 79028,
+   "sha256": "4ec16df321d60f1e319cc2f6378442d3b8fd25e33a44895d1c51c03a3edf1d9f"
+  },
+  {
+   "path": "tools/E2E/lib/nscm.ts.bak_20261116_scp0104p1",
+   "exists": true,
+   "bytes": 82015,
+   "sha256": "9c75c1199e69c0d6d49de1cd0e8bec758c1a2baf313979c08c99210df26459e0"
+  },
+  {
+   "path": "tools/E2E/lib/nscm.ts.bak_20261116_setdiv",
+   "exists": true,
+   "bytes": 80166,
+   "sha256": "c4cc0a72ef41d0e6563c2ee63e21f83db8f9120db196c349ba692ff7313a33d4"
+  },
+  {
+   "path": "tools/E2E/lib/nscm.ts.bak_20261119_guard",
+   "exists": true,
+   "bytes": 90174,
+   "sha256": "11853e74127ef8cd97ac92daed65508b5dd35cfb2978a04001b00db48aeb916c"
+  },
+  {
+   "path": "tools/E2E/lib/nscm.ts.bak_20261119_scp28u",
+   "exists": true,
+   "bytes": 93638,
+   "sha256": "9c7f9df48e96da584b7d29cc70b6bb68a96cbafc37e26be4843ac46ee3538bd1"
+  },
+  {
+   "path": "tools/E2E/lib/nscm.ts.bak_20261119_ssp14u",
+   "exists": true,
+   "bytes": 91011,
+   "sha256": "96bcc8db1299e986c8e3ad3ad5b4983b50abc0659ce71572df3dd591ce377319"
+  },
+  {
+   "path": "tools/E2E/lib/nscm.ts.bak_20261119_t338",
+   "exists": true,
+   "bytes": 89815,
+   "sha256": "382ad340190af27948e84d3cb8476b7d99ab34f87c533c729ed8153bba589b1b"
+  },
+  {
+   "path": "tools/E2E/lib/nscm.ts.bak_20261120_rows",
+   "exists": true,
+   "bytes": 94942,
+   "sha256": "fdd1799924352520185fd995a8232e13873bac7a66f205f7a0a281432129faff"
+  },
+  {
+   "path": "tools/E2E/lib/nscm.ts.bak_20261120_scp05u",
+   "exists": true,
+   "bytes": 103097,
+   "sha256": "18c0c296d4617bdb720aeeea2f1854d75bc781849391ac6439fa98196b9cd755"
+  },
+  {
+   "path": "tools/E2E/lib/nscm.ts.bak_20261120_scp28u2",
+   "exists": true,
+   "bytes": 101279,
+   "sha256": "fb44a3c082f9437acbda61ddd1b344db9ff91933583f9c3d444f5c13177628d8"
+  },
+  {
+   "path": "tools/E2E/lib/nscm.ts.bak_20261120_scp28u2b",
+   "exists": true,
+   "bytes": 102251,
+   "sha256": "8cf544b52d699f364366ece2c4d0bd70ad2bc7a76dd87f884890ac867e10599b"
+  },
+  {
+   "path": "tools/E2E/lib/nscm.ts.bak_20261120_ssp14u",
+   "exists": true,
+   "bytes": 98378,
+   "sha256": "0b539ebba619bf83a6697b991aefb91be6327001bbf1783bed22ace97d04d647"
+  },
+  {
+   "path": "tools/E2E/lib/nscm.ts.bak_20261120_ssp14u_r4",
+   "exists": true,
+   "bytes": 105157,
+   "sha256": "f72f1fe80e0cdce4165d2eda94a56e4c9d54cfa9a413673e9f0bfcfce8d89718"
+  },
+  {
+   "path": "tools/E2E/lib/nscm.ts.bak_20261120_vite",
+   "exists": true,
+   "bytes": 96073,
+   "sha256": "7881c78495e00025013076b917895b3511abb64996664e73fa4f85dbcd66703e"
+  },
+  {
+   "path": "tools/E2E/lib/nscm.ts.bak_20261125_scp05u3",
+   "exists": true,
+   "bytes": 105986,
+   "sha256": "a29a92a6e20fdc4817b09a62a4ff6d70657e87b79cda64e654824e386bc1ea13"
+  },
+  {
+   "path": "tools/E2E/lib/nscm.ts.bak_20261125_scp28u8",
+   "exists": true,
+   "bytes": 105632,
+   "sha256": "37f7531ab129606f7d58bfa1c2499af9029d3f2bf88fdc29198618f15f177d14"
+  },
+  {
+   "path": "tools/E2E/lib/nscm.ts.bak_20261126_sheet",
+   "exists": true,
+   "bytes": 112958,
+   "sha256": "95fce3d74674f5e9b288e8df04a856a6593859a3ab44a007a542d45b844dea76"
+  },
+  {
+   "path": "tools/E2E/lib/nscm.ts.bak_20261201_self1819",
+   "exists": true,
+   "bytes": 113151,
+   "sha256": "e081e9f52f9027be197d39f83af8c3b986d23560f73e88163a9f46d6f5c7bd5e"
+  },
+  {
+   "path": "tools/E2E/lib/nscm.ts.bak_20261203_self0552",
+   "exists": true,
+   "bytes": 113825,
+   "sha256": "8706945de0030728fec0f1b8f08f977455d88ed579d0585a6e75434642d024de"
+  },
+  {
+   "path": "tools/E2E/lib/nscm.ts.bak_t223",
+   "exists": true,
+   "bytes": 66501,
+   "sha256": "1e19521e7f826c76b08d8b6e38df7c031a87861a2e607bd03752fc13d9403df9"
+  },
+  {
+   "path": "tools/E2E/lib/nscm.ts.bak_t224",
+   "exists": true,
+   "bytes": 69924,
+   "sha256": "eba81a0547db8d022c6c4ad0287f6b89b689c4c172c99dde7d0bba1a32acd589"
+  },
+  {
+   "path": "tools/E2E/lib/nscm.ts.bak_w8_20261106",
+   "exists": true,
+   "bytes": 60347,
+   "sha256": "81032c413353e4c10468daeced2009588080a34ba4c10a2838bf6a52fb8a6629"
+  },
+  {
+   "path": "tools/E2E/lib/numguard.selftest.js",
+   "exists": true,
+   "bytes": 4795,
+   "sha256": "03f646179de7680b6947db2d0c8a8026876900f34dc3939bee78db561b8a0ded"
+  },
+  {
+   "path": "tools/E2E/lib/numguard.ts",
+   "exists": true,
+   "bytes": 8084,
+   "sha256": "f5f5f72eb52c57d05fe54bd8ac1602a0697a8f9641e8b6bd6574dce6c24030b1"
+  },
+  {
+   "path": "tools/E2E/lib/pagereg.selftest.js",
+   "exists": true,
+   "bytes": 12111,
+   "sha256": "789ef81c0e0394ef0a3030f3b97b0ccda72bc89ef91b28a16516e1b2d32bf1f3"
+  },
+  {
+   "path": "tools/E2E/lib/pagereg.selftest.js.bak_20261120_self1623",
+   "exists": true,
+   "bytes": 2803,
+   "sha256": "a3e777b914382088343cb81f1207ac368a330b22f29cf6dd1dabba6aab8dd7ca"
+  },
+  {
+   "path": "tools/E2E/lib/pagereg.selftest.js.bak_20261202_s3",
+   "exists": true,
+   "bytes": 10128,
+   "sha256": "45d6f06277fcc6cee5e1df20dd3ff647b5e3e80ab7eb28f798372b7f2a952a25"
+  },
+  {
+   "path": "tools/E2E/lib/pagereg.selftest.js.bak_20261202_self0724",
+   "exists": true,
+   "bytes": 5725,
+   "sha256": "a3a42724dcb300d479241dedcbdd1177255106c01d450e1b3dd47d67cb2e6e67"
+  },
+  {
+   "path": "tools/E2E/lib/pagereg.selftest.js.bak_20261202_self0742",
+   "exists": true,
+   "bytes": 8342,
+   "sha256": "c2d2f11e53bd7e606c0c7cd2311989f3c6ae2974533361cd61a325d1aed6cdbc"
+  },
+  {
+   "path": "tools/E2E/lib/pagereg.ts",
+   "exists": true,
+   "bytes": 9535,
+   "sha256": "5b1ea5134fcef5c9c26de5085cb4a467449970867ce58f4c76e89932a0048868"
+  },
+  {
+   "path": "tools/E2E/lib/pagereg.ts.bak_20261120_self1616",
+   "exists": true,
+   "bytes": 1591,
+   "sha256": "38754106a53541e8c97a81649e2fbdc962eb6625a505be9ea6149b3c1e724d2a"
+  },
+  {
+   "path": "tools/E2E/lib/pagereg.ts.bak_20261120_self1623",
+   "exists": true,
+   "bytes": 1591,
+   "sha256": "38754106a53541e8c97a81649e2fbdc962eb6625a505be9ea6149b3c1e724d2a"
+  },
+  {
+   "path": "tools/E2E/lib/pagereg.ts.bak_20261202_s3",
+   "exists": true,
+   "bytes": 8551,
+   "sha256": "67b01078ad1d5858c6b131f6e8469d8b6416f0672ef879c8f4c707b58710ccad"
+  },
+  {
+   "path": "tools/E2E/lib/pagereg.ts.bak_20261202_self0724",
+   "exists": true,
+   "bytes": 5440,
+   "sha256": "c5eda42c22d6702230597bc721dd28047b1a018ae8bd7e587ccc02872efd42ae"
+  },
+  {
+   "path": "tools/E2E/lib/pagereg.ts.bak_20261202_self0742",
+   "exists": true,
+   "bytes": 6578,
+   "sha256": "64c888c0ae8481bf86c6c9fe44e1056f2237595de33facc20602d921b16e5934"
+  },
+  {
+   "path": "tools/E2E/lib/periodasis.selftest.js",
+   "exists": true,
+   "bytes": 2279,
+   "sha256": "75a12e76a140876be8312fcbf110a945cbfc32d5e76e7e67b6d54d7392b4d58b"
+  },
+  {
+   "path": "tools/E2E/lib/periodasis.ts",
+   "exists": true,
+   "bytes": 2733,
+   "sha256": "cba818b7a767d2217426743e5b92a863760d54fc120a808cf0df61e7de764f13"
+  },
+  {
+   "path": "tools/E2E/lib/popk3.selftest.js",
+   "exists": true,
+   "bytes": 8769,
+   "sha256": "8b30c1095df06934641c415fca5b4472c134b889576796d36c486407e3e44bba"
+  },
+  {
+   "path": "tools/E2E/lib/popk3.selftest.js.bak_20261120_scp28u5",
+   "exists": true,
+   "bytes": 5929,
+   "sha256": "2ab0128741824377760fac25d21c9094247d54cb574f9f1841b6bd3ed984596e"
+  },
+  {
+   "path": "tools/E2E/lib/popk3.selftest.js.bak_20261120_scp28u6",
+   "exists": true,
+   "bytes": 7339,
+   "sha256": "bc4ee93361858e8833acd7b33426ed58c32649f58b9054c51295205769f912d7"
+  },
+  {
+   "path": "tools/E2E/lib/popk3.ts",
+   "exists": true,
+   "bytes": 9019,
+   "sha256": "c126acbd570b80b5656fae1dc528f53cd1e4ad16b4847182252f7a2de932c761"
+  },
+  {
+   "path": "tools/E2E/lib/popk3run.ts",
+   "exists": true,
+   "bytes": 32531,
+   "sha256": "595414f5a964af74377ae76ea1f29eefdc30e5be3f5b553ee3c904a9d7f6e6df"
+  },
+  {
+   "path": "tools/E2E/lib/popk3run.ts.bak_20261120_scp28u4",
+   "exists": true,
+   "bytes": 27394,
+   "sha256": "36850685bb7c0030b1bc6f0d2a3e4e1cf3629e5611a5dcced05d40c9e0e1b7b2"
+  },
+  {
+   "path": "tools/E2E/lib/popk3run.ts.bak_20261120_scp28u5",
+   "exists": true,
+   "bytes": 27936,
+   "sha256": "d9f0655bde2cdfd24f28e9d465a384da0aef95669ad73c9b23ad4746a5b90a21"
+  },
+  {
+   "path": "tools/E2E/lib/popk3run.ts.bak_20261125_scp05u5",
+   "exists": true,
+   "bytes": 27936,
+   "sha256": "d9f0655bde2cdfd24f28e9d465a384da0aef95669ad73c9b23ad4746a5b90a21"
+  },
+  {
+   "path": "tools/E2E/lib/popk3run.ts.bak_20261202_self0742",
+   "exists": true,
+   "bytes": 29127,
+   "sha256": "ed98c765b960a70a92f9c5fe362b1c645aa87d89bb379740474dc29730a1983f"
+  },
+  {
+   "path": "tools/E2E/lib/popk3run.ts.bak_20261202_self0916",
+   "exists": true,
+   "bytes": 31831,
+   "sha256": "792e23fd6e0fa4412fd61a45658ddafaa0e993557bf461cf5323ec439f366949"
+  },
+  {
+   "path": "tools/E2E/lib/popupprobe.ts",
+   "exists": true,
+   "bytes": 51826,
+   "sha256": "2f9d8a95def0cd6c108ebde335660a001a3501af304e5e7ec15954548c05a58f"
+  },
+  {
+   "path": "tools/E2E/lib/popupprobe.ts.bak_20261111_en00",
+   "exists": true,
+   "bytes": 45359,
+   "sha256": "894bc3a787c4c1f7c84820d69962e46aa2b0c6abd8b9060e15aa258a0dfeac84"
+  },
+  {
+   "path": "tools/E2E/lib/popupprobe.ts.bak_20261120_scp28u3",
+   "exists": true,
+   "bytes": 49641,
+   "sha256": "6e1d87215add21fcf9c9a1ad313be6e5a3c1df8b955caa6a52892f774ed60721"
+  },
+  {
+   "path": "tools/E2E/lib/popupprobe.ts.bak_20261120_scp28u5",
+   "exists": true,
+   "bytes": 49872,
+   "sha256": "0e43593a03d03afdc0ad202c444f2d749045a6c4f322b9f327b63ff9fd61a9e3"
+  },
+  {
+   "path": "tools/E2E/lib/popupprobe.ts.bak_20261125_scp05u4",
+   "exists": true,
+   "bytes": 50931,
+   "sha256": "a7aa6005c5220918045cec43cbe15e9a53e9641653dad5493237711f6fd44fe4"
+  },
+  {
+   "path": "tools/E2E/lib/popupprobe.ts.bak_20261126_sc",
+   "exists": true,
+   "bytes": 50931,
+   "sha256": "a7aa6005c5220918045cec43cbe15e9a53e9641653dad5493237711f6fd44fe4"
+  },
+  {
+   "path": "tools/E2E/lib/precond.ts",
+   "exists": true,
+   "bytes": 3195,
+   "sha256": "61f32357449e5593b8bdb70e51b8ee6bc2ce6b945567362bb4c14cc2c9140921"
+  },
+  {
+   "path": "tools/E2E/lib/prereq.ts",
+   "exists": true,
+   "bytes": 3750,
+   "sha256": "34da1e41cee8e5db0b8459bac933f5dd7bc7f9f3174105c99be3c2fd4dfbcece"
+  },
+  {
+   "path": "tools/E2E/lib/probe.ts",
+   "exists": true,
+   "bytes": 56707,
+   "sha256": "dfb74b6f336553f8832ef3cb54f816b15b521b4eb84d00dd82f92c7b0356af21"
+  },
+  {
+   "path": "tools/E2E/lib/probe.ts.bak_20261106",
+   "exists": true,
+   "bytes": 38329,
+   "sha256": "c6b26fc0f1bdec95a8d19d554f8b6e5cc56120dcd5234782a3c3c6661c50b6a0"
+  },
+  {
+   "path": "tools/E2E/lib/probe.ts.bak_20261110_t203",
+   "exists": true,
+   "bytes": 41137,
+   "sha256": "4cec747835abe8dd9f8bfb553d6aa7c2ee0bb56b1e9095c024b937cf40850c76"
+  },
+  {
+   "path": "tools/E2E/lib/probe.ts.bak_20261118_popupedit",
+   "exists": true,
+   "bytes": 45114,
+   "sha256": "c7fb0d2d9e3789fa1568ee65515150dffa5fce504357843e1aa79618e34a2838"
+  },
+  {
+   "path": "tools/E2E/lib/probe.ts.bak_20261119_ssp14u",
+   "exists": true,
+   "bytes": 46469,
+   "sha256": "1668a252e5cf87e9a3f7fd9fd22d8238f49045f7c30a2c21c668c0e707e88818"
+  },
+  {
+   "path": "tools/E2E/lib/probe.ts.bak_20261120_rows",
+   "exists": true,
+   "bytes": 50397,
+   "sha256": "228cbc0ed8e8bf846bbb7d8a2462afcaa26cf988e3a1e35b7db748ba405f26d6"
+  },
+  {
+   "path": "tools/E2E/lib/probe.ts.bak_20261120_scp28u4",
+   "exists": true,
+   "bytes": 52618,
+   "sha256": "043e22ff2aaf6bc893689755b920b0ffc7b2e66c290c20868988e35c5ebec636"
+  },
+  {
+   "path": "tools/E2E/lib/probe.ts.bak_20261120_self1616",
+   "exists": true,
+   "bytes": 51842,
+   "sha256": "ee17be8436da19155ef66d63dd32f061299c0bc5849582f69501c76eabe64cdc"
+  },
+  {
+   "path": "tools/E2E/lib/probe.ts.bak_20261120_self1623",
+   "exists": true,
+   "bytes": 51842,
+   "sha256": "ee17be8436da19155ef66d63dd32f061299c0bc5849582f69501c76eabe64cdc"
+  },
+  {
+   "path": "tools/E2E/lib/probe.ts.bak_20261120_ssp14u",
+   "exists": true,
+   "bytes": 50854,
+   "sha256": "c21af136716de2a17045f270a192e8c6abd0765c2e300f19f54d6503b4ef120c"
+  },
+  {
+   "path": "tools/E2E/lib/probe.ts.bak_20261126_binding",
+   "exists": true,
+   "bytes": 53196,
+   "sha256": "f90eb50a7992e78aac2a13043625ef4a931725194a2e0cb05d1aec29c3fa68e2"
+  },
+  {
+   "path": "tools/E2E/lib/probe.ts.bak_20261126_sheetgrid",
+   "exists": true,
+   "bytes": 53749,
+   "sha256": "dac0c774939ffc40ecb2a2cca6b0389c8984baac297b104ac7cd1d95cc2e81a2"
+  },
+  {
+   "path": "tools/E2E/lib/probe.ts.bak_20261201_condmemo",
+   "exists": true,
+   "bytes": 53749,
+   "sha256": "dac0c774939ffc40ecb2a2cca6b0389c8984baac297b104ac7cd1d95cc2e81a2"
+  },
+  {
+   "path": "tools/E2E/lib/probe.ts.bak_20261202_s3",
+   "exists": true,
+   "bytes": 56261,
+   "sha256": "4d2b53a87625d6cdf4980720da0a18d0a7d5f725eaeac40ff4a3e9282df30340"
+  },
+  {
+   "path": "tools/E2E/lib/probe.ts.bak_20261202_self0724",
+   "exists": true,
+   "bytes": 54937,
+   "sha256": "2002e9b9bde48f603166de40cc44e842a53c868e81cdc9195a39fc986a455d36"
+  },
+  {
+   "path": "tools/E2E/lib/probe.ts.bak_20261202_self0742",
+   "exists": true,
+   "bytes": 55038,
+   "sha256": "7a331fdb7ae3ec726ae36592b6a1816806a68ac9d7deb2baed282e91c504c2f5"
+  },
+  {
+   "path": "tools/E2E/lib/rowlink.selftest.js",
+   "exists": true,
+   "bytes": 2397,
+   "sha256": "0b437cfee0abd352955989ffe0e6cbe238d3d7a9cba8cea8b656bcf7cc716ee3"
+  },
+  {
+   "path": "tools/E2E/lib/rowlink.ts",
+   "exists": true,
+   "bytes": 10589,
+   "sha256": "250576a09cee70514b4a9d7e59c7c71fbe7f30cfcfe2c6faca69789710b3635e"
+  },
+  {
+   "path": "tools/E2E/lib/rowlink.ts.bak_20261125_scp05u4",
+   "exists": true,
+   "bytes": 1353,
+   "sha256": "f89ab0beb0db3d7bd84745ae4ec37ed081c4f45a5c8494013c676eaac886b369"
+  },
+  {
+   "path": "tools/E2E/lib/rowlink.ts.bak_20261125_scp05u5",
+   "exists": true,
+   "bytes": 4695,
+   "sha256": "f9f1f9c56b0b02a2faca0b4d2730b3e82735ba3f4d1ca250006c744b715cd57b"
+  },
+  {
+   "path": "tools/E2E/lib/rowlink.ts.bak_20261125_scp05u6",
+   "exists": true,
+   "bytes": 8939,
+   "sha256": "f16257535380d2cc1118266cebbe24615e3236f46eeaf0c41b355b0300a5a9a1"
+  },
+  {
+   "path": "tools/E2E/lib/rowlink.u4.selftest.js",
+   "exists": true,
+   "bytes": 4361,
+   "sha256": "89e84f160a3b05af45299555f98ea364ff58c70ec05cdf1a0ebc5802522ae8f6"
+  },
+  {
+   "path": "tools/E2E/lib/rowlink.u4.selftest.js.bak_20261203_self0552",
+   "exists": true,
+   "bytes": 3921,
+   "sha256": "f49991899734609e7e702a4de5ed4f803c953dc5b174e81347359becc5f7432f"
+  },
+  {
+   "path": "tools/E2E/lib/rowlink.u5.selftest.js",
+   "exists": true,
+   "bytes": 6349,
+   "sha256": "35393613d2452c1cbf8ef9d3d1838beaf326b84982d8c5f381dbcc2ef00eecba"
+  },
+  {
+   "path": "tools/E2E/lib/rowlink.u5.selftest.js.bak_20261203_self0552",
+   "exists": true,
+   "bytes": 5909,
+   "sha256": "a219535f592d5e37c89552b293259325a5a594b3290a400dea69f0d698b3c233"
+  },
+  {
+   "path": "tools/E2E/lib/rowstate.selftest.js",
+   "exists": true,
+   "bytes": 5255,
+   "sha256": "0f17c914538b379001203168d51924e169e89903e6dc7782442e3b453d01db4e"
+  },
+  {
+   "path": "tools/E2E/lib/rowstate.selftest.js.bak_20261110_t177",
+   "exists": true,
+   "bytes": 4634,
+   "sha256": "651be1d006dba14dac639aa2ca47b2fa7cc57176a896f251ae8f73d50e6df795"
+  },
+  {
+   "path": "tools/E2E/lib/rowstate.ts",
+   "exists": true,
+   "bytes": 13527,
+   "sha256": "494a1c068a6aef65286f6f938b93ca5f9d9290873abc8a785669118b237a501c"
+  },
+  {
+   "path": "tools/E2E/lib/rowstate.ts.bak_20261110_t177",
+   "exists": true,
+   "bytes": 9650,
+   "sha256": "dfecbfbe0c672942f6bafd658121afa15d4afab6a51e07699c69d49f9293e4b3"
+  },
+  {
+   "path": "tools/E2E/lib/rowstate.ts.bak_20261110_t197",
+   "exists": true,
+   "bytes": 10512,
+   "sha256": "2b657ad7fd7abfe83ad3f78aaa01796ec82803aa92040b3b00eacb6d996196ac"
+  },
+  {
+   "path": "tools/E2E/lib/rowstate.ts.bak_20261118_div",
+   "exists": true,
+   "bytes": 10897,
+   "sha256": "55a6aaaf28f5eba2e5d1a16ca452f4219ed353e05f7eeb8876df6d1d59411c91"
+  },
+  {
+   "path": "tools/E2E/lib/rowstate.ts.bak_20261120_ssp14u",
+   "exists": true,
+   "bytes": 11611,
+   "sha256": "957cc0ff53bb7adba08a348ff07731ce9a8221230d9ee18a36ba2641737e05a6"
+  },
+  {
+   "path": "tools/E2E/lib/rowstate.ts.bak_20261124_self0453",
+   "exists": true,
+   "bytes": 12060,
+   "sha256": "ba1b90c3181c5bd5b6b9fba7417e4afc44f5a91a3d8ddf29f447025ff96af815"
+  },
+  {
+   "path": "tools/E2E/lib/savecheck.selftest.js",
+   "exists": true,
+   "bytes": 5424,
+   "sha256": "ade3adf41b33626042308059aaec2cb346fef9b3b7de4d743030e7500d9438bf"
+  },
+  {
+   "path": "tools/E2E/lib/savecheck.ts",
+   "exists": true,
+   "bytes": 12287,
+   "sha256": "f77c3ff28d0b570a960cfabfca5b3f66461c03f475776a6e8194264c1b2c817f"
+  },
+  {
+   "path": "tools/E2E/lib/savecheck.ts.bak_20261127_sc12",
+   "exists": true,
+   "bytes": 11327,
+   "sha256": "d7af666bbc4c946d6453c8707802a0bb86fb61875ec4b7079cf15e37f79b67a1"
+  },
+  {
+   "path": "tools/E2E/lib/savecheck.ts.bak_t212",
+   "exists": true,
+   "bytes": 8977,
+   "sha256": "8f6c09f64fea53e16adfec4d50d11ac3ca36696e541a41fa84cf1f0f49f92458"
+  },
+  {
+   "path": "tools/E2E/lib/savecheck.ts.bak_t222",
+   "exists": true,
+   "bytes": 9828,
+   "sha256": "de216116341d7e45c9ee99ea57dc5922b93f2870da453e09ac9024286095a093"
+  },
+  {
+   "path": "tools/E2E/lib/saveerr.selftest.js",
+   "exists": true,
+   "bytes": 12108,
+   "sha256": "13f734664e98db1caf5dd73d36a1f6c08f75d1baffb50f006a5e84f2e6efc094"
+  },
+  {
+   "path": "tools/E2E/lib/saveerr.selftest.js.bak_20261203_self0552",
+   "exists": true,
+   "bytes": 11668,
+   "sha256": "020320fe4304efedd7b1274d06c366697aa44a0c69739a8f65b915e097d60346"
+  },
+  {
+   "path": "tools/E2E/lib/saveerr.ts",
+   "exists": true,
+   "bytes": 21391,
+   "sha256": "97cfe1d1a9923e76a93aa792a262f2f9deb37deb6646fcd33f8522c0cb647f95"
+  },
+  {
+   "path": "tools/E2E/lib/saveerr.ts.bak_20261125_scp05u5",
+   "exists": true,
+   "bytes": 18908,
+   "sha256": "adc33f9f8cc581d3b9fcb121741b4884fb4a72f798b29d0b8661c745f6286845"
+  },
+  {
+   "path": "tools/E2E/lib/savehist.selftest.js",
+   "exists": true,
+   "bytes": 3554,
+   "sha256": "79c6a2538af90aebc178d431118f3de897f655d204fd38968634500235441ff8"
+  },
+  {
+   "path": "tools/E2E/lib/savepath.selftest.js",
+   "exists": true,
+   "bytes": 3643,
+   "sha256": "ae4a0f6c5e84d811bc9236570240e8904987d52ac5fe603b3687482f86f09c30"
+  },
+  {
+   "path": "tools/E2E/lib/savepath.ts",
+   "exists": true,
+   "bytes": 4058,
+   "sha256": "48642284a9cce947f1230465204b8c6ede29e9c399e98c3ca2cf775038accb74"
+  },
+  {
+   "path": "tools/E2E/lib/saveprobe.ts",
+   "exists": true,
+   "bytes": 47990,
+   "sha256": "298744685d8d2162c6b418a82e3a4f365fe6123151f1f266e2d78b654b16b7ff"
+  },
+  {
+   "path": "tools/E2E/lib/saveprobe.ts.bak_20261106",
+   "exists": true,
+   "bytes": 14910,
+   "sha256": "c2373fdae5f9572143291ccd7bd59fb2c015746bd92ae950ae2d66e35e306df0"
+  },
+  {
+   "path": "tools/E2E/lib/saveprobe.ts.bak_20261116_scp0104p1",
+   "exists": true,
+   "bytes": 17039,
+   "sha256": "03c39c27d633e20e3da665ed21501647c7bf8d33e7d483726aa1c2b0c4e9720c"
+  },
+  {
+   "path": "tools/E2E/lib/saveprobe.ts.bak_20261119_ssp14u",
+   "exists": true,
+   "bytes": 21009,
+   "sha256": "5e3f7fa1771f7bbf8ce96aa3ccaaf52cc6341cbc737b527cb5419f0718a8ab58"
+  },
+  {
+   "path": "tools/E2E/lib/saveprobe.ts.bak_20261120_scp05u",
+   "exists": true,
+   "bytes": 25032,
+   "sha256": "aaceff9c7db2e08d3a8c43f3b462d4d0a7f900016f20eb5f227042f6ef3d46ab"
+  },
+  {
+   "path": "tools/E2E/lib/saveprobe.ts.bak_20261120_scp05u2",
+   "exists": true,
+   "bytes": 27201,
+   "sha256": "e511a79c57e86347327aafaaf15fbb11be0cf07bb7e91db9343e5176fef816f9"
+  },
+  {
+   "path": "tools/E2E/lib/saveprobe.ts.bak_20261120_ssp14u",
+   "exists": true,
+   "bytes": 21764,
+   "sha256": "d7974dfced10772f28b59b04e6cf7a88c626da986631c01c84ed71ab74f04787"
+  },
+  {
+   "path": "tools/E2E/lib/saveprobe.ts.bak_20261120_ssp14u_r4",
+   "exists": true,
+   "bytes": 27201,
+   "sha256": "e511a79c57e86347327aafaaf15fbb11be0cf07bb7e91db9343e5176fef816f9"
+  },
+  {
+   "path": "tools/E2E/lib/saveprobe.ts.bak_20261125_scp05u4",
+   "exists": true,
+   "bytes": 33066,
+   "sha256": "3dc7b1195c27bb7cb983129ba664839db59ccc20d52f425fb948a2764a0b3a10"
+  },
+  {
+   "path": "tools/E2E/lib/saveprobe.ts.bak_20261125_scp05u5",
+   "exists": true,
+   "bytes": 38617,
+   "sha256": "c049b0a171cadbadc3de015d242200e009eea6e73f3dae9c015b443f59040463"
+  },
+  {
+   "path": "tools/E2E/lib/saveprobe.ts.bak_20261125_scp05u6",
+   "exists": true,
+   "bytes": 44123,
+   "sha256": "72597690000af840dd01a68e152226e60a4cd6c9b9369c5476257e91df1d544b"
+  },
+  {
+   "path": "tools/E2E/lib/saveprobe.ts.bak_20261127_self2214",
+   "exists": true,
+   "bytes": 45254,
+   "sha256": "c09913318d4a3b80411b3f372385371966a4a5aa0f3b07adfb7256807a09083f"
+  },
+  {
+   "path": "tools/E2E/lib/saveprobe.ts.bak_20261201_ssp14u",
+   "exists": true,
+   "bytes": 47208,
+   "sha256": "ace8f1e22ac022d0ffc9b9aa4a9100401fcc13296a4d7ddff2102dfa5c919569"
+  },
+  {
+   "path": "tools/E2E/lib/scenario.selftest.js",
+   "exists": true,
+   "bytes": 7751,
+   "sha256": "1394612e9a4ede783b9894e13f559544a00bd76c0304e10618e4e02f5ff5cd32"
+  },
+  {
+   "path": "tools/E2E/lib/scenario.selftest.js.bak_20261119_unvr4",
+   "exists": true,
+   "bytes": 7120,
+   "sha256": "3a0cbc6bb592be0b8dfda9552ec23a97f48b2fd976f9bc77c0c0511664437e45"
+  },
+  {
+   "path": "tools/E2E/lib/scenario.ts",
+   "exists": true,
+   "bytes": 27124,
+   "sha256": "15fcb02c77ec9b62f9465d66468422b5a6b9f344a8016f32c0bdc929a49fd024"
+  },
+  {
+   "path": "tools/E2E/lib/scenario.ts.bak_20261117_entry",
+   "exists": true,
+   "bytes": 26076,
+   "sha256": "ceee71d69608d904223956eca71a6702094b9dff582ff4e65327d63b4852f740"
+  },
+  {
+   "path": "tools/E2E/lib/scenario.ts.bak_20261119_unvr4",
+   "exists": true,
+   "bytes": 26719,
+   "sha256": "69fbcc7a693f6c160cabe9fc0a3b927b6be88e261536d59124a2fb49641e7898"
+  },
+  {
+   "path": "tools/E2E/lib/share5xx.selftest.js",
+   "exists": true,
+   "bytes": 3635,
+   "sha256": "572a1887bd455a3ac3172cbf317cc522ab5aec3b3abe951dabda5dcd6cf011bd"
+  },
+  {
+   "path": "tools/E2E/lib/share5xx.selftest.js.bak_20261203_self0552",
+   "exists": true,
+   "bytes": 3195,
+   "sha256": "28123e30617e4582ad08264ec9d3ac0f820d6b5364a11445c7013ea89ad3ea5b"
+  },
+  {
+   "path": "tools/E2E/lib/share5xx.ts",
+   "exists": true,
+   "bytes": 1892,
+   "sha256": "2292f92f19fed03160932e7470fab6bcf64567058c6a648e6318b3d21d4005f4"
+  },
+  {
+   "path": "tools/E2E/lib/sheetid.ts",
+   "exists": true,
+   "bytes": 5027,
+   "sha256": "f3b313f7af78a0da2a38dff55a00b6e796ea8cbe736aea229ab92583f5438eae"
+  },
+  {
+   "path": "tools/E2E/lib/shellcheck.selftest.js",
+   "exists": true,
+   "bytes": 4371,
+   "sha256": "bd1292df21310a757a2c65234fb467bba16b5293bfb9517be9bc227e86cf943b"
+  },
+  {
+   "path": "tools/E2E/lib/shellcheck.ts",
+   "exists": true,
+   "bytes": 8326,
+   "sha256": "fdb5fbd046c2357348e5c3b8d3f1f3d1422365239997f1b9d3b2c6f47cd82c25"
+  },
+  {
+   "path": "tools/E2E/lib/smoke-extra.ts",
+   "exists": true,
+   "bytes": 138661,
+   "sha256": "a6466eaf306043c0675f396a450a60c33fbbd2736aa39bdffe7810eb4c83c83c"
+  },
+  {
+   "path": "tools/E2E/lib/smoke-extra.ts.bak_20261104",
+   "exists": true,
+   "bytes": 59877,
+   "sha256": "0f6c0d90085b6bd80e1ade8bc699dd1751b75e08669f7e538051253d276c0a73"
+  },
+  {
+   "path": "tools/E2E/lib/smoke-extra.ts.bak_20261106",
+   "exists": true,
+   "bytes": 68101,
+   "sha256": "6faed171f7abf1cd0ac780f56f40665b3f2671aa635bbc9cbc3220ac5b56a849"
+  },
+  {
+   "path": "tools/E2E/lib/smoke-extra.ts.bak_20261116_scp0104p1",
+   "exists": true,
+   "bytes": 75687,
+   "sha256": "66df491ee53aef0b2d527afca2b1a22480ab3fe94918a1ef3ef30caeb5b96a77"
+  },
+  {
+   "path": "tools/E2E/lib/smoke-extra.ts.bak_20261116_sheetnav",
+   "exists": true,
+   "bytes": 71810,
+   "sha256": "916d76a8d1ff0cdfaf00e1439a1d5bc5eec8367ac5af720d9c4b421030eef183"
+  },
+  {
+   "path": "tools/E2E/lib/smoke-extra.ts.bak_20261117_datacond",
+   "exists": true,
+   "bytes": 79668,
+   "sha256": "2e5f4b243db743699e1a8e76c6c38e66124f84ca114a6c0c7282aaf191b3a5d1"
+  },
+  {
+   "path": "tools/E2E/lib/smoke-extra.ts.bak_20261118_period",
+   "exists": true,
+   "bytes": 87090,
+   "sha256": "da5b9ae9105a2591922d395a3752fb54ae072108ff989da06d2c30abae3024ac"
+  },
+  {
+   "path": "tools/E2E/lib/smoke-extra.ts.bak_20261118_splitper",
+   "exists": true,
+   "bytes": 89646,
+   "sha256": "c752f7a7ce7ac63212b62e29cb4d682da295cf0ce9ef3b63eb21df7f264f0b10"
+  },
+  {
+   "path": "tools/E2E/lib/smoke-extra.ts.bak_20261118_unvr1",
+   "exists": true,
+   "bytes": 89570,
+   "sha256": "f7e45014f9523afb9f0ed6f0457594e31c70ed27eedc9923ef5ac2f38369ceb8"
+  },
+  {
+   "path": "tools/E2E/lib/smoke-extra.ts.bak_20261118_unvr3",
+   "exists": true,
+   "bytes": 89149,
+   "sha256": "54b3984838a2869e9c605092ae337ac74d70629d5ff865080d9976670bb88a6d"
+  },
+  {
+   "path": "tools/E2E/lib/smoke-extra.ts.bak_20261119_scp28u",
+   "exists": true,
+   "bytes": 96598,
+   "sha256": "0097861cad0a5f9382289c238c87ebdf8971df86c4393dd5f76691ea86ba7fdb"
+  },
+  {
+   "path": "tools/E2E/lib/smoke-extra.ts.bak_20261119_unvr4",
+   "exists": true,
+   "bytes": 94558,
+   "sha256": "cce4d94a78f2e1d718b1a065d435e42be74bb6fb43c509c35c4878bfd37e3aca"
+  },
+  {
+   "path": "tools/E2E/lib/smoke-extra.ts.bak_20261120_scp28u2",
+   "exists": true,
+   "bytes": 97610,
+   "sha256": "67dea1d46adbdbf8adee82950dadc4dd53c15464db329856df1a23f1eef5134b"
+  },
+  {
+   "path": "tools/E2E/lib/smoke-extra.ts.bak_20261120_scp28u3",
+   "exists": true,
+   "bytes": 102020,
+   "sha256": "520453275d233afe856204eb1845672819c27e42a70f0c8c931537a7cb5a4edf"
+  },
+  {
+   "path": "tools/E2E/lib/smoke-extra.ts.bak_20261120_scp28u4",
+   "exists": true,
+   "bytes": 103678,
+   "sha256": "97393859368683483d71f3edfee70c9066ccda2b0a7ac042718ef33f173214ac"
+  },
+  {
+   "path": "tools/E2E/lib/smoke-extra.ts.bak_20261120_scp28u5",
+   "exists": true,
+   "bytes": 104118,
+   "sha256": "2d96433a54b3d0156852f50448a9e0e27345a27b260252b4fc91c2122b9a3be5"
+  },
+  {
+   "path": "tools/E2E/lib/smoke-extra.ts.bak_20261120_scp28u6",
+   "exists": true,
+   "bytes": 104214,
+   "sha256": "ec3e12e7ce51734bbef7081719405d8dc2112902162a70f22c9643bb849bfe11"
+  },
+  {
+   "path": "tools/E2E/lib/smoke-extra.ts.bak_20261126_drill",
+   "exists": true,
+   "bytes": 105275,
+   "sha256": "0b1b42beeaa7b95f55b2b5f2da39ca0e453e3536281209dd957d0627fdccea55"
+  },
+  {
+   "path": "tools/E2E/lib/smoke-extra.ts.bak_20261126_sheet",
+   "exists": true,
+   "bytes": 104750,
+   "sha256": "c95a7ddac895ee3fe4cada48a6468a7a41401eea52a6f480fc005a0f2b610c04"
+  },
+  {
+   "path": "tools/E2E/lib/smoke-extra.ts.bak_20261126_t663",
+   "exists": true,
+   "bytes": 110456,
+   "sha256": "282cde64dcee2f7616d54c06f6b193205ea5a40f578bc92a3c4b810936c89e86"
+  },
+  {
+   "path": "tools/E2E/lib/smoke-extra.ts.bak_20261127_scp05u8",
+   "exists": true,
+   "bytes": 116272,
+   "sha256": "2cbae52756239a5428e181cdd0d7512cbb9e7328eb519d0cb7e3c7f9244a32e8"
+  },
+  {
+   "path": "tools/E2E/lib/smoke-extra.ts.bak_20261201_condmemo",
+   "exists": true,
+   "bytes": 118275,
+   "sha256": "d4480c76d310ab945be59ede127f0c38b0c7884dfa2d5ab6dd17023d386b8edd"
+  },
+  {
+   "path": "tools/E2E/lib/smoke-extra.ts.bak_20261202_self0742",
+   "exists": true,
+   "bytes": 123496,
+   "sha256": "1113c69d7b4a5b0ae6ac07a0912d15e9ff27cb5519f8ff85870e51c55485211d"
+  },
+  {
+   "path": "tools/E2E/lib/smoke-extra.ts.bak_20261202_self0814",
+   "exists": true,
+   "bytes": 123887,
+   "sha256": "1521ffd43bdd9d79ae62eef730b2f0932909aed726ab831e62c2c9ab50bb8cb4"
+  },
+  {
+   "path": "tools/E2E/lib/smoke-extra.ts.bak_20261202_self0855",
+   "exists": true,
+   "bytes": 129813,
+   "sha256": "7645c308d83df3bf6391ec6f9ebfb62a57a764f823bab67e5b7b978f89244a34"
+  },
+  {
+   "path": "tools/E2E/lib/smoke-extra.ts.bak_20261202_self0916",
+   "exists": true,
+   "bytes": 135440,
+   "sha256": "1930e37e264d943753a976704e28606019d41b65c1466599edcbc5646493bd70"
+  },
+  {
+   "path": "tools/E2E/lib/smoke-extra.ts.bak_20261202_self0928",
+   "exists": true,
+   "bytes": 135927,
+   "sha256": "cab859891c65b9d56cf93912d40ac2b375ba6cd0603030dc3921e211bce4b966"
+  },
+  {
+   "path": "tools/E2E/lib/smoke-extra.ts.bak_20261203_self1251",
+   "exists": true,
+   "bytes": 137492,
+   "sha256": "cc8eee2830aa1f723f782c4d557bfd10ef47ddd26fc1a073d779947dcad0d9c5"
+  },
+  {
+   "path": "tools/E2E/lib/smoke-extra.ts.bak_20261203_self1300",
+   "exists": true,
+   "bytes": 137788,
+   "sha256": "183aeddfa082d5f1884502ac2880c25a5c809ccbfbebf1ba6bbb5edb7961d4f9"
+  },
+  {
+   "path": "tools/E2E/lib/snap.selftest.js",
+   "exists": true,
+   "bytes": 3094,
+   "sha256": "536a3de34db7d2108bb1511b177173880a4e62d7fff2a93be5a31e4491a06710"
+  },
+  {
+   "path": "tools/E2E/lib/snap.ts",
+   "exists": true,
+   "bytes": 15039,
+   "sha256": "c759b222eaf2041117e3d5e60f26fc0f15c050c89fadf11210248f28caf044d5"
+  },
+  {
+   "path": "tools/E2E/lib/snap.ts.bak_20261118_rows",
+   "exists": true,
+   "bytes": 11847,
+   "sha256": "79b1be2514e1b366db878648459f8581d69e1cf9bf7f02b049e6c57cd1516306"
+  },
+  {
+   "path": "tools/E2E/lib/snap.ts.bak_20261119_t348",
+   "exists": true,
+   "bytes": 12959,
+   "sha256": "faf555ae6441c1fb284cca332e1f5016a5ba2d0b2661bc2664cdbbfc52db2694"
+  },
+  {
+   "path": "tools/E2E/lib/sumcheck.selftest.js",
+   "exists": true,
+   "bytes": 1764,
+   "sha256": "056c38f0c44331194d12726710222aead69c3373d6756620b9a3beb7cf193712"
+  },
+  {
+   "path": "tools/E2E/lib/sumcheck.ts",
+   "exists": true,
+   "bytes": 1172,
+   "sha256": "32d807bf9694a7f1cecb350398abf6f240c4f2fab6f64cef5202f7f0a4aabecc"
+  },
+  {
+   "path": "tools/E2E/lib/viewcheck.selftest.js",
+   "exists": true,
+   "bytes": 3227,
+   "sha256": "cba27263a9d5a1a6eef589de579d220827a1a77379dc639e469c1a3d7cc46b20"
+  },
+  {
+   "path": "tools/E2E/lib/viewcheck.ts",
+   "exists": true,
+   "bytes": 5008,
+   "sha256": "b5912f049ee2024b1e6cac868da2b8525421e83a528e3245e2e6033c7695eee9"
+  },
+  {
+   "path": "tools/E2E/lib/writeguard.ts",
+   "exists": true,
+   "bytes": 6264,
+   "sha256": "1de95103661cd13f3bb88dd9c1234b1388a53a4f9b3473c5f4f4283ab2ca59e5"
+  },
+  {
+   "path": "tools/E2E/lib/writeguard.ts.bak_20261120_read",
+   "exists": true,
+   "bytes": 5238,
+   "sha256": "09fcf8a005edcbd859073bac762f4b3f48b62a8cef3c2896cbafbc080176ed80"
+  },
+  {
+   "path": "tools/E2E/lib/writeguard.ts.bak_20261202_s5",
+   "exists": true,
+   "bytes": 5720,
+   "sha256": "2ce53d568c25278b10ee4ed2304a7a55947e131a3833a759c90031aea0336285"
+  },
+  {
+   "path": "tools/VibeManager/test/t_vibe_merge.js",
+   "exists": true,
+   "bytes": 14666,
+   "sha256": "979f5ad0acee77ec5f122915e716cf0967dc2bcb923e9f4f542cfa439d722beb"
+  },
+  {
+   "path": "tools/VibeManager/test/t_chain_abort.js",
+   "exists": true,
+   "bytes": 3503,
+   "sha256": "1a007946af9123c153945f422547612305f991fd1b90a197278dfdfd64053462"
+  },
+  {
+   "path": "tools/VibeManager/test/t_claude_login.js",
+   "exists": true,
+   "bytes": 5276,
+   "sha256": "d21c30b3855e9f31f26b52fb7bf23297a4ec978af617b4af9e0250af5fbba088"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_decide.js",
+   "exists": true,
+   "bytes": 5319,
+   "sha256": "b707d16f8fc1e4e4fb8c1daac306b60a89209a282afadfbcc8ef8ba81b5f4590"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_selfcheck.js",
+   "exists": true,
+   "bytes": 26592,
+   "sha256": "2495eb8bd535ba7d3be7f70c89d7dffd58051bbdd747507ac8b76248e2d13214"
+  },
+  {
+   "path": "tools/VibeManager/test/t_reload_block_ask.js",
+   "exists": true,
+   "bytes": 7102,
+   "sha256": "9611409838d64c22d097fe568efd6f9348c31f1c41dfa0beaee68ffcd55a162a"
+  },
+  {
+   "path": "tools/VibeManager/test/t_tiptheme.js",
+   "exists": true,
+   "bytes": 4188,
+   "sha256": "0d3c87659602fe0d6828b7f271eac096e9eee71ac9f51ce521ff8e3a6a98fa40"
+  },
+  {
+   "path": "tools/VibeManager/test/t_vma_restore.js",
+   "exists": true,
+   "bytes": 11443,
+   "sha256": "a5e87320573ba455f291408fb93fe97601cb8be482a8d338b9e0536feb64aa80"
+  },
+  {
+   "path": "tools/VibeManager/test/t_wb_free.js",
+   "exists": true,
+   "bytes": 21774,
+   "sha256": "e7e401e9ca0f3011e6c2579d55a9e4a2071328cf27a77af366bd7617d050ad9e"
+  },
+  {
+   "path": "tools/VibeManager/test/t_wb_load.js",
+   "exists": true,
+   "bytes": 6279,
+   "sha256": "86cee88f567380e14dc6a0a6e5b11145650a422d6d0d94e859f346bee36b8ec0"
+  },
+  {
+   "path": "tools/VibeManager/test/t_wb_vma_resume.js",
+   "exists": true,
+   "bytes": 5859,
+   "sha256": "7069c66dfe9ac2aa0af416121a5c5322ee3a56a82c622f900ca281ae4f2257ba"
+  },
+  {
+   "path": "tools/VibeManager/test/t_wb_vmu_twin.js",
+   "exists": true,
+   "bytes": 4742,
+   "sha256": "1364fc3f396853b1bdadb14c1e6d696c2a71ec8779241b2538e5cc35a50cbcfd"
+  },
+  {
+   "path": "tools/VibeManager/test/t_apply_stale_code.js",
+   "exists": true,
+   "bytes": 14722,
+   "sha256": "006ea61c80b76c538447c7eaa51e9662e29a38adde5aed8f2b23307b6de553f8"
+  },
+  {
+   "path": "tools/VibeManager/test/t_backup_push.js",
+   "exists": true,
+   "bytes": 6711,
+   "sha256": "816ad7befba7b09027aafda214eec0904c5d2b0a7d7a845877c9373f59cd88e0"
+  },
+  {
+   "path": "tools/VibeManager/test/t_chain_loop.js",
+   "exists": true,
+   "bytes": 22306,
+   "sha256": "cb7331319a2c8ba307dd455d30e194e2234edcbe0bcb9ffe8778c211fe9226be"
+  },
+  {
+   "path": "tools/VibeManager/test/t_chain_resume.js",
+   "exists": true,
+   "bytes": 15665,
+   "sha256": "33636d6ebebaf119537b2d3c73a1588e4a82023dbb8d6d5038950694245f5dba"
+  },
+  {
+   "path": "tools/VibeManager/test/t_chain_skip_post.js",
+   "exists": true,
+   "bytes": 9164,
+   "sha256": "cd29227b81a38cf7d50acae7907ca8b025ca1c60434e9028a38439b0b9bcb3f8"
+  },
+  {
+   "path": "tools/VibeManager/test/t_cloud_reveal.js",
+   "exists": true,
+   "bytes": 4338,
+   "sha256": "664502c511fc35acb82594f2ba84b5470716d6a709e16652bf17da409487d049"
+  },
+  {
+   "path": "tools/VibeManager/test/t_decide_popup_np.js",
+   "exists": true,
+   "bytes": 9972,
+   "sha256": "42a837abbf4c9b86f606a37caa31a1c2e1b689d4e6417274e74955a79a724103"
+  },
+  {
+   "path": "tools/VibeManager/test/t_flow_repair_open.js",
+   "exists": true,
+   "bytes": 3879,
+   "sha256": "6ee2e778da7ce25322cf9373b287fd06292fe75b0290af528cd7b54b35b50cf1"
+  },
+  {
+   "path": "tools/VibeManager/test/t_fs_retry.js",
+   "exists": true,
+   "bytes": 7380,
+   "sha256": "81d928f9c107186910f18806f9a4008ccfa43af31ed829609c7b930c96fd6788"
+  },
+  {
+   "path": "tools/VibeManager/test/t_hist_console.js",
+   "exists": true,
+   "bytes": 16563,
+   "sha256": "51ae1dc40defa4ce3d03b032322d3a420baecd1edcd39946ab577ca9dda9130c"
+  },
+  {
+   "path": "tools/VibeManager/test/t_hist_own.js",
+   "exists": true,
+   "bytes": 3596,
+   "sha256": "607eaab26f9d205f9e0a9f319bacedb1839464b17058d3bd0c6d27fe24d57813"
+  },
+  {
+   "path": "tools/VibeManager/test/t_job_autodel.js",
+   "exists": true,
+   "bytes": 10399,
+   "sha256": "7edc07a954cf9d95ddec18fedc27b3df650daf6de80de7a5ee8fb1543fec0548"
+  },
+  {
+   "path": "tools/VibeManager/test/t_job_mirror.js",
+   "exists": true,
+   "bytes": 8838,
+   "sha256": "5f6233d3fd0263844aea39340c0075c3b467b1b75e763d1aa02dab6f1494e93c"
+  },
+  {
+   "path": "tools/VibeManager/test/t_job_resume.js",
+   "exists": true,
+   "bytes": 14928,
+   "sha256": "0228881d6dbc4daecd4204a689258096acaaa47e90af95a2d2d5bae053f1d5d6"
+  },
+  {
+   "path": "tools/VibeManager/test/t_job_runner.js",
+   "exists": true,
+   "bytes": 24502,
+   "sha256": "fff8c52eeb90f93e4e11f6e51f5803b82654151da5ce5a617ce65bedbf0fe0c2"
+  },
+  {
+   "path": "tools/VibeManager/test/t_job_unv.js",
+   "exists": true,
+   "bytes": 5421,
+   "sha256": "3992c7f5e535257aa511b63bf77998693e503ad4647c565f45ff534b33f1958d"
+  },
+  {
+   "path": "tools/VibeManager/test/t_job_verdict.js",
+   "exists": true,
+   "bytes": 22105,
+   "sha256": "461a12fd4cb588444e459927adfbcccff7fce4d9489c25f8f541e44ec7dc104b"
+  },
+  {
+   "path": "tools/VibeManager/test/t_offthread.js",
+   "exists": true,
+   "bytes": 9081,
+   "sha256": "e55269aa17405497bb257a4e63a76aa4ccaeb5131843d03b9d953c3a64388839"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_ccwork.js",
+   "exists": true,
+   "bytes": 5723,
+   "sha256": "42b03c9d03715c564096d7045b356ec3d1db220b953278f1bb9281e7e6a4d8f9"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_history.js",
+   "exists": true,
+   "bytes": 38687,
+   "sha256": "e90e92260e212195749003e6da0f3d21ba2fd1195cae540d9658359bebe09003"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_history_kind.js",
+   "exists": true,
+   "bytes": 35701,
+   "sha256": "739f5671561b337e60f5692e9a47847164b7e9bd501657f7473fc907299b3f9b"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_improve.js",
+   "exists": true,
+   "bytes": 59952,
+   "sha256": "79b21bfc7032713f44444940ed46395b1e28bcf28afe3b0f3f0a5e42cf5b602f"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_inc_time.js",
+   "exists": true,
+   "bytes": 1832,
+   "sha256": "818975f99c7607eaa9fb90fe466f46f0be78f7a7f9d12723b99c698b50756d52"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_ladder.js",
+   "exists": true,
+   "bytes": 67151,
+   "sha256": "1e12cb4fe601a2f323a77a1524730f7987ffe8b544c9861b004fe6c9052417ac"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_unv.js",
+   "exists": true,
+   "bytes": 3515,
+   "sha256": "2284b8800b96f444e736fd6b7863e89a09cb5af7a75d7f0af9d8dd07934f7b9b"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_usercheck.js",
+   "exists": true,
+   "bytes": 193384,
+   "sha256": "ec3a6146bcc5968510d88808f336db7f3fdbde7c72ef41ca69c2a6d2024977e0"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_viewlist.js",
+   "exists": true,
+   "bytes": 17130,
+   "sha256": "937c360d754215185a0f68038de22474f2c53535b5fdf7cc65beaaafd9bcf619"
+  },
+  {
+   "path": "tools/VibeManager/test/t_proc_registry.js",
+   "exists": true,
+   "bytes": 6752,
+   "sha256": "b494497b7cf733ec56e022c4063acce41d610fee9c29fe8ef16d6ab3c9e68468"
+  },
+  {
+   "path": "tools/VibeManager/test/t_project_switch.js",
+   "exists": true,
+   "bytes": 11381,
+   "sha256": "4f39bf309f7fbb2fb29c78c9336f244448a16c3728465e73ce3092b9ef65d6b6"
+  },
+  {
+   "path": "tools/VibeManager/test/t_reap_orphans.js",
+   "exists": true,
+   "bytes": 4176,
+   "sha256": "42fa70ab4eadfa9ab26dfee5e3b7894797a0c595e9e71331c2e533ae99126980"
+  },
+  {
+   "path": "tools/VibeManager/test/t_resume_failed.js",
+   "exists": true,
+   "bytes": 16272,
+   "sha256": "d494623ded162d558bc597252cbb98a93954a6aab6c8cb38133d4cf99abfd42e"
+  },
+  {
+   "path": "tools/VibeManager/test/t_resume_inner.js",
+   "exists": true,
+   "bytes": 14767,
+   "sha256": "0dea11e5c2412effcaab308fda1e0e0083d4ab9b0d58b2ecea8cfe5f1246f5d3"
+  },
+  {
+   "path": "tools/VibeManager/test/t_run_all_fastenv.js",
+   "exists": true,
+   "bytes": 2142,
+   "sha256": "fc80f6da9e3414870fc54058e0eff778c2dbf1c8e81bd86e9555405a08cce453"
+  },
+  {
+   "path": "tools/VibeManager/test/t_run_end.js",
+   "exists": true,
+   "bytes": 22723,
+   "sha256": "81738a7376a9457a346e2a62d9747efc3884c54ca86d9c0bad9ec7747ce6ce52"
+  },
+  {
+   "path": "tools/VibeManager/test/t_status_ask.js",
+   "exists": true,
+   "bytes": 2811,
+   "sha256": "8d6ef285d0a01722ae613acabe8d18226a3ce022629bdbbf2acee488eb2a3cbc"
+  },
+  {
+   "path": "tools/VibeManager/test/t_sugg_reply.js",
+   "exists": true,
+   "bytes": 2560,
+   "sha256": "3b67a7708cf294d868270b8bbb0a393b6a3d3b0c8db130ef033135db7f9cfa02"
+  },
+  {
+   "path": "tools/VibeManager/test/t_task_pick.js",
+   "exists": true,
+   "bytes": 34257,
+   "sha256": "4b7ef970b5d6bd8ab66f592133ffba0931054cff3989081fda22522814bb94a9"
+  },
+  {
+   "path": "tools/VibeManager/test/t_task_pick_edge.js",
+   "exists": true,
+   "bytes": 13019,
+   "sha256": "bc595a9546ebe629ad6a4c9cc0af5de7f98e958ed7ec8017993adf9f235fcbde"
+  },
+  {
+   "path": "tools/VibeManager/test/t_usercheck_u17_u28.js",
+   "exists": true,
+   "bytes": 8252,
+   "sha256": "677ffc54c9f5909db4677bf8df0c3e228a18f4c1fbe1c2e862b988c7ef687279"
+  },
+  {
+   "path": "tools/VibeManager/test/t_verify_fresh.js",
+   "exists": true,
+   "bytes": 1898,
+   "sha256": "d3c903f6c03bab8d92c9b95de45c41551dd1f937f902554c384511f6af6b095e"
+  },
+  {
+   "path": "tools/VibeManager/test/t_vision_history.js",
+   "exists": true,
+   "bytes": 4108,
+   "sha256": "48d33aedd5fd0ed15c8d6ec57dd02d7a04a879c0d0497cdf3a3d3eeccc0877b0"
+  },
+  {
+   "path": "tools/VibeManager/test/t_vma_replay_scroll.js",
+   "exists": true,
+   "bytes": 1814,
+   "sha256": "77afed70b7eb7296b5f036027f0671afd4d649a955620ac2fb155a128a7f6566"
+  },
+  {
+   "path": "tools/VibeManager/test/t_vma_vmo_label.js",
+   "exists": true,
+   "bytes": 4175,
+   "sha256": "4c7838d67198d28a575028488565c31fb4aad634b6ff02661886d706802bb10f"
+  },
+  {
+   "path": "tools/VibeManager/test/t_vma_win_label.js",
+   "exists": true,
+   "bytes": 4501,
+   "sha256": "04b5e8e09a50abeaeb09c94c876f95dde2ed6efc84a3f602b2f0277074d443ee"
+  },
+  {
+   "path": "tools/VibeManager/test/t_vq_route.js",
+   "exists": true,
+   "bytes": 5872,
+   "sha256": "a0f4fc3568e5dbaa398a0629a48b60aad6b0b612f48399b010101aae7e5888ee"
+  },
+  {
+   "path": "tools/VibeManager/test/t_wb_ask_list.js",
+   "exists": true,
+   "bytes": 3826,
+   "sha256": "cca7baaf91d8f46beed0f74dd1fcd73a42334fca910a3c714047c30924f9aa6d"
+  },
+  {
+   "path": "tools/VibeManager/test/t_wb_ccview.js",
+   "exists": true,
+   "bytes": 27584,
+   "sha256": "5edfcd667e754c6585762f39d639cfba4cc5ad18e9c7b6f554443751a3df1019"
+  },
+  {
+   "path": "tools/VibeManager/test/t_wb_claude_end.js",
+   "exists": true,
+   "bytes": 1552,
+   "sha256": "d3c570be89e8886ee7460845f1e6765e927feb736e0ac905f1f1ef27abd0a2da"
+  },
+  {
+   "path": "tools/VibeManager/test/t_wb_donemark.js",
+   "exists": true,
+   "bytes": 6901,
+   "sha256": "5548a3d54ec408b2748e3b411c039ffd963b96c977d7516fcccbfda96915d877"
+  },
+  {
+   "path": "tools/VibeManager/test/t_wb_jobstop.js",
+   "exists": true,
+   "bytes": 9036,
+   "sha256": "dd3ed844023f97e25e489d1dd3acb77887f52b48718f2e0e74aa6797fa288fe0"
+  },
+  {
+   "path": "tools/VibeManager/test/t_wb_late.js",
+   "exists": true,
+   "bytes": 5069,
+   "sha256": "82fef89b46abfbeb165cb080d42fa7ab267897f6f0a337b397bf9d1e54f43b72"
+  },
+  {
+   "path": "tools/VibeManager/test/t_wb_logname.js",
+   "exists": true,
+   "bytes": 3198,
+   "sha256": "e1611aae89222f0ecaa4e72299a974c2611d5d4faf2de160f0228390b7aef1d3"
+  },
+  {
+   "path": "tools/VibeManager/test/t_wb_openscreen.js",
+   "exists": true,
+   "bytes": 3151,
+   "sha256": "8ed120be07cf14107479b8eac01dc6b112a21f9d3830993c18eb5d3fe66b28e5"
+  },
+  {
+   "path": "tools/VibeManager/test/t_wb_priority.js",
+   "exists": true,
+   "bytes": 5207,
+   "sha256": "5b8e31882b04df12fcf2fd2c4ffdedde3b7507ba3ee55960611749b81fd3479f"
+  },
+  {
+   "path": "tools/VibeManager/test/t_wb_project_head.js",
+   "exists": true,
+   "bytes": 7577,
+   "sha256": "6fe07012eb8e57d82236d655f33cde0e296be41c3a383813fe8e5e260cebfbe9"
+  },
+  {
+   "path": "tools/VibeManager/test/t_wb_resultdone.js",
+   "exists": true,
+   "bytes": 7779,
+   "sha256": "3e0df770e3926eb61ccfea87fec06bac1a455489834d65cac5b01b0491adf8b5"
+  },
+  {
+   "path": "tools/VibeManager/test/t_wb_stopmark.js",
+   "exists": true,
+   "bytes": 4375,
+   "sha256": "d2e438d3187e68e2550cd649c4964d00247888883a663146e4dc04641a39931c"
+  },
+  {
+   "path": "tools/VibeManager/test/t_wb_vma_bgonly.js",
+   "exists": true,
+   "bytes": 10863,
+   "sha256": "2f09ccf259fd0751ec25b5b148709737f2ad7913636f9748c7eef82e2ad7bdef"
+  },
+  {
+   "path": "tools/VibeManager/test/t_wb_vma_style.js",
+   "exists": true,
+   "bytes": 18466,
+   "sha256": "2fb61f1b3c74e637d01360a752f40d13deeaf8a0e6e90ad1dec070c81901bc7e"
+  },
+  {
+   "path": "tools/VibeManager/test/t_webview_kit.js",
+   "exists": true,
+   "bytes": 10393,
+   "sha256": "a7993a1fd727ff3ccbc2244bc955ea05cf7298839a82d52c410a136035b0a4f1"
+  },
+  {
+   "path": "tools/VibeManager/test/t_webview_syntax.js",
+   "exists": true,
+   "bytes": 48575,
+   "sha256": "a2d5330d56ec81930e63a8cae038365bde56b7e99b1338485aafb0be411282f1"
+  },
+  {
+   "path": "tools/VibeManager/test/t_webview_theme_sel.js",
+   "exists": true,
+   "bytes": 9339,
+   "sha256": "41a42c0a6f639b3872d7d611b3724843a70351471f107a5586736c1a59f830a5"
+  },
+  {
+   "path": "tools/VibeManager/test/t_job_dup.js",
+   "exists": true,
+   "bytes": 9533,
+   "sha256": "5c63e286f1420327ef7aca627651ab3195ecc5a0cd04889235b5e9b8d701ab77"
+  },
+  {
+   "path": "tools/VibeManager/test/t_job_list.js",
+   "exists": true,
+   "bytes": 4983,
+   "sha256": "e3e09ec5bc0b36a291b3cf36e2084f8ba5c500714aec3975af3e4832c0c974ea"
+  },
+  {
+   "path": "tools/VibeManager/test/t_job_par.js",
+   "exists": true,
+   "bytes": 19828,
+   "sha256": "93be5034fe5fee69c252e8f99cfbd3de277121e8c9faaaae891a058164e09624"
+  },
+  {
+   "path": "tools/VibeManager/test/t_job_prog.js",
+   "exists": true,
+   "bytes": 2472,
+   "sha256": "80f96eb55564e67515b242207bb05a9e30811648f8009fdd80d10b07530b332c"
+  },
+  {
+   "path": "tools/VibeManager/test/t_job_tidy.js",
+   "exists": true,
+   "bytes": 2193,
+   "sha256": "c0b09ffce97b7ed38895057d354cebdfcef7556c1475ec050706ab4aef3d3c36"
+  },
+  {
+   "path": "tools/VibeManager/test/t_jobs_focus.js",
+   "exists": true,
+   "bytes": 6622,
+   "sha256": "6e4762b57b5f5ad07672bfad03a56ada5042799c49ec7464dcb4d345c8bd079f"
+  },
+  {
+   "path": "tools/VibeManager/test/t_jobs_prog_scroll.js",
+   "exists": true,
+   "bytes": 7957,
+   "sha256": "b2b3b9a3439d34537fe2a8e4fceb35631cd7611b56919e1ccd0c85e6fd771c7d"
+  },
+  {
+   "path": "tools/VibeManager/test/t_jobs_recent.js",
+   "exists": true,
+   "bytes": 3525,
+   "sha256": "9f1d2a51e3f29b6a13c77c142eafc85a6cfa82cec749eedaeec5303705b6fff1"
+  },
+  {
+   "path": "tools/VibeManager/test/t_lk_job.js",
+   "exists": true,
+   "bytes": 8154,
+   "sha256": "7575a4dc0fad7bdda58f4a1884dc6254fedad85f5cbd151b75217fbfeafbaa28"
+  },
+  {
+   "path": "tools/VibeManager/test/t_om_job.js",
+   "exists": true,
+   "bytes": 6931,
+   "sha256": "eeb3ba935a0dcb068cc876d58454fe0f85f0484028816c5c6c47b2a5df2c9f38"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+   "exists": true,
+   "bytes": 17621,
+   "sha256": "d8fd5bc69c4e01a41bbf01e8292e4c6ba57109ddd8ec477f983476bd700ab052"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_selfapply.js",
+   "exists": true,
+   "bytes": 60339,
+   "sha256": "206f9585ea8384e190fffdb41dcf5202de58790579c26c84b8e8306d1dd58fb2"
+  },
+  {
+   "path": "tools/VibeManager/test/t_perf_job.js",
+   "exists": true,
+   "bytes": 18435,
+   "sha256": "7d8125d6ec337f62f3f71105cc2a3ae602e15cdfdea83f83f24042645c7a5035"
+  },
+  {
+   "path": "tools/VibeManager/test/t_uidesign_job.js",
+   "exists": true,
+   "bytes": 13888,
+   "sha256": "30a2ae15144604fd32066328d7199b348d22a09757c00d40594b4144cfbba1ca"
+  },
+  {
+   "path": "tools/VibeManager/test/t_um_job.js",
+   "exists": true,
+   "bytes": 9492,
+   "sha256": "28a7f0c3c8620b9d5d6ff4a6f95f81432f6712d997e93b9cf905b4d2bcca103f"
+  },
+  {
+   "path": "tools/VibeManager/test/t_vi_job.js",
+   "exists": true,
+   "bytes": 6475,
+   "sha256": "15642023e6c2d72a9bf1c77c8169a2e6b20511d8dcd64bf5cea3274a12cc42c4"
+  },
+  {
+   "path": "tools/VibeManager/test/t_chain_runner.js",
+   "exists": true,
+   "bytes": 20178,
+   "sha256": "82824b3d933cc20a4b887525b3d43af0eead9d903f436fd1ec4a2b57f0147f5f"
+  },
+  {
+   "path": "tools/VibeManager/orch-sessionwork.js",
+   "exists": true,
+   "bytes": 19435,
+   "sha256": "aee3303635e5a99c1dcae4d8e4d929eef5f1584c851f71ce9d18643e45d89989"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_proptarget.js",
+   "exists": true,
+   "bytes": 9197,
+   "sha256": "191390948bc37c9bdbfb3d5640c25c23f77ae765276b770ea1a7f6c06cca272e"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_sessionwork.js",
+   "exists": true,
+   "bytes": 9719,
+   "sha256": "bc486b14e7d70bf1ad7f6298753c02448da1460ed3aa32d6508800915f8f150e"
+  },
+  {
+   "path": "tools/Harness/verify/spec_scan.py",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/Harness/prompts/vmo_work_spec.md",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "tools/Harness/rules/spec_scan_ignore.csv",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p11/na_tools.py",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p11/na_tools.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p11/flow_test.py",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p11/flow_test.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p11/gate1_run_all.txt",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p11/gate2_selfcheck.txt",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p11/gate3_paths.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p11/gate4_factpack.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p11/gate5_ledger.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p11/gate6_assets.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p11/changed_outside.md",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p11/git_same.md",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p11/REPORT.md",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p11/_doc_style",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  }
+ ]
+}

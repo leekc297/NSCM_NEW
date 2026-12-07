@@ -51,7 +51,7 @@ chk('⑩ VMU 탭 줄 Log 탭 오른쪽에 같은 상자(12-04 VMU 적용, 11:1x 
 chk('⑩ 1줄 말줄임 + 펼침 = 아래로 덮음, 스크롤', css.includes('.rtabs .ccpin.tpin>.ccpb{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;') && /\.rtabs \.ccpin\.tpin>\.ccpb\.open\{position:absolute;[^}]*max-height:40vh;overflow-y:auto/.test(css));
 chk('⑩ 탭 줄 상자 = Console 로 옮기지 않음 · 두 번 누름 이동 보정 없음 · 다른 탭이면 숨김', /if\(p&&p\.classList\.contains\('tpin'\)\)\{ccPinBind\(p\);return p;\}/.test(hv) && /const ph=p\.classList\.contains\('tpin'\)\?0:/.test(hv) && /if\(!c\.clientHeight\)\{if\(p\.classList\.contains\('tpin'\)\)p\.hidden=true;return;\}/.test(hv));
 // 2026-12-04 사용자 지시 '응답 중 상단 스피너 = 아이콘 색 이중 진자가 불규칙하게 움직이는 애니메이션'
-chk('⑪ 상단 응답 중 표시 = 이중 진자 그림(스피너 없음) · VMA, VMU 둘 다', [hv, hu].every(h => /<span id="busy"><svg class="dpend" id="dpend"[^>]*><circle class="dpv"[^>]*\/><line id="dpL1"\/><line id="dpL2"\/><circle id="dpB1"[^>]*\/><circle id="dpB2"[^>]*\/><\/svg><span class="label">/.test(h) && !/<span id="busy"><span class="spinner">/.test(h)));
+chk('⑪ 상단 응답 중 표시 = 이중 진자 그림(스피너 없음) · VMA, VMU 둘 다', [hv, hu].every(h => /<span id="busy"><svg class="dpend" id="dpend"[^>]*><line id="dpL1"\/><line id="dpL2"\/><circle id="dpB2"[^>]*\/><circle class="dpv" r="1.5"\/><circle id="dpB1" r="1.5"\/><circle class="dpc" id="dpB1c" r="0.65"\/><\/svg><span class="label">/.test(h) && !/<span id="busy"><span class="spinner">/.test(h)));
 chk('⑪ 색 = 아이콘 색(--vm)', css.includes('#busy .dpend{width:16px;height:16px;flex:none;overflow:visible;color:var(--vm)}') && css.includes('#busy .dpend circle{fill:currentColor}'));
 chk('⑪ 응답 중 켜짐/꺼짐에 맞춰 돌고 멈춤', hv.includes("b.classList.toggle('on',on);$('pbox').classList.toggle('busy',on);if(typeof dpRun==='function')dpRun(on);"));
 { const m = hv.match(/const DP=\{[\s\S]*?\nfunction dpRun\(on\)\{[^\n]*\}\}/); let pos = []; let ok2 = false;
@@ -103,4 +103,6 @@ chk('④ 어두운 테마 글자색 = 결론 밖 #d4d4d4, 결론 #fff', /body\.v
 chk('④ Console, 상자, 통과 글자 = 테마 글자색', /body\.vma #chat,[^{]*body\.vma \.ccv[^{]*\{color:var\(--vmafg\)\}/.test(css) && /body\.vma \.ok,[^{]*body\.vma \.ccr\.sh \.ocok\{color:var\(--vmafg\)\}/.test(css));
 const boxRule = css.lastIndexOf('body.vma .ccio,body.vma .ccpre,body.vma .ccdiff{font-size:10px');
 chk('⑤ Bash IN/OUT, Edit 좌우 상자 글자 = 10px(앞 11px 규칙보다 뒤)', boxRule > css.indexOf('body.vma .ccio,body.vma .ccpre,body.vma .ccdiff,body.vma .ccsub'));
+// 2026-12-04 13:19 사용자 지시 '이중진자의 동그라미 사이즈와 선 두께를 지금의 반으로': 선 1.4 → .7(상단, 진행 줄 둘 다)
+{ const w = require('fs').readFileSync(path.join(dir, 'workbench.js'), 'utf8'); chk('⑯ 이중진자 선 두께 .7(1.4 의 반), 1.4 남은 곳 없음', w.includes('#busy .dpend line{stroke:currentColor;stroke-width:.7;') && w.includes('.ccsp .dpend line{stroke:currentColor;stroke-width:.7;') && !/\.dpend line\{[^}]*stroke-width:1\.4/.test(w)); }
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

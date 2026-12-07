@@ -1,0 +1,166 @@
+{
+  "id": "20261205195310_SELF",
+  "at": "2026-12-05T19:53:10+09:00",
+  "ms": 1796467990412,
+  "source": "self",
+  "status": "applied",
+  "sig": "게이트 n n 측정 rn rn",
+  "title": "게이트 1~6 측정(전경 실행, 생성 로그 대상 제외)",
+  "evidence": "앞 안 20261205195136_SELF 가 19:52:24 준비 확인에서 '대상 파일 없음: %TEMP%/p11_gates/g6.log' 로 실패함. orch-proptarget.js:83 은 %TEMP% 경로를 존재 여부로만 봐서 실행 중에 생길 로그를 대상에 두면 넘지 못함. g6.log 는 run_p11.py:7~8 이 게이트 6 실행 때 만듦. 그 앞 안 20261205162012_SELF 는 19:49:33 run_p11.py 를 백그라운드로 띄우고 턴을 끝내 gates.log 가 '시작 1' 에서 멈춤(.vibe/logs/2026-12-05T19-48-16_20261205162012SELF_claude_orch.log). 19:52:36 확인: Doc/vm_multi_project/p11 의 gate 파일 0개, %TEMP%/p11_gates 에 mk_p11.py, p11_changed.py, p11_changed.json, p11_gates.py, p11_gate6.py, run_p11.py, gates.log 있음. P7 같은 측정 4분 18초(%TEMP%/p7_gates/gates.log 13:00:06~13:04:24)로 전경 Bash 상한 600초 안. 플랜 4.3절 443~449줄, p6/REPORT.md 2절 37번 (반영 실패한 20261205195136_SELF 를 고친 안 · 원인 19:52:24 준비 확인(Claude 호출 없음)에서 '대상 파일 없음: %TEMP%/p11_gates/g6.log' 로 반영 실패함. tools/VibeManager/orch-proptarget.js:83 missing() 은 %TEMP% 같은 저장소 밖 경로(envAbs)를 파일이 있는지만 보고 newFiles 칸과 '신규' 표시를 보지 않음. 같은 파일 :88 fields() 도 절대 경로 newFiles 를 버림. g6.log 는 %TEMP%/p11_gates/run_p11.py:7~8 이 게이트 6 실행 때 새로 만드는 로그이고, 19:52:36 ls 결과 그 폴더에 없음. 같은 시각 gates.log, p11_changed.json 은 있어 통과함. Doc/vm_multi_project/p11/gate*.* 6개는 폴더가 있고 verify 에 파일 이름이 있어 newFileTarget(:60)으로 통과함)",
+  "targets": [
+    "Doc/vm_multi_project/p11/gate1_run_all.txt",
+    "Doc/vm_multi_project/p11/gate2_selfcheck.txt",
+    "Doc/vm_multi_project/p11/gate3_paths.json",
+    "Doc/vm_multi_project/p11/gate4_factpack.json",
+    "Doc/vm_multi_project/p11/gate5_ledger.json",
+    "Doc/vm_multi_project/p11/gate6_assets.json",
+    "%TEMP%/p11_gates/p11_changed.json",
+    "%TEMP%/p11_gates/gates.log"
+  ],
+  "before_after": "없음 → 게이트마다 값, 시각, 출처. 실행 = %TEMP%/p11_gates 기존 스크립트 재사용. p11_changed.py 를 다시 돌린 뒤 'python -u C:/Users/LG/AppData/Local/Temp/p11_gates/run_p11.py' 를 Bash 전경, timeout 600000ms 로 1회 실행함. run_in_background, Monitor 를 쓰지 않고 끝날 때까지 기다린 뒤 결과 JSON 을 냄. Bash 는 cd 없이 절대 경로로 한 번에 한 명령씩 실행함. run_p11.py 가 실행 중에 %TEMP%/p11_gates/g6.log 를 새로 만듦(게이트 6 출력). 준비 확인이 저장소 밖 새 파일을 대상으로 받지 않아 targets 에서 뺌. 게이트 3 rulesDir 1키는 gate3_paths.json 의 p5_known, p6_known, p7_known 에 P5, P6, P7 과 같은 차이인지 적음",
+  "verify": "python -c \"import os;d=r'C:/Projects/NSCM/Doc/vm_multi_project/p11';print(sorted(f for f in os.listdir(d) if f.startswith('gate')))\" : 반영 전 0개(2026-12-05 19:52:36 ls 확인) → 반영 뒤 기대 gate1_run_all.txt, gate2_selfcheck.txt, gate3_paths.json, gate4_factpack.json, gate5_ledger.json, gate6_assets.json 6개. %TEMP%/p11_gates/gates.log 끝 줄: 반영 전 '시작 1' 에서 멈춤 → 반영 뒤 기대 '# 끝 ... 종료 코드' 줄 있음. %TEMP%/p11_gates/g6.log: 반영 전 없음(19:52:36) → 반영 뒤 기대 파일 있고 끝 줄 '# 끝 ... 종료 코드' 있음",
+  "rollback": "Doc/vm_multi_project/p11/gate1_run_all.txt, gate2_selfcheck.txt, gate3_paths.json, gate4_factpack.json, gate5_ledger.json, gate6_assets.json 6개 삭제. %TEMP%/p11_gates/g6.log 삭제. gates.log, p11_changed.json 은 측정 로그와 생성물이라 다시 실행하면 덮어씀",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T19:53:26+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T19:53:38+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5985, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:51:47), 정의 정합 통과 · 백업 태그 20261205_self1953"
+    },
+    {
+      "at": "2026-12-05T19:53:44+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 19:58:33",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T20:00:08+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5985, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 20:00:09",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261205200008_SELF"
+    },
+    {
+      "at": "2026-12-05T20:00:09+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. p11_changed.py 실행: 개선안 36건, 파일 97개. run_p11.py 전경 실행(Bash timeout 600000ms) 출력 'p11_gates.py rc 0', 'p11_gate6.py rc 0'. 실행 19:54:10~19:57:52. 반영 전 → 반영 뒤 값: v1 gate 파일 0개 → 6개, v2 gates.log 끝 줄 '시작 1' → '# 끝 2026-12-05 19:57:51 종료 코드 0', v3 g6.log 없음 → '# 끝 2026-12-05 19:57:52 종료 코드 0'. · 변경 7개 파일 · 대상 목록 밖 변경 1개: Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-12-05T19-53-46_20261205195310SELF_claude_orch.log",
+      "sec": 283,
+      "costUsd": 0.7221744,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "Doc/vm_multi_project/p11/gate1_run_all.txt",
+        "Doc/vm_multi_project/p11/gate2_selfcheck.txt",
+        "Doc/vm_multi_project/p11/gate3_paths.json",
+        "Doc/vm_multi_project/p11/gate4_factpack.json",
+        "Doc/vm_multi_project/p11/gate5_ledger.json",
+        "Doc/vm_multi_project/p11/gate6_assets.json"
+      ]
+    }
+  ],
+  "newFiles": [
+    "Doc/vm_multi_project/p11/gate1_run_all.txt",
+    "Doc/vm_multi_project/p11/gate2_selfcheck.txt",
+    "Doc/vm_multi_project/p11/gate3_paths.json",
+    "Doc/vm_multi_project/p11/gate4_factpack.json",
+    "Doc/vm_multi_project/p11/gate5_ledger.json",
+    "Doc/vm_multi_project/p11/gate6_assets.json"
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxx",
+  "kind": "fix",
+  "repairOf": "20261205195136_SELF",
+  "repairRoot": "20261205162012_SELF",
+  "repairDepth": 2,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796468003664,
+  "autoFp": "755c970c01",
+  "applyStartMs": 1796468024283,
+  "aiEndMs": 1796468309571,
+  "verifyJudge": {
+    "at": "2026-12-05T19:58:33+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5985, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261205_self1953",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796468408204,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -c os.listdir(Doc/vm_multi_project/p11) gate* 실행(19:57:56). 출력 ['gate1_run_all.txt','gate2_selfcheck.txt','gate3_paths.json','gate4_factpack.json','gate5_ledger.json','gate6_assets.json'] 6개. 반영 전 0개(19:53:54 ls)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "cat %TEMP%/p11_gates/gates.log 끝 줄 '# 끝 2026-12-05 19:57:51 종료 코드 0'. 반영 전 '[2026-12-05 19:49:35] 시작 1' 에서 멈춤(19:53:54)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "cat %TEMP%/p11_gates/g6.log 끝 줄 '# 끝 2026-12-05 19:57:52 종료 코드 0'. 반영 전 파일 없음(19:53:54 ls)"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p11/gate1_run_all.txt",
+      "Doc/vm_multi_project/p11/gate2_selfcheck.txt",
+      "Doc/vm_multi_project/p11/gate3_paths.json",
+      "Doc/vm_multi_project/p11/gate4_factpack.json",
+      "Doc/vm_multi_project/p11/gate5_ledger.json",
+      "Doc/vm_multi_project/p11/gate6_assets.json",
+      "%TEMP%/p11_gates/p11_changed.json",
+      "%TEMP%/p11_gates/gates.log",
+      "%TEMP%/p11_gates/g6.log"
+    ],
+    "verify_result": "p11_changed.py 실행: 개선안 36건, 파일 97개. run_p11.py 전경 실행(Bash timeout 600000ms) 출력 'p11_gates.py rc 0', 'p11_gate6.py rc 0'. 실행 19:54:10~19:57:52. 반영 전 → 반영 뒤 값: v1 gate 파일 0개 → 6개, v2 gates.log 끝 줄 '시작 1' → '# 끝 2026-12-05 19:57:51 종료 코드 0', v3 g6.log 없음 → '# 끝 2026-12-05 19:57:52 종료 코드 0'.",
+    "note": "게이트별 측정값. 게이트 1 합격: 통과 5,985건, 실패 0건, ALL PASS, 86.1초. 게이트 2 합격: engine_selfcheck PASS, 신규 오류 0건, 65.4초. 게이트 3 불합격: 3경우 종료 코드 [1,1,1]. 기준 대비 차이 3건은 rulesDir 1키이고 p5_known, p6_known, p7_known 이 true 로 P5, P6, P7 과 같은 차이임. P11 원인 차이 0건. 게이트 4 합격: 생성 파일 차이 0건, 지금 폴더 차이 2건은 P6 에 있던 차이(DMF0042 edit_expect.csv, lock_rules.csv). 게이트 5 합격: SCP0005 1,357행, DMF0042 2,685행, SSP0014 1,068행, 2회 행 차이 0건, P6 행 수와 차이 0건, 원장 파일 sha256 전후 같음. 게이트 6 불합격: 비교 280건, 이름 차이 5건 중 P11 원인 2건, 해시 차이 11건 중 P11 원인 1건, 해석기 결과와 디스크 sha256 불일치 0건. 19:49 run_p11.py 실행 프로세스가 남았는지는 확인하지 못함. Get-CimInstance, wmic 둘 다 권한 승인 대기로 막힘. 다만 gates.log 는 19:49 뒤로 갱신이 없었고 새 실행은 같은 로그를 덮어써 끝까지 진행됨. 걸린 시간: 19:53:54 시작 → 19:58 보고, 약 4분. 오래 걸린 단계는 게이트 1(86초)과 게이트 2(66초).",
+    "followups": [
+      {
+        "title": "P11 게이트 6 자산 비교에서 P11 변경 파일이 원인인 차이 3건 분류",
+        "evidence": "Doc/vm_multi_project/p11/gate6_assets.json verdict.pass=false, name_diff_by_p6 2, hash_diff_by_p6 1. diff 목록에서 'P11 변경 파일' 3건: tools/Harness/rules/vmo_work_areas.csv(19:16:43), tools/Harness/rules/spec_scan_ignore.csv(19:32:34), tools/Harness/prompts/vmo_work_spec.md(19:33:30)",
+        "targets": [
+          "Doc/vm_multi_project/p11/gate6_assets.json",
+          "%TEMP%/p11_gates/p11_gate6.py"
+        ],
+        "before_after": "P11 원인 차이 3건 미분류 → 건마다 의도한 신규 자산(합격)인지 해석기 결함인지 판정을 적음",
+        "verify": "python -u C:/Users/LG/AppData/Local/Temp/p11_gates/p11_gate6.py 실행: 지금 값 verdict.pass=false, P11 원인 이름 차이 2건, 해시 차이 1건(2026-12-05 19:57:52) → 기대는 분류 규칙 반영 뒤 미분류 0건",
+        "rollback": "gate6_assets.json 을 이번 측정본으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205195310_SELF"
+}

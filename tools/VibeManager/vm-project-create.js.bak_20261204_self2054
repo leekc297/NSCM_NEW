@@ -1,0 +1,138 @@
+// vm-project-create.js : 프로젝트 생성 엔진 (VM 멀티 프로젝트 P6, 개선안 20261204194540_SELF, 2026-12-04)
+//   플랜 Doc/VM_MULTI_PROJECT_PLAN_20261202.md 5.2절 8번(생성 파일), 3.4절(project.json 종류별 키). VS Code API 를 부르지 않는다
+//   plan(input) = 만들 파일 목록. 파일마다 action 'new'(새로 씀) | 'skip'(있음, 건너뜀). skip 중 내용이 다른 파일은 diff 에 차이 요약
+//   apply(plan) = action 'new' 파일만 씀. 쓰기는 'wx'(없을 때만 만듦)라 plan 뒤에 생긴 파일도 덮지 않고 raced 로 돌려줌
+//   git: 입력이 없으면 project.json git 값을 빈 값으로 두고 Git 명령은 실행하지 않음
+//   접속 정보, 계정은 넣지 않음. .env.example 은 키 이름만(값 빈칸)
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const { projectTemplate } = require('./vm-projects');
+
+const KINDS = ['conversion', 'greenfield', 'generative', 'maintenance'];
+const ID_RE = /^[A-Za-z][A-Za-z0-9_-]{0,63}$/;
+function err(code, msg) { const e = new Error(msg); e.code = code; return e; }
+const str = v => (v == null ? '' : String(v).trim());
+const obj = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
+const json = o => JSON.stringify(o, null, 2) + '\n';
+
+// 종류별 Doc 산출 폴더. 공통 + 종류별
+const DOC_DIRS_COMMON = ['Doc/gen', 'Doc/verify', 'Doc/tobefacts', 'Doc/UI_CHECKLIST'];
+const DOC_DIRS_KIND = { conversion: ['Doc/asisfacts'], maintenance: ['Doc/asisfacts'], greenfield: ['Doc/spec'], generative: ['Doc/spec'] };
+
+// .env.example 키 이름(값 없음). DB 축이 있을 때만 DB 키
+function envKeys(kind, packs) {
+  const keys = ['# 접속 정보는 .env 에 적음. 이 파일에는 키 이름만 둠'];
+  keys.push('TOBE_DB_HOST=', 'TOBE_DB_PORT=', 'TOBE_DB_SERVICE=', 'TOBE_DB_USER=', 'TOBE_DB_PASSWORD=');
+  if ((kind === 'conversion' || kind === 'maintenance') && (packs.asisDb || kind === 'conversion')) keys.push('ASIS_DB_HOST=', 'ASIS_DB_PORT=', 'ASIS_DB_NAME=', 'ASIS_DB_USER=', 'ASIS_DB_PASSWORD=');
+  return keys.join('\n') + '\n';
+}
+
+/** 입력 → project.json 객체(3.4절). 종류별 키를 넣고 없는 축은 넣지 않음 */
+function projectJson(input) {
+  const i = obj(input); const kind = str(i.kind) || 'conversion';
+  const ip = obj(i.packs); const ipa = obj(i.paths);
+  const packs = {}; const paths = {};
+  if (kind === 'conversion') { packs.asisLang = str(ip.asisLang); packs.asisDb = str(ip.asisDb); paths.asisSrc = str(ipa.asisSrc); }
+  for (const k of ['tobeFe', 'tobeGrid', 'tobeBe', 'tobeDb']) packs[k] = str(ip[k]);
+  packs.devMode = str(ip.devMode);
+  if (kind === 'maintenance' || str(ip.maint)) { packs.maint = str(ip.maint); paths.maintSrc = str(ipa.maintSrc); }
+  if (kind === 'greenfield' || kind === 'generative') paths.spec = str(ipa.spec);
+  Object.assign(paths, { fe: str(ipa.fe), be: str(ipa.be), doc: str(ipa.doc) || 'Doc', tools: str(ipa.tools) });
+  const g = obj(i.git);
+  const p = {
+    id: str(i.id), name: str(i.name) || str(i.id), core: str(i.core) || '>=3.0', kind, packs, paths,
+    screenId: str(i.screenId), layout: str(i.layout) || 'project',
+    skills: { required: Array.isArray(obj(i.skills).required) ? obj(i.skills).required : [], recommended: Array.isArray(obj(i.skills).recommended) ? obj(i.skills).recommended : [] },
+    inherit: Object.assign({ rules: 'all', hooks: 'all' }, obj(i.inherit)),
+    git: { remote: str(g.remote), branch: str(g.branch) },
+    defaultScreen: str(i.defaultScreen), domains: i.domains,
+  };
+  if (kind === 'generative') { p.domain = str(i.domain); p.scale = str(i.scale); p.tenancy = str(i.tenancy); }
+  return projectTemplate(p); // id 확인, defaultScreen·domains 정리(vm-projects.js 와 같은 양식)
+}
+
+function claudeMd(p) {
+  return [
+    `# CLAUDE.md ${p.id}`, '',
+    `프로젝트 ${p.name}. 종류 ${p.kind}. 설정 vibe/project.json, 하네스 vibe/harness.json, 프로젝트 룰 vibe/rules/.`, '',
+    '## 원칙', '- (프로젝트 원칙을 적음)', '',
+    '## 폴더', `- FE ${p.paths.fe || '(미정)'}`, `- BE ${p.paths.be || '(미정)'}`, `- 문서 ${p.paths.doc}`, '',
+  ].join('\n');
+}
+
+/** 생성 대상 파일·폴더 목록(상대 경로, 내용) */
+function targets(input) {
+  const p = projectJson(input);
+  const files = [
+    { rel: 'vibe/project.json', content: json(p) },
+    { rel: 'vibe/harness.json', content: json({}) },
+    { rel: 'vibe/rules/00_PROJECT.md', content: `# ${p.id} 프로젝트 룰\n\n(프로젝트 전용 룰을 적음)\n` },
+    { rel: '.claude/CLAUDE.md', content: claudeMd(p) },
+    { rel: '.claude/settings.json', content: json({ hooks: {} }) },
+    { rel: '.env.example', content: envKeys(p.kind, p.packs) },
+  ];
+  const dirs = ['vibe/rules', '.claude/rules', '.claude/hooks', ...DOC_DIRS_COMMON, ...(DOC_DIRS_KIND[p.kind] || [])];
+  return { project: p, files, dirs };
+}
+
+// 있는 파일과 생성 내용 차이 요약(줄 수, 첫 다른 줄 번호). 줄 끝 CRLF/LF 와 BOM 은 같은 것으로 봄
+function diffOf(have, gen) {
+  const norm = s => String(s).replace(/^﻿/, '').replace(/\r\n/g, '\n');
+  const a = norm(have).split('\n'); const b = norm(gen).split('\n');
+  if (a.join('\n') === b.join('\n')) return null;
+  let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++;
+  return { haveLines: a.length, genLines: b.length, firstDiffLine: i + 1 };
+}
+
+/**
+ * 계획. 파일을 쓰지 않음
+ * @param {{root:string, id:string, kind?:string, ...}} input
+ * @returns {{ root, project, items:[{rel,file,action,content,diff?}], dirs:[{rel,dir,exists}], counts:{new,skip,diff,dirsNew} }}
+ */
+function plan(input) {
+  const i = obj(input);
+  const root = str(i.root); if (!root) throw err('EINVAL', '루트 폴더 없음');
+  if (!ID_RE.test(str(i.id))) throw err('EINVAL', `프로젝트 id 형식 오류: '${str(i.id)}' (영문으로 시작, 영문·숫자·_·- 64자 이하)`);
+  const kind = str(i.kind) || 'conversion'; if (!KINDS.includes(kind)) throw err('EINVAL', `프로젝트 종류 오류: '${kind}' (${KINDS.join(', ')})`);
+  const abs = path.resolve(root);
+  if (fs.existsSync(abs) && !fs.statSync(abs).isDirectory()) throw err('EINVAL', `루트가 폴더가 아님: ${abs}`);
+  const t = targets(Object.assign({}, i, { kind }));
+  const items = t.files.map(f => {
+    const file = path.join(abs, f.rel);
+    if (!fs.existsSync(file)) return { rel: f.rel, file, action: 'new', content: f.content };
+    let have = null; try { have = fs.readFileSync(file, 'utf8'); } catch (e) { return { rel: f.rel, file, action: 'skip', content: f.content, diff: { error: e.code || e.message } }; }
+    const d = diffOf(have, f.content);
+    return Object.assign({ rel: f.rel, file, action: 'skip', content: f.content }, d ? { diff: d } : {});
+  });
+  const dirs = t.dirs.map(rel => { const dir = path.join(abs, rel); return { rel, dir, exists: fs.existsSync(dir) }; });
+  const counts = { new: items.filter(x => x.action === 'new').length, skip: items.filter(x => x.action === 'skip').length, diff: items.filter(x => x.diff).length, dirsNew: dirs.filter(d => !d.exists).length };
+  return { root: abs, project: t.project, items, dirs, counts };
+}
+
+/**
+ * 반영. action 'new' 파일만 'wx' 로 씀(있으면 덮지 않고 raced). 폴더는 없을 때만 만듦. Git 명령 없음
+ * @returns {{ written: string[], skipped: string[], raced: string[], dirsMade: string[] }}
+ */
+function apply(pl) {
+  if (!pl || !pl.root || !Array.isArray(pl.items)) throw err('EINVAL', '계획(plan) 결과가 아님');
+  const res = { written: [], skipped: [], raced: [], dirsMade: [] };
+  fs.mkdirSync(pl.root, { recursive: true });
+  for (const d of pl.dirs || []) { if (!fs.existsSync(d.dir)) { fs.mkdirSync(d.dir, { recursive: true }); res.dirsMade.push(d.rel); } }
+  for (const it of pl.items) {
+    if (it.action !== 'new') { res.skipped.push(it.rel); continue; }
+    fs.mkdirSync(path.dirname(it.file), { recursive: true });
+    try { fs.writeFileSync(it.file, it.content, { encoding: 'utf8', flag: 'wx' }); res.written.push(it.rel); }
+    catch (e) { if (e.code === 'EEXIST') res.raced.push(it.rel); else throw e; }
+  }
+  return res;
+}
+
+/** 보고 문장 1줄 */
+function summary(pl, res) {
+  const c = pl.counts; const head = `새로 씀 ${res ? res.written.length : c.new}, 건너뜀 ${c.skip}(내용 다름 ${c.diff}), 새 폴더 ${res ? res.dirsMade.length : c.dirsNew}`;
+  const diffs = pl.items.filter(x => x.diff).map(x => `${x.rel}${x.diff.firstDiffLine ? ` ${x.diff.firstDiffLine}줄부터 다름` : ''}`);
+  return head + (res && res.raced.length ? `, 계획 뒤 생겨 건너뜀 ${res.raced.length}` : '') + (diffs.length ? ` · 차이: ${diffs.join(', ')}` : '');
+}
+
+module.exports = { plan, apply, summary, projectJson, targets, KINDS };

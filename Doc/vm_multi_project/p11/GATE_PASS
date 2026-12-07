@@ -1,0 +1,24 @@
+2026-12-05 20:45 P11 GATE_PASS 시험 흐름 3화면 6단계, 대상 아님 행 미검증 0, 게이트 1~6 통과(개선안 20261205203453_SELF)
+- 실행 전 확인: 20:43:17 프로세스 432개 중 CheckList, 검증 실행 0건(%TEMP%\p11_gatepass\precheck.json)
+- 완료 조건 1 시험 원천 문서 표본: sample_src/ Markdown 3개, Excel 1권(17:06 작성). Markdown 마다 '시험 표본' 표시 있음
+- 완료 조건 2 원천 문서 교차검증: spec_crosscheck.json 17:28:13, Excel 원천과 Markdown 원천 원장 68행 대 68행, diff_count 0
+- 완료 조건 3 TO-BE 구성 확정: tobe_confirm.json 17:34:29, NSCM+ag-grid-enterprise, TO-BE RULE 17개, 덮어쓴 파일 0
+- 완료 조건 4 요구 원장 → 개발 → CheckList: flow_test.json 19:42:48~19:42:55, 3화면 6단계 산출 빠짐 0, 실패 단계 0, NSCM 쓰기 0, 원장 114, 118, 117행. 개발, CheckList 문서 단계 보강 실행 12건은 '보강 실행 통과'로 판정
+- 완료 조건 5 대상 아님 행 미검증 제외: flow_test.json 19:42:55, 대상 아님 3행 중 미검증 시트에 들어간 행 0(naCountedAsUnverified 0). AS-IS 실측, 차등 검증 대상 아님 행은 원장에 0건이라 그 경로는 미확인
+- 완료 조건 6 도구별 대상 아님: na_tools.json 19:32:01~19:32:12, 88개 실행 중 대상 아님 26, 정상 종료 45, 오류 종료 17, NSCM 쓰기 0. 오류 종료 17건은 후속 개선안 20261205185346_SELF(14건), 20261205192502_SELF(3건)로 넘김
+- 게이트 1: gate1_run_all.txt 19:54:11~19:55:37, 파일 240/240, PASS 5985, FAIL 0, 종료 코드 0, P6 대비 차이 0
+- 게이트 2: gate2_selfcheck.txt 19:55:37~19:56:43, inventory_check.py, engine_selfcheck.py 종료 코드 0, 검사 10종 0건(신규 0)
+- 게이트 3: gate3_paths.json 19:56:43, 3경우 키 33, 종전 계산 대비 차이 0. 기준 대비 rulesDir 1키 차이로 3경우 종료 코드 1, 파일 pass false. 원인은 P11 밖 개선안 20261202120659_SELF(package.json rulesDir 기본값)이고 P6 GATE_PASS 8줄과 같은 차이. P11 원인 차이 0, P6 대비 차이 0
+- 게이트 4: gate4_factpack.json 19:56:43~19:57:33, pass true. 지금 폴더 다름 2개(DMF0042 edit_expect.csv, lock_rules.csv, 수정 2026-12-04 00:24:44)는 P11 시작 전 P11 밖 원인
+- 게이트 5: gate5_ledger.json 19:57:33~19:57:51, pass true, 3화면 행 차이 0
+- 게이트 6: 20261205200008_SELF 반영 뒤 다시 잼. gate6_assets.json 20:38:58, pass true, 해석기와 디스크 sha256 불일치 0, P11 원인 미분류 0
+- 게이트 6 P11 원인 3건 분류: vmo_work_areas.csv 해시 차이 = 의도한 자산 수정(20261205162004_SELF 반영 19:13:34~19:17:32 안에 수정 19:16:43). spec_scan_ignore.csv, vmo_work_spec.md 이름 차이 = 의도한 신규 자산(20261205162005_SELF 반영 19:29:11~19:34:04 안에 수정 19:32:34, 19:33:30)
+- 영역 표 대조: 20:42:57 P11 반영 전 사본 vmo_work_areas.csv.bak_20261205_self1912 29행과 지금 32행 비교. 앞 29행 kinds 열 밖 값 차이 0, kinds = conversion 4행, 빈칸 25행이라 NSCM(전환) 영역 행 29행 같음. 늘어난 3행(SPECGAP, SPECOPEN, SPECNOSRC)은 kinds = greenfield
+- 결과 폴더 밖 변경: 20:43:45 다시 잼(162013, 162014, 200008 추가, 대상 개선안 42개). changed_files 합 107건(p11 밖 86, p11 폴더 21) = git 기준 p11 밖 86건, p11 폴더 24건. p11 폴더 차이 3건은 VMO 반영 전 백업(REPORT.md, REPORT.md.style.csv, gate6_assets.json 의 .bak_20261205_self*). 시작 뒤 커밋 0(%TEMP%\p11_outside\p11_outside_gp.json)
+- Git 동작 차이: 20:43:45 NSCM .git/config 6f67d61a99deed8a, nscm-fe .git/config 51cc2e823cb07088, project.json git d698f1c69556ae7c 가 git_same.md 값과 같음. 시작 뒤 push, fetch, 커밋 0. 반영 세션 명령 중 git config 2건은 --get-regexp 읽기(20261205162013_SELF)
+- 실패 항목 나눔 (가) 무관 변경 4묶음: 게이트 3 rulesDir, 게이트 4 DMF0042 2개, 게이트 6 P11 밖 이름 차이 3건과 해시 차이 10건, NSCM .git/config gk- 2줄
+- 실패 항목 나눔 (나) 검사 부산물 10묶음: _engine_selfcheck.json, Doc/_doc_style 3개, plan_state.json, Doc/gen 4화면 점검 결과 12개, _doc_proof 3개, AI 사용량 기록 2개, VMO 기록 2개(CHANGELOG.md, WORKLOG.md), tools/Harness/README.md, gate_baseline.tsv, p11 폴더 백업 3개
+- README.md 는 inventory_check.py --write-registry 가 19:35 에 다시 만든 도구 목록. 바뀐 줄은 생성 시각 1줄, gen.js 설명 1줄, spec_scan.py 추가 1줄, 사용처 표시 4줄(templates.js, e2e_shard.py, scan_io.py, server_guard.py). gate_baseline.tsv 는 머리 줄 시각만 16:13:21 로 바뀌고 행 2192 같음
+- 실패 항목 나눔 (다) 결과 결함 0건
+- 보강 실행 12건과 오류 종료 17건: BATCH B20261202_110738xxxxxxxxxxg1 사람 결정 권장안으로 판정. 도구 결함 6종은 신규 프로젝트 경로 후속 개선안 6건(20261205194526, 194528, 194530, 181803, 185346, 192502)으로 넘김. 회신 미확인. 결함으로 판정하면 이 파일을 지우고 6건 반영 뒤 flow_test.py, na_tools.py 를 다시 실행해 판정함
+- 게이트 7(NSCM 화면 1개 CheckList 판정 건수 전후)은 사용자 확인 대기로 판정에서 뺌

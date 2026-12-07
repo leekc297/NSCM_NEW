@@ -1,0 +1,41 @@
+{
+  "id": "20261205112608_SELF",
+  "at": "2026-12-05T11:26:08+09:00",
+  "ms": 1796437568999,
+  "source": "self",
+  "status": "pending",
+  "sig": "events.csv 에서 스크립트가 있는 이벤트의 선언 줄이 빠짐",
+  "title": "events.csv 에서 스크립트가 있는 이벤트의 선언 줄이 빠짐",
+  "evidence": "factpack.js:351 decl 행에 scriptLine 이 있으면 건너뜀. w_pr_master_060.srw 104행 event ue_set_filter ( ) 선언이 events.csv 에 없고 110행 스크립트 행만 있음",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/parser/factpack.js",
+    "tools/packs/asis-lang/powerbuilder/factpack_ext.json"
+  ],
+  "before_after": "선언 줄 없음 → events.csv 에 decl_line 열 추가",
+  "verify": "060 events.csv 에서 dw_t2::ue_set_filter 행의 decl_line 값. 지금 열 없음, 기대 104. 반영 전 미측정",
+  "rollback": "factpack.js 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230926_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

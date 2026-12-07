@@ -1,0 +1,126 @@
+{
+  "contract_version": "v1",
+  "written_at": "2026-12-04",
+  "source": {
+    "plan": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 3.2절(팩 축 표 86~95줄), 3.3절(계약 표 101~114줄), 3.4절(project.json packs 121줄)",
+    "factpack": "Doc/vm_multi_project/p0/factpack_v1.json",
+    "decision": "Doc/verify/_TWO_SCREENS_DECISIONS.md 252줄 CORE 폴더는 P5 또는 P9 에서 만듦. 그 전까지 이 파일을 tools/packs 에 둠"
+  },
+  "missing_rule": {
+    "status": "미검증",
+    "text": "팩이 계약 함수를 제공하지 않거나 함수가 null 을 돌려주면 그 함수로 채우는 행은 미검증으로 표시함. 해당없음으로 바꾸지 않음"
+  },
+  "excluded": [
+    {
+      "name": "specLedger",
+      "label": "요구 원장(신규 프로젝트)",
+      "reason": "구현 없음(계약 표 112줄 '없음(새로 만듦)'). 신규 프로젝트 팩을 만들 때 v2 에 추가함"
+    }
+  ],
+  "axes": [
+    { "key": "asisLang", "label": "AS-IS 언어·UI", "nscm": "csharp-winforms", "required": ["asisParser"], "optional": ["asisLive"], "skipWhenKind": ["greenfield", "generative"] },
+    { "key": "asisDb", "label": "AS-IS DB", "nscm": "mssql", "required": ["asisDb"], "optional": [], "skipWhenKind": ["greenfield", "generative"] },
+    { "key": "tobeFe", "label": "TO-BE FE", "nscm": "react18-nscm", "required": ["tobeFacts", "genGate"], "optional": [], "skipWhenKind": [] },
+    { "key": "tobeGrid", "label": "TO-BE 그리드", "nscm": "wijmo-flexgrid", "required": ["tobeProbe"], "optional": [], "skipWhenKind": [] },
+    { "key": "tobeBe", "label": "TO-BE BE", "nscm": "springboot35-mybatis", "required": ["genGate"], "optional": [], "skipWhenKind": [] },
+    { "key": "tobeDb", "label": "TO-BE DB", "nscm": "oracle19c", "required": ["dbConvert"], "optional": [], "skipWhenKind": [] },
+    { "key": "devMode", "label": "개발 방식", "nscm": "db-first", "required": ["devMode"], "optional": [], "skipWhenKind": [] }
+  ],
+  "contracts": [
+    {
+      "name": "asisParser",
+      "label": "AS-IS 파서",
+      "axis": "asisLang",
+      "nscm_impl": "AsisFacts(Roslyn) + crosscheck.py",
+      "functions": [
+        {
+          "name": "parse",
+          "args": { "srcRoot": "AS-IS 소스 루트 경로", "screen": "화면ID" },
+          "returns": "Fact Pack. 열 정의 = Doc/vm_multi_project/p0/factpack_v1.json kinds. 요소 = files, controls, events, actions, endpoints, grid_columns, validations, popups, 미해결 표시",
+          "factpack_ref": "Doc/vm_multi_project/p0/factpack_v1.json",
+          "when_missing": "미검증"
+        }
+      ],
+      "crosscheck": "두 구현 결과를 비교함(NSCM = crosscheck.py)"
+    },
+    {
+      "name": "asisDb",
+      "label": "AS-IS DB",
+      "axis": "asisDb",
+      "nscm_impl": "DbConn(mssql)",
+      "functions": [
+        { "name": "connect", "args": { "profile": "프로젝트 .env*, dbconn.json 접속 이름" }, "returns": "연결 핸들", "when_missing": "미검증" },
+        { "name": "listObjects", "args": { "conn": "연결 핸들", "type": "SP, TABLE, VIEW, FUNCTION 중 1개", "filter": "이름 패턴" }, "returns": "객체 목록 [{name, type, modified}]", "when_missing": "미검증" },
+        { "name": "spSource", "args": { "conn": "연결 핸들", "name": "SP 이름" }, "returns": "SP 원문 문자열", "when_missing": "미검증" },
+        { "name": "execLog", "args": { "conn": "연결 핸들", "screen": "화면ID", "from": "시작 일시", "to": "끝 일시" }, "returns": "실행 기록 [{sp, params, at, ms}]", "when_missing": "미검증" }
+      ]
+    },
+    {
+      "name": "asisLive",
+      "label": "AS-IS 실측",
+      "axis": "asisLang",
+      "optional": true,
+      "nscm_impl": "AsisLive(WinForms 호스트)",
+      "functions": [
+        { "name": "open", "args": { "screen": "화면ID", "user": "로그인 계정" }, "returns": "화면 세션", "when_missing": "미검증" },
+        { "name": "query", "args": { "session": "화면 세션", "cond": "조회 조건 {컨트롤 이름: 값}" }, "returns": "조회 결과 행 목록", "when_missing": "미검증" },
+        { "name": "dump", "args": { "session": "화면 세션" }, "returns": "컨트롤, 그리드 상태 덤프", "optional": true, "when_missing": "미검증" }
+      ]
+    },
+    {
+      "name": "tobeFacts",
+      "label": "TO-BE 사실",
+      "axis": "tobeFe",
+      "nscm_impl": "TobeFacts + tobefacts/db",
+      "functions": [
+        { "name": "screens", "args": { "feRoot": "TO-BE FE 루트" }, "returns": "화면 목록 [{screen, path}]", "when_missing": "미검증" },
+        { "name": "components", "args": { "screen": "화면ID" }, "returns": "컴포넌트 목록 [{id, type, label}]", "when_missing": "미검증" },
+        { "name": "apiCalls", "args": { "screen": "화면ID" }, "returns": "API 호출 목록 [{endpoint, proc, params}]", "when_missing": "미검증" },
+        { "name": "gridColumns", "args": { "screen": "화면ID" }, "returns": "그리드 컬럼 목록 [{grid, binding, header, visible}]", "when_missing": "미검증" }
+      ]
+    },
+    {
+      "name": "tobeProbe",
+      "label": "TO-BE 프로브",
+      "axis": "tobeGrid",
+      "nscm_impl": "tools/E2E/lib(Wijmo 전용 44파일)",
+      "functions": [
+        { "name": "grid", "args": { "page": "E2E 페이지", "gridId": "그리드 id" }, "returns": "그리드 읽기·조작 객체(rows, cell, setCell, select)", "when_missing": "미검증" },
+        { "name": "cond", "args": { "page": "E2E 페이지", "name": "조회 조건 이름" }, "returns": "조회 조건 읽기·입력 객체(get, set)", "when_missing": "미검증" },
+        { "name": "button", "args": { "page": "E2E 페이지", "label": "버튼 문구" }, "returns": "버튼 객체(exists, enabled, click)", "when_missing": "미검증" },
+        { "name": "popup", "args": { "page": "E2E 페이지", "name": "팝업 이름" }, "returns": "팝업 객체(open, rows, pick, close)", "when_missing": "미검증" }
+      ]
+    },
+    {
+      "name": "genGate",
+      "label": "생성·게이트",
+      "axis": ["tobeFe", "tobeBe"],
+      "nscm_impl": "gen.js, check.js, templates.js",
+      "functions": [
+        { "name": "scaffold", "args": { "screen": "화면ID", "facts": "Fact Pack" }, "returns": "만든 파일 목록", "when_missing": "미검증" },
+        { "name": "check", "args": { "files": "검사할 파일 목록" }, "returns": "금지 패턴 위반 목록 [{file, line, rule}]", "when_missing": "미검증" }
+      ]
+    },
+    {
+      "name": "dbConvert",
+      "label": "DB 변환",
+      "axis": "tobeDb",
+      "nscm_impl": "port_pkg, norm_rules",
+      "note": "AS-IS 와 TO-BE DB 가 같거나 신규 프로젝트면 convert 는 원문을 그대로 돌려주고 rules 는 빈 목록",
+      "functions": [
+        { "name": "convert", "args": { "sql": "AS-IS SQL 원문", "from": "AS-IS DB 종류", "to": "TO-BE DB 종류" }, "returns": "TO-BE SQL 문자열", "when_missing": "미검증" },
+        { "name": "rules", "args": { "from": "AS-IS DB 종류", "to": "TO-BE DB 종류" }, "returns": "변환 규칙 목록 [{pattern, replace, note}]", "when_missing": "미검증" }
+      ]
+    },
+    {
+      "name": "devMode",
+      "label": "개발 방식",
+      "axis": "devMode",
+      "nscm_impl": "tools/Harness/harness.json repairScope(DB_ONLY, DB_FE)",
+      "functions": [
+        { "name": "scope", "args": { "project": "project.json" }, "returns": "작업 모드 이름(NSCM = DB_ONLY 또는 DB_FE)", "when_missing": "미검증" },
+        { "name": "allowedTargets", "args": { "scope": "작업 모드 이름" }, "returns": "직접 수정할 수 있는 폴더 목록과 가이드만 내는 폴더 목록 {edit:[], guideOnly:[]}", "when_missing": "미검증" }
+      ]
+    }
+  ]
+}

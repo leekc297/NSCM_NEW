@@ -1,0 +1,31 @@
+{
+  "id": "20261204223437_SELF",
+  "at": "2026-12-04T22:34:37+09:00",
+  "ms": 1796391277127,
+  "source": "self",
+  "status": "pending",
+  "sig": "pn gate_pass 다시 판정과 결정 목록 기록",
+  "title": "P6 GATE_PASS 다시 판정과 결정 목록 기록",
+  "evidence": "이번 판정은 게이트 3 실패로 만들지 않음. P5 판정과 기준 다름",
+  "targets": [
+    "Doc/vm_multi_project/p6/GATE_PASS",
+    "Doc/vm_multi_project/p6/REPORT.md 판정 절",
+    "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+  ],
+  "before_after": "GATE_PASS 없음 → 게이트 3 기준 갱신 뒤 게이트 3 재측정 통과면 통과 시각 1줄 작성, REPORT.md 판정 절에 같은 시각 기록, 결정 목록에 P4, P5 기준과 차이 처리 기록",
+  "verify": "p6/GATE_PASS 시각 = REPORT.md 판정 절 시각. 반영 전 미측정",
+  "rollback": "GATE_PASS 삭제, REPORT.md 판정 절 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204194602_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

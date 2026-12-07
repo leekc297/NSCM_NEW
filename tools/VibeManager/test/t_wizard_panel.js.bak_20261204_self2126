@@ -1,0 +1,216 @@
+// 2026-12-04 개선안 20261204194549_SELF 시험: 프로젝트 생성 마법사 화면 1(vm-wizard-panel.js)
+//   웹뷰 메시지 왕복(wiz:init, set, popup, next, back, goto, scan, create, check)으로 단계 이동. 신규 종류에서 3번 미표시
+//   입력 = 창 안 POPUP(직접 입력 + 목록). VS Code 상단 입력 상자(showInputBox, showQuickPick) 호출 없음
+//   8번 생성 전 파일 계획(새로 씀, 건너뜀, 차이). 쓰기는 임시 폴더만, 끝에 지움
+//   2026-12-04 개선안 20261204194550_SELF: 4번 TO-BE 하위 6화면(필요 기능, 안 카드 3, 항목별 라디오와 직접 입력, 조합 경고, 계층 미리보기, 확정), 소스 분석 값 먼저 채움
+//   사용: node test/t_wizard_panel.js <VibeManager 폴더>
+'use strict';
+const path = require('path'); const fs = require('fs'); const os = require('os'); const Module = require('module');
+const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
+let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x === undefined ? '' : x); if (!c) ok = false; };
+
+// 가짜 vscode: 웹뷰 패널 1개, 상단 입력 상자 호출 수를 셈
+const calls = { inputBox: 0, quickPick: 0 };
+let recv = null; const posted = []; let disposed = null;
+const fakePanel = {
+  webview: { html: '', cspSource: 'vscode-resource:', postMessage: m => { posted.push(m); return Promise.resolve(true); }, onDidReceiveMessage: f => { recv = f; return { dispose() { } }; } },
+  reveal() { }, onDidDispose: f => { disposed = f; return { dispose() { } }; },
+};
+const vs = {
+  window: { createWebviewPanel: () => fakePanel, showInputBox: () => { calls.inputBox++; }, showQuickPick: () => { calls.quickPick++; } },
+  ViewColumn: { One: 1 },
+};
+const orig = Module._load; Module._load = function (r, ...a) { return r === 'vscode' ? vs : orig.call(this, r, ...a); };
+
+const wp = require(path.join(dir, 'vm-wizard-panel'));
+const pc = require(path.join(dir, 'vm-project-create'));
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'vm_t_wizpanel_'));
+const root = path.join(tmp, 'PRJ'); const asis = path.join(tmp, 'asis'); const emptyPacks = path.join(tmp, 'packs');
+fs.mkdirSync(path.join(asis, 'sub'), { recursive: true }); fs.mkdirSync(emptyPacks);
+['a.cs', 'b.cs', 'sub/c.cs', 'p.csproj', 'x.resx', 'r.txt'].forEach(f => fs.writeFileSync(path.join(asis, f), 'x'));
+const rows = [
+  { file: 'r/base.md', item_id: 'B1', title: '공통 룰', kind: 'rule', class: 'BASE', pack: '', asis_dep: 'N' },
+  { file: 'r/tpl.md', item_id: 'T1', title: '틀', kind: 'rule', class: 'BASE-TPL', pack: '', asis_dep: 'Y' },
+  { file: 'r/react.md', item_id: 'P1', title: 'React 룰', kind: 'rule', class: 'PACK', pack: 'react', asis_dep: 'N' },
+  { file: 'r/nscm.md', item_id: 'N1', title: 'NSCM 전용', kind: 'rule', class: 'PROJECT', pack: '', asis_dep: 'N' },
+];
+const checkOpt = { skipTools: true, packsDir: emptyPacks };
+const runs = [];
+const run = (kind, args) => { runs.push(kind); return kind === 'scan' ? wp.runChild(path.join(dir, 'vm-wizard-model.js'), 'scanAsis', args, 40000) : Promise.resolve(pc.check(args[0], Object.assign({}, args[1], checkOpt))); };
+
+const last = t => { for (let i = posted.length - 1; i >= 0; i--) if (!t || posted[i].type === t) return posted[i]; return null; };
+const send = async m => { const n = posted.length; await recv(m); return posted.slice(n); };
+const state = () => last('wiz:state');
+const set = (field, value) => send({ type: 'wiz:set', field, value });
+
+(async () => {
+  try {
+    const src = fs.readFileSync(path.join(dir, 'vm-wizard-panel.js'), 'utf8');
+    chk('입력 = 창 안 POPUP. 상단 입력 상자 호출 코드 없음', !/showInputBox|showQuickPick|createQuickPick/.test(src) && /class="pop"/.test(src));
+    wp.open({ subscriptions: [] }, { run, inheritOpt: { rows, specRows: [] } });
+    chk('패널 열림, 웹뷰 스크립트 nonce, 첫 메시지 wiz:init', typeof recv === 'function' && /<script nonce="[0-9a-f]{32}">/.test(fakePanel.webview.html) && /send\(\{type:'wiz:init'\}\)/.test(fakePanel.webview.html));
+
+    let s = (await send({ type: 'wiz:init' }))[0];
+    chk('init → 1번 기본, 종류 고르기 전 단계 9개', s.type === 'wiz:state' && s.cur === 1 && s.steps.map(x => x.n).join() === '1,2,3,4,5,6,7,8,9', s.steps.map(x => x.n).join());
+    s = (await send({ type: 'wiz:next' }))[0];
+    chk('1번 빈 입력 다음 = 머묾, 오류 3건', s.cur === 1 && s.errors.length === 3, JSON.stringify(s.errors));
+    await set('id', 'WIZT'); await set('name', '마법사 시험'); await set('root', root);
+    s = (await send({ type: 'wiz:next' }))[0];
+    chk('1번 → 2번 이동', s.cur === 2 && s.steps.find(x => x.n === 2).visited);
+    const pop = (await send({ type: 'wiz:popup', field: 'kind' }))[0];
+    chk('종류 POPUP = 직접 입력 값 + 목록 4개', pop.type === 'wiz:popup' && pop.options.length === 4 && pop.options.map(o => o.label).join('|').includes('신규(AI 생성)'), pop.options.map(o => o.value).join());
+    chk('이 단계에 없는 칸 POPUP = 오류 문구', !!(await send({ type: 'wiz:popup', field: 'asisSrc' }))[0].error);
+
+    // 신규(설계 문서 받음): 3번 미표시
+    s = (await set('kind', 'greenfield'))[0];
+    chk('신규 고름 → 단계 목록에 3번 없음, 건너뛴 단계 [3]', !s.steps.some(x => x.n === 3) && s.skipped.join() === '3' && s.fields.some(f => f.key === 'specDir'), s.steps.map(x => x.n).join());
+    s = (await send({ type: 'wiz:next' }))[0];
+    chk('신규 2번 요구 원천 문서 폴더 빈 값 = 머묾', s.cur === 2 && s.errors.some(e => e.field === 'specDir'));
+    await set('specDir', path.join(tmp, 'spec'));
+    s = (await send({ type: 'wiz:next' }))[0];
+    chk('신규 2번 → 4번(3번 건너뜀)', s.cur === 4 && !s.steps.some(x => x.n === 3), String(s.cur));
+    s = (await send({ type: 'wiz:back' }))[0];
+    chk('이전 → 2번', s.cur === 2);
+    s = (await send({ type: 'wiz:goto', n: 6 }))[0];
+    chk('가지 않은 6번 goto = 이동 안 함', s.cur === 2 && /이동 안 함/.test(s.note));
+
+    // 전환으로 바꿈: 3번 다시 나타남, 2번 뒤 방문 기록 지움
+    s = (await set('kind', 'conversion'))[0];
+    chk('전환 고름 → 3번 있음, 4번 방문 기록 지움', s.steps.some(x => x.n === 3) && !s.steps.find(x => x.n === 4).visited);
+    s = (await send({ type: 'wiz:next' }))[0];
+    chk('전환 2번 → 3번', s.cur === 3 && s.fields.map(f => f.key).join() === 'asisLang,asisSrc,asisDb');
+    await set('asisSrc', asis);
+    const sc = await send({ type: 'wiz:scan' });
+    s = sc[sc.length - 1];
+    chk('3번 훑기 = 진행 표시 뒤 결과(자식 프로세스)', sc.length === 2 && /훑는 중/.test(sc[0].busy) && s.busy === '' && runs[0] === 'scan');
+    chk('훑기 결과 파일 6개, .cs 3개, 추천 csharp-winforms', s.scan && s.scan.files === 6 && s.scan.exts.find(e => e.ext === '.cs').count === 3 && s.scan.recommend === 'csharp-winforms', JSON.stringify(s.scan && { files: s.scan.files, rec: s.scan.recommend, err: s.scan.errors }));
+    const lp = (await send({ type: 'wiz:popup', field: 'asisLang' }))[0];
+    chk('언어·UI POPUP 첫 줄 = 훑기 추천 팩', lp.options[0].value === 'csharp-winforms' && /훑기 추천/.test(lp.options[0].note), lp.options[0].note);
+    await set('asisLang', 'csharp-winforms'); await set('asisDb', 'mssql');
+    s = (await send({ type: 'wiz:next' }))[0];
+    chk('3번 → 4번, 하위 0 필요 기능 화면(칸 = TO-BE 소스 폴더)', s.cur === 4 && s.tobe && s.tobe.sub === 0 && s.tobe.subs.length === 6 && s.fields.map(f => f.key).join() === 'tobeSrc', s.tobe && s.fields.map(f => f.key).join());
+    const fp = (await send({ type: 'wiz:popup', field: 'fe' }))[0];
+    chk('FE POPUP 목록 = tools/packs/tobe-fe 폴더', fp.options.some(o => o.value === 'react18-nscm'), fp.options.map(o => o.value).join());
+    await set('fe', 'react18-nscm'); await set('grid', 'wijmo-flexgrid'); await set('be', 'springboot35-mybatis'); await set('db', 'oracle19c'); await set('layers', 'foundation/shared/features');
+    s = (await send({ type: 'wiz:next' }))[0];
+    chk('4번 → 5번', s.cur === 5);
+    const wpop = (await send({ type: 'wiz:popup', field: 'workMode' }))[0];
+    chk('작업 모드 POPUP = 업무 이름(DB MODE, UI/DB MODE)', wpop.options.map(o => o.label).join() === 'DB MODE,UI/DB MODE');
+    await set('devMode', 'db-first'); await set('workMode', 'DB_ONLY'); await set('screenIdRule', '^[A-Z]{3}\\d{4}$');
+    s = (await send({ type: 'wiz:next' }))[0];
+    chk('5번 → 6번 상속 미리보기 건수', s.cur === 6 && s.preview && s.preview.counts.base === 1 && s.preview.counts.baseTpl === 1 && s.preview.counts.pack === 1 && s.preview.counts.dropProject === 1, JSON.stringify(s.preview && s.preview.counts));
+    s = (await set('exclude', 'P1'))[0];
+    chk('6번 뺄 항목 입력 = 미리보기 다시 셈(팩 룰 1 → 0)', s.preview.counts.pack === 0 && s.preview.counts.excluded === 1);
+    s = (await send({ type: 'wiz:next' }))[0];
+    chk('6번 → 7번(입력 없음)', s.cur === 7 && /다음 화면/.test(s.later));
+    s = (await send({ type: 'wiz:next' }))[0];
+    chk('7번 → 8번 파일 계획 = 새로 씀 6, 건너뜀 0', s.cur === 8 && s.plan.ok && s.plan.counts.new === 6 && s.plan.counts.skip === 0 && s.plan.items.every(x => x.action === 'new'), JSON.stringify(s.plan.counts || s.plan.errors));
+    chk('생성 전 파일 쓰지 않음', !fs.existsSync(path.join(root, 'vibe', 'project.json')));
+    s = (await send({ type: 'wiz:next' }))[0];
+    chk('생성 안 하고 다음 = 머묾', s.cur === 8 && /생성 안 함/.test(s.errors[0].msg));
+    s = (await send({ type: 'wiz:create' }))[0];
+    const pj = JSON.parse(fs.readFileSync(path.join(root, 'vibe', 'project.json'), 'utf8'));
+    chk('생성 = 6개 씀, project.json 종류 전환, 상속 뺌 반영', s.created.ok && s.created.written.length === 6 && pj.kind === 'conversion' && pj.packs.asisLang === 'csharp-winforms' && pj.inherit.exclude.join() === 'r/react.md#P1', s.created.summary);
+    s = (await send({ type: 'wiz:next' }))[0];
+    chk('8번 → 9번(마지막 단계, 다음 단추 없음)', s.cur === 9 && s.last && s.fields.some(f => f.key === 'checkScreen'));
+    const ck = await send({ type: 'wiz:check' }); s = ck[ck.length - 1];
+    chk('9번 점검 = project.json 읽고 결과 요약', s.check && s.check.ok && /파서 대상 아님/.test(s.check.summary) && s.check.db.status === '대상 아님', s.check && (s.check.summary || JSON.stringify(s.check.errors)));
+    chk('상단 입력 상자 호출 0회', calls.inputBox === 0 && calls.quickPick === 0);
+
+    // 같은 루트에 신규로 다시: 8번 계획 = 건너뜀과 차이
+    const out2 = []; const c2 = wp.createController({ post: m => out2.push(m), run, inheritOpt: { rows, specRows: [] } });
+    const go = async m => { await c2.handle(m); return out2[out2.length - 1]; };
+    for (const [k, v] of [['id', 'WIZT'], ['name', '마법사 시험'], ['root', root], ['kind', 'greenfield'], ['specDir', path.join(tmp, 'spec')], ['fe', 'react18-nscm'], ['grid', 'wijmo-flexgrid'], ['be', 'springboot35-mybatis'], ['db', 'oracle19c'], ['layers', 'x'], ['devMode', 'db-first'], ['workMode', 'DB_FE'], ['screenIdRule', '^A']]) await go({ type: 'wiz:set', field: k, value: v });
+    const trail = []; let v2 = await go({ type: 'wiz:init' });
+    while (!v2.last && trail.length < 12) { trail.push(v2.cur); v2 = await go({ type: 'wiz:next' }); if (v2.errors.length) break; }
+    trail.push(v2.cur);
+    chk('신규 다음 경로 = 1,2,4,5,6,7,8(3번 없음)', trail.slice(0, 7).join() === '1,2,4,5,6,7,8', trail.join());
+    chk('신규 6번 = 요구 원장 판 집계 있음(AS-IS 의존 1건 → 판 없음 1)', !!c2.state.preview.spec && c2.state.preview.spec.none === 1);
+    const p2 = c2.state.plan;
+    chk('있는 루트 계획 = 건너뜀 6, 내용 다른 파일 차이 표시, 새로 씀 0', p2.counts.new === 0 && p2.counts.skip === 6 && p2.items.find(x => x.rel === 'vibe/project.json').diff.includes('줄부터 다름'), JSON.stringify(p2.counts));
+    v2 = await go({ type: 'wiz:next' });
+    chk('새로 쓸 파일 0 = 생성 없이 9번', v2.cur === 9);
+
+    // 유지보수: 전환 겸함 아니면 3번 없음, 겸함이면 있음. AI 생성: 3번 없음, 규모 등급 목록
+    const c3 = wp.createController({ post: () => { }, run });
+    await c3.handle({ type: 'wiz:set', field: 'kind', value: 'maintenance' });
+    chk('유지보수 = 3번 없음', !c3.view().steps.some(x => x.n === 3));
+    await c3.handle({ type: 'wiz:set', field: 'alsoConversion', value: '예' });
+    chk('유지보수 + 전환 겸함 = 3번 있음', c3.view().steps.some(x => x.n === 3));
+    c3.state.cur = 2; await c3.handle({ type: 'wiz:set', field: 'kind', value: 'generative' });
+    const gv = c3.view();
+    chk('AI 생성 = 3번 없음, 2번 생성 입력 8칸', !gv.steps.some(x => x.n === 3) && gv.fields.length === 9, String(gv.fields.length));
+    const sp = []; const c4 = wp.createController({ post: m => sp.push(m), run }); c4.state.cur = 2; await c4.handle({ type: 'wiz:set', field: 'kind', value: 'generative' });
+    await c4.handle({ type: 'wiz:popup', field: 'scale' });
+    chk('규모 등급 POPUP 목록 있음', sp[sp.length - 1].options.length >= 1, sp[sp.length - 1].options.map(o => o.value).join());
+    await c4.handle({ type: 'wiz:set', field: 'modules', value: '생산, 품질' });
+    chk('목록 칸 = 쉼표로 나눠 배열', JSON.stringify(c4.state.input.modules) === '["생산","품질"]');
+
+    // 2026-12-04 개선안 20261204194550_SELF: 4번 TO-BE 하위 6화면
+    chk('웹뷰 확정 단추 = 경고와 관계없이 canCommit 으로만 막음', /x\.disabled=!s\.tobe\.canCommit/.test(fakePanel.webview.html) && /wiz:tobeCommit/.test(fakePanel.webview.html));
+    const root5 = path.join(tmp, 'PRJ5'); const out5 = [];
+    const c5 = wp.createController({ post: m => out5.push(m), run, inheritOpt: { rows, specRows: [] } });
+    const g5 = async m => { await c5.handle(m); return out5[out5.length - 1]; };
+    for (const [k, v] of [['id', 'WIZ5'], ['name', '시험5'], ['root', root5], ['kind', 'greenfield'], ['specDir', path.join(tmp, 'spec')], ['domain', 'SCM'], ['scale', 'L'], ['tenancy', 'single']]) await g5({ type: 'wiz:set', field: k, value: v });
+    c5.state.cur = 4; c5.state.visited = [1, 2, 4];
+    let v5 = await g5({ type: 'wiz:init' });
+    chk('4-0 필요 기능 = 기능 전체 체크박스, 업무 분야 SCM 6개 켬·필수', v5.tobe.sub === 0 && v5.tobe.needs.length === 27 && v5.tobe.needs.filter(n => n.on && n.required).length === 6, `${v5.tobe.needs.length}, ${v5.tobe.needs.filter(n => n.on).map(n => n.id).join()}`);
+    v5 = await g5({ type: 'wiz:tobeNeed', id: 'excel.io', required: false });
+    const ex = v5.tobe.needs.find(n => n.id === 'excel.io');
+    chk('필수 끔 = 넣음 유지, 선택 기능', ex.on && !ex.required);
+    v5 = await g5({ type: 'wiz:next' });
+    chk('다음 = 4-1 안 카드 3, 권장안 기본 선택', v5.cur === 4 && v5.tobe.sub === 1 && v5.tobe.plans.length === 3 && v5.tobe.plans.filter(p => p.recommended).length === 1 && v5.tobe.plan === v5.tobe.plans.find(p => p.recommended).id && /개 중 \d+개/.test(v5.tobe.plans[0].coverage), v5.tobe.plans.map(p => `${p.id}(${p.coverage})`).join(' | '));
+    const p2id = v5.tobe.plans[1].id;
+    v5 = await g5({ type: 'wiz:tobePlan', id: p2id });
+    chk('안 2 고름', v5.tobe.plan === p2id, p2id);
+    v5 = await g5({ type: 'wiz:next' });
+    chk('4-2 항목별 라디오 = 항목 7개, 후보 있음, 출처 제안 선택', v5.tobe.sub === 2 && v5.tobe.items.length === 7 && v5.tobe.items.find(x => x.key === 'fe').options.length >= 1 && v5.tobe.items.find(x => x.key === 'fe').srcText === '제안 선택');
+    const tpop = await g5({ type: 'wiz:popup', field: 'tobe.fe' });
+    chk('직접 입력 POPUP = 후보 목록 + 직접 입력', tpop.type === 'wiz:popup' && tpop.field === 'tobe.fe' && tpop.options.length >= 1 && !tpop.error, tpop.options.map(o => o.value).join());
+    v5 = await g5({ type: 'wiz:set', field: 'tobe.fe', value: 'my-fe-x' });
+    const fe5 = v5.tobe.items.find(x => x.key === 'fe');
+    chk('직접 입력 1개 = 출처 직접 입력, 팩 없음', fe5.value === 'my-fe-x' && fe5.src === 'manual' && fe5.srcText === '직접 입력' && fe5.pack === '팩 없음', JSON.stringify({ v: fe5.value, s: fe5.srcText, p: fe5.pack }));
+    // 맞지 않는 조합 1개: 메타 구동 템플릿 + wijmo 아닌 그리드. 로직 app 으로 다른 경고 없앰
+    await g5({ type: 'wiz:set', field: 'tobe.feTemplate', value: 'meta' }); await g5({ type: 'wiz:set', field: 'tobe.logic', value: 'app' });
+    v5 = await g5({ type: 'wiz:set', field: 'tobe.grid', value: 'ag-grid-enterprise' });
+    v5 = await g5({ type: 'wiz:next' });
+    chk('4-3 조합 경고 1개(메타 구동 + 다른 그리드)', v5.tobe.sub === 3 && v5.tobe.warnings.length === 1 && /메타 구동/.test(v5.tobe.warnings[0].text), JSON.stringify(v5.tobe.warnings.map(w => w.text)));
+    v5 = await g5({ type: 'wiz:next' });
+    chk('4-4 계층 미리보기 = TO-BE RULE 목록에 직접 입력 값', v5.tobe.sub === 4 && v5.tobe.layout && v5.tobe.rules.includes('TO-BE FE = my-fe-x'), v5.tobe.rules.slice(0, 4).join(' / '));
+    v5 = await g5({ type: 'wiz:next' });
+    chk('4-5 확정 화면 = 경고 1개, 확정 버튼 사용 가능(canCommit)', v5.tobe.sub === 5 && v5.tobe.warnings.length === 1 && v5.tobe.canCommit === true && v5.fields.map(f => f.key).join() === 'layers');
+    v5 = await g5({ type: 'wiz:next' });
+    chk('확정 전 다음 = 4번 머묾, 칸 오류', v5.cur === 4 && v5.errors.length > 0);
+    v5 = await g5({ type: 'wiz:tobeCommit' });
+    const r5 = c5.state.tobe.result;
+    chk('경고 1개 상태 확정 = 결과 tobe fe 출처 직접 입력, 경고 1건 기록', r5 && r5.ok && r5.warnings === 1 && r5.axes.fe.srcText === '직접 입력' && r5.axes.fe.src === 'manual' && c5.state.input.fe === 'my-fe-x' && !!c5.state.input.layers, JSON.stringify(r5 && r5.axes.fe));
+    v5 = await g5({ type: 'wiz:next' });
+    chk('확정 뒤 다음 = 5번', v5.cur === 5, String(v5.cur));
+    for (const [k, v] of [['devMode', 'db-first'], ['workMode', 'DB_FE'], ['screenIdRule', '^A']]) await g5({ type: 'wiz:set', field: k, value: v });
+    c5.state.cur = 8;
+    v5 = await g5({ type: 'wiz:create' });
+    const pj5 = JSON.parse(fs.readFileSync(path.join(root5, 'vibe', 'project.json'), 'utf8').replace(/^﻿/, ''));
+    const sk5 = JSON.parse(fs.readFileSync(path.join(root5, 'vibe', 'tobe_stack.json'), 'utf8').replace(/^﻿/, ''));
+    chk('생성 = project.json tobe fe 출처 직접 입력, 구성 원장 같은 값, project.json 같음', v5.created.ok && v5.created.tobe.ok && v5.created.tobe.projectJson === 'tobe 넣음' && pj5.tobe.axes.fe.srcText === '직접 입력' && pj5.kind === 'greenfield'
+      && sk5.items.find(x => x.key === 'fe').src === '직접 입력' && v5.created.tobe.same.includes('vibe/project.json') && v5.created.tobe.rules > 0, JSON.stringify({ t: v5.created.tobe, fe: pj5.tobe && pj5.tobe.axes.fe }));
+
+    // TO-BE 소스가 있으면 분석 값을 먼저 채움(자식 프로세스)
+    const tsrc = path.join(tmp, 'tobesrc'); fs.mkdirSync(tsrc);
+    fs.writeFileSync(path.join(tsrc, 'package.json'), JSON.stringify({ name: 'x', dependencies: { react: '^18.2.0', '@tanstack/react-table': '^8.10.0' } }));
+    const run6 = (kind, args) => (kind === 'analyze' ? wp.runChild(path.join(dir, 'vm-tobe-analyze.js'), 'analyze', args, 60000) : run(kind, args));
+    const out6 = []; const c6 = wp.createController({ post: m => out6.push(m), run: run6 });
+    await c6.handle({ type: 'wiz:set', field: 'domain', value: 'SCM' }); c6.state.cur = 4;
+    await c6.handle({ type: 'wiz:set', field: 'tobeSrc', value: tsrc });
+    await c6.handle({ type: 'wiz:tobeAnalyze' });
+    const a6 = out6[out6.length - 1];
+    chk('TO-BE 소스 분석 = 진행 표시 뒤 값 FE react 18, 그리드 tanstack table', /분석 중/.test(out6[out6.length - 2].busy) && a6.tobe.analysis.ok && a6.tobe.analysis.values.fe === 'react 18' && /^tanstack table/.test(a6.tobe.analysis.values.grid),JSON.stringify(a6.tobe.analysis));
+    await c6.handle({ type: 'wiz:tobeSub', sub: 2 });
+    const i6 = out6[out6.length - 1].tobe.items;
+    chk('안을 만든 뒤에도 분석 값 우선(출처 분석), 라디오 후보 첫 줄 = 분석', i6.find(x => x.key === 'fe').value === 'react 18' && i6.find(x => x.key === 'fe').srcText === '분석' && i6.find(x => x.key === 'fe').options[0].from[0] === '분석' && i6.find(x => x.key === 'be').srcText === '제안 선택', JSON.stringify(i6.map(x => `${x.key}=${x.value}(${x.srcText})`)));
+
+    if (disposed) disposed();
+  } catch (e) { chk('예외 없음', false, e.stack); }
+  finally { try { fs.rmSync(tmp, { recursive: true, force: true }); } catch { } }
+  console.log(ok ? 'ALL PASS' : 'SOME FAIL');
+  process.exit(ok ? 0 : 1);
+})();

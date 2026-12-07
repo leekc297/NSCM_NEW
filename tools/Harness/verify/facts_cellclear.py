@@ -15,6 +15,13 @@ from asis_variant import is_cur  # 2026-11-09 T172: variant 'only' 화면(SSP �
 try:
     import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
 except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+# 기대값 원천(개선안 20261205161955_SELF): 화면 사실 폴더 = ctx expectDir(전환 = Doc/asisfacts, 종전 값).
+#   AS-IS 단계(2) 대상 아님(신규 프로젝트)이면 AS-IS C# 소스를 읽지 않음(const_map 빈 값, main '대상 아님' 1줄, 종료 코드 0)
+try:
+    from vibe_ctx import resolve as _vc_resolve, stage_applies as _vc_stage
+    _VC = _vc_resolve(); EXPECT_DIR = _VC['project']['expectDir']; _ST2 = _vc_stage(_VC, 2)
+    ASIS_NA = '' if _ST2.get('applies', True) else '대상 아님(%s)' % (_ST2.get('reason') or '신규 프로젝트, 플랜 3.8.2')
+except Exception: EXPECT_DIR, ASIS_NA = os.path.join(ROOT, 'Doc', 'asisfacts'), ''
 csv.field_size_limit(10 ** 8)
 HANDLER = re.compile(r'ComboSel|Changed?$|EditChange')
 CLEAR = re.compile(r'(\w+)\.Set(?:Value|Text)\(\s*e\.Row\s*,\s*\w+\.GetColumnIndex\(\s*(?:\w+\.)*(\w+)\s*\)\s*,\s*(?:""|string\.Empty|String\.Empty|null)\s*\)')
@@ -31,6 +38,8 @@ def rd(p):
 
 def const_map(file_rel):
     """파일의 DefColumns 계열 구조체 상수 → 문자열 값. 같은 이름의 라벨 구조체(DefColumnNames 등)가 뒤에 오므로 구조체별로 보고 Def*Columns 만 쓴다"""
+    if ASIS_NA:  # AS-IS 소스 상수 = 요구 원장에 없는 AS-IS 소스 사실
+        return {}
     q = next((x for x in (os.path.join(ROOT, 'GSCM', file_rel), os.path.join(ROOT, 'GSCM_20260512', file_rel)) if os.path.exists(x)), '')
     if not q:
         return {}
@@ -49,7 +58,9 @@ def const_map(file_rel):
 
 
 def main(sid):
-    d = os.path.join(ROOT, 'Doc', 'asisfacts', 'screens', sid)
+    if ASIS_NA:
+        print(f"{sid or '-'}: 셀 초기화 {ASIS_NA}"); return
+    d = os.path.join(EXPECT_DIR, 'screens', sid)
     files = {f['file'] for f in rd(os.path.join(d, 'files.csv')) if is_cur(f)}
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from asis_live import dead_methods
@@ -90,4 +101,4 @@ def main(sid):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1].upper())
+    main(sys.argv[1].upper() if len(sys.argv) > 1 or not ASIS_NA else '')

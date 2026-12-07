@@ -1,0 +1,40 @@
+{
+  "id": "20261205051815_SELF",
+  "at": "2026-12-05T05:18:15+09:00",
+  "ms": 1796415495674,
+  "source": "self",
+  "status": "pending",
+  "sig": "pb_resolve.csv dw 역할 표준버튼 잘린 파일 닫히지 않은 스크립트 소스 없는 조상 계약 등록",
+  "title": "pb_resolve.csv(DW 역할, 표준버튼, 잘린 파일, 닫히지 않은 스크립트, 소스 없는 조상) 계약 등록",
+  "evidence": "factpack_ext.json kinds 에 pb_resolve.csv 없음. samwon_tool_review.md:75 DW 역할, 표준버튼 판정은 팩 확장 열로 둠",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/factpack_ext.json"
+  ],
+  "before_after": "미등록 → kind pb_resolve.csv(mode new, scope screen, header variant,file,class,subject,kind,value,line,detail) 등록",
+  "verify": "node -e \"require('./tools/packs/asis-lang/powerbuilder/factpack_ext.json').kinds.some(k=>k.kind==='pb_resolve.csv')\" : 지금 false → 등록 뒤 true",
+  "rollback": "factpack_ext.json 에서 해당 kind 항목 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230921_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "id": "20261205000556_SELF",
+  "at": "2026-12-05T00:05:56+09:00",
+  "ms": 1796396756743,
+  "source": "self",
+  "status": "applied",
+  "sig": "줄 번호 기준과 잘린 파일 끝 처리 통일 두 구현",
+  "title": "줄 번호 기준과 잘린 파일 끝 처리 통일(두 구현)",
+  "evidence": "C02 728행 21파일(dw_cm_denso_060_1.srd 단독 CR 5개: B 66줄, A 61줄), C03 18행(w_pr_input_460.srw 32,770바이트 1043행 ; 없는 SELECT 를 B 만 냄), C05 2행(w_preview_ds.srw:1162 'type pb_land from picturebutton withi'), C52 2행(dw_pr_input_060_p1_개선.srd id=13 컨트롤 149행 visible=0, 150행 visible=1)",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/parser/pbscript.js",
+    "tools/packs/asis-lang/powerbuilder/parser/srd.js",
+    "tools/packs/asis-lang/powerbuilder/parser_py/pb_parse.py"
+  ],
+  "before_after": "두 구현 기준이 다름 → 권장안: 줄 번호는 CRLF, LF 만 줄바꿈으로 셈(단독 CR 은 줄 안 문자), 잘린 파일 끝의 끝나지 않은 문장과 줄은 미해결 표시 1행, 열 표시 컨트롤은 보이는 컨트롤 우선. 결정 목록 회신 전 권장안으로 진행",
+  "verify": "crosscheck_pb.py C02, C03, C05, C52 : 지금 728, 18, 2, 2 → 0",
+  "rollback": "git 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T15:29:46+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T15:31:31+09:00",
+      "by": "VMO",
+      "what": "반영 시작 전에 VMO 가 다시 시작됨(창 다시 로드). 다시 대기"
+    },
+    {
+      "at": "2026-12-05T15:32:37+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T15:34:51+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 89개 파일 통과, 시험 238/238개 파일 통과(PASS 5892, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과 · 백업 태그 20261205_self1532"
+    },
+    {
+      "at": "2026-12-05T15:34:55+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 15:45:18",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T15:45:18+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 15:45:20",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261205154518_SELF, 20261205154519_SELF"
+    },
+    {
+      "at": "2026-12-05T15:45:20+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 2026-12-05 15:35 crosscheck_pb.py 전체(3,864파일, 53.8초): 차이 1977행, C02 728(21파일), C03 18, C05 2, C52 2, 미분류 0. 반영 뒤 15:43 같은 명령(30.2초): 차이 1165행, C02 0, C03 0, C05 0, C52 0, 미분류 0. 종류별: file A만/B만 21/21→0/0, dw_column_ctl 224/224→0/0, dw_compute 120/120→0/0, sql B만 9→0, control B만 2→0. 새로 생긴 차이 17 · 변경 10개 파일 · 대상 목록 밖 변경 4개: Doc/verify/_PROMPT_CATALOG/llm_usage.csv, Doc/verify/_llm_usage.csv, tools/Harness/gate_baseline.tsv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-05T15-34-56_20261205000556SELF_claude_orch.log",
+      "sec": 618,
+      "costUsd": 3.944571000000001,
+      "files": [
+        "Doc/verify/_PROMPT_CATALOG/llm_usage.csv",
+        "Doc/verify/_llm_usage.csv",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/packs/contract_v1.json",
+        "tools/packs/selftest_all.js",
+        "tools/packs/asis-lang/powerbuilder/parser/pbscript.js",
+        "tools/packs/asis-lang/powerbuilder/parser/sql.js",
+        "tools/packs/asis-lang/powerbuilder/parser/srd.js",
+        "tools/packs/asis-lang/powerbuilder/parser_py/pb_parse.py"
+      ]
+    },
+    {
+      "at": "2026-12-05T15:48:39+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 26 · FAIL 1 · FAIL R1 팩 13/13(NSCM 7, 새 팩 6) · 기대 NSCM 7팩 · 종료 코드 0(기대 1) / SOME FAIL · AI 편집 되돌림(대상 파일 3개) · 설치 폴더 다시 복사 0개 · 1건씩 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-05T15:51:43+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T15:53:16+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 89개 파일 통과, 시험 238/238개 파일 통과(PASS 5892, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 백업 태그 20261205_self1551"
+    },
+    {
+      "at": "2026-12-05T15:53:19+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 15:58:43",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T16:01:51+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 89개 파일 통과, 시험 238/238개 파일 통과(PASS 5892, FAIL 0), 정의 정합 통과, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 16:01:53",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261205160152_SELF"
+    },
+    {
+      "at": "2026-12-05T16:01:53+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 15:54:34 반영 전 crosscheck: diff_rows 1977, C02 728, C03 18, C05 2, C52 2 → 15:58:02 반영 뒤: diff_rows 1227, C02 0, C03 0, C05 0, C52 0, unclassified 0. node --check pbscript.js, srd.js 와 py_compile pb_parse.py 통과(COMPILE_OK). 자기 시험 pb_parse selftest 46/46 ALL PASS, pbscript.js selftest 8/8,  · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-05T15-53-21_claude_orch.log",
+      "sec": 319,
+      "costUsd": 2.3663394000000006,
+      "files": [
+        "tools/packs/asis-lang/powerbuilder/parser/pbscript.js",
+        "tools/packs/asis-lang/powerbuilder/parser_py/pb_parse.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230924_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxx 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796452145995,
+  "batchWait": "B20261202_110738xxxxxx",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 2,
+  "autoMs": 1796453500789,
+  "autoFp": "c073590bf6",
+  "applyStartMs": 1796453599990,
+  "aiEndMs": 1796453919891,
+  "verifyJudge": {
+    "at": "2026-12-05T15:58:43+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 89개 파일 통과, 시험 238/238개 파일 통과(PASS 5892, FAIL 0), 정의 정합 통과, 점검 도중 VM 파일 변경으로 1회 다시 잼"
+  },
+  "selfTag": "20261205_self1551",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u C:/Users/LG/AppData/Local/Temp/pbxc_run.py (crosscheck_pb.py --root C:/Projects/SAMWON_PartnerERP/asis_source). 반영 전 15:54:34 C02 728, C03 18, C05 2, C52 2 → 반영 뒤 15:58:02 C02 0, C03 0, C05 0, C52 0. 전체 차이 1977 → 1227, 원인 미분류 0, 다른 원인 건수 변화 없음"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/asis-lang/powerbuilder/parser_py/pb_parse.py",
+      "tools/packs/asis-lang/powerbuilder/parser/pbscript.js"
+    ],
+    "verify_result": "2026-12-05 15:54:34 반영 전 crosscheck: diff_rows 1977, C02 728, C03 18, C05 2, C52 2 → 15:58:02 반영 뒤: diff_rows 1227, C02 0, C03 0, C05 0, C52 0, unclassified 0. node --check pbscript.js, srd.js 와 py_compile pb_parse.py 통과(COMPILE_OK). 자기 시험 pb_parse selftest 46/46 ALL PASS, pbscript.js selftest 8/8, srd.js selftest 37/37 PASS, crosscheck_pb.py selftest 26/26 ALL PASS. 미해결 표시 행 확인: B truncated_tail w_preview_ds.srw 1162, w_pr_input_540.srw 1098, w_pr_input_460.srw 1043(SQL ; 없음). A truncatedTail w_preview_ds.srw 1162, w_pr_input_540.srw 1098",
+    "note": "srd.js 는 이미 보이는 컨트롤 우선(236행), \\n 기준 줄 번호라 고치지 않음(대상이지만 변경 없음). pbscript.js 도 줄 번호는 원래 \\n 기준이고, 잘린 파일 끝 줄만 추가함. 끊긴 줄 = 잘린 파일(32,770바이트)의 마지막 비어 있지 않은 줄(원천 2파일은 끊긴 줄 뒤에 CRLF 있음). open_proposals 의 20261205151547_SELF 는 대상과 원인이 이번 안과 같음(이번 반영으로 해소). 20261205154519_SELF(끝까지 읽히는 type, event 머리 줄을 사실로 살리기)는 이번 규칙을 다시 바꾸는 안이라 반영 순서 확인 필요.",
+    "followups": [
+      {
+        "title": "crosscheck_pb.py FileCtx 설명과 C02 문구를 바뀐 B 줄 기준에 맞춤",
+        "evidence": "crosscheck_pb.py 501행 FileCtx 주석 'B 줄 번호 = \\r\\n, \\r, \\n 모두 줄바꿈', 515행 b_lines 가 \\r 을 줄바꿈으로 나눔, 547행 C02 문구. pb_parse.py read_source 는 이제 CRLF 만 줄바꿈",
+        "targets": [
+          "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py"
+        ],
+        "before_after": "b_lines = a_text.replace('\\r','\\n').split('\\n') → a_text.split('\\n'), 주석과 C02 문구를 '단독 CR 은 두 구현 모두 줄 안 문자'로",
+        "verify": "python -u crosscheck_pb.py --selftest 지금 26/26 → 26/26, crosscheck C02 지금 0 → 0, 차이 행 1227 → 반영 전 미측정",
+        "rollback": "git 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205000556_SELF",
+  "earlyClosed": "2026-12-05T15:45:18+09:00",
+  "noWave": true,
+  "appliedMs": 1796454111833
+}

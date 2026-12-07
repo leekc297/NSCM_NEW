@@ -1,0 +1,10 @@
+속도 점검 쿼리 로컬 검증 2026-12-04 16:36:24
+방식 : 파일의 쿼리를 사내 ZIOUI1 에서 차례로 실행(조회. 재실행 블록 뒤 ROLLBACK). 5초 넘는 블록 = [SLOW] + 실행계획
+ZIOUI1 ('2026-12-04 16:36:22', 'SCM_MGR')
+[L0] ALTER SESSION SET CURRENT_SCHEMA = SCM_MGR
+[F1] 0.2초 · 17행 · 첫 행 ('SCM_MGR', 'SCM_SYS_CALENDAR_M', 'IDX_SCM_SYS_CALENDAR_N1', 'NONUNIQUE', 'VISIBLE', 'VALID', 'BASIS_YYYYMM, WEEK_NO, ISO_YYYYWW')
+[F2] 1.5초 · 8행 · 첫 행 ('SCM_MGR', 'GT_XGLB_LINE_WORKTIME', None, None, None, 'Y', 'SYS$SESSION', None)
+[F3] 0.1초 · 10행 · 첫 행 (1, 1343, '2026-12-03 16:00:16', '2026-12-03 17:00:27', 1, 0)
+[F4] 0.1초 · 0행
+[F5] 0.0초 · 7행 · 첫 행 (1, 'cpu_count', '8', 'TRUE')
+결과 : PASS · 실패 0건 · 느린 블록(5초 초과) 0건

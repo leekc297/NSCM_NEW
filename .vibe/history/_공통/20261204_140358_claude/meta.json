@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-04T14:03:58+09:00",
+  "end": "2026-12-04T14:11:19+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "작업 고르기에서 TIMELINE 을 제외한 메뉴는 HOSTORY 메뉴를 대메뉴로 추가하고 그 하위로 넣어 주세요. Routine work 대메뉴 추가해서 자주하는 업무를 등록하고자 합니다. \n먼저 등록하고자 하는 정형업무는 BATCH JOB 속도개선 입니다. 두번째 등록하고자 하는 정형업무는 UI 속도개선 입니다. 2개의 업무에 대해서 대분류, 중분류 추가해서 정형업무로 등록해주세요.  \n그러면 작업고르기를 선택했을 때 나오는 최초의 메뉴는 Routine work / History / Timeline  3개 입니다. 메뉴간 구분선은 Routine work / 구분선 / history / timeline 이렇게 구성해주세요. ",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-04T14-03-58_claude_wb2.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

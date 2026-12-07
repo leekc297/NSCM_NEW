@@ -1,0 +1,168 @@
+{
+  "id": "20261205161946_SELF",
+  "at": "2026-12-05T16:19:46+09:00",
+  "ms": 1796455186412,
+  "source": "self",
+  "status": "applied",
+  "sig": "요구 원장 fact pack 투영 spec_project.py doc/spec/screens/ id 확정 행만",
+  "title": "요구 원장 → Fact Pack 투영 spec_project.py(Doc/spec/screens/<ID>, 확정 행만)",
+  "evidence": "플랜 3.8.1 194줄 '원장, 판정, 문서, CheckList 는 기대값 원천만 바꿔 같은 코드'. ledger.py 116, 166, 170, 782, 794줄이 Doc/asisfacts/screens/<ID>/actions.csv 등 Fact Pack 파일 이름으로 읽음",
+  "targets": [
+    "tools/packs/spec/doc-spec/gen/spec_project.py (신규)"
+  ],
+  "before_after": "없음 → 확정 행(시험은 시험용 자동 확정)을 actions.csv, grid_columns_asis.csv, files.csv 등 factpack_v1 파일 이름과 열로 씀. 확정 전 행은 넣지 않고 건수만 남김",
+  "verify": "투영 actions.csv 행 수 = 요구 원장 actions.csv 확정 행 수: 반영 전 파일 없음 → 반영 뒤 기대 같음",
+  "rollback": "신규 파일 삭제",
+  "impact": "core",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T17:35:19+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T17:35:22+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5952, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:30:21), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261205_self1735"
+    },
+    {
+      "at": "2026-12-05T17:35:25+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 17:41:17",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 4건 보관(지금 4건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T17:41:17+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 17:41:23",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 4건 등록(BATCH JOB 마무리 뒤 일괄): 20261205174117_SELF, 20261205174119_SELF, 20261205174120_SELF, 20261205174122_SELF"
+    },
+    {
+      "at": "2026-12-05T17:41:23+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤: spec_project.py 파일 없음(투영 불가) → 투영 actions.csv 행 수 = 원장 확정 행 수(일반 0=0, 시험용 자동 확정 13=13). python -u -B spec_project.py --selftest → '결과 11/11 통과'. ast.parse → PARSE_OK. 2026-12-05 17:40:38 · 변경 5개 파일 · 대상 목록 밖 변경 2개: tools/Harness/plan_state.json, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-05T17-35-26_20261205161946SELF_claude_orch.log",
+      "sec": 348,
+      "costUsd": 1.7406217999999998,
+      "files": [
+        "tools/Harness/plan_state.json",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_project_create.js",
+        "tools/VibeManager/vm-project-create.js",
+        "tools/packs/spec/doc-spec/gen/spec_project.py"
+      ]
+    },
+    {
+      "at": "2026-12-05T17:43:03+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5964, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796459718191,
+  "autoFp": "57c884ef1c",
+  "applyStartMs": 1796459725451,
+  "aiEndMs": 1796460074353,
+  "verifyJudge": {
+    "at": "2026-12-05T17:41:17+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261205_self1735",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796460077645,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "임시 프로젝트에 Doc/vm_multi_project/p11/sample_src 를 복사해 spec_build.build → spec_project.project 실행(2026-12-05 17:40:38). 원장 actions.csv 초안 13·미해결 13. 일반 투영 원장 확정 0 = 투영 actions 0. 시험용 자동 확정 투영 원장 확정+초안 13 = 투영 actions 13(TST0001~0003). 자기 시험에서 일부 확정한 표본도 확정 2 = 투영 2"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/spec/doc-spec/gen/spec_project.py"
+    ],
+    "verify_result": "반영 전 → 반영 뒤: spec_project.py 파일 없음(투영 불가) → 투영 actions.csv 행 수 = 원장 확정 행 수(일반 0=0, 시험용 자동 확정 13=13). python -u -B spec_project.py --selftest → '결과 11/11 통과'. ast.parse → PARSE_OK. 2026-12-05 17:40:38",
+    "note": "확정 행만 factpack_v1 화면 범위 15종(actions, events, controls, props, combo_src, grid_columns_asis, grid_rule, edit_expect, cell_prereq, cell_rules, lock_rules, color_rules, sort_rules, append_tables, files)과 screens/_index.csv 로 씀. 확정 전 행은 _projection.json pending_by_screen 에 건수만 남김. --test-confirm 은 초안 포함, 표지 _TEST_CONFIRM. 전환 화면은 건너뜀. 앞 판 written 목록 파일만 지움. 대응 Fact Pack 파일이 없는 rules 계산, 권한, 기타는 rules_no_factpack_file 건수로 남김. grid_rule.csv 는 확장_SCM메타 Division 열을 뺀 13열. plan_state 등록, done 완료(남은 항목 0). 전체 시험 run_all.js 는 지시대로 실행 안 함(묶음 끝 VMO 게이트).",
+    "followups": [
+      {
+        "title": "ledger.py 가 신규(greenfield) 화면이면 Doc/spec/screens/<ID> 투영을 읽게 경로 분기",
+        "evidence": "tools/Harness/verify/ledger.py 116, 166, 170, 782, 793~794줄이 P('Doc','asisfacts','screens',asis_id, ...) 만 읽음",
+        "targets": [
+          "tools/Harness/verify/ledger.py"
+        ],
+        "before_after": "Doc/asisfacts/screens/<ID> 고정 → screens.csv kind=greenfield 화면은 Doc/spec/screens/<ID>",
+        "verify": "신규 표본 화면 원장 H1, 액션 행 수: 반영 전 미측정(0행 예상 아님, 미측정) → 투영 grid_columns_asis 와 actions 확정 행 수만큼 생성",
+        "rollback": "분기 줄 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "ledger.py H1 area 판정이 source=='META' 만 그리드로 봄, 투영 source=SPEC 은 팝업으로 분류",
+        "evidence": "tools/Harness/verify/ledger.py 786줄 area='그리드' if c.get('source') == 'META' else '팝업'",
+        "targets": [
+          "tools/Harness/verify/ledger.py"
+        ],
+        "before_after": "META 만 그리드 → META, SPEC 그리드",
+        "verify": "투영 화면 H1 행 area: 반영 전 미측정 → 그리드",
+        "rollback": "조건 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "p11 표본 요구 원장 data.csv 68행 전부 미해결, screen_id 빈 값",
+        "evidence": "2026-12-05 17:40:38 spec_build.build(p11 sample_src) 결과 pending '' data.csv 미해결 68",
+        "targets": [
+          "tools/packs/spec/doc-spec/gen/spec_xlsx.py",
+          "tools/packs/spec/doc-spec/gen/spec_md.py"
+        ],
+        "before_after": "DB 설계 행 미해결 68 → 원인 확인 뒤 판독 가능한 행 초안",
+        "verify": "spec_build p11 표본 data.csv 미해결 수: 지금 68 → 원인 확인 전 기대값 미정",
+        "rollback": "판독 규칙 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "pack.json planned 목록에 spec_project.py 가 아직 추가 예정으로 남음",
+        "evidence": "tools/packs/spec/doc-spec/pack.json 29줄 planned gen/spec_project.py",
+        "targets": [
+          "tools/packs/spec/doc-spec/pack.json"
+        ],
+        "before_after": "planned → members",
+        "verify": "pack.json planned 에 spec_project.py: 지금 있음 → 없음",
+        "rollback": "pack.json 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205161946_SELF",
+  "earlyClosed": "2026-12-05T17:41:17+09:00"
+}

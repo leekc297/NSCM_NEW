@@ -1,0 +1,29 @@
+{
+  "id": "20261205174119_SELF",
+  "at": "2026-12-05T17:41:19+09:00",
+  "ms": 1796460079559,
+  "source": "self",
+  "status": "pending",
+  "sig": "ledger.py hn area 판정이 source meta 만 그리드로 봄 투영 source spec 은 팝업으로 분류",
+  "title": "ledger.py H1 area 판정이 source=='META' 만 그리드로 봄, 투영 source=SPEC 은 팝업으로 분류",
+  "evidence": "tools/Harness/verify/ledger.py 786줄 area='그리드' if c.get('source') == 'META' else '팝업'",
+  "targets": [
+    "tools/Harness/verify/ledger.py"
+  ],
+  "before_after": "META 만 그리드 → META, SPEC 그리드",
+  "verify": "투영 화면 H1 행 area: 반영 전 미측정 → 그리드",
+  "rollback": "조건 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205161946_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

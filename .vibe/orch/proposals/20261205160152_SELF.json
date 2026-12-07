@@ -1,0 +1,29 @@
+{
+  "id": "20261205160152_SELF",
+  "at": "2026-12-05T16:01:52+09:00",
+  "ms": 1796454112500,
+  "source": "self",
+  "status": "pending",
+  "sig": "crosscheck_pb.py filectx 설명과 cn 문구를 바뀐 b 줄 기준에 맞춤",
+  "title": "crosscheck_pb.py FileCtx 설명과 C02 문구를 바뀐 B 줄 기준에 맞춤",
+  "evidence": "crosscheck_pb.py 501행 FileCtx 주석 'B 줄 번호 = \\r\\n, \\r, \\n 모두 줄바꿈', 515행 b_lines 가 \\r 을 줄바꿈으로 나눔, 547행 C02 문구. pb_parse.py read_source 는 이제 CRLF 만 줄바꿈",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py"
+  ],
+  "before_after": "b_lines = a_text.replace('\\r','\\n').split('\\n') → a_text.split('\\n'), 주석과 C02 문구를 '단독 CR 은 두 구현 모두 줄 안 문자'로",
+  "verify": "python -u crosscheck_pb.py --selftest 지금 26/26 → 26/26, crosscheck C02 지금 0 → 0, 차이 행 1227 → 반영 전 미측정",
+  "rollback": "git 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205000556_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

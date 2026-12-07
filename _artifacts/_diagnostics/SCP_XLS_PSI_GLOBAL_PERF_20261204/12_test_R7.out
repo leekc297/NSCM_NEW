@@ -1,0 +1,15 @@
+=== 99_ROLLBACK.sql 17:54:30 rc=0 오류줄 0 OK
+세션이 변경되었습니다.
+
+[원복] PR_SCP_XLS_PSI_GLOBAL
+[원복] PR_SCP_XLS_PSI_GLOBAL_S
+
+PL/SQL 처리가 정상적으로 완료되었습니다.
+
+
+OBJECT_NAME															 STATUS       LINES
+-------------------------------------------------------------------------------------------------------------------------------- ------- ----------
+PR_SCP_XLS_PSI_GLOBAL														 VALID	       5340
+PR_SCP_XLS_PSI_GLOBAL_S 													 VALID	       4052
+  PR_SCP_XLS_PSI_GLOBAL ('VALID', '2026-12-04 17:54:30') 원문 = ASIS
+== 전체 OK

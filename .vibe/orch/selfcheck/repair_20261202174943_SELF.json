@@ -1,0 +1,35 @@
+{
+ "proposal": {
+  "id": "20261202174943_SELF",
+  "title": "사용자 지시 R350 같은 문제: tools/VibeManager/extension.js:161 runs.log(212,732B)와 같은 파일 758줄 orch/activations.jsonl(44,419B)이 날짜 없는 한 파일에 계속 쌓이고 보관 정리 대",
+  "evidence": "규칙 R350 \"VM 이 쓰거나 받는 로그 파일은 날짜별로 나눠 쓰고 보관 일수(orch.logKeepDays, 기본 7)가 지난 파일은 자동으로 지움\" (원래 지시 2026-12-02 16:29 \"남은 로그도 날짜별로 나누고 오래된 건 지우도록 진행해주세요\") · tools/VibeManager/extension.js:161 fs.appendFileSync(path.join(p.vibeDir, 'runs.log'), `${history.nowLocal()}\\t${id}\\t...`",
+  "targets": [
+   "tools/VibeManager/extension.js",
+   "tools/VibeManager/test/t_chain_abort.js",
+   "tools/VibeManager/test/t_orch_selfcheck.js",
+   "tools/VibeManager/test/t_wb_load.js"
+  ],
+  "before_after": "파일 이름에 날짜를 붙여 씀(runs_<yyyymmdd>.log, activations_<yyyymmdd>.jsonl). 읽는 곳은 최근 N일 파일을 이어 읽게 바꾸고 log-retention 대상에 더함",
+  "verify": "node --check tools/VibeManager/extension.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "sig": "userrule|rn|tools/vibemanager/extension.js|runslognb와같은파일n줄orchactivationsjs",
+  "check": "S13",
+  "selfKey": "S13|R350|tools/VibeManager/extension.js"
+ },
+ "result": null,
+ "gate": null,
+ "history": [
+  "15:20:54 VMO 자동(게이트 통과 조건): 승인",
+  "15:21:01 VMO: 반영 전 게이트: 구문 검사 81개 파일 통과, 시험 223/223개 파일 통과(PASS 5260, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 15:20:15), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261204_self1520",
+  "15:21:05 VMO: 반영 시작",
+  "15:21:15 VMO: 반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 편집만 되돌림 · 대상 파일 4개 · 다시 대기(실패로 세지 않음)",
+  "15:22:15 VMO 자동(게이트 통과 조건): 승인",
+  "15:22:33 VMO: 반영 전 게이트: 구문 검사 81개 파일 통과, 시험 223/223개 파일 통과(PASS 5260, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 15:20:15), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261204_self1522",
+  "15:22:47 VMO: 반영 시작",
+  "15:25:09 VMO: 반영 실패. 결과 JSON 없음 · 대상 파일 4개 복원"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261202174943_SELF",
+ "heldFollowups": [],
+ "followups": []
+}

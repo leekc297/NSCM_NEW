@@ -1,0 +1,111 @@
+{
+  "id": "20261204194555_SELF",
+  "at": "2026-12-04T19:45:55+09:00",
+  "ms": 1796381155730,
+  "source": "self",
+  "status": "applied",
+  "sig": "생성 시험 n종 전환 신규 유지보수 과 있는 파일 덮기 n 시험",
+  "title": "생성 시험 3종(전환, 신규, 유지보수)과 있는 파일 덮기 0 시험",
+  "evidence": "요청 글 '임시 폴더에 전환 1종, 신규 1종, 유지보수 1종 생성 시험. 있는 파일 덮기 0'. 플랜 6절 P6 완료 조건(500줄). PB 설치 없음이라 유지보수는 가이드만(3.10.2 317줄)",
+  "targets": [
+    "Doc/vm_multi_project/p6/create_test.json (신규)",
+    "Doc/vm_multi_project/p6/create_test.py 또는 .js (신규)"
+  ],
+  "before_after": "없음 → %TEMP%/vm_p6_wizard/<종류> 3곳 생성. 종류마다 생성 파일 목록, project.json kind 와 종류별 키, git 빈 값으로 Git 작업 0. 같은 폴더에 2회째 실행(미리 둔 파일 포함) 뒤 sha256 전후 같음. NSCM 저장소와 ~/.vibe-manager/projects.json 변경 0(시험은 임시 HOME)",
+  "verify": "create_test.json: 종류 3 pass, 덮은 파일 0, NSCM 저장소 git status 시험 전후 차이 0",
+  "rollback": "임시 폴더 삭제, 결과 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T21:52:23+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T21:52:39+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5837, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 21:51:07), 정의 정합 통과 · 백업 태그 20261204_self2152"
+    },
+    {
+      "at": "2026-12-04T21:52:43+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T21:55:37+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-04T21:55:37+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전: create_test.json 없음, 측정 불가. 첫 실행(21:54:54)은 시험 입력 오류로 종류 2/3(유지보수 소스 관리 방식 'export' 형식 오류)이어서 입력을 'workspace' 로 고침. 반영 뒤(21:55:11~21:55:15): 종류 3/3 pass(conversion 21검사, greenfield 21검사, maintenance 22검사), 덮은 파일 0, 시험 중 Git 명령 0, 외부 명령 0, 저장소 git status --porcelain 전후 차이 0, ~/.vibe-manager/pro · 변경 3개 파일 · 대상 목록 밖 변경 2개: Doc/vm_multi_project/p6/create_test.js, Doc/vm_multi_project/p6/tobe_test.json",
+      "log": ".vibe\\logs\\2026-12-04T21-52-46_20261204194555SELF_claude_orch.log",
+      "sec": 167,
+      "costUsd": 1.06882,
+      "files": [
+        "Doc/vm_multi_project/p6/create_test.js",
+        "Doc/vm_multi_project/p6/create_test.json",
+        "Doc/vm_multi_project/p6/tobe_test.json"
+      ]
+    },
+    {
+      "at": "2026-12-04T21:59:58+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5837, FAIL 0), 정의 정합 통과"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796388740563,
+  "autoFp": "952f21996d",
+  "applyStartMs": 1796388763871,
+  "aiEndMs": 1796388933865,
+  "verifyJudge": {
+    "at": "2026-12-04T21:55:37+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261204_self2152",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796388937827,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check Doc/vm_multi_project/p6/create_test.js 통과 후 node Doc/vm_multi_project/p6/create_test.js 실행(2026-12-04 21:55:11~21:55:15). 출력 '종류 3/3 pass, 덮은 파일 0, Git 명령 0, 저장소 git status 차이 0, 실제 projects.json 같음 true, 전체 PASS', exit 0"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p6/create_test.js",
+      "Doc/vm_multi_project/p6/create_test.json"
+    ],
+    "verify_result": "반영 전: create_test.json 없음, 측정 불가. 첫 실행(21:54:54)은 시험 입력 오류로 종류 2/3(유지보수 소스 관리 방식 'export' 형식 오류)이어서 입력을 'workspace' 로 고침. 반영 뒤(21:55:11~21:55:15): 종류 3/3 pass(conversion 21검사, greenfield 21검사, maintenance 22검사), 덮은 파일 0, 시험 중 Git 명령 0, 외부 명령 0, 저장소 git status --porcelain 전후 차이 0, ~/.vibe-manager/projects.json sha256 전후 같음, 시험 HOME 등록 P6CONV, P6NEW, P6MAINT. 2회째 실행은 새로 쓴 파일 0, sha256 전후 7/7 같음",
+    "note": "생성 위치 %TEMP%/vm_p6_wizard/<종류>, 시험 HOME %TEMP%/vm_p6_wizard/_home. 유지보수는 빌드 도구 위치가 없어 가이드만으로 바뀜 확인. VM 코드는 고치지 않음. 같은 묶음 tobe_test.json 은 읽거나 고치지 않음. 전체 시험(run_all.js)은 지시대로 실행하지 않음. 되돌리기: %TEMP%/vm_p6_wizard 삭제, create_test.json 삭제. 걸린 시간 약 6분, 시험 1회 4초"
+  },
+  "snap": "prop_20261204194555_SELF",
+  "earlyClosed": "2026-12-04T21:55:37+09:00"
+}

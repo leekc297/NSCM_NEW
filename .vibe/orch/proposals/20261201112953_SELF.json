@@ -1,50 +1,131 @@
 {
- "id": "20261201112953_SELF",
- "at": "2026-12-01T11:29:53+09:00",
- "ms": 1796092193224,
- "source": "self",
- "status": "pending",
- "sig": "userrule|rn|tools/vibemanager/vq route.js|결과회신프롬프트에도요약n줄과링크만적으라고지시함원인근거값조치를본문에적으라는",
- "title": "사용자 지시 R323 같은 문제: tools/VibeManager/vq-route.js:20 결과 회신 프롬프트에도 요약 5줄과 링크만 적으라고 지시함. 원인, 근거 값, 조치를 본문에 적으라는 지시가 없음",
- "evidence": "규칙 R323 \"사용자가 회신한 실행 결과를 분석하는 작업은 원인, 근거 값, 조치를 답변 본문에 적고 분석 파일 링크를 함께 제시함\" (원래 지시 2026-11-25 14:11 \"클라우드 분석 내용이 안보입니다..\") · tools/VibeManager/vq-route.js:20 '요청 가운데 이 결과에 없는 항목만 처리하고, 없으면 결과 요약 5줄 이내와 링크만 적고 끝낸다. 클라우드 원인은 회신 전에 단정하지 않는다.'",
- "targets": [
-  "tools/VibeManager/vq-route.js",
-  "tools/VibeManager/test/t_vq_route.js"
- ],
- "before_after": "회신 결과(md 에 '## 회신 결과 해석' 있음)면 '원인, 근거 값, 조치를 답변 본문에 적고 분석 파일 링크를 함께 적는다'로 바꿈. 그 밖의 종류는 지금 문구 유지. t_vq_route.js 에 회신 문구 시험을 더함.",
- "verify": "node --check tools/VibeManager/vq-route.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
- "rollback": "tools/VibeManager/vq-route.js.bak_<날짜>_self<시각>",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → VM 전환 연결 묶음으로 보류. 종전 위치 지금 묶음"
-  }
- ],
- "plain": {
-  "what": "사용자가 회신한 실행 결과를 분석하는 작업은 원인, 근거 값, 조치를 답변 본문에 적고 분석 파일 링크를 함께 제시함 규칙을 tools/VibeManager/vq-route.js 에도 적용",
-  "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
-  "undo": "VMO Fixes 탭 되돌리기"
- },
- "self": true,
- "check": "S13",
- "selfKey": "S13|R323|tools/VibeManager/vq-route.js",
- "kind": "fix",
- "testsAdded": [
-  "tools/VibeManager/test/t_vq_route.js"
- ],
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "VM 전환 연결",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "지금 묶음"
- },
- "autoWaitMs": 1801473984264,
- "autoTried": false
+  "id": "20261201112953_SELF",
+  "at": "2026-12-01T11:29:53+09:00",
+  "ms": 1796092193224,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/vq route.js|결과회신프롬프트에도요약n줄과링크만적으라고지시함원인근거값조치를본문에적으라는",
+  "title": "사용자 지시 R323 같은 문제: tools/VibeManager/vq-route.js:20 결과 회신 프롬프트에도 요약 5줄과 링크만 적으라고 지시함. 원인, 근거 값, 조치를 본문에 적으라는 지시가 없음",
+  "evidence": "규칙 R323 \"사용자가 회신한 실행 결과를 분석하는 작업은 원인, 근거 값, 조치를 답변 본문에 적고 분석 파일 링크를 함께 제시함\" (원래 지시 2026-11-25 14:11 \"클라우드 분석 내용이 안보입니다..\") · tools/VibeManager/vq-route.js:20 '요청 가운데 이 결과에 없는 항목만 처리하고, 없으면 결과 요약 5줄 이내와 링크만 적고 끝낸다. 클라우드 원인은 회신 전에 단정하지 않는다.'",
+  "targets": [
+    "tools/VibeManager/vq-route.js",
+    "tools/VibeManager/test/t_vq_route.js"
+  ],
+  "before_after": "회신 결과(md 에 '## 회신 결과 해석' 있음)면 '원인, 근거 값, 조치를 답변 본문에 적고 분석 파일 링크를 함께 적는다'로 바꿈. 그 밖의 종류는 지금 문구 유지. t_vq_route.js 에 회신 문구 시험을 더함.",
+  "verify": "node --check tools/VibeManager/vq-route.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/vq-route.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → VM 전환 연결 묶음으로 보류. 종전 위치 지금 묶음"
+    },
+    {
+      "at": "2026-12-04T14:41:36+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T14:47:20+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 81개 파일 통과, 시험 223/223개 파일 통과(PASS 5241, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0, 점검 도중 VM 파일 변경으로 2회 다시 잼 · 백업 태그 20261204_self1441"
+    },
+    {
+      "at": "2026-12-04T14:47:25+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T14:48:33+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 4개 파일 통과, 시험 1개 통과(0.9초), 문장 규칙 위반 0 · 3.4초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vq-route.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-04T14:48:33+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-04 14:47:48 반영 전: node --check vq-route.js CHECK_OK · t_vq_route.js 26 PASS 'ALL PASS' · doc_style.py vq-route.js '문장 8 | 위반 0'. 2026-12-04 14:48:06 반영 뒤: node --check vq-route.js CHECK_OK, t_vq_route.js TCHECK_OK · t_vq_route.js 28 PASS 'ALL PASS' · doc_style.py vq-route.js '문장 9 | 위반 0'(0  · 변경 3개 파일 · 대상 목록 밖 변경 1개: tools/Harness/gate_baseline.tsv",
+      "log": ".vibe\\logs\\2026-12-04T14-47-26_20261201112953SELF_claude_orch.log",
+      "sec": 58,
+      "costUsd": 0.6533296,
+      "files": [
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/test/t_vq_route.js",
+        "tools/VibeManager/vq-route.js"
+      ]
+    },
+    {
+      "at": "2026-12-04T14:54:08+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-04T14:53:20+09:00"
+    }
+  ],
+  "plain": {
+    "what": "사용자가 회신한 실행 결과를 분석하는 작업은 원인, 근거 값, 조치를 답변 본문에 적고 분석 파일 링크를 함께 제시함 규칙을 tools/VibeManager/vq-route.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R323|tools/VibeManager/vq-route.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_vq_route.js"
+  ],
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796362890005,
+  "autoFp": "ebcf784203",
+  "applyStartMs": 1796363245521,
+  "aiEndMs": 1796363304360,
+  "verifyJudge": {
+    "at": "2026-12-04T14:48:27+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 4개 파일 통과, 시험 1개 통과(0.9초), 문장 규칙 위반 0 · 3.4초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261204_self1441",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vq-route.js"
+  ],
+  "appliedMs": 1796363312983,
+  "synced": [
+    "vq-route.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/vq-route.js → CHECK_OK(반영 전 14:47:48 통과 → 반영 뒤 14:48:06 통과). node tools/VibeManager/test/t_vq_route.js tools/VibeManager → 반영 전 PASS 26, ALL PASS → 반영 뒤 PASS 28, ALL PASS(새 시험 'PASS 회신 결과 해석 = 원인, 근거 값, 조치 본문 + 링크 지시', 'PASS 그 밖의 종류 = 요약 5줄과 링크 문구 유지'). node tools/VibeManager/test/run_all.js 는 같은 묶음 다른 안(jobs.js) 편집이 섞여 지시에 따라 실행 안 함(blocked 성격, 묶음 끝 VMO 게이트가 실행). vq-route.js 는 웹뷰 파일 아님, t_webview_syntax.js 대상 아님"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vq-route.js",
+      "tools/VibeManager/test/t_vq_route.js"
+    ],
+    "verify_result": "2026-12-04 14:47:48 반영 전: node --check vq-route.js CHECK_OK · t_vq_route.js 26 PASS 'ALL PASS' · doc_style.py vq-route.js '문장 8 | 위반 0'. 2026-12-04 14:48:06 반영 뒤: node --check vq-route.js CHECK_OK, t_vq_route.js TCHECK_OK · t_vq_route.js 28 PASS 'ALL PASS' · doc_style.py vq-route.js '문장 9 | 위반 0'(0 → 0, 늘지 않음)",
+    "note": "verdict() 에서 md 에 '^## 회신 결과 해석'(verify_query.py:1472 가 reply 결과에 쓰는 제목)이 있으면 AI 지시를 '요청 가운데 이 결과에 없는 항목만 처리하고, 원인, 근거 값, 조치를 답변 본문에 적고 분석 파일 링크 <경로> 를 함께 적는다.'로 바꿈. 그 밖의 종류는 기존 '결과 요약 5줄 이내와 링크만' 문구 유지. 다른 작업 대상 파일(jobs.js 등)은 읽거나 고치지 않음. followups 없음.",
+    "followups": []
+  },
+  "snap": "prop_20261201112953_SELF",
+  "earlyClosed": "2026-12-04T14:48:33+09:00",
+  "effectiveMs": 1796363600961,
+  "effectiveAt": "2026-12-04T14:53:20+09:00"
 }

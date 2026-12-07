@@ -1,0 +1,121 @@
+{
+  "id": "20261204230939_SELF",
+  "gate": "3 paths() 전후 비교",
+  "command": "p4_bundle.gate3 = Doc/vm_multi_project/p1/p1_paths_diff.js main() 3경우, 결과 파일은 %TEMP%\\p7_gates\\work\\g3",
+  "p7_start": "2026-12-04 23:03:12",
+  "precheck": {
+    "at": "2026-12-05 13:00:07",
+    "method": "Win32_Process 명령줄에 checklist_run, run_verify, row_run, e2e_suite, eg_chain, run-e2e, playwright, unverified_resolve, engine_selfcheck, ledger.py 포함 여부",
+    "processes": 417,
+    "busy": [],
+    "ok": true
+  },
+  "p7_change_set": {
+    "count": 55,
+    "source": "P7 개선안 27건 결과 changed_files 합(%TEMP%\\p7_gates\\p7_changed.json)"
+  },
+  "started": "2026-12-05 13:03:15",
+  "finished": "2026-12-05 13:03:15",
+  "baseline": "Doc/vm_multi_project/p0/baseline.json paths.values",
+  "cases": [
+    {
+      "case": "(가) 목록 파일 없음",
+      "dir": "gate3/a_no_list",
+      "rc": 1,
+      "sec": 0.1,
+      "keys": 33,
+      "diff_vs_p0_calc": 0,
+      "diff_vs_baseline_non_env": 1,
+      "diff_env_keys": [
+        "extDir",
+        "claude"
+      ],
+      "root_source": "walkup",
+      "stdout": [
+        "[p1_paths_diff 2026-12-05 13:03:15] 키 33 · (1) 종전 계산 대비 같음 33/33, 차이 0 · (2) baseline 대비 같음 30/33, 차이 3 (rulesDir,extDir:환경,claude:환경) · 루트 출처 walkup"
+      ],
+      "diff_non_env_keys": [
+        "rulesDir"
+      ]
+    },
+    {
+      "case": "(나) 임시 HOME 목록 파일에 NSCM, 시험 프로젝트 2건, lastSelected = 시험 프로젝트",
+      "dir": "gate3/b_list_last",
+      "rc": 1,
+      "sec": 0.1,
+      "keys": 33,
+      "diff_vs_p0_calc": 0,
+      "diff_vs_baseline_non_env": 1,
+      "diff_env_keys": [
+        "extDir",
+        "claude"
+      ],
+      "root_source": "walkup",
+      "stdout": [
+        "[p1_paths_diff 2026-12-05 13:03:15] 키 33 · (1) 종전 계산 대비 같음 33/33, 차이 0 · (2) baseline 대비 같음 30/33, 차이 3 (rulesDir,extDir:환경,claude:환경) · 루트 출처 walkup"
+      ],
+      "diff_non_env_keys": [
+        "rulesDir"
+      ]
+    },
+    {
+      "case": "(다) VIBE_PROJECT = NSCM 루트",
+      "dir": "gate3/c_env",
+      "rc": 1,
+      "sec": 0.1,
+      "keys": 33,
+      "diff_vs_p0_calc": 0,
+      "diff_vs_baseline_non_env": 1,
+      "diff_env_keys": [
+        "extDir",
+        "claude"
+      ],
+      "root_source": "env:VIBE_PROJECT",
+      "stdout": [
+        "[p1_paths_diff 2026-12-05 13:03:15] 키 33 · (1) 종전 계산 대비 같음 33/33, 차이 0 · (2) baseline 대비 같음 30/33, 차이 3 (rulesDir,extDir:환경,claude:환경) · 루트 출처 env:VIBE_PROJECT"
+      ],
+      "diff_non_env_keys": [
+        "rulesDir"
+      ]
+    }
+  ],
+  "diff_vs_p0_calc_total": 0,
+  "diff_vs_baseline_non_env_total": 3,
+  "diff_keys": [
+    {
+      "key": "rulesDir",
+      "cases": [
+        "(가) 목록 파일 없음",
+        "(나) 임시 HOME 목록 파일에 NSCM, 시험 프로젝트 2건, lastSelected = 시험 프로젝트",
+        "(다) VIBE_PROJECT = NSCM 루트"
+      ],
+      "p6_known": true,
+      "cause": "P7 밖(P6 게이트 3 에 같은 차이, 개선안 20261202120659_SELF package.json rulesDir 기본값)"
+    }
+  ],
+  "p1_result_sha256_after": {
+    "paths_after.json": "f1867e9a9c98b61e548cd0ded831fd6859dee1289cb85979d94ace23b032e992",
+    "paths_diff.json": "97cf659096184f24fd5c4186f05a43ac4e080815784ac61177de7e6d6a1100c8"
+  },
+  "p7_cause_diff": 0,
+  "tool_pass": false,
+  "exit_codes": [
+    1,
+    1,
+    1
+  ],
+  "p6_compare": {
+    "p6_diff_vs_p0_calc_total": 0,
+    "p6_diff_vs_baseline_non_env_total": 3,
+    "p6_pass": false
+  },
+  "exit_code": [
+    1,
+    1,
+    1
+  ],
+  "p6_diff_count": 0,
+  "p6_diff_rule": "P6 결과(pass=False)에 없는 차이 키 수 + 종전 계산식 대비 차이 합 차 + 기준 대비 차이 합 차",
+  "pass": false,
+  "pass_rule": "3경우 종료 코드 0, 종전 계산식 대비 차이 0, 기준 대비 차이 중 P7 원인 0(P6 게이트 3 에 같은 차이는 P7 밖)"
+}

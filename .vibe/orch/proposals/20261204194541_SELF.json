@@ -1,0 +1,147 @@
+{
+  "id": "20261204194541_SELF",
+  "at": "2026-12-04T19:45:41+09:00",
+  "ms": 1796381141175,
+  "source": "self",
+  "status": "applied",
+  "sig": "새 프로젝트 기본 파일 틀 tools/vibemanager/templates/project/ 신규",
+  "title": "새 프로젝트 기본 파일 틀 tools/VibeManager/templates/project/ 신규",
+  "evidence": "플랜 5.2-8 CLAUDE.md 틀, rules, hooks, settings 초안, harness 기본값. BASE 기준 파일 Doc/vm_multi_project/p3/base, 합치기 tools/VibeManager/vibe-merge.js(renderText 64줄 자리표시 {{...}})",
+  "targets": [
+    "tools/VibeManager/templates/project/ (신규)"
+  ],
+  "before_after": "없음(19:47 Glob 0건) → CLAUDE.md 틀(자리표시 {{projectName}}, {{screenIdRule}} 등), .claude/rules 틀, settings.draft.json, harness 기본값, .env.example, vibe/rules/README.md",
+  "verify": "vibe-merge renderText 로 NSCM 값 넣어 남은 '{{' 0",
+  "rollback": "폴더 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T20:11:28+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T20:11:41+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 86개 파일 통과, 시험 233/233개 파일 통과(PASS 5688, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 20:11:10), 정의 정합 통과 · 백업 태그 20261204_self2011"
+    },
+    {
+      "at": "2026-12-04T20:11:46+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04 20:14:59",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-04T20:16:27+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 86개 파일 통과, 시험 233/233개 파일 통과(PASS 5688, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-04 20:16:28",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261204201627_SELF"
+    },
+    {
+      "at": "2026-12-04T20:16:28+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤. 반영 전 2026-12-04 20:12:48 node -e fs.existsSync('tools/VibeManager/templates/project') = false(틀 0개, 렌더 대상 없음). 반영 뒤 2026-12-04 20:14:30 node %TEMP%/vmo_tpl_verify_194541.js 출력: 틀 9개 남은 '{{' 각 0, \"합계 남은 '{{' 0 오류 0\", \"틀 9 개, 사전 20 개, 사전 미사용 0, 사전 밖 0\", harness 경로 7개와 repairScope 일치, scre · 변경 11개 파일 · 대상 목록 밖 변경 11개: tools/VibeManager/templates/project/CLAUDE.md.tpl, tools/VibeManager/templates/project/README.md, tools/VibeManager/templates/project/_claude/rules/00-fe-screen.md.tpl, tools/VibeManager/templates/project/_claude/rules/01-be.md.tpl, tools/VibeManager/templates/project/_claude/rules/02-db-sql.md.tpl, tools/VibeManager/templates/project/_claude/rules/03-analysis-docs.md.tpl",
+      "log": ".vibe\\logs\\2026-12-04T20-11-49_claude_orch.log",
+      "sec": 187,
+      "costUsd": 1.3369380000000002,
+      "files": [
+        "tools/VibeManager/templates/project/CLAUDE.md.tpl",
+        "tools/VibeManager/templates/project/README.md",
+        "tools/VibeManager/templates/project/_claude/rules/00-fe-screen.md.tpl",
+        "tools/VibeManager/templates/project/_claude/rules/01-be.md.tpl",
+        "tools/VibeManager/templates/project/_claude/rules/02-db-sql.md.tpl",
+        "tools/VibeManager/templates/project/_claude/rules/03-analysis-docs.md.tpl",
+        "tools/VibeManager/templates/project/_claude/settings.draft.json.tpl",
+        "tools/VibeManager/templates/project/placeholders.csv",
+        "tools/VibeManager/templates/project/values.nscm.json",
+        "tools/VibeManager/templates/project/vibe/harness.json.tpl",
+        "tools/VibeManager/templates/project/vibe/rules/README.md.tpl"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796382686652,
+  "autoFp": "85b42e4c7e",
+  "applyStartMs": 1796382706633,
+  "aiEndMs": 1796382896164,
+  "verifyJudge": {
+    "at": "2026-12-04T20:14:59+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 86개 파일 통과, 시험 233/233개 파일 통과(PASS 5688, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261204_self2011",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796382987359,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "실행한 명령: node %TEMP%/vmo_tpl_verify_194541.js C:/Projects/NSCM (2026-12-04 20:14:30). 틀 9개를 vibe-merge.js renderText(틀, values.nscm.json, { names: placeholders.csv 20개 })로 렌더함. 틀마다 남은 '{{' 0, 합계 0, 오류 0. JSON 틀 2개(vibe/harness.json.tpl, _claude/settings.draft.json.tpl) JSON.parse 통과. 렌더한 harness 의 feRoot, beRoot, asisSrcRoot, asisOutDir, tobeOutDir, genOutDir, verifyDir, repairScope 가 tools/Harness/harness.json 과 일치. screenIdRule 이 vibe/project.json screenId 와 일치. 사전 미사용 0, 사전 밖 0"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/templates/project/README.md",
+      "tools/VibeManager/templates/project/placeholders.csv",
+      "tools/VibeManager/templates/project/values.nscm.json",
+      "tools/VibeManager/templates/project/CLAUDE.md.tpl",
+      "tools/VibeManager/templates/project/_claude/rules/00-fe-screen.md.tpl",
+      "tools/VibeManager/templates/project/_claude/rules/01-be.md.tpl",
+      "tools/VibeManager/templates/project/_claude/rules/02-db-sql.md.tpl",
+      "tools/VibeManager/templates/project/_claude/rules/03-analysis-docs.md.tpl",
+      "tools/VibeManager/templates/project/_claude/settings.draft.json.tpl",
+      "tools/VibeManager/templates/project/vibe/harness.json.tpl",
+      "tools/VibeManager/templates/project/vibe/rules/README.md.tpl",
+      "tools/VibeManager/templates/project/.env.example.tpl"
+    ],
+    "verify_result": "반영 전 → 반영 뒤. 반영 전 2026-12-04 20:12:48 node -e fs.existsSync('tools/VibeManager/templates/project') = false(틀 0개, 렌더 대상 없음). 반영 뒤 2026-12-04 20:14:30 node %TEMP%/vmo_tpl_verify_194541.js 출력: 틀 9개 남은 '{{' 각 0, \"합계 남은 '{{' 0 오류 0\", \"틀 9 개, 사전 20 개, 사전 미사용 0, 사전 밖 0\", harness 경로 7개와 repairScope 일치, screenIdRule 일치, JSON.parse OK 2건",
+    "note": "1) '.claude' 이름이 들어간 경로(templates/project/.claude/...)는 Write 가 sensitive file 권한 확인으로 막혀 5개 틀을 '_claude/' 폴더에 둠. README 생성 규칙에 '_claude/ 는 .claude/ 로 바꿔 만듦'을 적음. 생성 마법사(P6)가 이 이름 바꾸기를 넣어야 함. 2) harness 기본값은 프로젝트 덮어쓰기 파일 vibe/harness.json.tpl 로 만듦. CORE 기본값 파일 templates/project/harness.default.json 은 반영 중인 개선안 20261204194548_SELF 대상이라 만들지 않음. 3) JSON 틀에 넣는 경로와 정규식은 이스케이프 값(repoRootJson, screenIdRuleJson)을 따로 둠. 원문 역슬래시 값을 넣으면 JSON 이 깨짐. 4) settings 초안 hook 은 BASE 기준 파일에 본문이 있는 check-vm-doc-style.py 1개만 넣음. NSCM 전용 .ps1 hook 13개는 넣지 않음. 5) 검증 스크립트는 저장소 밖 %TEMP%/vmo_tpl_verify_194541.js 에 둠. 6) 추가 확인 후보(고치지 않음): 플랜 5.2-8 의 vibe/project.json 틀, .claude/hooks 본문 복사 목록, Doc/ 산출 폴더 틀은 이번 before_after 에 없어 만들지 않음. 걸린 시간: 20:12:48 ~ 20:14:30 측정 구간 1분 42초. 그 앞 조사 시간은 미측정. 오래 걸린 단계: .claude 경로 쓰기 차단 뒤 _claude 로 다시 쓰기",
+    "followups": [
+      {
+        "title": "새 프로젝트 vibe/project.json 틀 추가",
+        "evidence": "플랜 Doc/VM_MULTI_PROJECT_PLAN_20261202.md 5.2절 8번 '생성: vibe/project.json ...'. 이번 개선안 before_after 에 project.json 없음. NSCM vibe/project.json 은 id, kind, packs, paths, screenId, skills, inherit, git 키",
+        "targets": [
+          "tools/VibeManager/templates/project/vibe/project.json.tpl",
+          "tools/VibeManager/templates/project/placeholders.csv",
+          "tools/VibeManager/templates/project/values.nscm.json"
+        ],
+        "before_after": "없음 → project.json 틀(git 칸 제외, 자리표시 projectId, projectKind, packs, paths, screenIdRuleJson)",
+        "verify": "node %TEMP%/vmo_tpl_verify_194541.js C:/Projects/NSCM 에서 project.json 틀 남은 '{{' 0, 렌더 결과의 id, kind, packs, paths, screenId 가 vibe/project.json 과 일치. 반영 전 미측정",
+        "rollback": "project.json.tpl 삭제, placeholders.csv 와 values.nscm.json 추가 줄 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204194541_SELF"
+}

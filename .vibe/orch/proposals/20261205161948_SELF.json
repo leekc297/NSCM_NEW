@@ -1,0 +1,118 @@
+{
+  "id": "20261205161948_SELF",
+  "at": "2026-12-05T16:19:48+09:00",
+  "ms": 1796455188383,
+  "source": "self",
+  "status": "applied",
+  "sig": "ledger.py 기대값 원천과 to be rule 원천을 맥락 해석기에서 읽음",
+  "title": "ledger.py 기대값 원천과 TO-BE RULE 원천을 맥락 해석기에서 읽음",
+  "evidence": "ledger.py asisfacts 16곳(10, 116, 166, 170, 181, 290, 308, 331, 414, 439, 469, 495, 782, 793, 794, 1032줄). 1032줄 'AS-IS actions.csv 없음' 경고",
+  "targets": [
+    "tools/Harness/verify/ledger.py"
+  ],
+  "before_after": "Doc/asisfacts 고정 → ctx expectDir. greenfield 면 1032줄 경고 대신 '요구 원장 투영 없음'. TO-BE 행 원천은 ctx tobeRules. NSCM 생성 행은 같음",
+  "verify": "게이트 5 방식으로 SCP0005, DMF0042, SSP0014 ledger.py 출력 행 다중집합: 반영 전 미측정 → 반영 뒤 기대 반영 전과 차이 0. 시험 프로젝트 1화면 ASIS 종류 행 수 = 투영 actions 기반 행 수(반영 전 0)",
+  "rollback": ".bak 사본으로 되돌림",
+  "impact": "core",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T17:44:52+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T17:47:12+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5964, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:43:00), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261205_self1744"
+    },
+    {
+      "at": "2026-12-05T17:47:15+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05T17:51:50+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/verify/ledger.py, tools/harness/verify/ledger.py). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-05T18:00:22+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5964, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05T18:00:22+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 17:49:06 반영 전 측정 SCP0005 1357행, DMF0042 2685행, SSP0014 1068행(데이터 행) → 17:50:21 반영 뒤 같은 행 수, 다중집합 차이 0(3화면). py_compile COMPILE_OK. 17:51:03 시험 프로젝트 T0001 ASIS 0 → 98(전환 기준 98 일치). 17:51:17 T0002 경고 문구, CONFIRMED 107/107. ledger.py 는 --selftest, 전용 시험 없음. 전체 시험은 VMO 게이트 몫이라 실행 안 함 · 변경 13개 파일",
+      "log": ".vibe\\logs\\2026-12-05T17-47-16_20261205161948SELF_claude_orch.log",
+      "sec": 269,
+      "costUsd": 1.9851424000000006,
+      "files": [
+        "tools/Harness/check.js",
+        "tools/Harness/gen.js",
+        "tools/Harness/verify/asis_delete.py",
+        "tools/Harness/verify/asis_fp.py",
+        "tools/Harness/verify/asis_live_auto.py",
+        "tools/Harness/verify/asis_live_doc.py",
+        "tools/Harness/verify/asis_live_rows.py",
+        "tools/Harness/verify/asis_sp_src.py",
+        "tools/Harness/verify/asislive_scan.py",
+        "tools/Harness/verify/coverage.py",
+        "tools/Harness/verify/g2_asis.py",
+        "tools/Harness/verify/gen_expect.py",
+        "tools/Harness/verify/ledger.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796460288137,
+  "autoFp": "10bdcee54d",
+  "applyStartMs": 1796460435675,
+  "aiEndMs": 1796460705394,
+  "verifyJudge": {
+    "at": "2026-12-05T17:51:50+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5964, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261205_self1744",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796461222916,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python ledger.py <ID> --out %TEMP%/ledg48/{pre,post}/<ID>.csv 후 csv 행 다중집합 비교(cmp.py): SCP0005 1358→1358, DMF0042 2686→2686, SSP0014 1069→1069, only_pre 0, only_post 0. 시험 프로젝트(proj.py, VIBE_PROJECT=%TEMP%/ledg48/proj_green, kind greenfield, spec/screens/T0001/actions.csv 632행): 반영 전 코드(.bak_20261205_self1744) ASIS 0 → 반영 뒤 ASIS 98 = 같은 actions 전환 프로젝트 기준 ASIS 98. 추가(proj2.py): 투영 없는 T0002 경고 '요구 원장 투영 없음', vibe/rules/tobe_rule_registry.csv LEDGER 행 → CONFIRMED 107 = 기대 107"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/ledger.py"
+    ],
+    "verify_result": "2026-12-05 17:49:06 반영 전 측정 SCP0005 1357행, DMF0042 2685행, SSP0014 1068행(데이터 행) → 17:50:21 반영 뒤 같은 행 수, 다중집합 차이 0(3화면). py_compile COMPILE_OK. 17:51:03 시험 프로젝트 T0001 ASIS 0 → 98(전환 기준 98 일치). 17:51:17 T0002 경고 문구, CONFIRMED 107/107. ledger.py 는 --selftest, 전용 시험 없음. 전체 시험은 VMO 게이트 몫이라 실행 안 함",
+    "note": "Doc/asisfacts 고정 14곳 + 문서 문자열 1곳 + 1032줄 경고 = XP() 함수(vibe_ctx.resolve(cwd=ROOT).project.expectDir) 기준. ROOT 가 바뀐 자기 시험이나 해석기 실패 때는 종전 Doc/asisfacts. CONFIRMED 행 원천 = tobeRules 폴더의 confirmed_requirements.csv(NSCM 종전 파일 그대로), 없으면 tobe_rule_registry.csv phase LEDGER 행을 같은 열로 변환. 신규(greenfield, generative)이고 actions 없으면 '요구 원장 투영 없음' 경고. 대상 밖 후보: ledger.py 가 부르는 asis_live.dead_methods, applicability, oracle_class 의 Doc/asisfacts 의존 여부 미확인(같은 묶음 다른 안 범위와 겹칠 수 있어 followups 로 올리지 않음). 시험용 임시 폴더 %TEMP%/ledg48 남김"
+  },
+  "snap": "prop_20261205161948_SELF"
+}

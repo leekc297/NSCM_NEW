@@ -1,0 +1,117 @@
+{
+  "id": "20261204230939_SELF",
+  "at": "2026-12-04T23:09:39+09:00",
+  "ms": 1796393379615,
+  "source": "self",
+  "status": "applied",
+  "sig": "nscm 회귀 게이트 n n 측정",
+  "title": "NSCM 회귀 게이트 1~6 측정",
+  "evidence": "플랜 443~449줄",
+  "targets": [
+    "Doc/vm_multi_project/p7/gate1_run_all.txt (신규)",
+    "Doc/vm_multi_project/p7/gate2_selfcheck.txt (신규)",
+    "Doc/vm_multi_project/p7/gate3_paths.json (신규)",
+    "Doc/vm_multi_project/p7/gate4_factpack.json (신규)",
+    "Doc/vm_multi_project/p7/gate5_ledger.json (신규)",
+    "Doc/vm_multi_project/p7/gate6_assets.json (신규)"
+  ],
+  "before_after": "없음 → 게이트별 값, 시각, P7 원인 차이",
+  "verify": "게이트 1 P6 235/235 PASS 5843 대비 실패 파일 0, 게이트 3~6 P7 원인 차이 0",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T12:58:16+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T12:58:23+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 236/236개 파일 통과(PASS 5868, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:58:00), 정의 정합 통과 · 백업 태그 20261205_self1258"
+    },
+    {
+      "at": "2026-12-05T12:58:26+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05T13:06:55+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 88개 파일 통과, 시험 236/236개 파일 통과(PASS 5868, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05T13:06:55+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전: 결과 파일 6개 없음(미측정) → 반영 뒤 2026-12-05 13:00:07~13:04:24: 게이트 1 '# 판정 pass=True 종료 코드 0 파일 236/236 PASS 5868 FAIL 0 실패 파일 [] P7 원인 차이 0', 게이트 2 inventory_check, engine_selfcheck 종료 코드 0, 0, 게이트 3 pass False(종료 코드 [1,1,1], rulesDir, p6_known true, p7_cause_diff 0), 게이트 4 pass True(generated_diff 0, · 변경 7개 파일 · 대상 목록 밖 변경 1개: Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-12-05T12-58-27_20261204230939SELF_claude_orch.log",
+      "sec": 413,
+      "costUsd": 1.5693726,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "Doc/vm_multi_project/p7/gate1_run_all.txt",
+        "Doc/vm_multi_project/p7/gate2_selfcheck.txt",
+        "Doc/vm_multi_project/p7/gate3_paths.json",
+        "Doc/vm_multi_project/p7/gate4_factpack.json",
+        "Doc/vm_multi_project/p7/gate5_ledger.json",
+        "Doc/vm_multi_project/p7/gate6_assets.json"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796443094240,
+  "autoFp": "9f76a1f452",
+  "applyStartMs": 1796443106601,
+  "aiEndMs": 1796443520936,
+  "verifyJudge": {
+    "at": "2026-12-05T13:05:24+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 88개 파일 통과, 시험 236/236개 파일 통과(PASS 5868, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261205_self1258",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796443615734,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u %TEMP%/p7_gates/run_p7.py(P6 측정 스크립트를 P7 용으로 바꾼 것) 실행. 게이트 1: node tools/VibeManager/test/run_all.js tools/VibeManager 종료 코드 0, 파일 236/236, PASS 5868, FAIL 0, 실패 파일 [], P6 235/235 PASS 5843 대비 차이 0. 게이트 3 p7_cause_diff 0(rulesDir 1키, P6 게이트 3 에 같은 차이), 게이트 4 p7_cause_diff 0, 게이트 5 p7_cause_diff 0(행 차이 0), 게이트 6 p7_cause_diff 0(name_diff_by_p6 0, hash_diff_by_p6 0, 불일치 0)"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p7/gate1_run_all.txt",
+      "Doc/vm_multi_project/p7/gate2_selfcheck.txt",
+      "Doc/vm_multi_project/p7/gate3_paths.json",
+      "Doc/vm_multi_project/p7/gate4_factpack.json",
+      "Doc/vm_multi_project/p7/gate5_ledger.json",
+      "Doc/vm_multi_project/p7/gate6_assets.json"
+    ],
+    "verify_result": "반영 전: 결과 파일 6개 없음(미측정) → 반영 뒤 2026-12-05 13:00:07~13:04:24: 게이트 1 '# 판정 pass=True 종료 코드 0 파일 236/236 PASS 5868 FAIL 0 실패 파일 [] P7 원인 차이 0', 게이트 2 inventory_check, engine_selfcheck 종료 코드 0, 0, 게이트 3 pass False(종료 코드 [1,1,1], rulesDir, p6_known true, p7_cause_diff 0), 게이트 4 pass True(generated_diff 0, current_diff 2개는 P6 에 있던 차이), 게이트 5 pass True(SCP0005 1357, DMF0042 2685, SSP0014 1068행, 행 차이 0), 게이트 6 pass True(이름 차이 3, 해시 차이 11, 둘 다 P6 에 있던 차이, P7 원인 0)",
+    "note": "측정 스크립트 = %TEMP%/p7_gates(p7_changed.py, mk_p7.py, p7_gates.py, p7_gate6.py, run_p7.py). P7 변경 파일 = P7 개선안 27건 changed_files 합 55개(changed_files 0건인 20261204230921_SELF 는 targets 1개). P7 시작 2026-12-04 23:03:12(배치 범위 확정 시각). 게이트 3 파일 pass false 는 P6 과 같은 rulesDir 차이(개선안 20261202120659_SELF)라 GATE_PASS 판정(20261204230944_SELF)에서 P6 과 같은 기준 적용 필요. 걸린 시간 6분 11초, 오래 걸린 단계 게이트 2 105초, 게이트 1 83초."
+  },
+  "snap": "prop_20261204230939_SELF"
+}

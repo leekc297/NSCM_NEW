@@ -1,0 +1,34 @@
+{
+  "id": "20261205_202316_R12_ALL",
+  "at": "2026-12-05T20:23:16+09:00",
+  "ms": 1796469796281,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U43 BATCH JOB 다음 항목 시작 안 됨 10분 B20261202_110738xxxxxxxxxx",
+  "screen": "",
+  "sig": "R12|S13|U43|B20261202_110738xxxxxxxxxx",
+  "count": 1,
+  "repeat": null,
+  "detail": "BATCH JOB B20261202_110738xxxxxxxxxx VM 멀티 프로젝트 P11 신규 프로젝트(설계 문서) 단계 run, 끝 40/41, 마지막 끝 또는 시작 2026-12-05 20:12, 기준 5분 · 남은 항목의 안을 찾지 못함 · 자가진단 2026-12-05 20:13 정기 · 기록 .vibe/orch/batches/B20261202_110738xxxxxxxxxx.md",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U43|B20261202_110738xxxxxxxxxx",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-05T20:28:00+09:00",
+      "by": "VMO",
+      "what": "시간당 에이전트 호출 상한 6회 도달. 자동 조치 보류(사건 탭의 에이전트 버튼으로 직접 실행)"
+    },
+    {
+      "at": "2026-12-05T20:33:36+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ]
+}

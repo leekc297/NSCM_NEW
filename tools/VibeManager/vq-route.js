@@ -16,15 +16,22 @@ function verdict(code, md, relOut) {
   if (code === 3) return { state: 'none' };
   if (!md || (code !== 0 && code !== 1)) return { state: 'fail' };
   const state = code === 0 ? 'ok' : 'part';
+  // 2026-12-04 R323: 사용자가 회신한 실행 결과 해석(md 에 '## 회신 결과 해석')은 원인, 근거 값, 조치를 본문에 적음
+  const reply = /^## 회신 결과 해석/m.test(md);
   const note = ` [검증 쿼리 자동 회신 결과 ${relOut}. 이 내용은 사용자에게 이미 보임] 이 파일을 먼저 읽는다. 적힌 SQL 파일과 사내 실행 결과를 다시 만들거나 다시 조회하지 않고, 룰 문서를 새로 열지 않는다(10_RULES_KEEP A-12). `
     + (state === 'part' ? '자동 생성 못함, 오류로 적힌 항목만 이어서 처리한다. ' : '')
-    + '요청 가운데 이 결과에 없는 항목만 처리하고, 없으면 결과 요약 5줄 이내와 링크만 적고 끝낸다. 클라우드 원인은 회신 전에 단정하지 않는다.';
+    + (reply ? `요청 가운데 이 결과에 없는 항목만 처리하고, 원인, 근거 값, 조치를 답변 본문에 적고 분석 파일 링크 ${relOut} 를 함께 적는다.`
+      : '요청 가운데 이 결과에 없는 항목만 처리하고, 없으면 결과 요약 5줄 이내와 링크만 적고 끝낸다. 클라우드 원인은 회신 전에 단정하지 않는다.');
   return { state, md, rel: relOut, note };
 }
 
 /** 반환: null(검증 쿼리 요청 아님, 꺼짐, 실패) | { note, stopped, state } */
+// 2026-12-04 16:2x 사용자 'BATCH JOB 에 대한 속도 개선 중에는 (검증 쿼리 자동 회신 카드가) 불필요하게 보이네요'
+//   BATCH 실행 로그 회신('===== START BATCH_...')이나 BATCH JOB 속도 개선 글이고 검증 쿼리 결과 줄(VQ|)이 없으면 카드 없이 바로 AI(16:17 카드 = VQ 줄 0개, ORA-30926 뜻 없음, 39초)
+const BATCH_PERF = /={3,}\s*START\s+BATCH_|BATCH\s*JOB[^\n]{0,20}속도|속도\s*개선[^\n]{0,20}BATCH/i;
+function batchPerf(text) { const t = String(text || ''); return BATCH_PERF.test(t) && !/VQ\|/.test(t); }
 function prepare(wb, p, id, text, opt = {}) {
-  if (!looks(text) || !enabled(p)) return Promise.resolve(null);
+  if (!looks(text) || !enabled(p) || batchPerf(text)) return Promise.resolve(null);
   const py = path.join(p.root, 'tools', 'Analysis', 'verify_query', 'verify_query.py');
   if (!fs.existsSync(py)) return Promise.resolve(null);
   const ts = stamp(); const sid = /^[A-Z]{2,4}\d{4}(_\d{2})?[A-Z]?$/.test(id || '') ? id : '';
@@ -55,4 +62,4 @@ function prepare(wb, p, id, text, opt = {}) {
   });
 }
 
-module.exports = { looks, enabled, verdict, prepare, LOOKS };
+module.exports = { looks, enabled, verdict, prepare, LOOKS, batchPerf };

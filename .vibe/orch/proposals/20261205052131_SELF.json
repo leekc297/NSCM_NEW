@@ -1,0 +1,30 @@
+{
+  "id": "20261205052131_SELF",
+  "at": "2026-12-05T05:21:31+09:00",
+  "ms": 1796415691492,
+  "source": "self",
+  "status": "pending",
+  "sig": "selftest_all.js 팩 이름 검사가 nscm 팩 이름만 허용",
+  "title": "selftest_all.js 팩 이름 검사가 NSCM 팩 이름만 허용",
+  "evidence": "tools/packs/selftest_all.js:75 axis.nscm !== n.name 이면 오류. 2026-12-05 05:20 --no-run 전체 실행에서 express-mssql, mssql(tobe-db), react19-vite-tailwind, sp-first 4팩이 같은 오류이고, 이번 반영 뒤 powerbuilder 도 같은 오류",
+  "targets": [
+    "tools/packs/selftest_all.js",
+    "tools/packs/contract_v1.json"
+  ],
+  "before_after": "축별 nscm 이름 1개만 허용 → contract_v1.json axes[축].packs(허용 팩 목록) 또는 축 폴더 안 팩이면 이름 검사 통과",
+  "verify": "node tools/packs/selftest_all.js --no-run : 지금 잰 값 'SOME FAIL 팩 7/11'(powerbuilder 반영 전 기준). 이 변경만으로 이름 오류 5건 해소, 기대값 = 이름 불일치 errors 0건(다른 오류는 그대로)",
+  "rollback": "selftest_all.js 75줄 원복",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230917_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

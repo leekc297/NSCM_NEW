@@ -1,0 +1,33 @@
+{
+ "proposal": {
+  "id": "20261204194558_SELF",
+  "title": "NSCM 회귀 게이트 1~6 측정",
+  "evidence": "플랜 4.3(443~449줄). P5 측정 방법 Doc/vm_multi_project/p5/gate*.json, p1/p1_paths_diff.js. P5 게이트 2~5 스크립트는 %TEMP%\\p5_gates\\p5_gates.py 에 있어 저장소에 없음",
+  "targets": [
+   "Doc/vm_multi_project/p6/gate1_run_all.txt (신규)",
+   "Doc/vm_multi_project/p6/gate2_selfcheck.txt (신규)",
+   "Doc/vm_multi_project/p6/gate3_paths.json (신규)",
+   "Doc/vm_multi_project/p6/gate4_factpack.json (신규)",
+   "Doc/vm_multi_project/p6/gate5_ledger.json (신규)",
+   "Doc/vm_multi_project/p6/gate6_assets.json (신규)"
+  ],
+  "before_after": "없음 → 게이트마다 값, 시각, 종료 코드. 실행 전 CheckList, 검증 실행 없음 확인. 게이트 5 는 ledger.py 를 임시 경로로 2회, verify_ledger.csv 덮지 않음",
+  "verify": "6개 파일 존재, 각 pass 값과 P6 원인 차이 건수",
+  "sig": "nscm 회귀 게이트 n n 측정",
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxx"
+ },
+ "result": null,
+ "gate": null,
+ "history": [
+  "22:00:18 VMO 자동(게이트 통과 조건): 승인",
+  "22:00:27 VMO: 반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5837, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 21:59:57), 정의 정합 통과 · 백업 태그 20261204_self2200",
+  "22:00:31 VMO: 반영 시작",
+  "22:03:28 VMO: 반영 실패. 결과 JSON 없음 · 대상 파일 0개 복원"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261204194558_SELF",
+ "heldFollowups": [],
+ "followups": []
+}

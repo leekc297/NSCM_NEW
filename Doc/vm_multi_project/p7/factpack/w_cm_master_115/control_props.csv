@@ -1,0 +1,151 @@
+﻿variant,file,class,control,control_line,line,prop_kind,type,prop,value
+current,w_cm_master_115.srw,w_cm_master_115,w_cm_master_115,16,17,property,integer,width,4873
+current,w_cm_master_115.srw,w_cm_master_115,w_cm_master_115,16,18,property,integer,height,2568
+current,w_cm_master_115.srw,w_cm_master_115,w_cm_master_115,16,19,other,,,ole_1 ole_1
+current,w_cm_master_115.srw,w_cm_master_115,w_cm_master_115,16,20,other,,,p_close p_close
+current,w_cm_master_115.srw,w_cm_master_115,w_cm_master_115,16,21,other,,,st_menu st_menu
+current,w_cm_master_115.srw,w_cm_master_115,w_cm_master_115,16,22,other,,,dw_t1 dw_t1
+current,w_cm_master_115.srw,w_cm_master_115,w_cm_master_115,16,23,other,,,dw_t2 dw_t2
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,146,event_decl,,statustextchange,( string text )
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,147,event_decl,,progresschange,"( long progress,  long progressmax )"
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,148,event_decl,,commandstatechange,"( long command,  boolean enable )"
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,149,event_decl,,downloadbegin,( )
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,150,event_decl,,downloadcomplete,( )
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,151,event_decl,,titlechange,( string text )
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,152,event_decl,,propertychange,( string szproperty )
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,153,event_decl,,beforenavigate2,"( oleobject pdisp,  any url,  any flags,  any targetframename,  any postdata,  any headers,  ref boolean cancel )"
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,154,event_decl,,newwindow2,"( ref oleobject ppdisp,  ref boolean cancel )"
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,155,event_decl,,navigatecomplete2,"( oleobject pdisp,  any url )"
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,156,event_decl,,documentcomplete,"( oleobject pdisp,  any url )"
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,157,event_decl,,onquit,( )
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,158,event_decl,,onvisible,( boolean ocx_visible )
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,159,event_decl,,ontoolbar,( boolean toolbar )
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,160,event_decl,,onmenubar,( boolean menubar )
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,161,event_decl,,onstatusbar,( boolean statusbar )
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,162,event_decl,,onfullscreen,( boolean fullscreen )
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,163,event_decl,,ontheatermode,( boolean theatermode )
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,164,event_decl,,windowsetresizable,( boolean resizable )
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,165,event_decl,,windowsetleft,( long left )
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,166,event_decl,,windowsettop,( long top )
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,167,event_decl,,windowsetwidth,( long ocx_width )
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,168,event_decl,,windowsetheight,( long ocx_height )
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,169,event_decl,,windowclosing,"( boolean ischildwindow,  ref boolean cancel )"
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,170,event_decl,,clienttohostwindow,"( ref long cx,  ref long cy )"
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,171,event_decl,,setsecurelockicon,( long securelockicon )
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,172,event_decl,,filedownload,"( boolean activedocument,  ref boolean cancel )"
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,173,event_decl,,navigateerror,"( oleobject pdisp,  any url,  any frame,  any statuscode,  ref boolean cancel )"
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,174,event_decl,,printtemplateinstantiation,( oleobject pdisp )
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,175,event_decl,,printtemplateteardown,( oleobject pdisp )
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,176,event_decl,,updatepagestatus,"( oleobject pdisp,  any npage,  any fdone )"
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,177,event_decl,,privacyimpactedstatechange,( boolean bimpacted )
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,178,event_decl,,setphishingfilterstatus,( long phishingfilterstatus )
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,179,event_decl,,newprocess,"( long lcauseflag,  oleobject pwb2,  ref boolean cancel )"
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,180,event_decl,,redirectxdomainblocked,"( oleobject pdisp,  any starturl,  any redirecturl,  any frame,  any statuscode )"
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,181,event_decl,,beforescriptexecute,( oleobject pdispwindow )
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,182,property,integer,x,64
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,183,property,integer,y,208
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,184,property,integer,width,1371
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,185,property,integer,height,600
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,186,property,integer,taborder,20
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,187,property,boolean,bringtotop,true
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,188,property,boolean,border,false
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,189,property,boolean,focusrectangle,false
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,190,property,string,binarykey,"""w_cm_master_115.win"""
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,191,property,integer,textsize,-12
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,192,property,integer,weight,400
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,193,property,fontcharset,fontcharset,ansi!
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,194,property,fontpitch,fontpitch,variable!
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,195,property,fontfamily,fontfamily,swiss!
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,196,property,string,facename,"""Tahoma"""
+current,w_cm_master_115.srw,w_cm_master_115,ole_1,145,197,property,long,textcolor,33554432
+current,w_cm_master_115.srw,w_cm_master_115,p_close,200,201,property,integer,x,2848
+current,w_cm_master_115.srw,w_cm_master_115,p_close,200,202,property,integer,y,176
+current,w_cm_master_115.srw,w_cm_master_115,p_close,200,203,property,boolean,bringtotop,true
+current,w_cm_master_115.srw,w_cm_master_115,p_close,200,204,property,boolean,originalsize,false
+current,w_cm_master_115.srw,w_cm_master_115,st_menu,207,208,event_decl,,ue_mousemove,pbm_mousemove
+current,w_cm_master_115.srw,w_cm_master_115,st_menu,207,209,property,integer,x,2811
+current,w_cm_master_115.srw,w_cm_master_115,st_menu,207,210,property,integer,y,160
+current,w_cm_master_115.srw,w_cm_master_115,st_menu,207,211,property,integer,width,347
+current,w_cm_master_115.srw,w_cm_master_115,st_menu,207,212,property,integer,height,1324
+current,w_cm_master_115.srw,w_cm_master_115,st_menu,207,213,property,integer,textsize,-12
+current,w_cm_master_115.srw,w_cm_master_115,st_menu,207,214,property,integer,weight,400
+current,w_cm_master_115.srw,w_cm_master_115,st_menu,207,215,property,fontcharset,fontcharset,ansi!
+current,w_cm_master_115.srw,w_cm_master_115,st_menu,207,216,property,fontpitch,fontpitch,variable!
+current,w_cm_master_115.srw,w_cm_master_115,st_menu,207,217,property,fontfamily,fontfamily,swiss!
+current,w_cm_master_115.srw,w_cm_master_115,st_menu,207,218,property,string,facename,"""Tahoma"""
+current,w_cm_master_115.srw,w_cm_master_115,st_menu,207,219,property,long,textcolor,33554432
+current,w_cm_master_115.srw,w_cm_master_115,st_menu,207,220,property,long,backcolor,67108864
+current,w_cm_master_115.srw,w_cm_master_115,st_menu,207,221,property,boolean,focusrectangle,false
+current,w_cm_master_115.srw,w_cm_master_115,dw_t1,244,245,property,integer,x,64
+current,w_cm_master_115.srw,w_cm_master_115,dw_t1,244,246,property,integer,y,984
+current,w_cm_master_115.srw,w_cm_master_115,dw_t1,244,247,property,integer,width,2711
+current,w_cm_master_115.srw,w_cm_master_115,dw_t1,244,248,property,integer,height,160
+current,w_cm_master_115.srw,w_cm_master_115,dw_t1,244,249,property,integer,taborder,20
+current,w_cm_master_115.srw,w_cm_master_115,dw_t1,244,250,property,boolean,bringtotop,true
+current,w_cm_master_115.srw,w_cm_master_115,dw_t1,244,251,property,string,dataobject,"""dw_cm_master_115_t1"""
+current,w_cm_master_115.srw,w_cm_master_115,dw_t1,244,252,property,boolean,border,false
+current,w_cm_master_115.srw,w_cm_master_115,dw_t1,244,253,property,borderstyle,borderstyle,stylebox!
+current,w_cm_master_115.srw,w_cm_master_115,dw_t2,295,296,property,integer,x,69
+current,w_cm_master_115.srw,w_cm_master_115,dw_t2,295,297,property,integer,y,1188
+current,w_cm_master_115.srw,w_cm_master_115,dw_t2,295,298,property,integer,taborder,20
+current,w_cm_master_115.srw,w_cm_master_115,dw_t2,295,299,property,boolean,bringtotop,true
+current,w_cm_master_115.srw,w_cm_master_115,dw_t2,295,300,property,string,dataobject,"""dw_cm_master_115_t2"""
+current,w_common_popup.srw,w_common_popup,w_common_popup,14,15,property,integer,width,2949
+current,w_common_popup.srw,w_common_popup,w_common_popup,14,16,property,integer,height,1884
+current,w_common_popup.srw,w_common_popup,w_common_popup,14,17,property,windowtype,windowtype,popup!
+current,w_common_popup.srw,w_common_popup,w_common_popup,14,18,property,long,backcolor,16777215
+current,w_common_popup.srw,w_common_popup,w_common_popup,14,19,property,string,icon,"""AppIcon!"""
+current,w_common_popup.srw,w_common_popup,w_common_popup,14,20,property,boolean,center,true
+current,w_common_popup.srw,w_common_popup,w_common_popup,14,21,event_decl,,ue_key,"( string as_key,  integer ai_keyflags )"
+current,w_common_popup.srw,w_common_popup,w_common_popup,14,22,event_decl,,syscommand,pbm_syscommand
+current,w_common_popup.srw,w_common_popup,w_common_popup,14,23,event_decl,,ue_close,( )
+current,w_common_popup.srw,w_common_popup,w_common_popup,14,24,event_decl,,ue_save,( )
+current,w_common_popup.srw,w_common_popup,w_common_popup,14,25,event_decl,,ue_insertrow,( )
+current,w_common_popup.srw,w_common_popup,w_common_popup,14,26,event_decl,,ue_deleterow,( )
+current,w_common_popup.srw,w_common_popup,w_common_popup,14,27,event_decl,,ue_backwindow_retrieve,( )
+current,w_common_popup.srw,w_common_popup,w_common_popup,14,28,event_decl,,ue_button_enabled,( )
+current,w_common_popup.srw,w_common_popup,w_common_popup,14,29,event_decl,,ue_clear,( )
+current,w_common_popup.srw,w_common_popup,w_common_popup,14,30,event_decl,,ue_clear_before,( )
+current,w_common_popup.srw,w_common_popup,w_common_popup,14,31,event_decl,,ue_mousemove,( string as_focus_name )
+current,w_common_popup.srw,w_common_popup,w_common_popup,14,32,event_decl,,ue_move_window,"( ref long ai_x,  ref long ai_y )"
+current,w_common_popup.srw,w_common_popup,w_common_popup,14,33,event_decl,,ue_set_window_title,( )
+current,w_common_popup.srw,w_common_popup,w_common_popup,14,34,event_decl,,ue_mousedown,pbm_lbuttondown
+current,w_common_popup.srw,w_common_popup,w_common_popup,14,35,event_decl,,ue_resize,( )
+current,w_common_popup.srw,w_common_popup,w_common_popup,14,36,event_decl,,ue_find,( )
+current,w_common_popup.srw,w_common_popup,w_common_popup,14,37,event_decl,,ue_item_view,( )
+current,w_common_popup.srw,w_common_popup,w_common_popup,14,38,event_decl,,ue_last,( )
+current,w_common_popup.srw,w_common_popup,w_common_popup,14,39,event_decl,,ue_first,( )
+current,w_common_popup.srw,w_common_popup,w_common_popup,14,40,event_decl,,ue_select_mode,( )
+current,w_common_popup.srw,w_common_popup,w_common_popup,14,41,event_decl,,ue_clipboard_copy,( )
+current,w_common_popup.srw,w_common_popup,w_common_popup,14,42,event_decl,,ue_clipboard_paste,( )
+current,w_common_popup.srw,w_common_popup,w_common_popup,14,43,event_decl,,ue_download,( )
+current,w_common_popup.srw,w_common_popup,w_common_popup,14,44,other,,,p_window_close p_window_close
+current,w_common_popup.srw,w_common_popup,w_common_popup,14,45,other,,,p_maximized p_maximized
+current,w_common_popup.srw,w_common_popup,w_common_popup,14,46,other,,,p_minimized p_minimized
+current,w_common_popup.srw,w_common_popup,w_common_popup,14,47,other,,,dw_window_title dw_window_title
+current,w_common_popup.srw,w_common_popup,p_window_close,253,254,property,integer,x,2798
+current,w_common_popup.srw,w_common_popup,p_window_close,253,255,property,integer,width,142
+current,w_common_popup.srw,w_common_popup,p_window_close,253,256,property,integer,height,120
+current,w_common_popup.srw,w_common_popup,p_window_close,253,257,property,string,pointer,"""HyperLink!"""
+current,w_common_popup.srw,w_common_popup,p_window_close,253,258,property,boolean,originalsize,true
+current,w_common_popup.srw,w_common_popup,p_window_close,253,259,property,string,picturename,""".\image\b_i_close.jpg"""
+current,w_common_popup.srw,w_common_popup,p_window_close,253,260,property,boolean,focusrectangle,false
+current,w_common_popup.srw,w_common_popup,p_maximized,266,267,property,boolean,visible,false
+current,w_common_popup.srw,w_common_popup,p_maximized,266,268,property,integer,x,2656
+current,w_common_popup.srw,w_common_popup,p_maximized,266,269,property,integer,width,142
+current,w_common_popup.srw,w_common_popup,p_maximized,266,270,property,integer,height,120
+current,w_common_popup.srw,w_common_popup,p_maximized,266,271,property,string,pointer,"""HyperLink!"""
+current,w_common_popup.srw,w_common_popup,p_maximized,266,272,property,boolean,originalsize,true
+current,w_common_popup.srw,w_common_popup,p_maximized,266,273,property,string,picturename,""".\image\b_i_maximized.jpg"""
+current,w_common_popup.srw,w_common_popup,p_maximized,266,274,property,boolean,focusrectangle,false
+current,w_common_popup.srw,w_common_popup,p_minimized,280,281,property,integer,x,2514
+current,w_common_popup.srw,w_common_popup,p_minimized,280,282,property,integer,width,142
+current,w_common_popup.srw,w_common_popup,p_minimized,280,283,property,integer,height,120
+current,w_common_popup.srw,w_common_popup,p_minimized,280,284,property,string,pointer,"""HyperLink!"""
+current,w_common_popup.srw,w_common_popup,p_minimized,280,285,property,boolean,originalsize,true
+current,w_common_popup.srw,w_common_popup,p_minimized,280,286,property,string,picturename,""".\image\b_i_minimized.jpg"""
+current,w_common_popup.srw,w_common_popup,p_minimized,280,287,property,boolean,focusrectangle,false
+current,w_common_popup.srw,w_common_popup,dw_window_title,293,294,property,integer,width,3163
+current,w_common_popup.srw,w_common_popup,dw_window_title,293,295,property,integer,height,156
+current,w_common_popup.srw,w_common_popup,dw_window_title,293,296,property,integer,taborder,10
+current,w_common_popup.srw,w_common_popup,dw_window_title,293,297,property,string,dragicon,""".\image\app_main.ico"""

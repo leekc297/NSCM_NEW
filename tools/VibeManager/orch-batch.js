@@ -451,9 +451,13 @@ async function tickOnce(x0) {
       for (const p of list) { if (st.order.includes(p.id) || urgent(p) || !waiting(p, x)) continue; if (!st.deferred.includes(p.id)) st.deferred.push(p.id); if (!(Number(p.autoWaitMs) > x.now + 300000)) { const q = x.get(p.id); if (q) { q.autoWaitMs = x.now + 1200000; q.batchWait = st.id; q.waitNote = `BATCH JOB ${st.id} 마무리 뒤 일괄 진행`; x.save(q); } } }
       const stuck = x.now - st.lastEndMs >= c.batchStuckHours * 3600000; const applying = list.some(p => p.status === 'applying' && st.order.includes(p.id));
       if (n === st.order.length || ((stuck || st.closeAsked) && !applying)) {
-        const left = st.order.filter((id, i) => !ends[i]); for (const p of list) if (p.batchWait === st.id) release(p, x);
+        const left = st.order.filter((id, i) => !ends[i]);
+        // 2026-12-05 사용자 지시 '454행 수정': 처음 읽은 목록(list)으로 풀면 바로 위 줄에서 이번에 새로 '마무리 뒤 일괄' 표시를 붙인 안이 풀리지 않음
+        //   (12-05 15:09:05 마무리 때 179건이 대기 시한 15:29:05 로 남음). 파일을 다시 읽어 표시가 있는 안을 전부 풀고, 새로 붙었다 풀린 수를 기록(lateMarked)
+        const ids0 = new Set(list.filter(p => p.batchWait === st.id).map(p => p.id)); let fresh = list; try { fresh = x.list(); } catch (e) { errlog.note('orch-batch', 'closeRelist', e); }
+        let relN = 0; let lateN = 0; for (const p of fresh) if (p && p.batchWait === st.id) { release(p, x); relN++; if (!ids0.has(p.id)) lateN++; }
         mdWrite(st, x, `마무리 ${nowLocal(x.now)} · 끝 ${n}/${st.order.length}건${left.length ? ` · 끝나지 않음 ${left.join(', ')}(${st.closeAsked ? `사용자 중단 ${st.closeAsked}` : `${c.batchStuckHours}시간 동안 끝난 항목 없음`})` : ''}${(st.extraNotes || []).length ? ` · 플랜이 적은 범위 밖: ${st.extraNotes.join(' / ')}` : ''}`);
-        try { fs.appendFileSync(path.join(orch(), 'batch_history.jsonl'), JSON.stringify({ id: st.id, topic: st.topic, at: st.at, end: nowLocal(x.now), ...(st.req ? { title: st.req.title || '', gate: st.req.gate || '' } : {}), n: st.order.length, done: ends.filter(e => e === '반영').length, ended: n, left, deferred: st.deferred }) + '\n', 'utf8'); } catch (e) { errlog.note('orch-batch', 'history', e); }
+        try { fs.appendFileSync(path.join(orch(), 'batch_history.jsonl'), JSON.stringify({ id: st.id, topic: st.topic, at: st.at, end: nowLocal(x.now), ...(st.req ? { title: st.req.title || '', gate: st.req.gate || '' } : {}), n: st.order.length, done: ends.filter(e => e === '반영').length, ended: n, left, deferred: st.deferred, released: relN, lateMarked: lateN }) + '\n', 'utf8'); } catch (e) { errlog.note('orch-batch', 'history', e); }
         try { fs.unlinkSync(stF()); } catch { /* 없음 */ }
         gateCheck(st, x);
         try { regateOnClose(st, x); } catch (e) { errlog.note('orch-batch', 'regateOnClose', e); }

@@ -1,0 +1,41 @@
+{
+  "id": "20261205151550_SELF",
+  "at": "2026-12-05T15:15:50+09:00",
+  "ms": 1796451350241,
+  "source": "self",
+  "status": "pending",
+  "sig": "selftest_all.js 축 팩 이름 검사가 nscm 외 팩도 받게 고침",
+  "title": "selftest_all.js 축 팩 이름 검사가 NSCM 외 팩도 받게 고침",
+  "evidence": "tools/packs/selftest_all.js:75 축마다 contract_v1.json axes[].nscm 이름 1개만 받음. pack_selftest.json(12:50) 13팩 중 ok 7, 새 팩 6개 각 selftest 종료 코드 0",
+  "targets": [
+    "tools/packs/selftest_all.js",
+    "tools/packs/contract_v1.json"
+  ],
+  "before_after": "nscm 이름만 통과 → axes[].packs 에 적은 이름이나 nscm 이름이면 통과",
+  "verify": "node tools/packs/selftest_all.js: 반영 전 ok 7/13(12:50) → 반영 뒤 기대 ok 13/13, NSCM 7팩 결과 변경 없음",
+  "rollback": "두 파일 백업 판으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxg1",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  },
+  "autoWaitMs": 1801638111105
+}

@@ -1,0 +1,190 @@
+{
+  "id": "20261205161947_SELF",
+  "at": "2026-12-05T16:19:47+09:00",
+  "ms": 1796455187345,
+  "source": "self",
+  "status": "applied",
+  "sig": "맥락 해석기에 paths.spec expectdir stageapplies n.n tobestack toberules 경로 추가 js python 같게 시험",
+  "title": "맥락 해석기에 paths.spec, expectDir, stageApplies(3.8.2), tobeStack·tobeRules 경로 추가(JS, Python 같게) + 시험",
+  "evidence": "vibe_ctx.py 453줄, vibe-ctx.js 217줄에 kind 만 있고 단계 분기 없음. 플랜 8절 581줄 '대상 아님 분기를 맥락 해석기 한 곳에서'. vibe_ctx.py 424줄 outDir 가 asisfacts 고정",
+  "targets": [
+    "tools/Harness/vibe_ctx.py",
+    "tools/VibeManager/vibe-ctx.js",
+    "tools/VibeManager/test/t_spec_ctx.js (신규)",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_skills.js",
+    "tools/VibeManager/test/t_vibe_ctx.js",
+    "tools/VibeManager/test/t_vm_projects.js"
+  ],
+  "before_after": "kind 만 반환 → expectDir(conversion = Doc/asisfacts, greenfield = Doc/spec 투영), stageApplies(단계 번호) = 적용 또는 대상 아님과 사유('신규 프로젝트, 플랜 3.8.2'), tobeStack = vibe/tobe_stack.json, tobeRules = vibe/rules/tobe_rule_registry.csv(없으면 종전 값). NSCM 반환 값은 글자까지 같음",
+  "verify": "node tools/VibeManager/test/t_spec_ctx.js: 반영 전 파일 없음 → 반영 뒤 기대 NSCM 반환 차이 0, greenfield 단계 2 대상 아님, JS·Python 값 같음",
+  "rollback": ".bak 사본으로 되돌림, 시험 파일 삭제",
+  "impact": "core",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T16:40:42+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T16:40:54+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 89개 파일 통과, 시험 238/238개 파일 통과(PASS 5892, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 16:40:20), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261205_self1640"
+    },
+    {
+      "at": "2026-12-05T16:40:58+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 16:44:32",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T16:44:36+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 8개 파일 통과, 시험 6개 통과(1.1초), 문장 규칙 위반 0 · 2.2초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vibe-ctx.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-05 16:44:40",
+      "by": "VMO",
+      "what": "기존 안에 더한 추가 항목 1건: 20261204203205_SELF"
+    },
+    {
+      "at": "2026-12-05 16:44:40",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261205164437_SELF"
+    },
+    {
+      "at": "2026-12-05T16:44:40+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 16:43:05 t_spec_ctx.js 반영 전 파일 없음 → 반영 뒤 ALL PASS 13/13. 16:43~16:44 node --check vibe-ctx.js, t_spec_ctx.js 통과. python vibe_ctx.py --selftest ALL PASS (46). Python NSCM resolve 종전 사본 대비 'PY NSCM 차이 0 [] 키 33'. t_vibe_ctx ALL PASS 55, t_project_roundtrip ALL PASS 19/19, t_skills ALL PASS  · 변경 6개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-05T16-40-59_20261205161947SELF_claude_orch.log",
+      "sec": 209,
+      "costUsd": 2.0322348,
+      "files": [
+        "tools/Harness/vibe_ctx.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/vibe-ctx.js",
+        "tools/packs/contract_v1.json",
+        "tools/packs/selftest_all.js",
+        "tools/VibeManager/test/t_spec_ctx.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T16:50:33+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 27 · FAIL 1 · FAIL R1 팩 14/14(NSCM 7, 새 팩 7) · 기대 NSCM 8팩 · 종료 코드 1(기대 1) / SOME FAIL · AI 편집 되돌림(대상 파일 8개) · 설치 폴더 다시 복사 1개 · 2건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-05T16:53:18+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T16:55:02+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 89개 파일 통과, 시험 238/238개 파일 통과(PASS 5892, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261205_self1653"
+    },
+    {
+      "at": "2026-12-05T16:55:06+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05T16:59:06+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 8개 파일 통과, 시험 6개 통과(1.1초), 문장 규칙 위반 0 · 2.1초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vibe-ctx.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-05T16:59:06+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 16:58 실행. t_spec_ctx.js 없음 → ALL PASS 19. NSCM resolve 덤프 비교: 종전 키 차이 0, 새 project 키 specDir,expectDir,stages,tobeStack,tobeRules. t_vibe_ctx.js ALL PASS 55 → ALL PASS 55. vibe_ctx.py --selftest ALL PASS (46) → ALL PASS (46). t_skills.js PASS 15, t_vm_projects.js ALL PASS 39. node --check · 변경 6개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-05T16-55-07_20261205161947SELF_claude_orch.log",
+      "sec": 233,
+      "costUsd": 1.6466364,
+      "files": [
+        "tools/Harness/vibe_ctx.py",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/vibe-ctx.js",
+        "tools/packs/contract_v1.json",
+        "tools/packs/selftest_all.js",
+        "tools/VibeManager/test/t_spec_ctx.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T17:04:00+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 89개 파일 통과, 시험 239/239개 파일 통과(PASS 5930, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxx",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_skills.js",
+    "tools/VibeManager/test/t_vibe_ctx.js",
+    "tools/VibeManager/test/t_vm_projects.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796457189406,
+  "autoFp": "410e5c650d",
+  "applyStartMs": 1796457306008,
+  "aiEndMs": 1796457540139,
+  "verifyJudge": {
+    "at": "2026-12-05T16:59:04+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 8개 파일 통과, 시험 6개 통과(1.1초), 문장 규칙 위반 0 · 2.1초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261205_self1653",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vibe-ctx.js"
+  ],
+  "synced": [
+    "vibe-ctx.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_spec_ctx.js → ALL PASS 19 (N1 NSCM 33키·expectDir=outDir C:\\Projects\\NSCM\\Doc\\asisfacts·10단계 적용·tobeRules=tools\\Harness\\rules\\tobe_rule_registry.csv, G1 greenfield 대상 아님 [2] 사유 '신규 프로젝트, 플랜 3.8.2', P1 JS·Python 사례 6개 x 키 9개 차이 0). 반영 전 파일 없음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vibe-ctx.js",
+      "tools/Harness/vibe_ctx.py",
+      "tools/VibeManager/test/t_spec_ctx.js"
+    ],
+    "verify_result": "2026-12-05 16:58 실행. t_spec_ctx.js 없음 → ALL PASS 19. NSCM resolve 덤프 비교: 종전 키 차이 0, 새 project 키 specDir,expectDir,stages,tobeStack,tobeRules. t_vibe_ctx.js ALL PASS 55 → ALL PASS 55. vibe_ctx.py --selftest ALL PASS (46) → ALL PASS (46). t_skills.js PASS 15, t_vm_projects.js ALL PASS 39. node --check 2파일, py_compile 통과. doc_style: vibe-ctx.js 위반 0 → 0, vibe_ctx.py 0 → 0, t_spec_ctx.js 0. run_all.js 전체 시험은 지시대로 실행 안 함(묶음 끝 VMO 게이트)",
+    "note": "새 값은 33키를 유지하려고 resolve().project 아래에 둠. 신규 = greenfield, generative(플랜 3.4절 '둘을 합쳐 신규'). targets 중 t_orch_hotreload, t_project_roundtrip, t_skills, t_vibe_ctx, t_vm_projects 는 바꿀 필요 없어 고치지 않음. 동시 반영 안의 tools/packs 파일은 읽지도 고치지도 않음",
+    "followups": []
+  },
+  "snap": "prop_20261205161947_SELF",
+  "earlyClosed": "2026-12-05T16:59:06+09:00",
+  "waveMax": 2,
+  "appliedMs": 1796457546727
+}

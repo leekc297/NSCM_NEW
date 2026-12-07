@@ -1,0 +1,41 @@
+{
+  "id": "20261205015535_SELF",
+  "at": "2026-12-05T01:55:35+09:00",
+  "ms": 1796403335001,
+  "source": "self",
+  "status": "pending",
+  "sig": "selftest_all.js 축 팩 이름 검사가 nscm 팩 이름만 허용",
+  "title": "selftest_all.js 축 팩 이름 검사가 NSCM 팩 이름만 허용",
+  "evidence": "tools/packs/selftest_all.js checkPack: axis.nscm !== n.name 이면 errors. contract_v1.json axes asisLang nscm = csharp-winforms. 실행 결과 '축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder)'",
+  "targets": [
+    "tools/packs/selftest_all.js",
+    "tools/packs/contract_v1.json"
+  ],
+  "before_after": "축마다 NSCM 팩 이름 1개만 통과 → contract_v1.json axes 에 허용 팩 목록(예 packs: [csharp-winforms, powerbuilder])을 두고 그 목록 안이면 통과",
+  "verify": "node tools/packs/selftest_all.js --only powerbuilder --no-run : 지금 'SOME FAIL 팩 0/1'. 반영 뒤 기대 'ALL PASS 팩 1/1'",
+  "rollback": "두 파일 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230917_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

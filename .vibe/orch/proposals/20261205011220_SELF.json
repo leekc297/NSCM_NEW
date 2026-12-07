@@ -1,0 +1,40 @@
+{
+  "id": "20261205011220_SELF",
+  "at": "2026-12-05T01:12:20+09:00",
+  "ms": 1796400740562,
+  "source": "self",
+  "status": "pending",
+  "sig": "공통 목록 dw_objects.csv dw_columns.csv dw_expressions.csv 생성기",
+  "title": "공통 목록 dw_objects.csv, dw_columns.csv, dw_expressions.csv 생성기",
+  "evidence": "factpack_ext.json kinds 1~3 scope=top. factpack.js 는 화면 폴더 kinds 만 씀",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/parser/factpack.js"
+  ],
+  "before_after": "공통 목록 DW 종류 3개 생성 없음 → srd 전체를 읽어 Doc 공통 폴더에 3개 CSV 생성",
+  "verify": "node factpack.js --top --out <폴더> 행 수 = srd 2,352(dw_objects). 반영 전 미측정",
+  "rollback": "추가한 함수 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230921_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

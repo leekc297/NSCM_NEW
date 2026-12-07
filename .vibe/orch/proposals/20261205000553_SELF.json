@@ -1,0 +1,40 @@
+{
+  "id": "20261205000553_SELF",
+  "at": "2026-12-05T00:05:53+09:00",
+  "ms": 1796396753110,
+  "source": "self",
+  "status": "pending",
+  "sig": "구현 b 호출 판정 .open 이어쓰기 줄 번호 외부 함수 choose case",
+  "title": "구현 B 호출 판정: .open(, & 이어쓰기 줄 번호, & 외부 함수, choose case",
+  "evidence": "C32 74행(authority.sru:629 lo_httpRequest.open( 을 창 열기로 셈, pb_parse.py:401), C35 74행(w_cm_master_065.srw:67 this.retrieve 를 68행으로 냄, pb_parse.py:354 ; 뒤 조각에 끝 줄 사용), C22 22행(authority.sru:101 'Function boolean CryptGetHashParam ( &', pb_parse.py:702), C38 1행(f_dw_clipboard.srf:79 choose case f_messagebox_yesnocancel(...))",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/parser_py/pb_parse.py"
+  ],
+  "before_after": "객체 메서드 open 포함, ; 뒤 조각 줄 = 끝 줄, 한 줄 괄호만, choose case 식 호출 없음 → 앞이 . 인 open 제외, 조각 시작 줄, & 이어 붙여 읽음, choose case 식에서도 호출 행 냄",
+  "verify": "crosscheck_pb.py C32, C35, C22, C38 : 지금 74, 74, 22, 1 → 0",
+  "rollback": "git 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230924_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

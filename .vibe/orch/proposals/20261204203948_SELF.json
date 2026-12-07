@@ -1,0 +1,33 @@
+{
+  "id": "20261204203948_SELF",
+  "at": "2026-12-04T20:39:48+09:00",
+  "ms": 1796384388999,
+  "source": "self",
+  "status": "pending",
+  "sig": "to be 구성 확정 기록을 doc 결정 목록에 n줄 남기기",
+  "title": "TO-BE 구성 확정 기록을 Doc 결정 목록에 1줄 남기기",
+  "evidence": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 381줄 '확정 기록은 Doc/ 결정 목록에도 1줄'. 이번 before_after 에 없음",
+  "targets": [
+    "tools/VibeManager/vm-tobe-propose.js",
+    "tools/VibeManager/test/t_tobe_propose.js"
+  ],
+  "before_after": "commit 결과에 결정 목록 기록 없음 → 결정 목록 파일에 '시각, 고른 안, 확정한 사람' 1줄 추가(있는 줄은 그대로)",
+  "verify": "시험: commit 두 번 실행 뒤 결정 목록 줄 수 +1(같은 입력이면 +0). 반영 전 미측정",
+  "rollback": "추가 줄 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204194538_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_tobe_propose.js"
+  ],
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

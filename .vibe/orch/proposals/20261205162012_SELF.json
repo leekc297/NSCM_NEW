@@ -1,0 +1,82 @@
+{
+  "id": "20261205162012_SELF",
+  "at": "2026-12-05T16:20:12+09:00",
+  "ms": 1796455212775,
+  "source": "self",
+  "status": "superseded",
+  "sig": "게이트 n n 측정",
+  "title": "게이트 1~6 측정",
+  "evidence": "플랜 4.3절 443~449줄. P6 측정 방식 p6/REPORT.md 2절 37번",
+  "targets": [
+    "Doc/vm_multi_project/p11/gate1_run_all.txt (신규)",
+    "Doc/vm_multi_project/p11/gate2_selfcheck.txt (신규)",
+    "Doc/vm_multi_project/p11/gate3_paths.json (신규)",
+    "Doc/vm_multi_project/p11/gate4_factpack.json (신규)",
+    "Doc/vm_multi_project/p11/gate5_ledger.json (신규)",
+    "Doc/vm_multi_project/p11/gate6_assets.json (신규)"
+  ],
+  "before_after": "없음 → 게이트마다 값, 시각, 출처. 게이트 3 rulesDir 1키는 P5·P6 과 같은 차이인지 원인 확인",
+  "verify": "파일 6개 pass 값: 반영 전 파일 없음 → 반영 뒤 기대 6개 다 있음",
+  "rollback": "신규 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T19:47:57+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T19:48:11+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5985, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:45:25), 정의 정합 통과 · 백업 태그 20261205_self1948"
+    },
+    {
+      "at": "2026-12-05T19:48:14+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05T19:50:01+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 결과 JSON 없음 · 대상 파일 0개 복원",
+      "log": ".vibe\\logs\\2026-12-05T19-48-16_20261205162012SELF_claude_orch.log",
+      "sec": 102,
+      "costUsd": 1.2389260000000002,
+      "files": []
+    },
+    {
+      "at": "2026-12-05T19:51:37+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261205195136_SELF 로 다시 올림(자동 반영). 원인 반영 세션(.vibe/logs/2026-12-05T19-48-16_20261205162012SELF_claude_orch.log)이 10:49:33Z(KST 19:49:33)에 'python -u C:/Users/LG/AppData/Local/Temp/p11_gates/run_p11.py' 를 run_in_background=true 로 띄우고 Monitor 를 건 뒤 10:49:41Z 에 진행 문구 1줄만 남기고 end_turn(result '게이트 1~6을 실행하고 있습니다...'). -p 실행이라 claude.exe 가 끝나며(exit 1) 백그라운드 측정도 끊김. %TEMP%/p11_gates/gates.log 가 '[2026-12-05 19:49:35] 시작 1' 에서 멈춤, Doc/vm_multi_project/p11 gate 파일 0개(19:50:28 확인), 결과 JSON 없음. 같은 측정 방식의 P7 실행(%TEMP%/p7_gates/gates.log)은 13:00:06~13:04:24 = 4분 18초로 전경 Bash 상한 600초 안. 같은 로그에 'cd ... >' 출력 넘김, 변수 든 for 문, 묶인 wc 명령 Bash 거부 3건."
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796467675772,
+  "autoFp": "755c970c01",
+  "applyStartMs": 1796467694831,
+  "aiEndMs": 1796467797868,
+  "result": null,
+  "restored": true,
+  "repair": {
+    "at": "2026-12-05T19:51:35+09:00",
+    "decision": "revise",
+    "cause": "반영 세션(.vibe/logs/2026-12-05T19-48-16_20261205162012SELF_claude_orch.log)이 10:49:33Z(KST 19:49:33)에 'python -u C:/Users/LG/AppData/Local/Temp/p11_gates/run_p11.py' 를 run_in_background=true 로 띄우고 Monitor 를 건 뒤 10:49:41Z 에 진행 문구 1줄만 남기고 end_turn(result '게이트 1~6을 실행하고 있습니다...'). -p 실행이라 claude.exe 가 끝나며(exit 1) 백그라운드 측정도 끊김. %TEMP%/p11_gates/gates.log 가 '[2026-12-05 19:49:35] 시작 1' 에서 멈춤, Doc/vm_multi_project/p11 gate 파일 0개(19:50:28 확인), 결과 JSON 없음. 같은 측정 방식의 P7 실행(%TEMP%/p7_gates/gates.log)은 13:00:06~13:04:24 = 4분 18초로 전경 Bash 상한 600초 안. 같은 로그에 'cd ... >' 출력 넘김, 변수 든 for 문, 묶인 wc 명령 Bash 거부 3건.",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-05T19-50-13_claude_orch.log",
+    "costUsd": 0.7679612,
+    "sec": 82
+  },
+  "supersededBy": "20261205195136_SELF"
+}

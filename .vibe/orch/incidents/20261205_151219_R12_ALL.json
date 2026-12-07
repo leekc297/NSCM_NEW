@@ -1,0 +1,68 @@
+{
+  "id": "20261205_151219_R12_ALL",
+  "at": "2026-12-05T15:12:19+09:00",
+  "ms": 1796451139435,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U32 창 로드 뒤 컨설팅 미기동 13분",
+  "screen": "",
+  "sig": "R12|S13|U32|1796450340226",
+  "count": 1,
+  "repeat": null,
+  "detail": "창 로드 2026-12-05 14:59(activations.jsonl) · 마지막 컨설팅 2026-12-02 14:14(진단 9건, 로드맵 7건, 개선안 5건 등록) · 주기 1일 · 창 로드 때 이미 주기 넘음 · 창 연 뒤 첫 실행 25분 고정(orch-consult.js init) · 지금까지 새 실행 기록 없음(.vibe/orch/consult/meta.json)",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U32|1796450340226",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-05T16:01:57+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-05T16:02:44+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: 기록(meta.json lastMs)이 있으면 창 로드 뒤 첫 실행을 25분 고정으로 기다림(tools/VibeManager/orch-consult.js:211). 감지기 U32 는 주기를 넘긴 상태면 창 로드 10분 뒤 fail 로 올림(orch-usercheck.js:975). 14:59 로드 뒤 15:12 사건. 15:24 첫 실행 시도는 BATCH JOB B20261202_110738xxxxxxg1 진행 중이라 미룸(events.jsonl 26558행, 15:56 26636행 같음). · 허용 범위 밖 파일 변경 2개: Doc/_doc_style/_TWO_SCREENS_DECISIONS.md.style.csv, tools/VibeManager/CHANGELOG.md · 사용자 행동 기록 없음, 열린 일 장부 담당 VMO",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-05T16-02-01_claude_orch.log",
+      "sec": 39,
+      "turns": 9,
+      "costUsd": 0.6708147999999999,
+      "files": []
+    },
+    {
+      "at": "2026-12-05T16:04:24+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "기록(meta.json lastMs)이 있으면 창 로드 뒤 첫 실행을 25분 고정으로 기다림(tools/VibeManager/orch-consult.js:211). 감지기 U32 는 주기를 넘긴 상태면 창 로드 10분 뒤 fail 로 올림(orch-usercheck.js:975). 14:59 로드 뒤 15:12 사건. 15:24 첫 실행 시도는 BATCH JOB B20261202_110738xxxxxxg1 진행 중이라 미룸(events.jsonl 26558행, 15:56 26636행 같음).",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "activations.jsonl, consult/meta.json, events.jsonl consult 기록, orch-consult.js:203-211, orch-usercheck.js:965-978, open_proposals.md 대조",
+        "result": "창 로드 14:59, 15:31. 컨설팅 미룸 15:24, 15:56. 마지막 실행 12-02 14:14. 같은 원인 대기 안 20261204075515_INC, 20261204044617_SELF 확인"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 진단 사건이고 대상 수정은 대기 개선안 반영 때 함",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": null,
+    "dupOf": "20261204075515_INC",
+    "level": "L2",
+    "levelWhy": "U32 같은 원인 사건이 되풀이됨. 원인 안 20261204075515_INC, 20261204044617_SELF 가 12-04부터 반영되지 않아 L3 올림 조건(고친 뒤 재발)에 해당하지 않음. 반영 지연은 20261205145112_INC 가 다룸",
+    "summary": "U32 원인 2개 모두 대기 개선안에 있음. 25분 고정 대기 = 20261204075515_INC(주기 넘으면 60초). BATCH JOB 미룸을 미기동 fail 로 올림 = 20261204044617_SELF. 중복 정리와 반영 순서 = 20261205145112_INC. 새 개선안 없음",
+    "followups": []
+  },
+  "shownAt": "2026-12-05T16:02:56+09:00",
+  "shownMs": 1796454176474
+}

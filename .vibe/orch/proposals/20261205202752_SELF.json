@@ -1,0 +1,39 @@
+{
+  "id": "20261205202752_SELF",
+  "at": "2026-12-05T20:27:52+09:00",
+  "ms": 1796470072870,
+  "source": "self",
+  "status": "pending",
+  "sig": "userrule|rn|tools/dbconn/dbconn.py|공용접속함수가조회상한calltimeout을걸지않음toolsharnessv",
+  "title": "사용자 지시 R418 같은 문제: tools/DbConn/dbconn.py:95 공용 접속 함수가 조회 상한(call_timeout)을 걸지 않음. tools/Harness/verify 에서 dbconn 을 쓰는 64개 파일 중 query_l",
+  "evidence": "규칙 R418 \"CheckList 실측 조회는 1번에 5분 상한을 두고 넘으면 기다리지 않고 오류(조치 대상)로 판정함\" (원래 지시 2026-12-03 23:20 \"조회 시 5분 이상 소요되는 것이 있으면 오류 로 판정하고 조치대상으로 설정해주세요. 조회 시간이 많이 걸리는 것 때문에 무한정 기다리면 안됩니다.\") · tools/DbConn/dbconn.py:95 cx = oracledb.connect(user=r['user'], password=r['password'], dsn=dsn)",
+  "targets": [
+    "tools/DbConn/dbconn.py"
+  ],
+  "before_after": "connect() 에서 oracle 은 cx.call_timeout = QUERY_LIMIT_S(기본 300)*1000, pyodbc 는 cx.timeout = QUERY_LIMIT_S 를 기본으로 걺. write=True 또는 인자 limit=0 일 때만 뺌. 초과 판정과 기록은 query_limit.is_timeout, record 를 그대로 씀",
+  "verify": "node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/DbConn/dbconn.py.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "CheckList 실측 조회는 1번에 5분 상한을 두고 넘으면 기다리지 않고 오류(조치 대상)로 판정함 규칙을 tools/DbConn/dbconn.py 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R418|tools/DbConn/dbconn.py",
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-05 20:28:03",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801654083593,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

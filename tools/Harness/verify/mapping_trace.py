@@ -36,6 +36,41 @@ except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.ab
 HERE = os.path.dirname(os.path.abspath(__file__))
 DOC = os.path.join(ROOT, 'Doc')
 csv.field_size_limit(10 ** 8)
+
+
+# 2026-12-05 개선안 20261205161949_SELF: 기대값 원천 = 맥락 해석기 expectDir(플랜 3.8.1, 결정 K1).
+#   전환(NSCM) = Doc/asisfacts(종전 글자 그대로). 신규(greenfield, generative) = 요구 원장 투영 <spec>/screens/<ID>(spec_project.py),
+#   대조표(__asis-mapping__.md) 대신 요구 원장 행 id(source_id)와 원천 위치(file:section)로 추적
+def _expect_ctx():
+    kind, paths, exp = 'conversion', {}, ''
+    try:
+        from vibe_ctx import resolve as _vc_resolve, NEW_KINDS as _vc_new
+        c = _vc_resolve(cwd=ROOT, workspace_folders=[ROOT])
+        pj = c.get('project') or {}
+        kind = pj.get('kind') or 'conversion'
+        paths = pj.get('paths') if isinstance(pj.get('paths'), dict) else {}
+        exp = pj.get('expectDir') or ''
+        return kind, kind in _vc_new, paths, exp
+    except Exception:
+        return kind, False, paths, exp
+
+
+KIND, IS_NEW, _PJ_PATHS, _CTX_EXPECT = _expect_ctx()
+if IS_NEW and _PJ_PATHS.get('doc'):
+    DOC = _PJ_PATHS['doc'] if os.path.isabs(_PJ_PATHS['doc']) else os.path.join(ROOT, _PJ_PATHS['doc'])
+if IS_NEW:
+    # expectDir(paths.spec)에 screens 가 없으면 spec_build.py 기본 출력 <doc>/spec 의 투영을 씀
+    _cands = [d for d in (_CTX_EXPECT, os.path.join(DOC, 'spec')) if d]
+    EXPECT_BASE = next((d for d in _cands if os.path.isdir(os.path.join(d, 'screens'))), _cands[0])
+else:
+    EXPECT_BASE = os.path.join(DOC, 'asisfacts')
+SCREENS_DIR = os.path.join(EXPECT_BASE, 'screens')
+SRC_LABEL = '요구 원천' if IS_NEW else 'AS-IS 원문'
+
+
+def fdir(asis=None):
+    """화면 기대값 폴더. 전환 = Doc/asisfacts/screens/<AS-IS ID>, 신규 = <요구 원장>/screens/<화면 ID>"""
+    return os.path.join(SCREENS_DIR, asis or asis_id())
 _SELFTEST = '--selftest' in sys.argv  # 2026-11-12 T261: 자기 시험은 화면 인자 없이 돈다(모듈 최상위가 인자를 먼저 읽으므로 여기서 가른다)
 if _SELFTEST:
     sys.argv = [sys.argv[0], 'SELFTEST']
@@ -207,7 +242,7 @@ def commented_only_sps():
     AS-IS 사실팩 commented_calls.csv(주석 안 호출)에만 있고 endpoints.csv(현행 호출)에 없는 SP 이름 = 이 화면이 부르지 않는 SP → 추출에서 뺀다"""
     global _COMMENTED_ONLY
     if _COMMENTED_ONLY is None:
-        d = os.path.join(DOC, 'asisfacts', 'screens', asis_id())
+        d = fdir()
         try:
             com = {(c.get('key') or c.get('candidate') or '').split('.')[-1].upper() for c in rdcsv(os.path.join(d, 'commented_calls.csv')) if is_main(c, d)}
             live = {m.group(1).split('.')[-1].upper() for e in rdcsv(os.path.join(d, 'endpoints.csv')) if is_main(e, d)
@@ -302,8 +337,8 @@ def be_only_sp(name):
         import sort_check as _sc
         locs = [x[0] for x in _sc.be_mapper_calls(name)]
         pmx = rdcsv(os.path.join(DOC, 'tobefacts', 'db', 'proc_meta.csv'))
-        mods = glob.glob(os.path.join(DOC, 'asisfacts', 'db', 'modules', '*.sql'))
-        use = open(os.path.join(DOC, 'asisfacts', 'endpoint_usage.csv'), encoding='utf-8-sig', errors='ignore').read().upper()
+        mods = glob.glob(os.path.join(EXPECT_BASE, 'db', 'modules', '*.sql'))
+        use = open(os.path.join(EXPECT_BASE, 'endpoint_usage.csv'), encoding='utf-8-sig', errors='ignore').read().upper()
     except Exception:
         return ''
     if not pmx or not mods or not use:
@@ -320,7 +355,7 @@ def _asis_calls_sp(name):
     if _ASIS_SRC_TXT is None:
         txt = ''
         try:
-            d = os.path.join(DOC, 'asisfacts', 'screens', asis_id())
+            d = fdir()
             for r in rdcsv(os.path.join(d, 'files.csv')):
                 if not is_main(r, d): continue
                 p = next((q for q in (os.path.join(ROOT, 'GSCM', r.get('file', '')), os.path.join(ROOT, 'GSCM_20260512', r.get('file', ''))) if os.path.isfile(q)), '')
@@ -378,10 +413,10 @@ def resolve_call_proc(name):
     if len(at) < 2: return [], ''
     if _ASIS_SPS is None:
         try:
-            eps = rdcsv(os.path.join(DOC, 'asisfacts', 'screens', asis_id(), 'endpoints.csv'))
+            eps = rdcsv(os.path.join(fdir(), 'endpoints.csv'))
         except Exception:
             eps = []
-        _ASIS_SPS = {nz(m.group(0).split('.')[-1]) for e in eps if is_main(e, os.path.join(DOC, 'asisfacts', 'screens', asis_id()))
+        _ASIS_SPS = {nz(m.group(0).split('.')[-1]) for e in eps if is_main(e, fdir())
                      for m in re.finditer(r'[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)?', e.get('sp_or_sql') or '')}
     taken = {nz(p) for p in _ASIS_SPS} - {nz(nm_t)}
     cands = {r['proc'] for r in mine
@@ -391,8 +426,23 @@ def resolve_call_proc(name):
     return pm, f"토큰 매핑 {nm_t} → {next(iter(cands))}(같은 화면·같은 동사·유일 후보)"
 
 
+def _fe_feature_dirs():
+    """FE features 폴더 후보. 전환(NSCM) = nscm-fe/features. 신규 = project.json paths.fe 아래 src/features, features(20261205161949_SELF)"""
+    if not IS_NEW:
+        return [os.path.join(ROOT, 'nscm-fe', 'features')]
+    fe = _PJ_PATHS.get('fe') or 'fe'
+    fe = fe if os.path.isabs(fe) else os.path.join(ROOT, fe)
+    return [d for d in (os.path.join(fe, 'src', 'features'), os.path.join(fe, 'features')) if os.path.isdir(d)]
+
+
 def find_page():
-    base = os.path.join(ROOT, 'nscm-fe', 'features')
+    for base in _fe_feature_dirs():
+        d = _find_page_in(base)
+        if d: return d
+    return None
+
+
+def _find_page_in(base):
     for feat in os.listdir(base):
         pd = os.path.join(base, feat, 'src', 'pages')
         if not os.path.isdir(pd): continue
@@ -476,7 +526,7 @@ def gridcols():
     반환 {'CODE': {col: row}, 'META': {col: row}} — 2026-10-27 사용자 요청(정합검증용 AS-IS 정적 사실 추가 취합)."""
     if _GC: return _GC
     out = {'CODE': {}, 'META': {}}
-    p = os.path.join(DOC, 'asisfacts', 'screens', asis_id(), 'grid_columns_asis.csv')
+    p = os.path.join(fdir(), 'grid_columns_asis.csv')
     if not os.path.exists(p):
         try:
             import subprocess, sys as _sys; subprocess.run([_sys.executable, '-X', 'utf8', os.path.join(HERE, 'facts_gridcols.py'), asis_id()], check=False, capture_output=True)
@@ -504,7 +554,7 @@ def asis_fpmerge():
     if _FPM: return _FPM
     out = {'main': {}, 'popup': {}, 'combo_main': set(), 'combo_popup': set()}
     try:
-        for f in rdcsv(os.path.join(DOC, 'asisfacts', 'screens', asis_id(), 'files.csv')):
+        for f in rdcsv(os.path.join(fdir(), 'files.csv')):
             rel = f.get('file', '')
             if not rel.endswith('.cs') or rel.endswith('.Designer.cs'): continue
             pth = next((q for q in (os.path.join(ROOT, 'GSCM', rel), os.path.join(ROOT, 'GSCM_20260512', rel)) if os.path.exists(q)), '')
@@ -527,7 +577,7 @@ def asis_fpmerge():
 
 def parse_actions(asis):
     """AS-IS 액션 대조표 — (클래스, 메서드) 진입점 1행 + 모든 문장 1행. 같은 메서드명이라도 클래스가 다르면(팝업 클래스) 다른 진입점"""
-    acts = rdcsv(os.path.join(DOC, 'asisfacts', 'screens', asis, 'actions.csv'))
+    acts = rdcsv(os.path.join(fdir(asis), 'actions.csv'))
     if not acts: return [], {}, ''
     main_cls = collections.Counter(r['class'] for r in acts).most_common(1)[0][0]
     sys.path.insert(0, HERE); from asis_live import dead_methods
@@ -585,7 +635,7 @@ def checks_for(r):
 # ── 요소(대상) 사전 ──
 class Elems:
     def __init__(self, asis, acts):
-        sd = os.path.join(DOC, 'asisfacts', 'screens', asis)
+        sd = fdir(asis)
         self.lab = collections.defaultdict(list)  # 요소 이름 → 화면 라벨 후보
         props = rdcsv(os.path.join(sd, 'props.csv'))
         item_of = {r['value'].replace('this.', ''): r['target'].replace('this.', '') for r in props if r.get('prop') == 'Control'}
@@ -864,7 +914,7 @@ def judge(rs):
 def _asis_popup_facts():
     """AS-IS 화면 팝업 사실, (팝업 파일 수, 화면이 여는 비프레임워크 폼 목록). files.csv(POPUP_RX) · actions.csv kind=POPUP 의 'new X(' (GSCM.Windows.Forms.* 프레임워크 폼 제외)"""
     from asis_variant import POPUP_RX
-    d = os.path.join(DOC, 'asisfacts', 'screens', asis_id())
+    d = fdir()
     nf = sum(1 for f in rdcsv(os.path.join(d, 'files.csv')) if POPUP_RX.search(f.get('file') or ''))
     forms = set()
     for a in rdcsv(os.path.join(d, 'actions.csv')):
@@ -880,7 +930,7 @@ def _asis_empty_btns():
     """AS-IS 본문 없는 버튼 재정의 {ACL 글자: '파일:줄 메서드'}, menu_auth_sync.empty_overrides 와 같은 규칙"""
     from menu_auth_sync import empty_overrides
     out = {}
-    for f in sorted(main_files(os.path.join(DOC, 'asisfacts', 'screens', asis_id())) or []):
+    for f in sorted(main_files(fdir()) or []):
         rel = f.replace(chr(92), '/')
         p = next((q for q in (os.path.join(ROOT, 'GSCM', rel), os.path.join(ROOT, 'GSCM_20260512', rel)) if os.path.exists(q)), '')
         if p and p.lower().endswith('.cs'):
@@ -904,7 +954,7 @@ def _asis_unplaced(names):
     names 중 미배치로 확인된 이름과 근거 파일:줄 목록"""
     out = []
     try:
-        for f in sorted(main_files(os.path.join(DOC, 'asisfacts', 'screens', asis_id())) or []):
+        for f in sorted(main_files(fdir()) or []):
             rel = f.replace(chr(92), '/')
             if not rel.lower().endswith('.cs') or rel.lower().endswith('.designer.cs'): continue
             base = next((q for q in (os.path.join(ROOT, 'GSCM', rel), os.path.join(ROOT, 'GSCM_20260512', rel)) if os.path.exists(q)), '')
@@ -983,7 +1033,7 @@ def reason_fact(rid, why):
 def _asis_main_code():
     """AS-IS 본체 .cs(Designer 제외) 원문 → [(파일명, 주석 지운 본문, 원문)]"""
     out = []
-    for f in sorted(main_files(os.path.join(DOC, 'asisfacts', 'screens', asis_id())) or []):
+    for f in sorted(main_files(fdir()) or []):
         rel = f.replace(chr(92), '/')
         if not rel.lower().endswith('.cs') or rel.lower().endswith('.designer.cs'): continue
         p = next((q for q in (os.path.join(ROOT, 'GSCM', rel), os.path.join(ROOT, 'GSCM_20260512', rel)) if os.path.exists(q)), '')
@@ -1003,7 +1053,7 @@ def _asis_dead_tokens(text):
     if not toks or any(not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]{2,}', t) for t in toks): return ''
     srcs = _asis_main_code()
     if not srcs: return ''
-    ctl = [x.get('name') or '' for x in rdcsv(os.path.join(DOC, 'asisfacts', 'screens', asis_id(), 'controls.csv'))]
+    ctl = [x.get('name') or '' for x in rdcsv(os.path.join(fdir(), 'controls.csv'))]
     if not ctl: return ''
     ev = []
     for t in toks:
@@ -1022,13 +1072,13 @@ def _asis_dead_tokens(text):
                     calls.append(f"{fb}:{code.count(chr(10), 0, mm.start()) + 1}")
             if calls: return ''
             ev.append(f"{t} 컨트롤 0·호출 0")
-    return 'AS-IS 원문 사용 없음 ' + ' · '.join(ev)[:220]
+    return f'{SRC_LABEL} 사용 없음 ' + ' · '.join(ev)[:220]
 
 
 def _asis_comma_keyin():
     """T575-b: AS-IS 조회 메서드(FindData*·Search*)가 부르는 GET SP 원문(Doc/asisfacts/db/modules)에서 콤마 분해 함수(String_Split·UF_FX_STRING_SPLIT·FN_SPLIT*)에 넘기는 @인자와
     직접 입력 칸(TextBox 계열 컨트롤 → 지역 변수 → 같은 이름 @인자)을 대조. 직접 입력 인자가 1개 이상 SP 에 쓰이고 그중 분해 대상 0 이면 근거 문자열, 아니면 ''"""
-    d = os.path.join(DOC, 'asisfacts', 'screens', asis_id())
+    d = fdir()
     eps = [e for e in rdcsv(os.path.join(d, 'endpoints.csv')) if re.match(r'(FindData|Search)', e.get('member') or '') and re.search(r'\bSP\s+(\w*GET\w*)', e.get('sp_or_sql') or '')]
     if not eps: return ''
     ctl = {(c.get('class'), c.get('name')): c.get('type') or '' for c in rdcsv(os.path.join(d, 'controls.csv'))}
@@ -1036,7 +1086,7 @@ def _asis_comma_keyin():
     ev, keyin_all, split_all = [], [], []
     for e in eps:
         sp = re.search(r'\bSP\s+(\w+)', e['sp_or_sql']).group(1)
-        fp = os.path.join(DOC, 'asisfacts', 'db', 'modules', f'dbo.{sp}.sql')
+        fp = os.path.join(EXPECT_BASE, 'db', 'modules', f'dbo.{sp}.sql')
         if not os.path.exists(fp): return ''
         lines = open(fp, encoding='utf-8-sig', errors='ignore').read().split('\n')
         body = [re.sub(r'--.*$', '', ln) for ln in lines]
@@ -1060,7 +1110,7 @@ def _asis_comma_keyin():
 
 def _asis_no_measure():
     """T558: AS-IS 컬럼 설정 기능(actions.csv TitleSet·btnColumn) 0건이고 런타임 Measure 컬럼(dyn_columns.csv) 0행이면 근거 문자열"""
-    d = os.path.join(DOC, 'asisfacts', 'screens', asis_id())
+    d = fdir()
     acts = rdcsv(os.path.join(d, 'actions.csv'))
     if not acts or not os.path.exists(os.path.join(d, 'dyn_columns.csv')): return ''
     if any(re.search(r'TitleSet|btnColumn', (a.get('raw') or '') + (a.get('target') or '')) for a in acts): return ''
@@ -1084,7 +1134,7 @@ def reason_claim(r, rmap, depth=0):
     txt = f"{r.get('why', '')} {r.get('loc', '')} {r.get('text', '')}"
     if RX_ASIS_CITE.search(txt):
         m = RX_CLAIM.search(f"{r.get('why', '')} {r.get('loc', '')}") or RX_CLAIM.search(r.get('text', ''))
-        if m: return f"AS-IS 원문 근거 '{m.group(0)}' · {RX_ASIS_CITE.search(txt).group(0)}"
+        if m: return f"{SRC_LABEL} 근거 '{m.group(0)}' · {RX_ASIS_CITE.search(txt).group(0)}"
     if depth == 0 and RX_REASON.search(f"{r.get('why', '')} {r.get('text', '')}") and len(norm(r.get('why') or r.get('text'))) >= 8: return ''  # 종전 경로가 판정
     ref = None
     for m in RX_ROWREF.finditer(f"{r.get('why', '')} {r.get('loc', '')}"):
@@ -1119,7 +1169,77 @@ def label_alias_map(mid):
                 out[sf(x.get('asis_label'))] = sf(x.get('tobe_label'))
     return out
 
+def spec_rows(sid):
+    """신규 프로젝트(20261205161949_SELF): 요구 원장 투영 <spec>/screens/<ID>/actions.csv 행 → 추적 행.
+    행 id = 요구 원장 행 id(actions.csv source_id), 원천 위치 = sources.csv file:section(투영 file:line).
+    투영 행과 원장 행은 (target, event=method, seq=stmt_no) 로 잇는다. 못 이으면 id = 화면:event:seq, 원천 '원천 없음'"""
+    proj = rdcsv(os.path.join(fdir(sid), 'actions.csv'))
+    idx = {}
+    for r in rdcsv(os.path.join(EXPECT_BASE, 'actions.csv')):
+        if (r.get('screen_id') or '').strip().upper() != sid: continue
+        idx.setdefault(((r.get('target') or '').strip(), (r.get('event') or '').strip(), (r.get('seq') or '').strip()), []).append(r)
+    rows, seen = [], collections.Counter()
+    for i, p in enumerate(proj, 1):
+        k = ((p.get('target') or '').strip(), (p.get('method') or '').strip(), (p.get('stmt_no') or '').strip())
+        cand = idx.get(k) or []
+        lr = cand.pop(0) if cand else {}
+        rid = (lr.get('source_id') or '').strip() or f"{sid}:{k[1]}:{k[2] or i}"
+        seen[rid] += 1
+        if seen[rid] > 1: rid = f'{rid}#{seen[rid]}'
+        fl = (p.get('file') or '').replace('\\', '/')
+        loc = f"{os.path.basename(fl)}:{p.get('line') or ''}" if fl else '원천 없음'
+        rows.append({'line': i, 'section': f"요구 원장 {p.get('kind') or ''}".strip(), 'id': f'REQ:{rid}', 'req_id': rid, 'loc': loc, 'src': '요구 원장',
+                     'status': '', 'kind': p.get('kind') or '', 'entry': '', 'cs': [loc],
+                     'label': f"{k[0]} {k[1]} {p.get('kind') or ''}".strip()[:160],
+                     'text': f"{k[0]} {k[1]} {p.get('kind') or ''} {p.get('endpoint') or ''} {p.get('guard') or ''} {p.get('meaning') or ''}".strip(),
+                     'raw': p.get('raw') or '', 'endpoint': p.get('endpoint') or '', 'guard': p.get('guard') or '',
+                     'detail': f"{SRC_LABEL} {loc} · {(p.get('raw') or '')[:160]}"})
+    return rows
+
+
+def main_spec():
+    """신규 프로젝트 추적: 요구 원장 행마다 동작 재현 검사(X-ROW) 1개. 원장 증거 = asis_ref 에 행 id 또는 원천 위치가 있는 원장 행.
+    산출 파일, 원장 편입(--to-ledger)은 전환과 같은 함수(to_ledger, summarize)를 씀"""
+    sid = MENU; page = find_page()
+    rows = spec_rows(sid)
+    led, _ = ev_ledger()
+    ORDER = {'FAIL': 0, 'ERROR': 1, 'WARN': 2, 'REVIEW': 3, 'NOT_RUN': 4, 'PASS': 5, 'NA': 6}
+    inst = collections.OrderedDict(); links = {}
+    for r in rows:
+        key = f"X-ROW|ROW:{r['id']}"
+        pat = re.compile(r'(?<![A-Za-z0-9_])' + re.escape(r['req_id']) + r'(?![A-Za-z0-9_])')
+        hits = [(RES.get(x['result'], x['result']), f"원장 {x['row_id']} {x['source']}") for x in led
+                if pat.search(x.get('asis_ref') or '') or (r['loc'] != '원천 없음' and r['loc'] in (x.get('asis_ref') or ''))]
+        rs = [h[0] for h in hits]
+        res = min(rs, key=lambda v: ORDER.get(v, 4)) if rs else 'NOT_RUN'
+        why = (f"요구 원장 {r['req_id']} 원장 증거 {len(hits)}건 — " + ' · '.join(f'{k}:{v}' for k, v in collections.Counter(rs).most_common())) if hits \
+            else f"요구 원장 {r['req_id']} 동작 재현 미실행 · {SRC_LABEL} {r['loc']}"
+        inst[key] = {'key': key, 'check': 'X-ROW', 'et': 'ROW', 'name': r['id'], 'display': r['label'], 'rows': [r['id']], 'hits': hits,
+                     'static': None, 'cs': [r['loc']], 'result': res, 'why': why, 'layer': DEFS.get('X-ROW', {}).get('layer', 'GEN'),
+                     'asis_ref': f"{r['req_id']} · {r['loc']}"[:200]}
+        links[r['id']] = [key]
+    rmap = {r['id']: r for r in rows}
+    out = []
+    for r in rows:
+        rs = [inst[k]['result'] for k in links[r['id']]]
+        v = 'FAIL' if 'FAIL' in rs else ('검증완료' if rs and all(x in ('PASS', 'NA') for x in rs) else '미검증')
+        out.append({'menu_id': MENU, 'source': r['src'], 'section': r['section'][:60], 'row_id': r['id'], 'line': r['line'], 'status': r['status'], 'verdict': v,
+                    'checks': ' '.join(f"X-ROW={x}" for x in rs), 'result_counts': ' '.join(f'{k}:{n}' for k, n in collections.Counter(rs).most_common()),
+                    'instances': ' '.join(links[r['id']]), 'summary': CLEAN(r['detail'][:340])})
+    od = os.path.join(DOC, 'verify', MENU); os.makedirs(od, exist_ok=True)
+    if a.to_ledger: to_ledger(inst, od, rmap)
+    wcsv(os.path.join(od, 'mapping_trace.csv'), out)
+    wcsv(os.path.join(od, 'mapping_trace_checks.csv'), [{'row_id': rid, 'source': rmap[rid]['src'], 'check': inst[k]['check'], 'instance': k, 'result': inst[k]['result']} for rid, ks in links.items() for k in ks])
+    icols = ['key', 'trace_row', 'check', 'layer', 'et', 'name', 'display', 'impl', 'result', 'why', 'rows', 'cs']
+    wcsv(os.path.join(od, 'mapping_trace_instances.csv'), [{'key': d['key'], 'trace_row': trace_id(d['key']), 'check': d['check'], 'layer': d['layer'], 'et': d['et'], 'name': d['name'], 'display': d['display'],
+                                                         'impl': DEFS.get(d['check'], {}).get('impl', ''), 'result': d['result'], 'why': CLEAN(d['why']), 'rows': len(d['rows']), 'cs': ' '.join(dict.fromkeys(d['cs']))[:300]} for d in inst.values()], icols)
+    summarize(out, inst, od, sid, page, None, 0, len(rows))
+    if not rows: print(f'[INFO] {MENU}: 요구 원장 투영 actions 0행({fdir(sid)}) — 확정 행이 없거나 투영 전(spec_project.py)')
+    return 0
+
+
 def main():
+    if IS_NEW: return main_spec()  # 20261205161949_SELF: 신규 프로젝트 = 요구 원장 추적
     asis = asis_id(); page = find_page(); srcs = page_sources(page)
     acts_rows, acts, main_cls = parse_actions(asis)
     global E
@@ -1254,7 +1374,7 @@ def main():
         if m_: _egp.append((x['rule_id'], m_.group(1), m_.group(2), m_.group(3).strip(), m_.group(4), x))
     _btn_pop = {}
     if _egp:
-        _sd = os.path.join(DOC, 'asisfacts', 'screens', asis_id())
+        _sd = fdir()
         _h2c = {}
         for e_ in rdcsv(os.path.join(_sd, 'events.csv')):
             if is_cur(e_) and e_.get('handler'): _h2c.setdefault(e_['handler'], set()).add(re.sub(r'^this\.', '', e_.get('target') or ''))
@@ -1439,7 +1559,7 @@ def main():
             elif reason_claim(r, rmap): d['static'] = ('PASS', f"사유 근거(T470): {reason_claim(r, rmap)[:160]}")
             # 2026-11-19 사용자('사람 확인으로 넘길 항목 중 일반 항목은 권장안으로 처리 · 필요할 때만 판정필요 · 미검증으로 남으면 안 됨'):
             #   근거 없는 제외·해당없음 = AS-IS 동작(대조표 요소)을 근거 없이 뺀 것 → 조치 대상(FAIL)으로 추출. 권장 조치 = AS-IS 동작 구현, 미이식이 맞으면 대조표 사유에 근거(룰·지시·이동 위치) 보강
-            else: d['static'] = ('PASS', f"사유 있음: {r.get('why', '')[:60]}") if RX_REASON.search(why) and len(norm(r.get('why') or r['text'])) >= 8 else ('FAIL', f"[대조표 근거 없음] 요소 '{(r.get('label') or r['text'] or '')[:60]}' 제외 사유 '{(r.get('why') or '')[:80]}' 에 룰·지시·AS-IS 원문·이동 위치 근거 없음 · 권장 조치: AS-IS 동작 구현, 미이식이 맞으면 대조표 사유에 근거 보강")
+            else: d['static'] = ('PASS', f"사유 있음: {r.get('why', '')[:60]}") if RX_REASON.search(why) and len(norm(r.get('why') or r['text'])) >= 8 else ('FAIL', f"[대조표 근거 없음] 요소 '{(r.get('label') or r['text'] or '')[:60]}' 제외 사유 '{(r.get('why') or '')[:80]}' 에 룰·지시·{SRC_LABEL}·이동 위치 근거 없음 · 권장 조치: AS-IS 동작 구현, 미이식이 맞으면 대조표 사유에 근거 보강")
         elif c == 'X-LOC':
             r = rmap[d['name']]; loc = r.get('loc', '') or r['text']  # 위치 열이 없는 표는 행 전체에서 파일 참조를 찾는다
             files = re.findall(r'([A-Za-z0-9_.\-/@]+\.(?:tsx?|scss|sql|java|xml))(?::(\d+)(?:\s*[-~]\s*(\d+))?)?', loc)
@@ -2428,10 +2548,10 @@ def engine_condition(d, rmap):
     # W4(2026-10-26) 신규 검사기 입력 — D3 행 조건 잠금 · E4 업무 검증 메시지 · M4 팝업 선택값 반영
     if c == 'D3' and d['et'] in ('COL', 'PCOL', 'LEDGER'):
         col = d['name'].split(',')[0]
-        j['d3'] = [{'meth': r['method'], 'line': r['line'], 'locked': r['locked'], 'guard': r['guard'][:400], 'cols': r['columns']} for r in rdcsv(os.path.join(DOC, 'asisfacts', 'screens', asis_id(), 'lock_rules.csv')) if r.get('scope') == 'ROW_COND' and r.get('variant') != 'Y' and col in (r.get('columns') or '').split(';')][:8]  # T688 variant 행(다른 본체 클래스)은 ASIS 행 평가용
+        j['d3'] = [{'meth': r['method'], 'line': r['line'], 'locked': r['locked'], 'guard': r['guard'][:400], 'cols': r['columns']} for r in rdcsv(os.path.join(fdir(), 'lock_rules.csv')) if r.get('scope') == 'ROW_COND' and r.get('variant') != 'Y' and col in (r.get('columns') or '').split(';')][:8]  # T688 variant 행(다른 본체 클래스)은 ASIS 행 평가용
         j['d3None'] = not j['d3']  # 이 컬럼에 행 조건 잠금 규칙 없음 → D3 해당없음(D1 이 판정)
     if c == 'E4':
-        acts = rdcsv(os.path.join(DOC, 'asisfacts', 'screens', asis_id(), 'actions.csv'))
+        acts = rdcsv(os.path.join(fdir(), 'actions.csv'))
         mm = msg_mapper()
         msgs = [x for x in acts if x['kind'] == 'MESSAGE' and (d['et'] != 'MSG' or d['name'] in x['raw']) and (d['et'] not in ('ENTRY',) or f"{x['class']}.{x['method']}" == d['name'])]
         # 2026-11-12 T261: LEDGER·COND·ROW 는 대상에 속한 메시지 문장만(종전 = 화면 전 메시지 → 전부 첫 메시지의 판정을 물려받음)
@@ -2450,7 +2570,7 @@ def engine_condition(d, rmap):
         j['e4'] = out
         j['e4None'] = not out  # 이 대상에 연결된 AS-IS 메시지 문장 없음 → E4 해당없음
     if c == 'M4' and d['et'] in ('COL', 'PCOL', 'ROW', 'BTN'):
-        acts = rdcsv(os.path.join(DOC, 'asisfacts', 'screens', asis_id(), 'actions.csv'))
+        acts = rdcsv(os.path.join(fdir(), 'actions.csv'))
         # 팝업을 여는 핸들러(CellDoubleClick 등)와 그 핸들러가 호출하는 메서드(SetRoute)에서 팝업 뒤 SetValue 되는 컬럼 = 선택값 반영 대상
         j['m4'] = m4_popups(acts, E.main_cls)[:3]   # 2026-11-14 T307: 트리거 = 팝업 문장 guard 의 컬럼
     if d['et'] == 'SCREEN' and c == 'H4':
@@ -2466,7 +2586,7 @@ def engine_condition(d, rmap):
             j['siteSamples'] = {t: sorted(v)[:400] for t, v in by.items() if t in ('PLANT', 'SALES', 'CORP')}
     if c == 'G6' and d['et'] == 'COND':
         ctl = d['name']
-        kind = next((x.get('type', '') for x in rdcsv(os.path.join(DOC, 'asisfacts', 'screens', asis_id(), 'controls.csv')) if x.get('name') == ctl), '')
+        kind = next((x.get('type', '') for x in rdcsv(os.path.join(fdir(), 'controls.csv')) if x.get('name') == ctl), '')
         j['ctlType'] = kind.split('.')[-1]
         j['allFlag'] = any(re.search(r'setListBox\([^)]*' + re.escape(ctl) + r'\s*,\s*true', x) for x in (j.get('raws') or []))
     if c == 'H8' and d['et'] == 'COL':
@@ -2480,7 +2600,7 @@ def engine_condition(d, rmap):
         for e in j.get('e4', []):
             if e.get('vars'): continue
             meth = e.get('meth', '')
-            for f in rdcsv(os.path.join(DOC, 'asisfacts', 'screens', asis_id(), 'files.csv')):
+            for f in rdcsv(os.path.join(fdir(), 'files.csv')):
                 rel = f.get('file', '')
                 if not rel.endswith('.cs') or rel.endswith('.Designer.cs'): continue
                 if rel not in src_cache:
@@ -2501,7 +2621,7 @@ def engine_condition(d, rmap):
         j['asisCols'] = sorted(col for col, ge in E.geff.items() if (not ms or ge.get('sheet', '') == ms) and col not in E.popup_cols)  # AS-IS 유효 그리드 컬럼(메인 시트) — TO-BE 그리드 바인딩과 집합 비교
         j['asisVisible'] = {col: {k: v for k, v in ge.items() if re.fullmatch(r'[0-9A-Z_]{2,6}', k or '')} for col, ge in E.geff.items()}
     if d['et'] == 'SP' and c == 'A6':
-        srs = [r for r in rdcsv(os.path.join(DOC, 'asisfacts', 'screens', asis_id(), 'sort_rules.csv')) if r['kind'] == 'SQL' and tail(r['sp']) == tail(d['name']) and (r.get('depth') or '0') == '0']
+        srs = [r for r in rdcsv(os.path.join(fdir(), 'sort_rules.csv')) if r['kind'] == 'SQL' and tail(r['sp']) == tail(d['name']) and (r.get('depth') or '0') == '0']
         j['sort'] = [{'guard': r['guard'][:200], 'keys': [k.strip() for k in r['keys'].split(',') if k.strip()]} for r in srs if r['keys']][:4]
         j['sortNone'] = bool(srs) and not any(r['keys'] for r in srs)
         pm, via = resolve_call_proc(d['name'])  # F4 와 같은 배선 해석(API_ID·축약명 포함)
@@ -2513,19 +2633,19 @@ def engine_condition(d, rmap):
         if via: j['callProcVia'] = via
         j['callProc'] = [{'menu': r['menu_id'], 'sheet': r['sheet'], 'btn': r['btn']} for r in sorted(pm, key=lambda r: (r['menu_id'] or '').upper() != MENU.upper())][:4]  # 2026-11-18: 공통 PROC 는 여러 화면 배선 — 이 화면 배선을 앞에 두고 자른다(SCP0096 달력 SP 허위 FAIL)
     if c == 'A10':
-        acts = rdcsv(os.path.join(DOC, 'asisfacts', 'screens', asis_id(), 'actions.csv'))
+        acts = rdcsv(os.path.join(fdir(), 'actions.csv'))
         # 2026-11-09 T173(SSP0025 13번 허위 FAIL): 팝업 파일(SSP0025_ItembyDivisionPopup.cs Form_Load:182 FindData)의 로드 조회를 화면 진입 자동 조회로 잡았다
         #   — actions.csv 는 variant 칸이 없어 is_main 행 판정이 항상 참 → 화면 본체 파일 집합(main_files)으로 거른다
-        _mf = main_files(os.path.join(DOC, 'asisfacts', 'screens', asis_id()))
+        _mf = main_files(fdir())
         auto = [x for x in acts if (not _mf or x.get('file', '') in _mf) and re.match(r'^(Form_Load|InitControls|DefineProperty|OnLoad|Init\w*)$', x['method']) and x['kind'] in ('CALL_LOCAL', 'CALL_EXT') and re.match(r'^(FindButton|FindData\w*|Search\w*|Retrieve\w*)$', x['target'])]
         j['auto'] = [f"{x['method']}:{x['line']} {x['raw'][:60]} [{x['guard'][:60]}]" for x in auto]
     elif c in ('G6',):
         j['raws'] = [x[:160] for x in raws if d['name'] in x][:8]
     elif c in ('C1', 'C4'):
-        acts = rdcsv(os.path.join(DOC, 'asisfacts', 'screens', asis_id(), 'actions.csv'))
+        acts = rdcsv(os.path.join(fdir(), 'actions.csv'))
         hs = {x['value'].replace('+=', '').strip() for x in acts if x['kind'] == 'EVENT_WIRE' and re.sub(r'^this\.', '', x['target']).startswith(d['name'] + '.')}
         # Designer 연결은 events.csv 에 'this.컨트롤' 로 있다 — 이걸 안 보면 핸들러·하위 조건이 전부 비어 C1 이 재요청 여부만 판정했다(2026-11-02 DMF0005 EG084)
-        hs |= {e['handler'] for e in rdcsv(os.path.join(DOC, 'asisfacts', 'screens', asis_id(), 'events.csv')) if re.sub(r'^this\.', '', e.get('target') or '') == d['name'] and e.get('handler') and is_cur(e)}
+        hs |= {e['handler'] for e in rdcsv(os.path.join(fdir(), 'events.csv')) if re.sub(r'^this\.', '', e.get('target') or '') == d['name'] and e.get('handler') and is_cur(e)}
         body = [x for x in acts if x['method'] in hs]
         calls = {x['target'] for x in body if x['kind'] == 'CALL_LOCAL'}
         body += [x for x in acts if x['method'] in calls]
@@ -2540,11 +2660,11 @@ def engine_condition(d, rmap):
         # 초기화 뒤 같은 핸들러 체인이 즉시 재조회(FindData·SearchButton·Search*·Retrieve*)하면 기대는 '초기화 후 즉시 재조회' — TO-BE 자동 재조회가 정상(2026-10-30 SCP0100 CboBucketType: SetGridClear(); … FindData())
         j['requery'] = [f"{x['method']}:{x['line']} {x['target']}" for x in body if x['kind'] in ('CALL_LOCAL', 'CALL_BASE') and re.match(r'^(FindData|SearchButton|Search\w*|Retrieve\w*|Inquiry\w*|GetData\w*|LoadData\w*)$', x['target'] or '')]
     elif c == 'D6':
-        acts = rdcsv(os.path.join(DOC, 'asisfacts', 'screens', asis_id(), 'actions.csv'))
+        acts = rdcsv(os.path.join(fdir(), 'actions.csv'))
         ins = [x for x in acts if x['method'] == 'InsertButton' and re.search(r'\.Insert\(|AddRows?\(|AddNew', x['raw'])]
         j['insert'] = [f"{x['line']} {x['raw'][:80]}" for x in ins]
     elif c == 'K4':
-        acts = rdcsv(os.path.join(DOC, 'asisfacts', 'screens', asis_id(), 'actions.csv'))
+        acts = rdcsv(os.path.join(fdir(), 'actions.csv'))
         main = collections.Counter(x['class'] for x in acts).most_common(1)[0][0] if acts else ''
         ms = {x['method'] for x in acts if x['class'] == main}
         excl = [r for r in rmap.values() if r.get('src') == 'FE 대조표' and re.match(r'^(제외|해당 ?없음)', r.get('status', ''))]

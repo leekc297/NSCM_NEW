@@ -1,0 +1,26 @@
+{
+  "id": "20261205204912_SELF",
+  "at": "2026-12-05T20:49:12+09:00",
+  "ms": 1796471352502,
+  "source": "self",
+  "status": "pending",
+  "sig": "pn 보강 실행 오류 종료 판정 처리를 결정 목록에 기록",
+  "title": "P11 보강 실행, 오류 종료 판정 처리를 결정 목록에 기록",
+  "evidence": "BATCH B20261202_110738xxxxxxxxxxg1 8줄 사람 결정을 권장안으로 진행함. 실행 룰 11 은 Doc/verify/_TWO_SCREENS_DECISIONS.md 기록을 요구하나 이 안 targets 밖",
+  "targets": [
+    "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+  ],
+  "before_after": "P11 GATE 판정 절 없음 → 항목(보강 실행 12건, 오류 종료 17건 판정), 선택(보강 실행 통과, 결함 6종 후속 개선안), 근거(완료 조건 문구, 게이트 1~6), 되돌리기(p11/GATE_PASS 삭제, 6건 반영 뒤 flow_test.py, na_tools.py 재실행) 추가",
+  "verify": "grep -c 'P11 GATE' Doc/verify/_TWO_SCREENS_DECISIONS.md: 반영 전 미측정 → 기대 1 이상",
+  "rollback": "추가한 절 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205203453_SELF",
+  "kind": "fix"
+}

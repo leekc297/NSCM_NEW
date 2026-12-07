@@ -1,0 +1,50 @@
+{
+  "id": "20261205142606_INC",
+  "at": "2026-12-05T14:26:06+09:00",
+  "ms": 1796448366142,
+  "source": "incident",
+  "status": "pending",
+  "sig": "결과 줄을 정상으로 받은 뒤 vmo 가 끊은 claude 실행 afterresultkill 을 rn 비정상 종료로 올리지 않음",
+  "title": "결과 줄을 정상으로 받은 뒤 VMO 가 끊은 Claude 실행(afterResultKill)을 R7 비정상 종료로 올리지 않음",
+  "evidence": "events.jsonl 26158행(exit 1, hasResult true, afterResultKill true, resultError false) · orch-agent.js:364 결과 뒤 taskkill, :382 이 경우 ok 판정 · orch-watch.js:346~355 afterResultKill 미확인 · 같은 분류 사건 keep_alive 5건(20261204_111002, 150234, 171934, 220324, 20261205_130520) · afterResultKill true 기록 7건",
+  "targets": [
+    "tools/VibeManager/orch-watch.js",
+    "tools/VibeManager/test/t_orch_watch.js"
+  ],
+  "before_after": "변경 전: claude.end exit 1 이면 afterResultKill true 여도 R7 '응답 중 종료' 사건 생성 → VMO 에이전트 호출과 재실행 권장. 변경 후: hasResult true, resultError false, afterResultKill true 이면 R7 을 올리지 않고 넘어감. 결과 줄이 없거나 is_error 인 경우는 종전대로 R7",
+  "verify": "확인 명령 = node tools/VibeManager/test/t_orch_watch.js 에 26158행 값을 넣은 표본 추가(exit 1, hasResult true, afterResultKill true, resultError false → R7 0건 · 같은 값에 afterResultKill false → R7 1건) 그리고 node tools/VibeManager/test/run_all.js tools/VibeManager. 지금 값 = 반영 전 미측정. 기대값 = 첫 표본 R7 0건, 둘째 표본 R7 1건, run_all FAIL 0",
+  "rollback": "orch-watch.js, t_orch_watch.js 를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 규칙(R7)의 같은 원인 오판이 2건 이상(이 사건 1건 직접 확인, keep_alive 같은 분류 5건, afterResultKill true 기록 7건). 공통 원인 = 감시기가 orch-agent 의 결과 뒤 종료 표시를 읽지 않음",
+  "incident": "20261205_130520_R7_ALL",
+  "screen": "",
+  "history": [],
+  "recurSig": {
+    "rules": [
+      "R7"
+    ],
+    "funcs": [
+      {
+        "file": "orch-watch.js",
+        "fn": "onEvent"
+      }
+    ],
+    "events": [
+      {
+        "type": "claude.end",
+        "noRunId": false,
+        "running": false
+      }
+    ]
+  },
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-05 14:30:34",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801632634786,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

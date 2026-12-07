@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-04T14:41:40+09:00",
+  "end": "2026-12-04T14:44:27+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "추가 조치 진행해 주세요. 1) BATCH JOB 선택 목록 맨 위에 사내 DB의 중지된(DISABLED) JOB이 이름순으로 먼저 보입니다. 최근 실행 기록이 있는 것을 먼저 보이게 할지 정해 주시면 고치겠습니다. 2) VS Code 창 안에서는 직접 확인하지 못했습니다(미확인). Edge 시험은 같은 화면 코드를 가짜 확장 연결로 돌린 결과입니다.",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-04T14-41-40_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

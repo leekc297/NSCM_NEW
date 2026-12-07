@@ -62,10 +62,26 @@ def read_ledger(mid):
         return list(csv.DictReader(fh)), p
 
 
+# 개선안 20261205161953_SELF: 프로젝트 종류 대상 아님 행(judge.py new_project_na, 도구 ASIS_NA 문구, 근거 플랜 3.8.2) = 미검증 분자, 분모에서 빼고 따로 셈. NSCM(전환) = 해당 행 0
+PROJECT_NA_REF = '대상 아님(프로젝트 종류)'
+PROJECT_NA_TAG = '[대상 아님 · 신규 프로젝트]'
+
+
+def project_na(r):
+    """원장 행이 프로젝트 종류 대상 아님(신규 프로젝트, 플랜 3.8.2)인지. 결과가 ERROR 로 남아도 같은 근거면 대상 아님"""
+    ev = r.get('evidence') or ''
+    return (r.get('tobe_ref') or '') == PROJECT_NA_REF or PROJECT_NA_TAG in ev or ('대상 아님' in ev and '플랜 3.8.2' in ev)
+
+
+def project_na_count(rows):
+    """원장 중 프로젝트 종류 대상 아님 행 수(결과 무관)"""
+    return sum(1 for r in rows or [] if project_na(r))
+
+
 def triage(rows, classes):
     out = []
     for r in rows:
-        if (r.get('result') or '') != 'ERROR':
+        if (r.get('result') or '') != 'ERROR' or project_na(r):
             continue
         ev = r.get('evidence') or ''
         cls, actor, remedy = classify(ev, classes)
@@ -501,6 +517,8 @@ def worklist_sync(mid, tri, rows, run_mode):
                 pass   # AI 후보 행은 row_run 이 재측정했을 때만 닫음(worklist_update)
             elif r is not None and (r.get('result') or '') not in ('ERROR', ''):
                 w['state'] = 'closed'; w['closed_by'] = w.get('closed_by') or '원장 판정'; w['result'] = r.get('result') or ''
+            elif r is not None and project_na(r):   # 개선안 20261205161953_SELF: 프로젝트 종류 대상 아님 = 미검증 아님
+                w['state'] = 'closed'; w['closed_by'] = PROJECT_NA_REF; w['result'] = r.get('result') or ''
             elif t is not None and t.get('actor') == '결정' and w['kind'] != '결정':
                 w['state'] = 'decided'; w['closed_by'] = '결정 적용'; w['note'] = (t.get('remedy') or '')[:300]
         out.append(w)
@@ -701,7 +719,10 @@ def main():
     if prc:
         print(f'[INFO] {prc["note"]} · 원장 {prc["ledger_at"]}', flush=True)
     tri0 = triage(rows, classes); before = counts(tri0)
+    pna_n = project_na_count(rows)   # 개선안 20261205161953_SELF: 미검증에서 뺀 프로젝트 종류 대상 아님 행(따로 셈, NSCM = 0 이면 표시 없음)
     print('[세부 1/3] 분류: ' + ('보완 전 원장이라 건수 표시 생략(행 목록 unverified_triage.csv)' if prc else f'미검증 {before["total"]}행 · 담당 ' + ' · '.join(f'{k} {v}' for k, v in sorted(before['by_actor'].items(), key=lambda x: -x[1]))), flush=True)
+    if pna_n and not prc:
+        print(f'[INFO] {PROJECT_NA_REF} {pna_n}행 · 미검증 분자, 분모에서 뺌(근거 신규 프로젝트, 플랜 3.8.2)', flush=True)
     rr = None
     if not a.no_rerun and before['total']:
         print('[세부 2/3] 자동 재측정', flush=True)
@@ -781,6 +802,8 @@ def main():
         except Exception as _e:
             print(f'[WARN] 권장안 적용 생략: {type(_e).__name__}: {str(_e)[:160]}', flush=True)
     after = counts(tri); after['recommended'] = rec_c.get('applied', 0)
+    if pna_n:
+        before['project_na'] = after['project_na'] = pna_n
     try:
         wl = worklist_sync(mid, tri, read_ledger(mid)[0], rm)
     except Exception as _e:

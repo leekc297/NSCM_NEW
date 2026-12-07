@@ -1,0 +1,31 @@
+{
+  "id": "20261205014838_SELF",
+  "at": "2026-12-05T01:48:38+09:00",
+  "ms": 1796402918651,
+  "source": "self",
+  "status": "pending",
+  "sig": "묶음 끝 게이트 실패 원인 안 가리기 t_packs.js t_wizard_model.js t_project_create.js",
+  "title": "묶음 끝 게이트 실패 원인 안 가리기(t_packs.js, t_wizard_model.js, t_project_create.js)",
+  "evidence": ".vibe/orch/proposals/20261204230921_SELF.json gate.newBad 3건. 같은 실패가 00:05, 00:24, 00:44, 01:02, 01:22, 01:41 6번 나와 factpack.js 가 매번 되돌려짐. 시험 폴더에서 factpack.js 를 부르는 곳 0건",
+  "targets": [
+    "tools/VibeManager/test/t_packs.js",
+    "tools/VibeManager/test/t_wizard_model.js",
+    "tools/VibeManager/test/t_project_create.js"
+  ],
+  "before_after": "게이트가 어느 안 때문인지 가리지 않고 묶음 전체를 되돌림 → 실패 시험이 읽는 팩 파일 기준으로 원인 안을 지정해 그 안만 되돌림",
+  "verify": "node tools/VibeManager/test/run_all.js tools/VibeManager : 반영 전 미측정(전체 시험 실행 금지 지시)",
+  "rollback": "변경 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230921_SELF",
+  "kind": "detector",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

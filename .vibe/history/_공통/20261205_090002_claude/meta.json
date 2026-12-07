@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-05T09:00:02+09:00",
+  "end": "2026-12-05T09:00:54+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "남은 항목 진행해 주세요. 1) 저장소와 설치 폴더 반영: 묶음 종료 대기 중입니다. 08:48:35 기준 순서표 30건 가운데 17건이 대기였습니다. 2) 반영된 뒤 실제 알림이 뜨려면 VS Code 창을 다시 로드해야 합니다. 3) 반영 결과는 위 결과 파일로 확인하거나, 저에게 확인해 달라고 하시면 됩니다.",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-05T09-00-02_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

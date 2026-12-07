@@ -8,6 +8,7 @@
 //     renderText(tpl, values, opts)      → 자리표시 {{이름}} 을 값으로 바꾼 글자
 //     escapeText(raw)                    → 원문 '{{' 를 '{{lb}}' 로 바꾼 글자
 //     detectFormat(buf)                  → { bom, eol, final_newline, encoding }
+//     loadSpecIndex(src, opts)           → 요구 원장 판 색인(spec_draft_index.csv) 행 배열. opts.kind greenfield 면 merge 가 opts.spec 으로 행을 바꿈
 //   오류(MergeError, code 칸)로 멈추는 조건 = 8절 + 값 빠짐, 모르는 자리표시, 줄바꿈 섞임, 행 수와 틀 자리 수 차이
 //   자체 시험: node vibe-merge.js --selftest
 'use strict';
@@ -176,9 +177,119 @@ function frameParts(frame, n) {
   return fail('FRAME', '틀은 parts 배열 또는 head, sep, tail 3칸');
 }
 
+// ---- 요구 원장 판(개선안 20261205161958_SELF, 2026-12-05) ----
+//   신규 프로젝트(kind greenfield, generative. 플랜 3.8)면 AS-IS 의존 행을 요구 원장 판 문장으로 바꿔 합침
+//   전환(conversion, 값 없음)은 spec 을 읽지 않음 → NSCM 합친 결과 바이트 같음(게이트 6)
+//   opts.kind     = 프로젝트 종류(없으면 manifest.kind)
+//   opts.spec     = [{ file, key, text?, drop?, status, specPath? }] 또는 loadSpecIndex() 결과
+//                   key '*' = 파일 전체(whole, text). text 없음 + drop 없음 = 판 문장 미작성(원문 유지, 보고 TEXT_PENDING)
+//                   status '확정' 이 아니면 초안. '대상 아님' 이 들어 있고 text 가 없으면 그 행을 뺌
+//   opts.specAutoConfirm = true 면 초안을 확정으로 봄(시험용)
+//   opts.specReport = 배열이면 바꾼 행마다 { file, key, action, status, draft } 를 넣음
+const SPEC_KINDS = ['greenfield', 'generative'];
+function isSpecKind(kind) { return SPEC_KINDS.includes(kind); }
+
+// CSV 1줄 이상 글자 → 행 배열(따옴표 안 쉼표, 줄바꿈, "" 처리)
+function parseCsv(text) {
+  const s = String(text).replace(/^﻿/, '');
+  const rows = [];
+  let row = [], cell = '', q = false;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (q) {
+      if (c === '"') { if (s[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c;
+    } else if (c === '"') q = true;
+    else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && s[i + 1] === '\n') i++;
+      row.push(cell); rows.push(row); row = []; cell = '';
+    } else cell += c;
+  }
+  if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+  return rows.filter(r => r.length > 1 || r[0] !== '');
+}
+
+// spec_draft_index.csv(열 항목, 파일, 분류, 판 파일, 상태) → spec 배열. 판 문장(text)은 색인에 없음
+function loadSpecIndex(src, opts) {
+  const read = reader(opts);
+  const text = Buffer.isBuffer(src) ? src.toString('utf8') : /\r|\n|,/.test(String(src)) ? String(src) : read(String(src)).toString('utf8');
+  const rows = parseCsv(text);
+  if (!rows.length) fail('SPEC', '요구 원장 판 색인이 비어 있음');
+  const head = rows[0];
+  const col = n => { const i = head.indexOf(n); if (i < 0) fail('SPEC', `요구 원장 판 색인에 '${n}' 열 없음`); return i; };
+  const ci = { key: col('항목'), file: col('파일'), layer: col('분류'), specPath: col('판 파일'), status: col('상태') };
+  return rows.slice(1).map(r => ({ key: r[ci.key], file: r[ci.file], layer: r[ci.layer], specPath: r[ci.specPath], status: r[ci.status] }));
+}
+
+function specFor(e, o) {
+  const kind = o.kind;
+  if (!isSpecKind(kind) || !Array.isArray(o.spec)) return null;
+  const list = o.spec.filter(s => s && s.file === e.file);
+  return list.length ? list : null;
+}
+function specStatus(s, o) {
+  const st = typeof s.status === 'string' && s.status ? s.status : '초안';
+  const confirmed = st === '확정' || !!o.specAutoConfirm;
+  return { status: confirmed ? '확정' : st, draft: !confirmed };
+}
+function specNote(o, e, s, action) {
+  if (!Array.isArray(o.specReport)) return;
+  const st = specStatus(s, o);
+  o.specReport.push({ file: e.file, key: s.key, action, status: st.status, draft: st.draft });
+}
+function specDrop(s) { return s.drop === true || (typeof s.text !== 'string' && typeof s.status === 'string' && s.status.includes('대상 아님')); }
+
+// whole, text 파일 전체 판: key '*' 또는 그 파일 항목 1개
+function wholeSpec(e, o) {
+  const list = specFor(e, o);
+  if (!list) return null;
+  const s = list.find(x => x.key === '*') || (list.length === 1 ? list[0] : null);
+  if (!s) return null;
+  if (typeof s.text !== 'string') { specNote(o, e, s, 'TEXT_PENDING'); return null; }
+  specNote(o, e, s, 'SWAP');
+  return s;
+}
+
+// rows 행 판 적용: 바꿀 행은 text 교체, 뺄 행은 drop 표시
+function applyRowSpec(e, o, rows) {
+  const list = specFor(e, o);
+  if (!list) return rows;
+  const byKey = new Map();
+  for (const s of list) {
+    if (s.key === '*') continue;
+    if (byKey.has(s.key)) fail('SPEC', `요구 원장 판에 같은 행 키 '${s.key}' 2개 (${e.file})`);
+    byKey.set(s.key, s);
+  }
+  const keys = new Set(rows.map(r => r.key));
+  for (const k of byKey.keys()) if (!keys.has(k)) specNote(o, e, byKey.get(k), 'NO_ROW');
+  return rows.map(r => {
+    const s = byKey.get(r.key);
+    if (!s) return r;
+    if (typeof s.text === 'string') { specNote(o, e, s, 'SWAP'); return { ...r, text: s.text, spec: true }; }
+    if (specDrop(s)) { specNote(o, e, s, 'DROP'); return { ...r, drop: true }; }
+    specNote(o, e, s, 'TEXT_PENDING');
+    return r;
+  });
+}
+
+// 뺀 행이 있을 때 틀 조각 이어 붙이기: 뺀 행과 그 뒤 구분자(마지막 행이면 앞 구분자)를 같이 뺌
+function joinRows(parts, texts, dropped) {
+  const tok = [{ t: parts[0] }];
+  texts.forEach((t, i) => { tok.push({ t, row: true, drop: dropped[i] }); tok.push({ t: parts[i + 1] }); });
+  for (let i = tok.length - 2; i >= 1; i--) {
+    if (!tok[i].row || !tok[i].drop) continue;
+    const later = tok.slice(i + 1).some(x => x.row);
+    if (later) tok.splice(i, 2);
+    else if (tok.slice(0, i).some(x => x.row)) tok.splice(i - 1, 2);
+    else tok.splice(i, 1);
+  }
+  return tok.map(x => x.t).join('');
+}
+
 // 한 파일 합치기 → Buffer
 function merge(manifest, values, opts) {
-  const o = opts || {};
+  const o0 = opts || {};
+  const o = o0.kind || !manifest || typeof manifest.kind !== 'string' ? o0 : { ...o0, kind: manifest.kind };
   const e = pickEntry(manifest, o);
   const read = reader(o);
   const where = e.file || '(file 없음)';
@@ -186,6 +297,8 @@ function merge(manifest, values, opts) {
 
   if (e.mode === 'whole') {
     if (e.layer && !LAYERS.includes(e.layer)) fail('LAYER', `모르는 계층 '${e.layer}' (${where})`);
+    const ws = wholeSpec(e, o);
+    if (ws) return Buffer.from(ws.text, 'utf8');
     if (Buffer.isBuffer(e.content)) return Buffer.from(e.content);
     if (typeof e.content === 'string') return Buffer.from(e.content, 'utf8');
     if (typeof e.path === 'string') return Buffer.from(read(e.path));
@@ -200,21 +313,27 @@ function merge(manifest, values, opts) {
 
   if (e.mode === 'text') {
     if (e.layer && !LAYERS.includes(e.layer)) fail('LAYER', `모르는 계층 '${e.layer}' (${where})`);
-    const tpl = typeof e.content === 'string' ? e.content
+    const ts = wholeSpec(e, o);
+    const tpl = ts ? ts.text
+      : typeof e.content === 'string' ? e.content
       : Buffer.isBuffer(e.content) ? stripBomText(e.content)
       : typeof e.path === 'string' ? stripBomText(read(e.path))
       : fail('MANIFEST', `text 항목에 content 또는 path 없음 (${where})`);
     text = renderText(tpl, values, { names, where });
   } else {
-    const rows = collectRows(e, read);
+    const rows = applyRowSpec(e, o, collectRows(e, read));
     const frame = readJsonSrc(e.frame, read, '틀');
     const parts = frameParts(frame, rows.length);
-    let s = parts[0];
-    rows.forEach((r, i) => {
-      const t = r.layer === 'BASE-TPL' ? renderText(r.text, values, { names, where: `${where} 행 ${r.key}` }) : r.text;
-      s += t + parts[i + 1];
-    });
-    text = s;
+    const texts = rows.map(r => (r.layer === 'BASE-TPL' && !r.drop ? renderText(r.text, values, { names, where: `${where} 행 ${r.key}` }) : r.text));
+    if (rows.some(r => r.drop) && Array.isArray(frame.parts)) {
+      text = joinRows(parts, texts, rows.map(r => !!r.drop));
+    } else {
+      const keep = texts.filter((_, j) => !rows[j].drop);
+      const kp = keep.length === texts.length ? parts : frameParts(frame, keep.length);
+      let s = kp[0];
+      keep.forEach((t, i) => { s += t + kp[i + 1]; });
+      text = s;
+    }
   }
 
   checkEol(text, e.eol, where);
@@ -226,13 +345,19 @@ function merge(manifest, values, opts) {
 // manifest.files 전체 합치기. sha256 칸이 있으면 같은지 match 로 냄(다르면 오류로 멈추지 않고 match false)
 function mergeAll(manifest, values, opts) {
   if (!manifest || !Array.isArray(manifest.files)) fail('MANIFEST', 'manifest.files 배열 없음');
+  const o = opts || {};
+  const kind = o.kind || (typeof manifest.kind === 'string' ? manifest.kind : undefined);
   const seen = new Set();
   return manifest.files.map(e => {
     if (seen.has(e.file)) fail('MANIFEST', `같은 file 두 항목: ${e.file}`);
     seen.add(e.file);
-    const bytes = merge(e, values, opts);
+    const rep = [];
+    const bytes = merge(e, values, { ...o, kind, specReport: rep });
+    if (Array.isArray(o.specReport)) o.specReport.push(...rep);
     const h = sha256(bytes);
-    return { file: e.file, bytes, sha256: h, bytesLen: bytes.length, match: e.sha256 ? e.sha256 === h : null };
+    const out = { file: e.file, bytes, sha256: h, bytesLen: bytes.length, match: e.sha256 ? e.sha256 === h : null };
+    if (rep.length) { out.spec = rep; out.specDraft = rep.filter(r => r.draft && r.action !== 'NO_ROW').length; }
+    return out;
   });
 }
 
@@ -296,7 +421,7 @@ function splitRows(original, ranges, opts) {
   };
 }
 
-module.exports = { merge, mergeAll, splitRows, splitWhole, renderText, escapeText, detectFormat, sha256, MergeError, LAYERS, MODES, RESERVED };
+module.exports = { merge, mergeAll, splitRows, splitWhole, renderText, escapeText, detectFormat, sha256, MergeError, LAYERS, MODES, RESERVED, loadSpecIndex, parseCsv, isSpecKind, SPEC_KINDS };
 
 // ---- 자체 시험(합성 표본). 시험 파일 test/t_vibe_merge.js 는 개선안 20261202204454_SELF 몫 ----
 function selftest() {

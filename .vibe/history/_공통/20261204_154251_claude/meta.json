@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-04T15:42:51+09:00",
+  "end": "2026-12-04T15:46:01+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "BATCH JOB 속도를 개선합니다.\n대상: PR_SCP_RPT_GLOBAL_PSI_MD_MM, PR_SCP_RPT_GLOBAL_PSI_MD_WW, PR_SCP_RPT_GLOBAL_PSI_STD_DIO, PR_SCP_MST_CAPA_PROD_PLAN_APPLY, PR_SCP_MST_CAPA_PROD_PLAN_APPLY_ELTR, PR_SCP_ANL_CELL_TRAY_SIMULATION, PR_SCP_ANL_PRODUCTION_PLAN_CUTOFF, PR_SCP_ANL_SHIPMENT_PLAN_FG_CUTOFF, PR_SCP_ANL_SHIPMENT_PLAN_SEMI_CUTOFF, PR_SCP_ANL_PSI_PRODUCTION, PR_SCP_ANL_PROBLEM_REPORT_DEMAND, PR_SCP_ANL_PSI_GLOBAL, PR_SCP_ANL_PSI_GLOBAL_SMALL, PR_SCP_ANL_PSI_GLOBAL_ESS, PR_SCP_ANL_PSI_ELECTRODE, PR_SCP_ANL_CAPA_BALANCE_40, PR_SCP_ANL_SUPPLY_PSI_BY_MODEL_82, PR_SCP_XLS_BOH, PR_SCP_XLS_BOH_SMALL_CELL, PR_SCP_XLS_PSI_GLOBAL, PR_SCP_XLS_PSI_GLOBAL_ESS, PR_SCP_XLS_PSI_GLOBAL_SMALL, PR_SCP_XLS_PSI_GLOBAL_SMALL_PACK, PR_SCP_ANL_PSI_PRODUCTION_AMEND, PR_SCP_ANL_TACT_TIME, PR_SCP_ANL_WORKING_TIME, PR_SCP_ANL_UI_EE_SEARCH_DATA_CREATE, PR_SCP_XLS_PSI_GLOBAL_ELECTRODE, PR_SCP_XLS_PSI_GLOBAL_ELECTRODE_S, PR_SCP_XLS_PSI_GLOBAL_ELECTRODE_BOM, PR_SCP_XLS_PSI_GLOBAL_S, PR_SCP_XLS_PSI_GLOBAL_ESS_S, PR_SCP_XLS_PSI_GLOBAL_SMALL_S, PR_SCP_XLS_PSI_GLOBAL_SMALL_PACK_S, PR_SCP_ANL_PLAN_N, PR_SCP_ANL_CAPA_BALANCE_8182, PR_SCP_NAL_CAPA_BALANCE_EE\n\n작업 매뉴얼 Doc/routine/BATCHJOB_속도개선_작업매뉴얼.md 를 먼저 읽고 그 순서로 진행해 주세요.\n0. 대상이 2개 이상이면 먼저 클라우드 점검 쿼리를 만들어 로그로 대상별 소요를 확인하고, 오래 걸리는 대상부터 순서를 정해 그 순서로 아래 1~4를 진행해 주세요. (아래 순서는 차후에 진행여부 판단할게요, 지금은 먼저 금주 기준으로 수행 시간 확인하는 점검 쿼리부터 제공해주세요)\n1. 로컬(사내 ZIOUI1)에서 대상 프로시저 원문과 실행 로그로 단계별 걸린 시간을 재고 속도개선 요소를 찾아 주세요.\n2. 클라우드 점검 쿼리를 만들어 주세요. 회신 결과로 로그에 쌓인 단계별, 세션별 걸린 시간을 보고 병목 구간과 해결 방안을 적어 주세요.\n3. 사내에 먼저 적용하고 시험해 주세요. 개선 전후 결과 행 일치와 걸린 시간을 비교해 주세요.\n4. 개선이 확인되면 클라우드 이관 패키지를 만들어 주세요.",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-04T15-42-51_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

@@ -16,6 +16,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 try:
     import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
 except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+try:  # 개선안 20261205161956_SELF: 문서 제목의 기능 원천. 전환 = 'AS-IS'(종전), 신규 프로젝트(AS-IS 단계 대상 아님) = '요구 원장'
+    from vibe_ctx import resolve as _vc_resolve, stage_applies as _vc_stage
+    SRC_WORD = 'AS-IS' if _vc_stage(_vc_resolve(), 2).get('applies', True) else '요구 원장'
+except Exception: SRC_WORD = 'AS-IS'
 try:
     sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 except Exception:
@@ -181,7 +185,7 @@ def main():
     at = time.strftime('%Y-%m-%d %H:%M:%S')
     proven = by.get(DONE['PASS'], 0)
     todo = {b[0]: b[3] for b in BUCKETS}
-    md = [f'# AS-IS 기능 구현 증명 — 남은 일 전수 목록 ({at})', '',
+    md = [f'# {SRC_WORD} 기능 구현 증명 — 남은 일 전수 목록 ({at})', '',
           '분모 = 대조표 추적(mapping_trace)의 검사 단위 전부. 아래 분류의 합 = 분모(하나도 빼지 않음). **증명됨이 분모와 같아질 때까지 완료가 아니다.**', '',
           f'- 대상 화면 {len(mids)}개 · 검사 단위 **{total}** · 증명됨 **{proven}** · 조치 필요(FAIL) {by.get(DONE["FAIL"], 0)} · 그 밖(아직 증명 안 됨·사람 판정) **{total - proven - by.get(DONE["FAIL"], 0)}**', '',
           f'- 조치 필요 읽는 법(2026-11-13): **요소 단위 {by.get(DONE["FAIL"], 0)}** 가 확인 대상 수. 그것을 묶은 집계 행 {by.get(FAIL_AGG, 0)} 은 같은 요소를 대조표 행·진입점 단위로 한 번 더 센 것이고, 대조표 미구현 표기 {by.get(FAIL_DOC, 0)} 는 문서에 적힌 상태다(화면을 재서 나온 값 아님). 요소 단위도 결함 수가 아니라 검사 단위 수 — 같은 원인 하나가 여러 요소에 걸릴 수 있다.', '',

@@ -1,0 +1,29 @@
+PASS 거름 통과: 클라우드에서 SQL ERROR 발생합 
+PASS 거름 통과: 결과 회신합니다 
+PASS 거름 통과: 결과 아래와 같이 보냅니다 
+PASS 거름 통과: 클라우드에서 20 실행 시 아래 오류 
+PASS 거름 통과: ORA-01031 권한 
+PASS 거름 제외: CHECKLIST 건수현황 보여주세요 
+PASS 거름 제외: Request Info 의 Board 
+PASS 거름 제외: 진행해주세요 
+PASS 종료 코드 3 = 요청 아님 
+PASS 종료 코드 0 = 회신 
+PASS 종료 코드 1 = 일부, 이어서 처리 지시 
+PASS 회신 결과 해석 = 원인, 근거 값, 조치 본문 + 링크 지시 
+PASS 그 밖의 종류 = 요약 5줄과 링크 문구 유지 
+PASS 결과 파일 없음 = 실패(AI 로 진행) 
+PASS 회신 = Console 답변 1건 + 소요 1건, AI 지시 붙음 ["assistant","meta"]
+PASS 화면 ID 전달 
+PASS 끝나면 실행 목록에서 빠짐, 요청 임시 파일 지움 
+PASS 요청 아님 = 글 없이 AI 로 
+PASS 결과 없음 = 알림 1건 뒤 AI 로 
+PASS 중지 단추 = AI 를 부르지 않음 
+PASS 실행 못함 = AI 로 
+PASS 끄기 orch.vqPrepare false 
+PASS 메뉴와 단계 VQ.sqlerror 
+PASS 메뉴와 단계 VQ.user 
+PASS 메뉴와 단계 VQ.reply 
+PASS 메뉴와 단계 VQ.find 
+PASS 프롬프트 경로 연결 
+PASS verify_query.py selftest 
+ALL PASS

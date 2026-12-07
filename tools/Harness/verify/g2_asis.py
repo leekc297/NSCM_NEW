@@ -9,6 +9,20 @@
 판정 재료만 낸다(판정은 _verify G2): asis_has = 조건 밖 값 중 AS-IS 결과에도 있는 값 · asis_lacks = AS-IS 결과에 없는 값.
 실행 대상 = 이름에 _GET_ 이 있는 AS-IS SP 만(a1_live.run_asis — 저장 SP 실행 금지).
 """
+# 신규 프로젝트 = AS-IS 실측 단계 대상 아님(개선안 20261205161954_SELF, 플랜 3.8.2). 맥락 해석기 stageApplies 단계 2 로 판정
+if __name__ == '__main__' and '--selftest' not in __import__('sys').argv:
+    import os as _o, sys as _s
+    try:
+        _s.path.append(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__)))); import vibe_ctx as _vc
+        _st = _vc.stage_applies({'project': _vc._lite_pick()['project']}, 2)
+    except Exception:  # 해석기를 못 읽으면 종전 동작(전환 프로젝트)
+        _st = {'applies': True, 'reason': ''}
+    if not _st['applies']:
+        try:
+            _s.stdout.reconfigure(encoding='utf-8', errors='replace')
+        except Exception:
+            pass
+        print('대상 아님(%s)' % _st['reason']); _s.exit(0)
 import json
 import os
 import re

@@ -1,0 +1,21 @@
+{
+ "schema": "vibe-result/1",
+ "ts": "2026-12-05T08:52:06.717Z",
+ "producer": "check.js",
+ "id": "SSP0020",
+ "final": false,
+ "page": "../../Users/LG/AppData/Local/Temp/vmo_162010/gen_after/SSP0020/features/shipping/src/pages/delegate",
+ "state": "completed",
+ "verdict": "pass",
+ "summary": {
+  "block": 0,
+  "warn": 29
+ },
+ "issues": [],
+ "evidence": [
+  {
+   "kind": "exec",
+   "ref": "check.js"
+  }
+ ]
+}

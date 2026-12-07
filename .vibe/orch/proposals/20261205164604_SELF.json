@@ -1,0 +1,30 @@
+{
+  "id": "20261205164604_SELF",
+  "at": "2026-12-05T16:46:04+09:00",
+  "ms": 1796456764629,
+  "source": "self",
+  "status": "pending",
+  "sig": "selftest_all.js 가 nscm 팩 이름이 null 인 축 spec 을 이름 불일치로 셈",
+  "title": "selftest_all.js 가 nscm 팩 이름이 null 인 축(spec)을 이름 불일치로 셈",
+  "evidence": "16:45:38 selftest_all 출력 doc-spec 행 errors ['축 spec 팩 이름 null 과 다름(doc-spec)'], ok false. 같은 출력 RESULT kind conversion, skippedAxes [spec]. NSCM 은 전환 프로젝트라 spec 축 팩이 없음",
+  "targets": [
+    "tools/packs/selftest_all.js",
+    "tools/packs/contract_v1.json"
+  ],
+  "before_after": "축 nscm 이 null 이거나 skippedAxes 에 든 축의 팩 = 이름 오류 → 이름 비교 건너뜀(또는 '현재 프로젝트 대상 아님' 표시)",
+  "verify": "node tools/packs/selftest_all.js 의 doc-spec 행 errors 수: 지금 1(16:45:38) → 기대 0, RESULT fail 7 → 6",
+  "rollback": "selftest_all.js 이전 판으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205161940_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

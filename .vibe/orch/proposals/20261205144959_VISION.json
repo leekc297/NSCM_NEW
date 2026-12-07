@@ -1,0 +1,26 @@
+{
+  "id": "20261205144959_VISION",
+  "at": "2026-12-05T14:49:59+09:00",
+  "ms": 1796449799499,
+  "source": "vision",
+  "status": "pending",
+  "sig": "ln|purpose|checklisttime|dup",
+  "title": "개념 재정립: CheckList 30분 목적의 속도 구현 완료 판정(같은 원인 대기 안)",
+  "evidence": "대기 안 20261204044431_VISION 의 대상(orch-worklist.js, ledger_diff.py, purpose_ledger.json)과 원인(대조 same false 를 처리하지 못해 D2~D4 가 open 으로 남음, Doc/verify/SCP0005/ledger_diff.json 2026-12-01 08:29 판정필요 9 → 42)이 같음. 새 안은 올리지 않음",
+  "targets": [],
+  "before_after": "",
+  "verify": "",
+  "rollback": "",
+  "impact": "core",
+  "level": "L4",
+  "levelWhy": "목적 원장 20261125000242_VISION, 20261126001222_VISION 반영 뒤에도 효력 뒤 실측 4건이 30분 초과(66.4~418.2분). D2~D4 반영(11-29) 뒤에도 66.4, 69.2, 292.1분",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "이미 대기 중인 안과 같아 따로 반영하지 않음",
+    "risk": "",
+    "undo": ""
+  },
+  "kind": "fix"
+}

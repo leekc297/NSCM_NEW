@@ -1,0 +1,105 @@
+{
+  "id": "20261204194600_SELF",
+  "at": "2026-12-04T19:46:00+09:00",
+  "ms": 1796381160740,
+  "source": "self",
+  "status": "applied",
+  "sig": "문장 규칙 검사 결과 폴더 안에 씀",
+  "title": "문장 규칙 검사(결과 폴더 안에 씀)",
+  "evidence": "요청 글 'tools/Docs/doc_style.py --out Doc/vm_multi_project/p6/_doc_style'",
+  "targets": [
+    "Doc/vm_multi_project/p6/_doc_style/ (신규)"
+  ],
+  "before_after": "없음 → REPORT.md, changed_outside.md, git_same.md, 결정 목록 P6 절 검사 결과. Doc/_doc_style 에 쓰지 않음",
+  "verify": "Doc/_doc_style 아래 P6 파일 0, p6/_doc_style 아래 결과 파일 존재, 위반 건수 기록",
+  "rollback": "폴더 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T22:27:21+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T22:27:30+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5837, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 22:27:10), 정의 정합 통과 · 백업 태그 20261204_self2227"
+    },
+    {
+      "at": "2026-12-04T22:27:35+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T22:30:19+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5837, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-04T22:30:19+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 22:27:44: p6/_doc_style 없음, Doc/_doc_style에 19:48 이후 생긴 P6 결과 0건 → 반영 뒤 22:28:31: p6/_doc_style에 파일 3개, Doc/_doc_style에 19:48 이후 생긴 P6 결과 0건(같은 2건만 있음). 실행 명령 python -u tools/Docs/doc_style.py p6/REPORT.md p6/changed_outside.md p6/git_same.md p6/_doc_style/_TWO_SCREENS_DECISIONS_P6_L480-490.md  · 변경 3개 파일 · 대상 목록 밖 변경 3개: tools/VibeManager/WORKLOG.md, Doc/vm_multi_project/p6/_doc_style/RESULT.md, Doc/vm_multi_project/p6/_doc_style/_TWO_SCREENS_DECISIONS_P6_L480-490.md",
+      "log": ".vibe\\logs\\2026-12-04T22-27-36_claude_orch.log",
+      "sec": 71,
+      "costUsd": 0.7175324,
+      "files": [
+        "tools/VibeManager/WORKLOG.md",
+        "Doc/vm_multi_project/p6/_doc_style/RESULT.md",
+        "Doc/vm_multi_project/p6/_doc_style/_TWO_SCREENS_DECISIONS_P6_L480-490.md"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796390838480,
+  "autoFp": "952f21996d",
+  "applyStartMs": 1796390855117,
+  "aiEndMs": 1796390927775,
+  "verifyJudge": {
+    "at": "2026-12-04T22:28:51+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5837, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261204_self2227",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796391019321,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "find Doc/_doc_style -newermt '2026-12-04 19:48' -type f 결과 2건(extension.js.style.csv, workbench.js.style.csv)이고 P6 결과는 0건. 이름이 같은 REPORT.md/changed_outside.md/git_same.md .style.csv 3개는 수정 시각 03:38:08, 03:38:08, 12:09:26으로 P6 이전 결과이며 검사 뒤에도 바뀌지 않음. p6/_doc_style 아래 RESULT.md, run.log, _TWO_SCREENS_DECISIONS_P6_L480-490.md 3개 존재. 위반 건수 REPORT 0/73, changed_outside 0/53, git_same 0/35, 결정 목록 P6 절 0/9, 합계 0/170을 RESULT.md에 기록"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p6/_doc_style/RESULT.md",
+      "Doc/vm_multi_project/p6/_doc_style/run.log",
+      "Doc/vm_multi_project/p6/_doc_style/_TWO_SCREENS_DECISIONS_P6_L480-490.md"
+    ],
+    "verify_result": "반영 전 22:27:44: p6/_doc_style 없음, Doc/_doc_style에 19:48 이후 생긴 P6 결과 0건 → 반영 뒤 22:28:31: p6/_doc_style에 파일 3개, Doc/_doc_style에 19:48 이후 생긴 P6 결과 0건(같은 2건만 있음). 실행 명령 python -u tools/Docs/doc_style.py p6/REPORT.md p6/changed_outside.md p6/git_same.md p6/_doc_style/_TWO_SCREENS_DECISIONS_P6_L480-490.md --out Doc/vm_multi_project/p6/_doc_style, 종료 코드 0. 출력 'REPORT.md | 문장 73 | 위반 0', 'changed_outside.md | 문장 53 | 위반 0', 'git_same.md | 문장 35 | 위반 0', '_TWO_SCREENS_DECISIONS_P6_L480-490.md | 문장 9 | 위반 0'",
+    "note": "위반이 0건이면 doc_style.py가 .style.csv를 만들지 않음(685행, 위반이 있을 때만 씀). 그래서 건수는 RESULT.md에, 검사기 출력은 run.log에 남김. 결정 목록 P6 절은 Doc/verify/_TWO_SCREENS_DECISIONS.md 480~490줄 사본으로 검사함(원본 줄 = 사본 줄 + 479). Doc/_doc_style과 VM .js 파일은 고치지 않음"
+  },
+  "snap": "prop_20261204194600_SELF"
+}

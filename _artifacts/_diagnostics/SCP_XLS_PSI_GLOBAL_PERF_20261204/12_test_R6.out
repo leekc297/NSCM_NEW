@@ -1,0 +1,34 @@
+=== 12_PATCH_DS2.sql 17:52:09 rc=0 오류줄 0 OK
+세션이 변경되었습니다.
+
+
+PL/SQL 처리가 정상적으로 완료되었습니다.
+
+[적용] PR_SCP_XLS_PSI_GLOBAL, VALID
+[적용] PR_SCP_XLS_PSI_GLOBAL_S, VALID
+
+PL/SQL 처리가 정상적으로 완료되었습니다.
+
+
+OBJECT_NAME															 STATUS     ERR_CNT   MARK_CNT
+-------------------------------------------------------------------------------------------------------------------------------- ------- ---------- ----------
+PR_SCP_XLS_PSI_GLOBAL														 VALID		  0	     1
+PR_SCP_XLS_PSI_GLOBAL_S 													 VALID		  0	     1
+=== 12_PATCH_DS2.sql 17:52:12 rc=0 오류줄 0 OK
+세션이 변경되었습니다.
+
+
+PL/SQL 처리가 정상적으로 완료되었습니다.
+
+[건너뜀] PR_SCP_XLS_PSI_GLOBAL 이미 적용됨
+[건너뜀] PR_SCP_XLS_PSI_GLOBAL_S 이미 적용됨
+
+PL/SQL 처리가 정상적으로 완료되었습니다.
+
+
+OBJECT_NAME															 STATUS     ERR_CNT   MARK_CNT
+-------------------------------------------------------------------------------------------------------------------------------- ------- ---------- ----------
+PR_SCP_XLS_PSI_GLOBAL														 VALID		  0	     1
+PR_SCP_XLS_PSI_GLOBAL_S 													 VALID		  0	     1
+  PR_SCP_XLS_PSI_GLOBAL ('VALID', '2026-12-04 17:52:09') 원문 = 다름
+== 전체 OK

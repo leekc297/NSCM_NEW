@@ -366,6 +366,28 @@ def pick_root(cfg=None, workspace_folders=None, env=None, cwd=None, home=None, p
     return hit
 
 
+# ── 신규 프로젝트 단계 분기(개선안 20261205161947_SELF, 플랜 3.8.2. vibe-ctx.js stagesOf, stageApplies 와 같은 키·값) ──
+NEW_KINDS = ('greenfield', 'generative')
+STAGE_COUNT = 10
+STAGE_NOT_NEW = {2: '신규 프로젝트, 플랜 3.8.2'}
+
+
+def stages_of(kind):
+    """단계 1~10 의 {'applies', 'reason'}. 키 = 문자열 '1'~'10'. 신규(greenfield, generative) 단계 2 = 대상 아님"""
+    o = {}
+    for n in range(1, STAGE_COUNT + 1):
+        why = STAGE_NOT_NEW.get(n, '') if kind in NEW_KINDS else ''
+        o[str(n)] = {'applies': not why, 'reason': why}
+    return o
+
+
+def stage_applies(ctx, stage):
+    """단계 적용 여부. ctx = resolve() 결과 또는 {'project': project.json 내용}. 모르는 단계 = 적용"""
+    pj = (ctx or {}).get('project') if isinstance((ctx or {}).get('project'), dict) else {}
+    st = pj.get('stages') if isinstance(pj.get('stages'), dict) else stages_of(pj.get('kind') or 'conversion')
+    return st.get(str(stage)) or {'applies': True, 'reason': ''}
+
+
 def resolve(cfg=None, workspace_folders=None, extension_path=None, doc_paths=None, resolve_claude=None,
             env=None, cwd=None, home=None, platform=None, registry_home=None):
     """vibe-ctx.js resolve 와 같은 33키 + project. cfg 를 주지 않으면 SettingsCfg(작업 폴더 또는 현재 폴더 기준)"""
@@ -455,6 +477,15 @@ def resolve(cfg=None, workspace_folders=None, extension_path=None, doc_paths=Non
         'git': pj.get('git') or {}, 'inherit': pj.get('inherit') or {}, 'skills': pj.get('skills') or {},
         'source': pick['source'], 'file': pick['projectFile'], 'warnings': pick['warnings']
     }
+    # 기대값 원천과 TO-BE 원장(개선안 20261205161947_SELF, vibe-ctx.js 와 같은 값)
+    spec_dir = absp(pj_paths.get('spec') or d('spec'))
+    tobe_rules_new = _join(root, 'vibe', 'rules', 'tobe_rule_registry.csv')
+    kind = out['project']['kind']
+    out['project'].update({
+        'specDir': spec_dir, 'expectDir': spec_dir if kind in NEW_KINDS else out['outDir'], 'stages': stages_of(kind),
+        'tobeStack': _join(root, 'vibe', 'tobe_stack.json'),
+        'tobeRules': tobe_rules_new if os.path.isfile(tobe_rules_new) else _join(out['rulesDir'], 'tobe_rule_registry.csv')
+    })
     return out
 
 
@@ -579,30 +610,58 @@ def tools_root(env=None, cwd=None):
     return rel if _is_abs(rel) else _join(p['root'], rel)
 
 
-def harness_file(env=None, cwd=None):
-    """harness.json 경로. legacy-in-repo 가 아니면 project.json paths.harness 우선(resolve harnessDir 와 같음)"""
-    p = _lite_pick(env, cwd)
-    pj = p['project']
+# CORE 기본값 파일(개선안 20261204204054_SELF, 플랜 3.6절). legacy-in-repo(NSCM)는 읽지 않음. vibe-ctx.js HARNESS_DEFAULT_FILE 과 같은 파일
+HARNESS_DEFAULT_FILE = os.path.join(VM_DIR, 'templates', 'project', 'harness.default.json')
+
+
+def _is_legacy(pj):
+    return (pj.get('layout') or LEGACY_LAYOUT) == LEGACY_LAYOUT
+
+
+def _proj_harness_file(root, pj):
+    """프로젝트 harness.json 경로. legacy-in-repo = <root>/tools/Harness/harness.json(종전 그대로).
+    그 밖 = project.json paths.harness/harness.json, 없으면 <root>/vibe/harness.json(마법사가 쓰는 위치). vibe-ctx.js projHarnessFile 과 같음"""
+    if _is_legacy(pj):
+        return _join(root, 'tools', 'Harness', 'harness.json')
     paths = pj.get('paths') if isinstance(pj.get('paths'), dict) else {}
-    hd = None if (pj.get('layout') or LEGACY_LAYOUT) == LEGACY_LAYOUT else paths.get('harness')
-    if hd:
-        hd = hd if _is_abs(hd) else _join(p['root'], hd)
-    else:
-        hd = _join(tools_root(env, cwd), 'Harness')
-    return _join(hd, 'harness.json')
+    hd = paths.get('harness')
+    if not hd:
+        return _join(root, 'vibe', 'harness.json')
+    return _join(hd if _is_abs(hd) else _join(root, hd), 'harness.json')
+
+
+def harness_file(env=None, cwd=None):
+    """harness.json 경로(프로젝트 값 파일). legacy-in-repo 가 아니면 project.json paths.harness, 없으면 vibe/harness.json"""
+    p = _lite_pick(env, cwd)
+    return _proj_harness_file(p['root'], p['project'])
+
+
+def merge_harness(base, over):
+    """키 단위 덮어쓰기. 둘 다 dict 인 키는 안쪽 키까지 덮고, 그 밖(값, 배열)은 프로젝트 값으로 바꿈. vibe-ctx.js mergeHarness 와 같음"""
+    out = dict(base)
+    for k, v in over.items():
+        out[k] = merge_harness(out[k], v) if isinstance(out.get(k), dict) and isinstance(v, dict) else v
+    return out
+
+
+def _read_obj(f):
+    try:
+        h = _read_json(f)
+        return h if isinstance(h, dict) else {}
+    except (OSError, ValueError):
+        return {}
 
 
 def load_harness(env=None, cwd=None):
-    """harness.json 내용. 없거나 구문 오류 = {}. 한 프로세스 안 기억(파일 경로 기준)"""
-    f = harness_file(env, cwd)
-    k = ('harness', f)
+    """harness.json 내용. 없거나 구문 오류 = {}. 한 프로세스 안 기억(파일 경로 기준).
+    legacy-in-repo = 프로젝트 파일 1개(종전 그대로). 그 밖 = 기본값 파일 위에 프로젝트 파일을 키 단위로 덮음"""
+    p = _lite_pick(env, cwd)
+    legacy = _is_legacy(p['project'])
+    f = _proj_harness_file(p['root'], p['project'])
+    k = ('harness', '' if legacy else 'merge', f)
     if k in _LITE:
         return _LITE[k]
-    try:
-        h = _read_json(f)
-        h = h if isinstance(h, dict) else {}
-    except (OSError, ValueError):
-        h = {}
+    h = _read_obj(f) if legacy else merge_harness(_read_obj(HARNESS_DEFAULT_FILE), _read_obj(f))
     _LITE[k] = h
     return h
 

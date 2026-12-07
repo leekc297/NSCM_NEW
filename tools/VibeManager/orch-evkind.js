@@ -33,7 +33,8 @@ const cutMatch = (v, r, ev) => v.owner === cutOwner(r, ev) && v.t0 === r.t0; // 
 const cutMatchStart = (o, r, ev) => o.pid === cutOwner(r, ev) && o.ms === r.t0; // 시작 기록(chain.start 의 pid, ms)
 
 // 단계 통계 키(개선안 20261130010107_REVIEW). stepKey, task 가 없으면 이름 끝의 ' · 미검증 N건 · 처리 대상 N건', ' · N회차' 를 뗀 이름(workbench.js 가 실행 때 붙임)
-const STEP_TAIL = /(?: · 미검증 \d+건 · 처리 대상 \d+건| · \d+회차)+$/;
+//   개선안 20261201112955_SELF_2(R325): 처리 대상 뒤 ' · 결정 N건 · 집계 N건' 도 뗌
+const STEP_TAIL = /(?: · 미검증 \d+건 · 처리 대상 \d+건(?: · 결정 \d+건 · 집계 \d+건)?| · \d+회차)+$/;
 const stepBase = e => e.stepKey || e.task || (e.name ? String(e.name).replace(STEP_TAIL, '') : e.name);
 
 module.exports = { is, stepBase, isWinStop, isVmoStop, causeOf, runStopIndex, userStopsByScreen, goneWaitKey, goneProcKey, waitGoneMatch, procGoneMatch, cutRuns, cutOwner, cutMatch, cutMatchStart };

@@ -1,0 +1,30 @@
+{
+  "id": "20261205174120_SELF",
+  "at": "2026-12-05T17:41:20+09:00",
+  "ms": 1796460080821,
+  "source": "self",
+  "status": "pending",
+  "sig": "pn 표본 요구 원장 data.csv n행 전부 미해결 screen_id 빈 값",
+  "title": "p11 표본 요구 원장 data.csv 68행 전부 미해결, screen_id 빈 값",
+  "evidence": "2026-12-05 17:40:38 spec_build.build(p11 sample_src) 결과 pending '' data.csv 미해결 68",
+  "targets": [
+    "tools/packs/spec/doc-spec/gen/spec_xlsx.py",
+    "tools/packs/spec/doc-spec/gen/spec_md.py"
+  ],
+  "before_after": "DB 설계 행 미해결 68 → 원인 확인 뒤 판독 가능한 행 초안",
+  "verify": "spec_build p11 표본 data.csv 미해결 수: 지금 68 → 원인 확인 전 기대값 미정",
+  "rollback": "판독 규칙 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205161946_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

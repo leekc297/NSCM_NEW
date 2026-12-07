@@ -1,0 +1,126 @@
+{
+  "id": "20261204194553_SELF",
+  "at": "2026-12-04T19:45:53+09:00",
+  "ms": 1796381153770,
+  "source": "self",
+  "status": "applied",
+  "sig": "설치 폴더 반영 pn 와 같은 파일 복사 shan 대조",
+  "title": "설치 폴더 반영(P2 와 같은 파일 복사, sha256 대조)",
+  "evidence": "Doc/vm_multi_project/p2/install_sha.md, install_sha.py. 결정(p2 REPORT 87줄) 설치 반영 = 파일 복사",
+  "targets": [
+    "Doc/vm_multi_project/p6/install_sha.md (신규)"
+  ],
+  "before_after": "없음 → 바뀐 VM 파일 설치 폴더 복사, 저장소와 설치 폴더 sha256 대조 표",
+  "verify": "대조 표 불일치 0",
+  "rollback": "설치 폴더 .bak_<날짜>_p6 사본으로 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T21:45:03+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T21:45:12+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5837, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 21:44:43), 정의 정합 통과 · 백업 태그 20261204_self2145"
+    },
+    {
+      "at": "2026-12-04T21:45:17+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04 21:49:41",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-04T21:51:08+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5837, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-04 21:51:09",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261204215108_SELF"
+    },
+    {
+      "at": "2026-12-04T21:51:09+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-04 21:48:51 반영 전 대조 같음 12/25, 불일치 13(templates/project 13개 설치 폴더에 없음) → 21:48:58 apply 뒤 같음 25/25, 불일치 0. 재측정 p6_after.txt '같음 25 / 25 불일치 0'. doc_style.py install_sha.md '문장 35 | 위반 0' (21:49:14) · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-04T21-45-18_20261204194553SELF_claude_orch.log",
+      "sec": 259,
+      "costUsd": 1.3457508,
+      "files": [
+        "Doc/vm_multi_project/p6/install_sha.md"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796388301037,
+  "autoFp": "952f21996d",
+  "applyStartMs": 1796388317145,
+  "aiEndMs": 1796388577853,
+  "verifyJudge": {
+    "at": "2026-12-04T21:49:41+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5837, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261204_self2145",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796388668200,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python %TEMP%/p6_install_sha.py check 실행. 반영 전 21:48:51 '같음 12 / 25 불일치 13' → apply 20261204 로 templates/project 13개 복사 → 반영 뒤 '같음 25 / 25 불일치 0'. install_sha.md 끝줄 '같음 25/25, 불일치 0'"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p6/install_sha.md"
+    ],
+    "verify_result": "2026-12-04 21:48:51 반영 전 대조 같음 12/25, 불일치 13(templates/project 13개 설치 폴더에 없음) → 21:48:58 apply 뒤 같음 25/25, 불일치 0. 재측정 p6_after.txt '같음 25 / 25 불일치 0'. doc_style.py install_sha.md '문장 35 | 위반 0' (21:49:14)",
+    "note": "대상 = P6 항목 27건 결과 changed_files 중 tools/VibeManager 파일 25개(test 제외). 설치 폴더 C:/Users/LG/.vscode/extensions/marisoft.vibe-manager-2.0.1 에 templates/project 13개 신규 복사(덮어쓰기 0, .bak 0). 공통 지시의 '설치 폴더는 건드리지 않음'과 이 개선안 before_after '설치 폴더 복사'가 충돌하여 승인된 개선안 범위를 따름(사용자 지시 2026-12-03 권장안 처리). 되돌리기 = 설치 폴더에서 복사한 templates/project 13개 삭제. 결정 목록 파일은 targets 밖이라 쓰지 않음. 대조·복사 도구는 %TEMP%/p6_install_sha.py(저장소 밖). 설치 폴더 목록 명령 1회가 120초 제한으로 멈춰 중단, 원인 미확인, Python 으로 대체.",
+    "followups": [
+      {
+        "title": "마법사 모듈의 packs, catalog, 저장소 위치가 설치 폴더 기준 상대 위치",
+        "evidence": "vm-wizard-panel.js:29-31 REPO_ROOT=__dirname/../.., PACKS_DIR=__dirname/../packs, SCALE_FILE=__dirname/../catalog/scale_profiles.json · vm-project-create.js:143,212 · vm-wizard-model.js:153,229. 설치 폴더에서 실행하면 C:/Users/LG/.vscode/extensions/packs, C:/Users/LG/.vscode 를 가리킴",
+        "targets": [
+          "tools/VibeManager/vm-wizard-panel.js",
+          "tools/VibeManager/vm-project-create.js",
+          "tools/VibeManager/vm-wizard-model.js"
+        ],
+        "before_after": "__dirname 상대 위치 → vibe-ctx paths() 의 저장소 root 기준 위치",
+        "verify": "창 다시 로드 뒤 마법사 3번 팩 추천에서 팩 목록 건수 확인. 반영 전 미측정. 기대값 = tools/packs 폴더 팩 수와 같음",
+        "rollback": "세 파일 .bak 사본 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204194553_SELF"
+}

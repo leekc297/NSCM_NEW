@@ -1,0 +1,27 @@
+{
+  "id": "20261205160550_INC",
+  "at": "2026-12-05T16:05:50+09:00",
+  "ms": 1796454350232,
+  "source": "incident",
+  "status": "pending",
+  "sig": "사용자가 보류한 항목이 batch job 목록에 남아 un 이 막힘으로 다시 올림",
+  "title": "사용자가 보류한 항목이 BATCH JOB 목록에 남아 U43 이 막힘으로 다시 올림",
+  "evidence": "16:01:51 사용자 지시(VMA)로 g1 목록 25건 중 23건 park(group 'SAMWON·PB 상세', 재개 요청 BQ20261205_SAMWON_PB). orch-usercheck.js:1176-1178 next 고르기와 표시에서 park 를 사람 보류로 보지 않음. batch.json 은 run, endedN 0, order 25",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/orch-batch.js"
+  ],
+  "before_after": "전: park 된 목록 항목이 다음 항목이 되어 5분 뒤 U43 fail 이 됨. 후: park 항목은 U43 에서 '사람 보류(재개 요청 <id>)'로 표시하고 fail 로 올리지 않음. 남은 항목이 모두 park 면 BATCH JOB 마무리 대상으로 넘김",
+  "verify": "반영 전 미측정(16:04 기준 U43 재발 여부 확인 안 함). 확인: .vibe/orch/selfcheck/result.json 의 S13|U43|B20261202_110738xxxxxxg1 항목. 기대값: park 항목만 남으면 fail 0건",
+  "rollback": "두 파일 .bak 으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261205_152235_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

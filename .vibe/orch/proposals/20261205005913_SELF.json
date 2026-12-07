@@ -1,0 +1,45 @@
+{
+  "id": "20261205005913_SELF",
+  "at": "2026-12-05T00:59:13+09:00",
+  "ms": 1796399953238,
+  "source": "self",
+  "status": "pending",
+  "sig": "samwon sp 접두어 대소문자 규칙의 예외 n개 sp",
+  "title": "SAMWON SP 접두어 대소문자 규칙의 예외 5개 SP",
+  "evidence": "sp-first spColumnCase caseRuleDiff 실측: SP_MB_DDDW_PR_PLAN_010_LINE_ALL(19183줄), SP_MB_MA_LIST_020_02(19299줄), SP_MB_MA_LIST_020_12(19355줄), SP_MB_MA_LIST_050_01(19975줄), SP_MB_MA_LIST_050_02(20024줄)가 대문자 반환. SAMWON CLAUDE.md 36줄은 SP_MB_* 소문자라고 적음",
+  "targets": [
+    "tools/packs/dev-mode/sp-first/rules/sp-first.md"
+  ],
+  "before_after": "접두어 규칙만 적음 → 예외 SP 5개를 적고, 판정은 SP 원문 기준으로 한다는 문장을 추가",
+  "verify": "selftest T8 참고값 '접두어 기대와 다른 컬럼 18건(5개 SP)' 지금 측정값, 룰 문서 변경만으로는 값이 바뀌지 않음",
+  "rollback": "룰 문서 해당 줄 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 07:43:27",
+      "by": "VMO",
+      "what": "반영 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261204230932_SELF): SAMWON SP 7개가 접두어 대소문자 표와 다름 / selftest T8 07:42: SP_MB_DDDW_PR_PLAN_010_LINE_ALL, SP_MB_MA_LIST_020_02, SP_MB_MA_LIST_020_12, SP_MB_MA_LIST_050_01, SP_MB_MA_LIST_050_02, SP_WEB_MC_WORK_LIST, SP_WEB_CM_CODE_DETAIL_LIST"
+    },
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230932_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

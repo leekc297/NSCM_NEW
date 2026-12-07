@@ -1,0 +1,30 @@
+{
+  "id": "20261205162922_SELF",
+  "at": "2026-12-05T16:29:22+09:00",
+  "ms": 1796455762395,
+  "source": "self",
+  "status": "pending",
+  "sig": "as is 를 쓰는 작업 n건 requiresasis 표시 여부 판단",
+  "title": "AS-IS 를 쓰는 작업 6건 requiresAsis 표시 여부 판단",
+  "evidence": "steps.json S4.goldgen(As-is SP ↔ To-Be PROC 골든), LK.verify(AS-IS 개발 MSSQL MERGE), S2.probe(asis MSSQL 접속 점검), S2.mine(--asis 입력), S8.pkgGate(AS-IS↔TO-BE 실행 대조 포함), UD.prep(AS-IS 분석 자료 포함)",
+  "targets": [
+    "tools/VibeManager/steps.json",
+    "tools/VibeManager/quick.json"
+  ],
+  "before_after": "표시 없음 → AS-IS 없으면 실행할 수 없는 작업만 requiresAsis: true, AS-IS 없을 때 일부만 실행하는 작업은 표시 안 함",
+  "verify": "node -e 로 steps.json requiresAsis 수 세기: 지금 37, 반영 뒤 37 + 표시한 작업 수",
+  "rollback": "두 파일에서 추가한 requiresAsis 줄 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205161959_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

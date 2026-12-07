@@ -1,0 +1,47 @@
+{
+  "id": "20261205004118_SELF",
+  "at": "2026-12-05T00:41:18+09:00",
+  "ms": 1796398878342,
+  "source": "self",
+  "status": "pending",
+  "sig": "sp first 인라인 sql 사용 검사 함수",
+  "title": "sp-first 인라인 SQL 사용 검사 함수",
+  "evidence": "SAMWON CLAUDE.md 57줄 '인라인 SQL(dbQuery, dbExecute) 사용 금지', 플랜 95줄. 이번 팩은 rules/sp-first.md 1절에 룰만 적고 검사 함수 없음",
+  "targets": [
+    "tools/packs/dev-mode/sp-first/contract.js",
+    "tools/packs/dev-mode/sp-first/selftest.js",
+    "tools/packs/dev-mode/sp-first/pack.json"
+  ],
+  "before_after": "검사 없음 → packages/api 원문에서 dbQuery, dbExecute 호출 위치 목록(파일, 줄) 반환",
+  "verify": "node tools/packs/dev-mode/sp-first/selftest.js: 지금 9/9 → 기대 10/10, SAMWON 실제 건수는 반영 전 미측정",
+  "rollback": "추가한 함수와 시험 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 07:04:02",
+      "by": "VMO",
+      "what": "반영 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261204230932_SELF): sp-first 인라인 SQL 사용 검사 함수 없음 / rules/sp-first.md 1절 룰만 있고 contract.js 에 dbQuery, dbExecute 위치 검사 없음"
+    },
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230932_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

@@ -216,6 +216,36 @@ function applySynced(files) {
   const r = hotReload(files); if (r.reload.length && reloadGate) reloadGate.request(r.reload);
   return Object.assign({ off: false }, r);
 }
+// 2026-12-05 사용자 지시 '다시 로드하지 않으면 작업이 진행되지 않고 대기가 발생할 때는 팝업으로 사용자에게 알려주세요'
+//   반영 대기 안(대기, 반영 실패) 중 지금도 반영 코드가 창 로드 뒤 바뀌어 막힌 안(staleApplyCode)이 있으면 o.askReloadBlocked(text, files, info) 로 팝업.
+//   12-05 13:28~14:31 #33(20261205132805_SELF) 이 '창 다시 로드 대기'로 63분 멈췄는데 알림이 없었음(대기 표시만).
+//   같은 막힘(안 목록 + 바뀐 파일 시각)은 1번 묻고, 답이 '나중에'면 orch.reloadBlockRemindMin(기본 60분)마다 다시 묻는다. 0 = 다시 묻지 않음
+const blockAskFile = () => path.join(selfDir(), 'reload_block_ask.json');
+const RELOAD_BLOCK_RE = /^창 다시 로드 대기/;
+/** 반환 null(막힘 없음, 이미 물음) 또는 { key, ids, files, text } — 물었으면 o.askReloadBlocked 호출 */
+function reloadBlockAsk(now) {
+  if (typeof opts.askReloadBlocked !== 'function') return null;
+  now = now || Date.now(); const imp = mod('orch-improve'); if (!imp || typeof imp.list !== 'function' || typeof imp.staleApplyCode !== 'function') return null;
+  const hit = []; const files = new Map();
+  for (const p of imp.list()) {
+    if (!p || !/^(pending|apply-failed)$/.test(p.status)) continue;
+    const marked = RELOAD_BLOCK_RE.test(p.waitNote || '') || RELOAD_BLOCK_RE.test(p.lastBlock || '') || RELOAD_BLOCK_RE.test((p.approvedWait && p.approvedWait.why) || '');
+    if (!marked) continue;
+    let st = []; try { st = imp.staleApplyCode(p) || []; } catch (e) { errlog.note('orch-selfcheck', 'reloadBlockAsk stale', e); }
+    if (!st.length) continue; // 표시만 남고 지금은 막히지 않음(창 로드 뒤 아직 다시 판정 안 함)
+    hit.push(p); for (const x of st) files.set(x.file, x.mtime);
+  }
+  if (!hit.length) return null;
+  const ids = hit.map(p => p.id).sort(); const key = `${ids.join(',')}|${[...files].map(([f, m]) => `${f}@${m}`).sort().join(',')}`;
+  const st0 = readJson(blockAskFile(), {}); const remind = Number(cfg().reloadBlockRemindMin == null ? 60 : cfg().reloadBlockRemindMin);
+  if (st0.key === key && !(remind > 0 && now - (Number(st0.ms) || 0) >= remind * 60000)) return null;
+  const head = hit.slice(0, 3).map(p => `${p.id} ${String(p.title || '').slice(0, 40)}`).join(' / ');
+  const text = `창을 다시 로드해야 반영이 이어집니다. 개선안 ${hit.length}건이 '창 다시 로드 대기'로 멈춤: ${head}${hit.length > 3 ? ` 외 ${hit.length - 3}건` : ''}. 바뀐 반영 코드 ${[...files].map(([f, m]) => `${f} ${m}`).join(', ')}`;
+  writeJson(blockAskFile(), { key, ms: now, at: nowLocal(now), ids, files: [...files.keys()], n: (st0.key === key ? (Number(st0.n) || 0) : 0) + 1 });
+  say('auto', { text: `${text}. 다시 로드 확인 팝업 띄움` });
+  try { opts.askReloadBlocked(text, [...files.keys()], { ids }); } catch (e) { errlog.note('orch-selfcheck', 'askReloadBlocked', e); }
+  return { key, ids, files: [...files.keys()], text };
+}
 // ── S4 정의 파일 정합 ──
 // 개선안 20261127190521_VISION: inventory_check 출력에서 통과 못 한 절과 그 아래 '- ' 줄. 어긋남이 REGISTRY 하나이고 '파일 없음' 0, 미등록 1개 이상일 때만 --write-registry 를 1회 실행(11-27 14:40 S4 warn 미등록 formscen_scan.py 등이 사람이 고칠 때까지 남음)
 function invBad(out) { const lines = String(out || '').split(/\r?\n/); const r = []; lines.forEach((l, i) => { const m = /^\[(?!OK\])[^\]]*\]\s*(\w+):\s*(.*)$/.exec(l); if (!m) return; const sub = []; for (let j = i + 1; j < lines.length && /^\s+-/.test(lines[j]); j++) sub.push(lines[j].trim().replace(/^-\s*/, '')); r.push({ sect: m[1], msg: m[2], sub }); }); return r; }
@@ -1430,6 +1460,7 @@ async function tick() {
     const c = cfg(); if (c.enabled === false || !c.selfEnabled || running || applying) { if (applying) bjWait('반영 중'); else if (running) bjWait('자가진단 점검 중'); else bjWait('자가진단 꺼짐'); return; }
     { const im = mod('orch-improve'); const pr = im && im.planRelease ? im.planRelease() : null; if (pr && pr.released) say('auto', { text: `계획 기록 정리: ${pr.released} 남은 항목 ${pr.items.length}개를 ${pr.to} 이력에 적고 계획을 비움` }); } // 개선안 20261129140130_VISION: Claude 호출 없음(AI 주간 한도와 상관없이 정리)
     if (Date.now() - lastPrune >= 3600000) { lastPrune = Date.now(); try { const lr = require('./log-retention'); const r = lr.prune({ root: P().root, vibeDir: P().vibeDir }); if (r.removed.length || r.failed.length) say('auto', { text: `로그 정리(보관 ${r.keepDays}일): ${r.removed.length}개 ${(r.bytes / 1073741824).toFixed(2)}GB 지움${r.failed.length ? `, 실패 ${r.failed.length}개` : ''}` }); } catch (e) { errlog.note('orch-selfcheck', 'logRetention', e); } } // 2026-12-02 사용자 지시 '오래된 로그 지우기'(log-retention.js, 1시간마다, Claude 호출 없음)
+    try { reloadBlockAsk(); } catch (e) { errlog.note('orch-selfcheck', 'reloadBlockAsk', e); } // 2026-12-05 사용자 지시: 창 다시 로드 없이는 반영이 멈춘 안이 있으면 팝업. Claude 호출 없음
     await longrunCycle(); // 개선안 20261129140131_VISION: 재추출 대기열과 실패 진단 stop 안 재확인. Claude 호출 없음, 재추출의 끝을 기다리지 않음
     // 2026-11-24 사용자 지시: AI 주간 한도 멈춤 기준 이상이면 자가진단(정기 점검, 진단 사다리, 사후 검증), 자동 보완, 반영 실패 진단을 멈춤. 작업 모니터링(orch-watch 감시, 사건)은 계속. 점검 단추로 직접 돌리는 점검은 진행
     { const ag = mod('orch-agent'); const L = ag && ag.aiLimit ? ag.aiLimit() : null; if (L && L.stop) { bjWait('AI 주간 한도 멈춤'); if (aiStopKey !== L.pct) { aiStopKey = L.pct; say('auto', { text: `${L.why}. 자가진단, 자동 보완 멈춤(작업 모니터링은 계속)` }); } return; } if (aiStopKey != null) { aiStopKey = null; say('auto', { text: 'AI 주간 한도가 멈춤 기준 아래로 내려가 자가진단, 자동 보완 다시 시작' }); } }
@@ -1495,4 +1526,4 @@ function init(o) {
 }
 function dispose() { if (timer) { clearInterval(timer); timer = null; } if (reloadGate) { reloadGate.dispose(); reloadGate = null; } started = false; }
 
-module.exports = { allowSession, denyKeys, DENY_DEF, _busyFilesOnce: busyFilesOnce, _sweepHumanStops: sweepHumanStops, repairPrompt, noHuman, _lastEndOf: lastEndOf, _depWait: depWait, batchYield, parNow, gateBase, batchX, batchM,newFileTarget: pt.newFileTarget, s6Items, reloadWaitItem, engineState, engGate, engTargets, invBad, regOnly, autoRegistry, preflight, sessionOnly, SESSION_NOTE, MODE_NOTE, modeBlocked, deleteNoCopy, _claimedNow: claimedNow, _s6Group: s6Group, approvalNote, fePages, feGate, init, dispose, on, run, gate, rerunTests, gateSpec, longrunCycle, worklistCycle, styleCount, styleTargets, result, status, tick, diagnose, diagPrompt, repairPrompt, diagMeta, ledger, markUnverified, markLoadedAll, autoEligible, touchesRunTools, HOLD_NOTE, applyOrder, applyQueue, pushBack, dropOrder, autoApplyNext, autoDelete, repairFailedNext, recoverStale, syncInstalled, diffInstalled, fingerprint, extFp, s2Reusable, hotReload, hotLoaded, staleHot, makeReloadGate, applySynced, HOT_MODULES, HOT_REINIT, NAMES, DEF, LIGHT, HEAVY, _s10Prev: s10Prev };
+module.exports = { reloadBlockAsk, allowSession, denyKeys, DENY_DEF, _busyFilesOnce: busyFilesOnce, _sweepHumanStops: sweepHumanStops, repairPrompt, noHuman, _lastEndOf: lastEndOf, _depWait: depWait, batchYield, parNow, gateBase, batchX, batchM,newFileTarget: pt.newFileTarget, s6Items, reloadWaitItem, engineState, engGate, engTargets, invBad, regOnly, autoRegistry, preflight, sessionOnly, SESSION_NOTE, MODE_NOTE, modeBlocked, deleteNoCopy, _claimedNow: claimedNow, _s6Group: s6Group, approvalNote, fePages, feGate, init, dispose, on, run, gate, rerunTests, gateSpec, longrunCycle, worklistCycle, styleCount, styleTargets, result, status, tick, diagnose, diagPrompt, repairPrompt, diagMeta, ledger, markUnverified, markLoadedAll, autoEligible, touchesRunTools, HOLD_NOTE, applyOrder, applyQueue, pushBack, dropOrder, autoApplyNext, autoDelete, repairFailedNext, recoverStale, syncInstalled, diffInstalled, fingerprint, extFp, s2Reusable, hotReload, hotLoaded, staleHot, makeReloadGate, applySynced, HOT_MODULES, HOT_REINIT, NAMES, DEF, LIGHT, HEAVY, _s10Prev: s10Prev };

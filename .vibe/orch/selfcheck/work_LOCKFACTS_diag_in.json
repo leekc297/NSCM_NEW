@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04 11:50:06",
+ "at": "2026-12-05 20:35:15",
  "area": {
   "area": "LOCKFACTS",
   "name": "AS-IS 잠금 사실 해석",
@@ -9,7 +9,8 @@
   "scan_cmd": "tools/Harness/verify/lockfacts_scan.py",
   "hint": "tools/Harness/prompts/vmo_work_lockfacts.md",
   "note": "2026-11-27 세션 T678~T686 이관",
-  "since": "2026-11-27 11:01"
+  "since": "2026-11-27 11:01",
+  "kinds": "conversion"
  },
  "scanAt": "2026-12-04 01:06:29",
  "totals": {

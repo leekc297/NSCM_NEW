@@ -1,6 +1,6 @@
 {
  "about": "사용자 지적 원장(2026-11-20 사용자 지시: 상황을 보고 입력한 지적은 VMO 감시가 자가진단하고 보완). 항목 = 지적 원문 + 감지기. orch-usercheck.js 가 자가진단 S13 으로 실행. 새 지적은 학습기가 더함. purpose = 목적 키(진단 사다리 L4 가 같은 목적 키 지적을 묶음, 없으면 감지기 이름이 목적 키)",
- "coveredUntil": "2026-12-03T20:49:59+09:00",
+ "coveredUntil": "2026-12-04T01:05:21+09:00",
  "items": [
   {
    "id": "U1",
@@ -713,6 +713,77 @@
    "params": {},
    "status": "pending-detector",
    "why": "앞선 수정이 반영되지 않았다는 지적이라 issue 로 봄. 실행 기록이 아닌 소스 CSS 로만 판정할 수 있어 새 감지기로 적음"
+  },
+  {
+   "id": "U62",
+   "at": "2026-12-03 22:42",
+   "quote": "방금 입력한 프롬프트가 보이지 않습니다.",
+   "symptom": "VMA 에서 보낸 프롬프트가 CONSOLE 에 보이지 않음",
+   "detector": "extHostBlock",
+   "params": {},
+   "status": "pending-detector",
+   "why": "12번 답변과 메모리 12-03 기준 원인이 확장 실행 프로세스 멈춤임. 지금 감지기 중 멈춤을 판정하는 것이 없음"
+  },
+  {
+   "id": "U63",
+   "at": "2026-12-03 22:44",
+   "quote": "방금의 경우 VMA 에서 입력한 프롬프트가 보이지도 않고 진행이 되지도 않았습니다. 그리고 클로드코드창을 열었는데도 반응이 없었습니다. 왜 그랬는지 이유를 알려주세요.",
+   "symptom": "VMA 프롬프트가 보이지 않고 진행도 안 됨. 같은 때 Claude Code 창도 반응 없음",
+   "detector": "extHostBlock",
+   "params": {},
+   "status": "pending-detector",
+   "why": "VMA 와 Claude Code 창이 같이 멈춤. 메모리 12-03 기준 세션 기록 3.4GB 스캔이 원인임"
+  },
+  {
+   "id": "U64",
+   "at": "2026-12-03 22:48",
+   "quote": "VS Code 확장 실행 프로세스(Extension Host)가 약 11분 동안 멈춘 데 있습니다 - 에서 Extension Host 가 멈춘 이유가 무었인가요? 자주 멈추는 현상이 발생하는 것 같은데, 원인이 무엇이고 안멈출 수 있는 방법은 없나요?",
+   "symptom": "확장 실행 프로세스가 11분 멈춤, 자주 재발함",
+   "detector": "extHostBlock",
+   "params": {},
+   "status": "pending-detector",
+   "why": "원인과 재발 방지를 묻는 글이나 재발을 지적함. 17번에서 offthread 로 조치함"
+  },
+  {
+   "id": "U65",
+   "at": "2026-12-03 23:16",
+   "quote": "VMU 에서 실행중인 CHECKLIST 가 진행이 안되고 있는 이유가 부하때문인가요? 이것이 원인이라면 부하를 해소할 수 있도록 보완 요청 합니다.\n상세 내역을 보면 아래와 같이 부하내역이 보입니다. \n[부하 기록] 23:14:46 diff 작업자 1 · CPU 89.6% · 여유 메모리 5647MB · claude 14개 2522MB · node 31개 · 브라우저 33개 1620MB · java 3316MB\n[부하 기록] 23:15:16 diff 작업자 1 · CPU 54.2% · 여유 메모리 5534MB · claude 15개 2786MB · node 14개 · 브라우저 33개 1615MB · java 3318MB",
+   "symptom": "VMU CheckList 가 부하(CPU 89.6%, claude 14개 2522MB)로 진행되지 않음",
+   "detector": "loadAdmitStall",
+   "purpose": "checklistTime",
+   "params": {},
+   "status": "pending-detector",
+   "why": "부하 기록에 claude 14~15개, node 31개가 남아 작업자 1개로 줄어듦. 진행 표시 문제가 아니어서 progressShown 은 맞지 않음"
+  },
+  {
+   "id": "U66",
+   "at": "2026-12-03 23:39",
+   "quote": "VMA 에서 보고 완료 후 후속작업에 시간이 많이 소요되는 것 같은데 원인 확인 해주세요.",
+   "symptom": "VMA 보고 완료 뒤 후속 작업이 오래 걸림",
+   "detector": "postReportTail",
+   "params": {},
+   "status": "pending-detector",
+   "why": "25번 기준 원인은 다른 세션 SSP0046 CheckList 종료 대기임. 지금 감지기 중 보고 뒤 꼬리 시간을 재는 것이 없음"
+  },
+  {
+   "id": "U67",
+   "at": "2026-12-03 23:54",
+   "quote": "VMA 에서 계속 후속 작업 하는 것 같은데, 무슨 작업 하는지 다시 확인해주세요.",
+   "symptom": "VMA 가 보고 뒤 후속 작업을 계속함",
+   "detector": "postReportTail",
+   "params": {},
+   "status": "pending-detector",
+   "why": "24번과 같은 현상임. 중지 뒤 체인 실행(stopLeak)과 대상이 다름"
+  },
+  {
+   "id": "U68",
+   "at": "2026-12-03 23:55",
+   "quote": "VMA 가 다른 세션의 작업 때문에 계속 후속작업을 하면 안된다고 이전에 전달했습니다. VMA 후속작업 종료시켜 주세요",
+   "symptom": "다른 세션 작업 때문에 VMA 후속 작업이 끝나지 않음",
+   "detector": "postReportTail",
+   "params": {},
+   "status": "pending-detector",
+   "why": "25번 지시가 반영된 뒤 재발함"
   }
  ]
 }

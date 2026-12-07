@@ -1,0 +1,40 @@
+{
+  "id": "20261205122504_SELF",
+  "at": "2026-12-05T12:25:04+09:00",
+  "ms": 1796441104860,
+  "source": "self",
+  "status": "pending",
+  "sig": "samwon_tool_review.md n절 잘린 sp 이름 종 수 n종 n종 정정",
+  "title": "samwon_tool_review.md 4절 잘린 SP 이름 종 수 3종 → 4종 정정",
+  "evidence": "Doc/vm_multi_project/p7/count_compare.md 3절, samwon_sql_inventory.json SP 열 'SP_PR_CREATE_PLAN_AGV' 1곳(dw_pr_input_530_t1, 원본 SP_PR_CREATE_PLAN_AGV이동계획_NEW_210928)",
+  "targets": [
+    "Doc/vm_multi_project/p0/samwon_tool_review.md"
+  ],
+  "before_after": "81행 '끝이 _ 로 잘린 SP 이름 3종 ... 20종이 3종으로 합쳐짐' → '잘린 SP 이름 4종(SP_PR_CREATE_PLAN_AGV 추가) ... 20종이 4종으로 합쳐짐'",
+  "verify": "python %TEMP%/cc_samwon/count_compare.py 결과 sp_json 의 한글 없이 잘린 이름 4종. 지금 문서 값 3종, 이 안 반영 뒤 기대값 4종",
+  "rollback": "81행 원래 문장으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230927_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

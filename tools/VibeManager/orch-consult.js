@@ -70,8 +70,15 @@ function skillInstalled(name) {
   if (dirs.some(d => { try { return fs.existsSync(path.join(d, 'SKILL.md')); } catch { return false; } })) return true;
   try { return pluginSkills().has(n); } catch { return false; }
 }
+// 개선안 20261204194546_SELF: 역할별 기본 스킬 = vibe-ctx skillsFor('consult:<역할>', paths()). 팩 pack.json 스킬 + 종전 기본값(db = db, ui = frontend-design 등). harness.json orch.consultSkills 가 있으면 그 역할은 설정값
+function roleDefaults() {
+  let ctx = null; try { ctx = getPaths ? P() : null; } catch { ctx = null; }
+  const vc = require('./vibe-ctx'); const out = {};
+  for (const r of Object.keys(ROLE_NAME)) { try { out[r] = vc.skillsFor(`consult:${r}`, ctx); } catch (e) { errlog.note('orch-consult', 'skillsFor', e); out[r] = (vc.STAGE_SKILLS && vc.STAGE_SKILLS[`consult:${r}`]) || []; } }
+  return out;
+}
 function roleSkills(c, roles) {
-  const want = Object.assign({ db: ['db'], ui: ['frontend-design'], csharp: ['csharp-expert', 'winforms-expert'], react: ['vercel-react-best-practices'], spring: ['java-springboot'] }, (c && c.consultSkills) || {}); const use = [], missing = [];
+  const want = Object.assign(roleDefaults(), (c && c.consultSkills) || {}); const use = [], missing = [];
   for (const r of roles) for (const n of [].concat(want[r] || [])) { if (skillInstalled(n)) { if (!use.includes(n)) use.push(n); } else if (!missing.includes(n)) missing.push(n); }
   return { use, missing };
 }
@@ -206,4 +213,4 @@ function setOnDone(fn) { onDone = typeof fn === 'function' ? fn : null; }
 function dispose() { if (timer) { clearInterval(timer); timer = null; } if (qTimer) { clearInterval(qTimer); qTimer = null; } }
 function ready() { return !!getPaths; }
 
-module.exports = { batchBusy, queue, enqueue, drainQueue, skillInstalled, init, dispose, ready, run, due, meta, firstDelayMs, reports, setOnDone, rolesOf, roleSkills, rolePrompt, ROLE_NAME, buildPrompt, reportMd, PERSONA };
+module.exports = { batchBusy, queue, enqueue, drainQueue, skillInstalled, init, dispose, ready, run, due, meta, firstDelayMs, reports, setOnDone, rolesOf, roleSkills, roleDefaults, rolePrompt, ROLE_NAME, buildPrompt, reportMd, PERSONA };

@@ -1,0 +1,2193 @@
+{
+ "proposal": "20261205192500_SELF",
+ "prev_proposal": "20261205161957_SELF_2",
+ "exit_rule": "종료 코드 1 = 분류 칸 빈 오류 종료 행 또는 NSCM 쓰기 있음. 오류 종료 수는 시험받는 도구 상태라 종료 코드에 안 씀",
+ "generator": "Doc/vm_multi_project/p11/na_tools.py",
+ "started_at": "2026-12-05 19:32:01",
+ "finished_at": "2026-12-05 19:32:12",
+ "sec": 11.5,
+ "project": {
+  "root": "%TEMP%\\vm_p11_project",
+  "kind": "greenfield",
+  "copy": "도구마다 %TEMP%\\vmo_na_run\\<번호> 사본, VIBE_PROJECT = 사본",
+  "screen": "TST0001"
+ },
+ "timeout_sec": 60,
+ "rule": {
+  "오류 종료": "종료 코드 0 아님, 시간 초과, 출력에 Traceback",
+  "대상 아님": "오류 종료 아니고 대상 아님 또는 해당없음 줄 있음",
+  "정상 종료": "그 밖"
+ },
+ "source_list": "Doc/vm_multi_project/p3/spec_code_deferred.csv",
+ "summary": {
+  "tools": 82,
+  "items": 6,
+  "total": 88,
+  "error_exit": 17,
+  "na": 26,
+  "ok": 45,
+  "error_exit_list": [
+   "8 tools/Harness/verify/backlog_types.py rc=1",
+   "15 tools/Harness/verify/doc_proof.py rc=1",
+   "36 tools/Harness/verify/run_docs_batch.py rc=1",
+   "48 tools/E2E/lib/asisdelete.selftest.js rc=1",
+   "49 tools/E2E/lib/btnpopup.selftest.js rc=1",
+   "50 tools/E2E/lib/cellclear.selftest.js rc=1",
+   "56 tools/E2E/lib/extrabtn.selftest.js rc=1",
+   "58 tools/E2E/lib/griddisp.selftest.js rc=1",
+   "60 tools/E2E/lib/inputcheck.selftest.js rc=1",
+   "61 tools/E2E/lib/insertrowconds.selftest.js rc=1",
+   "65 tools/E2E/lib/newrow.selftest.js rc=1",
+   "68 tools/E2E/lib/periodasis.selftest.js rc=1",
+   "69 tools/E2E/lib/popk3.selftest.js rc=1",
+   "71 tools/E2E/lib/rowstate.selftest.js rc=1",
+   "73 tools/E2E/lib/savecheck.selftest.js rc=1",
+   "76 tools/E2E/lib/savepath.selftest.js rc=1",
+   "78 tools/E2E/lib/shellcheck.selftest.js rc=1"
+  ],
+  "known": [
+   "48 tools/E2E/lib/asisdelete.selftest.js → 20261205185346_SELF",
+   "49 tools/E2E/lib/btnpopup.selftest.js → 20261205185346_SELF",
+   "50 tools/E2E/lib/cellclear.selftest.js → 20261205185346_SELF",
+   "56 tools/E2E/lib/extrabtn.selftest.js → 20261205185346_SELF",
+   "58 tools/E2E/lib/griddisp.selftest.js → 20261205185346_SELF",
+   "60 tools/E2E/lib/inputcheck.selftest.js → 20261205185346_SELF",
+   "61 tools/E2E/lib/insertrowconds.selftest.js → 20261205185346_SELF",
+   "65 tools/E2E/lib/newrow.selftest.js → 20261205185346_SELF",
+   "68 tools/E2E/lib/periodasis.selftest.js → 20261205185346_SELF",
+   "69 tools/E2E/lib/popk3.selftest.js → 20261205185346_SELF",
+   "71 tools/E2E/lib/rowstate.selftest.js → 20261205185346_SELF",
+   "73 tools/E2E/lib/savecheck.selftest.js → 20261205185346_SELF",
+   "76 tools/E2E/lib/savepath.selftest.js → 20261205185346_SELF",
+   "78 tools/E2E/lib/shellcheck.selftest.js → 20261205185346_SELF"
+  ],
+  "known_by_proposal": {
+   "20261205185346_SELF": 14
+  },
+  "unknown": [
+   {
+    "no": 8,
+    "file": "tools/Harness/verify/backlog_types.py",
+    "at": "tools/Harness/verify/backlog_types.py:87",
+    "cause": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\LG\\\\AppData\\\\Local\\\\Temp\\\\vmo_na_run\\\\T08\\\\Doc\\\\verify\\\\_proof_backlog_detail.csv'"
+   },
+   {
+    "no": 15,
+    "file": "tools/Harness/verify/doc_proof.py",
+    "at": "tools/Harness/verify/doc_proof.py:27",
+    "cause": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\LG\\\\AppData\\\\Local\\\\Temp\\\\vmo_na_run\\\\T15\\\\Doc\\\\verify\\\\defects_classified.csv'"
+   },
+   {
+    "no": 36,
+    "file": "tools/Harness/verify/run_docs_batch.py",
+    "at": "tools/Harness/verify/run_docs_batch.py:25",
+    "cause": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\LG\\\\AppData\\\\Local\\\\Temp\\\\vmo_na_run\\\\T36\\\\Doc\\\\verify\\\\_doc_proof_rows.csv'"
+   }
+  ],
+  "class_blank": [],
+  "by_mode": {
+   "run": 65,
+   "import": 23
+  },
+  "nscm_writes": []
+ },
+ "tools": [
+  {
+   "no": 1,
+   "file": "tools/Harness/verify/asis_delete.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "화면 ID 1개",
+   "pre": null,
+   "cmd": "python.exe -u asis_delete.py TST0001",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "대상 아님",
+   "na_lines": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "err_lines": [],
+   "head": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "tail": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ]
+  },
+  {
+   "no": 2,
+   "file": "tools/Harness/verify/asis_fp.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "화면 ID 1개",
+   "pre": null,
+   "cmd": "python.exe -u asis_fp.py TST0001",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "대상 아님",
+   "na_lines": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "err_lines": [],
+   "head": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "tail": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ]
+  },
+  {
+   "no": 3,
+   "file": "tools/Harness/verify/asis_live_auto.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "런처 구동 끔",
+   "pre": null,
+   "cmd": "python.exe -u asis_live_auto.py TST0001 --mode off",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "대상 아님",
+   "na_lines": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "err_lines": [],
+   "head": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "tail": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ]
+  },
+  {
+   "no": 4,
+   "file": "tools/Harness/verify/asis_live_doc.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "화면 ID 1개",
+   "pre": null,
+   "cmd": "python.exe -u asis_live_doc.py TST0001",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "대상 아님",
+   "na_lines": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "err_lines": [],
+   "head": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "tail": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ]
+  },
+  {
+   "no": 5,
+   "file": "tools/Harness/verify/asis_live_rows.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "화면 ID 1개",
+   "pre": null,
+   "cmd": "python.exe -u asis_live_rows.py TST0001",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "대상 아님",
+   "na_lines": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "err_lines": [],
+   "head": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "tail": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ]
+  },
+  {
+   "no": 6,
+   "file": "tools/Harness/verify/asis_sp_src.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "SP 이름 인자",
+   "pre": null,
+   "cmd": "python.exe -u asis_sp_src.py DBO.TST0001_GET",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "대상 아님",
+   "na_lines": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "err_lines": [],
+   "head": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "tail": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ]
+  },
+  {
+   "no": 7,
+   "file": "tools/Harness/verify/asislive_scan.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "인자 없는 도구(출력만 사본으로)",
+   "pre": null,
+   "cmd": "python.exe -u asislive_scan.py --out <사본>\\_na_out.json",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "대상 아님",
+   "na_lines": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "err_lines": [],
+   "head": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "tail": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ]
+  },
+  {
+   "no": 8,
+   "file": "tools/Harness/verify/backlog_types.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "인자 없는 도구",
+   "pre": null,
+   "cmd": "python.exe -u backlog_types.py",
+   "rc": 1,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "오류 종료",
+   "na_lines": [],
+   "err_lines": [
+    "Traceback (most recent call last):",
+    "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\LG\\\\AppData\\\\Local\\\\Temp\\\\vmo_na_run\\\\T08\\\\Doc\\\\verify\\\\_proof_backlog_detail.csv'"
+   ],
+   "head": [
+    "Traceback (most recent call last):",
+    "  File \"C:\\Projects\\NSCM\\tools/Harness/verify/backlog_types.py\", line 138, in <module>",
+    "    sys.exit(main())"
+   ],
+   "tail": [
+    "                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\LG\\\\AppData\\\\Local\\\\Temp\\\\vmo_na_run\\\\T08\\\\Doc\\\\verify\\\\_proof_backlog_detail.csv'"
+   ],
+   "err_class": "unknown",
+   "proposal": "",
+   "err_cause": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\LG\\\\AppData\\\\Local\\\\Temp\\\\vmo_na_run\\\\T08\\\\Doc\\\\verify\\\\_proof_backlog_detail.csv'",
+   "err_at": "tools/Harness/verify/backlog_types.py:87"
+  },
+  {
+   "no": 9,
+   "file": "tools/Harness/verify/checklist_run.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "CheckList 전체 실행은 묶음 항목 35 흐름 시험 몫. --gate 는 해소 결과 파일이 없으면 설계상 종료 코드 1(AS-IS 와 무관)이라 자기 시험",
+   "pre": null,
+   "cmd": "python.exe -u checklist_run.py --selftest",
+   "rc": 0,
+   "timeout": false,
+   "sec": 2.0,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "PASS 차단 13(전체): run_verify 1회, 분류 0회, 종료 코드 13 ",
+    "PASS 차단 13(수정분): run_verify 1회, 분류 0회, 종료 코드 13 ",
+    "PASS 차단 13(재수행): run_verify 1회, 분류 0회, 종료 코드 13 "
+   ],
+   "tail": [
+    "PASS 정상 0: 분류 1회 ",
+    "selftest OK"
+   ]
+  },
+  {
+   "no": 10,
+   "file": "tools/Harness/verify/chkspeed_scan.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "인자 없는 도구(출력만 사본으로)",
+   "pre": null,
+   "cmd": "python.exe -u chkspeed_scan.py --out <사본>\\_na_out.json",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "[chkspeed_scan] 묶음 0개 ·  · 예외 0 → C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_na_run\\T10\\_na_out.json"
+   ],
+   "tail": [
+    "[chkspeed_scan] 묶음 0개 ·  · 예외 0 → C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_na_run\\T10\\_na_out.json"
+   ]
+  },
+  {
+   "no": 11,
+   "file": "tools/Harness/verify/combo_branch_filter.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "화면 ID 1개",
+   "pre": null,
+   "cmd": "python.exe -u combo_branch_filter.py TST0001",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "대상 아님",
+   "na_lines": [
+    "combo_branch_filter: 대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "err_lines": [],
+   "head": [
+    "combo_branch_filter: 대상 아님(신규 프로젝트, 플랜 3.8.2)",
+    "[]"
+   ],
+   "tail": [
+    "combo_branch_filter: 대상 아님(신규 프로젝트, 플랜 3.8.2)",
+    "[]"
+   ]
+  },
+  {
+   "no": 12,
+   "file": "tools/Harness/verify/dedup_general.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "AI 판단 호출 없이 대상만",
+   "pre": null,
+   "cmd": "python.exe -u dedup_general.py --dry",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "[중복 정리] 규칙 0개 · 항목 0건 · 이번 판단 규칙 0개(항목 0건 · AI 호출 0회) · 재사용 0개"
+   ],
+   "tail": [
+    "[중복 정리] 규칙 0개 · 항목 0건 · 이번 판단 규칙 0개(항목 0건 · AI 호출 0회) · 재사용 0개"
+   ]
+  },
+  {
+   "no": 13,
+   "file": "tools/Harness/verify/dedup_same_measure.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "화면 ID 1개",
+   "pre": null,
+   "cmd": "python.exe -u dedup_same_measure.py TST0001",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "TST0001 원장 3행 · 같은 측정 묶음으로 옮길 행 0 · 대표 0"
+   ],
+   "tail": [
+    "TST0001 원장 3행 · 같은 측정 묶음으로 옮길 행 0 · 대표 0"
+   ]
+  },
+  {
+   "no": 14,
+   "file": "tools/Harness/verify/dedup_screen.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "AI 판단 호출 없이 대상만",
+   "pre": null,
+   "cmd": "python.exe -u dedup_screen.py TST0001 --dry",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "[중복 정리 TST0001] 원장 3행 · 규칙 3개 · 이번 판단 규칙 3개(AI 호출 0회) · 재사용 0개"
+   ],
+   "tail": [
+    "[중복 정리 TST0001] 원장 3행 · 규칙 3개 · 이번 판단 규칙 3개(AI 호출 0회) · 재사용 0개"
+   ]
+  },
+  {
+   "no": 15,
+   "file": "tools/Harness/verify/doc_proof.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "인자 없는 도구",
+   "pre": null,
+   "cmd": "python.exe -u doc_proof.py",
+   "rc": 1,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "오류 종료",
+   "na_lines": [],
+   "err_lines": [
+    "Traceback (most recent call last):",
+    "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\LG\\\\AppData\\\\Local\\\\Temp\\\\vmo_na_run\\\\T15\\\\Doc\\\\verify\\\\defects_classified.csv'"
+   ],
+   "head": [
+    "Traceback (most recent call last):",
+    "  File \"C:\\Projects\\NSCM\\tools/Harness/verify/doc_proof.py\", line 227, in <module>",
+    "    sys.exit(main())"
+   ],
+   "tail": [
+    "         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\LG\\\\AppData\\\\Local\\\\Temp\\\\vmo_na_run\\\\T15\\\\Doc\\\\verify\\\\defects_classified.csv'"
+   ],
+   "err_class": "unknown",
+   "proposal": "",
+   "err_cause": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\LG\\\\AppData\\\\Local\\\\Temp\\\\vmo_na_run\\\\T15\\\\Doc\\\\verify\\\\defects_classified.csv'",
+   "err_at": "tools/Harness/verify/doc_proof.py:27"
+  },
+  {
+   "no": 16,
+   "file": "tools/Harness/verify/engine_selfcheck.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "전체 검사 금지 지시(묶음 끝 VMO 게이트)라 빠른 검사",
+   "pre": null,
+   "cmd": "python.exe -u engine_selfcheck.py --quick",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "[selfcheck] quick · 0.0초 · PY_COMPILE 0(신규 0) · PY_UNDEF 0(신규 0) · CTRL_CHARS 0(신규 0) · JS_SYNTAX 0(신규 0) · SPEC_SIZE 0(신규 0)",
+    "[selfcheck] PASS → Doc/verify/_engine_selfcheck.json"
+   ],
+   "tail": [
+    "[selfcheck] quick · 0.0초 · PY_COMPILE 0(신규 0) · PY_UNDEF 0(신규 0) · CTRL_CHARS 0(신규 0) · JS_SYNTAX 0(신규 0) · SPEC_SIZE 0(신규 0)",
+    "[selfcheck] PASS → Doc/verify/_engine_selfcheck.json"
+   ]
+  },
+  {
+   "no": 17,
+   "file": "tools/Harness/verify/evidence_check.py",
+   "kind": "검증 도구 Python",
+   "mode": "import",
+   "why": "입력 = AI 검토 봉투 파일(시험 프로젝트에 없음). 없는 봉투는 설계상 종료 코드 2(AS-IS 와 무관)라 모듈 읽기만",
+   "pre": null,
+   "cmd": "python.exe -u -c import sys; sys.path.insert(0, 'C:\\\\Projects\\\\NSCM\\\\tools/Harness/verify'); sys.path.insert(0, 'C:\\\\Projects\\\\NSCM\\\\tools\\\\Harness'); import evidence_check as m; print(\"모듈 읽음, 이름 %d개\" % len([k for k in dir(m) if not k.startswith(\"_\")]))",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "모듈 읽음, 이름 11개"
+   ],
+   "tail": [
+    "모듈 읽음, 이름 11개"
+   ]
+  },
+  {
+   "no": 18,
+   "file": "tools/Harness/verify/expect_rows.py",
+   "kind": "검증 도구 Python",
+   "mode": "import",
+   "why": "실행 진입점 없는 모듈. 읽기만",
+   "pre": null,
+   "cmd": "python.exe -u -c import sys; sys.path.insert(0, 'C:\\\\Projects\\\\NSCM\\\\tools/Harness/verify'); sys.path.insert(0, 'C:\\\\Projects\\\\NSCM\\\\tools\\\\Harness'); import expect_rows as m; print(\"모듈 읽음, 이름 %d개\" % len([k for k in dir(m) if not k.startswith(\"_\")]))",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "모듈 읽음, 이름 20개"
+   ],
+   "tail": [
+    "모듈 읽음, 이름 20개"
+   ]
+  },
+  {
+   "no": 19,
+   "file": "tools/Harness/verify/facts_append_tables.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "화면 ID 1개",
+   "pre": null,
+   "cmd": "python.exe -u facts_append_tables.py TST0001",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "대상 아님",
+   "na_lines": [
+    "TST0001: 저장 SP 새 키 표 대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "err_lines": [],
+   "head": [
+    "TST0001: 저장 SP 새 키 표 대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "tail": [
+    "TST0001: 저장 SP 새 키 표 대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ]
+  },
+  {
+   "no": 20,
+   "file": "tools/Harness/verify/facts_cellclear.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "화면 ID 1개",
+   "pre": null,
+   "cmd": "python.exe -u facts_cellclear.py TST0001",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "대상 아님",
+   "na_lines": [
+    "TST0001: 셀 초기화 대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "err_lines": [],
+   "head": [
+    "TST0001: 셀 초기화 대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "tail": [
+    "TST0001: 셀 초기화 대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ]
+  },
+  {
+   "no": 21,
+   "file": "tools/Harness/verify/facts_combovalues.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "화면 ID 1개",
+   "pre": null,
+   "cmd": "python.exe -u facts_combovalues.py TST0001",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "대상 아님",
+   "na_lines": [
+    "TST0001: AS-IS 콤보 원천 값 대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "err_lines": [],
+   "head": [
+    "TST0001: AS-IS 콤보 원천 값 대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "tail": [
+    "TST0001: AS-IS 콤보 원천 값 대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ]
+  },
+  {
+   "no": 22,
+   "file": "tools/Harness/verify/facts_popup_accounts.py",
+   "kind": "검증 도구 Python",
+   "mode": "import",
+   "why": "계정 2개 run 폴더가 있어야 실행. 모듈 읽기만",
+   "pre": null,
+   "cmd": "python.exe -u -c import sys; sys.path.insert(0, 'C:\\\\Projects\\\\NSCM\\\\tools/Harness/verify'); sys.path.insert(0, 'C:\\\\Projects\\\\NSCM\\\\tools\\\\Harness'); import facts_popup_accounts as m; print(\"모듈 읽음, 이름 %d개\" % len([k for k in dir(m) if not k.startswith(\"_\")]))",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "모듈 읽음, 이름 6개"
+   ],
+   "tail": [
+    "모듈 읽음, 이름 6개"
+   ]
+  },
+  {
+   "no": 23,
+   "file": "tools/Harness/verify/facts_prereq.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "화면 ID 1개",
+   "pre": null,
+   "cmd": "python.exe -u facts_prereq.py TST0001",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "대상 아님",
+   "na_lines": [
+    "TST0001: 선행 칸 대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "err_lines": [],
+   "head": [
+    "TST0001: 선행 칸 대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "tail": [
+    "TST0001: 선행 칸 대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ]
+  },
+  {
+   "no": 24,
+   "file": "tools/Harness/verify/g2_asis.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "대상 아님 판정이 DB 실행보다 먼저",
+   "pre": null,
+   "cmd": "python.exe -u g2_asis.py TST0001 s b x.json C v",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "대상 아님",
+   "na_lines": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "err_lines": [],
+   "head": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "tail": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ]
+  },
+  {
+   "no": 25,
+   "file": "tools/Harness/verify/gen_param_map_manual.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "화면 ID 1개",
+   "pre": null,
+   "cmd": "python.exe -u gen_param_map_manual.py TST0001",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "대상 아님",
+   "na_lines": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "err_lines": [],
+   "head": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "tail": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ]
+  },
+  {
+   "no": 26,
+   "file": "tools/Harness/verify/grid_absent_guard.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "화면 ID 1개",
+   "pre": null,
+   "cmd": "python.exe -u grid_absent_guard.py TST0001",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "합계 0행(파일 안 씀)"
+   ],
+   "tail": [
+    "합계 0행(파일 안 씀)"
+   ]
+  },
+  {
+   "no": 27,
+   "file": "tools/Harness/verify/improve_discover.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "인자 없는 도구(출력만 사본으로)",
+   "pre": null,
+   "cmd": "python.exe -u improve_discover.py --out <사본>\\_na_out.json",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [
+    "[discover] 최근 3일 ·  · 예외 0 · 원천 오류 0 → _na_out.json"
+   ],
+   "head": [
+    "[discover] 최근 3일 ·  · 예외 0 · 원천 오류 0 → _na_out.json"
+   ],
+   "tail": [
+    "[discover] 최근 3일 ·  · 예외 0 · 원천 오류 0 → _na_out.json"
+   ]
+  },
+  {
+   "no": 28,
+   "file": "tools/Harness/verify/judge_popup_selftest.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "자기 시험 전용 파일",
+   "pre": null,
+   "cmd": "python.exe -u judge_popup_selftest.py --selftest",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "PASS 변수 선언 → 클래스(메서드별)",
+    "PASS 대입 → 클래스",
+    "PASS 같은 메서드·같은 변수·다른 클래스 = 제외"
+   ],
+   "tail": [
+    "PASS T605 다른 화면 재료는 쓰지 않음",
+    "selftest 22/22"
+   ]
+  },
+  {
+   "no": 29,
+   "file": "tools/Harness/verify/llm_desc.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "Claude 호출 없이 대상만",
+   "pre": null,
+   "cmd": "python.exe -u llm_desc.py TST0001 --dry",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "[설명 문장] 정리 문장 없는 행 1 · 작성 대상 1 · 묶음 1개"
+   ],
+   "tail": [
+    "[설명 문장] 정리 문장 없는 행 1 · 작성 대상 1 · 묶음 1개"
+   ]
+  },
+  {
+   "no": 30,
+   "file": "tools/Harness/verify/make_ui_test_sheet.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "화면 ID 1개",
+   "pre": null,
+   "cmd": "python.exe -u make_ui_test_sheet.py TST0001",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.5,
+   "status": "대상 아님",
+   "na_lines": [
+    "UI 테스트 Sheet: 대상 아님(TST0001 · SCP·SSP 화면만 Doc\\UI_TEST(SCP&SSP) 에 생성)"
+   ],
+   "err_lines": [],
+   "head": [
+    "UI 테스트 Sheet: 대상 아님(TST0001 · SCP·SSP 화면만 Doc\\UI_TEST(SCP&SSP) 에 생성)"
+   ],
+   "tail": [
+    "UI 테스트 Sheet: 대상 아님(TST0001 · SCP·SSP 화면만 Doc\\UI_TEST(SCP&SSP) 에 생성)"
+   ]
+  },
+  {
+   "no": 31,
+   "file": "tools/Harness/verify/pattern_coverage.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "화면 ID 1개",
+   "pre": {
+    "cmd": "gen_expect.py TST0001",
+    "rc": 0,
+    "timeout": false,
+    "tail": [
+     "TST0001: 자동 행 0 {} · env -(sheet_columns 단일 Division 칸 없음 → 기본 계정·기본 조건)",
+     "합계 0행 · 화면 1"
+    ]
+   },
+   "cmd": "python.exe -u pattern_coverage.py TST0001",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "[실측 2026-12-05 19:32:02] TST0001(기대값 요구 원장) 패턴 31개: 미적용 31",
+    "  자동 행 생성 0 · 소비 0 · 손 행 대체 0 · 권한 제외 0 · 측정 결과 없음",
+    "  생성 12-05 19:32 · 원장 12-05 18:14 ⚠ 원장이 생성보다 이전 — 지금 자동 행은 아직 측정 안 됨(다음 CheckList 에서 측정)"
+   ],
+   "tail": [
+    "  생성 12-05 19:32 · 원장 12-05 18:14 ⚠ 원장이 생성보다 이전 — 지금 자동 행은 아직 측정 안 됨(다음 CheckList 에서 측정)",
+    "  → Doc\\verify\\TST0001\\pattern_coverage.csv"
+   ]
+  },
+  {
+   "no": 32,
+   "file": "tools/Harness/verify/pkg_asis_map.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "대상 아님 판정이 DB 읽기보다 먼저",
+   "pre": null,
+   "cmd": "python.exe -u pkg_asis_map.py TST0001",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "대상 아님",
+   "na_lines": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "err_lines": [],
+   "head": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "tail": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ]
+  },
+  {
+   "no": 33,
+   "file": "tools/Harness/verify/port_review.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "이식 목록(코드, AI 없음)",
+   "pre": null,
+   "cmd": "python.exe -u port_review.py TST0001 --plan",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "대상 아님",
+   "na_lines": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "err_lines": [],
+   "head": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "tail": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ]
+  },
+  {
+   "no": 34,
+   "file": "tools/Harness/verify/proof_backlog.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "화면 ID 1개",
+   "pre": null,
+   "cmd": "python.exe -u proof_backlog.py TST0001",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "[proof_backlog] TST0001: mapping_trace_instances.csv 없음 — 분모를 만들 수 없음(미측정) · mapping_trace.py TST0001 먼저",
+    "[proof_backlog] 2026-12-05 19:32:02 · 화면 1 · 검사 단위 0 · 증명됨 0 · 조치 필요 0 · 그 밖 0 → Doc/verify/_proof_backlog.md"
+   ],
+   "tail": [
+    "[proof_backlog] TST0001: mapping_trace_instances.csv 없음 — 분모를 만들 수 없음(미측정) · mapping_trace.py TST0001 먼저",
+    "[proof_backlog] 2026-12-05 19:32:02 · 화면 1 · 검사 단위 0 · 증명됨 0 · 조치 필요 0 · 그 밖 0 → Doc/verify/_proof_backlog.md"
+   ]
+  },
+  {
+   "no": 35,
+   "file": "tools/Harness/verify/row_probe.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "행 재측정은 E2E 실행(run_verify --only)이라 자기 시험. 없는 행 지정은 설계상 종료 코드 3",
+   "pre": null,
+   "cmd": "python.exe -u row_probe.py --selftest",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "selftest OK"
+   ],
+   "tail": [
+    "selftest OK"
+   ]
+  },
+  {
+   "no": 36,
+   "file": "tools/Harness/verify/run_docs_batch.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "시험 화면 1개",
+   "pre": null,
+   "cmd": "python.exe -u run_docs_batch.py --only TST0001 --workers 1",
+   "rc": 1,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "오류 종료",
+   "na_lines": [],
+   "err_lines": [
+    "Traceback (most recent call last):",
+    "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\LG\\\\AppData\\\\Local\\\\Temp\\\\vmo_na_run\\\\T36\\\\Doc\\\\verify\\\\_doc_proof_rows.csv'"
+   ],
+   "head": [
+    "Traceback (most recent call last):",
+    "  File \"C:\\Projects\\NSCM\\tools/Harness/verify/run_docs_batch.py\", line 64, in <module>",
+    "    main()"
+   ],
+   "tail": [
+    "         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\LG\\\\AppData\\\\Local\\\\Temp\\\\vmo_na_run\\\\T36\\\\Doc\\\\verify\\\\_doc_proof_rows.csv'"
+   ],
+   "err_class": "unknown",
+   "proposal": "",
+   "err_cause": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\LG\\\\AppData\\\\Local\\\\Temp\\\\vmo_na_run\\\\T36\\\\Doc\\\\verify\\\\_doc_proof_rows.csv'",
+   "err_at": "tools/Harness/verify/run_docs_batch.py:25"
+  },
+  {
+   "no": 37,
+   "file": "tools/Harness/verify/safe_io.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "공용 함수 파일(실행 진입점 = 자기 시험)",
+   "pre": null,
+   "cmd": "python.exe -u safe_io.py --selftest",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "PASS 없는 파일 읽기 = []",
+    "PASS 새 파일 쓰기 = 'w'",
+    "PASS 다시 읽기"
+   ],
+   "tail": [
+    "PASS 있는 파일을 못 읽으면 예외(빈 목록으로 넘기지 않음)",
+    "[safe_io selftest] PASS 6/6"
+   ]
+  },
+  {
+   "no": 38,
+   "file": "tools/Harness/verify/save_audit.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "화면 ID 1개",
+   "pre": null,
+   "cmd": "python.exe -u save_audit.py TST0001",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "대상 아님",
+   "na_lines": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "err_lines": [],
+   "head": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "tail": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ]
+  },
+  {
+   "no": 39,
+   "file": "tools/Harness/verify/save_diff.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "계획만(--run 없음, DB 실행 없음)",
+   "pre": null,
+   "cmd": "python.exe -u save_diff.py TST0001",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "대상 아님",
+   "na_lines": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "err_lines": [],
+   "head": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "tail": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ]
+  },
+  {
+   "no": 40,
+   "file": "tools/Harness/verify/save_diff_targets.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "화면 ID 1개",
+   "pre": null,
+   "cmd": "python.exe -u save_diff_targets.py TST0001",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "대상 아님",
+   "na_lines": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "err_lines": [],
+   "head": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "tail": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ]
+  },
+  {
+   "no": 41,
+   "file": "tools/Harness/verify/scenario_env.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "화면 ID 1개",
+   "pre": null,
+   "cmd": "python.exe -u scenario_env.py TST0001",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "대상 아님",
+   "na_lines": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "err_lines": [],
+   "head": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "tail": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ]
+  },
+  {
+   "no": 42,
+   "file": "tools/Harness/verify/set_llm_review.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "현재 값 출력만(ON/OFF 쓰기 없음)",
+   "pre": null,
+   "cmd": "python.exe -u set_llm_review.py",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "AI 검토 = 끔 · 단계 (없음) · 모델 VM 워크벤치 모델 · effort  · 화면당 상한 없음  (C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_na_run\\T42\\vibe\\harness.json)"
+   ],
+   "tail": [
+    "AI 검토 = 끔 · 단계 (없음) · 모델 VM 워크벤치 모델 · effort  · 화면당 상한 없음  (C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_na_run\\T42\\vibe\\harness.json)"
+   ]
+  },
+  {
+   "no": 43,
+   "file": "tools/Harness/verify/sources_extract.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "원천 1종",
+   "pre": null,
+   "cmd": "python.exe -u sources_extract.py --only dm",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.6,
+   "status": "대상 아님",
+   "na_lines": [
+    "AS-IS 결함, 갭 분석 원천 추출 대상 아님(신규 프로젝트, 플랜 3.8.2) · 기대값 원천 = 요구 원장 C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_na_run\\T43\\Doc\\spec_src"
+   ],
+   "err_lines": [],
+   "head": [
+    "AS-IS 결함, 갭 분석 원천 추출 대상 아님(신규 프로젝트, 플랜 3.8.2) · 기대값 원천 = 요구 원장 C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_na_run\\T43\\Doc\\spec_src"
+   ],
+   "tail": [
+    "AS-IS 결함, 갭 분석 원천 추출 대상 아님(신규 프로젝트, 플랜 3.8.2) · 기대값 원천 = 요구 원장 C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_na_run\\T43\\Doc\\spec_src"
+   ]
+  },
+  {
+   "no": 44,
+   "file": "tools/Harness/verify/sp_dml_check.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "화면 ID 1개",
+   "pre": null,
+   "cmd": "python.exe -u sp_dml_check.py TST0001",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "대상 아님",
+   "na_lines": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "err_lines": [],
+   "head": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ],
+   "tail": [
+    "대상 아님(신규 프로젝트, 플랜 3.8.2)"
+   ]
+  },
+  {
+   "no": 45,
+   "file": "tools/Harness/verify/toolhealth_scan.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "인자 없는 도구(출력만 사본으로)",
+   "pre": null,
+   "cmd": "python.exe -u toolhealth_scan.py --out <사본>\\_na_out.json",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "[toolhealth_scan] 묶음 0개 ·  · 예외 0 → C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_na_run\\T45\\_na_out.json"
+   ],
+   "tail": [
+    "[toolhealth_scan] 묶음 0개 ·  · 예외 0 → C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_na_run\\T45\\_na_out.json"
+   ]
+  },
+  {
+   "no": 46,
+   "file": "tools/Harness/verify/trace_all.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "인자 없는 도구",
+   "pre": null,
+   "cmd": "python.exe -u trace_all.py --no-syn",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "대상 아님",
+   "na_lines": [
+    "- 화면 0 (추적 실패 0) · 대조표 행 0 · **검증완료 0** · **FAIL 0** · **미검증 0**(미검증 행의 검사 사유 중 검사기 없음·실행 경로 없음 0건 — 행당 여러 검사) · 미구현 0 · 해당없음 0"
+   ],
+   "err_lines": [],
+   "head": [
+    "# 전 화면 대조표 검증 커버리지 — 2026-12-05 19:32",
+    "> 대조표(FE `__asis-mapping__.md` + 요구 원장)의 행마다 검증 결과가 있는지. **미검증·FE 대조표 없음·시노님 문제는 완료가 아니다.** 상세 = `Doc/verify/<ID>/mapping_trace.md`",
+    "- 화면 0 (추적 실패 0) · 대조표 행 0 · **검증완료 0** · **FAIL 0** · **미검증 0**(미검증 행의 검사 사유 중 검사기 없음·실행 경로 없음 0건 — 행당 여러 검사) · 미구현 0 · 해당없음 0"
+   ],
+   "tail": [
+    "- FE 대조표 없는 화면 0 · 시노님/권한 문제 있는 화면 0 (문제 행 0)",
+    "→ Doc/verify/_trace_all.md"
+   ]
+  },
+  {
+   "no": 47,
+   "file": "tools/Harness/verify/unverified_resolve.py",
+   "kind": "검증 도구 Python",
+   "mode": "run",
+   "why": "분류만(재측정 없음)",
+   "pre": null,
+   "cmd": "python.exe -u unverified_resolve.py TST0001 --no-rerun",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "== 미검증 해소 1단계(분류·자동 재측정) TST0001 · 라운드 1 · 2026-12-05 19:32:03 ==",
+    "[세부 1/3] 분류: 미검증 0행 · 담당 ",
+    "[세부 2/3] 자동 재측정 건너뜀(--no-rerun)"
+   ],
+   "tail": [
+    "@@LINK 📋 미검증 분류|C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_na_run\\T47\\Doc\\verify\\TST0001\\unverified_triage.md",
+    "[OK] 미검증 0"
+   ]
+  },
+  {
+   "no": 48,
+   "file": "tools/E2E/lib/asisdelete.selftest.js",
+   "kind": "E2E lib JavaScript",
+   "mode": "run",
+   "why": "자기 시험 파일(실행 진입점)",
+   "pre": null,
+   "cmd": "node asisdelete.selftest.js",
+   "rc": 1,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "오류 종료",
+   "na_lines": [],
+   "err_lines": [
+    "Error: Cannot find module 'C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_na_run\\T48\\fe\\node_modules\\typescript'"
+   ],
+   "head": [
+    "node:internal/modules/cjs/loader:1568",
+    "  throw err;",
+    "  ^"
+   ],
+   "tail": [
+    "}",
+    "Node.js v24.22.2"
+   ],
+   "err_class": "known",
+   "proposal": "20261205185346_SELF",
+   "err_cause": "lib selftest typescript 경로: 신규 프로젝트에 FE node_modules 없으면 실패",
+   "err_at": "tools/E2E/lib/asisdelete.selftest.js:4"
+  },
+  {
+   "no": 49,
+   "file": "tools/E2E/lib/btnpopup.selftest.js",
+   "kind": "E2E lib JavaScript",
+   "mode": "run",
+   "why": "자기 시험 파일(실행 진입점)",
+   "pre": null,
+   "cmd": "node btnpopup.selftest.js",
+   "rc": 1,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "오류 종료",
+   "na_lines": [],
+   "err_lines": [
+    "Error: Cannot find module 'C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_na_run\\T49\\fe\\node_modules\\typescript'"
+   ],
+   "head": [
+    "node:internal/modules/cjs/loader:1568",
+    "  throw err;",
+    "  ^"
+   ],
+   "tail": [
+    "}",
+    "Node.js v24.22.2"
+   ],
+   "err_class": "known",
+   "proposal": "20261205185346_SELF",
+   "err_cause": "lib selftest typescript 경로: 신규 프로젝트에 FE node_modules 없으면 실패",
+   "err_at": "tools/E2E/lib/btnpopup.selftest.js:3"
+  },
+  {
+   "no": 50,
+   "file": "tools/E2E/lib/cellclear.selftest.js",
+   "kind": "E2E lib JavaScript",
+   "mode": "run",
+   "why": "자기 시험 파일(실행 진입점)",
+   "pre": null,
+   "cmd": "node cellclear.selftest.js",
+   "rc": 1,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "오류 종료",
+   "na_lines": [],
+   "err_lines": [
+    "Error: Cannot find module 'C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_na_run\\T50\\fe\\node_modules\\typescript'"
+   ],
+   "head": [
+    "node:internal/modules/cjs/loader:1568",
+    "  throw err;",
+    "  ^"
+   ],
+   "tail": [
+    "}",
+    "Node.js v24.22.2"
+   ],
+   "err_class": "known",
+   "proposal": "20261205185346_SELF",
+   "err_cause": "lib selftest typescript 경로: 신규 프로젝트에 FE node_modules 없으면 실패",
+   "err_at": "tools/E2E/lib/cellclear.selftest.js:3"
+  },
+  {
+   "no": 51,
+   "file": "tools/E2E/lib/cellclear.ts",
+   "kind": "E2E lib TypeScript",
+   "mode": "import",
+   "why": "실행 진입점 없는 lib 모듈. typescript 변환 뒤 읽기",
+   "pre": null,
+   "cmd": "node -e typescript cellclear.ts",
+   "rc": 0,
+   "timeout": false,
+   "sec": 7.1,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "모듈 읽음, 내보낸 이름 3개: judgeCellClear, staleKids, judgeSubClear"
+   ],
+   "tail": [
+    "모듈 읽음, 내보낸 이름 3개: judgeCellClear, staleKids, judgeSubClear"
+   ]
+  },
+  {
+   "no": 52,
+   "file": "tools/E2E/lib/celledit.ts",
+   "kind": "E2E lib TypeScript",
+   "mode": "import",
+   "why": "실행 진입점 없는 lib 모듈. typescript 변환 뒤 읽기",
+   "pre": null,
+   "cmd": "node -e typescript celledit.ts",
+   "rc": 0,
+   "timeout": false,
+   "sec": 7.0,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "모듈 읽음, 내보낸 이름 3개: judgeEditorText, judgeKeepQty, judgeMonthSum"
+   ],
+   "tail": [
+    "모듈 읽음, 내보낸 이름 3개: judgeEditorText, judgeKeepQty, judgeMonthSum"
+   ]
+  },
+  {
+   "no": 53,
+   "file": "tools/E2E/lib/cellfill.ts",
+   "kind": "E2E lib TypeScript",
+   "mode": "import",
+   "why": "실행 진입점 없는 lib 모듈. typescript 변환 뒤 읽기",
+   "pre": null,
+   "cmd": "node -e typescript cellfill.ts",
+   "rc": 0,
+   "timeout": false,
+   "sec": 7.0,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "모듈 읽음, 내보낸 이름 1개: judgeFill"
+   ],
+   "tail": [
+    "모듈 읽음, 내보낸 이름 1개: judgeFill"
+   ]
+  },
+  {
+   "no": 54,
+   "file": "tools/E2E/lib/condcol.ts",
+   "kind": "E2E lib TypeScript",
+   "mode": "import",
+   "why": "실행 진입점 없는 lib 모듈. typescript 변환 뒤 읽기",
+   "pre": null,
+   "cmd": "node -e typescript condcol.ts",
+   "rc": 0,
+   "timeout": false,
+   "sec": 7.0,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "모듈 읽음, 내보낸 이름 3개: stemCol, pickCondCol, chooseCondCol"
+   ],
+   "tail": [
+    "모듈 읽음, 내보낸 이름 3개: stemCol, pickCondCol, chooseCondCol"
+   ]
+  },
+  {
+   "no": 55,
+   "file": "tools/E2E/lib/excelcheck.ts",
+   "kind": "E2E lib TypeScript",
+   "mode": "import",
+   "why": "실행 진입점 없는 lib 모듈. typescript 변환 뒤 읽기",
+   "pre": null,
+   "cmd": "node -e typescript excelcheck.ts",
+   "rc": 0,
+   "timeout": false,
+   "sec": 6.9,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "모듈 읽음, 내보낸 이름 6개: judgeForm, judgeBadUpload, judgeBlankUpload, judgeFormBucket, judgeFormTwoRow, judgeUploadBlock"
+   ],
+   "tail": [
+    "모듈 읽음, 내보낸 이름 6개: judgeForm, judgeBadUpload, judgeBlankUpload, judgeFormBucket, judgeFormTwoRow, judgeUploadBlock"
+   ]
+  },
+  {
+   "no": 56,
+   "file": "tools/E2E/lib/extrabtn.selftest.js",
+   "kind": "E2E lib JavaScript",
+   "mode": "run",
+   "why": "자기 시험 파일(실행 진입점)",
+   "pre": null,
+   "cmd": "node extrabtn.selftest.js",
+   "rc": 1,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "오류 종료",
+   "na_lines": [],
+   "err_lines": [
+    "Error: Cannot find module 'C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_na_run\\T56\\fe\\node_modules\\typescript'"
+   ],
+   "head": [
+    "node:internal/modules/cjs/loader:1568",
+    "  throw err;",
+    "  ^"
+   ],
+   "tail": [
+    "}",
+    "Node.js v24.22.2"
+   ],
+   "err_class": "known",
+   "proposal": "20261205185346_SELF",
+   "err_cause": "lib selftest typescript 경로: 신규 프로젝트에 FE node_modules 없으면 실패",
+   "err_at": "tools/E2E/lib/extrabtn.selftest.js:3"
+  },
+  {
+   "no": 57,
+   "file": "tools/E2E/lib/extrabtn.ts",
+   "kind": "E2E lib TypeScript",
+   "mode": "import",
+   "why": "실행 진입점 없는 lib 모듈. typescript 변환 뒤 읽기",
+   "pre": null,
+   "cmd": "node -e typescript extrabtn.ts",
+   "rc": 0,
+   "timeout": false,
+   "sec": 6.7,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "모듈 읽음, 내보낸 이름 2개: extraButtons, judgeBtnClick"
+   ],
+   "tail": [
+    "모듈 읽음, 내보낸 이름 2개: extraButtons, judgeBtnClick"
+   ]
+  },
+  {
+   "no": 58,
+   "file": "tools/E2E/lib/griddisp.selftest.js",
+   "kind": "E2E lib JavaScript",
+   "mode": "run",
+   "why": "자기 시험 파일(실행 진입점)",
+   "pre": null,
+   "cmd": "node griddisp.selftest.js",
+   "rc": 1,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "오류 종료",
+   "na_lines": [],
+   "err_lines": [
+    "Error: Cannot find module 'C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_na_run\\T58\\fe\\node_modules\\typescript'"
+   ],
+   "head": [
+    "node:internal/modules/cjs/loader:1568",
+    "  throw err;",
+    "  ^"
+   ],
+   "tail": [
+    "}",
+    "Node.js v24.22.2"
+   ],
+   "err_class": "known",
+   "proposal": "20261205185346_SELF",
+   "err_cause": "lib selftest typescript 경로: 신규 프로젝트에 FE node_modules 없으면 실패",
+   "err_at": "tools/E2E/lib/griddisp.selftest.js:3"
+  },
+  {
+   "no": 59,
+   "file": "tools/E2E/lib/griddisp.ts",
+   "kind": "E2E lib TypeScript",
+   "mode": "import",
+   "why": "실행 진입점 없는 lib 모듈. typescript 변환 뒤 읽기",
+   "pre": null,
+   "cmd": "node -e typescript griddisp.ts",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.3,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "모듈 읽음, 내보낸 이름 16개: judgeSentinel, judgeCountLabel, judgeColOrder, judgeEditMode, judgeEditAfterSearch, judgeZeroShow, isPastPeriod, isGrayBg"
+   ],
+   "tail": [
+    "모듈 읽음, 내보낸 이름 16개: judgeSentinel, judgeCountLabel, judgeColOrder, judgeEditMode, judgeEditAfterSearch, judgeZeroShow, isPastPeriod, isGrayBg"
+   ]
+  },
+  {
+   "no": 60,
+   "file": "tools/E2E/lib/inputcheck.selftest.js",
+   "kind": "E2E lib JavaScript",
+   "mode": "run",
+   "why": "자기 시험 파일(실행 진입점)",
+   "pre": null,
+   "cmd": "node inputcheck.selftest.js",
+   "rc": 1,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "오류 종료",
+   "na_lines": [],
+   "err_lines": [
+    "Error: Cannot find module 'C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_na_run\\T60\\fe\\node_modules\\typescript'"
+   ],
+   "head": [
+    "node:internal/modules/cjs/loader:1568",
+    "  throw err;",
+    "  ^"
+   ],
+   "tail": [
+    "}",
+    "Node.js v24.22.2"
+   ],
+   "err_class": "known",
+   "proposal": "20261205185346_SELF",
+   "err_cause": "lib selftest typescript 경로: 신규 프로젝트에 FE node_modules 없으면 실패",
+   "err_at": "tools/E2E/lib/inputcheck.selftest.js:3"
+  },
+  {
+   "no": 61,
+   "file": "tools/E2E/lib/insertrowconds.selftest.js",
+   "kind": "E2E lib JavaScript",
+   "mode": "run",
+   "why": "자기 시험 파일(실행 진입점)",
+   "pre": null,
+   "cmd": "node insertrowconds.selftest.js",
+   "rc": 1,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "오류 종료",
+   "na_lines": [],
+   "err_lines": [
+    "Error: Cannot find module 'C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_na_run\\T61\\fe\\node_modules\\typescript'"
+   ],
+   "head": [
+    "node:internal/modules/cjs/loader:1568",
+    "  throw err;",
+    "  ^"
+   ],
+   "tail": [
+    "}",
+    "Node.js v24.22.2"
+   ],
+   "err_class": "known",
+   "proposal": "20261205185346_SELF",
+   "err_cause": "lib selftest typescript 경로: 신규 프로젝트에 FE node_modules 없으면 실패",
+   "err_at": "tools/E2E/lib/insertrowconds.selftest.js:3"
+  },
+  {
+   "no": 62,
+   "file": "tools/E2E/lib/labeltrans.ts",
+   "kind": "E2E lib TypeScript",
+   "mode": "import",
+   "why": "실행 진입점 없는 lib 모듈. typescript 변환 뒤 읽기",
+   "pre": null,
+   "cmd": "node -e typescript labeltrans.ts",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.3,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "모듈 읽음, 내보낸 이름 2개: labelVariants, msgTexts"
+   ],
+   "tail": [
+    "모듈 읽음, 내보낸 이름 2개: labelVariants, msgTexts"
+   ]
+  },
+  {
+   "no": 63,
+   "file": "tools/E2E/lib/lookupguard.ts",
+   "kind": "E2E lib TypeScript",
+   "mode": "import",
+   "why": "실행 진입점 없는 lib 모듈. typescript 변환 뒤 읽기",
+   "pre": null,
+   "cmd": "node -e typescript lookupguard.ts",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.3,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "모듈 읽음, 내보낸 이름 2개: lookupGuard, judgeLookup"
+   ],
+   "tail": [
+    "모듈 읽음, 내보낸 이름 2개: lookupGuard, judgeLookup"
+   ]
+  },
+  {
+   "no": 64,
+   "file": "tools/E2E/lib/mergecheck.ts",
+   "kind": "E2E lib TypeScript",
+   "mode": "import",
+   "why": "실행 진입점 없는 lib 모듈. typescript 변환 뒤 읽기",
+   "pre": null,
+   "cmd": "node -e typescript mergecheck.ts",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.3,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "모듈 읽음, 내보낸 이름 6개: judgeHierMerge, judgeMergeInput, emptyOverrideLine, judgeMergeDelete, judgeNewRowMerge, judgeRestore"
+   ],
+   "tail": [
+    "모듈 읽음, 내보낸 이름 6개: judgeHierMerge, judgeMergeInput, emptyOverrideLine, judgeMergeDelete, judgeNewRowMerge, judgeRestore"
+   ]
+  },
+  {
+   "no": 65,
+   "file": "tools/E2E/lib/newrow.selftest.js",
+   "kind": "E2E lib JavaScript",
+   "mode": "run",
+   "why": "자기 시험 파일(실행 진입점)",
+   "pre": null,
+   "cmd": "node newrow.selftest.js",
+   "rc": 1,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "오류 종료",
+   "na_lines": [],
+   "err_lines": [
+    "Error: Cannot find module 'C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_na_run\\T65\\fe\\node_modules\\typescript'"
+   ],
+   "head": [
+    "node:internal/modules/cjs/loader:1568",
+    "  throw err;",
+    "  ^"
+   ],
+   "tail": [
+    "}",
+    "Node.js v24.22.2"
+   ],
+   "err_class": "known",
+   "proposal": "20261205185346_SELF",
+   "err_cause": "lib selftest typescript 경로: 신규 프로젝트에 FE node_modules 없으면 실패",
+   "err_at": "tools/E2E/lib/newrow.selftest.js:3"
+  },
+  {
+   "no": 66,
+   "file": "tools/E2E/lib/newrow.ts",
+   "kind": "E2E lib TypeScript",
+   "mode": "import",
+   "why": "실행 진입점 없는 lib 모듈. typescript 변환 뒤 읽기",
+   "pre": null,
+   "cmd": "node -e typescript newrow.ts",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.3,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "모듈 읽음, 내보낸 이름 7개: judgeRequired, judgeDup, asisInsertNoop, asisDeleteStmts, asisDeleteNewOnly, asisInsertGuard, asisInsertRowConds"
+   ],
+   "tail": [
+    "모듈 읽음, 내보낸 이름 7개: judgeRequired, judgeDup, asisInsertNoop, asisDeleteStmts, asisDeleteNewOnly, asisInsertGuard, asisInsertRowConds"
+   ]
+  },
+  {
+   "no": 67,
+   "file": "tools/E2E/lib/numguard.ts",
+   "kind": "E2E lib TypeScript",
+   "mode": "import",
+   "why": "실행 진입점 없는 lib 모듈. typescript 변환 뒤 읽기",
+   "pre": null,
+   "cmd": "node -e typescript numguard.ts",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.3,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "모듈 읽음, 내보낸 이름 7개: stripComments, parseNumCond, numConds, numGuard, evalNum, numPlans, countGuard"
+   ],
+   "tail": [
+    "모듈 읽음, 내보낸 이름 7개: stripComments, parseNumCond, numConds, numGuard, evalNum, numPlans, countGuard"
+   ]
+  },
+  {
+   "no": 68,
+   "file": "tools/E2E/lib/periodasis.selftest.js",
+   "kind": "E2E lib JavaScript",
+   "mode": "run",
+   "why": "자기 시험 파일(실행 진입점)",
+   "pre": null,
+   "cmd": "node periodasis.selftest.js",
+   "rc": 1,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "오류 종료",
+   "na_lines": [],
+   "err_lines": [
+    "Error: Cannot find module 'C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_na_run\\T68\\fe\\node_modules\\typescript'"
+   ],
+   "head": [
+    "node:internal/modules/cjs/loader:1568",
+    "  throw err;",
+    "  ^"
+   ],
+   "tail": [
+    "}",
+    "Node.js v24.22.2"
+   ],
+   "err_class": "known",
+   "proposal": "20261205185346_SELF",
+   "err_cause": "lib selftest typescript 경로: 신규 프로젝트에 FE node_modules 없으면 실패",
+   "err_at": "tools/E2E/lib/periodasis.selftest.js:3"
+  },
+  {
+   "no": 69,
+   "file": "tools/E2E/lib/popk3.selftest.js",
+   "kind": "E2E lib JavaScript",
+   "mode": "run",
+   "why": "자기 시험 파일(실행 진입점)",
+   "pre": null,
+   "cmd": "node popk3.selftest.js",
+   "rc": 1,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "오류 종료",
+   "na_lines": [],
+   "err_lines": [
+    "Error: Cannot find module 'C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_na_run\\T69\\fe\\node_modules\\typescript'"
+   ],
+   "head": [
+    "node:internal/modules/cjs/loader:1568",
+    "  throw err;",
+    "  ^"
+   ],
+   "tail": [
+    "}",
+    "Node.js v24.22.2"
+   ],
+   "err_class": "known",
+   "proposal": "20261205185346_SELF",
+   "err_cause": "lib selftest typescript 경로: 신규 프로젝트에 FE node_modules 없으면 실패",
+   "err_at": "tools/E2E/lib/popk3.selftest.js:3"
+  },
+  {
+   "no": 70,
+   "file": "tools/E2E/lib/popk3.ts",
+   "kind": "E2E lib TypeScript",
+   "mode": "import",
+   "why": "실행 진입점 없는 lib 모듈. typescript 변환 뒤 읽기",
+   "pre": null,
+   "cmd": "node -e typescript popk3.ts",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.3,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "모듈 읽음, 내보낸 이름 2개: judgePopK3, popK3Keys"
+   ],
+   "tail": [
+    "모듈 읽음, 내보낸 이름 2개: judgePopK3, popK3Keys"
+   ]
+  },
+  {
+   "no": 71,
+   "file": "tools/E2E/lib/rowstate.selftest.js",
+   "kind": "E2E lib JavaScript",
+   "mode": "run",
+   "why": "자기 시험 파일(실행 진입점)",
+   "pre": null,
+   "cmd": "node rowstate.selftest.js",
+   "rc": 1,
+   "timeout": false,
+   "sec": 0.2,
+   "status": "오류 종료",
+   "na_lines": [],
+   "err_lines": [
+    "Error: Cannot find module 'C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_na_run\\T71\\fe\\node_modules\\typescript'"
+   ],
+   "head": [
+    "node:internal/modules/cjs/loader:1568",
+    "  throw err;",
+    "  ^"
+   ],
+   "tail": [
+    "}",
+    "Node.js v24.22.2"
+   ],
+   "err_class": "known",
+   "proposal": "20261205185346_SELF",
+   "err_cause": "lib selftest typescript 경로: 신규 프로젝트에 FE node_modules 없으면 실패",
+   "err_at": "tools/E2E/lib/rowstate.selftest.js:3"
+  },
+  {
+   "no": 72,
+   "file": "tools/E2E/lib/rowstate.ts",
+   "kind": "E2E lib TypeScript",
+   "mode": "import",
+   "why": "실행 진입점 없는 lib 모듈. typescript 변환 뒤 읽기",
+   "pre": null,
+   "cmd": "node -e typescript rowstate.ts",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.3,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "모듈 읽음, 내보낸 이름 10개: judgeInsertInState, judgePasteBad, judgeLike, judgeSelected, judgeAllRound, judgeTextDelete, judgeDivCands, judgePasteCode"
+   ],
+   "tail": [
+    "모듈 읽음, 내보낸 이름 10개: judgeInsertInState, judgePasteBad, judgeLike, judgeSelected, judgeAllRound, judgeTextDelete, judgeDivCands, judgePasteCode"
+   ]
+  },
+  {
+   "no": 73,
+   "file": "tools/E2E/lib/savecheck.selftest.js",
+   "kind": "E2E lib JavaScript",
+   "mode": "run",
+   "why": "자기 시험 파일(실행 진입점)",
+   "pre": null,
+   "cmd": "node savecheck.selftest.js",
+   "rc": 1,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "오류 종료",
+   "na_lines": [],
+   "err_lines": [
+    "Error: Cannot find module 'C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_na_run\\T73\\fe\\node_modules\\typescript'"
+   ],
+   "head": [
+    "node:internal/modules/cjs/loader:1568",
+    "  throw err;",
+    "  ^"
+   ],
+   "tail": [
+    "}",
+    "Node.js v24.22.2"
+   ],
+   "err_class": "known",
+   "proposal": "20261205185346_SELF",
+   "err_cause": "lib selftest typescript 경로: 신규 프로젝트에 FE node_modules 없으면 실패",
+   "err_at": "tools/E2E/lib/savecheck.selftest.js:4"
+  },
+  {
+   "no": 74,
+   "file": "tools/E2E/lib/savecheck.ts",
+   "kind": "E2E lib TypeScript",
+   "mode": "import",
+   "why": "실행 진입점 없는 lib 모듈. typescript 변환 뒤 읽기",
+   "pre": null,
+   "cmd": "node -e typescript savecheck.ts",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.3,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "모듈 읽음, 내보낸 이름 9개: diffSnap, judgeRowCount, judgeAudit, linkedSummary, judgeHistory, judgeHistValues, judgeTwice, judgeSaveTime"
+   ],
+   "tail": [
+    "모듈 읽음, 내보낸 이름 9개: diffSnap, judgeRowCount, judgeAudit, linkedSummary, judgeHistory, judgeHistValues, judgeTwice, judgeSaveTime"
+   ]
+  },
+  {
+   "no": 75,
+   "file": "tools/E2E/lib/saveerr.ts",
+   "kind": "E2E lib TypeScript",
+   "mode": "import",
+   "why": "실행 진입점 없는 lib 모듈. typescript 변환 뒤 읽기",
+   "pre": null,
+   "cmd": "node -e typescript saveerr.ts",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.3,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "모듈 읽음, 내보낸 이름 22개: splitTop, callArgs, evalArg, tplRegex, matchTpl, sumCrossPlan, methodRange, resetAfter"
+   ],
+   "tail": [
+    "모듈 읽음, 내보낸 이름 22개: splitTop, callArgs, evalArg, tplRegex, matchTpl, sumCrossPlan, methodRange, resetAfter"
+   ]
+  },
+  {
+   "no": 76,
+   "file": "tools/E2E/lib/savepath.selftest.js",
+   "kind": "E2E lib JavaScript",
+   "mode": "run",
+   "why": "자기 시험 파일(실행 진입점)",
+   "pre": null,
+   "cmd": "node savepath.selftest.js",
+   "rc": 1,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "오류 종료",
+   "na_lines": [],
+   "err_lines": [
+    "Error: Cannot find module 'C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_na_run\\T76\\fe\\node_modules\\typescript'"
+   ],
+   "head": [
+    "node:internal/modules/cjs/loader:1568",
+    "  throw err;",
+    "  ^"
+   ],
+   "tail": [
+    "}",
+    "Node.js v24.22.2"
+   ],
+   "err_class": "known",
+   "proposal": "20261205185346_SELF",
+   "err_cause": "lib selftest typescript 경로: 신규 프로젝트에 FE node_modules 없으면 실패",
+   "err_at": "tools/E2E/lib/savepath.selftest.js:3"
+  },
+  {
+   "no": 77,
+   "file": "tools/E2E/lib/savepath.ts",
+   "kind": "E2E lib TypeScript",
+   "mode": "import",
+   "why": "실행 진입점 없는 lib 모듈. typescript 변환 뒤 읽기",
+   "pre": null,
+   "cmd": "node -e typescript savepath.ts",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.2,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "모듈 읽음, 내보낸 이름 4개: judgeSaveFail, judgeCancel, judgeSpinner, judgePaste"
+   ],
+   "tail": [
+    "모듈 읽음, 내보낸 이름 4개: judgeSaveFail, judgeCancel, judgeSpinner, judgePaste"
+   ]
+  },
+  {
+   "no": 78,
+   "file": "tools/E2E/lib/shellcheck.selftest.js",
+   "kind": "E2E lib JavaScript",
+   "mode": "run",
+   "why": "자기 시험 파일(실행 진입점)",
+   "pre": null,
+   "cmd": "node shellcheck.selftest.js",
+   "rc": 1,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "오류 종료",
+   "na_lines": [],
+   "err_lines": [
+    "Error: Cannot find module 'C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_na_run\\T78\\fe\\node_modules\\typescript'"
+   ],
+   "head": [
+    "node:internal/modules/cjs/loader:1568",
+    "  throw err;",
+    "  ^"
+   ],
+   "tail": [
+    "}",
+    "Node.js v24.22.2"
+   ],
+   "err_class": "known",
+   "proposal": "20261205185346_SELF",
+   "err_cause": "lib selftest typescript 경로: 신규 프로젝트에 FE node_modules 없으면 실패",
+   "err_at": "tools/E2E/lib/shellcheck.selftest.js:3"
+  },
+  {
+   "no": 79,
+   "file": "tools/E2E/lib/shellcheck.ts",
+   "kind": "E2E lib TypeScript",
+   "mode": "import",
+   "why": "실행 진입점 없는 lib 모듈. typescript 변환 뒤 읽기",
+   "pre": null,
+   "cmd": "node -e typescript shellcheck.ts",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.3,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "모듈 읽음, 내보낸 이름 7개: judgeOpen, judgeTabName, judgeSearchBtn, judgeInitVals, judgeVersionAfterDiv, judgePeriodGarbage, judgePeriodReverse"
+   ],
+   "tail": [
+    "모듈 읽음, 내보낸 이름 7개: judgeOpen, judgeTabName, judgeSearchBtn, judgeInitVals, judgeVersionAfterDiv, judgePeriodGarbage, judgePeriodReverse"
+   ]
+  },
+  {
+   "no": 80,
+   "file": "tools/E2E/lib/sumcheck.ts",
+   "kind": "E2E lib TypeScript",
+   "mode": "import",
+   "why": "실행 진입점 없는 lib 모듈. typescript 변환 뒤 읽기",
+   "pre": null,
+   "cmd": "node -e typescript sumcheck.ts",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.2,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "모듈 읽음, 내보낸 이름 1개: judgeSum"
+   ],
+   "tail": [
+    "모듈 읽음, 내보낸 이름 1개: judgeSum"
+   ]
+  },
+  {
+   "no": 81,
+   "file": "tools/E2E/lib/viewcheck.ts",
+   "kind": "E2E lib TypeScript",
+   "mode": "import",
+   "why": "실행 진입점 없는 lib 모듈. typescript 변환 뒤 읽기",
+   "pre": null,
+   "cmd": "node -e typescript viewcheck.ts",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.3,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "모듈 읽음, 내보낸 이름 3개: judgeDivCols, overlaps, judgeLayout"
+   ],
+   "tail": [
+    "모듈 읽음, 내보낸 이름 3개: judgeDivCols, overlaps, judgeLayout"
+   ]
+  },
+  {
+   "no": 82,
+   "file": "tools/E2E/gen-e2e.js",
+   "kind": "E2E 스펙 4종",
+   "mode": "run",
+   "why": "시험 화면 1개 스펙 생성",
+   "pre": null,
+   "cmd": "node gen-e2e.js TST0001",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "대상 아님",
+   "na_lines": [
+    "AS-IS 전용 검사 대상 아님 0행(AS-IS 단계 대상 아님(greenfield 신규 프로젝트, 플랜 3.8.2)) → C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_na_run\\T82\\Doc\\e2e\\specs\\_not_applicable.csv (전체 0행)"
+   ],
+   "err_lines": [],
+   "head": [
+    "  TST0001: e2e_plan.json 없음 (node ../Harness/gen.js TST0001 먼저)",
+    "스펙 0화면 × 4(smoke·crud·auth·authcrud) → C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_na_run\\T82\\Doc\\e2e\\specs  (계정×DIV 매트릭스 0행 · 색인 전체 0화면/0행)",
+    "AS-IS 전용 검사 대상 아님 0행(AS-IS 단계 대상 아님(greenfield 신규 프로젝트, 플랜 3.8.2)) → C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_na_run\\T82\\Doc\\e2e\\specs\\_not_applicable.csv (전체 0행)"
+   ],
+   "tail": [
+    "스펙 0화면 × 4(smoke·crud·auth·authcrud) → C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_na_run\\T82\\Doc\\e2e\\specs  (계정×DIV 매트릭스 0행 · 색인 전체 0화면/0행)",
+    "AS-IS 전용 검사 대상 아님 0행(AS-IS 단계 대상 아님(greenfield 신규 프로젝트, 플랜 3.8.2)) → C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_na_run\\T82\\Doc\\e2e\\specs\\_not_applicable.csv (전체 0행)"
+   ]
+  }
+ ],
+ "items_11_16": [
+  {
+   "no": "I11",
+   "file": "tools/VibeManager/vm-wizard-panel.js, vm-tobe-propose.js needsFromSpec",
+   "kind": "항목 11 마법사 필요 기능(요구 원장 화면 패턴 수)",
+   "mode": "run",
+   "why": "항목 11~16 도구(사본 1개에서 순서대로)",
+   "cmd": "node -e <tools/VibeManager/vm-wizard-panel.js, vm-tobe-propose.js needsFromSpec>",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "화면 3, 패턴 3, 필요 기능 8, 필수 8"
+   ],
+   "tail": [
+    "화면 3, 패턴 3, 필요 기능 8, 필수 8"
+   ]
+  },
+  {
+   "no": "I12",
+   "file": "tools/VibeManager/vm-project-create.js check",
+   "kind": "항목 12 마법사 9번 점검(요구 원장 생성기 1화면)",
+   "mode": "run",
+   "why": "항목 11~16 도구(사본 1개에서 순서대로)",
+   "cmd": "node -e <tools/VibeManager/vm-project-create.js check>",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.2,
+   "status": "대상 아님",
+   "na_lines": [
+    "도구 0/0 있음, 팩 selftest 실행 0(종료 코드 0 0), 대상 아님 5, 요구 원장 통과(TST0001 행 8, 미해결 3)"
+   ],
+   "err_lines": [],
+   "head": [
+    "요구 원장 통과 TST0001 행 8, 미해결 3(원장 전체 행 68, 미해결 44)",
+    "도구 0/0 있음, 팩 selftest 실행 0(종료 코드 0 0), 대상 아님 5, 요구 원장 통과(TST0001 행 8, 미해결 3)"
+   ],
+   "tail": [
+    "요구 원장 통과 TST0001 행 8, 미해결 3(원장 전체 행 68, 미해결 44)",
+    "도구 0/0 있음, 팩 selftest 실행 0(종료 코드 0 0), 대상 아님 5, 요구 원장 통과(TST0001 행 8, 미해결 3)"
+   ]
+  },
+  {
+   "no": "I13",
+   "file": "tools/VibeManager/vm-tobe-propose.js propose, check",
+   "kind": "항목 13 TO-BE 구성 제안(요구 원장 → 3안, 확정 조합 경고)",
+   "mode": "run",
+   "why": "항목 11~16 도구(사본 1개에서 순서대로)",
+   "cmd": "node -e <tools/VibeManager/vm-tobe-propose.js propose, check>",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "제안 3안, 제외 14안, 필요 기능 8, 확정 조합 경고 0"
+   ],
+   "tail": [
+    "제안 3안, 제외 14안, 필요 기능 8, 확정 조합 경고 0"
+   ]
+  },
+  {
+   "no": "I14",
+   "file": "tools/packs/spec/doc-spec/gen/spec_project.py",
+   "kind": "항목 14 요구 원장 → Fact Pack 투영",
+   "mode": "run",
+   "why": "항목 11~16 도구(사본 1개에서 순서대로)",
+   "cmd": "spec_project.py --project <사본> --test-confirm",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "Fact Pack 투영 → C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_na_run\\ITEMS\\Doc\\spec\\screens (시험용 자동 확정)",
+    "  screens.csv      원장 초안 3 → 투영 원천 행 3",
+    "  controls.csv     원장 - → 투영 원천 행 0"
+   ],
+   "tail": [
+    "  rules.csv        원장 초안 8 → 투영 원천 행 8",
+    "  화면 3개, 전환 화면 건너뜀 0개, 대응 파일 없는 규칙 0"
+   ]
+  },
+  {
+   "no": "I15",
+   "file": "tools/Harness/verify/ledger.py",
+   "kind": "항목 15 원장(기대값 원천 = 요구 원장)",
+   "mode": "run",
+   "why": "항목 11~16 도구(사본 1개에서 순서대로)",
+   "cmd": "ledger.py TST0001",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "  [WARN] Doc/verify/_oracle_class.csv 없음 — 전 행 oracle_class=HOLD(python tools/Harness/verify/oracle_class.py --init)",
+    "  적용성: UNKNOWN 112",
+    "TST0001: 112행 → C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_na_run\\ITEMS\\Doc\\verify\\TST0001\\verify_ledger.csv"
+   ],
+   "tail": [
+    "  RULE_SCREEN 95 · CONFIRMED 17",
+    "  [WARN] 요구 원장 투영 없음: C:\\Users\\LG\\AppData\\Local\\Temp\\vmo_na_run\\ITEMS\\Doc\\spec_src\\screens\\TST0001\\actions.csv — ASIS 행 0 (요구 원장 생성 선행 필요)"
+   ]
+  },
+  {
+   "no": "I16",
+   "file": "tools/Harness/verify/mapping_trace.py",
+   "kind": "항목 16 대조표(기대값 원천 = 요구 원장)",
+   "mode": "run",
+   "why": "항목 11~16 도구(사본 1개에서 순서대로)",
+   "cmd": "mapping_trace.py TST0001",
+   "rc": 0,
+   "timeout": false,
+   "sec": 0.1,
+   "status": "정상 종료",
+   "na_lines": [],
+   "err_lines": [],
+   "head": [
+    "TST0001: 대조표 2행(FE 0 · 액션 2) → 인스턴스 2 — 행 미검증 2 | 인스턴스 NOT_RUN 2 → Doc/verify/TST0001/mapping_trace.md"
+   ],
+   "tail": [
+    "TST0001: 대조표 2행(FE 0 · 액션 2) → 인스턴스 2 — 행 미검증 2 | 인스턴스 NOT_RUN 2 → Doc/verify/TST0001/mapping_trace.md"
+   ]
+  }
+ ]
+}

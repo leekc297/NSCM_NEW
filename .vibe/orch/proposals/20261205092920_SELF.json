@@ -1,0 +1,30 @@
+{
+  "id": "20261205092920_SELF",
+  "at": "2026-12-05T09:29:20+09:00",
+  "ms": 1796430560235,
+  "source": "self",
+  "status": "pending",
+  "sig": "selftest_all.js 축 팩 이름 검사가 tobebe 축에 springbootn mybatis 만 허용",
+  "title": "selftest_all.js 축 팩 이름 검사가 tobeBe 축에 springboot35-mybatis 만 허용",
+  "evidence": "tools/packs/selftest_all.js checkPack: axis.nscm !== n.name 이면 FAIL. contract_v1.json axes tobeBe nscm = springboot35-mybatis, 이 팩 name = express-mssql",
+  "targets": [
+    "tools/packs/selftest_all.js",
+    "tools/packs/contract_v1.json"
+  ],
+  "before_after": "축별 팩 이름이 nscm 값 1개만 통과 → 프로젝트별 팩(project.json packs)이면 이름 검사를 그 프로젝트 값과 비교",
+  "verify": "node tools/packs/selftest_all.js --only express-mssql : 반영 전 미측정(전체 시험 금지 지시로 실행 안 함). 이 안의 변경 뒤 기대 = 이름 불일치 FAIL 없음",
+  "rollback": "selftest_all.js 이름 비교 줄 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204233642_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

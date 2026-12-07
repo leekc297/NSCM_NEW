@@ -1,0 +1,41 @@
+{
+ "id": "20261203055421_SELF",
+ "at": "2026-12-03T05:54:21+09:00",
+ "ms": 1796244861491,
+ "source": "self",
+ "status": "pending",
+ "sig": "package.json keywords lges 설정 설명의 종전 기본 폴더 c projects nscm 문구",
+ "title": "package.json keywords 'LGES', 설정 설명의 종전 기본 폴더 'C:\\Projects\\NSCM' 문구",
+ "evidence": "tools/VibeManager/package.json 20줄 keywords 'LGES', 370줄 description '종전 기본 폴더(Windows C:\\\\Projects\\\\NSCM)'",
+ "targets": [
+  "tools/VibeManager/package.json"
+ ],
+ "before_after": "keywords 'LGES' 삭제. 370줄은 기본 폴더 해석 코드가 그 경로를 쓰면 유지, 아니면 문구 수정(코드 확인 필요)",
+ "verify": "node -e require package.json, S4 정의 정합",
+ "rollback": "문구 되돌리기",
+ "impact": "fix",
+ "level": "",
+ "levelWhy": "",
+ "incident": "",
+ "screen": "",
+ "history": [
+  {
+   "at": "2026-12-03 18:26:24",
+   "by": "사용자",
+   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
+  }
+ ],
+ "self": true,
+ "check": "FU",
+ "selfKey": "FU|20261203031528_SELF",
+ "kind": "fix",
+ "autoWaitMs": 1801473984264,
+ "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+ "park": {
+  "group": "보완",
+  "at": "2026-12-03 18:26:24",
+  "by": "사용자 지시 2026-12-03 재취합",
+  "from": "미룬 항목"
+ },
+ "autoTried": false
+}

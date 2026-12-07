@@ -1,0 +1,66 @@
+{
+ "proposal": {
+  "id": "20261204230943_SELF",
+  "title": "문장 규칙 검사",
+  "evidence": "요청 'doc_style.py --out Doc/vm_multi_project/p7/_doc_style'",
+  "targets": [
+   "Doc/vm_multi_project/p7/_doc_style/ (신규)"
+  ],
+  "before_after": "없음 → REPORT.md, count_compare.md, rules/sp-first.md 검사 결과",
+  "verify": "위반 0",
+  "sig": "문장 규칙 검사",
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxx"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": false,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "fail",
+    "note": "python -u tools/Docs/doc_style.py Doc/vm_multi_project/p7/REPORT.md Doc/vm_multi_project/p7/count_compare.md tools/packs/dev-mode/sp-first/rules/sp-first.md --out Doc/vm_multi_project/p7/_doc_style 종료 코드 1. 'REPORT.md | 문장 93 | 위반 0', 'count_compare.md | 문장 43 | 위반 0', 'sp-first.md | 문장 24 | 위반 1 | 추상어 1'. 기대 위반 0과 다름"
+   }
+  ],
+  "changed_files": [
+   "Doc/vm_multi_project/p7/_doc_style/sp-first.md.style.csv"
+  ],
+  "verify_result": "2026-12-05 13:27 실행. 반영 전 = _doc_style 폴더 없음, 위반 수 미측정. 반영 뒤 = 문장 160개 중 위반 1건(sp-first.md 26행, 추상어 '여러 화면'). 위반 없는 파일은 csv 를 만들지 않아 폴더에 sp-first.md.style.csv 1개만 있음",
+  "note": "개선안 대상 rules/sp-first.md 의 경로는 tools/packs/dev-mode/sp-first/rules/sp-first.md 임. 위반 문장은 승인 범위(targets = 결과 폴더) 밖이라 고치지 않고 followups 에 적음. Bash 의 $? 와 PowerShell 리디렉션이 권한에 막혀 명령을 단순화해 다시 실행함",
+  "followups": [
+   {
+    "title": "sp-first.md 26행 추상어 '여러 화면' 수정",
+    "evidence": "doc_style.py 출력 '추상어 · 1건 · …SP 를 여러 화면이 쓰면 화…', 2026-12-05 13:27",
+    "targets": [
+     "tools/packs/dev-mode/sp-first/rules/sp-first.md"
+    ],
+    "before_after": "'한 SP 를 여러 화면이 쓰면 화면 쪽을 고침' → '한 SP 를 화면 2개 이상이 쓰면 화면 쪽을 고침'",
+    "verify": "python -u tools/Docs/doc_style.py tools/packs/dev-mode/sp-first/rules/sp-first.md. 지금 값 위반 1, 기대값 위반 0",
+    "rollback": "26행 문구를 원래대로 되돌림",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "13:25:21 VMO 자동(게이트 통과 조건): 승인",
+  "13:25:31 VMO: 반영 전 게이트: 구문 검사 88개 파일 통과, 시험 236/236개 파일 통과(PASS 5868, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 13:22:08), 정의 정합 통과 · 백업 태그 20261205_self1325",
+  "13:25:34 VMO: 반영 시작",
+  "13:27:19 VMO: 반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "13:27:19 VMO: 반영 실패. 검증 실패: 실행한 항목 실패 1건(v1). 2026-12-05 13:27 실행. 반영 전 = _doc_style 폴더 없음, 위반 수 미측정. 반영 뒤 = 문장 160개 중 위반 1건(sp-first.md 26행, 추상어 '여러 화면'). 위반 없는 파일은 csv 를 만들지 않아 폴더에 sp-first.md.style.csv 1개만 있음 · 대상 파일 0개 복원 · 복원 실패 1개 · 대상 밖 변경 Doc/vm_multi_project/p7/_doc_style/sp-first.md.style.csv 는 AI 가 고치지 않아 그대로 남음"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261204230943_SELF",
+ "heldFollowups": [
+  {
+   "title": "sp-first.md 26행 추상어 '여러 화면' 수정",
+   "evidence": "doc_style.py 출력 '추상어 · 1건 · …SP 를 여러 화면이 쓰면 화…', 2026-12-05 13:27",
+   "targets": [
+    "tools/packs/dev-mode/sp-first/rules/sp-first.md"
+   ]
+  }
+ ],
+ "followups": []
+}

@@ -1,0 +1,36 @@
+{
+  "id": "20261204193036_REVIEW",
+  "at": "2026-12-04T19:30:36+09:00",
+  "ms": 1796380236937,
+  "source": "review",
+  "status": "pending",
+  "sig": "rn|notice dedupe resolved",
+  "title": "R18 남은 프로세스 알림이 5분마다 새 사건 파일로 쌓임: 알림 사건도 같은 서명, 같은 PID 묶음이면 횟수만 올림",
+  "evidence": "집계 incidents.topRepeats R18|orphan 618건(statuses resolved 618), R18|hold 14건. byRule R18 632건으로 전체 사건 874건 중 72%. 24시간 안 R18|orphan 사건 파일 299개인데 PID 묶음은 9종(.vibe/orch/incidents/*R18*.json 직접 셈, 2026-12-04 19:3x). 원인: orch-watch.js:76 이 notice 사건을 status 'resolved' 로 만들고, :74 중복 찾기가 resolved 를 제외함. orch-mem.js:10 주석의 'orch-watch dedupe 로 횟수만 올림' 과 다르게 동작함",
+  "targets": [
+    "tools/VibeManager/orch-watch.js"
+  ],
+  "before_after": "notice 사건은 resolved 로 생겨 중복 찾기에서 빠지므로 orch-mem 5분 점검마다 새 파일 생성 → notice 사건은 같은 rule, sig, screen 이고 evidence.pids 묶음이 같으면 dedupeMin 안에서 resolved 여도 기존 사건의 count, lastAt 만 올림. PID 묶음이 바뀌면 새 사건",
+  "verify": "python 으로 .vibe/orch/incidents 의 sig 'R18|orphan' 사건 중 최근 24시간 파일 수와 서로 다른 evidence.pids 묶음 수를 셈. 반영 전 파일 299, PID 묶음 9 → 반영 뒤 24시간 기준 파일 수가 PID 묶음 수 이하로 줄어듦(새 파일 = 묶음이 바뀔 때만). 기존 사건 count 는 1보다 커짐",
+  "rollback": "orch-watch.js 변경 줄 되돌림(git checkout tools/VibeManager/orch-watch.js)",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "중복 묶음 조건(orch-watch.js:74)이 알림 사건을 빼는 결함 1곳. 구조 변경 없음",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "kind": "fix",
+  "park": {
+    "group": "기능 추가",
+    "at": "2026-12-04 19:36:00",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801564560707,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

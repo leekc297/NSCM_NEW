@@ -1,0 +1,113 @@
+{
+  "id": "20261205_161125_R4_ALL",
+  "at": "2026-12-05T16:11:25+09:00",
+  "ms": 1796454685989,
+  "rule": "R4",
+  "ruleName": "대기 지연",
+  "title": "BATCH JOB 대기 요청 막힘. VM 멀티 프로젝트 P8 SAMWON 시범: 선행 파일 Doc/vm_multi_project/p7/GATE_PASS 없음, 만들 요청 없음",
+  "screen": "",
+  "sig": "R4|BATCH|orphan|BQ20261202_110738xxxxxxx",
+  "count": 1,
+  "repeat": null,
+  "detail": "BATCH JOB 대기 요청 VM 멀티 프로젝트 P8 SAMWON 시범: 선행 파일 Doc/vm_multi_project/p7/GATE_PASS 없음. 이 파일을 만들 요청도 줄에 없음. 사람 확인 필요(.vibe/orch/batch_requests.json)",
+  "evidence": {
+    "req": "BQ20261202_110738xxxxxxx",
+    "after": "Doc/vm_multi_project/p7/GATE_PASS",
+    "batch": "B20261202_110738xxxxxxxxxx",
+    "file": ".vibe/orch/batch_requests.json",
+    "log": ".vibe/orch/gate_blocked.jsonl"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-05T20:12:38+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-05T20:14:23+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 사용자가 2026-12-05 16:01:51 P7 남은 일을 재개 요청 BQ20261205_SAMWON_PB(선행 Doc/vm_multi_project/hold/RESUME_SAMWON_PB)로 보류함. 이 요청은 P7 GATE_PASS를 만드는 안 20261205151600_SELF를 포함하지만 gate 칸이 비어 있음. orch-batch.js:136-139 orphanOf가 gate 칸만 보고 '만들 요청 없음'으로 판정해 P8 요청 BQ20261202_110738xxxxxxx를 R4 사건으로 올림(gate_blocked.js · 개선안 등록 20261205201416_INC(자동 반영 순서 대기) · 기존 안에 더한 추가 항목 1건: 20261204025619_INC · 조치 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261205201418_INC, 20261205201420_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-05T20-12-43_claude_orch.log",
+      "sec": 90,
+      "turns": 12,
+      "costUsd": 1.0593468000000001,
+      "files": []
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "사용자가 2026-12-05 16:01:51 P7 남은 일을 재개 요청 BQ20261205_SAMWON_PB(선행 Doc/vm_multi_project/hold/RESUME_SAMWON_PB)로 보류함. 이 요청은 P7 GATE_PASS를 만드는 안 20261205151600_SELF를 포함하지만 gate 칸이 비어 있음. orch-batch.js:136-139 orphanOf가 gate 칸만 보고 '만들 요청 없음'으로 판정해 P8 요청 BQ20261202_110738xxxxxxx를 R4 사건으로 올림(gate_blocked.jsonl 6줄). P7 GATE 판정 g1은 16:08:03 실패(gate_blocked.jsonl 5줄)",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "batch_requests.json 8건, gate_blocked.jsonl, batch_orphan_seen.json, 사건 160804/161126/161246, 개선안 20261204025619_INC·20261205160550_INC 읽기, p7 폴더 목록",
+        "result": "p7/GATE_PASS 없음. gate가 p7/GATE_PASS인 요청 0건. 보류 요청 ids 110건 중 20261205151600_SELF 있음, gate=None. 같은 보류에서 R4 3건, R12 1건 발생(160804는 '의도한 보류'로 해결됨)"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 코드 변경 없음(C 등급). 20:12~20:13 python으로 batch_requests.json을 읽어 BQ20261205_SAMWON_PB gate=None, ids 110건, 20261205151600_SELF 포함을 확인함",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "사람 보류 재개 요청을 선행 GATE 파일의 생산 요청으로 인식해 뒤 단계 요청을 막힘 사건으로 올리지 않음",
+      "level": "L2",
+      "levelWhy": "R4 3건과 R12 1건은 16:01:51 보류 1번에서 동시에 생김. 고친 뒤 재발한 사례가 아니어서 L3 올림 조건(고친 뒤 재발 2건 이상)에 해당하지 않음",
+      "evidence": "orch-batch.js:136-139 orphanOf는 q.gate만 비교함. batch_requests.json BQ20261205_SAMWON_PB: after=Doc/vm_multi_project/hold/RESUME_SAMWON_PB, gate 없음, ids 110건에 20261205151600_SELF(targets Doc/vm_multi_project/p7/GATE_PASS) 포함. 사건 20261205_161125_R4_ALL, 20261205_161126_R4_ALL은 열림, 20261205_160804_R4_ALL은 '의도한 보류' 해결",
+      "targets": [
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/test/t_orch_batch.js"
+      ],
+      "before_after": "전: 보류 재개 요청에 gate가 없으면 그 선행 파일을 기다리는 요청이 '만들 요청 없음' R4 사건이 되고 카드에 '선행 결과 없음, 확인 필요'로 보임. 보류 요청 자체도 R4 사건이 됨. 후: (1) 보류 재개 요청(after가 Doc/vm_multi_project/hold/ 아래이거나 park 그룹 요청)의 ids 중 개선안 targets에 r.after가 있으면 producerOf가 그 요청을 생산 요청으로 돌려주고, orphanOf는 false. 카드에는 '선행 단계 사람 보류(재개 요청 <id>)'로 보임. (2) after가 hold/ 아래인 요청은 orphanCheck에서 사건을 올리지 않고 '재개 대기'로 표시함. (3) 보류 요청을 만들 때 묶인 안이 GATE 파일을 대상으로 하면 gate 칸을 채움",
+      "verify": "node tools/VibeManager/test/t_orch_batch.js에 시험 2개 추가. (가) 지금 batch_requests.json 사본(P8, P13, SAMWON_PB)에서 orphanOf(P8)=false, producerOf(P8).id=BQ20261205_SAMWON_PB. 반영 전 측정값: orphanOf(P8)=true(gate_blocked.jsonl 6줄 기록). (나) hold 아래 after 요청에 orphanCheck 실행 시 raise 0회. 반영 전 측정값: 1회(사건 20261205_160804_R4_ALL). 그 뒤 node tools/VibeManager/test/run_all.js 통과",
+      "rollback": "orch-batch.js와 t_orch_batch.js를 .bak 백업으로 되돌림. batch_requests.json에 채운 gate 칸은 지워도 동작이 종전과 같음",
+      "plain": "사람이 일부러 멈춘 단계 때문에 기다리는 뒤 단계는 '막힘, 확인 필요' 알림 대신 '사람 보류, 재개 대기'로 보임. 잘못되면 실제로 막힌 요청도 보류로 보여 알림이 안 옴. 되돌리면 종전처럼 알림이 옴"
+    },
+    "followups": [
+      {
+        "title": "U41 감지기(orch-usercheck.js:1133-1156)가 보류 재개 선행 파일 hold/RESUME_SAMWON_PB를 막힘 fail로 올림",
+        "evidence": "사건 20261205_161246_R12_ALL open. orch-usercheck.js:1135 주석 'orphanOf와 같은 조건'. U41이 orphanOf를 직접 부르는지는 미확인",
+        "targets": [
+          "tools/VibeManager/orch-usercheck.js"
+        ],
+        "before_after": "전: hold/ 아래 선행 파일도 fail. 후: orphanOf 개선 결과를 따르고 hold/ 아래는 '사람 보류'로 표시",
+        "verify": "U41 재현 시험에 BQ20261205_SAMWON_PB 사본을 넣고 fail 0. 반영 전 측정값 fail 1(사건 161246)",
+        "rollback": "orch-usercheck.js 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "같은 보류로 열린 사건 20261205_161126_R4_ALL(P13), 20261205_161125_R4_ALL(P8)을 '의도한 보류'로 닫기",
+        "evidence": "사건 160804는 사용자 지시(VMA)로 '의도한 보류, 조치 없음' 해결. 같은 원인의 P8, P13 사건은 open",
+        "targets": [
+          ".vibe/orch/incidents/20261205_161125_R4_ALL.json",
+          ".vibe/orch/incidents/20261205_161126_R4_ALL.json"
+        ],
+        "before_after": "전: open 2건. 후: resolved, 사유 '16:01:51 사용자 P7 보류, 재개 요청 BQ20261205_SAMWON_PB'",
+        "verify": "사건 파일 status 확인. 반영 전 open 2건",
+        "rollback": "status를 open으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "막힌 요청 사건이 풀릴 때 자동으로 닫히지 않음",
+        "evidence": "개선안 20261204025619_INC와 같은 내용. 그 안에 맡김",
+        "targets": [
+          "tools/VibeManager/orch-batch.js"
+        ],
+        "before_after": "20261204025619_INC 참조",
+        "verify": "20261204025619_INC 참조",
+        "rollback": "20261204025619_INC 참조",
+        "impact": "fix",
+        "dupOf": "20261204025619_INC"
+      }
+    ]
+  },
+  "proposal": "20261205201416_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261205201416_INC",
+    "at": "2026-12-05T20:14:23+09:00"
+  },
+  "progressAt": "2026-12-05T20:14:23+09:00"
+}

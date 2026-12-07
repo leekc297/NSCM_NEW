@@ -1,0 +1,31 @@
+{
+ "proposal": {
+  "id": "20261204194548_SELF",
+  "title": "harness.json 기본값 + 프로젝트 vibe/harness.json 덮어쓰기(3.6절)",
+  "evidence": "플랜 3.6 'CORE 기본값 + 프로젝트 vibe/harness.json 덮어쓰기. NSCM 은 지금 파일을 프로젝트 값으로 인정'(147줄). vibe-ctx.js:339~355 harnessFileOf, loadHarness 는 파일 1개만 읽음, non-legacy 기본 위치가 tools/Harness 라 마법사가 쓰는 vibe/harness.json 과 다름. vibe_ctx.py 는 CheckList 가 읽는 도구라 실행 중이면 반영 보류",
+  "targets": [
+   "tools/VibeManager/vibe-ctx.js",
+   "tools/Harness/vibe_ctx.py",
+   "tools/VibeManager/templates/project/harness.default.json",
+   "tools/VibeManager/test/t_vibe_ctx.js",
+   "tools/VibeManager/test/t_orch_hotreload.js",
+   "tools/VibeManager/test/t_project_roundtrip.js",
+   "tools/VibeManager/test/t_vm_projects.js"
+  ],
+  "before_after": "파일 1개 → 기본값 파일 위에 프로젝트 파일을 키 단위로 덮음(non-legacy). legacy-in-repo 는 종전 파일 1개 그대로",
+  "verify": "t_vibe_ctx.js 사례 추가: NSCM loadHarness 결과 JSON 전후 같음, 임시 프로젝트는 기본값 + 덮은 키. JS, PY 결과 같음",
+  "sig": "harness.json 기본값 프로젝트 vibe/harness.json 덮어쓰기 n절",
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxx"
+ },
+ "result": null,
+ "gate": null,
+ "history": [
+  "20:33:54 VMO: 반영 실패(준비 확인): 대상 파일 없음: tools/VibeManager/templates/project/harness.default.json. Claude 호출 없음 · 대상 재진단(반영 실패 진단)으로 넘김"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261204194548_SELF",
+ "heldFollowups": [],
+ "followups": []
+}

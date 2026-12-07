@@ -1,0 +1,29 @@
+{
+  "id": "20261204_143804_R12_ALL",
+  "at": "2026-12-04T14:38:04+09:00",
+  "ms": 1796362684936,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U3 사용자 행동 기록 없이 사용자 확인으로 멈춘 사건 1건(담당 VMO)",
+  "screen": "",
+  "sig": "R12|S13|U3|needUserVmo",
+  "count": 1,
+  "repeat": null,
+  "detail": "20261204_111002_R7_ALL R7 사용자 행동 기록 없음 · 다음 행동 원인 확인 이어 감 (마지막 기록 뒤 140분)",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U3|needUserVmo",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-04T15:03:22+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ]
+}

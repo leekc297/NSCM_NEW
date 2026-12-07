@@ -1,0 +1,41 @@
+{
+  "id": "20261205102545_SELF",
+  "at": "2026-12-05T10:25:45+09:00",
+  "ms": 1796433945828,
+  "source": "self",
+  "status": "pending",
+  "sig": "팩 검사기 이름 대조가 nscm 기본 팩 이름만 받음",
+  "title": "팩 검사기 이름 대조가 NSCM 기본 팩 이름만 받음",
+  "evidence": "tools/packs/selftest_all.js:75 axis.nscm !== n.name 이면 FAIL. 2026-12-05 10:24:08 express-mssql, tobe-db/mssql, 10:25:19 powerbuilder 3팩이 같은 오류로 FAIL",
+  "targets": [
+    "tools/packs/selftest_all.js",
+    "tools/packs/contract_v1.json"
+  ],
+  "before_after": "축마다 nscm 이름 1개만 허용 → contract_v1.json axes 에 팩 후보 목록(SAMWON 팩 포함)을 두거나 nscm 대조를 NSCM 프로젝트 검사에서만 수행",
+  "verify": "node tools/packs/selftest_all.js --only powerbuilder,express-mssql,mssql --no-run : 지금 팩 1/4 PASS(이름 오류 3건) → 이 변경만으로 이름 오류 0건",
+  "rollback": "selftest_all.js, contract_v1.json 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230917_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

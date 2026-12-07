@@ -1,0 +1,127 @@
+{
+  "id": "20261205161938_SELF",
+  "at": "2026-12-05T16:19:38+09:00",
+  "ms": 1796455178411,
+  "source": "self",
+  "status": "applied",
+  "sig": "요구 원장 계약 specpack_vn.json 과 fact pack 열 대응표",
+  "title": "요구 원장 계약 specpack_v1.json 과 Fact Pack 열 대응표",
+  "evidence": "플랜 3.8.1 182~197줄 파일 8종, '열 이름과 요소 키는 Fact Pack 과 맞춤'. 계약 원본 Doc/vm_multi_project/p0/factpack_v1.json",
+  "targets": [
+    "tools/packs/specpack_v1.json (신규)",
+    "Doc/vm_multi_project/p11/specpack_factpack_map.csv (신규)"
+  ],
+  "before_after": "계약 파일 없음 → screens, controls, grid_columns, actions, validations, data, rules, sources 8종 열 정의, 행 상태 열(초안, 확정, 미해결), kind 열(화면 단위 greenfield, 3.8.4). 대응표 = 요구 원장 열 ↔ factpack_v1 kinds 열",
+  "verify": "node -e 로 specpack_v1.json files 키 수 확인: 반영 전 파일 없음(16:16 ls) → 반영 뒤 기대 8",
+  "rollback": "신규 파일 2개 삭제",
+  "impact": "core",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T16:35:52+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T16:35:57+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 89개 파일 통과, 시험 238/238개 파일 통과(PASS 5892, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 16:35:39), 정의 정합 통과 · 백업 태그 20261205_self1635"
+    },
+    {
+      "at": "2026-12-05T16:36:01+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 16:38:51",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T16:40:21+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 89개 파일 통과, 시험 238/238개 파일 통과(PASS 5892, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 16:40:22",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261205164021_SELF"
+    },
+    {
+      "at": "2026-12-05T16:40:22+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 16:36:09 반영 전: node -e require specpack_v1.json → ERR MODULE_NOT_FOUND. 16:38:26 반영 뒤: files keys = 8. 자기 시험 specpack_check.js: rows 76 bad 0 unmapped 0 {요구 원장 전용:23, 같은 이름:38, 이름 다름:15}, screens kind [greenfield, conversion], row_status [초안, 확정, 미해결] · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-05T16-36-02_20261205161938SELF_claude_orch.log",
+      "sec": 165,
+      "costUsd": 1.2059238,
+      "files": [
+        "Doc/vm_multi_project/p11/specpack_factpack_map.csv",
+        "tools/packs/specpack_v1.json"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796456149209,
+  "autoFp": "6276929c8b",
+  "applyStartMs": 1796456161255,
+  "aiEndMs": 1796456327712,
+  "verifyJudge": {
+    "at": "2026-12-05T16:38:51+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 89개 파일 통과, 시험 238/238개 파일 통과(PASS 5892, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261205_self1635",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796456421128,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node -e require('./tools/packs/specpack_v1.json').files 키 수. 반영 전 MODULE_NOT_FOUND(16:36:09) → 반영 뒤 8(16:38:26): screens.csv,controls.csv,grid_columns.csv,actions.csv,validations.csv,data.csv,rules.csv,sources.csv"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/specpack_v1.json",
+      "Doc/vm_multi_project/p11/specpack_factpack_map.csv"
+    ],
+    "verify_result": "16:36:09 반영 전: node -e require specpack_v1.json → ERR MODULE_NOT_FOUND. 16:38:26 반영 뒤: files keys = 8. 자기 시험 specpack_check.js: rows 76 bad 0 unmapped 0 {요구 원장 전용:23, 같은 이름:38, 이름 다름:15}, screens kind [greenfield, conversion], row_status [초안, 확정, 미해결]",
+    "note": "신규 파일 2개만 만듦. 대응표는 UTF-8 BOM(p0 CSV와 같음). 대응표가 가리키는 Fact Pack 열은 factpack_v1.json kinds header 에 있음을 kind+scope 단위로 대조함. props.csv prop=Text/TabIndex 행은 SSP0020 에서 13행/14행 확인. 임시 검사 스크립트는 %TEMP% 에 만들고 지움.",
+    "followups": [
+      {
+        "title": "contract_v1.json excluded specLedger 를 계약 v2 로 옮김",
+        "evidence": "tools/packs/contract_v1.json 15~17줄 excluded specLedger '신규 프로젝트 팩을 만들 때 v2 에 추가함'. 이번에 specpack_v1.json 이 생김",
+        "targets": [
+          "tools/packs/contract_v1.json"
+        ],
+        "before_after": "specLedger excluded → contracts 에 specLedger(spec 파일 = tools/packs/specpack_v1.json) 추가",
+        "verify": "node -e 로 contract contracts 에 specLedger 있는지 확인: 지금 없음(excluded 에 있음, 16:38 Read) → 기대 있음",
+        "rollback": "contract_v1.json 이전 판으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205161938_SELF"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "20261204130234_SELF",
+  "at": "2026-12-04T13:02:34+09:00",
+  "ms": 1796356954623,
+  "source": "self",
+  "status": "pending",
+  "sig": "host.block 사건의 멈춘 시간 ms 이 emit 변경 뒤 기록에서 빠짐",
+  "title": "host.block 사건의 멈춘 시간(ms)이 emit 변경 뒤 기록에서 빠짐",
+  "evidence": "tools/VibeManager/host-lag.js:50 orchEv.emit('host.block', { ms: rec.ms, ... }). rec.ms 는 멈춘 시간이고 종전에는 사건 시각 ms 를 덮어썼음. 이번 변경 뒤 ms 는 기록 시각으로 남고 멈춘 시간은 사건에 남지 않음. host_block.jsonl 에는 그대로 남음",
+  "targets": [
+    "tools/VibeManager/host-lag.js",
+    "tools/VibeManager/test/t_offthread.js"
+  ],
+  "before_after": "emit('host.block', { ms: rec.ms, ... }) → emit('host.block', { blockMs: rec.ms, ... })",
+  "verify": "Grep 'host.block' .vibe/orch/events.jsonl 새 줄에 blockMs 가 있음. 반영 전 미측정",
+  "rollback": "host-lag.js 50행 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201065648_REVIEW_3",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_offthread.js"
+  ],
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

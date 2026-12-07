@@ -1,0 +1,32 @@
+{
+  "id": "20261204193045_REVIEW",
+  "at": "2026-12-04T19:30:45+09:00",
+  "ms": 1796380245330,
+  "source": "review",
+  "status": "pending",
+  "sig": "claude wait gate fields",
+  "title": "측정 추가: AI 세션 자리 대기 기록(claude.wait)에 동시 상한, 대기 시작 때 사용 중 수, 앞에 선 대기 수를 남김",
+  "evidence": "집계 claude.waits gate: 'UI 설계 내용 작성' 36건 26099.2초(중앙 708.5, 최대 1285), '분석 내용 작성' 34건 21434.8초(중앙 587). steps 에서 'UI 설계 내용 작성' 중앙 920.4초 중 순수 실행 250.4초, '분석 내용 작성' 1241.4초 중 695.7초로 소요의 절반 이상이 자리 대기. 상한 harness.json orch.jobMaxClaude = 2. workbench.js:1282 의 claude.wait 기록에는 ms_wait 만 있고 상한, 사용 중 수, 대기열 길이가 없어 상한 조정이 효과 있는지, 같은 체인 앞 화면 때문인지 가를 수 없음",
+  "targets": [
+    "tools/VibeManager/workbench.js",
+    "tools/VibeManager/orch-improve.js"
+  ],
+  "before_after": "claude.wait = wb, screen, label, ms_wait, reason, job → limit(gate.limit()), activeAtStart(gate.active()), queuedAtStart(gate.waiting()) 추가. orch-improve.js:320 집계 행에 queuedMedian 추가",
+  "verify": "python 으로 events.jsonl 의 type claude.wait 행 중 limit 키가 있는 행 수. 반영 전 전체 73행 중 0 → 반영 뒤 새 claude.wait 행마다 limit, activeAtStart, queuedAtStart 있음",
+  "rollback": "두 파일 변경 줄 되돌림",
+  "impact": "fix",
+  "level": "L1",
+  "levelWhy": "기존 이벤트에 필드 3개 추가",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "",
+    "risk": "",
+    "undo": ""
+  },
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

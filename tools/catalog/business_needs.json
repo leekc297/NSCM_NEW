@@ -1,0 +1,246 @@
+{
+  "name": "business_needs",
+  "version": 1,
+  "written_at": "2026-12-04",
+  "proposal": "20261204194528_SELF",
+  "source": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 3.11.7-4(404~412줄), 3.11.7-5(414~416줄), 결정 D27",
+  "note": "업무 7종 필수 기능, 언어·사양 영향은 플랜 표 원문. 선택 기능은 플랜 표에 없어 초안으로 추가함. 제품 문서, 팩 프로브와 대조하지 않음",
+  "feature_ref_rule": {
+    "form": "'<kinds.key>' 또는 '<kinds.key>.<grid_features.key>'",
+    "source_file": "tools/catalog/components.json",
+    "kind_ref": "components.json kinds[].key 와 일치함",
+    "grid_ref": "grid.<key> 의 key 는 components.json grid_features[].key 와 일치함",
+    "non_component": "컴포넌트 기능표 대상 밖(앱 기능, 직접 개발). required_app, optional_app 에 따로 적음"
+  },
+  "row_source_values": [
+    "플랜 초안(제품 문서, 팩 프로브 미확인)",
+    "초안 추가(플랜 표 밖, 제품 문서, 팩 프로브 미확인)"
+  ],
+  "businesses": [
+    {
+      "key": "scm_plan",
+      "label": "SCM 계획",
+      "screens": ["계획 편집 그리드", "버전 비교", "시나리오"],
+      "pattern_keys": ["plan_edit", "query_grid"],
+      "required": [
+        { "ref": "grid.virtualRows", "label": "대량 행 그리드" },
+        { "ref": "grid.multiHeader", "label": "다단 머리글" },
+        { "ref": "grid.bulkEditPaste", "label": "대량 편집·붙여넣기" },
+        { "ref": "grid.pivot", "label": "피벗" },
+        { "ref": "grid.groupSubtotal", "label": "소계" },
+        { "ref": "grid.excelIO", "label": "Excel 입출력" }
+      ],
+      "required_app": [],
+      "optional": [
+        { "ref": "grid.frozen", "label": "고정 열·행" },
+        { "ref": "grid.mergeCells", "label": "셀 병합" },
+        { "ref": "chart", "label": "계획 추이 차트" },
+        { "ref": "i18n", "label": "다국어" }
+      ],
+      "optional_app": [],
+      "stack_impact": ["계획 계산 배치(BE 배치 또는 별도 계산 서비스)", "대량 조회 성능", "DB 쪽 계산(SP) 선호"],
+      "source": "플랜 초안(제품 문서, 팩 프로브 미확인)",
+      "optional_source": "초안 추가(플랜 표 밖, 제품 문서, 팩 프로브 미확인)"
+    },
+    {
+      "key": "mes",
+      "label": "MES",
+      "screens": ["작업 지시", "실적 입력", "모니터링"],
+      "pattern_keys": ["field_input", "dashboard", "gantt", "print"],
+      "required": [
+        { "ref": "fieldDevice", "label": "현장 단말 입력(터치, 스캐너)" },
+        { "ref": "realtime", "label": "실시간 갱신" },
+        { "ref": "chart", "label": "대시보드" },
+        { "ref": "print", "label": "라벨·바코드 출력" },
+        { "ref": "schedule", "label": "간트" }
+      ],
+      "required_app": [],
+      "optional": [
+        { "ref": "grid.virtualRows", "label": "실적 대량 조회" },
+        { "ref": "i18n", "label": "다국어" }
+      ],
+      "optional_app": [],
+      "stack_impact": ["실시간 연결", "단말 화면 크기 대응", "설비 연동(OPC 등) 서비스"],
+      "source": "플랜 초안(제품 문서, 팩 프로브 미확인)",
+      "optional_source": "초안 추가(플랜 표 밖, 제품 문서, 팩 프로브 미확인)"
+    },
+    {
+      "key": "wms",
+      "label": "WMS",
+      "screens": ["입출고", "재고", "로케이션"],
+      "pattern_keys": ["field_input", "query_grid", "print"],
+      "required": [
+        { "ref": "fieldDevice", "label": "스캐너 입력" },
+        { "ref": "print", "label": "라벨 출력" },
+        { "ref": "tree", "label": "트리(창고 구조)" }
+      ],
+      "required_app": [
+        { "label": "모바일 화면", "reason": "컴포넌트 기능표 종류 13개에 없음. 반응형 화면, PWA 로 직접 개발" }
+      ],
+      "optional": [
+        { "ref": "grid.excelIO", "label": "재고 Excel 입출력" },
+        { "ref": "map", "label": "창고 위치 지도" }
+      ],
+      "optional_app": [
+        { "label": "오프라인 입력", "reason": "플랜 표 '오프라인 입력 여부'. 단말 저장 후 재전송 직접 개발" }
+      ],
+      "stack_impact": ["모바일·PWA", "오프라인 입력 여부"],
+      "source": "플랜 초안(제품 문서, 팩 프로브 미확인)",
+      "optional_source": "초안 추가(플랜 표 밖, 제품 문서, 팩 프로브 미확인)"
+    },
+    {
+      "key": "erp",
+      "label": "ERP(영업, 구매, 회계)",
+      "screens": ["마스터-디테일", "전표", "결재"],
+      "pattern_keys": ["master_detail", "query_grid", "print"],
+      "required": [
+        { "ref": "grid", "label": "마스터-디테일 그리드" },
+        { "ref": "approval", "label": "결재" },
+        { "ref": "print", "label": "보고서 출력" },
+        { "ref": "grid.excelIO", "label": "Excel 입출력" }
+      ],
+      "required_app": [
+        { "label": "다통화", "reason": "컴포넌트 기능표 종류 13개에 없음. 환율, 통화 코드 처리 직접 개발" }
+      ],
+      "optional": [
+        { "ref": "grid.groupSubtotal", "label": "전표 소계" },
+        { "ref": "form", "label": "전표 입력 폼" },
+        { "ref": "i18n", "label": "다국어" }
+      ],
+      "optional_app": [],
+      "stack_impact": ["트랜잭션 정합", "감사 이력", "권한 세분화"],
+      "source": "플랜 초안(제품 문서, 팩 프로브 미확인)",
+      "optional_source": "초안 추가(플랜 표 밖, 제품 문서, 팩 프로브 미확인)"
+    },
+    {
+      "key": "hr_payroll",
+      "label": "HR·급여",
+      "screens": ["인사 카드", "급여 계산", "평가"],
+      "pattern_keys": ["master_detail", "query_grid", "print"],
+      "required": [
+        { "ref": "form", "label": "폼 중심 입력" },
+        { "ref": "approval", "label": "결재" },
+        { "ref": "print", "label": "보고서" }
+      ],
+      "required_app": [
+        { "label": "개인정보 마스킹", "reason": "컴포넌트 기능표 종류 13개에 없음. 화면, BE 마스킹 직접 개발" }
+      ],
+      "optional": [
+        { "ref": "grid.excelIO", "label": "급여 Excel 입출력" },
+        { "ref": "i18n", "label": "다국어" }
+      ],
+      "optional_app": [],
+      "stack_impact": ["계산 배치", "개인정보 암호화", "접근 기록"],
+      "source": "플랜 초안(제품 문서, 팩 프로브 미확인)",
+      "optional_source": "초안 추가(플랜 표 밖, 제품 문서, 팩 프로브 미확인)"
+    },
+    {
+      "key": "qms",
+      "label": "QMS",
+      "screens": ["검사 기록", "부적합", "변경 통제"],
+      "pattern_keys": ["master_detail", "dashboard", "print"],
+      "required": [
+        { "ref": "chart", "label": "차트(SPC)" }
+      ],
+      "required_app": [
+        { "label": "전자서명", "reason": "컴포넌트 기능표 종류 13개에 없음. 규제(GMP 등)면 필수" },
+        { "label": "감사 이력", "reason": "컴포넌트 기능표 종류 13개에 없음. DB 이력 테이블, BE 기록 직접 개발" },
+        { "label": "첨부", "reason": "컴포넌트 기능표 파일 입출력 종류는 Excel, PDF 만 다룸. 첨부 저장 직접 개발" }
+      ],
+      "optional": [
+        { "ref": "approval", "label": "변경 통제 결재" },
+        { "ref": "print", "label": "검사 성적서 출력" }
+      ],
+      "optional_app": [],
+      "stack_impact": ["규제(GMP 등)면 전자서명·이력 필수"],
+      "source": "플랜 초안(제품 문서, 팩 프로브 미확인)",
+      "optional_source": "초안 추가(플랜 표 밖, 제품 문서, 팩 프로브 미확인)"
+    },
+    {
+      "key": "dashboard",
+      "label": "대시보드·분석",
+      "screens": ["지표", "추이", "비교"],
+      "pattern_keys": ["dashboard", "query_grid"],
+      "required": [
+        { "ref": "chart", "label": "차트·대시보드" },
+        { "ref": "pivot", "label": "피벗" }
+      ],
+      "required_app": [
+        { "label": "기간 비교", "reason": "컴포넌트 기능표 종류 13개에 없음. 조회 조건, 집계 쿼리로 직접 개발" }
+      ],
+      "optional": [
+        { "ref": "grid.excelIO", "label": "Excel 내보내기" },
+        { "ref": "realtime", "label": "지표 자동 갱신" }
+      ],
+      "optional_app": [],
+      "stack_impact": ["조회 전용 집계 테이블", "캐시"],
+      "source": "플랜 초안(제품 문서, 팩 프로브 미확인)",
+      "optional_source": "초안 추가(플랜 표 밖, 제품 문서, 팩 프로브 미확인)"
+    }
+  ],
+  "screen_patterns": [
+    {
+      "key": "query_grid",
+      "label": "조회 그리드",
+      "components": ["grid", "form", "fileIO"],
+      "grid_features": ["virtualRows", "frozen", "excelIO"],
+      "frame": ["조회 조건 영역", "버튼 영역", "공용 그리드"],
+      "source": "플랜 초안(제품 문서, 팩 프로브 미확인)"
+    },
+    {
+      "key": "master_detail",
+      "label": "마스터-디테일",
+      "components": ["grid", "form"],
+      "grid_features": ["frozen", "cellEditors", "excelIO"],
+      "frame": ["조회 조건 영역", "버튼 영역", "마스터 그리드", "디테일 그리드 또는 디테일 폼"],
+      "source": "플랜 초안(제품 문서, 팩 프로브 미확인)"
+    },
+    {
+      "key": "plan_edit",
+      "label": "계획 편집",
+      "components": ["grid", "fileIO"],
+      "grid_features": ["virtualRows", "multiHeader", "bulkEditPaste", "groupSubtotal", "frozen", "excelIO", "cellEditors"],
+      "frame": ["조회 조건 영역", "버튼 영역", "편집 그리드(기간 열 펼침)"],
+      "source": "플랜 초안(제품 문서, 팩 프로브 미확인)"
+    },
+    {
+      "key": "gantt",
+      "label": "간트",
+      "components": ["schedule", "grid"],
+      "grid_features": [],
+      "frame": ["조회 조건 영역", "버튼 영역", "작업 목록", "간트 영역"],
+      "source": "플랜 초안(제품 문서, 팩 프로브 미확인)"
+    },
+    {
+      "key": "dashboard",
+      "label": "대시보드",
+      "components": ["chart", "pivot", "realtime"],
+      "grid_features": [],
+      "frame": ["조회 조건 영역", "지표 카드", "차트 영역"],
+      "source": "플랜 초안(제품 문서, 팩 프로브 미확인)"
+    },
+    {
+      "key": "field_input",
+      "label": "단말 입력",
+      "components": ["fieldDevice", "form", "realtime"],
+      "grid_features": [],
+      "frame": ["단말 머리글", "스캔 입력칸", "큰 버튼 영역"],
+      "source": "플랜 초안(제품 문서, 팩 프로브 미확인)"
+    },
+    {
+      "key": "print",
+      "label": "출력",
+      "components": ["print", "fileIO"],
+      "grid_features": [],
+      "frame": ["조회 조건 영역", "미리 보기", "출력 버튼"],
+      "source": "플랜 초안(제품 문서, 팩 프로브 미확인)"
+    }
+  ],
+  "common_frame": {
+    "label": "공용 컴포넌트 틀",
+    "rule": "화면 패턴마다 frame 순서로 공용 컴포넌트를 배치함. NSCM 의 공용 그리드, 화면 틀 구성과 같은 방식(플랜 3.11.7-5)",
+    "parts": ["조회 조건 영역", "버튼 영역", "공용 그리드", "공용 폼", "공용 차트", "공용 출력"],
+    "target": "확정 구성으로 공용 컴포넌트 목록과 화면 패턴 템플릿이 생성 대상에 들어감(플랜 3.11.5 폴더 틀)",
+    "source": "플랜 초안(제품 문서, 팩 프로브 미확인)"
+  }
+}

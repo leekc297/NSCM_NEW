@@ -1,0 +1,95 @@
+{
+  "id": "20261205_144236_R12_ALL",
+  "at": "2026-12-05T14:42:36+09:00",
+  "ms": 1796449356023,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U32 창 로드 뒤 컨설팅 미기동 11분",
+  "screen": "",
+  "sig": "R12|S13|U32|1796448699578",
+  "count": 1,
+  "repeat": null,
+  "detail": "창 로드 2026-12-05 14:31(activations.jsonl) · 마지막 컨설팅 2026-12-02 14:14(진단 9건, 로드맵 7건, 개선안 5건 등록) · 주기 1일 · 창 로드 때 이미 주기 넘음 · 창 연 뒤 첫 실행 25분 고정(orch-consult.js init) · 지금까지 새 실행 기록 없음(.vibe/orch/consult/meta.json)",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U32|1796448699578",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-05T14:50:01+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-05T14:51:13+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 창 로드(2026-12-05 14:31:39, activations.jsonl) 때 컨설팅 주기(1일)가 이미 지났는데 orch-consult.js:211 firstDelayMs 가 실행 기록이 있으면 첫 실행을 25분 뒤(14:56:39)로 고정함. 감지기 orch-usercheck.js:975 는 주기를 넘긴 채 로드되면 10분 뒤부터 실패로 세어 14:42 에 사건이 올라옴. 창 로드 뒤 consult.* 기록 0건(events.jsonl 마지막 13:40:39 pid 34000 consult.hold). · 같은 개선안이 이미 있음 20261204091442_INC(pending, 자동 반영 순서 대기) · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261205145112_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-05T14-50-06_claude_orch.log",
+      "sec": 61,
+      "turns": 13,
+      "costUsd": 0.9004136,
+      "files": []
+    },
+    {
+      "at": "2026-12-05T15:00:28+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "창 로드(2026-12-05 14:31:39, activations.jsonl) 때 컨설팅 주기(1일)가 이미 지났는데 orch-consult.js:211 firstDelayMs 가 실행 기록이 있으면 첫 실행을 25분 뒤(14:56:39)로 고정함. 감지기 orch-usercheck.js:975 는 주기를 넘긴 채 로드되면 10분 뒤부터 실패로 세어 14:42 에 사건이 올라옴. 창 로드 뒤 consult.* 기록 0건(events.jsonl 마지막 13:40:39 pid 34000 consult.hold).",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "activations.jsonl, consult/meta.json, events.jsonl consult.* 기록, orch-consult.js 저장소본·설치본 211줄, orch-usercheck.js 965~978줄, 관련 대기 개선안 6건 상태 조회",
+        "result": "원인 = 첫 실행 25분 고정 대기. 대기 개선안 20261204075515_INC 와 원인, 대상 같음. 6건 모두 pending"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-05 14:50:33 조회. 반증 조건(창 로드 뒤 consult.start/hold 기록 있음) 확인 결과 0건. 코드 변경 없음, 시험 미실행",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "dupOf": "20261204075515_INC",
+      "level": "L2",
+      "levelWhy": "같은 원인 개선안(20261204075515_INC)이 반영 전이라 '고친 뒤 재발' 조건 0건. 사례 1건을 막는 안",
+      "title": "창 다시 로드 때 이미 컨설팅 주기를 넘었으면 25분 대신 60초 뒤 첫 실행(20261204075515_INC 와 같음)",
+      "evidence": "tools/VibeManager/orch-consult.js:211 firstDelayMs lastMs 있으면 25*60000 · 설치본 2.0.1 같은 줄 · orch-usercheck.js:975 dueAtLoad 면 A+10분부터 fail · 창 로드 14:31:39 뒤 consult.* 0건",
+      "targets": [
+        "tools/VibeManager/orch-consult.js"
+      ],
+      "before_after": "전: 기록 있으면 창 로드 뒤 25분 고정 → 후: due() 가 참이면 60초, 아니면 25분",
+      "verify": "node tools/VibeManager/test/t_orch_usercheck.js 와 orch-consult 첫 실행 시험. 지금 값 = 창 로드 14:31:39, 첫 실행 예정 14:56:39. 기대 = 주기를 넘긴 채 로드하면 1분 안에 consult.start 또는 consult.hold 기록",
+      "rollback": "orch-consult.js firstDelayMs 를 종전 줄로 되돌림"
+    },
+    "followups": [
+      {
+        "title": "U32 같은 원인 대기 개선안 6건이 12-04 07:55부터 미반영 상태로 쌓임(중복 2건 dupOf 없음)",
+        "evidence": ".vibe/orch/open_proposals.md 196, 200, 201, 204, 218, 252, 422줄 · 20261204075515_INC, 20261204044617_SELF, 20261204085704_INC, 20261204075517_INC, 20261204191632_INC, 20261205142036_INC 모두 pending, dupOf 없음",
+        "targets": [
+          ".vibe/orch/proposals/20261204085704_INC.json",
+          ".vibe/orch/proposals/20261205142036_INC.json",
+          ".vibe/orch/proposals/20261204091442_INC.json"
+        ],
+        "before_after": "전: 같은 안 여러 건 pending → 후: 중복 안에 dupOf(20261204044617_SELF, 20261204075515_INC) 적고 원 안 2건 반영 차례로 올림",
+        "verify": "open_proposals.md 에서 U32 관련 pending 건수. 지금 6건(14:50 조회). 기대 = 원 안 반영 뒤 0건. 창 로드 뒤 U32 사건 0건",
+        "rollback": "dupOf 칸 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "proposal": "20261204091442_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261204091442_INC",
+    "at": "2026-12-05T14:51:13+09:00"
+  },
+  "progressAt": "2026-12-05T14:51:13+09:00"
+}

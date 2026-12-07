@@ -1,0 +1,173 @@
+{
+  "id": "20261204204054_SELF",
+  "at": "2026-12-04T20:40:54+09:00",
+  "ms": 1796384454351,
+  "source": "self",
+  "status": "applied",
+  "sig": "harness.json 기본값 프로젝트 vibe/harness.json 덮어쓰기 n절 rn",
+  "title": "harness.json 기본값 + 프로젝트 vibe/harness.json 덮어쓰기(3.6절, 기본값 파일 신규 표시)",
+  "evidence": "플랜 3.6 'CORE 기본값 + 프로젝트 vibe/harness.json 덮어쓰기. NSCM 은 지금 파일을 프로젝트 값으로 인정'(147줄). vibe-ctx.js:410~418 harnessFileOf, 420~426 loadHarness 는 파일 1개만 읽음. non-legacy 기본 위치가 paths.tools/Harness 라 마법사가 쓰는 vibe/harness.json(templates/project/vibe/harness.json.tpl)과 다름. 기본값 파일 templates/project/harness.default.json 은 아직 없음(새로 만듦). 직전 반영 실패 = newFiles 누락으로 준비 확인 retarget(20:33:54). vibe_ctx.py 는 CheckList 가 읽는 도구라 실행 중이면 반영 보류 (반영 실패한 20261204194548_SELF 를 고친 안 · 원인 tools/VibeManager/orch-selfcheck.js:925 준비 확인이 targets 중 없는 파일 tools/VibeManager/templates/project/harness.default.json 을 retarget 으로 막음(history 20:33:54 '반영 실패(준비 확인): 대상 파일 없음'). 새로 만들 파일인데 proposal 에 newFiles 가 없음. 나머지 대상 6개는 저장소에 있음(ls 확인))",
+  "targets": [
+    "tools/VibeManager/vibe-ctx.js",
+    "tools/Harness/vibe_ctx.py",
+    "tools/VibeManager/templates/project/harness.default.json",
+    "tools/VibeManager/test/t_vibe_ctx.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_vm_projects.js",
+    "tools/VibeManager/test/t_skills.js"
+  ],
+  "before_after": "loadHarness, harnessFileOf: 파일 1개 → non-legacy 는 기본값 파일(templates/project/harness.default.json) 위에 프로젝트 vibe/harness.json 을 키 단위로 덮음. legacy-in-repo(NSCM)는 종전 tools/Harness/harness.json 1개 그대로. vibe_ctx.py 같은 규칙",
+  "verify": "node tools/VibeManager/test/t_vibe_ctx.js: 반영 전 미측정(시험 실행이 권한 확인에서 막힘) → 반영 뒤 기대 = 사례 2건 추가 통과(NSCM loadHarness 결과 JSON 반영 전후 같음, 임시 non-legacy 프로젝트 = 기본값 키 + 프로젝트 파일 덮은 키). python tools/Harness/vibe_ctx.py 결과와 JS 결과 같음",
+  "rollback": "git checkout -- tools/VibeManager/vibe-ctx.js tools/Harness/vibe_ctx.py tools/VibeManager/test/t_vibe_ctx.js tools/VibeManager/test/t_orch_hotreload.js tools/VibeManager/test/t_project_roundtrip.js tools/VibeManager/test/t_vm_projects.js, tools/VibeManager/templates/project/harness.default.json 삭제",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T20:42:09+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T20:42:23+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 86개 파일 통과, 시험 233/233개 파일 통과(PASS 5717, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 20:39:47), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261204_self2042"
+    },
+    {
+      "at": "2026-12-04T20:42:27+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04 20:46:32",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-04T20:48:13+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 86개 파일 통과, 시험 233/233개 파일 통과(PASS 5719, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vibe-ctx.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-04 20:48:15",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261204204813_SELF, 20261204204814_SELF"
+    },
+    {
+      "at": "2026-12-04T20:48:15+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-04 20:44:13 반영 전 t_vibe_ctx.js ALL PASS 53 → 20:45:18 반영 뒤 ALL PASS 55(H1, H2 추가, P1 7사례 차이 0). vibe_ctx.py --selftest ALL PASS (46). node --check vibe-ctx.js, t_vibe_ctx.js 통과. 20:46:01 t_orch_hotreload ALL PASS 40, t_project_roundtrip ALL PASS 19/19, t_vm_projects ALL PASS 39, t_skills ALL · 변경 4개 파일",
+      "log": ".vibe\\logs\\2026-12-04T20-42-30_20261204204054SELF_claude_orch.log",
+      "sec": 238,
+      "costUsd": 1.8533612,
+      "files": [
+        "tools/Harness/vibe_ctx.py",
+        "tools/VibeManager/test/t_vibe_ctx.js",
+        "tools/VibeManager/vibe-ctx.js",
+        "tools/VibeManager/templates/project/harness.default.json"
+      ]
+    },
+    {
+      "at": "2026-12-05T09:48:35+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-05T09:47:45+09:00"
+    }
+  ],
+  "newFiles": [
+    "tools/VibeManager/templates/project/harness.default.json"
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxx",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_skills.js"
+  ],
+  "repairOf": "20261204194548_SELF",
+  "repairRoot": "20261204194548_SELF",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796384526809,
+  "autoFp": "e596fb9c95",
+  "applyStartMs": 1796384547855,
+  "aiEndMs": 1796384788760,
+  "verifyJudge": {
+    "at": "2026-12-04T20:46:32+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 86개 파일 통과, 시험 233/233개 파일 통과(PASS 5719, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261204_self2042",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vibe-ctx.js"
+  ],
+  "appliedMs": 1796384893025,
+  "synced": [
+    "vibe-ctx.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_vibe_ctx.js: 반영 전 ALL PASS 53(20:44:13) → 반영 뒤 ALL PASS 55(20:45:18). 'PASS H1 NSCM loadHarness = harness.json 1개 내용(키 41), harnessFileOf 종전 경로', 'PASS H2 non-legacy 기본값 키 23개 + 프로젝트 덮은 키 repairScope=DB_FE x=1 orch.rerunMax=9 orch 키 72, harnessFile=...\\h2_vibe\\vibe\\harness.json'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "t_vibe_ctx.js P1: 'PASS P1 Python 실행 python 결과 7/7', 'PASS P1 JS·Python 5함수 7사례 값 차이 0'(non-legacy 기본값 + vibe/harness.json 사례 포함). python tools/Harness/vibe_ctx.py --selftest: ALL PASS (46)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vibe-ctx.js",
+      "tools/Harness/vibe_ctx.py",
+      "tools/VibeManager/templates/project/harness.default.json",
+      "tools/VibeManager/test/t_vibe_ctx.js"
+    ],
+    "verify_result": "2026-12-04 20:44:13 반영 전 t_vibe_ctx.js ALL PASS 53 → 20:45:18 반영 뒤 ALL PASS 55(H1, H2 추가, P1 7사례 차이 0). vibe_ctx.py --selftest ALL PASS (46). node --check vibe-ctx.js, t_vibe_ctx.js 통과. 20:46:01 t_orch_hotreload ALL PASS 40, t_project_roundtrip ALL PASS 19/19, t_vm_projects ALL PASS 39, t_skills ALL PASS 15. python tools/Docs/doc_style.py tools/VibeManager/vibe-ctx.js --quiet → 'vibe-ctx.js | 문장 9 | 위반 0 |'(반영 전 0 → 반영 뒤 0)",
+    "note": "legacy-in-repo(NSCM) = tools/Harness/harness.json 1개 그대로(H1 확인). non-legacy = templates/project/harness.default.json 위에 프로젝트 파일 키 단위 덮어쓰기(객체 키는 안쪽 키까지, 배열·값은 교체). non-legacy 프로젝트 파일 위치 = paths.harness, 없으면 vibe/harness.json(종전 paths.tools/Harness). 기본값 파일 = NSCM harness.json 에서 경로 13키, asisLiveUser, *Note 4키를 뺀 23키(orch 72키). targets 중 t_orch_hotreload.js, t_project_roundtrip.js, t_vm_projects.js, t_skills.js 는 수정 없이 통과해 고치지 않음.",
+    "followups": [
+      {
+        "title": "resolve() harnessDir 기본값과 non-legacy 프로젝트 harness 파일 위치 맞추기",
+        "evidence": "vibe-ctx.js resolve 186줄 harnessDir = val('harnessDir','harness',t('Harness')) 로 non-legacy 기본 paths.tools/Harness. 이번 안의 harnessFile, harnessFileOf(문자열 루트) 기본은 <root>/vibe/harness.json. harnessFileOf(paths()) 는 x.harnessDir 를 먼저 씀",
+        "targets": [
+          "tools/VibeManager/vibe-ctx.js",
+          "tools/Harness/vibe_ctx.py"
+        ],
+        "before_after": "non-legacy, paths.harness 없음: harnessFileOf(paths()) = tools/Harness/harness.json → vibe/harness.json(promptsDir 는 별도 유지)",
+        "verify": "node tools/VibeManager/test/t_vibe_ctx.js 에 non-legacy paths.harness 없는 사례 harnessFileOf(resolve 결과) === harnessFile() 추가. 반영 전 미측정",
+        "rollback": "git checkout -- tools/VibeManager/vibe-ctx.js tools/Harness/vibe_ctx.py",
+        "impact": "fix"
+      },
+      {
+        "title": "harness.json 직접 읽는 호출부를 loadHarness 경유로(non-legacy 기본값 합치기)",
+        "evidence": "docPathsLocal(vibe-ctx.js 104줄)과 harnessFileOf 를 쓰는 VM js 40여 파일은 readJson(harnessFileOf(...)) 로 파일 1개만 읽음. NSCM(legacy) 영향 없음",
+        "targets": [
+          "tools/VibeManager/vibe-ctx.js"
+        ],
+        "before_after": "non-legacy: 프로젝트 파일 1개 → 기본값 + 프로젝트 파일 합친 값",
+        "verify": "반영 전 미측정",
+        "rollback": "git checkout -- 대상 파일",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204204054_SELF",
+  "effectiveMs": 1796431665164,
+  "effectiveAt": "2026-12-05T09:47:45+09:00"
+}

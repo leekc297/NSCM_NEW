@@ -1,0 +1,146 @@
+{
+  "id": "20261205124735_SELF",
+  "at": "2026-12-05T12:47:35+09:00",
+  "ms": 1796442455969,
+  "source": "self",
+  "status": "applied",
+  "sig": "팩 selftest 전체 실행 기록 현재 결과 rn",
+  "title": "팩 selftest 전체 실행 기록(판정기 보완 전 현재 결과 그대로 기록)",
+  "evidence": "repair_20261204230937_SELF.json result: 12-05 12:42:31 selftest_all.js 결과는 팩 7/13, exit 1이었습니다. NSCM 7팩은 ok이고, 새 팩 6개는 팩 시험 종료 코드 0인데 selftest_all.js:75 팩 이름 검사로 ok=false 입니다. 판정기 보완은 대기 개선안 20261204233547_SELF 가 맡습니다. 앞 안은 기대값을 판정기 보완 뒤 상태로 잡아서 실패했습니다. (반영 실패한 20261204230937_SELF 를 고친 안 · 원인 반영한 기록 파일(Doc/vm_multi_project/p7/pack_selftest.json)에는 이상이 없었습니다. 실패한 것은 검증 기대값 '7 + 새 팩 전부 ok'였고, 이 값이 대상 밖 판정기 상태에 걸려 있었습니다. tools/packs/selftest_all.js:75 `if (axis && n.name !== undefined && axis.nscm !== n.name) errors.push(...)` 는 축마다 tools/packs/contract_v1.json:21~27 axes[].nscm 에 적힌 NSCM 팩 이름 1개만 받습니다. 그래서 SAMWON 용 새 팩 6개(asis-lang/powerbuilder, dev-mode/sp-first, tobe-be/express-mssql, tobe-db/mssql, tobe-fe/react19-vite-tailwind, tobe-grid/tanstack-table-v8)는 각 팩 시험이 종료 코드 0으로 끝나도 ok=false 가 됩니다. 2026-12-05 12:42:31 실행 결과는 7/13, exit 1입니다(repair_20261204230937_SELF.json result.veri)",
+  "targets": [
+    "Doc/vm_multi_project/p7/pack_selftest.json"
+  ],
+  "before_after": "파일 없음 → node tools/packs/selftest_all.js 를 반영 시각에 실행한 결과를 p5/pack_selftest.json 형식(command, started, finished, exit, sec, packs, result, stdout_tail, pass_count, pack_count, pass, pass_rule)으로 기록합니다. 여기에 baseline(p5 12-04 11:58:47 7/7), nscm_packs, new_packs(경로 기준), missing_nscm_packs, selftest_exit_by_pack, fail_cause 를 더합니다. fail_cause 에는 팩마다 errors 원문과 판정기 보완안 id 20261204233547_SELF 를 적습니다. pass_rule 에는 '판정기 보완 반영 뒤 다시 기록함'을 적습니다. 실행 결과가 FAIL 이어도 값을 고치지 않고 그대로 적습니다.",
+  "verify": "node -e 로 Doc/vm_multi_project/p7/pack_selftest.json 을 읽습니다. 반영 전에는 파일이 없습니다. 반영 뒤 기대값은 다음과 같습니다. JSON 읽기 성공. pack_count 와 pass_count 가 같은 실행의 stdout RESULT 줄 packs, pass 와 일치(12-05 12:42:31 실측 13, 7). selftest_exit_by_pack 13건. new_packs 6건(경로 기준). missing_nscm_packs 0건. pass 값이 exit==0 과 일치. 새 팩 6개 ok 여부는 기대값에 넣지 않습니다.",
+  "rollback": "Doc/vm_multi_project/p7/pack_selftest.json 을 지웁니다(새로 만든 파일).",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T12:47:56+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T12:48:03+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 236/236개 파일 통과(PASS 5868, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:45:48), 정의 정합 통과 · 백업 태그 20261205_self1247"
+    },
+    {
+      "at": "2026-12-05T12:48:06+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05T12:51:52+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 88개 파일 통과, 시험 236/236개 파일 통과(PASS 5868, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05T12:51:52+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 9건. 반영 전: node -e 읽기 결과 ENOENT, 파일 없음(2026-12-05 12:48). 반영 뒤: node tools/packs/selftest_all.js 실행 2026-12-05 12:49:27, 36.1초, exit 1. RESULT packs 13, pass 7. 출력 줄 'WROTE exit=1 packs=13 pass=7 sec=36.1 started=2026-12-05 12:49:27'. 검증 출력 'pack_count 13 RESULT.packs 13 pass_count 7 RESULT.pass 7', 'sel · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-05T12-48-08_20261205124735SELF_claude_orch.log",
+      "sec": 133,
+      "costUsd": 0.6826156000000001,
+      "files": [
+        "Doc/vm_multi_project/p7/pack_selftest.json"
+      ]
+    }
+  ],
+  "newFiles": [
+    "Doc/vm_multi_project/p7/pack_selftest.json"
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxx",
+  "kind": "fix",
+  "repairOf": "20261204230937_SELF",
+  "repairRoot": "20261204230937_SELF",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796442474151,
+  "autoFp": "9f76a1f452",
+  "applyStartMs": 1796442486975,
+  "aiEndMs": 1796442621103,
+  "verifyJudge": {
+    "at": "2026-12-05T12:50:24+09:00",
+    "verified": true,
+    "text": "실행 통과 9건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 88개 파일 통과, 시험 236/236개 파일 통과(PASS 5868, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261205_self1247",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796442712442,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node -e 로 Doc/vm_multi_project/p7/pack_selftest.json 읽음. 반영 전 ENOENT, 반영 뒤 'read ok'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 node -e readFileSync 결과 'BEFORE ENOENT'(12:48 측정)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "기대값 v4~v9 항목별 확인함"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "JSON.parse 성공, 'read ok'"
+      },
+      {
+        "n": 5,
+        "result": "pass",
+        "note": "pack_count 13 = RESULT.packs 13, pass_count 7 = RESULT.pass 7. 같은 실행의 stdout RESULT 줄과 비교함"
+      },
+      {
+        "n": 6,
+        "result": "pass",
+        "note": "selftest_exit_by_pack 13건, 종료 코드 13건 모두 0"
+      },
+      {
+        "n": 7,
+        "result": "pass",
+        "note": "new_packs 6건(경로 기준): asis-lang/powerbuilder, dev-mode/sp-first, tobe-be/express-mssql, tobe-db/mssql, tobe-fe/react19-vite-tailwind, tobe-grid/tanstack-table-v8"
+      },
+      {
+        "n": 8,
+        "result": "pass",
+        "note": "missing_nscm_packs 0건, nscm_packs 7건"
+      },
+      {
+        "n": 9,
+        "result": "pass",
+        "note": "exit 1, pass false, pass==(exit==0) true"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p7/pack_selftest.json"
+    ],
+    "verify_result": "반영 전: node -e 읽기 결과 ENOENT, 파일 없음(2026-12-05 12:48). 반영 뒤: node tools/packs/selftest_all.js 실행 2026-12-05 12:49:27, 36.1초, exit 1. RESULT packs 13, pass 7. 출력 줄 'WROTE exit=1 packs=13 pass=7 sec=36.1 started=2026-12-05 12:49:27'. 검증 출력 'pack_count 13 RESULT.packs 13 pass_count 7 RESULT.pass 7', 'selftest_exit_by_pack 13 codes [0 x13]', 'nscm_packs 7 new_packs 6', 'missing_nscm_packs 0', 'exit 1 pass false pass==(exit==0) true fail_cause 6'. 확인 시각 2026-12-05 12:50:03",
+    "note": "기록은 %TEMP%/p7_pack_selftest_rec.js 로 만듦. 첫 실행(12:48:33)은 팩을 이름으로 나눠서 tobe-db/mssql 이 asis-db/mssql 과 이름이 같아 새 팩이 5건으로 잡힘. 축과 이름을 같이 보도록 고친 뒤 다시 실행해 덮어씀. 실행 결과는 고치지 않고 FAIL(7/13, exit 1) 그대로 기록함. 새 팩 6개는 팩 시험 종료 코드 0, ok=false. 원인은 selftest_all.js:75 팩 이름 검사이고 errors 원문을 fail_cause 에 적음. 판정기 보완안 20261204233547_SELF 를 같이 적음. pass_rule 에 '판정기 보완(20261204233547_SELF) 반영 뒤 다시 기록함'을 적음. baseline 은 p5 12-04 11:58:47 7/7. 대상 밖 파일은 수정하지 않음."
+  },
+  "snap": "prop_20261205124735_SELF"
+}

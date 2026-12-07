@@ -1,0 +1,40 @@
+{
+  "id": "20261205151558_SELF",
+  "at": "2026-12-05T15:15:58+09:00",
+  "ms": 1796451358969,
+  "source": "self",
+  "status": "pending",
+  "sig": "결정 목록에 pn 줄바꿈 기준과 gate 판정 기록",
+  "title": "결정 목록에 P7 줄바꿈 기준과 GATE 판정 기록",
+  "evidence": "000556 줄바꿈 기준을 권장안으로 진행. P6 는 'P6 GATE 다시 판정' 절(492줄)에 기록. 이 파일은 세션 d352ef74 가 고치는 중이라 반영 직전 다시 읽음",
+  "targets": [
+    "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+  ],
+  "before_after": "없음 → 'P7 GATE 판정' 절: 항목(단독 CR 줄바꿈 기준, GATE 판정 결과), 선택, 근거, 되돌리는 방법",
+  "verify": "grep -n 'P7 GATE' Doc/verify/_TWO_SCREENS_DECISIONS.md: 반영 전 미측정 → 반영 뒤 1줄 이상",
+  "rollback": "추가한 절 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxg1",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  },
+  "autoWaitMs": 1801638111105
+}

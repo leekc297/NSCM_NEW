@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-04T15:03:17+09:00",
+  "end": "2026-12-04T15:08:25+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "VMA, VMU 에서 작업이 끝나면 현재는 완료 표시로 CHECK 을 추가 합니다.  완료되었을 때 표기하는 방식을 변경하고자 합니다. 완료가 되면 현재의 로고에 색감을 주어 깜빡이는 효과를 주도록 해주세요. ",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-04T15-03-17_claude_wb2.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

@@ -15,6 +15,14 @@ try:
     import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
 except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 V = os.path.join(ROOT, 'Doc', 'verify')
+# 손 기대 행 원천(개선안 20261205161955_SELF): 전환 = Doc/verify/<name>(AS-IS 문서에서 옮긴 손 행, 종전 그대로),
+#   신규(greenfield, generative, AS-IS 단계 대상 아님) = 요구 원장 ctx expectDir/<name>. 자동 행 자리(Doc/verify/<ID>/auto_expect)는 같음
+try:
+    from vibe_ctx import resolve as _vc_resolve, stage_applies as _vc_stage
+    _VC = _vc_resolve(); EXPECT_DIR = _VC['project']['expectDir']; _ST2 = _vc_stage(_VC, 2)
+    ASIS_NA = '' if _ST2.get('applies', True) else '대상 아님(%s)' % (_ST2.get('reason') or '신규 프로젝트, 플랜 3.8.2')
+except Exception: EXPECT_DIR, ASIS_NA = os.path.join(ROOT, 'Doc', 'asisfacts'), ''
+HAND_DIR = EXPECT_DIR if ASIS_NA else V
 
 # 손 기대 파일 12종(2026-11-04 13:5x 실측 목록) — 생성기 대상 전체
 EXPECT_FILES = ['scenario_expect.csv', 'doc_ui_expect.csv', 'source_expect.csv', 'text_expect.csv', 'sum_toggle_expect.csv',
@@ -32,7 +40,7 @@ def read_csv(path):
 
 
 def hand_rows(name, mid):
-    rows, _ = read_csv(os.path.join(V, name))
+    rows, _ = read_csv(os.path.join(HAND_DIR, name))
     return [dict(r, _origin='hand') for r in rows if r.get('menu_id') == mid]
 
 

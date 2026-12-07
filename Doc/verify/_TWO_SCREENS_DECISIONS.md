@@ -387,3 +387,184 @@ Doc/vm_multi_project/p4/root_usage.csv 238파일 1,578행 중 미정 571행. rec
 | P1 금지 목록 기본값 | AS-IS 소스(GSCM/), 작업 모드 값 변경, DB MODE 의 FE·BE 소스 3개만 승인. 저장소 밖 경로, .claude 설정, 실행 hook 은 자동 | 사용자 지시 '해서는 안 되는 것만 사용자가 지정, 지금 범위는 전체 자동'. 3개는 사용자가 앞서 정한 규칙(CLAUDE.md 작업 모드, AS-IS 수정 안 함) | harness.json orch.autoDenyKeys 에 키 추가(outside, settings, hook) 또는 3개 중 빼기 | 권장안 적용, 확인 대기 |
 | P2 사람 결정 질문 | 권장안이 있으면 묻지 않고 바로 권장안(orch.decideAutoMin 0). 권장안 없는 질문만 팝업 | 10:56 선택 창 질문(실행 hook check-work-mode.ps1 의 db-first 팩 경유 적용)을 사용자가 권장안으로 고름 | orch.decideAutoMin 30 = 30분 기다린 뒤 권장안 | 권장안 적용, 확인 대기 |
 | P3 보류 풀기 | 대기 개선안 4건 보류 해제(20261126223020_SELF_2, 20261201104726_SELF BE 로그 사본 삭제, 20261130144533_SELF, 20261201113001_SELF .claude/hooks) | 새 기준 자동 대상. 11:00 재판정 | %TEMP%/vmacheck/prop_bak 사본으로 되돌림 | 권장안 적용, 확인 대기 |
+
+## 2026-12-04 11:5x 사람 확인 자동 승인, 추천 글 색, 요청 목록(VMA 대화)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 | 사용자 확인 |
+|---|---|---|---|---|
+| Q1 BLOCK THEME 뜻 | 검정 바탕(VS Code 어두운 테마, 고대비 어두운 테마 포함)으로 보고 추천 글을 옅은 회색(#bdbdbd, 투명도 .6) | VM 코드에 BLOCK 이름의 테마 없음. 밝은 테마는 종전 주황 유지 | workbench.js 의 body.vscode-dark .pbox textarea.sugg::placeholder 줄 삭제 | 필요(다른 테마를 뜻했으면 이름 회신) |
+| Q2 사람 확인 사건 자동 진행 범위 | 개선안이 자동 반영 기준을 통과하면 조치 중, 개선안 없이 다음 행동이 적힌 사건은 그 행동으로 1회 자동 조치. 같은 서명 조치 상한 도달 사건, 다음 행동이 없는 사건은 그대로 사람 확인 | 상한 도달 사건을 다시 돌리면 같은 조치가 반복됨. 다음 행동이 없으면 권장안이 없음 | harness.json orch.needUserAuto false | 불필요 |
+| Q3 작업 순서 목록이 안 보이는 문제 | VM 이 받은 요청 목록 카드를 직접 보이고, AI 는 목록을 Bash printf 출력(첫 줄 [작업 목록])으로 내며 VM 이 그 출력을 카드로 보임. 11:55 도구 먼저 방식은 목록 글이 없어 실패 | 추가 요청 직후 첫 응답 글이 Claude 출력과 대화 기록에 없음(11:37~11:51 5건). 원인은 Claude Code 쪽이라 VM 에서 고칠 수 없음 | workbench.js freeAskList 호출 줄, ORDER_MARK 카드 줄, FREE_ORDER_FIRST 끝 문장 삭제 | 불필요 |
+| Q4 블랙홀 툴팁 글 | 'Black Hole' 만 보임. 종전 '누르면 운석 미리 보기' 안내는 뺌(누르면 운석 미리 보기 동작은 그대로) | 사용자 지시 '마우스 올라가면 블랙홀을 영문으로' | orch-jarvis.js bh.title 줄을 종전 글로 되돌림 | 불필요 |
+
+## 2026-12-04 13:58 BATCH JOB 점검 반영(VMA 대화)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 | 사용자 확인 |
+|---|---|---|---|---|
+| R1 미배치 5건의 묶음 | 보완 묶음(BQ20261203_REGROUP_R) 요청 ids 에 넣고 park 보완 표시. 20261201015106_SELF 는 반영 실패 → 대기로 되돌림 | 사용자 지시 '미배치 개선안 5건 반영'. 015106 반영 실패 진단 사유가 대상 폴더 tools/AsisLive 가 진단 대상 밖이었음. tools/ 는 VMA 작업 대상 | .vibe/orch/regroup_bak_20261204_135858 의 batch_requests.json, proposals 사본으로 복원 | 회신 대기 |
+| R2 잘못 넣은 1건 위치 | 20261203055421_SELF 를 P6 요청이 아닌 지금 묶음(B20261203_REGROUP_PV) 9번째(20261201090237_SELF 뒤)로 옮김 | 요청에 ids 가 있으면 묶음 범위가 그 ids 로만 정해짐(orch-batch.js 297~300행). P6 요청에 넣으면 P6 본문 작업이 범위에서 빠짐 | 같은 사본의 batch.json, batch_requests.json 복원 | 회신 대기 |
+| R3 중복 GATE 2건 | 20261204121619_SELF, 20261204025620_INC 를 superseded(supersededBy 20261204122402_SELF, 20261204035313_SELF) | p5 GATE_PASS 12:30, p4 GATE_PASS 07:46 이 이미 있음 | 같은 사본의 proposals 2건 복원 | 회신 대기 |
+
+## 2026-12-04 14:10 작업 고르기 Routine work 등록(VMA 대화)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 | 사용자 확인 |
+|---|---|---|---|---|
+| P1 정형업무 등록 위치 | 파일 tools/VibeManager/routine_work.json 에 둠. 고르기 목록(pick.json)과 열 때 보내는 자료에 같이 실음 | 지난 프롬프트 취합 결과와 따로 손으로 고칠 목록이라 취합 때 지워지지 않게 함 | routine_work.json 삭제(빈 Routine work) | 회신 대기 |
+| P2 정형업무 입력 글 | BATCH JOB 속도개선 = 대상 SP 이름 자리 + 클라우드 로그 시간 → 로컬 개선, 결과 행 일치 → 클라우드 점검 쿼리 → 이관 패키지. UI 속도개선 = 화면 ID 자리 + 같은 순서 | 11-26 10:02, 12-03 14:14 사용자 글 | routine_work.json text 수정 | 회신 대기 |
+| P3 VMU 에서 보이는 정형업무 | UI 속도개선만(화면 ID 자리 = 지금 화면). BATCH JOB 속도개선은 VMA 만 | VMU 는 화면 작업만 보이는 기존 규칙 | routine_work.json BATCH JOB 속도개선 ui 를 true 로 | 회신 대기 |
+
+## 2026-12-04 14:25 정형업무 입력 POPUP(VMA 대화)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 | 사용자 확인 |
+|---|---|---|---|---|
+| P4 BATCH JOB 선택 목록 범위 | 사내 ZIOUI1 스케줄러 JOB 319개 + JOB 안 프로시저 + 배치 로그 최근 30일 프로그램(887개). 목록에 없는 이름은 직접 입력 | 클라우드 JOB 목록은 사내에서 읽을 수 없음 | scripts/routine_options.py 조회 문장 수정 | 회신 대기 |
+| P5 UI 구분 값 | 조회, 저장, 기타 3개 중 1개. 대상 부분 목록은 메뉴 버튼 매핑(SCM_ADM_MNU_BTN_MPG_M)에서 버튼 이름으로 조회 796행, 저장 623행, 기타 89행으로 나눔 | 사용자 지시 '조회에 해당하는지 저장에 해당하는지' | routine_work.json 구분 choices 수정 | 회신 대기 |
+| P6 선택 목록 새로 만드는 주기 | 파일이 12시간 지났으면 입력 화면을 열 때 다시 만듦(1.0초), ↻ 목록 새로 버튼으로 바로 | 사내 DB 조회 1.0초 측정 | workbench.js routineOpts 12시간 값 수정 | 회신 대기 |
+| P7 기존 상단 입력 상자 기능 | 화면 ID 확정 등 기존 기능은 이번에 옮기지 않음. 그 기능을 고칠 때 POPUP 으로 옮김(규칙 A-18) | 이번 요청 범위 = 정형업무 입력 + 앞으로 추가하는 기능 | 10_RULES_KEEP.md A-18 문장 수정 | 회신 대기 |
+| P8 BATCH JOB 선택 목록 정렬 | 이름 순(JOB, PKG, SP 섞음). 마지막 실행 시각은 설명에 남김 | 사용자 지시 14:4x 'BATCH JOB 이름 순으로 SORT' | scripts/routine_options.py 정렬 줄 수정 | 사용자 지시 |
+
+## 2026-12-04 14:47 사람 확인 경로 권장안, R7 사건 재실행(VMA 대화)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 | 사용자 확인 |
+|---|---|---|---|---|
+| N1 사건 20261204_111002_R7_ALL 재실행 | 다시 실행하지 않고 해결 처리 | 끊긴 반영 20261204080751_SELF 는 20261204111245_SELF(12:03:44 반영 완료)와 20261204122402_SELF(게이트 2~5, 반영 완료)가 나눠 끝냄. 다시 돌리면 끝난 p5 결과 파일을 다시 씀 | 사건 파일 status 를 need-user 로 되돌림(사본 %%TEMP%%/vmacheck/20261204_111002_R7_ALL.json.bak) | 회신 대기 |
+| N2 사람 확인 권장안 자동 진행 횟수 | 사건마다 1회. 같은 문제 조치 상한(2회)에 걸린 사건도 코드 조치가 남긴 권장안이면 1회 진행 | 사용자 지시 금지 대상이 아니면 자동 승인. 무한 반복은 사건마다 1회(autoRec)로 막음 | orch-agent.js autoNeedUser 의 inc.rec 조건 삭제 | 회신 대기 |
+| N3 TCP 연결 수 과다 권장안 | VM 이 띄운 작업 프로세스(E2E 브라우저, 남은 node, python)만 정리. VPN, 보안 프로세스, 사용자 프로그램은 종료 안 함 | F5FltSrv 종료 금지(VPN 끊김) 기존 지시 | orch-agent.js R8 권장안 문구 수정 | 회신 대기 |
+| P9 작업 고르기 입력 POPUP 목록 안 보임(BATCH PKG, UI SSP) | DB 전체 PACKAGE 181개, PROCEDURE 953개 수록 + 목록 위 거르기 단추(BATCH = 전체, JOB, PKG, SP · 화면 = 모듈 앞글자) + 그리는 건수 80 → 300 | 원인 = 이름 순 앞 80건만 그림(첫 PKG 315번째, 첫 SSP 116번째), PKG 는 로그에 나온 107개만 있었음 | routine_work.json 칸 groups 삭제, workbench.js TFMAX 80 | 미확인(VS Code 창 다시 로드 뒤) |
+| P10 작업 고르기 POPUP 세로 정렬 | 열마다 항목을 아래로 붙임(하단 정렬). POPUP 아래 끝 자리는 종전과 같이 작업 고르기 단추 위 | 사용자 지시. 하위 열이 길어 POPUP 이 위로 커져도 Routine work, History, Timeline 위치 그대로(Edge 측정 전후 663,693,698,724) | workbench.js .tpick .tpcol 하단 정렬 3줄 삭제 | 미확인(VS Code 창 다시 로드 뒤) |
+| P11 BATCH JOB 여러 대상 진행 순서 기준 | 클라우드 로그의 끝난 회차 평균 소요 큰 순서, 같으면 최대 소요 큰 순서. 한 대상을 사내 적용까지 끝낸 뒤 다음 대상 | 최근 1회는 회차 편차를 그대로 받음. 평균, 최대, 최근 소요를 같은 표에 같이 보여 줌 | perf_check.py [L2-0] RANK 정렬 기준 변경, 매뉴얼 S0-0 문장 변경 | 미확인 |
+| P12 작업 고르기 하위 열 세로 위치 | 하위 열 마지막 항목의 아래 끝을 앞 열에서 고른 항목의 아래 끝에 맞춤. 맞출 자리가 모자라면 POPUP 이 위로 커짐(목록 최대 높이 420px 안) | 사용자 지시. POPUP 아래 끝이 작업 고르기 단추에 고정이라 앞 열 위치는 그대로(Edge 측정 전후 663,693,698,724) | workbench.js tpAlign 호출 삭제(종전 하단 정렬로 돌아감) | 미확인(VS Code 창 다시 로드 뒤) |
+
+## 2026-12-04 15:45 SCP BATCH JOB 속도개선 S0-0(VMA 대화)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 | 사용자 확인 |
+|---|---|---|---|---|
+| B1 대상 이름 PR_SCP_NAL_CAPA_BALANCE_EE | PR_SCP_ANL_CAPA_BALANCE_EE 로 바꿔 넣음 | 사내 ZIOUI1 에 NAL 이름 없음, ANL 이름 있음(809줄, LAST_DDL_TIME 2026-11-26 17:11:15) | Doc/PERF_점검/BATCH/SCP/_inputs.json targets 수정 후 다시 생성 | 회신 대기 |
+| B2 금주 조회 범위 | 조회 일수 4(TRUNC(SYSDATE) - 4 = 11-30 월요일 0시). JOB 이력 조건도 로그와 같은 일자 0시 기준으로 바꿈 | 종전 JOB 조건은 지금 시각 - 4일이라 11-30 오전 회차가 빠짐 | perf_check.py [L2-0] [L3-1] 조건을 SYSTIMESTAMP 기준으로 되돌림 | 회신 대기 |
+| B3 소요 순위 보정 | [L2] 회차 짝 맞춤이 어긋난 6개 대상(XLS_PSI_GLOBAL_SMALL, XLS_PSI_GLOBAL_SMALL_S, XLS_PSI_GLOBAL_S, XLS_PSI_GLOBAL_SMALL_PACK_S, RPT_GLOBAL_PSI_MD_WW, RPT_GLOBAL_PSI_STD_DIO)은 END 로그 설명 [분:초] 또는 첫 START ~ END 값으로 다시 계산해 순서 표에 씀 | 이 6개는 호출 1번에 START 를 2번 이상 남기거나 단계마다 START 를 남김. [L2-0] 값 그대로면 XLS_PSI_GLOBAL_SMALL(40분 회차)이 7.5분으로 5위 | 순서 표를 [L2-0] 값으로 다시 씀 | 회신 대기 |
+| B4 금주 실행 기록 없는 11개 대상 | 2주 점검 쿼리를 따로 만듦. 조회 일수 11(11-23 월요일 0시부터), 실행 로그 [L1] 도 11일 | 사용자 지시 '금주 실적 없으면 2주 대상으로 다시 점검 쿼리'. 11개는 4일 로그가 0건이라 [L1] 3일 고정을 11일로 바꿔도 행 수가 적음(사내 검증 16행) | 파일의 P_DAYS 값을 14(11-20 0시) 등으로 바꿔 실행 | 회신 대기 |
+| B5 4주 점검 대상, 범위 | B4 와 같은 11개 대상. 조회 일수 25(TRUNC(SYSDATE) - 25 = 11-09 월요일 0시부터), 실행 로그 [L1] 도 25일. 결과 파일 BATCH_속도점검_PR_SCP_MST_CAPA_PROD_PLAN_APPLY_ELTR_외10_20261204_1557 | 사용자 지시 '4주간으로 다시 생성'. 금주 실행 기록 있는 26개 대상은 15:45 회신으로 순위가 나와 있음 | 37개 전체로 바꾸려면 Doc/PERF_점검/BATCH/SCP/_inputs.json targets 를 /tmp/_inputs_37.json 값으로 넣고 perf_check.py batch 재실행 | 대기 |
+
+## 2026-12-04 16:05 작업 완료 로고 색(VMA 대화)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 | 사용자 확인 |
+|---|---|---|---|---|
+| N4 밝은 테마 완료 로고 | 어두운 테마와 같은 진한 회색, 검정 깜빡임 | 지시는 어두운 테마만 지정. 검정은 주황 로고, 흰 탭 바탕 둘 다와 대비가 큼 | workbench.js wb.icons.done 의 light 를 다른 그림으로 | 회신 대기 |
+
+## 2026-12-04 16:13 SCP BATCH JOB PR_SCP_XLS_PSI_GLOBAL 상세 점검(VMA 대화)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 | 사용자 확인 |
+|---|---|---|---|---|
+| B6 PR_SCP_XLS_PSI_GLOBAL 상세 점검 범위 | 조회 일수 7(11-27 0시부터), 실행 로그 [L1] 도 7일. AWR 기록 블록 [D1] ~ [D5] 추가(회차별 소요, 회차별 SQL 상위 15개, SQL 구간 통계, 표본 나온 계획 줄, 사용 테이블 통계). 계획 줄 블록은 표본 나온 줄만(사내 1103행 4.5초 → 11행 3.6초) | 81 사업부 61.8, 70.2, 77.1분 회차가 11-30 ~ 12-04 안에 있음. 원문 5340줄에 단계 주석 0개, 로그는 START, END 만 남겨 SQL 별 소요는 AWR 로만 봄 | 일수는 파일의 PRM 줄 값만 바꿈. 상세 블록을 빼려면 tools/Analysis/perf_check/_tmp_gen_detail_xls_psi_global.py 대신 perf_check.py batch 로 다시 생성 | 대기 |
+| B7 PR_SCP_XLS_PSI_GLOBAL 2차 상세 점검 표본 찾는 방법 | 배치 로그에서 10분 이상 걸린 회차 시간대 + 그 시간대에 이 프로시저 문장을 실행한 세션의 AWR 표본. 계획 줄은 공유 풀 계획(GV$SQL_PLAN) | 1차 진입 객체 조건은 클라우드 0행(16:16 회신). AWR 계획 뷰는 사내 전체 읽기 6.8초, 공유 풀 계획은 1.2초. 같은 초에 남은 앞 회차 END 와 다음 START 를 맞추려 END 를 먼저 정렬 | 최소 소요는 파일 PRM 줄 P_MIN_RUN 값만 바꿈. 생성기 tools/Analysis/perf_check/_tmp_gen_detail2_xls_psi_global.py | 대기 |
+
+## 2026-12-04 16:45 SCP BATCH JOB PR_SCP_XLS_PSI_GLOBAL 사내 측정, 개선(VMA 대화)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 | 사용자 확인 |
+|---|---|---|---|---|
+| B8 4727줄 개선 방법 | 생산 부하 집계(인라인 뷰 B)를 기존 임시 테이블 GT_XGLS_LINELOAD 에 먼저 담고 조인함. 힌트, 새 객체 없음 | AS-IS 는 #LineLoad 임시 테이블에 담고 썼음(원문 4723줄 주석). GT_XGLS_LINELOAD 칸 13개가 B 와 같고 PR_SCP_XLS_PSI_GLOBAL_S 143줄이 시작할 때 DELETE 후 다시 채움. 힌트는 사용자 승인 대상(#129 5순위) | 09_apply_tuning.py restore(사내), 이관 패키지 99_ROLLBACK.sql(클라우드) | |
+| B9 사내 측정 방식 | 전체 실행 대신 문장 단위 측정. 4727줄 직전에서 멈추는 사본 PR_SCP_XLS_PSI_GLOBAL_P1204 로 임시 테이블을 채우고 같은 세션에서 개선 전후 문장을 실행한 뒤 되돌림 | 사내 전체 실행(16:35:40 시작)이 576초 동안 1230줄 등 디스크 대기에 머물러 30분 실행 기준 안에 끝나는지 알 수 없어 16:45:16 중단. 매뉴얼 S3 의 문장 단위 측정 | 전체 실행은 02_measure.py <라벨> 로 다시 돌릴 수 있음 | |
+| B10 클라우드 계획 사내 재현, 시험 객체 정리 | 문장 측정 때만 세션 optimizer_dynamic_sampling = 0. 개선 전 문장은 1,390초(17:23:46)에 세션 KILL. 시험 사본 T1204, P1204, A1204 삭제. 원문 보관 표 ZB_SCP_XLS_PSI_GLOBAL_20261204(1행)는 사내에 남김 | 사내 기본 설정은 해시 조인이라 클라우드 소요를 재현 못 함. 동적 표본 0 에서 계획 비용 74 의 NL 계획이 클라우드와 같음(07_explain.log). 30분 실행 기준 안에서 중단. 보관 표는 99_ROLLBACK 이 씀 | 동적 표본은 세션 설정이라 세션 종료로 원래 값. 보관 표는 DROP TABLE SCM_MGR.ZB_SCP_XLS_PSI_GLOBAL_20261204 | |
+| B11 PR_SCP_XLS_PSI_GLOBAL, PR_SCP_XLS_PSI_GLOBAL_S 동적 표본 2 세션 설정 | 두 프로시저 본문 BEGIN 다음 줄에 EXECUTE IMMEDIATE ALTER SESSION SET optimizer_dynamic_sampling = 2 추가([E20261204-DS2]). 사내 17:52 적용, 이관 패키지 12_PATCH_DS2.sql 추가 | 임시 테이블 쓰는 SP 진입 직후 설정 기준(2026-08-06 사용자 지시)을 첫 패키지에서 빠뜨림. 사내 세션 동적 표본 0 에서 LINELOAD 만 395.9초(5095줄 MERGE 표본 288개), 설정 추가 뒤 87.5초. 결과 17,389행 해시 같음. 세션 설정은 부른 세션(풀 연결)에 남음 | 99_ROLLBACK.sql 이 보관 원문 2개로 되돌림 | |
+| B12 PR_SCP_XLS_PSI_GLOBAL_SMALL, _S 동적 표본 2 세션 설정 | 두 프로시저 본문 BEGIN 다음 줄에 설정 2줄([E20261204-DS2]). 사내 18:12 적용, 이관 패키지 SCP_XLS_PSI_GLOBAL_SMALL_PERF_CLOUD_20261204. 문장 수정은 클라우드 상세 점검 회신 뒤 판단 | 사내 40 MA 세션 동적 표본 0 에서 525.7초(6289줄 MERGE 표본 417개), 설정 추가 뒤 75.9초, 결과 20,350행 해시 같음. 임시 테이블 쓰는 SP 진입 직후 설정 기준(2026-08-06) | 99_ROLLBACK.sql 이 보관 원문 2개로 되돌림 | |
+
+
+## VMA 우선 요청, 산출물 링크 즉시 표시 (2026-12-04 18:20)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 |
+|---|---|---|---|
+| N5 우선 판정 범위 | 맨 앞 '우선' 뒤에 띄어쓰기나 ':' ',' '.' ')' 가 올 때만 우선 요청. '우선순위', '우선적', 문장 중간의 '우선' 은 해당 없음. 작업이 없을 때는 종전처럼 바로 실행 | 일반 문장의 '우선순위' 가 우선 요청으로 잘못 잡히지 않게 함 | workbench.js priorityOf 를 '' 만 돌려주게 바꿈 |
+| N6 응답 입력이 닫혀 있을 때 | 대기열 맨 앞에 둠. 하던 Claude 실행을 강제로 끊지 않음 | 끊으면 하던 작업의 도구 실행 결과를 잃음 | workbench.js 'else if (pri) wb.enqueuePrompt' 줄 삭제 |
+| N7 이관 링크 알림 시점 | 이관 파일 링크(@@LINK)가 도구 출력에 찍히는 즉시 Console 카드와 탐색기 이동. 실행 종료 뒤 같은 링크는 다시 알리지 않음 | 종전에는 Claude 실행이 끝나야 링크가 보여 사용자가 기다림 | workbench.js cloudLinkCard 호출 줄 삭제, 종료 조건을 aiLinks.length 로 되돌림 |
+
+## 2026-12-04 19:48 VM 멀티 프로젝트 P6 프로젝트 만들기 마법사 권장안(BATCH JOB B20261202_110738xxxxx · 개선안 20261204194526_SELF)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 | 사용자 확인 |
+|---|---|---|---|---|
+| W1 P6 컴포넌트 기능표, 팩 조합 위치 | 기능표, 필요 기능 초안, 팩 조합은 tools/catalog/ 에 둠. P9 에서 VibeCore/catalog 로 옮김 | 이 파일 344줄 L1 'CORE 폴더는 P9 에서 만듦'. 플랜 3.11.7-3 은 CORE/catalog/components.json 을 가리킴. P6 에서 CORE 폴더를 만들면 P9 이동 때 경로를 한 번 더 바꿈 | tools/catalog/ 파일을 VibeCore/catalog 로 바로 옮기고 참조 경로 수정 | 미확인. 사용자 상시 지시(2026-12-03)에 따라 권장안 진행 |
+| W2 P6 업무 유형 필요 기능 초안 위치 | 도메인 팩(P12)이 생기기 전까지 tools/catalog/business_needs.json 에 둠 | 도메인 팩은 P12 에서 만듦. P6 마법사가 업무 유형별 필요 기능을 읽을 파일이 지금 없음 | P12 도메인 팩 생성 때 팩 안으로 옮기고 business_needs.json 삭제 | 미확인 |
+| W3 P6 마법사 화면 형태 | 웹뷰 패널. 값 입력과 선택은 창 안 POPUP(직접 입력 + 목록 선택) | 메모리 A-18 값 입력은 VS Code 상단 입력 상자 대신 창 안 POPUP. 정형업무 입력 POPUP(이 파일 416줄)과 같은 방식 | 마법사를 VS Code 상단 입력 상자 단계 방식으로 바꿈 | 미확인 |
+| W4 P6 새 프로젝트 settings 초안 파일 이름 | .claude/settings.draft.json 으로 씀. settings.json 적용은 사람이 함 | 플랜 2절 원칙 6 실행 hook, settings 는 프로젝트마다 사람이 확정. settings.json 을 바로 쓰면 실행 hook 이 확정 전에 켜짐 | 마법사가 .claude/settings.json 을 바로 쓰게 바꿈 | 미확인 |
+| W5 P6 VM 판 번호 3.0.0 시점 | 마법사 반영 항목에서 package.json version 을 3.0.0 으로 올림 | Doc/vm_multi_project/p2/REPORT.md:79 '3.0.0 은 P6 프로젝트 만들기 마법사 반영 때 올림'. 이 파일 241줄 P2 판 번호 결정 | package.json version 2.0.1 로 되돌림 | 미확인 |
+| W6 P6 생성 시험 임시 폴더 | %TEMP%/vm_p6_wizard/<종류> 에 만들고 시험 뒤 지움 | 저장소 안에 시험 프로젝트를 만들면 git 상태와 VM 감시 대상에 섞임 | 시험 폴더 경로를 다른 위치로 바꾸고 %TEMP%/vm_p6_wizard 삭제 | 미확인 |
+| W7 P6 시험 때 AI 제안 호출 | 빈 항목이 있을 때만 읽기 전용 1회 호출. 빈 항목이 없으면 호출하지 않고 미호출로 기록 | 메모리 11-20 AI 적용 = 판단 필요한 곳만. 매 시험 호출하면 시험 결과가 AI 응답에 따라 달라짐 | 시험마다 AI 제안 1회 호출로 바꿈 | 미확인 |
+
+## 2026-12-04 22:57 P6 GATE 다시 판정(BATCH JOB B20261202_110738xxxxxg1 · 개선안 20261204224306_SELF)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 | 사용자 확인 |
+|---|---|---|---|---|
+| W8 P6 게이트 3 rulesDir 차이 판정 | P4, P5 처럼 다른 작업 원인으로 나누고 p6/GATE_PASS 작성. 194602_SELF 판정(게이트 3 결과 파일 pass false 라 미작성)과 다름 | 22:55:56 다시 잰 게이트 3 종전 계산 대비 차이 0, 기준 대비 rulesDir 1키만, P6 원인 차이 0. 원인 20261202120659_SELF(package.json rulesDir 기본값). P4 GATE_PASS 4줄, P5 GATE_PASS 6줄이 같은 차이를 다른 작업으로 나눔. p6/REPORT.md 'GATE 판정' 절 (다) 결과 결함 0행 | Doc/vm_multi_project/p6/GATE_PASS 삭제 | 미확인. 사용자 상시 지시(2026-12-03)에 따라 권장안 진행 |
+
+## 2026-12-04 23:1x VM 멀티 프로젝트 P7 결정 목록(BATCH JOB B20261202_110738xxxxxx · 개선안 20261204230915_SELF)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 | 사용자 확인 |
+|---|---|---|---|---|
+| P7-1 메뉴 소스, 파이프라인, 빌드 설정 Fact Pack 종류 | 이번 P7 에서 신설하지 않음. 화면 해석 종류(DataWindow, 이벤트, 상속, 임베디드 SQL, 창과 srd 연결)만 만들고 셋은 범위 밖 목록에 남김 | Doc/vm_multi_project/p0/pb_gap.md:161 '메뉴 소스, 파이프라인, 빌드 설정 종류는 범위 결정 필요'. 표본 화면 3개의 기능 점검에 셋이 쓰이지 않음 | 범위 밖 목록에서 빼고 Fact Pack 종류 3개 신설 | 미확인. 사용자 상시 지시(2026-12-03)에 따라 권장안 진행 |
+| P7-2 TO-BE DB mssql 팩 | tools/packs/tobe-db/mssql 팩을 P7 에 포함해 만듦 | tools/packs/tobe-db 에 oracle19c 만 있음. tools/packs/contract_v1.json:26 tobeDb 축 필수 기능 dbConvert. 플랜 Doc/VM_MULTI_PROJECT_PLAN_20261202.md:560 2번째 프로젝트 AS-IS DB = TO-BE DB = MSSQL | tools/packs/tobe-db/mssql 폴더 삭제, 2번째 프로젝트 tobeDb 축을 미지정으로 둠 | 미확인 |
+| P7-3 PowerBuilder 2025 형식 시험 | 2025 형식 실물 대신 합성 표본으로 시험. P13-0(2025 가져오기) 뒤 실물로 다시 잼 | pb_gap.md:35 2025 형식 객체 0개. pb_gap.md:36 2025 저장본의 release 값 미확인(2025 미설치) | 합성 표본 시험 결과를 지우고 2025 형식 시험을 P13-0 뒤로 미룸 | 미확인 |
+| P7-4 Fact Pack 화면 키 | 창 파일명(예 w_pr_master_060)을 화면 키로 씀 | 플랜 Doc/VM_MULTI_PROJECT_PLAN_20261202.md:565 '화면 ID 규칙' 미확인. Doc/vm_multi_project/p0/samwon_tool_review.md:21 화면 키 = 창 파일명, 메뉴 테이블 CM_M_MENU 연결 없음 | 화면 키를 메뉴 ID 로 바꾸고 Fact Pack 폴더 이름 재생성 | 미확인 |
+| P7-5 표본 화면 | w_pr_master_060, w_cm_master_115, w_pr_master_270 3개 | samwon_tool_review.md 5.1~5.3 에서 메인 화면(상속 w_common_r23_v), 팝업(상속 w_common_popup), SP 호출 화면(상속 w_common_r22)을 1개씩 이미 대조함 | 표본 목록을 바꾸고 표본 Fact Pack 재생성 | 미확인 |
+
+
+## VMO 먼저 종료 알림 문구, 되돌림 알림 (2026-12-05 08:58)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 |
+|---|---|---|---|
+| N8 반영 시점 | 고친 사본을 임시 폴더에 두고, P7 SAMWON 팩 묶음이 run 을 벗어나고 반영 중 개선안이 0건이 되면 대기 스크립트가 저장소와 설치 폴더에 반영 | 묶음 진행 중에 저장소 시험 파일을 바꾸면 묶음 끝 판정 시험에 섞임 | 대기 스크립트 PID 종료. 반영 뒤면 stage_1205/orig 의 원본 2개를 저장소, 설치 폴더에 복사 |
+| N9 되돌림 알림 종류 | 반영 실패와 같은 종류(바로 보임, 묶어 보이지 않음). 실패 횟수에는 넣지 않음 | 앞서 보낸 반영 완료 알림을 바로 바로잡아야 함 | orch-improve.js 되돌림 알림 줄 삭제 |
+
+
+## BATCH JOB 묶음 끝 되돌림 되풀이 (2026-12-05 09:56)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 |
+|---|---|---|---|
+| N10 반영 시점 변경 | N8(묶음 끝난 뒤 반영)을 버리고 지금 반영. 대기 스크립트 PID 47740 종료 | 되풀이 때문에 묶음이 끝나지 않아 N8 조건이 오지 않음 | stage_1205/orig 의 원본 2개를 저장소, 설치 폴더에 복사 |
+| N11 되돌림 사유에서 뺄 실패 | 지금 BATCH JOB 순서표에서 대기, 승인 상태인 뒤 차례 안이 대상으로 가진 시험 파일의 실패만 뺌 | 그 안이 고칠 몫이라 앞 안을 되돌려도 풀리지 않음 | orch-improve.js laterFix 호출 줄 삭제 |
+| N12 되돌림 상한 | 같은 안 묶음 끝 되돌림 3번째부터 1건씩 반영(보통 반영 실패 상한을 따름) | 실패로 세지 않는 되돌림은 상한이 없어 26~30번 되풀이 | EARLY_REVERT_MAX 를 큰 수로 |
+
+
+## VMO, BATCH JOB AI 사용률 90% 멈춤 (2026-12-05 10:37)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 |
+|---|---|---|---|
+| N13 사용률 대상 | 주간 한도와 5시간 한도 둘 다. 어느 하나라도 기준 이상이면 멈춤 | 요청 문구 'AI 사용율' 이 한도 종류를 가리지 않음 | harness.json orch.aiSessionStopPct 0 = 5시간 한도 끔 |
+| N14 경계 | 90% 이상(90% 포함) 멈춤 | 종전 주간 한도 판정과 같은 비교 | aiWeeklyStopPct 91 |
+| N15 멈추는 범위 | VMO 자동 AI 작업(자가진단, 자동 보완, BATCH JOB Claude 호출). 감시, 사건 기록, 알림, 사람 승인, 직접 지시는 계속 | 2026-11-24 같은 기능의 범위 유지 | 해당 없음 |
+
+
+## 창 다시 로드 대기 팝업 (2026-12-05 14:47)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 |
+|---|---|---|---|
+| N16 팝업 대상 | '창 다시 로드 대기'로 반영이 멈춘 안이 있을 때만 가운데 팝업. 막힘 없는 반영 알림은 오른쪽 아래 알림 유지 | 14:42 추가 요청 '창을 다시 로드할 때가 아니라 다시 로드하지 않으면 작업이 진행되지 않고 대기가 발생할 때' | extension.js askReloadBlocked 줄 삭제 |
+| N17 다시 묻는 간격 | 같은 막힘은 1번. 닫으면 60분마다 다시 물음, 새 안이 막히면 바로 물음 | 모달 팝업은 VS Code 화면 전체를 막아 1분 주기로 띄우면 다른 작업을 못 함 | harness.json orch.reloadBlockRemindMin 값 변경(0 = 다시 묻지 않음) |
+| N18 체인 실행 중 | 버튼 '지금 다시 로드'와 '작업 끝나면 다시 로드'를 같이 보임. 뒤 버튼은 실행 중 체인 0개가 되면 자동으로 다시 로드 | 지금 다시 로드하면 실행 중 단계가 끊김 | reload-ask.js buttons 에서 AFTER 삭제 |
+
+
+## P7 게이트 3 기준값 rulesDir (2026-12-05 15:24)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 |
+|---|---|---|---|
+| N19 P0 기준값 rulesDir | 바꾸지 않음. 차이 1키는 P7 산출과 무관한 변경으로 분류하고 GATE 판정에서 실패로 세지 않음 | 기준값 C:/Projects/NSCM/rules 는 폴더 없음. 지금 값 tools/Harness/rules 는 개선안 20261202120659_SELF(12-02 반영)가 고친 기본값. P5, P6 게이트 3 도 같은 차이를 같은 분류로 처리함. 15:11 시작한 GATE 다시 판정 BATCH(B20261202_110738xxxxxxg1)가 같은 분류로 진행 중이라 지금 기준 파일을 바꾸면 판정 근거가 중간에 바뀜 | Doc/vm_multi_project/p0/baseline.json paths.values.rulesDir 를 tools/Harness/rules 절대 경로로 바꾸고 게이트 3 다시 실행 |
+
+
+## BATCH 범위 다시 점검: VM 프로젝트 개념 먼저 (2026-12-05 16:02)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 |
+|---|---|---|---|
+| N20 SAMWON, PowerBuilder 상세 | 대기 안 110건 보류(park). 재개 요청 BQ20261205_SAMWON_PB 에 묶음. 선행 파일 Doc/vm_multi_project/hold/RESUME_SAMWON_PB 를 만들면 시작 | 16:00 사용자 지시 '주목적은 VM 에 프로젝트 개념 추가, 삼원이나 파워빌더 상세 작업은 지금 안 해도 됨' | Temp/vmacheck/rescope_bak 사본으로 batch_requests.json 덮고 110건 park 칸 삭제, 또는 선행 파일 생성 |
+| N21 g1(P7 GATE 다시 판정) | 마무리 요청(16:01:51). 반영 끝난 000556 은 그대로 둠 | g1 25건 중 23건이 PowerBuilder 파서, SAMWON 재측정, P7 기록 | rescope_bak/batch.json 으로 덮음 |
+| N22 팩 이름 검사(20261204233547_SELF) | 보류하지 않고 진행 | 모든 프로젝트 팩에 공통인 검사라 프로젝트 개념 쪽. 같은 내용 안 12건은 보류 | 이 안 반려 |
+| N23 P11 신규 프로젝트 선행 조건 | p8/GATE_PASS → p6/GATE_PASS. 다음 BATCH 는 P11 | 플랜 6절 'P11 은 P6 이 끝나면 시작할 수 있음'. P8 은 SAMWON 시범이라 보류 | batch_requests.json P11 after 를 afterWas 값으로 |
+| N24 P10 VB, MiPlatform, XPlatform 파서 | 선행 조건 그대로(p8). 지금 시작하지 않음 | AS-IS 언어 파서 상세라 프로젝트 개념 밖 | after 를 p6/GATE_PASS 로 |
+
+
+## VM 멀티 프로젝트 P11 신규 프로젝트 결정 목록 (2026-12-05 16:33, 개선안 20261205161937_SELF)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 |
+|---|---|---|---|
+| K1 P11 기대값 원천 전환 방식 | 요구 원장을 Fact Pack 파일 이름으로 투영한 Doc/spec/screens/<ID> 를 맥락 해석기 expectDir 로 읽음. 원장, 판정, 문서, CheckList 코드는 그대로 씀 | 플랜 Doc/VM_MULTI_PROJECT_PLAN_20261202.md:194 '기대값 원천만 바꿔 같은 코드를 씀'. 16:33 기준 Doc/spec/screens 폴더와 expectDir 이름 0건(P11 신설 대상) | 맥락 해석기 expectDir 줄 삭제, Doc/spec/screens 폴더 삭제 |
+| K2 P11 시험 프로젝트 CheckList 범위 | 원장, 판정, 문서 생성까지. 앱을 띄우지 않는 시험 프로젝트라 E2E 행은 미검증으로 둠 | 플랜 505줄 완료 조건 '요구 원장 → 개발 → CheckList 까지'. 시험 프로젝트 1개(화면 3개)는 실행 앱 없음 | E2E 행 대상 범위를 바꾸고 시험 프로젝트 CheckList 다시 생성 |
+| K3 P11 AS-IS 의존 코드 82개 파일 대상 아님 처리 | 맥락 해석기 stageApplies 한 곳에서 대상 아님을 반환. 82개 파일은 고치지 않음 | 251줄 'P3 AS-IS 의존 Y 코드 82개 파일은 P11 에서 다룸', spec_code_deferred.csv 82행. 플랜 505줄 '대상 아님 행이 미검증으로 세지지 않음' | stageApplies 줄 삭제, 82개 파일을 spec_draft 대상으로 옮김 |
+| K4 P11 사람 확정 전 행 표시 | 시험에서만 '시험용 자동 확정'으로 표시. 실프로젝트는 사람 확정 전 행을 미확정으로 둠 | 시험 프로젝트는 확정할 담당자가 없음. 표시를 구분해야 실프로젝트 확정 건수에 섞이지 않음 | '시험용 자동 확정' 표시 줄 삭제, 해당 행을 미확정으로 되돌림 |
+| K5 신규 프로젝트에서 TO-BE 산출물이 아직 없을 때 종료 코드(개선안 20261205161955_SELF, 17:57) | 종전 종료 코드 유지. row_probe 3(원장 없음), pattern_coverage 1(자동 기대 행 보고서 없음), make_ui_test_sheet 1(CheckList 없음), facts_popup_accounts 2(인자 부족). AS-IS 원천이 없어서 난 오류만 '대상 아님' 종료 코드 0 으로 바꿈 | 4개 도구가 멈추는 원인은 TO-BE 원장, CheckList 미생성이라 AS-IS 단계와 무관함. row_probe 종료 코드 3 은 checklist_run.py, session_work_scan.py 가 '원장 없음'으로 나눠 읽음. 시험 프로젝트 17:56 실측: AS-IS 원인 오류 0, 위 4건만 0 아닌 종료 | 4개 도구 main 에 ASIS_NA 일 때 입력 없음이면 '대상 아님' 1줄과 종료 코드 0 을 넣음 |

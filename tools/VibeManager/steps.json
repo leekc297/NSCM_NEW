@@ -5,9 +5,13 @@
       "id": "S1",
       "title": "1. AS-IS 분석 (C# 파서 · 대조표)",
       "title_en": "1. AS-IS Analysis (C# parser · mapping)",
+      "titleByKind": {"greenfield":"1. 요구 원장 생성 (원천 문서 → 요구 원장)","generative":"1. 요구 원장 생성 (원천 문서 → 요구 원장)"},
+      "titleByKind_en": {"greenfield":"1. Requirement Ledger (source docs → Spec Pack)","generative":"1. Requirement Ledger (source docs → Spec Pack)"},
+      "detailByKind": {"greenfield":"원천 문서(Excel, Markdown) → 요구 원장 CSV 8종(Doc/spec) → Excel·Markdown 교차검증 → 화면별 Fact Pack 모양 투영(Doc/spec/screens). 생성기가 만든 행은 초안 또는 미해결이고, 확정은 사람이 row_status 를 바꿔 정함.","generative":"원천 문서(Excel, Markdown) → 요구 원장 CSV 8종(Doc/spec) → Excel·Markdown 교차검증 → 화면별 Fact Pack 모양 투영(Doc/spec/screens). 생성기가 만든 행은 초안 또는 미해결이고, 확정은 사람이 row_status 를 바꿔 정함."},
       "detail": "Roslyn·ScriptDom·MSSQL → Fact Pack. 교차검증 불일치 0 이 완료 기준. 개발대상 대조표(Doc/recon)로 누락 화면 확인.",
       "tasks": [
         {
+          "requiresAsis": true,
           "id": "S1.run",
           "title": "파서 전체 실행 (빌드→함정테스트→scan→교차검증→pack)",
           "kind": "powershell",
@@ -22,6 +26,7 @@
           "title_en": "Run full parser (build → trap test → scan → cross-check → pack)"
         },
         {
+          "requiresAsis": true,
           "id": "S1.db",
           "title": "DB 메타 추출 (읽기 전용)",
           "kind": "powershell",
@@ -36,6 +41,7 @@
           "title_en": "Extract DB metadata (read-only)"
         },
         {
+          "requiresAsis": true,
           "id": "S1.grid",
           "title": "Grid SP 실행(ROLLBACK) → 실제 컬럼",
           "kind": "powershell",
@@ -51,6 +57,7 @@
           "title_en": "Run grid SPs (ROLLBACK) → actual columns"
         },
         {
+          "requiresAsis": true,
           "id": "S1.pack",
           "title": "화면 Pack 재생성",
           "kind": "powershell",
@@ -64,6 +71,7 @@
           "title_en": "Rebuild all screen packs"
         },
         {
+          "requiresAsis": true,
           "id": "S1.packone",
           "title": "Fact Pack 1화면 재생성 — 화면ID (pack.ps1 <ID>, 수 초)",
           "kind": "powershell",
@@ -87,6 +95,7 @@
           "title_en": "Rebuild Fact Pack for one screen — ID (pack.ps1 <ID>, seconds)"
         },
         {
+          "requiresAsis": true,
           "id": "S1.screen",
           "title": "화면 Fact Pack 열기 — 화면ID",
           "kind": "open",
@@ -101,6 +110,7 @@
           "title_en": "Open screen Fact Pack — ID"
         },
         {
+          "requiresAsis": true,
           "id": "S1.review",
           "title": "검수 체크포인트 열기",
           "kind": "open",
@@ -108,6 +118,7 @@
           "title_en": "Open review checkpoints"
         },
         {
+          "requiresAsis": true,
           "id": "S1.recon",
           "title": "개발대상 대조표 — 누락 재확인 (xlsx→csv → recon.js)",
           "kind": "node",
@@ -121,6 +132,7 @@
           "title_en": "Target reconciliation — recheck omissions (xlsx→csv → recon.js)"
         },
         {
+          "requiresAsis": true,
           "id": "S1.reconx",
           "title": "개발대상 xlsx → CSV/map_screen.csv (xlsx_to_csv.py)",
           "kind": "python",
@@ -129,11 +141,86 @@
           "title_en": "Target xlsx → CSV/map_screen.csv (xlsx_to_csv.py)"
         },
         {
+          "requiresAsis": true,
           "id": "S1.recondash",
           "title": "대조표 대시보드 열기 (Doc/recon/index.html)",
           "kind": "browser",
           "path": "${reconOutDir}/index.html",
           "title_en": "Open reconciliation dashboard (Doc/recon/index.html)"
+        },
+        {
+          "id": "S1.spec_build",
+          "kinds": [
+            "greenfield",
+            "generative"
+          ],
+          "title": "요구 원장 생성 (spec_build.py, 원천 = project.json paths.spec)",
+          "kind": "python",
+          "script": "${root}/tools/packs/spec/doc-spec/gen/spec_build.py",
+          "args": [
+            "--project",
+            "${root}"
+          ],
+          "gate": {
+            "type": "fileExists",
+            "file": "${root}/Doc/spec/_summary.json",
+            "label": "요구 원장"
+          },
+          "title_en": "Build requirement ledger (spec_build.py, source = project.json paths.spec)"
+        },
+        {
+          "id": "S1.spec_crosscheck",
+          "kinds": [
+            "greenfield",
+            "generative"
+          ],
+          "title": "요구 원장 교차검증 — Excel 원천 · Markdown 원천 (spec_crosscheck.py)",
+          "kind": "python",
+          "script": "${root}/tools/packs/spec/doc-spec/gen/spec_crosscheck.py",
+          "args": [
+            "--xlsx",
+            "${input:xlsx}",
+            "--md",
+            "${input:md}",
+            "--out",
+            "${root}/Doc/spec/_crosscheck.json"
+          ],
+          "inputs": [
+            {
+              "name": "xlsx",
+              "prompt": "Excel 원천 파일 경로"
+            },
+            {
+              "name": "md",
+              "prompt": "Markdown 원천 파일 경로"
+            }
+          ],
+          "gate": {
+            "type": "fileExists",
+            "file": "${root}/Doc/spec/_crosscheck.json",
+            "label": "교차검증 결과"
+          },
+          "title_en": "Cross-check requirement ledger — Excel source · Markdown source (spec_crosscheck.py)"
+        },
+        {
+          "id": "S1.spec_project",
+          "kinds": [
+            "greenfield",
+            "generative"
+          ],
+          "title": "요구 원장 → 화면별 투영 (spec_project.py, 확정 행만)",
+          "kind": "python",
+          "script": "${root}/tools/packs/spec/doc-spec/gen/spec_project.py",
+          "args": [
+            "--project",
+            "${root}"
+          ],
+          "gate": {
+            "type": "fileExists",
+            "file": "${root}/Doc/spec/screens/_projection.json",
+            "label": "화면 투영"
+          },
+          "title_en": "Project ledger to screens (spec_project.py, confirmed rows only)"
         }
       ]
     },
@@ -143,9 +230,14 @@
       "chainNote": "단계 목록 정본 = quick.json '🎥 AS-IS 실측'(chainId asislive). 트리 '▶ 전체 실행'이 같은 체인을 실행함. hidden 작업 = 체인이 부르는 상세 단계",
       "title": "2. AS-IS 실측 (런처 구동)",
       "title_en": "2. AS-IS Live Run (launcher)",
+      "titleByKind": {"greenfield":"2. AS-IS 실측 (대상 아님)","generative":"2. AS-IS 실측 (대상 아님)"},
+      "titleByKind_en": {"greenfield":"2. AS-IS Live Run (not applicable)","generative":"2. AS-IS Live Run (not applicable)"},
+      "detailByKind": {"greenfield":"신규 프로젝트는 AS-IS 가 없어 대상 아님.","generative":"신규 프로젝트는 AS-IS 가 없어 대상 아님."},
+      "naKinds": ["greenfield","generative"],
       "detail": "AS-IS 런처를 실제로 띄워 화면 열기·조회·분기 시나리오·저장 시나리오를 실행하고 호출 SP·인자·건수·캡처를 모음(Doc/asislive/<ID>). CheckList 실행 때도 같은 묶음(S1.liveScreen)이 자동 구동됨. 24시간 안의 정상 실측은 재사용.",
       "tasks": [
         {
+          "requiresAsis": true,
           "id": "S1.liveCheck",
           "hidden": true,
           "title": "AS-IS 실행 환경 점검 — 로컬 서버(8086)·런처 접속 주소·사본 DB 대상·화면 DLL·FoxQuery 정의 (읽기 전용)",
@@ -168,6 +260,7 @@
           "title_en": "AS-IS run environment check — local server (8086) · launcher address · DB target · screen DLL · FoxQuery (read-only)"
         },
         {
+          "requiresAsis": true,
           "id": "S1.liveScreen",
           "hidden": true,
           "title": "AS-IS 실측 묶음(화면 1개) — 기본 실측 → 소스 분기 시나리오 → 버튼 분기 실행(팝업·메시지·Excel 기록 후 닫기) → 실행 현황 → TO-BE 조건 대조 · CheckList 전체 실행 때 자동 구동되는 것과 같은 묶음",
@@ -190,6 +283,7 @@
           "title_en": "AS-IS live bundle (one screen) — basic run → source-branch scenarios → button branches (record & close popups/messages/Excel) → coverage → TO-BE condition compare"
         },
         {
+          "requiresAsis": true,
           "id": "S1.live",
           "title": "AS-IS 실측 — 런처를 실제 구동해 화면 열기·조회 → 컨트롤·그리드 덤프·캡처·서버 호출(SP·인자·건수) 수집 (Doc/asislive/<ID>)",
           "kind": "python",
@@ -216,6 +310,7 @@
           "title_en": "AS-IS live run — drive the real launcher: open screen · Find → control/grid dump · screenshots · server calls (SP · params · rows)"
         },
         {
+          "requiresAsis": true,
           "id": "S1.liveFill",
           "title": "AS-IS 실측(필수 조건 최근 값 채움) — Version·Plan 등 필수 조회조건을 최근 값으로 채워 조회 (Doc/asislive/<ID>)",
           "kind": "python",
@@ -242,6 +337,7 @@
           "title_en": "AS-IS live run with required conditions filled by most recent values"
         },
         {
+          "requiresAsis": true,
           "id": "S1.liveGroups",
           "title": "AS-IS 런처 그룹(권한) 목록 읽기 — 로그인 계정이 가진 그룹과 현재 그룹(화면은 열지 않음)",
           "kind": "python",
@@ -255,6 +351,7 @@
           "title_en": "Read AS-IS launcher groups (roles) of the logged-in account"
         },
         {
+          "requiresAsis": true,
           "id": "S1.liveRuleMap",
           "hidden": true,
           "title": "AS-IS 관찰 문구→TO-BE 룰 대응표 다시 만들기 — 룰 원장의 메시지 코드 + AS-IS 메시지 사전(룰 원장을 고친 뒤 실행)",
@@ -264,6 +361,7 @@
           "title_en": "Rebuild AS-IS message → TO-BE rule map"
         },
         {
+          "requiresAsis": true,
           "id": "S1.liveCond",
           "hidden": true,
           "title": "AS-IS↔TO-BE 조회 조건 대조 — TO-BE 검증이 보낸 조건과 런처 실측 인자·건수 비교 (Doc/asislive/<ID>/cond_compare.csv)",
@@ -283,6 +381,7 @@
           "title_en": "AS-IS vs TO-BE search condition comparison"
         },
         {
+          "requiresAsis": true,
           "id": "S1.liveScen",
           "hidden": true,
           "title": "AS-IS 조건 시나리오 반복 — TO-BE 조건을 AS-IS 화면에 넣어 재측정(대조 → 시나리오 → 재측정, 최대 3회)",
@@ -305,6 +404,7 @@
           "title_en": "AS-IS scenario loop with TO-BE conditions"
         },
         {
+          "requiresAsis": true,
           "id": "S1.liveScenSrc",
           "title": "소스 분기 시나리오 도출 — 화면 소스의 분기 사슬마다 시나리오 1개 + 검사 단위 연결 (Doc/asislive/<ID>/scenarios_src.csv)",
           "kind": "python",
@@ -323,6 +423,7 @@
           "title_en": "Derive scenarios from source branch chains and link to proof units"
         },
         {
+          "requiresAsis": true,
           "id": "S1.liveScenCov",
           "hidden": true,
           "title": "분기 시나리오 실행 현황 — 지금까지의 런처 실측으로 어떤 소스 분기가 실행됐는지 계산 (Doc/asislive/<ID>/scenarios_cov.csv)",
@@ -342,6 +443,7 @@
           "title_en": "Branch scenario execution coverage from live runs"
         },
         {
+          "requiresAsis": true,
           "id": "S1.liveScenCmp",
           "hidden": true,
           "title": "분기별 AS-IS↔TO-BE 대조 — 소스 분기마다 AS-IS 실행 결과와 TO-BE 대조표 판정을 맞대고, TO-BE 룰로 정의된 차이는 오류 아님으로 표시",
@@ -361,6 +463,7 @@
           "title_en": "Per-branch AS-IS vs TO-BE comparison (TO-BE rule differences are not errors)"
         },
         {
+          "requiresAsis": true,
           "id": "S1.liveScenSpec",
           "hidden": true,
           "title": "분기 시나리오 명세 — 소스 분기마다 조작(trigger)·전제·실행 수단 상태·AS-IS/TO-BE 실행 여부를 한 줄씩(빠지는 분기 없음)",
@@ -380,6 +483,7 @@
           "title_en": "Branch scenario spec (every source branch)"
         },
         {
+          "requiresAsis": true,
           "id": "S1.liveScenRun",
           "title": "분기 시나리오 실행(화면 안 버튼) — 조회·팝업 분기를 버튼으로 실행(저장·상태 변경 버튼은 누르지 않고 목록으로 남김)",
           "kind": "python",
@@ -401,6 +505,7 @@
           "title_en": "Run branch scenarios via in-screen buttons (query/popup only)"
         },
         {
+          "requiresAsis": true,
           "id": "S1.liveSaveDry",
           "hidden": true,
           "title": "AS-IS 저장 시나리오 연습(저장 안 함) — 셀 1개 수정까지 하고 저장 없이 닫은 뒤 DB 가 그대로인지 확인 · 화면별 정의 Doc/asislive/<ID>/save_scenario.json 필요",
@@ -424,6 +529,7 @@
           "title_en": "AS-IS save scenario (dry run)"
         },
         {
+          "requiresAsis": true,
           "id": "S1.liveSave",
           "hidden": true,
           "title": "AS-IS 저장 시나리오 실행 — 셀 1개 수정 → 저장 → 저장 인자 포착 → 원래 값 복원·전 컬럼 대조(AS-IS 개발 DB 에 실제로 쓰고 되돌림) · 화면별 정의 save_scenario.json 필요",
@@ -446,6 +552,7 @@
           "title_en": "AS-IS save scenario (save, capture args, restore)"
         },
         {
+          "requiresAsis": true,
           "id": "S1.liveSaveCmp",
           "hidden": true,
           "title": "AS-IS↔TO-BE 저장 인자 대조 — 런처 저장에서 포착한 저장 SP 인자와 TO-BE 저장 호출 인자(sqllog_calls.json)를 인자별로 맞댄다",
@@ -465,6 +572,7 @@
           "title_en": "Compare AS-IS vs TO-BE save arguments"
         },
         {
+          "requiresAsis": true,
           "id": "S1.liveSaveDraft",
           "title": "저장 정의 초안 생성: 저장 SP 원문, DB 키, 화면 그리드 열에서 근거를 모아 초안(save_scenario.draft.json)을 만든다(실행 정의는 만들지 않음)",
           "kind": "python",
@@ -483,6 +591,7 @@
           "title_en": "Draft save-scenario definitions from SP text, DB keys and grid columns"
         },
         {
+          "requiresAsis": true,
           "id": "S1.liveSaveDraftDry",
           "title": "저장 정의 초안 연습 실행: 초안으로 셀 입력과 변경 표시를 확인하고 저장 없이 닫는다(DB 그대로인지 확인)",
           "kind": "python",
@@ -506,6 +615,7 @@
           "title_en": "Dry-run a drafted save definition (no save)"
         },
         {
+          "requiresAsis": true,
           "id": "S1.liveScenRunGroup",
           "title": "분기 시나리오 실행 — 그룹(권한) 지정: 런처 그룹을 바꾼 뒤 화면 안 버튼 분기를 실행(권한별 시나리오 · 저장·상태 변경 버튼은 누르지 않음)",
           "kind": "python",
@@ -571,6 +681,7 @@
           "title_en": "Run branch scenarios under a chosen group (role)"
         },
         {
+          "requiresAsis": true,
           "id": "S1.liveScenRunDiv",
           "title": "분기 시나리오 실행 — Division 지정: 조회 전 Division 조건을 바꿔 화면 안 버튼 분기를 다시 실행(Division 별 시나리오 · 쉼표로 여러 개 · all = 그 화면 목록 전부)",
           "kind": "python",
@@ -599,6 +710,7 @@
           "title_en": "Run branch scenarios per Division"
         },
         {
+          "requiresAsis": true,
           "id": "S1.liveScenRunCond",
           "title": "분기 시나리오 실행 — 조건 값 변경: 콤보·체크 상자·체크 목록 값을 바꿔 값 변경 이벤트 분기를 실행(호출·메시지·다른 컨트롤 변화 기록 · 저장 없음)",
           "kind": "python",
@@ -621,6 +733,7 @@
           "title_en": "Run branch scenarios by changing condition values"
         },
         {
+          "requiresAsis": true,
           "id": "S1.liveScenRunCell",
           "title": "분기 시나리오 실행, 셀 클릭: 조회 뒤 첫 행에서 분기 조건식에 나온 열을 클릭·더블클릭(팝업·새 화면·호출 기록, 조건식이 요구하면 수정 모드에서 한 번 더, 저장 없음)",
           "kind": "python",
@@ -643,6 +756,7 @@
           "title_en": "Run branch scenarios by clicking grid cells"
         },
         {
+          "requiresAsis": true,
           "id": "S1.liveScenInput",
           "title": "분기 시나리오 실행, 셀 값 입력과 시트 전환: 수정 모드 첫 행에서 분기 조건식에 나온 열에 값을 넣고(메시지·호출·따라 바뀐 셀 기록) 저장 없이 닫는다. 그리드 시트도 차례로 활성화한다",
           "kind": "python",
@@ -664,6 +778,7 @@
           "title_en": "Run branch scenarios by cell input and sheet switch (no save)"
         },
         {
+          "requiresAsis": true,
           "id": "S1.liveScenEvent",
           "title": "분기 시나리오 실행, 스크롤과 키 입력과 붙여넣기: 그리드의 보이는 첫 행을 옮기고, 키 입력과 붙여넣기는 화면 처리기를 직접 불러 메시지·호출·바뀐 셀을 기록한다. 저장 없이 닫는다. 사용자 클립보드는 쓰지 않는다",
           "kind": "python",
@@ -685,6 +800,7 @@
           "title_en": "Run branch scenarios by scroll, key input and paste handlers (no save)"
         },
         {
+          "requiresAsis": true,
           "id": "S1.liveScenUnreached",
           "title": "진입 경로 없는 분기 분류: 그 메서드를 부르는 곳을 현행 소스 원문에서 다시 찾아 호출 없음, 주석 안에서만 호출, 같은 파일에서 호출로 나눈다(화면ID 비우면 전 화면)",
           "kind": "python",
@@ -703,6 +819,7 @@
           "title_en": "Classify branches with no entry path"
         },
         {
+          "requiresAsis": true,
           "id": "S1.liveScenValues",
           "title": "분기 조건식에서 Division, 그룹 값 도출 후 그 값으로 실행(계정에 없는 그룹, 화면 목록에 없는 Division 은 표시만)",
           "kind": "python",
@@ -725,6 +842,7 @@
           "title_en": "Derive Division/group values from branch conditions and run them"
         },
         {
+          "requiresAsis": true,
           "id": "S1.liveScenMatrix",
           "hidden": true,
           "title": "그룹·Division 별 비교표 — 버튼 분기 실행 결과를 실행 조건(그룹·Division·수정 모드)별로 나란히 놓고 조건에 따라 달라지는 버튼을 표시",
@@ -861,6 +979,8 @@
       "id": "S3",
       "title": "4. 문서 (분석서·설계서·TestCases)",
       "title_en": "4. Documents (analysis · design · TestCases)",
+      "titleByKind": {"greenfield":"4. 문서 (설계서·TestCases, 요구 원장 기준)","generative":"4. 문서 (설계서·TestCases, 요구 원장 기준)"},
+      "titleByKind_en": {"greenfield":"4. Documents (design · TestCases, from Spec Pack)","generative":"4. Documents (design · TestCases, from Spec Pack)"},
       "detail": "Fact Pack → 분석서·화면설계서·단위테스트 MD(Agent) → Excel(Doc/화면설계서 · Doc/화면분석서 · Doc/단위테스트). 게이트 total PASS.",
       "tasks": [
         {
@@ -1468,6 +1588,8 @@
       "id": "S5",
       "title": "5. 신규 UI 개발 (하네스)",
       "title_en": "5. New UI Development (Harness)",
+      "titleByKind": {"greenfield":"5. 신규 UI 개발 (요구 원장 기준 생성)","generative":"5. 신규 UI 개발 (요구 원장 기준 생성)"},
+      "titleByKind_en": {"greenfield":"5. New UI Development (from Spec Pack)","generative":"5. New UI Development (from Spec Pack)"},
       "detail": "프로그램 ID 하나로: 사전 점검 → 골격 생성 → 메타 등록 SQL → PKG 골격·이식 → FE 수선 → E2E 스펙 → 대조표. 생성 뒤 CheckList(6단계)로 판정.",
       "tasks": [
         {
@@ -2060,6 +2182,8 @@
       "id": "S8",
       "title": "6. 테스트 · UI CheckList (E2E 4종 smoke·crud·auth·authcrud 포함 → CheckList · ActionItemList)",
       "title_en": "6. Test · UI CheckList (E2E smoke·crud·auth·authcrud included → CheckList · ActionItemList)",
+      "titleByKind": {"greenfield":"6. 테스트 · UI CheckList (요구 원장 대비 판정 + TO-BE 룰)","generative":"6. 테스트 · UI CheckList (요구 원장 대비 판정 + TO-BE 룰)"},
+      "titleByKind_en": {"greenfield":"6. Test · UI CheckList (vs Spec Pack + TO-BE rules)","generative":"6. Test · UI CheckList (vs Spec Pack + TO-BE rules)"},
       "detail": "CheckList 전체 실행 = 사실 보강 → 원장 → E2E 4종(smoke 는 사전 작업, crud·auth·authcrud 는 e2e_suite.py) → @verify·@trace → 팝업·권한 검사기 → 차등 검증(AS-IS 실측 포함) → 판정 → CheckList·ActionItemList(CheckList 폴더 = harness.json paths.checklistDir). 판정에 안 들어가던 E2E 기능 시험(CRUD 저장 왕복·Division 조회·BE 5xx·라벨·헤더 행)은 e2e_suite_ingest.py 가 원장 ES- 행으로 넣음. 아래 S7.* = E2E 종류별 단독 재현용. 미검증 0 보고 전 CheckList '미검증' 시트 행 수도 확인.",
       "tasks": [
         {

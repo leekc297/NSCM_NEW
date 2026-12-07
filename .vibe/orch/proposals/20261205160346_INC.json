@@ -1,0 +1,32 @@
+{
+  "id": "20261205160346_INC",
+  "at": "2026-12-05T16:03:46+09:00",
+  "ms": 1796454226187,
+  "source": "incident",
+  "status": "pending",
+  "sig": "un batch job 카드 id 형식 검사가 gn 접미사 id bn_nxxxxxxgn 를 빈 값으로 저장해 카드 없음으로 오판함",
+  "title": "U37 BATCH JOB 카드 id 형식 검사가 gN 접미사 id(B20261202_110738xxxxxxg1)를 빈 값으로 저장해 카드 없음으로 오판함",
+  "evidence": "orch-usercheck.js:1389 /^B\\d{8}_\\d{6}x*$/, orch-usercheck.js:1112 rep.id !== b.id → fail. ui.json batch {id:'', phase:'run', done:0, total:25} 15:57:28. node 대조 16:03:12 현재 식 false, 새 식 true",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js"
+  ],
+  "before_after": "20261204191839_INC 와 같음: noteUi batch id 검사 /^B\\d{8}_\\d{6}x*$/ → /^B\\d{8}_\\w{1,60}$/, 시험 표본에 'B20261202_110738xxxxxxg1' 추가",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js ALL PASS. 지금 잰 값 ui.json batch.id = ''(15:57:28). 기대값: 반영 후 창 다시 로드 3분 안 batch.id = 'B20261202_110738xxxxxxg1', S13|U37|card 항목 0건",
+  "rollback": "orch-usercheck.js:1389 식을 /^B\\d{8}_\\d{6}x*$/ 로 되돌리고 더한 시험 줄 삭제",
+  "impact": "",
+  "level": "L2",
+  "levelWhy": "감지기 형식 검사 1곳 결함. 같은 원인 사건이 3개 BATCH JOB(REGROUP_PV 3건, xxxg2 2건, xxxxxxg1 1건)에 났으나 수정 반영 뒤 재발이 아니므로 L3 조건 아님. 대기 안 20261204191839_INC 가 12-04 19:23 재취합으로 보류돼 반영 전까지 새 BATCH JOB 마다 같은 사건이 남",
+  "incident": "20261205_152234_R12_ALL_2",
+  "screen": "",
+  "history": [],
+  "kind": "detector",
+  "park": {
+    "group": "기능 추가",
+    "at": "2026-12-05 16:08:03",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801638483200,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

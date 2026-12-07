@@ -1,0 +1,76 @@
+{
+  "id": "20261205_161246_R12_ALL",
+  "at": "2026-12-05T16:12:46+09:00",
+  "ms": 1796454766888,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U41 BATCH JOB 요청 1건 선행 파일 없음 Doc/vm_multi_project/hold/RESUME_SAMWON_PB",
+  "screen": "",
+  "sig": "R12|S13|U41|Doc/vm_multi_project/hold/RESUME_SAMWON_PB",
+  "count": 1,
+  "repeat": null,
+  "detail": "gate_blocked.jsonl 2026-12-05 16:08:03 막힌 요청 · 기다리는 요청 BQ20261205_SAMWON_PB SAMWON·PowerBuilder 상세 재개(P7 남은 일) · 만들 요청 없음 · 기록 .vibe/orch/batches/B20261202_110738xxxxxxg1.md · REPORT Doc/vm_multi_project/hold/REPORT.md",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U41|Doc/vm_multi_project/hold/RESUME_SAMWON_PB",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-05T20:15:18+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-05T20:16:49+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: U41 감지기(tools/VibeManager/orch-usercheck.js:1137-1158 batchGateBlocked)가 선행 파일이 없고 만들 요청이 없는 대기 요청을 실패로 판정하는데, 사용자가 보류한 요청인지는 보지 않음. 걸린 요청 BQ20261205_SAMWON_PB 는 본문이 '2026-12-05 16:00 사용자 지시로 보류. 사용자가 재개를 지시하면 선행 파일을 만들어 시작'인 보류 재개 요청이라 Doc/vm_multi_project/hold/RESUME_SAMWON_PB 가 없는 것이 맞음(hold 폴더 없 · 개선안 등록 20261205201647_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-05T20-15-23_claude_orch.log",
+      "sec": 82,
+      "turns": 16,
+      "costUsd": 0.9763696000000001,
+      "files": []
+    }
+  ],
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261205201647_INC",
+    "at": "2026-12-05T20:16:49+09:00"
+  },
+  "progressAt": "2026-12-05T20:16:49+09:00",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "U41 감지기(tools/VibeManager/orch-usercheck.js:1137-1158 batchGateBlocked)가 선행 파일이 없고 만들 요청이 없는 대기 요청을 실패로 판정하는데, 사용자가 보류한 요청인지는 보지 않음. 걸린 요청 BQ20261205_SAMWON_PB 는 본문이 '2026-12-05 16:00 사용자 지시로 보류. 사용자가 재개를 지시하면 선행 파일을 만들어 시작'인 보류 재개 요청이라 Doc/vm_multi_project/hold/RESUME_SAMWON_PB 가 없는 것이 맞음(hold 폴더 없음, ls 확인). gate_blocked.jsonl 4번째 줄(16:08:03 kind orphan)은 orch-batch.js:136 orphanOf 조건으로 생겼고 이 조건은 개선안 20261205201416_INC 가 맡음.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "batch_requests.json 재취합 요청 3건, gate_blocked.jsonl, selfcheck/result.json(20:13:08), orch-usercheck.js:1133-1158, orch-batch.js:136-252, open_proposals.md 읽기",
+        "result": "U41 실패가 지금도 남아 있음. 원인과 대상이 같은 대기 개선안 20261205201418_INC 확인"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 이번 일은 진단이라 고친 파일이 없음. 재현 확인: .vibe/orch/selfcheck/result.json(2026-12-05 20:13:08)에 S13|U41|Doc/vm_multi_project/hold/RESUME_SAMWON_PB 실패 있음. 반영 뒤 확인은 20261205201418_INC 의 verify(U41 재현 시험 실패 1 → 0)를 따름.",
+    "status": "proposal",
+    "next_for_user": "",
+    "dupOf": "20261205201418_INC",
+    "proposal": {
+      "title": "U41 감지기가 사용자 보류 재개 요청의 선행 파일 hold/RESUME_SAMWON_PB 를 막힘으로 올림",
+      "dupOf": "20261205201418_INC",
+      "level": "L2",
+      "levelWhy": "감지기 오판 1건. 같은 서명 과거 사건 0건이라 L3 조건(재발 2건 이상) 아님",
+      "evidence": "사건 20261205_161246_R12_ALL, .vibe/orch/selfcheck/result.json(20:13:08) S13|U41|Doc/vm_multi_project/hold/RESUME_SAMWON_PB, batch_requests.json BQ20261205_SAMWON_PB 본문(사용자 지시로 보류), orch-usercheck.js:1137-1158",
+      "targets": [
+        "tools/VibeManager/orch-usercheck.js"
+      ],
+      "before_after": "20261205201418_INC 와 같음",
+      "verify": "20261205201418_INC 와 같음. 반영 전 측정값 U41 실패 1건(result.json 20:13:08)",
+      "rollback": "orch-usercheck.js 를 반영 전 백업으로 되돌림"
+    },
+    "followups": []
+  },
+  "proposal": "20261205201647_INC"
+}

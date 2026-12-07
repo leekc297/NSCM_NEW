@@ -28,6 +28,72 @@ _ROOT0 = ROOT  # 자기 시험이 ROOT 를 임시 폴더로 바꿨는지 가리�
 def _harness_path(): return _vc_hfile() if ROOT == _ROOT0 else os.path.join(ROOT, 'tools', 'Harness', 'harness.json')  # harness.json = vibe_ctx harness_file()(개선안 20261202234724_SELF)
 P = lambda *a: os.path.join(ROOT, *a)
 sys.path.insert(0, P('tools', 'DbConn'))
+# 기대값 원천과 프로젝트 종류 단계 분기(개선안 20261205161950_SELF, 플랜 3.8.2 단계 차이 표, 3.8절 580줄 원천 없는 행 수)
+#   전환(NSCM) = <ROOT>/Doc/asisfacts(종전 글자 그대로, 판정 코드 경로 변경 없음)
+#   신규(greenfield, generative) = 맥락 해석기 project.expectDir(요구 원장). AS-IS 실측(단계 2), 차등 검증 행 = stageApplies 근거로 대상 아님(NA)
+#   자기 시험 등이 ROOT 를 바꾸면 그 ROOT 기준 종전 경로
+NEW_PROJECT_TAG = '[대상 아님 · 신규 프로젝트]'
+_JCTX = {}
+
+
+def _judge_ctx():
+    if ROOT in _JCTX:
+        return _JCTX[ROOT]
+    v = {'kind': 'conversion', 'new': False, 'expectDir': os.path.join(ROOT, 'Doc', 'asisfacts'), 'stage2': {'applies': True, 'reason': ''}}
+    if ROOT == _ROOT0:
+        try:
+            import vibe_ctx as _VC
+            pj = _VC._lite_pick()['project'] or {}
+            kind = pj.get('kind') or 'conversion'
+            if kind in _VC.NEW_KINDS:
+                try:
+                    ex = _VC.resolve(cwd=ROOT)['project'].get('expectDir') or ''
+                except Exception:
+                    ex = ''
+                v = {'kind': kind, 'new': True, 'expectDir': ex or os.path.join(ROOT, 'Doc', 'spec'), 'stage2': _VC.stage_applies({'project': pj}, 2)}
+        except Exception as _e:
+            print(f'  [WARN] 맥락 해석기 읽기 실패, Doc/asisfacts 기준으로 진행: {type(_e).__name__} {_e}')
+    _JCTX[ROOT] = v
+    return v
+
+
+def XP(*a):
+    """기대값 원천 경로. 전환 = Doc/asisfacts/…, 신규 = 요구 원장 투영 폴더/…(screens/<ID>/*.csv 같은 배치)"""
+    return os.path.join(_judge_ctx()['expectDir'], *a)
+
+
+def asis_stage_row(r):
+    """AS-IS 실측(단계 2), 차등 검증 행. 차등 검증 반입(diff_ingest source ASIS_DIFF, row_id AD-), AS-IS 실구동 건수 대조(asis_live_rows '· AS-IS 실구동'), 골든 차등 실측(asis_ref 'golden ')"""
+    return (r.get('source') == 'ASIS_DIFF' or (r.get('row_id') or '').startswith('AD-') or 'AS-IS 실구동' in (r.get('target') or '')
+            or (r.get('asis_ref') or '').startswith('golden '))
+
+
+def new_project_na(rows, stat, ctx=None):
+    """신규 프로젝트면 AS-IS 실측, 차등 검증 행을 대상 아님(NA)으로. 근거 = stageApplies 단계 2 사유. 전환 프로젝트 = 0(행 그대로). 바꾼 행 수"""
+    ctx = ctx or _judge_ctx()
+    st = ctx.get('stage2') or {}
+    if not ctx.get('new') or st.get('applies', True):
+        return 0
+    why = st.get('reason') or '신규 프로젝트, 플랜 3.8.2'
+    n = 0
+    for r in rows:
+        if not asis_stage_row(r):
+            continue
+        r['result'] = 'NA'; r['evidence'] = f'{NEW_PROJECT_TAG} AS-IS 실측, 차등 검증 단계 대상 아님(근거 {why})'
+        r['tobe_ref'] = '대상 아님(프로젝트 종류)'; r['applicable'] = 'N'; r['applicable_why'] = why
+        n += 1
+    if n:
+        stat['NEW_PROJECT_NA'] = n
+    return n
+
+
+def spec_no_source(rows, ctx=None):
+    """신규 프로젝트 원천 없는 행 수(플랜 580줄, CheckList 머리 표시용). 요구 원장에서 나온 행(공통 GENERAL, CONFIRMED, DEFECT 와 대상 아님 행 제외) 중 asis_ref(원천 위치)가 빈 행. 전환 = None"""
+    ctx = ctx or _judge_ctx()
+    if not ctx.get('new'):
+        return None
+    return sum(1 for r in rows if r.get('source') not in ('GENERAL', 'CONFIRMED', 'DEFECT') and r.get('tobe_ref') != '대상 아님(프로젝트 종류)'
+               and not (r.get('asis_ref') or '').strip())
 
 
 
@@ -711,7 +777,7 @@ def _asis_toggle_prefixes(asis_id):
         root = json.load(open(_harness_path(), encoding='utf-8')).get('asisSrcRoot') or P('GSCM')
     except (OSError, ValueError):
         root = P('GSCM')
-    for f in read_csv(P('Doc', 'asisfacts', 'screens', asis_id, 'files.csv')):
+    for f in read_csv(XP('screens', asis_id, 'files.csv')):
         fp = os.path.join(root, f.get('file') or '')
         if not fp.endswith('.cs') or not os.path.exists(fp):
             continue
@@ -736,7 +802,7 @@ def _asis_empty_handler(asis_id, name):
         root = json.load(open(_harness_path(), encoding='utf-8')).get('asisSrcRoot') or P('GSCM')
     except (OSError, ValueError):
         root = P('GSCM')
-    for f in read_csv(P('Doc', 'asisfacts', 'screens', asis_id, 'files.csv')):
+    for f in read_csv(XP('screens', asis_id, 'files.csv')):
         fp = os.path.join(root, f.get('file') or '')
         if not fp.endswith('.cs') or not os.path.exists(fp):
             continue
@@ -815,7 +881,7 @@ def keep_value_scope(target, expected, known_cols, known_conds, trips):
 def _asis_insert_noop(asis_id):
     """2026-11-19: AS-IS Insert 진입점(actions_entries entry~insert)의 메서드에 실행 문장이 0 이면 'Insert경로:파일:행' · 아니면 ''.
     규칙 = tools/E2E/lib/newrow.ts asisInsertNoop · facts_lockrules insert_noop 과 같음(CALL_LOCAL·RETURN·BRANCH·LOCAL 외 문장 0). 진입점이 없으면 ''(InsertButton 없음은 따로 처리)"""
-    d = P('Doc', 'asisfacts', 'screens', asis_id)
+    d = XP('screens', asis_id)
     ents, acts = read_csv(os.path.join(d, 'actions_entries.csv')), read_csv(os.path.join(d, 'actions.csv'))
     ms = {e.get('method') for e in ents if re.search('insert', e.get('entry') or '', re.I)}
     if not ms or not acts:
@@ -1073,7 +1139,7 @@ def main():
             if not re.search(r'저장 요청 [\d.]+초 지연 동안 로딩 표시 0회', ev):
                 continue
             if _sp is None:
-                _sp = asis_save_progress(P('Doc', 'asisfacts', 'screens', asis_id))
+                _sp = asis_save_progress(XP('screens', asis_id))
             if _sp[0] is not False:
                 continue
             r['result'] = 'PASS'
@@ -1539,7 +1605,7 @@ def main():
     #   ALL = actions.csv '<컨트롤>.DataBind(Data.Type.X, <bool>)' 둘째 인자(UsrComboBox.DataBind → Data.Common(type, isAddALL) · 생략 = false).
     #   형식·ALL 인자 중 하나라도 못 구하면(여러 바인딩 값이 다름 포함) 종전대로 미검증. 실측은 E2E 증거의 '화면 다중=· ALL=' 값
     if not sc:
-        _sd = P('Doc', 'asisfacts', 'screens', asis_id)
+        _sd = XP('screens', asis_id)
         _ctype = {c['name']: c['type'].split('.')[-1] for c in read_csv(os.path.join(_sd, 'controls.csv')) if is_main(c, _sd)}
         _acts = read_csv(os.path.join(_sd, 'actions.csv'))
         for r in rows:
@@ -1591,7 +1657,7 @@ def main():
             # T559(2026-11-25 SCP0005 F10 1행): 엑셀 업로드 저장(PROC_M btn UPLOAD*)은 AS-IS 업로드 폼이 행마다 저장 SP 를 불러 행 단위로 확정한다
             #   (ExcelUploadForm2.cs OnSave_Click 행 반복 안 ExecuteDataSet) → '전체 1 거래' 기대가 AS-IS 에 없다. 원문 근거가 확인될 때만 NA
             if r['result'] == 'FAIL' and re.search(r'/\s*UPLOAD', r.get('condition') or '', re.I):
-                _up = asis_upload_per_row(P('Doc', 'asisfacts', 'screens', asis_id), ROOT)
+                _up = asis_upload_per_row(XP('screens', asis_id), ROOT)
                 if _up:
                     r['result'] = 'NA'
                     r['evidence'] = (f"AS-IS 엑셀 업로드 저장은 행마다 저장 SP 호출({_up}) = 행 단위 확정 — 전체 1 거래 기대 대상 아님 · f10 실측: " + r['evidence'])[:1500]
@@ -1973,7 +2039,7 @@ def main():
     #   '조회조건 저장값(Condition)으로 기간을 복원하지 않음' 동작이다 = TO-BE 룰 CR-029(Condition 저장·복원에 기간 제외) → smoke 'Condition(F6) Period 비저장' 실측을 싣는다
     import e2e_paths
     try:
-        _acts = read_csv(P('Doc', 'asisfacts', 'screens', mid, 'actions.csv'))
+        _acts = read_csv(XP('screens', mid, 'actions.csv'))
         _sp = e2e_paths.summary_path(mid)
     except (OSError, ValueError):
         _acts, _sp = [], ''
@@ -2032,7 +2098,7 @@ def main():
     #   이력 표(…_H · …_HIST · …_HISTORY · …_LOG 아닌 실테이블 추가분)가 없으면 양쪽 모두 이력 없음 = 대상 아님(NA). 임시 표(#·@)·실행 로그(scm_sys_log*) 제외
     try:
         _sv = [x['asis_sp'] for x in read_csv(P('tools', 'Harness', 'rules', 'sp_pair.csv')) if (x.get('menu_id') or '').upper() == str(mid).upper() and x.get('kind') == 'SAVE']
-        _bk = P('Doc', 'asisfacts', 'screens', mid, 'dbmeta_dbo_SCM_ADM_DB_SCRIPT_BACKUP.csv')
+        _bk = XP('screens', mid, 'dbmeta_dbo_SCM_ADM_DB_SCRIPT_BACKUP.csv')
         csv.field_size_limit(10 ** 9)
         _txt = {}
         if _sv and os.path.exists(_bk):
@@ -2089,9 +2155,9 @@ def main():
     except (OSError, ValueError):
         _plg = {}
     _gsp = [x['asis_sp'] for x in read_csv(P('tools', 'Harness', 'rules', 'sp_pair.csv')) if (x.get('menu_id') or '').upper() == str(mid).upper() and x.get('kind') == 'GET' and (x.get('tobe_proc') or x.get('source') == 'none')]  # T535: TO-BE 짝이 빠져도(source=none · 11-25 SSP0014 PKG 명세 주석 소실) AS-IS 화면 조회 SP 원문은 근거로 쓴다(unused·sp_replaced 제외)
-    _gsp = _search_sps(P('Doc', 'asisfacts', 'screens', mid), _gsp)  # T773
+    _gsp = _search_sps(XP('screens', mid), _gsp)  # T773
     _gtxt = {}
-    _bk2 = P('Doc', 'asisfacts', 'screens', mid, 'dbmeta_dbo_SCM_ADM_DB_SCRIPT_BACKUP.csv')
+    _bk2 = XP('screens', mid, 'dbmeta_dbo_SCM_ADM_DB_SCRIPT_BACKUP.csv')
     if _gsp and os.path.exists(_bk2):
         csv.field_size_limit(10 ** 9)
         for x in csv.DictReader(open(_bk2, encoding='utf-8-sig')):
@@ -2655,7 +2721,7 @@ def main():
                 _rt = json.load(open(_harness_path(), encoding='utf-8')).get('asisSrcRoot') or P('GSCM')
             except (OSError, ValueError):
                 _rt = P('GSCM')
-            for f_ in read_csv(P('Doc', 'asisfacts', 'screens', asis_id, 'files.csv')):
+            for f_ in read_csv(XP('screens', asis_id, 'files.csv')):
                 if os.path.basename((f_.get('file') or '').replace(chr(92), '/')) == m0.group(1):
                     fp_ = os.path.join(_rt, (f_.get('file') or '').replace(chr(92), os.sep))
                     if os.path.exists(fp_):
@@ -3053,7 +3119,7 @@ def main():
     #     저장 기능 자체는 폼 저장형 시나리오(form_scenarios.json covers)가 잰 행만 PASS/FAIL 을 갖는다 — 여기서는 그 결과(@form)를 건드리지 않는다
     stat.setdefault('READONLY_GRID_NA', 0)
     try:
-        _ee_dir = P('Doc', 'asisfacts', 'screens', asis_id if 'asis_id' in dir() else mid)
+        _ee_dir = XP('screens', asis_id if 'asis_id' in dir() else mid)
         # 2026-11-26 VMO 개선안 20261126142231_SELF(R238): 메인 시트 기대만 보면 다른 시트(edit_expect_sheets.csv · T658)에 편집 칸이 있어도 화면 전체를 읽기 전용으로 봤다 — 시트별 기대까지 모두 N·NONE 일 때만
         _ee = [x for f_ in ('edit_expect.csv', 'edit_expect_sheets.csv') for x in read_csv(os.path.join(_ee_dir, f_)) if (x.get('column') or '').upper() != 'CHK']
         if _ee and all((x.get('existing_row') or '') == 'N' and (x.get('new_row') or '') == 'NONE' for x in _ee):
@@ -3101,7 +3167,7 @@ def main():
         _tp = [(x['proc'], x['col_nm']) for x in read_csv(P('Doc', 'tobefacts', 'db', 'proc_params.csv')) if x['proc'] in _sprocs and (x.get('col_tp_cd') or '').upper() == 'IN']
         _pairs = {x['tobe_proc'].upper(): x['asis_sp'] for x in read_csv(P('tools', 'Harness', 'rules', 'sp_pair.csv')) if (x.get('menu_id') or '').upper() == mid and x.get('tobe_proc')}
         _asps = [_pairs.get(p.upper()) for p in _sprocs]
-        _ap = [(x['object_name'], x['param_name']) for x in read_csv(P('Doc', 'asisfacts', 'db', 'db_params.csv')) if x['object_name'] in [a for a in _asps if a] and x['type'].strip() == 'P' and x['is_output'] == '0']
+        _ap = [(x['object_name'], x['param_name']) for x in read_csv(XP('db', 'db_params.csv')) if x['object_name'] in [a for a in _asps if a] and x['type'].strip() == 'P' and x['is_output'] == '0']
         _user_t = [c for _, c in _tp if _nz(c) not in _SES]; _user_a = [c for _, c in _ap if _nz(c) not in _SES]
         if _sprocs and all(_asps) and _tp and _ap and not _user_t and not _user_a:
             _why = (f"조회 프로시저에 사용자 입력 인자 없음 — TO-BE {', '.join(_sprocs)}({', '.join(c for _, c in _tp)}) · AS-IS {', '.join(a for a in _asps)}({', '.join(c for _, c in _ap)}) → 조회영역 칸은 조회 인자가 아니라 입력 영역(검사 대상 아님)")
@@ -3117,7 +3183,7 @@ def main():
     #   계정별 Division 후보를 볼 대상이 없다 → NA(근거 = 양쪽 컨트롤 목록). 어느 한쪽에 Division 이 있으면 종전 판정 유지
     stat.setdefault('J1_NO_DIV_NA', 0)
     try:
-        _ctl = [x.get('name') or '' for x in read_csv(P('Doc', 'asisfacts', 'screens', asis_id or mid, 'controls.csv'))]
+        _ctl = [x.get('name') or '' for x in read_csv(XP('screens', asis_id or mid, 'controls.csv'))]
         _pf = []
         try:
             with open(P('Doc', 'e2e', 'specs', f'{mid}.plan.json'), encoding='utf-8') as _f:
@@ -3425,7 +3491,7 @@ def main():
 
     stat.setdefault('F4_UNUSED', 0)
     try:
-        eps = read_csv(P('Doc', 'asisfacts', 'screens', asis_id, 'endpoints.csv'))
+        eps = read_csv(XP('screens', asis_id, 'endpoints.csv'))
     except Exception:
         eps = []
     src_cache = {}
@@ -3433,7 +3499,7 @@ def main():
         if r['rule_id'] != 'F4' or r['source'] != 'TRACE' or not_target(r) or 'PROC_M 배선 없음' not in (r.get('evidence') or '') or r['result'] not in ('FAIL', '판정필요', 'ERROR'):
             continue
         sp = r['target'].split('.')[-1]
-        ep = next((e for e in eps if sp.upper() in (e.get('sp_or_sql') or '').upper() and is_main(e, P('Doc', 'asisfacts', 'screens', asis_id))), None)
+        ep = next((e for e in eps if sp.upper() in (e.get('sp_or_sql') or '').upper() and is_main(e, XP('screens', asis_id))), None)
         if not ep:
             continue
         fpath = P('GSCM', *re.split(r'[\\/]', ep.get('file') or ''))
@@ -3569,7 +3635,7 @@ def main():
             r['result'], r['evidence'], r['tobe_ref'] = 'NA', f"검사 대상 아님 — {c} 는 AS-IS·TO-BE 모두 편집 불가(기존행·신규행 D1 실측) · 셀 입력 방식·CASCADE 후보는 편집 칸에만 해당 — 원 판정: {(r.get('evidence') or '')[:300]}", 'STATIC judge T77'; stat['LOCKED_BOTH'] += 1
     # T78 TO-BE 룰 CR-093(사용자 결정 2026-10-30, 2026-11-06 재확인 SCP0037): EditButton(SwitchLock) 화면도 TO-BE 는 진입 즉시 편집 모드 —
     #   AS-IS 조회 직후 '전 컬럼 잠금' 문장(LockColumn(0, GetMaxColumnIndex(), true))은 편집 모드 이전 상태라 비교 대상이 아니다. 편집 기대 = EditButton 뒤 상태(D1 컬럼 행)
-    asis_sd = os.path.join(ROOT, 'Doc', 'asisfacts', 'screens', mid)
+    asis_sd = XP('screens', mid)
     toggle = any((l.get('locked') or '').upper() == 'TOGGLE' and l.get('variant') != 'Y' for l in read_csv(os.path.join(asis_sd, 'lock_rules.csv')))  # T688
     if toggle:
         for r in rows:
@@ -3609,7 +3675,7 @@ def main():
             # 대상에 컬럼이 없는 잠금 문장(siMain.LockColumn 범위형) — lock_rules.csv 의 같은 줄(line) 컬럼 목록을 쓴다
             m = re.search(r'\.cs:(\d+)', r.get('asis_ref', ''))
             if m:
-                lr = next((l for l in read_csv(P('Doc', 'asisfacts', 'screens', asis_id, 'lock_rules.csv')) if l.get('line') == m.group(1) and l.get('columns')
+                lr = next((l for l in read_csv(XP('screens', asis_id, 'lock_rules.csv')) if l.get('line') == m.group(1) and l.get('columns')
                            and lock_rule_file_ok(l, r.get('asis_ref', ''))), None)
                 if lr: cols = [c for c in lr['columns'].split(';') if c]
         if not cols and r['rule_id'] == 'H2' and re.search(r'SetFGColor', r['target'] + r['expected']) and 'Set_ValidTextColor' in (r.get('asis_ref') or ''):
@@ -3638,7 +3704,7 @@ def main():
 
     # 2026-11-12 T269(Y09): AS-IS 팝업 문장 행 → 그 팝업 클래스의 실측 행(같은 규칙) 상속
     stat.setdefault('INHERIT_POPUP', 0)
-    _pop_acts = read_csv(P('Doc', 'asisfacts', 'screens', asis_id, 'actions.csv'))
+    _pop_acts = read_csv(XP('screens', asis_id, 'actions.csv'))
     # 2026-11-25 T576: 실측된 팝업 클래스(원장 EG 행 '… 팝업 <클래스> <트리거> <항목>') — 이름에 'Pop' 이 없는 팝업도 변수 → 클래스를 푼다
     _known_pop = {m_.group(1) for j in rows if j.get('source') == 'RULE_SCREEN' and (j.get('row_id') or '').startswith('EG-')
                   for m_ in [re.match(r'^\S+ 팝업 (\S+) ', j.get('target') or '')] if m_}
@@ -3914,7 +3980,7 @@ def main():
     try:  # T114: AS-IS 셀 타입(cell_rules) — 일반 텍스트 셀(CELL=-)이면 더블클릭 팝업이 있어도 직접 입력이 된다
         # 2026-11-26 VMO 개선안 20261126142231_SELF_2(R238): 시트 구분 없이 칸 이름만 모아 다른 시트의 같은 이름 텍스트 셀 때문에 D1 FAIL 이 PASS 로 바뀌었다 — (정규화 시트, 칸) 키
         _nzs = lambda s: re.sub(r'[^a-z0-9]', '', (s or '').lower())
-        _cr_all = read_csv(P('Doc', 'asisfacts', 'screens', asis_id, 'cell_rules.csv'))
+        _cr_all = read_csv(XP('screens', asis_id, 'cell_rules.csv'))
         _cr_plain = {(_nzs(x.get('sheet')), (x.get('column') or '').upper()) for x in _cr_all if (x.get('cell_type') or 'TEXT').upper() in ('TEXT', '') and 'CELL=-' in (x.get('ref') or 'CELL=-')}
         _cr_sheets = {_nzs(x.get('sheet')) for x in _cr_all}
         def _cr_sheet_of(tgt):  # D1 대상 '<시트>.<칸>' 의 시트 → cell_rules 시트(같은 이름 · '<시트>_<Division>' · 한 시트뿐이면 그 시트 — ledger.asis_sheet 와 같은 기준)
@@ -3926,7 +3992,7 @@ def main():
     except Exception:
         _cr_plain = set(); _cr_sheet_of = lambda tgt: None
     try:
-        _acts = read_csv(P('Doc', 'asisfacts', 'screens', asis_id, 'actions.csv'))
+        _acts = read_csv(XP('screens', asis_id, 'actions.csv'))
         _asis_toggle = any(re.search(r'delete', ' '.join(str(v) for v in list(a.values())[:3]), re.I) and re.search(r'VALID_YN|USE_YN|ACTIVE_YN|DEL_YN', ' '.join(str(v) for v in a.values())) for a in _acts)
     except Exception:
         _asis_toggle = None
@@ -4040,6 +4106,9 @@ def main():
         _ev2 = ' | '.join(_keep)
         if _ev2 != _ev.strip(): r['evidence'] = _ev2; _dupn += 1
     if _dupn: stat['EVIDENCE_DUP_TRIM'] = _dupn
+    # 신규 프로젝트 AS-IS 실측, 차등 검증 행 = 대상 아님(개선안 20261205161950_SELF, 플랜 3.8.2). 모든 판정 단계 뒤라 뒤 단계가 미검증으로 되돌리지 않음. 전환 = 변경 없음
+    new_project_na(rows, stat)
+    _nosrc = spec_no_source(rows)
     with open(led_p, 'w', encoding='utf-8-sig', newline='') as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader()
@@ -4049,7 +4118,7 @@ def main():
     try:
         import time as _jt
         with open(P('Doc', 'verify', mid, 'judge_at.json'), 'w', encoding='utf-8', newline='\n') as f:
-            json.dump({'at': _jt.strftime('%Y-%m-%d %H:%M:%S')}, f)
+            json.dump(dict({'at': _jt.strftime('%Y-%m-%d %H:%M:%S')}, **({} if _nosrc is None else {'specNoSource': _nosrc, 'projectKind': _judge_ctx()['kind']})), f)
     except Exception as _e:
         print(f'  [WARN] judge_at.json 쓰기 실패: {type(_e).__name__} {_e}')
     cnt = {}
@@ -4057,6 +4126,8 @@ def main():
         cnt[r['result']] = cnt.get(r['result'], 0) + 1
     print(f'{mid}: 판정 반영 ' + ' · '.join(f'{k} {v}' for k, v in stat.items()))
     print('  결과 분포: ' + ' · '.join(f'{k} {v}' for k, v in sorted(cnt.items())))
+    if _nosrc is not None:
+        print(f'  요구 원천 없는 행 {_nosrc}')
     return 0
 
 

@@ -4,7 +4,7 @@ const path = require('path'); const fs = require('fs'); const os = require('os')
 const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-')); const vibeDir = path.join(root, '.vibe');
 const W = (rel, s) => { const f = path.join(root, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
-W('tools/Harness/harness.json', JSON.stringify({ repairScope: 'DB_ONLY', orch: { agentMaxAttempts: 2, agentMaxPerHour: 10, agentTimeoutMin: 1 } }));
+W('tools/Harness/harness.json', JSON.stringify({ repairScope: 'DB_ONLY', orch: { agentMaxAttempts: 2, agentMaxPerHour: 10, agentTimeoutMin: 1, needUserAuto: false } }));
 W('tools/Harness/verify/sort_check.py', 'ORIGINAL\n'); W('nscm-fe/src/x.ts', 'FE ORIGINAL\n'); W('.gitignore', '.vibe/\n');
 fs.mkdirSync(path.join(root, 'Doc', 'e2e'), { recursive: true });
 cp.execSync('git init -q && git add -A && git -c user.email=t@t -c user.name=t commit -q -m init', { cwd: root, windowsHide: true });
@@ -65,7 +65,7 @@ const R = f => fs.readFileSync(path.join(root, f), 'utf8');
   chk('개선안 등록', g3.status === 'need-user' && pf && fs.existsSync(pf) && JSON.parse(fs.readFileSync(pf, 'utf8')).status === 'pending', g3.proposal);
   chk('자동 반영 기준 밖 개선안 = 승인 대기 · 사용자 확인 필요', /개선안 등록 \S+\(승인 대기/.test(g3.actions[g3.actions.length - 1].what) && !g3.handler, g3.actions[g3.actions.length - 1].what.slice(0, 200));
   // 4-2) 개선안 20261128162907_SELF: orch.autoApplyAll true + 자동 반영 기준 통과(tools/ 대상) = 자동 반영 순서 대기 · 사건은 조치 중(담당 autoapply)
-  W('tools/Harness/harness.json', JSON.stringify({ repairScope: 'DB_ONLY', orch: { agentMaxAttempts: 2, agentMaxPerHour: 10, agentTimeoutMin: 1, autoApplyAll: true } }));
+  W('tools/Harness/harness.json', JSON.stringify({ repairScope: 'DB_ONLY', orch: { agentMaxAttempts: 2, agentMaxPerHour: 10, agentTimeoutMin: 1, autoApplyAll: true, needUserAuto: false } }));
   require(path.join(dir, 'orch-selfcheck')).init({ paths: () => p, timer: false });
   setMode('propauto');
   const i3b = watch.raise('R10', { screen: 'TST0004', sig: 'R10|TST0004', title: 'CheckList 판정 정체', evidence: {} });
@@ -73,7 +73,7 @@ const R = f => fs.readFileSync(path.join(root, f), 'utf8');
   const g3b = watch.get(i3b.id); const w3b = g3b.actions[g3b.actions.length - 1].what;
   chk('자동 반영 기준 통과 개선안 = 자동 반영 순서 대기 · 조치 중', g3b.status === 'acting' && g3b.proposal && g3b.handler && g3b.handler.by === 'autoapply' && g3b.handler.ref === g3b.proposal && !!g3b.progressAt && /개선안 등록 \S+\(자동 반영 순서 대기\)/.test(w3b) && !/승인 대기/.test(w3b), `${g3b.status} ${JSON.stringify(g3b.handler)} ${w3b.slice(0, 200)}`);
   watch.update(i3b.id, { status: 'closed' });
-  W('tools/Harness/harness.json', JSON.stringify({ repairScope: 'DB_ONLY', orch: { agentMaxAttempts: 2, agentMaxPerHour: 30, agentTimeoutMin: 1 } })); // 4-3 이 7회 더 부르므로 상한 30
+  W('tools/Harness/harness.json', JSON.stringify({ repairScope: 'DB_ONLY', orch: { agentMaxAttempts: 2, agentMaxPerHour: 30, agentTimeoutMin: 1, needUserAuto: false } })); // 4-3 이 7회 더 부르므로 상한 30
   // 4-3) 개선안 20261130142048_INC: 결과의 followups 를 개선안으로 등록
   const propDir = path.join(vibeDir, 'orch', 'proposals'); const props = () => fs.readdirSync(propDir).map(f => JSON.parse(fs.readFileSync(path.join(propDir, f), 'utf8')));
   const PR = (title, o) => Object.assign({ title, evidence: 'e', targets: ['tools/Harness/verify/sort_check.py'], before_after: 'a→b', verify: 'v', rollback: 'r', impact: 'fix' }, o); let fuN = 0;
@@ -89,7 +89,7 @@ const R = f => fs.readFileSync(path.join(root, f), 'utf8');
   const f6 = await fuRun(null, [PR('동시 실행 체인이 쓴 문서를 VMO 조치의 허용 범위 밖 변경으로 세는 문제', { targets: ['tools/VibeManager/orch-agent.js'] })], 'proposal'); chk('DMF0022 형태(fix) = 1건 등록', f6.add.length === 1 && f6.add[0].impact === 'fix', f6.what);
   const f7 = await fuRun(null, [PR('조치 중 다른 화면 체인이 바꾼 산출물을 에이전트의 범위 밖 변경으로 세는 문제', { impact: 'core' })], 'proposal'); chk('DMF0043_02 형태(core) = 기록만', f7.add.length === 0 && /승인 필요 추가 항목 1건/.test(f7.what), f7.what);
   // 4-4) 개선안 20261130153320_INC: 동시에 도는 다른 화면 체인의 파일은 범위 밖 변경에서 뺌
-  W('tools/Harness/harness.json', JSON.stringify({ repairScope: 'DB_ONLY', orch: { agentMaxAttempts: 2, agentMaxPerHour: 60, agentTimeoutMin: 1 } }));
+  W('tools/Harness/harness.json', JSON.stringify({ repairScope: 'DB_ONLY', orch: { agentMaxAttempts: 2, agentMaxPerHour: 60, agentTimeoutMin: 1, needUserAuto: false } }));
   const evF = path.join(vibeDir, 'orch', 'events.jsonl'); const chainEv = (type, screen, o) => fs.appendFileSync(evF, JSON.stringify(Object.assign({ at: '', ms: Date.now(), type, src: 'vm', pid: process.pid, screen, chain: 'uidesign', runId: `${screen}_t` }, o)) + '\n');
   let otN = 0; const bash = cmd => ({ name: 'Bash', input: { command: cmd } });
   const otRun = async (files, tools, o) => { const n = ++otN; o = o || {}; setMode('other'); W('.vibe/other.json', JSON.stringify({ files, tools, result: { cause_class: 'engine', cause: 'c', actions: [], changed_files: [], verify: 'v', status: o.status || 'proposal', next_for_user: '', proposal: o.status ? null : PR(`범위 안 ${n}`), followups: o.followups } }));
@@ -181,10 +181,11 @@ const R = f => fs.readFileSync(path.join(root, f), 'utf8');
   await sleep(200);
   chk('stoppedBy 있으면 R7 없음', watch.list(200).filter(x => x.rule === 'R7').length === nR7);
   // 6) 자동 대상이 아닌 규칙(R7)은 코드 분류만
+  W('tools/Harness/harness.json', JSON.stringify({ repairScope: 'DB_ONLY', orch: { agentMaxAttempts: 2, agentMaxPerHour: 10, agentTimeoutMin: 1, needUserAuto: false } })); // 2026-12-04 이 시험은 사람 확인 종전 경로를 봄. 권장안 자동 진행(needUserAuto)은 t_need_rec.js, t_need_user_auto.js
   const c7 = calls();
   const i7 = watch.raise('R7', { screen: 'TST0001', sig: 'R7|로그인 만료', title: 'Claude 비정상 종료', evidence: { cls: '로그인 만료' } });
   await waitFor(() => watch.get(i7.id).status === 'need-user');
-  chk('R7 분류 안내 · Claude 호출 없음', watch.get(i7.id).status === 'need-user' && calls() === c7);
+  chk('R7 분류 안내 · Claude 호출 없음 · 권장안(rec) 남김', watch.get(i7.id).status === 'need-user' && calls() === c7 && /로그인 자동 처리/.test(watch.get(i7.id).rec || '')); // 2026-12-04 권장안 자동 진행은 needUserAuto false 로 이 항목에서 끔(자동 진행은 t_need_rec.js)
   const s = agent.status(); chk('상태 조회', s.enabled === true && s.busy === false, JSON.stringify(s));
   agent.dispose(); watch.dispose(); st.dispose(); await sleep(100);
   try { fs.rmSync(root, { recursive: true, force: true }); } catch { }

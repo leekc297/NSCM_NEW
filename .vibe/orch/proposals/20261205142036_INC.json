@@ -1,0 +1,32 @@
+{
+  "id": "20261205142036_INC",
+  "at": "2026-12-05T14:20:36+09:00",
+  "ms": 1796448036564,
+  "source": "incident",
+  "status": "pending",
+  "sig": "un 감지기가 batch job 때문에 미룬 컨설팅 consult.hold 을 미기동 fail 로 올림 대기 안과 같음",
+  "title": "U32 감지기가 BATCH JOB 때문에 미룬 컨설팅(consult.hold)을 미기동 fail 로 올림(대기 안과 같음)",
+  "evidence": "events.jsonl 25878줄 2026-12-05T11:05:34 consult.hold(why BATCH JOB 진행 중) · orch-usercheck.js:965-978 consult.hold 미참조 · orch-consult.js:211 lastMs 있으면 25분",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/orch-consult.js"
+  ],
+  "before_after": "전: 창 로드 뒤 보류 기록이 있어도 fail / 후: 창 로드 뒤 consult.hold 가 있으면 사유 있는 대기로 표시",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js 에 events 25878줄 표본 추가 시 fail 0건 기대. 지금 값 = fail 1건(이번 사건)",
+  "rollback": "orch-usercheck.js consultCadence 이전 줄로 되돌림",
+  "impact": "",
+  "level": "L2",
+  "levelWhy": "오판 1건. 같은 원인 안이 반영 전이라 고친 뒤 재발 조건 아님",
+  "incident": "20261205_111226_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-05 14:30:34",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801632634786,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

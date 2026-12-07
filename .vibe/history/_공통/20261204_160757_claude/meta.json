@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-04T16:07:57+09:00",
+  "end": "2026-12-04T16:14:31+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "PR_SCP_XLS_PSI_GLOBAL SP 가 77분 소요된 적이 있네요. 전체 목록은 별도로 관리해주세요. 먼저 시간이 많이 소요되는 하나의 SP 만 먼저 분석하도록 하겠습니다. 해당 SP 을 상세분석 할 수 있도록 점검쿼리 제공해주세요.",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-04T16-07-57_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

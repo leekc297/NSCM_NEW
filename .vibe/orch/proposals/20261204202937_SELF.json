@@ -1,0 +1,30 @@
+{
+  "id": "20261204202937_SELF",
+  "at": "2026-12-04T20:29:37+09:00",
+  "ms": 1796383777710,
+  "source": "self",
+  "status": "pending",
+  "sig": "분류표 pack 열 낱말 playwright 대응 팩 없음",
+  "title": "분류표 pack 열 낱말 playwright 대응 팩 없음",
+  "evidence": "inheritPreview 실데이터 tokensNoPack {\"playwright\":43}(2026-12-04 20:29:07). tools/packs 아래 팩 7개에 playwright 없음",
+  "targets": [
+    "tools/packs/",
+    "tools/VibeManager/vm-wizard-model.js PACK_TOKENS"
+  ],
+  "before_after": "playwright 낱말 PACK 행이 대응 팩 없음으로 빠지는 쪽에 들어감 → 시험 도구 팩을 만들거나 PACK_TOKENS 에 대응을 적음",
+  "verify": "node -e \"console.log(require('./tools/VibeManager/vm-wizard-model').inheritPreview(['oracle19c'],'conversion').tokensNoPack)\" 지금 playwright 43, 기대 대응 팩을 넣은 뒤 0",
+  "rollback": "PACK_TOKENS 줄 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204194539_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

@@ -1,0 +1,127 @@
+{
+  "id": "20261205161943_SELF",
+  "at": "2026-12-05T16:19:43+09:00",
+  "ms": 1796455183028,
+  "source": "self",
+  "status": "applied",
+  "sig": "원천 문서 읽기 excel 시트별 화면 설계 markdown 표와 절",
+  "title": "원천 문서 읽기(Excel 시트별 화면 설계, Markdown 표와 절)",
+  "evidence": "플랜 3.8.1 195줄 '형식은 Excel, Markdown'. 결정 D14(606줄) 둘 다",
+  "targets": [
+    "tools/packs/spec/doc-spec/gen/spec_xlsx.py (신규)",
+    "tools/packs/spec/doc-spec/gen/spec_md.py (신규)"
+  ],
+  "before_after": "없음 → 원천 1개를 요구 원장 중간 행(파일, 시트·절, 행 위치)으로 읽음. 표현 못 한 문장은 미해결 행",
+  "verify": "python -u spec_xlsx.py --selftest, spec_md.py --selftest: 반영 전 파일 없음 → 반영 뒤 기대 시험 표본 3화면 행 수 일치",
+  "rollback": "신규 파일 삭제",
+  "impact": "core",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T17:11:00+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T17:11:06+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 89개 파일 통과, 시험 239/239개 파일 통과(PASS 5930, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:08:49), 정의 정합 통과 · 백업 태그 20261205_self1711"
+    },
+    {
+      "at": "2026-12-05T17:11:09+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 17:17:41",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T17:19:08+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 89개 파일 통과, 시험 239/239개 파일 통과(PASS 5930, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 17:19:09",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261205171908_SELF"
+    },
+    {
+      "at": "2026-12-05T17:19:09+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 2026-12-05 17:11:25 gen 폴더 없음(ls: No such file or directory) → 반영 뒤 2026-12-05 17:17:13 spec_xlsx --selftest '결과 6/6 통과', spec_md --selftest '결과 7/7 통과', 표본 3화면 행 수 29(초안 24, 미해결 5) 기대 일치. 참고 node tools/packs/spec/doc-spec/selftest.js '결과 4/4 통과', 'INFO 생성기 5개 중 아직 없음 3개' · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-05T17-11-10_20261205161943SELF_claude_orch.log",
+      "sec": 387,
+      "costUsd": 2.0386074,
+      "files": [
+        "tools/packs/spec/doc-spec/gen/spec_md.py",
+        "tools/packs/spec/doc-spec/gen/spec_xlsx.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796458258517,
+  "autoFp": "e683a62e86",
+  "applyStartMs": 1796458269605,
+  "aiEndMs": 1796458658108,
+  "verifyJudge": {
+    "at": "2026-12-05T17:17:41+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 89개 파일 통과, 시험 239/239개 파일 통과(PASS 5930, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261205_self1711",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796458748515,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/packs/spec/doc-spec/gen/spec_xlsx.py --selftest → 결과 6/6 통과(행 수 일치 대상·상태 10칸 합 29, 화면 3개 SCR001,SCR002,SCR003, 행 위치 29행 어긋남 0, 미해결 사유 빈 값 0, 셀 범위 표기 어긋남 0). python -u tools/packs/spec/doc-spec/gen/spec_md.py --selftest → 결과 7/7 통과(같은 항목 + 절 경로 표기, md·xlsx 같은 표본 값 일치 29/29행). 기대값 변조(controls 8) 때 FAIL 확인"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/spec/doc-spec/gen/spec_xlsx.py",
+      "tools/packs/spec/doc-spec/gen/spec_md.py"
+    ],
+    "verify_result": "반영 전 2026-12-05 17:11:25 gen 폴더 없음(ls: No such file or directory) → 반영 뒤 2026-12-05 17:17:13 spec_xlsx --selftest '결과 6/6 통과', spec_md --selftest '결과 7/7 통과', 표본 3화면 행 수 29(초안 24, 미해결 5) 기대 일치. 참고 node tools/packs/spec/doc-spec/selftest.js '결과 4/4 통과', 'INFO 생성기 5개 중 아직 없음 3개'",
+    "note": "신규 파일 2개만 만듦. 공용 판독 엔진(SpecEngine)과 시험 표본은 spec_xlsx.py 에 있고 spec_md.py 가 import 함(sys.dont_write_bytecode 로 gen/__pycache__ 남기지 않음, 첫 실행 때 생긴 __pycache__ 는 지움). 중간 행 열: file, page, section, row, target, doc_kind, row_status(초안|미해결), values, defaults, missing, bad_values, reason, raw, cells, sha256. sources.csv, source_id 는 20261205161944_SELF(spec_build.py) 몫으로 남김. 다른 작업 대상 attach-context.ps1 은 건드리지 않음.",
+    "followups": [
+      {
+        "title": "doc-spec 팩 자기 시험이 생성기 자기 시험을 돌리지 않음",
+        "evidence": "tools/packs/spec/doc-spec/selftest.js 54~57줄 T5 는 planned 파일 존재만 세고 spec_xlsx.py, spec_md.py 의 --selftest 를 실행하지 않음",
+        "targets": [
+          "tools/packs/spec/doc-spec/selftest.js"
+        ],
+        "before_after": "생성기 존재만 INFO 표시 → 있는 생성기마다 python -u <파일> --selftest 실행, 종료 코드 0 이 아니면 FAIL",
+        "verify": "node tools/packs/spec/doc-spec/selftest.js: 지금 '결과 4/4 통과'(T5 실행 없음) → 반영 뒤 기대 T5 생성기 2개 시험 통과 표시 포함 5/5",
+        "rollback": "selftest.js T5 이전 줄로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205161943_SELF"
+}

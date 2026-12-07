@@ -5,6 +5,8 @@
   "contract_version": "v1",
   "contract_file": "tools/packs/contract_v1.json",
   "provides": ["tobeProbe"],
+  "skills": { "required": [], "recommended": ["webapp-testing"] },
+  "skills_note": "Wijmo 스킬 없음(2026-12-04 ~/.claude/skills 확인). 그리드 탐침은 브라우저 측정이라 webapp-testing(Playwright) 권장",
   "entry": {
     "contract": "contract.js",
     "selftest": "selftest.js"

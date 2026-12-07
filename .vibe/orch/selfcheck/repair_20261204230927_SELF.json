@@ -1,0 +1,98 @@
+{
+ "proposal": {
+  "id": "20261204230927_SELF",
+  "title": "samwon_*.json 건수 대조",
+  "evidence": "요청 'samwon_func_spec.json 과 건수 대조' · samwon_tool_review.md:145 화면 941, DW 2,352, 함수 349, SQL 4,213",
+  "targets": [
+   "Doc/vm_multi_project/p7/count_compare.md (신규)"
+  ],
+  "before_after": "없음 → 항목별 새 파서 값, 기존 JSON 값, 차이와 원인(한글 SP 이름 3종 → 20종 등)",
+  "verify": "화면 941, DW 2,352, 함수 349 일치. SQL 차이는 원인 줄 인용 : 반영 전 미측정",
+  "sig": "samwon_ .json 건수 대조",
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxx"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "node %TEMP%/p7_count_compare.js C:/Projects/NSCM C:/Projects/SAMWON_PartnerERP (2026-12-05 12:07:51, 5.6초): 화면 func_spec 941/srw 941, screen_list 941, DW dw_table_map 2352/srd 2352, 함수 function_list 349/srf 349, 한쪽에만 있는 이름 0건, 파싱 오류 0"
+   },
+   {
+    "n": 2,
+    "result": "pass",
+    "note": "같은 실행: SQL 기존 4213, 새 파서 4213, 유형·종류별 17개 묶음 차이 0, 오브젝트별 차이 0(objDiff 0). 원인 줄 인용 대상은 SP 이름 차이 27행(node %TEMP%/p7_sp_rows.js: rows 43 diff 27 dboOnly 3 hangul 24). 원인 줄 기존 lib/sql.js:69 \\w 한글 잘림, 새 파서 srd.js:49~51 spName dbo. 유지. 문서 3절에 원본 줄 인용"
+   }
+  ],
+  "changed_files": [
+   "Doc/vm_multi_project/p7/count_compare.md"
+  ],
+  "verify_result": "반영 전 → 반영 뒤: count_compare.md 없음(12:06:49 ls 'No such file') → 작성. v1 반영 전 미측정 → 12:05:29 실행과 12:07:51 재실행 모두 화면 941=941, DW 2352=2352, 함수 349=349. v2 반영 전 미측정 → SQL 4213=4213, SP 이름 차이 27행(한글 잘림 24, dbo. 표기만 3). python tools/Docs/doc_style.py: 문장 60 위반 0(12:07:57). git status: ?? Doc/vm_multi_project/p7/count_compare.md",
+  "note": "대조 스크립트는 승인 범위(문서 1개) 밖이라 %TEMP%/p7_count_compare.js, %TEMP%/p7_sp_rows.js 에 둠. 개선안 before_after 의 '3종'은 실측 4종(SP_PR_CREATE_PLAN_, SP_PR_CREATE_PLAN_AGV, SP_PR_CREATE_PROC_PLAN_NEW_, SP_PU_) → 20종. 다른 작업이 고치는 attach-context.ps1 은 건드리지 않음.",
+  "followups": [
+   {
+    "title": "새 파서 DW SP 이름 dbo. 표기를 스크립트 SP와 통일",
+    "evidence": "tools/packs/asis-lang/powerbuilder/parser/srd.js:49~51 spName 은 [ ] \" 만 지우고 dbo. 를 남김. sql.js:66~68 normalizeName 은 마지막 이름만 남김. DW SP 25행 전부 dbo. 붙음. w_pr_input_420.srw:414 원문 dbo.SP_PR_CREATE_PLAN_파트별_생산계획계산 → 새 파서 값 SP_PR_CREATE_PLAN_파트별_생산계획계산",
+    "targets": [
+     "tools/packs/asis-lang/powerbuilder/parser/srd.js"
+    ],
+    "before_after": "DW SP 이름 dbo.SP_X → SP_X(normalizeName 사용) 또는 두 곳 모두 소유자 유지로 한 규칙",
+    "verify": "node %TEMP%/p7_sp_rows.js C:/Projects/NSCM C:/Projects/SAMWON_PartnerERP 지금 diff 27(dboOnly 3) → 기대 diff 24(dboOnly 0, 한글 잘림 24만 남음). srd.js selftest 통과 유지",
+    "rollback": "srd.js spName 원래 줄 복원",
+    "impact": "fix"
+   },
+   {
+    "title": "건수 대조 스크립트를 저장소에 두기",
+    "evidence": "count_compare.md 의 실측 명령이 %TEMP%/p7_count_compare.js, p7_sp_rows.js 를 가리켜 다른 PC나 다음 세션에서 다시 실행할 수 없음",
+    "targets": [
+     "Doc/vm_multi_project/p7/_count_compare.js",
+     "Doc/vm_multi_project/p7/_sp_rows.js"
+    ],
+    "before_after": "%TEMP% 에만 있음 → p7 폴더에 복사, 문서 실측 줄 경로 수정",
+    "verify": "node Doc/vm_multi_project/p7/_count_compare.js C:/Projects/NSCM C:/Projects/SAMWON_PartnerERP out.json 출력 scr [941,941,0,0], dw [2352,2352,0,0], func [349,349,0,0], sql 4213=4213 (반영 전 미측정)",
+    "rollback": "파일 2개 삭제",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": {
+  "ok": false,
+  "text": "구문 검사 88개 파일 통과, 시험 233/236개 파일 통과(PASS 5838, FAIL 10), 정의 정합 통과, 시험 다시 실행 3개 파일 74.5초(다시 실패 3)",
+  "newBad": [
+   "S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.1s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 1.8s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0 "
+  ]
+ },
+ "history": [
+  "12:01:41 VMO 자동(게이트 통과 조건): 승인",
+  "12:03:48 VMO: 반영 전 게이트: 구문 검사 88개 파일 통과, 시험 233/236개 파일 통과(PASS 5838, FAIL 10)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261205_self1201",
+  "12:03:51 VMO: 반영 시작",
+  "12:08:26 VMO: 반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "12:11:49 VMO: 게이트 시험 다시 실행(실패한 시험 파일만): t_packs.js, t_project_create.js, t_wizard_model.js 74.5초 · 다시 실패 1건",
+  "12:11:51 VMO: 반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.1s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 1.8s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0  · 구문 검사 88개 파일 통과, 시험 233/236개 파일 통과(PASS 5838, FAIL 10), 정의 정합 통과, 시험 다시 실행 3개 파일 74.5초(다시 실패 3) · 대상 파일 1개 복원 · 대상 밖 변경 Doc/_doc_style/count_compare.md.style.csv 는 AI 가 고치지 않아 그대로 남음"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261204230927_SELF",
+ "heldFollowups": [
+  {
+   "title": "새 파서 DW SP 이름 dbo. 표기를 스크립트 SP와 통일",
+   "evidence": "tools/packs/asis-lang/powerbuilder/parser/srd.js:49~51 spName 은 [ ] \" 만 지우고 dbo. 를 남김. sql.js:66~68 normalizeName 은 마지막 이름만 남김. DW SP 25행 전부 dbo. 붙음. w_pr_input_420.srw:414 원문 dbo.SP_PR_CREATE_PLAN_파트별_생산계획계산 → 새 파서 값 SP_PR_CREATE_PLAN_파트별_생산계획계산",
+   "targets": [
+    "tools/packs/asis-lang/powerbuilder/parser/srd.js"
+   ]
+  },
+  {
+   "title": "건수 대조 스크립트를 저장소에 두기",
+   "evidence": "count_compare.md 의 실측 명령이 %TEMP%/p7_count_compare.js, p7_sp_rows.js 를 가리켜 다른 PC나 다음 세션에서 다시 실행할 수 없음",
+   "targets": [
+    "Doc/vm_multi_project/p7/_count_compare.js",
+    "Doc/vm_multi_project/p7/_sp_rows.js"
+   ]
+  }
+ ],
+ "followups": []
+}

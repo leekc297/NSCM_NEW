@@ -1,0 +1,30 @@
+{
+  "id": "20261205055958_SELF",
+  "at": "2026-12-05T05:59:58+09:00",
+  "ms": 1796417998539,
+  "source": "self",
+  "status": "pending",
+  "sig": "묶음 끝 게이트가 관계없는 팩 시험 실패로 이 안을 되돌림",
+  "title": "묶음 끝 게이트가 관계없는 팩 시험 실패로 이 안을 되돌림",
+  "evidence": "20261205000542_SELF history 00:24:50, 00:44:45 등: 묶음 끝 S2 t_packs.js FAIL 6(asisLang 팩 이름 csharp-winforms 기대 vs powerbuilder 등)으로 이 안의 신규 파일 2개를 되돌림. 같은 안을 00:12부터 05:56까지 18번 반영함",
+  "targets": [
+    "tools/VibeManager 묶음 게이트(어느 안 때문인지 가리는 판정)",
+    "tools/VibeManager/test/t_packs.js 기대값"
+  ],
+  "before_after": "실패 원인 안을 가리지 않고 묶음 전체를 되돌림 → 실패 시험이 읽는 파일을 고친 안만 되돌림",
+  "verify": "node tools/VibeManager/test/run_all.js tools/VibeManager 의 t_packs.js 결과: 반영 전 미측정(이번 안에서 전체 시험 실행 금지)",
+  "rollback": "게이트 판정 변경 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205000542_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

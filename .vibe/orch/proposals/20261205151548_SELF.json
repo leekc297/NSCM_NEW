@@ -1,0 +1,41 @@
+{
+  "id": "20261205151548_SELF",
+  "at": "2026-12-05T15:15:48+09:00",
+  "ms": 1796451348977,
+  "source": "self",
+  "status": "pending",
+  "sig": "참조 테이블 원인 cne 하위 질의 쉼표 목록 범위 분류와 수정",
+  "title": "참조 테이블 원인 C10e(하위 질의, 쉼표 목록 범위) 분류와 수정",
+  "evidence": "crosscheck.json causes C10e 2행 '이름별 원인 미분류', table_name_causes C10e 38이름. 대기 개선안 중 이 원인을 맡은 안 없음(open_proposals.md 437건 15:11:56 기준). causes C10 70행은 이름별 원인 C10a~f 합이라 C10e까지 고쳐야 0이 됨",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/parser/sql.js",
+    "tools/packs/asis-lang/powerbuilder/parser_py/pb_parse.py"
+  ],
+  "before_after": "38이름의 A, B 결과를 원문 SQL과 대조해 맞는 쪽 기준으로 다른 쪽을 고침. 어느 쪽이 맞는지는 미확인",
+  "verify": "crosscheck_pb.py table_name_causes C10e: 반영 전 38 → 반영 뒤 기대 0. causes C10: 반영 전 70행 → 항목 5, 9와 이 항목 반영 뒤 기대 0행",
+  "rollback": "두 파일 백업 판으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxg1",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  },
+  "autoWaitMs": 1801638111105
+}

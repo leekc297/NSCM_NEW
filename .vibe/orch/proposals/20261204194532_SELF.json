@@ -1,0 +1,126 @@
+{
+  "id": "20261204194532_SELF",
+  "at": "2026-12-04T19:45:32+09:00",
+  "ms": 1796381132423,
+  "source": "self",
+  "status": "applied",
+  "sig": "마법사 단계 모델 vm wizard model.js 신규 n n단계 입력 종류별 검증 건너뜀",
+  "title": "마법사 단계 모델 vm-wizard-model.js 신규(1~9단계 입력, 종류별 검증, 건너뜀)",
+  "evidence": "플랜 5.2 1~9(459~469줄). 종류 4(conversion, greenfield, generative, maintenance, 3.4절 129~131줄). 신규면 3번 건너뜀, 유지보수는 기술 팩, 소스 폴더, 소스 관리 방식(3.10.2), 빌드 도구 위치",
+  "targets": [
+    "tools/VibeManager/vm-wizard-model.js (신규)",
+    "tools/VibeManager/test/t_wizard_model.js (신규)"
+  ],
+  "before_after": "없음 → steps(kind) 가 단계 목록을 돌려줌(신규 = 3번 없음), validate(step, input) 가 빈 입력과 형식 오류를 돌려줌. 유지보수 빌드 도구가 없으면 소스 관리 방식 '가이드만'(3.10.2 317줄). generative 는 scale_profiles.json 입력 8종",
+  "verify": "node test/t_wizard_model.js: 반영 전 파일 없음 → 반영 뒤 종류 4 × 단계 수(전환 9, 신규 2종 8, 유지보수 8 또는 9) 사례 통과",
+  "rollback": "파일 2개 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T19:53:16+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T19:53:20+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 82개 파일 통과, 시험 229/229개 파일 통과(PASS 5393, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:50:53), 정의 정합 통과 · 백업 태그 20261204_self1953"
+    },
+    {
+      "at": "2026-12-04T19:53:24+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T19:55:35+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 2개 파일 통과, 시험 1개 통과(0.2초), 문장 규칙 위반 0 · 0.7초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-wizard-model.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-04T19:55:35+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. node --check vm-wizard-model.js, node --check test/t_wizard_model.js 통과. node test/t_wizard_model.js: 반영 전 Cannot find module(파일 없음) → 반영 뒤 PASS 111줄, FAIL 0줄, ALL PASS. 시각 2026-12-04 19:55:14 · 변경 7개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-04T19-53-24_20261204194532SELF_claude_orch.log",
+      "sec": 122,
+      "costUsd": 0.9073430000000001,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/packs/asis-db/mssql/pack.json",
+        "tools/packs/dev-mode/db-first/pack.json",
+        "tools/packs/tobe-grid/wijmo-flexgrid/pack.json",
+        "tools/VibeManager/test/t_wizard_model.js",
+        "tools/VibeManager/vm-wizard-model.js",
+        "tools/catalog/components.json"
+      ]
+    },
+    {
+      "at": "2026-12-04T20:04:08+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 85개 파일 통과, 시험 232/232개 파일 통과(PASS 5543, FAIL 0), 정의 정합 통과"
+    },
+    {
+      "at": "2026-12-05T09:49:12+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-05T09:47:45+09:00"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796381595407,
+  "autoFp": "0bcc924a81",
+  "applyStartMs": 1796381604077,
+  "aiEndMs": 1796381726999,
+  "verifyJudge": {
+    "at": "2026-12-04T19:55:32+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 2개 파일 통과, 시험 1개 통과(0.2초), 문장 규칙 위반 0 · 0.7초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261204_self1953",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-wizard-model.js"
+  ],
+  "appliedMs": 1796381735345,
+  "synced": [
+    "vm-wizard-model.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node test/t_wizard_model.js 실행. 반영 전: 파일 없음, 모듈 없음 오류(19:53). 반영 뒤: PASS 111, FAIL 0, ALL PASS(19:55:14). 단계 수 전환 9, greenfield 8, generative 8, maintenance 8, maintenance+alsoConversion 9. 단계별 맞는 입력·빈 입력 42건, 3번 건너뜀, 형식 오류, 빌드 도구 없음 → 가이드만, generative 입력 8종 확인"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-wizard-model.js",
+      "tools/VibeManager/test/t_wizard_model.js"
+    ],
+    "verify_result": "node --check vm-wizard-model.js, node --check test/t_wizard_model.js 통과. node test/t_wizard_model.js: 반영 전 Cannot find module(파일 없음) → 반영 뒤 PASS 111줄, FAIL 0줄, ALL PASS. 시각 2026-12-04 19:55:14",
+    "note": "steps(kind, {alsoConversion}) 는 단계 목록을 돌려줌. 신규 2종과 유지보수는 3번 없음, 유지보수가 전환을 겸하면 9단계. validate(step, input, ctx) 는 { ok, skipped, errors[{field, code:'empty'|'format', msg}], derived } 를 돌려줌. 유지보수 빌드 도구가 비면 derived.srcMode='guide'(3.10.2). generative 입력 8종은 플랜 3.9.3 표 기준 GENERATIVE_INPUTS 로 둠. 같은 묶음 안의 scale_profiles.json 은 지시대로 읽지 않았고, ctx.scaleProfiles 로 넘기면 규모 등급 값을 그 파일 기준으로 검사함. 전체 시험 run_all.js 는 지시대로 실행하지 않음(VMO 게이트가 실행)."
+  },
+  "snap": "prop_20261204194532_SELF",
+  "earlyClosed": "2026-12-04T19:55:35+09:00",
+  "effectiveMs": 1796431665164,
+  "effectiveAt": "2026-12-05T09:47:45+09:00"
+}

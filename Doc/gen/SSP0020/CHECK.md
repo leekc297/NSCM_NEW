@@ -1,0 +1,31 @@
+# [Harness] SSP0020 delegate — BLOCK 0 / WARN 29
+
+- WARN F12 미확정 메시지/라벨 코드 — SCM_ADM_MESSAGE_M 등록 코드로 교체 @Delegate.tsx:111
+- WARN M04 미구현: D00-1-001 §1 usrButton1 / UsrButton — 버튼 배선·로직 이식 필요 @__asis-mapping__.md
+- WARN M04 미구현: D00-1-004 §1 btnSave / UsrButton — 버튼 배선·로직 이식 필요 @__asis-mapping__.md
+- WARN M04 미구현: D00-1-005 §1 btnUnSet / UsrButton — 버튼 배선·로직 이식 필요 @__asis-mapping__.md
+- WARN M04 미구현: D00-1-008 §1 btnMeasure / UsrButton — 버튼 배선·로직 이식 필요 @__asis-mapping__.md
+- WARN M04 미구현: D00-1-009 §1 btnDelegatee / UsrButton — 버튼 배선·로직 이식 필요 @__asis-mapping__.md
+- WARN M04 미구현: D00-2-001 §2 chkAll / CheckStateChanged — 스텁만 생성 — 로직 이식 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-2-003 §2 btnDelegatee / Click — 스텁만 생성 — 로직 이식 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-2-004 §2 btnSave / Click — 스텁만 생성 — 로직 이식 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-2-005 §2 btnUnSet / Click — 스텁만 생성 — 로직 이식 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-2-006 §2 spdMain / SheetTabClick — 스텁만 생성 — 로직 이식 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-2-007 §2 spdMain / CellClick — 스텁만 생성 — 로직 이식 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-4-001 §4 SSP.SSP0020_GET_DELEGATE / SSP0020_GET_DELEGATE — SCM_ADM_PROC_M 등록 + Oracle PKG 배포 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-4-002 §4 SSP.SSP0020_SAVE_DELEGATE / SSP0020_SAVE_DELEGATE — SCM_ADM_PROC_M 등록 + Oracle PKG 배포 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-4-003 §4 SSP.SSP0020_SAVE_UNSET / SSP0020_SAVE_UNSET — SCM_ADM_PROC_M 등록 + Oracle PKG 배포 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-4-004 §4 SSP.UP_FX_GetSSPUserUseInfoList / UP_FX_GetSSPUserUseInfoList — SCM_ADM_PROC_M 등록 + Oracle PKG 배포 후 구현으로 @__asis-mapping__.md
+- WARN AC1 액션 대조표 미처리 198행: AC-046dded5(상태 빈칸 RETURN return;), AC-1d65c3a0(상태 빈칸 RETURN return;), AC-682cff79(상태 빈칸 MESSAGE MessageBox.Show), AC-f8affb65(상태 빈칸 MESSAGE MessageBox.Show), AC-a94b39d7(상태 빈칸 MESSAGE MessageHelper.GMessageBox), AC-92242773(상태 빈칸 RETURN return;), AC-f54bd43d(상태 빈칸 VALUE_SET clbDivision.Items[i].CheckStat), AC-5a9726c4(상태 빈칸 VALUE_SET clbDivision.Items[i].CheckStat) … @__asis-actions__.md
+- WARN AC2 사전 미등록 외부/상속 호출 의미 미기입 1행(AS-IS 원문 위치를 열어 '의미' 칸에 실제 동작 기입): AC-edc2bb09(chkAll.BringToFront @SSP0020_Delegate.cs:135) @__asis-actions__.md
+- WARN V02 Validation 미이식 8/8 (apply 본문이 TODO) @hooks/useDelegateValidation.ts
+- WARN SC1 조회조건 순서가 기준표(SSP SCP_DM_SSP 화면별 조회조건 정리_260731_(1차 완료).xlsx 982~988행)와 다를 수 있음(라벨 대조): 'Division' 이 'All' 보다 앞 — 기준 순서: Delegatee → Div → All → Period (40_SEARCH_COND.md #### SSP0020) @components/DelegateForm.tsx:68
+- WARN VC1 대조표 FAIL 71행 (Doc/verify/SSP0020/mapping_trace.md §FAIL)
+- WARN VC1 작업 원장 미완료 5건 / 검사 인스턴스 224 — W3 5 (Doc/verify/SSP0020/work_ledger.md)
+- WARN VC1 대조표 검증 추적이 416시간 전 결과 — 재실행 후 판정
+- WARN I18N1 다국어 미적용 — 화면에 '_Button1' 가 그대로 보임: 코드 LBL?????(미확정). 기존 LBL/MSG 재사용(문구로 찾기) 또는 SCM_ADM_MSG_M 신규 등록(KO/EN/CN, LBL01001+/MSG01001+) 후 코드 기입 (msg_master 스냅샷 44시간 전 — python tools/DbConn/export_tobe_meta.py msg_master 로 새로고침 후 재판정) @Delegate.tsx:111
+- WARN B21 Doc/gen/SSP0020/SSP0020_registration.sql — Oracle 메타 등록 SQL(gen-register-sql.js) — 화면=FE+메타+PKG 한 세트(룰 17 9-Step ①②)
+- WARN B21 Doc/gen/SSP0020/SSP0020_PKG.sql — Oracle PKG 골격(gen-pkg.js) — 화면=FE+메타+PKG 한 세트(룰 17 9-Step ①②)
+- WARN B22 조회 filter 키 = 사내 PROC_M COL_NM (P_GET_DELEGATE · 시트 'Delegate') — 누락 sesUserId, language — 현재 키: delegatee, all, divisionIds, periodFrom, periodTo · BE positional 매핑이라 값이 NULL 로 감
+- WARN B22 filter 키 delegatee, all, divisionIds, periodFrom, periodTo 는 P_GET_DELEGATE 의 IN 파라미터가 아님(서버가 무시) @store
+- WARN B26 RESPONSE_SET.MAIN='o_rc' 는 SSP0020 배선 프로시저의 OUT 이 아님(타 메뉴 프로시저 OUT 에는 있음 — 타 menuId 로 호출하는지 확인) @constants

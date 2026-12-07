@@ -1,0 +1,40 @@
+{
+  "id": "20261205151551_SELF",
+  "at": "2026-12-05T15:15:51+09:00",
+  "ms": 1796451351489,
+  "source": "self",
+  "status": "pending",
+  "sig": "교차검증 다시 실행",
+  "title": "교차검증 다시 실행",
+  "evidence": "항목 1~12 반영 뒤 crosscheck.json(10:22)은 옛 값이 됨",
+  "targets": [
+    "Doc/vm_multi_project/p7/crosscheck.json"
+  ],
+  "before_after": "diff 1977 → 다시 잰 값과 시각, 남은 원인",
+  "verify": "python -u tools/packs/asis-lang/powerbuilder/crosscheck_pb.py --root C:/Projects/SAMWON_PartnerERP/asis_source --out Doc/vm_multi_project/p7(실제 인자는 20261205000542_SELF 기록 명령을 따름). result: 반영 전 'diff 1977' → 반영 뒤 기대 'diff 0', unclassified_rows 0",
+  "rollback": "crosscheck.json 을 백업 판으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxg1",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  },
+  "autoWaitMs": 1801638111105
+}

@@ -1,0 +1,40 @@
+{
+  "id": "20261205053901_SELF",
+  "at": "2026-12-05T05:39:01+09:00",
+  "ms": 1796416741352,
+  "source": "self",
+  "status": "pending",
+  "sig": "컨트롤 클래스 sru 스크립트의 실행 중 dataobject 지정을 dw_links 에 포함",
+  "title": "컨트롤 클래스(sru) 스크립트의 실행 중 dataobject 지정을 dw_links 에 포함",
+  "evidence": "pb_gap.md 3.5 uo_calendar.sru:36 lds_1.DataObject = \"dw_calendar_db\" · factpack.js 는 컨트롤 클래스를 조상 핸들러와 역할 판정에만 읽음",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/parser/factpack.js"
+  ],
+  "before_after": "컨트롤 클래스 안 dataobject 지정 행 없음 → variant=class 행으로 dw_links.csv, endpoints.csv 에 추가",
+  "verify": "uo_calendar 를 컨트롤로 쓰는 창으로 node factpack.js --screen <창> --print dw_links.csv. 반영 전 미측정",
+  "rollback": "해당 변경 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230921_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

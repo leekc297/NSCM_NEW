@@ -1,0 +1,36 @@
+설정키,분류,project.json 키,paths() 키,근거
+vibeManager.projectRoot,도구 실행값,,root,창마다 프로젝트를 고르는 값. project.json 을 찾기 전에 읽음
+vibeManager.toolsDir,프로젝트 값,paths.asisTools,toolsDir,AS-IS 파서 폴더. 프로젝트 폴더 구성
+vibeManager.outDir,프로젝트 값,paths.asisOut,outDir,AS-IS 파서 산출물 폴더
+vibeManager.tobeDir,프로젝트 값,paths.fe,tobeDir,TO-BE 프런트 폴더(NSCM = nscm-fe)
+vibeManager.tobeOutDir,프로젝트 값,paths.tobeOut,tobeOutDir,TO-BE 파서 산출물 폴더
+vibeManager.rulesDir,프로젝트 값,paths.rules,rulesDir,TO-BE 룰 폴더
+vibeManager.gapDir,프로젝트 값,paths.gap,gapDir,GAP 산출물 폴더
+vibeManager.powershell,도구 실행값,,powershell,PC 실행 파일
+vibeManager.language,도구 실행값,,language,VM 메뉴 언어
+vibeManager.menuStyle,도구 실행값,,,사이드바 메뉴 모양
+vibeManager.claudeCommand,도구 실행값,,claude,PC 실행 파일
+vibeManager.claudeModel,도구 실행값,,claudeModel,VMU 대화 모델
+vibeManager.modelList,도구 실행값,,modelList,VMU 모델 목록
+vibeManager.claudeStartupDelayMs,도구 실행값,,claudeDelay,PC 대기 시간
+vibeManager.agentDriver,도구 실행값,,agentDriver,3단계 Agent 실행 방식
+vibeManager.agentModel,도구 실행값,,agentModel,3단계 Agent 모델
+vibeManager.excludeScreenPatterns,프로젝트 값,excludeScreenPatterns,excludeScreens,화면ID 체계가 프로젝트마다 다름(NSCM = ^DM0\d+)
+vibeManager.harnessDir,프로젝트 값,paths.harness,harnessDir,하네스 폴더
+vibeManager.genDir,프로젝트 값,paths.gen,genDir,생성 골격 폴더
+vibeManager.envFiles,프로젝트 값,envFiles,envFiles,환경설정 뷰 파일 목록. 프로젝트 파일(.env.asis 등)
+vibeManager.nodeCommand,도구 실행값,,node,PC 실행 파일
+vibeManager.dbconnDir,프로젝트 값,paths.dbconn,dbconnDir,DB 접속정보 도구 폴더
+vibeManager.reconDir,프로젝트 값,paths.recon,reconDir,대조표 도구 폴더
+vibeManager.e2eDir,프로젝트 값,paths.e2e,e2eDir,E2E 도구 폴더
+vibeManager.pythonCommand,도구 실행값,,python,PC 실행 파일
+vibeManager.autoOpenWorkbench,도구 실행값,,,VS Code 시작 동작
+vibeManager.consoleStyle,도구 실행값,,,Console 표시 방식
+vibeManager.freeWorkbenchName,도구 실행값,,,VMA 창 이름
+vibeManager.defaultPermissionMode,도구 실행값,,permissionMode,Claude Code 기본 모드
+vibeManager.orch.autoOpen,도구 실행값,,,VS Code 시작 동작
+vibeManager.orch.stopServersOnExit,도구 실행값,,,VS Code 종료 동작
+vibeManager.orch.offthread,도구 실행값,,,VM 스레드 실행 방식
+vibeManager.orch.visionEnabled,도구 실행값,,,VMO 점검 동작
+vibeManager.jobs.interruptedKeepHours,도구 실행값,,,중단 작업 보관 시간
+vibeManager.orch.visionEveryDays,도구 실행값,,,VMO 점검 주기

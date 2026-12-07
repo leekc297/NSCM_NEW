@@ -1,0 +1,41 @@
+{
+  "id": "20261205122503_SELF",
+  "at": "2026-12-05T12:25:03+09:00",
+  "ms": 1796441103895,
+  "source": "self",
+  "status": "pending",
+  "sig": "건수 대조 스크립트를 저장소에 두기",
+  "title": "건수 대조 스크립트를 저장소에 두기",
+  "evidence": "count_compare.md 의 실측 명령이 %TEMP%/p7_count_compare.js, p7_sp_rows.js 를 가리켜 다른 PC나 다음 세션에서 다시 실행할 수 없음",
+  "targets": [
+    "Doc/vm_multi_project/p7/_count_compare.js",
+    "Doc/vm_multi_project/p7/_sp_rows.js"
+  ],
+  "before_after": "%TEMP% 에만 있음 → p7 폴더에 복사, 문서 실측 줄 경로 수정",
+  "verify": "node Doc/vm_multi_project/p7/_count_compare.js C:/Projects/NSCM C:/Projects/SAMWON_PartnerERP out.json 출력 scr [941,941,0,0], dw [2352,2352,0,0], func [349,349,0,0], sql 4213=4213 (반영 전 미측정)",
+  "rollback": "파일 2개 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230927_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

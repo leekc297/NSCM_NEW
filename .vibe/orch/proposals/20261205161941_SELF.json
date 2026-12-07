@@ -1,0 +1,130 @@
+{
+  "id": "20261205161941_SELF",
+  "at": "2026-12-05T16:19:41+09:00",
+  "ms": 1796455181838,
+  "source": "self",
+  "status": "applied",
+  "sig": "시험 원천 문서 n화면 excel n권 markdown n개 시험 표본 표시",
+  "title": "시험 원천 문서 3화면(Excel 1권, Markdown 3개, '시험 표본' 표시)",
+  "evidence": "요청 글 '원천 문서 표본이 없으니 시험용 원천 문서(화면 3개)'. 플랜 10절 625줄 '요구 원천 문서 표본 없음'. 3.11.7-5 화면 패턴",
+  "targets": [
+    "Doc/vm_multi_project/p11/sample_src/ (신규)"
+  ],
+  "before_after": "없음 → 화면 3개(조회 그리드 1, 마스터-디테일 1, 계획 편집 1), 시트별 화면 설계, 같은 내용 Markdown. 모든 파일 첫 줄과 시트 머리에 '시험 표본'. 일부러 표현 못 할 문장 2줄 넣어 미해결 시험",
+  "verify": "grep -l '시험 표본' 파일 수: 반영 전 폴더 없음 → 반영 뒤 기대 = 생성 파일 수 전부",
+  "rollback": "폴더 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T17:04:14+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T17:04:19+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 89개 파일 통과, 시험 239/239개 파일 통과(PASS 5930, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:03:57), 정의 정합 통과 · 백업 태그 20261205_self1704"
+    },
+    {
+      "at": "2026-12-05T17:04:22+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 17:07:23",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T17:08:50+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 89개 파일 통과, 시험 239/239개 파일 통과(PASS 5930, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 17:08:51",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261205170850_SELF"
+    },
+    {
+      "at": "2026-12-05T17:08:51+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 17:06:59 grep -l '시험 표본' 결과: 반영 전 0 (폴더 없음) → 반영 뒤 4/4. openpyxl load_workbook 결과 시트 4개 A1='시험 표본…' (표지 6행, TST0001 63행, TST0002 80행, TST0003 74행). 미해결 문장 grep -c 결과 TST0001:0, TST0002:1, TST0003:1, 합 2줄 · 변경 4개 파일 · 대상 목록 밖 변경 4개: Doc/vm_multi_project/p11/sample_src/TST0001_제품_재고_조회.md, Doc/vm_multi_project/p11/sample_src/TST0002_구매_요청_등록.md, Doc/vm_multi_project/p11/sample_src/TST0003_주간_생산_계획_편집.md, Doc/vm_multi_project/p11/sample_src/TST_화면설계_시험표본.xlsx",
+      "log": ".vibe\\logs\\2026-12-05T17-04-23_claude_orch.log",
+      "sec": 176,
+      "costUsd": 1.1985896,
+      "files": [
+        "Doc/vm_multi_project/p11/sample_src/TST0001_제품_재고_조회.md",
+        "Doc/vm_multi_project/p11/sample_src/TST0002_구매_요청_등록.md",
+        "Doc/vm_multi_project/p11/sample_src/TST0003_주간_생산_계획_편집.md",
+        "Doc/vm_multi_project/p11/sample_src/TST_화면설계_시험표본.xlsx"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796457851621,
+  "autoFp": "e683a62e86",
+  "applyStartMs": 1796457862795,
+  "aiEndMs": 1796458040445,
+  "verifyJudge": {
+    "at": "2026-12-05T17:07:23+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 89개 파일 통과, 시험 239/239개 파일 통과(PASS 5930, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261205_self1704",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796458130249,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -l '시험 표본' * (Doc/vm_multi_project/p11/sample_src). 반영 전: 폴더 없음, 0파일. 반영 뒤: ls 4파일, grep -l 일치 4파일(TST0001_제품_재고_조회.md, TST0002_구매_요청_등록.md, TST0003_주간_생산_계획_편집.md, TST_화면설계_시험표본.xlsx). 4/4 일치. 2026-12-05 17:06:59"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p11/sample_src/TST_화면설계_시험표본.xlsx",
+      "Doc/vm_multi_project/p11/sample_src/TST0001_제품_재고_조회.md",
+      "Doc/vm_multi_project/p11/sample_src/TST0002_구매_요청_등록.md",
+      "Doc/vm_multi_project/p11/sample_src/TST0003_주간_생산_계획_편집.md"
+    ],
+    "verify_result": "2026-12-05 17:06:59 grep -l '시험 표본' 결과: 반영 전 0 (폴더 없음) → 반영 뒤 4/4. openpyxl load_workbook 결과 시트 4개 A1='시험 표본…' (표지 6행, TST0001 63행, TST0002 80행, TST0003 74행). 미해결 문장 grep -c 결과 TST0001:0, TST0002:1, TST0003:1, 합 2줄",
+    "note": "생성기는 저장소 밖 %TEMP%/gen_p11_sample_src.py 에 있음. Excel 은 grep 검사를 위해 ZIP_STORED 로 다시 묶었고, openpyxl 이 쓴 128 이상 숫자 문자 참조(&#NNNN;)를 UTF-8 글자로 바꿈. 첫 생성 뒤 폴더 rm -r 은 권한 확인에 걸려 실행하지 않았고, 같은 이름 4파일을 덮어씀. 미해결 2줄: TST0002 비고 '요청서 화면은 담당자가 보기 편하게 꾸민다.', TST0003 비고 '계획 수량은 시장 상황을 보고 적당히 조정한다.'",
+    "followups": [
+      {
+        "title": "P11 시험 표본 미해결 기대값 원장",
+        "evidence": "sample_src 는 승인 범위가 Excel 1권과 Markdown 3개라서 미해결 2줄 위치를 적은 기대값 파일이 없음",
+        "targets": [
+          "Doc/vm_multi_project/p11/sample_expect.csv (신규, sample_src 밖)"
+        ],
+        "before_after": "없음 → 화면ID, 파일, 위치(비고 n행), 문장, 기대 row_status=미해결 2행",
+        "verify": "요구 원장 생성기를 sample_src 에 돌린 뒤 미해결 행 수 = 2. 반영 전 미측정(생성기 없음)",
+        "rollback": "파일 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205161941_SELF"
+}

@@ -1,28 +1,74 @@
 {
-  "at": "2026-12-04T11:34:24+09:00",
+  "at": "2026-12-06T12:33:18+09:00",
   "days": 7,
   "code": {
-    "loadedAt": "2026-12-04T11:32:20+09:00",
-    "loadedPid": 13696,
-    "thisPid": 13696,
+    "loadedAt": "2026-12-05T15:31:29+09:00",
+    "loadedPid": 43288,
+    "thisPid": 43288,
     "extDir": "c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1",
-    "staleFiles": [],
-    "waitingReload": 0,
-    "waitingOldestAt": ""
+    "staleFiles": [
+      {
+        "file": "extension.js",
+        "mtime": "2026-12-05T19:06:55+09:00",
+        "mtimeMs": 1796465215786
+      },
+      {
+        "file": "job-runner.js",
+        "mtime": "2026-12-05T19:15:24+09:00",
+        "mtimeMs": 1796465724593
+      },
+      {
+        "file": "orch-sessionwork.js",
+        "mtime": "2026-12-05T19:16:02+09:00",
+        "mtimeMs": 1796465762965
+      },
+      {
+        "file": "vibe-ctx.js",
+        "mtime": "2026-12-05T16:57:12+09:00",
+        "mtimeMs": 1796457432079
+      },
+      {
+        "file": "vibe-merge.js",
+        "mtime": "2026-12-05T17:01:22+09:00",
+        "mtimeMs": 1796457682458
+      },
+      {
+        "file": "vm-project-create.js",
+        "mtime": "2026-12-05T17:35:43+09:00",
+        "mtimeMs": 1796459743831
+      },
+      {
+        "file": "vm-tobe-propose.js",
+        "mtime": "2026-12-05T17:27:36+09:00",
+        "mtimeMs": 1796459256421
+      },
+      {
+        "file": "vm-wizard-panel.js",
+        "mtime": "2026-12-05T17:32:28+09:00",
+        "mtimeMs": 1796459548367
+      },
+      {
+        "file": "workbench.js",
+        "mtime": "2026-12-05T19:07:12+09:00",
+        "mtimeMs": 1796465232971
+      }
+    ],
+    "waitingReload": 9,
+    "waitingOldestAt": "2026-12-05T16:59:06+09:00"
   },
-  "events": 13663,
-  "firstEventAt": "2026-11-27T11:34:26+09:00",
-  "lastEventAt": "2026-12-04T11:34:17+09:00",
+  "events": 18991,
+  "firstEventAt": "2026-11-29T12:35:12+09:00",
+  "lastEventAt": "2026-12-06T12:28:19+09:00",
   "steps": [
     {
       "key": "S8.checklistRun:--no-docs",
       "actor": "script",
       "n": 16,
       "fail": 5,
-      "stopped": 6,
+      "stopped": 7,
       "stoppedBy": {
         "window": 1,
-        "button": 5,
+        "button": 6,
         "vmo": 0,
         "other": 0
       },
@@ -31,12 +77,12 @@
       "cancel": 0,
       "warn": 0,
       "repairs": 0,
-      "medianSec": 2035.4,
+      "medianSec": 221.3,
       "p90Sec": 17321,
       "waitSec": 0,
-      "netMedianSec": 2035.4,
-      "totalSec": 38661,
-      "cancelSec": 17091.5
+      "netMedianSec": 221.3,
+      "totalSec": 31487.8,
+      "cancelSec": 17122.8
     },
     {
       "key": "분석 내용 작성",
@@ -181,9 +227,9 @@
       "cancelSec": 953
     },
     {
-      "key": "S8.checklistRun:--docs",
+      "key": "S8.engineGate:--mark",
       "actor": "script",
-      "n": 7,
+      "n": 4,
       "fail": 0,
       "stopped": 0,
       "stoppedBy": {
@@ -197,17 +243,17 @@
       "cancel": 0,
       "warn": 0,
       "repairs": 0,
-      "medianSec": 134.6,
-      "p90Sec": 234.1,
+      "medianSec": 1.8,
+      "p90Sec": 926.4,
       "waitSec": 0,
-      "netMedianSec": 134.6,
-      "totalSec": 974.4,
+      "netMedianSec": 1.8,
+      "totalSec": 930.9,
       "cancelSec": 0
     },
     {
-      "key": "S8.engineGate:--mark",
+      "key": "S8.checklistRun:--docs",
       "actor": "script",
-      "n": 5,
+      "n": 6,
       "fail": 0,
       "stopped": 0,
       "stoppedBy": {
@@ -221,11 +267,11 @@
       "cancel": 0,
       "warn": 0,
       "repairs": 0,
-      "medianSec": 1.3,
-      "p90Sec": 926.4,
+      "medianSec": 169.9,
+      "p90Sec": 234.1,
       "waitSec": 0,
-      "netMedianSec": 1.3,
-      "totalSec": 932.2,
+      "netMedianSec": 169.9,
+      "totalSec": 854.9,
       "cancelSec": 0
     },
     {
@@ -589,7 +635,7 @@
     {
       "chain": "checklist",
       "label": "🔎 CheckList 전체기능 재점검",
-      "n": 15,
+      "n": 16,
       "ok": 3,
       "fail": 6,
       "failRows": [
@@ -636,19 +682,19 @@
           "why": "[ERROR] 원장 없음: Doc\\verify\\SSP0046\\verify_ledger.csv. 🔎 CheckList 먼저 실행"
         }
       ],
-      "stopped": 6,
+      "stopped": 7,
       "stoppedBy": {
         "window": 1,
-        "button": 5,
+        "button": 6,
         "vmo": 0,
         "other": 0
       },
       "stoppedOther": [],
       "stoppedNoBy": [],
-      "medianSec": 1192.1,
+      "medianSec": 1025.8,
       "claudeRan": 4,
-      "claudeSkipped": 14,
-      "runsWithoutClaude": 12,
+      "claudeSkipped": 15,
+      "runsWithoutClaude": 13,
       "noEnd": 0,
       "noEndLive": 0,
       "noEndScreens": [],
@@ -992,6 +1038,74 @@
       "screens": [],
       "stops": 1,
       "cancelSec": 0
+    },
+    {
+      "at": "2026-12-04T13:42:58+09:00",
+      "by": "중지 단추",
+      "why": "button",
+      "job": "",
+      "wb": 1,
+      "screens": [],
+      "stops": 1,
+      "cancelSec": 0
+    },
+    {
+      "at": "2026-12-04T15:37:02+09:00",
+      "by": "창 닫기",
+      "why": "panel.dispose",
+      "job": "",
+      "wb": 2,
+      "screens": [
+        "SSP0045"
+      ],
+      "stops": 1,
+      "cancelSec": 0
+    },
+    {
+      "at": "2026-12-04T16:39:44+09:00",
+      "by": "중지 단추",
+      "why": "button",
+      "job": "",
+      "wb": 4,
+      "screens": [
+        "SSP0046"
+      ],
+      "stops": 1,
+      "cancelSec": 0
+    },
+    {
+      "at": "2026-12-04T16:39:44+09:00",
+      "by": "사용자",
+      "why": "VMU 창에서 중지",
+      "job": "J20261204_163913",
+      "wb": "",
+      "screens": [
+        "SSP0046"
+      ],
+      "stops": 1,
+      "cancelSec": 31.3
+    },
+    {
+      "at": "2026-12-04T16:40:15+09:00",
+      "by": "창 닫기",
+      "why": "panel.dispose",
+      "job": "",
+      "wb": 4,
+      "screens": [
+        "SSP0046"
+      ],
+      "stops": 1,
+      "cancelSec": 0
+    },
+    {
+      "at": "2026-12-05T09:48:30+09:00",
+      "by": "창 닫기",
+      "why": "panel.dispose",
+      "job": "",
+      "wb": 2,
+      "screens": [],
+      "stops": 1,
+      "cancelSec": 0
     }
   ],
   "waitGoneDup": 0,
@@ -1003,9 +1117,27 @@
   "chainsNoEnd": 0,
   "chainsCutByReload": 0,
   "claude": {
-    "started": 1354,
-    "unfinished": 3,
+    "started": 1767,
+    "unfinished": 5,
     "unfinishedRows": [
+      {
+        "at": "2026-12-05T10:15:31+09:00",
+        "screen": "",
+        "source": "orch",
+        "label": "개선안 반영 react19-vite-tailwind 팩(TO-BE 사실), 검증 기대값을 팩 변경분으로 정정",
+        "pid": 28184,
+        "childPid": 3252,
+        "live": false
+      },
+      {
+        "at": "2026-12-05T10:13:29+09:00",
+        "screen": "",
+        "source": "orch",
+        "label": "개선안 반영 구현 A: 상속 해석과 Fact Pack CSV 출력",
+        "pid": 28184,
+        "childPid": 42112,
+        "live": false
+      },
       {
         "at": "2026-12-03T19:03:43+09:00",
         "screen": "",
@@ -1034,17 +1166,17 @@
         "live": false
       }
     ],
-    "cutByReload": 12,
+    "cutByReload": 17,
     "runningNow": 0,
-    "calls": 1339,
-    "fail": 11,
-    "timedOut": 5,
-    "stopped": 24,
+    "calls": 1745,
+    "fail": 18,
+    "timedOut": 3,
+    "stopped": 25,
     "noResult": 0,
-    "totalSec": 350703.9,
-    "costUsd": 2057.422,
-    "costCounted": 1328,
-    "costSessions": 1207,
+    "totalSec": 433356.2,
+    "costUsd": 2624.517,
+    "costCounted": 1752,
+    "costSessions": 1551,
     "sessionRetry": 0,
     "waitedSec": 47534.1,
     "waits": [
@@ -1070,10 +1202,19 @@
         "key": "orch 개선안 반영",
         "source": "orch",
         "purpose": "개선안 반영",
-        "n": 805,
-        "sec": 207032,
-        "fail": 1,
-        "timedOut": 5
+        "n": 1126,
+        "sec": 268078.6,
+        "fail": 8,
+        "timedOut": 3
+      },
+      {
+        "key": "prompt 프롬프트",
+        "source": "prompt",
+        "purpose": "프롬프트",
+        "n": 146,
+        "sec": 58627.7,
+        "fail": 6,
+        "timedOut": 0
       },
       {
         "key": "chain 체인 단계",
@@ -1085,47 +1226,38 @@
         "timedOut": 0
       },
       {
-        "key": "prompt 프롬프트",
-        "source": "prompt",
-        "purpose": "프롬프트",
-        "n": 83,
-        "sec": 35401,
-        "fail": 6,
-        "timedOut": 0
-      },
-      {
         "key": "orch 진단",
         "source": "orch",
         "purpose": "진단",
-        "n": 207,
-        "sec": 30271.8,
+        "n": 228,
+        "sec": 29156.7,
         "fail": 1,
-        "timedOut": 0
-      },
-      {
-        "key": "orch 사용자 지시",
-        "source": "orch",
-        "purpose": "사용자 지시",
-        "n": 81,
-        "sec": 7744.8,
-        "fail": 2,
         "timedOut": 0
       },
       {
         "key": "orch 그 밖",
         "source": "orch",
         "purpose": "그 밖",
-        "n": 33,
-        "sec": 6262.2,
+        "n": 46,
+        "sec": 8301.3,
         "fail": 0,
+        "timedOut": 0
+      },
+      {
+        "key": "orch 사용자 지시",
+        "source": "orch",
+        "purpose": "사용자 지시",
+        "n": 70,
+        "sec": 6722.7,
+        "fail": 2,
         "timedOut": 0
       },
       {
         "key": "orch VM 자가진단",
         "source": "orch",
         "purpose": "VM 자가진단",
-        "n": 29,
-        "sec": 5837.4,
+        "n": 24,
+        "sec": 4933,
         "fail": 1,
         "timedOut": 0
       },
@@ -1133,8 +1265,8 @@
         "key": "orch 컨설팅",
         "source": "orch",
         "purpose": "컨설팅",
-        "n": 17,
-        "sec": 3438.2,
+        "n": 22,
+        "sec": 3038.3,
         "fail": 0,
         "timedOut": 0
       },
@@ -1142,8 +1274,8 @@
         "key": "orch 큰 그림 점검",
         "source": "orch",
         "purpose": "큰 그림 점검",
-        "n": 6,
-        "sec": 1786.8,
+        "n": 5,
+        "sec": 1568.3,
         "fail": 0,
         "timedOut": 0
       }
@@ -1153,79 +1285,79 @@
     {
       "why": "개선안 반영 게이트",
       "withS2": true,
-      "n": 618,
-      "sec": 148611,
-      "medianSec": 285,
+      "n": 699,
+      "sec": 134367,
+      "medianSec": 121,
       "maxSec": 1090,
-      "fail": 453
+      "fail": 621
     },
     {
       "why": "정기",
       "withS2": true,
-      "n": 108,
-      "sec": 32780,
-      "medianSec": 315.5,
+      "n": 103,
+      "sec": 28919,
+      "medianSec": 233,
       "maxSec": 2344,
-      "fail": 85
+      "fail": 92
     },
     {
       "why": "개선안 반영 게이트(점검 중 VM 파일 변경, 다시 잼)",
       "withS2": true,
-      "n": 90,
-      "sec": 16605,
-      "medianSec": 127,
-      "maxSec": 1499,
-      "fail": 77
+      "n": 93,
+      "sec": 13367,
+      "medianSec": 98,
+      "maxSec": 579,
+      "fail": 88
     },
     {
       "why": "정기",
       "withS2": false,
-      "n": 499,
-      "sec": 7589,
-      "medianSec": 10,
+      "n": 322,
+      "sec": 6600,
+      "medianSec": 16,
       "maxSec": 143,
-      "fail": 285
+      "fail": 232
     },
     {
       "why": "VM 파일 변경",
       "withS2": true,
-      "n": 22,
-      "sec": 4650,
-      "medianSec": 166.5,
+      "n": 24,
+      "sec": 4599,
+      "medianSec": 155.5,
       "maxSec": 448,
-      "fail": 18
+      "fail": 22
     },
     {
       "why": "개선안 반영 게이트",
       "withS2": false,
-      "n": 224,
-      "sec": 869,
-      "medianSec": 3,
+      "n": 323,
+      "sec": 1397,
+      "medianSec": 4,
       "maxSec": 64,
-      "fail": 219
+      "fail": 318
     },
     {
       "why": "하루 1회",
       "withS2": false,
-      "n": 7,
-      "sec": 1,
+      "n": 6,
+      "sec": 0,
       "medianSec": 0,
-      "maxSec": 1,
+      "maxSec": 0,
       "fail": 5
     }
   ],
   "applyCost": {
-    "aiSec": 207032,
-    "gateSec": 165216,
-    "n": 805,
-    "perApplySec": 462.4
+    "aiSec": 268078.6,
+    "gateSec": 147734,
+    "n": 1126,
+    "perApplySec": 369.3
   },
   "procFails": [
     {
       "label": "CheckList 수행 — run_verify 전체(AI 검토 포함: 사용자의견 처리·AS-IS 사실 검토·판정 검토·설명 문장) → 미검증 분류(unverified_triage) · 🔎 CheckList 체인 1단계",
-      "n": 23,
+      "n": 22,
       "fail": 5,
-      "stopped": 6,
+      "stopped": 7,
       "exits": {
         "3": 2,
         "6": 2,
@@ -1261,144 +1393,131 @@
     }
   ],
   "incidents": {
-    "total": 744,
+    "total": 1000,
     "byRule": {
-      "R18": 532,
-      "R5": 21,
-      "R12": 155,
-      "R7": 11,
-      "R6": 10,
-      "R9": 2,
-      "R4": 5,
-      "R1": 7,
-      "R11": 5,
-      "R2": 3
+      "R18": 842,
+      "R12": 122,
+      "R7": 18,
+      "R4": 4,
+      "R5": 14,
+      "R6": 6,
+      "R9": 2
     },
     "topRepeats": [
       {
         "rule": "R18",
-        "n": 518,
+        "n": 839,
         "screens": [],
-        "title": "부모가 끝난 프로세스 11건(VM 원장에 없음, 자동 종료 안 함)",
+        "title": "부모가 끝난 프로세스 18건(VM 원장에 없음, 자동 종료 안 함)",
         "statuses": {
-          "resolved": 518
+          "resolved": 839
         },
         "sig": "R18|orphan"
       },
       {
-        "rule": "R12",
-        "n": 15,
-        "screens": [],
-        "title": "VM 자가진단 S13 사용자 지적: U28 VMO 상황판이 그린 AI 주간 한도 값이 마지막 정상 조회보다 10분 오래됨",
-        "statuses": {
-          "resolved": 15
-        },
-        "sig": "R12|S13|U28|aiUsageShown|ui"
-      },
-      {
-        "rule": "R18",
-        "n": 14,
-        "screens": [],
-        "title": "PC 메모리 부족. 사용 가능 2760MB(기준 3072MB). VMO 자동 AI 작업 멈춤(직접 지시는 진행)",
-        "statuses": {
-          "resolved": 14
-        },
-        "sig": "R18|hold"
-      },
-      {
-        "rule": "R12",
-        "n": 11,
-        "screens": [],
-        "title": "VM 자가진단 S13 사용자 지적: U3 자동 반영 대상인데 반영 안 된 개선안 248건",
-        "statuses": {
-          "resolved": 11
-        },
-        "sig": "R12|S13|U3|stuckProp"
-      },
-      {
         "rule": "R7",
-        "n": 10,
+        "n": 17,
         "screens": [],
         "title": "Claude 비정상 종료 (exit 1). 응답 중 종료",
         "statuses": {
-          "open": 1,
+          "resolved": 5,
+          "acting": 1,
           "closed": 4
         },
         "sig": "R7|응답 중 종료"
       },
       {
         "rule": "R12",
-        "n": 8,
+        "n": 9,
         "screens": [],
-        "title": "VM 자가진단 S13 사용자 지적: U43 BATCH JOB 다음 항목 시작 안 됨 12분 B20261203_045209",
+        "title": "VM 자가진단 S13 사용자 지적: U3 자동 반영 대상인데 반영 안 된 개선안 395건",
         "statuses": {
-          "resolved": 8
+          "resolved": 9
         },
-        "sig": "R12|S13|U43|B20261203_045209"
+        "sig": "R12|S13|U3|stuckProp"
       },
       {
         "rule": "R12",
         "n": 7,
         "screens": [],
-        "title": "VM 자가진단 S2 시험: t_orch_agent.js 실패",
+        "title": "VM 자가진단 S13 사용자 지적: U3 승인했는데 반영 시작 안 된 개선안 5건",
         "statuses": {
-          "resolved": 7
-        },
-        "sig": "R12|S2|t_orch_agent.js"
-      },
-      {
-        "rule": "R12",
-        "n": 6,
-        "screens": [],
-        "title": "VM 자가진단 S13 사용자 지적: U3 승인했는데 반영 시작 안 된 개선안 1건",
-        "statuses": {
-          "open": 1,
+          "resolved": 5,
           "acting": 1,
-          "resolved": 3,
           "closed": 1
         },
         "sig": "R12|S13|U3|approvedWait"
       },
       {
         "rule": "R12",
-        "n": 6,
+        "n": 7,
         "screens": [],
-        "title": "VM 자가진단 S13 사용자 지적: U3 조치 기록 없는 열린 사건 1건",
+        "title": "VM 자가진단 S13 사용자 지적: U43 BATCH JOB 다음 항목 시작 안 됨 12분 B20261203_045209",
         "statuses": {
-          "resolved": 6
+          "resolved": 7
         },
-        "sig": "R12|S13|U3|idleInc"
+        "sig": "R12|S13|U43|B20261203_045209"
       },
       {
-        "rule": "R6",
+        "rule": "R12",
         "n": 5,
         "screens": [],
-        "title": "체인 실행 중 서버 꺼짐. 포트 5173",
+        "title": "VM 자가진단 S13 사용자 지적: U3 조치 기록 없는 열린 사건 5건",
         "statuses": {
-          "resolved": 4
+          "resolved": 4,
+          "acting": 1
         },
-        "sig": "R6|down|5173"
+        "sig": "R12|S13|U3|idleInc"
       },
       {
         "rule": "R12",
         "n": 4,
         "screens": [],
-        "title": "VM 자가진단 S13 사용자 지적: U27 AI 주간 한도 마지막 조회 실패",
+        "title": "VM 자가진단 S13 사용자 지적: U43 BATCH JOB 다음 항목 시작 안 됨 7분 B20261202_110738xxxx",
         "statuses": {
           "resolved": 4
         },
-        "sig": "R12|S13|U27|aiUsage|err"
+        "sig": "R12|S13|U43|B20261202_110738xxxx"
+      },
+      {
+        "rule": "R6",
+        "n": 3,
+        "screens": [],
+        "title": "서버 응답 없음. BE 포트 8080 열림 · HTTP 응답 없음 138초",
+        "statuses": {
+          "resolved": 3
+        },
+        "sig": "R6|listen|8080"
       },
       {
         "rule": "R12",
         "n": 3,
         "screens": [],
-        "title": "VM 자가진단 S13 사용자 지적: U43 BATCH JOB 다음 항목 시작 안 됨 11분 B20261202_110738xxxx",
+        "title": "VM 자가진단 S13 사용자 지적: U37 VMO 지금 실행 중에 BATCH JOB 없음 B20261203_REGROUP_PV",
         "statuses": {
-          "open": 1,
-          "resolved": 2
+          "resolved": 3
         },
-        "sig": "R12|S13|U43|B20261202_110738xxxx"
+        "sig": "R12|S13|U37|card|B20261203_REGROUP_PV"
+      },
+      {
+        "rule": "R12",
+        "n": 3,
+        "screens": [],
+        "title": "VM 자가진단 S5 실행 오류: orch-batch.writeOpen 오류 3회",
+        "statuses": {
+          "resolved": 3
+        },
+        "sig": "R12|S5|orch-batch.writeOpen | UNKNOWN: unknown error, open '<path>'"
+      },
+      {
+        "rule": "R18",
+        "n": 3,
+        "screens": [],
+        "title": "PC 메모리 부족. 사용 가능 2760MB(기준 3072MB). VMO 자동 AI 작업 멈춤(직접 지시는 진행)",
+        "statuses": {
+          "resolved": 3
+        },
+        "sig": "R18|hold"
       },
       {
         "rule": "R12",
@@ -1411,24 +1530,34 @@
         "sig": "R12|S13|U43|B20261202_110738xxxg2"
       },
       {
-        "rule": "R12",
+        "rule": "R6",
         "n": 3,
         "screens": [],
-        "title": "VM 자가진단 S13 사용자 지적: U27 AI 주간 한도 값 오래됨 28분",
+        "title": "체인 실행 중 서버 꺼짐. 포트 5173",
         "statuses": {
-          "resolved": 3
+          "resolved": 2
         },
-        "sig": "R12|S13|U27|aiUsage|stale"
+        "sig": "R6|down|5173"
       },
       {
         "rule": "R12",
-        "n": 3,
+        "n": 2,
         "screens": [],
-        "title": "VM 자가진단 S5 실행 오류: orch-batch.writeOpen 오류 3회",
+        "title": "VM 자가진단 S7 VMO 자기 상태: 감시기 tick 멈춤",
         "statuses": {
-          "resolved": 3
+          "resolved": 2
         },
-        "sig": "R12|S5|orch-batch.writeOpen | UNKNOWN: unknown error, open '<path>'"
+        "sig": "R12|S7|tick"
+      },
+      {
+        "rule": "R12",
+        "n": 2,
+        "screens": [],
+        "title": "VM 자가진단 S13 사용자 지적: U43 BATCH JOB 다음 항목 시작 안 됨 10분 B20261202_110738xxxxxx",
+        "statuses": {
+          "resolved": 2
+        },
+        "sig": "R12|S13|U43|B20261202_110738xxxxxx"
       }
     ]
   }

@@ -1,0 +1,54 @@
+{
+  "id": "20261205160706_INC",
+  "at": "2026-12-05T16:07:06+09:00",
+  "ms": 1796454426148,
+  "source": "incident",
+  "status": "pending",
+  "sig": "컨설팅 batch job 보류 상한 주기를 consultholdmaxhours 기본 n 시간 넘긴 보류는 batch job 항목 사이 빈 때에 실행",
+  "title": "컨설팅 BATCH JOB 보류 상한: 주기를 consultHoldMaxHours(기본 24)시간 넘긴 보류는 BATCH JOB 항목 사이 빈 때에 실행",
+  "evidence": "orch-consult.js:154 batchBusy() 가 참이면 무조건 skipped, 상한 없음. events.jsonl consult.hold 12-03 14건, 12-04 32건, 12-05 20건(16:06 기준), BATCH JOB 7개가 이어서 진행. meta.json lastAt 2026-12-02 14:14:08",
+  "targets": [
+    "tools/VibeManager/orch-consult.js",
+    "tools/VibeManager/test/t_orch_consult.js"
+  ],
+  "before_after": "전: BATCH JOB 진행 중이면 주기 컨설팅이 끝없이 보류됨. 후: 마지막 실행 뒤 주기 + consultHoldMaxHours 를 넘기면 orch-batch 의 항목 사이 빈 때(실행 중 항목 0건)에 1회 실행하고 consult.hold 대신 consult.start 를 남김. 상한 안이면 종전처럼 보류",
+  "verify": "node tools/VibeManager/test/t_orch_consult.js 에 표본 2개 추가(lastMs 3일 전 + batch 진행 + 빈 때 → run 시작 / lastMs 2시간 전 + batch 진행 → hold). 지금 값: 12-02 14:14 이후 consult.start 0건. 기대값: 반영 뒤 BATCH JOB 이 계속 돌아도 24시간 안에 consult.end 1건 이상",
+  "rollback": "orch-consult.js 의 상한 분기 제거(종전 batchBusy 보류만 남김)",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 원인(BATCH JOB 보류에 상한 없음)으로 U32 사건 되풀이, 대기 개선안 6건 누적(20261205145112_INC), consult.hold 76건, 12-02 14:14 이후 실행 0회",
+  "incident": "20261205_160423_R12_ALL",
+  "screen": "",
+  "history": [],
+  "recurSig": {
+    "rules": [
+      "R12"
+    ],
+    "funcs": [
+      {
+        "file": "orch-consult.js",
+        "fn": "run"
+      },
+      {
+        "file": "orch-consult.js",
+        "fn": "batchBusy"
+      }
+    ],
+    "events": [
+      {
+        "type": "consult.hold",
+        "noRunId": false,
+        "running": false
+      }
+    ]
+  },
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-05 16:08:03",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801638483200,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

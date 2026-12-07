@@ -1,0 +1,7 @@
+﻿"variant","file","class","member","line","control","control_kind","dataobject","link_kind","dw_file","inherited_from"
+"current","w_common.srw","w_pr_master_270","","1141","dw_submenu_sort","datawindow","dw_cm_submenu_sort","static","dw_cm_submenu_sort.srd","w_common.srw"
+"current","w_pr_master_270.srw","w_pr_master_270","","83","dw_c1","datawindow","dw_pr_master_270_c1","static","dw_pr_master_270_c1.srd",""
+"current","w_pr_master_270.srw","w_pr_master_270","","89","dw_t1","datawindow","dw_pr_master_270_t1","static","dw_pr_master_270_t1.srd",""
+"current","f_dw_saveas.srf","w_pr_master_270","f_dw_saveas","30","lds_t","datastore","dw_cm_set_dwcolumn","runtime","dw_cm_set_dwcolumn.srd","f_dw_saveas.srf"
+"current","f_dw_saveas_dll.srf","w_pr_master_270","f_dw_saveas_dll","71","lds_t","datastore","dw_cm_set_dwcolumn","runtime","dw_cm_set_dwcolumn.srd","f_dw_saveas_dll.srf"
+"current","f_set_rowcolor.srf","w_pr_master_270","f_set_rowcolor","31","lds_t","datastore","dw_cm_get_dwcolumn","runtime","dw_cm_get_dwcolumn.srd","f_set_rowcolor.srf"

@@ -1,0 +1,61 @@
+{
+  "id": "20261205023633_SELF",
+  "at": "2026-12-05T02:36:33+09:00",
+  "ms": 1796405793466,
+  "source": "self",
+  "status": "pending",
+  "sig": "팩 일괄 시험이 개발 방식 축 대표 팩 이름 db first 과 다른 sp first 를 실패로 판정",
+  "title": "팩 일괄 시험이 개발 방식 축 대표 팩 이름(db-first)과 다른 sp-first 를 실패로 판정",
+  "evidence": "tools/packs/selftest_all.js 75줄: axis.nscm !== n.name 이면 errors 에 '축 devMode 팩 이름 db-first 과 다름' 추가. contract_v1.json axes devMode nscm = 'db-first'",
+  "targets": [
+    "tools/packs/selftest_all.js",
+    "tools/packs/contract_v1.json"
+  ],
+  "before_after": "축마다 NSCM 팩 이름 1개만 허용 → 프로젝트별 팩(axes[].packs 목록 또는 project.json packs) 기준으로 이름 대조",
+  "verify": "node tools/packs/selftest_all.js --only sp-first --no-run : 반영 전 미측정(다른 팩 pack.json 이 동시 반영 중이라 실행 안 함, 코드상 FAIL 예상) → 반영 뒤 sp-first ok true",
+  "rollback": "두 파일 .bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 06:03:10",
+      "by": "VMO",
+      "what": "반영 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261204230932_SELF): 팩 일괄 검사기가 sp-first 를 축 대표 팩 이름(db-first)과 달라 실패로 판정 / 2026-12-05 06:02:36 node tools/packs/selftest_all.js --only sp-first --no-run → errors ['축 devMode 팩 이름 db-first 과 다름(sp-first)'], 'SOME FAIL 팩 0/1'. selftest_all.js 75줄 axis.nscm !== n.name"
+    },
+    {
+      "at": "2026-12-05 06:43:11",
+      "by": "VMO",
+      "what": "반영 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261204230932_SELF): 팩 일괄 시험이 개발 방식 축 대표 팩 이름(db-first)과 다른 sp-first 를 실패로 판정 / node tools/packs/selftest_all.js --only sp-first --no-run 2026-12-05 06:42:44 → errors ['축 devMode 팩 이름 db-first 과 다름(sp-first)'], 팩 0/1. selftest_all.js 75줄 axis.nscm !== n.name"
+    },
+    {
+      "at": "2026-12-05 08:06:38",
+      "by": "VMO",
+      "what": "반영 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261204230932_SELF): 팩 일괄 검사기가 개발 방식 축에 db-first 이름만 허용해 sp-first 를 실패 처리 / 2026-12-05 08:06:10 node tools/packs/selftest_all.js --only sp-first --no-run → '축 devMode 팩 이름 db-first 과 다름(sp-first)', 팩 0/1. selftest_all.js 75줄"
+    },
+    {
+      "at": "2026-12-05 09:19:39",
+      "by": "VMO",
+      "what": "반영 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261204230932_SELF): 팩 일괄 검사가 개발 방식 축 sp-first 를 팩 이름 다름으로 실패 처리 / node tools/packs/selftest_all.js --only sp-first --strict → errors ['축 devMode 팩 이름 db-first 과 다름(sp-first)'], run 7/7 PASS, ok false (2026-12-05 09:19)"
+    },
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230932_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "about": "NSCM 값. 틀 시험용(개선안 20261204194541_SELF). 출처 = vibe/project.json, tools/Harness/harness.json(2026-12-04 20:12 읽음)",
+  "project": "NSCM",
+  "values": {
+    "projectId": "NSCM",
+    "projectName": "LGES NSCM",
+    "projectKind": "conversion",
+    "domains": "SCP, SSP",
+    "asisLang": "csharp-winforms",
+    "asisDb": "mssql",
+    "tobeFe": "react18-nscm",
+    "tobeBe": "springboot35-mybatis",
+    "tobeDb": "oracle19c",
+    "devMode": "db-first",
+    "feRoot": "nscm-fe",
+    "beRoot": "nscm-be",
+    "asisSrcRoot": "GSCM",
+    "docRoot": "Doc",
+    "repoRootFwd": "C:/Projects/NSCM",
+    "repoRootJson": "C:\\\\Projects\\\\NSCM",
+    "screenIdRule": "^(?:(?:DEMO|DMF|DM|FDM|FM|FPC|FP|GSD|MM|NLE|NMM|NPP|NSD|SCM|SCP|SSP)\\d+|GSCM_[A-Z]+)$",
+    "screenIdRuleJson": "^(?:(?:DEMO|DMF|DM|FDM|FM|FPC|FP|GSD|MM|NLE|NMM|NPP|NSD|SCM|SCP|SSP)\\\\d+|GSCM_[A-Z]+)$",
+    "repairScope": "DB_ONLY",
+    "createdDate": "2026-12-04"
+  }
+}

@@ -80,6 +80,18 @@ const mkR = id => new ChainRunner(api, { id, jobId: '', autoAnswer: false, onLog
   const nm = ['', (lg3.match(/2\. 보완[^\n]*?처리 대상 \d+건/) || [''])[0], (lg3.match(/3\. 부분 재측정[^\n]*?처리 대상 \d+건/) || [''])[0]];
   chk('회차 단계 이름에 미검증·처리 대상 건수', nm[1] === '2. 보완 · 미검증 30건 · 처리 대상 13건' && nm[2] === '3. 부분 재측정 · 미검증 30건 · 처리 대상 13건', JSON.stringify(nm));
   chk('건수 표기는 원래 체인 정의를 바꾸지 않음', c3.steps[1].title === '2. 보완', c3.steps[1].title);
+  // 개선안 20261201112955_SELF_2(규칙 R325): 처리 대상 뒤에 결정(decide + human), 집계 건수 · 앞 회차보다 늘면 늘어난 행 수와 사유(회차 판단 줄, chain.unv 사건)
+  clear(); const m4 = W('tools/t/m4.js', "const fs=require('fs');fs.writeFileSync('n.txt','1');fs.writeFileSync('tri.json',JSON.stringify({continue:1,actionable:13,human:2,after:{total:103,actionable:13,human:2,decide:5,aggregate:40},added:{prev_total:41,total:103,delta:62,rows:64,by_reason:{'새 규칙':50,'부분 재측정':14},by_class:{'엔진':64},by_actor:{'엔진':64}}}));fs.appendFileSync('log.txt','M ');");
+  tasks['T.m4'] = { id: 'T.m4', title: '측정(나눈 건수)', kind: 'node', script: m4, args: [], cwd: root };
+  const c4 = mk(0); c4.steps[0] = { task: 'T.m4', title: '1. 측정' }; let lg4 = ''; a = await new ChainRunner(api, { id: 'lp0010', jobId: '', autoAnswer: false, onLog: t => { lg4 += String(t); }, onStep: () => { }, onNote: () => { } }).run(c4);
+  const nm4 = (lg4.match(/2\. 보완 · [^\n]*?집계 \d+건/) || [''])[0];
+  chk('R325 회차 단계 이름 = 미검증, 처리 대상 순서 유지 + 결정(5+2), 집계', nm4 === '2. 보완 · 미검증 103건 · 처리 대상 13건 · 결정 7건 · 집계 40건', nm4);
+  const ln4 = (lg4.match(/↻ 반복 1회차 진행[^\n]*/) || [''])[0];
+  chk('R325 회차 판단 줄 = 나눈 건수 + 앞 회차보다 늘어난 행 수와 사유', ln4.includes('미검증 103건 · 처리 대상 13건 · 결정 7건 · 집계 40건') && ln4.includes('앞 회차 41건보다 62건 늘어남(새 행 64건, 사유 새 규칙 50, 부분 재측정 14, 유형 엔진 64)'), ln4);
+  chk('R325 job-runner unvOf 가 늘어난 줄에서도 두 값을 읽음', (() => { const u = require(path.join(dir, 'job-runner')).unvOf(ln4); return !!u && u.total === 103 && u.actionable === 13; })(), ln4);
+  const ev4 = events().filter(e => e.type === 'chain.unv' || e.kind === 'chain.unv' || e.ev === 'chain.unv').pop() || {};
+  chk('R325 chain.unv 사건 = decide, aggregate, added(앞 회차, 늘어난 수, 사유)', ev4.total === 103 && ev4.actionable === 13 && ev4.decide === 7 && ev4.aggregate === 40 && ev4.added && ev4.added.prev === 41 && ev4.added.delta === 62 && ev4.added.byReason['새 규칙'] === 50, JSON.stringify(ev4).slice(0, 400));
+  chk('R325 단계 통계 키 = 나눈 건수 꼬리도 뗌', require(path.join(dir, 'orch-evkind')).stepBase({ name: nm4 }) === '2. 보완', require(path.join(dir, 'orch-evkind')).stepBase({ name: nm4 }));
   // 2026-11-25 사용자 2단계: 재검증·문서(ifLoopRan) = 해소 반복이 1회차라도 돌았을 때만, 반복 뒤 1회. 회차 상한 max
   const mk2 = n => { const c = mk(n); c.steps[3] = { task: 'T.docs', title: '4. 재검증·문서', late: true, ifLoopRan: 'fix', skipNote: '미검증 해소 반복 없음' }; return c; };
   clear(); a = await mkR('lp0007').run(mk2(0));
@@ -90,7 +102,7 @@ const mkR = id => new ChainRunner(api, { id, jobId: '', autoAnswer: false, onLog
   chk('회차 상한 max 3 → 3회차 뒤 재검증(무한 반복 없음)', log() === 'M F R F R F R D', log());
   // 실제 체인 정의(quick.json): 반복 = 보완 준비, 🧪, 게이트, 해소 확인 재측정 · 재검증·문서 = late + ifLoopRan · max 5
   const q = JSON.parse(fs.readFileSync(path.join(dir, 'quick.json'), 'utf8')); const chains = []; const walk = x => { if (Array.isArray(x)) x.forEach(walk); else if (x && typeof x === 'object') { if (x.chainId === 'checklist' || x.chainId === 'checklist-delta') chains.push(x); Object.values(x).forEach(walk); } }; walk(q);
-  chk('quick.json CheckList 체인 2종 = 행 단위 해소(반복 = 보완 준비, 🧪, 게이트, 해소 원장 점검 · 화면 재측정 없음 · 뒤 = 해소 게이트, 퇴행 확인, 문서)', chains.length === 2 && chains.every(c => { const lp = c.steps.filter(s => s.loop === 'fix'); const lt = c.steps.filter(s => s.late); return lp.length === 4 && lp[3].task === 'S8.wlRound' && !c.steps.some(s => ['S8.checklistSettle', 'S8.checklistDelta'].includes(s.task) && (s.loop || s.late)) && lt.map(s => s.task).join() === 'S8.unverifiedGate,S8.rowRegress,S8.checklistRun' && lt.every(s => s.ifLoopRan === 'fix') && c.loops.fix.max === 3 && /unverified_worklist\.json/.test(c.loops.fix.while.file); }), chains.map(c => c.steps.map(s => s.task || s.claudeOf).join('>')).join(' | '));
+  chk('quick.json CheckList 체인 2종 = 행 단위 해소(반복 = 보완 준비, 🧪, 게이트, 해소 원장 점검 · 화면 재측정 없음 · 뒤 = 해소 게이트, 퇴행 확인, 문서)', chains.length === 2 && chains.every(c => { const lp = c.steps.filter(s => s.loop === 'fix'); const lt = c.steps.filter(s => s.late); return lp.length === 4 && lp[3].task === 'S8.wlRound' && !c.steps.some(s => ['S8.checklistSettle', 'S8.checklistDelta'].includes(s.task) && (s.loop || s.late)) && lt.map(s => s.task).join() === 'S8.unverifiedGate,S8.rowRegress,S8.checklistRun,S8.unverifiedGate' && lt.every(s => s.ifLoopRan === 'fix') && !lt[3].optional && !!lt[3].ifJsonGt && /unverified_worklist\.json$/.test(lt[3].ifJsonGt.file) && lt[3].ifJsonGt.key === 'open' && c.loops.fix.max === 3 && /unverified_worklist\.json/.test(c.loops.fix.while.file); }), chains.map(c => c.steps.map(s => s.task || s.claudeOf).join('>')).join(' | '));
   const cr = fs.readFileSync(path.join(dir, '..', 'Harness', 'verify', 'checklist_run.py'), 'utf8');
   chk('checklist_run: 1단계 자동 재측정(--no-rerun 없음) + --settle 은 전체로 넓히지 않고, 못 재면 continue 0', !/run\(\['py', ur, mid, '--no-rerun'\]\)/.test(cr) && /run\(\['py', ur, mid\] \+ \(\['--settle'\] if a\.settle else \[\]\)\)/.test(cr) && /if a\.settle and not settle_measured/.test(cr) && /j\['continue'\] = 0/.test(cr));
   // 2026-11-26 체인 args 가 작업 정의 '--' 옵션을 모두 잃으면 작업 정의 옵션을 붙임(SCP0005 J20261125_210634 --wl-round · --gate 누락 사고)
@@ -108,6 +120,22 @@ const mkR = id => new ChainRunner(api, { id, jobId: '', autoAnswer: false, onLog
     chk('R312: 체인 시작 = 0/3, 단계 사이 = 지금 단계 빈 칸', !!bs[0] && bs[0].chain && bs[0].chain.done === 0 && bs[0].chain.total === 3 && bs.some(m => m.chain && m.procs === 0 && !m.claude && !m.chain.step && m.chain.done === 2), JSON.stringify(bs.map(m => m.chain && [m.chain.done, m.chain.step])));
     chk('R312: 자리를 얻은 뒤 대기 사유 없음', bs.slice(bs.lastIndexOf(w) + 1).every(m => !m.chain || !m.chain.wait), e.status);
     chk('R312: 체인 끝 = 실행 표시 꺼짐', e.status === 'OK' && last.chain === null && last.procs === 0 && !last.claude, e.status + ' ' + JSON.stringify(last)); }
+  // 개선안 20261202100407_REVIEW(SSP0014 22:11 퇴행 확인 exit 2 WARN 인데 체인 ok true): 실제 체인 뒤 단계(late) 정의 그대로, 퇴행 확인이 해소 원장에 열린 행 2를 올리고 exit 2
+  //   두 번째 해소 게이트 없음(반영 전 모양) = 체인 ok · 있음(quick.json) = 문서 갱신까지 돈 뒤 두 번째 해소 게이트에서 실패
+  { const wlOf = "const fs=require('fs'),path=require('path');const f=path.join(process.cwd(),'Doc','verify',process.argv[2],'unverified_worklist.json');";
+    const gJs = W('tools/t/g.js', wlOf + "let o=0;try{o=JSON.parse(fs.readFileSync(f,'utf8')).open||0}catch{}fs.appendFileSync('log.txt','G ');if(o>0){console.log('[ERROR] 미검증 해소 전: 열린 행 '+o);process.exit(1)}console.log('[OK] 미검증 해소 게이트 통과');");
+    const rgJs = W('tools/t/rg.js', wlOf + "fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,JSON.stringify({open:2,closed:0,total:2}));fs.appendFileSync('log.txt','RG ');console.log('[ERROR] 퇴행 확인: 판정이 나 있던 행 중 미검증으로 바뀐 행 2');process.exit(2);");
+    Object.assign(tasks, { 'T.g': { id: 'T.g', title: '해소 게이트', kind: 'node', script: gJs, args: ['${input:id}'], cwd: root }, 'T.rg': { id: 'T.rg', title: '퇴행 확인', kind: 'node', script: rgJs, args: ['${input:id}'], cwd: root } });
+    const fakeOf = { 'S8.unverifiedGate': 'T.g', 'S8.rowRegress': 'T.rg', 'S8.checklistRun': 'T.docs' };
+    const lateReal = chains[0].steps.filter(s => s.late).map(s => { const o = Object.assign({}, s, { task: fakeOf[s.task] }); delete o.args; return o; });
+    const mkRg = late => { const c = mk(1); c.steps = c.steps.slice(0, 3).concat(late); return c; };
+    clear(); a = await mkR('rg0001').run(mkRg(lateReal.slice(0, 3)));
+    chk('반영 전 모양(두 번째 게이트 없음) = 퇴행 exit 2 경고, 체인 ok', a.ok === true && a.status === 'WARN' && log() === 'M F R G RG D', `${log()} ${a.status} ${a.ok}`);
+    clear(); a = await mkR('rg0002').run(mkRg(lateReal));
+    chk('quick.json 모양 = 문서 갱신 뒤 두 번째 해소 게이트에서 실패, 체인 ok false', a.ok === false && a.status === 'FAIL' && log() === 'M F R G RG D G' && !!a.fail && /^10\. 미검증 해소 게이트\(퇴행 확인 뒤\)/.test(a.fail.name || ''), `${log()} ${a.status} ${a.ok} ${a.fail && a.fail.name}`);
+    clear(); const rgOk = W('tools/t/rg0.js', "require('fs').appendFileSync('log.txt','RG ');console.log('[OK] 퇴행 확인: 0');"); tasks['T.rg'].script = rgOk;
+    a = await mkR('rg0003').run(mkRg(lateReal));
+    chk('퇴행 없음 = 두 번째 해소 게이트 건너뜀, 체인 OK', a.ok === true && log() === 'M F R G RG D' && (a.steps || []).length === 9 && a.steps[8].status === 'SKIP', `${log()} ${a.status} ${JSON.stringify((a.steps || []).map(x => x.status))}`); }
   // 재개: 2회차 보완 단계에서 끊김 → 재개하면 2회차 보완부터, 앞 단계는 다시 안 돎
   clear(); const r1 = mkR('lp0004'); const pr = r1.run(mk(2));
   const t0 = Date.now(); while (Date.now() - t0 < 15000 && log() !== 'M F R') await new Promise(r => setTimeout(r, 50));

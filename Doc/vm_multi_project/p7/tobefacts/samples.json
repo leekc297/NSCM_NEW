@@ -1,0 +1,217 @@
+[
+ {
+  "screen": "PR_MASTER_060",
+  "tsx": "packages/web/src/features/screen/PR_MASTER_060.tsx",
+  "status": "추출",
+  "imports": [
+   {
+    "from": "@/components/layout/MainLayout",
+    "names": [
+     "MainLayout"
+    ]
+   },
+   {
+    "from": "@/components/search-form/SearchForm",
+    "names": [
+     "SearchForm",
+     "SearchFieldConfig"
+    ]
+   },
+   {
+    "from": "@/components/data-grid/DataGrid",
+    "names": [
+     "DataGrid"
+    ]
+   },
+   {
+    "from": "@/services/api-client",
+    "names": [
+     "api"
+    ]
+   },
+   {
+    "from": "@/components/ui/SplitPanel",
+    "names": [
+     "SplitPanel"
+    ]
+   },
+   {
+    "from": "@/components/ui/Modal",
+    "names": [
+     "Modal",
+     "ConfirmDialog"
+    ]
+   },
+   {
+    "from": "@/utils/excel",
+    "names": [
+     "downloadExcel",
+     "printData"
+    ]
+   },
+   {
+    "from": "@/stores/auth-store",
+    "names": [
+     "useAuthStore"
+    ]
+   }
+  ],
+  "jsx_components": [
+   "ConfirmDialog",
+   "DataGrid",
+   "Factory",
+   "MainLayout",
+   "Modal",
+   "Record",
+   "Row",
+   "Save",
+   "SearchForm",
+   "SplitPanel"
+  ],
+  "search_fields": [
+   [
+    "keyword",
+    "모델번호",
+    "text"
+   ]
+  ],
+  "grid_columns": [
+   [
+    21,
+    "col",
+    "WORK_CODE",
+    "사업부코드",
+    "80"
+   ],
+   [
+    22,
+    "col",
+    "PROC_CODE",
+    "공정코드",
+    "80"
+   ],
+   [
+    23,
+    "col",
+    "WORK_DESC",
+    "사업부명",
+    "140"
+   ],
+   [
+    24,
+    "col",
+    "PROD_RATE",
+    "생산율",
+    "80"
+   ],
+   [
+    25,
+    "col",
+    "CELL_PROD_RATE",
+    "셀생산율",
+    "80"
+   ],
+   [
+    26,
+    "col",
+    "WELD_PROD_RATE",
+    "용접생산율",
+    "80"
+   ],
+   [
+    29,
+    "dcol",
+    "MODEL_NO",
+    "모델번호",
+    "140"
+   ],
+   [
+    30,
+    "dcol",
+    "C_ITEM_CODE",
+    "품번",
+    "120"
+   ],
+   [
+    31,
+    "dcol",
+    "C_ITEM_DESC",
+    "품명",
+    "160"
+   ],
+   [
+    32,
+    "dcol",
+    "USE_QTY",
+    "사용량",
+    "70"
+   ],
+   [
+    33,
+    "dcol",
+    "SALE_CUST_CODE",
+    "판매거래처",
+    "100"
+   ]
+  ],
+  "api_calls": [
+   [
+    55,
+    "GET",
+    "/pr/work",
+    "/api/pr/work",
+    "packages/api/src/routes/pr.routes.ts:1459",
+    "SP_WEB_PR_WORK_LIST",
+    ""
+   ],
+   [
+    66,
+    "GET",
+    "/pr/model-bom",
+    "/api/pr/model-bom",
+    "packages/api/src/routes/pr.routes.ts:1543",
+    "SP_WEB_PR_MODEL_BOM_LIST",
+    ""
+   ],
+   [
+    78,
+    "POST",
+    "/pr/model-bom",
+    "/api/pr/model-bom",
+    "(대응 엔드포인트 없음)",
+    "",
+    ""
+   ],
+   [
+    79,
+    "PUT",
+    "/pr/model-bom/{}",
+    "/api/pr/model-bom/:p",
+    "(대응 엔드포인트 없음)",
+    "",
+    ""
+   ],
+   [
+    86,
+    "DELETE",
+    "/pr/model-bom/{}",
+    "/api/pr/model-bom/:p",
+    "(대응 엔드포인트 없음)",
+    "",
+    ""
+   ]
+  ]
+ },
+ {
+  "screen": "CM_MASTER_115",
+  "tsx": null,
+  "status": "대응 tsx 없음",
+  "evidence": "packages/web/src/features/screen/CM_MASTER_115.tsx 없음"
+ },
+ {
+  "screen": "PR_MASTER_270",
+  "tsx": null,
+  "status": "대응 tsx 없음",
+  "evidence": "packages/web/src/features/screen/PR_MASTER_270.tsx 없음"
+ }
+]

@@ -1,94 +1,184 @@
 {
- "id": "20261201212257_SELF",
- "at": "2026-12-01T21:22:57+09:00",
- "ms": 1796127777253,
- "source": "self",
- "status": "pending",
- "sig": "rn 나머지 job runner.js 에서 입장 대기 admit 다른 곳에서 실행 중 busy 시작 시각 waitat 을 남김",
- "title": "R311 나머지: job-runner.js 에서 입장 대기(admit), 다른 곳에서 실행 중(busy) 시작 시각 waitAt 을 남김",
- "evidence": "tools/VibeManager/job-runner.js:301,303 이 status 를 busy, admit 으로 바꾸지만 waitAt 을 남기지 않음(편집 전 tools/VibeManager 의 .js, .json, .md 에서 waitAt 검색 결과는 orch-ladder.js 1개 파일뿐). jobs.js waitTxt 는 waitAt 이 없으면 빈 글을 냄. 개선안 20261130173532_SELF_2 의 before_after 에 있으나 targets 에 빠짐",
- "targets": [
-  "tools/VibeManager/job-runner.js",
-  "tools/VibeManager/test/t_job_runner.js",
-  "tools/VibeManager/test/t_job_autodel.js",
-  "tools/VibeManager/test/t_job_dup.js",
-  "tools/VibeManager/test/t_job_list.js",
-  "tools/VibeManager/test/t_job_mirror.js",
-  "tools/VibeManager/test/t_job_par.js",
-  "tools/VibeManager/test/t_job_prog.js",
-  "tools/VibeManager/test/t_job_resume.js",
-  "tools/VibeManager/test/t_job_tidy.js",
-  "tools/VibeManager/test/t_job_unv.js",
-  "tools/VibeManager/test/t_jobs_focus.js",
-  "tools/VibeManager/test/t_jobs_prog_scroll.js",
-  "tools/VibeManager/test/t_jobs_recent.js",
-  "tools/VibeManager/test/t_lk_job.js",
-  "tools/VibeManager/test/t_om_job.js",
-  "tools/VibeManager/test/t_orch_history_kind.js",
-  "tools/VibeManager/test/t_orch_hotreload.js",
-  "tools/VibeManager/test/t_orch_ladder_recur_time.js",
-  "tools/VibeManager/test/t_orch_selfapply.js",
-  "tools/VibeManager/test/t_orch_usercheck.js",
-  "tools/VibeManager/test/t_perf_job.js",
-  "tools/VibeManager/test/t_uidesign_job.js",
-  "tools/VibeManager/test/t_um_job.js",
-  "tools/VibeManager/test/t_usercheck_u17_u28.js",
-  "tools/VibeManager/test/t_vi_job.js",
-  "tools/VibeManager/test/t_wb_jobstop.js"
- ],
- "before_after": "status 가 admit, busy 로 처음 바뀔 때 s.waitAt=nowLocal() 을 남김. 사유(summary)만 바뀌면 유지. run, wait 로 바뀌는 곳(301, 304, 321줄, 다시 불러올 때 172, 174줄, 실행 시작 runOne)과 중지(cancel)에서 waitAt 을 지움. t_job_runner.js 에 기록, 유지, 지우기 시험 추가",
- "verify": "node --check tools/VibeManager/job-runner.js · node tools/VibeManager/test/t_job_runner.js tools/VibeManager · node tools/VibeManager/test/t_jobs_prog_scroll.js tools/VibeManager",
- "rollback": "tools/VibeManager/job-runner.js.bak_<날짜>_self<시각>",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → VM 전환 연결 묶음으로 보류. 종전 위치 지금 묶음"
-  }
- ],
- "self": true,
- "check": "FU",
- "selfKey": "FU|20261130173532_SELF_2",
- "kind": "fix",
- "testsAdded": [
-  "tools/VibeManager/test/t_job_autodel.js",
-  "tools/VibeManager/test/t_job_dup.js",
-  "tools/VibeManager/test/t_job_list.js",
-  "tools/VibeManager/test/t_job_mirror.js",
-  "tools/VibeManager/test/t_job_par.js",
-  "tools/VibeManager/test/t_job_prog.js",
-  "tools/VibeManager/test/t_job_resume.js",
-  "tools/VibeManager/test/t_job_tidy.js",
-  "tools/VibeManager/test/t_job_unv.js",
-  "tools/VibeManager/test/t_jobs_focus.js",
-  "tools/VibeManager/test/t_jobs_prog_scroll.js",
-  "tools/VibeManager/test/t_jobs_recent.js",
-  "tools/VibeManager/test/t_lk_job.js",
-  "tools/VibeManager/test/t_om_job.js",
-  "tools/VibeManager/test/t_orch_history_kind.js",
-  "tools/VibeManager/test/t_orch_hotreload.js",
-  "tools/VibeManager/test/t_orch_ladder_recur_time.js",
-  "tools/VibeManager/test/t_orch_selfapply.js",
-  "tools/VibeManager/test/t_orch_usercheck.js",
-  "tools/VibeManager/test/t_perf_job.js",
-  "tools/VibeManager/test/t_uidesign_job.js",
-  "tools/VibeManager/test/t_um_job.js",
-  "tools/VibeManager/test/t_usercheck_u17_u28.js",
-  "tools/VibeManager/test/t_vi_job.js",
-  "tools/VibeManager/test/t_wb_jobstop.js"
- ],
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "VM 전환 연결",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "지금 묶음"
- },
- "autoWaitMs": 1801473984264,
- "autoTried": false
+  "id": "20261201212257_SELF",
+  "at": "2026-12-01T21:22:57+09:00",
+  "ms": 1796127777253,
+  "source": "self",
+  "status": "applied",
+  "sig": "rn 나머지 job runner.js 에서 입장 대기 admit 다른 곳에서 실행 중 busy 시작 시각 waitat 을 남김",
+  "title": "R311 나머지: job-runner.js 에서 입장 대기(admit), 다른 곳에서 실행 중(busy) 시작 시각 waitAt 을 남김",
+  "evidence": "tools/VibeManager/job-runner.js:301,303 이 status 를 busy, admit 으로 바꾸지만 waitAt 을 남기지 않음(편집 전 tools/VibeManager 의 .js, .json, .md 에서 waitAt 검색 결과는 orch-ladder.js 1개 파일뿐). jobs.js waitTxt 는 waitAt 이 없으면 빈 글을 냄. 개선안 20261130173532_SELF_2 의 before_after 에 있으나 targets 에 빠짐",
+  "targets": [
+    "tools/VibeManager/job-runner.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_dup.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_job_mirror.js",
+    "tools/VibeManager/test/t_job_par.js",
+    "tools/VibeManager/test/t_job_prog.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_tidy.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_jobs_focus.js",
+    "tools/VibeManager/test/t_jobs_prog_scroll.js",
+    "tools/VibeManager/test/t_jobs_recent.js",
+    "tools/VibeManager/test/t_lk_job.js",
+    "tools/VibeManager/test/t_om_job.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_perf_job.js",
+    "tools/VibeManager/test/t_uidesign_job.js",
+    "tools/VibeManager/test/t_um_job.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_vi_job.js",
+    "tools/VibeManager/test/t_wb_jobstop.js"
+  ],
+  "before_after": "status 가 admit, busy 로 처음 바뀔 때 s.waitAt=nowLocal() 을 남김. 사유(summary)만 바뀌면 유지. run, wait 로 바뀌는 곳(301, 304, 321줄, 다시 불러올 때 172, 174줄, 실행 시작 runOne)과 중지(cancel)에서 waitAt 을 지움. t_job_runner.js 에 기록, 유지, 지우기 시험 추가",
+  "verify": "node --check tools/VibeManager/job-runner.js · node tools/VibeManager/test/t_job_runner.js tools/VibeManager · node tools/VibeManager/test/t_jobs_prog_scroll.js tools/VibeManager",
+  "rollback": "tools/VibeManager/job-runner.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → VM 전환 연결 묶음으로 보류. 종전 위치 지금 묶음"
+    },
+    {
+      "at": "2026-12-04T13:03:02+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T13:05:02+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 80개 파일 통과, 시험 220/220개 파일 통과(PASS 5154, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 13:02:29), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261204_self1303"
+    },
+    {
+      "at": "2026-12-04T13:05:06+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T13:08:27+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 29개 파일 통과, 시험 26개 통과(38.4초), 문장 규칙 위반 0 · 49.6초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 job-runner.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-04T13:08:27+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(2026-12-04 13:06:08 기록): node --check 통과, t_job_runner ALL PASS(PASS 43), t_jobs_prog_scroll ALL PASS, doc_style 'job-runner.js | 문장 80 | 위반 0 |' → 반영 뒤(2026-12-04 13:07:15 기록): node --check job-runner.js, t_job_runner.js check_ok, t_job_runner ALL PASS(PASS 49, FAIL 0. 'PASS waitAt 기록: wait →  · 변경 8개 파일 · 대상 목록 밖 변경 2개: Doc/_doc_style/jobs.js.style.csv, Doc/_doc_style/t_vq_route.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-04T13-05-07_20261201212257SELF_claude_orch.log",
+      "sec": 145,
+      "costUsd": 1.0490778,
+      "files": [
+        "Doc/_doc_style/jobs.js.style.csv",
+        "tools/Harness/verify/row_run.py",
+        "tools/VibeManager/job-runner.js",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/test/t_job_runner.js",
+        "tools/VibeManager/test/t_vq_route.js",
+        "tools/VibeManager/vq-route.js",
+        "Doc/_doc_style/t_vq_route.js.style.csv"
+      ]
+    },
+    {
+      "at": "2026-12-04T13:13:25+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 80개 파일 통과, 시험 220/220개 파일 통과(PASS 5161, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0, 점검 도중 VM 파일 변경으로 1회 다시 잼"
+    },
+    {
+      "at": "2026-12-04T13:16:04+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-04T13:15:14+09:00"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261130173532_SELF_2",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_dup.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_job_mirror.js",
+    "tools/VibeManager/test/t_job_par.js",
+    "tools/VibeManager/test/t_job_prog.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_tidy.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_jobs_focus.js",
+    "tools/VibeManager/test/t_jobs_prog_scroll.js",
+    "tools/VibeManager/test/t_jobs_recent.js",
+    "tools/VibeManager/test/t_lk_job.js",
+    "tools/VibeManager/test/t_om_job.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_perf_job.js",
+    "tools/VibeManager/test/t_uidesign_job.js",
+    "tools/VibeManager/test/t_um_job.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_vi_job.js",
+    "tools/VibeManager/test/t_wb_jobstop.js"
+  ],
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796356973589,
+  "autoFp": "f8f006b527",
+  "applyStartMs": 1796357106546,
+  "aiEndMs": 1796357252842,
+  "verifyJudge": {
+    "at": "2026-12-04T13:07:37+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 29개 파일 통과, 시험 26개 통과(38.4초), 문장 규칙 위반 0 · 49.6초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261204_self1303",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "job-runner.js"
+  ],
+  "appliedMs": 1796357306977,
+  "synced": [
+    "job-runner.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/job-runner.js → check_ok · node tools/VibeManager/test/t_job_runner.js tools/VibeManager → ALL PASS(PASS 43 → 49, FAIL 0, waitAt 시험 6건 PASS) · node tools/VibeManager/test/t_jobs_prog_scroll.js tools/VibeManager → ALL PASS(FAIL 0)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/job-runner.js",
+      "tools/VibeManager/test/t_job_runner.js"
+    ],
+    "verify_result": "반영 전(2026-12-04 13:06:08 기록): node --check 통과, t_job_runner ALL PASS(PASS 43), t_jobs_prog_scroll ALL PASS, doc_style 'job-runner.js | 문장 80 | 위반 0 |' → 반영 뒤(2026-12-04 13:07:15 기록): node --check job-runner.js, t_job_runner.js check_ok, t_job_runner ALL PASS(PASS 49, FAIL 0. 'PASS waitAt 기록: wait → admit 때 시각을 남김', 'PASS waitAt 유지: 사유만 바뀌면 처음 시각 그대로', 'PASS waitAt 지우는 곳: 실행 시작, 대기 복귀, 다시 불러오기, 중지'), t_jobs_prog_scroll ALL PASS, doc_style 'job-runner.js | 문장 80 | 위반 0 |'(0 → 0). 전체 시험 run_all.js 는 묶음 지시대로 실행하지 않음",
+    "note": "setWait(s, st, why), clearWait(s)를 추가하고 module.exports 에 넣음. setWait 은 상태가 바뀌거나 waitAt 이 없을 때만 nowLocal() 을 기록함(입장 대기 → 다른 곳에서 실행 중 전환은 새 시각). clearWait 위치: runOne 실행 시작, busy 해제(303줄), admit 해제(306줄), 반복 종료 뒤 정리(323줄), adopt 다시 불러오기 174, 176줄(중지 cancel 포함). 개선안 줄 번호 301, 304, 321 은 현재 303, 306, 323 에 해당. stop() 은 반복 종료 뒤 정리와 adopt 가 지우므로 변경 안 함. 동시 반영 안 파일(jobs.js, vq-route.js, row_run.py)은 읽지 않음. 시험 파일 targets 25개 중 t_job_runner.js 만 고침. 나머지는 변경이 필요 없어서 고치지 않음"
+  },
+  "snap": "prop_20261201212257_SELF",
+  "earlyClosed": "2026-12-04T13:08:27+09:00",
+  "effectiveMs": 1796357714643,
+  "effectiveAt": "2026-12-04T13:15:14+09:00"
 }

@@ -1,0 +1,49 @@
+{
+  "id": "20261205202222_INC",
+  "at": "2026-12-05T20:22:22+09:00",
+  "ms": 1796469742832,
+  "source": "incident",
+  "status": "pending",
+  "sig": "batch job 양보와 대기열 기아를 고치는 안을 재취합 보류 focuspark 에서 빼서 batch job 중에도 반영 차례에 세움",
+  "title": "BATCH JOB 양보와 대기열 기아를 고치는 안을 재취합 보류(focusPark)에서 빼서 BATCH JOB 중에도 반영 차례에 세움",
+  "evidence": "orch-batch.js:183 BATCH JOB 장치 파일 = orch-batch.js, orch-improve.js 2개만 / orch-selfcheck.js:1207-1222 batchYield 와 orch-agent.js:630 yieldInc 는 BATCH JOB 이 쓰는 양보 코드인데 분류에서 빠짐 / orch-batch.js:194 보류 시 autoWaitMs = now + 60일 / 사건 20261205_161125_R4_ALL, 161126_R4_ALL, 161246_R12_ALL, 161247_R12_ALL 16:11~20:12 조치 0건 / events.jsonl claude.start 59건이 모두 BATCH JOB",
+  "targets": [
+    "tools/VibeManager/orch-batch.js",
+    "tools/VibeManager/test/t_orch_batch.js"
+  ],
+  "before_after": "전: focusClass 가 대상 파일 orch-batch.js, orch-improve.js 만 BATCH JOB 장치('P')로 봄. batchYield, yieldInc 를 고치는 안은 'R' 로 분류돼 60일 보류됨. 후: 대상에 orch-selfcheck.js 의 batchYield 나 orch-agent.js 의 yieldInc, drain 을 고치는 안, 그리고 근거나 제목에 'BATCH JOB 양보', 'yieldInc', 'batchYield' 가 있는 안은 'P' 로 분류해 보류하지 않음. 이미 보류된 안은 다음 focusPark 호출 때 같은 기준으로 park 를 풀고 autoWaitMs 를 지움(대상 20261204191531_INC, 20261204030244_SELF, 20261204030245_SELF). 다른 보완 안의 보류는 그대로 둠",
+  "verify": "node tools/VibeManager/test/t_orch_batch.js 에 표본 추가: (1) 대기 안 20261204191531_INC JSON 을 넣으면 focusClass = 'P'. (2) 대상 orch-usercheck.js 만 있는 U32 안 20261204085704_INC 는 종전대로 'R'. (3) park 된 3건이 focusPark 1회 뒤 park 없음. 지금 값: 3건 park 있음, autoWaitMs 2027-02-02. 기대값: 3건 park 없음, 반영 차례 진입. 효력 뒤 확인: BATCH JOB run 중 2시간 넘게 사건 조치 0건인 U3 idleInc 재발 없음(events.jsonl incident sig R12|S13|U3|idleInc)",
+  "rollback": "tools/VibeManager/orch-batch.js 를 .bak 으로 되돌리고, 푼 3건에 park {group:'보완', by:'VMO(재취합 규칙)'} 와 autoWaitMs 를 다시 적음",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 서명 R12|S13|U3|idleInc 가 12-05 10:50 resolved 뒤 19:24 에 다시 남(재발 2건). 같은 원인의 대기 안 3건(20261204191531_INC, 20261204030244_SELF, 20261204030245_SELF)이 12-04 03:10, 19:23 부터 보류됨",
+  "incident": "20261205_192457_R12_ALL",
+  "screen": "",
+  "history": [],
+  "recurSig": {
+    "rules": [
+      "R12"
+    ],
+    "funcs": [
+      {
+        "file": "orch-batch.js",
+        "fn": "focusClass"
+      },
+      {
+        "file": "orch-selfcheck.js",
+        "fn": "batchYield"
+      }
+    ],
+    "events": [
+      {
+        "type": "incident",
+        "noRunId": false,
+        "running": false
+      }
+    ]
+  },
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

@@ -35,7 +35,7 @@ function apply(ev, quiet) { // quiet = 시작 때 기록 재생(상태만 넣고
   const t = ev.type;
   if (t === 'proc.start' && !ev.screen) { const s = screenFromCmd(ev.cmd); if (s) ev.screen = s; }
   if (t === 'proc.start' && ev.screen && ev.ms) { const k = `${String(ev.screen).toUpperCase()}|${ev.label || ''}`; if ((lastStart.get(k) || 0) < ev.ms) lastStart.set(k, ev.ms); }
-  if (t === 'proc.start') procs.set(kProc(ev), { label: ev.label, screen: ev.screen || '', wb: ev.wb, win: ev.win || '', stream: ev.stream, pid: ev.childPid, owner: ev.pid, t0: ev.ms, log: ev.log || '', server: !!ev.server });
+  if (t === 'proc.start') procs.set(kProc(ev), { label: ev.label, screen: ev.screen || '', wb: ev.wb, win: ev.win || '', title: ev.title || '', stream: ev.stream, pid: ev.childPid, owner: ev.pid, t0: ev.ms, log: ev.log || '', server: !!ev.server });
   else if (t === 'proc.end') procs.delete(kProc(ev));
   else if (t === 'chain.start') chains.set(ev.runId, { screen: ev.screen, chain: ev.chain, label: ev.chainLabel, wb: ev.wb, job: ev.job || '', owner: ev.pid, t0: ev.ms, shown: ev.shown, total: ev.shown != null ? (Number(ev.shown) || 0) : (ev.steps || 0), plan: Array.isArray(ev.plan) ? ev.plan.map(x => ({ no: x.no, task: x.task, actor: x.actor, cond: !!x.cond })) : [], step: null, done: [] }); // total · plan = 상황판 단계 막대(2026-11-20)
   // 개선안 20261124040951_SELF_3(규칙 R110): 단계 총수 = 실행이 정해진 단계(ev.shown). 조건부 단계(미검증 보완·재수행)는 chain.add 사건이 올 때 1씩(또는 ev.n) 늘린다.
@@ -43,12 +43,13 @@ function apply(ev, quiet) { // quiet = 시작 때 기록 재생(상태만 넣고
   else if (t === 'chain.add') { const c = chains.get(ev.runId); if (c) { c.total = (c.total || 0) + (Number(ev.n) > 0 ? Number(ev.n) : 1); if (ev.no != null && !c.plan.some(x => x.no === ev.no)) c.plan.push({ no: ev.no, task: ev.task || '', actor: ev.actor || '', cond: true }); } }
   else if (t === 'step.start') { const c = chains.get(ev.runId); if (c) c.step = { no: ev.no, name: ev.name, actor: ev.actor, task: ev.task, t0: ev.ms }; }
   else if (t === 'chain.resume') { const c = chains.get(ev.runId); if (c) { if (ev.shown != null) c.total = Number(ev.shown) || c.total; c.resumeFrom = ev.resumeFrom || 0; c.resumedFrom = ev.resumedFrom || ''; c.done = (Array.isArray(ev.carried) ? ev.carried : []).map(x => ({ no: x.no, status: x.status, actor: x.actor, carried: true })).concat(c.done.filter(x => !x.carried)); } } // 2026-11-20 재개: 앞 단계 = 이전 실행 결과
-  else if (t === 'chain.unv') { const c = chains.get(ev.runId); if (c) c.unv = { round: ev.round || 1, go: !!ev.go, total: ev.total || 0, actionable: ev.actionable || 0, human: ev.human || 0, at: ev.at || '' }; } // 2026-11-20 미검증 건수(VMO 카드)
+  else if (t === 'chain.unv') { const c = chains.get(ev.runId); if (c) c.unv = { round: ev.round || 1, go: !!ev.go, total: ev.total || 0, actionable: ev.actionable || 0, human: ev.human || 0, at: ev.unvAt || ev.at || '' }; } // 2026-11-20 미검증 건수(VMO 카드)
   else if (t === 'step.end') { const c = chains.get(ev.runId); if (c) { c.step = null; c.done.push({ no: ev.no, status: ev.status, actor: ev.actor }); } }
   else if (t === 'chain.end') chains.delete(ev.runId);
-  else if (t === 'claude.start') claudes.set(kClaude(ev), { screen: ev.screen || '', wb: ev.wb, win: ev.win || '', label: ev.label || '', source: ev.source || '', pid: ev.childPid, owner: ev.pid, t0: ev.ms });
+  else if (t === 'claude.start') claudes.set(kClaude(ev), { screen: ev.screen || '', wb: ev.wb, win: ev.win || '', title: ev.title || '', label: ev.label || '', source: ev.source || '', pid: ev.childPid, owner: ev.pid, t0: ev.ms });
   else if (t === 'claude.label') { const c = claudes.get(kClaude(ev)); if (c && ev.label) c.label = String(ev.label); } // 2026-12-04 VMA 진행 중 추가 프롬프트 = VMO 카드 요약을 마지막 글로
   else if (t === 'claude.end') claudes.delete(kClaude(ev));
+  else if (t === 'vma.title') { for (const m of [claudes, procs]) for (const v of m.values()) if (v.win === 'vma' && v.wb === ev.wb && v.owner === ev.pid) v.title = ev.title || ''; } // 2026-12-04 사용자 지시 'VMO 실행 중 목록에서 VMA 도 VMO 처럼 상단에 VMA - 제목(예 VMA - 마지막 세션 프롬프트 조회)'
   else if (t === 'wait.start') waits.set(kWait(ev), { kind: ev.kind, screen: ev.screen || '', why: ev.why || '', pid: ev.pid, t0: ev.ms, max_sec: ev.max_sec || null, blocker_pid: ev.blocker_pid || null });
   else if (t === 'wait.end') waits.delete(kWait(ev));
   // 개선안 20261121100244_REVIEW: 기록을 다시 읽을 때 wait.gone(kind, screen, waiter_pid 일치 대기) · proc.gone(screen, start_ms 일치 실행)을 목록에서 지운다.
@@ -207,8 +208,8 @@ function snapshot() {
   return {
     at: now,
     chains: [...chains.entries()].map(([id, c]) => ({ runId: id, screen: c.screen, label: c.label, wb: c.wb, job: c.job, sec: age(c.t0), t0: c.t0 || null, shown: c.shown, doneN: c.done.length, total: c.total || 0, plan: c.plan || [], done: c.done.map(x => ({ no: x.no, status: x.status, carried: !!x.carried })), doneNew: c.done.filter(x => !x.carried).length, resumeFrom: c.resumeFrom || 0, unv: c.unv || null, step: c.step ? { no: c.step.no, name: c.step.name, actor: c.step.actor, sec: age(c.step.t0), t0: c.step.t0 || null } : null })), // t0 = 시작 시각(ms) · 화면이 at - sec 로 계산하면 반올림 0.5초 오차(개선안 20261201195837_SELF)
-    procs: [...procs.values()].filter(v => !v.server).map(v => ({ label: v.label, screen: v.screen, wb: v.wb, win: v.win || '', pid: v.pid, sec: age(v.t0), t0: v.t0 || null, log: v.log })),
-    claudes: [...claudes.values()].map(v => ({ screen: v.screen, wb: v.wb, win: v.win || '', label: v.label, source: v.source, pid: v.pid, sec: age(v.t0), t0: v.t0 || null })),
+    procs: [...procs.values()].filter(v => !v.server).map(v => ({ label: v.label, screen: v.screen, wb: v.wb, win: v.win || '', title: v.title || '', pid: v.pid, sec: age(v.t0), t0: v.t0 || null, log: v.log })),
+    claudes: [...claudes.values()].map(v => ({ screen: v.screen, wb: v.wb, win: v.win || '', title: v.title || '', label: v.label, source: v.source, pid: v.pid, sec: age(v.t0), t0: v.t0 || null })),
     waits: [...waits.values()].filter(v => pidAlive(v.pid)).map(v => ({ kind: v.kind, screen: v.screen, why: v.why, sec: age(v.t0), max_sec: v.max_sec, blocker_pid: v.blocker_pid })),
     jobs: [...jobs.entries()].map(([id, j]) => ({ job: id, label: j.label, total: j.total, done: j.done, running: j.running, sec: age(j.t0), t0: j.t0 || null })),
     locks: root ? locks() : [],

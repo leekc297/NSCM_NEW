@@ -1,0 +1,40 @@
+{
+  "id": "20261205013243_SELF",
+  "at": "2026-12-05T01:32:43+09:00",
+  "ms": 1796401963446,
+  "source": "self",
+  "status": "pending",
+  "sig": "files.csv 확장 열 truncated unresolved 를 factpack_ext.json 에 등록",
+  "title": "files.csv 확장 열 truncated, unresolved 를 factpack_ext.json 에 등록",
+  "evidence": "factpack.js HEADERS files.csv 끝 2열. factpack_ext.json kinds 에 files.csv 정의 없음",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/factpack_ext.json"
+  ],
+  "before_after": "files.csv 확장 정의 없음 → kind files.csv mode extend, add_columns truncated(32,770바이트면 Y), unresolved(잘림, 닫히지 않은 스크립트, 조상 소스 없음)",
+  "verify": "node -e 로 factpack_ext.json kinds 중 files.csv add_columns 이름 확인: 반영 전 없음 → 반영 뒤 truncated, unresolved",
+  "rollback": "factpack_ext.json 해당 kind 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230921_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

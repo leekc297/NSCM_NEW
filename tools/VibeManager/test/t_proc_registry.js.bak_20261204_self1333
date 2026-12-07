@@ -1,0 +1,64 @@
+// proc-registry.js(VM 하위 프로세스 원장, 2026-12-02 메모리 플랜 M2-1, M2-2, M2-4) 와 orch-mem.js(R18 판정, M3) 시험
+//   임시 폴더에만 기록한다. 실제 .vibe 에 쓰지 않음. 띄우는 프로세스 = node 1개짜리 대기 스크립트(시험이 끝나면 모두 끝냄)
+//   사용: node test/t_proc_registry.js <VibeManager 폴더>
+const path = require('path'); const fs = require('fs'); const os = require('os');
+const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
+let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, c ? '' : (typeof x === 'string' ? x : JSON.stringify(x || '')).slice(0, 400)); if (!c) ok = false; };
+const reg = require(path.join(dir, 'proc-registry.js')); const mem = require(path.join(dir, 'orch-mem.js'));
+const vibe = fs.mkdtempSync(path.join(os.tmpdir(), 'procreg-')); reg.init(vibe);
+const ledger = () => fs.readFileSync(reg.ledgerFile(), 'utf8').trim().split('\n').map(l => JSON.parse(l));
+const alive = pid => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } };
+const wait = ms => new Promise(r => setTimeout(r, ms));
+(async () => {
+  // 1) 모든 VM 파일이 child_process 를 원장 경유로 부름(logpipe.js = 확장 밖 별도 프로세스라 제외)
+  const bad = fs.readdirSync(dir).filter(f => /\.js$/.test(f) && !['proc-registry.js', 'logpipe.js'].includes(f)).filter(f => /require\((['"])child_process\1\)/.test(fs.readFileSync(path.join(dir, f), 'utf8')));
+  chk('VM js 에 child_process 직접 require 없음', bad.length === 0, bad);
+  // 2) spawn = 시작 기록, live 에 있음
+  const c = reg.cp('t_reg'); const ch = c.spawn(process.execPath, ['-e', 'setTimeout(()=>{},60000)'], { windowsHide: true, stdio: 'ignore' });
+  await wait(300); chk('spawn 시작 기록', ledger().some(r => r.ev === 'start' && r.pid === ch.pid && r.mod === 't_reg' && r.kind === 'spawn'), ledger());
+  chk('살아 있는 목록', reg.live().some(r => r.pid === ch.pid && !r.keep));
+  // 3) keep(모듈 지정, detached) 은 killAll 에서 빠짐
+  const k1 = reg.cp('t_keep', { keep: true }).spawn(process.execPath, ['-e', 'setTimeout(()=>{},60000)'], { windowsHide: true, stdio: 'ignore' });
+  const k2 = c.spawn(process.execPath, ['-e', 'setTimeout(()=>{},60000)'], { windowsHide: true, stdio: 'ignore', detached: true }); k2.unref();
+  await wait(300);
+  const done = reg.killAll({ sync: true, why: '시험' });
+  chk('killAll = keep 아닌 것만', done.includes(ch.pid) && !done.includes(k1.pid) && !done.includes(k2.pid), done);
+  await wait(500); chk('killAll 뒤 프로세스 끝남', !alive(ch.pid)); chk('keep 프로세스는 살아 있음', alive(k1.pid) && alive(k2.pid));
+  chk('kill, end 기록', ledger().some(r => r.ev === 'kill' && r.pid === ch.pid && r.why === '시험') && ledger().some(r => r.ev === 'end' && r.pid === ch.pid && r.by === '시험'), ledger().slice(-4));
+  reg.killTree(k1.pid, true); reg.killTree(k2.pid, true);
+  // 4) execFile 콜백 동작 그대로 + 끝 기록
+  const so = await new Promise(r => c.execFile(process.execPath, ['-e', 'console.log(42)'], { windowsHide: true }, (e, o) => r(String(o).trim())));
+  chk('execFile 콜백 결과 그대로', so === '42', so); await wait(200);
+  chk('history 에 시작·끝', [...reg.history(0).values()].some(r => r.mod === 't_reg' && r.end > 0));
+  // 5) 동기 함수는 그대로 넘김
+  chk('spawnSync 그대로', c.spawnSync(process.execPath, ['-e', 'process.exit(3)']).status === 3);
+
+  // 6) orch-mem 판정(부수 효과 없음)
+  const now = Date.parse('2026-12-02T15:00:00+09:00'); const t = m => new Date(now - m * 60000).toISOString();
+  const hist = new Map([[100, { start: now - 60 * 60000, end: now - 50 * 60000, mod: 'workbench', keep: false }], [200, { start: now - 60 * 60000, end: 0, mod: 'server-service', keep: true }]]);
+  const P = (pid, ppid, name, start, o) => Object.assign({ pid, ppid, name, start, orphan: true, listen: false, mb: 6, cmd: `${name} x` }, o || {});
+  const m = { totalMB: 32000, freeMB: 9000, commitLimitMB: 54300, commitUsedMB: 45100, top: 'a:1', procs: [
+    P(100, 1, 'python.exe', new Date(now - 60 * 60000).toISOString()),           // 원장 자신 = 종료
+    P(101, 100, 'tail.exe', new Date(now - 55 * 60000).toISOString()),           // 원장 프로세스가 살아 있던 동안 생긴 자식 = 종료
+    P(102, 100, 'tail.exe', new Date(now - 20 * 60000).toISOString()),           // 부모 pid 같지만 부모가 끝난 뒤 생김(pid 재사용) = 알림
+    P(103, 7, 'tail.exe', t(30), { cmd: 'tail -f /dev/null' }),                  // 원장에 없음 = 알림
+    P(104, 7, 'tail.exe', t(3)),                                                 // 10분 안 됨 = 제외
+    P(105, 7, 'python.exe', t(60), { cmd: 'python db_orphan_sessions.py --watch' }), // DB 감시 = 제외
+    P(106, 7, 'cmd.exe', t(60), { cmd: 'cmd /c gradlew bootRun' }),              // 자손이 포트를 들음 = 제외
+    P(200, 1, 'node.exe', t(60)),                                                 // keep 원장 = 제외
+    P(300, 9, 'node.exe', t(90), { orphan: false, cmd: 'node watch.js --x' }), P(301, 9, 'node.exe', t(40), { orphan: false, cmd: 'node watch.js --x' }) // 중복 = 알림
+  ], tree: [[106, 7, 0], [107, 106, 0], [108, 107, 1]] };
+  const j = mem.judge(m, hist, now, {}, 3072);
+  chk('원장 프로세스, 그 자식 = 자동 종료', j.kill.map(p => p.pid).sort().join() === '100,101', j.kill.map(p => p.pid));
+  chk('원장 밖, pid 재사용 = 알림만', j.alert.map(p => p.pid).sort().join() === '102,103', j.alert.map(p => p.pid));
+  chk('중복 = 늦게 뜬 것 알림', j.dupAlert.map(p => p.pid).join() === '301' && j.dupKill.length === 0, j);
+  chk('커밋 83.1% = hold 아님', j.hold === false && j.commitPct === 83.1, j);
+  const j2 = mem.judge(Object.assign({}, m, { commitUsedMB: 47000 }), hist, now, {}, 3072); chk('커밋 86.6% = hold', j2.hold && /커밋 86\.6%/.test(j2.why), j2.why);
+  const j3 = mem.judge(Object.assign({}, m, { freeMB: 2000 }), hist, now, {}, 3072); chk('사용 가능 2000MB < 3072MB = hold', j3.hold && /2000MB/.test(j3.why), j3.why);
+  // 7) hold 가 aiLimit 를 멈춤
+  mem._setHold({ stop: true, why: 'PC 메모리 부족(시험)' });
+  const ag = require(path.join(dir, 'orch-agent.js')); let L = null; try { L = ag.aiLimit(); } catch (e) { L = { err: e.message }; }
+  chk('메모리 hold = aiLimit stop', L && L.stop === true && /PC 메모리 부족/.test(L.why), L); mem._setHold(null);
+  try { fs.rmSync(vibe, { recursive: true, force: true }); } catch { }
+  console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
+})().catch(e => { console.log('FAIL 예외', e && e.stack); process.exit(1); });

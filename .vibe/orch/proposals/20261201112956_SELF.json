@@ -1,86 +1,191 @@
 {
- "id": "20261201112956_SELF",
- "at": "2026-12-01T11:29:56+09:00",
- "ms": 1796092196572,
- "source": "self",
- "status": "pending",
- "sig": "userrule|rn|tools/vibemanager/jobs.js|vmw카드가미검증합계와처리대상만보임담당결정집계행과증가사유없음",
- "title": "사용자 지시 R325 같은 문제: tools/VibeManager/jobs.js:470 VMW 카드가 미검증 합계와 처리 대상만 보임. 담당 결정, 집계 행과 증가 사유 없음",
- "evidence": "규칙 R325 \"미검증 건수를 보이는 곳은 처리 대상, 담당 결정, 집계 행을 나눠 보이고 앞 회차보다 늘면 늘어난 행의 종류와 사유를 함께 적음\" (원래 지시 2026-11-25 19:43 \"제가 의문이 생기는 지점은 방금 미검증 해소를 해서 미검증 41을 처리했는데, 지금 실행한 미검증 해소에 미검증이 103건으로 표기되는 이유가 무었인지 확인해주세요.?\") · tools/VibeManager/jobs.js:470 (KO?'미검증 '+u.total+'건 · 처리 대상 '+u.actionable+'건':'unverified '+u.total+' · actionable '+u.actionable)",
- "targets": [
-  "tools/VibeManager/jobs.js",
-  "tools/VibeManager/test/t_claim_overlap.js",
-  "tools/VibeManager/test/t_job_autodel.js",
-  "tools/VibeManager/test/t_job_dup.js",
-  "tools/VibeManager/test/t_job_list.js",
-  "tools/VibeManager/test/t_job_resume.js",
-  "tools/VibeManager/test/t_job_runner.js",
-  "tools/VibeManager/test/t_job_tidy.js",
-  "tools/VibeManager/test/t_job_unv.js",
-  "tools/VibeManager/test/t_jobs_focus.js",
-  "tools/VibeManager/test/t_jobs_prog_scroll.js",
-  "tools/VibeManager/test/t_jobs_recent.js",
-  "tools/VibeManager/test/t_orch_ccwork.js",
-  "tools/VibeManager/test/t_orch_stopleak.js",
-  "tools/VibeManager/test/t_orch_usercheck.js",
-  "tools/VibeManager/test/t_orch_userrule.js",
-  "tools/VibeManager/test/t_uidesign_job.js",
-  "tools/VibeManager/test/t_usercheck_u17_u28.js",
-  "tools/VibeManager/test/t_webview_kit.js",
-  "tools/VibeManager/test/t_webview_syntax.js"
- ],
- "before_after": "job-runner.js unvOf 가 decide, aggregate, added 를 담게 하고 unvLine 에 '결정 n건, 집계 n건'을 더함. 증가 사유는 title 에 적음. 값이 없는 옛 기록은 종전 표시.",
- "verify": "node --check tools/VibeManager/jobs.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
- "rollback": "tools/VibeManager/jobs.js.bak_<날짜>_self<시각>",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → VM 전환 연결 묶음으로 보류. 종전 위치 지금 묶음"
-  }
- ],
- "plain": {
-  "what": "미검증 건수를 보이는 곳은 처리 대상, 담당 결정, 집계 행을 나눠 보이고 앞 회차보다 늘면 늘어난 행의 종류와 사유를 함께 적음 규칙을 tools/VibeManager/jobs.js 에도 적용",
-  "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
-  "undo": "VMO Fixes 탭 되돌리기"
- },
- "self": true,
- "check": "S13",
- "selfKey": "S13|R325|tools/VibeManager/jobs.js",
- "kind": "fix",
- "testsAdded": [
-  "tools/VibeManager/test/t_claim_overlap.js",
-  "tools/VibeManager/test/t_job_autodel.js",
-  "tools/VibeManager/test/t_job_dup.js",
-  "tools/VibeManager/test/t_job_list.js",
-  "tools/VibeManager/test/t_job_resume.js",
-  "tools/VibeManager/test/t_job_runner.js",
-  "tools/VibeManager/test/t_job_tidy.js",
-  "tools/VibeManager/test/t_job_unv.js",
-  "tools/VibeManager/test/t_jobs_focus.js",
-  "tools/VibeManager/test/t_jobs_prog_scroll.js",
-  "tools/VibeManager/test/t_jobs_recent.js",
-  "tools/VibeManager/test/t_orch_ccwork.js",
-  "tools/VibeManager/test/t_orch_stopleak.js",
-  "tools/VibeManager/test/t_orch_usercheck.js",
-  "tools/VibeManager/test/t_orch_userrule.js",
-  "tools/VibeManager/test/t_uidesign_job.js",
-  "tools/VibeManager/test/t_usercheck_u17_u28.js",
-  "tools/VibeManager/test/t_webview_kit.js",
-  "tools/VibeManager/test/t_webview_syntax.js"
- ],
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "VM 전환 연결",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "지금 묶음"
- },
- "autoWaitMs": 1801473984264,
- "autoTried": false
+  "id": "20261201112956_SELF",
+  "at": "2026-12-01T11:29:56+09:00",
+  "ms": 1796092196572,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/jobs.js|vmw카드가미검증합계와처리대상만보임담당결정집계행과증가사유없음",
+  "title": "사용자 지시 R325 같은 문제: tools/VibeManager/jobs.js:470 VMW 카드가 미검증 합계와 처리 대상만 보임. 담당 결정, 집계 행과 증가 사유 없음",
+  "evidence": "규칙 R325 \"미검증 건수를 보이는 곳은 처리 대상, 담당 결정, 집계 행을 나눠 보이고 앞 회차보다 늘면 늘어난 행의 종류와 사유를 함께 적음\" (원래 지시 2026-11-25 19:43 \"제가 의문이 생기는 지점은 방금 미검증 해소를 해서 미검증 41을 처리했는데, 지금 실행한 미검증 해소에 미검증이 103건으로 표기되는 이유가 무었인지 확인해주세요.?\") · tools/VibeManager/jobs.js:470 (KO?'미검증 '+u.total+'건 · 처리 대상 '+u.actionable+'건':'unverified '+u.total+' · actionable '+u.actionable)",
+  "targets": [
+    "tools/VibeManager/jobs.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_dup.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_tidy.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_jobs_focus.js",
+    "tools/VibeManager/test/t_jobs_prog_scroll.js",
+    "tools/VibeManager/test/t_jobs_recent.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_stopleak.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_uidesign_job.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js"
+  ],
+  "before_after": "job-runner.js unvOf 가 decide, aggregate, added 를 담게 하고 unvLine 에 '결정 n건, 집계 n건'을 더함. 증가 사유는 title 에 적음. 값이 없는 옛 기록은 종전 표시.",
+  "verify": "node --check tools/VibeManager/jobs.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/jobs.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → VM 전환 연결 묶음으로 보류. 종전 위치 지금 묶음"
+    },
+    {
+      "at": "2026-12-04T16:06:09+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T16:06:17+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 82개 파일 통과, 시험 224/224개 파일 통과(PASS 5280, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 16:05:54), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261204_self1606"
+    },
+    {
+      "at": "2026-12-04T16:06:20+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04 16:10:39",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-04T16:12:07+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 82개 파일 통과, 시험 224/224개 파일 통과(PASS 5284, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 jobs.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-04 16:12:09",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261204161208_SELF"
+    },
+    {
+      "at": "2026-12-04T16:12:09+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-04 16:06:32 반영 전: node --check jobs.js 통과, run_all pass 5280 fail 0, doc_style jobs.js 위반 0 → 2026-12-04 16:10:17 반영 뒤: node --check 통과, run_all pass 5284 fail 0, t_webview_syntax 통과, doc_style 'jobs.js | 문장 79 | 위반 0 | | 제외 1 | 표지 2' (위반 0 → 0) · 변경 5개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/jobs.js.style.csv, Doc/verify/_vq/INDEX.csv, Doc/verify/_vq/runs.jsonl",
+      "log": ".vibe\\logs\\2026-12-04T16-06-22_20261201112956SELF_claude_orch.log",
+      "sec": 253,
+      "costUsd": 0.8204604,
+      "files": [
+        "Doc/_doc_style/jobs.js.style.csv",
+        "Doc/verify/_vq/INDEX.csv",
+        "Doc/verify/_vq/runs.jsonl",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/test/t_job_unv.js"
+      ]
+    },
+    {
+      "at": "2026-12-04T18:29:37+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-04T18:28:44+09:00"
+    }
+  ],
+  "plain": {
+    "what": "미검증 건수를 보이는 곳은 처리 대상, 담당 결정, 집계 행을 나눠 보이고 앞 회차보다 늘면 늘어난 행의 종류와 사유를 함께 적음 규칙을 tools/VibeManager/jobs.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R325|tools/VibeManager/jobs.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_dup.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_tidy.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_jobs_focus.js",
+    "tools/VibeManager/test/t_jobs_prog_scroll.js",
+    "tools/VibeManager/test/t_jobs_recent.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_stopleak.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_uidesign_job.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js"
+  ],
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796367966906,
+  "autoFp": "40c0553f5f",
+  "applyStartMs": 1796367980987,
+  "aiEndMs": 1796368235936,
+  "verifyJudge": {
+    "at": "2026-12-04T16:10:39+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 82개 파일 통과, 시험 224/224개 파일 통과(PASS 5284, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261204_self1606",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "jobs.js"
+  ],
+  "appliedMs": 1796368327857,
+  "synced": [
+    "jobs.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/jobs.js = 통과(반영 전 통과 → 반영 뒤 통과) · node tools/VibeManager/test/run_all.js tools/VibeManager = \"pass\":5280,\"fail\":0 → \"pass\":5284,\"fail\":0 · node tools/VibeManager/test/t_webview_syntax.js = 통과(반영 전 run_all 안 119 PASS → 반영 뒤 통과) · t_job_unv.js ALL PASS(새 R325 시험 4개 포함)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/jobs.js",
+      "tools/VibeManager/test/t_job_unv.js"
+    ],
+    "verify_result": "2026-12-04 16:06:32 반영 전: node --check jobs.js 통과, run_all pass 5280 fail 0, doc_style jobs.js 위반 0 → 2026-12-04 16:10:17 반영 뒤: node --check 통과, run_all pass 5284 fail 0, t_webview_syntax 통과, doc_style 'jobs.js | 문장 79 | 위반 0 | | 제외 1 | 표지 2' (위반 0 → 0)",
+    "note": "jobs.js unvLine 이 u.decide, u.aggregate 가 있을 때 '· 결정 n건 · 집계 n건'을 덧붙임. unvAdded 가 u.added(객체 {prev|prev_total, delta, rows, byReason|by_reason} 또는 문자열)를 title 끝에 '앞 회차 n건보다 n건 늘어남, 새 행 n건, 사유 …'로 적음. 값 없는 옛 기록은 종전 표시. before_after 의 job-runner.js unvOf 의 added 파싱은 targets 밖이라 고치지 않고 followups 에 적음. 현재 unvOf 는 decide, aggregate 만 담음(job-runner.js:548).",
+    "followups": [
+      {
+        "title": "job-runner.js unvOf 가 회차 줄의 증가 사유(앞 회차 n건보다 n건 늘어남, 새 행, 사유)를 u.added 로 담지 않음",
+        "evidence": "tools/VibeManager/job-runner.js:548 정규식이 '· 결정 (\\d+)건 · 집계 (\\d+)건' 까지만 읽음. t_job_unv.js:12 시험 줄의 '앞 회차 41건보다 62건 늘어남(새 행 64건, 사유 새 규칙 50)' 은 버려짐",
+        "targets": [
+          "tools/VibeManager/job-runner.js",
+          "tools/VibeManager/test/t_job_unv.js"
+        ],
+        "before_after": "unvOf 결과에 added 없음 → '앞 회차 (\\d+)건보다 (\\d+)건 늘어남\\(새 행 (\\d+)건, 사유 ([^)]*)\\)' 를 읽어 u.added = {prev, delta, rows, byReason} 로 담음. jobs.js unvAdded 가 title 에 표시",
+        "verify": "node tools/VibeManager/test/t_job_unv.js tools/VibeManager · 지금 값: unvOf 결과에 added 없음 · 기대: u.added.prev 41, delta 62, rows 64, byReason['새 규칙'] 50",
+        "rollback": "job-runner.js .bak 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261201112956_SELF",
+  "effectiveMs": 1796376524728,
+  "effectiveAt": "2026-12-04T18:28:44+09:00"
 }

@@ -1,0 +1,180 @@
+{
+  "id": "20261205162011_SELF",
+  "at": "2026-12-05T16:20:11+09:00",
+  "ms": 1796455211811,
+  "source": "self",
+  "status": "applied",
+  "sig": "시험 흐름 전체 원천 문서 요구 원장 개발 원장 판정 checklist 문서 대상 아님 행 미검증 제외 시험",
+  "title": "시험 흐름 전체: 원천 문서 → 요구 원장 → 개발 → 원장 → 판정 → CheckList 문서, 대상 아님 행 미검증 제외 시험",
+  "evidence": "플랜 6절 505줄 완료 조건. 요청 '대상 아님 행이 미검증으로 세지지 않는지 시험'",
+  "targets": [
+    "Doc/vm_multi_project/p11/flow_test.py (신규)",
+    "Doc/vm_multi_project/p11/flow_test.json (신규)"
+  ],
+  "before_after": "없음 → 3화면 단계별 산출 파일, 행 수, 판정 분포(PASS, FAIL, 대상 아님, 미검증), 대상 아님 행 중 미검증 집계 행 수. 앱 미기동 E2E 행은 미검증(결정 K2)",
+  "verify": "flow_test.json naCountedAsUnverified: 반영 전 파일 없음 → 반영 뒤 기대 0, 단계 6개 3화면 산출 있음",
+  "rollback": "신규 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T19:37:03+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T19:37:11+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5985, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:35:39), 정의 정합 통과 · 백업 태그 20261205_self1937"
+    },
+    {
+      "at": "2026-12-05T19:37:14+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 19:43:56",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 5건 보관(지금 5건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T19:45:26+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5985, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 19:45:33",
+      "by": "VMO",
+      "what": "기존 안에 더한 추가 항목 2건: 20261205181803_SELF, 20261205180027_SELF"
+    },
+    {
+      "at": "2026-12-05 19:45:33",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 3건 등록(BATCH JOB 마무리 뒤 일괄): 20261205194526_SELF, 20261205194528_SELF, 20261205194530_SELF"
+    },
+    {
+      "at": "2026-12-05T19:45:33+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 flow_test.json 없음(19:37 Glob) → 반영 뒤 19:43:08 확인: naCountedAsUnverified 0, 6단계 3화면 산출 있음, 판정 분포 합 PASS 3, FAIL 0, 대상 아님 3, 미검증 343, E2E 286행 미검증(미검증 시트 286), 미검증 시트 112/116/115행 = checklist_counts 측정못함 112/116/115. --selftest 14/14 통과 · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-05T19-37-16_20261205162011SELF_claude_orch.log",
+      "sec": 396,
+      "costUsd": 2.9591801999999996,
+      "files": [
+        "Doc/vm_multi_project/p11/flow_test.json",
+        "Doc/vm_multi_project/p11/flow_test.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796467021081,
+  "autoFp": "755c970c01",
+  "applyStartMs": 1796467034772,
+  "aiEndMs": 1796467432362,
+  "verifyJudge": {
+    "at": "2026-12-05T19:43:56+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5985, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261205_self1937",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796467526689,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p11/flow_test.py (19:42:55 끝, 7.2초) 후 flow_test.json summary 읽기: naCountedAsUnverified 0, steps 6, screens 3, step_files TST0001~3 각 {원천 문서 1, 요구 원장 16, 개발 13, 원장 9, 판정 1, CheckList 문서 2}, missing_outputs [], failed_steps [], nscm_writes []"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p11/flow_test.py",
+      "Doc/vm_multi_project/p11/flow_test.json"
+    ],
+    "verify_result": "반영 전 flow_test.json 없음(19:37 Glob) → 반영 뒤 19:43:08 확인: naCountedAsUnverified 0, 6단계 3화면 산출 있음, 판정 분포 합 PASS 3, FAIL 0, 대상 아님 3, 미검증 343, E2E 286행 미검증(미검증 시트 286), 미검증 시트 112/116/115행 = checklist_counts 측정못함 112/116/115. --selftest 14/14 통과",
+    "note": "대상 아님 3행 = 'STATIC search_cond.csv 행 0' 각 1행. 신규 프로젝트 대상 아님 태그 행(AS-IS 실측, 차등 검증)은 원장 0건이라 이번 시험으로 그 경로는 확인하지 못함. 개발 단계, CheckList 문서 단계는 보강 실행(gaps 12건). 요구 원장 출력은 --out 으로 project.json paths.spec(Doc/spec_src)에 맞춤. criteria_build(AI), E2E, coverage, DB 대조 단계는 뺌(flow_test.json excluded). 결정 목록 파일은 승인 범위 밖이라 flow_test.json decision, excluded, gaps 에만 적음. 시험 사본 %TEMP%\\vmo_flow_run 과 작성 전 임시 시험 파일은 지움",
+    "followups": [
+      {
+        "title": "gen.js 생성 팩 그리드 ag-grid-enterprise 틀 없음, 신규 프로젝트 확정 조합으로 개발 단계 생성 불가",
+        "evidence": "flow_test.json gaps 개발 TST0001~3 첫 실행 rc 2 '생성 팩 그리드 ag-grid-enterprise(tobe_stack.json) 틀 없음 — templates.js 는 wijmo-flexgrid 만 만듦'(tools/Harness/gen.js:29). 시험 프로젝트 tobe_stack.json grid = ag-grid-enterprise(VMO 권장안 자동 확정 17:34:29)",
+        "targets": [
+          "tools/Harness/templates.js",
+          "tools/Harness/gen.js"
+        ],
+        "before_after": "ag-grid-enterprise 확정 프로젝트에서 gen.js rc 2, 산출 0 → ag-grid 틀로 Doc/gen/<ID> 생성",
+        "verify": "python -u Doc/vm_multi_project/p11/flow_test.py 후 gaps 중 tool 'tools/Harness/gen.js:29' 행 수: 지금 3 → 기대 0",
+        "rollback": "templates.js, gen.js 변경 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "gen.js 가 프로젝트 harness.json 경로 키(genOutDir, feRoot, tobeOutDir, analysisRoot)가 없으면 path.join(undefined) 로 죽음",
+        "evidence": "그리드를 바꾼 뒤 재실행 rc 1 TypeError ERR_INVALID_ARG_TYPE at tools/Harness/gen.js:234(genOutDir), 239(feRoot). 시험 프로젝트 vibe/harness.json = {}",
+        "targets": [
+          "tools/Harness/gen.js"
+        ],
+        "before_after": "키 없음 → TypeError → 맥락 해석기 프로젝트 경로(Doc/gen, paths.fe, Doc/tobefacts, Doc) 기본값",
+        "verify": "python -u Doc/vm_multi_project/p11/flow_test.py 후 gaps 중 tool 'tools/Harness/gen.js:234' 행 수: 지금 3 → 기대 0",
+        "rollback": "gen.js 변경 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "make_verify_docs.py 가 doc_archive 를 프로젝트 루트 tools/Docs 에서 찾아 신규 프로젝트에서 실행 못 함",
+        "evidence": "flow_test.json gaps CheckList 문서 TST0001~3 첫 실행 ModuleNotFoundError(make_verify_docs.py:61-62, P = 프로젝트 루트)",
+        "targets": [
+          "tools/Harness/verify/make_verify_docs.py"
+        ],
+        "dupOf": "20261205181803_SELF",
+        "before_after": "PYTHONPATH 없이 rc 1 → rc 0",
+        "verify": "flow_test.py 후 gaps 중 make_verify_docs.py 행: 지금 3 → 기대 0",
+        "rollback": "변경 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "judge.py 사용자판정 반입이 doc_archive 를 프로젝트 루트 tools/Docs 에서 찾아 신규 프로젝트에서 반입 건너뜀",
+        "evidence": "judge.py TST0001~3 출력 '[WARN] 사용자판정 반입 실패: No module named 'doc_archive''(judge.py:2416 sys.path.insert(0, P('tools','Docs')), P = 프로젝트 루트). 종료 코드 0",
+        "targets": [
+          "tools/Harness/verify/judge.py"
+        ],
+        "before_after": "신규 프로젝트 사용자판정 반입 건너뜀(경고) → 저장소 tools/Docs 에서 불러와 반입",
+        "verify": "flow_test.py 후 gaps 중 tool 'tools/Harness/verify/judge.py' 행: 지금 3 → 기대 0",
+        "rollback": "judge.py 변경 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "spec_build.py, spec_project.py 기본 출력(Doc/spec, Doc/spec/screens)과 원장이 읽는 expectDir(paths.spec = Doc/spec_src) 불일치",
+        "evidence": "na_tools.json I15 '[WARN] 요구 원장 투영 없음: …\\Doc\\spec_src\\screens\\TST0001\\actions.csv — ASIS 행 0'. flow_test.py 는 --out 으로 맞춰 실행",
+        "targets": [
+          "tools/Harness/vibe_ctx.py",
+          "tools/VibeManager/vibe-ctx.js"
+        ],
+        "dupOf": "20261205180027_SELF",
+        "before_after": "기본 인자 실행 시 원장 요구 원장 행 0 → 투영 행 반영",
+        "verify": "na_tools.py --only I14,I15 출력 '요구 원장 투영 없음' 줄: 지금 1 → 기대 0",
+        "rollback": "변경 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205162011_SELF"
+}

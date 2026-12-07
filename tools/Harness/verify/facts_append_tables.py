@@ -23,6 +23,13 @@ try:
 except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 DOC = os.path.join(ROOT, 'Doc')
 sys.path.insert(0, HERE)
+# 기대값 원천(개선안 20261205161955_SELF): 화면 사실 폴더 = ctx expectDir(전환 = Doc/asisfacts, 종전 값).
+#   AS-IS 단계(2) 대상 아님(신규 프로젝트)이면 AS-IS 저장 SP 원문이 없으므로 '대상 아님' 1줄, 종료 코드 0
+try:
+    from vibe_ctx import resolve as _vc_resolve, stage_applies as _vc_stage
+    _VC = _vc_resolve(); EXPECT_DIR = _VC['project']['expectDir']; _ST2 = _vc_stage(_VC, 2)
+    ASIS_NA = '' if _ST2.get('applies', True) else '대상 아님(%s)' % (_ST2.get('reason') or '신규 프로젝트, 플랜 3.8.2')
+except Exception: EXPECT_DIR, ASIS_NA = os.path.join(ROOT, 'Doc', 'asisfacts'), ''
 from sp_branch_check import asis_src, rd, RX_EXEC  # noqa: E402
 from facts_sortrules import strip_comments  # noqa: E402
 
@@ -70,8 +77,10 @@ def append_tables(src):
 
 def main():
     sid = (sys.argv[1] if len(sys.argv) > 1 else '').upper()
+    if ASIS_NA:
+        print(f"{sid or '-'}: 저장 SP 새 키 표 {ASIS_NA}"); return 0
     if not sid: print(__doc__); return 2
-    acts = rd(os.path.join(DOC, 'asisfacts', 'screens', sid, 'actions.csv'))
+    acts = rd(os.path.join(EXPECT_DIR, 'screens', sid, 'actions.csv'))
     sps = {re.split(r'[.]', r.get('endpoint') or '')[-1].upper() for r in acts if r.get('kind') == 'ENDPOINT' and re.search(r'SAVE|_INS|_UPD|_DEL', r.get('endpoint') or '', re.I)}
     sps.discard('')
     rows, seen = [], set()
@@ -85,7 +94,7 @@ def main():
                 if (t, cur, sp) in seen: continue
                 seen.add((t, cur, sp)); rows.append({'root': sp, 'table': t, 'sp': cur, 'line': ln, 'key_var': kv, 'key_src': ks})
             todo += [m.group(1).upper() for m in RX_EXEC.finditer(src or '')]
-    p = os.path.join(DOC, 'asisfacts', 'screens', sid, 'append_tables.csv')
+    p = os.path.join(EXPECT_DIR, 'screens', sid, 'append_tables.csv')
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, 'w', encoding='utf-8-sig', newline='') as f:
         w = csv.DictWriter(f, fieldnames=['root', 'table', 'sp', 'line', 'key_var', 'key_src']); w.writeheader(); w.writerows(rows)

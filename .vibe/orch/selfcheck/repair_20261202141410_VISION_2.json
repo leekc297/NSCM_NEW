@@ -1,0 +1,50 @@
+{
+ "proposal": {
+  "id": "20261202141410_VISION_2",
+  "title": "컨설팅: run_verify 시작 구간 순서를 진입 확인 → 엔진 점검으로 바꿈(진입 실패면 엔진 점검 생략)",
+  "evidence": "_timing.csv: engine_selfcheck.py 13:58:56 76.1초 → screen_sync.py 4.0초 → 진입 확인 131.2초 rc 7. 측정을 시작하지 않았으므로 76.1초 엔진 점검 결과는 쓰이지 않음. run_verify.py:1435~1442 진입 확인 호출, 엔진 점검은 그 앞 timing_call('engine_selfcheck.py'). 엔진 점검은 검사기 파일만 보고(engine_selfcheck.py:248 fingerprint) 진입 확인은 화면과 서버만 봄. 둘은 서로 결과를 쓰지 않음",
+  "targets": [
+   "tools/Harness/verify/run_verify.py"
+  ],
+  "before_after": "전: 엔진 점검 → 소스 받기 → 진입 확인. 진입 실패여도 엔진 점검 76.1초를 먼저 씀 → 후: 소스 받기 → 진입 확인 → 엔진 점검. 진입 실패면 엔진 점검을 돌리지 않고 _timing.csv 에 '엔진 점검 생략(진입 실패)' 행을 남김. 진입 성공 실행의 총 소요와 판정은 그대로",
+  "verify": "반영 때: python tools/Harness/verify/run_verify.py --selftest(517, 529줄 시작 구간 순서 시험을 새 순서로 고치고 진입 실패 때 엔진 점검 미호출 시험 추가), python tools/Harness/verify/engine_selfcheck.py. 반영 뒤: 다음 CheckList 실행 _timing.csv pre 행 순서와 진입 실패 실행의 시작 구간 합계 확인",
+  "sig": "컨설팅 run_verify 시작 구간 순서를 진입 확인 엔진 점검으로 바꿈 진입 실패면 엔진 점검 생략"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": true,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "pass",
+    "note": "python tools/Harness/verify/run_verify.py --selftest: 반영 전 'selftest OK' → 반영 뒤 'selftest OK'. 새 시험 PASS: '시작 구간 3행 pre 단계(화면 소스 받기, 진입 확인, 엔진 점검 · rc 0)', '시작 구간 순서: 소스 받기 → 진입 확인 → 엔진 점검(진입 실패면 return 7 전에 생략 행)', '진입 실패 = 엔진 점검 미호출, 생략 행 1건(rc 0), 차단 아님', '엔진 점검 차단 = run_mode.json 기록 전 내용으로 되돌림, 없던 파일은 지움'. 중간 1회 FAIL('시작 구간 3곳이 timing_call 로 기록') = 시험 문자열이 줄 끝 주석을 고려하지 않음 → 시험 고친 뒤 PASS. python tools/Harness/verify/engine_selfcheck.py: 반영 전 '[selfcheck] full · 49.9초 · ... 전부 0(신규 0) · selftest JS 49개·PY 100개 실행' PASS → 반영 뒤 '[selfcheck] full · 46.3초 · ... 전부 0(신규 0)' PASS"
+   }
+  ],
+  "changed_files": [
+   "tools/Harness/verify/run_verify.py"
+  ],
+  "verify_result": "2026-12-04 16:40 기준. run_verify.py --selftest: 반영 전 selftest OK → 반영 뒤 selftest OK(새 시험 4건 PASS). engine_selfcheck.py: 반영 전 PASS(신규 실패 0, 49.9초) → 반영 뒤 PASS(신규 실패 0, 46.3초). 반영 뒤 확인(다음 CheckList 실행 _timing.csv pre 행 순서, 진입 실패 실행 시작 구간 합계)은 다음 실행 필요로 미실행",
+  "note": "엔진 점검을 engine_gate(skip) 함수로 분리함. 일반 실행 = 화면 소스 받기 → 진입 확인 → engine_gate(), 진입 실패 = engine_gate('진입 실패') 가 '엔진 점검 생략(진입 실패)' 행(rc 0)만 남기고 return 7. --resume-docs 는 진입 확인이 없어 종전 자리에서 점검함. 차단(13)이 run_mode.json 기록 뒤로 옮겨져 run_mode_keep/run_mode_restore 로 기록 전 내용을 되돌림(결과 봉투는 GATE_BLOCKED 로 종전대로 안 씀). 차단 때 재개 기록(_resume) 새로 만들기, 부하 기록 시작, 시험 데이터 잠금(atexit 해제)은 지금의 진입 실패(rc 7)와 같은 범위로 남음. 요청의 517, 529줄 = 지금 파일 633, 642줄. 차단 시험이 main() 대신 engine_gate() 를 부르도록 바꿈(main() 은 이제 소스 받기와 진입 확인을 실제로 실행함). 범위 밖: 공용 파일 없음(종료 코드 6) 실행은 진입 확인 전에 끝나 엔진 점검을 돌리지 않으며 생략 행은 남기지 않음(고치지 않음)."
+ },
+ "gate": {
+  "ok": false,
+  "text": "구문 검사 82개 파일 통과, 시험 225/226개 파일 통과(PASS 5288, FAIL 7), 정의 정합 통과, 엔진 자기점검 신규 실패 0, 시험 다시 실행 1개 파일 1.8초(다시 실패 1)",
+  "newBad": [
+   "S2 t_gate_why.js 실패: exit 1 · PASS 3 · FAIL 7 · FAIL 차단 문구 1줄에 GEN_SMOKE 와 첫 신규 실패, 건수, 종료 코드 13 [1,[],\"py\\\", line 1056, in dbwin_acquire\\r\\n    fd = os.open(fp, os.O_CREAT | os.O_EXCL | os.O_WRONLY)\\r\\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ / FAIL 원인이 다르면 사건 서명이 다름 [[],[]] / FAIL FULLRUN 원인 "
+  ]
+ },
+ "history": [
+  "18:26:24 사용자: BATCH JOB 재취합: 기능 추가 → VM 전환 연결 묶음으로 보류. 종전 위치 지금 묶음",
+  "16:34:23 VMO 자동(게이트 통과 조건): 승인",
+  "16:35:25 VMO: 반영 전 게이트: 구문 검사 82개 파일 통과, 시험 226/226개 파일 통과(PASS 5295, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 16:32:24), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261204_self1634",
+  "16:35:28 VMO: 반영 시작",
+  "16:43:47 VMO: 게이트 시험 다시 실행(실패한 시험 파일만): t_gate_why.js 1.8초 · 다시 실패 1건",
+  "16:43:49 VMO: 반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_gate_why.js 실패: exit 1 · PASS 3 · FAIL 7 · FAIL 차단 문구 1줄에 GEN_SMOKE 와 첫 신규 실패, 건수, 종료 코드 13 [1,[],\"py\\\", line 1056, in dbwin_acquire\\r\\n    fd = os.open(fp, os.O_CREAT | os.O_EXCL | os.O_WRONLY)\\r\\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ / FAIL 원인이 다르면 사건 서명이 다름 [[],[]] / FAIL FULLRUN 원인  · 구문 검사 82개 파일 통과, 시험 225/226개 파일 통과(PASS 5288, FAIL 7), 정의 정합 통과, 엔진 자기점검 신규 실패 0, 시험 다시 실행 1개 파일 1.8초(다시 실패 1) · 대상 파일 1개 복원(run_verify.py 사본으로 복원(새 문자열이 10곳에 있어 위치를 정할 수 없음). 덮기 전 파일 tools/Harness/verify/run_verify.py.bak_prerestore_20261204_164349) · 대상 밖 변경 Doc/gen/SSP0046/FULLRUN.md, Doc/verify/SSP0046/_cl_resume.json, Doc/verify/SSP0046/_resume/diff/_manifest.json, Doc/verify/SSP0046/_resume/diff/f/CLOUD_FIX_GRANT_PKG_SSP0046_20261130.sql, Doc/verify/SSP0046/_resume/diff/f/CLOUD_SEARCH_ERROR_CHECK_20261130.sql, Doc/verify/SSP0046/_resume/diff/f/CLOUD_SEARCH_E"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261202141410_VISION_2",
+ "heldFollowups": [],
+ "followups": []
+}

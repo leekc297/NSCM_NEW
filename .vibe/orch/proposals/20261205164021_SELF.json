@@ -1,0 +1,29 @@
+{
+  "id": "20261205164021_SELF",
+  "at": "2026-12-05T16:40:21+09:00",
+  "ms": 1796456421668,
+  "source": "self",
+  "status": "pending",
+  "sig": "contract_vn.json excluded specledger 를 계약 vn 로 옮김",
+  "title": "contract_v1.json excluded specLedger 를 계약 v2 로 옮김",
+  "evidence": "tools/packs/contract_v1.json 15~17줄 excluded specLedger '신규 프로젝트 팩을 만들 때 v2 에 추가함'. 이번에 specpack_v1.json 이 생김",
+  "targets": [
+    "tools/packs/contract_v1.json"
+  ],
+  "before_after": "specLedger excluded → contracts 에 specLedger(spec 파일 = tools/packs/specpack_v1.json) 추가",
+  "verify": "node -e 로 contract contracts 에 specLedger 있는지 확인: 지금 없음(excluded 에 있음, 16:38 Read) → 기대 있음",
+  "rollback": "contract_v1.json 이전 판으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205161938_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

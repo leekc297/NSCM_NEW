@@ -1,0 +1,33 @@
+{
+  "id": "20261204214444_SELF",
+  "at": "2026-12-04T21:44:44+09:00",
+  "ms": 1796388284564,
+  "source": "self",
+  "status": "pending",
+  "sig": "vm wizard panel.js 머리 주석의 확장 명령 연결은 범위 밖 문구를 지금 연결 상태로 고침",
+  "title": "vm-wizard-panel.js 머리 주석의 '확장 명령 연결은 범위 밖' 문구를 지금 연결 상태로 고침",
+  "evidence": "vm-wizard-panel.js:10 'open(context, opts) = 웹뷰 패널. 확장 명령 연결은 이 개선안 범위 밖(extension.js 689줄 'P6 에서 지원' 안내 그대로)'. 이번 반영으로 extension.js newProject 가 연결함",
+  "targets": [
+    "tools/VibeManager/vm-wizard-panel.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "before_after": "10줄 주석 '확장 명령 연결은 범위 밖' → '확장 명령 vibeManager.newProject(extension.js newProject)가 열고, 생성 뒤 목록 추가와 전환은 afterProjectCreate'",
+  "verify": "grep -c 'P6 에서 지원' tools/VibeManager/vm-wizard-panel.js: 지금 1(21:41 기준 소스 확인) → 기대 0",
+  "rollback": ".bak 사본",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204194552_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

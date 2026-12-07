@@ -1,0 +1,21 @@
+속도 점검 쿼리 로컬 검증 2026-12-04 16:13:16
+방식 : 파일의 쿼리를 사내 ZIOUI1 에서 차례로 실행(조회. 재실행 블록 뒤 ROLLBACK). 5초 넘는 블록 = [SLOW] + 실행계획
+ZIOUI1 ('2026-12-04 16:13:08', 'SCM_MGR')
+[L0] ALTER SESSION SET CURRENT_SCHEMA = SCM_MGR
+[L0-1] 1.2초 · 1행 · 첫 행 ('PR_SCP_XLS_PSI_GLOBAL', 'PROCEDURE', 'VALID', '2026-11-26 18:59:26', 5340, 5340, 'Y')
+[L1] 0.1초 · 18행 · 첫 행 (datetime.datetime(2026, 11, 27, 7, 43, 14), 'PR_SCP_XLS_PSI_GLOBAL', 'END', 0, '########## END of procedure ##########', '[81::WEEKLY][1470::FN::3][01:22]', None, None, 'SCP')
+[L2] 0.1초 · 6행 · 첫 행 ('PR_SCP_XLS_PSI_GLOBAL', datetime.datetime(2026, 11, 27, 7, 41, 51), datetime.datetime(2026, 11, 27, 7, 41, 51), 'END', 0, '07:41')
+[L2-0] 0.0초 · 1행 · 첫 행 (1, 'PR_SCP_XLS_PSI_GLOBAL', 'LOG', 6, 4, 0, 0, 0, 0, 0, datetime.datetime(2026, 11, 27, 7, 41, 51))
+[L3] 0.0초 · 0행
+[L3-1] 0.0초 · 0행
+[L4] 0.1초 · 0행
+[L5] 0.5초 · 0행
+[L6] 0.0초 · 0행
+[L7] 0.0초 · 1행 · 첫 행 (1, 'ZIO', 'localhost.localdomain')
+[L8] 0.1초 · 0행
+[D1] 0.3초 · 2행 · 첫 행 (1, 502, 53393, datetime.datetime(2026, 11, 27, 7, 38, 50), datetime.datetime(2026, 11, 27, 7, 43, 10), 4.3, 16, 160)
+[D2] 1.0초 · 19행 · 첫 행 (datetime.datetime(2026, 11, 27, 7, 38, 50), 16, '6pf9k6gtu6j5c', 2064003023, 16, 160, 100, 'ON CPU', None, 'UPDATE SCP_XLS_PSI_GLOBAL X SET ITEM_ID = (SELECT MIN(Y.CHILD_ITEM_ID) FROM SCM_MST_MODEL_F
+[D3] 0.4초 · 6행 · 첫 행 ('6agdrg9v5rk59', 3984891781, datetime.datetime(2026, 11, 27, 7, 0, 21, 329000), datetime.datetime(2026, 11, 27, 8, 0, 27, 452000), 1, 6, 108.4, 39.4, 70, 5587326, 168791, 1728, 476133)
+[D4] 3.6초 · 11행 · 첫 행 ('6agdrg9v5rk59', 3984891781, 16, '               TABLE ACCESS FULL', 'SCM_MST_MODEL_BOM', 1065382, 74865, 7, 'db file sequential read', None, '("DIVISION_ID"=:B1 AND "ALT_PRIORITY"=\'Y\')')
+[D5] 0.1초 · 40행 · 첫 행 ('TABLE', 'SCP_ANL_SHIPMENT_PLAN_FG', 'SCM_MGR', 'SCP_ANL_SHIPMENT_PLAN_FG', 208549270, 4237816, datetime.datetime(2026, 12, 4, 15, 3, 20), 'N', 'YES', 2)
+결과 : PASS · 실패 0건 · 느린 블록(5초 초과) 0건

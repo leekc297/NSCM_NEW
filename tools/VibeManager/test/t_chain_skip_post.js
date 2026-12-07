@@ -67,5 +67,23 @@ const sleep = t => new Promise(r => setTimeout(r, t));
   chk('Workbench 카드: 건너뜀과 이유', nodes['.slast'].textContent === 'S 건너뜀 · 열린 행 0' && nodes['.slast'].title === '열린 행 0', JSON.stringify(nodes['.slast']));
   run(FLOW, st, { id: 1, no: 4, status: 'OK', sec: 1 });
   chk('Workbench 카드: 완료로 바뀌면 이유 없음', nodes['.slast'].textContent === 'O 완료' && nodes['.slast'].title === '', JSON.stringify(nodes['.slast']));
+  // 개선안 20261205162000_SELF: AS-IS 없는 프로젝트 = 창 체인(workbench runChain)도 requiresAsis 단계를 뺌, 메뉴 실행은 해당없음
+  {
+    const cr = require(path.join(dir, 'chain-runner')); const pjf = W('vibe/project.json', JSON.stringify({ id: 'NEW', asis: false }));
+    const logs = []; const r = new ChainRunner(api, { id: 'SK0003', onLog: t => logs.push(t) }); const wbr = r.wb;
+    await wbr.runChain(p, { label: '섞인 창 체인', kind: 'chain', chainId: 'twmix', steps: [{ task: 'T.ok', title: 'AS-IS 대조', requiresAsis: true }, { task: 'T.ok', title: 'TO-BE 문서' }] }, 'SK0003', undefined);
+    const lr = wbr.lastRun || {};
+    chk('창 체인 AS-IS 없음: requiresAsis 단계만 빼고 실행', (lr.steps || []).length === 1 && logs.some(t => t.includes(cr.ASIS_NA) && t.includes('AS-IS 대조')), JSON.stringify({ n: (lr.steps || []).length, logs: logs.filter(t => t.includes('AS-IS')) }));
+    wbr.lastRun = null; wbr.lastBlock = '';
+    await wbr.runChain(p, { label: '전부 AS-IS 창 체인', kind: 'chain', chainId: 'twall', steps: [{ task: 'T.ok', title: 'AS-IS 파싱', requiresAsis: true }] }, 'SK0004', undefined);
+    chk('창 체인 AS-IS 없음: 단계가 전부 AS-IS = 해당없음, 실행 안 함', !wbr.lastRun && wbr.lastBlock === cr.ASIS_NA, JSON.stringify({ lr: !!wbr.lastRun, b: wbr.lastBlock }));
+    fs.writeFileSync(pjf, JSON.stringify({ id: 'C', asis: true })); wbr.lastRun = null;
+    await wbr.runChain(p, { label: '섞인 창 체인', kind: 'chain', chainId: 'twmix2', steps: [{ task: 'T.ok', title: 'AS-IS 대조', requiresAsis: true }, { task: 'T.ok', title: 'TO-BE 문서' }] }, 'SK0005', undefined);
+    chk('창 체인 AS-IS 있음: requiresAsis 단계도 실행', ((wbr.lastRun || {}).steps || []).length === 2, JSON.stringify(((wbr.lastRun || {}).steps || []).length));
+    r.dispose(); try { fs.rmSync(pjf); } catch { }
+    const ex = fs.readFileSync(path.join(dir, 'extension.js'), 'utf8'); const wsrc = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8');
+    chk('메뉴: AS-IS 없는 프로젝트 requiresAsis 메뉴 숨김(menuSections, 단계 체인)', /function menuSections\(\)[\s\S]{0,600}projectHasAsis\(p\.root\)[\s\S]{0,200}needsAsis\(it\)/.test(ex) && /function stepChainItem[\s\S]{0,700}needsAsis\(q\) && !cr\.projectHasAsis/.test(ex));
+    chk('메뉴 실행: AS-IS 없는 프로젝트 AS-IS 메뉴 = 해당없음', /case 'quick': \{\s*const item = m\.item;[\s\S]{0,400}cr\.needsAsis\(item\) && !cr\.projectHasAsis\(p\.root\)/.test(wsrc));
+  }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.log('FAIL 예외', e.stack); process.exit(1); });

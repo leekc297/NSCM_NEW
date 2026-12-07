@@ -1,0 +1,20 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-04T13:25:35+09:00",
+  "end": null,
+  "exit": null,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "VM 멀티 프로젝트 플랜 남은 항목: PB 환경 확인, 컴파일 오류 0 확인, 실제 표본 대조, 실제 이동 - pb 2025 설치완료했습니다. ",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-04T13-25-35_claude_wb1.log"
+  ]
+}

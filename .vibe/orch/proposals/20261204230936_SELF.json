@@ -1,0 +1,135 @@
+{
+  "id": "20261204230936_SELF",
+  "at": "2026-12-04T23:09:36+09:00",
+  "ms": 1796393376473,
+  "source": "self",
+  "status": "applied",
+  "sig": "to be 구성 후보 samwon 형 갱신",
+  "title": "TO-BE 구성 후보 SAMWON 형 갱신",
+  "evidence": "tools/catalog/stack_presets.json:253 '팩 없음(P7 대기)', :266 be.dataAccess '직접 SQL' 이 SP 우선과 다름",
+  "targets": [
+    "tools/catalog/stack_presets.json"
+  ],
+  "before_after": "status 팩 없음, packs [] → 검증됨, packs 6개(react19, tanstack, express-mssql, tobe-db mssql, sp-first, powerbuilder), 근거 p7/pack_selftest.json, be.dataAccess 'SP 호출(mssql)'",
+  "verify": "node test/t_tobe_propose 계열 시험 : 반영 전 미측정 → SAMWON 형 hasPack true",
+  "rollback": ".bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T12:54:23+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T12:54:32+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 236/236개 파일 통과(PASS 5868, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:51:51), 정의 정합 통과 · 백업 태그 20261205_self1254"
+    },
+    {
+      "at": "2026-12-05T12:54:36+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 12:56:35",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T12:58:01+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 88개 파일 통과, 시험 236/236개 파일 통과(PASS 5868, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 12:58:03",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261205125801_SELF, 20261205125802_SELF"
+    },
+    {
+      "at": "2026-12-05T12:58:03+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 12:55:49 반영 전: samwon status=팩 없음(P7 대기) packs=0 dataAccess=직접 SQL(mssql, oracledb 드라이버) hasPack=false, t_tobe_propose ALL PASS. 2026-12-05 12:56:10 반영 뒤: JSON OK, samwon status=검증됨 packs=6 missingDir=[] dataAccess=SP 호출(mssql) hasPack=true, t_tobe_propose PASS 145 ALL PASS · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-05T12-54-37_20261204230936SELF_claude_orch.log",
+      "sec": 115,
+      "costUsd": 1.1959089999999997,
+      "files": [
+        "tools/catalog/stack_presets.json"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796442861501,
+  "autoFp": "9f76a1f452",
+  "applyStartMs": 1796442876084,
+  "aiEndMs": 1796442992243,
+  "verifyJudge": {
+    "at": "2026-12-05T12:56:35+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 88개 파일 통과, 시험 236/236개 파일 통과(PASS 5868, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261205_self1254",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796443081436,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_tobe_propose.js tools/VibeManager: 반영 전 ALL PASS(FAIL 0) → 반영 뒤 ALL PASS(PASS 145, FAIL 0). node %TEMP%/samwon_check.js: stack_presets samwon hasPack false(packs 0) → true(packs 6, 팩 폴더 없음 0), vm-tobe-propose SAMWON pack=true 반영 전후 같음(엔진은 stack_presets.json 을 읽지 않음)"
+      }
+    ],
+    "changed_files": [
+      "tools/catalog/stack_presets.json"
+    ],
+    "verify_result": "2026-12-05 12:55:49 반영 전: samwon status=팩 없음(P7 대기) packs=0 dataAccess=직접 SQL(mssql, oracledb 드라이버) hasPack=false, t_tobe_propose ALL PASS. 2026-12-05 12:56:10 반영 뒤: JSON OK, samwon status=검증됨 packs=6 missingDir=[] dataAccess=SP 호출(mssql) hasPack=true, t_tobe_propose PASS 145 ALL PASS",
+    "note": "evidence 에 p7/pack_selftest.json 실제 값 기록: 6팩 자체 시험 종료 코드 0, 묶음 판정 exit 1(6팩 ok false 원인 selftest_all.js 축마다 NSCM 팩 이름 1개, 보완 20261204233547_SELF). plannedPacks 는 before_after 범위 밖이라 그대로 둠.",
+    "followups": [
+      {
+        "title": "데이터 접근 후보에 'SP 호출(mssql)' 추가",
+        "evidence": "tools/catalog/stack_presets.json:72-76 dataAccess candidates = MyBatis, JPA, 직접 SQL(mssql, oracledb 드라이버). samwon values be.dataAccess 'SP 호출(mssql)' 은 후보 목록에 없음",
+        "targets": [
+          "tools/catalog/stack_presets.json"
+        ],
+        "before_after": "candidates 3개 → 4개({ value: 'SP 호출(mssql)', pack: 'express-mssql' } 추가)",
+        "verify": "node 로 samwon values 의 각 키 값이 해당 축 candidates 에 있는지 대조: 지금 be.dataAccess 1건 불일치 → 0건",
+        "rollback": ".bak 복원",
+        "impact": "fix"
+      },
+      {
+        "title": "제안 엔진 SAMWON 항목 값을 stack_presets 와 맞춤",
+        "evidence": "tools/VibeManager/vm-tobe-propose.js:67-69 SAMWON items logic 'app', dataAccess 'sql'. stack_presets samwon be.dataAccess 'SP 호출(mssql)', 팩 sp-first",
+        "targets": [
+          "tools/VibeManager/vm-tobe-propose.js"
+        ],
+        "before_after": "SAMWON items logic 'app', dataAccess 'sql' → sp-first 팩 기준 값(logic 'sp', dataAccess 'sp-mssql' 등)으로, why 문구도 맞춤",
+        "verify": "node tools/VibeManager/test/t_tobe_propose.js tools/VibeManager: 지금 ALL PASS(145) → 반영 뒤 ALL PASS 유지, SAMWON 조합 check() 경고 0. 반영 전 값 대조 미측정",
+        "rollback": ".bak 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204230936_SELF"
+}

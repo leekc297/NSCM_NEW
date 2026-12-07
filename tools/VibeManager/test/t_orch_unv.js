@@ -15,4 +15,12 @@ const html = require(path.join(dir, 'orchestra')).html({ root: 'C:/x', vibeDir: 
 chk('VMO 실행 카드에 건수 칩 함수', /function aUnv\(u\)/.test(html) && /aUnv\(c\.unv\)/.test(html) && html.includes("'미검증 '+u.total+'건 · 처리 대상 '+u.actionable+'건'"));
 const wb = require('fs').readFileSync(path.join(dir, 'workbench.js'), 'utf8');
 chk('workbench 가 이번 측정 분류 결과(fresh)만 사건으로', /if \(fresh && jo && jo\.after[^\n]*evt\(p, 'chain\.unv'/.test(wb));
+// 개선안 20261201065648_REVIEW_3: 사건 at 은 기록 시각, 측정 시각은 unvAt
+s.apply(Object.assign({ type: 'chain.unv', ms: m + 3, round: 3, go: false, total: 20, actionable: 0, human: 0, at: '2026-12-04T10:00:00+09:00', unvAt: '2026-12-04 09:58:01' }, b));
+c = s.snapshot().chains.find(x => x.runId === 'RUNV1'); chk('unvAt 있는 사건 = unv.at 은 unvAt', c.unv.at === '2026-12-04 09:58:01', c.unv.at);
+s.apply(Object.assign({ type: 'chain.unv', ms: m + 4, round: 4, go: false, total: 19, actionable: 0, human: 0, at: '2026-11-25 02:47:03' }, b));
+c = s.snapshot().chains.find(x => x.runId === 'RUNV1'); chk('unvAt 없는 옛 사건 = unv.at 은 at', c.unv.at === '2026-11-25 02:47:03', c.unv.at);
+const oe = require(path.join(dir, 'orch-events')).emit('x', { at: '옛값', ms: 1, src: 'py', pid: 7 });
+chk('emit 의 at, ms 는 data 가 덮어쓰지 못함', /T/.test(oe.at) && oe.at.includes('+09:00') && oe.ms !== 1 && oe.src === 'py' && oe.pid === 7, JSON.stringify(oe));
+chk('workbench 가 측정 시각을 unvAt 로 넘김', /evt\(p, 'chain\.unv'[^\n]*unvAt: jo\.at/.test(wb) && !/evt\(p, 'chain\.unv'[^\n]*[{ ,]at: jo\.at/.test(wb));
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

@@ -1,0 +1,41 @@
+{
+  "id": "20261205113453_SELF",
+  "at": "2026-12-05T11:34:53+09:00",
+  "ms": 1796438093648,
+  "source": "self",
+  "status": "pending",
+  "sig": "samwon 화면 api 호출 n곳에 대응 be 라우트 없음",
+  "title": "SAMWON 화면 API 호출 174곳에 대응 BE 라우트 없음",
+  "evidence": "Doc/vm_multi_project/p7/tobefacts/api_calls.csv endpoint '(대응 엔드포인트 없음)' 174행. 예 PR_MASTER_060.tsx:78,79,86 POST/PUT/DELETE /api/pr/model-bom, pr.routes.ts 에는 GET /model-bom(1543행)만 있음",
+  "targets": [
+    "C:/Projects/SAMWON_PartnerERP/packages/api/src/routes/pr.routes.ts",
+    "C:/Projects/SAMWON_PartnerERP/packages/web/src/features/screen/*.tsx"
+  ],
+  "before_after": "174곳 호출 시 404 → 라우트 추가 또는 화면 호출 정리 후 0곳",
+  "verify": "python -u Doc/vm_multi_project/p7/tobefacts/_check.py C:/Projects/SAMWON_PartnerERP Doc/vm_multi_project/p7/tobefacts 의 miss. 지금 174, 기대 0",
+  "rollback": "추가한 라우트 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230929_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

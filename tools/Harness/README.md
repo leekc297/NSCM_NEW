@@ -147,7 +147,7 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 ### 도구 등록부
 
 <!-- TOOL-REGISTRY:BEGIN -->
-> 자동 생성 — `python scripts/rules/inventory_check.py --write-registry` (2026-12-03 23:33 · 도구 305개 · 손 실행 47개). 직접 고치지 말고 다시 생성한다.
+> 자동 생성 — `python scripts/rules/inventory_check.py --write-registry` (2026-12-05 19:35 · 도구 306개 · 손 실행 47개). 직접 고치지 말고 다시 생성한다.
 > 진입 열: `체인 <단계>` = `run_verify.py`(CheckList) 가 그 단계에서 실행 · `VM <작업 id>` = `tools/VibeManager/steps.json` 작업 · `다른 도구가 사용` = import·호출만 · `손 실행` = 어떤 진입점에도 연결 없음(명령줄에서 직접).
 
 
@@ -273,7 +273,7 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | `gap.js` | 다른 도구가 사용: export_tobe_meta.py, gen-e2e.js, gen.js 외 3 | GapCheck — As-is Fact(Doc/asisfacts) vs To-Be Fact(Doc/tobefacts) 를 화면(MENU_ID)별로 대사해 3분류한다. |
 | `gen-pkg.js` | VM S5.pkg | gen-pkg — 화면의 As-is SP 들을 To-Be 규약의 Oracle PACKAGE 골격(SPEC+BODY)으로 생성한다. SQL 본문 이식은 TODO(Claude Code / 사람) — FE 골격과 같은 방식. |
 | `gen-register-sql.js` | VM S5.regsql | gen-register-sql — 신규 화면의 Oracle 메타 등록 SQL(7영역) 을 Fact Pack 에서 생성한다 (템플릿: To-be_v2_converted/08_Screen_Registration/02_NEW_SCREEN_FULL_REGISTRATION_TE |
-| `gen.js` | 체인 pre(prereq 안) | TobeGen — As-is Fact Pack(Doc/asisfacts/screens/<ID>) + 매핑 사전(rules/) → To-Be 화면 골격 생성기 (결정론적, LLM 없음) |
+| `gen.js` | 체인 pre(prereq 안) | TobeGen — 기대값 원천(맥락 해석기 expectDir: 전환 = Doc/asisfacts, 신규 = 요구 원장 Doc/spec)/screens/<ID> + 매핑 사전(rules/) + 생성 팩(vibe/tobe_stack.json) → To-Be 화면 골격 생성 |
 | `install.js` | 손 실행(진입점 연결 없음) | 하네스 설치 — .claude/settings.json 에 hook 3개를 병합(중복 없이), husky pre-commit 에 게이트 한 줄 추가. 백업을 남긴다. |
 | `mine-examples.js` | VM S2.examples | ine-examples — 하우스 스타일 few-shot 코퍼스: 매핑표(상태 구현)의 "As-is 항목 → To-Be 구현 위치(파일:라인)" 짝에서 실제 코드 조각을 떠서 |
 | `mine.js` | VM S2.mine | 짝지어진 화면(As-is Fact ↔ To-Be Fact + __asis-mapping__.md)에서 매핑 사전 초안을 채굴한다. |
@@ -283,7 +283,7 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | `repair-loop.js` | VM S5.repair·S5.pkgrepair | pair-loop — 화면 하나를 사람 개입 없이 끝까지: 골격 생성(gen --apply) → Claude Code 채움 → 게이트(check --final: 매핑표·대사·tsc·eslint) → 실패 findings 를 붙여 재시도 … → PASS 또는 사람 확인  |
 | `snapshot.js` | VM S6.snapshot·S6.snapupd | snapshot — 생성기 회귀 테스트: 전 화면 골격을 임시 폴더에 생성해 파일 해시를 기준선과 비교한다 (룰/템플릿 변경이 의도한 화면만 바꿨는지 확인) |
 | `suggest-rules.js` | VM S6.suggest | 룰 보완 후보 — Doc/gap/*_gap.csv 의 MISSING/UNMAPPED 를 유형별로 집계해, 사전에 붙여 넣을 수 있는 CSV 행 초안을 만든다 (6단계 "원천 차단" 루프의 입력). |
-| `templates.js` | 손 실행(진입점 연결 없음) | To-Be 화면 골격 템플릿 — 표준 참조 nscm-fe/features/admin/src/pages/user-management 의 구조·import 순서·명명 을 그대로 따른다. |
+| `templates.js` | 다른 도구가 사용: gen.js | To-Be 화면 골격 템플릿 — 표준 참조 nscm-fe/features/admin/src/pages/user-management 의 구조·import 순서·명명 을 그대로 따른다. |
 
 ### `tools/Harness/verify/`
 
@@ -346,7 +346,7 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | `dup_audit.py` | 다른 도구가 사용: session_work_scan.py | CheckList 중복 실태표(2026-11-25 사용자 승인 플랜 '검사 대상 중복 제거' D0) |
 | `e2e_paths.py` | 다른 도구가 사용: e2e_suite.py, e2e_suite_ingest.py, judge.py 외 4 | e2e_paths — 화면별 E2E 결과·로그 위치 찾기 (2026-11-06 사용자 지시: 화면 ID 중간 폴더) |
 | `e2e_reuse.py` | 다른 도구가 사용: eg_chain.py, judge.py, run_verify.py | 본 E2E(_verify, _trace, _snap) 시험 단위 재사용 (2026-12-02 사용자 지시) |
-| `e2e_shard.py` | 다른 도구가 사용: _verify.spec.ts, e2e_reuse.py, eg_chain.py 외 7 | 한 화면 E2E 나눠 동시 실행 (2026-11-20 D1 · 사용자 지시) |
+| `e2e_shard.py` | 다른 도구가 사용: _verify.spec.ts, e2e_reuse.py, eg_chain.py 외 8 | 한 화면 E2E 나눠 동시 실행 (2026-11-20 D1 · 사용자 지시) |
 | `e2e_suite.py` | 다른 도구가 사용: check-plan-before-test.ps1, e2e_suite_ingest.py, prereq.py 외 3 | CheckList 안에서 E2E 테스트 4종 실행 (2026-11-18 사용자 지시) |
 | `e2e_suite_ingest.py` | 다른 도구가 사용: e2e_suite.py, judge.py, mapping_trace.py 외 2 | E2E 테스트 결과 중 CheckList 판정에 들어가지 않던 기능 시험 → 원장 ES- 행 (2026-11-18 사용자 지시 |
 | `eg_chain.py` | 체인 eg | 엔진 갭 전용 검사기 실행(2026-11-01) — 팝업(eg_popup)·Division·권한(eg_auth). run_verify 가 화면 잠금을 쥔 채로 부른다(--tier all/slow) |
@@ -455,9 +455,9 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | `save_diff.py` | 손 실행(진입점 연결 없음) | save_diff.py — EN-02 ③ 저장 SP 실행 대조 (2026-11-11 · 플랜 '추측 대신 실행' M1 · 사용자 승인 2026-11-11 "AS-IS DEV 저장 SP 트랜잭션+ROLLBACK 대조 허용") |
 | `save_diff_targets.py` | 다른 도구가 사용: save_diff.py, sqllog_calls.py | save_diff_targets.py — EN-02 ③ 저장 SP 실행 대조의 대상·제외 목록 (2026-11-11 · 플랜 '추측 대신 실행' M1) |
 | `save_residue.py` | 다른 도구가 사용: cleanup_marker.py, gen_cleanup_spec.py, run_docs_batch.py | 실저장 잔존 변경 실측(2026-10-31) — 저장 대상 테이블에서 E2E 계정이 --since 이후 만들거나 고친 행 수를 DB 에서 센다. 정리가 끝났다는 주장의 증거. |
-| `scan_io.py` | 다른 도구가 사용: asislive_scan.py, checker_defect_scan.py, chkspeed_scan.py 외 8 | scan_io.py — 탐지기 결과·상태 JSON 쓰기(2026-11-30 VMO 20261130112707_SELF) |
+| `scan_io.py` | 다른 도구가 사용: asislive_scan.py, checker_defect_scan.py, chkspeed_scan.py 외 9 | scan_io.py — 탐지기 결과·상태 JSON 쓰기(2026-11-30 VMO 20261130112707_SELF) |
 | `scenario_env.py` | 체인 facts | scenario_env.py <ID> [...] — 화면별 데이터 전제 프로필(W8-5, 2026-11-05) → Doc/verify/<ID>/scenario_env.json |
-| `server_guard.py` | 다른 도구가 사용: nscm.ts, orch-agent.js, orch-state.js 외 4 | CheckList 서버 확인·자동 기동 (2026-11-19 사용자 지시) |
+| `server_guard.py` | 다른 도구가 사용: nscm.ts, orch-agent.js, orch-state.js 외 5 | CheckList 서버 확인·자동 기동 (2026-11-19 사용자 지시) |
 | `session_work_scan.py` | 다른 도구가 사용: improve_discover.py, orch-batch.js, orch-selfcheck.js 외 2 | session_work_scan.py — 사람이 진행한 Claude 세션(데스크톱·VS Code)의 보완 작업 수집(2026-11-27 사용자 지시 |
 | `set_auto_improve_scope.py` | VM S8.autoImproveScope | 작업 종료 뒤 개선안 이어 진행 대상 세션 범위 — tools/Harness/harness.json orch.autoImproveScope 를 읽고 쓴다 |
 | `set_harness_flag.py` | VM S8.flagSnapAutoApprove·S8.flagLlmReviewLean·S8.flagDedupGeneral·S8.flagDedupScreen 외 3 | harness.json 켜고 끄는 키 설정. 개선안 20261124040955_SELF_2, 사용자 지시 R131(harness.json 에서 켜고 끄는 기능 설정은 VM 환경설정 화면에 항목을 둠) |
@@ -477,6 +477,7 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | `sources_extract.py` | VM S8.sources | 검증 지식 원천 xlsx 3개 → MD + 기계판독 CSV + 이미지 (누락 0 증명 포함) — Doc/verify/sources/ |
 | `sp_branch_check.py` | 체인 post | 저장 SP 검증 분기 대조(2026-11-01 엔진 갭 EG161) — AS-IS 저장 SP 의 오류 문구 ↔ TO-BE 저장 PROC·화면 코드 |
 | `sp_dml_check.py` | 체인 post | 저장 SP 쓰기 컬럼 대조(2026-11-01 엔진 갭 EG238·EG230·EG223) — AS-IS 저장 SP 가 쓰는 표·컬럼 ↔ TO-BE 저장 PROC |
+| `spec_scan.py` | 손 실행(진입점 연결 없음) | spec_scan.py  요구 원장(신규 프로젝트) 영역 탐지기. 2026-12-05 VMO 20261205162005_SELF. |
 | `sqllog_calls.py` | 체인 diff | sqllog_calls.py — 사내 호출 로그(SCM_COM_SQL_LOG)에서 화면의 실제 PROC 호출 인자를 읽는다 (2026-11-11 · EN-02 ①③) |
 | `static_gate.py` | 체인 docs | 정적 게이트 요약 — `run_verify.py <ID> --static` 의 마지막 단계(2026-11-08 · 사용자 결정 '순차 진행' (a)) |
 | `syn_check.py` | 체인 static | 화면이 BE 계정(SCMP_APP)으로 접근하는 DB 객체의 시노님·권한 정적 검사 (읽기 전용 — 고치지 않는다) |

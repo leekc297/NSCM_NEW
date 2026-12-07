@@ -16,7 +16,97 @@
     "file": "",
     "result": ".vibe/orch/selfcheck/result.json"
   },
-  "status": "open",
+  "status": "resolved",
   "notice": false,
-  "actions": []
+  "actions": [
+    {
+      "at": "2026-12-04T12:16:21+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-04T12:17:42+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 사용자 확인 필요 · 원인 engine: 개선안 20261202163134_SELF 반영 세션의 작업 폴더가 C:\\Projects\\NSCM, %TEMP% 뿐이라 C:/Users/LG 아래 rm 이 승인 필요로 막힘(개선안 history 2026-12-03 11:59, 2026-12-04 08:00, 09:44 세 번, 09:44:21 메시지 원문). 2026-12-04 11:05 tools/VibeManager/orch-improve.js:510-514 applyPerm 이 저장소 밖 대상의 상위 폴더를 반영 세션 작업 폴더에 더하게 됨(orch-agent.js:307,  · 허용 범위 밖 파일 변경 1개: tools/VibeManager/WORKLOG.md · 개선안 등록 20261204121740_INC(자동 반영 순서 대기)",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-04T12-16-27_claude_orch.log",
+      "sec": 66,
+      "turns": 10,
+      "costUsd": 0.7484422,
+      "files": []
+    },
+    {
+      "at": "2026-12-04T12:49:45+09:00",
+      "by": "VMO",
+      "what": "사람 확인 → 자동 승인(권장안 = 개선안 20261204121740_INC 자동 반영). 2026-12-04 사용자 지시: 사람 확인도 금지 대상이 아니면 권장안으로 자동 승인"
+    },
+    {
+      "at": "2026-12-05T10:50:07+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "개선안 20261202163134_SELF 반영 세션의 작업 폴더가 C:\\Projects\\NSCM, %TEMP% 뿐이라 C:/Users/LG 아래 rm 이 승인 필요로 막힘(개선안 history 2026-12-03 11:59, 2026-12-04 08:00, 09:44 세 번, 09:44:21 메시지 원문). 2026-12-04 11:05 tools/VibeManager/orch-improve.js:510-514 applyPerm 이 저장소 밖 대상의 상위 폴더를 반영 세션 작업 폴더에 더하게 됨(orch-agent.js:307, orch-improve.js:862). 사건 10:03 은 이 수정보다 앞섬.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "개선안 20261202163134_SELF 기록, open_proposals.md, BATCH JOB 목록, applyPerm 소스 읽기",
+        "result": "11:34 반영 실패 진단이 retry 로 결정, status pending, BATCH JOB B20261202_110738xxxx 추가 항목 47개 안에 있음"
+      },
+      {
+        "grade": "A",
+        "what": "이 개선안 대상으로 applyPerm 폴더 계산 재현(node, orch-proptarget.targets)",
+        "result": "targets [C:/Users/LG/p1_scratch, C:/Users/LG/p1_gs_end.txt] → addDirs [C:/Users/LG] (2026-12-04 12:17:09)"
+      },
+      {
+        "grade": "A",
+        "what": "대상 파일 남은 상태 확인(ls)",
+        "result": "p1_scratch 4개(classify.py 3350B, extra.py 1142B, touched.py 2253B, verify.py 1863B), p1_gs_end.txt 82155B 남음 (2026-12-04 12:16:44)"
+      }
+    ],
+    "changed_files": [],
+    "verify": "node 재현 2026-12-04 12:17:09 addDirs [\"C:/Users/LG\"]. 재시도 반영은 이 세션에서 실행하지 않음(저장소 밖 삭제는 이 세션 권한 밖, 반영은 VMO 재시도 순서). acceptEdits 모드가 더한 작업 폴더 안 rm 을 승인 없이 통과시키는지는 미확인. 다음 재시도 결과로 확인.",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "저장소 밖 분석 스크립트 정리 재시도(새 안 없음)",
+      "dupOf": "20261202163134_SELF",
+      "evidence": "사건 20261204_100358_R12_ALL_2 원인 = 반영 세션 작업 폴더 범위. 11:05 applyPerm 반영, 11:34 retry 결정. U21 반복 감시 구조는 20261204035043_VISION 이 다룸",
+      "targets": [
+        "C:/Users/LG/p1_scratch",
+        "C:/Users/LG/p1_gs_end.txt"
+      ],
+      "before_after": "파일 5개 남음 → 삭제(기존 안 그대로)",
+      "verify": "ls /c/Users/LG/p1_scratch /c/Users/LG/p1_gs_end.txt. 지금 잰 값 5개(2026-12-04 12:16:44). 기대값 결과 없음. 재시도도 'needs approval' 로 막히면 원인은 권한 모드이고 applyPerm 범위는 원인 아님",
+      "rollback": "없음(임시 파일)",
+      "level": "L3",
+      "levelWhy": "같은 원인(반영 세션 작업 폴더 밖 경로)의 반영 실패 3건(12-03 11:59, 12-04 08:00, 09:44). 공통 원인 수정 applyPerm 은 11:05 반영됨. 효력 확인은 다음 재시도",
+      "recurSig": {
+        "rules": [
+          "R12"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-improve.js:applyPerm",
+          "tools/VibeManager/orch-agent.js:runClaude"
+        ],
+        "events": [
+          "개선안 반영 실패 메시지 'outside the working directories'"
+        ]
+      }
+    },
+    "followups": []
+  },
+  "proposal": "20261204121740_INC",
+  "shownAt": "2026-12-04T12:48:04+09:00",
+  "shownMs": 1796356084034,
+  "autoRec": "2026-12-04T12:49:45+09:00",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261204121740_INC",
+    "at": "2026-12-04T12:49:45+09:00"
+  },
+  "progressAt": "2026-12-04T12:49:45+09:00"
 }

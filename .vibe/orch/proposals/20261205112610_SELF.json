@@ -1,0 +1,29 @@
+{
+  "id": "20261205112610_SELF",
+  "at": "2026-12-05T11:26:10+09:00",
+  "ms": 1796437570791,
+  "source": "self",
+  "status": "pending",
+  "sig": "대상 경로 끝 신규 때문에 대상 폴더 안 파일을 대상 밖으로 판정함",
+  "title": "대상 경로 끝 ' (신규)' 때문에 대상 폴더 안 파일을 대상 밖으로 판정함",
+  "evidence": ".vibe/orch/proposals/20261204230926_SELF.json history 11:11:26: targets 가 'Doc/vm_multi_project/p7/factpack/ (신규)' 인데 그 폴더 안의 _check_result.json, w_cm_master_115/*.csv 를 '대상 밖 변경'으로 적고 _check.py, _gen.js 를 '대상 밖 새 파일'로 치움",
+  "targets": [
+    "VMO 반영 대상 비교 코드(파일 미확인, tools/VibeManager 안 orch 반영 담당 js)"
+  ],
+  "before_after": "targets 문자열 그대로 앞부분 비교 → 끝의 ' (신규)' 같은 괄호 표기를 지운 뒤 경로 앞부분 비교",
+  "verify": "반영 전 미측정. 확인 방법: 이 개선안 targets 로 대상 비교 함수 호출 → 'Doc/vm_multi_project/p7/factpack/_gen.js' 대상 여부. 기대 지금 false → 반영 뒤 true",
+  "rollback": "비교 코드 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230926_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

@@ -1,0 +1,66 @@
+{
+  "id": "20261204194548_SELF",
+  "at": "2026-12-04T19:45:48+09:00",
+  "ms": 1796381148440,
+  "source": "self",
+  "status": "superseded",
+  "sig": "harness.json 기본값 프로젝트 vibe/harness.json 덮어쓰기 n절",
+  "title": "harness.json 기본값 + 프로젝트 vibe/harness.json 덮어쓰기(3.6절)",
+  "evidence": "플랜 3.6 'CORE 기본값 + 프로젝트 vibe/harness.json 덮어쓰기. NSCM 은 지금 파일을 프로젝트 값으로 인정'(147줄). vibe-ctx.js:339~355 harnessFileOf, loadHarness 는 파일 1개만 읽음, non-legacy 기본 위치가 tools/Harness 라 마법사가 쓰는 vibe/harness.json 과 다름. vibe_ctx.py 는 CheckList 가 읽는 도구라 실행 중이면 반영 보류",
+  "targets": [
+    "tools/VibeManager/vibe-ctx.js",
+    "tools/Harness/vibe_ctx.py",
+    "tools/VibeManager/templates/project/harness.default.json",
+    "tools/VibeManager/test/t_vibe_ctx.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_vm_projects.js"
+  ],
+  "before_after": "파일 1개 → 기본값 파일 위에 프로젝트 파일을 키 단위로 덮음(non-legacy). legacy-in-repo 는 종전 파일 1개 그대로",
+  "verify": "t_vibe_ctx.js 사례 추가: NSCM loadHarness 결과 JSON 전후 같음, 임시 프로젝트는 기본값 + 덮은 키. JS, PY 결과 같음",
+  "rollback": "두 파일 .bak 사본",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T20:33:54+09:00",
+      "by": "VMO",
+      "what": "반영 실패(준비 확인): 대상 파일 없음: tools/VibeManager/templates/project/harness.default.json. Claude 호출 없음 · 대상 재진단(반영 실패 진단)으로 넘김"
+    },
+    {
+      "at": "2026-12-04T20:40:55+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261204204054_SELF 로 다시 올림(자동 반영). 원인 tools/VibeManager/orch-selfcheck.js:925 준비 확인이 targets 중 없는 파일 tools/VibeManager/templates/project/harness.default.json 을 retarget 으로 막음(history 20:33:54 '반영 실패(준비 확인): 대상 파일 없음'). 새로 만들 파일인데 proposal 에 newFiles 가 없음. 나머지 대상 6개는 저장소에 있음(ls 확인)"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxx",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_vm_projects.js"
+  ],
+  "waitNote": "",
+  "autoTried": true,
+  "autoFp": "88f97ae8fe",
+  "preflight": {
+    "at": "2026-12-04T20:33:54+09:00",
+    "kind": "retarget",
+    "why": "대상 파일 없음: tools/VibeManager/templates/project/harness.default.json"
+  },
+  "repair": {
+    "at": "2026-12-04T20:40:54+09:00",
+    "decision": "revise",
+    "cause": "tools/VibeManager/orch-selfcheck.js:925 준비 확인이 targets 중 없는 파일 tools/VibeManager/templates/project/harness.default.json 을 retarget 으로 막음(history 20:33:54 '반영 실패(준비 확인): 대상 파일 없음'). 새로 만들 파일인데 proposal 에 newFiles 가 없음. 나머지 대상 6개는 저장소에 있음(ls 확인)",
+    "reason": "새 파일을 newFiles 에 적지 않아 준비 확인에서 막힘. 같은 범위에 newFiles 를 적어 다시 냄",
+    "log": ".vibe\\logs\\2026-12-04T20-39-57_claude_orch.log",
+    "costUsd": 0.6344608,
+    "sec": 57
+  },
+  "supersededBy": "20261204204054_SELF"
+}

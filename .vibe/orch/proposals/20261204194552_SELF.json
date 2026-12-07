@@ -1,0 +1,164 @@
+{
+  "id": "20261204194552_SELF",
+  "at": "2026-12-04T19:45:52+09:00",
+  "ms": 1796381152712,
+  "source": "self",
+  "status": "applied",
+  "sig": "extension.js package.json 연결 새 프로젝트 명령 선택 목록에 새 프로젝트 만들기 생성 뒤 목록 추가와 전환 묻기 판 번호 n.n",
+  "title": "extension.js, package.json 연결(새 프로젝트 명령, 선택 목록에 '새 프로젝트 만들기', 생성 뒤 목록 추가와 전환 묻기), 판 번호 3.0.0",
+  "evidence": "extension.js:682 목록 끝 '폴더 추가'만, 686 P6 안내 문구. package.json version 2.0.1(5줄), 결정 D7, p2/REPORT.md:79",
+  "targets": [
+    "tools/VibeManager/extension.js",
+    "tools/VibeManager/package.json",
+    "tools/VibeManager/test/t_wb_load.js",
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_claude_login.js",
+    "tools/VibeManager/test/t_orch_decide.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_tiptheme.js",
+    "tools/VibeManager/test/t_vma_restore.js",
+    "tools/VibeManager/test/t_wb_free.js",
+    "tools/VibeManager/test/t_wb_vma_resume.js",
+    "tools/VibeManager/test/t_wb_vmu_twin.js"
+  ],
+  "before_after": "'다음 판(P6)' 문구 1건 → 0건, 명령 vibeManager.newProject 추가, 생성 뒤 vm-projects.add, 판 2.0.1 → 3.0.0",
+  "verify": "grep -c '다음 판(P6)' extension.js: 반영 전 1 → 반영 뒤 0. package.json version 3.0.0",
+  "rollback": ".bak 사본",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T21:37:16+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T21:37:25+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5833, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 21:35:54), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261204_self2137"
+    },
+    {
+      "at": "2026-12-04T21:37:30+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04 21:43:15",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-04T21:44:44+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5837, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 2개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 extension.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-04 21:44:45",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261204214444_SELF"
+    },
+    {
+      "at": "2026-12-04T21:44:45+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-04 21:37:43 반영 전: grep -c '다음 판(P6)' = 1, version 2.0.1, run_all 'ALL OK 파일 235/235 PASS 5833 FAIL 0', doc_style 'extension.js | 문장 266 | 위반 0'. 21:41:00 반영 뒤: node --check extension.js SYNTAX_OK, grep -c = 0, 'version 3.0.0 newProject true', doc_style 'extension.js | 문장 276 | 위반 0', t_wb_lo · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-04T21-37-32_claude_orch.log",
+      "sec": 338,
+      "costUsd": 1.7154107999999995,
+      "files": [
+        "tools/VibeManager/extension.js",
+        "tools/VibeManager/package.json",
+        "tools/VibeManager/test/t_wb_load.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T09:48:36+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-05T09:47:45+09:00"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxx",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_claude_login.js",
+    "tools/VibeManager/test/t_orch_decide.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_tiptheme.js",
+    "tools/VibeManager/test/t_vma_restore.js",
+    "tools/VibeManager/test/t_wb_free.js",
+    "tools/VibeManager/test/t_wb_vma_resume.js",
+    "tools/VibeManager/test/t_wb_vmu_twin.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796387833622,
+  "autoFp": "04638d6b81",
+  "applyStartMs": 1796387850271,
+  "aiEndMs": 1796388191057,
+  "verifyJudge": {
+    "at": "2026-12-04T21:43:15+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5837, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261204_self2137",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "extension.js"
+  ],
+  "appliedMs": 1796388284110,
+  "synced": [
+    "extension.js",
+    "package.json"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -c '다음 판(P6)' extension.js: 반영 전 1 → 반영 뒤 0. node -e require('./package.json').version: 반영 전 2.0.1 → 반영 뒤 3.0.0, newProject 명령 선언 true"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/extension.js",
+      "tools/VibeManager/package.json",
+      "tools/VibeManager/test/t_wb_load.js"
+    ],
+    "verify_result": "2026-12-04 21:37:43 반영 전: grep -c '다음 판(P6)' = 1, version 2.0.1, run_all 'ALL OK 파일 235/235 PASS 5833 FAIL 0', doc_style 'extension.js | 문장 266 | 위반 0'. 21:41:00 반영 뒤: node --check extension.js SYNTAX_OK, grep -c = 0, 'version 3.0.0 newProject true', doc_style 'extension.js | 문장 276 | 위반 0', t_wb_load 'PASS P6 newProject 등록', 'PASS P6 선택 목록 새 프로젝트 만들기', 'PASS P6 생성 뒤 vm-projects.add, 전환 묻기', 'PASS P6 판 3.0.0'. 자기 시험(임시 폴더에서 마법사 생성): seen {root:...vmnp_GwzR4B, ok:true}, project.json true, detect NPTEST project.json. 21:42:38 run_all 'ALL OK 파일 235/235 PASS 5837 FAIL 0 재실행 0 82.7s'",
+    "note": "extension.js: 선택 목록에 '새 프로젝트 만들기'(create) 항목, '폴더 추가' 실패 안내에서 '다음 판(P6)' 문구 교체, 전환 공통 함수 switchProject 분리(선택 목록과 생성 뒤 공용), newProject(vm-wizard-panel.open 후 컨트롤러 handle 을 감싸 'wiz:create' 성공 때 afterProjectCreate 실행), afterProjectCreate(vm-projects.detect → add, EDUP 는 로그만, '바꾸기'/'나중에' 질문 → switchProject), 명령 vibeManager.newProject 등록. package.json: version과 사이드바 제목 3곳 2.0.1 → 3.0.0, 명령 선언 추가. t_wb_load.js 확인 4건 추가. targets 의 나머지 시험 파일 10개는 판 번호나 P6 문구를 참조하지 않아 변경 없음. 창 다시 로드 뒤 실제 화면 확인은 미측정. vm-wizard-panel.js 는 대상 밖이라 고치지 않음.",
+    "followups": [
+      {
+        "title": "vm-wizard-panel.js 머리 주석의 '확장 명령 연결은 범위 밖' 문구를 지금 연결 상태로 고침",
+        "evidence": "vm-wizard-panel.js:10 'open(context, opts) = 웹뷰 패널. 확장 명령 연결은 이 개선안 범위 밖(extension.js 689줄 'P6 에서 지원' 안내 그대로)'. 이번 반영으로 extension.js newProject 가 연결함",
+        "targets": [
+          "tools/VibeManager/vm-wizard-panel.js"
+        ],
+        "before_after": "10줄 주석 '확장 명령 연결은 범위 밖' → '확장 명령 vibeManager.newProject(extension.js newProject)가 열고, 생성 뒤 목록 추가와 전환은 afterProjectCreate'",
+        "verify": "grep -c 'P6 에서 지원' tools/VibeManager/vm-wizard-panel.js: 지금 1(21:41 기준 소스 확인) → 기대 0",
+        "rollback": ".bak 사본",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204194552_SELF",
+  "effectiveMs": 1796431665164,
+  "effectiveAt": "2026-12-05T09:47:45+09:00"
+}

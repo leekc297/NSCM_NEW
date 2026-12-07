@@ -1,0 +1,40 @@
+{
+  "id": "20261205050216_SELF",
+  "at": "2026-12-05T05:02:16+09:00",
+  "ms": 1796414536112,
+  "source": "self",
+  "status": "pending",
+  "sig": "selftest_all.js 축 팩 이름 검사가 축마다 nscm 팩 n개만 허용",
+  "title": "selftest_all.js 축 팩 이름 검사가 축마다 NSCM 팩 1개만 허용",
+  "evidence": "tools/packs/selftest_all.js 75줄 if (axis.nscm !== n.name) errors.push('축 ... 팩 이름 ... 과 다름'). contract_v1.json axes devMode nscm = db-first",
+  "targets": [
+    "tools/packs/selftest_all.js"
+  ],
+  "before_after": "축의 nscm 팩 이름과 다르면 오류 → 같은 축 두 번째 팩(sp-first, express-mssql, tobe-db mssql, react19-vite-tailwind)은 pack.json axis 가 contract_v1 axes 에 있으면 통과, nscm 이름 불일치는 정보로만 표시",
+  "verify": "node tools/packs/selftest_all.js --only sp-first --strict : 지금 ok false(errors '축 devMode 팩 이름 db-first 과 다름(sp-first)', 팩 selftest 9/9 PASS) → 기대 ok true",
+  "rollback": "75줄 원복",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230932_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

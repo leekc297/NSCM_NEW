@@ -1,0 +1,172 @@
+{
+  "id": "20261205162001_SELF",
+  "at": "2026-12-05T16:20:01+09:00",
+  "ms": 1796455201892,
+  "source": "self",
+  "status": "applied",
+  "sig": "업무 작업 화면에 as is 없음 항목 해당없음 표시",
+  "title": "업무 작업 화면에 AS-IS 없음 항목 해당없음 표시",
+  "evidence": "대기 개선안 20261203133837_SELF(pending)",
+  "targets": [
+    "tools/VibeManager/job-runner.js",
+    "tools/VibeManager/test/t_chain_loop.js",
+    "tools/VibeManager/test/t_chain_skip_post.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_dup.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_job_mirror.js",
+    "tools/VibeManager/test/t_job_par.js",
+    "tools/VibeManager/test/t_job_prog.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_tidy.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_job_verdict.js",
+    "tools/VibeManager/test/t_jobs_focus.js",
+    "tools/VibeManager/test/t_jobs_prog_scroll.js",
+    "tools/VibeManager/test/t_jobs_recent.js",
+    "tools/VibeManager/test/t_lk_job.js",
+    "tools/VibeManager/test/t_om_job.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_perf_job.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_resume_failed.js",
+    "tools/VibeManager/test/t_uidesign_job.js",
+    "tools/VibeManager/test/t_um_job.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_vi_job.js",
+    "tools/VibeManager/test/t_wb_jobstop.js"
+  ],
+  "before_after": "20261203133837_SELF 와 같음",
+  "verify": "",
+  "rollback": "20261203133837_SELF 와 같음",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T19:11:54+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T19:13:18+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5969, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:11:33), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261205_self1911"
+    },
+    {
+      "at": "2026-12-05T19:13:21+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05T19:17:30+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 35개 파일 통과, 시험 32개 통과(54.5초), 문장 규칙 위반 0 · 58.3초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 job-runner.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-05T19:17:30+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. verify 비어 있음. 대상 시험 node tools/VibeManager/test/t_job_runner.js tools/VibeManager: 반영 전(2026-12-05 19:15:03) PASS 50, ALL PASS → 반영 뒤(19:15:48) PASS 54, ALL PASS. 추가 4건 출력: 'PASS AS-IS 없음: 화면 = 건너뜀, 요약 해당없음, AS-IS 없음, 실행 안 함 TST0061:skip TST0062:skip', 'PASS AS-IS 없음: SUMMARY.md 결과 열 = 해당없음 2행 ... | · 변경 7개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/t_job_runner.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-05T19-13-22_20261205162001SELF_claude_orch.log",
+      "sec": 185,
+      "costUsd": 1.4916336000000003,
+      "files": [
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/VibeManager/job-runner.js",
+        "tools/VibeManager/orch-sessionwork.js",
+        "tools/VibeManager/test/t_chain_runner.js",
+        "tools/VibeManager/test/t_job_runner.js",
+        "tools/VibeManager/test/t_orch_sessionwork.js",
+        "Doc/_doc_style/t_job_runner.js.style.csv"
+      ]
+    },
+    {
+      "at": "2026-12-05T19:24:06+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5985, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxx",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_chain_loop.js",
+    "tools/VibeManager/test/t_chain_skip_post.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_dup.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_job_mirror.js",
+    "tools/VibeManager/test/t_job_par.js",
+    "tools/VibeManager/test/t_job_prog.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_tidy.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_job_verdict.js",
+    "tools/VibeManager/test/t_jobs_focus.js",
+    "tools/VibeManager/test/t_jobs_prog_scroll.js",
+    "tools/VibeManager/test/t_jobs_recent.js",
+    "tools/VibeManager/test/t_lk_job.js",
+    "tools/VibeManager/test/t_om_job.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_perf_job.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_project_switch.js",
+    "tools/VibeManager/test/t_resume_failed.js",
+    "tools/VibeManager/test/t_uidesign_job.js",
+    "tools/VibeManager/test/t_um_job.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_vi_job.js",
+    "tools/VibeManager/test/t_wb_jobstop.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796465509705,
+  "autoFp": "4ddd3dc287",
+  "applyStartMs": 1796465601514,
+  "aiEndMs": 1796465787764,
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 35개 파일 통과, 시험 32개 통과(54.5초), 문장 규칙 위반 0 · 58.3초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261205_self1911",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "job-runner.js"
+  ],
+  "appliedMs": 1796465850005,
+  "synced": [
+    "job-runner.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/job-runner.js",
+      "tools/VibeManager/test/t_job_runner.js"
+    ],
+    "verify_result": "verify 비어 있음. 대상 시험 node tools/VibeManager/test/t_job_runner.js tools/VibeManager: 반영 전(2026-12-05 19:15:03) PASS 50, ALL PASS → 반영 뒤(19:15:48) PASS 54, ALL PASS. 추가 4건 출력: 'PASS AS-IS 없음: 화면 = 건너뜀, 요약 해당없음, AS-IS 없음, 실행 안 함 TST0061:skip TST0062:skip', 'PASS AS-IS 없음: SUMMARY.md 결과 열 = 해당없음 2행 ... | 1 | TST0061 | 해당없음 | 0 | 해당없음, AS-IS 없음 |', 'PASS 다시 실행 시작 때 해당없음 표시(s.na) 지움', 'PASS AS-IS 있는 프로젝트(project.json 없음) = 종전대로 실행, na 표시 없음 TST0063:done'. node --check job-runner.js, t_job_runner.js 통과. doc_style: 'job-runner.js | 문장 109 | 위반 0' (반영 전 0 → 0), 't_job_runner.js | 문장 77 | 위반 5' (커밋 본 위반 5 → 5). 전체 시험 run_all.js = blocked(묶음 끝 VMO 게이트가 실행)",
+    "note": "before_after = 20261203133837_SELF: AS-IS 없음 결과면 s.status 'skip' 유지, s.na 'asis', 요약 '해당없음, AS-IS 없음' 그대로, SUMMARY.md 결과 열 '해당없음'. 집계(summaryOf counts)는 skip 그대로라 바꾸지 않음. targets 중 시험 파일 31개는 이번 변경과 맞물리는 판정이 없어 고치지 않음. t_orch_hotreload.js 는 같은 묶음의 다른 안 대상이라 읽지도 고치지도 않음. 코드를 되돌려 시험 실패를 확인하는 단계는 실행하지 않음.",
+    "followups": []
+  },
+  "snap": "prop_20261205162001_SELF",
+  "earlyClosed": "2026-12-05T19:17:30+09:00"
+}

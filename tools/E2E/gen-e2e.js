@@ -12,6 +12,31 @@ for (const name of ['writeFileSync', 'renameSync']) {
 }
 const VARIANT = require('../Harness/lib/variant');  // 2026-11-09 T172: variant 'only' 화면(SSP 등 180) = 현행
 const cfg = JSON.parse(fs.readFileSync(path.join(__dirname, 'e2e.config.json'), 'utf8').replace(/^﻿/, ''));
+// 2026-12-05 VMO 20261205161957_SELF: 기대값 원천 = 맥락 해석기(vibe-ctx resolve) project.expectDir. 전환(NSCM) = 종전 cfg.asisOutDir(Doc/asisfacts), 신규(greenfield, generative) = 요구 원장(Doc/spec)
+//   신규 프로젝트 = AS-IS 단계(2) 대상 아님 → AS-IS 원문, AS-IS 사실에서만 나오는 검사(ASIS_ONLY)를 spec 에 넣지 않고 대상 아님 목록(<ID>.plan.json notApplicable, specs/_not_applicable.csv)에 적음
+//   신규 프로젝트 산출 폴더 = 맥락 해석기 genDir, tobeOutDir, tobeDir, e2eOutDir/specs(e2e.config.json 값은 NSCM 경로). 해석 실패 = 종전 값
+const VCX = (() => { try { return require(path.join(__dirname, '..', 'VibeManager', 'vibe-ctx.js')); } catch { return null; } })();
+const CTX = (() => { try { const r = VCX && VCX.resolve({ cwd: process.cwd() }); return r && r.project ? r : null; } catch { return null; } })();
+const IS_NEW = !!(CTX && VCX && (VCX.NEW_KINDS || []).includes(CTX.project.kind));
+const ASIS_STAGE = (() => { try { return CTX && VCX && VCX.stageApplies ? VCX.stageApplies(CTX, 2) : { applies: true, reason: '' }; } catch { return { applies: true, reason: '' }; } })();
+const ASIS_ON = !IS_NEW && ASIS_STAGE.applies !== false;
+if (IS_NEW) { if (CTX.project.expectDir) cfg.asisOutDir = CTX.project.expectDir; if (CTX.genDir) cfg.genOutDir = CTX.genDir; if (CTX.tobeOutDir) cfg.tobeOutDir = CTX.tobeOutDir; if (CTX.tobeDir) cfg.feRoot = CTX.tobeDir; if (CTX.e2eOutDir) cfg.specsDir = path.join(CTX.e2eOutDir, 'specs'); }
+else if (!cfg.asisOutDir && CTX && CTX.project.expectDir) cfg.asisOutDir = CTX.project.expectDir;
+// AS-IS 전용 검사 = 원천이 AS-IS 소스(.cs, designer.cs) 또는 AS-IS 사실 파일(grid_code, endpoints, combo_src, ConditionNotUseList)이거나 AS-IS → TO-BE 대조 원장(카탈로그, 기준표 삭제 행, __asis-mapping__.md)인 검사
+const ASIS_ONLY = [
+  { key: 'popupOnly', check: 'AS-IS 팝업 클래스 안 시트를 메인 그리드에서 뺌', source: 'AS-IS grid_code.csv class, file' },
+  { key: 'asisMapping', check: '__asis-mapping__.md 제외 컨트롤 라벨 검사 뺌', source: 'FE 페이지 __asis-mapping__.md' },
+  { key: 'catalog', check: '조회조건 카탈로그 AS-IS 명칭 → TO-BE 명칭 후보, 삭제 조건 뺌', source: 'Doc/_rules_v2/_mapping/search_conditions*.md' },
+  { key: 'hidden', check: 'AS-IS 숨김 조회조건 라벨 검사 뺌', source: 'AS-IS designer.cs Visibility.Never, props.csv' },
+  { key: 'condCols', check: 'AS-IS SetLayout 조건부 컬럼 누락에서 뺌', source: 'AS-IS grid_code.csv SetLayout, VisibleColumns' },
+  { key: 'headerSpec', check: 'AS-IS 헤더 사양 대조(행 수, 병합 글자, 행 높이)', source: 'AS-IS .cs SetSheetHeaderColumn, ColumnHeaderSpan' },
+  { key: 'dynamicHeader', check: 'AS-IS 기간 타이틀 SP, DB 루프 동적 컬럼', source: 'AS-IS endpoints.csv GetSpdTitle, grid_code DB 루프' },
+  { key: 'condGone', check: 'AS-IS 조회조건 삭제, Sun-Set 확인', source: '조회조건 기준표 search_cond.csv asis_name' },
+  { key: 'divCascade', check: 'AS-IS 콤보 원천 Division 연동(CASCADE)', source: 'AS-IS combo_src.csv filters DIVISION_ID' },
+  { key: 'condNotUse', check: 'AS-IS Condition(F6) 저장 제외 조건', source: 'AS-IS actions.csv ConditionNotUseList.Add' },
+];
+const NA_WHY = `AS-IS 단계 대상 아님(${IS_NEW ? CTX.project.kind + ' ' : ''}${ASIS_STAGE.reason || '신규 프로젝트'})`;
+const naRows = [];
 const a = process.argv.slice(2);
 // 2026-10-20 테스트 모드(화면 성격별 계정 축) — --mode single|admin|division|auto. 명시하면 users.json screens[<메뉴>].mode 에 저장돼 다음 기본값이 된다
 // 2026-10-27 사용자 지시: 기본 = single(ADMIN 또는 PLANNER 계정 1개). admin·division 은 사용자가 화면을 지정할 때만(명부 = 필요 시점에 쓰는 계정 풀)
@@ -120,7 +145,7 @@ for (const id0 of planDirs) {
   // 2026-11-10 T177: 팝업 판정을 시트 이름('popup')만으로 하면 AS-IS 팝업 클래스 안 시트(SSP0024_ItembyDivisionPopup.cs:202 AddSheet 'Project')가
   //   메인 시트로 섞여 _verify 가 없는 탭을 찾다 메인 그리드 161행을 미측정으로 남겼다. AS-IS grid_code.csv 에서 그 시트를 만든 클래스가
   //   팝업(클래스명 Popup·파일 경로 \Popup\)뿐이면 팝업 시트로 본다. 화면(Form) 클래스가 한 번이라도 만든 시트는 그대로 메인.
-  const popupOnly = (() => { try { const gc = readCsv(path.join(path.dirname(cfg.genOutDir), '..', 'Doc', 'asisfacts', 'screens', id, 'grid_code.csv')).filter(r => VARIANT.isCur(r) && r.sheet_hint); const by = {}; for (const r of gc) { const k = r.sheet_hint.toLowerCase(); (by[k] = by[k] || []).push(/popup/i.test(r.class || '') || VARIANT.POPUP_RX.test(r.file || '')); } return new Set(Object.keys(by).filter(k => by[k].every(Boolean))); } catch { return new Set(); } })();
+  const popupOnly = !ASIS_ON ? new Set() : (() => { try { const gc = readCsv(path.join(cfg.asisOutDir, 'screens', id, 'grid_code.csv')).filter(r => VARIANT.isCur(r) && r.sheet_hint); const by = {}; for (const r of gc) { const k = r.sheet_hint.toLowerCase(); (by[k] = by[k] || []).push(/popup/i.test(r.class || '') || VARIANT.POPUP_RX.test(r.file || '')); } return new Set(Object.keys(by).filter(k => by[k].every(Boolean))); } catch { return new Set(); } })();
   const mainSheets = P.sheets.filter(s => !s.popup && s.name !== 'spreadTitle' && !popupOnly.has(String(s.name).toLowerCase()));
   if (P.sheets.some(s => popupOnly.has(String(s.name).toLowerCase()))) console.log(`  ${id}: AS-IS 팝업 클래스 안 시트 메인 제외 — ${P.sheets.filter(s => popupOnly.has(String(s.name).toLowerCase())).map(s => s.name).join(', ')}`);
   // 2026-10-21: FE 시트명(call-proc 경로의 sheet, 예 searchLevel) → admin 시트명(SEARCH_LEVEL). 기대 컬럼은 '실제 조회된 시트' 기준으로 고른다
@@ -129,15 +154,15 @@ for (const id0 of planDirs) {
   const sheetMap = Object.fromEntries(((REG && REG.sheets) || []).filter(x => x.sheetName && x.adminSheetName).map(x => [x.sheetName, x.adminSheetName]));
   // FE 페이지의 __asis-mapping__.md 에서 '제외' 로 닫힌 As-is 컨트롤(dead control·NO-OP 등) — 그 조회조건은 라벨 검사 대상에서 뺀다(어노테이션만)
   const mapMd = REG && REG.feature && REG.pageDir ? path.join(feRoot, 'features', REG.feature, 'src', 'pages', REG.pageDir, '__asis-mapping__.md') : '';
-  const excludedRows = mapMd && fs.existsSync(mapMd) ? fs.readFileSync(mapMd, 'utf8').split(/\r?\n/).filter(l => /^\|/.test(l) && /\|\s*제외\s*\|\s*$/.test(l)) : [];
+  const excludedRows = ASIS_ON && mapMd && fs.existsSync(mapMd) ? fs.readFileSync(mapMd, 'utf8').split(/\r?\n/).filter(l => /^\|/.test(l) && /\|\s*제외\s*\|\s*$/.test(l)) : [];
   //   컨트롤 행(§1 …)만 본다 — §2 이벤트 행의 '제외'(핸들러 본문 공백 등)는 컨트롤 자체는 살아 있으므로 라벨 검사 대상(SCP0100 chkCellQty·cboDisplay 오판 방지)
   const excludedReason = asis => { if (!asis) return ''; const re = new RegExp(`\\b${asis}\\b`, 'i'); const row = excludedRows.find(l => { const cells = l.split('|').map(x => x.trim()).filter(Boolean); return !!cells[1] && /^§1\b/.test(cells[1]) && re.test(cells[1]); }); if (!row) return ''; const cells = row.split('|').map(x => x.trim()).filter(Boolean); return `${cells[0] || ''} ${cells[1] || ''}`.trim().slice(0, 120); };
   const sdPack = path.join(cfg.asisOutDir, 'screens', id);
-  const hidden = asisHiddenControls(sdPack);
+  const hidden = ASIS_ON ? asisHiddenControls(sdPack) : {};
   const menuRow = menu.find(r => up(r.mnu_id) === MENU); const tobeName = menuRow ? (menuRow.mnu_desc || '') : '';
-  const catRows = CATALOG[normLbl(tobeName)] || CATALOG[normLbl(P.asisName)] || [];
-  const condCols = asisConditionalColumns(sdPack);
-  const headerSpec = asisHeaderSpec(sdPack);
+  const catRows = !ASIS_ON ? [] : (CATALOG[normLbl(tobeName)] || CATALOG[normLbl(P.asisName)] || []);
+  const condCols = ASIS_ON ? asisConditionalColumns(sdPack) : [];
+  const headerSpec = ASIS_ON ? asisHeaderSpec(sdPack) : null;
   const condLabels = [...new Set(sheetCols.filter(r => up(r.program_id) === MENU && condCols.includes(up(r.column_name))).map(r => r.column_label_name).filter(Boolean))];
   const SCref = (() => { try { return require(path.join(__dirname, '..', 'Harness', 'lib', 'searchcond')).forScreen(HARNESS_RULES, MENU); } catch { return null; } })();
   // 하네스와 같은 매칭(tools/Harness/lib/searchcond.apply — 유형 호환·라디오 NoName 보완·중복 컨트롤)으로 조회조건 ↔ 기준표 행
@@ -178,6 +203,7 @@ for (const id0 of planDirs) {
   //   As-is Fact Pack 에서 기간형 타이틀 SP(GetSpdTitle → *_3SPAN 등)·grid_code DB루프(DB_DRIVEN 컬럼 생성)를 찾으면 smoke 가
   //   ①정적 메타에 없는 컬럼 binding ≥1 ②사내 배선 타이틀 시트 조회 를 확인한다. 판정 = tools/Harness/lib/dyncol(check.js B27·gap.js 와 동일).
   const dynamicHeader = (() => {
+    if (!ASIS_ON) return null;
     try {
       const DY = require(path.join(__dirname, '..', 'Harness', 'lib', 'dyncol'));
       const asisId = (mapScreen.find(r => up(r.tobe_id) === MENU) || {}).asis_id || id; const sd = path.join(cfg.asisOutDir, 'screens', up(asisId));
@@ -267,17 +293,22 @@ for (const id0 of planDirs) {
   //   종전 tobe_order(하네스 정렬원칙으로 재배열 — Div 맨 앞)는 화면별 확정 순서와 달랐다(SCP0084 Month 먼저). tobe_seq 가 없을 때만 tobe_order
   const seqOf = r => Number(r.tobe_seq || r.tobe_order);
   const condOrder = SCref ? [...new Map(SCref.main.filter(r => r.usage === 'USE' && (r.tobe_seq || r.tobe_order)).sort((x, y) => seqOf(x) - seqOf(y)).map(r => [r.tobe_name, r.tobe_name])).values()] : [];
-  const condGone = SCref ? SCref.main.filter(r => ['DROP', 'SUNSET', 'NOT_MIGRATED', 'BUTTON_AREA', 'IN_CALENDAR', 'COLUMN_PERSONAL', 'COMMON_BUTTON'].includes(r.usage) && r.asis_name && r.asis_name !== '-' && !SCref.main.some(u => u.usage === 'USE' && normLbl(u.tobe_name) === normLbl(r.asis_name))).map(r => ({ name: r.asis_name, usage: r.usage })) : [];
+  const condGone = ASIS_ON && SCref ? SCref.main.filter(r => ['DROP', 'SUNSET', 'NOT_MIGRATED', 'BUTTON_AREA', 'IN_CALENDAR', 'COLUMN_PERSONAL', 'COMMON_BUTTON'].includes(r.usage) && r.asis_name && r.asis_name !== '-' && !SCref.main.some(u => u.usage === 'USE' && normLbl(u.tobe_name) === normLbl(r.asis_name))).map(r => ({ name: r.asis_name, usage: r.usage })) : [];
   // 2026-10-27: Division 연동 조회조건(CASCADE) — AS-IS 콤보 원천이 DIVISION_ID 로 거르는 조회조건 → 계획 fields 의 라벨로
-  const comboSrc = readCsv(path.join(sdPack, 'combo_src.csv')).filter(r => r.target_kind === 'SEARCH');
+  const comboSrc = !ASIS_ON ? [] : readCsv(path.join(sdPack, 'combo_src.csv')).filter(r => r.target_kind === 'SEARCH');
   const nrmL = t => String(t || '').toLowerCase().replace(/[^a-z0-9가-힣]/g, '');
   const divCascade = [...new Set(comboSrc.filter(r => /DIVISION_ID/i.test(r.filters || '') && !/division/i.test(r.target)).map(r => r.label))]
     .map(l => { const f = fieldsPlan.find(f => [f.label].concat(f.labels || []).some(x => nrmL(x) === nrmL(l))); return f ? (f.labels && f.labels.length ? f.labels : [f.label]) : [l]; });
   const divLabels = (fieldsPlan.find(f => /^div/i.test(String(f.label || '').trim())) || {}).labels || ['Div', 'Division', 'Div.'];
   // 2026-10-30 G3: AS-IS 가 Condition(F6) 저장에서 제외한 조건(ConditionNotUseList.Add(ctl) · BaseForm OnClickConditionButton) — TO-BE 공용 personalizeCondition 이 이를 저장하면 FAIL(SCP0111 PlanDate·PlanType)
-  const condNotUse = readCsv(path.join(sdPack, 'actions.csv')).filter(r => /ConditionNotUseList\.Add/.test(r.target || '')).map(r => String(r.value || '').replace(/[()\s]/g, ''))
+  const condNotUse = !ASIS_ON ? [] : readCsv(path.join(sdPack, 'actions.csv')).filter(r => /ConditionNotUseList\.Add/.test(r.target || '')).map(r => String(r.value || '').replace(/[()\s]/g, ''))
     .filter(Boolean).map(ctl => { const f = fieldsPlan.find(x => x.asis === ctl); return { asis: ctl, key: f ? f.key : '', labels: f ? (f.labels && f.labels.length ? f.labels : [f.label]) : [] }; });
-  const plan = { id, mode, modeSource, menuId: MENU, divCascade, divLabels, condOrder, condGone, condNotUse, page: P.page, routePath: P.routePath, asisName: P.asisName, fields: fieldsPlan, sheetMap, condCols, condLabels, headerSpec, catalogScreen: catRows.length ? (tobeName || P.asisName) : '', asisMapping: mapMd && fs.existsSync(mapMd) ? path.relative(feRoot, mapMd) : '', buttons: P.buttons, mainSheets: mainSheets.map(s => ({ name: s.name, key: s.key, labels: s.labels.slice(0, 40) })), popupSheets: P.sheets.filter(s => s.popup).map(s => s.name), hasSave: P.hasSave, hasSpreadTitle: P.hasSpreadTitle, procs: P.procs, expectedCols, hasMeta, dynamicHeader, sample: { div: sample['DIV'] || cfg.defaultDivision, item: sample['ITEM_ID'] || '', site: sample['SCM_SITE_ID'] || '', project: sample['PROJECT_CODE'] || '', account: sample.account || sample['테스트계정'] || cfg.defaultAccount }, accounts: accs.map(x => Object.assign({ id: x.id, name: x.name || '', groups: x.groups, divisions: x.divisions, roles: x.roles || {}, roleNote: x.roleNote || '', admin: x.adminAlso, adminOf: x.adminOf || [], screenGroup: (x.screens || {})[MENU] || (x.screens || {})[id] || '', source: x.source || 'accounts.json' }, accountTruth(x))), accountSource: USERS ? 'users.json' : 'accounts.json', expectedBtnsByGroup: Object.fromEntries(Object.entries(expectedBtnsByGroup).map(([k, v]) => [k, [...v]])), menuBtnCodes, menuAuth: menu.length ? 'menu.csv' : '', authSource: { groups: ugUser.length ? 'user_group_user.csv' : '', menus: ugMenu.length ? 'user_group_menu.csv' : '', buttons: authRows.length ? 'btn_auth.csv' : '' } };
+  // 2026-12-05 VMO 20261205161957_SELF: AS-IS 전용 검사 값 → 켜진 검사(asisOnly.active). 신규 프로젝트 = 넣지 않은 검사를 대상 아님 목록(notApplicable)에 적음
+  const asisVal = { popupOnly: [...popupOnly], asisMapping: excludedRows, catalog: catRows, hidden: Object.keys(hidden), condCols, headerSpec, dynamicHeader, condGone, divCascade, condNotUse };
+  const asisActive = ASIS_ONLY.filter(c => { const v = asisVal[c.key]; return Array.isArray(v) ? v.length > 0 : !!v; }).map(c => c.key);
+  const notApplicable = ASIS_ON ? [] : ASIS_ONLY.map(c => ({ key: c.key, check: c.check, source: c.source, reason: NA_WHY }));
+  for (const n of notApplicable) naRows.push([id, MENU, n.key, n.check, n.source, n.reason]);
+  const plan = { id, mode, modeSource, menuId: MENU, asisOnly: { applies: ASIS_ON, active: asisActive, expectDir: cfg.asisOutDir }, notApplicable, divCascade, divLabels, condOrder, condGone, condNotUse, page: P.page, routePath: P.routePath, asisName: P.asisName, fields: fieldsPlan, sheetMap, condCols, condLabels, headerSpec, catalogScreen: catRows.length ? (tobeName || P.asisName) : '', asisMapping: mapMd && fs.existsSync(mapMd) ? path.relative(feRoot, mapMd) : '', buttons: P.buttons, mainSheets: mainSheets.map(s => ({ name: s.name, key: s.key, labels: s.labels.slice(0, 40) })), popupSheets: P.sheets.filter(s => s.popup).map(s => s.name), hasSave: P.hasSave, hasSpreadTitle: P.hasSpreadTitle, procs: P.procs, expectedCols, hasMeta, dynamicHeader, sample: { div: sample['DIV'] || cfg.defaultDivision, item: sample['ITEM_ID'] || '', site: sample['SCM_SITE_ID'] || '', project: sample['PROJECT_CODE'] || '', account: sample.account || sample['테스트계정'] || cfg.defaultAccount }, accounts: accs.map(x => Object.assign({ id: x.id, name: x.name || '', groups: x.groups, divisions: x.divisions, roles: x.roles || {}, roleNote: x.roleNote || '', admin: x.adminAlso, adminOf: x.adminOf || [], screenGroup: (x.screens || {})[MENU] || (x.screens || {})[id] || '', source: x.source || 'accounts.json' }, accountTruth(x))), accountSource: USERS ? 'users.json' : 'accounts.json', expectedBtnsByGroup: Object.fromEntries(Object.entries(expectedBtnsByGroup).map(([k, v]) => [k, [...v]])), menuBtnCodes, menuAuth: menu.length ? 'menu.csv' : '', authSource: { groups: ugUser.length ? 'user_group_user.csv' : '', menus: ugMenu.length ? 'user_group_menu.csv' : '', buttons: authRows.length ? 'btn_auth.csv' : '' } };
   fs.writeFileSync(path.join(specs, `${id}.plan.json`), JSON.stringify(plan, null, 2), 'utf8');
   const relLib = path.relative(specs, path.join(__dirname, 'lib', 'crud')).replace(/\\/g, '/');
   const head = `// 자동 생성 — tools/E2E/gen-e2e.js (${new Date().toISOString().slice(0, 10)}) · 원천: Doc/gen/${id}/e2e_plan.json · 손으로 고치지 말고 룰/플랜을 고칠 것\nimport { test, expect } from '${path.relative(specs, path.join(__dirname, 'fixtures', 'test')).replace(/\\/g, '/')}';\nimport * as fs from 'node:fs';\nconst PLAN = JSON.parse(fs.readFileSync(__dirname + '/${id}.plan.json', 'utf8'));\nconst MENU = ${J(MENU)};\n`;
@@ -556,9 +587,13 @@ const mergeIdx = (file, head, rowsNew, col) => {
   atomicWrite(file, '﻿' + head + '\n' + lines.join('\n') + '\n');
   return lines.length;
 };
-let idxTotal = 0, mtxTotal = 0;
+let idxTotal = 0, mtxTotal = 0, naTotal = 0;
 withIdxLock(() => {
   idxTotal = mergeIdx(path.join(specs, '_index.csv'), 'asis_id,menu_id,name,fields,main_sheets,has_save,meta_cols,accounts,sample_account,sample_div,mode', idxRows, 1);
   mtxTotal = mergeIdx(path.join(specs, '_matrix.csv'), 'menu_id,account,groups,division,role', matrixRows, 0);
+  // 2026-12-05 VMO 20261205161957_SELF: 대상 아님 목록(신규 프로젝트에서 넣지 않은 AS-IS 전용 검사). 전환 프로젝트는 파일이 없으면 만들지 않음
+  const naFile = path.join(specs, '_not_applicable.csv');
+  if (!ASIS_ON || fs.existsSync(naFile)) { const q = v => /[",\r\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v); naTotal = mergeIdx(naFile, 'asis_id,menu_id,check_key,check,source,reason', naRows.map(r => r.map(q)), 0); }
 });
 console.log(`스펙 ${idxRows.length}화면 × 4(smoke·crud·auth·authcrud) → ${specs}  (계정×DIV 매트릭스 ${matrixRows.length}행 · 색인 전체 ${idxTotal}화면/${mtxTotal}행)`);
+if (!ASIS_ON) console.log(`AS-IS 전용 검사 대상 아님 ${naRows.length}행(${NA_WHY}) → ${path.join(specs, '_not_applicable.csv')} (전체 ${naTotal}행)`);

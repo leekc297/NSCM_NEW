@@ -1,0 +1,40 @@
+{
+  "id": "20261205053859_SELF",
+  "at": "2026-12-05T05:38:59+09:00",
+  "ms": 1796416739194,
+  "source": "self",
+  "status": "pending",
+  "sig": "구현 a actions.csv guard 열 if choose 조건 채우기",
+  "title": "구현 A actions.csv guard 열(if, choose 조건) 채우기",
+  "evidence": "factpack.js emitScriptRows 의 guard = '' · pb_parse.py:476~608 analyze_body 는 GuardStack 으로 조건을 기록",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/parser/factpack.js"
+  ],
+  "before_after": "guard 빈 값 → 액션 줄을 감싼 if/elseif/else/choose case 조건 문자열",
+  "verify": "node factpack.js --screen w_cm_master_070 --print actions.csv 에서 w_common_r12.srw:157 ue_retrieve 안 액션 행 guard 열. 지금 값 = 빈 값(05:38 측정), 기대값 = 'm_menu.m_p.m_retrieve.enabled = false' 같은 조건 있음",
+  "rollback": "해당 함수 변경 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230921_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

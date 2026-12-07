@@ -36,6 +36,13 @@ try:
 except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 OUT_DIR = os.path.join(ROOT, 'Doc', 'verify', 'sources')
 RECV = r'C:\TRANFILE\RECEIVE'
+# 개선안 20261205161955_SELF: 아래 원천 3개 = AS-IS 결함, 갭 분석 문서(전환 프로젝트 NSCM 몫). AS-IS 단계(2) 대상 아님(신규 프로젝트)이면
+#   원천 경로를 명령 인자로 주지 않은 한 '대상 아님' 1줄, 종료 코드 0(기대값은 요구 원장 ctx expectDir 에서 읽음)
+try:
+    from vibe_ctx import resolve as _vc_resolve, stage_applies as _vc_stage
+    _VC = _vc_resolve(); EXPECT_DIR = _VC['project']['expectDir']; _ST2 = _vc_stage(_VC, 2)
+    ASIS_NA = '' if _ST2.get('applies', True) else '대상 아님(%s)' % (_ST2.get('reason') or '신규 프로젝트, 플랜 3.8.2')
+except Exception: EXPECT_DIR, ASIS_NA = os.path.join(ROOT, 'Doc', 'asisfacts'), ''
 
 # key → 원천 정의. tables: 시트명 → {header: 헤더 행 번호 목록(2단 헤더는 2개 · 아래 행 우선), id_col: 행 ID 로 쓸 열 이름, id_prefix}
 SOURCES = {
@@ -473,6 +480,9 @@ def main():
     for k in SOURCES:
         ap.add_argument(f'--{k}', help=f'{k} 원천 xlsx 경로(기본 {SOURCES[k]["path"]})')
     a = ap.parse_args()
+    if ASIS_NA and not any(getattr(a, k) for k in SOURCES):
+        print(f'AS-IS 결함, 갭 분석 원천 추출 {ASIS_NA} · 기대값 원천 = 요구 원장 {EXPECT_DIR}')
+        return 0
     baseline_dm = set()
     bp = os.path.join(ROOT, 'Doc', 'verify', 'defects_baseline.csv')
     if os.path.exists(bp):

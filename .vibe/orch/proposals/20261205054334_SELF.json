@@ -1,0 +1,37 @@
+{
+  "id": "20261205054334_SELF",
+  "at": "2026-12-05T05:43:34+09:00",
+  "ms": 1796417014044,
+  "source": "self",
+  "status": "pending",
+  "sig": "팩 시험 t_packs.js rn 이 축 대표 n팩 외 팩을 실패로 판정",
+  "title": "팩 시험 t_packs.js R1 이 축 대표 7팩 외 팩을 실패로 판정",
+  "evidence": "tools/VibeManager/test/t_packs.js 67줄 팩마다 p.ok, 68~69줄 packs 이름 집합 === contract_v1.json axes nscm 7개. 20261204230932_SELF 가 15회 넘게 묶음 끝 게이트에서 이 시험으로 되돌려짐(proposal history 00:05~05:26)",
+  "targets": [
+    "tools/VibeManager/test/t_packs.js",
+    "tools/packs/selftest_all.js",
+    "tools/packs/contract_v1.json"
+  ],
+  "before_after": "축마다 NSCM 팩 1개, 팩 이름 집합 7개 고정 → 축별 허용 팩 목록(axes[].packs) 기준으로 이름 대조, R1 은 축 대표 7팩 존재 + 추가 팩 ok 로 판정. 20261205023633_SELF 와 대상 일부 같음(t_packs.js 추가)이라 dupOf 안 씀",
+  "verify": "node tools/VibeManager/test/t_packs.js tools/VibeManager : 반영 전 미측정(다른 팩 동시 반영 중, 코드상 sp-first 가 있으면 FAIL) → 반영 뒤 FAIL 0. node tools/packs/selftest_all.js --only sp-first --no-run : 지금 05:42 errors ['축 devMode 팩 이름 db-first 과 다름(sp-first)'] → 반영 뒤 ok true",
+  "rollback": "세 파일 .bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 07:43:26",
+      "by": "VMO",
+      "what": "반영 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261204230932_SELF): 팩 일괄 검사기와 t_packs.js 가 축 대표 팩 이름(db-first)과 다른 sp-first 를 실패로 판정 / node tools/packs/selftest_all.js --only sp-first --no-run 07:42 → errors ['축 devMode 팩 이름 db-first 과 다름(sp-first)'] · selftest_all.js 75줄 · t_packs.js 68~69줄"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230932_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

@@ -303,13 +303,15 @@ def guard_servers(where):
     return rc
 
 
-def preflight_open(mid, _once=None, _guard=None):
+def preflight_open(mid, _once=None, _guard=None, _gap=None):
     """2026-11-20 A1 진입 확인 선행: 본 측정 전에 화면을 1번 열어 본다(Doc/e2e/specs/_open.spec.ts → Doc/verify/<ID>/open_check.json).
     열리지 않으면 원인별로 1번 고친 뒤 다시 본다 — 공용 파일 없음(vite 'Failed to resolve import') = screen_sync.py --deps-only · BE 응답 없음 = 서버 확인.
     그래도 안 열리면 False(측정 시작 안 함). 확인 도구 자체가 실패하면(결과 파일 없음) True(종전처럼 진행 · 본 시험이 진입 실패를 기록)
     2026-12-03 개선안 20261202141408_VISION: 화면 없음(notFound, 권한 있음)은 고칠 것 없이 같은 방법을 다시 부르지 않는다(65초 × 2 같은 결과) → 1번만 확인하고 진입 실패.
-    _once, _guard = 자기 시험용 가짜(호출 횟수 확인)"""
+    2026-12-04 개선안 20261203042419_SELF: 화면 없음(권한 있음)이면 디스크 화면 폴더와 실행 중 Vite 화면 목록(vite_registry_gap)을 대조해 빠진 폴더를 'Vite 재시작 필요' 사유로 남김(재시작은 안 함).
+    _once, _guard, _gap = 자기 시험용 가짜(호출 횟수 확인 · _gap 없이 _once 만 주면 Vite 대조 안 함)"""
     guard = _guard or guard_servers
+    gap_fn = _gap or (None if _once else vite_registry_gap)
     p = os.path.join(ROOT, 'Doc', 'verify', mid, 'open_check.json'); e2e_out = os.path.join(ROOT, 'Doc', 'verify', mid, 'e2e', 'open')
     env = dict(os.environ, VERIFY_ID=mid, VERIFY_RUN_ID=time.strftime('%Y%m%d%H%M%S'), E2E_RESULTS=e2e_out, PLAYWRIGHT_JSON_OUTPUT_NAME=os.path.join(e2e_out, 'results.json'))
     def once():
@@ -333,19 +335,22 @@ def preflight_open(mid, _once=None, _guard=None):
         print(f'[WARN] 진입 확인 결과 없음(_open.spec 실행 실패) — 종전처럼 측정 진행', flush=True); return True
     if j.get('ok'):
         return True
-    def add_route(j):   # 2026-12-03 개선안 20261202141409_VISION: 메뉴 경로, 화면 폴더 대조를 사유와 open_check.json 에 남김(자기 시험 가짜 호출은 파일에 쓰지 않음)
-        try:
-            j['route'] = open_route(mid)
-        except Exception as e:
-            j['route'] = {'state': '', 'error': str(e)[:200]}
+    def save_check(j, what):
         if not _once and os.path.exists(p):
             try:
                 with open(p, 'w', encoding='utf-8') as _h:
                     json.dump(j, _h, ensure_ascii=False, indent=1)
             except OSError as e:
-                print(f'[WARN] open_check.json route 기록 실패 {e}', flush=True)
+                print(f'[WARN] open_check.json {what} 기록 실패 {e}', flush=True)
+    def add_route(j):   # 2026-12-03 개선안 20261202141409_VISION: 메뉴 경로, 화면 폴더 대조를 사유와 open_check.json 에 남김(자기 시험 가짜 호출은 파일에 쓰지 않음)
+        try:
+            j['route'] = open_route(mid)
+        except Exception as e:
+            j['route'] = {'state': '', 'error': str(e)[:200]}
+        save_check(j, 'route')
         return j
     add_route(j)
+    vtail = ''
     fe = j.get('feError') or ''
     if 'Failed to resolve import' in fe:
         print(f'[진입 확인] {mid}: FE 변환 오류 — {fe[:200]} → 빠진 공용 파일 받기(screen_sync.py --deps-only)', flush=True)
@@ -353,7 +358,16 @@ def preflight_open(mid, _once=None, _guard=None):
     elif j.get('beDown'):
         print(f'[진입 확인] {mid}: BE 응답 없음 → 서버 확인 뒤 다시', flush=True); guard('진입 확인 재시도')
     elif j.get('notFound') and j.get('authorized'):
-        print(f'[ERROR] [진입 실패] {mid}: {open_fail_why(j)} · 같은 방법 재확인 안 함 — 화면 진입 실패로 처리 · CheckList 측정을 시작하지 않음(원장은 직전 판 유지) · Doc/verify/{mid}/open_check.json', flush=True)
+        try:
+            g = gap_fn(mid) if gap_fn else None
+        except Exception as e:
+            print(f'[WARN] [진입 확인] {mid}: FE 개발 서버 화면 목록 대조 실패 {str(e)[:200]}', flush=True); g = None
+        if g and g.get('missing'):
+            vtail = f" · FE 개발 서버 화면 목록에 없음 {', '.join(g['missing'])} (디스크 {g['disk']}, 서버 {g['server']}) → Vite 재시작 필요(server_guard.py --ports 5173)"
+            print(f'[진입 확인] {mid}:{vtail[2:]}', flush=True)
+            j['viteMissing'] = g
+            save_check(j, 'viteMissing')
+        print(f'[ERROR] [진입 실패] {mid}: {open_fail_why(j)}{vtail} · 같은 방법 재확인 안 함 — 화면 진입 실패로 처리 · CheckList 측정을 시작하지 않음(원장은 직전 판 유지) · Doc/verify/{mid}/open_check.json', flush=True)
         return False
     else:
         print(f"[진입 확인] {mid}: {open_fail_why(j)} → 1번 더 확인", flush=True)
@@ -378,6 +392,38 @@ def open_fail_why(j):
         _tail = route_why(_rt) if isinstance(_rt, dict) and _rt.get('state') else '메뉴 ROUTE_PATH 와 FE 화면 폴더 index.ts, FE 개발 서버 반영 확인'
         return f"화면 없음(Not Found 표시 · 권한은 있음 · 사용자 {j.get('user', '')} · {j.get('url', '')}) · {_tail}"
     return f"권한 안내 또는 Home 으로 돌아감(사용자 {j.get('user', '')} · {j.get('url', '')})"
+
+
+VITE_REG_URL = 'http://127.0.0.1:5173/src/mdi/viewRegistry.tsx'
+VITE_REG_RE = re.compile(r'\.\./\.\./\.\./\.\./features/[^"?]*index\.ts')
+
+
+def vite_registry_gap(mid, _disk=None, _body=None):
+    """2026-12-04 개선안 20261203042419_SELF(사건 20261202_140229_R1_SSP0046): Vite 가 11-23 에 떠서 12-02 에 생긴 화면 폴더
+    shipment-request-ssp0046 을 viewRegistry 목록(145)에 넣지 않아 404 가 났다(디스크 146). 재기동 뒤 146=146.
+    (1) nscm-fe/features/*/src/pages/*/index.ts 디스크 목록 (2) 실행 중 Vite 의 viewRegistry.tsx 변환 응답(시간 제한 10초) 안 '../../../../features/…/index.ts' 목록.
+    디스크에만 있는 폴더 → {'missing': ['<도메인>/<폴더>'], 'disk': N, 'server': M}. 응답 실패, 응답에 목록 0건이면 None(판단 안 함). 재시작은 안 함.
+    mid 는 호출 위치 표시용. _disk(상대 경로 목록), _body(응답 본문) = 자기 시험용 가짜"""
+    if _disk is None:
+        feat = os.path.join(ROOT, 'nscm-fe', 'features')
+        _disk = []
+        for d in (sorted(os.listdir(feat)) if os.path.isdir(feat) else []):
+            pg = os.path.join(feat, d, 'src', 'pages')
+            for f in (sorted(os.listdir(pg)) if os.path.isdir(pg) else []):
+                if os.path.isfile(os.path.join(pg, f, 'index.ts')):
+                    _disk.append(f'features/{d}/src/pages/{f}/index.ts')
+    if _body is None:
+        try:
+            with urllib.request.urlopen(VITE_REG_URL, timeout=10) as r:
+                _body = r.read().decode('utf-8', 'replace')
+        except Exception:
+            return None
+    srv = {m[len('../../../../'):] for m in VITE_REG_RE.findall(_body or '')}
+    if not srv:
+        return None
+    disk = set(_disk)
+    miss = sorted(disk - srv)
+    return {'missing': ['/'.join(x.split('/')[1:5:3]) for x in miss], 'disk': len(disk), 'server': len(srv)}
 
 
 def open_route(mid):
@@ -572,6 +618,19 @@ def selftest():
         chk('진입 확인: 권한 없음, Home 으로 돌아감 = 1번 더 확인(2번), 진입 실패', _r == (False, 2))
         _r = _pf(dict(_oc, notFound=True, authorized=False))
         chk('진입 확인: Not Found 지만 권한 없음 = 종전대로 2번', _r == (False, 2))
+        # 2026-12-04 개선안 20261203042419_SELF: 디스크 146 / Vite 응답 145 = 차이 1건(shipment-request-ssp0046) · 응답 실패 = None
+        _dk = [f'features/scm/src/pages/p{i:03d}/index.ts' for i in range(145)] + ['features/ssp/src/pages/shipment-request-ssp0046/index.ts']
+        _bd = ''.join(f'"../../../../features/scm/src/pages/p{i:03d}/index.ts": () => import("../../../../features/scm/src/pages/p{i:03d}/index.ts?t=1"),\n' for i in range(145))
+        _vg = vite_registry_gap('SSP0046', _disk=_dk, _body=_bd)
+        chk('Vite 목록 대조: 디스크 146, 서버 145 = 빠진 폴더 1건', _vg == {'missing': ['ssp/shipment-request-ssp0046'], 'disk': 146, 'server': 145})
+        chk('Vite 목록 대조: 응답 실패(본문 없음) = None', vite_registry_gap('SSP0046', _disk=_dk, _body='') is None)
+        import contextlib, io
+        _cnt = [0]
+        def _fk():
+            _cnt[0] += 1; return dict(_oc)
+        with contextlib.redirect_stdout(io.StringIO()) as _so:
+            _rc = preflight_open('SSP0046', _once=_fk, _guard=lambda w: 0, _gap=lambda m: _vg)
+        chk('진입 확인: 화면 없음 + Vite 목록에 빠짐 = Vite 재시작 필요 사유, 확인 1번', _rc is False and _cnt[0] == 1 and 'Vite 재시작 필요' in _so.getvalue() and '디스크 146, 서버 145' in _so.getvalue())
     finally:
         shutil.rmtree(_d, ignore_errors=True)
     chk('11-25 SCP0028 표본(e2e_tests 97, e2e 키 없음) = 빈틈 1건', len(timing_gaps({'e2e_tests': 97, 'stage_min': {'pre': 10.2, 'post': 8.1}, 'unattributed_min': 37.9})) == 1)
@@ -630,16 +689,17 @@ def selftest():
             chk0 = _TM['stage'] == 'pre'
             _TM.update(mid='', rows=[], stage='pre', stage_t0=0.0, stage_wall={})
             class _R: returncode = 0
-            timing_call('engine_selfcheck.py', lambda: _R, lambda r: r.returncode); _live0 = _has(TIMING_LIVE)
+            # 2026-12-04 개선안 20261202141410_VISION_2: 순서 = 화면 소스 받기 → 진입 확인 → 엔진 점검
+            _ret = timing_call('screen_sync.py', lambda: 0); _live0 = _has(TIMING_LIVE)
             _TM['mid'] = 'ZZZ0001'
-            _ret = timing_call('screen_sync.py', lambda: 0)
             _op = timing_call('진입 확인', lambda: True, lambda r: 0 if r else 7)
+            timing_call('engine_selfcheck.py', lambda: _R, lambda r: r.returncode)
             try:
                 timing_call('예외 표본', lambda: 1 / 0); _exc = False
             except ZeroDivisionError:
                 _exc = True
         _rw = _TM['rows']
-        chk('시작 구간 3행 pre 단계(엔진 점검, 화면 소스 받기, 진입 확인 · rc 0)', chk0 and [(r[0], r[1], r[4]) for r in _rw[:3]] == [('pre', 'engine_selfcheck.py', 0), ('pre', 'screen_sync.py', 0), ('pre', '진입 확인', 0)] and _ret == 0 and _op is True)
+        chk('시작 구간 3행 pre 단계(화면 소스 받기, 진입 확인, 엔진 점검 · rc 0)', chk0 and [(r[0], r[1], r[4]) for r in _rw[:3]] == [('pre', 'screen_sync.py', 0), ('pre', '진입 확인', 0), ('pre', 'engine_selfcheck.py', 0)] and _ret == 0 and _op is True)
         chk('시작 구간: 화면ID 를 모르는 행은 메모리에만 있다가 다음 기록에 함께 씀', not _live0 and _has(TIMING_LIVE))
         chk("시작 구간: 예외는 그대로 올리고 rc 'ERROR' 행", _exc and _rw[3][4] == 'ERROR')
         with contextlib.redirect_stdout(io.StringIO()):
@@ -651,7 +711,15 @@ def selftest():
     finally:
         ROOT = _root; _TM.clear(); _TM.update(_tm); shutil.rmtree(_d, ignore_errors=True)
     _mn = src[src.index('\ndef main():'):]
-    chk('시작 구간 3곳이 timing_call 로 기록, --resume-docs 는 docs 단계', all(_mn.count(f"timing_call('{n}'") == 1 for n in ('engine_selfcheck.py', 'screen_sync.py', '진입 확인')) and "if a.resume_docs:\n        _TM['stage'] = 'docs'" in _mn)
+    _eg = src[src.index('\ndef engine_gate('):src.index('\ndef run_mode_keep(')]
+    chk('시작 구간 3곳이 timing_call 로 기록(엔진 점검은 engine_gate 안), --resume-docs 는 docs 단계', all(_mn.count(f"timing_call('{n}'") == 1 for n in ('screen_sync.py', '진입 확인')) and _eg.count("timing_call('engine_selfcheck.py'") == 1
+        and "timing_call('engine_selfcheck.py'" not in _mn and "if a.resume_docs:\n        _TM['stage'] = 'docs'" in _mn
+        and "\n        _gr = engine_gate()" in _mn[_mn.find("if a.resume_docs:\n        _TM['stage'] = 'docs'"):][:400])
+    # 2026-12-04 개선안 20261202141410_VISION_2: main 안 순서 = 소스 받기 → 진입 확인 → (진입 실패면 생략 행) → 엔진 점검
+    _i_ss, _i_op = _mn.find("timing_call('screen_sync.py'"), _mn.find("timing_call('진입 확인'")
+    _i_sk, _i_eg = _mn.find("engine_gate('진입 실패')"), _mn.find("\n    _gr = engine_gate()\n")
+    chk('시작 구간 순서: 소스 받기 → 진입 확인 → 엔진 점검(진입 실패면 return 7 전에 생략 행)', -1 < _i_ss < _i_op < _i_sk < _i_eg and _mn.count('engine_gate(') == 3
+        and "engine_gate('진입 실패')" in _mn[_i_op:_mn.find('return 7', _i_op)] and 'run_mode_restore(_rmf, _rm_prev)' in _mn[_i_eg:_i_eg + 300])
     chk('E2E 차례 실행도 timing_add 로 기록', "timing_add('playwright (E2E 차례 실행)'" in src and "timing_add('e2e_shard (E2E 나눠 실행)'" in src)
     # 2026-12-01 개선안 20261130215841_VISION_2: 엔진 점검 차단 = 13(종료 코드 3 과 나눔), 차단 표시 켜짐, 화면 기록은 쓰지 않음
     global GATE_BLOCKED
@@ -660,19 +728,52 @@ def selftest():
         ROOT = _d; sys.argv = ['run_verify.py', 'ZZZ0001']; GATE_BLOCKED = False
         class _Bad: returncode = 1; stdout = '[selfcheck] full · JS_SYNTAX 0(신규 0) · GEN_SMOKE 2(신규 2)\n  [신규 실패] GEN_SMOKE: MS1 ' + 'x' * 300 + '\n  [신규 실패] GEN_SMOKE: MS2'; stderr = ''
         subprocess.run = lambda *x, **k: _Bad
+        _TM.update(mid='', rows=[], stage='pre', stage_t0=0.0, stage_wall={})
         _buf = io.StringIO()
         with contextlib.redirect_stdout(_buf):
-            _rc13 = main()
+            _rc13 = engine_gate()   # 2026-12-04 개선안 20261202141410_VISION_2: 점검이 진입 확인 뒤로 옮겨져 main() 대신 점검 함수를 직접 부름
         _fl = [x for x in _buf.getvalue().splitlines() if x.startswith('[FAIL]')]
         chk('엔진 점검 차단 문구 = 검사 이름, 첫 신규 실패 160자, 건수', _fl == ['[FAIL] 엔진 점검 차단: GEN_SMOKE MS1 ' + 'x' * 156 + '(2건)'])
         chk('신규 실패 1건 = 건수 없음', gate_block_line('[selfcheck] A 1(신규 1)\n  [신규 실패] A: b', '', 1) == '[FAIL] 엔진 점검 차단: A b')
         chk('신규 실패 줄 없음 = 종료 코드와 마지막 출력 줄', gate_block_line('', 'Traceback\nKeyError: 1\n', 1) == '[FAIL] 엔진 점검 차단: 검사 이름 없음 KeyError: 1(점검 종료 코드 1)')
         chk('엔진 점검 차단 = 13, 차단 표시, 화면 기록 없음, 단계 이름 있음', _rc13 == 13 and GATE_BLOCKED and not os.path.exists(os.path.join(_d, 'Doc')) and STEP_OF_RC.get(13) == '엔진 점검 차단')
+        # 2026-12-04 개선안 20261202141410_VISION_2: 진입 실패 = 엔진 점검 미호출, '엔진 점검 생략(진입 실패)' 행(rc 0)만
+        GATE_BLOCKED = False; _calls = []
+        subprocess.run = lambda *x, **k: (_calls.append(x), _Bad)[1]
+        _TM.update(mid='', rows=[], stage='pre', stage_t0=0.0, stage_wall={})
+        with contextlib.redirect_stdout(io.StringIO()):
+            _rsk = engine_gate('진입 실패')
+        chk('진입 실패 = 엔진 점검 미호출, 생략 행 1건(rc 0), 차단 아님', _rsk == 0 and not _calls and not GATE_BLOCKED and [(r[0], r[1], r[4]) for r in _TM['rows']] == [('pre', '엔진 점검 생략(진입 실패)', 0)])
+        _pm = os.path.join(_d, 'rm.json')
+        with open(_pm, 'wb') as _f:
+            _f.write(b'{"mode": "full"}')
+        _pv = run_mode_keep(_pm)
+        with open(_pm, 'wb') as _f:
+            _f.write(b'{"mode": "only"}')
+        run_mode_restore(_pm, _pv); _back = open(_pm, 'rb').read()
+        run_mode_restore(_pm, run_mode_keep(os.path.join(_d, 'none.json')))
+        chk('엔진 점검 차단 = run_mode.json 기록 전 내용으로 되돌림, 없던 파일은 지움', _back == b'{"mode": "full"}' and not os.path.exists(_pm))
     finally:
         subprocess.run = _sr; ROOT = _root; GATE_BLOCKED = _gb; sys.argv = _av; _TM.clear(); _TM.update(_tm)
         if _sk is not None:
             os.environ['VERIFY_SKIP_SELFCHECK'] = _sk
         shutil.rmtree(_d, ignore_errors=True)
+    # 2026-12-04 개선안 20261202140851_INC: 종료 코드 7 갈래. 진입 확인 실패 = 멈춘 단계 '진입 확인', 판정 실패 = 종전 '판정(judge)'(임시 폴더 result.json)
+    _d = tempfile.mkdtemp(); _root = ROOT; _av = list(sys.argv); _sa = STOP_AT['step']
+    try:
+        ROOT = _d; sys.argv = ['run_verify.py', 'ZZZ0001']
+        _rj = os.path.join(_d, 'Doc', 'verify', 'ZZZ0001', 'run_verify.result.json')
+        STOP_AT['step'] = ''; write_envelope(7); _j7 = json.load(open(_rj, encoding='utf-8'))
+        chk('종료 코드 7 판정 실패 = 멈춘 단계 판정(judge), 종전 why 그대로', _j7.get('why') == 'exit 7 — 멈춘 단계: 판정(judge)' and _j7.get('stop_step') == '판정(judge)' and _j7.get('state') == 'failed')
+        STOP_AT['step'] = '진입 확인'; write_envelope(7); _j7 = json.load(open(_rj, encoding='utf-8'))
+        chk('종료 코드 7 진입 확인 실패 = 멈춘 단계 진입 확인(판정 아님)', _j7.get('why') == 'exit 7 — 멈춘 단계: 진입 확인' and _j7.get('stop_step') == '진입 확인' and _j7.get('state') == 'failed')
+        STOP_AT['step'] = ''; write_envelope(13); _j7 = json.load(open(_rj, encoding='utf-8'))
+        chk('다른 종료 코드(13) = 종료 코드 표 단계', _j7.get('stop_step') == '엔진 점검 차단')
+    finally:
+        ROOT = _root; sys.argv = _av; STOP_AT['step'] = _sa
+        shutil.rmtree(_d, ignore_errors=True)
+    _mn = open(os.path.abspath(__file__), encoding='utf-8').read()
+    chk("진입 확인 실패 return 7 직전에 STOP_AT '진입 확인' 기록(1곳)", _mn.count("lambda r: 0 if r else 7):\n                STOP_AT['step'] = '진입 확인'") == 1)
     # 2026-12-01 개선안 20261130161443_SELF_2(R310): AS-IS 연결 순서, 대응표와 사내 메뉴 명칭 대조
     chk('AS-IS 연결: SYS0016 = SCM0010(사용자가 정한 연결)', asis_of('SYS0016') == 'SCM0010')
     _first = {}
@@ -1454,6 +1555,50 @@ def e2e_shard_merge(paths, out):
     e2e_shard.merge_reports(paths, out)
 
 
+def engine_gate(skip=''):
+    """2026-11-11 EN-00 엔진 변경 게이트(검증 도구가 바뀌었으면 전체 검사, 아니면 빠른 검사). 반환 13 = 차단, 0 = 통과.
+    2026-12-04 개선안 20261202141410_VISION_2: 시작 구간 순서 = 소스 받기 → 진입 확인 → 엔진 점검. 진입 실패면 점검 결과를 쓸 곳이 없으므로
+    점검을 돌리지 않고 _timing.csv 에 '엔진 점검 생략(<skip>)' 행(rc 0)만 남긴다(13:58 SSP0046 실행 76.1초 낭비)"""
+    global GATE_BLOCKED
+    if skip:
+        timing_call(f'엔진 점검 생략({skip})', lambda: 0)
+        return 0
+    _sc = timing_call('engine_selfcheck.py', lambda: subprocess.run([sys.executable, os.path.join(HERE, 'engine_selfcheck.py'), '--if-changed'], capture_output=True, text=True, encoding='utf-8', errors='replace',
+                      env=dict(os.environ, VM_TEST_PRIORITY='normal')), lambda r: r.returncode)   # 2026-11-30: CheckList 가 이 점검을 기다리므로 우선순위를 낮추지 않음(세션이 따로 돌리는 점검만 낮춤)
+    print((_sc.stdout or '').rstrip())
+    if _sc.returncode:
+        if os.environ.get('VERIFY_SKIP_SELFCHECK') == '1':
+            print('[WARN] 엔진 변경 게이트 실패를 VERIFY_SKIP_SELFCHECK=1 로 우회 — 이번 결과는 검증 도구 결함의 영향을 받을 수 있음')
+        else:
+            print(gate_block_line(_sc.stdout, _sc.stderr, _sc.returncode))
+            print('[INFO] 검증 도구를 고친 뒤 다시 실행(python tools/Harness/verify/engine_selfcheck.py)')
+            GATE_BLOCKED = True  # 게이트 차단은 화면에 대한 판정이 아니다 — run_mode·결과 봉투를 덮어쓰지 않는다(11-11 SSP0005 봉투 덮어쓰기 사고)
+            return 13  # 2026-12-01 개선안 20261130215841_VISION_2: 3(--only 로 잴 시험 없음)과 나눔 — checklist_run.py 가 재시도·분류를 하지 않음
+    return 0
+
+
+def run_mode_keep(p):
+    """2026-12-04 개선안 20261202141410_VISION_2: 엔진 점검이 run_mode.json 기록 뒤로 옮겨짐 → 기록 전 내용(없으면 None)을 잡아 두었다가 차단 때 되돌림"""
+    try:
+        with open(p, 'rb') as f:
+            return f.read()
+    except OSError:
+        return None
+
+
+def run_mode_restore(p, prev):
+    """엔진 점검 차단 때 run_mode.json 을 이번 실행 전 상태로(없던 파일이면 지움). 실패해도 차단 종료 코드는 그대로"""
+    try:
+        if prev is None:
+            if os.path.exists(p):
+                os.remove(p)
+        else:
+            with open(p, 'wb') as f:
+                f.write(prev)
+    except OSError as e:
+        print(f'[WARN] 실행 모드 기록 되돌리기 실패({type(e).__name__}) · {p}', flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('menu_id')
@@ -1470,21 +1615,13 @@ def main():
     mid = a.menu_id.upper()  # (run_mode 기록이 mid 를 먼저 쓴다 — 2026-11-08 12:2x NameError 수정)
     # 2026-11-11 EN-00 엔진 변경 게이트: 검증 도구가 마지막 전체 통과 뒤 바뀌었으면 전체 검사(tsc·selftest), 아니면 빠른 검사 —
     #   미정의 이름·문법 오류·제어 문자·스펙 파일 급감을 E2E 를 띄우기 전에 잡는다(11-10 --only 3건이 E2E 직전 NameError 로 중단 · T220).
-    #   실패하면 실행하지 않는다(run_mode·결과 봉투 기록 전에 검사). 우회는 VERIFY_SKIP_SELFCHECK=1(사유를 로그에 남김)
+    #   실패하면 실행하지 않는다(결과 봉투 기록 안 함, run_mode 는 되돌림). 우회는 VERIFY_SKIP_SELFCHECK=1(사유를 로그에 남김)
+    #   2026-12-04 개선안 20261202141410_VISION_2: 점검 자리 = 진입 확인 뒤(engine_gate). --resume-docs 만 이 자리
     if a.resume_docs:
         _TM['stage'] = 'docs'   # 2026-11-30 개선안 20261130100354_SELF: 문서만 다시 만드는 실행에 pre 행이 생기면 orch-vision.js 가 측정으로 세므로 docs 로 적음
-    _sc = timing_call('engine_selfcheck.py', lambda: subprocess.run([sys.executable, os.path.join(HERE, 'engine_selfcheck.py'), '--if-changed'], capture_output=True, text=True, encoding='utf-8', errors='replace',
-                      env=dict(os.environ, VM_TEST_PRIORITY='normal')), lambda r: r.returncode)   # 2026-11-30: CheckList 가 이 점검을 기다리므로 우선순위를 낮추지 않음(세션이 따로 돌리는 점검만 낮춤)
-    print((_sc.stdout or '').rstrip())
-    if _sc.returncode:
-        if os.environ.get('VERIFY_SKIP_SELFCHECK') == '1':
-            print('[WARN] 엔진 변경 게이트 실패를 VERIFY_SKIP_SELFCHECK=1 로 우회 — 이번 결과는 검증 도구 결함의 영향을 받을 수 있음')
-        else:
-            print(gate_block_line(_sc.stdout, _sc.stderr, _sc.returncode))
-            print('[INFO] 검증 도구를 고친 뒤 다시 실행(python tools/Harness/verify/engine_selfcheck.py)')
-            global GATE_BLOCKED
-            GATE_BLOCKED = True  # 게이트 차단은 화면에 대한 판정이 아니다 — run_mode·결과 봉투를 덮어쓰지 않는다(11-11 SSP0005 봉투 덮어쓰기 사고)
-            return 13  # 2026-12-01 개선안 20261130215841_VISION_2: 3(--only 로 잴 시험 없음)과 나눔 — checklist_run.py 가 재시도·분류를 하지 않음
+        _gr = engine_gate()   # 문서만 다시 만드는 실행은 진입 확인이 없으므로 종전 자리(run_mode·결과 봉투 기록 전)에서 점검
+        if _gr:
+            return _gr
     if a.static:
         a.skip_e2e = True
     only = {x.strip().upper() for x in a.only.split(',') if x.strip()}
@@ -1501,9 +1638,10 @@ def main():
         if RS['on'] and RS['p']['vars'].get('only') is not None:
             only = set(RS['p']['vars']['only'])  # 수정분 재점검이 원장 비교로 넓힌 범위(facts 단계 끝 값)
     # 2026-11-08: 실행 모드 기록 — CheckList 요약 시트가 '부분 재판정(--only …)' 임을 표기해 판 수치 오독을 막는다(사용자 11-07 '판 생성이 목적 아님')
+    _rmf = os.path.join(ROOT, 'Doc', 'verify', mid, 'run_mode.json')
+    _rm_prev = run_mode_keep(_rmf)   # 2026-12-04 개선안 20261202141410_VISION_2: 엔진 점검 차단 때 되돌릴 기록 전 내용
     try:
         os.makedirs(os.path.join(ROOT, 'Doc', 'verify', mid), exist_ok=True)
-        _rmf = os.path.join(ROOT, 'Doc', 'verify', mid, 'run_mode.json')
         # T790(2026-12-01 SCP0028 T-a9985ef6 F4 호출 기록 판정 사라짐 · SSP0014 해소 원장 다시 고정): 문서만 다시 만드는 실행(--resume-docs)이 측정 시각(at)을 문서 시각으로 바꿔
         #   그 뒤 판정 반입이 앞 측정의 호출 기록(calls/*.json)을 지난 실행으로 버렸다 → 측정 기록이 있으면 그대로 둔다
         if not (a.resume_docs and os.path.exists(_rmf)):
@@ -1589,9 +1727,16 @@ def main():
     if not only and not a.static and os.environ.get('VERIFY_PREFLIGHT', 'on') != 'off':
         try:
             if not timing_call('진입 확인', lambda: preflight_open(mid), lambda r: 0 if r else 7):
+                STOP_AT['step'] = '진입 확인'   # 2026-12-04 개선안 20261202140851_INC: 종료 코드 7 은 판정 단계와 같이 씀 → result.json 멈춘 단계를 '진입 확인'으로 적음
+                engine_gate('진입 실패')   # 2026-12-04 개선안 20261202141410_VISION_2: 측정을 시작하지 않으므로 엔진 점검 생략(행만 남김)
                 return 7
         except Exception as _e:
             print(f'[WARN] 진입 확인 실행 오류({type(_e).__name__}: {str(_e)[:120]}) — 종전처럼 측정 진행', flush=True)
+    # 2026-12-04 개선안 20261202141410_VISION_2: 엔진 점검 = 진입 확인 뒤(진입 성공, 진입 확인을 하지 않는 --only, --static, VERIFY_PREFLIGHT=off)
+    _gr = engine_gate()
+    if _gr:
+        run_mode_restore(_rmf, _rm_prev)   # 차단은 화면 판정이 아니므로 run_mode.json 을 이번 실행 전 상태로(결과 봉투는 GATE_BLOCKED 로 안 씀)
+        return _gr
     # 2026-11-12 T253(사용자 상시 지시 — DB 실행 5분 이상 알림 · 30분 이상 종료): 감시가 없으면 띄운다. 세부 수에 넣지 않는 보조 호출(실패해도 체인 계속)
     # 2026-11-25 개선안 20261123223110_SELF_5(규칙 R65 'CheckList 시작 때 켜지고 끝나면 꺼짐'): 이번 실행이 띄운 감시 pid 를 기억했다가
     #   마지막 단계 뒤 finally 에서 그 감시만 끈다(--stop-watch --pid). 다른 CheckList 가 실행 중이면 db_orphan_sessions.py 가 끄지 않는다
@@ -2452,6 +2597,14 @@ def main_docs(py, mid, asis, a, only):
 
 
 STEP_OF_RC = {2: '인자', 3: 'E2E 판정(결과 파일 없음)', 4: 'E2E 잠금(다른 E2E 실행 중)', 5: 'E2E 서버 미기동', 6: 'AS-IS 사실 보강·원장·사전 작업', 7: '판정(judge)', 8: '문서 생성', 9: '대조표 추적', 10: '검사기 회귀 오라클 위반(문서는 생성됨)', 13: '엔진 점검 차단'}
+# 2026-12-04 개선안 20261202140851_INC: 진입 확인 실패도 종료 코드 7(checklist_run, row_run 이 7 로 읽음 · 코드는 그대로)이라
+#   result.json 이 '멈춘 단계: 판정(judge)' 로 적었다 → 멈춘 곳을 실행 중에 적어 두고 봉투 why, stop_step 에 씀
+STOP_AT = {'step': ''}
+
+
+def stop_step(rc):
+    """result.json 멈춘 단계. 실행 중 적은 단계(진입 확인)가 있으면 그것, 없으면 종료 코드 표"""
+    return STOP_AT['step'] or STEP_OF_RC.get(rc, '?')
 
 
 GATE_BLOCKED = False
@@ -2478,7 +2631,7 @@ def write_envelope(rc):
             pass
     base = {'producer': 'run_verify', 'id': mid, 'skip_e2e': skip, 'started': started}  # started = 정합검증 시작 시각(verify_if_stale 최신 판정 기준, 2026-10-28)
     if rc != 0 and rc != 10:  # rc 10 = (2026-11-05 까지) 문서까지 만든 뒤 게이트 위반 — 2026-11-06 부터는 rc 0 + warnings[]
-        envelope.write(out, dict(base, state='error' if rc in (2, 3, 4, 5) else 'failed', verdict=None, why=f"exit {rc} — 멈춘 단계: {STEP_OF_RC.get(rc, '?')}",
+        envelope.write(out, dict(base, state='error' if rc in (2, 3, 4, 5) else 'failed', verdict=None, why=f"exit {rc} — 멈춘 단계: {stop_step(rc)}", stop_step=stop_step(rc),
                                  evidence=[{'kind': 'exec', 'ref': 'tools/Harness/verify/run_verify.py'}]))
         return
     import make_verify_docs as mvd

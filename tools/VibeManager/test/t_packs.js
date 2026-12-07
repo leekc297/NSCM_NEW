@@ -4,7 +4,8 @@
 //     F1 형식 검사 음성 사례(가짜 pack.json, 임시 폴더): 축 없음, 필수 계약 없음, 팩 이름 다름, selftest 파일 없음, members 파일 없음 = FAIL
 //     F2 같은 뜻 키(pack, requires_tools, entry.selftest)를 받음. skills, members 빈칸은 keyGaps, --strict 면 FAIL
 //     F3 contracts 에 적고 함수가 null 인 계약 = 미검증 계약(FAIL 아님)
-//     R1 실제 7팩: pack.json 검사와 팩 selftest 실행 결과 팩별 PASS(contract_v1.json axes 7축 팩 이름 전부 있음)
+//     R1 실제 팩 전부(NSCM 7팩 + P7 새 팩): pack.json 검사와 팩 selftest 실행 결과 팩별 PASS(contract_v1.json axes 7축 NSCM 팩 이름 전부 있음,
+//        새 팩은 NSCM 팩 이름 규칙만 빼고 판정, 2026-12-05 개선안 20261204230934_SELF)
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -64,9 +65,22 @@ const lines = String(r.stdout || '').split(/\r?\n/);
 const packs = lines.filter(l => l.startsWith('PACK ')).map(l => { try { return JSON.parse(l.slice(5)); } catch { return null; } }).filter(Boolean);
 const resLine = lines.find(l => l.startsWith('RESULT '));
 let res = null; try { res = JSON.parse(resLine.slice(7)); } catch { }
-for (const p of packs) ok(p.ok, `R1 팩 ${p.name}(${p.axis}) selftest ${p.run ? `종료 코드 ${p.run.code} ${Math.round(p.run.ms / 100) / 10}s` : '실행 안 함'}${p.errors.length ? ' 오류 ' + p.errors.join(' / ') : ''}`);
+// 2026-12-05 개선안 20261204230934_SELF: P7 새 팩(축마다 NSCM 기본 팩 밖의 팩)도 검사. selftest_all.js 의 '축 팩 이름 nscm 과 다름' 오류는
+//   NSCM 기본 팩 이름 규칙이라 새 팩에서는 빼고 판정(그 외 오류, selftest 종료 코드는 그대로 판정). NSCM 7팩은 이름 규칙까지 그대로 판정
+const nscmOf = Object.fromEntries(cv.axes.map(a => [a.key, a.nscm]));
+const isNscm = p => nscmOf[p.axis] === p.name;
+const nameRule = p => e => !isNscm(p) && e === `축 ${p.axis} 팩 이름 ${nscmOf[p.axis]} 과 다름(${p.name})`;
+const realErr = p => (p.errors || []).filter(e => !nameRule(p)(e));
+for (const p of packs) { const er = realErr(p); ok(!er.length, `R1 팩 ${p.name}(${p.axis}${isNscm(p) ? ', NSCM' : ', 새 팩'}) selftest ${p.run ? `종료 코드 ${p.run.code} ${Math.round(p.run.ms / 100) / 10}s` : '실행 안 함'}${er.length ? ' 오류 ' + er.join(' / ') : ''}`); }
 const want = cv.axes.map(a => a.nscm).sort();
-ok(res && res.ok && r.status === 0 && packs.map(p => p.name).sort().join() === want.join(), `R1 팩 ${res ? `${res.pass}/${res.packs}` : '결과 줄 없음'} · 기대 ${want.length}팩 · 종료 코드 ${r.status}${r.error ? ' ' + r.error.code : ''}`);
+const nscmPacks = packs.filter(isNscm), newPacks = packs.filter(p => !isNscm(p));
+const allOk = packs.length > 0 && packs.every(p => !realErr(p).length);
+// selftest_all.js 종료 코드: 새 팩 중 이름 규칙 오류가 남은 팩이 있으면 1, 없으면 0
+// 2026-12-05 사용자 지시 'BATCH 반복 수행 보완': 개선안 20261204233547_SELF(axes[].packs 이름도 통과)가 반영되면 이름 오류 0, 종료 코드 0 이 되는데
+//   종전 기대값(새 팩이 있으면 1)이 그대로라 15:48 묶음 끝 판정에서 먼저 종료한 3건(000556, 000549, 233547)이 함께 되돌려짐. 반영 전, 뒤 둘 다 맞게 이름 오류 수로 기대값을 정함
+const nameErrN = newPacks.filter(p => (p.errors || []).some(nameRule(p))).length;
+const wantStatus = nameErrN ? 1 : 0;
+ok(res && allOk && r.status === wantStatus && nscmPacks.map(p => p.name).sort().join() === want.join() && res.missingPacks.length === 0, `R1 팩 ${packs.filter(p => !realErr(p).length).length}/${packs.length}(NSCM ${nscmPacks.length}, 새 팩 ${newPacks.length}) · 기대 NSCM ${want.length}팩 · 종료 코드 ${r.status}(기대 ${wantStatus})${r.error ? ' ' + r.error.code : ''}`);
 
 console.log(`결과 PASS ${passes} FAIL ${fails}`);
 if (fails) console.log('SOME FAIL');

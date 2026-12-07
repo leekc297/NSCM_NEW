@@ -1,0 +1,13 @@
+2026-12-04 12:30 P5 GATE_PASS 게이트 1~6, 팩 selftest 통과(개선안 20261204122402_SELF)
+- 실행 전 확인: 12:26 python 프로세스 0개(CheckList, 검증 실행 없음)
+- 팩 selftest: pack_selftest.json 11:58:47~11:59:20, 종료 코드 0, 팩 7/7 통과
+- 게이트 1: gate1_run_all.txt 11:59:27~12:01:23, 파일 219/219, PASS 5148, FAIL 0
+- 게이트 2: gate2_selfcheck.txt 12:25:51~12:27:32, inventory_check.py 종료 코드 0, engine_selfcheck.py 종료 코드 0, 검사 10종 0건(신규 0), selftest JS 49개, PY 100개(DB 필요 4개 미실행)
+- 게이트 3: gate3_paths.json 12:27:35, 3경우 키 33, 종전 계산 대비 차이 0. 기준 대비 rulesDir 1키 차이로 3경우 종료 코드 1, 파일 pass false. p1_paths_diff.js 154줄이 이 차이만으로 1 을 돌려줌. 원인은 P5 밖 개선안 20261202120659_SELF(package.json rulesDir 기본값)이고 P4 GATE_PASS 4줄과 같은 차이. P5 원인 차이 0
+- 게이트 4: gate4_factpack.json 12:27:47~12:28:41, 재생성 종료 코드 0, 생성 77개 기준과 같음, 다름 0, 기준에 없는 생성 0, pass true. 지금 폴더 다름 2개(DMF0042 edit_expect.csv, lock_rules.csv, 수정 00:24:44)는 P5 시작 전 P5 밖 잠금 규칙 개선안 원인
+- 게이트 5: gate5_ledger.json 12:28:52~12:29:13, SCP0005 1357행, DMF0042 2685행, SSP0014 1068행, 2회 행 차이 0, P4 다시 판정 행 수와 차이 0, Doc/verify/<ID>/verify_ledger.csv sha256 전후 같음, pass true
+- 게이트 6: gate6_assets.json 11:59:22, P5 원인 이름 차이 0, 해시 차이 0, 해석기와 디스크 불일치 0
+- 결과 폴더 밖 변경: 12:29:18 다시 잼(항목 17 080753_SELF 추가, 18, 19 포함). P5 밖 변경 33건 = changed_files 합 33건(git status 1, 백업 커밋 8c2624d71 32), 차이 0
+- Git 동작 차이: 12:29:18 git 설정 값 12:09:16 대비 차이 0, project.json git sha256 같음, 원격 기록 같음
+- 실패 항목 나눔: 다른 작업 원인 2건(게이트 3 rulesDir, 게이트 4 DMF0042 2개), 검사 도구 부산물 2건(Doc/verify/_engine_selfcheck.json 12:27:32 게이트 2 가 씀, Doc/_doc_style/git_same.md.style.csv), P5 결과 결함 0건
+- 게이트 7(NSCM 화면 1개 CheckList 판정 건수 전후)은 사용자 확인 대기

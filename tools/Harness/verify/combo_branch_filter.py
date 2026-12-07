@@ -21,6 +21,13 @@ try:
     import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
 except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 sys.path.insert(0, HERE)
+# 기대값 원천(개선안 20261205161955_SELF): 전환 = ctx expectDir(Doc/asisfacts, 종전 값), 신규(greenfield, generative) = 요구 원장.
+#   AS-IS 단계(2) 대상 아님이면 AS-IS SP 원문을 읽지 않고 빈 결과 + '대상 아님' 1줄, 종료 코드 0
+try:
+    from vibe_ctx import resolve as _vc_resolve, stage_applies as _vc_stage
+    _VC = _vc_resolve(); EXPECT_DIR = _VC['project']['expectDir']; _ST2 = _vc_stage(_VC, 2)
+    ASIS_NA = '' if _ST2.get('applies', True) else '대상 아님(%s)' % (_ST2.get('reason') or '신규 프로젝트, 플랜 3.8.2')
+except Exception: EXPECT_DIR, ASIS_NA = os.path.join(ROOT, 'Doc', 'asisfacts'), ''
 
 ATTR = re.compile(r"\b(?:\w+\.)?ATTRIBUTE3\s*(<>|!=|=)\s*'([^']*)'", re.I)
 
@@ -55,7 +62,9 @@ def branch_filter(sql, code):
 
 
 def resolve(menu):
-    fp = os.path.join(ROOT, 'Doc', 'asisfacts', 'screens', menu, 'combo_src.csv')
+    if ASIS_NA:  # AS-IS SP 분기 필터 = 요구 원장에 없는 AS-IS 소스 사실
+        return []
+    fp = os.path.join(EXPECT_DIR, 'screens', menu, 'combo_src.csv')
     if not os.path.exists(fp):
         return []
     import facts_combosrc as fc
@@ -66,7 +75,7 @@ def resolve(menu):
         for r in csv.DictReader(f):
             if re.match(r'UP_FX_Get\w+DataList', r.get('sp') or '') and r.get('code'):
                 # 2026-12-02 T807(SSP0005 EG-36e64c07 'EE 없음 판정필요'): BigFilter 를 거치지 않고 공용 콤보 SP 를 바로 부르는 조건도 @Code 분기 원문의 필터를 읽는다
-                mp = os.path.join(ROOT, 'Doc', 'asisfacts', 'db', 'modules', f"dbo.{r['sp']}.sql")
+                mp = os.path.join(EXPECT_DIR, 'db', 'modules', f"dbo.{r['sp']}.sql")
                 if os.path.exists(mp):
                     sql = open(mp, encoding='utf-8-sig', errors='ignore').read()
                     flt = branch_filter(sql, r['code'])
@@ -81,7 +90,7 @@ def resolve(menu):
             if not spec or spec[0] >= len(sets) or not sets[spec[0]]:
                 continue
             sp, sp_code, _ = sets[spec[0]]
-            mp = os.path.join(ROOT, 'Doc', 'asisfacts', 'db', 'modules', f'dbo.{sp}.sql')
+            mp = os.path.join(EXPECT_DIR, 'db', 'modules', f'dbo.{sp}.sql')
             if not os.path.exists(mp):
                 continue
             sql = open(mp, encoding='utf-8-sig', errors='ignore').read()
@@ -122,6 +131,10 @@ END"""
 if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == '--selftest':
         sys.exit(selftest())
+    if ASIS_NA:  # stdout 은 JSON 소비자용이라 빈 목록, 안내는 stderr
+        print(f'combo_branch_filter: {ASIS_NA}', file=sys.stderr)
+        print('[]')
+        sys.exit(0)
     if len(sys.argv) < 2:
         print(__doc__)
         sys.exit(2)

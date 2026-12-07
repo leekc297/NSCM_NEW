@@ -1,0 +1,77 @@
+﻿요구 원장 파일,요구 원장 열,Fact Pack 종류,Fact Pack 범위,Fact Pack 열,일치,비고
+(공통),row_status,,,,요구 원장 전용,초안/확정/미해결. 확정 행만 판정 기준
+(공통),source_id,,,,요구 원장 전용,sources.csv source_id 참조
+(공통),raw,actions.csv,screen,raw,같은 이름,원천 문서 원문. Fact Pack 은 소스 원문
+screens.csv,screen_id,_index.csv,screens_index,screen_id,같은 이름,요소 키
+screens.csv,name,dbmeta_dbo_TB_FX_MenuItemInfo.csv,screen,Title,이름 다름,
+screens.csv,kind,,,,요구 원장 전용,greenfield/conversion. project.json screens.greenfield 와 같은 뜻(3.8.4절)
+screens.csv,menu_path,,,,요구 원장 전용,MenuItemInfo PrntMenuID 를 따라 Title 을 이은 값과 비교
+screens.csv,parent_menu,dbmeta_dbo_TB_FX_MenuItemInfo.csv,screen,PrntMenuID,이름 다름,
+screens.csv,sort_order,dbmeta_dbo_TB_FX_MenuItemInfo.csv,screen,SortOrder,이름 다름,
+screens.csv,auth_groups,dbmeta_dbo_TB_FX_GroupMenuAuth.csv,screen,GroupID,이름 다름,여러 행 GroupID 를 세미콜론으로 묶은 값
+screens.csv,pattern,,,,요구 원장 전용,
+controls.csv,screen_id,controls.csv,top,screen_id,같은 이름,screen 범위 controls.csv 는 폴더 이름이 화면ID
+controls.csv,name,controls.csv,screen,name,같은 이름,
+controls.csv,type,controls.csv,screen,type,같은 이름,Fact Pack 값 = WinForms 클래스 이름. 값 대응은 AS-IS 언어 팩이 정함
+controls.csv,label,props.csv,screen,value,이름 다름,prop=Text 행
+controls.csv,parent,controls.csv,screen,parent,같은 이름,
+controls.csv,required_flag,,,,요구 원장 전용,
+controls.csv,default_value,,,,요구 원장 전용,
+controls.csv,seq,props.csv,screen,value,이름 다름,prop=TabIndex 행
+controls.csv,combo_source,combo_src.csv,screen,sp,이름 다름,코드 그룹은 combo_src.csv code
+grid_columns.csv,screen_id,_index.csv,screens_index,screen_id,같은 이름,screen 범위 grid_columns_asis.csv 는 폴더 이름이 화면ID
+grid_columns.csv,sheet,grid_columns_asis.csv,screen,sheet,같은 이름,
+grid_columns.csv,column,grid_columns_asis.csv,screen,column,같은 이름,
+grid_columns.csv,label,grid_columns_asis.csv,screen,label,같은 이름,
+grid_columns.csv,sort,grid_rule.csv,screen,sort,같은 이름,
+grid_columns.csv,cell_type,grid_columns_asis.csv,screen,cell_type,같은 이름,
+grid_columns.csv,decimals,grid_columns_asis.csv,screen,decimals,같은 이름,
+grid_columns.csv,max_length,grid_columns_asis.csv,screen,max_length,같은 이름,
+grid_columns.csv,width,grid_columns_asis.csv,screen,width,같은 이름,
+grid_columns.csv,halign,grid_columns_asis.csv,screen,halign,같은 이름,
+grid_columns.csv,visible,grid_columns_asis.csv,screen,visible,같은 이름,
+grid_columns.csv,editable,edit_expect.csv,screen,existing_row,이름 다름,신규 행은 edit_expect.csv new_row
+grid_columns.csv,sum,,,,요구 원장 전용,
+grid_columns.csv,fixed,dbmeta_dbo_SCM_MST_SHEET_COLUMNS.csv,screen,FIXED_FLAG,이름 다름,
+grid_columns.csv,data_sort,dbmeta_dbo_SCM_MST_SHEET_COLUMNS.csv,screen,DATA_SORT_METHOD_CODE,이름 다름,
+actions.csv,screen_id,actions.csv,screen,screen_id,같은 이름,
+actions.csv,target,actions.csv,screen,target,같은 이름,
+actions.csv,event,events.csv,screen,event,같은 이름,
+actions.csv,seq,actions.csv,screen,stmt_no,이름 다름,
+actions.csv,kind,actions.csv,screen,kind,같은 이름,요구 원장 값 = 조회/저장/삭제/팝업/업로드/출력/기타
+actions.csv,endpoint,actions.csv,screen,endpoint,같은 이름,
+actions.csv,guard,actions.csv,screen,guard,같은 이름,
+actions.csv,meaning,actions.csv,screen,meaning,같은 이름,
+validations.csv,screen_id,_index.csv,screens_index,screen_id,같은 이름,screen 범위 cell_prereq.csv 는 폴더 이름이 화면ID
+validations.csv,target,cell_prereq.csv,screen,target,같은 이름,
+validations.csv,seq,,,,요구 원장 전용,
+validations.csv,scope,cell_prereq.csv,screen,scope,같은 이름,
+validations.csv,cond_kind,cell_prereq.csv,screen,cond_kind,같은 이름,
+validations.csv,cond,cell_prereq.csv,screen,cond,같은 이름,
+validations.csv,min,cell_rules.csv,screen,min,같은 이름,
+validations.csv,max,cell_rules.csv,screen,max,같은 이름,
+validations.csv,msg,cell_prereq.csv,screen,msg,같은 이름,
+data.csv,table,append_tables.csv,screen,table,같은 이름,AS-IS 테이블 구조는 Fact Pack 밖(AS-IS DB 팩)
+data.csv,column,,,,요구 원장 전용,
+data.csv,data_type,,,,요구 원장 전용,
+data.csv,length,,,,요구 원장 전용,
+data.csv,scale,,,,요구 원장 전용,
+data.csv,nullable,,,,요구 원장 전용,
+data.csv,pk,,,,요구 원장 전용,
+data.csv,fk,,,,요구 원장 전용,
+data.csv,constraint,,,,요구 원장 전용,
+data.csv,screen_id,,,,요구 원장 전용,
+rules.csv,screen_id,sort_rules.csv,screen,screen_id,같은 이름,
+rules.csv,rule_kind,,,,요구 원장 전용,잠금 = lock_rules.csv. 색 = color_rules.csv. 정렬 = sort_rules.csv
+rules.csv,target,lock_rules.csv,screen,control,이름 다름,
+rules.csv,seq,,,,요구 원장 전용,
+rules.csv,columns,lock_rules.csv,screen,columns,같은 이름,색 규칙은 color_rules.csv columns
+rules.csv,cond,lock_rules.csv,screen,cond,같은 이름,색 규칙은 color_rules.csv cond
+rules.csv,effect,lock_rules.csv,screen,locked,이름 다름,색 규칙은 color_rules.csv color_edit
+rules.csv,auth_group,dbmeta_dbo_TB_FX_GroupMenuAuth.csv,screen,GroupID,이름 다름,
+sources.csv,source_id,,,,요구 원장 전용,
+sources.csv,file,actions.csv,screen,file,같은 이름,
+sources.csv,page,,,,요구 원장 전용,
+sources.csv,section,actions.csv,screen,line,이름 다름,
+sources.csv,doc_kind,,,,요구 원장 전용,
+sources.csv,sha256,files.csv,screen,sha256,같은 이름,

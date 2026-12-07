@@ -1,0 +1,41 @@
+{
+  "id": "20261205102751_SELF",
+  "at": "2026-12-05T10:27:51+09:00",
+  "ms": 1796434071985,
+  "source": "self",
+  "status": "pending",
+  "sig": "selftest_all.js 축 팩 이름 검사가 samwon 팩을 fail 로 셈",
+  "title": "selftest_all.js 축 팩 이름 검사가 SAMWON 팩을 FAIL 로 셈",
+  "evidence": "node tools/packs/selftest_all.js --only sp-first,mssql,express-mssql --no-run (10:27:25) → sp-first '축 devMode 팩 이름 db-first 과 다름(sp-first)', express-mssql '축 tobeBe 팩 이름 springboot35-mybatis 과 다름', tobe-db/mssql '축 tobeDb 팩 이름 oracle19c 과 다름'. selftest_all.js 75줄이 contract_v1.json axes[].nscm 한 값과만 비교함",
+  "targets": [
+    "tools/packs/selftest_all.js",
+    "tools/packs/contract_v1.json"
+  ],
+  "before_after": "축마다 NSCM 팩 이름 1개만 허용 → pack.json project 값이 있는 팩(PartnerERP_SAMWON)은 axes[].nscm 비교를 건너뛰거나 axes[].packs 목록으로 허용",
+  "verify": "node tools/packs/selftest_all.js --no-run : 지금 SOME FAIL(4팩 중 3팩 이름 오류) → 기대 이름 오류 0건",
+  "rollback": "selftest_all.js 75줄 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230932_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

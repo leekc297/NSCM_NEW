@@ -1,0 +1,27 @@
+{
+  "id": "20261204191841_INC",
+  "at": "2026-12-04T19:18:41+09:00",
+  "ms": 1796379521569,
+  "source": "incident",
+  "status": "pending",
+  "sig": "un 형식을 고친 뒤 카드 완료 수 n 와 batch.json endedn n 이 달라 완료 수 다름 경고가 날 수 있음",
+  "title": "U37 형식을 고친 뒤 카드 완료 수(44)와 batch.json endedN(41)이 달라 완료 수 다름 경고가 날 수 있음",
+  "evidence": "ui.json batch done 44 total 45(19:17), batch.json endedN 41, order 45. 지금은 id 가 빈 값이라 orch-usercheck.js:1114 비교가 돌지 않음",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/orch-batch.js"
+  ],
+  "before_after": "카드 done(orch-batch.js view 가 ended 행으로 셈)과 endedN 의 셈 기준이 같은지 확인. 다르면 비교 기준을 view 와 같은 ended 셈으로 맞춤",
+  "verify": "반영 전 미측정. 이번 개선안을 반영한 뒤 10분 동안 S13|U37|done|B20261203_REGROUP_PV 경고가 나는지 확인",
+  "rollback": "비교 기준 변경 줄을 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261204_190147_R12_ALL_2",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

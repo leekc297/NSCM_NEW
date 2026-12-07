@@ -15,11 +15,20 @@ except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.ab
 HERE = os.path.dirname(os.path.abspath(__file__))
 DOC = os.path.join(ROOT, 'Doc')
 py = sys.executable
+# 개선안 20261205161955_SELF: FE 폴더 = ctx tobeDir(NSCM = nscm-fe, 종전 값). 대조표 기대값 원천 = 전환 AS-IS 액션(actions.csv),
+#   신규(AS-IS 단계 대상 아님) = 요구 원장 ctx expectDir(mapping_trace.py 가 읽음). FE 폴더가 아직 없으면 화면 0
+try:
+    from vibe_ctx import resolve as _vc_resolve, stage_applies as _vc_stage
+    _VC = _vc_resolve(); EXPECT_DIR = _VC['project']['expectDir']; FE_DIR = _VC['tobeDir']; _ST2 = _vc_stage(_VC, 2)
+    ASIS_NA = '' if _ST2.get('applies', True) else '대상 아님(%s)' % (_ST2.get('reason') or '신규 프로젝트, 플랜 3.8.2')
+except Exception: EXPECT_DIR, FE_DIR, ASIS_NA = os.path.join(ROOT, 'Doc', 'asisfacts'), os.path.join(ROOT, 'nscm-fe'), ''
 
 
 def pages():
     out = {}
-    base = os.path.join(ROOT, 'nscm-fe', 'features')
+    base = os.path.join(FE_DIR, 'features')
+    if not os.path.isdir(base):
+        return out
     for feat in os.listdir(base):
         pd = os.path.join(base, feat, 'src', 'pages')
         if not os.path.isdir(pd): continue
@@ -59,13 +68,14 @@ def main():
                      'r6': s['unverified_reasons'].get('TODO', 0) + s['unverified_reasons'].get('NOPATH', 0) + s['unverified_reasons'].get('R6', 0) + s['unverified_reasons'].get('R6k', 0),
                      'instances': s.get('instances', 0), 'work_open': wl.get('open', 0), 'suspect': wl.get('suspect_not_implemented', 0), 'work_by_type': ' '.join(f'{k}:{v}' for k, v in sorted((wl.get('by_type') or {}).items())), 'todo': (s.get('instance_result') or {}).get('TODO', 0), 'nopath': (s.get('instance_result') or {}).get('NOPATH', 0), 'notrun': (s.get('instance_result') or {}).get('NOT_RUN', 0), 'syn_bad': sum(1 for x in syn if x['verdict'] not in ('OK', 'UNKNOWN')), 'syn_checked': len(syn)})
         if i % 20 == 0: print(f'  {i}/{len(menus)}')
+    os.makedirs(os.path.join(DOC, 'verify'), exist_ok=True)  # 개선안 20261205161955_SELF: 신규 프로젝트 첫 실행(Doc/verify 없음)
     cols = ['menu_id', 'page', 'rows', 'fe_rows', 'action_rows', 'fe_mapping_missing', 'done', 'fail', 'unverified', 'notimpl', 'na', 'r6', 'instances', 'work_open', 'suspect', 'work_by_type', 'notrun', 'nopath', 'todo', 'syn_bad', 'syn_checked', 'error']
     with open(os.path.join(DOC, 'verify', '_trace_all.csv'), 'w', encoding='utf-8-sig', newline='') as fp:
         w = csv.DictWriter(fp, fieldnames=cols); w.writeheader(); [w.writerow({k: r.get(k, '') for k in cols}) for r in rows]
     ok = [r for r in rows if 'error' not in r]
     T = lambda k: sum(int(r.get(k) or 0) for r in ok)
     L = [f'# 전 화면 대조표 검증 커버리지 — {datetime.datetime.now():%Y-%m-%d %H:%M}', '',
-         '> 대조표(FE `__asis-mapping__.md` + AS-IS 액션 `actions.csv`)의 행마다 검증 결과가 있는지. **미검증·FE 대조표 없음·시노님 문제는 완료가 아니다.** 상세 = `Doc/verify/<ID>/mapping_trace.md`', '',
+         ('> 대조표(FE `__asis-mapping__.md` + 요구 원장)의 행마다' if ASIS_NA else '> 대조표(FE `__asis-mapping__.md` + AS-IS 액션 `actions.csv`)의 행마다') + ' 검증 결과가 있는지. **미검증·FE 대조표 없음·시노님 문제는 완료가 아니다.** 상세 = `Doc/verify/<ID>/mapping_trace.md`', '',
          f'- 화면 {len(rows)} (추적 실패 {len(rows) - len(ok)}) · 대조표 행 {T("rows")} · **검증완료 {T("done")}** · **FAIL {T("fail")}** · **미검증 {T("unverified")}**(미검증 행의 검사 사유 중 검사기 없음·실행 경로 없음 {T("r6")}건 — 행당 여러 검사) · 미구현 {T("notimpl")} · 해당없음 {T("na")}',
          f'- FE 대조표 없는 화면 {sum(1 for r in ok if r["fe_mapping_missing"])} · 시노님/권한 문제 있는 화면 {sum(1 for r in ok if r["syn_bad"])} (문제 행 {T("syn_bad")})', '',
          '']

@@ -82,6 +82,17 @@ const V = 'S16|W|W|VERIFY';
   W(swF, { at: AT, days: 7, sessions_human: 1, clusters: [cl('W|VERIFY', 20, '2026-11-28 21:56:00')], areas: [] }); W(metaF, { seen: { [V]: { rows: 140, at: AT } }, lastMs: 0 });
   await sw.diagWork(o6); chk('⑥ 세션 작업: remaining 이면 앞 seen 유지', R(metaF).seen[V].at === AT && R(metaF).left[V] === 1);
   const mw = R(metaF); mw.lastMs = 0; W(metaF, mw); r = await sw.diagWork(o6); chk('⑥ 세션 작업: 다음 진단에 다시 오름', r.ok === true && R(metaF).left[V] === 2);
+  // ⑦ 개선안 20261205162004_SELF(플랜 3.8.3): kinds 열로 프로젝트 종류별 영역 거르기. 빈칸 = 모든 종류, 맥락 kind 없음 = conversion
+  W(path.join(root, 'tools', 'Harness', 'rules', 'vmo_work_areas.csv'), 'area,name,path_regex,status,detector,scan_cmd,hint,note,since,kinds\nLOCKFACTS,잠금,x,covered,x.py,x.py,,,,conversion\nVM,vm,x,covered,,,,,,\nSPECGAP,불일치,x,uncovered,,,,,,greenfield\nBOTH,둘,x,uncovered,,,,,,conversion greenfield\n');
+  const ids = kind => { sw.init({ paths: () => ({ root, vibeDir: path.join(root, '.vibe'), project: kind ? { kind } : undefined }) }); return sw.areas().map(x => x.area).join(); };
+  chk('⑦ 맥락 kind 없음 = conversion 영역', ids(null) === 'LOCKFACTS,VM,BOTH', ids(null));
+  chk('⑦ conversion = AS-IS 영역 켬, 요구 원장 영역 끔', ids('conversion') === 'LOCKFACTS,VM,BOTH', ids('conversion'));
+  chk('⑦ greenfield = AS-IS 영역 끔, 요구 원장 영역 켬', ids('greenfield') === 'VM,SPECGAP,BOTH', ids('greenfield'));
+  chk('⑦ 인자 kind 가 맥락보다 우선', sw.areas('greenfield').map(x => x.area).join() === 'VM,SPECGAP,BOTH');
+  chk('⑦ kinds 열 없는 종전 표 = 전부 켬', sw.kindOk({ area: 'A' }, 'greenfield') && sw.kindOk({ area: 'A', kinds: '' }, 'conversion'));
+  W(path.join(root, 'tools', 'Harness', 'harness.json'), { orch: { sessionWorkEnabled: false } });
+  sw.init({ paths: () => ({ root, vibeDir: path.join(root, '.vibe'), project: { kind: 'greenfield' } }) });
+  const ckg = await sw.check(); chk('⑦ greenfield check 에 LOCKFACTS 탐지기 안 돎', !ckg.info.areas.LOCKFACTS && ckg.items.length === 0, JSON.stringify(ckg.info));
   fs.rmSync(root, {recursive: true, force: true });
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.log('FAIL 예외', e.stack); process.exit(1); });

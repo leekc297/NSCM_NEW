@@ -1,0 +1,35 @@
+{
+  "id": "20261205173513_SELF",
+  "at": "2026-12-05T17:35:13+09:00",
+  "ms": 1796459713526,
+  "source": "self",
+  "status": "pending",
+  "sig": "제안 순위가 맞지 않는 조합 경고를 반영하지 않아 경고 있는 안이 권장안이 됨",
+  "title": "제안 순위가 맞지 않는 조합 경고를 반영하지 않아 경고 있는 안이 권장안이 됨",
+  "evidence": "tobe_confirm.json plans[0] NSCM+ag-grid-enterprise: warnings '메타 구동 FE 템플릿과 그리드 ag-grid-enterprise', pack false. 2안 NSCM+react-pivottable 은 경고 0, 같은 8개 중 8개. vm-tobe-propose.js 176~177줄 정렬에 경고 수 없음",
+  "targets": [
+    "tools/VibeManager/vm-tobe-propose.js",
+    "tools/VibeManager/test/t_tobe_propose.js",
+    "tools/VibeManager/test/t_tobe_propose_spec.js"
+  ],
+  "before_after": "권장안 = 경고 1건 안 → 정렬 키에 check() 경고 수를 넣어 경고 0 안이 앞에 옴",
+  "verify": "같은 입력(screens.csv 3화면) propose: 지금 권장 NSCM+ag-grid-enterprise(경고 1) → 기대 권장안 경고 0. node tools/VibeManager/vm-tobe-propose.js --selftest 통과 유지",
+  "rollback": "vm-tobe-propose.js 정렬 줄 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205162009_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_tobe_propose.js",
+    "tools/VibeManager/test/t_tobe_propose_spec.js"
+  ],
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

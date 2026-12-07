@@ -1,0 +1,29 @@
+{
+  "id": "20261204200754_SELF",
+  "at": "2026-12-04T20:07:54+09:00",
+  "ms": 1796382474797,
+  "source": "self",
+  "status": "pending",
+  "sig": "마법사 n번 화면에 scanasis 결과 확장자 수 팩 추천 팩 없음 표시 연결",
+  "title": "마법사 3번 화면에 scanAsis 결과(확장자 수, 팩 추천, 팩 없음) 표시 연결",
+  "evidence": "플랜 5.2-3 462줄 '확장자 수를 보여 주고 팩을 추천'. 이번 안 targets = 모델과 시험만",
+  "targets": [
+    "마법사 웹뷰 파일(미확인)"
+  ],
+  "before_after": "3번 소스 폴더 입력 뒤 표시 없음 → scanAsis 결과 표와 추천 팩 표시, 팩 없음 경고",
+  "verify": "반영 전 미측정. 웹뷰에서 소스 폴더 입력 뒤 표 표시 확인",
+  "rollback": "표시 코드 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204194533_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

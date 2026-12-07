@@ -1,0 +1,482 @@
+{
+  "id": "20261204194556_SELF",
+  "at": "2026-12-04T12:55:11.915Z",
+  "engine": "tools/VibeManager/vm-tobe-propose.js (propose, aiFill, commit)",
+  "input": {
+    "kind": "신규",
+    "domain": "MES",
+    "radioKeys": {
+      "SCM": [
+        "grid"
+      ],
+      "MES": [
+        "fe",
+        "grid",
+        "be",
+        "db",
+        "logic",
+        "dataAccess",
+        "feTemplate"
+      ]
+    },
+    "domainWhy": "SCM 안 3개는 항목 값이 grid 만 달라 라디오 2개 조정 불가. MES 로 시험",
+    "scale": "M",
+    "tenancy": "single",
+    "catalog": "엔진 기본 기능표(confirmed=false, 미확인)"
+  },
+  "testA": {
+    "title": "안 선택만",
+    "plan": "NSCM+tanstack-table-v8+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt",
+    "written": [
+      "vibe/project.json",
+      "vibe/tobe_stack.json",
+      "vibe/rules/tobe_rule_registry.csv"
+    ],
+    "folders": 12,
+    "srcAll": [
+      "proposal"
+    ],
+    "result": {
+      "files": [
+        {
+          "file": "vibe/project.json",
+          "exists": true
+        },
+        {
+          "file": "vibe/tobe_stack.json",
+          "exists": true
+        },
+        {
+          "file": "vibe/rules/tobe_rule_registry.csv",
+          "exists": true
+        }
+      ],
+      "allExist": true,
+      "projectJsonTobe": {
+        "plan": "NSCM+tanstack-table-v8+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt",
+        "axes": {
+          "fe": "react18-nscm (제안 선택)",
+          "grid": "tanstack-table-v8 (제안 선택)",
+          "be": "springboot35-mybatis (제안 선택)",
+          "db": "oracle19c (제안 선택)",
+          "logic": "sp (제안 선택)",
+          "dataAccess": "mybatis (제안 선택)",
+          "feTemplate": "meta (제안 선택)"
+        }
+      },
+      "tobeStack": {
+        "plan": "NSCM+tanstack-table-v8+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt",
+        "items": [
+          {
+            "key": "fe",
+            "value": "react18-nscm",
+            "src": "제안 선택",
+            "others": [
+              "react19-vite-tailwind"
+            ]
+          },
+          {
+            "key": "grid",
+            "value": "tanstack-table-v8",
+            "src": "제안 선택",
+            "others": [
+              "ag-grid-community"
+            ]
+          },
+          {
+            "key": "be",
+            "value": "springboot35-mybatis",
+            "src": "제안 선택",
+            "others": [
+              "express-mssql"
+            ]
+          },
+          {
+            "key": "db",
+            "value": "oracle19c",
+            "src": "제안 선택",
+            "others": [
+              "mssql"
+            ]
+          },
+          {
+            "key": "logic",
+            "value": "sp",
+            "src": "제안 선택",
+            "others": [
+              "app"
+            ]
+          },
+          {
+            "key": "dataAccess",
+            "value": "mybatis",
+            "src": "제안 선택",
+            "others": [
+              "sql"
+            ]
+          },
+          {
+            "key": "feTemplate",
+            "value": "meta",
+            "src": "제안 선택",
+            "others": [
+              "plain"
+            ]
+          }
+        ],
+        "coverage": [
+          "NSCM+tanstack-table-v8+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt: 5개 중 5개",
+          "SAMWON+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt: 5개 중 5개",
+          "NSCM+ag-grid-community+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt: 5개 중 5개"
+        ],
+        "patterns": [
+          "조회 그리드",
+          "마스터-디테일",
+          "계획 편집",
+          "간트",
+          "대시보드",
+          "단말 입력",
+          "출력"
+        ],
+        "warnings": [
+          "메타 구동 FE 템플릿과 그리드 tanstack-table-v8"
+        ]
+      },
+      "ruleDraft": {
+        "header": "rule_id,kind,scope,detect_rules,title,requirement,phase,enforcers,declared_harness,origin,decided_at,status,source,integrity",
+        "cols": 14,
+        "rows": 17
+      }
+    }
+  },
+  "testB": {
+    "title": "안 선택 + 라디오 2개 + 직접 입력 1개",
+    "plan": "SAMWON+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt",
+    "radio": [
+      {
+        "key": "fe",
+        "from": "react19-vite-tailwind",
+        "to": "react18-nscm"
+      },
+      {
+        "key": "grid",
+        "from": "tanstack-table-v8",
+        "to": "ag-grid-community"
+      }
+    ],
+    "manual": {
+      "key": "feTemplate",
+      "value": "meta-custom-test"
+    },
+    "srcCheck": true,
+    "written": [
+      "vibe/project.json",
+      "vibe/tobe_stack.json",
+      "vibe/rules/tobe_rule_registry.csv"
+    ],
+    "warnings": [],
+    "result": {
+      "files": [
+        {
+          "file": "vibe/project.json",
+          "exists": true
+        },
+        {
+          "file": "vibe/tobe_stack.json",
+          "exists": true
+        },
+        {
+          "file": "vibe/rules/tobe_rule_registry.csv",
+          "exists": true
+        }
+      ],
+      "allExist": true,
+      "projectJsonTobe": {
+        "plan": "SAMWON+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt",
+        "axes": {
+          "fe": "react18-nscm (제안 선택)",
+          "grid": "ag-grid-community (제안 선택)",
+          "be": "express-mssql (제안 선택)",
+          "db": "mssql (제안 선택)",
+          "logic": "app (제안 선택)",
+          "dataAccess": "sql (제안 선택)",
+          "feTemplate": "meta-custom-test (직접 입력)"
+        }
+      },
+      "tobeStack": {
+        "plan": "SAMWON+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt",
+        "items": [
+          {
+            "key": "fe",
+            "value": "react18-nscm",
+            "src": "제안 선택",
+            "others": []
+          },
+          {
+            "key": "grid",
+            "value": "ag-grid-community",
+            "src": "제안 선택",
+            "others": [
+              "tanstack-table-v8"
+            ]
+          },
+          {
+            "key": "be",
+            "value": "express-mssql",
+            "src": "제안 선택",
+            "others": [
+              "springboot35-mybatis"
+            ]
+          },
+          {
+            "key": "db",
+            "value": "mssql",
+            "src": "제안 선택",
+            "others": [
+              "oracle19c"
+            ]
+          },
+          {
+            "key": "logic",
+            "value": "app",
+            "src": "제안 선택",
+            "others": [
+              "sp"
+            ]
+          },
+          {
+            "key": "dataAccess",
+            "value": "sql",
+            "src": "제안 선택",
+            "others": [
+              "mybatis"
+            ]
+          },
+          {
+            "key": "feTemplate",
+            "value": "meta-custom-test",
+            "src": "직접 입력",
+            "others": [
+              "meta"
+            ]
+          }
+        ],
+        "coverage": [
+          "NSCM+tanstack-table-v8+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt: 5개 중 5개",
+          "SAMWON+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt: 5개 중 5개",
+          "NSCM+ag-grid-community+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt: 5개 중 5개"
+        ],
+        "patterns": [
+          "조회 그리드",
+          "마스터-디테일",
+          "계획 편집",
+          "간트",
+          "대시보드",
+          "단말 입력",
+          "출력"
+        ],
+        "warnings": []
+      },
+      "ruleDraft": {
+        "header": "rule_id,kind,scope,detect_rules,title,requirement,phase,enforcers,declared_harness,origin,decided_at,status,source,integrity",
+        "cols": 14,
+        "rows": 13
+      }
+    }
+  },
+  "compare": {
+    "SCM": {
+      "needs": [
+        "grid.virtual",
+        "grid.multiHeader",
+        "grid.bulkEdit",
+        "pivot",
+        "grid.group",
+        "excel.io"
+      ],
+      "plans": [
+        {
+          "rank": 1,
+          "id": "NSCM+ag-grid-enterprise",
+          "recommended": true,
+          "grid": "ag-grid-enterprise",
+          "components": [
+            "i18next",
+            "ag-grid-enterprise"
+          ],
+          "coverage": "6개 중 6개",
+          "unmet": []
+        },
+        {
+          "rank": 2,
+          "id": "NSCM+react-pivottable",
+          "recommended": false,
+          "grid": "wijmo-flexgrid",
+          "components": [
+            "i18next",
+            "wijmo-flexgrid",
+            "react-pivottable"
+          ],
+          "coverage": "6개 중 6개",
+          "unmet": []
+        },
+        {
+          "rank": 3,
+          "id": "NSCM+wijmo-olap",
+          "recommended": false,
+          "grid": "wijmo-flexgrid",
+          "components": [
+            "i18next",
+            "wijmo-flexgrid",
+            "wijmo-olap"
+          ],
+          "coverage": "6개 중 6개",
+          "unmet": []
+        }
+      ],
+      "excludedReqMiss": 14,
+      "excludedTotal": 14
+    },
+    "MES": {
+      "needs": [
+        "terminal",
+        "realtime",
+        "chart",
+        "label",
+        "gantt"
+      ],
+      "plans": [
+        {
+          "rank": 1,
+          "id": "NSCM+tanstack-table-v8+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt",
+          "recommended": true,
+          "grid": "tanstack-table-v8",
+          "components": [
+            "i18next",
+            "tanstack-table-v8",
+            "html5-qrcode",
+            "spring-websocket",
+            "echarts",
+            "bwip-js",
+            "frappe-gantt"
+          ],
+          "coverage": "5개 중 5개",
+          "unmet": []
+        },
+        {
+          "rank": 2,
+          "id": "SAMWON+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt",
+          "recommended": false,
+          "grid": "tanstack-table-v8",
+          "components": [
+            "tanstack-table-v8",
+            "html5-qrcode",
+            "spring-websocket",
+            "echarts",
+            "bwip-js",
+            "frappe-gantt"
+          ],
+          "coverage": "5개 중 5개",
+          "unmet": []
+        },
+        {
+          "rank": 3,
+          "id": "NSCM+ag-grid-community+html5-qrcode+spring-websocket+echarts+bwip-js+frappe-gantt",
+          "recommended": false,
+          "grid": "ag-grid-community",
+          "components": [
+            "i18next",
+            "ag-grid-community",
+            "html5-qrcode",
+            "spring-websocket",
+            "echarts",
+            "bwip-js",
+            "frappe-gantt"
+          ],
+          "coverage": "5개 중 5개",
+          "unmet": []
+        }
+      ],
+      "excludedReqMiss": 8,
+      "excludedTotal": 8
+    },
+    "diffTable": {
+      "grid": {
+        "SCM": [
+          "ag-grid-enterprise",
+          "wijmo-flexgrid"
+        ],
+        "MES": [
+          "tanstack-table-v8",
+          "ag-grid-community"
+        ],
+        "onlySCM": [
+          "ag-grid-enterprise",
+          "wijmo-flexgrid"
+        ],
+        "onlyMES": [
+          "tanstack-table-v8",
+          "ag-grid-community"
+        ]
+      },
+      "components": {
+        "SCM": [
+          "ag-grid-enterprise",
+          "i18next",
+          "react-pivottable",
+          "wijmo-flexgrid",
+          "wijmo-olap"
+        ],
+        "MES": [
+          "ag-grid-community",
+          "bwip-js",
+          "echarts",
+          "frappe-gantt",
+          "html5-qrcode",
+          "i18next",
+          "spring-websocket",
+          "tanstack-table-v8"
+        ],
+        "onlySCM": [
+          "ag-grid-enterprise",
+          "react-pivottable",
+          "wijmo-flexgrid",
+          "wijmo-olap"
+        ],
+        "onlyMES": [
+          "ag-grid-community",
+          "bwip-js",
+          "echarts",
+          "frappe-gantt",
+          "html5-qrcode",
+          "spring-websocket",
+          "tanstack-table-v8"
+        ]
+      }
+    },
+    "diffCount": 15
+  },
+  "aiCalls": {
+    "proposeAiFn": 0,
+    "aiFill": 0,
+    "stubRun": 0,
+    "emptyItems": {
+      "SCM": 0,
+      "MES": 0
+    },
+    "note": "빈 항목 0개라 AI 호출 0. 실제 Claude 호출 없음"
+  },
+  "verify": {
+    "results3x2": true,
+    "scmMesDiff": 15,
+    "reqMissInPlans": {
+      "SCM": 0,
+      "MES": 0
+    },
+    "pass": true
+  },
+  "tmp": {
+    "path": "C:\\Users\\LG\\AppData\\Local\\Temp\\tobe_test_p6_I7F3Fk",
+    "removed": true
+  }
+}

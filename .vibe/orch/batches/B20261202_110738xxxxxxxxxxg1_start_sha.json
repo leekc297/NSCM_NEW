@@ -1,0 +1,69 @@
+{
+ "id": "B20261202_110738xxxxxxxxxxg1",
+ "at": "2026-12-05 20:35:26",
+ "targets": 10,
+ "n": 10,
+ "cut": false,
+ "rows": [
+  {
+   "path": "Doc/vm_multi_project/p11/REPORT.md",
+   "exists": true,
+   "bytes": 13605,
+   "sha256": "0c3eae83d864f2a03d92931d7111f55adc4d91ab923159279257bcc2c5cd0015"
+  },
+  {
+   "path": "Doc/vm_multi_project/p11/gate6_assets.json",
+   "exists": true,
+   "bytes": 15615,
+   "sha256": "bb328c28a0330dba8407c958ff0ac02da25f61d35595853bd3033a88791e035d"
+  },
+  {
+   "path": "Doc/vm_multi_project/p11/_doc_style/REPORT.md.style.csv",
+   "exists": true,
+   "bytes": 664,
+   "sha256": "2fd77bf420dbace5a159655e858d88857ed73f60abb66a4c60981ecc0836a12e"
+  },
+  {
+   "path": "Doc/vm_multi_project/p11/changed_outside.md",
+   "exists": true,
+   "bytes": 7943,
+   "sha256": "50e2b96889851f9bbb7539f7ddf01de2ac2c7283b756aeede56b1074c759f66a"
+  },
+  {
+   "path": "Doc/vm_multi_project/p11/gate3_paths.json",
+   "exists": true,
+   "bytes": 4089,
+   "sha256": "7dbba7b583488f4f6e747b1ef56751ac00569d0c6a0a128c34ed109bac3a14fb"
+  },
+  {
+   "path": "tools/Harness/rules/vmo_work_areas.csv",
+   "exists": true,
+   "bytes": 9487,
+   "sha256": "6f3c8d664aa0c5c27bfb58bc3f2d61ad2120d7c0ad09341ee94498db235c9ecc"
+  },
+  {
+   "path": "tools/Harness/rules/spec_scan_ignore.csv",
+   "exists": true,
+   "bytes": 48,
+   "sha256": "450e9514b8ac7d9b918c94a65c91e87efc18c9e39c220a54840f5fd7670b347d"
+  },
+  {
+   "path": "tools/Harness/prompts/vmo_work_spec.md",
+   "exists": true,
+   "bytes": 6384,
+   "sha256": "1db1533c359220bff12c6a5cf1414931bf364efe4f54ec693974f3810d762990"
+  },
+  {
+   "path": "%TEMP%/p11_gates/p11_gate6.py",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p11/GATE_PASS",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  }
+ ]
+}

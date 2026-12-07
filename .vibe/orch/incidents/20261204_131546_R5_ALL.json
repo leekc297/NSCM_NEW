@@ -1,0 +1,33 @@
+{
+  "id": "20261204_131546_R5_ALL",
+  "at": "2026-12-04T13:15:46+09:00",
+  "ms": 1796357746217,
+  "rule": "R5",
+  "ruleName": "진행 없음",
+  "title": "창 다시 로드로 끊긴 실행 1건(알림)",
+  "screen": "",
+  "sig": "R5|reloadcut|8304",
+  "count": 1,
+  "repeat": null,
+  "detail": "Claude 개선안 반영 jobs.js 의 화면 범위 규칙 중복 필터 삭제, job-runner.js screenRules 를 공용 읽기로 바꿈 · 시작 13:14",
+  "evidence": {
+    "owner": 8304,
+    "runs": [
+      {
+        "what": "claude",
+        "screen": "",
+        "label": "개선안 반영 jobs.js 의 화면 범위 규칙 중복 필터 삭제, job-runner.js screenRules 를 공용 읽기로 바꿈",
+        "log": ""
+      }
+    ]
+  },
+  "status": "resolved",
+  "notice": true,
+  "actions": [
+    {
+      "at": "2026-12-04T13:15:46+09:00",
+      "by": "VMO",
+      "what": "알림(사건 아님). Claude 조치 없음"
+    }
+  ]
+}

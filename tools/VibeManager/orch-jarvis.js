@@ -315,8 +315,9 @@ function client() {
     dist = nd; pan = Math.abs(nd - 1) < 0.035 ? null : { x: px - (px - p0.x) * k, y: py - (py - p0.y) * k };
   }
   function panelW() { return Math.min(1100, Math.round(window.innerWidth * 0.62)); }
+  let jvFz = 1; // 2026-12-04 지금 글자 배율(시험, 확인용)
   function layout() {
-    const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
+    let fz = 1; const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
     const open = document.body.classList.contains('jvopen') && window.innerWidth > 760;
     // 2026-12-03 사용자 지시: 왼쪽 고정 칸(지금 실행 중, BATCH JOB) 자리(dockRes)는 비우고 그 오른쪽 가운데에 놓음
     //   휠 확대·축소 = 마우스 자리 기준. 여기서는 거리 1 기준 자리를 정하고, 화면 자리 = pan + 기준 자리 × dist(zoomAt 이 pan 을 정함)
@@ -326,18 +327,22 @@ function client() {
     const S = Math.max(70, Math.min((Wb - 260) / 2.2, h * 0.4, Wb * 0.36));
     // 2026-12-03 사용자 지시 '메뉴 항목 서클을 더 크게 해서 겹쳐 보이는 것을 줄임': 메뉴 궤도 반지름 = S × RING_GROW(1.3). 화면 밖으로 나가지 않게 좌우(글자 여백 100씩)와 위아래(40씩) 안으로 자름. 항목 구 크기는 그대로
     // 2026-12-04 사용자 지시 '자비스 객체를 가운데에서 왼쪽으로 조금'(오른쪽 위 블랙홀과 겹침 줄임): 오른쪽 칸이 없을 때 폭의 6%, 90px 까지 왼쪽
+    // 2026-12-04 사용자 지시 'JARVIS 모드에서 스크롤로 크기를 축소/확대 할때 은하의 핵과 객체들 폰트사이즈도 동기화. BOARD 가 표기될 때 왼쪽으로 축소된 형태에서도 같이 축소'
+    //   글자 배율 fz = 휠 거리(dist) × (지금 바깥 반지름 S ÷ 오른쪽 칸 없을 때 S). 핵(scale)과 객체(transform scale)에 곱함. 0.45~2 사이로 자름(읽을 수 있는 크기)
+    const L0f = Math.min(dockRes, Math.max(0, Math.max(240, w) - 480)), Wbf = Math.max(240, w) - L0f; const Sf = Math.max(70, Math.min((Wbf - 260) / 2.2, h * 0.4, Wbf * 0.36));
     let cx = L0 + Wb / 2 - (open ? 0 : Math.min(90, Wb * 0.06)), cy = h / 2, R = gm === 'obj' ? S : S / RING_R, R2 = gm === 'obj' ? S * 0.3 : Math.max(S, Math.min(S * RING_GROW, (Wb - 200) / 2, h / 2 - 40));
-    { const now = performance.now(), tg = { cx: cx, cy: cy, R: R, R2: R2 }; const a = !gC || reduce ? 1 : Math.min(1, Math.max(0, now - (gT || now)) / 140); gT = now; if (!gC) gC = Object.assign({}, tg); gMove = false;
+    { const now = performance.now(), tg = { cx: cx, cy: cy, R: R, R2: R2, fz: S / Sf }; const a = !gC || reduce ? 1 : Math.min(1, Math.max(0, now - (gT || now)) / 140); gT = now; if (!gC) gC = Object.assign({}, tg); gMove = false;
       Object.keys(tg).forEach(function (k) { gC[k] += (tg[k] - gC[k]) * a; if (Math.abs(tg[k] - gC[k]) > 0.5) gMove = true; else gC[k] = tg[k]; });
-      cx = gC.cx; cy = gC.cy; R = gC.R; R2 = gC.R2; }
+      cx = gC.cx; cy = gC.cy; R = gC.R; R2 = gC.R2; fz = gC.fz; }
     { const pz = panXY(w, h); cx = pz.x + cx * dist; cy = pz.y + cy * dist; R *= dist; R2 *= dist; }
+    fz = Math.max(0.45, Math.min(2, fz * dist)); jvFz = fz; core.style.scale = fz.toFixed(3);
     cA = { x: cx, y: cy, r: R }; const gl = cx - Math.max(R * 1.35, gm === 'obj' ? 0 : R2 * 1.2) - 60; if (Math.abs(gl - galLeft) > 4) { galLeft = gl; try { dockLater(); } catch (x) { } }
     const sy = Math.sin(rotY), cyy = Math.cos(rotY), sx = Math.sin(rotX), cxx = Math.cos(rotX);
-    core.style.left = cx + 'px'; core.style.top = cy + 'px';
+    core.style.left = cx + 'px'; core.style.top = cy + 'px'; let fz0 = fz;
     for (let i = 0; i < N; i++) {
       const p = P[i]; const x1 = p.x * cyy - p.z * sy; const z1 = p.x * sy + p.z * cyy; const y2 = p.y * cxx - z1 * sx; const z2 = p.y * sx + z1 * cxx;
       const f = 1 / (1 - z2 * 0.28); const X = cx + x1 * R * f, Y = cy + y2 * R * f; const k = (z2 + 1) / 2;
-      const n = nodes[i]; const on1 = sels.indexOf(i) >= 0; const s = (0.72 + 0.38 * k) * (on1 ? 1.12 : 1);
+      const n = nodes[i]; const on1 = sels.indexOf(i) >= 0; const s = (0.72 + 0.38 * k) * (on1 ? 1.12 : 1) * fz0;
       n.style.transform = 'translate3d(' + X.toFixed(1) + 'px,' + Y.toFixed(1) + 'px,0) translate(-50%,-50%) scale(' + s.toFixed(3) + ')';
       n.style.opacity = (on1 ? 1 : 0.32 + 0.68 * k).toFixed(2); n.style.zIndex = String(Math.round(110 + z2 * 100));
       const l = lns[i]; l.setAttribute('x1', cx.toFixed(1)); l.setAttribute('y1', cy.toFixed(1)); l.setAttribute('x2', X.toFixed(1)); l.setAttribute('y2', Y.toFixed(1)); l.style.opacity = (0.08 + 0.5 * k * k).toFixed(2);
@@ -346,7 +351,7 @@ function client() {
     const pj = function (p) { const x1 = p.x * cyy - p.z * sy; const z1 = p.x * sy + p.z * cyy; const y2 = p.y * cxx - z1 * sx; const z2 = p.y * sx + z1 * cxx; const f = 1 / (1 - z2 * 0.22); return { X: cx + x1 * R2 * f, Y: cy + y2 * R2 * f, z: z2 }; };
     let d = ''; for (let a = 0; a <= 48; a++) { const q = pj(ringPt(a / 48 * Math.PI * 2)); d += (a ? 'L' : 'M') + q.X.toFixed(1) + ' ' + q.Y.toFixed(1); } orbit.setAttribute('d', d);
     for (let j = 0; j < MN; j++) {
-      const q = pj(ringPt(ringA + j * Math.PI * 2 / MN)); const k = (q.z + 1) / 2; const n = mNodes[j]; const s = (0.7 + 0.36 * k) * (j === armed ? 1.12 : 1);
+      const q = pj(ringPt(ringA + j * Math.PI * 2 / MN)); const k = (q.z + 1) / 2; const n = mNodes[j]; const s = (0.7 + 0.36 * k) * (j === armed ? 1.12 : 1) * fz0;
       n.style.transform = 'translate3d(' + q.X.toFixed(1) + 'px,' + q.Y.toFixed(1) + 'px,0) translate(-50%,-50%) scale(' + s.toFixed(3) + ')';
       n.style.opacity = (j === armed ? 1 : 0.3 + 0.7 * k).toFixed(2); n.style.zIndex = String(Math.round(110 + q.z * 100));
     }
@@ -791,7 +796,7 @@ function bhClient() {
     if (d !== dpr) { dpr = d; bh.width = W * d; bh.height = H * d; }
     const w = window.innerWidth, h = window.innerHeight; if (w * d !== MW || h * d !== MH) { MW = w * d; MH = h * d; mc.width = MW; mc.height = MH; }
   }
-  let spin = 0;
+  let spin = 0; const HOLE_V = '72,74,82'; // 짙은 회색 V
   function drawHole(t) {
     const cx = W / 2, cy = H / 2; const rim = light ? '60,64,76' : '150,158,176';
     bx.setTransform(dpr, 0, 0, dpr, 0, 0); bx.clearRect(0, 0, W, H);
@@ -815,6 +820,9 @@ function bhClient() {
     // 천천히 도는 호 2개(회전)
     bx.lineCap = 'round'; bx.lineWidth = 1.4;
     for (let k = 0; k < 2; k++) { const a0 = spin + k * Math.PI; bx.strokeStyle = 'rgba(' + rim + ',0.32)'; bx.beginPath(); bx.arc(cx, cy, CR * 1.16, a0, a0 + Math.PI * 0.42); bx.stroke(); }
+    // 2026-12-04 사용자 지시 '블랙홀의 홀 가운데 V 로고를 짙은 회색으로 은은하게': 검은 핵 안 V(핵 위 40% 중심과 같은 자리), 짙은 회색 투명도 0.55
+    bx.strokeStyle = 'rgba(' + HOLE_V + ',0.55)'; bx.lineWidth = 1.5; bx.lineJoin = 'round'; bx.beginPath();
+    bx.moveTo(cx - CR * 0.46, cy - CR * 0.36); bx.lineTo(cx, cy + CR * 0.4); bx.lineTo(cx + CR * 0.46, cy - CR * 0.36); bx.stroke();
   }
   function step(dt) {
     spin += dt * 0.00035; // 한 바퀴 약 18초
@@ -945,7 +953,7 @@ function bhClient() {
       for (let i = 0; i < 3; i++) spawn({ x: base.left + 20 + i * 60, y: base.top + 10 + i * 6, w: 120, h: 36 }); n = 3; }
     return n;
   }
-  bh.title = (typeof KO !== 'undefined' && !KO) ? 'Click: preview meteors' : '누르면 운석 미리 보기';
+  bh.title = 'Black Hole'; // 2026-12-04 사용자 지시 'TOOLTIP 으로 MOUSE 올라가면 블랙홀을 영문으로'(종전 '누르면 운석 미리 보기')
   bh.addEventListener('pointermove', function (e) { bh.classList.toggle('hot', !!inCore(e)); });
   bh.addEventListener('pointerdown', function (e) { if (inCore(e)) { e.stopPropagation(); e.preventDefault(); demo(); } });
   window.jvBH = { start: start, stop: stop, demo: demo, spawn: function (r) { return spawn(r); }, state: function () { return { run: run, raf: !!raf, mets: mets.length, absorbed: absorbed, dust: dust.length, flare: flare, prev: prev.size, pos: mets.map(function (m) { return [Math.round(m.x), Math.round(m.y), m.ph, Math.round((m.k === undefined ? 1 : m.k) * 100) / 100]; }) }; } };

@@ -1,0 +1,156 @@
+{
+  "id": "20261205162009_SELF",
+  "at": "2026-12-05T16:20:09+09:00",
+  "ms": 1796455209880,
+  "source": "self",
+  "status": "applied",
+  "sig": "시험 프로젝트 생성과 to be 구성 확정 temp vm_pn_project 제안 선택 tobe_stack.json to be rule 초안",
+  "title": "시험 프로젝트 생성과 TO-BE 구성 확정(%TEMP%\\vm_p11_project, 제안 선택 → tobe_stack.json, TO-BE RULE 초안)",
+  "evidence": "요청 'TO-BE 구성(플랜 3.11절): 요구 원장 생성 전에 P6 의 TO-BE 구성 제안·선택으로 확정'. vm-tobe-propose.js 250~334줄 commit 이 vibe/tobe_stack.json, vibe/rules/tobe_rule_registry.csv 를 만듦",
+  "targets": [
+    "Doc/vm_multi_project/p11/tobe_confirm.json (신규)"
+  ],
+  "before_after": "없음 → 마법사 엔진으로 greenfield 프로젝트 생성, 필요 기능(항목 32) 반영 제안 3안 중 권장안 확정. 있는 파일 덮기 0",
+  "verify": "tobe_confirm.json files 에 tobe_stack.json, tobe_rule_registry.csv 존재와 덮기 수: 반영 전 파일 없음 → 반영 뒤 기대 둘 다 있음, 덮기 0",
+  "rollback": "%TEMP%\\vm_p11_project 와 결과 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T17:30:39+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T17:30:50+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5952, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:30:21), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261205_self1730"
+    },
+    {
+      "at": "2026-12-05T17:30:53+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 17:35:11",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 3건 보관(지금 3건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T17:35:11+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 17:35:15",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 3건 등록(BATCH JOB 마무리 뒤 일괄): 20261205173512_SELF, 20261205173513_SELF, 20261205173514_SELF"
+    },
+    {
+      "at": "2026-12-05T17:35:15+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 17:34:10 반영 전: tobe_confirm.json 없음, %TEMP%\\vm_p11_project 없음 → 17:34 node %TEMP%/vm_p11_tools/p11_confirm.js: 'DONE ... 계획 3, 권장 NSCM+ag-grid-enterprise, 필요 기능 8, 규칙 17, 쓴 파일 14, 덮기 0(확정 직전 파일 15개 중 0), 차이 1, 165ms' → 17:34:37 반영 뒤 검사: files 에 tobe_stack.json(3811B), tobe_rule_registry.c · 변경 4개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-05T17-30-54_20261205162009SELF_claude_orch.log",
+      "sec": 254,
+      "costUsd": 1.560911,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p11/tobe_confirm.json",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vm-wizard-panel.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T17:43:01+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5964, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796459433701,
+  "autoFp": "c9b5bbe7b6",
+  "applyStartMs": 1796459453922,
+  "aiEndMs": 1796459708637,
+  "verifyJudge": {
+    "at": "2026-12-05T17:35:11+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261205_self1730",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796459711820,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "반영 전 17:34:10 ls Doc/vm_multi_project/p11/tobe_confirm.json → No such file or directory. 반영 뒤 17:34:37 node -e 검사 → 'vibe/tobe_stack.json files=true disk=true size=3811 | vibe/rules/tobe_rule_registry.csv files=true disk=true size=4035', 'overwrite.count=0 commitStep=0/15'. 기대(둘 다 있음, 덮기 0)와 일치"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p11/tobe_confirm.json"
+    ],
+    "verify_result": "2026-12-05 17:34:10 반영 전: tobe_confirm.json 없음, %TEMP%\\vm_p11_project 없음 → 17:34 node %TEMP%/vm_p11_tools/p11_confirm.js: 'DONE ... 계획 3, 권장 NSCM+ag-grid-enterprise, 필요 기능 8, 규칙 17, 쓴 파일 14, 덮기 0(확정 직전 파일 15개 중 0), 차이 1, 165ms' → 17:34:37 반영 뒤 검사: files 에 tobe_stack.json(3811B), tobe_rule_registry.csv(4035B) 있음, overwrite.count=0, stack items 7 needs 8, 3안 모두 '8개 중 8개', registry 17행 14열, 같은 확정 dryRun 재실행 새로 씀 0(있는 파일 3개는 내용 달라 덮지 않음), node --check 스크립트 CHECK_OK",
+    "note": "생성 과정: vm-project-create.js plan/apply(greenfield P11TEST, 새로 씀 6, 새 폴더 8) → spec_build.py(Markdown 원천 3개, screens 3행, 초안 3) → needsFromSpec(패턴 3종 각 1화면, 필수 기준 1화면, 필요 기능 8개 전부 필수) → propose(3안, 제외 14안) → commit 권장안 NSCM+ag-grid-enterprise(규칙 17행, 폴더 틀 12파일). Excel 표본은 같은 화면 3개라 넣으면 키가 겹쳐서 뺌(spec_crosscheck.json 결과 차이 0). 개선안 요청의 '항목 32'는 요구 원장 화면 패턴 수에서 만든 필요 기능으로 읽음. 스크립트는 저장소 밖 %TEMP%\\vm_p11_tools\\p11_confirm.js. 첫 실행 뒤 덮기 측정을 확정 직전 기준으로 바꾸려고, 이번에 만든 시험 폴더와 결과 파일을 지우고 1회 다시 실행함. 결정 목록 Doc/verify/_TWO_SCREENS_DECISIONS.md 1줄 기록(플랜 3.11.5)은 targets 밖이라 하지 않음. 전체 시험(run_all.js)은 지시대로 실행하지 않음. 사용자 상시 지시 2026-12-03(사람 승인 대기 없이 권장안 처리)에 따라 '확정한 사람' 칸에 VMO 권장안 자동 확정으로 적음",
+    "followups": [
+      {
+        "title": "신규 프로젝트 project.json 에 TO-BE 구성 항목이 들어가지 않음",
+        "evidence": "tobe_confirm.json confirm.diffs = [{path: vibe/project.json, what: 'tobe 항목 없음'}]. vm-project-create.js apply 가 project.json 을 먼저 쓰고, vm-tobe-propose.js 402~408줄 commit 은 있는 project.json 을 고치지 않음",
+        "targets": [
+          "tools/VibeManager/vm-tobe-propose.js",
+          "tools/VibeManager/vm-project-create.js"
+        ],
+        "before_after": "마법사 순서(생성 → 확정)로 하면 vibe/project.json tobe 없음 → 생성 입력에 tobe 를 받아 project.json 에 넣거나, commit 이 tobe 키가 없을 때만 그 키를 더함(다른 키는 그대로)",
+        "verify": "node %TEMP%/vm_p11_tools/p11_confirm.js 뒤 confirm.diffs: 지금 1건(tobe 항목 없음) → 기대 0건, vibe/project.json tobe.plan = 권장안 id",
+        "rollback": "두 파일 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "제안 순위가 맞지 않는 조합 경고를 반영하지 않아 경고 있는 안이 권장안이 됨",
+        "evidence": "tobe_confirm.json plans[0] NSCM+ag-grid-enterprise: warnings '메타 구동 FE 템플릿과 그리드 ag-grid-enterprise', pack false. 2안 NSCM+react-pivottable 은 경고 0, 같은 8개 중 8개. vm-tobe-propose.js 176~177줄 정렬에 경고 수 없음",
+        "targets": [
+          "tools/VibeManager/vm-tobe-propose.js"
+        ],
+        "before_after": "권장안 = 경고 1건 안 → 정렬 키에 check() 경고 수를 넣어 경고 0 안이 앞에 옴",
+        "verify": "같은 입력(screens.csv 3화면) propose: 지금 권장 NSCM+ag-grid-enterprise(경고 1) → 기대 권장안 경고 0. node tools/VibeManager/vm-tobe-propose.js --selftest 통과 유지",
+        "rollback": "vm-tobe-propose.js 정렬 줄 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "spec_build.py 가 project.json 을 프로젝트 폴더 바로 아래에서 찾음(생성 엔진은 vibe/project.json)",
+        "evidence": "spec_build.py 65줄 pj = os.path.join(project, 'project.json'). vm-project-create.js 68줄 rel 'vibe/project.json'. 이번 실행은 원천을 인자로 넘겨 피함",
+        "targets": [
+          "tools/packs/spec/doc-spec/gen/spec_build.py"
+        ],
+        "before_after": "원천 인자 없이 실행하면 '원천 인자 없음, project.json paths.spec 없음' 종료 → vibe/project.json 도 찾음",
+        "verify": "python -u tools/packs/spec/doc-spec/gen/spec_build.py --project %TEMP%/vm_p11_project: 반영 전 미측정 → 기대 paths.spec(Doc/spec_src) 읽음",
+        "rollback": "spec_build.py 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205162009_SELF",
+  "earlyClosed": "2026-12-05T17:35:11+09:00"
+}

@@ -1,49 +1,130 @@
 {
- "id": "20261202191228_SELF",
- "at": "2026-12-02T19:12:28+09:00",
- "ms": 1796206348266,
- "source": "self",
- "status": "pending",
- "sig": "창 사용 중 projectroot 설정 변경이 활성화 때 넣은 vibe_project 에 가려짐",
- "title": "창 사용 중 projectRoot 설정 변경이 활성화 때 넣은 VIBE_PROJECT 에 가려짐",
- "evidence": "vibe-ctx.js:125 VIBE_PROJECT 가 projectRoot 설정(131)보다 먼저 적용. extension.js pickStartProject 가 감지한 루트를 VIBE_PROJECT 에 넣음. onDidChangeConfiguration 은 pathsMemo 만 비움",
- "targets": [
-  "tools/VibeManager/extension.js",
-  "tools/VibeManager/test/t_chain_abort.js",
-  "tools/VibeManager/test/t_orch_selfcheck.js",
-  "tools/VibeManager/test/t_wb_load.js"
- ],
- "before_after": "onDidChangeConfiguration 에서 vibeManager.projectRoot 가 바뀌고 창 선택(vibeManager.projectId)이 없으면 VIBE_PROJECT 를 지우고 pickStartProject 다시 실행 → afterProjectChange",
- "verify": "node --check extension.js, t_wb_load.js PASS",
- "rollback": "extension.js .bak 복원",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 프로젝트 도입(멀티 프로젝트) → VM 전환 연결 묶음으로 보류. 종전 위치 지금 묶음"
-  }
- ],
- "self": true,
- "check": "FU",
- "selfKey": "FU|20261202171751_SELF",
- "kind": "fix",
- "testsAdded": [
-  "tools/VibeManager/test/t_chain_abort.js",
-  "tools/VibeManager/test/t_orch_selfcheck.js",
-  "tools/VibeManager/test/t_wb_load.js"
- ],
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "VM 전환 연결",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "지금 묶음"
- },
- "autoWaitMs": 1801473984264,
- "autoTried": false
+  "id": "20261202191228_SELF",
+  "at": "2026-12-02T19:12:28+09:00",
+  "ms": 1796206348266,
+  "source": "self",
+  "status": "applied",
+  "sig": "창 사용 중 projectroot 설정 변경이 활성화 때 넣은 vibe_project 에 가려짐",
+  "title": "창 사용 중 projectRoot 설정 변경이 활성화 때 넣은 VIBE_PROJECT 에 가려짐",
+  "evidence": "vibe-ctx.js:125 VIBE_PROJECT 가 projectRoot 설정(131)보다 먼저 적용. extension.js pickStartProject 가 감지한 루트를 VIBE_PROJECT 에 넣음. onDidChangeConfiguration 은 pathsMemo 만 비움",
+  "targets": [
+    "tools/VibeManager/extension.js",
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_wb_load.js"
+  ],
+  "before_after": "onDidChangeConfiguration 에서 vibeManager.projectRoot 가 바뀌고 창 선택(vibeManager.projectId)이 없으면 VIBE_PROJECT 를 지우고 pickStartProject 다시 실행 → afterProjectChange",
+  "verify": "node --check extension.js, t_wb_load.js PASS",
+  "rollback": "extension.js .bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 프로젝트 도입(멀티 프로젝트) → VM 전환 연결 묶음으로 보류. 종전 위치 지금 묶음"
+    },
+    {
+      "at": "2026-12-04T15:15:20+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T15:15:28+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 81개 파일 통과, 시험 223/223개 파일 통과(PASS 5258, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 15:15:06), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261204_self1515"
+    },
+    {
+      "at": "2026-12-04T15:15:33+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T15:20:16+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 81개 파일 통과, 시험 223/223개 파일 통과(PASS 5260, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 extension.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-04T15:20:16+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 2026-12-04 15:16:28: node --check CHECK_OK, t_wb_load.js 종료 0 PASS 10 FAIL 0 → 반영 뒤 15:16:47: node --check CHECK_OK, t_wb_load.js 종료 0 PASS 10 FAIL 0. python tools/Docs/doc_style.py tools/VibeManager/extension.js --quiet 출력 'extension.js | 문장 266 | 위반 0 | 제외 1 | 표지 1', 위반 0 → 0 · 변경 6개 파일 · 대상 목록 밖 변경 5개: tools/VibeManager/test/t_task_pick.js, tools/VibeManager/workbench.js, Doc/routine/BATCHJOB_속도개선_작업매뉴얼.md, tools/VibeManager/routine_work.json, tools/VibeManager/test/t_task_pick_edge.js",
+      "log": ".vibe\\logs\\2026-12-04T15-15-36_claude_orch.log",
+      "sec": 88,
+      "costUsd": 0.7958858000000002,
+      "files": [
+        "tools/VibeManager/extension.js",
+        "tools/VibeManager/test/t_task_pick.js",
+        "tools/VibeManager/workbench.js",
+        "Doc/routine/BATCHJOB_속도개선_작업매뉴얼.md",
+        "tools/VibeManager/routine_work.json",
+        "tools/VibeManager/test/t_task_pick_edge.js"
+      ]
+    },
+    {
+      "at": "2026-12-04T15:22:03+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-04T15:21:12+09:00"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202171751_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_wb_load.js"
+  ],
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796364917409,
+  "autoFp": "3ffb20fb9e",
+  "applyStartMs": 1796364933069,
+  "aiEndMs": 1796365024061,
+  "verifyJudge": {
+    "at": "2026-12-04T15:17:07+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 81개 파일 통과, 시험 223/223개 파일 통과(PASS 5260, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 점검 도중 VM 파일 변경으로 1회 다시 잼"
+  },
+  "selfTag": "20261204_self1515",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "extension.js"
+  ],
+  "appliedMs": 1796365216410,
+  "synced": [
+    "extension.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/extension.js 출력 CHECK_OK. node tools/VibeManager/test/t_wb_load.js 종료 코드 0, PASS 10줄, FAIL 0줄. 반영 전 15:16:28 같은 결과"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/extension.js"
+    ],
+    "verify_result": "반영 전 2026-12-04 15:16:28: node --check CHECK_OK, t_wb_load.js 종료 0 PASS 10 FAIL 0 → 반영 뒤 15:16:47: node --check CHECK_OK, t_wb_load.js 종료 0 PASS 10 FAIL 0. python tools/Docs/doc_style.py tools/VibeManager/extension.js --quiet 출력 'extension.js | 문장 266 | 위반 0 | 제외 1 | 표지 1', 위반 0 → 0",
+    "note": "extension.js:844 onDidChangeConfiguration 에 projectRoot 변경 처리 추가. 창 선택 vibeManager.projectId 가 없으면 VIBE_PROJECT 를 지우고 pickStartProject 실행 후 afterProjectChange. 창 선택이 있으면 VIBE_PROJECT 유지. 시험 파일 t_chain_abort.js, t_orch_selfcheck.js, t_wb_load.js 는 고칠 내용 없어 그대로 둠. 실제 설정 변경 동작은 창 다시 로드가 필요해 미확인. 외부에서 넣은 VIBE_PROJECT 도 설정 변경 때 지워짐(개선안 내용대로)."
+  },
+  "snap": "prop_20261202191228_SELF",
+  "effectiveMs": 1796365272631,
+  "effectiveAt": "2026-12-04T15:21:12+09:00"
 }

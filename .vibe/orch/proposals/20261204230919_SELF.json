@@ -1,0 +1,134 @@
+{
+  "id": "20261204230919_SELF",
+  "at": "2026-12-04T23:09:19+09:00",
+  "ms": 1796393359235,
+  "source": "self",
+  "status": "applied",
+  "sig": "구현 a datawindow srd 해석기",
+  "title": "구현 A: DataWindow(srd) 해석기",
+  "evidence": "samwon_tool_review.md:139~140 dwsyntax.js, srd.js 흡수 · :68 조건식 탭 뒤 표현식 버림 · pb_gap.md:26~33 판 10.5 2235, 8 115, 5 2",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/parser/dwsyntax.js (신규)",
+    "tools/packs/asis-lang/powerbuilder/parser/srd.js (신규)"
+  ],
+  "before_after": "없음 → release 줄 판 기록(모르는 판도 멈추지 않고 기록), 컬럼, 밴드, 조건식 속성, 계산 열, retrieve, arguments, update, updatewhere 추출. 이름 정규식 [\\p{L}\\p{N}_] u 플래그",
+  "verify": "selftest 표본 3개(dw_cm_check_list_010 10.5, dw_hr_master_050 8, d_dw2xls_object_sort 5) 추출 값 = pb_gap 3.1~3.3 인용 줄 : 반영 전 미측정",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T23:18:51+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T23:19:03+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 23:15:38), 정의 정합 통과 · 백업 태그 20261204_self2318"
+    },
+    {
+      "at": "2026-12-04T23:19:06+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04 23:23:21",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-04T23:23:21+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-04 23:23:25",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261204232323_SELF"
+    },
+    {
+      "at": "2026-12-04T23:23:25+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전: 대상 파일 없음(parser 폴더 없음, 미측정) → 반영 뒤: node --check 2개 파일 오류 0, srd.js --selftest 37/37 PASS FAIL 0 (2026-12-04 23:22:57). 자기 시험: asis_source srd 2,352개 전체 해석 errors 0, release {10.5:2235, 8:115, 5:2} = pb_gap.md 2절 일치, 조건식 속성 파일 570 = pb_gap.md 4절 '~t' 570 일치(sparse.names 32건 제외 수정 뒤) · 변경 3개 파일 · 대상 목록 밖 변경 1개: tools/packs/asis-lang/powerbuilder/parser/sql.js",
+      "log": ".vibe\\logs\\2026-12-04T23-19-07_20261204230919SELF_claude_orch.log",
+      "sec": 251,
+      "costUsd": 1.5700087999999999,
+      "files": [
+        "tools/packs/asis-lang/powerbuilder/parser/dwsyntax.js",
+        "tools/packs/asis-lang/powerbuilder/parser/sql.js",
+        "tools/packs/asis-lang/powerbuilder/parser/srd.js"
+      ]
+    },
+    {
+      "at": "2026-12-04T23:34:43+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0), 정의 정합 통과"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796393928361,
+  "autoFp": "8f6ba30fcc",
+  "applyStartMs": 1796393946319,
+  "aiEndMs": 1796394197726,
+  "verifyJudge": {
+    "at": "2026-12-04T23:23:21+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261204_self2318",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796394201632,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/packs/asis-lang/powerbuilder/parser/srd.js --selftest → 'selftest 37/37 PASS, FAIL 0'. 인용 13건 원문 포함 PASS. V3.1:1 release=10.5 line=1, V3.1:7 check_seq type=long update/uwc/key=true dbname=day_check_list.check_seq, V3.1:63 update=day_check_list updatewhere=1 keyinplace=no, V3.1:136 issue_note.color base=33554432 expr=if(imp_check = '1', rgb(255,0,0),rgb(0,0,0)), V3.2:1 release=8, V3.2:7 company_code key dbname=HR_M_MASTER_AMT.COMPANY_CODE, V3.2:20 retrieve line=20 SQL, V3.2:38 update=HR_M_MASTER_AMT updatewhere=0 args 3개, V3.2:58 c_seq 계산식 일치, V3.2:60 dddw_cm_user_namecode/user_name/company_user_id, V3.3:1 release=5, V3.3:2 머리 속성 1개 processing=0, V3.3:6 index long, 외부 데이터 sqlKind=없음"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/asis-lang/powerbuilder/parser/dwsyntax.js",
+      "tools/packs/asis-lang/powerbuilder/parser/srd.js"
+    ],
+    "verify_result": "반영 전: 대상 파일 없음(parser 폴더 없음, 미측정) → 반영 뒤: node --check 2개 파일 오류 0, srd.js --selftest 37/37 PASS FAIL 0 (2026-12-04 23:22:57). 자기 시험: asis_source srd 2,352개 전체 해석 errors 0, release {10.5:2235, 8:115, 5:2} = pb_gap.md 2절 일치, 조건식 속성 파일 570 = pb_gap.md 4절 '~t' 570 일치(sparse.names 32건 제외 수정 뒤)",
+    "note": "SAMWON 원본 srd.js 는 sql.js(extractTables, parseSpCall)에 의존함. 같은 묶음 SQL 해석기 안(parser/sql.js)은 읽지 않는다는 지시가 있어 srd.js 는 sql.js 없이 동작하게 만듦. SP 이름은 자체 정규식(한글 허용)으로 뽑고 참조 테이블 목록은 넣지 않음. 표본 경로 기본값 C:/Projects/SAMWON_PartnerERP/asis_source, 다른 경로는 --src 로 넘김. 폴더가 없으면 표본 시험을 BLOCKED 로 출력하고 종료 코드 2를 냄.",
+    "followups": [
+      {
+        "title": "srd.js 참조 테이블 추출 연결",
+        "evidence": "SAMWON lib/srd.js 115행 dw.tables = extractTables(dw.sql). 이번 srd.js 는 sql.js 미연결이라 tables 없음",
+        "targets": [
+          "tools/packs/asis-lang/powerbuilder/parser/srd.js"
+        ],
+        "before_after": "tables 없음 → parser/sql.js 반영 뒤 require('./sql').extractTables 로 dw.tables 채움",
+        "verify": "node tools/packs/asis-lang/powerbuilder/parser/srd.js --selftest 에 dw_hr_master_050 tables=[HR_M_MASTER_AMT, CM_M_MASTER_DETAIL] 검사 추가. 반영 전 미측정",
+        "rollback": "추가 줄 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204230919_SELF",
+  "earlyClosed": "2026-12-04T23:23:21+09:00"
+}

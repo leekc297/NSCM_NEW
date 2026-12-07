@@ -14,7 +14,8 @@
 //     C7 목록 파일(projects.json)의 lastSelected·selected 는 해석에 쓰지 않음. 목록은 VIBE_PROJECT id → 루트 변환에만 씀(개선안 20261202171744_SELF)
 //     L1 경량 함수(projectRoot, toolsRoot, harnessFile, loadHarness, screenIdRule) NSCM 값 = 종전 경로
 //     L2 경량 함수 VIBE_PROJECT, 위로 찾기, 다른 layout, 정규식 오류
-//     P1 경량 5함수 JS 값 = Python tools/Harness/vibe_ctx.py 값(6사례)
+//     H1 NSCM loadHarness = harness.json 1개 그대로 / H2 non-legacy = 기본값 파일 + vibe/harness.json 키 단위 덮어쓰기
+//     P1 경량 5함수 JS 값 = Python tools/Harness/vibe_ctx.py 값(7사례)
 //     T1 resolve 1,000회 소요와 종전 계산 1,000회 소요 출력(TIME 줄)
 'use strict';
 const fs = require('fs');
@@ -171,6 +172,29 @@ try {
     const r3 = run({ cfg: mkCfg(), workspaceFolders: [REPO], registryHome: home, env: { VIBE_PROJECT: 'REG7' } });
     ok(r3.project.source === 'env:VIBE_PROJECT' && r3.project.id === 'REG7', `C7 VIBE_PROJECT = 목록 id 로 찾음 출처=${r3.project.source}`);
   }
+  // C8 VS Code 설정 분류표(개선안 20261204194547_SELF, 플랜 3.6절). 분류표 행 수 = package.json 설정 수, 프로젝트 값 = 코드 PROJECT_SETTINGS
+  {
+    const csvFile = path.join(REPO, 'Doc', 'vm_multi_project', 'p6', 'settings_class.csv');
+    let rows = []; try { rows = fs.readFileSync(csvFile, 'utf8').replace(/^﻿/, '').split(/\r?\n/).filter(Boolean).slice(1).map(l => l.split(',')); } catch { }
+    const pkgKeys = Object.keys(pkgProps);
+    const csvKeys = rows.map(r => r[0]);
+    const missing = pkgKeys.filter(k => !csvKeys.includes(k)); const extra = csvKeys.filter(k => !pkgKeys.includes(k));
+    ok(rows.length === pkgKeys.length && missing.length === 0 && extra.length === 0, `C8 분류표 행 ${rows.length} = package.json 설정 ${pkgKeys.length} (없음 ${missing.join(',') || 0}, 남음 ${extra.join(',') || 0})`);
+    const bad = rows.filter(r => { const c = vc.settingClass(r[0]); return (r[1] === '프로젝트 값' ? 'project' : r[1] === '도구 실행값' ? 'tool' : '?') !== c.cls || (r[2] || '') !== c.pjKey; }).map(r => r[0]);
+    ok(bad.length === 0 && rows.filter(r => r[1] === '프로젝트 값').length === Object.keys(vc.PROJECT_SETTINGS).length, `C8 분류표 = 코드 분류(어긋남 ${bad.length}${bad.length ? ': ' + bad.join(',') : ''}, 프로젝트 값 ${Object.keys(vc.PROJECT_SETTINGS).length})`);
+    // 다른 layout = project.json 값 우선, 없으면 VS Code 설정. legacy-in-repo = VS Code 설정 그대로
+    const O = mk('c8_other'); writePj(O, { id: 'O8', layout: 'tools-outside', paths: { gen: 'G8' }, excludeScreenPatterns: ['^ZZ\\d+', '('], envFiles: ['a.env', 3] });
+    const c = mkCfg({ genDir: 'VSC/gen', excludeScreenPatterns: ['^VSC'], envFiles: ['vsc.json'] });
+    const r = run({ cfg: c, workspaceFolders: [O] });
+    ok(r.genDir === path.join(normDrive(O), 'G8') && ser(r.excludeScreens) === '["re:^ZZ\\\\d+"]' && ser(r.envFiles) === '["a.env"]', `C8 다른 layout project.json 우선 genDir=${r.genDir} excludeScreens=${ser(r.excludeScreens)} envFiles=${ser(r.envFiles)}`);
+    ok(r.project.warnings.some(w => /excludeScreenPatterns 정규식 오류/.test(w)), `C8 정규식 오류 경고 ${r.project.warnings.length}줄`);
+    const O2 = mk('c8_other_nokey'); writePj(O2, { id: 'O9', layout: 'tools-outside' });
+    const r2 = run({ cfg: c, workspaceFolders: [O2] });
+    ok(ser(r2.excludeScreens) === '["re:^VSC"]' && ser(r2.envFiles) === '["vsc.json"]', `C8 project.json 키 없음 = VS Code 설정 excludeScreens=${ser(r2.excludeScreens)} envFiles=${ser(r2.envFiles)}`);
+    const Lg = mk('c8_legacy'); writePj(Lg, Object.assign(PJ('L8'), { excludeScreenPatterns: ['^ZZ'], envFiles: ['x'] }));
+    const r3 = run({ cfg: c, workspaceFolders: [Lg] });
+    ok(ser(r3.excludeScreens) === '["re:^VSC"]' && ser(r3.envFiles) === '["vsc.json"]' && r3.genDir === path.join(normDrive(Lg), 'VSC/gen'), `C8 legacy-in-repo = 종전 계산(VS Code 설정) excludeScreens=${ser(r3.excludeScreens)}`);
+  }
   // L1 경량 함수 NSCM 값 = 종전 경로(저장소 루트, tools/Harness/harness.json)
   {
     vc.liteReset();
@@ -200,12 +224,31 @@ try {
     ok(vc.loadHarness({}, LA, REG_EMPTY).a === 1 && JSON.stringify(vc.loadHarness({}, LB, REG_EMPTY)) === '{}', 'L2 loadHarness 파일 있음 = 내용, 없음 = {}');
     ok(vc.screenIdRule({}, LB, REG_EMPTY) === null && vc.screenIdRule({}, LBAD, REG_EMPTY) === null && vc.screenIdRule({}, LA, REG_EMPTY).test('ABC1234'), 'L2 screenIdRule 없음 = null, 정규식 오류 = null');
   }
+  // H1, H2 harness 기본값 + 프로젝트 덮어쓰기(개선안 20261204204054_SELF, 플랜 3.6절)
+  const LV = mk('h2_vibe'); writePj(LV, { id: 'LV', layout: 'tools-outside', paths: { tools: 'tl' } });
+  mk('h2_vibe', 'vibe'); fs.writeFileSync(path.join(LV, 'vibe', 'harness.json'), JSON.stringify({ repairScope: 'DB_FE', x: 1, llmReviewKinds: ['facts'], orch: { rerunMax: 9 } }));
+  {
+    // H1 NSCM(legacy-in-repo) = tools/Harness/harness.json 1개 그대로, 기본값 파일 키를 섞지 않음
+    vc.liteReset();
+    let hj = null; try { hj = JSON.parse(fs.readFileSync(path.join(REPO, 'tools', 'Harness', 'harness.json'), 'utf8').replace(/^﻿/, '')); } catch { }
+    const h = vc.loadHarness({}, REPO, REG_EMPTY);
+    ok(hj && JSON.stringify(h) === JSON.stringify(hj) && vc.harnessFileOf(REPO) === path.join(REPO, 'tools', 'Harness', 'harness.json'), `H1 NSCM loadHarness = harness.json 1개 내용(키 ${Object.keys(h).length}), harnessFileOf 종전 경로`);
+    // H2 non-legacy = 기본값 키 + vibe/harness.json 덮은 키. 객체 키(orch)는 안쪽 키 단위, 배열은 바꿈
+    let dj = null; try { dj = JSON.parse(fs.readFileSync(vc.HARNESS_DEFAULT_FILE, 'utf8').replace(/^﻿/, '')); } catch { }
+    const v = vc.loadHarness({}, LV, REG_EMPTY); const vf = path.join(normDrive(LV), 'vibe', 'harness.json');
+    const keysOk = dj && Object.keys(dj).every(k => k in v) && Object.keys(dj.orch || {}).every(k => k in v.orch);
+    ok(!!dj && keysOk && v.repairScope === 'DB_FE' && v.x === 1 && JSON.stringify(v.llmReviewKinds) === '["facts"]' && v.orch.rerunMax === 9 && v.orch.hotReload === dj.orch.hotReload
+      && vc.harnessFile({}, LV, REG_EMPTY) === vf && vc.harnessFileOf(LV) === path.join(LV, 'vibe', 'harness.json') && dj.repairScope !== 'DB_FE',
+      `H2 non-legacy 기본값 키 ${dj ? Object.keys(dj).length : 0}개 + 프로젝트 덮은 키 repairScope=${v.repairScope} x=${v.x} orch.rerunMax=${v.orch && v.orch.rerunMax} orch 키 ${v.orch ? Object.keys(v.orch).length : 0}, harnessFile=${vc.harnessFile({}, LV, REG_EMPTY)}`);
+    vc.liteReset();
+  }
   // P1 JS·Python 5함수 값 대조(tools/Harness/vibe_ctx.py)
   {
     const cases = [
       { n: 'NSCM 저장소', env: {}, cwd: REPO }, { n: 'NSCM 임시 폴더 cwd', env: {}, cwd: TMP },
       { n: 'VIBE_PROJECT 다른 layout', env: { VIBE_PROJECT: LA }, cwd: REPO }, { n: 'VIBE_PROJECT project.json 경로', env: { VIBE_PROJECT: path.join(LA, 'vibe', 'project.json') }, cwd: REPO },
-      { n: '위로 찾기 legacy', env: {}, cwd: LBdeep }, { n: 'screenId 정규식 오류', env: {}, cwd: LBAD }
+      { n: '위로 찾기 legacy', env: {}, cwd: LBdeep }, { n: 'screenId 정규식 오류', env: {}, cwd: LBAD },
+      { n: 'non-legacy 기본값 + vibe/harness.json', env: {}, cwd: LV }
     ];
     const py = `import sys, json\nsys.path.insert(0, sys.argv[1])\nimport vibe_ctx as v\nout = []\nfor c in json.loads(sys.argv[2]):\n    v._lite_reset()\n    e, d = c['env'], c['cwd']\n    r = v.screen_id_rule(e, d)\n    out.append({'projectRoot': v.project_root(e, d), 'toolsRoot': v.tools_root(e, d), 'harnessFile': v.harness_file(e, d), 'loadHarness': v.load_harness(e, d), 'screenIdRule': r.pattern if r is not None else None})\nsys.stdout.write(json.dumps(out, ensure_ascii=False))\n`;
     const pyCmd = mkCfg().get('pythonCommand') || 'python';

@@ -1,0 +1,31 @@
+{
+  "id": "20261204201627_SELF",
+  "at": "2026-12-04T20:16:27+09:00",
+  "ms": 1796382987668,
+  "source": "self",
+  "status": "pending",
+  "sig": "새 프로젝트 vibe/project.json 틀 추가",
+  "title": "새 프로젝트 vibe/project.json 틀 추가",
+  "evidence": "플랜 Doc/VM_MULTI_PROJECT_PLAN_20261202.md 5.2절 8번 '생성: vibe/project.json ...'. 이번 개선안 before_after 에 project.json 없음. NSCM vibe/project.json 은 id, kind, packs, paths, screenId, skills, inherit, git 키",
+  "targets": [
+    "tools/VibeManager/templates/project/vibe/project.json.tpl",
+    "tools/VibeManager/templates/project/placeholders.csv",
+    "tools/VibeManager/templates/project/values.nscm.json"
+  ],
+  "before_after": "없음 → project.json 틀(git 칸 제외, 자리표시 projectId, projectKind, packs, paths, screenIdRuleJson)",
+  "verify": "node %TEMP%/vmo_tpl_verify_194541.js C:/Projects/NSCM 에서 project.json 틀 남은 '{{' 0, 렌더 결과의 id, kind, packs, paths, screenId 가 vibe/project.json 과 일치. 반영 전 미측정",
+  "rollback": "project.json.tpl 삭제, placeholders.csv 와 values.nscm.json 추가 줄 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204194541_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

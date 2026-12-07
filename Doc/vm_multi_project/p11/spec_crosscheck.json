@@ -1,0 +1,334 @@
+{
+  "written_at": "2026-12-05 17:28:13",
+  "generator": "tools/packs/spec/doc-spec/gen/spec_crosscheck.py",
+  "proposal": "20261205161945_SELF",
+  "sources": {
+    "xlsx": [
+      "Doc/vm_multi_project/p11/sample_src/TST_화면설계_시험표본.xlsx"
+    ],
+    "md": [
+      "Doc/vm_multi_project/p11/sample_src/TST0001_제품_재고_조회.md",
+      "Doc/vm_multi_project/p11/sample_src/TST0002_구매_요청_등록.md",
+      "Doc/vm_multi_project/p11/sample_src/TST0003_주간_생산_계획_편집.md"
+    ]
+  },
+  "excluded": [
+    {
+      "file": "Doc/vm_multi_project/p11/sample_src/TST_화면설계_시험표본.xlsx",
+      "page": "표지",
+      "rows": 7,
+      "reason": "화면 목록 표지. Markdown 원천에 대응 문서 없음"
+    }
+  ],
+  "screens": {
+    "xlsx": [
+      "TST0001",
+      "TST0002",
+      "TST0003"
+    ],
+    "md": [
+      "TST0001",
+      "TST0002",
+      "TST0003"
+    ]
+  },
+  "ledger_rows": {
+    "xlsx": 68,
+    "md": 68
+  },
+  "by_file": {
+    "xlsx": [
+      {
+        "ledger": "actions.csv",
+        "row_status": "초안",
+        "rows": 13
+      },
+      {
+        "ledger": "data.csv",
+        "row_status": "미해결",
+        "rows": 34
+      },
+      {
+        "ledger": "rules.csv",
+        "row_status": "초안",
+        "rows": 8
+      },
+      {
+        "ledger": "screens.csv",
+        "row_status": "초안",
+        "rows": 3
+      },
+      {
+        "ledger": "validations.csv",
+        "row_status": "미해결",
+        "rows": 10
+      }
+    ],
+    "md": [
+      {
+        "ledger": "actions.csv",
+        "row_status": "초안",
+        "rows": 13
+      },
+      {
+        "ledger": "data.csv",
+        "row_status": "미해결",
+        "rows": 34
+      },
+      {
+        "ledger": "rules.csv",
+        "row_status": "초안",
+        "rows": 8
+      },
+      {
+        "ledger": "screens.csv",
+        "row_status": "초안",
+        "rows": 3
+      },
+      {
+        "ledger": "validations.csv",
+        "row_status": "미해결",
+        "rows": 10
+      }
+    ]
+  },
+  "by_screen": {
+    "xlsx": [
+      {
+        "screen_id": "TST0001",
+        "ledger": "actions.csv",
+        "row_status": "초안",
+        "rows": 2
+      },
+      {
+        "screen_id": "TST0001",
+        "ledger": "data.csv",
+        "row_status": "미해결",
+        "rows": 10
+      },
+      {
+        "screen_id": "TST0001",
+        "ledger": "rules.csv",
+        "row_status": "초안",
+        "rows": 2
+      },
+      {
+        "screen_id": "TST0001",
+        "ledger": "screens.csv",
+        "row_status": "초안",
+        "rows": 1
+      },
+      {
+        "screen_id": "TST0001",
+        "ledger": "validations.csv",
+        "row_status": "미해결",
+        "rows": 3
+      },
+      {
+        "screen_id": "TST0002",
+        "ledger": "actions.csv",
+        "row_status": "초안",
+        "rows": 6
+      },
+      {
+        "screen_id": "TST0002",
+        "ledger": "data.csv",
+        "row_status": "미해결",
+        "rows": 12
+      },
+      {
+        "screen_id": "TST0002",
+        "ledger": "rules.csv",
+        "row_status": "초안",
+        "rows": 3
+      },
+      {
+        "screen_id": "TST0002",
+        "ledger": "screens.csv",
+        "row_status": "초안",
+        "rows": 1
+      },
+      {
+        "screen_id": "TST0002",
+        "ledger": "validations.csv",
+        "row_status": "미해결",
+        "rows": 4
+      },
+      {
+        "screen_id": "TST0003",
+        "ledger": "actions.csv",
+        "row_status": "초안",
+        "rows": 5
+      },
+      {
+        "screen_id": "TST0003",
+        "ledger": "data.csv",
+        "row_status": "미해결",
+        "rows": 12
+      },
+      {
+        "screen_id": "TST0003",
+        "ledger": "rules.csv",
+        "row_status": "초안",
+        "rows": 3
+      },
+      {
+        "screen_id": "TST0003",
+        "ledger": "screens.csv",
+        "row_status": "초안",
+        "rows": 1
+      },
+      {
+        "screen_id": "TST0003",
+        "ledger": "validations.csv",
+        "row_status": "미해결",
+        "rows": 3
+      }
+    ],
+    "md": [
+      {
+        "screen_id": "TST0001",
+        "ledger": "actions.csv",
+        "row_status": "초안",
+        "rows": 2
+      },
+      {
+        "screen_id": "TST0001",
+        "ledger": "data.csv",
+        "row_status": "미해결",
+        "rows": 10
+      },
+      {
+        "screen_id": "TST0001",
+        "ledger": "rules.csv",
+        "row_status": "초안",
+        "rows": 2
+      },
+      {
+        "screen_id": "TST0001",
+        "ledger": "screens.csv",
+        "row_status": "초안",
+        "rows": 1
+      },
+      {
+        "screen_id": "TST0001",
+        "ledger": "validations.csv",
+        "row_status": "미해결",
+        "rows": 3
+      },
+      {
+        "screen_id": "TST0002",
+        "ledger": "actions.csv",
+        "row_status": "초안",
+        "rows": 6
+      },
+      {
+        "screen_id": "TST0002",
+        "ledger": "data.csv",
+        "row_status": "미해결",
+        "rows": 12
+      },
+      {
+        "screen_id": "TST0002",
+        "ledger": "rules.csv",
+        "row_status": "초안",
+        "rows": 3
+      },
+      {
+        "screen_id": "TST0002",
+        "ledger": "screens.csv",
+        "row_status": "초안",
+        "rows": 1
+      },
+      {
+        "screen_id": "TST0002",
+        "ledger": "validations.csv",
+        "row_status": "미해결",
+        "rows": 4
+      },
+      {
+        "screen_id": "TST0003",
+        "ledger": "actions.csv",
+        "row_status": "초안",
+        "rows": 5
+      },
+      {
+        "screen_id": "TST0003",
+        "ledger": "data.csv",
+        "row_status": "미해결",
+        "rows": 12
+      },
+      {
+        "screen_id": "TST0003",
+        "ledger": "rules.csv",
+        "row_status": "초안",
+        "rows": 3
+      },
+      {
+        "screen_id": "TST0003",
+        "ledger": "screens.csv",
+        "row_status": "초안",
+        "rows": 1
+      },
+      {
+        "screen_id": "TST0003",
+        "ledger": "validations.csv",
+        "row_status": "미해결",
+        "rows": 3
+      }
+    ]
+  },
+  "diff_count": 0,
+  "diffs": {
+    "by_file": [],
+    "by_screen": [],
+    "by_value": []
+  },
+  "unmapped": {
+    "note": "열로 표현 못 한 문장. 원천 형식마다 다른 줄이 섞여 차이 수에 넣지 않음",
+    "xlsx": 152,
+    "md": 146,
+    "raw_diff": [
+      {
+        "raw": "<!-- 시험 표본 | P11 신규 프로젝트 시험용 원천 문서 | 실제 업무 문서 아님 | 2026-12-05 -->",
+        "xlsx": 0,
+        "md": 3
+      },
+      {
+        "raw": "데이터",
+        "xlsx": 3,
+        "md": 0
+      },
+      {
+        "raw": "비고",
+        "xlsx": 3,
+        "md": 0
+      },
+      {
+        "raw": "시험 표본 | P11 신규 프로젝트 시험용 원천 문서 | 실제 업무 문서 아님 | 2026-12-05 | TST0001 제품 재고 조회",
+        "xlsx": 1,
+        "md": 0
+      },
+      {
+        "raw": "시험 표본 | P11 신규 프로젝트 시험용 원천 문서 | 실제 업무 문서 아님 | 2026-12-05 | TST0002 구매 요청 등록",
+        "xlsx": 1,
+        "md": 0
+      },
+      {
+        "raw": "시험 표본 | P11 신규 프로젝트 시험용 원천 문서 | 실제 업무 문서 아님 | 2026-12-05 | TST0003 주간 생산 계획 편집",
+        "xlsx": 1,
+        "md": 0
+      },
+      {
+        "raw": "항목 | 값",
+        "xlsx": 0,
+        "md": 3
+      },
+      {
+        "raw": "화면 개요",
+        "xlsx": 3,
+        "md": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "id": "20261205162013_SELF",
+  "at": "2026-12-05T16:20:13+09:00",
+  "ms": 1796455213760,
+  "source": "self",
+  "status": "applied",
+  "sig": "결과 폴더 밖 변경 git 동작 차이",
+  "title": "결과 폴더 밖 변경, Git 동작 차이",
+  "evidence": "요청 '결과 폴더 밖 변경 판정', Git 계정 규칙 ③ 'NSCM project.json git 동작 차이 0(게이트)'",
+  "targets": [
+    "Doc/vm_multi_project/p11/changed_outside.md (신규)",
+    "Doc/vm_multi_project/p11/git_same.md (신규)"
+  ],
+  "before_after": "없음 → 이 BATCH 항목 result.changed_files 만 셈. 다른 세션, .vibe/orch, user_checks.json, user_rules.json, 검사 부산물은 따로 적음. Git 원격, 계정, pushurl 전후 같음",
+  "verify": "git_same.md 차이 수: 반영 전 파일 없음 → 반영 뒤 기대 0",
+  "rollback": "신규 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T20:00:24+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T20:00:30+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5985, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 20:00:07), 정의 정합 통과 · 백업 태그 20261205_self2000"
+    },
+    {
+      "at": "2026-12-05T20:00:34+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05T20:06:03+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5985, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05T20:06:03+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 20:01:38 반영 전 p11_outside.py before: status 51387줄, 시작 뒤 480, 커밋 0, union 103(out 86, px 17), only_ledger 0, only_changed 0, git_write 0, git_same.md 없음 → 20:03:43 반영 뒤 p11_outside.py after: 시작 뒤 483(self 2, .vibe/orch +1), union 103 = 변경 103, 차이 0. p11_who.py after: NSCM, nscm-fe, nscm-b · 변경 3개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-05T20-00-35_20261205162013SELF_claude_orch.log",
+      "sec": 231,
+      "costUsd": 2.0854332,
+      "files": [
+        "tools/VibeManager/WORKLOG.md",
+        "Doc/vm_multi_project/p11/changed_outside.md",
+        "Doc/vm_multi_project/p11/git_same.md"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796468421218,
+  "autoFp": "755c970c01",
+  "applyStartMs": 1796468434386,
+  "aiEndMs": 1796468666923,
+  "verifyJudge": {
+    "at": "2026-12-05T20:04:30+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5985, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261205_self2000",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796468763009,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "git_same.md 차이 수: 반영 전 파일 없음 → 반영 뒤 0. python -c 로 값 차이 열 집계 결과 ok_rows 12(반영 전 표 6행, 반영 뒤 표 6행 전부 0 또는 같음), 본문 '다른 값/값 차이 N건' 3곳 모두 0. p11_who.py after 출력 5개 설정 파일 diff {}, project.json git same True"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p11/changed_outside.md",
+      "Doc/vm_multi_project/p11/git_same.md"
+    ],
+    "verify_result": "2026-12-05 20:01:38 반영 전 p11_outside.py before: status 51387줄, 시작 뒤 480, 커밋 0, union 103(out 86, px 17), only_ledger 0, only_changed 0, git_write 0, git_same.md 없음 → 20:03:43 반영 뒤 p11_outside.py after: 시작 뒤 483(self 2, .vibe/orch +1), union 103 = 변경 103, 차이 0. p11_who.py after: NSCM, nscm-fe, nscm-be, ~/.gitconfig, SAMWON values diff {}, project.json git same True, remotes, HEAD 시작 뒤 0건. 20:04:08 doc_style.py changed_outside.md 문장 57 위반 0, git_same.md 문장 38 위반 0. git_same.md 차이 수 0",
+    "note": "대조 스크립트는 저장소 밖 %TEMP%\\p11_outside(p11_outside.py, p11_who.py)에 둠. 이번 반영에서 쓴 git 명령은 status --porcelain, log --since 뿐이고 쓰기 명령 0건. 그 밖 변경 중 tools/Harness/README.md, gate_baseline.tsv 는 쓴 세션 미확인으로 문서에 적음. Doc/gen 4화면 점검 결과 12건과 WORKLOG.md 는 쓴 명령 미확인. 항목 38(REPORT.md)은 반영 전이라 대상에서 뺌.",
+    "followups": []
+  },
+  "snap": "prop_20261205162013_SELF"
+}

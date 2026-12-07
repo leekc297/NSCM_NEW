@@ -1,0 +1,40 @@
+{
+  "id": "20261205100212_SELF",
+  "at": "2026-12-05T10:02:12+09:00",
+  "ms": 1796432532919,
+  "source": "self",
+  "status": "pending",
+  "sig": "all 전체 화면 대조 samwon 산출물 화면 n sql n n",
+  "title": "--all 전체 화면 대조(SAMWON 산출물 화면 941, SQL 4,213)",
+  "evidence": "samwon_tool_review.md:145 새 파서 결과와 화면 941, DW 2,352, 함수 349, SQL 4,213 행 대조",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/parser/factpack.js"
+  ],
+  "before_after": "대조 없음 → --all 결과 행 수와 samwon_*.json 비교 보고",
+  "verify": "node factpack.js --all --out %TEMP%/pbfp. 반영 전 미측정",
+  "rollback": "없음(읽기 전용 대조)",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230921_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

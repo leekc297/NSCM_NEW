@@ -1,0 +1,45 @@
+{
+  "id": "20261205022649_SELF",
+  "at": "2026-12-05T02:26:49+09:00",
+  "ms": 1796405209703,
+  "source": "self",
+  "status": "pending",
+  "sig": "powerbuilder 팩 members 에 factpack.js crosscheck_pb.py 추가",
+  "title": "powerbuilder 팩 members 에 factpack.js, crosscheck_pb.py 추가",
+  "evidence": "같은 묶음 반영 중인 안의 대상 파일이라 이번에 넣지 않음(pack.json members_note)",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/pack.json"
+  ],
+  "before_after": "members 7건 → 9건",
+  "verify": "node tools/packs/selftest_all.js --only powerbuilder --no-run : 지금 missingMembers 0 → 추가 뒤 missingMembers 0",
+  "rollback": "members 2행 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 09:35:06",
+      "by": "VMO",
+      "what": "반영 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261204230917_SELF): powerbuilder pack.json members 에 factpack.js, crosscheck_pb.py 추가 / 두 파일이 다른 안에서 반영 중이라 이번 members 에서 뺌"
+    },
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230917_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

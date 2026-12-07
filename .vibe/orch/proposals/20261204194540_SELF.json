@@ -1,0 +1,115 @@
+{
+  "id": "20261204194540_SELF",
+  "at": "2026-12-04T19:45:40+09:00",
+  "ms": 1796381140188,
+  "source": "self",
+  "status": "applied",
+  "sig": "생성 엔진 vm project create.js 신규 계획 없는 파일만 씀 차이 보고",
+  "title": "생성 엔진 vm-project-create.js 신규(계획 → 없는 파일만 씀 → 차이 보고)",
+  "evidence": "플랜 5.2-8(467줄) 생성 파일 vibe/project.json, vibe/rules/, vibe/harness.json, .claude/(CLAUDE.md 틀, rules, hooks, settings 초안), Doc/ 산출 폴더, .env.example. 있는 파일은 덮지 않음. 기존 vm-projects.js:164 writeProjectJson 은 defaultScreen, domains 2키만 다룸. 3.4절 종류별 키(maintenance packs.maint, paths.maintSrc, greenfield paths.spec, generative domain, scale, tenancy)",
+  "targets": [
+    "tools/VibeManager/vm-project-create.js (신규)",
+    "tools/VibeManager/test/t_project_create.js (신규)"
+  ],
+  "before_after": "없음 → plan(input) = 파일 목록(새로 씀, 있음 건너뜀, 차이), apply(plan) = 새로 쓸 파일만. git 항목은 사용자 입력이 없으면 빈 값으로 두고 Git 작업 0. 접속 정보, 계정은 넣지 않음(.env.example 은 키 이름만)",
+  "verify": "시험: 있는 파일 3개를 둔 폴더에 apply 뒤 그 3개 sha256 같음, 건너뜀 3, 새로 씀 n",
+  "rollback": "파일 2개 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T20:48:24+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T20:48:33+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 86개 파일 통과, 시험 233/233개 파일 통과(PASS 5719, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 20:48:09), 정의 정합 통과 · 백업 태그 20261204_self2048"
+    },
+    {
+      "at": "2026-12-04T20:48:37+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T20:54:06+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 87개 파일 통과, 시험 234/234개 파일 통과(PASS 5744, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-project-create.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-04T20:54:06+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 20:51:06 node -e require('./vm-project-create') = MODULE_NOT_FOUND, test/t_project_create.js 없음 → 반영 뒤 20:52:14 node --check 2파일 CHECK_OK, node test/t_project_create.js = PASS 25 FAIL 0('C1 apply 뒤 있는 파일 3개 sha256 같음', 'C1 apply 새로 씀 3(기대 3), 건너뜀 3(기대 3)'), 20:52:21 run_all --only = OK t_projec · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-04T20-48-38_20261204194540SELF_claude_orch.log",
+      "sec": 238,
+      "costUsd": 1.1093431999999999,
+      "files": [
+        "tools/VibeManager/test/t_project_create.js",
+        "tools/VibeManager/vm-project-create.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T09:48:44+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-05T09:47:45+09:00"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796384902709,
+  "autoFp": "d2721d26a1",
+  "applyStartMs": 1796384917404,
+  "aiEndMs": 1796385156657,
+  "verifyJudge": {
+    "at": "2026-12-04T20:52:40+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 87개 파일 통과, 시험 234/234개 파일 통과(PASS 5744, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261204_self2048",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-project-create.js"
+  ],
+  "appliedMs": 1796385246548,
+  "synced": [
+    "vm-project-create.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node test/t_project_create.js . (20:52:14) C1: 있는 파일 3개(vibe/project.json, .claude/CLAUDE.md, .env.example) 둔 폴더에 plan 건너뜀 3, 새로 씀 3 → apply 뒤 3개 sha256 같음, 새로 씀 3, 건너뜀 3. 전체 ALL PASS 25. run_all --only t_project_create,t_vm_projects = OK PASS 25, OK PASS 39 (20:52:21)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-project-create.js",
+      "tools/VibeManager/test/t_project_create.js"
+    ],
+    "verify_result": "반영 전 20:51:06 node -e require('./vm-project-create') = MODULE_NOT_FOUND, test/t_project_create.js 없음 → 반영 뒤 20:52:14 node --check 2파일 CHECK_OK, node test/t_project_create.js = PASS 25 FAIL 0('C1 apply 뒤 있는 파일 3개 sha256 같음', 'C1 apply 새로 씀 3(기대 3), 건너뜀 3(기대 3)'), 20:52:21 run_all --only = OK t_project_create.js PASS 25",
+    "note": "plan(input) = items(action new|skip, skip 중 내용 다르면 diff: 줄 수, 첫 다른 줄), dirs, counts. apply(plan) = new 만 flag 'wx' 로 씀(계획 뒤 생긴 파일은 raced, 덮지 않음). project.json 은 vm-projects.projectTemplate 양식(defaultScreen, domains) + 3.4절 종류별 키(conversion asisSrc/asisLang/asisDb, greenfield·generative paths.spec, generative domain/scale/tenancy, maintenance packs.maint/paths.maintSrc). git 은 {remote:'',branch:''}, Git 명령 0. .env.example 키 이름만. 같은 대상의 후속 개선안 20261204194542_SELF(팩 없음 표시), 20261204194543_SELF(생성 뒤 점검)는 이번 범위 밖이라 반영 안 함."
+  },
+  "snap": "prop_20261204194540_SELF",
+  "effectiveMs": 1796431665164,
+  "effectiveAt": "2026-12-05T09:47:45+09:00"
+}

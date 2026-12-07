@@ -1,0 +1,30 @@
+{
+  "id": "20261205170229_SELF",
+  "at": "2026-12-05T17:02:29+09:00",
+  "ms": 1796457749724,
+  "source": "self",
+  "status": "pending",
+  "sig": "요구 원장 판 .spec.md 를 행 교체 문장 text 으로 만드는 단계 없음",
+  "title": "요구 원장 판 .spec.md 를 행 교체 문장(text)으로 만드는 단계 없음",
+  "evidence": "spec_draft/tools/Harness/rules/tobe_rule_registry.csv.spec.md 는 항목별 원문 줄, 칸 변환 설명 목록이고 교체할 행 원문이 없음. spec_draft_index.csv 에도 text 열 없음. loadSpecIndex 결과 105행 전부 text 없음",
+  "targets": [
+    "판 생성기(spec_draft 를 만든 도구, 미확인)",
+    "Doc/vm_multi_project/p3/spec_draft/line_map.csv"
+  ],
+  "before_after": "판 문장 없음 → 105행 중 87행 TEXT_PENDING(원문 유지), 18행 DROP → 판 생성기가 행 키별 교체 문장(text)을 함께 냄 → 87행 SWAP",
+  "verify": "node -e 로 loadSpecIndex + 판 문장 읽기 뒤 greenfield merge 의 specReport 에서 SWAP 수 집계. 지금 잰 값 SWAP 0(text 없음). 이 안의 변경만으로는 0 유지, 후속 반영 뒤 기대 87",
+  "rollback": "판 생성기 .bak 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205161958_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

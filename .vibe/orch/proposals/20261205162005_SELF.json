@@ -1,0 +1,143 @@
+{
+  "id": "20261205162005_SELF",
+  "at": "2026-12-05T16:20:05+09:00",
+  "ms": 1796455205911,
+  "source": "self",
+  "status": "applied",
+  "sig": "요구 원장 영역 탐지기와 진단 지시",
+  "title": "요구 원장 영역 탐지기와 진단 지시",
+  "evidence": "vmo_work_areas.csv 영역마다 detector, scan_cmd 열. 요구 원장 영역 탐지기 없음",
+  "targets": [
+    "tools/Harness/verify/spec_scan.py (신규)",
+    "tools/Harness/prompts/vmo_work_spec.md (신규)",
+    "tools/Harness/rules/spec_scan_ignore.csv (신규)"
+  ],
+  "before_after": "없음 → 시험 프로젝트 요구 원장에서 불일치, 미해결, 원천 없는 행 목록",
+  "verify": "python -u tools/Harness/verify/spec_scan.py 시험 프로젝트 미해결 건수: 반영 전 파일 없음 → 반영 뒤 기대 2(시험 표본에 넣은 수)",
+  "rollback": "신규 파일 삭제",
+  "impact": "core",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 19:24:03",
+      "by": "VMO",
+      "what": "반영 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261205162004_SELF): 요구 원장 영역 3행 탐지기와 진단 지시 / SPECGAP, SPECOPEN, SPECNOSRC 가 status uncovered, scan_cmd 빈 값"
+    },
+    {
+      "at": "2026-12-05T19:27:43+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T19:29:07+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5985, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:22:51), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261205_self1927"
+    },
+    {
+      "at": "2026-12-05T19:29:11+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 19:34:08",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T19:34:08+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 4개(tools/Harness/verify/spec_scan.py, tools/Harness/rules/spec_scan_ignore.csv). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-05T19:36:43+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5985, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 19:36:44",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261205193643_SELF"
+    },
+    {
+      "at": "2026-12-05T19:36:44+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 19:33:34 실행. 반영 전 spec_scan.py 없음(ls: No such file) → 반영 뒤 --sample 미해결 2(SCR003 screens.csv 필수 열 없음 auth_groups, SCR002 actions.csv 허용 값 밖 kind=승인요청). --selftest 11항목 ALL PASS. py_compile COMPILE_OK. NSCM 실행(--out 임시 폴더) = '대상 아님 · 신규 프로젝트 아님(kind=conversion), 요구 원장 폴더 없음'. 전체 시험(run_all · 변경 6개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-05T19-29-12_20261205162005SELF_claude_orch.log",
+      "sec": 292,
+      "costUsd": 2.0330956,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p11/na_tools.json",
+        "Doc/vm_multi_project/p11/na_tools.py",
+        "tools/Harness/prompts/vmo_work_spec.md",
+        "tools/Harness/rules/spec_scan_ignore.csv",
+        "tools/Harness/verify/spec_scan.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796466460344,
+  "autoFp": "755c970c01",
+  "applyStartMs": 1796466551315,
+  "aiEndMs": 1796466844916,
+  "verifyJudge": {
+    "at": "2026-12-05T19:34:08+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5985, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261205_self1927",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796467003530,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Harness/verify/spec_scan.py --sample (2026-12-05 19:33:34): '미해결 2 · 원천 없는 행 1 · 불일치 1 · 형식 0 · 자체 점검 0 · 열로 표현 못 한 문장 3', '표본 기대와 같음'. 반영 전 파일 없음 → 반영 뒤 미해결 2(기대 2)"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/spec_scan.py",
+      "tools/Harness/prompts/vmo_work_spec.md",
+      "tools/Harness/rules/spec_scan_ignore.csv"
+    ],
+    "verify_result": "2026-12-05 19:33:34 실행. 반영 전 spec_scan.py 없음(ls: No such file) → 반영 뒤 --sample 미해결 2(SCR003 screens.csv 필수 열 없음 auth_groups, SCR002 actions.csv 허용 값 밖 kind=승인요청). --selftest 11항목 ALL PASS. py_compile COMPILE_OK. NSCM 실행(--out 임시 폴더) = '대상 아님 · 신규 프로젝트 아님(kind=conversion), 요구 원장 폴더 없음'. 전체 시험(run_all.js, engine_selfcheck.py)은 지시대로 실행 안 함(VMO 게이트가 묶음 끝에 실행)",
+    "note": "탐지 = 미해결 행, 원천 없는 행, 원천과 원장 불일치(원천 파일 해시, 원장에 안 들어간 원천 파일, spec_build 와 같은 판독으로 다시 읽은 행과 키·값 비교), 원장 형식, 탐지기 자체 점검, 열로 표현 못 한 문장. 시험 중 결함 2건 수정: 원천 경로 표기 차이로 같은 파일을 두 번 읽음(불일치 27 → 1), 열 밀린 예외 행이 적용됨. 시험은 임시 폴더에서만 쓰고 저장소 결과 파일을 쓰지 않음. 예외 CSV 는 머리글만 둠(원천 확인 뒤 예외 판정 행 없음).",
+    "followups": [
+      {
+        "title": "vmo_work_areas.csv 에 SPEC 영역 행 추가(탐지기 spec_scan.py, 진단 지시 vmo_work_spec.md)",
+        "evidence": "tools/Harness/rules/vmo_work_areas.csv 영역마다 detector, scan_cmd, hint 열이 있음. LOCKFACTS 행 = lockfacts_scan.py, vmo_work_lockfacts.md. 이번 안의 대상에 vmo_work_areas.csv 가 없어 SPEC 행을 넣지 않음. open_proposals.md 에 같은 안 없음",
+        "targets": [
+          "tools/Harness/rules/vmo_work_areas.csv"
+        ],
+        "before_after": "SPEC 영역 행 없음 → SPEC,요구 원장 불일치·미해결·원천 없는 행,^tools/Harness/verify/spec_scan\\.py$|^tools/Harness/prompts/vmo_work_spec\\.md$|^tools/Harness/rules/spec_scan_ignore\\.csv$|^tools/packs/spec/,covered,요구 원장 영역(spec_scan.py Q1~Q6),tools/Harness/verify/spec_scan.py,tools/Harness/prompts/vmo_work_spec.md,...,kinds=greenfield",
+        "verify": "python -c 로 vmo_work_areas.csv 에서 area=SPEC 행 수 확인. 지금 0(2026-12-05 19:33 이전 grep 결과로 SPEC 행 없음 확인, 행 수 측정 명령은 반영 전 미측정) → 기대 1. 영역을 부르는 쪽(orch-checkerscan.js 등)이 kinds 열로 신규 프로젝트에서만 켜는지는 미확인",
+        "rollback": "추가한 행 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205162005_SELF"
+}

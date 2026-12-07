@@ -1,0 +1,40 @@
+{
+  "id": "20261205144956_VISION",
+  "at": "2026-12-05T14:49:56+09:00",
+  "ms": 1796449796747,
+  "source": "vision",
+  "status": "pending",
+  "sig": "sn|uilook|report",
+  "title": "웹뷰 표시 보고에 빈 상자, 글자색, 선택 범위 값을 더해 화면 표시 지적(U12, U26, U40, U61)에 감지기를 붙임",
+  "evidence": "user_checks.json U12:143, U26:338, U40:496 status no-detector, why '실행 기록으로 판정할 수 없음'. 웹뷰 보고 ui.json 항목은 scr(orch-usercheck.js:376), jobs(orch-usercheck.js:419)뿐. U26 원문 '계속 유지됩니다', U61 원문 '36번 반영 뒤에도'",
+  "targets": [
+    "tools/VibeManager/orchestra.js",
+    "tools/VibeManager/workbench.js",
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/user_checks.json",
+    "tools/VibeManager/test/t_orch_usercheck.js"
+  ],
+  "before_after": "웹뷰 표시 상태를 보고하지 않아 표시 지적 3건이 감지기 없음 → orchestra.js, workbench.js 가 그린 뒤 1번, 테마가 바뀔 때 1번 noteUi tab 'look' 으로 보고함: 보이는 알림 상자 중 글자 없는 것 수(offsetHeight>0, innerText 빈 값), 본문 글자색과 VS Code 테마 글자색(--vscode-foreground) 차이, Ctrl+A 대상 요소 id. orch-usercheck.js 에 감지기 uiEmptyBox(U40), uiTextColor(U12, U61), uiSelectScope(U26)를 더하고 user_checks.json 해당 항목 status 를 active 로 바꿈",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager: 새 감지기 3개의 통과 표본, 실패 표본 시험 반영 전 0건 → 반영 뒤 6건 이상. user_checks.json status no-detector 반영 전 3 → 반영 뒤 0",
+  "rollback": "대상 5개 파일을 반영 백업으로 복원",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 종류(웹뷰 표시 결함) 지적 5건(U12, U26, U40, U43 상자 크기, U61). 그중 U26, U61 은 고친 뒤 다시 남. 공통 원인은 웹뷰가 표시 상태를 보고하지 않아 감지기를 만들 수 없는 구조(user_checks.json U12, U26, U40 why)",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "VMO 화면에 빈 노란 상자, 테마와 다른 글자색, Ctrl+A 범위 문제가 다시 생기면 사람이 말하기 전에 VMO 가 찾아냄",
+    "risk": "보고 메시지가 늘어 웹뷰가 느려질 수 있으나 그린 뒤 1번, 테마 변경 때 1번만 보냄. 효과 미측정",
+    "undo": "개선안 탭에서 되돌리기"
+  },
+  "kind": "fix",
+  "park": {
+    "group": "기능 추가",
+    "at": "2026-12-05 14:54:36",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801634076411,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

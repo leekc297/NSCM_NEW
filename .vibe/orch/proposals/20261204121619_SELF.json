@@ -1,0 +1,39 @@
+{
+  "id": "20261204121619_SELF",
+  "at": "2026-12-04T12:16:19+09:00",
+  "ms": 1796354179614,
+  "source": "self",
+  "status": "superseded",
+  "sig": "pn 게이트 n n 측정과 report.md 게이트 표 갱신 gate_pass 판정",
+  "title": "P5 게이트 2~5 측정과 REPORT.md 게이트 표 갱신, GATE_PASS 판정",
+  "evidence": "Doc/vm_multi_project/p5 에 gate2_selfcheck.txt, gate3_paths.json, gate4_factpack.json, gate5_ledger.json 없음. 111245_SELF note '게이트 2~5 는 실행하지 않고 다음 조각으로 남김'. 플랜 500줄 P5 완료 조건 게이트 1~6",
+  "targets": [
+    "Doc/vm_multi_project/p5/gate2_selfcheck.txt (신규)",
+    "Doc/vm_multi_project/p5/gate3_paths.json (신규)",
+    "Doc/vm_multi_project/p5/gate4_factpack.json (신규)",
+    "Doc/vm_multi_project/p5/gate5_ledger.json (신규)",
+    "Doc/vm_multi_project/p5/REPORT.md",
+    "Doc/vm_multi_project/p5/GATE_PASS (신규, 통과 때만)"
+  ],
+  "before_after": "전: 게이트 2~5 미측정, GATE_PASS 없음. 후: python -u %TEMP%/p5_gates/p5_gates.py 2, 3, 4, 5 를 게이트마다 포그라운드 Bash 로 1번씩 실행(run_in_background, sleep, 반복 대기 없이, 게이트 5 는 회당 900초 상한 6회라 필요하면 화면별로 나눔). 결과 파일 4개를 쓰고 REPORT.md 3절 게이트 2~5 행과 판정 절을 갱신하고, 1~6 이 모두 통과하면 GATE_PASS 1줄 작성",
+  "verify": "결과 파일 4개의 pass 값과 REPORT.md 문장 검사(python -u tools/Docs/doc_style.py Doc/vm_multi_project/p5/REPORT.md --out Doc/vm_multi_project/p5/_doc_style). 지금 값: 게이트 2~5 미측정, REPORT.md 위반 0(12:14:24). 기대: 게이트 2~5 통과 때 GATE_PASS 있음",
+  "rollback": "gate2~5 결과 파일과 GATE_PASS 삭제, REPORT.md 를 이번 판(12:14)으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T13:58:58+09:00",
+      "by": "사용자 지시 2026-12-04 BATCH JOB 점검 반영",
+      "what": "닫음(중복 GATE). P5 GATE_PASS 는 2026-12-04 12:30 개선안 20261204122402_SELF 가 만듦. 같은 GATE 를 다시 측정하지 않음"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204080753_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "supersededBy": "20261204122402_SELF"
+}

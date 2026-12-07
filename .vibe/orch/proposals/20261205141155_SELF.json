@@ -1,0 +1,105 @@
+{
+  "id": "20261205141155_SELF",
+  "at": "2026-12-05T14:11:55+09:00",
+  "ms": 1796447515332,
+  "source": "self",
+  "status": "pending",
+  "sig": "history file key basename",
+  "title": "반복 수정 집계 파일 단위를 이름 대신 경로로 나눔(같은 이름이 서로 다른 폴더에 2곳 이상 있을 때)",
+  "evidence": "orch-history.js:446, 449 path.basename 기준 byFile. worklog.jsonl pack.json 경로 6종(tools/packs/asis-lang/powerbuilder, dev-mode/sp-first, tobe-fe/react19-vite-tailwind, tobe-be/express-mssql, tobe-db/mssql, tobe-grid/tanstack-table-v8) · 진단 사다리 묶음 L3|edits|pack.json",
+  "targets": [
+    "tools/VibeManager/orch-history.js",
+    "tools/VibeManager/orch-ladder.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_runs_log.js",
+    "tools/VibeManager/test/t_s6_group.js"
+  ],
+  "before_after": "변경 전: byFile 열쇠 = 파일 이름. 서로 다른 팩의 pack.json, contract.js, selftest.js가 한 행으로 합쳐짐. 변경 후: 이력 전체에서 같은 이름이 폴더가 다른 경로 2곳 이상으로 나오면 열쇠 = 저장소 기준 경로(폴더 없이 이름만 적힌 절은 그 절의 다른 경로 파일과 같은 폴더면 그 경로, 아니면 이름 행). 이름이 한 경로뿐인 파일(orch-improve.js 등)은 종전대로 이름 열쇠. orch-ladder.js 묶음 key(L3|edits|<파일>)와 제목은 이 열쇠를 그대로 씀",
+  "verify": "이력을 다시 수집한 뒤 stats.json byFile 열쇠 확인. 반영 전: 'pack.json' 1행에 6개 경로 합산(154건). 반영 뒤 기대: 'pack.json' 행 대신 tools/packs/<축>/<팩>/pack.json 경로 6행으로 나뉨. 행별 건수는 반영 전 미측정. t_orch_history.js 시험 추가: 경로가 다른 pack.json 2개를 각각 3절씩 → 행 2개, 각 3건",
+  "rollback": "세 파일을 반영 전 사본으로 복원한 뒤 이력 다시 수집. 진단 사다리 원장(.vibe/orch/ladder.json)의 경로 열쇠 묶음은 다음 scan에서 resolved",
+  "impact": "core",
+  "level": "L3",
+  "levelWhy": "L3로 올리는 기준 파일 단위를 바꾸는 변경이라 판단이 서지 않아 core로 둠. pack.json 6개 경로가 한 행으로 합쳐짐",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "이름이 같아도 폴더가 다른 파일(팩마다 있는 pack.json)을 따로 셉니다.",
+    "risk": "진단 묶음 이름이 파일 이름에서 경로로 바뀌어 기존 묶음 1건이 닫히고 경로별 묶음이 새로 생깁니다.",
+    "undo": "세 파일을 반영 전 사본으로 되돌리고 이력을 다시 수집합니다."
+  },
+  "self": true,
+  "check": "",
+  "selfKey": "",
+  "recurSig": {
+    "rules": [
+      "R12|S15|wait|L3|edits"
+    ],
+    "funcs": [
+      {
+        "file": "orch-history.js",
+        "fn": "buildStats"
+      },
+      {
+        "file": "orch-ladder.js",
+        "fn": "scan"
+      }
+    ],
+    "events": [
+      {
+        "type": "stats.json",
+        "noRunId": false,
+        "running": false
+      }
+    ]
+  },
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_selfapply.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_worklist.js",
+    "tools/VibeManager/test/t_runs_log.js",
+    "tools/VibeManager/test/t_s6_group.js"
+  ],
+  "park": {
+    "group": "보완",
+    "at": "2026-12-05 14:30:34",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801632634786,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

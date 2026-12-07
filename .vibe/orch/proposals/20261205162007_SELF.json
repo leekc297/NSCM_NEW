@@ -1,0 +1,127 @@
+{
+  "id": "20261205162007_SELF",
+  "at": "2026-12-05T16:20:07+09:00",
+  "ms": 1796455207861,
+  "source": "self",
+  "status": "applied",
+  "sig": "마법사 화면의 설계 문서 신규 필요 기능을 요구 원장 화면 패턴 수에서 만듦",
+  "title": "마법사 화면의 설계 문서 신규 필요 기능을 요구 원장 화면 패턴 수에서 만듦",
+  "evidence": "대기 개선안 20261204212629_SELF(pending)",
+  "targets": [
+    "tools/VibeManager/vm-wizard-panel.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "before_after": "20261204212629_SELF 와 같음",
+  "verify": "",
+  "rollback": "20261204212629_SELF 와 같음",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T17:30:35+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T17:30:45+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5952, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:30:21), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261205_self1730"
+    },
+    {
+      "at": "2026-12-05T17:30:48+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 17:33:41",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T17:33:42+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 1개 통과(0.6초), 문장 규칙 위반 0 · 1초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-wizard-panel.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-05 17:33:43",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261205173342_SELF"
+    },
+    {
+      "at": "2026-12-05T17:33:43+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 개선안 verify 빈 값. 확인한 명령과 결과(반영 전 → 반영 뒤): (1) node tools/VibeManager/test/t_wizard_panel.js 결과 PASS 74, FAIL 0, ALL PASS(17:31:50) → PASS 82, FAIL 0, ALL PASS(17:33:14). 추가 행 'PASS 요구 원장 화면 패턴 → 필요 기능 켬 6, 필수 4(조회 그리드 기능), 마스터-디테일, 간트 선택', 'PASS 업무 분야 SCM 더함 = 켬 9, 필수 7(SCM 6 + 고정 열·행)', 'PASS 다음 = 안 · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-05T17-30-49_20261205162007SELF_claude_orch.log",
+      "sec": 169,
+      "costUsd": 1.6458372000000003,
+      "files": [
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vm-wizard-panel.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T17:43:01+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5964, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxx",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796459432786,
+  "autoFp": "c9b5bbe7b6",
+  "applyStartMs": 1796459448287,
+  "aiEndMs": 1796459618286,
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 1개 통과(0.6초), 문장 규칙 위반 0 · 1초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261205_self1730",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-wizard-panel.js"
+  ],
+  "appliedMs": 1796459622589,
+  "synced": [
+    "vm-wizard-panel.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/vm-wizard-panel.js",
+      "tools/VibeManager/test/t_wizard_panel.js"
+    ],
+    "verify_result": "개선안 verify 빈 값. 확인한 명령과 결과(반영 전 → 반영 뒤): (1) node tools/VibeManager/test/t_wizard_panel.js 결과 PASS 74, FAIL 0, ALL PASS(17:31:50) → PASS 82, FAIL 0, ALL PASS(17:33:14). 추가 행 'PASS 요구 원장 화면 패턴 → 필요 기능 켬 6, 필수 4(조회 그리드 기능), 마스터-디테일, 간트 선택', 'PASS 업무 분야 SCM 더함 = 켬 9, 필수 7(SCM 6 + 고정 열·행)', 'PASS 다음 = 안 카드 충족 수 분모 9(원장 기능이 제안 입력에 들어감) 9개 중 9개 | 9개 중 9개 | 9개 중 9개', 'PASS screens.csv 없음 = 업무 분야 기본값만(켬 6), 없음 표시', 'PASS 전환 종류 = 요구 원장 읽지 않음(켬 0) null', 'PASS 웹뷰 스크립트 구문 정상, 요구 원장 요약 줄과 화면 수 표시 있음'. (2) node --check tools/VibeManager/vm-wizard-panel.js, test/t_wizard_panel.js 둘 다 오류 없음(17:33:14). (3) python tools/Docs/doc_style.py tools/VibeManager/vm-wizard-panel.js --quiet 결과 '문장 54 | 위반 0' → '문장 54 | 위반 0'. 전체 시험(run_all.js)은 지시대로 실행 안 함. blocked, 묶음 끝 VMO 게이트가 1회 실행",
+    "note": "before_after = 20261204212629_SELF 'greenfield 필요 기능 기본 0개 → 요구 원장 화면 패턴 기반'. 패턴 → 기능 변환은 같은 묶음의 20261205162006_SELF 가 vm-tobe-propose.js 에 넣은 needsFromSpec 을 씀(vm-tobe-propose.js 는 읽기만 함). 마법사 변경: specNeeds() 추가(greenfield 만, specDir/screens.csv 또는 .csv 파일), tobeNeeds() 가 원장 기능을 켜고 필수 기준 이상이면 필수, 업무 분야 기본값과 합침. specDir 값을 바꾸면 needs, spec, prop 를 지움. 4-0 화면에 요구 원장 요약 줄과 기능별 화면 수를 표시함. rollback = 추가 부분 삭제(헤더 주석 4줄, newTobe spec 키, specNeeds, tobeNeeds 합침, set specDir 초기화, view spec, 웹뷰 요약 줄, 시험 블록 c10, c11).",
+    "followups": [
+      {
+        "title": "요구 원장 계약에 screens.csv 화면 패턴 열과 Spec Pack 위치를 정함",
+        "evidence": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 185줄 screens.csv 열 = 화면 ID, 이름, 메뉴 위치, 권한 그룹(패턴 열 없음). 392줄 3.11.7-1 은 화면 설계의 화면 패턴별 화면 수를 씀. needsFromSpec 은 pattern 또는 '화면 패턴' 열을 읽음. Spec Pack 출력 폴더 정의 없음(P11 미착수). 마법사는 specDir 바로 아래 screens.csv 로 임시 정함",
+        "targets": [
+          "Doc/VM_MULTI_PROJECT_PLAN_20261202.md"
+        ],
+        "before_after": "3.8.1 screens.csv 열 4개 → 화면 패턴 열 추가, Spec Pack 위치(예: specDir 또는 vibe/spec) 명시",
+        "verify": "grep -n 'screens.csv' Doc/VM_MULTI_PROJECT_PLAN_20261202.md 결과 3.8.1 행에 패턴 열 있음. 반영 전 미측정",
+        "rollback": "플랜 문서 해당 줄 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205162007_SELF",
+  "earlyClosed": "2026-12-05T17:33:42+09:00"
+}

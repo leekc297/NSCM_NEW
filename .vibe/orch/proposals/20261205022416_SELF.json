@@ -1,0 +1,40 @@
+{
+  "id": "20261205022416_SELF",
+  "at": "2026-12-05T02:24:16+09:00",
+  "ms": 1796405056742,
+  "source": "self",
+  "status": "pending",
+  "sig": "컨트롤 클래스 uo_dw_list 등 스크립트와 화면이 부르는 전역 함수 f_ .srf sql 펼침",
+  "title": "컨트롤 클래스(uo_dw_list 등) 스크립트와 화면이 부르는 전역 함수(f_*.srf) SQL 펼침",
+  "evidence": "w_cm_master_070 dw_t1::ue_retrieve 의 ancestor_handler = uo_dw_list.sru:59 인데 그 스크립트 행과 SQL 은 화면 Fact Pack 에 없음",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/parser/factpack.js"
+  ],
+  "before_after": "컨트롤 클래스 스크립트 = 파일:줄 참조만 → members, events, endpoints 행으로 펼침",
+  "verify": "node factpack.js --screen w_cm_master_070 뒤 members.csv 의 uo_dw_list ue_retrieve 행 수. 반영 전 미측정",
+  "rollback": "factpack.js 해당 부분 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230921_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

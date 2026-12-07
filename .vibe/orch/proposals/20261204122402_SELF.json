@@ -1,0 +1,131 @@
+{
+  "id": "20261204122402_SELF",
+  "at": "2026-12-04T12:24:02+09:00",
+  "ms": 1796354642324,
+  "source": "self",
+  "status": "applied",
+  "sig": "pn gate 판정과 gate 파일 작성 게이트 n n 측정 포함",
+  "title": "P5 GATE 판정과 GATE 파일 작성(게이트 2~5 측정 포함)",
+  "evidence": "Doc/vm_multi_project/p5/REPORT.md:10 'GATE_PASS 만들지 않음. 게이트 2~5 미측정', :45~48 게이트 2~5 '측정 없음', :56 '11:08:41 백그라운드로 띄웠으나 세션 종료로 끊김'. %TEMP%/p5_gates/gates.log 에 게이트 2~5 실행 줄 없음(st, 1 만 있음). p5 폴더에 gate2_selfcheck.txt, gate3_paths.json, gate4_factpack.json, gate5_ledger.json, GATE_PASS 없음(12:22~12:23 ls). 측정 스크립트 %TEMP%/p5_gates/p5_gates.py:69~174 g2~g5 준비됨(p4_bundle.gate2~4 재사용, 게이트 5 ledger.py 2회 비교, 회당 900초 상한). 플랜 Doc/VM_MULTI_PROJECT_PLAN_20261202.md:443~450 게이트 기준, 500줄 P5 완료 조건 '게이트 1~6. 팩 selftest'. 겹치는 대기 안 20261204121619_SELF(open_proposals.md:275, status pending, batch 없음)",
+  "targets": [
+    "Doc/vm_multi_project/p5/gate2_selfcheck.txt (신규)",
+    "Doc/vm_multi_project/p5/gate3_paths.json (신규)",
+    "Doc/vm_multi_project/p5/gate4_factpack.json (신규)",
+    "Doc/vm_multi_project/p5/gate5_ledger.json (신규)",
+    "Doc/vm_multi_project/p5/REPORT.md",
+    "Doc/vm_multi_project/p5/GATE_PASS (신규, (다) 0건일 때만)"
+  ],
+  "before_after": "전: 게이트 1, 6, 팩 selftest, 결과 폴더 밖 변경, Git 동작 차이 통과. 게이트 2~5 미측정. GATE_PASS 없음. 후: (1) CheckList, BATCH JOB 실행이 없는지 확인(D5, orch-busy). (2) python -u %TEMP%/p5_gates/p5_gates.py 2, 3, 4, 5 를 게이트마다 포그라운드로 1번씩 실행. 게이트 5 는 화면 3개, 회당 900초 상한 2회. (3) 게이트 1~6, 팩 selftest 를 결과 파일 값, 시각, 출처로 한 줄씩 다시 확인. 결과 폴더 밖 변경은 changed_outside.md 를 12:09:16 뒤 반영분(항목 17, 18, 19 changed_files)까지 넣어 다시 잼. (4) 실패 항목을 (가) 다른 세션, .vibe/orch, user_checks.json, user_rules.json, 사용자 파일 변경, (나) 검사 도구 부산물(doc_style 결과 csv, 게이트 3 이 다시 쓰는 p1 결과 파일 같은 것), (다) P5 결과 결함으로 나눔. (5) (가), (나)만 남으면 GATE_PASS(첫 줄 시각, 다음 줄부터 판정 근거)를 쓰고 REPORT.md 3절 게이트 2~5 행 갱신, 판정 절 수정, 'GATE 판정' 절에 같은 근거를 붙임. (다)는 고칠 수 있으면 고치고 다시 판정. 못 고치면 GATE_PASS 를 만들지 않고 human 에 항목, 근거, 권장안을 적음",
+  "verify": "ls Doc/vm_multi_project/p5/GATE_PASS: 반영 전 없음(12:23:26) → 반영 뒤 기대 (다) 0건이면 있음. gate2~5 결과 파일: 반영 전 0개 → 반영 뒤 4개, 각 pass 값과 started, finished 있음. REPORT.md 'GATE 판정' 절: 반영 전 0개 → 반영 뒤 1개, 게이트 2~5 행 '미측정' 반영 전 4행 → 반영 뒤 0행. python -u tools/Docs/doc_style.py Doc/vm_multi_project/p5/REPORT.md --out Doc/vm_multi_project/p5/_doc_style: 반영 전 미측정(121619_SELF 가 12:14:24 위반 0 기록, p5/_doc_style 폴더는 12:22 기준 없음) → 반영 뒤 기대 이번 추가 문장 위반 0. Doc/verify/{SCP0005,DMF0042,SSP0014}/verify_ledger.csv sha256 전후 같음(gate5_ledger.json live_untouched)",
+  "rollback": "gate2~5 결과 파일 4개와 GATE_PASS 삭제, REPORT.md 를 12:14 판으로 되돌림(반영 전 사본 REPORT.md.bak_<시각> 저장)",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T12:24:55+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T12:25:06+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 80개 파일 통과, 시험 219/219개 파일 통과(PASS 5148, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 12:18:10), 정의 정합 통과 · 백업 태그 20261204_self1225"
+    },
+    {
+      "at": "2026-12-04T12:25:13+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T12:33:01+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 80개 파일 통과, 시험 219/219개 파일 통과(PASS 5148, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-04T12:33:01+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. 2026-12-04 12:25~12:31. 반영 전 → 반영 뒤: GATE_PASS 없음 → 있음, 게이트 결과 파일 0 → 4개, GATE 판정 절 0 → 1, 미측정 행 4 → 0, doc_style 반영 전 미측정 → REPORT.md 위반 0(문장 69), verify_ledger.csv 3개 sha256 전후 같음. 게이트 2 inventory_check rc 0, engine_selfcheck rc 0, 검사 10종 0건(신규 0). 게이트 3 키 33, 종전 계산 대비 차이 0, rulesDir 차이로 rc 1. 게이트 · 변경 7개 파일 · 대상 목록 밖 변경 2개: Doc/verify/_engine_selfcheck.json, Doc/vm_multi_project/p5/GATE_PASS",
+      "log": ".vibe\\logs\\2026-12-04T12-25-17_claude_orch.log",
+      "sec": 373,
+      "costUsd": 1.8868690000000004,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "Doc/vm_multi_project/p5/GATE_PASS",
+        "Doc/vm_multi_project/p5/REPORT.md",
+        "Doc/vm_multi_project/p5/gate2_selfcheck.txt",
+        "Doc/vm_multi_project/p5/gate3_paths.json",
+        "Doc/vm_multi_project/p5/gate4_factpack.json",
+        "Doc/vm_multi_project/p5/gate5_ledger.json"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxg1",
+  "kind": "fix",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796354693356,
+  "autoFp": "6bfc3bdf0f",
+  "applyStartMs": 1796354713531,
+  "aiEndMs": 1796355089981,
+  "verifyJudge": {
+    "at": "2026-12-04T12:31:33+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 80개 파일 통과, 시험 219/219개 파일 통과(PASS 5148, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261204_self1225",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796355181311,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "ls Doc/vm_multi_project/p5/ 12:31:03 GATE_PASS 있음. 반영 전 없음(12:23:26) → 반영 뒤 있음. P5 결과 결함 0건"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 0개 → 반영 뒤 4개. gate2_selfcheck.txt 측정 12:25:51~12:27:32 pass=True. gate3_paths.json pass False, 12:27:35~12:27:35. gate4_factpack.json pass True, 12:27:47~12:28:41. gate5_ledger.json pass True, 12:28:52~12:29:13. 4개 모두 pass, started, finished 값 있음. gate3 의 false 는 rulesDir 1키 차이(P5 밖 개선안 20261202120659_SELF) 때문이고 REPORT.md 5절에 나눠 적음"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "REPORT.md 의 '## 5. GATE 판정' 절 0 → 1개, 게이트 2~5 표 행의 '미측정' 4 → 0행(python 문자열 셈 12:31:03)"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "python -u tools/Docs/doc_style.py Doc/vm_multi_project/p5/REPORT.md --out Doc/vm_multi_project/p5/_doc_style 출력 'REPORT.md | 문장 69 | 위반 0 |'. GATE_PASS 도 문장 13, 위반 0. 위반이 0이라 _doc_style 폴더는 생기지 않음. verify_ledger.csv sha256 12:28:51 → 12:31:03 같음(SCP0005 5170def0…, DMF0042 7beed1dd…, SSP0014 3b67e021…). gate5 live_untouched 3화면 true"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p5/gate2_selfcheck.txt",
+      "Doc/vm_multi_project/p5/gate3_paths.json",
+      "Doc/vm_multi_project/p5/gate4_factpack.json",
+      "Doc/vm_multi_project/p5/gate5_ledger.json",
+      "Doc/vm_multi_project/p5/GATE_PASS",
+      "Doc/vm_multi_project/p5/REPORT.md"
+    ],
+    "verify_result": "2026-12-04 12:25~12:31. 반영 전 → 반영 뒤: GATE_PASS 없음 → 있음, 게이트 결과 파일 0 → 4개, GATE 판정 절 0 → 1, 미측정 행 4 → 0, doc_style 반영 전 미측정 → REPORT.md 위반 0(문장 69), verify_ledger.csv 3개 sha256 전후 같음. 게이트 2 inventory_check rc 0, engine_selfcheck rc 0, 검사 10종 0건(신규 0). 게이트 3 키 33, 종전 계산 대비 차이 0, rulesDir 차이로 rc 1. 게이트 4 재생성 rc 0, 생성 77개 기준과 같음, 다름 0. 게이트 5 화면 3개 2회 row_diff 0. 결과 폴더 밖 변경 12:29:18 P5 밖 33 = changed_files 33, Git 설정 값 차이 0",
+    "note": "실행 전 12:26 python 프로세스 0개(CheckList, 검증 실행 없음). 게이트 2, 3, 4 는 포그라운드, 게이트 5 는 백그라운드 1회(로그 %TEMP%\\p5_gates\\g5.log, 18초). 실패 항목 나눔: 다른 작업 2건(게이트 3 rulesDir, 게이트 4 DMF0042 2개 파일, 수정 00:24:44), 검사 도구 부산물 2건(Doc/verify/_engine_selfcheck.json, Doc/_doc_style/git_same.md.style.csv), P5 결과 결함 0건. 게이트 3 파일의 pass 값 false 는 측정값이라 그대로 두었고, 근거를 GATE_PASS 와 REPORT.md 5절에 적음. 결과 폴더 밖 변경을 다시 재려고 저장소 밖 %TEMP%\\p5_gates\\p5_outside_gate.py 를 새로 씀(원본 p5_outside.py 에 항목 17 080753_SELF 를 더해 부름, git 쓰기 없음). REPORT.md 반영 전 사본은 VMO 가 만든 REPORT.md.bak_20261204_self1225. 게이트 7 은 사용자 CheckList 실행 대기. 걸린 시간 12:25:34~12:31:03(5분 29초). 오래 걸린 단계는 게이트 2 101초, 게이트 4 54초"
+  },
+  "snap": "prop_20261204122402_SELF"
+}

@@ -1,0 +1,51 @@
+{
+  "id": "20261204121740_INC",
+  "at": "2026-12-04T12:17:40+09:00",
+  "ms": 1796354260254,
+  "source": "incident",
+  "status": "pending",
+  "sig": "저장소 밖 분석 스크립트 정리 재시도 새 안 없음",
+  "title": "저장소 밖 분석 스크립트 정리 재시도(새 안 없음)",
+  "evidence": "사건 20261204_100358_R12_ALL_2 원인 = 반영 세션 작업 폴더 범위. 11:05 applyPerm 반영, 11:34 retry 결정. U21 반복 감시 구조는 20261204035043_VISION 이 다룸",
+  "targets": [
+    "C:/Users/LG/p1_scratch",
+    "C:/Users/LG/p1_gs_end.txt"
+  ],
+  "before_after": "파일 5개 남음 → 삭제(기존 안 그대로)",
+  "verify": "ls /c/Users/LG/p1_scratch /c/Users/LG/p1_gs_end.txt. 지금 잰 값 5개(2026-12-04 12:16:44). 기대값 결과 없음. 재시도도 'needs approval' 로 막히면 원인은 권한 모드이고 applyPerm 범위는 원인 아님",
+  "rollback": "없음(임시 파일)",
+  "impact": "",
+  "level": "L3",
+  "levelWhy": "같은 원인(반영 세션 작업 폴더 밖 경로)의 반영 실패 3건(12-03 11:59, 12-04 08:00, 09:44). 공통 원인 수정 applyPerm 은 11:05 반영됨. 효력 확인은 다음 재시도",
+  "incident": "20261204_100358_R12_ALL_2",
+  "screen": "",
+  "history": [],
+  "recurSig": {
+    "rules": [
+      "R12"
+    ],
+    "funcs": [
+      {
+        "file": "orch-improve.js",
+        "fn": "applyPerm"
+      },
+      {
+        "file": "orch-agent.js",
+        "fn": "runClaude"
+      }
+    ],
+    "events": [],
+    "unparsed": [
+      "개선안 반영 실패 메시지 'outside the working directories'"
+    ]
+  },
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-04 12:21:43",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801538503639,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

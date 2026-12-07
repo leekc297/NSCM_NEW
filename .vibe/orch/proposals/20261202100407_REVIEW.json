@@ -1,45 +1,159 @@
 {
- "id": "20261202100407_REVIEW",
- "at": "2026-12-02T10:04:07+09:00",
- "ms": 1796173447351,
- "source": "review",
- "status": "pending",
- "sig": "rowregress after gate unverified",
- "title": "퇴행 확인에서 판정 행이 미검증으로 바뀌어도 체인이 정상으로 끝남: 바뀐 행을 해소 원장 열린 행으로 올리고 작업 카드 사유에 행 수를 적음",
- "evidence": "events.jsonl 2026-12-01T22:11:08 step.end S8.rowRegress SSP0014 exit 2 WARN, why '[ERROR] 퇴행 확인: 판정이 나 있던 행 중 미검증으로 바뀐 행 5 · 6.5분'. 같은 체인 chain.end 22:11:44 ok true, 11단계 S8.unverifiedGate OK(퇴행 확인 전에 끝남). Doc/verify/SSP0014/regress_rows.json 5행(V-62f2170d, V-3bb51520, T-d1bd8978, T-bab6f023, T-f5883fbb 모두 판정필요 → ERROR). Doc/verify/SSP0014/unverified_worklist.json 22:04:31 open 0 이후 갱신 없음. verify_ledger.csv 22:11 기준 ERROR 6행. .vibe/jobs/J20261201_200901/job.json SSP0014 status warn, why 빈 값, summary '경고 1'만 있고 행 목록 없음. 집계 S8.rowRegress:--regress n 3, warn 2. 원인: quick.json 286~301줄 S8.rowRegress 가 optional true 라 exit 2 가 경고로 바뀌고, row_run.py regress()(449~489줄)는 regress_rows.json 만 쓰고 해소 원장에 행을 올리지 않음",
- "targets": [
-  "tools/Harness/verify/row_run.py",
-  "tools/VibeManager/quick.json",
-  "tools/VibeManager/test/t_chain_loop.js"
- ],
- "before_after": "퇴행 행 5건 → regress_rows.json 에만 남고 체인 ok, 작업 카드 사유 빈 값 → row_run.py regress() 가 퇴행 행을 unverified_worklist.json 열린 행(사유 '퇴행 확인')으로 더하고 open 을 늘림. quick.json 두 체인(286줄, 436줄)의 8. 퇴행 확인 뒤에 '7. 미검증 해소 게이트'를 ifJsonGt(unverified_worklist.json open > 0)로 1번 더 둬서 체인이 남은 행과 함께 오류로 끝남. 9. 문서 갱신은 지금처럼 돎",
- "verify": "python tools/Harness/verify/row_run.py --selftest 에 표본 1건 추가(판정필요 2행이 ERROR 로 바뀌는 원장 사본): 반영 전 미측정 → 반영 뒤 반환 2, 사본 worklist open 0 → 2. node tools/VibeManager/test/t_chain_loop.js 에 퇴행 exit 2 표본 추가: 반영 전 체인 ok true(SSP0014 22:11:44 기록과 같음) → 반영 뒤 체인 ok false, 실패 단계 = 두 번째 미검증 해소 게이트",
- "rollback": "row_run.py, quick.json, t_chain_loop.js 를 반영 전 사본(.bak_<시각>)으로 되돌림",
- "impact": "core",
- "level": "L2",
- "levelWhy": "체인 순서가 미검증 해소 게이트(7단계) 다음에 퇴행 확인(8단계)을 두어, 퇴행으로 생긴 미검증 행을 거르는 단계가 없음. CheckList 판정 흐름을 바꾸므로 core",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 기능 추가 → VM 전환 연결 묶음으로 보류. 종전 위치 지금 묶음"
-  }
- ],
- "plain": {
-  "what": "다시 재기 확인에서 이미 판정이 난 행이 확인 못 함으로 바뀌면 그 행을 다음 보완 대상에 넣고, 화면 작업을 완료가 아닌 남은 행 있음으로 끝냄",
-  "risk": "잘못되면 퇴행이 없는 화면도 미검증 해소 단계에서 오류로 멈춰 작업 목록에 실패가 늘어 보임",
-  "undo": "바꾼 체인 정의와 점검 도구를 반영 전 사본으로 되돌리면 지금처럼 경고로만 끝남"
- },
- "kind": "fix",
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "VM 전환 연결",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "지금 묶음"
- },
- "autoWaitMs": 1801473984264,
- "autoTried": false
+  "id": "20261202100407_REVIEW",
+  "at": "2026-12-02T10:04:07+09:00",
+  "ms": 1796173447351,
+  "source": "review",
+  "status": "applied",
+  "sig": "rowregress after gate unverified",
+  "title": "퇴행 확인에서 판정 행이 미검증으로 바뀌어도 체인이 정상으로 끝남: 바뀐 행을 해소 원장 열린 행으로 올리고 작업 카드 사유에 행 수를 적음",
+  "evidence": "events.jsonl 2026-12-01T22:11:08 step.end S8.rowRegress SSP0014 exit 2 WARN, why '[ERROR] 퇴행 확인: 판정이 나 있던 행 중 미검증으로 바뀐 행 5 · 6.5분'. 같은 체인 chain.end 22:11:44 ok true, 11단계 S8.unverifiedGate OK(퇴행 확인 전에 끝남). Doc/verify/SSP0014/regress_rows.json 5행(V-62f2170d, V-3bb51520, T-d1bd8978, T-bab6f023, T-f5883fbb 모두 판정필요 → ERROR). Doc/verify/SSP0014/unverified_worklist.json 22:04:31 open 0 이후 갱신 없음. verify_ledger.csv 22:11 기준 ERROR 6행. .vibe/jobs/J20261201_200901/job.json SSP0014 status warn, why 빈 값, summary '경고 1'만 있고 행 목록 없음. 집계 S8.rowRegress:--regress n 3, warn 2. 원인: quick.json 286~301줄 S8.rowRegress 가 optional true 라 exit 2 가 경고로 바뀌고, row_run.py regress()(449~489줄)는 regress_rows.json 만 쓰고 해소 원장에 행을 올리지 않음",
+  "targets": [
+    "tools/Harness/verify/row_run.py",
+    "tools/VibeManager/quick.json",
+    "tools/VibeManager/test/t_chain_loop.js"
+  ],
+  "before_after": "퇴행 행 5건 → regress_rows.json 에만 남고 체인 ok, 작업 카드 사유 빈 값 → row_run.py regress() 가 퇴행 행을 unverified_worklist.json 열린 행(사유 '퇴행 확인')으로 더하고 open 을 늘림. quick.json 두 체인(286줄, 436줄)의 8. 퇴행 확인 뒤에 '7. 미검증 해소 게이트'를 ifJsonGt(unverified_worklist.json open > 0)로 1번 더 둬서 체인이 남은 행과 함께 오류로 끝남. 9. 문서 갱신은 지금처럼 돎",
+  "verify": "python tools/Harness/verify/row_run.py --selftest 에 표본 1건 추가(판정필요 2행이 ERROR 로 바뀌는 원장 사본): 반영 전 미측정 → 반영 뒤 반환 2, 사본 worklist open 0 → 2. node tools/VibeManager/test/t_chain_loop.js 에 퇴행 exit 2 표본 추가: 반영 전 체인 ok true(SSP0014 22:11:44 기록과 같음) → 반영 뒤 체인 ok false, 실패 단계 = 두 번째 미검증 해소 게이트",
+  "rollback": "row_run.py, quick.json, t_chain_loop.js 를 반영 전 사본(.bak_<시각>)으로 되돌림",
+  "impact": "core",
+  "level": "L2",
+  "levelWhy": "체인 순서가 미검증 해소 게이트(7단계) 다음에 퇴행 확인(8단계)을 두어, 퇴행으로 생긴 미검증 행을 거르는 단계가 없음. CheckList 판정 흐름을 바꾸므로 core",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 기능 추가 → VM 전환 연결 묶음으로 보류. 종전 위치 지금 묶음"
+    },
+    {
+      "at": "2026-12-04T17:49:26+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T17:51:04+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 82개 파일 통과, 시험 227/227개 파일 통과(PASS 5334, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:48:41), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261204_self1749"
+    },
+    {
+      "at": "2026-12-04T17:51:08+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04 17:56:04",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-04T17:58:23+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 82개 파일 통과, 시험 227/227개 파일 통과(PASS 5337, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-04 17:58:24",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261204175823_SELF"
+    },
+    {
+      "at": "2026-12-04T17:58:24+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-04 17:52 반영 전: row_run --selftest PASS 25 selftest OK, t_chain_loop PASS 25 ALL PASS. 17:55:00 반영 뒤: row_run --selftest PASS 28 selftest OK(퇴행 표본 3건 추가), t_chain_loop ALL PASS(퇴행 표본 3건 추가, quick.json 뒤 단계 검사 갱신), t_job_verdict ALL PASS, t_quick_tpl ALL PASS, node --check t_chain_loop.js와 py_ · 변경 22개 파일 · 대상 목록 밖 변경 19개: Doc/verify/_TWO_SCREENS_DECISIONS.md, Doc/PERF_점검/BATCH/SCP/BATCH_상세점검_PR_SCP_XLS_PSI_GLOBAL_SMALL_20261204_1755.sql, Doc/PERF_점검/BATCH/SCP/BATCH_상세점검_PR_SCP_XLS_PSI_GLOBAL_SMALL_20261204_1755_검증.txt, Doc/PERF_점검/BATCH/SCP/BATCH_상세점검_PR_SCP_XLS_PSI_GLOBAL_SMALL_20261204_1755_일괄.sql, Doc/PERF_점검/BATCH/SCP/_statements.json, _artifacts/_apply_corporate/SCP_XLS_PSI_GLOBAL_LINELOAD_20261204/APPLIED_OPERATIONS.md",
+      "log": ".vibe\\logs\\2026-12-04T17-51-10_20261202100407REVIEW_claude_orch.log",
+      "sec": 290,
+      "costUsd": 2.5734229999999996,
+      "files": [
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "tools/Harness/verify/row_run.py",
+        "tools/VibeManager/quick.json",
+        "tools/VibeManager/test/t_chain_loop.js",
+        "Doc/PERF_점검/BATCH/SCP/BATCH_상세점검_PR_SCP_XLS_PSI_GLOBAL_SMALL_20261204_1755.sql",
+        "Doc/PERF_점검/BATCH/SCP/BATCH_상세점검_PR_SCP_XLS_PSI_GLOBAL_SMALL_20261204_1755_검증.txt",
+        "Doc/PERF_점검/BATCH/SCP/BATCH_상세점검_PR_SCP_XLS_PSI_GLOBAL_SMALL_20261204_1755_일괄.sql",
+        "Doc/PERF_점검/BATCH/SCP/_statements.json",
+        "_artifacts/_apply_corporate/SCP_XLS_PSI_GLOBAL_LINELOAD_20261204/APPLIED_OPERATIONS.md",
+        "_artifacts/_deploy_packages/SCP_XLS_PSI_GLOBAL_PERF_CLOUD_20261204/00_README.md",
+        "_artifacts/_deploy_packages/SCP_XLS_PSI_GLOBAL_PERF_CLOUD_20261204/A_DB/00_PRECHECK.sql",
+        "_artifacts/_deploy_packages/SCP_XLS_PSI_GLOBAL_PERF_CLOUD_20261204/A_DB/12_PATCH_DS2.sql",
+        "_artifacts/_deploy_packages/SCP_XLS_PSI_GLOBAL_PERF_CLOUD_20261204/A_DB/90_VERIFY.sql",
+        "_artifacts/_diagnostics/SCP_XLS_PSI_GLOBAL_PERF_20261204/02_run_AFTER4DS2.out",
+        "_artifacts/_diagnostics/SCP_XLS_PSI_GLOBAL_PERF_20261204/12_test_R6.out",
+        "_artifacts/_diagnostics/SCP_XLS_PSI_GLOBAL_PERF_20261204/12_test_R7.out",
+        "_artifacts/_diagnostics/SCP_XLS_PSI_GLOBAL_PERF_20261204/12_test_R8.out",
+        "_artifacts/_diagnostics/SCP_XLS_PSI_GLOBAL_PERF_20261204/16_build_ds2.py",
+        "_artifacts/_diagnostics/SCP_XLS_PSI_GLOBAL_PERF_20261204/17_snap.py",
+        "_artifacts/_diagnostics/SCP_XLS_PSI_GLOBAL_PERF_20261204/AFTER4DS2_rows.tsv",
+        "_artifacts/_diagnostics/SCP_XLS_PSI_GLOBAL_SMALL_PERF_20261204/01_make_gen.py",
+        "tools/Analysis/perf_check/_tmp_gen_detail_xls_psi_global_small.py"
+      ]
+    }
+  ],
+  "plain": {
+    "what": "다시 재기 확인에서 이미 판정이 난 행이 확인 못 함으로 바뀌면 그 행을 다음 보완 대상에 넣고, 화면 작업을 완료가 아닌 남은 행 있음으로 끝냄",
+    "risk": "잘못되면 퇴행이 없는 화면도 미검증 해소 단계에서 오류로 멈춰 작업 목록에 실패가 늘어 보임",
+    "undo": "바꾼 체인 정의와 점검 도구를 반영 전 사본으로 되돌리면 지금처럼 경고로만 끝남"
+  },
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796374164862,
+  "autoFp": "ed688bac32",
+  "testsChecked": true,
+  "applyStartMs": 1796374268245,
+  "aiEndMs": 1796374561135,
+  "verifyJudge": {
+    "at": "2026-12-04T17:56:04+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 82개 파일 통과, 시험 227/227개 파일 통과(PASS 5337, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261204_self1749",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796374703628,
+  "synced": [
+    "quick.json"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/row_run.py --selftest: 반영 전 PASS 25 'selftest OK' → 반영 뒤 PASS 28 'selftest OK'. 새 표본 'PASS 퇴행 2행 = 반환 2 · 해소 원장 열린 행 0 → 2 · regress_rows.json 2행'. node tools/VibeManager/test/t_chain_loop.js tools/VibeManager: 'PASS 반영 전 모양(두 번째 게이트 없음) = 퇴행 exit 2 경고, 체인 ok M F R G RG D WARN true' / 'PASS quick.json 모양 = 문서 갱신 뒤 두 번째 해소 게이트에서 실패, 체인 ok false M F R G RG D G FAIL false 10. 미검증 해소 게이트(퇴행 확인 뒤)' / ALL PASS"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/row_run.py",
+      "tools/VibeManager/quick.json",
+      "tools/VibeManager/test/t_chain_loop.js"
+    ],
+    "verify_result": "2026-12-04 17:52 반영 전: row_run --selftest PASS 25 selftest OK, t_chain_loop PASS 25 ALL PASS. 17:55:00 반영 뒤: row_run --selftest PASS 28 selftest OK(퇴행 표본 3건 추가), t_chain_loop ALL PASS(퇴행 표본 3건 추가, quick.json 뒤 단계 검사 갱신), t_job_verdict ALL PASS, t_quick_tpl ALL PASS, node --check t_chain_loop.js와 py_compile row_run.py SYNTAX_OK",
+    "note": "두 번째 해소 게이트를 8과 9 사이가 아닌 9. 문서 갱신 뒤(10번)에 둠. 단계가 FAIL 이면 뒤 단계를 NOT_RUN 처리해서(workbench.js 1641, 1906줄) 사이에 두면 문서 갱신이 돌지 않음. 조건은 late, ifLoopRan fix, ifJsonGt unverified_worklist.json open > 0 이며 선택 단계가 아님. 퇴행 행 처리: 원장에 있던 행은 다시 열고 유형이 집계, AI후보, 다음측정이면 검사기로 바꿈. 없던 행은 검사기 유형으로 더함. close_by 앞에 '퇴행 확인: 전 → 후'를 적음. 원장 created 시각은 유지. 백업 파일은 만들지 않음.",
+    "followups": [
+      {
+        "title": "체인이 두 번째 해소 게이트에서 실패할 때 작업 카드(job.json) why 에 열린 행 수가 들어가는지 확인",
+        "evidence": ".vibe/jobs/J20261201_200901/job.json SSP0014 why 빈 값. 이번 변경으로 게이트가 '[ERROR] 미검증 해소 전: 열린 행 N' 을 출력하고 체인이 FAIL 로 끝남. job-runner 가 이 줄을 why 로 옮기는지는 확인하지 못함",
+        "targets": [
+          "tools/VibeManager/job-runner.js"
+        ],
+        "before_after": "퇴행 행 있음: why 빈 값(SSP0014) → why '미검증 해소 전: 열린 행 N'",
+        "verify": "퇴행이 있는 화면에서 CheckList 체인을 실행한 뒤 .vibe/jobs/<job>/job.json 의 why 확인. 반영 전 미측정",
+        "rollback": "job-runner.js 반영 전 사본으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261202100407_REVIEW"
 }

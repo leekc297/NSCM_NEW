@@ -1,0 +1,43 @@
+{
+  "name": "tanstack-table-v8",
+  "axis": "tobeGrid",
+  "label": "TO-BE 그리드 TanStack Table v8(SAMWON DataGrid, SearchForm, MainLayout 툴바, LookupPopup)",
+  "contract_version": "v1",
+  "contract_file": "tools/packs/contract_v1.json",
+  "written_at": "2026-12-05",
+  "proposal": "20261204230930_SELF",
+  "entry": { "contract": "contract.js", "selftest": "selftest.js" },
+  "provides": ["tobeProbe"],
+  "skills": { "required": [], "recommended": ["webapp-testing"] },
+  "skills_note": "TanStack Table 스킬 없음. 프로브는 브라우저 측정이라 webapp-testing(Playwright) 권장",
+  "requires": ["node", "playwright(tools/E2E/node_modules)"],
+  "members": [],
+  "functions": {
+    "grid": "grid(page, gridId) → rows, cell, setCell, select (+ headers, total). gridId = 팝업 밖 DataGrid 순번(0부터) 또는 CSS 선택자. setCell 은 셀 안 input, select, textarea 가 있을 때만 값 넣음. DataGrid 기본 셀은 편집기가 없어 null(미검증)",
+    "cond": "cond(page, name) → get, set (+ options, kind, exists). name = SearchForm label 문구. 종류 text, search, select, date, month, daterange, checkbox. daterange get = [시작, 끝], set = 배열 또는 'YYYYMMDD~YYYYMMDD'. checkbox = '1'/'0'",
+    "button": "button(page, label) → exists, enabled, click (+ list). label = 버튼 문구 또는 title. MainLayout 툴바 우선. click 은 비활성이면 false",
+    "popup": "popup(page, name) → open, rows, pick, close (+ isOpen, title, search). name = 조회 조건 label(돋보기 title '<label> 검색') 또는 팝업 제목. rows = 머리글 이름 키 객체 목록. pick = 순번 또는 {머리글: 값} 행 더블클릭"
+  },
+  "missing": "대상을 못 찾거나 편집기 없는 셀이면 null. contract_v1.json missing_rule 대로 미검증으로 표시함",
+  "values": {
+    "rootEnv": "SAMWON_ROOT",
+    "rootDefault": "C:/Projects/SAMWON_PartnerERP",
+    "playwright": "tools/E2E/node_modules/playwright",
+    "fixture": "fixtures/samwon_screen.html"
+  },
+  "domMarks": [
+    { "file": "packages/web/src/components/data-grid/DataGrid.tsx", "text": ["flex flex-col rounded overflow-hidden", "flex-1 overflow-auto", "<thead", "<tbody>", "colSpan={allColumns.length}", "animate-spin", "bg-[var(--color-grid-row-selected)]", "onDoubleClick=", "px-1 py-1 border-r", "flex items-center justify-between px-3 py-1 border-t"] },
+    { "file": "packages/web/src/components/search-form/SearchForm.tsx", "text": ["flex items-center gap-2 shrink-0", "title={`${field.label} 검색`}", "type=\"checkbox\"", "type=\"date\"", "type=\"month\"", "<select"] },
+    { "file": "packages/web/src/components/layout/MainLayout.tsx", "text": ["flex items-center gap-1 px-3 py-1.5 flex-wrap", "disabled={btn.disabled}"] },
+    { "file": "packages/web/src/components/ui/LookupPopup.tsx", "text": ["fixed inset-0 z-50", "<h3", "검색어를 입력하세요", "onRowDoubleClick", "닫기"] }
+  ],
+  "valueSources": {
+    "framework": "SAMWON_PartnerERP/packages/web/package.json @tanstack/react-table ^8.20.0",
+    "grid": "packages/web/src/components/data-grid/DataGrid.tsx 146~441줄",
+    "cond": "packages/web/src/components/search-form/SearchForm.tsx 101~249줄, 266~281줄",
+    "button": "packages/web/src/components/layout/MainLayout.tsx 툴바 div 와 버튼",
+    "popup": "packages/web/src/components/ui/LookupPopup.tsx 150~197줄"
+  },
+  "selftest_note": "정적 HTML 표본을 headless chromium(없으면 설치된 Chrome)으로 열어 4함수 시험. SAMWON 실화면 실행은 P8",
+  "writes": []
+}

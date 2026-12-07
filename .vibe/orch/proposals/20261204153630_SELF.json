@@ -1,0 +1,29 @@
+{
+  "id": "20261204153630_SELF",
+  "at": "2026-12-04T15:36:30+09:00",
+  "ms": 1796366190425,
+  "source": "self",
+  "status": "pending",
+  "sig": "t_project_roundtrip.js 의 nscm .vibe 변경 없음 확인이 날짜 파일 runs_ yyyymmdd .log 를 보지 않음",
+  "title": "t_project_roundtrip.js 의 NSCM .vibe 변경 없음 확인이 날짜 파일 runs_<yyyymmdd>.log 를 보지 않음",
+  "evidence": "tools/VibeManager/test/t_project_roundtrip.js:46 add(path.join(v, 'runs.log')) 만 sha 비교. 반영 뒤 VM 은 runs_<yyyymmdd>.log 에 씀",
+  "targets": [
+    "tools/VibeManager/test/t_project_roundtrip.js"
+  ],
+  "before_after": "전: 옛 runs.log 만 비교. 후: require('../runs-log').files(v, 0) 전체를 비교 목록에 더함",
+  "verify": "node tools/VibeManager/test/t_project_roundtrip.js tools/VibeManager: 반영 전 미측정 → 기대 통과, 비교 파일 수 = 종전 + runs_ 파일 수",
+  "rollback": "git checkout -- tools/VibeManager/test/t_project_roundtrip.js",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204152707_SELF",
+  "kind": "detector",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

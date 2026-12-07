@@ -1,0 +1,159 @@
+{
+ "id": "B20261202_110738xxxxxg1",
+ "at": "2026-12-04 22:43:50",
+ "targets": 25,
+ "n": 25,
+ "cut": false,
+ "rows": [
+  {
+   "path": "tools/VibeManager/vm-wizard-panel.js",
+   "exists": true,
+   "bytes": 54404,
+   "sha256": "fd7ad3279a33d9efdbde62e03411e9c440ff243d6055b68a2c28281dd8a0aec6"
+  },
+  {
+   "path": "tools/VibeManager/extension.js",
+   "exists": true,
+   "bytes": 129128,
+   "sha256": "55167fb802f5bc8995bf3004c5ea38546aa6366db95966d356f6ee6dff81d947"
+  },
+  {
+   "path": "tools/VibeManager/vm-project-create.js",
+   "exists": true,
+   "bytes": 22789,
+   "sha256": "3c1cb400c26bddb6f783c20e90f42fb6ca203d3b274208568d5cb8dc282aba2f"
+  },
+  {
+   "path": "tools/VibeManager/vm-wizard-model.js",
+   "exists": true,
+   "bytes": 20272,
+   "sha256": "e09a8753ddca7ac6a100bd986de18d5649d6e9fdd86d42f6df60c37c5e63f804"
+  },
+  {
+   "path": "tools/VibeManager/vm-skills.js",
+   "exists": true,
+   "bytes": 9310,
+   "sha256": "af070c232981f6f244aba2dcda6d6bdd9547ed43c95179f4f87416f03a768b46"
+  },
+  {
+   "path": "tools/VibeManager/test/t_wizard_panel.js",
+   "exists": true,
+   "bytes": 26865,
+   "sha256": "cec41b54c498127de3a65130c3dc4f430210f05586487c49f9fe13ed5d5ebccf"
+  },
+  {
+   "path": "Doc/vm_multi_project/p6/install_sha.md",
+   "exists": true,
+   "bytes": 5855,
+   "sha256": "94074d116b8860fc2ff72405aca9808f7294d65b6025d542ff0eab4d50a3e73d"
+  },
+  {
+   "path": "Doc/vm_multi_project/p6/REPORT.md",
+   "exists": true,
+   "bytes": 9075,
+   "sha256": "99cfae13fba2bd6e153067236936ea24608ccc4e9687497bbfd224007cc24ede"
+  },
+  {
+   "path": "Doc/vm_multi_project/p6/changed_outside.md",
+   "exists": true,
+   "bytes": 7728,
+   "sha256": "5f7c17f59b99078abe27233d4580ed6a6c6d84171a5f549819f50a8afed81221"
+  },
+  {
+   "path": "Doc/vm_multi_project/p6/gate1_run_all.txt",
+   "exists": true,
+   "bytes": 39010,
+   "sha256": "92b2d79e11aa36c9d7e963134ccd86d67e46bb3323fa635387abd1ff325e98ac"
+  },
+  {
+   "path": "Doc/vm_multi_project/p6/gate3_paths.json",
+   "exists": true,
+   "bytes": 4031,
+   "sha256": "eb713cc55b3cde5b9a3caf26433e55de27bf23962b6fa4a055c83dad1c68a74e"
+  },
+  {
+   "path": "Doc/vm_multi_project/p0/baseline.json",
+   "exists": true,
+   "bytes": 111613,
+   "sha256": "5f1624404ed72eec422937a130563f27cbbf1898849fe59379f6e9f441d0306a"
+  },
+  {
+   "path": "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+   "exists": true,
+   "bytes": 104359,
+   "sha256": "e38c155707ae2df4daf1b2f4343288736fb2732e9918ae0945414e4b97643a13"
+  },
+  {
+   "path": "tools/VibeManager/test/t_chain_abort.js",
+   "exists": true,
+   "bytes": 3503,
+   "sha256": "1a007946af9123c153945f422547612305f991fd1b90a197278dfdfd64053462"
+  },
+  {
+   "path": "tools/VibeManager/test/t_claude_login.js",
+   "exists": true,
+   "bytes": 5276,
+   "sha256": "d21c30b3855e9f31f26b52fb7bf23297a4ec978af617b4af9e0250af5fbba088"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_decide.js",
+   "exists": true,
+   "bytes": 5319,
+   "sha256": "b707d16f8fc1e4e4fb8c1daac306b60a89209a282afadfbcc8ef8ba81b5f4590"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_hotreload.js",
+   "exists": true,
+   "bytes": 14791,
+   "sha256": "6cfa207ef554fa2afb00dbcc127ff15ab805857cdf34a6c82a27f5022383daeb"
+  },
+  {
+   "path": "tools/VibeManager/test/t_orch_selfcheck.js",
+   "exists": true,
+   "bytes": 26592,
+   "sha256": "2495eb8bd535ba7d3be7f70c89d7dffd58051bbdd747507ac8b76248e2d13214"
+  },
+  {
+   "path": "tools/VibeManager/test/t_tiptheme.js",
+   "exists": true,
+   "bytes": 4188,
+   "sha256": "0d3c87659602fe0d6828b7f271eac096e9eee71ac9f51ce521ff8e3a6a98fa40"
+  },
+  {
+   "path": "tools/VibeManager/test/t_vma_restore.js",
+   "exists": true,
+   "bytes": 11443,
+   "sha256": "a5e87320573ba455f291408fb93fe97601cb8be482a8d338b9e0536feb64aa80"
+  },
+  {
+   "path": "tools/VibeManager/test/t_wb_free.js",
+   "exists": true,
+   "bytes": 21774,
+   "sha256": "e7e401e9ca0f3011e6c2579d55a9e4a2071328cf27a77af366bd7617d050ad9e"
+  },
+  {
+   "path": "tools/VibeManager/test/t_wb_load.js",
+   "exists": true,
+   "bytes": 6279,
+   "sha256": "86cee88f567380e14dc6a0a6e5b11145650a422d6d0d94e859f346bee36b8ec0"
+  },
+  {
+   "path": "tools/VibeManager/test/t_wb_vma_resume.js",
+   "exists": true,
+   "bytes": 5859,
+   "sha256": "7069c66dfe9ac2aa0af416121a5c5322ee3a56a82c622f900ca281ae4f2257ba"
+  },
+  {
+   "path": "tools/VibeManager/test/t_wb_vmu_twin.js",
+   "exists": true,
+   "bytes": 4742,
+   "sha256": "1364fc3f396853b1bdadb14c1e6d696c2a71ec8779241b2538e5cc35a50cbcfd"
+  },
+  {
+   "path": "Doc/vm_multi_project/p6/GATE_PASS",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  }
+ ]
+}

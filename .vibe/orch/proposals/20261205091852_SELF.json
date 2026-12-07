@@ -1,0 +1,41 @@
+{
+  "id": "20261205091852_SELF",
+  "at": "2026-12-05T09:18:52+09:00",
+  "ms": 1796429932886,
+  "source": "self",
+  "status": "pending",
+  "sig": "팩 검사가 nscm 이외 팩 이름을 오류로 판정",
+  "title": "팩 검사가 NSCM 이외 팩 이름을 오류로 판정",
+  "evidence": "tools/packs/selftest_all.js:75 axis.nscm !== n.name 이면 errors. contract_v1.json axes 에 축마다 nscm 이름 1개만 있음. 09:18:27 powerbuilder 판정 ok false",
+  "targets": [
+    "tools/packs/selftest_all.js",
+    "tools/packs/contract_v1.json"
+  ],
+  "before_after": "축 팩 이름 csharp-winforms 만 통과 → contract_v1.json axes 에 허용 팩 목록(예: packs:[csharp-winforms, powerbuilder])을 두고 그 목록과 맞춤",
+  "verify": "node tools/packs/selftest_all.js --only powerbuilder --no-run : 지금 errors 1건(팩 이름 다름), ok false → 기대 errors 0, ok true",
+  "rollback": "두 파일 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230917_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

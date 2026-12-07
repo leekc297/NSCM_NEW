@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04 11:50:06",
+ "at": "2026-12-05 20:35:15",
  "area": {
   "area": "GENCAND",
   "name": "생성기 추가와 속도 개선",
@@ -9,59 +9,99 @@
   "scan_cmd": "tools/Harness/verify/gen_candidate_scan.py",
   "hint": "tools/Harness/prompts/vmo_work_gencand.md",
   "note": "2026-11-30 사용자 지시 '필요하면 VMO 가 판단해서 생성기를 추가하여 한번 작업 한 이후에는 VM 이 자체적으로 속도개선'",
-  "since": "2026-11-30 11:08"
+  "since": "2026-11-30 11:08",
+  "kinds": ""
  },
- "scanAt": "2026-12-04 11:46:29",
+ "scanAt": "2026-12-05 20:33:35",
  "totals": {
+  "G1": 20,
   "G2": 7,
-  "G1": 18,
-  "G3": 17
+  "G3": 18
  },
  "ignored": {
-  "제외 개선안마다 다른 코드를 고치는 일이라 생성기 대상 아님": 736,
+  "제외 개선안마다 다른 코드를 고치는 일이라 생성기 대상 아님": 994,
   "제외 클라우드 검증 쿼리 회신 체계: 다른 세션에서 보완 중(계획 검증 쿼리 회신 속도)": 8,
-  "VMO 작업 횟수 3회 미만": 5
+  "VMO 작업 횟수 3회 미만": 4
  },
  "items": [
   {
-   "key": "G3|큰 그림",
-   "what": "VMO AI 작업: 큰 그림",
-   "kind": "G3",
-   "count": 10,
-   "runs": 10,
-   "sec_avg": 298,
-   "sec_total": 2982,
+   "key": "G1|BATCH+JOB+속도+개선+대상+PR_SCP_RPT_GLOBAL_PSI_MD_MM+PR_SCP_RPT_GLOBAL_PSI_MD_WW+PR_SCP_RPT_GLOBAL_PSI_STD_DIO",
+   "what": "요청 작업: BATCH JOB 속도를 개선합니다. 대상: PR_SCP_RPT_GLOBAL_PSI_MD_MM, PR_SCP_RPT_GLOBAL_PSI_MD_WW, PR_SCP_",
+   "kind": "G1",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 7574,
+   "sec_total": 7574,
    "screens": [],
    "tools": {
-    "Grep": 34,
-    "Read": 17,
-    "Bash": 42,
-    "Glob": 4,
-    "Skill": 4,
-    "Write": 1,
-    "PowerShell": 1
+    "Bash": 232,
+    "Read": 5,
+    "Write": 21,
+    "Edit": 13,
+    "ToolSearch": 4,
+    "TaskStop": 3,
+    "Monitor": 5,
+    "Grep": 1
    },
    "refs": [
-    ".vibe/logs/2026-11-20T11-53-53_claude_orch.log",
-    ".vibe/logs/2026-11-21T11-59-19_claude_orch.log",
-    ".vibe/logs/2026-11-22T14-01-44_claude_orch.log",
-    ".vibe/logs/2026-11-23T14-50-00_claude_orch.log"
+    ".vibe/logs/2026-12-04T15-42-51_claude_wb1.log",
+    ".vibe/logs/2026-12-04T16-32-53_claude_wb1.log",
+    ".vibe/logs/2026-12-04T17-30-38_claude_wb1.log",
+    ".vibe/logs/2026-12-04T17-48-51_claude_wb1.log"
    ],
    "samples": [
-    "Write vmo_ev.py",
-    "즉석 python 31회",
-    "즉석 python 3회"
+    "Write _tmp_gen_detail_xls_psi_global.py",
+    "Write _tmp_gen_detail2_xls_psi_global.py",
+    "Write _tmp_look_xls_psi_4727.py",
+    "Write 02_measure.py",
+    "Write _tmp_gen_detail3_xls_psi_global.py",
+    "Write 03_build_tobe.py"
    ],
-   "last": "2026-12-04 04:44"
+   "last": "2026-12-04 17:27"
+  },
+  {
+   "key": "G1|고르기+TIMELINE+제외한+메뉴+HOSTORY+대메뉴+추가하고+하위",
+   "what": "요청 작업: 작업 고르기에서 TIMELINE 을 제외한 메뉴는 HOSTORY 메뉴를 대메뉴로 추가하고 그 하위로 넣어 주세요. Routine work 대메뉴 추가해서 자주하는",
+   "kind": "G1",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 2909,
+   "sec_total": 2909,
+   "screens": [],
+   "tools": {
+    "Bash": 184,
+    "Write": 15,
+    "Edit": 42,
+    "Read": 15,
+    "Agent": 1,
+    "ToolSearch": 1,
+    "TaskStop": 1,
+    "Grep": 3
+   },
+   "refs": [
+    ".vibe/logs/2026-12-04T14-03-58_claude_wb2.log",
+    ".vibe/logs/2026-12-04T14-16-19_claude_wb2.log",
+    ".vibe/logs/2026-12-04T14-34-29_claude_wb1.log",
+    ".vibe/logs/2026-12-04T14-57-23_claude_wb1.log"
+   ],
+   "samples": [
+    "Write routine_options.py",
+    "Write t_task_pick_edge.js",
+    "Write pc_rank.py",
+    "Write pc_rank_run.py",
+    "Write rw_text.py",
+    "Write sp_sep.py"
+   ],
+   "last": "2026-12-04 14:26"
   },
   {
    "key": "G3|BATCH JOB",
    "what": "VMO AI 작업: BATCH JOB",
    "kind": "G3",
    "count": 10,
-   "runs": 10,
-   "sec_avg": 287,
-   "sec_total": 2871,
+   "runs": 15,
+   "sec_avg": 308,
+   "sec_total": 4617,
    "screens": [],
    "tools": {
     "Bash": 136,
@@ -83,16 +123,16 @@
     "즉석 python 43회",
     "Write rt.py"
    ],
-   "last": "2026-12-04 08:07"
+   "last": "2026-12-05 16:19"
   },
   {
    "key": "G3|반영 실패",
    "what": "VMO AI 작업: 반영 실패",
    "kind": "G3",
    "count": 10,
-   "runs": 10,
-   "sec_avg": 148,
-   "sec_total": 1480,
+   "runs": 11,
+   "sec_avg": 146,
+   "sec_total": 1601,
    "screens": [],
    "tools": {
     "Bash": 26,
@@ -108,7 +148,34 @@
     ".vibe/logs/2026-11-29T21-30-31_claude_orch.log"
    ],
    "samples": [],
-   "last": "2026-12-04 11:12"
+   "last": "2026-12-04 14:39"
+  },
+  {
+   "key": "G3|요청 BATCH",
+   "what": "VMO AI 작업: 요청 BATCH",
+   "kind": "G3",
+   "count": 3,
+   "runs": 3,
+   "sec_avg": 175,
+   "sec_total": 524,
+   "screens": [],
+   "tools": {
+    "Bash": 33,
+    "Read": 5,
+    "Grep": 23,
+    "Write": 1,
+    "Glob": 1
+   },
+   "refs": [
+    ".vibe/logs/2026-11-30T11-27-15_claude_orch.log",
+    ".vibe/logs/2026-12-01T01-51-09_claude_orch.log",
+    ".vibe/logs/2026-12-04T12-34-16_claude_orch.log"
+   ],
+   "samples": [
+    "즉석 python 3회",
+    "Write pv_plan_grep.py"
+   ],
+   "last": "2026-12-04 12:37"
   }
  ]
 }

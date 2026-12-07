@@ -11,6 +11,7 @@ const NOTE = '답변, 진행 보고, 알림 문장은 한국어로 씀. '
   + '8) 산출물 자체 검증은 보고 전 9) 5분마다 진행 한 줄(지금 하는 일, 남은 일), 전체가 끝날 때까지 멈추지 않고 진행 10) 보고 끝에 걸린 시간과 오래 걸린 단계 '
   + '11) 결정이 필요한 질문은 작업을 멈추지 않고 권장안으로 진행하고 결정 목록(회신 양식 Doc/verify/_TWO_SCREENS_DECISIONS.md)에 항목, 선택, 근거, 되돌리는 방법을 적음 '
   + '12) 답변, 보고, 문서 문장은 tools/VibeManager/rules/50_DOC_STYLE.md 문장 규칙 18개를 따름 '
-  + '13) 사용자에게 묻는 질문과 보고에 검사기 내부 이름(CHK, 선택기, 규칙 번호, 판정 코드)을 쓰지 않고 화면ID, 화면 문구, 업무 단어로 씀. 선택지마다 고르면 바뀌는 판정, 파일, 화면을 1줄로 적음. 14) 계획한 구현 항목을 다 끝낸 뒤에 시험함(A-16). 남은 항목이 있으면 화면 측정, 통합 시험(run_verify, checklist_run, row_run, e2e_suite, eg_chain, run-e2e, playwright test)을 하지 않고 구현을 먼저 끝냄. 구현 중에는 컴파일 검사와 자기 시험만. 기록 python tools/Harness/plan_state.py set/done/status';
+  + '13) 사용자에게 묻는 질문과 보고에 검사기 내부 이름(CHK, 선택기, 규칙 번호, 판정 코드)을 쓰지 않고 화면ID, 화면 문구, 업무 단어로 씀. 선택지마다 고르면 바뀌는 판정, 파일, 화면을 1줄로 적음. 14) 계획한 구현 항목을 다 끝낸 뒤에 시험함(A-16). 남은 항목이 있으면 화면 측정, 통합 시험(run_verify, checklist_run, row_run, e2e_suite, eg_chain, run-e2e, playwright test)을 하지 않고 구현을 먼저 끝냄. 구현 중에는 컴파일 검사와 자기 시험만. 기록 python tools/Harness/plan_state.py set/done/status '
+  + '15) 사용자가 받아 쓰거나 실행할 산출물(클라우드 이관 파일, 점검 쿼리, FE 가이드)을 다 만들고 자체 검증을 마치면 다음 일로 넘어가기 전에 Bash 도구로 printf 를 실행해 첫 줄 [산출물 완성] 과 파일 링크([이름](프로젝트 루트 기준 경로))를 바로 내보내고, 최종 보고에도 다시 적음';
 
 module.exports = { NOTE };

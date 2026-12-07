@@ -1,0 +1,168 @@
+{
+  "id": "20261205162004_SELF",
+  "at": "2026-12-05T16:20:04+09:00",
+  "ms": 1796455204881,
+  "source": "self",
+  "status": "applied",
+  "sig": "vmo 영역 표 프로젝트 종류 열과 요구 원장 영역 n행 영역 고르기 종류 거르기",
+  "title": "VMO 영역 표 프로젝트 종류 열과 요구 원장 영역 3행, 영역 고르기 종류 거르기",
+  "evidence": "플랜 3.8.3 213줄. vmo_work_areas.csv 29행, 열 9개에 종류 열 없음(16:15 측정). 대기 개선안 20261204040426_SELF 도 이 파일에 SELFTEST 행 추가(내용 다름, dupOf 아님)",
+  "targets": [
+    "tools/Harness/rules/vmo_work_areas.csv",
+    "tools/VibeManager/orch-sessionwork.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_sessionwork.js"
+  ],
+  "before_after": "종류 구분 없음 → kinds 열(LOCKFACTS, ASISLIVE, FACTS, FORMSCEN 일부 = conversion 만). 새 행 SPECGAP(원천과 원장 불일치), SPECOPEN(미해결 행), SPECNOSRC(원천 없는 행) = greenfield 만. orch-sessionwork.js 가 ctx kind 로 거름",
+  "verify": "greenfield 시험 맥락에서 켜지는 영역 중 AS-IS 영역 수: 반영 전 미측정 → 반영 뒤 기대 0, 요구 원장 영역 3. NSCM 영역 목록 반영 전과 같음",
+  "rollback": ".bak 사본으로 되돌림",
+  "impact": "core",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T19:12:01+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T19:13:30+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5969, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:11:33), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261205_self1912"
+    },
+    {
+      "at": "2026-12-05T19:13:34+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 19:17:36",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T19:17:36+09:00",
+      "by": "VMO",
+      "what": "먼저 종료 안 함: 엔진 자기점검 대상 2개(tools/Harness/rules/vmo_work_areas.csv, tools/harness/rules/vmo_work_areas.csv). 묶음 게이트를 기다림"
+    },
+    {
+      "at": "2026-12-05T19:24:01+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5985, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 orch-sessionwork.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-05 19:24:04",
+      "by": "VMO",
+      "what": "기존 안에 더한 추가 항목 1건: 20261205162005_SELF"
+    },
+    {
+      "at": "2026-12-05 19:24:04",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261205192401_SELF"
+    },
+    {
+      "at": "2026-12-05T19:24:04+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 19:15:43 반영 전 → 19:17:03 반영 뒤: greenfield AS-IS 영역 4 → 0, 요구 원장 영역 0 → 3, NSCM 영역 29개 목록 같음. 19:16:51 node test/t_orch_sessionwork.js 'ALL PASS'(PASS 31, ⑦ 6건 포함), t_orch_hotreload 'ALL PASS 40', t_orch_proptarget 'ALL PASS'(23). node --check orch-sessionwork.js, t_orch_sessionwork.js 통과. · 변경 8개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/CHANGELOG.md, Doc/_doc_style/t_job_runner.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-05T19-13-35_20261205162004SELF_claude_orch.log",
+      "sec": 237,
+      "costUsd": 1.7703541999999999,
+      "files": [
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/job-runner.js",
+        "tools/VibeManager/orch-sessionwork.js",
+        "tools/VibeManager/test/t_chain_runner.js",
+        "tools/VibeManager/test/t_job_runner.js",
+        "tools/VibeManager/test/t_orch_sessionwork.js",
+        "Doc/_doc_style/t_job_runner.js.style.csv"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxx",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_proptarget.js",
+    "tools/VibeManager/test/t_orch_sessionwork.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796465511421,
+  "autoFp": "4ddd3dc287",
+  "applyStartMs": 1796465614218,
+  "aiEndMs": 1796465852618,
+  "verifyJudge": {
+    "at": "2026-12-05T19:17:36+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5985, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261205_self1912",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "orch-sessionwork.js"
+  ],
+  "appliedMs": 1796466241575,
+  "synced": [
+    "orch-sessionwork.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node %TEMP%/verify_162004.js. 반영 전 19:15:43: greenfield 켜지는 영역 29, AS-IS 영역 4, 요구 원장 영역 0. 반영 뒤 19:17:03: greenfield 켜지는 영역 28, AS-IS 영역 0, 요구 원장 영역 3. conversion 영역 29개 목록이 반영 전 문자열과 같음, project 없음(NSCM 기본)도 conversion 과 같음 true"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/rules/vmo_work_areas.csv",
+      "tools/VibeManager/orch-sessionwork.js",
+      "tools/VibeManager/test/t_orch_sessionwork.js"
+    ],
+    "verify_result": "2026-12-05 19:15:43 반영 전 → 19:17:03 반영 뒤: greenfield AS-IS 영역 4 → 0, 요구 원장 영역 0 → 3, NSCM 영역 29개 목록 같음. 19:16:51 node test/t_orch_sessionwork.js 'ALL PASS'(PASS 31, ⑦ 6건 포함), t_orch_hotreload 'ALL PASS 40', t_orch_proptarget 'ALL PASS'(23). node --check orch-sessionwork.js, t_orch_sessionwork.js 통과. python tools/Docs/doc_style.py tools/VibeManager/orch-sessionwork.js --quiet → 'orch-sessionwork.js | 문장 34 | 위반 0 |'(반영 전 0 → 반영 뒤 0). --selftest ALL PASS: session_work_scan.py, toolhealth_scan.py, improve_discover.py, facts_scan.py, asislive_scan.py. CSV 줄 끝 CR 33/LF 33, JS CR 194/LF 194, 0x08 0건. 전체 시험(run_all.js, engine_selfcheck.py 전체)은 지시대로 실행 안 함(묶음 끝 VMO 게이트)",
+    "note": "FORMSCEN 은 행 단위로만 거를 수 있어 행 전체를 conversion 으로 표시함(form_scen_gen.py 에 asis 참조 77곳). 새 3행은 탐지기가 없어 status uncovered. 탐지기는 대기 개선안 20261205162005_SELF 가 맡음. since 칸은 비움(session_work_scan --selftest 가 covered 행에만 since 허용, 처음 채웠을 때 FAIL 1건 확인 뒤 비움). 개선안대로 kinds 는 conversion, greenfield 만 적음. maintenance, generative 는 표에 없어 conversion 전용 4행과 greenfield 전용 3행은 두 종류에서 꺼짐. t_orch_hotreload.js, t_orch_proptarget.js 는 고칠 곳이 없어 실행만 함",
+    "followups": [
+      {
+        "title": "세션 작업 탐지기가 영역 표 kinds 열을 보지 않음",
+        "evidence": "tools/Harness/verify/session_work_scan.py load_areas(66~77줄)가 csv.DictReader 로 모든 행을 읽고 kinds 로 거르지 않음",
+        "targets": [
+          "tools/Harness/verify/session_work_scan.py"
+        ],
+        "before_after": "모든 종류에서 전 영역 매칭 → 맥락 kind(vibe_ctx.py)에 맞지 않는 kinds 행 제외",
+        "verify": "python tools/Harness/verify/session_work_scan.py --selftest. 반영 전 greenfield 맥락 AS-IS 영역 매칭 수 미측정 → 반영 뒤 기대 0",
+        "rollback": ".bak 사본으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "요구 원장 영역 3행 탐지기와 진단 지시",
+        "evidence": "SPECGAP, SPECOPEN, SPECNOSRC 가 status uncovered, scan_cmd 빈 값",
+        "targets": [
+          "tools/Harness/verify/spec_scan.py"
+        ],
+        "before_after": "탐지기 없음 → covered",
+        "verify": "반영 전 미측정",
+        "rollback": "행 status uncovered 로 되돌림",
+        "impact": "fix",
+        "dupOf": "20261205162005_SELF"
+      }
+    ]
+  },
+  "snap": "prop_20261205162004_SELF"
+}

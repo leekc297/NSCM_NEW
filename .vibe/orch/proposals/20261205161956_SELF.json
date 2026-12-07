@@ -1,0 +1,145 @@
+{
+  "id": "20261205161956_SELF",
+  "at": "2026-12-05T16:19:56+09:00",
+  "ms": 1796455196074,
+  "source": "self",
+  "status": "applied",
+  "sig": "as is 의존 코드 요구 원장 판 vmo 발굴 점검 묶음 검증 도구",
+  "title": "AS-IS 의존 코드 요구 원장 판: VMO 발굴, 점검 묶음 검증 도구",
+  "evidence": "spec_code_deferred.csv 8, 10, 12~14, 16, 17, 27, 28, 34, 36, 37, 45번 행(backlog_types, chkspeed_scan, dedup_general, dedup_same_measure, dedup_screen, engine_selfcheck, evidence_check, improve_discover, judge_popup_selftest, proof_backlog, run_docs_batch, safe_io, toolhealth_scan)",
+  "targets": [
+    "tools/Harness/verify/backlog_types.py",
+    "tools/Harness/verify/chkspeed_scan.py",
+    "tools/Harness/verify/dedup_general.py",
+    "tools/Harness/verify/dedup_same_measure.py",
+    "tools/Harness/verify/dedup_screen.py",
+    "tools/Harness/verify/engine_selfcheck.py",
+    "tools/Harness/verify/evidence_check.py",
+    "tools/Harness/verify/improve_discover.py",
+    "tools/Harness/verify/judge_popup_selftest.py",
+    "tools/Harness/verify/proof_backlog.py",
+    "tools/Harness/verify/run_docs_batch.py",
+    "tools/Harness/verify/safe_io.py",
+    "tools/Harness/verify/toolhealth_scan.py"
+  ],
+  "before_after": "AS-IS 폴더 전제 → ctx expectDir, stageApplies. engine_selfcheck.py 는 게이트 2 도구라 NSCM 출력 같음 확인 필수",
+  "verify": "na_tools.json 중 이 13개 오류 종료 수: 반영 전 미측정 → 반영 뒤 기대 0. engine_selfcheck.py NSCM 결과 반영 전과 같음",
+  "rollback": ".bak 사본으로 되돌림",
+  "impact": "core",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T18:28:43+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T18:29:35+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5964, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 18:27:29), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261205_self1828"
+    },
+    {
+      "at": "2026-12-05T18:29:39+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 18:40:41",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T18:43:03+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5964, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 18:43:05",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261205184304_SELF"
+    },
+    {
+      "at": "2026-12-05T18:43:05+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 18:38:23 check.py: py_compile 13/13 OK, 줄바꿈 종전 유지(CRLF 11, LF 2), bare CR 0, 0x08 0, 바뀐 파일 5개(나머지 8개는 .bak_20261205_self1828 과 같음). --selftest: backlog_types 'selftest 12/12', engine_selfcheck '11/11'(신규 1건 포함), improve_discover 'ALL PASS'(신규 'PASS D5 = expectDir 아래 화면 사실 · 문구에 그 폴더', 'PA · 변경 6개 파일 · 대상 목록 밖 변경 1개: Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-12-05T18-29-40_20261205161956SELF_claude_orch.log",
+      "sec": 658,
+      "costUsd": 3.7555033999999994,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/verify/backlog_types.py",
+        "tools/Harness/verify/engine_selfcheck.py",
+        "tools/Harness/verify/improve_discover.py",
+        "tools/Harness/verify/proof_backlog.py",
+        "tools/Harness/verify/run_docs_batch.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796462920570,
+  "autoFp": "10bdcee54d",
+  "applyStartMs": 1796462979102,
+  "aiEndMs": 1796463638416,
+  "verifyJudge": {
+    "at": "2026-12-05T18:40:41+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5964, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261205_self1828",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796463783830,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "na_tools.json 없음(만드는 안 20261205161957_SELF_2 반영 전). 같은 방식 대체 측정: python -u %TEMP%/vmo_na_161956/run_na.py(신규(greenfield) 시험 프로젝트, VIBE_PROJECT, 도구마다 시간 제한 120초, 앞 단계 산출물 = 원장 1화면, 문서 행 머리만). 13개 오류 종료 수 반영 전 3/13(18:35:30: backlog_types IndexError, engine_selfcheck SPEC_SIZE 'tools/E2E/lib/probe.ts 파일 없음', run_docs_batch FileNotFoundError map_screen.csv) → 반영 뒤 0/13(18:38:50 'error_count 0 / 13'). NSCM engine_selfcheck.py 반영 전 18:36:38 '[selfcheck] full · 52.1초 · … 신규 0 … selftest JS 49개·PY 100개 실행(DB 필요 4개 미실행) / PASS' → 반영 뒤 18:39:43 '[selfcheck] full · 48.6초 · 같은 항목 전부 0(신규 0) · selftest JS 49개·PY 100개 / PASS' 같음"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/improve_discover.py",
+      "tools/Harness/verify/run_docs_batch.py",
+      "tools/Harness/verify/engine_selfcheck.py",
+      "tools/Harness/verify/backlog_types.py",
+      "tools/Harness/verify/proof_backlog.py"
+    ],
+    "verify_result": "2026-12-05 18:38:23 check.py: py_compile 13/13 OK, 줄바꿈 종전 유지(CRLF 11, LF 2), bare CR 0, 0x08 0, 바뀐 파일 5개(나머지 8개는 .bak_20261205_self1828 과 같음). --selftest: backlog_types 'selftest 12/12', engine_selfcheck '11/11'(신규 1건 포함), improve_discover 'ALL PASS'(신규 'PASS D5 = expectDir 아래 화면 사실 · 문구에 그 폴더', 'PASS D5 신규 프로젝트(AS-IS 단계 대상 아님) = 안 봄'), proof_backlog '19/19'. 신규 시험 프로젝트 13개 오류 종료 3/13 → 0/13(18:35:30 → 18:38:50). 신규 프로젝트 출력 '# 요구 원장 기능 구현 증명 …', run_docs_batch '실행 불가(map_screen·spec 없음) 0 … BATCH_DONE'. NSCM engine_selfcheck PASS 신규 0 → PASS 신규 0(18:36 → 18:39). NSCM 맥락 값(18:40:00): improve_discover, run_docs_batch EXPECT_DIR = C:\\Projects\\NSCM\\Doc\\asisfacts, ASIS_APPLIES True, engine_selfcheck ASIS_APPLIES True, proof_backlog SRC_WORD 'AS-IS'. NSCM improve_discover --out 임시 파일 totals D1 2, D4 1, D7 9 반영 전후 같음(시각 칸 빼고 같음 True)",
+    "note": "변경: improve_discover D5 사실 폴더 = ctx expectDir, AS-IS 단계(2) 대상 아님이면 D5 안 봄. run_docs_batch 화면 사실 폴더 = expectDir, 신규 프로젝트에 map_screen.csv 없으면 빈 표. engine_selfcheck 신규 프로젝트에서 직전 기록에 없던 감시 파일 없음은 실패 아님(기록에 있던 파일 없어짐은 종전처럼 실패, 전환 프로젝트 종전 같음). backlog_types 입력 0행 out[0] IndexError → 칸 이름 고정(종전 순서). proof_backlog 문서 제목 원천 낱말(전환 'AS-IS', 신규 '요구 원장'). 바꾸지 않은 대상 8개(chkspeed_scan, dedup_general, dedup_same_measure, dedup_screen, evidence_check, judge_popup_selftest, safe_io, toolhealth_scan): AS-IS 낱말이 설명 문구, 원장 출처 코드(ASIS, ASIS_DIFF), 자체 시험 자료, 도구 소스 폴더 목록(tools/AsisLive, tools/AsisLocal, 없으면 빈 목록)에만 있고, chkspeed_scan 잠금 대기 파일은 없으면 0. 반영 전 신규 시험 프로젝트에서 이 8개 오류 종료 0. 대상 밖 변경 0. .bak 새로 만들지 않음. 시험 자료 %TEMP%/vmo_na_161956(run_na.py, before.json, after.json, nscm_before.log, nscm_after.log).",
+    "followups": [
+      {
+        "title": "engine_selfcheck 전체 모드를 별도 도구 폴더(standalone) 신규 프로젝트에서 실행할 때 E2E 폴더, 생성기 시험 경로",
+        "evidence": "engine_selfcheck.py E2E = ROOT/tools/E2E, chk_tsc 가 subprocess cwd=E2E 로 실행(폴더 없으면 예외). GEN_SMOKE = ROOT/tools/Harness/test/t_gen_check_smoke.js(ROOT = 프로젝트 루트라 standalone 프로젝트에서는 없음 → 'GEN_SMOKE t_gen_check_smoke.js 없음' 실패). 이번 시험은 --quick 만 실행",
+        "targets": [
+          "tools/Harness/verify/engine_selfcheck.py"
+        ],
+        "before_after": "E2E, GEN_SMOKE 를 ROOT 기준 → vibe_ctx tools_root() 기준. E2E 폴더 없으면 TSC, SELFTEST_JS 는 실행하지 않고 '미실행' 으로 따로 셈",
+        "verify": "python -u %TEMP%/vmo_na_161956/run_na.py 의 engine_selfcheck 인자를 [] (전체 모드)로 바꿔 실행. 반영 전 미측정. 기대 = 신규 시험 프로젝트 rc 0, NSCM engine_selfcheck 출력 같음",
+        "rollback": ".bak 사본으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205161956_SELF"
+}

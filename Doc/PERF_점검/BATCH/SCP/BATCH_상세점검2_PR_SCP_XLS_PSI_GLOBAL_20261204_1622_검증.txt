@@ -1,0 +1,19 @@
+속도 점검 쿼리 로컬 검증 2026-12-04 16:22:25
+방식 : 파일의 쿼리를 사내 ZIOUI1 에서 차례로 실행(조회. 재실행 블록 뒤 ROLLBACK). 5초 넘는 블록 = [SLOW] + 실행계획
+ZIOUI1 ('2026-12-04 16:22:21', 'SCM_MGR')
+[L0] ALTER SESSION SET CURRENT_SCHEMA = SCM_MGR
+[E0] 0.1초 · 0행
+[E1] 1.5초 · 0행
+[E2] 0.9초 · 0행
+[E3] 0.8초 · 0행
+[E4] 0.7초 · 0행
+결과 : PASS · 실패 0건 · 느린 블록(5초 초과) 0건
+
+===== 자기 시험(대상 회차 최소 소요 1분, 사내 회차가 1.6분 이하라 10분 기준은 0행) 2026-12-04 16:22:04
+[L0] ALTER SESSION SET CURRENT_SCHEMA = SCM_MGR
+[E0] 0.1초 · 6행 · 첫 행 (datetime.datetime(2026, 11, 27, 7, 41, 51), datetime.datetime(2026, 11, 27, 7, 43, 14), 'END', 1.4)
+[E1] 1.8초 · 3행 · 첫 행 (datetime.datetime(2026, 11, 27, 7, 41, 51), 1, 502, 53393, 'SCM_MGR.PR_SCP_XLS_PSI_GLOBAL', 'TUNE_ab', '튜닝후|PR_SCP_XLS_PSI_GLOBAL|81', 'C:\\Users\\LGES\\AppData\\Local\\Programs\\Python\\Python312\\p
+[E2] 1.8초 · 22행 · 첫 행 (datetime.datetime(2026, 11, 27, 7, 41, 51), 8, 'f7npjbfzc23as', 4073378825, 2, 20, 25, 'ON CPU', None, None, 'INSERT INTO GT_XGLS_PSI_GLOBAL_AUTO ( DIVISION_ID , PLAN_START_YYYYMMDD , PLAN_TYPE , SEQ
+[E3] 1.3초 · 6행 · 첫 행 ('6agdrg9v5rk59', 3984891781, datetime.datetime(2026, 11, 27, 7, 0, 21, 329000), datetime.datetime(2026, 11, 27, 8, 0, 27, 452000), 1, 6, 108.4, 39.4, 70, 0, 5587326, 168791, 1728, 476133)
+[E4] 1.2초 · 11행 · 첫 행 ('6agdrg9v5rk59', 3984891781, 16, ' ', None, None, None, 7, 'db file sequential read', None, None)
+결과 : PASS · 실패 0건 · 느린 블록(5초 초과) 0건

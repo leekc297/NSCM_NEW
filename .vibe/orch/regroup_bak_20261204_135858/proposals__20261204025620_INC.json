@@ -1,0 +1,27 @@
+{
+  "id": "20261204025620_INC",
+  "at": "2026-12-04T02:56:20+09:00",
+  "ms": 1796320580601,
+  "source": "incident",
+  "status": "pending",
+  "sig": "pn 다시 판정 요청 bqn_nxxxgn 결과 확인",
+  "title": "P4 다시 판정 요청 BQ20261202_110738xxxg2 결과 확인",
+  "evidence": "batch_requests.json 첫 줄(at 2026-12-03 19:21:23, gateTry 2, rejudge true). Doc/vm_multi_project/p4/GATE_PASS 지금 없음(02:55 Glob)",
+  "targets": [
+    "Doc/vm_multi_project/p4/GATE_PASS",
+    "Doc/vm_multi_project/p4/REPORT.md"
+  ],
+  "before_after": "이번 안 대상 아님. 판정 BATCH JOB 이 끝난 뒤 GATE_PASS 가 생기면 P5 요청과 VM 전환 연결 요청이 시작함",
+  "verify": "판정 BATCH JOB 마무리 뒤 GATE_PASS 있는지 확인. 반영 전 미측정",
+  "rollback": "해당 없음(확인만)",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261203_183105_R4_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261203_REGROUP_PV 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796361083344,
+  "batchWait": "B20261203_REGROUP_PV"
+}

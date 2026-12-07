@@ -1,0 +1,29 @@
+{
+  "id": "20261205173342_SELF",
+  "at": "2026-12-05T17:33:42+09:00",
+  "ms": 1796459622884,
+  "source": "self",
+  "status": "pending",
+  "sig": "요구 원장 계약에 screens.csv 화면 패턴 열과 spec pack 위치를 정함",
+  "title": "요구 원장 계약에 screens.csv 화면 패턴 열과 Spec Pack 위치를 정함",
+  "evidence": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 185줄 screens.csv 열 = 화면 ID, 이름, 메뉴 위치, 권한 그룹(패턴 열 없음). 392줄 3.11.7-1 은 화면 설계의 화면 패턴별 화면 수를 씀. needsFromSpec 은 pattern 또는 '화면 패턴' 열을 읽음. Spec Pack 출력 폴더 정의 없음(P11 미착수). 마법사는 specDir 바로 아래 screens.csv 로 임시 정함",
+  "targets": [
+    "Doc/VM_MULTI_PROJECT_PLAN_20261202.md"
+  ],
+  "before_after": "3.8.1 screens.csv 열 4개 → 화면 패턴 열 추가, Spec Pack 위치(예: specDir 또는 vibe/spec) 명시",
+  "verify": "grep -n 'screens.csv' Doc/VM_MULTI_PROJECT_PLAN_20261202.md 결과 3.8.1 행에 패턴 열 있음. 반영 전 미측정",
+  "rollback": "플랜 문서 해당 줄 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205162007_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

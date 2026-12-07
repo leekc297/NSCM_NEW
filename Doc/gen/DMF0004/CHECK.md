@@ -1,0 +1,48 @@
+# [Harness] DMF0004 sales-site — BLOCK 1 / WARN 45
+
+- WARN M04 미구현: D00-2-001 §2 spdMain / LeaveCell — 스텁만 생성 — 로직 이식 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-2-002 §2 spdMain / CellDoubleClick — 스텁만 생성 — 로직 이식 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-2-003 §2 spdMain / ComboSelChange — 스텁만 생성 — 로직 이식 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-2-004 §2 spdMain / EditChange — 스텁만 생성 — 로직 이식 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-2-005 §2 spdMain / TopChange — 스텁만 생성 — 로직 이식 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-2-006 §2 clbTeam / SelectedIndexChanged — 스텁만 생성 — 로직 이식 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-2-007 §2 clbEndCustomer / SelectedIndexChanged — 스텁만 생성 — 로직 이식 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-2-008 §2 chkDetail / CheckedChanged — 스텁만 생성 — 로직 이식 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-2-009 §2 clbSoldToCustomer / SelectedIndexChanged — 스텁만 생성 — 로직 이식 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-2-010 §2 spdSub / ActiveSheetChanging — 스텁만 생성 — 로직 이식 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-2-011 §2 spdSub / CellDoubleClick — 스텁만 생성 — 로직 이식 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-2-012 §2 spdSub / ComboSelChange — 스텁만 생성 — 로직 이식 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-2-013 §2 spdSub / EditChange — 스텁만 생성 — 로직 이식 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-2-014 §2 spdSub / TopChange — 스텁만 생성 — 로직 이식 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-2-017 §2 dsdm / Changed — 스텁만 생성 — 로직 이식 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-2-018 §2 dsdm2 / Changed — 스텁만 생성 — 로직 이식 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-2-019 §2 dsdm3 / Changed — 스텁만 생성 — 로직 이식 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-2-020 §2 cboDivision / SelectedIndexChanged — 스텁만 생성 — 로직 이식 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-4-001 §4 biz:CommonData.CommonDataList / — SCM_ADM_PROC_M 등록 + Oracle PKG 배포 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-4-002 §4 biz:CommonData.YesOrNo / — SCM_ADM_PROC_M 등록 + Oracle PKG 배포 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-4-003 §4 DM.DMF0004_GET_SALES_SITE_DATA / DMF0004_GET_SALES_SITE_DATA — SCM_ADM_PROC_M 등록 + Oracle PKG 배포 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-4-004 §4 DM.DMF0004_GET_SALES_SITE_CUSTOMER_DATA / DMF0004_GET_SALES_SITE_CUSTOMER_DATA — SCM_ADM_PROC_M 등록 + Oracle PKG 배포 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-4-005 §4 DM.DMF0004_GET_SALES_SITE_LOCATION_DATA / DMF0004_GET_SALES_SITE_LOCATION_DATA — SCM_ADM_PROC_M 등록 + Oracle PKG 배포 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-4-006 §4 DM.DMF0004_GET_SALES_SITE_BUCKET_DATA / DMF0004_GET_SALES_SITE_BUCKET_DATA — SCM_ADM_PROC_M 등록 + Oracle PKG 배포 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-4-007 §4 DM.DMF0004_SAVE_SALES_SITE_DATA / DMF0004_SAVE_SALES_SITE_DATA — SCM_ADM_PROC_M 등록 + Oracle PKG 배포 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-4-008 §4 DM.DMF0004_SAVE_SALES_SITE_CUSTOMER_DATA / DMF0004_SAVE_SALES_SITE_CUSTOMER_DATA — SCM_ADM_PROC_M 등록 + Oracle PKG 배포 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-4-009 §4 DM.DMF0004_SAVE_SALES_SITE_LOCATION_DATA / DMF0004_SAVE_SALES_SITE_LOCATION_DATA — SCM_ADM_PROC_M 등록 + Oracle PKG 배포 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-4-010 §4 DM.DMF0004_SAVE_SALES_SITE_BUCKET_DATA / DMF0004_SAVE_SALES_SITE_BUCKET_DATA — SCM_ADM_PROC_M 등록 + Oracle PKG 배포 후 구현으로 @__asis-mapping__.md
+- WARN M04 미구현: D00-4-013 §4 DM.DMF0004_GET_SOLDTO_CUSTOMER_DATA / DMF0004_GET_SOLDTO_CUSTOMER_DATA — SCM_ADM_PROC_M 등록 + Oracle PKG 배포 후 구현으로 @__asis-mapping__.md
+- WARN AC1 액션 대조표 미처리 507행: AC-db28c86a(상태 빈칸 LIST_REBIND clsCtrl.setListBox), AC-57c16128(상태 빈칸 LIST_REBIND clsCtrl.setListBox), AC-fe12cc24(상태 빈칸 LIST_REBIND clsCtrl.setListBox), AC-f5be1a55(상태 빈칸 STATE lblTeam.Enabled), AC-ebdffd82(상태 빈칸 STATE lblEndCustomer.Enabled), AC-b0096907(상태 빈칸 LIST_REBIND clsCtrl.setListBox), AC-7329777f(상태 빈칸 STATE lblTeam.Enabled), AC-bd4b7da7(상태 빈칸 STATE lblEndCustomer.Enabled) … @__asis-actions__.md
+- WARN AC2 사전 미등록 외부/상속 호출 의미 미기입 3행(AS-IS 원문 위치를 열어 '의미' 칸에 실제 동작 기입): AC-e178bf33(siMain.DeleteRow @DMF0004_SalesSite.cs:506), AC-7cb8342d(siSub.DeleteRow @DMF0004_SalesSite.cs:513), AC-77417311(SimplexelService.ExportFpSpread @DMF0004_SalesSite.cs:754) @__asis-actions__.md
+- WARN V02 Validation 미이식 71/71 (apply 본문이 TODO) @hooks/useSalesSiteValidation.ts
+- WARN V02 Expression 미이식 32/32 (apply 본문이 TODO) @hooks/useSalesSiteExpression.ts
+- BLOCK MS1 AS-IS 메시지 ID 그대로 사용: MSG00097 — AS-IS '권한을 가진 Division이 없습니다.' / TO-BE MSG00097 = 'Division 을 선택하세요.' → 문구로 찾은 TO-BE ID MSG00667 @hooks/useSalesSiteValidation.ts
+- WARN VC1 FE 대조표(__asis-mapping__.md) 없음 — AS-IS 기능 대조 원천이 없어 검증 대상 자체가 없다
+- WARN VC1 대조표 FAIL 31행 (Doc/verify/DMF0004/mapping_trace.md §FAIL)
+- WARN VC1 대조표 미검증 943행 — 검사 사유 NOPATH 27 · ERROR 831 · NOT_RUN 2144 · REVIEW 337 · WARN 2 (NOT_RUN = 검사기 있음·미실행 · NOPATH = 검사기 있으나 이 대상 실행 경로 없음 · TODO = 검사기 미구현). 미검증은 PASS 가 아니다
+- WARN VC1 작업 원장 미완료 189건 / 검사 인스턴스 199 — W4 3 · W5 12 · W6 80 · W7 94 · 구현 의심 5 (Doc/verify/DMF0004/work_ledger.md)
+- WARN VC1 대조표 검증 추적이 764시간 전 결과 — 재실행 후 판정
+- WARN B20 __tests__/*.spec.ts 단위 테스트 — 룰 17 9-Step ⑨
+- WARN B21 Doc/gen/DMF0004/register.json — 등록 3-키 초안 — 화면=FE+메타+PKG 한 세트(룰 17 9-Step ①②)
+- WARN B21 Doc/gen/DMF0004/e2e_plan.json — E2E 플랜 — 화면=FE+메타+PKG 한 세트(룰 17 9-Step ①②)
+- WARN B21 Doc/gen/DMF0004/DMF0004_registration.sql — Oracle 메타 등록 SQL(gen-register-sql.js) — 화면=FE+메타+PKG 한 세트(룰 17 9-Step ①②)
+- WARN B21 Doc/gen/DMF0004/DMF0004_PKG.sql — Oracle PKG 골격(gen-pkg.js) — 화면=FE+메타+PKG 한 세트(룰 17 9-Step ①②)
+- WARN B22 사내 메타(proc_meta.csv) 에 DMF0004 SEARCH 배선 없음 — registration.sql 적용 전이면 정상 — 적용 후 export_tobe_meta 재실행으로 재판정
+- WARN B26 RESPONSE_SET.MAIN='o_rc' 는 DMF0004 배선 프로시저의 OUT 이 아님(타 메뉴 프로시저 OUT 에는 있음 — 타 menuId 로 호출하는지 확인) @constants

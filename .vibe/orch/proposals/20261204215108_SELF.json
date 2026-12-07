@@ -1,0 +1,39 @@
+{
+  "id": "20261204215108_SELF",
+  "at": "2026-12-04T21:51:08+09:00",
+  "ms": 1796388668556,
+  "source": "self",
+  "status": "pending",
+  "sig": "마법사 모듈의 packs catalog 저장소 위치가 설치 폴더 기준 상대 위치",
+  "title": "마법사 모듈의 packs, catalog, 저장소 위치가 설치 폴더 기준 상대 위치",
+  "evidence": "vm-wizard-panel.js:29-31 REPO_ROOT=__dirname/../.., PACKS_DIR=__dirname/../packs, SCALE_FILE=__dirname/../catalog/scale_profiles.json · vm-project-create.js:143,212 · vm-wizard-model.js:153,229. 설치 폴더에서 실행하면 C:/Users/LG/.vscode/extensions/packs, C:/Users/LG/.vscode 를 가리킴",
+  "targets": [
+    "tools/VibeManager/vm-wizard-panel.js",
+    "tools/VibeManager/vm-project-create.js",
+    "tools/VibeManager/vm-wizard-model.js",
+    "tools/VibeManager/test/t_project_create.js",
+    "tools/VibeManager/test/t_wizard_model.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "before_after": "__dirname 상대 위치 → vibe-ctx paths() 의 저장소 root 기준 위치",
+  "verify": "창 다시 로드 뒤 마법사 3번 팩 추천에서 팩 목록 건수 확인. 반영 전 미측정. 기대값 = tools/packs 폴더 팩 수와 같음",
+  "rollback": "세 파일 .bak 사본 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204194553_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_project_create.js",
+    "tools/VibeManager/test/t_wizard_model.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

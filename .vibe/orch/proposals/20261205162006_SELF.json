@@ -1,0 +1,124 @@
+{
+  "id": "20261205162006_SELF",
+  "at": "2026-12-05T16:20:06+09:00",
+  "ms": 1796455206877,
+  "source": "self",
+  "status": "applied",
+  "sig": "to be 제안 모델에 요구 원장 화면 패턴 수 필요 기능 목록 needsfromspec",
+  "title": "TO-BE 제안 모델에 요구 원장 화면 패턴 수 → 필요 기능 목록(needsFromSpec)",
+  "evidence": "플랜 3.11.7-1 392줄. vm-tobe-propose.js 78줄 needsFor(domain) 만 있음. 화면 패널 쪽은 대기 개선안 20261204212629_SELF(일부만 같음, dupOf 아님)",
+  "targets": [
+    "tools/VibeManager/vm-tobe-propose.js",
+    "tools/VibeManager/test/t_tobe_propose_spec.js (신규)",
+    "tools/VibeManager/test/t_tobe_propose.js"
+  ],
+  "before_after": "업무 분야 초안만 → screens.csv pattern 열의 패턴별 화면 수에서 필요 기능(필수, 선택)을 만들고 propose 입력으로 씀",
+  "verify": "node t_tobe_propose_spec.js 시험 표본 3화면 필요 기능 수: 반영 전 파일 없음 → 반영 뒤 기대 0 초과, 안 3개 coverage 계산",
+  "rollback": ".bak 사본으로 되돌림, 시험 파일 삭제",
+  "impact": "core",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T17:26:04+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T17:26:21+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 89개 파일 통과, 시험 239/239개 파일 통과(PASS 5930, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:23:52), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261205_self1726"
+    },
+    {
+      "at": "2026-12-05T17:26:25+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05T17:28:54+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 5개 파일 통과, 시험 2개 통과(0.2초), 문장 규칙 위반 0 · 0.7초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-tobe-propose.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-05T17:28:54+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 17:26:55 반영 전: t_tobe_propose_spec.js 없음, t_tobe_propose.js PASS 145 FAIL 0, doc_style vm-tobe-propose.js 위반 0. 2026-12-05 17:28:20 반영 뒤: node --check 3개 파일 SYNTAX_OK, t_tobe_propose_spec.js ALL PASS(20), t_tobe_propose.js PASS 147 FAIL 0 'ALL PASS', --selftest 'SELFTEST PASS 안 3, 권장 1, 필 · 변경 6개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/CHANGELOG.md, Doc/vm_multi_project/p11/spec_crosscheck.json",
+      "log": ".vibe\\logs\\2026-12-05T17-26-26_20261205162006SELF_claude_orch.log",
+      "sec": 144,
+      "costUsd": 1.2371778,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "Doc/vm_multi_project/p11/spec_crosscheck.json",
+        "tools/VibeManager/test/t_tobe_propose.js",
+        "tools/VibeManager/test/t_tobe_propose_spec.js",
+        "tools/VibeManager/vm-tobe-propose.js",
+        "tools/packs/spec/doc-spec/gen/spec_crosscheck.py"
+      ]
+    },
+    {
+      "at": "2026-12-05T17:30:23+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5952, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxx",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_tobe_propose.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796459159583,
+  "autoFp": "e683a62e86",
+  "applyStartMs": 1796459185156,
+  "aiEndMs": 1796459330521,
+  "verifyJudge": {
+    "at": "2026-12-05T17:28:53+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 5개 파일 통과, 시험 2개 통과(0.2초), 문장 규칙 위반 0 · 0.7초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261205_self1726",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-tobe-propose.js"
+  ],
+  "appliedMs": 1796459334479,
+  "synced": [
+    "vm-tobe-propose.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_tobe_propose_spec.js tools/VibeManager: 반영 전 파일 없음(ls: No such file or directory) → 반영 뒤 PASS 20, FAIL 0, 'ALL PASS'. 표본 3화면 필요 기능 8개(0 초과). 'PASS 안 3개 coverage 계산 ... NSCM+ag-grid-enterprise 8개 중 8개 | NSCM+react-pivottable 8개 중 8개 | NSCM+wijmo-olap 8개 중 8개'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-tobe-propose.js",
+      "tools/VibeManager/test/t_tobe_propose_spec.js",
+      "tools/VibeManager/test/t_tobe_propose.js"
+    ],
+    "verify_result": "2026-12-05 17:26:55 반영 전: t_tobe_propose_spec.js 없음, t_tobe_propose.js PASS 145 FAIL 0, doc_style vm-tobe-propose.js 위반 0. 2026-12-05 17:28:20 반영 뒤: node --check 3개 파일 SYNTAX_OK, t_tobe_propose_spec.js ALL PASS(20), t_tobe_propose.js PASS 147 FAIL 0 'ALL PASS', --selftest 'SELFTEST PASS 안 3, 권장 1, 필수 미충족 안 0', 'AIFILL0 PASS', 'AIFILL2 PASS', doc_style 'vm-tobe-propose.js | 문장 89 | 위반 0', 't_tobe_propose_spec.js | 문장 31 | 위반 0'. 반영 전 → 반영 뒤: 시험 파일 없음 → 필요 기능 8개, coverage 3안 계산, 문장 규칙 위반 0 → 0",
+    "note": "needsFromSpec(spec, opts) 입력 = screens.csv 경로, CSV 글, 행 배열 중 하나. pattern 또는 '화면 패턴' 열을 읽고 ; 또는 | 로 여러 패턴을 나눔. 영문 별칭(grid, gantt 등)을 받음. 기능마다 쓰는 화면 수를 더하고, 쓰는 화면 수가 requiredMin 이상이면 필수로 정함. requiredMin 기본값은 전체 화면의 20% 올림(최소 1)이고 opts.requiredMin 으로 바꿈. 이 기준은 플랜 3.11.7-1 에 수치가 없어 권장안으로 정함. 되돌리려면 opts.requiredMin 을 넘기거나 기본식을 고침. pattern 칸이 빈 화면은 noPattern, PATTERNS 에 없는 패턴은 unknown 에 따로 셈. propose(inp) 는 inp.spec 이 있으면 기능을 더하고 같은 id 는 inp.needs 값을 씀. 결과 res.spec 에 요약을 넣음. spec 이 없으면 종전과 결과 같음(시험 확인). 전체 시험 run_all.js 는 지시대로 실행하지 않음(VMO 게이트 몫). 동시 반영 안 파일(spec_crosscheck.py, spec_crosscheck.json)은 읽거나 고치지 않음. 결정 목록 Doc/verify/_TWO_SCREENS_DECISIONS.md 는 targets 밖이라 적지 않고 이 note 에 적음.",
+    "followups": []
+  },
+  "snap": "prop_20261205162006_SELF",
+  "earlyClosed": "2026-12-05T17:28:54+09:00"
+}

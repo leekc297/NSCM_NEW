@@ -1,0 +1,140 @@
+{
+  "id": "20261204194549_SELF",
+  "at": "2026-12-04T19:45:49+09:00",
+  "ms": 1796381149517,
+  "source": "self",
+  "status": "applied",
+  "sig": "마법사 화면 n 기본 종류 as is 개발 방식 상속 미리보기 생성 점검 n n n n n n번",
+  "title": "마법사 화면 1: 기본, 종류, AS-IS, 개발 방식, 상속 미리보기, 생성, 점검(1~3, 5, 6, 8, 9번)",
+  "evidence": "플랜 5.2. 메모리 A-18 입력은 창 안 POPUP(VS Code 상단 입력 상자 대신). extension.js:686 '새 프로젝트 만들기는 다음 판(P6)에서 지원합니다' 1건",
+  "targets": [
+    "tools/VibeManager/vm-wizard-panel.js (신규)",
+    "tools/VibeManager/test/t_wizard_panel.js (신규)"
+  ],
+  "before_after": "없음 → 웹뷰 패널 단계 화면. 입력은 창 안 POPUP(직접 입력 + 목록). 종류별 단계 건너뜀, 생성 전 파일 계획(새로 씀, 건너뜀, 차이) 표시",
+  "verify": "t_wizard_panel.js: 메시지 왕복으로 단계 이동, 신규 종류에서 3번 미표시",
+  "rollback": "파일 2개 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T21:06:48+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T21:06:57+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 87개 파일 통과, 시험 234/234개 파일 통과(PASS 5765, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 21:06:35), 정의 정합 통과 · 백업 태그 20261204_self2106"
+    },
+    {
+      "at": "2026-12-04T21:07:01+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04 21:13:30",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-04T21:14:57+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5805, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-wizard-panel.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-04 21:14:58",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261204211457_SELF"
+    },
+    {
+      "at": "2026-12-04T21:14:58+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(21:10) node test/t_wizard_panel.js → 'Cannot find module'(시험 파일 없음) → 반영 뒤(21:13) PASS 40, FAIL 0, 'ALL PASS'. 첫 실행 FAIL 5(3번 훑기 응답을 기다리지 않음: 패널 메시지 처리기가 Promise 를 돌려주지 않음) 원인 확인 뒤 1회 수정, 다시 실행 통과. node --check vm-wizard-panel.js, test/t_wizard_panel.js → SYNTAX_OK · 변경 3개 파일 · 대상 목록 밖 변경 1개: tools/Harness/plan_state.json",
+      "log": ".vibe\\logs\\2026-12-04T21-07-04_20261204194549SELF_claude_orch.log",
+      "sec": 382,
+      "costUsd": 2.0927474000000004,
+      "files": [
+        "tools/Harness/plan_state.json",
+        "tools/VibeManager/test/t_wizard_panel.js",
+        "tools/VibeManager/vm-wizard-panel.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T09:48:38+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-05T09:47:45+09:00"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796386006045,
+  "autoFp": "4b07de42aa",
+  "applyStartMs": 1796386021702,
+  "aiEndMs": 1796386406671,
+  "verifyJudge": {
+    "at": "2026-12-04T21:13:30+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5805, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261204_self2106",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-wizard-panel.js"
+  ],
+  "appliedMs": 1796386497027,
+  "synced": [
+    "vm-wizard-panel.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node test/t_wizard_panel.js . 실행(21:13). PASS 40, FAIL 0, ALL PASS. 메시지 왕복으로 1→2→3→4→5→6→7→8→9 이동, 신규(greenfield) 고름 → 단계 목록 1,2,4,5,6,7,8,9(3번 없음), 2번 다음 → 4번, AI 생성 3번 없음, 유지보수 3번 없음, 유지보수+전환 겸함 3번 있음"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-wizard-panel.js",
+      "tools/VibeManager/test/t_wizard_panel.js"
+    ],
+    "verify_result": "반영 전(21:10) node test/t_wizard_panel.js → 'Cannot find module'(시험 파일 없음) → 반영 뒤(21:13) PASS 40, FAIL 0, 'ALL PASS'. 첫 실행 FAIL 5(3번 훑기 응답을 기다리지 않음: 패널 메시지 처리기가 Promise 를 돌려주지 않음) 원인 확인 뒤 1회 수정, 다시 실행 통과. node --check vm-wizard-panel.js, test/t_wizard_panel.js → SYNTAX_OK",
+    "note": "4 TO-BE, 7 스킬은 입력 칸과 '다음 화면에서 지원' 안내만 둠(개선안 제목 범위 1~3, 5, 6, 8, 9번). 3번 훑기, 9번 점검은 확장 호스트를 막지 않게 자식 node 프로세스에서 실행(proc-registry 경유, 시간 제한 40초, 300초). 계획 기록 plan_state set → done → clear. followups 의 extension.js 연결은 범위 밖이라 고치지 않음",
+    "followups": [
+      {
+        "title": "새 프로젝트 만들기 명령에서 마법사 패널 열기 연결",
+        "evidence": "tools/VibeManager/extension.js:689 '새 프로젝트 만들기는 다음 판(P6)에서 지원합니다' 안내만 띄움. vm-wizard-panel.js open(context) 호출 곳 0건",
+        "targets": [
+          "tools/VibeManager/extension.js",
+          "tools/VibeManager/package.json"
+        ],
+        "before_after": "project.json 없는 폴더 추가 = 경고 안내 → require('./vm-wizard-panel').open(context, { root 기본값 = 고른 폴더 }) 로 마법사 열기, package.json 명령 등록",
+        "verify": "grep -n \"vm-wizard-panel\" tools/VibeManager/extension.js: 지금 0건, 반영 뒤 1건 이상. 실화면 확인은 창 다시 로드 필요(반영 전 미측정)",
+        "rollback": "extension.js 해당 줄 원복, package.json 명령 항목 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204194549_SELF",
+  "effectiveMs": 1796431665164,
+  "effectiveAt": "2026-12-05T09:47:45+09:00"
+}

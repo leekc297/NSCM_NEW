@@ -1,0 +1,167 @@
+{
+  "id": "20261204194547_SELF",
+  "at": "2026-12-04T19:45:47+09:00",
+  "ms": 1796381147416,
+  "source": "self",
+  "status": "applied",
+  "sig": "vs code 설정 프로젝트 값 분류표와 project.json 우선 읽기 n절",
+  "title": "VS Code 설정 프로젝트 값 분류표와 project.json 우선 읽기(3.6절)",
+  "evidence": "플랜 3.6 'VS Code 설정 32개: 도구 실행값은 그대로, 프로젝트 값은 project.json 으로 이동'(146줄). 19:4x 측정 package.json vibeManager.* 설정 34개(플랜 32 와 차이). P2 반영은 상태 키, 감시까지(CHANGELOG 3127, 3150, 3166줄)",
+  "targets": [
+    "Doc/vm_multi_project/p6/settings_class.csv (신규)",
+    "tools/VibeManager/vibe-ctx.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_vibe_ctx.js",
+    "tools/VibeManager/test/t_vm_projects.js"
+  ],
+  "before_after": "없음 → 설정 34개 분류(도구 실행값, 프로젝트 값). 프로젝트 값은 non-legacy 프로젝트에서 project.json 값이 우선. legacy-in-repo(NSCM)는 종전 계산 그대로",
+  "verify": "분류표 행 수 = package.json 설정 수(34). 게이트 3 paths() 전후 차이 0",
+  "rollback": "vibe-ctx.js .bak 사본, csv 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T20:26:25+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T20:26:45+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 86개 파일 통과, 시험 233/233개 파일 통과(PASS 5690, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 20:25:17), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261204_self2026"
+    },
+    {
+      "at": "2026-12-04T20:26:50+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04 20:31:56",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-04T20:32:04+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 7개 파일 통과, 시험 4개 통과(1.1초), 문장 규칙 위반 0 · 8.1초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vibe-ctx.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-04 20:32:06",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261204203205_SELF"
+    },
+    {
+      "at": "2026-12-04T20:32:06+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전(20:30:16~20:30) → 반영 뒤(20:31:22). node --check vibe-ctx.js, t_vibe_ctx.js = SYNTAX_OK. 게이트 3 합계 차이 0 → 0. t_vibe_ctx ALL PASS 47 → ALL PASS 53(C8 6건 추가). t_orch_hotreload ALL PASS 40 → 40. t_project_roundtrip ALL PASS 19/19 → 19/19. t_vm_projects ALL PASS 39 → 39. python tools/Docs/doc_style.py · 변경 8개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-04T20-26-53_20261204194547SELF_claude_orch.log",
+      "sec": 299,
+      "costUsd": 1.6181514000000004,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/test/t_vibe_ctx.js",
+        "tools/VibeManager/vibe-ctx.js",
+        "Doc/vm_multi_project/p6/settings_class.csv",
+        "tools/VibeManager/test/t_wizard_model.js",
+        "tools/VibeManager/vm-tobe-propose.js",
+        "tools/VibeManager/vm-wizard-model.js"
+      ]
+    },
+    {
+      "at": "2026-12-04T20:33:35+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 86개 파일 통과, 시험 233/233개 파일 통과(PASS 5706, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    },
+    {
+      "at": "2026-12-05T09:48:39+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-05T09:47:45+09:00"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxx",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_vibe_ctx.js",
+    "tools/VibeManager/test/t_vm_projects.js"
+  ],
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796383581597,
+  "autoFp": "20f9f7c06b",
+  "applyStartMs": 1796383610596,
+  "aiEndMs": 1796383912458,
+  "verifyJudge": {
+    "at": "2026-12-04T20:31:56+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 7개 파일 통과, 시험 4개 통과(1.1초), 문장 규칙 위반 0 · 8.1초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261204_self2026",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vibe-ctx.js"
+  ],
+  "appliedMs": 1796383924673,
+  "synced": [
+    "vibe-ctx.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_vibe_ctx.js tools/VibeManager → 'PASS C8 분류표 행 35 = package.json 설정 35 (없음 0, 남음 0)', 'PASS C8 분류표 = 코드 분류(어긋남 0, 프로젝트 값 13)'. 개선안 기재 34는 19:4x 측정값. package.json(수정 19:25:09)과 백업 package.json.bak_20261204_self1924 둘 다 35개, 추가된 키 없음"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node %TEMP%/p6_gate3/g3.js (전 = vibe-ctx.js.bak_20261204_self2026, 후 = 지금 파일, cfg = p1_paths_diff.js 와 같은 작업 폴더·사용자 설정·package.json 기본값) → (가) NSCM 작업 폴더 키 33 차이 0, (나) 작업 폴더 없음 키 33 차이 0, (다) VIBE_PROJECT=NSCM 키 33 차이 0, 합계 차이 0 (20:31:22). Doc/vm_multi_project/p1 결과 파일을 덮어쓰지 않으려고 p1_paths_diff.js 는 돌리지 않음"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p6/settings_class.csv",
+      "tools/VibeManager/vibe-ctx.js",
+      "tools/VibeManager/test/t_vibe_ctx.js"
+    ],
+    "verify_result": "반영 전(20:30:16~20:30) → 반영 뒤(20:31:22). node --check vibe-ctx.js, t_vibe_ctx.js = SYNTAX_OK. 게이트 3 합계 차이 0 → 0. t_vibe_ctx ALL PASS 47 → ALL PASS 53(C8 6건 추가). t_orch_hotreload ALL PASS 40 → 40. t_project_roundtrip ALL PASS 19/19 → 19/19. t_vm_projects ALL PASS 39 → 39. python tools/Docs/doc_style.py tools/VibeManager/vibe-ctx.js --quiet: '문장 8 | 위반 0' → '문장 9 | 위반 0'. run_all.js 전체 시험은 지시에 따라 돌리지 않음(VMO 게이트가 실행)",
+    "note": "분류 = 도구 실행값 22개, 프로젝트 값 13개(경로 11개 = project.json paths.asisTools, asisOut, fe, tobeOut, rules, gap, harness, gen, dbconn, recon, e2e, 최상위 2개 = excludeScreenPatterns, envFiles). projectRoot 는 project.json 을 찾기 전에 프로젝트를 고르는 값이라 도구 실행값으로 분류. vibe-ctx.js 에 PROJECT_SETTINGS, settingClass() 를 추가해 내보냄. resolve() 는 legacy-in-repo 가 아니고 project.json 에 배열이 있을 때만 excludeScreens, envFiles 를 바꿈. 정규식 오류 항목은 빼고 경고 1줄. 키가 없으면 VS Code 설정 값. 경로 11개는 종전 코드가 이미 project.json 을 먼저 읽고 있어 바꾸지 않음. t_orch_hotreload.js, t_project_roundtrip.js, t_vm_projects.js 는 legacy 경로만 시험해서 고치지 않았고 반영 뒤 통과만 확인함. 백업은 VMO 가 만든 vibe-ctx.js.bak_20261204_self2026(반영 전 파일과 diff 0 확인). 되돌리기 = 이 백업 복원 + settings_class.csv 삭제 + t_vibe_ctx.js 의 C8 블록 삭제",
+    "followups": [
+      {
+        "title": "Python vibe_ctx.py resolve 의 excludeScreens, envFiles 를 JS 와 같이 project.json 먼저 읽기",
+        "evidence": "tools/Harness/vibe_ctx.py 439~445줄은 layout 과 상관없이 get('envFiles'), get('excludeScreenPatterns') 만 읽음. 이번에 고친 JS vibe-ctx.js resolve() 는 non-legacy 에서 project.json 값을 먼저 읽음",
+        "targets": [
+          "tools/Harness/vibe_ctx.py",
+          "tools/VibeManager/test/t_vibe_ctx.js"
+        ],
+        "before_after": "non-legacy 프로젝트의 excludeScreens, envFiles: Python = VS Code 설정 → Python = project.json 배열 우선(JS 와 같음). legacy-in-repo 는 그대로",
+        "verify": "t_vibe_ctx.js 에 C8 다른 layout 사례로 JS·Python resolve excludeScreens, envFiles 대조를 추가해 차이 0 확인. 반영 전 미측정",
+        "rollback": "vibe_ctx.py 백업 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204194547_SELF",
+  "earlyClosed": "2026-12-04T20:32:04+09:00",
+  "effectiveMs": 1796431665164,
+  "effectiveAt": "2026-12-05T09:47:45+09:00"
+}

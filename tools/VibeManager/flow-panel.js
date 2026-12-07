@@ -25,8 +25,8 @@ const STAGES = [
   { key: 'xlsx', label: '11 문서 Excel', task: 'S3.xlsx' },
 ];
 const E2E_KINDS = ['smoke', 'crud', 'auth', 'authcrud'];
-const parseCsv = text => { text = text.replace(/^﻿/, ''); const rows = []; let row = [], f = '', q = false; for (let i = 0; i < text.length; i++) { const ch = text[i]; if (q) { if (ch === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += ch; } else if (ch === '"') q = true; else if (ch === ',') { row.push(f); f = ''; } else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(f); f = ''; if (row.length > 1 || row[0] !== '') rows.push(row); row = []; } else f += ch; } if (f !== '' || row.length) { row.push(f); rows.push(row); } return rows; };
-const csvObjs = file => { if (!fs.existsSync(file)) return []; const r = parseCsv(fs.readFileSync(file, 'utf8')); const h = r[0] || []; return r.slice(1).map(x => Object.fromEntries(h.map((k, i) => [k, x[i] || '']))); };
+const sr = require('./screen-rules'); // 개선안 20261201185119_SELF: CSV 읽기, 화면 범위 규칙 = 공용 screen-rules.js
+const { csvObjs } = sr;
 const has = f => fs.existsSync(f);
 const rd = f => has(f) ? fs.readFileSync(f, 'utf8') : '';
 
@@ -47,7 +47,7 @@ function targets(p) {
   return out.sort((a, b) => a.id.localeCompare(b.id));
 }
 /** 화면 범위 규칙 tools/Harness/rules/vmw_screen_rules.csv(id, rule exclude|alias|keep, to, reason) → Map(id → { rule, to, reason }). 파일 없음 = 규칙 없음 */
-function screenRules(p) { const m = new Map(); const U = s => String(s || '').trim().toUpperCase(); try { for (const r of csvObjs(path.join(path.dirname(require('./vibe-ctx').harnessFileOf(p)), 'rules', 'vmw_screen_rules.csv'))) if (U(r.id) && /^(exclude|alias|keep)$/.test(r.rule || '')) m.set(U(r.id), { rule: r.rule, to: U(r.to), reason: r.reason || '' }); } catch { /* 목록 없음 = 규칙 없음 */ } return m; }
+function screenRules(p) { return sr.read(p); }
 function pageDirOf(p, id) { try { const r = JSON.parse(rd(path.join(p.genDir, id, 'register.json'))); return path.join(p.tobeDir, 'features', r.feature, 'src', 'pages', r.pageDir); } catch { return ''; } }
 // 개선안 20261124043431_SELF: UI/DB MODE 게이트 대상 = tools/Harness/gate_baseline.tsv 와 내용이 다른 파일이 있는 화면 폴더(harness-stop-gate.ps1 과 같은 계산).
 //   nscm-fe git status(-uall) 중 features/<f>/src/pages/<dir>/ 파일의 SHA1(없는 파일 = D)이 기준선과 다르면 그 폴더를 바뀐 화면으로 본다. 15초 동안 재사용.

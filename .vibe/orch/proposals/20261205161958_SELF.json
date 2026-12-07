@@ -1,0 +1,181 @@
+{
+  "id": "20261205161958_SELF",
+  "at": "2026-12-05T16:19:58+09:00",
+  "ms": 1796455198924,
+  "source": "self",
+  "status": "applied",
+  "sig": "문서 요구 원장 판 n행 적용 합치기 도구가 greenfield 면 spec_draft 판을 고름",
+  "title": "문서 요구 원장 판 105행 적용: 합치기 도구가 greenfield 면 spec_draft 판을 고름",
+  "evidence": "p3/spec_draft_index.csv 105행(초안 87, 신규 대상 아님 18), 원본 26개 파일. vibe-merge.js 에 spec, kind 분기 없음(16:16 grep 0건)",
+  "targets": [
+    "tools/VibeManager/vibe-merge.js",
+    "tools/VibeManager/test/t_vibe_merge.js"
+  ],
+  "before_after": "kind 무관 같은 계층 → greenfield 면 AS-IS 의존 Y 행을 .spec.md 판으로 바꿔 합침. 사람 확정 전 판은 '초안' 표시, 시험은 시험용 자동 확정. NSCM 합친 결과 같음(게이트 6)",
+  "verify": "node tools/VibeManager/test/t_vibe_merge.js 시험 수: 반영 전 미측정 → 반영 뒤 기대 반영 전 + greenfield 시험 2개 이상 통과",
+  "rollback": ".bak 사본으로 되돌림",
+  "impact": "core",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T16:44:57+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T16:45:01+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 89개 파일 통과, 시험 238/238개 파일 통과(PASS 5892, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 16:40:20), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261205_self1645"
+    },
+    {
+      "at": "2026-12-05T16:45:05+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05T16:47:01+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 1개 통과(0.2초), 문장 규칙 위반 0 · 0.5초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vibe-merge.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-05T16:47:01+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 16:46:36. node --check 두 파일 통과. t_vibe_merge.js 56/56 → 68/68 ALL PASS. vibe-merge.js --selftest ALL PASS 22/22. doc_style: vibe-merge.js 문장 53 위반 0(반영 전 0), t_vibe_merge.js 문장 64 위반 0. 실제 색인 spec_draft_index.csv 26개 파일, 105행, 초안 87행, 초안 있는 파일 24개. NSCM manifest.json 62개 mergeAll match tr · 변경 3개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-05T16-45-06_20261205161958SELF_claude_orch.log",
+      "sec": 110,
+      "costUsd": 1.1402188000000002,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_vibe_merge.js",
+        "tools/VibeManager/vibe-merge.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T16:50:36+09:00",
+      "by": "VMO",
+      "what": "먼저 종료했지만 묶음 끝 게이트에서 새로 어긋남(어느 안 때문인지 가리지 않음): S2 t_packs.js 실패: exit 1 · PASS 27 · FAIL 1 · FAIL R1 팩 14/14(NSCM 7, 새 팩 7) · 기대 NSCM 8팩 · 종료 코드 1(기대 1) / SOME FAIL · AI 편집 되돌림(대상 파일 2개) · 설치 폴더 다시 복사 1개 · 2건 이하 묶음으로 다시(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-05T16:59:24+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T16:59:29+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 89개 파일 통과, 시험 238/238개 파일 통과(PASS 5892, FAIL 0)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261205_self1659"
+    },
+    {
+      "at": "2026-12-05T16:59:32+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 17:02:28",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T17:02:29+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 1개 통과(0.2초), 문장 규칙 위반 0 · 0.5초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vibe-merge.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-05 17:02:30",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261205170229_SELF"
+    },
+    {
+      "at": "2026-12-05T17:02:30+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 17:01:56 실행. node --check vibe-merge.js, t_vibe_merge.js 통과. t_vibe_merge.js 56/56 → 'ALL PASS 74/74'. node vibe-merge.js --selftest 'ALL PASS 22/22'. python tools/Docs/doc_style.py tools/VibeManager/vibe-merge.js --quiet: 반영 전 '문장 50 | 위반 0' → 반영 뒤 '문장 54 | 위반 0'. loadSpecIndex(spec_draf · 변경 6개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-05T16-59-33_20261205161958SELF_claude_orch.log",
+      "sec": 171,
+      "costUsd": 1.1775828000000002,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/test/t_vibe_merge.js",
+        "tools/VibeManager/vibe-merge.js",
+        "tools/packs/spec/doc-spec/pack.json",
+        "tools/packs/spec/doc-spec/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T17:04:01+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 89개 파일 통과, 시험 239/239개 파일 통과(PASS 5930, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796457563104,
+  "autoFp": "53ffe50fa4",
+  "applyStartMs": 1796457572604,
+  "aiEndMs": 1796457744843,
+  "verifyJudge": {
+    "at": "2026-12-05T17:02:28+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 4개 파일 통과, 시험 1개 통과(0.2초), 문장 규칙 위반 0 · 0.5초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261205_self1659",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vibe-merge.js"
+  ],
+  "synced": [
+    "vibe-merge.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_vibe_merge.js: 반영 전 ALL PASS 56/56 → 반영 뒤 ALL PASS 74/74(M11 greenfield, generative 시험 18건 추가, 기대 '반영 전 + greenfield 시험 2개 이상 통과' 충족)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vibe-merge.js",
+      "tools/VibeManager/test/t_vibe_merge.js"
+    ],
+    "verify_result": "2026-12-05 17:01:56 실행. node --check vibe-merge.js, t_vibe_merge.js 통과. t_vibe_merge.js 56/56 → 'ALL PASS 74/74'. node vibe-merge.js --selftest 'ALL PASS 22/22'. python tools/Docs/doc_style.py tools/VibeManager/vibe-merge.js --quiet: 반영 전 '문장 50 | 위반 0' → 반영 뒤 '문장 54 | 위반 0'. loadSpecIndex(spec_draft_index.csv) 읽기 전용 확인: 105행, 초안 87, 초안(신규 대상 아님) 18, 파일 26개. run_all.js 전체 시험은 지시대로 미실행(묶음 끝 VMO 게이트).",
+    "note": "kind greenfield, generative 일 때만 opts.spec(file, key, text, status)으로 행 교체(SWAP), 대상 아님 행 빼기(DROP), 판 문장 없음은 원문 유지(TEXT_PENDING), 원문에 없는 키는 NO_ROW 보고. 확정 전은 draft true(초안), specAutoConfirm 은 시험용 확정. 전환(kind 없음, conversion)은 spec 을 읽지 않아 바이트 같음(M11 시험 2건, mergeAll sha256 같음 1건). 다른 작업 파일(attach-context.ps1, doc-spec 팩, vibe-ctx 등)은 읽지도 고치지도 않음.",
+    "followups": [
+      {
+        "title": "요구 원장 판 .spec.md 를 행 교체 문장(text)으로 만드는 단계 없음",
+        "evidence": "spec_draft/tools/Harness/rules/tobe_rule_registry.csv.spec.md 는 항목별 원문 줄, 칸 변환 설명 목록이고 교체할 행 원문이 없음. spec_draft_index.csv 에도 text 열 없음. loadSpecIndex 결과 105행 전부 text 없음",
+        "targets": [
+          "판 생성기(spec_draft 를 만든 도구, 미확인)",
+          "Doc/vm_multi_project/p3/spec_draft/line_map.csv"
+        ],
+        "before_after": "판 문장 없음 → 105행 중 87행 TEXT_PENDING(원문 유지), 18행 DROP → 판 생성기가 행 키별 교체 문장(text)을 함께 냄 → 87행 SWAP",
+        "verify": "node -e 로 loadSpecIndex + 판 문장 읽기 뒤 greenfield merge 의 specReport 에서 SWAP 수 집계. 지금 잰 값 SWAP 0(text 없음). 이 안의 변경만으로는 0 유지, 후속 반영 뒤 기대 87",
+        "rollback": "판 생성기 .bak 사본으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205161958_SELF",
+  "earlyClosed": "2026-12-05T17:02:29+09:00",
+  "waveMax": 2,
+  "appliedMs": 1796457749400
+}

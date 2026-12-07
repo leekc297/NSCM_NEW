@@ -1,0 +1,117 @@
+{
+  "id": "20261204164535_SELF",
+  "at": "2026-12-04T16:45:35+09:00",
+  "ms": 1796370335084,
+  "source": "self",
+  "status": "applied",
+  "sig": "컨설팅 run_verify 시작 구간 순서를 진입 확인 엔진 점검으로 바꿈 진입 실패면 엔진 점검 생략 차단 시험 t_gate_why engine_gate rn",
+  "title": "컨설팅: run_verify 시작 구간 순서를 진입 확인 → 엔진 점검으로 바꿈(진입 실패면 엔진 점검 생략) + 차단 시험 t_gate_why.js 호출 대상을 engine_gate 로",
+  "evidence": "_timing.csv: engine_selfcheck.py 13:58:56 76.1초 → screen_sync.py 4.0초 → 진입 확인 131.2초 rc 7. 측정을 시작하지 않았으므로 엔진 점검 76.1초 결과를 쓰지 않음. 1차 반영(20261202141410_VISION_2, 2026-12-04 16:35~16:43)은 run_verify.py --selftest, engine_selfcheck.py 통과였으나 게이트에서 tools/VibeManager/test/t_gate_why.js 가 깨짐(PASS 3, FAIL 7). 이 시험의 gate.py(22~29줄)는 rv.main() 을 Doc/e2e 없는 임시 폴더에서 불러 종료 코드 13 을 기대하는데, 새 순서에서는 main() 이 엔진 점검 전에 dbwin_acquire(os.open Doc/e2e/_run.dbwin.<ID>.lock)를 먼저 실행해 예외로 끝남. engine_gate() 는 차단이면 gate_block_line 을 찍고 13 을 돌려줌(반영본 1499~1518줄). timing_call 은 _TM['mid'] 가 비면 파일을 쓰지 않음(427줄) (반영 실패한 20261202141410_VISION_2 를 고친 안 · 원인 반영 뒤 run_verify.py main() 순서가 소스 받기 → 진입 확인 → 엔진 점검으로 바뀌어 엔진 점검(engine_gate, 반영본 1677줄)보다 시험 데이터 구간 잠금(dbwin_acquire, 반영본 1633줄)이 먼저 실행됨. tools/VibeManager/test/t_gate_why.js:22~29 의 gate.py 는 rv.ROOT 를 Doc/e2e 가 없는 임시 폴더로 두고 rv.main() 을 불러 종료 코드 13 을 기대하는데, 반영본 dbwin_acquire 1056줄 os.open 이 예외로 끝남(2026-12-04 16:43:47 게이트 재실행 PASS 3, FAIL 7). 반영 세션은 run_verify.py 안 시험만 engine_gate() 호출로 바꿨고(result.note) t_gate_why.js 는 개선안 targets 에 없어 그대로 남음. test 폴더 *.js 중 rv.main() 을 부르는 파일은 t_gate_why.js 1개(grep 'rv\\.main\\('))",
+  "targets": [
+    "tools/Harness/verify/run_verify.py",
+    "tools/VibeManager/test/t_gate_why.js"
+  ],
+  "before_after": "run_verify.py: 전 = 엔진 점검 → 소스 받기 → 진입 확인. 진입 실패여도 엔진 점검 76.1초를 먼저 씀 → 후 = 소스 받기 → 진입 확인 → engine_gate(). 진입 실패면 engine_gate('진입 실패') 가 '엔진 점검 생략(진입 실패)' 행(rc 0)만 남기고 return 7. --resume-docs 는 종전 자리에서 점검함. 차단(13)은 run_mode_keep/run_mode_restore 로 run_mode.json 을 기록 전 내용으로 되돌림. 내부 시험은 1차 반영 내용 그대로임(517, 529줄 시험을 새 순서로, 진입 실패 때 엔진 점검 미호출 시험, 차단 시험은 engine_gate() 호출). t_gate_why.js: 전 = gate.py 가 sys.argv 를 ZZZ0001 로 두고 rc = rv.main() → 후 = rc = rv.engine_gate()(가짜 subprocess.run 결과로 차단 문구와 13 을 확인). 1줄 주석에 개선안 id 와 바꾼 이유 적음. 나머지 시험 항목(FULLRUN, 사건 서명)은 G1.out 을 그대로 씀",
+  "verify": "python tools/Harness/verify/run_verify.py --selftest: 반영 전 selftest OK(1차 반영 기록 16:40) → 반영 뒤 기대 selftest OK, 새 시험 4건 추가 PASS. node tools/VibeManager/test/t_gate_why.js tools/VibeManager: 반영 전 PASS 10, FAIL 0(반영 전 게이트 226/226 기록 16:32:24, 이번 직접 실행은 미측정) → run_verify.py 만 바꾼 경우 PASS 3, FAIL 7(16:43:47 기록) → 두 파일 반영 뒤 기대 PASS 10, FAIL 0, 첫 항목 '차단 문구 1줄에 GEN_SMOKE 와 첫 신규 실패, 건수, 종료 코드 13' PASS. python tools/Harness/verify/engine_selfcheck.py: 반영 전 PASS 신규 실패 0(16:40) → 반영 뒤 기대 신규 실패 0",
+  "rollback": "백업 사본으로 두 파일 되돌림(tools/Harness/verify/run_verify.py 는 반영 전 bak, tools/VibeManager/test/t_gate_why.js 는 반영 전 bak). 1차 반영 덮기 전 파일 tools/Harness/verify/run_verify.py.bak_prerestore_20261204_164349 에 새 순서 구현이 있어 참고로 쓸 수 있음",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T16:46:38+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T16:47:37+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 82개 파일 통과, 시험 226/226개 파일 통과(PASS 5295, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 16:46:03), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261204_self1646"
+    },
+    {
+      "at": "2026-12-04T16:47:41+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T16:53:25+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 82개 파일 통과, 시험 226/226개 파일 통과(PASS 5295, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-04T16:53:25+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 반영 전: 이번 직접 실행 미측정(파일 출력, 이어 쓴 명령이 권한에서 막힘). 개선안 기록값 selftest OK(16:40), t_gate_why PASS 10 FAIL 0(16:32:24 게이트 기록), engine_selfcheck 신규 실패 0(16:40). 반영 뒤(2026-12-04 16:49~16:50): run_verify.py --selftest → 'selftest OK', 새 시험 4건 PASS. t_gate_why.js → PASS 10, FAIL 0, ALL PASS. engine_selfcheck.py → · 변경 3개 파일 · 대상 목록 밖 변경 1개: Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-12-04T16-47-43_20261204164535SELF_claude_orch.log",
+      "sec": 204,
+      "costUsd": 1.3750124,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "tools/Harness/verify/run_verify.py",
+        "tools/VibeManager/test/t_gate_why.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "",
+  "selfKey": "",
+  "kind": "fix",
+  "repairOf": "20261202141410_VISION_2",
+  "repairRoot": "20261202141410_VISION_2",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796370396152,
+  "autoFp": "e35faf6833",
+  "applyStartMs": 1796370461015,
+  "aiEndMs": 1796370667720,
+  "verifyJudge": {
+    "at": "2026-12-04T16:51:10+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 82개 파일 통과, 시험 226/226개 파일 통과(PASS 5295, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261204_self1646",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796370805732,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python tools/Harness/verify/run_verify.py --selftest 실행(16:49~16:50). 끝 줄 'selftest OK'. 새 시험 PASS: '시작 구간 순서: 소스 받기 → 진입 확인 → 엔진 점검(진입 실패면 return 7 전에 생략 행)', '진입 실패 = 엔진 점검 미호출, 생략 행 1건(rc 0), 차단 아님', '엔진 점검 차단 = run_mode.json 기록 전 내용으로 되돌림, 없던 파일은 지움', '시작 구간 3곳이 timing_call 로 기록(엔진 점검은 engine_gate 안), --resume-docs 는 docs 단계'. 차단 시험 '엔진 점검 차단 = 13, 차단 표시, 화면 기록 없음, 단계 이름 있음' PASS"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_gate_why.js tools/VibeManager 실행. PASS 10, FAIL 0, 'ALL PASS'. 첫 항목 'PASS 차단 문구 1줄에 GEN_SMOKE 와 첫 신규 실패, 건수, 종료 코드 13'"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python tools/Harness/verify/engine_selfcheck.py 실행. '[selfcheck] full · 45.2초 · PY_COMPILE 0(신규 0) · PY_UNDEF 0(신규 0) · CTRL_CHARS 0(신규 0) · JS_SYNTAX 0(신규 0) · SPEC_SIZE 0(신규 0) · TSC 0(신규 0) · SELFTEST_JS 0(신규 0) · SELFTEST_PY 0(신규 0) · RULE_REGISTRY 0(신규 0) · GEN_SMOKE 0(신규 0)', '[selfcheck] PASS'. 신규 실패 0"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/run_verify.py",
+      "tools/VibeManager/test/t_gate_why.js"
+    ],
+    "verify_result": "반영 전: 이번 직접 실행 미측정(파일 출력, 이어 쓴 명령이 권한에서 막힘). 개선안 기록값 selftest OK(16:40), t_gate_why PASS 10 FAIL 0(16:32:24 게이트 기록), engine_selfcheck 신규 실패 0(16:40). 반영 뒤(2026-12-04 16:49~16:50): run_verify.py --selftest → 'selftest OK', 새 시험 4건 PASS. t_gate_why.js → PASS 10, FAIL 0, ALL PASS. engine_selfcheck.py → '[selfcheck] PASS', 신규 실패 0(45.2초)",
+    "note": "현재 run_verify.py 는 bak_20261204_self1646, bak_20261204_self1634 와 같은 반영 전 상태였음(cmp 일치). 1차 반영본 bak_prerestore_20261204_164349 의 변경 구간을 Edit 로 옮김. diff 결과 시험 준비 줄 '_TM.update(mid=..., rows=[] ...)' 1줄이 'class _Bad' 다음 대신 'subprocess.run' 다음에 있는 차이만 남았고 동작은 같음. t_gate_why.js 는 gate.py 의 rv.main() 을 rv.engine_gate() 로 바꾸고 같은 줄에 개선안 id 와 바꾼 이유 주석 추가. 나머지 시험 항목(FULLRUN, 사건 서명)은 G1.out 을 그대로 씀. 시작 14:47:55, 끝 16:50:45. 가장 오래 걸린 단계는 engine_selfcheck 45.2초"
+  },
+  "snap": "prop_20261204164535_SELF"
+}

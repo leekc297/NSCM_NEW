@@ -1,0 +1,50 @@
+{
+  "id": "20261205180027_SELF",
+  "at": "2026-12-05T18:00:27+09:00",
+  "ms": 1796461227627,
+  "source": "self",
+  "status": "pending",
+  "sig": "맥락 해석기 expectdir 가 요구 원장 투영 폴더가 아닌 원천 문서 폴더 paths.spec 를 가리킴",
+  "title": "맥락 해석기 expectDir 가 요구 원장 투영 폴더가 아닌 원천 문서 폴더(paths.spec)를 가리킴",
+  "evidence": "tools/Harness/vibe_ctx.py:481~485 spec_dir = paths.spec, expectDir = spec_dir. 시험 프로젝트 vibe/project.json paths.spec = Doc/spec_src(원천 문서). spec_build.py:129 원장 출력 = <project>/Doc/spec, spec_project.py:115 투영 = Doc/spec/screens. 결정 K1(Doc/verify/_TWO_SCREENS_DECISIONS.md:566)은 'Doc/spec/screens/<ID> 를 expectDir 로 읽음'. 17:5x 실측: resolve 결과 expectDir 에 screens 없음",
+  "targets": [
+    "tools/Harness/vibe_ctx.py",
+    "tools/VibeManager/vibe-ctx.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_skills.js",
+    "tools/VibeManager/test/t_spec_ctx.js",
+    "tools/VibeManager/test/t_vibe_ctx.js",
+    "tools/VibeManager/test/t_vm_projects.js"
+  ],
+  "before_after": "expectDir = paths.spec(원천 문서) → expectDir = 요구 원장 폴더(<doc>/spec, 또는 project.json 에 원장 폴더 키를 새로 두고 그 값). specDir(원천 문서)와 이름을 나눔",
+  "verify": "python -c \"import sys;sys.path.insert(0,'tools/Harness');import vibe_ctx as v;import os;os.environ['VIBE_PROJECT']=r'%TEMP%/vm_p11_project';print(v.resolve()['project']['expectDir'])\" 지금 값 = <tp>/Doc/spec_src(측정 17:5x, 시험 프로젝트 사본 기준). 이 안의 변경만으로 기대값 = <tp>/Doc/spec",
+  "rollback": ".bak 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 19:45:31",
+      "by": "VMO",
+      "what": "반영 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261205162011_SELF): spec_build.py, spec_project.py 기본 출력(Doc/spec, Doc/spec/screens)과 원장이 읽는 expectDir(paths.spec = Doc/spec_src) 불일치 / na_tools.json I15 '[WARN] 요구 원장 투영 없음: …\\Doc\\spec_src\\screens\\TST0001\\actions.csv — ASIS 행 0'. flow_test.py 는 --out 으로 맞춰 실행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205161949_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_skills.js",
+    "tools/VibeManager/test/t_spec_ctx.js",
+    "tools/VibeManager/test/t_vibe_ctx.js",
+    "tools/VibeManager/test/t_vm_projects.js"
+  ],
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

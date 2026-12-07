@@ -1,0 +1,40 @@
+{
+  "id": "20261205085317_SELF",
+  "at": "2026-12-05T08:53:17+09:00",
+  "ms": 1796428397417,
+  "source": "self",
+  "status": "pending",
+  "sig": "pb_gap.md n 조상 처리기 위치 정정",
+  "title": "pb_gap.md 3.4 조상 처리기 위치 정정",
+  "evidence": "factpack.js 출력 w_cm_master_070.srw:136 dw_t1::ue_retrieve ancestor_handler=uo_dw_list.sru:59, w_common_r12.srw:157 은 owner=w_common_r12(창 이벤트)",
+  "targets": [
+    "Doc/vm_multi_project/p0/pb_gap.md"
+  ],
+  "before_after": "81행 'w_common_r12.srw:157 ... 조상 창의 ue_retrieve' → dw_t1::ue_retrieve 조상 처리기 uo_dw_list.sru:59 와 창 이벤트 w_common_r12.srw:157 을 나눠 적음",
+  "verify": "node tools/packs/asis-lang/powerbuilder/parser/factpack.js --screen w_cm_master_070 --print events 에서 dw_t1::ue_retrieve 행 ancestor_handler 값 확인. 지금 잰 값 uo_dw_list.sru:59",
+  "rollback": "pb_gap.md 81행 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230921_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

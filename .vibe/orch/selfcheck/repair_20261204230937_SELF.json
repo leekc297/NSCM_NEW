@@ -1,0 +1,68 @@
+{
+ "proposal": {
+  "id": "20261204230937_SELF",
+  "title": "팩 selftest 전체 실행 기록",
+  "evidence": "p5/pack_selftest.json 7팩 기준",
+  "targets": [
+   "Doc/vm_multi_project/p7/pack_selftest.json (신규)"
+  ],
+  "before_after": "없음 → selftest_all.js 결과(NSCM 7팩 + P7 새 팩)",
+  "verify": "node tools/packs/selftest_all.js : 반영 전 팩 7/7(p5 11:58) → 반영 뒤 7 + 새 팩 수 전부 ok",
+  "sig": "팩 selftest 전체 실행 기록",
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxx"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": false,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "fail",
+    "note": "node tools/packs/selftest_all.js (2026-12-05 12:42:31) 종료 코드 1, 'SOME FAIL 팩 7/13 · 키 빈칸 5팩 · 미검증 계약 3팩 · 38.9s'. 반영 전 p5 기록(12-04 11:58)은 7/7, 반영 뒤 13팩 중 7팩 ok. NSCM 7팩은 ok. 새 팩 6개(powerbuilder, sp-first, express-mssql, tobe-db/mssql, react19-vite-tailwind, tanstack-table-v8)는 각 selftest 종료 코드 0이지만 selftest_all.js:75 '축 X 팩 이름 <nscm> 과 다름' 오류로 ok=false. 기대한 '7 + 새 팩 전부 ok'와 다름"
+   }
+  ],
+  "changed_files": [
+   "Doc/vm_multi_project/p7/pack_selftest.json"
+  ],
+  "verify_result": "반영 전 → 반영 뒤: 팩 7/7(p5 2026-12-04 11:58:47) → 7/13(2026-12-05 12:42:31, exit 1). 기록 파일 JSON 읽기 확인: pack_count 13, pass_count 7, pass false, new_packs 6개 경로, missing_nscm_packs 0",
+  "note": "기록 파일은 p5 형식(command, started, finished, exit, sec, packs, result, stdout_tail, pass_count, pack_count, pass, pass_rule)에 baseline, nscm_packs, new_packs, missing_nscm_packs, selftest_exit_by_pack, fail_cause 를 더해 작성함. 새 팩은 경로 기준으로 구분함(이름 기준이면 tobe-db/mssql 이 asis-db/mssql 과 겹침). 실패 원인은 판정기 selftest_all.js 의 축 이름 검사이고, 대상 밖이라 고치지 않음. 기록 생성 스크립트는 %TEMP%/p7_selftest_rec.py",
+  "followups": [
+   {
+    "title": "selftest_all.js 축 이름 검사가 NSCM 밖 팩을 오류로 판정",
+    "evidence": "tools/packs/selftest_all.js:75 `if (axis && n.name !== undefined && axis.nscm !== n.name) errors.push(...)`. 2026-12-05 12:42 실행에서 새 팩 6개 selftest 종료 코드 0인데 ok=false, 전체 7/13",
+    "targets": [
+     "tools/packs/selftest_all.js",
+     "tools/packs/contract_v1.json"
+    ],
+    "before_after": "축의 팩 이름이 axes[].nscm 와 다르면 오류 → 축(axis) 값이 contract 축과 맞으면 이름은 축별 허용 목록(예: contract_v1.json axes[].packs) 또는 폴더 이름과 일치하는지만 검사",
+    "verify": "node tools/packs/selftest_all.js : 지금 잰 값 7/13(2026-12-05 12:42:31, exit 1) → 기대 13/13 ALL PASS exit 0. 그 뒤 node tools/packs/selftest_all.js 결과로 Doc/vm_multi_project/p7/pack_selftest.json 재기록",
+    "rollback": "selftest_all.js, contract_v1.json 을 .bak 에서 되돌림",
+    "impact": "fix"
+   }
+  ]
+ },
+ "gate": null,
+ "history": [
+  "12:37:59 VMO 자동(게이트 통과 조건): 승인",
+  "12:40:19 VMO: 반영 전 게이트: 구문 검사 88개 파일 통과, 시험 233/236개 파일 통과(PASS 5838, FAIL 11)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261205_self1238",
+  "12:40:22 VMO: 반영 시작",
+  "12:42:56 VMO: 반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "12:42:56 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 반영 전 → 반영 뒤: 팩 7/7(p5 2026-12-04 11:58:47) → 7/13(2026-12-05 12:42:31, exit 1). 기록 파일 JSON 읽기 확인: pack_count 13, pass_count 7, pass false, new_packs 6개 경로, missing_nscm_packs 0 · AI 편집만 되돌림(대상 파일 1개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261204230937_SELF",
+ "heldFollowups": [
+  {
+   "title": "selftest_all.js 축 이름 검사가 NSCM 밖 팩을 오류로 판정",
+   "evidence": "tools/packs/selftest_all.js:75 `if (axis && n.name !== undefined && axis.nscm !== n.name) errors.push(...)`. 2026-12-05 12:42 실행에서 새 팩 6개 selftest 종료 코드 0인데 ok=false, 전체 7/13",
+   "targets": [
+    "tools/packs/selftest_all.js",
+    "tools/packs/contract_v1.json"
+   ]
+  }
+ ],
+ "followups": []
+}

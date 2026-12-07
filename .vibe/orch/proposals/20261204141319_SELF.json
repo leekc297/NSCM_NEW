@@ -1,0 +1,29 @@
+{
+  "id": "20261204141319_SELF",
+  "at": "2026-12-04T14:13:19+09:00",
+  "ms": 1796361199886,
+  "source": "self",
+  "status": "pending",
+  "sig": "vmw 작업창의 순차 동시 최대 수 선택을 job runner.setpar 에 연결",
+  "title": "VMW 작업창의 순차·동시, 최대 수 선택을 job-runner.setPar 에 연결",
+  "evidence": "tools/VibeManager 의 .js 에서 setPar 를 Grep 한 결과 jr.setPar 를 부르는 곳 0건. 결과는 orch-batch.js 의 BATCH JOB 건수 setPar 와 workbench.js:4471 의 bt.setPar 뿐임",
+  "targets": [
+    "VMW 작업창 메시지 처리 파일(미확인, 추가 확인 후보: workbench.js 의 VMW 작업 메시지 처리부와 VMW 웹뷰)"
+  ],
+  "before_after": "선택을 바꾸면 값이 저장되지 않거나 다음 작업에만 쓰임 → 실행 중 작업이면 jr.setPar(jobId, {mode, maxPar}) 를 부르고, 돌아온 text 를 알림과 작업 카드(job.parNote)에 보임",
+  "verify": "VMW 에서 실행 중 작업의 동시 수를 1에서 3으로 바꾼 뒤 .vibe/jobs/<작업번호>/job.json 의 parNote.text 와 events.jsonl 의 job.par 줄 확인. 반영 전 미측정",
+  "rollback": "연결 코드 줄 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261201104233_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

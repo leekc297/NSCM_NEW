@@ -1,0 +1,57 @@
+{
+  "name": "powerbuilder",
+  "label": "AS-IS 언어·UI PowerBuilder",
+  "axis": "asisLang",
+  "contract_version": "v1",
+  "contract_file": "tools/packs/contract_v1.json",
+  "written_at": "2026-12-05",
+  "proposal": "20261204230917_SELF",
+  "evidence": [
+    "tools/packs/contract_v1.json:30~45 asisParser parse, crosscheck",
+    "Doc/VM_MULTI_PROJECT_PLAN_20261202.md:89 powerbuilder 지원 판 5~2025, srd·srw·sru·srf·srs·srm·srp·srj·sra"
+  ],
+  "supported": {
+    "releases": "5~2025",
+    "releasesSource": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md:89",
+    "releasesSampled": ["5", "8", "10.5"],
+    "releasesSampledSource": "parser/dwsyntax.js:12 KNOWN_RELEASES. 나머지 판은 표본 해석 미검증",
+    "extensions": ["srd", "srw", "sru", "srf", "srs", "srm", "srp", "srj", "sra"]
+  },
+  "provides": ["asisParser"],
+  "optional": [],
+  "contracts": {
+    "asisParser": {
+      "parse": "contract.js asisParser.parse(srcRoot, screen)",
+      "crosscheck": "crosscheck_pb.py --root <asis_source> --out <폴더> (구현 A parser/*.js 와 구현 B parser_py/pb_parse.py 비교)",
+      "when_missing": "미검증"
+    },
+    "asisLive": {
+      "open": null,
+      "query": null,
+      "dump": null,
+      "when_missing": "미검증",
+      "reason": "PowerBuilder 화면 실측 호스트 없음. asisLive 로 채우는 행은 미검증으로 표시함"
+    }
+  },
+  "skills": {
+    "required": [],
+    "recommended": [],
+    "note": "추천 스킬 없음. PowerBuilder 전용 스킬이 설치 목록에 없음"
+  },
+  "requires": ["node", "python"],
+  "entry": { "js": "contract.js", "selftest": "contract.js" },
+  "selftest": "contract.js",
+  "members": [
+    { "file": "tools/packs/asis-lang/powerbuilder/contract.js", "role": "계약 진입, 자기 시험" },
+    { "file": "tools/packs/asis-lang/powerbuilder/parser/dwsyntax.js", "role": "DataWindow 구문 공통" },
+    { "file": "tools/packs/asis-lang/powerbuilder/parser/srd.js", "role": "구현 A srd 해석" },
+    { "file": "tools/packs/asis-lang/powerbuilder/parser/pbscript.js", "role": "구현 A srw·sru·srf·srs·srm·sra·srp·srj 해석" },
+    { "file": "tools/packs/asis-lang/powerbuilder/parser/sql.js", "role": "임베디드 SQL 해석" },
+    { "file": "tools/packs/asis-lang/powerbuilder/parser_py/pb_parse.py", "role": "구현 B(교차검증 상대)" },
+    { "file": "tools/packs/asis-lang/powerbuilder/factpack_ext.json", "role": "Fact Pack 확장 열 정의" }
+  ],
+  "membersPending": {
+    "files": ["tools/packs/asis-lang/powerbuilder/parser/factpack.js", "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py"],
+    "reason": "같은 묶음의 다른 개선안이 반영 중. 반영이 끝난 뒤 members 에 올림"
+  }
+}

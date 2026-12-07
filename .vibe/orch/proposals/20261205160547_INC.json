@@ -1,0 +1,42 @@
+{
+  "id": "20261205160547_INC",
+  "at": "2026-12-05T16:05:47+09:00",
+  "ms": 1796454347843,
+  "source": "incident",
+  "status": "pending",
+  "sig": "batch job 이 run 단계에서 자기 목록 안의 다른 batch job 대기 표시를 풂",
+  "title": "BATCH JOB 이 run 단계에서 자기 목록 안의 다른 BATCH JOB 대기 표시를 풂",
+  "evidence": "사건 20261205_152235_R12_ALL. .vibe/orch/proposals/20261205000556_SELF.json batchWait B20261202_110738xxxxxx, waitNote 'BATCH JOB B20261202_110738xxxxxx 마무리 뒤 일괄 진행', autoWaitMs 15:29:05, 이력 첫 승인 15:29:46. 20261204233547_SELF 에도 같은 표시가 남음(16:04 확인). orch-batch.js:447 은 repairOf, supersededBy 안만 release 함. orch-selfcheck.js:1288 은 autoWaitMs > now 인 pending 안을 batchWait 와 상관없이 뺌. batch_history.jsonl 20행 B20261202_110738xxxxxx 마무리 15:09:05 에 released 칸 없음",
+  "targets": [
+    "tools/VibeManager/orch-batch.js",
+    "tools/VibeManager/test/t_orch_batch.js"
+  ],
+  "before_after": "전: run 단계 tickOnce 가 st.order 안 항목의 batchWait 가 지금 BATCH JOB id 와 달라도 그대로 둠. 대기 끝(autoWaitMs, 최대 20분)까지 반영 대기열에서 빠짐. 후: run 단계 시작 부분(447행 옆)에서 st.order 안 항목 중 batchWait 가 있고 st.id 와 다른 안을 release(p, x) 로 풂. 같은 처리를 plan → run 전환(442행)에서도 1회 함. 자기 BATCH JOB 이 붙인 표시, park, userHold, claimedBy 는 건드리지 않음",
+  "verify": "1) node --check tools/VibeManager/orch-batch.js 2) t_orch_batch.js 에 시험 추가: order 에 batchWait='B_OLD', autoWaitMs=now+20분인 pending 안을 넣고 st.id='B_NEW' 로 tickOnce 실행 → batchWait 없음, autoWaitMs 없음, waitNote 빈 문자열. 대조: batchWait=st.id 인 목록 밖 안은 그대로, park 안은 그대로 3) node tools/VibeManager/test/run_all.js 통과. 지금 잰 값: 20261204233547_SELF batchWait B20261202_110738xxxxxx 남음(16:04). 기대값: 반영 뒤 다음 tick 에서 batchWait 없음",
+  "rollback": "orch-batch.js, t_orch_batch.js 를 반영 전 .bak 으로 되돌림",
+  "impact": "fix",
+  "level": "L2",
+  "levelWhy": "결함 1건(g1 1번 항목 15:11:55~15:29:05 대기). 같은 서명 과거 사건 0건",
+  "incident": "20261205_152235_R12_ALL",
+  "screen": "",
+  "history": [],
+  "recurSig": {
+    "rules": [
+      "R12"
+    ],
+    "funcs": [
+      {
+        "file": "orch-batch.js",
+        "fn": "tickOnce"
+      }
+    ],
+    "events": [],
+    "unparsed": [
+      "S13 U43 대기 사유 'BATCH JOB <다른 id> 마무리 뒤 일괄 진행'"
+    ]
+  },
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

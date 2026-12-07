@@ -1,0 +1,29 @@
+{
+  "id": "20261204200941_SELF",
+  "at": "2026-12-04T20:09:41+09:00",
+  "ms": 1796382581096,
+  "source": "self",
+  "status": "pending",
+  "sig": "컴포넌트 기능표 파일 core/catalog/components.json 없음",
+  "title": "컴포넌트 기능표 파일 CORE/catalog/components.json 없음",
+  "evidence": "ls CORE/catalog → No such file or directory (20:06:08). 플랜 3.11.7-3 이 이 파일을 기능표 위치로 정함",
+  "targets": [
+    "CORE/catalog/components.json"
+  ],
+  "before_after": "엔진 안 초안 CATALOG 사용 → 파일을 만들고 호출하는 쪽이 opts.catalog 로 넘김",
+  "verify": "node -e \"require('./tools/VibeManager/vm-tobe-propose').propose({needs:['grid.virtual']},{catalog:require('./CORE/catalog/components.json')})\" 반영 전 미측정",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204194536_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

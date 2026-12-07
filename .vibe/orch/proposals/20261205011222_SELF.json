@@ -1,0 +1,40 @@
+{
+  "id": "20261205011222_SELF",
+  "at": "2026-12-05T01:12:22+09:00",
+  "ms": 1796400742638,
+  "source": "self",
+  "status": "pending",
+  "sig": "화면이 부르는 전역 함수 srf 임베디드 sql 펼침",
+  "title": "화면이 부르는 전역 함수(srf) 임베디드 SQL 펼침",
+  "evidence": "pb_gap.md 3.6 f_get_close_ymd.srf:16. factpack.js endpoints 는 창과 조상 스크립트만 읽음",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/parser/factpack.js"
+  ],
+  "before_after": "f_* 호출 SQL 이 화면 endpoints 에 없음 → 호출한 전역 함수의 SQL 을 via=함수 이름으로 행 추가",
+  "verify": "f_get_close_ymd 를 부르는 화면의 endpoints.csv 에 CM_T_M_CLOSE_YMD 행 있음. 반영 전 미측정",
+  "rollback": "추가한 부분 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230921_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "20261204223435_SELF",
+  "at": "2026-12-04T22:34:35+09:00",
+  "ms": 1796391275983,
+  "source": "self",
+  "status": "pending",
+  "sig": "게이트 n 기준값 rulesdir 갱신 또는 승인된 차이 목록 반영",
+  "title": "게이트 3 기준값 rulesDir 갱신 또는 승인된 차이 목록 반영",
+  "evidence": "p6/gate3_paths.json pass false, diff_non_env_keys [rulesDir] 3경우, p5_known true. P4, P5 GATE_PASS 는 같은 차이를 다른 작업 원인으로 통과 처리",
+  "targets": [
+    "Doc/vm_multi_project/p0/baseline.json paths.values.rulesDir",
+    "Doc/vm_multi_project/p1/p1_paths_diff.js 154줄 종료 코드 판정"
+  ],
+  "before_after": "기준 rulesDir 이 20261202120659_SELF 전 값 → 승인된 package.json 기본값으로 갱신(또는 승인 차이 키 목록을 두고 종료 코드 0)",
+  "verify": "node Doc/vm_multi_project/p1/p1_paths_diff.js 3경우 종료 코드. 지금 1,1,1(22:10:53), 기대 0,0,0",
+  "rollback": "baseline.json 이전 값 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204194602_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

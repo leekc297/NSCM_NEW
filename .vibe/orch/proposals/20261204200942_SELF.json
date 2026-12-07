@@ -1,0 +1,33 @@
+{
+  "id": "20261204200942_SELF",
+  "at": "2026-12-04T20:09:42+09:00",
+  "ms": 1796382582557,
+  "source": "self",
+  "status": "pending",
+  "sig": "scm 유료 라이브러리 사용 불가 안 n개",
+  "title": "SCM + 유료 라이브러리 사용 불가 = 안 0개",
+  "evidence": "t_tobe_propose.js 3번 시험: short '필수 기능을 채우는 후보 0개'. 무료 그리드 하나로 피벗, 소계, 다단 머리글을 함께 못 채움",
+  "targets": [
+    "tools/VibeManager/vm-tobe-propose.js",
+    "tools/VibeManager/test/t_tobe_propose.js"
+  ],
+  "before_after": "안 0개와 사유 → 마법사 4번 0단계에서 필수 기능을 선택으로 바꾸도록 안내하거나 무료 피벗 추가 조합 허용",
+  "verify": "propose({needs:needsFor('SCM'),org:{paidOk:false}}).plans.length 지금 0",
+  "rollback": "변경 줄 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204194536_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_tobe_propose.js"
+  ],
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

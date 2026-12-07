@@ -1,0 +1,29 @@
+{
+  "id": "20261205043631_SELF",
+  "at": "2026-12-05T04:36:31+09:00",
+  "ms": 1796412991907,
+  "source": "self",
+  "status": "pending",
+  "sig": "selftest_all.js 가 provides 에 있는 계약의 null 함수를 미검증으로 세지 않음",
+  "title": "selftest_all.js 가 provides 에 있는 계약의 null 함수를 미검증으로 세지 않음",
+  "evidence": "selftest_all.js 81~82줄 provides 에 있으면 covered 로 넘어가고 contracts 의 null 검사(83~86줄)를 건너뜀. powerbuilder 팩 asisParser.parse 가 null 인데 '미검증 계약 0팩'",
+  "targets": [
+    "tools/packs/selftest_all.js"
+  ],
+  "before_after": "provides 에 있으면 null 함수 무시 → contracts 에 null 로 적은 함수도 unverified 에 적음",
+  "verify": "node tools/packs/selftest_all.js --only powerbuilder --no-run 지금 '미검증 계약 0팩'. pack.json contracts.asisParser.parse 를 null 로 적으면 기대 1팩. 반영 전 미측정",
+  "rollback": "selftest_all.js 81~82줄 원복",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230917_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

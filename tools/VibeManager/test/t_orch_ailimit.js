@@ -40,6 +40,17 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   { const A = agent.aiLimit(); chk('⑤ 키 없음 + 99% = 진행(기준 100)', A.stop === false && A.lim === 100, JSON.stringify(A)); }
   setUse(1, Date.now() + 86400000); await wait(1100);
   { const A = agent.aiLimit(); chk('⑤ 키 없음 + 100% = 멈춤', A.stop === true && A.lim === 100, JSON.stringify(A)); }
+  // ⑥ 2026-12-05 사용자 지시 'AI 사용률이 90% 가 넘으면 진행을 멈추도록': 5시간 한도도 같은 기준(aiSessionStopPct 없으면 aiWeeklyStopPct)
+  const setUse2 = (n, week, five, fiveReset) => fs.writeFileSync(path.join(logs, `2026-11-24T00-01-0${n}_claude_orch.log`), JSON.stringify({ type: 'rate_limit_event', rate_limit_info: { status: 'allowed_warning', unifiedWindows: { seven_day: { utilization: week, resetsAt: Math.round((Date.now() + 86400000) / 1000), status: 'allowed' }, five_hour: { utilization: five, resetsAt: Math.round(fiveReset / 1000), status: 'allowed_warning' } } } }) + '\n');
+  setH({ aiWeeklyStopPct: 90 }); setUse2(1, 0.5, 0.92, Date.now() + 3600000); await wait(1100);
+  { const A = agent.aiLimit(); chk('⑥ 주간 50%, 5시간 92% ≥ 기준 90 = 멈춤', A.stop === true && A.session === true && A.pct === 92 && /AI 5시간 한도 92%\(멈춤 기준 90%\)/.test(A.why), JSON.stringify(A)); }
+  { let ran = false; const r = await agent.withLock('review', async () => { ran = true; }); chk('⑥ 5시간 한도 멈춤 = 자동 AI 작업 실행 안 함', !ran && r.limit === true, JSON.stringify(r)); }
+  setUse2(2, 0.5, 0.92, Date.now() - 1000); await wait(1100);
+  chk('⑥ 5시간 재설정 시각 지남 = 진행', agent.aiLimit().stop === false, JSON.stringify(agent.aiLimit()));
+  setH({ aiWeeklyStopPct: 90, aiSessionStopPct: 0 }); setUse2(3, 0.5, 0.95, Date.now() + 3600000); await wait(1100);
+  chk('⑥ aiSessionStopPct 0 = 5시간 한도는 보지 않음', agent.aiLimit().stop === false, JSON.stringify(agent.aiLimit()));
+  setH({ aiWeeklyStopPct: 90 }); setUse2(4, 0.89, 0.89, Date.now() + 3600000); await wait(1100);
+  chk('⑥ 둘 다 89% = 진행', agent.aiLimit().stop === false, JSON.stringify(agent.aiLimit()));
   setUse(0.99, Date.now() + 86400000); setH({ aiWeeklyStopPct: 0 }); await wait(1100);
   chk('③ 기준 0 = 끔', agent.aiLimit().stop === false);
   const watchSrc = fs.readFileSync(path.join(dir, 'orch-watch.js'), 'utf8');

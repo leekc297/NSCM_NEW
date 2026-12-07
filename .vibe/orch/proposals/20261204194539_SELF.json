@@ -1,0 +1,147 @@
+{
+  "id": "20261204194539_SELF",
+  "at": "2026-12-04T19:45:39+09:00",
+  "ms": 1796381139165,
+  "source": "self",
+  "status": "applied",
+  "sig": "상속 미리보기 마법사 n번",
+  "title": "상속 미리보기(마법사 6번)",
+  "evidence": "플랜 5.2-6(465줄) BASE n, BASE-TPL n, 팩 룰 n, 빠지는 NSCM 전용 n, 신규면 AS-IS 의존 자산의 요구 원장 판 목록. 분류표 Doc/vm_multi_project/p0/asset_class.csv 열 class, pack, asis_dep. P3 manifest.json, spec_draft_index.csv",
+  "targets": [
+    "tools/VibeManager/vm-wizard-model.js",
+    "tools/VibeManager/test/t_wizard_model.js"
+  ],
+  "before_after": "없음 → inheritPreview(packs, kind): 분류별 건수와 파일 목록, 뺌/넣음 결과를 project.json inherit 에 적음",
+  "verify": "NSCM 팩 7개 입력 결과의 BASE 건수 = asset_class.csv class=BASE 행 수(같은 시각 측정값과 차이 0)",
+  "rollback": "함수 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T20:26:31+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T20:26:55+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 86개 파일 통과, 시험 233/233개 파일 통과(PASS 5690, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 20:25:17), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261204_self2026"
+    },
+    {
+      "at": "2026-12-04T20:26:59+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04 20:29:34",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-04T20:29:37+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 4개 파일 통과, 시험 1개 통과(0.3초), 문장 규칙 위반 0 · 2.5초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-wizard-model.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-04 20:29:39",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261204202937_SELF"
+    },
+    {
+      "at": "2026-12-04T20:29:39+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(20:28:08): inheritPreview undefined(v1 미측정), t_wizard_model PASS 121 ALL PASS, doc_style 'vm-wizard-model.js | 문장 60 | 위반 0'. 반영 뒤(20:29:03): node --check 2파일 SYNTAX_OK, t_wizard_model PASS 131 ALL PASS(신규 10건), 'PASS NSCM 팩 7개 BASE 487 = 분류표 BASE 487', 'PASS 분류 합계 1480 = 분류표 행 1480', doc_style · 변경 4개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-04T20-27-00_20261204194539SELF_claude_orch.log",
+      "sec": 150,
+      "costUsd": 1.3260391999999999,
+      "files": [
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/test/t_wizard_model.js",
+        "tools/VibeManager/vm-tobe-propose.js",
+        "tools/VibeManager/vm-wizard-model.js"
+      ]
+    },
+    {
+      "at": "2026-12-04T20:33:33+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 86개 파일 통과, 시험 233/233개 파일 통과(PASS 5706, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    },
+    {
+      "at": "2026-12-05T09:48:44+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-05T09:47:45+09:00"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796383582412,
+  "autoFp": "20f9f7c06b",
+  "applyStartMs": 1796383619535,
+  "aiEndMs": 1796383770380,
+  "verifyJudge": {
+    "at": "2026-12-04T20:29:34+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 4개 파일 통과, 시험 1개 통과(0.3초), 문장 규칙 위반 0 · 2.5초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261204_self2026",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-wizard-model.js"
+  ],
+  "appliedMs": 1796383777219,
+  "synced": [
+    "vm-wizard-model.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_wizard_model.js tools/VibeManager → 'PASS NSCM 팩 7개 BASE 487 = 분류표 BASE 487 {\"base\":487,\"baseTpl\":253,\"pack\":287,\"dropProject\":440,\"dropPack\":13}'. 같은 시각 python csv 측정 'python csv BASE 487 rows 1480'. 차이 0. 2026-12-04 20:29:03"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-wizard-model.js",
+      "tools/VibeManager/test/t_wizard_model.js"
+    ],
+    "verify_result": "반영 전(20:28:08): inheritPreview undefined(v1 미측정), t_wizard_model PASS 121 ALL PASS, doc_style 'vm-wizard-model.js | 문장 60 | 위반 0'. 반영 뒤(20:29:03): node --check 2파일 SYNTAX_OK, t_wizard_model PASS 131 ALL PASS(신규 10건), 'PASS NSCM 팩 7개 BASE 487 = 분류표 BASE 487', 'PASS 분류 합계 1480 = 분류표 행 1480', doc_style 'vm-wizard-model.js | 문장 66 | 위반 0'(0 → 0). greenfield 실데이터 교차 확인 20:29:07 specDraft 79, specNotTarget 18, specNone 248, 오류 0. 전체 시험 run_all.js 는 지시대로 실행 안 함(묶음 끝 VMO 게이트)",
+    "note": "inheritPreview(packs, kind, opt) = 분류별 건수, 파일 목록, 뺌/넣음(opt.exclude/include, 키 = 파일#item_id 또는 겹치지 않는 item_id), 신규면 AS-IS 의존 자산의 요구 원장 판 목록(spec_draft_index.csv 초안, 대상 아님, 없음), 결과 inherit 객체. writeInherit(projectFile, preview) 가 project.json inherit 만 바꿈. pack 열 낱말 → 팩 대응표 PACK_TOKENS 는 원천 문서가 없어 함수 안에 정함(spring-be 는 springboot35-mybatis contract.js 61줄 근거, foxquery → csharp-winforms 는 근거 미확인 판단). 결정 목록 기재 미실행(이번 범위 밖 파일). item_id 겹침 9건(S1~S11) 때문에 행 키 = 파일#item_id. 걸린 시간 20:26~20:29(date 실측), 오래 걸린 단계 = 팩 낱말 대응 근거 찾기.",
+    "followups": [
+      {
+        "title": "분류표 pack 열 낱말 playwright 대응 팩 없음",
+        "evidence": "inheritPreview 실데이터 tokensNoPack {\"playwright\":43}(2026-12-04 20:29:07). tools/packs 아래 팩 7개에 playwright 없음",
+        "targets": [
+          "tools/packs/",
+          "tools/VibeManager/vm-wizard-model.js PACK_TOKENS"
+        ],
+        "before_after": "playwright 낱말 PACK 행이 대응 팩 없음으로 빠지는 쪽에 들어감 → 시험 도구 팩을 만들거나 PACK_TOKENS 에 대응을 적음",
+        "verify": "node -e \"console.log(require('./tools/VibeManager/vm-wizard-model').inheritPreview(['oracle19c'],'conversion').tokensNoPack)\" 지금 playwright 43, 기대 대응 팩을 넣은 뒤 0",
+        "rollback": "PACK_TOKENS 줄 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204194539_SELF",
+  "earlyClosed": "2026-12-04T20:29:37+09:00",
+  "effectiveMs": 1796431665164,
+  "effectiveAt": "2026-12-05T09:47:45+09:00"
+}

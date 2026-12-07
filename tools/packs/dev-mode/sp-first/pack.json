@@ -1,0 +1,53 @@
+{
+  "pack": "sp-first",
+  "name": "sp-first",
+  "axis": "devMode",
+  "label": "개발 방식(SP 우선, 인라인 SQL 금지)",
+  "contract_version": "v1",
+  "contract_ref": "tools/packs/contract_v1.json",
+  "project": "PartnerERP_SAMWON",
+  "provides": ["devMode"],
+  "skills": { "required": [], "recommended": [] },
+  "skills_note": "MSSQL 스킬 없음. db 스킬은 Oracle 전용이라 넣지 않음(tobe-db/mssql 팩과 같은 판단)",
+  "requires": [],
+  "requires_note": "정적 검사만 함. DB 접속, 외부 모듈 없음",
+  "entry": { "js": "contract.js", "selftest": "selftest.js" },
+  "selftest": "selftest.js",
+  "rules": ["rules/sp-first.md"],
+  "evidence": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 95줄 'SP 우선, 인라인 SQL 금지', 564줄 'SP 반환 컬럼 대소문자 검사'",
+  "scope_source": { "file": "vibe/project.json", "key": "packs.devMode", "match": "sp-first", "scope": "SP_FIRST" },
+  "scope_source_note": "프로젝트 저장소 vibe/project.json(플랜 3.4절) packs.devMode 가 sp-first 이면 SP_FIRST. 파일이 없거나 값이 다르면 null(미검증). SAMWON 저장소에 아직 vibe/project.json 없음(2026-12-05 확인)",
+  "scopes": {
+    "SP_FIRST": {
+      "label": "SP 우선",
+      "edit": ["db:sp", "docs/*.sql", "packages/api/src/routes", "packages/web/src"],
+      "guideOnly": [],
+      "forbid": ["inlineSql"]
+    }
+  },
+  "scopes_note": "db:sp = 저장 프로시저. inlineSql = API 라우트에서 SQL 문장을 직접 실행(dbQuery, dbExecute, request.query). 조회와 저장은 dbExecSP 로 SP 만 부름",
+  "project_root_default": "C:/Projects/SAMWON_PartnerERP",
+  "paths": {
+    "spSql": ["docs/samwon_erp_sp.sql", "docs/create_sp.sql", "docs/create_master_sp.sql", "docs/create_pr_sp.sql", "docs/create_crud_sp.sql", "docs/create_crud_sp2.sql", "docs/create_cm_pu_sp.sql", "docs/fix_sp.sql"],
+    "apiIndex": "packages/api/src/index.ts",
+    "routes": "packages/api/src/routes",
+    "screens": "packages/web/src/features/screen"
+  },
+  "paths_note": "spSql 는 뒤 파일이 앞 파일의 같은 SP 를 덮음(DROP 후 CREATE 순서)",
+  "members": [
+    { "path": "tools/packs/dev-mode/sp-first/pack.json", "edit": false },
+    { "path": "tools/packs/dev-mode/sp-first/contract.js", "edit": false },
+    { "path": "tools/packs/dev-mode/sp-first/rules/sp-first.md", "edit": false },
+    { "path": "tools/packs/dev-mode/sp-first/selftest.js", "edit": false }
+  ],
+  "functions": {
+    "scope": "scope_source 파일 값이 match 와 같으면 SP_FIRST. 아니면 null(미검증)",
+    "allowedTargets": "scopes 표에서 {edit, guideOnly} 반환. 표에 없는 값이면 null(미검증)",
+    "spColumns": "SP 원문에서 SP 마다 마지막 SELECT 의 반환 컬럼 이름(원문 대소문자). SELECT * 또는 해석 못 한 식이 있으면 columns null(미검증)",
+    "inlineSql": "라우트 원문에서 dbQuery, dbQueryOne, dbExecute, .query( 호출 위치 [{file, line, call}]",
+    "caseCheck": "화면 col.accessor 필드와 연결된 SP 반환 컬럼 대조. caseMismatch(대소문자만 다름), notInSp, unverified(SP 반환 컬럼 미해석, 화면과 SP 연결 못 함)"
+  },
+  "unverified": "DB 조회 검사(실 DB 의 SP 반환 컬럼, sys.dm_exec_describe_first_result_set)는 하지 않음. SELECT * SP 는 미검증으로 둠",
+  "written_at": "2026-12-05",
+  "proposal": "20261204230932_SELF"
+}

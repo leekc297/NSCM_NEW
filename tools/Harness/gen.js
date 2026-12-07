@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-// TobeGen — As-is Fact Pack(Doc/asisfacts/screens/<ID>) + 매핑 사전(rules/) → To-Be 화면 골격 생성기 (결정론적, LLM 없음)
+// TobeGen — 기대값 원천(맥락 해석기 expectDir: 전환 = Doc/asisfacts, 신규 = 요구 원장 Doc/spec)/screens/<ID> + 매핑 사전(rules/) + 생성 팩(vibe/tobe_stack.json) → To-Be 화면 골격 생성기 (결정론적, LLM 없음)
 //   node gen.js <화면ID> [--feature demand] [--page edi-summary] [--apply [--overwrite]] [--config harness.json]   (--overwrite: 작업 흔적 없는 골격만 재적용)
 //   산출: Doc/gen/<ID>/features/<feature>/src/pages/<page>/... + register.json + GEN_NOTES.md + __asis-mapping__.md
 const fs = require('fs'); const path = require('path');
@@ -13,6 +13,24 @@ let ID = (a.find(x => !x.startsWith('--') && a[a.indexOf(x) - 1] !== '--feature'
 if (!ID) { console.error('화면ID 를 지정하세요'); process.exit(2); }
 const cfg = JSON.parse(fs.readFileSync(opt('--config', HARNESS_JSON), 'utf8').replace(/^﻿/, ''));
 const R = cfg.rulesDir || path.join(__dirname, 'rules');
+// 2026-12-05 VMO 20261205162010_SELF: 맥락 해석기(vibe-ctx resolve) 값으로 원천을 고름. 해석 실패 = 종전 값
+//   기대값 원천 = 신규(greenfield, generative) 면 project.expectDir(요구 원장 Doc/spec), 그 밖(NSCM 전환) = 종전 cfg.asisOutDir(Doc/asisfacts)
+//   생성 팩 = project.tobeStack(vibe/tobe_stack.json) items fe, grid. 없으면 project.json packs tobeFe, tobeGrid. 금지 목록 = project.tobeRules detect_rules 'forbid.*'
+const VC = (() => { try { return require(path.join(__dirname, '..', 'VibeManager', 'vibe-ctx')); } catch (_) { return null; } })();
+const PCTX = (() => { try { const r = VC && VC.resolve({ cwd: process.cwd() }); return r && r.project ? r.project : null; } catch (_) { return null; } })();
+const isNewKind = !!(PCTX && VC && (VC.NEW_KINDS || []).includes(PCTX.kind));
+if (isNewKind && PCTX.expectDir) cfg.asisOutDir = PCTX.expectDir; else if (!cfg.asisOutDir && PCTX && PCTX.expectDir) cfg.asisOutDir = PCTX.expectDir;
+const readFiles = [];
+const tobeStack = (() => { const f = PCTX && PCTX.tobeStack; if (!f || !fs.existsSync(f)) return null; try { const j = JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); readFiles.push(f); return j; } catch (e) { console.error(`tobe_stack.json 읽기 실패: ${f} ${e.message}`); return null; } })();
+const genPack = (() => {
+  const it = k => { const x = tobeStack && Array.isArray(tobeStack.items) ? tobeStack.items.find(i => i.key === k) : null; return x && x.value ? String(x.value) : ''; };
+  const pk = (PCTX && PCTX.packs) || {};
+  return tobeStack ? { fe: it('fe'), grid: it('grid'), feTemplate: it('feTemplate'), src: 'tobe_stack.json' } : { fe: pk.tobeFe || '', grid: pk.tobeGrid || '', feTemplate: '', src: 'project.json packs' };
+})();
+const GEN_GRIDS = ['wijmo-flexgrid']; // templates.js 가 만드는 그리드 틀(@mescius/wijmo.grid)
+if (genPack.grid && !GEN_GRIDS.includes(genPack.grid)) { console.error(`생성 팩 그리드 ${genPack.grid}(${genPack.src}) 틀 없음 — templates.js 는 ${GEN_GRIDS.join(', ')} 만 만듦. 생성하지 않음`); process.exit(2); }
+const tobeForbid = (() => { const f = PCTX && PCTX.tobeRules; if (!f || !fs.existsSync(f)) return []; const rows = readCsv(f); readFiles.push(f); return rows.filter(r => /(^|;)\s*forbid\./.test(r.detect_rules || '')).map(r => ({ rule_id: r.rule_id, forbid: (r.detect_rules.match(/forbid\.[\w.]+/) || [''])[0].slice(7), title: r.title, status: r.status })); })();
+if (readFiles.length) console.log(`읽은 TO-BE 원장: ${readFiles.map(f => path.basename(f)).join(', ')} · 생성 팩 fe=${genPack.fe || '-'} grid=${genPack.grid || '-'}(${genPack.src}) · 금지 ${tobeForbid.length}건`);
 const rules = {
   control: readCsv(path.join(R, 'map_control.csv')), field: readCsv(path.join(R, 'map_field.csv')), button: readCsv(path.join(R, 'map_button.csv')), event: readCsv(path.join(R, 'map_event.csv')),
   domain: readCsv(path.join(R, 'map_domain.csv')), gaps: readCsv(path.join(R, 'allowed_gaps.csv'))
@@ -22,7 +40,7 @@ const mapScreenF = path.join(R, 'map_screen.csv'); const mapScreen = fs.existsSy
 let AID = ID; { const byA = mapScreen.find(r => r.asis_id.toUpperCase() === ID), byT = mapScreen.find(r => r.tobe_id.toUpperCase() === ID); if (byA && byA.tobe_id) ID = byA.tobe_id.toUpperCase(); else if (byT) AID = byT.asis_id.toUpperCase(); }
 if (AID !== ID) console.log(`화면 짝: As-is ${AID} → To-Be ${ID} (map_screen.csv)`);
 const sdir = path.join(cfg.asisOutDir, 'screens', AID);
-if (!fs.existsSync(sdir)) { console.error(`As-is Fact Pack 없음: ${sdir}`); process.exit(2); }
+if (!fs.existsSync(sdir)) { console.error(`${isNewKind ? '요구 원장(기대값 원천)' : 'As-is Fact Pack'} 없음: ${sdir}`); process.exit(2); }
 const P = n => readCsv(path.join(sdir, n));
 const cur = rows => rows.filter(r => r.variant !== 'legacy');
 const controls = cur(P('controls.csv')), events = cur(P('events.csv')), endpoints = cur(P('endpoints.csv')), flow = cur(P('flow.csv')), grid = P('grid_effective.csv');
@@ -212,7 +230,7 @@ if (gridPlan.length === 1) { for (const h of handlers) if (h.r.tobe_slot === 'gr
 // 2026-10-23 사용자 지시: SCP·SSP 는 화면 VALIDATION 취합(Doc/화면분석서/*_화면_VALIDATION_취합_<최신>) 을 검증 이식의 대조 원천으로 쓴다 — GEN_NOTES §11
 const VR = require('./lib/valref'); const valRef = VR.find(cfg, ID);
 if (valRef) console.log(`VALIDATION 취합: ${VR.summary(valRef)}`);
-const ctx = { scRes, scSummary: SC.summary(scRes), valRef, valRefSummary: VR.summary(valRef), msgMap, controlsAll: controls, eventsAll: events, endpointsAll: endpoints, menuMeta, commonButtons, hasConditionPanel, members, pascal, ID, Page, validations, expressions, gridPlan, layout, props, kebab, feature, asisName, mainClass, popupClasses, fields, buttons, grids, skipped, todos, sheets, mainSheets, popupSheets, divisionCols, hasSpreadTitle, titleSheets, titleLoops, procs, handlers, tcs, idx, rules, label };
+const ctx = { scRes, scSummary: SC.summary(scRes), valRef, valRefSummary: VR.summary(valRef), msgMap, controlsAll: controls, eventsAll: events, endpointsAll: endpoints, menuMeta, commonButtons, hasConditionPanel, members, pascal, ID, Page, validations, expressions, gridPlan, layout, props, kebab, feature, asisName, mainClass, popupClasses, fields, buttons, grids, skipped, todos, sheets, mainSheets, popupSheets, divisionCols, hasSpreadTitle, titleSheets, titleLoops, procs, handlers, tcs, idx, rules, label, genPack, tobeForbid };
 const outRoot = path.join(cfg.genOutDir, ID);
 const pageRel = path.join('features', feature, 'src', 'pages', kebab);
 const files = T.render(ctx);
@@ -237,6 +255,8 @@ if (scRes) fs.writeFileSync(path.join(outRoot, 'search_cond.json'), JSON.stringi
   order: fields.map((f, i) => ({ ctl: f.c.name, label: f.label, tobe: f.sc && f.sc.row ? f.sc.row.tobe_name : '', seq: i + 1, usage: f.sc && f.sc.row ? f.sc.row.usage : '(기준표 없음)' })),
   excluded: scRes.excluded.map(x => ({ ctl: x.f.c.name, usage: x.r.usage, reason: x.r.usage_reason || x.r.change })).concat(scRes.merged.map(x => ({ ctl: x.f.c.name, usage: 'MERGED', reason: x.r.tobe_name }))),
   missing: scRes.missing.map(r => r.tobe_name) }, null, 1), 'utf8');
+// 2026-12-05 VMO 20261205162010_SELF: TO-BE 구성 원장이 있는 프로젝트만 생성 팩·금지 목록 기록(없는 NSCM 은 산출 변화 없음)
+if (tobeStack) fs.writeFileSync(path.join(outRoot, 'gen_pack.json'), JSON.stringify({ note: '생성 팩 = 맥락 해석기 tobeStack. 금지 = tobeRules detect_rules forbid.* (check.js 금지 목록과 같은 원천)', expectDir: cfg.asisOutDir, pack: genPack, forbid: tobeForbid, read: readFiles }, null, 1), 'utf8');
 fs.writeFileSync(path.join(outRoot, 'msg_map.json'), JSON.stringify({ note: 'AS-IS 메시지 ID → TO-BE 메시지 ID (문구로 찾음). tobe=MSG????? 는 TO-BE 에 같은 문구가 없어 신규 등록 대상(MSG01001+)', map: msgMap }, null, 1), 'utf8');
 if (msgMap.length) console.log(`메시지 ID: AS-IS ${msgMap.length}건 → TO-BE 매핑 ${msgMap.filter(r => r.tobe !== 'MSG?????').length} · 신규 등록 대상 ${msgMap.filter(r => r.tobe === 'MSG?????').length} · AS-IS ID 를 그대로 쓰면 뜻이 달라지는 것 ${msgMap.filter(r => MM.collides(msgM, r.asis)).length}`);
 console.log(`${ID} → ${outRoot}  (${Object.keys(files).length} files)  page=${pageRel}  fields=${fields.length} buttons=${buttons.length} sheets=${mainSheets.length}+${popupSheets.length}popup procs=${procs.length} handlers=${handlers.length} tcs=${tcs.length} V=${validations.length} E=${expressions.length}`);

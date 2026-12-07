@@ -1,0 +1,137 @@
+{
+  "id": "20261204230934_SELF",
+  "at": "2026-12-04T23:09:34+09:00",
+  "ms": 1796393374972,
+  "source": "self",
+  "status": "applied",
+  "sig": "새 팩으로 기대값이 바뀌는 기존 시험 n개 조정",
+  "title": "새 팩으로 기대값이 바뀌는 기존 시험 3개 조정",
+  "evidence": "t_packs.js:68~69 팩 이름 = NSCM 7팩 · t_project_create.js:95 react19-vite-tailwind = 팩 없음 · t_wizard_model.js:101 powerbuilder 팩 없음",
+  "targets": [
+    "tools/VibeManager/test/t_packs.js",
+    "tools/VibeManager/test/t_project_create.js",
+    "tools/VibeManager/test/t_wizard_model.js"
+  ],
+  "before_after": "NSCM 7팩만 기대, 두 시험이 P7 팩을 '없음'으로 기대 → NSCM 7팩 포함 + 새 팩 전부 PASS 기대, 없는 팩 시험은 P7 에 없는 이름(visual-basic-6 등)으로, powerbuilder 는 팩 있음",
+  "verify": "node test/t_packs.js, t_project_create.js, t_wizard_model.js : 반영 전 PASS 21, 46, 130(p6 gate1_run_all.txt 19, 56, 143줄, 22:54) → 반영 뒤 t_packs PASS 21 + 새 팩 수, 나머지 FAIL 0",
+  "rollback": "파일 .bak 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T12:37:56+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T12:40:13+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 233/236개 파일 통과(PASS 5838, FAIL 11)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261205_self1237"
+    },
+    {
+      "at": "2026-12-05T12:40:16+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 12:43:41",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T12:44:21+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 6개 파일 통과, 시험 3개 통과(39.8초) · 40.3초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 12:44:22",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261205124421_SELF"
+    },
+    {
+      "at": "2026-12-05T12:44:22+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤(2026-12-05 12:43, 파일별 실행): t_packs PASS 20 FAIL 7 → 'R1 팩 13/13(NSCM 7, 새 팩 6) · 기대 NSCM 7팩 · 종료 코드 1(기대 1)', '결과 PASS 27 FAIL 0' / t_project_create PASS 25 FAIL 3 → 'ALL PASS 47' / t_wizard_model PASS 129 FAIL 1 → 'PASS powerbuilder 팩 있음', 'ALL PASS'. node --check 3개 파일 SYNTAX_OK. 전체 시험 · 변경 4개 파일 · 대상 목록 밖 변경 1개: Doc/vm_multi_project/p7/source_untouched.json",
+      "log": ".vibe\\logs\\2026-12-05T12-40-17_20261204230934SELF_claude_orch.log",
+      "sec": 200,
+      "costUsd": 1.1862040000000003,
+      "files": [
+        "tools/VibeManager/test/t_packs.js",
+        "Doc/vm_multi_project/p7/source_untouched.json",
+        "tools/VibeManager/test/t_project_create.js",
+        "tools/VibeManager/test/t_wizard_model.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T12:45:50+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 88개 파일 통과, 시험 236/236개 파일 통과(PASS 5868, FAIL 0), 정의 정합 통과"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxx",
+  "kind": "detector",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796441873491,
+  "autoFp": "6079574b27",
+  "applyStartMs": 1796442016864,
+  "aiEndMs": 1796442217750,
+  "verifyJudge": {
+    "at": "2026-12-05T12:43:41+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 6개 파일 통과, 시험 3개 통과(39.8초) · 40.3초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261205_self1237",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796442261501,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node test/t_packs.js = PASS 27 FAIL 0(반영 전 PASS 20 FAIL 7, 기대 21 + 새 팩 6 = 27). node test/t_project_create.js = ALL PASS 47(반영 전 PASS 25 FAIL 3). node test/t_wizard_model.js = ALL PASS, PASS 130(반영 전 PASS 129 FAIL 1). 2026-12-05 12:43 실행"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/test/t_packs.js",
+      "tools/VibeManager/test/t_project_create.js",
+      "tools/VibeManager/test/t_wizard_model.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤(2026-12-05 12:43, 파일별 실행): t_packs PASS 20 FAIL 7 → 'R1 팩 13/13(NSCM 7, 새 팩 6) · 기대 NSCM 7팩 · 종료 코드 1(기대 1)', '결과 PASS 27 FAIL 0' / t_project_create PASS 25 FAIL 3 → 'ALL PASS 47' / t_wizard_model PASS 129 FAIL 1 → 'PASS powerbuilder 팩 있음', 'ALL PASS'. node --check 3개 파일 SYNTAX_OK. 전체 시험(run_all.js)은 지시대로 실행 안 함",
+    "note": "t_packs R1: 새 팩 6개(powerbuilder, sp-first, express-mssql, tobe-db mssql, react19-vite-tailwind, tanstack-table-v8)는 selftest_all.js:75 '축 팩 이름 nscm 과 다름' 오류만 빼고 판정함. 나머지 오류와 selftest 종료 코드는 그대로 판정함. NSCM 7팩은 이름 규칙까지 판정함. selftest_all.js 종료 코드 기대값 = 새 팩 있으면 1. t_project_create C7: 없는 팩 이름 react19-vite-tailwind → vue3-vite-nopack 교체, react19-vite-tailwind 팩 있음 확인 1건 추가(PASS 46 → 47). t_wizard_model: powerbuilder 기대값 팩 없음 → 팩 있음, 팩 없음 사례는 miplatform(.xml 만)이 맡음. 반영 전에 쓰려던 Bash 변수 명령, PowerShell 반복문은 권한 차단돼 명령을 하나씩 실행함",
+    "followups": [
+      {
+        "title": "selftest_all.js 팩 이름 규칙이 NSCM 기본 팩만 받아 새 팩 6개를 FAIL 로 판정",
+        "evidence": "tools/packs/selftest_all.js:75 axis.nscm !== n.name 이면 오류 · 2026-12-05 12:43 t_packs 실행에서 selftest_all.js 종료 코드 1, 새 팩 6개 errors = '축 X 팩 이름 Y 과 다름'만 있음",
+        "targets": [
+          "tools/packs/selftest_all.js"
+        ],
+        "before_after": "팩 이름이 axes[축].nscm 과 다르면 FAIL → 이름 규칙은 tools/packs/<축 폴더>/<팩 이름> 폴더 이름과 pack.json name 일치로 바꾸고, axes[].nscm 은 missingPacks(NSCM 기본 팩 있음) 확인에만 씀",
+        "verify": "node tools/packs/selftest_all.js 지금 종료 코드 1, 13팩 중 7 PASS(2026-12-05 12:43 t_packs 출력) → 반영 뒤 종료 코드 0, 13/13 PASS. 반영 뒤 t_packs.js 의 wantStatus 기대값을 0으로 바꿔야 함",
+        "rollback": "selftest_all.js .bak 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204230934_SELF",
+  "earlyClosed": "2026-12-05T12:44:21+09:00"
+}

@@ -1,0 +1,111 @@
+{
+  "id": "20261204_190147_R12_ALL_2",
+  "at": "2026-12-04T19:01:47+09:00",
+  "ms": 1796378507551,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U37 VMO 지금 실행 중에 BATCH JOB 없음 B20261203_REGROUP_PV",
+  "screen": "",
+  "sig": "R12|S13|U37|card|B20261203_REGROUP_PV",
+  "count": 1,
+  "repeat": null,
+  "detail": "BATCH JOB B20261203_REGROUP_PV VM 멀티 프로젝트 VM 전환 연결(workbench, extension)과 선행 단계 run · 화면 보고 2026-12-04 19:01 카드 없음",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U37|card|B20261203_REGROUP_PV",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-04T19:16:35+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-04T19:18:42+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: VMO 상황판은 BATCH JOB 카드를 그렸으나(ui.json batch phase run, done 44/45, 19:17 보고) tools/VibeManager/orch-usercheck.js:1389 noteUi 가 id 를 /^B\\d{8}_\\d{6}x*$/ 형식만 받아 요청 기반 id B20261203_REGROUP_PV 를 빈 값으로 저장함. orch-usercheck.js:1112 batchRunShown 이 빈 id 를 카드 없음으로 보고 fail 을 올림. 요청 기반 id 는 orch-batch.js:407(BQ→B · 개선안 등록 20261204191839_INC(자동 반영 순서 대기) · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261204191841_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-04T19-16-41_claude_orch.log",
+      "sec": 113,
+      "turns": 24,
+      "costUsd": 1.3543850000000002,
+      "files": []
+    },
+    {
+      "at": "2026-12-04T19:40:16+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "VMO 상황판은 BATCH JOB 카드를 그렸으나(ui.json batch phase run, done 44/45, 19:17 보고) tools/VibeManager/orch-usercheck.js:1389 noteUi 가 id 를 /^B\\d{8}_\\d{6}x*$/ 형식만 받아 요청 기반 id B20261203_REGROUP_PV 를 빈 값으로 저장함. orch-usercheck.js:1112 batchRunShown 이 빈 id 를 카드 없음으로 보고 fail 을 올림. 요청 기반 id 는 orch-batch.js:407(BQ→B), :107(x 덧붙임), g 접미사 형식이라 이 검사에 걸림",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "ui.json batch 보고, batch.json, orch-usercheck.js:1102-1132 와 1377-1389, orchestra.js bjRunCards, bjShownReport, orch-batch.js view 를 읽음. 설치본 2.0.1 과 저장소 orch-batch.js, orchestra.js, orch-usercheck.js 를 cmp 로 비교함",
+        "result": "세 파일 일치. 카드 자료 st.id 있음, 카드 data-bjrun 에 id 를 넣음, noteUi 형식 검사에서 빈 값이 됨"
+      },
+      {
+        "grade": "A",
+        "what": "batch_history.jsonl id 16개와 지금 id 에 기존 형식과 새 형식 /^B\\d{8}_\\w{1,60}$/ 을 맞춰 봄(19:18)",
+        "result": "기존 형식은 5개에서 실패, 새 형식은 17개 통과. 'x', '1' 은 걸러냄"
+      }
+    ],
+    "changed_files": [],
+    "verify": "python 정규식 대조(2026-12-04 19:18:02): 새 형식 실패 0/17. 감지기 시험은 개선안 반영 뒤 실행 예정이라 미실행",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "U37 BATCH JOB 카드 보고가 요청 기반 id(B..._REGROUP_PV, ...xxxg2)를 빈 값으로 저장해 카드 없음으로 오판함",
+      "evidence": "S13|U37|card|B20261203_REGROUP_PV 사건 3건(14:38, 18:30, 19:01)과 B20261202_110738xxxg2 2건(WORKLOG.md:882, 943). ui.json batch = {id:'', phase:'run', done:44, total:45}(19:17). orch-usercheck.js:1389 형식 /^B\\d{8}_\\d{6}x*$/, orch-batch.js:407 st.id = r.id.replace(/^BQ/,'B'). batch_history id 16개 중 4개가 기존 형식에서 실패함",
+      "targets": [
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js"
+      ],
+      "before_after": "orch-usercheck.js:1389 noteUi batch 의 id 검사 변경 전 /^B\\d{8}_\\d{6}x*$/ → 변경 후 /^B\\d{8}_\\w{1,60}$/ (orch-batch.js 가 만드는 B날짜_시각, x 덧붙임, gN 접미사, 요청 이름 형식을 받음). t_orch_usercheck.js:861 근처에 시험을 더함: 'B20261203_REGROUP_PV', 'B20261202_110738xxxg2' 는 그대로 저장되고, 'x', '1', 'B' 는 빈 값. 같은 id 카드 보고면 U37 판정 0건",
+      "verify": "node tools/VibeManager/test/t_orch_usercheck.js 실행 시 ALL PASS 이고 새 U37 표본도 통과. 지금 잰 값: ui.json batch.id = ''(19:17), 사건 S13|U37|card|B20261203_REGROUP_PV 열림. 기대값: 반영하고 창을 다시 로드한 뒤 3분 안에 ui.json batch.id = 'B20261203_REGROUP_PV' 가 되고 S13|U37|card 항목이 다음 자가진단에서 나오지 않음. 정규식 대조는 기존 id 17개에서 실패 0건(19:18)",
+      "rollback": "orch-usercheck.js:1389 정규식을 /^B\\d{8}_\\d{6}x*$/ 로 되돌리고 더한 시험 줄을 지움"
+    },
+    "level": "L3",
+    "levelWhy": "같은 감지기 U37 card 가 해결된 뒤 다시 걸림. 5건(B20261202_110738xxxg2 2건, B20261203_REGROUP_PV 3건)이 noteUi id 형식 검사 한 곳 때문에 남. 형식을 바꾸면 요청 기반 id 형식 전부의 공통 원인이 없어짐",
+    "recurSig": {
+      "rules": [
+        "R12"
+      ],
+      "funcs": [
+        "tools/VibeManager/orch-usercheck.js:noteUi",
+        "tools/VibeManager/orch-usercheck.js:batchRunShown"
+      ],
+      "events": [
+        "S13|U37|card 화면 보고 phase 비어 있지 않음 id 빈 값"
+      ]
+    },
+    "followups": [
+      {
+        "title": "U37 형식을 고친 뒤 카드 완료 수(44)와 batch.json endedN(41)이 달라 완료 수 다름 경고가 날 수 있음",
+        "evidence": "ui.json batch done 44 total 45(19:17), batch.json endedN 41, order 45. 지금은 id 가 빈 값이라 orch-usercheck.js:1114 비교가 돌지 않음",
+        "targets": [
+          "tools/VibeManager/orch-usercheck.js",
+          "tools/VibeManager/orch-batch.js"
+        ],
+        "before_after": "카드 done(orch-batch.js view 가 ended 행으로 셈)과 endedN 의 셈 기준이 같은지 확인. 다르면 비교 기준을 view 와 같은 ended 셈으로 맞춤",
+        "verify": "반영 전 미측정. 이번 개선안을 반영한 뒤 10분 동안 S13|U37|done|B20261203_REGROUP_PV 경고가 나는지 확인",
+        "rollback": "비교 기준 변경 줄을 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "proposal": "20261204191839_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261204191839_INC",
+    "at": "2026-12-04T19:18:42+09:00"
+  },
+  "progressAt": "2026-12-04T19:18:42+09:00"
+}

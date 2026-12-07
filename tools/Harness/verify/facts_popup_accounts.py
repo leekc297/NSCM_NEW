@@ -12,9 +12,16 @@ import csv, json, os, sys
 FIELDS = ['menu', 'call', 'cls', 'accounts', 'result', 'rows', 'diff', 'buttons', 'basis']
 
 
+def _rowsets(d):
+    """run 폴더의 TO-BE 팝업 측정 기록. 파일 없음 = 빈 목록(그 팝업은 아래에서 '한쪽 측정 없음' ERROR 행. 개선안 20261205161955_SELF)"""
+    p = os.path.join(d, 'popup_rowsets.json')
+    return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else []
+
+
 def main(mid, a, b, doc=''):
-    ra = {(r['call'], r['cls']): r for r in json.load(open(os.path.join(a, 'popup_rowsets.json'), encoding='utf-8'))}
-    rb = {(r['call'], r['cls']): r for r in json.load(open(os.path.join(b, 'popup_rowsets.json'), encoding='utf-8'))}
+    # 계정 간 비교 = TO-BE 실측끼리. AS-IS 원천을 읽지 않으므로 신규 프로젝트에서도 같은 동작(basis = 요구 원장 또는 문서 번호)
+    ra = {(r['call'], r['cls']): r for r in _rowsets(a)}
+    rb = {(r['call'], r['cls']): r for r in _rowsets(b)}
     out = []
     for k in sorted(set(ra) | set(rb), key=str):
         x, y = ra.get(k), rb.get(k)
@@ -35,5 +42,11 @@ def main(mid, a, b, doc=''):
 
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
+    if len(sys.argv) < 4:
+        print(__doc__)
+        sys.exit(2)
+    if not os.path.isdir(sys.argv[3]):
+        print(f'[ERROR] run 폴더 B 없음: {sys.argv[3]}')
+        sys.exit(2)
     for r in main(*sys.argv[1:5]):
         print(r)

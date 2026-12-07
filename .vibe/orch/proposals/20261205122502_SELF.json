@@ -1,0 +1,40 @@
+{
+  "id": "20261205122502_SELF",
+  "at": "2026-12-05T12:25:02+09:00",
+  "ms": 1796441102826,
+  "source": "self",
+  "status": "pending",
+  "sig": "새 파서 dw sp 이름 dbo. 표기를 스크립트 sp와 통일",
+  "title": "새 파서 DW SP 이름 dbo. 표기를 스크립트 SP와 통일",
+  "evidence": "tools/packs/asis-lang/powerbuilder/parser/srd.js:49~51 spName 은 [ ] \" 만 지우고 dbo. 를 남김. sql.js:66~68 normalizeName 은 마지막 이름만 남김. DW SP 25행 전부 dbo. 붙음. w_pr_input_420.srw:414 원문 dbo.SP_PR_CREATE_PLAN_파트별_생산계획계산 → 새 파서 값 SP_PR_CREATE_PLAN_파트별_생산계획계산",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/parser/srd.js"
+  ],
+  "before_after": "DW SP 이름 dbo.SP_X → SP_X(normalizeName 사용) 또는 두 곳 모두 소유자 유지로 한 규칙",
+  "verify": "node %TEMP%/p7_sp_rows.js C:/Projects/NSCM C:/Projects/SAMWON_PartnerERP 지금 diff 27(dboOnly 3) → 기대 diff 24(dboOnly 0, 한글 잘림 24만 남음). srd.js selftest 통과 유지",
+  "rollback": "srd.js spName 원래 줄 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230927_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

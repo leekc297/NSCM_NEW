@@ -1,0 +1,124 @@
+{
+  "id": "20261205162002_SELF",
+  "at": "2026-12-05T16:20:02+09:00",
+  "ms": 1796455202908,
+  "source": "self",
+  "status": "applied",
+  "sig": "as is 단계를 뺀 체인을 다시 이어 실행할 때 단계 번호 시험",
+  "title": "AS-IS 단계를 뺀 체인을 다시 이어 실행할 때 단계 번호 시험",
+  "evidence": "대기 개선안 20261203133843_SELF(pending)",
+  "targets": [
+    "tools/VibeManager/test/t_chain_runner.js"
+  ],
+  "before_after": "20261203133843_SELF 와 같음",
+  "verify": "",
+  "rollback": "20261203133843_SELF 와 같음",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T19:11:58+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T19:13:24+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5969, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:11:33), 정의 정합 통과, 문장 규칙 위반 0, 엔진 자기점검 신규 실패 0 · 백업 태그 20261205_self1912"
+    },
+    {
+      "at": "2026-12-05T19:13:28+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 19:16:47",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T19:17:02+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(14.1초) · 15.1초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 19:17:04",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261205191702_SELF"
+    },
+    {
+      "at": "2026-12-05T19:17:04+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 개선안 verify 비어 있음. 자체 확인: node tools/VibeManager/test/t_chain_runner.js . 반영 전(2026-12-05 19:14:07~19:14:50) PASS 36, FAIL 0, 'ALL PASS' → 반영 뒤 node --check 통과, (19:15:27~19:16:18) PASS 42, FAIL 0, 'ALL PASS'. 추가 6줄 인용: 'PASS AS-IS 뺀 체인 끊김: 진행 기록 단계 수 3(4단계 중 AS-IS 1개 뺌), 2단계부터 ... {\"steps\":3,\"from\": · 변경 7개 파일 · 대상 목록 밖 변경 1개: Doc/_doc_style/t_job_runner.js.style.csv",
+      "log": ".vibe\\logs\\2026-12-05T19-13-29_20261205162002SELF_claude_orch.log",
+      "sec": 193,
+      "costUsd": 1.0921728000000002,
+      "files": [
+        "tools/Harness/rules/vmo_work_areas.csv",
+        "tools/VibeManager/job-runner.js",
+        "tools/VibeManager/orch-sessionwork.js",
+        "tools/VibeManager/test/t_chain_runner.js",
+        "tools/VibeManager/test/t_job_runner.js",
+        "tools/VibeManager/test/t_orch_sessionwork.js",
+        "Doc/_doc_style/t_job_runner.js.style.csv"
+      ]
+    },
+    {
+      "at": "2026-12-05T19:24:05+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5985, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0, 엔진 자기점검 신규 실패 0"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxx",
+  "kind": "detector",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796465510526,
+  "autoFp": "4ddd3dc287",
+  "applyStartMs": 1796465608027,
+  "aiEndMs": 1796465802164,
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 2개 파일 통과, 시험 1개 통과(14.1초) · 15.1초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261205_self1912",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796465822396,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/test/t_chain_runner.js"
+    ],
+    "verify_result": "개선안 verify 비어 있음. 자체 확인: node tools/VibeManager/test/t_chain_runner.js . 반영 전(2026-12-05 19:14:07~19:14:50) PASS 36, FAIL 0, 'ALL PASS' → 반영 뒤 node --check 통과, (19:15:27~19:16:18) PASS 42, FAIL 0, 'ALL PASS'. 추가 6줄 인용: 'PASS AS-IS 뺀 체인 끊김: 진행 기록 단계 수 3(4단계 중 AS-IS 1개 뺌), 2단계부터 ... {\"steps\":3,\"from\":2,...}', 'PASS AS-IS 뺀 체인 끊김: 체인 지문 = 뺀 뒤 단계 기준', 'PASS AS-IS 뺀 체인 다시 이어 실행: OK, 단계 3개 ... {\"s\":\"OK\",\"sum\":\"체인 완료: 3단계 중 OK 3 · 1s\",\"n\":3,\"a\":1,\"c\":1}', 'PASS AS-IS 뺀 체인 다시 이어 실행 사건: 전체 3단계, 2단계부터, 이전 결과 1번 OK', 'PASS AS-IS 뺀 체인 다시 이어 실행 끝 = 진행 기록 없음', 'PASS 끊긴 뒤 AS-IS 있음으로 바뀜 = 다시 이어 실행 거부, 기록 남음 {\"s\":\"BLOCKED\",...}'. 전체 시험(run_all.js)은 지시대로 실행 안 함(blocked, VMO 게이트가 묶음 끝에 1회)",
+    "note": "시험만 추가, chain-runner.js, workbench.js 변경 없음. 대기 개선안 20261203133843_SELF(대상 t_chain_resume.js)와 내용 같음, 이 반영으로 닫을 수 있음. 걸린 시간 19:13:28~19:16:18(2분 50초), 오래 걸린 단계 = 반영 전 시험 43초, 반영 뒤 시험 51초",
+    "followups": [
+      {
+        "title": "끊긴 뒤 프로젝트 AS-IS 유무가 바뀌어 다시 이어 실행이 거부될 때 거부 문구가 원인과 다름",
+        "evidence": "t_chain_runner.js 시험 출력 'sum: 체인 정의가 끊길 때와 달라 재개할 수 없음(quick.json 단계가 바뀜)'. 원인은 vibe/project.json asis false → true 로 AS-IS 단계가 다시 들어간 것",
+        "targets": [
+          "tools/VibeManager/workbench.js",
+          "tools/VibeManager/chain-runner.js"
+        ],
+        "before_after": "전: 'quick.json 단계가 바뀜' 고정 문구 → 후: 진행 기록에 AS-IS 단계 뺌 여부를 남기고 지금과 다르면 '프로젝트 AS-IS 유무가 끊길 때와 다름' 문구",
+        "verify": "node tools/VibeManager/test/t_chain_runner.js . 지금 잰 값 = 거부 문구 'quick.json 단계가 바뀜'(19:16). 기대값 = 'AS-IS 유무' 문구",
+        "rollback": "문구, 기록 필드 추가분 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205162002_SELF",
+  "earlyClosed": "2026-12-05T19:17:02+09:00"
+}

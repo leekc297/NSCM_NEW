@@ -1,0 +1,29 @@
+{
+  "id": "20261205194530_SELF",
+  "at": "2026-12-05T19:45:30+09:00",
+  "ms": 1796467530623,
+  "source": "self",
+  "status": "pending",
+  "sig": "judge.py 사용자판정 반입이 doc_archive 를 프로젝트 루트 tools/docs 에서 찾아 신규 프로젝트에서 반입 건너뜀",
+  "title": "judge.py 사용자판정 반입이 doc_archive 를 프로젝트 루트 tools/Docs 에서 찾아 신규 프로젝트에서 반입 건너뜀",
+  "evidence": "judge.py TST0001~3 출력 '[WARN] 사용자판정 반입 실패: No module named 'doc_archive''(judge.py:2416 sys.path.insert(0, P('tools','Docs')), P = 프로젝트 루트). 종료 코드 0",
+  "targets": [
+    "tools/Harness/verify/judge.py"
+  ],
+  "before_after": "신규 프로젝트 사용자판정 반입 건너뜀(경고) → 저장소 tools/Docs 에서 불러와 반입",
+  "verify": "flow_test.py 후 gaps 중 tool 'tools/Harness/verify/judge.py' 행: 지금 3 → 기대 0",
+  "rollback": "judge.py 변경 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205162011_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

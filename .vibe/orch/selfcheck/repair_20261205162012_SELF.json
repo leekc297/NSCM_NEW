@@ -1,0 +1,33 @@
+{
+ "proposal": {
+  "id": "20261205162012_SELF",
+  "title": "게이트 1~6 측정",
+  "evidence": "플랜 4.3절 443~449줄. P6 측정 방식 p6/REPORT.md 2절 37번",
+  "targets": [
+   "Doc/vm_multi_project/p11/gate1_run_all.txt (신규)",
+   "Doc/vm_multi_project/p11/gate2_selfcheck.txt (신규)",
+   "Doc/vm_multi_project/p11/gate3_paths.json (신규)",
+   "Doc/vm_multi_project/p11/gate4_factpack.json (신규)",
+   "Doc/vm_multi_project/p11/gate5_ledger.json (신규)",
+   "Doc/vm_multi_project/p11/gate6_assets.json (신규)"
+  ],
+  "before_after": "없음 → 게이트마다 값, 시각, 출처. 게이트 3 rulesDir 1키는 P5·P6 과 같은 차이인지 원인 확인",
+  "verify": "파일 6개 pass 값: 반영 전 파일 없음 → 반영 뒤 기대 6개 다 있음",
+  "sig": "게이트 n n 측정",
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxx"
+ },
+ "result": null,
+ "gate": null,
+ "history": [
+  "19:47:57 VMO 자동(게이트 통과 조건): 승인",
+  "19:48:11 VMO: 반영 전 게이트: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5985, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:45:25), 정의 정합 통과 · 백업 태그 20261205_self1948",
+  "19:48:14 VMO: 반영 시작",
+  "19:50:01 VMO: 반영 실패. 결과 JSON 없음 · 대상 파일 0개 복원"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261205162012_SELF",
+ "heldFollowups": [],
+ "followups": []
+}

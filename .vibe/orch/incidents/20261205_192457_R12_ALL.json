@@ -1,0 +1,143 @@
+{
+  "id": "20261205_192457_R12_ALL",
+  "at": "2026-12-05T19:24:57+09:00",
+  "ms": 1796466297875,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U3 조치 기록 없는 열린 사건 5건",
+  "screen": "",
+  "sig": "R12|S13|U3|idleInc",
+  "count": 1,
+  "repeat": null,
+  "detail": "20261205_163216_R12_ALL R12 VM 자가진단 S7 VMO 자기 상태: 감시기 tick 멈춤 (172분) / 20261205_161247_R12_ALL R12 VM 자가진단 S13 사용자 지적: U41 BATCH JOB 요청 2건 선행 파일 없음 Doc/vm_mult (192분) / 20261205_161246_R12_ALL R12 VM 자가진단 S13 사용자 지적: U41 BATCH JOB 요청 1건 선행 파일 없음 Doc/vm_mult (192분) / 20261205_161126_R4_ALL R4 BATCH JOB 대기 요청 막힘. VM 멀티 프로젝트 P13 PB 유지보수 팩(설치 전 부분): 선행 파일 (193분) / 20261205_161125_R4_ALL R4 BATCH JOB 대기 요청 막힘. VM 멀티 프로젝트 P8 SAMWON 시범: 선행 파일 Doc/vm_mu (193분)",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U3|idleInc",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-05T20:18:34+09:00",
+      "by": "VMO",
+      "what": "같은 서명으로 2회 조치한 뒤 다시 발생. 자동 조치 중단. 권장안: 같은 문제가 되풀이되는 공통 원인을 구조 단계(L3)로 올려 찾고 개선안으로 올림. 앞 조치와 같은 방법은 다시 하지 않음"
+    },
+    {
+      "at": "2026-12-05T20:18:36+09:00",
+      "by": "VMO",
+      "what": "사람 확인 → 자동 승인(권장안: 같은 문제가 되풀이되는 공통 원인을 구조 단계(L3)로 올려 찾고 개선안으로 올림. 앞 조치와 같은 방법은 다시 하지 않음). 2026-12-04 사용자 지시: 사람 확인도 금지 대상이 아니면 권장안으로 자동 승인"
+    },
+    {
+      "at": "2026-12-05T20:19:40+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-05T20:22:27+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: BATCH JOB 양보(orch-selfcheck.js:1216 batchYield, orch-agent.js:518, :630 yieldInc)는 30분 동안 끝난 항목이 없을 때만 풀려서, 16:11~20:12 반영이 이어지는 동안 R4, R12 사건 5건이 4시간 조치받지 못함(같은 시간 AI 실행 59건이 모두 BATCH JOB). 이 양보를 고칠 대기 안 20261204191531_INC, 20261204030244_SELF, 20261204030245_SELF 는 대상이 orch-agent.js, orch-selfchec · 개선안 등록 20261205202222_INC(자동 반영 순서 대기) · 기존 안에 더한 추가 항목 1건: 20261204191531_INC · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261205202225_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-05T20-19-44_claude_orch.log",
+      "sec": 155,
+      "turns": 30,
+      "costUsd": 1.3648840000000002,
+      "files": []
+    },
+    {
+      "at": "2026-12-05T20:23:16+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "rec": "같은 문제가 되풀이되는 공통 원인을 구조 단계(L3)로 올려 찾고 개선안으로 올림. 앞 조치와 같은 방법은 다시 하지 않음",
+  "autoRec": "2026-12-05T20:18:36+09:00",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "BATCH JOB 양보(orch-selfcheck.js:1216 batchYield, orch-agent.js:518, :630 yieldInc)는 30분 동안 끝난 항목이 없을 때만 풀려서, 16:11~20:12 반영이 이어지는 동안 R4, R12 사건 5건이 4시간 조치받지 못함(같은 시간 AI 실행 59건이 모두 BATCH JOB). 이 양보를 고칠 대기 안 20261204191531_INC, 20261204030244_SELF, 20261204030245_SELF 는 대상이 orch-agent.js, orch-selfcheck.js 라서 orch-batch.js:180-186 focusClass 가 '프로젝트 도입과 무관'으로 보고 :194 에서 60일 보류(반영 대기 2027-02-02 19:23:53)함. 그래서 같은 U3 가 다시 남.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "열린 사건 5건 파일 읽기",
+        "result": "20:12:38 전 조치 기록 없음. 163216 은 19:24:58 resolved, 나머지 4건은 20:12~20:18 Claude 조치 뒤 개선안으로 넘어감(acting)"
+      },
+      {
+        "grade": "A",
+        "what": "events.jsonl 16:11~20:12 집계",
+        "result": "claude.start 59건 모두 BATCH JOB 범위, 플랜, 개선안 반영, 반영 실패 진단. 사건 조치 0건"
+      },
+      {
+        "grade": "A",
+        "what": "batchYield, yieldInc, focusPark, focusClass 소스와 대기 안 3건 상태 읽기",
+        "result": "3건 status pending, park.by 'VMO(재취합 규칙)', autoWaitMs 1801563833209(2027-02-02 19:23:53)"
+      }
+    ],
+    "changed_files": [],
+    "verify": "2026-12-05 20:20~20:21 읽기 확인. 반증 조건 1: 16:11~20:12 사건 조치 AI 실행. 0건 확인. 반증 조건 2: 사건 handler 기록. 20:12 전 없음 확인. 20:12:38 에 사건 조치가 다시 시작된 이유는 미확인. 코드 수정이 없어 시험 미실행",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "BATCH JOB 양보와 대기열 기아를 고치는 안을 재취합 보류(focusPark)에서 빼서 BATCH JOB 중에도 반영 차례에 세움",
+      "level": "L3",
+      "levelWhy": "같은 서명 R12|S13|U3|idleInc 가 12-05 10:50 resolved 뒤 19:24 에 다시 남(재발 2건). 같은 원인의 대기 안 3건(20261204191531_INC, 20261204030244_SELF, 20261204030245_SELF)이 12-04 03:10, 19:23 부터 보류됨",
+      "impact": "fix",
+      "evidence": "orch-batch.js:183 BATCH JOB 장치 파일 = orch-batch.js, orch-improve.js 2개만 / orch-selfcheck.js:1207-1222 batchYield 와 orch-agent.js:630 yieldInc 는 BATCH JOB 이 쓰는 양보 코드인데 분류에서 빠짐 / orch-batch.js:194 보류 시 autoWaitMs = now + 60일 / 사건 20261205_161125_R4_ALL, 161126_R4_ALL, 161246_R12_ALL, 161247_R12_ALL 16:11~20:12 조치 0건 / events.jsonl claude.start 59건이 모두 BATCH JOB",
+      "targets": [
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/test/t_orch_batch.js"
+      ],
+      "before_after": "전: focusClass 가 대상 파일 orch-batch.js, orch-improve.js 만 BATCH JOB 장치('P')로 봄. batchYield, yieldInc 를 고치는 안은 'R' 로 분류돼 60일 보류됨. 후: 대상에 orch-selfcheck.js 의 batchYield 나 orch-agent.js 의 yieldInc, drain 을 고치는 안, 그리고 근거나 제목에 'BATCH JOB 양보', 'yieldInc', 'batchYield' 가 있는 안은 'P' 로 분류해 보류하지 않음. 이미 보류된 안은 다음 focusPark 호출 때 같은 기준으로 park 를 풀고 autoWaitMs 를 지움(대상 20261204191531_INC, 20261204030244_SELF, 20261204030245_SELF). 다른 보완 안의 보류는 그대로 둠",
+      "verify": "node tools/VibeManager/test/t_orch_batch.js 에 표본 추가: (1) 대기 안 20261204191531_INC JSON 을 넣으면 focusClass = 'P'. (2) 대상 orch-usercheck.js 만 있는 U32 안 20261204085704_INC 는 종전대로 'R'. (3) park 된 3건이 focusPark 1회 뒤 park 없음. 지금 값: 3건 park 있음, autoWaitMs 2027-02-02. 기대값: 3건 park 없음, 반영 차례 진입. 효력 뒤 확인: BATCH JOB run 중 2시간 넘게 사건 조치 0건인 U3 idleInc 재발 없음(events.jsonl incident sig R12|S13|U3|idleInc)",
+      "rollback": "tools/VibeManager/orch-batch.js 를 .bak 으로 되돌리고, 푼 3건에 park {group:'보완', by:'VMO(재취합 규칙)'} 와 autoWaitMs 를 다시 적음",
+      "recurSig": {
+        "rules": [
+          "R12"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-batch.js:focusClass",
+          "tools/VibeManager/orch-selfcheck.js:batchYield"
+        ],
+        "events": [
+          "incident sig R12|S13|U3|idleInc 이고 같은 시간대 사건 조치 claude.start 0건, BATCH JOB 반영 claude.start 있음"
+        ]
+      },
+      "plain": "BATCH JOB 이 도는 동안 막혀 있던 사건 처리 개선 3건이 두 달 보류에서 풀려 바로 반영됩니다. 잘못되면 프로젝트 도입과 무관한 보완 안이 BATCH JOB 중간에 끼어듭니다. 되돌릴 때는 분류 규칙 파일을 백업본으로 바꾸고 3건을 다시 보류합니다."
+    },
+    "followups": [
+      {
+        "title": "batchYield 에 기다린 쪽별 대기 상한 두기(이미 있는 안 20261204191531_INC, 보류가 풀리면 반영 순서 1번)",
+        "evidence": "orch-selfcheck.js:1216 상한 = 끝난 항목 없음 30분뿐. 이번 사건 4시간 양보",
+        "targets": [
+          "tools/VibeManager/orch-selfcheck.js",
+          "tools/VibeManager/orch-agent.js"
+        ],
+        "before_after": "20261204191531_INC before_after 그대로",
+        "verify": "반영 전 미측정. 기대값: BATCH JOB run 중 사건 대기 60분 넘으면 항목 사이 빈 자리 1번에 사건 조치 시작",
+        "rollback": "20261204191531_INC rollback 그대로",
+        "impact": "fix",
+        "dupOf": "20261204191531_INC"
+      },
+      {
+        "title": "BATCH JOB 자신의 막힘 사건(R4 BATCH orphan, U41)은 BATCH JOB 에 양보하지 않음",
+        "evidence": "yieldInc(orch-agent.js:630)는 rule R1 과 진행 중 화면 사건만 빼고 모두 양보. R4 BATCH|orphan 2건, U41 2건이 자기를 막는 BATCH JOB 에 4시간 양보",
+        "targets": [
+          "tools/VibeManager/orch-agent.js"
+        ],
+        "before_after": "전: R4 BATCH 사건과 U41 사건도 batchYield 로 미룸. 후: sig 가 R4|BATCH| 이거나 R12|S13|U41| 이면 yieldInc false",
+        "verify": "반영 전 미측정. 기대값: 사건 20261205_161125_R4_ALL 같은 줄을 넣은 시험에서 yieldInc false",
+        "rollback": "orch-agent.js 를 .bak 으로 되돌림",
+        "impact": "fix"
+      }
+    ],
+    "summary": "대기 개선안 20261205141942_INC(대기 안이 35시간 넘게 반영 차례에 들어가지 않는 이유 확인)의 답은 orch-batch.js:194 focusPark 의 60일 보류임. VMO 가 반영 중인 .claude/hooks/attach-context.ps1(20261201113001_SELF)은 이번 진단과 관계없어 건드리지 않음."
+  },
+  "proposal": "20261205202222_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261205202222_INC",
+    "at": "2026-12-05T20:22:27+09:00"
+  },
+  "progressAt": "2026-12-05T20:22:27+09:00"
+}

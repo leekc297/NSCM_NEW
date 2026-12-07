@@ -26,6 +26,20 @@
   python tools/Harness/verify/save_diff.py --selftest
 출력: Doc/verify/<ID>/save_diff/summary.csv · <PROC>__<n>.md · 종료코드 0 / 2(DIFF·ERR 있음) / 3(실행 0건) / 4(RESIDUE — 잔여 발견)
 """
+# 신규 프로젝트 = AS-IS 실측 단계 대상 아님(개선안 20261205161954_SELF, 플랜 3.8.2). 맥락 해석기 stageApplies 단계 2 로 판정
+if __name__ == '__main__' and '--selftest' not in __import__('sys').argv:
+    import os as _o, sys as _s
+    try:
+        _s.path.append(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__)))); import vibe_ctx as _vc
+        _st = _vc.stage_applies({'project': _vc._lite_pick()['project']}, 2)
+    except Exception:  # 해석기를 못 읽으면 종전 동작(전환 프로젝트)
+        _st = {'applies': True, 'reason': ''}
+    if not _st['applies']:
+        try:
+            _s.stdout.reconfigure(encoding='utf-8', errors='replace')
+        except Exception:
+            pass
+        print('대상 아님(%s)' % _st['reason']); _s.exit(0)
 import csv, json, os, re, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -86,10 +100,19 @@ def runtime_stamp(ra, rt, col, run_start):
     return all(re.match(r'\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}', v) and v[:19] >= run_start for v in vals)
 
 
+def expect_dir():
+    """기대값 원천 폴더 = 맥락 해석기 expectDir(전환 = Doc/asisfacts, 신규 = 요구 원장 투영). 개선안 20261205161954_SELF"""
+    try:
+        import vibe_ctx as _vc
+        return _vc.resolve(workspace_folders=[ROOT])['project']['expectDir']
+    except Exception:  # 해석기를 못 읽으면 종전 경로
+        return os.path.join(ROOT, 'Doc', 'asisfacts')
+
+
 def load_identity_cols():
-    """AS-IS 표의 IDENTITY 컬럼(Doc/asisfacts/db/db_columns.csv is_identity=1) — 자동 일련번호라 값 대조 대상이 아니다"""
+    """AS-IS 표의 IDENTITY 컬럼(<expectDir>/db/db_columns.csv is_identity=1, 전환 = Doc/asisfacts) — 자동 일련번호라 값 대조 대상이 아니다"""
     out = {}
-    p = os.path.join(ROOT, 'Doc', 'asisfacts', 'db', 'db_columns.csv')
+    p = os.path.join(expect_dir(), 'db', 'db_columns.csv')
     if os.path.exists(p):
         with open(p, encoding='utf-8-sig', newline='', errors='replace') as f:
             for r in csv.DictReader(f):

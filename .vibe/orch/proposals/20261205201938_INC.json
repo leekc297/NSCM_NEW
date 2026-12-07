@@ -1,0 +1,31 @@
+{
+  "id": "20261205201938_INC",
+  "at": "2026-12-05T20:19:38+09:00",
+  "ms": 1796469578960,
+  "source": "incident",
+  "status": "pending",
+  "sig": "개선안 반영 세션이 측정을 뒤에서 돌려 둔 채 응답을 끝내지 않도록 반영 지시에 전경 실행 조건 추가",
+  "title": "개선안 반영 세션이 측정을 뒤에서 돌려 둔 채 응답을 끝내지 않도록 반영 지시에 전경 실행 조건 추가",
+  "evidence": "로그 2026-12-05T19-48-16_20261205162012SELF_claude_orch.log 143행 result success, 내용 '게이트 1~6을 실행하고 있습니다. 남은 일은 결과 확인…'. events.jsonl 27370행 apply-failed. 수정안 20261205195136_SELF 제목 '전경 실행'으로 개별 해결",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js (반영 지시 문구, 미확인)"
+  ],
+  "before_after": "변경 전: 반영 세션이 뒤에서 돌린 실행을 기다리지 않고 응답을 끝낼 수 있음. 변경 후: 반영 지시에 '측정, 시험은 전경 실행, 결과 확인 뒤 응답 종료'를 넣음",
+  "verify": "events.jsonl 에서 selfcheck.autoapply apply-failed 직전 claude.end afterResultKill true 건수를 셈. 반영 전 미측정. 기대값은 반영 뒤 0건",
+  "rollback": "반영 지시 문구를 종전 문장으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261205_194957_R7_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-05 20:28:03",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801654083593,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

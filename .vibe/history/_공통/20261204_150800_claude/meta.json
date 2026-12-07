@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-04T15:08:00+09:00",
+  "end": "2026-12-04T15:12:05+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "BATCH JOB 속도개선의 경우 멀티 선택을 한 경우에 클라우드에서 LOG 을 통한 목록별 소요시간을 먼저 확인 한  후 속도가 많이 걸리는 것 부터 우선순위를 잡아서 진행할 수 있도록 하고자 합니다. 이부분도 작업 로직에 추가해주세요. ",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-04T15-08-00_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

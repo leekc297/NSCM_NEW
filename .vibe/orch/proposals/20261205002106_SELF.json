@@ -1,0 +1,40 @@
+{
+  "id": "20261205002106_SELF",
+  "at": "2026-12-05T00:21:06+09:00",
+  "ms": 1796397666910,
+  "source": "self",
+  "status": "pending",
+  "sig": "팩 일괄 검사가 nscm 외 팩을 팩 이름 다름으로 전부 오류 처리",
+  "title": "팩 일괄 검사가 NSCM 외 팩을 팩 이름 다름으로 전부 오류 처리",
+  "evidence": "tools/packs/selftest_all.js checkPack 의 'axis.nscm !== n.name' 오류. node tools/packs/selftest_all.js --only sp-first --no-run → '축 devMode 팩 이름 db-first 과 다름(sp-first)', --only express-mssql → '축 tobeBe 팩 이름 springboot35-mybatis 과 다름'",
+  "targets": [
+    "tools/packs/selftest_all.js"
+  ],
+  "before_after": "축의 NSCM 팩 이름과 다르면 오류 → contract_v1.json axes 에 팩 후보 목록(예: alt)을 두고 목록에 있으면 통과, NSCM 팩 이름 대조는 NSCM 프로젝트 선택 때만",
+  "verify": "node tools/packs/selftest_all.js --only sp-first --no-run · 지금 SOME FAIL 0/1 → 기대 ALL PASS 1/1",
+  "rollback": "selftest_all.js 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 01:15:30",
+      "by": "VMO",
+      "what": "반영 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261204230917_SELF): 팩 일괄 검사가 NSCM 외 팩 이름을 축별 NSCM 팩 이름과 비교해 오류로 냄 / tools/packs/selftest_all.js:75 axis.nscm !== n.name 이면 errors. 01:14:56 powerbuilder '축 asisLang 팩 이름 csharp-winforms 과 다름', 01:13:41 react19-vite-tailwind, express-mssql, tobe-db mssql 같은 오류"
+    },
+    {
+      "at": "2026-12-05 09:14:39",
+      "by": "VMO",
+      "what": "반영 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261205000542_SELF): 묶음 끝 게이트 S2 팩 이름 검사 실패로 이 안이 반복 되돌려짐 / .vibe/orch/proposals/20261205000542_SELF.json gate.newBad: t_packs.js FAIL 6(powerbuilder, sp-first, express-mssql 팩 이름 축 다름), t_project_create.js FAIL 3, t_wizard_model.js FAIL 1"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230932_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

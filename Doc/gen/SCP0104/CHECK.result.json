@@ -1,0 +1,35 @@
+{
+ "schema": "vibe-result/1",
+ "ts": "2026-12-05T08:52:41.757Z",
+ "producer": "check.js",
+ "id": "SCP0104",
+ "final": false,
+ "page": "nscm-fe/features/supply/src/pages/capa-line-assign",
+ "state": "completed",
+ "verdict": "fail",
+ "summary": {
+  "block": 1,
+  "warn": 57
+ },
+ "issues": [
+  {
+   "id": "MS1",
+   "class": "BLOCK",
+   "msg": "AS-IS 메시지 ID 그대로 사용: MSG00109 — AS-IS '읽기 전용입니다.' / TO-BE MSG00109 = '읽기전용 상태입니다.' → 문구로 찾은 TO-BE ID MSG????? (TO-BE 에 같은 문구 없음 — msg_master 신규 등록 MSG01001+)",
+   "where": "capa-line-assign.constants.ts",
+   "evidence": [
+    {
+     "kind": "exec",
+     "ref": "check.js MS1"
+    }
+   ],
+   "grade": "hard"
+  }
+ ],
+ "evidence": [
+  {
+   "kind": "exec",
+   "ref": "check.js"
+  }
+ ]
+}

@@ -1,0 +1,148 @@
+{
+  "id": "20261204194533_SELF",
+  "at": "2026-12-04T19:45:33+09:00",
+  "ms": 1796381133847,
+  "source": "self",
+  "status": "applied",
+  "sig": "as is 소스 폴더 훑기와 팩 추천 마법사 n번",
+  "title": "AS-IS 소스 폴더 훑기와 팩 추천(마법사 3번)",
+  "evidence": "플랜 5.2-3 '소스 폴더를 훑어 확장자 수를 보여 주고 팩을 추천'(462줄). 3.2 축 표(89줄) PB 확장자, 3.7절 VB, MiPlatform, XPlatform 형식. 팩 있음 = csharp-winforms 1개",
+  "targets": [
+    "tools/VibeManager/vm-wizard-model.js",
+    "tools/VibeManager/test/t_wizard_model.js"
+  ],
+  "before_after": "없음 → scanAsis(dir): 확장자별 파일 수(상한 시간 30초, 넘으면 중단 표시), 확장자 → 팩 후보 대응, 팩 폴더에 없으면 '팩 없음'",
+  "verify": "임시 폴더 합성 표본(.cs 3, .srd 2)으로 scanAsis 결과 csharp-winforms 팩 있음, powerbuilder 팩 없음",
+  "rollback": "추가 함수 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T20:05:16+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T20:05:37+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 85개 파일 통과, 시험 232/232개 파일 통과(PASS 5543, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 20:04:05), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261204_self2005"
+    },
+    {
+      "at": "2026-12-04T20:05:43+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04 20:07:51",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-04T20:07:54+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 4개 파일 통과, 시험 1개 통과(0.2초), 문장 규칙 위반 0 · 2.3초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-wizard-model.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-04 20:07:55",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261204200754_SELF"
+    },
+    {
+      "at": "2026-12-04T20:07:55+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-04 20:06:45 반영 전: scanAsis undefined, doc_style 'vm-wizard-model.js | 문장 58 | 위반 0', t_wizard_model PASS 111 ALL PASS → 2026-12-04 20:07:25 반영 뒤: node --check 두 파일 SYNTAX_OK, t_wizard_model PASS 120 FAIL 0 'ALL PASS', doc_style 'vm-wizard-model.js | 문장 60 | 위반 0'(반영 전 0, 늘지 않음) · 변경 6개 파일 · 대상 목록 밖 변경 2개: tools/VibeManager/CHANGELOG.md, tools/VibeManager/vm-tobe-propose.js",
+      "log": ".vibe\\logs\\2026-12-04T20-05-44_20261204194533SELF_claude_orch.log",
+      "sec": 123,
+      "costUsd": 0.9491614,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_skills.js",
+        "tools/VibeManager/test/t_wizard_model.js",
+        "tools/VibeManager/vm-skills.js",
+        "tools/VibeManager/vm-tobe-propose.js",
+        "tools/VibeManager/vm-wizard-model.js"
+      ]
+    },
+    {
+      "at": "2026-12-04T20:11:12+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 86개 파일 통과, 시험 233/233개 파일 통과(PASS 5688, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    },
+    {
+      "at": "2026-12-05T09:49:10+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-05T09:47:45+09:00"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796382308322,
+  "autoFp": "285110e793",
+  "applyStartMs": 1796382343594,
+  "aiEndMs": 1796382467932,
+  "verifyJudge": {
+    "at": "2026-12-04T20:07:51+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 4개 파일 통과, 시험 1개 통과(0.2초), 문장 규칙 위반 0 · 2.3초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261204_self2005",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-wizard-model.js"
+  ],
+  "appliedMs": 1796382474321,
+  "synced": [
+    "vm-wizard-model.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_wizard_model.js tools/VibeManager 실행. 임시 폴더 합성 표본 .cs 3, .srd 2(obj, .git 안 파일 제외)로 scanAsis 결과 'PASS csharp-winforms 팩 있음 {...\"exists\":true,\"status\":\"팩 있음\"}', 'PASS powerbuilder 팩 없음 {...\"exists\":false,\"status\":\"팩 없음\"}', 'PASS scan 확장자 .cs 3, .srd 2', 'ALL PASS'. 팩 폴더 = tools/packs(실제 폴더)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-wizard-model.js",
+      "tools/VibeManager/test/t_wizard_model.js"
+    ],
+    "verify_result": "2026-12-04 20:06:45 반영 전: scanAsis undefined, doc_style 'vm-wizard-model.js | 문장 58 | 위반 0', t_wizard_model PASS 111 ALL PASS → 2026-12-04 20:07:25 반영 뒤: node --check 두 파일 SYNTAX_OK, t_wizard_model PASS 120 FAIL 0 'ALL PASS', doc_style 'vm-wizard-model.js | 문장 60 | 위반 0'(반영 전 0, 늘지 않음)",
+    "note": "추가: ASIS_PACKS(확장자 → 팩 후보 6종, 3.2 축 표 89줄, 3.7절 158~161줄), scanAsis(dir, opt{packsDir, limitMs 기본 30000}) = 확장자별 파일 수, 팩 후보, pack.json 유무로 '팩 있음'/'팩 없음', 추천 1개, 상한 넘으면 aborted와 abortMsg. .git, .vs, node_modules, bin, obj 폴더 제외. .resx, .xml, .js 는 약한 확장자라 강한 확장자가 없을 때만 후보. 웹뷰 화면 연결은 이번 targets 밖이라 하지 않음. 전체 시험 run_all.js 는 지시대로 미실행(VMO 게이트가 실행). 되돌리기 = scanAsis, ASIS_PACKS, SCAN_* 상수와 export, 시험 블록 삭제.",
+    "followups": [
+      {
+        "title": "마법사 3번 화면에 scanAsis 결과(확장자 수, 팩 추천, 팩 없음) 표시 연결",
+        "evidence": "플랜 5.2-3 462줄 '확장자 수를 보여 주고 팩을 추천'. 이번 안 targets = 모델과 시험만",
+        "targets": [
+          "마법사 웹뷰 파일(미확인)"
+        ],
+        "before_after": "3번 소스 폴더 입력 뒤 표시 없음 → scanAsis 결과 표와 추천 팩 표시, 팩 없음 경고",
+        "verify": "반영 전 미측정. 웹뷰에서 소스 폴더 입력 뒤 표 표시 확인",
+        "rollback": "표시 코드 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204194533_SELF",
+  "earlyClosed": "2026-12-04T20:07:54+09:00",
+  "effectiveMs": 1796431665164,
+  "effectiveAt": "2026-12-05T09:47:45+09:00"
+}

@@ -1,0 +1,128 @@
+{
+  "id": "20261204194535_SELF",
+  "at": "2026-12-04T19:45:35+09:00",
+  "ms": 1796381135021,
+  "source": "self",
+  "status": "applied",
+  "sig": "to be 소스 분석 vm tobe analyze.js 신규 있는 층은 분석 없는 층만 제안",
+  "title": "TO-BE 소스 분석 vm-tobe-analyze.js 신규(있는 층은 분석, 없는 층만 제안)",
+  "evidence": "플랜 3.11.1(343~348줄) package.json, build.gradle, 폴더 구조, 설정 파일에서 3.11.2 항목 값을 읽음. 일부만 있으면 있는 층 값과 맞지 않는 후보를 제안에서 뺌",
+  "targets": [
+    "tools/VibeManager/vm-tobe-analyze.js (신규)",
+    "tools/VibeManager/test/t_tobe_analyze.js (신규)"
+  ],
+  "before_after": "없음 → analyze(root, paths): 층별 값과 근거(파일:줄), 못 읽은 항목 목록. 결과는 제안 엔진의 고정값으로 넘김",
+  "verify": "NSCM nscm-fe/package.json, nscm-be/build.gradle 읽기만으로 FE react 18, BE spring boot 3.5 판 값이 나옴. 반영 전 파일 없음 → 반영 뒤 시험 통과",
+  "rollback": "파일 2개 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T19:56:30+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T19:56:33+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 82개 파일 통과, 시험 229/229개 파일 통과(PASS 5393, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:50:53), 정의 정합 통과 · 백업 태그 20261204_self1956"
+    },
+    {
+      "at": "2026-12-04T19:56:36+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T20:02:30+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 2개 파일 통과, 시험 1개 통과(0.3초), 문장 규칙 위반 0 · 2.3초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-tobe-analyze.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-04T20:02:30+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 반영 전 → 반영 뒤. 2026-12-04 19:56:46 대상 파일 2개 없음 → 2026-12-04 20:02:04 node --check 두 파일 SYNTAX_OK, run_all --only t_tobe_analyze PASS 28 FAIL 0. NSCM 실분석(node vm-tobe-analyze.js C:/Projects/NSCM --fe nscm-fe --be nscm-be --db nscm-be/db): fe.framework=react 18, be.framework=spring boot 3.5, be.dataAcce · 변경 4개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-04T19-56-37_20261204194535SELF_claude_orch.log",
+      "sec": 346,
+      "costUsd": 1.9475354000000005,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_skills.js",
+        "tools/VibeManager/test/t_tobe_analyze.js",
+        "tools/VibeManager/vm-tobe-analyze.js"
+      ]
+    },
+    {
+      "at": "2026-12-04T20:04:11+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 85개 파일 통과, 시험 232/232개 파일 통과(PASS 5543, FAIL 0), 정의 정합 통과"
+    },
+    {
+      "at": "2026-12-05T09:49:08+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-05T09:47:45+09:00"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796381788900,
+  "autoFp": "58ac5a4ad4",
+  "applyStartMs": 1796381796901,
+  "aiEndMs": 1796382144126,
+  "verifyJudge": {
+    "at": "2026-12-04T20:02:28+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 2개 파일 통과, 시험 1개 통과(0.3초), 문장 규칙 위반 0 · 2.3초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261204_self1956",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-tobe-analyze.js"
+  ],
+  "appliedMs": 1796382150385,
+  "synced": [
+    "vm-tobe-analyze.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "analyze(NSCM, {fe:'nscm-fe', be:'nscm-be'}, {workspaces:false}) 실행: fe.framework='react 18'(근거 nscm-fe/package.json:68, @types/react ^18.3.0), be.framework='spring boot 3.5'(근거 nscm-be/build.gradle:2). 작업 공간 포함 실행도 react 18(apps/web/package.json react ^18.3.0)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "반영 전 19:56:46 ls: 두 파일 'No such file or directory'. 반영 뒤 20:02:04 node test/run_all.js tools/VibeManager --only t_tobe_analyze: 'OK t_tobe_analyze.js PASS 28', 'ALL OK 파일 1/1 PASS 28 FAIL 0'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-tobe-analyze.js",
+      "tools/VibeManager/test/t_tobe_analyze.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤. 2026-12-04 19:56:46 대상 파일 2개 없음 → 2026-12-04 20:02:04 node --check 두 파일 SYNTAX_OK, run_all --only t_tobe_analyze PASS 28 FAIL 0. NSCM 실분석(node vm-tobe-analyze.js C:/Projects/NSCM --fe nscm-fe --be nscm-be --db nscm-be/db): fe.framework=react 18, be.framework=spring boot 3.5, be.dataAccess=mybatis, jdbc, db.kind=oracle, mssql, 못 읽은 항목 15건",
+    "note": "analyze(root, paths, opts) 결과 = 층별 {value, display, evidence['파일:줄']}, unread[{layer,key,why}], needProposal[층]. toFixed = 제안 엔진 고정값, fitsFixed = 고정값과 다른 후보 항목. 루트 nscm-fe/package.json 에 react 본체가 없어 @types/react 판으로 읽고 note 에 남김(기본은 작업 공간 package.json 까지 읽어 apps/web 의 react 사용). @mescius/wijmo.react.all 안의 차트는 차트 항목으로 세지 않음. 전체 시험은 지시대로 실행하지 않음(VMO 게이트가 묶음 끝에 실행). 동시 반영 중인 다른 안의 파일은 읽거나 고치지 않음."
+  },
+  "snap": "prop_20261204194535_SELF",
+  "earlyClosed": "2026-12-04T20:02:30+09:00",
+  "effectiveMs": 1796431665164,
+  "effectiveAt": "2026-12-05T09:47:45+09:00"
+}

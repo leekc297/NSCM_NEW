@@ -232,7 +232,7 @@ const DETECTORS = {
   uiShown(u, x) {
     const ui = readJson(path.join(ucDir(), 'ui.json'), { miss: [] }); const gapMs = (u.params.gapMin || 10) * 60000;
     // 개선안 20261120184003_SELF: 생긴 시각 ms 를 넣고 최신 먼저(같은 key 묶기에서 최신 항목이 남음)
-    return (ui.miss || []).filter(m => x.now - m.ms < DAY && m.gapMs > gapMs).sort((a, b) => (b.ms || 0) - (a.ms || 0)).slice(0, 5).map(m => ({ level: 'fail', what: `VMO ${m.tab} 화면 표시 누락`, detail: `${hm(m.ms)} 화면이 받은 최신 활동 ${m.shownAt || '없음'} · 원본 최신 ${m.srcAt} (${m.srcId}) · 받은 ${m.received}건 / 원본 ${m.total}건`, key: `S13|U8|${m.tab}`, ms: m.ms }));
+    return (ui.miss || []).filter(m => x.now - m.ms < DAY && m.gapMs > gapMs).sort((a, b) => (b.ms || 0) - (a.ms || 0)).slice(0, 5).map(m => ({ level: 'fail', what: `VMO ${m.tab} 화면 표시 누락`, detail: `${hm(m.ms)} 화면이 받은 최신 활동 ${m.shownAt || '없음'} · 원본 최신 ${m.srcAt} (${m.srcId}) · 받은 ${m.received}건 / 원본 ${m.total}건${m.kind === 'cut' ? ' · 원인 종류 cut(보낸 목록 밖)' : m.kind === 'time' ? ' · 원인 종류 time(보냈지만 화면 시각 다름)' : ''}`, key: `S13|U8|${m.tab}`, ms: m.ms }));
   },
   // U9 중지 뒤 계속 실행(R14) · 업무 작업 기록과 실제 불일치
   stopLeak(u, x) {
@@ -1368,6 +1368,11 @@ const UI_SOURCES = { resumedJobShown: 'job', runningJobShown: 'job',screenNameMi
 // 보내는 웹뷰 코드가 아직 없는 tab. 보내는 줄을 넣을 때 UI_SOURCES 로 옮김
 const UI_PENDING = {};
 const WB_SEEN_MS = 3 * 60000;
+// 개선안 20261202091417_SELF: workbench.js postIncidents, postProposals 가 웹뷰로 보낸 id 목록(tab = inc, prop). U8 누락 행의 kind 판정용
+//   cut = 원본 최신 id 가 보낸 목록 밖(잘려서 안 보냄) · time = 보냈지만 화면이 보고한 최신 시각이 다름
+const SENT = {};
+/** 웹뷰로 보낸 목록의 id 를 남김. 같은 tab 은 마지막 송출로 덮어씀 */
+function noteSent(tab, ids) { try { SENT[String(tab || '')] = { ms: Date.now(), ids: new Set((Array.isArray(ids) ? ids : []).map(v => String(v))) }; } catch (e) { errlog.note('orch-usercheck', 'noteSent', e); } }
 /** VMO 웹뷰 보고: 받은 목록 수와 최신 활동 시각(ms) → 원본과 비교해 어긋나면 기록 */
 function noteUi(m) {
   try {
@@ -1408,7 +1413,7 @@ function noteUi(m) {
     const top = src.sort((a, b) => b.ms - a.ms)[0]; if (!top) return null;
     const shown = Number(m.newestMs) || 0; const gapMs = top.ms - shown;
     const f = path.join(ucDir(), 'ui.json'); const ui = readJson(f, { miss: [] }); ui.last = ui.last || {}; ui.last[tab] = { ms: Date.now(), received: m.received, total: src.length, gapMs };
-    if (gapMs > 60000) { ui.miss = (ui.miss || []).concat([{ ms: Date.now(), tab, received: Number(m.received) || 0, total: src.length, gapMs, shownAt: shown ? nowLocal(shown) : '', srcAt: nowLocal(top.ms), srcId: top.id }]).slice(-50); }
+    if (gapMs > 60000) { ui.miss = (ui.miss || []).concat([{ ms: Date.now(), tab, received: Number(m.received) || 0, total: src.length, gapMs, shownAt: shown ? nowLocal(shown) : '', srcAt: nowLocal(top.ms), srcId: top.id, kind: (SENT[tab] && SENT[tab].ids.has(String(top.id))) ? 'time' : 'cut' }]).slice(-50); }
     writeJson(f, ui); return { gapMs };
   } catch (e) { errlog.note('orch-usercheck', 'noteUi', e); return null; }
 }
@@ -1444,13 +1449,15 @@ const WB_REF = ' — 참고 후: '; const WB_VQ = ' [검증 쿼리 자동 회신
 const WB_LINE = /^(\d{4}-\d\d-\d\dT\S+)\tworkbench\tstart\t[^\t]*\tprompt(?::inject)?: (.*)$/;
 const flat = s => String(s || '').replace(/\s+/g, ' ').trim();
 let wbCache = null;
-/** runs.log 의 워크벤치 사람 입력 [{ ms, head(첫 줄 앞 60자), key }]. 첫 줄 6자 미만은 뺌 */
-function wbInputs() {
-  const f = path.join(P().vibeDir, 'runs.log'); let st; try { st = fs.statSync(f); } catch { return []; }
-  if (wbCache && wbCache.f === f && wbCache.size === st.size && wbCache.mtime === st.mtimeMs) return wbCache.list;
-  const list = []; let txt = ''; try { txt = fs.readFileSync(f, 'utf8'); } catch (e) { errlog.note('orch-usercheck', 'wbInputs', e); return []; }
+/** 실행 기록의 워크벤치 사람 입력 [{ ms, head(첫 줄 앞 60자), key }]. 첫 줄 6자 미만은 뺌
+ *  2026-12-04 개선안 20261204152707_SELF: 옛 .vibe/runs.log + 날짜 파일 runs_<yyyymmdd>.log 중 sinceMs(짝 시한 600초 앞) 뒤 날짜만 읽음. 캐시 키 = 파일별 크기, 수정 시각 묶음 */
+function wbInputs(sinceMs) {
+  const rl = require('./runs-log'); const vd = P().vibeDir; const since = Math.max(0, (Number(sinceMs) || 0) - WB_MATCH_MS);
+  const key = `${vd}|${rl.stamp(vd, since)}`; if (key.endsWith('|')) return [];
+  if (wbCache && wbCache.key === key) return wbCache.list;
+  const list = []; let txt = ''; try { txt = rl.readSince(vd, since); } catch (e) { errlog.note('orch-usercheck', 'wbInputs', e); return []; }
   for (const ln of txt.split(/\r?\n/)) { const m = WB_LINE.exec(ln); if (!m) continue; const ms = Date.parse(m[1]); const head = flat(m[2]).slice(0, 60).trim(); if (!Number.isFinite(ms) || head.length < 6) continue; list.push({ ms, head, key: `${ms}|${head}` }); }
-  wbCache = { f, size: st.size, mtime: st.mtimeMs, list }; return list;
+  wbCache = { key, list }; return list;
 }
 /** sdk-cli 글 1개 → 짝이 맞는 입력 { key, text(사람 글만) } 또는 null. 사람 글 = '— 참고 후: ' 뒤, 없으면 글의 줄 첫머리 */
 function wbMatch(text, ms, inputs) {
@@ -1469,7 +1476,7 @@ function wbMatch(text, ms, inputs) {
 function wbStat(sinceMs, now) {
   // 2026-12-03 worker 스냅샷: SNAP 범위 밖이면 판정 안 함(wait). 짝 시한은 SNAP 을 잰 시각 기준(스냅샷 뒤 입력을 '못 읽음'으로 세지 않음)
   if (useWorker()) { if (!snapCovers(sinceMs)) return { n: 0, matched: 0, miss: [], wait: true }; now = Math.min(now || Date.now(), SNAP.at); }
-  const list = wbInputs().filter(i => i.ms > sinceMs && (now || Date.now()) - i.ms > WB_MATCH_MS); if (!list.length) return { n: 0, matched: 0, miss: [] };
+  const list = wbInputs(sinceMs).filter(i => i.ms > sinceMs && (now || Date.now()) - i.ms > WB_MATCH_MS); if (!list.length) return { n: 0, matched: 0, miss: [] };
   const got = new Set(pendingPrompts(sinceMs).map(p => p.wb).filter(Boolean)); const miss = list.filter(i => !got.has(i.key));
   return { n: list.length, matched: list.length - miss.length, miss };
 }
@@ -1495,7 +1502,7 @@ function finishPrompts(list, from) {
 }
 /** 세션 기록에서 from 뒤 사람 프롬프트를 모음(워크벤치 사본 거르기 전). 파일별 읽은 위치는 PP_CACHE */
 function collectPrompts(from) {
-  const wbIn = wbInputs();
+  const wbIn = wbInputs(from);
   const out = []; const hist = mod('orch-history'); const red = s => (hist && hist.redact ? hist.redact(s) : s);
   for (const d of sessionDirs()) for (const e of lsDir(d)) {
     if (!e.isFile() || !e.name.endsWith('.jsonl')) continue; const f = path.join(d, e.name); let st; try { st = fs.statSync(f); } catch { continue; }
@@ -1748,4 +1755,4 @@ function evidenceFile(key, vibeDir) {
 function evidenceGone(key, vibeDir) { const f = evidenceFile(key, vibeDir); return !!f && !fs.existsSync(f); }
 
 // 개선안 20261126162524_SELF(L4 단계 원장 20261124000718_VISION 단계 6): 반영 즉시 다시 읽기(orch-selfcheck.js hotReload HOT_REINIT). _initOpts = 다시 읽은 뒤 같은 인자로 init, busy = 학습 중이면 다시 읽지 않음
-module.exports = { nextUid, mergeLedger, ledgerUpdateFor, CONCEPT_FILE_RE, _initOpts: () => (getPaths ? opts : null), busy: () => !!learning, ready, init, check, checkAsync, noteUi, learn, backfill, remBackfill, wbBackfill, maybeLearn, pendingPrompts, pendingPromptsAsync, collectPrompts, finishPrompts, scanAll, refreshSnap, snapState: () => (SNAP ? { at: SNAP.at, from: SNAP.from, raw: SNAP.raw.length, ms: SNAP.ms } : null), wbInputs, wbStat, ledger, DETECTORS, UI_SOURCES, UI_PENDING, purposeOf, purposeFor, purposeGroups, isDetectorProposal, evidenceFile, evidenceGone };
+module.exports = { nextUid, mergeLedger, ledgerUpdateFor, CONCEPT_FILE_RE, _initOpts: () => (getPaths ? opts : null), busy: () => !!learning, ready, init, check, checkAsync, noteUi, noteSent, learn, backfill, remBackfill, wbBackfill, maybeLearn, pendingPrompts, pendingPromptsAsync, collectPrompts, finishPrompts, scanAll, refreshSnap, snapState: () => (SNAP ? { at: SNAP.at, from: SNAP.from, raw: SNAP.raw.length, ms: SNAP.ms } : null), wbInputs, wbStat, ledger, DETECTORS, UI_SOURCES, UI_PENDING, purposeOf, purposeFor, purposeGroups, isDetectorProposal, evidenceFile, evidenceGone };

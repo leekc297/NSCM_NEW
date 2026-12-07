@@ -1,0 +1,2 @@
+﻿시트,위치,규칙,걸린 표현,고치는 법,문장,분류
+,L103,수식어,세 파일 모두 항목 32,삭제 — 범위는 수량·조건으로(예: 3건 모두 일치 → 3건 일치 · 정확히 일치 → 일치),"- 게이트 6 P11 원인 3건: tools/Harness/rules/spec_scan_ignore.csv(새 파일, 19:32:34), tools/Harness/prompts/vmo_work_spec.md(새 파일, 19:33:30), tools/Harness/rules/vmo_work_areas.csv(해시 차이, 19:16:43). 세 파일 모두 항목 32, 33 의 요구 원장 영역 추가 대상. 기준선 p0/baseline.json 에 없는 신규 자산이라 생긴 차이인지 판정하는 일은 개선안 20261205200008_SELF 대상",문장

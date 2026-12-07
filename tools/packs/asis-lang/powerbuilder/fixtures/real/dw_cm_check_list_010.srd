@@ -1,0 +1,163 @@
+﻿release 10.5;
+datawindow(units=0 timer_interval=0 color=1073741824 processing=0 HTMLDW=no print.printername="" print.documentname="" print.orientation = 0 print.margin.left = 110 print.margin.right = 110 print.margin.top = 96 print.margin.bottom = 96 print.paper.source = 0 print.paper.size = 0 print.canusedefaultprinter=yes print.prompt=no print.buttons=no print.preview.buttons=no print.cliptext=no print.overrideprintjob=no print.collate=yes print.preview.outline=yes hidegrayline=no )
+header(height=220 color="536870912" )
+summary(height=0 color="536870912" )
+footer(height=0 color="536870912" )
+detail(height=104 color="536870912" )
+table(column=(type=long update=yes updatewhereclause=yes key=yes name=check_seq dbname="day_check_list.check_seq" dbalias="a.check_seq" )
+ column=(type=char(6) update=yes updatewhereclause=yes name=check_ymd dbname="day_check_list.check_ymd" dbalias="a.check_ymd" )
+ column=(type=char(20) update=yes updatewhereclause=yes name=check_dept dbname="day_check_list.check_dept" dbalias="a.check_dept" )
+ column=(type=char(20) update=yes updatewhereclause=yes name=request_member dbname="day_check_list.request_member" dbalias="a.request_member" )
+ column=(type=char(100) update=yes updatewhereclause=yes name=issue_item dbname="day_check_list.issue_item" dbalias="a.issue_item" )
+ column=(type=char(1000) update=yes updatewhereclause=yes name=issue_note dbname="day_check_list.issue_note" dbalias="a.issue_note" )
+ column=(type=char(1) update=yes updatewhereclause=yes name=check_prod dbname="day_check_list.check_prod" dbalias="a.check_prod" values="생산	1/생산	0" )
+ column=(type=char(1) update=yes updatewhereclause=yes name=check_machining dbname="day_check_list.check_machining" dbalias="a.check_machining" values="가공	1/가공	0" )
+ column=(type=char(1) update=yes updatewhereclause=yes name=check_material dbname="day_check_list.check_material" dbalias="a.check_material" values="자재	1/자재	0" )
+ column=(type=char(1) update=yes updatewhereclause=yes name=check_pur dbname="day_check_list.check_pur" dbalias="a.check_pur" values="구매	1/구매	0" )
+ column=(type=char(1) update=yes updatewhereclause=yes name=check_bes dbname="day_check_list.check_bes" dbalias="a.check_bes" values="영업	1/영업	0" )
+ column=(type=char(1) update=yes updatewhereclause=yes name=check_dev dbname="day_check_list.check_dev" dbalias="a.check_dev" values="개발	1/개발	0" )
+ column=(type=char(1) update=yes updatewhereclause=yes name=check_qua dbname="day_check_list.check_qua" dbalias="a.check_qua" values="품질	1/품질	0" )
+ column=(type=char(1) update=yes updatewhereclause=yes name=check_offical dbname="day_check_list.check_offical" dbalias="a.check_offical" values="공무	1/공무	0" )
+ column=(type=char(1) update=yes updatewhereclause=yes name=check_prod_ma dbname="day_check_list.check_prod_ma" dbalias="a.check_prod_ma" values="생관	1/생관	0" )
+ column=(type=char(1000) update=yes updatewhereclause=yes name=contents dbname="day_check_list.contents" dbalias="a.contents" )
+ column=(type=char(1) update=yes updatewhereclause=yes name=result_check dbname="day_check_list.result_check" dbalias="a.result_check" values="	0/	/" )
+ column=(type=char(8000) update=yes updatewhereclause=yes name=attached_file_1 dbname="day_check_list.attached_file_1" dbalias="a.attached_file_1" )
+ column=(type=char(8000) update=yes updatewhereclause=yes name=attached_file_2 dbname="day_check_list.attached_file_2" dbalias="a.attached_file_2" )
+ column=(type=char(20) updatewhereclause=yes name=result_member dbname="day_check_list.result_member" dbalias="a.result_member" )
+ column=(type=char(10) updatewhereclause=yes name=imp_check dbname="day_check_list.imp_check" dbalias="a.imp_check" )
+ column=(type=char(100) updatewhereclause=yes name=file_name1 dbname="file_name1" )
+ column=(type=char(100) updatewhereclause=yes name=file_name2 dbname="file_name2" )
+ retrieve="  SELECT a.check_seq,   
+         a.check_ymd,   
+         a.check_dept,   
+         a.request_member,   
+         a.issue_item,   
+         a.issue_note,   
+         a.check_prod,   
+         a.check_machining,   
+         a.check_material,   
+         a.check_pur,   
+         a.check_bes,   
+         a.check_dev,   
+         a.check_qua,   
+         a.check_offical,   
+         a.check_prod_ma,   
+         a.contents,   
+         a.result_check,   
+         a.attached_file_1,   
+         a.attached_file_2,
+			a.result_member,
+			a.imp_check,
+			isnull((select top 1 file_name
+				       from day_check_list_blob
+			    	   where check_seq	= a.check_seq and file_seq = 1), '') as file_name1,
+			isnull((select top 1 file_name
+						 from day_check_list_blob
+						where check_seq	= a.check_seq and file_seq = 2), '') as file_name2  
+						 from day_check_list a where check_ymd between :as_ymd and :to_ymd 
+						  and issue_item like :as_issue_item	
+						  and issue_note like :as_issue_note
+						  and result_member like :as_issue_member
+						  and result_check like :as_result_check
+						
+" update="day_check_list" updatewhere=1 updatekeyinplace=no arguments=(("as_ymd", string),("to_ymd", string),("as_issue_item", string),("as_issue_note", string),("as_issue_member", string),("as_result_check", string))  sort="check_ymd D issue_item A " )
+rectangle(band=header x="334" y="108" height="112" width="334"  name=rt_3  tag="rt" visible="1" brush.hatch="6" brush.color="134217750" pen.style="0" pen.width="5" pen.color="8421504"  background.mode="2" background.color="8421504" )
+rectangle(band=header x="8320" y="0" height="220" width="398"  name=r_1  tag="rt" visible="1" brush.hatch="6" brush.color="134217750" pen.style="0" pen.width="5" pen.color="8421504"  background.mode="2" background.color="8421504" )
+rectangle(band=header x="7927" y="0" height="220" width="398"  name=rt_22  tag="rt" visible="1" brush.hatch="6" brush.color="134217750" pen.style="0" pen.width="5" pen.color="8421504"  background.mode="2" background.color="8421504" )
+rectangle(band=header x="7735" y="108" height="112" width="197"  name=rt_21  tag="rt" visible="1" brush.hatch="6" brush.color="134217750" pen.style="0" pen.width="5" pen.color="8421504"  background.mode="2" background.color="8421504" )
+rectangle(band=header x="7200" y="0" height="220" width="347"  name=rt_18  tag="rt" visible="1" brush.hatch="6" brush.color="134217750" pen.style="0" pen.width="5" pen.color="8421504"  background.mode="2" background.color="8421504" )
+rectangle(band=header x="4937" y="108" height="112" width="137"  name=rt_16  tag="rt" visible="1" brush.hatch="6" brush.color="134217750" pen.style="0" pen.width="5" pen.color="8421504"  background.mode="2" background.color="8421504" )
+rectangle(band=header x="4805" y="108" height="112" width="137"  name=rt_15  tag="rt" visible="1" brush.hatch="6" brush.color="134217750" pen.style="0" pen.width="5" pen.color="8421504"  background.mode="2" background.color="8421504" )
+rectangle(band=header x="4672" y="108" height="112" width="137"  name=rt_14  tag="rt" visible="1" brush.hatch="6" brush.color="134217750" pen.style="0" pen.width="5" pen.color="8421504"  background.mode="2" background.color="8421504" )
+rectangle(band=header x="3877" y="108" height="112" width="137"  name=rt_8  tag="rt" visible="1" brush.hatch="6" brush.color="134217750" pen.style="0" pen.width="5" pen.color="8421504"  background.mode="2" background.color="8421504" )
+rectangle(band=header x="4009" y="108" height="112" width="137"  name=rt_9  tag="rt" visible="1" brush.hatch="6" brush.color="134217750" pen.style="0" pen.width="5" pen.color="8421504"  background.mode="2" background.color="8421504" )
+rectangle(band=header x="4407" y="108" height="112" width="137"  name=rt_12  tag="rt" visible="1" brush.hatch="6" brush.color="134217750" pen.style="0" pen.width="5" pen.color="8421504"  background.mode="2" background.color="8421504" )
+rectangle(band=header x="4274" y="108" height="112" width="137"  name=rt_11  tag="rt" visible="1" brush.hatch="6" brush.color="134217750" pen.style="0" pen.width="5" pen.color="8421504"  background.mode="2" background.color="8421504" )
+rectangle(band=header x="334" y="0" height="112" width="727"  name=rt_2  tag="rt" visible="1" brush.hatch="6" brush.color="134217750" pen.style="0" pen.width="5" pen.color="8421504"  background.mode="2" background.color="8421504" )
+rectangle(band=header x="663" y="108" height="112" width="398"  name=rt_4  tag="rt" visible="1" brush.hatch="6" brush.color="134217750" pen.style="0" pen.width="5" pen.color="8421504"  background.mode="2" background.color="8421504" )
+rectangle(band=header x="0" y="0" height="220" width="338"  name=rt_1  tag="rt" visible="1" brush.hatch="6" brush.color="134217750" pen.style="0" pen.width="5" pen.color="8421504"  background.mode="2" background.color="8421504" )
+rectangle(band=header x="1056" y="0" height="220" width="768"  name=rt_5  tag="rt" visible="1" brush.hatch="6" brush.color="134217750" pen.style="0" pen.width="5" pen.color="8421504"  background.mode="2" background.color="8421504" )
+rectangle(band=header x="1819" y="0" height="220" width="2062"  name=rt_6  tag="rt" visible="1" brush.hatch="6" brush.color="134217750" pen.style="0" pen.width="5" pen.color="8421504"  background.mode="2" background.color="8421504" )
+rectangle(band=header x="3877" y="0" height="112" width="1198"  name=rt_7  tag="rt" visible="1" brush.hatch="6" brush.color="134217750" pen.style="0" pen.width="5" pen.color="8421504"  background.mode="2" background.color="8421504" )
+text(band=header alignment="2" text="일자" border="0" color="33554432" x="37" y="76" height="76" width="261" html.valueishtml="0"  name=t_1 visible="1"  font.face="나눔고딕" font.height="-12" font.weight="700"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+text(band=header alignment="2" text="ISSUE발생" border="0" color="33554432" x="526" y="16" height="76" width="334" html.valueishtml="0"  name=t_11 visible="1"  font.face="나눔고딕" font.height="-12" font.weight="700"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+text(band=header alignment="2" text="발생처" border="0" color="33554432" x="366" y="128" height="76" width="274" html.valueishtml="0"  name=t_2 visible="1"  font.face="나눔고딕" font.height="-12" font.weight="700"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+text(band=header alignment="2" text="공유/요청자" border="0" color="33554432" x="677" y="132" height="76" width="370" html.valueishtml="0"  name=t_3 visible="1"  font.face="나눔고딕" font.height="-12" font.weight="700"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+text(band=header alignment="2" text="ISSUE항목" border="0" color="33554432" x="1275" y="76" height="76" width="334" html.valueishtml="0"  name=t_4 visible="1"  font.face="나눔고딕" font.height="-12" font.weight="700"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+text(band=header alignment="2" text="ISSUE내용" border="0" color="33554432" x="2734" y="76" height="76" width="334" html.valueishtml="0"  name=t_5 visible="1"  font.face="나눔고딕" font.height="-12" font.weight="700"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+text(band=header alignment="2" text="조치부서" border="0" color="33554432" x="4133" y="24" height="76" width="631" html.valueishtml="0"  name=t_6 visible="1"  font.face="나눔고딕" font.height="-12" font.weight="700"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+rectangle(band=header x="4142" y="108" height="112" width="137"  name=rt_10  tag="rt" visible="1" brush.hatch="6" brush.color="134217750" pen.style="0" pen.width="5" pen.color="8421504"  background.mode="2" background.color="8421504" )
+rectangle(band=header x="4539" y="108" height="112" width="137"  name=rt_13  tag="rt" visible="1" brush.hatch="6" brush.color="134217750" pen.style="0" pen.width="5" pen.color="8421504"  background.mode="2" background.color="8421504" )
+rectangle(band=header x="5070" y="0" height="220" width="2135"  name=rt_17  tag="rt" visible="1" brush.hatch="6" brush.color="134217750" pen.style="0" pen.width="5" pen.color="8421504"  background.mode="2" background.color="8421504" )
+text(band=header alignment="2" text="조치내용" border="0" color="33554432" x="5678" y="76" height="76" width="878" html.valueishtml="0"  name=t_7 visible="1"  font.face="나눔고딕" font.height="-12" font.weight="700"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+text(band=header alignment="2" text="담당" border="0" color="33554432" x="7227" y="80" height="76" width="293" html.valueishtml="0"  name=t_8 visible="1"  font.face="나눔고딕" font.height="-12" font.weight="700"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+rectangle(band=header x="7543" y="108" height="112" width="197"  name=rt_20  tag="rt" visible="1" brush.hatch="6" brush.color="134217750" pen.style="0" pen.width="5" pen.color="8421504"  background.mode="2" background.color="8421504" )
+rectangle(band=header x="7543" y="0" height="112" width="389"  name=rt_19  tag="rt" visible="1" brush.hatch="6" brush.color="134217750" pen.style="0" pen.width="5" pen.color="8421504"  background.mode="2" background.color="8421504" )
+text(band=header alignment="2" text="실행Check" border="0" color="33554432" x="7566" y="20" height="76" width="347" html.valueishtml="0"  name=t_9 visible="1"  font.face="나눔고딕" font.height="-12" font.weight="700"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+text(band=header alignment="2" text="완결" border="0" color="32768" x="7561" y="136" height="56" width="165" html.valueishtml="0"  name=t_21 visible="1"  font.face="나눔고딕" font.height="-9" font.weight="700"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+text(band=header alignment="2" text="미결" border="0" color="134217857" x="7753" y="136" height="56" width="165" html.valueishtml="0"  name=t_22 visible="1"  font.face="나눔고딕" font.height="-9" font.weight="700"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+text(band=header alignment="2" text="첨부사진#1" border="0" color="33554432" x="7945" y="76" height="76" width="366" html.valueishtml="0"  name=t_10 visible="1"  font.face="나눔고딕" font.height="-12" font.weight="700"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+text(band=header alignment="2" text="첨부사진#2" border="0" color="33554432" x="8338" y="76" height="76" width="366" html.valueishtml="0"  name=t_23 visible="1"  font.face="나눔고딕" font.height="-12" font.weight="700"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+text(band=header alignment="2" text="생산" border="0" color="33554432" x="3899" y="140" height="52" width="96" html.valueishtml="0"  name=t_12 visible="1"  font.face="나눔고딕" font.height="-8" font.weight="400"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+text(band=header alignment="2" text="가공" border="0" color="33554432" x="4032" y="140" height="52" width="96" html.valueishtml="0"  name=t_13 visible="1"  font.face="나눔고딕" font.height="-8" font.weight="400"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+text(band=header alignment="2" text="자재" border="0" color="33554432" x="4165" y="140" height="52" width="96" html.valueishtml="0"  name=t_14 visible="1"  font.face="나눔고딕" font.height="-8" font.weight="400"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+text(band=header alignment="2" text="구매" border="0" color="33554432" x="4297" y="140" height="52" width="96" html.valueishtml="0"  name=t_15 visible="1"  font.face="나눔고딕" font.height="-8" font.weight="400"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+text(band=header alignment="2" text="개발" border="0" color="33554432" x="4430" y="140" height="52" width="96" html.valueishtml="0"  name=t_16 visible="1"  font.face="나눔고딕" font.height="-8" font.weight="400"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+text(band=header alignment="2" text="영업" border="0" color="33554432" x="4562" y="140" height="52" width="96" html.valueishtml="0"  name=t_17 visible="1"  font.face="나눔고딕" font.height="-8" font.weight="400"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+text(band=header alignment="2" text="품질" border="0" color="33554432" x="4695" y="140" height="52" width="96" html.valueishtml="0"  name=t_18 visible="1"  font.face="나눔고딕" font.height="-8" font.weight="400"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+text(band=header alignment="2" text="공무" border="0" color="33554432" x="4827" y="140" height="52" width="96" html.valueishtml="0"  name=t_19 visible="1"  font.face="나눔고딕" font.height="-8" font.weight="400"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+text(band=header alignment="2" text="생관" border="0" color="33554432" x="4960" y="140" height="52" width="96" html.valueishtml="0"  name=t_20 visible="1"  font.face="나눔고딕" font.height="-8" font.weight="400"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+line(band=detail x1="5" y1="0" x2="5" y2="116"  name=l_3 visible="1" pen.style="0" pen.width="5" pen.color="268435456"  background.mode="2" background.color="268435456" )
+line(band=detail x1="5" y1="0" x2="8718" y2="0"  name=l_2 visible="1" pen.style="0" pen.width="5" pen.color="268435456"  background.mode="2" background.color="268435456" )
+line(band=detail x1="5" y1="100" x2="8718" y2="100"  name=l_1 visible="1" pen.style="0" pen.width="5" pen.color="268435456"  background.mode="2" background.color="268435456" )
+line(band=detail x1="7200" y1="4" x2="7200" y2="120"  name=l_18 visible="1" pen.style="0" pen.width="5" pen.color="268435456"  background.mode="2" background.color="268435456" )
+line(band=detail x1="7543" y1="4" x2="7543" y2="120"  name=l_19 visible="1" pen.style="0" pen.width="5" pen.color="268435456"  background.mode="2" background.color="268435456" )
+line(band=detail x1="7735" y1="4" x2="7735" y2="120"  name=l_20 visible="1" pen.style="0" pen.width="5" pen.color="268435456"  background.mode="2" background.color="268435456" )
+line(band=detail x1="8320" y1="4" x2="8320" y2="120"  name=l_22 visible="1" pen.style="0" pen.width="5" pen.color="268435456"  background.mode="2" background.color="268435456" )
+line(band=detail x1="8713" y1="4" x2="8713" y2="120"  name=l_23 visible="1" pen.style="0" pen.width="5" pen.color="268435456"  background.mode="2" background.color="268435456" )
+line(band=detail x1="329" y1="4" x2="329" y2="120"  name=l_4 visible="1" pen.style="0" pen.width="5" pen.color="268435456"  background.mode="2" background.color="268435456" )
+line(band=detail x1="1056" y1="4" x2="1056" y2="176"  name=l_6 visible="1" pen.style="0" pen.width="5" pen.color="268435456"  background.mode="2" background.color="268435456" )
+line(band=detail x1="1815" y1="4" x2="1815" y2="144"  name=l_7 visible="1" pen.style="0" pen.width="5" pen.color="268435456"  background.mode="2" background.color="268435456" )
+line(band=detail x1="3881" y1="4" x2="3881" y2="120"  name=l_8 visible="1" pen.style="0" pen.width="5" pen.color="268435456"  background.mode="2" background.color="268435456" )
+line(band=detail x1="4009" y1="4" x2="4009" y2="120"  name=l_9 visible="1" pen.style="0" pen.width="5" pen.color="268435456"  background.mode="2" background.color="268435456" )
+line(band=detail x1="4142" y1="4" x2="4142" y2="120"  name=l_10 visible="1" pen.style="0" pen.width="5" pen.color="268435456"  background.mode="2" background.color="268435456" )
+line(band=detail x1="4274" y1="4" x2="4274" y2="120"  name=l_11 visible="1" pen.style="0" pen.width="5" pen.color="268435456"  background.mode="2" background.color="268435456" )
+line(band=detail x1="4407" y1="4" x2="4407" y2="120"  name=l_12 visible="1" pen.style="0" pen.width="5" pen.color="268435456"  background.mode="2" background.color="268435456" )
+line(band=detail x1="4539" y1="4" x2="4539" y2="120"  name=l_13 visible="1" pen.style="0" pen.width="5" pen.color="268435456"  background.mode="2" background.color="268435456" )
+line(band=detail x1="4672" y1="4" x2="4672" y2="120"  name=l_14 visible="1" pen.style="0" pen.width="5" pen.color="268435456"  background.mode="2" background.color="268435456" )
+line(band=detail x1="4805" y1="4" x2="4805" y2="120"  name=l_15 visible="1" pen.style="0" pen.width="5" pen.color="268435456"  background.mode="2" background.color="268435456" )
+line(band=detail x1="4942" y1="4" x2="4942" y2="120"  name=l_16 visible="1" pen.style="0" pen.width="5" pen.color="268435456"  background.mode="2" background.color="268435456" )
+line(band=detail x1="5065" y1="4" x2="5065" y2="120"  name=l_17 visible="1" pen.style="0" pen.width="5" pen.color="268435456"  background.mode="2" background.color="268435456" )
+column(band=detail id=2 alignment="0" tabsequence=32766 border="0" color="33554432" x="41" y="16" height="76" width="265" format="[general]" html.valueishtml="0"  name=check_ymd visible="1" edit.limit=0 edit.case=any edit.focusrectangle=no edit.autoselect=no  font.face="나눔고딕" font.height="-10" font.weight="400"  font.family="2" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+line(band=detail x1="663" y1="4" x2="663" y2="120"  name=l_5 visible="1" pen.style="0" pen.width="5" pen.color="268435456"  background.mode="2" background.color="268435456" )
+column(band=detail id=3 alignment="0" tabsequence=32766 border="0" color="33554432" x="357" y="16" height="76" width="283" format="[general]" html.valueishtml="0"  name=check_dept visible="1" edit.limit=0 edit.case=any edit.focusrectangle=no edit.autoselect=no  font.face="나눔고딕" font.height="-10" font.weight="400"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+column(band=detail id=4 alignment="2" tabsequence=32766 border="0" color="33554432" x="690" y="16" height="76" width="338" format="[general]" html.valueishtml="0"  name=request_member visible="1" edit.limit=0 edit.case=any edit.focusrectangle=no edit.autoselect=no  font.face="나눔고딕" font.height="-10" font.weight="400"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+column(band=detail id=5 alignment="0" tabsequence=32766 border="0" color="33554432" x="1074" y="16" height="76" width="722" format="[general]" html.valueishtml="0"  name=issue_item visible="1" edit.limit=0 edit.case=any edit.focusrectangle=no edit.autoselect=no  font.face="나눔고딕" font.height="-10" font.weight="400"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+column(band=detail id=6 alignment="0" tabsequence=32766 border="0" color="33554432~tif(imp_check = '1', rgb(255,0,0),rgb(0,0,0))" x="1842" y="16" height="76" width="2011" format="[general]" html.valueishtml="0"  name=issue_note visible="1" edit.limit=0 edit.case=any edit.focusrectangle=no edit.autoselect=no  font.face="나눔고딕" font.height="-10" font.weight="400"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+compute(band=detail alignment="2" expression="if (check_prod='1','O', '')"border="0" color="33554432" x="3899" y="16" height="76" width="96" format="[GENERAL]" html.valueishtml="0"  name=compute_3 visible="1"  font.face="나눔고딕" font.height="-10" font.weight="400"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+compute(band=detail alignment="2" expression="if (check_machining='1','O', '')"border="0" color="33554432" x="4032" y="16" height="76" width="96" format="[GENERAL]" html.valueishtml="0"  name=compute_4 visible="1"  font.face="나눔고딕" font.height="-10" font.weight="400"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+compute(band=detail alignment="2" expression="if (check_material='1','O', '')"border="0" color="33554432" x="4160" y="16" height="76" width="96" format="[GENERAL]" html.valueishtml="0"  name=compute_5 visible="1"  font.face="나눔고딕" font.height="-10" font.weight="400"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+compute(band=detail alignment="2" expression="if (check_pur='1','O', '')"border="0" color="33554432" x="4297" y="16" height="76" width="96" format="[GENERAL]" html.valueishtml="0"  name=compute_6 visible="1"  font.face="나눔고딕" font.height="-10" font.weight="400"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+compute(band=detail alignment="2" expression="if (check_dev='1','O', '')"border="0" color="33554432" x="4430" y="16" height="76" width="96" format="[GENERAL]" html.valueishtml="0"  name=compute_7 visible="1"  font.face="나눔고딕" font.height="-10" font.weight="400"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+compute(band=detail alignment="2" expression="if (check_bes='1','O', '')"border="0" color="33554432" x="4558" y="16" height="76" width="96" format="[GENERAL]" html.valueishtml="0"  name=compute_8 visible="1"  font.face="나눔고딕" font.height="-10" font.weight="400"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+compute(band=detail alignment="2" expression="if (check_qua='1','O', '')"border="0" color="33554432" x="4695" y="16" height="76" width="96" format="[GENERAL]" html.valueishtml="0"  name=compute_9 visible="1"  font.face="나눔고딕" font.height="-10" font.weight="400"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+compute(band=detail alignment="2" expression="if (check_offical='1','O', '')"border="0" color="33554432" x="4823" y="16" height="76" width="96" format="[GENERAL]" html.valueishtml="0"  name=compute_10 visible="1"  font.face="나눔고딕" font.height="-10" font.weight="400"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+compute(band=detail alignment="2" expression="if (check_prod_ma='1','O', '')"border="0" color="33554432" x="4955" y="16" height="76" width="96" format="[GENERAL]" html.valueishtml="0"  name=compute_11 visible="1"  font.face="나눔고딕" font.height="-10" font.weight="400"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+line(band=detail x1="7927" y1="4" x2="7927" y2="120"  name=l_21 visible="1" pen.style="0" pen.width="5" pen.color="268435456"  background.mode="2" background.color="268435456" )
+column(band=detail id=16 alignment="0" tabsequence=32766 border="0" color="33554432" x="5083" y="16" height="76" width="2098" format="[general]" html.valueishtml="0"  name=contents visible="1" edit.limit=0 edit.case=any edit.focusrectangle=no edit.autoselect=no  font.face="나눔고딕" font.height="-10" font.weight="400"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+column(band=detail id=20 alignment="2" tabsequence=32766 border="0" color="33554432" x="7227" y="16" height="76" width="293" format="[general]" html.valueishtml="0"  name=result_member visible="1" edit.limit=0 edit.case=any edit.focusrectangle=no edit.autoselect=no  font.face="나눔고딕" font.height="-10" font.weight="400"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+compute(band=detail alignment="2" expression="if (result_check='1','O', '')"border="0" color="33554432" x="7561" y="16" height="76" width="165" format="[GENERAL]" html.valueishtml="0"  name=compute_1 visible="1"  font.face="나눔고딕" font.height="-10" font.weight="400"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+compute(band=detail alignment="2" expression="if (result_check='2','O', '')"border="0" color="33554432" x="7753" y="16" height="76" width="165" format="[GENERAL]" html.valueishtml="0"  name=compute_2 visible="1"  font.face="나눔고딕" font.height="-10" font.weight="400"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+compute(band=detail alignment="2" expression="if (file_name1>'', '사진#1', '')"border="0" color="33554432" x="7954" y="16" height="76" width="338" format="[GENERAL]" html.valueishtml="0"  name=c_file1 visible="1"  font.face="나눔고딕" font.height="-10" font.weight="400"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+compute(band=detail alignment="2" expression="if (file_name2>'', '사진#2', '')"border="0" color="33554432" x="8352" y="16" height="76" width="343" format="[GENERAL]" html.valueishtml="0"  name=c_file2 visible="1"  font.face="나눔고딕" font.height="-10" font.weight="400"  font.family="1" font.pitch="2" font.charset="129" background.mode="1" background.color="553648127" )
+htmltable(border="1" )
+htmlgen(clientevents="1" clientvalidation="1" clientcomputedfields="1" clientformatting="0" clientscriptable="0" generatejavascript="1" encodeselflinkargs="1" netscapelayers="0" pagingmethod=0 generatedddwframes="1" )
+xhtmlgen() cssgen(sessionspecific="0" )
+xmlgen(inline="0" )
+xsltgen()
+jsgen()
+export.xml(headgroups="1" includewhitespace="0" metadatatype=0 savemetadata=0 )
+import.xml()
+export.pdf(method=0 distill.custompostscript="0" xslfop.print="0" )
+export.xhtml()
+ 

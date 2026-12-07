@@ -1,0 +1,88 @@
+{
+  "id": "20261204230941_SELF",
+  "at": "2026-12-04T23:09:41+09:00",
+  "ms": 1796393381860,
+  "source": "self",
+  "status": "applied",
+  "sig": "pn report.md",
+  "title": "P7 REPORT.md",
+  "evidence": "요청 마무리 조건",
+  "targets": [
+    "Doc/vm_multi_project/p7/REPORT.md (신규)"
+  ],
+  "before_after": "없음 → 완료 조건 3개(교차검증 차이 0, Fact Pack 3화면, 건수 대조), 게이트 1~6 값, 시각, 출처, 게이트 7 사용자 확인 대기",
+  "verify": "",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T13:18:14+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T13:18:23+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 236/236개 파일 통과(PASS 5868, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 13:18:02), 정의 정합 통과 · 백업 태그 20261205_self1318"
+    },
+    {
+      "at": "2026-12-05T13:18:27+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05T13:22:09+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 88개 파일 통과, 시험 236/236개 파일 통과(PASS 5868, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05T13:22:09+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 개선안 verify 비어 있음(반영 전 → 반영 뒤 비교 대상 없음, 2026-12-05 13:18:34 반영 전 p7 폴더에 REPORT.md 없음 → 13:20 작성). 자체 확인: crosscheck.json causes 23종 합 1977 = diff_rows 1977(python 출력 '23 1977'), 보고서 원인 표 7종 1688 + 그 밖 16종 289 = 1977. 금지 표현 Grep(—, **, ⇒, 에 대한, 에 의해, 로 인해, 를 통해, 의 경우, 것으로 보인, 일 수 있, 매우, 반드시, 정확히) 0건.  · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-05T13-18-28_20261204230941SELF_claude_orch.log",
+      "sec": 127,
+      "costUsd": 1.4387996000000003,
+      "files": [
+        "Doc/vm_multi_project/p7/REPORT.md"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796444292550,
+  "autoFp": "9f76a1f452",
+  "applyStartMs": 1796444307045,
+  "aiEndMs": 1796444434924,
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 88개 파일 통과, 시험 236/236개 파일 통과(PASS 5868, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261205_self1318",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796444529004,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "Doc/vm_multi_project/p7/REPORT.md"
+    ],
+    "verify_result": "개선안 verify 비어 있음(반영 전 → 반영 뒤 비교 대상 없음, 2026-12-05 13:18:34 반영 전 p7 폴더에 REPORT.md 없음 → 13:20 작성). 자체 확인: crosscheck.json causes 23종 합 1977 = diff_rows 1977(python 출력 '23 1977'), 보고서 원인 표 7종 1688 + 그 밖 16종 289 = 1977. 금지 표현 Grep(—, **, ⇒, 에 대한, 에 의해, 로 인해, 를 통해, 의 경우, 것으로 보인, 일 수 있, 매우, 반드시, 정확히) 0건. doc_style.py 는 권한 확인으로 실행 안 됨(항목 25 담당)",
+    "note": "완료 조건 3개(교차검증 차이 1977행 원인 미분류 0, 플랜 문구 '차이 0' 미충족이라 그대로 적고 항목 26 판정 대상으로 둠 / Fact Pack 3화면 24/24 일치 / 건수 대조 차이 원인 확인), 게이트 1~6 값, 시각, 출처, 게이트 7 사용자 확인 대기를 적음. 게이트 3 결과 파일 pass false(rulesDir, P7 원인 0). 팩 selftest 7/13(판정기 원인, 20261204233547_SELF 추가 항목). 되돌리기: 파일 삭제"
+  },
+  "snap": "prop_20261204230941_SELF"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "20261204215621_SELF",
+  "at": "2026-12-04T21:56:21+09:00",
+  "ms": 1796388981246,
+  "source": "self",
+  "status": "pending",
+  "sig": "scm 계획 안 n개가 그리드 값만 달라 항목 조정 선택지가 n개 항목뿐",
+  "title": "SCM 계획 안 3개가 그리드 값만 달라 항목 조정 선택지가 1개 항목뿐",
+  "evidence": "tobe_test.json input.radioKeys.SCM = [grid], 안 NSCM+ag-grid-enterprise, NSCM+react-pivottable, NSCM+wijmo-olap. 모두 NSCM 변형",
+  "targets": [
+    "tools/VibeManager/vm-tobe-propose.js propose 안 3개 고르기(178행)"
+  ],
+  "before_after": "같은 기본 조합 변형만 3안 → 기본 조합이 다른 후보가 있으면 최소 1안은 다른 기본 조합에서 고름",
+  "verify": "propose({needs: needsFor('SCM'), scale:'M', tenancy:'single'}) 안의 base 종류 수: 지금 1(NSCM) → 기대 2 이상. 다른 기본 조합 후보가 필수 기능을 채우는지는 반영 전 미측정",
+  "rollback": "178행 선택 규칙 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204194556_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

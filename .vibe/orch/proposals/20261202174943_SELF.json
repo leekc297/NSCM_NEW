@@ -1,54 +1,116 @@
 {
- "id": "20261202174943_SELF",
- "at": "2026-12-02T17:49:43+09:00",
- "ms": 1796201383295,
- "source": "self",
- "status": "pending",
- "sig": "userrule|rn|tools/vibemanager/extension.js|runslognb와같은파일n줄orchactivationsjs",
- "title": "사용자 지시 R350 같은 문제: tools/VibeManager/extension.js:161 runs.log(212,732B)와 같은 파일 758줄 orch/activations.jsonl(44,419B)이 날짜 없는 한 파일에 계속 쌓이고 보관 정리 대",
- "evidence": "규칙 R350 \"VM 이 쓰거나 받는 로그 파일은 날짜별로 나눠 쓰고 보관 일수(orch.logKeepDays, 기본 7)가 지난 파일은 자동으로 지움\" (원래 지시 2026-12-02 16:29 \"남은 로그도 날짜별로 나누고 오래된 건 지우도록 진행해주세요\") · tools/VibeManager/extension.js:161 fs.appendFileSync(path.join(p.vibeDir, 'runs.log'), `${history.nowLocal()}\\t${id}\\t...`",
- "targets": [
-  "tools/VibeManager/extension.js",
-  "tools/VibeManager/test/t_chain_abort.js",
-  "tools/VibeManager/test/t_orch_selfcheck.js",
-  "tools/VibeManager/test/t_wb_load.js"
- ],
- "before_after": "파일 이름에 날짜를 붙여 씀(runs_<yyyymmdd>.log, activations_<yyyymmdd>.jsonl). 읽는 곳은 최근 N일 파일을 이어 읽게 바꾸고 log-retention 대상에 더함",
- "verify": "node --check tools/VibeManager/extension.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
- "rollback": "tools/VibeManager/extension.js.bak_<날짜>_self<시각>",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → VM 전환 연결 묶음으로 보류. 종전 위치 지금 묶음"
-  }
- ],
- "plain": {
-  "what": "VM 이 쓰거나 받는 로그 파일은 날짜별로 나눠 쓰고 보관 일수(orch.logKeepDays, 기본 7)가 지난 파일은 자동으로 지움 규칙을 tools/VibeManager/extension.js 에도 적용",
-  "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
-  "undo": "VMO Fixes 탭 되돌리기"
- },
- "self": true,
- "check": "S13",
- "selfKey": "S13|R350|tools/VibeManager/extension.js",
- "kind": "fix",
- "testsAdded": [
-  "tools/VibeManager/test/t_chain_abort.js",
-  "tools/VibeManager/test/t_orch_selfcheck.js",
-  "tools/VibeManager/test/t_wb_load.js"
- ],
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "VM 전환 연결",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "지금 묶음"
- },
- "autoWaitMs": 1801473984264,
- "autoTried": false
+  "id": "20261202174943_SELF",
+  "at": "2026-12-02T17:49:43+09:00",
+  "ms": 1796201383295,
+  "source": "self",
+  "status": "superseded",
+  "sig": "userrule|rn|tools/vibemanager/extension.js|runslognb와같은파일n줄orchactivationsjs",
+  "title": "사용자 지시 R350 같은 문제: tools/VibeManager/extension.js:161 runs.log(212,732B)와 같은 파일 758줄 orch/activations.jsonl(44,419B)이 날짜 없는 한 파일에 계속 쌓이고 보관 정리 대",
+  "evidence": "규칙 R350 \"VM 이 쓰거나 받는 로그 파일은 날짜별로 나눠 쓰고 보관 일수(orch.logKeepDays, 기본 7)가 지난 파일은 자동으로 지움\" (원래 지시 2026-12-02 16:29 \"남은 로그도 날짜별로 나누고 오래된 건 지우도록 진행해주세요\") · tools/VibeManager/extension.js:161 fs.appendFileSync(path.join(p.vibeDir, 'runs.log'), `${history.nowLocal()}\\t${id}\\t...`",
+  "targets": [
+    "tools/VibeManager/extension.js",
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_wb_load.js"
+  ],
+  "before_after": "파일 이름에 날짜를 붙여 씀(runs_<yyyymmdd>.log, activations_<yyyymmdd>.jsonl). 읽는 곳은 최근 N일 파일을 이어 읽게 바꾸고 log-retention 대상에 더함",
+  "verify": "node --check tools/VibeManager/extension.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/extension.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → VM 전환 연결 묶음으로 보류. 종전 위치 지금 묶음"
+    },
+    {
+      "at": "2026-12-04T15:20:54+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T15:21:01+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 81개 파일 통과, 시험 223/223개 파일 통과(PASS 5260, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 15:20:15), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261204_self1520"
+    },
+    {
+      "at": "2026-12-04T15:21:05+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T15:21:15+09:00",
+      "by": "VMO",
+      "what": "반영 도중 VMO 가 다시 시작됨(창 다시 로드). AI 편집만 되돌림 · 대상 파일 4개 · 다시 대기(실패로 세지 않음)"
+    },
+    {
+      "at": "2026-12-04T15:22:15+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T15:22:33+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 81개 파일 통과, 시험 223/223개 파일 통과(PASS 5260, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 15:20:15), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261204_self1522"
+    },
+    {
+      "at": "2026-12-04T15:22:47+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T15:25:09+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 결과 JSON 없음 · 대상 파일 4개 복원",
+      "log": ".vibe\\logs\\2026-12-04T15-22-50_claude_orch.log",
+      "sec": 134,
+      "costUsd": 1.27953,
+      "files": []
+    },
+    {
+      "at": "2026-12-04T15:27:08+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261204152707_SELF 로 다시 올림(자동 반영). 원인 반영 세션 기록 .vibe/logs/2026-12-04T15-22-50_claude_orch.log(15:22:50~15:25:09): 반영 세션이 수정 전에 node test/run_all.js 를 뒤에서 돌리고 Monitor 로 끝나기를 기다리다 15:24:48 '반영 전 시험이 도는 중이라 끝난 뒤 수정을 시작함' 문장으로 턴을 끝냄(stop_reason end_turn, exit 1). 파일 수정 0건, 결과 JSON 없음. 안의 verify 가 'node tools/VibeManager/test/run_all.js' 를 적어 반영 세션이 게이트와 같은 전체 시험을 다시 돌리게 만듦(15:21:01 게이트에서 223/223 이미 통과). 대상 누락: runs.log 를 읽는 orch-history.js:412 runsLogByDay, orch-usercheck.js:1449 wbInputs, activations.jsonl 을 읽는 orch-improve.js:144,156, orch-ladder.js:43,384, orch-selfcheck.js:272, orch-watch.js:160,612, orch-usercheck.js:967 이 target"
+    }
+  ],
+  "plain": {
+    "what": "VM 이 쓰거나 받는 로그 파일은 날짜별로 나눠 쓰고 보관 일수(orch.logKeepDays, 기본 7)가 지난 파일은 자동으로 지움 규칙을 tools/VibeManager/extension.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R350|tools/VibeManager/extension.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_wb_load.js"
+  ],
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796365332019,
+  "autoFp": "f2b86be127",
+  "applyStartMs": 1796365367909,
+  "interrupted": true,
+  "aiEndMs": 1796365505284,
+  "result": null,
+  "restored": true,
+  "repair": {
+    "at": "2026-12-04T15:27:06+09:00",
+    "decision": "revise",
+    "cause": "반영 세션 기록 .vibe/logs/2026-12-04T15-22-50_claude_orch.log(15:22:50~15:25:09): 반영 세션이 수정 전에 node test/run_all.js 를 뒤에서 돌리고 Monitor 로 끝나기를 기다리다 15:24:48 '반영 전 시험이 도는 중이라 끝난 뒤 수정을 시작함' 문장으로 턴을 끝냄(stop_reason end_turn, exit 1). 파일 수정 0건, 결과 JSON 없음. 안의 verify 가 'node tools/VibeManager/test/run_all.js' 를 적어 반영 세션이 게이트와 같은 전체 시험을 다시 돌리게 만듦(15:21:01 게이트에서 223/223 이미 통과). 대상 누락: runs.log 를 읽는 orch-history.js:412 runsLogByDay, orch-usercheck.js:1449 wbInputs, activations.jsonl 을 읽는 orch-improve.js:144,156, orch-ladder.js:43,384, orch-selfcheck.js:272, orch-watch.js:160,612, orch-usercheck.js:967 이 target",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-04T15-25-19_claude_orch.log",
+    "costUsd": 1.031291,
+    "sec": 107
+  },
+  "supersededBy": "20261204152707_SELF"
 }

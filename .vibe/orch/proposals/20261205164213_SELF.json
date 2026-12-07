@@ -1,0 +1,29 @@
+{
+  "id": "20261205164213_SELF",
+  "at": "2026-12-05T16:42:13+09:00",
+  "ms": 1796456533261,
+  "source": "self",
+  "status": "pending",
+  "sig": "selftest_all.js 의 프로젝트 종류를 맥락 해석기에서 읽기",
+  "title": "selftest_all.js 의 프로젝트 종류를 맥락 해석기에서 읽기",
+  "evidence": "C:/Projects/NSCM 에 project.json, .vibe/project.json, tools/Harness/project.json 없음(16:41 Glob 결과 0건). 이번 반영은 --kind 인자와 기본값 conversion 으로 처리함",
+  "targets": [
+    "tools/packs/selftest_all.js"
+  ],
+  "before_after": "--kind 인자, 없으면 conversion → 맥락 해석기의 kind, 없으면 conversion",
+  "verify": "node tools/packs/selftest_all.js --no-run 출력의 RESULT kind 값. 지금 conversion. 반영 뒤 기대값은 맥락 해석기 반영 전이라 미측정",
+  "rollback": ".bak 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205161939_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

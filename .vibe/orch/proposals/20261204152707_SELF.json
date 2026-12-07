@@ -1,0 +1,255 @@
+{
+  "id": "20261204152707_SELF",
+  "at": "2026-12-04T15:27:07+09:00",
+  "ms": 1796365627232,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/extension.js|runslog날짜분할n조각 rn",
+  "title": "R350 나눈 첫 조각: .vibe/runs.log 를 날짜별 runs_<yyyymmdd>.log 로 나눠 쓰고 읽는 곳 3곳을 최근 파일 이어 읽기로 바꾸고 보관 정리 대상에 더함(activations.jsonl 은 다음 조각)",
+  "evidence": "규칙 R350 'VM 이 쓰거나 받는 로그 파일은 날짜별로 나눠 쓰고 보관 일수(orch.logKeepDays, 기본 7)가 지난 파일은 자동으로 지움'(원 지시 2026-12-02 16:29). 2026-12-04 15:25 측정: .vibe/runs.log 248,885B 3,290줄 1개 파일. 쓰는 곳 extension.js:173 appendFileSync(path.join(p.vibeDir,'runs.log')), 여는 곳 extension.js:764 openTaskLog, 읽는 곳 orch-history.js:412 runsLogByDay(하루별 실행 수), orch-usercheck.js:1449 wbInputs(24시간 안 워크벤치 입력). log-retention.js:13 SERVER_LOG 이름 모양에 runs_ 파일 없음. 앞 안 20261202174943_SELF 실패 원인 = 읽는 곳 누락, verify 의 전체 시험 재실행 지시. activations.jsonl 은 개선안 효력 시각 판정(orch-improve.js:156, orch-ladder.js:43)이 7일보다 오래된 창 로드 기록을 써서 보관 일수 정리를 그대로 붙이면 효력 판정이 바뀜. 다음 조각으로 나눔. (반영 실패한 20261202174943_SELF 를 고친 안 · 원인 반영 세션 기록 .vibe/logs/2026-12-04T15-22-50_claude_orch.log(15:22:50~15:25:09): 반영 세션이 수정 전에 node test/run_all.js 를 뒤에서 돌리고 Monitor 로 끝나기를 기다리다 15:24:48 '반영 전 시험이 도는 중이라 끝난 뒤 수정을 시작함' 문장으로 턴을 끝냄(stop_reason end_turn, exit 1). 파일 수정 0건, 결과 JSON 없음. 안의 verify 가 'node tools/VibeManager/test/run_all.js' 를 적어 반영 세션이 게이트와 같은 전체 시험을 다시 돌리게 만듦(15:21:01 게이트에서 223/223 이미 통과). 대상 누락: runs.log 를 읽는 orch-history.js:412 runsLogByDay, orch-usercheck.js:1449 wbInputs, activations.jsonl 을 읽는 orch-improve.js:144,156, orch-ladder.js:43,384, orch-selfcheck.js:272, orch-watch.js:160,612, orch-usercheck.js:967 이 target)",
+  "targets": [
+    "tools/VibeManager/runs-log.js",
+    "tools/VibeManager/extension.js",
+    "tools/VibeManager/orch-history.js",
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/log-retention.js",
+    "tools/VibeManager/test/t_runs_log.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_claude_login.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_log_retention.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_decide.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_s6_group.js",
+    "tools/VibeManager/test/t_tiptheme.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_vma_restore.js",
+    "tools/VibeManager/test/t_wave_own_fail.js",
+    "tools/VibeManager/test/t_wb_free.js",
+    "tools/VibeManager/test/t_wb_load.js",
+    "tools/VibeManager/test/t_wb_vma_resume.js",
+    "tools/VibeManager/test/t_wb_vmu_twin.js"
+  ],
+  "before_after": "전: extension.js:173 이 .vibe/runs.log 한 파일에 계속 덧붙임. 읽는 곳 3곳이 그 파일 이름을 직접 씀. 보관 정리 대상 아님. 후: runs-log.js 에 fileFor(vibeDir, ms) = .vibe/runs_<yyyymmdd>.log, files(vibeDir, sinceMs) = 옛 runs.log + 날짜 파일 중 sinceMs 뒤 날짜만(이름순), readSince(vibeDir, sinceMs) = 이어 읽은 글. extension.js:173 은 fileFor 로 씀, :764 openTaskLog 는 오늘 파일(없으면 옛 runs.log)을 엶. orch-history.js:412 runsLogByDay 는 files(전체)를 이어 읽음. orch-usercheck.js:1449 wbInputs 는 24시간 안 파일만 읽고 캐시 키를 파일별 크기, 수정 시각 묶음으로 바꿈. log-retention.js candidates 에 .vibe/runs_<yyyymmdd>.log 를 이름 날짜 기준 대상 3으로 더함(오늘 파일 제외). 옛 runs.log 는 지우지 않고 읽기만 함. 반영 세션은 전체 시험(run_all.js)을 다시 돌리지 않음(VMO 게이트가 돌림). 아래 verify 의 개별 시험만 앞에서(foreground) 실행하고 결과 JSON 을 낸 뒤 끝냄.",
+  "verify": "① grep -c \"'runs.log'\" tools/VibeManager/extension.js tools/VibeManager/orch-history.js tools/VibeManager/orch-usercheck.js: 반영 전 2, 1, 1(2026-12-04 15:27 측정) → 반영 뒤 기대 0, 0, 0(runs-log.js 에만 남음) ② node tools/VibeManager/test/t_runs_log.js tools/VibeManager: 반영 전 파일 없음 → 반영 뒤 기대 통과(임시 폴더에서 날짜 두 개 걸친 기록이 runs_ 파일 2개로 나뉨, runsLogByDay 하루별 수 같음, 옛 runs.log 와 새 파일 이어 읽기, 8일 지난 runs_ 파일만 정리 대상, 오늘 파일 제외) ③ node tools/VibeManager/test/t_log_retention.js tools/VibeManager, node tools/VibeManager/test/t_offthread.js tools/VibeManager, node tools/VibeManager/test/t_orch_usercheck.js tools/VibeManager: 반영 전 PASS 수 미측정(이 진단 세션은 시험 실행 승인 없음) → 반영 뒤 기대 FAIL 0, PASS 수는 반영 전 실행값 이상",
+  "rollback": "git checkout -- tools/VibeManager/extension.js tools/VibeManager/orch-history.js tools/VibeManager/orch-usercheck.js tools/VibeManager/log-retention.js tools/VibeManager/test/t_offthread.js tools/VibeManager/test/t_orch_usercheck.js, 새 파일 runs-log.js, test/t_runs_log.js 삭제. 반영 뒤 생긴 .vibe/runs_<yyyymmdd>.log 는 날짜순으로 .vibe/runs.log 뒤에 이어 붙인 뒤 지움.",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T15:27:45+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T15:29:15+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 81개 파일 통과, 시험 223/223개 파일 통과(PASS 5262, FAIL 0)(시험 다시 잼: 앞 S2 도중 변경(VM 파일 변경)), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261204_self1527"
+    },
+    {
+      "at": "2026-12-04T15:29:18+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04 15:35:00",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-04T15:36:30+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 82개 파일 통과, 시험 224/224개 파일 통과(PASS 5273, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 5개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 extension.js, log-retention.js, orch-history.js, orch-usercheck.js, runs-log.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-04 15:36:31",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261204153630_SELF"
+    },
+    {
+      "at": "2026-12-04T15:36:31+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 3건. 2026-12-04 15:34 실행. node --check runs-log.js, extension.js, orch-history.js, orch-usercheck.js, log-retention.js, test/t_runs_log.js 오류 0(SYNTAX_OK). ① grep 2,1,1 → 0,0,0. ② t_runs_log ALL PASS(11건). ③ t_log_retention 14→14, t_offthread 15→15, t_orch_usercheck 531→531, FAIL 0. doc_style --quiet(15: · 변경 13개 파일 · 대상 목록 밖 변경 7개: Doc/_doc_style/orch-usercheck.js.style.csv, Doc/verify/_PROMPT_CATALOG/llm_usage.csv, Doc/verify/_llm_usage.csv, tools/Harness/gate_baseline.tsv, tools/VibeManager/CHANGELOG.md, tools/VibeManager/test/t_wb_donemark.js",
+      "log": ".vibe\\logs\\2026-12-04T15-29-21_claude_orch.log",
+      "sec": 336,
+      "costUsd": 1.7926960000000003,
+      "files": [
+        "Doc/_doc_style/orch-usercheck.js.style.csv",
+        "Doc/verify/_PROMPT_CATALOG/llm_usage.csv",
+        "Doc/verify/_llm_usage.csv",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/extension.js",
+        "tools/VibeManager/log-retention.js",
+        "tools/VibeManager/orch-history.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_wb_donemark.js",
+        "tools/VibeManager/media/vibe-done.svg",
+        "tools/VibeManager/runs-log.js",
+        "tools/VibeManager/test/t_runs_log.js"
+      ]
+    },
+    {
+      "at": "2026-12-04T15:38:03+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-04T15:36:53+09:00"
+    }
+  ],
+  "newFiles": [
+    "tools/VibeManager/runs-log.js",
+    "tools/VibeManager/test/t_runs_log.js"
+  ],
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R350|tools/VibeManager/extension.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_claude_login.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_json_retry.js",
+    "tools/VibeManager/test/t_log_retention.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_decide.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_ledger.js",
+    "tools/VibeManager/test/t_orch_plans.js",
+    "tools/VibeManager/test/t_orch_propstate.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_eligible.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_orch_viewlist.js",
+    "tools/VibeManager/test/t_orch_vision.js",
+    "tools/VibeManager/test/t_s6_group.js",
+    "tools/VibeManager/test/t_tiptheme.js",
+    "tools/VibeManager/test/t_u33_consult.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_vma_restore.js",
+    "tools/VibeManager/test/t_wave_own_fail.js",
+    "tools/VibeManager/test/t_wb_free.js",
+    "tools/VibeManager/test/t_wb_load.js",
+    "tools/VibeManager/test/t_wb_vma_resume.js",
+    "tools/VibeManager/test/t_wb_vmu_twin.js"
+  ],
+  "repairOf": "20261202174943_SELF",
+  "repairRoot": "20261202174943_SELF",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796365662812,
+  "autoFp": "7ba96e6741",
+  "applyStartMs": 1796365758410,
+  "aiEndMs": 1796366097048,
+  "verifyJudge": {
+    "at": "2026-12-04T15:35:00+09:00",
+    "verified": true,
+    "text": "실행 통과 3건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 82개 파일 통과, 시험 224/224개 파일 통과(PASS 5273, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261204_self1527",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "extension.js",
+    "log-retention.js",
+    "orch-history.js",
+    "orch-usercheck.js",
+    "runs-log.js"
+  ],
+  "appliedMs": 1796366190143,
+  "synced": [
+    "extension.js",
+    "log-retention.js",
+    "orch-history.js",
+    "orch-usercheck.js",
+    "runs-log.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "grep -c \"'runs.log'\" extension.js orch-history.js orch-usercheck.js: 반영 전 2, 1, 1(15:29:30) → 반영 뒤 0, 0, 0. runs-log.js 1(LEGACY 상수)"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_runs_log.js tools/VibeManager: 반영 전 파일 없음 → 반영 뒤 PASS 11, FAIL 0, ALL PASS(날짜 두 개 = 파일 2개, 하루별 수 = 옛 한 파일 결과와 같음, 옛 runs.log + 새 파일 이어 읽기, 8일 지난 runs_20261203.log 만 정리 대상, 7일 지난 파일과 오늘 파일, 옛 runs.log 제외)"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "t_log_retention PASS 14 → 14, t_offthread PASS 15 → 15, t_orch_usercheck PASS 531 → 531, 세 시험 FAIL 0, ALL PASS(반영 전 15:30~15:32, 반영 뒤 15:34 실행)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/runs-log.js",
+      "tools/VibeManager/extension.js",
+      "tools/VibeManager/orch-history.js",
+      "tools/VibeManager/orch-usercheck.js",
+      "tools/VibeManager/log-retention.js",
+      "tools/VibeManager/test/t_runs_log.js"
+    ],
+    "verify_result": "2026-12-04 15:34 실행. node --check runs-log.js, extension.js, orch-history.js, orch-usercheck.js, log-retention.js, test/t_runs_log.js 오류 0(SYNTAX_OK). ① grep 2,1,1 → 0,0,0. ② t_runs_log ALL PASS(11건). ③ t_log_retention 14→14, t_offthread 15→15, t_orch_usercheck 531→531, FAIL 0. doc_style --quiet(15:34:32): runs-log.js 위반 0, extension.js 위반 0, orch-history.js 위반 0, orch-usercheck.js 위반 0, log-retention.js 위반 0, t_runs_log.js 위반 0(반영 전 0,0,0,0,0 에서 늘지 않음)",
+    "note": "옛 .vibe/runs.log 는 지우지 않고 읽기만 함. 학습(collectPrompts)은 학습 시작 시각부터 읽어 24시간보다 오래된 입력도 종전처럼 짝을 찾음. 24시간 검사는 24시간 안 파일만 읽음. 시험 파일 targets 는 옛 runs.log 를 계속 읽어 고칠 필요 없었음. run_all.js 전체 시험은 VMO 게이트에 맡겨 돌리지 않음. activations.jsonl 은 개선안대로 다음 조각.",
+    "followups": [
+      {
+        "title": "t_project_roundtrip.js 의 NSCM .vibe 변경 없음 확인이 날짜 파일 runs_<yyyymmdd>.log 를 보지 않음",
+        "evidence": "tools/VibeManager/test/t_project_roundtrip.js:46 add(path.join(v, 'runs.log')) 만 sha 비교. 반영 뒤 VM 은 runs_<yyyymmdd>.log 에 씀",
+        "targets": [
+          "tools/VibeManager/test/t_project_roundtrip.js"
+        ],
+        "before_after": "전: 옛 runs.log 만 비교. 후: require('../runs-log').files(v, 0) 전체를 비교 목록에 더함",
+        "verify": "node tools/VibeManager/test/t_project_roundtrip.js tools/VibeManager: 반영 전 미측정 → 기대 통과, 비교 파일 수 = 종전 + runs_ 파일 수",
+        "rollback": "git checkout -- tools/VibeManager/test/t_project_roundtrip.js",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204152707_SELF",
+  "effectiveMs": 1796366213863,
+  "effectiveAt": "2026-12-04T15:36:53+09:00"
+}

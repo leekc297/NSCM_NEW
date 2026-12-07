@@ -26,8 +26,8 @@ rv.ROOT = root; os.environ.pop('VERIFY_SKIP_SELFCHECK', None)
 class Bad: returncode = 1; stdout = new.replace('@@', chr(10)); stderr = ''
 subprocess.run = lambda *a, **k: Bad
 sys.argv = ['run_verify.py', 'ZZZ0001']
-rc = rv.main(); sys.stdout.flush(); os._exit(rc)
-`);
+rc = rv.engine_gate(); sys.stdout.flush(); os._exit(rc)
+`);  // 개선안 20261204164535_SELF: run_verify main() 순서가 소스 받기 → 진입 확인 → 엔진 점검으로 바뀌어 점검 전 시험 데이터 구간 잠금(Doc/e2e)이 먼저 돌므로 점검 함수 engine_gate() 를 직접 부름
 const gateOut = text => { const r = cp.spawnSync('python', [py, path.join(repo, 'tools', 'Harness', 'verify'), root, text], { encoding: 'utf8', env: Object.assign({}, process.env, { PYTHONIOENCODING: 'utf-8', PYTHONUTF8: '1' }), timeout: 60000, windowsHide: true }); return { rc: r.status, out: r.stdout || '', err: r.stderr || '' }; };
 const failOf = o => o.out.split(/\r?\n/).filter(s => s.startsWith('[FAIL]'));
 const G1 = gateOut('[selfcheck] full · GEN_SMOKE 2(신규 2)@@  [신규 실패] GEN_SMOKE: MS1 기준 화면 DMF0004 이 바뀜@@  [신규 실패] GEN_SMOKE: MS2');

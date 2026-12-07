@@ -1,41 +1,120 @@
 {
- "id": "20261203055421_SELF",
- "at": "2026-12-03T05:54:21+09:00",
- "ms": 1796244861491,
- "source": "self",
- "status": "pending",
- "sig": "package.json keywords lges 설정 설명의 종전 기본 폴더 c projects nscm 문구",
- "title": "package.json keywords 'LGES', 설정 설명의 종전 기본 폴더 'C:\\Projects\\NSCM' 문구",
- "evidence": "tools/VibeManager/package.json 20줄 keywords 'LGES', 370줄 description '종전 기본 폴더(Windows C:\\\\Projects\\\\NSCM)'",
- "targets": [
-  "tools/VibeManager/package.json"
- ],
- "before_after": "keywords 'LGES' 삭제. 370줄은 기본 폴더 해석 코드가 그 경로를 쓰면 유지, 아니면 문구 수정(코드 확인 필요)",
- "verify": "node -e require package.json, S4 정의 정합",
- "rollback": "문구 되돌리기",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
-  }
- ],
- "self": true,
- "check": "FU",
- "selfKey": "FU|20261203031528_SELF",
- "kind": "fix",
- "autoWaitMs": 1801473984264,
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "보완",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "미룬 항목"
- },
- "autoTried": false
+  "id": "20261203055421_SELF",
+  "at": "2026-12-03T05:54:21+09:00",
+  "ms": 1796244861491,
+  "source": "self",
+  "status": "applied",
+  "sig": "package.json keywords lges 설정 설명의 종전 기본 폴더 c projects nscm 문구",
+  "title": "package.json keywords 'LGES', 설정 설명의 종전 기본 폴더 'C:\\Projects\\NSCM' 문구",
+  "evidence": "tools/VibeManager/package.json 20줄 keywords 'LGES', 370줄 description '종전 기본 폴더(Windows C:\\\\Projects\\\\NSCM)'",
+  "targets": [
+    "tools/VibeManager/package.json"
+  ],
+  "before_after": "keywords 'LGES' 삭제. 370줄은 기본 폴더 해석 코드가 그 경로를 쓰면 유지, 아니면 문구 수정(코드 확인 필요)",
+  "verify": "node -e require package.json, S4 정의 정합",
+  "rollback": "문구 되돌리기",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → 보완 묶음으로 보류. 종전 위치 미룬 항목"
+    },
+    {
+      "at": "2026-12-04T13:58:58+09:00",
+      "by": "사용자 지시 2026-12-04 BATCH JOB 점검 반영",
+      "what": "프로젝트 도입 항목이라 보완 묶음에서 지금 BATCH JOB B20261203_REGROUP_PV 의 다음 차례(20261201090237_SELF 뒤)로 옮김"
+    },
+    {
+      "at": "2026-12-04 19:22:07",
+      "by": "VMO(사건 20261204_150322_R12_ALL)",
+      "what": "13:58 BATCH JOB 이동 때 남은 보류 대기 시각(autoWaitMs 1801473984264, 2027-02-01 18:26)과 보류 문구를 지움. orch-batch.js:298 보류 해제와 같은 처리. 되돌리기 = .vibe/orch/proposals/20261203055421_SELF.json.bak_20261204_orch"
+    },
+    {
+      "at": "2026-12-04T19:24:45+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T19:24:51+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 82개 파일 통과, 시험 229/229개 파일 통과(PASS 5393, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:17:20), 정의 정합 통과 · 백업 태그 20261204_self1924"
+    },
+    {
+      "at": "2026-12-04T19:24:55+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T19:26:59+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 82개 파일 통과, 시험 229/229개 파일 통과(PASS 5393, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 1개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-04T19:26:59+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 게이트 판정 1건. node -e \"const p=require('./package.json');console.log('ok',p.keywords.length,p.keywords.includes('LGES'))\" 반영 전 2026-12-04 19:25:05 'ok 5 true' → 반영 뒤 19:25:13 'ok 4 false'. git diff --stat: package.json 1 insertion, 2 deletions. · 변경 2개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/WORKLOG.md",
+      "log": ".vibe\\logs\\2026-12-04T19-24-55_20261203055421SELF_claude_orch.log",
+      "sec": 26,
+      "costUsd": 0.46872,
+      "files": [
+        "tools/VibeManager/WORKLOG.md",
+        "tools/VibeManager/package.json"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261203031528_SELF",
+  "kind": "fix",
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796379883621,
+  "autoFp": "fcabb464e0",
+  "applyStartMs": 1796379895007,
+  "aiEndMs": 1796379922466,
+  "verifyJudge": {
+    "at": "2026-12-04T19:25:26+09:00",
+    "verified": true,
+    "text": "게이트 판정 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 82개 파일 통과, 시험 229/229개 파일 통과(PASS 5393, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261204_self1924",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796380019355,
+  "synced": [
+    "package.json"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/package.json"
+    ],
+    "verify_result": "node -e \"const p=require('./package.json');console.log('ok',p.keywords.length,p.keywords.includes('LGES'))\" 반영 전 2026-12-04 19:25:05 'ok 5 true' → 반영 뒤 19:25:13 'ok 4 false'. git diff --stat: package.json 1 insertion, 2 deletions.",
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node -e require package.json 반영 전후 실행, 반영 전 ok 5 true, 반영 뒤 ok 4 false. 정의 정합 검사는 VMO 반영 뒤 게이트가 판정하므로 실행하지 않음"
+      }
+    ],
+    "note": "keywords 'LGES' 삭제. 383줄(개선안 기재 370줄) 설명의 종전 기본 폴더 문구는 유지함. extension.js:76, vibe-ctx.js:98 이 Windows 기본 폴더로 'C:\\Projects\\NSCM' 을 씀. 개선안 조건 '코드가 그 경로를 쓰면 유지' 에 해당함.",
+    "followups": []
+  },
+  "snap": "prop_20261203055421_SELF"
 }

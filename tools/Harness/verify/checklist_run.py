@@ -31,6 +31,21 @@ except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.ab
 csv.field_size_limit(10 ** 8)
 WORK = ('엔진', '대조표', '판단', '자동')
 RC_BLOCKED = 13   # run_verify 엔진 점검 차단(2026-12-01 개선안 20261130215841_VISION_2) — 재시도, 미검증 분류를 하지 않고 이 코드로 끝냄
+# 개선안 20261205161953_SELF: 프로젝트 종류 대상 아님 행(근거 신규 프로젝트, 플랜 3.8.2) = 미검증 처리 대상, 해소 원장 열린 행에서 뺌. NSCM(전환) = 해당 행 0
+PROJECT_NA_REF = '대상 아님(프로젝트 종류)'
+PROJECT_NA_TAG = '[대상 아님 · 신규 프로젝트]'
+
+
+def project_na(r):
+    """원장·분류 행이 프로젝트 종류 대상 아님인지(unverified_resolve.project_na 와 같은 기준)"""
+    ev = r.get('evidence') or ''
+    return (r.get('tobe_ref') or '') == PROJECT_NA_REF or PROJECT_NA_TAG in ev or ('대상 아님' in ev and '플랜 3.8.2' in ev)
+
+
+def pna_note(j):
+    """unverified_triage.json after.project_na → 끝 줄에 붙일 문구(0 이면 빈 글자)"""
+    n = ((j or {}).get('after') or {}).get('project_na') or 0
+    return f' · {PROJECT_NA_REF} {n}행(미검증에서 뺌)' if n else ''
 
 
 # 2026-11-26 개선안 20261126083525_SELF_3(R234): 하위 단계(수정분 범위 결정, 측정, 미검증 분류, 문서 생성)마다 시작 시각과 소요를
@@ -73,7 +88,7 @@ def recheck_plan(mid):
     p = os.path.join(ROOT, 'Doc', 'verify', mid, 'unverified_triage.csv')
     if not os.path.exists(p):
         return [], [], [], '미검증 분류 결과 없음'
-    rows = [r for r in csv.DictReader(open(p, encoding='utf-8-sig')) if r.get('actor') in WORK]
+    rows = [r for r in csv.DictReader(open(p, encoding='utf-8-sig')) if r.get('actor') in WORK and not project_na(r)]
     if not rows:
         return [], [], [], '처리 대상 0행'
     return plan_rows(rows)
@@ -135,7 +150,7 @@ def recheck_rules(mid):
     p = os.path.join(ROOT, 'Doc', 'verify', mid, 'unverified_triage.csv')
     if not os.path.exists(p):
         return [], '미검증 분류 결과 없음'
-    rows = [r for r in csv.DictReader(open(p, encoding='utf-8-sig')) if r.get('actor') in WORK]
+    rows = [r for r in csv.DictReader(open(p, encoding='utf-8-sig')) if r.get('actor') in WORK and not project_na(r)]
     if not rows:
         return [], '처리 대상 0행'
     blk = [r for r in rows if r.get('source') == 'ASIS_DIFF' or (r.get('row_id') or '').startswith(('EG-', 'ES-'))]
@@ -156,7 +171,7 @@ def settle_state(mid, kind, rc):
         j = {}
     act = j.get('actionable')
     try:
-        rows = [r for r in csv.DictReader(open(os.path.join(vd, 'unverified_triage.csv'), encoding='utf-8-sig')) if r.get('actor') in WORK]
+        rows = [r for r in csv.DictReader(open(os.path.join(vd, 'unverified_triage.csv'), encoding='utf-8-sig')) if r.get('actor') in WORK and not project_na(r)]
     except OSError:
         rows = []
     if rc == RC_BLOCKED:   # 측정 전 차단이라 지난 분류 값으로 통과시키지 않음
@@ -193,6 +208,8 @@ def wl_refresh(mid):
         w['row_id'] = remap(w['row_id']); r = led.get(w['row_id'])
         if w['state'] == 'open' and w['kind'] != 'AI후보' and r is not None and (r.get('result') or '') not in ('ERROR', ''):
             w['state'] = 'closed'; w['closed_by'] = w.get('closed_by') or '원장 판정'; w['result'] = r.get('result') or ''
+        elif w['state'] == 'open' and w['kind'] != 'AI후보' and r is not None and project_na(r):   # 개선안 20261205161953_SELF
+            w['state'] = 'closed'; w['closed_by'] = PROJECT_NA_REF; w['result'] = r.get('result') or ''
     return rows, U.wl_write(mid, rows, meta)
 
 
@@ -327,7 +344,7 @@ def main():
         try:
             j = json.load(open(os.path.join(ROOT, 'Doc', 'verify', mid, 'unverified_triage.json'), encoding='utf-8')); af = j.get('after') or {}
             print(f"[{'OK' if not j.get('actionable') else 'INFO'}] 끝 상태: 미검증 {af.get('total')}행 · 처리 대상 {j.get('actionable')}" + (' (같은 보완으로 더 줄지 않아 반복을 멈춤)' if j.get('stalled') else '')
-                  + f" · 권장안 적용 {af.get('recommended', 0)} · 사람 확인 {j.get('human')} · 보완 대기 {af.get('blocked', 0)} · 집계 {af.get('aggregate', 0)}", flush=True)
+                  + f" · 권장안 적용 {af.get('recommended', 0)} · 사람 확인 {j.get('human')} · 보완 대기 {af.get('blocked', 0)} · 집계 {af.get('aggregate', 0)}" + pna_note(j), flush=True)
         except (OSError, ValueError):
             pass
         return rc_d
@@ -456,6 +473,9 @@ def main():
         rc = run_rv([])
     if rc == RC_BLOCKED:
         print(f'[ERROR] 엔진 점검 차단(rc {rc}) → 재시도, 미검증 분류, 재측정 없이 끝냄. 검증 도구를 고친 뒤 다시 실행', flush=True)
+    elif entry_failed(rc, mid, started):
+        # 2026-12-04 개선안 20261202140851_INC: 진입 확인 실패(rc 7, 멈춘 단계 진입 확인)는 원장이 직전 판으로 남아 있어도 분류하지 않음(이번 측정 없음)
+        print(f'[INFO] 미검증 분류 건너뜀: CheckList 측정 rc={rc}, 멈춘 단계 진입 확인(Doc/verify/{mid}/run_verify.result.json). 원장은 직전 판. 원인은 위 [진입 실패] 줄', flush=True)
     elif skip_resolve(rc, mid):
         # 2026-12-02 사건 20261202_140229_R1_SSP0046: run_verify 가 진입 실패(rc 7)로 원장을 못 만든 채 끝났는데 미검증 분류를 돌려
         #   '[ERROR] 원장 없음' 이 마지막 실패 줄이 되어 사건 제목이 실제 원인(진입 실패)을 가렸다 → 원장이 없으면 분류를 건너뜀(INFO)
@@ -487,7 +507,7 @@ def main():
             pass
     try:
         j = json.load(open(os.path.join(ROOT, 'Doc', 'verify', mid, 'unverified_triage.json'), encoding='utf-8'))
-        print(f"[{'OK' if not j.get('actionable') else 'INFO'}] 미검증 {j['after']['total']}행 · 처리 대상 {j.get('actionable')} · 사람 확인 {j.get('human')} · 결정 목록 {j['after'].get('decide', 0)} · 보완 대기 {j['after'].get('blocked', 0)} · 집계 {j['after'].get('aggregate')}", flush=True)
+        print(f"[{'OK' if not j.get('actionable') else 'INFO'}] 미검증 {j['after']['total']}행 · 처리 대상 {j.get('actionable')} · 사람 확인 {j.get('human')} · 결정 목록 {j['after'].get('decide', 0)} · 보완 대기 {j['after'].get('blocked', 0)} · 집계 {j['after'].get('aggregate')}" + pna_note(j), flush=True)
     except (OSError, ValueError, KeyError):
         pass
     el = effect_line(mid, started)
@@ -501,6 +521,18 @@ def skip_resolve(rc, mid):
     return rc not in (0, None) and not os.path.isfile(os.path.join(ROOT, 'Doc', 'verify', mid, 'verify_ledger.csv'))
 
 
+def entry_failed(rc, mid, started):
+    """2026-12-04 개선안 20261202140851_INC: rc 7 이고 이 실행 시작 이후 run_verify.result.json 멈춘 단계가 '진입 확인'이면 True(판정 단계 실패 7 과 나눔)"""
+    if rc != 7:
+        return False
+    try:
+        j = json.load(open(os.path.join(ROOT, 'Doc', 'verify', mid, 'run_verify.result.json'), encoding='utf-8'))
+        st = datetime.datetime.strptime(j.get('started') or '', '%Y-%m-%d %H:%M:%S')
+        return j.get('stop_step') == '진입 확인' and st >= datetime.datetime.strptime(started, '%Y-%m-%d %H:%M:%S')
+    except (OSError, ValueError, TypeError):
+        return False
+
+
 def selftest():
     """2026-12-01 개선안 20261130215841_VISION_2: 가짜 run_verify, unverified_resolve 로 13(엔진 점검 차단)과 3(잴 시험 없음) 갈래 시험. 임시 폴더만 씀"""
     import contextlib, io, shutil, tempfile
@@ -512,18 +544,21 @@ def selftest():
         print('PASS' if c else 'FAIL', n, '' if c else x); ok &= bool(c)
     d = tempfile.mkdtemp(); sv = (HERE, ROOT, list(sys.argv), list(sys.path), dict(TM)); mid = 'ZZZ0001'
     vd = os.path.join(d, 'Doc', 'verify', mid); lg = os.path.join(d, 'calls.txt')
-    ev = {k: os.environ.pop(k, None) for k in ('VM_RESUME', 'VERIFY_SKIP_DOCS', 'FAKE_RV_ONLY', 'FAKE_RV_FULL')}
+    ev = {k: os.environ.pop(k, None) for k in ('VM_RESUME', 'VERIFY_SKIP_DOCS', 'FAKE_RV_ONLY', 'FAKE_RV_FULL', 'FAKE_RV_STOP')}
     old_m = {k: sys.modules.pop(k, None) for k in ('delta_scope', 'unverified_resolve')}
 
     def w(name, text):
         with open(os.path.join(d, name), 'w', encoding='utf-8') as f:
             f.write(text)
 
-    def case(opts, only, full, acts=2, ledger=True):
-        """(종료 코드, run_verify 호출 목록, 분류 호출 수, unverified_settle.json)"""
+    def case(opts, only, full, acts=2, ledger=True, stop='', old_stop=''):
+        """(종료 코드, run_verify 호출 목록, 분류 호출 수, unverified_settle.json) · stop = 가짜 run_verify 가 이번 실행 result.json 에 적는 멈춘 단계, old_stop = 지난 실행 result.json"""
         shutil.rmtree(vd, ignore_errors=True); os.makedirs(vd)
         if ledger:
             w(os.path.join('Doc', 'verify', mid, 'verify_ledger.csv'), 'row_id\n')
+        if old_stop:
+            json.dump({'state': 'failed', 'started': '2000-01-01 00:00:00', 'stop_step': old_stop}, open(os.path.join(vd, 'run_verify.result.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+        os.environ['FAKE_RV_STOP'] = stop
         if os.path.exists(lg):
             os.remove(lg)
         json.dump({'actionable': acts, 'stalled': False, 'continue': 1, 'human': 0, 'after': {'total': 2}}, open(os.path.join(vd, 'unverified_triage.json'), 'w', encoding='utf-8'))
@@ -542,7 +577,9 @@ def selftest():
         return rc, [x for x in ls if x.startswith('rv')], sum(x.startswith('ur') for x in ls), st
     try:
         HERE = ROOT = d
-        w('run_verify.py', f"import os, sys\nopen({lg!r}, 'a', encoding='utf-8').write('rv ' + ' '.join(sys.argv[2:]) + '\\n')\nsys.exit(int(os.environ['FAKE_RV_ONLY' if '--only' in sys.argv else 'FAKE_RV_FULL']))\n")
+        w('run_verify.py', f"import os, sys, json, time\nopen({lg!r}, 'a', encoding='utf-8').write('rv ' + ' '.join(sys.argv[2:]) + '\\n')\n"
+                           f"if os.environ.get('FAKE_RV_STOP'):\n    json.dump({{'state': 'failed', 'started': time.strftime('%Y-%m-%d %H:%M:%S'), 'stop_step': os.environ['FAKE_RV_STOP']}}, open({os.path.join(vd, 'run_verify.result.json')!r}, 'w', encoding='utf-8'), ensure_ascii=False)\n"
+                           f"sys.exit(int(os.environ['FAKE_RV_ONLY' if '--only' in sys.argv else 'FAKE_RV_FULL']))\n")
         w('unverified_resolve.py', f"def wl_read(mid):\n    return [], {{}}\n\n\nif __name__ == '__main__':\n    open({lg!r}, 'a', encoding='utf-8').write('ur\\n')\n")
         w('delta_scope.py', "def decide(mid):\n    return {'mode': 'partial', 'rules': ['A1'], 'stages': [], 'stage_rules': [], 'why': '시험'}\n")
         for nm, opts in (('전체', []), ('수정분', ['--delta']), ('재수행', ['--recheck']), ('해소 확인', ['--settle']), ('문서', ['--docs'])):
@@ -566,6 +603,13 @@ def selftest():
         chk('다른 실패 7(원장 있음): 종전대로 분류 1회', r[0] == 7 and r[2] == 1, str(r[:3]))
         r = case([], 0, 7, ledger=False)
         chk('진입 실패 7(원장 없음, 사건 20261202_140229_R1_SSP0046): 분류 0회, 종료 코드 7', r[0] == 7 and len(r[1]) == 1 and r[2] == 0, str(r[:3]))
+        # 2026-12-04 개선안 20261202140851_INC: 종료 코드 7 갈래 = 진입 확인 실패(멈춘 단계 진입 확인)와 판정 실패
+        r = case([], 0, 7, stop='진입 확인')
+        chk('진입 확인 실패 7(원장 직전 판 있음, 멈춘 단계 진입 확인): 분류 0회, 종료 코드 7', r[0] == 7 and len(r[1]) == 1 and r[2] == 0, str(r[:3]))
+        r = case([], 0, 7, stop='판정(judge)')
+        chk('판정 실패 7(원장 있음, 멈춘 단계 판정): 종전대로 분류 1회', r[0] == 7 and r[2] == 1, str(r[:3]))
+        r = case([], 0, 7, old_stop='진입 확인')
+        chk('지난 실행의 진입 확인 기록(이번 실행 전 시각) + 이번 7: 종전대로 분류 1회', r[0] == 7 and r[2] == 1, str(r[:3]))
         r = case([], 0, 0, ledger=False)
         chk('정상 0(원장 없음): 분류 1회(종전과 같음)', r[0] == 0 and r[2] == 1, str(r[:3]))
         r = case([], 0, 0)

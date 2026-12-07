@@ -1,0 +1,31 @@
+{
+  "id": "20261205141940_INC",
+  "at": "2026-12-05T14:19:40+09:00",
+  "ms": 1796447980538,
+  "source": "incident",
+  "status": "pending",
+  "sig": "ai 를 쓰지 않는 사건 처리 rn rn rn rn 를 ai 자리 대기 밖 즉시 처리로 분리 n_self 와 같음",
+  "title": "AI 를 쓰지 않는 사건 처리(R6, R7, R8, R9)를 AI 자리 대기 밖 즉시 처리로 분리(20261204030244_SELF 와 같음)",
+  "evidence": "orch-agent.js:513 busy 대기, :518 yieldInc 양보, :531 codeAction, :630 yieldInc 가 R6 도 batchYield 대상. 사건 20261205_034841_R6_ALL 생성 03:48:41, 8080 up 03:48:59, 첫 조치 14:17:09. 진단 사다리 묶음 L3|usercheck|U3",
+  "targets": [
+    "tools/VibeManager/orch-agent.js"
+  ],
+  "before_after": "20261204030244_SELF 와 같음",
+  "verify": "20261204030244_SELF 의 verify(t_orch_batch_yield.js 재현 시험, 12월 R6~R9 사건 첫 VMO 기록까지 120분 초과 0건)에 이번 사건 줄을 사례로 더함. 반영 전 이번 사건 421분 → 반영 뒤 기대: 같은 조건(BATCH JOB 반영 중 R6, 포트 up)에서 1분 안에 resolved",
+  "rollback": "orch-agent.js 를 반영 전 백업으로 되돌림",
+  "impact": "",
+  "level": "L3",
+  "levelWhy": "AI 를 쓰지 않는 사건 처리가 AI 자리 대기로 오래 열린 사례 5건(20261203_134320_R6_ALL 792분, 20261203_224251_R6_ALL, 20261203_235532_R7_ALL, 20261203_185814_R9_SCP0005, 이번 20261205_034841_R6_ALL 421분). 같은 원인 2건 이상",
+  "incident": "20261205_105006_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-05 14:30:34",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801632634786,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

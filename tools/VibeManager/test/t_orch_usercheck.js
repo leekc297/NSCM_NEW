@@ -249,6 +249,13 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
   chk('noteUi 받은 최신 활동이 원본보다 3시간 앞 = 기록', (uc.noteUi({ tab: 'prop', received: 1, newestMs: now - 200 * M }) || {}).gapMs > 60000);
   chk('U8 화면 표시 누락 = 실패', has(run(), 'U8'));
   fs.rmSync(path.join(vibeDir, 'orch', 'usercheck', 'ui.json')); chk('noteUi 최신까지 받음 = 기록 없음', (uc.noteUi({ tab: 'prop', received: 1, newestMs: now - 4 * M }) || {}).gapMs <= 60000 && !has(run(), 'U8'));
+  // 개선안 20261202091417_SELF: 누락 종류 kind(cut = 보낸 목록 밖, time = 보냈지만 화면 시각 다름)
+  { const uiF = path.join(vibeDir, 'orch', 'usercheck', 'ui.json'); const lastMiss = () => { const u = JSON.parse(fs.readFileSync(uiF, 'utf8')); return (u.miss || []).slice(-1)[0] || {}; };
+    fs.rmSync(uiF, { force: true }); uc.noteSent('prop', ['P1']); uc.noteUi({ tab: 'prop', received: 1, newestMs: now - 200 * M });
+    const m1 = lastMiss(); chk('U8 ① noteSent 에 없는 id 가 원본 최신 = miss.kind cut', m1.kind === 'cut' && m1.srcId === 'P9' && run().some(i => i.uid === 'U8' && /원인 종류 cut/.test(i.detail)), JSON.stringify(m1));
+    fs.rmSync(uiF, { force: true }); uc.noteSent('prop', ['P1', 'P9']); uc.noteUi({ tab: 'prop', received: 2, newestMs: now - 20 * M });
+    const m2 = lastMiss(); chk('U8 ② noteSent 에 있는 id, 화면 시각 10분 이상 늦음 = miss.kind time', m2.kind === 'time' && m2.gapMs >= 10 * M && run().some(i => i.uid === 'U8' && /원인 종류 time/.test(i.detail)), JSON.stringify(m2));
+    fs.rmSync(uiF, { force: true }); }
   PROP = [];
   // U9 R14 미해결 · 기록 불일치
   INC = [{ id: 'S1', rule: 'R14', screen: 'SCP0005', status: 'acting', ms: now - 5 * M, title: '중지 뒤 계속 실행' }];
@@ -720,6 +727,10 @@ const run = () => uc.check().items; const has = (items, uid, re) => items.some(i
     chk('UI_PENDING 은 batchRunShown 1종 이하', !Object.keys(uc.UI_PENDING).some(k => k !== 'batchRunShown'), JSON.stringify(uc.UI_PENDING)); }
   for (const n of ['jobs.js', 'workbench.js']) chk(`${n} 핸들러 orch:uiStat → noteUi`, SRC[n].split(/\r?\n/).some(ln => /case 'orch:uiStat'/.test(ln) && /noteUi\(m\)/.test(ln)));
   chk('생산자 검사 원본 = 빠짐 0', producerMiss(SRC).length === 0, producerMiss(SRC).join());
+  // U34 생산자(개선안 20261201212329_SELF): jobs.js job 송출 줄이 barIds 를 싣고, paintRunBar 가 그린 작업 ID 를 담아 다시 보냄
+  { const barOk = s => { const L = s.split(/\r?\n/); return L.some(ln => /uiStat\(\s*'job'/.test(ln) && /barIds\s*:/.test(ln)) && L.some(ln => /^function paintRunBar\(/.test(ln) && /BARIDS\s*=/.test(ln) && /jobStat\(\)/.test(ln)); };
+    chk('U34 jobs.js job 송출 줄 barIds + paintRunBar 재송출', barOk(SRC['jobs.js']));
+    chk('U34 barIds 지운 사본 = FAIL', !barOk(SRC['jobs.js'].replace(/barIds\s*:/g, 'bx:'))); }
   { const strip = tab => { const c = Object.assign({}, SRC); for (const n of WV) c[n] = c[n].split(/\r?\n/).filter(ln => !sendRe(tab).test(ln)).join('\n'); return c; };
     const res = ['job', 'scr', 'wb', 'batch'].map(tab => ({ tab, miss: producerMiss(strip(tab)) }));
     chk('생산자 검사 송출 줄 지운 사본 = 4종 FAIL', res.every(x => x.miss.length >= 1 && x.miss.every(v => v.endsWith(`:${x.tab}`))), JSON.stringify(res)); }

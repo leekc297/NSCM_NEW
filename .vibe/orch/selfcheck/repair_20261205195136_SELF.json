@@ -1,0 +1,33 @@
+{
+ "proposal": {
+  "id": "20261205195136_SELF",
+  "title": "게이트 1~6 측정(전경 실행)",
+  "evidence": "플랜 4.3절 443~449줄. P6 측정 방식 p6/REPORT.md 2절 37번. 지난 반영(19:48:16 로그)은 run_p11.py 를 백그라운드로 띄우고 턴을 끝내 측정이 '시작 1'에서 끊김. P7 같은 측정 4분 18초(13:00:06~13:04:24, %TEMP%/p7_gates/gates.log). %TEMP%/p11_gates 의 mk_p11.py, p11_changed.py, p11_gates.py, p11_gate6.py, run_p11.py 는 19:49 작성, py_compile 통과 기록 있음 (반영 실패한 20261205162012_SELF 를 고친 안 · 원인 반영 세션(.vibe/logs/2026-12-05T19-48-16_20261205162012SELF_claude_orch.log)이 10:49:33Z(KST 19:49:33)에 'python -u C:/Users/LG/AppData/Local/Temp/p11_gates/run_p11.py' 를 run_in_background=true 로 띄우고 Monitor 를 건 뒤 10:49:41Z 에 진행 문구 1줄만 남기고 end_turn(result '게이트 1~6을 실행하고 있습니다...'). -p 실행이라 claude.exe 가 끝나며(exit 1) 백그라운드 측정도 끊김. %TEMP%/p11_gates/gates.log 가 '[2026-12-05 19:49:35] 시작 1' 에서 멈춤, Doc/vm_multi_project/p11 gate 파일 0개(19:50:28 확인), 결과 JSON 없음. 같은 측정 방식의 P7 실행(%TEMP%/p7_gates/gates.log)은 13:00:06~13:04:24 = 4분 18초로 전경 Bash 상한 600초 안. 같은 로그에 'cd ... >' 출력 넘김, 변수 든 for 문, 묶인 wc 명령 Bash 거부 3건.)",
+  "targets": [
+   "Doc/vm_multi_project/p11/gate1_run_all.txt",
+   "Doc/vm_multi_project/p11/gate2_selfcheck.txt",
+   "Doc/vm_multi_project/p11/gate3_paths.json",
+   "Doc/vm_multi_project/p11/gate4_factpack.json",
+   "Doc/vm_multi_project/p11/gate5_ledger.json",
+   "Doc/vm_multi_project/p11/gate6_assets.json",
+   "%TEMP%/p11_gates/p11_changed.json",
+   "%TEMP%/p11_gates/gates.log",
+   "%TEMP%/p11_gates/g6.log"
+  ],
+  "before_after": "없음 → 게이트마다 값, 시각, 출처. 실행 = %TEMP%/p11_gates 기존 스크립트 재사용(p11_changed.py 다시 돌린 뒤 'python -u C:/Users/LG/AppData/Local/Temp/p11_gates/run_p11.py' 를 Bash 전경, timeout 600000ms 로 1회). run_in_background, Monitor 를 쓰지 않고 끝날 때까지 기다린 뒤 결과 JSON 을 냄. Bash 는 cd 없이 절대 경로 한 명령씩. 게이트 3 rulesDir 1키는 gate3_paths.json 의 p5_known, p6_known, p7_known 로 P5·P6·P7 과 같은 차이인지 적음",
+  "verify": "python -c \"import os;d=r'C:/Projects/NSCM/Doc/vm_multi_project/p11';print(sorted(f for f in os.listdir(d) if f.startswith('gate')))\" : 반영 전 0개(2026-12-05 19:50:28 ls 확인) → 반영 뒤 기대 gate1_run_all.txt, gate2_selfcheck.txt, gate3_paths.json, gate4_factpack.json, gate5_ledger.json, gate6_assets.json 6개. %TEMP%/p11_gates/gates.log 끝 줄 '# 끝 ... 종료 코드 0': 반영 전 '시작 1' 에서 멈춤 → 반영 뒤 기대 종료 코드 줄 있음",
+  "sig": "게이트 n n 측정 rn",
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxx"
+ },
+ "result": null,
+ "gate": null,
+ "history": [
+  "19:52:24 VMO: 반영 실패(준비 확인): 대상 파일 없음: %TEMP%/p11_gates/g6.log. Claude 호출 없음 · 대상 재진단(반영 실패 진단)으로 넘김"
+ ],
+ "tries": 1,
+ "depth": 1,
+ "root": "20261205162012_SELF",
+ "heldFollowups": [],
+ "followups": []
+}

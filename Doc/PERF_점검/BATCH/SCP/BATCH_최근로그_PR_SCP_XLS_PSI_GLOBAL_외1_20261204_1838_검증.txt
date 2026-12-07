@@ -1,0 +1,8 @@
+속도 점검 쿼리 로컬 검증 2026-12-04 18:38:13
+방식 : 파일의 쿼리를 사내 ZIOUI1 에서 차례로 실행(조회. 재실행 블록 뒤 ROLLBACK). 5초 넘는 블록 = [SLOW] + 실행계획
+ZIOUI1 ('2026-12-04 18:38:12', 'SCM_MGR')
+[L0] ALTER SESSION SET CURRENT_SCHEMA = SCM_MGR
+[G1] 0.1초 · 224행 · 첫 행 ('PR_SCP_XLS_PSI_GLOBAL', datetime.datetime(2026, 12, 4, 17, 40, 56), 'TXN', 0, None, 'Process Complete...:20261204', 'INSERT INTO SCM_SYS_LOG_BATC', None, 'SCP_batch')
+[G2] 0.1초 · 5행 · 첫 행 ('PR_SCP_XLS_PSI_GLOBAL', datetime.datetime(2026, 12, 4, 17, 40, 56), datetime.datetime(2026, 12, 4, 17, 40, 56), 'END', '[81::WEEKLY][1470::MA::1][06:36]', None)
+[G3] 0.1초 · 0행
+결과 : PASS · 실패 0건 · 느린 블록(5초 초과) 0건

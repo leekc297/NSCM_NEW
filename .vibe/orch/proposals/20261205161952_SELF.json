@@ -1,0 +1,135 @@
+{
+  "id": "20261205161952_SELF",
+  "at": "2026-12-05T16:19:52+09:00",
+  "ms": 1796455192213,
+  "source": "self",
+  "status": "applied",
+  "sig": "make_verify_docs.py checklist 문서의 as is 원문 칸 요구 원천 문서 위치 원천 없는 행 수 머리",
+  "title": "make_verify_docs.py CheckList 문서의 'AS-IS 원문' 칸 → '요구 원천(문서, 위치)', 원천 없는 행 수 머리",
+  "evidence": "플랜 3.8.3 214줄. make_verify_docs.py AS-IS 낱말 67곳(16:16 grep count)",
+  "targets": [
+    "tools/Harness/verify/make_verify_docs.py"
+  ],
+  "before_after": "칸 이름 고정 → greenfield 면 '요구 원천(문서, 위치)' 와 sources.csv 값. 머리에 원천 없는 행 수. NSCM 문서 같음",
+  "verify": "시험 프로젝트 CheckList xlsx 머리줄에 '요구 원천' 칸 수: 반영 전 미측정 → 반영 뒤 기대 1, 'AS-IS 원문' 칸 0",
+  "rollback": ".bak 사본으로 되돌림",
+  "impact": "core",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T18:10:27+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T18:11:20+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5964, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 18:09:12), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 백업 태그 20261205_self1810"
+    },
+    {
+      "at": "2026-12-05T18:11:23+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 18:15:45",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T18:18:02+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5964, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 18:18:04",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261205181802_SELF, 20261205181803_SELF"
+    },
+    {
+      "at": "2026-12-05T18:18:04+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 18:14:57 py_compile make_verify_docs.py → COMPILE_OK. 18:14 check_mvd.py 반영 전 '요구 원천' 칸 0, 'AS-IS 원문' 칸 0 → 반영 뒤 '요구 원천' 칸 1, 'AS-IS 원문' 칸 0, 머리 '요구 원천 없는 행 1행'. NSCM import 확인: _doc_ctx {'kind': 'conversion', 'new': False}, src_col_name 'AS-IS 근거', spec_no_source_count None(종전 같음). .bak_20261205_se · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-05T18-11-24_20261205161952SELF_claude_orch.log",
+      "sec": 257,
+      "costUsd": 1.8250439999999999,
+      "files": [
+        "tools/Harness/verify/make_verify_docs.py"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796461824856,
+  "autoFp": "10bdcee54d",
+  "applyStartMs": 1796461883697,
+  "aiEndMs": 1796462141887,
+  "verifyJudge": {
+    "at": "2026-12-05T18:15:45+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5964, FAIL 0), 정의 정합 통과, 엔진 자기점검 신규 실패 0"
+  },
+  "selfTag": "20261205_self1810",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796462282511,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u %TEMP%/vm_mvd_check/check_mvd.py (VIBE_PROJECT=%TEMP%/vm_p11_project kind greenfield, TST0001 시험 원장 3행). 반영 전 18:14:18 CheckList_v1 '검증 전체' 머리줄: 요구 원천 칸 0 · AS-IS 원문 칸 0 · AS-IS 근거 칸 1, 요약 원천 줄 없음 → 반영 뒤 18:14:58 CheckList_v2: 요구 원천 칸 1 · AS-IS 원문 칸 0 · AS-IS 근거 칸 0, 요약 '요구 원천 없는 행 1행(원장 전체 기준, '요구 원천(문서, 위치)' 칸이 빈 행)'. 기대 1/0 일치"
+      }
+    ],
+    "changed_files": [
+      "tools/Harness/verify/make_verify_docs.py"
+    ],
+    "verify_result": "18:14:57 py_compile make_verify_docs.py → COMPILE_OK. 18:14 check_mvd.py 반영 전 '요구 원천' 칸 0, 'AS-IS 원문' 칸 0 → 반영 뒤 '요구 원천' 칸 1, 'AS-IS 원문' 칸 0, 머리 '요구 원천 없는 행 1행'. NSCM import 확인: _doc_ctx {'kind': 'conversion', 'new': False}, src_col_name 'AS-IS 근거', spec_no_source_count None(종전 같음). .bak_20261205_self1810 대비 추가 40줄",
+    "note": "파일 안 칸 이름은 'AS-IS 원문'이 아니라 'AS-IS 근거'(LH, FH). write_sheet 머리 쓰기에서만 신규 프로젝트면 '요구 원천(문서, 위치)'로 바꿈(값 = 원장 asis_ref = 요구 원장 sources.csv 위치). 원장 열과 lrow 키는 그대로. 요약 머리 줄은 judge.py spec_no_source 와 같은 기준, 중복 정리 전 원장 전체. 자기 시험(ROOT 바꿈)이나 맥락 해석기 실패면 전환으로 봄. 시험 프로젝트에 원장이 없어 시험 원장 3행을 만들어 확인함(Doc/verify/TST0001, 산출 v1, v2 는 근거로 남김). open_proposals 497줄 20261205181013_SELF(머리 원천 없는 행 수)는 이번 반영에 일부 포함, 그 안 반영 때 already_applied 확인 필요. 게이트 S1, S2, S4, G-ENG 는 VMO 실행 대상이라 실행하지 않음",
+    "followups": [
+      {
+        "title": "make_ui_test_sheet.py 가 '조치 필요' 시트 'AS-IS 근거' 칸을 이름으로 읽음, 신규 프로젝트 칸 이름 '요구 원천(문서, 위치)'도 읽게",
+        "evidence": "tools/Harness/verify/make_ui_test_sheet.py:205-206, 240 r.get('AS-IS 근거')",
+        "targets": [
+          "tools/Harness/verify/make_ui_test_sheet.py"
+        ],
+        "before_after": "r.get('AS-IS 근거') → r.get('AS-IS 근거') or r.get('요구 원천(문서, 위치)')",
+        "verify": "신규 시험 프로젝트 SCP 화면 UI 테스트 Sheet 근거 줄 수: 반영 전 미측정 → 반영 뒤 CheckList 조치 필요 행 중 원천 있는 행 수와 같음",
+        "rollback": ".bak 사본으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "make_verify_docs.py 가 프로젝트 루트 tools/Docs 에서 doc_archive 를 불러와 신규 프로젝트에서 PYTHONPATH 없이 실행 못 함",
+        "evidence": "make_verify_docs.py 54-55줄 sys.path.insert(0, P('tools','Docs')); import doc_archive. P = 프로젝트 ROOT. vm_p11_project 에 tools 폴더 없음",
+        "targets": [
+          "tools/Harness/verify/make_verify_docs.py"
+        ],
+        "before_after": "P('tools','Docs') → 이 파일 위치 기준 ../../Docs 를 먼저 넣음",
+        "verify": "VIBE_PROJECT=vm_p11_project, PYTHONPATH 없이 make_verify_docs.py TST0001 종료 코드: 반영 전 미측정 → 반영 뒤 0",
+        "rollback": ".bak 사본으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205161952_SELF"
+}

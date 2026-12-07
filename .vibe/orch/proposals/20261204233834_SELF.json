@@ -1,0 +1,50 @@
+{
+  "id": "20261204233834_SELF",
+  "at": "2026-12-04T23:38:34+09:00",
+  "ms": 1796395114300,
+  "source": "self",
+  "status": "pending",
+  "sig": "selftest_all.js 팩 이름 검사를 nscm 팩에만 적용 다른 프로젝트 팩 허용",
+  "title": "selftest_all.js 팩 이름 검사를 NSCM 팩에만 적용(다른 프로젝트 팩 허용)",
+  "evidence": "tools/packs/selftest_all.js:75 'if (axis && n.name !== undefined && axis.nscm !== n.name) errors.push(...)'. contract_v1.json axes[].nscm 은 NSCM 팩 이름 1개라 플랜 94줄 SAMWON 용 tobeDb mssql 팩이 오류가 남. 같은 묶음 tobe-fe/react19-vite-tailwind, tobe-be/express-mssql 도 같은 검사 대상",
+  "targets": [
+    "tools/packs/selftest_all.js"
+  ],
+  "before_after": "축 이름이 axes[].nscm 과 다르면 항상 오류 → pack.json 에 project 가 있고 'NSCM' 이 아니면 이름 비교를 건너뛰고 축, 필수 계약, selftest 만 검사(project 없는 팩은 지금처럼 비교)",
+  "verify": "node tools/packs/selftest_all.js --only mssql. 지금 23:18:24 'SOME FAIL 팩 1/2'. 이 변경만으로 'ALL PASS 팩 2/2'(asisDb, tobeDb 각 1팩 ok) 기대. 전체 실행 missingPacks 0 유지",
+  "rollback": "selftest_all.js 75줄 원래대로",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 00:37:06",
+      "by": "VMO",
+      "what": "반영 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261204230917_SELF): selftest_all.js 팩 이름 검사가 NSCM 외 팩(powerbuilder)을 오류로 냄 / selftest_all.js:75 axis.nscm !== n.name 이면 오류. 반영 뒤 출력 errors ['축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder)']"
+    },
+    {
+      "at": "2026-12-05 08:55:29",
+      "by": "VMO",
+      "what": "반영 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261204230917_SELF): selftest_all.js 축 팩 이름 검사가 powerbuilder 팩을 FAIL 로 판정 / tools/packs/selftest_all.js:75 axis.nscm !== n.name 이면 오류. 반영 뒤 출력 errors '축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder)'"
+    },
+    {
+      "at": "2026-12-05 12:35:20",
+      "by": "VMO",
+      "what": "반영 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261204230930_SELF): 팩 일괄 검사가 tanstack-table-v8(SAMWON 팩)을 팩 이름 다름으로 FAIL 처리 / tools/packs/selftest_all.js 75줄 axis.nscm !== n.name 이면 오류. t_packs.js 11:46:33 'FAIL R1 팩 tanstack-table-v8(tobeGrid) ... 팩 이름 wijmo-flexgrid 과 다름'"
+    },
+    {
+      "at": "2026-12-05 12:35:21",
+      "by": "VMO",
+      "what": "반영 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261204230930_SELF): 팩 일괄 검사가 tanstack-table-v8 을 축 팩 이름 다름으로 FAIL 처리 / tools/packs/selftest_all.js 75줄 axis.nscm !== n.name · 12:32:41 selftest_all --only tanstack-table-v8 errors '축 tobeGrid 팩 이름 wijmo-flexgrid 과 다름(tanstack-table-v8)'"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230933_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

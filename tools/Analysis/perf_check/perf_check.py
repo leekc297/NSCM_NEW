@@ -270,6 +270,23 @@ def batch_statements(objs, jobs, days, side=(), divs=(), vers=()):
                "     , CASE WHEN LG.NEXT_TYPE IN ('END', 'ERROR') THEN LG.NEXT_TYPE END AS END_TYPE\n"
                "     , ROUND((NVL(CASE WHEN LG.NEXT_TYPE IN ('END', 'ERROR') THEN LG.NEXT_DATE END, SYSDATE) - LG.EVENT_DATE) * 1440, 1) AS ELAPSED_MIN\n"
                "     , TO_CHAR(LG.EVENT_DATE, 'HH24:MI') AS START_HHMI\n  FROM LG\n WHERE LG.LOG_TYPE = 'START'\n ORDER BY LG.PROGRAM_NAME, LG.EVENT_DATE DESC") % (days, prog_pred('L'))
+    # 2026-12-04 사용자 지시: 대상을 여러 개 고르면 클라우드 로그로 대상별 소요를 먼저 보고 오래 걸리는 것부터 진행. 순위 = 끝난 회차 평균 소요 큰 순서
+    #   대상 = 로그 PROGRAM_NAME(SCM_SYS_LOG_BATCH START → 다음 END/ERROR) + JOB(ALL_SCHEDULER_JOB_RUN_DETAILS RUN_DURATION)
+    S['L2-0'] = ("WITH PRM AS (SELECT %d AS P_DAYS FROM DUAL)   /* 조회 일수. 이 줄의 값만 바꿔 실행 */\n, LG AS (\nSELECT L.PROGRAM_NAME\n     , L.EVENT_DATE\n     , L.LOG_TYPE\n"
+                 "     , LEAD(L.EVENT_DATE) OVER (PARTITION BY L.PROGRAM_NAME ORDER BY L.EVENT_DATE, DECODE(L.LOG_TYPE, 'START', 1, 'TXN', 2, 'ERROR', 3, 'END', 4)) AS NEXT_DATE\n"
+                 "     , LEAD(L.LOG_TYPE)   OVER (PARTITION BY L.PROGRAM_NAME ORDER BY L.EVENT_DATE, DECODE(L.LOG_TYPE, 'START', 1, 'TXN', 2, 'ERROR', 3, 'END', 4)) AS NEXT_TYPE\n"
+                 "  FROM SCM_SYS_LOG_BATCH L\n     , PRM\n WHERE %s\n   AND L.LOG_TYPE IN ('START', 'END', 'ERROR')\n   AND L.EVENT_DATE >= TRUNC(SYSDATE) - PRM.P_DAYS\n)\n"
+                 ", RUNS AS (\nSELECT LG.PROGRAM_NAME AS TARGET\n     , 'LOG' AS SRC\n     , LG.EVENT_DATE AS START_DATE\n"
+                 "     , CASE WHEN LG.NEXT_TYPE IN ('END', 'ERROR') THEN ROUND((LG.NEXT_DATE - LG.EVENT_DATE) * 1440, 1) END AS ELAPSED_MIN\n"
+                 "     , CASE WHEN LG.NEXT_TYPE = 'ERROR' THEN 1 ELSE 0 END AS ERR\n  FROM LG\n WHERE LG.LOG_TYPE = 'START'\nUNION ALL\n"
+                 "SELECT D.JOB_NAME\n     , 'JOB'\n     , CAST(D.ACTUAL_START_DATE AS DATE)\n"
+                 "     , ROUND(EXTRACT(DAY FROM D.RUN_DURATION) * 1440 + EXTRACT(HOUR FROM D.RUN_DURATION) * 60 + EXTRACT(MINUTE FROM D.RUN_DURATION) + EXTRACT(SECOND FROM D.RUN_DURATION) / 60, 1)\n"
+                 "     , CASE WHEN D.STATUS = 'SUCCEEDED' THEN 0 ELSE 1 END\n  FROM ALL_SCHEDULER_JOB_RUN_DETAILS D\n     , PRM\n WHERE D.OWNER = '%s'\n   AND %s\n"
+                 "   AND D.ACTUAL_START_DATE >= TRUNC(SYSDATE) - PRM.P_DAYS\n)\n"
+                 "SELECT RANK() OVER (ORDER BY ROUND(AVG(R.ELAPSED_MIN), 1) DESC NULLS LAST, MAX(R.ELAPSED_MIN) DESC NULLS LAST) AS PRIORITY\n     , R.TARGET\n     , R.SRC\n     , COUNT(*) AS RUNS\n"
+                 "     , COUNT(R.ELAPSED_MIN) AS DONE_RUNS\n     , SUM(R.ERR) AS ERR_RUNS\n     , ROUND(AVG(R.ELAPSED_MIN), 1) AS AVG_MIN\n     , MAX(R.ELAPSED_MIN) AS MAX_MIN\n"
+                 "     , MAX(R.ELAPSED_MIN) KEEP (DENSE_RANK LAST ORDER BY R.START_DATE) AS LAST_MIN\n     , ROUND(SUM(R.ELAPSED_MIN), 1) AS SUM_MIN\n     , MAX(R.START_DATE) AS LAST_START\n"
+                 "  FROM RUNS R\n GROUP BY R.TARGET\n        , R.SRC\n ORDER BY PRIORITY\n        , R.TARGET") % (days, prog_pred('L'), OWNER, (('D.JOB_NAME IN (%s)' % inlist(jobs)) if jobs else '1 = 0'))
     plan = [o['plan'] for o in objs.values() if o.get('plan') is not None]
     if plan:
         mods = sorted({x for p in plan for x in p.get('MODELING_ID', [])}); pts = sorted({x for p in plan for x in p.get('PLAN_TYPE', [])})
@@ -282,7 +299,7 @@ def batch_statements(objs, jobs, days, side=(), divs=(), vers=()):
                "     , R.SESSION_ID AS RUNNING_SID\n     , R.ELAPSED_TIME AS RUNNING_ELAPSED\n  FROM ALL_SCHEDULER_JOBS J\n  LEFT JOIN ALL_SCHEDULER_RUNNING_JOBS R\n    ON R.OWNER    = J.OWNER\n   AND R.JOB_NAME = J.JOB_NAME\n"
                " WHERE J.OWNER = '%s'\n   AND %s\n ORDER BY J.JOB_NAME") % (OWNER, jw)
     S['L3-1'] = ("SELECT D.JOB_NAME\n     , D.ACTUAL_START_DATE\n     , D.RUN_DURATION\n     , D.STATUS\n     , D.ERROR#\n     , SUBSTR(D.ADDITIONAL_INFO, 1, 300) AS ADDITIONAL_INFO\n"
-                 "  FROM ALL_SCHEDULER_JOB_RUN_DETAILS D\n WHERE D.OWNER = '%s'\n   AND %s\n   AND D.ACTUAL_START_DATE >= SYSTIMESTAMP - INTERVAL '%d' DAY\n ORDER BY D.ACTUAL_START_DATE DESC") % (OWNER, jw.replace('J.', 'D.'), days)
+                 "  FROM ALL_SCHEDULER_JOB_RUN_DETAILS D\n WHERE D.OWNER = '%s'\n   AND %s\n   AND D.ACTUAL_START_DATE >= TRUNC(SYSDATE) - %d\n ORDER BY D.ACTUAL_START_DATE DESC") % (OWNER, jw.replace('J.', 'D.'), days)
     S['L4'] = ("WITH %s\n, %s\nSELECT S.INST_ID\n     , S.SID\n     , S.SERIAL#\n     , S.USERNAME\n     , S.MODULE\n     , S.ACTION\n     , S.STATUS\n     , S.LOGON_TIME\n     , S.SQL_EXEC_START\n"
                "     , ROUND((SYSDATE - S.SQL_EXEC_START) * 1440, 1) AS SQL_RUN_MIN\n     , S.SQL_ID\n     , (SELECT MAX(OBJ.OBJECT_NAME) FROM OBJ WHERE OBJ.OBJECT_ID = Q.PROGRAM_ID) AS SRC_OBJECT\n     , Q.PROGRAM_LINE# AS SRC_LINE\n"
                "     , (SELECT MAX(ST.STEP_NAME) FROM STEP ST, OBJ WHERE OBJ.OBJECT_ID = Q.PROGRAM_ID AND ST.NAME = OBJ.OBJECT_NAME AND Q.PROGRAM_LINE# BETWEEN ST.FROM_LINE AND ST.TO_LINE) AS STEP_NAME\n"
@@ -362,7 +379,9 @@ def gen_batch(unit):
     if 'L0-1' in S:
         parts.append(block('L0-1', '클라우드 원문 판 대조(사내 ZIOUI1 원문과 같은지)', VERSION_NOTES, S['L0-1']))
     parts += [block('L1', '최근 실행 로그' + (' · 같은 JOB 에서 앞뒤로 도는 프로그램 포함' if side else ''), ['확인 : 마지막 START 뒤에 END 나 ERROR 가 있는지. ERROR 면 LOG_MESSAGE, DESCRIPTION(오류 줄)'], S['L1']),
-             block('L2', '실행 회차별 소요 시간', ['확인 : 회차마다 시작, 종료, 소요 분. END_TYPE 이 비어 있으면 실행 중이거나 세션이 끊긴 회차'], S['L2'])]
+             block('L2', '실행 회차별 소요 시간', ['확인 : 회차마다 시작, 종료, 소요 분. END_TYPE 이 비어 있으면 실행 중이거나 세션이 끊긴 회차'], S['L2']),
+             block('L2-0', '대상별 소요 순위(여러 대상일 때 진행 순서)', ['확인 : PRIORITY 1 부터 진행. 순위 = 끝난 회차 평균 소요(AVG_MIN) 큰 순서, 같으면 최대 소요(MAX_MIN) 큰 순서. SRC LOG = 배치 로그 프로그램, JOB = 스케줄러 JOB',
+                                                         'DONE_RUNS 가 RUNS 보다 작으면 END 없는 회차(실행 중이거나 끊김)가 있음. ERR_RUNS = 오류로 끝난 회차'], S['L2-0'])]
     if 'L2-1' in S:
         parts.append(block('L2-1', '계획 진행 상태(SCM_MST_PLAN_DETAIL, 최근 10회)', ['확인 : PLAN_STATUS 0 = 진행 중, 1 = 정상 종료, -1 = 오류. 0 인데 [L4] 에 세션이 없으면 비정상 종료', '조건값(MODELING_ID, DIVISION_ID, PLAN_TYPE) = 사내 원문, JOB 인자에서 읽은 값'], S['L2-1']))
     parts += [

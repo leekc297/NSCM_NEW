@@ -16,6 +16,20 @@
     observed           마지막 E2E(e2e_results.json · 시각)의 시나리오 조회 뒤 행 수 최대값 · '조회 0행' 실패 목록(대안 조회 경로)
   소비: gen_expect.py(보고서 env_profile · 기본 Division 에 계정 없으면 경고) · _verify.spec.ts 시나리오 '조회 0행' ERROR 근거에 요약 첨부
 """
+# 신규 프로젝트 = AS-IS 실측 단계 대상 아님(개선안 20261205161954_SELF, 플랜 3.8.2). 맥락 해석기 stageApplies 단계 2 로 판정
+if __name__ == '__main__' and '--selftest' not in __import__('sys').argv:
+    import os as _o, sys as _s
+    try:
+        _s.path.append(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__)))); import vibe_ctx as _vc
+        _st = _vc.stage_applies({'project': _vc._lite_pick()['project']}, 2)
+    except Exception:  # 해석기를 못 읽으면 종전 동작(전환 프로젝트)
+        _st = {'applies': True, 'reason': ''}
+    if not _st['applies']:
+        try:
+            _s.stdout.reconfigure(encoding='utf-8', errors='replace')
+        except Exception:
+            pass
+        print('대상 아님(%s)' % _st['reason']); _s.exit(0)
 import csv
 import datetime
 import json

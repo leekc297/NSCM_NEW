@@ -12,7 +12,7 @@ const orig = Module._load; Module._load = function (r, ...a) { return r === 'vsc
 const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'jobpar-')); const vibeDir = path.join(root, '.vibe');
 const W = (rel, s) => { const f = path.join(root, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); return f; };
-const setCfg = (scope, orch) => W('tools/Harness/harness.json', JSON.stringify({ repairScope: scope, llmReview: false, orch: Object.assign({ jobPollMs: 200, jobBusyPollMs: 300, jobMaxPar: 3 }, orch) }));
+const setCfg = (scope, orch) => W('tools/Harness/harness.json', JSON.stringify({ repairScope: scope, llmReview: false, orch: Object.assign({ jobPollMs: 200, jobBusyPollMs: 300, jobMaxPar: 3, memReserveMB: 0, jobWorkerMemMB: 0 }, orch) })); // 사용자 몫 예약, 화면 1개 몫은 0(시험 PC 여유 메모리와 무관하게). 2-1) 에서 따로 확인
 W('tools/E2E/e2e.config.json', JSON.stringify({ verifyLoadCpuMax: 80, verifyLoadMemFreeMinMB: 3072, verifyAdmitRampSec: 120 }));
 // 작업: 시작·끝 시각을 times.txt 에 남기고 1.2초 걸린다
 const slowJs = W('tools/t/slow.js', "const fs=require('fs'),path=require('path');const id=process.argv[2];const f=path.join(process.cwd(),'times.txt');fs.appendFileSync(f,'S '+id+' '+Date.now()+'\\n');setTimeout(()=>{fs.appendFileSync(f,'E '+id+' '+Date.now()+'\\n');console.log('[INFO] done '+id);},1200);");
@@ -57,6 +57,15 @@ const stt = j => j.screens.map(s => `${s.id}:${s.status}`).join(' ');
   let sawAdmit = ''; const un = jr.on((id, kind, d) => { if (kind === 'job') { const s = d.screens.find(x => x.status === 'admit'); if (s) sawAdmit = s.summary; } });
   t0 = Date.now(); j = jr.create({ itemLabel: '느린 업무', screens: ['TST0011', 'TST0012', 'TST0013'], mode: 'par', maxPar: 3 }); jr.start(j.id); a = await waitEnd(j.id); const seqMs = Date.now() - t0; un();
   chk('부하 기준 초과 = 순차(겹침 1) · 입장 대기 사유 표시', a.status === 'done' && maxOverlap('times.txt') === 1 && /부하 기준 초과: CPU/.test(sawAdmit), `겹침 ${maxOverlap('times.txt')} · ${seqMs}ms · ${sawAdmit}`);
+  // 2-1) 개선안 20261202174938_SELF(R346): 메모리 기준 = max(입장 기준, 사용자 몫 orch.memReserveMB) + 화면 1개 몫(orch.jobWorkerMemMB). CPU 통과여도 화면 1개 몫이 모자라면 순차
+  reset('times.txt'); setCfg('DB_FE', { jobLoadCpuMax: 101, jobLoadMemFreeMinMB: 0, jobRampSec: 0, memReserveMB: 0, jobWorkerMemMB: 99000000 });
+  let sawMem = ''; const unM = jr.on((id, kind, d) => { if (kind === 'job') { const s = d.screens.find(x => x.status === 'admit'); if (s) sawMem = s.summary; } });
+  j = jr.create({ itemLabel: '느린 업무', screens: ['TST0014', 'TST0015'], mode: 'par', maxPar: 2 }); jr.start(j.id); a = await waitEnd(j.id); unM();
+  chk('화면 1개 몫 메모리 부족 = 순차(겹침 1) · 사유에 기준값', a.status === 'done' && maxOverlap('times.txt') === 1 && /기준 ≥ 99000000 = max\(입장 0, 사용자 몫 0\) \+ 화면 1개 몫 99000000/.test(sawMem), `겹침 ${maxOverlap('times.txt')} · ${sawMem}`);
+  reset('times.txt'); setCfg('DB_FE', { jobLoadCpuMax: 101, jobLoadMemFreeMinMB: 0, jobRampSec: 0, memReserveMB: 99000000, jobWorkerMemMB: 0 });
+  sawMem = ''; const unR = jr.on((id, kind, d) => { if (kind === 'job') { const s = d.screens.find(x => x.status === 'admit'); if (s) sawMem = s.summary; } });
+  j = jr.create({ itemLabel: '느린 업무', screens: ['TST0016', 'TST0017'], mode: 'par', maxPar: 2 }); jr.start(j.id); a = await waitEnd(j.id); unR();
+  chk('사용자 몫 예약 부족 = 순차(겹침 1) · 사유에 예약값', a.status === 'done' && maxOverlap('times.txt') === 1 && /사용자 몫 99000000/.test(sawMem), `겹침 ${maxOverlap('times.txt')} · ${sawMem}`);
   // 3) 입장 간격: 방금 시작한 화면이 있으면 그 간격 동안 다음 화면을 들이지 않는다
   reset('times.txt'); setCfg('DB_FE', { jobLoadCpuMax: 101, jobLoadMemFreeMinMB: 0, jobRampSec: 60 });
   let sawRamp = ''; const un2 = jr.on((id, kind, d) => { if (kind === 'job') { const s = d.screens.find(x => x.status === 'admit'); if (s) sawRamp = s.summary; } });
@@ -100,6 +109,27 @@ const stt = j => j.screens.map(s => `${s.id}:${s.status}`).join(' ');
   watch.update(inc.id, { status: 'resolved' }, { by: 'VMO', what: '서버 재기동 완료' });
   await sleep(300); chk('사건 해결 → 작업 다시 진행', jr.get(j.id).status === 'running', jr.get(j.id).status);
   a = await waitEnd(j.id); chk('다시 진행 뒤 전부 완료', a.status === 'done' && a.screens.every(s => s.status === 'done'), stt(a));
+  // 6-1) 개선안 20261201104233_SELF(R320): 실행 중에 순차·동시와 최대 화면 수를 바꾸면 바로 적용
+  const tl = () => { try { return fs.readFileSync(path.join(root, 'times.txt'), 'utf8').trim().split('\n').map(l => l.split(' ')).map(x => ({ k: x[0], id: x[1], t: Number(x[2]) })); } catch { return []; } };
+  const startAfterAll = (id, ids) => { const L = tl(); const s = (L.find(x => x.k === 'S' && x.id === id) || {}).t; const e = Math.max(...L.filter(x => x.k === 'E' && ids.includes(x.id)).map(x => x.t)); return s >= e; };
+  reset('times.txt'); setCfg('DB_FE', { jobLoadCpuMax: 101, jobLoadMemFreeMinMB: 0, jobRampSec: 0 });
+  j = jr.create({ itemLabel: '느린 업무', screens: ['TST0081', 'TST0082', 'TST0083', 'TST0084'], mode: 'par', maxPar: 1 }); jr.start(j.id); await sleep(300);
+  let r = await jr.setPar(j.id, { maxPar: 3 });
+  chk('실행 중 늘림 = 대기 화면 2개 바로 시작', r.ok && r.started === 2 && r.running === 3 && /대기 화면 2개 바로 시작/.test(r.text) && jr.get(j.id).parNote.text === r.text, JSON.stringify(r));
+  a = await waitEnd(j.id); chk('늘린 뒤 겹침 3 · 전부 완료', a.status === 'done' && maxOverlap('times.txt') === 3, `겹침 ${maxOverlap('times.txt')} · ${stt(a)}`);
+  reset('times.txt'); j = jr.create({ itemLabel: '느린 업무', screens: ['TST0085', 'TST0086', 'TST0087', 'TST0088'], mode: 'par', maxPar: 3 }); jr.start(j.id); await sleep(300);
+  r = await jr.setPar(j.id, { maxPar: 1 }); a = await waitEnd(j.id);
+  chk('실행 중 줄임 = 실행 중 3개는 끝까지, 4번째는 3개가 끝난 뒤 시작', r.ok && r.started === 0 && /실행 중 3개는 끝까지 둠/.test(r.text) && a.status === 'done' && startAfterAll('TST0088', ['TST0085', 'TST0086', 'TST0087']), `${r.text} · ${stt(a)}`);
+  reset('times.txt'); j = jr.create({ itemLabel: '느린 업무', screens: ['TST0089', 'TST0090', 'TST0091'], mode: 'par', maxPar: 2 }); jr.start(j.id); await sleep(300);
+  r = await jr.setPar(j.id, { mode: 'seq' }); a = await waitEnd(j.id);
+  chk('실행 중 순차 전환 = 3번째는 앞 2개가 끝난 뒤 시작', r.ok && r.eff === 1 && /^순차로 바꿈/.test(r.text) && a.mode === 'seq' && a.status === 'done' && startAfterAll('TST0091', ['TST0089', 'TST0090']), `${r.text} · ${stt(a)}`);
+  reset('times.txt'); setCfg('DB_FE', { jobLoadCpuMax: 0, jobLoadMemFreeMinMB: 0, jobRampSec: 0 });
+  j = jr.create({ itemLabel: '느린 업무', screens: ['TST0092', 'TST0093'], mode: 'par', maxPar: 1 }); jr.start(j.id); await sleep(300);
+  r = await jr.setPar(j.id, { maxPar: 2 }); a = await waitEnd(j.id);
+  chk('부하 기준 초과에서 늘림 = 바로 시작 0개 · 사유 표시', r.ok && r.started === 0 && /부하 기준 초과/.test(r.why) && /나머지는 부하 기준 초과/.test(r.text) && maxOverlap('times.txt') === 1, r.text);
+  r = await jr.setPar(a.id, { mode: 'par', maxPar: 99 }); const saved = JSON.parse(fs.readFileSync(path.join(vibeDir, 'jobs', a.id, 'job.json'), 'utf8'));
+  chk('끝난 작업 = 상한으로 자르고 값만 저장', r.ok && r.maxPar === 3 && /상한 3개로 줄임/.test(r.text) && /끝나 적용할 화면 없음/.test(r.text) && saved.maxPar === 3 && saved.parNote.text === r.text, r.text);
+  chk('없는 작업 = 거부', (await jr.setPar('J00000000_000000', { maxPar: 2 })).ok === false);
   // 7) 화면을 만들거나 고치는 업무 = UI/DB MODE 에서만
   let bi = jr.batchItems().find(x => x.label === '새 화면 생성'); chk('UI/DB MODE = 생성 업무 고를 수 있음', bi.gen === true && bi.disabled === false);
   setCfg('DB_ONLY', {}); bi = jr.batchItems().find(x => x.label === '새 화면 생성');

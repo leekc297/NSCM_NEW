@@ -1,0 +1,54 @@
+{
+  "id": "20261204192319_INC",
+  "at": "2026-12-04T19:23:19+09:00",
+  "ms": 1796379799091,
+  "source": "incident",
+  "status": "pending",
+  "sig": "반영 루프와 un 가 같은 진입 조건 함수를 쓰게 하고 보류는 park 하나로만 표시",
+  "title": "반영 루프와 U3 가 같은 진입 조건 함수를 쓰게 하고, 보류는 park 하나로만 표시",
+  "evidence": "사건 20261204_113608_R12_ALL 줄 맨 앞 20261204080752_SELF(앞 차례 대기: 20261204080751_SELF), 사건 20261204_150322_R12_ALL 줄 맨 앞 20261203055421_SELF(autoWaitMs 2027-02-01 18:26, park 없음, events.jsonl 시도 0건). orch-selfcheck.js:1258 pend0 와 1269 depWait, 1272~1275 staleApplyCode 는 반영 루프에만 있음. orch-selfcheck.js:1222 applyQueue 는 batchWait 일 때만 autoWaitMs 를 봄. orch-usercheck.js:150 pendAll 은 park, autoWaitMs 를 보지 않음. orch-batch.js:194 park 때 autoWaitMs 를 60일 뒤로 넣고 298 해제 때 셋을 같이 지움. 13:58 세션 이동은 park 만 지움",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/orch-batch.js",
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_batch_park.js",
+    "tools/VibeManager/test/t_orch_selfapply.js"
+  ],
+  "before_after": "전: 반영 루프(autoApplyNext pend0, depWait, staleApplyCode)와 U3 반영 줄 보기(applyQueue)가 진입 조건을 따로 가짐. 반영 루프가 받지 않는 안(대기 시각 미래, 앞 차례 대기, 창 다시 로드 대기)이 U3 의 줄 맨 앞이 되어 stuckProp fail. park 는 park, autoWaitMs, waitNote 셋으로 표시되어 하나만 지우면 묶음 항목이 반영 줄에 영영 서지 않음. 후: orch-selfcheck.js 에 entryWhy(p, {now, bst, get, cfg}) 1개를 두고 사유('' 또는 시도함, 보류, 대기 시각 hh:mm, 앞 차례 대기, 창 다시 로드 대기)를 돌려줌. autoApplyNext 와 applyQueue 가 이 함수를 같이 쓰고 applyQueue 는 사유 있는 안을 waiting 무리로 나눠 ready 에 넣지 않음. orch-batch.js:194 는 autoWaitMs 를 넣지 않고 park 만 씀(waiting(), pend0 가 이미 park 를 뺌). 해제는 unpark(p) 함수 1개로 모으고, 묶음 tick 에서 order 항목 중 park 없이 보류 문구와 미래 대기 시각이 남은 안도 이 함수로 정리함. U3 는 진행 중 묶음의 order 항목인데 entryWhy 가 대기 시각인 안을 S13|U3|batchItemBlocked fail 로 따로 적음(안 id, 사유, 대기 시각)",
+  "verify": "재현 시험을 test/t_orch_usercheck.js 와 t_orch_selfapply.js 에 추가: (가) 15:03 입력(맨 앞 안 status pending, park 없음, autoWaitMs 2027-02-01, waitNote 보류 문구, 묶음 order 9번) → 지금 값: stuckProp fail 1건(사건 20261204_150322_R12_ALL). 기대: applyQueue ready 에 없음, stuckProp 0건, batchItemBlocked 1건, 묶음 tick 뒤 autoWaitMs 없음. (나) 11:36 입력(맨 앞 안 deps 의 앞 차례가 다시 세운 안으로 미반영) → 지금 값: stuckProp fail 1건(사건 20261204_113608_R12_ALL). 기대: applyQueue waiting 무리, stuckProp 0건, propQueue warn. (다) 진입 조건이 같은지 확인: 같은 안 목록에서 autoApplyNext 가 고른 첫 안 id 와 applyQueue ready[0] id 가 같음. 명령 node tools/VibeManager/test/t_orch_usercheck.js, node tools/VibeManager/test/t_orch_batch_park.js, node tools/VibeManager/test/t_orch_selfapply.js, node tools/VibeManager/test/run_all.js. 효력 뒤 확인: 24시간 동안 R12|S13|U3|stuckProp 사건의 줄 맨 앞 안 waitNote 에 '앞 차례 대기', '보완 프로젝트로 재취합', '창 다시 로드 대기'가 0건(반영 전 미측정)",
+  "rollback": "orch-selfcheck.js, orch-batch.js, orch-usercheck.js 와 시험 3개 파일을 반영 전 사본으로 되돌림. park 된 안의 autoWaitMs 는 되돌린 뒤 다음 재취합 tick(orch-batch.js:194)이 다시 넣음",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "같은 서명 R12|S13|U3|stuckProp 사건 22건(11-20~12-04), 12-04 하루 3건. 줄 맨 앞 안이 확인된 2건(11:36 앞 차례 대기, 15:03 남은 대기 시각)이 같은 원인(applyQueue 가 반영 루프 진입 조건을 따로 갖지 않음). 진단 사다리 묶음 L3|usercheck|U3 이 이미 열려 있음",
+  "incident": "20261204_150322_R12_ALL",
+  "screen": "",
+  "history": [],
+  "recurSig": {
+    "rules": [
+      "R12|S13|U3|stuckProp"
+    ],
+    "funcs": [
+      {
+        "file": "orch-selfcheck.js",
+        "fn": "applyQueue"
+      },
+      {
+        "file": "orch-selfcheck.js",
+        "fn": "autoApplyNext"
+      },
+      {
+        "file": "orch-batch.js",
+        "fn": "focusPark"
+      }
+    ],
+    "events": [],
+    "unparsed": [
+      "U3 줄 맨 앞 안의 waitNote 가 앞 차례 대기, 보완 프로젝트로 재취합, 창 다시 로드 대기 중 하나"
+    ]
+  },
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

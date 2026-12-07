@@ -1,0 +1,21 @@
+{
+ "schema": "vibe-result/1",
+ "ts": "2026-12-05T08:52:07.355Z",
+ "producer": "check.js",
+ "id": "SCP0096",
+ "final": false,
+ "page": "../../Users/LG/AppData/Local/Temp/vmo_162010/gen_after/SCP0096/features/supply/src/pages/shipment-working-day-osp",
+ "state": "completed",
+ "verdict": "pass",
+ "summary": {
+  "block": 0,
+  "warn": 37
+ },
+ "issues": [],
+ "evidence": [
+  {
+   "kind": "exec",
+   "ref": "check.js"
+  }
+ ]
+}

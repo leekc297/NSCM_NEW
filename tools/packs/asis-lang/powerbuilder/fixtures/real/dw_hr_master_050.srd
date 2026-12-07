@@ -1,0 +1,64 @@
+﻿release 8;
+datawindow(units=0 timer_interval=0 color=1073741824 processing=1 HTMLDW=no print.documentname="" print.orientation = 0 print.margin.left = 110 print.margin.right = 110 print.margin.top = 96 print.margin.bottom = 96 print.paper.source = 0 print.paper.size = 0 print.prompt=no print.buttons=no print.preview.buttons=no grid.lines=0 grid.columnmove=no selected.mouse=no )
+header(height=88 color="33417953" )
+summary(height=0 color="536870912" )
+footer(height=0 color="536870912" )
+detail(height=72 color="536870912" )
+table(column=(type=char(10) update=yes updatewhereclause=yes key=yes name=company_code dbname="HR_M_MASTER_AMT.COMPANY_CODE" )
+ column=(type=char(5) update=yes updatewhereclause=yes key=yes name=kind_code dbname="HR_M_MASTER_AMT.KIND_CODE" )
+ column=(type=char(10) update=yes updatewhereclause=yes key=yes name=detail_code dbname="HR_M_MASTER_AMT.DETAIL_CODE" )
+ column=(type=char(100) updatewhereclause=yes name=detail_desc dbname="detail_desc" )
+ column=(type=char(8) update=yes updatewhereclause=yes key=yes name=change_yymd dbname="HR_M_MASTER_AMT.CHANGE_YYMD" )
+ column=(type=decimal(5) update=yes updatewhereclause=yes name=master_01_amt dbname="HR_M_MASTER_AMT.MASTER_01_AMT" )
+ column=(type=decimal(5) update=yes updatewhereclause=yes name=master_02_amt dbname="HR_M_MASTER_AMT.MASTER_02_AMT" )
+ column=(type=decimal(5) update=yes updatewhereclause=yes name=master_03_amt dbname="HR_M_MASTER_AMT.MASTER_03_AMT" )
+ column=(type=char(1) update=yes updatewhereclause=yes name=apply_flag dbname="HR_M_MASTER_AMT.APPLY_FLAG" values="	Y/	N" )
+ column=(type=char(255) update=yes updatewhereclause=yes name=remarks dbname="HR_M_MASTER_AMT.REMARKS" )
+ column=(type=real updatewhereclause=yes name=sort_seq dbname="CM_M_MASTER_DETAIL.SORT_SEQ" )
+ column=(type=char(20) update=yes updatewhereclause=yes name=update_user_id dbname="HR_M_MASTER_AMT.UPDATE_USER_ID" )
+ column=(type=datetime update=yes updatewhereclause=yes name=update_datetime dbname="HR_M_MASTER_AMT.UPDATE_DATETIME" )
+ retrieve="SELECT A.COMPANY_CODE,   
+       A.KIND_CODE,   
+       A.DETAIL_CODE,   
+       isnull ( M.DETAIL_DESC , '' )   as detail_desc, 
+       A.CHANGE_YYMD,   
+       A.MASTER_01_AMT,   
+       A.MASTER_02_AMT,   
+       A.MASTER_03_AMT,   
+       A.APPLY_FLAG,   
+       A.REMARKS,   
+       M.SORT_SEQ,   
+       A.UPDATE_USER_ID,   
+       A.UPDATE_DATETIME  
+   FROM HR_M_MASTER_AMT A
+	JOIN CM_M_MASTER_DETAIL M ON M.KIND_CODE   = A.KIND_CODE
+									 	AND M.DETAIL_CODE = A.DETAIL_CODE
+  WHERE A.COMPANY_CODE = :as_company_code
+	 AND A.KIND_CODE    = :as_kind_code
+	 AND ( A.DETAIL_CODE like :as_detail_code_desc or M.DETAIL_DESC like :as_detail_code_desc ) " update="HR_M_MASTER_AMT" updatewhere=0 updatekeyinplace=no arguments=(("as_company_code", string),("as_kind_code", string),("as_detail_code_desc", string))  sort="sort_seq A detail_desc A change_yymd D " )
+text(band=header alignment="2" text="변경일자" border="0" color="33554432" x="1157" y="20" height="48" width="352" html.valueishtml="0"  name=change_yymd_t visible="1"  font.face="굴림체" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="536870912" )
+text(band=header alignment="2" text="금액,률[%] 1" border="0" color="33554432" x="1518" y="20" height="56" width="384" html.valueishtml="0"  name=master_01_amt_t visible="1"  font.face="굴림체" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="536870912" )
+text(band=header alignment="2" text="금액,률[%] 2" border="0" color="33554432" x="1911" y="20" height="56" width="384" html.valueishtml="0"  name=master_02_amt_t visible="1"  font.face="굴림체" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="536870912" )
+text(band=header alignment="2" text="금액,률[%] 3" border="0" color="33554432" x="2304" y="20" height="56" width="384" html.valueishtml="0"  name=master_03_amt_t visible="1"  font.face="굴림체" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="536870912" )
+text(band=header alignment="2" text="적용여부" border="0" color="33554432" x="2697" y="20" height="48" width="274" html.valueishtml="0"  name=apply_flag_t visible="1"  font.face="굴림체" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="536870912" )
+text(band=header alignment="2" text="작업일시" border="0" color="33554432" x="4402" y="20" height="48" width="704" html.valueishtml="0"  name=update_datetime_t visible="1"  font.face="굴림체" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="536870912" )
+text(band=header alignment="2" text="코드명칭" border="0" color="33554432" x="407" y="20" height="48" width="741" html.valueishtml="0"  name=detail_desc_t visible="1"  font.face="굴림체" font.height="-9" font.weight="400"  font.family="1" font.pitch="1" font.charset="129" background.mode="1" background.color="536870912" )
+text(band=header alignment="2" text="코드" border="0" color="33554432" x="187" y="20" height="48" width="210" html.valueishtml="0"  name=detail_code_t visible="1"  font.face="굴림체" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="536870912" )
+text(band=header alignment="2" text="SEQ." border="0" color="33554432" x="9" y="20" height="48" width="169" html.valueishtml="0"  name=c_seq_t visible="1"  font.face="굴림체" font.height="-9" font.weight="400"  font.family="1" font.pitch="1" font.charset="129" background.mode="1" background.color="536870912" )
+text(band=header alignment="2" text="비고" border="0" color="33554432" x="2981" y="20" height="48" width="1042" html.valueishtml="0"  name=remarks_t visible="1"  font.face="굴림체" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="536870912" )
+text(band=header alignment="2" text="작업자" border="0" color="33554432" x="4032" y="20" height="48" width="361" html.valueishtml="0"  name=update_user_id_t visible="1"  font.face="굴림체" font.height="-9" font.weight="400"  font.family="1" font.pitch="1" font.charset="129" background.mode="1" background.color="536870912" )
+column(band=detail id=5 alignment="2" tabsequence=32766 border="0" color="33554432" x="1157" y="12" height="48" width="352" format="[general]" html.valueishtml="0"  name=change_yymd visible="1" edit.limit=8 edit.case=any edit.focusrectangle=no edit.autoselect=yes edit.autohscroll=yes edit.imemode=0  font.face="굴림체" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="536870912" )
+column(band=detail id=9 alignment="2" tabsequence=32766 border="0" color="33554432" x="2697" y="12" height="48" width="274" format="[general]" html.valueishtml="0"  name=apply_flag visible="1" checkbox.text="" checkbox.on="Y" checkbox.off="N" checkbox.scale=yes checkbox.threed=no  font.face="굴림체" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="536870912" )
+column(band=detail id=13 alignment="2" tabsequence=32766 border="0" color="33554432" x="4402" y="12" height="48" width="704" format="[shortdate] [time]" html.valueishtml="0"  name=update_datetime  tag="작업일시" visible="1" edit.limit=0 edit.case=any edit.focusrectangle=no edit.autoselect=yes edit.autohscroll=yes edit.imemode=0  font.face="굴림체" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="536870912" )
+column(band=detail id=4 alignment="0" tabsequence=32766 border="0" color="33554432" x="407" y="12" height="48" width="741" format="[general]" html.valueishtml="0"  name=detail_desc visible="1" edit.limit=0 edit.case=any edit.focusrectangle=no edit.autoselect=no edit.imemode=0  font.face="굴림체" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="536870912" )
+column(band=detail id=6 alignment="1" tabsequence=32766 border="0" color="33554432" x="1518" y="12" height="48" width="384" format="###,###,###.#####" html.valueishtml="0"  name=master_01_amt visible="1" edit.limit=0 edit.case=any edit.focusrectangle=no edit.autoselect=yes edit.autohscroll=yes edit.imemode=0  font.face="굴림체" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="536870912" )
+column(band=detail id=7 alignment="1" tabsequence=32766 border="0" color="33554432" x="1911" y="12" height="48" width="384" format="###,###,###.#####" html.valueishtml="0"  name=master_02_amt visible="1" edit.limit=0 edit.case=any edit.focusrectangle=no edit.autoselect=yes edit.autohscroll=yes edit.imemode=0  font.face="굴림체" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="536870912" )
+column(band=detail id=8 alignment="1" tabsequence=32766 border="0" color="33554432" x="2304" y="12" height="48" width="384" format="###,###,###.#####" html.valueishtml="0"  name=master_03_amt visible="1" edit.limit=0 edit.case=any edit.focusrectangle=no edit.autoselect=yes edit.autohscroll=yes edit.imemode=0  font.face="굴림체" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="536870912" )
+column(band=detail id=3 alignment="2" tabsequence=32766 border="0" color="33554432" x="187" y="12" height="48" width="210" format="[general]" html.valueishtml="0"  name=detail_code visible="1" edit.limit=10 edit.case=any edit.focusrectangle=no edit.autoselect=yes edit.autohscroll=yes edit.imemode=0  font.face="굴림체" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="536870912" )
+compute(band=detail alignment="2" expression="cumulativeSum( if ( getrow() = 1 or  detail_code <>  detail_code [-1] , 1 , 0 ) for all )"border="0" color="33554432" x="9" y="12" height="48" width="169" format="###,###,###,##0" html.valueishtml="0"  name=c_seq visible="1"  font.face="굴림체" font.height="-9" font.weight="400"  font.family="1" font.pitch="1" font.charset="129" background.mode="1" background.color="536870912" )
+column(band=detail id=10 alignment="2" tabsequence=32766 border="0" color="33554432" x="2981" y="12" height="48" width="1042" format="[general]" html.valueishtml="0"  name=remarks visible="1" edit.limit=255 edit.case=any edit.focusrectangle=no edit.autoselect=yes edit.autohscroll=yes edit.imemode=0  font.face="굴림체" font.height="-9" font.weight="400"  font.family="2" font.pitch="2" font.charset="0" background.mode="1" background.color="536870912" )
+column(band=detail id=12 alignment="2" tabsequence=32766 border="0" color="33554432" x="4032" y="12" height="48" width="361" format="[general]" html.valueishtml="0"  name=update_user_id visible="1" dddw.name=dddw_cm_user_namecode dddw.displaycolumn=user_name dddw.datacolumn=company_user_id dddw.percentwidth=0 dddw.lines=0 dddw.limit=0 dddw.allowedit=no dddw.useasborder=no dddw.case=any dddw.imemode=0  font.face="굴림체" font.height="-9" font.weight="400"  font.family="1" font.pitch="1" font.charset="129" background.mode="1" background.color="536870912" )
+
+sparse(names="c_seq	detail_code	detail_desc")htmltable(border="1" )
+htmlgen(clientevents="1" clientvalidation="1" clientcomputedfields="1" clientformatting="0" clientscriptable="0" generatejavascript="1" netscapelayers="0" )
+ 

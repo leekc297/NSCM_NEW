@@ -1,0 +1,40 @@
+{
+  "id": "20261205154518_SELF",
+  "at": "2026-12-05T15:45:18+09:00",
+  "ms": 1796453118373,
+  "source": "self",
+  "status": "pending",
+  "sig": "crosscheck_pb.py 원인 분류 자료 filectx 를 새 줄 기준에 맞추고 미해결 표시를 비교 종류로 추가",
+  "title": "crosscheck_pb.py 원인 분류 자료(FileCtx)를 새 줄 기준에 맞추고 미해결 표시를 비교 종류로 추가",
+  "evidence": "crosscheck_pb.py 501~517행 FileCtx 는 'B 줄 번호 = \\r\\n, \\r, \\n 모두 줄바꿈'으로 b_lines 를 만듦. 반영 뒤 B 는 단독 CR 을 줄로 세지 않아 src_line 인용과 C02 판정 근거가 실제 B 와 다름. 미해결 표시(A unresolved, B props unresolved)는 비교 종류(KINDS)에 없음",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/crosscheck_pb.py"
+  ],
+  "before_after": "b_lines = a_text.replace('\\r','\\n').split('\\n') → a_lines 와 같은 기준. KINDS 에 'unresolved'(line, kind) 추가, JS_DUMP 에 o.unresolved, dw.unresolved 덤프, facts_b 에 props unresolved",
+  "verify": "python -u tools/packs/asis-lang/powerbuilder/crosscheck_pb.py --selftest : 지금 26/26 → 반영 뒤 ALL PASS. 전체 실행의 unresolved 종류 A/B 434/434, A만 0, B만 0(15:44 별도 대조 스크립트로 잰 값 434파일 434행 어긋남 0)",
+  "rollback": "git 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205000556_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1801638111105,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

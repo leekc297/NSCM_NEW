@@ -1,0 +1,34 @@
+{
+  "pack": "doc-spec",
+  "name": "doc-spec",
+  "axis": "spec",
+  "label": "요구 원장(설계 문서 → Spec Pack)",
+  "contract_version": "v1",
+  "contract_ref": "tools/packs/contract_v1.json",
+  "provides": ["specLedger"],
+  "skills": { "required": [], "recommended": ["anthropic-skills:xlsx"] },
+  "skills_note": "Excel 원천(시트별 화면 설계) 읽기에 xlsx 스킬 권장",
+  "requires": [],
+  "requires_tools": ["node", "python"],
+  "selftest": "selftest.js",
+  "source_formats": ["xlsx", "md"],
+  "source_formats_note": "xlsx = 시트별 화면 설계. md = Markdown 표와 절",
+  "decision": { "id": "D14", "ref": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md 606줄", "choice": "Excel(시트별 화면 설계)과 Markdown 둘 다" },
+  "ledger_ref": "tools/packs/specpack_v1.json",
+  "applies_when_kind": ["greenfield"],
+  "applies_note": "프로젝트 종류가 신규일 때 쓰는 축. 전환, 유지보수 프로젝트는 selftest_all 이 건너뜀",
+  "members": [
+    { "path": "tools/packs/specpack_v1.json", "role": "요구 원장 파일 8종 열 정의", "edit": false },
+    { "path": "Doc/VM_MULTI_PROJECT_PLAN_20261202.md", "role": "3.2절 팩 구성, 3.8절 요구 원장", "edit": false }
+  ],
+  "planned": [
+    { "path": "gen/spec_xlsx.py", "proposal": "20261205161943_SELF" },
+    { "path": "gen/spec_md.py", "proposal": "20261205161943_SELF" },
+    { "path": "gen/spec_build.py", "proposal": "20261205161944_SELF" },
+    { "path": "gen/spec_crosscheck.py", "proposal": "20261205161945_SELF" },
+    { "path": "gen/spec_project.py", "proposal": "20261205161946_SELF" }
+  ],
+  "planned_note": "생성기는 뒤 개선안에서 추가. 그 전까지 specLedger 계약 함수는 미검증",
+  "written_at": "2026-12-05",
+  "proposal": "20261205161940_SELF"
+}

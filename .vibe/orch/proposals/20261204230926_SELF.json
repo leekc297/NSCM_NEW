@@ -1,0 +1,216 @@
+{
+  "id": "20261204230926_SELF",
+  "at": "2026-12-04T23:09:26+09:00",
+  "ms": 1796393366348,
+  "source": "self",
+  "status": "superseded",
+  "sig": "화면 n개 fact pack 생성",
+  "title": "화면 3개 Fact Pack 생성",
+  "evidence": "요청 '화면 3개 Fact Pack' · samwon_tool_review.md:85~127 표본 3개",
+  "targets": [
+    "Doc/vm_multi_project/p7/factpack/ (신규)"
+  ],
+  "before_after": "없음 → w_pr_master_060, w_cm_master_115, w_pr_master_270 화면 폴더별 CSV",
+  "verify": "화면 3개 폴더 존재, samwon_tool_review 5절 24개 대조 항목 재대조 : 반영 전 기존 도구 일치 21, 빠짐 2, 잘림 1 → 반영 뒤 24 일치 기대",
+  "rollback": "폴더 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T11:00:39+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T11:02:50+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 232/235개 파일 통과(PASS 5830, FAIL 10)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261205_self1100"
+    },
+    {
+      "at": "2026-12-05T11:02:54+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 11:08:01",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T11:11:23+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_packs.js 71.9초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-05T11:11:26+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.1s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 1.9s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0  · 구문 검사 88개 파일 통과, 시험 232/235개 파일 통과(PASS 5830, FAIL 10), 정의 정합 통과, 시험 다시 실행 1개 파일 71.9초(다시 실패 1) · 대상 파일 0개 복원 · 대상 밖 변경 Doc/vm_multi_project/p7/factpack/_check_result.json, Doc/vm_multi_project/p7/factpack/_gen_summary.json, Doc/vm_multi_project/p7/factpack/w_cm_master_115/control_props.csv, Doc/vm_multi_project/p7/factpack/w_cm_master_115/controls.csv, Doc/vm_multi_project/p7/factpack/w_cm_master_115/dw_columns.csv, Doc/vm_multi_project/p7/factpack/w_cm_master_115/dw_controls.csv 는 AI 가 고치지 않아 그대로 남음",
+      "log": ".vibe\\logs\\2026-12-05T11-02-55_claude_orch.log",
+      "sec": 302,
+      "costUsd": 2.144342400000001,
+      "files": [
+        "Doc/vm_multi_project/p7/factpack/_check.py",
+        "Doc/vm_multi_project/p7/factpack/_check_result.json",
+        "Doc/vm_multi_project/p7/factpack/_gen.js",
+        "Doc/vm_multi_project/p7/factpack/_gen_summary.json",
+        "Doc/vm_multi_project/p7/factpack/w_cm_master_115/control_props.csv",
+        "Doc/vm_multi_project/p7/factpack/w_cm_master_115/controls.csv",
+        "Doc/vm_multi_project/p7/factpack/w_cm_master_115/dw_columns.csv",
+        "Doc/vm_multi_project/p7/factpack/w_cm_master_115/dw_controls.csv",
+        "Doc/vm_multi_project/p7/factpack/w_cm_master_115/dw_links.csv",
+        "Doc/vm_multi_project/p7/factpack/w_cm_master_115/dw_objects.csv",
+        "Doc/vm_multi_project/p7/factpack/w_cm_master_115/endpoints.csv",
+        "Doc/vm_multi_project/p7/factpack/w_cm_master_115/events.csv",
+        "Doc/vm_multi_project/p7/factpack/w_cm_master_115/members.csv",
+        "Doc/vm_multi_project/p7/factpack/w_cm_master_115/unresolved.csv",
+        "Doc/vm_multi_project/p7/factpack/w_pr_master_060/control_props.csv",
+        "Doc/vm_multi_project/p7/factpack/w_pr_master_060/controls.csv",
+        "Doc/vm_multi_project/p7/factpack/w_pr_master_060/dw_columns.csv",
+        "Doc/vm_multi_project/p7/factpack/w_pr_master_060/dw_controls.csv",
+        "Doc/vm_multi_project/p7/factpack/w_pr_master_060/dw_links.csv",
+        "Doc/vm_multi_project/p7/factpack/w_pr_master_060/dw_objects.csv",
+        "Doc/vm_multi_project/p7/factpack/w_pr_master_060/endpoints.csv",
+        "Doc/vm_multi_project/p7/factpack/w_pr_master_060/events.csv",
+        "Doc/vm_multi_project/p7/factpack/w_pr_master_060/members.csv",
+        "Doc/vm_multi_project/p7/factpack/w_pr_master_060/unresolved.csv",
+        "Doc/vm_multi_project/p7/factpack/w_pr_master_270/control_props.csv",
+        "Doc/vm_multi_project/p7/factpack/w_pr_master_270/controls.csv",
+        "Doc/vm_multi_project/p7/factpack/w_pr_master_270/dw_columns.csv",
+        "Doc/vm_multi_project/p7/factpack/w_pr_master_270/dw_controls.csv",
+        "Doc/vm_multi_project/p7/factpack/w_pr_master_270/dw_links.csv",
+        "Doc/vm_multi_project/p7/factpack/w_pr_master_270/dw_objects.csv",
+        "Doc/vm_multi_project/p7/factpack/w_pr_master_270/endpoints.csv",
+        "Doc/vm_multi_project/p7/factpack/w_pr_master_270/events.csv",
+        "Doc/vm_multi_project/p7/factpack/w_pr_master_270/members.csv",
+        "Doc/vm_multi_project/p7/factpack/w_pr_master_270/unresolved.csv"
+      ]
+    },
+    {
+      "at": "2026-12-05T11:11:26+09:00",
+      "by": "VMO",
+      "what": "대상 밖 새 파일 2개 치움(이름 끝 .bak_failed_20261204230926_SELF): Doc/vm_multi_project/p7/factpack/_check.py, Doc/vm_multi_project/p7/factpack/_gen.js"
+    },
+    {
+      "at": "2026-12-05T11:13:26+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 환경 문제로 판단해 다시 시도. 원인 게이트 비교 결함. 반영 전부터 실패하던 t_packs.js(2026-12-04 10:48 로그부터 계속, 팩 이름 검사가 NSCM 이름만 받음, 수정안 20261204233547_SELF 외 16건 대기)를 새로 어긋난 항목으로 판정함. 반영 전 게이트(11:02:50)와 반영 뒤 게이트(11:11:26) 수치 같음(232/235, PASS 5830, FAIL 10). t_packs.js:67 실패 문장에 팩별 시험 시간(0.1s, 0.3s, 0.5s, 0.6s, 1.9s)이 들어가고 orch-selfcheck.js:126 이 그 문장을 비교 문장으로 쓰는데 orch-improve.js:473 이 초 값을 지우지 않아 같은 실패도 새 항목이 됨. 이번 안 대상은 Doc/vm_multi_project/p7/factpack/ 새 파일뿐이고 tools/packs 는 그 폴더를 읽지 않음(powerbuilder/selftest.js:4 는 주석). 반영 결과 11:07:08 _check.py 일치 24/24."
+    },
+    {
+      "at": "2026-12-05T11:16:17+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T11:18:23+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 232/235개 파일 통과(PASS 5830, FAIL 10)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261205_self1116"
+    },
+    {
+      "at": "2026-12-05T11:18:26+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 11:21:13",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 3건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T11:24:34+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_packs.js 76초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-05T11:24:36+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 게이트에서 새로 어긋난 항목 1건: S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.1s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 1.9s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0  · 구문 검사 88개 파일 통과, 시험 232/235개 파일 통과(PASS 5830, FAIL 10), 정의 정합 통과, 시험 다시 실행 1개 파일 76초(다시 실패 1) · 대상 파일 0개 복원 · 대상 밖 변경 Doc/vm_multi_project/p7/factpack/_check_result.json 는 AI 가 고치지 않아 그대로 남음",
+      "log": ".vibe\\logs\\2026-12-05T11-18-27_claude_orch.log",
+      "sec": 162,
+      "costUsd": 1.3599386,
+      "files": [
+        "Doc/vm_multi_project/p7/factpack/_check_result.json"
+      ]
+    },
+    {
+      "at": "2026-12-05T11:26:07+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261205112606_SELF 로 다시 올림(자동 반영). 원인 tools/VibeManager/test/t_packs.js:67 실패 문장에 팩별 selftest 소요 초(Math.round(p.run.ms/100)/10 + 's')가 들어감. tools/VibeManager/orch-selfcheck.js:126 이 그 문장을 keyText 로 쓰고 tools/VibeManager/orch-improve.js:473 gateKey 는 PASS/FAIL 건수와 'N줄'만 지우고 초 값(0.1s, 1.9s)은 지우지 않음. orch-improve.js:480 gateNewBad 가 키 S2|t_packs.js + gateKey(문장)로 반영 전후를 비교해 반영 전부터 실패하던 t_packs.js 를 새 실패로 셈(반영 전 게이트 11:18:23 '반영 전부터 어긋난 항목 3건', 반영 뒤 게이트 수치 같음 232/235, PASS 5830, FAIL 10). flakyRecheck(orch-improve.js:498)는 같은 파일이 다시 실패하므로 keep 으로 남겨 11:24:36 반영 실패. 11:13:26 진단도 같은 원인으로 다시 시도했고 같은 결과가 나옴. 반영 결과 자체는 verified true, Doc/vm"
+    },
+    {
+      "at": "2026-12-05 11:26:12",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 3건 등록(BATCH JOB 마무리 뒤 일괄): 20261205112607_SELF, 20261205112608_SELF, 20261205112610_SELF"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796436975151,
+  "autoFp": "9c2ab440c5",
+  "applyStartMs": 1796437106615,
+  "aiEndMs": 1796437269879,
+  "verifyJudge": {
+    "at": "2026-12-05T11:21:13+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "화면 폴더 3개(w_pr_master_060, w_cm_master_115, w_pr_master_270) 있음. 폴더마다 CSV 10종. python -I %TEMP%/fp_20261204230926/check.py 출력 '합계 24, 일치 24, 불일치 0'. 반영 전(samwon_tool_review.md 5.4) 일치 21, 빠짐 2, 잘림 1 → 반영 뒤 일치 24. 2026-12-05 11:20:23"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p7/factpack/_check_result.json"
+    ],
+    "verify_result": "11:20 node %TEMP%/fp_20261204230926/gen.js 로 다시 생성 → 화면별 행 수가 _gen_summary.json 과 같음. diff -rq 로 저장소 화면 폴더 3개와 비교 → '30개파일동일'. python -I -u check.py → 1~24 전부 '일치', '합계 24, 일치 24, 불일치 0'(2026-12-05 11:20:23). 반영 전 → 반영 뒤 = 일치 21, 빠짐 2, 잘림 1 → 일치 24. 직접 확인: w_pr_master_270/endpoints.csv:5 SP_PR_CREATE_PROC_PLAN_NEW_제조5팀만, w_cm_master_115/controls.csv:6 ole_1 olecustomcontrol, w_cm_master_115/events.csv 의 ole_1 36건",
+    "note": "11:05 이전 시도가 만든 화면 폴더 CSV 30개는 다시 생성한 결과와 같아 그대로 둠. 이전 시도가 실패한 이유는 게이트가 반영 전부터 실패하던 t_packs.js 를 새 실패로 본 것임(제안 기록 history 11:11:26, 11:13:26). 이번에 바꾼 파일은 _check_result.json 1개이고 11:07 결과를 11:20:23 결과로 바꿈. 생성기와 대조 스크립트는 VMO 가 .bak_failed_20261204230926_SELF 로 이름을 바꿔 둔 것을 %TEMP%/fp_20261204230926 사본으로 실행함(바꾼 것은 경로만). 저장소에 .js, .py 새 파일 없음",
+    "followups": [
+      {
+        "title": "대상 경로 끝 ' (신규)' 때문에 대상 폴더 안 파일을 대상 밖으로 판정함",
+        "evidence": ".vibe/orch/proposals/20261204230926_SELF.json history 11:11:26: targets 가 'Doc/vm_multi_project/p7/factpack/ (신규)' 인데 그 폴더 안의 _check_result.json, w_cm_master_115/*.csv 를 '대상 밖 변경'으로 적고 _check.py, _gen.js 를 '대상 밖 새 파일'로 치움",
+        "targets": [
+          "VMO 반영 대상 비교 코드(파일 미확인, tools/VibeManager 안 orch 반영 담당 js)"
+        ],
+        "before_after": "targets 문자열 그대로 앞부분 비교 → 끝의 ' (신규)' 같은 괄호 표기를 지운 뒤 경로 앞부분 비교",
+        "verify": "반영 전 미측정. 확인 방법: 이 개선안 targets 로 대상 비교 함수 호출 → 'Doc/vm_multi_project/p7/factpack/_gen.js' 대상 여부. 기대 지금 false → 반영 뒤 true",
+        "rollback": "비교 코드 백업으로 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "gate": {
+    "ok": false,
+    "text": "구문 검사 88개 파일 통과, 시험 232/235개 파일 통과(PASS 5830, FAIL 10), 정의 정합 통과, 시험 다시 실행 1개 파일 76초(다시 실패 1)",
+    "newBad": [
+      "S2 t_packs.js 실패: exit 1 · PASS 20 · FAIL 6 · FAIL R1 팩 powerbuilder(asisLang) selftest 종료 코드 0 0.1s 오류 축 asisLang 팩 이름 csharp-winforms 과 다름(powerbuilder) / FAIL R1 팩 sp-first(devMode) selftest 종료 코드 0 1.9s 오류 축 devMode 팩 이름 db-first 과 다름(sp-first) / FAIL R1 팩 express-mssql(tobeBe) selftest 종료 코드 0 "
+    ]
+  },
+  "repair": {
+    "at": "2026-12-05T11:26:05+09:00",
+    "decision": "revise",
+    "cause": "tools/VibeManager/test/t_packs.js:67 실패 문장에 팩별 selftest 소요 초(Math.round(p.run.ms/100)/10 + 's')가 들어감. tools/VibeManager/orch-selfcheck.js:126 이 그 문장을 keyText 로 쓰고 tools/VibeManager/orch-improve.js:473 gateKey 는 PASS/FAIL 건수와 'N줄'만 지우고 초 값(0.1s, 1.9s)은 지우지 않음. orch-improve.js:480 gateNewBad 가 키 S2|t_packs.js + gateKey(문장)로 반영 전후를 비교해 반영 전부터 실패하던 t_packs.js 를 새 실패로 셈(반영 전 게이트 11:18:23 '반영 전부터 어긋난 항목 3건', 반영 뒤 게이트 수치 같음 232/235, PASS 5830, FAIL 10). flakyRecheck(orch-improve.js:498)는 같은 파일이 다시 실패하므로 keep 으로 남겨 11:24:36 반영 실패. 11:13:26 진단도 같은 원인으로 다시 시도했고 같은 결과가 나옴. 반영 결과 자체는 verified true, Doc/vm",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-05T11-24-44_claude_orch.log",
+    "costUsd": 0.8220708,
+    "sec": 81
+  },
+  "retryN": 1,
+  "restored": true,
+  "supersededBy": "20261205112606_SELF"
+}

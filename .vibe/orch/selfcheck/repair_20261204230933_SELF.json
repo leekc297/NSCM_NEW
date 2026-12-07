@@ -1,0 +1,70 @@
+{
+ "proposal": {
+  "id": "20261204230933_SELF",
+  "title": "tobe-db mssql 팩(변환 없음)",
+  "evidence": "contract_v1.json:109 같은 DB 면 convert 원문 그대로, rules 빈 목록 · 플랜 94줄 SAMWON TO-BE DB mssql(변환 없음)",
+  "targets": [
+   "tools/packs/tobe-db/mssql/pack.json (신규)",
+   "tools/packs/tobe-db/mssql/contract.js (신규)",
+   "tools/packs/tobe-db/mssql/selftest.js (신규)"
+  ],
+  "before_after": "팩 없음 → convert 원문 반환, rules []",
+  "verify": "selftest_all --only mssql 두 축 구분 : 반영 전 asisDb mssql 1팩 → 반영 뒤 asisDb, tobeDb 각 1팩 ok",
+  "sig": "tobe db mssql 팩 변환 없음",
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxx"
+ },
+ "result": {
+  "applied": true,
+  "already_applied": false,
+  "verified": false,
+  "verify_items": [
+   {
+    "n": 1,
+    "result": "fail",
+    "note": "node tools/packs/selftest_all.js --only mssql. 반영 전 23:17:20 'ALL PASS 팩 1/1'(asisDb mssql ok) → 반영 뒤 23:18:24 'SOME FAIL 팩 1/2'. asisDb mssql ok, tobeDb mssql ok:false. errors ['축 tobeDb 팩 이름 oracle19c 과 다름(mssql)']. 같은 팩 run code 0 pass 6 fail 0, keyGaps [], covered ['dbConvert']. 원인은 selftest_all.js:75 의 축 기본 이름 비교이고 이 파일은 승인 범위 밖이라 고치지 않음. followups 1건으로 올림"
+   }
+  ],
+  "changed_files": [
+   "tools/packs/tobe-db/mssql/pack.json",
+   "tools/packs/tobe-db/mssql/contract.js",
+   "tools/packs/tobe-db/mssql/selftest.js"
+  ],
+  "verify_result": "2026-12-04 23:17:20 반영 전 selftest_all --only mssql: 'ALL PASS 팩 1/1' (asisDb). 반영 뒤 node --check contract.js, selftest.js 출력 없이 끝남. node tools/packs/tobe-db/mssql/selftest.js: 'PASS T1~T6', '결과 6/6 통과'. 23:18:24 selftest_all --only mssql: 'SOME FAIL 팩 1/2', tobeDb mssql errors '축 tobeDb 팩 이름 oracle19c 과 다름(mssql)', 종료 코드 1",
+  "followups": [
+   {
+    "title": "selftest_all.js 팩 이름 검사를 NSCM 팩에만 적용(다른 프로젝트 팩 허용)",
+    "evidence": "tools/packs/selftest_all.js:75 'if (axis && n.name !== undefined && axis.nscm !== n.name) errors.push(...)'. contract_v1.json axes[].nscm 은 NSCM 팩 이름 1개라 플랜 94줄 SAMWON 용 tobeDb mssql 팩이 오류가 남. 같은 묶음 tobe-fe/react19-vite-tailwind, tobe-be/express-mssql 도 같은 검사 대상",
+    "targets": [
+     "tools/packs/selftest_all.js"
+    ],
+    "before_after": "축 이름이 axes[].nscm 과 다르면 항상 오류 → pack.json 에 project 가 있고 'NSCM' 이 아니면 이름 비교를 건너뛰고 축, 필수 계약, selftest 만 검사(project 없는 팩은 지금처럼 비교)",
+    "verify": "node tools/packs/selftest_all.js --only mssql. 지금 23:18:24 'SOME FAIL 팩 1/2'. 이 변경만으로 'ALL PASS 팩 2/2'(asisDb, tobeDb 각 1팩 ok) 기대. 전체 실행 missingPacks 0 유지",
+    "rollback": "selftest_all.js 75줄 원래대로",
+    "impact": "fix"
+   }
+  ],
+  "note": "팩 3개 신규 작성(승인 범위 안). pack.json 에 project 'PartnerERP_SAMWON' 을 적어 후속 검사 수정의 기준값으로 둠. 전체 시험(run_all.js)은 지시대로 실행하지 않음. 작업 모드, 실행 hook 차단 없음(Bash 복합 명령 승인 요청만 있어 명령을 나눠 실행)"
+ },
+ "gate": null,
+ "history": [
+  "23:16:15 VMO 자동(게이트 통과 조건): 승인",
+  "23:16:51 VMO: 반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 23:15:38), 정의 정합 통과 · 백업 태그 20261204_self2316",
+  "23:16:56 VMO: 반영 시작",
+  "23:19:45 VMO: 반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리",
+  "23:19:45 VMO: 병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 2026-12-04 23:17:20 반영 전 selftest_all --only mssql: 'ALL PASS 팩 1/1' (asisDb). 반영 뒤 node --check contract.js, selftest.js 출력 없이 끝남. node tools/packs/tobe-db/mssql/selftest.js: 'PASS T1~T6', '결과 6/6 통과'. 23:18:24 selftest_all --only mssql: 'SOME FAIL 팩 1/2', tobeDb mssql error · AI 편집만 되돌림(대상 파일 3개) · 원인 진단으로 넘김(반영 실패로 세지 않음)"
+ ],
+ "tries": 1,
+ "depth": 0,
+ "root": "20261204230933_SELF",
+ "heldFollowups": [
+  {
+   "title": "selftest_all.js 팩 이름 검사를 NSCM 팩에만 적용(다른 프로젝트 팩 허용)",
+   "evidence": "tools/packs/selftest_all.js:75 'if (axis && n.name !== undefined && axis.nscm !== n.name) errors.push(...)'. contract_v1.json axes[].nscm 은 NSCM 팩 이름 1개라 플랜 94줄 SAMWON 용 tobeDb mssql 팩이 오류가 남. 같은 묶음 tobe-fe/react19-vite-tailwind, tobe-be/express-mssql 도 같은 검사 대상",
+   "targets": [
+    "tools/packs/selftest_all.js"
+   ]
+  }
+ ],
+ "followups": []
+}

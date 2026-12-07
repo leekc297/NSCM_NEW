@@ -5,6 +5,8 @@
   "contract_version": "v1",
   "contract_ref": "tools/packs/contract_v1.json",
   "provides": ["asisDb"],
+  "skills": { "required": [], "recommended": [] },
+  "skills_note": "MSSQL 스킬 없음(2026-12-04 ~/.claude/skills 14개 확인). db 스킬은 Oracle 전용이라 넣지 않음",
   "requires": ["pyodbc"],
   "requires_note": "pyodbc 가 없으면 tools/DbConn/dbconn.py connect 가 pymssql 로 접속함",
   "entry": "contract.py",

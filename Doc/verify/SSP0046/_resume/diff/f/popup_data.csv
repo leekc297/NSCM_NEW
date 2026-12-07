@@ -1,3 +1,0 @@
-﻿menu_id,kind,asis_ref,asis_popup,asis_sheet,asis_div_param,tobe_ref,endpoint,proc,sheet,division_expr,base_rows,div_rows,zero_divisions,verdict,note
-SSP0046,column,SSP0046_ShipmentRequest.cs:2147 SSP0046_ShipmentRequest.btnColumn_Click,SSP0046_TitleSetForm_Popup,,,nscm-fe/features/demand/src/pages/shipment-request-ssp0046/useShipmentRequestStore.ts:350,,,,,,,,ERROR,검사기 한계 — 시트 식 해석 불가(get().activeSheet)
-SSP0046,measure,SSP0046_ShipmentRequest.cs:2322 SSP0046_ShipmentRequest.btnMeasure_Click,SSP0046_TitleSetForm_Popup,,,nscm-fe/features/demand/src/pages/shipment-request-ssp0046/useShipmentRequestStore.ts:379,,,,,,,,ERROR,검사기 한계 — 시트 식 해석 불가(get().activeSheet)

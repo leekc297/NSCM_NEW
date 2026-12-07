@@ -49,7 +49,7 @@ function topicOf(evs) {
   const parts = evs.slice(-5).map(e => {
     if (e.type === 'job.end') return `작업 목록 ${e.label || e.job || ''} 끝(${jobResult(e)})`;
     const min = e.ms_run ? Math.round(e.ms_run / 60000) : null;
-    return `체인 ${e.chainLabel || e.chain || ''}${e.screen ? ` 화면 ${e.screen}` : ''} ${e.ok ? '성공' : `실패(단계 ${e.failNo || '-'})`}${min != null ? ` · ${min}분` : ''}${e.hold ? ` · 보류 ${e.hold}` : ''}${e.repairs ? ` · 보완 ${e.repairs}` : ''}${e.md ? ` · 결과 ${e.md}` : ''}`;
+    return `체인 ${e.chainLabel || e.chain || ''}${e.screen ? ` 화면 ${e.screen}` : ''} ${e.ok ? '성공' : `실패(${e.failName || `단계 ${e.failNo || '-'}`})`}${min != null ? ` · ${min}분` : ''}${e.hold ? ` · 보류 ${e.hold}` : ''}${e.repairs ? ` · 보완 ${e.repairs}` : ''}${e.md ? ` · 결과 ${e.md}` : ''}`;
   });
   return `방금 끝난 VM 작업: ${parts.join(' / ')}. 이 작업을 돌리며 드러난 VM·VMO·VMW 의 결함, 느린 단계, 사람이 손으로 한 일, 빠진 기능을 결과 파일·로그·events.jsonl 에서 찾아 바로 개발할 개선안으로 올린다.`;
 }

@@ -1,0 +1,40 @@
+{
+  "id": "20261205000543_SELF",
+  "at": "2026-12-05T00:05:43+09:00",
+  "ms": 1796396743625,
+  "source": "self",
+  "status": "pending",
+  "sig": "구현 a 중첩 블록 주석 처리",
+  "title": "구현 A 중첩 블록 주석 처리",
+  "evidence": "crosscheck.json C04 72행 15파일. w_cm_user_meeting_100.srw 88행 /*, 108행 /*, 113행 */, 124행 */. A 가 113행에서 주석을 닫아 118행 retrieve, 212행 update, 213행 commit 을 읽음. pbscript.js:32~38 scanCode 가 첫 */ 에서 닫음",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/parser/pbscript.js"
+  ],
+  "before_after": "첫 */ 에서 닫음 → /* 깊이를 세어 바깥 */ 에서 닫음",
+  "verify": "python -u tools/packs/asis-lang/powerbuilder/crosscheck_pb.py --root C:/Projects/SAMWON_PartnerERP/asis_source --out %TEMP%/xc 의 C04 : 지금 72행 → 0행",
+  "rollback": "git 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230924_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

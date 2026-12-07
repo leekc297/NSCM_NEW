@@ -1,0 +1,37 @@
+{
+  "id": "20261205144955_VISION",
+  "at": "2026-12-05T14:49:55+09:00",
+  "ms": 1796449795512,
+  "source": "vision",
+  "status": "pending",
+  "sig": "uimode|chain|uigate",
+  "title": "UI 개발 체인 3개에 화면 완료 게이트(ui_gate_runner.py) 단계를 넣고 FE 게이트를 필수로 바꿈",
+  "evidence": "Doc/_rules_v2/hooks/screen-completion-gate.md:104-106 ui_gate_runner.py 실행 의무. tools/ 아래 js, py, json 에서 ui_gate_runner 참조 0건. tools/VibeManager/quick.json:1708, 1967, 2206 S8.feGate optional true. quick.json, steps.json, chain-runner.js, job-runner.js 에서 G11 참조 0건. 7일 새 화면 체인 실행 0건(실행 상태 digest7d chains)",
+  "targets": [
+    "tools/VibeManager/quick.json",
+    "tools/VibeManager/steps.json"
+  ],
+  "before_after": "새 화면 체인 3개가 FE 게이트(선택 단계) 뒤 바로 CheckList 로 감. 화면 완료 게이트 G1~G11 은 체인 밖 → steps.json 에 S8.uiGate(python _artifacts/_diagnostics/ui_gate_runner.py --menu ${id} --page <페이지 폴더>, 보고 _artifacts/_gate_reports/<ID>_*.md, 실패면 종료 코드 1)를 추가하고, 3개 체인의 S8.feGate 다음에 넣음. S8.feGate optional 은 false 로 바꿈. 서버가 꺼져 있으면 미측정 ERROR 로 멈춤",
+  "verify": "Grep 'S8.uiGate' tools/VibeManager/quick.json: 반영 전 0 → 반영 뒤 3. Grep '\"optional\": true' 를 S8.feGate 3곳에서: 반영 전 3 → 반영 뒤 0. node tools/VibeManager/test/t_chain_loop.js 통과 유지",
+  "rollback": "quick.json, steps.json 을 반영 백업으로 복원",
+  "impact": "core",
+  "level": "L2",
+  "levelWhy": "재발 사례 없음. 새 화면 체인 3개가 같은 연결 누락 1건을 공유함. 체인 정의 변경이라 core",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "새 화면을 만드는 작업이 규칙에 정한 화면 완료 점검 11가지를 통과해야 CheckList 로 넘어감",
+    "risk": "ui_gate_runner.py 가 지금 화면 폴더 구조와 맞지 않으면 새 화면 체인이 그 단계에서 멈춤. 실행 1회 실측 전이라 미확인",
+    "undo": "개선안 탭에서 되돌리기"
+  },
+  "kind": "fix",
+  "park": {
+    "group": "기능 추가",
+    "at": "2026-12-05 14:54:36",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801634076411,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

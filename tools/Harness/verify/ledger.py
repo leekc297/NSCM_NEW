@@ -7,7 +7,7 @@
   RULE_SCREEN  화면 단위 공통 규칙(detect_rules.csv 중 화면 전체에 걸리는 것)
   SEARCH       조회조건 기준표(tools/Harness/rules/search_cond.csv, usage=USE) × 조건 유형별 규칙
   COLUMN       그리드 컬럼 메타(Doc/tobefacts/db/sheet_columns.csv) × 컬럼 유형별 규칙
-  ASIS         AS-IS 액션(Doc/asisfacts/screens/<ID>/actions.csv) — 잠금·셀콤보·연쇄·메시지·팝업·검증·색 (AS-IS 라인 근거)
+  ASIS         AS-IS 액션(<기대값 원천>/screens/<ID>/actions.csv. 전환 = Doc/asisfacts, 신규 = 요구 원장 투영) —잠금·셀콤보·연쇄·메시지·팝업·검증·색 (AS-IS 라인 근거)
   DEFECT       결함 원장 정답지(Doc/verify/defects_classified.csv, 이 화면 + COMMON) — 사람이 찾은 오류의 재현 의무
   CONFIRMED    확정 규칙(tools/Harness/rules/confirmed_requirements.csv)
 result 는 생성 시 NOT_RUN(미검증). 판정은 judge.py·E2E 결과 반입이 채운다 — 미검증을 PASS 로 두지 않는다.
@@ -30,6 +30,47 @@ _ROOT0 = ROOT  # 자기 시험이 ROOT 를 임시 폴더로 바꿨는지 가리�
 def _harness_path(): return _vc_hfile() if ROOT == _ROOT0 else os.path.join(ROOT, 'tools', 'Harness', 'harness.json')  # harness.json = vibe_ctx harness_file()(개선안 20261202234724_SELF)
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = lambda *a: os.path.join(ROOT, *a)
+# 기대값 원천과 TO-BE RULE 원천(개선안 20261205161948_SELF) = 맥락 해석기 vibe_ctx.resolve() 의 project.expectDir, project.tobeRules
+#   전환(NSCM) = Doc/asisfacts, tools/Harness/rules 그대로. 신규(greenfield, generative) = 요구 원장 폴더(project.json paths.spec)
+#   자기 시험 등이 ROOT 를 바꾸면 그 ROOT 기준 종전 경로
+_XCTX = {}
+
+
+def _expect_ctx():
+    if ROOT in _XCTX:
+        return _XCTX[ROOT]
+    v = {'expectDir': P('Doc', 'asisfacts'), 'tobeRules': P('tools', 'Harness', 'rules', 'tobe_rule_registry.csv'), 'kind': 'conversion'}
+    if ROOT == _ROOT0:
+        try:
+            from vibe_ctx import resolve as _vc_resolve
+            pj = _vc_resolve(cwd=ROOT)['project']
+            v = {'expectDir': pj.get('expectDir') or v['expectDir'], 'tobeRules': pj.get('tobeRules') or v['tobeRules'], 'kind': pj.get('kind') or 'conversion'}
+        except Exception as ex:
+            print(f'  [WARN] 맥락 해석기 읽기 실패, Doc/asisfacts 기준으로 진행: {ex}')
+    _XCTX[ROOT] = v
+    return v
+
+
+def XP(*a):
+    """기대값 원천 경로. 전환 = Doc/asisfacts/…, 신규 = 요구 원장 투영 폴더/…(Fact Pack 과 같은 screens/<ID>/*.csv 배치)"""
+    return os.path.join(_expect_ctx()['expectDir'], *a)
+
+
+def confirmed_rules():
+    """CONFIRMED 행 원천. tobeRules 와 같은 폴더의 confirmed_requirements.csv(NSCM = tools/Harness/rules, 종전 그대로).
+    없으면 tobeRules 원장(tobe_rule_registry.csv) 중 phase 에 LEDGER 가 있는 행을 같은 열로 바꿔 씀"""
+    tr = _expect_ctx()['tobeRules']
+    cr = os.path.join(os.path.dirname(tr), 'confirmed_requirements.csv')
+    if os.path.exists(cr):
+        return read_csv(cr)
+    out = []
+    for r in read_csv(tr):
+        if 'LEDGER' not in (r.get('phase') or '').upper().split(';'):
+            continue
+        ids = [x.strip() for x in (r.get('detect_rules') or '').split(';') if x.strip()]
+        out.append({'req_id': r.get('rule_id', ''), 'rule_id': ids[0] if ids else 'O2', 'scope': r.get('scope') or 'ALL', 'target': r.get('title', ''),
+                    'condition': '', 'requirement': r.get('requirement', ''), 'method': '', 'origin': r.get('origin', '')})
+    return out
 
 COLS = ['row_id', 'source', 'family', 'rule_id', 'axis', 'area', 'target', 'condition', 'oracle', 'expected', 'asis_ref', 'method',
         'tobe_ref', 'result', 'evidence', 'fix_layer', 'fix_class', 'defect_ref', 'note',
@@ -113,7 +154,7 @@ def main():
     a = ap.parse_args()
     mid = a.menu_id.upper()
     asis_id = (a.asis or mid).upper()
-    sdir = P('Doc', 'asisfacts', 'screens', asis_id)  # 아래 F9 블록 등이 쓴다(2026-10-31 정의 전 참조로 Bucket 화면 원장 생성이 죽던 결함)
+    sdir = XP('screens', asis_id)  # 아래 F9 블록 등이 쓴다(2026-10-31 정의 전 참조로 Bucket 화면 원장 생성이 죽던 결함)
     sys.path.insert(0, HERE); from asis_live import dead_methods, dead_sps, sp_base
     import oracle_class as _OC; import applicability as _AP  # W8-A: 규칙 → 오라클 분류(Doc/verify/_oracle_class.csv) · 결함 일반화 행의 적용성(화면 사실)
     _oc = _OC.load()
@@ -163,11 +204,11 @@ def main():
         add('RULE_SCREEN', 'F7', f'{mid} 저장 연계·이력 표', condition='기존행 수정 저장 1회', area='저장', expected='저장이 바꾼 표·행 수 실측 기록', method='E2E+DB')
     # 화면 구성(EG029 Division별 컬럼·EG270·EG321·EG324 조회조건 겹침 · 2026-11-01)
     # 상위 셀 변경 → 하위 셀 초기화(EG085 · 2026-11-01) — AS-IS 빈 값 대입 문장마다 1행(facts_cellclear)
-    for _x in read_csv(P('Doc', 'asisfacts', 'screens', asis_id, 'cell_clear.csv')):
+    for _x in read_csv(XP('screens', asis_id, 'cell_clear.csv')):
         add('RULE_SCREEN', 'C2', f"{mid} 셀 초기화 {_x['src_col'] or _x['src']}→{_x['tgt_col'] or _x['tgt']}", condition=f"그리드 {_x['grid']} · 상수 {_x['src']}→{_x['tgt']}" + (' · 재채움' if _x['refilled'] else '') + (f" · 조건부: {_x['cond']}" if _x['cond'] else ''), area='그리드', expected='상위 셀 값을 바꾸면 하위 셀 값 초기화', asis_ref=_x['ref'], method='E2E', note='전용')
     # 필수 컬럼(USER_SELECTABLE_FLAG=N) — 컬럼 설정 팝업 표시·빨간 표시·이동 차단(EG392·EG021 · 2026-11-02)
     #   AS-IS 에 컬럼 설정 기능(TitleSet 팝업·btnColumn)이 있는 화면만 — 없는 화면(SCP0028·DMF0005 2026-11-02 실측: TO-BE 도 버튼 없음)은 대상 아님
-    _has_ts = any(re.search(r'TitleSet|btnColumn', (_x.get('raw') or '') + (_x.get('target') or '')) for _x in read_csv(P('Doc', 'asisfacts', 'screens', asis_id, 'actions.csv')))
+    _has_ts = any(re.search(r'TitleSet|btnColumn', (_x.get('raw') or '') + (_x.get('target') or '')) for _x in read_csv(XP('screens', asis_id, 'actions.csv')))
     if _has_ts and any(_c.get('program_id', '').upper() == mid and _c.get('user_selectable_flag') == 'N' and _c.get('visible_flag') == 'Y' for _c in read_csv(P('Doc', 'tobefacts', 'db', 'sheet_columns.csv'))):
         add('RULE_SCREEN', 'K2', f'{mid} 필수 컬럼 Visible', condition='컬럼 설정 팝업 목록', area='그리드', expected='USER_SELECTABLE_FLAG=N 컬럼은 Visible 목록', method='E2E', note='전용')
         add('RULE_SCREEN', 'K2', f'{mid} 필수 컬럼 빨간 표시', condition='컬럼 설정 팝업 라벨 색', area='그리드', expected='필수 컬럼만 빨간 라벨', method='E2E', note='전용')
@@ -178,7 +219,7 @@ def main():
     add('RULE_SCREEN', 'A2', f'{mid} 편집기 표시값', condition='콤보 셀 편집기 열기', area='그리드', expected='편집기에도 Description · 코드 비노출', method='E2E', note='전용')
     add('RULE_SCREEN', 'F6', f'{mid} 다른 셀 편집 값 유지', condition='수량 입력 뒤 다른 셀 편집', area='그리드', expected='입력 수량 유지', method='E2E', note='전용')
     # 재조회 시 하위 시트 초기화(EG019 · 2026-11-02) — AS-IS 메인 조회 경로(하위 시트 자체 조회 제외)가 메인 외 시트를 비우는 화면만
-    _sub_clr = [x for x in read_csv(P('Doc', 'asisfacts', 'screens', asis_id, 'actions.csv')) if re.match(r'(FindButton|FindData\w*|Search\w*)$', x.get('method') or '') and not re.search('Sub', x.get('method') or '') and re.search(r'\bsi(?!Main\b)\w+\.\w*(Clear|RowCount\s*=\s*0)|ClearDataSource\(\s*si(?!Main\b)\w+|\bspd(?!Main\b)\w+\.\w*(Clear|RowCount\s*=\s*0)|\bdt\w*Sub\w*\.Clear\(', x.get('raw') or '')]  # 하위 시트 원본 DataTable 비우기(DMF0004 dtSubBucket)
+    _sub_clr = [x for x in read_csv(XP('screens', asis_id, 'actions.csv')) if re.match(r'(FindButton|FindData\w*|Search\w*)$', x.get('method') or '') and not re.search('Sub', x.get('method') or '') and re.search(r'\bsi(?!Main\b)\w+\.\w*(Clear|RowCount\s*=\s*0)|ClearDataSource\(\s*si(?!Main\b)\w+|\bspd(?!Main\b)\w+\.\w*(Clear|RowCount\s*=\s*0)|\bdt\w*Sub\w*\.Clear\(', x.get('raw') or '')]  # 하위 시트 원본 DataTable 비우기(DMF0004 dtSubBucket)
     if _sub_clr:
         add('RULE_SCREEN', 'A4', f'{mid} 재조회 하위 시트 초기화', condition='메인 행 선택으로 하위 시트 조회 → 다시 Search', area='그리드', expected='하위 시트 행 0(자동 재조회 없을 때)', asis_ref='; '.join(f"{_x['method']}:{_x['line']}" for _x in _sub_clr[:4]), method='E2E', note='전용')
     add('RULE_SCREEN', 'D6', f'{mid} 정렬 상태 Insert', condition='컬럼 정렬 뒤 Insert', area='그리드', expected='정렬 유지 · Insert 행 편집 가능', method='E2E', note='전용')
@@ -287,7 +328,7 @@ def main():
     add('RULE_SCREEN', 'H7', f'{mid} Excel 숫자 서식', condition='조회 후 Excel 다운로드 파일', area='Excel', expected='숫자 칸 서식 적용', method='E2E', note='전용')
     add('RULE_SCREEN', 'H4', f'{mid} 조회조건 겹침 1920', condition='폭 1920 조회조건 칸 위치', area='화면', expected='칸 겹침·화면 밖 넘침 없음', method='E2E', note='전용')
     add('RULE_SCREEN', 'H4', f'{mid} 조회조건 겹침 1366', condition='폭 1366 조회조건 칸 위치', area='화면', expected='칸 겹침·화면 밖 넘침 없음', method='E2E', note='전용')
-    _ge = P('Doc', 'asisfacts', 'screens', mid, 'grid_effective.csv')
+    _ge = XP('screens', mid, 'grid_effective.csv')
     if os.path.exists(_ge):
         _gr = read_csv(_ge)
         for _d in [k for k in (_gr[0].keys() if _gr else []) if re.fullmatch(r'[0-9]{2}', k or '')]:
@@ -305,7 +346,7 @@ def main():
     # 합계 행 값(EG018 · 2026-11-01)
     add('RULE_SCREEN', 'A3', f'{mid} 합계 값', condition='조회 후 합계 칸 ↔ 구성 행 합', area='그리드', expected='합계 칸 = 구성 행 합', method='E2E', note='전용')
     # 기간 동적 컬럼(EG043 · 2026-11-01) — AS-IS 런타임 기간 칸이 있는 화면만
-    if read_csv(P('Doc', 'asisfacts', 'screens', mid, 'dyn_columns.csv')):  # 파일만 있고 행이 없는 화면(SCP0028)은 대상 아님 — '칸 0개' 허위 판정(2026-11-02)
+    if read_csv(XP('screens', mid, 'dyn_columns.csv')):  # 파일만 있고 행이 없는 화면(SCP0028)은 대상 아님 — '칸 0개' 허위 판정(2026-11-02)
         add('RULE_SCREEN', 'A8', f'{mid} 기간 동적 컬럼', condition='조회 기간과 만들어진 기간 칸 대조', area='그리드', expected='기간 전 구간 칸 생성(데이터 유무 무관) · 중복·역순 없음', method='E2E', note='전용')
     # 저장 세부 프로브(엔진 갭 EG186·EG181·EG221 · 2026-10-31)
     if has_save_proc:
@@ -328,7 +369,7 @@ def main():
         add('RULE_SCREEN', 'F7', f'{mid} 2회 저장 행 수', condition='같은 행 값 변경 저장 + 원복 저장', area='저장', expected='두 번째 저장도 같은 행 수정 · 업무 표 행 수 불변', method='E2E+DB', note='전용')
         add('RULE_SCREEN', 'F8', f'{mid} 이력 행 값', condition='수정 저장 1회의 이력 행', area='저장', expected='이력 행 공통 컬럼 = 원장 변경 전 또는 변경 후 값', method='E2E+DB', note='전용')
         # 입력 검증 저장(EG145·EG147·EG152·EG171·EG173·EG177 · 2026-11-01) — AS-IS cell_rules 근거 컬럼만 · 가짜 응답으로 재므로 DB 무변경
-        _cr_p = P('Doc', 'asisfacts', 'screens', mid, 'cell_rules.csv')
+        _cr_p = XP('screens', mid, 'cell_rules.csv')
         if os.path.exists(_cr_p):
             _seen = set()
             for _c in read_csv(_cr_p):
@@ -411,7 +452,7 @@ def main():
             add('SP', 'F10', pr['proc'], condition=f"{pr.get('sheet')}/{pr.get('btn')}", area='저장', expected='저장 PROC 와 1단계 하위 호출에 COMMIT·TRUNCATE·DDL·DBMS_STATS·자율 트랜잭션 0건(전체 1 거래 — 다건 저장 중 오류 시 부분 저장 0)', asis_ref=f"PROC_M {pr.get('sheet')}/{pr.get('btn')} → {pr['proc']}", method='STATIC+DB')
 
     # 1-b) 결과 정렬(A6) — AS-IS 가 정렬을 SQL(SP ORDER BY) 로 하는지 그리드/코드로 하는지(facts_sortrules.py → sort_rules.csv) · 조회 SP 마다 분기별 1행 (2026-10-26 사용자 지시)
-    for s in read_csv(P('Doc', 'asisfacts', 'screens', asis_id, 'sort_rules.csv')):
+    for s in read_csv(XP('screens', asis_id, 'sort_rules.csv')):
         if s.get('kind') == 'SQL':
             if sp_base(s.get('sp')) in dsp: continue
             if re.search(r'(?i)_(SAVE|SET|INS|UPD|DEL|CHK|CHECK)', s.get('sp', '')) or (s.get('depth') or '0') != '0':
@@ -436,7 +477,7 @@ def main():
     # 2) 조회조건 기준표 (SCP·SSP). 기준표에 화면이 없으면(DM 등) AS-IS 조회조건 패널 컨트롤로 대체 — 2-b
     sc = [r for r in read_csv(P('tools', 'Harness', 'rules', 'search_cond.csv')) if r.get('menu_id', '').upper() == mid and r.get('usage') == 'USE']
     if not sc:
-        sdir0 = P('Doc', 'asisfacts', 'screens', asis_id)
+        sdir0 = XP('screens', asis_id)
         ctls = [c for c in read_csv(os.path.join(sdir0, 'controls.csv')) if is_main(c, sdir0)]
         parent = {c['name']: c['parent'] for c in ctls}
         panels = {c['name'] for c in ctls if c['type'].endswith('UsrConditionPanel')}
@@ -466,7 +507,7 @@ def main():
                     continue  # 대소문자·콤마 다중값은 텍스트 입력 조건만(체크박스·날짜·라디오 제외 · 2026-10-30 DMF0003 chkColor 등 NA 잡음)
                 if rule_id == 'G5':
                     stem = re.sub(r'^(txt|usr|cbo|clb|chk|dtp)', '', c['name'], flags=re.I).lower()
-                    if not any(x['kind'] == 'POPUP' and stem and stem in ((x.get('raw') or '') + (x.get('guard') or '') + (x.get('method') or '')).lower() for x in read_csv(P('Doc', 'asisfacts', 'screens', asis_id, 'actions.csv'))):
+                    if not any(x['kind'] == 'POPUP' and stem and stem in ((x.get('raw') or '') + (x.get('guard') or '') + (x.get('method') or '')).lower() for x in read_csv(XP('screens', asis_id, 'actions.csv'))):
                         continue  # 팝업 인자(G5)는 팝업을 여는 조건에만 — AS-IS POPUP 문장이 그 컨트롤을 언급해야 한다(2026-10-30 SCP0100 Period·Cell Qty·A/S 잡음)
                 add('SEARCH', rule_id, f'조회조건 {name}', expected=rules.get(rule_id, {}).get('how', ''), asis_ref=ref, area='조회조건')
             if SEARCH_CASCADE_PARENT.match(name or '') or re.search(r'division', c['name'], re.I):
@@ -492,7 +533,7 @@ def main():
             add('SEARCH', 'J1', f'조회조건 {name}', expected='계정 권한 Division 만 후보 · 단일 권한이면 자동 선택', asis_ref=ref, area='조회조건')
 
     # 3) 그리드 컬럼 — 기대값은 AS-IS 근거(facts_lockrules.py edit_expect.csv · facts_cellrules.py cell_rules.csv). TO-BE 메타는 '대상 목록'일 뿐 정답이 아니다
-    sdir = P('Doc', 'asisfacts', 'screens', asis_id)
+    sdir = XP('screens', asis_id)
     ee_rows = read_csv(os.path.join(sdir, 'edit_expect.csv'))
     ee = {r['column']: r for r in ee_rows if not (r.get('control') or '')}
     ee_ctl = {}
@@ -779,7 +820,7 @@ def main():
         add('COLUMN', 'H2', t, expected='편집 가능=노랑 / 입력불가=흰색 (표준 3색)', asis_ref=f"{ref0} · {tobe}", area='그리드', note=dyn_note)
 
     # 3-b) H1 가로 정렬 — AS-IS 그리드 컬럼(메타·코드 FPHAlign) 전 컬럼 (2026-10-27 · align_check.py 가 판정)
-    for c in read_csv(P('Doc', 'asisfacts', 'screens', asis_id, 'grid_columns_asis.csv')):  # facts_gridcols 산출 = AS-IS ID 폴더(TO-BE≠AS-IS ID 화면은 mid 로 읽으면 빈 입력, 2026-10-28)
+    for c in read_csv(XP('screens', asis_id, 'grid_columns_asis.csv')):  # facts_gridcols 산출 = AS-IS ID 폴더(TO-BE≠AS-IS ID 화면은 mid 로 읽으면 빈 입력, 2026-10-28)
         if not (c.get('halign') or '').strip():
             continue
         add('COLUMN', 'H1', f"{c['sheet']}.{c['column']} ({c.get('label', '')})", condition='',
@@ -790,8 +831,8 @@ def main():
         _nm = re.sub(r'^조회조건\s*', '', _r['target']).strip()
         add('RULE_SCREEN', 'G1', f'{mid} 텍스트 부분일치 {_nm}', condition='값의 일부만 입력해 조회', area='조회조건', expected='부분일치(Like) — 그 값을 가진 행 포함 · 조건 밖 행 0', method='E2E', note='전용')
     # 4) AS-IS 액션 — 현행(current)·공유(shared) 파일만(legacy 사본 제외)
-    cur_files = {f['file'] for f in read_csv(P('Doc', 'asisfacts', 'screens', asis_id, 'files.csv')) if is_cur(f)}
-    acts = [x for x in read_csv(P('Doc', 'asisfacts', 'screens', asis_id, 'actions.csv')) if (not cur_files or x['file'] in cur_files) and (x['class'], x['method']) not in dead]
+    cur_files = {f['file'] for f in read_csv(XP('screens', asis_id, 'files.csv')) if is_cur(f)}
+    acts = [x for x in read_csv(XP('screens', asis_id, 'actions.csv')) if (not cur_files or x['file'] in cur_files) and (x['class'], x['method']) not in dead]
     # MS1(2026-10-28) — MESSAGE 문장 밖(LOCAL 변수 commMsgCode · BRANCH errCode 분기 등)에만 나오는 AS-IS MSG_ID 도 의미 대조 대상(SCP0007 MSG00043·MSG00106)
     for x in acts:
         if x['kind'] == 'MESSAGE': continue
@@ -945,7 +986,7 @@ def main():
             area='결함일반화', oracle=m['oracle'], method=m['method'], defect_ref=';'.join(x.split('(')[0] for x in refs), note=f'중복 정리 {len(refs)}건')
 
     # 6) 확정 규칙 (전 화면)
-    for r in read_csv(P('tools', 'Harness', 'rules', 'confirmed_requirements.csv')):
+    for r in confirmed_rules():  # TO-BE RULE 원천 = 맥락 해석기 tobeRules(개선안 20261205161948_SELF)
         scope = (r.get('scope') or 'ALL').upper()
         # 2026-10-30: scope 는 ';' 목록 + 접두(SCP/SSP/DMF/SYS = 화면 ID 앞 3자) 허용 — 기존 코드는 'SCP;SSP' 를 통째로 비교해 CR-071 이 어느 화면에도 CONFIRMED 행을 만들지 못했다
         scopes = [s.strip() for s in scope.split(';') if s.strip()]
@@ -1029,7 +1070,10 @@ def main():
     print(f'{mid}: {len(rows)}행 → {out}')
     print('  ' + ' · '.join(f'{k} {v}' for k, v in by.items()))
     if not acts:
-        print(f'  [WARN] AS-IS actions.csv 없음: Doc/asisfacts/screens/{asis_id}/ — ASIS 행 0 (AS-IS 파싱 선행 필요)')
+        if _expect_ctx()['kind'] in ('greenfield', 'generative'):
+            print(f"  [WARN] 요구 원장 투영 없음: {XP('screens', asis_id, 'actions.csv')} — ASIS 행 0 (요구 원장 생성 선행 필요)")
+        else:
+            print(f'  [WARN] AS-IS actions.csv 없음: Doc/asisfacts/screens/{asis_id}/ — ASIS 행 0 (AS-IS 파싱 선행 필요)')
     return 0
 
 

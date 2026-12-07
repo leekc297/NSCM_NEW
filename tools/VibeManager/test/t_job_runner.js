@@ -138,6 +138,34 @@ const reload = () => { for (const k of Object.keys(require.cache)) if (/job-runn
     chk('VMW 카드: 목표 넘음 = class over, "1판 목표 30분 중 50분", 가장 오래 걸린 단계 CheckList 측정', /class="clt over"/.test(h1) && /1판 목표 30분 중 50분/.test(h1) && /가장 오래: CheckList 측정 2400초/.test(h1), h1.slice(0, 200));
     const h2 = m ? vm.runInContext('clLine(S,J)', Object.assign(ctx, { J: { itemLabel: '📘 사용자 매뉴얼' } })) : 'x';
     chk('VMW 카드: CheckList 아닌 업무 = 표시 없음', h2 === ''); }
+  // R311(개선안 20261201212257_SELF): 입장 대기, 다른 곳에서 실행 중 시작 시각 waitAt 기록, 유지, 지우기
+  { const s = { id: 'TST0009', status: 'wait', summary: '' };
+    jr.setWait(s, 'admit', '부하 기준 초과'); const w1 = s.waitAt;
+    chk('waitAt 기록: wait → admit 때 시각을 남김', s.status === 'admit' && s.summary === '부하 기준 초과' && !!w1, JSON.stringify(s));
+    await sleep(1100); jr.setWait(s, 'admit', '시작 간격 대기');
+    chk('waitAt 유지: 사유만 바뀌면 처음 시각 그대로', s.waitAt === w1 && s.summary === '시작 간격 대기', JSON.stringify(s));
+    jr.setWait(s, 'busy', '같은 화면이 다른 곳에서 실행 중. 끝나면 실행');
+    chk('waitAt 새로 기록: admit → busy 로 바뀌면 그때 시각', s.status === 'busy' && !!s.waitAt && s.waitAt !== w1, JSON.stringify(s));
+    jr.clearWait(s); chk('waitAt 지우기', !('waitAt' in s), JSON.stringify(s));
+    const src = fs.readFileSync(path.join(dir, 'job-runner.js'), 'utf8');
+    chk('waitAt 지우는 곳: 실행 시작, 대기 복귀, 다시 불러오기, 중지', /s\.status = 'run'; clearWait\(s\)/.test(src) && /s\.status = 'wait'; s\.summary = ''; clearWait\(s\); dirty = true/.test(src) && /next\.status = 'wait'; next\.summary = ''; clearWait\(next\)/.test(src) && /s\.status = 'wait'; s\.summary = ''; clearWait\(s\); \}/.test(src) && /s\.status = st \? 'cancel' : 'wait'; clearWait\(s\)/.test(src) && /s\.status = 'wait'; clearWait\(s\); s\.step = ''/.test(src));
+    chk('waitAt 남기는 곳: busy, admit 전환은 setWait', /setWait\(s, 'busy'/.test(src) && /setWait\(next, 'admit', why\)/.test(src));
+    chk('clearWait, setWait 가 Workbench 표시 갱신(wbRunChanged) 호출', /function setWait\(s, st, why\) \{[^\n]*wbRunChanged\(s\.id\)/.test(src) && /function clearWait\(s\) \{[^\n]*wbRunChanged\(s\.id\)/.test(src)); } // 개선안 20261204190219_SELF
+  // 개선안 20261203133837_SELF: AS-IS 없는 프로젝트(vibe/project.json asis false)의 AS-IS 항목 = 건너뜀, 요약 '해당없음, AS-IS 없음', SUMMARY.md 결과 '해당없음'
+  { const qf = path.join(vibeDir, 'quick.json'); const q0 = fs.readFileSync(qf, 'utf8'); const q = JSON.parse(q0);
+    const asisItem = { label: '🧭 AS-IS 실측 시험', kind: 'chain', chainId: 'asislive', batch: true, steps: [{ task: 'T.doc', title: '1. 실측' }] }; q.groups[0].items.push(asisItem); fs.writeFileSync(qf, JSON.stringify(q));
+    const pjf = W('vibe/project.json', JSON.stringify({ id: 'TST', layout: 'legacy-in-repo', kind: 'conversion', asis: false }));
+    W('fail.txt', ''); W('slow.txt', ''); fs.writeFileSync(path.join(root, 'order.txt'), '');
+    const jn = jr2.create({ itemLabel: asisItem.label, screens: ['TST0061', 'TST0062'], onFail: 'continue', autoAnswer: true }); jr2.start(jn.id);
+    { const t1 = Date.now(); while (Date.now() - t1 < 20000 && /^(running|pausing)$/.test(jr2.get(jn.id).status)) await sleep(50); } await sleep(200);
+    const n = jr2.get(jn.id); const sn = R(`.vibe/jobs/${jn.id}/SUMMARY.md`);
+    chk('AS-IS 없음: 화면 = 건너뜀, 요약 해당없음, AS-IS 없음, 실행 안 함', st(n) === 'TST0061:skip TST0062:skip' && n.screens.every(s => s.na === 'asis' && s.summary === '해당없음, AS-IS 없음' && !s.why) && R('order.txt').trim() === '', st(n) + ' ' + JSON.stringify(n.screens.map(s => [s.na, s.summary, s.why])));
+    chk('AS-IS 없음: SUMMARY.md 결과 열 = 해당없음 2행, 요약 해당없음, AS-IS 없음', (sn.match(/^\| \d+ \| TST006\d \| 해당없음 \| \d+ \| 해당없음, AS-IS 없음 \|/gm) || []).length === 2, sn.split('\n').filter(l => /TST006/.test(l)).join(' / '));
+    fs.rmSync(pjf); fs.writeFileSync(qf, q0);
+    chk('다시 실행 시작 때 해당없음 표시(s.na) 지움', /s\.verdict = null; delete s\.na;/.test(fs.readFileSync(path.join(dir, 'job-runner.js'), 'utf8')));
+    const jr8 = jr2.create({ itemLabel: chain.label, screens: ['TST0063'], onFail: 'continue', autoAnswer: true }); jr2.start(jr8.id);
+    { const t1 = Date.now(); while (Date.now() - t1 < 20000 && /^(running|pausing)$/.test(jr2.get(jr8.id).status)) await sleep(50); } await sleep(200);
+    const m8 = jr2.get(jr8.id); chk('AS-IS 있는 프로젝트(project.json 없음) = 종전대로 실행, na 표시 없음', st(m8) === 'TST0063:done' && !('na' in m8.screens[0]), st(m8)); }
   await sleep(600); try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
   console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
 })().catch(e => { console.error('ERROR', e); process.exit(2); });

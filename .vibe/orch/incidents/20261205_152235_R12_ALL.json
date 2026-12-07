@@ -1,0 +1,125 @@
+{
+  "id": "20261205_152235_R12_ALL",
+  "at": "2026-12-05T15:22:35+09:00",
+  "ms": 1796451755083,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U43 BATCH JOB 다음 항목 시작 안 됨 10분 B20261202_110738xxxxxxg1",
+  "screen": "",
+  "sig": "R12|S13|U43|B20261202_110738xxxxxxg1",
+  "count": 1,
+  "repeat": null,
+  "detail": "BATCH JOB B20261202_110738xxxxxxg1 VM 멀티 프로젝트 P7 SAMWON 팩 GATE 판정 단계 run, 끝 0/25, 마지막 끝 또는 시작 2026-12-05 15:11, 기준 5분 · 다음 항목 20261205000556_SELF 상태 pending · 대기 사유 BATCH JOB B20261202_110738xxxxxx 마무리 뒤 일괄 진행 · 대기 끝 2026-12-05 15:29 · 자가진단 2026-12-05 15:12 정기 · 기록 .vibe/orch/batches/B20261202_110738xxxxxxg1.md",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U43|B20261202_110738xxxxxxg1",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "acting",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-05T16:03:48+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-05T16:04:25+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    },
+    {
+      "at": "2026-12-05T16:05:52+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: 1번 항목 20261205000556_SELF 에 앞 BATCH JOB B20261202_110738xxxxxx 의 대기 표시(batchWait, 대기 끝 15:29:05)가 남음. 앞 BATCH JOB 마무리 15:09:05 는 옛 코드로 표시를 다 풀지 못함(batch_history.jsonl 20행 released 칸 없음, 이후 orch-batch.js:455-458 로 고침, 파일 수정 15:28:04). 새 BATCH JOB g1 은 run 단계에서 자기 목록 안의 다른 BATCH JOB 대기 표시를 풀지 않음(orch- · 개선안 등록 20261205160547_INC(자동 반영 순서 대기) · 조치 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261205160550_INC, 20261205160551_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-05T16-03-52_claude_orch.log",
+      "sec": 111,
+      "turns": 21,
+      "costUsd": 1.2826062,
+      "files": []
+    }
+  ],
+  "agent": {
+    "cause_class": "engine",
+    "cause": "1번 항목 20261205000556_SELF 에 앞 BATCH JOB B20261202_110738xxxxxx 의 대기 표시(batchWait, 대기 끝 15:29:05)가 남음. 앞 BATCH JOB 마무리 15:09:05 는 옛 코드로 표시를 다 풀지 못함(batch_history.jsonl 20행 released 칸 없음, 이후 orch-batch.js:455-458 로 고침, 파일 수정 15:28:04). 새 BATCH JOB g1 은 run 단계에서 자기 목록 안의 다른 BATCH JOB 대기 표시를 풀지 않음(orch-batch.js:447 은 다시 세운 안만 풂). 반영 대기열 orch-selfcheck.js:1288 은 autoWaitMs 가 남은 pending 안을 빼므로 15:29 까지 시작하지 못함(개선안 이력 첫 승인 15:29:46, 반영 15:58).",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "batch.json, batches/B20261202_110738xxxxxxg1.md, 목록 25건 개선안 JSON, batch_history.jsonl 끝 3줄, batch_requests.json 읽음. orch-batch.js:38,175-199,440-467,532 와 orch-selfcheck.js:1282-1288, orch-usercheck.js:1165-1179 대조",
+        "result": "1번 대기 표시 B20261202_110738xxxxxx, 대기 끝 15:29:05 확인. 14번 20261204233547_SELF 에도 같은 표시가 남음. 23건은 16:01:51 사용자 지시 보류(BQ20261205_SAMWON_PB)"
+      },
+      {
+        "grade": "A",
+        "what": "open_proposals.md 에서 batchWait, 마무리 뒤 일괄, orch-batch 검색",
+        "result": "원인과 대상이 같은 안 없음. 20261205141942_INC 는 일부만 겹쳐 dupOf 쓰지 않음"
+      }
+    ],
+    "changed_files": [],
+    "verify": "미실행. 개선안 단계라 실행하지 않음. 상태 확인 시각 2026-12-05 16:04:01(date 실행값)",
+    "status": "proposal",
+    "next_for_user": "",
+    "level": "L2",
+    "levelWhy": "같은 서명 과거 사건 0건. 마무리 쪽 수정(15:28) 뒤 재발 0건. 이번 사건은 수정 전 마무리(15:09:05)에서 생긴 표시 1건이라 L3 조건(수정 뒤 재발 2건 이상)에 해당하지 않음",
+    "proposal": {
+      "title": "BATCH JOB 이 run 단계에서 자기 목록 안의 다른 BATCH JOB 대기 표시를 풂",
+      "level": "L2",
+      "levelWhy": "결함 1건(g1 1번 항목 15:11:55~15:29:05 대기). 같은 서명 과거 사건 0건",
+      "evidence": "사건 20261205_152235_R12_ALL. .vibe/orch/proposals/20261205000556_SELF.json batchWait B20261202_110738xxxxxx, waitNote 'BATCH JOB B20261202_110738xxxxxx 마무리 뒤 일괄 진행', autoWaitMs 15:29:05, 이력 첫 승인 15:29:46. 20261204233547_SELF 에도 같은 표시가 남음(16:04 확인). orch-batch.js:447 은 repairOf, supersededBy 안만 release 함. orch-selfcheck.js:1288 은 autoWaitMs > now 인 pending 안을 batchWait 와 상관없이 뺌. batch_history.jsonl 20행 B20261202_110738xxxxxx 마무리 15:09:05 에 released 칸 없음",
+      "targets": [
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/test/t_orch_batch.js"
+      ],
+      "before_after": "전: run 단계 tickOnce 가 st.order 안 항목의 batchWait 가 지금 BATCH JOB id 와 달라도 그대로 둠. 대기 끝(autoWaitMs, 최대 20분)까지 반영 대기열에서 빠짐. 후: run 단계 시작 부분(447행 옆)에서 st.order 안 항목 중 batchWait 가 있고 st.id 와 다른 안을 release(p, x) 로 풂. 같은 처리를 plan → run 전환(442행)에서도 1회 함. 자기 BATCH JOB 이 붙인 표시, park, userHold, claimedBy 는 건드리지 않음",
+      "verify": "1) node --check tools/VibeManager/orch-batch.js 2) t_orch_batch.js 에 시험 추가: order 에 batchWait='B_OLD', autoWaitMs=now+20분인 pending 안을 넣고 st.id='B_NEW' 로 tickOnce 실행 → batchWait 없음, autoWaitMs 없음, waitNote 빈 문자열. 대조: batchWait=st.id 인 목록 밖 안은 그대로, park 안은 그대로 3) node tools/VibeManager/test/run_all.js 통과. 지금 잰 값: 20261204233547_SELF batchWait B20261202_110738xxxxxx 남음(16:04). 기대값: 반영 뒤 다음 tick 에서 batchWait 없음",
+      "rollback": "orch-batch.js, t_orch_batch.js 를 반영 전 .bak 으로 되돌림",
+      "impact": "fix",
+      "recurSig": {
+        "rules": [
+          "R12"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-batch.js:tickOnce"
+        ],
+        "events": [
+          "S13 U43 대기 사유 'BATCH JOB <다른 id> 마무리 뒤 일괄 진행'"
+        ]
+      }
+    },
+    "followups": [
+      {
+        "title": "사용자가 보류한 항목이 BATCH JOB 목록에 남아 U43 이 막힘으로 다시 올림",
+        "evidence": "16:01:51 사용자 지시(VMA)로 g1 목록 25건 중 23건 park(group 'SAMWON·PB 상세', 재개 요청 BQ20261205_SAMWON_PB). orch-usercheck.js:1176-1178 next 고르기와 표시에서 park 를 사람 보류로 보지 않음. batch.json 은 run, endedN 0, order 25",
+        "targets": [
+          "tools/VibeManager/orch-usercheck.js",
+          "tools/VibeManager/orch-batch.js"
+        ],
+        "before_after": "전: park 된 목록 항목이 다음 항목이 되어 5분 뒤 U43 fail 이 됨. 후: park 항목은 U43 에서 '사람 보류(재개 요청 <id>)'로 표시하고 fail 로 올리지 않음. 남은 항목이 모두 park 면 BATCH JOB 마무리 대상으로 넘김",
+        "verify": "반영 전 미측정(16:04 기준 U43 재발 여부 확인 안 함). 확인: .vibe/orch/selfcheck/result.json 의 S13|U43|B20261202_110738xxxxxxg1 항목. 기대값: park 항목만 남으면 fail 0건",
+        "rollback": "두 파일 .bak 으로 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "1번 항목 반영(15:58) 뒤 batch.json endedN, lastEndMs 가 갱신되지 않음",
+        "evidence": "20261205000556_SELF appliedMs 1796454111833(15:58). batch.json endedN 0, lastEndMs = runMs 1796451115036(15:11:55). batches md 기록 시각 15:48:45(16:04 확인)",
+        "targets": [
+          "tools/VibeManager/orch-selfcheck.js",
+          "tools/VibeManager/orch-batch.js"
+        ],
+        "before_after": "원인 미확인. tick 이 15:48 뒤 불리지 않았는지, 다른 조건으로 건너뛰는지 확인 필요",
+        "verify": "반영 전 미측정. 확인: events.jsonl 15:48 뒤 selfcheck.autoapply, batch tick 기록과 batch.json endedN",
+        "rollback": "해당 없음(조사 항목)",
+        "impact": "fix"
+      }
+    ]
+  },
+  "proposal": "20261205160547_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261205160547_INC",
+    "at": "2026-12-05T16:05:52+09:00"
+  },
+  "progressAt": "2026-12-05T16:05:52+09:00"
+}

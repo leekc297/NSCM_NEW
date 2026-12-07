@@ -1,0 +1,409 @@
+{
+  "written_at": "2026-12-05 17:34:29",
+  "proposal": "20261205162009_SELF",
+  "generator": "%TEMP%/vm_p11_tools/p11_confirm.js (vm-project-create.js plan/apply, spec_build.py, vm-tobe-propose.js needsFromSpec/propose/commit)",
+  "project": {
+    "root": "%TEMP%\\vm_p11_project",
+    "id": "P11TEST",
+    "kind": "greenfield",
+    "create": "새로 씀 6, 건너뜀 0(내용 다름 0), 새 폴더 8",
+    "created": [
+      "vibe/project.json",
+      "vibe/harness.json",
+      "vibe/rules/00_PROJECT.md",
+      ".claude/CLAUDE.md",
+      ".claude/settings.json",
+      ".env.example"
+    ],
+    "dirsMade": [
+      "vibe/rules",
+      ".claude/rules",
+      ".claude/hooks",
+      "Doc/gen",
+      "Doc/verify",
+      "Doc/tobefacts",
+      "Doc/UI_CHECKLIST",
+      "Doc/spec"
+    ],
+    "skipped": [],
+    "raced": []
+  },
+  "spec": {
+    "sources": [
+      "Doc/vm_multi_project/p11/sample_src/TST0001_제품_재고_조회.md",
+      "Doc/vm_multi_project/p11/sample_src/TST0002_구매_요청_등록.md",
+      "Doc/vm_multi_project/p11/sample_src/TST0003_주간_생산_계획_편집.md"
+    ],
+    "excludedSource": "Doc/vm_multi_project/p11/sample_src/TST_화면설계_시험표본.xlsx (Markdown 3개와 같은 화면 3개, spec_crosscheck.json diff_count 0)",
+    "build": {
+      "code": 0,
+      "stdout": [
+        "요구 원장 → C:\\Users\\LG\\AppData\\Local\\Temp\\vm_p11_project\\Doc\\spec",
+        "  원천 3개, 건너뜀 0개",
+        "  screens.csv        3행 (초안 3)",
+        "  controls.csv       0행 (-)",
+        "  grid_columns.csv   0행 (-)",
+        "  actions.csv        13행 (초안 13)",
+        "  validations.csv    10행 (미해결 10)",
+        "  data.csv           34행 (미해결 34)",
+        "  rules.csv          8행 (초안 8)",
+        "  sources.csv        68행",
+        "  미해결 44건, 열로 표현 못 한 문장 146건, 원천 없는 행 유지 0건",
+        "  확정 유지 0, 초안으로 되돌림 0, 원천에서 사라짐 0"
+      ],
+      "stderr": [
+        ""
+      ]
+    },
+    "screens": 3,
+    "patterns": [
+      {
+        "pattern": "조회 그리드",
+        "screens": 1
+      },
+      {
+        "pattern": "마스터-디테일",
+        "screens": 1
+      },
+      {
+        "pattern": "계획 편집",
+        "screens": 1
+      }
+    ],
+    "noPattern": 0,
+    "unknown": [],
+    "requiredMin": 1
+  },
+  "needs": [
+    {
+      "id": "excel.io",
+      "label": "Excel 입출력",
+      "required": true
+    },
+    {
+      "id": "grid.bulkEdit",
+      "label": "대량 편집·붙여넣기",
+      "required": true
+    },
+    {
+      "id": "grid.freeze",
+      "label": "고정 열·행",
+      "required": true
+    },
+    {
+      "id": "grid.group",
+      "label": "행 그룹·소계",
+      "required": true
+    },
+    {
+      "id": "grid.masterDetail",
+      "label": "마스터-디테일 그리드",
+      "required": true
+    },
+    {
+      "id": "grid.multiHeader",
+      "label": "다단 머리글",
+      "required": true
+    },
+    {
+      "id": "grid.virtual",
+      "label": "대량 행 그리드",
+      "required": true
+    },
+    {
+      "id": "pivot",
+      "label": "피벗",
+      "required": true
+    }
+  ],
+  "plans": [
+    {
+      "rank": 1,
+      "recommended": true,
+      "id": "NSCM+ag-grid-enterprise",
+      "name": "NSCM 형 (그리드 ag-grid-enterprise)",
+      "source": "variant",
+      "items": {
+        "fe": "react18-nscm",
+        "grid": "ag-grid-enterprise",
+        "be": "springboot35-mybatis",
+        "db": "oracle19c",
+        "logic": "sp",
+        "dataAccess": "mybatis",
+        "feTemplate": "meta"
+      },
+      "components": [
+        "i18next",
+        "ag-grid-enterprise"
+      ],
+      "coverage": "8개 중 8개",
+      "unmet": [],
+      "pack": false,
+      "packMissing": [
+        "ag-grid-enterprise"
+      ],
+      "paid": [
+        "ag-grid-enterprise"
+      ],
+      "warnings": [
+        "메타 구동 FE 템플릿과 그리드 ag-grid-enterprise"
+      ]
+    },
+    {
+      "rank": 2,
+      "recommended": false,
+      "id": "NSCM+react-pivottable",
+      "name": "NSCM 형 + react-pivottable",
+      "source": "variant",
+      "items": {
+        "fe": "react18-nscm",
+        "grid": "wijmo-flexgrid",
+        "be": "springboot35-mybatis",
+        "db": "oracle19c",
+        "logic": "sp",
+        "dataAccess": "mybatis",
+        "feTemplate": "meta"
+      },
+      "components": [
+        "i18next",
+        "wijmo-flexgrid",
+        "react-pivottable"
+      ],
+      "coverage": "8개 중 8개",
+      "unmet": [],
+      "pack": false,
+      "packMissing": [
+        "react-pivottable"
+      ],
+      "paid": [
+        "wijmo-flexgrid"
+      ],
+      "warnings": []
+    },
+    {
+      "rank": 3,
+      "recommended": false,
+      "id": "NSCM+wijmo-olap",
+      "name": "NSCM 형 + wijmo-olap",
+      "source": "variant",
+      "items": {
+        "fe": "react18-nscm",
+        "grid": "wijmo-flexgrid",
+        "be": "springboot35-mybatis",
+        "db": "oracle19c",
+        "logic": "sp",
+        "dataAccess": "mybatis",
+        "feTemplate": "meta"
+      },
+      "components": [
+        "i18next",
+        "wijmo-flexgrid",
+        "wijmo-olap"
+      ],
+      "coverage": "8개 중 8개",
+      "unmet": [],
+      "pack": false,
+      "packMissing": [
+        "wijmo-olap"
+      ],
+      "paid": [
+        "wijmo-flexgrid",
+        "wijmo-olap"
+      ],
+      "warnings": []
+    }
+  ],
+  "excluded": [
+    {
+      "id": "NSCM",
+      "why": "필수 기능 못 채움: 피벗"
+    },
+    {
+      "id": "SAMWON",
+      "why": "필수 기능 못 채움: Excel 입출력, 대량 편집·붙여넣기, 다단 머리글, 피벗"
+    },
+    {
+      "id": "NSCM+tanstack-table-v8",
+      "why": "필수 기능 못 채움: Excel 입출력, 대량 편집·붙여넣기, 다단 머리글, 피벗"
+    },
+    {
+      "id": "NSCM+tanstack-table-v8+sheetjs+react-pivottable",
+      "why": "필수 기능 못 채움: 대량 편집·붙여넣기, 다단 머리글"
+    },
+    {
+      "id": "NSCM+tanstack-table-v8+sheetjs+wijmo-olap",
+      "why": "필수 기능 못 채움: 대량 편집·붙여넣기, 다단 머리글"
+    },
+    {
+      "id": "NSCM+ag-grid-community",
+      "why": "필수 기능 못 채움: Excel 입출력, 행 그룹·소계, 마스터-디테일 그리드, 피벗"
+    },
+    {
+      "id": "NSCM+ag-grid-community+sheetjs+react-pivottable",
+      "why": "필수 기능 못 채움: 행 그룹·소계, 마스터-디테일 그리드"
+    },
+    {
+      "id": "NSCM+ag-grid-community+sheetjs+wijmo-olap",
+      "why": "필수 기능 못 채움: 행 그룹·소계, 마스터-디테일 그리드"
+    },
+    {
+      "id": "SAMWON+sheetjs+react-pivottable",
+      "why": "필수 기능 못 채움: 대량 편집·붙여넣기, 다단 머리글"
+    },
+    {
+      "id": "SAMWON+sheetjs+wijmo-olap",
+      "why": "필수 기능 못 채움: 대량 편집·붙여넣기, 다단 머리글"
+    },
+    {
+      "id": "SAMWON+wijmo-flexgrid",
+      "why": "필수 기능 못 채움: 피벗"
+    },
+    {
+      "id": "SAMWON+ag-grid-community",
+      "why": "필수 기능 못 채움: Excel 입출력, 행 그룹·소계, 마스터-디테일 그리드, 피벗"
+    },
+    {
+      "id": "SAMWON+ag-grid-community+sheetjs+react-pivottable",
+      "why": "필수 기능 못 채움: 행 그룹·소계, 마스터-디테일 그리드"
+    },
+    {
+      "id": "SAMWON+ag-grid-community+sheetjs+wijmo-olap",
+      "why": "필수 기능 못 채움: 행 그룹·소계, 마스터-디테일 그리드"
+    }
+  ],
+  "devOnly": [],
+  "short": null,
+  "confirm": {
+    "plan": "NSCM+ag-grid-enterprise",
+    "at": "2026-12-05 17:34:29",
+    "by": "VMO 권장안 자동 확정(사용자 상시 지시 2026-12-03)",
+    "rules": 17,
+    "layout": {
+      "fe": "foundation ← shared ← features ← web",
+      "be": "Controller → Service → ServiceImpl → BaseService → MyBatis",
+      "forbid": [
+        "fe.import",
+        "fe.featureCross",
+        "fe.any",
+        "fe.inlineStyle",
+        "be.sqlInController",
+        "be.fieldInject",
+        "db.mssqlKeyword",
+        "db.hardSql"
+      ]
+    },
+    "written": [
+      "vibe/tobe_stack.json",
+      "vibe/rules/tobe_rule_registry.csv",
+      "fe/src/foundation/.gitkeep",
+      "fe/src/shared/.gitkeep",
+      "fe/src/features/.gitkeep",
+      "fe/src/web/.gitkeep",
+      "be/src/main/java/app/controller/.gitkeep",
+      "be/src/main/java/app/service/.gitkeep",
+      "be/src/main/java/app/service/impl/.gitkeep",
+      "be/src/main/java/app/base/.gitkeep",
+      "be/src/main/java/app/mapper/.gitkeep",
+      "be/src/main/resources/mapper/.gitkeep",
+      "fe/README.md",
+      "be/README.md"
+    ],
+    "same": [],
+    "diffs": [
+      {
+        "path": "vibe/project.json",
+        "what": "tobe 항목 없음"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "vibe/tobe_stack.json",
+      "sha256": "92d0dc96149a1fe5205103446f144c84f8d020aa4a553dd1cd061f4d83ac5fcf",
+      "exists": true
+    },
+    {
+      "path": "vibe/rules/tobe_rule_registry.csv",
+      "sha256": "61e533f024b159015c716dd1617da1c2ae8fca19f16f338fd0b971fc554dd0e7",
+      "exists": true
+    },
+    {
+      "path": "fe/src/foundation/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exists": true
+    },
+    {
+      "path": "fe/src/shared/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exists": true
+    },
+    {
+      "path": "fe/src/features/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exists": true
+    },
+    {
+      "path": "fe/src/web/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exists": true
+    },
+    {
+      "path": "be/src/main/java/app/controller/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exists": true
+    },
+    {
+      "path": "be/src/main/java/app/service/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exists": true
+    },
+    {
+      "path": "be/src/main/java/app/service/impl/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exists": true
+    },
+    {
+      "path": "be/src/main/java/app/base/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exists": true
+    },
+    {
+      "path": "be/src/main/java/app/mapper/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exists": true
+    },
+    {
+      "path": "be/src/main/resources/mapper/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exists": true
+    },
+    {
+      "path": "fe/README.md",
+      "sha256": "372f308effecd2115f6b340dcf5aef7578c8e013eb30b4f79cf5c493191366cf",
+      "exists": true
+    },
+    {
+      "path": "be/README.md",
+      "sha256": "c330d07baa80616dc33cd36d43169b368abb4b17142482cfb3c1db55273539b2",
+      "exists": true
+    }
+  ],
+  "overwrite": {
+    "count": 0,
+    "run": {
+      "count": 0,
+      "paths": [],
+      "before": 0
+    },
+    "commitStep": {
+      "count": 0,
+      "paths": [],
+      "before": 15
+    },
+    "method": "시험 프로젝트 폴더 전 파일 sha256 비교. run = 실행 전 → 실행 뒤, commitStep = 생성·요구 원장 뒤 확정 직전 → 확정 뒤(있던 파일 중 바뀌거나 사라진 수)",
+    "after": 29
+  },
+  "rollback": "%TEMP%\\vm_p11_project 폴더와 이 파일 삭제",
+  "started": "2026-12-05 17:34:29",
+  "ms": 165
+}

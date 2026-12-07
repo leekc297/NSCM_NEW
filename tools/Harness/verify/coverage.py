@@ -4,7 +4,7 @@
   python tools/Harness/verify/coverage.py <MENU_ID> [--asis <AS-IS ID>]      exit 0 · SUSPECT_NA100 있으면 exit 2
 
 규칙(impl=Y)마다 원장 행을 센다: measured(PASS/FAIL — 측정 근거 접두) · not_run(NOT_RUN/ERROR) · na · na_pct.
-feature_present(규칙) = AS-IS facts 에 그 규칙의 대상 기능이 있는가(화면 리터럴 없음):
+feature_present(규칙) = 기대값 원천(AS-IS facts, 신규 프로젝트는 요구 원장 투영)에 그 규칙의 대상 기능이 있는가(화면 리터럴 없음):
   C4 ← actions GRID_CLEAR ∧ *Changed 핸들러 · G3/K-SA ← controls UsrConditionPanel · F1/F2/F4/F6 ← SAVE 엔드포인트(endpoints _SAVE_ 또는 btn SAVE)
   D1/D3 ← lock_rules 행 · E1/H8/H13 ← cell_rules NUMBER 또는 dyn_columns · K4 ← *Button 멤버 · D5 ← cell_rules 비TEXT · C1 ← LIST_REBIND/*Changed · A6 ← sort_rules
 SUSPECT_NA100 = 기능은 있는데 측정 0(전부 NA/미실행) — 검사기가 대상을 못 만든 것(T15 류). 봉투 verdict hold + run_verify rc 10
@@ -23,6 +23,32 @@ RX_INHERITED = re.compile(r'^(\[[^\]]*\]\s*|실측\[T-[0-9a-f]+\]: )*(행 집계
 def rd(p):
     if not os.path.exists(p): return []
     with open(p, encoding='utf-8-sig', newline='') as f: return list(csv.DictReader(f))
+
+
+# 2026-12-05 개선안 20261205161951_SELF(플랜 3.8절 180줄 '4축 커버리지'): 기대값 원천 = 맥락 해석기 project.expectDir.
+#   conversion(NSCM) = <ROOT>/Doc/asisfacts(종전 글자 그대로) · greenfield, generative = 요구 원장 Fact Pack 투영 폴더.
+#   투영 위치 = spec_project.py 가 쓰는 <요구 원장>/screens. paths.spec(원천 문서 폴더)에 screens 가 없으면 <문서 폴더>/spec 을 씀
+#   커버리지 분모(신규) = 요구 원장 원장 파일 → 1행씩 투영되는 화면 사실 파일 행 수(spec_project.py 머리말 대응표). 확정 행만 투영됨
+EXPECT_FILES = {'actions.csv': ('actions.csv',), 'controls.csv': ('controls.csv',), 'grid_columns.csv': ('grid_columns_asis.csv',),
+                'validations.csv': ('cell_prereq.csv',), 'rules.csv': ('lock_rules.csv', 'color_rules.csv', 'sort_rules.csv')}
+
+
+def expect_src(root=None):
+    """(기대값 원천 폴더, 신규 프로젝트 여부). 폴더 아래 screens/<ID> 가 화면 사실(Fact Pack 파일 이름)"""
+    root = root or ROOT
+    try:
+        import vibe_ctx as VC
+        pj = VC._lite_pick()['project'] or {}
+        new = (pj.get('kind') or 'conversion') in VC.NEW_KINDS
+    except Exception:
+        pj, new = {}, False
+    if not new:
+        return os.path.join(root, 'Doc', 'asisfacts'), False
+    paths = pj.get('paths') if isinstance(pj.get('paths'), dict) else {}
+    ab = lambda p: os.path.normpath(p if os.path.isabs(p) else os.path.join(root, p))
+    doc_spec = ab(os.path.join(paths.get('doc') or 'Doc', 'spec'))
+    ctx = ab(paths['spec']) if paths.get('spec') else doc_spec
+    return (ctx if os.path.isdir(os.path.join(ctx, 'screens')) or not os.path.isdir(os.path.join(doc_spec, 'screens')) else doc_spec), True
 
 
 def feature_present(rule, sd):
@@ -72,8 +98,10 @@ def feature_present(rule, sd):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('menu_id'); ap.add_argument('--asis', default=''); a = ap.parse_args()
     mid = a.menu_id.upper()
-    asis = a.asis.upper() if a.asis else next((m['asis_id'].upper() for m in rd(os.path.join(ROOT, 'tools', 'Harness', 'rules', 'map_screen.csv')) if m.get('tobe_id', '').upper() == mid), mid)
-    sd = os.path.join(ROOT, 'Doc', 'asisfacts', 'screens', asis)
+    src_dir, new = expect_src()
+    # 신규 프로젝트 = 요구 원장 화면 ID 그대로(AS-IS 대조표 map_screen.csv 없음)
+    asis = a.asis.upper() if a.asis else mid if new else next((m['asis_id'].upper() for m in rd(os.path.join(ROOT, 'tools', 'Harness', 'rules', 'map_screen.csv')) if m.get('tobe_id', '').upper() == mid), mid)
+    sd = os.path.join(src_dir, 'screens', asis)
     led = rd(os.path.join(ROOT, 'Doc', 'verify', mid, 'verify_ledger.csv'))
     defs = [d for d in rd(os.path.join(HERE, 'mapping_checkdefs.csv')) if d.get('impl') == 'Y']
     out = []; suspects = []
@@ -112,11 +140,19 @@ def main():
     p = os.path.join(od, 'coverage.csv')
     with open(p, 'w', encoding='utf-8-sig', newline='') as f:
         w = csv.DictWriter(f, fieldnames=['rule_id', 'rows', 'measured', 'inherited', 'not_run_error', 'review', 'na', 'na_pct', 'feature_present', 'suspect_na100', 'na_reasons']); w.writeheader(); w.writerows(out)
-    json.dump({'menu_id': mid, 'rules': out, 'suspect_na100': suspects}, open(os.path.join(od, 'coverage.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    doc = {'menu_id': mid, 'rules': out, 'suspect_na100': suspects}
+    if new:  # 신규 프로젝트만 기대값 원천 블록을 붙임(NSCM coverage.json 은 종전 그대로)
+        by_file = {lf: sum(len(rd(os.path.join(sd, ff))) for ff in ffs) for lf, ffs in EXPECT_FILES.items()}
+        doc['expect'] = {'source': 'spec', 'dir': sd.replace('\\', '/'), 'by_file': by_file, 'rows': sum(by_file.values()),
+                         'test_confirm': os.path.isfile(os.path.join(sd, '_TEST_CONFIRM'))}
+    json.dump(doc, open(os.path.join(od, 'coverage.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     tot_m = sum(o['measured'] for o in out); tot_r = sum(o['rows'] for o in out)
     print(f"{mid}: 규칙 {len(out)}개 · 요소 행 {tot_r} · 측정 {tot_m} · 미실행/ERROR {sum(o['not_run_error'] for o in out)} · NA {sum(o['na'] for o in out)} → {os.path.relpath(p, ROOT)}")
+    if new:
+        e = doc['expect']
+        print(f"  기대값 원천 = 요구 원장 {e['dir']} · 확정 행 {e['rows']}" + (' (시험용 자동 확정, 판정 기준 아님)' if e['test_confirm'] else ''))
     if suspects:
-        print('  ⚠ SUSPECT_NA100(AS-IS 에 기능이 있는데 측정 0): ' + ', '.join(suspects) + ' — 검사기가 대상을 만들지 못했거나 측정 경로가 없음(T15)')
+        print(f"  ⚠ SUSPECT_NA100({'요구 원장' if new else 'AS-IS'} 에 기능이 있는데 측정 0): " + ', '.join(suspects) + ' — 검사기가 대상을 만들지 못했거나 측정 경로가 없음(T15)')
         return 2
     return 0
 

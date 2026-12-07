@@ -3,7 +3,7 @@
   "at": "2026-12-04T02:56:20+09:00",
   "ms": 1796320580601,
   "source": "incident",
-  "status": "pending",
+  "status": "superseded",
   "sig": "pn 다시 판정 요청 bqn_nxxxgn 결과 확인",
   "title": "P4 다시 판정 요청 BQ20261202_110738xxxg2 결과 확인",
   "evidence": "batch_requests.json 첫 줄(at 2026-12-03 19:21:23, gateTry 2, rejudge true). Doc/vm_multi_project/p4/GATE_PASS 지금 없음(02:55 Glob)",
@@ -19,9 +19,14 @@
   "levelWhy": "",
   "incident": "20261203_183105_R4_ALL",
   "screen": "",
-  "history": [],
+  "history": [
+    {
+      "at": "2026-12-04T13:58:58+09:00",
+      "by": "사용자 지시 2026-12-04 BATCH JOB 점검 반영",
+      "what": "닫음(중복 GATE). P4 GATE_PASS 는 2026-12-04 07:46 개선안 20261204035313_SELF 다시 판정으로 통과. 결과 확인 끝남"
+    }
+  ],
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxx 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796352969906,
-  "batchWait": "B20261202_110738xxxx"
+  "waitNote": "",
+  "supersededBy": "20261204035313_SELF"
 }

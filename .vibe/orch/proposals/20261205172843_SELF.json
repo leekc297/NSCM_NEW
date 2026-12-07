@@ -1,0 +1,29 @@
+{
+  "id": "20261205172843_SELF",
+  "at": "2026-12-05T17:28:43+09:00",
+  "ms": 1796459323870,
+  "source": "self",
+  "status": "pending",
+  "sig": "excel 표지 시트 화면 목록 를 screens.csv 미해결 행으로 읽음",
+  "title": "Excel 표지 시트(화면 목록)를 screens.csv 미해결 행으로 읽음",
+  "evidence": "spec_xlsx.read_xlsx 로 TST_화면설계_시험표본.xlsx 판독 시 '표지' 시트에서 screens.csv 미해결 3행(사유 '필수 열 없음: kind,menu_path,auth_groups')과 미해결 문장 4행이 나옴. 같은 화면이 TST0001~3 시트에서 초안으로 다시 나와 spec_build 에서 키 중복 미해결이 생김",
+  "targets": [
+    "tools/packs/spec/doc-spec/gen/spec_xlsx.py"
+  ],
+  "before_after": "표지 화면 목록 표 → screens.csv 미해결 3행 / 화면 시트가 있는 화면의 목록 표는 대조용으로만 쓰고 원장 행을 만들지 않음",
+  "verify": "python -u -B tools/packs/spec/doc-spec/gen/spec_crosscheck.py --xlsx <xlsx> --md <md 3개> (표지 제외 없이): 지금 차이 있음(screens.csv 미해결 xlsx 3, md 0) → 반영 뒤 0 기대",
+  "rollback": "spec_xlsx.py 변경 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205161945_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

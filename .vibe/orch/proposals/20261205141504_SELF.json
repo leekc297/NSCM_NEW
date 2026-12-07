@@ -1,0 +1,91 @@
+{
+  "id": "20261205141504_SELF",
+  "at": "2026-12-05T14:15:04+09:00",
+  "ms": 1796447704370,
+  "source": "self",
+  "status": "pending",
+  "sig": "ln|edits|newfile as defect",
+  "title": "새 파일만 만드는 자가 보완 절을 결함 수정 대신 요청(기능 추가)으로 분류",
+  "evidence": "orch-history.js:168 fixKindOfProposal(_SELF 면 defect) · orch-history.js:134 fixKindOf 에 새 파일 판정 없음 · CHANGELOG.md:120, :154, :160 '- 변경: … 팩 없음 →' 절, '- 원인' 줄 없음 · 진단 사다리 묶음 L3|edits|contract.js",
+  "targets": [
+    "tools/VibeManager/orch-history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_runs_log.js",
+    "tools/VibeManager/test/t_s6_group.js"
+  ],
+  "before_after": "변경 전: VMO 자가 보완 절은 내용과 상관없이 defect. 변경 후: '- 원인' 줄이 없고, '- 변경' 줄이 '<무엇> 없음 →' 으로 시작하거나 개선안 기록의 newFiles 가 '- 변경' 파일 목록 전부를 덮으면 request 로 분류함. '- 원인' 줄이 있거나 제목에 결함, 오판, 사고, 오류가 있으면 종전대로 defect. 기존 파일을 함께 고친 절은 그 파일만 defect 로 셈",
+  "verify": "1) 재현 시험: t_orch_history_kind.js 에 CHANGELOG.md:118~122 절(tobe-db mssql 팩 생성) 원문 입력. 반영 전 fix defect → 반영 뒤 request, 같은 입력에 '- 원인:' 줄을 더한 절은 defect 유지. 시험 2건 늘어남. 2) 실데이터: 이번 진단 집계 기준 contract.js 반영 절 148개 중 '없음 →' 144개. 반영 뒤 이력 재집계에서 이 144개 절이 kindDays.request 로 옮겨짐(contract.js 계열 defect 가 그만큼 줄어듦). 반영 전 재집계 값은 미측정",
+  "rollback": "VMO 창 개선안 탭의 되돌리기 버튼. 이력 재집계로 분류가 종전으로 돌아감",
+  "impact": "core",
+  "level": "L3",
+  "levelWhy": "contract.js 반영 절 148개 중 144개가 '없음 →' 새 파일 생성이고, 같은 구조가 pack.json, selftest.js 묶음에도 있음. 기능 추가 묶음(BATCH JOB 팩 생성)마다 반복 결함 묶음 재료가 됨. 결함, 요청 분류 기준 변경이라 core",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "VM 이 새 기능 파일을 처음 만든 기록을 '결함 수정'으로 세지 않고 '기능 추가'로 셈. 팩을 여러 개 새로 만든 날 반복 결함 경고가 뜨지 않음",
+    "risk": "새 파일을 만들면서 결함도 함께 고친 절은 '- 원인' 줄이 없으면 기능 추가로 분류됨",
+    "undo": "개선안 탭 되돌리기 버튼"
+  },
+  "self": true,
+  "check": "",
+  "selfKey": "",
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "orch-history.js",
+        "fn": "fixKindOf"
+      },
+      {
+        "file": "orch-history.js",
+        "fn": "fixKindOfProposal"
+      }
+    ],
+    "events": [
+      {
+        "type": "stats.json",
+        "noRunId": false,
+        "running": false
+      }
+    ],
+    "note": "사건 규칙 이름이 없는 분류 결함이라 rules 는 비움"
+  },
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_runs_log.js",
+    "tools/VibeManager/test/t_s6_group.js"
+  ],
+  "park": {
+    "group": "기능 추가",
+    "at": "2026-12-05 14:30:34",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801632634786,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

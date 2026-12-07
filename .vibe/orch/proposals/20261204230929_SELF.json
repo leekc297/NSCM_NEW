@@ -1,0 +1,171 @@
+{
+  "id": "20261204230929_SELF",
+  "at": "2026-12-04T23:09:29+09:00",
+  "ms": 1796393369510,
+  "source": "self",
+  "status": "applied",
+  "sig": "samwon to be 사실 추출 시험 출력",
+  "title": "SAMWON TO-BE 사실 추출 시험 출력",
+  "evidence": "요청 'react19-vite-tailwind·express-mssql 사실 추출' · 결과는 SAMWON 저장소에 쓰지 않음",
+  "targets": [
+    "Doc/vm_multi_project/p7/tobefacts/ (신규)"
+  ],
+  "before_after": "없음 → 화면 목록, 3개 표본 화면 대응 tsx(PR_MASTER_060 등) 컴포넌트, API 호출, 그리드 컬럼, BE 엔드포인트와 SP",
+  "verify": "화면 목록 수 = packages/web/src/features/screen tsx 수, API 호출 SP 이름이 routes 의 dbExecSP 217곳 안에 있음 : 반영 전 미측정",
+  "rollback": "폴더 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T11:26:32+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T11:28:37+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 232/235개 파일 통과(PASS 5830, FAIL 10)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261205_self1126"
+    },
+    {
+      "at": "2026-12-05T11:28:40+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 11:32:53",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 3건 보관(지금 3건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T11:34:53+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 88개 파일 통과, 시험 232/235개 파일 통과(PASS 5830, FAIL 10), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 11:34:57",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 3건 등록(BATCH JOB 마무리 뒤 일괄): 20261205113453_SELF, 20261205113455_SELF, 20261205113456_SELF"
+    },
+    {
+      "at": "2026-12-05T11:34:57+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-05 11:31:57 _check.py 출력: v1a_screens_csv 244, v1a_tsx_glob 244, v1a_pass true, v1b_sites_csv 217, v1b_sites_grep 217, v1b_called_sp 164, v1b_called_not_in_routes [], v1b_pass true, grid_columns_csv 2606 = grep 2606, search_fields_csv 796 = grep 796, miss 174, miss_matcher_suspect []. Grep 대 · 변경 12개 파일 · 대상 목록 밖 변경 12개: Doc/vm_multi_project/p7/tobefacts/README.md, Doc/vm_multi_project/p7/tobefacts/_check.py, Doc/vm_multi_project/p7/tobefacts/_check_result.json, Doc/vm_multi_project/p7/tobefacts/_extract.py, Doc/vm_multi_project/p7/tobefacts/_summary.json, Doc/vm_multi_project/p7/tobefacts/api_calls.csv",
+      "log": ".vibe\\logs\\2026-12-05T11-28-42_claude_orch.log",
+      "sec": 248,
+      "costUsd": 1.9143382000000002,
+      "files": [
+        "Doc/vm_multi_project/p7/tobefacts/README.md",
+        "Doc/vm_multi_project/p7/tobefacts/_check.py",
+        "Doc/vm_multi_project/p7/tobefacts/_check_result.json",
+        "Doc/vm_multi_project/p7/tobefacts/_extract.py",
+        "Doc/vm_multi_project/p7/tobefacts/_summary.json",
+        "Doc/vm_multi_project/p7/tobefacts/api_calls.csv",
+        "Doc/vm_multi_project/p7/tobefacts/endpoints.csv",
+        "Doc/vm_multi_project/p7/tobefacts/grid_columns.csv",
+        "Doc/vm_multi_project/p7/tobefacts/samples.json",
+        "Doc/vm_multi_project/p7/tobefacts/screens.csv",
+        "Doc/vm_multi_project/p7/tobefacts/search_fields.csv",
+        "Doc/vm_multi_project/p7/tobefacts/sp_call_sites.csv"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796437590023,
+  "autoFp": "9c2ab440c5",
+  "applyStartMs": 1796437720731,
+  "aiEndMs": 1796437970567,
+  "verifyJudge": {
+    "at": "2026-12-05T11:32:53+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 88개 파일 통과, 시험 232/235개 파일 통과(PASS 5830, FAIL 10), 정의 정합 통과"
+  },
+  "selfTag": "20261205_self1126",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796438093305,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u Doc/vm_multi_project/p7/tobefacts/_check.py C:/Projects/SAMWON_PartnerERP Doc/vm_multi_project/p7/tobefacts (2026-12-05 11:31:57). 화면 목록 수: 반영 전 미측정(폴더 없음) → screens.csv 244 = features/screen/*.tsx 244. API 호출 SP: 반영 전 미측정 → routes dbExecSP 호출 위치 217(줄 grep 217), 화면 호출 SP 164종 중 routes 밖 0종(called_sp_not_in_routes [])"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p7/tobefacts/README.md",
+      "Doc/vm_multi_project/p7/tobefacts/_extract.py",
+      "Doc/vm_multi_project/p7/tobefacts/_check.py",
+      "Doc/vm_multi_project/p7/tobefacts/_check_result.json",
+      "Doc/vm_multi_project/p7/tobefacts/_check.log",
+      "Doc/vm_multi_project/p7/tobefacts/_run.log",
+      "Doc/vm_multi_project/p7/tobefacts/_summary.json",
+      "Doc/vm_multi_project/p7/tobefacts/screens.csv",
+      "Doc/vm_multi_project/p7/tobefacts/api_calls.csv",
+      "Doc/vm_multi_project/p7/tobefacts/grid_columns.csv",
+      "Doc/vm_multi_project/p7/tobefacts/search_fields.csv",
+      "Doc/vm_multi_project/p7/tobefacts/endpoints.csv",
+      "Doc/vm_multi_project/p7/tobefacts/sp_call_sites.csv",
+      "Doc/vm_multi_project/p7/tobefacts/samples.json"
+    ],
+    "verify_result": "2026-12-05 11:31:57 _check.py 출력: v1a_screens_csv 244, v1a_tsx_glob 244, v1a_pass true, v1b_sites_csv 217, v1b_sites_grep 217, v1b_called_sp 164, v1b_called_not_in_routes [], v1b_pass true, grid_columns_csv 2606 = grep 2606, search_fields_csv 796 = grep 796, miss 174, miss_matcher_suspect []. Grep 대조: routes router.* 232 = endpoints.csv 232, 화면 api.* 627 = api_calls.csv 627. doc_style.py README.md 문장 14 위반 0. 반영 전 값은 대상 폴더가 없어 미측정.",
+    "note": "SAMWON 저장소는 읽기만 함. git status 는 권한 확인에 걸려 실행하지 않았고 무변경 확인은 미실행. 표본 CM_MASTER_115, PR_MASTER_270 은 대응 tsx 없음(packages 전체에서 master_115, master_270 검색 0건) 으로 samples.json 에 기록. 추출 중 결함 3건(이어 붙인 주소 문자열, 큰따옴표 컬럼 25건, t() 라벨 2건) 원인 확인 뒤 수정하고 원문 grep 대조로 일치 확인. 일회성 대조 스크립트 _diff_cols.py 는 삭제.",
+    "followups": [
+      {
+        "title": "SAMWON 화면 API 호출 174곳에 대응 BE 라우트 없음",
+        "evidence": "Doc/vm_multi_project/p7/tobefacts/api_calls.csv endpoint '(대응 엔드포인트 없음)' 174행. 예 PR_MASTER_060.tsx:78,79,86 POST/PUT/DELETE /api/pr/model-bom, pr.routes.ts 에는 GET /model-bom(1543행)만 있음",
+        "targets": [
+          "C:/Projects/SAMWON_PartnerERP/packages/api/src/routes/pr.routes.ts",
+          "C:/Projects/SAMWON_PartnerERP/packages/web/src/features/screen/*.tsx"
+        ],
+        "before_after": "174곳 호출 시 404 → 라우트 추가 또는 화면 호출 정리 후 0곳",
+        "verify": "python -u Doc/vm_multi_project/p7/tobefacts/_check.py C:/Projects/SAMWON_PartnerERP Doc/vm_multi_project/p7/tobefacts 의 miss. 지금 174, 기대 0",
+        "rollback": "추가한 라우트 삭제",
+        "impact": "fix"
+      },
+      {
+        "title": "표본 CM_MASTER_115, PR_MASTER_270 의 TO-BE 대응 화면 미확인",
+        "evidence": "packages(node_modules 제외)에서 master_115, master_270 검색 0건. AS-IS factpack 에는 w_cm_master_115, w_pr_master_270 있음",
+        "targets": [
+          "Doc/vm_multi_project/p7/tobefacts/samples.json"
+        ],
+        "before_after": "대응 tsx 없음 2건 → 메뉴, 기능 기준 대응 화면 지정 또는 미구현 확정",
+        "verify": "samples.json status '대응 tsx 없음' 지금 2건. 반영 전 미측정",
+        "rollback": "samples.json 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "features/screen 밖 tsx 134개 사실 추출 미포함",
+        "evidence": "_summary.json other_feature_tsx_not_extracted 134개(CodeListPage.tsx 등, CodeListPage 는 /cm/master-codes/:code/details 호출)",
+        "targets": [
+          "Doc/vm_multi_project/p7/tobefacts/_extract.py"
+        ],
+        "before_after": "screen 폴더 244개만 → features 하위 378개",
+        "verify": "screens.csv 행 수 지금 244, 기대 378",
+        "rollback": "_extract.py 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204230929_SELF"
+}

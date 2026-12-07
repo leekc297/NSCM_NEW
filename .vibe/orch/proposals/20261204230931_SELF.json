@@ -1,0 +1,114 @@
+{
+  "id": "20261204230931_SELF",
+  "at": "2026-12-04T23:09:31+09:00",
+  "ms": 1796393371673,
+  "source": "self",
+  "status": "superseded",
+  "sig": "express mssql 팩",
+  "title": "express-mssql 팩",
+  "evidence": "contract_v1.json:25 tobeBe 필수 genGate · packages/api express ^5, mssql ^11 · routes DB 호출 223곳 중 dbExecSP 217(23:0x Grep)",
+  "targets": [
+    "tools/packs/tobe-be/express-mssql/pack.json (신규)",
+    "tools/packs/tobe-be/express-mssql/contract.js (신규)",
+    "tools/packs/tobe-be/express-mssql/selftest.js (신규)"
+  ],
+  "before_after": "팩 없음 → 엔드포인트와 SP 대응 추출, genGate.check = 직접 SQL 호출(dbQuery, dbQueryOne, dbExecute 에 SQL 문자열) 위치 목록, scaffold null(미검증)",
+  "verify": "check 를 packages/api/src/routes 에 실행 : 반영 전 미측정 → 반영 뒤 직접 SQL 6곳(auth 2, cm 2, pr 2) 보고",
+  "rollback": "폴더 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T23:16:11+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T23:16:42+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 23:15:38), 정의 정합 통과 · 백업 태그 20261204_self2316"
+    },
+    {
+      "at": "2026-12-04T23:16:47+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T23:21:24+09:00",
+      "by": "VMO",
+      "what": "병렬 반영에서 합격하지 못함: 검증 실패: 실행한 항목 실패 1건(v1) 2026-12-04 23:20:55 실행. 반영 전 미측정(팩 없음) → 반영 뒤 직접 SQL 17곳(auth 6, cm 2, pr 9). node --check contract.js, selftest.js = SYNTAX_JSON_OK. node selftest.js = '합계 17/17 통과'(endpoints 232 / 원문 232, SP 호출 218 / 원문 218, spMap 182 / 원문 182, check 17 / 원문 17). node tools/packs/selftest_ · AI 편집만 되돌림(대상 파일 3개) · 원인 진단으로 넘김(반영 실패로 세지 않음)",
+      "log": ".vibe\\logs\\2026-12-04T23-16-50_20261204230931SELF_claude_orch.log",
+      "sec": 270,
+      "costUsd": 1.9245924,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/packs/asis-lang/powerbuilder/factpack_ext.json",
+        "tools/packs/asis-lang/powerbuilder/parser/dwsyntax.js",
+        "tools/packs/tobe-be/express-mssql/contract.js",
+        "tools/packs/tobe-be/express-mssql/pack.json",
+        "tools/packs/tobe-be/express-mssql/selftest.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/contract.js",
+        "tools/packs/tobe-fe/react19-vite-tailwind/pack.json",
+        "tools/packs/tobe-fe/react19-vite-tailwind/selftest.js"
+      ]
+    },
+    {
+      "at": "2026-12-04T23:36:43+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261204233642_SELF 로 다시 올림(자동 반영). 원인 검증 기대값이 틀림. 개선안 20261204230931_SELF 의 verify '직접 SQL 6곳(auth 2, cm 2, pr 2)'은 호출 이름 바로 뒤에 '(' 가 오는 줄만 센 값임. 2026-12-04 지금 Grep 으로 dbQuery, dbQueryOne, dbExecute 를 'name\\s*\\(' 로 세면 6곳(auth 103,119 / cm 128,566 / pr 1997,2007)이 나옴. 타입 인자가 붙은 호출(dbQueryOne<any>(, dbQuery<any>(, dbQueryOne<{total: number}>()은 이 방식에서 빠짐. 이름만으로 세면 import 줄을 뺀 호출이 17곳(auth 24,38,97,103,113,119 / cm 128,566 / pr 54,1997,2007,2624,2629,2652,2674,2679,2699)이고, 반영 결과(23:20:55 contract.js check total 17, selftest 17/17)와 같음. 팩 구현은 맞고 기대값만 잘못 잡혀서 23:21:24 검증 실패가 남."
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796393758232,
+  "autoFp": "8f6ba30fcc",
+  "applyStartMs": 1796393807266,
+  "aiEndMs": 1796394080523,
+  "verifyJudge": {
+    "at": "2026-12-04T23:21:24+09:00",
+    "verified": false,
+    "text": "실패 1건",
+    "why": "실행한 항목 실패 1건(v1)"
+  },
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": false,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "fail",
+        "note": "node tools/packs/tobe-be/express-mssql/contract.js check packages/api/src/routes (SAMWON_ROOT 기본 C:/Projects/SAMWON_PartnerERP) → total 17, byFile {auth:6, cm:2, pr:9}. 기대값 6곳(auth 2, cm 2, pr 2)과 다름. Grep 으로 따로 센 값과 selftest 의 원문 줄 단위 세기도 17(6/2/9)로 같음. 기대값 근거 '223곳 중 dbExecSP 217'을 오늘 다시 세면 dbExecSP 217, 직접 SQL 17, pool.request().execute 1 로 합계 235. 6곳에 auth 2, pr 2 가 들어간 이유는 미확인. 위치: auth 24,38,97,103,113,119 / cm 128,566 / pr 54,1997,2007,2624,2629,2652,2674,2679,2699"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/tobe-be/express-mssql/pack.json",
+      "tools/packs/tobe-be/express-mssql/contract.js",
+      "tools/packs/tobe-be/express-mssql/selftest.js"
+    ],
+    "verify_result": "2026-12-04 23:20:55 실행. 반영 전 미측정(팩 없음) → 반영 뒤 직접 SQL 17곳(auth 6, cm 2, pr 9). node --check contract.js, selftest.js = SYNTAX_JSON_OK. node selftest.js = '합계 17/17 통과'(endpoints 232 / 원문 232, SP 호출 218 / 원문 218, spMap 182 / 원문 182, check 17 / 원문 17). node tools/packs/selftest_all.js --only express-mssql = selftest run code 0 pass 17, keyGaps 0, unverified genGate.scaffold, errors '축 tobeBe 팩 이름 springboot35-mybatis 과 다름(express-mssql)'",
+    "note": "SAMWON 저장소는 읽기만 함. scaffold = null(미검증). 전체 시험(run_all.js)은 지시대로 실행하지 않음. followups: [{\"title\":\"selftest_all.js 축별 팩 이름 검사가 NSCM 팩 이름만 받음\",\"evidence\":\"tools/packs/selftest_all.js:75 axis.nscm !== n.name 이면 오류 → express-mssql 팩 FAIL\",\"targets\":[\"tools/packs/selftest_all.js\"],\"before_after\":\"축 하나에 NSCM 팩 이름만 통과 → 같은 축 다른 팩(SAMWON 형)은 이름 검사를 건너뛰거나 project.json packs 기준으로 판정\",\"verify\":\"node tools/packs/selftest_all.js --only express-mssql : 지금 SOME FAIL 0/1(이름 오류 1건) → ALL PASS 1/1\",\"rollback\":\"selftest_all.js 75줄 되돌림\",\"impact\":\"fix\"},{\"title\":\"P7 보고의 express-mssql 직접 SQL 기대값 정정\",\"evidence\":\"개선안 20261204230931_SELF verify 기대 6곳, 실측 17곳(auth 6, cm 2, pr 9)\",\"targets\":[\"Doc/vm_multi_project/p7 REPORT(묶음 24번)\"],\"before_after\":\"6곳 → 17곳\",\"verify\":\"node tools/packs/tobe-be/express-mssql/contract.js check packages/api/src/routes : total 17\",\"rollback\":\"문구 되돌림\",\"impact\":\"fix\"}]. 첫 번째 followup 은 묶음 18번 20261204230934_SELF(기존 시험 3개 조정)와 겹치는 부분이 있으나 그 안의 대상이 open_proposals.md 에 비어 있어 dupOf 를 쓰지 않음."
+  },
+  "restored": true,
+  "noWave": true,
+  "repair": {
+    "at": "2026-12-04T23:36:42+09:00",
+    "decision": "revise",
+    "cause": "검증 기대값이 틀림. 개선안 20261204230931_SELF 의 verify '직접 SQL 6곳(auth 2, cm 2, pr 2)'은 호출 이름 바로 뒤에 '(' 가 오는 줄만 센 값임. 2026-12-04 지금 Grep 으로 dbQuery, dbQueryOne, dbExecute 를 'name\\s*\\(' 로 세면 6곳(auth 103,119 / cm 128,566 / pr 1997,2007)이 나옴. 타입 인자가 붙은 호출(dbQueryOne<any>(, dbQuery<any>(, dbQueryOne<{total: number}>()은 이 방식에서 빠짐. 이름만으로 세면 import 줄을 뺀 호출이 17곳(auth 24,38,97,103,113,119 / cm 128,566 / pr 54,1997,2007,2624,2629,2652,2674,2679,2699)이고, 반영 결과(23:20:55 contract.js check total 17, selftest 17/17)와 같음. 팩 구현은 맞고 기대값만 잘못 잡혀서 23:21:24 검증 실패가 남.",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-04T23-36-13_claude_orch.log",
+    "costUsd": 0.4610356,
+    "sec": 29
+  },
+  "supersededBy": "20261204233642_SELF"
+}

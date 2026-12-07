@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-05T08:47:12+09:00",
+  "end": "2026-12-05T08:49:14+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "추가 조치 진행해 주세요. 08:40:37 자가점검에서 실패한 2건이 무엇인지와, 반영 완료 알림을 보낸 개선안이 대기로 남는 원인. 이 둘이 BATCH 가 멈춘 이유와 이어지는지는 아직 확인하지 않았습니다. 원하시면 이어서 확인합니다.",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-05T08-47-12_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

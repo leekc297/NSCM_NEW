@@ -1,0 +1,45 @@
+{
+  "id": "20261205045732_SELF",
+  "at": "2026-12-05T04:57:32+09:00",
+  "ms": 1796414252137,
+  "source": "self",
+  "status": "pending",
+  "sig": "factpack_ext.json 에 factpack.js 덧붙인 열과 unresolved.csv 종류 등록",
+  "title": "factpack_ext.json 에 factpack.js 덧붙인 열과 unresolved.csv 종류 등록",
+  "evidence": "factpack.js EXTRA_FILES, EXTRA_MEMBERS, EXTRA_CONTROLS, EXTRA_EVENTS, EXTRA_ENDPOINTS, EXTRA_LINKS 상수와 H['unresolved.csv'] · factpack_ext.json kinds 에 dw_role, std_button, inherited_from(events), status, unresolved.csv 없음",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/factpack_ext.json"
+  ],
+  "before_after": "확장 정의에 없는 열 19개, 종류 1개 → add_columns 와 new 종류로 등록",
+  "verify": "node -e 로 factpack_ext.json kinds 의 add_columns 이름 집합과 factpack.js HEADERS 비교. 지금 잰 값: 정의 밖 열 19개(반영 전 미측정 아님, 위 상수 집계), 기대값 0개",
+  "rollback": "factpack_ext.json 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 09:17:02",
+      "by": "VMO",
+      "what": "반영 중 나온 같은 추가 항목의 근거를 더함(원래 안 20261204230921_SELF): factpack.js 가 덧붙인 확장 열을 factpack_ext.json 에 등록 / factpack.js EXTRA_COLUMNS 상수(files 3열, members 1열, controls 5열, events 2열)"
+    },
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230921_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

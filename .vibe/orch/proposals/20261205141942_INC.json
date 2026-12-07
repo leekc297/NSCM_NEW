@@ -1,0 +1,27 @@
+{
+  "id": "20261205141942_INC",
+  "at": "2026-12-05T14:19:42+09:00",
+  "ms": 1796447982107,
+  "source": "incident",
+  "status": "pending",
+  "sig": "대기 개선안 n_self n_self 가 n시간 넘게 반영 차례에 들어가지 않는 이유 확인",
+  "title": "대기 개선안 20261204030244_SELF, 20261204030245_SELF 가 35시간 넘게 반영 차례에 들어가지 않는 이유 확인",
+  "evidence": "open_proposals.md 162 줄 근처에 두 안이 대기로 남음. .vibe/orch/batches 아래 BATCH JOB 목록 어디에도 없음(Grep 0건)",
+  "targets": [
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/orch-batch.js"
+  ],
+  "before_after": "미확인(원인 조사 전)",
+  "verify": "orch-selfcheck.autoEligible(20261204030244_SELF) 결과와 autoWaitMs, autoTried 값 확인. 반영 전 미측정",
+  "rollback": "조사만, 되돌릴 변경 없음",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261205_105006_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

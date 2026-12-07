@@ -1,0 +1,137 @@
+{
+  "id": "20261204220457_SELF",
+  "at": "2026-12-04T22:04:57+09:00",
+  "ms": 1796389497051,
+  "source": "self",
+  "status": "applied",
+  "sig": "nscm 회귀 게이트 n n 측정 앞쪽 실행 rn",
+  "title": "NSCM 회귀 게이트 1~6 측정(게이트마다 앞쪽 실행)",
+  "evidence": "지난 반영(22:00~22:03)이 측정을 백그라운드로 돌리고 결과 JSON 없이 끝남(.vibe/logs/2026-12-04T22-00-32_20261204194558SELF_claude_orch.log 13:03:02Z~13:03:10Z). 측정 스크립트는 그 반영이 이미 만듦: %TEMP%\\p6_gates\\p6_gates.py(인자 '1'~'5' 게이트 선택), p6_gate6.py, p6_changed.json(P6 변경 파일 48개). P5 소요 게이트1 116.7초, 게이트2 100.2초, 나머지 각 16초 이하(Doc/vm_multi_project/p5/gate*.txt/json). 플랜 4.3(Doc/VM_MULTI_PROJECT_PLAN_20261202.md 443~449줄) (반영 실패한 20261204194558_SELF 를 고친 안 · 원인 반영 세션(.vibe/logs/2026-12-04T22-00-32_20261204194558SELF_claude_orch.log)이 13:03:02Z(22:03:02)에 Bash run_in_background 로 %TEMP%\\p6_gates\\run_p6.py(게이트 1~5 제한 5400초 + 게이트 6)를 띄우고 Monitor 를 건 뒤 13:03:08Z, 13:03:10Z 에 진행 문장만 내고 턴을 끝냄(result num_turns 26 'P6 게이트 측정을 시작했습니다', 결과 JSON 없음) → 세션 exit 1. %TEMP%\\p6_gates\\gates.log 는 22:04:30 확인 때 '22:03:03 시작 1' 뒤 줄 없음, g6.log 없음. Doc/vm_multi_project/p6 에 gate*.* 0개(22:03:54 ls). 안의 측정 범위는 문제 없음: P5 소요 = 게이트1 116.7초(p5/gate1_run_all.txt:5), 게이트2 0.4초+99.8초(p5/gate2_selfcheck.txt:5,19), 게이트3 0.1초×3, 게이트4 15.5초, 게이트5 1~7.6초×6, 게이트6 1.2초. 게이트마다 앞쪽 실행 600초 )",
+  "targets": [
+    "Doc/vm_multi_project/p6/gate1_run_all.txt (신규)",
+    "Doc/vm_multi_project/p6/gate2_selfcheck.txt (신규)",
+    "Doc/vm_multi_project/p6/gate3_paths.json (신규)",
+    "Doc/vm_multi_project/p6/gate4_factpack.json (신규)",
+    "Doc/vm_multi_project/p6/gate5_ledger.json (신규)",
+    "Doc/vm_multi_project/p6/gate6_assets.json (신규)",
+    "%TEMP%/p6_gates/p6_gates.py",
+    "%TEMP%/p6_gates/p6_gate6.py",
+    "%TEMP%/p6_gates/run_p6.py"
+  ],
+  "before_after": "p6 게이트 파일 0개 → 6개(게이트마다 값, 측정 시각, 종료 코드, P5 대비 차이 건수). 실행 방식 고정: run_in_background 와 Monitor 를 쓰지 않음. 게이트마다 Bash 1번씩 앞쪽 실행(timeout 600000): python -u %TEMP%/p6_gates/p6_gates.py 1 → 2 → 3 → 4 → 5, 그다음 python -u %TEMP%/p6_gates/p6_gate6.py. 앞 호출이 끝나야 다음 호출. 6개 파일을 다 쓰고 결과 JSON 을 낸 뒤에만 턴 종료, 진행 문장으로 턴을 끝내지 않음. 게이트 하나가 600초를 넘거나 실패하면 그 게이트 파일에 timeout/실패 사유와 종료 코드를 적고 다음 게이트로 넘어감. 시작 전 %TEMP%/p6_gates/gates.log 를 보고 22:03 실행기에서 남은 python(명령줄에 p6_gates.py, run_all.js) 이 있으면 끝날 때까지 기다리거나 종료한 뒤 시작. 실행 전 CheckList, 검증 실행 없음 확인은 p6_gates.py 의 precheck 그대로. 게이트 5 는 ledger.py 를 임시 경로로 2회 돌리고 verify_ledger.csv 를 덮지 않음. run_p6.py 는 쓰지 않음(남겨 둠)",
+  "verify": "ls Doc/vm_multi_project/p6/gate* 개수: 반영 전 0(2026-12-04 22:03:54 측정) → 반영 뒤 기대 6. 각 파일에 pass 값, 측정 시각, 종료 코드, P5 대비 차이 건수 줄이 있음(게이트3 은 P5 gate3_paths.json pass=false 와 차이 건수 비교). 반영 세션 로그에 run_in_background true 호출 0건, 마지막 출력이 결과 JSON",
+  "rollback": "Doc/vm_multi_project/p6/gate1_run_all.txt, gate2_selfcheck.txt, gate3_paths.json, gate4_factpack.json, gate5_ledger.json, gate6_assets.json 6개 삭제. %TEMP%/p6_gates 는 임시 측정 폴더라 그대로 둠",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T22:05:57+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T22:06:07+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5837, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 22:05:21), 정의 정합 통과 · 백업 태그 20261204_self2206"
+    },
+    {
+      "at": "2026-12-04T22:06:11+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T22:14:10+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5837, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-04T22:14:10+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 2건. 2026-12-04 22:06:24 반영 전 p6 gate* 0개, 남은 python/node 0건(left_procs.py) → 22:07:46~22:12:17 게이트 1~6 앞쪽 실행 → ls gate* 6개. g1 22:07:46~22:09:17 pass=True 235/235 FAIL 0, g2 22:09:23~22:10:47 pass=True, g3 22:10:52~22:10:53 pass=False(P5 와 같은 rulesDir 3건, P5 대비 차이 0), g4 22:10:58~22:11:47 pass=True, g5  · 변경 7개 파일 · 대상 목록 밖 변경 1개: Doc/verify/_engine_selfcheck.json",
+      "log": ".vibe\\logs\\2026-12-04T22-06-14_20261204220457SELF_claude_orch.log",
+      "sec": 383,
+      "costUsd": 1.2166409999999996,
+      "files": [
+        "Doc/verify/_engine_selfcheck.json",
+        "Doc/vm_multi_project/p6/gate1_run_all.txt",
+        "Doc/vm_multi_project/p6/gate2_selfcheck.txt",
+        "Doc/vm_multi_project/p6/gate3_paths.json",
+        "Doc/vm_multi_project/p6/gate4_factpack.json",
+        "Doc/vm_multi_project/p6/gate5_ledger.json",
+        "Doc/vm_multi_project/p6/gate6_assets.json"
+      ]
+    }
+  ],
+  "newFiles": [
+    "Doc/vm_multi_project/p6/gate1_run_all.txt",
+    "Doc/vm_multi_project/p6/gate2_selfcheck.txt",
+    "Doc/vm_multi_project/p6/gate3_paths.json",
+    "Doc/vm_multi_project/p6/gate4_factpack.json",
+    "Doc/vm_multi_project/p6/gate5_ledger.json",
+    "Doc/vm_multi_project/p6/gate6_assets.json"
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxx",
+  "kind": "fix",
+  "repairOf": "20261204194558_SELF",
+  "repairRoot": "20261204194558_SELF",
+  "repairDepth": 1,
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796389555094,
+  "autoFp": "952f21996d",
+  "applyStartMs": 1796389571966,
+  "aiEndMs": 1796389957107,
+  "verifyJudge": {
+    "at": "2026-12-04T22:12:40+09:00",
+    "verified": true,
+    "text": "실행 통과 2건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5837, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261204_self2206",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796390050236,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "ls Doc/vm_multi_project/p6/gate* | wc -l: 반영 전 0(22:03:54 측정) → 반영 뒤 6(22:12:17). 각 파일에 pass, 측정 시각, 종료 코드, P5 대비 차이 건수 있음. gate1 pass=True rc 0 차이 0, gate2 pass=True rc 0/0 차이 0, gate3 pass=False exit [1,1,1] p5_diff_count 0(P5 pass=False, 기준 대비 차이 3 대 3, rulesDir p5_known), gate4 pass=True rc 0 차이 0, gate5 pass=True exit 0×6 차이 0, gate6 pass=True exit 0 차이 0"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "이 반영 세션 Bash 호출 전부 앞쪽 실행(run_in_background 0건, Monitor 0건). 게이트 1~5 p6_gates.py 1→2→3→4→5, 그다음 p6_gate6.py 를 차례로 실행. 마지막 출력은 이 결과 JSON"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p6/gate1_run_all.txt",
+      "Doc/vm_multi_project/p6/gate2_selfcheck.txt",
+      "Doc/vm_multi_project/p6/gate3_paths.json",
+      "Doc/vm_multi_project/p6/gate4_factpack.json",
+      "Doc/vm_multi_project/p6/gate5_ledger.json",
+      "Doc/vm_multi_project/p6/gate6_assets.json",
+      "%TEMP%/p6_gates/p6_gates.py",
+      "%TEMP%/p6_gates/p6_gate6.py"
+    ],
+    "verify_result": "2026-12-04 22:06:24 반영 전 p6 gate* 0개, 남은 python/node 0건(left_procs.py) → 22:07:46~22:12:17 게이트 1~6 앞쪽 실행 → ls gate* 6개. g1 22:07:46~22:09:17 pass=True 235/235 FAIL 0, g2 22:09:23~22:10:47 pass=True, g3 22:10:52~22:10:53 pass=False(P5 와 같은 rulesDir 3건, P5 대비 차이 0), g4 22:10:58~22:11:47 pass=True, g5 22:11:53~22:12:12 pass=True 행 차이 0 verify_ledger.csv 전후 sha256 같음, g6 22:12:16 pass=True 1.2초",
+    "note": "p6_gates.py 보완: 게이트 1번 570초 상한(PB.run 제한을 남은 시간으로 줄임), 게이트 실패 때 결과 파일에 pass=False, 사유 기록(fail_out), 게이트 1~5 종료 코드와 P5 대비 차이 건수 기록. p6_gate6.py 보완: exit_code, p5_diff_count 기록, 해석기 실패 때 결과 파일 기록. run_p6.py 는 쓰지 않고 남겨 둠. 확인용 %TEMP%/p6_gates/left_procs.py, g1~g6_run.log 를 추가로 만듦. 게이트 3 pass=False 는 P5 와 같은 차이(rulesDir, 개선안 20261202120659_SELF)이고 P6 원인 0건. 결과 파일 안 id 는 앞 안 20261204194558_SELF 그대로임. 걸린 시간 5분 53초, 오래 걸린 단계 게이트 1 91초, 게이트 2 84초"
+  },
+  "snap": "prop_20261204220457_SELF"
+}

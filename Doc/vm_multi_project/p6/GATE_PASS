@@ -1,0 +1,17 @@
+2026-12-04 22:57 P6 GATE_PASS 생성 시험 3종, 덮기 0, TO-BE 제안 시험, 스킬 표 시험, 게이트 1~6 통과(개선안 20261204224306_SELF)
+- 실행 전 확인: 22:54:29 프로세스 423개 중 CheckList, 검증 실행 0건(%TEMP%\p6_gate_rejudge\out\precheck.json)
+- 생성 시험: create_test.json 21:55:12~21:55:15, 3/3 통과, 덮은 파일 0, 저장소 git status 차이 0
+- TO-BE 제안 시험: tobe_test.json 21:55:11, verify.pass true
+- 스킬 표 시험: skills_test.json 21:57:49, pass true, 받기 실행 0
+- 게이트 1: 224305_SELF 반영 뒤 다시 잼. %TEMP%\p6_gate_rejudge\out\gate1_run_all.txt 22:54:29~22:55:55, 파일 235/235, PASS 5843, FAIL 0, 종료 코드 0
+- 게이트 2: gate2_selfcheck.txt 22:09:23~22:10:47, inventory_check.py, engine_selfcheck.py 종료 코드 0, 검사 10종 0건(신규 0)
+- 게이트 3: 224305_SELF 반영 뒤 다시 잼. %TEMP%\p6_gate_rejudge\out\gate3_paths.json 22:55:55~22:55:56, 3경우 키 33, 종전 계산 대비 차이 0. 기준 대비 rulesDir 1키 차이로 3경우 종료 코드 1, 파일 pass false. 원인은 P6 밖 개선안 20261202120659_SELF(package.json rulesDir 기본값)이고 P4 GATE_PASS 4줄, P5 GATE_PASS 6줄과 같은 차이. P6 원인 차이 0, P5 대비 차이 0
+- 게이트 4: gate4_factpack.json 22:10:58~22:11:47, pass true. 지금 폴더 다름 2개(DMF0042 edit_expect.csv, lock_rules.csv, 수정 00:24:44)는 P6 시작 전 P6 밖 원인
+- 게이트 5: gate5_ledger.json 22:11:53~22:12:12, pass true
+- 게이트 6: gate6_assets.json 22:12:16, pass true, P6 원인 이름 차이 0, 해시 차이 0
+- 결과 폴더 밖 변경: 22:56:06 다시 잼(194600, 194601, 194602, 224305 추가). P6 변경 58건 = changed_files 합 58건(p6 폴더 16, p6 밖 42), 차이 0
+- Git 동작 차이: 22:56:06 remote, user, credential 값 차이 0, project.json git d698f1c69556ae7c 같음, 시작 뒤 push, fetch, 커밋 0. NSCM .git/config 22:55:52 수정은 gk- 2줄
+- 설치 폴더 마법사 읽는 위치: 224305_SELF 반영, 22:56:58 설치 폴더 extension.js, vm-wizard-panel.js sha256 저장소와 같음
+- 실패 항목 나눔: 다른 작업 원인 4건(게이트 3 rulesDir, 게이트 4 DMF0042 2개, 게이트 6 P5 기존 차이, .git/config gk- 줄), 검사 도구 부산물 3건(_engine_selfcheck.json, Doc/_doc_style/workbench.js.style.csv, plan_state.json과 VMO 기록), P6 결과 결함 0건
+- 194602_SELF 는 같은 값으로 GATE_PASS 를 만들지 않음. 판정 차이와 되돌리기는 Doc/verify/_TWO_SCREENS_DECISIONS.md 'P6 GATE 다시 판정' 절
+- 게이트 7(NSCM 화면 1개 CheckList 판정 건수 전후), 마법사 실화면은 사용자 확인 대기

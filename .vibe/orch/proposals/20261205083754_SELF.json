@@ -1,0 +1,41 @@
+{
+  "id": "20261205083754_SELF",
+  "at": "2026-12-05T08:37:54+09:00",
+  "ms": 1796427474109,
+  "source": "self",
+  "status": "pending",
+  "sig": "dw 열 라벨 결정 규칙 두 구현 통일 열이름_t 없음 빈 글자 컨트롤 이름과 표 열 이름 다름 조건식 t",
+  "title": "DW 열 라벨 결정 규칙 두 구현 통일(열이름_t 없음·빈 글자, 컨트롤 이름과 표 열 이름 다름, 조건식 ~t)",
+  "evidence": "Doc/vm_multi_project/p7/crosscheck.json by_cause W02 1765행, W03 1435행, W06 120행, B01 40행. 예: dw_cust_qa_list_010_c1.srd 6|item_code A '자도번작업처' B '품번'(id=6 컨트롤 32행 mat_cust_code, 36행 item_code)",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/parser/srd.js",
+    "tools/packs/asis-lang/powerbuilder/parser_py/pb_parse.py"
+  ],
+  "before_after": "A = 고른 컨트롤 이름+_t, 없으면 헤더 위치. B = 표 열 이름+_t 만, 조건식 포함 → 두 구현이 같은 순서(표 열 이름+_t, 빈 글자면 위치 규칙, 조건식은 기본값과 식을 다른 칸)로 냄",
+  "verify": "python -u tools/packs/asis-lang/powerbuilder/crosscheck_pb.py --root C:/Projects/SAMWON_PartnerERP/asis_source --out Doc/vm_multi_project/p7 : 지금 dw_label 차이 3,360행(08:36:53) → 반영 뒤 dw_label 차이 0행",
+  "rollback": "srd.js, pb_parse.py 를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205000542_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

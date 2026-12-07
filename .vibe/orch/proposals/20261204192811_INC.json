@@ -1,0 +1,32 @@
+{
+  "id": "20261204192811_INC",
+  "at": "2026-12-04T19:28:11+09:00",
+  "ms": 1796380091285,
+  "source": "incident",
+  "status": "pending",
+  "sig": "rn 두 번째 조각 .vibe/orch/activations.jsonl 날짜별 분할과 보관 정리. 개선안 등록 없음",
+  "title": "R350 두 번째 조각: .vibe/orch/activations.jsonl 날짜별 분할과 보관 정리. 개선안 등록 없음",
+  "evidence": "20261204152707_SELF 제목 '(activations.jsonl 은 다음 조각)'. evidence 의 '효력 판정이 orch-improve.js:156, orch-ladder.js:43 에서 7일보다 오래된 창 로드 기록을 씀'. 2026-12-04 19:27 proposals 에서 activations 를 다루는 pending 안 없음, open_proposals.md 에 'activations' 0건. 파일 53,346B 한 파일",
+  "targets": [
+    "tools/VibeManager/extension.js",
+    "tools/VibeManager/orch-improve.js",
+    "tools/VibeManager/orch-ladder.js",
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/orch-watch.js",
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/log-retention.js"
+  ],
+  "before_after": "전: activations.jsonl 한 파일에 계속 덧붙임, 보관 정리 대상 아님. 후: 날짜별 파일로 나눠 쓰고 읽는 곳(orch-improve.js:144,156, orch-ladder.js:43,384, orch-selfcheck.js:272, orch-watch.js:160,612, orch-usercheck.js:967)을 이어 읽기로 바꿈. 효력 시각 판정에 쓰는 창 로드 기록은 보관 일수와 별도로 남김",
+  "verify": "ls -la .vibe/orch/activations*.jsonl: 2026-12-04 19:27 측정 1개 파일 53,346B → 반영 뒤 기대 날짜 파일 생성. node tools/VibeManager/test/t_orch_improve.js tools/VibeManager, t_orch_ladder.js: 반영 전 미측정 → 기대 FAIL 0, PASS 수 반영 전 이상",
+  "rollback": "git checkout -- 대상 파일. 생긴 날짜 파일은 날짜순으로 activations.jsonl 뒤에 이어 붙인 뒤 지움",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261204_150234_R7_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

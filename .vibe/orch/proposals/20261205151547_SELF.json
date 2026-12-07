@@ -1,0 +1,42 @@
+{
+  "id": "20261205151547_SELF",
+  "at": "2026-12-05T15:15:47+09:00",
+  "ms": 1796451347600,
+  "source": "self",
+  "status": "pending",
+  "sig": "줄 번호 기준 잘린 파일 끝 열 표시 컨트롤 처리 통일 두 구현",
+  "title": "줄 번호 기준, 잘린 파일 끝, 열 표시 컨트롤 처리 통일(두 구현)",
+  "evidence": "crosscheck.json causes C02 728, C03 18, C05 2, C52 2행. 줄바꿈 기준은 권장안(CRLF, LF만 줄바꿈)으로 진행하고 항목 21 결정 목록에 기록",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/parser/pbscript.js",
+    "tools/packs/asis-lang/powerbuilder/parser/srd.js",
+    "tools/packs/asis-lang/powerbuilder/parser_py/pb_parse.py"
+  ],
+  "before_after": "두 구현 기준 다름 → 단독 CR 은 줄 안 문자, 잘린 파일 끝의 끝나지 않은 문장과 줄은 미해결 1행, 열 표시 컨트롤은 보이는 컨트롤 우선",
+  "verify": "crosscheck_pb.py C02, C03, C05, C52: 반영 전 728, 18, 2, 2 → 반영 뒤 기대 0",
+  "rollback": "세 파일 백업 판으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxg1",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  },
+  "autoWaitMs": 1801638111105
+}

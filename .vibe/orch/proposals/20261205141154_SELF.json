@@ -1,0 +1,92 @@
+{
+  "id": "20261205141154_SELF",
+  "at": "2026-12-05T14:11:54+09:00",
+  "ms": 1796447514203,
+  "source": "self",
+  "status": "pending",
+  "sig": "history count revert reapply",
+  "title": "반복 수정 집계에서 VMO 되돌림 절을 빼고, 같은 개선안의 재반영은 파일마다 1번만 셈",
+  "evidence": "orch-improve.js:983 clRecord가 되돌림 절에도 kind defect와 reverted:true를 남김. orch-history.js:179 applyRecords는 reverted를 무시함. orch-history.js:444~451 buildStats는 절마다 kindDays를 올림. cl_records.jsonl pack.json reverted:true 147줄. stats.json pack.json kindDays.defect 12-05 143, 12-04 11 · 진단 사다리 묶음 L3|edits|pack.json",
+  "targets": [
+    "tools/VibeManager/orch-history.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_runs_log.js",
+    "tools/VibeManager/test/t_s6_group.js"
+  ],
+  "before_after": "변경 전: VMO 되돌림 절(기록 reverted:true 또는 제목 'VMO 자가 보완 되돌림:')이 kind defect로 들어가 결함 수정 1건이 됨. 같은 approveId의 재반영 절도 매번 1건이 됨. 변경 후: applyRecords가 r.reverted를 c.reverted로 옮기고, 기록이 없는 옛 절은 제목 '자가 보완 되돌림:'으로 판정함. buildStats는 reverted 절을 kinds와 kindDays에 넣지 않고 withSrc처럼 따로 셈(revertedCount). defect 절에 approveId가 있으면 (파일, approveId) 쌍을 7일 창 안에서 1번만 셈. 처음 나온 날짜만 kindDays에 올림. 사람이 쓴 절, approveId가 없는 절은 종전대로 셈",
+  "verify": "node -e \"const h=require('./tools/VibeManager/orch-history');h.collect().then(()=>{const s=h.stats();const v=s.byFile['pack.json'];console.log(JSON.stringify(v.kindDays.defect),v.kinds.defect)})\" 반영 전: stats.json 기준 pack.json kindDays.defect {12-05:143, 12-04:11}, kinds.defect 154(Grep으로 잼, node 실행은 미측정). 반영 뒤 기대: 되돌림 절이 빠지고 같은 승인 개선안이 1건이 되어 7일 결함 수 = 7일 안 pack.json을 고친 서로 다른 승인 개선안 수. 정확한 수는 반영 전 미측정. t_orch_history.js 시험 추가: 같은 approveId의 반영, 되돌림, 재반영 절 3개(실제 CHANGELOG.md 152~162줄, 200~206줄 형식) → defect 1, 되돌림 절만 있는 기록(reverted:true) → defect 0",
+  "rollback": "orch-history.js, test/t_orch_history.js를 반영 전 사본(.bak_<태그>)으로 복원한 뒤 이력 다시 수집(hist.collect)",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "pack.json 7일 결함 수정 154건, 기준 4건 이상. 사례 154건이 같은 집계 함수(buildStats)의 같은 가정(CHANGELOG 절 1개 = 결함 수정 1건)을 공유함. 같은 가정은 반영과 되돌림이 되풀이된 모든 파일에 걸림",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "VMO가 반영했다가 되돌린 기록과 같은 안을 다시 반영한 기록을 '여러 번 고친 파일' 건수에서 1번으로 줄입니다.",
+    "risk": "사람이 쓴 절이나 개선안 번호가 없는 절은 종전대로 셉니다. 되돌림이 많은 파일의 반복 수정 경고가 줄어듭니다.",
+    "undo": "두 파일을 반영 전 사본으로 되돌리고 이력을 다시 수집합니다."
+  },
+  "self": true,
+  "check": "",
+  "selfKey": "",
+  "recurSig": {
+    "rules": [
+      "R12|S15|wait|L3|edits"
+    ],
+    "funcs": [
+      {
+        "file": "orch-history.js",
+        "fn": "buildStats"
+      },
+      {
+        "file": "orch-history.js",
+        "fn": "applyRecords"
+      }
+    ],
+    "events": [
+      {
+        "type": "stats.json",
+        "noRunId": false,
+        "running": false
+      }
+    ]
+  },
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_runs_log.js",
+    "tools/VibeManager/test/t_s6_group.js"
+  ],
+  "park": {
+    "group": "보완",
+    "at": "2026-12-05 14:30:34",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801632634786,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

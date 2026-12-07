@@ -1,0 +1,26 @@
+{
+  "id": "20261205201647_INC",
+  "at": "2026-12-05T20:16:47+09:00",
+  "ms": 1796469407982,
+  "source": "incident",
+  "status": "pending",
+  "sig": "un 감지기가 사용자 보류 재개 요청의 선행 파일 hold/resume_samwon_pb 를 막힘으로 올림",
+  "title": "U41 감지기가 사용자 보류 재개 요청의 선행 파일 hold/RESUME_SAMWON_PB 를 막힘으로 올림",
+  "evidence": "사건 20261205_161246_R12_ALL, .vibe/orch/selfcheck/result.json(20:13:08) S13|U41|Doc/vm_multi_project/hold/RESUME_SAMWON_PB, batch_requests.json BQ20261205_SAMWON_PB 본문(사용자 지시로 보류), orch-usercheck.js:1137-1158",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js"
+  ],
+  "before_after": "20261205201418_INC 와 같음",
+  "verify": "20261205201418_INC 와 같음. 반영 전 측정값 U41 실패 1건(result.json 20:13:08)",
+  "rollback": "orch-usercheck.js 를 반영 전 백업으로 되돌림",
+  "impact": "",
+  "level": "L2",
+  "levelWhy": "감지기 오판 1건. 같은 서명 과거 사건 0건이라 L3 조건(재발 2건 이상) 아님",
+  "incident": "20261205_161246_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "detector",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

@@ -1,0 +1,132 @@
+{
+  "id": "20261204_150322_R12_ALL",
+  "at": "2026-12-04T15:03:22+09:00",
+  "ms": 1796364202161,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S13 사용자 지적: U3 자동 반영 대상인데 반영 안 된 개선안 253건",
+  "screen": "",
+  "sig": "R12|S13|U3|stuckProp",
+  "count": 1,
+  "repeat": null,
+  "detail": "같은 안이 줄 맨 앞에서 25분(2주기 13분 넘음) · 최근 시도 2026-12-04 15:02 · 최근 간격 중앙값 6분(간격 137개 실측) · 줄 맨 앞 20261203055421_SELF 25분째 · BATCH JOB 단계 run 149분째, 준비 확인 12건, BATCH JOB 목록 밖 233건 · 1. 20261203055421_SELF package.json keywords 'LGES', 설정 설명의 종전 기본 폴더 'C:\\ (1989분 · 보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)) / 2. 20261201112956_SELF 사용자 지시 R325 같은 문제: tools/VibeManager/jobs.js:470 V (4533분 · 앞 차례 대기: 20261201112955_SELF_2) / 3. 20261202141410_VISION_2 컨설팅: run_verify 시작 구간 순서를 진입 확인 → 엔진 점검으로 바꿈(진입 실패 (2929분 · 앞 차례 대기: 20261202140851_INC) / 4. 20261203042419_SELF 진입 확인 화면 없음일 때 디스크 화면 폴더와 실행 중 Vite 화면 목록 대조, 빠졌으면 (207",
+  "evidence": {
+    "check": "S13",
+    "key": "S13|U3|stuckProp",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "resolved",
+  "notice": false,
+  "actions": [
+    {
+      "at": "2026-12-04T19:13:07+09:00",
+      "by": "VMO",
+      "what": "같은 서명으로 4회 조치한 뒤 다시 발생. 자동 조치 중단. 권장안: 같은 문제가 되풀이되는 공통 원인을 구조 단계(L3)로 올려 찾고 개선안으로 올림. 앞 조치와 같은 방법은 다시 하지 않음"
+    },
+    {
+      "at": "2026-12-04T19:13:23+09:00",
+      "by": "VMO",
+      "what": "사람 확인 → 자동 승인(권장안: 같은 문제가 되풀이되는 공통 원인을 구조 단계(L3)로 올려 찾고 개선안으로 올림. 앞 조치와 같은 방법은 다시 하지 않음). 2026-12-04 사용자 지시: 사람 확인도 금지 대상이 아니면 권장안으로 자동 승인"
+    },
+    {
+      "at": "2026-12-04T19:20:05+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 시작(원인 확인)"
+    },
+    {
+      "at": "2026-12-04T19:23:22+09:00",
+      "by": "VMO",
+      "what": "Claude 조치 중단, 개선안 올림(자동 반영) · 원인 engine: U3 가 판정에 쓰는 반영 줄 보기(orch-selfcheck.js:1220~1232 applyQueue, orch-usercheck.js:150)가 실제 반영 루프의 진입 조건(orch-selfcheck.js:1258 대기 시각, 보류, 시도함 표시, 1269 앞 차례, 1272~1275 창 다시 로드 대기)을 보지 않아 반영 루프가 받지 않는 안을 줄 맨 앞으로 셈. 15:03 사건의 맨 앞 20261203055421_SELF 는 13:58 세션 이동 때 park 만 지워지고 대기 시각(2027-02-01 18:26, orch- · 개선안 등록 20261204192319_INC(자동 반영 순서 대기) · 조치 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261204192320_INC",
+      "grade": "A",
+      "log": ".vibe\\logs\\2026-12-04T19-20-10_claude_orch.log",
+      "sec": 183,
+      "turns": 35,
+      "costUsd": 1.7318318,
+      "files": []
+    },
+    {
+      "at": "2026-12-04T19:27:33+09:00",
+      "by": "VMO",
+      "what": "다시 점검한 결과 S13 항목에서 사라짐",
+      "grade": "A"
+    }
+  ],
+  "rec": "같은 문제가 되풀이되는 공통 원인을 구조 단계(L3)로 올려 찾고 개선안으로 올림. 앞 조치와 같은 방법은 다시 하지 않음",
+  "autoRec": "2026-12-04T19:13:23+09:00",
+  "agent": {
+    "cause_class": "engine",
+    "cause": "U3 가 판정에 쓰는 반영 줄 보기(orch-selfcheck.js:1220~1232 applyQueue, orch-usercheck.js:150)가 실제 반영 루프의 진입 조건(orch-selfcheck.js:1258 대기 시각, 보류, 시도함 표시, 1269 앞 차례, 1272~1275 창 다시 로드 대기)을 보지 않아 반영 루프가 받지 않는 안을 줄 맨 앞으로 셈. 15:03 사건의 맨 앞 20261203055421_SELF 는 13:58 세션 이동 때 park 만 지워지고 대기 시각(2027-02-01 18:26, orch-batch.js:194 가 넣은 값)이 남아 시도 기록 0건. 묶음 B20261203_REGROUP_PV 는 이 안을 끝나지 않은 항목으로 세어(orch-batch.js:61~67) run 단계를 끝내지 못함. 11:36 사건 맨 앞 20261204080752_SELF 는 앞 차례 대기(depWait)로 반영 루프가 뺀 안.",
+    "actions": [
+      {
+        "grade": "A",
+        "what": "같은 서명 사건 22건, 묶음 원장, 반영 루프, U3 감지기, 보류 처리 소스를 대조함",
+        "result": "확인된 사례 2건(11:36 앞 차례 대기, 15:03 남은 대기 시각) 모두 applyQueue 에는 서고 반영 루프에는 서지 않는 안. 09:11 건은 원인 미확인"
+      },
+      {
+        "grade": "A",
+        "what": "20261203055421_SELF 에 남은 autoWaitMs(1801473984264)와 보류 문구를 지우고 history 에 기록. orch-batch.js:298 보류 해제와 같은 처리. 백업 .vibe/orch/proposals/20261203055421_SELF.json.bak_20261204_orch",
+        "result": "19:22:12 확인: 반영 루프 진입 조건 통과, 앞 차례 없음(deps []), claimedBy 없음, userHold 없음. 실제 반영 시도는 미확인(다음 주기)"
+      }
+    ],
+    "changed_files": [
+      ".vibe/orch/proposals/20261203055421_SELF.json"
+    ],
+    "verify": "2026-12-04 19:22:12 python 으로 반영 루프 진입 조건(status pending, autoTried 없음, park 없음, autoWaitMs 없음)과 batch.json deps 확인: pend0 True, deps []. events.jsonl 의 20261203055421_SELF 반영 시도 기록은 정정 전 0건. 정정 뒤 시도 기록은 미확인(최근 반영 간격 중앙값 6분 뒤 events.jsonl selfcheck.autoapply 로 확인).",
+    "status": "proposal",
+    "next_for_user": "",
+    "proposal": {
+      "title": "반영 루프와 U3 가 같은 진입 조건 함수를 쓰게 하고, 보류는 park 하나로만 표시",
+      "level": "L3",
+      "levelWhy": "같은 서명 R12|S13|U3|stuckProp 사건 22건(11-20~12-04), 12-04 하루 3건. 줄 맨 앞 안이 확인된 2건(11:36 앞 차례 대기, 15:03 남은 대기 시각)이 같은 원인(applyQueue 가 반영 루프 진입 조건을 따로 갖지 않음). 진단 사다리 묶음 L3|usercheck|U3 이 이미 열려 있음",
+      "impact": "fix",
+      "evidence": "사건 20261204_113608_R12_ALL 줄 맨 앞 20261204080752_SELF(앞 차례 대기: 20261204080751_SELF), 사건 20261204_150322_R12_ALL 줄 맨 앞 20261203055421_SELF(autoWaitMs 2027-02-01 18:26, park 없음, events.jsonl 시도 0건). orch-selfcheck.js:1258 pend0 와 1269 depWait, 1272~1275 staleApplyCode 는 반영 루프에만 있음. orch-selfcheck.js:1222 applyQueue 는 batchWait 일 때만 autoWaitMs 를 봄. orch-usercheck.js:150 pendAll 은 park, autoWaitMs 를 보지 않음. orch-batch.js:194 park 때 autoWaitMs 를 60일 뒤로 넣고 298 해제 때 셋을 같이 지움. 13:58 세션 이동은 park 만 지움",
+      "targets": [
+        "tools/VibeManager/orch-selfcheck.js",
+        "tools/VibeManager/orch-batch.js",
+        "tools/VibeManager/orch-usercheck.js",
+        "tools/VibeManager/test/t_orch_usercheck.js",
+        "tools/VibeManager/test/t_orch_batch_park.js",
+        "tools/VibeManager/test/t_orch_selfapply.js"
+      ],
+      "before_after": "전: 반영 루프(autoApplyNext pend0, depWait, staleApplyCode)와 U3 반영 줄 보기(applyQueue)가 진입 조건을 따로 가짐. 반영 루프가 받지 않는 안(대기 시각 미래, 앞 차례 대기, 창 다시 로드 대기)이 U3 의 줄 맨 앞이 되어 stuckProp fail. park 는 park, autoWaitMs, waitNote 셋으로 표시되어 하나만 지우면 묶음 항목이 반영 줄에 영영 서지 않음. 후: orch-selfcheck.js 에 entryWhy(p, {now, bst, get, cfg}) 1개를 두고 사유('' 또는 시도함, 보류, 대기 시각 hh:mm, 앞 차례 대기, 창 다시 로드 대기)를 돌려줌. autoApplyNext 와 applyQueue 가 이 함수를 같이 쓰고 applyQueue 는 사유 있는 안을 waiting 무리로 나눠 ready 에 넣지 않음. orch-batch.js:194 는 autoWaitMs 를 넣지 않고 park 만 씀(waiting(), pend0 가 이미 park 를 뺌). 해제는 unpark(p) 함수 1개로 모으고, 묶음 tick 에서 order 항목 중 park 없이 보류 문구와 미래 대기 시각이 남은 안도 이 함수로 정리함. U3 는 진행 중 묶음의 order 항목인데 entryWhy 가 대기 시각인 안을 S13|U3|batchItemBlocked fail 로 따로 적음(안 id, 사유, 대기 시각)",
+      "verify": "재현 시험을 test/t_orch_usercheck.js 와 t_orch_selfapply.js 에 추가: (가) 15:03 입력(맨 앞 안 status pending, park 없음, autoWaitMs 2027-02-01, waitNote 보류 문구, 묶음 order 9번) → 지금 값: stuckProp fail 1건(사건 20261204_150322_R12_ALL). 기대: applyQueue ready 에 없음, stuckProp 0건, batchItemBlocked 1건, 묶음 tick 뒤 autoWaitMs 없음. (나) 11:36 입력(맨 앞 안 deps 의 앞 차례가 다시 세운 안으로 미반영) → 지금 값: stuckProp fail 1건(사건 20261204_113608_R12_ALL). 기대: applyQueue waiting 무리, stuckProp 0건, propQueue warn. (다) 진입 조건이 같은지 확인: 같은 안 목록에서 autoApplyNext 가 고른 첫 안 id 와 applyQueue ready[0] id 가 같음. 명령 node tools/VibeManager/test/t_orch_usercheck.js, node tools/VibeManager/test/t_orch_batch_park.js, node tools/VibeManager/test/t_orch_selfapply.js, node tools/VibeManager/test/run_all.js. 효력 뒤 확인: 24시간 동안 R12|S13|U3|stuckProp 사건의 줄 맨 앞 안 waitNote 에 '앞 차례 대기', '보완 프로젝트로 재취합', '창 다시 로드 대기'가 0건(반영 전 미측정)",
+      "rollback": "orch-selfcheck.js, orch-batch.js, orch-usercheck.js 와 시험 3개 파일을 반영 전 사본으로 되돌림. park 된 안의 autoWaitMs 는 되돌린 뒤 다음 재취합 tick(orch-batch.js:194)이 다시 넣음",
+      "recurSig": {
+        "rules": [
+          "R12|S13|U3|stuckProp"
+        ],
+        "funcs": [
+          "tools/VibeManager/orch-selfcheck.js:applyQueue",
+          "tools/VibeManager/orch-selfcheck.js:autoApplyNext",
+          "tools/VibeManager/orch-batch.js:focusPark"
+        ],
+        "events": [
+          "U3 줄 맨 앞 안의 waitNote 가 앞 차례 대기, 보완 프로젝트로 재취합, 창 다시 로드 대기 중 하나"
+        ]
+      },
+      "dupOf": ""
+    },
+    "summary": "지금 반영 중인 20261201113001_SELF(.claude/hooks/attach-context.ps1)와 대상이 겹치지 않음. 끝나지 않은 개선안 254건 가운데 원인과 대상이 같은 안 없음(20261202030056_SELF, 20261204030245_SELF 는 U3 조치 없는 열린 사건 판정, 20261204044432_VISION_2 는 문장 규칙 안의 보류 제외라 다름). 09:11 사건(시도 기록 없음 유형)의 원인은 미확인이라 이 안에 넣지 않음. 남은 확인: 정정한 20261203055421_SELF 가 다음 반영 주기에 시도되는지 events.jsonl selfcheck.autoapply 로 확인.",
+    "followups": [
+      {
+        "title": "세션에서 개선안 JSON 을 손으로 옮길 때 보류 해제를 orch-batch unpark 경로로만 하게 함",
+        "evidence": "20261203055421_SELF history 2026-12-04T13:58:58 '사용자 지시 2026-12-04 BATCH JOB 점검 반영' 이동 때 park 만 지워지고 autoWaitMs, waitNote 가 남음. tools 아래에서 park 를 지우는 코드는 orch-batch.js:298 1곳",
+        "targets": [
+          "tools/VibeManager/claim_proposal.js 또는 세션용 묶음 이동 명령(미확인)"
+        ],
+        "before_after": "전: 세션이 JSON 을 직접 고쳐 보류 표시 일부만 지움. 후: 묶음 항목 이동 명령이 unpark 를 불러 셋을 같이 정리",
+        "verify": "세션 이동 경로 소스 확인 필요. 지금 값: 손으로 고친 기록 1건(13:58). 기대: 이동 뒤 order 항목에 보류 문구와 미래 autoWaitMs 0건. 반영 전 미측정",
+        "rollback": "추가한 명령 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "proposal": "20261204192319_INC",
+  "handler": {
+    "by": "autoapply",
+    "ref": "20261204192319_INC",
+    "at": "2026-12-04T19:23:22+09:00"
+  },
+  "progressAt": "2026-12-04T19:23:22+09:00"
+}

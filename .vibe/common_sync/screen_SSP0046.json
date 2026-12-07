@@ -1,14 +1,14 @@
 {
  "ok": true,
  "mode": "dry-run",
- "stamp": "20261203_212907",
+ "stamp": "20261204_163916",
  "areas_sel": "fe",
  "be_login": [],
- "tip": "8696f088654d16cb4e8edb1d22e942e2e6fcec02",
- "tip_info": "8696f0886 2026-12-03 17:33 BeomJu fix: lookup 삭제기능 원복",
+ "tip": "0df64a782069e3a6c4ace47941fb1306cb1c56bd",
+ "tip_info": "0df64a782 2026-12-04 15:28 eunjoo_hwang fix(SSP): F6 조회조건 저장을 AS-IS와 일치 — Plan Date·하단 detail-bar 조건 저장 제외",
  "base": "1b0e34c7f1680915a2c056a52c70d1f3415fbe72",
  "ancestor": true,
- "commits": 32,
+ "commits": 41,
  "changed": 0,
  "counts": {
   "동일": 22
@@ -35,5 +35,5 @@
  },
  "overwrite_local": true,
  "local_only": 0,
- "report": "C:\\Projects\\NSCM\\.vibe\\common_sync\\PLAN_20261203_212907.md"
+ "report": "C:\\Projects\\NSCM\\.vibe\\common_sync\\PLAN_20261204_163916.md"
 }

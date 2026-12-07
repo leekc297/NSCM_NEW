@@ -1,0 +1,31 @@
+{
+  "id": "20261204195754_SELF",
+  "at": "2026-12-04T19:57:54+09:00",
+  "ms": 1796381874720,
+  "source": "self",
+  "status": "pending",
+  "sig": "pack.json skills.steps 형식 맞춤 확인",
+  "title": "pack.json skills.steps 형식 맞춤 확인",
+  "evidence": "vm-skills.js 는 skills.steps 를 {단계: [스킬]} 로 읽음. 같은 묶음의 pack.json 스킬 키 채우기 안의 형식은 지시대로 읽지 않아 미확인",
+  "targets": [
+    "tools/packs/asis-db/mssql/pack.json",
+    "tools/packs/dev-mode/db-first/pack.json",
+    "tools/packs/tobe-grid/wijmo-flexgrid/pack.json"
+  ],
+  "before_after": "형식이 다르면 pack.json steps 를 {단계: [스킬]} 로 맞추거나 vm-skills.js addSteps 에 형식 추가",
+  "verify": "node -e \"console.log(JSON.stringify(require('./tools/VibeManager/vm-skills.js').table(require('./tools/VibeManager/vibe-ctx.js').resolve({root:'.'})).rows.map(r=>[r.name,r.steps])))\" 반영 전 미측정",
+  "rollback": "해당 편집 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204194544_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

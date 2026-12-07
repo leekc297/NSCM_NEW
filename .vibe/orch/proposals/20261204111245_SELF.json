@@ -3,7 +3,7 @@
   "at": "2026-12-04T11:12:45+09:00",
   "ms": 1796350365487,
   "source": "self",
-  "status": "pending",
+  "status": "applied",
   "sig": "pn 팩 selftest 게이트 n 게이트 n 결과 기록 나눈 첫 조각 rn",
   "title": "P5 팩 selftest, 게이트 6, 게이트 1 결과 기록(게이트 1~6 나눈 첫 조각)",
   "evidence": "직전 반영(20261204080751_SELF, 11:05~11:10)에서 팩 selftest 7/7(34초), 게이트 6 P5 원인 해시 차이 0, 이름 차이 0(1.4초)이 측정됐으나 결과 JSON 이 없어 복원됨. 게이트 1 run_all.js 는 P4 에서 112.3초(p4/REPORT.md 39줄)였고, 이번 반영 전 게이트 시험은 215/215 파일, PASS 5120, FAIL 0(11:05:41). 게이트 2~5 는 백그라운드 실행이 세션 종료로 끊겨 미측정. 게이트 5 는 회당 900초 상한 6회라 다음 조각으로 나눔. 플랜 4.3절 게이트 1, 6 과 6절 P5 완료 조건. (반영 실패한 20261204080751_SELF 를 고친 안 · 원인 반영 세션(.vibe/logs/2026-12-04T11-05-45_20261204080751SELF_claude_orch.log)이 11:08:41 게이트 1~5 를 백그라운드로 띄웠다(로그 129줄 p5_gates.py 1,2,3,4,5, 백그라운드 작업 b3lxraxx5). 이어서 끝을 기다리는 반복 명령 3개를 보냈으나 3개 모두 권한 검사에서 거부됐다(157줄 bash for 반복은 네트워크 공유 경고, 160줄 PowerShell 은 $() 하위 식, 163줄은 Get-Content 경로 식). 세션은 11:09:47 '게이트 1 실행 중. 끝나면 게이트 2~5가 이어서 돎' 이라는 문장으로 턴을 끝냈고 결과 JSON 을 쓰지 않았다(num_turns 29, exit 1). 세션이 끝나면서 백그라운드 작업도 끊겼다. %TEMP%/p5_gates/gates.log 는 '[11:08:41] 시작 1' 한 줄에서 멈춰 있다. 같은 세션에서 앞서 돌린 팩 selftest(11:08:03~11:08:37, 7/7)와 게이트 6(11:09:26, P5 원인 이름 차이 0, 해시 차이 0, P5 밖 원인 12건)은 끝났다. 이 두 결과 파일은 VMO 가 11:1)",
@@ -72,6 +72,43 @@
       "at": "2026-12-04T11:46:03+09:00",
       "by": "VMO",
       "what": "게이트 판정 보류. 반영 중에 AI 가 고치지 않은 파일이 바뀜(다른 작업): tools/VibeManager/workbench.js, tools/VibeManager/orch-agent.js, tools/VibeManager/test/t_webview_syntax.js, tools/VibeManager/test/t_need_user_auto.js, tools/VibeManager/test/t_vma_replay_scroll.js · 새로 어긋난 항목 1건은 개선안 실패로 세지 않음 · 대상 파일 3개 되돌림 · 10분 뒤 다시 시도"
+    },
+    {
+      "at": "2026-12-04T11:56:35+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T11:58:24+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 80개 파일 통과, 시험 219/219개 파일 통과(PASS 5148, FAIL 0)(시험 다시 잼: 앞 S2 도중 변경(VM 파일 변경)), 정의 정합 통과 · 백업 태그 20261204_self1156"
+    },
+    {
+      "at": "2026-12-04T11:58:28+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T12:03:44+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 80개 파일 통과, 시험 219/219개 파일 통과(PASS 5148, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-04T12:03:44+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. 반영 전 2026-12-04 11:58:42: p5 폴더에 결과 파일 3개 없음(11:46 복원됨). 반영 뒤: pack_selftest.json '7 7' exit 0 started 11:58:47 / gate6_assets.json verdict {'name_diff_by_p5': 0, 'hash_diff_by_p5': 0, 'pass': True} 11:59:22 / gate1_run_all.txt '판정 pass=True 파일 219/219 PASS 5148 FAIL 0' 측정 11:59:27~12:01:23 / gates. · 변경 7개 파일 · 대상 목록 밖 변경 4개: Doc/verify/_TWO_SCREENS_DECISIONS.md, tools/VibeManager/CHANGELOG.md, tools/VibeManager/test/t_wb_ask_list.js, tools/VibeManager/workbench.js",
+      "log": ".vibe\\logs\\2026-12-04T11-58-31_20261204111245SELF_claude_orch.log",
+      "sec": 210,
+      "costUsd": 0.724724,
+      "files": [
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_wb_ask_list.js",
+        "tools/VibeManager/workbench.js",
+        "Doc/vm_multi_project/p5/gate1_run_all.txt",
+        "Doc/vm_multi_project/p5/gate6_assets.json",
+        "Doc/vm_multi_project/p5/pack_selftest.json"
+      ]
     }
   ],
   "newFiles": [
@@ -88,19 +125,66 @@
   "repairDepth": 1,
   "auto": true,
   "gated": true,
-  "autoTried": false,
-  "autoTries": 1,
-  "autoMs": 1796351808011,
-  "autoFp": "13016a6048",
-  "applyStartMs": 1796351821526,
+  "autoTried": true,
+  "autoTries": 2,
+  "autoMs": 1796352992933,
+  "autoFp": "c9530559f6",
+  "applyStartMs": 1796353108439,
   "interrupted": true,
-  "aiEndMs": 1796352073596,
+  "aiEndMs": 1796353321928,
   "verifyJudge": {
-    "at": "2026-12-04T11:41:17+09:00",
+    "at": "2026-12-04T12:02:08+09:00",
     "verified": true,
     "text": "실행 통과 4건",
     "why": ""
   },
   "autoWaitMs": 1796352963097,
-  "waitNote": "다른 작업과 겹쳐 10분 뒤 다시(tools/VibeManager/workbench.js, tools/VibeManager/orch-agent.js, tools/VibeManager/test/t_webview_syntax.js)"
+  "waitNote": "다른 작업과 겹쳐 10분 뒤 다시(tools/VibeManager/workbench.js, tools/VibeManager/orch-agent.js, tools/VibeManager/test/t_webview_syntax.js)",
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 80개 파일 통과, 시험 219/219개 파일 통과(PASS 5148, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261204_self1156",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796353424475,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u p5_gates.py st 11:58:47~11:59:20. 확인 명령 출력 '7 7'(pass_count, pack_count), exit 0. 반영 전 파일 없음 → 7/7"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python -u p5_gate6.py made 11:59:22, 1.2초. verdict 출력 name_diff_by_p5 0, hash_diff_by_p5 0, resolver_vs_disk_mismatch 0, pass True. P5 밖 차이 이름 3, 해시 11은 원인 분류만 함. 반영 전 파일 없음 → 0, 0"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "python -u p5_gates.py 1 11:59:27~12:01:23. gate1_run_all.txt 3줄 '판정 pass=True 파일 219/219 PASS 5148 FAIL 0 실패 파일 []', 5줄 '종료 코드 0, 116.7초', 227줄 RESULT. 반영 전 파일 없음 → FAIL 0"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "gates.log 끝에 '[2026-12-04 12:01:23] 끝' 줄 추가. p5_gates.py 는 결과를 화면에만 찍어서 출력 줄을 Edit 로 옮겨 적음. 반영 전 11:40:40 끝 줄 있음 → 반영 뒤 12:01:23 끝 줄 추가"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p5/pack_selftest.json",
+      "Doc/vm_multi_project/p5/gate6_assets.json",
+      "Doc/vm_multi_project/p5/gate1_run_all.txt",
+      "%TEMP%/p5_gates/gates.log"
+    ],
+    "verify_result": "반영 전 2026-12-04 11:58:42: p5 폴더에 결과 파일 3개 없음(11:46 복원됨). 반영 뒤: pack_selftest.json '7 7' exit 0 started 11:58:47 / gate6_assets.json verdict {'name_diff_by_p5': 0, 'hash_diff_by_p5': 0, 'pass': True} 11:59:22 / gate1_run_all.txt '판정 pass=True 파일 219/219 PASS 5148 FAIL 0' 측정 11:59:27~12:01:23 / gates.log '[2026-12-04 12:01:23] 끝'",
+    "note": "명령 3개는 포그라운드 Bash 로 1번씩 돌림(timeout 600000). run_in_background, sleep, 반복 대기 없음. %TEMP% 스크립트 p5_gates.py, p5_gate6.py 는 고치지 않음. 결과 파일 머리줄의 개선안 id 는 스크립트에 박힌 20261204080751_SELF 그대로임. 게이트 2~5 는 실행하지 않고 다음 조각으로 남김. 11:37~11:40 앞선 반영이 같은 결과를 냈지만 11:46 결과 파일이 복원돼 다시 돌림. 걸린 시간 11:58:42~12:01:30 약 3분이고 가장 오래 걸린 단계는 게이트 1(116.7초)임.",
+    "followups": []
+  },
+  "snap": "prop_20261204111245_SELF"
 }

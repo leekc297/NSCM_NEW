@@ -1,0 +1,35 @@
+{
+ "schema": "vibe-result/1",
+ "ts": "2026-12-05T08:52:07.879Z",
+ "producer": "check.js",
+ "id": "DMF0004",
+ "final": false,
+ "page": "../../Users/LG/AppData/Local/Temp/vmo_162010/gen_after/DMF0004/features/demand/src/pages/sales-site",
+ "state": "completed",
+ "verdict": "fail",
+ "summary": {
+  "block": 1,
+  "warn": 45
+ },
+ "issues": [
+  {
+   "id": "MS1",
+   "class": "BLOCK",
+   "msg": "AS-IS 메시지 ID 그대로 사용: MSG00097 — AS-IS '권한을 가진 Division이 없습니다.' / TO-BE MSG00097 = 'Division 을 선택하세요.' → 문구로 찾은 TO-BE ID MSG00667",
+   "where": "hooks/useSalesSiteValidation.ts",
+   "evidence": [
+    {
+     "kind": "exec",
+     "ref": "check.js MS1"
+    }
+   ],
+   "grade": "hard"
+  }
+ ],
+ "evidence": [
+  {
+   "kind": "exec",
+   "ref": "check.js"
+  }
+ ]
+}

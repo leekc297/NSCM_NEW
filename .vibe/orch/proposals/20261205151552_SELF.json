@@ -1,0 +1,40 @@
+{
+  "id": "20261205151552_SELF",
+  "at": "2026-12-05T15:15:52+09:00",
+  "ms": 1796451352763,
+  "source": "self",
+  "status": "pending",
+  "sig": "화면 n개 fact pack 다시 생성과 원본 대조",
+  "title": "화면 3개 Fact Pack 다시 생성과 원본 대조",
+  "evidence": "factpack/_gen_summary.json 11:05:45 생성은 고치기 전 구현 A 결과. 생성과 대조 스크립트는 %TEMP%/fp_20261204230926/gen.js, check.py(20261204230926_SELF 기록)",
+  "targets": [
+    "Doc/vm_multi_project/p7/factpack/"
+  ],
+  "before_after": "w_pr_master_060 821행, w_cm_master_115 368행, w_pr_master_270 649행 → 다시 만든 행 수, 바뀐 행의 원인 코드",
+  "verify": "node %TEMP%/fp_20261204230926/gen.js 뒤 python -I -u check.py: 반영 전 일치 24/24 → 반영 뒤 기대 24/24 유지, unresolved.csv 바뀐 행은 원인 코드와 함께 기록",
+  "rollback": "factpack/ 를 백업 판으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxg1",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  },
+  "autoWaitMs": 1801638111105
+}

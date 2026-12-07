@@ -1,0 +1,87 @@
+# VM 멀티 프로젝트 P5 REPORT
+
+- BATCH JOB B20261202_110738xxxx, 항목 19개, 범위 확정 2026-12-04 08:01:29
+- 작성 2026-12-04 12:13, 개선안 20261204080753_SELF(항목 17)
+- 요청: VM 멀티 프로젝트 P5 팩 구분(NSCM)
+- 완료 조건: 게이트 1~6, 팩 selftest(플랜 Doc/VM_MULTI_PROJECT_PLAN_20261202.md 500줄). 게이트 기준 443~450줄. GATE_PASS 는 게이트 1~6 통과 때만 작성, 게이트 7 은 사용자 확인 대기(같은 플랜 530~531줄)
+
+## 판정
+
+- GATE_PASS 만들지 않음. 게이트 2~5 미측정
+- 게이트 1, 게이트 6, 팩 selftest, 결과 폴더 밖 변경, Git 동작 차이는 통과
+- P6 는 p5/GATE_PASS 가 생길 때까지 시작하지 않음
+
+## 1. 선행 조건
+
+- Doc/vm_multi_project/p4/GATE_PASS 있음. 첫 줄 '2026-12-04 07:46 P4 GATE_PASS 다시 판정 통과'
+
+## 2. 구현 항목
+
+| 순서 | 개선안 | 내용 | 상태 |
+|---|---|---|---|
+| 1 | 080740_SELF | 계약 정의 tools/packs/contract_v1.json | 반영 |
+| 2 | 080741_SELF | 팩 소속 목록 pack_members.csv, 팩 이름 정규화 pack_name_map.csv | 반영 |
+| 3 | 080750_SELF_2 | 결정 목록 L1~L5 | 반영 |
+| 4~10 | 080741_SELF_2, 080742~080747_SELF | 팩 7개 pack.json, 계약 감쌈, selftest | 반영 |
+| 11 | 080747_SELF_2 | 맥락 해석기 팩 목록 함수(JS, PY) | 반영 |
+| 12 | 080748_SELF | VMO 점검 S10, S16, 감시 R6, R13 감쌈 | 18번이 대신함 |
+| 13 | 080749_SELF | 팩 selftest 일괄 실행 tools/packs/selftest_all.js, 결정 N1 | 반영 |
+| 14 | 080750_SELF | check-work-mode.ps1 팩 경유 초안 hook_drafts/check-work-mode.draft.md(적용 안 함) | 반영 |
+| 15 | 080751_SELF | 게이트 1~6 측정 | 19번이 대신함(게이트 1, 6, selftest 만) |
+| 16 | 080752_SELF | 결과 폴더 밖 변경, Git 동작 차이 | 반영 |
+| 17 | 080753_SELF | 이 보고서 | 이번 반영 |
+| 18 | 105005_SELF | 12번 다시 반영(BE 팩 자기 시험의 S10 문구 읽기를 실행 값으로) | 반영 |
+| 19 | 111245_SELF | 팩 selftest, 게이트 6, 게이트 1 기록 | 반영 |
+
+- 개선안 번호는 20261204 뒤 6자리
+- 사람 결정 1건(check-work-mode.ps1 팩 경유 적용)은 권장안대로 초안만 둠. 적용은 P9 이동 때
+
+## 3. 게이트 표
+
+| 게이트 | 값 | 측정 시각 | 출처 파일 | 판정 |
+|---|---|---|---|---|
+| 팩 selftest | 팩 7/7 통과, 종료 코드 0, 33.5초 | 11:58:47~11:59:20 | pack_selftest.json | 통과 |
+| 1 VM 시험 run_all.js | 파일 219/219, PASS 5148, FAIL 0, 종료 코드 0, 116.7초 | 11:59:27~12:01:23 | gate1_run_all.txt 1~5줄 | 통과 |
+| 2 engine_selfcheck.py, inventory_check.py | 측정 없음 | 없음 | 없음 | 미측정 |
+| 3 paths() 전후 비교 | 측정 없음 | 없음 | 없음 | 미측정 |
+| 4 Fact Pack 재생성 해시(SCP0005, DMF0042, SSP0014) | 측정 없음 | 없음 | 없음 | 미측정 |
+| 5 원장 재생성 행 비교(같은 3화면) | 측정 없음 | 없음 | 없음 | 미측정 |
+| 6 룰, hook, 프롬프트 목록 이름과 해시 | 비교 280, 이름 차이 3, 해시 차이 11. P5 원인 이름 차이 0, 해시 차이 0, 해석기와 디스크 불일치 0 | 11:59:22, 1.2초 | gate6_assets.json verdict | 통과 |
+| 결과 폴더 밖 변경 | P5 변경 39건 = 개선안 changed_files 합 39건, 차이 0 | 12:05:39, 다시 잼 12:09:16 | changed_outside.md 판정 절 | 통과 |
+| Git 동작 차이 | git 설정 값 차이 0, project.json git 항목 d698f1c69556ae7c 같음, P5 반영 세션 push, fetch, 커밋 0 | 12:05:39, 다시 잼 12:09:16 | git_same.md | 통과 |
+| 7 NSCM 화면 1개 CheckList 판정 건수 전후 | 미측정 | 없음 | 없음 | 사용자 확인 대기 |
+
+- 측정 일자는 전부 2026-12-04
+- 게이트 1 은 구현 항목 1~14, 18 반영 뒤에 잼
+- 게이트 2~5: 080751_SELF 반영 세션이 11:08:41 백그라운드로 띄웠으나 세션 종료로 끊김(%TEMP%\p5_gates\gates.log 첫 줄 '[2026-12-04 11:08:41] 시작 1'). 다시 만든 111245_SELF 는 게이트 2~5 를 다음 조각으로 남김. 그 조각 개선안은 이 BATCH JOB 목록에 없음
+
+### 게이트 6 차이 원인
+
+- 이름 차이 3건, 해시 차이 9건은 P4 다시 판정(07:44:07) 때 이미 있던 차이
+- 해시 차이 2건은 P5 시작 뒤 수정이고 P5 개선안 changed_files 밖
+- 해석기 vibe-ctx.js 는 P5 변경 파일(10:12:17 수정)이고 해석기 원인 해시 차이 0
+
+### 팩 selftest 팩별 값
+
+| 팩 | 축 | 시험 | 빈 키 | 확인 못 한 계약 |
+|---|---|---|---|---|
+| csharp-winforms | asisLang | selftest.py | 없음 | 없음 |
+| mssql | asisDb | selftest.py | skills, members | 없음 |
+| react18-nscm | tobeFe | selftest.js | members | 없음 |
+| wijmo-flexgrid | tobeGrid | selftest.js | skills, requires, members | 없음 |
+| springboot35-mybatis | tobeBe | selftest.js | requires, members | genGate.scaffold, check |
+| oracle19c | tobeDb | selftest.py | members | 없음 |
+| db-first | devMode | selftest.js | skills | 없음 |
+
+- 빈 키는 결정 N1(skills, requires, members 없음 = 실패 아님)에 따라 통과로 셈
+- 팩마다 빠진 소속 파일 0
+
+## 4. 결정 목록
+
+- Doc/verify/_TWO_SCREENS_DECISIONS.md 340줄 L1~L5(팩 폴더 tools/packs/<축>/<이름>, 계약 파일 contract_v1.json, playwright 는 CORE 시험 도구, 섞인 파일은 주 팩과 보조 팩, selftest 는 DB 접속과 화면 실행 없이), 361줄 N1(pack.json 빈 키 처리)
+
+## 5. 남은 항목
+
+- 게이트 2~5 측정. 결과 파일 gate2_selfcheck.txt, gate3_paths.json, gate4_factpack.json, gate5_ledger.json(080751_SELF targets). 명령 python -u %TEMP%\p5_gates\p5_gates.py 2 ~ 5 를 게이트마다 포그라운드로 1번씩. 게이트 5 는 회당 900초 상한 6회
+- 게이트 2~5 통과 뒤 이 보고서 게이트 표 갱신과 GATE_PASS 작성
+- 게이트 7 사용자 CheckList 실행

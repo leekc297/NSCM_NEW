@@ -1,2 +1,0 @@
-﻿menu_id,mode,label,cond,source,other,pattern_id,basis,key
-SSP0046,toggle,Sum,Bucket=Weekly,"자동 생성 P28 · 원문 Visible = chkSum.Checked 2곳(SSP0046_ShipmentRequest.cs:2184, SSP0046_ShipmentRequest.cs:2200) · 서버 경로 없음 · 첫 상태 해제 · Bucket 분기(Daily 외 = M_ 합계)",,P28,"원문 Visible = chkSum.Checked 2곳(SSP0046_ShipmentRequest.cs:2184, SSP0046_ShipmentRequest.cs:2200) · 서버 경로 없음 · 첫 상태 해제 · Bucket 분기(Daily 외 = M_ 합계)",G7|sum|sum

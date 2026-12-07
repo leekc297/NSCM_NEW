@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>tanstack-table-v8 표본</title>
+<!--
+  SAMWON packages/web 렌더 결과를 손으로 옮긴 정적 표본(2026-12-05, 개선안 20261204230930_SELF).
+  원본: MainLayout.tsx 87~130줄(제목 줄, 툴바), SearchForm.tsx 266~292줄(조회 조건), DataGrid.tsx 146~441줄(그리드),
+        LookupPopup.tsx 150~197줄(찾기 팝업). React 동작(행 클릭 선택, 돋보기 → 팝업, 더블클릭 선택, 닫기)은 아래 script 로 흉내 냄.
+        팝업 검색은 200ms 동안 조회 중 행(DataGrid.tsx 249~256줄)을 보인 뒤 결과를 그림(조회 대기 시험용).
+  그리드 1(두 번째)은 화면 cell 함수가 셀 안에 input, select 를 넣은 경우를 흉내 냄(DataGrid.tsx 자체에는 편집기 없음).
+-->
+</head>
+<body>
+<div class="flex flex-col h-full">
+  <div class="flex items-center justify-between px-4 py-2"><h1 class="text-sm font-semibold">공지사항</h1><span class="text-xs opacity-70">cm_board_010</span></div>
+  <div class="flex items-center gap-1 px-3 py-1.5 flex-wrap" id="toolbar">
+    <button class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded border" data-k="retrieve"><svg></svg>조회</button>
+    <button class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded border" data-k="insert"><svg></svg>등록</button>
+    <button class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded border" data-k="update" disabled><svg></svg>저장</button>
+    <button class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded border" data-k="delete"><svg></svg>삭제</button>
+    <button class="ml-auto hover:opacity-70" title="조건 접기"><svg></svg></button>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-x-6 gap-y-2" id="search">
+    <div class="flex items-center gap-2 shrink-0">
+      <label class="shrink-0 text-xs font-medium text-right whitespace-nowrap">거래처</label>
+      <div class="w-[190px]"><div class="flex gap-1">
+        <input type="text" placeholder="CODE" class="flex-1 h-7 px-2 text-xs uppercase" value="">
+        <button type="button" class="h-7 w-7 flex items-center justify-center shrink-0" title="거래처 검색"><svg></svg></button>
+      </div></div>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <label class="shrink-0 text-xs font-medium text-right whitespace-nowrap">제목</label>
+      <div class="w-[160px]"><input type="text" placeholder="제목" class="w-full h-7 px-2 text-xs" value=""></div>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <label class="shrink-0 text-xs font-medium text-right whitespace-nowrap">현재게시물</label>
+      <div class="w-[130px]"><div class="relative">
+        <select class="w-full h-7 px-2 text-xs appearance-none pr-6"><option value="%" selected>전체</option><option value="1">현재게시물</option></select>
+      </div></div>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <label class="shrink-0 text-xs font-medium text-right whitespace-nowrap">기간</label>
+      <div class="w-[280px]"><div class="flex items-center gap-1">
+        <input type="date" class="w-[120px] h-7 px-1 text-xs" value="2026-12-01"><span class="text-xs">~</span><input type="date" class="w-[120px] h-7 px-1 text-xs" value="2026-12-05">
+      </div></div>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <label class="shrink-0 text-xs font-medium text-right whitespace-nowrap">사용</label>
+      <div class="w-[90px]"><label class="flex items-center gap-1.5 h-7 text-xs"><input type="checkbox" class="rounded">사용</label></div>
+    </div>
+  </div>
+
+  <!-- 그리드 0: DataGrid 기본(편집기 없음) -->
+  <div class="flex flex-col rounded overflow-hidden" id="g0">
+    <div class="flex-1 overflow-auto">
+      <table class="border-collapse text-xs">
+        <thead class="sticky top-0 z-10"><tr>
+          <th class="px-2 py-1.5 text-center"><input type="checkbox" class="rounded"></th>
+          <th class="px-2 py-1.5 text-center"><div class="flex items-center justify-center gap-1">NO</div></th>
+          <th class="px-2 py-1.5"><div class="flex items-center justify-center gap-1">No<svg></svg></div><div class="absolute right-0 top-0 h-full w-2"></div></th>
+          <th class="px-2 py-1.5"><div class="flex items-center justify-center gap-1">제목<svg></svg></div><div class="absolute right-0 top-0 h-full w-2"></div></th>
+          <th class="px-2 py-1.5"><div class="flex items-center justify-center gap-1">수량<svg></svg></div><div class="absolute right-0 top-0 h-full w-2"></div></th>
+        </tr></thead>
+        <tbody>
+          <tr class="border-b transition-colors hover:bg-[var(--color-grid-row-hover)]"><td class="px-1 py-1 text-center"><input type="checkbox" class="rounded"></td><td class="px-1 py-1 text-center"><span>1</span></td><td class="px-2 py-1 text-right">101</td><td class="px-2 py-1 text-left">휴무 안내</td><td class="px-2 py-1 text-right">1,200</td></tr>
+          <tr class="border-b transition-colors hover:bg-[var(--color-grid-row-hover)]"><td class="px-1 py-1 text-center"><input type="checkbox" class="rounded"></td><td class="px-1 py-1 text-center"><span>2</span></td><td class="px-2 py-1 text-right">102</td><td class="px-2 py-1 text-left">설비 점검</td><td class="px-2 py-1 text-right">35</td></tr>
+          <tr class="border-b transition-colors hover:bg-[var(--color-grid-row-hover)]"><td class="px-1 py-1 text-center"><input type="checkbox" class="rounded"></td><td class="px-1 py-1 text-center"><span>3</span></td><td class="px-2 py-1 text-right">103</td><td class="px-2 py-1 text-left">재고 실사</td><td class="px-2 py-1 text-right">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="flex items-center justify-between px-3 py-1 border-t text-xs"><span>총 <b>3</b> 건</span><div class="flex items-center gap-3"><select class="h-5 px-1 text-xs rounded"><option value="10000" selected>10,000</option></select><button class="px-1.5 py-0.5 rounded" disabled>&#171;</button><button class="px-2 py-0.5 rounded" disabled>이전</button><span class="px-1"><b>1</b> / 1</span><button class="px-2 py-0.5 rounded" disabled>다음</button><button class="px-1.5 py-0.5 rounded" disabled>&#187;</button></div></div>
+  </div>
+
+  <!-- 그리드 1: 화면 cell 함수가 셀 안에 입력 요소를 넣은 경우 -->
+  <div class="flex flex-col rounded overflow-hidden" id="g1">
+    <div class="flex-1 overflow-auto">
+      <table class="border-collapse text-xs">
+        <thead class="sticky top-0 z-10"><tr>
+          <th class="px-2 py-1.5 text-center"><input type="checkbox" class="rounded"></th>
+          <th class="px-2 py-1.5 text-center"><div class="flex items-center justify-center gap-1">NO</div></th>
+          <th class="px-2 py-1.5"><div class="flex items-center justify-center gap-1">품번</div></th>
+          <th class="px-2 py-1.5"><div class="flex items-center justify-center gap-1">비고</div></th>
+          <th class="px-2 py-1.5"><div class="flex items-center justify-center gap-1">구분</div></th>
+        </tr></thead>
+        <tbody>
+          <tr class="border-b transition-colors"><td class="px-1 py-1 text-center"><input type="checkbox" class="rounded"></td><td class="px-1 py-1 text-center"><span>1</span></td><td class="px-2 py-1 text-left">A-001</td><td class="px-2 py-1"><input type="text" class="w-full h-6 px-1 text-xs" value="처음"></td><td class="px-2 py-1"><select class="h-6 text-xs"><option value="1" selected>공지</option><option value="2">일반</option></select></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="flex items-center justify-between px-3 py-1 border-t text-xs"><span>총 <b>1</b> 건</span><div class="flex items-center gap-3"></div></div>
+  </div>
+</div>
+
+<script>
+  window.__clicks = {};
+  // MainLayout 툴바 버튼 클릭 기록
+  document.getElementById('toolbar').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-k]');
+    if (b && !b.disabled) window.__clicks[b.dataset.k] = (window.__clicks[b.dataset.k] || 0) + 1;
+  });
+  // DataGrid.tsx 266~276줄: 행 클릭 = 선택 행 배경
+  function bindRows(table, onDbl) {
+    Array.prototype.forEach.call(table.querySelectorAll('tbody > tr'), function (tr) {
+      tr.addEventListener('click', function (e) {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+        Array.prototype.forEach.call(table.querySelectorAll('tbody > tr'), function (x) { x.className = 'border-b transition-colors hover:bg-[var(--color-grid-row-hover)]'; });
+        tr.className = 'border-b transition-colors bg-[var(--color-grid-row-selected)]';
+      });
+      if (onDbl) tr.addEventListener('dblclick', function () { onDbl(tr); });
+    });
+  }
+  bindRows(document.querySelector('#g0 table'));
+  bindRows(document.querySelector('#g1 table'));
+
+  // LookupPopup.tsx: 돋보기 → 팝업, 검색 → 결과, 행 더블클릭 → 값 넣고 닫힘, 닫기
+  var custInput = document.querySelector('#search input[placeholder="CODE"]');
+  var DATA = [['C001', '삼원상사', '123-45-67890', '02-111-2222'], ['C002', '삼원정밀', '234-56-78901', '031-333-4444']];
+  function gridHtml(rows, empty) {
+    var head = '<thead class="sticky top-0 z-10"><tr><th class="px-2 py-1.5 text-center"><input type="checkbox" class="rounded"></th><th class="px-2 py-1.5 text-center"><div class="flex items-center justify-center gap-1">NO</div></th>'
+      + ['거래처코드', '거래처명', '사업자번호', '전화번호'].map(function (h) { return '<th class="px-2 py-1.5"><div class="flex items-center justify-center gap-1">' + h + '</div></th>'; }).join('') + '</tr></thead>';
+    var body = rows.length ? rows.map(function (r, i) {
+      return '<tr class="border-b transition-colors"><td class="px-1 py-1 text-center"><input type="checkbox" class="rounded"></td><td class="px-1 py-1 text-center"><span>' + (i + 1) + '</span></td>'
+        + r.map(function (v) { return '<td class="px-2 py-1 text-left">' + v + '</td>'; }).join('') + '</tr>';
+    }).join('') : '<tr><td colspan="6" class="text-center py-10">' + empty + '</td></tr>';
+    return '<div class="flex flex-col rounded overflow-hidden"><div class="flex-1 overflow-auto"><table class="border-collapse text-xs">' + head + '<tbody>' + body + '</tbody></table></div>'
+      + '<div class="flex items-center justify-between px-3 py-1 border-t text-xs"><span>총 <b>' + rows.length + '</b> 건</span><div class="flex items-center gap-3"></div></div></div>';
+  }
+  function openLookup() {
+    var wrap = document.createElement('div');
+    wrap.className = 'fixed inset-0 z-50 flex items-center justify-center bg-black/40';
+    wrap.innerHTML = '<div class="rounded-lg shadow-2xl w-[600px] max-h-[80vh] flex flex-col">'
+      + '<div class="flex items-center justify-between px-4 py-2.5 rounded-t-lg"><h3 class="text-sm font-semibold">거래처 찾기</h3><button class="p-1 rounded hover:opacity-70"><svg></svg></button></div>'
+      + '<div class="flex items-center gap-2 px-4 py-2"><input type="text" placeholder="검색어를 입력하세요" class="flex-1 h-8 px-3 text-xs rounded"><button class="h-8 px-3 text-xs bg-blue-600 text-white rounded flex items-center gap-1"><svg></svg> 검색</button></div>'
+      + '<div class="flex-1 min-h-0 overflow-hidden p-2" data-area="grid">' + gridHtml([], '검색어를 입력하세요.') + '</div>'
+      + '<div class="flex justify-between items-center px-4 py-2 border-t bg-gray-50 rounded-b-lg"><span class="text-xs text-gray-500"> - 더블클릭으로 선택</span><button class="px-3 py-1 text-xs border rounded">닫기</button></div></div>';
+    document.body.appendChild(wrap);
+    var close = function () { wrap.remove(); };
+    var btns = wrap.querySelectorAll('button');
+    btns[0].addEventListener('click', close);
+    btns[2].addEventListener('click', close);
+    btns[1].addEventListener('click', function () {
+      var kw = wrap.querySelector('input[type=text]').value;
+      var rows = DATA.filter(function (r) { return kw && (r[0] + r[1]).indexOf(kw) >= 0; });
+      var area = wrap.querySelector('[data-area=grid]');
+      area.querySelector('tbody').innerHTML = '<tr><td colspan="6" class="text-center py-10"><div class="flex items-center justify-center gap-2"><div class="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin"></div>조회 중...</div></td></tr>';
+      setTimeout(function () {
+        area.innerHTML = gridHtml(rows, '검색 결과가 없습니다.');
+        bindRows(area.querySelector('table'), function (tr) { custInput.value = tr.children[2].textContent; close(); });
+      }, 200);
+    });
+  }
+  document.querySelector('button[title="거래처 검색"]').addEventListener('click', openLookup);
+</script>
+</body>
+</html>

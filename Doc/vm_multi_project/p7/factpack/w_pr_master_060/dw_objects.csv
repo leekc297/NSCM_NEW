@@ -1,0 +1,137 @@
+﻿file,dw_name,release,processing,source_kind,retrieve_sql,retrieve_line,arguments,update_table,updatewhere,updatekeyinplace,update_line
+dw_cm_get_dwcolumn.srd,dw_cm_get_dwcolumn,10.5,1,retrieve,"SELECT A.DW_CODE,   
+       A.COLUMN_CODE,   
+       A.COLUMN_SEQ,   
+       A.VISIBLE_FLAG,   
+       A.COLUMN_X,   
+       A.COLUMN_WIDTH
+  FROM CM_T_DWCOLUMN_INFO A
+ WHERE A.USER_ID			= :as_user_id
+   AND A.DW_CODE			= :as_dw_code
+",13,as_user_id:string;as_dw_code:string,,,,
+dw_cm_set_dwcolumn.srd,dw_cm_set_dwcolumn,10.5,1,retrieve,"SELECT A.USER_ID,   
+       A.DW_CODE,   
+       A.COLUMN_CODE,   
+       A.COLUMN_NAME,   
+       A.COLUMN_SEQ,   
+       A.VISIBLE_FLAG,   
+       A.COLUMN_X,   
+       A.COLUMN_WIDTH,
+       convert(char(1),'1')   as modify_sw
+   FROM CM_T_DWCOLUMN_INFO A
+  WHERE A.USER_ID			= :as_user_id
+	 AND A.DW_CODE			= :as_dw_code
+  ORDER BY A.COLUMN_X ASC
+",16,as_user_id:string;as_dw_code:string,CM_T_DWCOLUMN_INFO,1,yes,29
+dw_cm_submenu_sort.srd,dw_cm_submenu_sort,10.5,1,external,,,,,,,
+dw_pr_master_060_c1.srd,dw_pr_master_060_c1,10.5,0,external,,,,,,,
+dw_pr_master_060_t1_f.srd,dw_pr_master_060_t1_f,10.5,1,retrieve,"SELECT distinct a.MODEL_NO
+ FROM PR_M_MODEL_BOM a 
+WHERE a.MODEL_NO like :as_MODEL_NO
+  AND a.C_ITEM_CODE LIKE :as_C_ITEM_CODE
+",8,as_model_no:string;as_c_item_code:string,,,,
+dw_pr_master_060_t1_r.srd,dw_pr_master_060_t1_r,10.5,1,retrieve,"SELECT distinct a.c_item_code as MODEL_NO
+ FROM PR_M_MODEL_BOM a 
+WHERE a.MODEL_NO like :as_MODEL_NO
+  AND a.C_ITEM_CODE LIKE :as_C_ITEM_CODE
+",8,as_model_no:string;as_c_item_code:string,,,,
+dw_pr_master_060_t2_f.srd,dw_pr_master_060_t2_f,10.5,1,retrieve,"SELECT '' as gubun,
+		a.MODEL_NO,   
+		a.C_ITEM_CODE,   
+		a.make_ymd,
+		a.to_apply_ymd,
+		isnull((case when b.in_cust_code>'' then (select cust_desc from cm_m_cust where cust_code=b.in_cust_code)
+														else (select work_desc from pr_m_work where work_code=b.work_code) end),'000') as WORK_CENTER,
+		a.USE_QTY,
+		A.INSERT_USER_ID,   
+		A.INSERT_DATETIME,   
+		A.INSERT_IP,   
+		A.INSERT_COMPUTER,   
+		A.INSERT_WINDOW,   
+		A.UPDATE_USER_ID,   
+		A.UPDATE_DATETIME,   
+		A.UPDATE_IP,   
+		A.UPDATE_COMPUTER,   
+		A.UPDATE_WINDOW,
+		convert(varchar,getdate(),12) as c_today
+ FROM PR_M_MODEL_BOM a 
+ left join PR_M_ITEM b on a.c_item_code = b.item_code 
+WHERE a.MODEL_NO like :as_MODEL_NO
+  and (:as_all='1' or :as_all='0' and convert(varchar,getdate(),12) between a.make_ymd and a.to_apply_ymd)
+
+union all
+
+SELECT a.proc_tag as gubun,
+		a.MODEL_NO,   
+		a.C_ITEM_CODE,   
+		a.make_ymd,
+		a.to_apply_ymd,
+		isnull((case when b.in_cust_code>'' then (select cust_desc from cm_m_cust where cust_code=b.in_cust_code)
+														else (select work_desc from pr_m_work where work_code=b.work_code) end),'000') as WORK_CENTER,
+		a.USE_QTY,
+		A.INSERT_USER_ID,   
+		A.INSERT_DATETIME,   
+		A.INSERT_IP,   
+		A.INSERT_COMPUTER,   
+		A.INSERT_WINDOW,   
+		A.proc_user_id as UPDATE_USER_ID,   
+		A.proc_datetime as UPDATE_DATETIME,   
+		A.proc_ip as UPDATE_IP,   
+		A.proc_computer as UPDATE_COMPUTER,   
+		A.proc_window as UPDATE_WINDOW,
+		convert(varchar,getdate(),12) as c_today
+ FROM PR_M_MODEL_BOM_BAK a 
+ left join PR_M_ITEM b on a.c_item_code = b.item_code 
+WHERE a.MODEL_NO like :as_MODEL_NO
+  and :as_hist = '1'
+",25,as_model_no:string;as_hist:string;as_all:string,PR_M_MODEL_BOM,0,no,74
+dw_pr_master_060_t2_r.srd,dw_pr_master_060_t2_r,10.5,1,retrieve,"SELECT '' as gubun,
+		a.MODEL_NO,   
+		a.C_ITEM_CODE,   
+		a.make_ymd,
+		a.to_apply_ymd,
+		isnull((case when b.in_cust_code>'' then (select cust_desc from cm_m_cust where cust_code=b.in_cust_code)
+														else (select work_desc from pr_m_work where work_code=b.work_code) end),'000') as WORK_CENTER,
+		a.USE_QTY,
+		A.INSERT_USER_ID,   
+		A.INSERT_DATETIME,   
+		A.INSERT_IP,   
+		A.INSERT_COMPUTER,   
+		A.INSERT_WINDOW,   
+		A.UPDATE_USER_ID,   
+		A.UPDATE_DATETIME,   
+		A.UPDATE_IP,   
+		A.UPDATE_COMPUTER,   
+		A.UPDATE_WINDOW,
+		convert(varchar,getdate(),12) as c_today
+ FROM PR_M_MODEL_BOM a 
+ left join PR_M_ITEM b on a.c_item_code = b.item_code 
+WHERE a.c_item_code like :as_c_item_code
+  and (:as_all='1' or :as_all='0' and convert(varchar,getdate(),12) between a.make_ymd and a.to_apply_ymd)
+
+union all
+
+SELECT a.proc_tag as gubun,
+		a.MODEL_NO,   
+		a.C_ITEM_CODE,   
+		a.make_ymd,
+		a.to_apply_ymd,
+		isnull((case when b.in_cust_code>'' then (select cust_desc from cm_m_cust where cust_code=b.in_cust_code)
+														else (select work_desc from pr_m_work where work_code=b.work_code) end),'000') as WORK_CENTER,
+		a.USE_QTY,
+		A.INSERT_USER_ID,   
+		A.INSERT_DATETIME,   
+		A.INSERT_IP,   
+		A.INSERT_COMPUTER,   
+		A.INSERT_WINDOW,   
+		A.proc_user_id as UPDATE_USER_ID,   
+		A.proc_datetime as UPDATE_DATETIME,   
+		A.proc_ip as UPDATE_IP,   
+		A.proc_computer as UPDATE_COMPUTER,   
+		A.proc_window as UPDATE_WINDOW,
+		convert(varchar,getdate(),12) as c_today
+ FROM PR_M_MODEL_BOM_BAK a 
+ left join PR_M_ITEM b on a.c_item_code = b.item_code 
+WHERE a.c_item_code like :as_c_item_code
+  and :as_hist = '1'
+",25,as_c_item_code:string;as_hist:string;as_all:string,PR_M_MODEL_BOM,0,no,74

@@ -37,7 +37,7 @@
   "orch": {
     "autoImproveScope": "improve",
     "selfUndefCheck": true,
-    "aiWeeklyStopPct": 100,
+    "aiWeeklyStopPct": 90,
     "memWatch": true,
     "memMin": 5,
     "memCommitHoldPct": 85,

@@ -44,7 +44,10 @@ function parseCsv(text) {
   const head = rows.shift() || [];
   return rows.filter(r => r.some(x => x)).map(r => Object.fromEntries(head.map((h, i) => [h, r[i] || ''])));
 }
-function areas() { try { return parseCsv(fs.readFileSync(path.join(P().root, AREAS), 'utf8')); } catch { return []; } }
+// 개선안 20261205162004_SELF(플랜 3.8.3): kinds 열 = 그 프로젝트 종류에서만 켬(빈칸 = 모든 종류, 여러 종류는 공백으로 나눔). 종류 = 맥락 project.kind, 없으면 conversion
+const kindOf = () => { try { const p = P(); return (p && p.project && p.project.kind) || 'conversion'; } catch { return 'conversion'; } };
+const kindOk = (a, kind) => { const ks = String(a.kinds || '').split(/[\s;|]+/).filter(Boolean); return !ks.length || ks.includes(kind); };
+function areas(kind) { try { const k = kind || kindOf(); return parseCsv(fs.readFileSync(path.join(P().root, AREAS), 'utf8')).filter(a => kindOk(a, k)); } catch { return []; } }
 function areaOn(a, c) { if (a.status !== 'covered' || !a.scan_cmd) return false; if (a.area === 'LOCKFACTS' && c.lockfactsScanEnabled === false) return false; return c[`work_${a.area}_enabled`] !== false; }
 
 function runPy(script, args, timeoutSec) {
@@ -188,4 +191,4 @@ async function maybeDiagnose(o) {
   return res;
 }
 
-module.exports = { init, ready, check, maybeDiagnose, diagArea, diagWork, areas, parseCsv, areaPrompt, workPrompt, areaItems, workItems, newItems, newWork };
+module.exports = { init, ready, check, maybeDiagnose, diagArea, diagWork, areas, kindOk, parseCsv, areaPrompt, workPrompt, areaItems, workItems, newItems, newWork };

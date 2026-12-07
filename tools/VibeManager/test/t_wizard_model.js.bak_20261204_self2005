@@ -1,0 +1,88 @@
+// 2026-12-04 개선안 20261204194532_SELF 시험: 프로젝트 생성 마법사 단계 모델(vm-wizard-model.js)
+//   종류 4 × 단계: 전환 9, 신규 2종 8(3번 없음), 유지보수 8, 유지보수+전환 9. 단계마다 빈 입력 = 오류, 맞는 입력 = 통과
+//   유지보수 빌드 도구 없음 = 소스 관리 방식 가이드만. generative 입력 8종
+//   사용: node test/t_wizard_model.js <VibeManager 폴더>
+'use strict';
+const path = require('path');
+const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
+let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x || ''); if (!c) ok = false; };
+const wm = require(path.join(dir, 'vm-wizard-model'));
+
+const kindInput = {
+  conversion: { kind: 'conversion' },
+  greenfield: { kind: 'greenfield', specDir: 'C:\\Proj\\spec' },
+  generative: { kind: 'generative', domain: 'MES', industry: '금속가공', scale: 'M', tenancy: 'single', modules: ['생산'], langCurrency: '한국어만', regulation: ['없음'], tobeTech: 'react-spring-oracle' },
+  maintenance: { kind: 'maintenance', techPack: 'powerbuilder-2025', maintSrc: 'C:\\Proj\\pb', srcMode: 'solution', buildTool: 'C:\\Appeon\\PBAutoBuild250.exe' },
+};
+const good = {
+  1: { id: 'SAMWON', name: '삼원 ERP', root: 'C:\\Projects\\SAMWON' },
+  3: { asisLang: 'powerbuilder', asisSrc: 'C:\\Proj\\asis', asisDb: 'mssql' },
+  4: { fe: 'react', grid: 'wijmo-flexgrid', be: 'spring-boot', db: 'oracle', layers: 'foundation/shared/features' },
+  5: { devMode: 'db-first', workMode: 'DB_ONLY', screenIdRule: '^[A-Z]{3}\\d{4}$' },
+  6: {}, 7: {}, 8: {}, 9: {},
+};
+const NEED = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: false, 7: false, 8: false, 9: false };
+
+const cases = [
+  { kind: 'conversion', o: {}, count: 9 },
+  { kind: 'greenfield', o: {}, count: 8 },
+  { kind: 'generative', o: {}, count: 8 },
+  { kind: 'maintenance', o: {}, count: 8 },
+  { kind: 'maintenance', o: { alsoConversion: true }, count: 9 },
+];
+let caseN = 0;
+for (const cs of cases) {
+  const tag = cs.kind + (cs.o.alsoConversion ? '+전환' : '');
+  const list = wm.steps(cs.kind, cs.o);
+  chk(`${tag} 단계 수 ${cs.count}`, list.length === cs.count, list.map(s => s.n).join(','));
+  chk(`${tag} 3번 ${cs.count === 9 ? '있음' : '없음'}`, list.some(s => s.n === 3) === (cs.count === 9));
+  for (const s of list) {
+    const ctx = { kind: cs.kind, alsoConversion: cs.o.alsoConversion };
+    const inp = s.n === 2 ? kindInput[cs.kind] : good[s.n];
+    const r = wm.validate(s.n, inp, ctx);
+    chk(`${tag} ${s.n}번 맞는 입력 통과`, r.ok && !r.skipped, JSON.stringify(r.errors));
+    const e = wm.validate(s.n, s.n === 2 ? { kind: cs.kind } : {}, ctx);
+    const wantErr = NEED[s.n] && !(s.n === 2 && cs.kind === 'conversion');
+    chk(`${tag} ${s.n}번 빈 입력 ${wantErr ? '오류' : '통과'}`, wantErr ? (!e.ok && e.errors.every(x => x.code === 'empty')) : e.ok, JSON.stringify(e.errors));
+    caseN++;
+  }
+}
+chk('사례 수 = 9+8+8+8+9', caseN === 42, String(caseN));
+
+// 신규는 3번 건너뜀
+for (const k of ['greenfield', 'generative', 'maintenance']) {
+  const r = wm.validate(3, {}, { kind: k });
+  chk(`${k} 3번 건너뜀`, r.ok && r.skipped);
+}
+chk('전환 3번 빈 입력 = 오류 3건', wm.validate('asis', {}, { kind: 'conversion' }).errors.length === 3);
+
+// 형식 오류
+const f1 = wm.validate(1, { id: '1bad id', name: 'x', root: 'relative\\dir' });
+chk('id, 루트 형식 오류 2건', f1.errors.filter(e => e.code === 'format').map(e => e.field).join(',') === 'id,root', JSON.stringify(f1.errors));
+chk('종류 형식 오류', wm.validate(2, { kind: 'web' }).errors[0].code === 'format');
+const f5 = wm.validate(5, { devMode: 'x', workMode: 'FULL', screenIdRule: '[' });
+chk('개발 방식 형식 오류 3건', f5.errors.filter(e => e.code === 'format').length === 3, JSON.stringify(f5.errors));
+const fg = wm.validate(2, Object.assign({}, kindInput.generative, { scale: 'XL', tenancy: 'group', modules: '생산' }));
+chk('생성 입력 형식 오류 3건(규모, 운영 형태, 모듈 목록)', fg.errors.map(e => e.field).sort().join(',') === 'modules,scale,tenancy', JSON.stringify(fg.errors));
+
+// generative 입력 8종 빈 입력
+chk('generative 입력 키 8종', wm.GENERATIVE_INPUTS.length === 8);
+const ge = wm.validate(2, { kind: 'generative' });
+chk('generative 빈 입력 = 오류 8건', ge.errors.length === 8 && ge.errors.every(e => e.code === 'empty'), String(ge.errors.length));
+const gp = wm.validate(2, Object.assign({}, kindInput.generative, { scale: 'XL' }), { scaleProfiles: { profiles: [{ id: 'XL' }] } });
+chk('scale_profiles 값 목록으로 규모 등급 검사', gp.ok, JSON.stringify(gp.errors));
+
+// 유지보수: 빌드 도구 없음 = 가이드만
+const m1 = wm.validate(2, { kind: 'maintenance', techPack: 'powerbuilder-2025', maintSrc: 'C:\\pb', srcMode: 'solution' });
+chk('빌드 도구 없음 = 가이드만', m1.ok && m1.derived.srcMode === 'guide' && /가이드만/.test(m1.derived.note || ''), JSON.stringify(m1.derived));
+const m2 = wm.validate(2, { kind: 'maintenance', techPack: 'powerbuilder-2025', maintSrc: 'C:\\pb' });
+chk('빌드 도구, 방식 둘 다 없음 = 가이드만', m2.ok && m2.derived.srcMode === 'guide');
+const m3 = wm.validate(2, { kind: 'maintenance', techPack: 'powerbuilder-2025', maintSrc: 'C:\\pb', buildTool: 'C:\\a.exe' });
+chk('빌드 도구 있고 방식 없음 = 오류', !m3.ok && m3.errors[0].field === 'srcMode');
+const m4 = wm.validate(2, { kind: 'maintenance' });
+chk('유지보수 빈 입력 = 기술 팩, 소스 폴더 오류', m4.errors.map(e => e.field).join(',') === 'techPack,maintSrc', JSON.stringify(m4.errors));
+
+let thrown = false; try { wm.steps('web'); } catch { thrown = true; }
+chk('없는 종류 = 예외', thrown);
+
+console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

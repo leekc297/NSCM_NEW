@@ -4357,7 +4357,10 @@
    "scope": "tools/VibeManager/proc-registry.js, orch-mem.js, orch-watch.js, orch-agent.js, extension.js, job-runner.js, chain-runner.js, tools/Harness/verify/e2e_shard.py, e2e_suite.py, row_run.py, harness.json",
    "check": "child_process spawn, exec 호출 중 proc-registry 등록이 없는 곳 grep, 작업자 수를 고정 숫자로 정하고 여유 메모리를 읽지 않는 곳 grep",
    "fixedIn": "",
-   "status": "active"
+   "status": "active",
+   "also": [
+    "2026-12-03T23:16:14+09:00 VMU 에서 실행중인 CHECKLIST 가 진행이 안되고 있는 이유가 부하때문인가요? 이것이 원인이라면 부하를 해소할 수 있도록 보완 요청 합니다. 상세 내역을 보면 아래와 같이 부하내역이 보입니다. [부하 기록] 23:14:46 diff 작업자 1 · CPU 89.6% · 여유 메모리 5647MB · claude 14개 2522MB · node 31개 ·"
+   ]
   },
   {
    "id": "R347",
@@ -5096,6 +5099,264 @@
    "scope": "tools/VibeManager/workbench.js(고친 파일) VMA, VMU CONSOLE, orchestra.js 대화 영역",
    "check": "tool_use 종류 Bash, Edit 별 렌더 분기와 프롬프트 영역 position sticky 여부 검색. tools/VibeManager/_tmp_cc_patch.py 임시 파일 잔존 확인",
    "fixedIn": "Claude Code 2026-12-03T20:30 tools/VibeManager/_tmp_cc_patch.py, tools/VibeManager/workbench.js",
+   "status": "active"
+  },
+  {
+   "id": "R407",
+   "at": "2026-12-04 18:09",
+   "quote": "프롬프트 추천에 제가 해야할 일은 굳이 넣지 않아도 됩니다. 제공해주신 쿼리를 클라우드에 적용하는 것은 제가 해야 할 일입니다.",
+   "rule": "추천 프롬프트에 사용자가 직접 할 일(제공한 SQL, 이관 파일의 클라우드 실행, 적용, 회신 준비)을 AI 에게 시키는 지시문이나 되묻는 글로 넣지 않음. 남은 항목이 사용자 몫뿐이면 AI 가 할 다음 작업을 추천함",
+   "category": "flow",
+   "scope": "tools/VibeManager/next-prompt.js(고친 파일) PROMPT, clean. VMA, VMU 추천 글, VMO 다음 작업 제안",
+   "check": "next-prompt.js PROMPT 에 사용자 몫 제외 문장, clean 에 '넣을까요, 적용할까요, 클라우드에 적용' 거르기 여부",
+   "fixedIn": "Claude Code 2026-12-04T18:09 tools/VibeManager/next-prompt.js",
+   "status": "active"
+  },
+  {
+   "id": "R408",
+   "at": "2026-12-03 20:58",
+   "quote": "VMU, VMA 의 console 창에서 Ctrl+스크롤 시 확대/축소 되도록 해주세요.",
+   "rule": "VM 웹뷰에서 글을 보이는 영역(CONSOLE, 로그, 결과 표)은 Ctrl+휠로 글자 확대, 축소함",
+   "category": "input",
+   "scope": "tools/VibeManager/workbench.js(VMU, VMA), orchestra.js LOG 탭, history.js 다시 보기, tabview.js",
+   "check": "웹뷰 스크립트에서 wheel 처리기 중 ctrlKey 분기와 글자 크기 변경이 없는 로그, CONSOLE 영역을 찾음",
+   "fixedIn": "Claude Code 2026-12-03T20:58 tools/VibeManager/workbench.js",
+   "status": "active"
+  },
+  {
+   "id": "R409",
+   "at": "2026-12-03 20:59",
+   "quote": "VMA에서 프롬프트 추가 시 현재 작업에 추가해서 작업을 진행하고 한번에 결론을 낼 수 있도록 보완해주세요. 지금은 프롬프트 마다 결론을 보여주고 있습니다.",
+   "rule": "작업 중 받은 추가 프롬프트는 진행 중인 작업에 합쳐 진행하고 결론은 끝에 한 번 보임",
+   "category": "flow",
+   "scope": "workbench.js(VMA, VMU) 입력, prompt-panel.js, orchestra.js 입력창, prompt-relate.judge 같은 안건 경로",
+   "check": "입력 경로마다 같은 안건 판정 뒤 새 턴, 새 결과 블록을 만드는지 찾음",
+   "fixedIn": "Claude Code 2026-12-03T20:59 .vibe/orch/_vmamerge_patch.py, workbench.js, tools/VibeManager/workbench.js",
+   "status": "active"
+  },
+  {
+   "id": "R410",
+   "at": "2026-12-03 21:02",
+   "quote": "VMA 에서 작업을 진행하고 있는데 프롬프트를 추가로 입력했을 때 먼저 프롬프트를 입력받고, 작업순서를 먼저 정리한 다음 정리한 작업순서를 간단하게 먼저 정리해서 보여준 뒤에 작업을 계속 진행하도로 해주세요.  프롬프트를 입력받으면 현재 작업을 잠깐 멈추고 제일 먼저 해야할 액션입니다.",
+   "rule": "작업 중 추가 프롬프트를 받으면 잠깐 멈추고 남은 작업 순서를 짧은 목록으로 먼저 보인 뒤 이어서 진행함",
+   "category": "flow",
+   "scope": "workbench.js(VMA, VMU) FREE_MERGE_PRE, prompt-panel.js, orchestra.js 입력창",
+   "check": "작업 중 프롬프트를 합치는 경로마다 순서 목록을 먼저 내라는 지시문(FREE_MERGE_PRE)이 붙는지 찾음",
+   "fixedIn": "Claude Code 2026-12-03T21:02 tools/VibeManager/workbench.js, .vibe/orch/_vmamerge_cl.py, workbench.js",
+   "status": "active"
+  },
+  {
+   "id": "R411",
+   "at": "2026-12-03 21:07",
+   "quote": "오픈되어 있는 VMA 창은 리로드 시 리로드 이전 상태로 오픈 되도록 해주세요.",
+   "rule": "열려 있던 작업 창(VMA, VMU)은 창 다시 로드 뒤 로드 전 상태로 다시 엶",
+   "category": "flow",
+   "scope": "vma-restore.js, extension.js activate, workbench.js VMU 창, package.json",
+   "check": "extension.js 에서 웹뷰 종류마다 복원 처리(serializer 또는 restore 호출)가 있는지 찾음",
+   "fixedIn": "Claude Code 2026-12-03T21:07 tools/VibeManager/vma-restore.js, tools/VibeManager/workbench.js, tools/VibeManager/extension.js, tools/VibeManager/package.json, .vibe/orch/_vmarest_cl.py",
+   "status": "active"
+  },
+  {
+   "id": "R412",
+   "at": "2026-12-03 21:27",
+   "quote": "VMA 작업 시 CONSOLE 창은 내용이 추가되면 마지막이 보이도록 필요 시 SCROLL 처리해주세요.",
+   "rule": "내용이 늘어나는 영역(CONSOLE, 로그)은 새 내용이 오면 마지막 줄이 보이게 스크롤함",
+   "category": "ui-space",
+   "scope": "workbench.js(VMA, VMU) CONSOLE, orchestra.js LOG, FE LOG 탭",
+   "check": "줄을 덧붙이는 함수 뒤에 scrollTop = scrollHeight 처리가 없는 영역을 찾음",
+   "fixedIn": "",
+   "status": "active"
+  },
+  {
+   "id": "R413",
+   "at": "2026-12-03 21:28",
+   "quote": "VMU 의  CONSOLE  FORMAT 도 VMA 와 같이 동일한 항목이 필요한 경우에는 동일한 FORMAT 으로 나오나요?",
+   "rule": "VMA, VMU 둘 다 있는 기능은 말하지 않아도 두 창에 같이 반영함",
+   "category": "ui-look",
+   "scope": "workbench.js VMA, VMU 분기 전체",
+   "check": "workbench.js 에서 VMA 전용 분기(isVma 등)로만 적용한 양식, 동작을 찾음",
+   "fixedIn": "Claude Code 2026-12-03T21:28 tools/VibeManager/workbench.js, workbench.js",
+   "status": "active",
+   "also": [
+    "2026-12-03T22:49:53+09:00 VMU Console 에도 VMA 와 같은 색, 글자 크기, 스크롤을 적용해주세요. 그 상태에서 단계에 대한 채인의 경우도 조금 더 심플한 형태로 변경되면 좋을 것 같아요."
+   ]
+  },
+  {
+   "id": "R414",
+   "at": "2026-12-03 22:09",
+   "quote": "jarvis 의 초기 모델은 기능과 메뉴가 같이 보이는 것으로 해주세요",
+   "rule": "자비스 모드 첫 보기는 항목 은하와 메뉴 은하를 같이 보임",
+   "category": "ui-space",
+   "scope": "orch-jarvis.js 초기 보기 값, 창 다시 로드 뒤 복원 값",
+   "check": "orch-jarvis.js 의 보기 상태 초기값과 복원 기본값을 찾음",
+   "fixedIn": "Claude Code 2026-12-03T22:09 orch-jarvis.js",
+   "status": "active"
+  },
+  {
+   "id": "R415",
+   "at": "2026-12-03 22:44",
+   "quote": "방금의 경우 VMA 에서 입력한 프롬프트가 보이지도 않고 진행이 되지도 않았습니다. 그리고 클로드코드창을 열었는데도 반응이 없었습니다. 왜 그랬는지 이유를 알려주세요.",
+   "rule": "VM 확장의 큰 파일 읽기와 세션 기록 스캔은 확장 메인 스레드에서 하지 않고 worker 로 돌림",
+   "category": "speed",
+   "scope": "tools/VibeManager/orch-*.js, selfcheck-*.js, orch-history.js, offthread.js",
+   "check": "확장 프로세스에서 도는 js 의 readFileSync, readdirSync 반복을 찾아 offthread 경유가 아닌 곳을 셈",
+   "fixedIn": "Claude Code 2026-12-03T22:57 tools/VibeManager/offthread.js, tools/VibeManager/offthread-worker.js, tools/VibeManager/orch-usercheck.js, tools/VibeManager/selfcheck-s1.js, tools/VibeManager/orch-selfcheck.js, tools/VibeManager/orch-history.js, tools/VibeManager/host-lag.js, orch-watch.js, orch-agent.js, orch-vision.js",
+   "status": "active",
+   "also": [
+    "2026-12-03T22:48:24+09:00 VS Code 확장 실행 프로세스(Extension Host)가 약 11분 동안 멈춘 데 있습니다 - 에서 Extension Host 가 멈춘 이유가 무었인가요? 자주 멈추는 현상이 발생하는 것 같은데, 원인이 무엇이고 안멈출 수 있는 방법은 없나요?",
+    "2026-12-03T22:57:26+09:00 1번 설정 넣고 2~4번은 여기서 즉시 반영해주세요."
+   ]
+  },
+  {
+   "id": "R416",
+   "at": "2026-12-03 22:53",
+   "quote": "VMA 와 VMU 에 FONT Bold 처리되어 있는 부분이 과하네요... Bold 제거해주세요.",
+   "rule": "작업 창 CONSOLE 은 굵은 글씨를 최종 결론에만 씀",
+   "category": "ui-look",
+   "scope": "workbench.js, orchestra.js, history.js 의 CSS 와 마크다운 렌더",
+   "check": "font-weight bold, 600 이상, strong, b 태그가 결론 블록 밖에 쓰인 곳을 찾음",
+   "fixedIn": "Claude Code 2026-12-03T22:53 tools/VibeManager/workbench.js / Claude Code 2026-12-03T22:53 tools/VibeManager/workbench.js, workbench.js",
+   "status": "active",
+   "also": [
+    "2026-12-03T22:53:48+09:00 Bold 는 최종 결론쪽에만 적용하느 걸루 해주세요."
+   ]
+  },
+  {
+   "id": "R417",
+   "at": "2026-12-03 22:59",
+   "quote": "VMA의 상단에 고정한 프롬프트 창에 길이가 2줄 이상일때는 말줄임표를 넣고, 필요시만 확장할 수 있도록 해주세요. 확장 시에도 높이가 큰 경우에는 스크롤를 붙여서 볼 수 있도록 해주세요.  그리고 상단 고정 프롬프트를 더블클릭한 경우에는 프롬프트 입력시부터의 console 내역으로 scroll을 이동시켜 주세요.",
+   "rule": "고정 표시 프롬프트는 2줄을 넘으면 말줄임으로 접고 펼치면 정한 높이 안에서 스크롤하며 더블클릭하면 그 프롬프트의 CONSOLE 위치로 이동함",
+   "category": "ui-space",
+   "scope": "workbench.js VMA, VMU 고정 프롬프트, orchestra.js 입력 고정 표시",
+   "check": "고정 프롬프트 요소에 line-clamp, max-height, overflow auto, dblclick 처리가 있는지 찾음",
+   "fixedIn": "Claude Code 2026-12-03T22:59 tools/VibeManager/workbench.js, workbench.js",
+   "status": "active"
+  },
+  {
+   "id": "R418",
+   "at": "2026-12-03 23:20",
+   "quote": "조회 시 5분 이상 소요되는 것이 있으면 오류 로 판정하고 조치대상으로 설정해주세요. 조회 시간이 많이 걸리는 것 때문에 무한정 기다리면 안됩니다.",
+   "rule": "CheckList 실측 조회는 1번에 5분 상한을 두고 넘으면 기다리지 않고 오류(조치 대상)로 판정함",
+   "category": "speed",
+   "scope": "tools/Harness/verify/query_limit.py, 조회를 실행하는 verify/*.py, tools/DbConn, E2E 조회 대기",
+   "check": "DB 실행 호출 중 callTimeout, timeout 인자가 없거나 query_limit 를 거치지 않는 곳을 찾음",
+   "fixedIn": "Claude Code 2026-12-03T23:20 tools/Harness/verify/query_limit.py",
+   "status": "active"
+  },
+  {
+   "id": "R419",
+   "at": "2026-12-03 23:25",
+   "quote": "VMA 에 프롬프트 입력 후 작업 진행 후 작업 완료 시점에 FOCUS 가 다른곳에 있다면 TABPAGE 의 명칭부분에 종료 표시를  할 수 있도록 기능 추가 해주세요.",
+   "rule": "작업 창의 프롬프트 작업이 끝나면 포커스와 관계없이 탭 이름에 완료 표시를 붙임",
+   "category": "flow",
+   "scope": "workbench.js VMA, VMU 패널 title, orchestra.js",
+   "check": "턴 종료 처리에서 panel.title 갱신이 있는지, 포커스 조건으로 막는지 찾음",
+   "fixedIn": "Claude Code 2026-12-03T23:25 tools/Harness/verify/sheet_data_cond.py, tools/Harness/verify/diff_verify.py, tools/Harness/verify/query_limit.py / Claude Code 2026-12-04T01:05 workbench.js",
+   "status": "active",
+   "also": [
+    "2026-12-04T01:05:21+09:00 VMA 에 FOCUS 가 있더라도 프롬프트에 대한 결과를 제시할때는 완료 표시를 표기해주세요."
+   ]
+  },
+  {
+   "id": "R420",
+   "at": "2026-12-03 23:27",
+   "quote": "VMA 의 HISTORY 에 보이는 HISTORY는 VMA 의 목록만 보이도록 해주세요.  그리고 HISTORY 내 TASK TABPAGE 명칭을 삭제해주세요.",
+   "rule": "작업 창의 기록 목록은 그 창 종류 기록만 기본으로 보임(VMA 는 VMA 기록, VMU 는 그 화면 ID 기록)",
+   "category": "flow",
+   "scope": "workbench.js, history.js 기록 필터",
+   "check": "history.js 목록 생성에서 창 종류, 화면 ID 필터 인자를 찾음",
+   "fixedIn": "Claude Code 2026-12-03T23:27 tools/Harness/verify/snap_expect.py, tools/Harness/verify/diff_ingest.py",
+   "status": "active"
+  },
+  {
+   "id": "R421",
+   "at": "2026-12-03 23:27",
+   "quote": "단일 항목이므로 HISTORY내 TABPAGE는 필요 없어 보입니다.",
+   "rule": "하위 탭이 1개뿐인 영역은 탭 줄을 두지 않고 내용만 보임",
+   "category": "ui-space",
+   "scope": "history.js, workbench.js, tabview.js, orchestra.js 하위 탭",
+   "check": "하위 탭 배열 길이가 1일 때도 탭 머리를 그리는 곳을 찾음",
+   "fixedIn": "Claude Code 2026-12-03T23:27 workbench.js, tools/VibeManager/workbench.js, history.js",
+   "status": "active"
+  },
+  {
+   "id": "R422",
+   "at": "2026-12-03 23:42",
+   "quote": "SSP0046 CHECKLIST 는 다른 세션의 작업입니다. VMA 에서 그 SSP0046 CHECKLIST 작업의 종료여부에 영향을 받으면 안됩니다.",
+   "rule": "AI 작업은 자기가 띄운 실행만 끝났는지 확인하고 다른 세션 작업의 종료를 기다리거나 후속 작업으로 남기지 않음",
+   "category": "flow",
+   "scope": "rules/10_RULES_KEEP.md, run-rule.js, workbench.js VMA, VMU 지시문, harness-stop-gate, auto-improve-on-stop.js",
+   "check": "지시문, Stop hook 에서 다른 작업 ID, 다른 화면 실행 종료를 기다리는 문구와 대기 반복을 찾음",
+   "fixedIn": "Claude Code 2026-12-03T23:42 tools/VibeManager/workbench.js, workbench.js, tools/VibeManager/rules/10_RULES_KEEP.md",
+   "status": "active",
+   "also": [
+    "2026-12-03T23:55:24+09:00 VMA 가 다른 세션의 작업 때문에 계속 후속작업을 하면 안된다고 이전에 전달했습니다. VMA 후속작업 종료시켜 주세요"
+   ]
+  },
+  {
+   "id": "R423",
+   "at": "2026-12-03 23:55",
+   "quote": "VMA 상단 고정 프롬프트 표시할 때 BOARD 는 투명하게 만들면서 3d 형태로 들어가는 느낌으로 만들어 주세요.",
+   "rule": "작업 창 고정 프롬프트 상자는 투명 배경에 안쪽으로 눌린 3D 테두리로 보임",
+   "category": "ui-look",
+   "scope": "workbench.js VMA, VMU 고정 프롬프트 CSS",
+   "check": "고정 프롬프트 클래스의 background, inset box-shadow 를 VMA, VMU 에서 대조함",
+   "fixedIn": "Claude Code 2026-12-03T23:55 tools/VibeManager/workbench.js, workbench.js",
+   "status": "active"
+  },
+  {
+   "id": "R424",
+   "at": "2026-12-04 00:14",
+   "quote": "상단 고정 프롬프트를 위의 HISTORY 옆에 1ROW 3d눌림 박스를 넣어서 표기하는 것으로 이동시켜 주세요.",
+   "rule": "작업 창 고정 프롬프트는 탭 줄의 HISTORY 옆 한 줄 눌림 상자에 둠",
+   "category": "ui-space",
+   "scope": "workbench.js VMA, VMU 탭 줄",
+   "check": "고정 프롬프트 요소가 탭 줄 밖 별도 블록으로 그려지는 곳을 찾음",
+   "fixedIn": "Claude Code 2026-12-04T00:14 tools/VibeManager/workbench.js",
+   "status": "active"
+  },
+  {
+   "id": "R425",
+   "at": "2026-12-04 00:17",
+   "quote": "프롬프트에 대한 응답 시 상단 에 표기되는 첨부의 모양을 다른 모양으로 변경하고자 합니다. 색상은 아이콘 색으로 하고 이중진자효과를 아이콘이 애니메이션 효과로 불규칙하게 움직이는 것을 보여주는 것으로 스피너를 대체하고자 합니다.",
+   "rule": "응답 대기 표시는 VM 아이콘 색 이중 진자 애니메이션을 쓰고 프롬프트를 받는 모든 입력창에 같게 씀",
+   "category": "ui-look",
+   "scope": "workbench.js(VMA, VMU), orchestra.js, prompt-panel.js 대기 표시",
+   "check": "spinner, @keyframes spin 이 남은 대기 표시를 찾음",
+   "fixedIn": "Claude Code 2026-12-04T00:17 workbench.js",
+   "status": "active"
+  },
+  {
+   "id": "R426",
+   "at": "2026-12-04 00:48",
+   "quote": "남긴 작업이 있는 경우에는 프롬프트에 남긴항목에 대한 진행을 할 수 있도록 권장메세지를 먼저 보여주고 화살표나 텝을 하면 프롬프트 입력되도록 해주세요.\n남은 항목인 VS Code 실제 탭에서 '✔ ' 표시 확인 도 진행해주세요",
+   "rule": "남은 항목이 있으면 프롬프트 입력칸에 그 항목 진행 권장 문구를 흐린 글로 먼저 보이고 Tab, 화살표로 입력칸에 넣음",
+   "category": "input",
+   "scope": "workbench.js(VMA, VMU), prompt-panel.js, orchestra.js 입력창, next-prompt.js",
+   "check": "입력창마다 남은 항목 권장 문구 표시와 Tab, ArrowRight 처리기가 있는지 찾음",
+   "fixedIn": "Claude Code 2026-12-04T00:48 tools/VibeManager/workbench.js",
+   "status": "active"
+  },
+  {
+   "id": "R427",
+   "at": "2026-12-04 00:51",
+   "quote": "VM 전체의 TOOLTIP 의 BACK COLOR에 대해서도 THEME 가 BLACK 이면 무조건 WHITE 가 아닌 BLACK THEME 에 맞는 BACKCOLOR 을 사용해주세요",
+   "rule": "VM 웹뷰 툴팁 배경과 글자색은 VS Code 테마 밝기를 따름",
+   "category": "ui-look",
+   "scope": "tiptheme.js, workbench.js, orchestra.js, jobs.js, flow-panel.js, menu-view.js, prompt-panel.js, history.js, tabview.js",
+   "check": "웹뷰 HTML 에 tiptheme.js 적용 또는 color-scheme 지정이 없는 곳과 툴팁 CSS 의 고정 흰 배경을 찾음",
+   "fixedIn": "Claude Code 2026-12-04T00:51 tools/VibeManager/workbench.js, tools/VibeManager/tiptheme.js, workbench.js, tools/VibeManager/scripts/vma_donemark_capture.ps1",
+   "status": "active"
+  },
+  {
+   "id": "R428",
+   "at": "2026-12-04 01:04",
+   "quote": "이중 진자움직임의 스피너가 최초에 떨어지면서 움직인 이후에는 제대로 움직이지 않습니다. 움직임이 계속 지속되도록 이중진자의 움직임의 시점을 변경해주세요.",
+   "rule": "대기 애니메이션은 대기가 끝날 때까지 움직임이 줄지 않고 이어짐",
+   "category": "ui-look",
+   "scope": "workbench.js 이중 진자, orchestra.js, orch-jarvis.js 회전, 대기 표시",
+   "check": "애니메이션 계산에 감쇠만 있고 에너지 보충이나 시작 조건 재설정이 없는 곳을 찾음",
+   "fixedIn": "",
    "status": "active"
   }
  ],

@@ -177,9 +177,45 @@ def xl_safe(v):
     return v
 
 
+# 2026-12-05 개선안 20261205161952_SELF(플랜 3.8.3, 580줄): 원천 칸 이름과 머리 줄은 프로젝트 종류로 정함.
+#   전환(NSCM) = 종전 'AS-IS 근거' 그대로, 머리 줄 없음. 신규(greenfield, generative) = '요구 원천(문서, 위치)' 칸(값 = 원장 asis_ref, 요구 원장 sources.csv 위치)
+#   + 요약 머리에 원천 없는 행 수(judge.spec_no_source 와 같은 기준). 원장 열 이름(asis_ref)과 lrow 키는 바꾸지 않고 시트에 쓸 때만 바꿈
+SRC_COL_ASIS, SRC_COL_SPEC = 'AS-IS 근거', '요구 원천(문서, 위치)'
+_DCTX = {}
+
+
+def _doc_ctx():
+    """{'kind', 'new'}. ROOT 별 기억. 맥락 해석기 읽기 실패나 자기 시험(ROOT 바꿈)이면 전환으로 봄"""
+    if ROOT in _DCTX:
+        return _DCTX[ROOT]
+    v = {'kind': 'conversion', 'new': False}
+    if ROOT == _ROOT0:
+        try:
+            import vibe_ctx as _VC
+            kind = (_VC._lite_pick()['project'] or {}).get('kind') or 'conversion'
+            v = {'kind': kind, 'new': kind in _VC.NEW_KINDS}
+        except Exception as _e:
+            print(f'  [WARN] 맥락 해석기 읽기 실패, 원천 칸 이름 종전 값으로 진행: {type(_e).__name__} {_e}')
+    _DCTX[ROOT] = v
+    return v
+
+
+def src_col_name():
+    return SRC_COL_SPEC if _doc_ctx()['new'] else SRC_COL_ASIS
+
+
+def spec_no_source_count(rows):
+    """신규 프로젝트 원천 없는 행 수. 요구 원장에서 나온 행(GENERAL, CONFIRMED, DEFECT 와 대상 아님 행 제외) 중 asis_ref 가 빈 행. 전환 = None"""
+    if not _doc_ctx()['new']:
+        return None
+    return sum(1 for r in rows if r.get('source') not in ('GENERAL', 'CONFIRMED', 'DEFECT') and r.get('tobe_ref') != '대상 아님(프로젝트 종류)'
+               and not (r.get('asis_ref') or '').strip())
+
+
 def write_sheet(wb, title, header, rows, widths, result_col=None):
     ws = wb.create_sheet(title[:31])
-    ws.append([xl_safe(h) for h in header])
+    _sc = src_col_name()
+    ws.append([xl_safe(_sc if h == SRC_COL_ASIS else h) for h in header])
     for c in ws[1]:
         c.fill, c.font, c.alignment, c.border = HFILL, Font(bold=True, size=11), Alignment(horizontal='center', vertical='center', wrap_text=True), BORDER
     for r in rows:
@@ -779,6 +815,7 @@ def main():
     if not rows:
         print(f'[ERROR] 원장 없음 — ledger.py·judge.py 먼저 ({mid})')
         return 2
+    nosrc = spec_no_source_count(rows)  # 개선안 20261205161952_SELF: 중복 정리, 집계 행 빼기 전 원장 전체 기준(judge.py 출력과 같은 수). 전환 = None
     scope = scope_setting(a.scope)
     name = screen_name(mid)
     load_user_verdicts(mid)
@@ -876,6 +913,8 @@ def main():
     ws0['A1'].font = Font(bold=True, size=14)
     ws0.append(['정답 기준: O1 AS-IS 동작 · O2 확정 규칙(디자인·공통·고객 확정 요구) · O3 기능 무결성(오류·무반응·허위 성공)'])
     ws0.append(['미검증(NOT_RUN·ERROR)은 PASS 가 아니다 — 미검증 시트에 사유와 함께 남긴다.'])
+    if nosrc is not None:  # 신규 프로젝트만(플랜 580줄). 전환(NSCM) 요약은 종전 그대로
+        ws0.append([f"요구 원천 없는 행 {nosrc}행(원장 전체 기준, '{SRC_COL_SPEC}' 칸이 빈 행)"])
     if delta_info:
         ws0.append([f"수정분 재점검: 재측정 규칙 {delta_info['rules']}개 · 추가 단계 {delta_info['stages']} · 이전 측정 유지 {keep_n}행 · 마지막 전체기능 재점검 {delta_info['last_full'] or '없음'} · 범위 근거: {delta_info['why'][:200]}"])
     fx = [r for r in rows if r['source'] == 'RULE_SCREEN' and r['rule_id'] == 'DB-SYN' and '시노님 자동 보완' in (r.get('evidence') or '')]

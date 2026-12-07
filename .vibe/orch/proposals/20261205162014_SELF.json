@@ -1,0 +1,104 @@
+{
+  "id": "20261205162014_SELF",
+  "at": "2026-12-05T16:20:14+09:00",
+  "ms": 1796455214705,
+  "source": "self",
+  "status": "applied",
+  "sig": "report.md 작성과 문장 규칙 검사 out doc/vm_multi_project/pn/_doc_style",
+  "title": "REPORT.md 작성과 문장 규칙 검사(--out Doc/vm_multi_project/p11/_doc_style)",
+  "evidence": "요청 마무리 조건, 문장 규칙 검사 경로 지정",
+  "targets": [
+    "Doc/vm_multi_project/p11/REPORT.md (신규)",
+    "Doc/vm_multi_project/p11/_doc_style/ (신규)"
+  ],
+  "before_after": "없음 → 완료 조건, 게이트 1~6 값·시각·출처, 게이트 7 '사용자 확인 대기', 시험 표본 표시, 미해결과 사람 확정 대기 목록",
+  "verify": "python -u tools/Docs/doc_style.py Doc/vm_multi_project/p11/REPORT.md --out Doc/vm_multi_project/p11/_doc_style 위반 수: 반영 전 파일 없음 → 반영 뒤 기대 0",
+  "rollback": "신규 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T20:08:33+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T20:08:46+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5985, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 20:06:02), 정의 정합 통과 · 백업 태그 20261205_self2008"
+    },
+    {
+      "at": "2026-12-05T20:08:50+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05T20:12:36+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5985, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05T20:12:36+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. doc_style.py REPORT.md: 반영 전 파일 없음 → 반영 뒤 문장 97, 위반 0(2026-12-05 20:10:52, 종료 코드 0) · 변경 2개 파일 · 대상 목록 밖 변경 1개: Doc/vm_multi_project/p11/_doc_style/REPORT.md.style.csv",
+      "log": ".vibe\\logs\\2026-12-05T20-08-51_claude_orch.log",
+      "sec": 134,
+      "costUsd": 1.5820438000000003,
+      "files": [
+        "Doc/vm_multi_project/p11/REPORT.md",
+        "Doc/vm_multi_project/p11/_doc_style/REPORT.md.style.csv"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796468910834,
+  "autoFp": "755c970c01",
+  "applyStartMs": 1796468930550,
+  "aiEndMs": 1796469065722,
+  "verifyJudge": {
+    "at": "2026-12-05T20:11:09+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5985, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261205_self2008",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796469156847,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Docs/doc_style.py Doc/vm_multi_project/p11/REPORT.md --out Doc/vm_multi_project/p11/_doc_style. 반영 전 파일 없음 → 1차 '문장 97 | 위반 1 | 수식어 1(세 파일 모두)' 종료 코드 1 → 고친 뒤 '문장 97 | 위반 0' 종료 코드 0, 2026-12-05 20:10:52, _doc_style/REPORT.md.style.csv 생성"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p11/REPORT.md",
+      "Doc/vm_multi_project/p11/_doc_style/REPORT.md.style.csv"
+    ],
+    "verify_result": "doc_style.py REPORT.md: 반영 전 파일 없음 → 반영 뒤 문장 97, 위반 0(2026-12-05 20:10:52, 종료 코드 0)",
+    "note": "REPORT.md 구성: 완료 조건(플랜 505줄), 판정, 구현 항목 41개, 완료 조건 표(시험 표본 표시 Markdown 3개마다 2줄, 시험용 자동 확정 _TEST_CONFIRM), 시험에서 찾은 도구 결함 6종과 개선안 번호, 게이트 1~6 값, 시각, 출처 파일, 게이트 7 '사용자 확인 대기', 결정 K1~K4, 미해결과 사람 확정 대기 7건, 걸린 시간, 남은 항목. GATE_PASS 는 만들지 않음(20:09:46 없음 확인). 게이트 3 파일 pass false(P11 원인 0), 게이트 6 파일 pass false(P11 원인 3건, 분류 개선안 20261205200008_SELF 대기)를 그대로 적음. hook_drafts 폴더는 없어 '미작성'으로 적음. 새 followups 없음(찾은 결함은 모두 open_proposals.md 485~497줄에 있음)."
+  },
+  "snap": "prop_20261205162014_SELF"
+}

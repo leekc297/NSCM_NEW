@@ -1,0 +1,76 @@
+{
+  "id": "20261205150557_VISION",
+  "at": "2026-12-05T15:05:57+09:00",
+  "ms": 1796450757617,
+  "source": "vision",
+  "status": "pending",
+  "sig": "ln|useraxis|exthostblock|vmo engine process",
+  "title": "개념 재정립: VMO 실행 위치(확장 실행 프로세스 안 tick → 별도 VMO 엔진 프로세스)",
+  "evidence": "CHANGELOG.md:3345~3354(12-03 대책), host_block.jsonl 일별 집계(12-05 15:03:34): 12-04 n=1096 합계 10,328초 최대 154초 60초 이상 23건 이름 없음 551, 12-05 n=756 합계 13,604초 최대 210초 60초 이상 44건 이름 없음 406. 이름 있는 상위 S1 134, 사전 진단 대상 찾기 132, S2 122. worker 이전 orch-usercheck.js:1570, :1584. orch-*.js 동기 호출 문자열 118곳(26개 파일). cpu_check.jsonl 멈춤 근처 평균 77.8%, 그 밖 72.1%, 멈춤 근처 50% 미만 9건. settings.json:38~39 affinity 적용 확인 · 진단 사다리 묶음 L4|useraxis|extHostBlock · 문서 .vibe/orch/vision/concept_20261205_L4_useraxis_extHostBlock.md",
+  "targets": [
+    "tools/VibeManager/vmo-engine.js",
+    "tools/VibeManager/extension.js",
+    "tools/VibeManager/host-lag.js",
+    "tools/VibeManager/orch-watch.js",
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/orch-agent.js",
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/orch-history.js",
+    "tools/VibeManager/package.json",
+    "tools/VibeManager/CONCEPT.md"
+  ],
+  "before_after": "지금: VMO 감시, 자가진단, 사전 진단, 이력 취합을 VS Code 확장 실행 프로세스 메인 스레드 타이머로 돌리고 멈추면 원인 함수를 하나씩 worker 로 옮김. 새 개념: VMO 판단 작업 전부를 별도 node 프로세스(VMO 엔진)에서 돌리고 확장 실행 프로세스는 화면, 명령, VS Code API 중계와 엔진 생존 확인만 함.",
+  "verify": "확인 명령: host_block.jsonl 일별 집계(n, 합계 ms, 60초 이상 건수, tasks 이름별 건수). 지금 값 12-05 00:00~15:03 756건 13,604초, 60초 이상 44건, 이름 있는 구간에 VMO 작업(S1 134, 사전 진단 132, S2 122). 판정 기준: engineProcess true 뒤 하루 동안 확장 쪽 host_block 에 VMO 작업 이름 0건, 60초 이상 0건. 엔진 쪽 멈춤은 별도 파일. test/run_all.js 통과, node --check 대상 파일 오류 0. 반영 뒤 측정값은 반영 전 미측정",
+  "rollback": "VS Code 설정 vibeManager.orch.engineProcess false 로 확장 안 tick 방식 복귀. 단계 4 전까지 확장 안 실행 경로를 지우지 않음. vmo-engine.js 는 새 파일이라 지우면 됨",
+  "impact": "core",
+  "level": "L4",
+  "levelWhy": "같은 목적 키 extHostBlock 사용자 지적 3건(U62 22:42, U63 22:44, U64 22:48, 2026-12-03, 7일 안 3건 이상). 12-03 23:15 구조 조치(affinity, worker 이전 3곳) 뒤에도 host_block.jsonl 멈춤 12-04 1,096건 10,328초, 12-05 00:00~15:03 756건 13,604초로 목적이 계속 어긋남",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    "tools/VibeManager/vmo-engine.js"
+  ],
+  "plain": {
+    "what": "VMO 가 감시와 점검을 VS Code 와 따로 떨어진 프로그램에서 돌려, 점검이 오래 걸려도 VMA, VMU, VMO 화면 입력과 표시가 멈추지 않게 함",
+    "risk": "VMO 프로그램이 하나 더 떠서 메모리를 더 씀(양 미측정). 화면과 VMO 프로그램 사이 상태가 어긋나면 BATCH JOB, 사건 표시가 늦을 수 있어 단계별로 옮기며 확인함",
+    "undo": "VM 환경설정에서 VMO 별도 실행을 끄면 지금 방식으로 돌아감"
+  },
+  "recurSig": {
+    "rules": [],
+    "funcs": [
+      {
+        "file": "host-lag.js",
+        "fn": "tick"
+      },
+      {
+        "file": "orch-selfcheck.js",
+        "fn": "tick"
+      },
+      {
+        "file": "orch-agent.js",
+        "fn": "maybePrediag"
+      },
+      {
+        "file": "orch-watch.js",
+        "fn": "tick"
+      }
+    ],
+    "events": [
+      {
+        "type": "host.block",
+        "noRunId": false,
+        "running": false
+      }
+    ]
+  },
+  "kind": "fix",
+  "park": {
+    "group": "기능 추가",
+    "at": "2026-12-05 15:09:05",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801634945995,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

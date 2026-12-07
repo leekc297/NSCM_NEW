@@ -50,6 +50,8 @@
     12. 결정이 필요한 질문은 작업을 멈추지 않고 권장안으로 진행하고, 결정 목록(회신 양식 `Doc/verify/_TWO_SCREENS_DECISIONS.md`)에 항목, 선택, 근거, 되돌리는 방법을 적는다(규칙 R47, 사용자 2026-11-11). 요약 문구 11) 로 붙는다.
     13. 답변, 보고, 문서 문장은 `tools/VibeManager/rules/50_DOC_STYLE.md` 문장 규칙 18개를 따른다(규칙 R76, 사용자 2026-11-13). 요약 문구 12) 로 붙는다.
     14. 사용자에게 묻는 질문과 보고에 검사기 내부 이름(CHK, 선택기, 규칙 번호, 판정 코드)을 쓰지 않고 화면ID, 화면 문구, 업무 단어로 쓴다. 선택지마다 고르면 바뀌는 판정, 파일, 화면을 1줄로 적는다(규칙 R81, 사용자 2026-11-16). 요약 문구 13) 으로 붙는다.
+    15. 사용자가 받아 쓰거나 실행할 산출물(클라우드 이관 파일, 점검 쿼리, FE 가이드)을 다 만들고 자체 검증을 마치면 다음 일로 넘어가기 전에 Bash printf 로 첫 줄 `[산출물 완성]` 과 파일 링크를 바로 내보낸다. 최종 보고에도 다시 적는다(사용자 2026-12-04, 근거: 이관 파일을 만든 세션이 링크 없이 다른 일을 이어 가 사용자가 기다림). VM 은 이 출력과 이관 파일 링크(@@LINK)를 실행 중에 Console 카드로 보인다(workbench.js OUT_MARK, cloudLinkCard).
+    16. 맨 앞에 `우선 ` 을 붙인 추가 요청은 하던 작업보다 먼저 처리한다(사용자 2026-12-04, VMA, VMU 공통). 끝나면 첫 줄 `[우선 결과]` 와 결과, 링크를 바로 내보낸 뒤 하던 작업을 이어 간다(workbench.js priorityOf, PRI_PRE). 응답 입력이 닫혀 있으면 대기열 맨 앞에 둔다.
 14. VM, VMO, VMW 를 고친 Claude Code 작업도 사용자 수정사항으로 VMO 가 관리한다(사용자 2026-11-24).
     1. VMO 사용자 지적 학습(orch-usercheck.js learn)은 이 저장소 Claude Code 세션 기록(~/.claude/projects/<저장소>/*.jsonl)의 사람 프롬프트와, 그 프롬프트 뒤 Claude Code 가 고친 VM 파일을 함께 읽는다.
     2. 고친 파일 = 편집 도구(Edit, MultiEdit, Write)의 대상, 패치 스크립트와 셸 쓰기 명령(rep, open, p=, cp, mv, sed -i)의 대상. 글 안 문자열 값, test/ 파일, 읽기 명령의 파일은 넣지 않는다.
@@ -69,6 +71,7 @@
     3. 구현 중에는 컴파일 검사, 자기 시험(--selftest), engine_selfcheck, VM test/run_all.js 만 한다.
     4. 항목은 사용자가 빼라고 한 경우만 `drop <항목> "<사유>"`. 사용자가 지금 시험하라고 직접 말한 경우만 ALLOW_TEST_BEFORE_PLAN=1.
 17. VMA, VMU 는 쌍둥이 창이다(사용자 2026-12-04). VMA 는 BATCH JOB 과 일반 작업, VMU 는 화면 작업이라는 차이만 있다. 한 창에 넣는 기능이 두 창에 다 있는 기능(작업 고르기, Console, 입력 칸, 탭, 팝업 등)이면 요청에 VMA, VMU 를 적지 않아도 두 창에 같이 넣는다. 코드는 workbench.js 의 같은 경로를 쓰고 창 차이는 FREE(VMA) 값으로만 나눈다. 시험과 Edge 화면 확인도 두 창 다 한다.
+18. VM 기능에서 값을 입력받거나 고르게 할 때 VS Code 상단 입력 상자(showInputBox, showQuickPick, createQuickPick)를 새로 쓰지 않는다(사용자 2026-12-04). 창 안 POPUP 에서 직접 입력과 목록 선택을 같이 받는다. 정형업무 입력은 tools/VibeManager/routine_work.json 의 fields(multi, one, radio, checks, text)로 정의하고 작업 고르기 입력 화면(workbench.js tfOpen)이 그린다. 선택 목록이 DB 값이면 scripts/routine_options.py 처럼 미리 파일로 만들어 두고 POPUP 은 그 파일을 읽는다. 이미 상단 입력 상자를 쓰는 기능(화면 ID 확정 등)은 그 기능을 고칠 때 POPUP 으로 옮긴다.
 
 ## B. FE 화면 골격·아키텍처
 | # | 룰 요지 | 출처 | Vibe 적용 |

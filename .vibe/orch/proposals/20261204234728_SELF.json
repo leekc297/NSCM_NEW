@@ -1,0 +1,40 @@
+{
+  "id": "20261204234728_SELF",
+  "at": "2026-12-04T23:47:28+09:00",
+  "ms": 1796395648291,
+  "source": "self",
+  "status": "pending",
+  "sig": "endpoints.csv dw_retrieve 행 host_vars 기준을 확장 정의에 적음",
+  "title": "endpoints.csv dw_retrieve 행 host_vars 기준을 확장 정의에 적음",
+  "evidence": "factpack.js dw_retrieve 행은 host_vars = srd arguments 이름(w_cm_master_070 140행 as_today). factpack_ext.json:164 host_vars basis 는 ':변수 목록' 으로 임베디드 SQL 기준만 적힘",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/factpack_ext.json"
+  ],
+  "before_after": "host_vars basis 임베디드 SQL 만 → dw_retrieve 행은 DataWindow arguments 이름 목록, 실제 넘긴 값은 detail 의 retrieve(...) 원문",
+  "verify": "반영 전 미측정(문서 정의 변경. 확인 = factpack_ext.json endpoints.csv host_vars basis 문구에 dw_retrieve 포함 여부)",
+  "rollback": "basis 문구 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230921_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

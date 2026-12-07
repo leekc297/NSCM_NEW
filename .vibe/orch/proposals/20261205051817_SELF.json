@@ -1,0 +1,40 @@
+{
+  "id": "20261205051817_SELF",
+  "at": "2026-12-05T05:18:17+09:00",
+  "ms": 1796415497833,
+  "source": "self",
+  "status": "pending",
+  "sig": "전역 함수 srf 메뉴 srm 응용 객체 sra 임베디드 sql 을 화면 fact pack 에 연결",
+  "title": "전역 함수(srf), 메뉴(srm), 응용 객체(sra) 임베디드 SQL 을 화면 Fact Pack 에 연결",
+  "evidence": "factpack.js 는 화면 창 사슬과 컨트롤 클래스 사슬만 펼침. pb_gap.md:96, 130 srf, sra 임베디드 SQL 은 화면 소속 없음",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/parser/factpack.js"
+  ],
+  "before_after": "화면 스크립트가 부르는 f_* 함수의 SQL 이 endpoints.csv 에 없음 → 호출한 전역 함수의 임베디드 SQL 을 owner_kind=function 행으로 추가",
+  "verify": "node factpack.js --screen w_cm_master_070 의 endpoints.csv owner_kind=function 행 수: 지금 0 → 반영 뒤 미측정",
+  "rollback": "factpack.js 해당 부분 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230921_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

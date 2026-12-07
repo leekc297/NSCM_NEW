@@ -1,0 +1,40 @@
+{
+  "id": "20261204233310_SELF",
+  "at": "2026-12-04T23:33:10+09:00",
+  "ms": 1796394790882,
+  "source": "self",
+  "status": "pending",
+  "sig": "pb_parse.py 에 powerbuilder 확장 열 출력 추가",
+  "title": "pb_parse.py 에 PowerBuilder 확장 열 출력 추가",
+  "evidence": "samwon_tool_review.md 75행 상속 해석, DW 역할, 표준버튼, 라벨 위치 = 팩 확장 열. factpack_ext.json 은 이번 묶음에서 동시 작성 중이라 읽지 않았음",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/parser_py/pb_parse.py"
+  ],
+  "before_after": "공통 열 8종만 출력 → factpack_ext.json 에 정의된 확장 열도 출력",
+  "verify": "python -u pb_parse.py --selftest : 지금 46/46 → 확장 열 시험 추가 뒤 ALL PASS",
+  "rollback": "git 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230923_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

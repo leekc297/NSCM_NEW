@@ -1,0 +1,38 @@
+{
+  "id": "20261204212631_SELF",
+  "at": "2026-12-04T21:26:31+09:00",
+  "ms": 1796387191425,
+  "source": "self",
+  "status": "pending",
+  "sig": "소스 분석 값과 맞지 않는 후보를 제안에서 뺌",
+  "title": "소스 분석 값과 맞지 않는 후보를 제안에서 뺌",
+  "evidence": "플랜 3.11.1 '있는 층 값과 맞지 않는 후보는 제안에서 뺌'. 분석 값 키(fe.framework 'react 18')와 제안 키(fe 'react18-nscm') 체계가 달라 propose fixed 로 넘기면 전 후보가 빠짐. 지금은 분석 값을 덮어쓰기만 함",
+  "targets": [
+    "tools/VibeManager/vm-tobe-analyze.js",
+    "tools/VibeManager/vm-tobe-propose.js",
+    "tools/VibeManager/test/t_tobe_analyze.js",
+    "tools/VibeManager/test/t_tobe_propose.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "before_after": "분석 값 덮어쓰기 → 팩 이름과 분석 표시값 대응표로 fitsFixed 거르기",
+  "verify": "반영 전 미측정",
+  "rollback": "대응표 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204194550_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_tobe_analyze.js",
+    "tools/VibeManager/test/t_tobe_propose.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

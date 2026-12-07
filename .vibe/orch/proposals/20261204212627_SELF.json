@@ -1,0 +1,36 @@
+{
+  "id": "20261204212627_SELF",
+  "at": "2026-12-04T21:26:27+09:00",
+  "ms": 1796387187240,
+  "source": "self",
+  "status": "pending",
+  "sig": "제안 엔진에 tools/catalog/components.json 기능표를 넘김",
+  "title": "제안 엔진에 tools/catalog/components.json 기능표를 넘김",
+  "evidence": "components.json 최상위 키 name, version, grid_features, kinds 등(배열 아님). vm-tobe-propose.propose 는 opts.catalog 배열({id,kind,paid,pack,features})을 기대해 panel 은 기본 CATALOG 를 씀",
+  "targets": [
+    "tools/VibeManager/vm-tobe-propose.js",
+    "tools/VibeManager/vm-wizard-panel.js",
+    "tools/VibeManager/test/t_tobe_propose.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "before_after": "기본 초안 기능표 → components.json 변환값",
+  "verify": "node tools/VibeManager/vm-tobe-propose.js --selftest. 반영 전 미측정",
+  "rollback": "변환 함수 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204194550_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_tobe_propose.js",
+    "tools/VibeManager/test/t_wizard_panel.js"
+  ],
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

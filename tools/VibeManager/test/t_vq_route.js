@@ -9,6 +9,9 @@ for (const t of ['CHECKLIST 건수현황 보여주세요.', 'Request Info 의 Bo
 chk('종료 코드 3 = 요청 아님', vq.verdict(3, '', 'a').state === 'none');
 chk('종료 코드 0 = 회신', vq.verdict(0, 'md', 'Doc/a.md').state === 'ok' && vq.verdict(0, 'md', 'Doc/a.md').note.includes('Doc/a.md'));
 chk('종료 코드 1 = 일부, 이어서 처리 지시', vq.verdict(1, 'md', 'a').state === 'part' && /이어서 처리/.test(vq.verdict(1, 'md', 'a').note));
+{ const rp = vq.verdict(0, '# SSP0046\n## 회신 결과 해석\n읽은 자료', 'Doc/r.md').note; const rq = vq.verdict(0, '# SSP0046\n## SQL', 'Doc/q.md').note;
+  chk('회신 결과 해석 = 원인, 근거 값, 조치 본문 + 링크 지시', /원인, 근거 값, 조치를 답변 본문에 적고/.test(rp) && rp.includes('Doc/r.md') && !/5줄 이내/.test(rp));
+  chk('그 밖의 종류 = 요약 5줄과 링크 문구 유지', /결과 요약 5줄 이내와 링크만/.test(rq) && !/근거 값/.test(rq)); }
 chk('결과 파일 없음 = 실패(AI 로 진행)', vq.verdict(0, '', 'a').state === 'fail' && vq.verdict(2, 'md', 'a').state === 'fail');
 // 실행(가짜 자식 프로세스)
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'vq-')); const W = (r, s) => { const f = path.join(root, r); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };

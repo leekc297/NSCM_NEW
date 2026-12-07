@@ -3,7 +3,7 @@
   "at": "2026-12-01T01:51:06+09:00",
   "ms": 1796057466252,
   "source": "self",
-  "status": "apply-failed",
+  "status": "pending",
   "sig": "asis_live_screen.py 가 넘기는 only 를 scen_input scen_event scen_values 가 읽지 않음",
   "title": "asis_live_screen.py 가 넘기는 --only 를 scen_input, scen_event, scen_values 가 읽지 않음",
   "evidence": "tools/AsisLive/asis_live_screen.py:315 args + ['--only=' + rel]. asis_live_scen_input.py:164~165, asis_live_scen_event.py:156~157, asis_live_scen_values.py:181 에 --only 처리 없음. work_VERIFY_diag.json 추가 확인 후보 ②",
@@ -100,6 +100,16 @@
       "at": "2026-12-01T16:23:22+09:00",
       "by": "VMO",
       "what": "반영 실패 진단: 자동으로 풀 수 없음. 고칠 파일 3개(asis_live_scen_input.py, asis_live_scen_event.py, asis_live_scen_values.py)가 tools/AsisLive 라 이번 진단의 대상 폴더 4개 밖임. 이 폴더를 고쳐도 되는지 정해 주면, 정적으로 판정된 분기만 빼는 안으로 다시 올릴 수 있음. 정하지 않으면 종전대로 전체 분기를 실행함. 원인 검증 문구 '분기 수가 파일 행 수와 같음'이 성립하지 않음. 목록은 asis_live_screen.py:169~176 정규식, 실행 대상은 asis_live_scen_input.py:28~29, asis_live_scen_event.py:30 정규식이라 기준이 다름. 2026-12-01 16:22:48 4화면 측정: input 대상 65, 목록 30, 정적이 아닌 64건 중 62건이 목록 밖. event 1/1, values 7/7 은 목록과 같음. 16:17:58 반영 실패는 v1 fail 1건, 게이트 null"
+    },
+    {
+      "at": "2026-12-04T13:58:58+09:00",
+      "by": "사용자 지시 2026-12-04 BATCH JOB 점검 반영",
+      "what": "보완 묶음(BQ20261203_REGROUP_R)에 넣음. 그 요청이 시작할 때 보류가 풀림. 반영 실패(대상 폴더 tools/AsisLive 가 진단 대상 밖) 상태를 대기로 되돌림. tools/ 는 VMA 작업 대상 폴더라 다시 반영 대상으로 둠"
+    },
+    {
+      "at": "2026-12-04T15:02:50+09:00",
+      "by": "VMO",
+      "what": "열린 일 장부: 마지막 기록 뒤 64분(시한 60분) 동안 조치 기록과 기다리는 사유 없음. 담당(자동 반영)에게 다시 넘김(1번째)"
     }
   ],
   "self": true,
@@ -108,7 +118,7 @@
   "kind": "fix",
   "auto": true,
   "gated": true,
-  "autoTried": true,
+  "autoTried": false,
   "autoTries": 1,
   "autoMs": 1796108895543,
   "autoFp": "b7ee5fb99a",
@@ -178,5 +188,11 @@
     "what": "asis_live_screen.py 가 넘기는 --only 를 scen_input, scen_event, scen_values 가 읽지 않음",
     "risk": "고칠 파일 3개(asis_live_scen_input.py, asis_live_scen_event.py, asis_live_scen_values.py)가 tools/AsisLive 라 이번 진단의 대상 폴더 4개 밖임. 이 폴더를 고쳐도 되는지 정해 주면, 정적으로 판정된 분기만 빼는 안으로 다시 올릴 수 있음. 정하지 않으면 종전대로 전체 분기를 실행함.",
     "undo": "개선안 탭에서 반려하거나 직접 지시"
+  },
+  "park": {
+    "group": "보완",
+    "at": "2026-12-04 13:58:58",
+    "by": "사용자 지시 2026-12-04 BATCH JOB 점검 반영",
+    "from": "묶음 밖"
   }
 }

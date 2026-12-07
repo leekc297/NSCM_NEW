@@ -409,7 +409,7 @@ function collectDocs() {
       out.push({ id: `RULE:${e.name}:${i + 1}`, kind: 'rule', date: m[1], time: '', area: '룰·hook', title: redact(m[2]).slice(0, 200), screens: [], files: [], ask: [], sources: [{ src: `Doc/_archive/${e.name}`, line: i + 1 }] }); }); }
   return out;
 }
-function runsLogByDay() { const by = {}; for (const ln of readText(path.join(P().vibeDir, 'runs.log')).split(/\r?\n/)) { const c = ln.split('\t'); if (c.length < 3 || !/^\d{4}-\d\d-\d\d/.test(c[0]) || c[2] !== 'start') continue; const d = c[0].slice(0, 10); by[d] = (by[d] || 0) + 1; } return by; }
+function runsLogByDay() { const by = {}; for (const ln of require('./runs-log').readSince(P().vibeDir, 0).split(/\r?\n/)) { /* 2026-12-04 개선안 20261204152707_SELF: 옛 runs.log + 날짜 파일 이어 읽음 */ const c = ln.split('\t'); if (c.length < 3 || !/^\d{4}-\d\d-\d\d/.test(c[0]) || c[2] !== 'start') continue; const d = c[0].slice(0, 10); by[d] = (by[d] || 0) + 1; } return by; }
 
 // ── 묶기 · 집계 ──
 function link(entries, baks) {
@@ -624,4 +624,4 @@ function on(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 /** o = { paths: () => p, sessionDirs?: [폴더], writeMd?: false } */
 function init(o) { getPaths = o.paths; opts = o || {}; cacheEntries = null; try { const f = path.join(P().root, 'tools', 'Harness', 'rules', 'open_text_rules.json'); if (fs.existsSync(f)) loadOpenRules(f); } catch { }if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } if (opts.timer !== false) { autoTimer = setInterval(autoTick, 60000); if (autoTimer.unref) autoTimer.unref(); } return true; }
 
-module.exports = { _buildStats: buildStats, autoCfg, setAuto, autoTick, init, collect, collectHere, list, get, stats, status, weeks, summary, summarize, on, parseChangelog, applyProposalKind, fixKindOfProposal, applyRecords, readRecords, isUnverifiedSentence, openLine, openRules, loadOpenRules, fixKindOf, FIX_KINDS, redact, areaOf, weekOf, renderMd, KIND_KO };
+module.exports = { _buildStats: buildStats, runsLogByDay,autoCfg, setAuto, autoTick, init, collect, collectHere, list, get, stats, status, weeks, summary, summarize, on, parseChangelog, applyProposalKind, fixKindOfProposal, applyRecords, readRecords, isUnverifiedSentence, openLine, openRules, loadOpenRules, fixKindOf, FIX_KINDS, redact, areaOf, weekOf, renderMd, KIND_KO };

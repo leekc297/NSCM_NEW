@@ -1,0 +1,134 @@
+{
+  "id": "20261204194529_SELF",
+  "at": "2026-12-04T19:45:29+09:00",
+  "ms": 1796381129898,
+  "source": "self",
+  "status": "applied",
+  "sig": "검증된 팩 조합 정할 항목 맞지 않는 조합 규칙 tools/catalog/stack_presets.json 신규",
+  "title": "검증된 팩 조합, 정할 항목, 맞지 않는 조합 규칙 tools/catalog/stack_presets.json 신규",
+  "evidence": "플랜 3.11.2(350~360줄), 3.11.3-1(365줄 NSCM 형, SAMWON 형), 3.11.4-3(375줄). P5 팩 selftest 7/7(Doc/vm_multi_project/p5/pack_selftest.json). SAMWON 형 팩 0개(tools/packs 7팩 중 react19, tanstack, express 없음)",
+  "targets": [
+    "tools/catalog/stack_presets.json (신규)"
+  ],
+  "before_after": "없음 → 정할 항목 8층(FE, BE, DB, 폴더 계층, 공통 규칙, 개발 방식, 검사, 배포)과 항목별 후보 2~4개. 조합: NSCM 형(팩 7개, 검증됨 근거 pack_selftest.json), SAMWON 형(팩 없음, P7 대기). 맞지 않는 조합 규칙(메타 구동 FE + 다른 그리드, SP 중심 + JPA 단독 등)",
+  "verify": "node -e 파싱, NSCM 형 팩 이름 7개가 tools/packs/*/*/pack.json name 과 일치(불일치 0)",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T19:54:28+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T19:54:39+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 82개 파일 통과, 시험 229/229개 파일 통과(PASS 5393, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 19:50:53), 정의 정합 통과 · 백업 태그 20261204_self1954"
+    },
+    {
+      "at": "2026-12-04T19:54:44+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04 19:56:22",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-04T19:56:23+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-04 19:56:24",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261204195623_SELF"
+    },
+    {
+      "at": "2026-12-04T19:56:24+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-04 19:56:02 node -e 파싱과 팩 이름 대조. 반영 전: 파일 없음(tools/catalog 에 components.json, scale_profiles.json 만 있음) → 반영 뒤: parse ok, 8층, NSCM 형 7개 불일치 0 · 변경 5개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-04T19-54-49_20261204194529SELF_claude_orch.log",
+      "sec": 89,
+      "costUsd": 0.7989419999999999,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_wizard_model.js",
+        "tools/VibeManager/vm-wizard-model.js",
+        "tools/catalog/business_needs.json",
+        "tools/catalog/stack_presets.json"
+      ]
+    },
+    {
+      "at": "2026-12-04T20:04:09+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 85개 파일 통과, 시험 232/232개 파일 통과(PASS 5543, FAIL 0), 정의 정합 통과"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796381663433,
+  "autoFp": "0bcc924a81",
+  "applyStartMs": 1796381684236,
+  "aiEndMs": 1796381778817,
+  "verifyJudge": {
+    "at": "2026-12-04T19:56:22+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261204_self1954",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796381782972,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node -e 로 tools/catalog/stack_presets.json 파싱 → parse ok, layers 8, items 10,6,4,4,5,3,4,2, 후보 2~3개. NSCM 형 팩 7개(mssql, csharp-winforms, db-first, springboot35-mybatis, oracle19c, react18-nscm, wijmo-flexgrid)를 tools/packs/*/*/pack.json 이름과 대조 → 'NSCM 형 7 개, 불일치 0'. mssql 은 pack.json 에 name 키가 없어 pack 키로 대조함. 후보 pack 참조 중 없는 팩 이름 []"
+      }
+    ],
+    "changed_files": [
+      "tools/catalog/stack_presets.json"
+    ],
+    "verify_result": "2026-12-04 19:56:02 node -e 파싱과 팩 이름 대조. 반영 전: 파일 없음(tools/catalog 에 components.json, scale_profiles.json 만 있음) → 반영 뒤: parse ok, 8층, NSCM 형 7개 불일치 0",
+    "note": "신규 파일 1개만 만듦. 다른 안 대상(components.json, scale_profiles.json, business_needs.json, pack.json 3개, vm-wizard-model.js)은 읽거나 고치지 않음(pack.json 은 name 대조용으로 읽기만 함). 후보 값은 계획서 3.11.2 항목에 일반 지식을 더한 초안이며 팩 프로브로 확인하지 않음. SAMWON 형은 팩 0개라 plannedPacks 로만 적음. 전체 시험(run_all.js)은 지시대로 실행하지 않음.",
+    "followups": [
+      {
+        "title": "mssql pack.json 에 name 키 없음(pack 키만 있음)",
+        "evidence": "tools/packs/asis-db/mssql/pack.json 의 name=undefined, pack=mssql(2026-12-04 19:56 node -e 확인). 나머지 6팩은 name 키 있음",
+        "targets": [
+          "tools/packs/asis-db/mssql/pack.json"
+        ],
+        "before_after": "name 키 없음 → \"name\": \"mssql\" 추가(pack 키 유지)",
+        "verify": "node -e 로 tools/packs/*/*/pack.json 7개 name 키 존재 확인. 지금 6/7, 기대 7/7",
+        "rollback": "name 줄 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204194529_SELF",
+  "earlyClosed": "2026-12-04T19:56:23+09:00"
+}

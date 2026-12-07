@@ -1,0 +1,10 @@
+16:45:29 label=EQ1 opt= binds={'V_DIVISION_ID': '81', 'V_PLAN_START_YYYYMMDD': '20261116', 'P_PLAN_TYPE': 'MA', 'V_SEQ': 1, 'V_P_TO_YYYYMMDD': '20281112'} (horizon=20280402 bp=Y)
+16:51:49 prefix return=9 elapsed=379.6s gets=5025259 phys=108841
+16:51:49 GT_XGLB_PSI_GLOBAL_AUTO before=464645
+16:51:49 GT_XGLB_LINE_WORKTIME=266844
+16:54:11 OLD#1 elapsed=75.03s rowcounts=[159034] gets=85889 phys=41654 cpu_cs=369 total_rows=623679 md5=60c3be60a5bc7f7d2b4ea5d3359fdbe5
+16:55:20 NEW#1 elapsed=1.77s rowcounts=[0, 51419, 159034] gets=90346 phys=2 cpu_cs=173 total_rows=623679 md5=60c3be60a5bc7f7d2b4ea5d3359fdbe5
+16:56:33 OLD#2 elapsed=2.84s rowcounts=[159034] gets=84954 phys=0 cpu_cs=282 total_rows=623679 md5=60c3be60a5bc7f7d2b4ea5d3359fdbe5
+16:57:42 NEW#2 elapsed=1.66s rowcounts=[0, 51419, 159034] gets=89557 phys=0 cpu_cs=163 total_rows=623679 md5=60c3be60a5bc7f7d2b4ea5d3359fdbe5
+16:57:43 OLD - NEW = 0, NEW - OLD = 0
+16:57:47 rollback done

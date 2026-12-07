@@ -1,0 +1,56 @@
+{
+  "id": "20261205145344_INC",
+  "at": "2026-12-05T14:53:44+09:00",
+  "ms": 1796450024990,
+  "source": "incident",
+  "status": "pending",
+  "sig": "batch job 항목 끝 판정을 orch batch 한 곳으로 모으고 목록이 다 끝나면 ai 사용 중이어도 마무리 처리를 부름",
+  "title": "BATCH JOB 항목 끝 판정을 orch-batch 한 곳으로 모으고, 목록이 다 끝나면 AI 사용 중이어도 마무리 처리를 부름",
+  "evidence": "events.jsonl 14:40:37 selfcheck.autoapply 20261204230944_SELF applied, 14:41:43 claude.start 큰 그림 점검, 14:50:06·14:51:18 사건 조치 claude.start, 14:50:44 incident U43. batch.json mtime 14:37:55 endedN 32. 목록 33건 상태 applied 26 superseded 7(supersededBy 반영됨). node 재현: batchYield 판정식 false, propState.stateOf done 33/33",
+  "targets": [
+    "tools/VibeManager/orch-batch.js",
+    "tools/VibeManager/orch-selfcheck.js",
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/test/t_orch_batch_yield.js",
+    "tools/VibeManager/test/t_orch_usercheck.js"
+  ],
+  "before_after": "변경 전: orch-selfcheck.js:1219 prop() 는 status 가 applied, rejected, planned 이거나 supersededBy 없는 superseded 일 때만 끝으로 셈. 마무리 처리는 :1475, :1485 에서 에이전트가 쉬는 때만 부름. U43(orch-usercheck.js:1169)은 batch.json endedN 을 그대로 씀. 변경 후: orch-batch.js 에 allEnded(st, get) 를 내보냄(ended() 와 같은 propState.stateOf 기준). batchYield 마무리 판정과 U43 은 이 함수를 씀. 목록이 다 끝났으면 :1485 에서 에이전트가 바빠도 bt.tick 만 부름(run 단계 마무리는 AI 를 쓰지 않음). U43 은 목록이 다 끝났는데 마무리가 안 된 경우 '목록 끝남, 마무리 대기: <bjWait 사유>'로 적음. orch-selfcheck.js 는 세션 d352ef74 가 고치는 중이라 반영 직전에 다시 읽고 해당 줄만 Edit",
+  "verify": "node tools/VibeManager/test/t_orch_batch_yield.js 에 대체 안(supersededBy 있고 바꾼 안 applied) 7건을 포함한 33건 목록 표본을 넣어 batchYield 가 'BATCH JOB 마무리 먼저'를 돌려주는지, 에이전트 busy 상태에서도 tick 뒤 phase closed 인지 확인. 지금 값: 판정 false, 기대값: '마무리 먼저', closed. t_orch_usercheck.js 에 같은 표본으로 U43 문구가 '마무리 대기'인지 확인. 이어서 node tools/VibeManager/test/run_all.js 통과",
+  "rollback": "대상 5개 파일을 반영 전 백업으로 되돌림",
+  "impact": "",
+  "level": "L3",
+  "levelWhy": "같은 사용자 지적 U43(서명 R12|S13|U43|B20261202_110738xxxxxx)이 13:40 사건 해결 뒤 14:50 에 다시 걸림. 두 사례 원인은 다르지만(13:40 설치본 지난 코드로 반영 막힘, 14:50 대체 안을 끝으로 안 셈) 항목 끝 판정을 orch-batch.js:61 ended, orch-selfcheck.js:1219 batchYield, orch-usercheck.js:1169 endedN 세 곳이 따로 하고, U43 문구가 두 번 모두 실제 대기 사유를 보여 주지 못함",
+  "incident": "20261205_145044_R12_ALL",
+  "screen": "",
+  "history": [],
+  "recurSig": {
+    "rules": [
+      "R12"
+    ],
+    "funcs": [
+      {
+        "file": "orch-selfcheck.js",
+        "fn": "batchYield"
+      },
+      {
+        "file": "orch-usercheck.js",
+        "fn": "batchJobStall"
+      },
+      {
+        "file": "orch-batch.js",
+        "fn": "ended"
+      }
+    ],
+    "events": [
+      {
+        "type": "selfcheck.autoapply",
+        "noRunId": false,
+        "running": false
+      }
+    ]
+  },
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

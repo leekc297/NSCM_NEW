@@ -19,18 +19,21 @@ const orig = Module._load; Module._load = function (r, ...a) { return r === 'vsc
 const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x || ''); if (!c) ok = false; };
 const wbm = require(path.join(dir, 'workbench'));
-const { doneMark, doneClear, DONE_MARK, panels } = wbm._done;
-const mk = (free, inst, active) => ({ free, inst, freeTitle: '', getState: () => ({}), panel: { active, title: '' }, post() { } });
+const { doneMark, doneClear, DONE_MARK, panels } = wbm._done; void DONE_MARK;
+const IB = { light: 'mono', dark: 'color' }, ID = { light: 'done', dark: 'done' }; // 2026-12-04 완료 표시 = 탭 로고(깜빡이는 초록 로고)
+const mk = (free, inst, active) => ({ free, inst, freeTitle: '', getState: () => ({}), icons: { base: IB, done: ID }, panel: { active, title: '', iconPath: IB }, post() { } });
+const on = w => w.panel.iconPath === ID && !w.panel.title.startsWith('✔'); const off = w => w.panel.iconPath === IB;
 const a = mk(true, 1, false), u = mk(false, 2, false);
 panels.add(a); panels.add(u);
 winState.focused = true;
-chk('① 활성 아닌 VMA 탭 = 표시', doneMark(a) === true && a.panel.title.startsWith(DONE_MARK), a.panel.title);
-chk('⑤ 다시 보면 지움', doneClear(a) === true && !a.panel.title.startsWith(DONE_MARK), a.panel.title);
+chk('① 활성 아닌 VMA 탭 = 표시', doneMark(a) === true && on(a), a.panel.title);
+chk('⑤ 다시 보면 지움(원래 로고)', doneClear(a) === true && off(a), a.panel.title);
 a.panel.active = true; winState.focused = false;
-chk('② 활성이어도 VS Code 창 포커스 없음 = 표시', doneMark(a) === true && a.panel.title.startsWith(DONE_MARK)); doneClear(a);
+chk('② 활성이어도 VS Code 창 포커스 없음 = 표시', doneMark(a) === true && on(a)); doneClear(a);
 winState.focused = true;
-chk('③ 활성 + 포커스여도 결과 나오면 표시(2026-12-04 사용자 지시)', doneMark(a) === true && a.panel.title.startsWith(DONE_MARK)); doneClear(a);
-u.titleId = 'SSP0046'; chk('④ VMU 창 = 같은 표시(✔ VMU-SSP0046), 지우면 원래 이름', doneMark(u) === true && u.panel.title === DONE_MARK + 'VMU-SSP0046' && doneClear(u) === true && u.panel.title === 'VMU-SSP0046', u.panel.title);
+chk('③ 활성 + 포커스여도 결과 나오면 표시(2026-12-04 사용자 지시)', doneMark(a) === true && on(a)); doneClear(a);
+u.titleId = 'SSP0046'; chk('④ VMU 창 = 같은 표시(로고), 이름은 VMU-SSP0046 그대로, 지우면 원래 로고', doneMark(u) === true && on(u) && u.panel.title === 'VMU-SSP0046' && doneClear(u) === true && off(u) && u.panel.title === 'VMU-SSP0046', u.panel.title);
+{ const svg = fs.readFileSync(path.join(dir, 'media', 'vibe-done.svg'), 'utf8'); chk('⑩ 완료 로고 = 원래 로고 + 진한 회색, 검정 바탕 깜빡임(초록, 보라 아님), 이름 앞 체크 없음', DONE_MARK === '' && /<animate attributeName="opacity"[^>]*repeatCount="indefinite"/.test(svg) && svg.includes('#141414') && !svg.includes('#16A34A') && !svg.includes('#7C3AED') && svg.includes('M31 34 L58 86')); }
 panels.delete(a); panels.delete(u);
 const src = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8');
 chk('⑥ 실행 끝에 doneMark · 탭 활성에 doneClear · 창 포커스 감시 · 다음 프롬프트 시작에 doneClear', /this\.post\(\{ type: 'run', state: 'done', ok, text \}\); doneMark\(this\); \};/.test(src)

@@ -1,0 +1,29 @@
+{
+  "id": "20261204203021_SELF",
+  "at": "2026-12-04T20:30:21+09:00",
+  "ms": 1796383821725,
+  "source": "self",
+  "status": "pending",
+  "sig": "t_tobe_propose.js 에 aifill 시험 추가",
+  "title": "t_tobe_propose.js 에 aiFill 시험 추가",
+  "evidence": "aiFill 시험이 vm-tobe-propose.js --selftest 에만 있음. run_all.js 는 test/t_*.js 만 돌림",
+  "targets": [
+    "tools/VibeManager/test/t_tobe_propose.js"
+  ],
+  "before_after": "aiFill 시험 없음 → 빈 항목 0개 호출 0, 빈 항목 2개 대체 함수 1회, 도구 Read/Glob/Grep, 후보 근거와 팩 표시 확인 추가",
+  "verify": "node tools/VibeManager/test/t_tobe_propose.js tools/VibeManager. 지금 ALL PASS(aiFill 항목 없음), 반영 뒤 aiFill 항목 PASS 추가 기대",
+  "rollback": "추가한 시험 블록 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204194537_SELF",
+  "kind": "detector",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

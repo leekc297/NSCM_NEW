@@ -64,6 +64,7 @@
       "title": "UI 분석·생성·보완 (ID 필요)",
       "items": [
         {
+          "requiresAsis": true,
           "label": "🔬 AS-IS 파싱·분석",
           "desc": "Fact Pack",
           "batch": true,
@@ -80,6 +81,7 @@
           "sub_icon": "🔭"
         },
         {
+          "requiresAsis": true,
           "label": "🎥 AS-IS 실측",
           "batch": true,
           "label_en": "🎥 AS-IS Live Run",
@@ -97,16 +99,19 @@
           "hint": "AS-IS 런처를 띄워 화면 1개의 실측 전 과정을 순서대로 실행함. 환경 점검 → 기본 실측(필수 조건 최근 값) → 소스 분기 시나리오 → 버튼, 조건 값, 셀 클릭, 셀 입력 분기 실행 → Division·그룹 값 실행 → 저장 정의 초안 → TO-BE 조건 시나리오 반복 → 저장 시나리오 → 대조표. 저장 시나리오는 Doc/asislive/<ID>/save_scenario.json 이 있는 화면만 실행하고 AS-IS 개발 DB 에 저장한 뒤 원래 값으로 복원함. 24시간 안에 끝난 런처 실측은 재사용함. 결과 = Doc/asislive/<ID>, 단계별 결과 = Doc/gen/<ID>/FULLRUN.md.",
           "steps": [
             {
+              "requiresAsis": true,
               "task": "S1.liveCheck",
               "title": "AS-IS 실행 환경 점검",
               "optional": true
             },
             {
+              "requiresAsis": true,
               "task": "S1.liveRuleMap",
               "title": "관찰 문구 → TO-BE 룰 대응표 갱신",
               "optional": true
             },
             {
+              "requiresAsis": true,
               "task": "S1.liveScreen",
               "title": "런처 실측",
               "desc": "기본 실측 → 소스 분기 시나리오 → 버튼·조건 값·셀 클릭·셀 입력 분기 → Division·그룹 값 → 저장 정의 초안 → 대조",
@@ -116,6 +121,7 @@
               "okNote": "실측 단계 일부 실패 — Doc/asislive/<ID>/screen_bundle.json 의 단계별 rc"
             },
             {
+              "requiresAsis": true,
               "task": "S1.liveScen",
               "title": "TO-BE 조건 시나리오 반복",
               "desc": "TO-BE 조건을 AS-IS 화면에 넣어 재측정",
@@ -125,6 +131,7 @@
               ]
             },
             {
+              "requiresAsis": true,
               "task": "S1.liveSaveDry",
               "title": "저장 시나리오 연습",
               "desc": "저장 안 함",
@@ -134,6 +141,7 @@
               ]
             },
             {
+              "requiresAsis": true,
               "task": "S1.liveSave",
               "title": "저장 시나리오 실행",
               "desc": "저장 → 인자 포착 → 복원",
@@ -144,6 +152,7 @@
               "ifOk": "S1.liveSaveDry"
             },
             {
+              "requiresAsis": true,
               "task": "S1.liveSaveCmp",
               "title": "AS-IS↔TO-BE 저장 인자 대조",
               "optional": true,
@@ -152,11 +161,13 @@
               ]
             },
             {
+              "requiresAsis": true,
               "task": "S1.liveScenCov",
               "title": "분기 시나리오 실행 현황",
               "optional": true
             },
             {
+              "requiresAsis": true,
               "task": "S1.liveCond",
               "title": "AS-IS↔TO-BE 조회 조건 대조",
               "optional": true,
@@ -165,16 +176,19 @@
               ]
             },
             {
+              "requiresAsis": true,
               "task": "S1.liveScenCmp",
               "title": "분기별 AS-IS↔TO-BE 대조",
               "optional": true
             },
             {
+              "requiresAsis": true,
               "task": "S1.liveScenMatrix",
               "title": "그룹·Division 별 비교표",
               "optional": true
             },
             {
+              "requiresAsis": true,
               "task": "S1.liveScenSpec",
               "title": "분기 시나리오 명세",
               "desc": "전 분기",
@@ -313,6 +327,24 @@
               "ifLoopRan": "fix",
               "skipNote": "미검증 보완 반복 없음(문서 1판 그대로)",
               "late": true
+            },
+            {
+              "task": "S8.unverifiedGate",
+              "args": [
+                "${input:ids}",
+                "--gate"
+              ],
+              "title": "10. 미검증 해소 게이트(퇴행 확인 뒤)",
+              "desc": "퇴행 확인이 해소 원장에 다시 올린 열린 행이 있으면 행별 사유와 함께 오류로 끝냄 · 문서 갱신은 앞에서 끝남",
+              "late": true,
+              "ifLoopRan": "fix",
+              "skipNote": "미검증 보완 반복 없음",
+              "ifJsonGt": {
+                "file": "${root}/Doc/verify/${id}/unverified_worklist.json",
+                "key": "open",
+                "gt": 0,
+                "skipNote": "퇴행 확인 뒤 해소 원장 열린 행 없음"
+              }
             }
           ],
           "loops": {
@@ -463,6 +495,24 @@
               "ifLoopRan": "fix",
               "skipNote": "미검증 보완 반복 없음(문서 1판 그대로)",
               "late": true
+            },
+            {
+              "task": "S8.unverifiedGate",
+              "args": [
+                "${input:ids}",
+                "--gate"
+              ],
+              "title": "10. 미검증 해소 게이트(퇴행 확인 뒤)",
+              "desc": "퇴행 확인이 해소 원장에 다시 올린 열린 행이 있으면 행별 사유와 함께 오류로 끝냄 · 문서 갱신은 앞에서 끝남",
+              "late": true,
+              "ifLoopRan": "fix",
+              "skipNote": "미검증 보완 반복 없음",
+              "ifJsonGt": {
+                "file": "${root}/Doc/verify/${id}/unverified_worklist.json",
+                "key": "open",
+                "gt": 0,
+                "skipNote": "퇴행 확인 뒤 해소 원장 열린 행 없음"
+              }
             }
           ],
           "loops": {
@@ -553,6 +603,7 @@
           "hint": "CheckList 작업 뒤 사용자가 읽는 TestResultList(2026-10-30 · 지금은 별도 기능, 차후 CheckList 에 포함 예정). 1) CheckList 가 없거나 FE 소스·PKG·메타가 바뀌어 오래됐으면 E2E 포함 CheckList 전체를 먼저 실행(최신이면 건너뜀) 2) 그 결과를 Doc/테스트결과서/<ID>_<화면명>_테스트결과서_v<n>.xlsx 로 — 요약(그룹별 통과·실패·확인 필요·미검증·해당 없음) · 테스트결과(영역 → 검사 규칙 → 항목, Excel 개요로 접기 · 테스트 내역·기대·실제 상세·설명·겪는 일) · 실패 상세(캡처 포함) · 실행 테스트 · 화면 캡처 · 용어 설명. 항목·결과 분포는 같은 실행의 CheckList 와 1:1.",
           "steps": [
             {
+              "requiresAsis": true,
               "task": "S1.live",
               "title": "AS-IS 실측",
               "desc": "런처 구동 → 화면 열기·조회·캡처·호출 수집 — 실측이 없을 때만",
@@ -650,6 +701,7 @@
           "hint": "화면 ID 하나로 문서를 끝까지 — 생성 절차는 거치지 않는다(이 PC·다른 PC 에서 이미 만든 UI 도 그대로 문서화). AS-IS 파싱(없을 때만) → 문서 사전 준비(TO-BE 파싱·TO-BE 메타를 소스보다 오래됐으면 다시) → 분석서·설계서·테스트 MD(Agent) → 대조표(없을 때만) → Excel(화면설계서·UI분석서·TestCases4·대조표, Doc/화면설계서 · Doc/화면분석서 · Doc/단위테스트, 버전 +1)",
           "steps": [
             {
+              "requiresAsis": true,
               "task": "S1.packone",
               "title": "AS-IS 파싱",
               "desc": "Fact Pack — 없을 때만",
@@ -662,6 +714,7 @@
               }
             },
             {
+              "requiresAsis": true,
               "task": "S1.live",
               "title": "AS-IS 실측",
               "desc": "런처 구동 → 화면 열기·조회·캡처·호출 수집 — 실측이 없을 때만",
@@ -681,6 +734,7 @@
               "desc": "분석서·설계서·테스트 MD, Agent"
             },
             {
+              "requiresAsis": true,
               "task": "S1.recon",
               "title": "대조표 갱신",
               "desc": "이 화면 행이 없을 때만",
@@ -1529,6 +1583,7 @@
           "confirm": "화면 ID 하나로 파싱 → 문서(MD) → 새 화면 pipeline 7단계(골격·등록SQL·PKG·FE수선·PKG이식·E2E스펙·대조표) → CheckList(E2E 포함) → 🧯 오류분 자동 보완(Claude · fixlist 조치 필요 행) → CheckList 재판정(조치 필요가 남으면 보완·재판정 반복, 최대 2회) → 문서 Excel 을 순서대로 실행합니다. 실패 단계에서 중단, FULLRUN.md 기록.",
           "steps": [
             {
+              "requiresAsis": true,
               "task": "S1.packone",
               "title": "AS-IS 파싱·분석",
               "desc": "Fact Pack",
@@ -1538,16 +1593,19 @@
               }
             },
             {
+              "requiresAsis": true,
               "task": "S1.liveCheck",
               "title": "AS-IS 실행 환경 점검",
               "optional": true
             },
             {
+              "requiresAsis": true,
               "task": "S1.liveRuleMap",
               "title": "관찰 문구 → TO-BE 룰 대응표 갱신",
               "optional": true
             },
             {
+              "requiresAsis": true,
               "task": "S1.liveScreen",
               "title": "AS-IS 런처 실측",
               "desc": "기본 실측 → 소스 분기 시나리오 → 버튼·조건 값·셀 클릭·셀 입력 분기 → Division·그룹 값 → 저장 정의 초안 → 대조 · 24시간 안의 정상 실측은 재사용",
@@ -1687,6 +1745,7 @@
               "use": "unverifiedLoop"
             },
             {
+              "requiresAsis": true,
               "task": "S1.liveScen",
               "title": "AS-IS 실측 보강: TO-BE 조건 시나리오 반복",
               "desc": "TO-BE 조건을 AS-IS 화면에 넣어 재측정 · 생성 화면 CheckList 뒤",
@@ -1696,6 +1755,7 @@
               ]
             },
             {
+              "requiresAsis": true,
               "task": "S1.liveSaveDry",
               "title": "AS-IS 실측 보강: 저장 시나리오 연습",
               "desc": "저장 안 함 · 생성 화면 CheckList 뒤",
@@ -1705,6 +1765,7 @@
               ]
             },
             {
+              "requiresAsis": true,
               "task": "S1.liveSave",
               "title": "AS-IS 실측 보강: 저장 시나리오 실행",
               "desc": "저장 → 인자 포착 → 복원 · 생성 화면 CheckList 뒤",
@@ -1717,7 +1778,11 @@
             {
               "claudeOf": "🧯 자동 보완",
               "title": "생성 화면 자동 보완",
-              "desc": "Claude · 게이트·CheckList·대조표·As-is 원문 기준, 찾아서 끝까지"
+              "desc": "Claude · 게이트·CheckList·대조표·As-is 원문 기준, 찾아서 끝까지 · 끝나면 화면 최종 게이트(UI/DB MODE 만, 막힌 항목 보완 최대 2회)",
+              "gate": {
+                "task": "S5.finalId",
+                "rounds": 2
+              }
             },
             {
               "task": "S8.verify",
@@ -1733,7 +1798,11 @@
               },
               "okCodes": [
                 10
-              ]
+              ],
+              "gate": {
+                "task": "S5.finalId",
+                "rounds": 0
+              }
             },
             {
               "use": "unverifiedLoop"
@@ -1761,6 +1830,7 @@
           ]
         },
         {
+          "requiresAsis": true,
           "label": "🧩 새 화면 (from AS-IS) → 개발부터 테스트까지",
           "batch": true,
           "label_en": "🧩 New Screen (from AS-IS) → build through test",
@@ -1785,6 +1855,7 @@
           "confirm": "파싱·AS-IS 분석을 제외하고 새 화면 pipeline 7단계 → CheckList(E2E 포함) → 🧯 오류분 자동 보완(Claude) → CheckList 재판정(조치 필요가 남으면 보완·재판정 반복, 최대 2회) → 문서 Excel 을 순서대로 실행합니다.",
           "steps": [
             {
+              "requiresAsis": true,
               "task": "S1.packone",
               "title": "AS-IS 파싱·분석",
               "desc": "Fact Pack",
@@ -1794,16 +1865,19 @@
               }
             },
             {
+              "requiresAsis": true,
               "task": "S1.liveCheck",
               "title": "AS-IS 실행 환경 점검",
               "optional": true
             },
             {
+              "requiresAsis": true,
               "task": "S1.liveRuleMap",
               "title": "관찰 문구 → TO-BE 룰 대응표 갱신",
               "optional": true
             },
             {
+              "requiresAsis": true,
               "task": "S1.liveScreen",
               "title": "AS-IS 런처 실측",
               "desc": "기본 실측 → 소스 분기 시나리오 → 버튼·조건 값·셀 클릭·셀 입력 분기 → Division·그룹 값 → 저장 정의 초안 → 대조 · 24시간 안의 정상 실측은 재사용",
@@ -1938,6 +2012,7 @@
               "use": "unverifiedLoop"
             },
             {
+              "requiresAsis": true,
               "task": "S1.liveScen",
               "title": "AS-IS 실측 보강: TO-BE 조건 시나리오 반복",
               "desc": "TO-BE 조건을 AS-IS 화면에 넣어 재측정 · 생성 화면 CheckList 뒤",
@@ -1947,6 +2022,7 @@
               ]
             },
             {
+              "requiresAsis": true,
               "task": "S1.liveSaveDry",
               "title": "AS-IS 실측 보강: 저장 시나리오 연습",
               "desc": "저장 안 함 · 생성 화면 CheckList 뒤",
@@ -1956,6 +2032,7 @@
               ]
             },
             {
+              "requiresAsis": true,
               "task": "S1.liveSave",
               "title": "AS-IS 실측 보강: 저장 시나리오 실행",
               "desc": "저장 → 인자 포착 → 복원 · 생성 화면 CheckList 뒤",
@@ -1968,7 +2045,11 @@
             {
               "claudeOf": "🧯 자동 보완",
               "title": "생성 화면 자동 보완",
-              "desc": "Claude · 게이트·CheckList·대조표·As-is 원문 기준, 찾아서 끝까지"
+              "desc": "Claude · 게이트·CheckList·대조표·As-is 원문 기준, 찾아서 끝까지 · 끝나면 화면 최종 게이트(UI/DB MODE 만, 막힌 항목 보완 최대 2회)",
+              "gate": {
+                "task": "S5.finalId",
+                "rounds": 2
+              }
             },
             {
               "task": "S8.verify",
@@ -1984,7 +2065,11 @@
               },
               "okCodes": [
                 10
-              ]
+              ],
+              "gate": {
+                "task": "S5.finalId",
+                "rounds": 0
+              }
             },
             {
               "use": "unverifiedLoop"
@@ -2171,7 +2256,11 @@
             {
               "claudeOf": "🧯 자동 보완",
               "title": "생성 화면 자동 보완",
-              "desc": "Claude · 게이트·CheckList·대조표·As-is 원문 기준, 찾아서 끝까지"
+              "desc": "Claude · 게이트·CheckList·대조표·As-is 원문 기준, 찾아서 끝까지 · 끝나면 화면 최종 게이트(UI/DB MODE 만, 막힌 항목 보완 최대 2회)",
+              "gate": {
+                "task": "S5.finalId",
+                "rounds": 2
+              }
             },
             {
               "task": "S8.verify",
@@ -2187,7 +2276,11 @@
               },
               "okCodes": [
                 10
-              ]
+              ],
+              "gate": {
+                "task": "S5.finalId",
+                "rounds": 0
+              }
             },
             {
               "use": "unverifiedLoop"
@@ -2436,6 +2529,7 @@
           "confirm": "CheckList(최신이 아닐 때만) → 🧯 오류분 자동 보완(Claude · 골격 재생성 금지 · 작업 모드 범위) → CheckList 재판정(조치 필요가 남으면 보완·재판정 반복, 최대 2회) → 문서 Excel 을 순서대로 실행합니다.",
           "steps": [
             {
+              "requiresAsis": true,
               "task": "S1.live",
               "title": "AS-IS 실측",
               "desc": "런처 구동 → 화면 열기·조회·캡처·호출 수집 — 실측이 없을 때만",
@@ -2494,7 +2588,11 @@
               },
               "okCodes": [
                 10
-              ]
+              ],
+              "gate": {
+                "task": "S5.finalId",
+                "rounds": 0
+              }
             },
             {
               "use": "unverifiedLoop"
@@ -2694,6 +2792,7 @@
           "label_en": "📑 Search Condition Standard (SCP·SSP)"
         },
         {
+          "requiresAsis": true,
           "label": "🧾 대조표 검증 커버리지 (전 화면)",
           "kind": "open",
           "path": "${root}\\Doc\\verify\\_trace_all.md",
@@ -2708,6 +2807,7 @@
           "label_en": "📊 Agent Gate Summary"
         },
         {
+          "requiresAsis": true,
           "label": "📂 산출물 폴더 (Doc/asisfacts)",
           "kind": "command",
           "command": "vibeManager.openOutputFolder",
@@ -2826,6 +2926,7 @@
           "sub_icon": "🧱"
         },
         {
+          "requiresAsis": true,
           "label": "▶ AS-IS IIS & Launcher Start",
           "label_en": "▶ AS-IS IIS & Launcher Start",
           "kind": "multi",
@@ -2839,6 +2940,7 @@
           "sub_icon": "📦"
         },
         {
+          "requiresAsis": true,
           "label": "🖥 AS-IS IIS Start",
           "label_en": "🖥 AS-IS IIS Start",
           "kind": "terminal",
@@ -2854,6 +2956,7 @@
           "sub_icon": "📦"
         },
         {
+          "requiresAsis": true,
           "label": "🪟 AS-IS Launcher",
           "label_en": "🪟 AS-IS Launcher",
           "kind": "app",
@@ -2927,12 +3030,14 @@
       "area": "common",
       "items": [
         {
+          "requiresAsis": true,
           "label": "🔌 DB 접속 (.env.asis)",
           "kind": "open",
           "path": "${root}\\.env.asis",
           "label_en": "🔌 DB Connection (.env.asis)"
         },
         {
+          "requiresAsis": true,
           "label": "🗄️ AS-IS (asisfacts.json)",
           "kind": "open",
           "path": "${root}\\tools\\AsisFacts\\asisfacts.json",
@@ -3026,6 +3131,7 @@
           "task": "S8.vmoRerun"
         },
         {
+          "requiresAsis": true,
           "label": "🖥️ AS-IS 실측 화면 (창 없이 실행 / 창 띄우기 / 녹화 / 캡처)",
           "kind": "task",
           "task": "S8.asisView",

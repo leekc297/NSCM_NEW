@@ -1,0 +1,196 @@
+{
+  "factpack_ext_version": "v1",
+  "pack": "powerbuilder",
+  "axis": "asisLang",
+  "base_contract": "Doc/vm_multi_project/p0/factpack_v1.json",
+  "base_contract_rule": "factpack_v1.json 의 공통 열과 kinds 는 고치지 않음. 여기 정의는 PowerBuilder 원천을 쓰는 프로젝트만 생성함",
+  "made_at": "2026-12-04 23:17:18",
+  "evidence": [
+    "Doc/vm_multi_project/p0/pb_gap.md:151~161 계약 보완 후보 6건",
+    "Doc/VM_MULTI_PROJECT_PLAN_20261202.md:114 NSCM 전용 열은 확장 열로 분리"
+  ],
+  "column_classes": {
+    "확장_PowerBuilder": "PowerBuilder 내보낸 소스(srd, srw, sru, srf, sra)에서 뽑는 열. PowerBuilder 원천 프로젝트만 생성함"
+  },
+  "modes": {
+    "new": "새 종류. 파일을 새로 만듦",
+    "extend": "기존 종류(base_kind)의 헤더 뒤에 add_columns 를 붙임. 기존 열 순서와 이름은 그대로 둠",
+    "kind_value": "기존 종류의 열(column)에 값(values)을 추가함. 헤더는 add_columns 만 붙임"
+  },
+  "candidates": [
+    { "n": 1, "title": "DataWindow 객체 종류 신설(판, 테이블 열 dbname, key, update, retrieve SQL, arguments, 저장 대상, updatewhere)", "evidence": "pb_gap.md 3.1, 3.2, 3.3", "kinds": ["dw_objects.csv", "dw_columns.csv"] },
+    { "n": 2, "title": "DataWindow 속성 식, 계산 열 식 종류 신설", "evidence": "dw_cm_check_list_010.srd:136, dw_hr_master_050.srd:58", "kinds": ["dw_expressions.csv"] },
+    { "n": 3, "title": "화면별 members.csv, controls.csv 에 조상 열 추가와 조상 스크립트 펼침", "evidence": "pb_gap.md 3.4, 3.5", "kinds": ["members.csv", "controls.csv"] },
+    { "n": 4, "title": "events.csv 에 사용자 이벤트 메시지(pbm_*)와 call super 순서 열 추가", "evidence": "uo_calendar.sru:18, w_cm_master_070.srw:136", "kinds": ["events.csv"] },
+    { "n": 5, "title": "임베디드 SQL 을 endpoints.csv kind 값으로 추가(호스트 변수 목록 포함)", "evidence": "w_cm_master_070.srw:165, f_get_close_ymd.srf:16", "kinds": ["endpoints.csv"] },
+    { "n": 6, "title": "창과 srd 연결 종류 신설(dataobject 정적 지정, 실행 중 지정)", "evidence": "w_cm_master_070.srw:133, uo_calendar.sru:36", "kinds": ["dw_links.csv"] }
+  ],
+  "deferred": [
+    { "title": "메뉴 소스(srm), 데이터 파이프라인(srp), 빌드 설정(srj) 종류", "evidence": "pb_gap.md:161, 3.7, 3.9, 3.10", "reason": "pb_gap.md 5절에 범위 결정 필요로 적힘. 이번 정의에 넣지 않음" }
+  ],
+  "kinds": [
+    {
+      "kind": "dw_objects.csv",
+      "mode": "new",
+      "candidate": 1,
+      "scope": "top",
+      "path_pattern": "Doc/asisfacts/dw_objects.csv",
+      "source_ext": ["srd"],
+      "row_unit": "srd 파일 1개 = 1행",
+      "header": ["file", "dw_name", "release", "processing", "source_kind", "retrieve_sql", "retrieve_line", "arguments", "update_table", "updatewhere", "updatekeyinplace", "update_line"],
+      "columns": [
+        { "name": "file", "class": "공통", "basis": "위치 열" },
+        { "name": "dw_name", "class": "확장_PowerBuilder", "basis": "srd 파일 이름(확장자 뺌). 창의 dataobject 값과 맞춤" },
+        { "name": "release", "class": "확장_PowerBuilder", "basis": "1행 release N; 의 N. pb_gap.md 2절 분포 10.5 2,235건, 8 115건, 5 2건" },
+        { "name": "processing", "class": "확장_PowerBuilder", "basis": "datawindow(processing=N) 값. d_dw2xls_object_sort.srd:2" },
+        { "name": "source_kind", "class": "확장_PowerBuilder", "basis": "retrieve 있음 = retrieve, 없음 = external. d_dw2xls_object_sort.srd:6" },
+        { "name": "retrieve_sql", "class": "확장_PowerBuilder", "basis": "retrieve=\"...\" 원문. dw_hr_master_050.srd:20" },
+        { "name": "retrieve_line", "class": "확장_PowerBuilder", "basis": "retrieve= 시작 줄" },
+        { "name": "arguments", "class": "확장_PowerBuilder", "basis": "arguments=((이름, 자료형), ...) 를 이름:자료형 세미콜론 목록으로. dw_hr_master_050.srd:38" },
+        { "name": "update_table", "class": "확장_PowerBuilder", "basis": "update=\"테이블\" 저장 대상. dw_cm_check_list_010.srd:63. pb_gap.md 4절 667건" },
+        { "name": "updatewhere", "class": "확장_PowerBuilder", "basis": "updatewhere=0|1|2 갱신 WHERE 방식" },
+        { "name": "updatekeyinplace", "class": "확장_PowerBuilder", "basis": "updatekeyinplace=yes|no" },
+        { "name": "update_line", "class": "확장_PowerBuilder", "basis": "update= 줄" }
+      ]
+    },
+    {
+      "kind": "dw_columns.csv",
+      "mode": "new",
+      "candidate": 1,
+      "scope": "top",
+      "path_pattern": "Doc/asisfacts/dw_columns.csv",
+      "source_ext": ["srd"],
+      "row_unit": "table(column=(...)) 항목 1개 = 1행",
+      "header": ["file", "dw_name", "line", "seq", "name", "type", "dbname", "key", "update", "updatewhereclause", "initial", "values"],
+      "columns": [
+        { "name": "file", "class": "공통", "basis": "위치 열" },
+        { "name": "dw_name", "class": "확장_PowerBuilder", "basis": "dw_objects.csv 와 잇는 키" },
+        { "name": "line", "class": "공통", "basis": "위치 열" },
+        { "name": "seq", "class": "확장_PowerBuilder", "basis": "column= 순번(1부터). 조회 SQL 열 순서와 맞춤" },
+        { "name": "name", "class": "확장_PowerBuilder", "basis": "name= 값. dw_cm_check_list_010.srd:7" },
+        { "name": "type", "class": "확장_PowerBuilder", "basis": "type= 값(long, char(N), decimal(N), datetime 등)" },
+        { "name": "dbname", "class": "확장_PowerBuilder", "basis": "dbname=\"테이블.열\". dw_hr_master_050.srd:7" },
+        { "name": "key", "class": "확장_PowerBuilder", "basis": "key=yes 이면 Y, 없으면 빈 값" },
+        { "name": "update", "class": "확장_PowerBuilder", "basis": "update=yes|no" },
+        { "name": "updatewhereclause", "class": "확장_PowerBuilder", "basis": "updatewhereclause=yes|no" },
+        { "name": "initial", "class": "확장_PowerBuilder", "basis": "initial= 기본값" },
+        { "name": "values", "class": "확장_PowerBuilder", "basis": "values= 코드 목록 원문" }
+      ]
+    },
+    {
+      "kind": "dw_expressions.csv",
+      "mode": "new",
+      "candidate": 2,
+      "scope": "top",
+      "path_pattern": "Doc/asisfacts/dw_expressions.csv",
+      "source_ext": ["srd"],
+      "row_unit": "속성 식 1개 또는 compute 열 1개 = 1행",
+      "header": ["file", "dw_name", "line", "object", "object_type", "prop", "expr_kind", "default_value", "expression", "ref_columns"],
+      "columns": [
+        { "name": "file", "class": "공통", "basis": "위치 열" },
+        { "name": "dw_name", "class": "확장_PowerBuilder", "basis": "dw_objects.csv 와 잇는 키" },
+        { "name": "line", "class": "공통", "basis": "위치 열" },
+        { "name": "object", "class": "확장_PowerBuilder", "basis": "식을 단 column, compute, text 객체 name" },
+        { "name": "object_type", "class": "확장_PowerBuilder", "basis": "column | compute | text | 기타 객체 형식" },
+        { "name": "prop", "class": "확장_PowerBuilder", "basis": "color, background.color, visible, protect, expression 등 속성 이름" },
+        { "name": "expr_kind", "class": "확장_PowerBuilder", "basis": "prop_expr = 기본값~t식 형태 속성 식(pb_gap.md 4절 570건), computed = compute 객체 expression=" },
+        { "name": "default_value", "class": "확장_PowerBuilder", "basis": "~t 앞 값. dw_cm_check_list_010.srd:136 의 33554432" },
+        { "name": "expression", "class": "확장_PowerBuilder", "basis": "식 원문. dw_hr_master_050.srd:58" },
+        { "name": "ref_columns", "class": "확장_PowerBuilder", "basis": "식이 읽는 열 이름 세미콜론 목록. dw_columns.csv name 과 맞춤" }
+      ]
+    },
+    {
+      "kind": "members.csv",
+      "mode": "extend",
+      "candidate": 3,
+      "base_kind": "members.csv",
+      "scope": "screen",
+      "path_pattern": "Doc/asisfacts/screens/<화면ID>/members.csv",
+      "source_ext": ["srw", "sru", "srf", "srs", "sra"],
+      "add_columns": [
+        { "name": "ancestor", "class": "확장_PowerBuilder", "basis": "global type X from Y 의 Y. w_cm_master_070.srw:2, uo_calendar.sru:2" },
+        { "name": "ancestor_chain", "class": "확장_PowerBuilder", "basis": "조상을 끝까지 따라간 목록(가까운 순, 세미콜론). w_cm_master_070 → w_common_r12 → ..." },
+        { "name": "inherited_from", "class": "확장_PowerBuilder", "basis": "조상 스크립트를 펼쳐 넣은 행이면 조상 파일 이름, 자기 정의면 빈 값" },
+        { "name": "owner_kind", "class": "확장_PowerBuilder", "basis": "window | userobject | function | structure | application. 화면 소속 없는 전역 함수(f_get_close_ymd.srf:5)와 전역 변수(partnererp.sra:11) 구분" }
+      ],
+      "expand_rule": "조상 파일의 멤버와 이벤트 스크립트를 자식 화면 행으로 펼치고 inherited_from 에 조상 파일을 적음. w_common_r12.srw:157 ue_retrieve 같은 조상 동작이 자식 화면 Fact Pack 에 들어옴"
+    },
+    {
+      "kind": "controls.csv",
+      "mode": "extend",
+      "candidate": 3,
+      "base_kind": "controls.csv",
+      "scope": "screen",
+      "path_pattern": "Doc/asisfacts/screens/<화면ID>/controls.csv",
+      "source_ext": ["srw", "sru"],
+      "add_columns": [
+        { "name": "ancestor", "class": "확장_PowerBuilder", "basis": "type X from Y`X within Z 의 Y. w_cm_master_070.srw:90" },
+        { "name": "inherited", "class": "확장_PowerBuilder", "basis": "조상에서 물려받은 컨트롤이면 Y, 자기 정의면 N" },
+        { "name": "ancestor_file", "class": "확장_PowerBuilder", "basis": "컨트롤을 처음 정의한 조상 파일(w_common_r12.srw 등)" }
+      ]
+    },
+    {
+      "kind": "events.csv",
+      "mode": "extend",
+      "candidate": 4,
+      "base_kind": "events.csv",
+      "scope": "screen",
+      "path_pattern": "Doc/asisfacts/screens/<화면ID>/events.csv",
+      "source_ext": ["srw", "sru", "srm"],
+      "op_values_add": ["pb_event"],
+      "add_columns": [
+        { "name": "pbm_event", "class": "확장_PowerBuilder", "basis": "event 이름 pbm_* 의 시스템 메시지. uo_calendar.sru:18 pbm_dwnkey. 없으면 빈 값" },
+        { "name": "call_super", "class": "확장_PowerBuilder", "basis": "before = 스크립트 첫 문장이 call super, after = 끝에 있음, middle = 중간, none = 없음, override = 조상 스크립트 끔. w_cm_master_070.srw:136" },
+        { "name": "super_line", "class": "확장_PowerBuilder", "basis": "call super:: 줄. 없으면 빈 값" },
+        { "name": "ancestor_handler", "class": "확장_PowerBuilder", "basis": "call super 가 부르는 조상 파일:줄. w_common_r12.srw:157" },
+        { "name": "dynamic_target", "class": "확장_PowerBuilder", "basis": "triggerevent, postevent 의 문자열 이벤트 이름. 받는 창이 실행 때 정해지면 runtime. m_favmenu.srm:56" }
+      ]
+    },
+    {
+      "kind": "endpoints.csv",
+      "mode": "kind_value",
+      "candidate": 5,
+      "base_kind": "endpoints.csv",
+      "scope": "screen",
+      "path_pattern": "Doc/asisfacts/screens/<화면ID>/endpoints.csv",
+      "source_ext": ["srw", "srf", "sru", "sra"],
+      "column": "kind",
+      "values": [
+        { "value": "embedded_sql", "basis": "SELECT INTO, UPDATE SET, INSERT INTO, DELETE FROM 문장. w_cm_master_070.srw:165, f_get_close_ymd.srf:16. pb_gap.md 4절 srw 402, srf 64, sru 2, sra 1건" },
+        { "value": "embedded_cursor", "basis": "DECLARE 커서, DECLARE 프로시저 뒤 EXECUTE/FETCH" },
+        { "value": "dw_retrieve", "basis": "DataWindow 객체 retrieve SQL. dw_objects.csv retrieve_sql 과 잇고 member, line 은 retrieve() 호출 위치" }
+      ],
+      "add_columns": [
+        { "name": "host_vars", "class": "확장_PowerBuilder", "basis": ":변수 목록(세미콜론). w_cm_master_070.srw:165 의 :ls_max_time" },
+        { "name": "host_var_dirs", "class": "확장_PowerBuilder", "basis": "host_vars 와 같은 순서로 in | out(INTO 뒤) 표시" },
+        { "name": "sql_verb", "class": "확장_PowerBuilder", "basis": "SELECT | UPDATE | INSERT | DELETE | DECLARE | EXECUTE | FETCH" },
+        { "name": "stmt_end_line", "class": "확장_PowerBuilder", "basis": "문장 끝(;) 줄. 줄을 나눠 쓴 문장(partnererp.sra:238~239)은 문장 단위로 읽음" },
+        { "name": "transaction", "class": "확장_PowerBuilder", "basis": "USING 절 트랜잭션 객체. 없으면 sqlca. partnererp.sra:4 global uo_procedure sqlca" },
+        { "name": "owner_kind", "class": "확장_PowerBuilder", "basis": "window | userobject | function | application. 화면 소속 없는 전역 함수, 응용 객체 SQL 구분" }
+      ]
+    },
+    {
+      "kind": "dw_links.csv",
+      "mode": "new",
+      "candidate": 6,
+      "scope": "screen",
+      "path_pattern": "Doc/asisfacts/screens/<화면ID>/dw_links.csv",
+      "source_ext": ["srw", "sru"],
+      "row_unit": "dataobject 지정 1곳 = 1행",
+      "header": ["variant", "file", "class", "member", "line", "control", "control_kind", "dataobject", "link_kind", "dw_file", "inherited_from"],
+      "columns": [
+        { "name": "variant", "class": "공통", "basis": "위치 열" },
+        { "name": "file", "class": "공통", "basis": "위치 열" },
+        { "name": "class", "class": "공통", "basis": "위치 열" },
+        { "name": "member", "class": "공통", "basis": "위치 열. 정적 지정이면 빈 값" },
+        { "name": "line", "class": "공통", "basis": "위치 열" },
+        { "name": "control", "class": "확장_PowerBuilder", "basis": "DataWindow 컨트롤 이름 또는 DataStore 변수 이름(dw_t1, lds_1)" },
+        { "name": "control_kind", "class": "확장_PowerBuilder", "basis": "datawindow | datastore | datawindowchild" },
+        { "name": "dataobject", "class": "확장_PowerBuilder", "basis": "지정한 srd 이름. 문자열 상수가 아니면 식 원문" },
+        { "name": "link_kind", "class": "확장_PowerBuilder", "basis": "static = 컨트롤 정의 string dataobject = (w_cm_master_070.srw:133), runtime = 스크립트 .DataObject = (uo_calendar.sru:36)" },
+        { "name": "dw_file", "class": "확장_PowerBuilder", "basis": "dataobject 와 맞는 srd 파일. 못 찾으면 미해결" },
+        { "name": "inherited_from", "class": "확장_PowerBuilder", "basis": "조상 창에서 지정했으면 조상 파일, 아니면 빈 값" }
+      ]
+    }
+  ]
+}

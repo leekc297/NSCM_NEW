@@ -1,0 +1,36 @@
+{
+  "pack": "db-first",
+  "name": "db-first",
+  "axis": "devMode",
+  "label": "개발 방식(DB 객체 우선)",
+  "contract_version": "v1",
+  "contract_ref": "tools/packs/contract_v1.json",
+  "provides": ["devMode"],
+  "requires": [],
+  "entry": { "py": "contract.py", "js": "contract.js" },
+  "selftest": "selftest.js",
+  "nscm_impl": "tools/Harness/harness.json repairScope(DB_ONLY, DB_FE)",
+  "scope_source": { "file": "tools/Harness/harness.json", "key": "repairScope" },
+  "scopes": {
+    "DB_ONLY": {
+      "label": "DB MODE",
+      "edit": ["db:objects", "db:meta", "Doc/verify/<화면ID>/FE_GUIDE_<YYYYMMDD_HHMM>.md"],
+      "guideOnly": ["nscm-fe", "nscm-be"]
+    },
+    "DB_FE": {
+      "label": "UI/DB MODE",
+      "edit": ["db:objects", "db:meta", "Doc/verify/<화면ID>/FE_GUIDE_<YYYYMMDD_HHMM>.md", "nscm-fe", "nscm-be"],
+      "guideOnly": []
+    }
+  },
+  "scopes_note": "db:objects = PKG, SP, 뷰, 테이블 등 DB 객체. db:meta = 화면 메타(메뉴, 버튼, 컬럼 메타). JS, PY 계약이 이 표 하나를 같이 읽음",
+  "members": [
+    { "path": ".claude/hooks/check-work-mode.ps1", "role": "DB_ONLY 때 nscm-fe, nscm-be 쓰기 차단(실행 hook)", "edit": false, "note": "목록만 올림. 이 팩은 고치지 않음(실행 hook 은 승인 대상)" }
+  ],
+  "functions": {
+    "scope": "scope_source 파일의 repairScope 값. scopes 표에 없는 값이거나 파일이 없으면 null(미검증)",
+    "allowedTargets": "scopes 표에서 {edit, guideOnly} 반환. 표에 없는 작업 모드면 null(미검증)"
+  },
+  "written_at": "2026-12-04",
+  "proposal": "20261204080747_SELF"
+}

@@ -1,0 +1,194 @@
+{
+  "id": "20261204230930_SELF",
+  "at": "2026-12-04T23:09:30+09:00",
+  "ms": 1796393370652,
+  "source": "self",
+  "status": "applied",
+  "sig": "tanstack table vn 프로브 팩",
+  "title": "tanstack-table-v8 프로브 팩",
+  "evidence": "contract_v1.json:82~93 tobeProbe grid, cond, button, popup · SAMWON components/data-grid/DataGrid.tsx useReactTable",
+  "targets": [
+    "tools/packs/tobe-grid/tanstack-table-v8/pack.json (신규)",
+    "tools/packs/tobe-grid/tanstack-table-v8/contract.js (신규)",
+    "tools/packs/tobe-grid/tanstack-table-v8/selftest.js (신규)",
+    "tools/packs/tobe-grid/tanstack-table-v8/fixtures/ (신규)"
+  ],
+  "before_after": "팩 없음 → DataGrid.tsx DOM 기준 grid(rows, cell, setCell, select), cond(search-form), button, popup(LookupPopup) 함수. 시험은 정적 HTML 표본",
+  "verify": "node selftest.js : 반영 전 없음 → 반영 뒤 4함수 PASS. SAMWON 실화면 실행은 P8",
+  "rollback": "폴더 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T11:37:59+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T11:40:10+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 232/235개 파일 통과(PASS 5830, FAIL 10)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261205_self1138"
+    },
+    {
+      "at": "2026-12-05T11:40:14+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 11:48:06",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T11:51:39+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_packs.js 78.6초 · 다시 실패 1건"
+    },
+    {
+      "at": "2026-12-05T11:51:41+09:00",
+      "by": "VMO",
+      "what": "게이트 도중 다른 작업이 바꾼 파일 1개: tools/VibeManager/WORKLOG.md"
+    },
+    {
+      "at": "2026-12-05T11:51:41+09:00",
+      "by": "VMO",
+      "what": "대상 밖 새 파일 1개 치움(이름 끝 .bak_failed_20261204230930_SELF): tools/packs/tobe-grid/tanstack-table-v8/fixtures/samwon_screen.html"
+    },
+    {
+      "at": "2026-12-05T11:51:41+09:00",
+      "by": "VMO",
+      "what": "게이트 판정 보류. 반영 중에 AI 가 고치지 않은 파일이 바뀜(다른 작업): tools/Harness/plan_state.json, tools/VibeManager/WORKLOG.md · 새로 어긋난 항목 1건은 개선안 실패로 세지 않음 · 대상 파일 3개 되돌림 · 10분 뒤 다시 시도"
+    },
+    {
+      "at": "2026-12-05T12:25:18+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T12:27:26+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 233/236개 파일 통과(PASS 5838, FAIL 10)(시험 다시 잼: 앞 S2 결과 fail), 정의 정합 통과 · 반영 전부터 어긋난 항목 3건 · 백업 태그 20261205_self1225"
+    },
+    {
+      "at": "2026-12-05T12:27:29+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 12:33:14",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T12:35:20+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 88개 파일 통과, 시험 233/236개 파일 통과(PASS 5838, FAIL 11), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 12:35:22",
+      "by": "VMO",
+      "what": "기존 안에 더한 추가 항목 2건: 20261204233834_SELF, 20261204233834_SELF"
+    },
+    {
+      "at": "2026-12-05T12:35:22+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v2 SAMWON 실화면 실행은 P8 (SAMWON 실화면 실행은 개선안 verify 문구대로 P8 단계 항목. SAMWON 서버 기동과 실화면 대)"
+    },
+    {
+      "at": "2026-12-05T12:35:22+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건, 실행 못 함 1건. 반영 전: 팩 폴더에 pack.json, contract.js, selftest.js 없음(12:27 Glob, fixtures 에 앞 시도 사본 .bak_failed 1개만) → 반영 뒤: node --check contract.js, selftest.js 통과(12:32:32 SYNTAX_OK) · node selftest.js ALL PASS 7/7 · 2.0s 종료 코드 0 · node tools/packs/selftest_all.js --only tanstack-table-v8 12:32:41 run code 0 pass  · 변경 4개 파일 · 대상 목록 밖 변경 1개: tools/packs/tobe-grid/tanstack-table-v8/fixtures/samwon_screen.html",
+      "log": ".vibe\\logs\\2026-12-05T12-27-31_claude_orch.log",
+      "sec": 341,
+      "costUsd": 2.4507872000000006,
+      "files": [
+        "tools/packs/tobe-grid/tanstack-table-v8/contract.js",
+        "tools/packs/tobe-grid/tanstack-table-v8/fixtures/samwon_screen.html",
+        "tools/packs/tobe-grid/tanstack-table-v8/pack.json",
+        "tools/packs/tobe-grid/tanstack-table-v8/selftest.js"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxx",
+  "kind": "fix",
+  "waitNote": "다른 작업과 겹쳐 10분 뒤 다시(tools/Harness/plan_state.json, tools/VibeManager/WORKLOG.md)",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 2,
+  "autoMs": 1796441116836,
+  "autoFp": "6079574b27",
+  "applyStartMs": 1796441249893,
+  "aiEndMs": 1796441591615,
+  "verifyJudge": {
+    "at": "2026-12-05T12:33:14+09:00",
+    "verified": true,
+    "text": "실행 통과 1건, 실행 못 함 1건",
+    "why": ""
+  },
+  "autoWaitMs": 1796439701623,
+  "postChecks": [
+    {
+      "n": 2,
+      "text": "SAMWON 실화면 실행은 P8",
+      "why": "SAMWON 실화면 실행은 개선안 verify 문구대로 P8 단계 항목. SAMWON 서버 기동과 실화면 대상이 이번 범위 밖",
+      "status": "open",
+      "at": "2026-12-05T12:33:14+09:00"
+    }
+  ],
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 88개 파일 통과, 시험 233/236개 파일 통과(PASS 5838, FAIL 11), 정의 정합 통과"
+  },
+  "selfTag": "20261205_self1225",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796441720624,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/packs/tobe-grid/tanstack-table-v8/selftest.js 2026-12-05 12:32 · PASS T1 pack.json(이름 비교 오류 1 대상 밖, 그 밖 오류 0) · PASS T2 계약 함수 grid(rows,cell,setCell,select) cond(get,set) button(exists,enabled,click) popup(open,rows,pick,close) 없음 0 · PASS T3 SAMWON 원본 DOM 표지 23개 없음 0 · PASS grid · PASS cond · PASS button · PASS popup · ALL PASS 7/7 · 2.0s, 종료 코드 0"
+      },
+      {
+        "n": 2,
+        "result": "blocked",
+        "note": "SAMWON 실화면 실행은 개선안 verify 문구대로 P8 단계 항목. SAMWON 서버 기동과 실화면 대상이 이번 범위 밖"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/tobe-grid/tanstack-table-v8/pack.json",
+      "tools/packs/tobe-grid/tanstack-table-v8/contract.js",
+      "tools/packs/tobe-grid/tanstack-table-v8/selftest.js",
+      "tools/packs/tobe-grid/tanstack-table-v8/fixtures/samwon_screen.html"
+    ],
+    "verify_result": "반영 전: 팩 폴더에 pack.json, contract.js, selftest.js 없음(12:27 Glob, fixtures 에 앞 시도 사본 .bak_failed 1개만) → 반영 뒤: node --check contract.js, selftest.js 통과(12:32:32 SYNTAX_OK) · node selftest.js ALL PASS 7/7 · 2.0s 종료 코드 0 · node tools/packs/selftest_all.js --only tanstack-table-v8 12:32:41 run code 0 pass 7, errors 1건 '축 tobeGrid 팩 이름 wijmo-flexgrid 과 다름(tanstack-table-v8)'(selftest_all.js 75줄, 대상 밖)",
+    "note": "SAMWON DataGrid.tsx 146~441줄, SearchForm.tsx 101~281줄, MainLayout.tsx 툴바, LookupPopup.tsx 150~197줄 DOM 기준. 셀 편집기 없는 DataGrid 기본 셀의 setCell 은 null(미검증). 표본은 앞 시도 사본에서 되살리고 팝업 검색에 조회 중 행 200ms 추가. fixtures 의 .bak_failed 사본은 VMO 기록이라 지우지 않음. plan_state.json 은 같은 안 계획(남은 항목 0개)이 있어 다시 쓰지 않음. 반영 뒤 t_packs.js R1 에 같은 이름 검사 FAIL 1줄이 늘어남(반영 전부터 3팩이 같은 원인으로 실패). 원인이 같은 열린 개선안 20261204233834_SELF, 20261204230934_SELF 가 있음.",
+    "followups": [
+      {
+        "title": "팩 일괄 검사가 tanstack-table-v8 을 축 팩 이름 다름으로 FAIL 처리",
+        "evidence": "tools/packs/selftest_all.js 75줄 axis.nscm !== n.name · 12:32:41 selftest_all --only tanstack-table-v8 errors '축 tobeGrid 팩 이름 wijmo-flexgrid 과 다름(tanstack-table-v8)'",
+        "targets": [
+          "tools/packs/selftest_all.js"
+        ],
+        "before_after": "NSCM 외 팩도 팩 이름 다름 오류 → NSCM 팩에만 이름 검사",
+        "verify": "node tools/VibeManager/test/t_packs.js tools/VibeManager : 반영 전 미측정(이번 안 반영 뒤 tanstack-table-v8 R1 FAIL 1줄 늘어남) → 기대 R1 이름 검사 FAIL 0",
+        "rollback": "selftest_all.js 75줄 원복",
+        "impact": "fix",
+        "dupOf": "20261204233834_SELF"
+      }
+    ]
+  },
+  "snap": "prop_20261204230930_SELF"
+}

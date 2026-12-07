@@ -1,0 +1,46 @@
+﻿file,dw_name,release,processing,source_kind,retrieve_sql,retrieve_line,arguments,update_table,updatewhere,updatekeyinplace,update_line
+dw_cm_get_dwcolumn.srd,dw_cm_get_dwcolumn,10.5,1,retrieve,"SELECT A.DW_CODE,   
+       A.COLUMN_CODE,   
+       A.COLUMN_SEQ,   
+       A.VISIBLE_FLAG,   
+       A.COLUMN_X,   
+       A.COLUMN_WIDTH
+  FROM CM_T_DWCOLUMN_INFO A
+ WHERE A.USER_ID			= :as_user_id
+   AND A.DW_CODE			= :as_dw_code
+",13,as_user_id:string;as_dw_code:string,,,,
+dw_cm_set_dwcolumn.srd,dw_cm_set_dwcolumn,10.5,1,retrieve,"SELECT A.USER_ID,   
+       A.DW_CODE,   
+       A.COLUMN_CODE,   
+       A.COLUMN_NAME,   
+       A.COLUMN_SEQ,   
+       A.VISIBLE_FLAG,   
+       A.COLUMN_X,   
+       A.COLUMN_WIDTH,
+       convert(char(1),'1')   as modify_sw
+   FROM CM_T_DWCOLUMN_INFO A
+  WHERE A.USER_ID			= :as_user_id
+	 AND A.DW_CODE			= :as_dw_code
+  ORDER BY A.COLUMN_X ASC
+",16,as_user_id:string;as_dw_code:string,CM_T_DWCOLUMN_INFO,1,yes,29
+dw_cm_submenu_sort.srd,dw_cm_submenu_sort,10.5,1,external,,,,,,,
+dw_pr_master_270_c1.srd,dw_pr_master_270_c1,10.5,0,external,,,,,,,
+dw_pr_master_270_t1.srd,dw_pr_master_270_t1,10.5,1,retrieve,"SELECT A.proc_gubun,   
+		A.work_gubun,   
+		A.cust_code,   
+		A.bom_level,   
+		A.plan_day,   
+		A.UPDATE_USER_ID,   
+		A.UPDATE_DATETIME,   
+		A.UPDATE_IP,   
+		A.UPDATE_COMPUTER,   
+		A.UPDATE_WINDOW,
+		c.cust_desc
+ FROM pr_m_proc_plan_day a
+ left join cm_m_cust c on a.cust_code = c.cust_code
+where a.proc_gubun like :as_proc_gubun
+  and a.work_gubun like :as_work_gubun
+  and a.cust_code like :as_cust_code
+  and isnull(c.cust_desc,'') like :as_work_desc
+  and a.bom_level between :an_from_bom_level and :an_to_bom_level
+",18,as_proc_gubun:string;as_work_gubun:string;as_cust_code:string;as_work_desc:string;an_from_bom_level:number;an_to_bom_level:number,pr_m_proc_plan_day,0,no,36

@@ -1,0 +1,114 @@
+{
+  "id": "20261204230920_SELF",
+  "at": "2026-12-04T23:09:20+09:00",
+  "ms": 1796393360654,
+  "source": "self",
+  "status": "applied",
+  "sig": "구현 a powerscript 객체와 sql 해석기",
+  "title": "구현 A: PowerScript 객체와 SQL 해석기",
+  "evidence": "samwon_tool_review.md:79~83 \\w 한글 결함(SP 20종 → 3종) · :65 액션 없는 이벤트 10개 빠짐 · pb_gap.md:149 sra SQL 여러 줄",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/parser/pbscript.js (신규)",
+    "tools/packs/asis-lang/powerbuilder/parser/sql.js (신규)"
+  ],
+  "before_after": "없음 → srw·sru·srf·srm·sra·srs·srp·srj 객체, 컨트롤 전부(ole 포함, 숨김 표시), 이벤트 전부와 줄 번호, pbm_* 연결, call super, 임베디드 SQL 문장 단위와 호스트 변수, 한글 SP 이름",
+  "verify": "w_pr_master_270.srw:208 SP 이름 = SP_PR_CREATE_PROC_PLAN_NEW_제조5팀만, w_pr_master_060 이벤트 20개, partnererp.sra UPDATE 1건 : 반영 전 기존 도구 값 잘림 1, 이벤트 10, 0건",
+  "rollback": "파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T23:18:55+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T23:19:08+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 23:15:38), 정의 정합 통과 · 백업 태그 20261204_self2318"
+    },
+    {
+      "at": "2026-12-04T23:19:11+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T23:25:54+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-04T23:25:54+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 → 반영 뒤: 270:208 SP 이름 SP_PR_CREATE_PROC_PLAN_NEW_ → SP_PR_CREATE_PROC_PLAN_NEW_제조5팀만, 060 출력 이벤트 10 → 이벤트 행 20, sra UPDATE 1 → 1 (2026-12-04 23:20:07 / 23:24:32). 추가: srd 제외 1,512개 parseError 0, 크기 잘림 105개, 한글 SP 호출 24곳 이름 20종 잘림 0(sql.js parseSpCall 소스 전체), node --check 2개 통과, pbscript.js --se · 변경 6개 파일 · 대상 목록 밖 변경 2개: tools/Harness/plan_state.json, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-04T23-19-13_20261204230920SELF_claude_orch.log",
+      "sec": 396,
+      "costUsd": 2.3044558,
+      "files": [
+        "tools/Harness/plan_state.json",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/packs/asis-lang/powerbuilder/parser/dwsyntax.js",
+        "tools/packs/asis-lang/powerbuilder/parser/pbscript.js",
+        "tools/packs/asis-lang/powerbuilder/parser/sql.js",
+        "tools/packs/asis-lang/powerbuilder/parser/srd.js"
+      ]
+    },
+    {
+      "at": "2026-12-04T23:34:44+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5843, FAIL 0), 정의 정합 통과"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796393929343,
+  "autoFp": "8f6ba30fcc",
+  "applyStartMs": 1796393951978,
+  "aiEndMs": 1796394349067,
+  "verifyJudge": {
+    "at": "2026-12-04T23:25:54+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261204_self2318",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796394354629,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node pbscript.js --summary w_pr_master_270.srw w_pr_master_060.srw partnererp.sra (2026-12-04 23:24:32): 270 sp=[SP_PR_CREATE_PROC_PLAN@175, SP_PR_CREATE_PROC_PLAN_NEW_제조5팀만@208], 060 events=20(스크립트 19 + 104행 선언 1, 81~411행), sra sql=[UPDATE@238] 1건. 반영 전 SAMWON 기존 도구(pb_before.js, 23:20:07): 270 SP_PR_CREATE_PROC_PLAN_NEW_ 잘림, 060 스크립트 19개 중 액션 있는 이벤트 10, sra UPDATE 1건(개선안에 적힌 0건은 pb_gap.md:149 줄 단위 검색 값)"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/asis-lang/powerbuilder/parser/pbscript.js",
+      "tools/packs/asis-lang/powerbuilder/parser/sql.js"
+    ],
+    "verify_result": "반영 전 → 반영 뒤: 270:208 SP 이름 SP_PR_CREATE_PROC_PLAN_NEW_ → SP_PR_CREATE_PROC_PLAN_NEW_제조5팀만, 060 출력 이벤트 10 → 이벤트 행 20, sra UPDATE 1 → 1 (2026-12-04 23:20:07 / 23:24:32). 추가: srd 제외 1,512개 parseError 0, 크기 잘림 105개, 한글 SP 호출 24곳 이름 20종 잘림 0(sql.js parseSpCall 소스 전체), node --check 2개 통과, pbscript.js --selftest 8/8, sql.js --selftest 6/6 (23:25:26)",
+    "note": "같은 폴더의 dwsyntax.js, srd.js 는 다른 안의 대상이라 읽지도 고치지도 않음. sql.js 는 원본과 같은 함수 이름(extractTables, parseSpCall, normalizeName)을 내보내고 parseSpCall 반환에 rawName 만 추가함. 이벤트 행 = 소스 event 줄마다 1행(kind script/decl, 서로 줄 번호 연결). '::' 없는 이벤트는 바로 앞 type 블록 소속(내보내기 순서와 같음). 크기 잘림 105개 중 15개는 열린 스크립트 없음(잘림 판정은 크기 기준). run_all.js 전체 시험은 지시대로 실행 안 함. 측정 스크립트는 %TEMP% 의 pb_before.js, pb_after_all.js, pb_sp_hangul.js 임. followups 없음"
+  },
+  "snap": "prop_20261204230920_SELF",
+  "earlyClosed": "2026-12-04T23:25:54+09:00"
+}

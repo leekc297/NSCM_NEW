@@ -1,0 +1,29 @@
+{
+  "id": "20261205015537_SELF",
+  "at": "2026-12-05T01:55:37+09:00",
+  "ms": 1796403337047,
+  "source": "self",
+  "status": "pending",
+  "sig": "선택 계약 asislive 의 null 함수가 미검증 계약으로 세어지지 않음",
+  "title": "선택 계약(asisLive)의 null 함수가 미검증 계약으로 세어지지 않음",
+  "evidence": "selftest_all.js checkPack 은 axes.required 계약만 contracts 의 null 을 unverified 로 셈. powerbuilder pack.json contracts.asisLive open, query, dump 전부 null인데 결과 unverified []",
+  "targets": [
+    "tools/packs/selftest_all.js"
+  ],
+  "before_after": "optional 계약 null 미표시 → axes.optional 계약도 contracts 에 적었으면 unverified 에 적음",
+  "verify": "node tools/packs/selftest_all.js --only powerbuilder --no-run : 지금 '미검증 계약 0팩'. 반영 뒤 기대 '미검증 계약 1팩'(powerbuilder: asisLive.open,query,dump)",
+  "rollback": "파일 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230917_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

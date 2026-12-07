@@ -1,0 +1,29 @@
+{
+  "id": "20261205005911_SELF",
+  "at": "2026-12-05T00:59:11+09:00",
+  "ms": 1796399951268,
+  "source": "self",
+  "status": "pending",
+  "sig": "팩 형식 검사기가 nscm 외 프로젝트 팩 이름을 오류로 냄",
+  "title": "팩 형식 검사기가 NSCM 외 프로젝트 팩 이름을 오류로 냄",
+  "evidence": "tools/packs/selftest_all.js checkPack: axis.nscm !== n.name 이면 errors 추가. checkPack(sp-first) 단독 호출 결과 errors=['축 devMode 팩 이름 db-first 과 다름(sp-first)'] (2026-12-05 00:58)",
+  "targets": [
+    "tools/packs/selftest_all.js"
+  ],
+  "before_after": "축의 NSCM 팩 이름과 다르면 FAIL → 같은 축 폴더에 있는 다른 프로젝트용 팩은 이름 차이를 FAIL 로 보지 않고 축, 필수 계약만 검사",
+  "verify": "node tools/packs/selftest_all.js --only sp-first: 지금 sp-first 오류 1건(checkPack 단독 측정) → 반영 뒤 0건",
+  "rollback": "selftest_all.js 이전 판 복원",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230932_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

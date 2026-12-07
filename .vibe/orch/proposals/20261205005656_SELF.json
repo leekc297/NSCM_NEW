@@ -1,0 +1,41 @@
+{
+  "id": "20261205005656_SELF",
+  "at": "2026-12-05T00:56:56+09:00",
+  "ms": 1796399816216,
+  "source": "self",
+  "status": "pending",
+  "sig": "powerbuilder 계약 parse 와 parser/factpack.js 진입 함수 연결 확인",
+  "title": "powerbuilder 계약 parse 와 parser/factpack.js 진입 함수 연결 확인",
+  "evidence": "contract.js parse 는 factpack.js 의 parse(srcRoot, screen) 만 부름. factpack.js 는 같은 묶음 구현 A 가 만드는 중이라 읽지 않음",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/contract.js",
+    "tools/packs/asis-lang/powerbuilder/pack.json"
+  ],
+  "before_after": "parse 항상 null(미검증) → factpack.js 진입 함수 호출 결과, members 에 factpack.js 와 crosscheck_pb.py 추가",
+  "verify": "node -e \"console.log(require('./tools/packs/asis-lang/powerbuilder/contract').parse('<SAMWON 소스>','<화면ID>')!==null)\" : 반영 전 미측정 → 기대 true",
+  "rollback": "contract.js parse 함수와 pack.json members 원복",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230917_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

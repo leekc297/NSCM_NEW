@@ -1,0 +1,59 @@
+{
+  "id": "20261205140212_VISION",
+  "at": "2026-12-05T14:02:12+09:00",
+  "ms": 1796446932870,
+  "source": "vision",
+  "status": "pending",
+  "sig": "ln|struct|usercheck|un|lnpending samecausemulti",
+  "title": "개념 재정립: U21 대기 중 L4 안을 먼저 반영하고, 여러 안에 걸친 같은 실패는 원인 1건으로 셈",
+  "evidence": "proposals/20261205132805_SELF history '2026-12-05 13:28:06 반영 실패한 20261204230943_SELF 의 추가 항목 1건 포함됨'(13:28 재발 줄, 실패 아닌 안내 글) · 20261204035043_VISION status pending, batch.json 105행 대기 · t_packs.js 같은 FAIL 줄로 20261204230925_SELF 10:49, 20261204230926_SELF 11:11 와 11:24, 20261204230927_SELF 12:11 실패 4건 · 12-04 08:00~22:03 '결과 JSON 없음' 8건 · orch-usercheck.js:586 isFail, :596 안마다 셈, :608 key S13|U21|count · incidents/20261204_111313_R12_ALL.json dupOf 20261204035043_VISION. 원인 일부(안내 글, 반영할 수 없는 안)가 20261204035043_VISION 과 같고 대상 orch-ladder.js 대기 L4 확인, 원인 서명 셈은 그 안에 없어 dupOf 를 쓰지 않음 · 진단 사다리 묶음 L4|struct|usercheck|U21 · 문서 .vibe/orch/vision/concept_20261205_L4_struct_usercheck_U21.md",
+  "targets": [
+    "tools/VibeManager/orch-ladder.js",
+    "tools/VibeManager/orch-batch.js",
+    "tools/VibeManager/orch-usercheck.js",
+    ".claude/skills/vmo-diagnosis-ladder/SKILL.md",
+    "tools/Harness/harness.json",
+    "tools/VibeManager/test/t_orch_ladder_l4pending.js"
+  ],
+  "before_after": "지금: U21 은 '반영 실패' 줄을 안마다 1건으로 세고, 사다리는 같은 묶음 L4 안이 대기 중이어도 재발이면 L4 진단을 다시 함. 새: 같은 key 에 반영 전 L4 안이 있으면 새 진단 없이 그 안을 BATCH JOB 맨 앞으로 올리고, U21 은 게이트 시험 파일과 FAIL 첫 줄, 끊김 종류로 만든 원인 서명 1개를 1건으로 셈.",
+  "verify": "1) python 으로 proposals 폴더를 읽어 20261204035043_VISION status 확인. 지금 pending, 기대 applied. 2) node tools/VibeManager/test/t_orch_ladder_l4pending.js. 지금 파일 없음, 기대 PASS(대기 L4 안 있는 묶음 사본 scan 에서 새 VISION 안 0건, runs 증가 0). 3) U21 사본 입력(12-04 13:58~12-05 13:58 실패 줄 14건). 지금 원 줄 14건(실행 끊김 7, 게이트 6, 검증 1, 안내 글 1), done, hold 제외 뒤 건수 반영 전 미측정. 기대 t_packs.js 서명 1건(안 3개), 결과 JSON 없음 서명 1건, 안내 글 0건. 4) node tools/VibeManager/test/run_all.js 반영 전후 신규 FAIL 0.",
+  "rollback": "harness.json orch.ladderL4PendingSkip false, orch.u21BySig false 로 종전 동작. 코드 변경은 VMO 스냅샷(.vibe/orch/snap/prop_<id>) 복원, 신규 시험 파일 삭제.",
+  "impact": "core",
+  "level": "L4",
+  "levelWhy": "L4|struct|usercheck|U21 묶음 3회째. L3 효력(12-03 07:24) 뒤 재발이고, 앞선 L4 안 20261204035043_VISION 이 반영되지 않은 채 사다리가 같은 묶음 L4 를 다시 만듦. 고칠 대상은 감지 조건이 아니라 '대기 중 L4 안이 있는 묶음을 어떻게 다루는가'와 '반영 실패 1건의 단위'라는 개념임",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "newFiles": [
+    "tools/VibeManager/test/t_orch_ladder_l4pending.js"
+  ],
+  "plain": {
+    "what": "VMO 가 앞서 낸 개념 개선안이 반영되기 전에 같은 문제로 다시 진단하지 않고, 그 안을 먼저 반영하게 함. 한 가지 시험 실패로 여러 개선안이 막히면 반영 실패를 1건으로 보고 그 시험을 고치는 쪽으로 보냄.",
+    "risk": "먼저 낸 개선안이 틀렸으면 7일 동안 새 진단이 막힘. 7일 넘게 반영이 안 되거나 반영이 실패하면 다시 진단하게 둠.",
+    "undo": "VM 설정 harness.json 의 두 값을 false 로 바꾸면 종전처럼 동작함. 코드는 VMO 스냅샷으로 되돌림."
+  },
+  "recurSig": {
+    "rules": [
+      "R12"
+    ],
+    "funcs": [
+      {
+        "file": "orch-usercheck.js",
+        "fn": "applyFailRepeat"
+      },
+      {
+        "file": "orch-ladder.js",
+        "fn": "scan"
+      }
+    ],
+    "events": [],
+    "unparsed": [
+      "S13|U21|count 안내 글 '반영 실패한 … 추가 항목'",
+      "같은 게이트 시험 FAIL 줄 안 2개 이상"
+    ]
+  },
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

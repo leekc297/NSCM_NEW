@@ -1,0 +1,115 @@
+{
+  "id": "20261204194543_SELF",
+  "at": "2026-12-04T19:45:43+09:00",
+  "ms": 1796381143266,
+  "source": "self",
+  "status": "applied",
+  "sig": "생성 뒤 점검 마법사 n번 도구 버전 팩 selftest 파서 시험 n화면",
+  "title": "생성 뒤 점검(마법사 9번): 도구 버전, 팩 selftest, 파서 시험 1화면",
+  "evidence": "플랜 5.2-9(468줄). 팩 selftest 일괄 tools/packs/selftest_all.js(P5). DB 접속은 사용자가 값 넣은 뒤. 신규의 요구 원장 생성기는 P11 산출물",
+  "targets": [
+    "tools/VibeManager/vm-project-create.js",
+    "tools/VibeManager/test/t_project_create.js"
+  ],
+  "before_after": "없음 → check(root): node, python, java 등 팩 requires 버전, 고른 팩 selftest(시간 제한 120초), 전환이면 AS-IS 파서 1화면, 신규면 '요구 원장 생성기 없음(P11)' 표시, 유지보수면 빌드 도구 없음 → '가이드만'",
+  "verify": "시험: 팩 없는 축은 selftest '대상 아님', 있는 팩은 종료 코드 기록",
+  "rollback": "함수 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T20:58:45+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T20:58:54+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 87개 파일 통과, 시험 234/234개 파일 통과(PASS 5751, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 20:57:44), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261204_self2058"
+    },
+    {
+      "at": "2026-12-04T20:59:00+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T21:06:36+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 87개 파일 통과, 시험 234/234개 파일 통과(PASS 5765, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-project-create.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-04T21:06:36+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-04 21:04 기준. 반영 전 → 반영 뒤: t_project_create.js ALL PASS 32 → ALL PASS 46(C8 15건 추가). node --check vm-project-create.js 통과. run_all.js: 첫 실행 '파일 233/234 FAIL 1(t_proc_registry: VM js 에 child_process 직접 require 없음 [vm-project-create.js])' → require('./proc-registry').cp('vm-project-create') 로 바 · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-04T20-59-02_20261204194543SELF_claude_orch.log",
+      "sec": 362,
+      "costUsd": 1.6313881999999997,
+      "files": [
+        "tools/VibeManager/test/t_project_create.js",
+        "tools/VibeManager/vm-project-create.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T09:48:42+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-05T09:47:45+09:00"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796385523481,
+  "autoFp": "d9ca98d5dd",
+  "applyStartMs": 1796385540439,
+  "aiEndMs": 1796385904339,
+  "verifyJudge": {
+    "at": "2026-12-04T21:05:08+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 87개 파일 통과, 시험 234/234개 파일 통과(PASS 5765, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261204_self2058",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-project-create.js"
+  ],
+  "appliedMs": 1796385996126,
+  "synced": [
+    "vm-project-create.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_project_create.js → ALL PASS 46. 'PASS C8 팩 없는 축(asisDb nopack, tobeGrid, tobeBe, devMode 빈 값) = selftest 대상 아님', 'PASS C8 있는 팩 fakefe 종료 코드 3(기대 3), PASS 1, FAIL 1', 'PASS C8 있는 팩 fakedb(.py, entry.selftest) 종료 코드 0, fakeparse 0(기대 0, 0)', 'PASS C8 시간 제한 초과 = 종료 코드 없음'. 반영 전 = check 함수 없음, 시험 ALL PASS 32"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-project-create.js",
+      "tools/VibeManager/test/t_project_create.js"
+    ],
+    "verify_result": "2026-12-04 21:04 기준. 반영 전 → 반영 뒤: t_project_create.js ALL PASS 32 → ALL PASS 46(C8 15건 추가). node --check vm-project-create.js 통과. run_all.js: 첫 실행 '파일 233/234 FAIL 1(t_proc_registry: VM js 에 child_process 직접 require 없음 [vm-project-create.js])' → require('./proc-registry').cp('vm-project-create') 로 바꾼 뒤 '파일 234/234  PASS 5765  FAIL 0'(21:04:41). doc_style.py vm-project-create.js --quiet: '문장 20 | 위반 0' → '문장 49 | 위반 0'",
+    "note": "check(root, opts) 추가. 도구 버전(node, python, BE 축 있으면 java, 고른 팩 requires. 경로는 저장소 기준 존재, 아는 명령은 버전, 그 밖은 python 모듈 import), 고른 팩 selftest(팩마다 시간 제한 120초, 팩 없는 축 '대상 아님', 있는 팩 종료 코드와 PASS/FAIL 줄 수 기록), 전환 = asisLang 팩 contract.py parse 1화면(opts.screen, 출력 임시 폴더, 끝에 지움), 신규 = '요구 원장 생성기 없음(P11)', 유지보수 = paths.buildTool 없으면 '가이드만', DB 접속 '대상 아님'(.env 값 넣은 뒤). 파일 쓰기 없음(C8 sha256 비교). 시험용 팩은 임시 폴더에 만들고 끝에 지움. tools/packs/selftest_all.js runSelftest 는 시간 제한 180초 고정이라 쓰지 않고 같은 판정 방식(PASS/FAIL 줄 수, .py = python -u)으로 따로 실행함. followups 없음."
+  },
+  "snap": "prop_20261204194543_SELF",
+  "effectiveMs": 1796431665164,
+  "effectiveAt": "2026-12-05T09:47:45+09:00"
+}

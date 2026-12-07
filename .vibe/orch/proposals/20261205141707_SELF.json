@@ -1,0 +1,93 @@
+{
+  "id": "20261205141707_SELF",
+  "at": "2026-12-05T14:17:07+09:00",
+  "ms": 1796447827498,
+  "source": "self",
+  "status": "pending",
+  "sig": "ln|edits|reapply count",
+  "title": "같은 개선안 재반영과 되돌림 절을 반복 수정 결함 건수에서 1번만 셈",
+  "evidence": "worklog.jsonl approveId 분포 31/30/30/22/1x7, (경로, approveId) 쌍 최대 1. CHANGELOG.md:126,138,146,150 되돌림 절. 새 파일 분류(원인 3)는 20261205141504_SELF 가 맡음 · 진단 사다리 묶음 L3|edits|selftest.js",
+  "targets": [
+    "tools/VibeManager/orch-history.js",
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_runs_log.js",
+    "tools/VibeManager/test/t_s6_group.js"
+  ],
+  "before_after": "20261205141154_SELF before_after 와 같음",
+  "verify": "python 으로 worklog.jsonl 에서 selftest.js 포함 결함 절 수 확인. 반영 전 120절(approveId 11개) → 반영 뒤 경로별 결함 건수 = 경로별 서로 다른 approveId 수(10개 경로 각 1)",
+  "rollback": "orch-history.js 를 반영 전 .bak 사본으로 되돌리고 이력 재집계",
+  "impact": "fix",
+  "level": "L3",
+  "levelWhy": "개선안 4건이 22~31번 다시 반영되며 결함 절 113건을 만듦",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "plain": {
+    "what": "같은 안을 여러 번 다시 반영해도 결함 수정 1번으로 셈",
+    "risk": "사람이 쓴 절은 approveId 가 없어 종전대로 셈",
+    "undo": ".bak 사본 복원"
+  },
+  "self": true,
+  "check": "",
+  "selfKey": "",
+  "recurSig": {
+    "rules": [
+      "R12|S15|wait|L3|edits"
+    ],
+    "funcs": [
+      {
+        "file": "orch-history.js",
+        "fn": "buildStats"
+      },
+      {
+        "file": "orch-history.js",
+        "fn": "applyRecords"
+      }
+    ],
+    "events": [
+      {
+        "type": "stats.json",
+        "noRunId": false,
+        "running": false
+      }
+    ]
+  },
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_fs_retry.js",
+    "tools/VibeManager/test/t_offthread.js",
+    "tools/VibeManager/test/t_orch_histauto.js",
+    "tools/VibeManager/test/t_orch_history.js",
+    "tools/VibeManager/test/t_orch_history_kind.js",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_orch_improve.js",
+    "tools/VibeManager/test/t_orch_ladder.js",
+    "tools/VibeManager/test/t_orch_ladder_recur_time.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_orch_selfcheck_stale.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_runs_log.js",
+    "tools/VibeManager/test/t_s6_group.js"
+  ],
+  "park": {
+    "group": "보완",
+    "at": "2026-12-05 14:30:34",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801632634786,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

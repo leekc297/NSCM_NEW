@@ -118,34 +118,85 @@ def _rx_ok(rx):
 
 
 SPEC_FILES = [os.path.join(ROOT, 'Doc', 'e2e', 'specs', n) for n in ('_verify.spec.ts', '_trace.spec.ts')]
+# 2026-12-04 20261202073120_SELF(SSP0005 03:31 실행 뒤 e2e_suite_ingest.py 03:39 수정을 구분하지 못함): 검사기 지문 = 시험 스펙 + 반입(fold) 검사기 파일 내용
+FP_FILES = SPEC_FILES + [os.path.join(HERE, n) for n in ('mapping_trace.py', 'eg_ingest.py', 'e2e_suite_ingest.py', 'judge.py')]
 
 
-def no_result_hist(vd, spec_files=None):
+def checker_fp(files=None):
+    """검사기 파일 내용 지문(sha1 앞 16자). 없는 파일은 이름만 넣음"""
+    import hashlib
+    h = hashlib.sha1()
+    for p in (files or FP_FILES):
+        h.update(os.path.basename(p).encode('utf-8') + b'\0')
+        try:
+            with open(p, 'rb') as fh:
+                h.update(fh.read())
+        except OSError:
+            h.update(b'-')
+    return h.hexdigest()[:16]
+
+
+def test_status(report_paths, titles, since=0):
+    """Playwright JSON 보고서(since 뒤 쓴 것) → {고른 시험 제목: {'done': 끝남(passed·failed), 'status': 결과 상태, 'ms': 소요}}.
+    보고서에 없는 제목 = notrun(미완료). timedOut·interrupted·skipped = 미완료"""
+    found = []
+
+    def walk(s, pre):
+        path = (pre + ' ' + (s.get('title') or '')).strip()
+        for sp in s.get('specs') or []:
+            full = (path + ' ' + (sp.get('title') or '')).strip()
+            for t in sp.get('tests') or []:
+                rs = t.get('results') or []
+                found.append((full, (rs[-1].get('status') if rs else None) or 'skipped', sum(int(r.get('duration') or 0) for r in rs)))
+        for c in s.get('suites') or []:
+            walk(c, path)
+    for p in report_paths:
+        try:
+            if os.path.getmtime(p) < since:
+                continue
+            with open(p, encoding='utf-8') as fh:
+                for s in json.load(fh).get('suites') or []:
+                    walk(s, '')
+        except (OSError, ValueError, AttributeError, TypeError):
+            continue
+    out = {}
+    for ti in titles:
+        m = [f for f in found if ti in f[0]]
+        out[ti] = {'done': bool(m) and all(f[1] in ('passed', 'failed') for f in m), 'status': ','.join(sorted({f[1] for f in m})) or 'notrun', 'ms': sum(f[2] for f in m)}
+    return out
+
+
+def no_result_hist(vd, fp_files=None, stats=None):
     """2026-12-02 20261202070656_SELF(SSP0005 V-e4f681b2 1행에 시험 6개 5분 10초): 앞 row_run 에서 그 행과 같이 돌았는데 그 행 결과를 남기지 못한 시험.
-    row_run_runs.jsonl(돈 시험) + row_run.jsonl(그 실행 뒤 행 상태 열림, ERROR 또는 미측정). 시험 스펙이 그 실행 시작 뒤 바뀌었으면 넣지 않음(검사기 보완 뒤 재측정 = 종전처럼 다시 돎).
+    row_run_runs.jsonl(돈 시험) + row_run.jsonl(그 실행 뒤 행 상태 열림, ERROR 또는 미측정).
+    2026-12-04 20261202073120_SELF: 그 실행의 검사기 지문(fp)이 지금과 같고 그 실행에서 끝난(done) 시험만 넣음. 지문·완료 기록이 없는 옛 실행은 넣지 않음.
+    stats(dict) 를 주면 셈을 담음: runs 쓴 실행, fp_diff 지문 다르거나 없음, undone 미완료라 안 뺀 시험, pairs 뺄 수 있는 행×시험.
     반환 {행 ID: {시험 제목}}"""
-    try:
-        spec_t = max(os.path.getmtime(p) for p in (spec_files or SPEC_FILES) if os.path.exists(p))
-    except ValueError:
-        return {}
+    st = stats if stats is not None else {}
+    st.update(runs=0, fp_diff=0, undone=0, pairs=0)
     try:
         runs = [json.loads(l) for l in open(os.path.join(vd, 'row_run_runs.jsonl'), encoding='utf-8') if l.strip()]
         recs = [json.loads(l) for l in open(os.path.join(vd, 'row_run.jsonl'), encoding='utf-8') if l.strip()]
     except (OSError, ValueError):
         return {}
+    fp = checker_fp(fp_files)
     after = {(x.get('run'), x.get('row_id')): x for x in recs}
     out = {}
     for ru in runs:
-        try:
-            t0 = time.mktime(time.strptime(str(ru.get('run') or '')[2:], '%Y%m%d%H%M%S'))
-        except ValueError:
+        if ru.get('fp') != fp:
+            st['fp_diff'] += 1
             continue
-        if t0 < spec_t:
-            continue
+        st['runs'] += 1
+        tests = ru.get('tests') or {}
+        done = {t for t in ru.get('titles') or [] if (tests.get(t) or {}).get('done')}
         for rid in ru.get('rows') or []:
             a = after.get((ru.get('run'), rid)) or {}
             if a.get('state') == '열림' and (str(a.get('after') or '').startswith('ERROR') or '미측정' in str(a.get('after') or '')):
-                out.setdefault(rid, set()).update(ru.get('titles') or [])
+                st['undone'] += len(set(ru.get('titles') or []) - done)
+                new = done - out.get(rid, set())
+                st['pairs'] += len(new)
+                if done:
+                    out.setdefault(rid, set()).update(done)
     return out
 
 
@@ -359,8 +410,11 @@ def main(argv):
                 own = J.test_ownership([os.path.join(ROOT, 'Doc', 'e2e', 'specs', '_verify.spec.ts'), os.path.join(ROOT, 'Doc', 'e2e', 'specs', '_trace.spec.ts')])
             except Exception as e:
                 print(f'[WARN] 규칙 소유 분석 실패({type(e).__name__}) · 대응표 있는 행만', flush=True)
-            skipped = {}
-            titles, scn, snap, kinds, guessed = pick_tests(groups['e2e'], res, own, hist=no_result_hist(vd), skipped=skipped)
+            skipped = {}; hst = {}
+            hist = no_result_hist(vd, stats=hst)
+            # 20261202073120_SELF: 기록이 쌓일 때마다 뺄 수 있는 수를 다시 셈(지문 같고 끝난 시험만)
+            print(f"[INFO] 시험 빼기 기록: 쓸 실행 {hst.get('runs', 0)} · 지문 다르거나 없는 실행 {hst.get('fp_diff', 0)} · 미완료라 안 뺀 시험 {hst.get('undone', 0)} · 뺄 수 있는 행×시험 {hst.get('pairs', 0)}", flush=True)
+            titles, scn, snap, kinds, guessed = pick_tests(groups['e2e'], res, own, hist=hist, skipped=skipped)
             for _rid, _ts in sorted(skipped.items()):   # 20261202070656_SELF 뺀 시험 이름(다른 행 때문에 도는 시험은 빼고 적음)
                 _ts = _ts - titles
                 if _ts:
@@ -378,9 +432,13 @@ def main(argv):
                 grep = '|'.join(re.escape(t) for t in sorted(titles)) + ('|@snap' if snap else '')
                 specs = ['_verify', '_trace'] + (['_snap'] if snap else [])
                 print(f"[INFO] 시험 {len(titles)}개{' + 스냅샷' if snap else ''}: " + ' | '.join(sorted(titles))[:400], flush=True)
+                fp0 = checker_fp(); tp0 = time.time()   # 20261202073120_SELF 실행 시작 때 검사기 지문
                 play(mid, env, specs, grep, 'playwright')
+                # 시험별 완료 상태·소요: 나눠 실행 = row_run/e2e/results.json, 작업자 1개 = e2e/row_run_results.json(이번 실행 시작 뒤 쓴 것만)
+                tst = test_status([os.path.join(vd, 'row_run', 'e2e', 'results.json'), os.path.join(vd, 'e2e', 'row_run_results.json')], titles, tp0 - 1)
                 with open(os.path.join(vd, 'row_run_runs.jsonl'), 'a', encoding='utf-8') as f:   # 퇴행 확인(--regress)이 이번 체인에서 돈 시험을 다시 돌릴 때 씀
-                    f.write(json.dumps({'at': now(), 'run': run_id, 'titles': sorted(titles), 'snap': snap, 'scn': sorted(scn), 'rows': [r['row_id'] for r in groups['e2e']]}, ensure_ascii=False) + '\n')
+                    f.write(json.dumps({'at': now(), 'run': run_id, 'titles': sorted(titles), 'snap': snap, 'scn': sorted(scn), 'rows': [r['row_id'] for r in groups['e2e']],
+                                        'fp': fp0 if fp0 == checker_fp() else '', 'tests': tst}, ensure_ascii=False) + '\n')   # 실행 중 검사기가 바뀌면 지문 비움 = 빼기에 안 씀
         if 'suite' in groups:
             ks = sorted({m.group(1) or m.group(2) for r in groups['suite'] for m in [ES_KIND.search((r.get('target') or '') + ' ' + (r.get('evidence') or ''))] if m})
             run([PY, os.path.join(HERE, 'e2e_suite.py'), mid, '--kinds', ','.join(ks or ['crud', 'auth', 'authcrud']), '--force'], tag='e2e_suite')
@@ -509,13 +567,47 @@ def regress(mid, since):
             return rc
     finally:
         RV.dbwin_release(); subprocess.run(['node', 'runlock.js', 'release', 'verify', mid], cwd=E2E, capture_output=True)
-    after = {r['row_id']: (r['result'], ' '.join((r.get('evidence') or '').split())[:140]) for r in _read(os.path.join(vd, 'verify_ledger.csv'))}
+    return regress_record(mid, vd, before, t0)
+
+
+def regress_record(mid, vd, before, t0):
+    """퇴행 행 기록: regress_rows.json + 해소 원장(unverified_worklist) 열린 행(사유 '퇴행 확인'). 반환 0 = 퇴행 없음 · 2 = 퇴행 있음
+       2026-12-04 개선안 20261202100407_REVIEW(SSP0014 22:11 퇴행 5행이 regress_rows.json 에만 남고 해소 원장 open 0 → 체인 ok): 퇴행 행을 원장 열린 행으로 올려 뒤 해소 게이트가 막게 함"""
+    lr = {r['row_id']: r for r in _read(os.path.join(vd, 'verify_ledger.csv'))}
+    after = {k: (r['result'], ' '.join((r.get('evidence') or '').split())[:140]) for k, r in lr.items()}
     bad = [(k, v, after[k][0], after[k][1]) for k, v in before.items() if k in after and v in ('PASS', 'FAIL', 'NA', '판정필요') and after[k][0] == 'ERROR']
     json.dump([{'row_id': k, 'before': b, 'after': a, 'evidence': e} for k, b, a, e in bad], open(os.path.join(vd, 'regress_rows.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     for k, b, a, e in bad:
         print(f'  퇴행 {k}: {b} → {a} · {e}', flush=True)
+    if bad:
+        try:
+            m = regress_worklist(mid, bad, lr)
+            print(f"[해소 원장] 퇴행 행 {len(bad)} 을 열린 행으로 올림 · 열린 행 {m['open']} · Doc/verify/{mid}/unverified_worklist.csv", flush=True)
+        except Exception as e:
+            print(f'[WARN] 해소 원장에 퇴행 행 올리기 실패({type(e).__name__}: {str(e)[:120]})', flush=True)
     print(f"[{'OK' if not bad else 'ERROR'}] 퇴행 확인: 판정이 나 있던 행 중 미검증으로 바뀐 행 {len(bad)} · {(time.time() - t0) / 60:.1f}분", flush=True)
     return 0 if not bad else 2
+
+
+def regress_worklist(mid, bad, led):
+    """퇴행 행을 해소 원장 열린 행으로: 있는 행은 다시 열고(유형이 집계·AI후보·다음측정이면 검사기로), 없는 행은 검사기 유형으로 더함. 닫는 방법 앞에 '퇴행 확인: 전 → 후'"""
+    import unverified_resolve as U
+    rows, meta = U.wl_read(mid)
+    if not meta:
+        meta = {'base': now(), 'created': now(), 'round': 0, 'closed_seen': 0}
+    by = {w['row_id']: w for w in rows}
+    for k, b, a, e in bad:
+        why = f'퇴행 확인: {b} → {a}'
+        w = by.get(k)
+        if w is None:
+            r = led.get(k) or {}
+            w = {'key': k, 'row_id': k, 'rule_id': r.get('rule_id', ''), 'source': r.get('source', ''), 'target': (r.get('target') or '')[:200], 'class': '', 'actor': '', 'kind': '검사기', 'tries': 0}
+            rows.append(w); by[k] = w
+        if w.get('kind') in ('집계', 'AI후보', '다음측정'):
+            w['kind'] = '검사기'
+        base = U.CLOSE_BY.get(w.get('kind') or '검사기', '')
+        w.update(state='open', closed_by='', result=a, close_by=f'{why}. {base}'[:300], note=f'{why} · {e}'[:300], at=now())
+    return U.wl_write(mid, rows, meta)
 
 
 def selftest():
@@ -570,17 +662,69 @@ def selftest():
     sk = {}
     chk('측정 전 실패 행: 결과 남긴 시험 기록 있음 = 그 시험만, 나머지 뺌', pick_tests([dg], {'V-g': {'test': '저장 세부(F1)', 'evidence': '저장 1회 OK'}}, own3, skipped=sk)[0] == {'W4 E4', '저장 세부(F1)'} and sk == {'V-g': {'CRUD 저장(F1)'}})
     with tempfile.TemporaryDirectory() as td:
-        spec = os.path.join(td, 'x.spec.ts'); open(spec, 'w').close()
-        os.utime(spec, (time.mktime((2026, 12, 2, 3, 0, 0, 0, 0, -1)),) * 2)
+        spec = os.path.join(td, 'x.spec.ts'); ing = os.path.join(td, 'e2e_suite_ingest.py')
+        open(spec, 'w').close(); open(ing, 'w').write('v1')
+        fp1 = checker_fp([spec, ing])
+        dn = {'done': True, 'status': 'passed', 'ms': 1000}; nd = {'done': False, 'status': 'notrun', 'ms': 0}
+        # 20261202073120_SELF: 02:50 지문·완료 기록 없음(옛 기록) · 03:31 같은 지문, C 끝남 E 미완료 · 03:40 닫힌 행 · 03:45 다른 지문
         with open(os.path.join(td, 'row_run_runs.jsonl'), 'w', encoding='utf-8') as f:
-            f.write(json.dumps({'run': 'RR20261202025034', 'titles': ['A', 'B'], 'rows': ['V-1']}) + '\n' + json.dumps({'run': 'RR20261202033133', 'titles': ['C'], 'rows': ['V-1', 'V-2']}) + '\n'
-                    + json.dumps({'run': 'RR20261202034040', 'titles': ['D'], 'rows': ['V-3']}) + '\n')
+            for ru in ({'run': 'RR20261202025034', 'titles': ['A', 'B'], 'rows': ['V-1']},
+                       {'run': 'RR20261202033133', 'titles': ['C', 'E'], 'rows': ['V-1', 'V-2'], 'fp': fp1, 'tests': {'C': dn, 'E': nd}},
+                       {'run': 'RR20261202034040', 'titles': ['D'], 'rows': ['V-3'], 'fp': fp1, 'tests': {'D': dn}},
+                       {'run': 'RR20261202034540', 'titles': ['F'], 'rows': ['V-4'], 'fp': 'old0000000000000', 'tests': {'F': dn}}):
+                f.write(json.dumps(ru, ensure_ascii=False) + '\n')
         with open(os.path.join(td, 'row_run.jsonl'), 'w', encoding='utf-8') as f:
             for o in ({'run': 'RR20261202025034', 'row_id': 'V-1', 'after': 'ERROR', 'state': '열림'}, {'run': 'RR20261202033133', 'row_id': 'V-1', 'after': 'ERROR(이번 실행 미측정)', 'state': '열림'},
-                      {'run': 'RR20261202033133', 'row_id': 'V-2', 'after': 'PASS', 'state': '닫힘'}, {'run': 'RR20261202034040', 'row_id': 'V-3', 'after': 'FAIL', 'state': '닫힘'}):
+                      {'run': 'RR20261202033133', 'row_id': 'V-2', 'after': 'PASS', 'state': '닫힘'}, {'run': 'RR20261202034040', 'row_id': 'V-3', 'after': 'FAIL', 'state': '닫힘'},
+                      {'run': 'RR20261202034540', 'row_id': 'V-4', 'after': 'ERROR', 'state': '열림'}):
                 f.write(json.dumps(o, ensure_ascii=False) + '\n')
-        h = no_result_hist(td, [spec])
-        chk('결과 없던 시험 기록 = 스펙이 그 실행 전 그대로일 때만, 닫힌 행 제외', h == {'V-1': {'C'}})
+        hs = {}
+        h = no_result_hist(td, [spec, ing], stats=hs)
+        chk('결과 없던 시험 기록 = 지문 같고 끝난 시험만, 닫힌 행 제외', h == {'V-1': {'C'}})
+        chk('지문 다름(옛 기록 지문 없음 포함) = 안 뺌', 'V-4' not in h and 'A' not in h.get('V-1', set()) and hs.get('fp_diff') == 2)
+        chk('미완료 시험 = 안 뺌, 셈', 'E' not in h.get('V-1', set()) and hs.get('undone') == 1 and hs.get('runs') == 2 and hs.get('pairs') == 1)
+        open(ing, 'w').write('v2')   # 03:31 실행 뒤 반입 검사기 수정(03:39) = 지문 다름
+        chk('실행 뒤 반입 검사기 수정 = 지문 다름, 안 뺌', no_result_hist(td, [spec, ing]) == {})
+        chk('지문 다름 = pick_tests 종전 목록', pick_tests([g], {}, own3, hist=no_result_hist(td, [spec, ing]))[0] == base)
+        # 시험별 완료 상태(Playwright JSON 보고서)
+        rp = os.path.join(td, 'r.json')
+        json.dump({'suites': [{'title': '_verify.spec.ts', 'specs': [], 'suites': [{'title': 'S', 'specs': [
+            {'title': 'CRUD 저장(F1)', 'tests': [{'results': [{'status': 'failed', 'duration': 1200}]}]},
+            {'title': '저장 세부(F1)', 'tests': [{'results': [{'status': 'timedOut', 'duration': 300000}]}]}]}]}]}, open(rp, 'w', encoding='utf-8'), ensure_ascii=False)
+        ts = test_status([rp, os.path.join(td, 'none.json')], {'CRUD 저장(F1)', '저장 세부(F1)', '월 합계(F1)'})
+        chk('시험별 완료 = 끝남(failed 포함) · 시간 초과 미완료 · 보고서에 없음 미완료 · 소요',
+            ts['CRUD 저장(F1)'] == {'done': True, 'status': 'failed', 'ms': 1200} and ts['저장 세부(F1)']['done'] is False and ts['저장 세부(F1)']['ms'] == 300000
+            and ts['월 합계(F1)'] == {'done': False, 'status': 'notrun', 'ms': 0})
+        chk('실행 시작 전 보고서 = 안 읽음(전부 미완료)', not any(v['done'] for v in test_status([rp], {'CRUD 저장(F1)'}, since=time.time() + 60).values()))
+    # 20261202100407_REVIEW(SSP0014 22:11 퇴행 5행, 해소 원장 open 0 그대로): 판정필요 2행이 ERROR 로 바뀐 원장 사본 → 반환 2, 사본 해소 원장 열린 행 0 → 2
+    import unverified_resolve as U
+    with tempfile.TemporaryDirectory() as td:
+        r0 = U.ROOT; U.ROOT = td
+        try:
+            mid = 'XRG0001'; vd = os.path.join(td, 'Doc', 'verify', mid); os.makedirs(vd)
+            def led(rs):
+                with open(os.path.join(vd, 'verify_ledger.csv'), 'w', encoding='utf-8-sig', newline='') as fh:
+                    w = csv.DictWriter(fh, fieldnames=['row_id', 'rule_id', 'source', 'target', 'result', 'evidence']); w.writeheader()
+                    for k, v in rs:
+                        w.writerow({'row_id': k, 'rule_id': 'F1', 'source': 'RULE_SCREEN', 'target': f'{mid} {k}', 'result': v, 'evidence': f'{k} {v}'})
+            led([('V-a', '판정필요'), ('T-b', '판정필요'), ('V-c', 'PASS')])
+            wl = [dict({f: '' for f in U.WL_FIELDS}, key='V-a', row_id='V-a', kind='결정', state='decided', closed_by='결정 적용', result='판정필요', tries=0),
+                  dict({f: '' for f in U.WL_FIELDS}, key='V-c', row_id='V-c', kind='검사기', state='closed', closed_by='row_run', result='PASS', tries=1)]
+            m0 = U.wl_write(mid, wl, {'base': '2026-12-01 22:04:31', 'created': '2026-12-01 22:04:31', 'round': 1, 'closed_seen': 2})
+            before = {r['row_id']: r['result'] for r in _read(os.path.join(vd, 'verify_ledger.csv'))}
+            led([('V-a', 'ERROR'), ('T-b', 'ERROR'), ('V-c', 'PASS')])   # 퇴행 확인 시험 뒤 원장
+            rc = regress_record(mid, vd, before, time.time())
+            m1 = json.load(open(os.path.join(vd, 'unverified_worklist.json'), encoding='utf-8'))
+            wr = {w['row_id']: w for w in _read(os.path.join(vd, 'unverified_worklist.csv'))}
+            rg = json.load(open(os.path.join(vd, 'regress_rows.json'), encoding='utf-8'))
+            chk('퇴행 2행 = 반환 2 · 해소 원장 열린 행 0 → 2 · regress_rows.json 2행', rc == 2 and m0['open'] == 0 and m1['open'] == 2 and len(rg) == 2)
+            chk('퇴행 행 = 있던 행 다시 열림, 없던 행 더함(검사기), 닫는 방법에 퇴행 확인 사유', wr['V-a']['state'] == 'open' and wr['T-b']['state'] == 'open' and wr['T-b']['kind'] == '검사기'
+                and wr['V-a']['close_by'].startswith('퇴행 확인: 판정필요 → ERROR') and wr['V-c']['state'] == 'closed' and m1.get('created') == '2026-12-01 22:04:31')
+            led([('V-a', 'ERROR'), ('T-b', 'ERROR'), ('V-c', 'PASS')])
+            before2 = {r['row_id']: r['result'] for r in _read(os.path.join(vd, 'verify_ledger.csv'))}
+            chk('퇴행 없음 = 반환 0 · 해소 원장 그대로', regress_record(mid, vd, before2, time.time()) == 0 and json.load(open(os.path.join(vd, 'unverified_worklist.json'), encoding='utf-8'))['open'] == 2)
+        finally:
+            U.ROOT = r0
     print('selftest', 'OK' if ok else 'FAIL'); return 0 if ok else 1
 
 

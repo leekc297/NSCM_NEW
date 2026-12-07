@@ -1,0 +1,40 @@
+{
+  "id": "20261205100413_SELF",
+  "at": "2026-12-05T10:04:13+09:00",
+  "ms": 1796432653405,
+  "source": "self",
+  "status": "pending",
+  "sig": "powerbuilder contract.js 가 구현 a factpack.js 함수를 찾지 못함",
+  "title": "powerbuilder contract.js 가 구현 A(factpack.js) 함수를 찾지 못함",
+  "evidence": "node tools/packs/asis-lang/powerbuilder/contract.js 10:03:46 'INFO 구현 A 없음(parse = null, 미검증)'. factpack.js 는 있음. 함수 이름 parse, buildFactPack, factPack, build 중 일치 없음 또는 require 실패, 원인 미확인(다른 안 반영 중이라 열지 않음)",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/contract.js"
+  ],
+  "before_after": "parse() = null → factpack.js 반영이 끝난 뒤 그 export 이름을 A_FN 에 맞춰 parse() 가 Fact Pack 반환",
+  "verify": "node tools/packs/asis-lang/powerbuilder/contract.js : 지금 '구현 A 없음' → 기대 '구현 A 있음'",
+  "rollback": "A_FN 한 줄 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230917_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

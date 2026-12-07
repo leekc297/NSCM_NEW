@@ -26,6 +26,13 @@ try:
 except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'Docs'))
+# 기대값 원천(개선안 20261205161955_SELF): 전환 = ctx expectDir(Doc/asisfacts, 종전 값), 신규(greenfield, generative) = 요구 원장.
+#   AS-IS 단계(2) 대상 아님이면 프롬프트 원천 절에 AS-IS 소스 대신 '대상 아님'과 요구 원장 폴더를 적음
+try:
+    from vibe_ctx import resolve as _vc_resolve, stage_applies as _vc_stage
+    _VC = _vc_resolve(); EXPECT_DIR = _VC['project']['expectDir']; _ST2 = _vc_stage(_VC, 2)
+    ASIS_NA = '' if _ST2.get('applies', True) else '대상 아님(%s)' % (_ST2.get('reason') or '신규 프로젝트, 플랜 3.8.2')
+except Exception: EXPECT_DIR, ASIS_NA = os.path.join(ROOT, 'Doc', 'asisfacts'), ''
 import llm_call  # noqa: E402
 import llm_review  # noqa: E402
 
@@ -86,9 +93,16 @@ PROMPT_TAIL = """
 {"items":[{"row_id":"…","group":"…","title":"…","tag":"위치 / 성격 / 수정 대상","where":"…","asis":"…","tobe":"…","gap":"…","action":"…"}]}"""
 
 
-def build_prompt(mid, ctx, chunk, review):
+def build_prompt(mid, ctx, chunk, review, asis_na=None):
+    na = ASIS_NA if asis_na is None else asis_na
     head = PROMPT_HEAD.format(mid=mid, asis_id=ctx['asis_id'], asis_files=' · '.join(ctx['asis_files']) or '(GSCM/ 에서 화면 ID 로 Glob)', facts_dir=ctx['facts_dir'],
                               page_dir=ctx['page_dir'] or '(nscm-fe/features/**/pages 에서 화면 ID 로 Grep)', verify_dir=ctx['verify_dir'])
+    if na:  # 신규 프로젝트: AS-IS 소스 줄 대신 요구 원장. asis 칸 = 요구 원장 값
+        line = f'- AS-IS 소스: {na}. 기대값은 요구 원장 {EXPECT_DIR}/ 에서 읽음\n'
+        head = re.sub(r'- AS-IS 화면 ID .*\n', lambda _m: line, head, count=1)  # 경로 역슬래시를 치환 문법으로 읽지 않게 함수로 넘김
+        head = head.replace('· AS-IS 사실 추출본: ' + ctx['facts_dir'] + '/', '· 요구 원장: ' + EXPECT_DIR + '/')
+        head = head.replace('- asis: AS-IS 동작과 값(조건, 건수, 화면 소스 줄)', '- asis: 요구 원장의 기대 동작과 값(조건, 건수, 파일:줄)')
+        head = head.replace('증거, AS-IS 소스, TO-BE 소스를', '증거, 요구 원장, TO-BE 소스를')
     items = []
     for r, same in chunk:
         b = llm_review.row_brief(r); b['same_rows'] = same
@@ -214,6 +228,9 @@ def selftest():
     chk('줄바꿈 제거', r is not None and '\n' not in r['title'])
     p = build_prompt('ZZZ0000', {'asis_id': 'Z', 'asis_files': [], 'page_dir': '', 'facts_dir': 'f', 'verify_dir': 'v'}, [({'row_id': 'V-1', 'rule_id': 'A1', 'result': 'FAIL', 'evidence': 'x'}, ['V-9'])], {})
     chk('프롬프트 — 행·묶인 행 포함', '"row_id": "V-1"' in p and 'V-9' in p)
+    chk('프롬프트 — 전환 = AS-IS 원천 줄 그대로', 'AS-IS 화면 ID Z' in p and 'AS-IS 사실 추출본: f/' in p)
+    pn = build_prompt('ZZZ0000', {'asis_id': 'Z', 'asis_files': [], 'page_dir': '', 'facts_dir': 'f', 'verify_dir': 'v'}, [({'row_id': 'V-1', 'rule_id': 'A1', 'result': 'FAIL', 'evidence': 'x'}, [])], {}, asis_na='대상 아님(신규 프로젝트, 플랜 3.8.2)')
+    chk('프롬프트 — 신규 = AS-IS 소스 대상 아님 · 요구 원장', 'AS-IS 화면 ID' not in pn and '대상 아님(신규 프로젝트' in pn and '요구 원장: ' in pn and 'GSCM/' not in pn)
     print('SELFTEST ' + ('OK' if ok else 'FAIL'))
     return 0 if ok else 1
 

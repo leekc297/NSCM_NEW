@@ -1,0 +1,60 @@
+# [Harness] SCP0104 capa-line-assign — BLOCK 1 / WARN 57
+
+- WARN AC1 액션 대조표 미처리 1160행: AC-47de75bb(상태 빈칸 FLAG this._def_version), AC-9b3ea726(상태 빈칸 FLAG this._def_version_seq), AC-c747500c(상태 빈칸 FLAG this._def_division_type), AC-40145745(상태 빈칸 FLAG this._def_division), AC-ae8f81d5(상태 빈칸 FLAG this._def_site), AC-d3dc777d(상태 빈칸 FLAG this._def_plant), AC-1b74c6f2(상태 빈칸 FLAG this._def_factory), AC-33625e07(상태 빈칸 FLAG this._def_line) … @Doc/asisfacts/screens/SCP0104/__asis-actions__.md
+- WARN AC2 사전 미등록 외부/상속 호출 의미 미기입 205행(AS-IS 원문 위치를 열어 '의미' 칸에 실제 동작 기입): AC-d8b943d3(DBUtils.GetStringColumnValue @SCP0104_CAPA_Line_Assign_Model.cs:275), AC-1a087fc1(DBUtils.GetStringColumnValue @SCP0104_CAPA_Line_Assign_Model.cs:304), AC-5668ea25(DBUtils.GetStringColumnValue @SCP0104_CAPA_Line_Assign_Model.cs:333), AC-5246e1a0(DBUtils.GetStringColumnValue @SCP0104_CAPA_Line_Assign_Model.cs:246), AC-ae63a015(temp.GroupBy @SCP0104_CAPA_Line_Assign_Model.cs:1361), AC-fe393764(temp.GroupBy @SCP0104_CAPA_Line_Assign_Model.cs:1325), AC-af006d94(ScpCapa.GetShopGroupId @SCP0104_CAPA_Line_Assign_Model.cs:224), AC-31163dfb(SheetUtils.ClearDataSoure @SCP0104_CAPA_Line_Assign_Model.cs:703) … @Doc/asisfacts/screens/SCP0104/__asis-actions__.md
+- WARN G02 As-is 엔드포인트 SCP.SCP0104_CHECK_NAME_ON_DUMMY_CODE (SCP0104_CHECK_NAME_ON_DUMMY_CODE) 매핑표 §4 에 없음
+- WARN G02 As-is 엔드포인트 SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR (SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY | SP SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR) 매핑표 §4 에 없음
+- WARN G02 As-is 엔드포인트 SCP.SCP0104_ADD_CAPA_NEW_VERSION (SCP0104_ADD_CAPA_NEW_VERSION) 매핑표 §4 에 없음
+- WARN G02 As-is 엔드포인트 SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ELTR|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR (SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY | SP SCP0104_GET_CAPA_LINE_ASSIGN_ELTR | SP SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY) 매핑표 §4 에 없음
+- WARN G02 As-is 엔드포인트 SCP.SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_SOP_ELTR (SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY | SP SCP0104_GET_CAPA_LINE_SOP_ELTR) 매핑표 §4 에 없음
+- WARN G02 As-is 엔드포인트 SCP.SCP0104_SAVE_CAPA_LINE_ASSIGN_ASSEMBLY (SCP0104_SAVE_CAPA_LINE_ASSIGN_ASSEMBLY) 매핑표 §4 에 없음
+- WARN G02 As-is 엔드포인트 SCP.SCP0104_SAVE_CAPA_LINE_ASSIGN_ELTR (SCP0104_SAVE_CAPA_LINE_ASSIGN_ELTR) 매핑표 §4 에 없음
+- WARN G02 As-is 엔드포인트 SCP.SCP0104_SAVE_CAPA_LINE_SOP_ASSEMBLY|SCP.SCP0104_SAVE_CAPA_LINE_SOP_ELTR (SCP0104_SAVE_CAPA_LINE_SOP_ASSEMBLY | SP SCP0104_SAVE_CAPA_LINE_SOP_ELTR) 매핑표 §4 에 없음
+- WARN G02 As-is 엔드포인트 XIF_DW.DW0105_GET_RESULT (DW0105_GET_RESULT) 매핑표 §4 에 없음
+- WARN G02 As-is 엔드포인트 SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_ELTR|SCP.SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_SOP_ELTR|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR|SCP.SCP0104_GET_CAPA_LINE_ASSEMBLY|SCP.SCP0104_GET_CAPA_LINE_ELTR (SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY | SP SCP0104_GET_CAPA_LINE_ASSIGN_ELTR | SP SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY) 매핑표 §4 에 없음
+- WARN G03 As-is 이벤트 this.Load → Form_Load 매핑표 §2 에 없음
+- WARN G03 As-is 이벤트 cboDivision.SelectedIndexChanged → cboDivision_SelectedIndexChanged 매핑표 §2 에 없음
+- WARN G03 As-is 이벤트 clbSite.SelectedIndexChanged → clbSite_SelectedIndexChanged 매핑표 §2 에 없음
+- WARN G03 As-is 이벤트 clbPlant.SelectedIndexChanged → clbPlant_SelectedIndexChanged 매핑표 §2 에 없음
+- WARN G03 As-is 이벤트 clbFactory.SelectedIndexChanged → clbFactory_SelectedIndexChanged 매핑표 §2 에 없음
+- WARN G03 As-is 이벤트 spdAssign.CellClick → spdAssign_CellClick 매핑표 §2 에 없음
+- WARN G03 As-is 이벤트 btnButtonList.UsrButtonList_Click_Detected → btnButtonList_UsrButtonList_Click_Detected 매핑표 §2 에 없음
+- WARN G03 As-is 이벤트 rgrpDivisionType.SelectedIndexChanged → rgrpDivisionType_SelectedIndexChanged 매핑표 §2 에 없음
+- WARN G04 As-is 컨트롤 clbLine / UsrCheckedList 매핑표 §1 에 없음
+- WARN G04 As-is 컨트롤 clbFactory / UsrCheckedList 매핑표 §1 에 없음
+- WARN G04 As-is 컨트롤 clbPlant / UsrCheckedList 매핑표 §1 에 없음
+- WARN G04 As-is 컨트롤 cboDivision / UsrCombo 매핑표 §1 에 없음
+- WARN G04 As-is 컨트롤 clbSite / UsrCheckedList 매핑표 §1 에 없음
+- WARN G04 As-is 컨트롤 rgrpDivisionType / RadioGroup 매핑표 §1 에 없음
+- WARN G04 As-is 컨트롤 btnButtonList / UsrButtonList 매핑표 §1 에 없음
+- WARN G04 As-is 컨트롤 spdAssign / FpSpread 매핑표 §1 에 없음
+- WARN H04 As-is 라디오 rgrpDivisionType(RadioGroup) 인데 페이지에 RadioGroup/Radio 가 없음 — 드롭다운 대체 금지. @shared/lges 의 RadioGroup+Radio(labelText) 로 구현하거나, 카탈로그 '조회조건 삭제' 면 매핑표 행을 '제외'(근거 기재)로 @__asis-mapping__.md
+- WARN D01 사전 밖 컴포넌트 <CapaItemPopup> — 표준이면 rules/map_control.csv 에 등록, 아니면 공용 컴포넌트로 교체 @CapaLineAssign.tsx
+- WARN D01 사전 밖 컴포넌트 <CapaItemPopup> — 표준이면 rules/map_control.csv 에 등록, 아니면 공용 컴포넌트로 교체 @components/CapaLineAssignForm.tsx
+- WARN D01 사전 밖 컴포넌트 <ControlConfirmIcon> — 표준이면 rules/map_control.csv 에 등록, 아니면 공용 컴포넌트로 교체 @components/modals/CapaLineAssignModelModal.tsx
+- WARN D01 사전 밖 컴포넌트 <ControlConfirmIcon> — 표준이면 rules/map_control.csv 에 등록, 아니면 공용 컴포넌트로 교체 @components/modals/CapaLineModal.tsx
+- WARN MS1 AS-IS 메시지 ID 그대로 사용: MSG00004 — AS-IS '{0}개의 데이터가 저장되었습니다.' / TO-BE MSG00004 = '수정한 내용이 없습니다.' → 문구로 찾은 TO-BE ID MSG00672 @capa-line-assign.constants.ts
+- BLOCK MS1 AS-IS 메시지 ID 그대로 사용: MSG00109 — AS-IS '읽기 전용입니다.' / TO-BE MSG00109 = '읽기전용 상태입니다.' → 문구로 찾은 TO-BE ID MSG????? (TO-BE 에 같은 문구 없음 — msg_master 신규 등록 MSG01001+) @capa-line-assign.constants.ts
+- WARN VR1 VALIDATION 취합(20261022) 기준 UI 미적용 10건 — 화면 열기(OPEN) — SCP0104_CAPA_Line SEQ1 [MSG00097] 권한을 가진 Division이 없습 / 화면 열기(OPEN) — SCP0104_CAPA_Line SEQ2 [MSG00097] 권한을 가진 Division이 없습 / 화면 열기(OPEN) — SCP0104_CAPA_Line_Assign_Model SEQ1 [MSG00097] 권한을 가진 Division이 없습 / 화면 열기(OPEN) — SCP0104_CAPA_Line_Assign_Model SEQ2 [MSG00097] 권한을 가진 Division이 없습 / 조회(SEARCH) — SCP0104_CAPA_Line SEQ1 [MSG00097] 권한을 가진 Division이 없습 / 조회(SEARCH) — SCP0104_CAPA_Line_Assign_Model SEQ1 [MSG00097] 권한을 가진 Division이 없습 … → 이식 또는 __asis-mapping__ 에 제외 근거 @Doc/화면분석서/SCP_화면_VALIDATION_취합_20261022/SCP0104.md
+- WARN VC1 대조표 FAIL 599행 (Doc/verify/SCP0104/mapping_trace.md §FAIL)
+- WARN VC1 대조표 미구현 1행 — 작업 원장 Doc/verify/SCP0104/work_ledger.md W1(기능 구현)
+- WARN VC1 대조표 미검증 63행 — 검사 사유 REVIEW 69 · ERROR 1 · NOPATH 6 (NOT_RUN = 검사기 있음·미실행 · NOPATH = 검사기 있으나 이 대상 실행 경로 없음 · TODO = 검사기 미구현). 미검증은 PASS 가 아니다
+- WARN VC1 작업 원장 미완료 187건 / 검사 인스턴스 1381 — W3 166 · W5 3 · W7 7 · W9 11 (Doc/verify/SCP0104/work_ledger.md)
+- WARN VC1 대조표 검증 추적이 415시간 전 결과 — 재실행 후 판정
+- WARN R05 `any` / `as unknown as` 금지 (#73 procedure-dts-ssot) @CapaLineAssign.tsx:207
+- WARN R05 `any` / `as unknown as` 금지 (#73 procedure-dts-ssot) @components/CapaLineAssignGrid.tsx:295
+- WARN R05 `any` / `as unknown as` 금지 (#73 procedure-dts-ssot) @components/CapaLineSopGrid.tsx:133
+- WARN R05 `any` / `as unknown as` 금지 (#73 procedure-dts-ssot) @components/modals/CapaLineAssignModelModal.tsx:220
+- WARN R05 `any` / `as unknown as` 금지 (#73 procedure-dts-ssot) @components/modals/CapaLineModal.tsx:221
+- WARN R16 진입 Page 1020 라인 > 400 — components/ 분리 (#9) @CapaLineAssign.tsx
+- WARN B20 __tests__/*.spec.ts 단위 테스트 — 룰 17 9-Step ⑨
+- WARN B21 Doc/gen/SCP0104/SCP0104_registration.sql — Oracle 메타 등록 SQL(gen-register-sql.js) — 화면=FE+메타+PKG 한 세트(룰 17 9-Step ①②)
+- WARN B21 Doc/gen/SCP0104/SCP0104_PKG.sql — Oracle PKG 골격(gen-pkg.js) — 화면=FE+메타+PKG 한 세트(룰 17 9-Step ①②)
+- WARN B22 조회 filter 키 = 사내 PROC_M COL_NM (P_SCP0104_GET_CAPA_LINE_ASSIGN_ASSEMBLY · 시트 'ASSEMBLY') — 누락 userId — 현재 키: p_version, p_version_seq, p_division_id, p_site_id, p_plant_id, p_factory_id, p_line_id, p_operation_id, p_item_id, p_electrode_type, p_valid_flag, p_program_id, p_sheet_name, debug_mode · BE positional 매핑이라 값이 NULL 로 감
+- WARN B22 조회 filter 키 = 사내 PROC_M COL_NM (P_SCP0104_GET_CAPA_LINE_ASSIGN_ELTR · 시트 'ELTR') — 누락 userId — 현재 키: p_version, p_version_seq, p_division_id, p_site_id, p_plant_id, p_factory_id, p_line_id, p_operation_id, p_item_id, p_electrode_type, p_valid_flag, p_program_id, p_sheet_name, debug_mode · BE positional 매핑이라 값이 NULL 로 감
+- WARN B22 조회 filter 키 = 사내 PROC_M COL_NM (P_SCP0104_GET_CAPA_LINE_ASSEMBLY · 시트 'LINE_ASSEMBLY') — 누락 userId — 현재 키: p_division_id, p_site_id, p_plant_id, p_factory_id, p_line_id, p_program_id, p_sheet_name, debug_mode · BE positional 매핑이라 값이 NULL 로 감
+- WARN B22 조회 filter 키 = 사내 PROC_M COL_NM (P_SCP0104_GET_CAPA_LINE_ELTR · 시트 'LINE_ELTR') — 누락 userId — 현재 키: p_division_id, p_site_id, p_plant_id, p_factory_id, p_line_id, p_program_id, p_sheet_name, debug_mode · BE positional 매핑이라 값이 NULL 로 감
+- WARN B22 조회 filter 키 = 사내 PROC_M COL_NM (P_SCP0104_GET_CAPA_LINE_SOP_ASSEMBLY · 시트 'SOP_ASSEMBLY') — 누락 userId — 현재 키: p_version, p_version_seq, p_division_id, p_site_id, p_plant_id, p_factory_id, p_line_id, p_operation_id, p_electrode_type, p_valid_flag, p_program_id, p_sheet_name, debug_mode · BE positional 매핑이라 값이 NULL 로 감
+- WARN B22 조회 filter 키 = 사내 PROC_M COL_NM (P_SCP0104_GET_CAPA_LINE_SOP_ELTR · 시트 'SOP_ELTR') — 누락 userId — 현재 키: p_version, p_version_seq, p_division_id, p_site_id, p_plant_id, p_factory_id, p_line_id, p_operation_id, p_electrode_type, p_valid_flag, p_program_id, p_sheet_name, debug_mode · BE positional 매핑이라 값이 NULL 로 감
+- WARN B22 조회 filter 키 = 사내 PROC_M COL_NM (P_SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ASSEMBLY · 시트 'SOP_MODEL_ASSEMBLY') — 누락 userId — 현재 키: p_version, p_version_seq, p_division_id, p_site_id, p_plant_id, p_factory_id, p_line_id, p_operation_id, p_item_id, p_electrode_type, p_program_id, p_sheet_name, debug_mode · BE positional 매핑이라 값이 NULL 로 감
+- WARN B22 조회 filter 키 = 사내 PROC_M COL_NM (P_SCP0104_GET_CAPA_LINE_ASSIGN_MDL_ELTR · 시트 'SOP_MODEL_ELTR') — 누락 userId — 현재 키: p_version, p_version_seq, p_division_id, p_site_id, p_plant_id, p_factory_id, p_line_id, p_operation_id, p_item_id, p_electrode_type, p_program_id, p_sheet_name, debug_mode · BE positional 매핑이라 값이 NULL 로 감

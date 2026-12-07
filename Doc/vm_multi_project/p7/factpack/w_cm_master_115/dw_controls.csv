@@ -1,0 +1,17 @@
+﻿file,dw_name,line,object,object_type,band,visible,column_id,edit_style,tabsequence,protect,text,expression
+dw_cm_master_115_t1.srd,dw_cm_master_115_t1,12,comment_text,column,detail,1,1,edit,10,,,
+dw_cm_master_115_t1.srd,dw_cm_master_115_t1,13,b_retrieve,button,detail,1,,,,,새로고침,
+dw_cm_master_115_t1.srd,dw_cm_master_115_t1,14,b_insert,button,detail,1,,,,,추가,
+dw_cm_master_115_t2.srd,dw_cm_master_115_t2,24,d_seq,compute,detail,1,,,,,,getrow()
+dw_cm_master_115_t2.srd,dw_cm_master_115_t2,25,comment_text,column,detail,1,3,edit,32766,,,
+dw_cm_master_115_t2.srd,dw_cm_master_115_t2,26,insert_user_id,column,detail,1,4,dddw,32766,,,
+dw_cm_master_115_t2.srd,dw_cm_master_115_t2,27,insert_datetime,column,detail,1,5,edit,32766,,,
+dw_cm_set_dwcolumn.srd,dw_cm_set_dwcolumn,39,column_width,column,detail,1,8,edit,50,,,
+dw_cm_set_dwcolumn.srd,dw_cm_set_dwcolumn,40,column_code,column,detail,1,3,edit,20,,,
+dw_cm_set_dwcolumn.srd,dw_cm_set_dwcolumn,41,visible_flag,column,detail,1,6,edit,30,,,
+dw_cm_set_dwcolumn.srd,dw_cm_set_dwcolumn,42,column_x,column,detail,1,7,edit,40,,,
+dw_cm_set_dwcolumn.srd,dw_cm_set_dwcolumn,43,dw_code,column,detail,1,2,edit,10,,,
+dw_cm_set_dwcolumn.srd,dw_cm_set_dwcolumn,44,column_seq,column,detail,1,5,edit,32766,,,
+dw_cm_set_dwcolumn.srd,dw_cm_set_dwcolumn,45,column_name,column,detail,1,4,edit,32766,,,
+dw_cm_set_dwcolumn.srd,dw_cm_set_dwcolumn,46,user_id,column,detail,1,1,edit,32766,,,
+dw_cm_set_dwcolumn.srd,dw_cm_set_dwcolumn,47,modify_sw,column,detail,1,9,edit,32766,,,

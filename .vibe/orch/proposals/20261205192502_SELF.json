@@ -1,0 +1,31 @@
+{
+  "id": "20261205192502_SELF",
+  "at": "2026-12-05T19:25:02+09:00",
+  "ms": 1796466302030,
+  "source": "self",
+  "status": "pending",
+  "sig": "신규 프로젝트에서 집계 원천 파일이 없을 때 doc_proof.py backlog_types.py run_docs_batch.py 가 traceback 으로 멈춤",
+  "title": "신규 프로젝트에서 집계 원천 파일이 없을 때 doc_proof.py, backlog_types.py, run_docs_batch.py 가 Traceback 으로 멈춤",
+  "evidence": "na_tools.json 8, 15, 36번: FileNotFoundError Doc/verify/defects_classified.csv(doc_proof.py:127), _proof_backlog_detail.csv(backlog_types.py:86-87), _doc_proof_rows.csv(run_docs_batch.py:31). doc_proof.py 는 ASIS_NA 낱말이 36줄 주석에만 있고 127줄 읽기 앞에 판정 없음",
+  "targets": [
+    "tools/Harness/verify/doc_proof.py",
+    "tools/Harness/verify/backlog_types.py",
+    "tools/Harness/verify/run_docs_batch.py"
+  ],
+  "before_after": "원천 파일 없음 → Traceback, 종료 코드 1 → 신규 프로젝트(stage_applies 단계 2 대상 아님)면 '대상 아님(사유)' 출력 뒤 종료 코드 0, 전환 프로젝트에서 파일이 없으면 [ERROR] 한 줄과 종료 코드 2",
+  "verify": "python -u Doc/vm_multi_project/p11/na_tools.py --only 8,15,36: 지금 오류 종료 3(19:20:16) → 반영 뒤 기대 0. NSCM 에서 python tools/Harness/verify/doc_proof.py 결과 줄 수는 반영 전과 같음(반영 전 미측정)",
+  "rollback": ".bak 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205161957_SELF_2",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

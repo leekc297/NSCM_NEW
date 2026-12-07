@@ -1,0 +1,40 @@
+{
+  "id": "20261205100209_SELF",
+  "at": "2026-12-05T10:02:09+09:00",
+  "ms": 1796432529146,
+  "source": "self",
+  "status": "pending",
+  "sig": "factpack_ext.json controls.csv 에 dw_role std_button 열 등록",
+  "title": "factpack_ext.json controls.csv 에 dw_role, std_button 열 등록",
+  "evidence": "factpack.js LOCAL_EXT 가 controls.csv 끝에 2열을 붙임. samwon_tool_review.md:75 'DW 역할 판정, 표준버튼 판정은 팩의 확장 열로 둠'. factpack_ext.json:126~130 add_columns 는 ancestor, inherited, ancestor_file 3개뿐",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/factpack_ext.json"
+  ],
+  "before_after": "controls.csv add_columns 3열 → 5열(dw_role: 조건|조회|상세|출력|버튼|타이틀|달력|기타, std_button: retrieve 등 20종)",
+  "verify": "node factpack.js --selftest 의 T15 헤더 검사. 지금 22/22 PASS. 등록 뒤에도 같은 헤더라 22/22 기대",
+  "rollback": "add_columns 2개 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230921_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

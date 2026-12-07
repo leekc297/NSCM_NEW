@@ -1,0 +1,156 @@
+{
+  "id": "20261205203453_SELF",
+  "at": "2026-12-05T20:34:53+09:00",
+  "ms": 1796470493983,
+  "source": "self",
+  "status": "applied",
+  "sig": "pn gate 판정과 gate 파일 작성 report gate 판정 절 report 문장 위반 n건 수정 포함",
+  "title": "P11 GATE 판정과 GATE 파일 작성(REPORT 'GATE 판정' 절, REPORT 문장 위반 1건 수정 포함)",
+  "evidence": "Doc/vm_multi_project/p11/REPORT.md 8~17줄 판정, 88줄 게이트 3 결과 파일 pass false(p11_cause_diff 0, rulesDir 1키, P6, P7 게이트 3 과 같은 차이), 91줄과 103줄 게이트 6 pass false(P11 원인 3건: spec_scan_ignore.csv 19:32:34 새 파일, vmo_work_spec.md 19:33:30 새 파일, vmo_work_areas.csv 19:16:43 해시 차이). gate6_assets.json 445~446줄 p11_cause_diff 3, pass false. 게이트 1, 2, 4, 5 pass true(gate1_run_all.txt 4줄 PASS 5985 FAIL 0, gate2_selfcheck.txt 3줄, gate4_factpack.json, gate5_ledger.json). changed_outside.md 111줄 changed_files 합 103 = git 기준 103, 차이 0. 114줄 쓴 세션 미확인 2건(tools/Harness/README.md, gate_baseline.tsv)은 changed_files 밖. REPORT 55~57줄 시험 흐름 보강 실행 12건, 도구별 대상 아님 오류 종료 17건, 69~80줄 도구 결함 6종의 개선안 6건 pending(.vibe/orch/open_proposals.md 484~495줄). p11/_doc_style/REPORT.md.style.csv 위반 1건(L103 수식어 '모두'). p6/GATE_PASS 의 형식(첫 줄 시각, 이후 게이트별 근거, 실패 항목 나눔)을 따름. 게이트 6 분류는 같이 넣은 20261205200008_SELF 결과를 씀",
+  "targets": [
+    "Doc/vm_multi_project/p11/GATE_PASS (신규)",
+    "Doc/vm_multi_project/p11/REPORT.md",
+    "Doc/vm_multi_project/p11/_doc_style/REPORT.md.style.csv"
+  ],
+  "before_after": "GATE_PASS 없음, REPORT 에 GATE 판정 절 없음, 문장 위반 1건 → 실행 전에 CheckList와 검증이 실행 중인지 확인함. 마무리 조건(완료 조건 6행, 게이트 1~6, 결과 폴더 밖 변경, Git 동작 차이)을 한 줄씩 다시 확인하고 값, 시각, 출처를 적음. 결과 폴더 밖 변경은 changed_files 기준으로 다시 잼. 실패 항목은 (가) 무관 변경, (나) 검사 부산물, (다) 결과 결함으로 나눔. 게이트 3 rulesDir 1키와 게이트 4 DMF0042 파일 2개는 (가)로 나눔(P6 GATE_PASS 와 같은 근거). 게이트 6 P11 원인 3건은 항목 32, 33 에서 의도한 신규 자산인지 판정함. 근거는 vmo_work_areas.csv kinds 열로 NSCM(전환) 종류 영역 행이 P11 전과 같은지, 해석기와 디스크 sha256 불일치 0 인지로 확인함. 같으면 (가)/(나)에 준하는 의도된 변경, 다르면 (다)로 나눔. 시험 흐름 보강 실행 12건과 오류 종료 17건은 human 1번 권장안으로 판정함. REPORT 103줄 '세 파일 모두' → '세 파일' 로 고침. (가), (나)만 남으면 GATE_PASS(첫 줄 시각, 다음 줄부터 근거) 작성, REPORT 에 같은 내용의 GATE 판정 절 추가, REPORT 판정 절과 9절 남은 항목 갱신. (다)가 남으면 GATE_PASS 를 만들지 않고 human 에 항목, 근거, 권장안을 적음. 게이트 7 은 사용자 확인 대기로 판정에서 뺌",
+  "verify": "1) ls Doc/vm_multi_project/p11/GATE_PASS: 반영 전 없음(2026-12-05 20:33:12) → 반영 뒤 기대 있음(첫 줄 시각), 또는 없음이면 human 에 (다) 항목 1건 이상. 2) python tools/Docs/doc_style.py Doc/vm_multi_project/p11/REPORT.md --out Doc/vm_multi_project/p11/_doc_style: 반영 전 위반 1(L103) → 반영 뒤 기대 0, GATE_PASS 도 같은 검사 위반 0. 3) grep -c '^## GATE 판정' Doc/vm_multi_project/p11/REPORT.md: 반영 전 0 → 반영 뒤 기대 1. 4) GATE 판정 절의 게이트 6 P11 원인 미분류 건수: 반영 전 3 → 반영 뒤 기대 0(건마다 분류와 근거)",
+  "rollback": "Doc/vm_multi_project/p11/GATE_PASS 삭제, REPORT.md 의 'GATE 판정' 절과 103줄 수정 되돌림(반영 전 .bak 사본에서 복원), _doc_style/REPORT.md.style.csv 는 다시 검사해 덮음",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T20:41:50+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T20:41:56+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5985, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 20:41:00), 정의 정합 통과 · 백업 태그 20261205_self2041"
+    },
+    {
+      "at": "2026-12-05T20:42:00+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 20:47:31",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T20:49:12+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5985, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 20:49:14",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261205204912_SELF, 20261205204913_SELF"
+    },
+    {
+      "at": "2026-12-05T20:49:14+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. 2026-12-05 20:46:32~20:46:51. GATE_PASS 없음 → 있음(첫 줄 20:45). REPORT 문장 130 위반 0, GATE_PASS 문장 24 위반 0. '## GATE 판정' 0 → 1. 게이트 6 미분류 3 → 0. 판정 근거 재측정: 실행 전 확인 20:43:17 프로세스 432 중 CheckList, 검증 0(%TEMP%/p11_gatepass/precheck.json). 영역 표 20:42:57 반영 전 사본 29행 kinds 밖 차이 0, NSCM(conversion) 켜짐 29행 같음, 신규 · 변경 3개 파일",
+      "log": ".vibe\\logs\\2026-12-05T20-42-01_20261205203453SELF_claude_orch.log",
+      "sec": 326,
+      "costUsd": 2.7311873999999996,
+      "files": [
+        "Doc/vm_multi_project/p11/GATE_PASS",
+        "Doc/vm_multi_project/p11/REPORT.md",
+        "Doc/vm_multi_project/p11/_doc_style/REPORT.md.style.csv"
+      ]
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxxg1",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796470907549,
+  "autoFp": "755c970c01",
+  "applyStartMs": 1796470920374,
+  "aiEndMs": 1796471248059,
+  "verifyJudge": {
+    "at": "2026-12-05T20:47:31+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5985, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261205_self2041",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796471352228,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "ls Doc/vm_multi_project/p11/GATE_PASS: 반영 전 20:42:09 없음 → 반영 뒤 20:46:32 있음(5216바이트), 첫 줄 '2026-12-05 20:45 P11 GATE_PASS ...'"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "python tools/Docs/doc_style.py Doc/vm_multi_project/p11/REPORT.md --out Doc/vm_multi_project/p11/_doc_style: 반영 전 style.csv 위반 1(L103) → 반영 뒤 'REPORT.md | 문장 130 | 위반 0 |'. GATE_PASS 같은 검사(--out %TEMP%) 'GATE_PASS | 문장 24 | 위반 0 |'"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "grep -c '^## GATE 판정' REPORT.md: 반영 전 0(20:42:09) → 반영 뒤 1(20:46:32)"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "GATE 판정 절 게이트 6 분류 표 3행(의도한 자산 수정 1, 의도한 신규 자산 2), 행마다 개선안, 반영 구간, 수정 시각 근거. 미분류 3 → 0. gate6_assets.json verdict p11_cause_unclassified 0, pass true(20:38:58)"
+      }
+    ],
+    "changed_files": [
+      "Doc/vm_multi_project/p11/GATE_PASS",
+      "Doc/vm_multi_project/p11/REPORT.md",
+      "Doc/vm_multi_project/p11/_doc_style/REPORT.md.style.csv"
+    ],
+    "verify_result": "2026-12-05 20:46:32~20:46:51. GATE_PASS 없음 → 있음(첫 줄 20:45). REPORT 문장 130 위반 0, GATE_PASS 문장 24 위반 0. '## GATE 판정' 0 → 1. 게이트 6 미분류 3 → 0. 판정 근거 재측정: 실행 전 확인 20:43:17 프로세스 432 중 CheckList, 검증 0(%TEMP%/p11_gatepass/precheck.json). 영역 표 20:42:57 반영 전 사본 29행 kinds 밖 차이 0, NSCM(conversion) 켜짐 29행 같음, 신규 3행 greenfield. 결과 폴더 밖 변경 20:43:45 대상 42개 changed_files 합 107(밖 86, p11 21) = git 밖 86, p11 24(차이 3 = VMO .bak). 커밋 0, .git/config sha 6f67d61a99deed8a, 51cc2e823cb07088, project.json git d698f1c6 git_same.md 와 같음(%TEMP%/p11_outside/p11_outside_gp.json)",
+    "note": "(다) 결과 결함 0건이라 GATE_PASS 작성. (가) 4묶음: 게이트 3 rulesDir, 게이트 4 DMF0042 2개, 게이트 6 P11 밖 이름 3, 해시 10, .git/config gk- 2줄. (나) 10묶음: 검사 부산물, VMO 기록, README.md(inventory_check --write-registry 19:35 자동 생성), gate_baseline.tsv(머리 줄 시각만), p11 백업 3. 보강 실행 12건, 오류 종료 17건은 BATCH 사람 결정 권장안으로 판정(사용자 상시 지시 2026-12-03, 회신 미확인). REPORT 103줄 '모두'는 지금 파일에 이미 없었고 '세 파일은'으로 고치고 분류 결과 반영. doc_style.py 는 위반 0 이면 보고 csv 를 다시 쓰지 않아 같은 도구 report() 로 덮음(머리 줄만). 게이트 7 은 사용자 확인 대기로 판정에서 뺌. 재측정 스크립트는 저장소 밖 %TEMP%/p11_outside/p11_outside_gp.py, %TEMP%/p11_gatepass/*.py(읽기만).",
+    "followups": [
+      {
+        "title": "P11 보강 실행, 오류 종료 판정 처리를 결정 목록에 기록",
+        "evidence": "BATCH B20261202_110738xxxxxxxxxxg1 8줄 사람 결정을 권장안으로 진행함. 실행 룰 11 은 Doc/verify/_TWO_SCREENS_DECISIONS.md 기록을 요구하나 이 안 targets 밖",
+        "targets": [
+          "Doc/verify/_TWO_SCREENS_DECISIONS.md"
+        ],
+        "before_after": "P11 GATE 판정 절 없음 → 항목(보강 실행 12건, 오류 종료 17건 판정), 선택(보강 실행 통과, 결함 6종 후속 개선안), 근거(완료 조건 문구, 게이트 1~6), 되돌리기(p11/GATE_PASS 삭제, 6건 반영 뒤 flow_test.py, na_tools.py 재실행) 추가",
+        "verify": "grep -c 'P11 GATE' Doc/verify/_TWO_SCREENS_DECISIONS.md: 반영 전 미측정 → 기대 1 이상",
+        "rollback": "추가한 절 삭제",
+        "impact": "fix"
+      },
+      {
+        "title": "doc_style.py 위반 0 일 때 이전 위반 보고 csv 가 남음",
+        "evidence": "tools/Docs/doc_style.py 406~416줄 after_save 와 CLI 경로는 rows 0 이면 report() 를 부르지 않음. 20:46 REPORT.md 위반 0 검사 뒤에도 _doc_style/REPORT.md.style.csv(20:10, L103 위반 1행)가 그대로 남음",
+        "targets": [
+          "tools/Docs/doc_style.py"
+        ],
+        "before_after": "위반 0 이면 csv 유지 → 위반 0 이어도 기존 .style.csv 가 있으면 머리 줄만 남겨 덮음",
+        "verify": "위반 있는 사본 md 검사 → 고친 뒤 재검사 → csv 행 수: 반영 전 미측정, 기대 머리 줄 1행",
+        "rollback": "doc_style.py 백업에서 복원",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205203453_SELF"
+}

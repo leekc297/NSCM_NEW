@@ -1,0 +1,30 @@
+{
+  "id": "20261205194526_SELF",
+  "at": "2026-12-05T19:45:26+09:00",
+  "ms": 1796467526995,
+  "source": "self",
+  "status": "pending",
+  "sig": "gen.js 생성 팩 그리드 ag grid enterprise 틀 없음 신규 프로젝트 확정 조합으로 개발 단계 생성 불가",
+  "title": "gen.js 생성 팩 그리드 ag-grid-enterprise 틀 없음, 신규 프로젝트 확정 조합으로 개발 단계 생성 불가",
+  "evidence": "flow_test.json gaps 개발 TST0001~3 첫 실행 rc 2 '생성 팩 그리드 ag-grid-enterprise(tobe_stack.json) 틀 없음 — templates.js 는 wijmo-flexgrid 만 만듦'(tools/Harness/gen.js:29). 시험 프로젝트 tobe_stack.json grid = ag-grid-enterprise(VMO 권장안 자동 확정 17:34:29)",
+  "targets": [
+    "tools/Harness/templates.js",
+    "tools/Harness/gen.js"
+  ],
+  "before_after": "ag-grid-enterprise 확정 프로젝트에서 gen.js rc 2, 산출 0 → ag-grid 틀로 Doc/gen/<ID> 생성",
+  "verify": "python -u Doc/vm_multi_project/p11/flow_test.py 후 gaps 중 tool 'tools/Harness/gen.js:29' 행 수: 지금 3 → 기대 0",
+  "rollback": "templates.js, gen.js 변경 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205162011_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

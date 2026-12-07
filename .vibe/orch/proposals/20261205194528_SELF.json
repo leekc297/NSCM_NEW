@@ -1,0 +1,29 @@
+{
+  "id": "20261205194528_SELF",
+  "at": "2026-12-05T19:45:28+09:00",
+  "ms": 1796467528180,
+  "source": "self",
+  "status": "pending",
+  "sig": "gen.js 가 프로젝트 harness.json 경로 키 genoutdir feroot tobeoutdir analysisroot 가 없으면 path.join undefined 로 죽음",
+  "title": "gen.js 가 프로젝트 harness.json 경로 키(genOutDir, feRoot, tobeOutDir, analysisRoot)가 없으면 path.join(undefined) 로 죽음",
+  "evidence": "그리드를 바꾼 뒤 재실행 rc 1 TypeError ERR_INVALID_ARG_TYPE at tools/Harness/gen.js:234(genOutDir), 239(feRoot). 시험 프로젝트 vibe/harness.json = {}",
+  "targets": [
+    "tools/Harness/gen.js"
+  ],
+  "before_after": "키 없음 → TypeError → 맥락 해석기 프로젝트 경로(Doc/gen, paths.fe, Doc/tobefacts, Doc) 기본값",
+  "verify": "python -u Doc/vm_multi_project/p11/flow_test.py 후 gaps 중 tool 'tools/Harness/gen.js:234' 행 수: 지금 3 → 기대 0",
+  "rollback": "gen.js 변경 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205162011_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

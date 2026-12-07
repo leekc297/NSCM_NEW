@@ -1,0 +1,45 @@
+{
+ "id": "B20261202_110738xxxxg1",
+ "at": "2026-12-04 12:24:04",
+ "targets": 6,
+ "n": 6,
+ "cut": false,
+ "rows": [
+  {
+   "path": "Doc/vm_multi_project/p5/gate2_selfcheck.txt",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p5/gate3_paths.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p5/gate4_factpack.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p5/gate5_ledger.json",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  },
+  {
+   "path": "Doc/vm_multi_project/p5/REPORT.md",
+   "exists": true,
+   "bytes": 5806,
+   "sha256": "20bbbdcc65d53b423b4a14141a600f5e5bd0b9ed3980dccc635677d8ba157e2f"
+  },
+  {
+   "path": "Doc/vm_multi_project/p5/GATE_PASS (신규, (다) 0건일 때만)",
+   "exists": false,
+   "bytes": null,
+   "sha256": null
+  }
+ ]
+}

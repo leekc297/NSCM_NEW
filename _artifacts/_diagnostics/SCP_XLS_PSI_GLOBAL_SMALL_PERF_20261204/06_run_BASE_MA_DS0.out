@@ -1,0 +1,53 @@
+18:02:53 proc=PR_SCP_XLS_PSI_GLOBAL_SMALL sid=725 serial=59365 ds0=1 args={'cyc': 'WEEKLY', 'st': '20261116', 'pid': '1470', 'mid': '1', 'seq': '1', 'pt': 'MA', 'mst': '40::WEEKLY', 'div': '40', 'eng': '1470::MA::1'}
+18:11:39 elapsed_sec=525.7 return=1 err=None
+18:11:39 stat session logical reads = 78424923
+18:11:39 stat CPU used by this session = 51857
+18:11:39 stat physical reads = 4454
+18:11:43 result rows=20350 md5=cb8c05bf16d5d79cf816c79eaca440a1
+18:11:49 rollback done
+18:11:49 ash sql=5sumz5pyzzz7r plan=618338082 samples=417 obj=PR_SCP_XLS_PSI_GLOBAL_SMALL line=6289
+18:11:49 ash sql=3000a6fc27htq plan=289117348 samples=26 obj=PR_SCP_XLS_PSI_GLOBAL_SMALL_S line=294
+18:11:49 ash sql=85u7157a9956c plan=2774772599 samples=14 obj=PR_SCP_XLS_PSI_GLOBAL_SMALL line=2316
+18:11:49 ash sql=dc0k117z8h233 plan=0 samples=12 obj=PR_SCP_XLS_PSI_GLOBAL_SMALL line=718
+18:11:49 ash sql=08a1kdjmf6867 plan=2384247894 samples=7 obj=PR_SCP_XLS_PSI_GLOBAL_SMALL_S line=1252
+18:11:49 ash sql=fd72k2k0tycc2 plan=92840034 samples=4 obj=FN_LINE_WORKINGTIME_BY_LOSS line=34
+18:11:49 ash sql=4vywmwa68bs62 plan=2913581677 samples=4 obj=PR_SCP_XLS_PSI_GLOBAL_SMALL line=5515
+18:11:49 ash sql=gjzch9uu08bny plan=1416597372 samples=4 obj=PR_SCP_XLS_PSI_GLOBAL_SMALL line=5550
+18:11:49 ash sql=88ghm273ys8fr plan=1490538113 samples=3 obj=PR_SCP_XLS_PSI_GLOBAL_SMALL_S line=159
+18:11:49 ash sql=94dz3f1f14x8y plan=2064304631 samples=3 obj=PR_SCP_XLS_PSI_GLOBAL_SMALL line=1428
+18:11:49 ash sql=fr4sfq0b60vvs plan=3078870900 samples=3 obj=PR_SCP_XLS_PSI_GLOBAL_SMALL line=5589
+18:11:49 ash sql=gt7ftws7ndthp plan=2871153871 samples=2 obj=PR_SCP_XLS_PSI_GLOBAL_SMALL_S line=6191
+18:11:49 ash sql=fxrhuy710a75a plan=1521305048 samples=2 obj=PR_SCP_XLS_PSI_GLOBAL_SMALL line=264
+18:11:49 ash sql=dc0k117z8h233 plan=2686576620 samples=2 obj=PR_SCP_XLS_PSI_GLOBAL_SMALL line=718
+18:11:49 ash sql=2dgxh7psdt9rb plan=705551891 samples=2 obj=PR_SCP_XLS_PSI_GLOBAL_SMALL line=5692
+18:11:49 ashline sql=5sumz5pyzzz7r id=8 op=INDEX RANGE SCAN samples=416
+18:11:49 ashline sql=3000a6fc27htq id=13 op=SORT GROUP BY samples=24
+18:11:49 ashline sql=08a1kdjmf6867 id=9 op=TABLE ACCESS FULL samples=7
+18:11:49 ashline sql=dc0k117z8h233 id=108 op=INDEX RANGE SCAN samples=4
+18:11:49 ashline sql=fr4sfq0b60vvs id=None op=  samples=3
+18:11:49 ashline sql=dc0k117z8h233 id=43 op=TABLE ACCESS BY INDEX ROWID BATCHED samples=3
+18:11:49 ashline sql=4vywmwa68bs62 id=None op=  samples=3
+18:11:49 ashline sql=gjzch9uu08bny id=1 op=MERGE  samples=3
+18:11:49 ashline sql=3000a6fc27htq id=15 op=HASH JOIN OUTER samples=2
+18:11:49 ashline sql=dc0k117z8h233 id=None op=  samples=2
+18:11:49 ashline sql=85u7157a9956c id=None op=  samples=2
+18:11:49 ashline sql=85u7157a9956c id=110 op=INDEX RANGE SCAN samples=2
+18:11:49 ashline sql=85u7157a9956c id=53 op=TABLE ACCESS BY INDEX ROWID samples=2
+18:11:49 ashline sql=85u7157a9956c id=67 op=TABLE ACCESS BY INDEX ROWID samples=2
+18:11:49 ashline sql=fd72k2k0tycc2 id=5 op=HASH JOIN OUTER samples=2
+18:11:50 vsql ('5sumz5pyzzz7r', 618338082, 1, 417.01, 61567184, 0, 0, 6289)
+18:11:50 vsql ('94dz3f1f14x8y', 2064304631, 1, 79.32, 131933, 16474, 69401, 1428)
+18:11:50 vsql ('fxrhuy710a75a', 3471791113, 1, 45.67, 179561, 50082, 615888, 264)
+18:11:50 vsql ('dc0k117z8h233', 1104245438, 1, 29.75, 345809, 9574, 247, 718)
+18:11:50 vsql ('3000a6fc27htq', 289117348, 2, 27.39, 93558, 0, 18836, 294)
+18:11:50 vsql ('3000a6fc27htq', 1480340851, 2, 26.46, 95350, 0, 18836, 294)
+18:11:50 vsql ('3hugjmqahdfh5', 1200235949, 1, 17.51, 34262, 4847, 123477, 456)
+18:11:50 vsql ('dc0k117z8h233', 756760914, 1, 14.81, 5642030, 3878, 247, 718)
+18:11:50 vsql ('85u7157a9956c', 2774772599, 1, 13.61, 2191704, 63, 128, 2316)
+18:11:50 vsql ('2dgxh7psdt9rb', 373521924, 1, 6.83, 110813, 60803, 40970, 5692)
+18:11:50 vsql ('08a1kdjmf6867', 3336845421, 2, 6.7, 4235318, 0, 0, 1252)
+18:11:50 vsql ('gjzch9uu08bny', 4152577425, 1, 5.96, 879226, 13919, 815308, 5550)
+18:11:50 vsql ('5zrmqh9wqsg2y', 921259270, 1, 4.97, 46442, 3468, 0, 5952)
+18:11:50 vsql ('b62626x23jj0w', 690596187, 1, 4.18, 61240, 0, 144438, 5657)
+18:11:50 vsql ('b62626x23jj0w', 690596187, 1, 4.03, 61191, 0, 144438, 5657)
+18:11:50 end

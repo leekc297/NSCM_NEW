@@ -28,7 +28,12 @@ from scan_io import write_json  # noqa: E402  쓰기 실패 다시 시도(VMO 20
 try:
     import sys; sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from vibe_ctx import project_root as _vc_root; ROOT = _vc_root()
 except Exception: ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
-OUT_DEF = os.path.join(ROOT, '.vibe', 'orch', 'selfcheck', 'work_DISCOVER.json')
+# D5 사실 폴더(개선안 20261205161956_SELF): ctx expectDir(전환 = Doc/asisfacts, 종전 값). AS-IS 단계(2) 대상 아님(신규 프로젝트)이면 D5 를 보지 않음
+try:
+    from vibe_ctx import resolve as _vc_resolve, stage_applies as _vc_stage
+    _VC = _vc_resolve(); EXPECT_DIR = _VC['project']['expectDir']; ASIS_APPLIES = _vc_stage(_VC, 2).get('applies', True)
+except Exception: EXPECT_DIR, ASIS_APPLIES = os.path.join(ROOT, 'Doc', 'asisfacts'), True
+OUT_DEF =os.path.join(ROOT, '.vibe', 'orch', 'selfcheck', 'work_DISCOVER.json')
 IGN = os.path.join(ROOT, 'tools', 'Harness', 'rules', 'improve_discover_ignore.csv')
 SW = os.path.join(ROOT, '.vibe', 'orch', 'selfcheck', 'session_work.json')
 DEFECTS = os.path.join(ROOT, 'Doc', 'verify', '_checker_defects.md')
@@ -302,14 +307,17 @@ def d4_selftest(acc, days):
 
 
 def d5_facts(acc, days):
-    scr = os.path.join(ROOT, 'Doc', 'asisfacts', 'screens')
+    if not ASIS_APPLIES:
+        return
+    scr = os.path.join(EXPECT_DIR, 'screens')
+    rel_scr = os.path.relpath(scr, ROOT).replace('\\', '/')
     for led in glob.glob(os.path.join(ROOT, 'Doc', 'verify', '*', 'verify_ledger.csv')):
         sid = os.path.basename(os.path.dirname(led))
         sd = os.path.join(scr, sid)
         if not os.path.isdir(sd):
             continue
         if os.path.exists(os.path.join(sd, 'actions.csv')) and not os.path.exists(os.path.join(sd, 'lock_rules.csv')):
-            acc.add('D5', 'lock_rules', '원장은 있는데 잠금 사실(lock_rules.csv) 없는 화면', sid, f'{sid}: Doc/verify/{sid}/verify_ledger.csv 있음 · Doc/asisfacts/screens/{sid}/lock_rules.csv 없음')
+            acc.add('D5', 'lock_rules', '원장은 있는데 잠금 사실(lock_rules.csv) 없는 화면', sid, f'{sid}: Doc/verify/{sid}/verify_ledger.csv 있음 · {rel_scr}/{sid}/lock_rules.csv 없음')
         pe = sum(int(r.get('parse_errors') or 0) for r in rd(os.path.join(sd, 'files.csv')) if r.get('variant') == 'current')
         if pe:
             acc.add('D5', 'parse_errors', 'AS-IS 원문 파싱 오류가 있는 화면', sid, f'{sid}: files.csv current parse_errors 합 {pe}', pe)
@@ -607,6 +615,21 @@ def selftest():
             chk('fingerprint 원천에 _test_timing.jsonl', fp1 != fingerprint(3))
         finally:
             ROOT = keep_root
+    # 개선안 20261205161956_SELF: D5 사실 폴더 = ctx expectDir, 신규 프로젝트(AS-IS 단계 대상 아님) = D5 안 봄
+    global EXPECT_DIR, ASIS_APPLIES
+    keep_ed, keep_ap = EXPECT_DIR, ASIS_APPLIES
+    with tempfile.TemporaryDirectory() as rt:
+        try:
+            ROOT = rt; EXPECT_DIR = os.path.join(rt, 'Doc', 'spec')
+            os.makedirs(os.path.join(rt, 'Doc', 'verify', 'X5')); os.makedirs(os.path.join(EXPECT_DIR, 'screens', 'X5'))
+            open(os.path.join(rt, 'Doc', 'verify', 'X5', 'verify_ledger.csv'), 'w').close(); open(os.path.join(EXPECT_DIR, 'screens', 'X5', 'actions.csv'), 'w').close()
+            ASIS_APPLIES = True; a5 = Acc([]); d5_facts(a5, 3)
+            s5 = [s['text'] for c in a5.cl.values() for s in c.get('samples', [])]
+            chk('D5 = expectDir 아래 화면 사실 · 문구에 그 폴더', len(a5.cl) == 1 and any('Doc/spec/screens/X5/lock_rules.csv' in t for t in s5))
+            ASIS_APPLIES = False; a5 = Acc([]); d5_facts(a5, 3)
+            chk('D5 신규 프로젝트(AS-IS 단계 대상 아님) = 안 봄', a5.cl == {})
+        finally:
+            ROOT, EXPECT_DIR, ASIS_APPLIES = keep_root, keep_ed, keep_ap
     r = scan(3)
     chk('실제 스캔 실행(원천 오류 0)', not r['errors'])
     global IGN, DETECTORS

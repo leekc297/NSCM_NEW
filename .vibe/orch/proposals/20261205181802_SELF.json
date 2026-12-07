@@ -1,0 +1,29 @@
+{
+  "id": "20261205181802_SELF",
+  "at": "2026-12-05T18:18:02+09:00",
+  "ms": 1796462282790,
+  "source": "self",
+  "status": "pending",
+  "sig": "make_ui_test_sheet.py 가 조치 필요 시트 as is 근거 칸을 이름으로 읽음 신규 프로젝트 칸 이름 요구 원천 문서 위치 도 읽게",
+  "title": "make_ui_test_sheet.py 가 '조치 필요' 시트 'AS-IS 근거' 칸을 이름으로 읽음, 신규 프로젝트 칸 이름 '요구 원천(문서, 위치)'도 읽게",
+  "evidence": "tools/Harness/verify/make_ui_test_sheet.py:205-206, 240 r.get('AS-IS 근거')",
+  "targets": [
+    "tools/Harness/verify/make_ui_test_sheet.py"
+  ],
+  "before_after": "r.get('AS-IS 근거') → r.get('AS-IS 근거') or r.get('요구 원천(문서, 위치)')",
+  "verify": "신규 시험 프로젝트 SCP 화면 UI 테스트 Sheet 근거 줄 수: 반영 전 미측정 → 반영 뒤 CheckList 조치 필요 행 중 원천 있는 행 수와 같음",
+  "rollback": ".bak 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205161952_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

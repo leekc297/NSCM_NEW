@@ -1,0 +1,160 @@
+{
+  "id": "20261204194536_SELF",
+  "at": "2026-12-04T19:45:36+09:00",
+  "ms": 1796381136030,
+  "source": "self",
+  "status": "applied",
+  "sig": "to be 제안 엔진 vm tobe propose.js 신규 필요 기능 거르기 n안 충족표 조합 경고",
+  "title": "TO-BE 제안 엔진 vm-tobe-propose.js 신규(필요 기능 거르기, 3안, 충족표, 조합 경고)",
+  "evidence": "플랜 3.11.3(362~369줄) 원천 순서 팩 조합 → 다른 프로젝트 설정 → AI(빈 항목만), 결정 D23·D24·D27. 3.11.7-2 필수 미충족 후보 제외, 안마다 'n개 중 m개'",
+  "targets": [
+    "tools/VibeManager/vm-tobe-propose.js (신규)",
+    "tools/VibeManager/test/t_tobe_propose.js (신규)"
+  ],
+  "before_after": "없음 → propose({needs, scale, tenancy, org, fixed}): 안 3개(권장 1 + 대안 2), 안마다 항목 값, 이유, 맞는 규모, 팩 유무, 유료 여부, 다른 안과 다른 항목, 충족 수와 못 채운 기능(추가 컴포넌트 후보 또는 직접 개발). check(stack) = 맞지 않는 조합 경고(확정은 막지 않음). 수치는 측정값 있을 때만",
+  "verify": "시험: 필수 기능을 못 채우는 후보가 안에 0건, 안 3개, 권장안 1개",
+  "rollback": "파일 2개 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T20:05:21+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T20:05:46+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 85개 파일 통과, 시험 232/232개 파일 통과(PASS 5543, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 20:04:05), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261204_self2005"
+    },
+    {
+      "at": "2026-12-04T20:05:50+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04 20:09:38",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-04T20:09:40+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 2개 파일 통과, 시험 1개 통과(0.2초), 문장 규칙 위반 0 · 2.3초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-tobe-propose.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-04 20:09:43",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261204200941_SELF, 20261204200942_SELF"
+    },
+    {
+      "at": "2026-12-04T20:09:43+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(20:06:08): 두 파일 없음, 시험 실행할 수 없음 → 반영 뒤(20:09:06~20:09:12): node --check 두 파일 통과(CHECK_OK), --selftest 'SELFTEST PASS 안 3, 권장 1, 필수 미충족 안 0', t_tobe_propose.js PASS 134 FAIL 0 ALL PASS(exit 0). 첫 실행(20:08:10)은 MES, WMS, ERP, HR, QMS 안 0개, BI 안 2개로 FAIL. 후보 만들기를 그리드 교체와 컴포넌트 추가 조합으로 고치고, 제공 컴포넌트  · 변경 7개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-04T20-05-50_20261204194536SELF_claude_orch.log",
+      "sec": 223,
+      "costUsd": 1.4033419999999999,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_skills.js",
+        "tools/VibeManager/test/t_tobe_propose.js",
+        "tools/VibeManager/test/t_wizard_model.js",
+        "tools/VibeManager/vm-skills.js",
+        "tools/VibeManager/vm-tobe-propose.js",
+        "tools/VibeManager/vm-wizard-model.js"
+      ]
+    },
+    {
+      "at": "2026-12-04T20:11:13+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 86개 파일 통과, 시험 233/233개 파일 통과(PASS 5688, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    },
+    {
+      "at": "2026-12-05T09:49:03+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-05T09:47:45+09:00"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796382308958,
+  "autoFp": "285110e793",
+  "applyStartMs": 1796382350154,
+  "aiEndMs": 1796382574388,
+  "verifyJudge": {
+    "at": "2026-12-04T20:09:38+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 2개 파일 통과, 시험 1개 통과(0.2초), 문장 규칙 위반 0 · 2.3초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261204_self2005",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-tobe-propose.js"
+  ],
+  "appliedMs": 1796382580672,
+  "synced": [
+    "vm-tobe-propose.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node test/t_tobe_propose.js . → PASS 134, FAIL 0, ALL PASS. 업무 7종 × 규모 S, L = 14가지 경우 전부 '안 3개' PASS, '권장안 1개(1번)' PASS, '필수 못 채운 후보 안에 0건' PASS. node vm-tobe-propose.js --selftest → 'SELFTEST PASS 안 3, 권장 1, 필수 미충족 안 0'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-tobe-propose.js",
+      "tools/VibeManager/test/t_tobe_propose.js"
+    ],
+    "verify_result": "반영 전(20:06:08): 두 파일 없음, 시험 실행할 수 없음 → 반영 뒤(20:09:06~20:09:12): node --check 두 파일 통과(CHECK_OK), --selftest 'SELFTEST PASS 안 3, 권장 1, 필수 미충족 안 0', t_tobe_propose.js PASS 134 FAIL 0 ALL PASS(exit 0). 첫 실행(20:08:10)은 MES, WMS, ERP, HR, QMS 안 0개, BI 안 2개로 FAIL. 후보 만들기를 그리드 교체와 컴포넌트 추가 조합으로 고치고, 제공 컴포넌트 없는 기능을 직접 개발 공통 표시로 바꾼 뒤 통과",
+    "note": "기능표에 제공 컴포넌트가 없는 결재, 개인정보 마스킹, 전자서명은 어느 후보도 채울 수 없어 거르기에서 빼고 devOnly 와 안마다 직접 개발(common)로 표시함. 기본 기능표는 일반 지식 초안이라 confirmed=false. 전체 시험 run_all.js 는 지시대로 실행하지 않음(VMO 게이트가 묶음 끝에 실행).",
+    "followups": [
+      {
+        "title": "컴포넌트 기능표 파일 CORE/catalog/components.json 없음",
+        "evidence": "ls CORE/catalog → No such file or directory (20:06:08). 플랜 3.11.7-3 이 이 파일을 기능표 위치로 정함",
+        "targets": [
+          "CORE/catalog/components.json"
+        ],
+        "before_after": "엔진 안 초안 CATALOG 사용 → 파일을 만들고 호출하는 쪽이 opts.catalog 로 넘김",
+        "verify": "node -e \"require('./tools/VibeManager/vm-tobe-propose').propose({needs:['grid.virtual']},{catalog:require('./CORE/catalog/components.json')})\" 반영 전 미측정",
+        "rollback": "파일 삭제",
+        "impact": "fix"
+      },
+      {
+        "title": "SCM + 유료 라이브러리 사용 불가 = 안 0개",
+        "evidence": "t_tobe_propose.js 3번 시험: short '필수 기능을 채우는 후보 0개'. 무료 그리드 하나로 피벗, 소계, 다단 머리글을 함께 못 채움",
+        "targets": [
+          "tools/VibeManager/vm-tobe-propose.js"
+        ],
+        "before_after": "안 0개와 사유 → 마법사 4번 0단계에서 필수 기능을 선택으로 바꾸도록 안내하거나 무료 피벗 추가 조합 허용",
+        "verify": "propose({needs:needsFor('SCM'),org:{paidOk:false}}).plans.length 지금 0",
+        "rollback": "변경 줄 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204194536_SELF",
+  "earlyClosed": "2026-12-04T20:09:40+09:00",
+  "effectiveMs": 1796431665164,
+  "effectiveAt": "2026-12-05T09:47:45+09:00"
+}

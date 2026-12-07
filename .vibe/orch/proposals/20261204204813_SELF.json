@@ -1,0 +1,42 @@
+{
+  "id": "20261204204813_SELF",
+  "at": "2026-12-04T20:48:13+09:00",
+  "ms": 1796384893607,
+  "source": "self",
+  "status": "pending",
+  "sig": "resolve harnessdir 기본값과 non legacy 프로젝트 harness 파일 위치 맞추기",
+  "title": "resolve() harnessDir 기본값과 non-legacy 프로젝트 harness 파일 위치 맞추기",
+  "evidence": "vibe-ctx.js resolve 186줄 harnessDir = val('harnessDir','harness',t('Harness')) 로 non-legacy 기본 paths.tools/Harness. 이번 안의 harnessFile, harnessFileOf(문자열 루트) 기본은 <root>/vibe/harness.json. harnessFileOf(paths()) 는 x.harnessDir 를 먼저 씀",
+  "targets": [
+    "tools/VibeManager/vibe-ctx.js",
+    "tools/Harness/vibe_ctx.py",
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_skills.js",
+    "tools/VibeManager/test/t_vibe_ctx.js",
+    "tools/VibeManager/test/t_vm_projects.js"
+  ],
+  "before_after": "non-legacy, paths.harness 없음: harnessFileOf(paths()) = tools/Harness/harness.json → vibe/harness.json(promptsDir 는 별도 유지)",
+  "verify": "node tools/VibeManager/test/t_vibe_ctx.js 에 non-legacy paths.harness 없는 사례 harnessFileOf(resolve 결과) === harnessFile() 추가. 반영 전 미측정",
+  "rollback": "git checkout -- tools/VibeManager/vibe-ctx.js tools/Harness/vibe_ctx.py",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204204054_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_orch_hotreload.js",
+    "tools/VibeManager/test/t_project_roundtrip.js",
+    "tools/VibeManager/test/t_skills.js",
+    "tools/VibeManager/test/t_vibe_ctx.js",
+    "tools/VibeManager/test/t_vm_projects.js"
+  ],
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

@@ -1,0 +1,129 @@
+{
+  "id": "20261205132805_SELF",
+  "at": "2026-12-05T13:28:05+09:00",
+  "ms": 1796444885133,
+  "source": "self",
+  "status": "applied",
+  "sig": "문장 규칙 검사 pn sp first.md 추상어 rn",
+  "title": "sp-first.md 26행 추상어 수정 후 p7 문장 규칙 검사 결과 폴더 정리",
+  "evidence": "python -u tools/Docs/doc_style.py Doc/vm_multi_project/p7/REPORT.md Doc/vm_multi_project/p7/count_compare.md tools/packs/dev-mode/sp-first/rules/sp-first.md 2026-12-05 재실행: sp-first.md 문장 24, 위반 1(추상어 '…SP 를 여러 화면이 쓰면 화…'), 나머지 2개 파일 위반 0. Doc/vm_multi_project/p7/_doc_style 에 13:27 실패 반영이 남긴 sp-first.md.style.csv 1개 있음. doc_style.py:685 는 위반이 없는 파일의 csv 를 만들지도 지우지도 않음 (반영 실패한 20261204230943_SELF 를 고친 안 · 원인 검증 기대값 '위반 0'이 안의 대상 밖 파일 tools/packs/dev-mode/sp-first/rules/sp-first.md 26행 추상어 '여러 화면' 1건에 걸려 실패함(2026-12-05 13:27 반영 기록, 2026-12-05 재실행 결과 같음: REPORT.md 위반 0, count_compare.md 위반 0, sp-first.md 위반 1). 안의 before_after 는 REPORT.md, count_compare.md 결과 파일을 기대했으나 tools/Docs/doc_style.py:685 는 위반이 있는 파일만 csv 를 만들고, 위반이 없어진 파일의 옛 csv 는 지우지 않음(report() 388~395행에 지우는 코드 없음). 원래 안의 대상 경로 rules/sp-first.md 도 실제 경로와 다름)",
+  "targets": [
+    "tools/packs/dev-mode/sp-first/rules/sp-first.md",
+    "Doc/vm_multi_project/p7/_doc_style/sp-first.md.style.csv"
+  ],
+  "before_after": "sp-first.md 26행 '한 SP 를 여러 화면이 쓰면 화면 쪽을 고침' → '한 SP 를 화면 2개 이상이 쓰면 화면 쪽을 고침'. 결과 폴더의 옛 sp-first.md.style.csv 삭제 후 --out Doc/vm_multi_project/p7/_doc_style 로 검사 재실행",
+  "verify": "python -u tools/Docs/doc_style.py Doc/vm_multi_project/p7/REPORT.md Doc/vm_multi_project/p7/count_compare.md tools/packs/dev-mode/sp-first/rules/sp-first.md --out Doc/vm_multi_project/p7/_doc_style. sp-first.md 위반 반영 전 1 → 반영 뒤 기대 0(추상어 행 빠짐). REPORT.md 위반 0, count_compare.md 위반 0 은 그대로. Doc/vm_multi_project/p7/_doc_style 안 .style.csv 개수 반영 전 1 → 반영 뒤 기대 0",
+  "rollback": "sp-first.md 26행을 '한 SP 를 여러 화면이 쓰면 화면 쪽을 고침'으로 되돌림. 지운 csv 는 같은 검사 명령을 되돌린 문서로 다시 돌리면 생김",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 13:28:06",
+      "by": "VMO",
+      "what": "반영 실패한 20261204230943_SELF 의 추가 항목 1건 포함됨: sp-first.md 26행 추상어 '여러 화면' 수정"
+    },
+    {
+      "at": "2026-12-05T14:34:27+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T14:35:09+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 236/236개 파일 통과(PASS 5868, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 13:29:01), 정의 정합 통과 · 백업 태그 20261205_self1434"
+    },
+    {
+      "at": "2026-12-05T14:35:13+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05T14:37:50+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 88개 파일 통과, 시험 236/236개 파일 통과(PASS 5868, FAIL 0), 정의 정합 통과 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05T14:37:50+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 4건. 2026-12-05 14:35:37 반영 전: REPORT.md 위반 0 | count_compare.md 위반 0 | sp-first.md 위반 1 추상어 1, csv 1개 → 2026-12-05 14:35:49 반영 뒤: REPORT.md 문장 93 위반 0 | count_compare.md 문장 43 위반 0 | sp-first.md 문장 24 위반 0, csv 0개 · 변경 1개 파일",
+      "log": ".vibe\\logs\\2026-12-05T14-35-14_claude_orch.log",
+      "sec": 49,
+      "costUsd": 0.5294162,
+      "files": [
+        "tools/packs/dev-mode/sp-first/rules/sp-first.md"
+      ]
+    }
+  ],
+  "deletes": [
+    "Doc/vm_multi_project/p7/_doc_style/sp-first.md.style.csv"
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxx",
+  "kind": "fix",
+  "repairOf": "20261204230943_SELF",
+  "repairRoot": "20261204230943_SELF",
+  "repairDepth": 1,
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796448865388,
+  "autoFp": "9f76a1f452",
+  "applyStartMs": 1796448913208,
+  "aiEndMs": 1796448962923,
+  "verifyJudge": {
+    "at": "2026-12-05T14:36:08+09:00",
+    "verified": true,
+    "text": "실행 통과 4건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 88개 파일 통과, 시험 236/236개 파일 통과(PASS 5868, FAIL 0), 정의 정합 통과"
+  },
+  "selfTag": "20261205_self1434",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796449070908,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u tools/Docs/doc_style.py Doc/vm_multi_project/p7/REPORT.md Doc/vm_multi_project/p7/count_compare.md tools/packs/dev-mode/sp-first/rules/sp-first.md --out Doc/vm_multi_project/p7/_doc_style 실행. 반영 뒤 출력 REPORT.md 문장 93 위반 0, count_compare.md 문장 43 위반 0, sp-first.md 문장 24 위반 0"
+      },
+      {
+        "n": 2,
+        "result": "pass",
+        "note": "sp-first.md 위반 1(추상어 '…SP 를 여러 화면이 쓰면 화…') → 0"
+      },
+      {
+        "n": 3,
+        "result": "pass",
+        "note": "REPORT.md 위반 0 → 0, count_compare.md 위반 0 → 0"
+      },
+      {
+        "n": 4,
+        "result": "pass",
+        "note": "_doc_style 안 *.style.csv 1개(sp-first.md.style.csv) → 0개. 남은 파일은 VMO 백업 sp-first.md.style.csv.bak_20261205_self1434 1개(확장자 .style.csv 아님, 대상 밖이라 두었음)"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/dev-mode/sp-first/rules/sp-first.md",
+      "Doc/vm_multi_project/p7/_doc_style/sp-first.md.style.csv"
+    ],
+    "verify_result": "2026-12-05 14:35:37 반영 전: REPORT.md 위반 0 | count_compare.md 위반 0 | sp-first.md 위반 1 추상어 1, csv 1개 → 2026-12-05 14:35:49 반영 뒤: REPORT.md 문장 93 위반 0 | count_compare.md 문장 43 위반 0 | sp-first.md 문장 24 위반 0, csv 0개",
+    "note": "sp-first.md 26행 '한 SP 를 여러 화면이 쓰면 화면 쪽을 고침' → '한 SP 를 화면 2개 이상이 쓰면 화면 쪽을 고침'. 옛 sp-first.md.style.csv 삭제(changed_files 의 이 경로 = 삭제) 뒤 검사 재실행, 위반 0이라 csv 새로 생기지 않음. 걸린 시간 12초(14:35:37~14:35:49), 1초를 넘긴 단계 없음. followups 없음."
+  },
+  "snap": "prop_20261205132805_SELF"
+}

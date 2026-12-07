@@ -1,0 +1,31 @@
+{
+  "id": "20261204192320_INC",
+  "at": "2026-12-04T19:23:20+09:00",
+  "ms": 1796379800954,
+  "source": "incident",
+  "status": "pending",
+  "sig": "세션에서 개선안 json 을 손으로 옮길 때 보류 해제를 orch batch unpark 경로로만 하게 함",
+  "title": "세션에서 개선안 JSON 을 손으로 옮길 때 보류 해제를 orch-batch unpark 경로로만 하게 함",
+  "evidence": "20261203055421_SELF history 2026-12-04T13:58:58 '사용자 지시 2026-12-04 BATCH JOB 점검 반영' 이동 때 park 만 지워지고 autoWaitMs, waitNote 가 남음. tools 아래에서 park 를 지우는 코드는 orch-batch.js:298 1곳",
+  "targets": [
+    "tools/VibeManager/claim_proposal.js 또는 세션용 묶음 이동 명령(미확인)"
+  ],
+  "before_after": "전: 세션이 JSON 을 직접 고쳐 보류 표시 일부만 지움. 후: 묶음 항목 이동 명령이 unpark 를 불러 셋을 같이 정리",
+  "verify": "세션 이동 경로 소스 확인 필요. 지금 값: 손으로 고친 기록 1건(13:58). 기대: 이동 뒤 order 항목에 보류 문구와 미래 autoWaitMs 0건. 반영 전 미측정",
+  "rollback": "추가한 명령 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261204_150322_R12_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-04 19:23:53",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801563833209,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

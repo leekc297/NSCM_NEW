@@ -201,3 +201,4 @@
 {"run":"2026-12-03T13:45:35.912Z","phase":"serial","file":"eg_auth.spec.ts","title":"개인화 — 칸 설정 보유/미보유 계정 정렬(EG032)","write":false,"blocked":false,"urls":[],"at":"2026-12-03T13:53:49.008Z"}
 {"run":"2026-12-03T13:45:35.912Z","phase":"serial","file":"eg_auth.spec.ts","title":"개인화 저장 후 동작(EG395) — 저장 요청을 서버로 보내지 않고 화면 반응만","write":false,"blocked":false,"urls":[],"at":"2026-12-03T13:54:01.071Z"}
 {"run":"2026-12-03T13:45:35.912Z","phase":"serial","file":"eg_auth.spec.ts","title":"무권한 기본 화면(EG380) — 세션 메뉴 없음 상태의 FE 첫 화면","write":false,"blocked":false,"urls":[],"at":"2026-12-03T13:54:12.519Z"}
+{"run":"20261204163920","phase":"serial","file":"_open.spec.ts","title":"화면 열기 1회","write":false,"blocked":false,"urls":[],"at":"2026-12-04T07:39:33.988Z"}

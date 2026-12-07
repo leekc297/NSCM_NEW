@@ -1,0 +1,29 @@
+{
+  "id": "20261204195623_SELF",
+  "at": "2026-12-04T19:56:23+09:00",
+  "ms": 1796381783414,
+  "source": "self",
+  "status": "pending",
+  "sig": "mssql pack.json 에 name 키 없음 pack 키만 있음",
+  "title": "mssql pack.json 에 name 키 없음(pack 키만 있음)",
+  "evidence": "tools/packs/asis-db/mssql/pack.json 의 name=undefined, pack=mssql(2026-12-04 19:56 node -e 확인). 나머지 6팩은 name 키 있음",
+  "targets": [
+    "tools/packs/asis-db/mssql/pack.json"
+  ],
+  "before_after": "name 키 없음 → \"name\": \"mssql\" 추가(pack 키 유지)",
+  "verify": "node -e 로 tools/packs/*/*/pack.json 7개 name 키 존재 확인. 지금 6/7, 기대 7/7",
+  "rollback": "name 줄 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204194529_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

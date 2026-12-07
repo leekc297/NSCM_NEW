@@ -1,0 +1,41 @@
+{
+  "id": "20261205003432_SELF",
+  "at": "2026-12-05T00:34:32+09:00",
+  "ms": 1796398472060,
+  "source": "self",
+  "status": "pending",
+  "sig": "endpoints.csv 에서 뺀 open close commit rollback connect 문장을 담을 sql_verb 값 정의",
+  "title": "endpoints.csv 에서 뺀 OPEN, CLOSE, COMMIT, ROLLBACK, CONNECT 문장을 담을 sql_verb 값 정의",
+  "evidence": "factpack_ext.json endpoints.csv sql_verb 값 = SELECT|UPDATE|INSERT|DELETE|DECLARE|EXECUTE|FETCH. factpack.js 는 나머지 문장을 행으로 내지 않고 screen_summary.json endpoints_excluded 에 건수만 씀",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/factpack_ext.json",
+    "tools/packs/asis-lang/powerbuilder/parser/factpack.js"
+  ],
+  "before_after": "커서 OPEN/CLOSE, 트랜잭션 COMMIT/ROLLBACK 행 없음 → sql_verb 값 추가 후 endpoints.csv 행으로 출력",
+  "verify": "반영 전 미측정. 확인 명령 node factpack.js --all --out <임시> 후 screen_summary.json endpoints_excluded 합계와 반영 뒤 추가 행 수 비교",
+  "rollback": "값 정의와 출력 줄 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230921_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

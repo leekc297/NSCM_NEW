@@ -1,0 +1,82 @@
+{
+  "id": "20261204194558_SELF",
+  "at": "2026-12-04T19:45:58+09:00",
+  "ms": 1796381158722,
+  "source": "self",
+  "status": "superseded",
+  "sig": "nscm 회귀 게이트 n n 측정",
+  "title": "NSCM 회귀 게이트 1~6 측정",
+  "evidence": "플랜 4.3(443~449줄). P5 측정 방법 Doc/vm_multi_project/p5/gate*.json, p1/p1_paths_diff.js. P5 게이트 2~5 스크립트는 %TEMP%\\p5_gates\\p5_gates.py 에 있어 저장소에 없음",
+  "targets": [
+    "Doc/vm_multi_project/p6/gate1_run_all.txt (신규)",
+    "Doc/vm_multi_project/p6/gate2_selfcheck.txt (신규)",
+    "Doc/vm_multi_project/p6/gate3_paths.json (신규)",
+    "Doc/vm_multi_project/p6/gate4_factpack.json (신규)",
+    "Doc/vm_multi_project/p6/gate5_ledger.json (신규)",
+    "Doc/vm_multi_project/p6/gate6_assets.json (신규)"
+  ],
+  "before_after": "없음 → 게이트마다 값, 시각, 종료 코드. 실행 전 CheckList, 검증 실행 없음 확인. 게이트 5 는 ledger.py 를 임시 경로로 2회, verify_ledger.csv 덮지 않음",
+  "verify": "6개 파일 존재, 각 pass 값과 P6 원인 차이 건수",
+  "rollback": "결과 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T22:00:18+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T22:00:27+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 88개 파일 통과, 시험 235/235개 파일 통과(PASS 5837, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 21:59:57), 정의 정합 통과 · 백업 태그 20261204_self2200"
+    },
+    {
+      "at": "2026-12-04T22:00:31+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T22:03:28+09:00",
+      "by": "VMO",
+      "what": "반영 실패. 결과 JSON 없음 · 대상 파일 0개 복원",
+      "log": ".vibe\\logs\\2026-12-04T22-00-32_20261204194558SELF_claude_orch.log",
+      "sec": 172,
+      "costUsd": 1.5206269999999997,
+      "files": []
+    },
+    {
+      "at": "2026-12-04T22:04:58+09:00",
+      "by": "VMO",
+      "what": "반영 실패 진단: 안을 고쳐 20261204220457_SELF 로 다시 올림(자동 반영). 원인 반영 세션(.vibe/logs/2026-12-04T22-00-32_20261204194558SELF_claude_orch.log)이 13:03:02Z(22:03:02)에 Bash run_in_background 로 %TEMP%\\p6_gates\\run_p6.py(게이트 1~5 제한 5400초 + 게이트 6)를 띄우고 Monitor 를 건 뒤 13:03:08Z, 13:03:10Z 에 진행 문장만 내고 턴을 끝냄(result num_turns 26 'P6 게이트 측정을 시작했습니다', 결과 JSON 없음) → 세션 exit 1. %TEMP%\\p6_gates\\gates.log 는 22:04:30 확인 때 '22:03:03 시작 1' 뒤 줄 없음, g6.log 없음. Doc/vm_multi_project/p6 에 gate*.* 0개(22:03:54 ls). 안의 측정 범위는 문제 없음: P5 소요 = 게이트1 116.7초(p5/gate1_run_all.txt:5), 게이트2 0.4초+99.8초(p5/gate2_selfcheck.txt:5,19), 게이트3 0.1초×3, 게이트4 15.5초, 게이트5 1~7.6초×6, 게이트6 1.2초. 게이트마다 앞쪽 실행 600초 "
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796389216161,
+  "autoFp": "952f21996d",
+  "applyStartMs": 1796389231557,
+  "aiEndMs": 1796389404375,
+  "result": null,
+  "restored": true,
+  "repair": {
+    "at": "2026-12-04T22:04:56+09:00",
+    "decision": "revise",
+    "cause": "반영 세션(.vibe/logs/2026-12-04T22-00-32_20261204194558SELF_claude_orch.log)이 13:03:02Z(22:03:02)에 Bash run_in_background 로 %TEMP%\\p6_gates\\run_p6.py(게이트 1~5 제한 5400초 + 게이트 6)를 띄우고 Monitor 를 건 뒤 13:03:08Z, 13:03:10Z 에 진행 문장만 내고 턴을 끝냄(result num_turns 26 'P6 게이트 측정을 시작했습니다', 결과 JSON 없음) → 세션 exit 1. %TEMP%\\p6_gates\\gates.log 는 22:04:30 확인 때 '22:03:03 시작 1' 뒤 줄 없음, g6.log 없음. Doc/vm_multi_project/p6 에 gate*.* 0개(22:03:54 ls). 안의 측정 범위는 문제 없음: P5 소요 = 게이트1 116.7초(p5/gate1_run_all.txt:5), 게이트2 0.4초+99.8초(p5/gate2_selfcheck.txt:5,19), 게이트3 0.1초×3, 게이트4 15.5초, 게이트5 1~7.6초×6, 게이트6 1.2초. 게이트마다 앞쪽 실행 600초 ",
+    "reason": "",
+    "log": ".vibe\\logs\\2026-12-04T22-03-40_claude_orch.log",
+    "costUsd": 0.8200602000000001,
+    "sec": 76
+  },
+  "supersededBy": "20261204220457_SELF"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "20261205182829_SELF",
+  "at": "2026-12-05T18:28:29+09:00",
+  "ms": 1796462909367,
+  "source": "self",
+  "status": "pending",
+  "sig": "checklist 미검증 시트 수치에서 프로젝트 종류 대상 아님 행 빼기",
+  "title": "CheckList 미검증 시트 수치에서 프로젝트 종류 대상 아님 행 빼기",
+  "evidence": "unverified_resolve.py note '미검증 시트(원장 NA 중 직접 실측 없음)는 참고 수치'. checklist_counts.json unverified_sheet를 make_verify_docs.py가 만듦. judge.py new_project_na는 대상 아님 행을 NA로 둠. 시트에 섞이는지는 미확인",
+  "targets": [
+    "tools/Harness/verify/make_verify_docs.py"
+  ],
+  "before_after": "미검증 시트 NA 중 직접 실측 없음 행 → 대상 아님(프로젝트 종류) 행 제외, 따로 셈. NSCM 같음",
+  "verify": "시험 프로젝트 checklist_counts.json unverified_sheet 중 대상 아님 근거 행 수: 반영 전 미측정 → 반영 뒤 기대 0",
+  "rollback": ".bak 사본으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205161953_SELF",
+  "kind": "fix",
+  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
+  "autoWaitMs": 1796471583835,
+  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-04T14:33:29+09:00",
+  "end": "2026-12-04T14:35:29+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "VMO 에 아직 사람확인 필요 항목이 계속 노출되는데 사유가 무엇인가요? 승인대상은 지정하겠다고 했고 그이외에는 다 자동승인 대상으로 명명했는데 계속 사람승인 필요 항목이 도출되고 있습니다. ",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-04T14-33-29_claude_wb2.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

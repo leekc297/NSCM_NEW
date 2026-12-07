@@ -68,6 +68,11 @@ const waitEnd = async (id, ms = 40000) => { const t0 = Date.now(); while (Date.n
     const a1 = mk(item.label, ['SYS0010', 'DMF0048_09', 'DMF0043_01', 'SCP9999']); chk('메뉴에 없는 화면만 unknownScreens', saved(a1).join() === 'DMF0048_09,SCP9999', String(saved(a1)));
     chk('메뉴에 없는 화면도 업무에 그대로 들어감', a1.screens.map(s => s.id).join() === 'SYS0010,DMF0048_09,DMF0043_01,SCP9999');
     chk('subIds 없는 업무는 검사하지 않음', !('unknownScreens' in mk(plain.label, ['SCP9999'])));
+    // 개선안 20261201195806_SELF: ui_design_split.csv meta_id 가 메뉴에 있으면 없는 화면에서 뺌(SYS0019 = SCM0016). meta_id 도 메뉴에 없으면 그대로 알림
+    W('Doc/tobefacts/db/menu.csv', 'mnu_id,uppr_mnu_id,mnu_desc\r\nSYS0010,Admin,Code\r\nscm0016,Admin,Batch Log\r\n');
+    W('tools/Harness/rules/ui_design_split.csv', '﻿id,page_key,asis_class_drop,sheet_drop,meta_id,asis_id,capture_id,note,decided_at\r\nDMF0043,"a,b",,,,,,"x, y",2026-11-30\r\nsys0019,,,,SCM0016,,,Batch Log,2026-11-30\r\nSYS0020,,,,SCM9998,,,SMS,2026-11-30\r\n');
+    const a3 = mk(item.label, ['SYS0010', 'SYS0019', 'SYS0020', 'SYS0021']); chk('meta_id 가 메뉴에 있는 화면은 unknownScreens 에서 뺌', saved(a3).join() === 'SYS0020,SYS0021', String(saved(a3)));
+    W('tools/Harness/rules/ui_design_split.csv', 'id,page_key,capture_id,note\r\nSYS0019,,SYS0018,x\r\n'); const a4 = mk(item.label, ['SYS0019']); chk('meta_id 열이 없으면 종전과 같음', saved(a4).join() === 'SYS0019', String(saved(a4)));
     W('Doc/tobefacts/db/menu.csv', 'a,b\r\n1,2\r\n'); const a2 = mk(item.label, ['SCP9999']); chk('mnu_id 열이 없는 menu.csv = 빈 목록', saved(a2).length === 0);
     const src = fs.readFileSync(path.join(dir, 'jobs.js'), 'utf8'); const ut = new Function('return ' + /function unknownText\(job\) \{.*\}/.exec(src)[0])();
     chk('VMW 메뉴에 없는 화면 알림 글', ut(a1) === ' · 사내 메뉴에 없는 화면 2개: DMF0048_09, SCP9999. 화면 대응표 TO-BE ID 확인' && ut(a0) === '' && ut({}) === '' && src.includes('${unknownText(job)}${missText(job)}` });'), ut(a1)); }

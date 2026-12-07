@@ -1,0 +1,41 @@
+{
+  "id": "20261205011224_SELF",
+  "at": "2026-12-05T01:12:24+09:00",
+  "ms": 1796400744358,
+  "source": "self",
+  "status": "pending",
+  "sig": "factpack_ext.json 에 dw 역할 표준버튼 열 정의",
+  "title": "factpack_ext.json 에 DW 역할, 표준버튼 열 정의",
+  "evidence": "samwon_tool_review.md:75 DW 역할, 표준버튼은 팩 확장 열로 둠. 이번 구현은 계약 밖 열을 피해 props.csv 행으로 출력",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/factpack_ext.json",
+    "tools/packs/asis-lang/powerbuilder/parser/factpack.js"
+  ],
+  "before_after": "props.csv pb.dw_role, pb.std_button 행 → controls.csv 확장 열 dw_role, std_button",
+  "verify": "w_cm_master_070 controls.csv dw_t1 dw_role=조회. 반영 전 미측정",
+  "rollback": "열 정의와 출력 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230921_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

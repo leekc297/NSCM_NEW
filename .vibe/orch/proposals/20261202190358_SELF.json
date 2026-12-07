@@ -1,49 +1,139 @@
 {
- "id": "20261202190358_SELF",
- "at": "2026-12-02T19:03:58+09:00",
- "ms": 1796205838917,
- "source": "self",
- "status": "pending",
- "sig": "extension.js 에 전환 모듈 연결",
- "title": "extension.js 에 전환 모듈 연결",
- "evidence": "extension.js:778~781 이 감시 모듈을 직접 init 함. 이때 등록된 리스너는 vm-project-switch 해제 목록에 없음. pathsMemo(extension.js:69)를 비울 함수가 밖으로 나와 있지 않음",
- "targets": [
-  "tools/VibeManager/extension.js",
-  "tools/VibeManager/test/t_chain_abort.js",
-  "tools/VibeManager/test/t_orch_selfcheck.js",
-  "tools/VibeManager/test/t_wb_load.js"
- ],
- "before_after": "activate 에서 require('./vm-project-switch').init({ paths, resetPaths: () => { pathsMemo = null; }, ctx: context, wbApi, log }) 뒤 778~781 의 init 4줄을 sw.startWatch(p) 로 바꾸고, 프로젝트 선택 명령에서 sw.switchTo(id) 호출",
- "verify": "node test/t_project_switch.js ALL PASS + run_all.js 전 파일 통과 + 창 다시 로드 뒤 전환 1회와 서버 상태 표시",
- "rollback": "extension.js 되돌림",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 프로젝트 도입(멀티 프로젝트) → VM 전환 연결 묶음으로 보류. 종전 위치 지금 묶음"
-  }
- ],
- "self": true,
- "check": "FU",
- "selfKey": "FU|20261202171749_SELF",
- "kind": "fix",
- "testsAdded": [
-  "tools/VibeManager/test/t_chain_abort.js",
-  "tools/VibeManager/test/t_orch_selfcheck.js",
-  "tools/VibeManager/test/t_wb_load.js"
- ],
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "VM 전환 연결",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "지금 묶음"
- },
- "autoWaitMs": 1801473984264,
- "autoTried": false
+  "id": "20261202190358_SELF",
+  "at": "2026-12-02T19:03:58+09:00",
+  "ms": 1796205838917,
+  "source": "self",
+  "status": "applied",
+  "sig": "extension.js 에 전환 모듈 연결",
+  "title": "extension.js 에 전환 모듈 연결",
+  "evidence": "extension.js:778~781 이 감시 모듈을 직접 init 함. 이때 등록된 리스너는 vm-project-switch 해제 목록에 없음. pathsMemo(extension.js:69)를 비울 함수가 밖으로 나와 있지 않음",
+  "targets": [
+    "tools/VibeManager/extension.js",
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_wb_load.js"
+  ],
+  "before_after": "activate 에서 require('./vm-project-switch').init({ paths, resetPaths: () => { pathsMemo = null; }, ctx: context, wbApi, log }) 뒤 778~781 의 init 4줄을 sw.startWatch(p) 로 바꾸고, 프로젝트 선택 명령에서 sw.switchTo(id) 호출",
+  "verify": "node test/t_project_switch.js ALL PASS + run_all.js 전 파일 통과 + 창 다시 로드 뒤 전환 1회와 서버 상태 표시",
+  "rollback": "extension.js 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 프로젝트 도입(멀티 프로젝트) → VM 전환 연결 묶음으로 보류. 종전 위치 지금 묶음"
+    },
+    {
+      "at": "2026-12-04T15:05:17+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T15:09:07+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 81개 파일 통과, 시험 223/223개 파일 통과(PASS 5258, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0, 점검 도중 VM 파일 변경으로 1회 다시 잼 · 백업 태그 20261204_self1505"
+    },
+    {
+      "at": "2026-12-04T15:09:10+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T15:15:09+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 81개 파일 통과, 시험 223/223개 파일 통과(PASS 5258, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 extension.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-04T15:15:09+09:00",
+      "by": "VMO",
+      "what": "반영 뒤 확인 1건(합격 판정에서 뺌): v1 node test/t_project_switch.js ALL PASS + run_all.js 전 파일 통과 + 창 다시 로드 뒤 전환 1회와 서버 상태 표시 (창 다시 로드 뒤 확인)"
+    },
+    {
+      "at": "2026-12-04T15:15:09+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 반영 뒤 확인 1건. 2026-12-04 15:12:56 기준. node --check extension.js: 출력 없음, 오류 없음. node test/t_project_switch.js: 'ALL PASS 26/26' → 'ALL PASS 26/26'. node test/run_all.js: 'ALL OK  파일 223/223  PASS 5258  FAIL 0  83.7s' → 'ALL OK  파일 223/223  PASS 5258  FAIL 0  81.7s'. python tools/Docs/doc_style.py extension.js --qu · 변경 6개 파일 · 대상 목록 밖 변경 5개: Doc/verify/_TWO_SCREENS_DECISIONS.md, tools/Analysis/perf_check/perf_check.py, tools/Harness/gate_baseline.tsv, Doc/routine/BATCHJOB_속도개선_작업매뉴얼.md, tools/VibeManager/routine_work.json",
+      "log": ".vibe\\logs\\2026-12-04T15-09-13_claude_orch.log",
+      "sec": 259,
+      "costUsd": 0.8628294000000001,
+      "files": [
+        "Doc/verify/_TWO_SCREENS_DECISIONS.md",
+        "tools/Analysis/perf_check/perf_check.py",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/extension.js",
+        "Doc/routine/BATCHJOB_속도개선_작업매뉴얼.md",
+        "tools/VibeManager/routine_work.json"
+      ]
+    },
+    {
+      "at": "2026-12-04T15:22:06+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-04T15:21:12+09:00"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261202171749_SELF",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_chain_abort.js",
+    "tools/VibeManager/test/t_orch_selfcheck.js",
+    "tools/VibeManager/test/t_wb_load.js"
+  ],
+  "waitNote": "",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 1,
+  "autoMs": 1796364315165,
+  "autoFp": "a2d504ef0b",
+  "applyStartMs": 1796364550596,
+  "aiEndMs": 1796364812781,
+  "postChecks": [
+    {
+      "n": 1,
+      "text": "node test/t_project_switch.js ALL PASS + run_all.js 전 파일 통과 + 창 다시 로드 뒤 전환 1회와 서버 상태 표시",
+      "why": "창 다시 로드 뒤 확인",
+      "status": "open",
+      "at": "2026-12-04T15:13:37+09:00"
+    }
+  ],
+  "verifyJudge": {
+    "at": "2026-12-04T15:13:37+09:00",
+    "verified": true,
+    "text": "반영 뒤 확인 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 81개 파일 통과, 시험 223/223개 파일 통과(PASS 5258, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261204_self1505",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "extension.js"
+  ],
+  "appliedMs": 1796364909219,
+  "synced": [
+    "extension.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "changed_files": [
+      "tools/VibeManager/extension.js"
+    ],
+    "verify_result": "2026-12-04 15:12:56 기준. node --check extension.js: 출력 없음, 오류 없음. node test/t_project_switch.js: 'ALL PASS 26/26' → 'ALL PASS 26/26'. node test/run_all.js: 'ALL OK  파일 223/223  PASS 5258  FAIL 0  83.7s' → 'ALL OK  파일 223/223  PASS 5258  FAIL 0  81.7s'. python tools/Docs/doc_style.py extension.js --quiet: 위반 0 → 'extension.js | 문장 263 | 위반 0' (반영 전 기준 0, 늘지 않음)",
+    "verify_items": [],
+    "note": "before_after 3개 중 init 연결(790행)과 selectProject 의 sw.switchTo(698행)는 이미 들어가 있어 고치지 않음. 이번에 바꾼 곳은 882~885행 1곳. server-service, orch-state, orch-watch init 을 require('./vm-project-switch').startWatch(p) 로 바꿨고 사건 알림 등록용 watch 변수는 require 만 남김. startWatch 가 다시 부르는 proc-registry, orch-errlog, orch-events init 은 폴더 경로만 다시 정해 두 번 불러도 결과가 같음(코드 확인). 시험 대상 3개(t_chain_abort, t_orch_selfcheck, t_wb_load)는 반영 뒤 전체 시험이 통과해 고치지 않음. v1 의 창 다시 로드 뒤 전환 1회와 서버 상태 표시는 반영 뒤 확인 항목이라 돌리지 않음.",
+    "followups": []
+  },
+  "snap": "prop_20261202190358_SELF",
+  "effectiveMs": 1796365272631,
+  "effectiveAt": "2026-12-04T15:21:12+09:00"
 }

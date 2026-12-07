@@ -1,0 +1,40 @@
+{
+  "id": "20261205000547_SELF",
+  "at": "2026-12-05T00:05:47+09:00",
+  "ms": 1796396747675,
+  "source": "self",
+  "status": "pending",
+  "sig": "구현 a 변수 블록 안 블록 주석 줄",
+  "title": "구현 A 변수 블록 안 블록 주석 줄",
+  "evidence": "C20 10행. n_dwr_const.sru 12~21행 /* enum ... */ 를 A 가 변수 줄로 셈. pbscript.js:282~288 은 // 로 시작하는 줄만 뺌",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/parser/pbscript.js"
+  ],
+  "before_after": "블록 주석 안 줄도 변수 → 주석 지운 뒤 빈 줄은 뺌",
+  "verify": "crosscheck_pb.py C20 : 지금 10행 → 0행",
+  "rollback": "git 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261204230924_SELF",
+  "kind": "fix",
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "autoWaitMs": 1801638111105,
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

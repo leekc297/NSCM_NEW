@@ -1,0 +1,144 @@
+{
+  "id": "20261204194537_SELF",
+  "at": "2026-12-04T19:45:37+09:00",
+  "ms": 1796381137079,
+  "source": "self",
+  "status": "applied",
+  "sig": "ai 제안 호출부 빈 항목만 읽기 전용",
+  "title": "AI 제안 호출부(빈 항목만, 읽기 전용)",
+  "evidence": "플랜 3.11.3-1-3 '읽기 전용 호출. 1, 2 로 채우지 못한 항목만. 후보마다 근거와 팩 유무 표시'(367줄). 메모리 'Claude 호출에 USD 상한 금지', 감·예측 금지",
+  "targets": [
+    "tools/VibeManager/vm-tobe-propose.js"
+  ],
+  "before_after": "없음 → aiFill(emptyItems): 쓰기 도구 없는 호출 지시문, 결과 후보마다 근거와 '팩 없음' 표시. 빈 항목이 0이면 호출 0. 시험용 대체 함수 주입",
+  "verify": "시험: NSCM 형 고정 입력에서 AI 호출 0회, 빈 항목 2개 입력에서 대체 함수 1회",
+  "rollback": "함수 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T20:26:36+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T20:27:02+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 86개 파일 통과, 시험 233/233개 파일 통과(PASS 5690, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 20:25:17), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261204_self2026"
+    },
+    {
+      "at": "2026-12-04T20:27:06+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04 20:30:19",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 보관(지금 1건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-04T20:30:21+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 2개 파일 통과, 시험 파일 없음, 문장 규칙 위반 0 · 2초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-tobe-propose.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-04 20:30:22",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 1건 등록(BATCH JOB 마무리 뒤 일괄): 20261204203021_SELF"
+    },
+    {
+      "at": "2026-12-04T20:30:22+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전(20:27:14): typeof aiFill = undefined, doc_style 'vm-tobe-propose.js | 문장 42 | 위반 0'. 반영 뒤(20:29:42~20:29:52): node --check 통과(CHECK_OK), --selftest exit 0(SELFTEST PASS 안 3 권장 1 필수 미충족 0, AIFILL0 PASS 호출 0, AIFILL2 PASS 호출 1), test/t_tobe_propose.js ALL PASS, test/t_tobe_analyze.js ALL PASS, do · 변경 4개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-04T20-27-06_20261204194537SELF_claude_orch.log",
+      "sec": 188,
+      "costUsd": 1.1040836,
+      "files": [
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/test/t_wizard_model.js",
+        "tools/VibeManager/vm-tobe-propose.js",
+        "tools/VibeManager/vm-wizard-model.js"
+      ]
+    },
+    {
+      "at": "2026-12-04T20:33:34+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 86개 파일 통과, 시험 233/233개 파일 통과(PASS 5706, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    },
+    {
+      "at": "2026-12-05T09:48:55+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-05T09:47:45+09:00"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796383583272,
+  "autoFp": "20f9f7c06b",
+  "applyStartMs": 1796383626009,
+  "aiEndMs": 1796383814683,
+  "verifyJudge": {
+    "at": "2026-12-04T20:30:19+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 2개 파일 통과, 시험 파일 없음, 문장 규칙 위반 0 · 2초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261204_self2026",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-tobe-propose.js"
+  ],
+  "appliedMs": 1796383821257,
+  "synced": [
+    "vm-tobe-propose.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/vm-tobe-propose.js --selftest (2026-12-04 20:29:42, exit 0): 'AIFILL0 PASS NSCM 형 고정: 안 2, 빈 항목 0, 대체 함수 호출 0' / 'AIFILL2 PASS 빈 항목 2(PRJX+tanstack-table-v8.logic,PRJX+tanstack-table-v8.feTemplate), 대체 함수 호출 1, 도구 Read,Glob,Grep, 후보 logic=app[팩 없음] be 가 springboot35-jpa / feTemplate=plain[팩 없음] 근거 없음(응답에 근거 없음)'"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-tobe-propose.js"
+    ],
+    "verify_result": "반영 전(20:27:14): typeof aiFill = undefined, doc_style 'vm-tobe-propose.js | 문장 42 | 위반 0'. 반영 뒤(20:29:42~20:29:52): node --check 통과(CHECK_OK), --selftest exit 0(SELFTEST PASS 안 3 권장 1 필수 미충족 0, AIFILL0 PASS 호출 0, AIFILL2 PASS 호출 1), test/t_tobe_propose.js ALL PASS, test/t_tobe_analyze.js ALL PASS, doc_style 'vm-tobe-propose.js | 문장 53 | 위반 0'(0 → 0). 전체 시험 run_all.js 는 지시대로 실행하지 않음(VMO 게이트 1회 실행 몫).",
+    "note": "aiFill(emptyItems, opts) 추가. 빈 항목 0개면 호출 0. 호출 도구 Read, Glob, Grep(쓰기 도구 없음), 비용 상한 없음. 후보마다 why(근거, 없으면 '근거 없음(응답에 근거 없음)'), pack, packText('팩 있음'/'팩 없음'), confirmed=false. opts.run = 시험용 대체 함수, 없으면 orch-agent.runClaude. propose 결과에 emptyItems([{plan,key,items}]) 추가. 기존 opts.ai 경로 유지. 시험은 대상 파일 --selftest 에 넣음(t_tobe_propose.js 는 targets 밖이라 손대지 않음). 첫 실행 AIFILL2 FAIL 원인 = PRJX 원본안이 유료 그리드라 3안 밖, 1위 안 빈 항목으로 시험 입력 보정 1회 뒤 PASS. 되돌림 = aiFill, aiPrompt, aiParse, AI_TOOLS, emptyItems 줄, selftest aiFill 블록 삭제.",
+    "followups": [
+      {
+        "title": "t_tobe_propose.js 에 aiFill 시험 추가",
+        "evidence": "aiFill 시험이 vm-tobe-propose.js --selftest 에만 있음. run_all.js 는 test/t_*.js 만 돌림",
+        "targets": [
+          "tools/VibeManager/test/t_tobe_propose.js"
+        ],
+        "before_after": "aiFill 시험 없음 → 빈 항목 0개 호출 0, 빈 항목 2개 대체 함수 1회, 도구 Read/Glob/Grep, 후보 근거와 팩 표시 확인 추가",
+        "verify": "node tools/VibeManager/test/t_tobe_propose.js tools/VibeManager. 지금 ALL PASS(aiFill 항목 없음), 반영 뒤 aiFill 항목 PASS 추가 기대",
+        "rollback": "추가한 시험 블록 삭제",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261204194537_SELF",
+  "earlyClosed": "2026-12-04T20:30:21+09:00",
+  "effectiveMs": 1796431665164,
+  "effectiveAt": "2026-12-05T09:47:45+09:00"
+}

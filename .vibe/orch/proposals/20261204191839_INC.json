@@ -1,0 +1,32 @@
+{
+  "id": "20261204191839_INC",
+  "at": "2026-12-04T19:18:39+09:00",
+  "ms": 1796379519657,
+  "source": "incident",
+  "status": "pending",
+  "sig": "un batch job 카드 보고가 요청 기반 id b..._regroup_pv ...xxxgn 를 빈 값으로 저장해 카드 없음으로 오판함",
+  "title": "U37 BATCH JOB 카드 보고가 요청 기반 id(B..._REGROUP_PV, ...xxxg2)를 빈 값으로 저장해 카드 없음으로 오판함",
+  "evidence": "S13|U37|card|B20261203_REGROUP_PV 사건 3건(14:38, 18:30, 19:01)과 B20261202_110738xxxg2 2건(WORKLOG.md:882, 943). ui.json batch = {id:'', phase:'run', done:44, total:45}(19:17). orch-usercheck.js:1389 형식 /^B\\d{8}_\\d{6}x*$/, orch-batch.js:407 st.id = r.id.replace(/^BQ/,'B'). batch_history id 16개 중 4개가 기존 형식에서 실패함",
+  "targets": [
+    "tools/VibeManager/orch-usercheck.js",
+    "tools/VibeManager/test/t_orch_usercheck.js"
+  ],
+  "before_after": "orch-usercheck.js:1389 noteUi batch 의 id 검사 변경 전 /^B\\d{8}_\\d{6}x*$/ → 변경 후 /^B\\d{8}_\\w{1,60}$/ (orch-batch.js 가 만드는 B날짜_시각, x 덧붙임, gN 접미사, 요청 이름 형식을 받음). t_orch_usercheck.js:861 근처에 시험을 더함: 'B20261203_REGROUP_PV', 'B20261202_110738xxxg2' 는 그대로 저장되고, 'x', '1', 'B' 는 빈 값. 같은 id 카드 보고면 U37 판정 0건",
+  "verify": "node tools/VibeManager/test/t_orch_usercheck.js 실행 시 ALL PASS 이고 새 U37 표본도 통과. 지금 잰 값: ui.json batch.id = ''(19:17), 사건 S13|U37|card|B20261203_REGROUP_PV 열림. 기대값: 반영하고 창을 다시 로드한 뒤 3분 안에 ui.json batch.id = 'B20261203_REGROUP_PV' 가 되고 S13|U37|card 항목이 다음 자가진단에서 나오지 않음. 정규식 대조는 기존 id 17개에서 실패 0건(19:18)",
+  "rollback": "orch-usercheck.js:1389 정규식을 /^B\\d{8}_\\d{6}x*$/ 로 되돌리고 더한 시험 줄을 지움",
+  "impact": "",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261204_190147_R12_ALL_2",
+  "screen": "",
+  "history": [],
+  "kind": "detector",
+  "park": {
+    "group": "기능 추가",
+    "at": "2026-12-04 19:23:53",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801563833209,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

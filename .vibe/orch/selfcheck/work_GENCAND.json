@@ -1,16 +1,16 @@
 {
- "at": "2026-12-04 11:46:29",
+ "at": "2026-12-05 20:33:35",
  "days": 14,
  "totals": {
+  "G1": 20,
   "G2": 7,
-  "G1": 18,
-  "G3": 17
+  "G3": 18
  },
- "cluster_count": 42,
+ "cluster_count": 45,
  "ignored": {
-  "제외 개선안마다 다른 코드를 고치는 일이라 생성기 대상 아님": 736,
+  "제외 개선안마다 다른 코드를 고치는 일이라 생성기 대상 아님": 994,
   "제외 클라우드 검증 쿼리 회신 체계: 다른 세션에서 보완 중(계획 검증 쿼리 회신 속도)": 8,
-  "VMO 작업 횟수 3회 미만": 5
+  "VMO 작업 횟수 3회 미만": 4
  },
  "generators": [
   {
@@ -23,6 +23,41 @@
   }
  ],
  "clusters": [
+  {
+   "key": "G1|마지막+세션+프롬프트+작업내용+보여주세요",
+   "kind": "G1",
+   "what": "요청 작업: 마지막 세션의 프롬프트와 작업내용 다시 보여주세요",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 29246,
+   "sec_total": 29246,
+   "screens": [],
+   "tools": {
+    "Bash": 1430,
+    "Read": 179,
+    "Grep": 21,
+    "Edit": 212,
+    "PowerShell": 22,
+    "Write": 105,
+    "ToolSearch": 2,
+    "TaskStop": 1
+   },
+   "refs": [
+    ".vibe/logs/2026-12-03T21-22-07_claude_wb1.log",
+    ".vibe/logs/2026-12-04T09-50-36_claude_wb1.log",
+    ".vibe/logs/2026-12-04T11-37-49_claude_wb2.log",
+    ".vibe/logs/2026-12-05T10-17-29_claude_wb1.log"
+   ],
+   "samples": [
+    "Write vmu_css_dump.js",
+    "Write t_edit_fix.js",
+    "Write sess_chk.py",
+    "Write sql_chk.py",
+    "Write gen.js",
+    "Write shot.js"
+   ],
+   "last": "2026-12-04 12:02"
+  },
   {
    "key": "G2|미검증 보완",
    "kind": "G2",
@@ -66,75 +101,6 @@
    "last": "2026-12-02 04:08"
   },
   {
-   "key": "G1|마지막+세션+프롬프트+작업내용+보여주세요",
-   "kind": "G1",
-   "what": "요청 작업: 마지막 세션의 프롬프트와 작업내용 다시 보여주세요",
-   "count": 1,
-   "runs": 1,
-   "sec_avg": 17403,
-   "sec_total": 17403,
-   "screens": [],
-   "tools": {
-    "Bash": 879,
-    "Read": 140,
-    "Grep": 14,
-    "Edit": 170,
-    "PowerShell": 11,
-    "Write": 72
-   },
-   "refs": [
-    ".vibe/logs/2026-12-03T21-22-07_claude_wb1.log",
-    ".vibe/logs/2026-12-04T01-21-26_claude_wb1.log",
-    ".vibe/logs/2026-12-04T09-50-36_claude_wb1.log",
-    ".vibe/logs/2026-12-04T10-20-56_claude_wb1.log"
-   ],
-   "samples": [
-    "Write vmu_css_dump.js",
-    "Write t_edit_fix.js",
-    "Write sess_chk.py",
-    "Write sql_chk.py",
-    "Write gen.js",
-    "Write shot.js"
-   ],
-   "last": "2026-12-04 10:15"
-  },
-  {
-   "key": "G2|검증 보완",
-   "kind": "G2",
-   "what": "업무 AI 단계: 검증 보완",
-   "count": 3,
-   "runs": 8,
-   "sec_avg": 1290,
-   "sec_total": 10318,
-   "screens": [
-    "SCP0028",
-    "SSP0014",
-    "SCP0005"
-   ],
-   "tools": {
-    "Bash": 254,
-    "Write": 5,
-    "Agent": 1,
-    "Read": 8,
-    "Edit": 11,
-    "ToolSearch": 3,
-    "SendMessage": 1,
-    "TaskStop": 2,
-    "Grep": 4
-   },
-   "refs": [
-    ".vibe/logs/2026-11-20T16-39-23_claude_wbJ20261120_140047:SCP0028.log",
-    ".vibe/logs/2026-11-20T21-52-14_claude_wbJ20261120_191752:SCP0028.log",
-    ".vibe/logs/2026-11-20T23-38-23_claude_wbJ20261120_191752:SCP0028.log",
-    ".vibe/logs/2026-11-21T00-52-27_claude_wbJ20261120_191752:SCP0028.log"
-   ],
-   "samples": [
-    "즉석 python 64회",
-    "즉석 python 22회"
-   ],
-   "last": "2026-11-25 08:14"
-  },
-  {
    "key": "G2|UI 설계 내용 작성",
    "kind": "G2",
    "what": "업무 AI 단계: UI 설계 내용 작성",
@@ -170,6 +136,84 @@
     "즉석 python 6회"
    ],
    "last": "2026-11-30 16:48"
+  },
+  {
+   "key": "G1|BATCH+JOB+속도+개선+대상+PR_SCP_RPT_GLOBAL_PSI_MD_MM+PR_SCP_RPT_GLOBAL_PSI_MD_WW+PR_SCP_RPT_GLOBAL_PSI_STD_DIO",
+   "kind": "G1",
+   "what": "요청 작업: BATCH JOB 속도를 개선합니다. 대상: PR_SCP_RPT_GLOBAL_PSI_MD_MM, PR_SCP_RPT_GLOBAL_PSI_MD_WW, PR_SCP_",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 7574,
+   "sec_total": 7574,
+   "screens": [],
+   "tools": {
+    "Bash": 232,
+    "Read": 5,
+    "Write": 21,
+    "Edit": 13,
+    "ToolSearch": 4,
+    "TaskStop": 3,
+    "Monitor": 5,
+    "Grep": 1
+   },
+   "refs": [
+    ".vibe/logs/2026-12-04T15-42-51_claude_wb1.log",
+    ".vibe/logs/2026-12-04T16-32-53_claude_wb1.log",
+    ".vibe/logs/2026-12-04T17-30-38_claude_wb1.log",
+    ".vibe/logs/2026-12-04T17-48-51_claude_wb1.log"
+   ],
+   "samples": [
+    "Write _tmp_gen_detail_xls_psi_global.py",
+    "Write _tmp_gen_detail2_xls_psi_global.py",
+    "Write _tmp_look_xls_psi_4727.py",
+    "Write 02_measure.py",
+    "Write _tmp_gen_detail3_xls_psi_global.py",
+    "Write 03_build_tobe.py"
+   ],
+   "last": "2026-12-04 17:27"
+  },
+  {
+   "key": "G2|검증 보완",
+   "kind": "G2",
+   "what": "업무 AI 단계: 검증 보완",
+   "count": 3,
+   "runs": 4,
+   "sec_avg": 1685,
+   "sec_total": 6739,
+   "screens": [
+    "SCP0028",
+    "SSP0014",
+    "SCP0005"
+   ],
+   "tools": {
+    "Bash": 923,
+    "Grep": 8,
+    "Read": 30,
+    "Edit": 57,
+    "Write": 34,
+    "Agent": 6,
+    "Glob": 1,
+    "PowerShell": 1,
+    "ToolSearch": 1,
+    "SendMessage": 7
+   },
+   "refs": [
+    ".vibe/logs/2026-11-25T02-15-46_claude_wbJ20261125_005600:SCP0028.log",
+    ".vibe/logs/2026-11-25T02-30-59_claude_wbJ20261125_005600:SSP0014.log",
+    ".vibe/logs/2026-11-25T05-27-08_claude_wbJ20261125_005600_SCP0005.log",
+    ".vibe/logs/2026-11-25T07-45-32_claude_wbJ20261125_005600_SCP0005.log"
+   ],
+   "samples": [
+    "즉석 python 40회",
+    "Write rowlink.selftest.js",
+    "Write fix_a1.py",
+    "Write mkplan.py",
+    "Write append_docs.py",
+    "즉석 python 60회",
+    "Write scp05u4_edit_cell.py",
+    "Write scp05u4_edit_lock.py"
+   ],
+   "last": "2026-11-25 08:14"
   },
   {
    "key": "G1|PKG+조회+속도+확인해서+개선부분+개선할+있도록+먼저",
@@ -237,6 +281,41 @@
     "즉석 python 87회"
    ],
    "last": "2026-11-25 19:15"
+  },
+  {
+   "key": "G1|고르기+TIMELINE+제외한+메뉴+HOSTORY+대메뉴+추가하고+하위",
+   "kind": "G1",
+   "what": "요청 작업: 작업 고르기에서 TIMELINE 을 제외한 메뉴는 HOSTORY 메뉴를 대메뉴로 추가하고 그 하위로 넣어 주세요. Routine work 대메뉴 추가해서 자주하는",
+   "count": 1,
+   "runs": 1,
+   "sec_avg": 2909,
+   "sec_total": 2909,
+   "screens": [],
+   "tools": {
+    "Bash": 184,
+    "Write": 15,
+    "Edit": 42,
+    "Read": 15,
+    "Agent": 1,
+    "ToolSearch": 1,
+    "TaskStop": 1,
+    "Grep": 3
+   },
+   "refs": [
+    ".vibe/logs/2026-12-04T14-03-58_claude_wb2.log",
+    ".vibe/logs/2026-12-04T14-16-19_claude_wb2.log",
+    ".vibe/logs/2026-12-04T14-34-29_claude_wb1.log",
+    ".vibe/logs/2026-12-04T14-57-23_claude_wb1.log"
+   ],
+   "samples": [
+    "Write routine_options.py",
+    "Write t_task_pick_edge.js",
+    "Write pc_rank.py",
+    "Write pc_rank_run.py",
+    "Write rw_text.py",
+    "Write sp_sep.py"
+   ],
+   "last": "2026-12-04 14:26"
   },
   {
    "key": "G1|이전+마지막+작업한+내용+한가요",
@@ -799,59 +878,67 @@
    "kind": "G3",
    "what": "VMO AI 작업: VM 자가진단",
    "count": 30,
-   "runs": 46,
-   "sec_avg": 222,
-   "sec_total": 10204,
+   "runs": 49,
+   "sec_avg": 203,
+   "sec_total": 9954,
    "screens": [],
    "tools": {
-    "Read": 21,
-    "Grep": 46,
-    "Bash": 57,
-    "PowerShell": 2,
-    "Glob": 2
+    "Skill": 3,
+    "Read": 25,
+    "Grep": 30,
+    "Bash": 33,
+    "Glob": 3,
+    "PowerShell": 5,
+    "Write": 2
    },
    "refs": [
-    ".vibe/logs/2026-11-20T13-06-34_claude_orch.log",
-    ".vibe/logs/2026-11-20T14-28-54_claude_orch.log",
-    ".vibe/logs/2026-11-20T18-14-52_claude_orch.log",
-    ".vibe/logs/2026-11-20T22-43-34_claude_orch.log"
+    ".vibe/logs/2026-11-21T22-55-33_claude_orch.log",
+    ".vibe/logs/2026-11-22T23-03-45_claude_orch.log",
+    ".vibe/logs/2026-11-23T21-51-34_claude_orch.log",
+    ".vibe/logs/2026-11-26T19-02-22_claude_orch.log"
    ],
-   "samples": [],
-   "last": "2026-12-04 09:08"
+   "samples": [
+    "Write tmp_orch_u21_probe.js",
+    "Write tmp_orch_u21_probe2.js"
+   ],
+   "last": "2026-12-05 20:22"
   },
   {
    "key": "G3|진단 사다리",
    "kind": "G3",
    "what": "VMO AI 작업: 진단 사다리",
    "count": 30,
-   "runs": 48,
-   "sec_avg": 181,
-   "sec_total": 8692,
+   "runs": 52,
+   "sec_avg": 174,
+   "sec_total": 9057,
    "screens": [],
    "tools": {
     "Skill": 6,
-    "Read": 21,
-    "Grep": 22,
-    "Bash": 26,
-    "Glob": 5
+    "Grep": 26,
+    "Read": 19,
+    "Bash": 18,
+    "PowerShell": 1,
+    "Glob": 1
    },
    "refs": [
-    ".vibe/logs/2026-11-20T18-35-19_claude_orch.log",
-    ".vibe/logs/2026-11-20T18-37-40_claude_orch.log",
-    ".vibe/logs/2026-11-20T18-40-03_claude_orch.log",
-    ".vibe/logs/2026-11-21T00-00-09_claude_orch.log"
+    ".vibe/logs/2026-11-22T00-02-10_claude_orch.log",
+    ".vibe/logs/2026-11-22T00-04-21_claude_orch.log",
+    ".vibe/logs/2026-11-23T00-00-44_claude_orch.log",
+    ".vibe/logs/2026-11-23T00-04-19_claude_orch.log"
    ],
-   "samples": [],
-   "last": "2026-12-04 09:05"
+   "samples": [
+    "즉석 python 3회"
+   ],
+   "last": "2026-12-05 15:08"
   },
   {
    "key": "G3|사용자 지시",
    "kind": "G3",
    "what": "VMO AI 작업: 사용자 지시",
    "count": 30,
-   "runs": 39,
-   "sec_avg": 216,
-   "sec_total": 8415,
+   "runs": 40,
+   "sec_avg": 218,
+   "sec_total": 8701,
    "screens": [],
    "tools": {
     "Bash": 83,
@@ -870,7 +957,38 @@
     "즉석 python 49회",
     "즉석 python 2회"
    ],
-   "last": "2026-12-04 09:24"
+   "last": "2026-12-05 20:27"
+  },
+  {
+   "key": "G3|BATCH JOB",
+   "kind": "G3",
+   "what": "VMO AI 작업: BATCH JOB",
+   "count": 10,
+   "runs": 15,
+   "sec_avg": 308,
+   "sec_total": 4617,
+   "screens": [],
+   "tools": {
+    "Bash": 136,
+    "Read": 34,
+    "Write": 3,
+    "PowerShell": 2,
+    "Grep": 92,
+    "Glob": 2
+   },
+   "refs": [
+    ".vibe/logs/2026-11-30T11-20-40_claude_orch.log",
+    ".vibe/logs/2026-12-01T01-46-35_claude_orch.log",
+    ".vibe/logs/2026-12-02T07-02-08_claude_orch.log",
+    ".vibe/logs/2026-12-02T11-54-12_claude_orch.log"
+   ],
+   "samples": [
+    "Write x.py",
+    "Write sw.py",
+    "즉석 python 43회",
+    "Write rt.py"
+   ],
+   "last": "2026-12-05 16:19"
   },
   {
    "key": "G3|세션 작업",
@@ -931,91 +1049,58 @@
    "key": "G3|큰 그림",
    "kind": "G3",
    "what": "VMO AI 작업: 큰 그림",
-   "count": 10,
-   "runs": 10,
-   "sec_avg": 298,
-   "sec_total": 2982,
+   "count": 3,
+   "runs": 9,
+   "sec_avg": 327,
+   "sec_total": 2941,
    "screens": [],
    "tools": {
-    "Grep": 34,
-    "Read": 17,
-    "Bash": 42,
-    "Glob": 4,
-    "Skill": 4,
-    "Write": 1,
-    "PowerShell": 1
+    "Skill": 6,
+    "Grep": 41,
+    "PowerShell": 1,
+    "Glob": 6,
+    "Read": 18,
+    "Bash": 21
    },
    "refs": [
-    ".vibe/logs/2026-11-20T11-53-53_claude_orch.log",
-    ".vibe/logs/2026-11-21T11-59-19_claude_orch.log",
     ".vibe/logs/2026-11-22T14-01-44_claude_orch.log",
-    ".vibe/logs/2026-11-23T14-50-00_claude_orch.log"
+    ".vibe/logs/2026-11-23T14-50-00_claude_orch.log",
+    ".vibe/logs/2026-11-26T10-55-43_claude_orch.log",
+    ".vibe/logs/2026-11-27T11-38-55_claude_orch.log"
    ],
    "samples": [
-    "Write vmo_ev.py",
-    "즉석 python 31회",
-    "즉석 python 3회"
+    "즉석 python 3회",
+    "즉석 python 20회"
    ],
-   "last": "2026-12-04 04:44"
-  },
-  {
-   "key": "G3|BATCH JOB",
-   "kind": "G3",
-   "what": "VMO AI 작업: BATCH JOB",
-   "count": 10,
-   "runs": 10,
-   "sec_avg": 287,
-   "sec_total": 2871,
-   "screens": [],
-   "tools": {
-    "Bash": 136,
-    "Read": 34,
-    "Write": 3,
-    "PowerShell": 2,
-    "Grep": 92,
-    "Glob": 2
-   },
-   "refs": [
-    ".vibe/logs/2026-11-30T11-20-40_claude_orch.log",
-    ".vibe/logs/2026-12-01T01-46-35_claude_orch.log",
-    ".vibe/logs/2026-12-02T07-02-08_claude_orch.log",
-    ".vibe/logs/2026-12-02T11-54-12_claude_orch.log"
-   ],
-   "samples": [
-    "Write x.py",
-    "Write sw.py",
-    "즉석 python 43회",
-    "Write rt.py"
-   ],
-   "last": "2026-12-04 08:07"
+   "last": "2026-12-05 14:49"
   },
   {
    "key": "G3|상시 분석",
    "kind": "G3",
    "what": "VMO AI 작업: 상시 분석",
-   "count": 10,
-   "runs": 10,
-   "sec_avg": 281,
-   "sec_total": 2810,
+   "count": 3,
+   "runs": 9,
+   "sec_avg": 289,
+   "sec_total": 2604,
    "screens": [],
    "tools": {
-    "Bash": 54,
-    "Grep": 60,
-    "Read": 17,
+    "Read": 24,
     "Skill": 1,
+    "Grep": 82,
+    "Bash": 32,
     "PowerShell": 1,
-    "Glob": 4,
-    "Write": 1
+    "Glob": 5,
+    "Write": 2
    },
    "refs": [
-    ".vibe/logs/2026-11-21T09-59-18_claude_orch.log",
     ".vibe/logs/2026-11-22T13-01-43_claude_orch.log",
     ".vibe/logs/2026-11-25T12-27-57_claude_orch.log",
-    ".vibe/logs/2026-11-26T21-42-14_claude_orch.log"
+    ".vibe/logs/2026-11-26T21-42-14_claude_orch.log",
+    ".vibe/logs/2026-11-27T21-57-44_claude_orch.log"
    ],
    "samples": [
-    "즉석 python 25회",
-    "Write a1.js"
+    "Write a1.js",
+    "Write stopcause.js"
    ],
    "last": "2026-12-03 11:26"
   },
@@ -1059,9 +1144,9 @@
    "kind": "G3",
    "what": "VMO AI 작업: 반영 실패",
    "count": 10,
-   "runs": 10,
-   "sec_avg": 148,
-   "sec_total": 1480,
+   "runs": 11,
+   "sec_avg": 146,
+   "sec_total": 1601,
    "screens": [],
    "tools": {
     "Bash": 26,
@@ -1077,7 +1162,31 @@
     ".vibe/logs/2026-11-29T21-30-31_claude_orch.log"
    ],
    "samples": [],
-   "last": "2026-12-04 11:12"
+   "last": "2026-12-04 14:39"
+  },
+  {
+   "key": "G3|사용자 지적",
+   "kind": "G3",
+   "what": "VMO AI 작업: 사용자 지적",
+   "count": 3,
+   "runs": 6,
+   "sec_avg": 174,
+   "sec_total": 1046,
+   "screens": [],
+   "tools": {
+    "Grep": 25,
+    "Read": 6,
+    "Glob": 2,
+    "Bash": 6
+   },
+   "refs": [
+    ".vibe/logs/2026-11-24T23-04-25_claude_orch.log",
+    ".vibe/logs/2026-11-30T09-58-23_claude_orch.log",
+    ".vibe/logs/2026-12-01T11-16-21_claude_orch.log",
+    ".vibe/logs/2026-12-02T14-44-48_claude_orch.log"
+   ],
+   "samples": [],
+   "last": "2026-12-05 15:02"
   },
   {
    "key": "G3|1. CheckList",
@@ -1117,65 +1226,6 @@
     "즉석 python 5회"
    ],
    "last": "2026-12-02 14:08"
-  },
-  {
-   "key": "G3|사용자 지적",
-   "kind": "G3",
-   "what": "VMO AI 작업: 사용자 지적",
-   "count": 3,
-   "runs": 5,
-   "sec_avg": 180,
-   "sec_total": 900,
-   "screens": [],
-   "tools": {
-    "Grep": 25,
-    "Read": 6,
-    "Glob": 2,
-    "Bash": 6
-   },
-   "refs": [
-    ".vibe/logs/2026-11-24T23-04-25_claude_orch.log",
-    ".vibe/logs/2026-11-30T09-58-23_claude_orch.log",
-    ".vibe/logs/2026-12-01T11-16-21_claude_orch.log",
-    ".vibe/logs/2026-12-02T14-44-48_claude_orch.log"
-   ],
-   "samples": [],
-   "last": "2026-12-04 09:13"
-  },
-  {
-   "key": "G3|진행 없음.",
-   "kind": "G3",
-   "what": "VMO AI 작업: 진행 없음.",
-   "count": 3,
-   "runs": 4,
-   "sec_avg": 185,
-   "sec_total": 741,
-   "screens": [
-    "SCP0028",
-    "SCP0005",
-    "SYS0001"
-   ],
-   "tools": {
-    "Read": 16,
-    "Skill": 5,
-    "Bash": 64,
-    "PowerShell": 17,
-    "Grep": 40,
-    "Edit": 5,
-    "Glob": 4,
-    "Write": 2
-   },
-   "refs": [
-    ".vibe/logs/2026-11-20T20-16-25_claude_orch.log",
-    ".vibe/logs/2026-11-26T02-35-00_claude_orch.log",
-    ".vibe/logs/2026-11-30T14-53-21_claude_orch.log",
-    ".vibe/logs/2026-12-03T08-24-48_claude_orch.log"
-   ],
-   "samples": [
-    "즉석 python 20회",
-    "Write diag_sqllog_20261126.py"
-   ],
-   "last": "2026-12-03 08:27"
   },
   {
    "key": "G3|AI Agent",
@@ -1239,6 +1289,66 @@
     "즉석 python 9회"
    ],
    "last": "2026-12-01 23:10"
+  },
+  {
+   "key": "G3|요청 BATCH",
+   "kind": "G3",
+   "what": "VMO AI 작업: 요청 BATCH",
+   "count": 3,
+   "runs": 3,
+   "sec_avg": 175,
+   "sec_total": 524,
+   "screens": [],
+   "tools": {
+    "Bash": 33,
+    "Read": 5,
+    "Grep": 23,
+    "Write": 1,
+    "Glob": 1
+   },
+   "refs": [
+    ".vibe/logs/2026-11-30T11-27-15_claude_orch.log",
+    ".vibe/logs/2026-12-01T01-51-09_claude_orch.log",
+    ".vibe/logs/2026-12-04T12-34-16_claude_orch.log"
+   ],
+   "samples": [
+    "즉석 python 3회",
+    "Write pv_plan_grep.py"
+   ],
+   "last": "2026-12-04 12:37"
+  },
+  {
+   "key": "G3|진행 없음.",
+   "kind": "G3",
+   "what": "VMO AI 작업: 진행 없음.",
+   "count": 3,
+   "runs": 3,
+   "sec_avg": 162,
+   "sec_total": 485,
+   "screens": [
+    "SCP0005",
+    "SYS0001"
+   ],
+   "tools": {
+    "Read": 15,
+    "Skill": 5,
+    "PowerShell": 11,
+    "Bash": 56,
+    "Glob": 5,
+    "Grep": 40,
+    "Write": 2,
+    "Edit": 2
+   },
+   "refs": [
+    ".vibe/logs/2026-11-26T02-35-00_claude_orch.log",
+    ".vibe/logs/2026-11-30T14-53-21_claude_orch.log",
+    ".vibe/logs/2026-12-03T08-24-48_claude_orch.log"
+   ],
+   "samples": [
+    "Write diag_sqllog_20261126.py",
+    "즉석 python 2회"
+   ],
+   "last": "2026-12-03 08:27"
   },
   {
    "key": "G3|준비 실패",

@@ -1,86 +1,201 @@
 {
- "id": "20261201104235_SELF",
- "at": "2026-12-01T10:42:35+09:00",
- "ms": 1796089355013,
- "source": "self",
- "status": "pending",
- "sig": "userrule|rn|tools/vibemanager/jobs.js|동시순차단추와최대화면수를바꿔도안내글만다시그림실행중작업에보내는메시지와받는처",
- "title": "사용자 지시 R320 같은 문제: tools/VibeManager/jobs.js:581 동시·순차 단추와 최대 화면 수를 바꿔도 안내 글만 다시 그림. 실행 중 작업에 보내는 메시지와 받는 처리기(104~152줄 switch)가 없어 다음에 만드는 ",
- "evidence": "규칙 R320 \"실행 중 바꿀 수 있는 작업 설정(동시 건수, 순차·병렬, 부하 상한)은 고르는 즉시 진행 중인 작업에 적용하고, 늘리면 항목을 더하고 줄이면 시작하지 않은 항목을 대기로 돌리며, 바로 적용하지 못하면 저장한 뒤 사유와 적용 시점을 알림과 카드에 보임\" (원래 지시 2026-12-01 09:18 \"VMO 의 BATCH JOB 병렬 건수 선택 시 즉시 반영되도록 해주세요.\") · tools/VibeManager/jobs.js:581 document.querySelectorAll('input[name=md]').forEach(r=>r.onchange=()=>{ paintPar(); $('parInfo').title=$('parInfo').textContent; }); $('mp').oninput=()=>{ paintPar(); $('parInfo').title=$('parInfo').t",
- "targets": [
-  "tools/VibeManager/jobs.js",
-  "tools/VibeManager/test/t_claim_overlap.js",
-  "tools/VibeManager/test/t_job_autodel.js",
-  "tools/VibeManager/test/t_job_dup.js",
-  "tools/VibeManager/test/t_job_list.js",
-  "tools/VibeManager/test/t_job_resume.js",
-  "tools/VibeManager/test/t_job_runner.js",
-  "tools/VibeManager/test/t_job_tidy.js",
-  "tools/VibeManager/test/t_job_unv.js",
-  "tools/VibeManager/test/t_jobs_focus.js",
-  "tools/VibeManager/test/t_jobs_prog_scroll.js",
-  "tools/VibeManager/test/t_jobs_recent.js",
-  "tools/VibeManager/test/t_orch_ccwork.js",
-  "tools/VibeManager/test/t_orch_stopleak.js",
-  "tools/VibeManager/test/t_orch_usercheck.js",
-  "tools/VibeManager/test/t_orch_userrule.js",
-  "tools/VibeManager/test/t_uidesign_job.js",
-  "tools/VibeManager/test/t_usercheck_u17_u28.js",
-  "tools/VibeManager/test/t_webview_kit.js",
-  "tools/VibeManager/test/t_webview_syntax.js"
- ],
- "before_after": "보고 있는 작업이 running, pausing, paused, interrupted 이면 작업 머리줄에 그 작업의 동시·순차와 최대 화면 수 입력을 두고 바꾸는 즉시 { type:'par', id, mode, maxPar } 를 보냄. 새 작업 설정 칸(md, mp)은 새 작업용으로 남겨 진행 중 작업 값과 섞지 않음.\nswitch 에 case 'par' 를 더해 jr.setPar 를 부르고 결과 글을 note 와 VS Code 알림, 작업 머리줄(job.parNote)에 보임. 입력 중 jobs 갱신으로 값이 지워지지 않게 함. create, par 처리 때 loadCfg 값을 다시 보내 CFG 상한을 갱신함.",
- "verify": "node --check tools/VibeManager/jobs.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
- "rollback": "tools/VibeManager/jobs.js.bak_<날짜>_self<시각>",
- "impact": "fix",
- "level": "",
- "levelWhy": "",
- "incident": "",
- "screen": "",
- "history": [
-  {
-   "at": "2026-12-03 18:26:24",
-   "by": "사용자",
-   "what": "BATCH JOB 재취합: 보완 → VM 전환 연결 묶음으로 보류. 종전 위치 지금 묶음"
-  }
- ],
- "plain": {
-  "what": "실행 중 바꿀 수 있는 작업 설정(동시 건수, 순차·병렬, 부하 상한)은 고르는 즉시 진행 중인 작업에 적용하고, 늘리면 항목을 더하고 줄이면 시작하지 않은 항목을 대기로 돌리며, 바로 적용하지 못하면 저장한 뒤 사유와 적용 시점을 알림과 카드에 보임 규칙을 tools/VibeManager/jobs.js 에도 적용",
-  "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
-  "undo": "VMO Fixes 탭 되돌리기"
- },
- "self": true,
- "check": "S13",
- "selfKey": "S13|R320|tools/VibeManager/jobs.js",
- "kind": "fix",
- "testsAdded": [
-  "tools/VibeManager/test/t_claim_overlap.js",
-  "tools/VibeManager/test/t_job_autodel.js",
-  "tools/VibeManager/test/t_job_dup.js",
-  "tools/VibeManager/test/t_job_list.js",
-  "tools/VibeManager/test/t_job_resume.js",
-  "tools/VibeManager/test/t_job_runner.js",
-  "tools/VibeManager/test/t_job_tidy.js",
-  "tools/VibeManager/test/t_job_unv.js",
-  "tools/VibeManager/test/t_jobs_focus.js",
-  "tools/VibeManager/test/t_jobs_prog_scroll.js",
-  "tools/VibeManager/test/t_jobs_recent.js",
-  "tools/VibeManager/test/t_orch_ccwork.js",
-  "tools/VibeManager/test/t_orch_stopleak.js",
-  "tools/VibeManager/test/t_orch_usercheck.js",
-  "tools/VibeManager/test/t_orch_userrule.js",
-  "tools/VibeManager/test/t_uidesign_job.js",
-  "tools/VibeManager/test/t_usercheck_u17_u28.js",
-  "tools/VibeManager/test/t_webview_kit.js",
-  "tools/VibeManager/test/t_webview_syntax.js"
- ],
- "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
- "park": {
-  "group": "VM 전환 연결",
-  "at": "2026-12-03 18:26:24",
-  "by": "사용자 지시 2026-12-03 재취합",
-  "from": "지금 묶음"
- },
- "autoWaitMs": 1801473984264,
- "autoTried": false
+  "id": "20261201104235_SELF",
+  "at": "2026-12-01T10:42:35+09:00",
+  "ms": 1796089355013,
+  "source": "self",
+  "status": "applied",
+  "sig": "userrule|rn|tools/vibemanager/jobs.js|동시순차단추와최대화면수를바꿔도안내글만다시그림실행중작업에보내는메시지와받는처",
+  "title": "사용자 지시 R320 같은 문제: tools/VibeManager/jobs.js:581 동시·순차 단추와 최대 화면 수를 바꿔도 안내 글만 다시 그림. 실행 중 작업에 보내는 메시지와 받는 처리기(104~152줄 switch)가 없어 다음에 만드는 ",
+  "evidence": "규칙 R320 \"실행 중 바꿀 수 있는 작업 설정(동시 건수, 순차·병렬, 부하 상한)은 고르는 즉시 진행 중인 작업에 적용하고, 늘리면 항목을 더하고 줄이면 시작하지 않은 항목을 대기로 돌리며, 바로 적용하지 못하면 저장한 뒤 사유와 적용 시점을 알림과 카드에 보임\" (원래 지시 2026-12-01 09:18 \"VMO 의 BATCH JOB 병렬 건수 선택 시 즉시 반영되도록 해주세요.\") · tools/VibeManager/jobs.js:581 document.querySelectorAll('input[name=md]').forEach(r=>r.onchange=()=>{ paintPar(); $('parInfo').title=$('parInfo').textContent; }); $('mp').oninput=()=>{ paintPar(); $('parInfo').title=$('parInfo').t",
+  "targets": [
+    "tools/VibeManager/jobs.js",
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_dup.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_tidy.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_jobs_focus.js",
+    "tools/VibeManager/test/t_jobs_prog_scroll.js",
+    "tools/VibeManager/test/t_jobs_recent.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_stopleak.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_uidesign_job.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js"
+  ],
+  "before_after": "보고 있는 작업이 running, pausing, paused, interrupted 이면 작업 머리줄에 그 작업의 동시·순차와 최대 화면 수 입력을 두고 바꾸는 즉시 { type:'par', id, mode, maxPar } 를 보냄. 새 작업 설정 칸(md, mp)은 새 작업용으로 남겨 진행 중 작업 값과 섞지 않음.\nswitch 에 case 'par' 를 더해 jr.setPar 를 부르고 결과 글을 note 와 VS Code 알림, 작업 머리줄(job.parNote)에 보임. 입력 중 jobs 갱신으로 값이 지워지지 않게 함. create, par 처리 때 loadCfg 값을 다시 보내 CFG 상한을 갱신함.",
+  "verify": "node --check tools/VibeManager/jobs.js · node tools/VibeManager/test/run_all.js · 웹뷰 파일이면 node tools/VibeManager/test/t_webview_syntax.js",
+  "rollback": "tools/VibeManager/jobs.js.bak_<날짜>_self<시각>",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-03 18:26:24",
+      "by": "사용자",
+      "what": "BATCH JOB 재취합: 보완 → VM 전환 연결 묶음으로 보류. 종전 위치 지금 묶음"
+    },
+    {
+      "at": "2026-12-04T14:14:06+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T14:14:14+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 81개 파일 통과, 시험 221/221개 파일 통과(PASS 5198, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 14:13:17), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261204_self1414"
+    },
+    {
+      "at": "2026-12-04T14:14:18+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T14:23:45+09:00",
+      "by": "VMO",
+      "what": "게이트 시험 다시 실행(실패한 시험 파일만): t_orch_batch_yield.js, t_task_pick.js 1.8초 · 다시 실패 1건 · 한 번만 실패한 시험 1건은 흔들리는 시험으로 보고 제외(S2 t_orch_batch_yield.js 실패: exit 1 · PASS 34 · FAIL 3 · FAIL BATCH JOB 대기 항목 있음 = tick 이 정기 점검 없이 반영 시도 {\"s\":\"pending\",\"h\":[]} / FAIL 같은 tick 에 정기 점검 기록 없음 [\"VM 파일 변경\",\"하루 1회\"] / FAIL BATCH JOB 없음 = )"
+    },
+    {
+      "at": "2026-12-04T14:23:49+09:00",
+      "by": "VMO",
+      "what": "게이트 도중 다른 작업이 바꾼 파일 9개: tools/VibeManager/WORKLOG.md, tools/VibeManager/orch-state.js, tools/VibeManager/orchestra.js, tools/VibeManager/rules/10_RULES_KEEP.md, tools/VibeManager/task-pick.js · 게이트 다시 잼 2회(VM 파일 변경 / VM 파일 변경)"
+    },
+    {
+      "at": "2026-12-04T14:23:50+09:00",
+      "by": "VMO",
+      "what": "게이트 판정 보류. 반영 중에 AI 가 고치지 않은 파일이 바뀜(다른 작업): tools/VibeManager/WORKLOG.md, tools/VibeManager/orch-state.js, tools/VibeManager/orchestra.js, tools/VibeManager/rules/10_RULES_KEEP.md, tools/VibeManager/task-pick.js · 새로 어긋난 항목 1건은 개선안 실패로 세지 않음 · 대상 파일 20개 되돌림(jobs.js AI 편집 12건만 되돌림(다른 쪽 편집 유지) / t_jobs_focus.js AI 편집 1건만 되돌림(반영 전과 같음)) · 10분 뒤 다시 시도"
+    },
+    {
+      "at": "2026-12-04T14:41:31+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T14:47:11+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 81개 파일 통과, 시험 223/223개 파일 통과(PASS 5241, FAIL 0)(시험 다시 잼: VM 파일 변경), 정의 정합 통과, 문장 규칙 위반 0, 점검 도중 VM 파일 변경으로 2회 다시 잼 · 백업 태그 20261204_self1441"
+    },
+    {
+      "at": "2026-12-04T14:47:19+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T14:52:49+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 22개 파일 통과, 시험 19개 통과(18.6초), 문장 규칙 위반 0 · 23초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 jobs.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-04T14:52:49+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 2026-12-04 14:48:09 → 반영 뒤 14:50:29. node --check jobs.js exit 0 → exit 0. python tools/Docs/doc_style.py tools/VibeManager/jobs.js --quiet: 'jobs.js | 문장 75 | 위반 0' → 'jobs.js | 문장 79 | 위반 0'. t_webview_syntax.js ALL PASS → ALL PASS. t_job_par.js ALL PASS → ALL PASS. t_job_list.js ALL PASS → A · 변경 7개 파일 · 대상 목록 밖 변경 3개: Doc/_doc_style/jobs.js.style.csv, tools/Harness/gate_baseline.tsv, tools/VibeManager/CHANGELOG.md",
+      "log": ".vibe\\logs\\2026-12-04T14-47-20_20261201104235SELF_claude_orch.log",
+      "sec": 303,
+      "costUsd": 1.4735877999999996,
+      "files": [
+        "Doc/_doc_style/jobs.js.style.csv",
+        "tools/Harness/gate_baseline.tsv",
+        "tools/VibeManager/CHANGELOG.md",
+        "tools/VibeManager/jobs.js",
+        "tools/VibeManager/test/t_job_list.js",
+        "tools/VibeManager/test/t_vq_route.js",
+        "tools/VibeManager/vq-route.js"
+      ]
+    },
+    {
+      "at": "2026-12-04T14:54:09+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-04T14:53:20+09:00"
+    }
+  ],
+  "plain": {
+    "what": "실행 중 바꿀 수 있는 작업 설정(동시 건수, 순차·병렬, 부하 상한)은 고르는 즉시 진행 중인 작업에 적용하고, 늘리면 항목을 더하고 줄이면 시작하지 않은 항목을 대기로 돌리며, 바로 적용하지 못하면 저장한 뒤 사유와 적용 시점을 알림과 카드에 보임 규칙을 tools/VibeManager/jobs.js 에도 적용",
+    "risk": "화면 표시나 동작이 바뀜. 시험과 구문 검사 통과 때만 반영",
+    "undo": "VMO Fixes 탭 되돌리기"
+  },
+  "self": true,
+  "check": "S13",
+  "selfKey": "S13|R320|tools/VibeManager/jobs.js",
+  "kind": "fix",
+  "testsAdded": [
+    "tools/VibeManager/test/t_claim_overlap.js",
+    "tools/VibeManager/test/t_job_autodel.js",
+    "tools/VibeManager/test/t_job_dup.js",
+    "tools/VibeManager/test/t_job_list.js",
+    "tools/VibeManager/test/t_job_resume.js",
+    "tools/VibeManager/test/t_job_runner.js",
+    "tools/VibeManager/test/t_job_tidy.js",
+    "tools/VibeManager/test/t_job_unv.js",
+    "tools/VibeManager/test/t_jobs_focus.js",
+    "tools/VibeManager/test/t_jobs_prog_scroll.js",
+    "tools/VibeManager/test/t_jobs_recent.js",
+    "tools/VibeManager/test/t_orch_ccwork.js",
+    "tools/VibeManager/test/t_orch_stopleak.js",
+    "tools/VibeManager/test/t_orch_usercheck.js",
+    "tools/VibeManager/test/t_orch_userrule.js",
+    "tools/VibeManager/test/t_uidesign_job.js",
+    "tools/VibeManager/test/t_usercheck_u17_u28.js",
+    "tools/VibeManager/test/t_webview_kit.js",
+    "tools/VibeManager/test/t_webview_syntax.js"
+  ],
+  "waitNote": "다른 작업과 겹쳐 10분 뒤 다시(tools/VibeManager/WORKLOG.md, tools/VibeManager/orch-state.js, tools/VibeManager/orchestra.js)",
+  "autoTried": true,
+  "auto": true,
+  "gated": true,
+  "autoTries": 2,
+  "autoMs": 1796362889462,
+  "autoFp": "ebcf784203",
+  "applyStartMs": 1796363239507,
+  "aiEndMs": 1796363543431,
+  "verifyJudge": {
+    "at": "2026-12-04T14:52:26+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "autoWaitMs": 1796362430030,
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 게이트 대기 없음): 구문 검사 22개 파일 통과, 시험 19개 통과(18.6초), 문장 규칙 위반 0 · 23초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261204_self1441",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "jobs.js"
+  ],
+  "appliedMs": 1796363569285,
+  "synced": [
+    "jobs.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node --check tools/VibeManager/jobs.js exit 0 · node tools/VibeManager/test/t_webview_syntax.js ALL PASS(jobs.js 웹뷰 HTML 스크립트 구문 포함) · 고친 파일 시험 t_job_list.js ALL PASS(⑤ 6건 신규 PASS), t_job_par.js, t_webview_kit.js, t_jobs_focus.js ALL PASS · run_all.js 전체는 지시대로 실행 안 함(묶음 끝 VMO 게이트 1회)"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/jobs.js",
+      "tools/VibeManager/test/t_job_list.js"
+    ],
+    "verify_result": "반영 전 2026-12-04 14:48:09 → 반영 뒤 14:50:29. node --check jobs.js exit 0 → exit 0. python tools/Docs/doc_style.py tools/VibeManager/jobs.js --quiet: 'jobs.js | 문장 75 | 위반 0' → 'jobs.js | 문장 79 | 위반 0'. t_webview_syntax.js ALL PASS → ALL PASS. t_job_par.js ALL PASS → ALL PASS. t_job_list.js ALL PASS → ALL PASS('PASS ⑤ 머리줄 글 = job.parNote', 'PASS ⑤ create, par 처리 때 CFG 다시 보냄(loadCfg)' 등 6건 추가). t_webview_kit.js, t_jobs_focus.js ALL PASS → ALL PASS. node --check t_job_list.js exit 0.",
+    "note": "jobs.js: 머리줄 #jpar(jmd 선택, jmp 입력) 신설, 상태 running/pausing/paused/interrupted 일 때만 보임 · 바꾸면 {type:'par',id,mode,maxPar} 전송(입력 0.7초 지연, Enter, blur) · 확장 case 'par' = jr.setPar 호출, 결과 글 note, showInformationMessage, job.parNote 를 머리줄 #jn 에 표시 · 초점 중이거나 parDone 전(15초 상한)에는 jobs 갱신이 값을 덮지 않음 · cfgOf(p) 신설, init, create, par 때 loadCfg 다시 읽어 {type:'cfg'} 전송, 웹뷰가 CFG 갱신 후 paintPar · 새 작업 칸 md, mp 는 그대로 둠. git diff 의 다른 변경(R319 actGo, jobStat, out 화면 제외 등)은 이번 안 이전의 커밋 전 변경이며 건드리지 않음. 전체 run_all.js 는 blocked 대상이 아니라 지시상 미실행 항목임."
+  },
+  "snap": "prop_20261201104235_SELF",
+  "earlyClosed": "2026-12-04T14:52:49+09:00",
+  "effectiveMs": 1796363600961,
+  "effectiveAt": "2026-12-04T14:53:20+09:00"
 }

@@ -1,0 +1,115 @@
+{
+  "id": "20261204194542_SELF",
+  "at": "2026-12-04T19:45:42+09:00",
+  "ms": 1796381142228,
+  "source": "self",
+  "status": "applied",
+  "sig": "없는 팩을 고르면 팩 없음 표시와 팩 만들기 batch job 초안",
+  "title": "없는 팩을 고르면 '팩 없음' 표시와 팩 만들기 BATCH JOB 초안",
+  "evidence": "플랜 5.2 끝 줄(469줄). 계약 tools/packs/contract_v1.json",
+  "targets": [
+    "tools/VibeManager/vm-project-create.js",
+    "tools/VibeManager/test/t_project_create.js"
+  ],
+  "before_after": "없음 → packRequestDraft(axis, name): 계약 항목 목록 기준 초안 파일을 새 프로젝트 vibe/pack_requests/<이름>.md 에 씀. VMO 요청 등록은 하지 않음(사용자가 올림)",
+  "verify": "시험: react19-vite-tailwind 고르면 초안 1개, 계약 항목 수 = contract_v1.json tobeFe 계열 함수 수",
+  "rollback": "함수 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-04T20:54:24+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-04T20:54:33+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 87개 파일 통과, 시험 234/234개 파일 통과(PASS 5744, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 20:54:05), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261204_self2054"
+    },
+    {
+      "at": "2026-12-04T20:54:37+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-04T20:57:45+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 구문 검사 87개 파일 통과, 시험 234/234개 파일 통과(PASS 5751, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0 · 설치 폴더 복사 1개 · CHANGELOG 절 추가 · 창 다시 로드 뒤 적용 vm-project-create.js(실행 중 체인 0개일 때 알림)"
+    },
+    {
+      "at": "2026-12-04T20:57:45+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 2026-12-04 20:55:19 반영 전: typeof packRequestDraft = undefined, t_project_create.js 'ALL PASS 25', doc_style 'vm-project-create.js | 문장 12 | 위반 0 |'. 2026-12-04 20:56:01 반영 뒤: node --check 2파일 통과, t_project_create.js 'ALL PASS 32'(C7 7건 추가), doc_style 'vm-project-create.js | 문장 20 | 위반 0 |'. 위반 0 → 0 · 변경 2개 파일",
+      "log": ".vibe\\logs\\2026-12-04T20-54-40_20261204194542SELF_claude_orch.log",
+      "sec": 94,
+      "costUsd": 0.9589506,
+      "files": [
+        "tools/VibeManager/test/t_project_create.js",
+        "tools/VibeManager/vm-project-create.js"
+      ]
+    },
+    {
+      "at": "2026-12-05T09:48:43+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-05T09:47:45+09:00"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796385262595,
+  "autoFp": "8fcbcc1963",
+  "applyStartMs": 1796385277800,
+  "aiEndMs": 1796385374738,
+  "verifyJudge": {
+    "at": "2026-12-04T20:56:18+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "구문 검사 87개 파일 통과, 시험 234/234개 파일 통과(PASS 5751, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+  },
+  "selfTag": "20261204_self2054",
+  "needsReload": true,
+  "hotLoaded": [],
+  "reloadFiles": [
+    "vm-project-create.js"
+  ],
+  "appliedMs": 1796385465507,
+  "synced": [
+    "vm-project-create.js"
+  ],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "node tools/VibeManager/test/t_project_create.js 결과: 'PASS C7 react19-vite-tailwind = 팩 없음', 'PASS C7 초안 1개(기대 1)', 'PASS C7 계약 항목 6, 초안 줄 6(기대 tobeFe 함수 6)'. 함수 수는 contract_v1.json 에서 axis 에 tobeFe 가 든 계약(tobeFacts 4, genGate 2)으로 셈"
+      }
+    ],
+    "changed_files": [
+      "tools/VibeManager/vm-project-create.js",
+      "tools/VibeManager/test/t_project_create.js"
+    ],
+    "verify_result": "2026-12-04 20:55:19 반영 전: typeof packRequestDraft = undefined, t_project_create.js 'ALL PASS 25', doc_style 'vm-project-create.js | 문장 12 | 위반 0 |'. 2026-12-04 20:56:01 반영 뒤: node --check 2파일 통과, t_project_create.js 'ALL PASS 32'(C7 7건 추가), doc_style 'vm-project-create.js | 문장 20 | 위반 0 |'. 위반 0 → 0",
+    "note": "packRequestDraft(axis, name, {root, packsDir?, contractFile?}) 추가, packStatus, contractItems 도 내보냄. 팩 폴더 = packsDir(기본 __dirname/../packs)/<축 폴더>/<팩 이름>/pack.json. 없는 팩이면 <root>/vibe/pack_requests/<팩 이름>.md 를 'wx' 로 씀(있으면 덮지 않고 existed). 있는 팩이면 초안을 쓰지 않음. VMO 요청 등록 코드 없음. 마법사 화면 연결(팩 없음 표시를 화면에 띄우는 호출)은 이번 targets 밖이라 하지 않음. S2 전체 시험은 VMO 게이트가 돌림"
+  },
+  "snap": "prop_20261204194542_SELF",
+  "effectiveMs": 1796431665164,
+  "effectiveAt": "2026-12-05T09:47:45+09:00"
+}

@@ -1,0 +1,41 @@
+{
+  "id": "20261205154519_SELF",
+  "at": "2026-12-05T15:45:19+09:00",
+  "ms": 1796453119662,
+  "source": "self",
+  "status": "pending",
+  "sig": "잘린 파일 끝 줄 중 끝까지 읽히는 type event 머리 줄을 사실로 살리기",
+  "title": "잘린 파일 끝 줄 중 끝까지 읽히는 type, event 머리 줄을 사실로 살리기",
+  "evidence": "이번 규칙(잘린 파일 마지막 내용 줄 = 미해결)으로 w_pr_input_130_part.srw 889행 'type st_menu from w_common_r12`st_menu within w_pr_input_130_part'(within 이름까지 있음), w_pu_output_015.srw 946행, w_sourcing_input_010_part.srw 1048행 이벤트 머리 줄이 A, B 양쪽에서 컨트롤, 이벤트 행으로 나오지 않음",
+  "targets": [
+    "tools/packs/asis-lang/powerbuilder/parser/pbscript.js",
+    "tools/packs/asis-lang/powerbuilder/parser_py/pb_parse.py"
+  ],
+  "before_after": "끊긴 줄은 모두 미해결 → 끊긴 줄이라도 머리 부분(type 이름 from 클래스 within 부모, event 이름;)이 끝까지 있으면 사실 행으로 내고 미해결 표시는 그대로 1행",
+  "verify": "crosscheck_pb.py 전체 실행 control A/B 14200/14200 → 14201/14201, event_script 10363/10363 → 10365/10365, 차이 행 변화 0. 반영 전 미측정(규칙 결정 필요)",
+  "rollback": "git 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05 16:01:51",
+      "by": "사용자",
+      "what": "보류: 지금 BATCH 의 목적은 VM 프로젝트 개념 추가. SAMWON, PowerBuilder 상세 작업은 재개 요청 BQ20261205_SAMWON_PB 때 진행"
+    }
+  ],
+  "self": true,
+  "check": "FU",
+  "selfKey": "FU|20261205000556_SELF",
+  "kind": "fix",
+  "autoWaitMs": 1801638111105,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)",
+  "park": {
+    "group": "SAMWON·PB 상세",
+    "at": "2026-12-05 16:01:51",
+    "by": "사용자 지시(VMA 16:00)",
+    "from": "BATCH 범위 다시 점검"
+  }
+}

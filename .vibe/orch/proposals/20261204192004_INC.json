@@ -1,0 +1,31 @@
+{
+  "id": "20261204192004_INC",
+  "at": "2026-12-04T19:20:04+09:00",
+  "ms": 1796379604005,
+  "source": "incident",
+  "status": "pending",
+  "sig": "orch 반영 세션이 백그라운드 시험을 기다리며 턴을 끝내면 exit n 로 끝나 rn 사건이 됨",
+  "title": "orch 반영 세션이 백그라운드 시험을 기다리며 턴을 끝내면 exit 1 로 끝나 R7 사건이 됨",
+  "evidence": ".vibe/logs/2026-12-04T17-33-39_claude_orch.log 끝 4줄(Monitor 권한 거절 08:40:40Z, 'run_all 이 아직 도는 중입니다. 끝나면 알림이 옵니다.', end_turn, keep_alive, exit 1). 열린 안 20261204090825_INC(백그라운드 명령으로 30분 제한까지 안 끝남)와 일부만 겹침",
+  "targets": [
+    "tools/VibeManager/orch-agent.js"
+  ],
+  "before_after": "변경 전: -p 반영 세션이 백그라운드 시험 결과 없이 턴을 끝내도 결과 JSON 없이 exit 1 → R7 사건. 변경 후: 반영 프롬프트에 시험은 timeout 을 건 전경 실행만 쓰도록 지시하고, 결과 JSON 없이 end_turn 이면 R7 대신 '시험 대기 중 종료'로 분류해 같은 안 이어서 반영",
+  "verify": "확인 명령 = 이 로그 끝 4줄을 넣은 재현 시험(test/t_orch_bg_endturn.js 신설). 지금 값 = 반영 전 미측정. 기대값 = 분류 '시험 대기 중 종료', R7 사건 0건",
+  "rollback": "orch-agent.js 를 반영 전 백업으로 되돌림",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "20261204_171934_R7_ALL",
+  "screen": "",
+  "history": [],
+  "kind": "fix",
+  "park": {
+    "group": "보완",
+    "at": "2026-12-04 19:23:53",
+    "by": "VMO(재취합 규칙)",
+    "from": "새 대기 안"
+  },
+  "autoWaitMs": 1801563833209,
+  "waitNote": "보완 프로젝트로 재취합(프로젝트 추가 뒤 진행)"
+}

@@ -1,0 +1,147 @@
+{
+  "id": "20261205161945_SELF",
+  "at": "2026-12-05T16:19:45+09:00",
+  "ms": 1796455185459,
+  "source": "self",
+  "status": "applied",
+  "sig": "요구 원장 교차검증 excel 원천과 markdown 원천 결과 건수 대조",
+  "title": "요구 원장 교차검증(Excel 원천과 Markdown 원천 결과 건수 대조)",
+  "evidence": "플랜 2절 원칙 4, 3.3절 105줄 '두 구현 교차검증' 원칙을 요구 원장에도 적용",
+  "targets": [
+    "tools/packs/spec/doc-spec/gen/spec_crosscheck.py (신규)",
+    "Doc/vm_multi_project/p11/spec_crosscheck.json (신규)"
+  ],
+  "before_after": "없음 → 같은 3화면의 두 원천 결과를 파일별, 화면별 건수로 대조",
+  "verify": "spec_crosscheck.json 차이 수: 반영 전 파일 없음 → 반영 뒤 기대 0",
+  "rollback": "신규 파일 삭제",
+  "impact": "fix",
+  "level": "",
+  "levelWhy": "",
+  "incident": "",
+  "screen": "",
+  "history": [
+    {
+      "at": "2026-12-05T17:26:01+09:00",
+      "by": "VMO 자동(게이트 통과 조건)",
+      "what": "승인"
+    },
+    {
+      "at": "2026-12-05T17:26:15+09:00",
+      "by": "VMO",
+      "what": "반영 전 게이트: 구문 검사 89개 파일 통과, 시험 239/239개 파일 통과(PASS 5930, FAIL 0)(반영 전 시험 결과 재사용, 잰 시각 17:23:52), 정의 정합 통과, 문장 규칙 위반 0 · 백업 태그 20261205_self1726"
+    },
+    {
+      "at": "2026-12-05T17:26:19+09:00",
+      "by": "VMO",
+      "what": "반영 시작"
+    },
+    {
+      "at": "2026-12-05 17:28:43",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 보관(지금 2건). 반영이 성공하면 등록, 실패하면 실패 진단 뒤 정리"
+    },
+    {
+      "at": "2026-12-05T17:28:43+09:00",
+      "by": "VMO",
+      "what": "게이트 통과: 먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회 · 설치 폴더 복사 0개 · CHANGELOG 절 추가"
+    },
+    {
+      "at": "2026-12-05 17:28:46",
+      "by": "VMO",
+      "what": "반영 중 나온 추가 항목 2건 등록(BATCH JOB 마무리 뒤 일괄): 20261205172843_SELF, 20261205172845_SELF"
+    },
+    {
+      "at": "2026-12-05T17:28:46+09:00",
+      "by": "VMO",
+      "what": "반영 완료 · 검증 통과. 검증 항목 실행 통과 1건. 반영 전 spec_crosscheck.json 없음 → 반영 뒤 diff_count 0(2026-12-05 17:28:13). 자기 시험 python -u -B spec_crosscheck.py --selftest 17:28:09 '결과 5/5 통과'(같은 표본 차이 0, 원장 행 26=26, 화면 목록 같음, md 행 1개 뺌 → 차이 3 SCR001 controls.csv 3→2, --skip-page 행 수 기록 3). 파일별·화면별 건수와 행 값 전체 대조, 표지 시트 7행 제외 기록, 열로 표현 못 한 문장 xlsx 152 · 변경 5개 파일 · 대상 목록 밖 변경 1개: tools/VibeManager/test/t_tobe_propose_spec.js",
+      "log": ".vibe\\logs\\2026-12-05T17-26-20_20261205161945SELF_claude_orch.log",
+      "sec": 140,
+      "costUsd": 1.2206568000000002,
+      "files": [
+        "Doc/vm_multi_project/p11/spec_crosscheck.json",
+        "tools/VibeManager/test/t_tobe_propose.js",
+        "tools/VibeManager/test/t_tobe_propose_spec.js",
+        "tools/VibeManager/vm-tobe-propose.js",
+        "tools/packs/spec/doc-spec/gen/spec_crosscheck.py"
+      ]
+    },
+    {
+      "at": "2026-12-05T17:30:22+09:00",
+      "by": "VMO",
+      "what": "묶음 끝 게이트 통과(먼저 종료 확인): 구문 검사 89개 파일 통과, 시험 240/240개 파일 통과(PASS 5952, FAIL 0), 정의 정합 통과, 문장 규칙 위반 0 → 0"
+    }
+  ],
+  "self": true,
+  "check": "BQ",
+  "selfKey": "BQ|BQ20261202_110738xxxxxxxxxx",
+  "kind": "fix",
+  "waitNote": "",
+  "auto": true,
+  "gated": true,
+  "autoTried": true,
+  "autoTries": 1,
+  "autoMs": 1796459158723,
+  "autoFp": "e683a62e86",
+  "applyStartMs": 1796459179191,
+  "aiEndMs": 1796459320149,
+  "verifyJudge": {
+    "at": "2026-12-05T17:28:43+09:00",
+    "verified": true,
+    "text": "실행 통과 1건",
+    "why": ""
+  },
+  "gate": {
+    "ok": true,
+    "text": "먼저 종료 점검(묶음 끝 판정 전): 구문 검사 0개 파일 통과, 시험 파일 없음 · 0초 · 전체 시험은 묶음 끝 게이트 1회"
+  },
+  "selfTag": "20261205_self1726",
+  "needsReload": false,
+  "hotLoaded": [],
+  "reloadFiles": [],
+  "appliedMs": 1796459323548,
+  "synced": [],
+  "result": {
+    "applied": true,
+    "already_applied": false,
+    "verified": true,
+    "verify_items": [
+      {
+        "n": 1,
+        "result": "pass",
+        "note": "python -u -B tools/packs/spec/doc-spec/gen/spec_crosscheck.py 실행(2026-12-05 17:28:13). 출력: '원장 행 xlsx 68, md 68 · 화면 TST0001,TST0002,TST0003 · 제외 표지 7행', '차이 0 (파일별 0, 화면별 0, 값 0)'. spec_crosscheck.json diff_count 0. 반영 전 파일 없음(17:26:28 ls 에서 p11 에 sample_src, specpack_factpack_map.csv 만 있음) → 반영 뒤 0"
+      }
+    ],
+    "changed_files": [
+      "tools/packs/spec/doc-spec/gen/spec_crosscheck.py",
+      "Doc/vm_multi_project/p11/spec_crosscheck.json"
+    ],
+    "verify_result": "반영 전 spec_crosscheck.json 없음 → 반영 뒤 diff_count 0(2026-12-05 17:28:13). 자기 시험 python -u -B spec_crosscheck.py --selftest 17:28:09 '결과 5/5 통과'(같은 표본 차이 0, 원장 행 26=26, 화면 목록 같음, md 행 1개 뺌 → 차이 3 SCR001 controls.csv 3→2, --skip-page 행 수 기록 3). 파일별·화면별 건수와 행 값 전체 대조, 표지 시트 7행 제외 기록, 열로 표현 못 한 문장 xlsx 152, md 146 은 차이 수 밖 unmapped 에 원문 차이 기록",
+    "note": "대조 범위 = 원장 7종 행. Excel '표지' 시트(화면 목록, 7행)는 Markdown 원천에 대응 문서가 없어 제외하고 excluded 에 행 수와 사유를 적음. 열로 표현 못 한 문장은 형식별 줄(Excel '화면 개요', '데이터', '비고' 제목, Markdown '항목 | 값' 머리글, HTML 주석)이 달라 차이 수에 넣지 않음. 같은 묶음의 vm-tobe-propose.js 등은 읽지도 고치지도 않음. 전체 시험(run_all.js)은 지시대로 실행하지 않음.",
+    "followups": [
+      {
+        "title": "Excel 표지 시트(화면 목록)를 screens.csv 미해결 행으로 읽음",
+        "evidence": "spec_xlsx.read_xlsx 로 TST_화면설계_시험표본.xlsx 판독 시 '표지' 시트에서 screens.csv 미해결 3행(사유 '필수 열 없음: kind,menu_path,auth_groups')과 미해결 문장 4행이 나옴. 같은 화면이 TST0001~3 시트에서 초안으로 다시 나와 spec_build 에서 키 중복 미해결이 생김",
+        "targets": [
+          "tools/packs/spec/doc-spec/gen/spec_xlsx.py"
+        ],
+        "before_after": "표지 화면 목록 표 → screens.csv 미해결 3행 / 화면 시트가 있는 화면의 목록 표는 대조용으로만 쓰고 원장 행을 만들지 않음",
+        "verify": "python -u -B tools/packs/spec/doc-spec/gen/spec_crosscheck.py --xlsx <xlsx> --md <md 3개> (표지 제외 없이): 지금 차이 있음(screens.csv 미해결 xlsx 3, md 0) → 반영 뒤 0 기대",
+        "rollback": "spec_xlsx.py 변경 되돌림",
+        "impact": "fix"
+      },
+      {
+        "title": "Markdown HTML 주석 줄을 미해결 문장으로 읽음",
+        "evidence": "spec_md.read_md 가 '<!-- 시험 표본 | ... -->' 줄을 md 3개에서 1건씩, 모두 3건의 미해결 문장으로 냄(spec_crosscheck.json unmapped.raw_diff)",
+        "targets": [
+          "tools/packs/spec/doc-spec/gen/spec_md.py"
+        ],
+        "before_after": "HTML 주석 줄 → 미해결 문장 / 주석은 건너뜀",
+        "verify": "spec_crosscheck.json unmapped.md: 지금 146 → 반영 뒤 143 기대",
+        "rollback": "spec_md.py 변경 되돌림",
+        "impact": "fix"
+      }
+    ]
+  },
+  "snap": "prop_20261205161945_SELF",
+  "earlyClosed": "2026-12-05T17:28:43+09:00"
+}
