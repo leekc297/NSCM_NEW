@@ -1,0 +1,30 @@
+{
+ "at": "2026-12-08T06:20:20.726Z",
+ "vis": "visible",
+ "focus": true,
+ "reduce": true,
+ "raf": true,
+ "ticks": 149,
+ "gapMs": 1996,
+ "rotY": 1.239,
+ "ringA": -1.206,
+ "sels": [],
+ "drag": false,
+ "skyHold": false,
+ "ringHold": false,
+ "armed": -1,
+ "tgY": null,
+ "idleIn": -64094,
+ "gm": "both",
+ "view": "zoom",
+ "zoomed": -1,
+ "dist": 1,
+ "body": "bjidle runidle vscode-dark vscode-reduce-motion jvgm-both jv",
+ "stage": [
+  1542,
+  694
+ ],
+ "n0": "translate3d(705.8px, 562.2px, 0px) translate(-50%, -50%) scale(0.936)",
+ "hover": false,
+ "ask": false
+}

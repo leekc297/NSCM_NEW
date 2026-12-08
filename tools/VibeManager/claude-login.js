@@ -14,6 +14,7 @@ const FAIL_RE = /Failed to authenticate|reached its time limit and cannot be ren
 const POLL_MS = 3000, WAIT_MS = 10 * 60 * 1000, REPEAT_N = 2, REPEAT_MS = 10 * 60 * 1000, EXPIRE_WARN_MS = 24 * 3600 * 1000;
 const st = { on: false, since: 0, timer: null, waiters: [], fails: [], lastOkMs: 0, warnedExp: '' };
 
+function copilotOn() { try { return require('./copilot-lm').provider() === 'copilot'; } catch { return false; } }
 function isAuthFail(text) { return FAIL_RE.test(String(text || '')); }
 function claudeBin() { return process.env.VM_CLAUDE_BIN || 'claude'; }
 
@@ -51,6 +52,7 @@ function openTerminal(root) {
  */
 function start(opt) {
   opt = opt || {};
+  if (copilotOn()) { try { if (opt.post) opt.post('AI 접속 = Copilot 이라 Claude 로그인을 하지 않습니다(VM 설정 > AI 접속)'); } catch { } return ''; }
   if (opt.onDone) st.waiters.push(opt.onDone);
   const say = t => { try { if (opt.post) opt.post(t); } catch { } };
   if (st.on) { say('Claude 로그인 진행 중입니다. 브라우저 로그인 창에서 계정을 고르면 이어서 진행합니다'); return 'joined'; }
@@ -85,6 +87,7 @@ function start(opt) {
 
 /** VMO 등 사람이 안 보는 실행: 로그인 실패를 세고 10분 안 2번이면 시작. 반환 = 'started'|'joined'|'counted'|'' */
 function noteFail(opt, text) {
+  if (copilotOn()) return ''; // 2026-12-07 AI 접속 = Copilot: Claude 로그인을 쓰지 않음
   if (!isAuthFail(text)) return '';
   const now = Date.now(); st.fails = st.fails.filter(t => now - t < REPEAT_MS); st.fails.push(now);
   logLine(opt && opt.root, { ev: 'fail', source: (opt && opt.source) || '', n: st.fails.length, text: String(text || '').slice(0, 200) });
@@ -95,6 +98,7 @@ function noteFail(opt, text) {
 
 /** 만료 24시간 전 알림(창 열 때 1번, 하루 1번). cb(msg|'') */
 function checkExpiry(opt, cb) {
+  if (copilotOn()) { if (cb) cb(''); return; } // 2026-12-07 AI 접속 = Copilot: Claude 로그인 만료 알림 안 함
   status(s => {
     let msg = '';
     if (s.loggedIn && s.expiresAt) {

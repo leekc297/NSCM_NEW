@@ -319,8 +319,8 @@ const sleep = t => new Promise(r => setTimeout(r, t));
     chk('applySet: 삭제 안 로그 대상 = skipped(백업 안 함) · outside = 대상 밖 변경 3개(측정 산출물 포함)', s.skipped.join() === 'nscm-be/logs/x.log.bak_20261123_self1121' && s.outside.length === 3, JSON.stringify({ skipped: s.skipped, outside: s.outside }));
     const s0 = im._applySet(snap, null, '', info); chk('applySet: 변경 감지 미실행(files null) = 복사 목록은 대상만', s0.vmCopy.sort().join() === 'orch-a.js,test/t_a.js' && s0.outside.length === 0, JSON.stringify(s0.vmCopy));
     chk("applySet: orch-improve.js 의 readOps( 호출 1곳", (fs.readFileSync(path.join(dir, 'orch-improve.js'), 'utf8').match(/readOps\(/g) || []).length === 1); }
-  // 개선안 20261202201843_SELF 재현: before.json 의 orch-jarvis.js 19:55:40, Claude 뒤 변경 = GATE_PASS 1개, 게이트 도중 orch-jarvis.js 20:08:51, 새로 어긋난 항목 5건
-  { const sc = require(path.join(dir, 'orch-selfcheck')); const g0 = sc.gate, pf0 = sc.preflight; const jRel = 'tools/VibeManager/orch-jarvis.js'; const jf = path.join(root, jRel);
+  // 개선안 20261202201843_SELF 재현: before.json 의 orch-orbit.js 19:55:40, Claude 뒤 변경 = GATE_PASS 1개, 게이트 도중 orch-orbit.js 20:08:51, 새로 어긋난 항목 5건
+  { const sc = require(path.join(dir, 'orch-selfcheck')); const g0 = sc.gate, pf0 = sc.preflight; const jRel = 'tools/VibeManager/orch-orbit.js'; const jf = path.join(root, jRel);
     const at = (h, mi, s) => { const d = new Date(); d.setHours(h, mi, s, 0); return d; };
     const bad5 = [1, 2, 3, 4, 5].map(i => `S1 구문 실패 ${i}: x${i}.js`);
     const runCase = async (pid, touch) => {
@@ -331,17 +331,17 @@ const sleep = t => new Promise(r => setTimeout(r, t));
       setMode('apply-gate'); let rr; try { rr = await im.approve(pid, 'VMO 자동(게이트 통과 조건)'); } finally { sc.gate = g0; sc.preflight = pf0; }
       const pr = im.get(pid); fs.unlinkSync(path.join(vibeDir, 'orch', 'proposals', `${pid}.json`)); return { rr, pr, mid }; };
     const c1 = await runCase('T_GATE_LATE', true);
-    chk('게이트 도중 다른 작업 변경(orch-jarvis.js 19:55:40 → 20:08:51) + 새로 어긋남 5건 = pending, waitNote 에 그 파일, 실패로 안 셈', c1.rr && c1.rr.ok === false && c1.pr.status === 'pending' && c1.pr.waitNote === '다른 작업과 겹쳐 10분 뒤 다시(tools/VibeManager/orch-jarvis.js)' && c1.mid && c1.mid.join() === 'tools/VibeManager/GATE_PASS' && c1.pr.history.some(h => /게이트 도중 다른 작업이 바꾼 파일 1개: tools\/VibeManager\/orch-jarvis\.js · 게이트 다시 잼 1회/.test(h.what)), JSON.stringify({ st: c1.pr.status, wn: c1.pr.waitNote, mid: c1.mid, h: c1.pr.history.slice(-3).map(h => h.what.slice(0, 120)) }));
+    chk('게이트 도중 다른 작업 변경(orch-orbit.js 19:55:40 → 20:08:51) + 새로 어긋남 5건 = pending, waitNote 에 그 파일, 실패로 안 셈', c1.rr && c1.rr.ok === false && c1.pr.status === 'pending' && c1.pr.waitNote === '다른 작업과 겹쳐 10분 뒤 다시(tools/VibeManager/orch-orbit.js)' && c1.mid && c1.mid.join() === 'tools/VibeManager/GATE_PASS' && c1.pr.history.some(h => /게이트 도중 다른 작업이 바꾼 파일 1개: tools\/VibeManager\/orch-orbit\.js · 게이트 다시 잼 1회/.test(h.what)), JSON.stringify({ st: c1.pr.status, wn: c1.pr.waitNote, mid: c1.mid, h: c1.pr.history.slice(-3).map(h => h.what.slice(0, 120)) }));
     const c2 = await runCase('T_GATE_NONE', false);
     chk('게이트 도중 변경 없음 + 새로 어긋남 5건 = apply-failed 유지', c2.rr && c2.rr.ok === false && c2.pr.status === 'apply-failed' && !c2.pr.waitNote && c2.pr.gate && c2.pr.gate.newBad.length === 5, JSON.stringify({ st: c2.pr.status, wn: c2.pr.waitNote, mid: c2.mid })); }
   // 개선안 20261202201841_SELF 재현: 반영 전후 게이트 비교를 항목 고유 키(detailKeys)로
   { const tail = ' · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음)';
-    const u = (name, ln) => ({ key: `S1|undef|orch-jarvis.js|${name}`, text: `S1 orch-jarvis.js 정의 안 된 이름 '${name}': ${ln}줄${tail}` });
+    const u = (name, ln) => ({ key: `S1|undef|orch-orbit.js|${name}`, text: `S1 orch-orbit.js 정의 안 된 이름 '${name}': ${ln}줄${tail}` });
     const mk = list => ({ detail: list.slice(0, 5).map(x => x.text), detailKeys: list.map(x => x.key), keyText: list.map(x => x.text) });
     const pre = mk([u('JV_OBJS', '169')]); const post = mk([u('JV_OBJS', '174')]);
-    chk('게이트 키 비교: 같은 키(S1|undef|orch-jarvis.js|JV_OBJS) 169줄 → 174줄 = 새 항목 0', im.gateNewBad(pre, post).length === 0, JSON.stringify(im.gateNewBad(pre, post)));
+    chk('게이트 키 비교: 같은 키(S1|undef|orch-orbit.js|JV_OBJS) 169줄 → 174줄 = 새 항목 0', im.gateNewBad(pre, post).length === 0, JSON.stringify(im.gateNewBad(pre, post)));
     const post2 = mk([u('JV_OBJS', '174'), u('NEWNAME', '180')]); const nb2 = im.gateNewBad(pre, post2);
-    chk('게이트 키 비교: 반영 뒤에만 있는 키 S1|undef|orch-jarvis.js|NEWNAME = 새 항목 1', nb2.length === 1 && /'NEWNAME'/.test(nb2[0]), JSON.stringify(nb2));
+    chk('게이트 키 비교: 반영 뒤에만 있는 키 S1|undef|orch-orbit.js|NEWNAME = 새 항목 1', nb2.length === 1 && /'NEWNAME'/.test(nb2[0]), JSON.stringify(nb2));
     const names = ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7']; const pre3 = mk(names.map((n, i) => u(n, String(100 + i)))); const post3 = mk(['A6', 'A7', 'A1'].map((n, i) => u(n, String(200 + i))));
     chk('게이트 키 비교: 반영 전 앞 5건 밖(A6, A7)이 반영 뒤 앞 5건에 옴 = 새 항목 0(종전 문장 비교는 2)', !pre3.detail.some(x => /'A6'/.test(x)) && im.gateNewBad(pre3, post3).length === 0 && im.gateNewBad({ detail: pre3.detail }, { detail: post3.detail }).length === 2, JSON.stringify(im.gateNewBad(pre3, post3))); }
   const m = im.meta(); chk('상태 조회', m.enabled === true && m.pending === 0 && !!m.lastAt, JSON.stringify(m).slice(0, 160));

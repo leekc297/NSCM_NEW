@@ -1,8 +1,7 @@
 // 2026-11-23 사용자: ID 입력칸은 한글 입력 상태에서도 영문 대문자로. VS Code 입력창은 한/영 상태를 바꿀 수 없어
 //   입력하는 즉시 값 변환: 한글 자모 → 두벌식 자판의 같은 키 영문 → 대문자. 예) 한글 상태로 'ㅇㅡㄹ0082' 입력 → 'DMF0082'
 //   toId(s)          : 변환 함수(확장, 웹뷰 공용. webviewSnippet 이 같은 표를 웹뷰에 넣음)
-//   askId(vscode, o) : showInputBox 대신 쓰는 ID 입력창(createInputBox + 입력 즉시 변환). 반환 = 입력값(취소 undefined)
-//   bindQuickPick(qp): QuickPick 입력칸에 같은 변환을 붙임
+//   askId(vscode, o) : 화면 ID 입력창(2026-12-07 VM 입력 팝업 vm-popup). 반환 = 입력값(취소 undefined)
 'use strict';
 
 // 두벌식 자모 → 키(대문자로 바꾸므로 Shift 여부는 쌍자음 키 하나로 둠)
@@ -29,23 +28,11 @@ function toId(s) {
 //   숫자, 영문을 이어 쳐서 조합이 끝난 때 전체를 바꿈. Enter 와 목록의 '로 지정' 항목은 toId 값을 씀
 const HANGUL_END = /[ㄱ-ㆎ가-힣]$/;
 function settled(v) { return HANGUL_END.test(String(v || '')) ? null : toId(v); }
-function bindQuickPick(qp) {
-  return qp.onDidChangeValue(v => { const t = settled(v); if (t !== null && t !== v) qp.value = t; });
-}
 
-/** showInputBox 와 같은 옵션(prompt, value, placeHolder, ignoreFocusOut, validateInput, title)을 받는 ID 입력창 */
+/** 화면 ID 입력창. 2026-12-07 사용자 '상단 명령어 입력창 대신 자체 팝업': VM 입력 팝업(vm-popup showInputBox, id 모드)으로 띄움.
+ *  옵션은 showInputBox 와 같음(prompt, value, placeHolder, validateInput, title). 웹뷰 입력칸이 한글 자판 → 영문 대문자로 바꾸고(idInput), 반환값도 toId. 취소 = undefined */
 function askId(vscode, o = {}) {
-  return new Promise(resolve => {
-    const ib = vscode.window.createInputBox(); let done = false;
-    const end = v => { if (done) return; done = true; resolve(v); ib.hide(); };
-    ib.title = o.title || ''; ib.prompt = o.prompt || ''; ib.placeholder = o.placeHolder || ''; ib.ignoreFocusOut = !!o.ignoreFocusOut;
-    ib.value = toId(o.value || '');
-    const check = v => { const m = o.validateInput ? o.validateInput(v) : null; ib.validationMessage = m || ''; return !m; };
-    ib.onDidChangeValue(v => { const t = settled(v); if (t === null) { ib.validationMessage = ''; ib.prompt = `${o.prompt || ''} → ${toId(v)}`.trim(); return; } ib.prompt = o.prompt || ''; if (t !== v) { ib.value = t; return; } check(t); });
-    ib.onDidAccept(() => { const t = toId(ib.value); if (check(t)) end(t); });
-    ib.onDidHide(() => { end(undefined); ib.dispose(); });
-    ib.show();
-  });
+  return require('./vm-popup').showInputBox(Object.assign({}, o, { id: true }));
 }
 
 /** 웹뷰 스크립트에 넣을 코드: idInput(el) = 그 입력칸을 ID 입력칸으로(한글 → 영문 대문자, 커서 위치 유지) */
@@ -58,4 +45,4 @@ el.addEventListener('compositionstart',()=>{setTimeout(()=>{el.blur();el.focus()
 el.addEventListener('compositionend',fix);el.addEventListener('input',e=>{if(!e.isComposing)fix();});}`;
 }
 
-module.exports = { toId, settled, askId, bindQuickPick, webviewSnippet, JAMO };
+module.exports = { toId, settled, askId, webviewSnippet, JAMO };

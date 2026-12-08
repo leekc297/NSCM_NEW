@@ -235,6 +235,15 @@ def ask(mid, kind, prompt, rows=0, use_cache=True, from_text=None):
     left = budget_left(mid)
     if left is not None and left <= 0:
         return {'ok': False, 'data': None, 'why': f"상한 초과(llmReviewBudgetUsd {cfg()['llmReviewBudgetUsd']})", 'cached': False, 'cost': 0.0, 'ms': 0, 'skipped': True}
+    # 2026-12-07 사용자 지시 '감시 모듈을 제외한 모든 AI 작업은 상한선이 넘어가면 작업을 할 수 없도록': AI 사용률 상한(orch.aiWeeklyStopPct, aiSessionStopPct)을 넘으면 호출하지 않음
+    try:
+        import ai_gate
+        g = ai_gate.check()
+    except Exception:  # 검사 실패 = 측정값 없음 → 진행
+        g = {'stop': False}
+    if g.get('stop'):
+        log_usage(mid, {'kind': kind, 'rows': rows, 'cached': 'N', 'rc': -3, 'why': ('AI 사용률 상한: ' + g['why'])[:200], 'cost_usd': 0})
+        return {'ok': False, 'data': None, 'why': 'AI 사용률 상한: ' + g['why'], 'cached': False, 'cost': 0.0, 'ms': 0, 'skipped': True, 'limited': True}
     t0 = datetime.datetime.now()
     use = {'kind': kind, 'rows': rows, 'cached': 'N'}
     try:

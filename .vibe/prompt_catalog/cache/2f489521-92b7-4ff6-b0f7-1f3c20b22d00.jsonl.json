@@ -1,0 +1,1 @@
+{"key": "a69dd7cf01611b06493d863c9eb1222e", "recs": [{"ts": "2026-12-08T00:56:21.765Z", "last": "2026-12-08T00:56:22.781Z", "session": "2f489521-92b7-4ff6-b0f7-1f3c20b22d00", "proj": "etc", "entry": "sdk-cli", "origin": "auto", "kind": "prompt", "win": "", "screen": "", "text": "숫자 7 을 기억해", "steps": []}], "auto": {"숫자 # 을 기억해": 1, "[Claude 명령] /compact": 1}}

@@ -353,7 +353,7 @@ async function review(manual) {
   const prompt = [
     ...staleNote(d),
     '.claude/agents/vm-orchestra.md 의 지킬 것을 따른다. 이번 일은 상시 분석이다. 파일을 고치지 않는다(읽기만).',
-    `Vibe_Manager 의 최근 ${c.reviewDays}일 실행 집계를 보고 개선안을 최대 ${c.proposalMaxPerReview}건 올린다.`,
+    `VIBEMATE 의 최근 ${c.reviewDays}일 실행 집계를 보고 개선안을 최대 ${c.proposalMaxPerReview}건 올린다.`,
     '',
     '규칙',
     '- 개선안마다 근거(집계의 어느 수치, 어느 사건·로그 파일)를 적는다. 근거 수치가 없는 개선안은 올리지 않는다.',
@@ -469,7 +469,7 @@ function revertOutside(pr, files, snap, logRel, info0) {
 const outsideLeft = (files, snap, ro) => (files || []).filter(f => !((snap.kept || []).includes(f) || (snap.absent || []).includes(f)) && !(ro && ro.ai && ro.ai.includes(f)));
 /** 2026-11-23 같은 지시: 게이트 항목 비교는 PASS, FAIL 건수를 빼고 한다(개선안 20261123124752_SELF 내용). 시험을 늘린 개선안이 반영 전부터 있던 실패를 새 실패로 세던 것(12:46 000234_VISION, 16:18 000933_SELF_2) */
 // 2026-12-02 사용자 지시 'vmo batch job 의 gate pass 반복 실패 원인 보완': S1 정의 안 된 이름 항목의 줄 번호('169, 170줄')도 뺀다.
-//   19:58, 20:11 20261202171801_SELF(18. GATE_PASS 판정) = 반영 전 게이트의 orch-jarvis.js 5건(JV_OBJS 169줄)이 다른 작업 편집으로 174줄이 되자 새로 어긋난 5건으로 세어 2회 되돌림
+//   19:58, 20:11 20261202171801_SELF(18. GATE_PASS 판정) = 반영 전 게이트의 orch-orbit.js 5건(JV_OBJS 169줄)이 다른 작업 편집으로 174줄이 되자 새로 어긋난 5건으로 세어 2회 되돌림
 // 2026-12-05 개선안 20261205112606_SELF: 시험 소요 표기(0.1s, 1.9s, 120ms, 2.5초)도 'N초'로 바꿔 뺀다. t_packs.js 실패 문장의 팩별 selftest 초 값이 실행마다 달라
 //   반영 전부터 실패하던 t_packs.js 를 새 실패로 세어 11:13, 11:24 20261204230926_SELF 반영이 두 번 되돌려짐
 const gateKey = x => String(x).replace(/\b(?:PASS|FAIL) \d+(?: · |$)/g, '').replace(/\d+(?:, \d+)*줄/g, 'N줄').replace(/(?<![\w.])\d+(?:\.\d+)?(?:ms|s)(?![A-Za-z0-9])|(?<![\w.])\d+(?:\.\d+)? ?초/g, 'N초');
@@ -514,6 +514,11 @@ function applyPerm(pr) {
   if (ts.some(t => /^\.claude\//.test(t))) o.permissionMode = 'bypassPermissions';
   const dirs = [...new Set(ts.filter(t => /^[A-Za-z]:[\\/]/.test(t)).map(t => path.dirname(t.replace(/[\\/]+$/, ''))).filter(d => d.length > 3))];
   if (dirs.length) o.addDirs = dirs; return o;
+}
+/** 2026-12-08 안 자체는 합격했는데 다른 안, 다른 작업 때문에 되돌릴 때 AI 편집 결과 보관(orch-replay.keep). 다시 반영 때 대상 파일이 같으면 Claude 를 부르지 않음 */
+function keepReplay(c, out, logRel, aiNew, skipped) {
+  if (cfg().applyReplay === false) return;
+  try { const k = require('./orch-replay').keep({ root: P().root, snapDir: path.join(orchDir(), 'snap', `prop_${c.id}`), pr: c, out, log: logRel || '', aiNew, skipped }); if (k.kept) log(c, 'VMO', `AI 편집 결과 보관(다시 반영 때 대상 파일 ${k.n}개가 지금 반영 전 내용과 같으면 Claude 를 부르지 않고 다시 씀)`); } catch (ex) { errlog.note('orch-improve', 'keepReplay', ex); }
 }
 function restoreTargets(pr, opt) {
   const root = P().root; const dir = path.join(orchDir(), 'snap', `prop_${pr.id}`); const b = readJson(path.join(dir, 'before.json'), null); if (!b) return { ok: false, why: '사본 없음' };
@@ -770,6 +775,7 @@ async function waveFinal(ctx) {
     const c = get(id); if (!c) continue;
     if (!bad) { log(c, 'VMO', `묶음 끝 게이트 통과(먼저 종료 확인): ${g.text}${later.note ? ` · ${later.note}` : ''}`); save(c); continue; }
     if (c.status !== 'applied') continue;
+    { const sd = path.join(orchDir(), 'snap', `prop_${id}`); const bf = readJson(path.join(sd, 'before.json'), {}) || {}; const af = readJson(path.join(sd, 'after.json'), {}) || {}; keepReplay(c, c.result, af.log, applySet(bf, e.files, af.log, e.rsOpt && e.rsOpt.info).aiNew, bf.skipped); } // 2026-12-08 안 자체는 합격, 묶음 끝 되돌림 = AI 편집 결과 보관(orch-replay)
     const rs = restoreTargets(c, e.rsOpt); const vm = (rs.done || []).map(String).filter(f => !/\(삭제\)$/.test(f)).filter(f => /^tools\/VibeManager\//i.test(f)).map(f => f.slice('tools/VibeManager/'.length));
     let sy = { copied: [] }; if (vm.length) { try { sy = sc.syncInstalled('VMO 먼저 종료 되돌림', String(c.selfTag || '').slice(9), vm); if (sy.copied && sy.copied.length) sc.applySynced(sy.copied); } catch (ex) { errlog.note('orch-improve', 'earlyRevertSync', ex); } }
     try { changelogSelf(c, c.result, rs.done || [], g, sy, c.selfTag, true); } catch (ex) { errlog.note('orch-improve', 'earlyRevertLog', ex); }
@@ -880,7 +886,10 @@ async function approveHeld(id, by, pr, ctx) {
   // 2026-11-20 반영 실패 원인 보완(005942_INC: 반영 전부터 실패하던 시험을 검증 실패로 냄): 반영 전 게이트에서 이미 어긋난 항목을 지시에 넣는다
   const preNote = selfPre && !selfPre.ok && selfPre.detail.length ? `\n\n[반영 전부터 어긋난 항목 · 이번 개선안의 검증 실패로 보지 않는다]\n${selfPre.detail.slice(0, 20).join('\n')}` : '';
   const lockRun = ctx ? fn => fn() : fn => agent.withLock(`prop_${id}`, fn); // 병렬 묶음은 approveWave 가 자리 1개를 잡고 있음
-  const r = await lockRun(async () => { const p2 = get(id); p2.status = 'applying'; p2.applyStartMs = Date.now(); log(p2, 'VMO', '반영 시작'); save(p2); agent.say('start', { id, text: `개선안 반영. ${pr.title}` }); return agent.runClaude(prompt + preNote + (ctx ? ctx.note(id) : ''), Object.assign(applyPerm(pr), { label: `개선안 반영 ${pr.title}`, wave: ctx ? id : '' })); });
+  const r = await lockRun(async () => { const p2 = get(id); p2.status = 'applying'; p2.applyStartMs = Date.now(); log(p2, 'VMO', '반영 시작'); save(p2); agent.say('start', { id, text: `개선안 반영. ${pr.title}` });
+    // 2026-12-08 되돌린 반영의 AI 편집 결과 다시 쓰기(orch-replay). 대상 파일, 개선안 변경 내용이 보관 때와 같을 때만. 다르면 종전대로 Claude
+    try { const rp = require('./orch-replay').take({ root: P().root, snapDir: snap.dir, pr: p2, enabled: cfg().applyReplay !== false }); if (rp.ok) { log(p2, 'VMO', `AI 편집 결과 다시 씀(Claude 부르지 않음): 앞 반영(${rp.keptAt})이 안 자체 실패 없이 되돌려졌고 대상 파일 ${rp.files}개가 그때 반영 전 내용과 같음. 검증 결과는 앞 반영 것, 게이트는 다시 돎`); save(p2); return rp; } if (rp.skip && rp.skip !== '보관본 없음') { log(p2, 'VMO', `AI 편집 결과 다시 쓰지 않음: ${rp.skip}`); save(p2); } } catch (ex) { errlog.note('orch-improve', 'replayTake', ex); }
+    return agent.runClaude(prompt + preNote + (ctx ? ctx.note(id) : ''), Object.assign(applyPerm(pr), { label: `개선안 반영 ${pr.title}`, wave: ctx ? id : '' })); });
   try { markAfter(get(id), r && r.log); } catch (ex) { errlog.note('orch-improve', 'markAfter', ex); }
   const cur = get(id);
   if (r && r.busy) {
@@ -937,10 +946,10 @@ async function approveHeld(id, by, pr, ctx) {
     //   개선안 20261201160652_VISION_2: 게이트 전체 대신 실패한 시험 파일만 다시 실행(flakyRecheck). 결과를 못 얻으면 종전처럼 게이트 전체
     if (newBad.length && newBad.every(x => /^S2 /.test(x))) { agent.say('note', { text: `게이트 시험 실패 ${newBad.length}건. 흔들리는 시험인지 실패한 시험만 한 번 더 실행` }); const fr = await flakyRecheck({ sc, selfPre, g, newBad, gOpt, ctx }); if (fr.log) log(cur, 'VMO', fr.log); g = fr.g; newBad = fr.newBad; }
     // ② 다른 작업과 겹침(131344_SELF: 반영 중 Claude Code 세션이 workbench.js 표기를 바꿔 시험 실패): AI 가 고치지 않은 VM 파일이 반영 중에 바뀌었으면 판정을 믿을 수 없음 → 되돌리고 10분 뒤 다시(실패로 세지 않음)
-    if (ctx && ctx.ids.length > 1 && (newBad.length || (!g.ok && !g.detail.length))) { const rsW = restoreTargets(cur, rsOpt); const roW = revertOutside(cur, files, snap, r && r.log, set.info); if (roW.note) log(cur, 'VMO', roW.note); return waveBack(cur, rsW, `게이트에서 새로 어긋난 항목 ${newBad.length}건(어느 안 때문인지 가리지 않음): ${newBad.slice(0, 2).join(' / ')}`, meta, ctx.n, by); }
+    if (ctx && ctx.ids.length > 1 && (newBad.length || (!g.ok && !g.detail.length))) { keepReplay(cur, out, r && r.log, set.aiNew, snap.skipped); const rsW = restoreTargets(cur, rsOpt); const roW = revertOutside(cur, files, snap, r && r.log, set.info); if (roW.note) log(cur, 'VMO', roW.note); return waveBack(cur, rsW, `게이트에서 새로 어긋난 항목 ${newBad.length}건(어느 안 때문인지 가리지 않음): ${newBad.slice(0, 2).join(' / ')}`, meta, ctx.n, by); }
     // 2026-12-02 같은 지시: 다른 작업 변경(foreign)을 Claude 끝난 직후(files) 한 번만 보면 게이트가 도는 4분 사이(20:07:16~20:11:37) 바뀐 파일을 놓침. 게이트 뒤 다시 셈
     if (newBad.length) { const late = changedSince(snap.dir); if (late) { const oth = ctx ? ctx.others(id) : () => false; const lateF = []; for (const f of applySet(snap, late, r && r.log, set.info).foreign) if (!set.foreign.includes(f) && !oth(f)) { set.foreign.push(f); lateF.push(f); } if (lateF.length) log(cur, 'VMO', `게이트 도중 다른 작업이 바꾼 파일 ${lateF.length}개: ${lateF.slice(0, 5).join(', ')}${g.restaled && g.restaled.n ? ` · 게이트 다시 잼 ${g.restaled.n}회(${g.restaled.why.join(' / ').slice(0, 200)})` : ''}`); } } // 개선안 20261202201843_SELF
-    if (newBad.length) { const foreign = set.foreign; if (foreign.length) { const rs0 = restoreTargets(cur, rsOpt); const ro0 = revertOutside(cur, files, snap, r && r.log, set.info); if (ro0.note) log(cur, 'VMO', ro0.note); delete cur.postChecks; cur.status = 'pending'; cur.autoTried = false; cur.autoWaitMs = Date.now() + 10 * 60000; cur.waitNote = `다른 작업과 겹쳐 10분 뒤 다시(${foreign.slice(0, 3).join(', ')})`; log(cur, 'VMO', `게이트 판정 보류. 반영 중에 AI 가 고치지 않은 파일이 바뀜(다른 작업): ${foreign.slice(0, 5).join(', ')} · 새로 어긋난 항목 ${newBad.length}건은 개선안 실패로 세지 않음 · 대상 파일 ${rs0.done ? rs0.done.length : 0}개 되돌림${rs0.note ? `(${rs0.note})` : ''} · 10분 뒤 다시 시도`); save(cur); agent.say('end', { id, ok: false, text: `자가 보완 보류(다른 작업과 겹침). ${cur.title}` }); return { ok: false, status: cur.status, conflict: foreign }; } }
+    if (newBad.length) { const foreign = set.foreign; if (foreign.length) { keepReplay(cur, out, r && r.log, set.aiNew, snap.skipped); const rs0 = restoreTargets(cur, rsOpt); const ro0 = revertOutside(cur, files, snap, r && r.log, set.info); if (ro0.note) log(cur, 'VMO', ro0.note); delete cur.postChecks; cur.status = 'pending'; cur.autoTried = false; cur.autoWaitMs = Date.now() + 10 * 60000; cur.waitNote = `다른 작업과 겹쳐 10분 뒤 다시(${foreign.slice(0, 3).join(', ')})`; log(cur, 'VMO', `게이트 판정 보류. 반영 중에 AI 가 고치지 않은 파일이 바뀜(다른 작업): ${foreign.slice(0, 5).join(', ')} · 새로 어긋난 항목 ${newBad.length}건은 개선안 실패로 세지 않음 · 대상 파일 ${rs0.done ? rs0.done.length : 0}개 되돌림${rs0.note ? `(${rs0.note})` : ''} · 10분 뒤 다시 시도`); save(cur); agent.say('end', { id, ok: false, text: `자가 보완 보류(다른 작업과 겹침). ${cur.title}` }); return { ok: false, status: cur.status, conflict: foreign }; } }
     if (newBad.length || (!g.ok && !g.detail.length)) {
       const rs = restoreTargets(cur, rsOpt); delete cur.postChecks; const ro = revertOutside(cur, files, snap, r && r.log, set.info); cur.status = 'apply-failed'; cur.result = out; cur.restored = !!rs.ok; cur.gate = { ok: false, text: g.text, newBad };
       log(cur, 'VMO', `반영 실패. 게이트에서 새로 어긋난 항목 ${newBad.length}건: ${newBad.slice(0, 3).join(' / ').slice(0, 400)} · ${g.text} · 대상 파일 ${rs.done ? rs.done.length : 0}개 복원${rs.note ? `(${rs.note})` : ''}${rs.skipped && rs.skipped.length ? ` · 반영 뒤 다른 쪽이 고친 파일 ${rs.skipped.join(', ')} 는 되돌리지 않음(확인 필요)` : ''}${outsideLeft(files, snap, ro).length ? ` · 대상 밖 변경 ${outsideLeft(files, snap, ro).slice(0, 6).join(', ')} 는 AI 가 고치지 않아 그대로 남음` : ''}`, meta);

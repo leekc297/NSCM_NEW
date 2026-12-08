@@ -137,12 +137,39 @@ Write-Output "Route with TRIGGER_ROUTER.md (T#), then Read every core hook of th
 Write-Output "Start your first reply with: [T# 적용: ... / Read: ...]"
 Write-Output ""
 
+# ── 2. 같은 대화에서 이미 원문을 붙인 파일은 이름만 (사용자 승인 2026-12-07 '토큰 보완 1 룰 원문 1번만') ──
+#   실측 12-07: 같은 대화에서 질문마다 같은 원문을 다시 붙임(한 번에 22.9K, 44.1K, 65.3K 자). 원문은 이미 대화 안에 있어 내용이 같음.
+#   상태 = %TEMP%\claude-attach-context\<session_id>.json { offset, files{이름: SHA256} }. 파일이 바뀌면(해시 다름) 원문을 다시 붙임.
+#   대화 요약(compact_boundary)이 생기면 앞 원문이 요약으로 바뀌므로 전부 다시 붙임. 세션 기록은 지난 질문 뒤 늘어난 부분만 읽음.
+#   check-rules-read.ps1 은 세션 기록 전체에서 처음 붙인 'BEGIN: 이름' 을 찾으므로 그대로 통과. 상태를 못 읽거나 쓰면 종전대로 전부 붙임.
+$seenFiles = @{}; $stF = $null; $tpLen = 0L
+try {
+  $sid = "$($payload.session_id)"; $tp = "$($payload.transcript_path)"
+  if ($sid -match '^[\w-]{8,}$' -and $tp -and (Test-Path -LiteralPath $tp)) {
+    $stDir = Join-Path $env:TEMP 'claude-attach-context'; if (-not (Test-Path $stDir)) { New-Item -ItemType Directory -Path $stDir | Out-Null }
+    $stF = Join-Path $stDir "$sid.json"; $tpLen = (Get-Item -LiteralPath $tp).Length
+    if (Test-Path $stF) {
+      $st = Get-Content -LiteralPath $stF -Raw -Encoding UTF8 | ConvertFrom-Json; $off = [long]$st.offset
+      $reset = $tpLen -lt $off
+      if (-not $reset -and $tpLen -gt $off) {
+        $fs = [IO.File]::Open($tp, 'Open', 'Read', 'ReadWrite'); try { $fs.Seek($off, 'Begin') | Out-Null; $buf = New-Object byte[] ($tpLen - $off); $n = 0; while ($n -lt $buf.Length) { $r = $fs.Read($buf, $n, $buf.Length - $n); if ($r -le 0) { break }; $n += $r } } finally { $fs.Close() }
+        if ([Text.Encoding]::UTF8.GetString($buf, 0, $n).Contains('"subtype":"compact_boundary"')) { $reset = $true }
+      }
+      if (-not $reset -and $st.files) { foreach ($pr in $st.files.PSObject.Properties) { $seenFiles[$pr.Name] = "$($pr.Value)" } }
+    }
+  }
+} catch { $seenFiles = @{}; $stF = $null }
+
 $used = 0
 $deferred = @()
+$already = @()
 foreach ($f in $existing) {
   $len = (Get-Item -LiteralPath $f).Length
   $name = Split-Path -Leaf $f
+  $hash = ''; if ($stF) { try { $hash = (Get-FileHash -LiteralPath $f -Algorithm SHA256).Hash } catch { $hash = '' } }
+  if ($hash -and $seenFiles[$f] -eq $hash) { $already += $name; continue }
   if (($used + $len) -gt $maxBytes) { $deferred += $f; continue }
+  if ($hash) { $seenFiles[$f] = $hash }
   $used += $len
   Write-Output "----- BEGIN: $name -----"
   Get-Content -LiteralPath $f -Raw -Encoding UTF8
@@ -155,5 +182,10 @@ if ($deferred.Count -gt 0) {
   $deferred | ForEach-Object { Write-Output "  Read: $_" }
   Write-Output ""
 }
+if ($already.Count -gt 0) {
+  Write-Output ("ALREADY-ATTACHED (attached in full earlier in this conversation, unchanged since; still MANDATORY): " + ($already -join ', '))
+  Write-Output ""
+}
+if ($stF) { try { [pscustomobject]@{ offset = $tpLen; files = [pscustomobject]$seenFiles } | ConvertTo-Json -Depth 3 | Set-Content -LiteralPath $stF -Encoding UTF8 } catch { } }
 Write-Output "===== END AUTO-ATTACHED RULE CONTEXT ====="
 exit 0

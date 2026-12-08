@@ -1,5 +1,5 @@
 'use strict';
-// Vibe_Manager 2.0.0 — 사이드바 "전체 메뉴" 웹뷰 (2026-11-11 사용자 지시 · 2026-11-12 배치 = 아코디언)
+// VIBEMATE 2.0.0 — 사이드바 "전체 메뉴" 웹뷰 (2026-11-11 사용자 지시 · 2026-11-12 배치 = 아코디언)
 //   · 항목 원천 = 기존 MenuProvider(트리) 그대로. 이 파일은 트리 항목을 읽어 그리기만 한다 → 항목·명령 누락 없음.
 //     (quick.json 그룹 · 서브그룹 · NSCM 전환 단계 · DoD · 룰/Hook/하네스 · 환경설정 모두 같은 getChildren 결과)
 //   · 클릭 = 트리 항목의 command 를 그대로 executeCommand. 트리의 인라인 버튼(Hook 켜기/끄기 · 열기)은 행 오른쪽 버튼.
@@ -101,7 +101,7 @@ const EMOJI = {
   '🛑': 'stopcircle', '🟥': 'stop', '🟧': 'stop', '🌐': 'globe', '⬇': 'download', '⬆': 'upload', '📤': 'upload', '🔌': 'plug', '🗄': 'database', '🏗': 'layers',
   '🔩': 'nut', '🧭': 'compass', '🎭': 'mask', '🧪': 'beaker', '✎': 'pencil', '🎛': 'sliders', '📒': 'notebook', '🖥': 'server', '📦': 'package', '🪟': 'window',
   '🖼': 'window', '🌲': 'tree', '⚙': 'gear', '📍': 'pin', '✴': 'star', '★': 'star', '☆': 'star', '✱': 'star', '⚡': 'zap', '📄': 'doc', '🧱': 'layers', '🧹': 'refresh',
-  '🎯': 'compass', '🔭': 'analyze', '🪛': 'wrench', '📱': 'monitor', '🔒': 'shield', '🧠': 'bulb', '💡': 'bulb', '❌': 'xcircle', '⚠': 'alert', 'ℹ': 'info', '▶': 'play', '⏹': 'stop', '🔀': 'repeat'
+  '🎯': 'compass', '🔭': 'analyze', '🪛': 'wrench', '📱': 'monitor', '🔒': 'shield', '🧠': 'bulb', '💡': 'bulb', '❌': 'xcircle', '⚠': 'alert', 'ℹ': 'info', '▶': 'play', '⏹': 'stop', '🔀': 'repeat', '🚦': 'chartline'
 };
 // 같은 이모지를 쓰는 항목을 라벨로 구분 (☁️ 3종)
 const LABEL_ICON = [[/룰|Hook|Rules/i, '🧩', 'shield'], [/완료 표시|mark.*(done|complete|applied)/i, '☁', 'cloudcheck'], [/수정본|전체|package/i, '☁', 'cloudup']];
@@ -155,7 +155,7 @@ const TR = [
 ];
 function tr(t) { if (!EN) return t; for (const [re, to] of TR) { if (re.test(t)) return t.replace(re, to); } return t; }
 // 2.1.0(D2): 왼쪽 레일 아이콘 아래 짧은 이름 (구획 전체 이름은 오른쪽 제목·툴팁)
-const RAIL = [[/^UI\b/i, 'Screen', '화면'], [/overview|report/i, 'Reports', '리포트'], [/^server/i, 'Server', '서버'], [/^git/i, 'Git', 'Git'], [/migration steps|전환 단계/i, 'Steps', '단계'], [/definition of done|완료 정의/i, 'DoD', 'DoD'], [/rules|hook|하네스|룰/i, 'Rules', '룰'], [/settings|환경설정/i, 'Settings', '설정']];
+const RAIL = [[/^(UI\b|분석·생성·보완|analysis · build)/i, 'Screen', '화면'], [/progress|진행 현황/i, 'Progress', '진행'], [/^module$|^vm 모듈|^vm modules/i, 'VM', 'VM'], [/overview|report/i, 'Reports', '리포트'], /* 2026-12-07 'Overview & Reports' → 'VM 모듈'(VMO, VMW, VMU, VMA) */ [/^server/i, 'Server', '서버'], [/^git/i, 'Git', 'Git'], [/migration steps|전환 단계/i, 'Steps', '단계'], [/definition of done|완료 정의/i, 'DoD', 'DoD'], [/rules|hook|하네스|룰/i, 'Rules', '룰'], [/settings|환경설정/i, 'Settings', '설정']];
 function railName(t) { for (const [re, en, ko] of RAIL) if (re.test(t)) return EN ? en : ko; const w = String(t).split(/[\s·(]+/)[0] || String(t); return w.length > 9 ? w.slice(0, 8) + '…' : w; }
 
 class MenuViewProvider {
@@ -211,7 +211,7 @@ class MenuViewProvider {
       if (m.type === 'run' && el.command && el.command.command) await vscode.commands.executeCommand(el.command.command, ...(el.command.arguments || []));
       else if (m.type === 'act' && m.act === 'toggle') await vscode.commands.executeCommand('vibeManager.toggleHook', el);
       else if (m.type === 'act' && m.act === 'open') await vscode.commands.executeCommand('vibeManager.openItem', el);
-    } catch (e) { vscode.window.showErrorMessage(`Vibe_Manager 메뉴: ${e.message}`); }
+    } catch (e) { vscode.window.showErrorMessage(`VIBEMATE 메뉴: ${e.message}`); }
   }
   html() {
     const nonce = Array.from({ length: 24 }, () => 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 62)]).join('');

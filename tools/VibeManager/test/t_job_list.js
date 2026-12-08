@@ -25,7 +25,7 @@ chk('③ 같은 상태에서 감지기 jobListShown 0건', r.length === 0, JSON.
   chk('④ VMW 웹뷰 상태 글자 broken = 기록 깨짐(jobs.js JK)', /broken:'기록 깨짐'/.test(js));
   chk('④ 기록 깨짐 항목 열기 = 알림(종전 말없이 무시)', /case 'openJob':[^\n]*else post\(\{ type: 'note', text: `기록 깨짐/.test(js));
   // 개선안 20261201104235_SELF(R320): 진행 중 작업 동시 건수 바로 적용
-  chk('⑤ 확장 처리기 case par = jr.setPar 호출, 결과 글 note 와 VS Code 알림', /case 'par': \{\s*const r = await jr\.setPar\(m\.id, \{ mode: m\.mode, maxPar: m\.maxPar \}\)/.test(js) && /showInformationMessage\(`Vibe_Manager VMW \$\{m\.id\}: \$\{r\.text\}`\)/.test(js));
+  chk('⑤ 확장 처리기 case par = jr.setPar 호출, 결과 글 note 와 VS Code 알림', /case 'par': \{\s*const r = await jr\.setPar\(m\.id, \{ mode: m\.mode, maxPar: m\.maxPar \}\)/.test(js) && /showInformationMessage\(`VIBEMATE VMW \$\{m\.id\}: \$\{r\.text\}`\)/.test(js));
   chk('⑤ 작업 머리줄 입력(jmd, jmp) = 새 작업 칸(md, mp)과 따로, 바꾸면 type par 전송', /id="jpar" hidden/.test(js) && /id="jmd"/.test(js) && /id="jmp"/.test(js) && /vscode\.postMessage\(\{type:'par',id:job\.id,mode:mode,maxPar:n\}\)/.test(js) && /\$\('jmd'\)\.onchange=sendJobPar/.test(js));
   chk('⑤ 머리줄 보임 = running, pausing, paused, interrupted', /function jparOn\(j\)\{ return !!j&&\/\^\(running\|pausing\|paused\|interrupted\)\$\/\.test\(j\.status\); \}/.test(js));
   chk('⑤ 입력 중, 답 전에는 jobs 갱신이 값을 덮지 않음', /ae===\$\('jmp'\)\|\|ae===\$\('jmd'\)\|\|\(jparPend/.test(js) && /m\.type==='parDone'\)\{ jparPend=0; \}/.test(js));

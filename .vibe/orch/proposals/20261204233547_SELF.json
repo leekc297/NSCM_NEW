@@ -188,7 +188,5 @@
   "snap": "prop_20261204233547_SELF",
   "earlyClosed": "2026-12-05T15:38:10+09:00",
   "noWave": true,
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796471583835,
-  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+  "waitNote": ""
 }

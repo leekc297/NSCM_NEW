@@ -2,8 +2,8 @@
 """vsce 없이 .vsix 패키징 — 오프라인 노트북용"""
 import json, os, zipfile
 here = os.path.dirname(os.path.abspath(__file__)); pkg = json.load(open(os.path.join(here, 'package.json'), encoding='utf-8'))
-# 사이드바 머리글 = 'Vibe_Manager <버전>' — 컨테이너 제목과 뷰 이름을 같게 두면 VS Code 가 ': 뷰 이름' 을 붙이지 않는다. 빌드 때마다 버전과 맞춘다(사용자 2026-11-11)
-_t = f"Vibe_Manager {pkg['version']}"; _c = pkg['contributes']; _old = json.dumps(pkg, ensure_ascii=False)
+# 사이드바 머리글 = 'VIBEMATE <버전>' — 컨테이너 제목과 뷰 이름을 같게 두면 VS Code 가 ': 뷰 이름' 을 붙이지 않는다. 빌드 때마다 버전과 맞춘다(사용자 2026-11-11)
+_t = f"VIBEMATE {pkg['version']}"; _c = pkg['contributes']; _old = json.dumps(pkg, ensure_ascii=False)
 for _a in _c['viewsContainers']['activitybar']:
     if _a['id'] == 'vibeManager': _a['title'] = _t
 for _v in _c['views']['vibeManager']: _v['name'] = _t

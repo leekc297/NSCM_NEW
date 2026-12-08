@@ -20,8 +20,9 @@ chk('① 개념 재정립 문서 1건(이름에서 concept_ 뺌)', h.concepts.le
 const R = wb._VISION_FILE_RE;
 chk('② 열기 경로 = 결과, 개념, 플랜 문서만', R.test('.vibe/orch/vision/20261126_110059.json') && R.test('.vibe/orch/vision/concept_a.md') && R.test('.vibe/orch/vision/plan_x.md') && !R.test('.vibe/orch/vision/meta.json') && !R.test('.vibe/orch/vision/../../tools/x.json') && !R.test('C:/x/concept_a.md'));
 const html = require(path.join(dir, 'orchestra.js')).html({ root, vibeDir: path.join(root, '.vibe'), extDir: dir, language: 'ko' }, { tab: '' });
-chk('③ 웹뷰: vsHist, vsHistBind, paintVision 연결, orch:visionOpen', /function vsHist\(h\)/.test(html) && /function vsHistBind\(\)/.test(html) && /\+vsHist\(m\.history\)/.test(html) && /csBind\(\); vsHistBind\(\);/.test(html) && /type:'orch:visionOpen'/.test(html));
-chk("③ 개선안 이동 = prQ 'id:' 필터", /prQ='id:'\+b\.dataset\.vsids/.test(html) && /\/\^id:\/\.test\(ql\)/.test(html));
+chk('③ 웹뷰: vsHist, vsHistBind, paintVision 연결, orch:visionOpen', /function vsHist\(h\)/.test(html) && /function vsHistBind\(\)/.test(html) && html.includes('vsHist(vsMeta&&vsMeta.history)') && /id="rConsHist"/.test(html) && html.includes('hh.hidden=!hs; vsHistBind();') && /id="rCons"/.test(html) && !/\+csBlock\(m\.consult\)/.test(html) && /type:'orch:visionOpen'/.test(html));
+// 2026-12-08 사용자 지시 'Role 컨설팅 항목 중 효과 없는 것 삭제': 지난 큰 그림 점검 목록과 그 개선안 이동 단추(data-vsids) 뺌. 개선안 목록 'id:' 거르기는 그대로
+chk('③ 지난 큰 그림 점검 목록 없음, 개념 재정립 문서 남음', !/function vsHist\(h\)\{[^\n]*h\.results/.test(html) && !/data-vsids/.test(html) && html.includes("'개념 재정립 문서 '") && /\/\^id:\/\.test\(ql\)/.test(html));
 // 2026-11-27 09:50 창 다시 로드 뒤 wb.postVision 'p is not defined': postVision 은 그 자리에서 정의된 경로(wb.api.paths())로 visionHistory 를 부름
 { const wsrc = fs.readFileSync(path.join(dir, 'workbench.js'), 'utf8'); const line = (wsrc.split(/\r?\n/).find(l => /wb\.postVision = \(\) =>/.test(l)) || '');
   chk('④ postVision 이 visionHistory(wb.api.paths()) 를 부름(정의 안 된 p 아님)', line.includes('visionHistory(wb.api.paths())') && !/visionHistory\(p\)/.test(line), line.slice(0, 160)); }

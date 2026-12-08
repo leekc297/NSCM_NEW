@@ -5,7 +5,7 @@
   python tools/Harness/verify/set_scope.py UIDB       UI/DB MODE (저장값 DB_FE)   — 제약 없이 개발·수정
   python tools/Harness/verify/set_scope.py --selftest 임시 harness.json, 임시 events.jsonl 로 기록 시험(실제 작업 모드 안 바꿈)
   --path <harness.json> · --events <events.jsonl> 로 대상 파일을 바꿀 수 있다.
-  DB_ONLY · DB_FE 도 그대로 받는다. 이 값은 Vibe_Manager 환경설정 🧭 작업 모드의 단일 원천이다(2026-11-02).
+  DB_ONLY · DB_FE 도 그대로 받는다. 이 값은 VIBEMATE 환경설정 🧭 작업 모드의 단일 원천이다(2026-11-02).
 공통 컴포넌트(@shared·@foundation)는 어느 값이든 가이드만 — 보완 프롬프트(🛠️·🧯·🩹)와 make_verify_docs.py 가 이 값을 읽는다.
 2026-11-26 개선안 20261126180322_VISION: 값이 바뀌면 .vibe/orch/events.jsonl 에 scope.change 1줄을 남긴다(전환일 기준 시각).
   바꾸는 값이 DB_FE 이면 전환 전 점검 3줄(종료 전 게이트 기준선, 생성기 자체 시험, 자가진단 S2)을 출력한다. 점검 결과로 전환을 막지 않는다.

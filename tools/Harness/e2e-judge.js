@@ -84,7 +84,9 @@ ${logErr || '  (없음)'}
 ## 출력 — 마지막 메시지에 JSON 하나만(설명 문장·코드펜스 없이)
 {"items":[{"id":"1","title":"<실패 테스트 제목>","class":"screen|db|expectation|undetermined","repair_class":"<수선 기록의 판정 a|b|c, 없으면 ->","msg":"<판정 사유 1~2문장>","evidence":[{"kind":"source","ref":"...","expect":"..."}]}],"notes":"<수선 기록과 다르게 판정한 이유 등>"}`;
 
+function aiGateStop() { try { const R = require('path').resolve(__dirname, '..', '..'); const L = require(require('path').join(R, 'tools', 'VibeManager', 'ai-gate.js')).check({ root: R, vibeDir: require('path').join(R, '.vibe') }, { noMem: true }); return L && L.stop ? L.why : ''; } catch { return ''; } } // 2026-12-07 사용자 지시 '감시 모듈을 제외한 모든 AI 작업은 상한선이 넘어가면 작업을 할 수 없도록': VibeManager/ai-gate.js 같은 기준. 검사 실패 = 진행
 function askClaude() {
+  { const why = aiGateStop(); if (why) failRec('AI 사용률 상한: ' + why + '. 상한을 넘어 독립 판정 세션을 시작하지 않음'); }
   const bin = (process.env.CLAUDE_BIN || '').trim() || 'claude'; const cmd = /\s/.test(bin) ? `"${bin}"` : bin;
   const args = ['-p', '--output-format', 'json', '--permission-mode', 'default', '--allowedTools', 'Read,Glob,Grep',
     '--disallowedTools', 'Edit,Write,MultiEdit,NotebookEdit,Bash,WebFetch,WebSearch', ...(process.env.CLAUDE_MODEL ? ['--model', process.env.CLAUDE_MODEL] : [])];

@@ -266,7 +266,7 @@ function start(p, it, cwd, name, say) {
     evt('server.state', { name, port: it.port || null, state: ok ? 'ready' : 'failed', ms_boot: Date.now() - t0, msg: String(msg || '').slice(0, 300), source: 'start' });
     if (ok) { s.ready = true; saveReg(); if (it.port) { const pv = states[it.port] || {}; states[it.port] = Object.assign({ port: it.port, label: LABEL[it.port] || `포트 ${it.port}`, state: 'listen', since: Date.now(), owner: 'vm', name }, pv, { bootSec: sec, owner: 'vm', name }); } pollOnce(); }
     // 기동 완료 알림 = 웹뷰 note(post type 'server') 한 경로만(R142). VS Code 알림은 실패 경고만 남김
-    if (!ok) Promise.resolve(vscode.window.showWarningMessage(`Vibe_Manager ${name} ${String(msg).split('\n')[0]}`, 'Log 보기')).then(a => { if (a) vscode.commands.executeCommand('vibeManager.openOrchestra', stream === 'be' ? 'belog' : stream === 'fe' ? 'felog' : 'board'); }, () => { });
+    if (!ok) Promise.resolve(vscode.window.showWarningMessage(`VIBEMATE ${name} ${String(msg).split('\n')[0]}`, 'Log 보기')).then(a => { if (a) vscode.commands.executeCommand('vibeManager.openOrchestra', stream === 'be' ? 'belog' : stream === 'fe' ? 'felog' : 'board'); }, () => { });
   };
   const onLine = ln => {
     out(stream, ln + '\n');
@@ -306,8 +306,8 @@ async function stop(p, it, name, say) {
   let acted = false;
   const occ = it.port ? portOwnerInfo(it.port) : null;
   if (occ) {
-    if (PROTECTED_PROC.test(occ.name)) { out(stream, `${name} 종료 중단: 포트 ${it.port} 점유 프로세스 ${occ.name}(${occ.pid}) 는 보호 대상(VPN/시스템). 수동 확인 필요.\n`, 'bad'); vscode.window.showErrorMessage(`Vibe_Manager ${name}: 포트 ${it.port} 점유자 ${occ.name} 는 종료 금지 대상입니다.`); return { ok: false, why: 'protected' }; }
-    if (!expect.test(occ.name)) { out(stream, `${name} 종료 보류. 포트 ${it.port} 점유 프로세스가 예상(${it.expectProc || 'java|node'})과 다름: ${occ.name}(${occ.pid}). 직접 확인 후 종료하세요.\n`, 'warn'); vscode.window.showWarningMessage(`Vibe_Manager ${name}: 포트 ${it.port} 점유자 ${occ.name}(${occ.pid}) 가 예상 프로세스와 달라 종료하지 않았습니다.`); return { ok: false, why: 'unexpected' }; }
+    if (PROTECTED_PROC.test(occ.name)) { out(stream, `${name} 종료 중단: 포트 ${it.port} 점유 프로세스 ${occ.name}(${occ.pid}) 는 보호 대상(VPN/시스템). 수동 확인 필요.\n`, 'bad'); vscode.window.showErrorMessage(`VIBEMATE ${name}: 포트 ${it.port} 점유자 ${occ.name} 는 종료 금지 대상입니다.`); return { ok: false, why: 'protected' }; }
+    if (!expect.test(occ.name)) { out(stream, `${name} 종료 보류. 포트 ${it.port} 점유 프로세스가 예상(${it.expectProc || 'java|node'})과 다름: ${occ.name}(${occ.pid}). 직접 확인 후 종료하세요.\n`, 'warn'); vscode.window.showWarningMessage(`VIBEMATE ${name}: 포트 ${it.port} 점유자 ${occ.name}(${occ.pid}) 가 예상 프로세스와 달라 종료하지 않았습니다.`); return { ok: false, why: 'unexpected' }; }
     out(stream, `⏹ ${name} 종료: 포트 ${it.port} 점유 ${occ.name}(${occ.pid}) 트리 종료 ${killTree(occ.pid) ? '요청됨' : '실패(권한?)'}\n`, 'warn'); acted = true;
   }
   for (const s of [...servers.values()]) {
@@ -322,7 +322,7 @@ async function stop(p, it, name, say) {
   for (let i = 0; it.port && i < 20; i++) { await new Promise(r => setTimeout(r, 1000)); if (!portOwnerInfo(it.port)) { freed = true; break; } }
   const sec = Math.round((Date.now() - t0) / 1000);
   if (freed) { out(stream, `${name} 종료 완료 (${sec}s)${it.port ? `, 포트 ${it.port} 해제` : ''}\n`, 'ok'); post({ type: 'server', name, state: 'stopped', sec }); }   // 종료 완료 알림 = 웹뷰 note 한 경로만(R142)
-  else { const still = portOwnerInfo(it.port); out(stream, `${name} 종료 요청 후 ${sec}s, 포트 ${it.port} 아직 점유: ${still ? still.name + ' ' + still.pid : '?'}\n`, 'bad'); vscode.window.showWarningMessage(`Vibe_Manager ${name}: 포트 ${it.port} 가 아직 점유 중입니다 (${still ? still.name + ' ' + still.pid : '?'}).`); }
+  else { const still = portOwnerInfo(it.port); out(stream, `${name} 종료 요청 후 ${sec}s, 포트 ${it.port} 아직 점유: ${still ? still.name + ' ' + still.pid : '?'}\n`, 'bad'); vscode.window.showWarningMessage(`VIBEMATE ${name}: 포트 ${it.port} 가 아직 점유 중입니다 (${still ? still.name + ' ' + still.pid : '?'}).`); }
   evt('server.state', { name, port: it.port || null, state: freed ? 'stopped' : 'stop-failed', ms_stop: Date.now() - t0, source: 'stop' });
   pollOnce();
   return { ok: freed, sec };
@@ -351,7 +351,7 @@ async function ensure(p, ports, serverItems, resolveCwd, say) {
   const missing = ports.filter(pt => !portOwnerInfo(pt));
   if (rs.every(Boolean) && !missing.length) { say(`선행 완료: ${ports.map(label).join(' · ')} LISTEN\n`, 'ok'); return true; }
   say(`선행 실패: ${missing.map(label).join(' · ') || '기동 실패'} (VMO 창 BE Log / FE Log 확인) → E2E 를 실행하지 않습니다\n`, 'bad');
-  try { vscode.window.showWarningMessage(`Vibe_Manager E2E 선행 실패: ${missing.map(label).join(' · ') || '서버 기동 실패'} (VMO 창 BE/FE Log 확인)`); } catch { }
+  try { vscode.window.showWarningMessage(`VIBEMATE E2E 선행 실패: ${missing.map(label).join(' · ') || '서버 기동 실패'} (VMO 창 BE/FE Log 확인)`); } catch { }
   return false;
 }
 
@@ -366,7 +366,7 @@ function init(p, ctx) {
     let prio = 49;
     for (const port of BAR_PORTS) {
       const b = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, prio--);
-      b.command = { command: 'vibeManager.openOrchestra', title: 'Vibe_Manager VMO', arguments: [port === 8080 ? 'belog' : 'felog'] };
+      b.command = { command: 'vibeManager.openOrchestra', title: 'VIBEMATE VMO', arguments: [port === 8080 ? 'belog' : 'felog'] };
       b.text = `$(sync~spin) ${LABEL[port]} ${port}`; b.show(); bars[port] = b;
       if (ctx && ctx.subscriptions) ctx.subscriptions.push(b);
     }

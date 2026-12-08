@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-08T08:04:55+09:00",
+  "end": "2026-12-08T08:10:51+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "vm 사용시 새창을 열거나 할 때, 기본적으로 모델은 Opus의 최상위 모델을 사용하도록 해주세요. \n하지만 플랜을 수립할 때는 일시적으로 플랜 수립시만 Fable 을 사용하도록 해주세요. 플랜 종료 시 Opus 로 자동 전환되도록 해주세요. 이때 모델의 사용은 자동전환 되도록 해주세요.",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-08T08-04-55_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

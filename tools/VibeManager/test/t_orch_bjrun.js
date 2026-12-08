@@ -45,7 +45,7 @@ chk('R311 1초 타이머와 카드 6곳', /setInterval\(elTick,1000\)/.test(src)
 // 2026-12-01 R312(개선안 20261130173533_SELF): 상단 실행 중 표시와 VMO 오늘 칩에 BATCH JOB
 { const a = src.indexOf('function drawBusy('); const el = { cbusy: { style: {} }, aRunChip: { style: {} } };
   const z = { KO: true, bjD: null, lastBoard: null, BJP: ctx.BJP, window: {}, $: id => el[id] }; vm.createContext(z); vm.runInContext(a < 0 ? '' : src.slice(a, src.indexOf('/* 2026-11-30 사용자: ', a)), z);
-  const run = (o) => { Object.assign(z, { bjD: null, lastBoard: null, window: {} }, o); try { vm.runInContext('drawBusy()', z); } catch (e) { return e.message; } return el.cbusy.style.display === 'none' ? '' : el.cbusy.textContent; };
+  const run = (o) => { Object.assign(z, { bjD: null, lastBoard: null, window: {} }, o); try { vm.runInContext('drawBusy()', z); } catch (e) { return e.message; } if (el.cbusy.style.display !== 'none') hidOk = false; return el.cbusy.textContent; }; let hidOk = true; // 2026-12-07 사용자 'VMO 제일 상단 실행작업 목록은 안보이게': 글은 만들고 늘 숨김
   const bj = (prog, st) => ({ st: Object.assign({ phase: 'run' }, st), prog: Object.assign({ done: 16, total: 39, curs: [] }, prog) }); let t;
   chk('R312 실행 없음 = 숨김', run({}) === '' && el.aRunChip.style.display === 'none');
   t = run({ bjD: bj({ curs: [{ no: 17, step: '반영 전 점검' }] }) }); chk('R312 AI 없는 점검 구간 = 완료 수, 지금 항목', t === '실행 중 BATCH JOB 16/39 17번 반영 전 점검', t);
@@ -54,6 +54,7 @@ chk('R311 1초 타이머와 카드 6곳', /setInterval\(elTick,1000\)/.test(src)
   t = run({ bjD: bj({}, { paused: true }) }); chk('R312 멈춤', t === '실행 중 BATCH JOB 16/39 멈춤', t);
   t = run({ window: { _vmw: 1, _ob: { procs: 1, labels: ['x'] } }, lastBoard: { chains: [{ job: 'J1' }, { job: '' }], claudes: [{}] }, bjD: bj({}) }); chk('R312 VMW 체인은 VMW 수에만', t === '실행 중 x, VMW 화면 1, VMU 체인 1, BATCH JOB 16/39 순차 진행', t);
   chk('R312 AI 실행 중이면 칩 = AI 수', el.aRunChip.textContent === 'AI Agent 1 실행 중', el.aRunChip.textContent);
+  chk('12-07 VMO 상단 실행 중 글(#cbusy) = 모든 경우 숨김', hidOk);
   const pb = src.slice(src.indexOf('function paintBatch('), src.indexOf('document.querySelectorAll(\'input[name=bjPar]\').forEach(i=>i.onchange')); chk('R312 5초 자료가 오면 다시 그림', /drawBusy\(\); \}\s*$/.test(pb)); }
 // 2026-12-02 R312(개선안 20261130173533_SELF_2): 자가진단 점검, BATCH JOB 밖 반영 게이트, 컨설팅 카드
 { const a = src.indexOf('const rtS='); const z = { KO: true, bjD: null, scSt: null, vsMeta: null, props: [], esc: ctx.esc, aMs: s => Date.parse(s) || 0, elT: t => 'T' + t, now: 1000000 }; z.Date = { now: () => z.now, parse: s => Date.parse(s) }; vm.createContext(z);

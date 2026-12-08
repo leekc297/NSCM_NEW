@@ -40,9 +40,10 @@ TAXO = [
     ('DB·화면 보완', '화면 동작 오류', r'가이드|nscm-fe|nscm-be|화면 ?(?:오류|에러|수정|보완)|버튼|버턴|그리드|팝업|콤보|조회 ?조건|저장|\bFE\b|\bBE\b|UI\b'),
     ('VMO·BATCH JOB', 'BATCH JOB 운영', r'BATCH ?JOB|병렬|묶음|대기열|park'),
     ('VMO·BATCH JOB', '개선안·자가진단', r'개선안|자가 ?진단|자가 ?보완|보완 ?대상|Overall ?Review|컨설팅|사람 ?(?:승인|판단)|권장안으로|개선 ?항목'),
-    ('VMO·BATCH JOB', '자비스·상황판', r'상황판|자비스|JARVIS|JAVIS'),
+    # 2026-12-07 사용자 지시 'JARVIS 용어를 모두 ORBIT 으로 변경': 분류 이름은 ORBIT, 지난 글을 찾으려고 옛 이름(자비스, JARVIS)도 그대로 찾음
+    ('VMO·BATCH JOB', 'PULSE·상황판', r'상황판|PULSE|ORBIT|자비스|JARVIS|JAVIS'),
     ('VMO·BATCH JOB', '사건·감시', r'사건|감시|모니터링|GATE|멈춤|중단|재실행|실패'),
-    ('VMO·BATCH JOB', '자비스·상황판', r'자비스|JARVIS|JAVIS|상황판|3D|회전'),
+    ('VMO·BATCH JOB', 'PULSE·상황판', r'PULSE|ORBIT|자비스|JARVIS|JAVIS|상황판|3D|회전'),
     ('VMO·BATCH JOB', 'VMO 일반', r'VMO|오케스트라'),
     ('VM 도구', 'VMW 업무', r'VMW|솔루션|[매메]뉴얼|소개 ?자료|설계서|분석서|LOOKUP 이관|속도 ?점검'),
     ('VM 도구', 'VM 화면·표시', r'박스|리로드|다시 ?로드|VMA|VMU|\bVM\b|워크벤치|Workbench|탭|TABPAGE|콘솔|Console|HISTORY|프롬프트|스피너|툴팁|TOOLTIP|아이콘|테마|THEME|창|메뉴|버튼 ?색|글자|표시'),
@@ -56,7 +57,7 @@ TAXO = [(c1, c2, re.compile(p, re.I | re.M)) for c1, c2, p in TAXO]
 CAT1 = ['화면 검증', 'DB·화면 보완', '이관·검증 쿼리', 'VM 도구', 'VMO·BATCH JOB', '문서·룰', '진행·회신']
 
 
-VM_WORD = re.compile(r'Vibe ?Manager|하네스|harness|\bVM[AOUW]?\b|VM#|워크벤치|Workbench|자비스|JARVIS|JAVIS|오케스트라', re.I)
+VM_WORD = re.compile(r'Vibe ?Manager|하네스|harness|\bVM[AOUW]?\b|VM#|워크벤치|Workbench|PULSE|ORBIT|자비스|JARVIS|JAVIS|오케스트라', re.I)
 
 
 def classify2(t):

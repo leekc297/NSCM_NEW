@@ -1,0 +1,27 @@
+{
+  "id": "20261208_104016_R18_ALL",
+  "at": "2026-12-08T10:40:16+09:00",
+  "ms": 1796694016103,
+  "rule": "R18",
+  "ruleName": "PC 메모리 부족",
+  "title": "부모가 끝난 프로세스 1건(VM 원장에 없음, 자동 종료 안 함)",
+  "screen": "",
+  "sig": "R18|orphan",
+  "count": 1,
+  "repeat": null,
+  "detail": "cmd.exe 35992(5MB, 12-08 10:03~) cmd /c .\\gradlew.bat bootRun -I ..\\tools\\CommonSync\\be_sso.init.gradle --args=\"--spring.pr",
+  "evidence": {
+    "pids": [
+      35992
+    ]
+  },
+  "status": "resolved",
+  "notice": true,
+  "actions": [
+    {
+      "at": "2026-12-08T10:40:16+09:00",
+      "by": "VMO",
+      "what": "알림(사건 아님). Claude 조치 없음"
+    }
+  ]
+}

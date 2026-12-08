@@ -65,6 +65,11 @@
         "tools/VibeManager/extension.js",
         "tools/VibeManager/steps.json"
       ]
+    },
+    {
+      "at": "2026-12-07T10:04:57+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-07T10:01:42+09:00"
     }
   ],
   "self": true,
@@ -134,5 +139,7 @@
     "verify_result": "2026-12-05 18:57:23 node C:/Users/LG/AppData/Local/Temp/verify_162003.js 출력: 'S1 node --check extension.js exit 0', 'v1 titleByKind.greenfield 단계 수 5 단계 번호 1,2,4,5,6'(반영 전 0 → 반영 뒤 5), applyStepKind 자기 시험 PASS 9 FAIL 0(greenfield 단계 1 작업 S1.spec_build,S1.spec_crosscheck,S1.spec_project, 단계 2 na 작업 0, conversion 종전 유지). python tools/Docs/doc_style.py tools/VibeManager/extension.js --quiet 출력 'extension.js | 문장 280 | 위반 0'(반영 전 0 → 반영 뒤 0). node tools/VibeManager/test/run_all.js tools/VibeManager 출력 'ALL OK 파일 240/240 PASS 5964 FAIL 0 재실행 0 89.5s'.",
     "note": "steps.json 의 S1, S1L, S3, S5, S8 에 titleByKind, titleByKind_en(greenfield, generative)을 넣음. S1, S1L 에는 detailByKind 도 넣음. S1L 에 naKinds 를 넣고, S1 에 kinds 가 붙은 spec 작업 3건(spec_build, spec_crosscheck, spec_project)을 추가함. CRLF 와 기존 한 줄 배열을 그대로 두고 줄 단위로 끼워 넣음. extension.js 의 loadSteps 를 loadStepsRaw 와 applyStepKind(project.json kind 기준)로 나눔. naKinds 단계는 stepStatus 가 '대상 아님'을 내고 stepChainItem 이 null 을 냄. allTasks 는 원본 전체에서 찾음. 시험용으로 _applyStepKind 를 내보냄. targets 의 test 파일 13개는 전체 시험 실패 0건이라 고치지 않음. 백업, 설치 폴더, CHANGELOG 는 건드리지 않음."
   },
-  "snap": "prop_20261205162003_SELF"
+  "snap": "prop_20261205162003_SELF",
+  "effectiveMs": 1796605302098,
+  "effectiveAt": "2026-12-07T10:01:42+09:00"
 }

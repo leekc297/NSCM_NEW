@@ -16,7 +16,7 @@ const ca = wb._backupCommitArgs('BACKUP_"x"');
 chk('① commit 명령에 maintenance.auto=false, gc.auto=0', /-c maintenance\.auto=false/.test(ca) && /-c gc\.auto=0/.test(ca) && /commit -q -m "BACKUP_'x'"/.test(ca), ca);
 chk('① 2/3 commit 단계가 backupCommitArgs 를 씀(옛 명령 문자열 0)', /run\('2\/3 commit', backupCommitArgs\(msg\)\)/.test(src) && !/run\('2\/3 commit', `-c core\.safecrlf=false commit/.test(src));
 chk('① push 성공 뒤 정리 안내 1줄', (src.match(/git maintenance run\)는 백업 밖에서 실행/g) || []).length === 1);
-chk('② 3/3 push 앞에서 prePushCheck 를 부르고 멈춤(break)', /const pc = prePushCheck\(cwd, `\$\{item\.remote\}\/\$\{item\.branch\}`\);[\s\S]{0,1500}push blocked[^\n]*break;[\s\S]{0,200}let c3 = await pushOnce\('3\/3 push'\)/.test(src));
+chk('② 3/3 push 앞에서 prePushCheck 를 부르고 멈춤(break)', /const pc = prePushCheck\(cwd, `\$\{item\.remote\}\/\$\{bk\.branch\}`\);[\s\S]{0,1500}push blocked[^\n]*break;[\s\S]{0,200}let c3 = await pushOnce\('3\/3 push'\)/.test(src));
 // ③ 개선안 20261202133233_SELF(R341): VM 백업 계정, 원격은 VM_BACKUP 한 곳. credUser 없어도 leekc297, URL 명시, 어긋나면 멈춤
 const VB = wb._VM_BACKUP; const vt = wb._vmBackupTarget;
 chk('③ VM_BACKUP = leekc297, NSCM_NEW URL', VB.user === 'leekc297' && VB.url === 'https://github.com/leekc297/NSCM_NEW.git', JSON.stringify(VB));
@@ -27,9 +27,9 @@ t = vt({}, { user: '', url: VB.url }); chk('③ 계정 빈 값 = 멈춤', !!t.er
 t = vt({}, { user: 'other', url: VB.url }); chk('③ 계정 leekc297 아님 = 멈춤', !!t.err, JSON.stringify(t));
 t = vt({}, { user: 'leekc297', url: '' }); chk('③ URL 빈 값 = 멈춤', !!t.err, JSON.stringify(t));
 const blk = (src.match(/else if \(item\.kind === 'git-upload'\) \{[\s\S]*?else if \(item\.kind === 'git-common-sync'/) || [''])[0];
-chk('③ Source Backup 이 add 전에 vmBackupTarget 확인 후 멈춤(break)', /const bk = vmBackupTarget\(item\);\s*\n\s*if \(bk\.err\) \{[^\n]*break; \}/.test(blk) && blk.indexOf('vmBackupTarget(item)') < blk.indexOf("'add', '-A'"));
-chk('③ push = VM URL 명시, credUser 직접 사용 없음, 원격 이름 push 없음', /git \$\{cred\}push \$\{bk\.url\} \$\{item\.branch\}:refs\/heads\/\$\{item\.branch\}/.test(blk) && /const cred = bk\.credArg;/.test(blk) && !/item\.credUser \?/.test(blk) && !/push \$\{item\.remote\} \$\{item\.branch\}`/.test(blk));
-chk('③ push 성공 뒤 원격 추적 기준 갱신', /'update-ref', `refs\/remotes\/\$\{item\.remote\}\/\$\{item\.branch\}`/.test(blk));
+chk('③ Source Backup 이 add 전에 vmBackupTarget 확인 후 멈춤(break)', /const bk = vmBackupTarget\(item, vmBackupConf\(p\)\);[^\n]*\n\s*if \(bk\.err\) \{[^\n]*break; \}/.test(blk) && blk.indexOf('vmBackupTarget(item, vmBackupConf(p))') < blk.indexOf("'add', '-A'"));
+chk('③ push = VM URL 명시, credUser 직접 사용 없음, 원격 이름 push 없음', /git \$\{cred\}push \$\{bk\.url\} \$\{bk\.branch\}:refs\/heads\/\$\{bk\.branch\}/.test(blk) && /const cred = bk\.credArg;/.test(blk) && !/item\.credUser \?/.test(blk) && !/push \$\{item\.remote\} \$\{item\.branch\}`/.test(blk));
+chk('③ push 성공 뒤 원격 추적 기준 갱신', /'update-ref', `refs\/remotes\/\$\{item\.remote\}\/\$\{bk\.branch\}`/.test(blk));
 // ② 임시 저장소
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'bkpush-'));
 const g = (...a) => cp.spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'core.autocrlf=false', '-c', 'commit.gpgsign=false', ...a], { cwd: root, encoding: 'utf8', windowsHide: true });
@@ -50,4 +50,17 @@ r = wb._prePushCheck(root, 'origin/main', lim); chk('② 정리 뒤 = 통과(경
 r = wb._prePushCheck(root, 'origin/nope', lim); chk('② 원격 기준 없음 = 검사 건너뜀(통과, 사유 기록)', r.ok && /origin\/nope/.test(r.skipped || ''), JSON.stringify(r));
 r = wb._prePushCheck(root, 'origin/main'); chk('② 기본 상한 100MB, 50MB = 작은 파일 경고 없음', r.ok && !r.warn.length && !r.stop.length);
 try { fs.rmSync(root, { recursive: true, force: true }); } catch { /* 임시 */ }
+// 2026-12-07 VM 설정 화면 연결, 계정: Source Backup url, branch = vibe/project.json git.backup. 계정은 leekc297 고정
+{ const os = require('os'); const path = require('path'); const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'vmbk-')); fs.mkdirSync(path.join(tmp, 'vibe'));
+  const pj = b => fs.writeFileSync(path.join(tmp, 'vibe', 'project.json'), JSON.stringify({ git: { backup: b } }), 'utf8');
+  pj({ url: 'https://github.com/leekc297/OTHER.git', branch: 'dev1', credUser: 'leekc297' });
+  const c1 = wb._vmBackupConf({ root: tmp }); const t1 = vt({ credUser: 'leekc297', branch: 'main' }, c1);
+  chk('④ project.json git.backup url, branch 사용', !t1.err && t1.url === 'https://github.com/leekc297/OTHER.git' && t1.branch === 'dev1', JSON.stringify(t1));
+  pj({ url: 'https://github.com/x/y.git', branch: 'main', credUser: 'someone' });
+  chk('④ project.json 계정이 leekc297 아님 = 멈춤', !!vt({ credUser: 'leekc297' }, wb._vmBackupConf({ root: tmp })).err);
+  fs.rmSync(path.join(tmp, 'vibe', 'project.json'));
+  const c3 = wb._vmBackupConf({ root: tmp }); const t3 = vt({ credUser: 'leekc297', branch: 'main' }, c3);
+  chk('④ project.json 없음 = VM_BACKUP 값, quick.json 브랜치', !t3.err && t3.url === VB.url && t3.branch === 'main', JSON.stringify(t3));
+  chk('④ 브랜치 형식 오류 = 멈춤', !!vt({ credUser: 'leekc297' }, { user: 'leekc297', url: VB.url, branch: 'a b' }).err);
+  fs.rmSync(tmp, { recursive: true, force: true }); }
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

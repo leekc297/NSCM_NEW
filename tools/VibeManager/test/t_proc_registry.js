@@ -55,6 +55,20 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   chk('커밋 83.1% = hold 아님', j.hold === false && j.commitPct === 83.1, j);
   const j2 = mem.judge(Object.assign({}, m, { commitUsedMB: 47000 }), hist, now, {}, 3072); chk('커밋 86.6% = hold', j2.hold && /커밋 86\.6%/.test(j2.why), j2.why);
   const j3 = mem.judge(Object.assign({}, m, { freeMB: 2000 }), hist, now, {}, 3072); chk('사용 가능 2000MB < 3072MB = hold', j3.hold && /2000MB/.test(j3.why), j3.why);
+  // 6-2) 2026-12-08 사용자 지적: BE 셸(cmd /c gradlew.bat bootRun)이 5분마다 알림, 오늘 흐름에 '해결' 반복
+  const ms = { totalMB: 32000, freeMB: 9000, commitLimitMB: 54300, commitUsedMB: 30000, top: 'a:1', procs: [P(400, 7, 'cmd.exe', t(60), { cmd: 'cmd /c .\\gradlew.bat bootRun -I ..\\tools\\CommonSync\\be_sso.init.gradle --args="--spring.profiles.active=local"' }), P(401, 7, 'cmd.exe', t(60), { cmd: 'cmd /c npm run dev' }), P(403, 7, 'cmd.exe', t(60), { cmd: 'cmd /c build.cmd' })], tree: [[400, 7, 0], [402, 400, 0]] };
+  chk('서버 띄운 셸(gradlew bootRun, npm run dev) = 자손이 포트를 안 들어도 제외, 다른 셸은 알림', mem.judge(ms, new Map(), now, {}, 3072).alert.map(p => p.pid).join() === '403', mem.judge(ms, new Map(), now, {}, 3072).alert.map(p => p.pid));
+  { const r2 = fs.mkdtempSync(path.join(os.tmpdir(), 'memdup-')); fs.mkdirSync(path.join(r2, '.vibe', 'orch'), { recursive: true }); const raised = []; const paths = () => ({ root: r2, vibeDir: path.join(r2, '.vibe') });
+    const mm = pids => async () => ({ totalMB: 32000, freeMB: 9000, commitLimitMB: 54300, commitUsedMB: 30000, top: 'a:1', procs: pids.map(p => P(p, 7, 'tail.exe', new Date(Date.now() - 30 * 60000).toISOString(), { cmd: 'tail -f /dev/null' })), tree: [] });
+    const nOr = () => raised.filter(s => s === 'R18|orphan').length;
+    mem.init(paths, { raise: (r, o) => raised.push(o.sig) }); mem.dispose();
+    await mem.tick({ measure: mm([90001]) }); await mem.tick({ measure: mm([90001]) });
+    chk('같은 pid 묶음 = 1번만 알림(종전 5분마다)', nOr() === 1, raised);
+    await mem.tick({ measure: mm([90001, 90002]) }); chk('새 pid 가 생기면 다시 알림', nOr() === 2, raised);
+    const mp = path.join(dir, 'orch-mem.js'); const mOld = require.cache[require.resolve(mp)]; delete require.cache[require.resolve(mp)]; const memB = require(mp); memB.init(paths, { raise: (r, o) => raised.push(o.sig) }); memB.dispose();
+    await memB.tick({ measure: mm([90002, 90001]) }); chk('창 다시 로드 뒤에도 같은 묶음 = 알리지 않음(mem_state alertPids)', nOr() === 2, raised);
+    await memB.tick({ measure: mm([]) }); await memB.tick({ measure: mm([90001]) }); chk('없어졌다 다시 생기면 알림', nOr() === 3, raised); require.cache[require.resolve(mp)] = mOld;
+    try { fs.rmSync(r2, { recursive: true, force: true }); } catch { } }
   // 7) hold 가 aiLimit 를 멈춤
   mem._setHold({ stop: true, why: 'PC 메모리 부족(시험)' });
   const ag = require(path.join(dir, 'orch-agent.js')); let L = null; try { L = ag.aiLimit(); } catch (e) { L = { err: e.message }; }

@@ -15,5 +15,8 @@ chk('errTail 20줄 이하', !!boom && boom.errTail.length <= 20);
 chk('통과한 시험 = errTail 없음(stderr 가 있어도)', !!fine && fine.ok && fine.errTail === undefined, JSON.stringify(fine));
 const r2 = cp.spawnSync(process.execPath, [path.join(dir, 'test', 'run_all.js'), tmp], { encoding: 'utf8', timeout: 60000 });
 chk('사람용 출력에 실패 시험의 stderr 끝줄 표시', /\| .*일부러 낸 예외 qz7/.test(String(r2.stdout || '')));
+{ const L = String(r2.stdout || '').split(/\r?\n/); const rf = (L.find(l => l.startsWith('RESULT_FILE ')) || '').slice(12).trim(); let fj = null; try { fj = JSON.parse(fs.readFileSync(rf, 'utf8')); } catch { fj = null; }
+  chk('사람용 출력 = RESULT JSON 줄 없음, RESULT_FILE 경로 1줄, 파일 내용 = --json 결과와 같은 파일 목록(2026-12-08 토큰 보완)', !L.some(l => l.startsWith('RESULT ')) && !!fj && Array.isArray(fj.files) && fj.files.map(x => x.file).join() === (j && j.files ? j.files.map(x => x.file).join() : '?'), rf);
+  chk('--json 출력 = 종전대로 RESULT <JSON>', /^RESULT \{/m.test(String(r.stdout || '')) && !/^RESULT_FILE /m.test(String(r.stdout || ''))); }
 try { fs.rmSync(tmp, { recursive: true, force: true }); } catch { }
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

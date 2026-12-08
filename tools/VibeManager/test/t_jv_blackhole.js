@@ -1,19 +1,19 @@
-// 2026-12-04 사용자 지시 'JARVIS 오른쪽 위 블랙홀 · 끝난 실행 = 운석 → 별똥별처럼 흘러 블랙홀에 흡수'
+// 2026-12-04 사용자 지시 'ORBIT 오른쪽 위 블랙홀 · 끝난 실행 = 운석 → 별똥별처럼 흘러 블랙홀에 흡수'
 //   사용: node test/t_jv_blackhole.js <VibeManager 폴더>
 'use strict';
 const path = require('path');
 const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x === undefined ? '' : x); if (!c) ok = false; };
-const J = require(path.join(dir, 'orch-jarvis'));
+const J = require(path.join(dir, 'orch-orbit'));
 const T = (k) => k;
 const mk = J.markup(T); const css = J.css(); const sc = J.script(); const bh = J.bhClient.toString(); const cl = J.client.toString();
 chk('① 블랙홀 그림판 = 무대(#jvStage) 안 1개', (mk.match(/id="jvBH"/g) || []).length === 1 && mk.indexOf('id="jvBH"') > mk.indexOf('id="jvStage"') && mk.indexOf('id="jvBH"') < mk.indexOf('id="jvLines"'));
 chk('① 운석 그림판 = 화면 전체 위층 1개, 누름 통과', (mk.match(/id="jvMet"/g) || []).length === 1 && /body\.jv #jvMet\{display:block;position:fixed;inset:0;[^}]*z-index:90\}/.test(css) && /#jvBH,#jvMet\{display:none;pointer-events:none\}/.test(css));
 chk('① 블랙홀 자리 = 무대 오른쪽 위 모서리에 바짝(위, 오른쪽 -104px = 중심이 모서리에서 46px), 칸 뒤(z-index 0)', /body\.jv #jvBH\{display:block;position:absolute;top:-104px;right:-104px;[^}]*z-index:0;/.test(css));
-chk('② 스크립트 순서 = 블랙홀 먼저, 그다음 자비스 본체', sc.indexOf('function bhClient(') >= 0 && sc.indexOf('function bhClient(') < sc.indexOf('function client('));
+chk('② 스크립트 순서 = 블랙홀 먼저, 그다음 ORBIT 본체', sc.indexOf('function bhClient(') >= 0 && sc.indexOf('function bhClient(') < sc.indexOf('function client('));
 let perr = ''; try { new Function('const $ = function () { return null; };' + sc.replace(/^const JV_OBJS[\s\S]*?\n\(function bhClient/, '(function bhClient').split('\n(function client(')[0]); } catch (e) { perr = e.message; }
 chk('② 블랙홀 코드 구문', !perr, perr);
-chk('② 자비스 켜고 끌 때 블랙홀 시작, 멈춤', /if \(window\.jvBH\) \{ if \(on\) window\.jvBH\.start\(\); else window\.jvBH\.stop\(\); \}/.test(cl));
+chk('② ORBIT 켜고 끌 때 블랙홀 시작, 멈춤', /if \(window\.jvBH\) \{ if \(on\) window\.jvBH\.start\(\); else window\.jvBH\.stop\(\); \}/.test(cl));
 chk('③ 그림 = 가운데 V 핵 틀(검은 원 지름 30px = 종전 1/3, 빨려 드는 거리도 같은 비율, 누름 범위 28px, 테 1px, 안으로 줄어드는 고리, 천천히 도는 호 2개, 회색 먼지), 화려한 원반·별 없음', /const CR = R \* 1\.9 \/ 3 \* 0\.75;/.test(bh) && /CR \* 3\.4\) \|\| u >= 1/.test(bh) && /Math\.max\(28, CR \* 1\.25\)/.test(bh) && /사건의 지평선/.test(bh) && /천천히 도는 호 2개/.test(bh) && /안으로 줄어드는 고리/.test(bh) && !/drawDisk|stars|newDisk/.test(bh) && /if \(d\.r < CR \* 1\.02\) \{ dust\[i\] = newDust\(false\)/.test(bh));
 chk('④ 끝난 카드 감지 = 지금 실행 중(#bRun .a-card) 목록 변경, 키에 경과 시간 없음', /box\.querySelectorAll\('\.a-card'\)/.test(bh) && /new MutationObserver/.test(bh) && !/\.el'/.test(bh));
 chk('④ 한 번에 운석 6개, 동시 12개까지', /n < 6 && spawn\(r\)/.test(bh) && /mets\.length >= 12/.test(bh));
@@ -25,7 +25,7 @@ chk('⑦ 밝은 테마 = 운석 진한 파랑, 테 색 진하게', /light = \/vs
 chk('⑧ 회전 천천히(한 바퀴 약 18초), 먼지 빨려 듦 느리게', /spin \+= dt \* 0\.00035/.test(bh) && /d\.r -= dt \* 0\.004/.test(bh));
 chk('⑧ 운석 = 운석 되기 1.4초, 흐름 12~16초, 흡수 3초(08:10 판의 2배)', /if \(m\.t >= 1400\)/.test(bh) && /dur: 12000 \+ Math\.random\(\) \* 4000/.test(bh) && /m\.t \/ 3000\); m\.ang/.test(bh));
 chk('⑨ 블랙홀 거의 안 보이게(자세히 보면 보임) = 투명도 0.34, 흐림 0.8px, 확대 모드 0.2', /body\.jv\.jvzoom #jvBH\{opacity:\.2\}/.test(css) && /z-index:0;opacity:\.34;filter:blur\(\.8px\);pointer-events:auto\}/.test(css));
-chk('⑨ 자비스 객체 = 오른쪽 칸 없을 때 왼쪽으로 폭 6%(90px 까지)', /let cx = L0 \+ Wb \/ 2 - \(open \? 0 : Math\.min\(90, Wb \* 0\.06\)\)/.test(cl));
+chk('⑨ ORBIT 객체 = 오른쪽 칸 없을 때 왼쪽으로 폭 6%(90px 까지)', /let cx = L0 \+ Wb \/ 2 - \(open \? 0 : Math\.min\(90, Wb \* 0\.06\)\)/.test(cl));
 chk('⑩ 궤도 = 블랙홀 둘레 큰 호(화면 안쪽 왼쪽 → 아래로 돎, 처음 바깥으로 부풂, 흡수 나선도 같은 방향, 가장자리 안으로 부드럽게 눌림)', /m\.sw = Math\.max\(Math\.PI \* 0\.3, m\.a0 - \(m\.rnd \? m\.rnd\.ae : Math\.PI \* 0\.58\)\)/.test(bh) && /const ang = m\.a0 - m\.sw \* \(0\.25 \* u \+ 0\.75 \* Math\.pow\(s, q\.pw\)\) \+ q\.ta \* env \*/.test(bh) && /m\.r0 \* q\.bg \* Math\.sin/.test(bh) && /m\.ang -= dt \*/.test(bh) && /-soft\(-dx, T\.x - 40\)/.test(bh) && /soft\(dy, vh - T\.y - 50\)/.test(bh) && /function soft\(x, L\) \{[^}]*Math\.tanh/.test(bh));
 // 2026-12-04 09:2x 사용자 지시 '흐르기 시작할 때 각지게 꺾이는 곳 없게'
 chk('⑬ 시작 이음 = 카드 자리와 궤도 시작점 차이를 흐름 앞쪽에서 부드럽게 0 으로(튀는 점 없음)', /const P0 = orbit\(m, 0, T\); m\.ox = m\.sx - P0\[0\]; m\.oy = m\.sy - P0\[1\];/.test(bh) && /fo = 1 - s;/.test(bh) && /P\[0\] \+ m\.ox \* fo/.test(bh) && /P\[1\] \+ m\.oy \* fo/.test(bh));

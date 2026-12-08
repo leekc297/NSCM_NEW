@@ -80,6 +80,11 @@
         "tools/VibeManager/test/t_orch_sessionwork.js",
         "Doc/_doc_style/t_job_runner.js.style.csv"
       ]
+    },
+    {
+      "at": "2026-12-07T10:04:56+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-07T10:01:42+09:00"
     }
   ],
   "self": true,
@@ -164,5 +169,7 @@
       }
     ]
   },
-  "snap": "prop_20261205162004_SELF"
+  "snap": "prop_20261205162004_SELF",
+  "effectiveMs": 1796605302098,
+  "effectiveAt": "2026-12-07T10:01:42+09:00"
 }

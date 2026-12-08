@@ -131,6 +131,11 @@
         "tools/VibeManager/test/t_chain_skip_post.js",
         "tools/VibeManager/workbench.js"
       ]
+    },
+    {
+      "at": "2026-12-07T10:04:59+09:00",
+      "by": "VMO",
+      "what": "효력 시작: 반영 뒤 첫 창 로드 2026-12-07T10:01:42+09:00"
     }
   ],
   "self": true,
@@ -252,5 +257,7 @@
     "verify_result": "개선안 verify 빈칸. 자체 확인: node --check workbench.js, extension.js, t_chain_skip_post.js 오류 0 / node tools/VibeManager/test/run_all.js tools/VibeManager 반영 전 'ALL OK 파일 240/240 PASS 5964 FAIL 0'(2026-12-05 19:05) → 반영 뒤 'ALL OK 파일 240/240 PASS 5969 FAIL 0'(19:09) / t_chain_skip_post.js 추가 5건 PASS('창 체인 AS-IS 없음: requiresAsis 단계만 빼고 실행', '단계가 전부 AS-IS = 해당없음, 실행 안 함', 'AS-IS 있음: requiresAsis 단계도 실행', 메뉴 숨김, 메뉴 실행 해당없음) / python tools/Docs/doc_style.py 반영 전 'workbench.js 위반 2, extension.js 위반 0' → 반영 뒤 'workbench.js 위반 2, extension.js 위반 0' / 실제 quick.json 기준 AS-IS 없는 프로젝트에서 숨김 11/101, NSCM projectHasAsis = true",
     "note": "원안 20261203133840_SELF before_after 반영. extension.js menuSections 가 requiresAsis, asislive 메뉴를 숨기고 빈 그룹을 숨김. stepChainItem 의 AS-IS 체인 숨김. workbench.js quick 메시지에서 AS-IS 메뉴 실행을 해당없음 처리하고 chain.block why noAsis 기록. _runChain 이 dropAsisSteps 로 단계를 빼고 전부 빠지면 lastBlock 해당없음. 화면 최종 게이트(tools/Harness/check.js 52, 88줄)는 AS-IS 자료 폴더가 있을 때만 대조표를 요구해 이미 대상 밖이므로 고치지 않음. 다른 작업 대상 attach-context.ps1 건드리지 않음. 설치 폴더, CHANGELOG.md 건드리지 않음. followups 없음"
   },
-  "snap": "prop_20261205162000_SELF"
+  "snap": "prop_20261205162000_SELF",
+  "effectiveMs": 1796605302098,
+  "effectiveAt": "2026-12-07T10:01:42+09:00"
 }

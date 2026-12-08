@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-08T10:08:30+09:00",
+  "end": "2026-12-08T10:10:29+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "vmo 에서 vma 에 대한 \"새작업 옮기기\" alter에서 새세션 클릭 시 아무 작업없이 vma 창으로 이동만 했습니다. 새세션 작업이 안된것 같은데 확인해주세요. ",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-08T10-08-30_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

@@ -1,7 +1,7 @@
 """정합검증 최신 여부 확인 → 최신이 아니면 정합검증 실행 (2026-10-28)
 
 사용자 요청(10-28): 자동 보완 시 정합검증이 최신이 아니면 정합검증을 먼저 진행한 뒤 보완한다.
-  Vibe_Manager '보완' 카테고리 메뉴(🛠️·🧯·🚒·🩹·🔗) 체인 첫 단계 = 이 스크립트(S8.verifyIfStale). 보완은 그 결과의 조치 필요(fixlist.csv action_needed=Y)를 일괄 대상으로 삼는다.
+  VIBEMATE '보완' 카테고리 메뉴(🛠️·🧯·🚒·🩹·🔗) 체인 첫 단계 = 이 스크립트(S8.verifyIfStale). 보완은 그 결과의 조치 필요(fixlist.csv action_needed=Y)를 일괄 대상으로 삼는다.
 
 최신 = 직전 정합검증 시작 시각(Doc/verify/<ID>/prereq.json generated · 없으면 verify_ledger.csv 시각) 이후 아래가 하나도 바뀌지 않았고, 그 실행이 문서까지 끝났음(fixlist.csv 가 그보다 나중)
   · 화면 FE 폴더 소스(nscm-fe/features/*/src/pages/<화면>)

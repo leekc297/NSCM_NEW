@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""조회조건 기준표(xlsx) → 하네스 기계판독 CSV + Vibe_Manager 참고자료 MD
+"""조회조건 기준표(xlsx) → 하네스 기계판독 CSV + VIBEMATE 참고자료 MD
 
   python tools/Harness/refs/build_search_cond.py [--scp <SCP xlsx>] [--ssp <SCP_DM_SSP xlsx>]
 

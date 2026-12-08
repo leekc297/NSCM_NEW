@@ -1,37 +1,37 @@
-# Vibe_Manager 작업 이력
+# VIBEMATE 작업 이력
 
-생성 2026-12-07T10:03:16+09:00 (orch-history.js 가 만든 파일. 직접 고치지 않음)
+생성 2026-12-08T14:25:25+09:00 (orch-history.js 가 만든 파일. 직접 고치지 않음)
 
 ## 건수
 
 | 구분 | 건수 |
 |---|---|
-| 변경 | 2061 |
-| 세션 | 2496 |
-| VM 실행 | 1118 |
-| Claude 호출 | 2705 |
-| 사건 | 1819 |
+| 변경 | 2127 |
+| 세션 | 2518 |
+| VM 실행 | 1157 |
+| Claude 호출 | 2736 |
+| 사건 | 1834 |
 | 개선안 | 1940 |
 | 검사기 결함 | 38 |
 | 룰 변경 | 87 |
-| 세션 중 VM 관련 | 1931 |
-| 세션의 VM 파일 수정(Edit, Write) | 5446 |
-| 변경 기록의 미확인 항목 | 1339 |
-| 백업 파일(저장소 / 설치 폴더) | 11048 / 2047 |
-| 기간 | 2026-07-03 ~ 2026-12-07 |
+| 세션 중 VM 관련 | 1937 |
+| 세션의 VM 파일 수정(Edit, Write) | 5955 |
+| 변경 기록의 미확인 항목 | 1350 |
+| 백업 파일(저장소 / 설치 폴더) | 11065 / 2068 |
+| 기간 | 2026-07-03 ~ 2026-12-08 |
 
 ## 영역별(변경, VM 세션)
 
 | 영역 | 건수 |
 |---|---|
-| VMO | 2425 |
-| VM 기타 | 967 |
+| VMO | 2471 |
+| VM 기타 | 969 |
+| VMU | 192 |
 | CheckList 엔진 | 183 |
-| VMU | 173 |
-| 체인·메뉴 | 103 |
+| 체인·메뉴 | 106 |
 | 업무 작업창 | 54 |
-| 룰·hook | 33 |
-| Git | 25 |
+| 룰·hook | 34 |
+| Git | 26 |
 | 문서 생성 | 18 |
 | 서버 | 11 |
 
@@ -39,26 +39,26 @@
 
 | 파일 | 7일 안 결함 | 7일 안 요청 | 7일 안 문구 | 시작일 | 최대(시작일) | 전체 횟수 | 세션 수정 수 |
 |---|---|---|---|---|---|---|---|
-| pack.json | 156 | 0 | 0 | 2026-12-01 | 156(2026-12-04) | 156 | 0 |
-| contract.js | 148 | 0 | 0 | 2026-12-01 | 148(2026-12-04) | 148 | 0 |
-| selftest.js | 122 | 0 | 0 | 2026-12-01 | 122(2026-12-04) | 122 | 0 |
-| sp-first.md | 31 | 0 | 0 | 2026-12-01 | 31(2026-12-04) | 31 | 0 |
-| factpack.js | 29 | 0 | 0 | 2026-12-01 | 29(2026-12-04) | 29 | 0 |
-| workbench.js | 24 | 32 | 0 | 2026-12-01 | 30(2026-11-17) | 213 | 899 |
-| orch-improve.js | 24 | 9 | 1 | 2026-12-01 | 27(2026-11-29) | 106 | 354 |
-| REPORT.md | 18 | 1 | 0 | 2026-12-01 | 18(2026-12-02) | 19 | 0 |
-| orch-selfcheck.js | 18 | 15 | 0 | 2026-12-01 | 23(2026-11-27) | 103 | 318 |
-| extension.js | 16 | 1 | 0 | 2026-12-01 | 16(2026-12-02) | 47 | 153 |
-| orch-usercheck.js | 15 | 9 | 0 | 2026-12-01 | 21(2026-11-27) | 87 | 245 |
-| facts_lockrules.py | 14 | 0 | 0 | 2026-12-01 | 26(2026-11-27) | 35 | 0 |
-| vibe-ctx.js | 12 | 0 | 0 | 2026-12-01 | 12(2026-12-02) | 12 | 34 |
-| orch-batch.js | 12 | 9 | 1 | 2026-12-01 | 14(2026-11-30) | 29 | 80 |
-| changed_outside.md | 11 | 0 | 0 | 2026-12-01 | 11(2026-12-02) | 11 | 0 |
-| job-runner.js | 11 | 4 | 0 | 2026-12-01 | 11(2026-12-01) | 58 | 128 |
-| orch-watch.js | 10 | 3 | 0 | 2026-12-01 | 12(2026-11-20) | 52 | 152 |
-| VM_MULTI_PROJECT_PLAN_20261202.md | 10 | 1 | 0 | 2026-12-01 | 10(2026-12-03) | 11 | 0 |
-| git_same.md | 9 | 0 | 0 | 2026-12-01 | 9(2026-12-02) | 9 | 0 |
-| orch-agent.js | 9 | 10 | 0 | 2026-12-01 | 10(2026-11-28) | 49 | 104 |
+| pack.json | 156 | 1 | 0 | 2026-12-02 | 156(2026-12-04) | 157 | 0 |
+| contract.js | 148 | 0 | 0 | 2026-12-02 | 148(2026-12-04) | 148 | 0 |
+| selftest.js | 122 | 0 | 0 | 2026-12-02 | 122(2026-12-04) | 122 | 0 |
+| sp-first.md | 31 | 0 | 0 | 2026-12-02 | 31(2026-12-04) | 31 | 0 |
+| factpack.js | 29 | 0 | 0 | 2026-12-02 | 29(2026-12-04) | 29 | 0 |
+| workbench.js | 24 | 41 | 0 | 2026-12-02 | 30(2026-11-17) | 226 | 945 |
+| orch-improve.js | 21 | 7 | 0 | 2026-12-02 | 27(2026-11-29) | 106 | 359 |
+| extension.js | 18 | 10 | 0 | 2026-12-02 | 18(2026-12-02) | 58 | 163 |
+| REPORT.md | 18 | 1 | 0 | 2026-12-02 | 18(2026-12-02) | 19 | 0 |
+| orch-selfcheck.js | 15 | 13 | 0 | 2026-12-02 | 23(2026-11-27) | 104 | 321 |
+| orch-usercheck.js | 13 | 7 | 0 | 2026-12-02 | 21(2026-11-27) | 87 | 245 |
+| vibe-ctx.js | 12 | 0 | 0 | 2026-12-02 | 12(2026-12-02) | 12 | 34 |
+| changed_outside.md | 11 | 0 | 0 | 2026-12-02 | 11(2026-12-02) | 11 | 0 |
+| facts_lockrules.py | 10 | 0 | 0 | 2026-12-02 | 26(2026-11-27) | 35 | 0 |
+| VM_MULTI_PROJECT_PLAN_20261202.md | 10 | 1 | 0 | 2026-12-02 | 10(2026-12-03) | 11 | 0 |
+| git_same.md | 9 | 0 | 0 | 2026-12-02 | 9(2026-12-02) | 9 | 0 |
+| package.json | 8 | 4 | 0 | 2026-12-02 | 8(2026-12-02) | 27 | 18 |
+| job-runner.js | 8 | 4 | 0 | 2026-12-02 | 11(2026-12-01) | 59 | 128 |
+| orch-batch.js | 8 | 8 | 0 | 2026-12-02 | 14(2026-11-30) | 30 | 80 |
+| vibe_ctx.py | 8 | 0 | 0 | 2026-12-02 | 8(2026-12-02) | 8 | 0 |
 
 ## 변경 기록 2건 이상에 나온 같은 지시
 
@@ -78,11 +78,311 @@
 | "병렬로 펼쳐서 진행" | 2 |
 | "개선안 1번 승인할게요, 반영해주세요." | 2 |
 
+## 2026-12-08
+
+변경 26, 세션 10, VM 실행 17, Claude 호출 16, 사건 13
+
+- 14:15 [VMU] Role 탭 Consultant 블록 정리: Overall Review 결과 목록 뺌
+  - 지시: "'Role 컨설팅에 있는 항목이 실제 효과가 있는 것으로 보이는 유지하고, 지금 크게 의미가없으면 삭제'."
+  - 파일 1개: orchestra.js
+  - 미확인 1건: 스스로 점검, 작업 목록, 스킬, 기능 줄은 12-08 신설 뒤 AI 한도 멈춤으로 한 번도 돌지 않아(roles/consultant 원장 없음) 효과 미측정.
+  - 세션: 13282a52, a68c8a7b
+- 14:05 [VMO] 되돌린 반영의 AI 편집 결과 다시 쓰기(재반영 때 Claude 안 부름)
+  - 지시: "'아직 손대지 않은 것 에 대해서 보완 방안을 강구'."
+  - 파일 3개: orch-replay.js, harness.json, /replay_n.json
+  - 미확인 1건: 효과 미측정.
+  - 세션: 13282a52
+- 13:57 [VMO] VMO 호출 시작 맥락 줄임(--tools) · 자동 메모리 유지
+  - 지시: "'효과가 큰데 아직 손대지 않은 곳 에 대해서도 보완 가능한 곳을 찾아서 보완', '자동메모리를 끈다고 했을 때, 기능에 문제가 있거나 문제 소지가 있으면 자동메모리는 끄면 안된다'."
+  - 파일 3개: orch-agent.js, MEMORY.md, vm-orchestra.md
+  - 세션: 13282a52
+- 13:42 [VMO] VMO 구조 정리(Overall Review, 알림 칸, Task 패널 뺌) · 메뉴 Module, 모듈 풀네임
+  - 지시: "'Overall Review 보이는 항목이 어떤 의미가 있는지 잘 모르겠습니다. 계속 필요할지 확인' 뒤 '네', 'vmo 의 전체 구조를 확인해서 불필요한 부분이 있으면 삭제하고 재정리가 필요한 부분이 있으면 찾아서 보완'." / "'VM menu 에 VM 모듈을 Module 영문으로 하위 메뉴는 VMO - VibeMateOrchestra 와 같이 풀네임'. quick.json 묶음 'VM 모듈' → 'Module', 하위 = VMO - VibeMateOrchestra, VMW - VibeMateWork, VMU - VibeMateUI, VMA - VibeMateAgent(종전 괄호 "
+  - 파일 1개: workbench.js
+  - 세션: 13282a52, 1124466c, a68c8a7b
+- 13:33 [VMU] Overview Role 진행 현황 자리 = 부하와 오늘 흐름 사이
+  - 지시: "'role 진행현황을 현재 위치가 아닌 부하 와 오늘 흐름 사이에 위치'. bRoleBox 칸을 서버, KPI 줄 아래에서 오른쪽 열 부하(bLoad)와 오늘 흐름(bFlow) 사이로 옮김. 열 안 칸 간격(gap 12px)을 쓰므로 .rboard 아래 여백 8px 뺌."
+- 13:28 [VMO] VMO 3D 보기 이름 ORBIT → PULSE
+  - 지시: "'PULSE 로 할게요'(후보 DECK, PULSE, RADAR, SPACE, LENS 중)."
+  - 파일 3개: BRAND.md, orch-orbit.js, orch-voice.js
+  - 세션: 13282a52
+- 13:21 [VMO] 솔루션 이름 VIMOBIT → VIBEMATE
+  - 지시: "'현재 솔루션의 이름을 바이브메이트로 변경', 'VIMOBIT 으로 되어 있던 모든 이름을 찾아서 VIBEMATE 로 변경', 'VMO, VMW, VMU, VMA 의 경우에도 VibeMate 뒤에 오케스트라, Work, UI, Agent 을 붙이는 것으로'."
+  - 파일 9개: CLAUDE.md, package.json, tools/Docs/vm_intro.py, doc_style.py, BRAND.md, orch-dict.js, vm-orchestra.md, user_rules.json 외
+  - 세션: 13282a52
+- 12:36 [VMO] 토큰 보완 5건 · Role 진행 현황 합계 괄호
+  - 지시: "'토큰이 과도하게 사용되는 경우에 자발적으로 보완하도록 하는 로직' 확인 뒤 '진행해주세요'. 확인 결과 S17 은 경고(T4, T5)를 사건으로 올리지 않았고(orch-selfcheck.js syncIncidents warn 건너뜀), AI 한도 멈춤에 같이 묶여 12-07 10:08 뒤로 안 돌았음. S17 이 만든 사건, 개선안 0건." / "'Role 진행현황 옆에 건수는 각 role 별 건수의 집계인가요? 그러면 건수 좌우로 ( ) 를 붙여주세요'. 합계 = Role 8개 진행/대기/완료 각각의 합. bRoleN 표기 n/n/n → (n/n/n)."
+  - 파일 2개: .vibe/orch/tokwatch/warn_streak.json, scripts/sync_install.js
+  - 미확인 1건: 첫 응답이 줄었는지는 한도가 내려간 뒤 S17 T6 info.firstMed 로 비교(지금 미측정).
+  - 세션: 13282a52
+- 11:33 [VMU] Overview Role 진행 현황 칸 1개
+  - 지시: "'Role 별 진행현황을 하나의 Board 로 묶어서 그안에 표기'. 상황판 Role 칩 줄을 칸(section panel glass, bRoleBox) 1개로 묶음. 머리 = 'Role 진행 현황' + 전체 합계(진행/대기/완료, bRoleN) + 범례 '(진행/대기/완료)'. 칩, 툴팁, 누르면 Role 탭으로 가는 동작은 그대로."
+- 11:28 [VMU] 맥락 기준 400,000 · 자동 압축 90% · VMA/VMU 토큰 원그래프 · Overview Role 칩 건수만
+  - 지시: "'vmo 의 새대화로 옮기기 대상을 400,000 토큰을 기준', '90%가 넘으면 자동 압축 시작하는 기능도 그대로'. 근거 = 이 세션 맥락 창 400,000 토큰, 자동 압축 92%(get_usage 11시 조회). orch-longsess DEF_LIMIT 300000 → 400000(harness orch.longSessTokens 값이 있으면 그" / "'vma, vmu 의 프롬프트 "/" 와 Batch Job 사이에 토큰 사용률을 원그래프로'. 프롬프트 도구줄 idBtn, toBatch 앞에 ctxPie(SVG 원, 비율 %). 툴팁 = 맥락 n / 400,000 토큰, 자동 압축 90%(360,000). 압축 기준 15%p 전 = 노랑, 넘음 = 빨강. 갱신 = 응답 끝, 세션 바뀜(ctxUse 메시지" / "'VMO 의 Overview 에 보이는 Role 별 진행건수를 ( 0/0/0 ) 으로 수량 건수만', '마우스가 위로 올라갔을 때 (진행 0 / 대기 0 / 완료 0)'. Overview Role 칩 = 이름 + (진행/대기/완료), 툴팁 roleChipTip(BATCH, 실패, 승인, 점검 중 있으면 덧붙임)."
+- 11:13 [VMO] 4GL Role · 설정 'VMO 사용할 Role' 여러 개 고름
+  - 지시: "'4GL Role 도 별도로 생성'. orch-roles ROLES 8번째 4gl(4GL 엔지니어, 4GL Engineer). 맡는 일 = PowerBuilder, C#.NET WinForms(AS-IS GSCM), Visual Basic 개발, 보완, AS-IS 빌드, 로컬 실행. 쓰기 = GSCM/_asis_local/, GSCM/tools/AsisLo" / "'설정에서 사용할 Role 을 멀티로 선택'. VM 설정 화면 환경설정 탭 VMO 묶음에 'VMO 사용할 Role'(여러 개 고름, 단추를 누를 때마다 더하거나 빼서 바로 저장, 1개 이상). 저장 = tools/Harness/verify/set_role_use.py → harness orch.roleUse(전부 고르면 키 지움 = 기본 전부). orch-"
+- 11:05 [VMO] Overview Role 줄 = 인원수, AI 한도 멈춤 글 없앰
+  - 지시: "'vmo overview 에 role별 Status 에 인원수는 안보이도록', '멈춤: AI 주간 한도 96%(멈춤 기준 90%), 재설정 2026-12-08 23:00 도 안보이도록'. 상황판 Role 줄(bRole)에서 '담당 n/4' 와 rhold 글 제거. Role 이 멈춤 설정(workers 0)일 때만 '멈춤' 표시. Role 탭 머리(rHold"
+- 11:05 [VMU] DBA ERD(DA#) · Role 기능 점검 자동 · 컨설팅 = Role 탭 · R18 서버 셸 오알림, 반복 알림
+  - 지시: "'dba 의 역활 중 ERD 생성 및 보완 기능 ... ERD Tool은 DA#', '기능만 가능하도록'. tools/Erd/erd_da.py 새 파일. export = ZIOUI1 사전 뷰(ALL_TABLES, ALL_TAB_COLUMNS, ALL_*_COMMENTS, ALL_CONSTRAINTS)만 읽어 DDL(<이름>_model.sql), 표 CSV(" / "'ERD 도구 시험 과 같은 경우에도 ... VMO 가 DBA의 역활로 자동으로 추가 ... 다른 Role 의 경우에도 마찬가지'. 모든 Role 스스로 점검에 [Role 기능 점검] 추가: 맡는 일 항목마다 쓸 도구, 스킬이 있는지 확인, 없으면 capabilities(2건 이하) → 자기 큐 [기능] 작업(from self-cap, 키 cap:<역할>:" / "'VMO 의 Overview에 보이는 컨설팅 정보를 Role 로 넘기도록'. Overview Overall Review 카드의 컨설팅 단추와 컨설팅 줄(진행, 마지막, 요약, 보고서 열기, 컨설팅 개선안, 지난 보고서, 대기, BATCH JOB 연결) → Role 탭 Consultant 블록(rCons, rcPaint). Overall Review 는 큰 "
+- 10:39 [VMU] Role 탭 = Role 을 위에서 아래로 쌓기
+  - 지시: "'7개 줄을 옆으로 나란히 놓습니다 - 제 의도와 반대입니다. 저는 밑으로 나열되기를 바랍니다.' 10:35 판의 가로 7줄(grid 열, 가로 스크롤)을 없앰."
+  - 파일 1개: orchestra.js
+  - 세션: 13282a52, a68c8a7b
+- 10:38 [VMU] History 탭 = Issues 아래
+  - 지시: "'VMO hisotry Tabpage 도 Issues 아래로 이동'. 위 탭 = Overview, Role, Issues, Agent, Dictionary, Log. Issues 하위 = Events, Fixes, Health, History(FIXG 에 hist). Issues 를 누르면 마지막으로 본 하위 탭. show('hist'), ORBIT His"
+- 10:35 [VMU] Role 스스로 점검 · 담당자 수 자동 · Role 탭 세로 줄 · 작업 넣기 없앰
+  - 지시: "'원래의 목적은 Role 별로 스스로 문제를 찾아 해결하는 기능을 구현하는 것', '작업넣기 기능은 없어도 됩니다', '담당자가 스스로 찾은 업무의 사이즈에 따라서 자동으로 인원배정', 'Role 별 세로로 나열'."
+  - 파일 3개: CLAUDE.md, /scan.json, workers.json
+- 10:24 [VMO] PM Role 추가, 여러 Role 에 걸친 작업 = PM 이 나눠 넣음
+  - 지시: "'PM Role 을 추가하고 여러 Role 에 걸친 작업이면 PM이 먼저 읽고 Role 별로 나눠 넣게', 'PM Role 은 컨설턴트 다음에 배치'. orch-roles ROLES 2번째 pm(PM). 쓰기 Doc/VMO_ROLES/pm/ 만, 직접 소스 수정 없음."
+  - 파일 1개: nscm-fe/src/shared/x.tsx
+- 10:19 [VMO] Role 표시 순서
+  - 지시: "'Role Tab 에서 Role 별 순서 표기시 컨설턴트, DBA, DB엔지니어, 보안전문가, Solution 엔지니어, FE엔지니어 순'. orch-roles ROLES 배열 순서 변경(Role 탭 카드, 상황판 Role 줄, 작업 넣기 선택 상자, Role 탭 설명 같은 순서). 자동 배정 규칙(ROUTE) 순서는 그대로."
+- 10:18 [VMO] Role 추가 Security Specialist(보안전문가)
+  - 지시: "'Role 에 보안전문가가 누락되었네요. 보안전문가 role 도 추가해주세요'. orch-roles ROLES 6번째 security(ko 보안전문가, en Security Specialist). 맡는 일 = 비밀값(비밀번호, 토큰, .env, 접속 정보) 노출, 권한 확인(메뉴 권한, URL 직접 접근, 저장 권한), SQL 주입, XSS, 입력 검증, "
+- 10:17 [VMO] Role 이름 영문
+  - 지시: "'각각의 Role 명칭도 영문으로'. 화면 이름 = Consultant, DBA, Solution Engineer, FE Engineer, DB Engineer(언어 설정과 관계없음). orch-roles ROLES en 값 대문자 맞춤, orchestra.js roleName = en, 상황판 Role 줄, Role 카드, 작업 넣기 선택 상자(Auto "
+- 10:14 [VMO] 새 대화로 옮기기 = 새 대화 제목을 이전 제목 뒤 번호로
+  - 지시: "새로운 대화이어가기" / "self"
+- 10:10 [VMO] VMO 탭 글자 영문 · Role 탭 위치 Overview 다음
+  - 지시: "'VMO 에 Tabpage은 영문으로 보이도록 해주세요. 역활은 Role 로 명시하고 상황판 다음에 보이도록 위치 이동'. orchestra.js 탭 글자 = Overview, Role, Issues, History, Agent, Dictionary, Log, 하위 탭 Events, Fixes, Health(언어 설정과 관계없음, 마우스 설명은 언어 따름)"
+- 10:03 [VMO] VMO 역할 담당자 5종 · 역할 탭, 상황판 역할 줄 · 보완 탭(사건, 개선안, 자가진단 묶음) · 큰 그림 점검 중단 · 컨설팅 범위 VM 한정
+  - 지시: "VMO 에 역할 부여(컨설턴트, DBA, Solution 엔지니어, FE 엔지니어, DB 엔지니어), 역할별 스킬 축적과 git 스킬 받기, 간단한 작업은 바로, 플랜 필요 작업은 BATCH JOB, 담당자 수 확장. 결정 D1 한도 90% 이상 = 역할 작업 전부 멈춤, D2 DB 엔지니어 = DB 배치(스케줄러 JOB, 배치 PKG). 플랜 Doc/VM" / "'큰그림 점검의 경우에 컨설팅 업무에 포함되므로 큰그림 점검은 하지 않도록'. orch-vision run() 첫머리에서 건너뜀(harness orch.visionRetired false 일 때만 실행). 컨설턴트 맡는 일에 큰 그림 점검 이어받기 적음." / "'컨설팅 업무라고 해서 vm 솔루션과 너무 동떨어진 컨설팅 내용을 이야기 하면 안됩니다'. orch-consult PERSONA 와 컨설턴트 역할 지시문 = VM(VIMOBIT) 솔루션 안 주제만, 일반론 금지."
+  - 파일 6개: orch-roles.js, /tasks.json, orch-skills.js, /skills.json, /.agents/.skill-lock.json, skills.json
+  - 미확인 1건: 실제 npx skills add 받기는 이 세션에서 실행하지 않음(미확인).
+  - 세션: 13282a52
+- 07:47 [VMU] VMA, VMU 창 실행은 AI 한도 넘어도 실행 · 멈출 때 실행 시간 멈춤 · ORBIT 승인 팝업 · 옮기기 프로젝트
+  - 지시: "'체인 단계, 메뉴 실행, 이어하기 - 실행 입니다.' → 07:32 항목의 '체인, 메뉴, 이어하기 멈춤'을 바꿈. workbench.js askClaudeCore 조건 = 창(headless, orch 아님)이면 출처(입력, 체인, 메뉴, 이어하기, 재로그인 재전송)와 관계없이 실행. 창 없는 실행(VMW, BATCH JOB 러너), VMO 는 멈춤. " / "'vma 창에서 실행중인 프롬프트의 경우에도 지금 멈춰있으면 그대로 중지되도록 해주고, 실행 시간이 올라가고 있는데 실행중이면 실제로 실행되도록'. 원인: 한도로 멈출 때 사용자 글(chat user)을 보내 화면 실행 칸(newRun)을 열고 끝 신호를 보내지 않아 실행 시간이 계속 올라감. 07:21:31 사건 ai.limit 'VMU#1'(이전 코드)" / "'옮기기 등 사용자 승인 대상의 경우 올빗 모드에서도 팝업으로 사용자 승인 받도록'. orchestra.js jvAsk: ORBIT 모드(body.jv)에서 새 긴 대화(옮기기), 사람 확인 필요(bNeed) 건을 팝업으로 띄움. 단추 = 새 대화로 옮기기(orch:handover, 일반 모드 단추와 같은 값) 또는 사건 보기(ORBIT 사건 객체), 나중"
+- 07:32 [VMU] VMA, VMU 에서 사람이 입력한 글은 AI 한도 넘어도 실행
+  - 지시: "'vma 에서 주간 한도가 90%가 넘어도 사용자가 입력한 프롬프트는 실행이 되어야 합니다. 90% 넘어 때 실행 불가는 vmo 의 자가진단 및 자기보완, batch job 등에 대해서 입니다.'"
+  - 파일 2개: workbench.js, ai-gate.js
+  - 세션: 13282a52, 1124466c, a68c8a7b
+- 07:01 [VMO] 시험 실행기 사람용 출력에서 RESULT JSON 줄 뺌
+  - 지시: "'토큰을 아끼기 위해서 할수 있는 보완 있으면 더 찾아주세요.'"
+  - 파일 2개: test/run_all.js, user-settings.json
+  - 미확인 1건: 바꾼 쪽 미확인.
+  - 세션: 13282a52
+- 세션 1124466c "[작업 모드 = DB MODE, 환경설정 값. 아래 본문보다 이 문단이 우선한다] DB 객체(PKG/SP)·" 08:04~11:44, 지시 14건, VM 파일 수정 15건(t_longsess_hold.js 3, t_autocompact.js 3, t_longsess.js 2, workbench.js 2, t_orch_batch_closeidle.js 1)
+- 세션 a68c8a7b "[작업 모드 = DB MODE, 환경설정 값. 아래 본문보다 이 문단이 우선한다] DB 객체(PKG/SP)·" 12:58~13:04, 지시 2건, VM 파일 수정 2건(orchestra.js 1, workbench.js 1)
+- 세션 3c88554d "Reply" 13:50~13:50, 지시 1건
+- 세션 633ac303 "Reply" 13:50~13:50, 지시 1건
+- 세션 edd90445 "Reply" 13:50~13:51, 지시 1건
+- 세션 ef3bd242 "Reply" 13:51~13:51, 지시 1건
+- 세션 60bfb7c3 "Reply" 13:54~13:55, 지시 1건
+- 세션 7ccf4995 "Reply" 13:54~13:54, 지시 1건
+- 세션 13082a81 "Run exactly this Bash command and report the result verbatim" 13:55~13:55, 지시 1건
+- 세션 bc4304ee "Run exactly this Bash command and report the result verbatim" 13:55~13:55, 지시 1건
+- VM 실행 17건: 공통 claude 16, 공통 menu_multi 1
+- 사건: 사건 R18 부모가 끝난 프로세스 1건(VM 원장에 없음, 자동 종료 안 함) (resolved)
+- 사건: 사건 R18 부모가 끝난 프로세스 1건(VM 원장에 없음, 자동 종료 안 함) (resolved)
+- 사건: 사건 R18 부모가 끝난 프로세스 1건(VM 원장에 없음, 자동 종료 안 함) (resolved)
+- 사건: 사건 R18 부모가 끝난 프로세스 1건(VM 원장에 없음, 자동 종료 안 함) (resolved)
+- 사건: 사건 R18 부모가 끝난 프로세스 1건(VM 원장에 없음, 자동 종료 안 함) (resolved)
+- 사건: 사건 R18 부모가 끝난 프로세스 1건(VM 원장에 없음, 자동 종료 안 함) (resolved)
+- 사건: 사건 R18 부모가 끝난 프로세스 1건(VM 원장에 없음, 자동 종료 안 함) (resolved)
+- 사건: 사건 R18 부모가 끝난 프로세스 1건(VM 원장에 없음, 자동 종료 안 함) (resolved)
+- 사건: 사건 R18 부모가 끝난 프로세스 1건(VM 원장에 없음, 자동 종료 안 함) (resolved)
+- 사건: 사건 R18 부모가 끝난 프로세스 1건(VM 원장에 없음, 자동 종료 안 함) (resolved)
+- 사건: 사건 R18 부모가 끝난 프로세스 1건(VM 원장에 없음, 자동 종료 안 함) (resolved)
+- 사건: 사건 R18 부모가 끝난 프로세스 1건(VM 원장에 없음, 자동 종료 안 함) (resolved)
+- 사건: 사건 R18 부모가 끝난 프로세스 1건(VM 원장에 없음, 자동 종료 안 함) (resolved)
+
 ## 2026-12-07
 
-VM 실행 1
+변경 40, 세션 12, VM 실행 23, Claude 호출 15, 사건 2
 
-- VM 실행 1건: 공통 menu_git-upload 1
+- 20:51 [VMO] 새 대화로 옮길 때 이전 모델, 같은 프로젝트 이어받기
+  - 지시: "'새로운 대화로 옮겨받기 했을 때, model 은 이전 Model 을 그대로 이어 받도록 해주세요. 클로드 데스크탑의 경우에는 프로젝트도 동일 프로젝트로 자동선택 되도록 해주세요.'"
+  - 파일 2개: orch-longsess.js, workbench.js
+  - 세션: 0af975be, d352ef74, 13282a52
+- 20:43 [VMU] 긴 대화 알림에 VMA, VMU 세션 포함
+  - 지시: "'vma도 포함'"
+  - 파일 3개: orch-longsess.js, workbench.js, orchestra.js
+  - 세션: 0af975be, d352ef74, 13282a52
+- 20:11 [VMO] 긴 대화 알림: 새 대화로 옮긴 세션은 VMO 알림에서 뺌
+  - 지시: "'vmo에서 새대화로 옮기기 이후 옮겨 졌는데 vmo 는 그대로 남아 있습니다.'"
+  - 파일 3개: orch-longsess.js, .vibe/orch/handover/moved.json, workbench.js
+  - 세션: 0af975be, d352ef74, 13282a52
+- 18:56 [VMO] 토큰 낭비 추가 보완, VMO 자가진단 S17 토큰 낭비 감시
+  - 지시: "'현재 이외에도 토큰을 낭비하는 부분이 있는지 찾아서 보완해주세요. 그리고 VMO 의 기능에 토큰이 낭비되는지 모니터링 하고 낭비 요소가 있으면 보완하는 기능도 추가해주세요.'"
+  - 파일 8개: pbscript.js, csharp-winforms/pack.json, open_proposals.md, orch-tokwatch.js, orch-selfcheck.js, harness.json, CLAUDE.md, MEMORY.md
+  - 세션: 0af975be
+- 18:27 [VMO] 긴 대화 단추 = 넘겨주기 문서 + 새 대화 열기를 한 번에
+  - 지시: "'새대화 열기와 옮기기가 사람이 승인해야 하면 그 시점에 자동으로 할 수 있는 일과 옮기기가 동시에 진행되는 것이 맞는 것 같습니다.'"
+  - 파일 1개: orch-longsess.js
+  - 세션: 0af975be, 13282a52
+- 18:17 [VMO] 토큰 보완 1~6(작업, 검사, 결과는 그대로, 읽는 횟수와 응답 수만 줄임)
+  - 지시: "'VMO 의 감시를 통한 자체개발과 BATCH JOB 등 모든 작업에서 토큰을 아끼기 위하여 할 수 있는 작업이 있으면 추가', '토큰을 아끼기 위해서 작업을 스킵하거나 결과가 달라지면 안됩니다'. 보완 목록 6건 전부 승인."
+  - 파일 8개: vm-orchestra.md, workbench.js, .claude/hooks/attach-context.ps1, orch-longsess.js, harness.json, orch-agent.js, .claude/agents/vm-orchestra.md, code-map.js
+  - 되돌리기 태그: 20261207
+  - 세션: 0af975be, d352ef74, 13282a52
+- 17:49 [VMO] 메뉴 'Overview & Reports' → 'VM 모듈'(VMO, VMW, VMU, VMA 4개), 이관 기준 = 진행 현황 아래
+  - 지시: "'계정확인 과 DB 접속 확인, 환경 점검은 없어도 될 것 같습니다. 이관 룰셋, 조회조건 기준은 진행현황으로 이동', '새 AI 터미널 도 메뉴 삭제해주세요. VMO, VMW, VMU, VMA 까지 4개의 메뉴만 살아 있습니다. Overview & Reports 라는 이름을 하위의 메뉴에 맞춰서 변경'."
+  - 파일 3개: quick.json, extension.js, menu-view.js
+  - 세션: 0af975be
+- 17:39 [VMO] Overview & Reports 메뉴 정리, VMU FLOW 탭 = Log 오른쪽, VMO 상단 실행 중 글 숨김
+  - 지시: "실행 중 BATCH JOB 2/2 순차 진행"
+  - 파일 4개: quick.json, extension.js, workbench.js, orchestra.js
+  - 세션: 0af975be, d352ef74, 13282a52
+- 17:07 [VMO] ORBIT 왼쪽 아래 BATCH JOB 칸 = 진행 중일 때만
+  - 지시: "'BATCH JOB 작업을 하고 있지 않을때는 올빗모드에서 왼쪽하단에 표기하지 않도록 해주세요.'"
+  - 파일 2개: orchestra.js, orch-orbit.js
+  - 세션: 0af975be, 13282a52
+- 16:57 [VMO] ORBIT 은하 설정 바꾸면 열린 VMO 에 바로 적용
+  - 지시: "'설정에서 은하의 최초 설정을 변경했을 때도, 현재의 설정이 바로 변경되도록 적용 해주세요.'"
+  - 파일 2개: orch-orbit.js, vm-settings.js
+  - 세션: 0af975be
+- 16:54 [VMO] ORBIT 외계인 끄면 로봇 잔상 남음 수정
+  - 지시: "'오빗에서 설정에서 외계인을 사용안함으로 변경했을 때, 잔상이 그대로 남아 있습니다.'"
+  - 파일 1개: orch-orbit.js
+  - 세션: 0af975be
+- 16:46 [VMO] 솔루션 이름 VIMOBIT
+  - 지시: "'솔루션 명칭을 VIMORBIT 으로 하고, 약어로 VM 은 그대로 사용. VM 시스템 전반에 VIBE MANAGER 로 되어 있는 모든 부분을 VIMOBIT 으로 변경. 아래의 의미도 내부적으로 보관.' 철자는 뒤 3곳과 뜻(VIBE + MANAGER + ORBIT)에 맞춰 VIMOBIT."
+  - 파일 10개: package.json, build_vsix.py, CLAUDE.md, .claude/agents/vm-orchestra.md, doc_style.py, vm_intro.py, user_rules.json, user_checks.json 외
+  - 미확인 1건: 확장 표시 이름은 창 다시 로드 뒤 보임(미확인).
+  - 세션: 0af975be
+- 16:40 [VMO] ORBIT 캐릭터 표시, 처음 은하 = VM 설정
+  - 지시: "'올빗모드에서 외계인 표기 여부도 설정에 추가, 최초 은하를 복합은하로 할지도 설정에서 선택.'"
+  - 파일 4개: vm-settings.js, orch-orbit.js, orchestra.js, extension.js
+  - 세션: 0af975be, 13282a52
+- 16:40 [VMO] 빈 공간 더블클릭 = 맨 밑 ↔ 맨 위 스크롤
+  - 지시: "'VM의 모든 창에서 바탕화면이나 객체가 없는 빈공간을 더블클릭 했을 때, 현재의 스크롤이 맨 밑이 아니면 맨 밑으로 이동, 맨 밑에서 더블 클릭시에는 VSCROLL 을 제일 상단으로.' 보충 'VMA, VMU 의 경우에는 CONSOLE 창의 빈공간, VMO, VMW 의 경우에는 바탕화면이나 BOARD 외 공간.'"
+  - 파일 2개: dblscroll.js, vm-wizard-panel.js
+  - 미확인 1건: VS Code 실제 창은 다시 로드 뒤 확인 필요(미확인).
+  - 세션: 0af975be
+- 16:17 [Git] 메뉴 이름 VM Source Backup
+  - 지시: "'SOURCE BACKUP 은 VM Source Backup 으로 명칭 변경.'"
+  - 파일 4개: quick.json, vm-settings-conn.js, orchestra.js, orch-watch.js
+  - 세션: 0af975be, 13282a52
+- 16:17 [VMO] 감시 외 AI 작업 전부 = AI 사용률 상한에서 멈춤, VMO 상단 상한 표기, 설정 항목
+  - 지시: "AI 검토 켬 · 상한 없음"
+  - 파일 9개: ai-gate.js, verify/llm_call.py, repair-loop.js, e2e-judge.js, verify/ai_gate.py, .vibe/orch/ai_usage.json, harness.json, set_ai_stop_pct.py 외
+  - 미확인 1건: 실제 창 표시는 다시 로드 뒤 확인 필요(미확인).
+  - 세션: 0af975be
+- 16:17 [체인·메뉴] 메뉴 '분석·생성·보완 (ID 필요)'
+  - 지시: "'메뉴의 UI 분석,생성,보완 에서 UI 을 제거해주세요.'"
+  - 파일 3개: quick.json, extension.js, menu-view.js
+  - 세션: 0af975be
+- 15:57 [VMU] 설정 창 = 탭 줄 없음, 이름 '설정'
+  - 지시: "'상단에 TABPAGE 에 VM 설정, 그리고 PAGE 전체에 VM 설정 2개가 VM 설정으로 보임. TABPAGE 는 없으면 좋겠음. 상단의 VM설정은 설정으로 명칭 변경.'"
+  - 파일 2개: vm-settings-panel.js, workbench.desktop.main.js
+  - 미확인 1건: 실제 창에서 탭 줄이 사라지는지는 다시 로드 뒤 확인 필요(미확인).
+  - 세션: 0af975be
+- 15:50 [VMU] 환경설정 > 설정 = VMU 안 띄움, 별도 창 모달 팝업
+  - 지시: "'환경설정 > 설정 클릭 시 VMU 기동 후 VM 설정 TABPAGE 오픈. 설정 클릭 시 VMU 가 기동되지 않도록. 설정의 경우 TABPAGE 형식이 아닌 MODAL POPUP 형식으로.'"
+  - 파일 2개: extension.js, vm-settings-panel.js
+  - 미확인 1건: 실제 VS Code 보조 창 열림은 다시 로드 뒤 확인 필요(미확인).
+  - 세션: 0af975be
+- 15:43 [체인·메뉴] 사이드바 메뉴: 진행 현황 = NSCM 전환 단계, 완료 정의(현재 화면)
+  - 지시: "'NSCM전환단계, 완료정의, 현재화면 2개의 메뉴는 단계 및 프로세스에 대한 목록 및 진행상황을 알려주는 메뉴. 신규 메뉴을 생성해서 하위에 2개의 메뉴' → 이름 후보 3개 중 '진행 현황'."
+  - 파일 2개: extension.js, menu-view.js
+  - 세션: 0af975be
+- 15:39 [룰·hook] 사이드바 메뉴: 룰, Hook, 하네스 = 환경설정 아래
+  - 지시: "'메뉴의 룰, hook, 하네스 를 환경설정 아래에 이동시켜주세요.'"
+  - 파일 1개: extension.js
+  - 세션: 0af975be
+- 15:35 [VMO] AI 접속 = Copilot: Claude Code 없이 VS Code Copilot 채팅 모델로 VM 실행
+  - 지시: "'claude 에 연결할지? copilot 에 연결할지? 에 대한 설정' → '지금 만들기' → 'vm 의 모든 기능(파일생성/수정 등을 제외)이 가능해야 한다' → 'vm 의 모든 md 파일을 확인할 수 있고, rule, hook, 하네스 등을 따라줄 것' → '보안망에서 클로드코드는 실행이 안되고 vscode 채팅창에 클로드는 사용이 가능. 이 환경에서"
+  - 파일 17개: copilot-lm.js, copilot-agent.js, /.claude/CLAUDE.md, CLAUDE.md, CLAUDE.local.md, MEMORY.md, /.claude/settings.json, .claude/settings.json 외
+  - 미확인 1건: 실제 Copilot 모델 호출은 미확인(이 PC 에 Copilot 확장 폴더 없음).
+  - 세션: 0af975be, d352ef74, 13282a52
+- 15:10 [VMU] 설정 화면 VM 설정 탭 = 환경설정 탭과 같은 표시, 선택 방식
+  - 지시: "'환경설정과 VM설정은 분리해야할 이유가 있을까요? 분리해야 된다고 하더라도 보이는 형식이나 선택 방식은 동일하게 맞춰주세요.'"
+  - 파일 3개: tools/Harness/harness.json, vibe/project.json, /.vibe-manager/user-settings.json
+- 15:06 [VMU] 설정 화면 환경설정 탭에 연결, 계정 묶음
+  - 지시: "'설정에 DB 연결 주소 및 계정정보(AS-IS, TO-BE), GIT DOWNLOAD, UPLOAD 주소, 계정, SOURCE BACKUP 주소 및 계정 등의 정보 설정부분도 있는지 확인' → 없음 확인 → 'Yes, add it', '연결, 계정 먼저'."
+  - 파일 10개: vm-settings-conn.js, tools/DbConn/dbconn.json, vibe/project.json, tools/DbConn/probe.py, vm-settings-panel.js, workbench.js, common_sync.py, quick.json 외
+  - 세션: 0af975be, d352ef74, 13282a52
+- 14:56 [VMU] 파일 열기 범위: VMU 탭은 VMU 링크만, 설정 화면은 설정 화면 탭
+  - 지시: "'VM 설정에서 JSON 파일 오픈 시 VMU 기동 후 파일 보여주고 있습니다', 'VMU 에서 TABPAGE 를 추가해서 파일을 열어 주는 경우는 VMU 의 기능에서 파일을 링크로 제공하고 이를 클릭했을 때 만으로 한정', 'VMA 링크는 VMA 의 TABPAGE', 'VM 설정에서의 파일 열기 시에는 이 TABPAGE 단에서 신규 TABPAGE 추가'."
+  - 파일 2개: extension.js, vm-settings-panel.js
+  - 세션: 0af975be
+- 14:41 [체인·메뉴] 환경설정 정리: 설정 항목은 설정 화면으로, 사이드바 환경설정은 ⚙️ 설정 1개
+  - 지시: "'환경설정에 있는 목록도 전부 설정으로 기능 넣어주시고, 환경설정 아래에 설정 기능하나만', '하네스.JSON 파일은 룰, HOOK, 하네스 에', 'SOURCE BACKUP 은 설정과 별도로 메뉴기능 유지. 실행 기록도 환경설정 항목 아님. 실제 설정항목만 설정으로, 나머지는 이동하거나 삭제', '설정내부의 CATEGORY 재정리나 목록 재취합은 필요 시"
+  - 파일 12개: quick.json, harness.json, asisfacts.json, tobefacts.json, e2e.config.json, users.json, steps.json, env.json 외
+  - 되돌리기 태그: 20261207_env
+  - 세션: 0af975be
+- 14:25 [VMU] 모델 목록 순서 = 등급 → 버전
+  - 지시: "'모델 명 표기시 최신모델, 고사양모델에서 낮은 순으로 SORT. 페이블이 먼저 표기되고, OPUS, 그리고 그 이후 순서'."
+  - 파일 3개: model-list.js, workbench.js, package.json
+  - 세션: 0af975be, d352ef74, 13282a52
+- 14:20 [VMO] VM 입력 팝업, VM 사용자 설정과 설정 화면, 모델 목록 매일 다시 모으기
+  - 지시: "'VM 의 모든 명령이나 실행 시 VSCODE 상단 명령어 입력창을 통해서 입력받는 것을 자체의 팝업으로 대체. 당장 UI 선택부터', 'VM 의 현재 설정은 그대로 유지하고, 설정에서 아래의 2개 중 하나를 설정. 설정도 VSCODE 설정 사용하지 않고 VM 사용자설정으로, VS CODE 설정분도 VM 에서 설정 화면 별도로 관리', 'AI MODEL 의"
+  - 파일 12개: vm-popup.js, extension.js, workbench.js, prompt-panel.js, id-input.js, vm-settings.js, /.vibe-manager/user-settings.json, vm-settings-panel.js 외
+  - 되돌리기 태그: 20261207_popup, 20261207_set
+  - 세션: 0af975be, d352ef74, 13282a52
+- 13:56 [VMO] ORBIT 상세 보기 기본값 BOARD → ZOOM
+  - 지시: "'오빗모드에서 BOARD / ZOOM 에서 초기 설정으로 BOARD 가 되어 있는데 ZOOM 으로 변경'."
+  - 파일 1개: orch-orbit.js
+  - 되돌리기 태그: 20261207_zoom
+  - 세션: 0af975be
+- 11:54 [VMO] ORBIT 여백 없으면 왼쪽 두 칸 기본 숨김, 점프 로봇 끔
+  - 지시: "'캐릭터는 취지는 좋은데 전체의 느낌에 맞지 않네요. 캐릭터는 일단 안보이도록', '전체 화면에 좌우 여백이 없을 때 왼쪽에 보이는 지금 실행 중, BATCH JOB 현황은 초기값으로 안보이게'."
+  - 파일 1개: orch-orbit.js
+  - 되돌리기 태그: 20261207_hop7, 20261207_dock1
+  - 세션: 0af975be
+- 11:38 [VMO] ORBIT 점프 로봇: 은하 회전이 멈추면 로봇도 멈춤
+  - 지시: "'마우스를 클릭하거나 회전을 멈추는 상황이 되면 캐릭터가 돌아다니는 것도 멈추도록'."
+  - 파일 1개: orch-orbit.js
+  - 되돌리기 태그: 20261207_hop6
+  - 세션: 0af975be
+- 11:33 [VMO] ORBIT 점프 로봇 수명: 5분 뒤 블랙홀로 유영, 1분 뒤 핵에서 다시 태어남
+  - 지시: "'캐릭터가 5분 정도 돌아다닌 후에는 블랙홀로 천천히 유영, 블랙홀로 들어간 다음에는 핵에서 다시 태어나도록', 이어서 '블랙홀로 들어간 다음에는 1분 정도 후에 다시 태어나게'."
+  - 파일 1개: orch-orbit.js
+  - 되돌리기 태그: 20261207_hop5
+  - 세션: 0af975be
+- 11:21 [VMO] ORBIT 점프 로봇 크기 2배 = 16px
+  - 지시: "'지금은 너무 작네요. 지금 사이즈의 2배로 키워주세요'."
+  - 파일 1개: orch-orbit.js
+  - 되돌리기 태그: 20261207_hop4
+  - 세션: 0af975be
+- 11:18 [VMO] ORBIT 점프 로봇 크기 정정 = 처음 크기의 1/5
+  - 지시: "'20% 작게가 아니라 현재의 20% 사이즈로 줄여달라는 요청. 1/5 로 사이즈 조정'. 11:05 판의 32px 는 잘못 해석한 값."
+  - 파일 1개: orch-orbit.js
+  - 되돌리기 태그: 20261207_hop3
+  - 세션: 0af975be
+- 11:05 [VMO] ORBIT 점프 로봇 말풍선 Enter 글자 삭제, 크기 20% 작게, 휠 확대/축소 배율 반영
+  - 지시: "'캐릭터 이동 시 Enter 글자는 빼는 게 좋겠음, 캐릭터 사이즈를 지금의 20% 정도 줄여, 확대/축소 시 사이즈 같이 반영'."
+  - 파일 1개: orch-orbit.js
+  - 되돌리기 태그: 20261207_hop2
+  - 세션: 0af975be
+- 10:58 [VMO] ORBIT 객체 사이를 점프해 다니는 VM 로봇, Enter = 앉은 객체 누름
+  - 지시: "'ORBIT 에서 각각의 객체 간을 점프해서 뛰어다니는 일러스트 아이콘'. 시안 5개(개구리, 토끼, 우주인, VM 로봇, 별똥별) 중 VM 로봇 선택. 이어서 '조금 천천히', '캐릭터가 올라가 있는 상태에서 엔터 키 입력하면 해당 창 클릭과 동일하도록'."
+  - 파일 1개: orch-orbit.js
+  - 되돌리기 태그: 20261207_hop
+  - 세션: 0af975be
+- 10:40 [VMU] Console 진행 줄 이중 진자 그림 1.5배
+  - 지시: "'이중진자운동 아이콘을 지금의 1.5배 정도 키울 수 있나요?'"
+  - 파일 1개: workbench.js
+  - 세션: 0af975be, d352ef74, 13282a52
+- 10:40 [VMO] BATCH JOB 사람 결정 팝업에 하는 일 설명과 선택지 목록
+  - 지시: "40): '권장안이 무슨 일을 하는지 설명이 없어 OK 만 하게 됨. 권장안이 무엇인지, 권장안 밖에 고를 수 있는 것도 목록으로 보여 주고 고르게'."
+  - 파일 3개: decide-popup.js, orch-decide.js, orch-batch.js
+  - 세션: d352ef74
+- 10:27 [VMO] VMO JARVIS 모드 이름을 ORBIT 으로 바꿈
+  - 지시: "27): 'JARVIS 용어를 모두 ORBIT 으로 변경'."
+  - 파일 5개: orch-jarvis.js, orch-orbit.js, test/t_orch_jarvis.js, test/t_orch_orbit.js, user_rules.json
+  - 세션: 0af975be
+- 10:06 [VMO] 사이드바 공통 기능(Source Backup 등)은 VMU 창을 열지 않고 VMO Task Log 에서 실행
+  - 지시: "06): 'VM SOURCE BACKUP 시 VMU 가 기동됨. VMO TASK LOG 에 보이면 됨'. 원인 = 사이드바 메뉴 명령(vibeManager.runQuick)이 실행 전에 VMU 창 열기(openWorkbench)를 먼저 불러, VMU 창이 없으면 새 창을 만든 뒤 그 창이 공통 기능을 VMO 로 넘김."
+  - 파일 3개: workbench.js, quick.json, extension.js
+  - 세션: 0af975be, d352ef74, 13282a52
+- 세션 baa17926 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 10:05~10:07, 지시 1건, 화면 SCP0028, SSP0014, SCP0111, SCP0005, SSP0046
+- 세션 4575c32c "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 10:07~10:08, 지시 1건, 화면 SCP0028, SSP0014, SCP0111, SCP0005, SSP0046
+- 세션 016e3f51 "답: OK 한 단어만" 18:05~18:05, 지시 1건
+- 세션 36a4464a "답: OK 한 단어만" 18:05~18:05, 지시 1건
+- 세션 934c5499 "답: OK 한 단어만" 18:05~18:05, 지시 1건
+- 세션 a333fb18 ".claude/agents/vm-orchestra.md 의 지킬 것을 따른다. vm-orchestra.md " 18:05~18:05, 지시 1건
+- 세션 154c3f35 "답: OK 한 단어만" 18:49~18:50, 지시 1건
+- 세션 d4826ee7 "답: OK 한 단어만" 18:49~18:49, 지시 1건
+- 세션 64764b95 "답: OK 한 단어만" 18:50~18:50, 지시 1건
+- 세션 7c73558d "답: OK 한 단어만" 18:50~18:50, 지시 1건
+- 세션 c4cec5da "답: OK 한 단어만" 18:50~18:50, 지시 1건
+- 세션 13282a52 "VM 기능개선3" 20:03~2026-12-08 14:18, 지시 43건, VM 파일 수정 224건(orch-roles.js 43, orchestra.js 19, orch-longsess.js 18, CHANGELOG.md 18, workbench.js 17)
+- VM 실행 23건: 공통 claude 13, SSP0045 S2.probe 2, SSP0045 menu_work-mode 2, 공통 menu_work-mode 2, SSP0045 S7.probe 1, SSP0014 S7.probe 1, 공통 menu_multi 1, 공통 menu_git-upload 1
+- 사건: 사건 R5 창 다시 로드로 끊긴 실행 1건(알림) (resolved)
+- 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U43 BATCH JOB 다음 항목 시작 안 됨 2239분 B20261202_110738xxxxxxxxxxg1 (open)
 
 ## 2026-12-06
 
@@ -1514,7 +1814,7 @@ VM 실행 1
 - 사건: 사건 R18 부모가 끝난 프로세스 19건(VM 원장에 없음, 자동 종료 안 함) (resolved)
 - 사건: 사건 R4 BATCH JOB 대기 요청 막힘. SAMWON·PowerBuilder 상세 재개(P7 남은 일): 선행 파일 Doc/vm_multi_project/hold/RESUME_SAMWON_PB 없음, 만들 요청 없음 (resolved)
 - 사건: 사건 R18 부모가 끝난 프로세스 20건(VM 원장에 없음, 자동 종료 안 함) (resolved)
-- 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U32 창 로드 뒤 컨설팅 미기동 33분 (acting)
+- 사건: 사건 R12 VM 자가진단 S13 사용자 지적: U32 창 로드 뒤 컨설팅 미기동 33분 (resolved)
 - 사건: 사건 R18 부모가 끝난 프로세스 20건(VM 원장에 없음, 자동 종료 안 함) (resolved)
 - 사건: 사건 R18 부모가 끝난 프로세스 20건(VM 원장에 없음, 자동 종료 안 함) (resolved)
 - 사건: 사건 R18 부모가 끝난 프로세스 20건(VM 원장에 없음, 자동 종료 안 함) (resolved)
@@ -4909,7 +5209,7 @@ VM 실행 1
 - 세션 16d2a554 "DMF0049 잠금 범위 칸 위치 검사 근사" 20:49~20:58, 지시 1건, 화면 DMF0049
 - 세션 f0c5712a "DMF0082 switch case 잠금 규칙 해석" 21:07~21:16, 지시 1건, 화면 DMF0082
 - 세션 8365dad7 "NONNEG_COLS SSP0046 SHIP_FROZEN 하한 풀기" 21:19~21:29, 지시 1건, 화면 SSP0046, DMF0045
-- 세션 d352ef74 "마지막 세션 프롬프트와 작업 내용" 21:22~2026-12-05 16:13, 지시 91건, VM 파일 수정 238건(workbench.js 79, prompt_catalog.py 32, orch-selfcheck.js 17, t_task_pick.js 16, t_wb_vma_style.js 10), 화면 SSP0045
+- 세션 d352ef74 "마지막 세션 프롬프트와 작업 내용" 21:22~2026-12-07 13:31, 지시 104건, VM 파일 수정 243건(workbench.js 80, prompt_catalog.py 32, orch-selfcheck.js 17, t_task_pick.js 16, t_wb_vma_style.js 10), 화면 SSP0045
 - 세션 56381f14 "NONNEG_COLS SSP0046 SHIP_FROZEN 개선안" 21:23~21:25, 지시 1건, 화면 SSP0046, DMF0045
 - 세션 17162166 "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 21:31~21:37, 지시 1건, 화면 SSP0046, DMF0045
 - 세션 8eec56cb "답변, 진행 보고, 알림 문장은 한국어로 씀. [실행 룰 A-13, tools/VibeManager/rule" 21:40~21:45, 지시 1건, VM 파일 수정 6건(orch-batch.js 4, t_orch_wave.js 2)
@@ -13517,7 +13817,7 @@ VM 실행 1
 - 세션 74c4ef70 "SSP0022 Shipment Request(Electrode) 전환 산출물" 14:24~14:30, 지시 1건, 화면 SSP0022
 - 세션 cb21d82d "SCP0028 Shipment Lot Size 분석서 작성" 14:26~14:29, 지시 1건, 화면 SCP0028
 - 세션 aec965ee "Oracle MAX_STRING_SIZE 확장 시 인덱스" 14:45~14:57, 지시 3건
-- 세션 0af975be "VM 기능개선" 17:07~2026-12-04 14:26, 지시 434건, VM 파일 수정 173건(orch-jarvis.js 42, menu-view.js 19, t_orch_jarvis.js 17, orchestra.js 13, orch-consult.js 11), 화면 SCP0104, SSP0020, SCP0005, SCP0096, SCP0028, SSP0021
+- 세션 0af975be "VM 기능개선" 17:07~2026-12-07 18:56, 지시 484건, VM 파일 수정 436건(vm-settings-panel.js 43, orch-jarvis.js 42, workbench.js 35, CHANGELOG.md 29, orchestra.js 27), 화면 SCP0104, SSP0020, SCP0005, SCP0096, SCP0028, SSP0021
 - 세션 06ebb860 "SSP0005 Shipment Working Day 화면" 17:27~17:30, 지시 1건, 화면 SSP0005
 - 세션 22c45376 "SSP0005 Shipment Working Day 분석 문서" 17:30~17:33, 지시 1건, 화면 SSP0005, SCP0009
 - 세션 0d514785 "SCP0096 Shipment Working Day OSP 화면" 17:50~17:52, 지시 1건, 화면 SCP0096

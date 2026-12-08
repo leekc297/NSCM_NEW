@@ -1,10 +1,10 @@
 {
- "at": "2026-12-05 20:33:33",
+ "at": "2026-12-07 10:08:08",
  "days": 3,
  "totals": {
   "D1": 2,
   "D4": 1,
-  "D7": 9
+  "D7": 2
  },
  "clusters": [
   {
@@ -56,30 +56,20 @@
    "key": "D1|CHANGELOG",
    "kind": "D1",
    "what": "VM CHANGELOG 의 미확인 항목",
-   "count": 4,
+   "count": 2,
    "screens": [],
    "refs": [
-    "tools/VibeManager/CHANGELOG.md:42",
-    "tools/VibeManager/CHANGELOG.md:50",
-    "tools/VibeManager/CHANGELOG.md:64",
-    "tools/VibeManager/CHANGELOG.md:72"
+    "tools/VibeManager/CHANGELOG.md:60",
+    "tools/VibeManager/CHANGELOG.md:68"
    ],
    "samples": [
     {
-     "ref": "tools/VibeManager/CHANGELOG.md:42",
+     "ref": "tools/VibeManager/CHANGELOG.md:60",
      "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: VMO 영역 표 프로젝트 종류 열과 요구 원장 영역 3행, 영역 고르기 ] 미확인: VS Code 실화면(창 다시 로드 필요)."
     },
     {
-     "ref": "tools/VibeManager/CHANGELOG.md:50",
+     "ref": "tools/VibeManager/CHANGELOG.md:68",
      "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 업무 작업 화면에 AS-IS 없음 항목 해당없음 표시 (2026-12-0] 미확인: VS Code 실화면(창 다시 로드 필요)."
-    },
-    {
-     "ref": "tools/VibeManager/CHANGELOG.md:64",
-     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: VMU 창 실행과 메뉴, 게이트에 AS-IS 유무 적용(AS-IS 메뉴 ] 미확인: VS Code 실화면(창 다시 로드 필요)."
-    },
-    {
-     "ref": "tools/VibeManager/CHANGELOG.md:72",
-     "text": "[(판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: 신규 프로젝트 단계 1·4·5·6 제목과 작업 바꿈(단계 1 = 요구 원] 미확인: VS Code 실화면(창 다시 로드 필요)."
     }
    ]
   },
@@ -87,44 +77,44 @@
    "key": "D4|selftest",
    "kind": "D4",
    "what": "자가 시험 없는 검증 도구(최근 바뀜)",
-   "count": 63,
+   "count": 13,
    "screens": [],
    "refs": [
-    "tools/Harness/verify/align_check.py",
-    "tools/Harness/verify/applicability.py",
-    "tools/Harness/verify/asis_layout.py",
-    "tools/Harness/verify/asis_live.py",
-    "tools/Harness/verify/asis_live_ingest.py",
-    "tools/Harness/verify/checker_regress.py",
-    "tools/Harness/verify/checklist_selftest.py",
-    "tools/Harness/verify/cleanup_marker.py",
     "tools/Harness/verify/coverage.py",
-    "tools/Harness/verify/db_snapshot.py"
+    "tools/Harness/verify/doc_proof.py",
+    "tools/Harness/verify/facts_append_tables.py",
+    "tools/Harness/verify/facts_cellclear.py",
+    "tools/Harness/verify/facts_combovalues.py",
+    "tools/Harness/verify/facts_prereq.py",
+    "tools/Harness/verify/judge.py",
+    "tools/Harness/verify/make_ui_test_sheet.py",
+    "tools/Harness/verify/make_verify_docs.py",
+    "tools/Harness/verify/pattern_coverage.py"
    ],
    "samples": [
     {
-     "ref": "tools/Harness/verify/align_check.py",
-     "text": "tools/Harness/verify/align_check.py 164줄 · --selftest 없음"
+     "ref": "tools/Harness/verify/coverage.py",
+     "text": "tools/Harness/verify/coverage.py 161줄 · --selftest 없음"
     },
     {
-     "ref": "tools/Harness/verify/applicability.py",
-     "text": "tools/Harness/verify/applicability.py 160줄 · --selftest 없음"
+     "ref": "tools/Harness/verify/doc_proof.py",
+     "text": "tools/Harness/verify/doc_proof.py 227줄 · --selftest 없음"
     },
     {
-     "ref": "tools/Harness/verify/asis_layout.py",
-     "text": "tools/Harness/verify/asis_layout.py 143줄 · --selftest 없음"
+     "ref": "tools/Harness/verify/facts_append_tables.py",
+     "text": "tools/Harness/verify/facts_append_tables.py 107줄 · --selftest 없음"
     },
     {
-     "ref": "tools/Harness/verify/asis_live.py",
-     "text": "tools/Harness/verify/asis_live.py 158줄 · --selftest 없음"
+     "ref": "tools/Harness/verify/facts_cellclear.py",
+     "text": "tools/Harness/verify/facts_cellclear.py 104줄 · --selftest 없음"
     },
     {
-     "ref": "tools/Harness/verify/asis_live_ingest.py",
-     "text": "tools/Harness/verify/asis_live_ingest.py 214줄 · --selftest 없음"
+     "ref": "tools/Harness/verify/facts_combovalues.py",
+     "text": "tools/Harness/verify/facts_combovalues.py 104줄 · --selftest 없음"
     },
     {
-     "ref": "tools/Harness/verify/checker_regress.py",
-     "text": "tools/Harness/verify/checker_regress.py 133줄 · --selftest 없음"
+     "ref": "tools/Harness/verify/facts_prereq.py",
+     "text": "tools/Harness/verify/facts_prereq.py 126줄 · --selftest 없음"
     }
    ]
   },
@@ -170,115 +160,6 @@
    ]
   },
   {
-   "key": "D7|session:4f313de0",
-   "kind": "D7",
-   "what": "사람 세션 미확인·남은 일 4f313de0 VMA 프롬프트 미표시 및 무반응",
-   "count": 6,
-   "screens": [],
-   "refs": [
-    "세션 4f313de0 2026-12-03 22:46",
-    "세션 4f313de0 2026-12-03 22:52",
-    "세션 4f313de0 2026-12-03 23:17",
-    "세션 4f313de0 2026-12-03 23:54",
-    "세션 4f313de0 2026-12-03 23:56"
-   ],
-   "samples": [
-    {
-     "ref": "세션 4f313de0 2026-12-03 22:46",
-     "text": "650초 멈춤을 S1이 만들었는지는 미확인입니다."
-    },
-    {
-     "ref": "세션 4f313de0 2026-12-03 22:52",
-     "text": "22:30~22:41 구간은 VS Code가 프로파일링을 시작했지만 파일로 남기지 않아서, 어느 함수였는지는 미확인입니다."
-    },
-    {
-     "ref": "세션 4f313de0 2026-12-03 23:17",
-     "text": "창 다시 로드 뒤 실제 화면은 미확인입니다."
-    },
-    {
-     "ref": "세션 4f313de0 2026-12-03 23:17",
-     "text": "22:30~22:41 구간을 막은 함수는 여전히 미확인입니다."
-    },
-    {
-     "ref": "세션 4f313de0 2026-12-03 23:54",
-     "text": "VM 이 중지 요청을 받지 못한 것으로 보이며, 원인은 미확인입니다."
-    },
-    {
-     "ref": "세션 4f313de0 2026-12-03 23:56",
-     "text": "미확인:** 앞서 누른 ⏹ 중지가 VM 까지 가지 않은 원인입니다."
-    }
-   ]
-  },
-  {
-   "key": "D7|session:299f0809",
-   "kind": "D7",
-   "what": "사람 세션 미확인·남은 일 299f0809 이전 작업 내용 확인",
-   "count": 5,
-   "screens": [],
-   "refs": [
-    "세션 299f0809 2026-12-03 20:38",
-    "세션 299f0809 2026-12-03 21:07"
-   ],
-   "samples": [
-    {
-     "ref": "세션 299f0809 2026-12-03 20:38",
-     "text": "이 세션 기록이 20:36에 갱신됐는데, 20:10 이후에 무엇을 했는지는 미확인입니다."
-    },
-    {
-     "ref": "세션 299f0809 2026-12-03 20:38",
-     "text": "3묶음 4건이 빠졌고, 남은 일은 VMO 게이트의 전체 점검 1건입니다."
-    },
-    {
-     "ref": "세션 299f0809 2026-12-03 20:38",
-     "text": "20:33의 \"다른 셸로 시도합니다\"가 마지막 기록이라 끝났는지는 미확인입니다."
-    },
-    {
-     "ref": "세션 299f0809 2026-12-03 21:07",
-     "text": "VS Code 창을 다시 로드해야 보이고, 실제 창에서는 아직 확인하지 않았습니다."
-    },
-    {
-     "ref": "세션 299f0809 2026-12-03 21:07",
-     "text": "AI Agent가 실제로 순서 목록부터 보이는지는 지시문만 확인했고 실제 응답은 미확인입니다."
-    }
-   ]
-  },
-  {
-   "key": "D7|session:487ff169",
-   "kind": "D7",
-   "what": "사람 세션 미확인·남은 일 487ff169 SSP0045 PKG 조회 속도 개선",
-   "count": 5,
-   "screens": [],
-   "refs": [
-    "세션 487ff169 2026-12-03 15:28",
-    "세션 487ff169 2026-12-03 15:47",
-    "세션 487ff169 2026-12-03 16:06",
-    "세션 487ff169 2026-12-03 16:23",
-    "세션 487ff169 2026-12-03 16:47"
-   ],
-   "samples": [
-    {
-     "ref": "세션 487ff169 2026-12-03 15:28",
-     "text": "남은 것: 회신 해석, 개선 패키지 작성(출하 뷰 판정식 교체, 또는 SCP_EGN_OTPT_SIPM_M 인덱스 2개와 통계 수집), 사내 적용과 결과 비교."
-    },
-    {
-     "ref": "세션 487ff169 2026-12-03 15:47",
-     "text": "| C6 PEGGING_V 길이 | 9493 | 9634 | 뷰 내용 다름, 차이 내용 미확인 |"
-    },
-    {
-     "ref": "세션 487ff169 2026-12-03 16:06",
-     "text": "클라우드도 같은 구간인지는 미확인입니다."
-    },
-    {
-     "ref": "세션 487ff169 2026-12-03 16:23",
-     "text": "몇 분 주기로 채울지는 FP 계획을 확정하는 시점을 FP 담당에게 확인해야 합니다(미확인)."
-    },
-    {
-     "ref": "세션 487ff169 2026-12-03 16:47",
-     "text": "조회가 더 느려진 원인은 회신 전이라 미확인입니다."
-    }
-   ]
-  },
-  {
    "key": "D7|session:d352ef74",
    "kind": "D7",
    "what": "사람 세션 미확인·남은 일 d352ef74 마지막 세션 프롬프트와 작업 내용",
@@ -308,102 +189,9 @@
      "text": "VS Code 창을 다시 로드해야 적용되고, 실제 VS Code 탭에서는 아직 보지 못했습니다(미확인)."
     }
    ]
-  },
-  {
-   "key": "D7|session:a02a1add",
-   "kind": "D7",
-   "what": "사람 세션 미확인·남은 일 a02a1add Vmo 배치 gate pass 실패",
-   "count": 4,
-   "screens": [],
-   "refs": [
-    "세션 a02a1add 2026-12-03 18:06",
-    "세션 a02a1add 2026-12-03 18:19",
-    "세션 a02a1add 2026-12-03 18:49",
-    "세션 a02a1add 2026-12-03 18:54"
-   ],
-   "samples": [
-    {
-     "ref": "세션 a02a1add 2026-12-03 18:06",
-     "text": "VS Code 창을 다시 로드해야 적용되며, 다시 로드는 아직 하지 않았습니다."
-    },
-    {
-     "ref": "세션 a02a1add 2026-12-03 18:19",
-     "text": "| 지금 묶음에서 남은 것 | 120 | 2 | VM, VMO 코드 86, 검증·문서 도구 26, E2E 시험 4, 기타 2 |"
-    },
-    {
-     "ref": "세션 a02a1add 2026-12-03 18:49",
-     "text": "실제 화면은 VS Code 창을 다시 로드해야 보이고, 아직 확인하지 못했습니다."
-    },
-    {
-     "ref": "세션 a02a1add 2026-12-03 18:54",
-     "text": "VS Code 창을 다시 로드해야 보이고, 아직 화면에서 확인하지 못했습니다."
-    }
-   ]
-  },
-  {
-   "key": "D7|session:d08eba8d",
-   "kind": "D7",
-   "what": "사람 세션 미확인·남은 일 d08eba8d PR_SSP_PLN_SHIP_PLAN_CUTOFF 속도 개선",
-   "count": 3,
-   "screens": [],
-   "refs": [
-    "세션 d08eba8d 2026-12-03 09:49",
-    "세션 d08eba8d 2026-12-03 10:01",
-    "세션 d08eba8d 2026-12-03 10:20"
-   ],
-   "samples": [
-    {
-     "ref": "세션 d08eba8d 2026-12-03 09:49",
-     "text": "무효로 바뀐 원인은 미확인입니다."
-    },
-    {
-     "ref": "세션 d08eba8d 2026-12-03 10:01",
-     "text": "무효가 된 원인은 미확인입니다."
-    },
-    {
-     "ref": "세션 d08eba8d 2026-12-03 10:20",
-     "text": "클라우드에 이 열이 있는지는 미확인입니다."
-    }
-   ]
-  },
-  {
-   "key": "D7|session:a9515d79",
-   "kind": "D7",
-   "what": "사람 세션 미확인·남은 일 a9515d79 VMO 배치 GATE PASS 실패 세션",
-   "count": 2,
-   "screens": [],
-   "refs": [
-    "세션 a9515d79 2026-12-03 20:25"
-   ],
-   "samples": [
-    {
-     "ref": "세션 a9515d79 2026-12-03 20:25",
-     "text": "실제 VS Code 창을 다시 로드해서 띠가 뜨는지는 아직 확인하지 않았습니다."
-    },
-    {
-     "ref": "세션 a9515d79 2026-12-03 20:25",
-     "text": "실제 VS Code 창 다시 로드 확인: VM 새 판을 설치하고 다시 로드해야 해서 못 했습니다."
-    }
-   ]
-  },
-  {
-   "key": "D7|session:0af975be",
-   "kind": "D7",
-   "what": "사람 세션 미확인·남은 일 0af975be VM 기능개선",
-   "count": 1,
-   "screens": [],
-   "refs": [
-    "세션 0af975be 2026-12-03 13:37"
-   ],
-   "samples": [
-    {
-     "ref": "세션 0af975be 2026-12-03 13:37",
-     "text": "VS Code 실제 화면은 창을 다시 로드해야 볼 수 있어 아직 확인하지 않았습니다."
-    }
-   ]
   }
  ],
- "cluster_count": 12,
+ "cluster_count": 5,
  "ignored": {
   "lockfacts_scan_ignore.csv:18 예외 등록으로 해소(11-28 21:52)": 1,
   "_ENGINE_MASTER.md:1938 · run.ps1:31 · endpoint_usage.csv def": 1,
@@ -483,5 +271,5 @@
  ],
  "errors": [],
  "tool": "tools/Harness/verify/improve_discover.py",
- "fingerprint": "29eaf6057dff1345eb33aab6e503c69ffbf65a06"
+ "fingerprint": "88ab86a2812e43f3fa240e8aa3db23df6afc3ee5"
 }

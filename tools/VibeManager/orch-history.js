@@ -473,7 +473,7 @@ function buildStats(entries, baks, mems, st) {
 const KIND_KO = { change: '변경', session: '세션', run: 'VM 실행', claude: 'Claude 호출', incident: '사건', proposal: '개선안', defect: '검사기 결함', rule: '룰 변경' };
 function renderMd(entries, st) {
   const L = []; const q = s => String(s || '').replace(/\s+/g, ' ').replace(/\|/g, '/');
-  L.push('# Vibe_Manager 작업 이력', '', `생성 ${st.at} (orch-history.js 가 만든 파일. 직접 고치지 않음)`, '');
+  L.push('# VIBEMATE 작업 이력', '', `생성 ${st.at} (orch-history.js 가 만든 파일. 직접 고치지 않음)`, '');
   L.push('## 건수', '', '| 구분 | 건수 |', '|---|---|');
   for (const k of Object.keys(KIND_KO)) L.push(`| ${KIND_KO[k]} | ${st.byKind[k] || 0} |`);
   L.push(`| 세션 중 VM 관련 | ${st.vmSessions} |`, `| 세션의 VM 파일 수정(Edit, Write) | ${st.vmEdits} |`, `| 변경 기록의 미확인 항목 | ${st.unverified} |`, `| 백업 파일(저장소 / 설치 폴더) | ${st.bakRepo} / ${st.bakInstalled} |`, `| 기간 | ${st.firstDate} ~ ${st.lastDate} |`, '');
@@ -604,7 +604,7 @@ async function summarize(week, force) {
   const inF = path.join(histDir(), `summary_${week}.in.json`); writeJson(inF, brief);
   const rel = path.relative(P().root, inF).replace(/\\/g, '/');
   const prompt = [
-    `Vibe_Manager(VM) 작업 이력 ${week} ~ ${to} 주간 ${items.length}건을 주제별로 정리한다. 파일을 고치지 않는다(읽기 전용).`,
+    `VIBEMATE(VM) 작업 이력 ${week} ~ ${to} 주간 ${items.length}건을 주제별로 정리한다. 파일을 고치지 않는다(읽기 전용).`,
     `입력 파일: ${rel} (항목 = id, kind, date, area, title, ask(사용자 지시 원문), files, unverified).`,
     '할 일: ① 같은 목적의 항목을 주제로 묶는다 ② 주제마다 무엇을 왜 바꿨는지 2~3문장 ③ 같은 지시가 되풀이된 지점과 같은 곳을 여러 번 고친 지점을 찾는다 ④ 확인이 안 끝난 항목을 모은다.',
     '근거는 입력 파일의 id 만 쓴다. 입력에 없는 사실, 추측, 평가 문구를 쓰지 않는다. 문장은 개조식(~함, ~임)으로 쓰고 수식어를 넣지 않는다.',

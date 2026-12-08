@@ -24,7 +24,9 @@ document.addEventListener('mouseout',function(e){if(cur&&(!e.relatedTarget||!cur
 // html 에 한 번만 넣음(</head> 앞 CSS, </body> 앞 JS). 이미 있으면 그대로. 웹뷰 보안 정책(CSP)에 nonce 가 있으면 같은 nonce 를 붙임
 function inject(html) {
   let h = String(html || ''); if (!h || h.includes('id="vmtip-js"')) return h;
-  const nm = /<script[^>]*\snonce="([^"]+)"/.exec(h); const js = nm ? JS.replace('<script id="vmtip-js">', `<script id="vmtip-js" nonce="${nm[1]}">`) : JS;
+  // 2026-12-07 사용자 지시: 빈 공간 더블클릭 = 맨 밑 ↔ 맨 위 스크롤(dblscroll.js)도 같은 자리에 넣음
+  const JS2 = JS + require('./dblscroll').JS;
+  const nm = /<script[^>]*\snonce="([^"]+)"/.exec(h); const js = nm ? JS2.replace('<script id="vmtip-js">', `<script id="vmtip-js" nonce="${nm[1]}">`).replace('<script id="vmdbl-js">', `<script id="vmdbl-js" nonce="${nm[1]}">`) : JS2;
   const sm = /<style[^>]*\snonce="([^"]+)"/.exec(h); const css = sm ? CSS.replace('<style id="vmtip-css">', `<style id="vmtip-css" nonce="${sm[1]}">`) : CSS;
   h = /<\/head>/i.test(h) ? h.replace(/<\/head>/i, css + '</head>') : css + h;
   h = /<\/body>/i.test(h) ? h.replace(/<\/body>(?![\s\S]*<\/body>)/i, js + '</body>') : h + js;

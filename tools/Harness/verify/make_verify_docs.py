@@ -5,7 +5,7 @@
 입력  Doc/verify/<ID>/verify_ledger.csv (ledger.py → judge.py 판정 반영본)
 산출  Doc/UI_CHECKLIST/<ID>_<화면명>_CheckList_v<N>.xlsx    (2026-10-28 정합검증서 → CheckList · 폴더 = harness.json paths.checklistDir, 기본 Doc/UI_CHECKLIST)
       Doc/UI_CHECKLIST/<ID>_<화면명>_ActionItemList_v<N>.xlsx ← 보완 적용(P6) 전에 사용자가 확인하는 목록
-      Doc/verify/<ID>/fixlist.csv                         ← 보완 실행기(Vibe_Manager 🩹·🛠️·🧯)가 읽는 기계용 사본
+      Doc/verify/<ID>/fixlist.csv                         ← 보완 실행기(VIBEMATE 🩹·🛠️·🧯)가 읽는 기계용 사본
 버전 N 은 기존 파일 다음 번호(덮어쓰지 않음 · old/ 와 이전 위치 Doc/화면분석서 의 '정합검증서' 번호까지 이어서). 새 버전을 만들면 같은 화면의 이전 버전은
   Doc/UI_CHECKLIST/old/ 로 옮긴다(이전 위치 Doc/화면분석서 의 정합검증서·보완대상 포함 — tools/Docs/doc_archive.py). 보완 범위 = --scope 또는 tools/Harness/harness.json repairScope(기본 DB_ONLY).
 
@@ -1274,7 +1274,7 @@ def main():
             s0.append([f"실행 모드: E2E 생략 재판정 ({_rm.get('at')}) — E2E 행은 직전 실행 결과"])
     except (OSError, ValueError):
         pass
-    s0.append([f'작업 모드 repairScope = {scope}  (tools/Harness/harness.json · Vibe_Manager 환경설정 🧭 작업 모드에서 변경)'])
+    s0.append([f'작업 모드 repairScope = {scope}  (tools/Harness/harness.json · VIBEMATE 환경설정 🧭 작업 모드에서 변경)'])
     s0.append(['DB_ONLY(DB MODE): DB 객체·메타만 적용, 화면 FE 는 가이드 / DB_FE(UI/DB MODE): 화면 FE 까지 적용 / 공통 컴포넌트는 항상 가이드만 / 검사 항목·판정은 모드와 무관'])
     s0.append(['종결 근거: 보완 후 해결로 인정하는 조건은 각 행의 "종결 근거" 열 — 기계 재판정(E2E·정적·메타·DB) 또는 사람 판정만 인정, 보완 세션의 자기 보고는 인정하지 않음'])
     s0.append([])

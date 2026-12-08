@@ -568,3 +568,87 @@ Doc/vm_multi_project/p4/root_usage.csv 238파일 1,578행 중 미정 571행. rec
 | K3 P11 AS-IS 의존 코드 82개 파일 대상 아님 처리 | 맥락 해석기 stageApplies 한 곳에서 대상 아님을 반환. 82개 파일은 고치지 않음 | 251줄 'P3 AS-IS 의존 Y 코드 82개 파일은 P11 에서 다룸', spec_code_deferred.csv 82행. 플랜 505줄 '대상 아님 행이 미검증으로 세지지 않음' | stageApplies 줄 삭제, 82개 파일을 spec_draft 대상으로 옮김 |
 | K4 P11 사람 확정 전 행 표시 | 시험에서만 '시험용 자동 확정'으로 표시. 실프로젝트는 사람 확정 전 행을 미확정으로 둠 | 시험 프로젝트는 확정할 담당자가 없음. 표시를 구분해야 실프로젝트 확정 건수에 섞이지 않음 | '시험용 자동 확정' 표시 줄 삭제, 해당 행을 미확정으로 되돌림 |
 | K5 신규 프로젝트에서 TO-BE 산출물이 아직 없을 때 종료 코드(개선안 20261205161955_SELF, 17:57) | 종전 종료 코드 유지. row_probe 3(원장 없음), pattern_coverage 1(자동 기대 행 보고서 없음), make_ui_test_sheet 1(CheckList 없음), facts_popup_accounts 2(인자 부족). AS-IS 원천이 없어서 난 오류만 '대상 아님' 종료 코드 0 으로 바꿈 | 4개 도구가 멈추는 원인은 TO-BE 원장, CheckList 미생성이라 AS-IS 단계와 무관함. row_probe 종료 코드 3 은 checklist_run.py, session_work_scan.py 가 '원장 없음'으로 나눠 읽음. 시험 프로젝트 17:56 실측: AS-IS 원인 오류 0, 위 4건만 0 아닌 종료 | 4개 도구 main 에 ASIS_NA 일 때 입력 없음이면 '대상 아님' 1줄과 종료 코드 0 을 넣음 |
+
+
+## VMO JARVIS 모드 이름 ORBIT 으로 바꿈 (2026-12-07 10:27)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 |
+|---|---|---|---|
+| N25 바꾸는 범위 | 현재 VM 코드, 시험 20개 파일의 JARVIS, Jarvis, 자비스를 ORBIT 계열로 바꿈. orch-jarvis.js → orch-orbit.js, t_orch_jarvis.js → t_orch_orbit.js. 단추 글자 Jarvis → Orbit | 사용자 지시 'JARVIS 용어를 모두 ORBIT 으로 변경' | Temp/vmacheck/rename_bak 사본으로 덮고 git mv 를 되돌림 |
+| N26 그대로 둔 기록 | CHANGELOG.md(91건), WORKLOG.md(64건), 백업본(.bak), 실행 기록(.vibe/orch 이력, 사건), 계획 문서 이름 Doc/VMO_JARVIS_MODE_PLAN_20261202.md | 지난 시각의 기록이라 고치면 기록과 실제가 달라짐. 계획 문서 이름은 코드 주석 3곳이 경로로 가리킴 | 바꾸려면 같은 스크립트에 대상 추가 |
+| N27 사용자 원문 | user_rules.json 의 사용자 지시 원문, t_wb_free.js 의 지난 프롬프트 예문은 그대로. user_rules.json 안 파일 경로 82곳만 orch-orbit.js 로 | 원문 인용은 고치지 않음(문장 규칙). 경로는 자가진단이 파일을 찾는 값이라 바꿈 | rename_bak/user_rules.json 으로 덮음 |
+| N28 내부 이름 jv | 화면 요소 이름, 상태 값(jv 로 시작하는 이름, 보기 방식 저장 값 'jv')은 그대로 | 저장된 보기 방식 값과 맞물려 바꾸면 다시 로드 뒤 일반 모드로 돌아감. 화면에 보이지 않음 | 해당 없음 |
+| N29 프롬프트 분류 | 분류 이름 자비스·상황판 → ORBIT·상황판(분류 규칙, AI 보정 31건, 목록 파일 2개). 찾는 말에는 옛 이름 자비스, JARVIS 를 남김 | 지난 글이 옛 이름으로 적혀 있어 빼면 분류에서 빠짐 | rename_bak 의 prompt_catalog.py, ai_fix.json, catalog.json, pick.json 으로 덮음 |
+
+
+## BATCH JOB 사람 결정 팝업에 설명과 선택지 목록 (2026-12-07 10:40)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 |
+|---|---|---|---|
+| N30 사람 승인 대상 개선안의 권장 | 승인을 권장으로 표시. 선택지 승인, 반려, 나중에마다 고르면 하는 일 1줄 | 개선안은 VMO 가 고칠 일로 올린 것이고, 반려는 할 일 없는 안에만 쓴다는 상시 지시(2026-12-03) | orch-decide.js propView 의 rec 를 빼면 권장 표시 없음 |
+| N31 결정 질문 선택지 출처 | 범위 확정 때 AI 가 options(선택지, 고르면 하는 일)와 rec(권장 번호)를 함께 적게 지시문을 바꿈. 이미 만들어진 질문(선택지 없음)은 권장안 1개 + 나중에 | 지금 저장된 질문에는 선택지가 없음. 새 BATCH JOB 부터 목록이 나옴 | orch-batch.js 지시문의 options 문장 삭제 |
+| N32 열린 VM 창이 없을 때 | VS Code 알림을 창 안 대화 상자(modal)로 바꾸고 설명 표와 선택지 설명을 함께 보임 | 일반 알림은 설명 줄을 보이지 못함 | extension.js 의 modal, detail 인자 삭제 |
+
+## ORBIT 모드 왼쪽 위 지금 실행 중 칸 숨김 (2026-12-08 09:28)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 |
+|---|---|---|---|
+| N33 재개 대기 카드만 남은 경우 | 실행 중 카드 0개면 칸을 숨김. 창 다시 로드로 끊긴 체인의 재개 대기 카드는 세지 않음 | 요청 문구가 '작업중인 목록이 없으면'이고 재개 대기는 지금 도는 작업이 아님. 재개 대기는 VMO 상황판과 VMU 재개 띠에서 그대로 보임 | orchestra.js aRun 의 runidle 판정 줄을 재개 대기 카드 넣은 뒤로 옮김 |
+
+## 긴 대화 알림 진행 중 제외, 보류, 지우기, 새 세션 (2026-12-08 09:47)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 |
+|---|---|---|---|
+| N34 작업 진행 중 판정 | 마지막 응답이 끝나지 않았거나(end_turn 아님) 작업 목록에 남은 항목이 있으면 진행 중. 기록이 30분 동안 안 바뀌면 중지로 보고 다시 대상에 올림 | 남은 목록이 그대로 남은 채 멈춘 세션이 영영 알림에 안 뜨는 일을 막음 | harness.json orch.longSessIdleMin 값으로 분 조정 |
+| N35 데스크톱, VS Code 지우기 | /clear 를 복사하고 안내만 함. 사람이 그 대화에 붙여 넣고 보냄 | 앱 밖에서 다른 앱 대화에 글을 보낼 방법이 없음 | workbench.js orch:longClear 의 데스크톱 분기 삭제 |
+| N36 VMA, VMU 새 세션 | 새 VMA 창을 열고, 이전 창 세션은 하루 보류 | 이전 창이 그대로 남아 같은 세션이 1분 뒤 다시 알림에 뜸 | workbench.js 의 ms: 24 * 3600000 줄 삭제 |
+| N37 ORBIT 팝업 모두 나중에 | 긴 대화 줄은 1시간 보류로 처리 | 보류 단추와 같은 동작이어야 1시간 뒤 다시 확인됨 | orchestra.js all 함수의 longAct 호출 삭제 |
+
+## VMA, VMU 자동 압축 (2026-12-08 09:57)
+
+| 항목 | 선택 | 근거 | 되돌리는 방법 |
+|---|---|---|---|
+| N38 압축 기준 | 마지막 맥락 300,000 토큰 이상이면 글을 보내기 전에 /compact | 긴 대화 알림 기준(harness orch.longSessTokens 300000)과 같게 맞춤. Claude Code 자체 압축은 약 96만 토큰(데스크톱 실측)에서만 돎 | VM 설정 autoCompactTokens 값 변경, 0 = 끔 |
+| N39 압축 실패 때 | 안내 1줄 뒤 압축 없이 원래 글을 보냄 | 압축 실패로 사용자 글이 안 나가면 작업이 멈춤 | workbench.js askClaudeCore 앞 압축 분기의 next() 호출 조건 변경 |
+
+## N40 (2026-12-08 10:10) VMO 긴 대화 알림 VMA 새 세션 = 새 VMA 창
+- 항목: VMA 줄에서 새 세션을 누르면 열린 VMA 를 앞으로 가져오기만 함
+- 선택: open(wb.api, { free: true, fresh: true }) 로 빈 새 VMA 창을 엶. 이전 창과 대화는 그대로 둠
+- 근거: workbench.js open() 4352줄, fresh 가 없으면 열린 같은 종류 창을 reveal 하고 끝남. 10:04:51 longsess.new 기록은 있으나 새 창 없음
+- 되돌리는 방법: workbench.js 4903줄 fresh: true 제거
+
+## N41 (2026-12-08 11:44) VMA, VMU 자동 압축 기준과 맥락 사용률 갱신
+- 항목: 자동 압축이 300,000 토큰(맥락 기준의 75%)에서 실행됨, 응답 중에는 맥락 사용률이 갱신 안 됨
+- 선택: autoCompactTokens 기본값을 없애 맥락 기준 400,000 의 90% = 360,000 에서 압축. 응답마다 받은 토큰 수(하위 에이전트 응답 제외)로 도넛을 바로 갱신
+- 근거: workbench.js ctxLimits 는 autoCompactTokens 가 비어 있을 때만 90% 로 계산함. package.json 기본값 300000 이 늘 있어 90% 계산을 건너뜀. 도넛 갱신은 세션 바뀜, 응답 끝 두 곳뿐이었음
+- 되돌리는 방법: package.json autoCompactTokens 에 "default": 300000 다시 넣음. workbench.js 1518줄 usage 갱신 1줄 지움
+
+## N42 (2026-12-08 13:04) VMO 지금 실행 중의 자가진단 카드가 끝난 뒤에도 남음
+- 항목: 12:37:37 S17 점검(1.1초) 뒤 자가진단 카드가 21분 넘게 실행 중으로 보임
+- 선택: VMO 개선안으로 올리지 않고 이 VMA 대화에서 바로 고침. 2분 동안 알림이 없으면 창이 지금 상태를 다시 받음(1분에 1번). 실행 중이면 카드 유지, 끝났으면 지움
+- 근거: AI 사용량 96%(기준 90%)라 VMO 자동 반영이 멈춰 있어 개선안이 바로 반영되지 않음. S2 한 항목이 144초(12-07 10:07:36) 걸린 기록이 있어 큰 그림 점검 카드처럼 2분만으로 지우면 실제 실행 중 카드도 사라짐
+- 되돌리는 방법: orchestra.js 1318줄과 위 주석 1줄, workbench.js 4851줄 orch:selfGet 1줄 지움
+
+## N43 (2026-12-08 14:55) VMO PULSE 회전 멈춘 채 풀리지 않음
+- 항목: PULSE 보기에서 구와 메뉴 궤도가 돌지 않음
+- 선택: 마우스 올림 멈춤은 마우스가 단추 위에 없으면 풂. 잡기가 놓기 없이 풀리면 끌기 끝으로 보고 다시 돌림. 설치 폴더에 바로 복사함
+- 근거: Edge 시험에서 설치본은 마우스 올림 표시만 남은 상태, 잡기만 풀린 상태 둘 다 회전이 멈춘 채 마우스를 움직여도 다시 돌지 않음. 고친 코드는 같은 상태에서 1.5초 안에 다시 돎. 실제 VMO 창이 어느 상태였는지는 미확인
+- 되돌리는 방법: orch-orbit.js 377줄과 위 주석 1줄, 639~640줄 두 줄을 지우고 pointercancel 한 줄(drag = null; stage.classList.remove('drag'))로 되돌린 뒤 node scripts/sync_install.js orch-orbit.js
+
+## N44 (2026-12-08 15:05) VMO PULSE 마우스를 가만히 두면 회전 멈춤
+- 항목: N43 반영과 14:58 창 다시 로드 뒤에도 PULSE 가 돌지 않음
+- 선택: 마우스 올림 멈춤을 마우스를 움직여 단추 위에 있을 때만 검. 돌던 단추가 가만히 있는 커서 밑으로 지나가면 멈추지 않음
+- 근거: Edge 시험에서 마우스를 PULSE 위 6곳에 가만히 두면 3곳이 2.4초, 8.9초, 19.4초 뒤 멈추고 마우스를 움직일 때까지 계속 멈춤. 고친 뒤 6곳 20초 동안 멈춤 0곳. 마우스를 움직여 단추에 올리면 멈추는 것은 그대로
+- 되돌리는 방법: orch-orbit.js 623줄, 626줄의 pointermove 를 pointerover 로 바꾸고 '!ringHold &&', '!skyHold &&' 를 지움. 위 주석 2줄 지움. node scripts/sync_install.js orch-orbit.js
+
+## N45 (2026-12-08 15:12) VMO PULSE 회전 원인 확인 기록, 상황판 영역 반영
+- 항목: 15:05 창 다시 로드 뒤에도 PULSE 가 돌지 않음. PULSE 객체에 상황판의 긴 대화 알림, Role 진행 현황이 없음
+- 선택: 실제 창의 회전 조건 값을 2초마다 .vibe/orch/pulse_diag.json 에 남기고 바뀔 때 pulse_diag.jsonl 에 쌓음. 알림 객체에 긴 대화 알림을 넣고 Role 진행 현황 객체를 더해 16개로 함. 상황판 칸이 PULSE 에 빠지면 실패하는 시험 t_orbit_board_cover.js 를 둠
+- 근거: Edge 에서는 고친 코드로 회전함(2초 240프레임). 오늘 VMO 화면 오류 기록 0건. 실제 창 값 없이는 원인을 가릴 수 없음. 상황판 11칸 중 Role 진행 현황 1칸이 어느 객체에도 없었음
+- 되돌리는 방법: orch-orbit.js 의 jvTickN, jvDiag 줄과 workbench.js 의 orch:jvDiag case 지움. OBJS 의 rstat 줄, note 의 bLong 지우고 t_orch_orbit.js 객체 수 15 로 되돌림. node scripts/sync_install.js orch-orbit.js workbench.js
+
+## N46 (2026-12-08 15:17) VMO PULSE 회전 원인 확정, 음성 단추 자리
+- 항목: PULSE 가 돌지 않음. PULSE 모드 음성 단추를 제목 VMO 오른쪽으로 옮김
+- 선택: 자동 회전은 움직임 줄이기 설정과 관계없이 돎. 확대 고리, 운석, 블랙홀 움직임은 움직임 줄이기면 그대로 끔. 음성 단추는 PULSE 모드에서 제목 바로 뒤, 일반 모드에서 원래 자리
+- 근거: 실제 창 기록 .vibe/orch/pulse_diag.jsonl 18줄 전부 움직임 줄이기 켜짐, 회전을 막는 다른 조건 0개, 끌기 뒤 그린 횟수 0. Edge 에서 움직임 줄이기를 켜면 설치본은 그린 횟수 0 으로 같은 모습, 고친 코드는 돎. Windows 애니메이션 설정은 켜짐, VS Code 설정에 움직임 줄이기 없음이라 켜진 출처는 미확인
+- 되돌리는 방법: orch-orbit.js tick 의 회전 두 조건에 '!reduce' 다시 넣음, micTop 줄과 호출 지움, t_orch_orbit.js 두 패턴 되돌림. node scripts/sync_install.js orch-orbit.js

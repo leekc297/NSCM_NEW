@@ -1,0 +1,2 @@
+{"day":"2026-12-07","at":"2026-12-07T11:33:22.796Z","hours":24,"sessions":8,"ctx":439757669,"byKind":{"other":{"sessions":5,"resp":5,"ctx":322096},"vmo-check":{"sessions":2,"resp":16,"ctx":1667980},"vm":{"sessions":1,"resp":2017,"ctx":437767593}},"items":["warn:S17|T4","warn:S17|T5"]}
+{"day":"2026-12-08","at":"2026-12-08T05:43:49.507Z","hours":24,"sessions":7,"ctx":38008350,"byKind":{"vm":{"sessions":2,"resp":214,"ctx":37686254},"other":{"sessions":5,"resp":5,"ctx":322096}},"items":["fail:S17|T4"]}

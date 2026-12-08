@@ -19,7 +19,10 @@ let errlog = { note() { } }; try { errlog = require('./orch-errlog'); } catch { 
 const DEF = { memWatch: true, memMin: 5, memCommitHoldPct: 85, orphanMin: 10, dupMin: 30 };
 const NAMES = ['tail.exe', 'python.exe', 'node.exe', 'bash.exe', 'sh.exe', 'cmd.exe', 'powershell.exe', 'pwsh.exe'];
 const EXEMPT = /db_orphan_sessions\.py\b.*--watch/;
-let getPaths = null; let timer = null; let busy = false; let last = null; let raiseFn = null; let manualHold = null;
+// 2026-12-08 사용자 지적('오늘 흐름에 R18 부모가 끝난 프로세스 1건 ... 해결 이 반복'): BE 를 띄운 cmd /c gradlew.bat bootRun 셸(pid 35992)이 10:13 부터 5분마다 알림.
+//   BE java(8080)는 Gradle 데몬 아래에서 떠서 셸 자손이 포트를 듣지 않음 → 서버로 못 알아봄. 서버 띄우는 명령줄 = 제외
+const SERVER_CMD = /gradlew(\.bat)?\b.*\bbootRun\b|\bvite(\.cmd)?\b|\bfe_start\.cmd\b|\basis_iis\.cmd\b|\biisexpress\b|\bnpm(\.cmd)?\s+run\s+(dev|start)\b/i;
+let getPaths = null; let timer = null; let busy = false; let last = null; let raiseFn = null; let manualHold = null; let last0 = null; // last0 = 지난 측정에서 알린 pid(같은 묶음 다시 알리지 않음)
 const P = () => getPaths();
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return d; } };
 function cfg() { const h = readJson(require('./vibe-ctx').harnessFileOf(P()), {}); return Object.assign({}, DEF, (h && h.orch) || {}); }
@@ -64,7 +67,7 @@ function judge(m, hist, now, c, fmin) {
   const inLedger = p => { const r = hist.get(p.pid); return r && Math.abs(r.start - Date.parse(p.start)) < 10000 ? r : null; };
   const underLedger = p => { const r = hist.get(p.ppid); if (!r) return null; const t = Date.parse(p.start); return t >= r.start - 1000 && t <= (r.end || now) + 5000 ? r : null; };
   for (const p of m.procs) {
-    if (!p.orphan || p.listen || serves(p.pid) || EXEMPT.test(p.cmd || '') || !(ageMin(p) >= c.orphanMin)) continue;
+    if (!p.orphan || p.listen || serves(p.pid) || EXEMPT.test(p.cmd || '') || SERVER_CMD.test(p.cmd || '') || !(ageMin(p) >= c.orphanMin)) continue;
     const r = inLedger(p) || underLedger(p);
     if (r && r.keep) continue;
     (r ? out.kill : out.alert).push(Object.assign({ via: r ? r.mod : '' }, p));
@@ -86,6 +89,7 @@ async function tick(o) {
   busy = true;
   try {
     const now = Date.now(); const m = await ((o && o.measure) || measure)(); const orch = path.join(P().vibeDir, 'orch');
+    const prev = last0 || readJson(path.join(orch, 'mem_state.json'), {}) || {}; // 덮어쓰기 전에 지난 알림 pid 를 읽음(창 다시 로드 뒤에도 같은 묶음 안 알림)
     if (!m) { last = { at: nowLocal(now), ok: false, hold: false, why: '측정 실패' }; return last; }
     const j = judge(m, reg.history(now - 14 * 86400000), now, c, freeMin());
     const killed = [];
@@ -98,8 +102,13 @@ async function tick(o) {
     try { fs.writeFileSync(path.join(orch, 'mem_state.json'), JSON.stringify(last, null, 2), 'utf8'); } catch (e) { errlog.note('orch-mem', 'state', e); }
     const say = raiseFn || (() => null);
     if (j.hold) say('R18', { notice: true, ruleName: 'PC 메모리 부족', sig: 'R18|hold', title: `PC 메모리 부족. ${j.why}. VMO 자동 AI 작업 멈춤(직접 지시는 진행)`, detail: `상위 프로그램 ${m.top} · 측정 ${last.at}` });
-    if (j.alert.length) say('R18', { notice: true, ruleName: 'PC 메모리 부족', sig: 'R18|orphan', title: `부모가 끝난 프로세스 ${j.alert.length}건(VM 원장에 없음, 자동 종료 안 함)`, detail: j.alert.slice(0, 20).map(short).join('\n'), evidence: { pids: j.alert.map(p => p.pid) } });
-    if (j.dupAlert.length) say('R18', { notice: true, ruleName: 'PC 메모리 부족', sig: 'R18|dup', title: `같은 명령으로 도는 프로세스 중복 ${j.dupAlert.length}건(VM 원장에 없음)`, detail: j.dupAlert.slice(0, 20).map(short).join('\n'), evidence: { pids: j.dupAlert.map(p => p.pid) } });
+    // 같은 pid 묶음은 한 번만 알림(새 pid 가 생기면 다시). 종전 = 5분마다 새 알림 → 오늘 흐름에 '해결' 반복
+    const seen = k => new Set((prev[k] || []).map(Number));
+    const fresh = (list, k) => { const s = seen(k); return list.some(p => !s.has(Number(p.pid))); };
+    last.alertPids = j.alert.map(p => p.pid); last.dupPids = j.dupAlert.map(p => p.pid); last0 = { alertPids: last.alertPids, dupPids: last.dupPids };
+    try { fs.writeFileSync(path.join(orch, 'mem_state.json'), JSON.stringify(last, null, 2), 'utf8'); } catch (e) { errlog.note('orch-mem', 'state', e); }
+    if (j.alert.length && fresh(j.alert, 'alertPids')) say('R18', { notice: true, ruleName: 'PC 메모리 부족', sig: 'R18|orphan', title: `부모가 끝난 프로세스 ${j.alert.length}건(VM 원장에 없음, 자동 종료 안 함)`, detail: j.alert.slice(0, 20).map(short).join('\n'), evidence: { pids: j.alert.map(p => p.pid) } });
+    if (j.dupAlert.length && fresh(j.dupAlert, 'dupPids')) say('R18', { notice: true, ruleName: 'PC 메모리 부족', sig: 'R18|dup', title: `같은 명령으로 도는 프로세스 중복 ${j.dupAlert.length}건(VM 원장에 없음)`, detail: j.dupAlert.slice(0, 20).map(short).join('\n'), evidence: { pids: j.dupAlert.map(p => p.pid) } });
     return last;
   } catch (e) { errlog.note('orch-mem', 'tick', e); return null; } finally { busy = false; }
 }

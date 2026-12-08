@@ -1,0 +1,38 @@
+{
+ "at": "2026-12-08T05:43:49.507Z",
+ "items": [
+  {
+   "level": "fail",
+   "what": "같은 읽기, 명령 반복 30번(경고 3번 연속)",
+   "detail": "편집 없이 같은 Read, Bash, Grep 을 다시 부름. 많은 것 Bash cd /c/Projects/NSCM/tools/VibeManager; E=~/.vscode/exte 11번 / Bash cd /c/Projects/NSCM/tools/VibeManager; ext=~/.vscode/ex 7번 / Bash cd /c/Projects/NSCM/tools/VibeManager; sed -n #,#p orch 2번 / Bash cd /c/Projects/NSCM/tools/VibeManager; python - <<'EOF' 2번 / Bash cd /c/Projects/NSCM/tools/VibeManager; timeout # node t 2번. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
+   "key": "S17|T4",
+   "escalated": 3
+  }
+ ],
+ "info": {
+  "hours": 24,
+  "sessions": 7,
+  "ctx": 38008350,
+  "byKind": {
+   "vm": {
+    "sessions": 2,
+    "resp": 214,
+    "ctx": 37686254
+   },
+   "other": {
+    "sessions": 5,
+    "resp": 5,
+    "ctx": 322096
+   }
+  },
+  "bigResults": 2,
+  "firstMed": 0,
+  "firstN": 0,
+  "sameCalls": 30,
+  "cacheBreaks": 2,
+  "skipped": [
+   "0af975be-1a48-4038-8fc6-fd8238bd28a7.jsonl 303MB"
+  ],
+  "ms": 876
+ }
+}

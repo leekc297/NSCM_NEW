@@ -41,7 +41,7 @@ chk('⑧ 체인 보드 = 테두리, 배경, 빛 없음, 단계 카드 세로 줄
   chk('⑨ VMU 고정 프롬프트 = VMA 와 같은 눌린 모양', /body\.vmu \.ccpin>\.ccpb\{[^}]*inset 0 3px/.test(hu)); }
 // 2026-12-04 사용자 지시 '상단 고정 프롬프트를 HISTORY 옆에 1ROW 3D 눌림 박스로 이동'
 chk('⑩ VMA 탭 줄 History 바로 옆 고정 프롬프트 상자', /<span>History<\/span><\/button><span class="ccpin tpin" id="ccPin" hidden[^>]*><span class="ccpb"><\/span><\/span><span id="dtabs">/.test(hv));
-chk('⑩ VMU 탭 줄 Log 탭 오른쪽에 같은 상자(12-04 VMU 적용, 11:1x 사용자 지시 Log 오른쪽)', /<span>Log<\/span><\/button><span class="ccpin tpin" id="ccPin" hidden[^>]*><span class="ccpb"><\/span><\/span><span id="busy">/.test(hu) && (hu.match(/id="ccPin"/g) || []).length === 1 && (hv.match(/id="ccPin"/g) || []).length === 1 && /  setTimeout\(\(\)=>\{try\{ccPinSch\(\);\}catch\(_\)\{\}\},0\);/.test(hu));
+chk('⑩ VMU 탭 줄 Log 탭 오른쪽에 같은 상자(12-04 VMU 적용, 11:1x 사용자 지시 Log 오른쪽)', /<span>Log<\/span><\/button><span id="dtabsR"><\/span><button class="rtb" id="flowGo"[^>]*>.*?<span>FLOW<\/span><\/button><span class="ccpin tpin" id="ccPin" hidden[^>]*><span class="ccpb"><\/span><\/span><span id="busy">/.test(hu) /* 12-07 사용자 'FLOW 진척의 경우 LOG 오른쪽에 표기': Log, FLOW, 고정 프롬프트 상자 순 */ && (hu.match(/id="ccPin"/g) || []).length === 1 && (hv.match(/id="ccPin"/g) || []).length === 1 && /  setTimeout\(\(\)=>\{try\{ccPinSch\(\);\}catch\(_\)\{\}\},0\);/.test(hu));
 // 2026-12-04 사용자 지시 '동작 스피너(이중 진자)를 VMU 에도', 'CONSOLE 글꼴 크기, 굵기, 윤곽을 VMU 에도'
 { const cu = hu.slice(0, hu.indexOf('</style>'));
   chk('⑮ VMU 도 상단 이중 진자 숨김, 진행 줄 ✻ 자리에 같은 그림', css.includes('\n#busy .dpend{display:none}') && !css.includes('body.vma #busy .dpend{display:none}') && hv.includes("r.sp.appendChild(DPSVG?DPSVG:el('span','ccst','✻'));"));
@@ -105,4 +105,6 @@ const boxRule = css.lastIndexOf('body.vma .ccio,body.vma .ccpre,body.vma .ccdiff
 chk('⑤ Bash IN/OUT, Edit 좌우 상자 글자 = 10px(앞 11px 규칙보다 뒤)', boxRule > css.indexOf('body.vma .ccio,body.vma .ccpre,body.vma .ccdiff,body.vma .ccsub'));
 // 2026-12-04 13:19 사용자 지시 '이중진자의 동그라미 사이즈와 선 두께를 지금의 반으로': 선 1.4 → .7(상단, 진행 줄 둘 다)
 { const w = require('fs').readFileSync(path.join(dir, 'workbench.js'), 'utf8'); chk('⑯ 이중진자 선 두께 .7(1.4 의 반), 1.4 남은 곳 없음', w.includes('#busy .dpend line{stroke:currentColor;stroke-width:.7;') && w.includes('.ccsp .dpend line{stroke:currentColor;stroke-width:.7;') && !/\.dpend line\{[^}]*stroke-width:1\.4/.test(w)); }
+// 2026-12-07 사용자 지시 '이중진자운동 아이콘을 지금의 1.5배 정도': 진행 줄 그림 18px → 27px, 18px 남은 곳 없음
+{ const w = require('fs').readFileSync(path.join(dir, 'workbench.js'), 'utf8'); chk('⑰ 진행 줄 이중진자 27px(18px 의 1.5배), vertical-align -9px', w.includes('.ccsp .dpend{display:inline-block;width:27px;height:27px;overflow:visible;vertical-align:-9px;') && !/\.ccsp \.dpend\{[^}]*width:18px/.test(w)); }
 console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);

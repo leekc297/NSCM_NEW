@@ -230,7 +230,7 @@ def draft(a, FX):
     if 'goal.vm' not in FX['facts']:  # 목표, 가정 없이 부르면 기본 가정값으로 채움
         estimates(FX, {})
     f = FX['facts']; menus = FX['menus']; K = lambda k: {'fact': k}
-    cover = {'kind': 'cover', 'title': 'Vibe Manager', 'subtitle': 'GSCM → NSCM 전환 자동화 도구', 'tag': AUD[a]}
+    cover = {'kind': 'cover', 'title': 'VIBEMATE', 'subtitle': 'GSCM → NSCM 전환 자동화 도구', 'tag': AUD[a]}
     kpi = {'kind': 'kpi', 'title': '한 화면에서 분석, 개발, 검증, 보완까지 이어서 실행함', 'kpis': [K('menu.items'), K('vmw.jobs'), K('out.checklist_screens'), K('vmo.applied')]}
     why = {'kind': 'columns', 'title': '화면 수작업 전환은 누락과 재작업을 만듦', 'left': {'head': '과제', 'items': ['AS-IS 화면 로직, SP, 메시지 누락', '화면마다 다른 개발 방식', '검증 결과를 사람이 모아 정리']},
            'right': {'head': 'VM 방식', 'items': ['AS-IS 사실을 먼저 추출해 기준 원장으로 씀', '규칙 문서와 실행 hook 으로 같은 방식 강제', 'CheckList 로 AS-IS 대조 판정 자동화']}}
@@ -241,7 +241,7 @@ def draft(a, FX):
            'kpis': [K('vmo.incidents'), K('vmo.proposals'), K('vmo.applied')]}
     outs = {'kind': 'kpi', 'title': '산출물을 같은 규칙으로 만듦', 'kpis': [K('out.analysis'), K('out.design'), K('out.user_manual'), K('out.ops_manual')]}
     nxt = {'kind': 'list', 'title': '다음 계획', 'items': ['작성 필요(AI 단계): 다음 계획']}
-    end = {'kind': 'closing', 'title': 'Q&A', 'subtitle': 'Vibe Manager ' + str(f.get('vm.version', {}).get('v', ''))}
+    end = {'kind': 'closing', 'title': 'Q&A', 'subtitle': 'VIBEMATE ' + str(f.get('vm.version', {}).get('v', ''))}
     agenda = {'kind': 'agenda', 'title': '목차', 'items': []}
     purpose = {'kind': 'cards', 'title': '목적: 웹 개발자가 아닌 사람도 웹 화면을 만듦', 'cards': [
         {'head': '누가', 'items': ['웹 개발자가 아닌 일반 사용자', 'Vibe 도구(VM)로 웹 화면 개발']},
@@ -270,7 +270,7 @@ def draft(a, FX):
     for s in sl:
         if s['kind'] == 'agenda':
             s['items'] = [x['title'] for x in sl if x['kind'] == 'section'] or [x['title'] for x in sl if x['kind'] not in ('cover', 'agenda', 'closing')][:8]
-    return {'audience': a, 'title': 'Vibe Manager 소개', 'slides': [dict(s) for s in sl]}
+    return {'audience': a, 'title': 'VIBEMATE 소개', 'slides': [dict(s) for s in sl]}
 
 
 # ───────────────────────── 검사 ─────────────────────────
@@ -404,7 +404,7 @@ class Deck:
         self.rect(s, Inches(0.6), Inches(1.5), Inches(1.2), Inches(0.05), TEAL)
         if sl.get('lead'):
             self.text(s, Inches(0.6), Inches(1.65), Inches(12.1), Inches(0.5), sl['lead'], 14, SUB)
-        self.text(s, Inches(9.5), Inches(7.0), Inches(3.4), Inches(0.3), f'Vibe Manager  |  {self.n}', 10, SUB, False, 'r')
+        self.text(s, Inches(9.5), Inches(7.0), Inches(3.4), Inches(0.3), f'VIBEMATE  |  {self.n}', 10, SUB, False, 'r')
         return s
 
     def body_top(self, sl):
@@ -608,7 +608,7 @@ def render_html(c, FX, path):
             tb = sl.get('table') or {}
             b = '<table><tr>' + ''.join(f'<th>{e(x)}</th>' for x in tb.get('columns', [])) + '</tr>' + ''.join('<tr>' + ''.join(f'<td>{e(x)}</td>' for x in r) + '</tr>' for r in tb.get('rows', [])) + '</table>'
         lead = f'<p style="font-size:1.3vw;color:#6B7280;margin-bottom:1.4vw">{e(sl.get("lead"))}</p>' if sl.get('lead') else ''
-        out_.append(f'<section class="s"><div class="sec">{e(sec)}</div><h1>{e(sl.get("title"))}</h1><div class="bar"></div>{lead}{b}<div class="pg">Vibe Manager | {n}</div></section>')
+        out_.append(f'<section class="s"><div class="sec">{e(sec)}</div><h1>{e(sl.get("title"))}</h1><div class="bar"></div>{lead}{b}<div class="pg">VIBEMATE | {n}</div></section>')
     js = "let i=0;const S=[...document.querySelectorAll('.s')];const go=k=>{S[i].classList.remove('on');i=Math.max(0,Math.min(S.length-1,k));S[i].classList.add('on')};S[0].classList.add('on');document.onkeydown=ev=>{if(['ArrowRight','PageDown',' '].includes(ev.key))go(i+1);if(['ArrowLeft','PageUp'].includes(ev.key))go(i-1)};document.onclick=()=>go(i+1);"
     doc = f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>{e(c.get("title"))}</title><style>{css}</style></head><body>{"".join(out_)}<script>{js}</script></body></html>'
     os.makedirs(os.path.dirname(path), exist_ok=True)

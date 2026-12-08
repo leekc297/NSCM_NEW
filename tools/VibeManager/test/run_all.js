@@ -1,7 +1,7 @@
 // VM 시험 전체 실행기 — test/t_*.js 를 돌려 파일별 결과를 모은다(자가진단 S2 · 개선안 반영 게이트가 쓴다)
 //   사용: node test/run_all.js [VibeManager 폴더] [--json] [--only t_orch_watch,t_orch_errlog]
 //   실제 Claude 를 부르는 시험(t_orch_agent_real · t_orch_agent_diag)은 돌리지 않는다.
-//   판정: 종료코드 0 이고 'FAIL ' 로 시작하는 줄 · 'SOME FAIL' · 'LOAD_FAIL' 이 없으면 통과. 마지막 줄 = RESULT <JSON>
+//   판정: 종료코드 0 이고 'FAIL ' 로 시작하는 줄 · 'SOME FAIL' · 'LOAD_FAIL' 이 없으면 통과. 마지막 줄 = --json 이면 RESULT <JSON>, 아니면 RESULT_FILE <JSON 파일 경로>(2026-12-08)
 //   2026-12-02 개선안 20261201043355_SELF_2: 환경변수 VM_TEST_PAR(기본 4, 시작 때 남은 메모리 3072MB 미만이면 1)만큼 동시에 돌림.
 //     직전 실행에서 오래 걸린 시험을 먼저 시작함(직전 기록 없으면 이름순). files 는 이름순. VM_TEST_PAR=1 = 종전 순차 동작
 //     동시 실행에서 실패한 시험은 나머지가 다 끝난 뒤 혼자 다시 돌린 결과로 판정. 다시 돌려 통과하면 parRerun 에 파일과 첫 실패를 남김
@@ -97,6 +97,10 @@ const settle = async (f, t0, rec, solo) => {
     for (const p of out.parRerun) console.log(`PAR  ${p.file}  동시 실행 중 실패, 혼자 다시 돌려 통과  첫 실패: ${(p.first.failLines[0] || `종료 코드 ${p.first.code}`).slice(0, 120)}`);
     console.log(`${out.ok ? 'ALL OK' : 'SOME FAIL'}  파일 ${out.files.filter(x => x.ok).length}/${out.files.length}  PASS ${out.pass}  FAIL ${out.fail}  재실행 ${out.rerun.length}  삭제 ${out.removed.length}  동시 ${out.par}  동시실패 단독통과 ${out.parRerun.length}  ${out.sec}s`);
   }
-  console.log('RESULT ' + JSON.stringify(out));
+  // 2026-12-08 사용자 '토큰을 아끼기 위해서 할수 있는 보완': 사람용 출력(--json 없음)은 RESULT JSON 을 파일로만 남기고 경로 1줄만 보임.
+  //   실측(12-08 06:5x, 지난 7일 세션 기록): run_all 명령 결과 997건이 뒤 응답에서 다시 읽힌 양 29.7M토큰, 그중 500자 넘는 줄(RESULT JSON 한 줄, 252파일 약 60KB)이 든 결과 22.4M.
+  //   사람용 줄(파일별 OK/FAIL, 실패 첫 줄, 예외 끝줄, PAR, 합계)은 그대로. --json(자가진단 S2, 반영 게이트)은 종전대로 RESULT <JSON>
+  if (HUMAN) { const rf = path.join(os.tmpdir(), `vm_run_all_result_${require('crypto').createHash('md5').update(dir.toLowerCase()).digest('hex').slice(0, 12)}.json`); try { fs.writeFileSync(rf, JSON.stringify(out)); console.log('RESULT_FILE ' + rf); } catch { console.log('RESULT ' + JSON.stringify(out)); } }
+  else console.log('RESULT ' + JSON.stringify(out));
   process.exit(out.ok ? 0 : 1);
 })();

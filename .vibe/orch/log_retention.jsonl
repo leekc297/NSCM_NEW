@@ -2,3 +2,4 @@
 {"at":"2026-12-02T15:12:17.793Z","keepDays":7,"bytes":38630356074,"removed":[{"file":"nscm-be/logs/nscm.20261125.log","bytes":38630356074,"why":"로그 날짜 20261125"}],"failed":[]}
 {"at":"2026-12-03T15:00:43.049Z","keepDays":7,"bytes":12338604008,"removed":[{"file":"nscm-be/logs/nscm.20261126.log","bytes":12338604008,"why":"로그 날짜 20261126"}],"failed":[]}
 {"at":"2026-12-04T15:44:51.676Z","keepDays":7,"bytes":7123745389,"removed":[{"file":"nscm-be/logs/nscm.20261127.log","bytes":7123745389,"why":"로그 날짜 20261127"}],"failed":[]}
+{"at":"2026-12-07T15:27:39.795Z","keepDays":7,"bytes":7444749908,"removed":[{"file":"nscm-be/logs/nscm.20261130.log","bytes":7444749908,"why":"로그 날짜 20261130"}],"failed":[]}

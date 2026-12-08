@@ -1,74 +1,28 @@
 {
-  "at": "2026-12-06T12:33:18+09:00",
+  "at": "2026-12-08T15:15:08+09:00",
   "days": 7,
   "code": {
-    "loadedAt": "2026-12-05T15:31:29+09:00",
-    "loadedPid": 43288,
-    "thisPid": 43288,
+    "loadedAt": "2026-12-08T15:13:06+09:00",
+    "loadedPid": 18748,
+    "thisPid": 18748,
     "extDir": "c:\\Users\\LG\\.vscode\\extensions\\marisoft.vibe-manager-2.0.1",
-    "staleFiles": [
-      {
-        "file": "extension.js",
-        "mtime": "2026-12-05T19:06:55+09:00",
-        "mtimeMs": 1796465215786
-      },
-      {
-        "file": "job-runner.js",
-        "mtime": "2026-12-05T19:15:24+09:00",
-        "mtimeMs": 1796465724593
-      },
-      {
-        "file": "orch-sessionwork.js",
-        "mtime": "2026-12-05T19:16:02+09:00",
-        "mtimeMs": 1796465762965
-      },
-      {
-        "file": "vibe-ctx.js",
-        "mtime": "2026-12-05T16:57:12+09:00",
-        "mtimeMs": 1796457432079
-      },
-      {
-        "file": "vibe-merge.js",
-        "mtime": "2026-12-05T17:01:22+09:00",
-        "mtimeMs": 1796457682458
-      },
-      {
-        "file": "vm-project-create.js",
-        "mtime": "2026-12-05T17:35:43+09:00",
-        "mtimeMs": 1796459743831
-      },
-      {
-        "file": "vm-tobe-propose.js",
-        "mtime": "2026-12-05T17:27:36+09:00",
-        "mtimeMs": 1796459256421
-      },
-      {
-        "file": "vm-wizard-panel.js",
-        "mtime": "2026-12-05T17:32:28+09:00",
-        "mtimeMs": 1796459548367
-      },
-      {
-        "file": "workbench.js",
-        "mtime": "2026-12-05T19:07:12+09:00",
-        "mtimeMs": 1796465232971
-      }
-    ],
-    "waitingReload": 9,
-    "waitingOldestAt": "2026-12-05T16:59:06+09:00"
+    "staleFiles": [],
+    "waitingReload": 0,
+    "waitingOldestAt": ""
   },
-  "events": 18991,
-  "firstEventAt": "2026-11-29T12:35:12+09:00",
-  "lastEventAt": "2026-12-06T12:28:19+09:00",
+  "events": 15380,
+  "firstEventAt": "2026-12-01T15:15:17+09:00",
+  "lastEventAt": "2026-12-08T15:14:42+09:00",
   "steps": [
     {
       "key": "S8.checklistRun:--no-docs",
       "actor": "script",
-      "n": 16,
-      "fail": 5,
-      "stopped": 7,
+      "n": 7,
+      "fail": 1,
+      "stopped": 3,
       "stoppedBy": {
         "window": 1,
-        "button": 6,
+        "button": 2,
         "vmo": 0,
         "other": 0
       },
@@ -77,60 +31,12 @@
       "cancel": 0,
       "warn": 0,
       "repairs": 0,
-      "medianSec": 221.3,
+      "medianSec": 4859.6,
       "p90Sec": 17321,
       "waitSec": 0,
-      "netMedianSec": 221.3,
-      "totalSec": 31487.8,
-      "cancelSec": 17122.8
-    },
-    {
-      "key": "분석 내용 작성",
-      "actor": "claude",
-      "n": 37,
-      "fail": 0,
-      "stopped": 0,
-      "stoppedBy": {
-        "window": 0,
-        "button": 0,
-        "vmo": 0,
-        "other": 0
-      },
-      "stoppedOther": [],
-      "stoppedNoBy": [],
-      "cancel": 0,
-      "warn": 0,
-      "repairs": 0,
-      "medianSec": 1241.4,
-      "p90Sec": 1768.1,
-      "waitSec": 21434.8,
-      "netMedianSec": 695.7,
-      "totalSec": 47978.9,
-      "cancelSec": 0
-    },
-    {
-      "key": "UI 설계 내용 작성",
-      "actor": "claude",
-      "n": 37,
-      "fail": 0,
-      "stopped": 0,
-      "stoppedBy": {
-        "window": 0,
-        "button": 0,
-        "vmo": 0,
-        "other": 0
-      },
-      "stoppedOther": [],
-      "stoppedNoBy": [],
-      "cancel": 0,
-      "warn": 0,
-      "repairs": 0,
-      "medianSec": 920.4,
-      "p90Sec": 1469.4,
-      "waitSec": 26099.2,
-      "netMedianSec": 250.4,
-      "totalSec": 35954.2,
-      "cancelSec": 0
+      "netMedianSec": 4859.6,
+      "totalSec": 27254.2,
+      "cancelSec": 13194.3
     },
     {
       "key": "4. 미검증 보완",
@@ -181,52 +87,6 @@
       "cancelSec": 0
     },
     {
-      "key": "UD.prep",
-      "actor": "script",
-      "n": 45,
-      "fail": 4,
-      "stopped": 4,
-      "stoppedBy": {
-        "window": 0,
-        "button": 0,
-        "vmo": 1,
-        "other": 3
-      },
-      "stoppedOther": [
-        {
-          "path": "같은 실행 중지 기록 by 목록 밖",
-          "by": "사용자",
-          "why": "대상 아님: 사용하지 않는 메뉴(USE_YN N)",
-          "screen": "DMF0081",
-          "at": "2026-11-30T14:35:16+09:00"
-        },
-        {
-          "path": "같은 실행 중지 기록 by 목록 밖",
-          "by": "사용자",
-          "why": "대상 아님: 사용하지 않는 메뉴(USE_YN N)",
-          "screen": "SYS0015",
-          "at": "2026-11-30T15:50:01+09:00"
-        },
-        {
-          "path": "같은 실행 중지 기록 by 목록 밖",
-          "by": "사용자",
-          "why": "대상 아님: 사용하지 않는 메뉴. Notice Setup 은 SYS0016",
-          "screen": "SYS0018",
-          "at": "2026-11-30T16:11:42+09:00"
-        }
-      ],
-      "stoppedNoBy": [],
-      "cancel": 0,
-      "warn": 0,
-      "repairs": 0,
-      "medianSec": 3.1,
-      "p90Sec": 6.6,
-      "waitSec": 0,
-      "netMedianSec": 3.1,
-      "totalSec": 173,
-      "cancelSec": 953
-    },
-    {
       "key": "S8.engineGate:--mark",
       "actor": "script",
       "n": 4,
@@ -253,7 +113,7 @@
     {
       "key": "S8.checklistRun:--docs",
       "actor": "script",
-      "n": 6,
+      "n": 5,
       "fail": 0,
       "stopped": 0,
       "stoppedBy": {
@@ -267,11 +127,11 @@
       "cancel": 0,
       "warn": 0,
       "repairs": 0,
-      "medianSec": 169.9,
+      "medianSec": 205.2,
       "p90Sec": 234.1,
       "waitSec": 0,
-      "netMedianSec": 169.9,
-      "totalSec": 854.9,
+      "netMedianSec": 205.2,
+      "totalSec": 720.3,
       "cancelSec": 0
     },
     {
@@ -299,126 +159,6 @@
       "cancelSec": 0
     },
     {
-      "key": "UD.build.analysis",
-      "actor": "script",
-      "n": 37,
-      "fail": 0,
-      "stopped": 0,
-      "stoppedBy": {
-        "window": 0,
-        "button": 0,
-        "vmo": 0,
-        "other": 0
-      },
-      "stoppedOther": [],
-      "stoppedNoBy": [],
-      "cancel": 0,
-      "warn": 0,
-      "repairs": 0,
-      "medianSec": 1.7,
-      "p90Sec": 2.4,
-      "waitSec": 0,
-      "netMedianSec": 1.7,
-      "totalSec": 79.6,
-      "cancelSec": 0
-    },
-    {
-      "key": "UD.build.design",
-      "actor": "script",
-      "n": 37,
-      "fail": 0,
-      "stopped": 0,
-      "stoppedBy": {
-        "window": 0,
-        "button": 0,
-        "vmo": 0,
-        "other": 0
-      },
-      "stoppedOther": [],
-      "stoppedNoBy": [],
-      "cancel": 0,
-      "warn": 0,
-      "repairs": 0,
-      "medianSec": 1.7,
-      "p90Sec": 2.7,
-      "waitSec": 0,
-      "netMedianSec": 1.7,
-      "totalSec": 71.3,
-      "cancelSec": 0
-    },
-    {
-      "key": "UD.check.design",
-      "actor": "script",
-      "n": 37,
-      "fail": 0,
-      "stopped": 0,
-      "stoppedBy": {
-        "window": 0,
-        "button": 0,
-        "vmo": 0,
-        "other": 0
-      },
-      "stoppedOther": [],
-      "stoppedNoBy": [],
-      "cancel": 0,
-      "warn": 0,
-      "repairs": 0,
-      "medianSec": 0.9,
-      "p90Sec": 1.9,
-      "waitSec": 0,
-      "netMedianSec": 0.9,
-      "totalSec": 62.9,
-      "cancelSec": 0
-    },
-    {
-      "key": "UD.check.analysis",
-      "actor": "script",
-      "n": 37,
-      "fail": 0,
-      "stopped": 0,
-      "stoppedBy": {
-        "window": 0,
-        "button": 0,
-        "vmo": 0,
-        "other": 0
-      },
-      "stoppedOther": [],
-      "stoppedNoBy": [],
-      "cancel": 0,
-      "warn": 0,
-      "repairs": 0,
-      "medianSec": 1,
-      "p90Sec": 1.8,
-      "waitSec": 0,
-      "netMedianSec": 1,
-      "totalSec": 44.3,
-      "cancelSec": 0
-    },
-    {
-      "key": "PF.batchVerify",
-      "actor": "script",
-      "n": 1,
-      "fail": 0,
-      "stopped": 0,
-      "stoppedBy": {
-        "window": 0,
-        "button": 0,
-        "vmo": 0,
-        "other": 0
-      },
-      "stoppedOther": [],
-      "stoppedNoBy": [],
-      "cancel": 0,
-      "warn": 0,
-      "repairs": 0,
-      "medianSec": 3.8,
-      "p90Sec": 3.8,
-      "waitSec": 0,
-      "netMedianSec": 3.8,
-      "totalSec": 3.8,
-      "cancelSec": 0
-    },
-    {
       "key": "S8.wlRound:--wl-round",
       "actor": "script",
       "n": 4,
@@ -440,30 +180,6 @@
       "waitSec": 0,
       "netMedianSec": 0.5,
       "totalSec": 2.2,
-      "cancelSec": 0
-    },
-    {
-      "key": "PF.batch",
-      "actor": "script",
-      "n": 1,
-      "fail": 0,
-      "stopped": 0,
-      "stoppedBy": {
-        "window": 0,
-        "button": 0,
-        "vmo": 0,
-        "other": 0
-      },
-      "stoppedOther": [],
-      "stoppedNoBy": [],
-      "cancel": 0,
-      "warn": 0,
-      "repairs": 0,
-      "medianSec": 1.8,
-      "p90Sec": 1.8,
-      "waitSec": 0,
-      "netMedianSec": 1.8,
-      "totalSec": 1.8,
       "cancelSec": 0
     },
     {
@@ -494,20 +210,20 @@
   "waits": [
     {
       "kind": "admit",
-      "started": 5,
+      "started": 2,
       "unfinished": 0,
       "unfinishedLive": 0,
       "unfinishedScreens": [],
-      "gone": 2,
-      "goneSec": 1183,
+      "gone": 0,
+      "goneSec": 0,
       "goneUnknown": 0,
-      "n": 3,
-      "totalSec": 1020,
+      "n": 2,
+      "totalSec": 960,
       "maxSec": 900,
       "gaveUp": 0,
       "topScreens": [
         "SCP0028 900s",
-        "SSP0014 120s"
+        "SSP0014 60s"
       ]
     },
     {
@@ -530,143 +246,12 @@
   ],
   "chains": [
     {
-      "chain": "perfbatch",
-      "label": "⏱ BATCHJOB 속도 점검 쿼리",
-      "n": 1,
-      "ok": 1,
-      "fail": 0,
-      "failRows": [],
-      "stopped": 0,
-      "stoppedBy": {
-        "window": 0,
-        "button": 0,
-        "vmo": 0,
-        "other": 0
-      },
-      "stoppedOther": [],
-      "stoppedNoBy": [],
-      "medianSec": 5.6,
-      "claudeRan": 0,
-      "claudeSkipped": 0,
-      "runsWithoutClaude": 1,
-      "noEnd": 0,
-      "noEndLive": 0,
-      "noEndScreens": [],
-      "cutByReload": 0,
-      "cutScreens": []
-    },
-    {
-      "chain": "uidesign",
-      "label": "📐 UI 설계서",
-      "n": 45,
-      "ok": 37,
-      "fail": 4,
-      "failRows": [
-        {
-          "runId": "DMF0022_1796009841815",
-          "screen": "DMF0022",
-          "failNo": 1,
-          "task": "UD.prep",
-          "why": "[FAIL] DMF0022 UI 캡처 없음. Doc/UserManual/*/captures/DMF0022.png 가 없고 업무 입력의 캡처 파일에서도 찾지 못함. VMW 입력칸 UI 캡처에 이 화면이 든 PPTX, "
-        },
-        {
-          "runId": "DMF0043_02_1796012310413",
-          "screen": "DMF0043_02",
-          "failNo": 1,
-          "task": "UD.prep",
-          "why": "[FAIL] DMF0043_02 UI 캡처 없음. Doc/UserManual/*/captures/DMF0043_02.png 가 없고 업무 입력의 캡처 파일에서도 찾지 못함. VMW 입력칸 UI 캡처에 이 화면이 든 "
-        },
-        {
-          "runId": "DMF0051_1796014333659",
-          "screen": "DMF0051",
-          "failNo": 1,
-          "task": "UD.prep",
-          "why": "[FAIL] DMF0051 UI 캡처 없음. Doc/UserManual/*/captures/DMF0051.png 가 없고 업무 입력의 캡처 파일에서도 찾지 못함. VMW 입력칸 UI 캡처에 이 화면이 든 PPTX, "
-        },
-        {
-          "runId": "DMF0052_1796014455480",
-          "screen": "DMF0052",
-          "failNo": 1,
-          "task": "UD.prep",
-          "why": "[FAIL] DMF0052 UI 캡처 없음. Doc/UserManual/*/captures/DMF0052.png 가 없고 업무 입력의 캡처 파일에서도 찾지 못함. VMW 입력칸 UI 캡처에 이 화면이 든 PPTX, "
-        }
-      ],
-      "stopped": 4,
-      "stoppedBy": {
-        "window": 0,
-        "button": 0,
-        "vmo": 1,
-        "other": 3
-      },
-      "stoppedOther": [
-        {
-          "path": "끝 기록 중지 주체 목록 밖",
-          "by": "사용자",
-          "why": "대상 아님: 사용하지 않는 메뉴(USE_YN N)",
-          "screen": "DMF0081",
-          "at": "2026-11-30T14:35:16+09:00"
-        },
-        {
-          "path": "끝 기록 중지 주체 목록 밖",
-          "by": "사용자",
-          "why": "대상 아님: 사용하지 않는 메뉴(USE_YN N)",
-          "screen": "SYS0015",
-          "at": "2026-11-30T15:50:01+09:00"
-        },
-        {
-          "path": "끝 기록 중지 주체 목록 밖",
-          "by": "사용자",
-          "why": "대상 아님: 사용하지 않는 메뉴. Notice Setup 은 SYS0016",
-          "screen": "SYS0018",
-          "at": "2026-11-30T16:11:42+09:00"
-        }
-      ],
-      "stoppedNoBy": [],
-      "medianSec": 2205.8,
-      "claudeRan": 74,
-      "claudeSkipped": 16,
-      "runsWithoutClaude": 8,
-      "noEnd": 0,
-      "noEndLive": 0,
-      "noEndScreens": [],
-      "cutByReload": 0,
-      "cutScreens": []
-    },
-    {
       "chain": "checklist",
       "label": "🔎 CheckList 전체기능 재점검",
-      "n": 16,
-      "ok": 3,
-      "fail": 6,
+      "n": 7,
+      "ok": 2,
+      "fail": 2,
       "failRows": [
-        {
-          "runId": "SCP0005_1796042623786",
-          "screen": "SCP0005",
-          "failNo": 1,
-          "task": "S8.checklistRun",
-          "why": "[FAIL] 엔진 변경 게이트 실패 — 검증 도구를 고친 뒤 다시 실행(python tools/Harness/verify/engine_selfcheck.py)"
-        },
-        {
-          "runId": "SCP0005_1796043115309",
-          "screen": "SCP0005",
-          "failNo": 1,
-          "task": "S8.checklistRun",
-          "why": "[FAIL] 엔진 변경 게이트 실패 — 검증 도구를 고친 뒤 다시 실행(python tools/Harness/verify/engine_selfcheck.py)"
-        },
-        {
-          "runId": "SSP0005_1796075851121",
-          "screen": "SSP0005",
-          "failNo": 1,
-          "task": "S8.checklistRun",
-          "why": "[FAIL] smoke 결과(Doc/e2e/results/<ID>/_summary.csv · 없으면 공용) — 실행 실패 — smoke 근거 규칙(G3·K4·SC1·K1·K2·I2)을 측정할 수 없어 검증을 중단한다"
-        },
-        {
-          "runId": "SCP0028_1796075851068",
-          "screen": "SCP0028",
-          "failNo": 1,
-          "task": "S8.checklistRun",
-          "why": "[FAIL] smoke 결과(Doc/e2e/results/<ID>/_summary.csv · 없으면 공용) — 실행 실패 — smoke 근거 규칙(G3·K4·SC1·K1·K2·I2)을 측정할 수 없어 검증을 중단한다"
-        },
         {
           "runId": "SSP0005_1796123342037",
           "screen": "SSP0005",
@@ -682,19 +267,19 @@
           "why": "[ERROR] 원장 없음: Doc\\verify\\SSP0046\\verify_ledger.csv. 🔎 CheckList 먼저 실행"
         }
       ],
-      "stopped": 7,
+      "stopped": 3,
       "stoppedBy": {
         "window": 1,
-        "button": 6,
+        "button": 2,
         "vmo": 0,
         "other": 0
       },
       "stoppedOther": [],
       "stoppedNoBy": [],
-      "medianSec": 1025.8,
+      "medianSec": 7362,
       "claudeRan": 4,
-      "claudeSkipped": 15,
-      "runsWithoutClaude": 13,
+      "claudeSkipped": 6,
+      "runsWithoutClaude": 4,
       "noEnd": 0,
       "noEndLive": 0,
       "noEndScreens": [],
@@ -703,160 +288,6 @@
     }
   ],
   "stopActions": [
-    {
-      "at": "2026-11-30T11:43:15+09:00",
-      "by": "창 닫기",
-      "why": "panel.dispose",
-      "job": "",
-      "wb": 1,
-      "screens": [
-        "DMF0003"
-      ],
-      "stops": 1,
-      "cancelSec": 0
-    },
-    {
-      "at": "2026-11-30T13:39:27+09:00",
-      "by": "창 닫기",
-      "why": "panel.dispose",
-      "job": "",
-      "wb": 2,
-      "screens": [
-        "DMF0043_02"
-      ],
-      "stops": 1,
-      "cancelSec": 0
-    },
-    {
-      "at": "2026-11-30T14:35:16+09:00",
-      "by": "사용자",
-      "why": "대상 아님: 사용하지 않는 메뉴(USE_YN N)",
-      "job": "J20261130_115214",
-      "wb": "",
-      "screens": [
-        "DMF0081"
-      ],
-      "stops": 1,
-      "cancelSec": 2.6
-    },
-    {
-      "at": "2026-11-30T14:55:02+09:00",
-      "by": "VMO",
-      "why": "다시 실행: VMO: 신규 화면을 AS-IS 화면으로 보고 AS-IS 전체 파싱을 돌리던 실행. ui_design.py 수정 반영본으로 준비부터 다시 실행",
-      "job": "J20261130_115214",
-      "wb": "",
-      "screens": [
-        "SYS0001"
-      ],
-      "stops": 1,
-      "cancelSec": 946.3
-    },
-    {
-      "at": "2026-11-30T14:55:51+09:00",
-      "by": "창 닫기",
-      "why": "panel.dispose",
-      "job": "",
-      "wb": 3,
-      "screens": [
-        "SYS0001"
-      ],
-      "stops": 1,
-      "cancelSec": 0
-    },
-    {
-      "at": "2026-11-30T15:50:01+09:00",
-      "by": "사용자",
-      "why": "대상 아님: 사용하지 않는 메뉴(USE_YN N)",
-      "job": "J20261130_115214",
-      "wb": "",
-      "screens": [
-        "SYS0015"
-      ],
-      "stops": 1,
-      "cancelSec": 2.5
-    },
-    {
-      "at": "2026-11-30T16:11:41+09:00",
-      "by": "사용자",
-      "why": "대상 아님: 사용하지 않는 메뉴. Notice Setup 은 SYS0016",
-      "job": "J20261130_115214",
-      "wb": "",
-      "screens": [
-        "SYS0018"
-      ],
-      "stops": 1,
-      "cancelSec": 1.6
-    },
-    {
-      "at": "2026-11-30T18:10:21+09:00",
-      "by": "창 닫기",
-      "why": "panel.dispose",
-      "job": "",
-      "wb": 1,
-      "screens": [],
-      "stops": 1,
-      "cancelSec": 0
-    },
-    {
-      "at": "2026-12-01T06:56:16+09:00",
-      "by": "창 닫기",
-      "why": "panel.dispose",
-      "job": "",
-      "wb": 1,
-      "screens": [
-        "SCP0005"
-      ],
-      "stops": 1,
-      "cancelSec": 0
-    },
-    {
-      "at": "2026-12-01T06:57:34+09:00",
-      "by": "창 닫기",
-      "why": "panel.dispose",
-      "job": "",
-      "wb": 0,
-      "screens": [],
-      "stops": 1,
-      "cancelSec": 0
-    },
-    {
-      "at": "2026-12-01T07:11:50+09:00",
-      "by": "작업 목록 중지",
-      "why": "job.stop",
-      "job": "J20261201_065730",
-      "wb": "",
-      "screens": [
-        "SSP0014"
-      ],
-      "stops": 1,
-      "cancelSec": 859.5
-    },
-    {
-      "at": "2026-12-01T07:21:04+09:00",
-      "by": "작업 목록 중지",
-      "why": "job.stop",
-      "job": "J20261201_065734",
-      "wb": "",
-      "screens": [
-        "SSP0005",
-        "SCP0028",
-        "SSP0014"
-      ],
-      "stops": 3,
-      "cancelSec": 3069
-    },
-    {
-      "at": "2026-12-01T07:22:02+09:00",
-      "by": "창 닫기",
-      "why": "panel.dispose",
-      "job": "",
-      "wb": 2,
-      "screens": [
-        "SSP0005"
-      ],
-      "stops": 1,
-      "cancelSec": 0
-    },
     {
       "at": "2026-12-01T23:10:03+09:00",
       "by": "창 닫기",
@@ -1106,6 +537,160 @@
       "screens": [],
       "stops": 1,
       "cancelSec": 0
+    },
+    {
+      "at": "2026-12-07T10:08:44+09:00",
+      "by": "창 닫기",
+      "why": "panel.dispose",
+      "job": "",
+      "wb": 2,
+      "screens": [],
+      "stops": 1,
+      "cancelSec": 0
+    },
+    {
+      "at": "2026-12-07T10:29:50+09:00",
+      "by": "창 닫기",
+      "why": "panel.dispose",
+      "job": "",
+      "wb": 2,
+      "screens": [
+        "SSP0045"
+      ],
+      "stops": 1,
+      "cancelSec": 0
+    },
+    {
+      "at": "2026-12-07T14:34:51+09:00",
+      "by": "창 닫기",
+      "why": "panel.dispose",
+      "job": "",
+      "wb": 2,
+      "screens": [],
+      "stops": 1,
+      "cancelSec": 0
+    },
+    {
+      "at": "2026-12-07T14:46:34+09:00",
+      "by": "창 닫기",
+      "why": "panel.dispose",
+      "job": "",
+      "wb": 2,
+      "screens": [],
+      "stops": 1,
+      "cancelSec": 0
+    },
+    {
+      "at": "2026-12-07T14:47:16+09:00",
+      "by": "창 닫기",
+      "why": "panel.dispose",
+      "job": "",
+      "wb": 3,
+      "screens": [],
+      "stops": 1,
+      "cancelSec": 0
+    },
+    {
+      "at": "2026-12-07T15:11:53+09:00",
+      "by": "창 닫기",
+      "why": "panel.dispose",
+      "job": "",
+      "wb": 2,
+      "screens": [],
+      "stops": 1,
+      "cancelSec": 0
+    },
+    {
+      "at": "2026-12-07T15:44:34+09:00",
+      "by": "창 닫기",
+      "why": "panel.dispose",
+      "job": "",
+      "wb": 2,
+      "screens": [],
+      "stops": 1,
+      "cancelSec": 0
+    },
+    {
+      "at": "2026-12-07T15:46:25+09:00",
+      "by": "창 닫기",
+      "why": "panel.dispose",
+      "job": "",
+      "wb": 3,
+      "screens": [],
+      "stops": 1,
+      "cancelSec": 0
+    },
+    {
+      "at": "2026-12-07T17:22:19+09:00",
+      "by": "창 닫기",
+      "why": "panel.dispose",
+      "job": "",
+      "wb": 2,
+      "screens": [],
+      "stops": 1,
+      "cancelSec": 0
+    },
+    {
+      "at": "2026-12-07T17:22:44+09:00",
+      "by": "창 닫기",
+      "why": "panel.dispose",
+      "job": "",
+      "wb": 3,
+      "screens": [],
+      "stops": 1,
+      "cancelSec": 0
+    },
+    {
+      "at": "2026-12-07T17:23:56+09:00",
+      "by": "창 닫기",
+      "why": "panel.dispose",
+      "job": "",
+      "wb": 5,
+      "screens": [],
+      "stops": 1,
+      "cancelSec": 0
+    },
+    {
+      "at": "2026-12-07T17:24:01+09:00",
+      "by": "창 닫기",
+      "why": "panel.dispose",
+      "job": "",
+      "wb": 4,
+      "screens": [],
+      "stops": 1,
+      "cancelSec": 0
+    },
+    {
+      "at": "2026-12-07T17:41:38+09:00",
+      "by": "창 닫기",
+      "why": "panel.dispose",
+      "job": "",
+      "wb": 1,
+      "screens": [
+        "SSP0014"
+      ],
+      "stops": 1,
+      "cancelSec": 0
+    },
+    {
+      "at": "2026-12-07T17:43:06+09:00",
+      "by": "창 닫기",
+      "why": "panel.dispose",
+      "job": "",
+      "wb": 2,
+      "screens": [],
+      "stops": 1,
+      "cancelSec": 0
+    },
+    {
+      "at": "2026-12-07T17:48:34+09:00",
+      "by": "창 닫기",
+      "why": "panel.dispose",
+      "job": "",
+      "wb": 3,
+      "screens": [],
+      "stops": 1,
+      "cancelSec": 0
     }
   ],
   "waitGoneDup": 0,
@@ -1117,7 +702,7 @@
   "chainsNoEnd": 0,
   "chainsCutByReload": 0,
   "claude": {
-    "started": 1767,
+    "started": 1447,
     "unfinished": 5,
     "unfinishedRows": [
       {
@@ -1166,44 +751,27 @@
         "live": false
       }
     ],
-    "cutByReload": 17,
+    "cutByReload": 18,
     "runningNow": 0,
-    "calls": 1745,
+    "calls": 1424,
     "fail": 18,
     "timedOut": 3,
-    "stopped": 25,
+    "stopped": 20,
     "noResult": 0,
-    "totalSec": 433356.2,
-    "costUsd": 2624.517,
-    "costCounted": 1752,
-    "costSessions": 1551,
+    "totalSec": 327204.4,
+    "costUsd": 1959.301,
+    "costCounted": 1434,
+    "costSessions": 1246,
     "sessionRetry": 0,
-    "waitedSec": 47534.1,
-    "waits": [
-      {
-        "reason": "gate",
-        "step": "UI 설계 내용 작성",
-        "n": 36,
-        "sec": 26099.2,
-        "medianSec": 708.5,
-        "maxSec": 1285
-      },
-      {
-        "reason": "gate",
-        "step": "분석 내용 작성",
-        "n": 34,
-        "sec": 21434.8,
-        "medianSec": 587,
-        "maxSec": 1196.6
-      }
-    ],
+    "waitedSec": 0,
+    "waits": [],
     "byPurpose": [
       {
         "key": "orch 개선안 반영",
         "source": "orch",
         "purpose": "개선안 반영",
-        "n": 1126,
-        "sec": 268078.6,
+        "n": 968,
+        "sec": 215665.2,
         "fail": 8,
         "timedOut": 3
       },
@@ -1211,35 +779,35 @@
         "key": "prompt 프롬프트",
         "source": "prompt",
         "purpose": "프롬프트",
-        "n": 146,
-        "sec": 58627.7,
+        "n": 169,
+        "sec": 59724.8,
         "fail": 6,
-        "timedOut": 0
-      },
-      {
-        "key": "chain 체인 단계",
-        "source": "chain",
-        "purpose": "체인 단계",
-        "n": 78,
-        "sec": 52929.7,
-        "fail": 0,
         "timedOut": 0
       },
       {
         "key": "orch 진단",
         "source": "orch",
         "purpose": "진단",
-        "n": 228,
-        "sec": 29156.7,
+        "n": 177,
+        "sec": 19923.6,
         "fail": 1,
+        "timedOut": 0
+      },
+      {
+        "key": "chain 체인 단계",
+        "source": "chain",
+        "purpose": "체인 단계",
+        "n": 4,
+        "sec": 16582.9,
+        "fail": 0,
         "timedOut": 0
       },
       {
         "key": "orch 그 밖",
         "source": "orch",
         "purpose": "그 밖",
-        "n": 46,
-        "sec": 8301.3,
+        "n": 40,
+        "sec": 6793.3,
         "fail": 0,
         "timedOut": 0
       },
@@ -1247,8 +815,8 @@
         "key": "orch 사용자 지시",
         "source": "orch",
         "purpose": "사용자 지시",
-        "n": 70,
-        "sec": 6722.7,
+        "n": 36,
+        "sec": 3474,
         "fail": 2,
         "timedOut": 0
       },
@@ -1256,26 +824,35 @@
         "key": "orch VM 자가진단",
         "source": "orch",
         "purpose": "VM 자가진단",
-        "n": 24,
-        "sec": 4933,
+        "n": 11,
+        "sec": 2248.2,
         "fail": 1,
-        "timedOut": 0
-      },
-      {
-        "key": "orch 컨설팅",
-        "source": "orch",
-        "purpose": "컨설팅",
-        "n": 22,
-        "sec": 3038.3,
-        "fail": 0,
         "timedOut": 0
       },
       {
         "key": "orch 큰 그림 점검",
         "source": "orch",
         "purpose": "큰 그림 점검",
-        "n": 5,
-        "sec": 1568.3,
+        "n": 4,
+        "sec": 1352.1,
+        "fail": 0,
+        "timedOut": 0
+      },
+      {
+        "key": "orch 컨설팅",
+        "source": "orch",
+        "purpose": "컨설팅",
+        "n": 14,
+        "sec": 1312.3,
+        "fail": 0,
+        "timedOut": 0
+      },
+      {
+        "key": "autocompact 그 밖",
+        "source": "autocompact",
+        "purpose": "그 밖",
+        "n": 1,
+        "sec": 128,
         "fail": 0,
         "timedOut": 0
       }
@@ -1285,61 +862,70 @@
     {
       "why": "개선안 반영 게이트",
       "withS2": true,
-      "n": 699,
-      "sec": 134367,
-      "medianSec": 121,
+      "n": 533,
+      "sec": 76112,
+      "medianSec": 113,
       "maxSec": 1090,
-      "fail": 621
+      "fail": 533
     },
     {
       "why": "정기",
       "withS2": true,
-      "n": 103,
-      "sec": 28919,
-      "medianSec": 233,
+      "n": 71,
+      "sec": 16827,
+      "medianSec": 142,
       "maxSec": 2344,
-      "fail": 92
+      "fail": 71
     },
     {
       "why": "개선안 반영 게이트(점검 중 VM 파일 변경, 다시 잼)",
       "withS2": true,
-      "n": 93,
-      "sec": 13367,
-      "medianSec": 98,
+      "n": 81,
+      "sec": 9284,
+      "medianSec": 93,
       "maxSec": 579,
-      "fail": 88
+      "fail": 81
     },
     {
       "why": "정기",
       "withS2": false,
-      "n": 322,
-      "sec": 6600,
-      "medianSec": 16,
-      "maxSec": 143,
-      "fail": 232
+      "n": 169,
+      "sec": 3978,
+      "medianSec": 20,
+      "maxSec": 85,
+      "fail": 169
     },
     {
       "why": "VM 파일 변경",
       "withS2": true,
-      "n": 24,
-      "sec": 4599,
-      "medianSec": 155.5,
-      "maxSec": 448,
-      "fail": 22
+      "n": 19,
+      "sec": 2693,
+      "medianSec": 150,
+      "maxSec": 192,
+      "fail": 19
     },
     {
       "why": "개선안 반영 게이트",
       "withS2": false,
-      "n": 323,
-      "sec": 1397,
+      "n": 299,
+      "sec": 1341,
       "medianSec": 4,
       "maxSec": 64,
-      "fail": 318
+      "fail": 299
+    },
+    {
+      "why": "AI 한도 멈춤 중 토큰 감시(AI 호출 없음)",
+      "withS2": false,
+      "n": 3,
+      "sec": 3,
+      "medianSec": 1,
+      "maxSec": 1,
+      "fail": 3
     },
     {
       "why": "하루 1회",
       "withS2": false,
-      "n": 6,
+      "n": 5,
       "sec": 0,
       "medianSec": 0,
       "maxSec": 0,
@@ -1347,30 +933,19 @@
     }
   ],
   "applyCost": {
-    "aiSec": 268078.6,
-    "gateSec": 147734,
-    "n": 1126,
-    "perApplySec": 369.3
+    "aiSec": 215665.2,
+    "gateSec": 85396,
+    "n": 968,
+    "perApplySec": 311
   },
   "procFails": [
     {
       "label": "CheckList 수행 — run_verify 전체(AI 검토 포함: 사용자의견 처리·AS-IS 사실 검토·판정 검토·설명 문장) → 미검증 분류(unverified_triage) · 🔎 CheckList 체인 1단계",
-      "n": 22,
-      "fail": 5,
-      "stopped": 7,
+      "n": 12,
+      "fail": 1,
+      "stopped": 3,
       "exits": {
-        "3": 2,
-        "6": 2,
         "7": 1
-      }
-    },
-    {
-      "label": "UI 설계서 준비: AS-IS, TO-BE 분석 자료, 사내 DB 배선과 프로시저, UI 캡처(Doc/UIDesign/<화면ID>)",
-      "n": 45,
-      "fail": 4,
-      "stopped": 4,
-      "exits": {
-        "4": 4
       }
     },
     {
@@ -1395,22 +970,22 @@
   "incidents": {
     "total": 1000,
     "byRule": {
-      "R18": 842,
-      "R12": 122,
+      "R12": 118,
+      "R18": 845,
+      "R5": 15,
       "R7": 18,
       "R4": 4,
-      "R5": 14,
       "R6": 6,
       "R9": 2
     },
     "topRepeats": [
       {
         "rule": "R18",
-        "n": 839,
+        "n": 842,
         "screens": [],
-        "title": "부모가 끝난 프로세스 18건(VM 원장에 없음, 자동 종료 안 함)",
+        "title": "부모가 끝난 프로세스 1건(VM 원장에 없음, 자동 종료 안 함)",
         "statuses": {
-          "resolved": 839
+          "resolved": 842
         },
         "sig": "R18|orphan"
       },
@@ -1428,11 +1003,11 @@
       },
       {
         "rule": "R12",
-        "n": 9,
+        "n": 8,
         "screens": [],
         "title": "VM 자가진단 S13 사용자 지적: U3 자동 반영 대상인데 반영 안 된 개선안 395건",
         "statuses": {
-          "resolved": 9
+          "resolved": 8
         },
         "sig": "R12|S13|U3|stuckProp"
       },
@@ -1460,11 +1035,11 @@
       },
       {
         "rule": "R12",
-        "n": 5,
+        "n": 4,
         "screens": [],
         "title": "VM 자가진단 S13 사용자 지적: U3 조치 기록 없는 열린 사건 5건",
         "statuses": {
-          "resolved": 4,
+          "resolved": 3,
           "acting": 1
         },
         "sig": "R12|S13|U3|idleInc"

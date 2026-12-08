@@ -1,5 +1,5 @@
 // 2026-11-24 사용자 지시 'AI 주간 한도 90% 이상이면 VMO 자가진단, 보완 멈춤. 작업 모니터링은 계속' 시험 — 임시 폴더, 실제 Claude 호출 없음
-//   ① 한도 94%(기준 90) = 멈춤: withLock(자동 AI 작업) 실행 안 함(busy, limit), 자동 반영 자리(reserve) 못 잡음, 사람 승인(manual) 자리는 잡음
+//   ① 한도 94%(기준 90) = 멈춤: withLock(자동 AI 작업) 실행 안 함(busy, limit), 자동 반영 자리(reserve) 못 잡음, 사람 승인(manual)도 못 잡음(2026-12-07), runClaude 바로 끝남
 //   ② 한도 50% 또는 재설정 시각 지남 = 진행 · ③ 기준 0 = 끔 · ④ 자가진단 정기 실행(tick) = 멈춤 알림 1번 · 사건 감시(orch-watch)는 이 기준을 보지 않음
 //   사용: node test/t_orch_ailimit.js <VibeManager 폴더>
 'use strict';
@@ -26,7 +26,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   chk('① 자동 반영 자리(reserve) 못 잡음', agent.reserve('prop_a') === null);
   const tok = agent.reserve('prop_b', { manual: true }); let ran2 = false;
   if (tok) { await agent.withLock('prop_b', async () => { ran2 = true; }); agent.release(tok); }
-  chk('① 사람 승인(manual) = 자리 잡고 그 자리 안 작업 진행', !!tok && ran2);
+  chk('① 사람 승인(manual)도 자리 못 잡음, 작업 안 함(2026-12-07 사용자 지시 감시 외 AI 작업 전부 멈춤)', !tok && !ran2);
+  { const rc = await agent.runClaude('시험', { label: '시험' }); chk('① runClaude = Claude 실행 없이 limited 로 끝남', rc.ok === false && rc.limited === true && /AI 주간 한도 94%/.test(rc.why), JSON.stringify(rc).slice(0, 200)); }
   chk('① 멈춤 알림 = 에이전트 기록 1줄', agent.feedList().filter(m => /AI 주간 한도 94%/.test(m.text || '')).length >= 1);
   msgs.length = 0; await sc.tick(); await sc.tick();
   chk('④ 자가진단 정기 실행 멈춤 알림 1번(두 번 돌아도)', msgs.filter(m => /자가진단, 자동 보완 멈춤/.test(m.text || '')).length === 1, JSON.stringify(msgs.map(m => m.text)).slice(0, 300));

@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "name": "NSCM BE",
+    "port": 8080,
+    "pid": 32684,
+    "logF": "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-08T10-03-13_NSCM_BE.log",
+    "t0": 1796691793920,
+    "ready": true
+  },
+  {
+    "name": "NSCM FE",
+    "port": 5173,
+    "pid": 6584,
+    "logF": "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-08T10-03-14_NSCM_FE.log",
+    "t0": 1796691794003,
+    "ready": true
+  }
+]

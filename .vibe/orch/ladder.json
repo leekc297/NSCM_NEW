@@ -58,22 +58,22 @@
    ],
    "level": "L3",
    "kind": "edits",
-   "title": "workbench.js 7일 결함 수정 25건, 상위 3개 밖",
-   "why": "결함 수정 25건 ≥ 4, 상위 3개 밖이라 진단 안 함",
+   "title": "workbench.js 7일 결함 수정 24건, 상위 3개 밖",
+   "why": "결함 수정 24건 ≥ 4, 상위 3개 밖이라 진단 안 함",
    "evidence": [
     {
      "src": "S9",
-     "what": "workbench.js 7일 결함 수정 25건",
-     "detail": "2026-11-29 부터, 전체 213건, 세션 수정 900건",
-     "defect": 25
+     "what": "workbench.js 7일 결함 수정 24건",
+     "detail": "2026-12-01 부터, 전체 213건, 세션 수정 899건",
+     "defect": 24
     }
    ],
-   "lastSeenAt": "2026-12-05T20:41:44+09:00",
-   "lastSeenMs": 1796470904937,
+   "lastSeenAt": "2026-12-07T10:05:03+09:00",
+   "lastSeenMs": 1796605503140,
    "status": "wait",
    "resolvedAt": "2026-11-25T00:09:36+09:00",
    "statusLabel": "상위 3개 밖",
-   "waitAt": "2026-12-05T20:41:44+09:00"
+   "waitAt": "2026-12-07T10:05:03+09:00"
   },
   "L3|edits|orch-watch.js": {
    "key": "L3|edits|orch-watch.js",
@@ -1307,22 +1307,22 @@
    ],
    "level": "L3",
    "kind": "edits",
-   "title": "orch-usercheck.js 7일 결함 수정 17건, 상위 3개 밖",
-   "why": "결함 수정 17건 ≥ 4, 상위 3개 밖이라 진단 안 함",
+   "title": "orch-usercheck.js 7일 결함 수정 15건, 상위 3개 밖",
+   "why": "결함 수정 15건 ≥ 4, 상위 3개 밖이라 진단 안 함",
    "evidence": [
     {
      "src": "S9",
-     "what": "orch-usercheck.js 7일 결함 수정 17건",
-     "detail": "2026-11-29 부터, 전체 87건, 세션 수정 245건",
-     "defect": 17
+     "what": "orch-usercheck.js 7일 결함 수정 15건",
+     "detail": "2026-12-01 부터, 전체 87건, 세션 수정 245건",
+     "defect": 15
     }
    ],
-   "lastSeenAt": "2026-12-05T20:41:44+09:00",
-   "lastSeenMs": 1796470904937,
+   "lastSeenAt": "2026-12-07T10:05:03+09:00",
+   "lastSeenMs": 1796605503140,
    "status": "wait",
    "resolvedAt": "2026-11-26T15:23:23+09:00",
    "statusLabel": "상위 3개 밖",
-   "waitAt": "2026-12-05T20:41:44+09:00"
+   "waitAt": "2026-12-07T10:05:03+09:00"
   },
   "L3|edits|t_orch_usercheck.js": {
    "key": "L3|edits|t_orch_usercheck.js",
@@ -1765,22 +1765,22 @@
    ],
    "level": "L3",
    "kind": "edits",
-   "title": "orch-improve.js 7일 결함 수정 27건, 상위 3개 밖",
-   "why": "결함 수정 27건 ≥ 4, 상위 3개 밖이라 진단 안 함",
+   "title": "orch-improve.js 7일 결함 수정 24건, 상위 3개 밖",
+   "why": "결함 수정 24건 ≥ 4, 상위 3개 밖이라 진단 안 함",
    "evidence": [
     {
      "src": "S9",
-     "what": "orch-improve.js 7일 결함 수정 27건",
-     "detail": "2026-11-29 부터, 전체 106건, 세션 수정 354건",
-     "defect": 27
+     "what": "orch-improve.js 7일 결함 수정 24건",
+     "detail": "2026-12-01 부터, 전체 106건, 세션 수정 354건",
+     "defect": 24
     }
    ],
-   "lastSeenAt": "2026-12-05T20:41:44+09:00",
-   "lastSeenMs": 1796470904937,
+   "lastSeenAt": "2026-12-07T10:05:03+09:00",
+   "lastSeenMs": 1796605503140,
    "status": "wait",
    "resolvedAt": "2026-11-29T18:06:15+09:00",
    "statusLabel": "상위 3개 밖",
-   "waitAt": "2026-12-05T20:41:44+09:00"
+   "waitAt": "2026-12-07T10:05:03+09:00"
   },
   "L2|usercheck-first|U30": {
    "key": "L2|usercheck-first|U30",
@@ -1869,22 +1869,22 @@
    ],
    "level": "L3",
    "kind": "edits",
-   "title": "facts_lockrules.py 7일 결함 수정 21건, 상위 3개 밖",
-   "why": "결함 수정 21건 ≥ 4, 상위 3개 밖이라 진단 안 함",
+   "title": "facts_lockrules.py 7일 결함 수정 14건, 상위 3개 밖",
+   "why": "결함 수정 14건 ≥ 4, 상위 3개 밖이라 진단 안 함",
    "evidence": [
     {
      "src": "S9",
-     "what": "facts_lockrules.py 7일 결함 수정 21건",
-     "detail": "2026-11-29 부터, 전체 35건, 세션 수정 0건",
-     "defect": 21
+     "what": "facts_lockrules.py 7일 결함 수정 14건",
+     "detail": "2026-12-01 부터, 전체 35건, 세션 수정 0건",
+     "defect": 14
     }
    ],
-   "lastSeenAt": "2026-12-05T20:41:44+09:00",
-   "lastSeenMs": 1796470904937,
+   "lastSeenAt": "2026-12-07T10:05:03+09:00",
+   "lastSeenMs": 1796605503140,
    "status": "wait",
    "resolvedAt": "2026-11-29T19:29:21+09:00",
    "statusLabel": "상위 3개 밖",
-   "waitAt": "2026-12-05T20:41:44+09:00"
+   "waitAt": "2026-12-07T10:05:03+09:00"
   },
   "L3|edits|README.md": {
    "key": "L3|edits|README.md",
@@ -1942,21 +1942,21 @@
    ],
    "level": "L3",
    "kind": "edits",
-   "title": "orch-selfcheck.js 7일 결함 수정 21건, 상위 3개 밖",
-   "why": "결함 수정 21건 ≥ 4, 상위 3개 밖이라 진단 안 함",
+   "title": "orch-selfcheck.js 7일 결함 수정 18건, 상위 3개 밖",
+   "why": "결함 수정 18건 ≥ 4, 상위 3개 밖이라 진단 안 함",
    "evidence": [
     {
      "src": "S9",
-     "what": "orch-selfcheck.js 7일 결함 수정 21건",
-     "detail": "2026-11-29 부터, 전체 103건, 세션 수정 318건",
-     "defect": 21
+     "what": "orch-selfcheck.js 7일 결함 수정 18건",
+     "detail": "2026-12-01 부터, 전체 103건, 세션 수정 318건",
+     "defect": 18
     }
    ],
-   "lastSeenAt": "2026-12-05T20:41:44+09:00",
-   "lastSeenMs": 1796470904937,
+   "lastSeenAt": "2026-12-07T10:05:03+09:00",
+   "lastSeenMs": 1796605503140,
    "status": "wait",
    "statusLabel": "상위 3개 밖",
-   "waitAt": "2026-12-05T20:41:44+09:00"
+   "waitAt": "2026-12-07T10:05:03+09:00"
   },
   "L3|edits|orch-history.js": {
    "key": "L3|edits|orch-history.js",
@@ -1977,21 +1977,21 @@
    ],
    "level": "L3",
    "kind": "edits",
-   "title": "orch-history.js 7일 결함 수정 12건, 상위 3개 밖",
-   "why": "결함 수정 12건 ≥ 4, 상위 3개 밖이라 진단 안 함",
+   "title": "orch-history.js 7일 결함 수정 6건, 상위 3개 밖",
+   "why": "결함 수정 6건 ≥ 4, 상위 3개 밖이라 진단 안 함",
    "evidence": [
     {
      "src": "S9",
-     "what": "orch-history.js 7일 결함 수정 12건",
-     "detail": "2026-11-29 부터, 전체 30건, 세션 수정 79건",
-     "defect": 12
+     "what": "orch-history.js 7일 결함 수정 6건",
+     "detail": "2026-12-01 부터, 전체 30건, 세션 수정 79건",
+     "defect": 6
     }
    ],
-   "lastSeenAt": "2026-12-05T20:41:44+09:00",
-   "lastSeenMs": 1796470904937,
+   "lastSeenAt": "2026-12-07T10:05:03+09:00",
+   "lastSeenMs": 1796605503140,
    "status": "wait",
    "statusLabel": "상위 3개 밖",
-   "waitAt": "2026-12-05T20:41:44+09:00"
+   "waitAt": "2026-12-07T10:05:03+09:00"
   },
   "L3|applyfail|toolhealth_scan.py": {
    "key": "L3|applyfail|toolhealth_scan.py",
@@ -2085,8 +2085,8 @@
      "proposal": "20261126180937_SELF"
     }
    ],
-   "lastSeenAt": "2026-12-05T20:41:44+09:00",
-   "lastSeenMs": 1796470904937,
+   "lastSeenAt": "2026-12-07T10:05:03+09:00",
+   "lastSeenMs": 1796605503140,
    "status": "open",
    "resolvedAt": "2026-12-05T15:01:05+09:00"
   },
@@ -2151,8 +2151,8 @@
      "proposal": "20261202132921_SELF"
     }
    ],
-   "lastSeenAt": "2026-12-05T20:41:44+09:00",
-   "lastSeenMs": 1796470904937,
+   "lastSeenAt": "2026-12-07T10:05:03+09:00",
+   "lastSeenMs": 1796605503140,
    "status": "open",
    "resolvedAt": "2026-12-03T19:55:38+09:00"
   },
@@ -2208,6 +2208,16 @@
      "doc": ".vibe/orch/vision/concept_20261205_L4_useraxis_cpuMetricMismatch.md",
      "summary": "12-04 04:29 개념 재정립 뒤 33시간 동안 CPU 측정 코드는 바뀌지 않았음. 비교 기록 243행에서 VMO 값이 Windows 값보다 15 이상 높은 행이 79건, Windows 값 50 미만인 행이 34건으로 같은 차이가 계속됨. 원인과 대상이 같은 안 20261204042902_VISION 이 승인 대기(pending, 반영 이력 0건)라서 새 안 대신 dupOf 로 그 안을 가리키고, 문서에는 최신 측정값과 바뀐 줄 번호를 반영함.",
      "log": ".vibe\\logs\\2026-12-05T13-58-29_claude_orch.log"
+    },
+    {
+     "at": "2026-12-07T10:07:16+09:00",
+     "ms": 1796605636972,
+     "level": "L4",
+     "proposal": "",
+     "proposals": [],
+     "doc": ".vibe/orch/vision/concept_20261207_L4_useraxis_cpuMetricMismatch.md",
+     "summary": "12-05 13:58 2차 점검 뒤에도 CPU 측정 코드는 바뀌지 않았고 cpu-sampler.js 는 없음(Glob 0건). 비교 기록 34행(389행 중 356~389행) 가운데 13행에서 VMO 값이 Windows 값보다 15 이상 높았고(최대 +54), 13행 중 10행은 측정 구간이 정상 2초여서 오래된 값으로는 설명되지 않음. 같은 원인과 대상의 안 20261204042902_VISION 이 12-03 BATCH JOB 재취합 결정에 따라 '기능 추가' 묶음으로 보류(park, autoWaitMs 약 60일 뒤)돼 반영 차례(orch-selfcheck.js:1288)에서 빠진 것을 확인했으므로 새 안 대신 dupOf 로 그 안을 가리킴.",
+     "log": ".vibe\\logs\\2026-12-07T10-05-03_claude_orch.log"
     }
    ],
    "level": "L4",
@@ -2258,8 +2268,8 @@
      "ms": 1796276040000
     }
    ],
-   "lastSeenAt": "2026-12-05T20:41:44+09:00",
-   "lastSeenMs": 1796470904937,
+   "lastSeenAt": "2026-12-07T10:05:03+09:00",
+   "lastSeenMs": 1796605503140,
    "status": "open"
   },
   "L3|recur|orch-improve.js": {
@@ -2364,8 +2374,8 @@
      "ms": 1796345061000
     }
    ],
-   "lastSeenAt": "2026-12-05T20:41:44+09:00",
-   "lastSeenMs": 1796470904937,
+   "lastSeenAt": "2026-12-07T10:05:03+09:00",
+   "lastSeenMs": 1796605503140,
    "status": "open",
    "resolvedAt": "2026-12-04T10:23:10+09:00"
   },
@@ -2482,18 +2492,18 @@
     {
      "src": "S9",
      "what": "pack.json 7일 결함 수정 156건",
-     "detail": "2026-11-29 부터, 전체 156건, 세션 수정 0건",
+     "detail": "2026-12-01 부터, 전체 156건, 세션 수정 0건",
      "defect": 156,
      "request": 0,
      "style": 0,
      "propagate": 0
     }
    ],
-   "lastSeenAt": "2026-12-05T20:41:44+09:00",
-   "lastSeenMs": 1796470904937,
+   "lastSeenAt": "2026-12-07T10:05:03+09:00",
+   "lastSeenMs": 1796605503140,
    "status": "wait",
    "statusLabel": "새 결함 0건(기준 4)",
-   "waitAt": "2026-12-05T20:41:44+09:00"
+   "waitAt": "2026-12-07T10:05:03+09:00"
   },
   "L3|edits|contract.js": {
    "key": "L3|edits|contract.js",
@@ -2521,18 +2531,18 @@
     {
      "src": "S9",
      "what": "contract.js 7일 결함 수정 148건",
-     "detail": "2026-11-29 부터, 전체 148건, 세션 수정 0건",
+     "detail": "2026-12-01 부터, 전체 148건, 세션 수정 0건",
      "defect": 148,
      "request": 0,
      "style": 0,
      "propagate": 0
     }
    ],
-   "lastSeenAt": "2026-12-05T20:41:44+09:00",
-   "lastSeenMs": 1796470904937,
+   "lastSeenAt": "2026-12-07T10:05:03+09:00",
+   "lastSeenMs": 1796605503140,
    "status": "wait",
    "statusLabel": "새 결함 0건(기준 4)",
-   "waitAt": "2026-12-05T20:41:44+09:00"
+   "waitAt": "2026-12-07T10:05:03+09:00"
   },
   "L3|edits|selftest.js": {
    "key": "L3|edits|selftest.js",
@@ -2559,18 +2569,18 @@
     {
      "src": "S9",
      "what": "selftest.js 7일 결함 수정 122건",
-     "detail": "2026-11-29 부터, 전체 122건, 세션 수정 0건",
+     "detail": "2026-12-01 부터, 전체 122건, 세션 수정 0건",
      "defect": 122,
      "request": 0,
      "style": 0,
      "propagate": 0
     }
    ],
-   "lastSeenAt": "2026-12-05T20:41:44+09:00",
-   "lastSeenMs": 1796470904937,
+   "lastSeenAt": "2026-12-07T10:05:03+09:00",
+   "lastSeenMs": 1796605503140,
    "status": "wait",
    "statusLabel": "새 결함 0건(기준 4)",
-   "waitAt": "2026-12-05T20:41:44+09:00"
+   "waitAt": "2026-12-07T10:05:03+09:00"
   },
   "L3|applyfail| (신규)": {
    "key": "L3|applyfail| (신규)",
@@ -2683,8 +2693,8 @@
      "ms": 1796305680000
     }
    ],
-   "lastSeenAt": "2026-12-05T20:41:44+09:00",
-   "lastSeenMs": 1796470904937,
+   "lastSeenAt": "2026-12-07T10:05:03+09:00",
+   "lastSeenMs": 1796605503140,
    "status": "open"
   },
   "L4|useraxis|postReportTail": {
@@ -2728,11 +2738,11 @@
      "ms": 1796309700000
     }
    ],
-   "lastSeenAt": "2026-12-05T20:41:44+09:00",
-   "lastSeenMs": 1796470904937,
+   "lastSeenAt": "2026-12-07T10:05:03+09:00",
+   "lastSeenMs": 1796605503140,
    "status": "open"
   }
  },
- "day": "2026-12-05",
- "dayRuns": 10
+ "day": "2026-12-07",
+ "dayRuns": 1
 }

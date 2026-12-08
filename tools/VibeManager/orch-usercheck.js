@@ -1637,7 +1637,7 @@ async function learn(manual, o) {
     const L = ledger(); const batch = ps.slice(0, o.limit || 40);
     const prompt = [
       '.claude/agents/vm-orchestra.md 의 지킬 것을 따른다. 이번 일은 사용자 지적 학습이다. 파일을 고치지 않는다(읽기만).',
-      '아래 [새 프롬프트] 는 사용자가 VM(Vibe_Manager), VMO, VMW 를 쓰다가, 또는 Claude Code 세션에서 VM 을 고치라고 직접 입력한 글이다. 글마다 판단한다.',
+      '아래 [새 프롬프트] 는 사용자가 VM(VIBEMATE), VMO, VMW 를 쓰다가, 또는 Claude Code 세션에서 VM 을 고치라고 직접 입력한 글이다. 글마다 판단한다.',
       '- 글 뒤 [고친 파일] 은 그 지시로 Claude Code 가 고친 파일이다. 고친 파일이 있으면 사용자가 직접 고친 수정사항이다. 같은 문제가 다른 화면, 기능에서 생기면 VMO 가 조치할 수 있게 rule, scope, check 를 적는다(scope 에 고친 파일과 같은 종류의 다른 파일 포함).',
       '- issue: VM, VMO 의 동작을 보고 잘못을 지적한 글(멈춤, 표시 안 됨, 조치 안 함, 중지 안 됨, 오래 걸림, 오류 등).',
       '- fix-request: VM, VMO, VMW(사용자가 쓰는 도구) 의 화면이나 동작을 고치거나 바꾸라고 한 지시. 표시, 색, 잘림, 배치, 단추, 입력 조작, 키보드, 대기열, 속도, 누락, 문장 표현, 산출물 형식 포함. 기능 추가 요청도 그 안에 다른 곳에 적용할 원칙이 있으면 fix-request.',

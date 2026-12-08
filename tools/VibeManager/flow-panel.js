@@ -1,5 +1,5 @@
 'use strict';
-// Vibe_Manager 1.3.1 — FLOW 진척 패널: 화면별 단계(파싱→문서→GAP→생성→게이트→수선→PKG→등록→E2E) 상태를 산출물로 판정해 표 + 진행률로 보여준다.
+// VIBEMATE 1.3.1 — FLOW 진척 패널: 화면별 단계(파싱→문서→GAP→생성→게이트→수선→PKG→등록→E2E) 상태를 산출물로 판정해 표 + 진행률로 보여준다.
 //   판정은 전부 파일 기반(기록 신뢰 X): Fact Pack / agent _gate.csv / Doc/documents xlsx / Doc/gap csv / Doc/gen(GEN_NOTES·CHECK·DOD·REPAIR·CHECK_PKG·_registration·_revert·PIPELINE) / 페이지 폴더 / Doc/e2e/results/_summary.csv
 // 2.0.2(2026-11-11 사용자 지시): FLOW 표 다시 구성 — 문서+Excel → '문서' 1칸 · Smoke/CRUD/Auth/Auth×CRUD → 'Test' 1칸 · '수선' → '보완' ·
 //   머리글 고정(요약 영역 + 표 머리글) · Doc/gen 버튼 삭제 · '★ 끝까지' → 'Batch Run' · 단일 색상 점·선 아이콘 디자인 ·
@@ -340,13 +340,13 @@ function open(api) {
     panel.webview.html = require('./tiptheme').inject(html(p, rows, filter)); panel._rows = rows;
   };
   if (panel) { panel.reveal(); render(panel._filter || ''); return; }
-  panel = vscode.window.createWebviewPanel('vibeManager.flow', 'NSCM FLOW 진척, Vibe Manager ' + require('./package.json').version, vscode.ViewColumn.One, { enableScripts: true, retainContextWhenHidden: true });
+  panel = vscode.window.createWebviewPanel('vibeManager.flow', 'NSCM FLOW 진척, VIBEMATE ' + require('./package.json').version, vscode.ViewColumn.One, { enableScripts: true, retainContextWhenHidden: true });
   panel.onDidDispose(() => { panel = null; });
   panel.webview.onDidReceiveMessage(async m => {
     const p = api.paths();
     if (m.type === 'refresh') { panel._filter = m.filter || ''; render(panel._filter); }
     else if (m.type === 'task') await api.runTaskById(m.task, { id: m.id, ids: m.id, dir: pageDirOf(p, m.id) });
-    else if (m.type === 'pipeline') { if (!(await require('./workbench').runFlowEnd(m.id))) vscode.window.showWarningMessage('Vibe_Manager: VMU 를 열 수 없어 Batch Run 을 실행하지 못했습니다'); } // 2026-10-22: 기존 화면 🚒 / 새 화면 🚀
+    else if (m.type === 'pipeline') { if (!(await require('./workbench').runFlowEnd(m.id))) vscode.window.showWarningMessage('VIBEMATE: VMU 를 열 수 없어 Batch Run 을 실행하지 못했습니다'); } // 2026-10-22: 기존 화면 🚒 / 새 화면 🚀
     else if (m.type === 'open') api.openPath(path.join(p.genDir, m.id));
     else if (m.type === 'csv') { const out = path.join(p.vibeDir, 'reports', `flow_${require('./history').nowLocal().slice(0, 10)}.csv`); fs.mkdirSync(path.dirname(out), { recursive: true }); const rows = panel._rows || []; const head = ['id', 'asis', 'title', 'status', ...STAGES.map(s => s.key), 'dod', 'pipeline']; fs.writeFileSync(out, '﻿' + [head.join(','), ...rows.map(r => [r.id, r.asis, r.title, r.status, ...STAGES.map(s => r.s[s.key]), r.s.dod, r.s.pipeline].map(v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`).join(','))].join('\n'), 'utf8'); vscode.window.showInformationMessage(`FLOW CSV → ${out}`); }
   });

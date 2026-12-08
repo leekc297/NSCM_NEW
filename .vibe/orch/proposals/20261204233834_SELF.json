@@ -44,7 +44,5 @@
   "check": "FU",
   "selfKey": "FU|20261204230933_SELF",
   "kind": "fix",
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796471583835,
-  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+  "waitNote": ""
 }

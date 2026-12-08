@@ -29,7 +29,7 @@ function out(kind, text, o, merged) {
 function flush() {
   const b = batch; batch = null; if (!b) return ''; if (b.timer) { clearTimeout(b.timer); b.timer = null; }
   if (!b.applied.size) return '';
-  const text = `Vibe_Manager VMO. 개선안 반영 ${b.applied.size}건, 실패 ${b.failed.size}건(최근 ${Math.max(1, Math.round(windowMs / 60000))}분)`;
+  const text = `VIBEMATE VMO. 개선안 반영 ${b.applied.size}건, 실패 ${b.failed.size}건(최근 ${Math.max(1, Math.round(windowMs / 60000))}분)`;
   out('applied', text, { button: b.button, open: b.open }, b.applied.size); return text;
 }
 /** kind = 종류, text = 문구, o = { key(같은 일 구분, 예: 개선안 id), button, open } . 반환 'shown' | 'merged' | 'dup' */

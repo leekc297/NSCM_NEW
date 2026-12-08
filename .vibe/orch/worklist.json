@@ -1,8 +1,20 @@
 {
- "at": "2026-12-05T20:33:14+09:00",
- "ms": 1796470394334,
+ "at": "2026-12-07T10:04:52+09:00",
+ "ms": 1796605492462,
  "dueMin": 60,
  "items": [
+  {
+   "id": "20261207_100818_R12_ALL",
+   "kind": "incident",
+   "rule": "R12",
+   "title": "VM 자가진단 S13 사용자 지적: U43 BATCH JOB 다음 항목 시작 안 됨 2239분 B20261202_110738xxxxxxxxxxg1",
+   "status": "open",
+   "owner": "agent",
+   "lastMs": 1796605698497,
+   "dueMs": 1796609298497,
+   "wait": "에이전트 대기열",
+   "overdue": false
+  },
   {
    "id": "20261205_161247_R12_ALL",
    "kind": "incident",
@@ -13,7 +25,7 @@
    "lastMs": 1796469511000,
    "dueMs": 1796473111000,
    "wait": "개선안 20261205201829_INC 진행",
-   "overdue": false,
+   "overdue": true,
    "next": "개선안 20261205201829_INC 반영",
    "contract": "개선안 20261205201829_INC 로 이어 감"
   },
@@ -27,7 +39,7 @@
    "lastMs": 1796469409000,
    "dueMs": 1796473009000,
    "wait": "개선안 20261205201647_INC 진행",
-   "overdue": false,
+   "overdue": true,
    "next": "개선안 20261205201647_INC 반영",
    "contract": "개선안 20261205201647_INC 로 이어 감"
   },
@@ -41,7 +53,7 @@
    "lastMs": 1796469318000,
    "dueMs": 1796472918000,
    "wait": "개선안 20261205201416_INC 진행",
-   "overdue": false,
+   "overdue": true,
    "next": "개선안 20261205201416_INC 반영",
    "contract": "개선안 20261205201416_INC 로 이어 감"
   },
@@ -55,23 +67,9 @@
    "lastMs": 1796469263000,
    "dueMs": 1796472863000,
    "wait": "개선안 20261205201416_INC 진행",
-   "overdue": false,
+   "overdue": true,
    "next": "개선안 20261205201416_INC 반영",
    "contract": "개선안 20261205201416_INC 로 이어 감"
-  },
-  {
-   "id": "20261205_160423_R12_ALL",
-   "kind": "incident",
-   "rule": "R12",
-   "title": "VM 자가진단 S13 사용자 지적: U32 창 로드 뒤 컨설팅 미기동 33분",
-   "status": "acting",
-   "owner": "vmo",
-   "lastMs": 1796454427000,
-   "dueMs": 1796458027000,
-   "wait": "개선안 20261205160706_INC 진행",
-   "overdue": true,
-   "next": "개선안 20261205160706_INC 반영",
-   "contract": "개선안 20261205160706_INC 로 이어 감"
   },
   {
    "id": "20261205_152235_R12_ALL",
@@ -102,32 +100,28 @@
    "contract": "개선안 20261205142606_INC 로 이어 감"
   },
   {
-   "id": "20261204_220551_R12_ALL",
-   "kind": "incident",
-   "rule": "R12",
-   "title": "VM 자가진단 S13 사용자 지적: U21 VMO 반영 실패 24시간 4건",
-   "status": "acting",
-   "owner": "vmo",
-   "lastMs": 1796391550000,
-   "dueMs": 1796395150000,
-   "wait": "개선안 20261204223909_INC 진행",
-   "overdue": true,
-   "next": "개선안 20261204223909_INC 반영",
-   "contract": "개선안 20261204223909_INC 로 이어 감"
+   "id": "20261205204913_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "doc_style.py 위반 0 일 때 이전 위반 보고 csv 가 남음",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1796471353479,
+   "dueMs": 1796474953479,
+   "wait": "자동 반영 대기열",
+   "overdue": true
   },
   {
-   "id": "20261204_172207_R12_ALL",
-   "kind": "incident",
-   "rule": "R12",
-   "title": "VM 자가진단 S13 사용자 지적: U3 조치 기록 없는 열린 사건 2건",
-   "status": "acting",
-   "owner": "vmo",
-   "lastMs": 1796379333000,
-   "dueMs": 1796382933000,
-   "wait": "개선안 20261204191531_INC 진행",
-   "overdue": true,
-   "next": "개선안 20261204191531_INC 반영",
-   "contract": "개선안 20261204191531_INC 로 이어 감"
+   "id": "20261205204912_SELF",
+   "kind": "proposal",
+   "rule": "self",
+   "title": "P11 보강 실행, 오류 종료 판정 처리를 결정 목록에 기록",
+   "status": "pending",
+   "owner": "autoapply",
+   "lastMs": 1796471352502,
+   "dueMs": 1796474952502,
+   "wait": "자동 반영 대기열",
+   "overdue": true
   },
   {
    "id": "20261205202800_SELF",
@@ -139,7 +133,7 @@
    "lastMs": 1796470080086,
    "dueMs": 1796473680086,
    "wait": "반영 대기(20:28)",
-   "overdue": false
+   "overdue": true
   },
   {
    "id": "20261205202758_SELF",
@@ -151,7 +145,7 @@
    "lastMs": 1796470078936,
    "dueMs": 1796473678936,
    "wait": "반영 대기(20:28)",
-   "overdue": false
+   "overdue": true
   },
   {
    "id": "20261205202757_SELF",
@@ -163,7 +157,7 @@
    "lastMs": 1796470077612,
    "dueMs": 1796473677612,
    "wait": "반영 대기(20:28)",
-   "overdue": false
+   "overdue": true
   },
   {
    "id": "20261205202756_SELF",
@@ -175,7 +169,7 @@
    "lastMs": 1796470076280,
    "dueMs": 1796473676280,
    "wait": "반영 대기(20:28)",
-   "overdue": false
+   "overdue": true
   },
   {
    "id": "20261205202754_SELF",
@@ -187,7 +181,7 @@
    "lastMs": 1796470074585,
    "dueMs": 1796473674585,
    "wait": "반영 대기(20:28)",
-   "overdue": false
+   "overdue": true
   },
   {
    "id": "20261205202752_SELF",
@@ -199,7 +193,7 @@
    "lastMs": 1796470072870,
    "dueMs": 1796473672870,
    "wait": "반영 대기(20:28)",
-   "overdue": false
+   "overdue": true
   },
   {
    "id": "20261205202751_SELF",
@@ -211,7 +205,7 @@
    "lastMs": 1796470071197,
    "dueMs": 1796473671197,
    "wait": "반영 대기(20:28)",
-   "overdue": false
+   "overdue": true
   },
   {
    "id": "20261205202749_SELF",
@@ -223,7 +217,7 @@
    "lastMs": 1796470069913,
    "dueMs": 1796473669913,
    "wait": "반영 대기(20:28)",
-   "overdue": false
+   "overdue": true
   },
   {
    "id": "20261205202748_SELF",
@@ -235,7 +229,7 @@
    "lastMs": 1796470068593,
    "dueMs": 1796473668593,
    "wait": "반영 대기(20:28)",
-   "overdue": false
+   "overdue": true
   },
   {
    "id": "20261205202225_INC",
@@ -247,7 +241,7 @@
    "lastMs": 1796469745651,
    "dueMs": 1796473345651,
    "wait": "반영 대기(20:28)",
-   "overdue": false
+   "overdue": true
   },
   {
    "id": "20261205202222_INC",
@@ -259,7 +253,7 @@
    "lastMs": 1796469742832,
    "dueMs": 1796473342832,
    "wait": "자동 반영 대기열",
-   "overdue": false
+   "overdue": true
   },
   {
    "id": "20261205201938_INC",
@@ -271,7 +265,7 @@
    "lastMs": 1796469578960,
    "dueMs": 1796473178960,
    "wait": "반영 대기(20:28)",
-   "overdue": false
+   "overdue": true
   },
   {
    "id": "20261205201830_INC",
@@ -283,7 +277,7 @@
    "lastMs": 1796469510611,
    "dueMs": 1796473110611,
    "wait": "자동 반영 대기열",
-   "overdue": false
+   "overdue": true
   },
   {
    "id": "20261205201829_INC",
@@ -295,7 +289,7 @@
    "lastMs": 1796469509091,
    "dueMs": 1796473109091,
    "wait": "자동 반영 대기열",
-   "overdue": false
+   "overdue": true
   },
   {
    "id": "20261205201647_INC",
@@ -307,7 +301,7 @@
    "lastMs": 1796469407982,
    "dueMs": 1796473007982,
    "wait": "자동 반영 대기열",
-   "overdue": false
+   "overdue": true
   },
   {
    "id": "20261205201420_INC",
@@ -319,7 +313,7 @@
    "lastMs": 1796469260735,
    "dueMs": 1796472860735,
    "wait": "자동 반영 대기열",
-   "overdue": false
+   "overdue": true
   },
   {
    "id": "20261205201418_INC",
@@ -331,7 +325,7 @@
    "lastMs": 1796469258577,
    "dueMs": 1796472858577,
    "wait": "자동 반영 대기열",
-   "overdue": false
+   "overdue": true
   },
   {
    "id": "20261205201416_INC",
@@ -343,19 +337,7 @@
    "lastMs": 1796469256777,
    "dueMs": 1796472856777,
    "wait": "자동 반영 대기열",
-   "overdue": false
-  },
-  {
-   "id": "20261205200008_SELF",
-   "kind": "proposal",
-   "rule": "self",
-   "title": "P11 게이트 6 자산 비교에서 P11 변경 파일이 원인인 차이 3건 분류",
-   "status": "pending",
-   "owner": "autoapply",
-   "lastMs": 1796468408568,
-   "dueMs": 1796472008568,
-   "wait": "자동 반영 대기열",
-   "overdue": false
+   "overdue": true
   },
   {
    "id": "20261205194530_SELF",
@@ -367,7 +349,7 @@
    "lastMs": 1796467530623,
    "dueMs": 1796471130623,
    "wait": "자동 반영 대기열",
-   "overdue": false
+   "overdue": true
   },
   {
    "id": "20261205194528_SELF",
@@ -379,7 +361,7 @@
    "lastMs": 1796467528180,
    "dueMs": 1796471128180,
    "wait": "자동 반영 대기열",
-   "overdue": false
+   "overdue": true
   },
   {
    "id": "20261205194526_SELF",
@@ -391,7 +373,7 @@
    "lastMs": 1796467526995,
    "dueMs": 1796471126995,
    "wait": "자동 반영 대기열",
-   "overdue": false
+   "overdue": true
   },
   {
    "id": "20261205193643_SELF",
@@ -403,7 +385,7 @@
    "lastMs": 1796467003898,
    "dueMs": 1796470603898,
    "wait": "자동 반영 대기열",
-   "overdue": false
+   "overdue": true
   },
   {
    "id": "20261205192502_SELF",
@@ -499,7 +481,7 @@
    "lastMs": 1796467529000,
    "dueMs": 1796471129000,
    "wait": "자동 반영 대기열",
-   "overdue": false
+   "overdue": true
   },
   {
    "id": "20261205181802_SELF",
@@ -547,7 +529,7 @@
    "lastMs": 1796467531000,
    "dueMs": 1796471131000,
    "wait": "자동 반영 대기열",
-   "overdue": false
+   "overdue": true
   },
   {
    "id": "20261205180023_SELF",
@@ -3295,7 +3277,7 @@
    "lastMs": 1796469744000,
    "dueMs": 1796473344000,
    "wait": "반영 대기(19:23)",
-   "overdue": false
+   "overdue": true
   },
   {
    "id": "20261204185543_SELF",
@@ -4387,7 +4369,7 @@
    "lastMs": 1796469262000,
    "dueMs": 1796472862000,
    "wait": "자동 반영 대기열",
-   "overdue": false
+   "overdue": true
   },
   {
    "id": "20261204001506_SELF",
@@ -6282,14 +6264,11 @@
   }
  },
  "counts": {
-  "open": 521,
-  "overdue": 490,
-  "waiting": 521,
+  "open": 520,
+  "overdue": 519,
+  "waiting": 520,
   "handed": 0,
   "stuck": 0
  },
- "lastHand": "2026-12-04T15:02:50+09:00",
- "planItems": [],
- "planHandoffs": {},
- "planAt": "2026-12-05T20:41:45+09:00"
+ "lastHand": "2026-12-04T15:02:50+09:00"
 }

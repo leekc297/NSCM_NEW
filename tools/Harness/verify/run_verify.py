@@ -1,4 +1,4 @@
-"""화면 정합검증 한 번에 실행 — Vibe_Manager '🔎 화면 정합검증' 이 부르는 진입점
+"""화면 정합검증 한 번에 실행 — VIBEMATE '🔎 화면 정합검증' 이 부르는 진입점
 
   python tools/Harness/verify/run_verify.py <MENU_ID> [--asis <AS-IS ID>] [--skip-e2e] [--scope DB_ONLY|DB_FE]
   python tools/Harness/verify/run_verify.py <MENU_ID> --resume-docs   # 판정(judge)·추적까지 끝나고 문서 생성(exit 8)에서 멈춘 실행을 문서 단계부터 재개(E2E 재실행 없음)

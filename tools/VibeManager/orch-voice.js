@@ -1,4 +1,4 @@
-// 2026-12-02 VMO 자비스 모드 음성(사용자 지시 2026-12-02 '마우스 선택에 더해 음성 모드').
+// 2026-12-02 VMO ORBIT 모드 음성(사용자 지시 2026-12-02 '마우스 선택에 더해 음성 모드').
 //   듣기 = voice/listen.ps1(Windows.Media.SpeechRecognition, Windows PowerShell 5.1), 말하기 = voice/say.ps1(System.Speech).
 //   17:31 측정: 이 PC 인식 언어 0개(listen.ps1 -Probe 결과 langs []), 음성 출력 ko-KR Microsoft Heami. 언어 팩 설치 전 듣기 = {ok:false, why:'no-language'}
 //   같은 때 듣기 1건, 말하기는 새 문장이 오면 앞 문장을 끊음.

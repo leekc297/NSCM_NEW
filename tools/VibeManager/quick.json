@@ -1,5 +1,5 @@
 {
-  "$comment": "Vibe_Manager 워크벤치·사이드바 전체 메뉴 항목. kind: terminal(명령 실행) | task(steps.json 작업 id) | claude(프롬프트를 Claude 세션에 전송) | open(파일). ${id} = 패널의 화면ID 입력값, ${root} = 프로젝트 루트",
+  "$comment": "VIBEMATE 워크벤치·사이드바 전체 메뉴 항목. kind: terminal(명령 실행) | task(steps.json 작업 id) | claude(프롬프트를 Claude 세션에 전송) | open(파일). ${id} = 패널의 화면ID 입력값, ${root} = 프로젝트 루트",
   "stepTemplates": {
     "unverifiedLoop": {
       "desc": "미검증 해소 묶음: 미검증 해소(분류, 자동 재측정, 검사엔진 보완, 최대 2회) → 해소 게이트(열린 행 0 확인) → CheckList 재검증 1회(게이트 통과 때만). 체인이 { \"use\": \"unverifiedLoop\" } 로 부름(2026-11-26 개선안 20261126164547_SELF)",
@@ -61,7 +61,7 @@
   },
   "groups": [
     {
-      "title": "UI 분석·생성·보완 (ID 필요)",
+      "title": "분석·생성·보완 (ID 필요)",
       "items": [
         {
           "requiresAsis": true,
@@ -1179,7 +1179,7 @@
           "sub": "분석·문서",
           "sub_en": "Analysis & Docs",
           "sub_icon": "🔭",
-          "hint": "VM(Vibe Manager) 소개 자료. 문서 작성자 = MARISOFT(고정). 대상(경영진 보고, 개발자와 운영 교육, 사내 공유)을 고르면 대상마다 1개. 출력 형식을 여러 개 고름(PowerPoint, Google Slides 가져오기용 PPTX, PDF, HTML). 양식 없이 비즈니스 제안서 디자인. 수치 = 실행 때 측정값(facts.json)만. 미래 로드맵(4GL, X-Platform → 고른 TO-BE) 포함. 결과 = Doc/VMIntro/<대상>/VM_소개_<대상>_<일자>.*",
+          "hint": "VM(VIBEMATE) 소개 자료. 문서 작성자 = MARISOFT(고정). 대상(경영진 보고, 개발자와 운영 교육, 사내 공유)을 고르면 대상마다 1개. 출력 형식을 여러 개 고름(PowerPoint, Google Slides 가져오기용 PPTX, PDF, HTML). 양식 없이 비즈니스 제안서 디자인. 수치 = 실행 때 측정값(facts.json)만. 미래 로드맵(4GL, X-Platform → 고른 TO-BE) 포함. 결과 = Doc/VMIntro/<대상>/VM_소개_<대상>_<일자>.*",
           "jobInputs": [
             {
               "name": "date",
@@ -2670,7 +2670,7 @@
           ]
         }
       ],
-      "title_en": "UI Analysis · Build · Fix (needs ID)",
+      "title_en": "Analysis · Build · Fix (needs ID)",
       "subs": [
         {
           "key": "분석·문서",
@@ -2693,79 +2693,44 @@
       ]
     },
     {
-      "title": "Overview & Reports",
+      "title": "Module",
       "items": [
         {
-          "label": "🎼 VMO (기능, 감시)",
+          "label": "🎼 VMO - VibeMateOrchestra",
           "kind": "command",
           "command": "vibeManager.openOrchestra",
-          "label_en": "🎼 VMO",
-          "hint": "서버, Source Download, Source Backup, BE/FE Log, 상황판, 사건, 개선안, 에이전트"
+          "label_en": "🎼 VMO - VibeMateOrchestra",
+          "hint": "기능, 감시. 서버, Source Download, VM Source Backup, BE/FE Log, 상황판, 사건, 개선안, 에이전트"
         },
         {
-          "label": "🗂️ VMW (업무 작업 · 화면 여러 개 일괄)",
+          "label": "🗂️ VMW - VibeMateWork",
           "kind": "command",
           "command": "vibeManager.openJobs",
-          "label_en": "🗂️ Jobs (many screens)",
-          "hint": "업무 1개(문서 생성, CheckList 등)를 골라 화면 여러 개에 순차 실행. 이어서 실행, 실패분만 다시"
+          "label_en": "🗂️ VMW - VibeMateWork",
+          "hint": "업무 작업, 화면 여러 개 일괄. 업무 1개(문서 생성, CheckList 등)를 골라 화면 여러 개에 순차 실행. 이어서 실행, 실패분만 다시"
         },
         {
-          "label": "🧰 VMU",
+          "label": "🧰 VMU - VibeMateUI",
           "kind": "command",
           "command": "vibeManager.openWorkbench",
-          "label_en": "🧰 VMU"
+          "label_en": "🧰 VMU - VibeMateUI",
+          "hint": "화면 ID 1개를 두고 AI Agent, 체인을 돌리는 창"
         },
         {
-          "label": "➕ 새 창 (멀티)",
-          "kind": "command",
-          "command": "vibeManager.openWorkbenchNew",
-          "label_en": "➕ New Window (multi)"
-        },
-        {
-          "label": "🧭 VMA (화면 ID 없이 BATCH JOB, VM 작업)",
+          "label": "🧭 VMA - VibeMateAgent",
           "kind": "command",
           "command": "vibeManager.openWorkbenchFree",
-          "label_en": "🧭 VMA (no screen ID)",
+          "label_en": "🧭 VMA - VibeMateAgent",
           "hint": "화면 ID 없이 BATCH JOB, VM, VMO, 도구 작업을 AI Agent 로 진행. 창 이름 VMA - 간단명칭"
-        },
-        {
-          "label": "🛰️ 전환 흐름 대시보드",
-          "kind": "command",
-          "command": "vibeManager.openDashboard",
-          "hint": "전체 단계 상태·게이트 요약 webview",
-          "label_en": "🛰️ Migration Flow Dashboard"
-        },
-        {
-          "label": "📶 FLOW 진척",
-          "kind": "flowtab",
-          "label_en": "📶 FLOW Progress",
-          "hint": "화면별 단계 진척(파싱→…→E2E 4단계)을 VMU 탭으로 연다(1.9.0: 고정 탭에서 제외, 닫을 수 있음)"
-        },
-        {
-          "label": "🕒 Revision (일자별/화면별 · 수정 전후 비교)",
-          "kind": "command",
-          "command": "vibeManager.openHistory",
-          "label_en": "🕒 Revision (by date/screen · before/after diff)"
-        },
-        {
-          "label": "🧾 Task History (메뉴·프롬프트 실행 내역)",
-          "kind": "command",
-          "command": "vibeManager.openTaskHistory",
-          "label_en": "🧾 Task History (menu & prompt runs)"
-        },
-        {
-          "label": "💻 새 AI 터미널",
-          "kind": "command",
-          "command": "vibeManager.claudeNew",
-          "hint": "워크벤치 밖에서 Claude Code CLI 를 직접 띄움",
-          "label_en": "💻 New AI Terminal"
-        },
-        {
-          "label": "👤 계정 확인",
-          "kind": "task",
-          "task": "S7.probe",
-          "label_en": "👤 Check Accounts"
-        },
+        }
+      ],
+      "title_en": "Module"
+    },
+    {
+      "title": "대조표, 리포트",
+      "area": "progress",
+      "icon": "📊",
+      "items": [
         {
           "label": "📋 대조표",
           "kind": "task",
@@ -2777,19 +2742,6 @@
           "kind": "task",
           "task": "S7.html",
           "label_en": "📈 E2E Report"
-        },
-        {
-          "label": "📜 이관 룰셋",
-          "kind": "open",
-          "path": "${root}\\tools\\VibeManager\\rules\\10_RULES_KEEP.md",
-          "label_en": "📜 Migration Rule Set"
-        },
-        {
-          "label": "📑 조회조건 기준 (SCP·SSP)",
-          "kind": "open",
-          "path": "${root}\\tools\\VibeManager\\rules\\40_SEARCH_COND.md",
-          "hint": "SCP·SSP 화면별 조회조건 순서·사용여부·To-Be 명칭 + 정렬원칙·명칭/팝업 통일 RULE. 새 화면 생성(하네스 gen)이 자동 적용하고 게이트 SC1·SC2 로 검사. 원천 xlsx 가 바뀌면: python tools/Harness/refs/build_search_cond.py",
-          "label_en": "📑 Search Condition Standard (SCP·SSP)"
         },
         {
           "requiresAsis": true,
@@ -2805,16 +2757,30 @@
           "command": "vibeManager.gateReport",
           "hint": "Doc/asisfacts/agent/*/_gate.csv 집계 — PASS/FAIL · 미실행 화면",
           "label_en": "📊 Agent Gate Summary"
-        },
-        {
-          "requiresAsis": true,
-          "label": "📂 산출물 폴더 (Doc/asisfacts)",
-          "kind": "command",
-          "command": "vibeManager.openOutputFolder",
-          "label_en": "📂 Output Folder (Doc/asisfacts)"
         }
       ],
-      "title_en": "Overview & Reports"
+      "title_en": "Reconciliation, Reports"
+    },
+    {
+      "title": "이관 기준",
+      "area": "progress",
+      "icon": "📜",
+      "items": [
+        {
+          "label": "📜 이관 룰셋",
+          "kind": "open",
+          "path": "${root}\\tools\\VibeManager\\rules\\10_RULES_KEEP.md",
+          "label_en": "📜 Migration Rule Set"
+        },
+        {
+          "label": "📑 조회조건 기준 (SCP·SSP)",
+          "kind": "open",
+          "path": "${root}\\tools\\VibeManager\\rules\\40_SEARCH_COND.md",
+          "hint": "SCP·SSP 화면별 조회조건 순서·사용여부·To-Be 명칭 + 정렬원칙·명칭/팝업 통일 RULE. 새 화면 생성(하네스 gen)이 자동 적용하고 게이트 SC1·SC2 로 검사. 원천 xlsx 가 바뀌면: python tools/Harness/refs/build_search_cond.py",
+          "label_en": "📑 Search Condition Standard (SCP·SSP)"
+        }
+      ],
+      "title_en": "Migration Standards"
     },
     {
       "title": "Server(Start/Finish)",
@@ -3021,6 +2987,17 @@
           "task": "S2.genI18n",
           "hint": "pnpm gen 과 같은 내용(gen:icons → gen:i18n)을 pnpm 없이 실행 — 로컬 BE(127.0.0.1:8080) 메시지만 사용. 로컬 BE 가 메시지를 안 주면 아무것도 바꾸지 않고 중단(목데이터 덮어쓰기 방지). 산출 nscm-fe/public/locales/{KO,EN,CN}.json · 전후 키 수 보고",
           "label_en": "🌐 Regenerate i18n JSON"
+        },
+        {
+          "label": "⬆️ VM Source Backup",
+          "kind": "git-upload",
+          "credUser": "leekc297",
+          "cwd": "${root}",
+          "remote": "origin",
+          "branch": "main",
+          "hint": "저장소 백업. 계정 leekc297, 저장소 NSCM_NEW. git status 로 바뀐 경로 확인 → 최상위 폴더 묶음별 add(Doc, _artifacts, tools 는 한 단계 아래로 나눔) → commit \"BACKUP_YYYYMMDD_HH24MISS\"(확인 없이 자동) → push origin main",
+          "label_en": "⬆️ VM Source Backup",
+          "autoMessage": "BACKUP_${ts}"
         }
       ],
       "title_en": "Git (Upload/Download)"
@@ -3030,31 +3007,20 @@
       "area": "common",
       "items": [
         {
-          "requiresAsis": true,
-          "label": "🔌 DB 접속 (.env.asis)",
-          "kind": "open",
-          "path": "${root}\\.env.asis",
-          "label_en": "🔌 DB Connection (.env.asis)"
-        },
-        {
-          "requiresAsis": true,
-          "label": "🗄️ AS-IS (asisfacts.json)",
-          "kind": "open",
-          "path": "${root}\\tools\\AsisFacts\\asisfacts.json",
-          "label_en": "🗄️ AS-IS (asisfacts.json)"
-        },
-        {
-          "label": "🏗️ TO-BE (tobefacts.json)",
-          "kind": "open",
-          "path": "${root}\\tools\\TobeFacts\\tobefacts.json",
-          "label_en": "🏗️ TO-BE (tobefacts.json)"
-        },
-        {
-          "label": "🔩 하네스 (harness.json)",
-          "kind": "open",
-          "path": "${root}\\tools\\Harness\\harness.json",
-          "label_en": "🔩 Harness (harness.json)"
-        },
+          "label": "⚙️ 설정",
+          "kind": "command",
+          "command": "vibeManager.openSettings",
+          "label_en": "⚙️ Settings",
+          "hint": "VM 설정 화면: 환경설정(작업 모드, CheckList·AI 검토, VMO, 실측 화면, 현재 설정값), VM 설정, VS Code 설정"
+        }
+      ],
+      "title_en": "Settings"
+    },
+    {
+      "title": "설정 항목",
+      "title_en": "Setting items",
+      "area": "settings",
+      "items": [
         {
           "label": "🧭 작업 모드 (DB MODE / UI/DB MODE)",
           "kind": "work-mode",
@@ -3067,6 +3033,20 @@
           "task": "S8.llmReview",
           "label_en": "🧠 AI Review (On / Off)",
           "hint": "CheckList 수행 때 Claude Code 로 사용자의견 처리, AS-IS 사실 추출 검토, 판정 검토, 설명 문장 작성을 할지 정한다. 끄면 검사엔진 판정만 하고 지난 AI 검토 결과도 판정에 넣지 않는다. 값은 tools/Harness/harness.json llmReview. 모델은 워크벤치에서 고른 모델을 쓴다. 사용량 Doc/verify/_llm_usage.csv"
+        },
+        {
+          "label": "📉 AI 주간 한도 상한",
+          "kind": "task",
+          "task": "S8.aiWeeklyStop",
+          "label_en": "📉 AI weekly limit stop",
+          "hint": "AI 주간 사용률이 이 값 이상이면 VMO 자가진단, 자동 보완, BATCH JOB 의 자동 AI 호출을 멈춘다. 감시, 사건, 알림, 사람이 직접 시킨 일은 계속. VMO 상단 'AI 검토' 글에 이 값이 나온다. 값은 tools/Harness/harness.json orch.aiWeeklyStopPct · 키가 없으면 100(다 쓴 때만)"
+        },
+        {
+          "label": "⏱️ AI 5시간 한도 상한",
+          "kind": "task",
+          "task": "S8.aiSessionStop",
+          "label_en": "⏱️ AI 5-hour limit stop",
+          "hint": "AI 5시간 사용률이 이 값 이상이면 자동 AI 호출을 멈춘다. 주간과 같음 = 주간 상한 값을 씀. 값은 tools/Harness/harness.json orch.aiSessionStopPct · 키가 없으면 주간과 같음"
         },
         {
           "label": "📸 스냅샷 자동 승인 (켜기 / 끄기)",
@@ -3144,6 +3124,32 @@
           "task": "S8.tobeView",
           "label_en": "🌐 TO-BE Live View (Hidden / Window / Record)",
           "hint": "TO-BE 실측(Playwright)을 창 없이 실행할지, Chrome 창을 띄울지, 녹화할지 정한다. 창 띄우기 = 동작 사이 300ms 지연 · 작업자 1개라 CheckList 가 길어짐. 녹화 = 창 없이 실행하고 시험마다 동영상(webm · 1280×720)을 <E2E 결과 폴더>/video/<시각>_<pid>/ 에 남김(Playwright 전용 ffmpeg). 값은 tools/Harness/harness.json e2eView · 기본 창 없이 실행"
+        }
+      ]
+    },
+    {
+      "title": "룰, Hook, 하네스",
+      "title_en": "Rules · Hooks · Harness",
+      "area": "harness",
+      "items": [
+        {
+          "label": "🔩 하네스 (harness.json)",
+          "kind": "open",
+          "path": "${root}\\tools\\Harness\\harness.json",
+          "label_en": "🔩 Harness (harness.json)"
+        },
+        {
+          "requiresAsis": true,
+          "label": "🗄️ AS-IS (asisfacts.json)",
+          "kind": "open",
+          "path": "${root}\\tools\\AsisFacts\\asisfacts.json",
+          "label_en": "🗄️ AS-IS (asisfacts.json)"
+        },
+        {
+          "label": "🏗️ TO-BE (tobefacts.json)",
+          "kind": "open",
+          "path": "${root}\\tools\\TobeFacts\\tobefacts.json",
+          "label_en": "🏗️ TO-BE (tobefacts.json)"
         },
         {
           "label": "🎭 E2E (e2e.config.json)",
@@ -3152,67 +3158,26 @@
           "label_en": "🎭 E2E (e2e.config.json)"
         },
         {
-          "label": "🧾 환경 요약 (env.json)",
+          "label": "👥 E2E 사용자 관리 (users.json)",
           "kind": "open",
-          "path": "${root}\\tools\\VibeManager\\rules\\env.json",
-          "label_en": "🧾 Environment Summary (env.json)"
+          "path": "${root}\\tools\\E2E\\users.json",
+          "hint": "E2E 계정 명부 — Division 별 역할 계정(DM Admin/Planner/Planner(W/S)/Viewer/SCP Planner) + ADMIN 계정(DM/SCP/SSP). 저장하면 다음 스펙 생성부터 반영(run-e2e.cmd 가 로그인 가능 여부 확인)",
+          "label_en": "👥 E2E Users (users.json)"
         },
         {
-          "label": "🩺 DB 접속 확인 (probe)",
-          "kind": "task",
-          "task": "S2.probe",
-          "label_en": "🩺 Check DB Connection (probe)"
-        },
-        {
-          "label": "🧪 환경 점검 (node·python·claude …)",
-          "kind": "command",
-          "command": "vibeManager.checkEnv",
-          "label_en": "🧪 Environment Check (node · python · claude …)"
-        },
-        {
-          "label": "🔧 환경 노트",
+          "requiresAsis": true,
+          "label": "🔌 DB 접속 (.env.asis)",
           "kind": "open",
-          "path": "${root}\\tools\\VibeManager\\rules\\00_ENV.md",
-          "label_en": "🔧 Environment Notes"
+          "path": "${root}\\.env.asis",
+          "label_en": "🔌 DB Connection (.env.asis)"
         },
         {
           "label": "✎ 단계 정의 (steps.json)",
           "kind": "command",
           "command": "vibeManager.editSteps",
           "label_en": "✎ Step Definitions (steps.json)"
-        },
-        {
-          "label": "🎛️ VS Code 설정 (vibeManager)",
-          "kind": "command",
-          "command": "vibeManager.openSettings",
-          "label_en": "🎛️ VS Code Settings (vibeManager)"
-        },
-        {
-          "label": "📒 실행 기록 (runs.log)",
-          "kind": "command",
-          "command": "vibeManager.openTaskLog",
-          "label_en": "📒 Run Log (runs.log)"
-        },
-        {
-          "label": "⬆️ Source Backup",
-          "kind": "git-upload",
-          "credUser": "leekc297",
-          "cwd": "${root}",
-          "remote": "origin",
-          "branch": "main",
-          "hint": "저장소 백업. 계정 leekc297, 저장소 NSCM_NEW. git status 로 바뀐 경로 확인 → 최상위 폴더 묶음별 add(Doc, _artifacts, tools 는 한 단계 아래로 나눔) → commit \"BACKUP_YYYYMMDD_HH24MISS\"(확인 없이 자동) → push origin main",
-          "label_en": "⬆️ Source Backup",
-          "autoMessage": "BACKUP_${ts}"
-        },
-        {
-          "label": "👥 E2E 사용자 관리 (users.json)",
-          "kind": "open",
-          "path": "${root}\\tools\\E2E\\users.json",
-          "hint": "E2E 계정 명부 — Division 별 역할 계정(DM Admin/Planner/Planner(W/S)/Viewer/SCP Planner) + ADMIN 계정(DM/SCP/SSP). 저장하면 다음 스펙 생성부터 반영(run-e2e.cmd 가 로그인 가능 여부 확인)",
-          "label_en": "👥 E2E Users (users.json)"
         }
-      ],
-      "title_en": "Settings"
+      ]
     }
   ]
 }

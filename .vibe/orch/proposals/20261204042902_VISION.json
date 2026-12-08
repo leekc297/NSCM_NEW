@@ -10,7 +10,7 @@
   "targets": [
     "tools/VibeManager/orch-state.js",
     "tools/VibeManager/orchestra.js",
-    "tools/VibeManager/orch-jarvis.js",
+    "tools/VibeManager/orch-orbit.js",
     "tools/VibeManager/job-runner.js",
     "tools/VibeManager/orch-selfcheck.js",
     "tools/Harness/verify/run_verify.py",

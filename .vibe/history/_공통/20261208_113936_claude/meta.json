@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-08T11:39:36+09:00",
+  "end": "2026-12-08T11:40:25+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "하단 컨텍스트 사용율에 30%, 0% text 는 보이지 않도록 해주세요. 그리고 원그래프의 전체 원을 을 도넛그래프로 변경하고 사용한 만큼을 표기하도록 해주세요. ",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-08T11-39-36_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

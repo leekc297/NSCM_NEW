@@ -683,10 +683,10 @@ let panel = null;
 function open(context, opts) {
   const vscode = require('vscode');
   if (panel) { panel.reveal(); return panel; }
-  panel = vscode.window.createWebviewPanel('vibeManager.projectWizard', '새 프로젝트 만들기, Vibe Manager', vscode.ViewColumn.One, { enableScripts: true, retainContextWhenHidden: true });
+  panel = vscode.window.createWebviewPanel('vibeManager.projectWizard', '새 프로젝트 만들기, VIBEMATE', vscode.ViewColumn.One, { enableScripts: true, retainContextWhenHidden: true });
   const nonce = require('crypto').randomBytes(16).toString('hex');
   const ctl = createController(Object.assign({}, opts, { post: m => { if (panel) panel.webview.postMessage(m); } }));
-  panel.webview.html = html(nonce, panel.webview.cspSource || '');
+  panel.webview.html = require('./tiptheme').inject(html(nonce, panel.webview.cspSource || '')); // 2026-12-07 VM 전 창 공통(풍선 도움말, 빈 공간 더블클릭 스크롤)
   const sub = panel.webview.onDidReceiveMessage(m => Promise.resolve(ctl.handle(m)).catch(e => { if (panel) panel.webview.postMessage({ type: 'wiz:state', ...ctl.view(), errors: [{ field: '', code: 'error', msg: e.message }] }); }));
   panel.onDidDispose(() => { try { sub.dispose(); } catch { } panel = null; }, null, context && context.subscriptions);
   panel.__ctl = ctl;
@@ -723,10 +723,10 @@ let skillPanel = null;
 function openSkills(context, opts) {
   const vscode = require('vscode');
   if (skillPanel) { skillPanel.reveal(); if (skillPanel.__ctl) skillPanel.__ctl.handle({ type: 'skill:init' }); return skillPanel; }
-  skillPanel = vscode.window.createWebviewPanel('vibeManager.skillTable', '스킬 표, Vibe Manager', vscode.ViewColumn.One, { enableScripts: true, retainContextWhenHidden: true });
+  skillPanel = vscode.window.createWebviewPanel('vibeManager.skillTable', '스킬 표, VIBEMATE', vscode.ViewColumn.One, { enableScripts: true, retainContextWhenHidden: true });
   const nonce = require('crypto').randomBytes(16).toString('hex');
   const ctl = createSkillPanelController(Object.assign({}, opts, { post: m => { if (skillPanel) skillPanel.webview.postMessage(m); } }));
-  skillPanel.webview.html = skillsHtml(nonce, skillPanel.webview.cspSource || '');
+  skillPanel.webview.html = require('./tiptheme').inject(skillsHtml(nonce, skillPanel.webview.cspSource || '')); // 2026-12-07 VM 전 창 공통
   const sub = skillPanel.webview.onDidReceiveMessage(m => Promise.resolve(ctl.handle(m)).catch(e => { if (skillPanel) skillPanel.webview.postMessage({ type: 'skill:state', skills: { ok: false, errors: [e.message] } }); }));
   skillPanel.onDidDispose(() => { try { sub.dispose(); } catch { } skillPanel = null; }, null, context && context.subscriptions);
   skillPanel.__ctl = ctl;

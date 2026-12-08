@@ -3,7 +3,7 @@
 // pipeline — 화면 ID 하나로 끝까지: FE 골격 → 등록 SQL → PKG 골격 → FE 수선 루프(게이트 PASS) → PKG 이식 루프 → E2E 스펙 → [E2E 실행] → 대조표 갱신
 //   node pipeline.js <ID> [--max 3] [--e2e] [--no-claude] [--regen-pkg] [--design <화면설계서.md>] [--config harness.json] [--phase 1[,2,…]]
 //   --phase N   : 그 단계만 실행(1 FE골격 · 2 등록SQL · 3 PKG골격 · 4 FE수선 · 5 PKG이식 · 6 E2E스펙 · 7 대조표 · 8 DB 반영 확인). 단계 결과는 Doc/gen/<ID>/_pipeline_steps.json 에 누적되고
-//                 PIPELINE.md 는 누적본으로 다시 쓴다(Vibe_Manager 체인이 단계별 진행을 보여주기 위해 — 2026-10-20). 종료코드 = 이번에 실행한 단계의 실패 여부
+//                 PIPELINE.md 는 누적본으로 다시 쓴다(VIBEMATE 체인이 단계별 진행을 보여주기 위해 — 2026-10-20). 종료코드 = 이번에 실행한 단계의 실패 여부
 //   --regen-pkg : 이식 작업이 들어간 <ID>_PKG.sql 을 버리고 골격을 다시 만든다(기본은 보존)
 //   --no-claude : Claude 호출 없이 생성·게이트까지만 (골격 상태 확인용)   --e2e : FE/BE 가 떠 있을 때 스모크 실행까지
 //   산출: Doc/gen/<ID>/PIPELINE.md (단계별 결과·소요·다음 할 일), 종료코드 0=전부 PASS / 1=사람 확인 필요

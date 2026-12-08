@@ -1,5 +1,5 @@
 'use strict';
-// Vibe_Manager 1.3 — Claude 프롬프트 패널 (Webview) + Claude Code 세션 터미널 + 빠른 실행
+// VIBEMATE 1.3 — Claude 프롬프트 패널 (Webview) + Claude Code 세션 터미널 + 빠른 실행
 //   Claude Code 기능은 그대로: 사이드바 입력 → 전용 터미널에서 실행 중인 `claude`(대화형)에 그대로 전달한다.
 //   (slash 명령 /clear /model /compact 등도 그대로 통과. 권한 프롬프트는 터미널에서 응답)
 const vscode = require('vscode');
@@ -60,7 +60,7 @@ async function gitAction(p, item) {
   const t = gitTerm(p, cwd);
   if (item.kind === 'git-status') { t.sendText('git status -s && git log --oneline -5'); return; }
   if (item.kind === 'git-upload') {
-    const msg = await vscode.window.showInputBox({ prompt: `커밋 메시지 (${item.remote}/${item.branch} 로 push). 규칙: 핵심 작업 1~2줄, 화면 작업은 MNU_ID 명시 (예: feat(DMF0052): …)`, placeHolder: 'chore: Vibe_Manager 1.3 + DMF0052 파이프라인 산출물', ignoreFocusOut: true });
+    const msg = await require('./vm-popup').showInputBox({ prompt: `커밋 메시지 (${item.remote}/${item.branch} 로 push). 규칙: 핵심 작업 1~2줄, 화면 작업은 MNU_ID 명시 (예: feat(DMF0052): …)`, placeHolder: 'chore: VIBEMATE 1.3 + DMF0052 파이프라인 산출물', ignoreFocusOut: true });
     if (!msg) return;
     const ok = await vscode.window.showWarningMessage(`${cwd}\n전체 stage(.gitignore 적용) → commit → push ${item.remote} ${item.branch}. 비밀번호/회사 자산은 .gitignore 로 제외되는지 'git status -s' 로 먼저 확인하세요.`, { modal: true }, 'push 실행', 'status 만');
     if (ok === 'status 만') { t.sendText('git status -s'); return; }
@@ -71,7 +71,7 @@ async function gitAction(p, item) {
   }
   if (item.kind === 'git-fetch') { t.sendText(`git fetch ${item.remote} && git branch -r --list "${item.remote}/*" && git log --oneline HEAD..${item.remote}/main -20`); return; }
   if (item.kind === 'git-merge') {
-    const br = await vscode.window.showInputBox({ prompt: `${item.remote} 의 어느 브랜치를 현재 브랜치에 병합할까요?`, value: item.branch || 'main', ignoreFocusOut: true }); if (!br) return;
+    const br = await require('./vm-popup').showInputBox({ prompt: `${item.remote} 의 어느 브랜치를 현재 브랜치에 병합할까요?`, value: item.branch || 'main', ignoreFocusOut: true }); if (!br) return;
     const ok = await vscode.window.showWarningMessage(`git merge ${item.remote}/${br}. 충돌 시 터미널에서 해결(공용 패키지 foundation/shared 는 Hard Boundary: 로컬 수정분이 있으면 되돌아볼 것).`, { modal: true }, '병합');
     if (ok !== '병합') return;
     t.sendText(`git fetch ${item.remote} && git merge --no-ff ${item.remote}/${br}`);
@@ -129,7 +129,7 @@ class _LegacyPromptViewProvider {
           if (NID) this.ctx.workspaceState.update(skey(this.api, 'vibeManager.lastId'), NID);
           if (this.view) this.view.webview.postMessage({ type: 'setId', id: NID });
           try { await vscode.commands.executeCommand('vibeManager.refresh'); } catch (_) { }
-          vscode.window.setStatusBarMessage(NID ? `Vibe_Manager: 화면 ${NID} 로 전환` : 'Vibe_Manager: 화면ID 해제', 4000);
+          vscode.window.setStatusBarMessage(NID ? `VIBEMATE: 화면 ${NID} 로 전환` : 'VIBEMATE: 화면ID 해제', 4000);
           break;
         }
       }
@@ -159,7 +159,7 @@ button.sec{background:var(--vscode-button-secondaryBackground);color:var(--vscod
 .qb.nid::after{content:' ·ID';opacity:.5}
 label{user-select:none}.hint{opacity:.6;font-size:11px;margin-top:4px}
 </style></head><body>
-<div class="row"><b>Vibe_Manager</b><span class="hint">입력은 VMU(에디터) 패널로 전달됩니다. 터미널 없음</span></div>
+<div class="row"><b>VIBEMATE</b><span class="hint">입력은 VMU(에디터) 패널로 전달됩니다. 터미널 없음</span></div>
 <div class="glass box"><textarea id="t" placeholder="프롬프트 입력. Enter 전송, Shift+Enter 줄바꿈"></textarea></div>
 <div class="row glass"><button id="send">전송 (Enter)</button><button class="sec" id="new">VMU 열기</button><button class="sec" id="newScr" title="화면ID 를 새로 입력합니다. 이전 화면 컨텍스트가 자동 prefix 로 섞이지 않도록 리셋합니다.">새 화면</button><button class="sec" id="cont" style="display:none"></button></div>
 <div class="row">화면ID <input id="id" type="text" value="${esc(st.id || '')}" placeholder="DMF0052"><label title="화면ID 가 있으면 자동으로 컨텍스트 prefix 가 붙습니다. 체크를 꺼도 ID 가 있으면 자동 적용. 체크는 ID 없이 강제할 때."><input id="ctx" type="checkbox" ${st.ctx ? 'checked' : ''}> 컨텍스트(자동)</label><label title="신규 UI 생성·GAP 분석/보완 작업은 자동으로 하네스 모드가 됩니다. 체크 안 해도 자동. 체크는 다른 Claude 지시에도 강제할 때."><input id="harness" type="checkbox" ${st.harness ? 'checked' : ''}> 하네스(자동)</label></div>

@@ -67,12 +67,18 @@ setTimeout(() => {
     const d = w.document;
     chk('VM 웹뷰 처음 머리 = 프로젝트: NSCM', (d.getElementById('projHead') || {}).textContent === '프로젝트: NSCM');
     send({ type: 'tab', key: 'flow', kind: 'flow', title: '📊 FLOW', sub: '', editable: false, canEditor: false, canOS: false });
-    const before = d.querySelectorAll('#dtabs > *').length;
+    const before = d.querySelectorAll('#dtabs > *, #dtabsR > *').length;
     posted.length = 0;
     send({ type: 'project', id: 'PX', name: '시험 프로젝트', screenId: 'scp0104' });
-    const after = d.querySelectorAll('#dtabs > *').length;
+    const after = d.querySelectorAll('#dtabs > *, #dtabsR > *').length;
     chk('VM 웹뷰 머리 갱신', d.getElementById('projHead').textContent === '프로젝트: 시험 프로젝트');
     chk('VM 웹뷰 열린 탭 닫음', before >= 1 && after === 0, `${before} → ${after}`);
+    // 2026-12-07 사용자 'FLOW 진척의 경우 LOG 오른쪽에 표기': FLOW 단추(#flowGo) = Log 오른쪽, 누르면 FLOW 탭이 그 자리(#dtabsR)에 열리고 단추 숨김, 닫으면 단추 다시 보임
+    { const go = d.getElementById('flowGo'), lg = d.querySelector('.rtabs .rtb[data-t="logs"]');
+      chk('FLOW 단추 = Log 바로 오른쪽, 탭 닫힌 뒤 보임', !!go && !!lg && lg.nextElementSibling && lg.nextElementSibling.id === 'dtabsR' && d.getElementById('dtabsR').nextElementSibling === go && !go.hidden);
+      go.click(); const fb = d.querySelector('#dtabsR > .rtb[data-t="t:flow"]');
+      chk('FLOW 단추 누름 = FLOW 탭 열림(Log 오른쪽 자리), 단추 숨김, #flow 탭 안', !!fb && go.hidden && !d.querySelector('#dtabs > .rtb[data-t="t:flow"]') && d.getElementById('flow').closest('.dtab') !== null);
+      fb.querySelector('.tx').click(); chk('FLOW 탭 닫음 = 단추 다시 보임, #flow 제자리', !go.hidden && d.getElementById('flow').parentElement.id === 'top'); }
     chk('VM 웹뷰 FLOW 영역 제자리(#top)', !!d.getElementById('flow') && d.getElementById('flow').parentElement.id === 'top');
     chk('VM 웹뷰 화면 ID 갱신', d.getElementById('idTxt').textContent === 'SCP0104', d.getElementById('idTxt').textContent);
     chk('VM 웹뷰 상태 저장 메시지 안 보냄(새 키 값 덮어쓰지 않음)', !posted.some(x => x.type === 'state') && posted.some(x => x.type === 'status'), posted.map(x => x.type).join(','));

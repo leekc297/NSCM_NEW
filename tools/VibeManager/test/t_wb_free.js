@@ -120,9 +120,15 @@ chk('VMU HTML: Log 탭 단추, Revision 하위 탭 보임(종전)', /data-t="log
   { // 2026-12-03 20:0x 사용자 지시: 메뉴 순서 VMO, VMW, VMU, VMA(사이드바 제목줄, 트리 Overview & Reports)
     const nav = pk.contributes.menus['view/title'].filter(x => /^navigation@/.test(x.group || '')).sort((a, b) => parseInt(a.group.split('@')[1], 10) - parseInt(b.group.split('@')[1], 10)).map(x => x.command.replace('vibeManager.', ''));
     chk('사이드바 제목줄 순서 = VMO, VMW, VMU, VMA, FLOW 뒤 나머지, 순서값 겹침 없음', nav.slice(0, 5).join() === 'openOrchestra,openJobs,openWorkbench,openWorkbenchFree,openFlow' && new Set(pk.contributes.menus['view/title'].map(x => x.group)).size === pk.contributes.menus['view/title'].length, nav.join());
-    const qj = JSON.parse(fs.readFileSync(path.join(dir, 'quick.json'), 'utf8')); const grp = (Array.isArray(qj) ? qj : (qj.groups || [])).find(g => g.title === 'Overview & Reports');
+    const qj = JSON.parse(fs.readFileSync(path.join(dir, 'quick.json'), 'utf8')); const grp = (Array.isArray(qj) ? qj : (qj.groups || [])).find(g => g.title === 'Module');
     const cmds = grp ? grp.items.filter(x => x.kind === 'command').map(x => x.command.replace('vibeManager.', '')) : [];
-    chk('사이드바 트리 Overview & Reports = VMO, VMW, VMU, 새 창, VMA', cmds.slice(0, 5).join() === 'openOrchestra,openJobs,openWorkbench,openWorkbenchNew,openWorkbenchFree', cmds.join());
+    // 2026-12-07 사용자 '+새창 메뉴는 삭제'
+    chk('사이드바 트리 Overview & Reports = VMO, VMW, VMU, VMA(새 창 없음)', cmds.slice(0, 4).join() === 'openOrchestra,openJobs,openWorkbench,openWorkbenchFree' && !cmds.includes('openWorkbenchNew') && !cmds.includes('openDashboard'), cmds.join());
+    // 2026-12-07 사용자 'FLOW 진척 = LOG 오른쪽', '대조표, 리포트 등의 메뉴도 진행현황 메뉴 아래로 이동'
+    const pg = (qj.groups || []).find(g => g.area === 'progress'); const pIt = pg ? pg.items.map(x => x.task || x.command || x.path) : [];
+    chk('Overview & Reports 에 FLOW 진척, 대조표, 리포트 없음', grp && !grp.items.some(x => x.kind === 'flowtab' || x.task === 'S1.recondash' || x.task === 'S7.html' || x.command === 'vibeManager.gateReport' || /_trace_all\.md$/.test(x.path || '')));
+    chk('진행 현황 아래 묶음(area progress) = 대조표, E2E 리포트, 대조표 검증 커버리지, Agent 게이트 집계', !!pg && pIt.length === 4 && pIt[0] === 'S1.recondash' && pIt[1] === 'S7.html' && /_trace_all\.md$/.test(pIt[2]) && pIt[3] === 'vibeManager.gateReport', pIt.join());
+    chk('사이드바 진행 현황 = 전환 단계, DoD 뒤에 area progress 묶음, 최상위에서 뺌', ext.includes("const progG = groups.filter(g => g.area === 'progress');") && ext.includes(".concat(progG.filter(g => (g.items || []).length).map(g => ({ key: 'q:' + g.title, kind: 'quick', title: L(g, 'title'), icon: g.icon || '📊', group: g })))"));
   }
   chk('명령 등록, package.json 명령, 사이드바 단추, 설정', /registerCommand\('vibeManager\.openWorkbenchFree', \(\) => \{ workbench\.openFree\(wbApi\(\)\); \}\)/.test(ext) && pk.contributes.commands.some(c => c.command === 'vibeManager.openWorkbenchFree') && pk.contributes.menus['view/title'].some(c => c.command === 'vibeManager.openWorkbenchFree') && pk.contributes.configuration.properties['vibeManager.freeWorkbenchName'].default === 'VMA');
 }

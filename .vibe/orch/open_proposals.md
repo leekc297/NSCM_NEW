@@ -1,4 +1,4 @@
-# 끝나지 않은 개선안 512건(2026-12-05 20:42:01)
+# 끝나지 않은 개선안 513건(2026-12-07 10:07:17)
 
 - 20261126223020_SELF_2 | BE 로그 백업 사본 4개 삭제(nscm-be/logs *.log.bak_20261123_self*, 54.9GB)와 스냅샷 사본 폴더 삭제 | 대상: nscm-be/logs/nscm.20261114.log.bak_20261123_self1121, nscm-be/logs/nscm.20261114.log.bak_20261123_self1129, nscm-be/logs/nscm.20261115.log.bak_20261123_self1121, nscm-be/logs/nscm.20261115.log.bak_20261123_self1129, .vibe/orch/snap/prop_20261122230716_SELF_2
 - 20261201015106_SELF | asis_live_screen.py 가 넘기는 --only 를 scen_input, scen_event, scen_values 가 읽지 않음 | 대상: tools/AsisLive/asis_live_scen_input.py, tools/AsisLive/asis_live_scen_event.py, tools/AsisLive/asis_live_scen_values.py
@@ -511,4 +511,5 @@
 - 20261205202757_SELF | 사용자 지시 R421 같은 문제: tools/VibeManager/workbench.js:2983 VMU Log 탭 하위 탭 중 다시 보기, FE Log, BE Log 는 기본으로 숨겨져 Task Log 1개만 보이는데 탭 줄(.ltl)을 그대로 그림 | 대상: tools/VibeManager/workbench.js
 - 20261205202758_SELF | 사용자 지시 R425 같은 문제: tools/VibeManager/orchestra.js:987 VMO 에이전트 입력창 응답 대기 표시가 '●' 글자와 '조치 중' 문구뿐임. VMA, VMU 의 VM 아이콘 색 이중 진자(workbench.js:3060~30 | 대상: tools/VibeManager/orchestra.js
 - 20261205202800_SELF | 사용자 지시 R426 같은 문제: tools/VibeManager/orchestra.js:1008 VMO 에이전트 입력창(agIn)에 남은 항목 권장 문구를 흐린 글로 보이는 처리와 Tab, ArrowRight 로 넣는 처리가 없음. VMA, VMU 는 wor | 대상: tools/VibeManager/orchestra.js
-- 20261205203453_SELF | P11 GATE 판정과 GATE 파일 작성(REPORT 'GATE 판정' 절, REPORT 문장 위반 1건 수정 포함) | 대상: Doc/vm_multi_project/p11/GATE_PASS (신규), Doc/vm_multi_project/p11/REPORT.md, Doc/vm_multi_project/p11/_doc_style/REPORT.md.style.csv
+- 20261205204912_SELF | P11 보강 실행, 오류 종료 판정 처리를 결정 목록에 기록 | 대상: Doc/verify/_TWO_SCREENS_DECISIONS.md
+- 20261205204913_SELF | doc_style.py 위반 0 일 때 이전 위반 보고 csv 가 남음 | 대상: tools/Docs/doc_style.py

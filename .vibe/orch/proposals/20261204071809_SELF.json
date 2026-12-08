@@ -141,7 +141,5 @@
     "tools/VibeManager/test/t_wave_early_close.js",
     "tools/VibeManager/test/t_wave_own_fail.js"
   ],
-  "waitNote": "BATCH JOB B20261202_110738xxxxxxxxxxg1 마무리 뒤 일괄 진행",
-  "autoWaitMs": 1796471583835,
-  "batchWait": "B20261202_110738xxxxxxxxxxg1"
+  "waitNote": ""
 }

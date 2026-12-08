@@ -63,7 +63,7 @@ function buildPrompt(rules) {
   const cats = Object.fromEntries((ledger().categories || []).map(c => [c.key, c]));
   return [
     '.claude/agents/vm-orchestra.md 의 지킬 것을 따른다. 이번 일은 사용자 지시 규칙 점검이다. 파일을 고치지 않는다(읽기만).',
-    '아래 [규칙] 은 사용자가 VM(Vibe_Manager), VMO, VMW 의 화면이나 동작을 고치라고 지시해 한 곳을 고친 뒤 일반화한 것이다.',
+    '아래 [규칙] 은 사용자가 VM(VIBEMATE), VMO, VMW 의 화면이나 동작을 고치라고 지시해 한 곳을 고친 뒤 일반화한 것이다.',
     '사용자가 지정하지 않은 다른 화면, 입력칸, 단추, 기능에 같은 문제가 남아 있는지 tools/VibeManager 소스에서 찾는다.',
     `대상 파일 = 규칙 scope 와 유형 점검 범위에 적힌 파일, 없으면 tools/VibeManager/ 의 ${SCOPE_FILES.join(', ')}. 웹뷰 화면은 이 파일들이 만드는 HTML, CSS, 스크립트다.`,
     '찾는 기준: 같은 원인으로 같은 증상이 날 곳만. 근거 = 파일, 줄, 그 줄의 코드 인용. 이미 고친 곳(fixedIn)과 규칙을 지키는 곳은 적지 않는다. 추측으로 적지 않는다.',

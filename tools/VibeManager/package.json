@@ -1,6 +1,6 @@
 {
   "name": "vibe-manager",
-  "displayName": "Vibe_Manager",
+  "displayName": "VIBEMATE",
   "description": "프로젝트 전환(AS-IS → TO-BE) 6단계 작업을 VS Code 에서 실행·판정하는 관리 패널 — 프로그램 ID 하나로 단계별 작업, 룰·Hook·하네스 관리, 환경설정, 실행 이력",
   "version": "3.0.0",
   "publisher": "marisoft",
@@ -13,7 +13,7 @@
     "Other"
   ],
   "keywords": [
-    "Vibe_Manager",
+    "VIBEMATE",
     "Claude Code",
     "migration",
     "AsisFacts"
@@ -32,7 +32,7 @@
       "activitybar": [
         {
           "id": "vibeManager",
-          "title": "Vibe Manager 3.0.0",
+          "title": "VIBEMATE 3.0.0",
           "icon": "media/vibe.svg"
         }
       ]
@@ -41,18 +41,18 @@
       "vibeManager": [
         {
           "id": "vibeManager.menu",
-          "name": "Vibe Manager 3.0.0",
+          "name": "VIBEMATE 3.0.0",
           "icon": "media/vibe.svg",
-          "contextualTitle": "Vibe Manager",
+          "contextualTitle": "VIBEMATE",
           "type": "webview",
-          "when": "config.vibeManager.menuStyle != 'tree'"
+          "when": "vibeManager.menuStyle != 'tree'"
         },
         {
           "id": "vibeManager.menuTree",
-          "name": "Vibe Manager 3.0.0",
+          "name": "VIBEMATE 3.0.0",
           "icon": "media/vibe.svg",
-          "contextualTitle": "Vibe Manager",
-          "when": "config.vibeManager.menuStyle == 'tree'"
+          "contextualTitle": "VIBEMATE",
+          "when": "vibeManager.menuStyle == 'tree'"
         }
       ]
     },
@@ -66,8 +66,8 @@
     "commands": [
       {
         "command": "vibeManager.openWorkbench",
-        "title": "Vibe_Manager VMU 열기",
-        "category": "Vibe_Manager",
+        "title": "VMU - VibeMateUI 열기",
+        "category": "VIBEMATE",
         "icon": {
           "light": "media/tb-workbench-light.svg",
           "dark": "media/tb-workbench-dark.svg"
@@ -76,31 +76,31 @@
       {
         "command": "vibeManager.openWorkbenchNew",
         "title": "VMU — 새 창 (멀티 인스턴스)",
-        "category": "Vibe_Manager",
+        "category": "VIBEMATE",
         "icon": "$(split-horizontal)"
       },
       {
         "command": "vibeManager.openWorkbenchFree",
-        "title": "VMA — 화면 ID 없이 BATCH JOB, VM 작업 (VM Agent)",
-        "category": "Vibe_Manager",
+        "title": "VMA - VibeMateAgent (화면 ID 없이 BATCH JOB, VM 작업)",
+        "category": "VIBEMATE",
         "icon": "$(server-process)"
       },
       {
         "command": "vibeManager.selectProject",
         "title": "VM 프로젝트 선택",
-        "category": "Vibe_Manager",
+        "category": "VIBEMATE",
         "icon": "$(folder)"
       },
       {
         "command": "vibeManager.newProject",
         "title": "VM 새 프로젝트 만들기",
-        "category": "Vibe_Manager",
+        "category": "VIBEMATE",
         "icon": "$(new-folder)"
       },
       {
         "command": "vibeManager.openOrchestra",
-        "title": "VMO — 기능 · BE/FE Log · 상황판",
-        "category": "Vibe_Manager",
+        "title": "VMO - VibeMateOrchestra (기능, BE/FE Log, 상황판)",
+        "category": "VIBEMATE",
         "icon": {
           "light": "media/tb-orch-light.svg",
           "dark": "media/tb-orch-dark.svg"
@@ -108,8 +108,8 @@
       },
       {
         "command": "vibeManager.openJobs",
-        "title": "VMW — 업무 1개를 화면 여러 개에 실행",
-        "category": "Vibe_Manager",
+        "title": "VMW - VibeMateWork (업무 1개를 화면 여러 개에 실행)",
+        "category": "VIBEMATE",
         "icon": {
           "light": "media/tb-jobs-light.svg",
           "dark": "media/tb-jobs-dark.svg"
@@ -118,99 +118,99 @@
       {
         "command": "vibeManager.runTask",
         "title": "작업 실행",
-        "category": "Vibe_Manager",
+        "category": "VIBEMATE",
         "icon": "$(play)"
       },
       {
         "command": "vibeManager.refresh",
         "title": "게이트 다시 판정",
-        "category": "Vibe_Manager",
+        "category": "VIBEMATE",
         "icon": "$(refresh)"
       },
       {
         "command": "vibeManager.openDashboard",
         "title": "전환 흐름 대시보드",
-        "category": "Vibe_Manager",
+        "category": "VIBEMATE",
         "icon": "$(dashboard)"
       },
       {
         "command": "vibeManager.gateReport",
         "title": "Agent 게이트 집계 리포트",
-        "category": "Vibe_Manager",
+        "category": "VIBEMATE",
         "icon": "$(checklist)"
       },
       {
         "command": "vibeManager.openOutputFolder",
         "title": "산출물 폴더 열기",
-        "category": "Vibe_Manager",
+        "category": "VIBEMATE",
         "icon": "$(folder-opened)"
       },
       {
         "command": "vibeManager.editSteps",
         "title": "단계 정의(steps.json) 편집",
-        "category": "Vibe_Manager",
+        "category": "VIBEMATE",
         "icon": "$(edit)"
       },
       {
         "command": "vibeManager.openSettings",
         "title": "설정",
-        "category": "Vibe_Manager",
+        "category": "VIBEMATE",
         "icon": "$(gear)"
       },
       {
         "command": "vibeManager.openTaskLog",
         "title": "최근 실행 기록",
-        "category": "Vibe_Manager",
+        "category": "VIBEMATE",
         "icon": "$(history)"
       },
       {
         "command": "vibeManager.quickScreen",
         "title": "프로그램 ID 로 단계 작업 실행",
-        "category": "Vibe_Manager",
+        "category": "VIBEMATE",
         "icon": "$(zap)"
       },
       {
         "command": "vibeManager.toggleHook",
         "title": "Hook 켜기/끄기",
-        "category": "Vibe_Manager",
+        "category": "VIBEMATE",
         "icon": "$(circle-slash)"
       },
       {
         "command": "vibeManager.openItem",
         "title": "열기",
-        "category": "Vibe_Manager",
+        "category": "VIBEMATE",
         "icon": "$(go-to-file)"
       },
       {
         "command": "vibeManager.checkEnv",
         "title": "환경 점검",
-        "category": "Vibe_Manager",
+        "category": "VIBEMATE",
         "icon": "$(beaker)"
       },
       {
         "command": "vibeManager.startBE",
         "title": "BE 서버 기동 (local 프로파일)",
-        "category": "Vibe_Manager"
+        "category": "VIBEMATE"
       },
       {
         "command": "vibeManager.startFE",
         "title": "FE 서버 기동 (vite 5173)",
-        "category": "Vibe_Manager"
+        "category": "VIBEMATE"
       },
       {
         "command": "vibeManager.claudeNew",
         "title": "Claude Code 새 세션 터미널",
-        "category": "Vibe_Manager"
+        "category": "VIBEMATE"
       },
       {
         "command": "vibeManager.refreshPrompt",
         "title": "프롬프트 패널 새로고침",
-        "category": "Vibe_Manager"
+        "category": "VIBEMATE"
       },
       {
         "command": "vibeManager.openFlow",
         "title": "FLOW 진척 보기",
-        "category": "Vibe_Manager",
+        "category": "VIBEMATE",
         "icon": {
           "light": "media/tb-flow-light.svg",
           "dark": "media/tb-flow-dark.svg"
@@ -219,13 +219,13 @@
       {
         "command": "vibeManager.openHistory",
         "title": "Revision (수정 전후 비교)",
-        "category": "Vibe_Manager",
+        "category": "VIBEMATE",
         "icon": "$(history)"
       },
       {
         "command": "vibeManager.openTaskHistory",
         "title": "Task History (메뉴·프롬프트 실행 내역)",
-        "category": "Vibe_Manager",
+        "category": "VIBEMATE",
         "icon": "$(history)"
       },
       {
@@ -236,7 +236,7 @@
       {
         "command": "vibeManager.qRestart",
         "title": "BE & FE Finish & Start (재기동)",
-        "category": "Vibe_Manager",
+        "category": "VIBEMATE",
         "icon": {
           "light": "media/tb-restart-light.svg",
           "dark": "media/tb-restart-dark.svg"
@@ -245,7 +245,7 @@
       {
         "command": "vibeManager.qSourceSync",
         "title": "Source Download & Merge (공통소스 반영)",
-        "category": "Vibe_Manager",
+        "category": "VIBEMATE",
         "icon": {
           "light": "media/tb-sync-light.svg",
           "dark": "media/tb-sync-dark.svg"
@@ -254,7 +254,7 @@
       {
         "command": "vibeManager.qFullChain",
         "title": "ID 하나로 전체 (파싱→분석→생성→자동보완→테스트→문서)",
-        "category": "Vibe_Manager",
+        "category": "VIBEMATE",
         "icon": {
           "light": "media/tb-full-light.svg",
           "dark": "media/tb-full-dark.svg"
@@ -263,7 +263,7 @@
       {
         "command": "vibeManager.qCheckList",
         "title": "CheckList (AS-IS vs TO-BE → CheckList·ActionItemList)",
-        "category": "Vibe_Manager",
+        "category": "VIBEMATE",
         "icon": {
           "light": "media/tb-checklist-light.svg",
           "dark": "media/tb-checklist-dark.svg"
@@ -374,13 +374,13 @@
         "properties": {
           "task": {
             "type": "string",
-            "description": "Vibe_Manager 작업 ID"
+            "description": "VIBEMATE 작업 ID"
           }
         }
       }
     ],
     "configuration": {
-      "title": "Vibe_Manager",
+      "title": "VIBEMATE",
       "properties": {
         "vibeManager.projectRoot": {
           "type": "string",
@@ -433,7 +433,7 @@
             "한국어 메뉴·라벨"
           ],
           "default": "en",
-          "description": "Vibe_Manager menu / label language. 사이드바 메뉴는 즉시, VMU 는 새 창부터 적용."
+          "description": "VIBEMATE menu / label language. 사이드바 메뉴는 즉시, VMU 는 새 창부터 적용."
         },
         "vibeManager.menuStyle": {
           "type": "string",
@@ -456,7 +456,16 @@
         "vibeManager.claudeModel": {
           "type": "string",
           "default": "",
-          "description": "Claude Code 에 넘길 --model (비우면 기본값)."
+          "description": "Claude Code 에 넘길 --model. 비우면 modelList 의 최상위 Opus(2026-12-08 사용자 지시). Plan 모드 실행은 planModel 을 씀."
+        },
+        "vibeManager.autoCompactTokens": {
+          "type": "number",
+          "description": "VMA, VMU 가 이어 쓰는 세션의 마지막 맥락이 이 토큰 수 이상이면 글을 보내기 전에 /compact 로 먼저 압축(2026-12-08). 비우면 맥락 기준 400,000 의 90% = 360,000. 0 = 끔."
+        },
+        "vibeManager.planModel": {
+          "type": "string",
+          "default": "",
+          "description": "Plan 모드 실행에 넘길 --model. 비우면 modelList 의 최상위 Fable, off = 바꾸지 않음. 플랜이 끝나면(ExitPlanMode) 창 모드를 기본 모드로 되돌리고 다음 전송부터 Opus(2026-12-08)."
         },
         "vibeManager.modelList": {
           "type": "array",
@@ -478,12 +487,12 @@
           },
           "default": [
             {
-              "id": "claude-opus-5-5",
-              "label": "Opus 5.5"
+              "id": "claude-fable-5-2",
+              "label": "Fable 5.2"
             },
             {
-              "id": "claude-fable-5-1",
-              "label": "Fable 5.1"
+              "id": "claude-opus-5-5",
+              "label": "Opus 5.5"
             },
             {
               "id": "claude-sonnet-5-5",
@@ -591,7 +600,7 @@
         "vibeManager.autoOpenWorkbench": {
           "type": "boolean",
           "default": true,
-          "description": "VS Code 시작/활성화 시 Vibe_Manager VMU 를 자동으로 엽니다 (1.6+ 기본). 끄려면 false."
+          "description": "VS Code 시작/활성화 시 VIBEMATE VMU 를 자동으로 엽니다 (1.6+ 기본). 끄려면 false."
         },
         "vibeManager.consoleStyle": {
           "type": "string",

@@ -19,6 +19,12 @@ const DEF = { agentEnabled: true, agentMaxPerHour: 6, agentTimeoutMin: 30, agent
 // 2026-12-04 사용자 지시('VMO 사건 창 목록은 사용자 승인 없이 에이전트가 자동 진행 · 사용자 판단 최소화'): agentAllIncidents true = 모든 규칙(R12 포함)이 에이전트 담당. false = 종전 agentRules 만
 const agentRuleOk = rule => cfg.agentAllIncidents !== false || (cfg.agentRules || []).includes(rule);
 const ALLOWED_TOOLS = 'Skill,Read,Edit,Write,Glob,Grep,Bash(node *),Bash(python *),Bash(dir *),Bash(ls *),Bash(type *),Bash(cat *),Bash(git status*),Bash(git diff*),Bash(git log*),Bash(netstat *),Bash(tasklist *)';
+// 2026-12-08 VMO 호출 --tools 에 늘 넣을 도구. 13:52 실측 지난 7일 VMO 세션 1,286개가 ALLOWED_TOOLS 밖에서 부른 도구(프로젝트 settings 허용으로 씀)
+const LEAN_USED = ['PowerShell', 'ToolSearch', 'TaskStop', 'Monitor'];
+function leanTools(allowed, extra) {
+  const pick = s => String(s || '').split(/[,\s]+(?![^(]*\))/).map(x => x.replace(/\(.*$/, '').trim()).filter(x => /^[A-Za-z]+$/.test(x));
+  return [...new Set(pick(allowed).concat(LEAN_USED, pick(extra)))];
+}
 const WRITE_ROOTS = ['tools/Harness/', 'tools/E2E/', 'tools/Docs/'];            // B 등급 수정 대상(스냅샷·되돌리기)
 const NOTE_ROOTS = ['Doc/verify/', '.vibe/'];                                    // 기록만 허용(결함 유형 문서 · 실행 기록)
 const SNAP_EXT = /\.(py|js|ts|json|csv|md|cmd|ps1|sql|txt)$/i;
@@ -46,24 +52,10 @@ function loadCfg() { const h = readJson(require('./vibe-ctx').harnessFileOf(P())
 //   작업 모니터링(감시, 사건 기록, 알림, 상황판)은 계속. 사용자가 직접 시킨 일(VMO 직접 지시, 사람 승인, 사건 탭 에이전트 단추)은 진행.
 //   한도 값 = claude-usage.js(최근 AI 실행 기록의 rate_limit_event seven_day). 재설정 시각이 지나면 멈춤 풀림
 function aiLimit() {
-  // 2026-12-02 메모리 플랜 M3-3, M3-4: PC 메모리 부족(orch-mem.js hold, 커밋 85% 이상 또는 사용 가능 3072MB 미만)이면 AI 주간 한도와 같은 길로 자동 AI 작업을 멈춤
-  try { const H = require('./orch-mem').hold(); if (H.stop) return { stop: true, lim: null, pct: 'mem', mem: true, why: H.why }; } catch { /* 감시 없음 */ }
-  let lim = 100; // 2026-11-26 개선안 20261126182418_SELF(R253): 키가 없거나 읽기 실패 = 100%(다 쓴 때만 멈춤)
-  try { const h = readJson(require('./vibe-ctx').harnessFileOf(P()), {}); const v = h.orch && h.orch.aiWeeklyStopPct; if (v != null && v !== '' && !isNaN(Number(v))) lim = Number(v); } catch { /* 기본 100 */ }
-  if (!(lim > 0)) return { stop: false, lim, pct: null, why: '' };
-  let u = null; try { u = require('./claude-usage').read(P().vibeDir); } catch { u = null; }
-  const w = u && u.weekly; const pct = w && typeof w.pct === 'number' ? w.pct : null; const reset = (w && w.resetsAt) || 0;
-  const stop = pct != null && pct >= lim && !(reset && Date.now() >= reset);
-  const fmt = t => { try { return t ? require('./date-fmt').fmtDT(t) : ''; } catch { return ''; } }; // Windows 일자 형식
-  const rs = fmt(reset);
-  if (stop) return { stop, lim, pct, resetsAt: reset, why: `AI 주간 한도 ${pct}%(멈춤 기준 ${lim}%)${rs ? `, 재설정 ${rs}` : ''}` };
-  // 2026-12-05 사용자 지시 'VMO 자가진단 및 BATCH JOB 은 AI 사용률이 90% 가 넘으면 진행을 멈추도록': 주간 한도와 같은 기준으로 5시간 한도(five_hour)도 봄.
-  //   기준 = orch.aiSessionStopPct(없으면 aiWeeklyStopPct). 재설정 시각이 지나면 풀림
-  let sLim = lim; try { const h = readJson(require('./vibe-ctx').harnessFileOf(P()), {}); const v = h.orch && h.orch.aiSessionStopPct; if (v != null && v !== '' && !isNaN(Number(v))) sLim = Number(v); } catch { /* 주간 기준 */ }
-  const fh = u && Array.isArray(u.windows) ? u.windows.find(x => x && x.type === 'five_hour') : null;
-  const fPct = fh && typeof fh.pct === 'number' ? fh.pct : null; const fReset = (fh && fh.resetsAt) || 0;
-  if (sLim > 0 && fPct != null && fPct >= sLim && !(fReset && Date.now() >= fReset)) { const fr = fmt(fReset); return { stop: true, lim: sLim, pct: fPct, session: true, resetsAt: fReset, why: `AI 5시간 한도 ${fPct}%(멈춤 기준 ${sLim}%)${fr ? `, 재설정 ${fr}` : ''}` }; }
-  return { stop, lim, pct, resetsAt: reset, why: '' };
+  // 2026-12-07 사용자 지시 '감시 모듈을 제외한 모든 AI 작업은 상한선이 넘어가면 작업을 할 수 없도록': 검사 본문을 ai-gate.js 로 옮겨 VMU, VMA, Copilot 호출과 같은 기준을 씀
+  //   (주간 orch.aiWeeklyStopPct 키 없음 = 100, 5시간 orch.aiSessionStopPct 키 없음 = 주간 값, PC 메모리 부족 hold 포함)
+  let p = {}; try { p = P() || {}; } catch { p = {}; } // 시작 전(getPaths 없음)에도 메모리 hold 판정은 함
+  return require('./ai-gate').check(p);
 }
 let limitKey = '';
 function limitNote(L, what) { const k = `${L.pct}|${what}`; if (limitKey === k) return; limitKey = k; say('note', { text: `${L.why}. ${what} 멈춤(작업 모니터링은 계속)` }); evt('ai.limit', { pct: L.pct, lim: L.lim, what }); }
@@ -321,15 +313,33 @@ function wbModel() {
 function runClaude(prompt, opts) {
   return new Promise(resolve => {
     const p = P(); opts = opts || {};
+    // 2026-12-07 사용자 지시 '감시 모듈을 제외한 모든 AI 작업은 상한선이 넘어가면 작업을 할 수 없도록': VMO 의 모든 Claude 호출(자동, 사람 지시, 대화, 큰 그림, 컨설팅, 보완)이 여기를 지나므로 여기서 막음
+    { const L = aiLimit(); if (L.stop) { limitNote(L, opts.label ? `AI 작업(${String(opts.label).slice(0, 40)})` : 'AI 작업'); return resolve({ ok: false, limited: true, why: L.why, text: '', stderr: L.why, log: '' }); } }
     const model = wbModel() || p.claudeModel || '';
     const logDir = path.join(p.vibeDir, 'logs'); fs.mkdirSync(logDir, { recursive: true });
     const logF = path.join(logDir, `${stampFile()}${opts.wave ? `_${String(opts.wave).replace(/[^A-Za-z0-9]/g, '')}` : ''}_claude_orch.log`); /* 2026-11-30 같이 도는 반영은 같은 초에 시작하므로 안 번호를 붙임 */ let ws = null; try { ws = fs.createWriteStream(logF); } catch { ws = null; }
     const args = ['-p', '--input-format', 'stream-json', '--output-format', 'stream-json', '--verbose', '--permission-mode', opts.permissionMode || cfg.agentPermissionMode || 'acceptEdits', '--allowedTools', opts.allowedTools || ALLOWED_TOOLS];
     if (model) args.push('--model', model);
+    // 2026-12-08 사용자 승인 '토큰 보완 진행': VMO 호출은 MCP 서버를 띄우지 않음(--strict-mcp-config, --mcp-config 없음 = MCP 0개). 허용 도구(ALLOWED_TOOLS)에 mcp__ 가 없어 쓰지 못하던 도구의 목록만 매 호출에 들어갔음.
+    //   실측 12-08 12:26 데스크톱 세션 MCP 도구 19,347 토큰, 12:31 지난 7일 VMO 세션 1,295개 첫 응답 중앙값 57,061~60,196 토큰. 효과 = S17 T6(첫 응답 중앙값) 다음 스캔에서 비교. 되돌리기 = harness orch.agentMcp true 또는 opts.mcp true
+    if (!opts.mcp && cfg.agentMcp !== true && !/mcp__/.test(String(opts.allowedTools || ALLOWED_TOOLS))) args.push('--strict-mcp-config');
+    // 2026-12-08 사용자 지시 '효과가 큰데 아직 손대지 않은 곳 보완': VMO 호출 시작 맥락 줄임. 실측 12-08 13:50~13:51(haiku, 같은 글 'Reply with just OK.')
+    //   지금 60,047 → --tools 7개 37,202 → 자동 메모리 끔 48,918 → 둘 다 26,073 토큰(57% 감소). 지난 7일 VMO 응답 22,987번, 세션 1,286개가 이 시작 맥락을 매번 다시 읽음
+    //   --tools = 허용 도구(ALLOWED_TOOLS 또는 opts.allowedTools) 이름 + LEAN_USED(지난 7일 VMO 세션 1,286개가 부른 도구, 13:52 실측 PowerShell 1516, ToolSearch 42, TaskStop 38, Monitor 22). 그 밖 도구는 7일 호출 0번이라 정의만 빠짐
+    //   되돌리기 = harness orch.agentLean false 또는 opts.lean false. 더할 도구 = harness orch.agentLeanTools(쉼표)
+    //   자동 메모리는 끄지 않음(사용자 지시 12-08 '기능에 문제 소지가 있으면 끄면 안 됨'). 13:52 실측 VMO 세션 6개가 메모리 파일을 읽고 고침
+    if (opts.lean !== false && cfg.agentLean !== false) {
+      const names = leanTools(opts.allowedTools || ALLOWED_TOOLS, cfg.agentLeanTools);
+      if (names.length) args.push('--tools', names.join(','));
+    }
     // 2026-12-04 사용자 지시('저장소 밖 스크립트 권한 부여'): 임시 폴더와 orch.outsideAutoRoots 를 Claude 작업 폴더로 더함(acceptEdits 의 Edit, Write 가 저장소 밖에서 거부되지 않게)
     for (const d of [require('os').tmpdir()].concat(Array.isArray(cfg.outsideAutoRoots) ? cfg.outsideAutoRoots : [])) { const s = String(d || ''); if (/^[A-Za-z]:[\\/]/.test(s) && s.length > 3) args.push('--add-dir', s); }
     for (const d of Array.isArray(opts.addDirs) ? opts.addDirs : []) { const s = String(d || ''); if (/^[A-Za-z]:[\\/]/.test(s) && s.length > 3) args.push('--add-dir', s); } // 2026-12-04 사용자 지시 '해서는 안 되는 것만 사용자가 지정, 그 밖은 전부 자동': 저장소 밖 대상 폴더
     if (opts.resume) args.push('--resume', opts.resume);
+    // 2026-12-07 사용자 승인 '토큰 보완 3 VMO 지침 시작에 넣기': 프롬프트가 vm-orchestra.md 를 따르라고 하면 그 전문을 시스템 지시 끝에 붙임(--append-system-prompt-file).
+    //   실측 12-07: 7일 동안 세션마다 Read 로 215번(231만 자) 따로 읽음. 같은 내용이 처음부터 들어가 읽는 응답 1번과 그 뒤 중복이 빠짐. 이어 하기(resume)는 처음 세션에 이미 있어 붙이지 않음
+    const agentMd = path.join(p.root, '.claude', 'agents', 'vm-orchestra.md'); const agentIn = !opts.resume && /\.claude\/agents\/vm-orchestra\.md/.test(String(prompt)) && fs.existsSync(agentMd);
+    if (agentIn) args.push('--append-system-prompt-file', agentMd);
     const env = Object.assign({}, process.env, { VIBE_HARNESS: '1', NSCM_SKIP_RULE_READ: '1', VIBE_ORCH: '1' });
     let child;
     // 2026-11-19 22:2x 정정: 셸로 띄울 때 공백 · 괄호 · 별표가 든 인자를 따옴표로 묶는다. 종전에는 '--allowedTools Read,…,Bash(node *),…' 가 공백에서 쪼개져 Bash(node *) 같은 규칙이 적용되지 않았다
@@ -372,6 +382,7 @@ function runClaude(prompt, opts) {
     // 2026-11-30 사용자: VMO, 다른 세션이 작업 중인 것까지 확인하면서 보완. 지금 고치는 파일 목록을 모든 VMO 요청 앞에 붙임(orch-busy.js, 끄기 orch.busyCheck false)
     try { ruleNote += require('./orch-batch').note(); } catch (ex) { errlog.note('orch-agent', 'batchNote', ex); } // 보완 묶음 절차(2026-11-30)
     try { ruleNote += require('./orch-busy').note({ root: p.root, vibeDir: p.vibeDir }); } catch (ex) { errlog.note('orch-agent', 'busyNote', ex); }
+    if (agentIn) ruleNote += '[.claude/agents/vm-orchestra.md 전문은 시스템 지시 끝에 이미 들어 있음. 다시 Read 하지 않음]\n';
     try { child.stdin.write(JSON.stringify({ type: 'user', message: { role: 'user', content: [{ type: 'text', text: ruleNote + prompt }] } }) + '\n'); } catch { }
     child.on('close', code => {
       if (opts.wave) waveRuns.delete(opts.wave); clearTimeout(timer); if (afterTimer) clearTimeout(afterTimer); if (buf.trim()) handle(buf); if (ws) try { ws.end(`\n--- exit ${code} ---\n`); } catch { }
@@ -590,6 +601,7 @@ async function ask(text) {
     const r = await runClaude(`.claude/agents/vm-orchestra.md 의 조치 등급과 지킬 것을 따른다. 사건 없이 온 사용자 지시이므로 결과 JSON 은 생략하고 답만 쓴다. 실행 중인 화면을 멈추거나 다시 실행할 때는 프로세스를 직접 끊지 말고 .vibe/orch/stop_requests/ 에 요청 파일을 쓴다(vm-orchestra.md '실행 중지와 다시 실행').\n\n${text}`, { resume: chatSession || undefined, label: '에이전트 대화' });
     if (stopScr.length) { try { watch.markUserStop(stopScr, Date.now() + 30000, '에이전트 대화'); } catch (e) { errlog.note('orch-agent', 'markUserStop', e); } }
     if (r.session) chatSession = r.session; if (!r.ok && /No conversation found|session.*not found/i.test(r.stderr || '')) chatSession = '';
+    if (r.limited) { say('end', { ok: false, text: require('./ai-gate').blockText(r, 'VMO 대화') }); return r; } // 2026-12-07 상한 넘음 = 대화도 멈춤
     const ans = saveAnswer(text, r);
     say('end', { ok: r.ok, text: (r.ok ? `답변 완료 · ${Math.round(r.ms / 1000)}s` : `실패 exit ${r.code} ${r.stderr || ''}`) + (ans ? ` · 답변 파일 ${ans}` : '') });
     return r;
@@ -642,7 +654,7 @@ async function withLock(id, fn) {
 //   종전 = 게이트(약 100~200초) 뒤 withLock 에서 자리를 요청해, 그 사이 다른 일이 자리를 잡으면 게이트만 쓰고 보류됐다(11-23 '반영 전 게이트' 다음 '반영 보류' 9쌍)
 let held = null;
 /** 자리 잡기. 바쁘면 null. 잡으면 표(token)를 돌려주고, 같은 id 의 withLock 은 이 자리 안에서 바로 실행된다 */
-function reserve(id, opts) { if (busy) return null; if (!(opts && opts.manual)) { const L = aiLimit(); if (L.stop) { limitNote(L, 'VMO 자동 반영'); return null; } } busy = true; current = { id, child: null, t0: Date.now(), reserved: true }; held = { id, cur: current }; setTimeout(maybePrediag, 50); return held; }
+function reserve(id, opts) { if (busy) return null; { const L = aiLimit(); if (L.stop) { limitNote(L, (opts && opts.manual) ? 'VMO 반영(사람 지시)' : 'VMO 자동 반영'); return null; } } /* 2026-12-07 사용자 지시: 상한을 넘으면 사람 지시 반영도 멈춤 */ busy = true; current = { id, child: null, t0: Date.now(), reserved: true }; held = { id, cur: current }; setTimeout(maybePrediag, 50); return held; }
 // ── 개선안 20261201160652_VISION: 반영이 자리를 잡은 동안 난 사건의 읽기 전용 사전 진단(prediag) ──
 //   종전 = release 뒤에만 첫 조치. 12-01 사건 06:58:45 → 조치 07:16:12, 11-30 사건 13:52:14 → 조치 14:15:10(그 사이 반영 게이트 2회 각 338~385초)
 //   held 가 있고 대기열에서 다음에 꺼낼 사건이 agentRules 대상이며 화면 또는 실행 번호가 있으면 Read, Glob, Grep 만 쓰는 실행 1건(wave prediag_<사건>)으로 원인, 근거, 고칠 파일을 사건 prediag 에 저장함.
@@ -700,8 +712,11 @@ function prediagNote(inc) {
 /** 자리 놓기. 잡은 표만 놓는다 */
 function release(tok) { if (!tok || held !== tok) return false; held = null; if (current === tok.cur) current = null; busy = false; setTimeout(drain, 50); setTimeout(pumpAsk, 120); return true; }
 const waveRuns = new Map(); // 병렬 반영 중인 실행(안 번호 → { child, run })
+// 2026-12-08 VMO 역할 담당자(orch-roles.js): 역할 작업 실행(wave role_*)은 에이전트 중지에서 빼고 stopWave 로 1건씩 끊음
+function stopWave(wave, by) { const w = waveRuns.get(wave); if (!w) return false; if (w.run && !w.run.stoppedBy) w.run.stoppedBy = by || '중지 요청'; try { cp.spawn('taskkill', ['/pid', String(w.child.pid), '/T', '/F']); } catch { } return true; }
 function stop(by) {
-  if (waveRuns.size) { for (const w of waveRuns.values()) { if (w.run && !w.run.stoppedBy) w.run.stoppedBy = by || '중지 요청'; try { cp.spawn('taskkill', ['/pid', String(w.child.pid), '/T', '/F']); } catch { } } say('note', { text: `중지 요청(병렬 ${waveRuns.size}건)` }); return true; }
+  const agentWaves = [...waveRuns.entries()].filter(([k]) => !/^role_/.test(String(k))).map(([, w]) => w);
+  if (agentWaves.length) { for (const w of agentWaves) { if (w.run && !w.run.stoppedBy) w.run.stoppedBy = by || '중지 요청'; try { cp.spawn('taskkill', ['/pid', String(w.child.pid), '/T', '/F']); } catch { } } say('note', { text: `중지 요청(병렬 ${agentWaves.length}건)` }); return true; }
   if (current && current.child) { if (current.run && !current.run.stoppedBy) current.run.stoppedBy = by || '중지 요청'; try { cp.spawn('taskkill', ['/pid', String(current.child.pid), '/T', '/F']); } catch { } say('note', { text: '중지 요청' }); return true; } return false; }
 
 function on(fn) { listeners.add(fn); return () => listeners.delete(fn); }
@@ -728,4 +743,4 @@ function dispose() { started = false; disposed = true; if (needTimer) { clearInt
 
 /** 대기열 다시 보기(BATCH JOB 뒤로 미룬 R12 를 꺼냄). 바쁘거나 비었으면 아무것도 안 함 */
 function kick() { if (!busy && queue.length) setTimeout(drain, 50); }
-module.exports = { autoNeedUser, recDenied, kick, saveAnswer, aiLimit, SKILL_NOTE, skillNote, restoreQueue, saveQueue, queueList, removeQueued, sendQueuedNow, setEnabled, init, dispose, on, feedList, status, enqueue, ask, stop, revert, lastJsonBlock, jsonParseError, jsonOrRetry, buildPrompt, snapshot, diffAfter, otherChains, judgeOutside, codeAction, DEF, runClaude, withLock, reserve, release, maybePrediag, prediagNote, prediagRunning: () => (prediagRun ? prediagRun.id : ''), say, gitDirty, loadCfg, ALLOWED_TOOLS, paths: () => P() };
+module.exports = { stopWave, autoNeedUser, recDenied, kick, saveAnswer, aiLimit, limitNote, SKILL_NOTE, skillNote, restoreQueue, saveQueue, queueList, removeQueued, sendQueuedNow, setEnabled, init, dispose, on, feedList, status, enqueue, ask, stop, revert, lastJsonBlock, jsonParseError, jsonOrRetry, buildPrompt, snapshot, diffAfter, otherChains, judgeOutside, codeAction, DEF, runClaude, withLock, reserve, release, maybePrediag, prediagNote, prediagRunning: () => (prediagRun ? prediagRun.id : ''), say, gitDirty, loadCfg, ALLOWED_TOOLS, LEAN_USED, leanTools, paths: () => P() };

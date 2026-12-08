@@ -5,7 +5,7 @@
 //   실제 ~/.vibe-manager/projects.json, 환경변수 VIBE_PROJECT 는 읽지 않음(registryHome = 임시 폴더, env = 사례마다 지정)
 //   Claude CLI 는 찾지 않음(resolveClaude = 고정 값). 임시 폴더는 끝에 지움
 //   사례
-//     C1 NSCM 저장소 + vibe/project.json legacy-in-repo = 종전 33키와 같음
+//     C1 NSCM 저장소 + vibe/project.json legacy-in-repo = 종전 35키와 같음
 //     C2 project.json 없음 = 종전 계산
 //     C3 VIBE_PROJECT 가 가리키는 임시 폴더 우선(projectRoot 설정, VM 프로젝트 목록보다 앞)
 //     C4 하위 폴더에서 위로 올라가 project.json 찾기
@@ -67,7 +67,7 @@ function legacyPaths(c, wsList) {
     rulesDir: abs(c.get('rulesDir') || 'tools/Harness/rules'), gapDir: abs(c.get('gapDir') || 'Doc/gap'), genDir: abs(c.get('genDir') || 'Doc/gen'),
     vibeDir: path.join(root, '.vibe'), extDir: EXT, promptsDir: path.join(abs(c.get('harnessDir') || 'tools/Harness'), 'prompts'),
     dbconnDir: abs(c.get('dbconnDir') || 'tools/DbConn'), reconDir: abs(c.get('reconDir') || 'tools/Recon'), e2eDir: abs(c.get('e2eDir') || 'tools/E2E'), dbOutDir: abs('Doc/db'), reconOutDir: abs('Doc/recon'), e2eOutDir: abs('Doc/e2e'), goldenDir: abs('Doc/golden'), checklistDir: (() => { try { return docPaths(root).checklist; } catch { return abs('Doc/UI_CHECKLIST'); } })(),
-    python: c.get('pythonCommand') || 'python', powershell: c.get('powershell') || 'powershell', node: c.get('nodeCommand') || 'node', claude: (() => { const s = (c.get('claudeCommand') || '').trim(); return s && s !== 'claude' ? s : resolveClaude().file; })(), claudeModel: c.get('claudeModel') || '', modelList: Array.isArray(c.get('modelList')) ? c.get('modelList') : [], permissionMode: c.get('defaultPermissionMode') || 'bypassPermissions',
+    python: c.get('pythonCommand') || 'python', powershell: c.get('powershell') || 'powershell', node: c.get('nodeCommand') || 'node', claude: (() => { const s = (c.get('claudeCommand') || '').trim(); return s && s !== 'claude' ? s : resolveClaude().file; })(), claudeModelSet: c.get('claudeModel') || '', planModel: c.get('planModel') || '', modelList: Array.isArray(c.get('modelList')) ? c.get('modelList') : [], get claudeModel() { return require(path.join(__dirname, '..', 'model-list')).defaultModel(this); }, /* 2026-12-08 */ permissionMode: c.get('defaultPermissionMode') || 'bypassPermissions',
     language: (c.get('language') === 'ko' ? 'ko' : 'en'),
     claudeDelay: Number(c.get('claudeStartupDelayMs') || 6000), agentDriver: c.get('agentDriver') || 'claude-cli', agentModel: c.get('agentModel') || 'claude-opus-5-5',
     excludeScreens: (c.get('excludeScreenPatterns') || []).map(s => new RegExp(s)), envFiles: c.get('envFiles') || []
@@ -97,9 +97,9 @@ try {
     ok(pj && pj.layout === 'legacy-in-repo', `C1 준비: ${pjFile} layout=${pj && pj.layout}`);
     const c = mkCfg(); const r = run({ cfg: c, workspaceFolders: [{ uri: { fsPath: REPO } }] }); const L = legacyPaths(c, [REPO]);
     const keys = Object.keys(r).filter(k => k !== 'project');
-    ok(Object.keys(L).length === 33 && keys.length === 33, `C1 키 수 해석기 ${keys.length}, 종전 ${Object.keys(L).length} (기대 33)`);
+    ok(Object.keys(L).length === 35 && keys.length === 35, `C1 키 수 해석기 ${keys.length}, 종전 ${Object.keys(L).length} (기대 35)`);
     const d = diffKeys(r, L);
-    ok(d.length === 0, `C1 NSCM 저장소 33키 종전 값과 같음 (차이 ${d.length}${d.length ? ': ' + d.slice(0, 3).join(' | ') : ''})`);
+    ok(d.length === 0, `C1 NSCM 저장소 35키 종전 값과 같음 (차이 ${d.length}${d.length ? ': ' + d.slice(0, 3).join(' | ') : ''})`);
     ok(r.project.source === 'walkup' && r.project.id === 'NSCM' && path.resolve(r.project.file) === path.resolve(pjFile), `C1 출처=${r.project.source} id=${r.project.id} file=${r.project.file}`);
     ok(r.project.warnings.length === 0, `C1 경고 0 (${r.project.warnings.length})`);
   }
@@ -109,7 +109,7 @@ try {
     const c = mkCfg(); const r = run({ cfg: c, workspaceFolders: [A] }); const L = legacyPaths(c, [A]);
     const d = diffKeys(r, L);
     ok(r.project.source === 'legacy' && r.root === normDrive(A), `C2 출처=${r.project.source} root=${r.root}`);
-    ok(d.length === 0, `C2 project.json 없음 = 종전 계산 33키 같음 (차이 ${d.length}${d.length ? ': ' + d.slice(0, 3).join(' | ') : ''})`);
+    ok(d.length === 0, `C2 project.json 없음 = 종전 계산 35키 같음 (차이 ${d.length}${d.length ? ': ' + d.slice(0, 3).join(' | ') : ''})`);
     ok(r.project.file === '' && r.project.id === 'NSCM' && r.project.layout === 'legacy-in-repo', `C2 project 기본값 file='' id=${r.project.id} layout=${r.project.layout}`);
   }
   // C3 VIBE_PROJECT 우선
@@ -144,7 +144,7 @@ try {
     const N = mk('c5_setting_nopj'); mk('c5_setting_nopj', 'tools', 'AsisFacts');
     const c = mkCfg({ projectRoot: N }); const r2 = run({ cfg: c, workspaceFolders: [REPO] }); const L = legacyPaths(c, [REPO]);
     const d = diffKeys(r2, L);
-    ok(r2.project.source === 'setting:projectRoot' && d.length === 0, `C5 projectRoot(project.json 없음) = 종전 계산 33키 같음 (차이 ${d.length}${d.length ? ': ' + d.slice(0, 3).join(' | ') : ''})`);
+    ok(r2.project.source === 'setting:projectRoot' && d.length === 0, `C5 projectRoot(project.json 없음) = 종전 계산 35키 같음 (차이 ${d.length}${d.length ? ': ' + d.slice(0, 3).join(' | ') : ''})`);
   }
   // C6 project.json 구문 오류
   {
@@ -152,7 +152,7 @@ try {
     const c = mkCfg(); const r = run({ cfg: c, workspaceFolders: [E] }); const L = legacyPaths(c, [E]);
     const d = diffKeys(r, L);
     ok(r.project.source === 'legacy' && r.root === normDrive(E), `C6 구문 오류 = 종전 계산 출처=${r.project.source} root=${r.root}`);
-    ok(d.length === 0, `C6 33키 종전 값과 같음 (차이 ${d.length}${d.length ? ': ' + d.slice(0, 3).join(' | ') : ''})`);
+    ok(d.length === 0, `C6 35키 종전 값과 같음 (차이 ${d.length}${d.length ? ': ' + d.slice(0, 3).join(' | ') : ''})`);
     ok(r.project.warnings.length === 1 && /구문 오류/.test(r.project.warnings[0]), `C6 경고 1줄: ${r.project.warnings[0] || '(없음)'}`);
     ok(r.project.id === 'NSCM' && r.project.file === '', `C6 project 기본값(id=${r.project.id}, file='${r.project.file}')`);
     let threw = false; try { run({ cfg: mkCfg({ projectRoot: E }), workspaceFolders: [] }); } catch { threw = true; }

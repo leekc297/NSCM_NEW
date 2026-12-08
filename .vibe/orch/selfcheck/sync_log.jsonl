@@ -930,3 +930,12 @@
 {"at":"2026-12-05T19:24:01+09:00","by":"VMO 자가 보완","tag":"20261205_self1912","copied":["orch-sessionwork.js"],"fail":[]}
 {"at":"2026-12-05T19:52:13+09:00","by":"VMO 자동(기록 문서)","tag":"20261205_sync1952","copied":["CHANGELOG.md"],"fail":[]}
 {"at":"2026-12-05T20:13:08+09:00","by":"VMO 자동(기록 문서)","tag":"20261205_sync2013","copied":["CHANGELOG.md"],"fail":[]}
+{"at":"2026-12-08 09:07:02","by":"VMA 사용자 요청 BATCH JOB 칸, 모델 자동 전환","tag":"20261208_vma0907","copied":["workbench.js","extension.js","vibe-ctx.js","orch-selfcheck.js","orch-batch.js","orchestra.js","package.json","model-list.js"],"fail":[]}
+{"at":"2026-12-08 09:28:44","by":"VMA 사용자 요청 ORBIT 지금 실행 중 칸 숨김","tag":"20261208_vma0928","copied":["orchestra.js","orch-orbit.js"],"fail":[]}
+{"at":"2026-12-08 09:47:02","by":"VMA 사용자 요청 긴 대화 보류, 지우기, 새 세션(workbench.js, orchestra.js 는 설치본에 이번 수정분만 적용, 다른 작업 13282a52 수정 제외)","tag":"20261208_vma0947","copied":["workbench.js","orchestra.js","orch-longsess.js"],"fail":[]}
+{"at":"2026-12-08 09:57:54","by":"VMA 사용자 요청 VMA, VMU 자동 압축(workbench.js 는 설치본에 이번 수정분만 적용)","tag":"20261208_vma0957","copied":["workbench.js","package.json"],"fail":[]}
+{"at":"2026-12-08 10:08:01","by":"VMA 자동 압축 결함 수정(명령 글 머리글 없이), 설치본에 이 줄만 적용","tag":"20261208_vma1008","copied":["workbench.js"],"fail":[]}
+{"at":"2026-12-08T10:10:12+09:00","by":"VMA","files":["workbench.js"],"why":"longsess.new VMA fresh:true"}
+{"at":"2026-12-08T11:40:13+09:00","by":"VMA","files":["workbench.js"],"why":"ctx pie donut, pct text hidden"}
+{"at":"2026-12-08T11:42:13+09:00","by":"VMA","files":["workbench.js"],"why":"ctxPost after vmaReplay"}
+{"at":"2026-12-08T11:43:40+09:00","by":"VMA","files":["workbench.js","package.json"],"why":"ctx live update, autoCompact default 90pct"}

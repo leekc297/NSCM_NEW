@@ -1,0 +1,22 @@
+{
+  "id": "SSP0045",
+  "task": "S2.probe",
+  "scope": "none",
+  "note": "probe.py ",
+  "start": "2026-12-07T17:22:11+09:00",
+  "end": "2026-12-07T17:22:13+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "menu",
+  "label": "DB 접속 점검 (asis MSSQL / tobe Oracle) — probe.py",
+  "text": "",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vmu",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-07T17-22-11_wb2_1_DB________asis_MSSQL___tobe_Oracle____probe.py.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

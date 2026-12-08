@@ -552,7 +552,7 @@ function running() { return [...jobs.values()].filter(h => !!h.loop).map(h => su
 function on(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 let reqTimer = null; let sweepTimer = null;
 /** 2026-11-20 사용자 지시 '중단된 프로세스는 특정시간(DEFAULT:24시간)이 지나면 자동삭제': 설정 vibeManager.jobs.interruptedKeepHours(기본 24, 0 = 자동 삭제 안 함) */
-function keepHours() { try { const v = require('vscode').workspace.getConfiguration('vibeManager').get('jobs.interruptedKeepHours'); if (v != null && v !== '' && !isNaN(Number(v))) return Math.max(0, Number(v)); } catch { /* VS Code 밖(시험) */ } return 24; }
+function keepHours() { try { const v = require('./vm-settings').get('jobs.interruptedKeepHours'); if (v != null && v !== '' && !isNaN(Number(v))) return Math.max(0, Number(v)); } catch { /* VS Code 밖(시험) */ } return 24; }
 /** 중단(interrupted)된 지 hours 시간이 지난 VMW 작업을 지운다(🗑 삭제와 같은 remove · 작업 폴더와 재개 기록). 중단 시각이 없는 옛 작업은 job.json 수정 시각을 중단 시각으로 적고 그때부터 센다.
  *  반환 [{ id, at, hours }] */
 async function sweepInterrupted(hours) {

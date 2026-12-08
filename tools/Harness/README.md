@@ -221,7 +221,7 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | `gen_golden_cases.py` | 체인 pre(prereq 안) / VM S4.goldgen | gen_golden_cases — 화면별 골든 케이스 초안 생성 (As-is SP ↔ To-Be PKG.PROC 짝 + 파라미터) |
 | `golden.py` | 체인 static / VM S4.golden | golden — As-is SP(MSSQL) 와 To-Be PKG.PROC(Oracle) 를 같은 파라미터로 실행해 결과셋을 대조한다. |
 | `list_asis_programs.py` | 다른 도구가 사용: jobs.js, workbench.js | list_asis_programs — AS-IS DB(.env.asis MSSQL) 접속해서 사용 중(UseYN='Y')인 프로그램 목록을 JSON stdout 으로 반환. |
-| `meta_apply.py` | VM S5.regrun·S5.regcommit | meta_apply — Vibe_Manager 👀 META 미리보기 / ✅ META 커밋 (사용자 지시 2026-10-22: 사내 META 작업 때 PROCEDURE 도 같이) |
+| `meta_apply.py` | VM S5.regrun·S5.regcommit | meta_apply — VIBEMATE 👀 META 미리보기 / ✅ META 커밋 (사용자 지시 2026-10-22: 사내 META 작업 때 PROCEDURE 도 같이) |
 | `probe.py` | 체인 pre(prereq 안) / VM S2.probe | probe — 등록된 모든 DB 접속을 시험하고 리포트(Doc\db\probe_<날짜>.md)를 남긴다. 비밀번호는 기록하지 않는다. |
 | `run_sql.py` | VM S5.revert·S5.revertcommit | run_sql — 하네스가 생성한 SQL*Plus 스타일 스크립트(<ID>_PKG.sql, <ID>_registration.sql)를 python-oracledb 로 실행한다 (SQL*Plus/SQLcl 불필요) |
 
@@ -449,7 +449,7 @@ As-is FpSpread 가 여러 개면 스프레드 이름↔시트명 토큰 매칭�
 | `row_probe.py` | 다른 도구가 사용: checklist_run.py, session_work_scan.py | 미검증 행 확인 재측정(2026-11-25 사용자: 검사기 보완이 고친 행을 바로 확인 · 🧪 미검증 해소가 묶음마다 부름) |
 | `row_run.py` | VM S8.rowRegress | 행 단위 측정기(2026-11-25 사용자 승인 플랜 '행 단위 해소' P1). CheckList 측정 1회 뒤 미검증 행을 그 행만 다시 재서 닫는다 |
 | `run_docs_batch.py` | 손 실행(진입점 연결 없음) | 3개 문서가 지목한 메뉴 전체에 정합검증 실행(2026-10-31) — 문서 행 많은 메뉴부터 · 동시 상한 3(BE 풀 · 메모리 기록) |
-| `run_verify.py` | 체인 진입점 / VM S8.verify·S8.verifyStatic | 화면 정합검증 한 번에 실행 — Vibe_Manager '🔎 화면 정합검증' 이 부르는 진입점 |
+| `run_verify.py` | 체인 진입점 / VM S8.verify·S8.verifyStatic | 화면 정합검증 한 번에 실행 — VIBEMATE '🔎 화면 정합검증' 이 부르는 진입점 |
 | `safe_io.py` | 다른 도구가 사용: diff_ingest.py, e2e_suite_ingest.py, eg_ingest.py | 공용 결과 파일 안전 읽기·쓰기(2026-11-13 엔진 점검 · T284) |
 | `save_audit.py` | 체인 post | F8 감사 필드 · F7 저장 연계 테이블 정적 판정 — CRUD 실제 저장(E2E) 이 남긴 행의 정리 백업으로 판정 (2026-10-27) |
 | `save_diff.py` | 손 실행(진입점 연결 없음) | save_diff.py — EN-02 ③ 저장 SP 실행 대조 (2026-11-11 · 플랜 '추측 대신 실행' M1 · 사용자 승인 2026-11-11 "AS-IS DEV 저장 SP 트랜잭션+ROLLBACK 대조 허용") |

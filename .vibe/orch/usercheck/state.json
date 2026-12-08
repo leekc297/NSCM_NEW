@@ -4,31 +4,26 @@
   "fe": {
    "file": "C:\\Projects\\NSCM\\.vibe\\logs\\2026-11-23T11-24-48_NSCM_FE.log",
    "size": 69372,
-   "ms": 1796470400465
+   "ms": 1796605670744
   }
  },
  "resumeRun": {},
  "wbResume": {},
  "itemMs": {
-  "S13|U3|propQueue": 1796470400465,
-  "S13|U3|approvedQueue": 1796470400465,
-  "S13|U32|1796452289659": 1796452289659,
+  "S13|U3|propQueue": 1796605670744,
+  "S13|U3|approvedQueue": 1796605670744,
   "S13|U35|20261203190022_SELF": 1796336744364,
   "S13|U35|20261202092746_INC": 1796175920910,
   "S13|U35|20261201155212_SELF": 1796133758930,
   "S13|U35|20261201104726_SELF": 1796336718450,
   "S13|U35|20261126223020_SELF_2": 1796336661005,
-  "S13|U41|Doc/vm_multi_project/hold/RESUME_SAMWON_PB": 1796454483000,
-  "S13|U41|Doc/vm_multi_project/p7/GATE_PASS": 1796454752627
+  "S13|U37|stall|B20261202_110738xxxxxxxxxxg1": 1796471354839,
+  "S13|U41|Doc/vm_multi_project/p7/GATE_PASS": 1796454752627,
+  "S13|U41|Doc/vm_multi_project/hold/RESUME_SAMWON_PB": 1796454246101,
+  "S13|U43|B20261202_110738xxxxxxxxxxg1": 1796471354839
  },
- "u27Seen": 1796470400465,
- "engineGate": [
-  1796389847000,
-  1796443395000,
-  1796466241000,
-  1796467003000,
-  1796468203000
- ],
+ "u27Seen": 1796605670744,
+ "engineGate": [],
  "jobCard": {
   "seen": {},
   "gate": []

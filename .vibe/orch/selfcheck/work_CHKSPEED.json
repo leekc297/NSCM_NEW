@@ -1,13 +1,12 @@
 {
- "at": "2026-12-05 10:20:45",
- "fingerprint": "d8e7328af1acad430cfae5aab6dc1374ab39e998",
+ "at": "2026-12-07 10:08:10",
+ "fingerprint": "5bb696c07c9b71a887d8d119bac971f26971b70e",
  "totals": {
   "P1": 3,
-  "P2": 2,
+  "P2": 1,
   "P3": 3,
-  "P5": 1,
   "P6": 1,
-  "P8": 3
+  "P8": 2
  },
  "clusters": [
   {
@@ -31,24 +30,6 @@
     "#5 SCM0002_CitybyCountry",
     "#6 SCM0002_CitybyCountry",
     "#7 SCM0002_CitybyCountry"
-   ]
-  },
-  {
-   "key": "P2|DMF0042|26-11-26 17:39|popup",
-   "kind": "P2",
-   "what": "시간 제한에 잘림: DMF0042 팝업 호출 12개 중 2개 결과 0행(#10, #11), 보고서 없음, eg_chain 4749초",
-   "count": 2,
-   "screens": [
-    "DMF0042"
-   ],
-   "run_at": "2026-11-26 17:39:50",
-   "refs": [
-    "Doc/verify/DMF0042/eg/popup/popup_results.json",
-    "Doc/verify/DMF0042/_timing.csv 2026-11-26 17:39:50"
-   ],
-   "samples": [
-    "#10 SCM0002_ProjectbyDivisionPopupEx",
-    "#11 DM0002_ItembyDivisionPopupEx"
    ]
   },
   {
@@ -101,32 +82,6 @@
     "정렬·필터 상태 Insert(D6)·붙여넣기 후보 외(F3) 382초",
     "합계 값(A3) 303초"
    ]
-  },
-  {
-   "key": "P8|DMF0042|26-11-26 17:39|cond",
-   "kind": "P8",
-   "what": "조회조건 순회: DMF0042 조회조건 순회 대기 3643초, 조회 403회, 빠짐 6건",
-   "count": 3643,
-   "screens": [
-    "DMF0042"
-   ],
-   "run_at": "2026-11-26 17:39:50",
-   "refs": [
-    "Doc/verify/DMF0042/_test_timing.jsonl"
-   ],
-   "samples": [
-    "조회 403회(앞 실행 기록 없음), cond_plan.json 없음(탐지 시각), 빠짐 6건",
-    "DMF0042 계정 순회 — 메뉴 트리 · 직접 접근 · Div 후보·자동 선택 · 조회 전 버튼 · 행 rows 1016초 합 1016초",
-    "DMF0042 Division 컬럼(A5) rows 534초 합 534초",
-    "DMF0042 그리드 더블클릭 팝업 인자(G5) — AS-IS 가 팝업에 넘기는 셀 값이 TO-BE 팝업 rows 482초 합 482초",
-    "DMF0042 Division별 조회 오류·콤보 이름(F4·A2) rows 421초 합 421초",
-    "DMF0042 @eg-popup MAIN DMF0042 #6 SCM0002_ProjectbyDivisio rows 236초 합 236초",
-    "DMF0042 @eg-popup PICK DMF0042 #6 SCM0002_ProjectbyDivisio rows 212초 합 212초",
-    "DMF0042 @eg-popup MAIN DMF0042 #7 SCM0002_ProjectbyDivisio rows 178초 합 178초"
-   ],
-   "cond_plan": false,
-   "cond_plan_src": "scan",
-   "wait_drop": 6
   },
   {
    "key": "P1|SCP0028|26-12-01 20:09|diff_verify.py",
@@ -212,23 +167,6 @@
    ]
   },
   {
-   "key": "P5|DMF0042|26-11-26 17:39|gap",
-   "kind": "P5",
-   "what": "도구 밖 빈 시간: DMF0042 기록 없는 구간 합 153초",
-   "count": 153,
-   "screens": [
-    "DMF0042"
-   ],
-   "run_at": "2026-11-26 17:39:50",
-   "refs": [
-    "Doc/verify/DMF0042/_timing.csv 2026-11-26 17:39:50",
-    ".vibe/logs(같은 시각 실행 로그)"
-   ],
-   "samples": [
-    "시작 → prereq.py 153초"
-   ]
-  },
-  {
    "key": "P3|SSP0014|26-12-01 20:09|workers",
    "kind": "P3",
    "what": "작업자를 못 늘림: SSP0014 최대 작업자 2/10, 유지 58회(메모리 58, CPU 0)",
@@ -300,9 +238,9 @@
    ]
   }
  ],
- "cluster_count": 13,
+ "cluster_count": 10,
  "ignored": {
-  "마지막 전체 실행이 10일보다 앞": 24,
+  "마지막 전체 실행이 10일보다 앞": 25,
   "입장 대기(admit) 초": 1096
  },
  "tool": "tools/Harness/verify/chkspeed_scan.py"

@@ -1,6 +1,6 @@
 'use strict';
 const dfmt = require('./date-fmt'); // 2026-11-23 사용자: VM 일자 = Windows 일자 형식
-// Vibe_Manager 1.3.1 — 작업 이력: 화면(ID) 단위 작업 전/후 스냅샷(.vibe/history/<ID>/<ts>_<task>/{before,after}) + 화면별/일자별 목록 + 파일 diff
+// VIBEMATE 1.3.1 — 작업 이력: 화면(ID) 단위 작업 전/후 스냅샷(.vibe/history/<ID>/<ts>_<task>/{before,after}) + 화면별/일자별 목록 + 파일 diff
 //   대상(FE): 페이지 폴더(nscm-fe/features/<f>/src/pages/<dir>) 전체 · 대상(DB 객체): Doc/gen/<ID>/<ID>_PKG.sql, _registration.sql, _revert.sql
 //   before = 작업 시작 직전 · after = 작업 종료 시(없으면 열람 시점의 현재 상태와 비교)
 const vscode = require('vscode');
@@ -186,7 +186,7 @@ let panel = null;
 function open(api) {
   const render = () => { const p = api.paths(); panel.webview.html = require('./tiptheme').inject(html(list(p).filter(it => it.scope !== 'none'), panel._mode || 'date', panel._sel || '', liveOf(p))); };
   if (panel) { panel.reveal(); render(); return; }
-  panel = vscode.window.createWebviewPanel('vibeManager.history', 'Revision, Vibe Manager ' + require('./package.json').version, vscode.ViewColumn.One, { enableScripts: true, retainContextWhenHidden: true });
+  panel = vscode.window.createWebviewPanel('vibeManager.history', 'Revision, VIBEMATE ' + require('./package.json').version, vscode.ViewColumn.One, { enableScripts: true, retainContextWhenHidden: true });
   panel.onDidDispose(() => { panel = null; });
   panel.webview.onDidReceiveMessage(async m => {
     const p = api.paths();

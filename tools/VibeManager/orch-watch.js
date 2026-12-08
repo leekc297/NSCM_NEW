@@ -622,16 +622,16 @@ function on(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 //   근거: 사건 20261123_112448_R1_ALL 이 원인 분류 없이 'push 실패 (exit 1)'만 보인 채 77시간 need-user 로 남음.
 //   pushCause(text) = push 로그 글에서 원격 응답(HTTP 코드, 거부 사유 1줄)을 뽑아 종류와 다음 행동을 정함(로그에 있는 글만 씀)
 const PUSH_KINDS = [
-  { kind: 'rejected', re: /\[rejected\]|non-fast-forward|fetch first|Updates were rejected/i, ko: '원격에 로컬에 없는 커밋 있음(push 거부)', next: '원격 변경 받기(pull) 뒤 ⬆️ Source Backup 다시 실행' },
-  { kind: 'auth', re: /Authentication failed|HTTP 40[13]\b|Permission denied|could not read Username|invalid credentials/i, ko: '인증 실패', next: 'Git 계정 인증(토큰) 확인 뒤 ⬆️ Source Backup 다시 실행' },
-  { kind: 'size', re: /GH001|exceeds GitHub's file size limit|large files detected|HTTP 413\b|pack exceeds maximum allowed size/i, ko: '파일 크기 제한 초과', next: '큰 파일을 .gitignore 로 빼고 커밋 정리 뒤 ⬆️ Source Backup 다시 실행' },
-  { kind: 'network', re: /Could not resolve host|Failed to connect|Connection timed out|Connection reset|SSL|unable to access/i, ko: '원격 연결 실패', next: '네트워크(VPN, 프록시) 확인 뒤 ⬆️ Source Backup 다시 실행' },
-  { kind: 'server', re: /HTTP 5\d\d\b|returned error: 5\d\d|remote end hung up|unexpected disconnect/i, ko: '원격 서버 오류 응답', next: '원격 상태 확인 뒤 ⬆️ Source Backup 다시 실행' },
+  { kind: 'rejected', re: /\[rejected\]|non-fast-forward|fetch first|Updates were rejected/i, ko: '원격에 로컬에 없는 커밋 있음(push 거부)', next: '원격 변경 받기(pull) 뒤 ⬆️ VM Source Backup 다시 실행' },
+  { kind: 'auth', re: /Authentication failed|HTTP 40[13]\b|Permission denied|could not read Username|invalid credentials/i, ko: '인증 실패', next: 'Git 계정 인증(토큰) 확인 뒤 ⬆️ VM Source Backup 다시 실행' },
+  { kind: 'size', re: /GH001|exceeds GitHub's file size limit|large files detected|HTTP 413\b|pack exceeds maximum allowed size/i, ko: '파일 크기 제한 초과', next: '큰 파일을 .gitignore 로 빼고 커밋 정리 뒤 ⬆️ VM Source Backup 다시 실행' },
+  { kind: 'network', re: /Could not resolve host|Failed to connect|Connection timed out|Connection reset|SSL|unable to access/i, ko: '원격 연결 실패', next: '네트워크(VPN, 프록시) 확인 뒤 ⬆️ VM Source Backup 다시 실행' },
+  { kind: 'server', re: /HTTP 5\d\d\b|returned error: 5\d\d|remote end hung up|unexpected disconnect/i, ko: '원격 서버 오류 응답', next: '원격 상태 확인 뒤 ⬆️ VM Source Backup 다시 실행' },
 ];
 function pushCause(text) {
   const t = String(text || ''); const lines = t.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
   const hm = /HTTP (\d{3})\b/.exec(t) || /returned error: (\d{3})\b/.exec(t);
-  const k = PUSH_KINDS.find(x => x.re.test(t)) || { kind: 'unknown', ko: '원인 미분류', next: 'push 로그 확인 뒤 ⬆️ Source Backup 다시 실행' };
+  const k = PUSH_KINDS.find(x => x.re.test(t)) || { kind: 'unknown', ko: '원인 미분류', next: 'push 로그 확인 뒤 ⬆️ VM Source Backup 다시 실행' };
   const reasonLine = lines.find(l => /^(error|fatal|remote|!)\b|\[rejected\]|HTTP \d{3}/i.test(l)) || lines[0] || '';
   return { kind: k.kind, cause: k.ko, http: hm ? Number(hm[1]) : null, reason: reasonLine.slice(0, 200), next: k.next };
 }

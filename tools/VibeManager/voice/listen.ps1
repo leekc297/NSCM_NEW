@@ -1,4 +1,4 @@
-# 2026-12-02 VMO jarvis voice: one utterance -> text (Windows.Media.SpeechRecognition, Windows PowerShell 5.1)
+# 2026-12-02 VMO orbit voice: one utterance -> text (Windows.Media.SpeechRecognition, Windows PowerShell 5.1)
 # usage: powershell.exe -NoProfile -ExecutionPolicy Bypass -File listen.ps1 [-Lang ko-KR] [-Probe] [-Sec 8]
 # output: one JSON line {"ok":true,"text":"..."} or {"ok":false,"why":"..."}  (ASCII only file: PS 5.1 reads non-BOM files as ANSI)
 param([string]$Lang = 'ko-KR', [switch]$Probe, [int]$Sec = 8)

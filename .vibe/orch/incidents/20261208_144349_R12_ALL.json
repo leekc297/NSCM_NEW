@@ -1,0 +1,22 @@
+{
+  "id": "20261208_144349_R12_ALL",
+  "at": "2026-12-08T14:43:49+09:00",
+  "ms": 1796708629531,
+  "rule": "R12",
+  "ruleName": "VM 자가진단",
+  "title": "VM 자가진단 S17 토큰 낭비: 같은 읽기, 명령 반복 30번(경고 3번 연속)",
+  "screen": "",
+  "sig": "R12|S17|T4",
+  "count": 1,
+  "repeat": null,
+  "detail": "편집 없이 같은 Read, Bash, Grep 을 다시 부름. 많은 것 Bash cd /c/Projects/NSCM/tools/VibeManager; E=~/.vscode/exte 11번 / Bash cd /c/Projects/NSCM/tools/VibeManager; ext=~/.vscode/ex 7번 / Bash cd /c/Projects/NSCM/tools/VibeManager; sed -n #,#p orch 2번 / Bash cd /c/Projects/NSCM/tools/VibeManager; python - <<'EOF' 2번 / Bash cd /c/Projects/NSCM/tools/VibeManager; timeout # node t 2번. 보완은 작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임(사용자 12-07)",
+  "evidence": {
+    "check": "S17",
+    "key": "S17|T4",
+    "file": "",
+    "result": ".vibe/orch/selfcheck/result.json"
+  },
+  "status": "open",
+  "notice": false,
+  "actions": []
+}

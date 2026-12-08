@@ -1,0 +1,55 @@
+{"type":"out","stream":"task","text":"ℹ 작업 시작: DB 접속 점검 (asis MSSQL / tobe Oracle) — probe.py SSP0045\n","cls":"cmd"}
+{"type":"fb","state":"start","id":1,"title":"DB 접속 점검 (asis MSSQL / tobe Oracle) — probe.py","screen":"SSP0045","steps":[{"no":1,"name":"DB 접속 점검 (asis MSSQL / tobe Oracle) — probe.py","kind":"task","optional":false}],"md":""}
+{"type":"fb","state":"step","id":1,"no":1,"status":"RUN"}
+{"type":"showTab","tab":"log","auto":true}
+{"type":"out","stream":"task","text":"▶ DB 접속 점검 (asis MSSQL / tobe Oracle) — probe.py \n  $ python C:\\Projects\\NSCM\\tools\\DbConn/probe.py\n","cls":"cmd"}
+{"type":"out","stream":"task","text":"[OK] asis: As-is MSSQL (LGCE_SCMDEV) [mssql] scp_mgr_dev@222.110.191.243:2433/LGCE_SCMDEV — DB=LGCE_SCMDEV server=zio now=2026-12-07 17:41:40 · SP 2456 (0.1s)\n","cls":""}
+{"type":"out","stream":"task","text":"[OK] tobe: To-Be Oracle (ZIOUI1 / system → CURRENT_SCHEMA SCM_MGR) [oracle] system@59.19.252.148:2521/ZIOUI1 — DB=ZIOUI1 host=localhost schema=SCM_MGR now=2026-12-07 17:41:39 · PKG/PROC 1213 · 사용 메뉴 181 (0.4s)\n","cls":""}
+{"type":"out","stream":"task","text":"리포트: C:\\Projects\\NSCM\\Doc\\db\\probe_20261207_174139.md\n","cls":""}
+{"type":"out","stream":"task","text":"■ 종료 exit 0, 로그 .vibe\\logs\\2026-12-07T17-41-39_wb2_1_DB________asis_MSSQL___tobe_Oracle____probe.py.log\n","cls":"ok"}
+{"type":"fb","state":"step","id":1,"no":1,"status":"OK","code":0,"sec":11}
+{"type":"fb","state":"end","id":1,"ok":true,"warn":false,"summary":"✅ 완료: DB 접속 점검 (asis MSSQL / tobe Oracle) — probe.py (exit 0) · 11s","sec":11,"links":[]}
+{"type":"out","stream":"task","text":"ℹ 작업 시작: dev-login 가능 계정 확인 (probe-accounts.js) — BE 기동 필요 SSP0045\n","cls":"cmd"}
+{"type":"fb","state":"start","id":2,"title":"dev-login 가능 계정 확인 (probe-accounts.js) — BE 기동 필요","screen":"SSP0045","steps":[{"no":1,"name":"dev-login 가능 계정 확인 (probe-accounts.js) — BE 기동 필요","kind":"task","optional":false}],"md":""}
+{"type":"fb","state":"step","id":2,"no":1,"status":"RUN"}
+{"type":"showTab","tab":"log","auto":true}
+{"type":"out","stream":"task","text":"▶ dev-login 가능 계정 확인 (probe-accounts.js) — BE 기동 필요 \n  $ node C:\\Projects\\NSCM\\tools\\E2E/probe-accounts.js\n","cls":"cmd"}
+{"type":"out","stream":"task","text":"OK   jaehun_cho HTTP 200\n","cls":""}
+{"type":"out","stream":"task","text":"OK   minyonglee1 HTTP 200\n","cls":""}
+{"type":"out","stream":"task","text":"OK   bottle HTTP 200\n","cls":""}
+{"type":"out","stream":"task","text":"OK   bpark416 HTTP 200\n","cls":""}
+{"type":"out","stream":"task","text":"OK   cmjin HTTP 200\n","cls":""}
+{"type":"out","stream":"task","text":"OK   coeogus HTTP 200\n","cls":""}
+{"type":"out","stream":"task","text":"OK   dodae HTTP 200\n","cls":""}
+{"type":"out","stream":"task","text":"OK   eunah.koo HTTP 200\n","cls":""}
+{"type":"out","stream":"task","text":"OK   jaehyeok HTTP 200\n","cls":""}
+{"type":"out","stream":"task","text":"OK   miyeong.lee HTTP 200\n","cls":""}
+{"type":"out","stream":"task","text":"OK   wcyoon HTTP 200\n","cls":""}
+{"type":"out","stream":"task","text":"OK   ys_cho HTTP 200\n","cls":""}
+{"type":"out","stream":"task","text":"OK   hongjae.kim HTTP 200\n","cls":""}
+{"type":"out","stream":"task","text":"OK   yooah.chung HTTP 200\n","cls":""}
+{"type":"out","stream":"task","text":"OK   jiwon.park HTTP 200\n","cls":""}
+{"type":"out","stream":"task","text":"OK   park6151 HTTP 200\n","cls":""}
+{"type":"out","stream":"task","text":"OK   wonqthanq HTTP 200\n","cls":""}
+{"type":"out","stream":"task","text":"OK   yeonjusung HTTP 200\n","cls":""}
+{"type":"out","stream":"task","text":"OK   k0101 HTTP 200\n","cls":""}
+{"type":"out","stream":"task","text":"OK   jaeuk.shin HTTP 200\n","cls":""}
+{"type":"out","stream":"task","text":"OK   attackgo HTTP 200\n","cls":""}
+{"type":"out","stream":"task","text":"OK   dana.robot HTTP 200\n","cls":""}
+{"type":"out","stream":"task","text":"OK   lucky-alex HTTP 200\n","cls":""}
+{"type":"out","stream":"task","text":"OK   zhangjiali HTTP 200\n","cls":""}
+{"type":"out","stream":"task","text":"OK   jooyong026 HTTP 200\n","cls":""}
+{"type":"out","stream":"task","text":"OK   jinseon_ahn HTTP 200\n","cls":""}
+{"type":"out","stream":"task","text":"OK   jsh96 HTTP 200\n","cls":""}
+{"type":"out","stream":"task","text":"OK   popiel HTTP 200\n","cls":""}
+{"type":"out","stream":"task","text":"OK   wangyucnb HTTP 200\n","cls":""}
+{"type":"out","stream":"task","text":"OK   kang_huichan HTTP 200\n","cls":""}
+{"type":"out","stream":"task","text":"OK   jinhuannj HTTP 200\n","cls":""}
+{"type":"out","stream":"task","text":"OK   kijung03.kim HTTP 200\n","cls":""}
+{"type":"out","stream":"task","text":"OK   iqromoh HTTP 200\n","cls":""}
+{"type":"out","stream":"task","text":"OK   caizedan HTTP 200\n","cls":""}
+{"type":"out","stream":"task","text":"OK   hoseoknam HTTP 200\n","cls":""}
+{"type":"out","stream":"task","text":"로그인 가능 35/35 → accounts.json loginOk/loginProbe 갱신\n","cls":""}
+{"type":"out","stream":"task","text":"■ 종료 exit 0, 로그 .vibe\\logs\\2026-12-07T17-42-36_wb2_2_dev-login___________probe-accounts.js____BE______.log\n","cls":"ok"}
+{"type":"fb","state":"step","id":2,"no":1,"status":"OK","code":0,"sec":5}
+{"type":"fb","state":"end","id":2,"ok":true,"warn":false,"summary":"✅ 완료: dev-login 가능 계정 확인 (probe-accounts.js) — BE 기동 필요 (exit 0) · 5s","sec":5,"links":[]}

@@ -1,0 +1,11 @@
+{"type":"out","stream":"task","text":"ℹ 작업 시작: DB 접속 점검 (asis MSSQL / tobe Oracle) — probe.py SSP0045\n","cls":"cmd"}
+{"type":"fb","state":"start","id":1,"title":"DB 접속 점검 (asis MSSQL / tobe Oracle) — probe.py","screen":"SSP0045","steps":[{"no":1,"name":"DB 접속 점검 (asis MSSQL / tobe Oracle) — probe.py","kind":"task","optional":false}],"md":""}
+{"type":"fb","state":"step","id":1,"no":1,"status":"RUN"}
+{"type":"showTab","tab":"log","auto":true}
+{"type":"out","stream":"task","text":"▶ DB 접속 점검 (asis MSSQL / tobe Oracle) — probe.py \n  $ python C:\\Projects\\NSCM\\tools\\DbConn/probe.py\n","cls":"cmd"}
+{"type":"out","stream":"task","text":"[OK] asis: As-is MSSQL (LGCE_SCMDEV) [mssql] scp_mgr_dev@222.110.191.243:2433/LGCE_SCMDEV — DB=LGCE_SCMDEV server=zio now=2026-12-07 17:22:13 · SP 2456 (0.5s)\n","cls":""}
+{"type":"out","stream":"task","text":"[OK] tobe: To-Be Oracle (ZIOUI1 / system → CURRENT_SCHEMA SCM_MGR) [oracle] system@59.19.252.148:2521/ZIOUI1 — DB=ZIOUI1 host=localhost schema=SCM_MGR now=2026-12-07 17:22:12 · PKG/PROC 1213 · 사용 메뉴 181 (0.6s)\n","cls":""}
+{"type":"out","stream":"task","text":"리포트: C:\\Projects\\NSCM\\Doc\\db\\probe_20261207_172213.md\n","cls":""}
+{"type":"out","stream":"task","text":"■ 종료 exit 0, 로그 .vibe\\logs\\2026-12-07T17-22-11_wb2_1_DB________asis_MSSQL___tobe_Oracle____probe.py.log\n","cls":"ok"}
+{"type":"fb","state":"step","id":1,"no":1,"status":"OK","code":0,"sec":3}
+{"type":"fb","state":"end","id":1,"ok":true,"warn":false,"summary":"✅ 완료: DB 접속 점검 (asis MSSQL / tobe Oracle) — probe.py (exit 0) · 3s","sec":3,"links":[]}

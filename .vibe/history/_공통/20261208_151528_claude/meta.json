@@ -1,0 +1,22 @@
+{
+  "id": "_공통",
+  "task": "claude",
+  "scope": "none",
+  "note": "[화면 ID 없음 · VMA] 대상 = VM(tools/VibeManager), VMO, BATCH JOB(.vibe/orch), 도구(tools/) 같은 화면 밖 작업 · 룰: tools/VibeManager/rules/10_RULES_KEEP.md",
+  "start": "2026-12-08T15:15:28+09:00",
+  "end": "2026-12-08T15:17:48+09:00",
+  "exit": 0,
+  "sources": [],
+  "source": "prompt",
+  "label": "",
+  "text": "남은 항목 진행해 주세요. 1) 회전 원인 확정과 보완이 남았습니다. 창을 다시 로드하면 이 VMA 대화도 함께 끊겨, 제가 로드 뒤의 기록을 이어서 읽을 수 없습니다. 2) VS Code 창을 다시 로드하고 PULSE 를 켠 채 10초 이상 두신 뒤 \"pulse 기록 확인\" 이라고 보내 주십시오. pulse_diag.json 과 pulse_diag.jsonl 을 읽고 원인을 표의 한 줄로 확정해 고치겠습니다.\npules 모드에서 음성인식 아이콘을 왼쪽 VMO 오른쪽으로 위치를 옮겨 주세요",
+  "user": "LG",
+  "host": "LEE-03",
+  "job": "",
+  "win": "vma",
+  "logs": [
+    "C:\\Projects\\NSCM\\.vibe\\logs\\2026-12-08T15-15-28_claude_wb1.log"
+  ],
+  "afterMode": "end",
+  "changed": []
+}

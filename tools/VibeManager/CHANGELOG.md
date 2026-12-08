@@ -1,3 +1,482 @@
+## (판 번호 없음, VM 저장소 + 설치 폴더) Role 탭 Consultant 블록 정리: Overall Review 결과 목록 뺌 (2026-12-08 14:15)
+- 사용자(2026-12-08): 'Role 컨설팅에 있는 항목이 실제 효과가 있는 것으로 보이는 유지하고, 지금 크게 의미가없으면 삭제'.
+- 항목별 실측(14:0x, .vibe/orch 원장): 컨설팅 = 11-26~12-02 9번, 개선안 56건(반영 48, 대체 7, 대기 1) → 유지. 개념 재정립 문서 = 27건, 개선안 연결 23건, 반영된 안 있는 문서 12건, 12-07 까지 진단 사다리 L4 가 계속 만듦 → 유지. Overall Review 결과 = 10건, 개선안 108건(반영 79, 대체 16, 대기 13) 처리 끝, 기능은 12-08 중단 → 목록 뺌.
+- orchestra.js vsHist 에서 결과 목록과 개선안 이동 단추(data-vsids) 뺌. 지난 기록 머리 설명 = '진단 사다리 L4'. 결과 파일(vision/<시각>.json)과 열기 경로는 그대로, 대기 13건은 개선안 목록에 남음.
+- 스스로 점검, 작업 목록, 스킬, 기능 줄은 12-08 신설 뒤 AI 한도 멈춤으로 한 번도 돌지 않아(roles/consultant 원장 없음) 효과 미측정. 지우지 않음.
+- 시험 t_vision_history ③ 바꿈. 전체 259/263 통과, FAIL 4건은 종전 건.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 되돌린 반영의 AI 편집 결과 다시 쓰기(재반영 때 Claude 안 부름) (2026-12-08 14:05)
+- 사용자(2026-12-08): '아직 손대지 않은 것 에 대해서 보완 방안을 강구'.
+- 실측 13:59 지난 7일 반영 세션 992개(VMO 맥락의 82%). 같은 개선안 두 번째 이후 반영 299개 = 반영 세션 맥락의 32.1%. 되돌림 뒤 다시 시작 308번 사유 = 묶음 끝 되돌림 215, 창 종료로 끊김 42, 병렬 반영 불합격 25, 반영 실패 15, 게이트 실패 되돌림 10. 12-05 10:00(EARLY_REVERT_MAX 넣은 뒤)에도 반영 시작 86번 중 23번이 재반영.
+- 새 파일 orch-replay.js. 안 자체는 합격(applied, verified)했는데 되돌린 3곳(묶음 끝 waveFinal, 묶음 게이트, 다른 작업 겹침)에서 되돌리기 전에 대상 파일 반영 뒤 내용과 결과 JSON 을 .vibe/orch/snap/prop_<id>/replay 에 보관. AI 가 대상 밖 파일을 고쳤거나 사본 없는 대상이 있으면 보관 안 함.
+- 다시 반영 때 대상 파일 sha1 이 보관 때 반영 전 내용과 같고 개선안 targets, before_after, verify 가 같으면 보관본을 쓰고 Claude 를 부르지 않음(이력 'AI 편집 결과 다시 씀'). 게이트는 종전대로 다시 돎. 하나라도 다르면 보관본 지우고 종전대로 Claude. 끄기 = harness.json orch.applyReplay false.
+- 안 자체 실패(검증 실패, 반영 안 됨), 창 종료로 끊긴 반영은 보관 대상 아님.
+- 효과 미측정. AI 한도가 90% 아래로 내려가 반영이 다시 돌면 개선안 이력 'AI 편집 결과 다시 씀' 건수와 snap/prop_<id>/replay_n.json 으로 셈.
+- 시험 test/t_orch_replay.js 17건. 전체 259/263 통과, FAIL 4건은 종전 건.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 호출 시작 맥락 줄임(--tools) · 자동 메모리 유지 (2026-12-08 13:57)
+- 사용자(2026-12-08): '효과가 큰데 아직 손대지 않은 곳 에 대해서도 보완 가능한 곳을 찾아서 보완', '자동메모리를 끈다고 했을 때, 기능에 문제가 있거나 문제 소지가 있으면 자동메모리는 끄면 안된다'.
+- orch-agent.js runClaude: --tools 로 도구 정의를 11개로 줄임(Skill, Read, Edit, Write, Glob, Grep, Bash, PowerShell, ToolSearch, TaskStop, Monitor). 허용 도구 이름 + LEAN_USED(13:52 실측 지난 7일 VMO 세션 1,286개가 ALLOWED_TOOLS 밖에서 부른 도구 PowerShell 1516번, ToolSearch 42번, TaskStop 38번, Monitor 22번). 더할 도구 = harness orch.agentLeanTools, 되돌리기 = orch.agentLean false.
+- 실측(haiku, 같은 글): 13:54 시작 맥락 60,047 → 41,438 토큰(18,609 감소, 31%). 13:55 --tools 상태에서 block-dev-commands hook 이 'pnpm i --help' 차단함.
+- 자동 메모리는 끄지 않음. 13:52 실측 VMO 세션 6개가 메모리 파일을 읽고 고침(feedback_vmo_ai_weekly_limit_stop, project_vmo_roles, MEMORY.md). 13:51 측정한 메모리 끔 효과(11,129 토큰)는 쓰지 않음. vm-orchestra.md 에 넣었던 메모리 대체 지시 줄 뺌.
+- 시험 test/t_agent_lean.js 8건. 전체 258/262 통과, FAIL 4건은 종전 건(t_ai_gate, t_copilot_lm, t_spec_ctx, t_wb_donemark).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 구조 정리(Overall Review, 알림 칸, Task 패널 뺌) · 메뉴 Module, 모듈 풀네임 (2026-12-08 13:42)
+- 사용자(2026-12-08): 'Overall Review 보이는 항목이 어떤 의미가 있는지 잘 모르겠습니다. 계속 필요할지 확인' 뒤 '네', 'vmo 의 전체 구조를 확인해서 불필요한 부분이 있으면 삭제하고 재정리가 필요한 부분이 있으면 찾아서 보완'.
+- Overall Review 칸 뺌: 큰 그림 점검은 12-08 부터 멈춤(orch-vision visionRetired), 마지막 결과 12-05 14:50, 개선안 108건(반영 79, 대체 16, 대기 13). 진단 사다리 줄 = 보완 탭 Health 패널 위(scLadder), 지난 큰 그림 점검과 개념 재정립 문서 = Role 탭 Consultant 아래 '지난 기록'(rConsHist). 지금 점검, Fixes 단추 뺌. PULSE 객체 'Overall Review'와 음성 낱말 뺌(객체 16 → 15).
+- Overview 알림 칸 뺌: 글 출처 2가지(서버 기동, 종료 = 위 서버 카드와 겹침, chat meta = 대부분 Task Log 와 겹침). 알림 글은 Log 탭 Task Log 에 시각과 함께 씀(바로 앞 글과 같으면 안 씀). PULSE 알림 객체는 승인 필요, 엔진 줄만.
+- Task 패널 뺌: 11-25 R94 뒤 show('task') 가 Log 로 바뀌어 열리지 않던 패널(기능 타일 #menu, 빈 Task Log 머리, 열기, 닫기 단추). paintMenu, tlOpen, tlClose 연결, 전용 CSS(.common, .cmenu, .cgrp, .tile, .tiles, .tlopen) 51곳 뺌. commonMenu 메시지는 서버 단추 자료만 씀.
+- 컨설팅 안내 3곳(workbench.js) 'Overall Review 카드' → 'Role 탭 Consultant 블록'.
+- 사용자(2026-12-08): 'VM menu 에 VM 모듈을 Module 영문으로 하위 메뉴는 VMO - VibeMateOrchestra 와 같이 풀네임'. quick.json 묶음 'VM 모듈' → 'Module', 하위 = VMO - VibeMateOrchestra, VMW - VibeMateWork, VMU - VibeMateUI, VMA - VibeMateAgent(종전 괄호 설명은 hint 로). 명령 제목(package.json 4개), VMO 창 위 VM 메뉴 툴팁 4개 같은 이름. 레일, 아이콘 판정식에 Module 더함.
+- 시험(13:40:19~13:41:46): t_orch_orbit, t_orch_vision, t_vision_history, t_vm_settings_env, t_wb_free 갱신. 전체 257/261, 남은 4개 = 이번 작업 밖.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) Overview Role 진행 현황 자리 = 부하와 오늘 흐름 사이 (2026-12-08 13:33)
+- 사용자(2026-12-08): 'role 진행현황을 현재 위치가 아닌 부하 와 오늘 흐름 사이에 위치'. bRoleBox 칸을 서버, KPI 줄 아래에서 오른쪽 열 부하(bLoad)와 오늘 흐름(bFlow) 사이로 옮김. 열 안 칸 간격(gap 12px)을 쓰므로 .rboard 아래 여백 8px 뺌.
+- 시험: t_webview_syntax 자리 순서(bLoad < bRoleBox < bFlow) 확인 추가, t_orch_orbit, t_vision_history, t_orch_roles 통과.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 3D 보기 이름 ORBIT → PULSE (2026-12-08 13:28)
+- 사용자(2026-12-08): 'PULSE 로 할게요'(후보 DECK, PULSE, RADAR, SPACE, LENS 중).
+- 화면 표시: VMO 상단 단추 글자 Orbit → Pulse, 단추 툴팁, aria 이름(PULSE 모드, Pulse view, Pulse objects), VM 설정 묶음 'VMO ORBIT' → 'VMO PULSE'(설정 2개 설명 포함), 사전 항목 'ORBIT 모드' → 'PULSE 모드', 작업 고르기 분류 'ORBIT·상황판' → 'PULSE·상황판'(옛 글을 찾으려고 ORBIT 낱말은 분류식에 남김), BRAND.md 화면 이름 표.
+- 그대로 둔 것: 내부 이름 orch-orbit.js, orch-voice.js, jv* 화면 id, 설정 키 orbitAlien, orbitGalaxy(사용자 설정 값 유지), 날짜가 붙은 지난 지시 주석.
+- 시험(13:26:14~13:27:42): t_dblscroll_orbit 설정 묶음 이름 갱신. 전체 257/261, 남은 4개 = 이번 작업 밖.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 솔루션 이름 VIMOBIT → VIBEMATE (2026-12-08 13:21)
+- 사용자(2026-12-08): '현재 솔루션의 이름을 바이브메이트로 변경', 'VIMOBIT 으로 되어 있던 모든 이름을 찾아서 VIBEMATE 로 변경', 'VMO, VMW, VMU, VMA 의 경우에도 VibeMate 뒤에 오케스트라, Work, UI, Agent 을 붙이는 것으로'.
+- 바꾼 곳: tools, .claude, CLAUDE.md 안 VIMOBIT 259곳(파일 54개, 바이트 단위 치환, 줄 끝, 인코딩 그대로). 화면 표시 이름(package.json displayName, 사이드바 제목, 알림 머리, 상태 표시줄), 규칙 문서, 하네스 주석, 소개 자료 생성기(tools/Docs/vm_intro.py), 문장 검사 알림 머리(doc_style.py _NOTIFY_HEAD), 시험 문구.
+- BRAND.md 다시 씀: 솔루션 이름 VIBEMATE(VIBE + MATE), 모듈 VibeMate Orchestra, VibeMate Work, VibeMate UI, VibeMate Agent. 사전 orch-dict.js VIBEMATE, VMO, VMW, VMU, VMA 풀이, vm-orchestra.md 에이전트, vmo-diagnosis-ladder 스킬 설명 같이 바꿈.
+- 그대로 둔 것: CHANGELOG, WORKLOG 지난 기록, *.bak, design/history_concepts.html(지난 자료), 내부 id(marisoft.vibe-manager, vibeManager.*, ~/.vibe-manager), 사용자 지시 원문 기록(user_rules.json, user_checks.json). ORBIT 이름은 사용자 선택 뒤 바꿈.
+- 시험(13:19:30~13:21:01): 전체 257/261, 남은 4개 = 이번 작업 밖(t_ai_gate, t_copilot_lm, t_wb_donemark, t_spec_ctx). 고친 .py 8개 py_compile 통과.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 토큰 보완 5건 · Role 진행 현황 합계 괄호 (2026-12-08 12:36)
+- 사용자(2026-12-08): '토큰이 과도하게 사용되는 경우에 자발적으로 보완하도록 하는 로직' 확인 뒤 '진행해주세요'. 확인 결과 S17 은 경고(T4, T5)를 사건으로 올리지 않았고(orch-selfcheck.js syncIncidents warn 건너뜀), AI 한도 멈춤에 같이 묶여 12-07 10:08 뒤로 안 돌았음. S17 이 만든 사건, 개선안 0건.
+- 경고 연속 올림: orch-tokwatch escalate. 같은 경고가 tokWarnEscalate(3)번 연속 스캔이면 실패(경고 n번 연속) → 사건 R12 → 진단 → 개선안. 연속 횟수 = .vibe/orch/tokwatch/warn_streak.json.
+- T6 첫 응답 맥락: VMO 세션 첫 응답(입력 + 캐시 읽기 + 캐시 생성) 중앙값 >= tokFirstCtx(62000)이고 세션 tokFirstMin(5)개 이상이면 실패. 기준 = 12-08 12:31 실측 지난 7일 VMO 세션 1,295개 첫 응답 p50 57,061~60,196, vmo-apply p90 61,101. 세션 요약에 firstCtx, 결과 info 에 firstMed, firstN.
+- 한도 멈춤 중 S17: 자가진단 tick 이 한도 멈춤으로 끝나기 전 S17 차례(tokWatchMin)면 run(['S17']). AI 호출 없음, 사건은 올리고 AI 진단은 한도가 내려간 뒤. 끄기 harness orch.tokWatchOnAiStop false.
+- VMO 호출 MCP 뺌: orch-agent runClaude 에 --strict-mcp-config(MCP 서버 0개). 허용 도구 ALLOWED_TOOLS 에 mcp__ 없음. 되돌리기 harness orch.agentMcp true, opts.mcp true, 허용 도구에 mcp__ 가 있으면 자동으로 안 뺌. 첫 응답이 줄었는지는 한도가 내려간 뒤 S17 T6 info.firstMed 로 비교(지금 미측정).
+- 설치 복사 스크립트: scripts/sync_install.js <파일>... = .js 구문 확인, 복사, 바이트 비교를 명령 1번으로. --dry 차이만. 근거 S17 T4 같은 명령 반복 334번 상위가 복사 명령.
+- 사용자(2026-12-08): 'Role 진행현황 옆에 건수는 각 role 별 건수의 집계인가요? 그러면 건수 좌우로 ( ) 를 붙여주세요'. 합계 = Role 8개 진행/대기/완료 각각의 합. bRoleN 표기 n/n/n → (n/n/n).
+- 시험(12:34:07~12:35:38): t_tokwatch 29건(T6, 연속 올림, 한도 멈춤 S17, strict-mcp, sync_install 추가). 전체 257/261, 남은 4개 = 이번 작업 밖(t_ai_gate, t_copilot_lm, t_wb_donemark, t_spec_ctx).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) Overview Role 진행 현황 칸 1개 (2026-12-08 11:33)
+- 사용자(2026-12-08): 'Role 별 진행현황을 하나의 Board 로 묶어서 그안에 표기'. 상황판 Role 칩 줄을 칸(section panel glass, bRoleBox) 1개로 묶음. 머리 = 'Role 진행 현황' + 전체 합계(진행/대기/완료, bRoleN) + 범례 '(진행/대기/완료)'. 칩, 툴팁, 누르면 Role 탭으로 가는 동작은 그대로.
+- 시험(11:32:01~11:33:27): t_webview_syntax 칸 구조 확인 추가. 전체 255/259, 남은 4개 = 이번 작업 밖(t_ai_gate, t_copilot_lm, t_wb_donemark, t_spec_ctx).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 맥락 기준 400,000 · 자동 압축 90% · VMA/VMU 토큰 원그래프 · Overview Role 칩 건수만 (2026-12-08 11:28)
+- 사용자(2026-12-08): 'vmo 의 새대화로 옮기기 대상을 400,000 토큰을 기준', '90%가 넘으면 자동 압축 시작하는 기능도 그대로'. 근거 = 이 세션 맥락 창 400,000 토큰, 자동 압축 92%(get_usage 11시 조회). orch-longsess DEF_LIMIT 300000 → 400000(harness orch.longSessTokens 값이 있으면 그 값). workbench ctxLimits: 기준 = VM 설정 ctxWindowTokens(기본 400000), 자동 압축 = autoCompactTokens 값 또는 기준의 autoCompactPct(기본 90)% = 360000(종전 300000). ctxNow 로 맥락 읽기 분리.
+- 사용자(2026-12-08): 'vma, vmu 의 프롬프트 "/" 와 Batch Job 사이에 토큰 사용률을 원그래프로'. 프롬프트 도구줄 idBtn, toBatch 앞에 ctxPie(SVG 원, 비율 %). 툴팁 = 맥락 n / 400,000 토큰, 자동 압축 90%(360,000). 압축 기준 15%p 전 = 노랑, 넘음 = 빨강. 갱신 = 응답 끝, 세션 바뀜(ctxUse 메시지).
+- 사용자(2026-12-08): 'VMO 의 Overview 에 보이는 Role 별 진행건수를 ( 0/0/0 ) 으로 수량 건수만', '마우스가 위로 올라갔을 때 (진행 0 / 대기 0 / 완료 0)'. Overview Role 칩 = 이름 + (진행/대기/완료), 툴팁 roleChipTip(BATCH, 실패, 승인, 점검 중 있으면 덧붙임).
+- 시험(11:26~11:28 실행): t_autocompact 기준 360000, 창 400000, ctxUse, 자리 3가지 추가, t_longsess 기준 400000(자료 450000, 460000), t_wb_vma_style(원그래프 색 = 파랑, 초록 규칙 피함), t_vma_restore. 전체 255/259, 남은 4개 = 이번 작업 밖(t_ai_gate, t_copilot_lm, t_wb_donemark, t_spec_ctx).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 4GL Role · 설정 'VMO 사용할 Role' 여러 개 고름 (2026-12-08 11:13)
+- 사용자(2026-12-08): '4GL Role 도 별도로 생성'. orch-roles ROLES 8번째 4gl(4GL 엔지니어, 4GL Engineer). 맡는 일 = PowerBuilder, C#.NET WinForms(AS-IS GSCM), Visual Basic 개발, 보완, AS-IS 빌드, 로컬 실행. 쓰기 = GSCM/_asis_local/, GSCM/tools/AsisLocal/, GSCM/_build_logs/, Doc/VMO_ROLES/4gl/. AS-IS 원본 소스(GSCM 01~06)는 쓰기 범위 밖, 가이드만(사용자 결정 전). 스킬 winforms-expert, csharp-expert, systematic-debugging. 배정 낱말 = PowerBuilder, WinForms, C#, VB.NET, .cs/.vb/.pbl/.srw, GSCM/ 경로, 파워빌더, AS-IS 소스/화면/빌드/런처. 4GL 과 같이 걸린 UI 낱말(화면, 버튼)은 웹 표지(nscm-fe/, React, TSX, FE, TO-BE)가 없으면 FE 로 안 감. 스스로 점검 범위 = AS-IS 빌드 로그, 사본 WSL, AS-IS 실측 실패, FoxQuery 미정의, ClientConfig 주소. 컨설팅 role_tasks 안내, Role 탭 툴팁, 사전에 4GL.
+- 사용자(2026-12-08): '설정에서 사용할 Role 을 멀티로 선택'. VM 설정 화면 환경설정 탭 VMO 묶음에 'VMO 사용할 Role'(여러 개 고름, 단추를 누를 때마다 더하거나 빼서 바로 저장, 1개 이상). 저장 = tools/Harness/verify/set_role_use.py → harness orch.roleUse(전부 고르면 키 지움 = 기본 전부). orch-roles: 안 쓰는 Role 은 Role 탭, Overview Role 줄, 스스로 점검, 배정, 실행에서 빠짐. 배정은 쓰는 Role 만(PM 안 쓰면 첫 Role, 컨설턴트 안 쓰면 쓰는 첫 Role), 안 쓰는 Role 로 넣은 작업은 글로 다시 배정.
+- 시험(11:10~11:13 실행): set_role_use.py --selftest 8가지, t_vm_settings_env Role 다중 선택 5가지, t_orch_roles 4GL, roleUse, KNOWN 일치 8가지(71 PASS), t_webview_syntax Role 이름 8개. 전체 run_all 254/259(실패 = 아래 4개 + t_webview_syntax, t_webview_syntax 는 고친 뒤 ALL PASS). 남은 실패 t_ai_gate, t_copilot_lm, t_wb_donemark(workbench.js 10:30 변경분, 12-08 사람 입력 예외), t_spec_ctx(vibe-ctx.js 08:07 변경분) = 이번 작업 밖.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) Overview Role 줄 = 인원수, AI 한도 멈춤 글 없앰 (2026-12-08 11:05)
+- 사용자(2026-12-08): 'vmo overview 에 role별 Status 에 인원수는 안보이도록', '멈춤: AI 주간 한도 96%(멈춤 기준 90%), 재설정 2026-12-08 23:00 도 안보이도록'. 상황판 Role 줄(bRole)에서 '담당 n/4' 와 rhold 글 제거. Role 이 멈춤 설정(workers 0)일 때만 '멈춤' 표시. Role 탭 머리(rHold)와 Role 블록 담당자 수는 그대로.
+- 시험(11:05 실행): t_webview_syntax 검사 추가, t_webview_syntax, t_vision_history, t_orch_orbit, t_orbit_ask, t_orch_bjrun ALL PASS.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) DBA ERD(DA#) · Role 기능 점검 자동 · 컨설팅 = Role 탭 · R18 서버 셸 오알림, 반복 알림 (2026-12-08 11:05)
+- 사용자(2026-12-08): 'dba 의 역활 중 ERD 생성 및 보완 기능 ... ERD Tool은 DA#', '기능만 가능하도록'. tools/Erd/erd_da.py 새 파일. export = ZIOUI1 사전 뷰(ALL_TABLES, ALL_TAB_COLUMNS, ALL_*_COMMENTS, ALL_CONSTRAINTS)만 읽어 DDL(<이름>_model.sql), 표 CSV(UTF-8 BOM), 스냅샷 JSON. diff = DA# 에서 내보낸 .sql/.ddl(cp949 포함), .csv/.xlsx(DA# 식 머리 이름, 병합 셀), .json 과 DB 비교 15종(테이블, 컬럼, 타입, NULL, PK, FK, 코멘트), erd_diff.md, erd_diff.json, 마지막 줄 요약 JSON. 조회 1번 5분 상한(call_timeout). DB 쓰기 없음.
+- DBA Role: 맡는 일에 ERD(도구 DA#), 실행 지시문에 export, diff 사용법, 'ERD', 'DA#', '엔터티', '데이터 모델' = DBA 배정. 스스로 점검 앞에 Doc/VMO_ROLES/dba/erd/model/ 최근 파일(또는 orch.roles.dba.erd.model)로 diff 를 돌려 결과 줄을 지시문에 넣음. 모델 없음 = 건너뜀 안내, 실패 = finding 1건(erd:run-fail). 끄기 orch.roles.dba.erd.enabled false.
+- 사용자(2026-12-08): 'ERD 도구 시험 과 같은 경우에도 ... VMO 가 DBA의 역활로 자동으로 추가 ... 다른 Role 의 경우에도 마찬가지'. 모든 Role 스스로 점검에 [Role 기능 점검] 추가: 맡는 일 항목마다 쓸 도구, 스킬이 있는지 확인, 없으면 capabilities(2건 이하) → 자기 큐 [기능] 작업(from self-cap, 키 cap:<역할>:<주제>, 7일 안 다시 안 넣음). 필요한 외부 스킬 = orch-skills noteNeed. 완료 = .vibe/orch/roles/<역할>/caps.json 에 주제, 파일, 쓰는 법. 이미 만든 기능은 다음 점검 지시문에 목록으로 보이고 다시 넣지 않음. 기본 기능 DBA erd(tools/Erd). 쓰기 범위에 tools/Role/<역할>/, .claude/skills/role-<역할>-*/ 추가. Role 블록에 '기능' 줄(만든 기능, 만드는 중 +n), 작업에 '기능' 표지.
+- 사용자(2026-12-08): 'VMO 의 Overview에 보이는 컨설팅 정보를 Role 로 넘기도록'. Overview Overall Review 카드의 컨설팅 단추와 컨설팅 줄(진행, 마지막, 요약, 보고서 열기, 컨설팅 개선안, 지난 보고서, 대기, BATCH JOB 연결) → Role 탭 Consultant 블록(rCons, rcPaint). Overall Review 는 큰 그림 점검만.
+- 사용자(2026-12-08): '오늘 흐름에 R18 부모가 끝난 프로세스 1건 ... 해결 이 반복'. 원인(10:58 측정) = BE 를 띄운 cmd /c gradlew.bat bootRun 셸 pid 35992(10:03 시작, 부모 18880 끝남). BE java 10728(8080)은 Gradle 데몬 24480 아래라 셸 자손이 포트를 듣지 않아 서버로 못 알아봄. 알림이 바로 해결로 닫혀 5분마다 새 알림(10:13~10:54 사건 10건). 조치 = 서버 띄우는 명령줄(gradlew bootRun, vite, fe_start.cmd, asis_iis.cmd, iisexpress, npm run dev/start) 제외, 같은 pid 묶음은 1번만 알림(mem_state alertPids, 창 다시 로드 뒤에도 유지, 새 pid 생기면 다시).
+- ZIOUI1: 10:45:05 새 접속 0.5초 성공(t_vm_intro ALL PASS 10:45:12), 10:48:05 새 접속 100초 안에 접속 단계 못 넘음. 접속이 됐다 안 됐다 함.
+- 시험: test_erd_da.py 14가지(DB 없이 스냅샷), t_orch_roles 기능 점검, ERD 13가지 추가(63 PASS), t_proc_registry 서버 셸, 반복 알림 5가지, t_vision_history 컨설팅 이동.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) Role 탭 = Role 을 위에서 아래로 쌓기 (2026-12-08 10:39)
+- 사용자(2026-12-08): '7개 줄을 옆으로 나란히 놓습니다 - 제 의도와 반대입니다. 저는 밑으로 나열되기를 바랍니다.' 10:35 판의 가로 7줄(grid 열, 가로 스크롤)을 없앰.
+- orchestra.js .rlanes = flex 세로(Role 7개를 Consultant → FE Engineer 순서로 위에서 아래로). .rlane = 창 폭 전체, min-height 220px 없앰. 각 Role 블록 안에서 머리 줄 아래로 그 Role 작업이 나열됨.
+- 시험(10:38 실행): t_webview_syntax 검사를 flex 세로, grid-auto-flow:column 없음으로 바꿈. t_webview_syntax, t_orch_roles, t_orch_orbit, t_orbit_ask ALL PASS. orchestra.js CRLF 1465/1465, 0x08 0.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) History 탭 = Issues 아래 (2026-12-08 10:38)
+- 사용자(2026-12-08): 'VMO hisotry Tabpage 도 Issues 아래로 이동'. 위 탭 = Overview, Role, Issues, Agent, Dictionary, Log. Issues 하위 = Events, Fixes, Health, History(FIXG 에 hist). Issues 를 누르면 마지막으로 본 하위 탭. show('hist'), ORBIT History 객체는 종전대로 열림.
+- 시험: t_webview_syntax 탭 순서, 탭 글자, 하위 탭 4개 · t_orch_orbit 위 탭 5 + 묶음 1 + 하위 4.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) Role 스스로 점검 · 담당자 수 자동 · Role 탭 세로 줄 · 작업 넣기 없앰 (2026-12-08 10:35)
+- 사용자(2026-12-08): '원래의 목적은 Role 별로 스스로 문제를 찾아 해결하는 기능을 구현하는 것', '작업넣기 기능은 없어도 됩니다', '담당자가 스스로 찾은 업무의 사이즈에 따라서 자동으로 인원배정', 'Role 별 세로로 나열'.
+- orch-roles 스스로 점검(scanDue, scanOne): 역할마다 orch.roleScanMin(기본 240분)에 1번 읽기 전용(Read, Glob, Grep, Skill) 실행, wave role_scan_<역할>_<시각>. 역할별 점검 범위 SCAN(컨설턴트 = CHANGELOG, 플랜, 지난 컨설팅 미반영 · PM = Role 큐 실패, 보류, 24시간 대기 · DBA = Doc/PERF_점검/UI, CheckList DB 원인, BE 로그 ORA- · DB Engineer = Doc/PERF_점검/BATCH, Doc/_batch · Security = 비밀값 원문, MyBatis ${}, dangerouslySetInnerHTML, 권한 확인 없는 저장 API, Claude 실행 권한 · Solution = CLAUDE.md 절대 금지 11종 · FE = fixlist action_needed, 미검증). 찾은 문제 3건 이하를 자기 큐에 넣음(from self) → 종전 분류 → small 바로 수행, batch = BATCH JOB.
+- 겹침 방지: 같은 키 7일 안 다시 안 넣음(.vibe/orch/roles/<역할>/scan.json), 열린 자기 작업 orch.roleScanSkipOpen(기본 3)건 이상이면 미룸, VMO 열린 사건, 승인 대기 개선안(최근 300 파일 중 최대 60건)을 지시문에 주고 겹치면 안 넣음. 사건 조치는 종전대로 에이전트. 한도 90% 이상, orch.roleSelfScan false 면 점검 안 함.
+- 담당자 수 자동: 역할마다 시작할 수 있는 작업 수만큼(역할별 roleWorkerMax 4, 전체 roleMaxTotal 4, 점검 실행도 전체 상한에 셈). workers.json 과 ＋, － 단추 없앰. 역할 멈춤 = harness orch.roles.<역할>.workers 0.
+- Role 탭: Role 마다 세로 줄(가로로 줄 7개, 넘치면 가로 스크롤). 줄 머리 = 이름, 담당 n/4 자동, 건수, 스스로 점검 시각, 찾은 건수, 다음 점검, 지금 점검 단추. 아래로 작업(진행, 대기, 보류 먼저, 끝난 작업 뒤, 15건), 작업마다 상태, 제목, 결과 2줄, 시각, 중지, 다시, Log. 작업 넣기 칸과 orch:roleAdd, orch:roleWorkers 없앰, orch:roleScan 추가.
+- FE 쓰기 범위 실제 폴더로 고침: Solution = nscm-fe/packages/foundation, nscm-fe/packages/shared · FE = nscm-fe/features, nscm-fe/apps/web(nscm-fe/src 는 없음). 배정 규칙 shared 경로도 packages 포함.
+- 시험: t_orch_roles 점검 10가지(지시문, 한도, 3건, 원장, 7일 키, 간격, 미룸, JSON 없음, 끔, 화면 자료), 담당자 자동, 상한, 세로 줄 순서(10:33 ALL PASS). t_webview_syntax 세로 줄, 작업 넣기 없음.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) PM Role 추가, 여러 Role 에 걸친 작업 = PM 이 나눠 넣음 (2026-12-08 10:24)
+- 사용자(2026-12-08): 'PM Role 을 추가하고 여러 Role 에 걸친 작업이면 PM이 먼저 읽고 Role 별로 나눠 넣게', 'PM Role 은 컨설턴트 다음에 배치'. orch-roles ROLES 2번째 pm(PM). 쓰기 Doc/VMO_ROLES/pm/ 만, 직접 소스 수정 없음.
+- 자동 배정(route): routeAll 로 걸리는 실행 역할을 셈. 2개 이상 = pm, 1개 = 그 역할, 없음 = 컨설턴트. ROUTE 순서로 맞춘 낱말은 지운 뒤 다음 역할을 봄('SQL 인젝션' = 보안만). 경로가 있으면 파일 하나에 역할 하나(처음 맞는 역할)로 셈(nscm-fe/src/shared/x.tsx = Solution 만). dbeng 낱말 '배치 PKG' 를 앞으로.
+- PM 실행(pmSplit): 읽기 전용(Read, Glob, Grep, Skill) 나누기 JSON {summary, tasks:[{role, title, text, after}]}, 12건 이하. 하위 작업 = from pm, parent, after(앞 작업 id). 잘못된 role 또는 pm 은 글로 다시 배정. PM 작업 상태 split(나눔).
+- schedule: after 의 앞 작업이 done 이 아니면 '앞 작업 대기', fail, stop, hold 면 hold(보류, 다시 단추). syncPm: 하위 작업 모두 끝 = PM done(끝 n/n), 하나라도 끝나지 못하면 fail.
+- 화면: 작업 넣기 선택 상자에 PM(Consultant 다음), 하위 작업 앞 'PM' 표지, split, hold 색, hold 다시 단추. 컨설팅 role_tasks 안내에 pm, orch-dict pm 항목.
+- 시험: t_orch_roles PM 배정, 나누기, 앞 작업 대기, 차례 수행, 완료 3/3, 앞 작업 실패 = 보류와 PM 실패, 나누기 결과 없음 = 실패(10:24 ALL PASS). t_webview_syntax PM 표시.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) Role 표시 순서 (2026-12-08 10:19)
+- 사용자(2026-12-08): 'Role Tab 에서 Role 별 순서 표기시 컨설턴트, DBA, DB엔지니어, 보안전문가, Solution 엔지니어, FE엔지니어 순'. orch-roles ROLES 배열 순서 변경(Role 탭 카드, 상황판 Role 줄, 작업 넣기 선택 상자, Role 탭 설명 같은 순서). 자동 배정 규칙(ROUTE) 순서는 그대로.
+- 시험: t_orch_roles 순서 검사(ROLES, view), DB 엔지니어 검사를 순번 대신 키로. t_webview_syntax 선택 상자 순서.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) Role 추가 Security Specialist(보안전문가) (2026-12-08 10:18)
+- 사용자(2026-12-08): 'Role 에 보안전문가가 누락되었네요. 보안전문가 role 도 추가해주세요'. orch-roles ROLES 6번째 security(ko 보안전문가, en Security Specialist). 맡는 일 = 비밀값(비밀번호, 토큰, .env, 접속 정보) 노출, 권한 확인(메뉴 권한, URL 직접 접근, 저장 권한), SQL 주입, XSS, 입력 검증, 의존 패키지 취약점, Claude 실행 권한, hook, settings 우회, git 에서 받는 스킬 파일 점검. 쓰기 범위 Doc/VMO_ROLES/security/ 만(소스, 설정, hook 수정은 해당 역할이나 개선안 승인으로). 비밀값 원문은 결과에 옮기지 않음. 시작 스킬 security-review, systematic-debugging.
+- 배정 규칙 맨 앞에 security(보안, 취약, 비밀번호, 토큰, .env, 인증, 권한 우회, XSS, CSRF, SQL 인젝션, CVE, 암호화, 유출). SQL 주입 글이 DBA 로 가지 않음.
+- orch-skills: Claude Code 기본 제공 스킬(security-review, code-review, simplify, init)은 폴더가 없어도 설치됨으로 봄.
+- 화면: 작업 넣기 선택 상자, Role 탭 설명에 Security Specialist. 컨설팅 role_tasks 안내에 security 추가. orch-dict RL 항목 추가.
+- 시험: t_orch_roles 역할 6개, 보안전문가 쓰기 범위, 배정 4가지 검사 추가. t_webview_syntax Role 이름 6개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) Role 이름 영문 (2026-12-08 10:17)
+- 사용자(2026-12-08): '각각의 Role 명칭도 영문으로'. 화면 이름 = Consultant, DBA, Solution Engineer, FE Engineer, DB Engineer(언어 설정과 관계없음). orch-roles ROLES en 값 대문자 맞춤, orchestra.js roleName = en, 상황판 Role 줄, Role 카드, 작업 넣기 선택 상자(Auto 포함), Role 탭 설명, workbench 스킬 승인 팝업 제목 'VMO Role <이름>'. 역할 맡는 일(duty) 설명과 지시문은 한국어 유지.
+- test/t_webview_syntax Role 이름 영문 검사 추가.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 새 대화로 옮기기 = 새 대화 제목을 이전 제목 뒤 번호로 (2026-12-08 10:14)
+- 사용자(2026-12-08): '새대화 옮기기 실행 시 새롭게 생성된 대화의 명칭을 "새로운 대화이어가기" 가 아닌 기존 대화면에서 2, 3 과 같이 연속됨으로'. 데스크톱 새 대화 링크(code/new)는 제목 값을 받지 않음. orch-longsess handover 첫 줄에 새 세션이 mcp__ccd_session_mgmt__set_session_title(session_id "self") 로 제목을 바꾸는 지시 추가(데스크톱만). 제목 = 원문 기록의 마지막 custom-title(없으면 ai-title).
+- nextTitle: 'VM 작업' → 'VM 작업 2', 'VM 작업 2' → 'VM 작업 3', 'VM 기능개선3' → 'VM 기능개선4'(한글 바로 뒤 번호), 'SCP0104' → 'SCP0104 2'(영문 바로 뒤 숫자는 화면 ID). 10:13 이 대화 제목 확인 = get_session 'VM 기능개선3', 원문 기록 custom-title 'VM 기능개선3' 같음.
+- test/t_longsess 제목 지시, nextTitle 7가지 검사 추가.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 탭 글자 영문 · Role 탭 위치 Overview 다음 (2026-12-08 10:10)
+- 사용자(2026-12-08): 'VMO 에 Tabpage은 영문으로 보이도록 해주세요. 역활은 Role 로 명시하고 상황판 다음에 보이도록 위치 이동'. orchestra.js 탭 글자 = Overview, Role, Issues, History, Agent, Dictionary, Log, 하위 탭 Events, Fixes, Health(언어 설정과 관계없음, 마우스 설명은 언어 따름). 순서 Overview → Role → Issues.
+- test/t_webview_syntax 탭 순서, 탭 글자 검사 갱신. test/t_orbit_ask 를 다른 작업이 넣은 긴 대화 단추(longBtns: 보류, 지우기, 새 세션, longAct)에 맞춤: 단추 순서 go, snooze, clear, new, go, later, 보류 = orch:longSnooze.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 역할 담당자 5종 · 역할 탭, 상황판 역할 줄 · 보완 탭(사건, 개선안, 자가진단 묶음) · 큰 그림 점검 중단 · 컨설팅 범위 VM 한정 (2026-12-08 10:03)
+- 사용자(2026-12-08): VMO 에 역할 부여(컨설턴트, DBA, Solution 엔지니어, FE 엔지니어, DB 엔지니어), 역할별 스킬 축적과 git 스킬 받기, 간단한 작업은 바로, 플랜 필요 작업은 BATCH JOB, 담당자 수 확장. 결정 D1 한도 90% 이상 = 역할 작업 전부 멈춤, D2 DB 엔지니어 = DB 배치(스케줄러 JOB, 배치 PKG). 플랜 Doc/VMO_ROLES_PLAN_20261208.md.
+- orch-roles.js(새 파일): 역할 원장(harness orch.roles 덮어쓰기), 작업 큐 .vibe/orch/roles/<역할>/tasks.json(RT id), 담당자 풀(역할별 담당자 수, 전체 roleMaxTotal 4, 같은 파일 작업 동시 실행 안 함), 읽기 전용 분류(Skill, Read, Glob, Grep) 뒤 small 은 바로 수행, batch 는 orch-batch.request(role 포함)로 이관, 쓰기 범위 밖 수정 기록, 컨설팅 결과 role_tasks 를 역할 큐에 넣음. 실행 이름 role_<id>_c, role_<id>_x 는 에이전트 중지(orch-agent stop)로 멈추지 않고 stopWave 로만 멈춤.
+- orch-skills.js(새 파일): 역할 스킬 원장 .vibe/orch/roles/<역할>/skills.json(have, need, cand). 같은 부족 지식 2번 이상이면 npx skills find(역할당 60분에 1번), 허용 출처(SOURCES + ~/.agents/.skill-lock.json 출처)는 자동 설치, 그 밖은 승인 대기(VM 팝업, 역할 카드 설치/거절 단추). 실제 npx skills add 받기는 이 세션에서 실행하지 않음(미확인).
+- 사용자(2026-12-08): '큰그림 점검의 경우에 컨설팅 업무에 포함되므로 큰그림 점검은 하지 않도록'. orch-vision run() 첫머리에서 건너뜀(harness orch.visionRetired false 일 때만 실행). 컨설턴트 맡는 일에 큰 그림 점검 이어받기 적음.
+- 사용자(2026-12-08): '컨설팅 업무라고 해서 vm 솔루션과 너무 동떨어진 컨설팅 내용을 이야기 하면 안됩니다'. orch-consult PERSONA 와 컨설턴트 역할 지시문 = VM(VIMOBIT) 솔루션 안 주제만, 일반론 금지.
+- 사용자(2026-12-08): 'vmo 에도 역활별 업무진행이 한눈에 보이도록'. orchestra.js 상황판 역할 줄(bRole: 역할별 담당자 수, 진행, 대기, 완료, BATCH, 실패, 승인 대기), 역할 탭(역할 카드 5개: 담당자 수 +/-, 스킬, 최근 작업 10건 중지/다시/Log, 작업 넣기). workbench.js wb.postRoles(바뀌면 0.5초 묶음, 보이는 동안 5초), 메시지 orch:roleAdd, roleWorkers, roleTask, roleSkill, roleLog. ORBIT 객체 16개(역할 추가), 음성 낱말 역할, 담당자, role.
+- 사용자(2026-12-08): 'vmo 의 사건, 개선안, 자가진단을 하나의 Tabpage 아래에 3개의 tabpage 로 모아주세요'. 위 탭 = 상황판, 보완, History, 역할, 에이전트, 사전, Log. 보완 탭을 누르면 마지막으로 본 하위 탭(웹뷰 상태 fixLast)을 열고, 하위 탭 줄(fixSub)은 보완 탭일 때만 보이고 ORBIT 모드에서는 숨김. 보완 탭 건수 = 사건, 개선안, 자가진단 건수 합. show('inc'|'prop'|'self') 와 ORBIT 객체 이동은 종전대로.
+- orch-dict RL 묶음(역할 키, RT 상태, roleMaxTotal, roleWorkerMax, skills.json, 보완 탭) 추가.
+- 시험: t_orch_roles 29, t_orch_skills 15, t_webview_syntax 122(탭 순서, 하위 탭, 역할 화면 검사 갱신), t_orch_orbit(객체 16개, 탭 6 + 묶음 1 + 하위 3, 점프 로봇 Enter 검사의 줄 끝 CRLF 허용), t_orch_vision 50, t_orch_dict ALL PASS. 전체 run_all 09:39~09:45 = 파일 254/257, FAIL 5건 중 t_orch_orbit 3건은 위 갱신으로 PASS. 남은 FAIL: t_spec_ctx(vibe-ctx.js 08:07 수정으로 반환 키 35개, 이번 작업 밖), t_vm_intro(사내 ZIOUI1 접속이 로그인 단계에서 응답 없음, 10:00 sqlplus 도 45초 응답 없음).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMA, VMU 창 실행은 AI 한도 넘어도 실행 · 멈출 때 실행 시간 멈춤 · ORBIT 승인 팝업 · 옮기기 프로젝트 (2026-12-08 07:47)
+- 사용자(2026-12-08): '체인 단계, 메뉴 실행, 이어하기 - 실행 입니다.' → 07:32 항목의 '체인, 메뉴, 이어하기 멈춤'을 바꿈. workbench.js askClaudeCore 조건 = 창(headless, orch 아님)이면 출처(입력, 체인, 메뉴, 이어하기, 재로그인 재전송)와 관계없이 실행. 창 없는 실행(VMW, BATCH JOB 러너), VMO 는 멈춤. PC 메모리 부족 멈춤 유지.
+- 사용자(2026-12-08): 'vma 창에서 실행중인 프롬프트의 경우에도 지금 멈춰있으면 그대로 중지되도록 해주고, 실행 시간이 올라가고 있는데 실행중이면 실제로 실행되도록'. 원인: 한도로 멈출 때 사용자 글(chat user)을 보내 화면 실행 칸(newRun)을 열고 끝 신호를 보내지 않아 실행 시간이 계속 올라감. 07:21:31 사건 ai.limit 'VMU#1'(이전 코드). 멈출 때 claude end(code 없음 = 중지 표시, by limit)를 보냄.
+- 사용자(2026-12-08): '옮기기 등 사용자 승인 대상의 경우 올빗 모드에서도 팝업으로 사용자 승인 받도록'. orchestra.js jvAsk: ORBIT 모드(body.jv)에서 새 긴 대화(옮기기), 사람 확인 필요(bNeed) 건을 팝업으로 띄움. 단추 = 새 대화로 옮기기(orch:handover, 일반 모드 단추와 같은 값) 또는 사건 보기(ORBIT 사건 객체), 나중에, 모두 나중에(Esc). 나중에 고른 건은 웹뷰 상태 jvAskSeen(300개)에 남겨 다시 띄우지 않음. 일반 모드로 바꾸면 닫힘. orch-orbit.js setMode 가 jvAskCheck 부름.
+- 사용자(2026-12-08): '방금의 경우에도 vmo 에서 옮기기 클릭 시 samwon_partnerERP 가 나왔습니다', '현재 선택된 프로젝트가 그대로 옮겨주기의 프로젝트에도 선택되면 됩니다'. 확인: Claude 18.35363 app.asar code/new 가 넘기는 값 = q, folder, file, environment, runner_pool. 프로젝트(사이드바 group_by project = 세션 작업 폴더)를 고르는 값 없음. 07:33 넘겨주기 문서 프로젝트 폴더 = C:\Projects\NSCM(링크 folder 같음)인데도 SAMWON_PartnerERP 로 열림. orch-longsess handover o.desktop = 첫 줄에 '이 세션 작업 폴더가 <원래 대화 첫 cwd> 가 아니면 먼저 mcp__ccd_directory__change_directory 로 옮김' 추가(데스크톱만, VS Code, VMA 없음).
+- 시험: t_copilot_lm ⑤ 17건, t_orbit_ask 17건(새 파일), t_longsess 3건 추가, t_ai_gate 검사 범위 3000자. 전체 시험 253/253, PASS 6413, FAIL 0(07:47).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMA, VMU 에서 사람이 입력한 글은 AI 한도 넘어도 실행 (2026-12-08 07:32)
+- 사용자(2026-12-08): 'vma 에서 주간 한도가 90%가 넘어도 사용자가 입력한 프롬프트는 실행이 되어야 합니다. 90% 넘어 때 실행 불가는 vmo 의 자가진단 및 자기보완, batch job 등에 대해서 입니다.'
+- workbench.js askClaudeCore: hmeta.source 'prompt' 이고 창 없는 실행(headless), VMO(orch) 가 아니면 상한을 넘어도 실행. 채팅에 '사용자가 입력한 요청이라 실행합니다' 안내 1줄, 사건 기록 ai.limit allowed true. PC 메모리 부족 멈춤은 사람 입력도 유지.
+- 멈춤 유지: 체인 단계(chain), 메뉴(menu), 이어하기(resume), 창 없는 실행, VMO, ai-gate.js 를 쓰는 VMO 자가진단, 보완, BATCH JOB, 큰 그림, 컨설팅, repair-loop, e2e-judge. 사건 기록 창 이름 = VMA#n 또는 VMU#n.
+- 시험: t_copilot_lm ⑤ 9건(VMA, VMU 사람 입력 실행 · 메모리 부족 멈춤 · 체인, 메뉴, 창 없음, VMO, 이어하기 멈춤 · 상한 안 넘으면 체인 실행) + ④ 구조 검사 갱신. t_ai_gate 검사 범위 1500 → 3000자. 전체 시험 252/252, PASS 6387, FAIL 0(07:31).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 시험 실행기 사람용 출력에서 RESULT JSON 줄 뺌 (2026-12-08 07:01)
+- 사용자(2026-12-08): '토큰을 아끼기 위해서 할수 있는 보완 있으면 더 찾아주세요.'
+- 실측(12-08 06:51~06:55, 지난 7일 세션 기록 2,569개): 도구 결과가 뒤 응답에서 다시 읽힌 양(결과 글자 x 뒤 응답 수 / 3.5) 데스크톱 819M, VM 실행(sdk-cli) 473M, VS Code 255M. run_all 명령 결과 997건 29.7M, 그중 500자 넘는 줄이 든 결과 111건 22.4M(사람용 출력 끝 RESULT JSON 한 줄).
+- test/run_all.js: --json 이 없으면 RESULT JSON 을 %TEMP%/vm_run_all_result_<폴더 해시>.json 에 쓰고 'RESULT_FILE <경로>' 1줄만 출력. 파일별 OK/FAIL 줄, 실패 첫 줄, 예외 끝줄, PAR, 합계 줄은 그대로. --json(자가진단 S2, 반영 게이트 rerunTests)은 종전대로 RESULT <JSON>. 파일 쓰기 실패 = 종전 출력.
+- 전체 시험 출력 40,895바이트(20:50, 252파일) → 9,784바이트(07:00, 252파일).
+- 시험: t_run_all_changed, t_run_all_par = RESULT 또는 RESULT_FILE 을 읽는 resultOf. 통과 때 내부 출력 끝 300자를 찍던 검사는 실패 때만 찍음(내부 'FAIL t_b.js' 줄을 실행기가 실패로 읽음, 06:57 실측). t_run_all_errtail 2건 추가(사람용 = RESULT 줄 없음, 파일 내용 = --json 파일 목록과 같음 / --json = 종전 RESULT). 전체 252/252 PASS 6378 FAIL 0(07:00:04).
+- user-settings.json 수정 시각 2026-12-07 20:58:46: 이번 시험 시작(06:56) 전에 바뀜. 바꾼 쪽 미확인.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 새 대화로 옮길 때 이전 모델, 같은 프로젝트 이어받기 (2026-12-07 20:51)
+- 사용자(2026-12-07): '새로운 대화로 옮겨받기 했을 때, model 은 이전 Model 을 그대로 이어 받도록 해주세요. 클로드 데스크탑의 경우에는 프로젝트도 동일 프로젝트로 자동선택 되도록 해주세요.'
+- 확인(12-07): Claude 18.35363 app.asar claude://code/new 처리부가 넘기는 값 = q(prompt), folder, file, environment, runner_pool, ssh. 모델 값 없음. anthropic.claude-code 2.1.337 /open = prompt, session 만, 패키지 설정에 모델 키 없음. 링크로 모델을 정할 방법 없음.
+- 프로젝트 원인: 링크 folder 에 기록 마지막 응답의 cwd 를 넣었음. 0af975be 기록 끝 3MB cwd = C:\Projects\NSCM\tools\VibeManager 380줄, /c/Projects/NSCM/tools/VibeManager 132줄 등(대화 중 cd 로 바뀜, git-bash 형태 섞임).
+- orch-longsess.js handover: folder = 세션 첫 cwd(winPath 로 /c/x → C:\x), model = 마지막 본 세션 응답 message.model(<synthetic> 제외). 문서에 '- 모델', '- 프로젝트 폴더' 줄. 첫 줄(새 대화 입력칸 글)에 '이전 대화 모델 X. 이 세션 모델이 다르면 다른 일보다 먼저 set_session_model(self) 로 바꿈(도구가 없으면 사용자에게 /model X 입력을 요청)'. keepModel false = 안내 뺌(VMA, VMU 는 창 모델 설정이 새 세션에도 그대로).
+- workbench.js orch:handover: 데스크톱 folder = 넘겨주기 첫 cwd, 없으면 마지막 cwd(winPath), 있는 폴더만. 알림 글에 프로젝트, 모델 표시.
+- 한계: 새 대화 첫 응답은 앱 기본 모델로 시작하고, 모델 바꾸기는 그 뒤 요청부터 적용됨. 앱이 바꿀지 물으면 사용자가 허용해야 함.
+- 실데이터(20:50): 0af975be 기록 → model claude-opus-5-5, folder C:\Projects\NSCM, 첫 줄 322자.
+- 시험: t_longsess 55건. 전체 252/252 PASS 6376 FAIL 0(20:50:10). user-settings.json 수정 시각 17:16:09 그대로. 데스크톱에서 실제로 프로젝트가 선택되는지는 VS Code 창 다시 로드 뒤 확인 필요.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 긴 대화 알림에 VMA, VMU 세션 포함 (2026-12-07 20:43)
+- 사용자(2026-12-07): 'vma도 포함'
+- 실측(12-07 20:33, orch-tokwatch check 24시간): VM 실행 세션 8개 맥락 합계 439,757,669토큰 중 VMA 한 세션(d352ef74, 응답 2,017번)이 437,767,593토큰. 긴 대화 알림은 데스크톱, VS Code 세션만 봤음.
+- orch-longsess.js scan(o.vm = [{ session, win, title, wb }]): 열린 VMA, VMU 창이 이어 쓰는 세션은 entrypoint 와 기록 시각에 관계없이 맥락을 봄(다음 글이 그 맥락을 다시 읽음). 결과 entrypoint 'vm', win(VMA, VMU), wb(창 번호), title(창 이름 또는 화면 ID). parseTail 은 사람 세션 여부를 human 으로 돌려줌.
+- workbench.js longVm(): 열린 창 중 VMO 창, 창 없는 실행을 뺀 세션 목록. 1분 주기 scan 과 넘겨주기 뒤 scan 에 넘김.
+- workbench.js orch:handover(entrypoint vm): 넘겨주기 문서 작성 → 그 창을 새 세션으로 바꿈(저장한 세션도 비움) → 입력칸에 이어받기 글 채움 → 창 앞으로. 보내기 = 사람 승인. 응답 중이면 하지 않고 안내. 창이 없거나 세션이 그 사이 바뀌면 안내.
+- orchestra.js paintLong: VM 세션 줄은 'VMA' 또는 'VMU' + 창 이름. 단추 메시지에 wb.
+- 시험: t_longsess 49건(VM 7건 추가). 전체 252/252 PASS 6370 FAIL 0(20:41:38). user-settings.json 수정 시각 17:16:09 그대로. VMA 창에서 단추를 누르는 실제 동작은 VS Code 창 다시 로드 뒤 확인 필요.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 긴 대화 알림: 새 대화로 옮긴 세션은 VMO 알림에서 뺌 (2026-12-07 20:11)
+- 사용자(2026-12-07): 'vmo에서 새대화로 옮기기 이후 옮겨 졌는데 vmo 는 그대로 남아 있습니다.'
+- 원인: orch-longsess.js scan 이 최근 120분 안에 바뀐 기록 중 맥락이 기준을 넘은 세션을 그대로 올림. 옮긴 사실을 남기는 곳이 없었음.
+- orch-longsess.js markMoved, readMoved: .vibe/orch/handover/moved.json = { 기록 파일: { size, at } }. scan(o.vibeDir) 은 옮긴 뒤 기록 크기가 그대로인 세션을 뺌. 이전 대화를 다시 써서 크기가 바뀌면 다시 알림. 7일 지난 줄, 없는 파일 줄은 기록할 때 지움.
+- workbench.js orch:handover: 새 대화 링크가 열리면 markMoved 뒤 longSess 를 바로 다시 보냄(1분 주기 대기 없음). 1분 주기 scan 도 vibeDir 넘김. 링크가 안 열리면 기록하지 않아 알림 유지.
+- 시험: t_longsess 42건(옮김 5건 추가). 전체 252/252 PASS 6363 FAIL 0(20:08:48, t_orch_wave 동시 실행 실패 1건은 혼자 다시 돌려 통과). user-settings.json 수정 시각 17:16:09 그대로. VMO 실제 화면 확인은 VS Code 창 다시 로드 뒤.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 토큰 낭비 추가 보완, VMO 자가진단 S17 토큰 낭비 감시 (2026-12-07 18:56)
+- 사용자(2026-12-07): '현재 이외에도 토큰을 낭비하는 부분이 있는지 찾아서 보완해주세요. 그리고 VMO 의 기능에 토큰이 낭비되는지 모니터링 하고 낭비 요소가 있으면 보완하는 기능도 추가해주세요.'
+- 실측(12-07 18:46, 지난 7일 세션 기록 1,455개 2.12GB): 같은 개선안 반복 반영 86개 안 299번 601M 토큰(가장 큰 20261204230921_SELF 32세션 112.7M, 12-04 23:40~12-05 10:18 묶음 끝 게이트 되돌림 → 재승인 반복. 12-05 EARLY_REVERT_MAX 로 이미 고침, 12-05 11시 뒤 3번 넘은 안 1건). 2만 자 넘는 도구 결과 870건, 뒤 응답이 다시 읽은 추정 389M 토큰(pbscript.js 31번, csharp-winforms/pack.json 26번, open_proposals.md 23번 등). 편집 없이 끝난 반영 세션 77개 67.6M. 같은 호출 반복 215번. 중간 캐시 끊김 222번 44.6M(사람 세션 181번, 60분 넘는 대기, 모델 바꿈, 압축).
+- run-rule 4-2, 10_RULES_KEEP A-13 4-2: 2만 자 넘는 JSON, CSV, md 원장은 필요한 키, 행만 뽑음. 큰 명령 출력은 파일로 받고 필요한 부분만. 이미 받은 결과는 그 사이 편집이 없으면 다시 부르지 않음.
+- 새 orch-tokwatch.js + orch-selfcheck.js S17 '토큰 낭비'(가벼운 점검, 스캔 60분 간격, worker). 최근 24시간 VM claude -p 기록에서 T1 같은 안 반복 반영(4세션 넘으면 실패), T2 큰 결과 반복(5번 이상, 다시 읽은 추정 1천만 토큰 이상 실패), T3 편집 없는 긴 반영 세션(8개 실패, 3개 경고), T4 같은 호출 반복(20번 경고), T5 중간 캐시 끊김(10번 경고). 실패 항목 = R12 사건 → VMO 진단 → 개선안. 항목 글에 '작업, 검사, 결과를 그대로 두고 읽는 양과 반복만 줄임'. 하루 합계 .vibe/orch/tokwatch/daily.jsonl(전후 효과 비교). 기준 키 harness.json orch.tok*, 끄기 orch.tokWatchEnabled false. orch-dict S17 설명.
+- 7일 창 시험 실행(18:5x): T1 7건(위 반복 안), T3 39개, T2 실패 1 경고 32, 소요 7.3초. 24시간 창: 경고 2건(같은 호출 334번, 캐시 끊김 16번), 실패 0, 1.0초.
+- 하지 않은 것(결과가 달라질 수 있어 뺌): VMO 세션의 CLAUDE.md, MEMORY.md 지시(세션당 약 25K 자), 스킬 목록(약 24K 자) 빼기(--bare 는 hook 과 CLAUDE.md 를 끄고, --disable-slash-commands 는 VMO 가 쓰는 스킬을 끔). --exclude-dynamic-system-prompt-sections 는 시험 결과 두 번째 호출 cache_creation 12,356 으로 기본과 같아 넣지 않음.
+- 시험: 새 t_tokwatch(20건). 전체 252/252 PASS 6356 FAIL 0(18:55:52). user-settings.json 수정 시각 17:16:09 그대로. S17 화면 표시와 사건 연결은 VS Code 창 다시 로드 뒤 확인 필요.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 긴 대화 단추 = 넘겨주기 문서 + 새 대화 열기를 한 번에 (2026-12-07 18:27)
+- 사용자(2026-12-07): '새대화 열기와 옮기기가 사람이 승인해야 하면 그 시점에 자동으로 할 수 있는 일과 옮기기가 동시에 진행되는 것이 맞는 것 같습니다.'
+- VMO 단추 이름 '넘겨주기 만들기' → '새 대화로 옮기기'. 1번 누르면 넘겨주기 문서를 만들고, 같은 앱에 새 대화를 열어 이어받기 글을 채움. 글을 보내는 것이 사람 승인(앱이 자동으로 보내지 않음). 이전 대화는 닫지 않음.
+- orch-longsess.js openLink: 데스크톱 = claude://code/new?folder=<작업 폴더>&q=<글>(Claude 18.35363 설치본 app.asar 처리부 확인, 글 14,336자까지), VS Code = <창 scheme>://anthropic.claude-code/open?prompt=<글>(anthropic.claude-code 2.1.337 handleUri 확인, 새 탭에 글 채우고 '보내기 전 확인' 안내). parseTail 이 작업 폴더(cwd)도 읽음.
+- workbench orch:handover: vscode.env.openExternal(문자열 링크, 안 되면 Uri). 못 열면 문서 첫 줄을 붙여 넣으라고 안내.
+- 시험: t_longsess 37건. 전체 251/251 PASS 6338 FAIL 0(18:27:14). 데스크톱 링크: 18:25:37 데스크톱 세션 안 PowerShell 에서 연 것은 안 뜸(앱 하위 프로세스에서 연 경우, 원인 확인 못 함). 사용자 터미널에서 folder 없는 링크, folder 있는 링크 둘 다 새 대화 입력칸에 글이 뜸(사용자 확인 12-07). VMO 는 VS Code 에서 openExternal 로 열어 사용자 터미널과 같은 경로. VS Code 링크 실제 열기는 미시험.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 토큰 보완 1~6(작업, 검사, 결과는 그대로, 읽는 횟수와 응답 수만 줄임) (2026-12-07 18:17)
+- 사용자(2026-12-07): 'VMO 의 감시를 통한 자체개발과 BATCH JOB 등 모든 작업에서 토큰을 아끼기 위하여 할 수 있는 작업이 있으면 추가', '토큰을 아끼기 위해서 작업을 스킵하거나 결과가 달라지면 안됩니다'. 보완 목록 6건 전부 승인.
+- 실측(12-07 17:56까지 7일, ~/.claude/projects 기록): 전체 10.18B 토큰, 캐시 읽기 97.3%. 사람 세션 약 66%(한 세션 3.61B, 응답 9,330번, 평균 맥락 386K). VM claude -p 1,433세션 3.27B. vm-orchestra.md Read 215번, workbench.js Read 248번. VM AI 응답 26,173번 중 17,300번이 도구 1번.
+- 1 .claude/hooks/attach-context.ps1(백업 attach-context.ps1.bak_20261207): 같은 대화에서 이미 전문을 붙였고 내용 해시가 같은 룰은 다시 붙이지 않고 ALREADY-ATTACHED 줄로 이름만 적음. 상태 = %TEMP%\claude-attach-context\<세션>.json. 압축(compact_boundary)이나 기록 축소 때 처음부터 다시 붙임. 오류 때 전부 붙임. 모의 기록 시험 1번째 118,523바이트, 2번째 29,538바이트, 압축 뒤 118,523바이트. check-rules-read 통과 유지.
+- 2 긴 대화 알림: 새 orch-longsess.js. 맥락(마지막 응답 input + cache_read + cache_creation)이 harness.json orch.longSessTokens(기본 300000, 0 = 끔)를 넘은 데스크톱, VS Code 세션을 VMO 상단 bLong 칸에 알림. 1분마다, 창이 보일 때만, 최근 120분 기록 끝 1MB 비동기 읽기. '넘겨주기 만들기' 단추 = AI 호출 없이 기록에서 사람 요청(압축 뒤 먼저), 마지막 압축 요약, 작업 목록 진행, 고친 파일, 마지막 답변, 원문 경로를 .vibe/orch/handover/<세션 8자>_<시각>.md 로 만들고 엶. 옮길지는 사람이 정함. 실측: 이 세션 기록 314,706,120바이트에서 1.7초, 문서 159,834바이트.
+- 3 orch-agent.js runClaude: 글에 .claude/agents/vm-orchestra.md 가 있고 새 세션이면 --append-system-prompt-file 로 전문을 넣고 '다시 Read 하지 않음' 안내. 시험 호출 1턴 73,292토큰, Read 없이 답함.
+- 4 새 code-map.js: 큰 소스의 함수, 클래스 줄 범위(시작-끝 종류 이름). run-rule 4-1, 10_RULES_KEEP A-13 4-1 = 그 범위만 Read, 범위 밖이 필요하면 더 읽음.
+- 5 run-rule 4, 10_RULES_KEEP A-13 4: 서로 결과를 기다리지 않는 Read, Grep, Glob, 조회 Bash 는 한 응답에 묶음.
+- 6 시작 비용 재고: 기본 64,387토큰, --strict-mcp-config 64,387(MCP 0), --disable-slash-commands 67,922. 뺄 것 없음, 변경 없음.
+- 시험: 새 t_longsess(32건). 전체 251/251 PASS 6333 FAIL 0(18:17:27). user-settings.json 수정 시각 17:16:09 그대로. 효과(전후 토큰)는 미측정, 같은 집계 스크립트로 며칠 뒤 비교.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 메뉴 'Overview & Reports' → 'VM 모듈'(VMO, VMW, VMU, VMA 4개), 이관 기준 = 진행 현황 아래 (2026-12-07 17:49)
+- 사용자(2026-12-07): '계정확인 과 DB 접속 확인, 환경 점검은 없어도 될 것 같습니다. 이관 룰셋, 조회조건 기준은 진행현황으로 이동', '새 AI 터미널 도 메뉴 삭제해주세요. VMO, VMW, VMU, VMA 까지 4개의 메뉴만 살아 있습니다. Overview & Reports 라는 이름을 하위의 메뉴에 맞춰서 변경'.
+- quick.json: 계정 확인(S7.probe), DB 접속 확인(S2.probe), 환경 점검(checkEnv), 새 AI 터미널(claudeNew) 메뉴 삭제. 명령과 단계 작업 정의는 남김. 그룹 이름 'VM 모듈'(영문 VM Modules), 항목 = VMO, VMW, VMU, VMA.
+- 새 그룹 '이관 기준'(area progress, 영문 Migration Standards) = 이관 룰셋, 조회조건 기준. 진행 현황 아래 '대조표, 리포트' 다음.
+- extension.js groupIcon, menu-view.js 레일 짧은 이름에 'VM 모듈' 추가(아이콘 🧭, 레일 VM).
+- 시험: t_vm_settings_env(VM 모듈 4개, 삭제 메뉴, 이관 기준), t_wb_free(그룹 이름). 메뉴 트리 실제 출력 = 화면 분석·생성·보완 | VM 모듈 | 서버 | Git | 진행 현황(전환 단계, DoD, 대조표·리포트, 이관 기준) | 환경설정. 전체 250/250 PASS 6301 FAIL 0(17:47:31).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) Overview & Reports 메뉴 정리, VMU FLOW 탭 = Log 오른쪽, VMO 상단 실행 중 글 숨김 (2026-12-07 17:39)
+- 사용자(2026-12-07): '+새창 메뉴는 삭제', '전환흐름대시보드는 하단 진행현황 내용으로 보이는데 필요 시 이동하거나 삭제', 'FLOW 진척의 경우 LOG 오른쪽에 표기', '계정 확인 의 경우 어떤 작업인지 확인', 'VMO 의 경우 제일 상단에 실행작업 목록은 안보이게. 지금의 경우 "실행 중 BATCH JOB 2/2 순차 진행"이 보이지 않도록', '대조표, 리포트 등의 메뉴도 진행현황 메뉴 아래로 이동', 'DB 접속확인이나 환경점검의 경우에도 어떤 작업인지 확인', '실행 기록 메뉴 삭제. 이와 유사한 큰 의미없거나 중복되는 기능의 메뉴는 삭제'.
+- quick.json Overview & Reports: 21 → 10개. 삭제 = 새 창(멀티), 전환 흐름 대시보드(진행 현황 > NSCM 전환 단계와 같은 단계 × 게이트 내용. 명령과 상태 표시줄 클릭은 남김), FLOW 진척(VMU 탭으로 옮김), Revision, Task History(VMU History 탭 하위 탭과 같음), 산출물 폴더(폴더 열기만), 실행 기록(runs.log 파일 열기).
+- 새 그룹 '대조표, 리포트'(area progress): 대조표, E2E 리포트, 대조표 검증 커버리지, Agent 게이트 집계. extension.js menuSections 가 이 그룹을 최상위에서 빼고 진행 현황 아래(전환 단계, DoD 뒤)에 붙임. 사이드바 트리와 VMU 메뉴가 같은 트리를 씀.
+- workbench.js: VMU 탭 줄 Log 오른쪽에 FLOW 단추(#flowGo). 누르면 FLOW 탭이 같은 자리(#dtabsR)에 열리고 단추 숨김, 탭 닫으면 단추 다시 보임. VMA 는 Log 가 없어 단추 없음. 열기 코드 flowTabUI 로 묶음(메뉴 flowtab, 단추 공용).
+- orchestra.js drawBusy: VMO 맨 위 #cbusy(실행 중 …) 늘 숨김. 글과 title 은 만들어 둠, 오늘 칩(aRunChip)은 그대로.
+- 확인 결과(바꾸지 않음): 계정 확인 = tools/E2E/probe-accounts.js, accounts.json·users.json 계정을 로컬 BE POST /user/login 으로 로그인해 accounts.json loginOk 기록(BE 기동 필요). DB 접속 확인 = tools/DbConn/probe.py, 등록 DB 접속 전부 열어 DB 이름·서버·스키마·SP 수 조회 뒤 Doc/db/probe_<날짜>.md. 환경 점검 = node·dotnet·python·git·claude 버전과 파서·하네스·Fact Pack 파일 유무를 .vibe/reports/env_check.md 로 씀.
+- 시험: t_wb_free(Overview, 진행 현황 3건), t_wb_project_head(FLOW 단추 3건, 탭 수에 #dtabsR 포함), t_wb_vma_style(Log, FLOW, 고정 상자 순), t_vm_settings_env(필터, 삭제 메뉴), t_orch_bjrun(#cbusy 숨김). 실제 menuSections 출력 확인. 전체 250/250 PASS 6299 FAIL 0(17:38:27).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) ORBIT 왼쪽 아래 BATCH JOB 칸 = 진행 중일 때만 (2026-12-07 17:07)
+- 사용자(2026-12-07): 'BATCH JOB 작업을 하고 있지 않을때는 올빗모드에서 왼쪽하단에 표기하지 않도록 해주세요.'
+- orchestra.js: 처음 html body.bjidle. paintBatch 가 진행 중 BATCH JOB(st, prog 있음)이면 bjidle 지우고, 없으면 붙임. 바뀌면 jvDockLater 로 왼쪽 칸 자리 다시 잡음.
+- orch-orbit.js: CSS body.jv.bjidle #jvDockBj 숨김. window.jvDockLater 노출. 가운데 구의 BATCH JOB 객체와 상황판 보기는 그대로.
+- 확인(미리보기 1800x1000): ORBIT 처음 숨김 → 진행 중 자료 paintBatch 뒤 보임 → 진행 없음 자료 뒤 다시 숨김. 지금 실행 중 칸은 보임 유지.
+- 시험: t_dblscroll_orbit 항목 1개 추가. 전체 250/250 PASS 6291 FAIL 0(17:06:55).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) ORBIT 은하 설정 바꾸면 열린 VMO 에 바로 적용 (2026-12-07 16:57)
+- 사용자(2026-12-07): '설정에서 은하의 최초 설정을 변경했을 때도, 현재의 설정이 바로 변경되도록 적용 해주세요.'
+- orch-orbit.js orbitCfg 받기: 은하 값이 직전 값과 다르면 jvSetGm 으로 바로 바꿈. 외계인만 바꾼 알림은 은하를 건드리지 않음(V 아이콘 더블클릭으로 고른 은하 유지).
+- vm-settings.js orbitGalaxy 설명: 'VMO 창을 다시 열 때 적용' → '열린 VMO 창의 은하도 바로 바뀜'.
+- 확인(미리보기 127.0.0.1:8764): 복합 → menu 알림 → 메뉴, obj 알림 → 항목, 순환으로 메뉴 고른 뒤 외계인만 끈 알림 → 메뉴 유지, both 알림 → 복합.
+- 시험: t_dblscroll_orbit 항목 1개 추가. 전체 250/250 PASS 6290 FAIL 0(16:57:18).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) ORBIT 외계인 끄면 로봇 잔상 남음 수정 (2026-12-07 16:54)
+- 사용자(2026-12-07): '오빗에서 설정에서 외계인을 사용안함으로 변경했을 때, 잔상이 그대로 남아 있습니다.'
+- 원인: orch-orbit.js hopStop 이 움직임과 말풍선만 멈추고 로봇(#jvHop)은 마지막 자리에 opacity 1 로 남김.
+- 수정: hopStop 에서 로봇 opacity 0, 그림 지움(pose 초기화), 말풍선 숨김, 남은 먼지(.jvHopDust) 지움. 다시 켜면 hopStart 가 태어남부터 그림.
+- 확인(미리보기 127.0.0.1:8764): 켬 상태 opacity 1, 그림 670자 → orbitCfg alien false 1.5초 뒤 opacity 0, 그림 0자, 말풍선 0, 먼지 0개, run false → 다시 켬 5초 뒤 opacity 1, run true.
+- 시험: t_dblscroll_orbit 에 hopStop 항목 1개 추가. 전체 250/250 PASS 6289 FAIL 0(16:53:01).
+
+## (판 번호 없음, VM 저장소 + Harness + 설치 폴더) 솔루션 이름 VIMOBIT (2026-12-07 16:46)
+- 사용자(2026-12-07): '솔루션 명칭을 VIMORBIT 으로 하고, 약어로 VM 은 그대로 사용. VM 시스템 전반에 VIBE MANAGER 로 되어 있는 모든 부분을 VIMOBIT 으로 변경. 아래의 의미도 내부적으로 보관.' 철자는 뒤 3곳과 뜻(VIBE + MANAGER + ORBIT)에 맞춰 VIMOBIT.
+- 바꿈: 사람이 읽는 이름 'Vibe_Manager', 'Vibe Manager' 와 문장 속 'VibeManager' 4곳 → 'VIMOBIT'(조사 맞춤). 52개 파일 247곳. 확장 표시 이름(package.json displayName), 명령 분류, 사이드바 머리글(build_vsix.py), 출력 창 이름, 알림 머리, 웹뷰 글, 프롬프트, 규칙 문서(rules/, CLAUDE.md, .claude/agents/vm-orchestra.md, .claude/skills), Harness 안내 글, doc_style.py 알림 머리 판별, vm_intro.py.
+- 유지: 확장 id marisoft.vibe-manager, vibeManager.* 명령·설정 키, ~/.vibe-manager, VIBE_MANAGER_HOME, 폴더 tools/VibeManager, 사용자 지시 원문 기록(user_rules.json, user_checks.json), 실행 hook 스크립트(.claude/hooks), 지난 변경 이력(CHANGELOG, WORKLOG, .bak).
+- BRAND.md 신규: 이름 뜻, 모듈 이름(VMO = VM Orchestra, VMW = VM Work, VMA = VM Agent, VMU = VM UI), 바꾸지 않는 내부 이름. orch-dict.js 사전에 VIMOBIT 항목.
+- 설치 폴더: 저장소와 이름 바꿈만 다른 31개 파일 확인 뒤 복사, orch-dict.js(사전 1줄 더함), BRAND.md 복사. 전체 시험 250/250 파일 PASS 6288 FAIL 0(16:45:38). 확장 표시 이름은 창 다시 로드 뒤 보임(미확인).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) ORBIT 캐릭터 표시, 처음 은하 = VM 설정 (2026-12-07 16:40)
+- 사용자(2026-12-07): '올빗모드에서 외계인 표기 여부도 설정에 추가, 최초 은하를 복합은하로 할지도 설정에서 선택.'
+- vm-settings.js EXTRA: orbitAlien(켜기/끄기, 기본 끔 = 종전 HOP_ON false 와 같음), orbitGalaxy(both 복합 은하 기본, obj 항목 은하만, menu 메뉴 은하만). 설정 화면 VM 설정 탭 'VMO ORBIT' 묶음.
+- orch-orbit.js script(cfg): window.JV_CFG 로 넘김. 처음 은하 = JV_CFG.galaxy(V 아이콘 더블클릭 순환은 그대로), 점프 캐릭터(VM 로봇) = JV_CFG.alien. orchestra.js 가 VM 설정 값으로 부름.
+- 캐릭터 표시를 바꾸면 extension.js 가 열린 VMO 창에 orbitCfg 를 보내 바로 켜고 끔(workbench.postOrch). 처음 은하는 VMO 창을 다시 열 때 적용.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 빈 공간 더블클릭 = 맨 밑 ↔ 맨 위 스크롤 (2026-12-07 16:40)
+- 사용자(2026-12-07): 'VM의 모든 창에서 바탕화면이나 객체가 없는 빈공간을 더블클릭 했을 때, 현재의 스크롤이 맨 밑이 아니면 맨 밑으로 이동, 맨 밑에서 더블 클릭시에는 VSCROLL 을 제일 상단으로.' 보충 'VMA, VMU 의 경우에는 CONSOLE 창의 빈공간, VMO, VMW 의 경우에는 바탕화면이나 BOARD 외 공간.'
+- dblscroll.js 신규. tiptheme.inject 가 VM 웹뷰 전부(VMO, VMW, VMU, VMA, 사이드바 메뉴, 프롬프트, 설정, 이력, 흐름, 현황판)에 넣음. 마법사, 스킬 창(vm-wizard-panel.js)도 tiptheme.inject 를 거치게 바꿈.
+- 빈 공간 판정: 단추, 입력칸, 링크, 표 행/칸, 목록 항목, 그림, 분할 막대(role=separator), tabindex, data-nodbl 안이 아님 + 누른 점 아래 글자 없음 + 테두리나 배경 있는 상자(카드) 안이 아님(스크롤 영역 넓이 절반 이상 상자는 바탕으로 봄) + 다른 더블클릭 처리 없음. 맨 밑 판정 = 남은 높이 4px 이하. 스크롤 영역이 없는 곳은 동작 안 함.
+- VMU, VMA: #chat(Console)에 data-dbl-area. 그 안에서만 동작하고 Console 만 움직임. VMO, VMW: 바탕과 카드 밖 빈 공간.
+- 미리보기 확인(실제 orchestra, jobs, workbench html, 16:3x): VMU Console 빈 곳 = 맨 밑 → 맨 위(scrollTop 2106.7 → 0) → 맨 밑(2106.7), 글자, 입력칸, 위 탭 줄 = 동작 없음. VMO 카드 안 = 동작 없음, 카드 사이 바탕 = 맨 밑(0 → 58.7). VMW 빈 본문(스크롤 없음) = 동작 없음.
+- 시험: t_dblscroll_orbit.js 신규, t_hist_console.js, t_orch_orbit.js, t_vm_settings.js 기대값 갱신. 전체 시험 250/250 파일 PASS 6288 FAIL 0(16:35:37). VS Code 실제 창은 다시 로드 뒤 확인 필요(미확인).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 메뉴 이름 VM Source Backup (2026-12-07 16:17)
+- 사용자(2026-12-07): 'SOURCE BACKUP 은 VM Source Backup 으로 명칭 변경.'
+- quick.json 메뉴 '⬆️ Source Backup' → '⬆️ VM Source Backup'(한글, 영문), 공통 기능 안내 글. vm-settings-conn.js 연결, 계정 칸 제목 'Source Backup (VM 소스 백업)' → 'VM Source Backup'. orchestra.js Task Log 안내 글, orch-watch.js push 실패 다음 행동 글 6곳. 사건 판별 정규식(/Source Backup/)은 새 이름에도 맞아 그대로.
+
+## (판 번호 없음, VM 저장소 + Harness + 설치 폴더) 감시 외 AI 작업 전부 = AI 사용률 상한에서 멈춤, VMO 상단 상한 표기, 설정 항목 (2026-12-07 16:17)
+- 사용자(2026-12-07): 'VMO 상단에 "AI 검토 켬 · 상한 없음" 이 보입니다. 현재는 90% 상한 … 90%상한으로 표기하고, AI컴토에 대한 상단 설정도 설정에 추가.' '90% 상한이면 AI 작업을 멈춰야 하는데, 방금 큰그림이 실행되는것이 보였습니다.' '감시 모듈을 제외한 모든 AI 작업은 상한선이 넘어가면 작업을 할 수 없도록.'
+- 큰 그림 원인: orch-vision.run 이 시작 표시와 지시문 만들기(1.6~2.6초, events host.block) 뒤에 withLock 에서 상한으로 막혀 화면에 시작이 보임. events.jsonl ai.limit 15:21:40, 16:00:16(92%, 기준 90%). 오늘 VMO Claude 실행 기록은 10:08 이 마지막(Claude 실행 없음).
+- ai-gate.js 신규: 판정 공통(주간 orch.aiWeeklyStopPct 키 없음 = 100, 5시간 orch.aiSessionStopPct 키 없음 = 주간 값, 0 = 상한 없음, PC 메모리 부족 hold 포함), 상한 글(capText), 멈춤 안내 글(blockText). orch-agent.aiLimit 은 이 모듈을 부름.
+- 막는 곳: orch-agent.runClaude 첫머리(VMO 자동, 사람 지시, 대화, 큰 그림, 컨설팅, 보완, BATCH JOB 전부), reserve 사람 지시(manual)도 상한 검사, VMO 대화 = 멈춤 글, orch-vision, orch-consult 는 시작 표시 전에 검사, workbench askClaudeCore(VMU, VMA 대화와 체인 단계, Claude와 Copilot 둘 다), copilot-bridge /ask, Harness verify/llm_call.py ask(CheckList AI 검토), repair-loop.js claudeCall, e2e-judge.js 독립 판정. 감시(orch-watch)는 검사 없음.
+- Harness verify/ai_gate.py 신규: python 쪽 같은 기준(.vibe/orch/ai_usage.json, harness.json). 종료코드 4 = 멈춤. set_ai_stop_pct.py 신규: 주간, 5시간 상한 읽고 쓰기(CRLF, BOM 유지).
+- 설정 > 환경설정 > CheckList, AI 검토: '📉 AI 주간 한도 상한'(80, 90, 95, 100 기본, 없음), '⏱️ AI 5시간 한도 상한'(주간과 같음 기본, 80, 90, 95, 100, 없음). steps.json S8.aiWeeklyStop, S8.aiSessionStop.
+- VMO 상단 'AI 검토' 글: USD 상한 대신 사용률 상한('AI 검토 켬 · 90% 상한', 다르면 '주간 X%, 5시간 Y% 상한', 0 이면 '상한 없음'), 지금 멈춤이면 ' · 멈춤'과 사유 풍선 도움말.
+- 시험: t_ai_gate.js 신규, t_orch_ailimit.js(사람 지시도 멈춤), t_vm_settings_env.js(설정 항목 15개, AS-IS 없음 14개), t_copilot_lm.js(첫 줄 상한 검사), t_quick_common.js(새 이름). 전체 시험 249/249 파일 PASS 6270 FAIL 0(16:20:24). 실제 창 표시는 다시 로드 뒤 확인 필요(미확인).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 메뉴 '분석·생성·보완 (ID 필요)' (2026-12-07 16:17)
+- 사용자(2026-12-07): '메뉴의 UI 분석,생성,보완 에서 UI 을 제거해주세요.'
+- quick.json 묶음 제목 'UI 분석·생성·보완 (ID 필요)' → '분석·생성·보완 (ID 필요)', 영문 'Analysis · Build · Fix (needs ID)'. extension.js groupIcon, menu-view.js RAIL 정규식에 새 제목 더함.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 설정 창 = 탭 줄 없음, 이름 '설정' (2026-12-07 15:57)
+- 사용자(2026-12-07): '상단에 TABPAGE 에 VM 설정, 그리고 PAGE 전체에 VM 설정 2개가 VM 설정으로 보임. TABPAGE 는 없으면 좋겠음. 상단의 VM설정은 설정으로 명칭 변경.'
+- vm-settings-panel.js: 창 제목, 대화 상자 제목 'VM 설정' → '설정'. 안쪽 탭 3개(환경설정, VM 설정, VS Code 설정)는 그대로.
+- 별도 창으로 옮긴 뒤 workbench.action.enableCompactAuxiliaryWindow 실행. VS Code 1.149 간단 모드 = 그 창만 탭 줄 숨김(showTabs none, 경로 표시 없음), 상태 표시줄 숨김. 주 창 탭은 그대로. 근거 = 설치된 VS Code workbench.desktop.main.js 의 보조 편집 영역 updateOptions(compact).
+- 시험: t_vm_settings_conn.js 2건 추가(명령 순서, 이름). 전체 시험 248/248 파일 PASS 6236 FAIL 0(15:57:12). 실제 창에서 탭 줄이 사라지는지는 다시 로드 뒤 확인 필요(미확인).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 환경설정 > 설정 = VMU 안 띄움, 별도 창 모달 팝업 (2026-12-07 15:50)
+- 사용자(2026-12-07): '환경설정 > 설정 클릭 시 VMU 기동 후 VM 설정 TABPAGE 오픈. 설정 클릭 시 VMU 가 기동되지 않도록. 설정의 경우 TABPAGE 형식이 아닌 MODAL POPUP 형식으로.'
+- 원인: extension.js runQuick 이 command 종류 메뉴도 vibeManager.openWorkbench(VMU)를 먼저 실행한 뒤 명령을 부름.
+- extension.js runQuick: ⚙️ 설정(vibeManager.openSettings) = VMU 를 열지 않고 명령만 실행. 다른 command 메뉴는 그대로.
+- vm-settings-panel.js: 창을 만든 뒤 workbench.action.moveEditorToNewWindow 로 편집기 탭 대신 별도 창(VS Code 보조 창)에 띄움. 화면 = 어두운 바탕 + 가운데 대화 상자(role=dialog, aria-modal, 너비 1100px 까지), 제목 줄 ✕ 닫기, Esc 닫기, 본문만 스크롤. 닫으면 보조 창도 닫힘. 이미 열려 있으면 그 창을 앞으로.
+- 시험: t_vm_settings_conn.js 4건 추가. 미리보기(1200x800)에서 대화 상자 위치 49,20 크기 1101x761, ✕ 와 Esc 가 close 메시지 2건. 전체 시험 248/248 파일 PASS 6235 FAIL 0(15:49:40). 실제 VS Code 보조 창 열림은 다시 로드 뒤 확인 필요(미확인).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 사이드바 메뉴: 진행 현황 = NSCM 전환 단계, 완료 정의(현재 화면) (2026-12-07 15:43)
+- 사용자(2026-12-07): 'NSCM전환단계, 완료정의, 현재화면 2개의 메뉴는 단계 및 프로세스에 대한 목록 및 진행상황을 알려주는 메뉴. 신규 메뉴을 생성해서 하위에 2개의 메뉴' → 이름 후보 3개 중 '진행 현황'.
+- extension.js menuSections: 최상위 '🚦 진행 현황'(kind cats) 신규. 하위 '🌲 NSCM 전환 단계'(게이트 다시 판정 포함), '✔️ 완료 정의(DoD), 현재 화면'(화면 선택 포함). 내용은 StepsProvider, DodProvider 그대로. 영문 = Progress.
+- menu-view.js: 🚦 아이콘 = chartline. 웹뷰 메뉴, 트리 메뉴 둘 다 같은 getChildren 을 씀.
+- 시험: t_vm_settings_env.js 1건 추가. 전체 시험 248/248 파일 PASS 6231 FAIL 0(15:42:45).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 사이드바 메뉴: 룰, Hook, 하네스 = 환경설정 아래 (2026-12-07 15:39)
+- 사용자(2026-12-07): '메뉴의 룰, hook, 하네스 를 환경설정 아래에 이동시켜주세요.'
+- extension.js menuSections: 최상위 '🧩 룰, Hook, 하네스' 삭제. MenuProvider getChildren: 환경설정 안 '⚙️ 설정' 아래에 '🧩 룰, Hook, 하네스' 하위 묶음(접힘). 내용은 HarnessProvider 그대로(룰, hook 켜기/끄기, 설정 파일 7개). 웹뷰 메뉴, 트리 메뉴 둘 다 같은 getChildren 을 씀.
+- 시험: t_vm_settings_env.js 1건 추가. 전체 시험 248/248 파일 PASS 6230 FAIL 0(15:39:14).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) AI 접속 = Copilot: Claude Code 없이 VS Code Copilot 채팅 모델로 VM 실행 (2026-12-07 15:35)
+- 사용자(2026-12-07): 'claude 에 연결할지? copilot 에 연결할지? 에 대한 설정' → '지금 만들기' → 'vm 의 모든 기능(파일생성/수정 등을 제외)이 가능해야 한다' → 'vm 의 모든 md 파일을 확인할 수 있고, rule, hook, 하네스 등을 따라줄 것' → '보안망에서 클로드코드는 실행이 안되고 vscode 채팅창에 클로드는 사용이 가능. 이 환경에서 vm 을 기동하기 위한 방법을 지금 구현'.
+- 설정 위치: VM 설정 > AI 접속. aiProvider(Claude Code, Copilot), copilotModel(빈 값 = 이름에 claude 든 첫 모델), 'Copilot 모델 목록' 단추.
+- copilot-lm.js 신규: vscode.lm Copilot 모델 고르기, 목록, 첨부, 오류 글.
+- copilot-agent.js 신규: Claude Code 실행 조건을 Copilot 대화에 맞춤.
+  - 문맥: ~/.claude/CLAUDE.md, 프로젝트 CLAUDE.md, CLAUDE.local.md, 메모리 MEMORY.md 를 첫 메시지에 붙임.
+  - hook: ~/.claude/settings.json, .claude/settings.json, settings.local.json 의 UserPromptSubmit, PreToolUse, PostToolUse, Stop 을 Claude Code 와 같은 입력(stdin JSON)과 판정(exit 2, decision block, additionalContext)으로 실행. Stop block = 이유를 받아 1번 더 답함.
+  - 읽기 도구 Read, Glob, Grep, LS 를 모델 도구로 줌. 범위 = 프로젝트 폴더, ~/.claude. .env 계열은 비밀번호, 토큰, 키 값을 가림. 쓰기, 명령 실행 도구 없음.
+- copilot-bridge.js 신규: 확장 시작 때 127.0.0.1 임의 포트에 중계 서버, 임의 토큰. 접속 정보 ~/.vibe-manager/copilot_bridge.json. 확장 끝날 때 지움.
+- copilot-claude.js, copilot-claude.cmd 신규: claude CLI 자리 실행 파일. -p, --output-format text, json, stream-json, --input-format stream-json, --model(haiku, sonnet, opus 이름 맞춤), --tools, --safe-mode(hook, CLAUDE.md 안 실음), --version, auth status.
+- extension.js: AI 접속 = Copilot 이면 paths().claude, CLAUDE_BIN, ASISFACTS_CLAUDE = copilot-claude.cmd. 설정을 바꾸면 바로 다시 정함. 그래서 claude 를 부르는 VMO 에이전트, 체인, 제목 생성, 작업(Task) 스크립트, Python llm_call.py(CheckList AI 검토, 설명, 사실 정리)가 고치지 않고 Copilot 으로 감.
+- workbench.js: VMU, VMA 채팅 = copilot-agent 직접 호출. Claude 실행과 같은 머리글(작업 모드, 실행 룰 A-13, 다른 세션 편집 목록). 도구 호출, 결과, hook 을 Claude Code 방식 카드로 표시. 새 세션 = 앞 대화 비움.
+- claude-login.js: Copilot 이면 Claude 로그인 만료 알림, 실패 감시, 로그인 터미널을 띄우지 않음.
+- Copilot 으로 안 되는 것: 파일 생성, 수정, 명령 실행, DB 조회(도구 없음. 고칠 파일:줄, 변경 전/후를 안내로 냄). 대화형 터미널 claude. --resume 앞 대화 이어받기(중계 실행 1번마다 새 대화). 비용, 토큰 수 기록(0 으로 기록).
+- 시험: t_copilot_bridge.js 신규 40건(임시 폴더, 임시 ~/.claude, 임시 중계 파일), t_copilot_lm.js 갱신. llm_call.py _spawn → copilot-claude.cmd → 중계 서버 → 가짜 Copilot 모델 RC 0 확인(15:2x). 전체 시험 248/248 파일 PASS 6229 FAIL 0(15:33:54). 실제 Copilot 모델 호출은 미확인(이 PC 에 Copilot 확장 폴더 없음). 확인 방법 = VS Code 다시 로드 → VM 설정 > AI 접속 = Copilot → Copilot 모델 목록 단추 → VMA 에서 프롬프트 1개.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 설정 화면 VM 설정 탭 = 환경설정 탭과 같은 표시, 선택 방식 (2026-12-07 15:10)
+- 사용자(2026-12-07): '환경설정과 VM설정은 분리해야할 이유가 있을까요? 분리해야 된다고 하더라도 보이는 형식이나 선택 방식은 동일하게 맞춰주세요.'
+- 탭 분리 유지 이유 = 저장 범위. 환경설정 = 프로젝트 값(tools/Harness/harness.json, .env.asis, vibe/project.json, VMO, CheckList 스크립트, hook 이 같이 읽음). VM 설정 = 이 PC 사용자 값(~/.vibe-manager/user-settings.json, 프로젝트와 관계없음). 탭마다 맨 위 한 줄로 범위와 저장 위치 표시.
+- VM 설정 탭: 고를 값 항목(목록 6개 inputMode, language, menuStyle, consoleStyle, agentDriver, defaultPermissionMode, 켜기/끄기 5개 autoOpenWorkbench, orch.autoOpen, orch.stopServersOnExit, orch.offthread, orch.visionEnabled) = '현재 값 배지 + 단추(지금 값 ✓, 누르면 바로 저장)'. 라디오, 목록 상자, 체크 상자 폐지. 단추 글 = 설명 앞부분, 전체 설명은 단추 풀이말.
+- 글자, 숫자, 목록 값 항목 = 입력 칸 유지, 위에 같은 현재 값 배지. '기본값' 태그 = 사용자 설정에 값이 없을 때만(환경설정 탭과 같은 규칙). '사용자 설정' 태그 삭제.
+- 시험: t_vm_settings.js 화면 기대식 갱신, t_vm_settings_env.js, t_vm_settings_conn.js 는 VM_USER_SETTINGS 를 임시 파일로(실제 사용자 설정 읽기, 쓰기 없음). 전체 시험 246/246 파일 PASS 6165 FAIL 0(15:09:49). 미리보기에서 단추 클릭 = set 1건, 지금 값 클릭 = 보냄 없음 확인.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 설정 화면 환경설정 탭에 연결, 계정 묶음 (2026-12-07 15:06)
+- 사용자(2026-12-07): '설정에 DB 연결 주소 및 계정정보(AS-IS, TO-BE), GIT DOWNLOAD, UPLOAD 주소, 계정, SOURCE BACKUP 주소 및 계정 등의 정보 설정부분도 있는지 확인' → 없음 확인 → 'Yes, add it', '연결, 계정 먼저'.
+- vm-settings-conn.js 신규. 값은 도구가 지금 읽는 원천에 그대로 씀.
+  - DB = tools/DbConn/dbconn.json 의 envFile(.env.asis) 안 <envPrefix>_<키>. AS-IS(주소, 포트, DB 이름, 계정, 비밀번호, 드라이버), TO-BE(주소, 포트, 서비스(PDB), 계정, 비밀번호). 바뀐 줄만 바꾸고 주석, 빈 줄, 줄끝 유지. 없던 키는 끝에 추가.
+  - Git = vibe/project.json git.download(주소, 브랜치, 계정), git.uploadUi(주소, 기준 브랜치, 계정), git.backup(주소, 브랜치, 계정 leekc297 고정). 바뀐 키의 값 글자만 바꾸고 저장 전 JSON 비교(다른 값이 바뀌면 저장 안 함).
+  - 형식 검사: 주소 https://… .git, 포트 1~65535, 브랜치, 계정 영문 숫자. 줄바꿈 값 거부. 하루 첫 저장 때 사본 <파일>.bak_vmset_<날짜>.
+  - 비밀번호: 화면으로 값을 보내지 않음(있음, 없음만). 칸이 비어 있으면 그대로 둠. 실행 기록에는 바뀐 키 이름만. Git 비밀번호는 Windows 자격 증명 관리자.
+  - 연결 확인 단추 = 🩺 DB 접속 확인과 같은 tools/DbConn/probe.py <asis|tobe>, 결과 줄 표시.
+- vm-settings-panel.js: 환경설정 탭 분류 아래, 현재 설정값 위에 연결, 계정 묶음 5개(AS-IS, TO-BE, Download, Upload, Backup). 입력 중인 값은 화면을 다시 그려도 남음.
+- workbench.js: 저장한 값이 실제로 쓰이게 함.
+  - Source Download & Merge(FE, BE): common_sync.py 에 git.download url, branch, credUser, remote 를 --url, --branch, --cred-user, --remote 로 넘김(형식 맞는 값만). 종전 = remote.common.url, main, gyucheollee297 기본값.
+  - Source Upload(UI): 기준 브랜치 = git.uploadUi.baseBranch 먼저, 없으면 quick.json baseBranch. 주소, 계정은 종전대로 project.json(harness.json project 키 없음 확인).
+  - Source Backup: vmBackupConf = git.backup url, branch(없으면 VM_BACKUP). 계정 leekc297 검사 유지, 다르면 멈춤. 블록 안 item.branch 12곳 → bk.branch.
+- 확인: t_vm_settings_conn.js 신규 35 PASS(임시 폴더만 씀), t_backup_push.js 기대식 4건 갱신 + 4건 추가, t_vm_settings_env.js 40 PASS. 실제 값 읽기 확인(15:0x, 읽기만): AS-IS 222.110.191.243:2433, TO-BE 59.19.252.148:2521 ZIOUI1, 비밀번호 2개 화면 미포함. 미리보기에서 입력 유지, 저장 메시지 확인. 실제 .env.asis, project.json 변경 없음. 반영은 창 다시 로드 뒤.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 파일 열기 범위: VMU 탭은 VMU 링크만, 설정 화면은 설정 화면 탭 (2026-12-07 14:56)
+- 사용자(2026-12-07): 'VM 설정에서 JSON 파일 오픈 시 VMU 기동 후 파일 보여주고 있습니다', 'VMU 에서 TABPAGE 를 추가해서 파일을 열어 주는 경우는 VMU 의 기능에서 파일을 링크로 제공하고 이를 클릭했을 때 만으로 한정', 'VMA 링크는 VMA 의 TABPAGE', 'VM 설정에서의 파일 열기 시에는 이 TABPAGE 단에서 신규 TABPAGE 추가'.
+- 원인: extension.js openPath 가 1.9.0 부터 열기 전에 vibeManager.openWorkbench(VMU) 를 부르고 VMU 탭으로 엶. showDiff, 트리 항목 열기(openItem 파일:줄)도 같음.
+- extension.js: openPath, showDiff, openItem 에서 VMU 띄우기 삭제. 사이드바 트리, VMO, 흐름, 기록, 작업 화면 등 VMU 밖 열기 = VS Code 편집기로 바로(파일:줄 이면 그 줄), 바이너리 = OS 기본 프로그램, 폴더 = 목록 고르기. diff = VS Code diff.
+- VMU, VMA 안 링크(tab:open 등 wb.openTab)는 바꾸지 않음. VMU 링크 = VMU 탭, VMA 링크 = VMA 탭.
+- vm-settings-panel.js: 설정 화면 '열기' = 설정 화면 탭 줄에 파일 탭 추가(파일마다 1개, 같은 파일은 같은 탭, ✕ 로 닫음). 보기 = tabview(md, csv, 코드 줄번호, 폴더 목록). 탭 안 '다시 읽기', '편집기로 열기'. .env 류는 비밀번호, 토큰 줄 값을 •••••• 로 가려서 보냄. 좁은 창에서 탭 줄 줄바꿈.
+- 확인: t_vm_settings_env.js 40 PASS(파일 탭 내용, .env 가림 2줄, 폴더 탭, VMU 안 띄움 4곳 검사). 미리보기(14:5x)에서 DbConn 폴더 탭, quick.json 탭 3줄 강조 확인. 반영은 창 다시 로드 뒤.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 환경설정 정리: 설정 항목은 설정 화면으로, 사이드바 환경설정은 ⚙️ 설정 1개 (2026-12-07 14:41)
+- 사용자(2026-12-07): '환경설정에 있는 목록도 전부 설정으로 기능 넣어주시고, 환경설정 아래에 설정 기능하나만', '하네스.JSON 파일은 룰, HOOK, 하네스 에', 'SOURCE BACKUP 은 설정과 별도로 메뉴기능 유지. 실행 기록도 환경설정 항목 아님. 실제 설정항목만 설정으로, 나머지는 이동하거나 삭제', '설정내부의 CATEGORY 재정리나 목록 재취합은 필요 시 진행', '설정 시 현재 설정에 대해서 명확하게 인식될 수 있도록 표기'.
+- quick.json 환경설정 27개 → ⚙️ 설정 1개. 설정 항목 13개(작업 모드, AI 검토, 스냅샷 자동 승인, AI 검토 가벼운 호출, 공용 결함 중복 정리, 화면 안 중복 정리, VMO 에이전트 자동 진단, 중지 뒤 계속 실행 감시, 작업 종료 뒤 개선안 이어 진행, 그 대상, VMO 보완 뒤 재수행, AS-IS 실측 화면, TO-BE 실측 화면) = 새 그룹 '설정 항목'(area settings, 메뉴에 안 보임).
+- 이동: 설정 파일 7개(harness.json, asisfacts.json, tobefacts.json, e2e.config.json, users.json, .env.asis, steps.json) → 룰, Hook, 하네스 '설정 파일' 묶음(그룹 area harness). ⬆️ Source Backup → Git 메뉴(공통 기능, VMO 실행 그대로). 📒 실행 기록, 🩺 DB 접속 확인, 🧪 환경 점검 → Overview & Reports.
+- 삭제: 🧾 환경 요약(env.json), 🔧 환경 노트(00_ENV.md) 메뉴 항목. 두 파일은 룰, Hook, 하네스 > 이관 룰셋(VibeManager/rules)에 있음. 🎛️ VS Code 설정 → ⚙️ 설정으로 바뀜. 사이드바 환경설정의 '현재 설정값' 묶음 → 설정 화면.
+- 설정 화면 탭 '환경설정'(처음 탭, vm-settings-env.js 신규): 분류 = 작업 모드 / CheckList, AI 검토 / VMO / 실측 화면. 값은 harness.json 에서 읽음(키 없으면 작업 기본값 + '기본값' 표시). 현재 값 = 줄마다 '현재 값' 배지 + 지금 값 단추 ✓ 표시, 단추 글 = 켜기, 끄기, 창 없이 실행 같은 우리말. 다른 값을 누르면 메뉴와 같은 스크립트(set_harness_flag.py 등, 작업 모드 = set_scope.py)를 그 값으로 바로 실행하고 결과 글을 그 줄에 표시. 작업 모드를 바꾸면 열린 VM 창 표시도 맞춤(workbench.broadcastWorkMode). 아래 '현재 설정값' = 루트, Claude CLI, 설정 파일 값(비밀 키 ••••••, 열기 단추).
+- VMO 공통 메뉴 환경설정 = ⚙️ 설정 + 🧰 스킬 표.
+- 실측 값 확인(14:3x): 설정 항목 13개 값을 스크립트 STATUS 출력과 대조해 5건 일치(작업 개선안 이어 진행 끔, AI 검토 켬, AS-IS capture, VMO 재수행, 작업 모드 DB MODE). 미리보기: 현재 값 배지, ✓ 단추, 누르면 envSet 전달.
+- 확인: t_vm_settings_env.js 신규(28), t_vm_settings.js 1건 수정. 전체 시험 245/245개 파일 통과(PASS 6114, FAIL 0, 14:40). 반영은 창 다시 로드 뒤.
+- 되돌리기: quick.json.bak_20261207_env. extension.js, workbench.js, vm-settings-panel.js 는 이번 변경 전 사본 없음(git 커밋 d7e728537 은 오늘 VM 변경 전 판).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 모델 목록 순서 = 등급 → 버전 (2026-12-07 14:25)
+- 사용자(2026-12-07): '모델 명 표기시 최신모델, 고사양모델에서 낮은 순으로 SORT. 페이블이 먼저 표기되고, OPUS, 그리고 그 이후 순서'.
+- model-list.js order(): Fable → Opus → Sonnet → Haiku → 그 밖 claude-, 같은 등급은 버전 높은 순, 같으면 출시일 최근 순. 별칭, 사용자 항목은 뒤에 원래 순서. 모을 때(build)와 VMU, VMA 모델 드롭다운 표시 때(workbench.js) 둘 다 적용해 이미 저장된 목록도 같은 순서. package.json 기본 목록 Fable 5.1 → Fable 5.2, 맨 앞.
+- 실측(14:25:47, 저장 안 함): API 14개 순서 = Fable 5.2, 5.1, 5 → Opus 5.5, 5, 4.8, 4.7, 4.6, 4.5 → Sonnet 5.5, 5, 4.6 → Haiku 5.5, 4.5 → opus, sonnet, haiku.
+- 확인: t_model_list.js 3건 추가. 전체 시험 244/244개 파일 통과(PASS 6086, 14:25).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VM 입력 팝업, VM 사용자 설정과 설정 화면, 모델 목록 매일 다시 모으기 (2026-12-07 14:20)
+- 사용자(2026-12-07): 'VM 의 모든 명령이나 실행 시 VSCODE 상단 명령어 입력창을 통해서 입력받는 것을 자체의 팝업으로 대체. 당장 UI 선택부터', 'VM 의 현재 설정은 그대로 유지하고, 설정에서 아래의 2개 중 하나를 설정. 설정도 VSCODE 설정 사용하지 않고 VM 사용자설정으로, VS CODE 설정분도 VM 에서 설정 화면 별도로 관리', 'AI MODEL 의 경우 매일 최초 실행 시 최신 MODEL 목록을 재취합'.
+- VM 입력 팝업(vm-popup.js 신규): showQuickPick, showInputBox 와 같은 인자, 같은 반환. 띄울 곳 = 앞에 있는 VM 창(VMU, VMA, VMO, VMW) → 보이는 VM 창 중 마지막에 쓴 창 → 없으면 'VM 입력' 창. 입력하면 목록이 걸러짐, 위아래 키, Enter, Esc, 여러 개 체크, 구분선, 입력값 바로 지정(typed), 목록 밖 값(free), 검사 오류는 닫지 않고 표시, 화면 ID 입력은 한글 자판도 영문 대문자.
+- 바꾼 곳 26곳: extension.js 10, workbench.js 12 + 화면 ID 확정(confirmScreenIdOrPick, createQuickPick → 팝업 typed) 1, prompt-panel.js 2, id-input.js askId 1(createInputBox, bindQuickPick 삭제). 파일 대화상자(showOpenDialog)는 OS 창이라 그대로.
+- 입력 방식 설정 inputMode: vm(기본, 팝업) | vscode(VS Code 상단 입력창, 종전 방식). 상단 입력창 호출은 vm-popup.js vscodePick, vscodeInput 에만 남김.
+- VM 사용자 설정(vm-settings.js 신규): ~/.vibe-manager/user-settings.json. 처음 VS Code 에서 켤 때 VS Code 에 저장된 vibeManager.* 값을 그대로 옮김(현재 설정 유지). 그 뒤 VS Code 의 vibeManager.* 는 읽지 않음. extension cfg(), workbench 3곳, job-runner 1곳, 바뀜 알림(onDidChangeConfiguration → vm-settings onChange), 사이드바 메뉴 모양 when 절(config.vibeManager.menuStyle → setContext vibeManager.menuStyle) 교체.
+- VM 설정 화면(vm-settings-panel.js 신규, 명령 vibeManager.openSettings): 탭 'VM 설정' = 설정 36개(입력 방식 맨 위, 바꾸면 바로 저장, 형식 검사, 기본값 단추). 탭 'VS Code 설정' = VS Code 사용자 settings.json 값을 VM 에 보관(가져오기), 고쳐서 VS Code 에 적용(update API), 빼기, 새 키 추가. 비밀 키(token, password 등)는 값 표시와 보관 안 함.
+- 모델 목록(model-list.js 신규): VM 시작 20초 뒤 오늘 아직 안 모았으면 Anthropic 모델 목록 API(GET /v1/models, Claude Code 로그인 정보)에서 다시 모음. 목록 = API 모델 최근 출시 순 + 별칭 opus, sonnet, haiku + 사용자 항목. 실패하면 종전 목록 유지, 다음 시작 때 다시. 설정 화면 '지금 다시 모으기'. 실측(14:18, 임시 파일): API 14개, 목록 17개, 맨 위 claude-fable-5-2.
+- 사고와 조치: 14:14 전체 시험 중 확장 시험이 가짜 vscode 로 cfg() 를 불러 실제 ~/.vibe-manager/user-settings.json(옮긴 값 0개)을 만듦. 그대로 두면 실제 VS Code 에서 옮기기를 건너뛰어 현재 설정(language ko, autoOpenWorkbench false)을 잃음. 파일 지움, migrate 는 실제 VS Code(env.appRoot)에서만 쓰게 막음, 시험 추가. 그 뒤 전체 시험 2번 실행, 파일 생기지 않음 확인.
+- 줄끝: jobs.js, id-input.js, job-runner.js 는 CRLF 유지(편집 중 LF 로 바뀐 것 되돌림).
+- 확인: 시험 t_vm_popup.js(26), t_vm_settings.js(29), t_model_list.js(12) 신규, t_id_input.js 수정. 전체 시험 244/244개 파일 통과(PASS 6083, FAIL 0, 14:20). 미리보기: 팝업(화면 ID 한글 입력 → SCP0084, Enter, 화살표, 오류, Esc), 설정 화면 두 탭. 실제 VS Code 창 확인 안 함(다시 로드 필요, package.json 바뀜).
+- 되돌리기: *.bak_20261207_popup(extension, workbench, jobs, prompt-panel, id-input), *.bak_20261207_set(extension, package.json). 새 파일 4개 삭제.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) ORBIT 상세 보기 기본값 BOARD → ZOOM (2026-12-07 13:56)
+- 사용자(2026-12-07): '오빗모드에서 BOARD / ZOOM 에서 초기 설정으로 BOARD 가 되어 있는데 ZOOM 으로 변경'.
+- 변경: orch-orbit.js 라디오 기본 checked side → zoom, view 초기값 'zoom'. 저장 키 jvView → jvView2 로 바꿔 예전에 BOARD 로 저장된 창도 ZOOM 으로 시작. BOARD 를 고르면 jvView2 'side' 로 저장되어 그 뒤로 BOARD 유지.
+- 미리보기 확인: 시작 때 zoom 선택됨, History 객체 클릭 = 확대(jvzoom), 오른쪽 칸 없음.
+- 확인: t_orch_orbit.js 시험 2건 수정. 전체 시험 241/241개 파일 통과. 반영은 창 다시 로드 뒤.
+- 되돌리기: orch-orbit.js.bak_20261207_zoom.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) ORBIT 여백 없으면 왼쪽 두 칸 기본 숨김, 점프 로봇 끔 (2026-12-07 11:54)
+- 사용자(2026-12-07): '캐릭터는 취지는 좋은데 전체의 느낌에 맞지 않네요. 캐릭터는 일단 안보이도록', '전체 화면에 좌우 여백이 없을 때 왼쪽에 보이는 지금 실행 중, BATCH JOB 현황은 초기값으로 안보이게'.
+- 로봇: orch-orbit.js setMode 에 HOP_ON = false. ORBIT 를 켜도 jvHop.start 를 부르지 않음(그림 안 그림). hopClient 코드는 남김. 다시 켤 때 HOP_ON 을 true 로.
+- 왼쪽 칸: dockTightNow() 가 여백 없음을 셈. 760px 이하 창, 또는 왼쪽 칸 자리를 비우고 은하를 놓아도(휠 거리 1) 은하 왼쪽 끝 - 24px 이 242px(440 × 0.55) 미만. ORBIT 켤 때와 창 크기 바뀔 때만 셈(휠로는 안 바뀜). 여백 없음이면 지금 실행 중, BATCH JOB 숨김. 칸 객체의 '왼쪽 고정'을 누르면 이번 창에서 보임(dockPin, 저장 안 함). 닫기(x)는 종전대로 jvDockOff 저장.
+- 미리보기 확인(11:4x): 278px, 600px 창 = 두 칸 숨김. 770, 820, 1000, 1600px = 두 칸 보임(770px 에서 BATCH JOB 오른쪽 끝 273px, 은하 왼쪽 끝 351px). 600px 에서 왼쪽 고정 → 보임, x → 숨김. 로봇 run false.
+- 확인: t_orch_orbit.js 시험 3건 추가, 1건 수정. 전체 시험 241/241개 파일 통과(PASS 6019, FAIL 0, 11:54). 반영은 창 다시 로드 뒤.
+- 되돌리기: orch-orbit.js.bak_20261207_hop7(로봇 끄기 전), orch-orbit.js.bak_20261207_dock1(왼쪽 칸 바꾸기 전).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) ORBIT 점프 로봇: 은하 회전이 멈추면 로봇도 멈춤 (2026-12-07 11:38)
+- 사용자(2026-12-07): '마우스를 클릭하거나 회전을 멈추는 상황이 되면 캐릭터가 돌아다니는 것도 멈추도록'.
+- 변경: orch-orbit.js client tick 이 회전 멈춤 조건(끌기, 고른 칸, 항목·메뉴 은하 마우스 올림, 고른 메뉴, 고른 객체로 돌아가는 중, 선택 해제 뒤 대기)을 window.jvHold 로 알림. hopClient 는 로봇 시계 vt 로 점프, 앉음, 유영, 태어남을 돌리고 vt 와 5분, 1분 셈은 jvHold 가 거짓일 때만 감. Enter 누른 뒤 쉼 시각도 vt 기준. state() 에 hold, vt 추가.
+- 미리보기 확인(11:3x): 객체에 마우스 올림 3초 동안 vt 8475 그대로, 내린 뒤 다시 움직여 다음 객체(Events)로 점프. History 를 눌러 칸을 연 동안 2.8초 vt 12067 그대로.
+- 확인: t_orch_orbit.js 시험 2건 추가, 2건 수정(223 PASS). 전체 시험 241/241개 파일 통과(PASS 6016, FAIL 0).
+- 되돌리기: orch-orbit.js.bak_20261207_hop6.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) ORBIT 점프 로봇 수명: 5분 뒤 블랙홀로 유영, 1분 뒤 핵에서 다시 태어남 (2026-12-07 11:33)
+- 사용자(2026-12-07): '캐릭터가 5분 정도 돌아다닌 후에는 블랙홀로 천천히 유영, 블랙홀로 들어간 다음에는 핵에서 다시 태어나도록', 이어서 '블랙홀로 들어간 다음에는 1분 정도 후에 다시 태어나게'.
+- 변경: orch-orbit.js hopClient 상태 born → air/sit(점프) → drift → gone → born. 점프 시간 300초(창이 보이고 확대가 아닐 때만 셈) 뒤 앉은 자리에서 블랙홀 가운데로 16초 유영(위아래 흔들림, 가까이에서 0.8바퀴 회전, 작아지며 끝 15% 에서 사라짐, 무대 안으로 자름). 들어간 뒤 60초 쉼. 핵 가운데에서 빛 고리(.jvHopGlow)와 함께 1.4초 동안 커지며 나타나 첫 점프는 핵에서 객체로. ORBIT 을 켤 때도 핵에서 태어남. 시험용 jvHop.ageTo, goneTo.
+- 미리보기 확인(11:2x): 태어남 → 점프 → 앉음 → 유영 → 블랙홀 가운데(209, 38, 블랙홀 217, 46)에서 사라짐 → 쉼 → 태어남. 처음 짠 나선(시간 비례 회전)은 무대 밖(-148, -207)으로 나가 가까이에서 도는 방식으로 바꿈. 프레임이 드문 때 유영 시작을 놓쳐 시작 조건을 고침. 쉼 60초와 5분은 ageTo, goneTo 로 건너뛰어 확인.
+- 확인: t_orch_orbit.js 수명 시험 2건 추가. 시험 241/241개 파일 통과(PASS 6014, FAIL 0). 반영은 창 다시 로드 뒤.
+- 되돌리기: orch-orbit.js.bak_20261207_hop5.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) ORBIT 점프 로봇 크기 2배 = 16px (2026-12-07 11:21)
+- 사용자(2026-12-07): '지금은 너무 작네요. 지금 사이즈의 2배로 키워주세요'.
+- 변경: orch-orbit.js 로봇 기본 8 → 16px(휠 확대/축소 배율은 그대로 곱함), 그림자 0 1px 1px → 0 1px 2px, 착지 먼지 2 → 3px, 퍼짐 3~6 → 5~9px, 말풍선 위치 = 로봇 키(16 × 배율) 위.
+- 확인: t_orch_orbit.js 크기 시험 16px. 시험 241/241개 파일 통과(PASS 6012, FAIL 0). 화면 확인 안 함. 반영은 창 다시 로드 뒤.
+- 되돌리기: orch-orbit.js.bak_20261207_hop4(8px 판).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) ORBIT 점프 로봇 크기 정정 = 처음 크기의 1/5 (2026-12-07 11:18)
+- 사용자(2026-12-07): '20% 작게가 아니라 현재의 20% 사이즈로 줄여달라는 요청. 1/5 로 사이즈 조정'. 11:05 판의 32px 는 잘못 해석한 값.
+- 변경: orch-orbit.js 로봇 기본 40 → 8px(휠 확대/축소 배율은 그대로 곱함), 그림자 0 3px 4px → 0 1px 1px, 착지 먼지 6 → 2px, 퍼짐 10~18 → 3~6px. 말풍선 위치를 로봇 키(8 × 배율)에 맞춤. 말풍선 글자는 11px × 배율 그대로.
+- 확인: t_orch_orbit.js 크기 시험 8px 로 바꿈. 시험 241/241개 파일 통과(PASS 6012, FAIL 0). 화면 확인 안 함. 반영은 창 다시 로드 뒤.
+- 되돌리기: orch-orbit.js.bak_20261207_hop3(32px 판).
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) ORBIT 점프 로봇 말풍선 Enter 글자 삭제, 크기 20% 작게, 휠 확대/축소 배율 반영 (2026-12-07 11:05)
+- 사용자(2026-12-07): '캐릭터 이동 시 Enter 글자는 빼는 게 좋겠음, 캐릭터 사이즈를 지금의 20% 정도 줄여, 확대/축소 시 사이즈 같이 반영'.
+- 변경: orch-orbit.js 말풍선 = 객체 이름과 건수만. 로봇 기본 40 → 32px. 휠 확대/축소 배율(객체 글자와 같은 jvFz, 0.45~2)을 로봇 크기, 말풍선 글자(11px 기준), 점프 높이(최대 1.4배)에 곱함. client 가 window.jvFz 로 내보냄.
+- 해석: '20% 정도 사이즈로 줄여' = 20% 작게(40 → 32px)로 적용. 20% 크기(8px)는 그림이 보이지 않아 쓰지 않음.
+- 확인: t_orch_orbit.js 크기 시험 추가, Enter 글자 시험을 '없음'으로 바꿈. 첫 수정이 t_jv_fontsync.js 의 글자 배율 줄 비교를 깨서 window.jvFz 대입을 줄 끝으로 옮김. 시험 241/241개 파일 통과(PASS 6012, FAIL 0). 미리보기 창이 숨김 상태라 휠 확대/축소 화면 확인은 못 함. 반영은 창 다시 로드 뒤.
+- 되돌리기: orch-orbit.js.bak_20261207_hop2.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) ORBIT 객체 사이를 점프해 다니는 VM 로봇, Enter = 앉은 객체 누름 (2026-12-07 10:58)
+- 사용자(2026-12-07): 'ORBIT 에서 각각의 객체 간을 점프해서 뛰어다니는 일러스트 아이콘'. 시안 5개(개구리, 토끼, 우주인, VM 로봇, 별똥별) 중 VM 로봇 선택. 이어서 '조금 천천히', '캐릭터가 올라가 있는 상태에서 엔터 키 입력하면 해당 창 클릭과 동일하도록'.
+- 변경: orch-orbit.js hopClient 추가(script 가 client 앞에 실행, setMode 가 window.jvHop.start/stop). #jvHop, #jvHopBub 는 무대 안, 객체 위(z 215), 누름 통과. 대상 = 은하 모드별 보이는 객체(.jv-n, .jv-m) 중 앞쪽, 가까운 4개 중 하나. 점프 중에도 두 객체의 지금 위치를 따라감. 말풍선 = 객체 이름, 건수, Enter. 움직임 줄이기 설정, 창 숨김, 확대 때 멈춤.
+- 속도: 점프 0.7~1.4초, 머묾 1.4~2.6초. 미리보기 실측(10:57) 점프 0.77~1.05초, 머묾 1.66~2.35초.
+- Enter: 로봇이 앉은 객체 click(). 입력칸, 선택 상자, 무대 밖 단추에 초점이 있으면 그 쪽 Enter 그대로. 누른 뒤 3.2초 이상 머묾(메뉴 다시 누름 실행 3초). 미리보기에서 History 칸 열림, BE & FE Finish & Start 고름 확인.
+- 확인: test/t_orch_orbit.js 점프 로봇 7건 추가. 함수 이름 tick 이 client 시험 대상과 겹쳐 6건 실패 → hopTick 으로 바꿔 해소. 시험 241/241개 파일 통과(PASS 6011, FAIL 0). VS Code 어두운 테마 화면은 확인 안 함. 반영은 창 다시 로드 뒤.
+- 되돌리기: orch-orbit.js.bak_20261207_hop.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) Console 진행 줄 이중 진자 그림 1.5배 (2026-12-07 10:40)
+- 사용자(2026-12-07): '이중진자운동 아이콘을 지금의 1.5배 정도 키울 수 있나요?'
+- 변경: workbench.js .ccsp .dpend 18px → 27px, vertical-align -5px → -9px. viewBox 그대로라 팔 길이, 원, 선 두께가 같이 1.5배. VMA, VMU 공통(같은 규칙). 상단 #busy 그림은 숨김 상태라 그대로.
+- 확인: test/t_wb_vma_style.js ⑰ 추가, 통과. test/t_wb_ccview.js 통과. 화면 캡처 확인 안 함. 반영은 창 다시 로드 뒤.
+- 되돌리기: 27px → 18px, -9px → -5px.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) BATCH JOB 사람 결정 팝업에 하는 일 설명과 선택지 목록 (2026-12-07 10:40)
+- 사용자(2026-12-07 10:40): '권장안이 무슨 일을 하는지 설명이 없어 OK 만 하게 됨. 권장안이 무엇인지, 권장안 밖에 고를 수 있는 것도 목록으로 보여 주고 고르게'.
+- 변경: decide-popup.js 팝업에 설명 표(하는 일, 승인 사유, 바꾸는 파일, 영향, 되돌리기 또는 질문)와 선택지 목록(단추 + 고르면 하는 일, 권장 표시). orch-decide.js propView, qView, optsOf. 권장 밖 선택지를 고르면 '선택(라벨: 하는 일)'로 기록. orch-batch.js 범위 확정 지시문이 사람 결정 질문에 options, rec 를 받음. 열린 VM 창이 없을 때 VS Code 알림도 같은 설명(창 안 대화 상자). VMO, VMA, VMU 같은 팝업.
+- 확인: test/t_orch_decide.js 19건 통과, jsdom 그리기 확인(설명 5줄, 선택지 3줄, 권장 1줄, 숫자 키 회신, 다음 단계), 시험 241/241개 파일 통과(PASS 6003, FAIL 0). 반영은 창 다시 로드 뒤.
+- 되돌리기: Temp/vmacheck/decide_bak 사본.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) VMO JARVIS 모드 이름을 ORBIT 으로 바꿈 (2026-12-07 10:27)
+- 사용자(2026-12-07 10:27): 'JARVIS 용어를 모두 ORBIT 으로 변경'.
+- 변경: 코드, 시험 20개 파일의 JARVIS, Jarvis, 자비스 → ORBIT 계열(단추 글자 Orbit, 사전 항목 ORBIT 모드에 전 이름 적음). orch-jarvis.js → orch-orbit.js, test/t_orch_jarvis.js → test/t_orch_orbit.js(git mv, 설치 폴더 옛 파일 삭제). user_rules.json 경로 82곳, 대기 개선안 15건의 대상 경로. 프롬프트 분류 이름 ORBIT·상황판.
+- 그대로: 이 파일과 WORKLOG 의 지난 기록, 백업본, 계획 문서 이름, 사용자 원문, 내부 이름 jv.
+- 확인: 시험 241/241개 파일 통과(PASS 5993, FAIL 0). 반영은 창 다시 로드 뒤.
+- 되돌리기: Temp/vmacheck/rename_bak 사본, git mv 되돌림.
+
+## (판 번호 없음, VM 저장소 + 설치 폴더) 사이드바 공통 기능(Source Backup 등)은 VMU 창을 열지 않고 VMO Task Log 에서 실행 (2026-12-07 10:06)
+- 사용자(2026-12-07 10:06): 'VM SOURCE BACKUP 시 VMU 가 기동됨. VMO TASK LOG 에 보이면 됨'. 원인 = 사이드바 메뉴 명령(vibeManager.runQuick)이 실행 전에 VMU 창 열기(openWorkbench)를 먼저 불러, VMU 창이 없으면 새 창을 만든 뒤 그 창이 공통 기능을 VMO 로 넘김.
+- 변경: workbench.js quickCommon 추가(quick.json area common 항목 = VMO 창 Task Log 에서 바로 실행, 기록 quick.route), extension.js runQuick 이 VMU 를 열기 전에 quickCommon 을 부름. 화면 ID 가 필요한 메뉴는 종전대로 VMU.
+- 확인: test/t_quick_common.js 8건 통과. 반영은 창 다시 로드 뒤.
+- 되돌리기: extension.js runQuick 줄의 quickCommon 호출 삭제.
+
 ## (판 번호 없음, VM 저장소 + 설치 폴더) VMO 자가 보완: P11 GATE 판정과 GATE 파일 작성(REPORT 'GATE 판정' 절, REPORT 문장 위반 1건 수정 포함) (2026-12-05 20:49)
 - 사용자(2026-12-05 20:49): 개선안 20261205203453_SELF 승인(VM 자가진단 BQ BQ|BQ20261202_110738xxxxxxxxxxg1). 근거 = Doc/vm_multi_project/p11/REPORT.md 8~17줄 판정, 88줄 게이트 3 결과 파일 pass false(p11_cause_diff 0, rulesDir 1키, P6, P7 게이트 3 과 같은 차이), 91줄과 103줄 게이트 6 pass false(P11 원인 3건: spec_scan_ignore.csv 19:32:34 새 파일, vmo_work_spec.md 19:33:30 새 파일, vmo_work_areas.csv 19:16:43 해시 차이). gate6_assets.json 445~446줄 p11_cause_diff 3, pass false. 게이트 1, 2, 4, 5 pass true(gate1_run_all.txt 4줄 PASS 5985 FAIL 0, gate2_selfc
 - 변경: GATE_PASS 없음, REPORT 에 GATE 판정 절 없음, 문장 위반 1건 → 실행 전에 CheckList와 검증이 실행 중인지 확인함. 마무리 조건(완료 조건 6행, 게이트 1~6, 결과 폴더 밖 변경, Git 동작 차이)을 한 줄씩 다시 확인하고 값, 시각, 출처를 적음. 결과 폴더 밖 변경은 changed_files 기준으로 다시 잼. 실패 항목은 (가) 무관 변경, (나) 검사 부산물, (다) 결과 결함으로 나눔. 게이트 3 rulesDir 1키와 게이트 4 DMF0042 파일 2개는 (가)로 나눔(P6 GATE_PASS 와 같은 근거). 게이트 6 P11 원인 3건은 항목 32, 33 에서 의도한 신규 자산인지 판정함. 근거는 vmo_work_areas.csv kinds 열로 NSCM(전환) 종류 영역 행이 P11 전과 같은지, 해석기와 디스크 sha256 불일치 0 인지로 확인함. 같으면 (가)/(나)에 준하는 의도된 변경, 다르면 (다)로 나눔. 시험 흐름 보강 . 파일 Doc/vm_multi_project/p11/REPORT.md, Doc/vm_multi_project/p11/_doc_style/REPORT.md.style.csv, Doc/vm_multi_project/p11/GATE_PASS.

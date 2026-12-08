@@ -1,4 +1,4 @@
-# 2026-12-02 VMO jarvis voice: text -> speech (System.Speech, installed voices). Text comes from a UTF-8 file (argument-safe for Korean)
+# 2026-12-02 VMO orbit voice: text -> speech (System.Speech, installed voices). Text comes from a UTF-8 file (argument-safe for Korean)
 # usage: powershell.exe -NoProfile -ExecutionPolicy Bypass -File say.ps1 -File <utf8 text file> [-Lang ko-KR] [-Wav <out.wav>]
 # output: one JSON line {"ok":true,"voice":"..."} or {"ok":false,"why":"..."}
 param([string]$File, [string]$Lang = 'ko-KR', [string]$Wav = '')

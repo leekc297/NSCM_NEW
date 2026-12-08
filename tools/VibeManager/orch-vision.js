@@ -167,7 +167,7 @@ function buildPrompt(c) {
   return [
     '.claude/agents/vm-orchestra.md 의 지킬 것을 따른다. 이번 일은 하루 1회 큰 그림 점검이다. 파일을 고치지 않는다(읽기만).',
     'Skill 도구로 vmo-diagnosis-ladder 를 불러 어긋난 목적마다 단계(L3 구조 · L4 개념)를 판정한다. L4 로 판정한 목적은 vmo-concept-review 를 불러 그 순서대로 개념 재정립안을 낸다(impact core, level L4, 제목 "개념 재정립: …").',
-    'Vibe_Manager(VM = VMO, VMW, VMU, VMA 네 창. VMO: 감시, 자가 복구, 자가진단, 개선안, 에이전트. VMW: 업무 작업. VMU: UI별 작업. VMA: 화면 ID 없는 BATCH JOB, VM 작업. 공통 기능)가 아래 [목적] 에 맞게 움직이는지 판단한다.',
+    'VIBEMATE(VM = VMO, VMW, VMU, VMA 네 창. VMO: 감시, 자가 복구, 자가진단, 개선안, 에이전트. VMW: 업무 작업. VMU: UI별 작업. VMA: 화면 ID 없는 BATCH JOB, VM 작업. 공통 기능)가 아래 [목적] 에 맞게 움직이는지 판단한다.',
     '',
     '할 일',
     '1. [목적] 에서 사용자가 요구한 목적을 항목으로 뽑고, 항목마다 지금 상태가 맞음/어긋남/미확인 인지 [실행 상태] 수치와 소스를 근거로 판단한다.',
@@ -203,9 +203,15 @@ let hostLag = null; try { hostLag = require('./host-lag'); } catch { hostLag = n
 const lag = (n, fn) => (hostLag ? hostLag.wrap(n, fn) : fn());
 /** 큰 그림 점검 1회. manual = 단추. 반환 { ok, added, dups, file } | { skipped } */
 async function run(manual) {
+  // 2026-12-08 사용자 지시 '큰그림 점검의 경우에 컨설팅 업무에 포함되므로 큰그림 점검은 하지 않도록': 주기, 단추 모두 실행 안 함. 목적 점검은 컨설턴트 역할(orch-consult.js, orch-roles.js)이 맡음
+  //   지난 결과 보기, 컨설팅 연결(init 이 orch-consult 를 같이 초기화)은 그대로 둠. 다시 켜기 = harness.json orch.visionRetired false
+  { const c0 = cfg(); if (c0.visionRetired !== false) return { skipped: '큰 그림 점검은 컨설팅에 포함되어 하지 않음(2026-12-08). Overall Review 의 컨설팅 단추를 씀' }; }
   const c = cfg(); if (!manual && (c.enabled === false || !c.visionEnabled)) return { skipped: '꺼짐' };
   if (running) return { skipped: '점검 중' };
   const agent = mod('orch-agent'); if (!agent || !agent.runClaude) return { skipped: '에이전트 없음' };
+  // 2026-12-07 사용자 지적 '90% 상한이면 AI 작업을 멈춰야 하는데, 방금 큰그림이 실행되는것이 보였습니다': 종전엔 시작 표시와 지시문 만들기(1.6~2.6초) 뒤에 withLock 이 상한으로 막아
+  //   화면에 점검 시작이 보였음(events ai.limit 15:21:40, 16:00:16 · Claude 실행 없음). 상한이면 시작 표시 전에 멈춤(사람 지시도 같음)
+  { const L = agent.aiLimit ? agent.aiLimit() : null; if (L && L.stop) { try { agent.limitNote && agent.limitNote(L, '큰 그림 점검'); } catch { } return { skipped: L.why, limit: true }; } }
   running = (async () => {
     const t0 = Date.now(); say('start', { manual: !!manual });
     const prompt = lag('큰 그림 점검 지시문 만들기', () => buildPrompt(c));

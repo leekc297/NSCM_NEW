@@ -219,7 +219,7 @@ function resolve(o) {
     dbconnDir: abs(val('dbconnDir', 'dbconn', t('DbConn'))), reconDir: abs(val('reconDir', 'recon', t('Recon'))), e2eDir: abs(val('e2eDir', 'e2e', t('E2E'))),
     dbOutDir: abs(d('db')), reconOutDir: abs(d('recon')), e2eOutDir: abs(d('e2e')), goldenDir: abs(d('golden')),
     checklistDir: (() => { try { return docPaths(root).checklist; } catch { return abs(d('UI_CHECKLIST')); } })(),
-    python: get('pythonCommand') || 'python', powershell: get('powershell') || 'powershell', node: get('nodeCommand') || 'node', claude: claudeOf(), claudeModel: get('claudeModel') || '', modelList: Array.isArray(get('modelList')) ? get('modelList') : [], permissionMode: get('defaultPermissionMode') || 'bypassPermissions',
+    python: get('pythonCommand') || 'python', powershell: get('powershell') || 'powershell', node: get('nodeCommand') || 'node', claude: claudeOf(), claudeModelSet: get('claudeModel') || '', planModel: get('planModel') || '', modelList: Array.isArray(get('modelList')) ? get('modelList') : [], get claudeModel() { try { return require('./model-list').defaultModel(this); } catch { return this.claudeModelSet || ''; } }, /* 2026-12-08 사용자 지시: 비어 있으면 최상위 Opus(목록 modelList 기준) */ permissionMode: get('defaultPermissionMode') || 'bypassPermissions',
     language: (get('language') === 'ko' ? 'ko' : 'en'),
     claudeDelay: Number(get('claudeStartupDelayMs') || 6000), agentDriver: get('agentDriver') || 'claude-cli', agentModel: get('agentModel') || 'claude-opus-5-5',
     excludeScreens: (get('excludeScreenPatterns') || []).map(s => new RegExp(s)), envFiles: get('envFiles') || []

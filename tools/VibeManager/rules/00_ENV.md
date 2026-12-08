@@ -1,7 +1,7 @@
-# 00_ENV — Vibe_Manager 환경 단일 출처 (2026-10-19 이관)
+# 00_ENV — VIBEMATE 환경 단일 출처 (2026-10-19 이관)
 
 > 원천: `Doc/_rules_v2/hooks/local-server-startup-standard.md`(#79) · `.claude/hooks/block-dev-commands.ps1` · `Doc/_dev_rules/21_TROUBLESHOOTING.md §8.5` · `tools/*/\*.json` · 2026-10-19 실측.
-> 이 파일과 `env.json` 이 Vibe_Manager·하네스·E2E 가 보는 **유일한 환경 정의**다. CLAUDE.md §8 의 `pnpm local` 표는 로컬 절차가 아니다(참조 금지).
+> 이 파일과 `env.json` 이 VIBEMATE·하네스·E2E 가 보는 **유일한 환경 정의**다. CLAUDE.md §8 의 `pnpm local` 표는 로컬 절차가 아니다(참조 금지).
 
 ## 1. 용어
 - **Local** = 지금 쓰는 노트북(`C:\Projects\NSCM`). Claude 사용 가능, Git·Nexus 접근 불가, As-is MSSQL·To-Be Oracle 접속 가능(2026-10-16~).
@@ -26,7 +26,7 @@
 |---|---|---|
 | As-is MSSQL (GSCM) | `.env.asis` `ASIS_DB_*` | **readOnly**. Grid SP 실행은 트랜잭션 + 항상 ROLLBACK, 실패는 `grid_runs.csv` 기록 후 계속 |
 | To-Be Oracle (ZIOUI1 / SCM_MGR) | `.env.asis` `TOBE_DB_*` | `run_sql.py` 기본 ROLLBACK, `--commit` 명시 시만 반영. PKG(DDL)는 미리보기도 생성됨. 등록은 `<ID>_registration.sql`, 되돌리기 `<ID>_revert.sql` |
-| 로컬 Docker Oracle (XE, 12GB 한도) | 별도 | Vibe_Manager 대상 아님(21_TROUBLESHOOTING §8/§10 참조) |
+| 로컬 Docker Oracle (XE, 12GB 한도) | 별도 | VIBEMATE 대상 아님(21_TROUBLESHOOTING §8/§10 참조) |
 - 비밀번호는 출력·저장·주석 금지(`describe()/mask()`). 운영 DB 적용은 사용자 승인 절차(T18)로만.
 
 ## 5. Claude 호출 (하네스)

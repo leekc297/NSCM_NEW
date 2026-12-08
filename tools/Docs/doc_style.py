@@ -258,7 +258,7 @@ def _excluded(row):
 #   이름 인용 = quick.json, steps.json 에 있는 메뉴 이름을 그대로 적은 곳(사용자 원문 인용).
 # 표지, 이름 인용은 보고 csv 에 분류만 남기고 위반 수에서 뺀다. 줄 머리가 아닌 기호와 줄표, 가운뎃점은 문장으로 센다.
 JS_MARKERS = ('▶', '✅', '⛔', '⚠', '✖', '✘', '❌', '✔', '🔎', '💬')   # 줄 머리 상태 표지. 더할 때는 쓰는 코드 파일:줄을 주석에 적는다
-_NOTIFY_HEAD = 'Vibe_Manager'                                             # 알림 머리 'Vibe_Manager ✅ …'(workbench.js 알림)
+_NOTIFY_HEAD = 'VIBEMATE'                                             # 알림 머리 'VIBEMATE ✅ …'(workbench.js 알림)
 NOT_SENTENCE = ('제외', '표지', '이름 인용')
 _menu_names = None
 

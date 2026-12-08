@@ -3,6 +3,7 @@
 //   (다) 늘 실패하는 시험 = 실패, 전체 exit 1 (라) VM_TEST_PAR=1 = parRerun 0건
 //   임시 폴더에서만 실행. 사용: node test/t_run_all_par.js <VibeManager 폴더>
 const path = require('path'); const fs = require('fs'); const os = require('os'); const cp = require('child_process');
+const resultOf = out => { const L = String(out || '').split(/\r?\n/); const a = L.slice().reverse().find(l => l.startsWith('RESULT ')); if (a) { try { return JSON.parse(a.slice(7)); } catch { return null; } } const b = L.slice().reverse().find(l => l.startsWith('RESULT_FILE ')); try { return b ? JSON.parse(fs.readFileSync(b.slice(12).trim(), 'utf8')) : null; } catch { return null; } }; // 2026-12-08 사람용 출력 = RESULT_FILE <경로>
 const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x || ''); if (!c) ok = false; };
 const NL = String.fromCharCode(10); const tmps = [];
@@ -16,7 +17,7 @@ const mkVm = (tests) => {
 const run = (vm, par) => {
   const env = { ...process.env, VM_TEST_PRIORITY: 'normal' }; if (par == null) delete env.VM_TEST_PAR; else env.VM_TEST_PAR = String(par);
   const r = cp.spawnSync(process.execPath, [path.join(vm, 'test', 'run_all.js'), vm], { encoding: 'utf8', env, timeout: 120000 });
-  const ln = String(r.stdout || '').split(/\r?\n/).reverse().find(l => l.startsWith('RESULT ')); let j = null; try { j = JSON.parse(ln.slice(7)); } catch { j = null; }
+  const j = resultOf(r.stdout);
   return { r, j };
 };
 const passT = (n, ms) => `setTimeout(() => { for (let i = 0; i < ${n}; i++) console.log('PASS 항목 ' + i); console.log('ALL PASS'); }, ${ms});${NL}`;
@@ -25,8 +26,8 @@ const A = {}; for (let i = 1; i <= 5; i++) A[`t_p${i}.js`] = passT(i + 1, 1500);
 const vmA = mkVm(A);
 const s = run(vmA, 1); const p = run(vmA, 4);
 const names = j => j ? j.files.map(x => x.file).join(',') : '';
-chk('순차 RESULT 있음, 통과', !!s.j && s.j.ok === true && s.r.status === 0 && s.j.par === 1, String(s.r.stdout).slice(-300));
-chk('동시 4 RESULT 있음, 통과, par 4', !!p.j && p.j.ok === true && p.r.status === 0 && p.j.par === 4, String(p.r.stdout).slice(-300));
+chk('순차 RESULT 있음, 통과', !!s.j && s.j.ok === true && s.r.status === 0 && s.j.par === 1, s.j ? '' : String(s.r.stdout).slice(-300));
+chk('동시 4 RESULT 있음, 통과, par 4', !!p.j && p.j.ok === true && p.r.status === 0 && p.j.par === 4, p.j ? '' : String(p.r.stdout).slice(-300));
 chk('(가) files 이름순 같음', !!s.j && !!p.j && names(s.j) === names(p.j) && names(p.j) === 't_p1.js,t_p2.js,t_p3.js,t_p4.js,t_p5.js', `${names(s.j)} | ${names(p.j)}`);
 chk('(가) PASS 합계, FAIL 합계 같음', !!s.j && !!p.j && s.j.pass === p.j.pass && s.j.pass === 20 && s.j.fail === p.j.fail && p.j.fail === 0, `${s.j && s.j.pass} | ${p.j && p.j.pass}`);
 chk('(가) 파일별 결과 같음', !!s.j && !!p.j && s.j.files.every((x, i) => x.ok === p.j.files[i].ok && x.pass === p.j.files[i].pass));

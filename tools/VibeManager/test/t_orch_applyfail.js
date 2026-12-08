@@ -24,7 +24,7 @@ let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, x 
   chk('① 같은 실패, PASS 건수만 다름 = 같은 키', gk(pre) === gk(post), gk(post));
   chk('① 실패 내용이 다르면 다른 키', gk(pre) !== gk(post.replace('U3 장부', 'U5 장부')));
   chk('① 실패 이름의 숫자(U3, R12)는 남김', /FAIL U3 장부/.test(gk(post)) && !/PASS \d/.test(gk(post)));
-  const u0 = "S1 orch-jarvis.js 정의 안 된 이름 '$': 170, 170, 170, 170, 170줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음)";
+  const u0 = "S1 orch-orbit.js 정의 안 된 이름 '$': 170, 170, 170, 170, 170줄 · 실행되는 순간 ReferenceError(창 다시 로드 뒤에만 도는 경로는 시험에서 드러나지 않음)";
   chk('① S1 정의 안 된 이름, 줄 번호만 다름 = 같은 키(12-02 171801_SELF)', gk(u0) === gk(u0.replace(/170/g, '175')), gk(u0));
   chk('① S1 정의 안 된 이름, 이름이 다르면 다른 키', gk(u0) !== gk(u0.replace("'$'", "'esc'")));
   chk('① S2 밖 항목은 그대로',gk('S4 inventory_check CHAIN_FILES: 없는 파일 1 - run_verify.py:451 x.py') === 'S4 inventory_check CHAIN_FILES: 없는 파일 1 - run_verify.py:451 x.py');

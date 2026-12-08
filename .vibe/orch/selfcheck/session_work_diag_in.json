@@ -1,23 +1,23 @@
 {
- "at": "2026-12-05 20:35:15",
- "scanAt": "2026-12-05 20:33:25",
+ "at": "2026-12-07 10:09:00",
+ "scanAt": "2026-12-07 10:08:01",
  "days": 7,
- "sessions": 30,
+ "sessions": 26,
  "items": [
   {
    "key": "S16|W|G|VM",
    "kind": "G",
-   "what": "세션 작업 놓친 것 점검 VM·VMO 코드 세션 14개 · 편집 1285회 · 파일 15개 · 맡은 점검 VMO 자가진단 S1~S15",
+   "what": "세션 작업 놓친 것 점검 VM·VMO 코드 세션 12개 · 편집 1255회 · 파일 15개 · 맡은 점검 VMO 자가진단 S1~S15",
    "area": {
     "area": "VM",
     "name": "VM·VMO 코드",
     "status": "covered",
     "detector": "VMO 자가진단 S1~S15",
     "note": "",
-    "edits": 1285,
-    "cmd_edits": 588,
-    "old_edits": 2022,
-    "vmo_edits": 72,
+    "edits": 1255,
+    "cmd_edits": 563,
+    "old_edits": 1547,
+    "vmo_edits": 0,
     "pre_edits": 0,
     "last_edit": "2026-12-04 15:30:47",
     "sessions": [
@@ -127,102 +127,6 @@
       ],
       "trows": {},
       "trows_total": 0
-     },
-     {
-      "id": "4f30164e-400b-4fd8-8e07-017c39bbe706",
-      "entry": "claude-desktop",
-      "title": "VMO 개선안 보완 S-Y 자가진단·작업 모드·감지기 5건",
-      "start": "2026-11-26 18:11",
-      "end": "2026-11-30 09:56",
-      "asks": [
-       {
-        "at": "2026-11-29 06:43",
-        "text": "계속 개선항목 찾아서 진행"
-       },
-       {
-        "at": "2026-11-29 06:50",
-        "text": "계속 개선항목 찾아서 진행"
-       },
-       {
-        "at": "2026-11-29 08:11",
-        "text": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. Summary: 1. Primary Request and Intent: - Bundle S-Y applies VMO (Vibe_Manager orchestra) proposals that coordinator session 3acd3c (`local_68989a01"
-       },
-       {
-        "at": "2026-11-30 09:00",
-        "text": "계속 개선항목 찾아서 진행"
-       },
-       {
-        "at": "2026-11-30 09:32",
-        "text": "계속 개선항목 찾아서 진행"
-       },
-       {
-        "at": "2026-11-30 09:53",
-        "text": "계속 개선항목 찾아서 진행"
-       }
-      ],
-      "cmds": [
-       "cd /c/Projects/NSCM; for o in \"--help\" \"SCP0104 --kill --min-sce 7200\" \"--watch --kill-sce 99999\" \"--watch --kill-sec\"; do python tools/Harness/verify/db_orphan_sessions.py $o > /dev/null 2>&1; echo \"",
-       "cd /c/Projects/NSCM; S=C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/4f30164e-400b-4fd8-8e07-017c39bbe706/scratchpad/ov; date > $S/eng.txt; python tools/Harness/verify/engine_selfcheck.py >> ",
-       "cd /c/Projects/NSCM; cp Doc/verify/_ENGINE_MASTER.md Doc/verify/_ENGINE_MASTER.md.bak_20261130_sy0938 cat >> Doc/verify/_ENGINE_MASTER.md <<'E' - 11-30 09:38 추가: R281 같은 종류 2건(S-Y 세션, 사용자 '계속 개선항목 찾아서",
-       "cd /c/Projects/NSCM; for r in 265,290 403,440 484,500 2915,2940; do sed -n ${r}p tools/VibeManager/steps.json | grep -nE \"script|args|\\\"id\\\"|\\\\$\\{|params\" ; echo --; done; sed -n 40,60p tools/AsisLive",
-       "cd /c/Projects/NSCM; S=C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/4f30164e-400b-4fd8-8e07-017c39bbe706/scratchpad/ov; T=$S/r281; rm -rf $T; mkdir -p $T/tools/{AsisLive,DbConn,CommonSync,Ha",
-       "cd /c/Projects/NSCM; S=C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/4f30164e-400b-4fd8-8e07-017c39bbe706/scratchpad/ov; date > $S/eng2.txt; python tools/Harness/verify/engine_selfcheck.py >>",
-       "cd /c/Projects/NSCM; S=C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/4f30164e-400b-4fd8-8e07-017c39bbe706/scratchpad/ov; T=$S/r281; grep -n \"genOutDir\\|OUT_DIR *=\\|makedirs\" tools/DbConn/gold",
-       "cd /c/Projects/NSCM; S=C:/Users/LG/AppData/Local/Temp/claude/47795e279550c665/4f30164e-400b-4fd8-8e07-017c39bbe706; cat $S/tasks/b80b0xf0o.output | cut -c1-230 cp Doc/verify/_ENGINE_MASTER.md Doc/veri",
-       "cd /c/Projects/NSCM; node -e \" const fs=require('fs'),p='Doc/verify/_ENGINE_MASTER.md';let b=fs.readFileSync(p,'utf8');const r=[['engine_selfcheck PASS 신규 0(09:55). 런처','engine_selfcheck PASS 신규 0(09:",
-       "cd /c/Projects/NSCM; node -e \" const fs=require('fs'),p='Doc/verify/_ENGINE_MASTER.md';const r=[['engine_selfcheck PASS 신규 0(09:55). 런처','engine_selfcheck PASS 신규 0(09:56). 런처'],['- 11-30 09:38 추가: R2"
-      ],
-      "trows": {},
-      "trows_total": 0
-     },
-     {
-      "id": "8a8d6c8b-5d44-45a8-86d6-91757600ff09",
-      "entry": "claude-desktop",
-      "title": "VMO 개선안 보완 S-W 웹뷰·서버 로그·체인 4건",
-      "start": "2026-11-26 16:47",
-      "end": "2026-11-30 09:57",
-      "asks": [
-       {
-        "at": "2026-11-28 22:44",
-        "text": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. Summary: 1. Primary Request and Intent: - Role: this session is S-W. It applies VMO improvement proposals and self-check fixes assigned by the coord"
-       },
-       {
-        "at": "2026-11-29 08:22",
-        "text": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. Summary: 1. Primary Request and Intent: - Role: this session is S-W. It applies VMO improvement proposals and self-check fixes assigned by the coord"
-       },
-       {
-        "at": "2026-11-30 09:00",
-        "text": "계속 개선항목 찾아서 진행"
-       },
-       {
-        "at": "2026-11-29 15:52",
-        "text": "This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation. Summary: 1. Primary Request and Intent: - Role: this session is S-W. It applies VMO improvement proposals and self-check fixes assigned by the coord"
-       },
-       {
-        "at": "2026-11-30 09:32",
-        "text": "계속 개선항목 찾아서 진행"
-       },
-       {
-        "at": "2026-11-30 09:53",
-        "text": "계속 개선항목 찾아서 진행"
-       }
-      ],
-      "cmds": [
-       "cd /c/Projects/NSCM/tools/VibeManager; S=/c/Users/LG/AppData/Local/Temp/claude/47795e279550c665/8a8d6c8b-5d44-45a8-86d6-91757600ff09/scratchpad; export PYTHONIOENCODING=utf-8 D=$(date +%Y%m%d_sw%H%M);",
-       "cd /c/Projects/NSCM/tools/VibeManager; S=/c/Users/LG/AppData/Local/Temp/claude/47795e279550c665/8a8d6c8b-5d44-45a8-86d6-91757600ff09/scratchpad; I=/c/Users/LG/.vscode/extensions/marisoft.vibe-manager-",
-       "cd /c/Projects/NSCM; sed -n '330,460p' tools/VibeManager/orch-watch.js | cut -c1-600; sed -n '150,260p' tools/Harness/verify/server_guard.py; sed -n '1155,1190p' tools/Harness/verify/run_verify.py",
-       "cd /c/Projects/NSCM; S=/c/Users/LG/AppData/Local/Temp/claude/47795e279550c665/8a8d6c8b-5d44-45a8-86d6-91757600ff09/scratchpad; python $S/ign.py bak_20261130_sw0934; python tools/Harness/verify/improve",
-       "cd /c/Projects/NSCM; node tools/VibeManager/claim_proposal.js done 20261130092212_SELF \"improve_discover_ignore.csv 1행 추가(5칸, 정규식 2개 컴파일). 11-30 09:34 improve_discover.py --out 임시 파일: ignored 1건, D7 s",
-       "cd /c/Projects/NSCM; S=/c/Users/LG/AppData/Local/Temp/claude/47795e279550c665/8a8d6c8b-5d44-45a8-86d6-91757600ff09/scratchpad; V=/c/Users/LG/.vscode/extensions/marisoft.vibe-manager-2.0.1 for f in orc",
-       "cd /c/Projects/NSCM; python - <<'E' import re,collections b=open('Doc/verify/_checker_defects.md','rb').read().decode('utf-8') n=re.findall(r'^\\| T(\\d+) \\| (.{0,70})',b,re.M);c=collections.Counter(x f",
-       "cd /c/Projects/NSCM; S=/c/Users/LG/AppData/Local/Temp/claude/47795e279550c665/8a8d6c8b-5d44-45a8-86d6-91757600ff09/scratchpad; T=bak_20261130_sw$(date +%H%M); echo $T; ls -l --full-time tools/Harness/",
-       "cd /c/Projects/NSCM; S=/c/Users/LG/AppData/Local/Temp/claude/47795e279550c665/8a8d6c8b-5d44-45a8-86d6-91757600ff09/scratchpad; python $S/rec5.py; grep -n \"D7\" tools/Harness/prompts/vmo_work_discover.m",
-       "cd /c/Projects/NSCM; cp -p tools/Harness/prompts/vmo_work_discover.md tools/Harness/prompts/vmo_work_discover.md.bak_20261130_sw0954; python - <<'E' p='tools/Harness/prompts/vmo_work_discover.md' b=op"
-      ],
-      "trows": {
-       "T755": "improve_discover D7 이 ', '"
-      },
-      "trows_total": 1
      },
      {
       "id": "f9277565-5923-4595-b429-c77756815b74",
@@ -545,7 +449,7 @@
       "entry": "workbench",
       "title": "마지막 세션 프롬프트와 작업 내용",
       "start": "2026-12-03 21:22",
-      "end": "2026-12-05 16:13",
+      "end": "2026-12-07 10:06",
       "asks": [
        {
         "at": "2026-12-04 14:32",
@@ -636,24 +540,23 @@
      }
     ],
     "files": {
-     "tools/VibeManager/workbench.js": 252,
+     "tools/VibeManager/workbench.js": 251,
      "tools/VibeManager/orch-jarvis.js": 122,
-     "tools/VibeManager/CHANGELOG.md": 105,
-     "tools/VibeManager/orch-selfcheck.js": 75,
+     "tools/VibeManager/CHANGELOG.md": 103,
+     "tools/VibeManager/orch-selfcheck.js": 72,
      "tools/VibeManager/scripts/prompt_catalog.py": 48,
-     "tools/VibeManager/orch-batch.js": 42,
      "tools/VibeManager/test/t_orch_jarvis.js": 41,
-     "tools/VibeManager/orchestra.js": 39,
+     "tools/VibeManager/orch-batch.js": 40,
      "tools/VibeManager/test/t_task_pick.js": 38,
-     "tools/VibeManager/orch-improve.js": 30,
-     "tools/VibeManager/orch-agent.js": 24,
+     "tools/VibeManager/orchestra.js": 37,
+     "tools/VibeManager/orch-improve.js": 29,
      "tools/VibeManager/test/t_wb_free.js": 23,
+     "tools/VibeManager/orch-agent.js": 22,
      "tools/VibeManager/test/t_wb_vma_style.js": 19,
      "tools/VibeManager/test/t_wb_ccview.js": 18,
      "tools/VibeManager/task-pick.js": 17
     },
     "days": [
-     "2026-11-28",
      "2026-11-30",
      "2026-12-01",
      "2026-12-02",

@@ -1,0 +1,204 @@
+'use strict';
+// 2026-12-08 VMO 역할 담당자 시험(플랜 Doc/VMO_ROLES_PLAN_20261208.md R1~R5, R8). 임시 폴더, 가짜 Claude 실행, 실제 .vibe 에 쓰지 않음
+//   사용: node test/t_orch_roles.js <VibeManager 폴더>
+const path = require('path'); const fs = require('fs'); const os = require('os');
+const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
+let ok = true; const chk = (n, c, x) => { console.log(c ? 'PASS' : 'FAIL', n, c ? '' : (x || '')); if (!c) ok = false; };
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const root = fs.mkdtempSync(path.join(os.tmpdir(), 'vm-roles-')); const vibeDir = path.join(root, '.vibe');
+fs.mkdirSync(path.join(root, 'tools', 'Harness'), { recursive: true });
+const hj = o => fs.writeFileSync(path.join(root, 'tools', 'Harness', 'harness.json'), JSON.stringify(Object.assign({ repairScope: 'DB_FE' }, o.top || {}, { orch: o.orch || {} })));
+hj({});
+const R = require(path.join(dir, 'orch-roles'));
+const J = o => '```json\n' + JSON.stringify(o) + '\n```';
+let gateL = { stop: false }; const reqs = []; const used = []; const need = [];
+let plan = {}; const calls = []; const gates = {};
+// 가짜 runClaude: 작업 글의 표지로 분류 결과, 실행 결과를 고름. gates[표지] = 끝나기 전까지 기다리는 Promise
+let scanOut = { summary: '없음', findings: [] }; const scanCalls = [];
+const runner = async (prompt, o) => {
+  if (/\[스스로 점검\]/.test(prompt)) { scanCalls.push({ prompt, o }); return { ok: true, text: J(scanOut), log: 'scan.log' }; } // 2026-12-08 스스로 점검
+  const m = /\[작업 (RT\S+)\] (.+)/.exec(prompt); const title = m ? m[2] : ''; const key = Object.keys(plan).find(k => title.includes(k)) || '';
+  const p = plan[key] || {}; const cls = o.allowedTools === 'Skill,Read,Glob,Grep'; calls.push({ cls, key, wave: o.wave, prompt });
+  if (gates[key] && !cls) await gates[key].p;
+  if (cls) return { ok: true, text: J(p.cls || { size: 'small', reason: '한 파일', files: [], plan: [] }) };
+  return { ok: p.ok !== false, text: J(p.out || { done: true, summary: '고침', skills_used: ['db'], need_skills: [] }), writes: (p.writes || []).map(w => path.join(root, w)), log: 'x.log' };
+};
+const ag = { jsonOrRetry: async r => { const mm = /```json\s*([\s\S]*?)```/.exec((r && r.text) || ''); return { out: mm ? JSON.parse(mm[1]) : null }; }, stopWave: w => { stoppedW.push(w); return true; } };
+const stoppedW = [];
+const mods = { 'ai-gate': { check: () => gateL }, 'orch-batch': { request: o => { reqs.push(o); return { id: `BQ20261208_0900${String(reqs.length).padStart(2, '0')}` }; } }, 'orch-agent': ag,
+  'orch-skills': { noteUse: (k, n, id) => used.push([k, n, id]), noteNeed: (k, n, id) => need.push([k, n, id]), promptNote: (k, s) => `스킬(${k}): ${s.join(', ')}` } };
+const gate = k => { let rel; const p = new Promise(r => { rel = r; }); gates[k] = { p, rel }; };
+const until = async (fn, ms) => { const t = Date.now(); while (Date.now() - t < (ms || 3000)) { if (fn()) return true; await wait(20); } return false; };
+const T = (k, id) => R.tasks(k).find(x => x.id === id);
+
+(async () => {
+  R.init({ paths: () => ({ root, vibeDir }), runner, mods, tickMs: 0, noScan: true });
+  // R1
+  const rs = R.roles(); chk('R1 역할 8개, 화면 순서 컨설턴트, PM, DBA, DB 엔지니어, 보안전문가, Solution, FE, 4GL(2026-12-08 사용자 지시), 담당자 자동(일 없으면 0, 역할별 상한 4)', rs.map(r => r.k).join() === 'consultant,pm,dba,dbeng,security,solution,fe,4gl' && R.view().roles.map(r => r.k).join() === 'consultant,pm,dba,dbeng,security,solution,fe,4gl' && rs.every(r => r.workers === 0 && r.workerMax === 4));
+  { const sc = rs.find(r => r.k === 'security') || {}; chk('R1 보안전문가 = 쓰기 Doc/VMO_ROLES/security/ 만, 시작 스킬 security-review, 비밀값 원문 옮기지 않음', sc.en === 'Security Specialist' && sc.write.join() === 'Doc/VMO_ROLES/security/' && sc.skills.includes('security-review') && /비밀값 원문은 결과에 옮기지 않음/.test(sc.duty));
+    chk('R8 배정: SQL 인젝션, .env 비밀번호 = security / PKG 튜닝 = dba / 배치 JOB = dbeng', R.route('SQL 인젝션 점검') === 'security' && R.route('.env 비밀번호 노출') === 'security' && R.route('PKG 튜닝') === 'dba' && R.route('배치 JOB 실패') === 'dbeng'); }
+  chk('R1 컨설턴트 = VM 솔루션 컨설팅만(12-08 사용자), 큰 그림 점검 맡음', /VM\(VIBEMATE\) 솔루션 컨설팅/.test(rs[0].duty) && /관계없는 일반론/.test(rs[0].duty) && /큰 그림 점검/.test(rs[0].duty));
+  chk('R1 DB 엔지니어 = DB 배치 프로그램(12-08 회신 D2)', /배치 프로그램/.test((rs.find(r => r.k === 'dbeng') || {}).duty));
+  chk('R1 담당자 수 단추 없음(2026-12-08 자동 배정) = setWorkers 아무것도 안 바꿈', R.setWorkers('fe', 3) === null && R.roles().find(r => r.k === 'fe').workerMax === 4);
+  hj({ orch: { roles: { dba: { workers: 0, skills: ['db', 'x-skill'] } } } });
+  chk('R1 harness orch.roles 로 덮어씀(workers 0 = 그 역할 멈춤, 스킬)', R.roles().find(r => r.k === 'dba').paused === true && R.roles().find(r => r.k === 'dba').workerMax === 0 && R.roles().find(r => r.k === 'dba').skills.includes('x-skill'));
+  hj({});
+  // R8
+  chk('R8 배정: 튜닝 = DBA', R.route('PKG_SSP0045 실행 계획 튜닝') === 'dba');
+  chk('R8 배정: 배치 JOB = DB 엔지니어', R.route('야간 배치 JOB 실패 재처리') === 'dbeng');
+  chk('R8 배정: shared 경로 = Solution', R.route('그리드 공통 수정', ['nscm-fe/src/shared/grid/Grid.tsx']) === 'solution');
+  chk('R8 배정: 화면 조회 조건 = FE', R.route('SCP0104 조회 조건 누락') === 'fe');
+  chk('R8 배정: 소개 자료 = 컨설턴트, 안 걸리면 컨설턴트', R.route('VM 소개 자료 개정') === 'consultant' && R.route('무엇인가') === 'consultant');
+  const fc = R.addFromConsult({ role_tasks: [{ role: 'dba', title: 'IX 점검', text: 'SSP0045 인덱스 점검' }, { title: '배치 JOB 시각 정리' }] }, 'C1');
+  chk('R8 컨설턴트 과제 → 역할 큐(역할 없으면 배정)', fc.length === 2 && R.tasks('dba').some(t => t.ref === 'C1#0') && R.tasks('dbeng').some(t => t.ref === 'C1#1'));
+  chk('R8 같은 과제 두 번 = 중복 안 넣음', R.addFromConsult({ role_tasks: [{ role: 'dba', title: 'IX 점검', text: 'x' }] }, 'C1').length === 0);
+  for (const k of R.KEYS) fs.rmSync(path.join(vibeDir, 'orch', 'roles', k), { recursive: true, force: true });
+  // D1 한도 멈춤
+  gateL = { stop: true, why: 'AI 주간 한도 94%(멈춤 기준 90%)' };
+  const a0 = R.add({ role: 'fe', title: '한도 A', text: '화면 버튼 수정', from: 'user' });
+  chk('D1 한도 넘음 = 사람이 넣은 작업도 시작 안 함', R.schedule().length === 0 && T('fe', a0.id).status === 'wait' && /94%/.test(R.view().hold));
+  gateL = { stop: false };
+  // R4 small 바로 수행
+  plan['한도 A'] = { cls: { size: 'small', reason: '파일 1개', files: ['nscm-fe/features/a/A.tsx'], plan: ['고침'] }, writes: ['nscm-fe/features/a/A.tsx'] };
+  R.schedule(); await until(() => /^(done|fail)$/.test(T('fe', a0.id).status));
+  const t0 = T('fe', a0.id);
+  chk('R4 분류 small = 같은 담당자가 바로 수행, 완료', t0.status === 'done' && t0.cls.size === 'small' && t0.changed.join() === 'nscm-fe/features/a/A.tsx' && !t0.outside.length, JSON.stringify(t0));
+  chk('R4 분류 실행 = 읽기 전용 도구, 실행 = wave role_*', calls.filter(c => c.key === '한도 A')[0].cls && calls.filter(c => c.key === '한도 A').every(c => /^role_RT/.test(c.wave)));
+  chk('R6 연결: 쓴 스킬 기록', used.some(u => u[0] === 'fe' && u[2] === a0.id));
+  chk('R1 지시문 = 역할, 쓰기 범위, 스킬', /FE 엔지니어/.test(calls[0].prompt) && /쓰기 범위: nscm-fe\/features\//.test(calls[0].prompt) && /스킬\(fe\)/.test(calls[0].prompt));
+  // 범위 밖 수정
+  plan['범위 B'] = { writes: ['nscm-be/src/X.java'] }; const b0 = R.add({ role: 'fe', title: '범위 B', text: 'x' }); R.schedule(); await until(() => /^(done|fail)$/.test(T('fe', b0.id).status));
+  chk('범위 밖 수정 = outside 에 기록', T('fe', b0.id).outside.join() === 'nscm-be/src/X.java');
+  // R5 BATCH 이관
+  plan['큰 C'] = { cls: { size: 'batch', reason: '화면 5개', files: ['a', 'b'], plan: ['1단계', '2단계'] } };
+  const c0 = R.add({ role: 'dba', title: '큰 C', text: 'PKG 5개 튜닝' }); R.schedule(); await until(() => T('dba', c0.id).status === 'batch');
+  chk('R5 분류 batch = BATCH JOB 요청(role dba, 플랜 포함)', T('dba', c0.id).status === 'batch' && reqs.length === 1 && reqs[0].role === 'dba' && /1\. 1단계/.test(reqs[0].text) && /^\[DBA\] 큰 C/.test(reqs[0].title), JSON.stringify(reqs));
+  fs.mkdirSync(path.join(vibeDir, 'orch'), { recursive: true });
+  fs.appendFileSync(path.join(vibeDir, 'orch', 'batch_history.jsonl'), JSON.stringify({ id: 'B20261208_090001', end: '2026-12-08 10:00:00', n: 3, ended: 3, left: [] }) + '\n');
+  chk('R5 BATCH JOB 끝 기록 = 역할 작업 완료', R.syncBatch() === 1 && T('dba', c0.id).status === 'done' && /끝 3\/3/.test(T('dba', c0.id).result));
+  // R3 병렬, 상한, 파일 겹침
+  hj({ orch: { roleWorkerMax: 2 } }); gate('병렬1'); gate('병렬2'); plan['병렬1'] = { cls: { size: 'small', files: ['f/1.ts'] } }; plan['병렬2'] = { cls: { size: 'small', files: ['f/2.ts'] } }; plan['병렬3'] = { cls: { size: 'small', files: ['f/3.ts'] } };
+  const p1 = R.add({ role: 'fe', title: '병렬1', text: 'x' }), p2 = R.add({ role: 'fe', title: '병렬2', text: 'x' }), p3 = R.add({ role: 'fe', title: '병렬3', text: 'x' });
+  R.schedule(); await until(() => T('fe', p1.id).status === 'run' && T('fe', p2.id).status === 'run');
+  chk('R3 담당자 자동 = 시작할 수 있는 작업 수만큼, 역할별 상한 2 = 2건 동시 진행, 3번째는 대기', T('fe', p1.id).status === 'run' && T('fe', p2.id).status === 'run' && T('fe', p3.id).status === 'wait');
+  hj({ orch: { roleMaxTotal: 3, roleWorkerMax: 2 } }); gate('DB1'); gate('DB2'); plan['DB1'] = { cls: { size: 'small', files: ['d/1.sql'] } }; plan['DB2'] = { cls: { size: 'small', files: ['d/2.sql'] } };
+  const d1 = R.add({ role: 'dba', title: 'DB1', text: 'x' }), d2 = R.add({ role: 'dba', title: 'DB2', text: 'x' }); R.schedule(); await until(() => R._running.size >= 3);
+  chk('R3 전체 상한 3 = DBA 작업 2건이어도 1건만 더 시작', R._running.size === 3 && [d1, d2].filter(d => /^(classify|run)$/.test(T('dba', d.id).status)).length === 1, String(R._running.size));
+  gates['병렬1'].rel(); gates['병렬2'].rel(); gates['DB1'].rel(); gates['DB2'].rel(); hj({});
+  await until(() => [p1, p2, p3].every(p => T('fe', p.id).status === 'done') && [d1, d2].every(d => T('dba', d.id).status === 'done'), 4000);
+  chk('R3 자리 나면 대기 작업 이어서 진행', [p1, p2, p3].every(p => T('fe', p.id).status === 'done') && [d1, d2].every(d => T('dba', d.id).status === 'done'));
+  gate('겹침1'); plan['겹침1'] = { cls: { size: 'small', files: ['same/S.ts'] } }; plan['겹침2'] = { cls: { size: 'small', files: ['same/S.ts'] } };
+  const o1 = R.add({ role: 'fe', title: '겹침1', text: 'x' }); R.schedule(); await until(() => T('fe', o1.id).status === 'run');
+  const o2 = R.add({ role: 'fe', title: '겹침2', text: 'x' }); R.schedule(); await until(() => T('fe', o2.id).status === 'wait-file');
+  chk('R3 같은 파일 = 동시에 실행 안 함(파일 대기)', T('fe', o2.id).status === 'wait-file' && /겹침|same\/S\.ts/.test(T('fe', o2.id).result));
+  gates['겹침1'].rel(); await until(() => T('fe', o1.id).status === 'done'); R.schedule(); await until(() => T('fe', o2.id).status === 'done');
+  chk('R3 앞 작업 끝나면 파일 대기 작업 진행', T('fe', o2.id).status === 'done');
+  // 중지
+  gate('중지D'); plan['중지D'] = { cls: { size: 'small', files: ['z.ts'] } }; const s1 = R.add({ role: 'fe', title: '중지D', text: 'x' }); R.schedule(); await until(() => T('fe', s1.id).status === 'run');
+  R.stopTask('fe', s1.id); gates['중지D'].rel(); await wait(100);
+  chk('중지 = 그 실행만 끊음(stopWave), 결과가 와도 중지 유지', T('fe', s1.id).status === 'stop' && stoppedW.some(w => w === `role_${s1.id}_x`));
+  // 작업 모드
+  hj({ top: { repairScope: 'DB_ONLY' } });
+  chk('D5 DB MODE = FE, Solution 은 가이드만', /DB MODE/.test(R.persona(R.roleOf('fe'))) && /DB MODE/.test(R.persona(R.roleOf('solution'))) && !/DB MODE/.test(R.persona(R.roleOf('dba'))));
+  hj({});
+  // 2026-12-08 PM: 여러 Role 에 걸친 작업 = PM 이 먼저 읽고 나눔, 앞 작업 끝난 뒤 다음 작업
+  chk('PM 배정: 여러 Role 단어 = pm, SQL 인젝션 = security 만, 파일 하나는 역할 하나', R.route('PKG_SSP0045 튜닝 후 SSP0045 화면 조회 조건 반영') === 'pm' && R.route('SQL 인젝션 점검') === 'security' && R.route('그리드 공통', ['nscm-fe/src/shared/grid/Grid.tsx']) === 'solution' && R.route('x', ['nscm-fe/src/shared/a.tsx', 'nscm-fe/src/features/b/c.tsx']) === 'pm');
+  { plan['PM묶음'] = { cls: { summary: 'DB 와 화면', tasks: [{ role: 'dba', title: 'PM자식1 PKG 고침', text: 'PKG 고침' }, { role: 'fe', title: 'PM자식2 화면 반영', text: '화면', after: [0] }, { role: 'pm', title: 'PM자식3 문서', text: '문서 정리', after: [1] }] } };
+    plan['PM자식1'] = {}; gate('PM자식1');
+    const p0 = R.add({ title: 'PM묶음 PKG 튜닝 후 화면 조회 조건 반영', text: 'PKG 튜닝 후 화면 조회 조건 반영' }); chk('PM 작업 넣기 = 자동 배정 pm', p0.role === 'pm');
+    R.schedule(); await until(() => (T('pm', p0.id) || {}).status === 'split');
+    const pm = T('pm', p0.id); const kids = (pm.children || []).map(id => R.KEYS.map(k => T(k, id)).find(Boolean));
+    chk('PM 나누기 = 읽기 전용 실행, 하위 3건(dba, fe, 잘못 고른 pm → 글로 다시 배정), 부모, 앞 작업 연결', pm.status === 'split' && kids.length === 3 && kids[0].role === 'dba' && kids[1].role === 'fe' && kids[2].role !== 'pm' && kids.every(x => x.parent === p0.id && x.from === 'pm') && kids[1].after[0] === kids[0].id && kids[2].after[0] === kids[1].id && calls.some(c => c.cls && /읽기 전용 나누기/.test(c.prompt)), JSON.stringify(kids.map(x => [x.role, x.after])));
+    R.schedule(); await until(() => (T('dba', kids[0].id) || {}).status === 'run'); R.schedule(); await wait(100);
+    chk('PM 앞 작업 진행 중 = 다음 작업 시작 안 함(앞 작업 대기)', T('fe', kids[1].id).status === 'wait' && /앞 작업 대기/.test(T('fe', kids[1].id).result || ''), JSON.stringify(T('fe', kids[1].id)));
+    gates['PM자식1'].rel(); await until(() => T('dba', kids[0].id).status === 'done');
+    for (let i = 0; i < 30 && T(kids[2].role, kids[2].id).status !== 'done'; i++) { R.schedule(); await wait(50); }
+    chk('PM 앞 작업 끝 = 차례로 수행', T('fe', kids[1].id).status === 'done' && T(kids[2].role, kids[2].id).status === 'done');
+    R.syncPm(); chk('PM 하위 작업 모두 끝 = PM 작업 완료(끝 3/3)', T('pm', p0.id).status === 'done' && /3\/3/.test(T('pm', p0.id).result), T('pm', p0.id).result);
+    // 앞 작업 실패 = 뒤 작업 보류, PM 실패
+    plan['PM실패'] = { cls: { summary: 'x', tasks: [{ role: 'dba', title: 'PM실자1 PKG', text: 'PKG' }, { role: 'fe', title: 'PM실자2 화면', text: '화면', after: [0] }] } }; plan['PM실자1'] = { ok: false, out: { done: false, summary: '안 됨' } };
+    const p1 = R.add({ role: 'pm', title: 'PM실패 묶음', text: 'x' }); R.schedule(); await until(() => (T('pm', p1.id) || {}).status === 'split');
+    const k1 = T('pm', p1.id).children; await until(() => { R.schedule(); return (T('dba', k1[0]) || {}).status === 'fail'; }); R.schedule(); await wait(50);
+    chk('PM 앞 작업 실패 = 뒤 작업 보류(다시 단추 대상), PM 실패', T('fe', k1[1]).status === 'hold' && (R.syncPm(), T('pm', p1.id).status === 'fail'), JSON.stringify([T('fe', k1[1]).status, T('pm', p1.id).status]));
+    plan['PM빈'] = { cls: { summary: '없음', tasks: [] } }; const p2 = R.add({ role: 'pm', title: 'PM빈 작업', text: 'x' }); R.schedule(); await until(() => /^(fail|split)$/.test((T('pm', p2.id) || {}).status));
+    chk('PM 나누기 결과 없음 = 실패', T('pm', p2.id).status === 'fail'); }
+  // 2026-12-08 스스로 점검: Role 이 자기 영역을 읽기 전용으로 점검해 찾은 문제를 자기 큐에 넣음
+  { fs.mkdirSync(path.join(vibeDir, 'orch', 'incidents'), { recursive: true }); fs.writeFileSync(path.join(vibeDir, 'orch', 'incidents', '20261208_100000_R1.json'), JSON.stringify({ id: 'INC_OPEN1', status: 'open', title: '열린 사건 보기' }));
+    fs.writeFileSync(path.join(vibeDir, 'orch', 'incidents', '20261208_090000_R1.json'), JSON.stringify({ id: 'INC_DONE', status: 'resolved', title: '닫힌 사건' }));
+    const sp = R.scanPrompt(R.roleOf('security'));
+    chk('점검 지시문 = 읽기 전용, 점검 범위, 3건 이하, 열린 사건만 겹침 목록, 비밀값 원문 금지', /\[스스로 점검\]/.test(sp) && /읽기 전용/.test(sp) && /Read, Glob, Grep, Skill 만/.test(sp) && /3건 이하/.test(sp) && /INC_OPEN1/.test(sp) && !/INC_DONE/.test(sp) && /비밀값 원문은 결과에 쓰지 않고/.test(sp) && R.KEYS.every(k => R.SCAN[k]));
+    gateL = { stop: true, why: 'AI 주간 한도 95%' }; chk('점검 = 한도 넘으면 시작 안 함', R.scanDue({ force: true }).length === 0); gateL = { stop: false };
+    hj({ orch: { roleMaxTotal: 7 } });
+    scanOut = { summary: 'ORA 2건', findings: [{ key: 'log:ORA-01722:SSP0045', title: 'SSP0045 ORA-01722', text: '근거 .vibe/logs/x.log:12', files: ['_apply_corporate/a.sql'], severity: 'high' }, { key: 'perf:SCP0104', title: 'SCP0104 조회 6분', text: '근거 Doc/PERF_점검/UI/a.csv:3' }, { key: 'k3', title: '3' }, { key: 'k4', title: '넷째는 버림' }] };
+    const s1 = R.scanDue({ force: true, only: 'dba' }); await until(() => !R.view().roles.find(r => r.k === 'dba').scan.running && R.scanLed('dba').lastEnd);
+    const dt = R.tasks('dba').filter(t => t.from === 'self');
+    chk('점검 = 찾은 문제 3건까지 자기 큐에 넣음(from self, 위험도 표시), 읽기 전용 실행, wave role_scan_*', s1.join() === 'dba' && dt.length === 3 && /위험도 high/.test(dt[0].text) && scanCalls[0].o.allowedTools === 'Skill,Read,Glob,Grep' && /^role_scan_dba_/.test(scanCalls[0].o.wave), JSON.stringify(dt.map(t => t.title)));
+    chk('점검 원장 = 마지막 시각, 찾은 건수, 요약, 키', R.scanLed('dba').lastN === 3 && R.scanLed('dba').lastOk && /ORA 2건/.test(R.scanLed('dba').lastWhy) && !!R.scanLed('dba').keys['log:ORA-01722:SSP0045']);
+    for (const t of R.tasks('dba')) if (t.from === 'self') R.stopTask('dba', t.id);
+    R.scanDue({ force: true, only: 'dba' }); await until(() => !R.view().roles.find(r => r.k === 'dba').scan.running && scanCalls.length === 2); await wait(50);
+    chk('같은 키 = 7일 안에 다시 넣지 않음', R.tasks('dba').filter(t => t.from === 'self').length === 3 && /log:ORA-01722:SSP0045/.test(scanCalls[1].prompt));
+    chk('간격 안 = 점검 안 함(force 아님)', R.scanDue({ only: 'dba' }).length === 0);
+    for (let i = 0; i < 3; i++) R.add({ role: 'fe', title: `열림${i}`, text: 'x', noKick: true });
+    chk('열린 자기 작업 3건 이상 = 점검 미룸', !R.scanDue({ only: 'fe' }).length);
+    for (const t of R.tasks('fe')) if (/^열림/.test(t.title)) R.stopTask('fe', t.id);
+    scanOut = { summary: 'x' }; R.scanDue({ force: true, only: 'consultant' }); await until(() => !R.view().roles.find(r => r.k === 'consultant').scan.running && R.scanLed('consultant').lastEnd);
+    chk('점검 결과 JSON 없음 = 실패 기록, 작업 안 넣음', R.scanLed('consultant').lastOk === false && /JSON 없음/.test(R.scanLed('consultant').lastWhy));
+    hj({ orch: { roleSelfScan: false } }); chk('orch.roleSelfScan false = 점검 끔', R.scanDue({ force: true }).length === 0 && R.view().roles[0].scan.on === false); hj({});
+    const vs = R.view().roles.find(r => r.k === 'dba').scan; chk('화면 자료 scan = 마지막, 다음, 건수, 점검 범위', !!vs.lastEnd && /^\d{4}-/.test(vs.next) && vs.lastN === 0 && !!vs.focus, JSON.stringify(vs)); }
+  // 2026-12-08 사용자 지시: Role 기능 점검(없는 도구, 스킬을 스스로 찾아 만드는 작업), DBA ERD(DA#) 비교
+  { const cp = R.scanPrompt(R.roleOf('dba'), '[ERD 보완 점검] 표지줄');
+    chk('기능 점검 지시문 = 이미 만든 기능(dba erd), capabilities 2건 이하, 자리 tools/Role/dba/, ERD 결과 줄', /\[Role 기능 점검\]/.test(cp) && /- erd: ERD\(DA#\)/.test(cp) && /capabilities 에 2건 이하/.test(cp) && /tools\/Role\/dba\//.test(cp) && /\[ERD 보완 점검\] 표지줄/.test(cp) && /"capabilities":\[/.test(cp));
+    chk('기능 점검 지시문 = 모든 Role 에 들어감, 역할 도구 쓰기 범위', R.KEYS.every(k => /\[Role 기능 점검\]/.test(R.scanPrompt(R.roleOf(k))) && new RegExp(`tools/Role/${k}/`).test(R.persona(R.roleOf(k)))));
+    chk('DBA 맡는 일, 실행 지시문 = ERD(DA#) 사용법(다른 Role 에는 없음)', /ERD\(도구 DA#\)/.test(R.roleOf('dba').duty) && /erd_da\.py export/.test(R.persona(R.roleOf('dba'))) && /erd_da\.py diff/.test(R.persona(R.roleOf('dba'))) && !/erd_da/.test(R.persona(R.roleOf('fe'))));
+    chk('ERD, DA# 말 = DBA 배정', R.route('ERD 컬럼 누락 보완') === 'dba' && R.route('DA# 모델 반영') === 'dba', [R.route('ERD 컬럼 누락 보완'), R.route('DA# 모델 반영')].join());
+    let ea = null; let er = { code: 0, out: '' }; R.dispose(); R.init({ paths: () => ({ root, vibeDir }), runner, mods, tickMs: 0, noScan: true, erdRun: async a => { ea = a; return er; } });
+    const n0 = await R.erdScan(); chk('ERD 모델 파일 없음 = 건너뜀 안내, 실행 안 함', /모델 파일 없음/.test(n0) && /Doc\/VMO_ROLES\/dba\/erd\/model\//.test(n0) && ea === null, n0);
+    const md = path.join(root, 'Doc', 'VMO_ROLES', 'dba', 'erd', 'model'); fs.mkdirSync(md, { recursive: true }); fs.writeFileSync(path.join(md, 'old.csv'), 'x'); await wait(30); fs.writeFileSync(path.join(md, 'DA_export.sql'), 'x'); fs.writeFileSync(path.join(md, 'memo.txt'), 'x');
+    er = { code: 0, out: 'log\n' + JSON.stringify({ ok: true, total: 3, counts: { COL_ONLY_DB: 2, TYPE_DIFF: 1 }, modelTables: 5, dbTables: 9, bothTables: 4 }) };
+    const n1 = await R.erdScan();
+    chk('ERD 비교 = 가장 최근 모델 파일(.sql), diff 인자, 결과 건수 줄', ea && ea[1] === 'diff' && /DA_export\.sql$/.test(ea[ea.indexOf('--model') + 1]) && ea.includes('--conn') && ea[ea.indexOf('--owner') + 1] === 'SCM_MGR' && /erd_da\.py$/.test(ea[0]) && /차이 3건\(COL_ONLY_DB 2, TYPE_DIFF 1\)/.test(n1) && /erd_diff\.md/.test(n1), JSON.stringify([ea, n1]));
+    fs.mkdirSync(path.join(root, 'm'), { recursive: true }); fs.writeFileSync(path.join(root, 'm', 'x.xlsx'), 'x'); hj({ orch: { roles: { dba: { erd: { model: 'm/x.xlsx', like: 'TB_DM_%', dbSnapshot: 's.json' } } } } }); await R.erdScan();
+    chk('ERD 설정 = 모델 경로, like, 스냅샷', ea[ea.indexOf('--model') + 1] === path.join(root, 'm/x.xlsx') && ea[ea.indexOf('--like') + 1] === 'TB_DM_%' && ea[ea.indexOf('--db-snapshot') + 1] === path.join(root, 's.json'));
+    fs.writeFileSync(path.join(root, 'm.sql'), 'x'); hj({ orch: { roles: { dba: { erd: { model: 'm.sql' } } } } }); er = { code: 1, out: JSON.stringify({ ok: false, error: 'DPY-4011: timed out' }) };
+    chk('ERD 실행 실패 = 실패 줄(finding 1건 지시)', /실행 실패\(DPY-4011: timed out\)/.test(await R.erdScan()) && /erd:run-fail/.test(await R.erdScan()));
+    hj({ orch: { roles: { dba: { erd: { enabled: false } } } } }); ea = null; chk('ERD 끔 = 빈 줄, 실행 안 함', (await R.erdScan()) === '' && ea === null); hj({ orch: { roleMaxTotal: 7 } });
+    for (const t of R.tasks('dba')) if (!/^(done|fail|stop)$/.test(t.status)) R.stopTask('dba', t.id);
+    er = { code: 0, out: JSON.stringify({ ok: true, total: 0, counts: {}, modelTables: 1, dbTables: 1, bothTables: 1 }) }; fs.rmSync(md, { recursive: true, force: true });
+    const nNeed = need.length; const sc0 = scanCalls.length;
+    plan['실행 계획 보기'] = { writes: ['tools/Role/dba/plan.py', '.claude/skills/role-dba-plan-viewer/SKILL.md'], out: { done: true, summary: 'python tools/Role/dba/plan.py <SQL_ID>', skills_used: [], need_skills: [] } };
+    gate('실행 계획 보기');
+    scanOut = { summary: '기능 1건', findings: [], capabilities: [{ topic: 'Plan Viewer', title: '실행 계획 보기 도구', text: '만들 것 tools/Role/dba/plan.py', files: ['tools/Role/dba/plan.py'], need_skills: ['sql-plan'] }, { topic: 'erd', title: '이미 있음' }, { topic: 'c3', title: '셋째 버림' }] };
+    R.scanDue({ force: true, only: 'dba' }); await until(() => scanCalls.length > sc0 && !R.view().roles.find(r => r.k === 'dba').scan.running && R.scanLed('dba').lastCap != null); await wait(50);
+    const ct = R.tasks('dba').filter(t => t.from === 'self-cap');
+    chk('기능 점검 = 없는 기능만 만드는 작업(from self-cap, [기능], 키 cap:dba:plan-viewer), 이미 있는 erd 와 3번째는 안 넣음, 필요 스킬 기록', ct.length === 1 && ct[0].title === '[기능] 실행 계획 보기 도구' && ct[0].ref === 'cap:dba:plan-viewer' && /tools\/Role\/dba\//.test(ct[0].text) && need.length === nNeed + 1 && need[need.length - 1][1].join() === 'sql-plan' && R.scanLed('dba').lastCap === 1, JSON.stringify([ct.map(t => [t.title, t.ref]), need.slice(nNeed), R.scanLed('dba').lastCap]));
+    await until(() => R.view().roles.find(r => r.k === 'dba').capOpen === 1 && (T('dba', ct[0].id) || {}).status === 'run'); const v0 = R.view().roles.find(r => r.k === 'dba'); chk('화면 자료 = 기능 목록(erd), 만드는 중 1건', v0.caps.map(c => c.topic).join() === 'erd' && v0.capOpen === 1, JSON.stringify([v0.caps, v0.capOpen]));
+    gates['실행 계획 보기'].rel();
+    R.schedule(); await until(() => (T('dba', ct[0].id) || {}).status === 'done', 4000);
+    const cd = T('dba', ct[0].id); const caps = R.capsOf('dba');
+    chk('기능 작업 완료 = 기능 원장 caps.json 에 남음(주제, 파일, 쓰는 법), 역할 도구 자리는 범위 안', cd.status === 'done' && !(cd.outside || []).length && caps.some(c => c.topic === 'plan-viewer' && c.files.includes('tools/Role/dba/plan.py') && /plan\.py <SQL_ID>/.test(c.use)), JSON.stringify([cd.status, cd.outside, caps]));
+    scanOut = { summary: '같은 기능', findings: [], capabilities: [{ topic: 'plan viewer', title: '실행 계획 보기 도구' }] }; const sc1 = scanCalls.length;
+    R.scanDue({ force: true, only: 'dba' }); await until(() => scanCalls.length > sc1 && !R.view().roles.find(r => r.k === 'dba').scan.running); await wait(50);
+    chk('만든 기능 = 다음 점검 지시문 목록에 보이고 다시 넣지 않음', R.tasks('dba').filter(t => t.from === 'self-cap').length === 1 && /- plan-viewer: 실행 계획 보기 도구/.test(scanCalls[scanCalls.length - 1].prompt));
+    chk('capTopic = 영문 소문자, 공백은 -', R.capTopic('Plan Viewer') === 'plan-viewer' && R.capTopic('') === 'cap'); hj({}); }
+  // 2026-12-08 사용자 지시: 4GL Role 따로, 설정에서 쓸 Role 여러 개 고름(orch.roleUse)
+  { const g = R.roleOf('4gl'); chk('4GL Role = 영문 4GL Engineer, 스킬 winforms-expert, csharp-expert, 쓰기 = AS-IS 사본, 도구, 빌드 로그, Doc/VMO_ROLES/4gl/(원본 소스 없음), 원본은 가이드만', g && g.en === '4GL Engineer' && g.skills.includes('winforms-expert') && g.skills.includes('csharp-expert') && g.write.join() === 'GSCM/_asis_local/,GSCM/tools/AsisLocal/,GSCM/_build_logs/,Doc/VMO_ROLES/4gl/' && /가이드/.test(g.duty) && /PowerBuilder/.test(g.duty) && /Visual Basic/.test(g.duty) && !!R.SCAN['4gl']);
+    chk('4GL 배정: PowerBuilder, WinForms 화면, .cs, GSCM 경로, VB.NET, 파워빌더 = 4gl / React 화면 = fe / PKG = dba', R.route('PowerBuilder 화면 보완') === '4gl' && R.route('WinForms 화면 버튼 오류') === '4gl' && R.route('x', ['GSCM/06.UIL/a/DMF0003.cs']) === '4gl' && R.route('VB.NET 모듈 수정') === '4gl' && R.route('파워빌더 윈도우') === '4gl' && R.route('React 화면 그리드') === 'fe' && R.route('PKG 튜닝') === 'dba', [R.route('PowerBuilder 화면 보완'), R.route('WinForms 화면 버튼 오류'), R.route('x', ['GSCM/06.UIL/a/DMF0003.cs']), R.route('VB.NET 모듈 수정'), R.route('파워빌더 윈도우'), R.route('React 화면 그리드')].join());
+    { const py = path.resolve(dir, '..', 'Harness', 'verify', 'set_role_use.py'); const m = fs.existsSync(py) ? /KNOWN = \[([^\]]*)\]/.exec(fs.readFileSync(py, 'utf8')) : null; chk('set_role_use.py KNOWN = orch-roles ROLES 순서와 같음', !!m && m[1].replace(/['\s]/g, '') === R.KEYS.join(), m && m[1]); }
+    hj({ orch: { roleUse: ['fe', 'dba', 'xx'] } });
+    chk('roleUse = 고른 Role 만 화면, 목록(ROLES 순서), 모르는 키 무시', R.roles().map(r => r.k).join() === 'dba,fe' && R.view().roles.map(r => r.k).join() === 'dba,fe');
+    chk('roleUse = 쓰는 Role 만 배정, 여러 Role 인데 PM 안 씀 = 첫 Role, 아무것도 안 걸림 + 컨설턴트 안 씀 = 쓰는 첫 Role', R.route('PKG 튜닝') === 'dba' && R.route('PKG 튜닝하고 React 화면 수정') === 'dba' && R.route('보안 취약점') === 'dba' && R.route('아무 말') === 'dba');
+    const ux = R.add({ role: 'security', title: '안 쓰는 Role 지정', text: 'React 화면 수정', noKick: true }); chk('안 쓰는 Role 로 넣으면 = 글로 다시 배정', ux.role === 'fe', ux.role); R.stopTask('fe', ux.id);
+    const sd = R.scanDue({ force: true }); chk('roleUse = 쓰는 Role 만 스스로 점검', sd.every(k => ['dba', 'fe'].includes(k)), sd.join()); await until(() => !R.view().roles.some(r => r.scan.running)); await wait(50);
+    for (const k of ['dba', 'fe']) for (const t of R.tasks(k)) if (/^self/.test(t.from) && !/^(done|fail|stop)$/.test(t.status)) R.stopTask(k, t.id);
+    hj({ orch: { roleUse: [] } }); chk('roleUse 빈 목록 = 전부', R.roles().length === 8); hj({}); }
+  // 화면 자료
+  const v = R.view(); const fe = v.roles.find(r => r.k === 'fe');
+  chk('R9 자료 = 역할 8개, 담당자 수, 건수, 최근 작업(최대 15건, 진행 중 먼저, 최신 먼저)', v.roles.length === 8 && fe.workerMax === 4 && fe.n.done >= 5 && fe.recent.length === Math.min(15, R.tasks('fe').length) && fe.recent[0].id === (R.tasks('fe').filter(t => !/^(done|fail|stop|batch)$/.test(t.status)).slice(-1)[0] || R.tasks('fe').slice(-1)[0]).id && !/^(done|fail|stop|batch)$/.test(fe.recent[0].status) && /^(done|fail|stop|batch)$/.test(fe.recent[1].status) && fe.recent[0].statusKo, JSON.stringify(fe.n) + ' ' + fe.recent.length + ' ' + fe.recent.map(x => x.status).join() + ' ' + R.tasks('fe').map(x => x.status).join());
+  // 다시 로드
+  const a = R.tasks('fe'); a.push({ id: 'RTX', role: 'fe', title: '끊김', text: 'x', status: 'run', log: [] }); fs.writeFileSync(path.join(vibeDir, 'orch', 'roles', 'fe', 'tasks.json'), JSON.stringify(a));
+  R.dispose(); R.init({ paths: () => ({ root, vibeDir }), runner, mods, tickMs: 0, noScan: true });
+  chk('창 다시 로드 = 진행 중이던 작업 다시 대기', /^(wait|classify|run|done)$/.test(T('fe', 'RTX').status) && /끊김/.test(T('fe', 'RTX').result || '끊김'));
+  await wait(200); R.dispose();
+  try { fs.rmSync(root, { recursive: true, force: true }); } catch { }
+  console.log(ok ? 'ALL PASS' : 'SOME FAIL'); process.exit(ok ? 0 : 1);
+})().catch(e => { console.log('FAIL 예외', e.stack); process.exit(1); });

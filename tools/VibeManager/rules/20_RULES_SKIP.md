@@ -1,6 +1,6 @@
 # 20_RULES_SKIP — 이관하지 않은 룰·프로세스와 이유 (2026-10-19)
 
-> 기준: ①Vibe_Manager 파이프라인(AsisFacts → 카탈로그 → 생성 → 게이트 → 수선 → 등록 → E2E)이 **같은 목적을 기계적으로 대체**하는 것, ②대화형 Claude Code 세션 운영 규칙이라 `claude -p` 하네스에서 **발목을 잡는** 것, ③현재 범위(DM/SCP, 로컬 환경) 밖인 것. "제외" 는 룰 원문을 지운다는 뜻이 아니라 **Vibe_Manager 가 로드·강제하지 않는다**는 뜻이다. 원문은 그대로 `Doc/_rules_v2/…` 에 남아 있고, 사람이 Claude Code 를 직접 쓸 때는 기존대로 동작한다.
+> 기준: ①VIBEMATE 파이프라인(AsisFacts → 카탈로그 → 생성 → 게이트 → 수선 → 등록 → E2E)이 **같은 목적을 기계적으로 대체**하는 것, ②대화형 Claude Code 세션 운영 규칙이라 `claude -p` 하네스에서 **발목을 잡는** 것, ③현재 범위(DM/SCP, 로컬 환경) 밖인 것. "제외" 는 룰 원문을 지운다는 뜻이 아니라 **VIBEMATE 이 로드·강제하지 않는다**는 뜻이다. 원문은 그대로 `Doc/_rules_v2/…` 에 남아 있고, 사람이 Claude Code 를 직접 쓸 때는 기존대로 동작한다.
 
 ## A. 대화형 세션 운영 규칙 → 하네스에서는 끔 (`VIBE_HARNESS=1`)
 | 항목 | 출처 | 이유 / 대체 |
@@ -14,7 +14,7 @@
 | `verification-completion-honesty`(#126) 보고 3-상태 양식, `ui_gate_runner.py` 9섹션 리포트 경로 첨부 의무, `asis_mapping_gate --check`, `wiring_chain_check`, `regression-impact.ps1` | #126, UI체크 3.4, G5 | 원칙(검증 없으면 PASS 아님)은 이관(§A-6). 러너 자체는 `check.js --final`·`DOD.md`·`PIPELINE.md`·E2E 요약이 대체. 기존 파이썬 러너는 `_artifacts/_diagnostics` 에 그대로(병행 가능, 필수 아님) |
 | `claude-md-changelog-policy`(#77), `issue-feed-rules`(#86), `issue-log-daily-workflow`(#88) | hooks | 문서 운영 정책. Vibe 산출물은 `Doc/gen`·`.vibe/` 에 기록 |
 | `file-write-fallback`(#17) | hook | 하네스는 파일 쓰기 실패 = exit 1 → NEEDS_HUMAN |
-| CLAUDE.md 절대 원칙 #8 "**보완 = DB 객체 수정 우선, FE/BE 는 직접 수정하지 않고 가이드만**"(2026-10-15) | CLAUDE.md §1-8 | **사용자 확정(2026-10-19)**: 이 원칙은 대화형 Claude Code 세션에만 적용되고 Vibe_Manager 에는 해당하지 않는다. 하네스는 FE 페이지·PKG 를 직접 생성·수선한다 |
+| CLAUDE.md 절대 원칙 #8 "**보완 = DB 객체 수정 우선, FE/BE 는 직접 수정하지 않고 가이드만**"(2026-10-15) | CLAUDE.md §1-8 | **사용자 확정(2026-10-19)**: 이 원칙은 대화형 Claude Code 세션에만 적용되고 VIBEMATE 에는 해당하지 않는다. 하네스는 FE 페이지·PKG 를 직접 생성·수선한다 |
 
 ## B. As-is 분석 산출물 체계 → AsisFacts Fact Pack 이 대체
 | 항목 | 출처 | 이유 / 대체 |

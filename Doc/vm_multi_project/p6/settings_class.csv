@@ -12,6 +12,8 @@ vibeManager.menuStyle,도구 실행값,,,사이드바 메뉴 모양
 vibeManager.claudeCommand,도구 실행값,,claude,PC 실행 파일
 vibeManager.claudeModel,도구 실행값,,claudeModel,VMU 대화 모델
 vibeManager.modelList,도구 실행값,,modelList,VMU 모델 목록
+vibeManager.autoCompactTokens,도구 실행값,,,VMA, VMU 자동 압축 기준 토큰(vm-settings 직접 읽음. 비우면 400000 의 90%)
+vibeManager.planModel,도구 실행값,,planModel,Plan 모드 모델(비우면 최상위 Fable)
 vibeManager.claudeStartupDelayMs,도구 실행값,,claudeDelay,PC 대기 시간
 vibeManager.agentDriver,도구 실행값,,agentDriver,3단계 Agent 실행 방식
 vibeManager.agentModel,도구 실행값,,agentModel,3단계 Agent 모델

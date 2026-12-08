@@ -1,5 +1,5 @@
 {
-  "$schema": "Vibe_Manager steps — 변수: ${root} ${toolsDir} ${harnessDir} ${tobeDir} ${outDir} ${tobeOutDir} ${gapDir} ${genDir} ${agentDriver} ${agentModel} ${input:이름}",
+  "$schema": "VIBEMATE steps — 변수: ${root} ${toolsDir} ${harnessDir} ${tobeDir} ${outDir} ${tobeOutDir} ${gapDir} ${genDir} ${agentDriver} ${agentModel} ${input:이름}",
   "steps": [
     {
       "id": "S1",
@@ -3061,6 +3061,98 @@
                 {
                   "value": "NONE",
                   "description": "수행 없음 — VMO 는 보완까지만. 작업 재개·재실행은 사용자"
+                },
+                {
+                  "value": "STATUS",
+                  "description": "현재 값만 표시"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "S8.aiWeeklyStop",
+          "title": "AI 주간 한도 상한 (harness.json orch.aiWeeklyStopPct)",
+          "title_en": "AI weekly limit stop",
+          "kind": "python",
+          "script": "${harnessDir}/verify/set_ai_stop_pct.py",
+          "splitArgs": true,
+          "args": [
+            "WEEKLY",
+            "${input:pct}"
+          ],
+          "inputs": [
+            {
+              "name": "pct",
+              "prompt": "AI 주간 한도 상한 — 주간 사용률이 이 값 이상이면 VMO 자가진단, 자동 보완, BATCH JOB 의 자동 AI 호출을 멈춤(감시, 알림, 사람이 시킨 일은 계속)",
+              "options": [
+                {
+                  "value": "80",
+                  "description": "80% — 주간 사용률 80% 에서 멈춤"
+                },
+                {
+                  "value": "90",
+                  "description": "90% — 주간 사용률 90% 에서 멈춤(2026-12-05 사용자 지시)"
+                },
+                {
+                  "value": "95",
+                  "description": "95% — 주간 사용률 95% 에서 멈춤"
+                },
+                {
+                  "value": "100",
+                  "description": "100%(기본) — 다 쓴 때만 멈춤"
+                },
+                {
+                  "value": "0",
+                  "description": "상한 없음 — 멈추지 않음"
+                },
+                {
+                  "value": "STATUS",
+                  "description": "현재 값만 표시"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "S8.aiSessionStop",
+          "title": "AI 5시간 한도 상한 (harness.json orch.aiSessionStopPct)",
+          "title_en": "AI 5-hour limit stop",
+          "kind": "python",
+          "script": "${harnessDir}/verify/set_ai_stop_pct.py",
+          "splitArgs": true,
+          "args": [
+            "SESSION",
+            "${input:pct}"
+          ],
+          "inputs": [
+            {
+              "name": "pct",
+              "prompt": "AI 5시간 한도 상한 — 5시간 사용률이 이 값 이상이면 자동 AI 호출을 멈춤. 주간과 같음 = 주간 상한 값을 씀",
+              "options": [
+                {
+                  "value": "SAME",
+                  "description": "주간과 같음(기본) — 주간 상한 값을 그대로 씀"
+                },
+                {
+                  "value": "80",
+                  "description": "80% — 5시간 사용률 80% 에서 멈춤"
+                },
+                {
+                  "value": "90",
+                  "description": "90% — 5시간 사용률 90% 에서 멈춤"
+                },
+                {
+                  "value": "95",
+                  "description": "95% — 5시간 사용률 95% 에서 멈춤"
+                },
+                {
+                  "value": "100",
+                  "description": "100% — 다 쓴 때만 멈춤"
+                },
+                {
+                  "value": "0",
+                  "description": "상한 없음 — 멈추지 않음"
                 },
                 {
                   "value": "STATUS",

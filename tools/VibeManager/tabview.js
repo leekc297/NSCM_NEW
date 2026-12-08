@@ -1,6 +1,6 @@
 'use strict';
 const dfmt = require('./date-fmt'); // 2026-11-23 사용자: VM 일자 = Windows 일자 형식
-// Vibe_Manager 1.9.0 — Workbench 내부 탭 뷰어(열기 류를 새 창/에디터 대신 Workbench 탭으로)
+// VIBEMATE 1.9.0 — Workbench 내부 탭 뷰어(열기 류를 새 창/에디터 대신 Workbench 탭으로)
 //   md → 렌더링 · csv → 표 · json/sql/ts/js/log/txt… → 코드 보기(줄번호) · 폴더 → 목록 · 두 텍스트 → 줄 단위 diff
 //   제외(외부 프로그램): xlsx/docx/pdf/zip 등 바이너리 → OS 기본 프로그램, http(s) → 브라우저
 const fs = require('fs'); const path = require('path');

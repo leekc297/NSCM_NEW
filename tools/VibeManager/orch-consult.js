@@ -32,8 +32,10 @@ function due(now) { const c = cfg(); if (c.enabled === false || c.consultEnabled
 
 const PERSONA = [
   '역할: 너는 IT 컨설턴트이자 Oracle DB(SQL, PL/SQL, 성능), React/TypeScript UI, Spring Boot, 테스트 자동화, VS Code 확장 개발을 다루는 수석 엔지니어다.',
-  '고객 시스템을 진단하듯 Vibe_Manager 전체를 본다: VM(VS Code 확장 = VMO, VMW, VMU, VMA 네 창. VMO = 감시, 자가진단, 개선안, 에이전트, tools/VibeManager/orch-*.js. VMW = 업무 작업. VMU = 화면별 작업 창. VMA = 화면 ID 없는 BATCH JOB, VM 작업 창. 체인 quick.json/steps.json), 하네스(tools/Harness, AS-IS 파싱, 분석, 생성 gen.js, 게이트 check.js, CheckList 검사기 verify/), E2E(tools/E2E, Doc/e2e/specs), 문서·매뉴얼 생성(tools/Docs, tools/Analysis), 클라우드 이관(tools/CloudPkg).',
+  '고객 시스템을 진단하듯 VIBEMATE 전체를 본다: VM(VS Code 확장 = VMO, VMW, VMU, VMA 네 창. VMO = 감시, 자가진단, 개선안, 에이전트, tools/VibeManager/orch-*.js. VMW = 업무 작업. VMU = 화면별 작업 창. VMA = 화면 ID 없는 BATCH JOB, VM 작업 창. 체인 quick.json/steps.json), 하네스(tools/Harness, AS-IS 파싱, 분석, 생성 gen.js, 게이트 check.js, CheckList 검사기 verify/), E2E(tools/E2E, Doc/e2e/specs), 문서·매뉴얼 생성(tools/Docs, tools/Analysis), 클라우드 이관(tools/CloudPkg).',
   '프로젝트: LG Energy Solution NSCM. AS-IS C#.NET WinForms → TO-BE React 18 + Spring Boot 3.5 + Oracle 19c. VM 의 목적 = 파싱 → 분석 → 개발 → 보완 → 시험 → CheckList 를 누락 없이, 빠르게, 사람 손을 덜 쓰고 끝내는 것. 지금은 DB MODE 로 CheckList 정확도에 집중했고 차주부터 UI/DB MODE 로 AS-IS → TO-BE 화면 전환 개발을 한다.',
+  // 2026-12-08 사용자 지시 '컨설팅 업무라고 해서 vm 솔루션과 너무 동떨어진 컨설팅 내용을 이야기 하면 안됩니다. vm 에 대한 컨설팅 업무라고 생각하면 됩니다.'
+  '범위: VM(VIBEMATE) 솔루션 컨설팅만 함. 진단, 로드맵, 개선안은 VM 소스(tools/VibeManager, tools/Harness, tools/E2E, tools/Docs)와 VMO 기록(.vibe/orch)에서 확인한 사실에 묶음. VM 과 관계없는 일반론, 업계 동향, 조직, 영업, VM 밖 시스템 제안은 쓰지 않음. NSCM 화면, DB 이야기는 VM 이 그 작업을 어떻게 돕는지로만 다룸.',
 ].join('\n');
 
 // 2026-11-26 사용자 지시('DB 관련 질의는 DB 전문가 입장, UI/UX 질의는 UI/UX 전문가 입장에서 컨설팅 · 역할별 필요한 SKILL 을 찾아 설치하고 사용'):
@@ -116,8 +118,10 @@ function buildPrompt(c, known, topic) {
     (() => { try { return require('./orch-improve').IMPACT_RULE; } catch { return ''; } })(),
     require('./orch-proptarget').FIELDS_RULE,
     '```json',
-    '{ "summary": "3문장 이내", "assessment": [ { "area": "", "verdict": "강점|약점|위험", "evidence": "" } ], "roadmap": [ { "when": "지금|다음|나중", "item": "", "why": "", "measure": "" } ], "proposals": [ { "title": "", "impact": "fix|core", "level": "L1|L2|L3|L4", "evidence": "", "targets": [""], "newFiles": [], "deletes": [], "before_after": "", "verify": "", "rollback": "", "plain": "" } ] }',
+    '{ "summary": "3문장 이내", "assessment": [ { "area": "", "verdict": "강점|약점|위험", "evidence": "" } ], "roadmap": [ { "when": "지금|다음|나중", "item": "", "why": "", "measure": "" } ], "proposals": [ { "title": "", "impact": "fix|core", "level": "L1|L2|L3|L4", "evidence": "", "targets": [""], "newFiles": [], "deletes": [], "before_after": "", "verify": "", "rollback": "", "plain": "" } ], "role_tasks": [ { "role": "dba|solution|fe|dbeng|consultant", "title": "", "text": "할 일, 근거 파일, 끝난 기준" } ] }',
     '```',
+    // 2026-12-08 VMO 역할 담당자(orch-roles.js R8): 개선안으로 올리기보다 역할 담당자가 맡을 일은 role_tasks 로 냄(최대 20건). VM 과 관계없는 일은 내지 않음
+    'role_tasks = 역할 담당자(DBA = DB 튜닝·보완, solution = FE·BE 프레임워크, fe = 화면 개발·보완, 4gl = 4GL(PowerBuilder, C#.NET WinForms, VB) 개발·보완, dbeng = DB 배치 프로그램, security = 보안 점검·조치 가이드, pm = 여러 Role 에 걸친 일(PM 이 나눠 넣음), consultant = VM 문서·방향)가 맡을 일. 개선안(proposals)과 같은 일을 두 번 쓰지 않음. 없으면 빈 배열.',
     '',
     `[이미 올라온 개선안 ${known.length}건]`, known.length ? JSON.stringify(known, null, 1) : '없음',
   ].join('\n');
@@ -153,6 +157,7 @@ async function run(manual, topic) {
   // 2026-12-03 사용자 지시: BATCH JOB 이 도는 동안 컨설팅 안 함. 직접 요청은 대기열(consult/queue.json)에 두고 BATCH JOB 이 끝나면 자동 시작, 정기 실행은 건너뜀(다음 주기에 다시 봄)
   { const bb = batchBusy(); if (bb) { let n = 0; if (manual) n = enqueue(topic); try { require('./orch-events').emit('consult.hold', { manual: !!manual, topic: topic.slice(0, 120), why: bb, queued: n }); } catch (e) { errlog.note('orch-consult', 'holdEvent', e); } if (onDone) { try { onDone({ waiting: true }); } catch (e) { errlog.note('orch-consult', 'onHold', e); } } return { skipped: manual ? `${bb}. BATCH JOB 이 끝나면 자동 시작(대기 ${n}건)` : `${bb}. 다음 주기에 다시 확인`, queued: n }; } }
   const agent = mod('orch-agent'); if (!agent || !agent.runClaude) return { skipped: '에이전트 없음' };
+  { const L = agent.aiLimit ? agent.aiLimit() : null; if (L && L.stop) { try { agent.limitNote && agent.limitNote(L, 'VMO 컨설팅'); } catch { } return { skipped: L.why, limit: true }; } } // 2026-12-07 사용자 지시: 상한을 넘으면 감시 외 AI 작업 안 함(직접 요청 포함)
   runSince = Date.now(); runTopic = topic;
   // 2026-11-26 개선안 20261126191217_SELF(U33 consultNoResponse): 요청, 대기, 시작, 끝을 사건으로 남겨 '요청 뒤 응답 없음'을 감지기가 판정함(종전 consult 계열 사건 0건)
   const cev = (type, data) => { try { const ev = require('./orch-events'); ev.emit(type, Object.assign({ manual: !!manual, topic: topic.slice(0, 120) }, data || {})); } catch (e) { errlog.note('orch-consult', 'event', e); } };
@@ -187,7 +192,8 @@ async function run(manual, topic) {
     }
     // 2026-12-03 사용자 지시: 컨설팅 결과 할 일(이번에 등록한 개선안)이 있으면 BATCH JOB 요청으로 연결. 요청 범위 = 그 개선안 id(범위 확정 AI 호출 없음), 끄기 orch.consultToBatch false
     if (added && c.consultToBatch !== false) { try { const bt = mod('orch-batch'); const bq = bt && bt.ready && bt.ready() && bt.request ? bt.request({ title: `컨설팅 결과 작업: ${topic || 'VM 전체 진단'}`.slice(0, 80), text: [`VMO 컨설팅 ${m.lastAt} 결과로 나온 할 일 ${added}건.`, String(out.summary || '').slice(0, 1200), ...ids.filter(Boolean).map(id => `- ${id}`)].join('\n'), ids: ids.filter(Boolean), origin: 'consult' }) : null; if (bq && bq.id) { m.batchReq = bq.id; m.batchQueued = !!bq.queued; } else if (bq && bq.error) m.batchReqErr = bq.error; } catch (e) { errlog.note('orch-consult', 'toBatch', e); m.batchReqErr = String(e.message).slice(0, 200); } }
-    const md = reportMd(out, ids, m.lastAt, topic, rp) + (m.batchReq ? `\n## BATCH JOB 연결\n- 요청 ${m.batchReq}: 이번에 올린 개선안 ${added}건${m.batchQueued ? '. 지금 BATCH JOB 이 끝난 뒤 시작' : ''}\n` : ''); const f = path.join(cDir(), `${stamp()}.md`);
+    { let rt = []; try { const ro = mod('orch-roles'); rt = ro && ro.addFromConsult ? ro.addFromConsult(out, `consult_${m.lastAt}`) : []; } catch (e) { errlog.note('orch-consult', 'roleTasks', e); } if (rt.length) m.roleTasks = rt.length; } // 2026-12-08 역할 담당자 과제(R8)
+    const md = reportMd(out, ids, m.lastAt, topic, rp) + (m.roleTasks ? `\n## 역할 담당자 과제\n- ${m.roleTasks}건을 역할 큐에 넣음(VMO 역할 탭)\n` : '') + (m.batchReq ? `\n## BATCH JOB 연결\n- 요청 ${m.batchReq}: 이번에 올린 개선안 ${added}건${m.batchQueued ? '. 지금 BATCH JOB 이 끝난 뒤 시작' : ''}\n` : ''); const f = path.join(cDir(), `${stamp()}.md`);
     writeText(f, md); writeText(path.join(cDir(), 'last.md'), md);
     m.file = path.relative(P().root, f).replace(/\\/g, '/'); m.lastResult = `진단 ${(out.assessment || []).length}건, 로드맵 ${(out.roadmap || []).length}건, 개선안 ${added}건 등록${dups ? `, 중복 ${dups}건 제외` : ''}${m.batchReq ? `, BATCH JOB 요청 ${m.batchReq}` : ''}`; m.summary = String(out.summary || '').slice(0, 600);
     writeText(path.join(cDir(), 'meta.json'), JSON.stringify(m, null, 1));

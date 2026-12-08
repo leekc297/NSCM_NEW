@@ -35,7 +35,7 @@ chk('예전 AI 실행 = claude 로그', base(H.consoleLogs(p, L.find(x => x.dir 
 { let msg = null; const wv = { html: '', onDidReceiveMessage: f => { msg = f; } };
   VS.ViewColumn = { One: 1 }; VS.window = { createWebviewPanel: () => ({ webview: wv, onDidDispose() { }, reveal() { } }) };
   H.open({ paths: () => p }); msg({ type: 'select', dir: d2 });
-  const js = (wv.html.replace(/<script id="vmtip-js"[\s\S]*?<\/script>/, '').match(/<script>([\s\S]*)<\/script>/) || [])[1] || ''; let syn = ''; try { new (require('vm').Script)(js); } catch (e) { syn = e.message; } chk('Revision 창 스크립트 구문', js && !syn, syn);
+  const js = (wv.html.replace(/<script id="vmtip-js"[\s\S]*?<\/script>/, '').replace(/<script id="vmdbl-js"[\s\S]*?<\/script>/, '').match(/<script>([\s\S]*)<\/script>/) || [])[1] || ''; let syn = ''; try { new (require('vm').Script)(js); } catch (e) { syn = e.message; } chk('Revision 창 스크립트 구문', js && !syn, syn);
   const i = js.indexOf('const fKey='); const seg = i < 0 ? '' : js.slice(i);
   const mkEl = (sel, data, up) => { const e = { dataset: data, n: 0, id: '', matches: q => q === sel, closest: () => up, focus() { e.n++; } }; return e; };
   const run = (els, st, hasFocus, active) => { const ev = {}; const body = {}; const state = { v: st };
@@ -67,7 +67,7 @@ chk('예전 AI 실행 = claude 로그', base(H.consoleLogs(p, L.find(x => x.dir 
     delete require.cache[require.resolve(path.join(dir, 'history'))]; const H2 = require(path.join(dir, 'history')); const g3 = H2.begin(p, 'DMF0082', 'S5.pkg', 'y', 'pkg', {}); H2.open({ paths: () => p });
     const rw = d => wv.html.split('<div class="it').find(x => x.slice(0, x.indexOf('>')).includes(`data-dir="${d}"`)) || '';
     chk('R311 Revision 창 도는 행 = 경과, 창을 다시 로드하기 전 행 = 미종료', /data-live/.test(rw(g3)) && /data-t0/.test(rw(g3)) && /미종료/.test(rw(g2)) && !/data-t0/.test(rw(g2)) && !!msg);
-    const js = (wv.html.replace(/<script id="vmtip-js"[\s\S]*?<\/script>/, '').match(/<script>([\s\S]*)<\/script>/) || [])[1] || ''; let syn = ''; try { new (require('vm').Script)(js); } catch (e) { syn = e.message; } chk('R311 Revision 창 스크립트 구문, 1초 갱신', js && !syn && js.includes('setInterval(histTick,1000)') && src.length > 0, syn);
+    const js = (wv.html.replace(/<script id="vmtip-js"[\s\S]*?<\/script>/, '').replace(/<script id="vmdbl-js"[\s\S]*?<\/script>/, '').match(/<script>([\s\S]*)<\/script>/) || [])[1] || ''; let syn = ''; try { new (require('vm').Script)(js); } catch (e) { syn = e.message; } chk('R311 Revision 창 스크립트 구문, 1초 갱신', js && !syn && js.includes('setInterval(histTick,1000)') && src.length > 0, syn);
     H2.finish(p, g3, 0); H.finish(p, g2, 0); }
   // Workbench 조각에 끼워 넣은 코드(onerror)를 모의 요소로 실행
   const code = ((h.match(/onerror="([^"]*)"/) || [])[1] || '').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&amp;/g, '&');

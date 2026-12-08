@@ -4494,9 +4494,9 @@
    "quote": "VMO 의 UI/UX 에 대해서 한가지 제안을 더 해볼게요. \nVMO 의 현재 UI 는 제가 작업하는 입장에서 필요한 것들만 한눈에 잘 보이도록 되어 있습니다. 하지만 다른 사람이 보면 너무 많은 내용이 한눈에 보여서 눈이 피곤할 수도 있을 것 같아요. 그래서 현재의 UI/UX 을 그대로 유지하고 자비스 UI/UX 로 볼 수 있도록 기능을 추가하고자 합니다. 상단의 기능 버턴에서 자비스 모드로 변경가능하도록 하고 자비스 모드에서도 일반 모드로 변경 가능하도록 기능 추가해주세요. 자비스모드에서는 전체가 한눈에 보이는 것이 아니고 3D 로 분산된 각각의 객체를 선택해서 볼때만 자세히 보이도록 해주세요. 부하내역은 사이즈를 줄여서 상단이나 하단이 항상 보이면 좋겠어요. 가능 한지, 가능하다면 먼저 플랜 수립후에 ",
    "rule": "웹뷰에 보기 모드를 추가할 때 기존 화면을 그대로 두고 상단 기능 단추로 두 모드를 오가게 하며, 부하 현황은 어느 모드에서든 상단이나 하단에 작게 항상 보임",
    "category": "ui-space",
-   "scope": "tools/VibeManager/orchestra.js, orch-jarvis.js, 보기 모드를 둘 수 있는 workbench.js, jobs.js",
+   "scope": "tools/VibeManager/orchestra.js, orch-orbit.js, 보기 모드를 둘 수 있는 workbench.js, jobs.js",
    "check": "보기 모드 전환 단추가 양쪽 모드에 모두 있는지, 각 모드 DOM 에 부하 현황 요소가 있는지 확인함",
-   "fixedIn": "Claude Code 2026-12-02T17:20 Doc/VMO_JARVIS_MODE_PLAN_20261202.md / Claude Code 2026-12-03T10:17 tools/VibeManager/orch-jarvis.js",
+   "fixedIn": "Claude Code 2026-12-02T17:20 Doc/VMO_JARVIS_MODE_PLAN_20261202.md / Claude Code 2026-12-03T10:17 tools/VibeManager/orch-orbit.js",
    "status": "active",
    "also": [
     "2026-12-03T10:17:04+09:00 그리고 선택했을 때 오른쪽에 상세 VIEW 가 보이는 방식도 좋은데, 다른방식도 하나 제안해볼께요. 프레지와 같이 선택했을 때, ZOOM IN 으로 들어가서 상세한 내역이 보이는 것도 하나의 방식으로 보고 싶습니다. 기존의 방식은 유지하고 ZOOM IN 으로 들어가서 상세한 그세계를 보고, 그안에서 다시 더 상세한 내역을 보고 싶을 때는 다시 ZOOM IN"
@@ -4508,8 +4508,8 @@
    "quote": "마우스 선택에 더해서 음성모드도 추가해주세요.",
    "rule": "마우스로 고르는 자비스 모드 객체는 음성 명령으로도 고를 수 있고, 인식 언어가 없는 PC 에서는 같은 명령을 입력칸으로 받음",
    "category": "input",
-   "scope": "tools/VibeManager/orch-jarvis.js, orch-voice.js, voice/listen.ps1, voice/say.ps1, workbench.js",
-   "check": "orch-voice.js 의 명령 사전과 orch-jarvis.js 의 선택 가능 객체 목록을 대조해 음성 명령이 없는 객체를 찾고, 인식기가 없을 때 입력칸으로 넘기는 분기가 있는지 확인함",
+   "scope": "tools/VibeManager/orch-orbit.js, orch-voice.js, voice/listen.ps1, voice/say.ps1, workbench.js",
+   "check": "orch-voice.js 의 명령 사전과 orch-orbit.js 의 선택 가능 객체 목록을 대조해 음성 명령이 없는 객체를 찾고, 인식기가 없을 때 입력칸으로 넘기는 분기가 있는지 확인함",
    "fixedIn": "Claude Code 2026-12-02T17:31 workbench.js, tools/VibeManager/voice/listen.ps1, tools/VibeManager/voice/say.ps1",
    "status": "active"
   },
@@ -4519,9 +4519,9 @@
    "quote": "선택 시 보이는 작업목록이나 상세의 경우에도 투명도를 조정할 수 있도록 해주세요. 기본적으로는 배경이 보이도록 하고 싶습니다. 그리고 가운데 VMO 를 VM 아이콘으로 변경해주세요.",
    "rule": "자비스 모드에서 띄우는 목록, 상세 패널은 투명도 조절 칸을 두고 기본값은 배경이 보이는 반투명으로 하며, 가운데 표시는 VM 아이콘을 씀",
    "category": "ui-look",
-   "scope": "tools/VibeManager/orch-jarvis.js, orchestra.js, 같은 겹침 패널을 쓰는 workbench.js",
-   "check": "orch-jarvis.js 에서 패널 배경이 불투명색(alpha 1, opacity 1)으로 고정된 곳과 투명도 설정을 읽지 않는 패널을 찾음",
-   "fixedIn": "Claude Code 2026-12-02T17:33 tools/VibeManager/orch-jarvis.js, orch-jarvis.js, tools/VibeManager/orchestra.js, tools/VibeManager/orch-voice.js, tools/VibeManager/workbench.js, orch-voice.js, tools/VibeManager/CHANGELOG.md, tools/VibeManager/orch-dict.js, orch-dict.js / Claude Code 2026-12-02T18:16 orch-jarvis.js, tools/VibeManager/CHANGELOG.md",
+   "scope": "tools/VibeManager/orch-orbit.js, orchestra.js, 같은 겹침 패널을 쓰는 workbench.js",
+   "check": "orch-orbit.js 에서 패널 배경이 불투명색(alpha 1, opacity 1)으로 고정된 곳과 투명도 설정을 읽지 않는 패널을 찾음",
+   "fixedIn": "Claude Code 2026-12-02T17:33 tools/VibeManager/orch-orbit.js, orch-orbit.js, tools/VibeManager/orchestra.js, tools/VibeManager/orch-voice.js, tools/VibeManager/workbench.js, orch-voice.js, tools/VibeManager/CHANGELOG.md, tools/VibeManager/orch-dict.js, orch-dict.js / Claude Code 2026-12-02T18:16 orch-orbit.js, tools/VibeManager/CHANGELOG.md",
    "status": "active",
    "also": [
     "2026-12-02T18:16:16+09:00 부하현황은 상단 VMO 글자 와 NORMAL 버턴사이에 위치시키도 투명모드로 배경이 보이도록 해주세요."
@@ -4533,9 +4533,9 @@
    "quote": "그리고 자비스/일반 모드 는 영문으로 보이도록 해주세요.",
    "rule": "VM 웹뷰의 보기 모드 이름(JARVIS, NORMAL)은 언어 설정과 관계없이 영문으로 표시함",
    "category": "text",
-   "scope": "tools/VibeManager/orch-jarvis.js, orchestra.js, orch-dict.js, 언어 사전을 거치는 모드 단추 문구",
+   "scope": "tools/VibeManager/orch-orbit.js, orchestra.js, orch-dict.js, 언어 사전을 거치는 모드 단추 문구",
    "check": "모드 전환 단추 문구가 언어 사전(한글 설정)에서 '자비스', '일반'으로 바뀌는 곳을 찾음",
-   "fixedIn": "Claude Code 2026-12-02T17:44 tools/VibeManager/orch-jarvis.js, orch-jarvis.js, tools/VibeManager/CHANGELOG.md / Claude Code 2026-12-03T10:49 tools/VibeManager/orch-jarvis.js",
+   "fixedIn": "Claude Code 2026-12-02T17:44 tools/VibeManager/orch-orbit.js, orch-orbit.js, tools/VibeManager/CHANGELOG.md / Claude Code 2026-12-03T10:49 tools/VibeManager/orch-orbit.js",
    "status": "active",
    "also": [
     "2026-12-03T10:49:47+09:00 상단의 RADIO BUTTON 명칭은 BOARD, ZOOM 으로 명명하도록 해주세요"
@@ -4547,9 +4547,9 @@
    "quote": "자비스 모드에서 하나를 선택하면 오른쪽에 상세가 나옵니다. 오른쪽을 상하로 분리해서 여러개를 선택할 수 있으면 더 좋겠습니다.",
    "rule": "객체를 골라 상세를 보이는 패널은 여러 개를 고르면 영역을 상하로 나눠 고른 항목 상세를 같이 보이고 항목마다 닫기를 둠",
    "category": "ui-space",
-   "scope": "tools/VibeManager/orch-jarvis.js, 선택 상세 패널을 쓰는 orchestra.js, workbench.js",
+   "scope": "tools/VibeManager/orch-orbit.js, 선택 상세 패널을 쓰는 orchestra.js, workbench.js",
    "check": "상세 패널이 선택값 1개(단일 변수)로 그려지고 새로 고르면 앞 상세를 덮어쓰는 곳을 찾음",
-   "fixedIn": "Claude Code 2026-12-02T17:47 tools/VibeManager/orch-jarvis.js, orch-jarvis.js, tools/VibeManager/CHANGELOG.md",
+   "fixedIn": "Claude Code 2026-12-02T17:47 tools/VibeManager/orch-orbit.js, orch-orbit.js, tools/VibeManager/CHANGELOG.md",
    "status": "active"
   },
   {
@@ -4558,9 +4558,9 @@
    "quote": "JAVIS, NORMAL MODEL 선택을 다른 항목와 동일한 사이즈의 동그란 버턴 안에 넣어주세요. FONT 사이즈를 줄여서 맞춰주세요. \n그리고 JAVIS MODE 에서 지금 실행중 의 경우에는 좌측 상단에 투명모드로 항상 보이도록 해주세요. BATCH JOB 의 경우는 세로 사이즈를 줄여서 좌측 하단에 투명모드로 항상 보이도록 해주세요.",
    "rule": "상단 줄 기능 단추는 같은 크기, 같은 모양으로 맞추고 이름이 넘치면 글자 크기를 줄여 단추 안에 넣음",
    "category": "ui-look",
-   "scope": "tools/VibeManager/orch-jarvis.js 모드 단추, 같은 종류 상단 단추가 있는 orchestra.js, workbench.js, jobs.js, flow-panel.js",
+   "scope": "tools/VibeManager/orch-orbit.js 모드 단추, 같은 종류 상단 단추가 있는 orchestra.js, workbench.js, jobs.js, flow-panel.js",
    "check": "상단 단추 묶음 CSS 에서 width, height, border-radius 값이 단추마다 다른 곳과, 글자가 단추 폭을 넘는 곳(white-space nowrap 이면서 font-size 를 줄이지 않은 곳)을 찾음",
-   "fixedIn": "Claude Code 2026-12-02T17:57 orch-jarvis.js, tools/VibeManager/CHANGELOG.md",
+   "fixedIn": "Claude Code 2026-12-02T17:57 orch-orbit.js, tools/VibeManager/CHANGELOG.md",
    "status": "active"
   },
   {
@@ -4569,9 +4569,9 @@
    "quote": "좌측에 표기한 지금 실행 중, BATCH JOB 2개의 객체도 스크롤에 따라 사이즈도 동기화 되도록 해주세요. 기본은 작게 표기하고 크게 보고 싶을 때 스크롤 해서 크게 보도록 할게요. 기본 사이즈는 너무 크지는 않지만 글자가 인식될 정도의 사이즈로 위치시켜 주세요",
    "rule": "자비스 모드의 고정 표시 패널은 가운데 객체와 같은 휠 확대·축소 배율을 따르고, 기본 크기는 글자를 읽을 수 있는 최소 크기로 둠",
    "category": "ui-space",
-   "scope": "tools/VibeManager/orch-jarvis.js 의 고정 패널과 휠 확대 처리",
-   "check": "orch-jarvis.js 에서 wheel 처리기가 바꾸는 배율 값을 고정 패널 크기(transform scale, font-size)가 읽는지 확인함. 고정 패널이 배율과 따로 고정 px 로 그려지면 대상임",
-   "fixedIn": "Claude Code 2026-12-02T18:06 orch-jarvis.js, tools/VibeManager/CHANGELOG.md",
+   "scope": "tools/VibeManager/orch-orbit.js 의 고정 패널과 휠 확대 처리",
+   "check": "orch-orbit.js 에서 wheel 처리기가 바꾸는 배율 값을 고정 패널 크기(transform scale, font-size)가 읽는지 확인함. 고정 패널이 배율과 따로 고정 px 로 그려지면 대상임",
+   "fixedIn": "Claude Code 2026-12-02T18:06 orch-orbit.js, tools/VibeManager/CHANGELOG.md",
    "status": "active"
   },
   {
@@ -4580,7 +4580,7 @@
    "quote": "지금실행 중, BATCH JOB 사이즈는 조금 더 줄여도 될 것 같아요. 그리고 지금 실행 중, BATCH JOB 의 세로 사이즈는 유동적으로 사용할 수 있도록 해주세요. 두개의 객체는 간격을 조금만 두고 가능하면 SCROLL 없이 보이도록 하고  양쪽의 세로사이즈가 큰 경우에, 지금 실행중은 전체 다 보이게 하고, BATCH JOB 에만 VSCROLL 생기도록 해주세요.  그리고 .보이는 박스 우측 상단에 닫기 버턴을 추가해서 닫기를 하면 가운데 객체에 추가해주세요.",
    "rule": "세로로 쌓은 두 패널은 내용 높이에 맞춰 늘고 줄며, 공간이 모자라면 지금 실행 중은 다 보이고 보조 패널(BATCH JOB)만 줄여 표시하며 패널마다 오른쪽 위에 닫기 단추를 둠",
    "category": "ui-space",
-   "scope": "tools/VibeManager/orch-jarvis.js 좌측 패널, 실행 중 영역과 보조 카드를 같이 보이는 orchestra.js 상황판",
+   "scope": "tools/VibeManager/orch-orbit.js 좌측 패널, 실행 중 영역과 보조 카드를 같이 보이는 orchestra.js 상황판",
    "check": "고정 높이(height px)를 준 패널 묶음에서 실행 중 영역에 overflow 나 max-height 가 걸려 잘리는 곳, 닫기 단추가 없는 고정 패널을 찾음",
    "fixedIn": "",
    "status": "active"
@@ -4591,8 +4591,8 @@
    "quote": "닫기 버턴을 누르면 안보이도록 해주세요. 그리고 필요하면 가운데 객체에서도 선택할 수 있도록 왼쪽에 보이지만 객체로도 유지시켜서 선택도 할 수 있게 해주세요.",
    "rule": "닫은 고정 패널은 화면에서 숨기고 같은 내용을 가운데 객체로 유지해 골라서 다시 볼 수 있게 함",
    "category": "flow",
-   "scope": "tools/VibeManager/orch-jarvis.js 고정 패널과 가운데 객체 목록",
-   "check": "orch-jarvis.js 의 닫기 처리기가 패널을 숨긴 뒤 같은 항목이 가운데 객체 목록에 남는지, 객체를 고르면 상세가 열리는지 확인함",
+   "scope": "tools/VibeManager/orch-orbit.js 고정 패널과 가운데 객체 목록",
+   "check": "orch-orbit.js 의 닫기 처리기가 패널을 숨긴 뒤 같은 항목이 가운데 객체 목록에 남는지, 객체를 고르면 상세가 열리는지 확인함",
    "fixedIn": "",
    "status": "active"
   },
@@ -4602,9 +4602,9 @@
    "quote": "부하내역 상단 오른쪽으로 위치시켜 주세요.",
    "rule": "웹뷰 상단 제목줄에 상시 보이는 보조 현황(부하 현황)은 상단 오른쪽에 두고 제목, 기능 단추와 겹치지 않게 함",
    "category": "ui-space",
-   "scope": "tools/VibeManager/orch-jarvis.js 상단 줄, 부하 현황을 보이는 orchestra.js, workbench.js 상단 줄",
+   "scope": "tools/VibeManager/orch-orbit.js 상단 줄, 부하 현황을 보이는 orchestra.js, workbench.js 상단 줄",
    "check": "상단 줄에서 부하 현황 요소의 위치(position, right, order)와 제목, 모드 단추 영역이 겹치는지 확인함",
-   "fixedIn": "Claude Code 2026-12-02T18:18 orch-jarvis.js",
+   "fixedIn": "Claude Code 2026-12-02T18:18 orch-orbit.js",
    "status": "active"
   },
   {
@@ -4613,9 +4613,9 @@
    "quote": "네 적용 확인 했습니다.\n지금 실행 중은 현재의 상태에서 scrollbar 없이 항상 보이도록 해주세요. \nBatch job 은 15개 Row 정도의 높이에 Scroll Bar 는 없애고, 상단부터 하단까지를 천천히 스클롤 시켜주세요. 끝에 도달하면 2초 머문후에 다시 처음으로 옮겨서 다리 밑으로 스크롤 시켜주세요. \n그리고 둘다 투명한 유리의 음영으로 보이듯이 투명한 느낌으로 보이도록 해주세요. 정확한 색상과 윤곽이 보이기를 원하지 않습니다.",
    "rule": "상시 표시 패널은 스크롤바를 보이지 않고, 긴 목록 패널은 정한 높이(15행) 안에서 위에서 아래로 천천히 자동 스크롤해 끝에서 2초 머문 뒤 처음부터 다시 돌며, 배경은 색, 윤곽이 흐린 유리 질감(글래스모피즘)으로 씀",
    "category": "ui-space",
-   "scope": "tools/VibeManager/orch-jarvis.js 지금 실행 중, BATCH JOB 패널, 상시 표시 목록이 있는 orchestra.js 상황판",
+   "scope": "tools/VibeManager/orch-orbit.js 지금 실행 중, BATCH JOB 패널, 상시 표시 목록이 있는 orchestra.js 상황판",
    "check": "상시 표시 패널 CSS 에서 overflow auto, scroll 로 스크롤바가 보이는 곳과 border, background 가 불투명색인 곳을 찾고, 자동 스크롤 타이머에 끝 지점 2초 대기와 처음 복귀가 있는지 확인함",
-   "fixedIn": "Claude Code 2026-12-02T19:54 orch-jarvis.js",
+   "fixedIn": "Claude Code 2026-12-02T19:54 orch-orbit.js",
    "status": "active"
   },
   {
@@ -4624,9 +4624,9 @@
    "quote": "batch job 의 경우 하단에 붙여서 ui 높이의 30% 정도만 사용하도록 해주세요. \n배경은 투명하게되었는데, 글자와 선과 board 가 너무 선명해서 투명이 느낌이 나지 않습니다. 보완 요청 합니다.",
    "rule": "상시 표시 보조 패널(BATCH JOB)은 화면 하단에 붙여 높이를 화면의 30% 안으로 두고, 반투명 패널은 배경, 글자, 선, 테두리의 불투명도를 같이 낮춰 투명 느낌을 맞춤",
    "category": "ui-look",
-   "scope": "tools/VibeManager/orch-jarvis.js(고친 파일), orchestra.js, workbench.js, jobs.js, flow-panel.js 의 고정 표시 패널 CSS",
+   "scope": "tools/VibeManager/orch-orbit.js(고친 파일), orchestra.js, workbench.js, jobs.js, flow-panel.js 의 고정 표시 패널 CSS",
    "check": "패널 CSS 에서 background 만 rgba, opacity 를 쓰고 color, border-color, box-shadow 가 불투명 값인 곳 찾기. 보조 패널의 max-height 가 vh 또는 % 상한 없이 열린 곳 찾기",
-   "fixedIn": "Claude Code 2026-12-02T20:07 orch-jarvis.js",
+   "fixedIn": "Claude Code 2026-12-02T20:07 orch-orbit.js",
    "status": "active"
   },
   {
@@ -4646,9 +4646,9 @@
    "quote": "한번 선택하고나면 중앙 회전이 멈추네요. 선택을 해제하면 다시 회신하게 해주세요.",
    "rule": "사용자 조작(선택, 마우스 올림, 초점)으로 멈춘 자동 동작(회전, 자동 스크롤)은 조작을 풀면 다시 시작함",
    "category": "flow",
-   "scope": "tools/VibeManager/orch-jarvis.js(고친 파일), orchestra.js, workbench.js, jobs.js 의 requestAnimationFrame, setInterval 자동 동작",
+   "scope": "tools/VibeManager/orch-orbit.js(고친 파일), orchestra.js, workbench.js, jobs.js 의 requestAnimationFrame, setInterval 자동 동작",
    "check": "선택, hover, focus 처리에서 회전, 스크롤 플래그를 끄는 코드를 찾고 선택 해제, mouseleave, blur 처리에서 같은 플래그를 다시 켜는지 대조",
-   "fixedIn": "Claude Code 2026-12-02T20:18 orch-jarvis.js / Claude Code 2026-12-02T20:54 orch-jarvis.js, orchestra.js, orch-batch.js",
+   "fixedIn": "Claude Code 2026-12-02T20:18 orch-orbit.js / Claude Code 2026-12-02T20:54 orch-orbit.js, orchestra.js, orch-batch.js",
    "status": "active",
    "also": [
     "2026-12-02T20:54:11+09:00 scroll 멈춘 batch job 도 포커스 벗어나면 scroll 재개해주세요."
@@ -4660,9 +4660,9 @@
    "quote": "batch job 스크롤 속도 지금의 1.5배 빠르게",
    "rule": "자동 스크롤, 회전 속도는 패널마다 상수 1곳에 두고 같은 종류 패널이 그 값을 같이 씀",
    "category": "ui-look",
-   "scope": "tools/VibeManager/orch-jarvis.js(고친 파일)의 자동 스크롤 패널, 같은 자동 스크롤을 쓰는 orchestra.js 패널",
+   "scope": "tools/VibeManager/orch-orbit.js(고친 파일)의 자동 스크롤 패널, 같은 자동 스크롤을 쓰는 orchestra.js 패널",
    "check": "scrollTop 증분, 간격 ms 숫자 리터럴이 함수 안에 따로 적힌 곳 찾기",
-   "fixedIn": "Claude Code 2026-12-02T20:30 orch-jarvis.js",
+   "fixedIn": "Claude Code 2026-12-02T20:30 orch-orbit.js",
    "status": "active"
   },
   {
@@ -4682,9 +4682,9 @@
    "quote": "batch job 에서 현재 진행중인 batch job의 이름이 보이지 않습니다. Batch job 내 상세작업명은 보이는데,  Batch Job 이름이 보이지 않네요. 보완해주세요.",
    "rule": "진행 중 BATCH JOB 을 보이는 모든 곳은 지금 하는 항목명과 함께 그 BATCH JOB 요청 이름을 보임",
    "category": "flow",
-   "scope": "tools/VibeManager/orchestra.js, orch-jarvis.js, orch-batch.js, workbench.js(VMW 카드), jobs.js",
+   "scope": "tools/VibeManager/orchestra.js, orch-orbit.js, orch-batch.js, workbench.js(VMW 카드), jobs.js",
    "check": "BATCH JOB 카드, 패널 렌더 함수에서 항목명(title, step)을 그리는 곳에 요청 이름(batch name, title) 출력이 같이 있는지 grep",
-   "fixedIn": "Claude Code 2026-12-03T06:56 tools/VibeManager/orchestra.js, tools/VibeManager/orch-jarvis.js",
+   "fixedIn": "Claude Code 2026-12-03T06:56 tools/VibeManager/orchestra.js, tools/VibeManager/orch-orbit.js",
    "status": "active",
    "also": [
     "2026-12-03T17:41:07+09:00 BATCH JOB 창의 상단 프로젝트 명칭에 왜 P4 가 보이지 않고 P5 명칭이 보이나요?"
@@ -4696,9 +4696,9 @@
    "quote": "그리고 batch Job 의 이름 보여줄 때 옆에 Batch Job 전체 목록을 기준으로 진행율도 보이도록 해주세요. 전체 진행율을 볼때 지금은 하단의 대기 목록에 있는 Batch Job 을 확인해야 하는데, 상단의 Batch job 명을확인할 때 옆에 전체 진행율이 있으면 더 보기 편할 것 같아요",
    "rule": "BATCH JOB 이름 옆에 전체 BATCH JOB 요청 목록 기준 진행률(끝난 요청/전체 요청)을 보이고 요청 안 진행률은 하단 카드에만 둠",
    "category": "flow",
-   "scope": "tools/VibeManager/orchestra.js, orch-jarvis.js, orch-batch.js",
+   "scope": "tools/VibeManager/orchestra.js, orch-orbit.js, orch-batch.js",
    "check": "BATCH JOB 이름을 그리는 곳에서 요청 목록 전체 건수(n/N) 계산과 출력이 있는지 확인",
-   "fixedIn": "Claude Code 2026-12-03T06:59 tools/VibeManager/orchestra.js, tools/VibeManager/orch-jarvis.js / Claude Code 2026-12-03T07:27 orch-batch.js, tools/VibeManager/orchestra.js, tools/VibeManager/orch-jarvis.js, tools/VibeManager/orch-batch.js",
+   "fixedIn": "Claude Code 2026-12-03T06:59 tools/VibeManager/orchestra.js, tools/VibeManager/orch-orbit.js / Claude Code 2026-12-03T07:27 orch-batch.js, tools/VibeManager/orchestra.js, tools/VibeManager/orch-orbit.js, tools/VibeManager/orch-batch.js",
    "status": "active",
    "also": [
     "2026-12-03T07:27:43+09:00 제가 원하는 Batch Job 이름은 \"VM 멀티 프로젝트 P5 팩 구분(NSCM)\" 와 같이 프로젝트 명을 보여달라는 것입니다. 그리고 전체 프로젝트 목록의 진척율을 보여달라는 것 입니다. 프로젝트내 진행율은 하단에서 충분히 보입니다."
@@ -4710,9 +4710,9 @@
    "quote": "VMO JAVIS 에 메뉴 목록 중 VMO 을 제외한 메뉴목록을 또다른 하나의 객체로 만들어서 신규 회전객체의 GROUP 을 생성해주세요.",
    "rule": "자비스 모드는 기능 묶음(VMO, VM 메뉴)마다 서로 떨어진 별도 회전 객체 그룹으로 배치해 고를 대상이 겹치지 않게 함",
    "category": "ui-space",
-   "scope": "tools/VibeManager/orch-jarvis.js, orchestra.js 자비스 모드 객체 생성부",
-   "check": "orch-jarvis.js 객체 그룹 생성에서 묶음마다 중심 좌표가 따로 있는지, 한 그룹 안 다층 배치로 합쳐졌는지 확인",
-   "fixedIn": "Claude Code 2026-12-03T09:15 orch-jarvis.js, tools/VibeManager/orch-jarvis.js / Claude Code 2026-12-03T09:26 tools/VibeManager/orch-jarvis.js, orch-jarvis.js, tools/VibeManager/.claude/launch.json",
+   "scope": "tools/VibeManager/orch-orbit.js, orchestra.js 자비스 모드 객체 생성부",
+   "check": "orch-orbit.js 객체 그룹 생성에서 묶음마다 중심 좌표가 따로 있는지, 한 그룹 안 다층 배치로 합쳐졌는지 확인",
+   "fixedIn": "Claude Code 2026-12-03T09:15 orch-orbit.js, tools/VibeManager/orch-orbit.js / Claude Code 2026-12-03T09:26 tools/VibeManager/orch-orbit.js, orch-orbit.js, tools/VibeManager/.claude/launch.json",
    "status": "active",
    "also": [
     "2026-12-03T09:26:02+09:00 저는 VMO 에 JARVIS 에 V 객체를 현재의 객체 옆에 하나 더 생성해서 마치 2개의 은하가 있는 것처럼 구성하기를 원했는데, 지금은 하나의 객체에 다차원의 구성으로 했네요. 현재의 구성은 보기는 좋은데 선택하기가 쉽지 않네요. 선택하기 쉽도록 할 방법을 찾던지 아니면 2개의 은하로 구성되도록 해주세요."
@@ -4735,9 +4735,9 @@
    "quote": "JARVIS 의 객체는 영문으로 보여주세요.",
    "rule": "자비스 모드 객체, 보기 모드 이름은 언어 설정과 관계없이 영문으로 표시함",
    "category": "text",
-   "scope": "tools/VibeManager/orch-jarvis.js, orchestra.js 객체 이름 표",
-   "check": "orch-jarvis.js 객체 라벨이 언어 설정 함수(t(), lang) 를 거쳐 한글로 바뀌는지 확인",
-   "fixedIn": "Claude Code 2026-12-03T09:35 orch-jarvis.js, tools/VibeManager/orch-jarvis.js, tools/VibeManager/orchestra.js, orchestra.js",
+   "scope": "tools/VibeManager/orch-orbit.js, orchestra.js 객체 이름 표",
+   "check": "orch-orbit.js 객체 라벨이 언어 설정 함수(t(), lang) 를 거쳐 한글로 바뀌는지 확인",
+   "fixedIn": "Claude Code 2026-12-03T09:35 orch-orbit.js, tools/VibeManager/orch-orbit.js, tools/VibeManager/orchestra.js, orchestra.js",
    "status": "active"
   },
   {
@@ -4746,7 +4746,7 @@
    "quote": "SCROLL 을 통한 확대/축소를 할 때, 마우스가 있는 포인트를 중심으로 확대/축소 되도록 해주세요.",
    "rule": "웹뷰의 휠 확대, 축소는 마우스 포인터 위치를 중심으로 함",
    "category": "input",
-   "scope": "tools/VibeManager/orch-jarvis.js, orch-selfcheck.js(점검 추가), 휠 확대를 쓰는 다른 웹뷰(flow-panel.js 등)",
+   "scope": "tools/VibeManager/orch-orbit.js, orch-selfcheck.js(점검 추가), 휠 확대를 쓰는 다른 웹뷰(flow-panel.js 등)",
    "check": "wheel 처리기에서 확대 뒤 이동량을 clientX, clientY 기준으로 보정하는지 grep",
    "fixedIn": "Claude Code 2026-12-03T09:39 tools/VibeManager/orch-selfcheck.js",
    "status": "active"
@@ -4757,9 +4757,9 @@
    "quote": "SCROLL 을 통한 확대/축소를 할 때, 마우스가 있는 포인트를 중심으로 확대/축소 되도록 해주세요. 다른건 문제가 안되는데, 지금 실행 중과 BATCH JOB 은 UI 의 이동에 맞도록 화면상 왼쪽에 자동 위치 하도록 하는 것도 작업이 되어야 겠네요.",
    "rule": "고정 표시 패널은 화면 이동, 확대 뒤에도 정한 화면 자리(왼쪽)를 유지함",
    "category": "ui-space",
-   "scope": "tools/VibeManager/orch-jarvis.js 고정 패널 배치",
+   "scope": "tools/VibeManager/orch-orbit.js 고정 패널 배치",
    "check": "확대, 이동 뒤 고정 패널 좌표를 다시 계산하는 처리가 있는지 확인",
-   "fixedIn": "Claude Code 2026-12-03T09:41 tools/VibeManager/orch-jarvis.js, orch-jarvis.js",
+   "fixedIn": "Claude Code 2026-12-03T09:41 tools/VibeManager/orch-orbit.js, orch-orbit.js",
    "status": "active"
   },
   {
@@ -4801,9 +4801,9 @@
    "quote": "ZOOM IN, ZOOM OUT 시 ANIMATION 효과를 넣어 사용자의 시각적인 만족감을 충족하면 더 좋겠습니다.",
    "rule": "화면 확대, 축소 전환(ZOOM IN, ZOOM OUT)에는 전환 애니메이션을 둠",
    "category": "ui-look",
-   "scope": "tools/VibeManager/orch-jarvis.js(고침), flow-panel.js 등 확대 전환이 있는 웹뷰",
+   "scope": "tools/VibeManager/orch-orbit.js(고침), flow-panel.js 등 확대 전환이 있는 웹뷰",
    "check": "확대 전환 함수가 transition 이나 requestAnimationFrame 보간을 쓰는지 확인",
-   "fixedIn": "Claude Code 2026-12-03T10:26 tools/VibeManager/orch-jarvis.js",
+   "fixedIn": "Claude Code 2026-12-03T10:26 tools/VibeManager/orch-orbit.js",
    "status": "active"
   },
   {
@@ -4812,9 +4812,9 @@
    "quote": "지금과 같이 JARVIS 전체가 보이지 않고 ZOOMIN BOARD 만 보이는건 너무 삭막하네요. 전체공간을 다 사용하지 않고 전체 공간 중 일부만 ZOOM IN 으로 커진 느낌이면 더 좋을 것 같아요.",
    "rule": "상세 보기로 들어가도 배경 객체가 보이게 화면 일부 영역만 확대해 보임",
    "category": "ui-space",
-   "scope": "tools/VibeManager/orch-jarvis.js(고침)",
+   "scope": "tools/VibeManager/orch-orbit.js(고침)",
    "check": "ZOOM 상세 BOARD 크기가 화면 전체(100vw, 100vh)로 고정됐는지 확인",
-   "fixedIn": "Claude Code 2026-12-03T10:40 orch-jarvis.js",
+   "fixedIn": "Claude Code 2026-12-03T10:40 orch-orbit.js",
    "status": "active"
   },
   {
@@ -4823,7 +4823,7 @@
    "quote": "그리고 실제 작업 종료된 프로세스는 시간 계속 사용하지 않고 종료 시간 시간의 소요시간만 표기하도록 해주세요.",
    "rule": "끝난 작업 카드, 목록은 경과 시간 갱신을 멈추고 종료 시각과 소요 시간만 보임",
    "category": "ui-look",
-   "scope": "tools/VibeManager/orchestra.js, orch-jarvis.js, workbench.js, jobs.js 경과 시간 타이머",
+   "scope": "tools/VibeManager/orchestra.js, orch-orbit.js, workbench.js, jobs.js 경과 시간 타이머",
    "check": "1초 갱신 타이머가 종료 상태 항목을 제외하고 종료 시각 기준으로 소요를 계산하는지 확인",
    "fixedIn": "",
    "status": "active"
@@ -4886,7 +4886,7 @@
    "quote": "작업관리자에서 보면 CPU 사용량이 50% 미만인데, VMO 에서 CPU 사용량이 90% 이상이거나 100%로 표기되는 경우가 보입니다. 원인 확인해주세요.",
    "rule": "VM 이 보이는 PC 부하 CPU 값은 작업관리자와 같은 기준(전체 코어 합산 사용률)으로 재서 보이고 부하 입장 판정에도 같은 값을 씀",
    "category": "flow",
-   "scope": "tools/VibeManager/orch-state.js, orchestra.js, orch-jarvis.js 부하 표시, R12 부하 입장 판정 코드",
+   "scope": "tools/VibeManager/orch-state.js, orchestra.js, orch-orbit.js 부하 표시, R12 부하 입장 판정 코드",
    "check": "CPU 계산 코드에서 os.cpus() 구간 차이, 프로세스 합산, 코어당 값을 전체 코어 수로 나누지 않는 곳을 찾음",
    "fixedIn": "Claude Code 2026-12-03T13:58 tools/VibeManager/orch-state.js, orch-state.js / Claude Code 2026-12-03T14:03 orchestra.js / Claude Code 2026-12-03T14:34 tools/VibeManager/orch-state.js, orch-state.js",
    "status": "active",
@@ -4905,9 +4905,9 @@
    "quote": "두개의 은하도 나쁘지는 않은데 다른 의견도 있습니다. \n은하 가운데 V 아이콘 부분을 더블클릭하면 VMO 의 항목은하 와 메뉴 은하가 교차 되도록 해주세요. 순서는 처음에는 현재의 메인 은하 인 항목이 그대로 나오고, 더블클릭하면 메뉴 항목이 나오도록 여기서 다시 더블클릭하면 두개의 은하가 같이 나오도록 해주세요. 그리고 여기서 다시 더블클릭하면 항목은하만 다시 나오는 것으로 순환하고자 합니다.",
    "rule": "자비스 모드 가운데 VM 아이콘 더블클릭은 항목 은하 → 메뉴 은하 → 둘 다 → 항목 은하 순으로 보기를 돌려 바꿈",
    "category": "ui-space",
-   "scope": "tools/VibeManager/orch-jarvis.js",
-   "check": "orch-jarvis.js 에서 가운데 아이콘 dblclick 처리기와 보기 상태 순환 값을 찾음",
-   "fixedIn": "Claude Code 2026-12-03T13:28 orch-jarvis.js",
+   "scope": "tools/VibeManager/orch-orbit.js",
+   "check": "orch-orbit.js 에서 가운데 아이콘 dblclick 처리기와 보기 상태 순환 값을 찾음",
+   "fixedIn": "Claude Code 2026-12-03T13:28 orch-orbit.js",
    "status": "active"
   },
   {
@@ -4916,9 +4916,9 @@
    "quote": "동시에 두개의 은하를 보여줄때 두개를 분리해서 보여주는 것이 아니라 하나에 두개를 같이 보여주는 방식으로 해주세요",
    "rule": "자비스 모드에서 두 은하를 같이 보일 때 축을 달리해 한 은하 안에 겹쳐 보이고, 한 은하만 보일 때도 같은 양식으로 보임",
    "category": "ui-space",
-   "scope": "tools/VibeManager/orch-jarvis.js",
-   "check": "orch-jarvis.js 의 은하 그룹 배치(위치 간격, 회전 축) 값과 보기 모드별 스타일 분기를 찾음",
-   "fixedIn": "Claude Code 2026-12-03T13:33 tools/VibeManager/orch-jarvis.js, orch-jarvis.js / Claude Code 2026-12-03T13:39 orch-jarvis.js",
+   "scope": "tools/VibeManager/orch-orbit.js",
+   "check": "orch-orbit.js 의 은하 그룹 배치(위치 간격, 회전 축) 값과 보기 모드별 스타일 분기를 찾음",
+   "fixedIn": "Claude Code 2026-12-03T13:33 tools/VibeManager/orch-orbit.js, orch-orbit.js / Claude Code 2026-12-03T13:39 orch-orbit.js",
    "status": "active",
    "also": [
     "2026-12-03T13:39:53+09:00 처음 방식으로 해주세요. 메뉴 객체만 보일 때도 전체가 같이 보일 때와 동일한 스타일로 보이도록 해주세요."
@@ -4944,7 +4944,7 @@
    "quote": "현재의 P4 PROJECT내 343건 중 212건 완료되었고 나머지는 지금 실행중입니다. 그런데 왜 P4 가 완료되었다고 판단하는 거죠?",
    "rule": "BATCH JOB 요청은 안의 항목이 모두 끝난 때만 완료로 판정하고 실행 중, 대기 항목이 있으면 완료로 표시하지 않음",
    "category": "flow",
-   "scope": "tools/VibeManager/orch-batch.js 완료 판정, orchestra.js, orch-jarvis.js 진행률 표시",
+   "scope": "tools/VibeManager/orch-batch.js 완료 판정, orchestra.js, orch-orbit.js 진행률 표시",
    "check": "orch-batch.js 에서 요청 완료 판정이 STEP 수나 묶음 수만 세는지, 항목 status 전수 확인을 하는지 검색",
    "fixedIn": "",
    "status": "active"
@@ -4955,9 +4955,9 @@
    "quote": "VMO BOARD 모드일 때는 하나를 선택해서 오른쪽에 BOARD가 열리면 왼쪽의 2개 표시부분을 안보이게 해주세요. BOARD 가 다 사라지면 다시 보이도록 해주세요.",
    "rule": "상세 패널이 열리면 같은 화면의 고정 표시 패널을 숨기고 상세 패널이 모두 닫히면 고정 표시 패널을 다시 보임",
    "category": "ui-space",
-   "scope": "tools/VibeManager/orch-jarvis.js(고친 파일, 다른 작업 d352ef74 가 고치는 중), orchestra.js, workbench.js 의 상세, 고정 패널",
+   "scope": "tools/VibeManager/orch-orbit.js(고친 파일, 다른 작업 d352ef74 가 고치는 중), orchestra.js, workbench.js 의 상세, 고정 패널",
    "check": "상세 패널 open, close 처리기에서 고정 패널 display 를 바꾸는 코드가 있는지 검색, 열린 상세 패널 수가 0 일 때 복원하는지 확인",
-   "fixedIn": "Claude Code 2026-12-03T18:09 tools/VibeManager/orch-jarvis.js",
+   "fixedIn": "Claude Code 2026-12-03T18:09 tools/VibeManager/orch-orbit.js",
    "status": "active"
   },
   {
@@ -4966,9 +4966,9 @@
    "quote": "JARVIS 모드에서 메뉴 항목에 대한 서클을 더 크게 해서 겹쳐보이는 것을 좀 줄이도록 해주세요.",
    "rule": "자비스 모드 객체 원의 반지름은 객체 수와 크기에 맞춰 키워 객체끼리 겹치지 않게 함",
    "category": "ui-space",
-   "scope": "tools/VibeManager/orch-jarvis.js(고친 파일, 다른 작업 d352ef74 가 고치는 중)의 항목 은하, 메뉴 은하 배치",
-   "check": "orch-jarvis.js 에서 은하별 반지름이 고정 상수인지, 객체 수로 계산하는지 검색. 이웃 객체 간 거리 < 객체 지름인 쌍 수 확인",
-   "fixedIn": "Claude Code 2026-12-03T18:11 tools/VibeManager/orch-jarvis.js",
+   "scope": "tools/VibeManager/orch-orbit.js(고친 파일, 다른 작업 d352ef74 가 고치는 중)의 항목 은하, 메뉴 은하 배치",
+   "check": "orch-orbit.js 에서 은하별 반지름이 고정 상수인지, 객체 수로 계산하는지 검색. 이웃 객체 간 거리 < 객체 지름인 쌍 수 확인",
+   "fixedIn": "Claude Code 2026-12-03T18:11 tools/VibeManager/orch-orbit.js",
    "status": "active"
   },
   {
@@ -5013,9 +5013,9 @@
    "quote": "VMO 메뉴와 JARVIS 에도 VMA 추가해주세요.",
    "rule": "새 VM 창이나 기능을 추가하면 VMO 메뉴, JARVIS, 사이드바, VM 아이콘 메뉴 등 메뉴를 보이는 모든 곳에 같이 등록함",
    "category": "omission",
-   "scope": "tools/VibeManager/orchestra.js, orch-jarvis.js(고친 파일), menu-view.js, package.json 사이드바, extension.js 명령 등록",
-   "check": "package.json commands 목록과 orchestra.js, orch-jarvis.js, menu-view.js 메뉴 정의의 명령 id 를 대조해 빠진 명령 수 확인",
-   "fixedIn": "Claude Code 2026-12-03T19:00 tools/VibeManager/orchestra.js, orch-jarvis.js",
+   "scope": "tools/VibeManager/orchestra.js, orch-orbit.js(고친 파일), menu-view.js, package.json 사이드바, extension.js 명령 등록",
+   "check": "package.json commands 목록과 orchestra.js, orch-orbit.js, menu-view.js 메뉴 정의의 명령 id 를 대조해 빠진 명령 수 확인",
+   "fixedIn": "Claude Code 2026-12-03T19:00 tools/VibeManager/orchestra.js, orch-orbit.js",
    "status": "active"
   },
   {
@@ -5065,7 +5065,7 @@
    "quote": "다른 메뉴는 VMA 이후에 그대로 배치해주세요",
    "rule": "VM 창 목록은 VMO 메뉴, JARVIS, 사이드바, VM 아이콘 메뉴, 탭 이름 등 보이는 모든 곳에서 VMO, VMW, VMU, VMA 순서와 이름을 같게 쓰고 나머지 메뉴는 그 뒤에 둠",
    "category": "ui-space",
-   "scope": "tools/VibeManager/orchestra.js(고친 파일), orch-jarvis.js, menu-view.js, package.json",
+   "scope": "tools/VibeManager/orchestra.js(고친 파일), orch-orbit.js, menu-view.js, package.json",
    "check": "각 메뉴 정의 배열에서 VMO, VMW, VMU, VMA 항목 순서를 읽어 대조",
    "fixedIn": "Claude Code 2026-12-03T19:58 orchestra.js / Claude Code 2026-12-03T20:04 orch-dict.js / Claude Code 2026-12-03T20:07 orch-consult.js, orch-vision.js",
    "status": "active",
@@ -5187,9 +5187,9 @@
    "quote": "jarvis 의 초기 모델은 기능과 메뉴가 같이 보이는 것으로 해주세요",
    "rule": "자비스 모드 첫 보기는 항목 은하와 메뉴 은하를 같이 보임",
    "category": "ui-space",
-   "scope": "orch-jarvis.js 초기 보기 값, 창 다시 로드 뒤 복원 값",
-   "check": "orch-jarvis.js 의 보기 상태 초기값과 복원 기본값을 찾음",
-   "fixedIn": "Claude Code 2026-12-03T22:09 orch-jarvis.js",
+   "scope": "orch-orbit.js 초기 보기 값, 창 다시 로드 뒤 복원 값",
+   "check": "orch-orbit.js 의 보기 상태 초기값과 복원 기본값을 찾음",
+   "fixedIn": "Claude Code 2026-12-03T22:09 orch-orbit.js",
    "status": "active"
   },
   {
@@ -5354,7 +5354,7 @@
    "quote": "이중 진자움직임의 스피너가 최초에 떨어지면서 움직인 이후에는 제대로 움직이지 않습니다. 움직임이 계속 지속되도록 이중진자의 움직임의 시점을 변경해주세요.",
    "rule": "대기 애니메이션은 대기가 끝날 때까지 움직임이 줄지 않고 이어짐",
    "category": "ui-look",
-   "scope": "workbench.js 이중 진자, orchestra.js, orch-jarvis.js 회전, 대기 표시",
+   "scope": "workbench.js 이중 진자, orchestra.js, orch-orbit.js 회전, 대기 표시",
    "check": "애니메이션 계산에 감쇠만 있고 에너지 보충이나 시작 조건 재설정이 없는 곳을 찾음",
    "fixedIn": "",
    "status": "active"

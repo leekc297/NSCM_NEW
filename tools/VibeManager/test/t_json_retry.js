@@ -36,7 +36,7 @@ const GOOD = o => `${FENCE}json\n${JSON.stringify(o)}\n${FENCE}`;
   // 큰 그림 점검, 컨설팅 기록 문구(임시 폴더)
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'jsonretry-')); const vibeDir = path.join(root, '.vibe'); const mem = path.join(root, 'mem');
   for (const d of [path.join(vibeDir, 'orch'), path.join(root, 'tools', 'Harness'), mem]) fs.mkdirSync(d, { recursive: true });
-  fs.writeFileSync(path.join(root, 'tools', 'Harness', 'harness.json'), JSON.stringify({ orch: {} }));
+  fs.writeFileSync(path.join(root, 'tools', 'Harness', 'harness.json'), JSON.stringify({ orch: { visionRetired: false } })); // 2026-12-08 큰 그림 점검 끔(기본) 해제
   let claudeN = 0; const fixRun = async () => { claudeN++; return { ok: true, text: reply, session: 's-2', log: 'r2.log' }; };
   const fake = { withLock: async (id, fn) => fn(), say: () => { }, lastJsonBlock: agent.lastJsonBlock,
     jsonOrRetry: (r, o) => agent.jsonOrRetry(r, Object.assign({}, o, { runner: fixRun })),
